@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- MEASUREMENT LAB - SEWING TAPE MEASURE - V1 -->
+<!-- MEASUREMENT LAB - SEWING TAPE MEASURE - V2 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<title>Measurement Lab — Sewing tape measure (V1)</title>
+<title>Measurement Lab — Sewing tape measure (V2)</title>
 <link rel="stylesheet" href="../common/lab.css?v=3">
 </head>
 <body>
@@ -65,14 +65,16 @@
     </details>
   </div>
 </main>
-<footer>V1 · Soft sewing tape in centimetres. Grade 7–8: cm to 0.1 cm. The picture is not to scale; read the zoomed-in strip. The reading is never shown until you answer.</footer>
+<footer>V2 · Soft sewing tape in centimetres. Grade 7–8: cm to 0.1 cm. The picture is not to scale; read the zoomed-in strip. The reading is never shown until you answer.</footer>
 <script src="../common/lab.js?v=2"></script>
 <script>window.ML_LEVEL = '7-8';</script>
 <script>
 // ==========================================================
-//  MEASUREMENT LAB - SEWING TAPE MEASURE - V1, grade 7–8
+//  MEASUREMENT LAB - SEWING TAPE MEASURE - V2, grade 7–8
 //  Wrap the soft tape around a round object; read the number
 //  where the 0 end (metal tip) meets the tape.
+//  V2: the lower tape's marks run down to the edge the tip lies on
+//  (numbers moved to the top), so the tip's end touches the marks.
 //  Grade 7–8: answer in cm to 0.1 cm (millimetre lines).
 //  Grade 9–10 (ML_LEVEL = '9-10'): the inch side, to 1/8 in.
 // ==========================================================
@@ -83,6 +85,7 @@ const tickLen = i => HI ? (i % 8 === 0 ? 20 : i % 4 === 0 ? 16 : i % 2 === 0 ? 1
 const { H } = MLab;
 const U = 40;                       // px per cm on the zoomed strip
 const ST = 0, SH = 60;              // strip (lower layer) top and height
+const UT = ST + 44;                 // top of the upper layer (0 end): the lower tape's marks end right here
 const PY = -560;                    // top of the picture
 const OBJ = [
   { name: 'Soup can', min: 20.5, max: 23.5, shape: 'cyl', w: 200, h: 260, fill: '#c9cdd2', band: '#d33', label: 'SOUP' },
@@ -133,22 +136,22 @@ function strip(g, it, revealed) {
   for (let i = Math.max(0, Math.ceil(lo * SC.sub)); i <= hi * SC.sub; i++) {
     const whole = i % SC.sub === 0, xx = x(i / SC.sub);
     const cls = revealed ? (i === it.key ? 'hl' : i === Math.floor(it.key / SC.sub) * SC.sub ? 'hl0' : '') : '';
-    H.line(xx, ST, xx, ST + tickLen(i), { class: 'tick ' + cls, 'stroke-width': whole ? 1.5 : 1 }, g);
-    if (whole) H.txt(xx, ST + 35, String(i / SC.sub), { 'font-size': 15, 'text-anchor': 'middle', 'font-weight': 700 }, g);
+    H.line(xx, UT, xx, UT - tickLen(i), { class: 'tick ' + cls, 'stroke-width': whole ? 1.5 : 1 }, g);
+    if (whole) H.txt(xx, ST + 18, String(i / SC.sub), { 'font-size': 15, 'text-anchor': 'middle', 'font-weight': 700 }, g);
   }
   // upper layer: the 0 end lying on top, coming from the left, ending at the reading
-  H.rect(x(lo) - 4, ST + 40, -x(lo) + 4, SH + 6, { fill: '#000', opacity: .12 }, g);
-  H.rect(x(lo), ST + 38, -x(lo), SH, { fill: '#fdf3b8', stroke: '#a38d1c', 'stroke-width': 1.5 }, g);
+  H.rect(x(lo) - 4, UT + 2, -x(lo) + 4, SH + 6, { fill: '#000', opacity: .12 }, g);
+  H.rect(x(lo), UT, -x(lo), SH, { fill: '#fdf3b8', stroke: '#a38d1c', 'stroke-width': 1.5 }, g);
   for (let i = 1; i <= (R - lo) * SC.sub; i++) {
     const xx = -i / SC.sub * SC.px;
-    H.line(xx, ST + 38 + SH, xx, ST + 38 + SH - tickLen(i), { class: 'tick', 'stroke-width': i % SC.sub ? 1 : 1.5 }, g);
-    if (i % SC.sub === 0) H.txt(xx, ST + 38 + SH - 26, String(i / SC.sub), { 'font-size': 15, 'text-anchor': 'middle', 'font-weight': 700, transform: `rotate(180 ${xx} ${ST + 38 + SH - 31})` }, g);
+    H.line(xx, UT + SH, xx, UT + SH - tickLen(i), { class: 'tick', 'stroke-width': i % SC.sub ? 1 : 1.5 }, g);
+    if (i % SC.sub === 0) H.txt(xx, UT + SH - 26, String(i / SC.sub), { 'font-size': 15, 'text-anchor': 'middle', 'font-weight': 700, transform: `rotate(180 ${xx} ${UT + SH - 31})` }, g);
   }
-  H.rect(-SC.tip * SC.px, ST + 38, SC.tip * SC.px, SH, { fill: '#b6bec5', stroke: '#4c565e', 'stroke-width': 1.5, rx: 2 }, g);   // metal tip, 0 at its end
-  H.txt(-SC.tip * SC.px / 2, ST + 38 + SH / 2 + 5, '0', { 'font-size': 14, 'text-anchor': 'middle', 'font-weight': 700 }, g);
-  if (revealed) H.line(0, ST - 12, 0, ST + SH + 50, { stroke: '#c2410c', 'stroke-width': 1.6, 'stroke-dasharray': '4 3' }, g);
-  H.txt(x(lo) + 6, ST + SH + 62, '← the 0 end (metal tip) lies on top', { 'font-size': 14, fill: '#5a6b78' }, g);
-  if (HI) H.txt(x(hi) - 6, ST + SH + 62, 'inch side', { 'font-size': 14, fill: '#5a6b78', 'text-anchor': 'end' }, g);
+  H.rect(-SC.tip * SC.px, UT, SC.tip * SC.px, SH, { fill: '#b6bec5', stroke: '#4c565e', 'stroke-width': 1.5, rx: 2 }, g);   // metal tip, 0 at its end
+  H.txt(-SC.tip * SC.px / 2, UT + SH / 2 + 5, '0', { 'font-size': 14, 'text-anchor': 'middle', 'font-weight': 700 }, g);
+  if (revealed) H.line(0, ST - 12, 0, UT + SH + 6, { stroke: '#c2410c', 'stroke-width': 1.6, 'stroke-dasharray': '4 3' }, g);
+  H.txt(x(lo) + 6, UT + SH + 22, '← the 0 end (metal tip) lies on top', { 'font-size': 14, fill: '#5a6b78' }, g);
+  if (HI) H.txt(x(hi) - 6, UT + SH + 22, 'inch side', { 'font-size': 14, fill: '#5a6b78', 'text-anchor': 'end' }, g);
 }
 function draw(g, it, revealed) { picture(g, it.o); strip(g, it, revealed); }
 function parse(raw) {
@@ -179,8 +182,8 @@ function breakdown(it) {
   return `The end of the metal tip is <span class="v">${m} mm</span> past the <span class="m">${c} cm</span> line → <b>${c} + ${(m / 10).toFixed(1)} = ${(it.key / 10).toFixed(1)} cm</b> around.`;
 }
 const views = [
-  { id: 'whole', label: 'Whole picture', short: 'Whole', box: () => [-SC.span * SC.px - 20, PY - 30, SC.span * SC.px + 20, ST + SH + 80] },
-  { id: 'end', label: 'Close-up where the ends meet', short: 'Close-up', box: (it, n) => { const w = (n ? 144 : 240) * (HI ? 1.1 : 1); return [-w / 2, ST - 20, w / 2, ST + SH + 50]; } },
+  { id: 'whole', label: 'Whole picture', short: 'Whole', box: () => [-SC.span * SC.px - 20, PY - 30, SC.span * SC.px + 20, UT + SH + 40] },
+  { id: 'end', label: 'Close-up where the ends meet', short: 'Close-up', box: (it, n) => { const w = (n ? 144 : 240) * (HI ? 1.1 : 1); return [-w / 2, ST - 20, w / 2, UT + SH + 10]; } },
 ];
 MLab.start({ views, makeRound, draw, parse, hint, format, breakdown,
   unit: () => HI ? 'in' : 'cm', placeholder: () => HI ? 'e.g. 8 5/8' : 'e.g. 22.4', inputmode: HI ? 'text' : 'decimal',
