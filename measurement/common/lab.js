@@ -1,5 +1,7 @@
 // ==========================================================
-//  MEASUREMENT LAB - shared practice engine - V1 (grade 7–8 tools)
+//  MEASUREMENT LAB - shared practice engine - V2 (grade 7–8 tools)
+//  V2: tools that set T.align get a "Line up at 0" button. Some
+//  objects start off 0 (it.off); the button slides them onto 0.
 //  Used by the ruler, building tape, sewing tape and graduated
 //  cylinder pages. Works the same way as the V6 vernier caliper:
 //  views + zoom/pinch/pan, a round of 10 objects, 2 tries each
@@ -105,6 +107,18 @@ function start(T) {
     b.onclick = () => preset(v.id); vg.append(b);
   });
   ['−', '+'].forEach((s, i) => { const b = document.createElement('button'); b.textContent = s; b.setAttribute('aria-label', i ? 'Zoom in' : 'Zoom out'); b.onclick = () => zoomAt(i ? 1.4 : 1 / 1.4, .5, .5); vg.append(b); });
+  // "Line up at 0" button (only for tools that turn it on)
+  if (T.align) {
+    const ag = document.createElement('div'); ag.className = 'group'; ag.setAttribute('role', 'group'); ag.setAttribute('aria-label', 'Line up');
+    const ab = document.createElement('button'); ab.id = 'alignBtn';
+    ab.innerHTML = '<span class="long">Line up at 0</span><span class="short">Line up at 0</span>';
+    ab.onclick = () => {
+      const it = cur(); if (it.state !== 'todo') return;
+      if (it.off) { it.off = 0; redraw(); setFeedback(T.alignMoved || 'Moved: the start is now on 0. Now read the other end.', 'good'); }
+      else setFeedback(T.alignAlready || 'Already lined up on 0. No need to move it.', 'good');
+    };
+    ag.append(ab); vg.after(ag);
+  }
   new ResizeObserver(() => view === 'free' ? applyCam() : preset(view)).observe(svg);
 
   // ---------- practice round ----------
@@ -157,6 +171,7 @@ function start(T) {
     }
   }
   function finish(it) {
+    if (T.align) it.off = 0;   // answer shown with the object on 0
     S.revealed = true; $('check').disabled = true; $('next').disabled = false;
     redraw(); showBreakdown(it); fillSelect();
     if (R.items.every(x => x.state !== 'todo')) showSummary();

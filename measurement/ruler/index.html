@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- MEASUREMENT LAB - RULER - V3 -->
+<!-- MEASUREMENT LAB - RULER - V4 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<title>Measurement Lab — Ruler (V3)</title>
+<title>Measurement Lab — Ruler (V4)</title>
 <link rel="stylesheet" href="../common/lab.css?v=3">
 </head>
 <body>
@@ -61,7 +61,7 @@
     <details style="margin-top:6px">
       <summary>How to read the ruler</summary>
       <ol style="margin:6px 0 0;padding-left:20px;line-height:1.6">
-        <li>The object starts at the <b>0</b> line. Read where its other end lands.</li>
+        <li>First check the start: use <em>Zoom to 0</em>. The object's left end must be on the <b>0</b> line. If it isn't, press <em>Line up at 0</em>. Then read where its other end lands.</li>
         <li><b>cm edge (top):</b> find the last numbered centimetre line at or before the end. Then count the small millimetre lines past it. 1 mm = 0.1 cm, so 12 cm and 4 mm is <b>12.4 cm</b>.</li>
         <li><b>Inch edge (bottom):</b> find the last whole inch, then count the eighth-inch spaces past it: the longest middle line is 1/2, the next are 1/4 and 3/4, the shortest are eighths. 3 in and 5 eighths is <b>3 5/8 in</b>.</li>
         <li>In the first inch the lines are <b>sixteenths</b>. Simplify your answer: 6/16 = 3/8.</li>
@@ -70,18 +70,20 @@
     </details>
   </div>
 </main>
-<footer>V3 · Classroom ruler, 30 cm and 12 in. Grade 7–8: cm to 0.1 cm; inches to 1/8 in (1/16 in in the first inch). The reading is never shown until you answer.</footer>
-<script src="../common/lab.js?v=1"></script>
+<footer>V4 · Classroom ruler, 30 cm and 12 in. Grade 7–8: cm to 0.1 cm; inches to 1/8 in (1/16 in in the first inch). The reading is never shown until you answer.</footer>
+<script src="../common/lab.js?v=2"></script>
 <script>window.ML_LEVEL = '7-8';</script>
 <script>
 // ==========================================================
-//  MEASUREMENT LAB - RULER (cm and inches) - V3, grade 7–8
+//  MEASUREMENT LAB - RULER (cm and inches) - V4, grade 7–8
 //  cm side: millimetre lines, answer in cm to 0.1 cm.
 //  inch side: 1/8 in lines, 1/16 in lines in the first inch.
 //  Answer to the nearest 1/8 in (1/16 in under 1 in).
 //  Show: Both / cm / in toggle. Objects start at the 0 line.
 //  V3: every object lies UNDER a see-through ruler, so the marks
 //  lie right across its ends (V2 did this for the bead and clip only).
+//  V4 (grade 7–8): 3 objects in 10 start a little off 0. "Zoom to 0"
+//  view to check, "Line up at 0" button slides the object onto 0.
 //  Grade 9–10 (same script, ML_LEVEL = '9-10'): answers in mm,
 //  1/16 in lines all the way, and objects do NOT start at 0,
 //  so students subtract the start reading from the end reading.
@@ -146,11 +148,18 @@ function makeRound() {
     return { name: o.name, o, u, key, start, end: start + key, ask };
   });
 }
+// grade 7–8: about 3 objects in 10 start a little off the 0 line
+function misplace(items) {
+  if (HI) return items;
+  H.shuffle(items.map((_, i) => i)).slice(0, 3).forEach(i => { const it = items[i];
+    it.off = it.u === 'cm' ? Math.round(H.rnd(3, 12)) : Math.round(H.rnd(3, 10)); });   // 3–12 mm, or 3/16–5/8 in
+  return items;
+}
 const toPx = (it, k) => it.u === 'cm' ? k / 10 * U : k / 16 * PI;
 const lenPx = it => toPx(it, it.end);
 
 function draw(g, it, revealed) {
-  const L = lenPx(it), x0 = toPx(it, it.start), above = it.u === 'cm', under = true;
+  const x0 = toPx(it, it.start + (it.off || 0)), L = toPx(it, it.end + (it.off || 0)), above = it.u === 'cm', under = true;
   // objects lie UNDER the ruler: draw them first, then a see-through ruler on top
   if (under) {
     const ug = H.el('g', { transform: `translate(${x0},${above ? TOP + 2 : BOT - 2 - it.o.h})` }, g);
@@ -209,6 +218,8 @@ function parse(raw, it) {
   return { key: Math.round(k) };
 }
 function hint(a, w, it) {
+  if (it.off && a === it.key + it.off) return 'That is where it ends, but is the other end on 0? Zoom to 0 to check, then use Line up at 0.';
+  if (it.off) return 'Check the start first: Zoom to 0. If the object is not on the 0 line, use Line up at 0, then read the end.';
   if (HI) {
     if (a === it.end) return 'That is where the object ENDS. It does not start at 0: subtract the reading where it starts.';
     const unit = it.u === 'cm' ? 'millimetre' : 'sixteenth';
@@ -237,6 +248,8 @@ function breakdown(it) {
 }
 const views = [
   { id: 'whole', label: 'Whole ruler', short: 'Whole', box: () => [BX0 - 20, TOP - 70, BX1 + 20, BOT + 70] },
+  ...(HI ? [] : [{ id: 'zero', label: 'Zoom to 0', short: 'Zoom 0', box: (it, narrow) => { const w = narrow ? 150 : 240;
+      return it.u === 'cm' ? [-w * .35, TOP - 50, w * .65, TOP + 60] : [-w * .35, BOT - 60, w * .65, BOT + 50]; } }]),
   ...(HI ? [{ id: 'start', label: 'Close-up at the start', short: 'Start', box: (it, narrow) => {
       const x = toPx(it, it.start), w = narrow ? 150 : 240;
       return it.u === 'cm' ? [x - w / 2, TOP - 50, x + w / 2, TOP + 60] : [x - w / 2, BOT - 60, x + w / 2, BOT + 50]; } }] : []),
@@ -245,7 +258,7 @@ const views = [
       return it.u === 'cm' ? [x - w / 2, TOP - 50, x + w / 2, TOP + 60] : [x - w / 2, BOT - 60, x + w / 2, BOT + 50]; } },
 ];
 MLab.start({
-  views, makeRound, draw, parse, hint, format, breakdown,
+  views, makeRound: () => misplace(makeRound()), draw, align: !HI, parse, hint, format, breakdown,
   unit: it => it.u === 'cm' && HI ? 'mm' : it.u, placeholder: it => it.u === 'cm' ? (HI ? 'e.g. 124' : 'e.g. 12.4') : (HI ? 'e.g. 3 11/16' : 'e.g. 3 5/8'),
   inputmode: 'text', keys: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '.', ' ', '/', '⌫'],
   setup(api) {
