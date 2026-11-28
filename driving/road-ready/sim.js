@@ -1,5 +1,11 @@
 // ==========================================================
-//  ROAD READY - PROGRAM 2 (browser driving simulator, Three.js)
+//  ROAD READY - PROGRAM 3 (browser driving simulator, Three.js)
+//  P3 (Rory's feedback on P2): smaller car, lower seat; dashed yellow centre
+//  lines; Manitoba-style school zone signs; GOAL goes on the first click or key;
+//  keyboard: W A S D drive, arrows = head (up = ahead, down = shoulder check),
+//  Q / E signals, C clutch, H headlights, gears P R N G 1-4; manual is 4-speed;
+//  GPS on the dash behind the wheel with a countdown bar; brake and gas under
+//  the wheel; headlights (needed at night); STOP AHEAD signs and wider stop lines.
 //  P2: keyboard = arrows drive the car, W A S D move your head (S = shoulder
 //  check); gear shifter P R N D 3 2 1 (keys P R N G 1 2 3, Page Up / Page Down)
 //  with reverse; AUTOMATIC or MANUAL (clutch = Shift or the CLUTCH pedal; shift
@@ -47,7 +53,7 @@ scene.add(hemi);
 const sun = new THREE.DirectionalLight(0xffffff, 2.0);
 sun.position.set(60, 120, 40);
 scene.add(sun);
-const camera = new THREE.PerspectiveCamera(65, 1, 0.1, 400);
+const camera = new THREE.PerspectiveCamera(68, 1, 0.1, 400);
 
 // mirrors (rendered into small viewports, flipped like a real mirror)
 const rearCam = new THREE.PerspectiveCamera(32, 3.6, 0.5, 250);
@@ -98,23 +104,51 @@ const TEX = {
   }),
   max50: canvasTex(192, 256, (g, w, h) => limitSign(g, w, h, 50)),
   max30: canvasTex(192, 256, (g, w, h) => limitSign(g, w, h, 30)),
-  school: canvasTex(256, 320, (g, w, h) => {
-    g.fillStyle = '#c8e81e'; g.fillRect(0, 0, w, h * 0.5);
-    g.fillStyle = '#111'; g.font = 'bold 44px Arial'; g.textAlign = 'center';
-    g.fillText('SCHOOL', w / 2, 70); g.fillText('ZONE', w / 2, 124);
-    g.fillStyle = '#fff'; g.fillRect(0, h * 0.5, w, h * 0.5); g.strokeStyle = '#111'; g.lineWidth = 8; g.strokeRect(4, 4, w - 8, h - 8);
-    g.fillStyle = '#111'; g.font = 'bold 30px Arial'; g.fillText('MAXIMUM', w / 2, h * 0.5 + 40);
-    g.font = 'bold 96px Arial'; g.fillText('30', w / 2, h - 40); g.font = 'bold 24px Arial'; g.fillText('km/h', w / 2, h - 12);
+  // P3: Manitoba-style reduced-speed school zone sign: white board, yellow-green school pentagon
+  // with two children, MAXIMUM 30 km/h, and the times it applies
+  school: canvasTex(256, 448, (g, w, h) => {
+    g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.strokeStyle = '#111'; g.lineWidth = 8; g.strokeRect(4, 4, w - 8, h - 8);
+    schoolPentagon(g, w / 2, 20, 170);
+    g.fillStyle = '#111'; g.textAlign = 'center'; g.font = 'bold 30px Arial'; g.fillText('MAXIMUM', w / 2, 232);
+    g.font = 'bold 100px Arial'; g.fillText('30', w / 2, 330); g.font = 'bold 26px Arial'; g.fillText('km/h', w / 2, 360);
+    g.font = 'bold 20px Arial'; g.fillText('7:00 - 17:30', w / 2, 396); g.fillText('MON-FRI  SEPT-JUNE', w / 2, 422);
   }),
-  endSchool: canvasTex(256, 192, (g, w, h) => {
-    g.fillStyle = '#c8e81e'; g.fillRect(0, 0, w, h); g.fillStyle = '#111'; g.font = 'bold 42px Arial'; g.textAlign = 'center';
-    g.fillText('END', w / 2, 56); g.fillText('SCHOOL', w / 2, 106); g.fillText('ZONE', w / 2, 156);
+  endSchool: canvasTex(256, 300, (g, w, h) => {
+    g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.strokeStyle = '#111'; g.lineWidth = 8; g.strokeRect(4, 4, w - 8, h - 8);
+    g.fillStyle = '#111'; g.textAlign = 'center'; g.font = 'bold 54px Arial'; g.fillText('END', w / 2, 66);
+    schoolPentagon(g, w / 2, 90, 170);
+    g.strokeStyle = '#c4161c'; g.lineWidth = 12; g.beginPath(); g.moveTo(52, 270); g.lineTo(204, 104); g.stroke();
+  }),
+  // P3: STOP AHEAD warning: yellow diamond with a small stop sign and an arrow
+  stopAhead: canvasTex(256, 256, (g, w) => {
+    g.fillStyle = '#111'; g.beginPath(); g.moveTo(w / 2, 2); g.lineTo(w - 2, w / 2); g.lineTo(w / 2, w - 2); g.lineTo(2, w / 2); g.closePath(); g.fill();
+    g.fillStyle = '#f5c400'; g.beginPath(); g.moveTo(w / 2, 12); g.lineTo(w - 12, w / 2); g.lineTo(w / 2, w - 12); g.lineTo(12, w / 2); g.closePath(); g.fill();
+    g.fillStyle = '#111'; g.fillRect(w / 2 - 8, 120, 16, 80); g.beginPath(); g.moveTo(w / 2 - 26, 130); g.lineTo(w / 2 + 26, 130); g.lineTo(w / 2, 100); g.fill();
+    g.fillStyle = '#c4161c'; oct(g, w / 2, 70, 34); g.fill();
+    g.fillStyle = '#fff'; g.font = 'bold 18px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('STOP', w / 2, 71);
   }),
   schoolWall: canvasTex(512, 128, (g, w, h) => {
     g.fillStyle = '#7a3b2a'; g.fillRect(0, 0, w, h); g.fillStyle = '#fff'; g.font = 'bold 64px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle';
     g.fillText('SCHOOL', w / 2, h / 2);
   }),
 };
+function schoolPentagon(g, cx, top, size) {
+  const hw = size / 2;
+  g.fillStyle = '#111'; g.beginPath();
+  g.moveTo(cx, top); g.lineTo(cx + hw, top + size * 0.42); g.lineTo(cx + hw, top + size); g.lineTo(cx - hw, top + size); g.lineTo(cx - hw, top + size * 0.42); g.closePath(); g.fill();
+  const i = 7; g.fillStyle = '#c8e81e'; g.beginPath();
+  g.moveTo(cx, top + i * 1.4); g.lineTo(cx + hw - i, top + size * 0.42 + i * 0.3); g.lineTo(cx + hw - i, top + size - i); g.lineTo(cx - hw + i, top + size - i); g.lineTo(cx - hw + i, top + size * 0.42 + i * 0.3); g.closePath(); g.fill();
+  // two children walking
+  g.fillStyle = '#111';
+  for (const [x, s] of [[cx - 26, 1], [cx + 26, 0.8]]) {
+    const y = top + size * 0.88;
+    g.beginPath(); g.arc(x, y - 92 * s, 12 * s, 0, 7); g.fill();
+    g.fillRect(x - 10 * s, y - 78 * s, 20 * s, 40 * s);
+    g.lineWidth = 8 * s; g.strokeStyle = '#111'; g.beginPath();
+    g.moveTo(x - 5 * s, y - 40 * s); g.lineTo(x - 16 * s, y); g.moveTo(x + 5 * s, y - 40 * s); g.lineTo(x + 14 * s, y);
+    g.moveTo(x - 9 * s, y - 72 * s); g.lineTo(x - 22 * s, y - 46 * s); g.moveTo(x + 9 * s, y - 72 * s); g.lineTo(x + 22 * s, y - 48 * s); g.stroke();
+  }
+}
 function oct(g, cx, cy, r) {
   g.beginPath();
   for (let k = 0; k < 8; k++) { const a = Math.PI / 8 + k * Math.PI / 4; g.lineTo(cx + r * Math.cos(a), cy + r * Math.sin(a)); }
@@ -127,7 +161,7 @@ function limitSign(g, w, h, n) {
 }
 const signMat = (t) => new THREE.MeshBasicMaterial({ map: t, transparent: true, side: THREE.DoubleSide });   // double: mirrors flip faces
 const SIGN = { stop: signMat(TEX.stop), way4: signMat(TEX.way4), max50: signMat(TEX.max50), max30: signMat(TEX.max30),
-  school: signMat(TEX.school), endSchool: signMat(TEX.endSchool) };
+  school: signMat(TEX.school), endSchool: signMat(TEX.endSchool), stopAhead: signMat(TEX.stopAhead) };
 
 // a sign on a post, facing traffic that travels in direction d
 function sign(x, z, d, mat, w, h, y = 2.2, plate = null) {
@@ -197,13 +231,27 @@ for (const n of NODES) {
     const d = DIRS[a], r = right(d);
     // stop line across the incoming lane
     const sl = [n.x - d[0] * (LINE + 0.2) + r[0] * 2.5, n.z - d[1] * (LINE + 0.2) + r[1] * 2.5];
-    if (d[0] === 0) box(4.8, 0.03, 0.45, sl[0], 0.03, sl[1], MAT.white); else box(0.45, 0.03, 4.8, sl[0], 0.03, sl[1], MAT.white);
+    if (d[0] === 0) box(4.8, 0.03, 0.6, sl[0], 0.033, sl[1], MAT.white); else box(0.6, 0.03, 4.8, sl[0], 0.033, sl[1], MAT.white);   // P3: 60 cm wide
     // crosswalk ladder
     for (let k = -4; k <= 4; k++) {
       const cx = n.x - d[0] * CW + r[0] * k * 1.1, cz = n.z - d[1] * CW + r[1] * k * 1.1;
       if (d[0] === 0) box(0.55, 0.03, 2.4, cx, 0.031, cz, MAT.white); else box(2.4, 0.03, 0.55, cx, 0.031, cz, MAT.white);
     }
     sign(n.x - d[0] * (LINE + 0.6) + r[0] * 6.4, n.z - d[1] * (LINE + 0.6) + r[1] * 6.4, d, SIGN.stop, 0.75, 0.75, 2.2, SIGN.way4);
+  }
+}
+// P3: STOP AHEAD signs about 65 m before each stop (where the block is long enough)
+for (const n of NODES) for (let a = 0; a < 4; a++) {
+  const d = DIRS[a], r = right(d);
+  if (!exitNode(n, [-d[0], -d[1]])) continue;          // the street behind must be a full block
+  sign(n.x - d[0] * 65 + r[0] * 6.4, n.z - d[1] * 65 + r[1] * 6.4, d, SIGN.stopAhead, 0.85, 0.85, 2.3);
+}
+// P3: dashed yellow centre line on every street, not inside the intersections
+for (const c of LINES) for (let k = 0; k < ends.length; k += 2) {
+  const a0 = ends[k] + 2, a1 = ends[k + 1] - 2;
+  for (let t = a0; t < a1 - 3; t += 9) {
+    box(3, 0.02, 0.14, t + 1.5, 0.028, c, MAT.yellow);
+    box(0.14, 0.02, 3, c, 0.029, t + 1.5, MAT.yellow);
   }
 }
 // speed limit signs just past some intersections
@@ -234,8 +282,8 @@ function placeSchool() {
   school.group.add(wall);
   for (const [from, dir] of [[a, e], [b, [-e[0], -e[1]]]]) {
     const r = right(dir);
-    const g1 = sign(from.x + dir[0] * 16 + r[0] * 6.4, from.z + dir[1] * 16 + r[1] * 6.4, dir, SIGN.school, 0.8, 1.0, 2.3);
-    const g2 = sign(from.x + dir[0] * (B - 16) + r[0] * 6.4, from.z + dir[1] * (B - 16) + r[1] * 6.4, dir, SIGN.endSchool, 0.8, 0.6, 2.3);
+    const g1 = sign(from.x + dir[0] * 16 + r[0] * 6.4, from.z + dir[1] * 16 + r[1] * 6.4, dir, SIGN.school, 0.62, 1.08, 2.4);
+    const g2 = sign(from.x + dir[0] * (B - 16) + r[0] * 6.4, from.z + dir[1] * (B - 16) + r[1] * 6.4, dir, SIGN.endSchool, 0.62, 0.73, 2.4);
     scene.remove(g1, g2); school.group.add(g1, g2);
   }
 }
@@ -284,12 +332,12 @@ function carMesh(col) {
 const rig = new THREE.Group();
 scene.add(rig);
 rig.add(camera);
-camera.position.set(0.38, 1.18, -0.1);        // driver's seat: left side (+x is the car's left)
+camera.position.set(0.36, 1.06, 0.1);        // driver's seat: left side (+x is the car's left)
 rig.add(rearCam); rearCam.position.set(0, 1.3, 0.4); rearCam.rotation.set(0.02, 0, 0);
 rig.add(leftCam); leftCam.position.set(1.0, 1.0, 0.9); leftCam.rotation.set(0.0, -0.32, 0);
 rig.add(rightCam); rightCam.position.set(-1.0, 1.0, 0.9); rightCam.rotation.set(0.0, 0.32, 0);
-const hood = box(1.8, 0.5, 1.6, 0, 0.75, 1.5, M(0x3d4f6b, { roughness: 0.4, metalness: 0.3 }), rig);
-const dash = box(1.9, 0.25, 0.5, 0, 0.92, 0.45, M(0x1b1c1f), rig);
+const hood = box(1.7, 0.3, 1.1, 0, 0.68, 1.75, M(0x3d4f6b, { roughness: 0.4, metalness: 0.3 }), rig);   // P3: shorter, lower hood
+const dash = box(1.8, 0.16, 0.35, 0, 0.83, 0.75, M(0x1b1c1f), rig);
 const headlight = new THREE.SpotLight(0xfff3d6, 0, 70, 0.5, 0.5, 1.2);
 headlight.position.set(0, 0.8, 2.2); rig.add(headlight);
 const hlTarget = new THREE.Object3D(); hlTarget.position.set(0, 0, 20); rig.add(hlTarget); headlight.target = hlTarget;
@@ -305,7 +353,7 @@ function resetPlayer() {
     node: null, s: 999, stoppedAtLine: false, arr: null, arrEff: null, lookedL: false, lookedR: false,
     inNode: null, entryH: 0, signalAtLine: 0, gps: null, gpsFor: null, stops: 0, overSpeedT: 0, okT: 0,
     t: 0, done: false, failed: false, keyL: false, keyR: false, dragging: false, stoppedOverLine: false,
-    gear: P.trans === 'manual' ? 'N' : 'P', clutch: false, stalled: false, wiper: 0, blindT: 0,
+    gear: P.trans === 'manual' ? 'N' : 'P', clutch: false, lights: false, darkT: 0, stalled: false, wiper: 0, blindT: 0,
   });
 }
 
@@ -497,7 +545,7 @@ function applySky() {
   scene.background = new THREE.Color(sky);
   scene.fog = new THREE.Fog(sky, night ? 25 : rain ? 35 : 60, night ? 110 : rain ? 130 : 180);
   hemi.intensity = night ? 0.18 : rain ? 0.9 : 1.4; sun.intensity = night ? 0.05 : rain ? 0.4 : 2.0;
-  headlight.intensity = night ? 60 : 0;
+  headlight.intensity = P.lights ? (night ? 60 : 8) : 0;
   $('nightBtn').textContent = night ? 'DAY' : 'NIGHT';
 }
 
@@ -589,11 +637,11 @@ function stepPlayer(dt) {
   if (man) {
     if (P.stalled && clutch) { P.stalled = false; msg('Engine started', 1.5); }
     if (!clutch && !P.stalled && g !== 'N') {
-      max = { R: 4, 1: 7, 2: 12.5, 3: 18 }[g];
-      const power = { R: 2.6, 1: 3.4, 2: 2.6, 3: 1.9 }[g];
+      max = { R: 4, 1: 7, 2: 12.5, 3: 18, 4: 24 }[g];
+      const power = { R: 2.6, 1: 3.4, 2: 2.6, 3: 1.9, 4: 1.4 }[g];
       drive = gas * power * Math.max(0, 1 - (dir * P.v) / max);
       if (g === '1' || g === 'R') creep = 1.7;          // first and reverse idle along at about 6 km/h
-      const minV = g === '2' ? 2.5 : g === '3' ? 5 : 0;  // too slow for this gear: the engine stalls
+      const minV = g === '2' ? 2.5 : g === '3' ? 5 : g === '4' ? 8 : 0;  // too slow for this gear: the engine stalls
       if ((minV && dir * P.v < minV && gas < 0.25) || (!minV && brake && Math.abs(P.v) < 0.5)) stall();
       if (dir * P.v > max + 0.5) drive -= 2;            // engine braking
     }
@@ -623,7 +671,7 @@ function stall() {
   P.stalled = true; P.v = Math.abs(P.v) < 1 ? 0 : P.v;
   msg('STALLED', 2.5); beep(90, 0, 0.35, 0.15, 'sawtooth');
 }
-const AUTO_GEARS = ['P', 'R', 'N', 'D', '3', '2', '1'], MAN_GEARS = ['R', 'N', '1', '2', '3'];
+const AUTO_GEARS = ['P', 'R', 'N', 'D', '3', '2', '1'], MAN_GEARS = ['R', 'N', '1', '2', '3', '4'];
 function shift(g) {
   const list = P.trans === 'manual' ? MAN_GEARS : AUTO_GEARS;
   if (!list.includes(g) || g === P.gear) return;
@@ -665,6 +713,9 @@ function checkRules(dt) {
   // P2: driving in the rain with the windshield covered
   if (rain && drops.length > 260 && Math.abs(P.v) > 2) { P.blindT += dt; if (P.blindT > 5) return fail("COULDN'T SEE THE ROAD", 'Rain covered your windshield. Turn on your wipers when it rains.'); }
   else P.blindT = 0;
+  // P3: headlights must be on at night
+  if (night && !P.lights && Math.abs(P.v) > 1) { P.darkT += dt; if (P.darkT > 4) return fail('NO HEADLIGHTS', 'At night, turn your headlights on before you drive.'); }
+  else P.darkT = 0;
   // crashes
   const myC = [[P.x + f[0] * 1.1, P.z + f[1] * 1.1], [P.x - f[0] * 1.1, P.z - f[1] * 1.1]];
   for (const c of AI) {
@@ -847,9 +898,12 @@ function hud() {
     $('gpsArrow').textContent = ARROW[P.gps];
     $('gpsText').textContent = WORD[P.gps] + ' at the stop';
     $('gpsDist').textContent = dist + ' m';
+    $('gpsBar').style.width = Math.max(0, Math.min(100, 100 - dist)) + '%';
   } else if (P.inNode && P.gps) {
     $('gpsArrow').textContent = ARROW[P.gps]; $('gpsText').textContent = WORD[P.gps]; $('gpsDist').textContent = '';
   } else { $('gpsArrow').textContent = '↑'; $('gpsText').textContent = 'Follow the road'; $('gpsDist').textContent = ''; }
+  if (!(P.node && P.gps && !P.inNode)) $('gpsBar').style.width = '0%';
+  $('lightsBtn').classList.toggle('on', !!P.lights); $('dashLights').classList.toggle('lit', !!P.lights);
   $('gpsCount').textContent = 'Stop ' + Math.min(P.stops + 1, STOPS_TO_FINISH) + ' of ' + STOPS_TO_FINISH;
   const blink = Math.floor(now * 2.5) % 2 === 0;
   $('lookL').classList.toggle('on', P.look > 0); $('lookR').classList.toggle('on', P.look < 0);
@@ -897,7 +951,7 @@ function frame(t) {
   // camera rig = the car
   rig.position.set(P.x, 0, P.z);
   rig.rotation.y = P.h;
-  camera.rotation.set(-0.04, Math.PI + P.yaw, 0);
+  camera.rotation.set(-0.06, Math.PI + P.yaw, 0);
   myBody.position.set(P.x, 0, P.z); myBody.rotation.y = P.h;
   hud();
   // side mirror shows when you look that way
@@ -924,10 +978,11 @@ function frame(t) {
 let keyGas = false, keyBrake = false, keyClutch = false, started = false;
 function start() { if (!started) { started = true; } $('goal').hidden = true; ac(); }
 // P2: arrows drive the car; W A S D move your head
-const KEY = { ArrowUp: 'gas', ArrowDown: 'brake', Space: 'brake', ArrowLeft: 'left', ArrowRight: 'right' };
-const ACT_KEY = { KeyW: 'LOOKC', KeyA: 'LOOKL', KeyD: 'LOOKR', KeyS: 'SHOULDER', KeyQ: 'SIGL', KeyE: 'SIGR', KeyF: 'WIPER',
-  KeyP: 'G_P', KeyR: 'G_R', KeyN: 'G_N', KeyG: 'G_D', Digit1: 'G_1', Digit2: 'G_2', Digit3: 'G_3',
-  Numpad1: 'G_1', Numpad2: 'G_2', Numpad3: 'G_3', PageUp: 'G_UP', PageDown: 'G_DOWN' };
+const KEY = { KeyW: 'gas', KeyS: 'brake', Space: 'brake', KeyA: 'left', KeyD: 'right' };   // P3: W A S D drive
+const ACT_KEY = { ArrowUp: 'LOOKC', ArrowLeft: 'LOOKL', ArrowRight: 'LOOKR', ArrowDown: 'SHOULDER',   // P3: arrows = head
+  KeyQ: 'SIGL', KeyE: 'SIGR', KeyF: 'WIPER', KeyH: 'LIGHTS',
+  KeyP: 'G_P', KeyR: 'G_R', KeyN: 'G_N', KeyG: 'G_D', Digit1: 'G_1', Digit2: 'G_2', Digit3: 'G_3', Digit4: 'G_4',
+  Numpad1: 'G_1', Numpad2: 'G_2', Numpad3: 'G_3', Numpad4: 'G_4', PageUp: 'G_UP', PageDown: 'G_DOWN' };
 window.addEventListener('keydown', e => {
   if (e.ctrlKey || e.altKey || e.metaKey) return;
   if (!$('scen').hidden) { if (e.code === 'Escape') $('scen').hidden = true; return; }
@@ -937,14 +992,14 @@ window.addEventListener('keydown', e => {
     if (k === 'gas') keyGas = true; else if (k === 'brake') keyBrake = true; else if (k === 'left') P.keyL = true; else P.keyR = true;
     return;
   }
-  if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') { keyClutch = true; start(); return; }
+  if (e.code === 'KeyC') { keyClutch = true; start(); return; }   // P3: C = clutch
   if (e.repeat) return;
   const a = ACT_KEY[e.code];
   if (a) { e.preventDefault(); act(a); }
 });
 window.addEventListener('keyup', e => {
   const k = KEY[e.code];
-  if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') keyClutch = false;
+  if (e.code === 'KeyC') keyClutch = false;
   if (k === 'gas') keyGas = false; else if (k === 'brake') keyBrake = false; else if (k === 'left') P.keyL = false; else if (k === 'right') P.keyR = false;
 });
 function act(a) {
@@ -965,12 +1020,16 @@ function act(a) {
   else if (a === 'LOOKC') P.look = 0;
   else if (a === 'SHOULDER') P.look = P.look < 0 ? -2 : 2;
   else if (a === 'WIPER') P.wiper = (P.wiper + 1) % 4;
+  else if (a === 'LIGHTS') { P.lights = !P.lights; applySky(); }
   else if (a === 'G_UP') shiftStep(-1);
   else if (a === 'G_DOWN') shiftStep(1);
   else if (a.startsWith('G_')) shift(a.slice(2));
 }
 document.querySelectorAll('[data-a]').forEach(b => b.addEventListener('click', () => { act(b.dataset.a); b.blur(); }));
 $('scenClose').addEventListener('click', () => { $('scen').hidden = true; });
+// P3: the GOAL message goes away on the first click, tap or key anywhere
+window.addEventListener('pointerdown', () => { $('goal').hidden = true; }, true);
+window.addEventListener('keydown', () => { $('goal').hidden = true; }, true);
 
 // steering wheel: drag it round with a finger or the mouse
 let grabA = 0, grabW = 0;
