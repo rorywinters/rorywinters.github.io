@@ -1,5 +1,12 @@
 // ==========================================================
-//  NOMAD SIM - PROGRAM 17 (browser version, Three.js)
+//  NOMAD SIM - PROGRAM 18 (browser version, Three.js)
+//  P18: LASER on/off; TOOL picker (end mills, ball mills, engraving cutters,
+//  face cutters, several sizes); a tool-length setter at the front right of
+//  the bed and a MEASURE button; PROGRAM picker: 1 Facing, 2 Contour (the
+//  Groove Block, used for the certificate), 3 Spring pass, 4 Chamfer. RUN with
+//  the wrong tool sends the head to the tool change spot. A new tool must be
+//  MEASURED before RUN, otherwise the machine doesn't know how long it is.
+//  CLOSE view keeps your angle and has two zoom steps.
 //  P17: SCORE and CERTIFICATE buttons under the views (no pop-up at the end);
 //  HOME is an awkward distance from the cross (always 0.004-0.006 left over
 //  after the 0.01 step, so the 0.001 step is needed); thinner crosses and a
@@ -27,14 +34,15 @@
 // ==========================================================
 import * as THREE from 'three';
 import { OrbitControls } from '../../assets/three/OrbitControls.js';
-import { makeCode, todayYMD } from './certcode.js?v=20261128p17';
+import { makeCode, todayYMD } from './certcode.js?v=20261128p18';
 
 const BED_TOP = 1.5, SX = 4.0, SY = 3.0, STOCK_TOP = BED_TOP + 1.0;
-const TIP_HOME = 4.0, TOOL_Y = -0.75, R_TOOL = 0.125, RES = 0.02, PAPER = 0.004;
+const TIP_HOME = 4.0, TOOL_Y = -0.75, RES = 0.02, PAPER = 0.004;
+const NOSE = TIP_HOME + 1.75;     // P18: highest spindle nose; the tip can go up to NOSE minus the tool length
 const GREEN_LO = 0.003, GREEN_HI = 0.004, YELLOW_HI = 0.006;
 const DRAG = 0.02, EPS = 1e-6, XY_OK = 0.02;   // certificate: zero XY within 0.02 in of the pencil cross
 const NX = Math.round(SX / RES) + 1, NY = Math.round(SY / RES) + 1;
-const X_MIN = -3.5, X_MAX = 3.5, Y_MIN = TOOL_Y - 2.0, Y_MAX = TOOL_Y + 2.5;
+const X_MIN = -3.5, X_MAX = 3.5, Y_MIN = TOOL_Y - 3.0, Y_MAX = TOOL_Y + 2.5;   // P18: Y reaches the tool setter at the front
 // P16: HOME is back right, near the top, but at odd thousandths that change every RESET,
 // so 1 in and 0.1 in steps alone can never land exactly on the cross.
 const HOME = [X_MAX, Y_MAX, TIP_HOME];
@@ -71,6 +79,30 @@ function bestTaps() {
   return BEST(Math.abs(HOME[0]) * 1000) + BEST(Math.abs(HOME[1]) * 1000) + z + 1;
 }
 const STEPS = { S1: 0.001, S2: 0.01, S3: 0.1, S4: 1.0 };
+// ---------- P18 tool library: L = length below the spindle nose (in) ----------
+const TOOLS = {
+  em16: { name: '1/16 in end mill', type: 'flat', d: 0.0625, L: 1.45, cut: 0.25 },
+  em8:  { name: '1/8 in end mill', type: 'flat', d: 0.125, L: 1.55, cut: 0.4 },
+  em4:  { name: '1/4 in end mill', type: 'flat', d: 0.25, L: 1.75, cut: 0.75 },
+  em2:  { name: '1/2 in end mill', type: 'flat', d: 0.5, L: 2.0, cut: 1.0 },
+  bm8:  { name: '1/8 in ball mill', type: 'ball', d: 0.125, L: 1.6, cut: 0.4 },
+  bm4:  { name: '1/4 in ball mill', type: 'ball', d: 0.25, L: 1.8, cut: 0.75 },
+  v60:  { name: '60\u00b0 engraving cutter, 1/8 in', type: 'vee', d: 0.125, L: 1.65, ang: 60 },
+  v90:  { name: '90\u00b0 engraving cutter, 1/4 in', type: 'vee', d: 0.25, L: 1.7, ang: 90 },
+  fm1:  { name: '1 in face cutter', type: 'face', d: 1.0, L: 1.3, cut: 0.3 },
+  fm15: { name: '1 1/2 in face cutter', type: 'face', d: 1.5, L: 1.35, cut: 0.3 },
+};
+const TOOL_GROUPS = [['End mills', ['em16', 'em8', 'em4', 'em2']], ['Ball mills', ['bm8', 'bm4']],
+  ['Engraving cutters', ['v60', 'v90']], ['Face cutters', ['fm1', 'fm15']]];
+const PROGRAMS = [
+  { n: 1, name: 'Facing', tool: 'fm1', what: 'skims 0.010 in off the whole top' },
+  { n: 2, name: 'Contour', tool: 'em4', what: 'the Groove Block groove: 3 laps \u00d7 2 depths (certificate)' },
+  { n: 3, name: 'Spring pass', tool: 'em4', what: 'one more pass at full depth to clean up the walls and floor' },
+  { n: 4, name: 'Chamfer', tool: 'v90', what: 'small 45\u00b0 edges on the top of both groove walls' },
+];
+const SETTER = [3.2, -3.4], SETTER_TOP = BED_TOP + 0.6;   // tool-length setter, front right of the bed
+const T = () => TOOLS[S.tool];
+const tipMax = () => NOSE - T().L;
 const MOVES = { 'X+': [1, 0, 0], 'X-': [-1, 0, 0], 'Y+': [0, 1, 0], 'Y-': [0, -1, 0], 'Z+': [0, 0, 1], 'Z-': [0, 0, -1] };
 
 // ---------- scene ----------
@@ -154,6 +186,9 @@ const sides = new THREE.Mesh(new THREE.BoxGeometry(SX, 1.0, SY),
   [MAT.alu, MAT.alu, MAT.hidden, MAT.alu, MAT.alu, MAT.alu]);
 sides.position.set(0, BED_TOP + 0.5, 0);
 bedG.add(sides);
+// P18: tool-length setter at the front right of the bed (like a BitSetter)
+cyl(0.7, 0.5, SETTER[0], SETTER[1], BED_TOP + 0.25, MAT.dark, bedG);
+cyl(0.35, 0.1, SETTER[0], SETTER[1], BED_TOP + 0.55, MAT.steel, bedG);
 // cuttable top: a grid of points every 0.02 in
 const topPos = new Float32Array(NX * NY * 3);
 for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) {
@@ -200,8 +235,28 @@ carG.add(zG);
 cyl(2, 3, 0, TOOL_Y, TIP_HOME + 3.75, MAT.motor, zG);
 cyl(2.1, 0.25, 0, TOOL_Y, TIP_HOME + 2.5, MAT.accent, zG);
 cyl(0.75, 0.5, 0, TOOL_Y, TIP_HOME + 2.0, MAT.steel, zG);
-cyl(0.25, 1.0, 0, TOOL_Y, TIP_HOME + 1.25, MAT.steel, zG);
-const flutes = cyl(0.25, 0.75, 0, TOOL_Y, TIP_HOME + 0.375, MAT.carb, zG);
+// P18: the tool is its own group, built from the tool library; its tip is at the group's origin
+const toolG = new THREE.Group();
+zG.add(toolG);
+function buildTool(t) {
+  toolG.children.slice().forEach(o => { toolG.remove(o); o.geometry.dispose(); });
+  const add = (geo, m, y) => { const o = new THREE.Mesh(geo, m); o.position.y = y; toolG.add(o); return o; };
+  const r = t.d / 2, shank = t.type === 'face' ? 0.5 : t.d < 0.25 ? 0.125 : 0.25;
+  let cut = t.cut;
+  if (t.type === 'vee') {
+    cut = r / Math.tan(t.ang / 2 * Math.PI / 180);
+    add(new THREE.ConeGeometry(r, cut, 32), MAT.carb, cut / 2).rotation.x = Math.PI;   // point down
+  } else if (t.type === 'ball') {
+    add(new THREE.SphereGeometry(r, 24, 12), MAT.carb, r);
+    add(new THREE.CylinderGeometry(r, r, cut - r, 24), MAT.carb, r + (cut - r) / 2);
+  } else add(new THREE.CylinderGeometry(r, r, cut, 32), t.type === 'face' ? MAT.steel : MAT.carb, cut / 2);
+  if (t.type === 'face') for (let k = 0; k < 4; k++) {          // 4 carbide inserts round the edge
+    const a = k * Math.PI / 2, ins = add(new THREE.BoxGeometry(0.12, 0.1, 0.12), MAT.carb, 0.05);
+    ins.position.x = (r - 0.05) * Math.cos(a); ins.position.z = (r - 0.05) * Math.sin(a);
+  }
+  add(new THREE.CylinderGeometry(shank / 2, shank / 2, t.L - cut, 24), MAT.steel, cut + (t.L - cut) / 2);
+  toolG.position.set(0, NOSE - t.L, -TOOL_Y);
+}
 
 // laser: beam under the cutter centre and a red cross on the block
 const beam = cyl(0.012, 1.0, 0, TOOL_Y, STOCK_TOP + 0.5, MAT.laser, carG);
@@ -220,6 +275,7 @@ const S = {
   // certificate checks (cleared by RESET)
   zOK: false, gouged: false, xyOff: 0, zGap: 0,
   taps: 0, best: 0, done: false,
+  laser: true, tool: 'em4', measured: true, prog: 2, job: '', toolFor: '',
 };
 newHome(); S.p = HOME.slice(); S.zero = HOME.slice(); S.best = bestTaps();
 const panel = document.getElementById('panel');
@@ -228,6 +284,11 @@ const $ = id => document.getElementById(id);
 const over = () => Math.abs(S.p[0]) <= SX / 2 && Math.abs(S.p[1]) <= SY / 2;
 const fmt = v => (v < 0 ? '-' : '+') + Math.abs(v).toFixed(3);
 function error(msg) { S.msg = msg; S.flash = 1.4; }
+// P18: the machine only knows the tip height from the last MEASURED tool length.
+// zKnown = where the machine thinks the tip is. Unmeasured longer tool = the tip is really lower.
+let knownL = 1.75;
+const zKnown = () => S.p[2] + (T().L - knownL);
+function setTool(id) { S.tool = id; buildTool(TOOLS[id]); }
 
 function setStep(key) {
   S.stepKey = key; S.step = STEPS[key];
@@ -252,15 +313,20 @@ function paperState() {
 
 function cutDisc(sx, sy, tz) {
   const zc = Math.max(tz, BED_TOP);
-  const i0 = Math.max(0, Math.ceil((sx - R_TOOL + SX / 2) / RES)), i1 = Math.min(NX - 1, Math.floor((sx + R_TOOL + SX / 2) / RES));
-  const j0 = Math.max(0, Math.ceil((sy - R_TOOL + SY / 2) / RES)), j1 = Math.min(NY - 1, Math.floor((sy + R_TOOL + SY / 2) / RES));
+  const t = T(), R = t.d / 2, tanH = t.type === 'vee' ? Math.tan(t.ang / 2 * Math.PI / 180) : 1;
+  const i0 = Math.max(0, Math.ceil((sx - R + SX / 2) / RES)), i1 = Math.min(NX - 1, Math.floor((sx + R + SX / 2) / RES));
+  const j0 = Math.max(0, Math.ceil((sy - R + SY / 2) / RES)), j1 = Math.min(NY - 1, Math.floor((sy + R + SY / 2) / RES));
   for (let j = j0; j <= j1; j++) {
     const dy = (-SY / 2 + j * RES) - sy;
     for (let i = i0; i <= i1; i++) {
       const dx = (-SX / 2 + i * RES) - sx;
-      if (dx * dx + dy * dy <= R_TOOL * R_TOOL) {
+      const r2 = dx * dx + dy * dy;
+      if (r2 <= R * R) {
+        // P18: the bottom shape of the tool: flat, ball (round) or vee (engraving cutter)
+        const rr2 = Math.sqrt(r2);
+        const zt = t.type === 'ball' ? zc + R - Math.sqrt(R * R - r2) : t.type === 'vee' ? zc + rr2 / tanH : zc;
         const k = (j * NX + i) * 3 + 1;
-        if (topPos[k] > zc) { topPos[k] = zc; topCol[k - 1] = topCol[k] = topCol[k + 1] = 0.55; topDirty = true; if (!S.running) S.gouged = true; }
+        if (topPos[k] > zt) { topPos[k] = zt; topCol[k - 1] = topCol[k] = topCol[k + 1] = 0.55; topDirty = true; if (!S.running) S.gouged = true; }
       }
     }
   }
@@ -290,7 +356,7 @@ function chips(count = 6) {
 }
 function shatter() {
   S.broken = true;
-  flutes.visible = false;
+  toolG.visible = false;
   for (let k = 0; k < 8; k++) {
     const a = rnd(0, 2 * Math.PI), r = rnd(0.25, 1.3);
     const s = debrisBox(rnd(0.05, 0.14), rnd(0.03, 0.08), 0.03, S.p[0] + r * Math.cos(a), S.p[1] + r * Math.sin(a), STOCK_TOP + 0.02, MAT.carb);
@@ -308,7 +374,7 @@ function rainBits() {
 function jog(dx, dy, dz) {
   const s = S.step, cl = (v, lo, hi) => Math.max(lo, Math.min(hi, Math.round(v * 10000) / 10000));
   const p0 = S.p.slice();
-  S.p = [cl(p0[0] + dx * s, X_MIN, X_MAX), cl(p0[1] + dy * s, Y_MIN, Y_MAX), cl(p0[2] + dz * s, BED_TOP, TIP_HOME)];
+  S.p = [cl(p0[0] + dx * s, X_MIN, X_MAX), cl(p0[1] + dy * s, Y_MIN, Y_MAX), cl(p0[2] + dz * s, BED_TOP, tipMax())];
   if (S.broken) return;
   if (dz < 0 && s >= 0.1 && over() && S.p[2] < STOCK_TOP) { shatter(); return; }
   cutMove(p0, S.p);
@@ -321,12 +387,20 @@ function jog(dx, dy, dz) {
 function startRun() {
   // P17: say what's wrong, not what to do next
   if (S.broken) return error('CANNOT RUN: CUTTER BROKEN');
+  const P = PROGRAMS[S.prog - 1];
+  if (S.tool !== P.tool) {                 // P18: wrong tool: go to the tool change spot and wait
+    goToolChange();
+    S.msg = 'TOOL CHANGE: load the ' + TOOLS[P.tool].name;
+    return;
+  }
+  if (!S.measured) return error('CANNOT RUN: TOOL NOT MEASURED');
   if (!S.zx) return error('CANNOT RUN: X NOT ZEROED');
   if (!S.zy) return error('CANNOT RUN: Y NOT ZEROED');
   if (!S.zz) return error('CANNOT RUN: Z NOT ZEROED');
   if (S.paperIn) return error('CANNOT RUN: PAPER UNDER THE CUTTER');
-  if (S.p[2] - S.zero[2] < 0.2) return error('CANNOT RUN: CUTTER TOO LOW');
+  if (zKnown() - S.zero[2] < 0.2) return error('CANNOT RUN: CUTTER TOO LOW');
   const zc = 0.2, pts = [];
+  if (S.prog === 2) {
   // P16: three laps per depth, outside wall to island, 0.125 in apart (50% stepover of the 1/4 in end mill),
   // stepping over at depth from one lap to the next
   for (const d of [-0.03125, -0.0625]) {
@@ -341,13 +415,73 @@ function startRun() {
     }
     pts.push([[end[0], end[1], zc], true]);
   }
-  S.path = pts.map(([p, r]) => [p.map((v, i) => v + S.zero[i]), r]);
+  } else if (S.prog === 1) {
+    // facing: back-and-forth rows 0.6 in apart (60% of the 1 in cutter), starting off the block
+    const d = -0.010;
+    let dir = 1;
+    pts.push([[-2.7, -1.2, zc], true]);
+    pts.push([[-2.7, -1.2, d], false]);
+    for (const y of [-1.2, -0.6, 0, 0.6, 1.2]) {
+      pts.push([[-2.7 * dir, y, d], false]);
+      pts.push([[2.7 * dir, y, d], false]);
+      dir = -dir;
+    }
+    const e = pts[pts.length - 1][0];
+    pts.push([[e[0], e[1], zc], true]);
+  } else if (S.prog === 3) {
+    // spring pass: the three laps again at full depth
+    const d = -0.0625, laps = [rr(2.75, 1.75, 0.375), rr(2.5, 1.5, 0.25), rr(2.25, 1.25, 0.125)];
+    pts.push([[laps[0][0][0], laps[0][0][1], zc], true]);
+    pts.push([[laps[0][0][0], laps[0][0][1], d], false]);
+    for (let lap of laps) for (const q of lap.concat([lap[0]])) pts.push([[q[0], q[1], d], false]);
+    pts.push([[laps[2][0][0], laps[2][0][1], zc], true]);
+  } else {
+    // chamfer: the 90 degree engraving cutter 0.020 deep along the top of both groove walls
+    const d = -0.020;
+    for (const lap of [rr(3.0, 2.0, 0.5), rr(2.0, 1.0, 0.0, 1)]) {
+      pts.push([[lap[0][0], lap[0][1], zc], true]);
+      for (const q of lap.concat([lap[0]])) pts.push([[q[0], q[1], d], false]);
+      pts.push([[lap[0][0], lap[0][1], zc], true]);
+    }
+  }
+  // path is in the machine's zero; the true tip is off by any unmeasured tool length difference
+  const off = T().L - knownL;
+  S.path = pts.map(([p, r]) => [p.map((v, i) => v + S.zero[i] - (i === 2 ? off : 0)), r]);
   // finished: lift straight up, then go back to HOME (back right, top)
   const last = S.path[S.path.length - 1][0];
-  S.path.push([[last[0], last[1], TIP_HOME], true]);
-  S.path.push([HOME.slice(), true]);
-  S.running = true;
-  S.certRun = true;
+  S.path.push([[last[0], last[1], tipMax()], true]);
+  S.path.push([[HOME[0], HOME[1], Math.min(HOME[2], tipMax())], true]);
+  S.running = true; S.job = 'program';
+  S.certRun = S.prog === 2;           // the certificate is for the Groove Block contour
+  hideHint(); hideOffer();
+}
+
+// P18: tool change spot: straight up, then front centre
+function goToolChange(then) {
+  S.path = [[[S.p[0], S.p[1], tipMax()], true], [[0, Y_MIN, tipMax()], true]];
+  S.running = true; S.job = 'toolchange'; S.after = then || null;
+  hideHint(); hideOffer();
+}
+function loadTool(id) {
+  closeBoxes();
+  if (S.running || id === S.tool) return;
+  poke(); $('goal').hidden = true; S.msg = '';
+  goToolChange(() => {
+    const nose = S.p[2] + T().L;          // the spindle stays put; the new tool's tip is somewhere else
+    setTool(id); S.measured = false;
+    S.p[2] = nose - T().L;
+    toolG.visible = true; S.broken = false;
+    S.msg = 'TOOL CHANGED: ' + T().name + ' (not measured)';
+  });
+}
+// P18: MEASURE: up, over the tool setter, down slowly until the tip touches it, then up
+function measure() {
+  const top = tipMax();
+  S.path = [[[S.p[0], S.p[1], top], true], [[SETTER[0], SETTER[1], top], true],
+    [[SETTER[0], SETTER[1], SETTER_TOP + 0.3], true], [[SETTER[0], SETTER[1], SETTER_TOP], false],
+    [[SETTER[0], SETTER[1], top], true]];
+  S.running = true; S.job = 'measure';
+  S.after = () => { knownL = T().L; S.measured = true; S.msg = 'TOOL MEASURED: ' + T().name; };
   hideHint(); hideOffer();
 }
 
@@ -357,7 +491,9 @@ function reset() {
   topDirty = true;
   S.debris.forEach(o => { bedG.remove(o); o.geometry.dispose(); });
   S.debris = []; S.rain = [];
-  flutes.visible = true;
+  toolG.visible = true;
+  // a new block and a fresh 1/4 in end mill, already measured
+  setTool('em4'); S.measured = true; knownL = T().L; S.job = ''; S.after = null;
   S.broken = S.paperIn = S.torn = S.tearShown = false;
   // a new block needs a new zero
   S.zx = S.zy = S.zz = S.zOK = S.gouged = false;
@@ -384,9 +520,13 @@ const HINTS = [
   'Press RUN. When it finishes, check SCORE and get your CERTIFICATE.',
 ];
 HINTS.push('The end mill is broken. Click RESET for a new end mill and a new block, then start again from step 1.');
+HINTS.push('This program needs a different tool. Click TOOL and pick the one shown under the readout for this program (PROGRAM shows which tool each program uses).');
+HINTS.push('The machine does not know how long this tool is. Click MEASURE: it touches the tool on the setter at the front right.');
 // Which step is the student on right now? (0-8 = the 9 steps, 9 = broken)
 function stepNow() {
   if (S.broken) return 9;
+  if (S.tool !== PROGRAMS[S.prog - 1].tool) return 10;
+  if (!S.measured) return 11;
   const dXY = Math.hypot(S.p[0], S.p[1]);
   const xyDone = S.zx && S.zy && Math.hypot(S.zero[0], S.zero[1]) <= XY_OK + EPS;
   if (!xyDone) {
@@ -401,7 +541,7 @@ function stepNow() {
     if (S.step > 0.01 + EPS) return 4;               // slow down
     return 5;                                        // use the paper
   }
-  if (S.paperIn || S.p[2] - S.zero[2] < 0.2 - EPS) return 7;  // paper out, lift up
+  if (S.paperIn || zKnown() - S.zero[2] < 0.2 - EPS) return 7;  // paper out, lift up
   return 8;                                                 // RUN
 }
 // P16: the hint shows for 5 seconds over the machine, then goes away.
@@ -441,7 +581,11 @@ function act(a) {
   poke();
   $('goal').hidden = true;                 // P17: the goal message goes away at the first action
   if (a === 'HINT') return hint();
+  if (a === 'TOOL') return openBox('toolBox');
+  if (a === 'PROG') return openBox('progBox');
   S.msg = ''; S.flash = 0;
+  if (a === 'LASER') { S.laser = !S.laser; return; }
+  if (a === 'MEASURE') return measure();
   if (a === 'RESET') reset();
   else if (a === 'RUN') startRun();
   else if (a === 'PAPER') {
@@ -451,7 +595,7 @@ function act(a) {
   else if (a === 'ZX') { S.zero[0] = S.p[0]; S.zx = true; }
   else if (a === 'ZY') { S.zero[1] = S.p[1]; S.zy = true; }
   else if (a === 'ZZ') {
-    S.zero[2] = S.p[2]; S.zz = true;
+    S.zero[2] = zKnown(); S.zz = true;
     S.zGap = S.p[2] - STOCK_TOP; S.zOK = paperState() === 'green';
   }
   else if (STEPS[a]) setStep(a);
@@ -463,13 +607,15 @@ function update() {
   // axes
   carG.position.x = S.p[0];
   bedG.position.z = -(TOOL_Y - S.p[1]);
-  zG.position.y = S.p[2] - TIP_HOME;
+  zG.position.y = S.p[2] + T().L - NOSE;     // P18: spindle nose = tip + tool length
   // laser
   const z = S.p[2], len = over() ? z - STOCK_TOP : z - BED_TOP;
-  beam.visible = len >= 0.01;
+  beam.visible = S.laser && len >= 0.01;
   beam.scale.y = Math.max(len, 0.001);
   beam.position.y = z - len / 2;
-  crossX.visible = crossY.visible = over();
+  crossX.visible = crossY.visible = S.laser && over();
+  $('info').textContent = 'Program ' + S.prog + ' ' + PROGRAMS[S.prog - 1].name + ' \u00b7 ' + T().name + (S.measured ? '' : ' (NOT MEASURED)');
+  laserBtn.classList.toggle('on', S.laser);
   // paper
   const st = paperState();
   const torn = st === 'torn';
@@ -488,7 +634,7 @@ function update() {
   // P17: only what the machine is doing (no next-step advice: that's what HINTS are for)
   if (S.broken) state = 'CUTTER BROKEN!';
   else if (S.msg) state = S.msg;
-  else if (S.running) state = 'RUNNING PROGRAM...';
+  else if (S.running) state = S.job === 'measure' ? 'MEASURING TOOL...' : S.job === 'toolchange' ? 'GOING TO TOOL CHANGE...' : 'RUNNING PROGRAM ' + S.prog + '...';
   else if (st === 'torn') state = 'PAPER TORN';
   else if (st === 'green') state = 'paper pinched (green)';
   else if (st === 'yellow') state = 'paper tight (yellow)';
@@ -499,7 +645,7 @@ function update() {
   else state = 'ready';
   $('rx').textContent = 'X ' + fmt(S.p[0] - S.zero[0]);
   $('ry').textContent = 'Y ' + fmt(S.p[1] - S.zero[1]);
-  $('rz').textContent = 'Z ' + fmt(S.p[2] - S.zero[2]);
+  $('rz').textContent = 'Z ' + fmt(zKnown() - S.zero[2]);
   $('state').textContent = state;
   $('tapText').textContent = 'taps ' + S.taps;
   return st;
@@ -532,7 +678,12 @@ function frame(now) {
       else { p1 = p.map((v, i) => v + (target[i] - v) * budget / d); budget = 0; }
       cutMove(p, p1);
       S.p = p1;
-      if (!S.path.length) { S.running = false; S.msg = 'PROGRAM DONE - back at HOME'; finished(); }
+      if (!S.path.length) {
+        S.running = false;
+        const job = S.job; S.job = '';
+        if (job === 'program') { S.msg = 'PROGRAM ' + S.prog + ' DONE'; if (S.prog === 2) finished(); }
+        else if (S.after) { const f = S.after; S.after = null; f(); }
+      }
       else if (S.path[0][1] !== rapid) budget = budget * (S.path[0][1] ? 10 / 2.5 : 2.5 / 10);
     }
   }
@@ -561,7 +712,7 @@ function frame(now) {
 // A clean run: ZERO X and ZERO Y on the pencil cross, ZERO Z with the paper pinched,
 // no cuts into the block before RUN, and the program ran to the end.
 const cert = $('cert');
-const certOpen = () => !cert.hidden || !$('scoreBox').hidden;
+const certOpen = () => !cert.hidden || !$('scoreBox').hidden || !$('toolBox').hidden || !$('progBox').hidden;
 // P17: CERTIFICATE button is grey until a clean run is done
 function certBtn() { $('certBtn').classList.toggle('ready', !!S.certReady); }
 // P17: SCORE shows hints and taps so far; accuracy and the total once the program has run
@@ -583,11 +734,27 @@ function openScore() {
   $('scoreBox').hidden = false;
 }
 $('scoreClose').addEventListener('click', () => { $('scoreBox').hidden = true; });
+// P18: TOOL and PROGRAM pickers
+function closeBoxes() { $('toolBox').hidden = $('progBox').hidden = true; }
+function openBox(id) {
+  if (id === 'toolBox') {
+    $('toolList').innerHTML = TOOL_GROUPS.map(([g, ids]) => '<div class="lbl">' + g + '</div><div class="pick">' +
+      ids.map(k => '<button class="' + (k === S.tool ? 'run' : 'grey') + '" data-tool="' + k + '">' + TOOLS[k].name + '</button>').join('') + '</div>').join('');
+    $('toolList').querySelectorAll('button').forEach(b => b.addEventListener('click', () => loadTool(b.dataset.tool)));
+  } else {
+    $('progList').innerHTML = PROGRAMS.map(P => '<button class="' + (P.n === S.prog ? 'run' : 'grey') + ' prog" data-prog="' + P.n + '"><b>' + P.n + ' \u00b7 ' + P.name +
+      '</b><span>' + P.what + '<br>Tool: ' + TOOLS[P.tool].name + '</span></button>').join('');
+    $('progList').querySelectorAll('button').forEach(b => b.addEventListener('click', () => { S.prog = +b.dataset.prog; closeBoxes(); poke(); }));
+  }
+  $(id).hidden = false;
+}
+document.querySelectorAll('.boxClose').forEach(b => b.addEventListener('click', closeBoxes));
+const laserBtn = document.querySelector('button[data-a="LASER"]');
 function whyNot() {
   S.xyOff = Math.hypot(S.zero[0], S.zero[1]);
   if (S.xyOff > XY_OK + EPS) return 'ZERO X / ZERO Y was ' + S.xyOff.toFixed(3) + ' in off the pencil cross (needs 0.020 or less)';
   if (!S.zOK) return 'ZERO Z was not set with the paper green';
-  if (S.gouged) return 'the end mill cut into the block before RUN';
+  if (S.gouged) return 'the tool cut into the block before RUN';
   return '';
 }
 // P16 scores, each out of 10
@@ -605,8 +772,8 @@ function finished() {
   const ok = S.certRun && !whyNot();
   S.certRun = false; S.done = true;
   S.final = scores();
-  if (ok) { S.msg = 'PROGRAM DONE - clean run: certificate ready'; S.certReady = true; }
-  else S.msg = 'PROGRAM DONE - no certificate: ' + whyNot();
+  if (ok) { S.msg = 'PROGRAM 2 DONE - clean run: certificate ready'; S.certReady = true; }
+  else S.msg = 'PROGRAM 2 DONE - no certificate: ' + whyNot();
   certBtn();
 }
 function openCert() {
@@ -643,11 +810,21 @@ document.querySelectorAll('.certClose').forEach(b => b.addEventListener('click',
 
 // ---------- views ----------
 const TARGET = new THREE.Vector3(0, STOCK_TOP, -TOOL_Y);
+// P18: CLOSE keeps the angle you're looking from and zooms in on the cutter in two steps
+let closeLv = 0;
 function setView(v) {
+  if (v === 'VCLOSE') {
+    closeLv = closeLv === 1 ? 2 : 1;
+    const dir = camera.position.clone().sub(controls.target).normalize();
+    controls.target.set(S.p[0], STOCK_TOP, -TOOL_Y);
+    camera.position.copy(controls.target).addScaledVector(dir, closeLv === 1 ? 3.0 : 0.9);
+    controls.update();
+    return;
+  }
+  closeLv = 0;
   controls.target.copy(TARGET);
   if (v === 'VTOP') camera.position.set(0, STOCK_TOP + 9, -TOOL_Y + 5);   // steep, from the front, so the spindle doesn't hide the laser cross
   else if (v === 'VFRONT') camera.position.set(0, STOCK_TOP + 0.5, -TOOL_Y + 12);
-  else if (v === 'VCLOSE') camera.position.set(0, STOCK_TOP + 1.1, -TOOL_Y + 0.7);   // P17: right over the crosses
   else { controls.target.set(0.5, 3, 0.5); camera.position.set(10, 12, 16); }
   controls.update();
 }
@@ -655,13 +832,13 @@ function setView(v) {
 // ---------- input ----------
 const KEYS = { ArrowRight: 'X+', ArrowLeft: 'X-', ArrowUp: 'Y+', ArrowDown: 'Y-', PageUp: 'Z+', PageDown: 'Z-',
   Digit1: 'S1', Digit2: 'S2', Digit3: 'S3', Digit4: 'S4', Numpad1: 'S1', Numpad2: 'S2', Numpad3: 'S3', Numpad4: 'S4',
-  KeyP: 'PAPER', KeyR: 'RESET', KeyT: 'VTOP', KeyF: 'VFRONT', KeyV: 'V3D', KeyC: 'VCLOSE' };
+  KeyP: 'PAPER', KeyR: 'RESET', KeyT: 'VTOP', KeyF: 'VFRONT', KeyV: 'V3D', KeyC: 'VCLOSE', KeyL: 'LASER', KeyM: 'MEASURE' };
 window.addEventListener('keydown', e => {
   if (e.ctrlKey || e.altKey || e.metaKey) return;
   if (e.code !== 'Escape' && certOpen()) return;   // typing a name or reading the score: don't jog
   if (e.code === 'Escape') {
-    if (!$('scoreBox').hidden) { $('scoreBox').hidden = true; return; }
-    if (S.running) { S.running = false; S.certRun = false; S.path = []; error('PROGRAM STOPPED'); }
+    if (!$('scoreBox').hidden || !$('toolBox').hidden || !$('progBox').hidden) { $('scoreBox').hidden = true; closeBoxes(); return; }
+    if (S.running) { S.running = false; S.certRun = false; S.path = []; S.job = ''; S.after = null; error('STOPPED'); }
     return;
   }
   const a = KEYS[e.code];
@@ -681,9 +858,10 @@ function placeHints() {
 phone.addEventListener('change', placeHints);
 placeHints();
 
+setTool('em4');
 setStep('S3');
 showHint();
 setView('V3D');
 resize();
 requestAnimationFrame(frame);
-window.NOMAD_SIM = S;   // for testing
+window.NOMAD_SIM = S; window.NOMAD_TOP = topPos;   // for testing

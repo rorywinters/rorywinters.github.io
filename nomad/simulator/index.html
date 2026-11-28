@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- NOMAD SIM - PROGRAM 17 (SCORE + CERTIFICATE buttons, GOAL message, awkward HOME, green/yellow paper, CLOSE view, neutral messages) -->
+<!-- NOMAD SIM - PROGRAM 18 (LASER, TOOL picker, MEASURE on the tool setter, PROGRAM picker 1-4, 2-step CLOSE view) -->
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nomad Simulator (P17) · Winters Innovative Solutions</title>
+<title>Nomad Simulator (P18) · Winters Innovative Solutions</title>
 <style>
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; background: #1b1d21; color: #eee;
@@ -61,6 +61,18 @@
   .srow { display: flex; justify-content: space-between; font-size: 18px; margin-top: 10px; }
   .srow.tot { font-size: 22px; border-top: 2px solid #777; padding-top: 8px; }
   .snote { font-size: 13px; color: #ccc; }
+  /* P18: machine row, info line, tool and program pickers */
+  #info { font-size: 12px; color: #ddd; margin: -2px 0 8px; }
+  button.grey.on { background: #c62020; }
+  #toolBox[hidden], #progBox[hidden] { display: none; }
+  #toolBox, #progBox { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: flex; align-items: center;
+    justify-content: center; padding: 12px; z-index: 9; }
+  #toolBox .cbox, #progBox .cbox { max-height: 92vh; overflow-y: auto; }
+  .pick { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .pick button { font-size: 14px; padding: 9px 6px; }
+  #progList { display: grid; gap: 8px; margin-top: 8px; }
+  button.prog { text-align: left; padding: 10px 12px; }
+  button.prog span { display: block; font-weight: 400; font-size: 13px; margin-top: 3px; }
   #pad { grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(3, 44px); }
   .lbl { font-size: 12px; color: #ddd; margin: 6px 0 3px; }
   #keys { font-size: 12px; color: #ddd; line-height: 1.5; }
@@ -127,9 +139,10 @@
     <div id="hint">Drag to orbit · right-drag to pan · wheel to zoom</div>
   </div>
   <div id="panel">
-    <h1>JOG &nbsp;P17</h1>
+    <h1>JOG &nbsp;P18</h1>
     <div id="readout"><div id="rx">X +0.000</div><div id="ry">Y +0.000</div><div id="rz">Z +0.000</div></div>
     <div id="state">at HOME</div>
+    <div id="info"></div>
 
     <div id="setupBox">
     <div class="lbl">Setup</div>
@@ -156,6 +169,14 @@
       <button class="step" data-a="S4">1</button>
     </div>
 
+    <div class="lbl">Machine</div>
+    <div class="row" style="grid-template-columns: repeat(4, 1fr);">
+      <button class="grey" data-a="LASER">LASER</button>
+      <button class="grey" data-a="TOOL">TOOL</button>
+      <button class="grey" data-a="MEASURE">MEASURE</button>
+      <button class="grey" data-a="PROG">PROGRAM</button>
+    </div>
+
     <div class="row" style="grid-template-columns: 1fr 1fr 1.4fr;">
       <button class="grey" data-a="RESET">RESET</button>
       <button class="hint" data-a="HINT">HINTS</button>
@@ -178,9 +199,18 @@
     <div id="keys">
       <kbd>←</kbd><kbd>→</kbd> X &nbsp; <kbd>↑</kbd><kbd>↓</kbd> Y &nbsp; <kbd>PgUp</kbd><kbd>PgDn</kbd> Z<br>
       <kbd>1</kbd>–<kbd>4</kbd> step &nbsp; <kbd>P</kbd> paper &nbsp; <kbd>R</kbd> reset &nbsp; <kbd>Esc</kbd> stop program<br>
-      <kbd>T</kbd> top &nbsp; <kbd>F</kbd> front &nbsp; <kbd>C</kbd> close &nbsp; <kbd>V</kbd> 3D view
+      <kbd>L</kbd> laser &nbsp; <kbd>M</kbd> measure tool<br>
+      <kbd>T</kbd> top &nbsp; <kbd>F</kbd> front &nbsp; <kbd>C</kbd> close (twice = closer) &nbsp; <kbd>V</kbd> 3D
     </div>
   </div>
+</div>
+<div id="toolBox" hidden>
+  <div class="cbox"><h2>Tool</h2><div id="toolList"></div>
+    <div class="cbtns" style="grid-template-columns: 1fr;"><button class="grey boxClose">Close</button></div></div>
+</div>
+<div id="progBox" hidden>
+  <div class="cbox"><h2>Program</h2><div id="progList"></div>
+    <div class="cbtns" style="grid-template-columns: 1fr;"><button class="grey boxClose">Close</button></div></div>
 </div>
 <div id="scoreBox" hidden>
   <div class="cbox"><div id="scoreBody"></div>
@@ -222,6 +252,6 @@
     </div>
   </div>
 </div>
-<script type="module" src="sim.js?v=20261128p17"></script>
+<script type="module" src="sim.js?v=20261128p18"></script>
 </body>
 </html>

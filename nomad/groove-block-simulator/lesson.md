@@ -35,7 +35,10 @@ You practise setting zero and running the Groove Block on a pretend Nomad in you
 | **Accuracy** | How close your ZERO X and ZERO Y are to the pencil cross. Each thousandth of an inch off (X and Y added up) takes 1 point off. |
 | **Taps** | How many times you pressed a jog key or button. Fewer is better: big steps first, then small ones. Changing the step size doesn't count. |
 | **Stepover** | How far the end mill moves sideways between laps. 50% of a 1/4 in end mill is 0.125 in. Smaller stepover = more laps and a smoother finish. |
-| **Laser cross** | A red cross under the cutter that shows where its centre is. The real Nomad doesn't have one: it's a helper in the simulator. |
+| **Laser cross** | A red cross under the cutter that shows where its centre is. The real Nomad doesn't have one: it's a helper in the simulator. The **LASER** button turns it on and off, so you can practise lining up by eye. |
+| **Tool setter** | The small round pad at the front right of the bed. **MEASURE** touches the tool on it so the machine knows how long the tool is (the real Nomad's is called a BitSetter). |
+| **Tool change** | Swapping the cutter. A new tool is a different length, so it must be **MEASURED** before you **RUN**. Your zero stays good. |
+| **Program** | The cutting job. 1 Facing, 2 Contour (the Groove Block groove), 3 Spring pass (a clean-up pass at full depth), 4 Chamfer. Each one needs its own tool. |
 
 | Colour | Meaning |
 | --- | --- |
@@ -56,13 +59,14 @@ You practise setting zero and running the Groove Block on a pretend Nomad in you
 | **HINTS button** | The yellow button between **RESET** and **RUN**. The hint shows in a pale yellow box at the top of the machine for 5 seconds. If you stop for 15 seconds, the box offers a hint: click **HINTS −1** to take it, or **✕** to close it |
 | **Tap count** | Right side of the **Jog** label, above the jog buttons: **taps 0** |
 | **Setup buttons (phone)** | On a phone, **PAPER** and the **ZERO** buttons sit at the very top of the page, under the Lessons link line |
-| **View buttons** | Near the bottom of the jog panel: **Top**, **Front**, **Close**, **3D**. **Close** looks right down on the crosses so you can see a thousandth |
+| **View buttons** | Near the bottom of the jog panel: **Top**, **Front**, **Close**, **3D**. **Close** zooms in on the cutter from the angle you're already looking from: press it once to come in, twice to come in really close |
+| **Machine buttons** | Above **RESET**, **HINTS** and **RUN**: **LASER** (red when on), **TOOL**, **MEASURE**, **PROGRAM**. The line under the setup row shows the program and the tool that's loaded |
 | **SCORE** and **CERTIFICATE** | Under the view buttons. **SCORE** shows your hints and taps so far, and all three scores after the program runs. **CERTIFICATE** turns gold after a clean run |
 | **Key list** | The very bottom of the jog panel |
 
 ```brief
 Part 1 · Open the simulator
-1A · Open it | Open the Nomad Simulator link | Machine on the left · jog panel on the right · JOG P17
+1A · Open it | Open the Nomad Simulator link | Machine on the left · jog panel on the right · JOG P18
 1B · Try the controls | Click the machine once · press ← | Spindle moves · red laser line follows it
 Part 2 · Touch down
 2A · Over the cross | Starts at HOME (back right, top) · step 1 in (key 4) → 0.1 → 0.01 → 0.001 | Red laser cross exactly on the pencil cross (X and Y off 0.000) · ZERO X · ZERO Y
@@ -74,6 +78,7 @@ Part 4 · Get your certificate
 4A · Certificate | SCORE to see your scores · CERTIFICATE (gold after a clean run) → type your name · Make my certificate | Hints + Accuracy + Taps, each /10 = /30 · Save as PDF / Print · hand it in
 Extra · Finished early? (optional)
 Break it on purpose | RUN without lifting · Page Down with step 1 | Read the red panel · RESET
+Whole job | PROGRAM 1 → RUN → TOOL → MEASURE → RUN · then 2, 3, 4 | Facing · contour · spring pass · chamfer
 ```
 
 ## Part 1 · Open the simulator
@@ -83,10 +88,10 @@ Break it on purpose | RUN without lifting · Page Down with step 1 | Read the re
 | Item | Value |
 | --- | --- |
 | Link | [Nomad Simulator](../simulator/) |
-| Title on the panel | **JOG P17** |
+| Title on the panel | **JOG P18** |
 
 1. Click the [Nomad Simulator](../simulator/) link. A new page opens with the machine on the left and the grey jog panel on the right.
-2. Check the top of the jog panel says **JOG P17**, and the message box says **at HOME**. A **GOAL** message sits across the machine. It goes away when you press your first key.
+2. Check the top of the jog panel says **JOG P18**, and the message box says **at HOME**. A **GOAL** message sits across the machine. It goes away when you press your first key.
 3. Drag on the machine with the left mouse button. The view orbits round. Roll the mouse wheel to zoom in and out.
 
 **Quick notes:** If the page stays black, press **Ctrl+F5** to reload it. On a small screen the jog panel moves under the machine: scroll down to reach it.
@@ -115,12 +120,16 @@ Break it on purpose | RUN without lifting · Page Down with step 1 | Read the re
 | | **HINTS** | Shows what to do for the step you're on, for 5 seconds. Each different hint costs 1 point |
 | | **RUN** | Runs the Groove Block program, then goes back to HOME |
 | **R** | **RESET** | New block and new end mill, paper put away |
-| **T** / **F** / **C** / **V** | **Top** / **Front** / **Close** / **3D** | Changes the view |
+| **T** / **F** / **C** / **V** | **Top** / **Front** / **Close** / **3D** | Changes the view. **Close** twice comes in closer |
+| **L** | **LASER** | Laser on / off |
+| | **TOOL** | Picks a tool. The head goes up and to the front for the change |
+| **M** | **MEASURE** | Measures the tool on the tool setter |
+| | **PROGRAM** | Picks program 1, 2, 3 or 4 |
 | | **SCORE** | Shows your scores |
 | | **CERTIFICATE** | Makes your certificate after a clean run |
 | **Esc** | | Stops a running program |
 
-- [ ] The machine is on the left and the jog panel says **JOG P17**
+- [ ] The machine is on the left and the jog panel says **JOG P18**
 - [ ] The arrow keys and the green buttons both move the machine
 - [ ] A red laser line follows the end mill (the red cross shows once it's over the block)
 
@@ -138,7 +147,7 @@ Break it on purpose | RUN without lifting · Page Down with step 1 | Read the re
 
 1. Look at the top of the block. The thin **black cross** is the pencil cross, corner to corner like on the real block: the centre. The **red lines** around it show where the groove will go.
 2. The machine starts at **home**: the end mill is in the back right corner, near the top, and the panel says **at HOME**. X, Y and Z all read **0.000** at home, so every move from here reads negative until you zero. Press **4**, then use **←** and **↓** to bring the end mill over the block. The **red laser cross** appears on the block as soon as the end mill is over it. Keep going until the red cross is near the black pencil cross.
-3. Press **3**, then **2**, then **1**, and nudge with the arrow keys until the red cross sits right on the black cross. Press **C** (or click **Close**) to look right down on the crosses: at this zoom you can see a thousandth. Then **V** to go back to 3D. Home moves a few thousandths every **RESET**, so you always need the small steps to get it exact.
+3. Press **3**, then **2**, then **1**, and nudge with the arrow keys until the red cross sits right on the black cross. Click **Top**, then press **C** twice (or click **Close** twice) to zoom right in on the crosses: at this zoom you can see a thousandth. Then **V** to go back to 3D. Home moves a few thousandths every **RESET**, so you always need the small steps to get it exact.
 4. Click **ZERO X** on the jog panel. The X number at the top of the panel changes to **+0.000**.
 5. Click **ZERO Y**. The Y number changes to **+0.000**.
 
@@ -229,6 +238,8 @@ Optional. Make the mistakes on purpose, so you know what they look like before y
 - **Forget to lift:** click **RESET**, zero again, and click **RUN** while the paper is still in or the end mill is still on the block. Read the red flashing panel. What does it tell you to do?
 - **Too fast near the block:** press **4** (1 in steps) and **Page Down** over the block. Watch what happens to the end mill. Click **RESET** for a new one.
 - **Bad zero:** set **ZERO X** and **ZERO Y** with the laser cross half an inch off the pencil cross, then run. Where does the groove land?
+- **No laser:** press **L** to turn the laser off, and line up on the pencil cross by eye with **Close** view, like on the real Nomad.
+- **The whole job:** after zeroing, click **PROGRAM** and pick **1 · Facing**, then **RUN**. The head goes to the front for a tool change. Click **TOOL**, pick the tool the message asks for, click **MEASURE**, then **RUN**. Do the same for **2 Contour**, **3 Spring pass** and **4 Chamfer**. What happens if you **RUN** before you **MEASURE**?
 
 ## Troubleshooting
 
@@ -244,7 +255,9 @@ Optional. Make the mistakes on purpose, so you know what they look like before y
 | The groove is in the wrong place | X and Y zero weren't on the pencil cross. Click **RESET**, line the red laser cross up again, and zero again. |
 | The program finished but the **CERTIFICATE** button stayed grey | Read the message box or click **SCORE**: it says why. Common ones: zero X or Y too far off the cross, ZERO Z clicked without the paper green, or the end mill nicked the block before RUN. **RESET**, zero again, run again. |
 | I closed the certificate by mistake | Click **CERTIFICATE** again. It works until you press **RESET**. |
-| I can't see the red cross from the top | Use **Close** view (**C**): it looks right down on the crosses from just in front of the end mill. |
+| I can't see the red cross from the top | Click **Top**, then **Close** twice (**C C**): it zooms in on the crosses from that angle. Check **LASER** is red (on). |
+| The panel says **TOOL CHANGE: load the ...** | The program you picked needs a different tool. Click **TOOL**, pick that one, click **MEASURE**, then **RUN**. |
+| The panel says **CANNOT RUN: TOOL NOT MEASURED** | Click **MEASURE**. The head touches the tool on the setter at the front right, then **RUN**. |
 | My certificate is less than 30 / 30 | Read the three scores. Hints: do it without **HINTS**. Accuracy: finish lining up with the 0.001 step (key **1**). Taps: big steps first, then small, no back and forth. **RESET** and try again. |
 | A hint box popped up when I wasn't stuck | It comes up after 15 seconds with no taps. Click **✕** to close it. It doesn't cost anything unless you click **HINTS −1**. |
 | I'm stuck and don't know the next step | Click **HINTS**. It looks at where you are and tells you what to do next. It costs 1 point, so try first. |
