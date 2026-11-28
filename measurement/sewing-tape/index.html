@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<!-- MEASUREMENT LAB - SEWING TAPE MEASURE - V1 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<title>Measurement Lab — Sewing tape measure (V1)</title>
+<link rel="stylesheet" href="../common/lab.css?v=1">
+</head>
+<body>
+<div class="top">
+  <h1><a href="../" style="color:inherit;text-decoration:none">Measurement Lab</a></h1>
+  <select id="toolNav" class="toolnav" aria-label="Measuring tool">
+    <option value="../ruler/">Ruler · cm and inches (Gr 7–8)</option>
+    <option value="../building-tape/">Building tape measure (Gr 7–8)</option>
+    <option value="../sewing-tape/" selected>Sewing tape measure (Gr 7–8)</option>
+    <option value="../graduated-cylinder/">Graduated cylinder (Gr 7–8)</option>
+    <option value="../vernier-caliper/">Vernier caliper · 0.1 mm</option>
+  </select>
+  <select id="objectSel" aria-label="Object to measure"></select>
+  <span class="chip" id="gradeChip">Grade 7–8</span>
+  <span class="spacer"></span>
+  <span class="chip" id="scoreChip">Score 0 / 10</span>
+</div>
+<main>
+  <div class="stagewrap">
+    <svg id="stage" role="img" aria-label="A soft sewing tape wrapped around a round object, with a zoomed-in strip showing where the 0 end meets the tape. Drag to move the view; scroll or pinch to zoom." xmlns="http://www.w3.org/2000/svg"></svg>
+    <div class="overlay r"><span id="zoomLbl" class="chip">×1.0</span></div>
+  </div>
+  <div class="bar">
+    <div class="group" id="views" role="group" aria-label="View"><span class="lbl">View</span></div>
+
+  </div>
+  <div class="card">
+    <div class="answer">
+      <span class="task" id="task">Object 1 of 10</span>
+      <label for="answer" style="position:absolute;left:-9999px">Your reading</label>
+      <input id="answer" autocomplete="off" inputmode="decimal" aria-describedby="feedback">
+      <span id="unit"></span>
+      <button id="check" class="primary">Check</button>
+      <button id="next" disabled>Next object ▶</button>
+      <button id="kpToggle" aria-pressed="false">Keypad</button>
+      <span id="feedback" aria-live="polite"></span>
+    </div>
+    <div id="keypad" class="keypad hidden" style="margin-top:6px"></div>
+    <div id="breakdown" class="hidden"></div>
+    <div id="summary" class="hidden" style="margin-top:6px"></div>
+    <details style="margin-top:6px">
+      <summary>How to read a sewing tape around something round</summary>
+      <ol style="margin:6px 0 0;padding-left:20px;line-height:1.6">
+        <li>Wrap the soft tape once around the object, snug but not squeezing.</li>
+        <li>The <b>0 end</b> (with the metal tip) lies on top of the tape where the two ends meet. Use <em>Close-up where the ends meet</em>.</li>
+        <li>Read the tape <b>underneath</b>, right at the end of the metal tip. Find the last whole centimetre, then count the millimetre lines past it.</li>
+        <li>12 lines past 22 cm doesn't happen: 10 mm = 1 cm. 22 cm and 4 mm is <b>22.4 cm</b>.</li>
+        <li>The distance around a round object is called its <b>circumference</b>.</li>
+      </ol>
+    </details>
+  </div>
+</main>
+<footer>V1 · Soft sewing tape in centimetres. Grade 7–8: cm to 0.1 cm. The picture is not to scale; read the zoomed-in strip. The reading is never shown until you answer.</footer>
+<script src="../common/lab.js?v=1"></script>
+<script>
+// ==========================================================
+//  MEASUREMENT LAB - SEWING TAPE MEASURE - V1, grade 7–8
+//  Wrap the soft tape around a round object; read the number
+//  where the 0 end (metal tip) meets the tape.
+//  Grade 7–8: answer in cm to 0.1 cm (millimetre lines).
+// ==========================================================
+const { H } = MLab;
+const U = 40;                       // px per cm on the zoomed strip
+const ST = 0, SH = 60;              // strip (lower layer) top and height
+const PY = -560;                    // top of the picture
+const OBJ = [
+  { name: 'Soup can', min: 20.5, max: 23.5, shape: 'cyl', w: 200, h: 260, fill: '#c9cdd2', band: '#d33', label: 'SOUP' },
+  { name: 'Glass jar', min: 25, max: 33, shape: 'cyl', w: 230, h: 300, fill: '#cfe6ee', band: '#e3e7ea' },
+  { name: 'Water bottle', min: 21, max: 25, shape: 'bottle', w: 170, h: 340, fill: '#7fb8e6' },
+  { name: 'Wrist', min: 14, max: 19, shape: 'arm', w: 150, h: 300, fill: '#e2b48f' },
+  { name: 'Head', min: 52, max: 58, shape: 'ball', w: 260, h: 300, fill: '#c49a74' },
+  { name: 'Mug', min: 26, max: 30, shape: 'mug', w: 210, h: 230, fill: '#3d7bb8' },
+  { name: 'Cardboard tube', min: 13, max: 16, shape: 'cyl', w: 130, h: 320, fill: '#c69b63' },
+  { name: 'Flower pot', min: 45, max: 60, shape: 'pot', w: 280, h: 260, fill: '#c0643a' },
+  { name: 'Soccer ball', min: 68, max: 70, shape: 'ball', w: 280, h: 280, fill: '#f4f4f4' },
+  { name: 'Tree branch', min: 15, max: 30, shape: 'cyl', w: 160, h: 340, fill: '#7a5636', band: '#5e412a' },
+];
+function makeRound() {
+  return H.shuffle(OBJ.slice()).map(o => ({ name: o.name, o,
+    key: Math.round(H.rnd(o.min, o.max) * 10),               // millimetres
+    ask: 'distance around it in centimetres, to 0.1 cm (where the 0 end meets the tape)' }));
+}
+function picture(g, o) {
+  const w = o.w, h = o.h, x0 = -w / 2, y0 = PY + (380 - h) / 2, ell = w * 0.16;
+  const st = { fill: o.fill, stroke: '#3a4650', 'stroke-width': 2 };
+  if (o.shape === 'ball') H.el('ellipse', Object.assign({ cx: 0, cy: y0 + h / 2, rx: w / 2, ry: h / 2 }, st), g);
+  else if (o.shape === 'bottle') {
+    H.el('path', Object.assign({ d: `M${x0},${y0 + 90} Q${x0},${y0 + 50} ${-w * .2},${y0 + 36} L${-w * .2},${y0} L${w * .2},${y0} L${w * .2},${y0 + 36} Q${w / 2},${y0 + 50} ${w / 2},${y0 + 90} L${w / 2},${y0 + h - 10} Q${w / 2},${y0 + h} ${w / 2 - 10},${y0 + h} L${x0 + 10},${y0 + h} Q${x0},${y0 + h} ${x0},${y0 + h - 10} Z` }, st), g);
+    H.rect(-w * .2 - 4, y0 - 18, w * .4 + 8, 22, { fill: '#1f5f9e', stroke: '#3a4650', 'stroke-width': 2, rx: 3 }, g);
+  } else if (o.shape === 'pot') H.el('path', Object.assign({ d: `M${x0},${y0} L${w / 2},${y0} L${w * .38},${y0 + h} L${-w * .38},${y0 + h} Z` }, st), g);
+  else {
+    H.rect(x0, y0, w, h, st, g);
+    H.el('ellipse', Object.assign({ cx: 0, cy: y0, rx: w / 2, ry: ell }, st, { fill: o.shape === 'arm' ? o.fill : '#eef1f3' }), g);
+    if (o.shape === 'mug') H.el('path', { d: `M${w / 2},${y0 + 50} C${w / 2 + 80},${y0 + 50} ${w / 2 + 80},${y0 + h - 60} ${w / 2},${y0 + h - 60}`, fill: 'none', stroke: o.fill, 'stroke-width': 18 }, g);
+    if (o.shape === 'arm') H.el('path', { d: `M${x0 - 10},${y0 + h} q${-30},40 ${-10},80 M${w / 2 + 10},${y0 + h} q30,40 10,80`, fill: 'none', stroke: '#3a4650', 'stroke-width': 2 }, g);
+  }
+  if (o.label) { H.rect(x0, y0 + h * .25, w, h * .5, { fill: o.band, stroke: '#3a4650', 'stroke-width': 1 }, g);
+    H.txt(0, y0 + h * .75 - 12, o.label, { 'font-size': 26, 'font-weight': 700, 'text-anchor': 'middle', fill: '#fff' }, g); }
+  // the tape around the middle, ends meeting at the front
+  const by = y0 + h / 2 - 12, bw = o.shape === 'pot' ? w * .88 : w;
+  H.el('path', { d: `M${-bw / 2},${by} Q0,${by + 22} ${bw / 2},${by} L${bw / 2},${by + 26} Q0,${by + 48} ${-bw / 2},${by + 26} Z`, fill: '#fbe98a', stroke: '#a38d1c', 'stroke-width': 1.5 }, g);
+  for (let k = -bw / 2 + 8; k < bw / 2; k += 10) { const yy = by + 22 * (1 - (2 * k / bw) ** 2); H.line(k, yy, k, yy + 6, { 'stroke-width': .8 }, g); }
+  H.rect(-6, by + 12, 12, 30, { fill: '#b6bec5', stroke: '#4c565e', 'stroke-width': 1.2, rx: 2 }, g);   // metal tip at the front
+  H.el('circle', { cx: 0, cy: by + 28, r: 34, fill: 'none', stroke: '#0f6aa6', 'stroke-width': 3 }, g);
+  H.el('path', { d: `M0,${by + 62} L0,${ST - 40}`, stroke: '#0f6aa6', 'stroke-width': 3, 'stroke-dasharray': '8 6', fill: 'none' }, g);
+  H.txt(12, ST - 52, 'Where the ends meet (zoomed in)', { 'font-size': 20, fill: '#0f6aa6', 'font-weight': 700 }, g);
+}
+function strip(g, it, revealed) {
+  const R = it.key / 10, x = v => (v - R) * U, lo = R - 8, hi = R + 8;
+  // lower layer: the tape further round, numbered up to R and past it
+  H.rect(x(lo), ST, x(hi) - x(lo), SH, { fill: '#fbe98a', stroke: '#a38d1c', 'stroke-width': 1.5 }, g);
+  for (let mm = Math.ceil(lo * 10); mm <= hi * 10; mm++) {
+    const cm = mm % 10 === 0, L = cm ? 20 : mm % 5 === 0 ? 14 : 8, xx = x(mm / 10);
+    const cls = revealed ? (mm === it.key ? 'hl' : mm === Math.floor(it.key / 10) * 10 ? 'hl0' : '') : '';
+    H.line(xx, ST, xx, ST + L, { class: 'tick ' + cls, 'stroke-width': cm ? 1.5 : 1 }, g);
+    if (cm) H.txt(xx, ST + 35, String(mm / 10), { 'font-size': 15, 'text-anchor': 'middle', 'font-weight': 700 }, g);
+  }
+  // upper layer: the 0 end lying on top, coming from the left, ending at the reading
+  H.rect(x(lo) - 4, ST + 40, -x(lo) + 4, SH + 6, { fill: '#000', opacity: .12 }, g);
+  H.rect(x(lo), ST + 38, -x(lo), SH, { fill: '#fdf3b8', stroke: '#a38d1c', 'stroke-width': 1.5 }, g);
+  for (let mm = 0; mm <= (R - lo) * 10; mm++) {
+    const xx = -mm / 10 * U, L = mm % 10 === 0 ? 20 : mm % 5 === 0 ? 14 : 8;
+    if (mm) H.line(xx, ST + 38 + SH, xx, ST + 38 + SH - L, { class: 'tick', 'stroke-width': mm % 10 ? 1 : 1.5 }, g);
+    if (mm % 10 === 0 && mm) H.txt(xx, ST + 38 + SH - 26, String(mm / 10), { 'font-size': 15, 'text-anchor': 'middle', 'font-weight': 700, transform: `rotate(180 ${xx} ${ST + 38 + SH - 31})` }, g);
+  }
+  H.rect(-0.55 * U, ST + 38, 0.55 * U, SH, { fill: '#b6bec5', stroke: '#4c565e', 'stroke-width': 1.5, rx: 2 }, g);   // metal tip, 0 at its end
+  H.txt(-0.28 * U, ST + 38 + SH / 2 + 5, '0', { 'font-size': 14, 'text-anchor': 'middle', 'font-weight': 700 }, g);
+  if (revealed) H.line(0, ST - 12, 0, ST + SH + 50, { stroke: '#c2410c', 'stroke-width': 1.6, 'stroke-dasharray': '4 3' }, g);
+  H.txt(x(lo) + 6, ST + SH + 62, '← the 0 end (metal tip) lies on top', { 'font-size': 14, fill: '#5a6b78' }, g);
+}
+function draw(g, it, revealed) { picture(g, it.o); strip(g, it, revealed); }
+function parse(raw) {
+  if (!/^\d+(\.\d+)?$/.test(raw)) return { err: 'Use digits and a decimal point only, for example 22.4' };
+  if ((raw.split('.')[1] || '').length > 1) return { err: 'This tape reads to 0.1 cm (1 mm), so give one decimal place at most.' };
+  return { key: Math.round(Number(raw) * 10) };
+}
+function hint(a, w) {
+  return Math.floor(a / 10) !== Math.floor(w / 10)
+    ? 'Check the whole centimetres: the last number on the tape at or just left of the metal tip\'s end. It may be partly under the tip.'
+    : 'The whole centimetres are right. Count the millimetre lines from that number up to the end of the metal tip.';
+}
+const format = it => (it.key / 10).toFixed(1) + ' cm';
+function breakdown(it) {
+  const c = Math.floor(it.key / 10), m = it.key % 10;
+  return `The end of the metal tip is <span class="v">${m} mm</span> past the <span class="m">${c} cm</span> line → <b>${c} + ${(m / 10).toFixed(1)} = ${(it.key / 10).toFixed(1)} cm</b> around.`;
+}
+const views = [
+  { id: 'whole', label: 'Whole picture', short: 'Whole', box: () => [-8 * U - 20, PY - 30, 8 * U + 20, ST + SH + 80] },
+  { id: 'end', label: 'Close-up where the ends meet', short: 'Close-up', box: (it, n) => { const w = (n ? 3.6 : 6) * U; return [-w / 2, ST - 20, w / 2, ST + SH + 50]; } },
+];
+MLab.start({ views, makeRound, draw, parse, hint, format, breakdown,
+  unit: () => 'cm', placeholder: () => 'e.g. 22.4' });
+
+</script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<!-- MEASUREMENT LAB - GRADUATED CYLINDER - V1 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<title>Measurement Lab — Graduated cylinder (V1)</title>
+<link rel="stylesheet" href="../common/lab.css?v=1">
+</head>
+<body>
+<div class="top">
+  <h1><a href="../" style="color:inherit;text-decoration:none">Measurement Lab</a></h1>
+  <select id="toolNav" class="toolnav" aria-label="Measuring tool">
+    <option value="../ruler/">Ruler · cm and inches (Gr 7–8)</option>
+    <option value="../building-tape/">Building tape measure (Gr 7–8)</option>
+    <option value="../sewing-tape/">Sewing tape measure (Gr 7–8)</option>
+    <option value="../graduated-cylinder/" selected>Graduated cylinder (Gr 7–8)</option>
+    <option value="../vernier-caliper/">Vernier caliper · 0.1 mm</option>
+  </select>
+  <select id="objectSel" aria-label="Object to measure"></select>
+  <span class="chip" id="gradeChip">Grade 7–8</span>
+  <span class="spacer"></span>
+  <span class="chip" id="scoreChip">Score 0 / 10</span>
+</div>
+<main>
+  <div class="stagewrap">
+    <svg id="stage" role="img" aria-label="A graduated cylinder with coloured liquid. Read the volume at the bottom of the meniscus. Drag to move the view; scroll or pinch to zoom." xmlns="http://www.w3.org/2000/svg"></svg>
+    <div class="overlay r"><span id="zoomLbl" class="chip">×1.0</span></div>
+  </div>
+  <div class="bar">
+    <div class="group" id="views" role="group" aria-label="View"><span class="lbl">View</span></div>
+
+  </div>
+  <div class="card">
+    <div class="answer">
+      <span class="task" id="task">Object 1 of 10</span>
+      <label for="answer" style="position:absolute;left:-9999px">Your reading</label>
+      <input id="answer" autocomplete="off" inputmode="decimal" aria-describedby="feedback">
+      <span id="unit"></span>
+      <button id="check" class="primary">Check</button>
+      <button id="next" disabled>Next object ▶</button>
+      <button id="kpToggle" aria-pressed="false">Keypad</button>
+      <span id="feedback" aria-live="polite"></span>
+    </div>
+    <div id="keypad" class="keypad hidden" style="margin-top:6px"></div>
+    <div id="breakdown" class="hidden"></div>
+    <div id="summary" class="hidden" style="margin-top:6px"></div>
+    <details style="margin-top:6px">
+      <summary>How to read a graduated cylinder</summary>
+      <ol style="margin:6px 0 0;padding-left:20px;line-height:1.6">
+        <li>Water curves down in the middle. This curve is the <b>meniscus</b>. Always read at the <b>bottom</b> of the curve.</li>
+        <li>Get your eye level with the liquid (<em>Eye level at the meniscus</em>). Looking from above or below gives a wrong reading.</li>
+        <li>Check what the numbers go up by. On the 100 mL cylinder they go up by 10; on the 50 mL cylinder, by 5. Every small line is 1 mL.</li>
+        <li>Find the last numbered line below the meniscus, then count the 1 mL lines up to it: 30 and 6 lines is <b>36 mL</b>.</li>
+      </ol>
+    </details>
+  </div>
+</main>
+<footer>V1 · 50 mL and 100 mL cylinders with 1 mL lines. Grade 7–8: nearest whole mL at the bottom of the meniscus. The reading is never shown until you answer.</footer>
+<script src="../common/lab.js?v=1"></script>
+<script>
+// ==========================================================
+//  MEASUREMENT LAB - GRADUATED CYLINDER - V1, grade 7–8
+//  100 mL (numbers every 10) or 50 mL (numbers every 5)
+//  cylinders with 1 mL lines. Read at the bottom of the
+//  meniscus. Grade 7–8: answer to the nearest whole mL.
+// ==========================================================
+const { H } = MLab;
+const SCALE_PX = 600, W = 128, X0 = -W / 2;
+const LIQ = [
+  ['Water (blue dye)', '#4f9fe0'], ['Salt water', '#a9d6f2'], ['Grape juice', '#6b2b6e'], ['Green dye water', '#4caf6a'],
+  ['Vinegar', '#f2ecd0'], ['Lemonade', '#f2e27a'], ['Red dye water', '#d9534f'], ['Apple juice', '#e0a33c'],
+  ['Tea', '#a86b32'], ['Sports drink', '#5bc0de'],
+];
+function makeRound() {
+  return H.shuffle(LIQ.slice()).map(([name, colour]) => {
+    const cap = Math.random() < .5 ? 100 : 50;
+    const key = Math.round(H.rnd(cap * .08, cap * .95));
+    return { name, colour, cap, key, ask: `volume in a ${cap} mL cylinder, to the nearest mL (bottom of the meniscus)` };
+  });
+}
+const Y = (it, v) => -v * SCALE_PX / it.cap;
+function draw(g, it, revealed) {
+  const top = Y(it, it.cap) - 70, k = SCALE_PX / it.cap, numEvery = it.cap === 100 ? 10 : 5;
+  const defs = H.el('defs', {}, g);
+  H.grad(defs, 'glass', [[0, '#cfdde6'], [.15, '#f7fbfd'], [.5, '#ffffff'], [.85, '#eaf2f7'], [1, '#c3d3de']], 1, 0);
+  // base and glass tube
+  H.el('path', { d: `M${X0 - 70},40 L${-X0 + 70},40 L${-X0 + 40},12 L${X0 - 40},12 Z`, fill: '#cdd9e1', stroke: '#6d8392', 'stroke-width': 2 }, g);
+  H.rect(X0, top, W, -top + 12, { fill: 'url(#glass)', stroke: '#6d8392', 'stroke-width': 2.5 }, g);
+  H.el('path', { d: `M${-X0 - 4},${top} L${-X0 + 16},${top - 14} L${-X0 + 16},${top + 4}`, fill: 'none', stroke: '#6d8392', 'stroke-width': 2.5 }, g);   // spout
+  // liquid with a concave meniscus (lowest in the middle)
+  const yv = Y(it, it.key), m = Math.max(7, 1.3 * k);
+  H.el('path', { d: `M${X0 + 2},${yv - m} Q${X0 + 8},${yv} 0,${yv} Q${-X0 - 8},${yv} ${-X0 - 2},${yv - m} L${-X0 - 2},10 L${X0 + 2},10 Z`, fill: it.colour, opacity: .78 }, g);
+  H.el('path', { d: `M${X0 + 2},${yv - m} Q${X0 + 8},${yv} 0,${yv} Q${-X0 - 8},${yv} ${-X0 - 2},${yv - m}`, fill: 'none', stroke: '#1d2b36', 'stroke-width': 1.6, opacity: .7 }, g);
+  // graduations on the glass (left side), numbers beside the long lines
+  for (let v = 0; v <= it.cap; v++) {
+    const y = Y(it, v), big = v % numEvery === 0, mid = !big && v % (numEvery / 2 === 2.5 ? 5 : 5) === 0;
+    const L = big ? 56 : mid ? 36 : 20;
+    const cls = revealed ? (v === it.key ? 'hl' : v === Math.floor(it.key / numEvery) * numEvery ? 'hl0' : '') : '';
+    if (v) H.line(X0 + 4, y, X0 + 4 + L, y, { class: 'tick ' + cls, 'stroke-width': big ? 1.8 : 1.1 }, g);
+    if (big && v) H.txt(X0 + 4 + L + 6, y + 6, String(v), { 'font-size': 17, 'font-weight': 700 }, g);
+  }
+  H.txt(-X0 - 8, top + 34, 'mL', { 'font-size': 15, 'text-anchor': 'end', fill: '#31424e' }, g);
+  H.txt(-X0 - 8, top + 52, it.cap + ' mL', { 'font-size': 12, 'text-anchor': 'end', fill: '#5a6b78' }, g);
+  if (revealed) H.line(X0 - 30, yv, -X0 + 30, yv, { stroke: '#c2410c', 'stroke-width': 1.6, 'stroke-dasharray': '4 3' }, g);
+  // eye-level marker
+  if (revealed) { const ex = -X0 + 46;
+    H.el('path', { d: `M${ex - 16},${yv} Q${ex},${yv - 12} ${ex + 16},${yv} Q${ex},${yv + 12} ${ex - 16},${yv} Z`, fill: '#fff', stroke: '#1d2b36', 'stroke-width': 1.6 }, g);
+    H.el('circle', { cx: ex - 2, cy: yv, r: 5, fill: '#1d2b36' }, g); }
+}
+function parse(raw) {
+  if (!/^\d+(\.0+)?$/.test(raw)) return /^\d+\.\d+$/.test(raw) ? { err: 'Read to the nearest whole millilitre: no decimal.' } : { err: 'Use digits only, for example 36' };
+  return { key: Math.round(Number(raw)) };
+}
+function hint(a, w, it) {
+  const n = it.cap === 100 ? 10 : 5;
+  if (a > w && a - w <= 2) return 'Read at the bottom of the curved surface (the meniscus), not where the liquid climbs the glass.';
+  if (Math.floor(a / n) !== Math.floor(w / n)) return `Check the last numbered line below the bottom of the meniscus. On this cylinder the numbers go up by ${n}.`;
+  return 'The numbered line is right. Count the 1 mL lines up from it to the bottom of the meniscus.';
+}
+const format = it => it.key + ' mL';
+function breakdown(it) {
+  const n = it.cap === 100 ? 10 : 5, base = Math.floor(it.key / n) * n, d = it.key - base;
+  return `This is a ${it.cap} mL cylinder: numbers every ${n} mL, small lines every 1 mL. The bottom of the meniscus is <span class="v">${d} line${d === 1 ? '' : 's'}</span> above <span class="m">${base} mL</span> → <b>${base} + ${d} = ${it.key} mL</b>.`;
+}
+const views = [
+  { id: 'whole', label: 'Whole cylinder', short: 'Whole', box: it => [-260, Y(it, it.cap) - 110, 260, 60] },
+  { id: 'eye', label: 'Eye level at the meniscus', short: 'Eye level', box: (it, n) => { const y = Y(it, it.key), h = n ? 120 : 150; return [X0 - 50, y - h / 2, -X0 + 50, y + h / 2]; } },
+];
+MLab.start({ views, makeRound, draw, parse, hint, format, breakdown,
+  unit: () => 'mL', placeholder: () => 'e.g. 36', keys: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '⌫'] });
+
+</script>
+</body>
+</html>
