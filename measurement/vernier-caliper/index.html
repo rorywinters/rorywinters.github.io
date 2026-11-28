@@ -76,19 +76,17 @@ footer{font-size:.78rem;color:var(--muted);padding:0 12px 10px;max-width:1400px;
 </head>
 <body>
 <div class="top">
-  <h1>Measurement Lab</h1>
+  <h1><a href="../" style="color:inherit;text-decoration:none">Measurement Lab</a></h1>
   <label class="sr" for="instrument" style="position:absolute;left:-9999px">Instrument</label>
-  <select id="instrument" aria-label="Instrument">
+  <select id="instrument" aria-label="Instrument" onchange="if(this.value!=='vernier01')location.href=this.value">
+    <option value="../ruler/">Ruler · cm and inches (Gr 7–8)</option>
+    <option value="../building-tape/">Building tape measure (Gr 7–8)</option>
+    <option value="../sewing-tape/">Sewing tape measure (Gr 7–8)</option>
+    <option value="../graduated-cylinder/">Graduated cylinder (Gr 7–8)</option>
     <option value="vernier01" selected>Vernier caliper · 0.1 mm</option>
-    <option disabled>Vernier caliper · 0.02 mm (next)</option>
-    <option disabled>Vernier caliper · 0.001 in (next)</option>
-    <option disabled>Transparent ruler (coming soon)</option>
-    <option disabled>Tape measure (coming soon)</option>
-    <option disabled>Metre stick (coming soon)</option>
-    <option disabled>Digital caliper (coming soon)</option>
+    <option disabled>Vernier caliper · 0.02 mm (coming soon)</option>
+    <option disabled>Vernier caliper · 0.001 in (coming soon)</option>
     <option disabled>Micrometer (coming soon)</option>
-    <option disabled>Cloth tape (coming soon)</option>
-    <option disabled>Architectural scale (coming soon)</option>
   </select>
   <select id="objectSel" aria-label="Object to measure"></select>
   <span class="chip" id="gradeChip">Grade 7–8 · answer to 0.1 mm</span>
@@ -148,7 +146,7 @@ footer{font-size:.78rem;color:var(--muted);padding:0 12px 10px;max-width:1400px;
     </details>
   </div>
 </main>
-<footer>V6 teaching prototype · metric 0.1 mm vernier, outside measurements only. Not yet built: 0.02 mm and inch verniers, inside jaws, depth rod, other instruments, certificates. The jaw opening is never shown as a number until you answer.</footer>
+<footer>V6 teaching prototype · metric 0.1 mm vernier, outside measurements only. Not yet built: 0.02 mm and inch verniers, inside jaws, depth rod, micrometer, certificates. Menu updated Nov 28 to link the grade 7–8 tools. The jaw opening is never shown as a number until you answer.</footer>
 
 <script>
 'use strict';
