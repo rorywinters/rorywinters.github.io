@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- ROAD READY - PROGRAM 1 (four-way stops: GPS drive, wheel, gas, brake, signals, look, mirrors, AI right-of-way, people walking, school zone) -->
+<!-- ROAD READY - PROGRAM 2 (arrows = car, WASD = head, shifter P R N D 3 2 1, automatic or manual with clutch, signal + wiper stalks, dash signal lights, rain) -->
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Road Ready (P1) · Winters Innovative Solutions</title>
+<title>Road Ready (P2) · Winters Innovative Solutions</title>
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; height: 100%; overflow: hidden; background: #111; color: #eee;
@@ -43,7 +43,39 @@
   /* controls */
   #controls { position: fixed; left: 0; right: 0; bottom: 0; height: 190px; z-index: 3; pointer-events: none; }
   #controls > * { pointer-events: auto; }
-  #leftPad { position: absolute; left: 10px; bottom: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 170px; }
+  #leftPad { position: absolute; left: 10px; bottom: 12px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; width: 228px; }
+  #leftPad #clutchBtn { grid-column: span 3; background: #5a4a1e; height: 52px; }
+  #leftPad #clutchBtn.on { background: #c9a227; color: #231a00; }
+  #leftPad button[hidden] { display: none; }
+  #rainCv { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+  #top button.on { background: #2c6cb5; }
+  /* P2: stalks on the steering column, shifter, dash lights */
+  .stalk { position: absolute; bottom: 58px; width: 74px; height: 96px; touch-action: none; cursor: pointer; }
+  .stalk .arm { position: absolute; top: 40px; height: 14px; width: 70px; background: #33363b; border-radius: 7px; transition: transform .12s;
+    box-shadow: 0 2px 4px rgba(0,0,0,.6); }
+  .stalk .tip { position: absolute; top: 2px; width: 18px; height: 10px; border-radius: 5px; background: #555; }
+  .stalk small { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; font-size: 10px; font-weight: 800; color: #ccc;
+    text-shadow: 0 1px 2px #000; }
+  .stalk .hint { position: absolute; left: 0; right: 0; font-size: 11px; color: #9a9; text-align: center; }
+  #sigStalk { left: calc(50% - 200px); }
+  #sigStalk .arm { right: 0; transform-origin: right center; }
+  #sigStalk .tip { left: 2px; }
+  #sigStalk[data-s="-1"] .arm { transform: rotate(-16deg); }
+  #sigStalk[data-s="1"] .arm { transform: rotate(16deg); }
+  #wiperStalk { left: calc(50% + 126px); }
+  #wiperStalk .arm { left: 0; transform-origin: left center; }
+  #wiperStalk .tip { right: 2px; background: #2c6cb5; }
+  #wiperStalk[data-m="INT"] .arm { transform: rotate(-8deg); }
+  #wiperStalk[data-m="LO"] .arm { transform: rotate(-16deg); }
+  #wiperStalk[data-m="HI"] .arm { transform: rotate(-24deg); }
+  #shifter { display: flex; flex-direction: column; gap: 2px; background: rgba(25,27,30,.92); border-radius: 10px; padding: 5px; }
+  #shifter button { width: 40px; padding: 3px 0; font-size: 15px; background: transparent; color: #888; }
+  #shifter button[hidden] { display: none; }
+  #shifter button.on { background: #e8e8e8; color: #111; }
+  #gearShow { font-size: 12px; font-weight: 800; color: #4dff66; }
+  .dashSig { position: absolute; top: 50%; transform: translateY(-50%); font-size: 22px; color: #18381c; pointer-events: none; }
+  .dashSig.lit { color: #3dff5a; text-shadow: 0 0 8px #3dff5a; }
+  #dashL { left: -30px; } #dashR { right: -30px; }
   #leftPad button { padding: 12px 4px; background: rgba(40,44,50,.88); font-size: 14px; }
   #leftPad button.on { background: #2c6cb5; }
   .sig { font-size: 22px !important; color: #6b5a2a; }
@@ -101,11 +133,14 @@
 </head>
 <body>
 <div id="view"></div>
+<canvas id="rainCv"></canvas>
 
 <div id="top">
-  <span class="title">ROAD READY P1</span>
+  <span class="title">ROAD READY P2</span>
   <button data-a="SCEN">SCENARIO</button>
   <button data-a="NIGHT" id="nightBtn">NIGHT</button>
+  <button data-a="RAIN" id="rainBtn">RAIN</button>
+  <button data-a="TRANS" id="transBtn">AUTOMATIC</button>
   <button data-a="RESET">RESET</button>
   <a href="../road-ready-four-way-stops/">How to use it</a>
 </div>
@@ -119,11 +154,15 @@
 
 <div id="controls">
   <div id="leftPad">
-    <button class="sig" id="sigL" data-a="SIGL" title="Left signal (Q)">&#9664;</button>
-    <button class="sig" id="sigR" data-a="SIGR" title="Right signal (E)">&#9654;</button>
-    <button id="lookL" data-a="LOOKL" title="Look left (Z)">LOOK LEFT</button>
-    <button id="lookR" data-a="LOOKR" title="Look right (X)">LOOK RIGHT</button>
+    <button id="lookL" data-a="LOOKL" title="Look left (A). Tap again for a shoulder check">LOOK LEFT</button>
+    <button id="lookC" data-a="LOOKC" title="Look ahead (W)">AHEAD</button>
+    <button id="lookR" data-a="LOOKR" title="Look right (D). Tap again for a shoulder check">LOOK RIGHT</button>
+    <button id="clutchBtn" hidden title="Clutch (hold Shift)">CLUTCH</button>
   </div>
+  <div class="stalk" id="sigStalk" data-s="0" title="Signal: top half = right, bottom half = left (Q / E)">
+    <div class="hint" style="top:6px">&#9650; right</div><div class="arm"><div class="tip"></div></div><div class="hint" style="top:62px">&#9660; left</div><small>SIGNAL</small></div>
+  <div class="stalk" id="wiperStalk" data-m="OFF" title="Wipers: tap for OFF, INT, LO, HI (F)">
+    <div class="arm"><div class="tip"></div></div><div class="hint" style="top:62px" id="wiperLbl">OFF</div><small>WIPERS</small></div>
   <div id="wheelWrap">
     <svg id="wheel" viewBox="-100 -100 200 200">
       <circle r="92" fill="none" stroke="#202226" stroke-width="16"/>
@@ -132,9 +171,12 @@
       <circle r="44" fill="#26282c"/>
       <rect x="-6" y="-100" width="12" height="16" rx="2" fill="#d33"/>
     </svg>
-    <div id="speedBox"><div id="speed">0</div><small>km/h</small></div>
+    <div id="speedBox"><span class="dashSig" id="dashL">&#9664;</span><div id="speed">0</div><small>km/h</small><div id="gearShow">P</div><span class="dashSig" id="dashR">&#9654;</span></div>
   </div>
   <div id="rightPad">
+    <div id="shifter" title="Gears: P R N G(=D) 1 2 3, or Page Up / Page Down">
+      <button data-g="P">P</button><button data-g="R">R</button><button data-g="N">N</button><button data-g="D">D</button>
+      <button data-g="1">1</button><button data-g="2">2</button><button data-g="3">3</button></div>
     <button id="brakeBtn" title="Brake (hold: Space or down arrow)">BRAKE</button>
     <div id="gas" title="Gas (slide up: up arrow)"><div id="gasFill"></div><span>GAS</span></div>
   </div>
@@ -143,7 +185,7 @@
 
 <div id="msg" hidden></div>
 <div id="goal"><b>GOAL</b><br>Follow the GPS through 8 four-way stops without breaking a rule of the road.
-  <small>Drag the wheel to steer, slide GAS up to go, hold BRAKE to stop. Keyboard: arrows or WASD, Space brake, Q / E signals, Z / X look.</small></div>
+  <small>Shift into D, drag the wheel to steer, slide GAS up to go, hold BRAKE to stop.<br>Keyboard: arrows drive &middot; W A S D look (S = shoulder check) &middot; gears P R N G 1 2 3 &middot; Shift = clutch &middot; Q / E signals &middot; F wipers</small></div>
 <div class="over" id="fail" hidden><div class="card"><h2 id="failTitle"></h2><p id="failWhy"></p><button data-a="RESET">RESET</button></div></div>
 <div class="over" id="done" hidden><div class="card"><h2>Drive complete!</h2><p id="doneText"></p><button data-a="RESET">DRIVE AGAIN</button></div></div>
 <div class="over" id="scen" hidden><div class="card">

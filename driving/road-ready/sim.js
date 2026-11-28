@@ -1,5 +1,11 @@
 // ==========================================================
-//  ROAD READY - PROGRAM 1 (browser driving simulator, Three.js)
+//  ROAD READY - PROGRAM 2 (browser driving simulator, Three.js)
+//  P2: keyboard = arrows drive the car, W A S D move your head (S = shoulder
+//  check); gear shifter P R N D 3 2 1 (keys P R N G 1 2 3, Page Up / Page Down)
+//  with reverse; AUTOMATIC or MANUAL (clutch = Shift or the CLUTCH pedal; shift
+//  without it and the gears grind; stop in gear and it stalls); LOOK AHEAD
+//  button; signal stalk and wiper stalk on the steering column, green signal
+//  lights on the dash; RAIN with drops on the windshield and wipers (F key).
 //  Scenario 1: four-way stops in a residential grid (Manitoba rules).
 //  A 3 x 3 grid of four-way stops, blocks 110 m long, streets end in
 //  cul-de-sacs. The GPS gives a turn at each stop; 8 stops = done.
@@ -291,7 +297,7 @@ const hlTarget = new THREE.Object3D(); hlTarget.position.set(0, 0, 20); rig.add(
 const myBody = carMesh(0x3d4f6b);
 myBody.visible = false;           // only drawn in the mirrors (see render)
 
-const P = {};
+const P = { trans: 'auto' };
 const START = { x: -B + 34, z: B + LANE, h: Math.PI / 2 };   // eastbound on the south street
 function resetPlayer() {
   Object.assign(P, {
@@ -299,6 +305,7 @@ function resetPlayer() {
     node: null, s: 999, stoppedAtLine: false, arr: null, arrEff: null, lookedL: false, lookedR: false,
     inNode: null, entryH: 0, signalAtLine: 0, gps: null, gpsFor: null, stops: 0, overSpeedT: 0, okT: 0,
     t: 0, done: false, failed: false, keyL: false, keyR: false, dragging: false, stoppedOverLine: false,
+    gear: P.trans === 'manual' ? 'N' : 'P', clutch: false, stalled: false, wiper: 0, blindT: 0,
   });
 }
 
@@ -389,6 +396,8 @@ function conflicts(a1, t1, a2, t2) {
 const pTurn = () => (P.signal < 0 ? 'L' : P.signal > 0 ? 'R' : 'S');
 function boxBusy(n, X) {
   if (AI.some(c => c !== X.who && c.node === n && c.state === 'crossing' && conflicts(c.a, c.turn, X.a, X.turn))) return 'car';
+  // you rolling forward from the line = you've taken your turn (other drivers wait)
+  if (X.who !== P && P.node === n && P.stoppedAtLine && !P.inNode && P.v > 0.3) return 'car';
   if (X.who !== P && P.inNode === n && conflicts(P.a, P.signalAtLine < 0 ? 'L' : P.signalAtLine > 0 ? 'R' : 'S', X.a, X.turn)) return 'car';
   return '';
 }
@@ -481,19 +490,68 @@ function alarm() { for (let k = 0; k < 6; k++) { beep(880, k * 0.3, 0.14); beep(
 function tick() { beep(1800, 0, 0.02, 0.05, 'square'); }
 
 // ---------- the drive ----------
-let night = false;
-function setNight(on) {
-  night = on;
-  scene.background = new THREE.Color(on ? 0x0b1020 : 0x9fc7ea);
-  scene.fog = new THREE.Fog(on ? 0x0b1020 : 0x9fc7ea, on ? 25 : 60, on ? 110 : 180);
-  hemi.intensity = on ? 0.18 : 1.4; sun.intensity = on ? 0.05 : 2.0;
-  headlight.intensity = on ? 60 : 0;
-  $('nightBtn').textContent = on ? 'DAY' : 'NIGHT';
+let night = false, rain = false;
+function setNight(on) { night = on; applySky(); }
+function applySky() {
+  const sky = night ? (rain ? 0x080a10 : 0x0b1020) : (rain ? 0x7d8590 : 0x9fc7ea);
+  scene.background = new THREE.Color(sky);
+  scene.fog = new THREE.Fog(sky, night ? 25 : rain ? 35 : 60, night ? 110 : rain ? 130 : 180);
+  hemi.intensity = night ? 0.18 : rain ? 0.9 : 1.4; sun.intensity = night ? 0.05 : rain ? 0.4 : 2.0;
+  headlight.intensity = night ? 60 : 0;
+  $('nightBtn').textContent = night ? 'DAY' : 'NIGHT';
+}
+
+// ---------- P2: rain drops on the windshield and the wipers ----------
+const rainCv = $('rainCv'), rg = rainCv.getContext('2d');
+let drops = [], wipeT = 0, wipeAng = 0;
+const WIPE = [null, { pause: 4, sweep: 1.3 }, { pause: 0.5, sweep: 1.2 }, { pause: 0, sweep: 0.75 }];
+function stepRain(dt) {
+  const W = rainCv.clientWidth, H = rainCv.clientHeight;
+  if (rainCv.width !== W || rainCv.height !== H) { rainCv.width = W; rainCv.height = H; }
+  if (rain && started && !P.failed && !P.done) {
+    let n = (6 + Math.abs(P.v) * 1.5) * dt * 6;
+    while (n > 0) { if (Math.random() < n) drops.push({ x: Math.random() * W, y: Math.random() * H * 0.78, r: rnd(2, 6) }); n -= 1; }
+    if (drops.length > 600) drops.splice(0, drops.length - 600);
+  } else if (!rain && drops.length) drops = drops.filter(() => Math.random() > dt * 2);   // dries off
+  // wipers sweep up and back down from the bottom; two blades
+  const prev = wipeAng;
+  const w = WIPE[P.wiper];
+  if (w || wipeAng > 0) {
+    wipeT += dt;
+    const sweep = w ? w.sweep : 1.0, cycle = sweep + (w ? w.pause : 99);
+    const t = wipeT % cycle;
+    wipeAng = t < sweep ? Math.sin(Math.PI * t / sweep) * 2.6 : 0;
+    if (!w && t >= sweep) { wipeAng = 0; wipeT = 0; }
+  }
+  const lo = Math.min(prev, wipeAng), hi = Math.max(prev, wipeAng);
+  const piv = [[W * 0.27, H * 0.86], [W * 0.68, H * 0.86]], L = H * 0.75;
+  if (hi > 0.01) drops = drops.filter(d => !piv.some(([px, py]) => {
+    const a = Math.atan2(py - d.y, d.x - px), rr = Math.hypot(d.x - px, d.y - py);
+    return rr < L && a >= Math.PI - hi - 0.08 && a <= Math.PI - lo + 0.08 && a >= 0;
+  }));
+  rg.clearRect(0, 0, W, H);
+  for (const d of drops) {
+    rg.beginPath(); rg.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+    rg.fillStyle = 'rgba(200,215,230,0.35)'; rg.fill();
+    rg.beginPath(); rg.arc(d.x - d.r * 0.3, d.y - d.r * 0.3, d.r * 0.35, 0, Math.PI * 2);
+    rg.fillStyle = 'rgba(255,255,255,0.5)'; rg.fill();
+  }
+  if (wipeAng > 0.01) for (const [px, py] of piv) {
+    rg.strokeStyle = '#111'; rg.lineWidth = 6; rg.beginPath(); rg.moveTo(px, py);
+    rg.lineTo(px + Math.cos(Math.PI - wipeAng) * L, py - Math.sin(Math.PI - wipeAng) * L); rg.stroke();
+  }
+  // no rain inside the car: keep the mirrors clear
+  for (const el of [mirrorBoxes.rear, mirrorBoxes.left, mirrorBoxes.right]) {
+    if (el.hidden) continue;
+    const r = el.getBoundingClientRect(), v = rainCv.getBoundingClientRect();
+    rg.clearRect(r.left - v.left - 4, r.top - v.top - 4, r.width + 8, r.height + 8);
+  }
 }
 function reset() {
   AI.forEach(removeCar); AI = [];
   PEDS.forEach(p => scene.remove(p.mesh)); PEDS = [];
   resetPlayer();
+  drops = [];
   placeSchool();
   $('fail').hidden = true; $('done').hidden = true; $('goal').hidden = false;
   msg('');
@@ -521,21 +579,64 @@ function stepPlayer(dt) {
   const steerKey = (P.keyR ? 1 : 0) - (P.keyL ? 1 : 0);
   if (steerKey) P.wheel = Math.max(-450, Math.min(450, P.wheel + steerKey * 320 * dt));
   else if (!P.dragging) {   // the wheel comes back to centre by itself when moving
-    const back = (40 + P.v * 22) * dt;
+    const back = (40 + Math.abs(P.v) * 22) * dt;
     P.wheel = Math.abs(P.wheel) <= back ? 0 : P.wheel - Math.sign(P.wheel) * back;
   }
   const gas = Math.max(P.gas, keyGas ? 0.7 : 0), brake = P.brake || keyBrake;
-  let acc = gas * 3.2 - 0.02 * P.v * P.v * 0.1 - 0.15;
-  if (brake) acc = -7.5;
-  else if (gas === 0 && P.v < 1.4) acc = 0.9;          // automatic transmission: it creeps unless you hold the brake
-  P.v = Math.max(0, P.v + acc * dt);
+  const clutch = P.clutch || keyClutch, g = P.gear, man = P.trans === 'manual';
+  // P2: gears. dir = which way the engine pushes; max = top speed in that gear (m/s)
+  let drive = 0, creep = 0, dir = g === 'R' ? -1 : 1, max = 1;
+  if (man) {
+    if (P.stalled && clutch) { P.stalled = false; msg('Engine started', 1.5); }
+    if (!clutch && !P.stalled && g !== 'N') {
+      max = { R: 4, 1: 7, 2: 12.5, 3: 18 }[g];
+      const power = { R: 2.6, 1: 3.4, 2: 2.6, 3: 1.9 }[g];
+      drive = gas * power * Math.max(0, 1 - (dir * P.v) / max);
+      if (g === '1' || g === 'R') creep = 1.7;          // first and reverse idle along at about 6 km/h
+      const minV = g === '2' ? 2.5 : g === '3' ? 5 : 0;  // too slow for this gear: the engine stalls
+      if ((minV && dir * P.v < minV && gas < 0.25) || (!minV && brake && Math.abs(P.v) < 0.5)) stall();
+      if (dir * P.v > max + 0.5) drive -= 2;            // engine braking
+    }
+  } else if (g !== 'P' && g !== 'N') {
+    max = { R: 4, D: 22, 3: 18, 2: 12.5, 1: 7 }[g];
+    drive = gas * 3.2 * Math.max(0, 1 - (dir * P.v) / max);
+    creep = g === 'R' ? 1.0 : 1.4;                       // an automatic creeps unless you hold the brake
+    if (dir * P.v > max + 0.5) drive -= 1.5;
+  }
+  let acc = dir * drive - Math.sign(P.v) * (0.15 + 0.002 * P.v * P.v);
+  if (creep && !P.stalled && !brake && gas === 0 && dir * P.v < creep) acc += dir * 0.9;
+  if (brake) acc = -Math.sign(P.v) * 7.5;
+  if (!man && g === 'P') acc = -Math.sign(P.v) * 8;     // park holds the car
+  const nv = P.v + acc * dt;
+  P.v = (P.v !== 0 && Math.sign(nv) !== Math.sign(P.v) && !(drive > 0 && Math.sign(nv) === dir)) ? 0 : nv;
+  if (Math.abs(P.v) < 0.02 && (brake || (!creep && !drive) || P.stalled)) P.v = 0;
   const delta = (P.wheel / 15) * Math.PI / 180;       // road wheels
   P.h -= (P.v / 2.7) * Math.tan(delta) * dt;
   P.x += Math.sin(P.h) * P.v * dt;
   P.z += Math.cos(P.h) * P.v * dt;
-  // looking: smooth turn of the head
-  const want = P.look * 75 * Math.PI / 180;
+  // looking: smooth turn of the head (±1 = look left/right, ±2 = shoulder check)
+  const want = (Math.abs(P.look) === 2 ? 135 : 75) * Math.sign(P.look) * Math.PI / 180;
   P.yaw += (want - P.yaw) * Math.min(1, dt * 6);
+}
+
+function stall() {
+  P.stalled = true; P.v = Math.abs(P.v) < 1 ? 0 : P.v;
+  msg('STALLED', 2.5); beep(90, 0, 0.35, 0.15, 'sawtooth');
+}
+const AUTO_GEARS = ['P', 'R', 'N', 'D', '3', '2', '1'], MAN_GEARS = ['R', 'N', '1', '2', '3'];
+function shift(g) {
+  const list = P.trans === 'manual' ? MAN_GEARS : AUTO_GEARS;
+  if (!list.includes(g) || g === P.gear) return;
+  const wrongWay = (g === 'R' && P.v > 0.5) || (g !== 'R' && g !== 'N' && g !== 'P' && P.v < -0.5) || (g === 'P' && Math.abs(P.v) > 0.5);
+  if (P.trans === 'manual') {
+    if (!(P.clutch || keyClutch) || wrongWay) { beep(140, 0, 0.3, 0.12, 'sawtooth'); msg('GRIND!', 1.5); return; }
+  } else if (wrongWay) { msg('Stop before shifting into ' + g, 2); return; }
+  P.gear = g;
+}
+function shiftStep(k) {
+  const list = P.trans === 'manual' ? MAN_GEARS : AUTO_GEARS;
+  const i = list.indexOf(P.gear);
+  shift(list[Math.max(0, Math.min(list.length - 1, i + k))]);
 }
 
 function checkRules(dt) {
@@ -559,8 +660,11 @@ function checkRules(dt) {
   }
   // speed
   const limit = inSchool(P.x, P.z) ? SCHOOL_LIMIT : LIMIT;
-  if (P.v * 3.6 > limit + 3) { P.overSpeedT += dt; if (P.overSpeedT > 1.5) return fail('SPEEDING', 'The limit here is ' + limit + ' km/h' + (limit === SCHOOL_LIMIT ? ' (school zone).' : '.')); }
+  if (Math.abs(P.v) * 3.6 > limit + 3) { P.overSpeedT += dt; if (P.overSpeedT > 1.5) return fail('SPEEDING', 'The limit here is ' + limit + ' km/h' + (limit === SCHOOL_LIMIT ? ' (school zone).' : '.')); }
   else P.overSpeedT = 0;
+  // P2: driving in the rain with the windshield covered
+  if (rain && drops.length > 260 && Math.abs(P.v) > 2) { P.blindT += dt; if (P.blindT > 5) return fail("COULDN'T SEE THE ROAD", 'Rain covered your windshield. Turn on your wipers when it rains.'); }
+  else P.blindT = 0;
   // crashes
   const myC = [[P.x + f[0] * 1.1, P.z + f[1] * 1.1], [P.x - f[0] * 1.1, P.z - f[1] * 1.1]];
   for (const c of AI) {
@@ -569,7 +673,7 @@ function checkRules(dt) {
       if (Math.hypot(ax - (c.x + cf[0] * s), az - (c.z + cf[1] * s)) < 1.95) return fail('CRASH', 'You hit another car.');
   }
   for (const p of PEDS) {
-    for (const [ax, az] of myC) if (P.v > 0.3 && Math.hypot(ax - p.x, az - p.z) < 1.3) return fail('YOU HIT A PERSON', 'People walking in a crosswalk always go first.');
+    for (const [ax, az] of myC) if (Math.abs(P.v) > 0.3 && Math.hypot(ax - p.x, az - p.z) < 1.3) return fail('YOU HIT A PERSON', 'People walking in a crosswalk always go first.');
     // driving at someone in a crosswalk
     if (pedInRoad(p) && P.v > 0.8 && Math.abs(P.x - p.node.x) < 14 && Math.abs(P.z - p.node.z) < 14) {
       const w = [p.x - P.x, p.z - P.z], ahead = dot(w, f), lat = Math.abs(dot(w, r));
@@ -610,20 +714,21 @@ function stepIntersections(dt) {
   P.s = nx.s;
   const front = P.s - CAR_HALF;
   // stopping at the line
-  if (P.v < 0.15 && front <= LINE + 3.5 && front >= LINE - 0.6) {
+  if (Math.abs(P.v) < 0.15 && front <= LINE + 3.5 && front >= LINE - 0.6) {
     if (!P.stoppedAtLine) { P.stoppedAtLine = true; P.arr = now; P.arrEff = now; }
   }
-  if (P.v < 0.15 && front < LINE - 0.6 && front > LINE - 1.5 && !P.stoppedAtLine)
+  if (Math.abs(P.v) < 0.15 && front < LINE - 0.6 && front > LINE - 1.5 && !P.stoppedAtLine)
     return fail('STOPPED PAST THE STOP LINE', 'Stop with the front of your car behind the white line.');
   // looking both ways while stopped
-  if (P.v < 0.5 && front < LINE + 8) {
+  if (Math.abs(P.v) < 0.5 && front < LINE + 8) {
     if (P.yaw > 0.8) P.lookedL = true;
     if (P.yaw < -0.8) P.lookedR = true;
   }
   // took too long: the other drivers go first
   if (P.stoppedAtLine) {
     const me = { who: P, a: P.a, turn: P.signal < 0 ? 'L' : P.signal > 0 ? 'R' : 'S', arr: P.arrEff };
-    if (!blockReason(me, P.node)) { P.okT += dt; if (P.okT > 6) { P.arrEff = now; P.okT = 0; } }
+    if (!blockReason(me, P.node) && Math.abs(P.v) < 0.1) { P.okT += dt; if (P.okT > 6) { P.arrEff = now; P.okT = 0; } }
+    if (Math.abs(P.v) >= 0.1) P.okT = 0;
   }
   // crossing the line into the intersection
   if (prevFront >= LINE - 1.5 && front < LINE - 1.5) {     // front of the car reaches the crosswalk
@@ -693,7 +798,7 @@ function stepPeds(dt) {
         if (dd < 3) return true;
         const toward = (nx - c.x) * Math.sin(c.h) + (nz - c.z) * Math.cos(c.h);
         const inBox = Math.hypot(c.x - p.node.x, c.z - p.node.z) < 16;   // or a car turning through the intersection
-        return c.v > 0.5 && ((dd < 20 && toward > 0) || inBox);
+        return Math.abs(c.v) > 0.2 && ((dd < 20 && toward > 0) || inBox);
       });
       if (!inWay) p.off += p.dir * p.speed * dt;
     }
@@ -721,7 +826,19 @@ const ARROW = { S: '↑', L: '↰', R: '↱' };
 const WORD = { S: 'Go straight', L: 'Turn left', R: 'Turn right' };
 function hud() {
   wheelEl.style.transform = 'rotate(' + P.wheel + 'deg)';
-  $('speed').textContent = Math.round(P.v * 3.6);
+  $('speed').textContent = Math.round(Math.abs(P.v) * 3.6);
+  $('gearShow').textContent = P.stalled ? 'STALL' : P.gear;
+  document.querySelectorAll('#shifter [data-g]').forEach(b => { b.hidden = !(P.trans === 'manual' ? MAN_GEARS : AUTO_GEARS).includes(b.dataset.g); b.classList.toggle('on', b.dataset.g === P.gear); b.style.order = (P.trans === 'manual' ? MAN_GEARS : AUTO_GEARS).indexOf(b.dataset.g); });
+  $('clutchBtn').hidden = P.trans !== 'manual';
+  $('clutchBtn').classList.toggle('on', P.clutch || keyClutch);
+  $('transBtn').textContent = P.trans === 'manual' ? 'MANUAL' : 'AUTOMATIC';
+  $('rainBtn').classList.toggle('on', rain);
+  $('wiperStalk').dataset.m = ['OFF', 'INT', 'LO', 'HI'][P.wiper];
+  $('wiperLbl').textContent = ['OFF', 'INT', 'LO', 'HI'][P.wiper];
+  $('sigStalk').dataset.s = P.signal;
+  $('dashL').classList.toggle('lit', P.signal < 0 && Math.floor(now * 2.5) % 2 === 0);
+  $('dashR').classList.toggle('lit', P.signal > 0 && Math.floor(now * 2.5) % 2 === 0);
+  $('lookC').classList.toggle('on', P.look === 0);
   const limit = inSchool(P.x, P.z) ? SCHOOL_LIMIT : LIMIT;
   $('limit').textContent = limit;
   $('limitBox').classList.toggle('school', limit === SCHOOL_LIMIT);
@@ -735,9 +852,8 @@ function hud() {
   } else { $('gpsArrow').textContent = '↑'; $('gpsText').textContent = 'Follow the road'; $('gpsDist').textContent = ''; }
   $('gpsCount').textContent = 'Stop ' + Math.min(P.stops + 1, STOPS_TO_FINISH) + ' of ' + STOPS_TO_FINISH;
   const blink = Math.floor(now * 2.5) % 2 === 0;
-  $('sigL').classList.toggle('on', P.signal < 0); $('sigR').classList.toggle('on', P.signal > 0);
-  $('sigL').classList.toggle('lit', P.signal < 0 && blink); $('sigR').classList.toggle('lit', P.signal > 0 && blink);
   $('lookL').classList.toggle('on', P.look > 0); $('lookR').classList.toggle('on', P.look < 0);
+  void blink;
   $('brakeBtn').classList.toggle('on', P.brake || keyBrake);
   $('gasFill').style.height = Math.round(Math.max(P.gas, keyGas ? 0.7 : 0) * 100) + '%';
 }
@@ -785,8 +901,9 @@ function frame(t) {
   myBody.position.set(P.x, 0, P.z); myBody.rotation.y = P.h;
   hud();
   // side mirror shows when you look that way
-  mirrorBoxes.left.hidden = P.yaw < 0.6;
-  mirrorBoxes.right.hidden = P.yaw > -0.6;
+  mirrorBoxes.left.hidden = P.yaw < 0.6 || P.yaw > 1.8;
+  mirrorBoxes.right.hidden = P.yaw > -0.6 || P.yaw < -1.8;
+  stepRain(dt);
   // main view
   const w = view.clientWidth, h = view.clientHeight;
   renderer.setScissorTest(false);
@@ -804,12 +921,13 @@ function frame(t) {
 }
 
 // ---------- input ----------
-let keyGas = false, keyBrake = false, started = false;
+let keyGas = false, keyBrake = false, keyClutch = false, started = false;
 function start() { if (!started) { started = true; } $('goal').hidden = true; ac(); }
-const KEY = {
-  ArrowUp: 'gas', KeyW: 'gas', ArrowDown: 'brake', KeyS: 'brake', Space: 'brake',
-  ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right',
-};
+// P2: arrows drive the car; W A S D move your head
+const KEY = { ArrowUp: 'gas', ArrowDown: 'brake', Space: 'brake', ArrowLeft: 'left', ArrowRight: 'right' };
+const ACT_KEY = { KeyW: 'LOOKC', KeyA: 'LOOKL', KeyD: 'LOOKR', KeyS: 'SHOULDER', KeyQ: 'SIGL', KeyE: 'SIGR', KeyF: 'WIPER',
+  KeyP: 'G_P', KeyR: 'G_R', KeyN: 'G_N', KeyG: 'G_D', Digit1: 'G_1', Digit2: 'G_2', Digit3: 'G_3',
+  Numpad1: 'G_1', Numpad2: 'G_2', Numpad3: 'G_3', PageUp: 'G_UP', PageDown: 'G_DOWN' };
 window.addEventListener('keydown', e => {
   if (e.ctrlKey || e.altKey || e.metaKey) return;
   if (!$('scen').hidden) { if (e.code === 'Escape') $('scen').hidden = true; return; }
@@ -819,13 +937,14 @@ window.addEventListener('keydown', e => {
     if (k === 'gas') keyGas = true; else if (k === 'brake') keyBrake = true; else if (k === 'left') P.keyL = true; else P.keyR = true;
     return;
   }
+  if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') { keyClutch = true; start(); return; }
   if (e.repeat) return;
-  if (e.code === 'KeyQ') act('SIGL'); else if (e.code === 'KeyE') act('SIGR');
-  else if (e.code === 'KeyZ') act('LOOKL'); else if (e.code === 'KeyX') act('LOOKR');
-  else if (e.code === 'KeyR') act('RESET'); else if (e.code === 'KeyN') act('NIGHT');
+  const a = ACT_KEY[e.code];
+  if (a) { e.preventDefault(); act(a); }
 });
 window.addEventListener('keyup', e => {
   const k = KEY[e.code];
+  if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') keyClutch = false;
   if (k === 'gas') keyGas = false; else if (k === 'brake') keyBrake = false; else if (k === 'left') P.keyL = false; else if (k === 'right') P.keyR = false;
 });
 function act(a) {
@@ -833,11 +952,22 @@ function act(a) {
   if (a === 'NIGHT') return setNight(!night);
   if (a === 'SCEN') { $('scen').hidden = false; return; }
   if (a === 'SCEN1') { $('scen').hidden = true; return reset(); }
+  if (a === 'RAIN') { rain = !rain; applySky(); return; }
+  if (a === 'TRANS') {
+    if (Math.abs(P.v) > 0.1) return msg('Stop the car first', 2);
+    P.trans = P.trans === 'manual' ? 'auto' : 'manual'; P.gear = P.trans === 'manual' ? 'N' : 'P'; P.stalled = false; return;
+  }
   start();
   if (a === 'SIGL') P.signal = P.signal < 0 ? 0 : -1;
   else if (a === 'SIGR') P.signal = P.signal > 0 ? 0 : 1;
-  else if (a === 'LOOKL') P.look = P.look > 0 ? 0 : 1;
-  else if (a === 'LOOKR') P.look = P.look < 0 ? 0 : -1;
+  else if (a === 'LOOKL') P.look = P.look === 1 ? 2 : 1;          // tap again for a shoulder check
+  else if (a === 'LOOKR') P.look = P.look === -1 ? -2 : -1;
+  else if (a === 'LOOKC') P.look = 0;
+  else if (a === 'SHOULDER') P.look = P.look < 0 ? -2 : 2;
+  else if (a === 'WIPER') P.wiper = (P.wiper + 1) % 4;
+  else if (a === 'G_UP') shiftStep(-1);
+  else if (a === 'G_DOWN') shiftStep(1);
+  else if (a.startsWith('G_')) shift(a.slice(2));
 }
 document.querySelectorAll('[data-a]').forEach(b => b.addEventListener('click', () => { act(b.dataset.a); b.blur(); }));
 $('scenClose').addEventListener('click', () => { $('scen').hidden = true; });
@@ -871,10 +1001,18 @@ const brakeEl = $('brakeBtn');
 brakeEl.addEventListener('pointerdown', e => { start(); brakeEl.setPointerCapture(e.pointerId); P.brake = true; });
 const brakeUp = () => { P.brake = false; };
 brakeEl.addEventListener('pointerup', brakeUp); brakeEl.addEventListener('pointercancel', brakeUp);
+const clutchEl = $('clutchBtn');
+clutchEl.addEventListener('pointerdown', e => { start(); clutchEl.setPointerCapture(e.pointerId); P.clutch = true; });
+const clutchUp = () => { P.clutch = false; };
+clutchEl.addEventListener('pointerup', clutchUp); clutchEl.addEventListener('pointercancel', clutchUp);
+document.querySelectorAll('#shifter [data-g]').forEach(b => b.addEventListener('click', () => { start(); shift(b.dataset.g); }));
+// signal stalk: push up = right, push down = left (tap the same half again to cancel)
+$('sigStalk').addEventListener('click', e => { const r = e.currentTarget.getBoundingClientRect(); act(e.clientY < r.top + r.height / 2 ? 'SIGR' : 'SIGL'); });
+$('wiperStalk').addEventListener('click', () => act('WIPER'));
 document.addEventListener('contextmenu', e => { if (e.target.closest('#controls')) e.preventDefault(); });
 
 reset();
 setNight(false);
 resize();
 requestAnimationFrame(frame);
-window.ROAD = { P, get AI() { return AI; }, get PEDS() { return PEDS; }, NODES, act, buildPath, blockReason, LINE, CAR_HALF, start: () => start() };   // for testing
+window.ROAD = { shift, get keyClutch() { return keyClutch; }, set keyClutch(v) { keyClutch = v; }, P, get AI() { return AI; }, get PEDS() { return PEDS; }, NODES, act, buildPath, blockReason, LINE, CAR_HALF, start: () => start() };   // for testing
