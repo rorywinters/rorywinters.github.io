@@ -71,3 +71,12 @@ footer{font-size:.78rem;color:var(--muted);padding:0 12px 10px;max-width:1400px;
 /* green "Next object" button once the object is finished */
 #next:not(:disabled){background:#16a34a;border-color:#15803d;color:#fff;font-weight:700;box-shadow:0 0 0 3px #bbf7d0}
 #next:not(:disabled):hover{background:#15803d}
+
+/* phones: Next sits right beside Check on the answer line; Keypad drops below */
+@media (max-width:640px){
+  .answer{gap:6px}
+  .answer .task{flex-basis:100%}
+  #answer{width:5.2em;flex:0 1 5.2em;min-width:0}
+  #kpToggle{order:2}
+  #feedback{order:3}
+}

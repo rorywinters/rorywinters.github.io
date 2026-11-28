@@ -22,6 +22,13 @@ button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
 button.primary:hover{background:#0c5a8e}
 #next:not(:disabled){background:#16a34a;border-color:#15803d;color:#fff;font-weight:700;box-shadow:0 0 0 3px #bbf7d0}
 #next:not(:disabled):hover{background:#15803d}
+@media (max-width:640px){
+  .answer{gap:6px}
+  .answer .task{flex-basis:100%}
+  #answer{width:5.2em;flex:0 1 5.2em;min-width:0}
+  #kpToggle{order:2}
+  #feedback{order:3}
+}
 button[aria-pressed=true]{background:#d9ecfa;border-color:#3d8fc4;font-weight:600}
 button:disabled{opacity:.45;cursor:not-allowed}
 :focus-visible{outline:3px solid #f0b429;outline-offset:2px}
@@ -133,7 +140,7 @@ footer{font-size:.78rem;color:var(--muted);padding:0 12px 10px;max-width:1400px;
       <input id="answer" autocomplete="off" inputmode="decimal" placeholder="e.g. 24.36" aria-describedby="feedback">
       <span>mm</span>
       <button id="check" class="primary">Check</button>
-      <button id="next" disabled>Next object ▶</button>
+      <button id="next" disabled><span class="long">Next object</span><span class="short">Next</span> ▶</button>
       <button id="kpToggle" aria-pressed="false">Keypad</button>
       <span id="feedback" aria-live="polite"></span>
     </div>
