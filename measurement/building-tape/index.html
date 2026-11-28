@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- MEASUREMENT LAB - BUILDING TAPE MEASURE - V1 -->
+<!-- MEASUREMENT LAB - BUILDING TAPE MEASURE - V2 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<title>Measurement Lab — Building tape measure (V1)</title>
+<title>Measurement Lab — Building tape measure (V2)</title>
 <link rel="stylesheet" href="../common/lab.css?v=1">
 </head>
 <body>
@@ -66,12 +66,12 @@
     </details>
   </div>
 </main>
-<footer>V1 · Imperial construction tape (25 ft). Grade 7–8: inches to the nearest 1/8 in. The reading is never shown until you answer.</footer>
+<footer>V2 · Imperial construction tape (25 ft). Grade 7–8: inches to the nearest 1/8 in. The reading is never shown until you answer.</footer>
 <script src="../common/lab.js?v=1"></script>
 <script>window.ML_LEVEL = '7-8';</script>
 <script>
 // ==========================================================
-//  MEASUREMENT LAB - BUILDING TAPE MEASURE - V1, grade 7–8
+//  MEASUREMENT LAB - BUILDING TAPE MEASURE - V2, grade 7–8
 //  Imperial construction tape: 1/16 in lines, red boxes every
 //  16 in (stud spacing), red "F" foot marks every 12 in.
 //  Hook goes over the left end; read at the right end.
@@ -83,7 +83,7 @@ const HI = window.ML_LEVEL === '9-10';
 const { H } = MLab;
 const P = 40;                               // px per inch
 const BT = 20, BH = 56;                     // blade top, blade height
-const BOARD_T = 62;                         // top of the object
+const BOARD_T = BT + BH;                     // top of the object: touches the marked edge of the blade
 const OBJ = [
   { name: '2×4 board', min: 24, max: 96, h: 70, fill: '#e2bf86', stroke: '#9a7340' },
   { name: 'Shelf board', min: 18, max: 48, h: 50, fill: '#d9b27a', stroke: '#8c6533' },
@@ -105,22 +105,22 @@ const X = s => s / 16 * P;
 function draw(g, it, revealed) {
   const L = X(it.key), o = it.o, end = L + 8 * P;
   // the object
-  if (o.pipe) { H.rect(0, BOARD_T + 6, L, o.h, { fill: o.fill, stroke: o.stroke, 'stroke-width': 2, rx: 4 }, g);
-    H.rect(0, BOARD_T + 10, L, o.h * .25, { fill: '#fff', opacity: .35 }, g); }
+  if (o.pipe) { H.rect(0, BOARD_T + 1, L, o.h, { fill: o.fill, stroke: o.stroke, 'stroke-width': 2, rx: 4 }, g);
+    H.rect(0, BOARD_T + 5, L, o.h * .25, { fill: '#fff', opacity: .35 }, g); }
   else { H.rect(0, BOARD_T, L, o.h, { fill: o.fill, stroke: o.stroke, 'stroke-width': 2 }, g);
     for (let k = 1; k < 4; k++) H.el('path', { d: `M0,${BOARD_T + o.h * k / 4} C${L * .3},${BOARD_T + o.h * k / 4 - 4} ${L * .6},${BOARD_T + o.h * k / 4 + 5} ${L},${BOARD_T + o.h * k / 4}`, fill: 'none', stroke: o.stroke, opacity: .25 }, g); }
-  // tape blade
+  // tape blade: the marks run along its BOTTOM edge, right against the object
   H.rect(0, BT, end, BH, { fill: '#f6d43c', stroke: '#a88a10', 'stroke-width': 1.5 }, g);
   for (let s = 0; s <= Math.ceil(end / P * 16); s++) {
     const x = X(s); if (x > end - 2) break;
     const inch = s % 16 === 0, Lt = inch ? 30 : s % 8 === 0 ? 22 : s % 4 === 0 ? 16 : s % 2 === 0 ? 12 : 8;
     const cls = revealed ? (s === it.key ? 'hl' : s === Math.floor(it.key / 16) * 16 ? 'hl0' : '') : '';
-    H.line(x, BT, x, BT + Lt, { class: 'tick ' + cls, 'stroke-width': inch ? 1.6 : 1 }, g);
+    H.line(x, BT + BH, x, BT + BH - Lt, { class: 'tick ' + cls, 'stroke-width': inch ? 1.6 : 1 }, g);
     if (inch && s) {
       const n = s / 16, stud = n % 16 === 0;
-      if (stud) H.rect(x - 13, BT + 32, 26, 20, { fill: '#d4241c', rx: 2 }, g);
-      H.txt(x, BT + 48, String(n), { 'font-size': 17, 'font-weight': 700, 'text-anchor': 'middle', fill: stud ? '#fff' : '#111' }, g);
-      if (n % 12 === 0) H.txt(x + 3, BT + 12, (n / 12) + 'F', { 'font-size': 10, 'font-weight': 700, fill: '#d4241c' }, g);
+      if (stud) H.rect(x - 13, BT + 4, 26, 20, { fill: '#d4241c', rx: 2 }, g);
+      H.txt(x, BT + 20, String(n), { 'font-size': 17, 'font-weight': 700, 'text-anchor': 'middle', fill: stud ? '#fff' : '#111' }, g);
+      if (n % 12 === 0) H.txt(x + 3, BT + BH - 20, (n / 12) + 'F', { 'font-size': 10, 'font-weight': 700, fill: '#d4241c' }, g);
     }
   }
   // hook over the left end (0 is the inside face of the hook)

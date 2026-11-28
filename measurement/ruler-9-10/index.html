@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- MEASUREMENT LAB - RULER · MM AND 1/16 IN - V1 -->
+<!-- MEASUREMENT LAB - RULER · MM AND 1/16 IN - V2 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<title>Measurement Lab — Ruler · mm and 1/16 in (V1)</title>
+<title>Measurement Lab — Ruler · mm and 1/16 in (V2)</title>
 <link rel="stylesheet" href="../common/lab.css?v=1">
 </head>
 <body>
@@ -70,16 +70,18 @@
     </details>
   </div>
 </main>
-<footer>V1 · Classroom ruler, 30 cm and 12 in. Grade 9–10: whole mm; inches to 1/16 in; objects start part way along. The reading is never shown until you answer.</footer>
+<footer>V2 · Classroom ruler, 30 cm and 12 in. Grade 9–10: whole mm; inches to 1/16 in; objects start part way along. The reading is never shown until you answer.</footer>
 <script src="../common/lab.js?v=1"></script>
 <script>window.ML_LEVEL = '9-10';</script>
 <script>
 // ==========================================================
-//  MEASUREMENT LAB - RULER (cm and inches) - V1, grade 7–8
+//  MEASUREMENT LAB - RULER (cm and inches) - V2, grade 7–8
 //  cm side: millimetre lines, answer in cm to 0.1 cm.
 //  inch side: 1/8 in lines, 1/16 in lines in the first inch.
 //  Answer to the nearest 1/8 in (1/16 in under 1 in).
 //  Show: Both / cm / in toggle. Objects start at the 0 line.
+//  V2: round objects (bead, paper clip) go UNDER a see-through
+//  ruler, so the marks lie right across their ends.
 //  Grade 9–10 (same script, ML_LEVEL = '9-10'): answers in mm,
 //  1/16 in lines all the way, and objects do NOT start at 0,
 //  so students subtract the start reading from the end reading.
@@ -108,7 +110,7 @@ const OBJ = [
   { name: 'Nail', min: 2.5, max: 10, h: 22, draw(g, L, h) {
       H.rect(0, 0, 5, h, { fill: '#9aa4ad', stroke: '#555', 'stroke-width': 1.2 }, g);
       H.el('path', { d: `M5,${h / 2 - 4} L${L - 12},${h / 2 - 4} L${L},${h / 2} L${L - 12},${h / 2 + 4} L5,${h / 2 + 4} Z`, fill: '#b8c0c7', stroke: '#555', 'stroke-width': 1.2 }, g); } },
-  { name: 'Paper clip', min: 2.8, max: 5, h: 22, draw(g, L, h) {
+  { name: 'Paper clip', min: 2.8, max: 5, h: 22, under: true, draw(g, L, h) {
       H.rect(1, 1, L - 2, h - 2, { fill: 'none', stroke: '#6d7a85', 'stroke-width': 2.4, rx: (h - 2) / 2 }, g);
       H.rect(8, 6, L - 22, h - 12, { fill: 'none', stroke: '#6d7a85', 'stroke-width': 2.4, rx: (h - 12) / 2 }, g); } },
   { name: 'Craft stick', min: 10, max: 11.5, h: 30, draw(g, L, h) { body(g, L, h, '#e9cf9c', '#a17d3f', 15); } },
@@ -116,7 +118,7 @@ const OBJ = [
       body(g, L, h, '#fff', '#c43b3b', 2);
       for (let x = 10; x < L - 6; x += 22) H.el('path', { d: `M${x},0 L${x + 10},0 L${x + 2},${h} L${x - 8},${h} Z`, fill: '#e05252' }, g); } },
   { name: 'Chalk', min: 5, max: 8.5, h: 22, draw(g, L, h) { body(g, L, h, '#f7f7f2', '#9a9a8f', 4); } },
-  { name: 'Bead', min: 0.8, max: 2.3, h: 26, draw(g, L, h) {
+  { name: 'Bead', min: 0.8, max: 2.3, h: 24, under: true, draw(g, L, h) {
       H.el('ellipse', { cx: L / 2, cy: h / 2, rx: L / 2, ry: h / 2, fill: '#7a4fd6', stroke: '#4b2c91', 'stroke-width': 1.5 }, g); } },
   { name: 'Pen', min: 12, max: 15, h: 22, draw(g, L, h) {
       body(g, L - 14, h, '#1f4f9c', '#122f5e', 4);
@@ -148,9 +150,15 @@ const toPx = (it, k) => it.u === 'cm' ? k / 10 * U : k / 16 * PI;
 const lenPx = it => toPx(it, it.end);
 
 function draw(g, it, revealed) {
-  // ruler body
-  H.rect(BX0, TOP, BX1 - BX0, BOT - TOP, { fill: '#eef6fb', stroke: '#7d97ab', 'stroke-width': 2, rx: 6 }, g);
-  H.rect(BX0 + 4, TOP + 52, BX1 - BX0 - 8, 26, { fill: '#dcebf5', opacity: .6 }, g);
+  const L = lenPx(it), x0 = toPx(it, it.start), above = it.u === 'cm', under = !!it.o.under;
+  // round objects lie UNDER the ruler: draw them first, then a see-through ruler on top
+  if (under) {
+    const ug = H.el('g', { transform: `translate(${x0},${above ? TOP + 2 : BOT - 2 - it.o.h})` }, g);
+    it.o.draw(ug, L - x0, it.o.h);
+  }
+  // ruler body (clear plastic when an object is underneath)
+  H.rect(BX0, TOP, BX1 - BX0, BOT - TOP, { fill: '#eef6fb', 'fill-opacity': under ? .35 : 1, stroke: '#7d97ab', 'stroke-width': 2, rx: 6 }, g);
+  H.rect(BX0 + 4, TOP + 52, BX1 - BX0 - 8, 26, { fill: '#dcebf5', opacity: under ? .3 : .6 }, g);
   const showCm = mode !== 'in', showIn = mode !== 'cm';
   const hl = revealed ? (it.u === 'cm' ? it.key : it.key) : -1;
   if (showCm) {
@@ -173,12 +181,14 @@ function draw(g, it, revealed) {
     }
     H.txt(BX1 - 10, BOT - 52, 'in', { 'font-size': 14, fill: '#5a6b78', 'text-anchor': 'end' }, g);
   }
-  // the object, left end on the 0 line, beside the edge being read
-  const L = lenPx(it), x0 = toPx(it, it.start), above = it.u === 'cm';
-  const og = H.el('g', { transform: above ? `translate(${x0},${TOP - 2 - it.o.h})` : `translate(${x0},${BOT + 2})` }, g);
-  it.o.draw(og, L - x0, it.o.h);
-  if (revealed && HI) H.line(x0, above ? TOP - it.o.h - 8 : BOT + it.o.h + 8, x0, above ? TOP + 30 : BOT - 34, { stroke: '#0f6aa6', 'stroke-width': 1.6, 'stroke-dasharray': '4 3' }, g);
-  if (revealed) H.line(L, above ? TOP - it.o.h - 8 : BOT + it.o.h + 8, L, above ? TOP + 30 : BOT - 34, { stroke: '#c2410c', 'stroke-width': 1.6, 'stroke-dasharray': '4 3' }, g);
+  // other objects sit beside the edge being read, left end on the 0 line
+  if (!under) {
+    const og = H.el('g', { transform: above ? `translate(${x0},${TOP - 2 - it.o.h})` : `translate(${x0},${BOT + 2})` }, g);
+    it.o.draw(og, L - x0, it.o.h);
+  }
+  const far = under ? 12 : it.o.h + 8;
+  if (revealed && HI) H.line(x0, above ? TOP - far : BOT + far, x0, above ? TOP + 30 : BOT - 34, { stroke: '#0f6aa6', 'stroke-width': 1.6, 'stroke-dasharray': '4 3' }, g);
+  if (revealed) H.line(L, above ? TOP - far : BOT + far, L, above ? TOP + 30 : BOT - 34, { stroke: '#c2410c', 'stroke-width': 1.6, 'stroke-dasharray': '4 3' }, g);
 }
 
 function parse(raw, it) {
