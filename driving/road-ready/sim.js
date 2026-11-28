@@ -1,0 +1,880 @@
+// ==========================================================
+//  ROAD READY - PROGRAM 1 (browser driving simulator, Three.js)
+//  Scenario 1: four-way stops in a residential grid (Manitoba rules).
+//  A 3 x 3 grid of four-way stops, blocks 110 m long, streets end in
+//  cul-de-sacs. The GPS gives a turn at each stop; 8 stops = done.
+//  Rules checked: full stop at the line, not past it; look left and
+//  right; first to stop goes first, tie = car on the right; left turn
+//  yields to oncoming on a tie; yield to people in the crosswalk;
+//  signal turns; 50 km/h (30 in the school zone); stay on your side;
+//  don't hit the curb, cars or people. Break one: alarm, then RESET.
+//  Units: metres, seconds. x = east, z = south, y = up.
+// ==========================================================
+import * as THREE from 'three';
+
+const B = 110, EXT = B + 70, LANE = 2.0, LINE = 11, CW = 9.6, CAR_HALF = 2.2, STOPS_TO_FINISH = 8;
+const LIMIT = 50, SCHOOL_LIMIT = 30;
+const DIRS = [[0, -1], [-1, 0], [0, 1], [1, 0]];          // travel direction toward the centre, coming FROM S, E, N, W
+const SIDE_NAME = ['south', 'east', 'north', 'west'];
+const right = (d) => [-d[1], d[0]];
+const left = (d) => [d[1], -d[0]];
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1];
+const rnd = (a, b) => a + Math.random() * (b - a);
+const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+const wrapA = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+const dirIndex = (d) => DIRS.findIndex(q => Math.abs(q[0] - d[0]) < 0.01 && Math.abs(q[1] - d[1]) < 0.01);
+
+const NODES = [];
+for (const j of [-1, 0, 1]) for (const i of [-1, 0, 1]) NODES.push({ i, j, x: i * B, z: j * B, id: NODES.length });
+const nodeAt = (i, j) => NODES.find(n => n.i === i && n.j === j);
+const exitDir = (d, t) => t === 'L' ? left(d) : t === 'R' ? right(d) : d;
+const exitNode = (n, e) => nodeAt(n.i + Math.round(e[0]), n.j + Math.round(e[1]));
+
+// ---------- renderer, scene, camera ----------
+const view = document.getElementById('view');
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+view.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+const hemi = new THREE.HemisphereLight(0xdfefff, 0x4a5a3a, 1.4);
+scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xffffff, 2.0);
+sun.position.set(60, 120, 40);
+scene.add(sun);
+const camera = new THREE.PerspectiveCamera(65, 1, 0.1, 400);
+
+// mirrors (rendered into small viewports, flipped like a real mirror)
+const rearCam = new THREE.PerspectiveCamera(32, 3.6, 0.5, 250);
+const leftCam = new THREE.PerspectiveCamera(30, 1.6, 0.5, 250);
+const rightCam = new THREE.PerspectiveCamera(30, 1.6, 0.5, 250);
+function flip(cam) {
+  cam.updateProjectionMatrix();
+  cam.projectionMatrix.elements[0] *= -1;
+  cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
+}
+
+const M = (c, extra = {}) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: 0.8, side: THREE.DoubleSide }, extra));
+const MAT = {
+  grass: M(0x5f8f45), road: M(0x3d3f44), walk: M(0xb9b7ae), white: M(0xf2f2f2), yellow: M(0xf2c230),
+  post: M(0x8a8f96, { metalness: 0.4 }), trunk: M(0x6b4a2e), leaf: M(0x3f7a35), roof: M(0x5a3f36),
+  glass: M(0x1d2a38, { roughness: 0.2 }), tyre: M(0x151515), skin: M(0xc99a77),
+  head: new THREE.MeshBasicMaterial({ color: 0xfff6d8, side: THREE.DoubleSide }),
+  tail: new THREE.MeshBasicMaterial({ color: 0x7a0f0f, side: THREE.DoubleSide }),
+  tailOn: new THREE.MeshBasicMaterial({ color: 0xff2a2a, side: THREE.DoubleSide }),
+  amberOff: new THREE.MeshBasicMaterial({ color: 0x5a3a08, side: THREE.DoubleSide }),
+  amberOn: new THREE.MeshBasicMaterial({ color: 0xffa21a, side: THREE.DoubleSide }),
+};
+function box(w, h, d, x, y, z, m, parent = scene) {
+  const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m);
+  o.position.set(x, y, z);
+  parent.add(o);
+  return o;
+}
+
+// ---------- sign textures ----------
+function canvasTex(w, h, draw) {
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+const TEX = {
+  stop: canvasTex(256, 256, (g, w) => {
+    g.fillStyle = '#fff'; oct(g, w / 2, w / 2, 124); g.fill();
+    g.fillStyle = '#c4161c'; oct(g, w / 2, w / 2, 114); g.fill();
+    g.fillStyle = '#fff'; g.font = 'bold 78px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('STOP', w / 2, w / 2 + 4);
+  }),
+  way4: canvasTex(256, 96, (g, w, h) => {
+    g.fillStyle = '#c4161c'; g.fillRect(0, 0, w, h); g.fillStyle = '#fff'; g.fillRect(8, 8, w - 16, h - 16);
+    g.fillStyle = '#c4161c'; g.font = 'bold 62px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('4-WAY', w / 2, h / 2 + 3);
+  }),
+  max50: canvasTex(192, 256, (g, w, h) => limitSign(g, w, h, 50)),
+  max30: canvasTex(192, 256, (g, w, h) => limitSign(g, w, h, 30)),
+  school: canvasTex(256, 320, (g, w, h) => {
+    g.fillStyle = '#c8e81e'; g.fillRect(0, 0, w, h * 0.5);
+    g.fillStyle = '#111'; g.font = 'bold 44px Arial'; g.textAlign = 'center';
+    g.fillText('SCHOOL', w / 2, 70); g.fillText('ZONE', w / 2, 124);
+    g.fillStyle = '#fff'; g.fillRect(0, h * 0.5, w, h * 0.5); g.strokeStyle = '#111'; g.lineWidth = 8; g.strokeRect(4, 4, w - 8, h - 8);
+    g.fillStyle = '#111'; g.font = 'bold 30px Arial'; g.fillText('MAXIMUM', w / 2, h * 0.5 + 40);
+    g.font = 'bold 96px Arial'; g.fillText('30', w / 2, h - 40); g.font = 'bold 24px Arial'; g.fillText('km/h', w / 2, h - 12);
+  }),
+  endSchool: canvasTex(256, 192, (g, w, h) => {
+    g.fillStyle = '#c8e81e'; g.fillRect(0, 0, w, h); g.fillStyle = '#111'; g.font = 'bold 42px Arial'; g.textAlign = 'center';
+    g.fillText('END', w / 2, 56); g.fillText('SCHOOL', w / 2, 106); g.fillText('ZONE', w / 2, 156);
+  }),
+  schoolWall: canvasTex(512, 128, (g, w, h) => {
+    g.fillStyle = '#7a3b2a'; g.fillRect(0, 0, w, h); g.fillStyle = '#fff'; g.font = 'bold 64px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText('SCHOOL', w / 2, h / 2);
+  }),
+};
+function oct(g, cx, cy, r) {
+  g.beginPath();
+  for (let k = 0; k < 8; k++) { const a = Math.PI / 8 + k * Math.PI / 4; g.lineTo(cx + r * Math.cos(a), cy + r * Math.sin(a)); }
+  g.closePath();
+}
+function limitSign(g, w, h, n) {
+  g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.strokeStyle = '#111'; g.lineWidth = 8; g.strokeRect(6, 6, w - 12, h - 12);
+  g.fillStyle = '#111'; g.textAlign = 'center'; g.font = 'bold 30px Arial'; g.fillText('MAXIMUM', w / 2, 52);
+  g.font = 'bold 110px Arial'; g.fillText(String(n), w / 2, 170); g.font = 'bold 30px Arial'; g.fillText('km/h', w / 2, 220);
+}
+const signMat = (t) => new THREE.MeshBasicMaterial({ map: t, transparent: true, side: THREE.DoubleSide });   // double: mirrors flip faces
+const SIGN = { stop: signMat(TEX.stop), way4: signMat(TEX.way4), max50: signMat(TEX.max50), max30: signMat(TEX.max30),
+  school: signMat(TEX.school), endSchool: signMat(TEX.endSchool) };
+
+// a sign on a post, facing traffic that travels in direction d
+function sign(x, z, d, mat, w, h, y = 2.2, plate = null) {
+  const g = new THREE.Group();
+  g.position.set(x, 0, z);
+  g.rotation.y = Math.atan2(-d[0], -d[1]);     // face back toward oncoming traffic
+  scene.add(g);
+  box(0.08, y + h / 2, 0.08, 0, (y + h / 2) / 2, -0.04, MAT.post, g);
+  const front = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
+  front.position.set(0, y, 0.01); g.add(front);
+  box(w * 0.98, h * 0.98, 0.02, 0, y, -0.02, MAT.post, g);
+  if (plate) { const p = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.8, w * 0.3), plate); p.position.set(0, y - h / 2 - w * 0.2, 0.01); g.add(p); }
+  return g;
+}
+
+// ---------- the town ----------
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(900, 900), MAT.grass);
+ground.rotation.x = -Math.PI / 2;
+scene.add(ground);
+const LINES = [-B, 0, B];
+for (const c of LINES) {
+  box(2 * EXT, 0.02, 10, 0, 0.01, c, MAT.road);           // east-west streets
+  box(10, 0.021, 2 * EXT, c, 0.011, 0, MAT.road);         // north-south streets
+  for (const s of [-1, 1]) {
+    const cul1 = new THREE.Mesh(new THREE.CircleGeometry(14, 32), MAT.road);
+    cul1.rotation.x = -Math.PI / 2; cul1.position.set(s * EXT, 0.012, c); scene.add(cul1);
+    const cul2 = cul1.clone(); cul2.position.set(c, 0.012, s * EXT); scene.add(cul2);
+  }
+}
+// sidewalks between intersections, boulevard trees, houses
+const houseCols = [0xd9c9a3, 0xa9c2d6, 0xe3e1da, 0xc98f6e, 0x9fb99a, 0xd6b2b2, 0xb8b0d9, 0xefe0b0];
+function sideStuff(x0, z0, x1, z1, along) {     // one block face of a street, along x or z
+  const len = along === 'x' ? x1 - x0 : z1 - z0;
+  if (len < 4) return;
+  for (const s of [-1, 1]) {
+    const off = 7.5 * s;
+    if (along === 'x') box(len, 0.15, 2, (x0 + x1) / 2, 0.075, z0 + off, MAT.walk);
+    else box(2, 0.15, len, x0 + off, 0.075, (z0 + z1) / 2, MAT.walk);
+    for (let t = 6; t < len - 4; t += 22) {
+      const tx = along === 'x' ? x0 + t : x0 + 10.5 * s, tz = along === 'x' ? z0 + 10.5 * s : z0 + t;
+      box(0.35, 2.4, 0.35, tx, 1.2, tz, MAT.trunk);
+      const leaf = new THREE.Mesh(new THREE.SphereGeometry(2.1, 10, 8), MAT.leaf);
+      leaf.position.set(tx, 3.8, tz); scene.add(leaf);
+    }
+    for (let t = 4; t < len - 10; t += 17) {
+      const w = rnd(8, 11), d = rnd(8, 11), h = rnd(3.2, 5.5);
+      const hx = along === 'x' ? x0 + t + w / 2 : x0 + (20 + d / 2) * s, hz = along === 'x' ? z0 + (20 + d / 2) * s : z0 + t + w / 2;
+      const hw = along === 'x' ? w : d, hd = along === 'x' ? d : w;
+      box(hw, h, hd, hx, h / 2, hz, M(pick(houseCols)));
+      const roof = new THREE.Mesh(new THREE.ConeGeometry(Math.max(hw, hd) * 0.75, 2.6, 4), MAT.roof);
+      roof.rotation.y = Math.PI / 4; roof.scale.set(hw / Math.max(hw, hd), 1, hd / Math.max(hw, hd));
+      roof.position.set(hx, h + 1.3, hz); scene.add(roof);
+      // driveway
+      if (along === 'x') box(3, 0.03, 8, hx, 0.02, z0 + 12.5 * s, MAT.walk); else box(8, 0.03, 3, x0 + 12.5 * s, 0.02, hz, MAT.walk);
+    }
+  }
+}
+const ends = [-EXT + 16, -B - 9, -B + 9, -9, 9, B - 9, B + 9, EXT - 16];
+for (const c of LINES) for (let k = 0; k < ends.length; k += 2) {
+  sideStuff(ends[k], c, ends[k + 1], c, 'x');
+  sideStuff(c, ends[k], c, ends[k + 1], 'z');
+}
+// intersections: asphalt square, stop lines, crosswalks, stop signs
+for (const n of NODES) {
+  box(17, 0.025, 17, n.x, 0.015, n.z, MAT.road);
+  for (let a = 0; a < 4; a++) {
+    const d = DIRS[a], r = right(d);
+    // stop line across the incoming lane
+    const sl = [n.x - d[0] * (LINE + 0.2) + r[0] * 2.5, n.z - d[1] * (LINE + 0.2) + r[1] * 2.5];
+    if (d[0] === 0) box(4.8, 0.03, 0.45, sl[0], 0.03, sl[1], MAT.white); else box(0.45, 0.03, 4.8, sl[0], 0.03, sl[1], MAT.white);
+    // crosswalk ladder
+    for (let k = -4; k <= 4; k++) {
+      const cx = n.x - d[0] * CW + r[0] * k * 1.1, cz = n.z - d[1] * CW + r[1] * k * 1.1;
+      if (d[0] === 0) box(0.55, 0.03, 2.4, cx, 0.031, cz, MAT.white); else box(2.4, 0.03, 0.55, cx, 0.031, cz, MAT.white);
+    }
+    sign(n.x - d[0] * (LINE + 0.6) + r[0] * 6.4, n.z - d[1] * (LINE + 0.6) + r[1] * 6.4, d, SIGN.stop, 0.75, 0.75, 2.2, SIGN.way4);
+  }
+}
+// speed limit signs just past some intersections
+for (const n of NODES) for (let a = 0; a < 4; a++) {
+  if ((n.id + a) % 3) continue;
+  const d = DIRS[a], r = right(d);   // traffic leaving the node in direction -d ... sign for traffic travelling d away from node
+  const e = [-d[0], -d[1]], re = right(e);
+  if (!exitNode(n, e)) continue;
+  sign(n.x + e[0] * 22 + re[0] * 6.4, n.z + e[1] * 22 + re[1] * 6.4, e, SIGN.max50, 0.6, 0.8, 2.2);
+}
+
+// ---------- school zone (one random block each RESET) ----------
+const school = { group: new THREE.Group(), n0: null, n1: null };
+scene.add(school.group);
+function placeSchool() {
+  school.group.clear();
+  const pairs = [];
+  for (const n of NODES) for (const e of [[1, 0], [0, 1]]) { const m = exitNode(n, e); if (m) pairs.push([n, m]); }
+  const [a, b] = pick(pairs);
+  school.n0 = a; school.n1 = b;
+  const e = [Math.sign(b.x - a.x), Math.sign(b.z - a.z)], side = right(e);
+  const mid = [(a.x + b.x) / 2, (a.z + b.z) / 2];
+  const sb = new THREE.Mesh(new THREE.BoxGeometry(e[0] ? 60 : 18, 7, e[0] ? 18 : 60), M(0xb9806a));
+  sb.position.set(mid[0] + side[0] * 30, 3.5, mid[1] + side[1] * 30); school.group.add(sb);
+  const wall = new THREE.Mesh(new THREE.PlaneGeometry(14, 3.5), new THREE.MeshBasicMaterial({ map: TEX.schoolWall, side: THREE.DoubleSide }));
+  wall.position.set(mid[0] + side[0] * 20.9, 5, mid[1] + side[1] * 20.9);
+  wall.rotation.y = Math.atan2(-side[0], -side[1]);
+  school.group.add(wall);
+  for (const [from, dir] of [[a, e], [b, [-e[0], -e[1]]]]) {
+    const r = right(dir);
+    const g1 = sign(from.x + dir[0] * 16 + r[0] * 6.4, from.z + dir[1] * 16 + r[1] * 6.4, dir, SIGN.school, 0.8, 1.0, 2.3);
+    const g2 = sign(from.x + dir[0] * (B - 16) + r[0] * 6.4, from.z + dir[1] * (B - 16) + r[1] * 6.4, dir, SIGN.endSchool, 0.8, 0.6, 2.3);
+    scene.remove(g1, g2); school.group.add(g1, g2);
+  }
+}
+function inSchool(x, z) {
+  const a = school.n0, b = school.n1;
+  if (!a) return false;
+  if (a.z === b.z) return Math.abs(z - a.z) < 6 && x > Math.min(a.x, b.x) + 14 && x < Math.max(a.x, b.x) - 14;
+  return Math.abs(x - a.x) < 6 && z > Math.min(a.z, b.z) + 14 && z < Math.max(a.z, b.z) - 14;
+}
+
+// ---------- where is road ----------
+function onRoad(x, z) {
+  for (const c of LINES) {
+    if (Math.abs(z - c) <= 5 && Math.abs(x) <= EXT) return true;
+    if (Math.abs(x - c) <= 5 && Math.abs(z) <= EXT) return true;
+    for (const s of [-1, 1]) {
+      if (Math.hypot(x - s * EXT, z - c) <= 14 || Math.hypot(x - c, z - s * EXT) <= 14) return true;
+    }
+  }
+  for (const n of NODES) if (Math.abs(x - n.x) <= 8.5 && Math.abs(z - n.z) <= 8.5) return true;
+  return false;
+}
+
+// ---------- cars ----------
+const carCols = [0xc0392b, 0x2e86de, 0xf1c40f, 0x27ae60, 0xecf0f1, 0x2c3e50, 0x8e44ad, 0x7f8c8d, 0xd35400];
+function carMesh(col) {
+  const g = new THREE.Group();
+  const body = M(col, { roughness: 0.5, metalness: 0.2 });
+  box(1.8, 0.75, 4.4, 0, 0.65, 0, body, g);
+  box(1.6, 0.6, 2.2, 0, 1.32, -0.2, body, g);
+  box(1.62, 0.45, 2.0, 0, 1.33, -0.2, MAT.glass, g);
+  for (const sx of [-0.8, 0.8]) for (const sz of [-1.4, 1.4]) {
+    const w = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, 0.25, 14), MAT.tyre);
+    w.rotation.z = Math.PI / 2; w.position.set(sx, 0.34, sz); g.add(w);
+  }
+  g.userData.heads = [box(0.4, 0.15, 0.05, -0.6, 0.75, 2.21, MAT.head, g), box(0.4, 0.15, 0.05, 0.6, 0.75, 2.21, MAT.head, g)];
+  g.userData.tails = [box(0.4, 0.15, 0.05, -0.6, 0.8, -2.21, MAT.tail, g), box(0.4, 0.15, 0.05, 0.6, 0.8, -2.21, MAT.tail, g)];
+  // turn signals: local +x is the car's LEFT (it faces +z)
+  g.userData.sigL = [box(0.18, 0.12, 0.06, 0.82, 0.7, 2.2, MAT.amberOff, g), box(0.18, 0.12, 0.06, 0.82, 0.8, -2.2, MAT.amberOff, g)];
+  g.userData.sigR = [box(0.18, 0.12, 0.06, -0.82, 0.7, 2.2, MAT.amberOff, g), box(0.18, 0.12, 0.06, -0.82, 0.8, -2.2, MAT.amberOff, g)];
+  scene.add(g);
+  return g;
+}
+
+// ---------- the player ----------
+const rig = new THREE.Group();
+scene.add(rig);
+rig.add(camera);
+camera.position.set(0.38, 1.18, -0.1);        // driver's seat: left side (+x is the car's left)
+rig.add(rearCam); rearCam.position.set(0, 1.3, 0.4); rearCam.rotation.set(0.02, 0, 0);
+rig.add(leftCam); leftCam.position.set(1.0, 1.0, 0.9); leftCam.rotation.set(0.0, -0.32, 0);
+rig.add(rightCam); rightCam.position.set(-1.0, 1.0, 0.9); rightCam.rotation.set(0.0, 0.32, 0);
+const hood = box(1.8, 0.5, 1.6, 0, 0.75, 1.5, M(0x3d4f6b, { roughness: 0.4, metalness: 0.3 }), rig);
+const dash = box(1.9, 0.25, 0.5, 0, 0.92, 0.45, M(0x1b1c1f), rig);
+const headlight = new THREE.SpotLight(0xfff3d6, 0, 70, 0.5, 0.5, 1.2);
+headlight.position.set(0, 0.8, 2.2); rig.add(headlight);
+const hlTarget = new THREE.Object3D(); hlTarget.position.set(0, 0, 20); rig.add(hlTarget); headlight.target = hlTarget;
+// a body for the mirrors to see (and for others to see us)
+const myBody = carMesh(0x3d4f6b);
+myBody.visible = false;           // only drawn in the mirrors (see render)
+
+const P = {};
+const START = { x: -B + 34, z: B + LANE, h: Math.PI / 2 };   // eastbound on the south street
+function resetPlayer() {
+  Object.assign(P, {
+    x: START.x, z: START.z, h: START.h, v: 0, wheel: 0, gas: 0, brake: false, signal: 0, look: 0, yaw: 0,
+    node: null, s: 999, stoppedAtLine: false, arr: null, arrEff: null, lookedL: false, lookedR: false,
+    inNode: null, entryH: 0, signalAtLine: 0, gps: null, gpsFor: null, stops: 0, overSpeedT: 0, okT: 0,
+    t: 0, done: false, failed: false, keyL: false, keyR: false, dragging: false, stoppedOverLine: false,
+  });
+}
+
+// ---------- traffic ----------
+let AI = [], PEDS = [];
+let now = 0;
+function buildPath(n, a, turn, s0) {
+  const d = DIRS[a], r = right(d), e = exitDir(d, turn), re = right(e);
+  const pts = [];
+  const far = [n.x - d[0] * s0 + r[0] * LANE, n.z - d[1] * s0 + r[1] * LANE];
+  const line = [n.x - d[0] * LINE + r[0] * LANE, n.z - d[1] * LINE + r[1] * LANE];
+  const out = [n.x + e[0] * LINE + re[0] * LANE, n.z + e[1] * LINE + re[1] * LANE];
+  const C = turn === 'S' ? [(line[0] + out[0]) / 2, (line[1] + out[1]) / 2]
+    : [n.x + r[0] * LANE + re[0] * LANE, n.z + r[1] * LANE + re[1] * LANE];
+  pts.push(far, line);
+  for (let k = 1; k <= 12; k++) {
+    const t = k / 12, a0 = (1 - t) * (1 - t), a1 = 2 * t * (1 - t), a2 = t * t;
+    pts.push([a0 * line[0] + a1 * C[0] + a2 * out[0], a0 * line[1] + a1 * C[1] + a2 * out[1]]);
+  }
+  const endLen = exitNode(n, e) ? B - 30 : 60;
+  pts.push([n.x + e[0] * endLen + re[0] * LANE, n.z + e[1] * endLen + re[1] * LANE]);
+  const cum = [0];
+  for (let k = 1; k < pts.length; k++) cum.push(cum[k - 1] + Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]));
+  return { pts, cum, uStop: cum[1] - CAR_HALF, uOut: cum[13] + CAR_HALF, len: cum[cum.length - 1] };
+}
+function pathPos(c) {
+  const { pts, cum } = c.path;
+  let k = 1;
+  while (k < cum.length - 1 && cum[k] < c.u) k++;
+  const f = Math.min(1, Math.max(0, (c.u - cum[k - 1]) / (cum[k] - cum[k - 1] || 1)));
+  const x = pts[k - 1][0] + (pts[k][0] - pts[k - 1][0]) * f, z = pts[k - 1][1] + (pts[k][1] - pts[k - 1][1]) * f;
+  return { x, z, h: Math.atan2(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]) };
+}
+function spawnCar(n, a, turn, s0, cruise = rnd(10, 12.5)) {
+  const c = { node: n, a, turn, path: buildPath(n, a, turn, s0), u: 0, v: cruise * 0.9, cruise, state: 'approach',
+    arr: null, waitT: 0, mesh: carMesh(pick(carCols)), x: 0, z: 0, h: 0, braking: false };
+  Object.assign(c, pathPos(c));
+  AI.push(c);
+  return c;
+}
+function removeCar(c) {
+  scene.remove(c.mesh);
+  c.mesh.traverse(o => { if (o.geometry) o.geometry.dispose(); });
+}
+
+// pedestrians walk across one crosswalk of a node
+const shirtCols = [0xe74c3c, 0x3498db, 0x2ecc71, 0xf39c12, 0x9b59b6, 0x1abc9c, 0xffffff];
+function spawnPed(n, side, delay) {
+  const d = DIRS[side], r = right(d), dir = Math.random() < 0.5 ? 1 : -1;
+  const mid = [n.x - d[0] * CW, n.z - d[1] * CW];
+  const g = new THREE.Group();
+  box(0.45, 0.8, 0.3, 0, 1.15, 0, M(pick(shirtCols)), g);
+  box(0.4, 0.75, 0.28, 0, 0.38, 0, M(0x2c3e50), g);
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.15, 10, 8), MAT.skin); head.position.y = 1.72; g.add(head);
+  scene.add(g);
+  const p = { node: n, side, mid, r, dir, t: -delay, off: -7.8 * dir, speed: rnd(1.1, 1.5), mesh: g, x: 0, z: 0 };
+  placePed(p);
+  PEDS.push(p);
+}
+function placePed(p) {
+  p.x = p.mid[0] + p.r[0] * p.off; p.z = p.mid[1] + p.r[1] * p.off;
+  p.mesh.position.set(p.x, 0.15, p.z);
+  p.mesh.rotation.y = Math.atan2(p.r[0] * p.dir, p.r[1] * p.dir);
+}
+const pedInRoad = (p) => p.t >= 0 && Math.abs(p.off) < 6.2;
+
+// ---------- right of way ----------
+function waitingAt(n) {
+  const list = AI.filter(c => c.node === n && c.state === 'waiting').map(c => ({ who: c, a: c.a, turn: c.turn, arr: c.arr }));
+  if (P.node === n && P.stoppedAtLine && !P.inNode) list.push({ who: P, a: P.a, turn: P.signal < 0 ? 'L' : P.signal > 0 ? 'R' : 'S', arr: P.arrEff });
+  return list;
+}
+function precedes(Y, X) {
+  const dt = X.arr - Y.arr;
+  if (dt > 0.8) return true;
+  if (dt < -0.8) return false;
+  if (Y.a === (X.a + 1) % 4) return true;                                   // Y is on X's right
+  if (Y.a === (X.a + 2) % 4 && X.turn === 'L' && Y.turn !== 'L') return true; // left turn yields to oncoming
+  return false;
+}
+// two movements through the same intersection can share it only when they come from opposite
+// sides and neither turns left (or both turn left)
+function conflicts(a1, t1, a2, t2) {
+  if (a1 === a2) return false;
+  if ((a1 + 2) % 4 === a2 && ((t1 !== 'L' && t2 !== 'L') || (t1 === 'L' && t2 === 'L'))) return false;
+  return true;
+}
+const pTurn = () => (P.signal < 0 ? 'L' : P.signal > 0 ? 'R' : 'S');
+function boxBusy(n, X) {
+  if (AI.some(c => c !== X.who && c.node === n && c.state === 'crossing' && conflicts(c.a, c.turn, X.a, X.turn))) return 'car';
+  if (X.who !== P && P.inNode === n && conflicts(P.a, P.signalAtLine < 0 ? 'L' : P.signalAtLine > 0 ? 'R' : 'S', X.a, X.turn)) return 'car';
+  return '';
+}
+function pedBlocks(n, sides) {
+  return PEDS.some(p => p.node === n && sides.includes(p.side) && pedInRoad(p));
+}
+// why X may not go yet ('' = may go)
+function blockReason(X, n) {
+  if (boxBusy(n, X)) return 'box';
+  const e = exitDir(DIRS[X.a], X.turn), exitSide = dirIndex([-e[0], -e[1]]);
+  if (pedBlocks(n, X.who === P ? [X.a] : [X.a, exitSide])) return 'ped';
+  const W = waitingAt(n).filter(Y => Y.who !== X.who);
+  if (W.some(Y => precedes(Y, X))) {
+    const all = W.concat([X]);
+    const first = all.reduce((m, Y) => (Y.arr < m.arr ? Y : m), all[0]);
+    if (first.who === X.who && W.every(Y => !precedes(Y, X) || Y.arr >= X.arr)) return '';
+    return 'turn';
+  }
+  return '';
+}
+
+// ---------- scenarios: what's waiting at the next stop ----------
+function prepareNode(n) {
+  // clear far-away leftovers
+  AI = AI.filter(c => { const keep = Math.hypot(c.x - P.x, c.z - P.z) < 170; if (!keep) removeCar(c); return keep; });
+  const dist = Math.max(10, P.s - LINE - CAR_HALF);
+  const eta = dist / Math.max(P.v, 8) + 2.5;
+  const others = [0, 1, 2, 3].filter(a => a !== P.a);
+  const validTurns = (a) => ['S', 'L', 'R'].filter(t => exitNode(n, exitDir(DIRS[a], t)) || Math.random() < 0.3);
+  const fromSide = (a, off) => {
+    const cruise = rnd(9, 11.5);
+    const s0 = Math.min(B - 16, Math.max(28, LINE + CAR_HALF + cruise * (eta + off) - cruise * cruise / 5));
+    const s1 = exitNode(n, [-DIRS[a][0], -DIRS[a][1]]) ? s0 : Math.min(s0, 60);   // the cul-de-sac side is short
+    const turns = validTurns(a);
+    spawnCar(n, a, pick(turns.length ? turns : ['S']), s1, cruise);
+  };
+  const roll = Math.random();
+  if (roll < 0.25) { /* alone */ }
+  else if (roll < 0.62) fromSide(pick(others), rnd(-3.5, 1.5));
+  else { const k = 2 + Math.floor(Math.random() * 2); for (let q = 0; q < k; q++) fromSide(pick(others), rnd(-6, 4)); }
+  // one or two cars ahead of you in your lane
+  if (Math.random() < 0.3 && P.s > 60) {
+    const k = Math.random() < 0.6 ? 1 : 2;
+    for (let q = 0; q < k; q++) {
+      const s0 = P.s - 26 - q * 9;
+      if (s0 > LINE + 6) { const c = spawnCar(n, P.a, pick(validTurns(P.a)), s0, 7.5); c.v = Math.min(c.v, 7); }
+    }
+  }
+  // a car behind you (you'll see it in the mirror)
+  if (Math.random() < 0.35 && P.s + 30 < B - 12) {
+    const c = spawnCar(n, P.a, pick(validTurns(P.a)), P.s + 30, 11);
+    c.v = P.v;
+  }
+  // people walking
+  if (Math.random() < 0.45) {
+    const k = Math.random() < 0.7 ? 1 : 2;
+    for (let q = 0; q < k; q++) spawnPed(n, Math.floor(Math.random() * 4), Math.max(0, eta + rnd(-6, 2)));
+  }
+}
+
+// ---------- GPS ----------
+function chooseGps(n, a) {
+  const d = DIRS[a];
+  const ok = ['S', 'L', 'R'].filter(t => exitNode(n, exitDir(d, t)));
+  return pick(ok);
+}
+
+// ---------- rule breaks ----------
+function fail(title, why) {
+  if (P.failed || P.done) return;
+  P.failed = true;
+  $('failTitle').textContent = title;
+  $('failWhy').textContent = why;
+  $('fail').hidden = false;
+  alarm();
+}
+const $ = (id) => document.getElementById(id);
+
+// ---------- sound ----------
+let actx = null;
+function ac() { if (!actx) { try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { actx = null; } } return actx; }
+function beep(f, t0, dur, vol = 0.12, type = 'square') {
+  const a = ac(); if (!a) return;
+  const o = a.createOscillator(), g = a.createGain();
+  o.type = type; o.frequency.value = f; g.gain.value = vol;
+  o.connect(g); g.connect(a.destination);
+  o.start(a.currentTime + t0); o.stop(a.currentTime + t0 + dur);
+}
+function alarm() { for (let k = 0; k < 6; k++) { beep(880, k * 0.3, 0.14); beep(660, k * 0.3 + 0.15, 0.14); } }
+function tick() { beep(1800, 0, 0.02, 0.05, 'square'); }
+
+// ---------- the drive ----------
+let night = false;
+function setNight(on) {
+  night = on;
+  scene.background = new THREE.Color(on ? 0x0b1020 : 0x9fc7ea);
+  scene.fog = new THREE.Fog(on ? 0x0b1020 : 0x9fc7ea, on ? 25 : 60, on ? 110 : 180);
+  hemi.intensity = on ? 0.18 : 1.4; sun.intensity = on ? 0.05 : 2.0;
+  headlight.intensity = on ? 60 : 0;
+  $('nightBtn').textContent = on ? 'DAY' : 'NIGHT';
+}
+function reset() {
+  AI.forEach(removeCar); AI = [];
+  PEDS.forEach(p => scene.remove(p.mesh)); PEDS = [];
+  resetPlayer();
+  placeSchool();
+  $('fail').hidden = true; $('done').hidden = true; $('goal').hidden = false;
+  msg('');
+}
+let msgT = 0;
+function msg(t, secs = 3) { $('msg').textContent = t; $('msg').hidden = !t; msgT = secs; }
+
+// work out which stop is ahead of the player
+function findNext() {
+  const f = [Math.sin(P.h), Math.cos(P.h)];
+  let a = -1;
+  for (let k = 0; k < 4; k++) if (dot(f, DIRS[k]) > 0.8) a = k;
+  if (a < 0) return null;
+  const d = DIRS[a];
+  let best = null;
+  for (const n of NODES) {
+    const w = [n.x - P.x, n.z - P.z], s = dot(w, d), lat = Math.abs(w[0] * d[1] - w[1] * d[0]);
+    if (lat < 6 && s > LINE - 3 && s < B + 20 && (!best || s < best.s)) best = { n, s, a };
+  }
+  return best;
+}
+
+function stepPlayer(dt) {
+  // controls
+  const steerKey = (P.keyR ? 1 : 0) - (P.keyL ? 1 : 0);
+  if (steerKey) P.wheel = Math.max(-450, Math.min(450, P.wheel + steerKey * 320 * dt));
+  else if (!P.dragging) {   // the wheel comes back to centre by itself when moving
+    const back = (40 + P.v * 22) * dt;
+    P.wheel = Math.abs(P.wheel) <= back ? 0 : P.wheel - Math.sign(P.wheel) * back;
+  }
+  const gas = Math.max(P.gas, keyGas ? 0.7 : 0), brake = P.brake || keyBrake;
+  let acc = gas * 3.2 - 0.02 * P.v * P.v * 0.1 - 0.15;
+  if (brake) acc = -7.5;
+  else if (gas === 0 && P.v < 1.4) acc = 0.9;          // automatic transmission: it creeps unless you hold the brake
+  P.v = Math.max(0, P.v + acc * dt);
+  const delta = (P.wheel / 15) * Math.PI / 180;       // road wheels
+  P.h -= (P.v / 2.7) * Math.tan(delta) * dt;
+  P.x += Math.sin(P.h) * P.v * dt;
+  P.z += Math.cos(P.h) * P.v * dt;
+  // looking: smooth turn of the head
+  const want = P.look * 75 * Math.PI / 180;
+  P.yaw += (want - P.yaw) * Math.min(1, dt * 6);
+}
+
+function checkRules(dt) {
+  if (P.failed || P.done) return;
+  const f = [Math.sin(P.h), Math.cos(P.h)], r = [-f[1], f[0]];
+  // curb
+  for (const [lx, lz] of [[0.9, 2.2], [-0.9, 2.2], [0.9, -2.2], [-0.9, -2.2]]) {
+    const x = P.x + f[0] * lz - r[0] * lx, z = P.z + f[1] * lz - r[1] * lx;
+    if (!onRoad(x, z)) return fail('HIT THE CURB', 'Your car left the road. Steer to stay in your lane.');
+  }
+  // wrong side, between intersections
+  const nearNode = NODES.some(n => Math.abs(P.x - n.x) < 13 && Math.abs(P.z - n.z) < 13);
+  const nearEnd = Math.abs(P.x) > EXT - 16 || Math.abs(P.z) > EXT - 16;
+  if (!nearNode && !nearEnd && P.v > 1) {
+    for (const c of LINES) {
+      if (Math.abs(P.z - c) < 5 && Math.abs(f[0]) > 0.7 && (P.z - c) * Math.sign(f[0]) < -0.6)
+        return fail('WRONG SIDE OF THE ROAD', 'In Canada you drive on the right side of the street.');
+      if (Math.abs(P.x - c) < 5 && Math.abs(f[1]) > 0.7 && (P.x - c) * -Math.sign(f[1]) < -0.6)
+        return fail('WRONG SIDE OF THE ROAD', 'In Canada you drive on the right side of the street.');
+    }
+  }
+  // speed
+  const limit = inSchool(P.x, P.z) ? SCHOOL_LIMIT : LIMIT;
+  if (P.v * 3.6 > limit + 3) { P.overSpeedT += dt; if (P.overSpeedT > 1.5) return fail('SPEEDING', 'The limit here is ' + limit + ' km/h' + (limit === SCHOOL_LIMIT ? ' (school zone).' : '.')); }
+  else P.overSpeedT = 0;
+  // crashes
+  const myC = [[P.x + f[0] * 1.1, P.z + f[1] * 1.1], [P.x - f[0] * 1.1, P.z - f[1] * 1.1]];
+  for (const c of AI) {
+    const cf = [Math.sin(c.h), Math.cos(c.h)];
+    for (const [ax, az] of myC) for (const s of [1.1, -1.1])
+      if (Math.hypot(ax - (c.x + cf[0] * s), az - (c.z + cf[1] * s)) < 1.95) return fail('CRASH', 'You hit another car.');
+  }
+  for (const p of PEDS) {
+    for (const [ax, az] of myC) if (P.v > 0.3 && Math.hypot(ax - p.x, az - p.z) < 1.3) return fail('YOU HIT A PERSON', 'People walking in a crosswalk always go first.');
+    // driving at someone in a crosswalk
+    if (pedInRoad(p) && P.v > 0.8 && Math.abs(P.x - p.node.x) < 14 && Math.abs(P.z - p.node.z) < 14) {
+      const w = [p.x - P.x, p.z - P.z], ahead = dot(w, f), lat = Math.abs(dot(w, r));
+      if (ahead > 0 && ahead < 6.5 && lat < 2.2) return fail("DIDN'T YIELD TO A PERSON WALKING", 'Wait until people are out of your way before you go.');
+    }
+  }
+}
+
+function stepIntersections(dt) {
+  if (P.failed || P.done) return;
+  // leaving an intersection
+  if (P.inNode) {
+    const n = P.inNode;
+    if (Math.hypot(P.x - n.x, P.z - n.z) > 15) {
+      const dh = wrapA(P.h - P.entryH);
+      const turn = dh > Math.PI / 4 ? 'L' : dh < -Math.PI / 4 ? 'R' : 'S';
+      const want = turn === 'L' ? -1 : turn === 'R' ? 1 : 0;
+      if (P.signalAtLine !== want) {
+        if (turn === 'S') return fail('SIGNAL ON BUT WENT STRAIGHT', 'Your signal told the other drivers you were turning. Only signal for a turn.');
+        return fail('NO ' + (turn === 'L' ? 'LEFT' : 'RIGHT') + ' SIGNAL', 'Signal before you turn, while you wait at the stop line.');
+      }
+      if (turn !== 'S') P.signal = 0;             // the signal cancels itself after the turn
+      P.stops++;
+      if (P.gps && turn !== P.gps) msg('Recalculating...');
+      P.inNode = null; P.node = null; P.gps = null;
+      if (P.stops >= STOPS_TO_FINISH) return finish();
+    }
+    return;
+  }
+  const nx = findNext();
+  if (!nx) { P.node = null; return; }
+  if (nx.n !== P.node) {      // a new stop ahead
+    Object.assign(P, { node: nx.n, a: nx.a, s: nx.s, stoppedAtLine: false, stoppedOverLine: false, arr: null, arrEff: null, lookedL: false, lookedR: false, okT: 0 });
+    P.gps = chooseGps(nx.n, nx.a);
+    prepareNode(nx.n);
+  }
+  const prevFront = P.s - CAR_HALF;
+  P.s = nx.s;
+  const front = P.s - CAR_HALF;
+  // stopping at the line
+  if (P.v < 0.15 && front <= LINE + 3.5 && front >= LINE - 0.6) {
+    if (!P.stoppedAtLine) { P.stoppedAtLine = true; P.arr = now; P.arrEff = now; }
+  }
+  if (P.v < 0.15 && front < LINE - 0.6 && front > LINE - 1.5 && !P.stoppedAtLine)
+    return fail('STOPPED PAST THE STOP LINE', 'Stop with the front of your car behind the white line.');
+  // looking both ways while stopped
+  if (P.v < 0.5 && front < LINE + 8) {
+    if (P.yaw > 0.8) P.lookedL = true;
+    if (P.yaw < -0.8) P.lookedR = true;
+  }
+  // took too long: the other drivers go first
+  if (P.stoppedAtLine) {
+    const me = { who: P, a: P.a, turn: P.signal < 0 ? 'L' : P.signal > 0 ? 'R' : 'S', arr: P.arrEff };
+    if (!blockReason(me, P.node)) { P.okT += dt; if (P.okT > 6) { P.arrEff = now; P.okT = 0; } }
+  }
+  // crossing the line into the intersection
+  if (prevFront >= LINE - 1.5 && front < LINE - 1.5) {     // front of the car reaches the crosswalk
+    if (!P.stoppedAtLine) return fail('RAN THE STOP SIGN', 'Come to a full stop (0 km/h) at the stop line every time.');
+    if (!(P.lookedL && P.lookedR)) return fail("DIDN'T LOOK BOTH WAYS", 'While you are stopped, look left and look right before you go.');
+    const me = { who: P, a: P.a, turn: P.signal < 0 ? 'L' : P.signal > 0 ? 'R' : 'S', arr: P.arrEff };
+    const why = blockReason(me, P.node);
+    if (why === 'box') return fail('THE INTERSECTION WAS NOT CLEAR', 'Wait until the other car is all the way through.');
+    if (why === 'ped') return fail("DIDN'T YIELD TO A PERSON WALKING", 'People in the crosswalk go first.');
+    if (why === 'turn') return fail('NOT YOUR TURN', 'The first car to stop goes first. If two stop at the same time, the car on the right goes first. A left turn waits for oncoming cars.');
+    P.inNode = P.node; P.entryH = P.h; P.signalAtLine = P.signal;
+  }
+}
+
+function stepAI(dt) {
+  for (const c of AI) {
+    const toStop = c.path.uStop - c.u;
+    let vt = c.state === 'crossing' ? (c.turn === 'S' ? c.cruise : 5.5) : c.state === 'exit' ? c.cruise : c.cruise;
+    if (inSchool(c.x, c.z)) vt = Math.min(vt, 8);
+    if (c.state === 'approach' || c.state === 'waiting') vt = Math.min(vt, Math.sqrt(2 * 2.6 * Math.max(0, toStop)));
+    // keep a gap behind anything ahead (other cars or you)
+    const f = [Math.sin(c.h), Math.cos(c.h)];
+    const others = AI.filter(o => o !== c).map(o => [o.x, o.z]).concat([[P.x, P.z]]);
+    for (const [ox, oz] of others) {
+      const w = [ox - c.x, oz - c.z], along = dot(w, f), lat = Math.abs(w[0] * f[1] - w[1] * f[0]);
+      if (along > 0 && along < 26 && lat < 1.7) vt = Math.min(vt, Math.sqrt(2 * 3 * Math.max(0, along - 4.4 - 2.4)));
+    }
+    for (const p of PEDS) {
+      if (!pedInRoad(p)) continue;
+      const w = [p.x - c.x, p.z - c.z], along = dot(w, f), lat = Math.abs(w[0] * f[1] - w[1] * f[0]);
+      if (along > 0 && along < 10 && lat < 2) vt = 0;
+    }
+    const before = c.v;
+    c.v += Math.max(-6 * dt, Math.min(2.2 * dt, vt - c.v));
+    c.v = Math.max(0, c.v);
+    c.braking = c.v < before - 0.01 || c.v < 0.05;
+    c.u += c.v * dt;
+    if (c.state === 'approach' && toStop < 0.35 && c.v < 0.1) { c.state = 'waiting'; c.arr = now; c.waitT = 0; }
+    if (c.state === 'waiting') {
+      c.waitT += dt;
+      if (c.waitT > 1.3 && !blockReason({ who: c, a: c.a, turn: c.turn, arr: c.arr }, c.node)) c.state = 'crossing';
+    }
+    if (c.state === 'crossing' && c.u > c.path.uOut) c.state = 'exit';
+    Object.assign(c, pathPos(c));
+    c.mesh.position.set(c.x, 0, c.z);
+    c.mesh.rotation.y = c.h;
+    const blink = Math.floor(now * 2.5) % 2 === 0 && c.state !== 'exit';
+    c.mesh.userData.sigL.forEach(o => { o.material = blink && c.turn === 'L' ? MAT.amberOn : MAT.amberOff; });
+    c.mesh.userData.sigR.forEach(o => { o.material = blink && c.turn === 'R' ? MAT.amberOn : MAT.amberOff; });
+    c.mesh.userData.tails.forEach(o => { o.material = c.braking || night ? MAT.tailOn : MAT.tail; });
+  }
+  AI = AI.filter(c => {
+    const gone = c.u >= c.path.len - 0.5 || (c.state === 'exit' && Math.hypot(c.x - P.x, c.z - P.z) > 150);
+    if (gone) removeCar(c);
+    return !gone;
+  });
+}
+function stepPeds(dt) {
+  for (const p of PEDS) {
+    p.t += dt;
+    if (p.t >= 0) {
+      const nx = p.mid[0] + p.r[0] * (p.off + p.dir * 1.2), nz = p.mid[1] + p.r[1] * (p.off + p.dir * 1.2);
+      // waits at the curb if a car is in the crosswalk; once in the road, keeps walking
+      // also won't step off the curb in front of a car that is already moving toward the crosswalk
+      const inWay = Math.abs(p.off) > 5.4 && AI.concat([P]).some(c => {
+        const dd = Math.hypot(c.x - nx, c.z - nz);
+        if (dd < 3) return true;
+        const toward = (nx - c.x) * Math.sin(c.h) + (nz - c.z) * Math.cos(c.h);
+        const inBox = Math.hypot(c.x - p.node.x, c.z - p.node.z) < 16;   // or a car turning through the intersection
+        return c.v > 0.5 && ((dd < 20 && toward > 0) || inBox);
+      });
+      if (!inWay) p.off += p.dir * p.speed * dt;
+    }
+    placePed(p);
+    p.mesh.children.forEach((o, k) => { if (k < 2 && p.t >= 0) o.rotation.x = 0.15 * Math.sin(p.t * 7 + k * Math.PI); });
+  }
+  PEDS = PEDS.filter(p => {
+    const gone = Math.abs(p.off) > 8.5 && Math.sign(p.off) === p.dir;
+    if (gone) scene.remove(p.mesh);
+    return !gone;
+  });
+}
+
+function finish() {
+  P.done = true;
+  const t = Math.round(P.t);
+  $('doneText').textContent = STOPS_TO_FINISH + ' four-way stops, no rules broken. Time ' + Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0') + '.';
+  $('done').hidden = false;
+  beep(660, 0, 0.15, 0.1, 'sine'); beep(880, 0.16, 0.25, 0.1, 'sine');
+}
+
+// ---------- HUD ----------
+const wheelEl = $('wheel');
+const ARROW = { S: '↑', L: '↰', R: '↱' };
+const WORD = { S: 'Go straight', L: 'Turn left', R: 'Turn right' };
+function hud() {
+  wheelEl.style.transform = 'rotate(' + P.wheel + 'deg)';
+  $('speed').textContent = Math.round(P.v * 3.6);
+  const limit = inSchool(P.x, P.z) ? SCHOOL_LIMIT : LIMIT;
+  $('limit').textContent = limit;
+  $('limitBox').classList.toggle('school', limit === SCHOOL_LIMIT);
+  if (P.node && P.gps && !P.inNode) {
+    const dist = Math.max(0, Math.round(P.s - LINE - CAR_HALF));
+    $('gpsArrow').textContent = ARROW[P.gps];
+    $('gpsText').textContent = WORD[P.gps] + ' at the stop';
+    $('gpsDist').textContent = dist + ' m';
+  } else if (P.inNode && P.gps) {
+    $('gpsArrow').textContent = ARROW[P.gps]; $('gpsText').textContent = WORD[P.gps]; $('gpsDist').textContent = '';
+  } else { $('gpsArrow').textContent = '↑'; $('gpsText').textContent = 'Follow the road'; $('gpsDist').textContent = ''; }
+  $('gpsCount').textContent = 'Stop ' + Math.min(P.stops + 1, STOPS_TO_FINISH) + ' of ' + STOPS_TO_FINISH;
+  const blink = Math.floor(now * 2.5) % 2 === 0;
+  $('sigL').classList.toggle('on', P.signal < 0); $('sigR').classList.toggle('on', P.signal > 0);
+  $('sigL').classList.toggle('lit', P.signal < 0 && blink); $('sigR').classList.toggle('lit', P.signal > 0 && blink);
+  $('lookL').classList.toggle('on', P.look > 0); $('lookR').classList.toggle('on', P.look < 0);
+  $('brakeBtn').classList.toggle('on', P.brake || keyBrake);
+  $('gasFill').style.height = Math.round(Math.max(P.gas, keyGas ? 0.7 : 0) * 100) + '%';
+}
+
+// ---------- every frame ----------
+let last = performance.now(), lastBlink = 0;
+const mirrorBoxes = { rear: $('mirrorRear'), left: $('mirrorLeft'), right: $('mirrorRight') };
+function resize() {
+  const w = view.clientWidth, h = view.clientHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h; camera.updateProjectionMatrix();
+}
+window.addEventListener('resize', resize);
+function rectOf(el) {
+  const r = el.getBoundingClientRect(), v = view.getBoundingClientRect();
+  return { x: r.left - v.left, y: v.bottom - r.bottom, w: r.width, h: r.height };
+}
+function renderMirror(cam, el) {
+  if (el.hidden) return;
+  const r = rectOf(el);
+  if (r.w < 4) return;
+  cam.aspect = r.w / r.h; flip(cam);
+  renderer.setViewport(r.x, r.y, r.w, r.h);
+  renderer.setScissor(r.x, r.y, r.w, r.h);
+  renderer.render(scene, cam);
+}
+function frame(t) {
+  const dt = Math.min(0.05, (t - last) / 1000);
+  last = t;
+  for (let k = 0; k < (window.ROAD_FAST || 1); k++) {     // ROAD_FAST: test speed-up only
+    if (P.failed || P.done || !started) break;
+    if (window.ROAD_BOT) window.ROAD_BOT(dt);
+    now += dt; P.t += dt;
+    stepPlayer(dt);
+    stepAI(dt); stepPeds(dt);
+    stepIntersections(dt);
+    checkRules(dt);
+  }
+  if (P.signal && Math.floor(now * 2.5) !== lastBlink) { lastBlink = Math.floor(now * 2.5); if (lastBlink % 2 === 0) tick(); }
+  if (msgT > 0 && (msgT -= dt) <= 0) msg('');
+  // camera rig = the car
+  rig.position.set(P.x, 0, P.z);
+  rig.rotation.y = P.h;
+  camera.rotation.set(-0.04, Math.PI + P.yaw, 0);
+  myBody.position.set(P.x, 0, P.z); myBody.rotation.y = P.h;
+  hud();
+  // side mirror shows when you look that way
+  mirrorBoxes.left.hidden = P.yaw < 0.6;
+  mirrorBoxes.right.hidden = P.yaw > -0.6;
+  // main view
+  const w = view.clientWidth, h = view.clientHeight;
+  renderer.setScissorTest(false);
+  renderer.setViewport(0, 0, w, h);
+  hood.visible = dash.visible = true; myBody.visible = false;
+  renderer.render(scene, camera);
+  // mirrors
+  renderer.setScissorTest(true);
+  hood.visible = dash.visible = false;
+  renderMirror(rearCam, mirrorBoxes.rear);
+  renderMirror(leftCam, mirrorBoxes.left);
+  renderMirror(rightCam, mirrorBoxes.right);
+  renderer.setScissorTest(false);
+  requestAnimationFrame(frame);
+}
+
+// ---------- input ----------
+let keyGas = false, keyBrake = false, started = false;
+function start() { if (!started) { started = true; } $('goal').hidden = true; ac(); }
+const KEY = {
+  ArrowUp: 'gas', KeyW: 'gas', ArrowDown: 'brake', KeyS: 'brake', Space: 'brake',
+  ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right',
+};
+window.addEventListener('keydown', e => {
+  if (e.ctrlKey || e.altKey || e.metaKey) return;
+  if (!$('scen').hidden) { if (e.code === 'Escape') $('scen').hidden = true; return; }
+  const k = KEY[e.code];
+  if (k) {
+    e.preventDefault(); start();
+    if (k === 'gas') keyGas = true; else if (k === 'brake') keyBrake = true; else if (k === 'left') P.keyL = true; else P.keyR = true;
+    return;
+  }
+  if (e.repeat) return;
+  if (e.code === 'KeyQ') act('SIGL'); else if (e.code === 'KeyE') act('SIGR');
+  else if (e.code === 'KeyZ') act('LOOKL'); else if (e.code === 'KeyX') act('LOOKR');
+  else if (e.code === 'KeyR') act('RESET'); else if (e.code === 'KeyN') act('NIGHT');
+});
+window.addEventListener('keyup', e => {
+  const k = KEY[e.code];
+  if (k === 'gas') keyGas = false; else if (k === 'brake') keyBrake = false; else if (k === 'left') P.keyL = false; else if (k === 'right') P.keyR = false;
+});
+function act(a) {
+  if (a === 'RESET') return reset();
+  if (a === 'NIGHT') return setNight(!night);
+  if (a === 'SCEN') { $('scen').hidden = false; return; }
+  if (a === 'SCEN1') { $('scen').hidden = true; return reset(); }
+  start();
+  if (a === 'SIGL') P.signal = P.signal < 0 ? 0 : -1;
+  else if (a === 'SIGR') P.signal = P.signal > 0 ? 0 : 1;
+  else if (a === 'LOOKL') P.look = P.look > 0 ? 0 : 1;
+  else if (a === 'LOOKR') P.look = P.look < 0 ? 0 : -1;
+}
+document.querySelectorAll('[data-a]').forEach(b => b.addEventListener('click', () => { act(b.dataset.a); b.blur(); }));
+$('scenClose').addEventListener('click', () => { $('scen').hidden = true; });
+
+// steering wheel: drag it round with a finger or the mouse
+let grabA = 0, grabW = 0;
+const wheelWrap = $('wheelWrap');
+const angleAt = (e) => { const r = wheelWrap.getBoundingClientRect(); return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI; };
+let lastA = 0;
+wheelWrap.addEventListener('pointerdown', e => { start(); wheelWrap.setPointerCapture(e.pointerId); P.dragging = true; lastA = angleAt(e); });
+wheelWrap.addEventListener('pointermove', e => {
+  if (!P.dragging) return;
+  const a = angleAt(e);
+  let d = a - lastA; if (d > 180) d -= 360; if (d < -180) d += 360;
+  lastA = a;
+  P.wheel = Math.max(-450, Math.min(450, P.wheel + d));
+});
+const letGo = () => { P.dragging = false; };
+wheelWrap.addEventListener('pointerup', letGo); wheelWrap.addEventListener('pointercancel', letGo);
+
+// accelerator: slide up; it springs back when you let go
+const gasEl = $('gas');
+const gasAt = (e) => { const r = gasEl.getBoundingClientRect(); return Math.max(0, Math.min(1, (r.bottom - e.clientY) / r.height)); };
+let gasId = null;
+gasEl.addEventListener('pointerdown', e => { start(); gasEl.setPointerCapture(e.pointerId); gasId = e.pointerId; P.gas = gasAt(e); });
+gasEl.addEventListener('pointermove', e => { if (gasId === e.pointerId) P.gas = gasAt(e); });
+const gasUp = (e) => { if (gasId === e.pointerId) { gasId = null; P.gas = 0; } };
+gasEl.addEventListener('pointerup', gasUp); gasEl.addEventListener('pointercancel', gasUp);
+// brake: hold
+const brakeEl = $('brakeBtn');
+brakeEl.addEventListener('pointerdown', e => { start(); brakeEl.setPointerCapture(e.pointerId); P.brake = true; });
+const brakeUp = () => { P.brake = false; };
+brakeEl.addEventListener('pointerup', brakeUp); brakeEl.addEventListener('pointercancel', brakeUp);
+document.addEventListener('contextmenu', e => { if (e.target.closest('#controls')) e.preventDefault(); });
+
+reset();
+setNight(false);
+resize();
+requestAnimationFrame(frame);
+window.ROAD = { P, get AI() { return AI; }, get PEDS() { return PEDS; }, NODES, act, buildPath, blockReason, LINE, CAR_HALF, start: () => start() };   // for testing
