@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Measurement Lab — Vernier Caliper (V6)</title>
+<style>
+:root{--ink:#14232f;--muted:#5a6b78;--line:#d3dde5;--bg:#eef3f7;--accent:#0f6aa6;--good:#13784a;--bad:#a2421a;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{min-height:100vh;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:8px 12px;padding:6px 12px;background:#fff;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.top h1{font-size:1rem;margin:0;white-space:nowrap}
+.chip{font-size:.78rem;padding:3px 9px;border-radius:999px;background:#e6eef5;color:#2b4456;white-space:nowrap}
+.spacer{flex:1}
+select,input,button{font:inherit;color:inherit}
+select,button{border:1px solid #b4c4d0;background:#fff;border-radius:8px;padding:5px 10px;cursor:pointer;min-height:36px}
+select{max-width:100%}
+button:hover{background:#f2f7fb}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button.primary:hover{background:#0c5a8e}
+button[aria-pressed=true]{background:#d9ecfa;border-color:#3d8fc4;font-weight:600}
+button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid #f0b429;outline-offset:2px}
+main{flex:1;display:flex;flex-direction:column;gap:8px;padding:8px 12px 12px;max-width:1400px;width:100%;margin:0 auto}
+.stagewrap{position:relative;background:linear-gradient(#fbfdff,#e7eff5);border:1px solid var(--line);border-radius:10px;overflow:hidden;height:clamp(230px,52vh,620px)}
+#stage{width:100%;height:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+#stage.panning{cursor:grabbing}
+#slider{cursor:ew-resize;outline:none}
+#slider:focus-visible .plate{stroke:#f0b429;stroke-width:3}
+.overlay{position:absolute;top:8px;display:flex;gap:6px;pointer-events:none}
+.overlay.l{left:8px}.overlay.r{right:8px}
+.status{font-size:.82rem;font-weight:600;padding:4px 10px;border-radius:999px;background:#fff3d6;color:#7a4b00;border:1px solid #f0d79a}
+.status.touch{background:#dcf5e7;color:#0f5c37;border-color:#9fd8b6}
+.bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.group{display:flex;gap:4px;align-items:center;padding:3px;border:1px solid var(--line);border-radius:10px;background:#fff;flex-wrap:wrap}
+.group .lbl{font-size:.75rem;color:var(--muted);padding:0 4px;text-transform:uppercase;letter-spacing:.04em}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.answer{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.task{font-weight:600}
+.task small{font-weight:400;color:var(--muted)}
+#answer{width:7em;font-size:1.15rem;padding:5px 8px;border:1px solid #9fb2c0;border-radius:8px;text-align:right;min-height:38px}
+#feedback{font-weight:600;min-height:1.3em;flex-basis:100%}
+#feedback.good{color:var(--good)}#feedback.bad{color:var(--bad)}
+.keypad{display:grid;grid-template-columns:repeat(6,minmax(40px,56px));gap:4px}
+.keypad button{padding:6px 0;font-size:1.05rem}
+#breakdown{margin-top:6px;padding:8px 10px;border-radius:8px;background:#f4f8fb;border:1px dashed #b9cad6;line-height:1.55}
+#breakdown .v{color:#c2410c;font-weight:700}#breakdown .m{color:var(--accent);font-weight:700}
+details{font-size:.92rem;color:#2b4456}
+details summary{cursor:pointer;font-weight:600}
+.hidden{display:none!important}
+.tick{stroke:#1b2a35}
+.hl{stroke:#c2410c!important;stroke-width:2.2!important}
+.hl0{stroke:#0f6aa6!important;stroke-width:2.2!important}
+.contactface{stroke:transparent;stroke-width:3}
+.touching .contactface{stroke:#16a34a}
+footer{font-size:.78rem;color:var(--muted);padding:0 12px 10px;max-width:1400px;margin:0 auto;width:100%}
+.short{display:none}
+@media (max-width:640px){
+  .top{padding:5px 6px;gap:5px}
+  .top h1{font-size:.9rem;flex-basis:100%}
+  .top select{flex:1;min-width:0;font-size:.85rem;padding:4px 6px}
+  #gradeChip{display:none}
+  main{padding:6px;gap:6px}
+  .stagewrap{height:clamp(170px,30vh,320px)}
+  .bar{gap:4px}
+  .group{flex-wrap:nowrap;width:100%;justify-content:space-between}
+  .group button{padding:4px 7px;flex:1}
+  .long{display:none}.short{display:inline}
+  .keypad{grid-template-columns:repeat(6,1fr);width:100%}
+  .group .lbl{display:none}
+  .task small{display:block}
+}
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>Measurement Lab</h1>
+  <label class="sr" for="instrument" style="position:absolute;left:-9999px">Instrument</label>
+  <select id="instrument" aria-label="Instrument">
+    <option value="vernier01" selected>Vernier caliper · 0.1 mm</option>
+    <option disabled>Vernier caliper · 0.02 mm (next)</option>
+    <option disabled>Vernier caliper · 0.001 in (next)</option>
+    <option disabled>Transparent ruler (coming soon)</option>
+    <option disabled>Tape measure (coming soon)</option>
+    <option disabled>Metre stick (coming soon)</option>
+    <option disabled>Digital caliper (coming soon)</option>
+    <option disabled>Micrometer (coming soon)</option>
+    <option disabled>Cloth tape (coming soon)</option>
+    <option disabled>Architectural scale (coming soon)</option>
+  </select>
+  <select id="objectSel" aria-label="Object to measure"></select>
+  <span class="chip" id="gradeChip">Grade 7–8 · answer to 0.1 mm</span>
+  <span class="spacer"></span>
+  <span class="chip" id="scoreChip">Score 0 / 10</span>
+</div>
+
+<main>
+  <div class="stagewrap">
+    <svg id="stage" role="application" aria-label="Vernier caliper. Fixed jaw on the left, movable jaw on the right. Drag the movable jaw or use the arrow keys when it is focused. Drag the background to move the view; scroll or pinch to zoom." xmlns="http://www.w3.org/2000/svg"></svg>
+    <div class="overlay l"><span id="status" class="status" aria-live="polite">Jaw open</span></div>
+    <div class="overlay r"><span id="zoomLbl" class="chip">×1.0</span></div>
+  </div>
+
+  <div class="bar">
+    <div class="group" role="group" aria-label="View">
+      <span class="lbl">View</span>
+      <button data-view="whole" aria-pressed="true"><span class="long">Whole caliper</span><span class="short">Whole</span></button>
+      <button data-view="jaws" aria-pressed="false"><span class="long">Jaws &amp; object</span><span class="short">Jaws</span></button>
+      <button data-view="scale" aria-pressed="false"><span class="long">Scale close-up</span><span class="short">Scale</span></button>
+      <button id="zoomOut" aria-label="Zoom out">−</button>
+      <button id="zoomIn" aria-label="Zoom in">+</button>
+    </div>
+    <div class="group" role="group" aria-label="Movable jaw">
+      <span class="lbl">Jaw</span>
+      <button data-move="-1" title="Close 1 mm" aria-label="Close 1 mm">◀◀<span class="long"> Close</span></button>
+      <button data-move="-0.1" title="Close a little" aria-label="Close a little">◀</button>
+      <button data-move="0.1" title="Open a little" aria-label="Open a little">▶</button>
+      <button data-move="1" title="Open 1 mm" aria-label="Open 1 mm"><span class="long">Open </span>▶▶</button>
+      <button id="contactBtn"><span class="long">Close onto object</span><span class="short">Touch</span></button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="answer">
+      <span class="task" id="task">Object 1 of 10</span>
+      <label for="answer" style="position:absolute;left:-9999px">Your reading in millimetres</label>
+      <input id="answer" autocomplete="off" inputmode="decimal" placeholder="e.g. 24.6" aria-describedby="feedback">
+      <span>mm</span>
+      <button id="check" class="primary">Check</button>
+      <button id="next" disabled>Next object ▶</button>
+      <button id="kpToggle" aria-pressed="false">Keypad</button>
+      <span id="feedback" aria-live="polite"></span>
+    </div>
+    <div id="keypad" class="keypad hidden" style="margin-top:6px"></div>
+    <div id="breakdown" class="hidden"></div>
+    <div id="summary" class="hidden" style="margin-top:6px"></div>
+    <details style="margin-top:6px">
+      <summary>How to read a 0.1 mm vernier</summary>
+      <ol style="margin:6px 0 0;padding-left:20px;line-height:1.6">
+        <li>Close the movable jaw until it just touches the object.</li>
+        <li>Look at the <b>0</b> on the vernier (the short scale on the sliding jaw). Find the last <b>whole-millimetre</b> mark on the main scale at or to the left of it. That is the whole number of millimetres.</li>
+        <li>Find the <b>one</b> vernier line that lines up best with any main-scale line. Its number is the tenths of a millimetre.</li>
+        <li>Add them: e.g. 24 mm + line 6 → <b>24.6 mm</b>. Use <em>Scale close-up</em> to see the lines clearly.</li>
+      </ol>
+      <p style="margin:6px 0 0">Why it works: the 10 vernier spaces cover 9 mm, so each vernier space is 0.9 mm — 0.1 mm shorter than a main-scale space.</p>
+    </details>
+  </div>
+</main>
+<footer>V6 teaching prototype · metric 0.1 mm vernier, outside measurements only. Not yet built: 0.02 mm and inch verniers, inside jaws, depth rod, other instruments, certificates. The jaw opening is never shown as a number until you answer.</footer>
+
+<script>
+'use strict';
+(() => {
+// ---------- Geometry (SVG user units: 10 units = 1 mm) ----------
+const U = 10;            // units per mm
+const X0 = 300;          // world x of the fixed jaw's inside face = main scale 0
+const MAXMM = 150;       // main scale length
+const VDIV = 10;         // vernier divisions
+const VSPACE = 0.9;      // mm per vernier division (10 divisions span 9 mm)
+const MAXOPEN = MAXMM - VDIV * VSPACE; // vernier 10 must stay on the main scale
+const BEAM_TOP = 100, EDGE = 170, PLATE_BOT = 225, JAW_BOT = 620, OBJ_CY = 420;
+const NS = 'http://www.w3.org/2000/svg';
+const $ = id => document.getElementById(id);
+function el(tag, attrs, parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+function txt(x,y,s,attrs,parent){const t=el('text',Object.assign({x,y,'font-family':'Arial, Helvetica, sans-serif',fill:'#1b2a35'},attrs),parent);t.textContent=s;return t}
+
+const svg = $('stage');
+const S = { open: 30, size: 20, revealed: false };
+
+// ---------- Static drawing ----------
+const defs = el('defs',{},svg);
+function grad(id, stops, vertical=true, radial=false){
+  const g = el(radial?'radialGradient':'linearGradient', radial?{id,cx:'35%',cy:'30%',r:'75%'}:(vertical?{id,x1:0,y1:0,x2:0,y2:1}:{id,x1:0,y1:0,x2:1,y2:0}), defs);
+  stops.forEach(([o,c])=>el('stop',{offset:o,'stop-color':c},g));
+}
+grad('gBeam',[[0,'#f3f6f8'],[.6,'#dfe6eb'],[1,'#c9d3da']]);
+grad('gPlate',[[0,'#eef3f6'],[1,'#c4d0d8']]);
+grad('gJaw',[[0,'#d5dee4'],[1,'#a9b8c3']],false);
+grad('gGold',[[0,'#f6dd8c'],[.6,'#d7b154'],[1,'#a9812f']],true,true);
+grad('gSteel',[[0,'#f2f5f7'],[.6,'#bcc7cf'],[1,'#8e9ca7']],true,true);
+grad('gGlass',[[0,'#d9f1ff'],[.5,'#5aa9d6'],[1,'#1f5f8a']],true,true);
+grad('gWood',[[0,'#a77a43'],[.35,'#e2bd85'],[.7,'#c99a5c'],[1,'#8f6534']],false);
+grad('gMetal',[[0,'#9eabb5'],[.3,'#e3e9ed'],[.7,'#c3ccd3'],[1,'#8795a0']],false);
+
+const world = el('g',{},svg);
+// Beam with main scale
+el('rect',{x:X0-240,y:BEAM_TOP,width:(MAXMM+18)*U+240,height:EDGE-BEAM_TOP,rx:5,fill:'url(#gBeam)',stroke:'#7a8d9a','stroke-width':1.5},world);
+const mainG = el('g',{},world);
+const mTicks = [];
+for(let i=0;i<=MAXMM;i++){
+  const x = X0 + i*U;
+  const len = i%10===0 ? 34 : i%5===0 ? 26 : 18;
+  mTicks.push(el('line',{class:'tick',x1:x,y1:EDGE-len,x2:x,y2:EDGE,'stroke-width':1.2,'data-mm':i},mainG));
+  if(i%10===0) txt(x, EDGE-40, String(i), {'font-size':13,'text-anchor':'middle'}, mainG);
+}
+txt(X0+(MAXMM+6)*U, EDGE-40, 'mm', {'font-size':13,'text-anchor':'middle',fill:'#4a5d6b'}, mainG);
+
+// Fixed head + fixed jaw: one rigid piece; inside jaw face at x = X0.
+el('path',{d:`M40,80 H${X0-20} V${PLATE_BOT} H${X0} V${JAW_BOT} H${X0-22} L${X0-90},${PLATE_BOT+105} V${PLATE_BOT} H40 Z`,
+  fill:'url(#gJaw)',stroke:'#5d7180','stroke-width':2,'stroke-linejoin':'round'},world);
+txt(160,160,'0–150 mm',{'font-size':14,'text-anchor':'middle',fill:'#4a5d6b'},world);
+txt(160,182,'0.1 mm',{'font-size':12,'text-anchor':'middle',fill:'#4a5d6b'},world);
+el('line',{class:'contactface',x1:X0-1.5,y1:PLATE_BOT+4,x2:X0-1.5,y2:JAW_BOT-4},world);
+
+const objG = el('g',{'pointer-events':'none'},world);
+
+// Sliding assembly: plate, vernier scale, thumb grip and movable jaw all move together.
+// Local x = 0 is the movable jaw's inside face AND the vernier zero line.
+const slider = el('g',{id:'slider',tabindex:0,role:'slider','aria-label':'Movable jaw. Arrow keys move it 0.1 mm, Shift plus arrow 1 mm.','aria-valuetext':'jaw position hidden'},world);
+el('rect',{x:-20,y:86,width:250,height:BEAM_TOP-86,rx:3,fill:'url(#gPlate)',stroke:'#5d7180','stroke-width':1.5},slider);  // top rail over beam
+el('rect',{x:200,y:86,width:30,height:PLATE_BOT-86,fill:'url(#gPlate)',stroke:'#5d7180','stroke-width':1.5},slider);   // right end wrapping the beam
+el('path',{class:'plate',d:`M-20,${EDGE+0.6} H230 V${PLATE_BOT} H-20 Z`,fill:'url(#gPlate)',stroke:'#5d7180','stroke-width':1.5},slider);
+const vTicks = [];
+for(let i=0;i<=VDIV;i++){
+  const x = i*VSPACE*U;
+  const len = i%5===0 ? 24 : 16;
+  vTicks.push(el('line',{class:'tick',x1:x,y1:EDGE+0.6,x2:x,y2:EDGE+0.6+len,'stroke-width':1.2,'data-v':i},slider));
+  txt(x, EDGE+36, String(i), {'font-size':7.5,'text-anchor':'middle'}, slider);
+}
+txt(150,PLATE_BOT-8,'0.1 mm',{'font-size':9,'text-anchor':'middle',fill:'#4a5d6b'},slider);
+// thumb grip
+el('rect',{x:140,y:PLATE_BOT,width:80,height:22,rx:4,fill:'#9fb0bc',stroke:'#5d7180','stroke-width':1.5},slider);
+for(let k=0;k<11;k++) el('line',{x1:148+k*6.5,y1:PLATE_BOT+4,x2:148+k*6.5,y2:PLATE_BOT+18,stroke:'#5d7180','stroke-width':1.2},slider);
+// movable jaw (mirror of fixed jaw), inside face at local x = 0
+el('path',{d:`M0,${PLATE_BOT} H90 V${PLATE_BOT+105} L22,${JAW_BOT} H0 Z`,fill:'url(#gJaw)',stroke:'#5d7180','stroke-width':2,'stroke-linejoin':'round'},slider);
+el('line',{class:'contactface',x1:1.5,y1:PLATE_BOT+4,x2:1.5,y2:JAW_BOT-4},slider);
+// wider invisible touch target for fingers
+el('rect',{x:-20,y:EDGE,width:250,height:JAW_BOT-EDGE,fill:'transparent'},slider);
+
+// ---------- Objects (all distinct shapes; measured dimension = horizontal width between jaws) ----------
+const OBJECTS = [
+  {id:'coin',    name:'Coin',            dim:'diameter',           min:18, max:28, draw:drawCoin},
+  {id:'washer',  name:'Flat washer',     dim:'outside diameter',   min:14, max:30, draw:drawWasher},
+  {id:'ring',    name:'Ring',            dim:'outside diameter',   min:17, max:24, draw:drawRing},
+  {id:'nut',     name:'Hex nut',         dim:'across the flats',   min:8,  max:24, draw:drawNut},
+  {id:'marble',  name:'Glass marble',    dim:'diameter',           min:12, max:25, draw:drawMarble},
+  {id:'dowel',   name:'Wooden dowel',    dim:'diameter',           min:6,  max:20, draw:drawDowel},
+  {id:'block',   name:'Metal block',     dim:'width',              min:15, max:32, draw:drawBlock},
+  {id:'die',     name:'Dice cube',       dim:'side length',        min:12, max:20, draw:drawDie},
+  {id:'bearing', name:'Ball bearing',    dim:'outside diameter',   min:16, max:32, draw:drawBearing},
+  {id:'eraser',  name:'Eraser',          dim:'length',             min:15, max:30, draw:drawEraser},
+];
+const BG = '#eef3f7';
+function box(w){return {L:X0+1, R:X0+w-1, cx:X0+w/2, cy:OBJ_CY, r:w/2-1}}
+function drawCoin(w,g){const b=box(w);el('circle',{cx:b.cx,cy:b.cy,r:b.r,fill:'url(#gGold)',stroke:'#8a6a1f','stroke-width':2},g);
+  el('circle',{cx:b.cx,cy:b.cy,r:b.r*0.86,fill:'none',stroke:'#a8832f','stroke-width':1.5},g);
+  for(let k=0;k<72;k++){const a=k*Math.PI/36;el('line',{x1:b.cx+Math.cos(a)*b.r*0.9,y1:b.cy+Math.sin(a)*b.r*0.9,x2:b.cx+Math.cos(a)*b.r*0.97,y2:b.cy+Math.sin(a)*b.r*0.97,stroke:'#a8832f','stroke-width':.8},g)}}
+function drawWasher(w,g){const b=box(w);el('circle',{cx:b.cx,cy:b.cy,r:b.r,fill:'url(#gSteel)',stroke:'#5f707c','stroke-width':2},g);
+  el('circle',{cx:b.cx,cy:b.cy,r:w*0.21,fill:BG,stroke:'#5f707c','stroke-width':2},g)}
+function drawRing(w,g){const b=box(w);el('circle',{cx:b.cx,cy:b.cy,r:b.r,fill:'url(#gGold)',stroke:'#8a6a1f','stroke-width':2},g);
+  el('circle',{cx:b.cx,cy:b.cy,r:w*0.4,fill:BG,stroke:'#8a6a1f','stroke-width':2},g)}
+function drawNut(w,g){const b=box(w),h=b.r/Math.sqrt(3);
+  el('polygon',{points:[[b.L,b.cy-h],[b.cx,b.cy-2*h],[b.R,b.cy-h],[b.R,b.cy+h],[b.cx,b.cy+2*h],[b.L,b.cy+h]].map(p=>p.join(',')).join(' '),fill:'url(#gSteel)',stroke:'#4f5f6b','stroke-width':2,'stroke-linejoin':'round'},g);
+  el('circle',{cx:b.cx,cy:b.cy,r:b.r*0.74,fill:'none',stroke:'#7d8b96','stroke-width':1.2},g);
+  el('circle',{cx:b.cx,cy:b.cy,r:b.r*0.5,fill:BG,stroke:'#4f5f6b','stroke-width':2},g);
+  el('circle',{cx:b.cx,cy:b.cy,r:b.r*0.42,fill:'none',stroke:'#9aa7b0','stroke-width':1,'stroke-dasharray':'3 3'},g)}
+function drawMarble(w,g){const b=box(w);el('circle',{cx:b.cx,cy:b.cy,r:b.r,fill:'url(#gGlass)',stroke:'#1d4f72','stroke-width':2},g);
+  el('path',{d:`M${b.cx-b.r*0.5},${b.cy+b.r*0.1} q${b.r*0.5},${-b.r*0.7} ${b.r},${b.r*0.1}`,fill:'none',stroke:'#f59e0b','stroke-width':Math.max(2,w*0.06),'stroke-linecap':'round',opacity:.8},g);
+  el('ellipse',{cx:b.cx-b.r*0.35,cy:b.cy-b.r*0.4,rx:b.r*0.22,ry:b.r*0.13,fill:'#fff',opacity:.75},g)}
+function drawDowel(w,g){const b=box(w),H=280;el('rect',{x:b.L,y:b.cy-H/2,width:b.R-b.L,height:H,rx:2,fill:'url(#gWood)',stroke:'#6f4c22','stroke-width':2},g);
+  for(let k=1;k<4;k++){const x=b.L+(b.R-b.L)*k/4;el('path',{d:`M${x},${b.cy-H/2+6} c-3,60 3,120 0,180 s-2,60 0,${H-198}`,fill:'none',stroke:'#8a5f2e','stroke-width':1,opacity:.6},g)}}
+function drawBlock(w,g){const b=box(w),H=220;el('rect',{x:b.L,y:b.cy-H/2,width:b.R-b.L,height:H,rx:3,fill:'url(#gMetal)',stroke:'#4f5f6b','stroke-width':2},g);
+  el('rect',{x:b.L+8,y:b.cy-H/2+8,width:Math.max(4,b.R-b.L-16),height:H-16,rx:2,fill:'none',stroke:'#8795a0','stroke-width':1},g)}
+function drawDie(w,g){const b=box(w),s=b.R-b.L;el('rect',{x:b.L,y:b.cy-s/2,width:s,height:s,rx:s*0.14,fill:'#fbfbf8',stroke:'#3d4a54','stroke-width':2},g);
+  const p=s*0.27,r=s*0.08;[[0,0],[-p,-p],[p,p],[p,-p],[-p,p]].forEach(([dx,dy])=>el('circle',{cx:b.cx+dx,cy:b.cy+dy,r,fill:'#1b2a35'},g))}
+function drawBearing(w,g){const b=box(w);el('circle',{cx:b.cx,cy:b.cy,r:b.r,fill:'url(#gSteel)',stroke:'#4f5f6b','stroke-width':2},g);
+  el('circle',{cx:b.cx,cy:b.cy,r:b.r*0.82,fill:'#4b5863',stroke:'#3b4650','stroke-width':1},g);
+  el('circle',{cx:b.cx,cy:b.cy,r:b.r*0.56,fill:'url(#gSteel)',stroke:'#4f5f6b','stroke-width':1.5},g);
+  el('circle',{cx:b.cx,cy:b.cy,r:b.r*0.36,fill:BG,stroke:'#4f5f6b','stroke-width':2},g)}
+function drawEraser(w,g){const b=box(w),H=130;el('rect',{x:b.L,y:b.cy-H/2,width:b.R-b.L,height:H,rx:10,fill:'#f4a9b8',stroke:'#b35b6e','stroke-width':2},g);
+  el('rect',{x:b.L+(b.R-b.L)*0.55,y:b.cy-H/2,width:(b.R-b.L)*0.45,height:H,fill:'#4f7fbf',opacity:.85},g);
+  el('rect',{x:b.L,y:b.cy-H/2,width:b.R-b.L,height:H,rx:10,fill:'none',stroke:'#b35b6e','stroke-width':2},g)}
+
+// ---------- Jaw position & contact ----------
+const touching = () => S.open - S.size < 0.005;
+function setOpen(v){
+  v = Math.max(S.size, Math.min(MAXOPEN, v));       // jaw cannot pass into the object
+  S.open = Math.round(v*1e4)/1e4;
+  slider.setAttribute('transform', `translate(${X0 + S.open*U} 0)`);
+  const t = touching();
+  world.classList.toggle('touching', t);
+  $('status').textContent = t ? '✓ Jaw touching the object' : 'Jaw open — not touching';
+  $('status').className = 'status' + (t ? ' touch' : '');
+  updateHighlights();
+}
+function nudge(d){ setOpen(S.open + d); if(view==='jaws'||view==='scale') preset(view); }
+
+// ---------- Camera (viewBox) ----------
+const cam = {cx:0, cy:0, w:1900};
+let view = 'whole', wholeW = 1900;
+const aspect = () => { const r = svg.getBoundingClientRect(), a = r.height/r.width; return (a > 0 && isFinite(a)) ? a : 0.45; };
+function applyCam(){
+  cam.w = Math.max(40, Math.min(4000, cam.w));
+  const h = cam.w*aspect();
+  svg.setAttribute('viewBox', `${cam.cx-cam.w/2} ${cam.cy-h/2} ${cam.w} ${h}`);
+  $('zoomLbl').textContent = '×' + (wholeW/cam.w).toFixed(1);
+  document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.view===view)));
+}
+function fit(x0,y0,x1,y1){ const a=aspect(); cam.w=Math.max(x1-x0,(y1-y0)/a); cam.cx=(x0+x1)/2; cam.cy=(y0+y1)/2; }
+function preset(v){
+  view = v;
+  fit(20,60,X0+(MAXMM+20)*U,650); wholeW = cam.w;
+  if(v==='jaws'){ fit(X0-120, PLATE_BOT-15, X0+S.open*U+120, JAW_BOT+15); }
+  else if(v==='scale'){
+    const a=aspect(), narrow=svg.clientWidth<600;
+    cam.w = Math.max(narrow?150:250, 150/a);        // show ~15–25 mm of scale; leave room above labels for the status badge
+    cam.cx = X0 + S.open*U + VDIV*VSPACE*U/2; cam.cy = EDGE - 10;
+  }
+  applyCam();
+}
+function zoomAt(f, sx, sy){ // sx,sy = fraction of stage width/height
+  const h=cam.w*aspect(); const wx=cam.cx-cam.w/2+sx*cam.w, wy=cam.cy-h/2+sy*h;
+  cam.w/=f; const h2=cam.w*aspect(); cam.cx=wx-(sx-.5)*cam.w; cam.cy=wy-(sy-.5)*h2; view='free'; applyCam();
+}
+
+// ---------- Pointer input: drag jaw, pan view, pinch zoom ----------
+const pts = new Map(); let drag = null;
+const pxToWorld = () => cam.w / svg.getBoundingClientRect().width;
+svg.addEventListener('pointerdown', e => {
+  svg.setPointerCapture(e.pointerId);
+  pts.set(e.pointerId, {x:e.clientX, y:e.clientY});
+  if(pts.size===2){ const [a,b]=[...pts.values()]; drag={kind:'pinch', d:Math.hypot(a.x-b.x,a.y-b.y)}; return; }
+  if(e.target.closest('#slider')){ slider.focus({preventScroll:true}); drag={kind:'jaw', x:e.clientX, start:S.open, k:pxToWorld()}; }
+  else { drag={kind:'pan', x:e.clientX, y:e.clientY, cx:cam.cx, cy:cam.cy, k:pxToWorld()}; svg.classList.add('panning'); }
+});
+svg.addEventListener('pointermove', e => {
+  if(!pts.has(e.pointerId) || !drag) return;
+  pts.set(e.pointerId, {x:e.clientX, y:e.clientY});
+  if(drag.kind==='jaw'){ setOpen(drag.start + (e.clientX-drag.x)*drag.k/U); }
+  else if(drag.kind==='pan'){ cam.cx = drag.cx-(e.clientX-drag.x)*drag.k; cam.cy = drag.cy-(e.clientY-drag.y)*drag.k; view='free'; applyCam(); }
+  else if(drag.kind==='pinch' && pts.size===2){
+    const [a,b]=[...pts.values()], d=Math.hypot(a.x-b.x,a.y-b.y), r=svg.getBoundingClientRect();
+    zoomAt(d/drag.d, ((a.x+b.x)/2-r.left)/r.width, ((a.y+b.y)/2-r.top)/r.height); drag.d=d;
+  }
+});
+function endPtr(e){ pts.delete(e.pointerId); if(pts.size===0){ drag=null; svg.classList.remove('panning'); } else if(drag&&drag.kind==='pinch'){ drag=null; } }
+svg.addEventListener('pointerup', endPtr); svg.addEventListener('pointercancel', endPtr);
+svg.addEventListener('wheel', e => { e.preventDefault(); const r=svg.getBoundingClientRect(); zoomAt(e.deltaY<0?1.15:1/1.15,(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height); }, {passive:false});
+slider.addEventListener('keydown', e => {
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ e.preventDefault(); nudge((e.key==='ArrowRight'?1:-1)*(e.shiftKey?1:0.1)); }
+  else if(e.key==='Home'){ e.preventDefault(); nudge(-1e9); }
+});
+document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => preset(b.dataset.view));
+$('zoomIn').onclick = () => zoomAt(1.4,.5,.5);
+$('zoomOut').onclick = () => zoomAt(1/1.4,.5,.5);
+document.querySelectorAll('[data-move]').forEach(b => b.onclick = () => nudge(Number(b.dataset.move)));
+$('contactBtn').onclick = () => nudge(-1e9);
+new ResizeObserver(() => view==='free' ? applyCam() : preset(view)).observe(svg);
+
+// ---------- Practice round ----------
+const R = {items:[], idx:0};
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function newRound(){
+  R.items = shuffle(OBJECTS.slice()).map(o => ({obj:o, size:Math.round((o.min+Math.random()*(o.max-o.min))*10)/10, tries:0, points:0, state:'todo'}));
+  R.idx = 0; $('summary').classList.add('hidden'); fillSelect(); loadItem(0);
+}
+function fillSelect(){
+  const sel=$('objectSel'); sel.replaceChildren();
+  R.items.forEach((it,i)=>{const o=document.createElement('option');o.value=i;
+    o.textContent=`${i+1}. ${it.obj.name}${it.state==='todo'?'':it.points>0?' ✓':' ✗'}`;sel.append(o)});
+  sel.value = R.idx;
+  const score = R.items.reduce((s,it)=>s+it.points,0);
+  $('scoreChip').textContent = `Score ${score} / ${R.items.length}`;
+}
+function cur(){ return R.items[R.idx]; }
+function loadItem(i){
+  R.idx = i; const it = cur();
+  S.size = it.size; S.revealed = it.state!=='todo';
+  objG.replaceChildren(); it.obj.draw(it.size*U, objG);
+  // start the jaw open by a random, non-round amount so the start position gives nothing away
+  setOpen(it.size + 4 + Math.random()*9);
+  $('task').innerHTML = `Object ${i+1} of ${R.items.length}: ${it.obj.name} <small>— measure the ${it.obj.dim}</small>`;
+  $('answer').value=''; setFeedback('', '');
+  $('check').disabled = it.state!=='todo'; $('next').disabled = it.state==='todo';
+  if(it.state==='todo') $('breakdown').classList.add('hidden'); else showBreakdown(it);
+  fillSelect();
+  preset(view==='free' ? 'whole' : view);
+}
+function setFeedback(msg, cls){ const f=$('feedback'); f.textContent=msg; f.className=cls; }
+function check(){
+  const it = cur(); if(it.state!=='todo') return;
+  const raw = $('answer').value.trim();
+  if(!raw) return setFeedback('Type your reading first.', 'bad');
+  if(!/^\d+(\.\d+)?$/.test(raw)) return setFeedback('Use digits and a decimal point only, for example 24.6', 'bad');
+  if(!touching()) return setFeedback('The jaw is not touching the object yet. Close it until it touches, then read the scale.', 'bad');
+  const dp = (raw.split('.')[1]||'').length;
+  if(dp!==1) return setFeedback(dp===0 ? `Give your reading to one decimal place (0.1 mm). If the vernier 0 line lines up, write ${raw}.0` : 'This caliper reads to 0.1 mm, so give exactly one decimal place.', 'bad');
+  it.tries++;
+  const ans10 = Math.round(Number(raw)*10), true10 = Math.round(it.size*10);
+  if(ans10===true10){
+    it.points = it.tries===1 ? 1 : 0.5; it.state='done';
+    setFeedback(it.tries===1 ? `✓ Correct — ${raw} mm.` : `✓ Correct on the second try — ${raw} mm (½ point).`, 'good');
+    finishItem(it);
+  } else if(it.tries===1){
+    const hint = Math.floor(ans10/10)!==Math.floor(true10/10)
+      ? 'Check the whole millimetres: find the last main-scale mark at or to the left of the vernier 0.'
+      : 'The whole millimetres are right. Look again for the ONE vernier line that lines up best with a main-scale line.';
+    setFeedback('Not quite. ' + hint + ' Try once more.', 'bad');
+  } else {
+    it.points = 0; it.state='done';
+    setFeedback(`Not quite — the reading is ${(true10/10).toFixed(1)} mm.`, 'bad');
+    finishItem(it);
+  }
+}
+function finishItem(it){
+  S.revealed = true; $('check').disabled = true; $('next').disabled = false;
+  showBreakdown(it); updateHighlights(); fillSelect();
+  if(R.items.every(x=>x.state!=='todo')) showSummary();
+}
+function showBreakdown(it){
+  const t10=Math.round(it.size*10), whole=Math.floor(t10/10), n=t10%10;
+  $('breakdown').innerHTML = `Main scale: last mark at or before vernier 0 is <span class="m">${whole} mm</span>. ` +
+    `Vernier line <span class="v">${n}</span> lines up with the main-scale ${whole+n} mm mark → <span class="v">${n} × 0.1 = ${(n/10).toFixed(1)} mm</span>. ` +
+    `Reading: <b>${whole} + ${(n/10).toFixed(1)} = ${(t10/10).toFixed(1)} mm</b>. ` +
+    `<button id="showMe">Show me on the scale</button>`;
+  $('breakdown').classList.remove('hidden');
+  $('showMe').onclick = () => { if(!touching()) setOpen(-1e9); preset('scale'); };
+}
+function showSummary(){
+  const score = R.items.reduce((s,it)=>s+it.points,0);
+  $('summary').innerHTML = `<b>Round complete: ${score} / ${R.items.length}.</b> <button id="again" class="primary">New round (new sizes)</button>`;
+  $('summary').classList.remove('hidden');
+  $('again').onclick = newRound;
+}
+function updateHighlights(){
+  vTicks.forEach(t=>t.classList.remove('hl')); mTicks.forEach(t=>t.classList.remove('hl','hl0'));
+  if(!S.revealed || !touching()) return;
+  const t10=Math.round(S.size*10), whole=Math.floor(t10/10), n=t10%10;
+  mTicks[whole].classList.add('hl0'); vTicks[n].classList.add('hl'); if(mTicks[whole+n]) mTicks[whole+n].classList.add('hl');
+}
+$('check').onclick = check;
+$('answer').addEventListener('keydown', e => { if(e.key==='Enter') check(); });
+$('next').onclick = () => { const n = R.items.findIndex((x,i)=>i>R.idx && x.state==='todo'); const any = R.items.findIndex(x=>x.state==='todo');
+  if(n>=0) loadItem(n); else if(any>=0) loadItem(any); else showSummary(); };
+$('objectSel').onchange = e => loadItem(Number(e.target.value));
+
+// On-screen keypad (also used to stop the phone keyboard covering the caliper)
+['1','2','3','4','5','6','7','8','9','0','.','⌫'].forEach(k => {
+  const b=document.createElement('button'); b.textContent=k; b.type='button';
+  b.onclick=()=>{const a=$('answer'); if(k==='⌫') a.value=a.value.slice(0,-1); else if(k!=='.'||!a.value.includes('.')) a.value+=k;};
+  $('keypad').append(b);
+});
+function setKeypad(on){ $('keypad').classList.toggle('hidden',!on); $('kpToggle').setAttribute('aria-pressed',String(on)); $('answer').setAttribute('inputmode', on?'none':'decimal'); }
+$('kpToggle').onclick = () => setKeypad($('keypad').classList.contains('hidden'));
+setKeypad(matchMedia('(pointer:coarse)').matches);
+
+// ---------- Test hook (used for automated geometry checks; not shown to students) ----------
+function worldX(line){ const m = svg.getScreenCTM().inverse().multiply(line.getScreenCTM()); return m.a*line.x1.baseVal.value + m.c*line.y1.baseVal.value + m.e; }
+window.__ML = {
+  S, setOpen, preset, cam, OBJECTS, R, loadItem, check,
+  setSizeForTest(mm){ S.size = mm; },
+  // Read the caliper the way a student would, using the rendered tick positions only.
+  readFromDOM(){
+    const mx = mTicks.map(worldX), vx = vTicks.map(worldX), v0 = vx[0];
+    let whole = -1; mx.forEach((x,i)=>{ if(x <= v0 + 1e-3) whole = i; });
+    const diffs = vx.map(x => Math.min(...mx.map(m=>Math.abs(m-x))));
+    let best = 0; diffs.forEach((d,i)=>{ if(d < diffs[best]-1e-6) best = i; });
+    const sorted = diffs.slice().sort((a,b)=>a-b);
+    return { reading: whole + best/10, bestLine: best, bestDiffMm: diffs[best]/U, nextDiffMm: sorted[1]/U, vernierSpanMm:(vx[10]-vx[0])/U, gapEdge: vTicks[0].y1.baseVal.value - EDGE };
+  }
+};
+
+newRound();
+})();
+</script>
+</body>
+</html>
