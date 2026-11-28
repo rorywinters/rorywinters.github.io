@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- NOMAD SIM - PROGRAM 16 (browser version, hint button + pause offer, odd-thousandths HOME, 3-part score out of 30, 50% stepover) -->
+<!-- NOMAD SIM - PROGRAM 17 (SCORE + CERTIFICATE buttons, GOAL message, awkward HOME, green/yellow paper, CLOSE view, neutral messages) -->
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nomad Simulator (P16) · Winters Innovative Solutions</title>
+<title>Nomad Simulator (P17) · Winters Innovative Solutions</title>
 <style>
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; background: #1b1d21; color: #eee;
@@ -47,6 +47,20 @@
   #offerShut { background: #73787d; min-width: 38px; }
   #hintText[hidden], #hintOffer[hidden], #topBar[hidden] { display: none; }
   #tapText { float: right; font-weight: 700; }
+  /* P17: goal message at the start, score box, certificate button */
+  #goal { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); width: min(520px, calc(100% - 24px));
+    background: rgba(20, 22, 26, .88); border: 2px solid #4dff66; border-radius: 10px; padding: 16px 18px;
+    text-align: center; font-size: 19px; line-height: 1.4; z-index: 3; pointer-events: none; }
+  #goal b { color: #4dff66; letter-spacing: 2px; }
+  #goal small { display: block; margin-top: 8px; font-size: 13px; color: #bbb; }
+  #goal[hidden], #scoreBox[hidden] { display: none; }
+  button#certBtn { background: #5d6166; color: #aab; }
+  button#certBtn.ready { background: #c9a227; color: #231a00; }
+  #scoreBox { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: flex; align-items: center;
+    justify-content: center; padding: 12px; z-index: 9; }
+  .srow { display: flex; justify-content: space-between; font-size: 18px; margin-top: 10px; }
+  .srow.tot { font-size: 22px; border-top: 2px solid #777; padding-top: 8px; }
+  .snote { font-size: 13px; color: #ccc; }
   #pad { grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(3, 44px); }
   .lbl { font-size: 12px; color: #ddd; margin: 6px 0 3px; }
   #keys { font-size: 12px; color: #ddd; line-height: 1.5; }
@@ -104,16 +118,18 @@
 <div id="topBar" hidden></div>
 <div id="app">
   <div id="view">
+    <div id="goal"><b>GOAL</b><br>Set work zero at the centre of the top of the block (X, Y and Z), then RUN the program.
+      <small>Use as few taps as you can. HINTS cost 1 point each.</small></div>
     <div id="hintText" hidden></div>
     <div id="hintOffer" hidden><span>Stuck? A hint costs 1 point.</span>
-      <button class="hint" id="offerTake">HINT &minus;1</button><button id="offerShut" title="Close">&#10005;</button></div>
+      <button class="hint" id="offerTake">HINTS &minus;1</button><button id="offerShut" title="Close">&#10005;</button></div>
     <div id="crumb"><a href="../../">Lessons</a> › <a href="../">Nomad</a> › Simulator · <a href="../groove-block-simulator/">How to use it</a></div>
     <div id="hint">Drag to orbit · right-drag to pan · wheel to zoom</div>
   </div>
   <div id="panel">
-    <h1>JOG &nbsp;P16</h1>
+    <h1>JOG &nbsp;P17</h1>
     <div id="readout"><div id="rx">X +0.000</div><div id="ry">Y +0.000</div><div id="rz">Z +0.000</div></div>
-    <div id="state">at HOME - jog to the block</div>
+    <div id="state">at HOME</div>
 
     <div id="setupBox">
     <div class="lbl">Setup</div>
@@ -142,28 +158,38 @@
 
     <div class="row" style="grid-template-columns: 1fr 1fr 1.4fr;">
       <button class="grey" data-a="RESET">RESET</button>
-      <button class="hint" data-a="HINT">HINT</button>
+      <button class="hint" data-a="HINT">HINTS</button>
       <button class="run" data-a="RUN">RUN</button>
     </div>
 
     <div class="lbl">View</div>
-    <div class="row" style="grid-template-columns: repeat(3, 1fr);">
+    <div class="row" style="grid-template-columns: repeat(4, 1fr);">
       <button class="grey" data-a="VTOP">Top</button>
       <button class="grey" data-a="VFRONT">Front</button>
+      <button class="grey" data-a="VCLOSE">Close</button>
       <button class="grey" data-a="V3D">3D</button>
+    </div>
+
+    <div class="row" style="grid-template-columns: 1fr 1fr;">
+      <button class="grey" data-a="SCORE">SCORE</button>
+      <button id="certBtn" data-a="CERT">CERTIFICATE</button>
     </div>
 
     <div id="keys">
       <kbd>←</kbd><kbd>→</kbd> X &nbsp; <kbd>↑</kbd><kbd>↓</kbd> Y &nbsp; <kbd>PgUp</kbd><kbd>PgDn</kbd> Z<br>
       <kbd>1</kbd>–<kbd>4</kbd> step &nbsp; <kbd>P</kbd> paper &nbsp; <kbd>R</kbd> reset &nbsp; <kbd>Esc</kbd> stop program<br>
-      <kbd>T</kbd> top view &nbsp; <kbd>F</kbd> front view &nbsp; <kbd>V</kbd> 3D view
+      <kbd>T</kbd> top &nbsp; <kbd>F</kbd> front &nbsp; <kbd>C</kbd> close &nbsp; <kbd>V</kbd> 3D view
     </div>
   </div>
 </div>
+<div id="scoreBox" hidden>
+  <div class="cbox"><div id="scoreBody"></div>
+    <div class="cbtns" style="grid-template-columns: 1fr;"><button class="grey" id="scoreClose">Close</button></div></div>
+</div>
 <div id="cert" hidden>
   <div id="certAsk" class="cbox">
-    <h2>Clean run! &#127881;</h2>
-    <div>You zeroed on the cross, pinched the paper and ran the whole program without cutting the block early.
+    <h2>Certificate</h2>
+    <div>Clean run: you zeroed on the cross, got the paper green and ran the whole program without cutting the block early.
       Type your name for your certificate.</div>
     <div id="certHints" style="margin-top:8px; font-weight:700;"></div>
     <input id="certName" type="text" maxlength="40" placeholder="First and last name" autocomplete="name">
@@ -196,6 +222,6 @@
     </div>
   </div>
 </div>
-<script type="module" src="sim.js?v=20261128p16"></script>
+<script type="module" src="sim.js?v=20261128p17"></script>
 </body>
 </html>
