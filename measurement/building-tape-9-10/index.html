@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<!-- MEASUREMENT LAB - BUILDING TAPE · FEET AND INCHES - V1 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<title>Measurement Lab — Building tape · feet and inches (V1)</title>
+<link rel="stylesheet" href="../common/lab.css?v=1">
+</head>
+<body>
+<div class="top">
+  <h1><a href="../" style="color:inherit;text-decoration:none">Measurement Lab</a></h1>
+  <select id="toolNav" class="toolnav" aria-label="Measuring tool">
+    <option value="../ruler/">Ruler · cm and inches (Gr 7–8)</option>
+    <option value="../building-tape/">Building tape measure (Gr 7–8)</option>
+    <option value="../sewing-tape/">Sewing tape measure (Gr 7–8)</option>
+    <option value="../graduated-cylinder/">Graduated cylinder (Gr 7–8)</option>
+    <option value="../ruler-9-10/">Ruler · mm and 1/16 in (Gr 9–10)</option>
+    <option value="../building-tape-9-10/" selected>Building tape · feet and inches (Gr 9–10)</option>
+    <option value="../sewing-tape-9-10/">Sewing tape · inches (Gr 9–10)</option>
+    <option value="../graduated-cylinder-9-10/">Graduated cylinder · 10 and 25 mL (Gr 9–10)</option>
+    <option value="../vernier-caliper/">Vernier caliper · 0.1 mm</option>
+    <option value="../vernier-caliper-002/">Vernier caliper · 0.02 mm (Gr 9–10)</option>
+    <option disabled>Vernier caliper · 0.001 in (coming soon)</option>
+    <option disabled>Micrometer (coming soon)</option>
+  </select>
+  <select id="objectSel" aria-label="Object to measure"></select>
+  <span class="chip" id="gradeChip">Grade 9–10</span>
+  <span class="spacer"></span>
+  <span class="chip" id="scoreChip">Score 0 / 10</span>
+</div>
+<main>
+  <div class="stagewrap">
+    <svg id="stage" role="img" aria-label="Construction tape measure hooked over the left end of a long board, with the case on the right. Drag to move the view; scroll or pinch to zoom." xmlns="http://www.w3.org/2000/svg"></svg>
+    <div class="overlay r"><span id="zoomLbl" class="chip">×1.0</span></div>
+  </div>
+  <div class="bar">
+    <div class="group" id="views" role="group" aria-label="View"><span class="lbl">View</span></div>
+
+  </div>
+  <div class="card">
+    <div class="answer">
+      <span class="task" id="task">Object 1 of 10</span>
+      <label for="answer" style="position:absolute;left:-9999px">Your reading</label>
+      <input id="answer" autocomplete="off" inputmode="decimal" aria-describedby="feedback">
+      <span id="unit"></span>
+      <button id="check" class="primary">Check</button>
+      <button id="next" disabled>Next object ▶</button>
+      <button id="kpToggle" aria-pressed="false">Keypad</button>
+      <span id="feedback" aria-live="polite"></span>
+    </div>
+    <div id="keypad" class="keypad hidden" style="margin-top:6px"></div>
+    <div id="breakdown" class="hidden"></div>
+    <div id="summary" class="hidden" style="margin-top:6px"></div>
+    <details style="margin-top:6px">
+      <summary>How to read a building tape in feet and inches</summary>
+      <ol style="margin:6px 0 0;padding-left:20px;line-height:1.6">
+        <li>Hook over the left end. Read at the right end (<em>Close-up at the end</em>).</li>
+        <li>Find the last whole inch, then count <b>every sixteenth</b> line past it. Simplify: 8/16 = 1/2, 4/16 = 1/4, 2/16 = 1/8, 6/16 = 3/8.</li>
+        <li>Turn the inches into feet and inches: 1 ft = 12 in. 75 7/16 in = 6 ft 3 7/16 in, written <b>6' 3 7/16"</b>. The red <b>F</b> marks help: 6F is at 72 in.</li>
+        <li>You can type it as <b>6' 3 7/16</b> (feet, the ' key, then inches) or as total inches (75 7/16).</li>
+      </ol>
+    </details>
+  </div>
+</main>
+<footer>V1 · Imperial construction tape (25 ft). Grade 9–10: to the nearest 1/16 in, pieces up to 15 ft, answer in feet and inches. The reading is never shown until you answer.</footer>
+<script src="../common/lab.js?v=1"></script>
+<script>window.ML_LEVEL = '9-10';</script>
+<script>
+// ==========================================================
+//  MEASUREMENT LAB - BUILDING TAPE MEASURE - V1, grade 7–8
+//  Imperial construction tape: 1/16 in lines, red boxes every
+//  16 in (stud spacing), red "F" foot marks every 12 in.
+//  Hook goes over the left end; read at the right end.
+//  Grade 7–8: answer in inches to the nearest 1/8 in.
+//  Grade 9–10 (ML_LEVEL = '9-10'): to the nearest 1/16 in,
+//  longer pieces (up to 15 ft), answer in feet and inches.
+// ==========================================================
+const HI = window.ML_LEVEL === '9-10';
+const { H } = MLab;
+const P = 40;                               // px per inch
+const BT = 20, BH = 56;                     // blade top, blade height
+const BOARD_T = 62;                         // top of the object
+const OBJ = [
+  { name: '2×4 board', min: 24, max: 96, h: 70, fill: '#e2bf86', stroke: '#9a7340' },
+  { name: 'Shelf board', min: 18, max: 48, h: 50, fill: '#d9b27a', stroke: '#8c6533' },
+  { name: 'Baseboard trim', min: 30, max: 96, h: 60, fill: '#f4f1e8', stroke: '#9b978b' },
+  { name: 'Copper pipe', min: 12, max: 72, h: 26, fill: '#c97c45', stroke: '#7d4520', pipe: true },
+  { name: 'Fence picket', min: 36, max: 72, h: 64, fill: '#b98f5e', stroke: '#6f522f' },
+  { name: 'PVC pipe', min: 12, max: 60, h: 30, fill: '#f2f4f5', stroke: '#8a959c', pipe: true },
+  { name: 'Plywood strip', min: 16, max: 48, h: 44, fill: '#e6c995', stroke: '#9c7b45' },
+  { name: 'Window sill', min: 24, max: 60, h: 46, fill: '#ede7da', stroke: '#968c76' },
+  { name: 'Deck board', min: 36, max: 96, h: 56, fill: '#a87b51', stroke: '#5f4226' },
+  { name: 'Drywall strip', min: 12, max: 48, h: 40, fill: '#e9e9e4', stroke: '#9b9b93' },
+];
+function makeRound() {
+  return H.shuffle(OBJ.slice()).map(o => ({ name: o.name, o,
+    key: HI ? Math.round(H.rnd(o.min * 1.5, Math.min(180, o.max * 1.9)) * 16) : Math.round(H.rnd(o.min, o.max) * 8) * 2,   // sixteenths
+    ask: HI ? 'length in feet and inches, to the nearest 1/16 in (read at the right end)' : 'length in inches, to the nearest 1/8 in (read at the right end)' }));
+}
+const X = s => s / 16 * P;
+function draw(g, it, revealed) {
+  const L = X(it.key), o = it.o, end = L + 8 * P;
+  // the object
+  if (o.pipe) { H.rect(0, BOARD_T + 6, L, o.h, { fill: o.fill, stroke: o.stroke, 'stroke-width': 2, rx: 4 }, g);
+    H.rect(0, BOARD_T + 10, L, o.h * .25, { fill: '#fff', opacity: .35 }, g); }
+  else { H.rect(0, BOARD_T, L, o.h, { fill: o.fill, stroke: o.stroke, 'stroke-width': 2 }, g);
+    for (let k = 1; k < 4; k++) H.el('path', { d: `M0,${BOARD_T + o.h * k / 4} C${L * .3},${BOARD_T + o.h * k / 4 - 4} ${L * .6},${BOARD_T + o.h * k / 4 + 5} ${L},${BOARD_T + o.h * k / 4}`, fill: 'none', stroke: o.stroke, opacity: .25 }, g); }
+  // tape blade
+  H.rect(0, BT, end, BH, { fill: '#f6d43c', stroke: '#a88a10', 'stroke-width': 1.5 }, g);
+  for (let s = 0; s <= Math.ceil(end / P * 16); s++) {
+    const x = X(s); if (x > end - 2) break;
+    const inch = s % 16 === 0, Lt = inch ? 30 : s % 8 === 0 ? 22 : s % 4 === 0 ? 16 : s % 2 === 0 ? 12 : 8;
+    const cls = revealed ? (s === it.key ? 'hl' : s === Math.floor(it.key / 16) * 16 ? 'hl0' : '') : '';
+    H.line(x, BT, x, BT + Lt, { class: 'tick ' + cls, 'stroke-width': inch ? 1.6 : 1 }, g);
+    if (inch && s) {
+      const n = s / 16, stud = n % 16 === 0;
+      if (stud) H.rect(x - 13, BT + 32, 26, 20, { fill: '#d4241c', rx: 2 }, g);
+      H.txt(x, BT + 48, String(n), { 'font-size': 17, 'font-weight': 700, 'text-anchor': 'middle', fill: stud ? '#fff' : '#111' }, g);
+      if (n % 12 === 0) H.txt(x + 3, BT + 12, (n / 12) + 'F', { 'font-size': 10, 'font-weight': 700, fill: '#d4241c' }, g);
+    }
+  }
+  // hook over the left end (0 is the inside face of the hook)
+  H.el('path', { d: `M-7,${BT - 6} L2,${BT - 6} L2,${BT + BH} L0,${BT + BH} L0,${BOARD_T + 30} L-7,${BOARD_T + 30} Z`, fill: '#9aa4ad', stroke: '#4c565e', 'stroke-width': 1.5 }, g);
+  for (let k = 0; k < 2; k++) H.el('circle', { cx: 12 + k * 14, cy: BT + BH / 2, r: 3, fill: '#7d868e' }, g);
+  // case
+  H.rect(end, BT - 50, 3.6 * P, 3.4 * P, { fill: '#2d3236', stroke: '#111', 'stroke-width': 2, rx: 26 }, g);
+  H.rect(end + 14, BT - 36, 3.6 * P - 28, 3.4 * P - 28, { fill: '#f1c40f', rx: 18 }, g);
+  H.txt(end + 1.8 * P, BT + 40, '25 FT', { 'font-size': 20, 'font-weight': 700, 'text-anchor': 'middle', fill: '#2d3236' }, g);
+  if (revealed) H.line(L, BT - 10, L, BOARD_T + o.h + 12, { stroke: '#c2410c', 'stroke-width': 1.6, 'stroke-dasharray': '4 3' }, g);
+}
+function parse(raw) {
+  const v = H.parseIn(raw);
+  if (v === null) return { err: "Write inches like 37 3/8 (whole number, space, fraction). Feet work too: 3' 1 3/8" };
+  const k = v * 16;
+  if (Math.abs(k - Math.round(k)) > 1e-6) return { err: HI ? 'Read to the nearest 1/16 inch: use a fraction like 7/16 or 3/8.' : 'Read to the nearest 1/8 inch: use a fraction like 3/8 or 5/8.' };
+  return { key: Math.round(k) };
+}
+function hint(a, w) {
+  if (HI) {
+    if (Math.floor(a / 16) !== Math.floor(w / 16)) return Math.abs(a - w) % 192 < 16 ? 'Check the feet: 1 ft = 12 in, so 75 in = 6 ft 3 in.' : 'Check the whole inches: the last big numbered line at or before the end. Then turn inches into feet and inches (1 ft = 12 in).';
+    return 'The whole inches are right. Count every sixteenth line past it, then simplify: 8/16 = 1/2, 4/16 = 1/4, 2/16 = 1/8.';
+  }
+  if (Math.floor(a / 16) !== Math.floor(w / 16)) return 'Check the whole inches: the last big numbered line at or before the end. Numbers in red boxes are inches too (16, 32, 48…).';
+  return 'The whole inches are right. Count the eighth-inch spaces past it: the long middle line is 1/2, the next are 1/4 and 3/4. Skip the shortest (1/16) lines.';
+}
+const ftIn = k => { const ft = Math.floor(k / 192); return ft ? `${ft}' ${H.fmtIn(k - ft * 192)}"` : H.fmtIn(k) + ' in'; };
+const format = it => HI ? ftIn(it.key) : H.fmtIn(it.key) + ' in';
+function breakdown(it) {
+  if (HI) { const w = Math.floor(it.key / 16), r = it.key % 16, ft = Math.floor(w / 12);
+    return `The end is <span class="v">${r} sixteenths</span> past the <span class="m">${w} in</span> line → ${w} ${r}/16 in = ${H.fmtIn(it.key)} in. ` +
+      `${w} in = ${ft} ft ${w - ft * 12} in (1 ft = 12 in) → <b>${ftIn(it.key)}</b>.`; }
+  const w = Math.floor(it.key / 16), e = (it.key % 16) / 2, ft = Math.floor(w / 12);
+  return `The end is <span class="v">${e} eighths</span> past the <span class="m">${w} in</span> line → <b>${w} + ${e}/8 = ${H.fmtIn(it.key)} in</b>` +
+    (ft ? ` (that's ${ft} ft ${H.fmtIn(it.key - ft * 192)} in, since 1 ft = 12 in).` : '.');
+}
+const views = [
+  { id: 'whole', label: 'Whole tape', short: 'Whole', box: it => [-60, -40, X(it.key) + 12 * P, 180] },
+  { id: 'hook', label: 'Hook end', short: 'Hook', box: (it, n) => [-50, BT - 30, (n ? 4 : 6) * P, BOARD_T + 90] },
+  { id: 'end', label: 'Close-up at the end', short: 'Close-up', box: (it, n) => { const x = X(it.key), w = (n ? 3.2 : 5) * P; return [x - w / 2, BT - 20, x + w / 2, BOARD_T + 60]; } },
+];
+MLab.start({ views, makeRound, draw, parse, hint, format, breakdown,
+  unit: () => HI ? 'ft, in' : 'in', placeholder: () => HI ? "e.g. 6' 3 7/16" : 'e.g. 37 3/8', inputmode: 'text',
+  keys: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', ' ', '/', "'", '⌫'] });
+
+</script>
+</body>
+</html>

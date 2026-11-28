@@ -16,8 +16,12 @@
     <option value="../building-tape/">Building tape measure (Gr 7–8)</option>
     <option value="../sewing-tape/" selected>Sewing tape measure (Gr 7–8)</option>
     <option value="../graduated-cylinder/">Graduated cylinder (Gr 7–8)</option>
+    <option value="../ruler-9-10/">Ruler · mm and 1/16 in (Gr 9–10)</option>
+    <option value="../building-tape-9-10/">Building tape · feet and inches (Gr 9–10)</option>
+    <option value="../sewing-tape-9-10/">Sewing tape · inches (Gr 9–10)</option>
+    <option value="../graduated-cylinder-9-10/">Graduated cylinder · 10 and 25 mL (Gr 9–10)</option>
     <option value="../vernier-caliper/">Vernier caliper · 0.1 mm</option>
-    <option disabled>Vernier caliper · 0.02 mm (coming soon)</option>
+    <option value="../vernier-caliper-002/">Vernier caliper · 0.02 mm (Gr 9–10)</option>
     <option disabled>Vernier caliper · 0.001 in (coming soon)</option>
     <option disabled>Micrometer (coming soon)</option>
   </select>
@@ -63,13 +67,19 @@
 </main>
 <footer>V1 · Soft sewing tape in centimetres. Grade 7–8: cm to 0.1 cm. The picture is not to scale; read the zoomed-in strip. The reading is never shown until you answer.</footer>
 <script src="../common/lab.js?v=1"></script>
+<script>window.ML_LEVEL = '7-8';</script>
 <script>
 // ==========================================================
 //  MEASUREMENT LAB - SEWING TAPE MEASURE - V1, grade 7–8
 //  Wrap the soft tape around a round object; read the number
 //  where the 0 end (metal tip) meets the tape.
 //  Grade 7–8: answer in cm to 0.1 cm (millimetre lines).
+//  Grade 9–10 (ML_LEVEL = '9-10'): the inch side, to 1/8 in.
 // ==========================================================
+const HI = window.ML_LEVEL === '9-10';
+// SC: px per unit, small divisions per unit, half-width shown (units), metal tip length (units)
+const SC = HI ? { px: 100, sub: 8, span: 3.5, tip: 0.22 } : { px: 40, sub: 10, span: 8, tip: 0.55 };
+const tickLen = i => HI ? (i % 8 === 0 ? 20 : i % 4 === 0 ? 16 : i % 2 === 0 ? 12 : 8) : (i % 10 === 0 ? 20 : i % 5 === 0 ? 14 : 8);
 const { H } = MLab;
 const U = 40;                       // px per cm on the zoomed strip
 const ST = 0, SH = 60;              // strip (lower layer) top and height
@@ -88,8 +98,8 @@ const OBJ = [
 ];
 function makeRound() {
   return H.shuffle(OBJ.slice()).map(o => ({ name: o.name, o,
-    key: Math.round(H.rnd(o.min, o.max) * 10),               // millimetres
-    ask: 'distance around it in centimetres, to 0.1 cm (where the 0 end meets the tape)' }));
+    key: HI ? Math.round(H.rnd(o.min, o.max) / 2.54 * 8) : Math.round(H.rnd(o.min, o.max) * 10),   // eighths of an inch, or millimetres
+    ask: HI ? 'distance around it in inches, to the nearest 1/8 in (where the 0 end meets the tape)' : 'distance around it in centimetres, to 0.1 cm (where the 0 end meets the tape)' }));
 }
 function picture(g, o) {
   const w = o.w, h = o.h, x0 = -w / 2, y0 = PY + (380 - h) / 2, ell = w * 0.16;
@@ -117,50 +127,64 @@ function picture(g, o) {
   H.txt(12, ST - 52, 'Where the ends meet (zoomed in)', { 'font-size': 20, fill: '#0f6aa6', 'font-weight': 700 }, g);
 }
 function strip(g, it, revealed) {
-  const R = it.key / 10, x = v => (v - R) * U, lo = R - 8, hi = R + 8;
+  const R = it.key / SC.sub, x = v => (v - R) * SC.px, lo = R - SC.span, hi = R + SC.span;
   // lower layer: the tape further round, numbered up to R and past it
   H.rect(x(lo), ST, x(hi) - x(lo), SH, { fill: '#fbe98a', stroke: '#a38d1c', 'stroke-width': 1.5 }, g);
-  for (let mm = Math.ceil(lo * 10); mm <= hi * 10; mm++) {
-    const cm = mm % 10 === 0, L = cm ? 20 : mm % 5 === 0 ? 14 : 8, xx = x(mm / 10);
-    const cls = revealed ? (mm === it.key ? 'hl' : mm === Math.floor(it.key / 10) * 10 ? 'hl0' : '') : '';
-    H.line(xx, ST, xx, ST + L, { class: 'tick ' + cls, 'stroke-width': cm ? 1.5 : 1 }, g);
-    if (cm) H.txt(xx, ST + 35, String(mm / 10), { 'font-size': 15, 'text-anchor': 'middle', 'font-weight': 700 }, g);
+  for (let i = Math.max(0, Math.ceil(lo * SC.sub)); i <= hi * SC.sub; i++) {
+    const whole = i % SC.sub === 0, xx = x(i / SC.sub);
+    const cls = revealed ? (i === it.key ? 'hl' : i === Math.floor(it.key / SC.sub) * SC.sub ? 'hl0' : '') : '';
+    H.line(xx, ST, xx, ST + tickLen(i), { class: 'tick ' + cls, 'stroke-width': whole ? 1.5 : 1 }, g);
+    if (whole) H.txt(xx, ST + 35, String(i / SC.sub), { 'font-size': 15, 'text-anchor': 'middle', 'font-weight': 700 }, g);
   }
   // upper layer: the 0 end lying on top, coming from the left, ending at the reading
   H.rect(x(lo) - 4, ST + 40, -x(lo) + 4, SH + 6, { fill: '#000', opacity: .12 }, g);
   H.rect(x(lo), ST + 38, -x(lo), SH, { fill: '#fdf3b8', stroke: '#a38d1c', 'stroke-width': 1.5 }, g);
-  for (let mm = 0; mm <= (R - lo) * 10; mm++) {
-    const xx = -mm / 10 * U, L = mm % 10 === 0 ? 20 : mm % 5 === 0 ? 14 : 8;
-    if (mm) H.line(xx, ST + 38 + SH, xx, ST + 38 + SH - L, { class: 'tick', 'stroke-width': mm % 10 ? 1 : 1.5 }, g);
-    if (mm % 10 === 0 && mm) H.txt(xx, ST + 38 + SH - 26, String(mm / 10), { 'font-size': 15, 'text-anchor': 'middle', 'font-weight': 700, transform: `rotate(180 ${xx} ${ST + 38 + SH - 31})` }, g);
+  for (let i = 1; i <= (R - lo) * SC.sub; i++) {
+    const xx = -i / SC.sub * SC.px;
+    H.line(xx, ST + 38 + SH, xx, ST + 38 + SH - tickLen(i), { class: 'tick', 'stroke-width': i % SC.sub ? 1 : 1.5 }, g);
+    if (i % SC.sub === 0) H.txt(xx, ST + 38 + SH - 26, String(i / SC.sub), { 'font-size': 15, 'text-anchor': 'middle', 'font-weight': 700, transform: `rotate(180 ${xx} ${ST + 38 + SH - 31})` }, g);
   }
-  H.rect(-0.55 * U, ST + 38, 0.55 * U, SH, { fill: '#b6bec5', stroke: '#4c565e', 'stroke-width': 1.5, rx: 2 }, g);   // metal tip, 0 at its end
-  H.txt(-0.28 * U, ST + 38 + SH / 2 + 5, '0', { 'font-size': 14, 'text-anchor': 'middle', 'font-weight': 700 }, g);
+  H.rect(-SC.tip * SC.px, ST + 38, SC.tip * SC.px, SH, { fill: '#b6bec5', stroke: '#4c565e', 'stroke-width': 1.5, rx: 2 }, g);   // metal tip, 0 at its end
+  H.txt(-SC.tip * SC.px / 2, ST + 38 + SH / 2 + 5, '0', { 'font-size': 14, 'text-anchor': 'middle', 'font-weight': 700 }, g);
   if (revealed) H.line(0, ST - 12, 0, ST + SH + 50, { stroke: '#c2410c', 'stroke-width': 1.6, 'stroke-dasharray': '4 3' }, g);
   H.txt(x(lo) + 6, ST + SH + 62, '← the 0 end (metal tip) lies on top', { 'font-size': 14, fill: '#5a6b78' }, g);
+  if (HI) H.txt(x(hi) - 6, ST + SH + 62, 'inch side', { 'font-size': 14, fill: '#5a6b78', 'text-anchor': 'end' }, g);
 }
 function draw(g, it, revealed) { picture(g, it.o); strip(g, it, revealed); }
 function parse(raw) {
+  if (HI) {
+    const v = H.parseIn(raw);
+    if (v === null) return { err: 'Write inches like 8 5/8 (whole number, space, fraction).' };
+    const k = v * 8;
+    if (Math.abs(k - Math.round(k)) > 1e-6) return { err: 'This side reads to 1/8 in: use eighths, quarters or halves.' };
+    return { key: Math.round(k) };
+  }
   if (!/^\d+(\.\d+)?$/.test(raw)) return { err: 'Use digits and a decimal point only, for example 22.4' };
   if ((raw.split('.')[1] || '').length > 1) return { err: 'This tape reads to 0.1 cm (1 mm), so give one decimal place at most.' };
   return { key: Math.round(Number(raw) * 10) };
 }
 function hint(a, w) {
+  if (HI) return Math.floor(a / 8) !== Math.floor(w / 8)
+    ? 'Check the whole inches: the last number at or just left of the end of the metal tip.'
+    : 'The whole inches are right. Count the eighth-inch lines from it up to the end of the metal tip, then simplify (4/8 = 1/2).';
   return Math.floor(a / 10) !== Math.floor(w / 10)
     ? 'Check the whole centimetres: the last number on the tape at or just left of the metal tip\'s end. It may be partly under the tip.'
     : 'The whole centimetres are right. Count the millimetre lines from that number up to the end of the metal tip.';
 }
-const format = it => (it.key / 10).toFixed(1) + ' cm';
+const format = it => HI ? H.fmtIn(it.key * 2) + ' in' : (it.key / 10).toFixed(1) + ' cm';
 function breakdown(it) {
+  if (HI) { const w = Math.floor(it.key / 8), e = it.key % 8;
+    return `The end of the metal tip is <span class="v">${e} eighths</span> past the <span class="m">${w} in</span> line → <b>${w} + ${e}/8 = ${H.fmtIn(it.key * 2)} in</b> around.`; }
   const c = Math.floor(it.key / 10), m = it.key % 10;
   return `The end of the metal tip is <span class="v">${m} mm</span> past the <span class="m">${c} cm</span> line → <b>${c} + ${(m / 10).toFixed(1)} = ${(it.key / 10).toFixed(1)} cm</b> around.`;
 }
 const views = [
-  { id: 'whole', label: 'Whole picture', short: 'Whole', box: () => [-8 * U - 20, PY - 30, 8 * U + 20, ST + SH + 80] },
-  { id: 'end', label: 'Close-up where the ends meet', short: 'Close-up', box: (it, n) => { const w = (n ? 3.6 : 6) * U; return [-w / 2, ST - 20, w / 2, ST + SH + 50]; } },
+  { id: 'whole', label: 'Whole picture', short: 'Whole', box: () => [-SC.span * SC.px - 20, PY - 30, SC.span * SC.px + 20, ST + SH + 80] },
+  { id: 'end', label: 'Close-up where the ends meet', short: 'Close-up', box: (it, n) => { const w = (n ? 144 : 240) * (HI ? 1.1 : 1); return [-w / 2, ST - 20, w / 2, ST + SH + 50]; } },
 ];
 MLab.start({ views, makeRound, draw, parse, hint, format, breakdown,
-  unit: () => 'cm', placeholder: () => 'e.g. 22.4' });
+  unit: () => HI ? 'in' : 'cm', placeholder: () => HI ? 'e.g. 8 5/8' : 'e.g. 22.4', inputmode: HI ? 'text' : 'decimal',
+  keys: HI ? ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', ' ', '/', '⌫'] : undefined });
 
 </script>
 </body>

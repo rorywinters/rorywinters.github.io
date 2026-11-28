@@ -16,8 +16,12 @@
     <option value="../building-tape/" selected>Building tape measure (Gr 7–8)</option>
     <option value="../sewing-tape/">Sewing tape measure (Gr 7–8)</option>
     <option value="../graduated-cylinder/">Graduated cylinder (Gr 7–8)</option>
+    <option value="../ruler-9-10/">Ruler · mm and 1/16 in (Gr 9–10)</option>
+    <option value="../building-tape-9-10/">Building tape · feet and inches (Gr 9–10)</option>
+    <option value="../sewing-tape-9-10/">Sewing tape · inches (Gr 9–10)</option>
+    <option value="../graduated-cylinder-9-10/">Graduated cylinder · 10 and 25 mL (Gr 9–10)</option>
     <option value="../vernier-caliper/">Vernier caliper · 0.1 mm</option>
-    <option disabled>Vernier caliper · 0.02 mm (coming soon)</option>
+    <option value="../vernier-caliper-002/">Vernier caliper · 0.02 mm (Gr 9–10)</option>
     <option disabled>Vernier caliper · 0.001 in (coming soon)</option>
     <option disabled>Micrometer (coming soon)</option>
   </select>
@@ -64,6 +68,7 @@
 </main>
 <footer>V1 · Imperial construction tape (25 ft). Grade 7–8: inches to the nearest 1/8 in. The reading is never shown until you answer.</footer>
 <script src="../common/lab.js?v=1"></script>
+<script>window.ML_LEVEL = '7-8';</script>
 <script>
 // ==========================================================
 //  MEASUREMENT LAB - BUILDING TAPE MEASURE - V1, grade 7–8
@@ -71,7 +76,10 @@
 //  16 in (stud spacing), red "F" foot marks every 12 in.
 //  Hook goes over the left end; read at the right end.
 //  Grade 7–8: answer in inches to the nearest 1/8 in.
+//  Grade 9–10 (ML_LEVEL = '9-10'): to the nearest 1/16 in,
+//  longer pieces (up to 15 ft), answer in feet and inches.
 // ==========================================================
+const HI = window.ML_LEVEL === '9-10';
 const { H } = MLab;
 const P = 40;                               // px per inch
 const BT = 20, BH = 56;                     // blade top, blade height
@@ -90,8 +98,8 @@ const OBJ = [
 ];
 function makeRound() {
   return H.shuffle(OBJ.slice()).map(o => ({ name: o.name, o,
-    key: Math.round(H.rnd(o.min, o.max) * 8) * 2,                  // sixteenths, always a whole eighth
-    ask: 'length in inches, to the nearest 1/8 in (read at the right end)' }));
+    key: HI ? Math.round(H.rnd(o.min * 1.5, Math.min(180, o.max * 1.9)) * 16) : Math.round(H.rnd(o.min, o.max) * 8) * 2,   // sixteenths
+    ask: HI ? 'length in feet and inches, to the nearest 1/16 in (read at the right end)' : 'length in inches, to the nearest 1/8 in (read at the right end)' }));
 }
 const X = s => s / 16 * P;
 function draw(g, it, revealed) {
@@ -128,15 +136,23 @@ function parse(raw) {
   const v = H.parseIn(raw);
   if (v === null) return { err: "Write inches like 37 3/8 (whole number, space, fraction). Feet work too: 3' 1 3/8" };
   const k = v * 16;
-  if (Math.abs(k - Math.round(k)) > 1e-6) return { err: 'Read to the nearest 1/8 inch: use a fraction like 3/8 or 5/8.' };
+  if (Math.abs(k - Math.round(k)) > 1e-6) return { err: HI ? 'Read to the nearest 1/16 inch: use a fraction like 7/16 or 3/8.' : 'Read to the nearest 1/8 inch: use a fraction like 3/8 or 5/8.' };
   return { key: Math.round(k) };
 }
 function hint(a, w) {
+  if (HI) {
+    if (Math.floor(a / 16) !== Math.floor(w / 16)) return Math.abs(a - w) % 192 < 16 ? 'Check the feet: 1 ft = 12 in, so 75 in = 6 ft 3 in.' : 'Check the whole inches: the last big numbered line at or before the end. Then turn inches into feet and inches (1 ft = 12 in).';
+    return 'The whole inches are right. Count every sixteenth line past it, then simplify: 8/16 = 1/2, 4/16 = 1/4, 2/16 = 1/8.';
+  }
   if (Math.floor(a / 16) !== Math.floor(w / 16)) return 'Check the whole inches: the last big numbered line at or before the end. Numbers in red boxes are inches too (16, 32, 48…).';
   return 'The whole inches are right. Count the eighth-inch spaces past it: the long middle line is 1/2, the next are 1/4 and 3/4. Skip the shortest (1/16) lines.';
 }
-const format = it => H.fmtIn(it.key) + ' in';
+const ftIn = k => { const ft = Math.floor(k / 192); return ft ? `${ft}' ${H.fmtIn(k - ft * 192)}"` : H.fmtIn(k) + ' in'; };
+const format = it => HI ? ftIn(it.key) : H.fmtIn(it.key) + ' in';
 function breakdown(it) {
+  if (HI) { const w = Math.floor(it.key / 16), r = it.key % 16, ft = Math.floor(w / 12);
+    return `The end is <span class="v">${r} sixteenths</span> past the <span class="m">${w} in</span> line → ${w} ${r}/16 in = ${H.fmtIn(it.key)} in. ` +
+      `${w} in = ${ft} ft ${w - ft * 12} in (1 ft = 12 in) → <b>${ftIn(it.key)}</b>.`; }
   const w = Math.floor(it.key / 16), e = (it.key % 16) / 2, ft = Math.floor(w / 12);
   return `The end is <span class="v">${e} eighths</span> past the <span class="m">${w} in</span> line → <b>${w} + ${e}/8 = ${H.fmtIn(it.key)} in</b>` +
     (ft ? ` (that's ${ft} ft ${H.fmtIn(it.key - ft * 192)} in, since 1 ft = 12 in).` : '.');
@@ -147,7 +163,7 @@ const views = [
   { id: 'end', label: 'Close-up at the end', short: 'Close-up', box: (it, n) => { const x = X(it.key), w = (n ? 3.2 : 5) * P; return [x - w / 2, BT - 20, x + w / 2, BOARD_T + 60]; } },
 ];
 MLab.start({ views, makeRound, draw, parse, hint, format, breakdown,
-  unit: () => 'in', placeholder: () => 'e.g. 37 3/8', inputmode: 'text',
+  unit: () => HI ? 'ft, in' : 'in', placeholder: () => HI ? "e.g. 6' 3 7/16" : 'e.g. 37 3/8', inputmode: 'text',
   keys: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', ' ', '/', "'", '⌫'] });
 
 </script>

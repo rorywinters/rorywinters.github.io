@@ -16,8 +16,12 @@
     <option value="../building-tape/">Building tape measure (Gr 7–8)</option>
     <option value="../sewing-tape/">Sewing tape measure (Gr 7–8)</option>
     <option value="../graduated-cylinder/" selected>Graduated cylinder (Gr 7–8)</option>
+    <option value="../ruler-9-10/">Ruler · mm and 1/16 in (Gr 9–10)</option>
+    <option value="../building-tape-9-10/">Building tape · feet and inches (Gr 9–10)</option>
+    <option value="../sewing-tape-9-10/">Sewing tape · inches (Gr 9–10)</option>
+    <option value="../graduated-cylinder-9-10/">Graduated cylinder · 10 and 25 mL (Gr 9–10)</option>
     <option value="../vernier-caliper/">Vernier caliper · 0.1 mm</option>
-    <option disabled>Vernier caliper · 0.02 mm (coming soon)</option>
+    <option value="../vernier-caliper-002/">Vernier caliper · 0.02 mm (Gr 9–10)</option>
     <option disabled>Vernier caliper · 0.001 in (coming soon)</option>
     <option disabled>Micrometer (coming soon)</option>
   </select>
@@ -62,13 +66,20 @@
 </main>
 <footer>V1 · 50 mL and 100 mL cylinders with 1 mL lines. Grade 7–8: nearest whole mL at the bottom of the meniscus. The reading is never shown until you answer.</footer>
 <script src="../common/lab.js?v=1"></script>
+<script>window.ML_LEVEL = '7-8';</script>
 <script>
 // ==========================================================
 //  MEASUREMENT LAB - GRADUATED CYLINDER - V1, grade 7–8
 //  100 mL (numbers every 10) or 50 mL (numbers every 5)
 //  cylinders with 1 mL lines. Read at the bottom of the
 //  meniscus. Grade 7–8: answer to the nearest whole mL.
+//  Grade 9–10 (ML_LEVEL = '9-10'): 10 mL (0.2 mL lines) and
+//  25 mL (0.5 mL lines) cylinders, answer to one decimal place.
+//  Volumes are kept in tenths of a mL inside the program.
 // ==========================================================
+const HI = window.ML_LEVEL === '9-10';
+// g = mL per small line, num = mL per number, mid = mL per medium line
+const SPEC = { 100: { g: 1, num: 10, mid: 5 }, 50: { g: 1, num: 5, mid: 0 }, 25: { g: 0.5, num: 5, mid: 1 }, 10: { g: 0.2, num: 1, mid: 0 } };
 const { H } = MLab;
 const SCALE_PX = 600, W = 128, X0 = -W / 2;
 const LIQ = [
@@ -78,14 +89,16 @@ const LIQ = [
 ];
 function makeRound() {
   return H.shuffle(LIQ.slice()).map(([name, colour]) => {
-    const cap = Math.random() < .5 ? 100 : 50;
-    const key = Math.round(H.rnd(cap * .08, cap * .95));
-    return { name, colour, cap, key, ask: `volume in a ${cap} mL cylinder, to the nearest mL (bottom of the meniscus)` };
+    const cap = HI ? (Math.random() < .5 ? 25 : 10) : (Math.random() < .5 ? 100 : 50);
+    const g10 = Math.round(SPEC[cap].g * 10);
+    const key = g10 * Math.round(H.rnd(cap * .08, cap * .95) * 10 / g10);     // tenths of a mL, always on a line
+    return { name, colour, cap, key, ask: HI ? `volume in a ${cap} mL cylinder, to one decimal place (bottom of the meniscus)` : `volume in a ${cap} mL cylinder, to the nearest mL (bottom of the meniscus)` };
   });
 }
 const Y = (it, v) => -v * SCALE_PX / it.cap;
 function draw(g, it, revealed) {
-  const top = Y(it, it.cap) - 70, k = SCALE_PX / it.cap, numEvery = it.cap === 100 ? 10 : 5;
+  const top = Y(it, it.cap) - 70, k = SCALE_PX / it.cap, sp = SPEC[it.cap];
+  const g10 = Math.round(sp.g * 10), n10 = sp.num * 10, m10 = sp.mid * 10;
   const defs = H.el('defs', {}, g);
   H.grad(defs, 'glass', [[0, '#cfdde6'], [.15, '#f7fbfd'], [.5, '#ffffff'], [.85, '#eaf2f7'], [1, '#c3d3de']], 1, 0);
   // base and glass tube
@@ -93,16 +106,16 @@ function draw(g, it, revealed) {
   H.rect(X0, top, W, -top + 12, { fill: 'url(#glass)', stroke: '#6d8392', 'stroke-width': 2.5 }, g);
   H.el('path', { d: `M${-X0 - 4},${top} L${-X0 + 16},${top - 14} L${-X0 + 16},${top + 4}`, fill: 'none', stroke: '#6d8392', 'stroke-width': 2.5 }, g);   // spout
   // liquid with a concave meniscus (lowest in the middle)
-  const yv = Y(it, it.key), m = Math.max(7, 1.3 * k);
+  const yv = Y(it, it.key / 10), m = Math.max(7, Math.min(16, 1.3 * k));
   H.el('path', { d: `M${X0 + 2},${yv - m} Q${X0 + 8},${yv} 0,${yv} Q${-X0 - 8},${yv} ${-X0 - 2},${yv - m} L${-X0 - 2},10 L${X0 + 2},10 Z`, fill: it.colour, opacity: .78 }, g);
   H.el('path', { d: `M${X0 + 2},${yv - m} Q${X0 + 8},${yv} 0,${yv} Q${-X0 - 8},${yv} ${-X0 - 2},${yv - m}`, fill: 'none', stroke: '#1d2b36', 'stroke-width': 1.6, opacity: .7 }, g);
   // graduations on the glass (left side), numbers beside the long lines
-  for (let v = 0; v <= it.cap; v++) {
-    const y = Y(it, v), big = v % numEvery === 0, mid = !big && v % (numEvery / 2 === 2.5 ? 5 : 5) === 0;
+  for (let t = g10; t <= it.cap * 10; t += g10) {
+    const y = Y(it, t / 10), big = t % n10 === 0, mid = !big && ((m10 && t % m10 === 0) || (!HI && t % 50 === 0));
     const L = big ? 56 : mid ? 36 : 20;
-    const cls = revealed ? (v === it.key ? 'hl' : v === Math.floor(it.key / numEvery) * numEvery ? 'hl0' : '') : '';
-    if (v) H.line(X0 + 4, y, X0 + 4 + L, y, { class: 'tick ' + cls, 'stroke-width': big ? 1.8 : 1.1 }, g);
-    if (big && v) H.txt(X0 + 4 + L + 6, y + 6, String(v), { 'font-size': 17, 'font-weight': 700 }, g);
+    const cls = revealed ? (t === it.key ? 'hl' : t === Math.floor(it.key / n10) * n10 ? 'hl0' : '') : '';
+    H.line(X0 + 4, y, X0 + 4 + L, y, { class: 'tick ' + cls, 'stroke-width': big ? 1.8 : 1.1 }, g);
+    if (big) H.txt(X0 + 4 + L + 6, y + 6, String(t / 10), { 'font-size': 17, 'font-weight': 700 }, g);
   }
   H.txt(-X0 - 8, top + 34, 'mL', { 'font-size': 15, 'text-anchor': 'end', fill: '#31424e' }, g);
   H.txt(-X0 - 8, top + 52, it.cap + ' mL', { 'font-size': 12, 'text-anchor': 'end', fill: '#5a6b78' }, g);
@@ -113,26 +126,38 @@ function draw(g, it, revealed) {
     H.el('circle', { cx: ex - 2, cy: yv, r: 5, fill: '#1d2b36' }, g); }
 }
 function parse(raw) {
+  if (HI) {
+    if (!/^\d+(\.\d)?$/.test(raw)) return { err: 'Use digits and one decimal place, for example 7.4' };
+    return { key: Math.round(Number(raw) * 10) };
+  }
   if (!/^\d+(\.0+)?$/.test(raw)) return /^\d+\.\d+$/.test(raw) ? { err: 'Read to the nearest whole millilitre: no decimal.' } : { err: 'Use digits only, for example 36' };
-  return { key: Math.round(Number(raw)) };
+  return { key: Math.round(Number(raw)) * 10 };
 }
 function hint(a, w, it) {
-  const n = it.cap === 100 ? 10 : 5;
+  const sp = SPEC[it.cap], n = sp.num, g10 = Math.round(sp.g * 10);
+  if (HI) {
+    if (a > w && a - w <= 2 * g10) return 'Read at the bottom of the curved surface (the meniscus), not where the liquid climbs the glass.';
+    if (Math.floor(a / (n * 10)) !== Math.floor(w / (n * 10))) return `Check the last numbered line below the bottom of the meniscus. Numbers go up by ${n} mL.`;
+    return 'The numbered line is right. Work out what ONE small line is worth (count the spaces between two numbers), then count up to the bottom of the meniscus.';
+  }
+  a /= 10; w /= 10;
   if (a > w && a - w <= 2) return 'Read at the bottom of the curved surface (the meniscus), not where the liquid climbs the glass.';
   if (Math.floor(a / n) !== Math.floor(w / n)) return `Check the last numbered line below the bottom of the meniscus. On this cylinder the numbers go up by ${n}.`;
   return 'The numbered line is right. Count the 1 mL lines up from it to the bottom of the meniscus.';
 }
-const format = it => it.key + ' mL';
+const format = it => HI ? (it.key / 10).toFixed(1) + ' mL' : it.key / 10 + ' mL';
 function breakdown(it) {
-  const n = it.cap === 100 ? 10 : 5, base = Math.floor(it.key / n) * n, d = it.key - base;
-  return `This is a ${it.cap} mL cylinder: numbers every ${n} mL, small lines every 1 mL. The bottom of the meniscus is <span class="v">${d} line${d === 1 ? '' : 's'}</span> above <span class="m">${base} mL</span> → <b>${base} + ${d} = ${it.key} mL</b>.`;
+  const sp = SPEC[it.cap], n10 = sp.num * 10, g10 = Math.round(sp.g * 10), base = Math.floor(it.key / n10) * n10, d = (it.key - base) / g10;
+  const show = t => HI ? (t / 10).toFixed(1) : String(t / 10);
+  return `This is a ${it.cap} mL cylinder: numbers every ${sp.num} mL, small lines every ${sp.g} mL. The bottom of the meniscus is <span class="v">${d} line${d === 1 ? '' : 's'}</span> above <span class="m">${base / 10} mL</span> → ` +
+    `<b>${base / 10} + ${d} × ${sp.g} = ${show(it.key)} mL</b>.`;
 }
 const views = [
   { id: 'whole', label: 'Whole cylinder', short: 'Whole', box: it => [-260, Y(it, it.cap) - 110, 260, 60] },
-  { id: 'eye', label: 'Eye level at the meniscus', short: 'Eye level', box: (it, n) => { const y = Y(it, it.key), h = n ? 120 : 150; return [X0 - 50, y - h / 2, -X0 + 50, y + h / 2]; } },
+  { id: 'eye', label: 'Eye level at the meniscus', short: 'Eye level', box: (it, n) => { const y = Y(it, it.key / 10), h = n ? 120 : 150; return [X0 - 50, y - h / 2, -X0 + 50, y + h / 2]; } },
 ];
 MLab.start({ views, makeRound, draw, parse, hint, format, breakdown,
-  unit: () => 'mL', placeholder: () => 'e.g. 36', keys: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '⌫'] });
+  unit: () => 'mL', placeholder: () => HI ? 'e.g. 7.4' : 'e.g. 36', keys: HI ? undefined : ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '⌫'] });
 
 </script>
 </body>
