@@ -40,23 +40,24 @@ You drive a pretend car through a neighbourhood with eight four-way stops in a r
 
 | Thing | Where on the screen |
 | --- | --- |
-| **GPS** | On the dash, seen through the top of the steering wheel: the turn to make at the next stop, how far away it is, a bar that fills up as you get close, and which stop you're on |
-| **Speed limit** | The small white sign on the dash, up and to the left of the wheel. It turns yellow-green in a school zone |
-| **LIGHTS** | Glows blue on the dash when your headlights are on |
+| **Dash panel** | Bottom right, on the dash: your speed, gear, green signal arrows, the speed limit sign, the blue **LIGHTS** light, and the GPS (the turn to make at the next stop, how far away it is, a bar that fills up as you get close, and which stop you're on) |
+| **Speed limit** | The small white sign in the dash panel. It turns yellow-green in a school zone |
 | **Rear-view mirror** | Top right |
 | **Side mirrors** | Show up when you look left or right |
 | **Steering wheel** | Bottom centre, with your speed in km/h in the middle |
 | **LOOK buttons** | Bottom left: **LOOK LEFT**, **AHEAD**, **LOOK RIGHT**. Tap a side twice for a shoulder check |
 | **Signal stalk** | Left of the steering wheel: tap the top half for a right signal, the bottom half for left. Green arrows blink on the dash beside your speed |
 | **Wiper stalk** | Right of the steering wheel: tap for **OFF**, **INT**, **LO**, **HI** |
-| **Shifter** | Bottom right: **P R N D 3 2 1** (manual: **R N 1 2 3 4**). The gear you're in is lit, and shows under your speed |
-| **BRAKE and GAS** | Under the steering wheel: **BRAKE** on the left, **GAS** on the right. Slide **GAS** up to go, hold **BRAKE** to slow down and stay stopped |
+| **Shifter** | Right of the steering wheel: **P R N D 3 2 1** (manual: **R N 1 2 3 4**). The gear you're in is lit, and shows beside your speed |
+| **BRAKE and GAS** | In the two gaps of the steering wheel: **BRAKE** on the left, **GAS** on the right. Slide **GAS** up to go, hold **BRAKE** to slow down and stay stopped |
+| **Rear-view mirror** | Top right. Drag it to aim it |
+| **Car settings** | Top: car size (**Small**, **Medium**, **Large (SUV)**), seat height (**low**, **normal**, **high**), and how see-through the hood is (**solid** to **90%**). A see-through hood shows your front tyres and bumper, which helps you learn where the front of the car is |
 | **CLUTCH** | Bottom left, only in a **MANUAL** car |
-| **SCENARIO, NIGHT, RAIN, HEADLIGHTS, AUTOMATIC / MANUAL, RESET** | Top left, beside **ROAD READY P3** |
+| **SCENARIO, NIGHT, RAIN, HEADLIGHTS, AUTOMATIC / MANUAL, RESET** | Top left, beside **ROAD READY P4** |
 
 ```brief
 Part 1 · Start the car
-1A · Open it | Open the Road Ready link · phone sideways | GOAL message · ROAD READY P3
+1A · Open it | Open the Road Ready link · phone sideways | GOAL message · ROAD READY P4
 1B · Drive | BRAKE · shift into D · slide GAS up · drag the wheel | Stay in the right lane · under 50 km/h
 Part 2 · Each four-way stop
 2A · Signal and stop | Signal the GPS turn · stop at the white line | Speed 0 · front behind the line
@@ -75,7 +76,7 @@ Night drive | NIGHT · drive again | Headlights only
 | Item | Value |
 | --- | --- |
 | Link | [Road Ready](../road-ready/) |
-| Title at the top | **ROAD READY P3** |
+| Title at the top | **ROAD READY P4** |
 
 1. Click the [Road Ready](../road-ready/) link. On a phone, turn it sideways.
 2. A **GOAL** message sits across the road: *Follow the GPS through 8 four-way stops without breaking a rule of the road.* It goes away when you touch a control.
@@ -94,7 +95,7 @@ Night drive | NIGHT · drive again | Headlights only
 | Wipers | Wiper stalk: tap for **OFF**, **INT**, **LO**, **HI** | **F** |
 | Clutch (manual only) | Hold **CLUTCH** | Hold **C** |
 
-1. The car starts in **P** (park). Hold **BRAKE** and tap **D** on the shifter (or press **G**). **D** lights up on the shifter and under your speed.
+1. The car starts in **P** (park). Hold **BRAKE** (or **S**) and tap **D** on the shifter (or press **G**). Like a real car, it won't shift out of **P** unless you're holding the brake. **D** lights up on the shifter and under your speed.
 2. Slide **GAS** up a little. The car pulls away and the speed in the middle of the wheel goes up.
 3. Drag the wheel a little left and right to stay in the middle of the right-hand lane. The wheel comes back to centre by itself when you let go.
 4. Let go of **GAS**. The car slows down. Hold **BRAKE** to stop. If you let go of **BRAKE** at 0, the car creeps forward, just like a real automatic.
@@ -106,7 +107,7 @@ Night drive | NIGHT · drive again | Headlights only
 
 ### 2A · Signal and stop at the line
 
-1. Read the GPS: **Go straight**, **Turn left** or **Turn right** at the stop. A yellow **STOP AHEAD** sign comes up about 65 m before each stop, and the GPS bar fills up as you get closer.
+1. Read the GPS: **Go straight**, **Turn left** or **Turn right** at the stop. A yellow **STOP AHEAD** sign comes up about 65 m before each stop, and the GPS bar fills up as you get closer. Still learning where the front of the car is? Set the hood to **50%** or **75% see-through** so you can see your bumper and front tyres over the stop line.
 2. If you're turning, signal now with the signal stalk (or **Q** / **E**). The green arrow on the dash blinks and ticks.
 3. Slow down and stop with the front of your car **behind the white stop line**. The speed must read **0**. Keep holding **BRAKE**.
 
@@ -170,6 +171,8 @@ Optional.
 | **SPEEDING** | Keep under 50 km/h, and under 30 km/h in the school zone. |
 | **HIT THE CURB** or **WRONG SIDE OF THE ROAD** | Steer smaller amounts and stay in the right-hand lane. |
 | The car won't move | It's in **P** or **N**. Hold **BRAKE** and shift into **D**. |
+| **Hold the brake to shift out of Park** | Hold **BRAKE** (or **S**) while you shift into **D** or **R**. |
+| I can't see where the front of my car is | Pick **Seat high**, or set the hood to **75% see-through**. |
 | **Stop before shifting into R** | You can only shift into **R** or **P** when the car is stopped. |
 | **GRIND!** (manual) | Hold **CLUTCH** (or **C**) while you change gear. |
 | **NO HEADLIGHTS** | At night, turn your headlights on with **HEADLIGHTS** or **H** before you drive. |

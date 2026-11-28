@@ -1,5 +1,12 @@
 // ==========================================================
-//  ROAD READY - PROGRAM 3 (browser driving simulator, Three.js)
+//  ROAD READY - PROGRAM 4 (browser driving simulator, Three.js)
+//  P4 (Rory's feedback on P3): GPS, speed limit, speed, gear and lights moved
+//  off the windshield onto a dash panel on the right; steering wheel lowered
+//  (only the top shows) with BRAKE and GAS in its two open gaps; higher seat
+//  with a SEAT setting; see-through HOOD button; SMALL / MEDIUM / LARGE car;
+//  raised curbs; a car interior (pillars, door tops, mirrors) when you look
+//  around; hold the brake to shift out of Park; drag the rear-view mirror to aim it.
+//  Hood see-through as a percentage, with the front tyres (steering) and bumper showing through.
 //  P3 (Rory's feedback on P2): smaller car, lower seat; dashed yellow centre
 //  lines; Manitoba-style school zone signs; GOAL goes on the first click or key;
 //  keyboard: W A S D drive, arrows = head (up = ahead, down = shoulder check),
@@ -67,7 +74,7 @@ function flip(cam) {
 
 const M = (c, extra = {}) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: 0.8, side: THREE.DoubleSide }, extra));
 const MAT = {
-  grass: M(0x5f8f45), road: M(0x3d3f44), walk: M(0xb9b7ae), white: M(0xf2f2f2), yellow: M(0xf2c230),
+  grass: M(0x5f8f45), road: M(0x3d3f44), walk: M(0xb9b7ae), curb: M(0xd6d3c8), white: M(0xf2f2f2), yellow: M(0xf2c230),
   post: M(0x8a8f96, { metalness: 0.4 }), trunk: M(0x6b4a2e), leaf: M(0x3f7a35), roof: M(0x5a3f36),
   glass: M(0x1d2a38, { roughness: 0.2 }), tyre: M(0x151515), skin: M(0xc99a77),
   head: new THREE.MeshBasicMaterial({ color: 0xfff6d8, side: THREE.DoubleSide }),
@@ -198,6 +205,8 @@ function sideStuff(x0, z0, x1, z1, along) {     // one block face of a street, a
   if (len < 4) return;
   for (const s of [-1, 1]) {
     const off = 7.5 * s;
+    // P4: raised curb at the edge of the road
+    if (along === 'x') box(len, 0.16, 0.25, (x0 + x1) / 2, 0.08, z0 + 5.12 * s, MAT.curb); else box(0.25, 0.16, len, x0 + 5.12 * s, 0.08, (z0 + z1) / 2, MAT.curb);
     if (along === 'x') box(len, 0.15, 2, (x0 + x1) / 2, 0.075, z0 + off, MAT.walk);
     else box(2, 0.15, len, x0 + off, 0.075, (z0 + z1) / 2, MAT.walk);
     for (let t = 6; t < len - 4; t += 22) {
@@ -334,10 +343,54 @@ scene.add(rig);
 rig.add(camera);
 camera.position.set(0.36, 1.06, 0.1);        // driver's seat: left side (+x is the car's left)
 rig.add(rearCam); rearCam.position.set(0, 1.3, 0.4); rearCam.rotation.set(0.02, 0, 0);
+const mirrorAim = { yaw: 0, pitch: 0.02 };
 rig.add(leftCam); leftCam.position.set(1.0, 1.0, 0.9); leftCam.rotation.set(0.0, -0.32, 0);
 rig.add(rightCam); rightCam.position.set(-1.0, 1.0, 0.9); rightCam.rotation.set(0.0, 0.32, 0);
-const hood = box(1.7, 0.3, 1.1, 0, 0.68, 1.75, M(0x3d4f6b, { roughness: 0.4, metalness: 0.3 }), rig);   // P3: shorter, lower hood
-const dash = box(1.8, 0.16, 0.35, 0, 0.83, 0.75, M(0x1b1c1f), rig);
+// P4: the car you sit in: size, seat height, see-through hood, interior that you see when you turn your head
+const CARS = {
+  small:  { w: 1.55, half: 1.95, hood: 1.0, eye: 1.12, name: 'Small car' },
+  medium: { w: 1.75, half: 2.2, hood: 1.3, eye: 1.22, name: 'Medium car' },
+  large:  { w: 1.95, half: 2.5, hood: 1.6, eye: 1.45, name: 'Large (SUV)' },
+};
+const SEATS = { low: -0.1, normal: 0, high: 0.14 };
+const carCfg = { size: 'medium', seat: 'normal', hoodPct: 0 };   // hoodPct: how see-through the hood is (0-90 %)
+const frontWheels = [];
+const hoodMat = M(0x3d4f6b, { roughness: 0.4, metalness: 0.3, transparent: true, opacity: 1 });
+const trimMat = M(0x1b1c1f);
+const cabin = new THREE.Group();
+rig.add(cabin);
+let hood = null, dash = null;
+function buildCar() {
+  cabin.children.slice().forEach(o => { cabin.remove(o); if (o.geometry) o.geometry.dispose(); });
+  const c = CARS[carCfg.size], hw = c.w / 2, eye = c.eye + SEATS[carCfg.seat];
+  const sill = eye - 0.32;                                    // bottom of the side windows
+  hood = box(c.w * 0.92, 0.22, c.hood, 0, sill - 0.12, 0.85 + c.hood / 2, hoodMat, cabin);
+  dash = box(c.w - 0.1, 0.1, 0.35, 0, sill - 0.16, 0.6, trimMat, cabin);
+  for (const sx of [-1, 1]) {
+    const p = box(0.035, 0.8, 0.035, sx * (hw + 0.01), sill + 0.36, 0.92, trimMat, cabin); p.rotation.x = -0.75;   // thin A-pillars, well forward
+    box(0.05, 0.2, 2.0, sx * (hw - 0.02), sill - 0.12, -0.35, trimMat, cabin);                                  // door tops
+    box(0.05, 0.6, 0.08, sx * (hw - 0.03), sill + 0.3, -0.85, trimMat, cabin);                                  // B-pillars
+    box(0.16, 0.12, 0.08, sx * (hw + 0.12), sill + 0.04, 0.62, trimMat, cabin);                                 // mirror housings
+  }
+  box(c.w - 0.1, 0.05, 1.2, 0, eye + 0.42, -0.5, trimMat, cabin);                                                // roof (above and behind you)
+  // front tyres (they steer with the wheel) and the front bumper, seen through a see-through hood
+  frontWheels.length = 0;
+  for (const sx of [-1, 1]) {
+    const g = new THREE.Group(); g.position.set(sx * (hw - 0.22), 0.36, c.half - 0.62); cabin.add(g);
+    const t = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.26, 20), M(0x232323)); t.rotation.z = Math.PI / 2; g.add(t);
+    const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.25, 12), MAT.post); hub.rotation.z = Math.PI / 2; g.add(hub);
+    frontWheels.push(g);
+  }
+  box(c.w, 0.28, 0.18, 0, 0.5, c.half - 0.08, M(0x2b2d31), cabin);
+  box(c.w * 0.8, 0.1, 0.2, 0, 0.72, c.half - 0.12, MAT.post, cabin);
+  const pct = carCfg.hoodPct / 100;
+  hoodMat.opacity = 1 - pct; hoodMat.depthWrite = pct === 0; hoodMat.transparent = pct > 0; hoodMat.needsUpdate = true;
+  camera.position.set(hw * 0.42, eye, 0.05);
+  rearCam.position.set(0, eye + 0.12, 0.45);
+  leftCam.position.set(hw + 0.12, sill + 0.04, 0.62); rightCam.position.set(-hw - 0.12, sill + 0.04, 0.62);
+  CAR_HALF_P = c.half; CAR_HW = hw;
+}
+let CAR_HALF_P = 2.2, CAR_HW = 0.88;
 const headlight = new THREE.SpotLight(0xfff3d6, 0, 70, 0.5, 0.5, 1.2);
 headlight.position.set(0, 0.8, 2.2); rig.add(headlight);
 const hlTarget = new THREE.Object3D(); hlTarget.position.set(0, 0, 20); rig.add(hlTarget); headlight.target = hlTarget;
@@ -679,6 +732,7 @@ function shift(g) {
   if (P.trans === 'manual') {
     if (!(P.clutch || keyClutch) || wrongWay) { beep(140, 0, 0.3, 0.12, 'sawtooth'); msg('GRIND!', 1.5); return; }
   } else if (wrongWay) { msg('Stop before shifting into ' + g, 2); return; }
+  else if (P.gear === 'P' && !(P.brake || keyBrake)) { msg('Hold the brake to shift out of Park', 2.5); return; }   // P4
   P.gear = g;
 }
 function shiftStep(k) {
@@ -691,7 +745,7 @@ function checkRules(dt) {
   if (P.failed || P.done) return;
   const f = [Math.sin(P.h), Math.cos(P.h)], r = [-f[1], f[0]];
   // curb
-  for (const [lx, lz] of [[0.9, 2.2], [-0.9, 2.2], [0.9, -2.2], [-0.9, -2.2]]) {
+  for (const [lx, lz] of [[CAR_HW, CAR_HALF_P], [-CAR_HW, CAR_HALF_P], [CAR_HW, -CAR_HALF_P], [-CAR_HW, -CAR_HALF_P]]) {
     const x = P.x + f[0] * lz - r[0] * lx, z = P.z + f[1] * lz - r[1] * lx;
     if (!onRoad(x, z)) return fail('HIT THE CURB', 'Your car left the road. Steer to stay in your lane.');
   }
@@ -761,9 +815,9 @@ function stepIntersections(dt) {
     P.gps = chooseGps(nx.n, nx.a);
     prepareNode(nx.n);
   }
-  const prevFront = P.s - CAR_HALF;
+  const prevFront = P.s - CAR_HALF_P;
   P.s = nx.s;
-  const front = P.s - CAR_HALF;
+  const front = P.s - CAR_HALF_P;
   // stopping at the line
   if (Math.abs(P.v) < 0.15 && front <= LINE + 3.5 && front >= LINE - 0.6) {
     if (!P.stoppedAtLine) { P.stoppedAtLine = true; P.arr = now; P.arrEff = now; }
@@ -894,7 +948,7 @@ function hud() {
   $('limit').textContent = limit;
   $('limitBox').classList.toggle('school', limit === SCHOOL_LIMIT);
   if (P.node && P.gps && !P.inNode) {
-    const dist = Math.max(0, Math.round(P.s - LINE - CAR_HALF));
+    const dist = Math.max(0, Math.round(P.s - LINE - CAR_HALF_P));
     $('gpsArrow').textContent = ARROW[P.gps];
     $('gpsText').textContent = WORD[P.gps] + ' at the stop';
     $('gpsDist').textContent = dist + ' m';
@@ -953,6 +1007,7 @@ function frame(t) {
   rig.rotation.y = P.h;
   camera.rotation.set(-0.06, Math.PI + P.yaw, 0);
   myBody.position.set(P.x, 0, P.z); myBody.rotation.y = P.h;
+  frontWheels.forEach(g => { g.rotation.y = -(P.wheel / 15) * Math.PI / 180; });   // tyres steer
   hud();
   // side mirror shows when you look that way
   mirrorBoxes.left.hidden = P.yaw < 0.6 || P.yaw > 1.8;
@@ -962,11 +1017,11 @@ function frame(t) {
   const w = view.clientWidth, h = view.clientHeight;
   renderer.setScissorTest(false);
   renderer.setViewport(0, 0, w, h);
-  hood.visible = dash.visible = true; myBody.visible = false;
+  cabin.visible = true; myBody.visible = false;
   renderer.render(scene, camera);
   // mirrors
   renderer.setScissorTest(true);
-  hood.visible = dash.visible = false;
+  cabin.visible = false;
   renderMirror(rearCam, mirrorBoxes.rear);
   renderMirror(leftCam, mirrorBoxes.left);
   renderMirror(rightCam, mirrorBoxes.right);
@@ -1008,6 +1063,7 @@ function act(a) {
   if (a === 'SCEN') { $('scen').hidden = false; return; }
   if (a === 'SCEN1') { $('scen').hidden = true; return reset(); }
   if (a === 'RAIN') { rain = !rain; applySky(); return; }
+  if (a === 'HOOD') { const L = [0, 25, 50, 75, 90]; carCfg.hoodPct = L[(L.indexOf(carCfg.hoodPct) + 1) % L.length]; $('hoodSel').value = carCfg.hoodPct; buildCar(); return; }
   if (a === 'TRANS') {
     if (Math.abs(P.v) > 0.1) return msg('Stop the car first', 2);
     P.trans = P.trans === 'manual' ? 'auto' : 'manual'; P.gear = P.trans === 'manual' ? 'N' : 'P'; P.stalled = false; return;
@@ -1027,6 +1083,23 @@ function act(a) {
 }
 document.querySelectorAll('[data-a]').forEach(b => b.addEventListener('click', () => { act(b.dataset.a); b.blur(); }));
 $('scenClose').addEventListener('click', () => { $('scen').hidden = true; });
+// P4: car size and seat height
+$('carSize').addEventListener('change', e => { carCfg.size = e.target.value; buildCar(); e.target.blur(); });
+$('seatSel').addEventListener('change', e => { carCfg.seat = e.target.value; buildCar(); e.target.blur(); });
+$('hoodSel').addEventListener('change', e => { carCfg.hoodPct = +e.target.value; buildCar(); e.target.blur(); });
+// P4: drag the rear-view mirror to aim it
+{
+  const el = $('mirrorRear'); let drag = null;
+  el.addEventListener('pointerdown', e => { el.setPointerCapture(e.pointerId); drag = [e.clientX, e.clientY, mirrorAim.yaw, mirrorAim.pitch]; });
+  el.addEventListener('pointermove', e => {
+    if (!drag) return;
+    mirrorAim.yaw = Math.max(-0.35, Math.min(0.35, drag[2] - (e.clientX - drag[0]) * 0.004));
+    mirrorAim.pitch = Math.max(-0.2, Math.min(0.2, drag[3] - (e.clientY - drag[1]) * 0.004));
+    rearCam.rotation.set(mirrorAim.pitch, mirrorAim.yaw, 0);
+  });
+  const up = () => { drag = null; };
+  el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+}
 // P3: the GOAL message goes away on the first click, tap or key anywhere
 window.addEventListener('pointerdown', () => { $('goal').hidden = true; }, true);
 window.addEventListener('keydown', () => { $('goal').hidden = true; }, true);
@@ -1071,6 +1144,7 @@ $('wiperStalk').addEventListener('click', () => act('WIPER'));
 document.addEventListener('contextmenu', e => { if (e.target.closest('#controls')) e.preventDefault(); });
 
 reset();
+buildCar();
 setNight(false);
 resize();
 requestAnimationFrame(frame);

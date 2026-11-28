@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- ROAD READY - PROGRAM 3 (WASD = car, arrows = head, GPS on the dash behind the wheel, pedals under the wheel, headlights, 4-speed manual, key labels) -->
+<!-- ROAD READY - PROGRAM 4 (dash panel on the right: GPS, limit, speed; lowered wheel with BRAKE and GAS in its gaps; seat, hood, car size; curbs; interior; mirror aim) -->
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Road Ready (P3) · Winters Innovative Solutions</title>
+<title>Road Ready (P4) · Winters Innovative Solutions</title>
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; height: 100%; overflow: hidden; background: #111; color: #eee;
@@ -104,6 +104,38 @@
     touch-action: none; overflow: hidden; cursor: ns-resize; }
   #gasFill { position: absolute; left: 0; right: 0; bottom: 0; height: 0; background: linear-gradient(#5ee36b, #1a9a3a); }
   #gas span { position: absolute; left: 0; right: 0; top: 6px; text-align: center; font-size: 11px; font-weight: 800; color: #ccc; }
+  /* P4: lowered wheel (only the top shows), pedals in its two gaps, shifter beside it, dash panel on the right */
+  #top select { font: inherit; font-size: 13px; font-weight: 700; color: #fff; background: rgba(40,44,50,.85); border: 0; border-radius: 8px; padding: 6px 6px; }
+  #mirrorRear { pointer-events: auto; cursor: move; }
+  #wheelWrap { width: 330px; height: 330px; transform: translate(-50%, 185px); }
+  #brakeBtn { left: calc(50% - 126px); bottom: 6px; width: 88px; height: 74px; z-index: 2; }
+  #gas { left: calc(50% + 40px); bottom: 6px; width: 84px; height: 104px; z-index: 2; }
+  #rightPad { right: auto; left: calc(50% + 180px); bottom: 6px; }
+  #shifter button { padding: 2px 0; font-size: 14px; }
+  #sigStalk { left: calc(50% - 240px); bottom: 70px; }
+  #wiperStalk { left: calc(50% + 240px); bottom: 150px; }
+  #dashPanel { position: absolute; left: calc(50% + 240px); bottom: 6px; width: 260px; background: #111317; border: 2px solid #2a2d33;
+    border-radius: 12px; padding: 6px 8px; pointer-events: none; }
+  #dashRow { display: flex; align-items: center; gap: 6px; margin-bottom: 5px; }
+  #dashRow .dashSig { position: static; transform: none; font-size: 18px; }
+  #speedBox { position: static; transform: none; width: 64px; height: auto; background: none; border-radius: 0; }
+  #speed { font-size: 30px; }
+  #gearShow { font-size: 18px; min-width: 22px; text-align: center; }
+  #limitBox { position: static; margin-left: auto; width: 42px; }
+  #limitBox b { font-size: 18px; }
+  #dashLights { position: static; font-size: 10px; text-align: center; line-height: 1.1; }
+  #gps { position: static; transform: none; width: auto; height: auto; padding: 4px 8px; }
+  @media (max-width: 1000px) {
+    #dashPanel { width: 186px; left: calc(50% + 228px); }
+    #speed { font-size: 24px; } #speedBox { width: 50px; }
+    #sigStalk { left: calc(50% - 226px); }
+    #wiperStalk { left: auto; right: 4px; bottom: 156px; }
+    #top { gap: 4px; max-width: 66%; }
+    #top button, #top select { font-size: 11px; padding: 4px 6px; }
+    #top .title { font-size: 12px; }
+    #limitBox { width: 36px; } #limitBox small { font-size: 6px; } #limitBox b { font-size: 15px; }
+    #dashLights { font-size: 8px; }
+  }
   /* overlays */
   #msg { position: fixed; top: 30%; left: 50%; transform: translateX(-50%); background: rgba(20,60,110,.9); padding: 8px 16px;
     border-radius: 8px; font-weight: 800; z-index: 4; }
@@ -151,12 +183,15 @@
 <canvas id="rainCv"></canvas>
 
 <div id="top">
-  <span class="title">ROAD READY P3</span>
+  <span class="title">ROAD READY P4</span>
   <button data-a="SCEN">SCENARIO</button>
   <button data-a="NIGHT" id="nightBtn">NIGHT</button>
   <button data-a="RAIN" id="rainBtn">RAIN</button>
   <button data-a="LIGHTS" id="lightsBtn">HEADLIGHTS <kbd>H</kbd></button>
   <button data-a="TRANS" id="transBtn">AUTOMATIC</button>
+  <select id="carSize" title="Car size"><option value="small">Small car</option><option value="medium" selected>Medium car</option><option value="large">Large (SUV)</option></select>
+  <select id="seatSel" title="Seat height"><option value="low">Seat low</option><option value="normal" selected>Seat normal</option><option value="high">Seat high</option></select>
+  <select id="hoodSel" title="See-through hood: helps judge the stop line while you learn"><option value="0" selected>Hood solid</option><option value="25">Hood 25% see-through</option><option value="50">Hood 50% see-through</option><option value="75">Hood 75% see-through</option><option value="90">Hood 90% see-through</option></select>
   <button data-a="RESET">RESET</button>
   <a href="../road-ready-four-way-stops/">How to use it</a>
 </div>
@@ -175,12 +210,6 @@
   </div>
   <div class="stalk" id="sigStalk" data-s="0" title="Signal: top half = right, bottom half = left (Q / E)">
     <div class="hint" style="top:6px">&#9650; right <kbd>E</kbd></div><div class="arm"><div class="tip"></div></div><div class="hint" style="top:62px">&#9660; left <kbd>Q</kbd></div><small>SIGNAL</small></div>
-  <div class="stalk" id="wiperStalk" data-m="OFF" title="Wipers: tap for OFF, INT, LO, HI (F)">
-    <div class="arm"><div class="tip"></div></div><div class="hint" style="top:62px"><span id="wiperLbl">OFF</span> <kbd>F</kbd></div><small>WIPERS</small></div>
-  <div id="gps"><div id="gpsArrow">&uarr;</div><div id="gpsText">Follow the road</div><div id="gpsDist"></div>
-    <div id="gpsBarWrap"><div id="gpsBar"></div></div><div id="gpsCount"></div></div>
-  <div id="limitBox"><small>MAXIMUM</small><b id="limit">50</b><small>km/h</small></div>
-  <div id="dashLights">&#9681; LIGHTS</div>
   <div id="wheelWrap">
     <svg id="wheel" viewBox="-100 -100 200 200">
       <circle r="92" fill="none" stroke="#202226" stroke-width="16"/>
@@ -189,7 +218,6 @@
       <circle r="44" fill="#26282c"/>
       <rect x="-6" y="-100" width="12" height="16" rx="2" fill="#d33"/>
     </svg>
-    <div id="speedBox"><span class="dashSig" id="dashL">&#9664;</span><div id="speed">0</div><small>km/h</small><div id="gearShow">P</div><span class="dashSig" id="dashR">&#9654;</span></div>
   </div>
   <button id="brakeBtn" title="Brake (hold S or Space)">BRAKE<br><kbd>S</kbd></button>
   <div id="gas" title="Gas (slide up, or hold W)"><div id="gasFill"></div><span>GAS <kbd>W</kbd></span></div>
@@ -197,6 +225,20 @@
     <div id="shifter" title="Gears: P R N G (drive) 1 2 3 4, or Page Up / Page Down">
       <button data-g="P">P</button><button data-g="R">R</button><button data-g="N">N</button><button data-g="D">D<kbd>G</kbd></button>
       <button data-g="1">1</button><button data-g="2">2</button><button data-g="3">3</button><button data-g="4">4</button></div>
+  </div>
+  <div class="stalk" id="wiperStalk" data-m="OFF" title="Wipers: tap for OFF, INT, LO, HI (F)">
+    <div class="arm"><div class="tip"></div></div><div class="hint" style="top:62px"><span id="wiperLbl">OFF</span> <kbd>F</kbd></div><small>WIPERS</small></div>
+  <div id="dashPanel">
+    <div id="dashRow">
+      <span class="dashSig" id="dashL">&#9664;</span>
+      <div id="speedBox"><div id="speed">0</div><small>km/h</small></div>
+      <div id="gearShow">P</div>
+      <span class="dashSig" id="dashR">&#9654;</span>
+      <div id="limitBox"><small>MAXIMUM</small><b id="limit">50</b><small>km/h</small></div>
+      <div id="dashLights">&#9681;<br>LIGHTS</div>
+    </div>
+    <div id="gps"><div id="gpsArrow">&uarr;</div><div id="gpsText">Follow the road</div><div id="gpsDist"></div>
+      <div id="gpsBarWrap"><div id="gpsBar"></div></div><div id="gpsCount"></div></div>
   </div>
 </div>
 <div id="rotate">Turn your phone sideways for a bigger view.</div>
