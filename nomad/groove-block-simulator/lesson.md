@@ -38,7 +38,7 @@ You practise setting zero and running the Groove Block on a pretend Nomad in you
 | **Laser cross** | A red cross under the cutter that shows where its centre is. The real Nomad doesn't have one: it's a helper in the simulator. The **LASER** button turns it on and off, so you can practise lining up by eye. |
 | **Tool setter** | The small round pad at the front right of the bed. **MEASURE** touches the tool on it so the machine knows how long the tool is (the real Nomad's is called a BitSetter). |
 | **Tool change** | Swapping the cutter. A new tool is a different length, so it must be **MEASURED** before you **RUN**. Your zero stays good. |
-| **Program** | The cutting job. 1 Facing, 2 Contour (the Groove Block groove), 3 Spring pass (a clean-up pass at full depth), 4 Chamfer. Each one needs its own tool. |
+| **Program** | The cutting job. 1 Facing, 2 Contour (the Groove Block groove), 3 Spring pass (a clean-up pass at full depth), 4 Chamfer. Each one needs its own tool. Facing can be run again if the top is uneven: each run goes another 0.010 in deeper. |
 
 | Colour | Meaning |
 | --- | --- |
@@ -66,7 +66,7 @@ You practise setting zero and running the Groove Block on a pretend Nomad in you
 
 ```brief
 Part 1 · Open the simulator
-1A · Open it | Open the Nomad Simulator link | Machine on the left · jog panel on the right · JOG P18
+1A · Open it | Open the Nomad Simulator link | Machine on the left · jog panel on the right · JOG P19
 1B · Try the controls | Click the machine once · press ← | Spindle moves · red laser line follows it
 Part 2 · Touch down
 2A · Over the cross | Starts at HOME (back right, top) · step 1 in (key 4) → 0.1 → 0.01 → 0.001 | Red laser cross exactly on the pencil cross (X and Y off 0.000) · ZERO X · ZERO Y
@@ -88,10 +88,10 @@ Whole job | PROGRAM 1 → RUN → TOOL → MEASURE → RUN · then 2, 3, 4 | Fac
 | Item | Value |
 | --- | --- |
 | Link | [Nomad Simulator](../simulator/) |
-| Title on the panel | **JOG P18** |
+| Title on the panel | **JOG P19** |
 
 1. Click the [Nomad Simulator](../simulator/) link. A new page opens with the machine on the left and the grey jog panel on the right.
-2. Check the top of the jog panel says **JOG P18**, and the message box says **at HOME**. A **GOAL** message sits across the machine. It goes away when you press your first key.
+2. Check the top of the jog panel says **JOG P19**, and the message box says **at HOME**. A **GOAL** message sits across the machine. It goes away when you press your first key.
 3. Drag on the machine with the left mouse button. The view orbits round. Roll the mouse wheel to zoom in and out.
 
 **Quick notes:** If the page stays black, press **Ctrl+F5** to reload it. On a small screen the jog panel moves under the machine: scroll down to reach it.
@@ -129,7 +129,7 @@ Whole job | PROGRAM 1 → RUN → TOOL → MEASURE → RUN · then 2, 3, 4 | Fac
 | | **CERTIFICATE** | Makes your certificate after a clean run |
 | **Esc** | | Stops a running program |
 
-- [ ] The machine is on the left and the jog panel says **JOG P18**
+- [ ] The machine is on the left and the jog panel says **JOG P19**
 - [ ] The arrow keys and the green buttons both move the machine
 - [ ] A red laser line follows the end mill (the red cross shows once it's over the block)
 
@@ -164,17 +164,17 @@ Whole job | PROGRAM 1 → RUN → TOOL → MEASURE → RUN · then 2, 3, 4 | Fac
 | Target | Paper stops dead and turns **green**, screen says **paper pinched (green)** |
 | Button | **ZERO Z** |
 
-1. Press **P**. A white paper strip slides in under the end mill and moves back and forth, like your hand sliding it.
+1. Press **P**. A white paper strip slides in under the end mill and moves back and forth, like your hand sliding it. Like real paper, it covers the pencil cross where it lies. You can pinch it anywhere on the top of the block.
 2. Press **3** and **Page Down** until the end mill is about 1/4 in above the block. Watch the laser line get shorter.
 3. Press **2** and keep pressing **Page Down**, slowly. When the gap is tiny, press **1**.
 4. When the end mill gets close, the paper's slides get shorter and the panel says **paper dragging**. Press **1** now.
 5. Keep going one press at a time. The paper **stops and turns yellow** when you're 1 or 2 taps too high (**paper tight (yellow)**). One or two more presses and it turns **green** (**paper pinched (green)**). Stop there.
-6. Click **ZERO Z**. Z on the panel reads **+0.000**.
+6. Click **ZERO Z**. Z on the panel reads **+0.004**: the simulator takes off the paper's thickness (0.004 in), so zero is the real top of the block. On the real Nomad you allow for the paper yourself.
 
 > If the paper **tears in half** with bits raining down and the panel says **PAPER TORN!**, you went too low (more than one tap past green). Press **Page Up** a few times, press **P** for new paper, and come down again more slowly.
 
 - [ ] The red laser cross is on the pencil cross, and X and Y read **+0.000**
-- [ ] The paper pinched (stopped and turned green) at the top of the block, and Z reads **+0.000**
+- [ ] The paper pinched (stopped and turned green) at the top of the block, and Z reads **+0.004** (zero is the top of the block, one paper thickness below the tip)
 
 ## Part 3 · Run the program
 

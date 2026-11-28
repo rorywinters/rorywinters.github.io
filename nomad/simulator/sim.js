@@ -1,5 +1,9 @@
 // ==========================================================
-//  NOMAD SIM - PROGRAM 18 (browser version, Three.js)
+//  NOMAD SIM - PROGRAM 19 (browser version, Three.js)
+//  P19: ZERO Z with the paper in takes off the paper thickness (0.004 in), so Z zero is the
+//  real top of the block and every program cuts to its exact depth (facing = exactly 0.010).
+//  The pencil cross and red guide lines sit under the paper, so the paper hides them when it
+//  slides over. Facing can be run again: each run goes another 0.010 deeper.
 //  P18: LASER on/off; TOOL picker (end mills, ball mills, engraving cutters,
 //  face cutters, several sizes); a tool-length setter at the front right of
 //  the bed and a MEASURE button; PROGRAM picker: 1 Facing, 2 Contour (the
@@ -34,7 +38,7 @@
 // ==========================================================
 import * as THREE from 'three';
 import { OrbitControls } from '../../assets/three/OrbitControls.js';
-import { makeCode, todayYMD } from './certcode.js?v=20261128p18';
+import { makeCode, todayYMD } from './certcode.js?v=20261128p19';
 
 const BED_TOP = 1.5, SX = 4.0, SY = 3.0, STOCK_TOP = BED_TOP + 1.0;
 const TIP_HOME = 4.0, TOOL_Y = -0.75, RES = 0.02, PAPER = 0.004;
@@ -95,7 +99,7 @@ const TOOLS = {
 const TOOL_GROUPS = [['End mills', ['em16', 'em8', 'em4', 'em2']], ['Ball mills', ['bm8', 'bm4']],
   ['Engraving cutters', ['v60', 'v90']], ['Face cutters', ['fm1', 'fm15']]];
 const PROGRAMS = [
-  { n: 1, name: 'Facing', tool: 'fm1', what: 'skims 0.010 in off the whole top' },
+  { n: 1, name: 'Facing', tool: 'fm1', what: 'skims 0.010 in off the whole top; each run again goes 0.010 deeper' },
   { n: 2, name: 'Contour', tool: 'em4', what: 'the Groove Block groove: 3 laps \u00d7 2 depths (certificate)' },
   { n: 3, name: 'Spring pass', tool: 'em4', what: 'one more pass at full depth to clean up the walls and floor' },
   { n: 4, name: 'Chamfer', tool: 'v90', what: 'small 45\u00b0 edges on the top of both groove walls' },
@@ -220,11 +224,11 @@ function rr(w, h, r, n = 10) {          // rounded rectangle points
   return pts;
 }
 for (const pts of [rr(3.0, 2.0, 0.5), rr(2.0, 1.0, 0.0, 1)]) {
-  const g = new THREE.BufferGeometry().setFromPoints(pts.map(([x, y]) => new THREE.Vector3(x, STOCK_TOP + 0.01, -y)));
+  const g = new THREE.BufferGeometry().setFromPoints(pts.map(([x, y]) => new THREE.Vector3(x, STOCK_TOP + 0.002, -y)));
   bedG.add(new THREE.LineLoop(g, MAT.guide));
 }
-box(1.2, 0.006, 0.004, 0, 0, STOCK_TOP + 0.003, MAT.pencil, bedG);   // P17: thinner, so thousandths show in CLOSE view
-box(0.006, 1.2, 0.004, 0, 0, STOCK_TOP + 0.003, MAT.pencil, bedG);
+box(1.2, 0.006, 0.001, 0, 0, STOCK_TOP + 0.0005, MAT.pencil, bedG);   // P19: thinner than the paper, so the paper hides it   // P17: thinner, so thousandths show in CLOSE view
+box(0.006, 1.2, 0.001, 0, 0, STOCK_TOP + 0.0005, MAT.pencil, bedG);
 
 // ---------- X carriage and Z spindle with the 1/4 in 2-flute end mill ----------
 const carG = new THREE.Group();
@@ -417,7 +421,9 @@ function startRun() {
   }
   } else if (S.prog === 1) {
     // facing: back-and-forth rows 0.6 in apart (60% of the 1 in cutter), starting off the block
-    const d = -0.010;
+    // P19: each facing run goes another 0.010 deeper (for an uneven top: run it twice)
+    S.faces = (S.faces || 0) + 1;
+    const d = -0.010 * S.faces;
     let dir = 1;
     pts.push([[-2.7, -1.2, zc], true]);
     pts.push([[-2.7, -1.2, d], false]);
@@ -501,7 +507,7 @@ function reset() {
   S.hints = 0; S.hintsSeen = new Set(); S.hintNow = -1;
   // P16: a new block sits a little differently, so HOME is a little different; the tap count starts again
   newHome(); S.p = HOME.slice(); S.zero = HOME.slice(); S.best = bestTaps();
-  S.taps = 0; S.done = false; S.certReady = false; S.final = null; certBtn();
+  S.taps = 0; S.done = false; S.faces = 0; S.certReady = false; S.final = null; certBtn();
   $('goal').hidden = false;
   hideHint(); hideOffer(); offerShut = false;
   showHint();
@@ -595,7 +601,8 @@ function act(a) {
   else if (a === 'ZX') { S.zero[0] = S.p[0]; S.zx = true; }
   else if (a === 'ZY') { S.zero[1] = S.p[1]; S.zy = true; }
   else if (a === 'ZZ') {
-    S.zero[2] = zKnown(); S.zz = true;
+    // P19: with the paper in, zero is set one paper thickness lower: the real top of the block
+    S.zero[2] = zKnown() - (S.paperIn && !S.torn ? PAPER : 0); S.zz = true;
     S.zGap = S.p[2] - STOCK_TOP; S.zOK = paperState() === 'green';
   }
   else if (STEPS[a]) setStep(a);
