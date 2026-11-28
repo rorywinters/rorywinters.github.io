@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- NOMAD SIM - PROGRAM 15 (browser version, certificate, step-aware hints, setup row at top on phones) -->
+<!-- NOMAD SIM - PROGRAM 16 (browser version, hint button + pause offer, odd-thousandths HOME, 3-part score out of 30, 50% stepover) -->
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nomad Simulator (P15) · Winters Innovative Solutions</title>
+<title>Nomad Simulator (P16) · Winters Innovative Solutions</title>
 <style>
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; background: #1b1d21; color: #eee;
@@ -37,10 +37,16 @@
   button.step.on { background: #4dff66; color: #0b2a12; }
   button.run { background: #0f7d2e; font-size: 18px; }
   button.hint { background: #c98a12; color: #1d1400; }
-  #hintText { background: #fff4c2; color: #2b2100; border-radius: 6px; padding: 8px 10px;
-    font-size: 14px; line-height: 1.35; margin-bottom: 8px; }
-  #hintText[hidden] { display: none; }
-  #scoreText { font-size: 12px; color: #ddd; margin: 0 0 8px; }
+  /* P16: hint and hint offer float over the machine, so nothing in the panel jumps */
+  #hintText, #hintOffer { position: absolute; top: 34px; left: 50%; transform: translateX(-50%);
+    width: min(440px, calc(100% - 20px)); background: #fff4c2; color: #2b2100; border-radius: 8px;
+    padding: 9px 12px; font-size: 15px; line-height: 1.35; box-shadow: 0 3px 12px rgba(0,0,0,.5); z-index: 2; }
+  #hintOffer { display: flex; align-items: center; gap: 8px; }
+  #hintOffer span { flex: 1; font-weight: 700; }
+  #hintOffer button { padding: 7px 10px; }
+  #offerShut { background: #73787d; min-width: 38px; }
+  #hintText[hidden], #hintOffer[hidden], #topBar[hidden] { display: none; }
+  #tapText { float: right; font-weight: 700; }
   #pad { grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(3, 44px); }
   .lbl { font-size: 12px; color: #ddd; margin: 6px 0 3px; }
   #keys { font-size: 12px; color: #ddd; line-height: 1.5; }
@@ -74,10 +80,12 @@
     #cert { position: static; background: none; padding: 0; display: block; }
     #certPaper { width: 100%; }
   }
-  /* phone: the hint box moves to the very top, above the machine (Program 14) */
+  /* phone (P16): the lesson link line, then the PAPER / ZERO row, at the very top of the page */
   @media (max-width: 760px) {
-    #hintBox.top { background: #4b4f53; padding: 10px 12px 2px; border-bottom: 3px solid #2e3134; }
-    #hintBox.top button, #hintBox.top + #app button { padding: 9px 2px; }
+    #topBar { background: #4b4f53; padding: 8px 12px 2px; border-bottom: 3px solid #2e3134; }
+    #topBar #crumb { position: static; margin-bottom: 6px; }
+    #topBar button, #app button { padding: 9px 2px; }
+    #hintText, #hintOffer { top: 8px; }
     /* P15: one-line readout so the machine, numbers and jog buttons fit on one screen */
     h1 { font-size: 15px; margin-bottom: 4px; }
     #readout { display: flex; justify-content: space-between; font-size: 19px; padding: 6px 8px; }
@@ -93,23 +101,19 @@
 </script>
 </head>
 <body>
+<div id="topBar" hidden></div>
 <div id="app">
   <div id="view">
+    <div id="hintText" hidden></div>
+    <div id="hintOffer" hidden><span>Stuck? A hint costs 1 point.</span>
+      <button class="hint" id="offerTake">HINT &minus;1</button><button id="offerShut" title="Close">&#10005;</button></div>
     <div id="crumb"><a href="../../">Lessons</a> › <a href="../">Nomad</a> › Simulator · <a href="../groove-block-simulator/">How to use it</a></div>
     <div id="hint">Drag to orbit · right-drag to pan · wheel to zoom</div>
   </div>
   <div id="panel">
-    <h1>JOG &nbsp;P15</h1>
+    <h1>JOG &nbsp;P16</h1>
     <div id="readout"><div id="rx">X +0.000</div><div id="ry">Y +0.000</div><div id="rz">Z +0.000</div></div>
     <div id="state">at HOME - jog to the block</div>
-
-    <div id="hintBox">
-      <div class="row" style="grid-template-columns: 1fr;">
-        <button class="hint" data-a="HINT">HINT &nbsp;(costs 1 point)</button>
-      </div>
-      <div id="hintText" hidden></div>
-      <div id="scoreText">Hints used: 0 &middot; Certificate: 10 / 10</div>
-    </div>
 
     <div id="setupBox">
     <div class="lbl">Setup</div>
@@ -121,7 +125,7 @@
     </div>
     </div>
 
-    <div class="lbl">Jog</div>
+    <div class="lbl">Jog <span id="tapText">taps 0</span></div>
     <div class="row" id="pad">
       <span></span><button data-a="Y+">Y+</button><span></span><button data-a="Z+">Z+</button>
       <button data-a="X-">X-</button><span></span><button data-a="X+">X+</button><span></span>
@@ -136,8 +140,9 @@
       <button class="step" data-a="S4">1</button>
     </div>
 
-    <div class="row" style="grid-template-columns: 1fr 1.4fr;">
+    <div class="row" style="grid-template-columns: 1fr 1fr 1.4fr;">
       <button class="grey" data-a="RESET">RESET</button>
+      <button class="hint" data-a="HINT">HINT</button>
       <button class="run" data-a="RUN">RUN</button>
     </div>
 
@@ -174,11 +179,12 @@
       <div>This certifies that</div>
       <div class="nm" id="cName"></div>
       <div>set work zero with the paper method and ran the Groove Block program cleanly on the Nomad Simulator.</div>
-      <div class="sc" id="cScore">10 / 10</div>
+      <div class="sc" id="cScore">30 / 30</div>
       <table>
         <tr><td>Date</td><td id="cDate"></td></tr>
-        <tr><td>Hints used</td><td id="cHints"></td></tr>
-        <tr><td>Zero X and Y</td><td id="cXY"></td></tr>
+        <tr><td>Hints</td><td id="cHints"></td></tr>
+        <tr><td>Accuracy (zero X and Y)</td><td id="cAcc"></td></tr>
+        <tr><td>Taps</td><td id="cTaps"></td></tr>
         <tr><td>Zero Z</td><td id="cZ"></td></tr>
         <tr><td>Code</td><td id="cCode"></td></tr>
       </table>
@@ -190,6 +196,6 @@
     </div>
   </div>
 </div>
-<script type="module" src="sim.js?v=20261128p15"></script>
+<script type="module" src="sim.js?v=20261128p16"></script>
 </body>
 </html>

@@ -1,5 +1,12 @@
 // ==========================================================
-//  NOMAD SIM - PROGRAM 15 (browser version, Three.js)
+//  NOMAD SIM - PROGRAM 16 (browser version, Three.js)
+//  P16: HINT is a normal button beside RESET and RUN. A hint shows for
+//  5 seconds; after a pause the simulator offers one (take it or close
+//  it with X). HOME is a little different every RESET (odd thousandths),
+//  so big steps alone never land on the cross. The certificate has three
+//  scores out of 10: hints, accuracy (thousandths off the cross) and taps
+//  (fewest jog taps is best). The program now cuts three laps per depth
+//  (50% stepover) for a better finish.
 //  P14: on a phone the HINT box sits at the very top, above the machine.
 //  P15: HINT gives the hint for the step you are on (not just the next in
 //  the list); a hint you already paid for is free to see again; error
@@ -14,14 +21,46 @@
 // ==========================================================
 import * as THREE from 'three';
 import { OrbitControls } from '../../assets/three/OrbitControls.js';
-import { makeCode, todayYMD } from './certcode.js?v=20261128p13';
+import { makeCode, todayYMD } from './certcode.js?v=20261128p16';
 
 const BED_TOP = 1.5, SX = 4.0, SY = 3.0, STOCK_TOP = BED_TOP + 1.0;
 const TIP_HOME = 4.0, TOOL_Y = -0.75, R_TOOL = 0.125, RES = 0.02, PAPER = 0.004;
 const DRAG = 0.02, EPS = 1e-6, XY_OK = 0.02;   // certificate: zero XY within 0.02 in of the pencil cross
 const NX = Math.round(SX / RES) + 1, NY = Math.round(SY / RES) + 1;
 const X_MIN = -3.5, X_MAX = 3.5, Y_MIN = TOOL_Y - 2.0, Y_MAX = TOOL_Y + 2.5;
-const HOME = [X_MAX, Y_MAX, TIP_HOME];          // back right, all the way up
+// P16: HOME is back right, near the top, but at odd thousandths that change every RESET,
+// so 1 in and 0.1 in steps alone can never land exactly on the cross.
+const HOME = [X_MAX, Y_MAX, TIP_HOME];
+function oddThou(lo, hi) {               // a random distance in inches, never a round 0.01
+  let k = lo + Math.floor(Math.random() * (hi - lo + 1));
+  if (k % 10 === 0) k += 3;
+  return k / 1000;
+}
+function newHome() {
+  HOME[0] = Math.round((X_MAX - oddThou(101, 399)) * 1000) / 1000;
+  HOME[1] = Math.round((Y_MAX - oddThou(101, 399)) * 1000) / 1000;
+  HOME[2] = Math.round((TIP_HOME - oddThou(11, 199)) * 1000) / 1000;
+}
+// fewest taps to move n thousandths with steps of 1, 10, 100 and 1000 (worked out once)
+const BEST = (() => {
+  const L = 12000, d = new Int16Array(2 * L + 1).fill(-1), q = [L];
+  d[L] = 0;
+  for (let h = 0; h < q.length; h++) {
+    const u = q[h];
+    for (const s of [1, -1, 10, -10, 100, -100, 1000, -1000]) {
+      const v = u + s;
+      if (v >= 0 && v <= 2 * L && d[v] < 0) { d[v] = d[u] + 1; q.push(v); }
+    }
+  }
+  return n => d[L + Math.round(n)];
+})();
+// best possible jog taps from HOME: X and Y onto the cross, Z down until the paper pinches
+// (top of block to 0.004 above it), then 1 tap up (1 in step) to lift for RUN
+function bestTaps() {
+  let z = 1e9;
+  for (let t = 0; t <= 4; t++) z = Math.min(z, BEST(Math.round((HOME[2] - STOCK_TOP) * 1000) - t));
+  return BEST(Math.abs(HOME[0]) * 1000) + BEST(Math.abs(HOME[1]) * 1000) + z + 1;
+}
 const STEPS = { S1: 0.001, S2: 0.01, S3: 0.1, S4: 1.0 };
 const MOVES = { 'X+': [1, 0, 0], 'X-': [-1, 0, 0], 'Y+': [0, 1, 0], 'Y-': [0, -1, 0], 'Z+': [0, 0, 1], 'Z-': [0, 0, -1] };
 
@@ -170,7 +209,9 @@ const S = {
   path: [], msg: '', flash: 0, phase: 0, rain: [], debris: [],
   // certificate checks (cleared by RESET)
   zOK: false, gouged: false, xyOff: 0, zGap: 0,
+  taps: 0, best: 0, done: false,
 };
+newHome(); S.p = HOME.slice(); S.zero = HOME.slice(); S.best = bestTaps();
 const panel = document.getElementById('panel');
 const $ = id => document.getElementById(id);
 
@@ -272,14 +313,20 @@ function startRun() {
   if (S.paperIn) return error('PAPER IS STILL UNDER THE CUTTER: tap PAPER (or press P) to take it out, then RUN');
   if (S.p[2] - S.zero[2] < 0.2) return error('LIFT THE CUTTER UP FIRST');
   const zc = 0.2, pts = [];
-  for (const d of [-0.03125, -0.0625])
-    for (let lap of [rr(2.75, 1.75, 0.375), rr(2.25, 1.25, 0.125)]) {
+  // P16: three laps per depth, outside wall to island, 0.125 in apart (50% stepover of the 1/4 in end mill),
+  // stepping over at depth from one lap to the next
+  for (const d of [-0.03125, -0.0625]) {
+    const laps = [rr(2.75, 1.75, 0.375), rr(2.5, 1.5, 0.25), rr(2.25, 1.25, 0.125)];
+    pts.push([[laps[0][0][0], laps[0][0][1], zc], true]);
+    pts.push([[laps[0][0][0], laps[0][0][1], d], false]);
+    let end;
+    for (let lap of laps) {
       lap = lap.concat([lap[0]]);
-      pts.push([[lap[0][0], lap[0][1], zc], true]);
-      pts.push([[lap[0][0], lap[0][1], d], false]);
-      for (const q of lap.slice(1)) pts.push([[q[0], q[1], d], false]);
-      pts.push([[lap[0][0], lap[0][1], zc], true]);
+      for (const q of lap) pts.push([[q[0], q[1], d], false]);
+      end = lap[0];
     }
+    pts.push([[end[0], end[1], zc], true]);
+  }
   S.path = pts.map(([p, r]) => [p.map((v, i) => v + S.zero[i]), r]);
   // finished: lift straight up, then go back to HOME (back right, top)
   const last = S.path[S.path.length - 1][0];
@@ -287,6 +334,7 @@ function startRun() {
   S.path.push([HOME.slice(), true]);
   S.running = true;
   S.certRun = true;
+  hideHint(); hideOffer();
 }
 
 function reset() {
@@ -301,6 +349,10 @@ function reset() {
   S.zx = S.zy = S.zz = S.zOK = S.gouged = false;
   // a new block is a fresh try: hints start again
   S.hints = 0; S.hintsSeen = new Set(); S.hintNow = -1;
+  // P16: a new block sits a little differently, so HOME is a little different; the tap count starts again
+  newHome(); S.p = HOME.slice(); S.zero = HOME.slice(); S.best = bestTaps();
+  S.taps = 0; S.done = false;
+  hideHint(); hideOffer(); offerShut = false;
   showHint();
 }
 
@@ -317,7 +369,6 @@ const HINTS = [
   'Press RUN.',
 ];
 HINTS.push('The end mill is broken. Click RESET for a new end mill and a new block, then start again from step 1.');
-const score = () => Math.max(0, 10 - S.hints);
 // Which step is the student on right now? (0-8 = the 9 steps, 9 = broken)
 function stepNow() {
   if (S.broken) return 9;
@@ -338,22 +389,39 @@ function stepNow() {
   if (S.paperIn || S.p[2] - S.zero[2] < 0.2 - EPS) return 7;  // paper out, lift up
   return 8;                                                 // RUN
 }
+// P16: the hint shows for 5 seconds over the machine, then goes away.
+const HINT_SECS = 5, PAUSE_SECS = 15;
+// timers use the real clock (ms), so a slow computer still gets 5 real seconds
+let hintUntil = 0, costUntil = 0, lastPoke = performance.now(), offerShut = false;
+const hintBtn = document.querySelector('button[data-a="HINT"]');
 function showHint() {
   const box = $('hintText');
   box.hidden = S.hintNow < 0;
   if (S.hintNow >= 0) box.innerHTML = (S.hintNow < 9 ? '<b>Step ' + (S.hintNow + 1) + ' of 9:</b> ' : '<b>Hint:</b> ') + HINTS[S.hintNow];
-  $('scoreText').textContent = 'Hints used: ' + S.hints + ' \u00b7 Certificate: ' + score() + ' / 10';
+  if (performance.now() >= costUntil) hintBtn.textContent = S.hints ? 'HINT (' + S.hints + ')' : 'HINT';
+  $('tapText').textContent = 'taps ' + S.taps;
 }
+function hideHint() { S.hintNow = -1; hintUntil = 0; showHint(); }
+function hideOffer() { $('hintOffer').hidden = true; }
 function hint() {
   S.hintNow = stepNow();
   // each different hint costs 1 point; seeing the same one again is free
-  if (!S.hintsSeen.has(S.hintNow)) { S.hintsSeen.add(S.hintNow); S.hints++; }
+  const paid = !S.hintsSeen.has(S.hintNow);
+  if (paid) { S.hintsSeen.add(S.hintNow); S.hints++; }
+  hintBtn.textContent = paid ? '\u22121' : 'free';
+  costUntil = performance.now() + 1500; hintUntil = performance.now() + HINT_SECS * 1000;
+  hideOffer();
   showHint();
 }
+// any button or key (not the views) counts as "not paused"
+function poke() { lastPoke = performance.now(); offerShut = false; hideOffer(); }
+$('offerTake').addEventListener('click', () => { if (!S.running) hint(); });
+$('offerShut').addEventListener('click', () => { offerShut = true; hideOffer(); });
 
 function act(a) {
   if (a === 'VTOP' || a === 'VFRONT' || a === 'V3D') return setView(a);
   if (S.running) return;
+  poke();
   if (a === 'HINT') return hint();
   S.msg = ''; S.flash = 0;
   if (a === 'RESET') reset();
@@ -369,7 +437,7 @@ function act(a) {
     S.zGap = S.p[2] - STOCK_TOP; S.zOK = paperState() === 'pinch';
   }
   else if (STEPS[a]) setStep(a);
-  else if (MOVES[a]) jog(...MOVES[a]);
+  else if (MOVES[a]) { S.taps++; jog(...MOVES[a]); }
 }
 
 // ---------- drawing the state ----------
@@ -427,6 +495,11 @@ function frame(now) {
     if (S.flash <= 0) S.flash = 0;   // message stays until the next button or key
   }
   panel.classList.toggle('err', S.flash > 0 && Math.floor(S.flash / 0.18) % 2 === 0);
+  // P16 hint timers: hint hides after 5 s; after a pause, offer a hint (X closes it until the next pause)
+  if (hintUntil && now >= hintUntil) { hideHint(); lastPoke = now; }   // the pause clock starts again after a hint
+  if (costUntil && now >= costUntil) { costUntil = 0; showHint(); }
+  if (S.running || S.done || certOpen() || S.hintNow >= 0) lastPoke = now;
+  else if (!offerShut && now - lastPoke >= PAUSE_SECS * 1000 && $('hintOffer').hidden) $('hintOffer').hidden = false;
   // running the program
   if (S.running) {
     let budget = (S.path.length && S.path[0][1] ? 10 : 2.5) * dt;
@@ -475,18 +548,32 @@ function whyNot() {
   if (S.gouged) return 'the end mill cut into the block before RUN';
   return '';
 }
+// P16 scores, each out of 10
+const thou = v => Math.round(Math.abs(v) * 1000);
+function scores() {
+  const xo = thou(S.zero[0]), yo = thou(S.zero[1]);
+  const extra = Math.max(0, S.taps - S.best);
+  return {
+    hints: Math.max(0, 10 - S.hints),
+    acc: Math.max(0, 10 - (xo + yo)), xo, yo,          // 1 point off for each thousandth off the cross
+    taps: Math.max(0, 10 - Math.floor(extra / 4)), extra, // 1 point off for every 4 taps over the best possible (0-3 extra is still 10)
+  };
+}
 function finished() {
   const ok = S.certRun && !whyNot();
-  S.certRun = false;
+  S.certRun = false; S.done = true;
   if (ok) { S.msg = 'PROGRAM DONE - clean run! Get your certificate'; openCert(); }
   else S.msg = 'PROGRAM DONE - no certificate: ' + whyNot() + '. RESET and try again';
 }
 function openCert() {
   $('certAsk').hidden = false; $('certShow').hidden = true;
-  $('certHints').textContent = S.hints === 0
-    ? 'No hints used: this one is worth 10 / 10.'
-    : 'You used ' + S.hints + (S.hints === 1 ? ' hint' : ' hints') + ', so this certificate is ' + score() +
-      ' / 10. For 10 / 10, click RESET and do it again with no hints.';
+  const c = scores(), tot = c.hints + c.acc + c.taps;
+  $('certHints').innerHTML =
+    'Hints: ' + c.hints + ' / 10 &nbsp;(' + (S.hints ? S.hints + ' used' : 'none used') + ')<br>' +
+    'Accuracy: ' + c.acc + ' / 10 &nbsp;(X off ' + (c.xo / 1000).toFixed(3) + ', Y off ' + (c.yo / 1000).toFixed(3) + ')<br>' +
+    'Taps: ' + c.taps + ' / 10 &nbsp;(' + S.taps + ' taps, best possible ' + S.best + ')<br>' +
+    '<span style="font-size:20px">Total: ' + tot + ' / 30</span>' +
+    (tot < 30 ? '<div style="font-weight:400; margin-top:6px">To raise it: no hints, zero right on the cross (use the .001 step), and use big steps first, then small ones, so you need fewer taps. RESET to try again.</div>' : '');
   cert.hidden = false;
   $('certName').focus();
 }
@@ -496,10 +583,12 @@ function showCert() {
   const now = new Date(), ymd = todayYMD(now);
   $('cName').textContent = name;
   $('cDate').textContent = now.toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' });
-  $('cCode').textContent = makeCode(name, ymd, score());
-  $('cScore').textContent = score() + ' / 10';
-  $('cHints').textContent = S.hints === 0 ? 'none' : String(S.hints);
-  $('cXY').textContent = S.xyOff.toFixed(3) + ' in from the cross';
+  const c = scores();
+  $('cCode').textContent = makeCode(name, ymd, [c.hints, c.acc, c.taps]);
+  $('cScore').textContent = (c.hints + c.acc + c.taps) + ' / 30';
+  $('cHints').textContent = c.hints + ' / 10 \u00b7 ' + (S.hints === 0 ? 'no hints used' : S.hints + (S.hints === 1 ? ' hint' : ' hints') + ' used');
+  $('cAcc').textContent = c.acc + ' / 10 \u00b7 X off ' + (c.xo / 1000).toFixed(3) + ' in, Y off ' + (c.yo / 1000).toFixed(3) + ' in';
+  $('cTaps').textContent = c.taps + ' / 10 \u00b7 ' + S.taps + ' taps (best possible ' + S.best + ')';
   $('cZ').textContent = 'paper pinched';
   $('certAsk').hidden = true; $('certShow').hidden = false;
 }
@@ -536,12 +625,12 @@ window.addEventListener('keydown', e => {
 });
 document.querySelectorAll('#panel button').forEach(b => b.addEventListener('click', () => { act(b.dataset.a); b.blur(); }));
 
-// phone layout: hint box at the top of the page; computer: in the jog panel under the message box
-// P15: on a phone the PAPER / ZERO row goes up there too, so the readout sits right above the jog buttons
-const hintBox = $('hintBox'), setupBox = $('setupBox'), phone = window.matchMedia('(max-width: 760px)');
+// phone layout (P16): the lesson link line at the very top, then the PAPER / ZERO row,
+// so the readout sits right above the jog buttons. Computer: link line on the machine, setup row in the panel.
+const topBar = $('topBar'), crumb = $('crumb'), setupBox = $('setupBox'), phone = window.matchMedia('(max-width: 760px)');
 function placeHints() {
-  if (phone.matches) { hintBox.classList.add('top'); $('app').before(hintBox); hintBox.append(setupBox); }
-  else { hintBox.classList.remove('top'); $('state').after(hintBox); hintBox.after(setupBox); }
+  if (phone.matches) { topBar.hidden = false; topBar.append(crumb, setupBox); }
+  else { topBar.hidden = true; $('view').prepend(crumb); $('state').after(setupBox); }
 }
 phone.addEventListener('change', placeHints);
 placeHints();

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- NOMAD SIM - PROGRAM 13 - certificate checker (scored codes) -->
+<!-- NOMAD SIM - PROGRAM 16 - certificate checker (3-part scores out of 30) -->
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
@@ -34,7 +34,7 @@
   <label for="name">Name on the certificate</label>
   <input id="name" type="text" autocomplete="off" required>
   <label for="code">Code</label>
-  <input id="code" type="text" placeholder="NOMAD-261128-10-XXXX-XXXX" autocomplete="off" required>
+  <input id="code" type="text" placeholder="NOMAD-261128-100807-XXXX-XXXX" autocomplete="off" required>
   <button type="submit">Check</button>
 </form>
 <div id="result" hidden></div>
@@ -42,20 +42,25 @@
 <p>Spaces, capitals and punctuation in the name don't matter (<em>Jo Smith</em> and <em>jo smith</em> both match).
 A code only matches the name it was made for, so it can't be copied to another student.
 It stops casual copying, but it isn't cheat-proof.
-The score is part of the code (the two digits after the date), so it can't be changed: 10 means no hints, and each hint the student used takes off 1 point.</p>
+The scores are part of the code (the six digits after the date), so they can't be changed. They are three scores out of 10, in this order:
+<b>hints</b> (10 = no hints, 1 off per hint), <b>accuracy</b> (10 = zeroed right on the cross, 1 off per thousandth of an inch off in X and Y)
+and <b>taps</b> (10 = close to the fewest jog taps possible, 1 off for every 4 extra taps). Total out of 30.
+Older codes with only two digits after the date are out of 10 (hints only) and still check.</p>
 <p><a href="../simulator/">Open the Nomad Simulator</a> · <a href="../groove-block-simulator/">How to use it</a></p>
 
 <footer>Winters Innovative Solutions · <a href="https://www.youtube.com/@winters.innovative.solutions" target="_blank" rel="noreferrer">YouTube channel</a></footer>
 </div>
 <script type="module">
-import { checkCode } from '../simulator/certcode.js?v=20261128p13';
+import { checkCode } from '../simulator/certcode.js?v=20261128p16';
 const $ = id => document.getElementById(id);
 $('f').addEventListener('submit', e => {
   e.preventDefault();
   const r = checkCode($('name').value, $('code').value), out = $('result');
   out.hidden = false;
   out.className = r.ok ? 'good' : 'bad';
-  out.textContent = r.ok ? '✔ Real certificate: ' + r.score + ' / 10 (' + (r.score === 10 ? 'no hints' : (10 - r.score) + (r.score === 9 ? ' hint' : ' hints')) + '), made on ' + r.date + '.' : '✘ Not a match. ' + r.why;
+  if (!r.ok) out.textContent = '✘ Not a match. ' + r.why;
+  else if (r.parts) out.textContent = '✔ Real certificate: ' + r.score + ' / 30 (hints ' + r.parts.hints + ', accuracy ' + r.parts.acc + ', taps ' + r.parts.taps + ', each out of 10), made on ' + r.date + '.';
+  else out.textContent = '✔ Real certificate (older style): ' + r.score + ' / 10 (' + (r.score === 10 ? 'no hints' : (10 - r.score) + (r.score === 9 ? ' hint' : ' hints')) + '), made on ' + r.date + '.';
 });
 </script>
 </body>
