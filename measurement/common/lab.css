@@ -67,3 +67,7 @@ footer{font-size:.78rem;color:var(--muted);padding:0 12px 10px;max-width:1400px;
 .toolnav{max-width:100%}
 .mode button{min-width:3.2em}
 #breakdown .hlword{color:#c2410c;font-weight:700}
+
+/* green "Next object" button once the object is finished */
+#next:not(:disabled){background:#16a34a;border-color:#15803d;color:#fff;font-weight:700;box-shadow:0 0 0 3px #bbf7d0}
+#next:not(:disabled):hover{background:#15803d}
