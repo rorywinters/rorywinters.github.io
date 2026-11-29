@@ -80,3 +80,7 @@ footer{font-size:.78rem;color:var(--muted);padding:0 12px 10px;max-width:1400px;
   #kpToggle{order:2}
   #feedback{order:3}
 }
+
+/* "Line up at 0" stands out (always the same, so it never gives away which objects are off 0) */
+#alignBtn{background:#fde68a;border-color:#d97706;color:#7c2d12;font-weight:700}
+#alignBtn:hover{background:#fcd34d}
