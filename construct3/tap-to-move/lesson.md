@@ -1,12 +1,12 @@
 ---
 title: Tap to Move
 program: Construct 3
-blurb: Make the maze playable on a phone. Swap the rover's arrow-key movement for Pathfinding, so you tap a spot and it drives there by itself, then play it with Remote Preview. About one class period.
+blurb: Make the maze playable on a phone. Swap the rover's arrow-key movement for Pathfinding, so you tap a spot and it drives there by itself, then play it on a phone. About one class period.
 ---
 Arrow keys don't work on a phone, and on-screen buttons fill a small screen. In a maze, there's a neater way: **tap where you want to go** and the rover finds its own route, the same way the ghost does. You take the 8 Direction behaviour off the rover, give it **Pathfinding**, and add one event for the tap. These steps are for Construct 3 in the browser ([editor.construct.net](https://editor.construct.net/)).
 
 - **Learning objective:** We are learning to control a character by tapping where it should go.
-- **Prior knowledge:** [Construct 3 Lesson 15: A Ghost That Finds You](../pathfinding-ghost/) (Pathfinding: Find path, On path found, Move along path). From [Lesson 10](../title-game-over/#part3): **Touch** with **Use mouse input**. From [Lesson 11](../touch-buttons/#part5): **Remote preview**.
+- **Prior knowledge:** [Construct 3 Lesson 15: A Ghost That Finds You](../pathfinding-ghost/) (Pathfinding: Find path, On path found, Move along path). From [Lesson 10](../title-game-over/#part3): **Touch** with **Use mouse input**. From [Lesson 10.5](../play-on-phone/): the **device toolbar** and the **Web (HTML5)** export.
 - **File you need:** your ghost maze from Lesson 15. No new pictures.
 - **Time:** about one class period.
 
@@ -17,7 +17,7 @@ Arrow keys don't work on a phone, and on-screen buttons fill a small screen. In 
 - I can open my saved ghost maze.
 - I can remove 8 Direction from the rover and give it Pathfinding.
 - I can add Touch and make a tap send the rover to that spot.
-- I can play the maze on a phone with Remote Preview.
+- I can test the maze in a phone-shaped window, and play it on a phone from the class link.
 - I can save my game as a new file and hand it in.
 
 ### Key vocabulary
@@ -38,7 +38,7 @@ The rover's **Max speed** (Part 2) is amber. **Removing 8 Direction** (Part 2) i
 
 ### Where things are
 
-Same places as in [Lesson 15](../pathfinding-ghost/): **Layout 1** and **Event sheet 1** tabs along the top of the middle area, **Properties Bar** on the left, **Project Bar** top-right, **Behaviors** link in the Properties Bar, **Preview** ![Preview button](../../assets/construct3/icon-preview.png) on the main toolbar, **Remote preview** in the small arrow beside it.
+Same places as in [Lesson 15](../pathfinding-ghost/): **Layout 1** and **Event sheet 1** tabs along the top of the middle area, **Properties Bar** on the left, **Project Bar** top-right, **Behaviors** link in the Properties Bar, **Preview** ![Preview button](../../assets/construct3/icon-preview.png) on the main toolbar, the **device toolbar** (F12, then Ctrl + Shift + M in the preview window) as in [Lesson 10.5](../play-on-phone/#part2).
 
 ```brief
 Part 1 · Open your maze
@@ -50,7 +50,7 @@ Part 3 · Tap to move
 3A · Touch | Insert Touch | Use mouse input: On
 3B · Two events | Touch On any touch start → Rover Find path to Touch.X, Touch.Y | Rover On path found → Rover Move along path
 Part 4 · Play it on a phone
-4 · Remote preview | Arrow beside Preview → Remote preview | Scan QR · tap to drive
+4 · Phone | Preview · F12 · Ctrl + Shift + M · sideways · tap to drive | Export Web (HTML5) zip → Classroom · teacher's link on the phone
 Part 5 · Save as a new game
 5 · Save as | Menu → Project → Save as | Download a copy → Google Classroom
 Extra · Finished early? (optional)
@@ -118,13 +118,16 @@ Quick notes: the same settings as the ghost, except the rover is faster and **do
 
 ## Part 4 · Play it on a phone
 
-1. Click the small **arrow** beside the **Preview** button and choose **Remote preview**, as in [Lesson 11, Part 5](../touch-buttons/#part5). A window shows a QR code.
-2. Scan it with your phone's camera and open the link. Turn the phone sideways. The maze fills the screen.
-3. Tap a spot: the rover drives there. Reach the coin before the ghost catches you.
-4. Close Remote preview on the laptop when you're done.
+The free way from [Lesson 10.5: Play Your Game on a Phone](../play-on-phone/): a quick test on the laptop, then the real phone.
 
-- [ ] Remote preview shows a QR code
-- [ ] On a phone, tapping drives the rover
+1. **Preview** ![Preview button](../../assets/construct3/icon-preview.png). In the preview window, click the game, press **F12**, then **Ctrl + Shift + M**. Pick a phone in **Dimensions**, click **Rotate** so it's sideways, and press **F5**, as in [Lesson 10.5, Part 2](../play-on-phone/#part2). The maze fills the phone-shaped box.
+2. Click a floor spot with the grey circle: the rover drives there. Reach the coin before the ghost catches you. Close the preview window.
+3. For the real phone, export as in [Lesson 10.5, Part 3](../play-on-phone/#part3): **Menu → Project → Export → Web (HTML5) → Next → Next → Download**. Upload the zip, unopened, to the **Phone test** assignment in [Google Classroom](https://classroom.google.com/).
+4. When your teacher posts the class link, open it on your phone, turn it sideways and tap to drive ([Lesson 10.5, Part 4](../play-on-phone/#part4)).
+
+- [ ] In the phone-shaped preview, clicking the floor drives the rover
+- [ ] The Web (HTML5) zip is uploaded to the Phone test assignment
+- [ ] (When the class link is up) On a phone, tapping drives the rover
 
 ## Part 5 · Save as a new game
 
@@ -151,4 +154,4 @@ Optional. Make the rover turn faster at corners.
 | The rover drives backwards | Rotate object is Yes, so check rover.png's headlight is on the right (Lesson 14). |
 | The rover won't fit down a corridor | Rover's **Cell size** isn't 16 (2B). |
 | The phone shows the game tiny | Turn the phone sideways; the game scales to fill the screen. |
-| No Remote preview | It may need a paid account. Ask your teacher. |
+| The pointer isn't a grey circle | Pick a phone in **Dimensions** and press **F5** ([Lesson 10.5, step 2B](../play-on-phone/#part2)). |

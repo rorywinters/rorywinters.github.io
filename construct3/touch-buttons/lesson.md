@@ -1,16 +1,16 @@
 ---
 title: Touch Buttons: Play It on Your Phone
 program: Construct 3
-blurb: Put left, right and jump buttons on the HUD layer, make them drive the player with Simulate control, and play your platformer on a phone with Remote Preview. About one class period.
+blurb: Put left, right and jump buttons on the HUD layer, make them drive the player with Simulate control, and play your platformer on a phone. About one class period.
 ---
 A phone has no arrow keys. In this lesson you put three buttons on the screen: ◀ and ▶ along the bottom left and ▲ on the bottom right. Holding a button makes the player run, and tapping ▲ makes it jump, using the Platform behaviour's **Simulate control** action. Then you play the game on your phone. These steps are for Construct 3 in the browser ([editor.construct.net](https://editor.construct.net/)).
 
 @figure ../../piskel/lesson-06-touch-buttons/img/button-jump-big.png The jump button. The left and right buttons are the same picture flipped.
 
 - **Learning objective:** We are learning to control a player with on-screen buttons so the game can be played on a phone.
-- **Prior knowledge:** [Construct 3 Lesson 10: Title Screen and Game Over](../title-game-over/) (Touch with Use mouse input, On tap object). From [Lesson 8](../scrolling-level/#part4): the **HUD** layer. From [Pong, step 7C](../../pong/#part7): **Remote preview**.
+- **Prior knowledge:** [Construct 3 Lesson 10: Title Screen and Game Over](../title-game-over/) (Touch with Use mouse input, On tap object). From [Lesson 8](../scrolling-level/#part4): the **HUD** layer. From [Lesson 10.5: Play Your Game on a Phone](../play-on-phone/): the **device toolbar** and the **Web (HTML5)** export.
 - **File you need:** your menus platformer from Lesson 10, and **button-left.png**, **button-right.png** and **button-jump.png** from [Piskel Lesson 6: Touch Buttons](../../piskel/lesson-06-touch-buttons/) (32 × 32 each).
-- **Also:** a phone on the same internet as the laptop is helpful, but not required (Part 5).
+- **Also:** a phone is helpful for Part 5, but not required.
 - **Time:** about one class period.
 
 **Platformer series:** [0 Jump and Fall](../platformer/) · [1 Outside Assets](../platformer-outside-assets/) · [2 Face the Way You Run](../face-the-way-you-run/) · [3 Jump-thru](../jump-thru-moving-platforms/) · [5 Coins](../collect-coins/) · [6 Slime](../slime-enemy/) · [7 Lives](../three-lives/) · [8 Scrolling](../scrolling-level/) · [9 You Win](../flag-you-win/) · [10 Title and Game Over](../title-game-over/) · 11 Touch Buttons (this lesson) · [12 Sound](../sound-effects/) · [13 Best Score](../best-score/)
@@ -21,7 +21,7 @@ A phone has no arrow keys. In this lesson you put three buttons on the screen: �
 - I can put three button sprites on the HUD layer.
 - I can make the left and right buttons run the player while held.
 - I can make the jump button jump once per tap.
-- I can play my game on a phone with Remote Preview.
+- I can test my game in a phone-shaped window, and play it on a phone from the class link.
 - I can save my game as a new file and hand it in.
 
 ### Key vocabulary
@@ -51,7 +51,7 @@ The **button positions** (Part 2) are amber. The buttons going on the **HUD** la
 
 ### Where things are
 
-Same places as in [Lesson 10](../title-game-over/): **Layout** and **Event sheet** tabs along the top of the middle area, **Properties Bar** on the left, **Project Bar** top-right, **Layers Bar** bottom-right, **Preview** ![Preview button](../../assets/construct3/icon-preview.png) on the main toolbar. **Remote preview** is in the small arrow beside the Preview button.
+Same places as in [Lesson 10](../title-game-over/): **Layout** and **Event sheet** tabs along the top of the middle area, **Properties Bar** on the left, **Project Bar** top-right, **Layers Bar** bottom-right, **Preview** ![Preview button](../../assets/construct3/icon-preview.png) on the main toolbar. The **device toolbar** (F12, then Ctrl + Shift + M in the preview window) as in [Lesson 10.5](../play-on-phone/#part2).
 
 ```brief
 Part 1 · Open your platformer
@@ -63,7 +63,7 @@ Part 3 · Run left and right
 Part 4 · Jump
 4 · One event | Touch On touched object JumpButton | Player Simulate control Jump
 Part 5 · Play it on a phone
-5 · Remote preview | Title tab · arrow beside Preview → Remote preview | Scan the QR code · turn the phone sideways
+5 · Phone | Title tab → Preview · F12 · Ctrl + Shift + M · sideways | Export Web (HTML5) zip → Classroom · teacher's link on the phone
 Part 6 · Save as a new game
 6 · Save as | Menu → Project → Save as | Download a copy → Google Classroom
 Extra · Finished early? (optional)
@@ -143,18 +143,18 @@ A jump should happen once per tap, so this event uses the trigger **On touched o
 
 ## Part 5 · Play it on a phone
 
-This uses **Remote preview**, the same way as [Pong, step 7C](../../pong/#part7).
+First a quick test on the laptop, then the real phone, both the free way from [Lesson 10.5: Play Your Game on a Phone](../play-on-phone/).
 
-1. Click the **Title** tab, so the phone starts on the title screen.
-2. Click the small **arrow** beside the **Preview** button and choose **Remote preview**. A window shows a link and a QR code.
-3. Scan the QR code with your phone's camera and open the link. The game opens in the phone's browser on the title screen.
-4. Turn the phone sideways. Tap **Play**, then hold ▶ with your left thumb and tap ▲ with your right thumb to run and jump.
-5. The game stays on the phone only while Remote preview is open on the laptop. Close it when you're done.
+1. Click the **Title** tab and **Preview** ![Preview button](../../assets/construct3/icon-preview.png). In the preview window, click the game, press **F12**, then **Ctrl + Shift + M**. Pick a phone in **Dimensions**, click **Rotate** so it's sideways, and press **F5**, as in [Lesson 10.5, Part 2](../play-on-phone/#part2).
+2. Click **Play** with the grey circle, then hold ▶: the player runs right. Click ▲: it jumps. The grey circle is one finger, so try one button at a time. Close the preview window.
+3. For the real phone, export the game as in [Lesson 10.5, Part 3](../play-on-phone/#part3): **Menu → Project → Export → Web (HTML5) → Next → Next → Download**. Upload the zip, unopened, to the **Phone test** assignment in [Google Classroom](https://classroom.google.com/).
+4. When your teacher posts the class link, open it on your phone ([Lesson 10.5, Part 4](../play-on-phone/#part4)). Turn the phone sideways, tap **Play**, then hold ▶ with your left thumb and tap ▲ with your right thumb to run and jump.
 
-> **No phone?** Play with the mouse in a normal Preview (Parts 3 and 4). Every event works the same; only two-button play needs a real touch screen.
+> **No phone?** The device toolbar test (steps 1 and 2) shows every event works. Only two-thumb play needs a real touch screen.
 
-- [ ] Remote preview shows a QR code
-- [ ] On a phone, you can run, jump, collect coins and reach the flag with your thumbs
+- [ ] In the phone-shaped preview, holding ▶ runs and clicking ▲ jumps
+- [ ] The Web (HTML5) zip is uploaded to the Phone test assignment
+- [ ] (When the class link is up) On a phone, you can run, jump, collect coins and reach the flag with your thumbs
 
 ## Part 6 · Save as a new game
 
@@ -169,7 +169,7 @@ This uses **Remote preview**, the same way as [Pong, step 7C](../../pong/#part7)
 Optional. A bigger jump button for your right thumb.
 
 1. Click **JumpButton** on the layout. Type **Size 160, 160** and **Position 1160, 600**.
-2. Preview on the phone again. The ▲ button is easier to hit without looking.
+2. Preview with the device toolbar again ([Lesson 10.5, Part 2](../play-on-phone/#part2)). The ▲ button is bigger and easier to hit.
 
 ## Troubleshooting
 
@@ -180,5 +180,5 @@ Optional. A bigger jump button for your right thumb.
 | The player only steps once | Same: use **Is touching object** for ◀ and ▶ (Part 3). |
 | The player keeps jumping while ▲ is held | ▲ uses Is touching object. Use **On touched object** (Part 4). |
 | The player runs but doesn't turn | Set mirrored is missing from that event (Part 3). |
-| There's no Remote preview in the Preview menu | Remote preview may need a paid account. Ask your teacher. |
-| The phone shows "waiting" or nothing | Keep the Remote preview window open on the laptop and try the link again. |
+| The pointer isn't a grey circle | Pick a phone in **Dimensions** and press **F5** ([Lesson 10.5, step 2B](../play-on-phone/#part2)). |
+| The class link shows an old version of the game | Export again and hand in the new zip; your teacher replaces the old one. |

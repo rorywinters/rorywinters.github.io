@@ -19,7 +19,7 @@ The **Physics** behaviour makes objects fall, stack, bounce and topple like real
 - I can stack a tower of crates that obey physics.
 - I can set up a heavy round ball.
 - I can launch the ball towards the spot I tap.
-- I can save my game and play it on a phone.
+- I can save my game and test it in a phone-shaped window (and on a real phone from the class link).
 
 ### Key vocabulary
 
@@ -49,7 +49,7 @@ The ball's **Density 5** and the **Impulse 4** (Parts 4 and 5) are amber: tune t
 
 ### Where things are
 
-Same places as in [Lesson 21](../tap-to-fly/): **Layout 1** and **Event sheet 1** tabs along the top of the middle area, **Properties Bar** on the left, **Project Bar** top-right, **Behaviors** link in the Properties Bar, **Preview** ![Preview button](../../assets/construct3/icon-preview.png) with **Remote preview** in its arrow.
+Same places as in [Lesson 21](../tap-to-fly/): **Layout 1** and **Event sheet 1** tabs along the top of the middle area, **Properties Bar** on the left, **Project Bar** top-right, **Behaviors** link in the Properties Bar, **Preview** ![Preview button](../../assets/construct3/icon-preview.png) on the main toolbar, the **device toolbar** (F12, then Ctrl + Shift + M in the preview window) as in [Lesson 10.5](../play-on-phone/#part2).
 
 ```brief
 Part 1 · Start the project
@@ -63,7 +63,7 @@ Part 4 · The ball
 Part 5 · Launch
 5 · Event | Touch (Use mouse input On) · On any touch start | Ball Set position 100, 300 · Set velocity 0, 0 · Apply impulse toward position 4, Touch.X, Touch.Y
 Part 6 · Save and play on a phone
-6 · Save | Menu → Project → Save as · Remote preview | Download a copy → Google Classroom
+6 · Save | Menu → Project → Save as · Phone test: F12 · Ctrl + Shift + M · sideways | Download a copy → Google Classroom
 Extra · Finished early? (optional)
 Start again | Keyboard R → Restart layout
 ```
@@ -162,11 +162,11 @@ Quick notes: each tap puts the ball back at the launch spot, stops it, then kick
 ## Part 6 · Save and play on a phone
 
 1. **Menu → Project → Save as** → `Tower yourname`: **Cloud save** if logged in, **Download a copy** as a guest.
-2. **Remote preview** (arrow beside Preview), scan the QR code, turn the phone sideways and tap to throw, as in [Lesson 16, Part 4](../tap-to-move/#part4).
+2. Test it phone-shaped: **Preview** ![Preview button](../../assets/construct3/icon-preview.png), click the game, press **F12**, then **Ctrl + Shift + M**. Pick a phone in **Dimensions**, click **Rotate** so it's sideways, and press **F5**, as in [Lesson 10.5, Part 2](../play-on-phone/#part2). Click with the grey circle to throw. To play it on a real phone, export it as in [Lesson 10.5, Part 3](../play-on-phone/#part3) when your teacher asks.
 3. **To hand in:** **Menu → Project → Save as → Download a copy**, upload the .c3p to [Google Classroom](https://classroom.google.com/).
 
 - [ ] The game is saved as Tower
-- [ ] (If Remote preview works) On a phone, tapping throws the ball
+- [ ] In the phone-shaped preview, clicking with the grey circle throws the ball
 - [ ] The .c3p file is uploaded to Google Classroom
 
 ## Extra · Finished early?

@@ -18,7 +18,7 @@ A quick game that needs only one finger. The bird uses the **Bullet** behaviour 
 - I can make the bird fall with Bullet gravity and flap up on each tap.
 - I can create a pair of pipes with a gap at a random height every 2 seconds.
 - I can restart when the bird hits a pipe or falls off the bottom.
-- I can save my game and play it on a phone.
+- I can save my game and test it in a phone-shaped window (and on a real phone from the class link).
 
 ### Key vocabulary
 
@@ -45,7 +45,7 @@ A quick game that needs only one finger. The bird uses the **Bullet** behaviour 
 
 ### Where things are
 
-Same places as in [Lesson 17](../space-ship-fires/#part1): **Layout 1** and **Event sheet 1** tabs along the top of the middle area, **Properties Bar** on the left, **Project Bar** top-right (project name for Sampling), **Layers Bar** bottom-right, **Preview** ![Preview button](../../assets/construct3/icon-preview.png) on the main toolbar with **Remote preview** in its arrow.
+Same places as in [Lesson 17](../space-ship-fires/#part1): **Layout 1** and **Event sheet 1** tabs along the top of the middle area, **Properties Bar** on the left, **Project Bar** top-right (project name for Sampling), **Layers Bar** bottom-right, **Preview** ![Preview button](../../assets/construct3/icon-preview.png) on the main toolbar, the **device toolbar** (F12, then Ctrl + Shift + M in the preview window) as in [Lesson 10.5](../play-on-phone/#part2).
 
 ```brief
 Part 1 · Start the project
@@ -60,7 +60,7 @@ Part 3 · Pipes
 Part 4 · Crash
 4 · Two events | Bird On collision with Pipe | Bird Compare Y > 370 | both: Set value Score 0 · Restart layout
 Part 5 · Save and play on a phone
-5 · Save | Menu → Project → Save as · Remote preview | Download a copy → Google Classroom
+5 · Save | Menu → Project → Save as · Phone test: F12 · Ctrl + Shift + M · sideways | Download a copy → Google Classroom
 Extra · Finished early? (optional)
 Harder | Pipe Bullet Speed 160 · Every 1.6 seconds
 ```
@@ -185,11 +185,11 @@ Quick notes: GapY is the middle of the gap. Each pipe is 400 tall, so its middle
 ## Part 5 · Save and play on a phone
 
 1. **Menu → Project → Save as** → `Flappy yourname`: **Cloud save** if logged in, **Download a copy** as a guest.
-2. **Remote preview** (arrow beside Preview), scan the QR code, turn the phone sideways and tap to fly, as in [Lesson 16, Part 4](../tap-to-move/#part4).
+2. Test it phone-shaped: **Preview** ![Preview button](../../assets/construct3/icon-preview.png), click the game, press **F12**, then **Ctrl + Shift + M**. Pick a phone in **Dimensions**, click **Rotate** so it's sideways, and press **F5**, as in [Lesson 10.5, Part 2](../play-on-phone/#part2). Click with the grey circle to flap. To play it on a real phone, export it as in [Lesson 10.5, Part 3](../play-on-phone/#part3) when your teacher asks.
 3. **To hand in:** **Menu → Project → Save as → Download a copy**, upload the .c3p to [Google Classroom](https://classroom.google.com/).
 
 - [ ] The game is saved as Flappy
-- [ ] (If Remote preview works) On a phone, tapping flaps the bird
+- [ ] In the phone-shaped preview, clicking with the grey circle flaps the bird
 - [ ] The .c3p file is uploaded to Google Classroom
 
 ## Extra · Finished early?

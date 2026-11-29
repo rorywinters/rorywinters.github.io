@@ -48,7 +48,7 @@ The **First layout** setting (Part 2) and the key **"catcherBest"** (Part 3) are
 
 ### Where things are
 
-Same places as in [Lesson 10](../title-game-over/): **Layout** and **Event sheet** tabs along the top of the middle area, **Project Bar** top-right (**Layouts**, **Event sheets**, **Sounds**, **Object types**; project name at the top for **First layout**), **Properties Bar** on the left, **Layers Bar** bottom-right, **Preview** ![Preview button](../../assets/construct3/icon-preview.png) with **Remote preview** in its arrow.
+Same places as in [Lesson 10](../title-game-over/): **Layout** and **Event sheet** tabs along the top of the middle area, **Project Bar** top-right (**Layouts**, **Event sheets**, **Sounds**, **Object types**; project name at the top for **First layout**), **Properties Bar** on the left, **Layers Bar** bottom-right, **Preview** ![Preview button](../../assets/construct3/icon-preview.png), the **device toolbar** (F12, then Ctrl + Shift + M in the preview window) as in [Lesson 10.5](../play-on-phone/#part2).
 
 ```brief
 Part 1 · Open your game
@@ -63,7 +63,7 @@ Part 3 · Game Over with a best score
 Part 4 · Sounds
 4 · Audio | Sounds → Import coin.wav, hurt.wav · Insert Audio | Star catch: Play coin, 0 · Bomb catch: Play hurt, 0
 Part 5 · Test and playtest
-5 · Phone | Title tab → Remote preview, upright | A classmate plays · fix one thing
+5 · Phone | Title tab → Preview · F12 · Ctrl + Shift + M · upright | Export Web (HTML5) zip → Classroom · teacher's link | A classmate plays · fix one thing
 Part 6 · Save and hand in
 6 · Hand in | Menu → Project → Save as → Download a copy | Google Classroom
 Extra · Finished early? (optional)
@@ -159,11 +159,13 @@ Quick notes: events 2 and 3 are the same as [Lesson 13, Part 4](../best-score/#p
 
 ## Part 5 · Test and playtest
 
-1. Click the **Title** tab. Click the arrow beside **Preview** → **Remote preview**, scan the QR code, and hold the phone **upright**, as in [Lesson 16, Part 4](../tap-to-move/#part4). Play a full game: Title → play → Game Over → Title.
-2. Hand the phone (or the laptop) to a classmate. Don't tell them how to play. Watch, and write down one thing that confused them or felt unfair.
-3. Fix that one thing. For example: stars too fast at the start → lower **FallSpeed**'s starting value; bombs too common → change **Every 2 seconds** to a bigger number, like **3**, so bombs come less often.
+1. Click the **Title** tab and **Preview** ![Preview button](../../assets/construct3/icon-preview.png). In the preview window, click the game, press **F12**, then **Ctrl + Shift + M**. Pick a phone in **Dimensions**, leave it upright, and press **F5**, as in [Lesson 10.5, Part 2](../play-on-phone/#part2). Play a full game with the grey circle: Title → play → Game Over → Title.
+2. For the real phone, export as in [Lesson 10.5, Part 3](../play-on-phone/#part3): **Menu → Project → Export → Web (HTML5) → Next → Next → Download**. Upload the zip, unopened, to the **Phone test** assignment in [Google Classroom](https://classroom.google.com/). When your teacher posts the class link, play it on your phone held **upright** ([Lesson 10.5, Part 4](../play-on-phone/#part4)).
+3. Hand the phone (or the laptop) to a classmate. Don't tell them how to play. Watch, and write down one thing that confused them or felt unfair.
+4. Fix that one thing. For example: stars too fast at the start → lower **FallSpeed**'s starting value; bombs too common → change **Every 2 seconds** to a bigger number, like **3**, so bombs come less often.
 
-- [ ] (If Remote preview works) The whole game loop plays on a phone held upright
+- [ ] The whole game loop plays in the upright phone-shaped preview
+- [ ] The Web (HTML5) zip is uploaded to the Phone test assignment
 - [ ] A classmate played it and you changed one thing because of what you saw
 
 ## Part 6 · Save and hand in

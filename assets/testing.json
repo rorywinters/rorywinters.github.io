@@ -1,5 +1,12 @@
 [
   {
+    "id": "c3-phone-free",
+    "date": "Nov 28",
+    "title": "Construct 3 Lesson 10.5: Play Your Game on a Phone (Free)",
+    "url": "/construct3/play-on-phone/",
+    "note": "New free phone path (no Remote preview): Chrome device toolbar (F12, Ctrl+Shift+M) in the preview window, and Web (HTML5) export zip handed in for a teacher-hosted class link. Lessons 11, 16, 17, 20-24 now point here. First checks: does F12 work in the Construct preview window on a lab laptop, and does Menu > Project > Export > Web (HTML5) work on the free/guest login?"
+  },
+  {
     "id": "c3-piskel-31",
     "date": "Nov 28",
     "title": "31 new Construct 3 + Piskel lessons (Grade 9 games)",

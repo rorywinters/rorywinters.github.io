@@ -8,7 +8,7 @@ The first of four space shooter lessons. You start a new 640 × 360 game, put yo
 @figure ../../piskel/lesson-09-spaceship-laser/img/ship-big.png The ship you bring in.
 
 - **Learning objective:** We are learning to make an object create other objects while the game runs, and to clean them up when they leave the screen.
-- **Prior knowledge:** [Construct 3 Lesson 16: Tap to Move](../tap-to-move/) (Touch with Use mouse input, Remote preview). From [Lesson 15](../pathfinding-ghost/#part4): **Every X seconds**. From [Pong](../../pong/): **Bullet**, **Set angle of motion** and dragging a paddle with `clamp(Touch.Y, …)`.
+- **Prior knowledge:** [Construct 3 Lesson 16: Tap to Move](../tap-to-move/) (Touch with Use mouse input). From [Lesson 10.5](../play-on-phone/): the **device toolbar**. From [Lesson 15](../pathfinding-ghost/#part4): **Every X seconds**. From [Pong](../../pong/): **Bullet**, **Set angle of motion** and dragging a paddle with `clamp(Touch.Y, …)`.
 - **Files you need:** **ship.png** and **laser.png** from [Piskel Lesson 9: Spaceship and Laser](../../piskel/lesson-09-spaceship-laser/).
 - **Time:** about one class period.
 
@@ -52,7 +52,8 @@ The laser **speed** and **every 0.3 seconds** (Parts 3 and 4) are amber. The las
 | **Properties Bar** | Left side panel |
 | **Project Bar** | Top-right panel (project name at the top for Sampling) |
 | **Layers Bar** | Bottom-right panel |
-| **Preview** ![Preview button](../../assets/construct3/icon-preview.png) | Main toolbar (F5); **Remote preview** in the small arrow beside it |
+| **Preview** ![Preview button](../../assets/construct3/icon-preview.png) | Main toolbar (F5) |
+| **Device toolbar** | In the preview window: **F12**, then **Ctrl + Shift + M**, as in [Lesson 10.5](../play-on-phone/#part2) |
 
 ```brief
 Part 1 · Start the project
@@ -65,7 +66,7 @@ Part 3 · The laser
 Part 4 · Fire!
 4 · Event | System Every 0.3 seconds | Ship Spawn another object Laser · Laser Set angle of motion 270
 Part 5 · Save your game
-5 · Save | Menu → Project → Save as · Remote preview to test on a phone | Download a copy → Google Classroom
+5 · Save | Menu → Project → Save as · Phone test: F12 · Ctrl + Shift + M · sideways | Download a copy → Google Classroom
 Extra · Finished early? (optional)
 Double shot | Same event: Laser Set X Ship.X - 10 | Spawn Laser again · angle of motion 270 · Set X Ship.X + 10
 ```
@@ -163,11 +164,11 @@ Quick notes: 270° is straight up in Construct (0° is right, 90° is down). Aft
 ## Part 5 · Save your game
 
 1. **Menu → Project → Save as**, name it `Space yourname`: **Cloud save** if logged in, **Download a copy** as a guest.
-2. Try it on a phone with **Remote preview** (arrow beside Preview), as in [Lesson 16, Part 4](../tap-to-move/#part4). Slide your finger along the bottom.
+2. Test it phone-shaped: **Preview** ![Preview button](../../assets/construct3/icon-preview.png), click the game, press **F12**, then **Ctrl + Shift + M**. Pick a phone in **Dimensions**, click **Rotate** so it's sideways, and press **F5**, as in [Lesson 10.5, Part 2](../play-on-phone/#part2). Slide the grey circle along the bottom: the ship follows and fires. To play it on a real phone, export it as in [Lesson 10.5, Part 3](../play-on-phone/#part3) when your teacher asks.
 3. **To hand in:** **Menu → Project → Save as → Download a copy**, upload the .c3p to [Google Classroom](https://classroom.google.com/).
 
 - [ ] The game is saved as Space
-- [ ] (If Remote preview works) On a phone, sliding your finger moves the ship and it fires
+- [ ] In the phone-shaped preview, dragging the grey circle moves the ship and it fires
 - [ ] The .c3p file is uploaded to Google Classroom
 
 ## Extra · Finished early?

@@ -164,11 +164,11 @@ Quick notes: the same six actions you just deleted, now in an event that only pi
 ## Part 6 · Save as a new game
 
 1. **Menu → Project → Save as**, new name (for example `Space tough yourname`): **Cloud save** if logged in, **Download a copy** as a guest.
-2. Try it on a phone with **Remote preview**, as in [Lesson 16, Part 4](../tap-to-move/#part4).
+2. Test it phone-shaped: **Preview** ![Preview button](../../assets/construct3/icon-preview.png), click the game, press **F12**, then **Ctrl + Shift + M**. Pick a phone in **Dimensions**, click **Rotate** so it's sideways, and press **F5**, as in [Lesson 10.5, Part 2](../play-on-phone/#part2). Drag the grey circle to steer the ship. To play it on a real phone, export it as in [Lesson 10.5, Part 3](../play-on-phone/#part3) when your teacher asks.
 3. **To hand in:** **Menu → Project → Save as → Download a copy**, upload the .c3p to [Google Classroom](https://classroom.google.com/).
 
 - [ ] The game is saved with a new name
-- [ ] (If Remote preview works) On a phone, the rocks take 3 hits and a crash costs a life
+- [ ] In the phone-shaped preview, the rocks take 3 hits and a crash costs a life
 - [ ] The .c3p file is uploaded to Google Classroom
 
 ## Extra · Finished early?
