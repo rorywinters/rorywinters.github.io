@@ -1,5 +1,12 @@
 [
   {
+    "id": "combo-square-v1",
+    "date": "Nov 28",
+    "title": "Combination square: Teach mode + 3 test levels",
+    "url": "/measurement/combination-square/?mode=teach",
+    "note": "Teach: 8 topics step by step (parts, slide and lock, depth gauge, marking a line, 90° check, 45° mitre check, level and plumb, reading inch and metric blades). Test: Level 7 metric (1 mm then 0.5 mm), Level 10 inch to 1/16 (fraction boxes), Level 10+ slide the head to a distance, lock, check, plus 'is this corner square / 45°?'."
+  },
+  {
     "id": "mic-v2",
     "date": "Nov 28",
     "title": "Micrometer fix: thimble numbers now count UP the thimble, See-through thimble button",

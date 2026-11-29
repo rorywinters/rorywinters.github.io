@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<!-- MEASUREMENT LAB - COMBINATION SQUARE - V1 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<title>Measurement Lab — Combination square (V1)</title>
+<link rel="stylesheet" href="../common/lab.css?v=8">
+<style>
+#head{cursor:ew-resize;outline:none}
+#stage.dragTool #head, #stage.dragTool .bladeG{cursor:grab}
+#head:focus-visible .headBody{stroke:#f0b429;stroke-width:2.5}
+.status.unlock{background:#fde2e2;color:#8a1c1c;border-color:#f2b1b1}
+.teachbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#topicSel{font-weight:600;max-width:100%}
+#stepNum{font-size:.85rem;color:var(--muted);min-width:5.5em;text-align:center}
+#teachText{font-size:1.18rem;line-height:1.5;margin-top:8px;min-height:3.2em}
+#teachText b{color:#0f4c81}
+#teachText .say{display:block;font-size:.95rem;color:#3b5566;margin-top:4px}
+#readout{margin-top:6px;padding:6px 10px;border-radius:8px;background:#f1f8f3;border:1px solid #bfe0c9;font-size:1.05rem;font-weight:600;color:#14532d}
+#readout:empty{display:none}
+#teacherNote{margin-top:8px}
+#teacherNote p{margin:6px 0}
+.yn{font-size:1.1rem;font-weight:700;min-width:4.2em}
+.yn.yes{border-color:#15803d;color:#14532d;background:#f0fdf4}
+.yn.no{border-color:#b91c1c;color:#7f1d1d;background:#fef2f2}
+#resetBtn{background:#fff3c4;font-weight:700;border-color:#d9b84a}
+#lockBtn{font-weight:700}
+#lockBtn[aria-pressed=true]{background:#dcf5e7;border-color:#3f9e68}
+#setTarget{font-weight:800;color:#c62828;font-size:1.15rem;white-space:nowrap}
+.feTip{font-size:.8rem;color:var(--muted);max-width:14em;line-height:1.25}
+#modeGroup button{font-weight:700;min-width:4.5em}
+@media (max-width:640px){
+  #teachText{font-size:1.02rem}
+  .bar .group.wrap{flex-wrap:wrap}
+  .teachbar #topicSel{flex:1 1 100%}
+  .teachbar button{flex:1}
+  .feTip{display:none}
+}
+</style>
+</head>
+<body>
+<div class="top">
+  <h1><a href="../" style="color:inherit;text-decoration:none">Measurement Lab</a></h1>
+  <select id="toolNav" class="toolnav" aria-label="Measuring tool"></select>
+  <select id="objectSel" aria-label="Question"></select>
+  <span class="chip" id="gradeChip">Teach</span>
+  <span class="spacer"></span>
+  <span class="chip" id="scoreChip">Score 0 / 10</span>
+</div>
+<main>
+  <div class="stagewrap">
+    <svg id="stage" role="application" aria-label="A combination square: a steel blade (ruler) with a sliding head. Drag the background to move the view; scroll or pinch to zoom. When the head can move, drag it or use the Head buttons." xmlns="http://www.w3.org/2000/svg"></svg>
+    <div class="overlay l"><span id="status" class="status hidden" aria-live="polite"></span></div>
+    <div class="overlay r"><span id="zoomLbl" class="chip">×1.0</span></div>
+  </div>
+  <div class="bar">
+    <div class="group" id="modeGroup" role="group" aria-label="Mode"><span class="lbl">Mode</span><button type="button" data-mode="teach">Teach</button><button type="button" data-mode="test">Test</button></div>
+    <div class="group" id="levelGroup" role="group" aria-label="Level"><span class="lbl">Level</span><button type="button" data-level="1">7</button><button type="button" data-level="2">10</button><button type="button" data-level="3">10+</button></div>
+    <div class="group wrap" id="views" role="group" aria-label="View"><span class="lbl">View</span></div>
+    <div class="group wrap" id="headGroup" role="group" aria-label="Slide the head"><span class="lbl">Head</span>
+      <button type="button" data-move="-big" id="mvBB"></button><button type="button" data-move="-1" id="mvB"></button><button type="button" data-move="1" id="mvF"></button><button type="button" data-move="big" id="mvFF"></button>
+      <button type="button" id="lockBtn" aria-pressed="true">Locked</button></div>
+    <div class="group hidden" id="tiltGroup" role="group" aria-label="Tilt"><span class="lbl">Tilt</span><button type="button" data-tilt="-1">◀ Tilt</button><button type="button" data-tilt="0">Make it true</button><button type="button" data-tilt="1">Tilt ▶</button></div>
+  </div>
+
+  <!-- ===== TEACH ===== -->
+  <div class="card" id="teachCard">
+    <div class="teachbar">
+      <select id="topicSel" aria-label="Teach topic"></select>
+      <button type="button" id="stepBack">◀ Back</button>
+      <span id="stepNum"></span>
+      <button type="button" id="stepNext" class="primary">Next step ▶</button>
+      <span class="group" role="group" aria-label="Blade"><span class="lbl">Blade</span><button type="button" data-blade="in">Inch</button><button type="button" data-blade="mm">Metric</button></span>
+      <span class="group" id="faceGroup" role="group" aria-label="Blade face"><span class="lbl">Face</span><button type="button" data-face="front"><span class="long">1/8 + 1/16 in</span><span class="short">8ths 16ths</span></button><button type="button" data-face="back"><span class="long">1/32 + 1/64 in</span><span class="short">32nds 64ths</span></button></span>
+      <button type="button" id="newEx">New example</button>
+    </div>
+    <div id="teachText" aria-live="polite"></div>
+    <div id="readout" aria-live="polite"></div>
+    <details id="teacherNote">
+      <summary>Teacher note (how the simulator matches a real square)</summary>
+      <p>Drawn from scratch (no brand). A 12 in combination square has a 1 in wide steel blade and a head with a 90° face, a 45° face, a lock nut, a spirit level vial and a scriber stored in the head. Inch blades are commonly graduated on all four edges: 1/8 and 1/16 in on one face, 1/32 and 1/64 in on the other (the "4R" pattern) — see <a href="https://www.mcmaster.com/product/2107A23/" target="_blank" rel="noopener">an industrial supplier's 12 in combination square listing</a> (front 1/32 and 1/64 in, back 1/8 and 1/16 in; square head with a built-in level and a scriber). Metric 300 mm blades are commonly graduated in 1 mm and 0.5 mm — see <a href="https://uk.rs-online.com/web/p/products/2741088" target="_blank" rel="noopener">a 300 mm metric combination square listing</a> (0.5 mm and 1 mm graduations, 90° and 45° head, spirit level, scriber).</p>
+      <p>The reading is always taken where the head's 90° face crosses the blade: that number is how far the blade sticks out past the face (depth, or marking distance from an edge). In the drawing the graduation lines run right to the head face, so there is no gap to judge across.</p>
+      <p>Levels: <b>Level 7</b> metric blade (first five on the 1 mm edge, last five on the 0.5 mm edge). <b>Level 10</b> inch blade, 16ths edge, answers as mixed numbers in lowest terms (whole box + top/bottom boxes). <b>Level 10+</b> set the square to a given distance (slide the head, lock it, check), mixed inch and metric, plus "is this corner square / is this mitre 45°?" questions.</p>
+    </details>
+  </div>
+
+  <!-- ===== TEST ===== -->
+  <div class="card hidden" id="testCard">
+    <div class="answer">
+      <span class="task" id="task">Question 1 of 10</span>
+      <span id="setTarget" class="hidden"></span>
+      <label for="answer" id="answerLbl" style="position:absolute;left:-9999px">Your reading</label>
+      <input id="answer" autocomplete="off" inputmode="decimal" aria-describedby="feedback">
+      <span id="fracEntry" class="fracentry hidden" role="group" aria-label="Your reading as a mixed number">
+        <input id="feW" class="feW" autocomplete="off" inputmode="numeric" aria-label="Whole inches (leave empty if less than 1)" title="Whole inches (leave empty if less than 1 in)">
+        <span class="feStack"><input id="feN" autocomplete="off" inputmode="numeric" aria-label="Fraction top number" title="Top number"><span class="feBar" aria-hidden="true"></span><input id="feD" autocomplete="off" inputmode="numeric" aria-label="Fraction bottom number" title="Bottom number"></span>
+        <span class="feTip">Top number starts with 1? Press / or tap the bottom box.</span>
+      </span>
+      <span id="ynBox" class="hidden"><button type="button" class="yn yes" data-yn="yes">Yes</button> <button type="button" class="yn no" data-yn="no">No</button></span>
+      <span id="unitLbl">mm</span>
+      <button id="check" class="primary">Check</button>
+      <button id="next" disabled><span class="long">Next question</span><span class="short">Next</span> ▶</button>
+      <button id="hintBtn" type="button">Hint (0 points)</button>
+      <button id="kpToggle" type="button" aria-pressed="false">Keypad</button>
+      <span id="feedback" aria-live="polite"></span>
+    </div>
+    <div id="keypad" class="keypad hidden" style="margin-top:6px"></div>
+    <div id="breakdown" class="hidden"></div>
+    <div id="summary" class="hidden" style="margin-top:6px"></div>
+    <details style="margin-top:6px">
+      <summary>How to read a combination square</summary>
+      <ol style="margin:6px 0 0;padding-left:20px;line-height:1.6">
+        <li>The <b>blade</b> is a steel ruler. Every scale counts from the <b>blade end</b> (the 0 end).</li>
+        <li>The reading is where the head's <b>90° face</b> crosses the blade. It tells you how far the blade sticks out past the face: the <b>depth</b> of a hole, or the <b>distance</b> of a marked line from the edge.</li>
+        <li>Each long edge has its own scale. The small stamp near the blade end names it (<b>1 mm</b>, <b>0.5 mm</b>, <b>8THS</b>, <b>16THS</b> …). Read the edge the question names.</li>
+        <li><b>Metric:</b> numbers every 10 mm, a middle line at 5 mm. Start at the last number before the face and count lines up to it. On the 0.5 mm edge every small line is half a millimetre.</li>
+        <li><b>Inch (16THS edge):</b> longest line = inch, then ½, ¼, ⅛, and the shortest lines are 1/16. Count sixteenths past the last whole inch, then write the fraction in <b>lowest terms</b>. Use the boxes: big box = whole inches, top and bottom boxes = the fraction. Press <b>/</b> (or tap the bottom box) to go to the bottom number.</li>
+        <li><b>Setting a distance (Level 10+):</b> slide the head until the face sits on the line you want, <b>lock</b> it, then press Check.</li>
+        <li><b>Square or not?</b> With the 90° (or 45°) face tight against the edge, look along the blade edge. Any wedge of light means the cut is not true.</li>
+      </ol>
+    </details>
+  </div>
+</main>
+<footer id="foot">V1 · Combination square, 12 in / 300 mm blade with a sliding head (90° and 45° faces, lock nut, level vial, scriber). Teach mode explains each use step by step. Test: Level 7 metric (1 mm, then 0.5 mm), Level 10 inch to 1/16 in, Level 10+ set the square and check corners. The reading is never shown until you answer.</footer>
+<script src="../common/levels.js?v=4"></script>
+<script>
+// ---- level and session info (set before session.js loads) ----
+(function(){
+  const LABELS = ['7', '10', '10+'];
+  const ML = window.MLabLevels, reg = ML && ML.L && ML.L['combination-square'];
+  window.CSQLabel = i => (reg ? ML.label(i, 'combination-square') : LABELS[i - 1]);
+  const m = location.search.match(/[?&]level=([^&#]*)/i);
+  let lv = 1;
+  if (m) { let v = m[1].replace(/%2B/ig, '+'); try { v = decodeURIComponent(v); } catch (e) {} v = v.trim().toLowerCase().replace(/plus/g, '+').replace(/p/g, '+').replace(/\s/g, '+');
+    const k = LABELS.indexOf(v); if (k >= 0) lv = k + 1; else if (/^[1-3]$/.test(v)) lv = +v; }
+  window.CSQLevel = lv;
+  window.CSQMode = /[?&]mode=test/i.test(location.search) || (m && !/[?&]mode=teach/i.test(location.search)) ? 'test' : 'teach';
+  const NAMES = { 1: 'metric 1 mm and 0.5 mm', 2: 'inch to 1/16 in', 3: 'set the square, check corners' };
+  window.MLabToolSuffix = 'Level ' + window.CSQLabel(lv) + ' · ' + NAMES[lv];
+})();
+</script>
+<script src="../common/session.js?v=4"></script>
+<script>
+// ==========================================================
+//  MEASUREMENT LAB - COMBINATION SQUARE - V1
+//  Own code (like the micrometer page), using lab.css, levels.js,
+//  session.js (certificate) and menu.js.
+//  The tool is drawn in its own "local" frame: the blade lies along x
+//  with its end (the 0 end) at x = 0, edge A at y = 0 and edge B at
+//  y = BW. The head's 90° face sits at x = d (d = how far the blade
+//  sticks out past the face = the reading). Each scene places the tool
+//  with  translate(F) rotate(theta) translate(-d, 0)  so the face point F
+//  stays put (depth, marking) or the blade stays put (setting).
+//  Graduation lines start at the blade edge and run right up to the
+//  head face; the line at the reading sits on the face.
+//  d is kept as a whole count: 1/64 in (inch) or 0.5 mm (metric).
+// ==========================================================
+'use strict';
+(() => {
+const NS = 'http://www.w3.org/2000/svg', $ = id => document.getElementById(id);
+const FONT = 'Arial, Helvetica, sans-serif';
+function el(tag, a, p) { const e = document.createElementNS(NS, tag); for (const k in a) if (a[k] !== undefined && a[k] !== null) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
+function txt(x, y, s, a, p) { const t = el('text', Object.assign({ x, y, 'font-family': FONT, fill: '#1b2a35', 'text-anchor': 'middle', 'dominant-baseline': 'central' }, a), p); t.textContent = s; return t; }
+function line(x1, y1, x2, y2, a, p) { return el('line', Object.assign({ x1, y1, x2, y2, stroke: '#1b2a35', 'stroke-width': 1.2 }, a), p); }
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const gcd = (a, b) => b ? gcd(b, a % b) : Math.abs(a);
+const LBL = window.CSQLabel;
+
+// ---------- sizes (world units: 80 per inch) ----------
+const K = 80, BW = K, MM = K / 25.4;
+const BASE = { in: K / 64, mm: MM / 2 };          // one count of d: 1/64 in or 0.5 mm
+const BLADE_L = { in: 12 * K, mm: 300 * MM };
+// head outline in inches, u from the 90° face (u = 0), y from blade edge A
+const HEAD = [[0, 0], [1.3, 0], [2.2, 0.9], [2.2, 1.6], [1.15, 2.65], [1.15, 3.3], [0, 3.3]];
+const HEAD_COVER = 2.25 * K;                      // the head covers the blade up to here past the face
+
+// ---------- the scales on each edge ----------
+function edgeIn(den) {
+  const f = [[den, .27], [den / 2, .21], [den / 4, .16], [den / 8, .12], [den / 16, .09], [den / 32, .075], [den / 64, .06]].filter(([m]) => m >= 1 && Number.isInteger(m));
+  return { unit: 'in', den, per: 64 / den, step: K / den, n: 12 * den, stamp: den + 'THS', name: den + 'THS edge (1/' + den + ' in)', short: '1/' + den + ' in',
+    sw: den >= 64 ? .42 : den >= 32 ? .6 : den >= 16 ? .95 : 1.15, len: i => { for (const [m, l] of f) if (i % m === 0) return l * BW; return .06 * BW; }, num: i => i % den === 0 };
+}
+const E1 = { unit: 'mm', per: 2, step: MM, n: 300, stamp: '1 mm', name: '1 mm edge', short: '1 mm', sw: .8, len: i => (i % 10 === 0 ? .27 : i % 5 === 0 ? .19 : .12) * BW, num: i => i % 10 === 0 };
+const E05 = { unit: 'mm', per: 1, step: MM / 2, n: 600, stamp: '0.5 mm', name: '0.5 mm edge', short: '0.5 mm', sw: .45, len: i => (i % 20 === 0 ? .27 : i % 10 === 0 ? .19 : i % 2 === 0 ? .12 : .075) * BW, num: i => i % 20 === 0 };
+const FACES = { 'in-front': [edgeIn(16), edgeIn(8)], 'in-back': [edgeIn(64), edgeIn(32)], 'mm-front': [E05, E1] };
+
+// ---------- reading formats ----------
+function fmtIn(c64) {      // count of 1/64 in -> "3 5/16"
+  const w = Math.floor(c64 / 64), r = c64 % 64; if (!r) return w + ' in';
+  const g = gcd(r, 64), f = (r / g) + '/' + (64 / g); return (w ? w + ' ' + f : f) + ' in';
+}
+const fmtMm = c => (c % 2 ? (c / 2).toFixed(1) : String(c / 2)) + ' mm';
+const fmtC = (blade, c) => blade === 'in' ? fmtIn(c) : fmtMm(c);
+
+// ---------- state ----------
+const svg = $('stage');
+const world = el('g', {}, svg);
+const S = {
+  mode: window.CSQMode, level: window.CSQLevel,
+  blade: 'in', face: 'front', du: 0, locked: true, movable: false, snap: 4,
+  scene: null, tool: null, hl: null, tilt: 0,
+};
+
+// ---------- the tool drawing ----------
+const defs = el('defs', {}, svg);
+function grad(id, stops, x2 = 0, y2 = 1) { const g = el('linearGradient', { id, x1: 0, y1: 0, x2, y2 }, defs); stops.forEach(([o, c]) => el('stop', { offset: o, 'stop-color': c }, g)); }
+grad('gBlade', [[0, '#f3f6f8'], [.45, '#dfe5e9'], [.55, '#d3dade'], [1, '#eef2f4']]);
+grad('gHead', [[0, '#55657a'], [.35, '#3c4b5e'], [1, '#26323f']], 1, 1);
+grad('gKnob', [[0, '#9aa5ad'], [.5, '#eef2f4'], [1, '#8a959d']], 1, 0);
+grad('gVial', [[0, '#e9f7b6'], [.5, '#c9e36a'], [1, '#9dbb3a']]);
+grad('gPine', [[0, '#e9c995'], [1, '#dcb37a']], 1, 0);
+grad('gOak', [[0, '#c99a62'], [1, '#b8864e']], 1, 0);
+grad('gAlu', [[0, '#d5dbe0'], [1, '#b9c2c9']], 1, 0);
+grad('gBench', [[0, '#cfd8de'], [1, '#c2ccd3']]);
+grad('gPencil', [[0, '#f5c542'], [.5, '#ffd970'], [1, '#d9a21b']], 1, 0);
+const hatch = el('pattern', { id: 'hatchW', width: 10, height: 10, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, defs);
+line(0, 0, 0, 10, { stroke: '#8a5a2b', 'stroke-width': 1.3, opacity: .45 }, hatch);
+const hatchM = el('pattern', { id: 'hatchM', width: 8, height: 8, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, defs);
+line(0, 0, 0, 8, { stroke: '#56636d', 'stroke-width': 1.2, opacity: .55 }, hatchM);
+
+// builds the tool for a scene; returns refs
+function buildTool(parent, sc) {
+  const blade = sc.blade, faceKey = blade + '-' + (blade === 'in' ? sc.face : 'front'), edges = FACES[faceKey];
+  const L = BLADE_L[blade], th = sc.theta;
+  const toolG = el('g', { class: 'toolG' }, parent);
+  const bladeG = el('g', { class: 'bladeG' }, toolG);
+  el('rect', { x: 0, y: 0, width: L, height: BW, fill: 'url(#gBlade)', stroke: '#7d8a94', 'stroke-width': 1.2 }, bladeG);
+  el('rect', { x: 0, y: 0, width: L, height: 1.4, fill: '#ffffff', opacity: .8 }, bladeG);
+  const ticks = [{}, {}];
+  edges.forEach((E, k) => {
+    const g = el('g', { 'stroke-linecap': 'butt' }, bladeG);
+    for (let i = 1; i < E.n; i++) {
+      const x = i * E.step, l = E.len(i);
+      ticks[k][i] = line(x, k ? BW : 0, x, k ? BW - l : l, { 'stroke-width': E.sw }, g);
+    }
+  });
+  // numbers in the middle row, upright in every scene
+  const up = (x, y) => `rotate(${-th} ${x} ${y})`;
+  if (blade === 'in') for (let i = 1; i < 12; i++) txt(i * K, BW / 2, String(i), { 'font-size': 19, 'font-weight': 700, transform: up(i * K, BW / 2) }, bladeG);
+  else for (let m = 10; m < 300; m += 10) txt(m * MM, BW / 2, String(m), { 'font-size': 10.5, 'font-weight': 700, transform: up(m * MM, BW / 2) }, bladeG);
+  // edge stamps near both ends (which scale is on which edge)
+  [blade === 'in' ? .5 * K : 5 * MM, L - (blade === 'in' ? .5 * K : 5 * MM)].forEach(x => {
+    edges.forEach((E, k) => { const y = k ? BW * .64 : BW * .36, flip = Math.abs(th) > 135 ? `rotate(180 ${x} ${y})` : ''; txt(x, y, E.stamp, { 'font-size': blade === 'in' ? 7.5 : 6, 'font-weight': 700, fill: '#33424e', transform: flip }, bladeG); });
+  });
+  if (blade === 'mm') txt(L - 15 * MM, BW / 2, 'mm', { 'font-size': 8, fill: '#33424e', transform: up(L - 15 * MM, BW / 2) }, bladeG);
+  const faceTicks = el('g', { 'pointer-events': 'none' }, toolG);   // added after the head: the line at the face is drawn over the face strip
+  // the head
+  const headG = el('g', { id: 'head', tabindex: -1, role: 'slider', 'aria-label': 'Head of the square. Arrow keys slide it when it is unlocked.', 'aria-valuetext': 'reading hidden' }, toolG);
+  const pts = HEAD.map(([u, y]) => (u * K) + ',' + (y * K)).join(' ');
+  el('polygon', { class: 'headBody', points: pts, fill: 'url(#gHead)', stroke: '#1c252e', 'stroke-width': 1.4, 'stroke-linejoin': 'round' }, headG);
+  // machined faces (bright edges): 90° face at u = 0, 45° face
+  el('rect', { x: 0, y: 0, width: 3.2, height: 3.3 * K, fill: '#c9d3dc' }, headG);
+  line(1.3 * K, 0, 2.2 * K, .9 * K, { stroke: '#a9b7c4', 'stroke-width': 2.2 }, headG);
+  // lock nut on the 45° side (knurled)
+  const kn = el('g', {}, headG), A = [1.3 + .9 * .35, .9 * .35], B = [1.3 + .9 * .8, .9 * .8], n = [.212, -.212];
+  el('polygon', { points: [A, B, [B[0] + n[0], B[1] + n[1]], [A[0] + n[0], A[1] + n[1]]].map(p => p[0] * K + ',' + p[1] * K).join(' '), fill: 'url(#gKnob)', stroke: '#4b565e', 'stroke-width': 1.2, 'stroke-linejoin': 'round' }, kn);
+  for (let s = .1; s < .95; s += .1) { const p = [A[0] + (B[0] - A[0]) * s, A[1] + (B[1] - A[1]) * s]; line(p[0] * K, p[1] * K, (p[0] + n[0]) * K, (p[1] + n[1]) * K, { stroke: '#5f6a72', 'stroke-width': .8 }, kn); }
+  // spirit level vial
+  const vx0 = .25 * K, vx1 = 1.95 * K, vy0 = 1.12 * K, vy1 = 1.5 * K;
+  el('rect', { x: vx0 - 4, y: vy0 - 4, width: vx1 - vx0 + 8, height: vy1 - vy0 + 8, rx: 6, fill: '#1a2129', stroke: '#0d1217' }, headG);
+  el('rect', { x: vx0, y: vy0, width: vx1 - vx0, height: vy1 - vy0, rx: 12, fill: 'url(#gVial)' }, headG);
+  const bubble = el('ellipse', { cx: (vx0 + vx1) / 2, cy: (vy0 + vy1) / 2, rx: .26 * K, ry: (vy1 - vy0) * .36, fill: '#fbffe9', stroke: '#8aa62c', 'stroke-width': 1 }, headG);
+  const vc = (vx0 + vx1) / 2;
+  [vc - .3 * K, vc + .3 * K].forEach(x => line(x, vy0, x, vy1, { stroke: '#1d2b10', 'stroke-width': 1.6 }, headG));
+  // scriber cap (pull-out steel scriber stored in the head)
+  const sc0 = .35 * K, sc1 = .8 * K;
+  el('rect', { x: sc0, y: 3.3 * K, width: sc1 - sc0, height: .26 * K, rx: 3, fill: 'url(#gKnob)', stroke: '#4b565e' }, headG);
+  for (let x = sc0 + 4; x < sc1 - 2; x += 4) line(x, 3.3 * K + 2, x, 3.56 * K - 2, { stroke: '#6b767e', 'stroke-width': .7 }, headG);
+  // set the blade/head position
+  function setD(dPx) {
+    const [fx, fy] = sc.F(dPx);
+    toolG.setAttribute('transform', `translate(${fx} ${fy}) rotate(${th}) translate(${-dPx} 0)`);
+    toolG.appendChild(faceTicks); faceTicks.replaceChildren();
+    edges.forEach((E, k) => { const i = dPx / E.step; if (Math.abs(i - Math.round(i)) < 1e-6 && i >= 1 && i < E.n) { const l = E.len(Math.round(i)); faceTicks.__k = 1;
+      line(dPx, k ? BW : 0, dPx, k ? BW - l : l, { 'stroke-width': Math.max(E.sw, .8), 'data-k': k }, faceTicks); } });
+    headG.setAttribute('transform', `translate(${dPx} 0)`);
+    // bubble moves to the high end of the vial
+    const t = (th + (sc.tiltDeg ? sc.tiltDeg() : 0)) * Math.PI / 180, off = Math.max(-.55 * K, Math.min(.55 * K, -Math.sin(t) * 0.55 * K / Math.sin(2.2 * Math.PI / 180)));
+    bubble.setAttribute('cx', vc + off);
+  }
+  return { toolG, bladeG, headG, ticks, edges, setD, faceKey, faceTicks };
+}
+
+// local tool point -> world (scene) point
+function toWorld(sc, dPx, x, y) {
+  const [fx, fy] = sc.F(dPx), t = sc.theta * Math.PI / 180, c = Math.cos(t), s = Math.sin(t), X = x - dPx;
+  return [fx + c * X - s * y, fy + s * X + c * y];
+}
+function boxOf(pts) { const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]); return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]; }
+
+// ---------- scenes ----------
+// each scene: theta, F(d), dMin/dMax (px), drag (+1: moving along local +x grows d at the head; -1: at the blade end), whole box, views, extra drawing
+const MAT = {
+  pine: { fill: 'url(#gPine)', cut: 'url(#hatchW)', edge: '#9c6b33', grain: '#b8874c' },
+  oak: { fill: 'url(#gOak)', cut: 'url(#hatchW)', edge: '#7a4f24', grain: '#8f6133' },
+  alu: { fill: 'url(#gAlu)', cut: 'url(#hatchM)', edge: '#6b7780', grain: null },
+  steel: { fill: '#aeb7be', cut: 'url(#hatchM)', edge: '#58646d', grain: null },
+};
+function grain(g, x0, y0, x1, y1, col, vertical) {
+  if (!col) return;
+  for (let k = 0; k < 9; k++) {
+    if (vertical) { const x = x0 + (x1 - x0) * (k + .5) / 9 + ri(-6, 6); el('path', { d: `M${x},${y0} C${x + 14},${y0 + (y1 - y0) * .3} ${x - 12},${y0 + (y1 - y0) * .7} ${x + 4},${y1}`, fill: 'none', stroke: col, 'stroke-width': 1.1, opacity: .45 }, g); }
+    else { const y = y0 + (y1 - y0) * (k + .5) / 9 + ri(-5, 5); el('path', { d: `M${x0},${y} C${x0 + (x1 - x0) * .3},${y + 10} ${x0 + (x1 - x0) * .7},${y - 10} ${x1},${y + 3}`, fill: 'none', stroke: col, 'stroke-width': 1.1, opacity: .45 }, g); }
+  }
+}
+function viewsFor(sc) {
+  const v = [{ id: 'whole', label: 'Whole tool', short: 'Whole', box: () => sc.whole() }];
+  if (sc.kind === 'corner') { v.push({ id: 'ctop', label: 'Far end of the cut', short: 'Far end', box: n => sc.cornerBox(n, 0) }); v.push({ id: 'cbot', label: 'Near end of the cut', short: 'Near end', box: n => sc.cornerBox(n, 1) }); }
+  else if (sc.kind === 'level' || sc.kind === 'plumb') v.push({ id: 'vial', label: 'Level vial', short: 'Vial', box: n => boxOf([[.0, 1.0], [2.2, 1.0], [.0, 1.62], [2.2, 1.62]].map(([u, y]) => toWorld(sc, S.du * BASE[sc.blade], S.du * BASE[sc.blade] + u * K, y * K))) });
+  else {
+    v.push({ id: 'face', label: 'Head face (read here)', short: 'Head face', box: n => { const d = S.du * BASE[sc.blade]; return boxOf([[d - (n ? .55 : 1.25) * K, -.12 * K], [d + (n ? .3 : .55) * K, 1.12 * K]].map(([x, y]) => toWorld(sc, d, x, y))); } });
+    if (sc.kind !== 'tool') v.push({ id: 'end', label: 'Blade end', short: 'End', box: n => { const d = S.du * BASE[sc.blade]; return boxOf([[-(n ? .5 : 1) * K, -.4 * K], [(n ? .6 : 1.3) * K, 1.4 * K]].map(([x, y]) => toWorld(sc, d, x, y))); } });
+  }
+  return v;
+}
+function sceneTool(o) {      // the square on its own: the blade stays put and the head slides
+  const sc = Object.assign({ kind: 'tool', theta: 0, drag: 1 }, o);
+  sc.F = d => [d, 0];
+  sc.dMin = 0; sc.dMax = BLADE_L[sc.blade] - 2.3 * K;
+  sc.whole = () => [-50, -(o.callouts ? 190 : 60), BLADE_L[sc.blade] + 50, 3.6 * K + (o.callouts ? 120 : 40)];
+  sc.draw = null;
+  return sc;
+}
+function sceneMark(o) {      // top view: 90° face against the edge of a board, pencil at the blade end
+  const sc = Object.assign({ kind: 'mark', theta: 180, drag: -1 }, o), m = MAT[o.mat || 'pine'];
+  sc.F = d => [0, o.slide || 0];
+  sc.dMin = 0; sc.dMax = BLADE_L[sc.blade] - 2.3 * K;
+  const right = o.boardR || (sc.dMax + 1.5 * K), top = -4.4 * K, bot = o.tall ? 5.4 * K : 1.8 * K;
+  sc.whole = () => { const d = S.du * BASE[sc.blade]; return [Math.min(-3.6 * K, d - BLADE_L[sc.blade] - 30), top - 30, right + 40, bot + 30]; };
+  sc.draw = g => {
+    el('rect', { x: -40 * K, y: top - 6 * K, width: 80 * K, height: 20 * K, fill: 'url(#gBench)' }, g);
+    el('rect', { x: 4, y: top + 6, width: right, height: bot - top, fill: '#000', opacity: .12 }, g);
+    el('rect', { x: 0, y: top, width: right, height: bot - top, fill: m.fill, stroke: m.edge, 'stroke-width': 2 }, g);
+    grain(g, 6, top + 8, right - 6, bot - 8, m.grain, false);
+    txt(right - 12, bot - 18, o.label || 'board', { 'font-size': 15, fill: '#6b4a22', 'text-anchor': 'end', 'font-style': 'italic' }, g);
+    sc.lineG = el('g', {}, g);
+  };
+  sc.extra = g => { sc.pencil = el('g', { 'pointer-events': 'none' }, g); drawPencil(sc.pencil); };
+  sc.update = d => { const p = toWorld(sc, d, 0, BW * .55); sc.pencil.setAttribute('transform', `translate(${p[0] + 1.5} ${p[1]})`); };
+  return sc;
+}
+function drawPencil(g) {    // tip at (0,0), body up and to the right
+  const a = -62 * Math.PI / 180, ux = Math.cos(a), uy = Math.sin(a), L = 5.2 * K, w = 13, nx = -uy, ny = ux;
+  const P = (s, t) => [ux * s + nx * t, uy * s + ny * t].join(',');
+  el('polygon', { points: [P(0, 0), P(34, -w / 2), P(34, w / 2)].join(' '), fill: '#f2dcb3', stroke: '#8a6a3a', 'stroke-width': 1 }, g);
+  el('polygon', { points: [P(0, 0), P(11, -2.3), P(11, 2.3)].join(' '), fill: '#3a3f44' }, g);
+  el('polygon', { points: [P(34, -w / 2), P(L, -w / 2), P(L, w / 2), P(34, w / 2)].join(' '), fill: 'url(#gPencil)', stroke: '#9a7413', 'stroke-width': 1 }, g);
+  el('polygon', { points: [P(L, -w / 2), P(L + 18, -w / 2), P(L + 18, w / 2), P(L, w / 2)].join(' '), fill: '#c9ced2', stroke: '#7d858b' }, g);
+}
+function sceneDepth(o) {     // side section: head face on the top surface, blade down into a hole / rebate
+  const sc = Object.assign({ kind: 'depth', theta: -90, drag: -1 }, o), m = MAT[o.mat || 'steel'];
+  const D = o.D;               // depth (px)
+  sc.F = d => [0, 0];
+  sc.dMin = 0; sc.dMax = D;
+  const x0 = -2.6 * K, x1 = 5.4 * K, yb = D + 1.2 * K, hl = -.38 * K, hr = BW + .12 * K;
+  sc.whole = () => { const d = S.du * BASE[sc.blade]; return [x0 - 40, d - BLADE_L[sc.blade] - 30, x1 + 40, yb + 40]; };
+  sc.draw = g => {
+    el('rect', { x: -40 * K, y: -30 * K, width: 80 * K, height: 30 * K + yb + 4 * K, fill: '#f4f7fa' }, g);
+    el('rect', { x: x0 - 3 * K, y: yb, width: (x1 - x0) + 6 * K, height: 30, fill: 'url(#gBench)' }, g);
+    let path;
+    if (o.shape === 'rebate') path = `M${x0},${D} H${hr} V0 H${x1} V${yb} H${x0} Z`;
+    else path = `M${x0},0 H${hl} V${D} H${hr} V0 H${x1} V${yb} H${x0} Z`;
+    el('path', { d: path, fill: m.fill, stroke: m.edge, 'stroke-width': 2, 'stroke-linejoin': 'round' }, g);
+    el('path', { d: path, fill: m.cut, stroke: 'none' }, g);
+    // the far wall of the hole (seen through the cut)
+    if (o.shape !== 'rebate') el('rect', { x: hl, y: 0, width: hr - hl, height: D, fill: '#5b4632', opacity: m.grain ? .22 : 0 }, g);
+    if (o.shape !== 'rebate' && !m.grain) el('rect', { x: hl, y: 0, width: hr - hl, height: D, fill: '#3d4850', opacity: .18 }, g);
+    txt(x1 - 12, yb - 18, o.label || '', { 'font-size': 15, fill: '#3b3b3b', 'text-anchor': 'end', 'font-style': 'italic' }, g);
+  };
+  return sc;
+}
+function sceneCorner(o) {    // top view: check an end for 90° (or a mitre for 45°)
+  const sc = Object.assign({ kind: 'corner', theta: 90, drag: 0, blade: o.blade || 'in' }, o), m = MAT[o.mat || 'pine'];
+  const Yb = 0, Yt = -5.5 * K, dPx = (o.mitre ? 1 : 7) * K;
+  sc.dMin = sc.dMax = dPx;
+  if (!o.mitre) { sc.theta = 90; const Xc = 0; sc.F = () => [Xc + BW, Yb]; }
+  else {
+    // 45° face along the board edge (y = 0), head below it, blade going up across the board end
+    let best = null;
+    [-45, 135].forEach(th => {
+      const t = th * Math.PI / 180, c = Math.cos(t), s = Math.sin(t);
+      const loc = (x, y) => [c * (x - dPx) - s * y, s * (x - dPx) + c * y];
+      const a = loc(dPx + 1.3 * K, 0), b = loc(dPx + 2.2 * K, .9 * K), mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+      // with the 45° face on the edge, the blade's long tail (past the head) crosses the work
+      const tail = loc(dPx + 6 * K, BW / 2), hc = loc(dPx + .6 * K, 2 * K);
+      if (tail[1] - mid[1] < 0 && hc[1] - mid[1] > 0) best = { th, mid };
+    });
+    sc.theta = best.th; sc.F = () => [-best.mid[0], -best.mid[1]];
+  }
+  sc.dFixed = dPx;
+  // the contact edge = the blade edge on the board side (smaller x half-way up)
+  const edgeLine = k => [toWorld(sc, dPx, 0, k * BW), toWorld(sc, dPx, dPx, k * BW)];
+  const xAt = (seg, y) => { const [p, q] = seg; return p[0] + (q[0] - p[0]) * (y - p[1]) / (q[1] - p[1]); };
+  const ym = (Yb + Yt) / 2, cand = [edgeLine(0), edgeLine(1)];
+  const seg = xAt(cand[0], ym) < xAt(cand[1], ym) ? cand[0] : cand[1];
+  let cTop = [xAt(seg, Yt), Yt], cBot = [xAt(seg, Yb), Yb];
+  // not true: the blade touches at one corner, the other corner falls away (a wedge of light)
+  sc.gap = null;
+  if (!o.ok) {
+    const H = Yb - Yt, off = Math.tan(o.err * Math.PI / 180) * H;
+    if (o.pivotTop) { sc.gap = [cTop, cBot, [cBot[0] - off, Yb]]; cBot = [cBot[0] - off, Yb]; }
+    else { sc.gap = [cTop, cBot, [cTop[0] - off, Yt]]; cTop = [cTop[0] - off, Yt]; }
+  }
+  const left = Math.min(cTop[0], cBot[0]) - 6.5 * K;
+  sc.whole = () => boxOf([[left - 30, Yt - 1.8 * K], [Math.max(cTop[0], cBot[0]) + 2.2 * K, Yb + 3.7 * K], toWorld(sc, dPx, 0, 0), toWorld(sc, dPx, 0, BW)]);
+  const P0 = [xAt(seg, Yt), Yt], P1 = [xAt(seg, Yb), Yb];   // where the blade edge crosses the far and near edges of the board
+  sc.cornerBox = (n, k) => { const p = k ? P1 : P0, w = (n ? .45 : .8) * K; return [p[0] - w, p[1] - .55 * K, p[0] + w, p[1] + .55 * K]; };
+  sc.gapEnd = o.ok ? 'ctop' : o.pivotTop ? 'cbot' : 'ctop';
+  sc.draw = g => {
+    el('rect', { x: -60 * K, y: -40 * K, width: 120 * K, height: 80 * K, fill: 'url(#gBench)' }, g);
+    if (sc.gap) {   // light shining through the gap
+      el('polygon', { points: sc.gap.map(p => p.join(',')).join(' '), fill: '#fffbe0' }, g);
+      el('polygon', { points: sc.gap.map(p => p.join(',')).join(' '), fill: 'none', stroke: '#fff3a6', 'stroke-width': 2, opacity: .9 }, g);
+    }
+    const poly = [[left, Yt], cTop, cBot, [left, Yb]];
+    el('polygon', { points: poly.map(p => (p[0] + 4) + ',' + (p[1] + 6)).join(' '), fill: '#000', opacity: .12 }, g);
+    el('polygon', { points: poly.map(p => p.join(',')).join(' '), fill: m.fill, stroke: m.edge, 'stroke-width': 2, 'stroke-linejoin': 'round' }, g);
+    grain(g, left + 6, Yt + 8, Math.min(cTop[0], cBot[0]) - 6, Yb - 8, m.grain, false);
+    txt(left + 14, Yt + 22, o.label || 'board', { 'font-size': 15, fill: '#6b4a22', 'text-anchor': 'start', 'font-style': 'italic' }, g);
+    sc.hlG = el('g', {}, g);
+  };
+  sc.showGap = on => {
+    sc.hlG.replaceChildren(); if (!on) return;
+    if (sc.gap) el('polygon', { points: sc.gap.map(p => p.join(',')).join(' '), fill: 'none', stroke: '#c2410c', 'stroke-width': 3 }, sc.hlG);
+    else line(cTop[0], cTop[1], cBot[0], cBot[1], { stroke: '#16a34a', 'stroke-width': 4, opacity: .8 }, sc.hlG);
+  };
+  return sc;
+}
+function sceneLevel(o) {     // the square standing on a shelf (blade edge down); the shelf can tilt
+  const sc = Object.assign({ kind: 'level', theta: 180, drag: 0 }, o);
+  const piv = [-3 * K, 0], fx = -1.5 * K;
+  sc.tiltDeg = () => S.tilt;
+  sc.F = d => { const t = S.tilt * Math.PI / 180, c = Math.cos(t), s = Math.sin(t), X = fx - piv[0]; return [piv[0] + c * X, piv[1] + s * X]; };
+  sc.dMin = sc.dMax = 4 * K;
+  sc.whole = () => [-10.6 * K, -5 * K, 4.6 * K, 2.4 * K];
+  sc.draw = g => {
+    el('rect', { x: -60 * K, y: -40 * K, width: 120 * K, height: 80 * K, fill: '#eef2f5' }, g);
+    el('rect', { x: -12 * K, y: 1.7 * K, width: 20 * K, height: 2 * K, fill: '#dde3e8' }, g);
+    sc.shelf = el('g', {}, g);
+    el('rect', { x: -10.2 * K, y: 0, width: 14.2 * K, height: .75 * K, fill: 'url(#gPine)', stroke: '#9c6b33', 'stroke-width': 2 }, sc.shelf);
+    grain(sc.shelf, -10.1 * K, 4, 3.9 * K, .7 * K, '#b8874c', false);
+    txt(3.8 * K, .4 * K, 'shelf', { 'font-size': 15, fill: '#6b4a22', 'text-anchor': 'end', 'font-style': 'italic' }, sc.shelf);
+  };
+  sc.update = () => { sc.shelf.setAttribute('transform', `rotate(${S.tilt} ${piv[0]} ${piv[1]})`); };
+  return sc;
+}
+function scenePlumb(o) {     // the 90° face against a post, blade end flush with the face, blade sticks out level
+  const sc = Object.assign({ kind: 'plumb', theta: 0, drag: 0 }, o);
+  const piv = [0, 3.5 * K];
+  sc.tiltDeg = () => S.tilt;
+  sc.F = d => { const t = S.tilt * Math.PI / 180, c = Math.cos(t), s = Math.sin(t), p = [0, -1.6 * K - piv[1]]; return [piv[0] + c * p[0] - s * p[1], piv[1] + s * p[0] + c * p[1]]; };
+  sc.dMin = sc.dMax = 0;
+  sc.whole = () => [-2.2 * K, -6.4 * K, 12.8 * K, 4.4 * K];
+  sc.draw = g => {
+    el('rect', { x: -60 * K, y: -40 * K, width: 120 * K, height: 80 * K, fill: '#eef2f5' }, g);
+    el('rect', { x: -6 * K, y: 3.5 * K, width: 22 * K, height: 2 * K, fill: '#cfd6dc' }, g);
+    sc.post = el('g', {}, g);
+    el('rect', { x: -1.4 * K, y: -6.6 * K, width: 1.4 * K, height: 10.1 * K, fill: 'url(#gPine)', stroke: '#9c6b33', 'stroke-width': 2 }, sc.post);
+    grain(sc.post, -1.35 * K, -6.5 * K, -.05 * K, 3.4 * K, '#b8874c', true);
+    txt(-.7 * K, 3 * K, 'post', { 'font-size': 15, fill: '#6b4a22', 'font-style': 'italic', transform: `rotate(-90 ${-.7 * K} ${3 * K})` }, sc.post);
+  };
+  sc.update = () => { sc.post.setAttribute('transform', `rotate(${S.tilt} ${piv[0]} ${piv[1]})`); };
+  return sc;
+}
+
+// ---------- put a scene on the stage ----------
+let calloutG = null;
+function setScene(sc, du) {
+  world.replaceChildren();
+  S.scene = sc; S.blade = sc.blade;
+  if (sc.draw) sc.draw(world);
+  S.tool = buildTool(world, sc);
+  if (sc.extra) sc.extra(world);
+  calloutG = el('g', { 'pointer-events': 'none' }, world);
+  S.hl = null;
+  if (sc.dFixed !== undefined) du = sc.dFixed / BASE[sc.blade];
+  S.du = du; applyD();
+  buildViews(sc);
+}
+function applyD() {
+  const sc = S.scene; if (!sc) return;
+  const dPx = S.du * BASE[sc.blade];
+  S.tool.setD(dPx);
+  if (sc.update) sc.update(dPx);
+  if (S.hl) paintHl();
+  if (S.mode === 'teach') teachReadout();
+  const hd = S.tool.headG; hd.setAttribute('aria-valuetext', S.mode === 'teach' ? fmtC(sc.blade, S.du) : 'reading hidden');
+}
+function clampDu(v) {
+  const sc = S.scene, b = BASE[sc.blade];
+  const lo = Math.ceil(sc.dMin / b - 1e-6), hi = Math.floor(sc.dMax / b + 1e-6);
+  return Math.max(lo, Math.min(hi, v));
+}
+function moveDu(v, why) {
+  if (!S.movable) return;
+  if (S.locked) { flashLocked(); return; }
+  const nv = clampDu(Math.round(v / S.snap) * S.snap);
+  if (nv === S.du) { if (S.scene.kind === 'depth' && v > S.du) say('The blade end is touching the bottom: it cannot go any deeper.'); return; }
+  S.du = nv; applyD();
+  if (view === 'face' || view === 'end') preset(view);
+}
+// tick highlights after an answer (or a hint): reading line orange, last numbered line blue
+function paintHl() {
+  const T = S.tool; Object.values(T.ticks).forEach(m => Object.values(m).forEach(t => { if (t.__hl) { t.setAttribute('stroke', '#1b2a35'); t.setAttribute('stroke-width', t.__sw); t.__hl = 0; } }));
+  if (!S.hl) return;
+  const { edge, c, target } = S.hl, E = T.edges[edge], at = (i, col) => { const t = T.ticks[edge][i]; if (!t) return; t.__sw = t.__sw || t.getAttribute('stroke-width'); t.__hl = 1; t.setAttribute('stroke', col); t.setAttribute('stroke-width', Math.max(1.6, E.sw * 2.6)); };
+  const i = Math.round(c / E.per), base = Math.floor(i / (E.unit === 'in' ? E.den : E === E1 ? 10 : 20)) * (E.unit === 'in' ? E.den : E === E1 ? 10 : 20);
+  if (base > 0 && base !== i) at(base, '#0f6aa6');
+  at(i, target ? '#16a34a' : '#c2410c');
+  const ft = T.faceTicks.querySelector(`[data-k="${edge}"]`), dI = S.du / E.per;
+  if (ft && Math.abs(dI - i) < 1e-6) { ft.setAttribute('stroke', target ? '#16a34a' : '#c2410c'); ft.setAttribute('stroke-width', Math.max(1.6, E.sw * 2.6)); }
+}
+
+// ---------- camera ----------
+const cam = { cx: 0, cy: 0, w: 1000 };
+let view = 'whole', wholeW = 1000, VIEWS = [];
+const aspect = () => { const r = svg.getBoundingClientRect(), a = r.height / r.width; return (a > 0 && isFinite(a)) ? a : .45; };
+function applyCam() {
+  cam.w = Math.max(25, Math.min(40000, cam.w));
+  const h = cam.w * aspect();
+  svg.setAttribute('viewBox', `${cam.cx - cam.w / 2} ${cam.cy - h / 2} ${cam.w} ${h}`);
+  $('zoomLbl').textContent = '×' + (wholeW / cam.w).toFixed(1);
+  document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
+}
+function fit([x0, y0, x1, y1], pad = 1.04) { const a = aspect(); cam.w = Math.max(x1 - x0, (y1 - y0) / a) * pad; cam.cx = (x0 + x1) / 2; cam.cy = (y0 + y1) / 2; }
+function preset(v) {
+  if (!VIEWS.length) return;
+  if (v === 'corner') v = (S.scene && S.scene.gapEnd) || 'whole';
+  view = v; const n = svg.clientWidth < 600;
+  fit(VIEWS[0].box(n)); wholeW = cam.w;
+  const vw = VIEWS.find(x => x.id === v) || VIEWS[0];
+  fit(vw.box(n), vw.id === 'whole' ? 1.04 : 1);
+  applyCam();
+}
+function zoomAt(f, sx, sy) {
+  const h = cam.w * aspect(), wx = cam.cx - cam.w / 2 + sx * cam.w, wy = cam.cy - h / 2 + sy * h;
+  cam.w /= f; const h2 = cam.w * aspect(); cam.cx = wx - (sx - .5) * cam.w; cam.cy = wy - (sy - .5) * h2; view = 'free'; applyCam();
+}
+function buildViews(sc) {
+  VIEWS = viewsFor(sc);
+  const g = $('views'); g.querySelectorAll('button').forEach(b => b.remove());
+  VIEWS.forEach(v => { const b = document.createElement('button'); b.type = 'button'; b.dataset.view = v.id; b.innerHTML = `<span class="long">${v.label}</span><span class="short">${v.short}</span>`; b.onclick = () => preset(v.id); g.append(b); });
+  [['−', 'Zoom out', 1 / 1.4], ['+', 'Zoom in', 1.4]].forEach(([s, l, f]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = s; b.setAttribute('aria-label', l); b.onclick = () => zoomAt(f, .5, .5); g.append(b); });
+  const r = document.createElement('button'); r.type = 'button'; r.id = 'resetBtn'; r.textContent = 'Reset'; r.title = 'Put the head back where this question started and show the whole tool'; r.onclick = resetPos; g.append(r);
+}
+
+// ---------- pointer: drag the head / blade, pan, pinch ----------
+const pts = new Map(); let drag = null;
+const pxToWorld = () => cam.w / svg.getBoundingClientRect().width;
+svg.addEventListener('pointerdown', e => {
+  svg.setPointerCapture(e.pointerId);
+  pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (pts.size === 2) { const [a, b] = [...pts.values()]; drag = { kind: 'pinch', d: Math.hypot(a.x - b.x, a.y - b.y) }; return; }
+  const sc = S.scene, onHead = e.target.closest('#head'), onBlade = e.target.closest('.bladeG');
+  if (S.movable && sc && sc.drag && ((sc.drag > 0 && onHead) || (sc.drag < 0 && (onHead || onBlade)))) {
+    if (S.locked) { flashLocked(); drag = null; return; }
+    try { S.tool.headG.focus({ preventScroll: true }); } catch (er) {}
+    const t = sc.theta * Math.PI / 180, dir = [Math.cos(t) * sc.drag, Math.sin(t) * sc.drag];
+    drag = { kind: 'slide', x: e.clientX, y: e.clientY, du: S.du, k: pxToWorld(), dir };
+    return;
+  }
+  drag = { kind: 'pan', x: e.clientX, y: e.clientY, cx: cam.cx, cy: cam.cy, k: pxToWorld() }; svg.classList.add('panning');
+});
+svg.addEventListener('pointermove', e => {
+  if (!pts.has(e.pointerId) || !drag) return;
+  pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (drag.kind === 'slide') {
+    const dx = (e.clientX - drag.x) * drag.k, dy = (e.clientY - drag.y) * drag.k, along = dx * drag.dir[0] + dy * drag.dir[1];
+    const keep = view; moveDu(drag.du + along / BASE[S.scene.blade]); if (keep === 'face') preset('face');
+  } else if (drag.kind === 'pan') { cam.cx = drag.cx - (e.clientX - drag.x) * drag.k; cam.cy = drag.cy - (e.clientY - drag.y) * drag.k; view = 'free'; applyCam(); }
+  else if (drag.kind === 'pinch' && pts.size === 2) {
+    const [a, b] = [...pts.values()], d = Math.hypot(a.x - b.x, a.y - b.y), r = svg.getBoundingClientRect();
+    zoomAt(d / drag.d, ((a.x + b.x) / 2 - r.left) / r.width, ((a.y + b.y) / 2 - r.top) / r.height); drag.d = d;
+  }
+});
+function endPtr(e) { pts.delete(e.pointerId); if (pts.size === 0) { drag = null; svg.classList.remove('panning'); } else if (drag && drag.kind === 'pinch') drag = null; }
+svg.addEventListener('pointerup', endPtr); svg.addEventListener('pointercancel', endPtr);
+svg.addEventListener('wheel', e => { e.preventDefault(); const r = svg.getBoundingClientRect(); zoomAt(e.deltaY < 0 ? 1.15 : 1 / 1.15, (e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); }, { passive: false });
+svg.addEventListener('keydown', e => {
+  if (!e.target.closest || !e.target.closest('#head')) return;
+  const m = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 'big', PageDown: '-big' }[e.key];
+  if (m !== undefined) { e.preventDefault(); nudge(m); }
+});
+
+// ---------- head buttons and lock ----------
+const bigStep = () => S.blade === 'in' ? 64 : 20;        // 1 in or 10 mm
+function nudge(m) { const st = m === 'big' ? bigStep() : m === '-big' ? -bigStep() : m * S.snap; moveDu(S.du + st); }
+function headLabels() {
+  const inch = S.blade === 'in', fine = inch ? (S.snap === 1 ? '1/64' : '1/16') : '0.5', big = inch ? '1 in' : '10 mm', u = inch ? ' in' : ' mm';
+  const lab = { mvBB: '− ' + big, mvB: '− ' + fine + (inch ? '' : u), mvF: '+ ' + fine + (inch ? '' : u), mvFF: '+ ' + big };
+  Object.entries(lab).forEach(([id, s]) => { $(id).textContent = s; $(id).title = (s[0] === '−' ? 'Blade sticks out less by ' : 'Blade sticks out more by ') + s.slice(2) + (inch && !s.includes('in') ? ' in' : ''); $(id).setAttribute('aria-label', $(id).title); });
+}
+document.querySelectorAll('[data-move]').forEach(b => {
+  let timer = null, rep = false;
+  const stop = () => { clearTimeout(timer); clearInterval(timer); timer = null; };
+  const m = () => { const v = b.dataset.move; return v === 'big' || v === '-big' ? v : +v; };
+  b.addEventListener('pointerdown', () => { rep = false; stop(); timer = setTimeout(() => { rep = true; timer = setInterval(() => nudge(m()), 80); }, 420); });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => b.addEventListener(ev, stop));
+  b.addEventListener('click', () => { if (rep) { rep = false; return; } nudge(m()); });
+});
+function setLocked(v) {
+  S.locked = v; const b = $('lockBtn');
+  b.setAttribute('aria-pressed', String(v)); b.textContent = v ? 'Locked (tap to loosen)' : 'Unlocked (tap to lock)';
+  showStatus();
+}
+$('lockBtn').onclick = () => { if (!S.movable) return; setLocked(!S.locked); if (S.mode === 'teach') teachReadout(); };
+function showStatus(extra) {
+  const st = $('status');
+  if (!S.movable) { st.classList.add('hidden'); return; }
+  st.classList.remove('hidden');
+  st.textContent = extra || (S.locked ? 'Head locked' : 'Head unlocked: slide it');
+  st.className = 'status' + (S.locked ? ' touch' : ' unlock');
+}
+let lockTimer = null;
+function flashLocked() {
+  showStatus('Locked: tap Locked to loosen the nut first');
+  clearTimeout(lockTimer); lockTimer = setTimeout(() => showStatus(), 1800);
+}
+let sayTimer = null;
+function say(s) { if (S.mode === 'teach') { $('readout').textContent = s; clearTimeout(sayTimer); sayTimer = setTimeout(teachReadout, 2200); } else setFeedback(s, 'bad'); }
+document.querySelectorAll('[data-tilt]').forEach(b => b.onclick = () => {
+  const v = +b.dataset.tilt; S.tilt = v === 0 ? 0 : Math.max(-6, Math.min(6, S.tilt + v * 1.5)); applyD();
+});
+
+// ======================================================================
+//  TEACH MODE
+// ======================================================================
+const TOPICS = [];
+const T = { topic: 0, step: 0, ex: {} };
+function newExample() {
+  T.ex = {
+    duTool: S.blade === 'in' ? pick([3, 5, 7]) * 64 + pick([5, 11, 13, 7, 9, 3]) * 4 : ri(40, 150) * 2 + 1,
+    D: S.blade === 'in' ? ri(18, 44) * 4 : ri(30, 95) * 2 + 1,
+    mark: S.blade === 'in' ? ri(28, 76) * 4 : ri(50, 180) * 2 + 1,
+    err: 2 + Math.random() * 1.2, pivotTop: Math.random() < .5,
+  };
+}
+const inch = () => S.blade === 'in';
+const U = () => inch() ? 'in' : 'mm';
+// a callout on the tool: label box + leader line to a local point
+function callout(localPt, dx, dy, label, colour) {
+  const sc = S.scene, d = S.du * BASE[sc.blade], p = toWorld(sc, d, localPt[0], localPt[1]), q = [p[0] + dx, p[1] + dy];
+  line(p[0], p[1], q[0], q[1], { stroke: colour || '#c2410c', 'stroke-width': 2.4 }, calloutG);
+  el('circle', { cx: p[0], cy: p[1], r: 5, fill: colour || '#c2410c' }, calloutG);
+  const w = label.length * 9.2 + 18;
+  el('rect', { x: q[0] - w / 2, y: q[1] - 15, width: w, height: 30, rx: 8, fill: '#fff', stroke: colour || '#c2410c', 'stroke-width': 2 }, calloutG);
+  txt(q[0], q[1], label, { 'font-size': 16, 'font-weight': 700, fill: colour || '#9a3412' }, calloutG);
+}
+function outlineHead(col) {   // glow around a part of the head (local coords)
+  return pts => { const sc = S.scene, d = S.du * BASE[sc.blade]; el('polyline', { points: pts.map(([u, y]) => toWorld(sc, d, d + u * K, y * K).join(',')).join(' '), fill: 'none', stroke: col || '#f97316', 'stroke-width': 6, 'stroke-linecap': 'round', opacity: .85 }, calloutG); };
+}
+// --- topic list (plain language, one idea per step) ---
+TOPICS.push({ id: 'parts', name: '1. Parts of a combination square', scene: () => sceneTool({ blade: S.blade, face: S.face, callouts: true }), du: () => (inch() ? 7 * 64 : 180 * 2), move: false,
+  steps: [
+    { t: 'A <b>combination square</b> is a steel ruler (the <b>blade</b>) with a block that slides along it (the <b>head</b>). One tool does many jobs: it <b>measures</b> depths, <b>marks</b> lines, checks <b>90°</b> and <b>45°</b> corners, and checks <b>level</b>.', c: () => { callout([3 * K, BW / 2], 0, -110, 'blade'); callout([S.du * BASE[S.blade] + 1.1 * K, 2 * K], 260, 30, 'head'); } },
+    { t: 'The <b>blade</b> is a 12 inch (300 mm) steel ruler. Its <b>end</b> is the 0 end: every number on the blade counts from that end.', c: () => { callout([0, BW / 2], 40, -120, 'blade end (0)'); callout([4 * K, BW / 2], 0, -110, 'blade'); } },
+    { t: 'The <b>head</b> slides along the blade. You can set it anywhere and lock it there.', c: () => { outlineHead()(HEAD.concat([HEAD[0]])); callout([S.du * BASE[S.blade] + 1.1 * K, 2.2 * K], 250, 40, 'head'); } },
+    { t: 'The <b>90° face</b> is the long flat face of the head. It is exactly square (90°) to the blade. This is the face you press against the edge of your work, and it is <b>where you read the blade</b>.', c: () => { outlineHead('#16a34a')([[0, 0], [0, 3.3]]); callout([S.du * BASE[S.blade], 2.4 * K], -230, 60, '90° face', '#15803d'); } },
+    { t: 'The <b>45° face</b> is on the other side of the head. Press it against an edge and the blade sits at 45° — for marking and checking <b>mitres</b> (picture frame corners).', c: () => { outlineHead('#7c3aed')([[1.3, 0], [2.2, .9]]); callout([S.du * BASE[S.blade] + 1.75 * K, .45 * K], 210, -150, '45° face', '#6d28d9'); } },
+    { t: 'The <b>lock nut</b> (knurled knob). Turn it to <b>loosen</b> the head so it slides; turn it back to <b>lock</b> it so your setting cannot slip.', c: () => { callout([S.du * BASE[S.blade] + 2.0 * K, .35 * K], 230, -120, 'lock nut'); } },
+    { t: 'The <b>level vial</b> is a small spirit level in the head. The bubble sits <b>between the two lines</b> when the blade is level.', c: () => { callout([S.du * BASE[S.blade] + 1.1 * K, 1.31 * K], 300, 110, 'level vial'); } },
+    { t: 'The <b>scriber</b> is a sharp steel pin stored in the head. Pull it out to <b>scratch</b> a fine line on metal (a pencil line is too fat for machining).', c: () => { callout([S.du * BASE[S.blade] + .57 * K, 3.45 * K], -260, 70, 'scriber'); } },
+    { t: () => inch() ? 'Each long edge of the blade has its <b>own scale</b>. This inch face has <b>1/8 in</b> on one edge and <b>1/16 in</b> on the other. The back face has <b>1/32</b> and <b>1/64 in</b> (use the Face buttons). The small <b>stamp</b> near the blade end (8THS, 16THS …) tells you which edge is which.'
+        : 'Each long edge of the blade has its <b>own scale</b>. This metric blade has <b>1 mm</b> on one edge and <b>0.5 mm</b> on the other. The small <b>stamp</b> near the blade end tells you which edge is which.',
+      c: () => { const E = S.tool.edges; callout([(inch() ? .5 * K : 5 * MM), BW * .36], 120, -150, E[0].stamp + ' edge'); callout([(inch() ? .5 * K : 5 * MM), BW * .64], 160, 170, E[1].stamp + ' edge'); } },
+  ] });
+TOPICS.push({ id: 'slide', name: '2. Slide the head, lock it, read it', scene: () => sceneTool({ blade: S.blade, face: S.face }), du: () => T.ex.duTool, move: true,
+  steps: [
+    { t: 'To move the head, first <b>loosen the lock nut</b>. Press <b>Locked</b> below the tool so it says <b>Unlocked</b>.', say: 'Real tool: turn the knurled nut a little to the left (anticlockwise).', lock: true },
+    { t: '<b>Slide the head</b> along the blade: drag the head, or use the <b>Head</b> buttons (− and +). Watch the reading change below.', lock: false },
+    { t: 'The reading is where the head\'s <b>90° face crosses the blade</b>. The line right at the face is the reading. It tells you <b>how far the blade sticks out</b> past the face.', lock: false, view: 'face', hl: true },
+    { t: 'Happy with the setting? <b>Lock the nut</b> (press <b>Unlocked</b> so it says Locked) so the head cannot slip while you work.', lock: true, view: 'face', hl: true },
+  ] });
+TOPICS.push({ id: 'depth', name: '3. Use it as a depth gauge', scene: () => sceneDepth({ blade: S.blade, face: S.face, D: T.ex.D * BASE[S.blade], shape: 'hole', mat: 'steel', label: 'steel block (cut in half to show the hole)' }), du: () => Math.round(T.ex.D * .35 / 4) * 4, move: true,
+  steps: [
+    { t: 'How deep is this hole? Use the square as a <b>depth gauge</b>. First <b>loosen the lock nut</b> so the blade can slide.', lock: false },
+    { t: 'Rest the head\'s <b>90° face flat on the top surface</b>, across the hole. Keep it flat: do not tip it.', lock: false, view: 'whole' },
+    { t: 'Push the <b>blade down</b> until its end <b>touches the bottom</b> of the hole (drag the blade or press +). It stops when it touches.', lock: false, view: 'end', go: () => T.ex.D },
+    { t: '<b>Lock the nut</b>, lift the square out and read the blade <b>where it meets the head face</b>. That number is the depth: it is how far the blade sticks out past the face.', lock: true, view: 'face', hl: true, go: () => T.ex.D },
+  ] });
+TOPICS.push({ id: 'mark', name: '4. Mark a line parallel to an edge', scene: () => sceneMark({ blade: S.blade, face: S.face, mat: 'pine', label: 'pine board', tall: true, boardR: (inch() ? 9 : 230 / 25.4) * K + 1.5 * K }), du: () => T.ex.mark, move: true,
+  steps: [
+    { t: 'To draw a line a set distance from an edge: first <b>set the distance</b>. Loosen the nut and slide until the reading at the head face is the distance you want. Then <b>lock it</b>.', lock: false, view: 'face', hl: true },
+    { t: 'Hold the <b>90° face tight against the edge</b> of the board. The blade lies flat across the board.', lock: true, view: 'whole' },
+    { t: 'Put the <b>pencil point at the end of the blade</b>.', lock: true, view: 'end' },
+    { t: 'Slide the square <b>and</b> the pencil together along the edge. The line stays the <b>same distance</b> from the edge all the way along.', lock: true, view: 'whole', anim: true },
+  ] });
+TOPICS.push({ id: 'square', name: '5. Check a corner for 90°', scene: () => sceneCorner({ blade: S.blade, face: S.face, ok: T.step < 3, err: T.ex.err, pivotTop: T.ex.pivotTop, label: 'board' }), move: false,
+  steps: [
+    { t: 'Is the end of this board cut <b>square</b> (90°)? Press the <b>90° face</b> tight against a straight long edge of the board. The blade is now at exactly 90° to that edge.', view: 'whole' },
+    { t: 'Slide the blade up to the <b>end</b> of the board and look along the <b>blade edge</b>. Hold it up to the light if you can.', view: 'corner' },
+    { t: '<b>Square:</b> the blade edge touches the end <b>all the way along</b>. No light gets through.', view: 'corner', gap: true },
+    { t: '<b>Not square:</b> it touches at one corner and a <b>wedge of light</b> opens toward the other. That end needs to be trimmed (or re-cut).', view: 'corner', gap: true },
+  ] });
+TOPICS.push({ id: 'mitre', name: '6. Check a mitre for 45°', scene: () => sceneCorner({ blade: S.blade, face: S.face, mitre: true, ok: T.step < 2, err: T.ex.err, pivotTop: T.ex.pivotTop, label: 'frame piece' }), move: false,
+  steps: [
+    { t: 'A <b>mitre</b> is a 45° cut, like the corners of a picture frame. Press the <b>45° face</b> of the head tight against the long edge. The blade now sits at exactly 45°.', view: 'whole' },
+    { t: '<b>Good mitre:</b> the blade edge lies along the cut with <b>no light</b> showing.', view: 'corner', gap: true },
+    { t: '<b>Not 45°:</b> a <b>wedge of light</b> shows between the blade and the cut. Trim it until no light shows.', view: 'corner', gap: true },
+  ] });
+TOPICS.push({ id: 'level', name: '7. Check level and plumb', scene: () => T.step < 2 ? sceneLevel({ blade: S.blade, face: S.face }) : scenePlumb({ blade: S.blade, face: S.face }), move: false, tilt: true,
+  steps: [
+    { t: '<b>Level</b> (flat, like a shelf): stand the square on its blade edge on the surface. If the <b>bubble</b> sits <b>between the two lines</b>, the surface is level. Try the <b>Tilt</b> buttons.', tilt: 0, view: 'whole' },
+    { t: 'If one end is <b>higher</b>, the bubble floats toward the <b>high end</b>. Raise the low end (or lower the high end) until the bubble is back between the lines.', tilt: 3, view: 'vial' },
+    { t: '<b>Plumb</b> (straight up and down, like a post): slide the blade so its end is <b>flush with the 90° face</b>, then hold that face against the post. The blade sticks straight out. Bubble between the lines = the post is plumb.', tilt: 0, view: 'whole' },
+    { t: 'Post <b>leaning</b>: the blade tips and the bubble moves away from the middle. Push the post upright until the bubble is centred again.', tilt: -3, view: 'vial' },
+  ] });
+TOPICS.push({ id: 'read', name: '8. Reading the blade: inch and metric', scene: () => sceneTool({ blade: S.blade, face: S.face }), du: () => T.ex.duTool, move: true,
+  steps: [
+    { t: () => inch() ? 'Inch blade, <b>16THS</b> edge: the longest lines are <b>inches</b> (numbered), then <b>1/2</b>, <b>1/4</b>, <b>1/8</b>, and the shortest lines are <b>1/16 in</b>. There are 16 spaces in every inch.' : 'Metric blade, <b>1 mm</b> edge: numbers every <b>10 mm</b>, a middle line at <b>5 mm</b>, and every small line is <b>1 mm</b>.', view: 'face', hl: true, edge: () => inch() ? 0 : 1 },
+    { t: () => inch() ? 'To read it: take the <b>last whole inch</b> before the head face, then <b>count the sixteenths</b> from there to the face. Write the fraction in <b>lowest terms</b> (for example 6/16 is 3/8).' : 'To read it: start at the <b>last number</b> before the head face, then <b>count the millimetre lines</b> up to the face.', view: 'face', hl: true, edge: () => inch() ? 0 : 1 },
+    { t: () => inch() ? 'The <b>8THS</b> edge is easier to read but only goes to <b>1/8 in</b>. If the face is between two lines there, use the 16THS edge instead.' : 'Metric blade, <b>0.5 mm</b> edge: every small line is <b>half a millimetre</b>. Lines that land on a whole millimetre are a little longer.', view: 'face', hl: true, edge: () => inch() ? 1 : 0 },
+    { t: () => inch() ? 'Flip the blade (Face: <b>1/32 + 1/64 in</b>) for fine work: <b>1/32</b> on one edge and <b>1/64</b> on the other. Those lines are very close together: zoom in and count carefully.' : 'Always read the edge the job (or the question) asks for, and say the unit: <b>mm</b>.', view: 'face', hl: true, edge: () => 0 },
+  ] });
+
+function teachLoad(keepEx) {
+  const tp = TOPICS[T.topic], st = tp.steps[T.step];
+  if (!keepEx) newExample();
+  $('faceGroup').classList.toggle('hidden', !inch());
+  const sc = tp.scene();
+  let du = tp.du ? tp.du() : 0;
+  if (st.go) du = st.go();
+  if (tp.id === 'level') S.tilt = st.tilt;
+  setScene(sc, du);
+  S.movable = !!tp.move; S.snap = inch() ? (S.face === 'back' ? 1 : 4) : 1;
+  if (S.movable) S.du = clampDu(Math.round(S.du / S.snap) * S.snap);
+  setLocked(st.lock !== undefined ? st.lock : true);
+  $('headGroup').classList.toggle('hidden', !S.movable);
+  $('tiltGroup').classList.toggle('hidden', !tp.tilt);
+  headLabels();
+  if (st.anim) runMarkAnim();
+  if (sc.showGap) sc.showGap(!!st.gap);
+  applyD();
+  calloutG.replaceChildren(); if (st.c) st.c();
+  const tt = typeof st.t === 'function' ? st.t() : st.t;
+  $('teachText').innerHTML = tt + (st.say ? `<span class="say">${st.say}</span>` : '');
+  $('stepNum').textContent = `Step ${T.step + 1} of ${tp.steps.length}`;
+  $('stepBack').disabled = T.step === 0 && T.topic === 0;
+  $('stepNext').textContent = T.step < tp.steps.length - 1 ? 'Next step ▶' : T.topic < TOPICS.length - 1 ? 'Next topic ▶' : 'Done';
+  $('stepNext').disabled = T.step === tp.steps.length - 1 && T.topic === TOPICS.length - 1;
+  $('topicSel').value = T.topic;
+  preset(st.view || 'whole');
+  teachReadout();
+}
+function teachReadout() {
+  if (S.mode !== 'teach') return;
+  const tp = TOPICS[T.topic], st = tp.steps[T.step], sc = S.scene, r = $('readout');
+  S.hl = null;
+  if (tp.id === 'parts') r.innerHTML = '';
+  else if (sc.kind === 'tool' || sc.kind === 'depth' || sc.kind === 'mark') {
+    const E = S.tool.edges, parts = E.map(e => S.du % e.per === 0 ? `<b>${e.stamp}</b> edge: ${fmtC(sc.blade, S.du)}` : `<b>${e.stamp}</b> edge: between two lines`);
+    let s = 'Reading at the head face — ' + parts.join(' · ');
+    if (sc.kind === 'depth') s += S.du * BASE[sc.blade] >= sc.dMax - .01 ? ' · <b>blade end touching the bottom</b>' : ' · blade end not touching the bottom yet';
+    if (st.hl) { const k = st.edge ? st.edge() : 0, e = E[k]; if (S.du % e.per === 0) S.hl = { edge: k, c: S.du }; }
+    r.innerHTML = s;
+  } else if (sc.kind === 'level' || sc.kind === 'plumb') r.innerHTML = Math.abs(S.tilt) < .01 ? 'Bubble between the lines: <b>' + (sc.kind === 'level' ? 'level' : 'plumb') + '</b>.' : 'Bubble off centre: <b>not ' + (sc.kind === 'level' ? 'level' : 'plumb') + '</b> (tilted ' + Math.abs(S.tilt).toFixed(1) + '°).';
+  else if (sc.kind === 'corner') r.innerHTML = st.gap ? (sc.gap ? 'Light in the gap: <b>not ' + (sc.mitre ? '45°' : 'square') + '</b>.' : 'No light: <b>' + (sc.mitre ? '45°' : 'square') + '</b>.') : '';
+  else r.innerHTML = '';
+  paintHl();
+}
+let animId = 0;
+function runMarkAnim() {
+  const sc = S.scene, id = ++animId, d = S.du * BASE[sc.blade], t0 = performance.now(), dist = 3.4 * K;
+  sc.lineG.replaceChildren();
+  const pl = line(d, 0, d, 0, { stroke: '#3a3f44', 'stroke-width': 2.2, 'stroke-linecap': 'round', opacity: .9 }, sc.lineG);
+  const startY = BW * .55;
+  function frame(now) {
+    if (id !== animId || S.scene !== sc) return;
+    const f = Math.min(1, (now - t0) / 2200), e = f < .5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2;
+    sc.F = () => [0, e * dist];
+    applyD();
+    const y = -startY + e * dist + BW * 0;
+    pl.setAttribute('y1', -BW * .55 + 0); pl.setAttribute('y2', -BW * .55 + e * dist);
+    pl.setAttribute('x1', d); pl.setAttribute('x2', d);
+    if (f < 1) requestAnimationFrame(frame);
+  }
+  sc.F = () => [0, 0];
+  requestAnimationFrame(frame);
+}
+function teachStart() {
+  $('topicSel').innerHTML = TOPICS.map((t, i) => `<option value="${i}">${t.name}</option>`).join('');
+  $('topicSel').onchange = e => { T.topic = +e.target.value; T.step = 0; teachLoad(); };
+  $('stepNext').onclick = () => { const tp = TOPICS[T.topic]; if (T.step < tp.steps.length - 1) { T.step++; teachLoad(true); } else if (T.topic < TOPICS.length - 1) { T.topic++; T.step = 0; teachLoad(); } };
+  $('stepBack').onclick = () => { if (T.step > 0) { T.step--; teachLoad(true); } else if (T.topic > 0) { T.topic--; T.step = TOPICS[T.topic].steps.length - 1; teachLoad(); } };
+  $('newEx').onclick = () => teachLoad(false);
+  document.querySelectorAll('[data-blade]').forEach(b => b.onclick = () => { S.blade = b.dataset.blade; paintTeachBtns(); teachLoad(false); });
+  document.querySelectorAll('[data-face]').forEach(b => b.onclick = () => { S.face = b.dataset.face; paintTeachBtns(); teachLoad(true); });
+  paintTeachBtns(); teachLoad();
+}
+function paintTeachBtns() {
+  document.querySelectorAll('[data-blade]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.blade === S.blade)));
+  document.querySelectorAll('[data-face]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.face === S.face)));
+}
+
+// ======================================================================
+//  TEST MODE
+// ======================================================================
+const R = { items: [], idx: 0 };
+const NAMES = {
+  depthIn: [['Depth of a drilled hole in a steel block', 'hole', 'steel', 'steel block'], ['Depth of a pocket in an aluminium plate', 'hole', 'alu', 'aluminium plate'], ['Depth of a mortise in an oak table leg', 'hole', 'oak', 'oak leg'],
+    ['Depth of a rebate in a pine board', 'rebate', 'pine', 'pine board'], ['Depth of a groove (dado) in a shelf side', 'hole', 'pine', 'shelf side'], ['Depth of a rebate in a door frame', 'rebate', 'oak', 'door frame'],
+    ['Depth of a slot in a steel bar', 'hole', 'steel', 'steel bar'], ['Depth of a counterbore in an aluminium bracket', 'hole', 'alu', 'aluminium bracket']],
+  mark: [['Line for a shelf groove', 'pine', 'shelf side'], ['Line for a hinge on a door edge', 'oak', 'door'], ['Cut line along a plywood strip', 'pine', 'plywood'], ['Line for a row of screw holes', 'pine', 'cabinet side'],
+    ['Line for a tenon shoulder', 'oak', 'oak rail'], ['Line to trim a tabletop', 'oak', 'tabletop'], ['Line for a drawer runner', 'pine', 'cabinet side'], ['Line for a fence rail', 'pine', 'fence board'],
+    ['Line for a rebate on a frame', 'oak', 'frame stock'], ['Line for a stair tread nosing', 'oak', 'stair tread'], ['Line for a sign border', 'pine', 'sign board'], ['Centre line for a dowel joint', 'pine', 'board']],
+  set: ['Set it to mark a line for a hinge', 'Set it to check a rebate depth', 'Set it to mark a cut line', 'Set it to check a slot depth', 'Set it to mark a shelf groove', 'Set it to mark a rail position', 'Set it to check a pocket depth', 'Set it to mark a border'],
+};
+function spreadPick(list, n) { return shuffle(list.slice()).slice(0, n); }
+function makeRound() {
+  const L = S.level, items = [];
+  const dN = shuffle(NAMES.depthIn.slice()), mN = shuffle(NAMES.mark.slice());
+  if (L === 1) {
+    const bands = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], ev = Math.random() < .5, h1 = shuffle(bands.filter(b => (b % 2 === 0) === ev)), h2 = shuffle(bands.filter(b => (b % 2 === 0) !== ev));
+    let whole1 = 0, whole2 = 0;
+    const mk = (b, half) => {      // value in 0.5 mm counts
+      const lo = 6 + 23 * b, hi = 27 + 23 * b; let mm;
+      for (let k = 0; k < 40; k++) { mm = ri(lo, hi); if (mm % 10 !== 0 || (half === 1 && !whole1++)) break; }
+      if (half === 1) return mm * 2;
+      if (mm % 10 === 0) mm++;
+      if (!whole2 && Math.random() < .25) { whole2 = 1; return mm * 2; }   // at most one whole millimetre on the 0.5 mm edge
+      return mm * 2 + (Math.random() < .5 ? -1 : 1);
+    };
+    h1.forEach(b => items.push({ blade: 'mm', edge: 1, du: mk(b, 1), band: b }));
+    h2.forEach(b => items.push({ blade: 'mm', edge: 0, du: mk(b, 2), band: b }));
+    // depth for four of the five shallow ones (bands 0-4), marking for the rest
+    const shallow = shuffle(items.filter(it => it.band <= 4)).slice(0, 4);
+    items.forEach(it => { it.kind = shallow.includes(it) ? 'depth' : 'mark'; });
+  } else if (L === 2) {
+    const R16 = shuffle([1, 3, 5, 7, 9, 11, 13, 15].sort(() => Math.random() - .5).slice(0, 6).concat(spreadPick([2, 6, 10, 14], 2), [pick([4, 12])], [8]));
+    const bands = shuffle([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]);
+    bands.forEach((b, i) => { let r = R16[i]; if (b === 9 && r > 10) r -= 6; items.push({ blade: 'in', edge: 0, du: (b * 16 + r) * 4, band: b }); });   // stays inside 9.7 in (the head needs room on the blade)
+    const shallow = shuffle(items.filter(it => it.band <= 4)).slice(0, 4);
+    items.forEach(it => { it.kind = shallow.includes(it) ? 'depth' : 'mark'; });
+  } else {
+    // 4 metric + 4 inch "set it" questions, spread across the blade, and 2 corner checks
+    [[15, 70], [70, 125], [125, 180], [180, 232]].forEach(([a, b]) => { let mm = ri(a, b - 1); if (mm % 10 === 0) mm++; items.push({ kind: 'set', blade: 'mm', edge: 0, du: mm * 2 + (Math.random() < .7 ? 1 : 0) }); });
+    const odd = shuffle([1, 3, 5, 7, 9, 11, 13, 15]);
+    [[0, 2], [3, 5], [5, 7], [8, 9]].forEach(([a, b], i) => { const w = ri(a, b - 1); items.push({ kind: 'set', blade: 'in', edge: 0, du: (w * 16 + (i === 2 ? pick([2, 6, 10, 14]) : odd[i])) * 4 }); });
+    shuffle(items);
+    const checks = [{ kind: 'corner', mitre: false }, { kind: 'corner', mitre: true }].map(c => Object.assign(c, { blade: 'in', ok: Math.random() < .5, err: 1.8 + Math.random() * 1.4, pivotTop: Math.random() < .5 }));
+    // put the checks apart, not first
+    const p1 = ri(2, 4), p2 = ri(6, 9);
+    items.splice(p1, 0, checks[0]); items.splice(p2, 0, checks[1]);
+  }
+  if (L !== 3) {   // no two depth (or two marking) questions with readings in neighbouring bands one after the other: already spread; shuffle within halves
+    const a = items.slice(0, 5), b = items.slice(5);
+    if (L === 2) shuffle(items); else { shuffle(a); shuffle(b); items.splice(0, 10, ...a, ...b); }
+  }
+  let di = 0, mi = 0, si = 0;
+  items.forEach(it => {
+    if (it.kind === 'depth') { const n = dN[di++ % dN.length]; it.name = n[0]; it.shape = n[1]; it.mat = n[2]; it.label = n[3]; }
+    else if (it.kind === 'mark') { const n = mN[mi++ % mN.length]; it.name = n[0]; it.mat = n[1]; it.label = n[2]; it.boardR = it.du * BASE[it.blade] + (1.2 + Math.random() * 1.6) * K; }
+    else if (it.kind === 'set') { it.name = NAMES.set[si++ % NAMES.set.length] + ' (' + (it.blade === 'in' ? 'inch' : 'metric') + ')'; }
+    else it.name = it.mitre ? 'Is this mitre cut at 45°?' : 'Is this end cut square?';
+    if (it.kind === 'set') {   // start well away from the target, unlocked, not on a round number
+      let s;
+      for (let k = 0; k < 50; k++) {
+        const off = (it.blade === 'in' ? ri(16, 64) * 4 : ri(25, 90) * 2) * (Math.random() < .5 ? -1 : 1) + (it.blade === 'in' ? 4 * pick([1, 3, 5]) : 1);
+        s = it.du + off; const max = Math.floor((BLADE_L[it.blade] - 2.3 * K) / BASE[it.blade]);
+        if (s > 8 && s < max - 4 && (it.blade === 'in' ? s % 4 === 0 : true)) break;
+      }
+      it.start = s;
+    }
+    Object.assign(it, { tries: 0, points: 0, state: 'todo' });
+  });
+  return items;
+}
+const edgeOf = it => FACES[it.blade + '-front'][it.edge];
+function itemScene(it) {
+  if (it.kind === 'depth') return sceneDepth({ blade: it.blade, face: 'front', D: it.du * BASE[it.blade], shape: it.shape, mat: it.mat, label: it.label + ' (cut away to show inside)' });
+  if (it.kind === 'mark') return sceneMark({ blade: it.blade, face: 'front', mat: it.mat, label: it.label, boardR: it.boardR });
+  if (it.kind === 'set') return sceneTool({ blade: it.blade, face: 'front' });
+  return sceneCorner({ blade: 'in', face: 'front', mitre: it.mitre, ok: it.ok, err: it.err, pivotTop: it.pivotTop, mat: pick(['pine', 'oak']), label: it.mitre ? 'frame piece' : 'board' });
+}
+function newRound() { R.items = makeRound(); R.idx = 0; $('summary').classList.add('hidden'); fillSelect(); loadItem(0); }
+function fillSelect() {
+  const sel = $('objectSel'); sel.replaceChildren();
+  R.items.forEach((it, i) => { const o = document.createElement('option'); o.value = i; o.textContent = `${i + 1}. ${it.name}${it.hinted ? ' (hint)' : it.state === 'todo' ? '' : it.points > 0 ? ' ✓' : ' ✗'}`; sel.append(o); });
+  sel.value = R.idx;
+  $('scoreChip').textContent = `Score ${R.items.reduce((s, it) => s + it.points, 0)} / ${R.items.length}`;
+}
+const cur = () => R.items[R.idx];
+function askText(it) {
+  const E = it.kind === 'corner' ? null : edgeOf(it), ed = E ? `the <b>${E.stamp}</b> edge` : '';
+  if (it.kind === 'depth') return `how deep is it? Read ${ed} where the blade meets the head face (answer in ${it.blade === 'in' ? 'inches' : 'mm'}).`;
+  if (it.kind === 'mark') return `how far from the edge will the pencil line be? Read ${ed} at the head face (answer in ${it.blade === 'in' ? 'inches' : 'mm'}).`;
+  if (it.kind === 'set') return `slide the head so the blade sticks out exactly the distance below past the 90° face (use ${ed}). <b>Lock</b> it, then press Check.`;
+  return it.mitre ? 'the 45° face is tight against the edge. Look along the blade edge (check both ends of the cut): is the cut a true 45°?' : 'the 90° face is tight against the long edge. Look along the blade edge (check both ends of the cut): is the end square (90°)?';
+}
+function loadItem(i) {
+  R.idx = i; const it = cur(), done = it.state !== 'todo';
+  const sc = itemScene(it); it.sc = sc;
+  setScene(sc, it.kind === 'set' ? (done ? it.du : it.cur !== undefined ? it.cur : it.start) : it.du);
+  S.movable = it.kind === 'set' && !done; S.snap = it.blade === 'in' ? 4 : 1;
+  setLocked(it.kind === 'set' ? (done ? true : !!it.lockedNow) : true);
+  $('headGroup').classList.toggle('hidden', it.kind !== 'set');
+  $('tiltGroup').classList.add('hidden');
+  headLabels();
+  S.hl = (done || it.hinted) && it.kind !== 'corner' ? { edge: it.edge, c: it.du, target: it.kind === 'set' } : null;
+  if (sc.showGap) sc.showGap(done || !!it.hinted);
+  applyD();
+  $('task').innerHTML = `Question ${i + 1} of ${R.items.length}: ${it.name} <small>— ${askText(it)}</small>`;
+  const st = $('setTarget'); st.classList.toggle('hidden', it.kind !== 'set'); if (it.kind === 'set') st.textContent = 'Set: ' + fmtC(it.blade, it.du);
+  const frac = it.blade === 'in' && (it.kind === 'depth' || it.kind === 'mark'), plain = it.blade === 'mm' && (it.kind === 'depth' || it.kind === 'mark');
+  $('answer').classList.toggle('hidden', !plain); $('fracEntry').classList.toggle('hidden', !frac); $('ynBox').classList.toggle('hidden', it.kind !== 'corner');
+  $('unitLbl').textContent = it.kind === 'corner' || it.kind === 'set' ? '' : it.blade === 'in' ? 'in' : 'mm';
+  $('kpToggle').classList.toggle('hidden', !(frac || plain)); if (!(frac || plain)) $('keypad').classList.add('hidden'); else setKeypad(kpOn);
+  buildKeypad(frac);
+  $('answer').value = ''; ['feW', 'feN', 'feD'].forEach(id => { $(id).value = ''; }); feLast = $('feW');
+  $('answer').placeholder = 'Reading';
+  setFeedback('', '');
+  $('check').classList.toggle('hidden', it.kind === 'corner');
+  $('check').disabled = done; $('next').disabled = !done;
+  document.querySelectorAll('[data-yn]').forEach(b => { b.disabled = done; });
+  if (done || it.hinted) showBreakdown(it); else $('breakdown').classList.add('hidden');
+  hintState(it); fillSelect();
+  preset('whole');          // every question opens zoomed out
+  if (!done) setTimeout(() => { try { focusAnswer(); } catch (e) {} }, 0);
+}
+function focusAnswer() {
+  const it = cur();
+  if (it.kind === 'set') S.tool.headG.setAttribute('tabindex', 0), S.tool.headG.focus({ preventScroll: true });
+  else if (it.kind === 'corner') document.querySelector('[data-yn="yes"]').focus({ preventScroll: true });
+  else if (it.blade === 'in') { feGo($('feW')); } else $('answer').focus({ preventScroll: true });
+}
+function setFeedback(m, c) { const f = $('feedback'); f.textContent = m; f.className = c; }
+function resetPos() {
+  if (S.mode === 'test') { const it = cur(); if (it && it.kind === 'set' && it.state === 'todo') { S.du = it.start; it.cur = it.start; setLocked(false); it.lockedNow = false; applyD(); } }
+  else { const tp = TOPICS[T.topic]; if (tp.du && tp.move) { const st = tp.steps[T.step]; S.du = clampDu(st.go ? st.go() : tp.du()); applyD(); } if (tp.tilt) { S.tilt = tp.steps[T.step].tilt; applyD(); } }
+  preset('whole');
+}
+// --- reading the answer ---
+function readAnswer(it) {
+  if (it.blade === 'mm') {
+    const raw = $('answer').value.trim().replace(',', '.').replace(/\s*mm\.?$/i, '').replace(/^\./, '0.');
+    if (!raw) return { err: 'Type your reading first.' };
+    if (raw.includes('/')) return { err: 'This is a metric blade: type millimetres as a number, not a fraction.' };
+    if (!/^\d+(\.\d+)?$/.test(raw)) return { err: 'Use digits and one decimal point only.' };
+    const v = Number(raw) * 2;
+    return { raw, key: Math.abs(v - Math.round(v)) < 1e-6 ? Math.round(v) : -999 };
+  }
+  const w = $('feW').value.trim(), n = $('feN').value.trim(), d = $('feD').value.trim();
+  if (!w && !n && !d) return { err: 'Type your reading first: whole inches in the big box, the fraction in the top and bottom boxes.' };
+  if (n && !d) return { err: 'Fill in the bottom number of the fraction too.' };
+  if (!n && d) return { err: 'Fill in the top number of the fraction too.' };
+  const raw = w + '|' + n + '|' + d;
+  if (w.includes('.')) { const v = Number(w) * 16; if (!isFinite(v)) return { err: 'Use digits only.' }; return { raw, key: Math.abs(v - Math.round(v)) < 1e-6 ? Math.round(v) * 4 : -999, fmt: 'decimal' }; }
+  const W = w ? +w : 0;
+  if (!n) return { raw, key: W * 64 };
+  const N = +n, D = +d;
+  if (!D) return { err: 'The bottom number cannot be 0.' };
+  if (![2, 4, 8, 16, 32, 64].includes(D)) return { raw, key: -999, odd: true };
+  if (N >= D) return { raw, key: Math.round((W + N / D) * 64), fmt: 'improper' };
+  const key = Math.round((W + N / D) * 64);
+  if (gcd(N, D) > 1) return { raw, key, fmt: 'lowest' };
+  return { raw, key };
+}
+function hintFor(it, a) {
+  const w = it.du;
+  if (it.blade === 'mm') {
+    const diff = Math.abs(a - w);
+    if (a === -999) return 'Readings on this blade end in .0 or .5 mm.';
+    if (it.edge === 1 && a % 2) return 'On the 1 mm edge every line is a whole millimetre, so the answer is a whole number.';
+    if (diff === 20 || diff === 40) return 'Check the last numbered line before the head face (the numbers go up by 10 mm).';
+    if (diff === 10) return 'Check the middle (5 mm) line: is the face before it or past it?';
+    if (diff === 1) return 'Look again at the line right at the face: is it a whole millimetre line (a little longer) or a half line?';
+    if (Math.floor(a / 20) === Math.floor(w / 20)) return 'The numbered line is right. Count the lines from it up to the head face again.';
+    return 'Find the head\'s 90° face, then the last number before it. Count the lines from that number to the face.';
+  }
+  const diff = Math.abs(a - w);
+  if (diff === 64) return 'Check the whole inches: find the last inch number before the head face.';
+  if (diff === 32) return 'Check the half-inch line: is the face before it or past it?';
+  if (diff === 4) return 'So close: count the shortest lines again. Each one is 1/16 in.';
+  if (Math.floor(a / 64) === Math.floor(w / 64)) return 'The whole inches are right. Count the sixteenths from the last inch line to the head face, then reduce the fraction.';
+  return 'Find the head\'s 90° face. Take the last whole inch before it, then count sixteenths up to the face.';
+}
+function check() {
+  const it = cur(); if (it.state !== 'todo') return;
+  if (it.kind === 'set') return checkSet(it);
+  const p = readAnswer(it);
+  if (p.err) return setFeedback(p.err, 'bad');
+  if (p.raw === it.lastRaw) return setFeedback('That is the same answer as before. Look again and change it, then press Check.', 'bad');
+  if (p.odd) return setFeedback('That bottom number is not on this blade. Inch blades use halves, quarters, eighths and sixteenths.', 'bad');
+  if (it.tries && p.key === it.lastKey && !p.fmt) return setFeedback('That is the same answer as before. Look again and change it, then press Check.', 'bad');
+  if (p.fmt && p.key === it.du) {
+    const how = p.fmt === 'lowest' ? 'with the fraction in lowest terms' : p.fmt === 'improper' ? 'as a mixed number: whole inches in the big box and a fraction smaller than 1' : 'as a fraction (big box and fraction boxes), not a decimal';
+    if (!it.fmtWarned) { it.fmtWarned = true; return setFeedback(`Right value, wrong format. Write it ${how}. Try again.`, 'bad'); }
+    it.tries++; it.points = it.hinted ? 0 : .5; it.state = 'done';
+    setFeedback(`Right value, but still not in the right format: ½ point. Written correctly: ${fmtC(it.blade, it.du)}.`, 'bad');
+    return finish(it);
+  }
+  it.lastRaw = p.raw; it.lastKey = p.key; it.tries++;
+  if (p.key === it.du) {
+    it.points = it.hinted ? 0 : it.tries === 1 ? 1 : .5; it.state = 'done';
+    setFeedback(it.hinted ? `✓ Correct — ${fmtC(it.blade, it.du)} (hint used: 0 points).` : it.tries === 1 ? `✓ Correct — ${fmtC(it.blade, it.du)}.` : `✓ Correct on the second try — ${fmtC(it.blade, it.du)} (½ point).`, 'good');
+    finish(it);
+  } else if (it.tries === 1) setFeedback('Not quite. ' + hintFor(it, p.key) + ' Try once more.', 'bad');
+  else { it.points = 0; it.state = 'done'; setFeedback(`Not quite — the reading is ${fmtC(it.blade, it.du)}.`, 'bad'); finish(it); }
+}
+function checkSet(it) {
+  if (!S.locked) return setFeedback('Lock the head first (press Unlocked so it says Locked) so your setting cannot slip, then press Check.', 'bad');
+  if (it.tries && S.du === it.lastKey) return setFeedback('The head has not moved since your last check. Slide it, lock it, then press Check.', 'bad');
+  it.lastKey = S.du; it.tries++;
+  if (S.du === it.du) {
+    it.points = it.hinted ? 0 : it.tries === 1 ? 1 : .5; it.state = 'done';
+    setFeedback(it.hinted ? `✓ Set correctly — ${fmtC(it.blade, it.du)} (hint used: 0 points).` : it.tries === 1 ? `✓ Set correctly — ${fmtC(it.blade, it.du)}.` : `✓ Set correctly on the second try — ${fmtC(it.blade, it.du)} (½ point).`, 'good');
+    return finish(it);
+  }
+  if (it.tries === 1) {
+    const big = it.blade === 'in' ? 64 : 20, far = S.du > it.du;
+    let m = far ? 'Too far: the blade sticks out more than asked. ' : 'Not far enough: the blade sticks out less than asked. ';
+    m += Math.abs(S.du - it.du) >= big ? (it.blade === 'in' ? 'Check the whole inches first.' : 'Check the numbered line first.') : it.blade === 'in' ? 'Count the sixteenths at the head face again.' : 'Count the lines at the head face again (each small line is 0.5 mm).';
+    setLocked(false); it.lockedNow = false;
+    return setFeedback('Not quite. ' + m + ' Loosen it, slide, lock and check once more.', 'bad');
+  }
+  it.points = 0; it.state = 'done';
+  setFeedback(`Not quite — it should be set to ${fmtC(it.blade, it.du)}. The green line on the blade shows where the head face goes.`, 'bad');
+  finish(it);
+}
+function answerYN(v) {
+  const it = cur(); if (it.state !== 'todo' || it.kind !== 'corner') return;
+  const right = (v === 'yes') === it.ok;
+  it.tries = 1; it.state = 'done'; it.points = right && !it.hinted ? 1 : 0;
+  const what = it.mitre ? 'a true 45°' : 'square';
+  setFeedback(right ? (it.hinted ? `✓ Correct — it is ${it.ok ? '' : 'not '}${what} (hint used: 0 points).` : `✓ Correct — it is ${it.ok ? '' : 'not '}${what}.`) : `Not quite — it is ${it.ok ? '' : 'not '}${what}. ${it.ok ? 'The blade edge touches the cut all the way along.' : 'Look at both ends of the cut (Far end / Near end views): there is a thin wedge of light between the blade edge and the cut.'}`, right ? 'good' : 'bad');
+  finish(it);
+}
+document.querySelectorAll('[data-yn]').forEach(b => b.onclick = () => answerYN(b.dataset.yn));
+function finish(it) {
+  $('check').disabled = true; $('next').disabled = false; document.querySelectorAll('[data-yn]').forEach(b => { b.disabled = true; });
+  if (it.kind === 'set') { S.movable = false; S.du = it.du; it.cur = it.du; setLocked(true); }
+  if (it.kind === 'corner') it.sc.showGap(true); else S.hl = { edge: it.edge, c: it.du, target: it.kind === 'set' };
+  applyD(); showBreakdown(it); hintState(it); fillSelect(); showStatus();
+  if (R.items.every(x => x.state !== 'todo')) showSummary();
+}
+function breakdownHTML(it) {
+  if (it.kind === 'corner') {
+    const f = it.mitre ? '45° face' : '90° face';
+    return it.ok ? `The ${f} is tight against the edge and the blade edge touches the cut <b>all the way along</b> (green): no light, so it <b>is ${it.mitre ? 'a true 45°' : 'square'}</b>.`
+      : `The ${f} is tight against the edge, but the blade only touches at one corner. The <span class="v">wedge of light</span> (outlined) shows the cut is <b>not ${it.mitre ? '45°' : 'square'}</b>.`;
+  }
+  const E = edgeOf(it), c = it.du, intro = it.kind === 'set' ? `The head face must sit on the <span style="color:#16a34a;font-weight:700">green line</span> on the <b>${E.stamp}</b> edge. ` : `Read the <b>${E.stamp}</b> edge where it meets the head's 90° face. `;
+  if (it.blade === 'mm') {
+    const mm = c / 2, base = Math.floor(mm / 10) * 10, rest = mm - base;
+    return intro + (base ? `The last number before the face is <span class="m">${base} mm</span>` : 'There is no number before the face yet (it is under 10 mm)') + `, then ${rest % 1 ? `<span class="v">${Math.floor(rest)} whole mm and one half line</span>` : `<span class="v">${rest} mm lines</span>`} up to the face → <b>${base ? base + ' + ' + rest + ' = ' : ''}${fmtMm(c)}</b>.` + (it.kind === 'depth' ? ' That is how far the blade sticks out past the face: the depth.' : it.kind === 'mark' ? ' The pencil at the blade end draws the line that far from the edge.' : '');
+  }
+  const s16 = c / 4, w = Math.floor(s16 / 16), r = s16 % 16, g = gcd(r, 16);
+  return intro + (w ? `The last whole inch before the face is <span class="m">${w} in</span>` : 'The face is before the 1 inch line') + (r ? `, then <span class="v">${r} sixteenths</span> up to the face: ${r}/16${g > 1 ? ` = ${r / g}/${16 / g}` : ''} → <b>${fmtIn(c)}</b>.` : ` → <b>${fmtIn(c)}</b>.`) + (it.kind === 'depth' ? ' That is the depth.' : it.kind === 'mark' ? ' The pencil line will be that far from the edge.' : '');
+}
+function showBreakdown(it) {
+  $('breakdown').innerHTML = breakdownHTML(it) + ` <button id="showMe" type="button">Show me</button>`;
+  $('breakdown').classList.remove('hidden');
+  $('showMe').onclick = () => preset(it.kind === 'corner' ? 'corner' : 'face');
+}
+function hintState(it) { const b = $('hintBtn'); b.disabled = it.state !== 'todo' || !!it.hinted; b.textContent = it.hinted ? 'Hint shown' : 'Hint (0 points)'; }
+$('hintBtn').title = 'Shows how to read it. Using a hint means 0 points for this question.';
+$('hintBtn').onclick = () => {
+  const it = cur(); if (it.state !== 'todo' || it.hinted) return;
+  it.hinted = true;
+  if (it.kind === 'corner') it.sc.showGap(true); else S.hl = { edge: it.edge, c: it.du, target: it.kind === 'set' };
+  applyD(); showBreakdown(it); hintState(it); fillSelect();
+  setFeedback('Hint: here is how to do it. You can still answer, but this question now scores 0.', '');
+};
+function showSummary() {
+  const score = R.items.reduce((s, it) => s + it.points, 0), nh = R.items.filter(x => x.hinted).length;
+  $('summary').innerHTML = `<b>Round complete: ${score} / ${R.items.length}.</b>${nh ? ` ${nh} hint${nh > 1 ? 's' : ''} used. When you're ready, do a round with no hints for your certificate.` : ' No hints used.'} <button id="again" class="primary" type="button">New round</button>`;
+  $('summary').classList.remove('hidden');
+  $('again').onclick = newRound;
+  if (window.MLabSession) MLabSession.roundDone(R.items, $('summary'));
+  if (S.level < 3 && !$('summary').querySelector('.nextLevel')) {
+    const ok = score >= 8 && !nh, b = document.createElement(ok ? 'button' : 'span'); b.className = 'nextLevel';
+    if (ok) { b.textContent = `Go to Level ${LBL(S.level + 1)} ▶`; b.type = 'button'; b.style.cssText = 'background:#16a34a;border-color:#15803d;color:#fff;font-weight:700;margin-left:6px'; b.onclick = () => setLevel(S.level + 1); }
+    else b.textContent = ` Score 8 or more with no hints to unlock Level ${LBL(S.level + 1)}.`;
+    $('summary').append(b);
+  }
+}
+$('check').onclick = check;
+$('next').onclick = () => { const n = R.items.findIndex((x, i) => i > R.idx && x.state === 'todo'), any = R.items.findIndex(x => x.state === 'todo');
+  if (n >= 0) loadItem(n); else if (any >= 0) loadItem(any); else showSummary(); };
+$('objectSel').onchange = e => { const it = cur(); if (it && it.kind === 'set') { it.cur = S.du; it.lockedNow = S.locked; } loadItem(+e.target.value); };
+// Enter checks; Enter again goes to the next question (answer boxes, the head, the Yes/No buttons)
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || S.mode !== 'test') return;
+  const t = e.target, inAns = t.id === 'answer' || t.closest && (t.closest('#fracEntry') || t.closest('#head'));
+  const it = cur(); if (!it) return;
+  if (!inAns && !(t === document.body) && !(t.dataset && t.dataset.yn !== undefined && it.state !== 'todo')) return;
+  e.preventDefault();
+  if (it.state !== 'todo' && !$('next').disabled) { $('next').click(); } else if (it.kind !== 'corner') check();
+});
+
+// ---------- fraction boxes: [whole] [top / bottom] ----------
+let feLast = null;
+const FEB = [$('feW'), $('feN'), $('feD')];
+function feGo(b) { b.focus({ preventScroll: true }); feLast = b; try { b.setSelectionRange(b.value.length, b.value.length); } catch (e) {} FEB.forEach(x => x.classList.toggle('feCur', x === b)); }
+function feSlash(b) { if (b === $('feW') && $('feW').value && !$('feN').value && !$('feW').value.includes('.')) { $('feN').value = $('feW').value; $('feW').value = ''; feGo($('feD')); } else feGo(b === $('feW') ? $('feN') : $('feD')); }
+function feAfter(b) {
+  const W = $('feW'), N = $('feN');
+  b.value = b.value.replace(b === W ? /[^\d.]/g : /\D/g, '');
+  if (b === W && !W.value.includes('.')) {
+    if (W.value.length === 2 && +W.value > 12) { N.value = W.value[1]; W.value = W.value[0]; feGo(N); return feAfter(N); }
+    if (W.value.length >= 2 || (W.value.length === 1 && W.value >= '2')) feGo(N);
+  } else if (b === N) { if ((N.value.length === 1 && N.value >= '2') || N.value.length >= 2) feGo($('feD')); }
+  else if (b === $('feD') && b.value.length > 2) b.value = b.value.slice(0, 2);
+}
+FEB.forEach(b => {
+  b.addEventListener('focus', () => { feLast = b; FEB.forEach(x => x.classList.toggle('feCur', x === b)); });
+  b.addEventListener('input', () => { if (/[\/ ]/.test(b.value)) { const sl = b.value.includes('/'); b.value = b.value.replace(/[\/ ]/g, ''); if (sl || b !== $('feD')) return feSlash(b); } feAfter(b); });
+  b.addEventListener('keydown', e => {
+    if (e.key === '/' || e.key === ' ') { e.preventDefault(); feSlash(b); }
+    else if (e.key === 'Backspace' && !b.value && b !== $('feW')) { e.preventDefault(); feGo(b === $('feD') ? $('feN') : $('feW')); }
+    else if (e.key === 'ArrowRight' && b.selectionStart === b.value.length && b !== $('feD')) { e.preventDefault(); feGo(b === $('feW') ? $('feN') : $('feD')); }
+    else if (e.key === 'ArrowLeft' && b.selectionStart === 0 && b !== $('feW')) { e.preventDefault(); feGo(b === $('feD') ? $('feN') : $('feW')); }
+  });
+});
+// ---------- on-screen keypad ----------
+let kpOn = matchMedia('(pointer:coarse)').matches;
+function buildKeypad(frac) {
+  const kp = $('keypad'); kp.replaceChildren();
+  (frac ? ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '/', '⌫'] : ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '.', '⌫']).forEach(k => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = k; if (k === '/') b.setAttribute('aria-label', 'Go to the bottom number');
+    b.onclick = () => {
+      if (frac) { const box = feLast || $('feW');
+        if (k === '⌫') { if (box.value) box.value = box.value.slice(0, -1); else if (box !== $('feW')) feLast = box === $('feD') ? $('feN') : $('feW'); }
+        else if (k === '/') feSlash(box);
+        else { box.value += k; feAfter(box); if (document.activeElement && FEB.includes(document.activeElement)) feLast = document.activeElement; }
+        FEB.forEach(x => x.classList.toggle('feCur', x === feLast));
+      } else { const a = $('answer'); if (k === '⌫') a.value = a.value.slice(0, -1); else if (k !== '.' || !a.value.includes('.')) a.value += k; }
+    };
+    kp.append(b);
+  });
+}
+function setKeypad(on) {
+  kpOn = on; $('keypad').classList.toggle('hidden', !on); $('kpToggle').setAttribute('aria-pressed', String(on));
+  $('answer').setAttribute('inputmode', on ? 'none' : 'decimal'); FEB.forEach(b => b.setAttribute('inputmode', on ? 'none' : 'numeric'));
+}
+$('kpToggle').onclick = () => setKeypad(!kpOn);
+setKeypad(kpOn);
+
+// ======================================================================
+//  MODE AND LEVEL
+// ======================================================================
+const LEVELNAME = { 1: 'metric 1 mm and 0.5 mm', 2: 'inch to 1/16 in', 3: 'set the square, check corners' };
+function saveUrl() { try { history.replaceState(null, '', S.mode === 'teach' ? '?mode=teach' : '?mode=test&level=' + LBL(S.level).replace(/\+/g, 'p')); } catch (e) {} }
+function chrome() {
+  const teach = S.mode === 'teach';
+  document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === S.mode)));
+  document.querySelectorAll('[data-level]').forEach(b => { b.textContent = LBL(+b.dataset.level); b.setAttribute('aria-pressed', String(+b.dataset.level === S.level)); });
+  $('levelGroup').classList.toggle('hidden', teach); $('objectSel').classList.toggle('hidden', teach); $('scoreChip').classList.toggle('hidden', teach);
+  $('teachCard').classList.toggle('hidden', !teach); $('testCard').classList.toggle('hidden', teach);
+  $('gradeChip').textContent = teach ? 'Teach' : 'Level ' + LBL(S.level);
+  window.MLabToolSuffix = 'Level ' + LBL(S.level) + ' · ' + LEVELNAME[S.level];
+}
+function setMode(m) { S.mode = m; animId++; chrome(); saveUrl(); if (m === 'teach') { S.tilt = 0; teachStart(); } else newRound(); }
+function setLevel(n) { S.level = n; chrome(); saveUrl(); newRound(); }
+document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => setMode(b.dataset.mode));
+document.querySelectorAll('[data-level]').forEach(b => b.onclick = () => setLevel(+b.dataset.level));
+new ResizeObserver(() => view === 'free' ? applyCam() : preset(view)).observe(svg);
+
+// test hook (automated checks; not shown to students)
+window.__CSQ = { S, R, T, TOPICS, setMode, setLevel, loadItem, check, answerYN, moveDu: v => moveDu(v), setLocked, preset, cam, toWorld, BASE, K, fmtC, teachLoad,
+  faceGap() {   // world distance between the head face and the reading tick (should be 0)
+    const sc = S.scene, d = S.du * BASE[sc.blade], E = S.tool.edges[0], i = S.du / E.per, t = S.tool.ticks[0][i];
+    if (!t) return null; const m = svg.getScreenCTM().inverse().multiply(t.getScreenCTM()), x = +t.getAttribute('x1');
+    const p = [m.a * x + m.e, m.b * x + m.f], q = toWorld(sc, d, d, 0); return Math.hypot(p[0] - q[0], p[1] - q[1]);
+  } };
+chrome(); saveUrl();
+if (S.mode === 'teach') teachStart(); else newRound();
+})();
+</script>
+<script src="../common/menu.js?v=5"></script>
+<script>
+// until menu.js lists this tool, add it to the tool menu so the certificate names it
+(function () {
+  const sel = document.getElementById('toolNav'); if (!sel) return;
+  if (![...sel.options].some(o => /combination-square/.test(o.value))) {
+    const o = document.createElement('option'); o.value = '../combination-square/'; o.textContent = 'Combination square · Levels 7–10+';
+    const tr = [...sel.options].find(x => /#trades/.test(x.value)); sel.insertBefore(o, tr || null);
+  }
+  [...sel.options].forEach(o => { o.selected = /combination-square/.test(o.value); });
+})();
+</script>
+</body>
+</html>
