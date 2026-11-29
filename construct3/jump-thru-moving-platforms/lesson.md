@@ -4,7 +4,7 @@ program: Construct 3
 demolink: ../demos/platformer/
 blurb: Open your saved platformer, turn the log into a platform you can jump up through from below, and make the block slide back and forth so the player rides it. About half a class.
 ---
-You start from the platformer you already saved. You change the log so the player can jump up through it from underneath and land on top, put a second log high above the top ground, and make the block slide left and right like a moving platform the player can ride. No new drawing and no new events. These steps are for Construct 3 in the browser ([editor.construct.net](https://editor.construct.net/)).
+You start from the platformer you already saved. You change the log so the player can jump up through it from underneath and land on top, stack three more logs like stairs above the starting ground, and make the block slide left and right like a moving platform the player can ride. No new drawing and no new events. These steps are for Construct 3 in the browser ([editor.construct.net](https://editor.construct.net/)).
 
 - **Learning objective:** We are learning to use behaviours to change how platforms act: one you can jump through from below, and one that moves.
 - **Prior knowledge:** [Construct 3 Lesson 2: Face the Way You Run](../face-the-way-you-run/) (opening a saved project, adding a behaviour, Save as). Your saved platformer from [Lesson 1: Jump and Fall with Outside Assets](../platformer-outside-assets/) or Lesson 2 works. It needs a **Player**, a **ground**, a **log** and a **block**.
@@ -59,8 +59,8 @@ Part 1 · Open your platformer
 1 · Open | Menu → Project → Open | Your Lesson 1 or 2 platformer | Preview still works
 Part 2 · Jump up through a log
 2A · Jump-thru | log → Behaviors | Remove Solid · Add Jump-thru (Attributes)
-2B · High log | Drag log from Object types | Position 960, 252 · Size 192, 64
-2C · Test | Climb to the top ground | Jump straight up: through the log, land on top
+2B · Log stairs | Drag log from Object types ×3 | Positions 160, 492 · 160, 364 · 160, 236
+2C · Test | Stand on the starting ground | Jump straight up: through each log, up, up, up
 Part 3 · A moving block
 3A · Sine | block → Behaviors → Add Sine (Movements) | Movement Horizontal · Wave Sine | Period 4 · Magnitude 40
 3B · Ride it | Preview · land on the block | It slides 40 px each way and carries you
@@ -86,7 +86,7 @@ You don't start from scratch. You open the platformer you already built and save
 
 ## Part 2 · Jump up through a log
 
-Right now every platform is **Solid**: the player bumps its head on the underside. In this part the log becomes **Jump-thru**, so the player can jump up through it from below and land on top. Then you put a second log high over the top ground, where you can only reach it by jumping up through it.
+Right now every platform is **Solid**: the player bumps its head on the underside. In this part the log becomes **Jump-thru**, so the player can jump up through it from below and land on top. Then you stack three more logs right above the starting ground, like stairs, so the player can jump straight up through them: up, up, up.
 
 ### 2A · Solid becomes Jump-thru
 
@@ -109,27 +109,33 @@ Quick notes: one platform gets **either** Solid **or** Jump-thru, never both. Be
 
 > **Pick the right one:** remove **Solid** before you test. If the log has both, Solid wins and the player still bumps its head from underneath.
 
-### 2B · A second log up high
+### 2B · Log stairs above the start
 
-| Object | Position X, Y | Size W × H |
-| --- | --- | --- |
-| log (second) | 960, 252 | 192, 64 |
+| Object | Position X, Y |
+| --- | --- |
+| log (stair 1) | `160`, `492` |
+| log (stair 2) | `160`, `364` |
+| log (stair 3) | `160`, `236` |
 
-Quick notes: X 960 is right above the top ground. Y 252 puts the log 128 pixels above the ground's top, inside the player's jump of about 140, so you can just reach it.
+Quick notes: X 160 puts every log right above the starting ground, where the player begins. Each log is 128 pixels above the one below, inside the player's jump of about 140, so each jump just makes it. Leave **Size** at **192 x 64**; a log dragged from Object types already has that size.
 
-1. In the **Project Bar** (top-right panel), drag **log** from **Object types** onto the layout. A second log appears.
-2. With it still selected, type **Position 960, 252** and **Size 192, 64** in the Properties Bar (left side panel). If Position or Size shows as one line, click the small **▶** arrow beside it to open the boxes. The log now floats right above the top ground, with a gap underneath it about as tall as the player.
+1. In the **Project Bar** (top-right panel), drag **log** from **Object types** onto the layout. Drop it anywhere; the next step moves it. A new log appears, selected.
+2. In the Properties Bar (left side panel), look at **Position**. If it shows as one line, click the small **▶** arrow beside it to open the **X** and **Y** boxes. If X and Y already show, skip this: clicking the arrow again closes them.
+3. Type `160` in **X** and press **Enter**, then `492` in **Y** and press **Enter**. The log jumps to just above the starting ground.
+4. Do steps 1 to 3 twice more, with Y `364` for the second log and Y `236` for the third. You now have a staircase of three logs above the start.
 
 > **Pick the right one:** drag **log** from Object types, not log.png from your Downloads. log.png makes a new object type called **log2**, which has Solid and none of the log's new Jump-thru.
 
+> **Dropped one too many?** Click the extra log and press **Delete**.
+
 ### 2C · Test it
 
-1. Click **Preview** ![Preview button: a black play triangle](../../assets/construct3/icon-preview.png). Climb up to the top ground: the first ground, the log, the block, then the top ground.
-2. Walk under the high log and press the **Up arrow**. The player jumps straight up **through** the log and lands **on top** of it.
-3. Walk off the end of the high log. The player drops back down to the top ground.
+1. Click **Preview** ![Preview button: a black play triangle](../../assets/construct3/icon-preview.png). The player starts on the starting ground, right under the stairs.
+2. Press the **Up arrow**. The player jumps straight up **through** the first log and lands **on top** of it. Press Up again for the second log, and again for the third: up, up, up.
+3. Walk off the end of a log. The player drops back down.
 
 - [ ] The log behaviors window lists Jump-thru and no Solid
-- [ ] A second log floats above the top ground
+- [ ] Three logs are stacked above the starting ground
 - [ ] In Preview, jumping from underneath goes up through the log and lands on top
 
 ## Part 3 · A moving block
@@ -204,7 +210,8 @@ Optional. Try one or both, then Save again.
 | The player still bumps its head under the log | The log still has **Solid**. Open **log behaviors** and delete Solid (2A). |
 | The player falls through the log from above too | The log has no behaviour at all. Add **Jump-thru** (2A). |
 | The project now has **log2** | You dragged log.png in again. Delete log2 from the layout and drag **log** from Object types instead (2B). |
-| You can't reach the high log | Check its Position is **960, 252** and jump from directly underneath it. |
+| You can't reach a log in the stairs | Check the Positions are **160, 492**, **160, 364** and **160, 236**, and that Size is still **192 x 64**. Jump from directly underneath. |
+| The Position boxes disappeared | You clicked the **▶** arrow while X and Y were already open, which closes them. Click it once more. |
 | The block doesn't move | Sine is on the wrong object, or **Enabled** is unticked. Click the block and check its Behaviors (3A). |
 | The player slides off the moving block, or the player moves by itself | Sine went on the player. Open **Player behaviors**, delete Sine, and add it to the block. |
 | The block moves up and down | **Movement** is set to Vertical. Change it to **Horizontal**. |
