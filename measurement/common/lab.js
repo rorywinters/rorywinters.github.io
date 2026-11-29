@@ -1,5 +1,6 @@
 // ==========================================================
-//  MEASUREMENT LAB - shared practice engine - V2 (grade 7–8 tools)
+//  MEASUREMENT LAB - shared practice engine - V3 (grade 7–8 tools)
+//  V3: views can be marked home/read, so buttons can go in any order.
 //  V2: tools that set T.align get a "Line up at 0" button. Some
 //  objects start off 0 (it.off); the button slides them onto 0.
 //  Used by the ruler, building tape, sewing tape and graduated
@@ -56,7 +57,10 @@ function start(T) {
 
   // ---------- camera (viewBox), same feel as the caliper ----------
   const cam = { cx: 0, cy: 0, w: 1000 };
-  let view = T.views[0].id, wholeW = 1000;
+  // HOME = the zoomed-out view each question opens on; READ = the view "Show me" jumps to.
+  // A tool can mark them (home: true / read: true) so its buttons can be in any order.
+  const HOME = T.views.find(v => v.home) || T.views[0], READ = T.views.find(v => v.read) || T.views[T.views.length - 1];
+  let view = HOME.id, wholeW = 1000;
   const aspect = () => { const r = svg.getBoundingClientRect(), a = r.height / r.width; return (a > 0 && isFinite(a)) ? a : 0.45; };
   function applyCam() {
     cam.w = Math.max(20, Math.min(20000, cam.w));
@@ -69,8 +73,8 @@ function start(T) {
   function preset(v) {
     view = v;
     const it = cur();
-    fit(T.views[0].box(it, svg.clientWidth < 600)); wholeW = cam.w;
-    const vw = T.views.find(x => x.id === v) || T.views[0];
+    fit(HOME.box(it, svg.clientWidth < 600)); wholeW = cam.w;
+    const vw = T.views.find(x => x.id === v) || HOME;
     fit(vw.box(it, svg.clientWidth < 600));
     applyCam();
   }
@@ -148,7 +152,7 @@ function start(T) {
     if (it.state === 'todo') $('breakdown').classList.add('hidden'); else showBreakdown(it);
     fillSelect();
     // tools where objects may be off 0 always open a new question zoomed out (whole view), so the view never gives it away
-    preset(T.align && it.state === 'todo' ? T.views[0].id : view === 'free' ? T.views[0].id : view);
+    preset(T.align && it.state === 'todo' ? HOME.id : view === 'free' ? HOME.id : view);
   }
   function setFeedback(msg, cls) { const f = $('feedback'); f.textContent = msg; f.className = cls; }
   function check() {
@@ -180,7 +184,7 @@ function start(T) {
   function showBreakdown(it) {
     $('breakdown').innerHTML = T.breakdown(it) + ' <button id="showMe">Show me</button>';
     $('breakdown').classList.remove('hidden');
-    $('showMe').onclick = () => preset(T.views[T.views.length - 1].id);
+    $('showMe').onclick = () => preset(READ.id);
   }
   function showSummary() {
     const score = R.items.reduce((s, it) => s + it.points, 0);

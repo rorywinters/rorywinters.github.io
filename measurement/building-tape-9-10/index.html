@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- MEASUREMENT LAB - BUILDING TAPE · FEET AND INCHES - V3 -->
+<!-- MEASUREMENT LAB - BUILDING TAPE · FEET AND INCHES - V4 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<title>Measurement Lab — Building tape · feet and inches (V3)</title>
+<title>Measurement Lab — Building tape · feet and inches (V4)</title>
 <link rel="stylesheet" href="../common/lab.css?v=4">
 </head>
 <body>
@@ -56,7 +56,7 @@
     <details style="margin-top:6px">
       <summary>How to read a building tape in feet and inches</summary>
       <ol style="margin:6px 0 0;padding-left:20px;line-height:1.6">
-        <li>Hook over the left end and check <em>Hook end</em>: the object must touch the hook (if not, press <em>Line up at 0</em>). Read at the right end (<em>Close-up at the end</em>).</li>
+        <li>Hook over the left end and check <em>Hook (0) end</em>: the object must touch the hook (if not, press <em>Line up at 0</em>). Read at the right end (<em>Reading point</em>).</li>
         <li>Find the last whole inch, then count <b>every sixteenth</b> line past it. Simplify: 8/16 = 1/2, 4/16 = 1/4, 2/16 = 1/8, 6/16 = 3/8.</li>
         <li>Turn the inches into feet and inches: 1 ft = 12 in. 75 7/16 in = 6 ft 3 7/16 in, written <b>6' 3 7/16"</b>. The red <b>F</b> marks help: 6F is at 72 in.</li>
         <li>You can type it as <b>6' 3 7/16</b> (feet, the ' key, then inches) or as total inches (75 7/16).</li>
@@ -64,17 +64,18 @@
     </details>
   </div>
 </main>
-<footer>V3 · Imperial construction tape (25 ft). Grade 9–10: to the nearest 1/16 in, pieces up to 15 ft, answer in feet and inches. The reading is never shown until you answer.</footer>
-<script src="../common/lab.js?v=4"></script>
+<footer>V4 · Imperial construction tape (25 ft). Grade 9–10: to the nearest 1/16 in, pieces up to 15 ft, answer in feet and inches. The reading is never shown until you answer.</footer>
+<script src="../common/lab.js?v=5"></script>
 <script>window.ML_LEVEL = '9-10';</script>
 <script>
 // ==========================================================
-//  MEASUREMENT LAB - BUILDING TAPE MEASURE - V3, grade 7–8
+//  MEASUREMENT LAB - BUILDING TAPE MEASURE - V4, grade 7–8
 //  Imperial construction tape: 1/16 in lines, red boxes every
 //  16 in (stud spacing), red "F" foot marks every 12 in.
 //  Hook goes over the left end; read at the right end.
 //  V3: 3 objects in 10 sit a little away from the hook. Check at
-//  "Hook end", then "Line up at 0" pushes the object to the hook.
+//  "Hook (0) end", then "Line up at 0" pushes the object to the hook.
+//  V4: buttons Hook (0) end | Whole tape | Reading point (opens on Whole).
 //  Grade 7–8: answer in inches to the nearest 1/8 in.
 //  Grade 9–10 (ML_LEVEL = '9-10'): to the nearest 1/16 in,
 //  longer pieces (up to 15 ft), answer in feet and inches.
@@ -141,7 +142,7 @@ function parse(raw) {
   return { key: Math.round(k) };
 }
 function hint(a, w, it) {
-  if (it.off && a === w + it.off) return 'That is where it ends, but is the object pushed right up to the hook? Check Hook end, then use Line up at 0.';
+  if (it.off && a === w + it.off) return 'That is where it ends, but is the object pushed right up to the hook? Check Hook (0) end, then use Line up at 0.';
   if (it.off) return 'Check the hook end first: the object must touch the inside of the hook. Use Line up at 0, then read the end.';
   if (HI) {
     if (Math.floor(a / 16) !== Math.floor(w / 16)) return Math.abs(a - w) % 192 < 16 ? 'Check the feet: 1 ft = 12 in, so 75 in = 6 ft 3 in.' : 'Check the whole inches: the last big numbered line at or before the end. Then turn inches into feet and inches (1 ft = 12 in).';
@@ -160,10 +161,11 @@ function breakdown(it) {
   return `The end is <span class="v">${e} eighths</span> past the <span class="m">${w} in</span> line → <b>${w} + ${e}/8 = ${H.fmtIn(it.key)} in</b>` +
     (ft ? ` (that's ${ft} ft ${H.fmtIn(it.key - ft * 192)} in, since 1 ft = 12 in).` : '.');
 }
+// buttons left to right: Hook (0) end | Whole tape | Reading point
 const views = [
-  { id: 'whole', label: 'Whole tape', short: 'Whole', box: it => [-60, -40, X(it.key + (it.off || 0)) + 12 * P, 180] },
-  { id: 'hook', label: 'Hook end', short: 'Hook', box: (it, n) => [-50, BT - 30, (n ? 4 : 6) * P, BOARD_T + 90] },
-  { id: 'end', label: 'Close-up at the end', short: 'Close-up', box: (it, n) => { const x = X(it.key + (it.off || 0)), w = (n ? 3.2 : 5) * P; return [x - w / 2, BT - 20, x + w / 2, BOARD_T + 60]; } },
+  { id: 'hook', label: 'Hook (0) end', short: 'Hook (0)', box: (it, n) => [-50, BT - 30, (n ? 4 : 6) * P, BOARD_T + 90] },
+  { id: 'whole', label: 'Whole tape', short: 'Whole', home: true, box: it => [-60, -40, X(it.key + (it.off || 0)) + 12 * P, 180] },
+  { id: 'end', label: 'Reading point', short: 'Reading', read: true, box: (it, n) => { const x = X(it.key + (it.off || 0)), w = (n ? 3.2 : 5) * P; return [x - w / 2, BT - 20, x + w / 2, BOARD_T + 60]; } },
 ];
 MLab.start({ views, makeRound, draw, align: true,
   alignMoved: 'Pushed the object up to the hook: its left end is now on 0. Now read the other end.',
