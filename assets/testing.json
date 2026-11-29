@@ -11,7 +11,14 @@
     "date": "Nov 28",
     "title": "Measuring cup: kitchen jug + red unit + fraction boxes",
     "url": "/measurement/measuring-cup/",
-    "note": "Cup picker (glass / jug / both). Big red Answer in mL / CUPS box. Whole + fraction boxes (no slash or space). New Level 4 mixes mL and cups."
+    "note": "Cup picker (glass / jug / both). Big red Answer in mL / CUPS box. Whole + fraction boxes (no slash or space). New Level 10++ (was Level 4) mixes mL and cups."
+  },
+  {
+    "id": "mlab-levels",
+    "date": "Nov 28",
+    "title": "Measurement Lab: level = grade, ± at Level 10, hint choice on certificates, Shops and trades",
+    "url": "/measurement/#trades",
+    "note": "Levels now match the Manitoba grade (Level 7 … 10, 10+, 10++); old ?level= links still work. ± uncertainty on Graduated cylinder Level 10 and Thermometer Levels 10 and 10++. Certificate has an 'Include rounds where I used hints' tick box. New Shops and trades buttons on the Measurement page. Teacher table under 'For teachers'."
   },
   {
     "id": "rr-p5",

@@ -1,5 +1,11 @@
 // ==========================================================
 //  MEASUREMENT LAB - shared practice engine - V3 (grade 7–8 tools)
+//  V9: opt-in uncertainty (± notation) for the Grade 10 levels.
+//  T.pm(it) returns the uncertainty (half of one small line, in the
+//  answer's unit) or null. When it is set, the answer must be written
+//  "reading ± uncertainty" (± button, ± keypad key, or type +/- or +-).
+//  Reading and ± are both needed for the point. Optional T.pmTol(it)
+//  names a printed tolerance, so typing it gets its own message.
 //  V8: opt-in fraction entry (T.fracEntry(it) returns true): a whole-number
 //  box and a stacked top/bottom fraction box, so mixed numbers need no
 //  slash or space. It writes "w n/d" into the hidden #answer box, so the
@@ -143,6 +149,19 @@ function start(T) {
   const R = { items: [], idx: 0 };
   const S = { revealed: false };
   const FE = T.fracEntry ? fracEntry(T.fracOpts || {}) : null;
+  // ---------- ± (uncertainty) for levels that expect it ----------
+  const PM = it => (T.pm ? T.pm(it) : null);
+  const num = v => String(+(+v).toFixed(4));
+  const FT = it => { const u = PM(it); return u ? `${T.format(it)} ± ${num(u)} ${T.unit(it)}` : T.format(it); };
+  const PMRE = /\s*(?:±|\+\s*\/?\s*[-−–])\s*/;
+  let pmBtn = null;
+  if (T.pm) {
+    pmBtn = document.createElement('button'); pmBtn.type = 'button'; pmBtn.id = 'pmBtn'; pmBtn.textContent = '±'; pmBtn.className = 'hidden';
+    pmBtn.setAttribute('aria-label', 'Type a plus-or-minus sign'); pmBtn.title = 'Plus or minus: type your reading, press ±, then type the uncertainty';
+    pmBtn.style.cssText = 'font-weight:700;min-width:44px';
+    pmBtn.onclick = () => { const a = $('answer'); if (!a.value.includes('±')) a.value = a.value.trim() + ' ± '; a.focus(); };
+    $('unit').after(pmBtn);
+  }
 
   // ---------- camera (viewBox), same feel as the caliper ----------
   const cam = { cx: 0, cy: 0, w: 1000 };
@@ -235,7 +254,12 @@ function start(T) {
     redraw();
     $('task').innerHTML = `Object ${i + 1} of ${R.items.length}: ${it.name} <small>— ${it.ask}</small>`;
     $('unit').textContent = T.unit(it);
-    $('answer').placeholder = 'Reading';   // no example number: it could match the real answer
+    const pmOn = !!PM(it);
+    $('answer').placeholder = pmOn ? 'Reading ± uncertainty' : 'Reading';   // no example number: it could match the real answer
+    if (pmOn) $('task').innerHTML += ' <small class="pmAsk">· write it as <b>reading ± uncertainty</b> (half of one small line)</small>';
+    if (pmBtn) pmBtn.classList.toggle('hidden', !pmOn);
+    $('answer').classList.toggle('pmWide', pmOn);
+    document.querySelectorAll('#keypad [data-k="±"]').forEach(b => b.classList.toggle('hidden', !pmOn));
     $('answer').value = ''; setFeedback('', '');
     if (FE) FE.show(!!T.fracEntry(it));
     if (T.onItem) T.onItem(it, i);
@@ -249,34 +273,51 @@ function start(T) {
   function setFeedback(msg, cls) { const f = $('feedback'); f.textContent = msg; f.className = cls; }
   function check() {
     const it = cur(); if (it.state !== 'todo') return;
-    const raw = $('answer').value.trim().replace(/\s*(cm|mm|inches|inch|in|ml|g|n|cc|oz|cups?|°c|°f|°)\.?$/i, '').trim().replace(/^\./, '0.');   // ".9" is read as 0.9; a unit typed after the number is ignored
+    const strip = v => v.trim().replace(/\s*(cm|mm|inches|inch|in|ml|g|n|cc|oz|cups?|°c|°f|°)\.?$/i, '').trim().replace(/^\./, '0.');   // ".9" is read as 0.9; a unit typed after the number is ignored
+    const u = PM(it); let raw = strip($('answer').value), pv = null;
+    if (u && raw) {      // Grade 10 levels: "reading ± uncertainty"
+      const parts = $('answer').value.trim().split(PMRE);
+      if (parts.length > 2) return setFeedback('Write one reading, then ± and the uncertainty once.', 'bad');
+      raw = strip(parts[0]);
+      if (!raw) return setFeedback('Type your reading first, then ± and the uncertainty.', 'bad');
+      if (parts.length < 2) return setFeedback('Add the uncertainty too: after your reading, press ± and type half the value of one small line.', 'bad');
+      const ps = strip(parts[1]);
+      if (!/^\d*\.?\d+$/.test(ps)) return setFeedback('After the ± sign, type the uncertainty as a number.', 'bad');
+      pv = Number(ps);
+    }
     const noInput = T.noInput && T.noInput(it);     // e.g. fill-to-a-volume: nothing to type
     if (FE && FE.on) { const m = FE.missing(); if (m) return setFeedback(m, 'bad'); }
     if (!raw && !noInput) return setFeedback('Type your reading first.', 'bad');
-    if (raw && raw === it.lastRaw) return setFeedback('That is the same answer as before. Look again and change it, then press Check.', 'bad');   // a double Enter can't use up the second try
+    const rawAll = pv === null ? raw : raw + '±' + pv;
+    if (raw && rawAll === it.lastRaw) return setFeedback('That is the same answer as before. Look again and change it, then press Check.', 'bad');   // a double Enter can't use up the second try
     const p = T.parse(raw, it);
     if (p.err) return setFeedback(p.err, 'bad');
-    if (it.tries && p.key === it.lastKey) return setFeedback(noInput ? 'That is the same amount as before. Change it, then press Check.' : 'That is the same answer as before. Look again and change it, then press Check.', 'bad');
+    const pmOk = pv === null || Math.abs(pv - u) < 1e-6, keyAll = pv === null ? p.key : p.key + '±' + pv;
+    if (it.tries && keyAll === it.lastKey) return setFeedback(noInput ? 'That is the same amount as before. Change it, then press Check.' : 'That is the same answer as before. Look again and change it, then press Check.', 'bad');
     const wantNow = T.key ? T.key(it) : it.key;
-    if (p.fmt && p.key === wantNow) {           // right value, wrong format
+    if (p.fmt && p.key === wantNow && pmOk) {           // right value, wrong format
       const how = T.fmtHow ? T.fmtHow(p.fmt, it) : p.fmt === 'decimal' ? 'as a fraction, not a decimal' : 'as a decimal, not a fraction';   // tools can word this themselves
       if (!it.fmtWarned) { it.fmtWarned = true; return setFeedback(`Right value, wrong format. Write it ${how}. Try again.`, 'bad'); }
       it.tries++; it.points = it.hinted ? 0 : 0.5; it.state = 'done';
-      setFeedback(`Right value, but still not in the right format: ½ point. Written correctly: ${T.format(it)}.`, 'bad');
+      setFeedback(`Right value, but still not in the right format: ½ point. Written correctly: ${FT(it)}.`, 'bad');
       return finish(it);
     }
-    it.lastRaw = raw; it.lastKey = p.key;
+    it.lastRaw = rawAll; it.lastKey = keyAll;
     it.tries++;
     const want = T.key ? T.key(it) : it.key;
-    if (p.key === want) {
+    if (p.key === want && pmOk) {
       it.points = it.hinted ? 0 : it.tries === 1 ? 1 : 0.5; it.state = 'done';
-      if (it.hinted) setFeedback(`✓ Correct — ${T.format(it)} (hint used: 0 points).`, 'good'); else setFeedback(it.tries === 1 ? `✓ Correct — ${T.format(it)}.` : `✓ Correct on the second try — ${T.format(it)} (½ point).`, 'good');
+      if (it.hinted) setFeedback(`✓ Correct — ${FT(it)} (hint used: 0 points).`, 'good'); else setFeedback(it.tries === 1 ? `✓ Correct — ${FT(it)}.` : `✓ Correct on the second try — ${FT(it)} (½ point).`, 'good');
       finish(it);
     } else if (it.tries === 1) {
-      setFeedback('Not quite. ' + T.hint(p.key, want, it) + ' Try once more.', 'bad');
+      const tol = !pmOk && T.pmTol && Math.abs(pv - T.pmTol(it)) < 1e-6;
+      const pmMsg = tol ? 'That ± is the tolerance printed on the glass (how accurate the cylinder is). For your reading, the uncertainty is half the value of one small line.'
+        : 'The uncertainty is half the value of one small line on this scale.';
+      if (p.key === want) setFeedback('Not quite. The reading is right, but the ± part is not. ' + pmMsg + ' Try once more.', 'bad');
+      else setFeedback('Not quite. ' + T.hint(p.key, want, it) + (pmOk ? '' : ' Check the ± part too: ' + pmMsg.charAt(0).toLowerCase() + pmMsg.slice(1)) + ' Try once more.', 'bad');
     } else {
       it.points = 0; it.state = 'done';
-      setFeedback(`Not quite — the reading is ${T.format(it)}.`, 'bad');
+      setFeedback(`Not quite — the reading is ${FT(it)}.`, 'bad');
       finish(it);
     }
   }
@@ -310,7 +351,8 @@ function start(T) {
     if (R.items.every(x => x.state !== 'todo')) showSummary();
   }
   function showBreakdown(it) {
-    $('breakdown').innerHTML = T.breakdown(it) + ' <button id="showMe">Show me</button>';
+    const u = PM(it), pmTxt = u ? ` <span class="pmNote">Uncertainty: one small line is ${num(2 * u)} ${T.unit(it)}, so it is ± half a line = <b>± ${num(u)} ${T.unit(it)}</b>. Write it as <b>${FT(it)}</b>.</span>` : '';
+    $('breakdown').innerHTML = T.breakdown(it) + pmTxt + ' <button id="showMe">Show me</button>';
     $('breakdown').classList.remove('hidden');
     $('showMe').onclick = () => preset(READ.id);
   }
@@ -339,10 +381,14 @@ function start(T) {
   $('objectSel').onchange = e => loadItem(Number(e.target.value));
 
   // on-screen keypad (stops the phone keyboard covering the tool)
-  (T.keys || ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '.', '⌫']).forEach(k => {
-    const b = document.createElement('button'); b.textContent = k === ' ' ? 'space' : k; b.type = 'button';
+  (T.keys || ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '.', '⌫']).concat(T.pm ? ['±'] : []).forEach(k => {
+    const b = document.createElement('button'); b.textContent = k === ' ' ? 'space' : k; b.type = 'button'; b.dataset.k = k;
+    if (k === '±') { b.className = 'hidden'; b.setAttribute('aria-label', 'Plus or minus'); }
     b.onclick = () => { if (FE && FE.on) return FE.key(k);
-      const a = $('answer'); if (k === '⌫') a.value = a.value.slice(0, -1); else if (k !== '.' || !a.value.includes('.')) a.value += k; };
+      const a = $('answer'), last = a.value.split('±').pop();   // one decimal point in each number
+      if (k === '⌫') a.value = a.value.replace(/ ± $/, ' ±').slice(0, -1).replace(/ $/, '');
+      else if (k === '±') { if (!a.value.includes('±')) a.value = a.value.trim() + ' ± '; }
+      else if (k !== '.' || !last.includes('.')) a.value += k; };
     $('keypad').append(b);
   });
   function setKeypad(on) { $('keypad').classList.toggle('hidden', !on); $('kpToggle').setAttribute('aria-pressed', String(on)); $('answer').setAttribute('inputmode', on ? 'none' : (T.inputmode || 'decimal'));

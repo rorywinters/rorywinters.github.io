@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <title>Measurement Lab — Measuring cup (V2)</title>
-<link rel="stylesheet" href="../common/lab.css?v=7">
+<link rel="stylesheet" href="../common/lab.css?v=8">
 <style>
 /* big red "Answer in ..." so a change of unit can't be missed */
 #unitBanner{color:#c62828;font-weight:800;font-size:1.35rem;letter-spacing:.01em;padding:2px 10px;border:2px solid #c62828;border-radius:8px;background:#fff5f5;white-space:nowrap}
@@ -22,7 +22,7 @@
   <h1><a href="../" style="color:inherit;text-decoration:none">Measurement Lab</a></h1>
   <select id="toolNav" class="toolnav" aria-label="Measuring tool"></select>
   <select id="objectSel" aria-label="What is being measured"></select>
-  <span class="chip" id="gradeChip">Level 1</span>
+  <span class="chip" id="gradeChip">Level 7</span>
   <span class="spacer"></span>
   <span class="chip" id="scoreChip">Score 0 / 10</span>
 </div>
@@ -33,7 +33,7 @@
   </div>
   <div class="bar">
     <div class="group" id="views" role="group" aria-label="View"><span class="lbl">View</span></div>
-    <div class="group" role="group" aria-label="Level"><span class="lbl">Level</span><button data-level="1">1</button><button data-level="2">2</button><button data-level="3">3</button><button data-level="4">4</button></div>
+    <div class="group" role="group" aria-label="Level"><span class="lbl">Level</span><button data-level="1">7</button><button data-level="2">10</button><button data-level="3">10+</button><button data-level="4">10++</button></div>
     <div class="group" role="group" aria-label="Measuring cup"><span class="lbl">Cup</span><button data-cup="glass"><span class="long">Straight glass cup</span><span class="short">Glass</span></button><button data-cup="jug"><span class="long">Kitchen jug</span><span class="short">Jug</span></button><button data-cup="both"><span class="long">Both (mixed)</span><span class="short">Both</span></button></div>
   </div>
   <div class="card">
@@ -58,7 +58,7 @@
         <li><b>Two kinds of cup.</b> The <em>straight glass cup</em> has straight sides, so its lines are evenly spaced. The <em>kitchen jug</em> gets wider toward the top, so the lines get <b>closer together</b> as you go up. Never judge by distance: read the label or count the lines.</li>
         <li>Set the cup on a flat counter and <b>bend down so your eye is level with the liquid</b> (<em>Eye level</em> view). Looking down from above makes it read wrong.</li>
         <li>In a kitchen cup the top of the liquid is <b>flat</b>. Read the red line that the liquid surface touches.</li>
-        <li><b>Pick the right side.</b> The left side is <b>METRIC</b> (millilitres, mL). The right side is <b>CUPS</b> (Levels 1, 2 and 4) or <b>OZ</b>, fluid ounces (Level 3). The big red <b>Answer in …</b> box tells you which one to use. On Level 4 it changes from question to question.</li>
+        <li><b>Pick the right side.</b> The left side is <b>METRIC</b> (millilitres, mL). The right side is <b>CUPS</b> (Levels 7, 10 and 10++) or <b>OZ</b>, fluid ounces (Level 10+). The big red <b>Answer in …</b> box tells you which one to use. On Level 10++ it changes from question to question.</li>
         <li><b>Millilitres:</b> numbers every 100 mL with a line halfway between, so one line is 50 mL. 300 mL + 1 line = <b>350 mL</b>.</li>
         <li><b>Cups:</b> the quarter lines (¼, ½, ¾) and third lines (⅓, ⅔) sit close together, so read the label beside the line. Use the answer boxes: the <b>big box</b> is the whole number of cups (leave it empty if it's less than 1 cup), the <b>top box</b> is the top of the fraction and the <b>bottom box</b> is the bottom. The cursor moves on by itself, so there is no slash or space to type. Use <b>lowest terms</b>.</li>
         <li><b>Ounces:</b> 1 cup = 8 fl oz ≈ 237 mL. Not every line has a number: work out what one line is worth (the gap between two numbers ÷ the spaces), then count lines up from the last number.</li>
@@ -66,9 +66,10 @@
     </details>
   </div>
 </main>
-<footer>V2 · Two kinds of kitchen measuring cup with red printed markings: a straight-sided glass cup (1, 2 or 4 cups) and a 2-cup / 500 mL kitchen jug with sloped sides (its lines get closer together near the top). Level 1: METRIC side (50 mL lines). Level 2: CUPS side (fractions). Level 3: OZ side. Level 4: mL and cups mixed, the unit changes from question to question. 1 cup = 8 US fl oz = 236.6 mL. The reading is never shown until you answer.</footer>
-<script src="../common/session.js?v=3"></script>
-<script src="../common/lab.js?v=15"></script>
+<footer>V2 · Two kinds of kitchen measuring cup with red printed markings: a straight-sided glass cup (1, 2 or 4 cups) and a 2-cup / 500 mL kitchen jug with sloped sides (its lines get closer together near the top). Level 7: METRIC side (50 mL lines). Level 10: CUPS side (fractions). Level 10+: OZ side. Level 10++: mL and cups mixed, the unit changes from question to question. 1 cup = 8 US fl oz = 236.6 mL. The reading is never shown until you answer.</footer>
+<script src="../common/levels.js?v=1"></script>
+<script src="../common/session.js?v=4"></script>
+<script src="../common/lab.js?v=16"></script>
 <script>
 // ==========================================================
 //  MEASUREMENT LAB - MEASURING CUP - V2 (levels)
@@ -90,11 +91,11 @@
 //  what one line is worth).
 // ==========================================================
 // tool menu (menu.js replaces this with the shared list)
-document.getElementById('toolNav').innerHTML = [['ruler','Ruler · Levels 1–2'],['building-tape','Building tape · Levels 1–2'],['sewing-tape','Sewing tape · Levels 1–2'],['graduated-cylinder','Graduated cylinder · Levels 1–5'],['triple-beam-balance','Triple beam balance · Levels 1–2'],['thermometer','Thermometer · Levels 1–6'],['dial-thermometer','Dial thermometer · Levels 1–2'],['syringe','Syringe · Levels 1–3'],['measuring-cup','Measuring cup · Levels 1–4'],['vernier-caliper','Vernier caliper · Levels 1–2']]
+document.getElementById('toolNav').innerHTML = [['ruler','Ruler · Levels 7–9'],['building-tape','Building tape · Levels 10–10+'],['sewing-tape','Sewing tape · Levels 7–10'],['graduated-cylinder','Graduated cylinder · Levels 7–10+'],['triple-beam-balance','Triple beam balance · Levels 7–9'],['thermometer','Thermometer · Levels 7–10++'],['dial-thermometer','Dial thermometer · Levels 7–10'],['syringe','Syringe · Levels 7–10'],['measuring-cup','Measuring cup · Levels 7–10++'],['vernier-caliper','Vernier caliper · Levels 9–10+']]
   .map(([f, t]) => `<option value="../${f}/"${f === 'measuring-cup' ? ' selected' : ''}>${t}</option>`).join('');
 const { H } = MLab;
 const QS = new URLSearchParams(location.search);
-let LEVEL = Math.min(4, Math.max(1, parseInt(QS.get('level'), 10) || 1));
+let LEVEL = Math.min(4, Math.max(1, MLabLevels.index()));
 let CUPSEL = ['glass', 'jug', 'both'].includes(QS.get('cup')) ? QS.get('cup') : 'both';
 const CUP_ML = 236.6, OZ_ML = CUP_ML / 8, RED = '#c62828';
 // straight glass cups: w = inner half-width, k = px per mL, mL lines/numbers, oz lines/numbers
@@ -312,16 +313,16 @@ function onItem(it) {
   lastMode = it.mode;
   document.getElementById('answer').setAttribute('aria-label', 'Your reading in ' + UNIT[it.mode]);
 }
-const LEVELNAME = { 1: 'Level 1 · millilitres', 2: 'Level 2 · cups (fractions)', 3: 'Level 3 · fluid ounces', 4: 'Level 4 · mL and cups mixed' };
+const LEVELNAME = { 1: 'Level ' + MLabLevels.label(1) + ' · millilitres', 2: 'Level ' + MLabLevels.label(2) + ' · cups (fractions)', 3: 'Level ' + MLabLevels.label(3) + ' · fluid ounces', 4: 'Level ' + MLabLevels.label(4) + ' · mL and cups mixed' };
 const CUPNAME = { glass: 'glass cup', jug: 'kitchen jug', both: 'glass cup and jug' };
 function showLevel() {
-  document.getElementById('gradeChip').textContent = 'Level ' + LEVEL;
+  document.getElementById('gradeChip').textContent = 'Level ' + MLabLevels.label(LEVEL); MLabLevels.paint(LEVEL);
   document.querySelectorAll('[data-level]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.level === LEVEL)));
   document.querySelectorAll('[data-cup]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cup === CUPSEL)));
   window.MLabToolSuffix = LEVELNAME[LEVEL] + ' · ' + CUPNAME[CUPSEL];
 }
 let API;
-function saveUrl() { try { history.replaceState(null, '', '?level=' + LEVEL + (CUPSEL === 'both' ? '' : '&cup=' + CUPSEL)); } catch (e) {} }
+function saveUrl() { try { history.replaceState(null, '', MLabLevels.query(LEVEL) + (CUPSEL === 'both' ? '' : '&cup=' + CUPSEL)); } catch (e) {} }
 function setLevel(n) { LEVEL = n; lastMode = null; showLevel(); saveUrl(); API.newRound(); }
 function setCup(k) { CUPSEL = k; showLevel(); saveUrl(); API.newRound(); }
 showLevel();
@@ -336,12 +337,12 @@ MLab.start({ views, makeRound, draw, parse, hint, format, breakdown, onItem,
     const score = items.reduce((s, it) => s + it.points, 0), hints = items.some(it => it.hinted);
     if (el.querySelector('.nextLevel') || LEVEL >= 4) return;
     const nx = LEVEL + 1;
-    if (score >= 8 && !hints) { const b = document.createElement('button'); b.className = 'nextLevel'; b.textContent = `Go to Level ${nx} ▶`;
+    if (score >= 8 && !hints) { const b = document.createElement('button'); b.className = 'nextLevel'; b.textContent = `Go to Level ${MLabLevels.label(nx)} ▶`;
       b.style.cssText = 'background:#16a34a;border-color:#15803d;color:#fff;font-weight:700;margin-left:6px'; b.onclick = () => setLevel(nx); el.append(b); }
-    else { const sp = document.createElement('span'); sp.className = 'nextLevel'; sp.textContent = ` Score 8 or more with no hints to unlock Level ${nx}.`; el.append(sp); }
+    else { const sp = document.createElement('span'); sp.className = 'nextLevel'; sp.textContent = ` Score 8 or more with no hints to unlock Level ${MLabLevels.label(nx)}.`; el.append(sp); }
   },
 });
 </script>
-<script src="../common/menu.js?v=1"></script>
+<script src="../common/menu.js?v=2"></script>
 </body>
 </html>

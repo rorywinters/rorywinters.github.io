@@ -1,5 +1,7 @@
 // ==========================================================
-//  MEASUREMENT LAB - TOOL MENU - V1
+//  MEASUREMENT LAB - TOOL MENU - V2
+//  V2: level numbers come from levels.js (Level 7 = Grade 7 content);
+//  last entry opens the Shops and trades tab on the Measurement page.
 //  One list of tools for every page, so the menus never drift apart.
 //  Loaded at the end of each tool page: it fills the tool menu
 //  (#toolNav or #instrument), selects this page's tool, and makes
@@ -7,28 +9,31 @@
 // ==========================================================
 (function () {
   const TOOLS = [
-    ['ruler', 'Ruler · Levels 1–2', ['ruler-9-10']],
-    ['building-tape', 'Building tape · Levels 1–2', ['building-tape-9-10']],
-    ['sewing-tape', 'Sewing tape · Levels 1–2', ['sewing-tape-9-10']],
-    ['graduated-cylinder', 'Graduated cylinder · Levels 1–5', ['graduated-cylinder-9-10']],
-    ['triple-beam-balance', 'Triple beam balance · Levels 1–2', []],
-    ['spring-scale', 'Spring scale · Levels 1–3', []],
-    ['thermometer', 'Thermometer · Levels 1–6', []],
-    ['dial-thermometer', 'Dial thermometer · Levels 1–2', []],
-    ['syringe', 'Syringe · Levels 1–3', []],
-    ['measuring-cup', 'Measuring cup · Levels 1–4', []],
-    ['micrometer', 'Micrometer · Levels 1–2', []],
-    ['vernier-caliper', 'Vernier caliper · Levels 1–3', ['vernier-caliper-002', 'vernier-caliper-inch']],
+    ['ruler', 'Ruler · Levels 7–9', ['ruler-9-10']],
+    ['building-tape', 'Building tape · Levels 10–10+', ['building-tape-9-10']],
+    ['sewing-tape', 'Sewing tape · Levels 7–10', ['sewing-tape-9-10']],
+    ['graduated-cylinder', 'Graduated cylinder · Levels 7–10+', ['graduated-cylinder-9-10']],
+    ['triple-beam-balance', 'Triple beam balance · Levels 7–9', []],
+    ['spring-scale', 'Spring scale · Levels 7–9', []],
+    ['thermometer', 'Thermometer · Levels 7–10++', []],
+    ['dial-thermometer', 'Dial thermometer · Levels 7–10', []],
+    ['syringe', 'Syringe · Levels 7–10', []],
+    ['measuring-cup', 'Measuring cup · Levels 7–10++', []],
+    ['micrometer', 'Micrometer · Levels 10–10+', []],
+    ['vernier-caliper', 'Vernier caliper · Levels 9–10+', ['vernier-caliper-002', 'vernier-caliper-inch']],
   ];
   const sel = document.getElementById('toolNav') || document.getElementById('instrument');
   if (!sel) return;
   const parts = location.pathname.split('/').filter(Boolean), here = parts[parts.length - 1] === 'index.html' ? parts[parts.length - 2] : parts[parts.length - 1];
   sel.innerHTML = '';
+  const ML = window.MLabLevels;
   TOOLS.forEach(([f, t, also]) => {
-    const o = document.createElement('option'); o.value = '../' + f + '/'; o.textContent = t;
+    const o = document.createElement('option'); o.value = '../' + f + '/';
+    o.textContent = ML && ML.L[f] ? t.replace(/Levels .*$/, 'Levels ' + ML.range(f)) : t;
     if (f === here || also.includes(here)) o.selected = true;
     sel.append(o);
   });
+  const tr = document.createElement('option'); tr.value = '../#trades'; tr.textContent = 'Tools by shop or trade…'; sel.append(tr);
   sel.onchange = () => { location.href = sel.value; };
   sel.removeAttribute('onchange');
 })();

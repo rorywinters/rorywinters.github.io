@@ -93,7 +93,7 @@ footer{font-size:.78rem;color:var(--muted);padding:0 12px 10px;max-width:1400px;
   <h1><a href="../" style="color:inherit;text-decoration:none">Measurement Lab</a></h1>
   <select id="toolNav" aria-label="Measuring tool" onchange="location.href=this.value"></select>
   <select id="objectSel" aria-label="Object to measure"></select>
-  <span class="chip" id="gradeChip">Level 1</span>
+  <span class="chip" id="gradeChip">Level 10</span>
   <span class="spacer"></span>
   <span class="chip" id="scoreChip">Score 0 / 10</span>
 </div>
@@ -114,7 +114,7 @@ footer{font-size:.78rem;color:var(--muted);padding:0 12px 10px;max-width:1400px;
       <button id="zoomOut" aria-label="Zoom out">−</button>
       <button id="zoomIn" aria-label="Zoom in">+</button>
     </div>
-    <div class="group" role="group" aria-label="Level"><span class="lbl">Level</span><button type="button" data-level="1">1</button><button type="button" data-level="2">2</button></div>
+    <div class="group" role="group" aria-label="Level"><span class="lbl">Level</span><button type="button" data-level="1">10</button><button type="button" data-level="2">10+</button></div>
     <div class="group" role="group" aria-label="Turn the thimble">
       <span class="lbl">Thimble</span>
       <button data-move="-turn" id="mvCT">◀◀<span class="long"> Close</span></button>
@@ -163,17 +163,17 @@ footer{font-size:.78rem;color:var(--muted);padding:0 12px 10px;max-width:1400px;
     </details>
   </div>
 </main>
-<footer id="foot">V1 · Outside micrometer. Level 1: metric 0–25 mm, reads to 0.01 mm. Level 2: inch 0–1 in, reads to 0.001 in. The spindle opening is never shown as a number until you answer.</footer>
-
+<footer id="foot">V1 · Outside micrometer. Level 10: metric 0–25 mm, reads to 0.01 mm. Level 10+: inch 0–1 in, reads to 0.001 in. The spindle opening is never shown as a number until you answer.</footer>
+<script src="../common/levels.js?v=1"></script>
 <script>
 // ---- level, tool menu, session info (set before session.js loads) ----
-window.MLabLevel = Math.min(2, Math.max(1, parseInt(new URLSearchParams(location.search).get('level'), 10) || 1));
-document.getElementById('toolNav').innerHTML = [['ruler','Ruler · Levels 1–2'],['building-tape','Building tape · Levels 1–2'],['sewing-tape','Sewing tape · Levels 1–2'],['graduated-cylinder','Graduated cylinder · Levels 1–5'],['triple-beam-balance','Triple beam balance · Levels 1–2'],['thermometer','Thermometer · Levels 1–6'],['dial-thermometer','Dial thermometer · Levels 1–2'],['syringe','Syringe · Levels 1–3'],['measuring-cup','Measuring cup · Levels 1–4'],['micrometer','Micrometer · Levels 1–2'],['vernier-caliper','Vernier caliper · Levels 1–2']]
+window.MLabLevel = Math.min(2, Math.max(1, MLabLevels.index()));
+document.getElementById('toolNav').innerHTML = [['ruler','Ruler · Levels 7–9'],['building-tape','Building tape · Levels 10–10+'],['sewing-tape','Sewing tape · Levels 7–10'],['graduated-cylinder','Graduated cylinder · Levels 7–10+'],['triple-beam-balance','Triple beam balance · Levels 7–9'],['thermometer','Thermometer · Levels 7–10++'],['dial-thermometer','Dial thermometer · Levels 7–10'],['syringe','Syringe · Levels 7–10'],['measuring-cup','Measuring cup · Levels 7–10++'],['micrometer','Micrometer · Levels 10–10+'],['vernier-caliper','Vernier caliper · Levels 9–10+']]
   .map(([f, t]) => `<option value="../${f}/"${f === 'micrometer' ? ' selected' : ''}>${t}</option>`).join('');
-window.MLabToolSuffix = window.MLabLevel === 2 ? 'Level 2 · inch 0.001 in' : 'Level 1 · metric 0.01 mm';
-if (window.MLabLevel === 1) window.MLabNext = { url: '?level=2', label: 'Go to Level 2 ▶' };
+window.MLabToolSuffix = window.MLabLevel === 2 ? 'Level ' + MLabLevels.label(2) + ' · inch 0.001 in' : 'Level ' + MLabLevels.label(1) + ' · metric 0.01 mm';
+if (window.MLabLevel === 1) window.MLabNext = { url: MLabLevels.query(2), label: 'Go to Level ' + MLabLevels.label(2) + ' ▶' };
 </script>
-<script src="../common/session.js?v=3"></script>
+<script src="../common/session.js?v=4"></script>
 <script>
 // ==========================================================
 //  MEASUREMENT LAB - MICROMETER - V1
@@ -565,8 +565,8 @@ $('next').onclick = () => { const n = R.items.findIndex((x,i)=>i>R.idx && x.stat
 $('objectSel').onchange = e => loadItem(Number(e.target.value));
 
 // ---------- Level display ----------
-$('gradeChip').textContent = 'Level ' + LEVEL;
-document.querySelectorAll('[data-level]').forEach(b => { b.setAttribute('aria-pressed', String(+b.dataset.level===LEVEL)); b.onclick = () => { location.href = '?level=' + b.dataset.level; }; });
+$('gradeChip').textContent = 'Level ' + MLabLevels.label(LEVEL); MLabLevels.paint(LEVEL);
+document.querySelectorAll('[data-level]').forEach(b => { b.setAttribute('aria-pressed', String(+b.dataset.level===LEVEL)); b.onclick = () => { location.href = MLabLevels.query(+b.dataset.level); }; });
 $('unitLbl').textContent = CFG.unit;
 $('answerLbl').textContent = 'Your reading in ' + CFG.unitName;
 $(LEVEL===1 ? 'help2' : 'help1').classList.add('hidden');
@@ -601,6 +601,6 @@ window.__ML = {
 newRound();
 })();
 </script>
-<script src="../common/menu.js?v=1"></script>
+<script src="../common/menu.js?v=2"></script>
 </body>
 </html>

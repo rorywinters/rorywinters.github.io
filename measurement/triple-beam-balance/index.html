@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <title>Measurement Lab — Triple beam balance (V3)</title>
-<link rel="stylesheet" href="../common/lab.css?v=6">
+<link rel="stylesheet" href="../common/lab.css?v=8">
 <style>
 .riders{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .riders .group button{min-width:44px;font-weight:700}
@@ -20,20 +20,20 @@
 <div class="top">
   <h1><a href="../" style="color:inherit;text-decoration:none">Measurement Lab</a></h1>
   <select id="toolNav" class="toolnav" aria-label="Measuring tool">
-    <option value="../ruler/">Ruler · Levels 1–2</option>
-    <option value="../building-tape/">Building tape · Levels 1–2</option>
-    <option value="../sewing-tape/">Sewing tape · Levels 1–2</option>
-    <option value="../graduated-cylinder/">Graduated cylinder · Levels 1–5</option>
-    <option value="../triple-beam-balance/" selected>Triple beam balance · Levels 1–2</option>
-    <option value="../thermometer/">Thermometer · Levels 1–6</option>
-    <option value="../dial-thermometer/">Dial thermometer · Levels 1–2</option>
-    <option value="../syringe/">Syringe · Levels 1–3</option>
-    <option value="../measuring-cup/">Measuring cup · Levels 1–4</option>
-    <option value="../vernier-caliper/">Vernier caliper · Levels 1–2</option>
+    <option value="../ruler/">Ruler · Levels 7–9</option>
+    <option value="../building-tape/">Building tape · Levels 10–10+</option>
+    <option value="../sewing-tape/">Sewing tape · Levels 7–10</option>
+    <option value="../graduated-cylinder/">Graduated cylinder · Levels 7–10+</option>
+    <option value="../triple-beam-balance/" selected>Triple beam balance · Levels 7–9</option>
+    <option value="../thermometer/">Thermometer · Levels 7–10++</option>
+    <option value="../dial-thermometer/">Dial thermometer · Levels 7–10</option>
+    <option value="../syringe/">Syringe · Levels 7–10</option>
+    <option value="../measuring-cup/">Measuring cup · Levels 7–10++</option>
+    <option value="../vernier-caliper/">Vernier caliper · Levels 9–10+</option>
     <option disabled>Micrometer (coming soon)</option>
   </select>
   <select id="objectSel" aria-label="Object to measure"></select>
-  <span class="chip" id="gradeChip">Level 1</span>
+  <span class="chip" id="gradeChip">Level 7</span>
   <span class="spacer"></span>
   <span class="chip" id="scoreChip">Score 0 / 10</span>
 </div>
@@ -45,7 +45,7 @@
   </div>
   <div class="bar">
     <div class="group" id="views" role="group" aria-label="View"><span class="lbl">View</span></div>
-    <div class="group" role="group" aria-label="Level"><span class="lbl">Level</span><button data-level="1">1</button><button data-level="2">2</button></div>
+    <div class="group" role="group" aria-label="Level"><span class="lbl">Level</span><button data-level="1">7</button><button data-level="2">9</button></div>
   </div>
   <div class="bar riders" id="riders">
     <div class="group" role="group" aria-label="Hang-on weights" id="hangGroup"><span class="bl">Hanger</span><button data-w="a" aria-pressed="false">1000 g</button><button data-w="b" aria-pressed="false">1000 g</button><button data-w="c" aria-pressed="false">500 g</button></div>
@@ -75,15 +75,16 @@
         <li>Start with the biggest rider, on the <b>middle beam</b> (0–500 g, 100 g notches). Move it right one notch at a time. If the pointer drops below 0, it's too far: go back one notch.</li>
         <li>Do the same with the rider on the <b>back beam</b> (0–100 g, 10 g notches).</li>
         <li>Slide the thin rider on the <b>front beam</b> (0–10 g) (◀◀ ▶▶ move 1 g, ◀ ▶ move 0.1 g) until the pointer is right on 0 (<em>Pointer</em> view). The chip says <b>Balanced</b>.</li>
-        <li><b>Level 2 (heavy objects):</b> if the pointer stays up even with every rider at the far right, hang weights on the <b>hanger</b> at the right end (1000 g, 1000 g, 500 g). Add the biggest first and take it off if the pointer drops below 0. Then balance with the riders and add the hanger weights to your total.</li>
+        <li><b>Level 9 (heavy objects):</b> if the pointer stays up even with every rider at the far right, hang weights on the <b>hanger</b> at the right end (1000 g, 1000 g, 500 g). Add the biggest first and take it off if the pointer drops below 0. Then balance with the riders and add the hanger weights to your total.</li>
         <li>Add the three beams: middle + back + front. Read the front beam where the line on its rider sits (<em>1 g beam</em> view): each small line is 0.1 g. Example: 300 + 40 + 6.7 = <b>346.7 g</b>.</li>
       </ol>
     </details>
   </div>
 </main>
-<footer>V3 · Level 1: 0–610 g on the beams. Level 2: heavier objects up to 2610 g, using the hang-on weights (1000 g, 1000 g, 500 g) like a 2610 g school balance. · Triple beam balance, 0–610 g (500 g + 100 g + 10 g beams). Balance it, then read to 0.1 g. The reading is never shown until you answer.</footer>
-<script src="../common/session.js?v=3"></script>
-<script src="../common/lab.js?v=14"></script>
+<footer>V3 · Level 7: 0–610 g on the beams. Level 9: heavier objects up to 2610 g, using the hang-on weights (1000 g, 1000 g, 500 g) like a 2610 g school balance. · Triple beam balance, 0–610 g (500 g + 100 g + 10 g beams). Balance it, then read to 0.1 g. The reading is never shown until you answer.</footer>
+<script src="../common/levels.js?v=1"></script>
+<script src="../common/session.js?v=4"></script>
+<script src="../common/lab.js?v=16"></script>
 <script>window.ML_LEVEL = '7-8';</script>
 <script>
 // ==========================================================
@@ -121,7 +122,7 @@ const OBJ = [
   { name: 'Bag of rice', min: 380, max: 600, draw: (g, c) => H.el('path', { d: `M${c - 58},-2 L${c - 50},-86 L${c + 50},-86 L${c + 58},-2 Z`, fill: '#f3ecd8', stroke: '#a89a72', 'stroke-width': 2 }, g) },
   { name: 'Calculator', min: 80, max: 125, draw: (g, c) => { H.rect(c - 34, -20, 68, 18, { fill: '#3b4650', stroke: '#1d252b', 'stroke-width': 2, rx: 3 }, g); H.rect(c - 26, -18, 52, 6, { fill: '#b9d3a6' }, g); } },
 ];
-let LEVEL = Math.min(2, Math.max(1, parseInt(new URLSearchParams(location.search).get('level'), 10) || 1));
+let LEVEL = Math.min(2, Math.max(1, MLabLevels.index()));
 const HEAVY = [   // Level 2 objects (grams)
   { name: 'Brick', min: 1800, max: 2500, draw: (g, c) => { H.rect(c - 60, -48, 120, 46, { fill: '#b5533c', stroke: '#6e2e1f', 'stroke-width': 2 }, g); } },
   { name: 'Bag of flour', min: 950, max: 1050, draw: (g, c) => H.el('path', { d: `M${c - 52},-2 L${c - 46},-96 L${c + 46},-96 L${c + 52},-2 Z`, fill: '#f6f1e4', stroke: '#a89a72', 'stroke-width': 2 }, g) },
@@ -258,9 +259,9 @@ MLab.start({ views, makeRound, draw: (g, it, rev) => { draw(g, it, rev); if (API
   roundDone(items, el) {      // 8 or more with no hints on Level 1: offer Level 2
     const score = items.reduce((s, it) => s + it.points, 0), hints = items.some(it => it.hinted);
     if (el.querySelector('.nextLevel') || LEVEL >= 2) return;
-    if (score >= 8 && !hints) { const b = document.createElement('button'); b.className = 'nextLevel'; b.textContent = 'Go to Level 2 ▶';
+    if (score >= 8 && !hints) { const b = document.createElement('button'); b.className = 'nextLevel'; b.textContent = 'Go to Level ' + MLabLevels.label(2) + ' ▶';
       b.style.cssText = 'background:#16a34a;border-color:#15803d;color:#fff;font-weight:700;margin-left:6px'; b.onclick = () => setLevel(2); el.append(b); }
-    else { const sp = document.createElement('span'); sp.className = 'nextLevel'; sp.textContent = ' Score 8 or more with no hints to unlock Level 2.'; el.append(sp); }
+    else { const sp = document.createElement('span'); sp.className = 'nextLevel'; sp.textContent = ' Score 8 or more with no hints to unlock Level ' + MLabLevels.label(2) + '.'; el.append(sp); }
   },
   setup(api) {
     API = api;
@@ -281,15 +282,15 @@ function wState() {
   document.querySelectorAll('#hangGroup [data-w]').forEach(b => b.setAttribute('aria-pressed', String(!!it.w[b.dataset.w])));
 }
 function showLevel() {
-  document.getElementById('gradeChip').textContent = 'Level ' + LEVEL;
+  document.getElementById('gradeChip').textContent = 'Level ' + MLabLevels.label(LEVEL); MLabLevels.paint(LEVEL);
   document.querySelectorAll('[data-level]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.level === LEVEL)));
   document.getElementById('hangGroup').classList.toggle('hidden', LEVEL !== 2);
-  window.MLabToolSuffix = LEVEL === 2 ? 'Level 2 · up to 2610 g with hang-on weights' : 'Level 1 · up to 610 g';
+  window.MLabToolSuffix = LEVEL === 2 ? 'Level ' + MLabLevels.label(2) + ' · up to 2610 g with hang-on weights' : 'Level ' + MLabLevels.label(1) + ' · up to 610 g';
 }
-function setLevel(n) { LEVEL = n; showLevel(); try { history.replaceState(null, '', '?level=' + n); } catch (e) {} API.newRound(); }
+function setLevel(n) { LEVEL = n; showLevel(); try { history.replaceState(null, '', MLabLevels.query(n)); } catch (e) {} API.newRound(); }
 showLevel();
 status();
 </script>
-<script src="../common/menu.js?v=1"></script>
+<script src="../common/menu.js?v=2"></script>
 </body>
 </html>

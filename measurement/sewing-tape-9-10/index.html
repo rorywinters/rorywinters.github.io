@@ -6,26 +6,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <title>Measurement Lab — Sewing tape · inches (V2)</title>
-<link rel="stylesheet" href="../common/lab.css?v=6">
+<link rel="stylesheet" href="../common/lab.css?v=8">
 </head>
 <body>
 <div class="top">
   <h1><a href="../" style="color:inherit;text-decoration:none">Measurement Lab</a></h1>
   <select id="toolNav" class="toolnav" aria-label="Measuring tool">
-    <option value="../ruler/">Ruler · Levels 1–2</option>
-    <option value="../building-tape/">Building tape · Levels 1–2</option>
-    <option value="../sewing-tape/" selected>Sewing tape · Levels 1–2</option>
-    <option value="../graduated-cylinder/">Graduated cylinder · Levels 1–5</option>
-    <option value="../triple-beam-balance/">Triple beam balance · Levels 1–2</option>
-    <option value="../thermometer/">Thermometer · Levels 1–6</option>
-    <option value="../dial-thermometer/">Dial thermometer · Levels 1–2</option>
-    <option value="../syringe/">Syringe · Levels 1–3</option>
-    <option value="../measuring-cup/">Measuring cup · Levels 1–4</option>
-    <option value="../vernier-caliper/">Vernier caliper · Levels 1–2</option>
+    <option value="../ruler/">Ruler · Levels 7–9</option>
+    <option value="../building-tape/">Building tape · Levels 10–10+</option>
+    <option value="../sewing-tape/" selected>Sewing tape · Levels 7–10</option>
+    <option value="../graduated-cylinder/">Graduated cylinder · Levels 7–10+</option>
+    <option value="../triple-beam-balance/">Triple beam balance · Levels 7–9</option>
+    <option value="../thermometer/">Thermometer · Levels 7–10++</option>
+    <option value="../dial-thermometer/">Dial thermometer · Levels 7–10</option>
+    <option value="../syringe/">Syringe · Levels 7–10</option>
+    <option value="../measuring-cup/">Measuring cup · Levels 7–10++</option>
+    <option value="../vernier-caliper/">Vernier caliper · Levels 9–10+</option>
     <option disabled>Micrometer (coming soon)</option>
   </select>
   <select id="objectSel" aria-label="Object to measure"></select>
-  <span class="chip" id="gradeChip">Level 2</span>
+  <span class="chip" id="gradeChip">Level 10</span>
   <span class="spacer"></span>
   <span class="chip" id="scoreChip">Score 0 / 10</span>
 </div>
@@ -36,7 +36,7 @@
   </div>
   <div class="bar">
     <div class="group" id="views" role="group" aria-label="View"><span class="lbl">View</span></div>
-    <div class="group" role="group" aria-label="Level"><span class="lbl">Level</span><button type="button" aria-pressed="false" onclick="location.href='../sewing-tape/'">1</button><button type="button" aria-pressed="true" onclick="location.href='../sewing-tape-9-10/'">2</button></div>
+    <div class="group" role="group" aria-label="Level"><span class="lbl">Level</span><button type="button" data-level="1" aria-pressed="false" onclick="location.href='../sewing-tape/'">7</button><button type="button" data-level="2" aria-pressed="true" onclick="location.href='../sewing-tape-9-10/'">10</button></div>
 
   </div>
   <div class="card">
@@ -65,10 +65,11 @@
     </details>
   </div>
 </main>
-<footer>V2 · Soft sewing tape, inch side. Level 2: to the nearest 1/8 in. The picture is not to scale; read the zoomed-in strip. The reading is never shown until you answer.</footer>
-<script>window.MLabToolSuffix = 'Level 2 · inches'; </script>
-<script src="../common/session.js?v=3"></script>
-<script src="../common/lab.js?v=14"></script>
+<footer>V2 · Soft sewing tape, inch side. Level 10: to the nearest 1/8 in. The picture is not to scale; read the zoomed-in strip. The reading is never shown until you answer.</footer>
+<script>window.MLabToolSuffix = 'Level 10 · inches'; </script>
+<script src="../common/levels.js?v=1"></script>
+<script src="../common/session.js?v=4"></script>
+<script src="../common/lab.js?v=16"></script>
 <script>window.ML_LEVEL = '9-10';</script>
 <script>
 // ==========================================================
@@ -193,6 +194,6 @@ MLab.start({ views, makeRound, draw, parse, hint, format, breakdown,
   keys: HI ? ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', ' ', '/', '⌫'] : undefined });
 
 </script>
-<script src="../common/menu.js?v=1"></script>
+<script src="../common/menu.js?v=2"></script>
 </body>
 </html>

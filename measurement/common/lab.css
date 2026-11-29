@@ -102,3 +102,7 @@ footer{font-size:.78rem;color:var(--muted);padding:0 12px 10px;max-width:1400px;
 .fracentry .feBar{display:block;width:2.6em;height:3px;background:#1b2a35;border-radius:2px}
 .fracentry input.feCur{border-color:#0f6aa6;box-shadow:0 0 0 2px #bfdbfe}
 @media (max-width:640px){ .fracentry .feW{height:62px}.fracentry .feStack input{height:28px} }
+.pmNote{display:block;margin-top:4px}
+.pmAsk b{color:#1f4f8a}
+#answer.pmWide{width:9.5em}
+@media (max-width:640px){#answer.pmWide{width:8.5em;flex:0 1 8.5em}}

@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <title>Measurement Lab — Syringe (V1)</title>
-<link rel="stylesheet" href="../common/lab.css?v=6">
+<link rel="stylesheet" href="../common/lab.css?v=8">
 <style>.fillMode #answer,.fillMode #unit,.fillMode #kpToggle,.fillMode #keypad{display:none!important}</style>
 </head>
 <body>
@@ -14,7 +14,7 @@
   <h1><a href="../" style="color:inherit;text-decoration:none">Measurement Lab</a></h1>
   <select id="toolNav" class="toolnav" aria-label="Measuring tool"></select>
   <select id="objectSel" aria-label="What is being measured"></select>
-  <span class="chip" id="gradeChip">Level 1</span>
+  <span class="chip" id="gradeChip">Level 7</span>
   <span class="spacer"></span>
   <span class="chip" id="scoreChip">Score 0 / 10</span>
 </div>
@@ -25,7 +25,7 @@
   </div>
   <div class="bar">
     <div class="group" id="views" role="group" aria-label="View"><span class="lbl">View</span></div>
-    <div class="group" role="group" aria-label="Level"><span class="lbl">Level</span><button data-level="1">1</button><button data-level="2">2</button><button data-level="3">3</button></div>
+    <div class="group" role="group" aria-label="Level"><span class="lbl">Level</span><button data-level="1">7</button><button data-level="2">9</button><button data-level="3">10</button></div>
     <div class="group hidden" role="group" aria-label="Plunger" id="fillGroup"><span class="lbl">Plunger</span><button data-f="-10">Push in</button><button data-f="-1">Push a little</button><button data-f="1">Pull a little</button><button data-f="10">Pull back</button></div>
   </div>
   <div class="card">
@@ -52,14 +52,15 @@
         <li>Count the lines from that number to the front edge of the seal: 2 mL + 3 lines × 0.2 mL = <b>2.6 mL</b>.</li>
         <li>Some syringes are marked <b>cc</b> (cubic centimetres) instead of mL. They are the same: <b>1 cc = 1 mL</b>.</li>
         <li>Small syringes (lines worth 0.1 or 0.2 mL) are read to one decimal place, even when it is .0 (for example 2.0 mL).</li>
-        <li><b>Levels:</b> 1 · 20 and 60 mL syringes (1 mL lines). 2 · 3, 5 and 10 mL syringes (0.1 and 0.2 mL lines). 3 · draw up a dose: you're given an amount; use the plunger buttons to move the seal's front edge to that line, then press Check. Score 8 or more with no hints to move up.</li>
+        <li><b>Levels:</b> 7 · 20 and 60 mL syringes (1 mL lines). 9 · 3, 5 and 10 mL syringes (0.1 and 0.2 mL lines). 10 · draw up a dose: you're given an amount; use the plunger buttons to move the seal's front edge to that line, then press Check. Score 8 or more with no hints to move up.</li>
       </ol>
     </details>
   </div>
 </main>
-<footer>V1 · Plastic syringes from 3 mL (0.1 mL lines) to 60 mL (1 mL lines), scale printed in black, marked mL or cc (1 cc = 1 mL). Levels 1–2 read the volume at the front edge of the seal; Level 3 draws up a given dose. The reading is never shown until you answer.</footer>
-<script src="../common/session.js?v=3"></script>
-<script src="../common/lab.js?v=14"></script>
+<footer>V1 · Plastic syringes from 3 mL (0.1 mL lines) to 60 mL (1 mL lines), scale printed in black, marked mL or cc (1 cc = 1 mL). Levels 7 and 9 read the volume at the front edge of the seal; Level 10 draws up a given dose. The reading is never shown until you answer.</footer>
+<script src="../common/levels.js?v=1"></script>
+<script src="../common/session.js?v=4"></script>
+<script src="../common/lab.js?v=16"></script>
 <script>
 // ==========================================================
 //  MEASUREMENT LAB - SYRINGE - V1 (levels)
@@ -76,17 +77,17 @@
 //  Volumes are kept in hundredths of a mL inside the program.
 // ==========================================================
 // tool menu (same list as the other pages)
-document.getElementById('toolNav').innerHTML = [['ruler','Ruler · Levels 1–2'],['building-tape','Building tape · Levels 1–2'],['sewing-tape','Sewing tape · Levels 1–2'],['graduated-cylinder','Graduated cylinder · Levels 1–5'],['triple-beam-balance','Triple beam balance · Levels 1–2'],['thermometer','Thermometer · Levels 1–6'],['dial-thermometer','Dial thermometer · Levels 1–2'],['syringe','Syringe · Levels 1–3'],['measuring-cup','Measuring cup · Levels 1–4'],['vernier-caliper','Vernier caliper · Levels 1–2']]
+document.getElementById('toolNav').innerHTML = [['ruler','Ruler · Levels 7–9'],['building-tape','Building tape · Levels 10–10+'],['sewing-tape','Sewing tape · Levels 7–10'],['graduated-cylinder','Graduated cylinder · Levels 7–10+'],['triple-beam-balance','Triple beam balance · Levels 7–9'],['thermometer','Thermometer · Levels 7–10++'],['dial-thermometer','Dial thermometer · Levels 7–10'],['syringe','Syringe · Levels 7–10'],['measuring-cup','Measuring cup · Levels 7–10++'],['vernier-caliper','Vernier caliper · Levels 9–10+']]
   .map(([f, t]) => `<option value="../${f}/"${f === 'syringe' ? ' selected' : ''}>${t}</option>`).join('') + '<option disabled>Micrometer (coming soon)</option>';
 const { H } = MLab;
-let LEVEL = Math.min(3, Math.max(1, parseInt(new URLSearchParams(location.search).get('level'), 10) || 1));
+let LEVEL = Math.min(3, Math.max(1, MLabLevels.index()));
 // g = mL per line, num = mL per number, mid = mL per longer line, hb = barrel height (drawing units)
 const SPEC = { 3: { g: 0.1, num: 0.5, mid: 0, hb: 60 }, 5: { g: 0.2, num: 1, mid: 0, hb: 70 }, 10: { g: 0.2, num: 1, mid: 0, hb: 84 },
   20: { g: 1, num: 5, mid: 0, hb: 100 }, 60: { g: 1, num: 10, mid: 5, hb: 130 } };
 const LEVELS = {
-  1: { caps: [20, 60], name: 'Level 1 · 20 and 60 mL syringes' },
-  2: { caps: [3, 5, 10], name: 'Level 2 · 3, 5 and 10 mL syringes' },
-  3: { caps: [3, 5, 10, 20, 60], name: 'Level 3 · draw up a dose' },
+  1: { caps: [20, 60], name: 'Level ' + MLabLevels.label(1) + ' · 20 and 60 mL syringes' },
+  2: { caps: [3, 5, 10], name: 'Level ' + MLabLevels.label(2) + ' · 3, 5 and 10 mL syringes' },
+  3: { caps: [3, 5, 10, 20, 60], name: 'Level ' + MLabLevels.label(3) + ' · draw up a dose' },
 };
 const THINGS = [['Water for a plant experiment', '#4f9fe0'], ['Food colouring', '#d9534f'], ['Liquid for a pH test', '#7b4aa8'], ['Glue', '#ecebdc'],
   ['Oil for a machine', '#d9b44a'], ['Vinegar', '#e9dfb8'], ['Saline', '#bfe0f2'], ['Pink liquid medicine', '#f08bb4'],
@@ -184,14 +185,14 @@ const views = [
   { id: 'seal', label: 'Seal close-up', short: 'Close-up', read: true, box: (it, n) => { const x = X(it, val(it)), hb = it.spec.hb, w = n ? 240 : 320; return [x - w / 2, -hb / 2 - 40, x + w / 2, hb / 2 + 14]; } },
 ];
 function showLevel() {
-  document.getElementById('gradeChip').textContent = 'Level ' + LEVEL;
+  document.getElementById('gradeChip').textContent = 'Level ' + MLabLevels.label(LEVEL); MLabLevels.paint(LEVEL);
   document.getElementById('fillGroup').classList.toggle('hidden', LEVEL !== 3);
   document.body.classList.toggle('fillMode', LEVEL === 3);
   document.querySelectorAll('[data-level]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.level === LEVEL)));
   window.MLabToolSuffix = LEVELS[LEVEL].name;     // shown on My work and the certificate
 }
 let API;
-function setLevel(n) { LEVEL = n; showLevel(); try { history.replaceState(null, '', '?level=' + n); } catch (e) {} API.newRound(); }
+function setLevel(n) { LEVEL = n; showLevel(); try { history.replaceState(null, '', MLabLevels.query(n)); } catch (e) {} API.newRound(); }
 showLevel();
 MLab.start({ views, makeRound, noInput: () => LEVEL === 3, draw, parse, hint, format, breakdown,
   unit: () => 'mL', keys: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '.', '⌫'],
@@ -208,12 +209,12 @@ MLab.start({ views, makeRound, noInput: () => LEVEL === 3, draw, parse, hint, fo
   roundDone(items, el) {      // 8 or more with no hints: offer the next level
     const score = items.reduce((s, it) => s + it.points, 0), hints = items.some(it => it.hinted);
     if (el.querySelector('.nextLevel') || LEVEL >= 3) return;
-    if (score >= 8 && !hints) { const b = document.createElement('button'); b.className = 'nextLevel'; b.textContent = `Go to Level ${LEVEL + 1} ▶`;
+    if (score >= 8 && !hints) { const b = document.createElement('button'); b.className = 'nextLevel'; b.textContent = `Go to Level ${MLabLevels.label(LEVEL + 1)} ▶`;
       b.style.cssText = 'background:#16a34a;border-color:#15803d;color:#fff;font-weight:700;margin-left:6px'; b.onclick = () => setLevel(LEVEL + 1); el.append(b); }
     else { const sp = document.createElement('span'); sp.className = 'nextLevel'; sp.textContent = ' Score 8 or more with no hints to unlock the next level.'; el.append(sp); }
   },
 });
 </script>
-<script src="../common/menu.js?v=1"></script>
+<script src="../common/menu.js?v=2"></script>
 </body>
 </html>

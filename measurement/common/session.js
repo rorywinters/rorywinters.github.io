@@ -1,5 +1,8 @@
 // ==========================================================
-//  MEASUREMENT LAB - SESSION LOG + CERTIFICATE - V2
+//  MEASUREMENT LAB - SESSION LOG + CERTIFICATE - V3
+//  V3: the student chooses to include or leave out rounds where hints
+//  were used ("Include rounds where I used hints"). The certificate says
+//  which choice was made, so a teacher can tell.
 //  V2: each round records how many hints were used.
 //  Every finished round (10 objects) on any Measurement Lab tool
 //  is logged in this browser. "My work" in the top bar lists them;
@@ -9,7 +12,7 @@
 //  the student presses "Start a new session".
 // ==========================================================
 (function () {
-const KEY = 'mlab-session-v1', NAME_KEY = 'mlab-name', IDLE_MS = 8 * 3600 * 1000;
+const KEY = 'mlab-session-v1', NAME_KEY = 'mlab-name', HINT_KEY = 'mlab-cert-hints', IDLE_MS = 8 * 3600 * 1000;
 const store = {
   get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
@@ -50,6 +53,8 @@ css.textContent = `
 #mlDlg button.go{background:#5b4b9a;border-color:#5b4b9a;color:#fff;font-weight:700}
 #mlDlg img{width:100%;border:1px solid #d3dde5;border-radius:8px;margin-top:10px}
 #mlDlg .note{color:#5a6b78;font-size:.85rem}
+#mlDlg label.chk{display:flex;gap:8px;align-items:flex-start;margin-top:10px;cursor:pointer}
+#mlDlg label.chk input{width:22px;height:22px;min-width:22px;margin:1px 0 0;padding:0}
 `;
 document.head.append(css);
 
@@ -97,6 +102,8 @@ function openDialog() {
     <p class="note">Saved in this browser only. It starts fresh after 8 hours, or when you start a new session.</p>
     <label for="mlName"><b>Your name</b> (goes on the certificate)</label><br>
     <input id="mlName" value="${esc(name)}" maxlength="40" autocomplete="name">
+    <label class="chk" for="mlHints"><input type="checkbox" id="mlHints" ${store.get(HINT_KEY) === 'out' ? '' : 'checked'}>
+      <span><b>Include rounds where I used hints</b><br><span class="note">Ticked: every round goes on the certificate, and hint objects count as 0. Not ticked: only rounds with no hints go on it. The certificate says which you chose.</span></span></label>
     <div class="row">
       <button class="go" id="mlMake" ${s.rounds.length ? '' : 'disabled'}>Make certificate (PNG)</button>
       <button id="mlClose">Keep working</button>
@@ -116,7 +123,8 @@ function openDialog() {
     const nm = d.querySelector('#mlName').value.trim();
     if (!nm) { d.querySelector('#mlName').focus(); d.querySelector('#mlOut').innerHTML = '<p class="note" style="color:#a2421a"><b>Type your name first.</b></p>'; return; }
     store.set(NAME_KEY, nm);
-    makePNG(nm, load(), d.querySelector('#mlOut'));
+    const incl = d.querySelector('#mlHints').checked; store.set(HINT_KEY, incl ? 'in' : 'out');
+    makePNG(nm, load(), d.querySelector('#mlOut'), incl);
   };
   setTimeout(() => d.querySelector(s.rounds.length && !name ? '#mlName' : '#mlMake')?.focus(), 30);
 }
@@ -126,8 +134,11 @@ function closeDialog() { const d = document.getElementById('mlDlg'); if (d) d.re
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 // ---------- certificate picture ----------
-function makePNG(name, s, out) {
-  const W = 1600, rowH = 52, n = s.rounds.length, H = 640 + n * rowH;
+function makePNG(name, s, out, incl = true) {
+  const all = s.rounds.map((r, i) => Object.assign({ num: i + 1 }, r));
+  const hinted = all.filter(r => r.hints).length, rounds = incl ? all : all.filter(r => !r.hints);
+  if (!rounds.length) { out.innerHTML = '<p class="note" style="color:#a2421a"><b>Every round so far used hints.</b> Tick "Include rounds where I used hints", or finish a round with no hints first.</p>'; return; }
+  const W = 1600, rowH = 52, n = rounds.length, H = 690 + n * rowH;
   const c = document.createElement('canvas'); c.width = W; c.height = H;
   const g = c.getContext('2d'), F = 'Arial, Helvetica, sans-serif';
   // background and border
@@ -144,7 +155,7 @@ function makePNG(name, s, out) {
   g.fillStyle = '#5a6b78'; g.font = `28px ${F}`; g.fillText('Certificate of practice', W / 2, 236);
   g.fillStyle = '#14232f'; g.font = `bold 54px ${F}`; g.fillText(name, W / 2, 318);
   g.fillStyle = '#5a6b78'; g.font = `26px ${F}`;
-  const start = s.rounds.length ? s.rounds[0].time : s.start, end = s.rounds.length ? s.rounds[n - 1].time : Date.now();
+  const start = rounds[0].time, end = rounds[n - 1].time;
   g.fillText(`${fmtDate(end)} · ${fmtTime(start)} to ${fmtTime(end)}`, W / 2, 362);
   // table
   const cols = [110, 200, 900, 1110, 1360], y0 = 420;
@@ -152,12 +163,12 @@ function makePNG(name, s, out) {
   ['#', 'Tool', 'Score', 'Right first try', 'Hints'].forEach((h, i) => g.fillText(h, cols[i], y0));
   g.strokeStyle = '#5b4b9a'; g.lineWidth = 2; g.beginPath(); g.moveTo(100, y0 + 14); g.lineTo(W - 100, y0 + 14); g.stroke();
   g.font = `26px ${F}`;
-  let tot = 0, totMax = 0, totFirst = 0, clean = s.rounds.filter(r => !r.hints).length;
-  s.rounds.forEach((r, i) => {
+  let tot = 0, totMax = 0, totFirst = 0, clean = all.length - hinted;
+  rounds.forEach((r, i) => {
     const y = y0 + 14 + (i + 1) * rowH - 14;
     if (i % 2 === 0) { g.fillStyle = '#f3f0fc'; g.fillRect(100, y - 36, W - 200, rowH); }
     g.fillStyle = '#14232f';
-    g.fillText(String(i + 1), cols[0], y); g.fillText(fit(g, r.tool, cols[2] - cols[1] - 20), cols[1], y);
+    g.fillText(String(r.num), cols[0], y); g.fillText(fit(g, r.tool, cols[2] - cols[1] - 20), cols[1], y);
     g.font = `bold 26px ${F}`; g.fillText(`${pts(r.score)} / ${r.total}`, cols[2], y); g.font = `26px ${F}`;
     g.fillText(`${r.first} / ${r.total}`, cols[3], y);
     g.fillText(String(r.hints || 0), cols[4], y);
@@ -165,13 +176,20 @@ function makePNG(name, s, out) {
   });
   const yS = y0 + 14 + n * rowH + 56;
   g.textAlign = 'center'; g.fillStyle = '#14232f'; g.font = `bold 30px ${F}`;
-  g.fillText(`${n} round${n === 1 ? '' : 's'} finished · ${totMax} objects measured · total score ${pts(tot)} / ${totMax}`, W / 2, yS);
+  g.fillText(`${n} round${n === 1 ? '' : 's'} shown · ${totMax} objects measured · total score ${pts(tot)} / ${totMax}`, W / 2, yS);
+  // the student's choice about hint rounds, in its own coloured box so a teacher can see it
+  const choice = incl ? `Rounds where hints were used: INCLUDED (${hinted} of ${all.length} round${all.length === 1 ? '' : 's'} used hints)`
+    : `Rounds where hints were used: LEFT OUT by the student (${hinted} round${hinted === 1 ? '' : 's'} not shown)`;
+  g.font = `bold 24px ${F}`; const cw = g.measureText(choice).width + 40;
+  g.fillStyle = incl ? '#eef6ff' : '#fff4e5'; g.fillRect(W / 2 - cw / 2, yS + 18, cw, 40);
+  g.strokeStyle = incl ? '#1f5fa8' : '#b45309'; g.lineWidth = 2; g.strokeRect(W / 2 - cw / 2, yS + 18, cw, 40);
+  g.fillStyle = incl ? '#1f4f8a' : '#8a3d06'; g.fillText(choice, W / 2, yS + 46);
   g.fillStyle = '#5a6b78'; g.font = `22px ${F}`;
-  g.fillText(`Rounds with no hints: ${clean} of ${n}  ·  Score: 1 point first try, ½ point second try, 0 with a hint.`, W / 2, yS + 40);
+  g.fillText(`Rounds with no hints: ${clean} of ${all.length} this session  ·  Score: 1 point first try, ½ point second try, 0 with a hint.`, W / 2, yS + 92);
   g.fillText('rorywinters.github.io/measurement · Winters Innovative Solutions', W / 2, H - 70);
   // show + download
   c.toBlob(blob => {
-    const url = URL.createObjectURL(blob), file = `Measurement-Lab-${name.replace(/[^\w-]+/g, '-')}-${localDay(end)}.png`;
+    const url = URL.createObjectURL(blob), file = `Measurement-Lab-${name.replace(/[^\w-]+/g, '-')}-${localDay(end)}${incl ? '' : '-no-hint-rounds'}.png`;
     out.innerHTML = `<div class="row"><a class="dl" href="${url}" download="${esc(file)}"><button class="go" type="button">Download certificate</button></a>
       <span class="note">Then hand it in on Google Classroom: open the assignment, choose <b>Add or create</b> → <b>File</b>, and pick this picture.</span></div>
       <img alt="Certificate for ${esc(name)}" src="${url}">`;

@@ -1,32 +1,32 @@
 <!DOCTYPE html>
-<!-- MEASUREMENT LAB - GRADUATED CYLINDER - V5 (levels) -->
+<!-- MEASUREMENT LAB - GRADUATED CYLINDER - V6 (levels, ± at Level 10) -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<title>Measurement Lab — Graduated cylinder (V5)</title>
-<link rel="stylesheet" href="../common/lab.css?v=6">
+<title>Measurement Lab — Graduated cylinder (V6)</title>
+<link rel="stylesheet" href="../common/lab.css?v=8">
 <style>.fillMode #answer,.fillMode #unit,.fillMode #kpToggle,.fillMode #keypad{display:none!important}</style>
 </head>
 <body>
 <div class="top">
   <h1><a href="../" style="color:inherit;text-decoration:none">Measurement Lab</a></h1>
   <select id="toolNav" class="toolnav" aria-label="Measuring tool">
-    <option value="../ruler/">Ruler · Levels 1–2</option>
-    <option value="../building-tape/">Building tape · Levels 1–2</option>
-    <option value="../sewing-tape/">Sewing tape · Levels 1–2</option>
-    <option value="../graduated-cylinder/" selected>Graduated cylinder · Levels 1–5</option>
-    <option value="../triple-beam-balance/">Triple beam balance · Levels 1–2</option>
-    <option value="../thermometer/">Thermometer · Levels 1–6</option>
-    <option value="../dial-thermometer/">Dial thermometer · Levels 1–2</option>
-    <option value="../syringe/">Syringe · Levels 1–3</option>
-    <option value="../measuring-cup/">Measuring cup · Levels 1–4</option>
-    <option value="../vernier-caliper/">Vernier caliper · Levels 1–2</option>
+    <option value="../ruler/">Ruler · Levels 7–9</option>
+    <option value="../building-tape/">Building tape · Levels 10–10+</option>
+    <option value="../sewing-tape/">Sewing tape · Levels 7–10</option>
+    <option value="../graduated-cylinder/" selected>Graduated cylinder · Levels 7–10+</option>
+    <option value="../triple-beam-balance/">Triple beam balance · Levels 7–9</option>
+    <option value="../thermometer/">Thermometer · Levels 7–10++</option>
+    <option value="../dial-thermometer/">Dial thermometer · Levels 7–10</option>
+    <option value="../syringe/">Syringe · Levels 7–10</option>
+    <option value="../measuring-cup/">Measuring cup · Levels 7–10++</option>
+    <option value="../vernier-caliper/">Vernier caliper · Levels 9–10+</option>
     <option disabled>Micrometer (coming soon)</option>
   </select>
   <select id="objectSel" aria-label="Object to measure"></select>
-  <span class="chip" id="gradeChip">Level 1</span>
+  <span class="chip" id="gradeChip">Level 7</span>
   <span class="spacer"></span>
   <span class="chip" id="scoreChip">Score 0 / 10</span>
 </div>
@@ -37,7 +37,7 @@
   </div>
   <div class="bar">
     <div class="group" id="views" role="group" aria-label="View"><span class="lbl">View</span></div>
-    <div class="group" role="group" aria-label="Level"><span class="lbl">Level</span><button data-level="1">1</button><button data-level="2">2</button><button data-level="3">3</button><button data-level="4">4</button><button data-level="5">5</button></div>
+    <div class="group" role="group" aria-label="Level"><span class="lbl">Level</span><button data-level="1">7</button><button data-level="2">8</button><button data-level="3">9</button><button data-level="4">10</button><button data-level="5">10+</button></div>
     <div class="group hidden" role="group" aria-label="Fill" id="fillGroup"><span class="lbl">Fill</span><button data-f="-10">Pour out</button><button data-f="-1">Pipette: take out</button><button data-f="1">Pipette: add a drop</button><button data-f="10">Pour in</button></div>
 
   </div>
@@ -63,15 +63,17 @@
         <li><b>Work out what one small line is worth.</b> Take the gap between two numbers and divide by the number of spaces: 10 mL ÷ 5 spaces = 2 mL a line. Every cylinder size is different.</li>
         <li>Start at the last numbered line below the meniscus and count the small lines up to it: 60 mL + 3 lines × 2 mL = <b>66 mL</b>.</li>
         <li>Small cylinders (lines worth 0.2 or 0.5 mL) are read to one decimal place, even when it is .0 (for example 12.0 mL).</li>
+        <li><b>Level 10: uncertainty.</b> No reading is perfect, so write how far off it could be: <b>reading ± half of one small line</b>. Work out what one line is worth, halve it, and write it after a ± sign (use the <b>±</b> button). The ± on the glass label is something else: it says how accurate the cylinder itself is.</li>
         <li>Real cylinders have a small label near the top, for example <b>100 mL : 1 mL</b> (holds 100 mL, each small line is 1 mL) and <b>Ex 20°C ±1 mL</b> (how accurate it is). Use it to check what one line is worth.</li>
-        <li><b>Levels:</b> 1 · 50 and 100 mL. 2 · 250, 500 and 1000 mL. 3 · 5, 10 and 25 mL. 4 · any size from 5 to 2000 mL, glass or plastic, black, amber or blue print, small print you have to look closely at, and some with a <b>double scale</b>: a second set of numbers that counts <em>down</em> from the top. Always read the numbers that count <b>up</b> from the bottom. Level 5 · you're given a volume: pour, then use the pipette to fill it exactly to that line. Score 8 or more with no hints to move up.</li>
+        <li><b>Levels:</b> 7 · 50 and 100 mL. 8 · 250, 500 and 1000 mL. 9 · 5, 10 and 25 mL. 10 · any size from 5 to 2000 mL, glass or plastic, black, amber or blue print, small print you have to look closely at, and some with a <b>double scale</b>: a second set of numbers that counts <em>down</em> from the top. Always read the numbers that count <b>up</b> from the bottom. On Level 10, write the uncertainty too (see above). 10+ · you're given a volume: pour, then use the pipette to fill it exactly to that line. Score 8 or more with no hints to move up.</li>
       </ol>
     </details>
   </div>
 </main>
-<footer>V5 · Real school cylinder sizes from 5 mL (0.1 mL lines) to 2000 mL (20 mL lines), with the printed size and tolerance near the top. Levels 1–4 read the volume; Level 5 fills to a given volume with a pipette. The first 10% of each cylinder has no lines, like real ones. The reading is never shown until you answer.</footer>
-<script src="../common/session.js?v=3"></script>
-<script src="../common/lab.js?v=14"></script>
+<footer>V6 · Real school cylinder sizes from 5 mL (0.1 mL lines) to 2000 mL (20 mL lines), with the printed size and tolerance near the top. Levels 7–10 read the volume; Level 10+ fills to a given volume with a pipette. The first 10% of each cylinder has no lines, like real ones. The reading is never shown until you answer.</footer>
+<script src="../common/levels.js?v=1"></script>
+<script src="../common/session.js?v=4"></script>
+<script src="../common/lab.js?v=16"></script>
 <script>
 // ==========================================================
 //  MEASUREMENT LAB - GRADUATED CYLINDER - V3 (levels)
@@ -108,14 +110,14 @@ const SPEC = { 5: { g: 0.1, num: 1, mid: 0.5 }, 10: { g: 0.2, num: 1, mid: 0 }, 
 const TOL = { 5: 0.1, 10: 0.2, 20: 0.2, 25: 0.5, 50: 0.5, 100: 1, 250: 2, 500: 4, 1000: 6, 2000: 12 };
 const WIDTH = { 5: 70, 10: 84, 20: 92, 25: 100, 50: 118, 100: 132, 250: 170, 500: 205, 1000: 240, 2000: 280 };
 const LEVELS = {
-  1: { caps: [50, 100], name: 'Level 1 · 50 and 100 mL' },
-  2: { caps: [250, 500, 1000], name: 'Level 2 · 250, 500 and 1000 mL' },
-  3: { caps: [5, 10, 25], name: 'Level 3 · 5, 10 and 25 mL' },
-  4: { caps: [5, 10, 20, 25, 50, 100, 250, 500, 1000, 2000], name: 'Level 4 · mixed sizes and shapes' },
-  5: { caps: [10, 25, 50, 100, 250], name: 'Level 5 · fill to a volume with a pipette' },
+  1: { caps: [50, 100], name: 'Level ' + MLabLevels.label(1) + ' · 50 and 100 mL' },
+  2: { caps: [250, 500, 1000], name: 'Level ' + MLabLevels.label(2) + ' · 250, 500 and 1000 mL' },
+  3: { caps: [5, 10, 25], name: 'Level ' + MLabLevels.label(3) + ' · 5, 10 and 25 mL' },
+  4: { caps: [5, 10, 20, 25, 50, 100, 250, 500, 1000, 2000], name: 'Level ' + MLabLevels.label(4) + ' · mixed sizes and shapes' },
+  5: { caps: [10, 25, 50, 100, 250], name: 'Level ' + MLabLevels.label(5) + ' · fill to a volume with a pipette' },
 };
 const { H } = MLab;
-let LEVEL = Math.min(5, Math.max(1, parseInt(new URLSearchParams(location.search).get('level'), 10) || 1));
+let LEVEL = Math.min(5, Math.max(1, MLabLevels.index()));
 const LIQ = [
   ['Water (blue dye)', '#4f9fe0'], ['Salt water', '#a9d6f2'], ['Grape juice', '#6b2b6e'], ['Green dye water', '#4caf6a'],
   ['Vinegar', '#f2ecd0'], ['Lemonade', '#f2e27a'], ['Red dye water', '#d9534f'], ['Apple juice', '#e0a33c'],
@@ -222,7 +224,7 @@ const views = [
   { id: 'eye', label: 'Eye level at the meniscus', short: 'Eye level', read: true, box: (it, n) => { const y = Y(it, level5Box(it) / 10), h = n ? 120 : 150, X0 = -it.geo.w / 2; return [X0 - 50, y - h / 2, -X0 + 50, y + h / 2]; } },
 ];
 function showLevel() {
-  document.getElementById('gradeChip').textContent = 'Level ' + LEVEL;
+  document.getElementById('gradeChip').textContent = 'Level ' + MLabLevels.label(LEVEL); MLabLevels.paint(LEVEL);
   document.getElementById('fillGroup').classList.toggle('hidden', LEVEL !== 5);
   document.body.classList.toggle('fillMode', LEVEL === 5);
   document.querySelectorAll('[data-level]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.level === LEVEL)));
@@ -231,11 +233,13 @@ function showLevel() {
 let API;
 function setLevel(n) {
   LEVEL = n; showLevel();
-  try { history.replaceState(null, '', '?level=' + n); } catch (e) {}
+  try { history.replaceState(null, '', MLabLevels.query(n)); } catch (e) {}
   API.newRound();
 }
 showLevel();
 MLab.start({ views, makeRound, noInput: () => LEVEL === 5, draw, parse, hint, format, breakdown,
+  pm: it => LEVEL === 4 ? SP(it).g / 2 : null,      // Level 10 (Grade 10 science, SCI.10.C.2): reading ± half of one line
+  pmTol: it => TOL[it.cap],
   unit: () => 'mL', keys: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '.', '⌫'],
   setup(api) {
     API = api;
@@ -249,7 +253,7 @@ MLab.start({ views, makeRound, noInput: () => LEVEL === 5, draw, parse, hint, fo
   roundDone(items, el) {      // 8 or more with no hints: offer the next level
     const score = items.reduce((s, it) => s + it.points, 0), hints = items.some(it => it.hinted);
     if (LEVEL < 5 && score >= 8 && !hints && !el.querySelector('.nextLevel')) {
-      const b = document.createElement('button'); b.className = 'nextLevel'; b.textContent = `Go to Level ${LEVEL + 1} ▶`;
+      const b = document.createElement('button'); b.className = 'nextLevel'; b.textContent = `Go to Level ${MLabLevels.label(LEVEL + 1)} ▶`;
       b.style.cssText = 'background:#16a34a;border-color:#15803d;color:#fff;font-weight:700;margin-left:6px';
       b.onclick = () => setLevel(LEVEL + 1); el.append(b);
     } else if (LEVEL < 5 && !el.querySelector('.nextLevel')) {
@@ -258,6 +262,6 @@ MLab.start({ views, makeRound, noInput: () => LEVEL === 5, draw, parse, hint, fo
   },
 });
 </script>
-<script src="../common/menu.js?v=1"></script>
+<script src="../common/menu.js?v=2"></script>
 </body>
 </html>
