@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<!-- MEASUREMENT LAB - ANALOG MULTIMETER - V1 (Levels 9, 10, 10+; Teach and Test) -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<title>Measurement Lab — Analog multimeter (V1)</title>
+<link rel="stylesheet" href="../common/lab.css?v=8">
+<style>
+  .rangeChip{font-size:.85rem;font-weight:700;padding:4px 10px;border-radius:999px;background:#fff3c4;color:#5b3b00;border:1px solid #e3c36a}
+  #resetBtn{background:#fff3c4;border-color:#d4b13e;font-weight:700}
+  #teachCard .tline{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
+  #teachStep{line-height:1.55;padding:8px 10px;border-radius:8px;background:#f4f8fb;border:1px dashed #b9cad6;margin-top:6px;min-height:3.2em}
+  #teachStep b.r{color:#c2410c}
+  #teachStep b.b{color:#0f6aa6}
+  .safety{margin-top:6px;padding:6px 10px;border-radius:8px;background:#fff1f0;border:1px solid #f3b5ad;color:#7a1d12;font-size:.9rem;line-height:1.5}
+  #tRange{min-width:9em}
+  .stepNo{font-weight:700;color:#2b4456}
+</style>
+</head>
+<body>
+<div class="top">
+  <h1><a href="../" style="color:inherit;text-decoration:none">Measurement Lab</a></h1>
+  <select id="toolNav" class="toolnav" aria-label="Measuring tool"></select>
+  <select id="objectSel" aria-label="Which question"></select>
+  <span class="chip" id="gradeChip">Level 9</span>
+  <span class="spacer"></span>
+  <span class="chip" id="scoreChip">Score 0 / 10</span>
+</div>
+<main>
+  <div class="stagewrap">
+    <svg id="stage" role="img" aria-label="An analog multimeter: a needle over printed arcs, a range knob below, and two probe jacks. Drag to move the view; scroll or pinch to zoom." xmlns="http://www.w3.org/2000/svg"></svg>
+    <div class="overlay l"><span id="rangeChip" class="rangeChip" aria-live="polite">Range</span></div>
+    <div class="overlay r"><span id="zoomLbl" class="chip">×1.0</span></div>
+  </div>
+  <div class="bar">
+    <div class="group mode" role="group" aria-label="Mode"><span class="lbl">Mode</span><button type="button" data-mode="test">Test</button><button type="button" data-mode="teach">Teach</button></div>
+    <div class="group" id="views" role="group" aria-label="View"><span class="lbl">View</span></div>
+    <div class="group" role="group" aria-label="Tools">
+      <button id="resetBtn" type="button" title="Put the needle and view back where this question started and show the whole meter">Reset</button>
+      <button id="paraBtn" type="button" aria-pressed="false" title="See what happens when you look at the needle from the side"><span class="long">Parallax: eye to the side</span><span class="short">Parallax</span></button>
+    </div>
+    <div class="group" role="group" aria-label="Level"><span class="lbl">Level</span><button type="button" data-level="1">9</button><button type="button" data-level="2">10</button><button type="button" data-level="3">10+</button></div>
+  </div>
+
+  <div class="card" id="testCard">
+    <div class="answer">
+      <span class="task" id="task">Question 1 of 10</span>
+      <label for="answer" style="position:absolute;left:-9999px">Your reading</label>
+      <input id="answer" autocomplete="off" inputmode="decimal" aria-describedby="feedback">
+      <span id="unit"></span>
+      <button id="check" class="primary">Check</button>
+      <button id="next" disabled><span class="long">Next question</span><span class="short">Next</span> ▶</button>
+      <button id="hintBtn" type="button">Hint (0 points)</button>
+      <button id="kpToggle" aria-pressed="false">Keypad</button>
+      <span id="feedback" aria-live="polite"></span>
+    </div>
+    <div id="keypad" class="keypad hidden" style="margin-top:6px"></div>
+    <div id="breakdown" class="hidden"></div>
+    <div id="summary" class="hidden" style="margin-top:6px"></div>
+  </div>
+
+  <div class="card hidden" id="teachCard">
+    <div class="tline">
+      <b>Teach</b>
+      <label for="tRange" class="lbl" style="font-size:.85rem">Range</label>
+      <select id="tRange" aria-label="Range on the knob"></select>
+      <button type="button" id="tLeft" aria-label="Move the needle left">◀ Needle</button>
+      <button type="button" id="tRight" aria-label="Move the needle right">Needle ▶</button>
+      <button type="button" id="tLabels" aria-pressed="false">Part names</button>
+      <button type="button" id="tNew">New example</button>
+    </div>
+    <div class="tline">
+      <button type="button" id="tBack">◀ Back</button>
+      <span class="stepNo" id="tStepNo">Step 1</span>
+      <button type="button" id="tNext" class="primary">Next step ▶</button>
+    </div>
+    <div id="teachStep" aria-live="polite"></div>
+    <div style="font-size:.85rem;color:#5a6b78;margin-top:4px">Drag the needle, tap a range on the knob, or use the buttons. No scoring in Teach mode.</div>
+  </div>
+
+  <div class="card">
+    <div class="safety"><b>Safety first.</b> Never measure resistance (Ω) on a live circuit: turn the power off first. When you don't know the size of a voltage or current, start on the highest range and turn down. Probes: black in <b>COM</b>, red in <b>V·Ω·mA</b>.</div>
+    <details style="margin-top:6px">
+      <summary>How to read an analog multimeter</summary>
+      <ol style="margin:6px 0 0;padding-left:20px;line-height:1.6">
+        <li>Look at the <b>knob</b>: it tells you what you are measuring (DC V, DC mA, AC V or Ω) and the <b>range</b>.</li>
+        <li><b>DC V and DC mA:</b> read the black DC arc. Use the number row that matches the range (0–10, 0–50 or 0–250), then multiply or divide to fit the range. Example: on the 2.5 V range, read the 0–250 row and divide by 100.</li>
+        <li><b>One small line</b> on a row = the row's end number ÷ 50. If the needle is halfway between two lines, add half a line.</li>
+        <li><b>Parallax:</b> look straight at the needle so its mirror image hides behind it. From the side, the needle seems to point at the wrong line.</li>
+        <li><b>Ω (ohms):</b> read the green top arc. It runs backward (0 on the right, ∞ on the left) and its lines are not evenly spaced. Multiply the printed number by the range (×1, ×10, ×1k). Before measuring, touch the probes together and turn <b>0Ω ADJ</b> until the needle sits on 0.</li>
+        <li><b>Mechanical zero:</b> with the meter off and nothing connected, the needle should rest on the left 0. If it doesn't, a teacher turns the small screw under the window.</li>
+      </ol>
+    </details>
+    <details style="margin-top:6px">
+      <summary>For teachers</summary>
+      <p style="line-height:1.55;margin:6px 0">Level 9: DC volts on a given range (2.5, 10, 50, 250, 1000 V), needle on a line or halfway between lines. Level 10: DC volts and DC milliamps mixed (2.5, 25, 250 mA); students choose the right number row. Level 10+: ohms on the non-linear, right-to-left scale with ×1, ×10 and ×1k (centre of the scale = 20 on ×1). Students may type "k" for ×1000 on the ohms level. The meter face is an original drawing of a typical student analog multimeter (no brand). The AC V arc and AC ranges are shown and explained in Teach mode but are not tested.</p>
+      <p style="line-height:1.55;margin:6px 0">Sources: <a href="https://www.allaboutcircuits.com/textbook/direct-current/chpt-8/multimeters/" target="_blank" rel="noreferrer">All About Circuits: Multimeters</a> (several scales, each used for a range; ohms scale backward with 0 on the right; multiply by the range's power of ten) · <a href="https://insights.globalspec.com/article/963/understanding-an-analog-voltmeter" target="_blank" rel="noreferrer">GlobalSpec: Understanding an analog voltmeter</a> (read the matching scale and scale the value; mirror behind the needle; start on the highest range) · <a href="https://workforce.libretexts.org/Bookshelves/Electronics_Technology/Electric_Circuits_VI_-_Experiments_(Kuphaldt)/02:_Basic_Concepts_and_Test_Equipment/2.02:_Ohmmeter_Usage" target="_blank" rel="noreferrer">LibreTexts: Ohmmeter usage</a> (touch probes together and adjust to 0 on the right; never measure resistance of a live circuit) · <a href="https://www.electronics-notes.com/articles/test-methods/meters/multimeter-resistance-measurement.php" target="_blank" rel="noreferrer">Electronics Notes: Measuring resistance</a> (re-zero when you change range; marks crowd together at high resistance).</p>
+    </details>
+  </div>
+</main>
+<footer>V1 · Analog (needle) multimeter, original drawing. Level 9: DC volts. Level 10: DC volts and milliamps. Level 10+: ohms with a range multiplier. Teach mode for the projector. The reading is never shown until you answer.</footer>
+<script src="../common/levels.js?v=2"></script>
+<script src="../common/session.js?v=4"></script>
+<script src="../common/lab.js?v=17"></script>
+<script>
+// ==========================================================
+//  MEASUREMENT LAB - ANALOG MULTIMETER - V1
+//  Needle pivot at (0,0). The scale sweeps 96° (−48° to +48° from
+//  straight up). f = fraction of full scale (0 = left, 1 = right).
+//  Arcs, from the outside in: green Ω arc (ticks point outward and the
+//  needle tip ends on them), mirror band, black DC V·mA arc with three
+//  number rows (0–250, 0–50, 0–10), red AC V arc (0–10).
+//  Ω scale: f = 20 / (20 + R), so 20 sits in the middle on ×1.
+//  DC/AC: 50 small lines across the arc; d = lines from the left 0.
+//  Keys are value × 10000 (whole numbers, so 0.025 V is exact).
+// ==========================================================
+const { H } = MLab;
+if (!MLabLevels.L.multimeter) MLabLevels.L.multimeter = ['9', '10', '10+'];   // until levels.js has the entry (see REGISTER file)
+const $ = id => document.getElementById(id);
+let LEVEL = Math.min(3, Math.max(1, MLabLevels.index()));
+let MODE = /[?&]mode=teach/i.test(location.search) ? 'teach' : 'test';
+const SW = 48, TIP = 345;
+const ang = f => -SW + f * 2 * SW;                       // degrees from straight up
+const P = (r, a) => [r * Math.sin(a * Math.PI / 180), -r * Math.cos(a * Math.PI / 180)];
+const arcD = (r, a0, a1) => { const [x0, y0] = P(r, a0), [x1, y1] = P(r, a1); return `M${x0},${y0} A${r},${r} 0 0 1 ${x1},${y1}`; };
+const fmtN = v => { const s = String(+(+v).toFixed(4)); return Math.abs(v) >= 10000 ? s.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') : s; };
+const OHM_F = t => t === Infinity ? 0 : 20 / (20 + t);
+const OHM_SEG = [[0, 5, .5], [5, 10, 1], [10, 20, 1], [20, 50, 5], [50, 100, 10], [100, 200, 50], [200, 500, 100]];
+const OHM_LBL = [0, 1, 2, 3, 4, 5, 10, 15, 20, 30, 40, 50, 100, 200, 500];
+const OHM_TICKS = (() => { const a = []; OHM_SEG.forEach(([lo, hi, s]) => { for (let v = lo; v < hi - 1e-9; v += s) a.push(+v.toFixed(3)); }); a.push(500); return a; })();
+const ROWS = { 250: 255, 50: 237, 10: 219 };              // number row -> radius
+const GREEN = '#0b6b3a', RED = '#c62828', BLUE = '#1d5fa8';
+// every knob position: kind, range, label, slot angle (0 = up, clockwise)
+const RANGES = [
+  { id: 'off', kind: 'off', lbl: 'OFF', a: 0 },
+  { id: 'v1000', kind: 'dcv', r: 1000, lbl: '1000', a: -20 }, { id: 'v250', kind: 'dcv', r: 250, lbl: '250', a: -40 }, { id: 'v50', kind: 'dcv', r: 50, lbl: '50', a: -60 },
+  { id: 'v10', kind: 'dcv', r: 10, lbl: '10', a: -80 }, { id: 'v2.5', kind: 'dcv', r: 2.5, lbl: '2.5', a: -100 },
+  { id: 'a10', kind: 'acv', r: 10, lbl: '10', a: -140 }, { id: 'a50', kind: 'acv', r: 50, lbl: '50', a: -160 }, { id: 'a250', kind: 'acv', r: 250, lbl: '250', a: 180 }, { id: 'a1000', kind: 'acv', r: 1000, lbl: '1000', a: 160 },
+  { id: 'o1', kind: 'ohm', r: 1, lbl: '×1', a: 20 }, { id: 'o10', kind: 'ohm', r: 10, lbl: '×10', a: 40 }, { id: 'o1k', kind: 'ohm', r: 1000, lbl: '×1k', a: 60 }, { id: 'o10k', kind: 'ohm', r: 10000, lbl: '×10k', a: 80 },
+  { id: 'm250', kind: 'dcma', r: 250, lbl: '250', a: 100 }, { id: 'm25', kind: 'dcma', r: 25, lbl: '25', a: 120 }, { id: 'm2.5', kind: 'dcma', r: 2.5, lbl: '2.5', a: 140 },
+];
+const RG = id => RANGES.find(x => x.id === id);
+const KINDTXT = { dcv: 'V DC', dcma: 'mA DC', acv: 'V AC' };
+const UNIT = { dcv: 'V', dcma: 'mA', acv: 'V', ohm: 'Ω' };
+const rangeName = g => g.kind === 'ohm' ? 'Ω ' + g.lbl : g.kind === 'off' ? 'OFF' : `${g.r} ${KINDTXT[g.kind]}`;
+// which number row a DC/AC range is read on, and the factor to the real value
+function rowOf(g) {
+  if (g.kind === 'acv') return { row: 10, k: g.r / 10, arc: 'ac' };
+  const r = g.r;
+  const row = r === 10 || r === 1000 ? 10 : r === 50 ? 50 : 250;
+  return { row, k: r / row, arc: 'dc' };
+}
+const kTxt = k => k === 1 ? 'no change (× 1)' : k > 1 ? '× ' + fmtN(k) : '÷ ' + fmtN(1 / k);
+// ---------- state: a test item or the Teach example ----------
+// st = { g (range), d (DC/AC lines from 0) or t (ohm tick) }
+const fOf = st => st.g.kind === 'ohm' ? OHM_F(st.t) : st.g.kind === 'off' ? 0 : st.d / 50;
+function valueOf(st) {
+  if (st.g.kind === 'ohm') return st.t * st.g.r;
+  if (st.g.kind === 'off') return 0;
+  return st.d / 50 * st.g.r;
+}
+let TS = null, TS0 = null, TSTEP = 0, LABELS = false, PARA = false;
+const live = () => MODE === 'teach' ? TS : (API ? API.cur() : null);
+
+// ---------- drawing ----------
+function drawMeter(g, st, rev, hl) {
+  hl = hl || {};
+  const kind = st.g.kind, R0 = st.g.kind !== 'ohm' && st.g.kind !== 'off' ? rowOf(st.g) : null;
+  const defs = H.el('defs', {}, g);
+  H.grad(defs, 'mmCase', [[0, '#3b4147'], [1, '#24282c']]);
+  H.grad(defs, 'mmFace', [[0, '#fbf8ee'], [1, '#f1ecdc']]);
+  H.grad(defs, 'mmMirror', [[0, '#e9eef2'], [.45, '#b7c2cb'], [.55, '#d7dee4'], [1, '#9eabb6']], 1, 0);
+  H.grad(defs, 'mmKnob', [[0, '#4a4f55'], [1, '#121416']]);
+  // case
+  H.rect(-392, -452, 784, 1060, { rx: 44, fill: 'url(#mmCase)', stroke: '#111', 'stroke-width': 3 }, g);
+  // leads (under the jacks)
+  H.el('path', { d: 'M-220,540 C-230,600 -300,610 -320,700', fill: 'none', stroke: '#111', 'stroke-width': 14, 'stroke-linecap': 'round' }, g);
+  H.el('path', { d: 'M220,540 C230,600 300,610 320,700', fill: 'none', stroke: '#b71c1c', 'stroke-width': 14, 'stroke-linecap': 'round' }, g);
+  // window and face
+  H.rect(-350, -424, 700, 466, { rx: 22, fill: '#111', }, g);
+  H.rect(-342, -416, 684, 450, { rx: 18, fill: 'url(#mmFace)' }, g);
+  // mirror band (between the Ω arc and the DC arc)
+  H.el('path', { d: arcD(309, -SW - 1, SW + 1), fill: 'none', stroke: 'url(#mmMirror)', 'stroke-width': 30 }, g);
+  if (hl.mirror) H.el('path', { d: arcD(309, -SW - 1, SW + 1), fill: 'none', stroke: '#f59e0b', 'stroke-width': 34, opacity: .35 }, g);
+  // ----- green Ω arc (top): ticks point outward from r 332; the needle tip ends on them -----
+  const ohmOn = hl.arc === 'ohm' || (rev && kind === 'ohm');
+  H.el('path', { d: arcD(332, -SW, SW), fill: 'none', stroke: GREEN, 'stroke-width': ohmOn ? 3 : 1.6 }, g);
+  const ohmBase = st.g.kind === 'ohm' ? OHM_LBL.filter(v => v <= st.t + 1e-9).pop() : null;
+  OHM_TICKS.forEach(v => {
+    const a = ang(OHM_F(v)), big = OHM_LBL.includes(v), L = big ? 18 : (v === 2.5 || v === 7.5 || v === 25 || v === 150) ? 13 : 10;
+    const [x1, y1] = P(332, a), [x2, y2] = P(332 + L, a);
+    let cls = '';
+    if ((rev || hl.lines) && kind === 'ohm') cls = Math.abs(v - st.t) < 1e-9 ? 'hl' : v === ohmBase ? 'hl0' : '';
+    H.line(x1, y1, x2, y2, { class: cls, style: `stroke:${GREEN}`, 'stroke-width': big ? 2 : 1.2 }, g);
+    if (big) { const [tx, ty] = P(362, a); H.txt(tx, ty + 6, v >= 1000 ? v / 1000 + 'k' : String(v), { 'font-size': v >= 100 ? 15 : 17, 'font-weight': 700, 'text-anchor': 'middle', fill: cls === 'hl0' ? BLUE : GREEN }, g); }
+  });
+  { const [x1, y1] = P(332, -SW), [x2, y2] = P(352, -SW); H.line(x1, y1, x2, y2, { style: `stroke:${GREEN}`, 'stroke-width': 2 }, g);
+    const [tx, ty] = P(366, -SW - 1.5); H.txt(tx, ty + 8, '∞', { 'font-size': 24, 'font-weight': 700, 'text-anchor': 'middle', fill: GREEN }, g); }
+  { const [tx, ty] = P(350, SW + 7); H.txt(tx, ty + 8, 'Ω', { 'font-size': 28, 'font-weight': 700, 'text-anchor': 'middle', fill: GREEN }, g); }
+  // ----- black DC V·mA arc: baseline r 286, ticks inward, three number rows -----
+  const dcOn = hl.arc === 'dc' || (rev && R0 && R0.arc === 'dc');
+  H.el('path', { d: arcD(286, -SW, SW), fill: 'none', stroke: '#1b2a35', 'stroke-width': dcOn ? 3 : 1.6 }, g);
+  const dIdx = R0 ? Math.floor(st.d + 1e-9) : -1, dBase = R0 ? Math.floor(st.d / 10 + 1e-9) * 10 : -1;
+  for (let i = 0; i <= 50; i++) {
+    const a = ang(i / 50), big = i % 10 === 0, mid = i % 5 === 0, L = big ? 18 : mid ? 13 : 8;
+    const [x1, y1] = P(286, a), [x2, y2] = P(286 - L, a);
+    const show = (rev || hl.lines) && R0 && R0.arc === 'dc';
+    const cls = show ? (i === dIdx ? 'hl' : i === dBase ? 'hl0' : '') : '';
+    H.line(x1, y1, x2, y2, { class: cls, style: 'stroke:#1b2a35', 'stroke-width': big ? 2 : 1.1 }, g);
+  }
+  [250, 50, 10].forEach(row => {
+    const on = (hl.row || (rev ? 1 : 0)) && R0 && R0.arc === 'dc' && R0.row === row;
+    for (let i = 0; i <= 50; i += 10) {
+      const a = ang(i / 50), [tx, ty] = P(ROWS[row], a);
+      const n = fmtN(i / 50 * row), base = on && (rev || hl.lines) && i === dBase;
+      H.txt(tx, ty + 5, n, { 'font-size': 14, 'font-weight': on ? 800 : 600, 'text-anchor': 'middle', fill: base ? BLUE : on ? '#c2410c' : '#1b2a35' }, g);
+    }
+    if (on) { H.el('path', { d: arcD(ROWS[row] - 4, -SW - 2, SW + 2), fill: 'none', stroke: '#f59e0b', 'stroke-width': 20, opacity: .22 }, g); }
+  });
+  H.txt(-186, -116, 'DC V·mA', { 'font-size': 14, 'font-weight': 700, 'text-anchor': 'end', fill: '#1b2a35' }, g);
+  // ----- red AC V arc: baseline r 192, ticks outward, 0–10 numbers inside -----
+  const acOn = hl.arc === 'ac' || (rev && R0 && R0.arc === 'ac');
+  H.el('path', { d: arcD(192, -SW, SW), fill: 'none', stroke: RED, 'stroke-width': acOn ? 3 : 1.4 }, g);
+  for (let i = 0; i <= 50; i++) {
+    const a = ang(i / 50), big = i % 10 === 0, mid = i % 5 === 0, L = big ? 13 : mid ? 10 : 6;
+    const [x1, y1] = P(192, a), [x2, y2] = P(192 + L, a);
+    const show = (rev || hl.lines) && R0 && R0.arc === 'ac';
+    const cls = show ? (i === dIdx ? 'hl' : i === dBase ? 'hl0' : '') : '';
+    H.line(x1, y1, x2, y2, { class: cls, style: `stroke:${RED}`, 'stroke-width': big ? 1.8 : 1 }, g);
+    if (big) { const [tx, ty] = P(176, a); H.txt(tx, ty + 5, fmtN(i / 5), { 'font-size': 13, 'font-weight': 700, 'text-anchor': 'middle', fill: RED }, g); }
+  }
+  H.txt(-146, -86, 'AC V', { 'font-size': 13, 'font-weight': 700, 'text-anchor': 'end', fill: RED }, g);
+  H.txt(-318, 20, 'DC 20 kΩ/V   AC 9 kΩ/V', { 'font-size': 12, fill: '#5a6b78' }, g);
+  H.txt(318, 20, 'MIRROR SCALE', { 'font-size': 12, fill: '#5a6b78', 'text-anchor': 'end' }, g);
+  // ----- needle (with its mirror image) -----
+  const f = fOf(st), a = ang(f), dl = PARA ? 1.4 : 0;
+  const needle = (aa, attrs, clip) => {
+    const [tx, ty] = P(TIP, aa), [l1x, l1y] = P(30, aa - 4), [r1x, r1y] = P(30, aa + 4), [bx, by] = P(-34, aa);
+    const n = H.el('path', Object.assign({ d: `M${bx},${by} L${l1x},${l1y} L${tx},${ty} L${r1x},${r1y} Z` }, attrs), g);
+    if (clip) n.setAttribute('clip-path', 'url(#mmMirClip)');
+    return n;
+  };
+  const cp = H.el('clipPath', { id: 'mmMirClip' }, defs);
+  // clip the reflection to the mirror band (a ring sector)
+  { const [ax, ay] = P(324, -SW - 1), [bx, by] = P(324, SW + 1), [cx, cy] = P(294, SW + 1), [dx, dy] = P(294, -SW - 1);
+    H.el('path', { d: `M${ax},${ay} A324,324 0 0 1 ${bx},${by} L${cx},${cy} A294,294 0 0 0 ${dx},${dy} Z` }, cp); }
+  needle(a - dl, { fill: '#2f3a44', stroke: '#2f3a44', 'stroke-width': 1.6, opacity: .6 }, true);            // reflection (hidden behind the needle when looking straight)
+  needle(a + dl, { fill: '#121416', stroke: '#121416', 'stroke-width': 1.6, 'stroke-linejoin': 'round' });
+  if (rev || hl.lines) { const [ex, ey] = P(TIP + 30, a + dl); H.line(0, 0, ex, ey, { stroke: '#c2410c', 'stroke-width': 1.4, 'stroke-dasharray': '5 4', 'pointer-events': 'none' }, g); }
+  // needle drag handle (Teach mode only)
+  if (MODE === 'teach') { const [tx, ty] = P(TIP, a), h = H.line(0, 0, tx, ty, { stroke: 'transparent', 'stroke-width': 40, style: 'cursor:grab', id: 'needleHit' }, g); h.addEventListener('pointerdown', needleDown); }
+  // pivot cover and mechanical zero screw
+  H.el('path', { d: 'M-80,34 A80,80 0 0 1 80,34 Z', fill: '#1b1e21' }, g);
+  H.el('circle', { cx: 0, cy: 82, r: 15, fill: '#9aa3a9', stroke: '#222', 'stroke-width': 2 }, g);
+  H.line(-10, 82, 10, 82, { stroke: '#222', 'stroke-width': 3.5 }, g);
+  // 0Ω ADJ knob
+  H.el('circle', { cx: 285, cy: 215, r: 40, fill: 'url(#mmKnob)', stroke: hl.zero ? '#f59e0b' : '#000', 'stroke-width': hl.zero ? 6 : 2 }, g);
+  H.line(285, 215, 285, 182, { stroke: '#e5e7eb', 'stroke-width': 4, 'stroke-linecap': 'round' }, g);
+  H.txt(285, 278, '0Ω ADJ', { 'font-size': 16, 'font-weight': 700, 'text-anchor': 'middle', fill: '#e5e7eb' }, g);
+  // ----- range knob -----
+  const KX = 0, KY = 290;
+  H.el('circle', { cx: KX, cy: KY, r: 168, fill: '#2d3237', stroke: '#15181b', 'stroke-width': 2 }, g);
+  const grpTitle = [['DC V', -60, '#f3f4f6'], ['AC V', -160, '#ff8a80'], ['Ω', 50, '#6ee7a0'], ['DC mA', 120, '#93c5fd']];
+  RANGES.forEach(x => {
+    const col = x.kind === 'acv' ? '#ff8a80' : x.kind === 'ohm' ? '#6ee7a0' : x.kind === 'dcma' ? '#93c5fd' : '#f3f4f6';
+    const [lx, ly] = P(124, x.a), sel = x.id === st.g.id;
+    const gg = H.el('g', { 'data-range': x.id, style: MODE === 'teach' ? 'cursor:pointer' : '' }, g);
+    if (sel) H.rect(lx - 27, ly + 2 - 14, 54, 26, { rx: 7, fill: '#fde047', stroke: '#a16207', 'stroke-width': 2 }, gg);
+    else if (MODE === 'teach') H.rect(lx - 27, ly + 2 - 14, 54, 26, { rx: 7, fill: 'transparent' }, gg);
+    H.txt(lx, ly + 7.5, x.lbl, { 'font-size': x.lbl.length > 3 ? 15 : 17, 'font-weight': 700, 'text-anchor': 'middle', fill: sel ? '#111' : col }, gg);
+    const [d1x, d1y] = P(150, x.a), [d2x, d2y] = P(160, x.a); H.line(KX + d1x, KY + d1y, KX + d2x, KY + d2y, { stroke: col, 'stroke-width': 2 }, g);
+    gg.setAttribute('transform', `translate(${KX},${KY})`);
+    if (MODE === 'teach') gg.addEventListener('pointerdown', e => { e.stopPropagation(); setTeachRange(x.id); });
+  });
+  grpTitle.forEach(([t, a0, col]) => { const [x, y] = P(190, a0); H.txt(KX + x, KY + y + 6, t, { 'font-size': 16, 'font-weight': 800, 'text-anchor': 'middle', fill: col }, g); });
+  if (hl.knob) H.el('circle', { cx: KX, cy: KY, r: 172, fill: 'none', stroke: '#f59e0b', 'stroke-width': 6 }, g);
+  H.el('circle', { cx: KX, cy: KY, r: 80, fill: 'url(#mmKnob)', stroke: '#000', 'stroke-width': 2 }, g);
+  { const k = H.el('g', { transform: `translate(${KX},${KY}) rotate(${st.g.a})` }, g);
+    H.rect(-16, -78, 32, 156, { rx: 12, fill: '#3a3f45', stroke: '#0c0d0e' }, k);
+    H.el('path', { d: 'M0,-92 L-9,-74 L9,-74 Z', fill: '#fde047' }, k);
+    H.line(0, -74, 0, -40, { stroke: '#fde047', 'stroke-width': 4 }, k); }
+  // jacks
+  [[-220, 'COM', '#111', '#e5e7eb'], [220, 'V·Ω·mA', '#b71c1c', '#ffb4ab']].forEach(([x, t, c, tc]) => {
+    H.el('circle', { cx: x, cy: 530, r: 26, fill: c, stroke: '#000', 'stroke-width': 3 }, g);
+    H.el('circle', { cx: x, cy: 530, r: 10, fill: '#3a3a3a' }, g);
+    H.txt(x, 488, t, { 'font-size': 17, 'font-weight': 800, 'text-anchor': 'middle', fill: tc }, g);
+  });
+  H.txt(0, 586, 'Black lead in COM · red lead in V·Ω·mA', { 'font-size': 13, 'text-anchor': 'middle', fill: '#cbd5e1' }, g);
+  if (MODE === 'teach' && LABELS) drawLabels(g);
+}
+function callout(g, x, y, tx, ty, s, anchor) {
+  H.line(x, y, tx, ty, { stroke: '#f59e0b', 'stroke-width': 2.5 }, g);
+  H.el('circle', { cx: x, cy: y, r: 5, fill: '#f59e0b' }, g);
+  const w = s.length * 8.6 + 14, x0 = anchor === 'end' ? tx - w : anchor === 'middle' ? tx - w / 2 : tx;
+  H.rect(x0, ty - 15, w, 26, { rx: 6, fill: '#fff7d6', stroke: '#b45309' }, g);
+  H.txt(x0 + 7, ty + 4, s, { 'font-size': 15, 'font-weight': 700, fill: '#5b3b00' }, g);
+}
+function drawLabels(g) {
+  const [ox, oy] = P(340, 30); callout(g, ox, oy, 420, -360, 'Ω arc (read right to left)');
+  const [mx, my] = P(309, -30); callout(g, mx, my, -420, -360, 'Mirror (anti-parallax)', 'end');
+  const [dx, dy] = P(282, -40); callout(g, dx, dy, -420, -250, 'DC V·mA arc', 'end');
+  const [ax, ay] = P(195, -40); callout(g, ax, ay, -420, -150, 'AC V arc', 'end');
+  callout(g, 15, 82, 420, 100, 'Mechanical zero screw');
+  callout(g, 320, 215, 420, 210, '0Ω ADJ (zero ohms)');
+  callout(g, 60, 290, 420, 330, 'Range knob');
+  callout(g, -246, 530, -420, 470, 'COM jack (black)', 'end');
+  callout(g, 246, 530, 420, 470, 'V·Ω·mA jack (red)');
+  const [nx, ny] = P(250, ang(fOf(TS))); callout(g, nx, ny, -420, -40, 'Needle', 'end');
+}
+
+// ---------- views ----------
+const views = [
+  { id: 'whole', label: 'Whole meter', short: 'Whole', home: true, box: (it, n) => LABELS && MODE === 'teach' ? [-700, -470, 700, 620] : [-410, -470, 410, 620] },
+  { id: 'scale', label: 'Scale', short: 'Scale', box: () => [-372, -430, 372, 50] },
+  { id: 'needle', label: 'Needle close-up', short: 'Needle', read: true, box: (it, n) => {
+      const st = live() || it; const kind = st.g.kind, r = kind === 'ohm' ? 345 : kind === 'acv' ? 192 : (ROWS[rowOf(st.g).row] + 286) / 2;
+      const [x, y] = P(r, ang(fOf(st))), w = n ? 160 : 230; return [x - w / 2, y - w * .4, x + w / 2, y + w * .4]; } },
+  { id: 'knob', label: 'Range knob', short: 'Knob', box: () => [-215, 100, 215, 480] },
+];
+
+// ---------- Test: questions ----------
+const rint = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+function dcItem(g, seg, kind, how) {
+  const d = how === 'line' ? Math.max(10, seg * 10) : how === 'half' ? seg * 10 + rint(0, 9) + .5 : seg * 10 + rint(1, 9);
+  return { g, d };
+}
+function makeRound() {
+  for (let tries = 0; tries < 50; tries++) {
+    let out;
+    if (LEVEL === 3) {
+      const G = [[.5, 1.5, 2.5, 3.5, 4.5], [6, 7, 8, 9], [11, 12, 13, 14, 16, 17, 18, 19], [25, 35, 45], [60, 70, 80, 90, 150, 300, 400]];
+      const mults = H.shuffle(['o1', 'o1', 'o1', 'o10', 'o10', 'o10', 'o1k', 'o1k', 'o1k', H.pick(['o1', 'o10', 'o1k'])]);
+      const ts = []; G.forEach(gr => { const s = H.shuffle(gr.slice()); ts.push(s[0], s[1]); });
+      out = H.shuffle(ts).map((t, i) => ({ g: RG(mults[i]), t }));
+    } else {
+      const segs = H.shuffle([0, 1, 2, 3, 4, 0, 1, 2, 3, 4]);
+      let gs;
+      if (LEVEL === 1) gs = H.shuffle(['v2.5', 'v10', 'v50', 'v250', 'v1000', 'v2.5', 'v10', 'v50', 'v250', 'v1000']);
+      else gs = H.shuffle(H.shuffle(['v2.5', 'v10', 'v50', 'v250', 'v1000']).concat(H.shuffle(['m2.5', 'm25', 'm250', H.pick(['m2.5', 'm25', 'm250']), H.pick(['m2.5', 'm25', 'm250'])])));
+      const hows = H.shuffle(LEVEL === 1 ? ['line', 'half', 'half', 'half', 'n', 'n', 'n', 'n', 'n', 'n'] : ['half', 'half', 'n', 'n', 'n', 'n', 'n', 'n', 'n', 'n']);
+      out = gs.map((id, i) => dcItem(RG(id), segs[i], null, hows[i]));
+    }
+    // no repeats in a row (same reading or same needle spot)
+    if (out.some((x, i) => i && (valueOf(x) === valueOf(out[i - 1]) || Math.abs(fOf(x) - fOf(out[i - 1])) < .005))) continue;
+    return out.map(x => {
+      x.value = valueOf(x); x.key = Math.round(x.value * 10000);
+      x.name = rangeName(x.g) + ' range';
+      x.ask = x.g.kind === 'ohm' ? 'read the resistance' : x.g.kind === 'dcma' ? 'read the current' : 'read the voltage';
+      return x;
+    });
+  }
+}
+function parse(raw, it) {
+  let s = raw.toLowerCase().replace(/[−–]/g, '-').replace(/(\d)[ ,](?=\d{3}\b)/g, '$1').replace(/\s+/g, '');
+  s = s.replace(/(ohms?|ω|ma|v)$/i, '');
+  let mul = 1;
+  if (/k$/.test(s)) { if (it.g.kind !== 'ohm') return { err: 'Type the reading in ' + UNIT[it.g.kind] + ' as a number (no k).' }; mul = 1000; s = s.slice(0, -1); }
+  if (s.startsWith('.')) s = '0' + s;
+  if (!/^\d+(\.\d+)?$/.test(s)) return { err: 'Use digits and a decimal point only' + (it.g.kind === 'ohm' ? ' (you may add k for × 1000).' : '.') };
+  return { key: Math.round(Number(s) * mul * 10000) };
+}
+const pow10 = r => { const l = Math.log10(r); return Math.abs(l - Math.round(l)) < 1e-6 && Math.round(l) !== 0; };
+function hint(a, w, it) {
+  if (!(a > 0)) return 'Look at where the needle points and read it again.';
+  if (it.g.kind === 'ohm') {
+    if (it.g.r !== 1 && a === Math.round(it.t * 10000)) return 'That is the number printed on the arc. Now multiply it by the range on the knob.';
+    if (pow10(a / w)) return 'The digits are right but the size is not. Check the multiply step for the range on the knob (k means × 1000).';
+    return 'Use the green Ω arc. It reads from right (0) to left (∞) and its lines are not evenly spaced: find the numbers on each side of the needle and work out what one line is worth in that gap.';
+  }
+  const R0 = rowOf(it.g), f = fOf(it);
+  if (pow10(a / w)) return `The digits are right but the decimal point is not. On the ${rangeName(it.g)} range, check the multiply or divide step for the row you read.`;
+  if ([10, 50, 250].some(row => row !== R0.row && [1, R0.k].some(k => Math.round(f * row * k * 10000) === a))) return `That looks like a different number row. For the ${rangeName(it.g)} range, use the row whose end number goes with the range (0–10, 0–50 or 0–250).`;
+  const lines = a / 10000 / (it.g.r / 50);
+  if (Math.floor(lines / 10 + 1e-9) !== Math.floor(it.d / 10 + 1e-9)) return 'Check the last numbered line the needle has passed on your row.';
+  return 'The numbered line is right. Work out what one small line is worth on your row (the row\'s end number ÷ 50), then count the lines to the needle. Halfway between two lines adds half a line.';
+}
+function format(it) {
+  if (it.g.kind === 'ohm') { const v = it.value; return v >= 1000 ? `${fmtN(v)} Ω (${fmtN(v / 1000)} kΩ)` : `${fmtN(v)} Ω`; }
+  return fmtN(it.value) + ' ' + UNIT[it.g.kind];
+}
+function ohmGap(t) { const s = OHM_SEG.find(([lo, hi]) => t >= lo - 1e-9 && t < hi - 1e-9) || OHM_SEG[OHM_SEG.length - 1]; return s; }
+function breakdown(it) {
+  if (it.g.kind === 'ohm') {
+    const [lo, hi, s] = ohmGap(it.t), base = OHM_LBL.filter(v => v <= it.t + 1e-9).pop(), n = Math.round((it.t - base) / s);
+    return `Range <b>Ω ${it.g.lbl}</b> → read the green Ω arc from right to left. Between ${lo} and ${hi} each line is ${s}. The needle is <span class="v">${n} line${n === 1 ? '' : 's'}</span> past <span class="m">${base}</span> → printed ${fmtN(it.t)}, then ${fmtN(it.t)} × ${fmtN(it.g.r)} = <b>${format(it)}</b>.`;
+  }
+  const R0 = rowOf(it.g), lv = R0.row / 50, base = Math.floor(it.d / 10 + 1e-9) * 10, n = it.d - base, rr = it.d * lv;
+  return `Range <b>${rangeName(it.g)}</b> → black DC arc, <b>0–${R0.row} row</b>${R0.k === 1 ? ' (it ends at the range)' : ', then ' + kTxt(R0.k)}. On that row one line is ${fmtN(lv)}. The needle is <span class="v">${fmtN(n)} line${n === 1 ? '' : 's'}</span> past <span class="m">${fmtN(base * lv)}</span> → ${fmtN(base * lv)} + ${fmtN(n)} × ${fmtN(lv)} = ${fmtN(rr)}${R0.k !== 1 ? ` → ${fmtN(rr)} ${kTxt(R0.k)} = <b>${format(it)}</b>` : ` = <b>${format(it)}</b>`}.`;
+}
+function draw(g, it, revealed) {
+  if (MODE === 'teach') { ensureTS(); return drawMeter(g, TS, false, teachSteps()[TSTEP].hl); }
+  drawMeter(g, it, revealed, {});
+}
+
+// ---------- Teach mode ----------
+function teachSteps() {
+  const st = TS, g = st.g, U = UNIT[g.kind];
+  if (g.kind === 'off') return [{ text: 'The knob is on <b>OFF</b>. Turn it to a range (tap a range on the knob or use the Range menu). Always turn the meter OFF when you finish.', hl: { knob: 1 } }];
+  if (g.kind === 'ohm') {
+    const [lo, hi, s] = ohmGap(st.t), base = OHM_LBL.filter(v => v <= st.t + 1e-9).pop(), n = Math.round((st.t - base) / s), v = st.t * g.r;
+    return [
+      { text: `The knob is on <b>Ω ${g.lbl}</b> (ohms, resistance). The meter's own battery pushes a small current through the part. <b class="r">Power OFF first: never measure resistance in a live circuit.</b>`, hl: { knob: 1 } },
+      { text: 'Zero it: touch the two probes together and turn <b>0Ω ADJ</b> until the needle sits exactly on <b>0 at the right</b>. Do this again every time you change the Ω range.', hl: { zero: 1, arc: 'ohm' } },
+      { text: 'Read the <b>green Ω arc</b> at the top. It runs <b>backward</b>: 0 on the right, ∞ (no connection) on the left. The lines are <b>not evenly spaced</b>; they crowd together toward ∞.', hl: { arc: 'ohm' } },
+      { text: 'Look straight at the needle: its mirror image should hide right behind it (no grey copy showing).', hl: { arc: 'ohm', mirror: 1 } },
+      { text: `Find the numbers on each side of the needle: between <b>${lo}</b> and <b>${hi}</b> each line is worth <b>${s}</b>. The needle is ${n} line${n === 1 ? '' : 's'} past <b class="b">${base}</b> (counting right to left), so the arc reads <b class="r">${fmtN(st.t)}</b>.`, hl: { arc: 'ohm', lines: 1 } },
+      { text: `Multiply by the range: ${fmtN(st.t)} × ${fmtN(g.r)} = <b>${fmtN(v)} Ω</b>${v >= 1000 ? ` (${fmtN(v / 1000)} kΩ)` : ''}.`, hl: { arc: 'ohm', lines: 1 } },
+    ];
+  }
+  const R0 = rowOf(g), lv = R0.row / 50, base = Math.floor(st.d / 10 + 1e-9) * 10, n = st.d - base, rr = st.d * lv, v = valueOf(st);
+  const arcName = R0.arc === 'ac' ? '<b style="color:#c62828">red AC V arc</b>' : '<b>black DC V·mA arc</b>';
+  const what = g.kind === 'dcma' ? 'current (milliamps)' : 'voltage';
+  return [
+    { text: `The knob is on <b>${rangeName(g)}</b>. That is the most this range can show: with the needle all the way right, the ${what} is ${g.r} ${U}. (Not sure how big it is? Start on the highest range and turn down.)`, hl: { knob: 1 } },
+    { text: `Read the ${arcName}. Its lines are evenly spaced. The green Ω arc on top is only for ohms.`, hl: { arc: R0.arc } },
+    { text: R0.arc === 'ac' ? `Use the red 0–10 numbers, then ${R0.k === 1 ? 'read them as they are' : kTxt(R0.k)} for the ${g.r} V range.` : R0.k === 1 ? `Use the <b>0–${R0.row}</b> number row: it ends at ${g.r}, the same as the range, so read it as it is.` : `Use the number row that goes with the range: the <b>0–${R0.row}</b> row, then ${kTxt(R0.k)}` + (R0.k === 1 ? ' (that row ends at the range).' : `, because ${R0.row} ${kTxt(R0.k)} = ${g.r}.`), hl: { arc: R0.arc, row: 1 } },
+    { text: `One small line on the 0–${R0.row} row = ${R0.row} ÷ 50 = <b>${fmtN(lv)}</b>. Halfway between two lines is half of that.`, hl: { arc: R0.arc, row: 1 } },
+    { text: 'Look straight at the needle: its mirror image should hide right behind it. Try the <b>Parallax</b> button to see the wrong (side) view.', hl: { arc: R0.arc, mirror: 1 } },
+    { text: `The needle is <b>${fmtN(n)} line${n === 1 ? '' : 's'}</b> past <b class="b">${fmtN(base * lv)}</b>: ${fmtN(base * lv)} + ${fmtN(n)} × ${fmtN(lv)} = <b class="r">${fmtN(rr)}</b> on the row.`, hl: { arc: R0.arc, row: 1, lines: 1 } },
+    { text: (R0.k === 1 ? `The row matches the range, so the reading is ` : `Fit it to the range: ${fmtN(rr)} ${kTxt(R0.k)} = `) + `<b>${fmtN(v)} ${U}</b>${g.kind === 'acv' ? ' AC' : g.kind === 'dcma' ? ' DC' : ' DC'}.`, hl: { arc: R0.arc, row: 1, lines: 1 } },
+  ];
+}
+function randTeach(kind) {
+  const ids = RANGES.filter(x => x.kind !== 'off' && x.id !== 'o10k' && (!kind || x.kind === kind)).map(x => x.id);
+  const g = RG(H.pick(ids));
+  return g.kind === 'ohm' ? { g, t: H.pick([1.5, 3.5, 7, 12, 16, 25, 35, 45, 70, 150, 300]) } : { g, d: rint(3, 47) + (Math.random() < .25 ? .5 : 0) };
+}
+function ensureTS() { if (!TS) { TS = randTeach(LEVEL === 3 ? 'ohm' : LEVEL === 2 ? 'dcma' : 'dcv'); TS0 = { id: TS.g.id, d: TS.d, t: TS.t }; } }
+function teachShow() {
+  const steps = teachSteps(); TSTEP = Math.min(TSTEP, steps.length - 1);
+  $('teachStep').innerHTML = steps[TSTEP].text;
+  $('tStepNo').textContent = `Step ${TSTEP + 1} of ${steps.length}`;
+  $('tBack').disabled = TSTEP === 0; $('tNext').disabled = TSTEP === steps.length - 1;
+  $('tRange').value = TS.g.id;
+  $('tLabels').setAttribute('aria-pressed', String(LABELS));
+  $('rangeChip').textContent = 'Range: ' + rangeName(TS.g);
+  API.redraw();
+}
+function setTeachRange(id) {
+  const g = RG(id), old = TS.g; TS.g = g;
+  if (g.kind === 'ohm' && TS.t === undefined) TS.t = 16;
+  if (g.kind !== 'ohm' && g.kind !== 'off' && TS.d === undefined) TS.d = 23;
+  if (g.kind !== old.kind) TSTEP = 0;
+  teachShow();
+}
+function teachNudge(dir) {          // DC/AC: half a line; Ω: next line (left = more ohms)
+  if (TS.g.kind === 'ohm') { const i = OHM_TICKS.indexOf(TS.t), j = Math.max(1, Math.min(OHM_TICKS.length - 1, i - dir)); TS.t = OHM_TICKS[j]; }
+  else if (TS.g.kind !== 'off') TS.d = Math.max(0, Math.min(50, TS.d + dir * .5));
+  teachShow();
+}
+let nDrag = null;
+function needleDown(e) {
+  e.stopPropagation(); e.preventDefault();
+  nDrag = e.pointerId; window.addEventListener('pointermove', needleMove); window.addEventListener('pointerup', needleUp); window.addEventListener('pointercancel', needleUp);
+}
+function needleMove(e) {
+  if (e.pointerId !== nDrag) return;
+  const svg = $('stage'), pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+  const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+  const a = Math.max(-SW, Math.min(SW, Math.atan2(p.x, -p.y) * 180 / Math.PI)), f = (a + SW) / (2 * SW);
+  if (TS.g.kind === 'ohm') { let best = OHM_TICKS[1], bd = 9; OHM_TICKS.slice(1).forEach(t => { const dd = Math.abs(OHM_F(t) - f); if (dd < bd) { bd = dd; best = t; } }); TS.t = best; }
+  else if (TS.g.kind !== 'off') TS.d = Math.round(f * 100) / 2;
+  teachShow();
+}
+function needleUp(e) { if (e.pointerId !== nDrag) return; nDrag = null; window.removeEventListener('pointermove', needleMove); window.removeEventListener('pointerup', needleUp); window.removeEventListener('pointercancel', needleUp); }
+
+// ---------- modes, levels, Reset, Parallax ----------
+let API;
+function showLevel() {
+  MLabLevels.paint(LEVEL);
+  document.querySelectorAll('[data-level]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.level === LEVEL)));
+  window.MLabToolSuffix = 'Level ' + MLabLevels.label(LEVEL) + (LEVEL === 1 ? ' · DC volts' : LEVEL === 2 ? ' · DC volts and milliamps' : ' · ohms');
+}
+function setMode(m) {
+  MODE = m;
+  document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === m)));
+  ['testCard', 'objectSel', 'scoreChip'].forEach(id => $(id).classList.toggle('hidden', m === 'teach'));
+  $('teachCard').classList.toggle('hidden', m !== 'teach');
+  try { const q = new URLSearchParams(location.search); if (m === 'teach') q.set('mode', 'teach'); else q.delete('mode'); q.set('level', MLabLevels.param(LEVEL)); history.replaceState(null, '', '?' + q.toString()); } catch (e) {}
+  PARA = false; paraPaint();
+  if (m === 'teach') {
+    ensureTS();
+    teachShow(); API.preset('whole');
+  } else { API.loadItem(API.R.idx); API.preset('whole'); }
+}
+function setLevel(n) {
+  LEVEL = n; showLevel();
+  try { const q = new URLSearchParams(location.search); q.set('level', MLabLevels.param(n)); history.replaceState(null, '', '?' + q.toString()); } catch (e) {}
+  if (MODE === 'teach') { TS = randTeach(n === 3 ? 'ohm' : n === 2 ? 'dcma' : 'dcv'); TS0 = { id: TS.g.id, d: TS.d, t: TS.t }; TSTEP = 0; teachShow(); API.preset('whole'); }
+  else API.newRound();
+}
+function paraPaint() { $('paraBtn').setAttribute('aria-pressed', String(PARA)); }
+$('paraBtn').onclick = () => {
+  PARA = !PARA; paraPaint(); API.redraw();
+  if (MODE === 'test') { const f = $('feedback'); if (PARA) { f.textContent = 'Eye to the side: the needle and its mirror image do not line up, so the needle seems to point at a different line. Turn Parallax off to read it straight on.'; f.className = ''; } else if (!f.className) f.textContent = ''; }
+};
+$('resetBtn').onclick = () => {
+  PARA = false; paraPaint();
+  { const f = $('feedback'); if (f.textContent.startsWith('Eye to the side')) f.textContent = ''; }
+  if (MODE === 'teach' && TS0) { TS = { g: RG(TS0.id), d: TS0.d, t: TS0.t }; TSTEP = 0; teachShow(); }
+  else API.redraw();
+  API.preset('whole');
+};
+document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => setMode(b.dataset.mode));
+$('tRange').innerHTML = RANGES.filter(x => x.kind !== 'off').map(x => `<option value="${x.id}">${rangeName(x)}</option>`).join('') + '<option value="off">OFF</option>';
+$('tRange').onchange = e => setTeachRange(e.target.value);
+$('tLeft').onclick = () => teachNudge(-1); $('tRight').onclick = () => teachNudge(1);
+$('tNext').onclick = () => { TSTEP++; teachShow(); };
+$('tBack').onclick = () => { TSTEP = Math.max(0, TSTEP - 1); teachShow(); };
+$('tLabels').onclick = () => { LABELS = !LABELS; teachShow(); API.preset('whole'); };
+$('tNew').onclick = () => { TS = randTeach(); TS0 = { id: TS.g.id, d: TS.d, t: TS.t }; TSTEP = 0; teachShow(); API.preset('whole'); };
+
+showLevel();
+MLab.start({ views, makeRound, draw, parse, hint, format, breakdown,
+  unit: it => UNIT[it.g.kind], inputmode: 'decimal',
+  keys: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '.', 'k', '⌫'],
+  onItem(it) {
+    PARA = false; paraPaint();
+    $('rangeChip').textContent = 'Range: ' + rangeName(it.g);
+    $('task').innerHTML = `Question ${API ? API.R.idx + 1 : 1} of 10: knob on <b>${rangeName(it.g)}</b> <small>— ${it.ask}</small>`;
+    document.querySelectorAll('#keypad [data-k="k"]').forEach(b => b.classList.toggle('hidden', it.g.kind !== 'ohm'));
+    setTimeout(() => { if (MODE === 'test' && API) API.preset('whole'); }, 0);   // every question opens on the whole meter
+  },
+  setup(api) { API = api; document.querySelectorAll('[data-level]').forEach(b => b.onclick = () => setLevel(+b.dataset.level)); },
+  roundDone(items, el) {
+    const score = items.reduce((s, it) => s + it.points, 0), hints = items.some(it => it.hinted);
+    if (el.querySelector('.nextLevel') || LEVEL >= 3) return;
+    if (score >= 8 && !hints) { const b = document.createElement('button'); b.className = 'nextLevel'; b.textContent = 'Go to Level ' + MLabLevels.label(LEVEL + 1) + ' ▶';
+      b.style.cssText = 'background:#16a34a;border-color:#15803d;color:#fff;font-weight:700;margin-left:6px'; b.onclick = () => setLevel(LEVEL + 1); el.append(b); }
+    else { const sp = document.createElement('span'); sp.className = 'nextLevel'; sp.textContent = ' Score 8 or more with no hints to unlock Level ' + MLabLevels.label(LEVEL + 1) + '.'; el.append(sp); }
+  },
+});
+setMode(MODE);
+</script>
+<script src="../common/menu.js?v=3"></script>
+<script>
+// until menu.js lists this tool (see the REGISTER file): add it to the tool menu and select it
+(function () { const sel = document.getElementById('toolNav'); if (!sel || [...sel.options].some(o => o.value.includes('multimeter'))) return;
+  const o = document.createElement('option'); o.value = '../multimeter/'; o.textContent = 'Analog multimeter · Levels 9–10+'; o.selected = true;
+  const tr = [...sel.options].find(x => x.value.includes('#trades')); sel.insertBefore(o, tr || null); sel.value = o.value; })();
+</script>
+</body>
+</html>

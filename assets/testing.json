@@ -1,5 +1,12 @@
 [
   {
+    "id": "multimeter-v1",
+    "date": "Nov 28",
+    "title": "Analog multimeter: read the needle (Teach and Test)",
+    "url": "/measurement/multimeter/?mode=teach",
+    "note": "Level 9 DC volts, Level 10 volts + milliamps, Level 10+ ohms (backwards scale × range). Teach mode steps, Part names, drag the needle, Parallax button, Reset."
+  },
+  {
     "id": "c3-demos",
     "date": "Nov 28",
     "title": "Construct 3: play the finished game first (6 demos)",

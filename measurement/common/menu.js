@@ -21,6 +21,7 @@
     ['measuring-cup', 'Measuring cup · Levels 7–10++', []],
     ['micrometer', 'Micrometer · Levels 10–10+', []],
     ['vernier-caliper', 'Vernier caliper · Levels 9–10+', ['vernier-caliper-002', 'vernier-caliper-inch']],
+    ['multimeter', 'Analog multimeter · Levels 9–10+', []],
   ];
   const sel = document.getElementById('toolNav') || document.getElementById('instrument');
   if (!sel) return;
