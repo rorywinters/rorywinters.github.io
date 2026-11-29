@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- MEASUREMENT LAB - MICROMETER - V1 -->
+<!-- MEASUREMENT LAB - MICROMETER - V3 (V2 thimble numbers; V3 Show reading: live reading under the thimble, 0 points while on) -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -172,7 +172,7 @@ footer{font-size:.78rem;color:var(--muted);padding:0 12px 10px;max-width:1400px;
     </details>
   </div>
 </main>
-<footer id="foot">V2 · Outside micrometer. Level 10: metric 0–25 mm, reads to 0.01 mm. Level 10+: inch 0–1 in, reads to 0.001 in. The spindle opening is never shown as a number until you answer.</footer>
+<footer id="foot">V2 · Outside micrometer. Level 10: metric 0–25 mm, reads to 0.01 mm. Level 10+: inch 0–1 in, reads to 0.001 in. The spindle opening is never shown as a number until you answer, unless you turn on Show reading (teaching help, 0 points).</footer>
 <script src="../common/levels.js?v=5"></script>
 <script>
 // ---- level, tool menu, session info (set before session.js loads) ----
@@ -182,7 +182,8 @@ document.getElementById('toolNav').innerHTML = [['ruler','Ruler · Levels 7–9'
 window.MLabToolSuffix = window.MLabLevel === 2 ? 'Level ' + MLabLevels.label(2) + ' · inch 0.001 in' : 'Level ' + MLabLevels.label(1) + ' · metric 0.01 mm';
 if (window.MLabLevel === 1) window.MLabNext = { url: MLabLevels.query(2), label: 'Go to Level ' + MLabLevels.label(2) + ' ▶' };
 </script>
-<script src="../common/session.js?v=4"></script>
+<script src="../common/liveread.js?v=1"></script>
+<script src="../common/session.js?v=5"></script>
 <script>
 // ==========================================================
 //  MEASUREMENT LAB - MICROMETER - V1
@@ -449,7 +450,7 @@ function newRound(){
 function fillSelect(){
   const sel=$('objectSel'); sel.replaceChildren();
   R.items.forEach((it,i)=>{const o=document.createElement('option');o.value=i;
-    o.textContent=`${i+1}. ${it.obj.name}${it.hinted?' (hint)':it.state==='todo'?'':it.points>0?' ✓':' ✗'}`;sel.append(o)});
+    o.textContent=`${i+1}. ${it.obj.name}${it.hinted?' (hint)':it.shown?' (reading shown)':it.state==='todo'?'':it.points>0?' ✓':' ✗'}`;sel.append(o)});
   sel.value = R.idx;
   const score = R.items.reduce((s,it)=>s+it.points,0);
   $('scoreChip').textContent = `Score ${score} / ${R.items.length}`;
@@ -469,6 +470,7 @@ function loadItem(i){
   $('check').disabled = it.state!=='todo'; $('next').disabled = it.state==='todo'; if(it.state==='todo') setTimeout(()=>{ try{ $('answer').focus({preventScroll:true}); }catch(e){} },0);   // cursor waits in the answer box
   if(it.state==='todo' && !it.hinted) $('breakdown').classList.add('hidden'); else showBreakdown(it);
   hintState(it);
+  MLabLive.mark(LIVE, it);   // Show reading on = this object scores 0
   fillSelect();
   preset(view==='free' ? 'whole' : view);
 }
@@ -486,8 +488,8 @@ function check(){
   it.tries++;
   const a = Math.round(Number(raw)*CFG.cntPer), t = it.size;
   if(a===t){
-    it.points = it.hinted ? 0 : it.tries===1 ? 1 : 0.5; it.state='done';
-    if(it.hinted) setFeedback(`✓ Correct — ${raw} ${CFG.unit} (hint used: 0 points).`, 'good'); else setFeedback(it.tries===1 ? `✓ Correct — ${raw} ${CFG.unit}.` : `✓ Correct on the second try — ${raw} ${CFG.unit} (½ point).`, 'good');
+    it.points = (it.hinted||it.shown) ? 0 : it.tries===1 ? 1 : 0.5; it.state='done';
+    if(it.hinted) setFeedback(`✓ Correct — ${raw} ${CFG.unit} (hint used: 0 points).`, 'good'); else if(it.shown) setFeedback(`✓ Correct — ${raw} ${CFG.unit} (reading shown: 0 points).`, 'good'); else setFeedback(it.tries===1 ? `✓ Correct — ${raw} ${CFG.unit}.` : `✓ Correct on the second try — ${raw} ${CFG.unit} (½ point).`, 'good');
     finishItem(it);
   } else if(it.tries===1){
     setFeedback('Not quite. ' + hintFor(a, t) + ' Try once more.', 'bad');
@@ -547,12 +549,12 @@ function showBreakdown(it){
 }
 function showSummary(){
   const score = R.items.reduce((s,it)=>s+it.points,0);
-  const nh = R.items.filter(x=>x.hinted).length;
-  $('summary').innerHTML = `<b>Round complete: ${score} / ${R.items.length}.</b>${nh ? ` ${nh} hint${nh>1?'s':''} used. When you're ready, do a round with no hints for your certificate.` : ' No hints used.'} <button id="again" class="primary">New round (new sizes)</button>`;
+  const nh = R.items.filter(x=>x.hinted||x.shown).length;
+  $('summary').innerHTML = `<b>Round complete: ${score} / ${R.items.length}.</b>${nh ? ` ${nh} object${nh>1?'s':''} used a hint or Show reading. When you're ready, do a round with neither for your certificate.` : ' No hints used.'} <button id="again" class="primary">New round (new sizes)</button>`;
   $('summary').classList.remove('hidden');
   $('again').onclick = newRound;
   if (window.MLabSession) MLabSession.roundDone(R.items, $('summary'));
-  const N = window.MLabNext, anyHint = R.items.some(x=>x.hinted);
+  const N = window.MLabNext, anyHint = R.items.some(x=>x.hinted||x.shown);
   if (N && !$('summary').querySelector('.nextLevel')) { const b = document.createElement(score>=8 && !anyHint ? 'button' : 'span'); b.className='nextLevel';
     if (score>=8 && !anyHint) { b.textContent = N.label; b.style.cssText='background:#16a34a;border-color:#15803d;color:#fff;font-weight:700;margin-left:6px'; b.onclick=()=>{location.href=N.url;}; }
     else b.textContent = ' Score 8 or more with no hints to unlock the next level.';
@@ -610,6 +612,15 @@ window.__ML = {
     return { reading: fmt(sleeve + best), sleeveCnt: sleeve, thimbleLine: best, lineOffDatum: bestY, lineStartGap: wpt(thimble, start.x, 0).x - te };
   }
 };
+
+// ---------- Show reading (teaching help): live reading on the tool; objects worked on while it is on score 0 ----------
+const LIVE = MLabLive({ stage: svg, after: $('hintBtn'),
+  read(){ const o=S.open;
+    if(LEVEL===1){ const mm=Math.floor(o/100), half=(o%100)>=50, th=o%50, sl=mm+(half?0.5:0); return { big: fmt(o)+' mm', small: `sleeve ${sl.toFixed(1)} + thimble ${(th/100).toFixed(2)}` }; }
+    const n=Math.floor(o/100), k=Math.floor((o%100)/25), th=o%25; return { big: fmt(o)+' in', small: `sleeve ${(n/10).toFixed(3)} + ${k} × 0.025 + thimble ${(th/1000).toFixed(3)}` }; },
+  anchor(){ return { x: TE()+110, y: RT+6 }; },   // under the thimble
+  offSide: 'left',   // Scale close-up: bottom-left, so the thimble numbers stay clear
+  onTurnOn(){ if (MLabLive.mark(LIVE, cur())) { fillSelect(); setFeedback('Reading shown: this object now scores 0. Turn Show reading off before the next object to earn points.', ''); } } });
 
 newRound();
 })();

@@ -68,8 +68,9 @@
 </main>
 <footer>V2 · Two kinds of kitchen measuring cup with red printed markings: a straight-sided glass cup (1, 2 or 4 cups) and a 2-cup / 500 mL kitchen jug with sloped sides (its lines get closer together near the top). Level 7: METRIC side (50 mL lines). Level 10: CUPS side (fractions). Level 10+: OZ side. Level 10++: mL and cups mixed, the unit changes from question to question. 1 cup = 8 US fl oz = 236.6 mL. The reading is never shown until you answer.</footer>
 <script src="../common/levels.js?v=5"></script>
-<script src="../common/session.js?v=4"></script>
-<script src="../common/lab.js?v=18"></script>
+<script src="../common/session.js?v=5"></script>
+<script src="../common/liveread.js?v=1"></script>
+<script src="../common/lab.js?v=19"></script>
 <script>
 // ==========================================================
 //  MEASUREMENT LAB - MEASURING CUP - V2 (levels)
@@ -334,7 +335,7 @@ MLab.start({ views, makeRound, draw, parse, hint, format, breakdown, onItem,
     document.querySelectorAll('[data-level]').forEach(b => b.onclick = () => setLevel(+b.dataset.level));
     document.querySelectorAll('[data-cup]').forEach(b => b.onclick = () => setCup(b.dataset.cup)); },
   roundDone(items, el) {
-    const score = items.reduce((s, it) => s + it.points, 0), hints = items.some(it => it.hinted);
+    const score = items.reduce((s, it) => s + it.points, 0), hints = items.some(it => it.hinted || it.shown);
     if (el.querySelector('.nextLevel') || LEVEL >= 4) return;
     const nx = LEVEL + 1;
     if (score >= 8 && !hints) { const b = document.createElement('button'); b.className = 'nextLevel'; b.textContent = `Go to Level ${MLabLevels.label(nx)} ▶`;

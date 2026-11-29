@@ -102,8 +102,9 @@
 </main>
 <footer>V1 · Analog (needle) multimeter, original drawing. Level 9: DC volts. Level 10: DC volts and milliamps. Level 10+: ohms with a range multiplier. Teach mode for the projector. The reading is never shown until you answer.</footer>
 <script src="../common/levels.js?v=5"></script>
-<script src="../common/session.js?v=4"></script>
-<script src="../common/lab.js?v=18"></script>
+<script src="../common/session.js?v=5"></script>
+<script src="../common/liveread.js?v=1"></script>
+<script src="../common/lab.js?v=19"></script>
 <script>
 // ==========================================================
 //  MEASUREMENT LAB - ANALOG MULTIMETER - V1
@@ -525,7 +526,7 @@ MLab.start({ views, makeRound, draw, parse, hint, format, breakdown,
   },
   setup(api) { API = api; document.querySelectorAll('[data-level]').forEach(b => b.onclick = () => setLevel(+b.dataset.level)); },
   roundDone(items, el) {
-    const score = items.reduce((s, it) => s + it.points, 0), hints = items.some(it => it.hinted);
+    const score = items.reduce((s, it) => s + it.points, 0), hints = items.some(it => it.hinted || it.shown);
     if (el.querySelector('.nextLevel') || LEVEL >= 3) return;
     if (score >= 8 && !hints) { const b = document.createElement('button'); b.className = 'nextLevel'; b.textContent = 'Go to Level ' + MLabLevels.label(LEVEL + 1) + ' ▶';
       b.style.cssText = 'background:#16a34a;border-color:#15803d;color:#fff;font-weight:700;margin-left:6px'; b.onclick = () => setLevel(LEVEL + 1); el.append(b); }

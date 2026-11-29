@@ -1,5 +1,6 @@
 // ==========================================================
 //  MEASUREMENT LAB - SESSION LOG + CERTIFICATE - V3
+//  V4: objects done with Show reading on count as hint objects (0 points).
 //  V3: the student chooses to include or leave out rounds where hints
 //  were used ("Include rounds where I used hints"). The certificate says
 //  which choice was made, so a teacher can tell.
@@ -80,7 +81,7 @@ function roundDone(items, summaryEl) {
     items.__mlLogged = true;
     const s = load();
     s.rounds.push({ tool: toolName(), score: items.reduce((a, it) => a + (it.points || 0), 0), total: items.length,
-      first: items.filter(it => it.points === 1).length, hints: items.filter(it => it.hinted).length, time: Date.now() });
+      first: items.filter(it => it.points === 1).length, hints: items.filter(it => it.hinted || it.shown).length, time: Date.now() });
     save(s); updateTop();
   }
   if (summaryEl && !summaryEl.querySelector('.ml-finish')) {
@@ -185,7 +186,7 @@ function makePNG(name, s, out, incl = true) {
   g.strokeStyle = incl ? '#1f5fa8' : '#b45309'; g.lineWidth = 2; g.strokeRect(W / 2 - cw / 2, yS + 18, cw, 40);
   g.fillStyle = incl ? '#1f4f8a' : '#8a3d06'; g.fillText(choice, W / 2, yS + 46);
   g.fillStyle = '#5a6b78'; g.font = `22px ${F}`;
-  g.fillText(`Rounds with no hints: ${clean} of ${all.length} this session  ·  Score: 1 point first try, ½ point second try, 0 with a hint.`, W / 2, yS + 92);
+  g.fillText(`Rounds with no hints: ${clean} of ${all.length} this session  ·  Score: 1 point first try, ½ point second try, 0 with a hint or Show reading.`, W / 2, yS + 92);
   g.fillText('rorywinters.github.io/measurement · Winters Innovative Solutions', W / 2, H - 70);
   // show + download
   c.toBlob(blob => {

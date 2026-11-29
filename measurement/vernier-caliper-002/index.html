@@ -166,11 +166,12 @@ footer{font-size:.78rem;color:var(--muted);padding:0 12px 10px;max-width:1400px;
     </details>
   </div>
 </main>
-<footer>V1 (0.02 mm) · Level 10 · built from the V6 0.1 mm caliper. Metric 0.02 mm vernier, outside measurements only. The jaw opening is never shown as a number until you answer.</footer>
+<footer>V1 (0.02 mm) · Level 10 · built from the V6 0.1 mm caliper. Metric 0.02 mm vernier, outside measurements only. The jaw opening is never shown as a number until you answer, unless you turn on Show reading (teaching help, 0 points).</footer>
 
 <script>window.MLabToolSuffix = 'Level 10 · 0.02 mm'; window.MLabNext = { url: '../vernier-caliper-inch/', label: 'Go to Level 10+ ▶' };</script>
 <script src="../common/levels.js?v=5"></script>
-<script src="../common/session.js?v=4"></script>
+<script src="../common/liveread.js?v=1"></script>
+<script src="../common/session.js?v=5"></script>
 <script>
 'use strict';
 (() => {
@@ -381,7 +382,7 @@ function newRound(){
 function fillSelect(){
   const sel=$('objectSel'); sel.replaceChildren();
   R.items.forEach((it,i)=>{const o=document.createElement('option');o.value=i;
-    o.textContent=`${i+1}. ${it.obj.name}${it.hinted?' (hint)':it.state==='todo'?'':it.points>0?' ✓':' ✗'}`;sel.append(o)});
+    o.textContent=`${i+1}. ${it.obj.name}${it.hinted?' (hint)':it.shown?' (reading shown)':it.state==='todo'?'':it.points>0?' ✓':' ✗'}`;sel.append(o)});
   sel.value = R.idx;
   const score = R.items.reduce((s,it)=>s+it.points,0);
   $('scoreChip').textContent = `Score ${score} / ${R.items.length}`;
@@ -399,6 +400,7 @@ function loadItem(i){
   $('check').disabled = it.state!=='todo'; $('next').disabled = it.state==='todo'; if(it.state==='todo') setTimeout(()=>{ try{ $('answer').focus({preventScroll:true}); }catch(e){} },0);   // cursor waits in the answer box
   if(it.state==='todo' && !it.hinted) $('breakdown').classList.add('hidden'); else showBreakdown(it);
   hintState(it);
+  MLabLive.mark(LIVE, it);   // Show reading on = this object scores 0
   fillSelect();
   preset(view==='free' ? 'whole' : view);
 }
@@ -417,8 +419,8 @@ function check(){
   it.tries++;
   const ans10 = Math.round(Number(raw)*100), true10 = Math.round(it.size*100);   // hundredths of a mm
   if(ans10===true10){
-    it.points = it.hinted ? 0 : it.tries===1 ? 1 : 0.5; it.state='done';
-    if(it.hinted) setFeedback(`✓ Correct — ${raw} mm (hint used: 0 points).`, 'good'); else setFeedback(it.tries===1 ? `✓ Correct — ${raw} mm.` : `✓ Correct on the second try — ${raw} mm (½ point).`, 'good');
+    it.points = (it.hinted||it.shown) ? 0 : it.tries===1 ? 1 : 0.5; it.state='done';
+    if(it.hinted) setFeedback(`✓ Correct — ${raw} mm (hint used: 0 points).`, 'good'); else if(it.shown) setFeedback(`✓ Correct — ${raw} mm (reading shown: 0 points).`, 'good'); else setFeedback(it.tries===1 ? `✓ Correct — ${raw} mm.` : `✓ Correct on the second try — ${raw} mm (½ point).`, 'good');
     finishItem(it);
   } else if(it.tries===1){
     const hint = Math.floor(ans10/100)!==Math.floor(true10/100)
@@ -455,12 +457,12 @@ function showBreakdown(it){
 }
 function showSummary(){
   const score = R.items.reduce((s,it)=>s+it.points,0);
-  const nh = R.items.filter(x=>x.hinted).length;
-  $('summary').innerHTML = `<b>Round complete: ${score} / ${R.items.length}.</b>${nh ? ` ${nh} hint${nh>1?'s':''} used. When you're ready, do a round with no hints for your certificate.` : ' No hints used.'} <button id="again" class="primary">New round (new sizes)</button>`;
+  const nh = R.items.filter(x=>x.hinted||x.shown).length;
+  $('summary').innerHTML = `<b>Round complete: ${score} / ${R.items.length}.</b>${nh ? ` ${nh} object${nh>1?'s':''} used a hint or Show reading. When you're ready, do a round with neither for your certificate.` : ' No hints used.'} <button id="again" class="primary">New round (new sizes)</button>`;
   $('summary').classList.remove('hidden');
   $('again').onclick = newRound;
   if (window.MLabSession) MLabSession.roundDone(R.items, $('summary'));   // log it for the certificate
-  const N = window.MLabNext, sc = R.items.reduce((a,x)=>a+x.points,0), anyHint = R.items.some(x=>x.hinted);   // next level offer
+  const N = window.MLabNext, sc = R.items.reduce((a,x)=>a+x.points,0), anyHint = R.items.some(x=>x.hinted||x.shown);   // next level offer
   if (N && !$('summary').querySelector('.nextLevel')) { const b = document.createElement(sc>=8 && !anyHint ? 'button' : 'span'); b.className='nextLevel';
     if (sc>=8 && !anyHint) { b.textContent = N.label; b.style.cssText='background:#16a34a;border-color:#15803d;color:#fff;font-weight:700;margin-left:6px'; b.onclick=()=>{location.href=N.url;}; }
     else b.textContent = ' Score 8 or more with no hints to unlock the next level.';
@@ -504,6 +506,12 @@ window.__ML = {
     return { reading: whole + best/50, bestLine: best, bestDiffMm: diffs[best]/U, nextDiffMm: sorted[1]/U, vernierSpanMm:(vx[50]-vx[0])/U, gapEdge: vTicks[0].y1.baseVal.value - EDGE };
   }
 };
+
+// ---------- Show reading (teaching help): live reading on the tool; objects worked on while it is on score 0 ----------
+const LIVE = MLabLive({ stage: svg, after: $('hintBtn'),
+  read(){ const t=Math.round(S.open*50); return { big: (t/50).toFixed(2)+' mm', small: `main ${Math.floor(t/50)} + vernier ${t%50} × 0.02` }; },
+  anchor(){ return { x: X0 + S.open*U + VDIV*VSPACE*U/2, y: PLATE_BOT+4 }; },
+  onTurnOn(){ if (MLabLive.mark(LIVE, cur())) { fillSelect(); setFeedback('Reading shown: this object now scores 0. Turn Show reading off before the next object to earn points.', ''); } } });
 
 newRound();
 })();

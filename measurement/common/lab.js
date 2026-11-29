@@ -1,5 +1,9 @@
 // ==========================================================
 //  MEASUREMENT LAB - shared practice engine - V3 (grade 7–8 tools)
+//  V12: Show reading (common/liveread.js): a live reading box on the tool for teaching.
+//  Objects worked on while it is on score 0 (it.shown), like a hint. Tools can set
+//  T.live(it) -> {big, small} for a reading that moves (riders, plunger, pour) and
+//  T.liveAnchor(it) -> {x, y} to sit the box under the part being read.
 //  V10: the cursor starts in the answer box on every new question (also after Next).
 //  V11: fraction entry: a one-digit top number jumps to the bottom box by itself (a 1 after a short pause).
 //  V9: opt-in uncertainty (± notation) for the Grade 10 levels.
@@ -248,7 +252,7 @@ function start(T) {
   function fillSelect() {
     const sel = $('objectSel'); sel.replaceChildren();
     R.items.forEach((it, i) => { const o = document.createElement('option'); o.value = i;
-      o.textContent = `${i + 1}. ${it.name}${it.hinted ? ' (hint)' : it.state === 'todo' ? '' : it.points > 0 ? ' ✓' : ' ✗'}`; sel.append(o); });
+      o.textContent = `${i + 1}. ${it.name}${it.hinted ? ' (hint)' : it.shown ? ' (reading shown)' : it.state === 'todo' ? '' : it.points > 0 ? ' ✓' : ' ✗'}`; sel.append(o); });
     sel.value = R.idx;
     const score = R.items.reduce((s, it) => s + it.points, 0);
     $('scoreChip').textContent = `Score ${score} / ${R.items.length}`;
@@ -273,6 +277,7 @@ function start(T) {
     $('check').disabled = it.state !== 'todo'; $('next').disabled = it.state === 'todo';
     if (it.state === 'todo' && !it.hinted) $('breakdown').classList.add('hidden'); else showBreakdown(it);
     hintState(it);
+    if (window.MLabLive) MLabLive.mark(LIVE, it);   // Show reading on = this object scores 0
     fillSelect();
     // tools where objects may be off 0 always open a new question zoomed out (whole view), so the view never gives it away
     preset(T.align && it.state === 'todo' ? HOME.id : view === 'free' ? HOME.id : view);
@@ -307,7 +312,7 @@ function start(T) {
     if (p.fmt && p.key === wantNow && pmOk) {           // right value, wrong format
       const how = T.fmtHow ? T.fmtHow(p.fmt, it) : p.fmt === 'decimal' ? 'as a fraction, not a decimal' : 'as a decimal, not a fraction';   // tools can word this themselves
       if (!it.fmtWarned) { it.fmtWarned = true; return setFeedback(`Right value, wrong format. Write it ${how}. Try again.`, 'bad'); }
-      it.tries++; it.points = it.hinted ? 0 : 0.5; it.state = 'done';
+      it.tries++; it.points = (it.hinted || it.shown) ? 0 : 0.5; it.state = 'done';
       setFeedback(`Right value, but still not in the right format: ½ point. Written correctly: ${FT(it)}.`, 'bad');
       return finish(it);
     }
@@ -315,8 +320,8 @@ function start(T) {
     it.tries++;
     const want = T.key ? T.key(it) : it.key;
     if (p.key === want && pmOk) {
-      it.points = it.hinted ? 0 : it.tries === 1 ? 1 : 0.5; it.state = 'done';
-      if (it.hinted) setFeedback(`✓ Correct — ${FT(it)} (hint used: 0 points).`, 'good'); else setFeedback(it.tries === 1 ? `✓ Correct — ${FT(it)}.` : `✓ Correct on the second try — ${FT(it)} (½ point).`, 'good');
+      it.points = (it.hinted || it.shown) ? 0 : it.tries === 1 ? 1 : 0.5; it.state = 'done';
+      if (it.hinted) setFeedback(`✓ Correct — ${FT(it)} (hint used: 0 points).`, 'good'); else if (it.shown) setFeedback(`✓ Correct — ${FT(it)} (reading shown: 0 points).`, 'good'); else setFeedback(it.tries === 1 ? `✓ Correct — ${FT(it)}.` : `✓ Correct on the second try — ${FT(it)} (½ point).`, 'good');
       finish(it);
     } else if (it.tries === 1) {
       const tol = !pmOk && T.pmTol && Math.abs(pv - T.pmTol(it)) < 1e-6;
@@ -343,11 +348,21 @@ function start(T) {
     S.revealed = true; redraw(); showBreakdown(it); hintState(it); fillSelect();
     setFeedback('Hint: here is how to read it. You can still answer, but this object now scores 0.', '');
   }
+  // ---------- Show reading (teaching help): live reading on the tool ----------
+  let LIVE = null;
+  if (window.MLabLive) {
+    const liveText = it => { if (T.live) { const r = T.live(it); if (r) return r; }
+      let t = FT(it); const u = T.unit(it); if (u && /^[\d\s.\/−-]+$/.test(t)) t += ' ' + u; return { big: t }; };   // add the unit only to a bare number
+    LIVE = MLabLive({ stage: svg, after: $('hintBtn') || $('check'),
+      read: () => cur() ? liveText(cur()) : null,
+      anchor: () => (T.liveAnchor && cur()) ? T.liveAnchor(cur()) : null,
+      onTurnOn() { if (MLabLive.mark(LIVE, cur())) { fillSelect(); setFeedback('Reading shown: this object now scores 0. Turn Show reading off before the next object to earn points.', ''); } } });
+  }
   if ($('hintBtn')) { $('hintBtn').onclick = useHint; $('hintBtn').title = 'Shows how to read it. Using a hint means 0 points for this object.'; }
   // tools split over two pages (window.MLabNext): 8+ with no hints offers the next level
   function offerNext(items, el) {
     const N = window.MLabNext; if (!N || el.querySelector('.nextLevel')) return;
-    const score = items.reduce((a, x) => a + x.points, 0), hints = items.some(x => x.hinted);
+    const score = items.reduce((a, x) => a + x.points, 0), hints = items.some(x => x.hinted || x.shown);
     if (score >= 8 && !hints) { const b = document.createElement('button'); b.className = 'nextLevel'; b.textContent = N.label;
       b.style.cssText = 'background:#16a34a;border-color:#15803d;color:#fff;font-weight:700;margin-left:6px'; b.onclick = () => { location.href = N.url; }; el.append(b); }
     else { const t = document.createElement('span'); t.className = 'nextLevel'; t.textContent = ' Score 8 or more with no hints to unlock the next level.'; el.append(t); }
@@ -367,8 +382,8 @@ function start(T) {
   }
   function showSummary() {
     const score = R.items.reduce((s, it) => s + it.points, 0);
-    const nh = R.items.filter(x => x.hinted).length;
-    $('summary').innerHTML = `<b>Round complete: ${score} / ${R.items.length}.</b>${nh ? ` ${nh} hint${nh > 1 ? 's' : ''} used. When you're ready, do a round with no hints for your certificate.` : ' No hints used.'} <button id="again" class="primary">New round (new sizes)</button>`;
+    const nh = R.items.filter(x => x.hinted || x.shown).length;
+    $('summary').innerHTML = `<b>Round complete: ${score} / ${R.items.length}.</b>${nh ? ` ${nh} object${nh > 1 ? 's' : ''} used a hint or Show reading. When you're ready, do a round with neither for your certificate.` : ' No hints used.'} <button id="again" class="primary">New round (new sizes)</button>`;
     $('summary').classList.remove('hidden');
     $('again').onclick = newRound;
     if (window.MLabSession) MLabSession.roundDone(R.items, $('summary'));   // log it for the certificate
@@ -408,7 +423,7 @@ function start(T) {
   // tool menu
   $('toolNav').onchange = e => { location.href = e.target.value; };
 
-  const api = { R, S, cam, preset, loadItem, check, newRound, redraw, cur, fmt: T.format };
+  const api = { live: () => LIVE, R, S, cam, preset, loadItem, check, newRound, redraw, cur, fmt: T.format };
   if (T.setup) T.setup(api);
   newRound();
   window.__ML = api;   // test hook (not shown to students)

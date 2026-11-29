@@ -55,8 +55,9 @@
 </main>
 <footer>V1 · Dial (probe) thermometer like a Cooper kitchen/lab thermometer. Level 7: °C dial, 2 °C lines. Level 10: °F outside (2 °F lines), °C inside. The reading is never shown until you answer.</footer>
 <script src="../common/levels.js?v=5"></script>
-<script src="../common/session.js?v=4"></script>
-<script src="../common/lab.js?v=18"></script>
+<script src="../common/session.js?v=5"></script>
+<script src="../common/liveread.js?v=1"></script>
+<script src="../common/lab.js?v=19"></script>
 <script>
 // ==========================================================
 //  MEASUREMENT LAB - DIAL THERMOMETER - V1 (levels)
@@ -159,7 +160,7 @@ MLab.start({ views, makeRound, draw, parse, hint, format, breakdown,
   unit: it => '°' + it.unit, inputmode: 'text', keys: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '-', '⌫'],
   setup(api) { API = api; document.querySelectorAll('[data-level]').forEach(b => b.onclick = () => setLevel(+b.dataset.level)); },
   roundDone(items, el) {
-    const score = items.reduce((s, it) => s + it.points, 0), hints = items.some(it => it.hinted);
+    const score = items.reduce((s, it) => s + it.points, 0), hints = items.some(it => it.hinted || it.shown);
     if (el.querySelector('.nextLevel') || LEVEL >= 2) return;
     if (score >= 8 && !hints) { const b = document.createElement('button'); b.className = 'nextLevel'; b.textContent = 'Go to Level ' + MLabLevels.label(2) + ' ▶';
       b.style.cssText = 'background:#16a34a;border-color:#15803d;color:#fff;font-weight:700;margin-left:6px'; b.onclick = () => setLevel(2); el.append(b); }
