@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<!-- MEASUREMENT LAB - DIGITAL SCALE - V1 (kitchen scale + lab balance: zero/tare, pour to a target) -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<title>Measurement Lab — Digital scale (V1)</title>
+<link rel="stylesheet" href="../common/lab.css?v=8">
+<style>
+.ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ctl .group button{font-weight:600}
+.ctl .bl{font-size:.75rem;color:#5a6b78;padding:0 4px;text-transform:uppercase;letter-spacing:.04em}
+#resetBtn{background:#fde68a;border:2px solid #d97706;color:#7c2d12;font-weight:700;min-height:44px;padding:6px 14px}
+#resetBtn:hover{background:#fcd34d}
+.hold{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;min-height:44px}
+.hold.on{background:#d9ecfa;border-color:#3d8fc4;box-shadow:inset 0 2px 4px rgba(0,0,0,.18)}
+#pourFast{border-color:#0f6aa6;color:#0c4a75}
+#scoopBtn{border-color:#7c3aed;color:#5b21b6}
+#stChip.ok{background:#dcf5e7;color:#0f5c37;border:1px solid #9fd8b6}
+#stChip.no{background:#fff3d6;color:#7a4b00;border:1px solid #f0d79a}
+#stChip.off{background:#e6eef5;color:#2b4456;border:1px solid #c9d6e0}
+#teachCard{line-height:1.55}
+#teachCard .tg{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+#stepText b{color:#0f6aa6}
+#stepNow{background:#fff7d6;border-left:4px solid #d97706;padding:6px 10px;border-radius:6px;margin-top:6px}
+#answer2{width:3.4em;font-size:1.15rem;padding:5px 8px;border:1px solid #9fb2c0;border-radius:8px;text-align:right;min-height:38px}
+.ulab{font-weight:700;color:#1f4f8a}
+#targetBox{font-weight:800;color:#c62828;border:2px solid #c62828;border-radius:8px;background:#fff5f5;padding:2px 10px;white-space:nowrap}
+#stage .act{cursor:pointer}
+@media (max-width:640px){.ctl .group{width:100%;justify-content:space-between;flex-wrap:nowrap}.ctl .group button{flex:1;padding:4px 3px;font-size:.9rem}.ctl .bl{display:none}#resetGroup button{min-height:46px}}
+</style>
+</head>
+<body>
+<div class="top">
+  <h1><a href="../" style="color:inherit;text-decoration:none">Measurement Lab</a></h1>
+  <select id="toolNav" class="toolnav" aria-label="Measuring tool"><option value="../digital-scale/" selected>Digital scale · Levels 7–10</option></select>
+  <select id="objectSel" aria-label="Question"></select>
+  <span class="chip" id="gradeChip">Level 7</span>
+  <span class="spacer"></span>
+  <span class="chip" id="scoreChip">Score 0 / 10</span>
+</div>
+<main>
+  <div class="stagewrap">
+    <svg id="stage" role="img" aria-label="A digital scale on a counter, with a container beside it and an ingredient to pour. Press ON, put the container on the platform, press TARE so the display shows 0, then hold Pour until the display reaches the target. Drag to move the view; scroll or pinch to zoom." xmlns="http://www.w3.org/2000/svg"></svg>
+    <div class="overlay l"><span id="stChip" class="status off">Scale off</span></div>
+    <div class="overlay r"><span id="zoomLbl" class="chip">×1.0</span></div>
+  </div>
+  <div class="bar">
+    <div class="group" id="views" role="group" aria-label="View"><span class="lbl">View</span></div>
+    <div class="group mode" role="group" aria-label="Mode"><span class="lbl">Mode</span><button data-mode="teach" title="Teacher demonstration on the projector: step by step, no scoring">Teach</button><button data-mode="test" title="10 questions, scored">Test</button></div>
+    <div class="group" role="group" aria-label="Level"><span class="lbl">Level</span><button data-level="1">7</button><button data-level="2">9</button><button data-level="3">10</button></div>
+    <div class="group hidden" role="group" aria-label="Scale to demonstrate" id="devGroup"><span class="lbl">Scale</span><button data-dev="kitchen"><span class="long">Kitchen scale</span><span class="short">Kitchen</span></button><button data-dev="lab1"><span class="long">Lab balance 0.1 g</span><span class="short">0.1 g</span></button><button data-dev="lab2"><span class="long">Lab balance 0.01 g</span><span class="short">0.01 g</span></button></div>
+  </div>
+  <div class="bar ctl">
+    <div class="group" role="group" aria-label="Reset" id="resetGroup"><button id="resetBtn" type="button" title="Empties the container, takes it off the scale and puts the display back to how this question started. It does not use a try.">↺ Reset</button></div>
+    <div class="group" role="group" aria-label="Scale buttons"><span class="bl">Scale</span><button id="bOn" type="button">ON/OFF</button><button id="bTare" type="button" title="Sets the display to 0 with whatever is on the scale now">TARE (zero)</button><button id="bUnit" type="button" title="Changes the unit: g, oz, lb:oz">UNIT</button><button id="bDoor" type="button" class="hidden">Door: closed</button></div>
+    <div class="group" role="group" aria-label="Container"><span class="bl">Container</span><button id="bCont" type="button">Put bowl on scale</button></div>
+    <div class="group" role="group" aria-label="Pour" id="pourGroup"><span class="bl">Pour</span><button id="pourFast" class="hold" type="button" title="Press and hold to pour quickly">Pour fast <small>(hold)</small></button><button id="pourSlow" class="hold" type="button" title="Press and hold to pour slowly">Pour slow <small>(hold)</small></button><button id="tapBtn" type="button" title="Adds a small pinch">Tap <small>(pinch)</small></button><button id="scoopBtn" type="button" title="Takes a little out with a spoon">Spoon out</button></div>
+  </div>
+  <div class="card hidden" id="teachCard">
+    <div id="teachInfo"></div>
+    <div id="stepText"></div>
+    <div class="tg"><button id="stepBtn" class="primary" type="button">Next step ▶</button><button id="stepReset" type="button">Restart steps</button><button id="newEx" type="button">New example</button></div>
+  </div>
+  <div class="card" id="testCard">
+    <div class="answer">
+      <span class="task" id="task">Question 1 of 10</span>
+      <span id="targetBox" class="hidden"></span>
+      <label for="answer2" style="position:absolute;left:-9999px">Pounds</label>
+      <input id="answer2" class="hidden" autocomplete="off" inputmode="numeric" aria-describedby="feedback"><span id="unit2" class="ulab hidden">lb</span>
+      <label for="answer" style="position:absolute;left:-9999px">Your reading</label>
+      <input id="answer" autocomplete="off" inputmode="decimal" aria-describedby="feedback">
+      <span id="unit" class="ulab"></span>
+      <button id="check" class="primary" type="button">Check</button>
+      <button id="next" disabled type="button"><span class="long">Next question</span><span class="short">Next</span> ▶</button>
+      <button id="hintBtn" type="button">Hint (0 points)</button>
+      <button id="kpToggle" aria-pressed="false" type="button">Keypad</button>
+      <span id="feedback" aria-live="polite"></span>
+    </div>
+    <div id="keypad" class="keypad hidden" style="margin-top:6px"></div>
+    <div id="breakdown" class="hidden"></div>
+    <div id="summary" class="hidden" style="margin-top:6px"></div>
+    <details style="margin-top:6px">
+      <summary>How to use a digital scale</summary>
+      <ol style="margin:6px 0 0;padding-left:20px;line-height:1.6">
+        <li><b>Goal:</b> weigh out an amount of an ingredient into a container, so the container's own mass is <em>not</em> counted. This is called <b>taring</b> (zeroing) the scale.</li>
+        <li>Press <b>ON/OFF</b>. Every segment lights up for a moment (a display test), then it shows 0. (A scale zeroes itself when it is switched on.)</li>
+        <li>Put the empty container on the platform (<b>Put … on scale</b>, or tap the container). The display now shows the container's mass.</li>
+        <li>Press <b>TARE</b>. The display goes back to 0 and <b>NET</b> lights up: from now on it only counts what you add.</li>
+        <li><b>Pour fast</b> (press and hold) until you are getting close, then <b>Pour slow</b>. Let go a little early: what is still falling lands after you stop. Then <b>Tap</b> a pinch at a time.</li>
+        <li>Too much? <b>Spoon out</b> takes a little out. Then tap back up.</li>
+        <li>Wait until the numbers stop changing (lab balances light a stable mark ○), then press <b>Check</b>. The amount must be within the ± shown with the target.</li>
+        <li><b>Forgot to tare?</b> Then the display still counts the bowl: it shows container + ingredient, so you stop too early. To find the ingredient's mass from a reading that wasn't tared, subtract: <b>reading with contents − empty container</b>.</li>
+        <li><b>UNIT</b> (kitchen scale) changes the display: g → oz → lb:oz. 1 oz ≈ 28.35 g and 16 oz = 1 lb. The mass doesn't change, only how it is shown.</li>
+        <li><b>Draft shield</b> (0.01 g balance): open the door to pour, close it to read. At 0.01 g, moving air on the pan makes the last digit wander.</li>
+        <li><b>Reset</b> empties the container, takes it off and puts the display back to how the question started. It doesn't use a try.</li>
+      </ol>
+    </details>
+  </div>
+</main>
+<footer>V1 · Level 7: kitchen scale in grams (1 g display), tare and pour to the target ± 2 g. Level 9: lab balance (0.1 g display), tare and pour ± 0.2 g, and mass-of-contents subtraction. Level 10: kitchen scale in oz and lb:oz (0.1 oz display, ± 0.1 oz), reading after a unit change, and a 0.01 g lab balance with a draft shield (± 0.02 g). 1 oz = 28.35 g, 16 oz = 1 lb.</footer>
+<script src="../common/levels.js?v=5"></script>
+<script src="../common/session.js?v=4"></script>
+<script src="../common/lab.js?v=18"></script>
+<script>
+// ==========================================================
+//  MEASUREMENT LAB - DIGITAL SCALE - V1
+//  A kitchen scale (g / oz / lb:oz, ON/OFF, TARE, UNIT) and two lab
+//  balances (0.1 g, and 0.01 g with a draft shield).
+//  Most questions are DOING: switch on, put the container on, TARE so
+//  it reads 0, then press-and-hold Pour (fast / slow), Tap for a pinch,
+//  Spoon out if too much, until the display is on the target within
+//  the level's tolerance. Reading questions: read after a UNIT change,
+//  and mass of contents from a reading that was not tared (subtract).
+//  Own engine (lab.js's H helpers only), same rules as lab.js tools:
+//  2 tries (1, then ½ point), Hint = 0 points, Enter checks / Enter
+//  again goes on, cursor in the answer box, certificate via session.js.
+//  Teach mode: step-by-step demonstration that runs the scale itself.
+//  Levels (internal 1/2/3 = labels 7/9/10).
+//  Masses are kept in grams (floats); displays count whole steps.
+// ==========================================================
+const { H } = MLab;
+const $ = id => document.getElementById(id);
+const LBL = ['7', '9', '10'];
+const lab = i => (window.MLabLevels && MLabLevels.L['digital-scale']) ? MLabLevels.label(i) : LBL[i - 1];
+const GOZ = 28.349523125;
+const rr = (a, b) => a + Math.random() * (b - a);
+const now = () => performance.now() / 1000;
+
+// ---------- the scales ----------
+const DEV = {
+  kitchen: { name: 'kitchen scale', cap: 5000, res: { g: 1, oz: 0.1, lboz: 0.1 }, fast: 95, slow: 7, tap: [0.6, 1.4], scoop: [4, 8], delay: 0.32, PY: 362, srcX: 815 },
+  lab1: { name: 'lab balance (0.1 g)', cap: 600, res: { g: 0.1 }, fast: 18, slow: 1.4, tap: [0.05, 0.14], scoop: [0.4, 0.8], delay: 0.24, PY: 360, srcX: 800 },
+  lab2: { name: 'lab balance (0.01 g)', cap: 220, res: { g: 0.01 }, fast: 4.5, slow: 0.32, tap: [0.004, 0.012], scoop: [0.03, 0.07], delay: 0.22, PY: 352, srcX: 800 },
+};
+const toU = (g, u) => u === 'g' ? g : g / GOZ;
+const resU = (dev, u) => DEV[dev].res[u] || 0.1;
+const counts = (g, u, dev) => Math.round(toU(g, u) / resU(dev, u) + 1e-9);
+const resG = (dev, u) => u === 'g' ? resU(dev, u) : resU(dev, u) * GOZ;
+const dec = (dev, u) => u === 'g' ? (dev === 'kitchen' ? 0 : dev === 'lab1' ? 1 : 2) : 1;
+function fmtC(c, u, dev) {          // display counts -> "250 g", "12.4 g", "6.3 oz", "1 lb 4.5 oz"
+  if (u === 'lboz') { const neg = c < 0; c = Math.abs(c); const lb = Math.floor(c / 160), oz = (c - lb * 160) / 10; return (neg ? '−' : '') + lb + ' lb ' + oz.toFixed(1) + ' oz'; }
+  return (c * resU(dev, u)).toFixed(dec(dev, u)) + (u === 'g' ? ' g' : ' oz');
+}
+const UNAME = { g: 'grams', oz: 'ounces (oz)', lboz: 'pounds and ounces (lb:oz)' };
+
+// ---------- ingredients and containers ----------
+const ING = {
+  flour: { name: 'Flour', col: '#f6f1e6', edge: '#c9bfa8', dens: 0.53, gran: true, mul: 1, src: 'bag', lbl: 'FLOUR', bag: '#e9dcc0' },
+  sugar: { name: 'Sugar', col: '#fdfdfb', edge: '#c8ccd0', dens: 0.85, gran: true, mul: 1, src: 'bag', lbl: 'SUGAR', bag: '#ffffff' },
+  rice: { name: 'Rice', col: '#f3ecd6', edge: '#b9ad8a', dens: 0.8, gran: true, mul: 1, src: 'bag', lbl: 'RICE', bag: '#e7f0f7' },
+  salt: { name: 'Salt', col: '#ffffff', edge: '#b6bec5', dens: 1.2, gran: true, mul: 0.5, src: 'carton', lbl: 'SALT', bag: '#2f6fb3' },
+  water: { name: 'Water', col: '#7fb8e6', edge: '#3f7fb3', dens: 1, gran: false, mul: 1.3, src: 'pitcher', lbl: '' },
+  nacl: { name: 'Sodium chloride', col: '#f6f8fa', edge: '#aab4bc', dens: 1.2, gran: true, mul: 0.8, src: 'jar', lbl: 'NaCl' },
+  sand: { name: 'Sand', col: '#d8b679', edge: '#9c7a3e', dens: 1.5, gran: true, mul: 1, src: 'beaker', lbl: 'SAND' },
+  labwater: { name: 'Water', col: '#7fb8e6', edge: '#3f7fb3', dens: 1, gran: false, mul: 1.2, src: 'beaker', lbl: 'WATER' },
+};
+// container: m = [min,max] mass in g, vol mL, shape for drawing
+const CONT = {
+  glassBowl: { name: 'glass mixing bowl', noun: 'bowl', m: [420, 540], vol: 2600, sh: { k: 'bowl', wb: 120, wt: 236, h: 96, glass: '#dbe9f1' } },
+  plasticBowl: { name: 'plastic mixing bowl', noun: 'bowl', m: [140, 210], vol: 2500, sh: { k: 'bowl', wb: 110, wt: 226, h: 92, glass: '#f6d7a8' } },
+  prepBowl: { name: 'small glass bowl', noun: 'bowl', m: [96, 132], vol: 300, sh: { k: 'bowl', wb: 66, wt: 112, h: 50, glass: '#dbe9f1' } },
+  jug: { name: 'measuring jug', noun: 'jug', m: [150, 205], vol: 1600, sh: { k: 'jug', wb: 118, wt: 132, h: 132, glass: '#e8f1f6' } },
+  boat: { name: 'weighing boat', noun: 'weighing boat', m: [1.6, 2.6], vol: 30, sh: { k: 'boat', wb: 62, wt: 88, h: 18, glass: '#f4f6f8' } },
+  watch: { name: 'watch glass', noun: 'watch glass', m: [18, 32], vol: 40, sh: { k: 'watch', wb: 24, wt: 124, h: 16, glass: '#e3eef4' } },
+  b50: { name: '50 mL beaker', noun: 'beaker', m: [27, 36], vol: 60, sh: { k: 'beaker', wb: 50, wt: 50, h: 64, glass: '#e3eef4' } },
+  b100: { name: '100 mL beaker', noun: 'beaker', m: [44, 56], vol: 120, sh: { k: 'beaker', wb: 64, wt: 64, h: 84, glass: '#e3eef4' } },
+  b250: { name: '250 mL beaker', noun: 'beaker', m: [92, 118], vol: 290, sh: { k: 'beaker', wb: 86, wt: 86, h: 114, glass: '#e3eef4' } },
+};
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const roundTo = (v, r) => Math.round(v / r) * r;
+
+// ---------- making questions ----------
+function baseState(it) { return { on: false, boot: 0, contOn: false, ing: 0, fall: [], tare: 0, unit: 'g', door: 'closed', disp: 0, noise: 0, pour: null, srcUntil: 0, scoopT: -9, scoopDone: true, tapT: -9 }; }
+function mkPour(dev, ingK, contK, tc, unit) {
+  const c = CONT[contK], d = DEV[dev];
+  const it = { type: 'pour', dev, ingK, ing: ING[ingK], contK, cont: c, cm: dev === 'kitchen' ? Math.round(rr(c.m[0], c.m[1])) : roundTo(rr(c.m[0], c.m[1]), d.res.g),
+    unit, tc, tolc: unit === 'g' ? 2 : 1 };
+  it.name = ING[ingK].name + (unit === 'g' ? '' : unit === 'oz' ? ' (oz)' : ' (lb:oz)');
+  it.ask = `put the ${c.noun} on, TARE, then pour to the target and press Check`;
+  it.s = baseState(it); it.s0 = JSON.parse(JSON.stringify(it.s));
+  return it;
+}
+function mkUnit(ingK, contK, g, unit) {     // kitchen scale on, bowl tared, ingredient in, display in g: change the unit and read it
+  const c = CONT[contK];
+  const it = { type: 'unit', dev: 'kitchen', ingK, ing: ING[ingK], contK, cont: c, cm: Math.round(rr(c.m[0], c.m[1])), unit };
+  it.name = 'Read in ' + (unit === 'oz' ? 'oz' : 'lb:oz');
+  it.ask = unit === 'oz' ? 'press UNIT until the display shows oz, then type the reading' : 'press UNIT until the display shows lb and oz, then type both parts';
+  it.s = baseState(it); Object.assign(it.s, { on: true, contOn: true, ing: g, tare: it.cm, unit: 'g', disp: it.cm + g });
+  it.s0 = JSON.parse(JSON.stringify(it.s));
+  return it;
+}
+function mkContents(dev, ingK, contK, g) {   // not tared: display shows container + contents; the empty container's reading is on a note
+  const c = CONT[contK], d = DEV[dev], r = d.res.g;
+  const it = { type: 'contents', dev, ingK, ing: ING[ingK], contK, cont: c, cm: roundTo(rr(c.m[0], c.m[1]), r), unit: 'g' };
+  if (Math.abs(it.cm / r - Math.round(it.cm / r / 10) * 10) < 1e-6) it.cm += r * (1 + Math.floor(Math.random() * 8));   // the empty container is not a whole number
+  it.cm = +it.cm.toFixed(dec(dev, 'g'));
+  it.name = 'Mass of ' + ING[ingK].name.toLowerCase();
+  it.ask = `mass of the ${ING[ingK].name.toLowerCase()} only, in grams (the scale was not tared)`;
+  it.s = baseState(it); Object.assign(it.s, { on: true, contOn: true, ing: g, tare: 0, unit: 'g', disp: it.cm + g });
+  it.s0 = JSON.parse(JSON.stringify(it.s));
+  return it;
+}
+function niceTarget(lo, hi, step, avoidWhole) {   // a target between lo and hi on the display's step; mostly not a whole number past Level 7
+  for (let k = 0; k < 40; k++) {
+    let v = roundTo(rr(lo, hi), step);
+    if (avoidWhole && Math.round(v / step) % 10 === 0 && Math.random() < 0.85) continue;   // last digit 0 (e.g. a whole number, or .x0 on a 0.01 g display): rare
+    return +v.toFixed(4);
+  }
+  return +roundTo(rr(lo, hi), step).toFixed(4);
+}
+function kitchenFor(g) {   // ingredient + container that suit an amount in grams (kitchen)
+  const opts = [];
+  if (g <= 70) opts.push(['salt', 'prepBowl']);
+  if (g >= 20 && g <= 600) opts.push(['sugar', g < 120 ? 'prepBowl' : pick(['glassBowl', 'plasticBowl'])]);
+  if (g >= 50 && g <= 800) opts.push(['rice', pick(['glassBowl', 'plasticBowl'])]);
+  if (g >= 60 && g <= 1400) opts.push(['flour', pick(['glassBowl', 'plasticBowl'])]);
+  if (g >= 50 && g <= 1500) opts.push(['water', pick(['jug', 'jug', 'glassBowl'])]);
+  return opts;
+}
+function noRepeats(list) {   // no two questions in a row with the same name
+  for (let k = 0; k < 30; k++) {
+    let ok = true;
+    for (let i = 1; i < list.length; i++) if (list[i].name === list[i - 1].name) { ok = false; const j = Math.floor(Math.random() * list.length); [list[i], list[j]] = [list[j], list[i]]; }
+    if (ok) break;
+  }
+  return list;
+}
+function pickIng(opts, used) { const f = opts.filter(o => (used[o[0]] || 0) < 3); const o = pick(f.length ? f : opts); used[o[0]] = (used[o[0]] || 0) + 1; return o; }
+function makeRound(L) {
+  const out = [], used = {};
+  if (L === 1) {
+    const bins = [[5, 30], [30, 75], [75, 150], [150, 250], [250, 350], [350, 450], [450, 600], [600, 750], [750, 900], [900, 1000]];
+    bins.forEach(([a, b]) => { let g = Math.round(rr(a, b)); if (Math.random() < 0.4 && g > 30) g = roundTo(g, 5);
+      const [ik, ck] = pickIng(kitchenFor(g), used); out.push(mkPour('kitchen', ik, ck, g, 'g')); });
+  } else if (L === 2) {
+    [[1.5, 5], [5, 12], [12, 30], [30, 60], [60, 120], [120, 240]].forEach(([a, b]) => {
+      const g = niceTarget(a, b, 0.1, true), opts = [];
+      if (g <= 18) opts.push(['nacl', 'boat']);
+      if (g <= 40) opts.push(['nacl', 'watch'], ['sand', 'watch']);
+      if (g >= 8 && g <= 110) opts.push(['labwater', 'b100'], ['sand', 'b100']);
+      if (g >= 30) opts.push(['labwater', 'b250'], ['sand', 'b250']);
+      const [ik, ck] = pickIng(opts, used); out.push(mkPour('lab1', ik, ck, Math.round(g * 10), 'g'));
+    });
+    [[2, 15, 'nacl', 'watch'], [15, 60, 'sand', 'b100'], [40, 100, 'labwater', 'b100'], [80, 240, 'labwater', 'b250']].forEach(([a, b, ik, ck]) =>
+      out.push(mkContents('lab1', ik, ck, niceTarget(a, b, 0.1, true))));
+  } else {
+    // kitchen scale in ounces and pounds:ounces
+    [[1.5, 8], [8, 30]].forEach(([a, b]) => { const oz = niceTarget(a, b, 0.1, true), g = oz * GOZ; const [ik, ck] = pickIng(kitchenFor(g), used); out.push(mkPour('kitchen', ik, ck, Math.round(oz * 10), 'oz')); });
+    [[16.5, 32], [32, 52]].forEach(([a, b]) => { const oz = niceTarget(a, b, 0.1, true), g = oz * GOZ; const [ik, ck] = pickIng(kitchenFor(g), used); out.push(mkPour('kitchen', ik, ck, Math.round(oz * 10), 'lboz')); });
+    { const g = rr(60, 420); const [ik, ck] = pick(kitchenFor(g)); out.push(mkUnit(ik, ck, g, 'oz')); }
+    { const g = rr(560, 1400); const [ik, ck] = pick(kitchenFor(g).filter(o => o[0] !== 'salt')); out.push(mkUnit(ik, ck, g, 'lboz')); }
+    // 0.01 g lab balance with a draft shield
+    [[0.5, 3, 'boat'], [3, 12, null], [12, 40, 'watch']].forEach(([a, b, ck]) => {
+      const g = niceTarget(a, b, 0.01, true), ik = pick(['nacl', 'sand']), c = ck || pick(['boat', 'b50']);
+      out.push(mkPour('lab2', ik, c, Math.round(g * 100), 'g'));
+    });
+    out.push(mkContents('lab2', 'nacl', pick(['watch', 'b50']), niceTarget(1, 20, 0.01, true)));
+  }
+  return noRepeats(H.shuffle(out)).map(it => Object.assign(it, { tries: 0, points: 0, state: 'todo' }));
+}
+function makeTeach(dev) {
+  if (dev === 'kitchen') {
+    if (S.level === 3) { const it = mkPour('kitchen', 'flour', 'glassBowl', Math.round(niceTarget(6, 14, 0.1, true) * 10), 'oz'); it.teach = true; return it; }
+    const g = roundTo(rr(180, 420), 5), it = mkPour('kitchen', pick(['flour', 'sugar', 'rice']), pick(['glassBowl', 'plasticBowl']), g, 'g'); it.teach = true; return it;
+  }
+  if (dev === 'lab1') { const it = mkPour('lab1', 'nacl', 'boat', Math.round(niceTarget(6, 14, 0.1, true) * 10), 'g'); it.teach = true; return it; }
+  const it = mkPour('lab2', 'nacl', 'boat', Math.round(niceTarget(1.5, 4.5, 0.01, true) * 100), 'g'); it.teach = true; return it;
+}
+
+// ---------- state ----------
+const qs = new URLSearchParams(location.search);
+function levelFromUrl() {
+  const m = location.search.match(/[?&]level=([^&#]*)/i); if (!m) return 1;
+  const v = decodeURIComponent(m[1]).toLowerCase();
+  const i = LBL.indexOf(v); if (i >= 0) return i + 1;
+  if (/^[123]$/.test(v)) return +v;
+  return 1;
+}
+const S = { mode: qs.get('mode') === 'teach' ? 'teach' : 'test', level: levelFromUrl(), items: [], idx: 0, teach: null, tdev: null, tstep: 0, auto: null, msg: '' };
+const cur = () => S.mode === 'teach' ? S.teach : S.items[S.idx];
+const live = it => S.mode === 'teach' || it.state === 'todo';
+
+// ---------- physics: pouring, falling, the display settling ----------
+const total = it => it.s.contOn ? it.cm + it.s.ing : 0;
+const inFlight = s => s.fall.reduce((a, f) => a + f.m, 0);
+function stable(it) {
+  const s = it.s;
+  return Math.abs(total(it) - s.disp) < resG(it.dev, s.unit) * 0.3 && !s.fall.length && !s.pour && Math.abs(s.noise) < resG(it.dev, 'g') * 0.3 && !s.boot;
+}
+function stepSim(it, dt, t) {
+  const s = it.s, d = DEV[it.dev];
+  let busy = false;
+  if (s.pour && s.contOn) { s.fall.push({ t: d.delay, m: (s.pour === 'fast' ? d.fast * it.ing.mul : d.slow) * dt }); busy = true; }
+  if (s.fall.length) { busy = true; s.fall.forEach(f => { f.t -= dt; }); while (s.fall.length && s.fall[0].t <= 0) { const f = s.fall.shift(); if (s.contOn) s.ing += f.m; } }
+  if (!s.scoopDone && t - s.scoopT > 0.38) { s.scoopDone = true; s.ing = Math.max(0, s.ing - s.scoopAmt); }
+  if (t - s.scoopT < 0.9 || t - s.tapT < 0.5 || t < s.srcUntil) busy = true;
+  if (s.on && s.boot && t >= s.boot) { s.boot = 0; s.tare = total(it); s.disp = total(it); busy = true; }
+  if (s.boot) busy = true;
+  const tot = total(it);
+  if (!s.on) s.disp = tot;
+  else if (Math.abs(tot - s.disp) > 1e-9) { const k = Math.min(1, dt * 7); s.disp += (tot - s.disp) * k; if (Math.abs(tot - s.disp) < resG(it.dev, 'g') * 0.02) s.disp = tot; busy = true; }
+  if (it.dev === 'lab2' && s.on && s.door === 'open') { s.noise += (Math.random() - 0.5) * 0.012; s.noise *= 0.93; s.noise = Math.max(-0.035, Math.min(0.035, s.noise)); busy = true; }
+  else if (s.noise) { s.noise *= Math.pow(0.02, dt); if (Math.abs(s.noise) < 0.0004) s.noise = 0; busy = true; }
+  return busy;
+}
+const dispCounts = it => counts(it.s.disp - it.s.tare + it.s.noise, it.s.unit, it.dev);
+
+// ---------- actions (buttons on the scale and in the bars) ----------
+function say(msg, cls) { const f = $('feedback'); f.textContent = msg; f.className = cls || ''; if (S.mode === 'teach' && msg) { S.msg = msg; showTeach(); } }
+function canAct(it) { if (!live(it)) { say('This question is finished. Press Next to go on.', ''); return false; } return true; }
+function actOn() { const it = cur(); if (!canAct(it)) return; const s = it.s;
+  if (s.on) { s.on = false; s.boot = 0; s.tare = 0; s.pour = null; } else { s.on = true; s.boot = now() + 0.9; }
+  dirty = true; }
+function actTare() { const it = cur(); if (!canAct(it)) return; const s = it.s;
+  if (!s.on) return say('The scale is off. Press ON/OFF first.', 'bad');
+  if (s.boot) return;
+  s.tare = total(it) + s.noise; dirty = true;
+  if (S.mode === 'test' && $('feedback').className === 'bad' && /TARE|on first|off\./.test($('feedback').textContent)) say('', ''); }
+function actUnit() { const it = cur(); if (!canAct(it)) return; const s = it.s;
+  if (it.dev !== 'kitchen') return;
+  if (!s.on) return say('The scale is off. Press ON/OFF first.', 'bad');
+  s.unit = s.unit === 'g' ? 'oz' : s.unit === 'oz' ? 'lboz' : 'g'; dirty = true; }
+function actCont() { const it = cur(); if (!canAct(it)) return; const s = it.s;
+  if (it.type !== 'pour') { say(it.type === 'contents' ? 'Leave the container on: you need its reading.' : 'Leave the bowl on: read the display.', ''); return; }
+  if (it.dev === 'lab2' && s.door === 'closed') { s.door = 'open'; say('The draft-shield door opens so you can reach the pan. Close it again before you read.', ''); }
+  s.contOn = !s.contOn; s.pour = null; dirty = true; }
+function actDoor() { const it = cur(); if (!canAct(it)) return; const s = it.s; if (it.dev !== 'lab2') return; s.door = s.door === 'open' ? 'closed' : 'open'; dirty = true; }
+function pourReady(it) {
+  if (!canAct(it)) return false;
+  if (it.type !== 'pour') { say('Nothing to pour on this question: read the display.', ''); return false; }
+  if (!it.s.contOn) { say(`Put the ${it.cont.noun} on the scale first, then pour into it.`, 'bad'); return false; }
+  if (it.dev === 'lab2' && it.s.door === 'closed') { it.s.door = 'open'; say('The draft-shield door opens so you can pour. Close it again before you read.', ''); }
+  return true;
+}
+function startPour(mode) { const it = cur(); if (!pourReady(it)) return false; it.s.pour = mode; it.s.pourMode = mode; it.s.srcUntil = now() + 1.2; dirty = true; return true; }
+function stopPour() { const it = cur(); if (!it || !it.s.pour) return; it.s.pour = null; it.s.srcUntil = now() + 1.0; dirty = true; }
+function actTap() { const it = cur(); if (!pourReady(it)) return; const d = DEV[it.dev];
+  it.s.fall.push({ t: d.delay * 0.7, m: rr(d.tap[0], d.tap[1]) * (it.ing.mul < 1 ? 0.9 : 1) }); it.s.tapT = now(); it.s.pourMode = 'tap'; it.s.srcUntil = now() + 0.9; dirty = true; }
+function actScoop() { const it = cur(); if (!canAct(it)) return; const s = it.s, d = DEV[it.dev];
+  if (it.type !== 'pour') { say('Nothing to take out on this question: read the display.', ''); return; }
+  if (!s.contOn && s.ing <= 0) { say(`There is nothing in the ${it.cont.noun} to spoon out.`, ''); return; }
+  if (s.ing <= 0) { say(`There is nothing in the ${it.cont.noun} yet.`, ''); return; }
+  if (!s.scoopDone) return;
+  s.scoopT = now(); s.scoopDone = false; s.scoopAmt = Math.min(s.ing, rr(d.scoop[0], d.scoop[1])); dirty = true; }
+function actReset() {
+  const it = cur(); S.auto = null;
+  if (S.mode === 'teach') { S.teach = makeTeachSame(S.teach); S.tstep = 0; S.msg = ''; showTeach(); }
+  else if (it.state === 'todo') { it.s = JSON.parse(JSON.stringify(it.s0)); it.s.fall = []; say('', ''); $('answer').value = ''; $('answer2').value = ''; }
+  dirty = true; preset('whole');
+  if (S.mode === 'test' && it.state === 'todo') focusAnswer();
+}
+function makeTeachSame(it) { const n = Object.assign({}, it); n.s = JSON.parse(JSON.stringify(it.s0)); n.s.fall = []; return n; }
+
+// ---------- drawing ----------
+const svg = $('stage');
+const world = H.el('g', {}, svg);
+let dirty = true;
+const SEG = { '0': 'abcdef', '1': 'bc', '2': 'abged', '3': 'abgcd', '4': 'fgbc', '5': 'afgcd', '6': 'afgedc', '7': 'abc', '8': 'abcdefg', '9': 'abcfgd', '-': 'g', ' ': '', 'E': 'afged', 'r': 'eg', 'o': 'cdeg', 'L': 'fed' };
+function digit(g, x, y, w, h, ch, dp, C) {      // one 7-segment digit, slanted like a real LCD; unlit segments faintly visible
+  const t = w * 0.2, m = t / 2, gp = t * 0.18, k = 0.1;
+  const P = (px, py) => `${(x + px + (h - py) * k).toFixed(2)},${(y + py).toFixed(2)}`;
+  const hs = (x0, x1, yc) => [P(x0, yc), P(x0 + m, yc - m), P(x1 - m, yc - m), P(x1, yc), P(x1 - m, yc + m), P(x0 + m, yc + m)].join(' ');
+  const vs = (xc, y0, y1) => [P(xc, y0), P(xc + m, y0 + m), P(xc + m, y1 - m), P(xc, y1), P(xc - m, y1 - m), P(xc - m, y0 + m)].join(' ');
+  const sg = { a: hs(m + gp, w - m - gp, m), g: hs(m + gp, w - m - gp, h / 2), d: hs(m + gp, w - m - gp, h - m),
+    f: vs(m, m + gp, h / 2 - gp), b: vs(w - m, m + gp, h / 2 - gp), e: vs(m, h / 2 + gp, h - m - gp), c: vs(w - m, h / 2 + gp, h - m - gp) };
+  const on = SEG[ch] || '';
+  'abcdefg'.split('').forEach(s => H.el('polygon', { points: sg[s], fill: on.includes(s) ? C.on : C.ghost }, g));
+  H.el('circle', { cx: x + w + t * 0.55, cy: y + h - m, r: t * 0.55, fill: dp ? C.on : C.ghost }, g);
+}
+function cellsOf(str) { const c = []; for (const ch of str) { if (ch === '.') { if (c.length) c[c.length - 1].dp = true; } else c.push({ ch, dp: false }); } return c; }
+function drawCells(g, x, y, w, h, pitch, str, n, C) {   // right-aligned digits
+  const cs = cellsOf(str); while (cs.length < n) cs.unshift({ ch: ' ', dp: false });
+  cs.slice(-n).forEach((c, i) => digit(g, x + i * pitch, y, w, h, c.ch, c.dp, C));
+}
+const LCDC = { kitchen: { bg1: '#c9d3bb', bg2: '#aab79c', on: '#1b221d', ghost: 'rgba(27,34,29,.07)', ann: '#1b221d', annOff: 'rgba(27,34,29,.12)' },
+  lab: { bg1: '#08110f', bg2: '#0d1a17', on: '#62f2cf', ghost: 'rgba(98,242,207,.07)', ann: '#62f2cf', annOff: 'rgba(98,242,207,.1)' } };
+function valueStr(it) {
+  const s = it.s, c = dispCounts(it), u = s.unit;
+  if (total(it) > DEV[it.dev].cap * 1.02) return { over: true };
+  if (u === 'lboz') { const neg = c < 0, a = Math.abs(c), lb = Math.floor(a / 160), oz = (a - lb * 160) / 10; return { lb: (neg ? '-' : '') + lb, oz: oz.toFixed(1) }; }
+  return { v: (c * resU(it.dev, u)).toFixed(dec(it.dev, u)) };
+}
+function drawLCD(g, it, box) {
+  const [x, y, w, h] = box, kit = it.dev === 'kitchen', C = kit ? LCDC.kitchen : LCDC.lab, s = it.s, t = now();
+  const defs = H.el('defs', {}, g);
+  H.grad(defs, 'lcdbg' + it.dev, [[0, C.bg1], [1, C.bg2]]);
+  H.rect(x - 4, y - 4, w + 8, h + 8, { fill: kit ? '#111' : '#2a3036', rx: 6 }, g);
+  H.rect(x, y, w, h, { fill: 'url(#lcdbg' + it.dev + ')', rx: 3 }, g);
+  const lit = s.on, boot = s.on && s.boot;
+  const A = (tx, ty, str, onNow, fs) => H.txt(tx, ty, str, { 'font-size': fs || 9, 'font-weight': 700, fill: lit && (onNow || boot) ? C.ann : C.annOff }, g);
+  const glow = kit ? {} : { filter: 'url(#vfdGlow)' };
+  if (!kit) { const f = H.el('filter', { id: 'vfdGlow', x: '-20%', y: '-20%', width: '140%', height: '140%' }, defs); H.el('feGaussianBlur', { stdDeviation: 1.1, result: 'b' }, f); const mg = H.el('feMerge', {}, f); H.el('feMergeNode', { in: 'b' }, mg); H.el('feMergeNode', { in: 'SourceGraphic' }, mg); }
+  const dg = H.el('g', glow, g);
+  const offC = { on: C.ghost, ghost: C.ghost };
+  const vs = lit && !boot ? valueStr(it) : null;
+  const zero = vs && !vs.over && dispCounts(it) === 0, net = s.tare > resG(it.dev, 'g') * 0.5;
+  if (kit) {
+    const dh = h * 0.64, dw = dh * 0.58, py = y + h * 0.17;
+    if (vs && vs.lb !== undefined) {      // lb:oz layout:  [lb] lb [oz.o] oz
+      const pitch = dw * 1.32, x0 = x + w * 0.1;
+      drawCells(dg, x0, py, dw, dh, pitch, vs.lb, 2, C);
+      H.txt(x0 + 2 * pitch + 1, py + dh, 'lb', { 'font-size': h * 0.2, 'font-weight': 700, fill: C.ann }, g);
+      const x1 = x0 + 2 * pitch + h * 0.36;
+      drawCells(dg, x1, py, dw, dh, pitch, vs.oz, 3, C);
+      H.txt(x1 + 3 * pitch + 1, py + dh, 'oz', { 'font-size': h * 0.2, 'font-weight': 700, fill: C.ann }, g);
+    } else {
+      const pitch = dw * 1.38, x0 = x + w * 0.2;
+      const str = boot ? '8.8.8.8.8.' : !lit ? '' : vs.over ? 'EEEE' : vs.v;
+      drawCells(dg, x0, py, dw, dh, pitch, str, 5, lit ? C : offC);
+      const ux = x + w - h * 0.32;
+      A(ux, y + h * 0.3, 'g', s.unit === 'g', h * 0.2); A(ux, y + h * 0.58, 'oz', s.unit === 'oz', h * 0.17); A(ux, y + h * 0.86, 'lb', false, h * 0.17);
+    }
+    A(x + 5, y + h * 0.3, 'NET', net, h * 0.14);
+    A(x + 4, y + h * 0.86, '→0←', zero, h * 0.14);
+  } else {
+    const dh = h * 0.64, dw = dh * 0.56, py = y + h * 0.18, pitch = dw * 1.36, x0 = x + w * 0.16;
+    const str = boot ? '8.8.8.8.8.8.' : !lit ? '' : vs.over ? 'EEEEEE' : vs.v;
+    drawCells(dg, x0, py, dw, dh, pitch, str, 6, lit ? C : offC);
+    A(x + w - h * 0.3, y + h * 0.72, 'g', true, h * 0.28);
+    A(x + 5, y + h * 0.34, '○', vs && stable(it), h * 0.24);
+    A(x + 4, y + h * 0.62, 'NET', net, h * 0.15);
+    A(x + 4, y + h * 0.88, '→0←', zero, h * 0.15);
+  }
+}
+// a container, bottom centre at (cx, by). Returns its top y.
+function drawContainer(g, it, cx, by, fill, front) {
+  const sh = it.cont.sh, wb = sh.wb, wt = sh.wt, h = sh.h, k = sh.k;
+  const wAt = yy => wb + (wt - wb) * (yy / h);    // width at height yy above the bottom
+  const ing = it.ing, frac = Math.min(1, (fill / ing.dens) / it.cont.vol);
+  if (!front) {   // back half: rim ellipse at the back and the contents
+    H.el('ellipse', { cx, cy: by - h, rx: wt / 2, ry: Math.max(3, wt * 0.07), fill: 'none', stroke: '#8ea2b0', 'stroke-width': 1.5, opacity: .8 }, g);
+    if (k === 'jug') H.el('path', { d: `M${cx + wt / 2 - 2},${by - h + 18} q38,8 34,46 q-4,40 -34,46`, fill: 'none', stroke: '#a8bccb', 'stroke-width': 9, 'stroke-linecap': 'round' }, g);
+    if (frac > 0.0005) {
+      const hf = Math.max(2.5, h * (k === 'watch' || k === 'boat' ? Math.sqrt(frac) : frac) * 0.94), wa = wAt(hf) / 2 - 3, w0 = wb / 2 - 3;
+      const cy = by - hf;
+      if (k === 'watch') {
+        H.el('path', { d: `M${cx - wa},${cy} Q${cx},${by + 2} ${cx + wa},${cy} Z`, fill: ing.col, stroke: ing.edge, 'stroke-width': 1 }, g);
+      } else {
+        H.el('path', { d: `M${cx - w0},${by - 3} L${cx + w0},${by - 3} L${cx + wa},${cy} L${cx - wa},${cy} Z`, fill: ing.col, opacity: ing.gran ? 1 : .78 }, g);
+      }
+      if (ing.gran) { const mh = Math.min(16, 4 + hf * 0.25); H.el('path', { d: `M${cx - wa},${cy} Q${cx},${cy - mh * 2} ${cx + wa},${cy} Z`, fill: ing.col, stroke: ing.edge, 'stroke-width': 1 }, g);
+        for (let i = 0; i < 6; i++) H.el('circle', { cx: cx - wa * 0.6 + i * wa * 0.24, cy: cy - 2 - (i % 2) * 3, r: 1.1, fill: ing.edge, opacity: .7 }, g); }
+      else H.el('ellipse', { cx, cy, rx: wa, ry: Math.max(2, wa * 0.08), fill: '#a8d2f2', stroke: '#3f7fb3', 'stroke-width': 1 }, g);
+    }
+    return by - h;
+  }
+  // front: the glass/plastic walls over the contents
+  const op = k === 'boat' ? .55 : .32;
+  if (k === 'watch') {
+    H.el('path', { d: `M${cx - wt / 2},${by - h} Q${cx},${by + 8} ${cx + wt / 2},${by - h}`, fill: sh.glass, 'fill-opacity': .35, stroke: '#7d93a2', 'stroke-width': 2 }, g);
+  } else if (k === 'bowl') {
+    H.el('path', { d: `M${cx - wt / 2},${by - h} Q${cx - wt / 2 + 6},${by - 8} ${cx - wb / 2},${by} L${cx + wb / 2},${by} Q${cx + wt / 2 - 6},${by - 8} ${cx + wt / 2},${by - h}`, fill: sh.glass, 'fill-opacity': op, stroke: '#7d93a2', 'stroke-width': 2.2 }, g);
+    H.el('path', { d: `M${cx - wt / 2},${by - h} Q${cx},${by - h + wt * 0.09} ${cx + wt / 2},${by - h}`, fill: 'none', stroke: '#7d93a2', 'stroke-width': 2.2 }, g);
+    H.el('path', { d: `M${cx - wt / 2 + 18},${by - h + 14} Q${cx - wt / 2 + 22},${by - 22} ${cx - wb / 2 + 8},${by - 8}`, fill: 'none', stroke: '#fff', 'stroke-width': 4, opacity: .55, 'stroke-linecap': 'round' }, g);
+  } else {
+    H.el('path', { d: `M${cx - wt / 2},${by - h} L${cx - wb / 2},${by} L${cx + wb / 2},${by} L${cx + wt / 2},${by - h}`, fill: sh.glass, 'fill-opacity': op, stroke: '#7d93a2', 'stroke-width': 2.2 }, g);
+    H.el('path', { d: `M${cx - wt / 2},${by - h} Q${cx},${by - h + Math.max(4, wt * .07)} ${cx + wt / 2},${by - h}`, fill: 'none', stroke: '#7d93a2', 'stroke-width': 2 }, g);
+    if (k === 'beaker' || k === 'jug') {
+      H.el('path', { d: `M${cx - wt / 2},${by - h} l-8,-6`, stroke: '#7d93a2', 'stroke-width': 2.2, fill: 'none' }, g);   // spout
+      const n = k === 'jug' ? 6 : 4;
+      for (let i = 1; i <= n; i++) { const yy = by - h * i / (n + 1); H.line(cx - wt / 2 + 8, yy, cx - wt / 2 + (i % 2 ? 24 : 16), yy, { stroke: k === 'jug' ? '#c62828' : '#fff', 'stroke-width': 1.6, opacity: .85 }, g); }
+      if (k === 'beaker') H.txt(cx + 4, by - h * 0.45, it.cont.name.split(' ')[0] + ' mL', { 'font-size': 9, fill: '#fff', 'font-weight': 700, opacity: .9 }, g);
+    }
+    H.line(cx + wt / 2 - 10, by - h + 10, cx + wb / 2 - 8, by - 8, { stroke: '#fff', 'stroke-width': 4, opacity: .5, 'stroke-linecap': 'round' }, g);
+  }
+  return by - h;
+}
+// the thing the ingredient is poured from; spout at local (0,0), body below it (upright)
+function drawSource(g, it) {
+  const ing = it.ing, k = ing.src;
+  if (k === 'bag') {
+    H.el('path', { d: 'M0,0 L92,0 L96,150 L-4,150 Z', fill: ing.bag, stroke: '#8a7a5a', 'stroke-width': 2, 'stroke-linejoin': 'round' }, g);
+    H.el('path', { d: 'M0,0 L92,0 L86,14 L6,14 Z', fill: '#00000010' }, g);
+    H.rect(10, 52, 76, 46, { fill: ing.name === 'Rice' ? '#2f6fb3' : '#c0392b', rx: 4 }, g);
+    H.txt(48, 82, ing.lbl, { 'font-size': 17, 'font-weight': 800, 'text-anchor': 'middle', fill: '#fff' }, g);
+    if (ing.name === 'Rice') for (let i = 0; i < 14; i++) H.el('ellipse', { cx: 12 + (i * 37) % 72, cy: 112 + (i * 13) % 30, rx: 3, ry: 1.4, fill: '#d9cfae' }, g);
+  } else if (k === 'carton') {
+    H.rect(0, 0, 62, 112, { fill: '#2f6fb3', stroke: '#1d4f91', 'stroke-width': 2, rx: 6 }, g);
+    H.rect(-2, -4, 22, 10, { fill: '#c9cfd4', stroke: '#6b747b', 'stroke-width': 1.2, rx: 2 }, g);   // metal spout
+    H.txt(31, 62, 'SALT', { 'font-size': 15, 'font-weight': 800, 'text-anchor': 'middle', fill: '#fff' }, g);
+  } else if (k === 'pitcher') {
+    H.el('path', { d: 'M0,0 L14,6 L100,6 L94,150 L14,150 Z', fill: '#e6f2f8', 'fill-opacity': .7, stroke: '#7d93a2', 'stroke-width': 2, 'stroke-linejoin': 'round' }, g);
+    H.el('path', { d: 'M18,40 L96,40 L94,148 L16,148 Z', fill: '#7fb8e6', opacity: .75 }, g);
+    H.el('path', { d: 'M98,24 q36,10 30,56 q-4,40 -32,46', fill: 'none', stroke: '#7d93a2', 'stroke-width': 9, 'stroke-linecap': 'round' }, g);
+  } else if (k === 'jar') {
+    H.rect(0, -8, 64, 12, { fill: '#e6e9ec', stroke: '#6b747b', 'stroke-width': 1.5, rx: 2 }, g);
+    H.el('path', { d: 'M4,4 L60,4 Q66,16 66,30 L66,104 Q66,110 60,110 L4,110 Q-2,110 -2,104 L-2,30 Q-2,16 4,4 Z', fill: '#7a4a1e', 'fill-opacity': .88, stroke: '#4a2c10', 'stroke-width': 2 }, g);
+    H.rect(6, 42, 52, 40, { fill: '#fff', stroke: '#999', 'stroke-width': 1, rx: 2 }, g);
+    H.txt(32, 60, 'NaCl', { 'font-size': 14, 'font-weight': 800, 'text-anchor': 'middle', fill: '#222' }, g);
+    H.txt(32, 75, 'sodium chloride', { 'font-size': 6.5, 'text-anchor': 'middle', fill: '#333' }, g);
+  } else {   // beaker of sand or water
+    H.el('path', { d: 'M0,0 L10,4 L80,4 L80,104 Q80,110 74,110 L16,110 Q10,110 10,104 Z', fill: '#e3eef4', 'fill-opacity': .5, stroke: '#7d93a2', 'stroke-width': 2 }, g);
+    H.rect(12, 34, 66, 74, { fill: ing.col, opacity: ing.gran ? 1 : .75 }, g);
+    H.rect(22, 52, 46, 20, { fill: '#fff', rx: 2, opacity: .92 }, g);
+    H.txt(45, 66, ing.lbl, { 'font-size': 11, 'font-weight': 800, 'text-anchor': 'middle', fill: '#333' }, g);
+  }
+}
+const SRCH = { bag: 150, carton: 112, pitcher: 150, jar: 110, beaker: 110 };
+const SRCW = { bag: 92, carton: 62, pitcher: 100, jar: 64, beaker: 80 };
+function drawStream(g, it, x, y0, y1, mode, t) {
+  const ing = it.ing, w = mode === 'fast' ? 9 : mode === 'slow' ? 3.5 : 2.5;
+  if (y1 <= y0) return;
+  if (ing.gran) {
+    const dash = mode === 'fast' ? '10 3' : mode === 'slow' ? '4 6' : '2 9', off = -(t * 420) % 100;
+    H.line(x, y0, x, y1, { stroke: ing.edge, 'stroke-width': w + 2, 'stroke-dasharray': dash, 'stroke-dashoffset': off, 'stroke-linecap': 'round' }, g);
+    H.line(x, y0, x, y1, { stroke: ing.col, 'stroke-width': w, 'stroke-dasharray': dash, 'stroke-dashoffset': off, 'stroke-linecap': 'round' }, g);
+  } else {
+    if (mode === 'tap' || mode === 'slow') {
+      const off = -(t * 380) % 60;
+      H.line(x, y0, x, y1, { stroke: '#4f95cc', 'stroke-width': mode === 'tap' ? 4 : 4.5, 'stroke-dasharray': mode === 'tap' ? '5 40' : '7 9', 'stroke-dashoffset': off, 'stroke-linecap': 'round', opacity: .9 }, g);
+    } else {
+      H.el('path', { d: `M${x - 3},${y0} Q${x - 5},${(y0 + y1) / 2} ${x - 2.5},${y1} L${x + 2.5},${y1} Q${x + 5},${(y0 + y1) / 2} ${x + 3},${y0} Z`, fill: '#5ea3da', opacity: .85 }, g);
+      H.line(x - 1, y0 + 4, x - 1, y1 - 4, { stroke: '#fff', 'stroke-width': 1.2, opacity: .6 }, g);
+    }
+  }
+}
+function drawRoom(g, it) {
+  const defs = H.el('defs', {}, g);
+  H.grad(defs, 'wall', [[0, '#dfe7ec'], [1, '#c8d4dc']]);
+  H.grad(defs, 'wood', [[0, '#b98a57'], [1, '#8f6436']]);
+  H.grad(defs, 'steel', [[0, '#f3f5f6'], [.5, '#c7ced3'], [1, '#e4e8eb']], 1, 0);
+  H.grad(defs, 'bodyK', [[0, '#3a4047'], [1, '#1d2125']]);
+  H.grad(defs, 'bodyL', [[0, '#f2f4f5'], [1, '#cdd4d9']]);
+  H.rect(-600, -400, 2200, 880, { fill: 'url(#wall)' }, g);
+  if (it.dev === 'kitchen') for (let x = -600; x < 1600; x += 60) H.line(x, -400, x, 480, { stroke: '#ffffff', 'stroke-width': 1, opacity: .5 }, g);
+  for (let y = 0; y < 480; y += 60) H.line(-600, y, 1600, y, { stroke: '#ffffff', 'stroke-width': 1, opacity: it.dev === 'kitchen' ? .5 : .25 }, g);
+  if (it.dev === 'kitchen') { H.rect(-600, 480, 2200, 300, { fill: 'url(#wood)' }, g); H.line(-600, 480, 1600, 480, { stroke: '#6e4a26', 'stroke-width': 3 }, g); }
+  else { H.rect(-600, 480, 2200, 300, { fill: '#2f3a42' }, g); H.rect(-600, 480, 2200, 10, { fill: '#46545e' }, g); }   // black lab bench
+}
+// returns geometry: {lcd:[x,y,w,h], btn:{on,tare,unit}, PY}
+function drawScale(g, it) {
+  const s = it.s, G = {};
+  if (it.dev === 'kitchen') {
+    H.el('ellipse', { cx: 500, cy: 482, rx: 250, ry: 8, fill: '#000', opacity: .25 }, g);
+    H.el('path', { d: 'M262,404 L292,368 L708,368 L738,404 Z', fill: '#2b3036', stroke: '#111', 'stroke-width': 2, 'stroke-linejoin': 'round' }, g);       // top
+    H.el('path', { d: 'M262,404 L738,404 L738,470 Q738,480 728,480 L272,480 Q262,480 262,470 Z', fill: 'url(#bodyK)', stroke: '#111', 'stroke-width': 2 }, g);  // front face
+    H.rect(268, 406, 464, 3, { fill: '#5b636b' }, g);
+    // stainless platform on top
+    H.el('path', { d: 'M298,394 L320,362 L680,362 L702,394 Z', fill: 'url(#steel)', stroke: '#7b858d', 'stroke-width': 1.5, 'stroke-linejoin': 'round' }, g);
+    H.el('path', { d: 'M298,394 L702,394 L702,400 L298,400 Z', fill: '#9aa3aa', stroke: '#7b858d', 'stroke-width': 1 }, g);
+    H.el('path', { d: 'M340,388 L356,368 L520,368 L470,388 Z', fill: '#fff', opacity: .35 }, g);
+    G.lcd = [390, 414, 220, 56];
+    const btn = (cx, lab, act, col) => { const bg = H.el('g', { class: 'act', 'data-act': act, role: 'button', 'aria-label': lab }, g);
+      H.el('circle', { cx, cy: 434, r: 17, fill: col || '#4a525a', stroke: '#111', 'stroke-width': 1.5 }, bg);
+      H.el('circle', { cx: cx - 3, cy: 430, r: 9, fill: '#fff', opacity: .12 }, bg);
+      H.txt(cx, 470, lab, { 'font-size': 10, 'font-weight': 700, 'text-anchor': 'middle', fill: '#e6eaee' }, bg);
+      H.rect(cx - 26, 412, 52, 64, { fill: 'transparent' }, bg); };
+    btn(312, 'ON/OFF', 'on', '#7a2a2a'); H.el('path', { d: 'M306,430 a7,7 0 1,0 12,0 M312,424 v8', fill: 'none', stroke: '#f3d0d0', 'stroke-width': 1.8 }, g);
+    btn(648, 'UNIT', 'unit'); btn(700, 'TARE', 'tare', '#2c5d8a');
+    G.PY = 380;
+  } else {
+    const two = it.dev === 'lab2';
+    H.el('ellipse', { cx: 500, cy: 482, rx: 230, ry: 8, fill: '#000', opacity: .25 }, g);
+    H.el('path', { d: 'M280,410 L300,380 L700,380 L720,410 Z', fill: '#e9edf0', stroke: '#8d99a2', 'stroke-width': 2, 'stroke-linejoin': 'round' }, g);
+    H.el('path', { d: 'M280,410 L720,410 L720,472 Q720,480 712,480 L288,480 Q280,480 280,472 Z', fill: 'url(#bodyL)', stroke: '#8d99a2', 'stroke-width': 2 }, g);
+    H.rect(296, 418, 408, 54, { fill: '#2b3238', rx: 6 }, g);      // control panel
+    G.lcd = [392, 424, 216, 42];
+    const btn = (cx, lab, act) => { const bg = H.el('g', { class: 'act', 'data-act': act, role: 'button', 'aria-label': lab }, g);
+      H.rect(cx - 30, 428, 60, 22, { fill: '#e7ebee', stroke: '#111', 'stroke-width': 1, rx: 5 }, bg);
+      H.txt(cx, 443, lab, { 'font-size': 9.5, 'font-weight': 800, 'text-anchor': 'middle', fill: '#1b2a35' }, bg);
+      H.rect(cx - 32, 420, 64, 50, { fill: 'transparent' }, bg); };
+    btn(342, 'ON/OFF', 'on'); btn(658, 'TARE', 'tare');
+    H.txt(342, 464, 'I/O', { 'font-size': 8, 'text-anchor': 'middle', fill: '#9aa3aa' }, g); H.txt(658, 464, '→0←', { 'font-size': 8, 'text-anchor': 'middle', fill: '#9aa3aa' }, g);
+    H.txt(500, 477, two ? 'Max 220 g   d = 0.01 g' : 'Max 600 g   d = 0.1 g', { 'font-size': 8, 'text-anchor': 'middle', fill: '#5a6b78' }, g);
+    // round pan on a post
+    const rx = two ? 62 : 112;
+    H.rect(492, 366, 16, 16, { fill: '#9aa3aa' }, g);
+    H.el('ellipse', { cx: 500, cy: 368, rx, ry: rx * 0.12 + 2, fill: '#9aa3aa', stroke: '#6b747b', 'stroke-width': 1.5 }, g);
+    H.el('ellipse', { cx: 500, cy: 364, rx, ry: rx * 0.12 + 2, fill: 'url(#steel)', stroke: '#7b858d', 'stroke-width': 1.5 }, g);
+    G.PY = 364;
+    // leveling bubble
+    H.el('circle', { cx: 690, cy: 395, r: 7, fill: '#d6f2e2', stroke: '#6b747b', 'stroke-width': 1 }, g); H.el('circle', { cx: 690, cy: 395, r: 2.5, fill: '#fff', stroke: '#6b747b', 'stroke-width': .8 }, g);
+  }
+  return G;
+}
+function drawShield(g, it, front) {   // draft shield of the 0.01 g balance (glass box; the front door slides to the right)
+  const x0 = 388, x1 = 612, y0 = 214, y1 = 380, open = it.s.door === 'open';
+  if (!front) {
+    H.rect(x0, y0, x1 - x0, y1 - y0, { fill: '#e8f3f9', 'fill-opacity': .25, stroke: '#9fb2c0', 'stroke-width': 1.5 }, g);
+    H.el('path', { d: `M${x0},${y0} L${x0 + 18},${y0 - 14} L${x1 + 18},${y0 - 14} L${x1},${y0} Z`, fill: '#e8f3f9', 'fill-opacity': .4, stroke: '#9fb2c0', 'stroke-width': 1.5 }, g);
+    return;
+  }
+  const dx = open ? 196 : 0, dg = H.el('g', { class: 'act', 'data-act': 'door', role: 'button', 'aria-label': open ? 'Close the draft-shield door' : 'Open the draft-shield door' }, g);
+  H.rect(x0 + dx, y0, x1 - x0, y1 - y0, { fill: '#d9ecf6', 'fill-opacity': open ? .32 : .2, stroke: '#7d93a2', 'stroke-width': 2.5 }, dg);
+  H.rect(x0 + dx + 8, y0 + 70, 10, 34, { fill: '#5b656d', rx: 3 }, dg);   // handle
+  H.line(x0 + dx + 30, y0 + 20, x0 + dx + 70, y0 + 120, { stroke: '#fff', 'stroke-width': 4, opacity: .5 }, dg);
+  H.txt(x0 + dx + (x1 - x0) / 2, y0 + 16, open ? 'door open' : 'door closed', { 'font-size': 11, 'font-weight': 700, 'text-anchor': 'middle', fill: open ? '#a2421a' : '#0f5c37' }, dg);
+  H.rect(x0 - 6, y1, x1 - x0 + 12 + (open ? dx : 0), 6, { fill: '#9aa3aa', rx: 2 }, g);   // track
+}
+function drawCard(g, it) {   // recipe card / lab sheet with the task, pinned on the wall
+  const kit = it.dev === 'kitchen';
+  if (it.type === 'contents') {
+    H.rect(40, 190, 210, 150, { fill: '#fff9c4', stroke: '#d8c56a', 'stroke-width': 1.5, rx: 3 }, g);
+    H.txt(52, 214, 'Lab notebook', { 'font-size': 14, 'font-weight': 800, fill: '#5b4a00' }, g);
+    H.txt(52, 236, `Empty ${it.cont.name},`, { 'font-size': 12.5, fill: '#333' }, g);
+    H.txt(52, 252, 'weighed earlier:', { 'font-size': 12.5, fill: '#333' }, g);
+    const fake = Object.assign({}, it, { s: Object.assign({}, it.s, { contOn: true, ing: 0, tare: 0, disp: it.cm, noise: 0, unit: 'g', fall: [], pour: null, boot: 0, on: true }) });
+    drawLCD(g, fake, [58, 266, 174, 38]);
+    H.txt(52, 328, 'Now: the same container, filled.', { 'font-size': 11, fill: '#555' }, g);
+    return;
+  }
+  H.rect(40, 190, 210, 112, { fill: kit ? '#fffdf5' : '#ffffff', stroke: kit ? '#d8c9a0' : '#b8c4cc', 'stroke-width': 1.5, rx: 3 }, g);
+  H.el('circle', { cx: 145, cy: 198, r: 5, fill: '#c62828' }, g);
+  H.txt(52, 222, kit ? 'Recipe' : 'Lab sheet', { 'font-size': 15, 'font-weight': 800, fill: kit ? '#7a4b00' : '#1f4f8a' }, g);
+  if (it.type === 'unit') {
+    H.txt(52, 246, `${it.ing.name} in the ${it.cont.noun}.`, { 'font-size': 12.5, fill: '#333' }, g);
+    H.txt(52, 266, 'Read it in', { 'font-size': 12.5, fill: '#333' }, g);
+    H.txt(52, 288, it.unit === 'oz' ? 'ounces (oz)' : 'pounds and ounces', { 'font-size': 15, 'font-weight': 800, fill: '#c62828' }, g);
+    return;
+  }
+  H.txt(52, 246, `${it.ing.name}:`, { 'font-size': 13, fill: '#333' }, g);
+  H.txt(52, 272, fmtC(it.tc, it.unit, it.dev), { 'font-size': 21, 'font-weight': 800, fill: '#c62828' }, g);
+  H.txt(52, 292, `± ${(it.tolc * resU(it.dev, it.unit)).toFixed(dec(it.dev, it.unit))} ${it.unit === 'g' ? 'g' : 'oz'}`, { 'font-size': 12.5, fill: '#555' }, g);
+}
+function draw() {
+  const it = cur(); if (!it) return;
+  world.replaceChildren();
+  const g = world, s = it.s, t = now(), d = DEV[it.dev];
+  drawRoom(g, it);
+  drawCard(H.el('g', { transform: 'translate(10,-72)' }, g), it);
+  if (it.dev === 'lab2') drawShield(g, it, false);
+  const G = drawScale(g, it);
+  S.geo = G;
+  // container: on the platform, or waiting on the counter at the left
+  const onP = s.contOn, cx = onP ? 500 : (it.dev === 'kitchen' ? 140 : 175), by = onP ? G.PY : 480;
+  const cg = H.el('g', { class: 'act', 'data-act': 'cont', role: 'button', 'aria-label': (onP ? 'Take the ' : 'Put the ') + it.cont.name + (onP ? ' off the scale' : ' on the scale') }, g);
+  if (!onP) H.el('ellipse', { cx, cy: 482, rx: it.cont.sh.wb * 0.6, ry: 4, fill: '#000', opacity: .2 }, cg);
+  const top = drawContainer(cg, it, cx, by, s.ing, false);
+  drawContainer(cg, it, cx, by, s.ing, true);
+  H.rect(cx - it.cont.sh.wt / 2 - 6, top - 10, it.cont.sh.wt + 12, by - top + 12, { fill: 'transparent' }, cg);
+  if (!onP && it.type === 'pour') H.txt(cx, 502, it.cont.name, { 'font-size': 13, 'font-weight': 700, 'text-anchor': 'middle', fill: it.dev === 'kitchen' ? '#fff' : '#dfe7ec' }, g);
+  if (it.dev === 'lab2') drawShield(g, it, true);
+  // the ingredient's bag/jar: resting on the counter, or tilted over the container while pouring
+  if (it.type === 'pour') {
+    const k = it.ing.src, sh = SRCH[k], sw = SRCW[k];
+    const raised = (s.pour || t < s.srcUntil) && onP;
+    const sg = H.el('g', {}, g);
+    if (raised) {
+      const mode = s.pour || s.pourMode || 'slow';
+      const sx = 500 + Math.min(18, it.cont.sh.wt * 0.15), sy = top - (it.dev === 'lab2' ? 26 : 36);
+      const ang = mode === 'fast' ? -116 : mode === 'slow' ? -102 : -97;
+      sg.setAttribute('transform', `translate(${sx},${sy}) rotate(${ang}) scale(${it.dev === 'kitchen' ? 0.85 : 0.8})`);
+      drawSource(sg, it);
+      const flowing = s.pour || (s.fall.length && t - (s.tapT || 0) < 0.5) || s.fall.length;
+      if (flowing) { const surf = by - Math.max(4, it.cont.sh.h * Math.min(1, (s.ing / it.ing.dens) / it.cont.vol) * 0.94);
+        drawStream(g, it, sx, sy + 3, Math.min(surf, by - 3), s.pour || (t - s.tapT < 0.5 ? 'tap' : mode), t); }
+    } else {
+      sg.setAttribute('transform', `translate(${d.srcX},${480 - sh})`);
+      drawSource(sg, it);
+      H.txt(d.srcX + sw / 2, 502, it.ing.name, { 'font-size': 13, 'font-weight': 700, 'text-anchor': 'middle', fill: it.dev === 'kitchen' ? '#fff' : '#dfe7ec' }, g);
+    }
+    // spoon / spatula taking some out
+    const ps = (t - s.scoopT) / 0.9;
+    if (ps >= 0 && ps < 1 && onP) {
+      const dip = ps < 0.42 ? ps / 0.42 : 1 - (ps - 0.42) / 0.58, ysp = top - 70 + dip * 76, xsp = 500 - 10 + (ps > 0.42 ? (ps - 0.42) * 160 : 0);
+      const spg = H.el('g', { transform: `translate(${xsp},${ysp}) rotate(-28)` }, g);
+      const lab = it.dev !== 'kitchen';
+      H.rect(-3, -110, lab ? 5 : 7, 104, { fill: lab ? '#c9cfd4' : '#b7bec4', stroke: '#6b747b', 'stroke-width': 1, rx: 3 }, spg);
+      if (lab) H.rect(-6, -10, 12, 16, { fill: '#c9cfd4', stroke: '#6b747b', 'stroke-width': 1, rx: 2 }, spg);
+      else H.el('ellipse', { cx: 0, cy: 0, rx: 13, ry: 8, fill: '#c7ced3', stroke: '#6b747b', 'stroke-width': 1.2 }, spg);
+      if (ps > 0.42) H.el('ellipse', { cx: 0, cy: -2, rx: lab ? 5 : 10, ry: 4, fill: it.ing.col, stroke: it.ing.edge, 'stroke-width': .8 }, spg);
+    }
+  }
+  drawLCD(g, it, G.lcd);
+  statusChip(it);
+}
+function statusChip(it) {
+  const c = $('stChip'), s = it.s;
+  if (!s.on) { c.textContent = 'Scale off'; c.className = 'status off'; }
+  else if (s.boot) { c.textContent = 'Display test…'; c.className = 'status no'; }
+  else if (it.dev === 'lab2' && s.door === 'open') { c.textContent = 'Door open: reading wanders'; c.className = 'status no'; }
+  else if (stable(it)) { c.textContent = '✓ Steady'; c.className = 'status ok'; }
+  else { c.textContent = 'Settling…'; c.className = 'status no'; }
+  // buttons that depend on the scale
+  $('bUnit').classList.toggle('hidden', it.dev !== 'kitchen');
+  $('bDoor').classList.toggle('hidden', it.dev !== 'lab2');
+  $('bDoor').textContent = 'Door: ' + (s.door === 'open' ? 'open' : 'closed');
+  $('bOn').setAttribute('aria-pressed', String(!!s.on));
+  $('bCont').textContent = (s.contOn ? 'Take ' : 'Put ') + it.cont.noun + (s.contOn ? ' off' : ' on scale');
+  $('bCont').setAttribute('aria-pressed', String(!!s.contOn));
+  const pour = it.type === 'pour';
+  $('pourGroup').classList.toggle('hidden', !pour);
+  $('bCont').closest('.group').classList.toggle('hidden', !pour);
+  $('pourFast').classList.toggle('on', s.pour === 'fast'); $('pourSlow').classList.toggle('on', s.pour === 'slow');
+  $('bTare').title = 'Sets the display to 0 with whatever is on the scale now';
+}
+
+// ---------- camera (viewBox), zoom and pan like the other tools ----------
+const cam = { cx: 500, cy: 340, w: 1000 };
+let view = 'whole', wholeW = 1000;
+const VIEWS = [
+  { id: 'whole', label: 'Whole scale', short: 'Whole', box: it => [28, 104, 972, 512] },
+  { id: 'display', label: 'Display', short: 'Display', box: it => it.dev === 'kitchen' ? [262, 400, 738, 482] : [282, 410, 718, 482] },
+];
+const aspect = () => { const r = svg.getBoundingClientRect(), a = r.height / r.width; return (a > 0 && isFinite(a)) ? a : 0.45; };
+function applyCam() {
+  cam.w = Math.max(40, Math.min(4000, cam.w));
+  const h = cam.w * aspect();
+  svg.setAttribute('viewBox', `${cam.cx - cam.w / 2} ${cam.cy - h / 2} ${cam.w} ${h}`);
+  $('zoomLbl').textContent = '×' + (wholeW / cam.w).toFixed(1);
+  document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
+}
+function fit([x0, y0, x1, y1]) { const a = aspect(); cam.w = Math.max(x1 - x0, (y1 - y0) / a); cam.cx = (x0 + x1) / 2; cam.cy = (y0 + y1) / 2; }
+function preset(v) { view = v; const it = cur(); if (!it) return; fit(VIEWS[0].box(it)); wholeW = cam.w; fit((VIEWS.find(x => x.id === v) || VIEWS[0]).box(it)); applyCam(); }
+function zoomAt(f, sx, sy) { const h = cam.w * aspect(), wx = cam.cx - cam.w / 2 + sx * cam.w, wy = cam.cy - h / 2 + sy * h;
+  cam.w /= f; const h2 = cam.w * aspect(); cam.cx = wx - (sx - .5) * cam.w; cam.cy = wy - (sy - .5) * h2; view = 'free'; applyCam(); }
+VIEWS.forEach(v => { const b = document.createElement('button'); b.dataset.view = v.id; b.type = 'button'; b.innerHTML = `<span class="long">${v.label}</span><span class="short">${v.short}</span>`; b.onclick = () => preset(v.id); $('views').append(b); });
+['−', '+'].forEach((s, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = s; b.setAttribute('aria-label', i ? 'Zoom in' : 'Zoom out'); b.onclick = () => zoomAt(i ? 1.4 : 1 / 1.4, .5, .5); $('views').append(b); });
+const pts = new Map(); let drag = null;
+svg.addEventListener('pointerdown', e => {
+  const a = e.target.closest && e.target.closest('[data-act]');
+  if (a && pts.size === 0) { e.preventDefault(); ({ on: actOn, tare: actTare, unit: actUnit, cont: actCont, door: actDoor })[a.dataset.act](); return; }   // a press on the scale's buttons, the container or the door
+  svg.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (pts.size === 2) { const [p, q] = [...pts.values()]; drag = { kind: 'pinch', d: Math.hypot(p.x - q.x, p.y - q.y) }; return; }
+  drag = { kind: 'pan', x: e.clientX, y: e.clientY, cx: cam.cx, cy: cam.cy, k: cam.w / svg.getBoundingClientRect().width }; svg.classList.add('panning');
+});
+svg.addEventListener('pointermove', e => {
+  if (!pts.has(e.pointerId) || !drag) return; pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (drag.kind === 'pan') { cam.cx = drag.cx - (e.clientX - drag.x) * drag.k; cam.cy = drag.cy - (e.clientY - drag.y) * drag.k; view = 'free'; applyCam(); }
+  else if (pts.size === 2) { const [p, q] = [...pts.values()], dd = Math.hypot(p.x - q.x, p.y - q.y), r = svg.getBoundingClientRect(); zoomAt(dd / drag.d, ((p.x + q.x) / 2 - r.left) / r.width, ((p.y + q.y) / 2 - r.top) / r.height); drag.d = dd; }
+});
+function endPtr(e) { pts.delete(e.pointerId); if (!pts.size) { drag = null; svg.classList.remove('panning'); } else if (drag && drag.kind === 'pinch') drag = null; }
+svg.addEventListener('pointerup', endPtr); svg.addEventListener('pointercancel', endPtr);
+svg.addEventListener('wheel', e => { e.preventDefault(); const r = svg.getBoundingClientRect(); zoomAt(e.deltaY < 0 ? 1.15 : 1 / 1.15, (e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); }, { passive: false });
+new ResizeObserver(() => view === 'free' ? applyCam() : preset(view)).observe(svg);
+
+// ---------- buttons ----------
+$('bOn').onclick = actOn; $('bTare').onclick = actTare; $('bUnit').onclick = actUnit; $('bCont').onclick = actCont; $('bDoor').onclick = actDoor;
+$('tapBtn').onclick = actTap; $('scoopBtn').onclick = actScoop; $('resetBtn').onclick = actReset;
+[['pourFast', 'fast'], ['pourSlow', 'slow']].forEach(([id, mode]) => {     // press and hold (nothing happens on hover)
+  const b = $(id);
+  b.addEventListener('pointerdown', e => { e.preventDefault(); try { b.setPointerCapture(e.pointerId); } catch (x) {} startPour(mode); });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(ev => b.addEventListener(ev, stopPour));
+  b.addEventListener('contextmenu', e => e.preventDefault());
+  b.addEventListener('keydown', e => { if (e.key === ' ' && !e.repeat) { e.preventDefault(); startPour(mode); } });
+  b.addEventListener('keyup', e => { if (e.key === ' ') { e.preventDefault(); stopPour(); } });
+  b.addEventListener('blur', stopPour);
+});
+window.addEventListener('blur', stopPour);
+
+// ---------- test round ----------
+function fillSelect() {
+  const sel = $('objectSel'); sel.replaceChildren();
+  S.items.forEach((it, i) => { const o = document.createElement('option'); o.value = i;
+    o.textContent = `${i + 1}. ${it.name}${it.hinted ? ' (hint)' : it.state === 'todo' ? '' : it.points > 0 ? ' ✓' : ' ✗'}`; sel.append(o); });
+  sel.value = S.idx;
+  $('scoreChip').textContent = `Score ${S.items.reduce((a, it) => a + it.points, 0)} / ${S.items.length}`;
+}
+function newRound() { S.items = makeRound(S.level); S.idx = 0; $('summary').classList.add('hidden'); loadItem(0); }
+const isRead = it => it.type !== 'pour';
+function loadItem(i) {
+  S.idx = i; const it = cur(); S.auto = null;
+  const rd = isRead(it);
+  let ask = it.ask;
+  $('task').innerHTML = `Question ${i + 1} of ${S.items.length}: ${it.name} <small>— ${ask}</small>`;
+  $('targetBox').classList.toggle('hidden', it.type !== 'pour');
+  if (it.type === 'pour') $('targetBox').textContent = 'Target ' + fmtC(it.tc, it.unit, it.dev) + ' ± ' + (it.tolc * resU(it.dev, it.unit)).toFixed(dec(it.dev, it.unit)) + (it.unit === 'g' ? ' g' : ' oz');
+  const lb = it.type === 'unit' && it.unit === 'lboz';
+  $('answer').classList.toggle('hidden', !rd); $('unit').classList.toggle('hidden', !rd);
+  $('answer2').classList.toggle('hidden', !lb); $('unit2').classList.toggle('hidden', !lb);
+  $('kpToggle').classList.toggle('hidden', !rd); if (!rd) $('keypad').classList.add('hidden'); else setKeypad(kpOn);
+  $('unit').textContent = it.type === 'unit' ? 'oz' : 'g';
+  $('answer').placeholder = rd ? (lb ? 'oz' : 'Reading') : ''; $('answer2').placeholder = 'lb';
+  $('answer').value = ''; $('answer2').value = ''; say('', '');
+  $('check').disabled = it.state !== 'todo'; $('next').disabled = it.state === 'todo';
+  if (it.state === 'todo' && !it.hinted) $('breakdown').classList.add('hidden'); else showBreakdown(it);
+  hintState(it); fillSelect();
+  dirty = true; preset('whole');      // a new question always opens zoomed out
+  if (it.state === 'todo') setTimeout(focusAnswer, 0);
+}
+let lastBox = null;
+function focusAnswer() {
+  const it = cur(); if (!it || S.mode !== 'test') return;
+  if (!isRead(it)) { if (document.activeElement && document.activeElement !== document.body && !document.activeElement.closest('.top')) document.activeElement.blur(); return; }
+  const b = it.type === 'unit' && it.unit === 'lboz' ? $('answer2') : $('answer');
+  b.focus({ preventScroll: true }); lastBox = b;
+}
+['answer', 'answer2'].forEach(id => $(id).addEventListener('focus', () => { lastBox = $(id); }));
+function hintState(it) { const b = $('hintBtn'); b.disabled = it.state !== 'todo' || !!it.hinted; b.textContent = it.hinted ? 'Hint shown' : 'Hint (0 points)'; }
+function tareInfo(it) { const s = it.s, r = resG(it.dev, 'g') * 0.6; return Math.abs(s.tare - it.cm) <= r ? 'ok' : s.tare < it.cm - r ? 'low' : 'high'; }
+function check() {
+  const it = cur(); if (S.mode !== 'test' || it.state !== 'todo') return;
+  if (it.type === 'pour') return checkPour(it);
+  return checkRead(it);
+}
+function finishPts(it, ok) { it.points = ok ? (it.hinted ? 0 : it.tries === 1 ? 1 : 0.5) : 0; it.state = 'done'; finish(it); }
+function checkPour(it) {
+  const s = it.s, noun = it.cont.noun, ing = it.ing.name.toLowerCase();
+  if (!s.on) return say('Turn the scale on first (ON/OFF).', 'bad');
+  if (s.boot) return say('Wait for the display test to finish.', 'bad');
+  if (!s.contOn) return say(`Put the ${noun} back on the scale, then press Check.`, 'bad');
+  if (s.ing <= 0) return say(`Pour the ${ing} into the ${noun} first.`, 'bad');
+  if (s.unit !== it.unit) return say(it.unit === 'g' ? 'The target is in grams. Press UNIT until the display shows g, then press Check.' : `The target is in ${UNAME[it.unit]}. Press UNIT until the display shows ${it.unit === 'oz' ? 'oz' : 'lb and oz'}, then press Check.`, 'bad');
+  if (it.dev === 'lab2' && s.door !== 'closed') return say('Close the draft-shield door first, then wait for the stable mark ○. Moving air on the pan makes the last digit wander.', 'bad');
+  if (!stable(it)) return say('Wait until the display settles (the numbers stop changing), then press Check.', 'bad');
+  const amt = counts(s.ing, it.unit, it.dev), key = amt + '|' + Math.round(s.tare * 1000);
+  if (it.tries && key === it.lastKey) return say('That is the same amount as before. Change it, then press Check.', 'bad');
+  it.lastKey = key; it.tries++;
+  const ok = Math.abs(amt - it.tc) <= it.tolc, ti = tareInfo(it), shown = dispCounts(it);
+  it.got = amt; it.tareGot = ti;
+  if (ok) {
+    const extra = ti === 'ok' ? '' : ' It is the right amount, but next time press TARE with the empty ' + noun + ' on: then the display shows only what you add.';
+    say((it.hinted ? '✓ On target (hint used: 0 points).' : it.tries === 1 ? '✓ On target.' : '✓ On target on the second try (½ point).') + ` ${it.ing.name}: ${fmtC(amt, it.unit, it.dev)}.` + extra, 'good');
+    return finishPts(it, true);
+  }
+  if (it.tries === 1) {
+    let why;
+    if (ti === 'low') why = Math.abs(shown - it.tc) <= it.tolc
+      ? `The display still counts the ${noun}: it shows the ${noun} plus the ${ing}, so there isn't enough ${ing} in it. Press Reset, put the empty ${noun} on, press TARE so it shows 0, then pour.`
+      : `The display still counts the ${noun}. Press Reset, put the empty ${noun} on, press TARE so it shows 0, then pour to the target.`;
+    else if (ti === 'high') why = `You pressed TARE after some ${ing} was already in, so the display isn't counting that part. Press Reset, TARE the empty ${noun}, then pour.`;
+    else if (amt > it.tc) why = `Too much: the display is past the target (outside the ±). Spoon some out, then tap back up.`;
+    else why = `Not enough yet: pour slowly or tap until the display reaches the target.`;
+    say('Not quite. ' + why + ' Try once more.', 'bad');
+  } else {
+    say(`Not quite — the target was ${fmtC(it.tc, it.unit, it.dev)}; there is ${fmtC(amt, it.unit, it.dev)} of ${ing} in the ${noun}.`, 'bad');
+    finishPts(it, false);
+  }
+}
+function keyOf(it) {      // the right answer, in display counts
+  if (it.type === 'unit') return counts(it.s0.ing, it.unit, 'kitchen');
+  const r = DEV[it.dev].res.g; return Math.round(it.s0.disp / r) - Math.round(it.cm / r);
+}
+function checkRead(it) {
+  const s = it.s;
+  const clean = v => v.trim().replace(/\s*(g|oz|lb|lbs)\.?$/i, '').trim().replace(/^\./, '0.');
+  const a = clean($('answer').value), b = clean($('answer2').value), lb = it.type === 'unit' && it.unit === 'lboz';
+  if (it.type === 'unit') {
+    if (!s.on) return say('The scale is off. Press Reset to start this question again.', 'bad');
+    if (s.unit !== it.unit) return say(it.unit === 'oz' ? 'Press UNIT until the display shows oz, then read it.' : 'Press UNIT until the display shows lb and oz, then read it.', 'bad');
+  }
+  if (lb && (!a || !b)) return say(!b ? 'Type the pounds in the lb box too (0 if there are none).' : 'Type the ounces in the oz box too.', 'bad');
+  if (!a) return say('Type your reading first.', 'bad');
+  const d = it.type === 'unit' ? 1 : dec(it.dev, 'g');
+  if (!/^\d+(\.\d+)?$/.test(a) || (lb && !/^\d+$/.test(b))) return say(lb ? 'Use digits only: whole pounds in the lb box, ounces (with one decimal place) in the oz box.' : 'Use digits and one decimal point only.', 'bad');
+  const places = (a.split('.')[1] || '').length;
+  if (places > d) return say(`This display shows ${d} decimal place${d > 1 ? 's' : ''}. Write it the same way.`, 'bad');
+  const res = it.type === 'unit' ? 0.1 : DEV[it.dev].res.g;
+  let v = Math.round(Number(a) / res); if (lb) v += Number(b) * 160;
+  const raw = a + '|' + b;
+  if (raw === it.lastRaw) return say('That is the same answer as before. Look again and change it, then press Check.', 'bad');
+  it.lastRaw = raw; it.tries++;
+  const want = keyOf(it), ans = fmtC(want, it.unit, it.dev);
+  if (v === want) { say((it.hinted ? `✓ Correct — ${ans} (hint used: 0 points).` : it.tries === 1 ? `✓ Correct — ${ans}.` : `✓ Correct on the second try — ${ans} (½ point).`), 'good'); return finishPts(it, true); }
+  if (it.tries === 1) {
+    let why;
+    if (it.type === 'unit') {
+      const gram = Math.round(it.s0.ing), totOz = want;
+      if (Math.abs(Number(a) - gram) < 0.6 && !lb) why = 'That looks like the gram reading. Press UNIT until oz shows, then read the new number.';
+      else if (lb && Math.round(Number(a) * 10) === totOz) why = 'That is all of it in ounces. On the lb:oz setting the pounds are shown on their own: read the lb digits, then the oz digits.';
+      else why = lb ? 'Read the two groups of digits: the lb digits first, then the oz digits (with one decimal place).' : 'Read the digits again, and watch where the decimal point is.';
+    } else {
+      const r = DEV[it.dev].res.g, tot = Math.round(it.s0.disp / r), cm = Math.round(it.cm / r);
+      if (v === tot) why = `That is the whole reading: the display still counts the ${it.cont.noun}. Subtract the empty ${it.cont.noun}'s mass from the notebook.`;
+      else if (v === cm) why = `That is the empty ${it.cont.noun}. The contents are the difference: reading now − empty ${it.cont.noun}.`;
+      else why = 'Subtract: reading now − empty container. Line up the decimal points before you subtract.';
+    }
+    say('Not quite. ' + why + ' Try once more.', 'bad');
+  } else { say(`Not quite — the answer is ${ans}.`, 'bad'); finishPts(it, false); }
+}
+function finish(it) { $('check').disabled = true; $('next').disabled = false; showBreakdown(it); hintState(it); fillSelect(); dirty = true;
+  if (S.items.every(x => x.state !== 'todo')) showSummary(); }
+function showBreakdown(it) {
+  let h = '';
+  const tol = (it.tolc !== undefined) ? (it.tolc * resU(it.dev, it.unit)).toFixed(dec(it.dev, it.unit)) + (it.unit === 'g' ? ' g' : ' oz') : '';
+  if (it.type === 'pour') {
+    const lo = fmtC(it.tc - it.tolc, it.unit, it.dev), hi = fmtC(it.tc + it.tolc, it.unit, it.dev);
+    const steps = ['<b>ON</b>', `put the empty <b>${it.cont.noun}</b> on`, '<b>TARE</b> → display 0'];
+    if (it.unit !== 'g') steps.push(`<b>UNIT</b> until it shows <b>${it.unit === 'oz' ? 'oz' : 'lb and oz'}</b>`);
+    if (it.dev === 'lab2') steps.push('open the door to pour');
+    steps.push('<b>Pour fast</b> until close, then <b>Pour slow</b> and <b>Tap</b>; too much → <b>Spoon out</b>');
+    if (it.dev === 'lab2') steps.push('<b>close the door</b>, wait for ○');
+    h = `Steps: ${steps.join(' → ')}.<br>Target <span class="m">${fmtC(it.tc, it.unit, it.dev)} ± ${tol}</span>: the display must end between <b>${lo}</b> and <b>${hi}</b>.`;
+    if (it.state === 'done' && it.got !== undefined) h += ` You weighed out <span class="v">${fmtC(it.got, it.unit, it.dev)}</span> of ${it.ing.name.toLowerCase()}${it.tareGot === 'ok' ? ' (tared correctly)' : it.tareGot === 'low' ? ' — the display was still counting the ' + it.cont.noun : ' — TARE was pressed with some already in'}.`;
+  } else if (it.type === 'unit') {
+    const want = keyOf(it), g = Math.round(it.s0.ing);
+    h = `The ${it.ing.name.toLowerCase()} is <span class="m">${g} g</span>. Press <b>UNIT</b> to change the unit: g → oz → lb:oz. ${g} ÷ 28.35 = <b>${(it.s0.ing / GOZ).toFixed(1)} oz</b>`;
+    if (it.unit === 'lboz') { const lb = Math.floor(want / 160); h += `; 16 oz = 1 lb, so ${(want / 10).toFixed(1)} oz = <span class="v">${fmtC(want, 'lboz', 'kitchen')}</span>.`; }
+    else h += ` → the display reads <span class="v">${fmtC(want, 'oz', 'kitchen')}</span>.`;
+  } else {
+    const r = DEV[it.dev].res.g, d = dec(it.dev, 'g'), tot = (Math.round(it.s0.disp / r) * r).toFixed(d), cm = it.cm.toFixed(d), want = keyOf(it);
+    h = `Not tared, so the display counts the ${it.cont.noun} too. Reading now <span class="m">${tot} g</span> − empty ${it.cont.noun} <span class="m">${cm} g</span> = <span class="v">${(want * r).toFixed(d)} g</span> of ${it.ing.name.toLowerCase()}.`;
+  }
+  $('breakdown').innerHTML = h + ' <button id="showMe" type="button">Show me</button>';
+  $('breakdown').classList.remove('hidden');
+  $('showMe').onclick = () => preset('display');
+}
+function useHint() { const it = cur(); if (it.state !== 'todo' || it.hinted) return; it.hinted = true; showBreakdown(it); hintState(it); fillSelect();
+  say('Hint: here is how to do it. You can still finish it, but this question now scores 0.', ''); }
+$('hintBtn').onclick = useHint; $('hintBtn').title = 'Shows how to do it. Using a hint means 0 points for this question.';
+function showSummary() {
+  const score = S.items.reduce((a, it) => a + it.points, 0), nh = S.items.filter(x => x.hinted).length;
+  $('summary').innerHTML = `<b>Round complete: ${score} / ${S.items.length}.</b>${nh ? ` ${nh} hint${nh > 1 ? 's' : ''} used. When you're ready, do a round with no hints for your certificate.` : ' No hints used.'} <button id="again" class="primary" type="button">New round</button>`;
+  $('summary').classList.remove('hidden'); $('again').onclick = newRound;
+  if (window.MLabSession) MLabSession.roundDone(S.items, $('summary'));
+  if (S.level < 3) {
+    if (score >= 8 && !nh) { const b = document.createElement('button'); b.type = 'button'; b.className = 'nextLevel'; b.textContent = 'Go to Level ' + lab(S.level + 1) + ' ▶';
+      b.style.cssText = 'background:#16a34a;border-color:#15803d;color:#fff;font-weight:700;margin-left:6px'; b.onclick = () => setLevel(S.level + 1); $('summary').append(b); }
+    else { const sp = document.createElement('span'); sp.textContent = ' Score 8 or more with no hints to unlock Level ' + lab(S.level + 1) + '.'; $('summary').append(sp); }
+  }
+}
+$('check').onclick = check;
+$('next').onclick = () => { const n = S.items.findIndex((x, i) => i > S.idx && x.state === 'todo'), any = S.items.findIndex(x => x.state === 'todo');
+  if (n >= 0) loadItem(n); else if (any >= 0) loadItem(any); else showSummary(); };
+$('objectSel').onchange = e => loadItem(Number(e.target.value));
+// Enter checks; Enter again (once the question is finished) goes to the next one. Works for doing questions too (no box to type in).
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || S.mode !== 'test') return;
+  const a = document.activeElement;
+  if (a && (a.tagName === 'SELECT' || a.tagName === 'SUMMARY' || (a.closest && (a.closest('#mlDlg') || a.closest('#summary') || a.closest('.top'))))) return;
+  if (a && a.tagName === 'BUTTON' && (a.id === 'next' || a.id === 'check' || a.id === 'showMe')) { /* handled below */ }
+  e.preventDefault();
+  const it = cur();
+  if (it.state !== 'todo' && !$('next').disabled) { $('next').click(); focusAnswer(); } else check();
+}, true);
+// on-screen keypad
+let kpOn = matchMedia('(pointer:coarse)').matches;
+['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '.', '⌫'].forEach(k => {
+  const b = document.createElement('button'); b.type = 'button'; b.textContent = k; b.dataset.k = k;
+  b.onclick = () => { const box = lastBox && !lastBox.classList.contains('hidden') ? lastBox : $('answer');
+    if (k === '⌫') box.value = box.value.slice(0, -1); else if (k !== '.' || (!box.value.includes('.') && box.id === 'answer')) box.value += k; };
+  $('keypad').append(b);
+});
+function setKeypad(on) { kpOn = on; $('keypad').classList.toggle('hidden', !on); $('kpToggle').setAttribute('aria-pressed', String(on)); ['answer', 'answer2'].forEach(id => $(id).setAttribute('inputmode', on ? 'none' : id === 'answer' ? 'decimal' : 'numeric')); }
+$('kpToggle').onclick = () => setKeypad(!kpOn);
+
+// ---------- Teach mode: step by step, the scale does each step itself ----------
+const DEVFOR = [null, 'kitchen', 'lab1', 'kitchen'];
+function teachSteps(it) {
+  const d = it.dev, kit = d === 'kitchen', noun = it.cont.noun, T = fmtC(it.tc, it.unit, it.dev), tol = (it.tolc * resU(it.dev, it.unit)).toFixed(dec(it.dev, it.unit)) + (it.unit === 'g' ? ' g' : ' oz');
+  const st = [];
+  st.push({ t: `Press <b>ON/OFF</b>. Every segment lights up for a moment (a display test), then it shows <b>0</b>. A scale zeroes itself when it is switched on.`, a: () => { if (!it.s.on) actOn(); } });
+  if (d === 'lab2') st.push({ t: `This balance reads to <b>0.01 g</b>, so it has a glass <b>draft shield</b>. Open the door to reach the pan.`, a: () => { it.s.door = 'open'; } });
+  st.push({ t: `Put the empty <b>${it.cont.name}</b> on the ${kit ? 'platform' : 'pan'}. The display now shows the ${noun}'s mass: the scale weighs <em>everything</em> on it.`, a: () => { it.s.contOn = true; } });
+  if (d === 'lab2') st.push({ t: `Close the door and watch the last digit: with the door open, air moving over the pan makes it wander. Closed, it settles and the stable mark <b>○</b> lights.`, a: () => { it.s.door = 'closed'; } });
+  st.push({ t: `Press <b>TARE</b> (zero). The display goes back to <b>0</b> and <b>NET</b> lights up: from now on it only counts what you add, not the ${noun}.`, a: () => { it.s.tare = total(it); } });
+  if (it.unit !== 'g') st.push({ t: `Press <b>UNIT</b> to change the unit: <b>g → oz → lb:oz</b>. The mass doesn't change, only how it is shown. 1 oz ≈ 28.35 g, and 16 oz = 1 lb. The target is <b>${T}</b>.`, a: () => { it.s.unit = it.unit; } });
+  st.push({ t: `The target is <b>${T} ± ${tol}</b>. Hold <b>Pour fast</b> until you are getting close.`, a: () => { S.auto = { kind: 'pour', mode: 'fast', until: tgtG(it) * 0.82 }; } });
+  st.push({ t: `Switch to <b>Pour slow</b> for the last part. Let go a little early: what is still falling lands after you stop. (Here it went a little too far.)`, a: () => { S.auto = { kind: 'pour', mode: 'slow', until: tgtG(it) + (it.tolc + 6) * resG(it.dev, it.unit) }; } });
+  st.push({ t: `Too much? <b>Spoon out</b> a little. The display goes down.`, a: () => { actScoop(); const r = resG(it.dev, it.unit); if (!it.s.scoopDone) it.s.scoopAmt = Math.min(it.s.ing, Math.max(it.s.scoopAmt, it.s.ing - tgtG(it) + rr(2.5, 4) * r)); } });
+  st.push({ t: `<b>Tap</b> adds a pinch at a time. Tap, wait, look, until the display is on the target (anywhere from ${fmtC(it.tc - it.tolc, it.unit, it.dev)} to ${fmtC(it.tc + it.tolc, it.unit, it.dev)} counts).`, a: () => { S.auto = { kind: 'taps', next: 0 }; } });
+  if (d === 'lab2') st.push({ t: `Close the door again and wait for the stable mark <b>○</b> before you read.`, a: () => { it.s.door = 'closed'; } });
+  st.push({ t: `Wait until the numbers stop changing, then read it. <b>Forgot TARE?</b> Then the display still counts the ${noun}: you would stop pouring too early and be short by the ${noun}'s mass (${fmtC(counts(it.cm, it.unit, it.dev), it.unit, it.dev)} here).`, a: () => {} });
+  if (d !== 'kitchen') st.push({ t: `No TARE, but you wrote down the empty ${noun} first? Then subtract: <b>mass of contents = reading with contents − empty ${noun}</b>. Line up the decimal points. Here: ${fmtC(counts(it.cm + it.s.ing, 'g', d), 'g', d)} − ${fmtC(counts(it.cm, 'g', d), 'g', d)} = ${fmtC(counts(it.cm + it.s.ing, 'g', d) - counts(it.cm, 'g', d), 'g', d)}.`, a: () => {} });
+  return st;
+}
+const tgtG = it => it.tc * resU(it.dev, it.unit) * (it.unit === 'g' ? 1 : GOZ);
+function autoStep(it, t) {
+  const A = S.auto; if (!A || S.mode !== 'teach') return;
+  const s = it.s;
+  if (A.kind === 'pour') {
+    if (!s.pour) { if (!startPour(A.mode)) { S.auto = null; return; } }
+    if (s.ing + inFlight(s) >= A.until) { stopPour(); S.auto = null; }
+  } else if (A.kind === 'taps') {
+    if (t < A.next || s.fall.length || !stable(it)) return;
+    const c = counts(s.ing, it.unit, it.dev);
+    if (c < it.tc) { actTap(); A.next = t + 0.5; } else if (c > it.tc + it.tolc) { actScoop(); it.s.scoopAmt = Math.min(it.s.ing, it.s.ing - tgtG(it) + 3 * resG(it.dev, it.unit)); A.next = t + 1.2; } else S.auto = null;
+  }
+}
+function showTeach() {
+  if (S.mode !== 'teach') return;
+  const it = S.teach, st = teachSteps(it);
+  $('teachInfo').innerHTML = `<b>Teach mode</b> · ${it.dev === 'kitchen' ? 'Kitchen scale' : it.dev === 'lab1' ? 'Lab balance, 0.1 g' : 'Lab balance, 0.01 g, with a draft shield'} · weigh out <b>${fmtC(it.tc, it.unit, it.dev)}</b> of ${it.ing.name.toLowerCase()}. Press <b>Next step</b>, or use the buttons yourself.`;
+  const done = st.slice(0, S.tstep).map((x, i) => `<b>Step ${i + 1}.</b> ${x.t}`);
+  $('stepText').innerHTML = done.length ? done.slice(0, -1).map(x => `<div style="opacity:.7">${x}</div>`).join('') + `<div id="stepNow">${done[done.length - 1]}</div>` : '';
+  if (S.msg) $('stepText').innerHTML += `<div style="color:#a2421a;font-weight:600;margin-top:4px">${S.msg}</div>`;
+  $('stepBtn').disabled = S.tstep >= st.length; $('stepReset').disabled = !S.tstep;
+}
+$('stepBtn').onclick = () => { const st = teachSteps(S.teach); if (S.tstep >= st.length) return; S.msg = ''; S.auto = null; stopPour(); st[S.tstep].a(); S.msg = ''; S.tstep++; dirty = true; showTeach();
+  if (S.tstep === 1) preset('whole'); };
+$('stepReset').onclick = () => { S.teach = makeTeachSame(S.teach); S.tstep = 0; S.auto = null; dirty = true; showTeach(); preset('whole'); };
+$('newEx').onclick = () => { S.teach = makeTeach(S.tdev); S.tstep = 0; S.auto = null; dirty = true; showTeach(); preset('whole'); };
+document.querySelectorAll('[data-dev]').forEach(b => b.onclick = () => { S.tdev = b.dataset.dev; S.teach = makeTeach(S.tdev); S.tstep = 0; S.auto = null; showChrome(); showTeach(); dirty = true; preset('whole'); });
+
+// ---------- modes and levels ----------
+function urlSave() { try { history.replaceState(null, '', `?level=${lab(S.level).replace(/\+/g, 'p')}${S.mode === 'teach' ? '&mode=teach' : ''}`); } catch (e) {} }
+function showChrome() {
+  document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === S.mode)));
+  document.querySelectorAll('[data-level]').forEach(b => { b.textContent = lab(+b.dataset.level); b.setAttribute('aria-pressed', String(+b.dataset.level === S.level)); });
+  document.querySelectorAll('[data-dev]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.dev === S.tdev)));
+  $('gradeChip').textContent = (S.mode === 'teach' ? 'Teach · ' : '') + 'Level ' + lab(S.level);
+  $('teachCard').classList.toggle('hidden', S.mode !== 'teach'); $('testCard').classList.toggle('hidden', S.mode !== 'test');
+  $('devGroup').classList.toggle('hidden', S.mode !== 'teach');
+  $('objectSel').classList.toggle('hidden', S.mode !== 'test'); $('scoreChip').classList.toggle('hidden', S.mode !== 'test');
+  window.MLabToolSuffix = 'Level ' + lab(S.level) + ' · ' + ['kitchen scale in grams', 'lab balance 0.1 g', 'oz and lb:oz, 0.01 g balance'][S.level - 1];
+}
+function setMode(m) { S.mode = m; S.auto = null; stopPour(); if (m === 'teach') { S.tdev = DEVFOR[S.level]; S.teach = makeTeach(S.tdev); S.tstep = 0; showChrome(); showTeach(); dirty = true; preset('whole'); } else { showChrome(); newRound(); } urlSave(); }
+function setLevel(n) { S.level = n; urlSave(); if (S.mode === 'teach') { S.tdev = DEVFOR[n]; S.teach = makeTeach(S.tdev); S.tstep = 0; showChrome(); showTeach(); dirty = true; preset('whole'); } else { showChrome(); newRound(); } }
+document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => setMode(b.dataset.mode));
+document.querySelectorAll('[data-level]').forEach(b => b.onclick = () => setLevel(+b.dataset.level));
+
+// ---------- the animation loop: pouring, falling, the display settling ----------
+let lastT = 0;
+function loop(ts) {
+  const t = ts / 1000, dt = Math.min(0.05, lastT ? t - lastT : 0.016); lastT = t;
+  const it = cur();
+  if (it) { const busy = stepSim(it, dt, now()); autoStep(it, now()); if (busy || dirty) { draw(); dirty = false; } }
+  requestAnimationFrame(loop);
+}
+S.tdev = DEVFOR[S.level];
+if (S.mode === 'teach') { S.teach = makeTeach(S.tdev); showChrome(); showTeach(); } else { showChrome(); newRound(); }
+preset('whole');
+requestAnimationFrame(loop);
+window.__DS = { S, cur, DEV, counts, dispCounts, stable, keyOf, check, loadItem, newRound, setLevel, setMode, startPour, stopPour, actTap, actTare, actOn, actCont, actUnit, actDoor, actScoop, actReset, total, tgtG, preset };   // test hook (not shown to students)
+</script>
+<script src="../common/menu.js?v=6"></script>
+<script>
+// until this tool is in menu.js: make sure the tool menu names this page (the certificate reads it)
+(function () { const sel = document.getElementById('toolNav'); if (!sel) return;
+  const o = [...sel.options].find(x => /digital-scale\/?$/.test(x.value));
+  if (o) o.selected = true; else { const n = document.createElement('option'); n.value = '../digital-scale/'; n.textContent = 'Digital scale · Levels 7–10'; n.selected = true; sel.insertBefore(n, sel.options[sel.options.length - 1] || null); }
+})();
+</script>
+</body>
+</html>

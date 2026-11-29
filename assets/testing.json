@@ -1,5 +1,12 @@
 [
   {
+    "id": "digital-scale-v1",
+    "date": "Nov 28",
+    "title": "Digital scale: tare, then pour to a target (kitchen scale + lab balance)",
+    "url": "/measurement/digital-scale/",
+    "note": "Press ON, put the bowl on, TARE to 0, hold Pour fast/slow, Tap a pinch, Spoon out if over. Forgetting TARE gives 'the display still counts the bowl'. Level 9 (?level=9): 0.1 g balance + mass-of-contents subtraction. Level 10: oz and lb:oz (press UNIT), reading after a unit change, 0.01 g balance with draft-shield door. Teach mode (&mode=teach) runs the steps itself for the projector."
+  },
+  {
     "id": "combo-square-v1",
     "date": "Nov 28",
     "title": "Combination square: Teach mode + 3 test levels",

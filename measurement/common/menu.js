@@ -21,6 +21,7 @@
     ['measuring-cup', 'Measuring cup · Levels 7–10++', []],
     ['micrometer', 'Micrometer · Levels 10–10+', []],
     ['vernier-caliper', 'Vernier caliper · Levels 9–10+', ['vernier-caliper-002', 'vernier-caliper-inch']],
+    ['digital-scale', 'Digital scale · Levels 7–10', []],
     ['combination-square', 'Combination square · Levels 7–10+', []],
     ['speed-square', 'Speed square · Levels 10–10+', []],
     ['multimeter', 'Analog multimeter · Levels 9–10+', []],
