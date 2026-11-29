@@ -472,7 +472,7 @@ function loadItem(i){
   hintState(it);
   MLabLive.mark(LIVE, it);   // Show reading on = this object scores 0
   fillSelect();
-  preset(view==='free' ? 'whole' : view);
+  preset(it.state==='todo' || view==='free' ? 'whole' : view);   // a new question always opens on the whole tool, so the student moves it into place first
 }
 function setFeedback(msg, cls){ const f=$('feedback'); f.textContent=msg; f.className=cls; }
 function check(){
