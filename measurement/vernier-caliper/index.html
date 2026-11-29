@@ -392,7 +392,7 @@ function loadItem(i){
   setOpen(it.size + 4 + Math.random()*9);
   $('task').innerHTML = `Object ${i+1} of ${R.items.length}: ${it.obj.name} <small>— measure the ${it.obj.dim}</small>`;
   $('answer').value=''; setFeedback('', '');
-  $('check').disabled = it.state!=='todo'; $('next').disabled = it.state==='todo';
+  $('check').disabled = it.state!=='todo'; $('next').disabled = it.state==='todo'; if(it.state==='todo') setTimeout(()=>{ try{ $('answer').focus({preventScroll:true}); }catch(e){} },0);   // cursor waits in the answer box
   if(it.state==='todo' && !it.hinted) $('breakdown').classList.add('hidden'); else showBreakdown(it);
   hintState(it);
   fillSelect();

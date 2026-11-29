@@ -1,5 +1,6 @@
 // ==========================================================
 //  MEASUREMENT LAB - shared practice engine - V3 (grade 7–8 tools)
+//  V10: the cursor starts in the answer box on every new question (also after Next).
 //  V9: opt-in uncertainty (± notation) for the Grade 10 levels.
 //  T.pm(it) returns the uncertainty (half of one small line, in the
 //  answer's unit) or null. When it is set, the answer must be written
@@ -91,7 +92,7 @@ function fracEntry(o) {
     const w = W.value, n = N.value, d = D.value;
     $('answer').value = (n || d) ? (w ? w + ' ' : '') + n + '/' + d : w;
   }
-  function go(b) { b.focus(); last = b; try { b.setSelectionRange(b.value.length, b.value.length); } catch (e) {} }
+  function go(b) { b.focus({ preventScroll: true }); last = b; try { b.setSelectionRange(b.value.length, b.value.length); } catch (e) {} }
   const full = (b, k) => b.value.length >= max[k];
   function clean(b) {    // digits only (one decimal point allowed in the whole box)
     let v = b.value.replace(b === W ? /[^\d.]/g : /\D/g, '');
@@ -269,6 +270,8 @@ function start(T) {
     fillSelect();
     // tools where objects may be off 0 always open a new question zoomed out (whole view), so the view never gives it away
     preset(T.align && it.state === 'todo' ? HOME.id : view === 'free' ? HOME.id : view);
+    // V10: the cursor waits in the answer box for every new question (type the reading straight away; click elsewhere to do anything else)
+    if (it.state === 'todo' && !(T.noInput && T.noInput(it))) setTimeout(() => { try { focusAnswer(); } catch (e) {} }, 0);
   }
   function setFeedback(msg, cls) { const f = $('feedback'); f.textContent = msg; f.className = cls; }
   function check() {
@@ -368,7 +371,7 @@ function start(T) {
   }
   $('check').onclick = check;
   // Enter checks the answer; Enter again (once the object is finished) goes to the next object
-  const focusAnswer = () => { if (FE && FE.on) FE.focus(); else $('answer').focus(); };
+  const focusAnswer = () => { if (FE && FE.on) FE.focus(); else $('answer').focus({ preventScroll: true }); };
   function onEnter(e) {
     if (e.key !== 'Enter') return;
     e.preventDefault();
