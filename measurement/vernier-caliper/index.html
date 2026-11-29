@@ -392,7 +392,7 @@ function loadItem(i){
 function setFeedback(msg, cls){ const f=$('feedback'); f.textContent=msg; f.className=cls; }
 function check(){
   const it = cur(); if(it.state!=='todo') return;
-  const raw = $('answer').value.trim();
+  const raw = $('answer').value.trim().replace(/^\./, '0.');   // ".9" is read as 0.9
   if(!raw) return setFeedback('Type your reading first.', 'bad');
   if(!/^\d+(\.\d+)?$/.test(raw)) return setFeedback('Use digits and a decimal point only, for example 24.6', 'bad');
   if(!touching()) return setFeedback('The jaw is not touching the object yet. Close it until it touches, then read the scale.', 'bad');

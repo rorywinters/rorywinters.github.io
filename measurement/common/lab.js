@@ -152,7 +152,7 @@ function start(T) {
   function setFeedback(msg, cls) { const f = $('feedback'); f.textContent = msg; f.className = cls; }
   function check() {
     const it = cur(); if (it.state !== 'todo') return;
-    const raw = $('answer').value.trim();
+    const raw = $('answer').value.trim().replace(/^\./, '0.');   // ".9" is read as 0.9
     if (!raw) return setFeedback('Type your reading first.', 'bad');
     const p = T.parse(raw, it);
     if (p.err) return setFeedback(p.err, 'bad');
