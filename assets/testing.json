@@ -1,5 +1,12 @@
 [
   {
+    "id": "rr-p6",
+    "date": "Nov 28",
+    "title": "Road Ready P6: traffic lights, roundabout, drive-forward parking lot",
+    "url": "/driving/road-ready/",
+    "note": "Default start: pull forward out of the parking spot. Lights at the centre corner (red/amber/green, right on red). Roundabout on the east street (yield, signal right before your exit). Scenario menu: forward out / backing out / intersections only."
+  },
+  {
     "id": "multimeter-v1",
     "date": "Nov 28",
     "title": "Analog multimeter: read the needle (Teach and Test)",

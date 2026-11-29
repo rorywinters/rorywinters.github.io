@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- ROAD READY - PROGRAM 5 (P5: parking lot start, real-looking mirrors you tap to check, A-pillars to the dash corners; P4: dash panel on the right: GPS, limit, speed; lowered wheel with BRAKE and GAS in its gaps; seat, hood, car size; curbs; interior; mirror aim) -->
+<!-- ROAD READY - PROGRAM 6 (P6: traffic lights at the centre corner, a roundabout on the east street, pull-forward parking lot start; P5: parking lot start, real-looking mirrors you tap to check, A-pillars to the dash corners; P4: dash panel on the right: GPS, limit, speed; lowered wheel with BRAKE and GAS in its gaps; seat, hood, car size; curbs; interior; mirror aim) -->
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Road Ready (P5) · Winters Innovative Solutions</title>
+<title>Road Ready (P6) · Winters Innovative Solutions</title>
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; height: 100%; overflow: hidden; background: #111; color: #eee;
@@ -42,6 +42,7 @@
   #limitBox small { display: block; font-size: 8px; letter-spacing: .5px; }
   #limitBox b { font-size: 22px; line-height: 1; }
   #limitBox.school { background: #c8e81e; }
+  #limitBox.advis { background: #f5c400; }
   /* mirrors */
   .mirror { position: fixed; border: 4px solid #222; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.6); z-index: 2; cursor: pointer; }
   .mirror[hidden] { display: none; }
@@ -194,7 +195,7 @@
 <canvas id="rainCv"></canvas>
 
 <div id="top">
-  <span class="title">ROAD READY P5</span>
+  <span class="title">ROAD READY P6</span>
   <button data-a="SCEN">SCENARIO</button>
   <button data-a="HOLD" id="holdBtn" title="Let go of the gas and the car keeps its speed until you brake">SPEED HOLD ON</button>
   <button data-a="NIGHT" id="nightBtn">NIGHT</button>
@@ -262,15 +263,16 @@
 <div class="over" id="done" hidden><div class="card"><h2>Drive complete!</h2><p id="doneText"></p><button data-a="RESET">DRIVE AGAIN</button></div></div>
 <div class="over" id="scen" hidden><div class="card">
   <h2 style="margin-top:0">Scenario</h2>
-  <button class="item" data-a="SCEN1"><b>1 &middot; Parking lot, then four-way stops</b><span>Back out of a stall, leave the lot, merge into traffic, then 8 four-way stops.</span></button>
-  <button class="item" data-a="SCEN2"><b>2 &middot; Four-way stops only</b><span>Start on the street. Residential, 50 km/h, a school zone, people walking. 8 stops.</span></button>
+  <button class="item" data-a="SCEN1"><b>1 &middot; Parking lot (drive forward out), then intersections</b><span>Pull forward out of a stall, leave the lot, merge into traffic, then 8 intersections: four-way stops, a traffic light and a roundabout.</span></button>
+  <button class="item" data-a="SCEN2"><b>2 &middot; Backing out of a parking spot (harder), then intersections</b><span>Check your mirror, shoulder check, back out slowly while looking back, then the same drive.</span></button>
+  <button class="item" data-a="SCEN3"><b>3 &middot; Intersections only</b><span>Start on the street. Four-way stops, a traffic light, a roundabout, a school zone, people walking. 8 intersections.</span></button>
   <button class="item soon"><b>Out of a back lane across a sidewalk</b><span>Coming later</span></button>
-  <button class="item soon"><b>City traffic lights</b><span>Coming later</span></button>
+  <button class="item soon"><b>Busy city lights: two lanes, advance greens</b><span>Coming later</span></button>
   <button class="item soon"><b>Highway: merging and passing</b><span>Coming later</span></button>
   <button id="scenClose" style="margin-top:8px">Close</button>
 </div></div>
 
-<script type="module" src="sim.js?v=20261128p5g"></script>
+<script type="module" src="sim.js?v=20261128p6a"></script>
 <script src="/assets/tester.js?v=4"></script>
 </body>
 </html>
