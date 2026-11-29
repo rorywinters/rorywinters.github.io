@@ -26,6 +26,7 @@
     'measuring-cup': ['7', '10', '10+', '10++'],
     'micrometer': ['10', '10+'],
     'vernier-caliper': ['9', '10', '10+'],
+    'speed-square': ['10', '10+'],
     'multimeter': ['9', '10', '10+'],
   };
   // pages that hold one level of a split tool: folder -> [tool, internal level]

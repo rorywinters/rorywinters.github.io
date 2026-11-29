@@ -41,6 +41,9 @@ main{flex:1;display:flex;flex-direction:column;gap:8px;padding:8px 12px 12px;max
 #stage{width:100%;height:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
 #stage.panning{cursor:grabbing}
 #thimble{cursor:ns-resize;outline:none}
+#thimble.seethru > rect, #thimble.seethru > path.thbody{fill-opacity:.28}
+#thimble.seethru > line{opacity:.25}
+#seeThru[aria-pressed="true"]{background:#dbeafe;border-color:#2563eb}
 #thimble:focus-visible .thbody{stroke:#f0b429;stroke-width:4}
 .overlay{position:absolute;top:8px;display:flex;gap:6px;pointer-events:none}
 .overlay.l{left:8px}.overlay.r{right:8px}
@@ -113,6 +116,7 @@ footer{font-size:.78rem;color:var(--muted);padding:0 12px 10px;max-width:1400px;
       <button data-view="scale" aria-pressed="false"><span class="long">Scale close-up</span><span class="short">Scale</span></button>
       <button id="zoomOut" aria-label="Zoom out">−</button>
       <button id="zoomIn" aria-label="Zoom in">+</button>
+      <button id="seeThru" aria-pressed="false" title="Make the thimble see-through so you can see the sleeve scale under it">See-through thimble</button>
       <button id="resetPos" title="Put the tool back where this question started and show the whole tool" style="background:#fff3c4;font-weight:700">Reset</button>
     </div>
     <div class="group" role="group" aria-label="Level"><span class="lbl">Level</span><button type="button" data-level="1">10</button><button type="button" data-level="2">10+</button></div>
@@ -143,29 +147,33 @@ footer{font-size:.78rem;color:var(--muted);padding:0 12px 10px;max-width:1400px;
     <div id="summary" class="hidden" style="margin-top:6px"></div>
     <details style="margin-top:6px" id="help1">
       <summary>How to read a metric micrometer (0.01 mm)</summary>
+      <p style="margin:6px 0 0"><b>In short:</b> reading = what the <b>sleeve</b> shows (whole mm + maybe a half) + the <b>thimble</b> line sitting on the long datum line (hundredths).</p>
       <ol style="margin:6px 0 0;padding-left:20px;line-height:1.6">
-        <li>Turn the thimble until the spindle just touches the object. Finish with the <b>ratchet</b> so you don't squeeze too hard.</li>
-        <li>Open <em>Scale close-up</em>. On the sleeve, find the <b>last whole-millimetre line</b> showing to the left of the thimble edge (lines <b>above</b> the long datum line, numbered every 5 mm).</li>
-        <li>Look <b>below</b> the datum line. If a <b>half-millimetre line</b> is showing past that whole-millimetre line, add <b>0.5 mm</b>.</li>
-        <li>Find the thimble line that lines up with the datum line. Each thimble line is <b>0.01 mm</b> (50 lines = one turn = 0.5 mm).</li>
-        <li>Add them: sleeve + thimble. For example 7.5 mm + line 23 (0.23 mm) = <b>7.73 mm</b>. Always give two decimal places.</li>
+        <li>Close the spindle on the object. Finish with the <b>Ratchet</b> button so you don't squeeze too hard. Then tap <em>Scale</em>.</li>
+        <li><b>Sleeve, top row</b> (above the long line): each line is <b>1 mm</b>; every fifth one is numbered 0, 5, 10… Find the <b>last top line you can see</b> to the left of the thimble edge.</li>
+        <li><b>Sleeve, bottom row</b> (below the long line): these are the <b>half-millimetres</b>. If a bottom line shows <b>after</b> that last top line, add <b>0.5 mm</b>.</li>
+        <li><b>Thimble:</b> find the thimble line that touches the long datum line. Its number is in <b>hundredths</b>: line 23 means 0.23 mm. The numbers count <b>up as you go up</b> the thimble.</li>
+        <li><b>Add them:</b> 7 mm + 0.5 mm + 0.23 mm = <b>7.73 mm</b>. Always give two decimal places.</li>
       </ol>
-      <p style="margin:6px 0 0">Careful: if the thimble reads in the high 40s, the half-millimetre line may be <em>almost</em> showing but not yet past the edge. Only count lines you can really see.</p>
+      <p style="margin:6px 0 0"><b>Why the halves?</b> One full turn of the thimble moves the spindle only 0.5 mm, so the thimble counts 0 to 49 twice for every millimetre. The bottom row tells you which half you are in.</p>
+      <p style="margin:6px 0 0"><b>Tip:</b> tap <em>See-through thimble</em> to watch the sleeve lines that are hidden under the thimble. Only count lines left of the thimble edge.</p>
     </details>
     <details style="margin-top:6px" id="help2">
       <summary>How to read an inch micrometer (0.001 in)</summary>
+      <p style="margin:6px 0 0"><b>In short:</b> reading = sleeve number (tenths) + small sleeve lines (0.025 each) + the thimble line on the datum (thousandths).</p>
       <ol style="margin:6px 0 0;padding-left:20px;line-height:1.6">
-        <li>Turn the thimble until the spindle just touches the object. Finish with the <b>ratchet</b>.</li>
-        <li>Open <em>Scale close-up</em>. Find the <b>last number</b> showing on the sleeve to the left of the thimble edge. Each number is <b>0.100 in</b> (3 means 0.300 in).</li>
-        <li>Count the <b>small lines</b> showing past that number. Each one is <b>0.025 in</b> (there are 3 between numbers).</li>
-        <li>Find the thimble line that lines up with the datum line. Each thimble line is <b>0.001 in</b> (25 lines = one turn = 0.025 in).</li>
-        <li>Add all three: e.g. 0.300 + 2 × 0.025 + 0.013 = <b>0.363 in</b>. Always give three decimal places.</li>
+        <li>Close the spindle on the object with the <b>Ratchet</b>, then tap <em>Scale</em>.</li>
+        <li>Find the <b>last number</b> showing on the sleeve left of the thimble edge. Each number is <b>0.100 in</b> (3 means 0.300 in).</li>
+        <li>Count the <b>small lines</b> showing past that number. Each is <b>0.025 in</b> (3 between numbers).</li>
+        <li>Find the thimble line touching the datum line. Each thimble line is <b>0.001 in</b> (25 lines = one turn = 0.025 in). The numbers count <b>up as you go up</b> the thimble.</li>
+        <li>Add all three: 0.300 + 2 × 0.025 + 0.013 = <b>0.363 in</b>. Always give three decimal places.</li>
       </ol>
+      <p style="margin:6px 0 0"><b>Tip:</b> tap <em>See-through thimble</em> to see the hidden sleeve lines. Only count lines left of the thimble edge.</p>
     </details>
   </div>
 </main>
-<footer id="foot">V1 · Outside micrometer. Level 10: metric 0–25 mm, reads to 0.01 mm. Level 10+: inch 0–1 in, reads to 0.001 in. The spindle opening is never shown as a number until you answer.</footer>
-<script src="../common/levels.js?v=2"></script>
+<footer id="foot">V2 · Outside micrometer. Level 10: metric 0–25 mm, reads to 0.01 mm. Level 10+: inch 0–1 in, reads to 0.001 in. The spindle opening is never shown as a number until you answer.</footer>
+<script src="../common/levels.js?v=3"></script>
 <script>
 // ---- level, tool menu, session info (set before session.js loads) ----
 window.MLabLevel = Math.min(2, Math.max(1, MLabLevels.index()));
@@ -262,7 +270,7 @@ if (LEVEL === 1) {
   }
 }
 // thimble + ratchet: one group, local x = 0 is the thimble's front edge
-const thimble = el('g',{id:'thimble',tabindex:0,role:'slider','aria-label':'Thimble. Up arrow opens one line, down arrow closes one line; Page Up / Page Down turn it a whole turn.','aria-valuetext':'reading hidden'},world);
+const thimble = el('g',{id:'thimble',tabindex:0,role:'slider','aria-label':'Thimble. Up arrow opens one line, down arrow closes one line; drag the thimble face down to open; Page Up / Page Down turn it a whole turn.','aria-valuetext':'reading hidden'},world);
 el('rect',{x:420,y:-72,width:110,height:144,rx:10,fill:'url(#gThim)',stroke:'#5d6a74','stroke-width':2},thimble);     // ratchet
 for (let k=0;k<12;k++) el('line',{x1:432+k*8.5,y1:-64,x2:432+k*8.5,y2:64,stroke:'#7a8792','stroke-width':1.4},thimble);
 el('path',{class:'thbody',d:`M0,${-RS} L${BEV},${-RT} H420 V${RT} H${BEV} L0,${RS} Z`,fill:'url(#gThim)',stroke:'#5d6a74','stroke-width':2,'stroke-linejoin':'round'},thimble);
@@ -331,12 +339,13 @@ function setOpen(v){
   updateHighlights();
 }
 // Thimble lines: line j sits at angle (j − position) × 360°/N around the thimble.
-// Numbers go up downward, so opening the micrometer moves the lines up past the datum.
+// V2 fix: on a real micrometer the numbers go UP the front of the thimble (just above the datum is
+// the next number), because opening turns the front face downward past the datum line.
 function drawThimbleLines(){
   thLines.replaceChildren();
   const pos = S.open % CFG.pitch, hlJ = (S.revealed && touching()) ? Math.round(S.size % CFG.pitch) : -1;
   for (let j = 0; j < CFG.N; j++) {
-    let d = ((j - pos) % CFG.N + CFG.N) % CFG.N; if (d > CFG.N/2) d -= CFG.N;
+    let d = ((pos - j) % CFG.N + CFG.N) % CFG.N; if (d > CFG.N/2) d -= CFG.N;   // V2: higher numbers sit ABOVE the datum (a right-hand thread turns the front face down as it opens)
     const a = d * 2*Math.PI / CFG.N, c = Math.cos(a), s = Math.sin(a);
     if (c < 0.12) continue;
     const big = j % 5 === 0, L = big ? 34 : 20;
@@ -388,7 +397,7 @@ svg.addEventListener('pointerdown', e => {
 svg.addEventListener('pointermove', e => {
   if(!pts.has(e.pointerId) || !drag) return;
   pts.set(e.pointerId, {x:e.clientX, y:e.clientY});
-  if(drag.kind==='turn'){ setOpen(drag.start - (e.clientY-drag.y)*drag.k/LINE_GAP); if(view==='scale') preset('scale'); }
+  if(drag.kind==='turn'){ setOpen(drag.start + (e.clientY-drag.y)*drag.k/LINE_GAP); if(view==='scale') preset('scale'); }
   else if(drag.kind==='pan'){ cam.cx = drag.cx-(e.clientX-drag.x)*drag.k; cam.cy = drag.cy-(e.clientY-drag.y)*drag.k; view='free'; applyCam(); }
   else if(drag.kind==='pinch' && pts.size===2){
     const [a,b]=[...pts.values()], d=Math.hypot(a.x-b.x,a.y-b.y), r=svg.getBoundingClientRect();
@@ -403,6 +412,7 @@ thimble.addEventListener('keydown', e => {
   if(m){ e.preventDefault(); nudge(m); } else if(e.key==='Home'){ e.preventDefault(); nudge(-1e9); }
 });
 document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => preset(b.dataset.view));
+$('seeThru').onclick = () => { const on = !thimble.classList.contains('seethru'); thimble.classList.toggle('seethru', on); $('seeThru').setAttribute('aria-pressed', String(on)); };
 $('resetPos').onclick = () => { const it = cur(); if(it && it.start!==undefined) setOpen(it.start); preset('whole'); };   // back to the starting position, whole view
 $('zoomIn').onclick = () => zoomAt(1.4,.5,.5);
 $('zoomOut').onclick = () => zoomAt(1/1.4,.5,.5);
@@ -604,6 +614,6 @@ window.__ML = {
 newRound();
 })();
 </script>
-<script src="../common/menu.js?v=3"></script>
+<script src="../common/menu.js?v=4"></script>
 </body>
 </html>

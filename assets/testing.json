@@ -1,5 +1,19 @@
 [
   {
+    "id": "mic-v2",
+    "date": "Nov 28",
+    "title": "Micrometer fix: thimble numbers now count UP the thimble, See-through thimble button",
+    "url": "/measurement/micrometer/",
+    "note": "The thimble numbering was upside down (real micrometers count up going up). Added a See-through thimble button and rewrote the How to read help."
+  },
+  {
+    "id": "speed-square",
+    "date": "Nov 28",
+    "title": "Speed square: Teach lesson + Level 10 angles / Level 10+ roof pitch",
+    "url": "/measurement/speed-square/?mode=teach",
+    "note": "17-step Teach lesson (parts, square and 45° lines, angles, roof pitch, HIP-VAL, scribing). Test: Level 10 angles, Level 10+ roof pitch. Drag or turn the square; yellow Reset."
+  },
+  {
     "id": "rr-p6",
     "date": "Nov 28",
     "title": "Road Ready P6: traffic lights, roundabout, drive-forward parking lot",
