@@ -1,5 +1,19 @@
 [
   {
+    "id": "reset-caliper",
+    "date": "Nov 28",
+    "title": "Reset button on calipers and micrometer",
+    "url": "/measurement/vernier-caliper/",
+    "note": "Yellow Reset puts the jaw/spindle back where the question started and shows the whole tool. Cursor starts in the answer box."
+  },
+  {
+    "id": "spring-v2",
+    "date": "Nov 28",
+    "title": "Spring scale: every division covered, 27 named objects",
+    "url": "/measurement/spring-scale/",
+    "note": "Each set of 10 hits every part of the scale; 6 scale sizes at Levels 8–9; big named objects on strings; new Object close-up view."
+  },
+  {
     "id": "c3-phone-free",
     "date": "Nov 28",
     "title": "Construct 3 Lesson 10.5: Play Your Game on a Phone (Free)",

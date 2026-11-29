@@ -125,6 +125,7 @@ footer{font-size:.78rem;color:var(--muted);padding:0 12px 10px;max-width:1400px;
       <button data-view="scale" aria-pressed="false"><span class="long">Scale close-up</span><span class="short">Scale</span></button>
       <button id="zoomOut" aria-label="Zoom out">−</button>
       <button id="zoomIn" aria-label="Zoom in">+</button>
+      <button id="resetPos" title="Put the tool back where this question started and show the whole tool" style="background:#fff3c4;font-weight:700">Reset</button>
     </div>
     <div class="group" role="group" aria-label="Level"><span class="lbl">Level</span><button type="button" data-level="1" aria-pressed="false" onclick="location.href='../vernier-caliper/'">9</button><button type="button" data-level="2" aria-pressed="true" onclick="location.href='../vernier-caliper-002/'">10</button><button type="button" data-level="3" aria-pressed="false" onclick="location.href='../vernier-caliper-inch/'">10+</button></div>
     <div class="group" role="group" aria-label="Movable jaw">
@@ -363,6 +364,7 @@ slider.addEventListener('keydown', e => {
   else if(e.key==='Home'){ e.preventDefault(); nudge(-1e9); }
 });
 document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => preset(b.dataset.view));
+$('resetPos').onclick = () => { const it = cur(); if(it && it.start!==undefined) setOpen(it.start); preset('whole'); };   // back to the starting position, whole view
 $('zoomIn').onclick = () => zoomAt(1.4,.5,.5);
 $('zoomOut').onclick = () => zoomAt(1/1.4,.5,.5);
 document.querySelectorAll('[data-move]').forEach(b => b.onclick = () => nudge(Number(b.dataset.move)));
@@ -390,7 +392,8 @@ function loadItem(i){
   S.size = it.size; S.revealed = it.state!=='todo' || !!it.hinted;
   objG.replaceChildren(); it.obj.draw(it.size*U, objG);
   // start the jaw open by a random, non-round amount so the start position gives nothing away
-  setOpen(it.size + 4 + Math.random()*9);
+  if(it.start===undefined) it.start = it.size + 4 + Math.random()*9;   // remembered so Reset puts it back exactly here
+  setOpen(it.start);
   $('task').innerHTML = `Object ${i+1} of ${R.items.length}: ${it.obj.name} <small>— measure the ${it.obj.dim}</small>`;
   $('answer').value=''; setFeedback('', '');
   $('check').disabled = it.state!=='todo'; $('next').disabled = it.state==='todo'; if(it.state==='todo') setTimeout(()=>{ try{ $('answer').focus({preventScroll:true}); }catch(e){} },0);   // cursor waits in the answer box

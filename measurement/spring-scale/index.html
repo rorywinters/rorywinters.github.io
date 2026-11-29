@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- MEASUREMENT LAB - SPRING SCALE - V1 (levels) -->
+<!-- MEASUREMENT LAB - SPRING SCALE - V2 (levels, spread readings, clear objects) -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<title>Measurement Lab — Spring scale (V1)</title>
+<title>Measurement Lab — Spring scale (V2)</title>
 <link rel="stylesheet" href="../common/lab.css?v=8">
 </head>
 <body>
@@ -45,6 +45,7 @@
       <summary>How to read a spring scale</summary>
       <ol style="margin:6px 0 0;padding-left:20px;line-height:1.6">
         <li>A spring scale (force meter) measures <b>force</b>, such as the <b>weight</b> of an object, in <b>newtons (N)</b>. The heavier the object, the more the spring stretches and the further the red pointer slides down.</li>
+        <li>Not sure what is hanging? Press <b>Object close-up</b> to see it and its name tag.</li>
         <li><b>Check zero first:</b> with nothing hanging, the pointer should sit on 0.</li>
         <li>Let the object hang still. Put your eye <b>level with the pointer</b> and read at its <b>top edge</b> (<em>Pointer close-up</em> view).</li>
         <li>The numbers go up <b>downwards</b>. Find the last number the pointer has passed.</li>
@@ -56,13 +57,16 @@
     </details>
   </div>
 </main>
-<footer>V1 · Tubular spring scale (force meter, newton meter) hanging from a stand. Level 7: 10 N scale, 0.2 N lines. Level 8: 1 N to 50 N scales — work out the line value. Level 9: zero error — subtract the empty-scale reading. The reading is never shown until you answer.</footer>
+<footer>V2 · Every round of 10 uses the whole scale (one question in each part of it) and a different object each time. Tubular spring scale (force meter, newton meter) hanging from a stand. Level 7: 10 N scale, 0.2 N lines. Level 8: 1 N to 50 N scales — work out the line value. Level 9: zero error — subtract the empty-scale reading. The reading is never shown until you answer.</footer>
 <script src="../common/levels.js?v=1"></script>
 <script src="../common/session.js?v=4"></script>
-<script src="../common/lab.js?v=16"></script>
+<script src="../common/lab.js?v=17"></script>
 <script>
 // ==========================================================
-//  MEASUREMENT LAB - SPRING SCALE - V1 (levels)
+//  MEASUREMENT LAB - SPRING SCALE - V2 (levels)
+//  V2: readings spread over the whole scale (one per tenth of the scale
+//  in every round of 10), no repeats; objects redrawn bigger with a name
+//  tag and an Object close-up view; the spring is visible in the tube.
 //  A tubular spring scale hangs from a stand; the object hangs from
 //  the hook. The red pointer slides down the clear tube; the scale
 //  lines are printed across the whole tube, so the pointer's top
@@ -88,56 +92,95 @@ const SPECS = [
   { cap: 5000, line: 100, num: 1000, mid: 500, col: '#b23a3a' },
 ];
 const L1SPEC = SPECS[3];
-// objects: name, kind (drawing), weight range in N
-const THINGS = [['Eraser', 'eraser', 0.1, 0.45], ['Toy car', 'car', 0.3, 0.95], ['Set of keys', 'keys', 0.4, 1.4], ['Apple', 'apple', 1.0, 2.2],
-  ['Pencil case', 'pencil', 1.2, 3.0], ['Stapler', 'stapler', 1.5, 2.4], ['Bag of marbles', 'marbles', 1.0, 4.5], ['Running shoe', 'shoe', 3.0, 6.0],
-  ['Water bottle', 'bottle', 4.8, 7.5], ['Textbook', 'book', 8.0, 18], ['Bag of sand', 'sand', 10, 45], ['Bag of potatoes', 'potatoes', 20, 45],
-  ['Backpack', 'backpack', 25, 48], ['Mass hanger with slotted masses', 'hanger', 0.1, 48]];
-const TOP = 40, LEN = 600, TW = 40, DX = 330;           // zero line y, scale length, half tube width, x of the empty scale (Level 3)
+// objects: name, kind (drawing), weight range in N, drawing size. Heavier objects are drawn bigger.
+const THINGS = [
+  ['Pencil', 'pencil', 0.04, 0.15, 0.9], ['Envelope', 'letter', 0.04, 0.2, 0.9], ['Eraser', 'eraser', 0.1, 0.5, 0.9], ['Spoon', 'spoon', 0.2, 0.6, 0.9], ['Set of keys', 'keys', 0.2, 1.2, 1],
+  ['Toy car', 'car', 0.3, 1.5, 1], ['Wooden block', 'block', 0.5, 3, 1], ['Apple', 'apple', 0.8, 2.5, 0.95], ['Bunch of bananas', 'bananas', 1, 3, 1.05],
+  ['Pencil case', 'pcase', 1, 3.5, 1.05], ['Stapler', 'stapler', 1.5, 3, 1], ['Bag of marbles', 'marbles', 1, 6, 1.1], ['Running shoe', 'shoe', 2.5, 6, 1.15],
+  ['Hammer', 'hammer', 3, 7, 1.1], ['Soccer ball in a net', 'ball', 3.8, 4.8, 1.2], ['Lunch box', 'lunch', 3, 8, 1.15], ['Water bottle', 'bottle', 4, 10, 1.2],
+  ['Bag of apples', 'apples', 5, 20, 1.3], ['Textbook in a sling', 'book', 8, 20, 1.3], ['Can of paint', 'paint', 10, 40, 1.35], ['Pumpkin', 'pumpkin', 10, 50, 1.45],
+  ['Brick in a sling', 'brick', 20, 35, 1.4], ['Bag of sand', 'sand', 10, 50, 1.5], ['Bag of potatoes', 'potatoes', 20, 50, 1.5], ['Backpack', 'backpack', 20, 50, 1.55],
+  ['Watermelon in a net', 'melon', 30, 50, 1.6], ['Hanger with slotted masses', 'hanger', 0.5, 50, 1.25]];
+// size of each drawing (half width, height) in its own units, before scaling
+const BOX = { pencil: [112, 56], letter: [72, 118], eraser: [52, 86], spoon: [30, 200], keys: [56, 110], car: [56, 80], block: [56, 106], apple: [56, 120], bananas: [72, 160],
+  pcase: [84, 96], stapler: [72, 78], marbles: [64, 118], shoe: [76, 94], hammer: [52, 204], ball: [64, 168], lunch: [82, 142], bottle: [36, 200],
+  apples: [84, 204], book: [82, 166], paint: [66, 196], pumpkin: [104, 176], brick: [94, 114], sand: [80, 194], potatoes: [86, 196], backpack: [80, 202],
+  melon: [112, 206], hanger: [54, 170] };
+const TOP = 40, LEN = 600, TW = 46, DX = 600;           // zero line y, scale length, half tube width, x of the empty scale (Level 3)
 const yOf = (s, v) => TOP + v / s.cap * LEN;
 const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const nStr = h => String(h / 100);
 const dp = s => s.line < 10 ? 2 : s.line < 100 ? 1 : 0;
 const fN = (s, h) => (h / 100).toFixed(dp(s));
-// the range of readings (in lines) an object can have on a scale, or null if it doesn't suit it
-function fits(s, lo, hi, z) {
-  const a = Math.max(Math.round(lo * 100), 2 * s.line), b = Math.min(Math.round(hi * 100), s.cap - s.line - z);
-  if (LEVEL > 1 && hi * 100 < s.cap * 0.15) return null;
-  const l0 = Math.ceil(a / s.line), l1 = Math.floor(b / s.line);
-  return l1 >= l0 ? [l0, l1] : null;
+// ---------- questions ----------
+// Each round of 10 is spread over the whole scale: the scale is split into 10 equal bands
+// (on the Level 7 scale, one band per numbered division, 0–1 N, 1–2 N ... 9–10 N) and each
+// question uses a different band, so every division turns up once in every round. Where in
+// the band the pointer sits (on the number, or 1, 2, 3, 4 lines past it) is shuffled too.
+// Level 8 and 9 use all six scale sizes every round (plus four more), never the same scale
+// twice in a row. A reading always sits exactly on a line. The object is then picked to
+// suit the force (a pencil for 0.06 N, a watermelon for 46 N), never twice in a round.
+let lastKey = null;
+function scaleList() {
+  if (LEVEL === 1) return Array(10).fill(L1SPEC);
+  for (let t = 0; t < 60; t++) {
+    const l = H.shuffle(SPECS.concat(H.shuffle(SPECS.slice()).slice(0, 4)));
+    if (l.every((s, i) => !i || l[i - 1] !== s)) return l;
+  }
+  return SPECS.concat(SPECS.slice(0, 4));
+}
+function tryRound() {
+  const scales = scaleList(), bands = H.shuffle([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]), pos = H.shuffle([0, .2, .4, .6, .8, 0, .2, .4, .6, .8]);
+  const slots = scales.map((s, i) => {
+    const n = s.cap / s.line, size = n / 10, lo = Math.floor(bands[i] * size), hi = Math.floor((bands[i] + 1) * size) - 1;
+    const minL = LEVEL === 3 ? 3 : 2;
+    let l = lo + Math.floor(pos[i] * size) + (size > 5 ? ri(0, Math.floor(size / 5) - 1) : 0);
+    l = Math.min(hi, l); if (l < minL) l = ri(minL, hi);
+    const r = l * s.line, z = LEVEL === 3 ? s.line * ri(1, Math.min(s.line >= 100 ? 3 : 4, l - 2)) : 0;
+    return { s, band: bands[i], r, z, key: r - z };
+  });
+  if (new Set(slots.map(x => x.key)).size < slots.length) return null;   // no two the same in a round
+  if (slots[0].key === lastKey) return null;                              // nor across rounds
+  // objects: the slot with the fewest choices picks first
+  const pool = Math.random() < .35 ? THINGS : THINGS.filter(t => t[1] !== 'hanger');   // the mass hanger only now and then
+  const cands = slots.map(x => pool.filter(t => x.key / 100 >= t[2] && x.key / 100 <= t[3]));
+  const order = slots.map((x, i) => i).sort((a, b) => cands[a].length - cands[b].length || Math.random() - .5), used = new Set();
+  for (const i of order) {
+    const free = cands[i].filter(t => !used.has(t)); if (!free.length) return null;
+    const t = H.pick(free); used.add(t); slots[i].thing = t;
+  }
+  return slots.map(({ s, band, r, z, key, thing: [name, kind, lo, hi, k] }) => ({ name, kind, s, band, key, z, r,
+    k: 1.5 * (kind === 'hanger' ? k : k * (0.85 + 0.3 * (key / 100 - lo) / Math.max(1e-9, hi - lo))),   // 1.5: big enough to see in the whole view
+    ask: LEVEL === 3 ? 'force in N: reading − zero error (the empty scale shows the zero error)' : 'force in N (read at the top edge of the red pointer)' }));
 }
 function makeRound() {
-  const used = SPECS.map(() => 0), out = [];
-  for (const [name, kind, lo, hi] of H.shuffle(THINGS.slice())) {
-    if (out.length === 10) break;
-    let opts = (LEVEL === 1 ? [L1SPEC] : SPECS).map(s => [s, fits(s, lo, hi, LEVEL === 3 ? 4 * s.line : 0)]).filter(([, f]) => f);
-    if (!opts.length) continue;
-    const least = Math.min(...opts.map(([s]) => used[SPECS.indexOf(s)]));
-    const [s] = H.pick(opts.filter(([s]) => used[SPECS.indexOf(s)] === least)); used[SPECS.indexOf(s)]++;
-    const z = LEVEL === 3 ? s.line * ri(1, s.line >= 100 ? 3 : 4) : 0;
-    const [l0, l1] = fits(s, lo, hi, z), v = s.line * ri(l0, l1);
-    out.push({ name, kind, s, key: v, z, r: v + z,
-      ask: LEVEL === 3 ? 'force in N: reading − zero error (the empty scale shows the zero error)' : 'force in N (read at the top edge of the red pointer)' });
-  }
-  return out;
+  for (let t = 0; t < 2000; t++) { const out = tryRound(); if (out) { lastKey = out[out.length - 1].key; return out; } }
+  throw new Error('spring scale: no round');
 }
 // ---------- drawing ----------
+const hookY = (it, reading) => yOf(it.s, reading) + LEN + 80;       // the hook moves down with the pointer
+const objTop = (it, reading) => hookY(it, reading) + 34;            // where the string leaves the hook
+const objSize = it => { const [w, h] = BOX[it.kind]; return [w * it.k, h * it.k]; };
+const tagW = it => it.name.length * 23 + 44;
+const tagY = (it, oy) => oy + Math.max(30, objSize(it)[1] / 2 - 30);     // top of the name tag
 function drawScale(g, it, x0, reading, hookLoad, revealed, hlAt, baseAt) {
-  const s = it.s, py = yOf(s, reading);
-  // ring, top cap
-  H.el('circle', { cx: x0, cy: -78, r: 18, fill: 'none', stroke: '#5d666d', 'stroke-width': 6 }, g);
-  H.rect(x0 - TW - 6, -60, 2 * TW + 12, 52, { rx: 8, fill: s.col, stroke: '#333', 'stroke-width': 1.5 }, g);
-  H.txt(x0, -27, nStr(s.cap) + ' N', { 'font-size': 20, 'font-weight': 700, 'text-anchor': 'middle', fill: '#fff', stroke: '#222', 'stroke-width': .6 }, g);
-  // spring (inside the tube, from the cap to the pointer)
-  const coils = 18, top = -6, bot = py; let d = `M${x0},${top}`;
-  for (let i = 0; i < coils; i++) { const y1 = top + (bot - top) * (i + .5) / coils, y2 = top + (bot - top) * (i + 1) / coils; d += ` L${x0 + (i % 2 ? -16 : 16)},${y1} L${x0},${y2}`; }
-  H.el('path', { d, fill: 'none', stroke: '#c9d0d5', 'stroke-width': 2 }, g);
-  // rod from the pointer down through the bottom of the tube to the hook
-  const tubeBot = TOP + LEN + 40, hy = py + LEN + 70;
-  H.rect(x0 - 3, py, 6, hy - py, { fill: '#b7c0c6', stroke: '#8b959c' }, g);
-  // clear tube (frosted)
-  H.rect(x0 - TW, -8, 2 * TW, tubeBot + 8, { rx: 6, fill: '#eef6fb', 'fill-opacity': .45, stroke: '#7c8c97', 'stroke-width': 2 }, g);
-  H.rect(x0 - TW - 6, tubeBot - 4, 2 * TW + 12, 16, { rx: 5, fill: s.col, stroke: '#333', 'stroke-width': 1.5 }, g);
+  const s = it.s, py = yOf(s, reading), tubeBot = TOP + LEN + 40, hy = hookY(it, reading);
+  // ring and top cap (colour-coded, capacity printed on it)
+  H.el('circle', { cx: x0, cy: -96, r: 20, fill: 'none', stroke: '#4d565d', 'stroke-width': 7 }, g);
+  H.rect(x0 - 5, -78, 10, 16, { fill: '#4d565d' }, g);
+  H.rect(x0 - TW - 6, -64, 2 * TW + 12, 58, { rx: 8, fill: s.col, stroke: '#333', 'stroke-width': 1.5 }, g);
+  H.txt(x0, -26, nStr(s.cap) + ' N', { 'font-size': 22, 'font-weight': 700, 'text-anchor': 'middle', fill: '#fff', stroke: '#222', 'stroke-width': .6 }, g);
+  // pull rod: from the pointer, down out of the bottom of the tube, to the hook
+  H.rect(x0 - 4, py + 8, 8, hy - py - 8, { fill: '#aab3b9', stroke: '#6f7a82', 'stroke-width': 1.2 }, g);
+  // the spring, from the cap down to the pointer: steel coils, stretched by the load
+  const top = -6, bot = py, coils = Math.max(3, Math.min(16, Math.round((bot - top) / 40))); let d = `M${x0},${top}`;   // coils never squashed flat (they must not look like scale lines)
+  for (let i = 0; i < coils; i++) { const y1 = top + (bot - top) * (i + .25) / coils, y2 = top + (bot - top) * (i + .75) / coils, y3 = top + (bot - top) * (i + 1) / coils;
+    d += ` L${x0 + TW - 9},${y1} L${x0 - TW + 9},${y2} L${x0},${y3}`; }
+  H.el('path', { d, fill: 'none', stroke: '#7d8a93', 'stroke-width': 3, 'stroke-linejoin': 'round' }, g);
+  // clear tube (frosted) with a shine stripe
+  H.rect(x0 - TW, -8, 2 * TW, tubeBot + 8, { rx: 6, fill: '#eef6fb', 'fill-opacity': .55, stroke: '#5f7180', 'stroke-width': 2.5 }, g);
+  H.rect(x0 + TW - 12, 0, 5, tubeBot - 10, { fill: '#fff', 'fill-opacity': .6 }, g);
+  H.rect(x0 - TW - 6, tubeBot - 4, 2 * TW + 12, 18, { rx: 5, fill: s.col, stroke: '#333', 'stroke-width': 1.5 }, g);
   // red pointer (a disc that fills the tube); its top edge is the reading line
   H.rect(x0 - TW + 1, py, 2 * TW - 2, 16, { fill: '#e0312b', stroke: '#8f1712', 'stroke-width': 1 }, g);
   H.line(x0 - TW + 1, py, x0 + TW - 1, py, { stroke: '#5a0b08', 'stroke-width': 1.6 }, g);
@@ -151,52 +194,108 @@ function drawScale(g, it, x0, reading, hookLoad, revealed, hlAt, baseAt) {
   }
   H.txt(x0 + TW + 8, TOP + 6, 'N', { 'font-size': 18, 'font-weight': 700 }, g);
   // hook
-  H.el('path', { d: `M${x0},${hy - 2} L${x0},${hy + 16} A14,14 0 1 1 ${x0 - 20},${hy + 26}`, fill: 'none', stroke: '#5d666d', 'stroke-width': 5, 'stroke-linecap': 'round' }, g);
-  if (hookLoad) drawObj(g, it.kind, x0, hy + 30, it.key);
+  H.el('path', { d: `M${x0},${hy - 2} L${x0},${hy + 16} A15,15 0 1 1 ${x0 - 22},${hy + 28}`, fill: 'none', stroke: '#4d565d', 'stroke-width': 6, 'stroke-linecap': 'round' }, g);
+  if (hookLoad) {
+    const oy = objTop(it, reading), [w, h] = objSize(it);
+    drawObj(g, it, x0, oy);
+    // name tag beside the object, so it is clear what is hanging even when zoomed out
+    const tw = tagW(it), tx = x0 + w + 24, ty = tagY(it, oy);
+    H.line(x0 + w * .6, oy + h / 2, tx, ty + 30, { stroke: '#8a7a5c', 'stroke-width': 1.5, 'stroke-dasharray': '4 3' }, g);
+    H.rect(tx, ty, tw, 60, { rx: 10, fill: '#fffdf4', stroke: '#8a7a5c', 'stroke-width': 2.5 }, g);
+    H.txt(tx + tw / 2, ty + 41, it.name, { 'font-size': 36, 'font-weight': 700, 'text-anchor': 'middle', fill: '#3b2f1c' }, g);
+  }
   if (revealed) H.line(x0 - TW - 70, py, x0 + TW + 30, py, { stroke: '#c2410c', 'stroke-width': 1.6, 'stroke-dasharray': '5 4' }, g);
   return hy;
 }
-function drawObj(g, kind, x, y, v) {
-  // a string loop from the hook, then the object below it
-  const str = (len) => H.line(x, y - 4, x, y + len, { stroke: '#6b5b45', 'stroke-width': 2 }, g);
-  const R = (a, b, w, h, f, extra) => H.rect(x + a, y + b, w, h, Object.assign({ fill: f, stroke: '#333', 'stroke-width': 1.5 }, extra || {}), g);
-  const C = (cx, cy, r, f, extra) => H.el('circle', Object.assign({ cx: x + cx, cy: y + cy, r, fill: f, stroke: '#333', 'stroke-width': 1.5 }, extra || {}), g);
-  const P = (d, f, extra) => H.el('path', Object.assign({ d, fill: f, stroke: '#333', 'stroke-width': 1.5, transform: `translate(${x},${y})` }, extra || {}), g);
-  switch (kind) {
-    case 'eraser': str(30); R(-30, 30, 60, 26, '#f7a8c0', { rx: 4 }); R(-30, 30, 22, 26, '#4a7bd0', { rx: 4 }); break;
-    case 'car': str(30); P('M-50,60 L-46,40 L-20,40 L-8,26 L24,26 L36,40 L50,44 L50,60 Z', '#d93a2b'); C(-28, 62, 10, '#222'); C(30, 62, 10, '#222'); R(-14, 30, 16, 10, '#bfe3f5'); R(6, 30, 16, 10, '#bfe3f5'); break;
-    case 'keys': C(0, 14, 14, 'none', { 'stroke-width': 3 });
-      [[-30, '#c9a227'], [0, '#a7adb2'], [28, '#c9a227']].forEach(([a, f]) => { const gk = H.el('g', { transform: `translate(${x},${y + 26}) rotate(${a})` }, g);
-        H.el('circle', { cx: 0, cy: 10, r: 11, fill: f, stroke: '#333', 'stroke-width': 1.5 }, gk); H.rect(-4, 18, 8, 50, { fill: f, stroke: '#333', 'stroke-width': 1.5 }, gk); H.rect(4, 50, 8, 6, { fill: f, stroke: '#333' }, gk); H.rect(4, 60, 6, 5, { fill: f, stroke: '#333' }, gk); }); break;
-    case 'apple': str(18); P('M0,40 C-20,22 -58,30 -54,68 C-50,104 -20,118 0,106 C20,118 50,104 54,68 C58,30 20,22 0,40 Z', '#d42f2f'); P('M0,40 L2,20', 'none', { 'stroke-width': 4, stroke: '#5b3a1a' }); P('M4,28 C18,14 34,20 36,24 C24,32 12,32 4,28 Z', '#4caf50'); break;
-    case 'pencil': str(24); R(-60, 24, 120, 46, '#2c6fbe', { rx: 14 }); H.line(x - 54, y + 30, x + 54, y + 30, { stroke: '#d9d9d9', 'stroke-width': 3, 'stroke-dasharray': '3 2' }, g); C(48, 30, 5, '#ddd'); break;
-    case 'stapler': str(24); P('M-70,62 L70,62 L70,74 L-70,74 Z', '#333'); P('M-66,62 L-66,44 C-66,34 -56,30 -46,30 L64,40 L64,62 Z', '#c62828'); break;
-    case 'marbles': str(16); P('M-14,16 C-60,30 -66,110 0,116 C66,110 60,30 14,16 Z', '#e8e2c8', { 'fill-opacity': .6 });
-      [[-24, 58, '#2b7bd3'], [0, 50, '#e53935'], [22, 62, '#43a047'], [-12, 84, '#fbc02d'], [16, 90, '#8e24aa'], [-30, 92, '#00897b'], [4, 72, '#f57c00']].forEach(([a, b, f]) => C(a, b, 12, f, { 'stroke-width': 1 }));
-      P('M-14,16 C-60,30 -66,110 0,116 C66,110 60,30 14,16 Z', 'none', { 'stroke-dasharray': '4 4', stroke: '#777' }); break;
-    case 'shoe': str(20); P('M-70,80 L-70,40 C-66,24 -40,20 -30,24 L-6,46 C10,56 44,58 64,66 C76,70 78,80 74,88 L-70,88 Z', '#3f4fa8'); P('M-70,80 L74,80 L74,90 L-70,90 Z', '#f5f5f5'); H.line(x - 34, y + 34, x - 12, y + 44, { stroke: '#fff', 'stroke-width': 3 }, g); break;
-    case 'bottle': str(10); R(-12, 10, 24, 18, '#1565c0', { rx: 3 }); P('M-12,28 L-12,40 C-34,48 -34,52 -34,64 L-34,190 C-34,198 34,198 34,190 L34,64 C34,52 34,48 12,40 L12,28 Z', '#9fd3f5', { 'fill-opacity': .8 }); R(-34, 100, 68, 40, '#fff', { 'stroke-width': 1 }); break;
-    case 'book': P('M0,-4 L-70,40 M0,-4 L70,40', 'none', { stroke: '#6b5b45', 'stroke-width': 2 }); R(-80, 40, 160, 120, '#1f5f99', { rx: 4 }); R(-80, 150, 160, 12, '#f3efe0'); H.txt(x, y + 100, 'SCIENCE', { 'font-size': 18, 'font-weight': 700, 'text-anchor': 'middle', fill: '#fff' }, g); break;
-    case 'sand': str(18); P('M-16,18 C-74,40 -80,170 -70,190 L70,190 C80,170 74,40 16,18 Z', '#d8c08e'); H.txt(x, y + 120, 'SAND', { 'font-size': 20, 'font-weight': 700, 'text-anchor': 'middle', fill: '#6b5329' }, g); break;
-    case 'potatoes': str(14); P('M-14,14 C-80,40 -86,180 0,192 C86,180 80,40 14,14 Z', '#f0e0b0', { 'fill-opacity': .4 });
-      [[-30, 70], [16, 60], [-6, 104], [34, 110], [-40, 128], [4, 150], [38, 152], [-24, 166]].forEach(([a, b]) => H.el('ellipse', { cx: x + a, cy: y + b, rx: 24, ry: 18, fill: '#b08850', stroke: '#5b4325', 'stroke-width': 1.2 }, g));
-      P('M-14,14 C-80,40 -86,180 0,192 C86,180 80,40 14,14 Z', 'none', { stroke: '#8a6d3b', 'stroke-dasharray': '6 4' }); break;
-    case 'backpack': P('M-30,30 C-30,0 30,0 30,30', 'none', { stroke: '#333', 'stroke-width': 6 }); P('M0,-4 L0,4', 'none', { stroke: '#6b5b45', 'stroke-width': 2 });
-      P('M-70,40 C-70,24 70,24 70,40 L76,190 C76,200 -76,200 -76,190 Z', '#2e7d5b'); R(-50, 110, 100, 60, '#256b4d', { rx: 10 }); H.line(x - 40, y + 120, x + 40, y + 120, { stroke: '#ccc', 'stroke-width': 2 }, g); break;
-    case 'hanger': { str(6); H.rect(x - 3, y + 6, 6, 40, { fill: '#8b959c', stroke: '#555' }, g);
-      const n = Math.max(1, Math.min(9, Math.round(v / 500) + 1)); let yy = y + 46;
-      for (let i = 0; i < n; i++) { H.rect(x - 46, yy, 92, 12, { rx: 3, fill: i % 2 ? '#b8a14a' : '#c9b35a', stroke: '#555', 'stroke-width': 1.2 }, g); yy += 12; }
-      H.rect(x - 52, yy, 104, 8, { rx: 2, fill: '#8b959c', stroke: '#555' }, g); break; }
+function drawObj(parent, it, x, y) {
+  const g = H.el('g', { transform: `translate(${x},${y}) scale(${it.k})` }, parent);
+  const K = { stroke: '#2b2b2b', 'stroke-width': 1.6 };
+  const R = (a, b, w, h, f, ex) => H.rect(a, b, w, h, Object.assign({ fill: f }, K, ex || {}), g);
+  const C = (cx, cy, r, f, ex) => H.el('circle', Object.assign({ cx, cy, r, fill: f }, K, ex || {}), g);
+  const E = (cx, cy, rx, ry, f, ex) => H.el('ellipse', Object.assign({ cx, cy, rx, ry, fill: f }, K, ex || {}), g);
+  const P = (d, f, ex) => H.el('path', Object.assign({ d, fill: f }, K, ex || {}), g);
+  const T = (x, y, s, ex) => H.txt(x, y, s, Object.assign({ 'font-size': 18, 'font-weight': 700, 'text-anchor': 'middle' }, ex || {}), g);
+  const STR = { fill: 'none', stroke: '#6b5432', 'stroke-width': 2.5 };
+  const str = d => P(d, 'none', STR);           // string from the hook (0,0)
+  switch (it.kind) {
+    case 'pencil': str('M0,0 L0,26'); R(-90, 26, 162, 24, '#f4c430'); P('M72,26 L106,38 L72,50 Z', '#e8c39e'); P('M96,34.5 L106,38 L96,41.5 Z', '#333');
+      R(-112, 26, 16, 24, '#f49ab4'); R(-98, 26, 10, 24, '#b9bec2'); H.line(-80, 38, 62, 38, { stroke: '#d9a920', 'stroke-width': 2 }, g); P('M-6,24 C-6,54 6,54 6,24', 'none', STR); break;
+    case 'letter': str('M0,0 L0,18'); R(-14, 18, 28, 20, '#333', { rx: 3 }); P('M-8,24 L-8,14 L8,14 L8,24', 'none', { stroke: '#999', 'stroke-width': 2 });
+      R(-70, 34, 140, 84, '#fdfbf3'); P('M-70,34 L0,80 L70,34', 'none'); R(38, 42, 22, 26, '#e57373', { 'stroke-width': 1 }); [-40, -40].forEach((a, i) => H.line(a, 92 + i * 10, a + 50, 92 + i * 10, { stroke: '#666', 'stroke-width': 2 }, g));
+      H.line(-40, 102, 0, 102, { stroke: '#666', 'stroke-width': 2 }, g); break;
+    case 'eraser': str('M0,0 L0,40'); R(-50, 40, 100, 46, '#f7a8c0', { rx: 7 }); R(-50, 40, 38, 46, '#3f6fc8', { rx: 7 }); R(-30, 40, 18, 46, '#3f6fc8'); T(-31, 69, 'ERASE', { 'font-size': 9, fill: '#fff' }); break;
+    case 'spoon': str('M0,0 L0,22'); C(0, 28, 7, 'none', { stroke: '#555', 'stroke-width': 3 }); P('M-7,30 L-5,120 L5,120 L7,30 Q7,22 0,22 Q-7,22 -7,30 Z', '#c5ccd1');
+      E(0, 158, 28, 42, '#d6dce0'); E(-6, 150, 9, 20, '#fff', { stroke: 'none', 'fill-opacity': .7 }); break;
+    case 'keys': C(0, 18, 18, 'none', { 'stroke-width': 4, stroke: '#666' });
+      [[-28, '#c9a227'], [0, '#a7adb2'], [26, '#c9a227']].forEach(([a, f]) => { const gk = H.el('g', { transform: `translate(0,34) rotate(${a})` }, g);
+        const k2 = Object.assign({ fill: f }, K);
+        H.el('circle', Object.assign({ cx: 0, cy: 12, r: 13 }, k2), gk); H.el('circle', { cx: 0, cy: 8, r: 4, fill: '#fff', stroke: '#333' }, gk);
+        H.rect(-4, 24, 8, 50, k2, gk); H.rect(4, 56, 9, 6, k2, gk); H.rect(4, 66, 7, 5, k2, gk); }); break;
+    case 'car': str('M0,0 L-26,30 M0,0 L26,30'); P('M-54,66 L-50,46 L-24,44 L-12,28 L22,28 L36,44 L52,48 L54,66 Z', '#d93a2b');
+      R(-18, 32, 16, 11, '#bfe3f5'); R(6, 32, 16, 11, '#bfe3f5'); C(-30, 66, 12, '#222'); C(32, 66, 12, '#222'); C(-30, 66, 5, '#aaa'); C(32, 66, 5, '#aaa'); break;
+    case 'block': str('M0,0 L0,14'); C(0, 18, 7, 'none', { stroke: '#777', 'stroke-width': 3 }); R(-54, 26, 108, 80, '#d9a066');
+      ['M-54,46 C-20,40 10,52 54,44', 'M-54,70 C-10,64 20,80 54,70', 'M-54,92 C-20,88 20,98 54,90'].forEach(d => P(d, 'none', { stroke: '#a8743d', 'stroke-width': 1.5 })); break;
+    case 'apple': str('M0,0 L0,22'); P('M0,44 C-20,26 -56,34 -54,72 C-52,108 -20,120 0,110 C20,120 52,108 54,72 C56,34 20,26 0,44 Z', '#d42f2f');
+      P('M0,44 L2,22', 'none', { 'stroke-width': 4, stroke: '#5b3a1a' }); P('M4,32 C18,18 34,24 36,28 C24,36 12,36 4,32 Z', '#4caf50'); E(-28, 66, 8, 14, '#fff', { stroke: 'none', 'fill-opacity': .45 }); break;
+    case 'bananas': str('M0,0 L0,20'); R(-8, 18, 16, 20, '#6d5a2a');
+      [[-30, -18], [0, 0], [30, 18]].forEach(([dx, rot]) => { const gb = H.el('g', { transform: `translate(${dx * .4},34) rotate(${rot})` }, g);
+        H.el('path', Object.assign({ d: 'M-6,0 C-30,40 -30,100 -6,124 C4,132 14,128 10,118 C-6,96 -4,46 8,4 Z', fill: '#f5d03b' }, K), gb); H.rect(-8, 118, 10, 8, { fill: '#4a3b1a' }, gb); }); break;
+    case 'pcase': str('M0,0 L0,30'); R(-82, 30, 164, 64, '#2c6fbe', { rx: 26 }); H.line(-70, 40, 70, 40, { stroke: '#e6e6e6', 'stroke-width': 3, 'stroke-dasharray': '4 3' }, g);
+      R(56, 36, 16, 10, '#ccc', { rx: 3 }); R(66, 44, 8, 18, '#ccc', { rx: 3 }); T(-6, 74, 'PENCILS', { fill: '#fff', 'font-size': 16 }); break;
+    case 'stapler': str('M0,0 L-40,34 M0,0 L40,34'); R(-72, 64, 144, 12, '#333'); P('M-68,64 L-68,46 C-68,36 -58,32 -48,32 L66,42 L66,64 Z', '#c62828'); R(-30, 44, 50, 6, '#9c1f1f', { stroke: 'none' }); break;
+    case 'marbles': str('M0,0 L0,14'); P('M-14,14 C-62,30 -68,112 0,118 C68,112 62,30 14,14 Z', '#e8e2c8', { 'fill-opacity': .6 });
+      [[-24, 58, '#2b7bd3'], [0, 50, '#e53935'], [22, 62, '#43a047'], [-12, 84, '#fbc02d'], [16, 90, '#8e24aa'], [-30, 94, '#00897b'], [4, 72, '#f57c00'], [32, 86, '#2b7bd3']].forEach(([a, b, f]) => C(a, b, 12, f, { 'stroke-width': 1 }));
+      P('M-14,14 C-62,30 -68,112 0,118 C68,112 62,30 14,14 Z', 'none', { 'stroke-dasharray': '4 4', stroke: '#777' }); T(0, 30, 'MARBLES', { 'font-size': 11, fill: '#6b5b45' }); break;
+    case 'shoe': str('M0,0 L-30,30 M0,0 L-12,40'); P('M-72,84 L-72,42 C-68,26 -42,22 -32,26 L-8,48 C8,58 46,60 66,68 C78,72 80,82 76,90 L-72,90 Z', '#3f4fa8');
+      R(-72, 82, 148, 12, '#f5f5f5'); [[-36, 36], [-28, 44], [-20, 52]].forEach(([a, b]) => H.line(a, b, a + 18, b - 6, { stroke: '#fff', 'stroke-width': 3 }, g)); P('M10,60 C30,62 40,70 50,78', 'none', { stroke: '#fff', 'stroke-width': 3 }); break;
+    case 'hammer': str('M0,0 L0,18'); R(-8, 18, 16, 150, '#b07a3f', { rx: 5 }); R(-9, 18, 18, 36, '#222', { rx: 5 });
+      P('M-50,166 L44,166 L52,174 L44,200 L-50,200 C-60,196 -60,170 -50,166 Z', '#6f7a82'); H.line(-30, 176, 30, 176, { stroke: '#b8c0c6', 'stroke-width': 3 }, g); break;
+    case 'ball': str('M0,0 L0,24'); C(0, 104, 62, '#fafafa');
+      P('M0,78 L24,96 L15,124 L-15,124 L-24,96 Z', '#222'); P('M-36,62 L-24,96 M24,96 L50,76 M15,124 L32,150 M-15,124 L-32,150 M0,78 L0,44', 'none', { 'stroke-width': 2 });
+      P('M-56,82 L-46,62 L-34,60 M48,60 L58,82 M-40,152 L-20,164 L20,164 L40,152', 'none', { 'stroke-width': 2 });
+      [-48, -24, 0, 24, 48].forEach(a => P(`M0,24 C${a},40 ${a * 1.4},120 ${a * .4},166`, 'none', { stroke: '#d1503c', 'stroke-width': 1.6 })); H.line(-62, 104, 62, 104, { stroke: '#d1503c', 'stroke-width': 1.6 }, g); break;
+    case 'lunch': str('M0,0 L0,16'); P('M-40,44 L-40,22 C-40,12 40,12 40,22 L40,44', 'none', { stroke: '#333', 'stroke-width': 7 });
+      R(-82, 42, 164, 100, '#e53935', { rx: 14 }); R(-82, 42, 164, 30, '#c62828', { rx: 14 }); R(-12, 64, 24, 16, '#ffd54f', { rx: 3 }); T(0, 118, 'LUNCH', { fill: '#fff', 'font-size': 22 }); break;
+    case 'bottle': str('M0,0 L0,10'); R(-13, 10, 26, 20, '#1565c0', { rx: 3 }); P('M-13,30 L-13,42 C-36,50 -36,54 -36,66 L-36,192 C-36,200 36,200 36,192 L36,66 C36,54 36,50 13,42 L13,30 Z', '#9fd3f5', { 'fill-opacity': .85 });
+      P('M-34,92 L34,92 L34,190 L-34,190 Z', '#5aa9e6', { stroke: 'none', 'fill-opacity': .55 }); R(-36, 104, 72, 40, '#fff', { 'stroke-width': 1 }); T(0, 130, 'WATER', { 'font-size': 15, fill: '#1565c0' }); break;
+    case 'apples': str('M0,0 L0,16'); P('M-16,16 C-80,40 -86,190 0,202 C86,190 80,40 16,16 Z', '#f6efe0', { 'fill-opacity': .35 });
+      [[-34, 74, '#d42f2f'], [12, 64, '#4caf50'], [-6, 106, '#d42f2f'], [38, 112, '#d42f2f'], [-44, 130, '#4caf50'], [4, 152, '#d42f2f'], [40, 158, '#4caf50'], [-26, 172, '#d42f2f']]
+        .forEach(([a, b, f]) => { C(a, b, 22, f, { 'stroke-width': 1.2 }); H.line(a, b - 22, a + 2, b - 28, { stroke: '#5b3a1a', 'stroke-width': 2.5 }, g); });
+      P('M-16,16 C-80,40 -86,190 0,202 C86,190 80,40 16,16 Z', 'none', { stroke: '#c46a1f', 'stroke-dasharray': '6 4', 'stroke-width': 2 }); break;
+    case 'book': str('M0,0 L-70,44 M0,0 L70,44'); R(-82, 44, 164, 120, '#1f5f99', { rx: 4 }); R(-82, 150, 164, 14, '#f3efe0');
+      T(0, 100, 'SCIENCE', { fill: '#fff', 'font-size': 22 }); T(0, 124, '7', { fill: '#ffd54f', 'font-size': 20 }); P('M-82,44 L-82,164 M82,44 L82,164', 'none', STR); break;
+    case 'paint': P('M-60,62 C-60,0 60,0 60,62', 'none', { stroke: '#555', 'stroke-width': 4 }); str('M0,0 L0,16');
+      R(-62, 56, 124, 140, '#cfd6db', { rx: 6 }); R(-62, 92, 124, 64, '#2e8b57'); E(0, 56, 62, 10, '#b9c2c8'); P('M-30,56 C-30,74 -24,80 -20,76 C-16,72 -18,62 -14,56 Z', '#2e8b57', { stroke: 'none' });
+      T(0, 132, 'PAINT', { fill: '#fff', 'font-size': 24 }); break;
+    case 'pumpkin': str('M0,0 L0,22'); P('M-4,22 L-8,48 L8,48 L6,22 Z', '#5d7a2a');
+      [[-62, 46], [62, 46], [-30, 58], [30, 58], [0, 62]].forEach(([cx, rx]) => E(cx, 112, rx, 64, '#f08a24', { 'stroke-width': 1.4 }));
+      P('M-60,70 C-50,64 -40,64 -30,70', 'none', { stroke: '#b45e10' }); break;
+    case 'brick': str('M0,0 L-80,44 M0,0 L80,44'); R(-92, 44, 184, 70, '#b5472f', { rx: 3 }); [-50, 0, 50].forEach(a => E(a, 79, 13, 13, '#7a2e1d'));
+      P('M-92,44 L-92,114 M92,44 L92,114', 'none', STR); break;
+    case 'sand': str('M0,0 L0,18'); P('M-16,18 C-74,40 -80,172 -70,194 L70,194 C80,172 74,40 16,18 Z', '#d8c08e'); P('M-16,18 C-8,30 8,30 16,18', 'none', { stroke: '#8a6d3b', 'stroke-width': 3 });
+      T(0, 124, 'SAND', { 'font-size': 26, fill: '#6b5329' }); break;
+    case 'potatoes': str('M0,0 L0,14'); P('M-14,14 C-82,40 -88,182 0,196 C88,182 82,40 14,14 Z', '#f0e0b0', { 'fill-opacity': .4 });
+      [[-30, 70], [16, 60], [-6, 104], [34, 110], [-40, 128], [4, 150], [38, 152], [-24, 168]].forEach(([a, b]) => E(a, b, 24, 18, '#b08850', { stroke: '#5b4325', 'stroke-width': 1.2 }));
+      P('M-14,14 C-82,40 -88,182 0,196 C88,182 82,40 14,14 Z', 'none', { stroke: '#8a6d3b', 'stroke-dasharray': '6 4' }); T(0, 42, 'POTATOES', { 'font-size': 14, fill: '#5b4325' }); break;
+    case 'backpack': P('M-30,34 C-30,6 30,6 30,34', 'none', { stroke: '#1f5a40', 'stroke-width': 8 }); str('M0,0 L0,10');
+      P('M-72,44 C-72,26 72,26 72,44 L78,192 C78,202 -78,202 -78,192 Z', '#2e7d5b'); R(-52, 112, 104, 64, '#256b4d', { rx: 10 }); H.line(-42, 122, 42, 122, { stroke: '#ccc', 'stroke-width': 2.5 }, g);
+      R(-6, 118, 12, 10, '#ccc', { rx: 2 }); break;
+    case 'melon': str('M0,0 L0,20'); E(0, 112, 110, 92, '#3d8b3d');
+      [-70, -36, 0, 36, 70].forEach(a => P(`M${a * .5},24 C${a * 1.3},60 ${a * 1.3},164 ${a * .5},202`, 'none', { stroke: '#1f5e1f', 'stroke-width': 7 }));
+      [-80, -40, 0, 40, 80].forEach(a => P(`M0,20 C${a},40 ${a * 1.5},130 ${a * .4},206`, 'none', { stroke: '#c8a15a', 'stroke-width': 1.6 })); break;
+    case 'hanger': { str('M0,0 L0,8'); R(-3, 8, 6, 44, '#8b959c', { stroke: '#555' });
+      const n = Math.max(2, Math.min(9, 2 + Math.round(7 * it.key / it.s.cap))); let yy = 52;
+      for (let i = 0; i < n; i++) { R(-46, yy, 92, 12, i % 2 ? '#b8a14a' : '#c9b35a', { rx: 3, stroke: '#555', 'stroke-width': 1.2 }); yy += 12; }
+      R(-52, yy, 104, 8, '#8b959c', { rx: 2, stroke: '#555' }); break; }
   }
 }
 function draw(g, it, revealed) {
-  const s = it.s, wx = LEVEL === 3 ? DX + 130 : 170;
-  // stand: base, pole, arm
-  H.rect(-300, 1760, wx + 330, 24, { rx: 4, fill: '#6b747b', stroke: '#444' }, g);
-  H.rect(-280, -160, 18, 1920, { fill: '#a0a8ae', stroke: '#555' }, g);
-  H.rect(-280, -160, wx + 280, 16, { fill: '#a0a8ae', stroke: '#555' }, g);
-  [0].concat(LEVEL === 3 ? [DX] : []).forEach(x => H.line(x, -144, x, -96, { stroke: '#5d666d', 'stroke-width': 5 }, g));
-  const base = r => Math.floor(r / s.num) * s.num;
+  const wx = LEVEL === 3 ? DX + 130 : 170;
+  // stand: pole and arm (the base is far below)
+  H.rect(-330, -170, 20, 4000, { fill: '#a0a8ae', stroke: '#555' }, g);
+  H.rect(-330, -170, wx + 330, 18, { fill: '#a0a8ae', stroke: '#555' }, g);
+  [0].concat(LEVEL === 3 ? [DX] : []).forEach(x => H.line(x, -152, x, -116, { stroke: '#4d565d', 'stroke-width': 6 }, g));
+  const base = r => Math.floor(r / it.s.num) * it.s.num;
   drawScale(g, it, 0, it.r, true, revealed, it.r, base(it.r));
   if (LEVEL === 3) {
     const ly = drawScale(g, it, DX, it.z, false, revealed, it.z, 0) + 70;
@@ -231,10 +330,12 @@ function breakdown(it) {
   const zl = it.z / s.line;
   return t + `reading ${nStr(b)} + ${d} × ${lv} = <b>${fN(s, it.r)} N</b>. With nothing hanging it reads ${zl} line${zl === 1 ? '' : 's'} past 0 = <b>${fN(s, it.z)} N</b> (the zero error). Force = <b>${fN(s, it.r)} − ${fN(s, it.z)} = ${format(it)}</b>.`;
 }
-const closeBox = (x, y, s, n) => { const hh = Math.max(85, s.num / s.cap * LEN * .8 + 25); return [x - 120, y - hh, x + 80, y + hh]; };
+const closeBox = (x, y, s, n) => { const hh = Math.max(85, s.num / s.cap * LEN * .8 + 25); return [x - 130, y - hh, x + 90, y + hh]; };
+const objBox = it => { const [w, h] = objSize(it), oy = objTop(it, it.r); return [-Math.max(w, TW) - 40, oy - 90, w + 24 + tagW(it) + 30, Math.max(oy + h, tagY(it, oy) + 60) + 30]; };
 const views = [
-  { id: 'whole', label: 'Whole scale', short: 'Whole', home: true, box: it => [-300, -170, LEVEL === 3 ? DX + 140 : 180, yOf(it.s, it.r) + LEN + 300] },
+  { id: 'whole', label: 'Whole scale', short: 'Whole', home: true, box: it => { const [, , x1, y1] = objBox(it); return [-345, -180, Math.max(x1, LEVEL === 3 ? DX + 140 : 180), y1 + 10]; } },
   { id: 'pointer', label: 'Pointer close-up', short: 'Pointer', read: true, box: (it, n) => closeBox(0, yOf(it.s, it.r), it.s, n) },
+  { id: 'object', label: 'Object close-up', short: 'Object', box: objBox },
   { id: 'zero', label: 'Empty scale close-up', short: 'Empty scale', box: (it, n) => LEVEL === 3 ? closeBox(DX, yOf(it.s, it.z), it.s, n) : closeBox(0, yOf(it.s, it.r), it.s, n) },
 ];
 function showLevel() {
