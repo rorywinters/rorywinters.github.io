@@ -170,12 +170,13 @@ function start(T) {
   function setFeedback(msg, cls) { const f = $('feedback'); f.textContent = msg; f.className = cls; }
   function check() {
     const it = cur(); if (it.state !== 'todo') return;
-    const raw = $('answer').value.trim().replace(/^\./, '0.');   // ".9" is read as 0.9
+    const raw = $('answer').value.trim().replace(/\s*(cm|mm|inches|inch|in|ml|g|n|cc|oz|cups?|°c|°f|°)\.?$/i, '').trim().replace(/^\./, '0.');   // ".9" is read as 0.9; a unit typed after the number is ignored
     const noInput = T.noInput && T.noInput(it);     // e.g. fill-to-a-volume: nothing to type
     if (!raw && !noInput) return setFeedback('Type your reading first.', 'bad');
     if (raw && raw === it.lastRaw) return setFeedback('That is the same answer as before. Look again and change it, then press Check.', 'bad');   // a double Enter can't use up the second try
     const p = T.parse(raw, it);
     if (p.err) return setFeedback(p.err, 'bad');
+    if (it.tries && p.key === it.lastKey) return setFeedback(noInput ? 'That is the same amount as before. Change it, then press Check.' : 'That is the same answer as before. Look again and change it, then press Check.', 'bad');
     const wantNow = T.key ? T.key(it) : it.key;
     if (p.fmt && p.key === wantNow) {           // right value, wrong format
       const how = T.fmtHow ? T.fmtHow(p.fmt, it) : p.fmt === 'decimal' ? 'as a fraction, not a decimal' : 'as a decimal, not a fraction';   // tools can word this themselves
@@ -184,7 +185,7 @@ function start(T) {
       setFeedback(`Right value, but still not in the right format: ½ point. Written correctly: ${T.format(it)}.`, 'bad');
       return finish(it);
     }
-    it.lastRaw = raw;
+    it.lastRaw = raw; it.lastKey = p.key;
     it.tries++;
     const want = T.key ? T.key(it) : it.key;
     if (p.key === want) {
@@ -222,9 +223,10 @@ function start(T) {
     else { const t = document.createElement('span'); t.className = 'nextLevel'; t.textContent = ' Score 8 or more with no hints to unlock the next level.'; el.append(t); }
   }
   function finish(it) {
+    hintState(it);
     if (T.align) it.off = 0;   // answer shown with the object on 0
     S.revealed = true; $('check').disabled = true; $('next').disabled = false;
-    redraw(); showBreakdown(it); fillSelect();
+    redraw(); showBreakdown(it); fillSelect(); hintState(it);
     if (R.items.every(x => x.state !== 'todo')) showSummary();
   }
   function showBreakdown(it) {

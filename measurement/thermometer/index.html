@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <title>Measurement Lab — Thermometer (V1)</title>
-<link rel="stylesheet" href="../common/lab.css?v=5">
+<link rel="stylesheet" href="../common/lab.css?v=6">
 </head>
 <body>
 <div class="top">
@@ -67,7 +67,7 @@
 </main>
 <footer>V1 · Lab thermometers (−40 to 150 °C, 0.5 to 2 °C lines). The reading is never shown until you answer.</footer>
 <script src="../common/session.js?v=3"></script>
-<script src="../common/lab.js?v=13"></script>
+<script src="../common/lab.js?v=14"></script>
 <script>
 // ==========================================================
 //  MEASUREMENT LAB - THERMOMETER - V1 (levels)
@@ -109,12 +109,13 @@ const THINGS = [
 ];
 const COLOURS = [['#d32f2f', 'red'], ['#1e5bbf', 'blue'], ['#2e8b57', 'green']];
 const SPAN = sp => sp.max - sp.min;
-const BODY = [['Healthy person', 36.3, 37.2], ['Person with a fever', 37.8, 40.5], ['After a cold walk', 35.5, 36.2], ['Child with a high fever', 39, 41.2], ['After exercise', 37, 37.9]];
+const BODY = [['Healthy person', 36.3, 37.2], ['Person with a fever', 37.8, 40.5], ['After a cold walk', 35.5, 36.2], ['Child with a high fever', 39, 41.2], ['After exercise', 37, 37.9],
+  ['Morning, just woke up', 35.9, 36.6], ['Person with a cold', 37.2, 38.3], ['After a hot bath', 37.1, 37.8], ['Student in class', 36.4, 37.1], ['Person with the flu', 38.2, 39.8]];
 function makeRound() {
   const L = LEVELS[LEVEL], out = [];
   if (LEVEL === 6) {
     for (let i = 0; i < 10; i++) { const [name, lo, hi] = BODY[i % BODY.length], sp = SPECS.F, key = Math.round(H.rnd(lo, hi) * 10);
-      out.push({ name: name + (i >= BODY.length ? ' (again)' : ''), sp, key, ck: key, unit: 'C', clinical: true, colour: '#d4a017', len: 760, ymin: sp.min - .3, ymax: sp.max + .2, ask: 'temperature in °C, to one decimal place (top of the column)' }); }
+      out.push({ name, sp, key, ck: key, unit: 'C', clinical: true, colour: '#d4a017', len: 760, ymin: sp.min - .3, ymax: sp.max + .2, ask: 'temperature in °C, to one decimal place (top of the column)' }); }
     return H.shuffle(out);
   }
   const pool = H.shuffle(THINGS.slice());
@@ -190,9 +191,9 @@ function drawDual(g, it, revealed) {      // industrial thermometer: black case,
   if (revealed) H.line(-110, yt, 110, yt, { stroke: '#c2410c', 'stroke-width': 1.6, 'stroke-dasharray': '4 3' }, g);
 }
 function parse(raw, it) {
-  raw = raw.replace(/[−–]/g, '-').replace(/\s+/g, '').replace(/°?c$/i, '');
-  if (raw.includes('/')) { const neg = raw.startsWith('-'); const r = H.fracAnswer(raw.replace('-', ''), 10); if (r.key > 0 && neg) r.key = -r.key; return r; }
-  if (!/^-?\d+(\.\d)?$/.test(raw)) return { err: dec(it) ? 'Use digits and one decimal place, for example 23.5 (a minus sign for below zero: -7.5)' : 'Use digits only, for example 24 (a minus sign for below zero: -7)' };
+  raw = raw.replace(/[−–]/g, '-').replace(/\s+/g, ' ').replace(/\s*°?\s*[cf]$/i, '').replace(/^-\s+/, '-').trim();   // keep the space in a mixed number (23 1/2)
+  if (raw.includes('/')) { const neg = raw.startsWith('-'); const r = H.fracAnswer(raw.replace('-', '').trim(), 10); if (r.key > 0 && neg) r.key = -r.key; return r; }
+  if (!/^-?\d+(\.\d)?$/.test(raw)) return { err: dec(it) ? 'Use digits and one decimal place (type a minus sign for below zero)' : 'Use digits only (type a minus sign for below zero)' };
   return { key: Math.round(Number(raw) * 10) };
 }
 function hint(a, w, it) {
@@ -203,7 +204,7 @@ function hint(a, w, it) {
   if (w < 0 && a < 0 && Math.abs(a) < Math.abs(w) - 0 && Math.floor(a / (n * 10)) !== Math.floor(w / (n * 10))) return 'Below zero, count from the numbered line BELOW the column, upward toward 0.';
   if (Math.floor(a / (n * 10)) !== Math.floor(w / (n * 10))) return `Check the last numbered line below the top of the column. The numbers go up by ${n}.`;
   return sp.g === 1 ? 'The numbered line is right. Count the 1 °C lines up to the top of the column.'
-    : `The numbered line is right. Work out what one small line is worth (${n} °C ÷ number of spaces), then count up to the top of the column.`;
+    : `The numbered line is right. Work out what one small line is worth (${n} °${it.unit || 'C'} ÷ number of spaces), then count up to the top of the column.`;
 }
 const show = (it, t) => dec(it) ? (t / 10).toFixed(1) : String(t / 10);
 const format = it => show(it, it.key).replace('-', '−') + ' °' + (it.unit || 'C');

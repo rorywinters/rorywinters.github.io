@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <title>Measurement Lab — Building tape · feet and inches (V4)</title>
-<link rel="stylesheet" href="../common/lab.css?v=5">
+<link rel="stylesheet" href="../common/lab.css?v=6">
 </head>
 <body>
 <div class="top">
@@ -68,7 +68,7 @@
 <footer>V4 · Imperial construction tape (25 ft). Level 2: to the nearest 1/16 in, pieces up to 15 ft, answer in feet and inches. The reading is never shown until you answer.</footer>
 <script>window.MLabToolSuffix = 'Level 2 · feet and inches to 1/16 in'; </script>
 <script src="../common/session.js?v=3"></script>
-<script src="../common/lab.js?v=13"></script>
+<script src="../common/lab.js?v=14"></script>
 <script>window.ML_LEVEL = '9-10';</script>
 <script>
 // ==========================================================
@@ -142,7 +142,7 @@ function parse(raw) {
   if (v === null) return { err: "Write inches like 37 3/8 (whole number, space, fraction). Feet work too: 3' 1 3/8" };
   const k = v * 16;
   if (Math.abs(k - Math.round(k)) > 1e-6) return { err: HI ? 'Read to the nearest 1/16 inch: use a fraction like 7/16 or 3/8.' : 'Read to the nearest 1/8 inch: use a fraction like 3/8 or 5/8.' };
-  return { key: Math.round(k), fmt: /\./.test(raw) ? 'decimal' : undefined };
+  return { key: Math.round(k), fmt: /\.\d*[1-9]/.test(raw) ? 'decimal' : undefined };
 }
 function hint(a, w, it) {
   if (it.off && a === w + it.off) return 'That is where it ends, but is the object pushed right up to the hook? Check Hook (0) end, then use Line up at 0.';

@@ -85,6 +85,7 @@ footer{font-size:.78rem;color:var(--muted);padding:0 12px 10px;max-width:1400px;
   .group .lbl{display:none}
   .task small{display:block}
 }
+  @media (max-width:640px){ .top select{flex:1 1 100%!important;max-width:100%} }   /* phones: menus get a full line */
 </style>
 </head>
 <body>
@@ -458,7 +459,7 @@ function useHint(){
   setFeedback('Hint: here is how to read it. Close the jaw onto the object to see the lines that match. You can still answer, but this object now scores 0.', '');
 }
 $('hintBtn').onclick = useHint; $('hintBtn').title = 'Shows how to read it. Using a hint means 0 points for this object.';
-function finishItem(it){
+function finishItem(it){ if (typeof hintState === 'function') setTimeout(() => hintState(it)); 
   S.revealed = true; $('check').disabled = true; $('next').disabled = false;
   showBreakdown(it); updateHighlights(); fillSelect();
   if(R.items.every(x=>x.state!=='todo')) showSummary();

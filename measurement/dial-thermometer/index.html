@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <title>Measurement Lab — Dial thermometer (V1)</title>
-<link rel="stylesheet" href="../common/lab.css?v=5">
+<link rel="stylesheet" href="../common/lab.css?v=6">
 </head>
 <body>
 <div class="top">
@@ -55,7 +55,7 @@
 </main>
 <footer>V1 · Dial (probe) thermometer like a Cooper kitchen/lab thermometer. Level 1: °C dial, 2 °C lines. Level 2: °F outside (2 °F lines), °C inside. The reading is never shown until you answer.</footer>
 <script src="../common/session.js?v=3"></script>
-<script src="../common/lab.js?v=13"></script>
+<script src="../common/lab.js?v=14"></script>
 <script>
 // ==========================================================
 //  MEASUREMENT LAB - DIAL THERMOMETER - V1 (levels)
@@ -104,7 +104,7 @@ function draw(g, it, revealed) {
     H.line(x1, y1, x2, y2, { class: 'tick ' + cls, 'stroke-width': big ? 2.2 : 1.2 }, g);
     if (big) { const [tx, ty] = P(a, R - 44); H.txt(tx, ty + 6, String(v), { 'font-size': 18, 'font-weight': 700, 'text-anchor': 'middle', fill: outer.col }, g); }
   }
-  H.txt(0, -R * .42, '°' + outer.u, { 'font-size': 18, 'font-weight': 700, 'text-anchor': 'middle' }, g);
+  H.txt(0, R * .40, '°' + outer.u, { 'font-size': 18, 'font-weight': 700, 'text-anchor': 'middle' }, g);
   // inner red °C scale (Level 2)
   if (LEVEL === 2) {
     for (let c = -16; c <= 104; c += 2) {
@@ -114,7 +114,7 @@ function draw(g, it, revealed) {
       H.line(x1, y1, x2, y2, Object.assign({ class: 'tick ' + cls, 'stroke-width': big ? 1.8 : 1 }, cls ? {} : { style: 'stroke:#c62828' }), g);
       if (big) { const [tx, ty] = P(a, r0 - 32); H.txt(tx, ty + 5, String(c), { 'font-size': 13, 'font-weight': 700, 'text-anchor': 'middle', fill: '#c62828' }, g); }
     }
-    H.txt(0, -R * .2, '°C', { 'font-size': 14, 'font-weight': 700, 'text-anchor': 'middle', fill: '#c62828' }, g);
+    H.txt(0, R * .56, '°C', { 'font-size': 14, 'font-weight': 700, 'text-anchor': 'middle', fill: '#c62828' }, g);
   }
   // needle: from the centre to the outer lines
   const a = ang(it, it.ck / 10), [nx, ny] = P(a, R - 4), [bx, by] = P(a + Math.PI, 30);
@@ -124,9 +124,9 @@ function draw(g, it, revealed) {
   if (revealed) { const [ex, ey] = P(a, R + 22); H.line(0, 0, ex, ey, { stroke: '#c2410c', 'stroke-width': 1.6, 'stroke-dasharray': '4 3' }, g); }
 }
 function parse(raw) {
-  raw = raw.replace(/[−–]/g, '-').replace(/\s+/g, '').replace(/°?[cf]$/i, '');
+  raw = raw.replace(/[−–]/g, '-').replace(/\s+/g, ' ').replace(/\s*°?\s*[cf]$/i, '').replace(/^-\s+/, '-').trim();   // keep the space in a mixed number
   if (raw.includes('/')) return H.fracAnswer(raw, 10);
-  if (!/^-?\d+(\.\d)?$/.test(raw)) return { err: 'Use digits only, for example 66 (a minus sign for below zero: -6)' };
+  if (!/^-?\d+(\.\d)?$/.test(raw)) return { err: 'Use digits only (type a minus sign for below zero)' };
   return { key: Math.round(Number(raw) * 10) };
 }
 function hint(a, w, it) {

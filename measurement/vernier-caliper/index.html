@@ -84,6 +84,7 @@ footer{font-size:.78rem;color:var(--muted);padding:0 12px 10px;max-width:1400px;
   .group .lbl{display:none}
   .task small{display:block}
 }
+  @media (max-width:640px){ .top select{flex:1 1 100%!important;max-width:100%} }   /* phones: menus get a full line */
 </style>
 </head>
 <body>
@@ -401,7 +402,7 @@ function check(){
   const it = cur(); if(it.state!=='todo') return;
   const raw = $('answer').value.trim().replace(/^\./, '0.');   // ".9" is read as 0.9
   if(!raw) return setFeedback('Type your reading first.', 'bad');
-  if(!/^\d+(\.\d+)?$/.test(raw)) return setFeedback('Use digits and a decimal point only, for example 24.6', 'bad');
+  if(!/^\d+(\.\d+)?$/.test(raw)) return setFeedback('Use digits and a decimal point only', 'bad');
   if(!touching()) return setFeedback('The jaw is not touching the object yet. Close it until it touches, then read the scale.', 'bad');
   const dp = (raw.split('.')[1]||'').length;
   if(dp!==1) return setFeedback(dp===0 ? `Give your reading to one decimal place (0.1 mm). If the vernier 0 line lines up, write ${raw}.0` : 'This caliper reads to 0.1 mm, so give exactly one decimal place.', 'bad');
@@ -432,7 +433,7 @@ function useHint(){
   setFeedback('Hint: here is how to read it. Close the jaw onto the object to see the lines that match. You can still answer, but this object now scores 0.', '');
 }
 $('hintBtn').onclick = useHint; $('hintBtn').title = 'Shows how to read it. Using a hint means 0 points for this object.';
-function finishItem(it){
+function finishItem(it){ if (typeof hintState === 'function') setTimeout(() => hintState(it)); 
   S.revealed = true; $('check').disabled = true; $('next').disabled = false;
   showBreakdown(it); updateHighlights(); fillSelect();
   if(R.items.every(x=>x.state!=='todo')) showSummary();

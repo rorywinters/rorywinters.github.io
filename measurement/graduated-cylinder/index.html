@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <title>Measurement Lab — Graduated cylinder (V5)</title>
-<link rel="stylesheet" href="../common/lab.css?v=5">
+<link rel="stylesheet" href="../common/lab.css?v=6">
 <style>.fillMode #answer,.fillMode #unit,.fillMode #kpToggle,.fillMode #keypad{display:none!important}</style>
 </head>
 <body>
@@ -71,7 +71,7 @@
 </main>
 <footer>V5 · Real school cylinder sizes from 5 mL (0.1 mL lines) to 2000 mL (20 mL lines), with the printed size and tolerance near the top. Levels 1–4 read the volume; Level 5 fills to a given volume with a pipette. The first 10% of each cylinder has no lines, like real ones. The reading is never shown until you answer.</footer>
 <script src="../common/session.js?v=3"></script>
-<script src="../common/lab.js?v=13"></script>
+<script src="../common/lab.js?v=14"></script>
 <script>
 // ==========================================================
 //  MEASUREMENT LAB - GRADUATED CYLINDER - V3 (levels)
@@ -197,7 +197,7 @@ function draw(g, it, revealed) {
 function parse(raw, it) {
   if (LEVEL === 5) return it.v ? { key: it.v } : { err: 'Fill it first: use Pour in, then the pipette.' };          // Level 5: the answer is how full it is
   if (raw.includes('/')) return H.fracAnswer(raw, 10);
-  if (!/^\d+(\.\d)?$/.test(raw)) return { err: dec(it) ? 'Use digits and one decimal place, for example 7.4' : 'Use digits only, for example 36' };
+  if (!/^\d+(\.\d)?$/.test(raw)) return { err: dec(it) ? 'Use digits and one decimal place' : 'Use digits only' };
   return { key: Math.round(Number(raw) * 10) };
 }
 function hint(a, w, it) {
@@ -209,7 +209,7 @@ function hint(a, w, it) {
   return sp.g === 1 ? 'The numbered line is right. Count the 1 mL lines up from it to the bottom of the meniscus.'
     : 'The numbered line is right. Work out what ONE small line is worth (the gap between two numbers ÷ the number of spaces), then count up to the bottom of the meniscus.';
 }
-const format = it => LEVEL === 5 ? 'filled to ' + (dec(it) ? (it.key / 10).toFixed(1) : it.key / 10) + ' mL' : dec(it) ? (it.key / 10).toFixed(1) + ' mL' : it.key / 10 + ' mL';
+const format = it => dec(it) ? (it.key / 10).toFixed(1) + ' mL' : it.key / 10 + ' mL';
 function breakdown(it) {
   const sp = SP(it), n10 = sp.num * 10, g10 = Math.round(sp.g * 10), base = Math.floor(it.key / n10) * n10, d = (it.key - base) / g10;
   const show = t => dec(it) ? (t / 10).toFixed(1) : String(t / 10);

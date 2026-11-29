@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <title>Measurement Lab — Measuring cup (V1)</title>
-<link rel="stylesheet" href="../common/lab.css?v=5">
+<link rel="stylesheet" href="../common/lab.css?v=6">
 </head>
 <body>
 <div class="top">
@@ -56,7 +56,7 @@
 </main>
 <footer>V1 · Glass kitchen measuring cup like a Pyrex 2-cup / 500 mL cup, with red printed markings. Level 1: METRIC side (50 mL lines). Level 2: CUPS side (fractions). Level 3: OZ side on 1-cup, 2-cup and 4-cup cups. 1 cup = 8 US fl oz = 236.6 mL. The reading is never shown until you answer.</footer>
 <script src="../common/session.js?v=3"></script>
-<script src="../common/lab.js?v=13"></script>
+<script src="../common/lab.js?v=14"></script>
 <script>
 // ==========================================================
 //  MEASUREMENT LAB - MEASURING CUP - V1 (levels)
@@ -95,7 +95,7 @@ function fmt12(t) { const w = Math.floor(t / 12), r = t % 12; if (!r) return Str
 function makeRound() {
   const names = H.shuffle(LIQ.slice());
   let vals;
-  if (LEVEL === 1) vals = H.shuffle([50, 100, 150, 200, 250, 300, 350, 400, 450, 500]).map(v => ({ cup: CUPS.c2, key: v, ml: v }));
+  if (LEVEL === 1) vals = Array.from({ length: 10 }, () => 50 * (1 + Math.floor(Math.random() * 10))).map(v => ({ cup: CUPS.c2, key: v, ml: v }));   // random each time (repeats allowed) so the last ones can't be guessed
   else if (LEVEL === 2) vals = H.shuffle(CUPLINES.map(c => c[0])).slice(0, 10).map(t => ({ cup: CUPS.c2, key: t, ml: t * CUP_ML / 12 }));
   else {
     const order = H.shuffle(['c1', 'c2', 'c4', 'c1', 'c2', 'c4', 'c1', 'c2', 'c4', H.pick(['c1', 'c2', 'c4'])]), used = {};

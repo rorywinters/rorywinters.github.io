@@ -89,3 +89,6 @@ footer{font-size:.78rem;color:var(--muted);padding:0 12px 10px;max-width:1400px;
 #hintBtn{border-color:#c2410c;color:#9a3412;background:#fff7ed}
 #hintBtn:hover:not(:disabled){background:#ffedd5}
 @media (max-width:640px){#hintBtn{order:2}}
+
+/* phones: the tool and object menus get a full line each so their names aren't cut off */
+@media (max-width:640px){ .top select{flex:1 1 100%!important;max-width:100%} }

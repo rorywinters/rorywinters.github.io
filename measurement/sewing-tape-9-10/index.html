@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <title>Measurement Lab — Sewing tape · inches (V2)</title>
-<link rel="stylesheet" href="../common/lab.css?v=5">
+<link rel="stylesheet" href="../common/lab.css?v=6">
 </head>
 <body>
 <div class="top">
@@ -68,7 +68,7 @@
 <footer>V2 · Soft sewing tape, inch side. Level 2: to the nearest 1/8 in. The picture is not to scale; read the zoomed-in strip. The reading is never shown until you answer.</footer>
 <script>window.MLabToolSuffix = 'Level 2 · inches'; </script>
 <script src="../common/session.js?v=3"></script>
-<script src="../common/lab.js?v=13"></script>
+<script src="../common/lab.js?v=14"></script>
 <script>window.ML_LEVEL = '9-10';</script>
 <script>
 // ==========================================================
@@ -162,10 +162,10 @@ function parse(raw) {
     if (v === null) return { err: 'Write inches like 8 5/8 (whole number, space, fraction).' };
     const k = v * 8;
     if (Math.abs(k - Math.round(k)) > 1e-6) return { err: 'This side reads to 1/8 in: use eighths, quarters or halves.' };
-    return { key: Math.round(k), fmt: /\./.test(raw) ? 'decimal' : undefined };
+    return { key: Math.round(k), fmt: /\.\d*[1-9]/.test(raw) ? 'decimal' : undefined };
   }
   if (raw.includes('/')) return H.fracAnswer(raw, 10);
-  if (!/^\d+(\.\d+)?$/.test(raw)) return { err: 'Use digits and a decimal point only, for example 22.4' };
+  if (!/^\d+(\.\d+)?$/.test(raw)) return { err: 'Use digits and a decimal point only' };
   if ((raw.split('.')[1] || '').length > 1) return { err: 'This tape reads to 0.1 cm (1 mm), so give one decimal place at most.' };
   return { key: Math.round(Number(raw) * 10) };
 }

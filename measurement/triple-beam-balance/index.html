@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <title>Measurement Lab — Triple beam balance (V3)</title>
-<link rel="stylesheet" href="../common/lab.css?v=5">
+<link rel="stylesheet" href="../common/lab.css?v=6">
 <style>
 .riders{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .riders .group button{min-width:44px;font-weight:700}
@@ -83,7 +83,7 @@
 </main>
 <footer>V3 · Level 1: 0–610 g on the beams. Level 2: heavier objects up to 2610 g, using the hang-on weights (1000 g, 1000 g, 500 g) like a 2610 g school balance. · Triple beam balance, 0–610 g (500 g + 100 g + 10 g beams). Balance it, then read to 0.1 g. The reading is never shown until you answer.</footer>
 <script src="../common/session.js?v=3"></script>
-<script src="../common/lab.js?v=13"></script>
+<script src="../common/lab.js?v=14"></script>
 <script>window.ML_LEVEL = '7-8';</script>
 <script>
 // ==========================================================
@@ -223,7 +223,7 @@ function draw(g, it, revealed) {
 function parse(raw, it) {
   if (!balanced(it)) return { err: 'Balance it first: move the riders until the pointer sits on 0 and the chip says Balanced.' };
   if (raw.includes('/')) return H.fracAnswer(raw, 10);
-  if (!/^\d+(\.\d)?$/.test(raw)) return { err: 'Use digits and one decimal place at most, for example 346.7' };
+  if (!/^\d+(\.\d)?$/.test(raw)) return { err: 'Use digits and one decimal place at most' };
   return { key: Math.round(Number(raw) * 10) };
 }
 function hint(a, w, it) {
@@ -250,7 +250,8 @@ let API;
 function status() {
   if (API && document.getElementById('hangGroup')) wState();
   const it = API.cur(), ok = balanced(it), c = document.getElementById('balChip');
-  c.textContent = ok ? '✓ Balanced' : 'Not balanced'; c.className = 'status ' + (ok ? 'ok' : 'no');
+  c.textContent = ok ? '✓ Balanced' : 'Not balanced';
+  const fb = document.getElementById('feedback'); if (ok && fb.textContent.startsWith('Balance it first')) { fb.textContent = ''; fb.className = ''; } c.className = 'status ' + (ok ? 'ok' : 'no');
 }
 MLab.start({ views, makeRound, draw: (g, it, rev) => { draw(g, it, rev); if (API) status(); }, parse, hint, format, breakdown,
   unit: () => 'g', inputmode: 'decimal',
