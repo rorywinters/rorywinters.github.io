@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- MEASUREMENT LAB - SYRINGE - V1 (levels) -->
+<!-- MEASUREMENT LAB - SYRINGE - V2 (needle-free, levels) -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<title>Measurement Lab — Syringe (V1)</title>
+<title>Measurement Lab — Syringe (V2)</title>
 <link rel="stylesheet" href="../common/lab.css?v=8">
 <style>.fillMode #answer,.fillMode #unit,.fillMode #kpToggle,.fillMode #keypad{display:none!important}</style>
 </head>
@@ -20,7 +20,7 @@
 </div>
 <main>
   <div class="stagewrap">
-    <svg id="stage" role="img" aria-label="A plastic syringe lying sideways with liquid inside. Read the volume at the front edge of the rubber seal. Drag to move the view; scroll or pinch to zoom." xmlns="http://www.w3.org/2000/svg"></svg>
+    <svg id="stage" role="img" aria-label="A needle-free plastic oral or lab dosing syringe lying sideways, with a blunt tip, with liquid inside. Read the volume at the front edge of the rubber seal. Drag to move the view; scroll or pinch to zoom." xmlns="http://www.w3.org/2000/svg"></svg>
     <div class="overlay r"><span id="zoomLbl" class="chip">×1.0</span></div>
   </div>
   <div class="bar">
@@ -46,6 +46,7 @@
     <details style="margin-top:6px">
       <summary>How to read a syringe</summary>
       <ol style="margin:6px 0 0;padding-left:20px;line-height:1.6">
+        <li>These are <b>needle-free dosing syringes</b> (the kind used for oral medicine and for measuring liquids in a lab), with a short blunt tip.</li>
         <li>Read at the <b>front edge of the rubber seal</b>: the edge nearest the tip (<em>Seal close-up</em> view). Not the back edge of the seal, and not the end of the plunger rod.</li>
         <li>The numbers <b>count up from the tip</b>: 0 is at the tip end of the barrel. Find the last numbered line before the front edge of the seal.</li>
         <li><b>Work out what one small line is worth:</b> the gap between two numbers ÷ the number of spaces. 1 mL ÷ 5 spaces = 0.2 mL a line. Every syringe size is different.</li>
@@ -57,14 +58,15 @@
     </details>
   </div>
 </main>
-<footer>V1 · Plastic syringes from 3 mL (0.1 mL lines) to 60 mL (1 mL lines), scale printed in black, marked mL or cc (1 cc = 1 mL). Levels 7 and 9 read the volume at the front edge of the seal; Level 10 draws up a given dose. The reading is never shown until you answer.</footer>
+<footer>V2 · Needle-free oral and lab dosing syringes from 3 mL (0.1 mL lines) to 60 mL (1 mL lines), scale printed in black, marked mL or cc (1 cc = 1 mL). Levels 7 and 9 read the volume at the front edge of the seal; Level 10 draws up a given dose. The reading is never shown until you answer.</footer>
 <script src="../common/levels.js?v=1"></script>
 <script src="../common/session.js?v=4"></script>
 <script src="../common/lab.js?v=17"></script>
 <script>
 // ==========================================================
-//  MEASUREMENT LAB - SYRINGE - V1 (levels)
-//  A plastic syringe drawn sideways: tip on the left, plunger and
+//  MEASUREMENT LAB - SYRINGE - V2 (needle-free, levels)
+//  A needle-free oral / lab dosing syringe drawn sideways: short blunt
+//  plastic tip (sometimes with a coloured tip cap) on the left, plunger and
 //  thumb rest on the right. The scale starts at 0 at the tip end and
 //  counts up toward the plunger. The reading is taken at the FRONT
 //  edge of the rubber seal. The lines run from the top edge of the
@@ -99,17 +101,66 @@ const X = (it, h) => h / 100 / it.cap * SP;        // x of a volume (hundredths 
 const dec = it => it.spec.g < 1;
 const show = (it, h) => dec(it) ? (h / 100).toFixed(1) : String(h / 100);
 const numTxt = v => String(Math.round(v * 10) / 10);
+// Readings for one round. Level 7: anywhere on a 1 mL line (whole mL).
+// Levels 9 and 10: most land on small (minor) lines, not whole mL: at most
+// one whole mL on a small syringe per round (Level 10 also has one 20 or 60 mL
+// syringe, which is always whole mL). Each size's readings are spread over
+// the barrel (one per band from 10% to 95% full) and cycle through the
+// different small lines (e.g. .2, .4, .6, .8). No two readings in a row are equal.
+let lastKey = -1;
+function pickKeys(L) {
+  const n = 10;
+  let caps;
+  if (LEVEL === 1) caps = Array.from({ length: n }, (_, i) => L.caps[i % L.caps.length]);
+  else if (LEVEL === 2) caps = Array.from({ length: n }, (_, i) => [3, 5, 10][i % 3]);
+  else caps = [Math.random() < .5 ? 20 : 60].concat(Array.from({ length: n - 1 }, (_, i) => [3, 5, 10][i % 3]));
+  const byCap = {}; caps.forEach(c => (byCap[c] = (byCap[c] || 0) + 1));
+  const out = [];
+  let wholeLeft = LEVEL === 1 ? 0 : (Math.random() < .5 ? 1 : 0);   // one whole mL on a small syringe, sometimes
+  Object.keys(byCap).map(Number).forEach(cap => {
+    const spec = SPEC[cap], st = Math.round(spec.g * 100), nn = Math.round(spec.num * 100), cnt = byCap[cap];
+    const lo = Math.ceil(cap * 10 / st) * st, hi = Math.floor(cap * 95 / st) * st;
+    const all = []; for (let k = lo; k <= hi; k += st) all.push(k);
+    const minor = spec.g < 1 ? all.filter(k => k % nn !== 0) : all;           // small lines only (not numbered lines)
+    const subs = H.shuffle(Array.from({ length: Math.round(nn / st) - 1 }, (_, i) => i + 1));   // which small line: 1st, 2nd ...
+    const span = (hi - lo) / cnt;
+    for (let j = 0; j < cnt; j++) {
+      const b0 = lo + span * j, b1 = lo + span * (j + 1);
+      const inBand = k => k >= b0 && k <= b1 && !out.some(o => o.cap === cap && o.key === k);
+      let pool;
+      if (spec.g < 1 && wholeLeft && j === cnt - 1 && Math.random() < .6) {
+        pool = all.filter(k => k % 100 === 0 && inBand(k)); if (pool.length) wholeLeft--;
+      }
+      if (!pool || !pool.length) {
+        const want = subs[j % subs.length];
+        pool = minor.filter(k => inBand(k) && (spec.g >= 1 || Math.round((k % nn) / st) === want));
+        if (!pool.length) pool = minor.filter(inBand);
+        if (!pool.length) pool = minor.filter(k => !out.some(o => o.cap === cap && o.key === k));
+      }
+      out.push({ cap, key: pool[Math.floor(Math.random() * pool.length)] });
+    }
+  });
+  // shuffle until no two readings in a row are the same (also not the same as the last round's last one)
+  for (let t = 0; t < 200; t++) {
+    H.shuffle(out);
+    if (out[0].key !== lastKey && out.every((o, i) => !i || o.key !== out[i - 1].key)) break;
+  }
+  lastKey = out[out.length - 1].key;
+  return out;
+}
+const STYLES = [{ rod: '#efe6f7', edge: '#7e57c2', tip: '#7e57c2', label: 'ORAL' }, { rod: '#fdebd9', edge: '#e07b1f', tip: '#e07b1f', label: 'ORAL' },
+  { rod: '#f2f5f7', edge: '#9aa8b2', tip: '#2f8f5b', label: 'LAB' }];
 function makeRound() {
-  const L = LEVELS[LEVEL];
+  const L = LEVELS[LEVEL], keys = pickKeys(L);
   return H.shuffle(THINGS.slice()).slice(0, 10).map(([name, colour], i) => {
-    const cap = L.caps[i % L.caps.length], spec = SPEC[cap], st = Math.round(spec.g * 100);
-    const key = st * Math.round(H.rnd(cap * .1, cap * .95) * 100 / st);   // hundredths of a mL, always on a line
+    const { cap, key } = keys[i], spec = SPEC[cap];
     const print = Math.random() < .3 ? 'cc' : 'mL';
-    const it = { name, colour, cap, spec, key, print };
+    const style = STYLES[Math.floor(Math.random() * STYLES.length)], capOn = Math.random() < .5;   // a coloured tip cap on about half
+    const it = { name, colour, cap, spec, key, print, style, capOn };
     if (LEVEL === 3) return Object.assign(it, { v: 0, ask: `draw up <b>${show(it, key)} mL</b> in a ${cap} mL syringe: use the plunger buttons, then press Check` });
     const cc = print === 'cc' ? ' (this one is marked cc: 1 cc = 1 mL)' : '';
     return Object.assign(it, { ask: `volume in a ${cap} mL syringe, ${dec(it) ? 'to one decimal place' : 'to the nearest mL'}, at the front edge of the seal${cc}` });
-  }).sort(() => Math.random() - .5);
+  });
 }
 const val = it => LEVEL === 3 ? it.v : it.key;
 const rodLen = it => SP + 70;
@@ -121,29 +172,37 @@ function draw(g, it, revealed) {
   H.grad(defs, 'seal', [[0, '#5d646b'], [.25, '#3d4349'], [.75, '#2c3136'], [1, '#4a5157']]);
   H.grad(defs, 'shine', [[0, 'rgba(255,255,255,.55)'], [.3, 'rgba(255,255,255,0)'], [1, 'rgba(255,255,255,0)']]);
   const r = it.cap <= 10 ? 7 : 11, nx = xL - 30, sh = xL - 14;          // nozzle radius and the shoulder
-  // tip: shoulder, nozzle, and a needle on the small syringes
-  if (it.cap <= 10) { H.rect(nx - 30, -r - 3, 30, 2 * r + 6, { fill: '#2a7bbf', stroke: '#1d5a8c', 'stroke-width': 1.5, rx: 2 }, g);   // needle hub
-    H.line(nx - 30, 0, nx - 150, 0, { stroke: '#8c979e', 'stroke-width': 3 }, g);
-    H.el('path', { d: `M${nx - 150},-1.5 L${nx - 162},1.5 L${nx - 150},1.5 Z`, fill: '#8c979e' }, g); }
-  H.el('path', { d: `M${xL + 1},${top} L${sh},${top} L${nx},${-r} L${nx},${r} L${sh},${bot} L${xL + 1},${bot} Z`, fill: 'url(#bar)' }, g);
+  // needle-free dosing syringe: a short, blunt plastic nozzle (rounded end), no needle
+  const rn = r * .8, nz = nx - (it.cap <= 10 ? 22 : 28), c = 3;              // nozzle end
+  const tipPath = (inset) => `L${nx},${-r + inset} L${nz + c},${-rn + inset} Q${nz + inset},${-rn + inset} ${nz + inset},${-rn + c + inset} L${nz + inset},${rn - c - inset} Q${nz + inset},${rn - inset} ${nz + c},${rn - inset} L${nx},${r - inset}`;
+  H.el('path', { d: `M${xL + 1},${top} L${sh},${top} ${tipPath(0)} L${sh},${bot} L${xL + 1},${bot} Z`, fill: 'url(#bar)' }, g);
   H.rect(xL, top, xEnd - xL, hb, { fill: 'url(#bar)' }, g);
   // liquid: from the tip to the front edge of the seal
   if (h > 0) {
-    H.el('path', { d: `M${nx + 1},${-r + 1} L${sh},${top + 2} L${xf},${top + 2} L${xf},${bot - 2} L${sh},${bot - 2} L${nx + 1},${r - 1} Z`, fill: it.colour, opacity: .8 }, g);
+    H.el('path', { d: `M${xf},${top + 2} L${sh},${top + 2} ${tipPath(1.5)} L${sh},${bot - 2} L${xf},${bot - 2} Z`, fill: it.colour, opacity: .8 }, g);
   }
-  // plunger rod (cross-shaped, seen side on) and thumb rest
+  // plunger rod (cross-shaped, seen side on) and thumb rest, tinted like an oral / lab dosing syringe
+  const S = it.style || STYLES[2];
   const tx = xf + SEAL + rodLen(it), rh = hb * .62;
-  H.rect(xf + SEAL - 2, -rh / 2, tx - xf - SEAL + 2, rh, { fill: '#f2f5f7', stroke: '#9aa8b2', 'stroke-width': 1.5 }, g);
-  H.rect(xf + SEAL - 2, -5, tx - xf - SEAL + 2, 10, { fill: '#dfe6eb', stroke: '#9aa8b2', 'stroke-width': 1 }, g);
-  H.rect(tx, -hb * .78, 14, hb * 1.56, { fill: '#f2f5f7', stroke: '#8796a1', 'stroke-width': 2, rx: 5 }, g);
+  H.rect(xf + SEAL - 2, -rh / 2, tx - xf - SEAL + 2, rh, { fill: S.rod, stroke: S.edge, 'stroke-width': 1.5 }, g);
+  H.rect(xf + SEAL - 2, -5, tx - xf - SEAL + 2, 10, { fill: S.edge, opacity: .35, stroke: S.edge, 'stroke-width': 1 }, g);
+  H.rect(tx, -hb * .78, 14, hb * 1.56, { fill: S.edge, stroke: S.edge, 'stroke-width': 2, rx: 5 }, g);
   // rubber seal: dark, two ridges; the FRONT edge (left) is the reading edge
   H.rect(xf + 7, top + 6, SEAL - 14, hb - 12, { fill: 'url(#seal)' }, g);
   H.rect(xf, top + 1, 9, hb - 2, { fill: 'url(#seal)', rx: 2 }, g);
   H.rect(xf + SEAL - 9, top + 1, 9, hb - 2, { fill: 'url(#seal)', rx: 2 }, g);
-  // barrel glass shine and outline, finger flange
+  // barrel shine and outline, finger flange
   H.rect(xL, top, xEnd - xL, hb, { fill: 'url(#shine)' }, g);
-  H.el('path', { d: `M${xEnd},${top} L${sh},${top} L${nx},${-r} L${nx},${r} L${sh},${bot} L${xEnd},${bot} Z`, fill: 'none', stroke: '#7d8f9b', 'stroke-width': 2.2, 'stroke-linejoin': 'round' }, g);   // one outline: no line across the liquid
+  H.el('path', { d: `M${xEnd},${top} L${sh},${top} ${tipPath(0)} L${sh},${bot} L${xEnd},${bot} Z`, fill: 'none', stroke: '#7d8f9b', 'stroke-width': 2.2, 'stroke-linejoin': 'round' }, g);   // one outline: no line across the liquid
   H.rect(xEnd, -hb * 1.05, 14, hb * 2.1, { fill: '#eef2f5', stroke: '#7d8f9b', 'stroke-width': 2, rx: 6 }, g);
+  // coloured tip cap pushed onto the blunt nozzle (about half the syringes)
+  if (it.capOn) {
+    const cw = nx - nz + 10, ch = 2 * r + 8;
+    H.rect(nz - 6, -ch / 2, cw, ch, { fill: S.tip, stroke: 'rgba(0,0,0,.35)', 'stroke-width': 1.2, rx: 4 }, g);
+    for (let k = 1; k <= 3; k++) H.line(nz - 6 + k * cw / 4, -ch / 2 + 2, nz - 6 + k * cw / 4, ch / 2 - 2, { stroke: 'rgba(255,255,255,.45)', 'stroke-width': 1.2 }, g);
+  }
+  // printed above the tip end: ORAL or LAB (a dosing syringe, never for injecting)
+  H.txt(-16, top - 9, S.label, { 'font-size': 16, 'font-weight': 700, fill: S.edge, 'text-anchor': 'end' }, g);
   // graduations printed in black: from the top edge of the barrel down past the middle,
   // so they run across the seal's front edge. Numbers above the barrel.
   const st = g100(it), nn = n100(it), mm = Math.round(it.spec.mid * 100), dx = X(it, st);
@@ -181,7 +240,7 @@ function breakdown(it) {
 }
 const views = [
   { id: 'whole', label: 'Whole syringe', short: 'Whole', home: true, box: (it, n) => { const hb = it.spec.hb, right = n ? SP + 100 : thumbX(it, LEVEL === 3 ? it.cap * 100 : it.key) + 30;
-      return [it.cap <= 10 ? -230 : -90, -hb * 1.1 - 10, right, hb * 1.1 + 10]; } },
+      return [-100, -hb * 1.1 - 10, right, hb * 1.1 + 10]; } },
   { id: 'seal', label: 'Seal close-up', short: 'Close-up', read: true, box: (it, n) => { const x = X(it, val(it)), hb = it.spec.hb, w = n ? 240 : 320; return [x - w / 2, -hb / 2 - 40, x + w / 2, hb / 2 + 14]; } },
 ];
 function showLevel() {

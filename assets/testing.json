@@ -1,5 +1,12 @@
 [
   {
+    "id": "syringe-v2",
+    "date": "Nov 28",
+    "title": "Syringe: needle-free tip, fewer whole numbers",
+    "url": "/measurement/syringe/?level=9",
+    "note": "Blunt oral/lab dosing tip (no needle). Levels 9 and 10 read mostly on the small lines; at most 1–2 whole numbers per 10."
+  },
+  {
     "id": "tbb-v4",
     "date": "Nov 28",
     "title": "Triple beam balance rebuilt from your photos + Reset riders",
