@@ -1,4 +1,16 @@
 [
-  { "id": "rr-p5", "date": "Nov 28", "title": "Road Ready P5: parking lot start", "url": "/driving/road-ready/",
-    "note": "Back out (tap the rear-view mirror or M, shoulder check ↓), stop before the sidewalk, look both ways, signal, merge. Side mirrors always showing, new A-pillars, SPEED HOLD button." }
+  {
+    "id": "cup-v2",
+    "date": "Nov 28",
+    "title": "Measuring cup: kitchen jug + red unit + fraction boxes",
+    "url": "/measurement/measuring-cup/",
+    "note": "Cup picker (glass / jug / both). Big red Answer in mL / CUPS box. Whole + fraction boxes (no slash or space). New Level 4 mixes mL and cups."
+  },
+  {
+    "id": "rr-p5",
+    "date": "Nov 28",
+    "title": "Road Ready P5: parking lot start",
+    "url": "/driving/road-ready/",
+    "note": "Back out (tap the rear-view mirror or M, shoulder check ↓), stop before the sidewalk, look both ways, signal, merge. Side mirrors always showing, new A-pillars, SPEED HOLD button."
+  }
 ]

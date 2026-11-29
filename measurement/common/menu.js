@@ -16,7 +16,7 @@
     ['thermometer', 'Thermometer · Levels 1–6', []],
     ['dial-thermometer', 'Dial thermometer · Levels 1–2', []],
     ['syringe', 'Syringe · Levels 1–3', []],
-    ['measuring-cup', 'Measuring cup · Levels 1–3', []],
+    ['measuring-cup', 'Measuring cup · Levels 1–4', []],
     ['micrometer', 'Micrometer · Levels 1–2', []],
     ['vernier-caliper', 'Vernier caliper · Levels 1–3', ['vernier-caliper-002', 'vernier-caliper-inch']],
   ];

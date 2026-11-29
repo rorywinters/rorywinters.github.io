@@ -1,5 +1,12 @@
 // ==========================================================
 //  MEASUREMENT LAB - shared practice engine - V3 (grade 7–8 tools)
+//  V8: opt-in fraction entry (T.fracEntry(it) returns true): a whole-number
+//  box and a stacked top/bottom fraction box, so mixed numbers need no
+//  slash or space. It writes "w n/d" into the hidden #answer box, so the
+//  tool's parse() and all the marking rules work the same. Optional
+//  T.fracOpts {wholeMax, numMax, denMax} = digits before moving on.
+//  Also T.onItem(it) runs each time a question opens. Tools that don't
+//  set these are unchanged.
 //  V7: Enter twice = check, then go to the next object.
 //  V6: Hint button: shows the worked reading and the highlighted lines
 //  before answering. The object then scores 0; the round can be redone.
@@ -61,11 +68,81 @@ const H = {
   },
 };
 
+// ---------- opt-in fraction entry: [whole] [top / bottom] ----------
+function fracEntry(o) {
+  const max = { w: o.wholeMax || 3, n: o.numMax || 2, d: o.denMax || 2 };
+  const wrap = document.createElement('span'); wrap.id = 'fracEntry'; wrap.className = 'fracentry hidden';
+  wrap.setAttribute('role', 'group'); wrap.setAttribute('aria-label', 'Your reading as a mixed number');
+  wrap.innerHTML = '<input id="feW" class="feW" autocomplete="off" data-im="decimal" aria-label="Whole number (leave empty if less than 1)" title="Whole number (leave empty if less than 1)">' +
+    '<span class="feStack"><input id="feN" autocomplete="off" data-im="numeric" aria-label="Fraction top number (numerator)" title="Top number (numerator)">' +
+    '<span class="feBar" aria-hidden="true"></span><input id="feD" autocomplete="off" data-im="numeric" aria-label="Fraction bottom number (denominator)" title="Bottom number (denominator)"></span>';
+  $('answer').after(wrap);
+  const W = wrap.querySelector('#feW'), N = wrap.querySelector('#feN'), D = wrap.querySelector('#feD'), boxes = [W, N, D];
+  boxes.forEach(b => b.setAttribute('inputmode', b.dataset.im));
+  let last = W;
+  const F = { on: false, boxes };
+  function compose() {   // what check() reads: "w", "n/d", "w n/d" or a decimal "w.x"
+    const w = W.value, n = N.value, d = D.value;
+    $('answer').value = (n || d) ? (w ? w + ' ' : '') + n + '/' + d : w;
+  }
+  function go(b) { b.focus(); last = b; try { b.setSelectionRange(b.value.length, b.value.length); } catch (e) {} }
+  const full = (b, k) => b.value.length >= max[k];
+  function clean(b) {    // digits only (one decimal point allowed in the whole box)
+    let v = b.value.replace(b === W ? /[^\d.]/g : /\D/g, '');
+    if (b === W) { const i = v.indexOf('.'); if (i >= 0) v = v.slice(0, i + 1) + v.slice(i + 1).replace(/\./g, ''); }
+    b.value = v;
+  }
+  function slashFrom(b) {   // "/" typed: what was in the whole box was really the top number
+    if (b === W && W.value && !W.value.includes('.')) { N.value = W.value; W.value = ''; go(D); }
+    else if (b === N && !N.value && W.value && !W.value.includes('.')) { N.value = W.value; W.value = ''; go(D); }
+    else if (b === W) go(N); else if (b === N) go(D);
+    compose();
+  }
+  function after(b) {    // auto-advance when a box has its digits
+    clean(b); compose();
+    if (b === W && full(W, 'w') && !W.value.includes('.')) go(N);
+    else if (b === N && full(N, 'n')) go(D);
+  }
+  boxes.forEach(b => {
+    b.addEventListener('focus', () => { last = b; });
+    b.addEventListener('input', () => {
+      if (b === N && N.value.includes('.') && !W.value.includes('.')) { W.value += '.'; N.value = N.value.replace(/\./g, ''); compose(); go(W); return; }   // "." belongs to a decimal: back to the whole box
+      if (/[\/ ]/.test(b.value)) { const had = b.value.includes('/'); b.value = b.value.replace(/[\/ ]/g, ''); if (had) return slashFrom(b); after(b); if (b === W) go(N); else if (b === N) go(D); return; }
+      after(b);
+    });
+    b.addEventListener('keydown', e => {
+      if (e.key === '/' ) { e.preventDefault(); slashFrom(b); }
+      else if (e.key === ' ') { e.preventDefault(); if (b === W) go(N); else if (b === N) go(D); }
+      else if (e.key === 'Backspace' && !b.value && b !== W) { e.preventDefault(); go(b === D ? N : W); }
+      else if (e.key === 'ArrowRight' && b.selectionStart === b.value.length && b !== D) { e.preventDefault(); go(b === W ? N : D); }
+      else if (e.key === 'ArrowLeft' && b.selectionStart === 0 && b !== W) { e.preventDefault(); go(b === D ? N : W); }
+    });
+  });
+  F.show = on => {
+    F.on = on; wrap.classList.toggle('hidden', !on); $('answer').classList.toggle('hidden', on);
+    boxes.forEach(b => { b.value = ''; }); last = W; if (on) compose();
+  };
+  F.focus = () => go(W);
+  F.missing = () => (N.value && !D.value) ? 'Fill in the bottom number of the fraction too.' : (!N.value && D.value) ? 'Fill in the top number of the fraction too.' : '';
+  F.key = k => {        // on-screen keypad
+    const b = last;
+    if (k === '⌫') { if (b.value) { b.value = b.value.slice(0, -1); compose(); } else if (b !== W) last = b === D ? N : W; }
+    else if (k === '/') slashFrom(b);
+    else if (k === ' ' || k === '→') { last = b === W ? N : D; }
+    else if (k === '.') { if (!W.value.includes('.')) { W.value += '.'; last = W; compose(); } }
+    else { b.value += k; after(b); if (b === W && full(W, 'w') && !W.value.includes('.')) last = N; else if (b === N && full(N, 'n')) last = D; }
+    boxes.forEach(x => x.classList.toggle('feCur', x === last));
+  };
+  boxes.forEach(b => b.addEventListener('focus', () => boxes.forEach(x => x.classList.toggle('feCur', x === b))));
+  return F;
+}
+
 function start(T) {
   const svg = $('stage');
   const world = H.el('g', {}, svg);
   const R = { items: [], idx: 0 };
   const S = { revealed: false };
+  const FE = T.fracEntry ? fracEntry(T.fracOpts || {}) : null;
 
   // ---------- camera (viewBox), same feel as the caliper ----------
   const cam = { cx: 0, cy: 0, w: 1000 };
@@ -160,6 +237,8 @@ function start(T) {
     $('unit').textContent = T.unit(it);
     $('answer').placeholder = 'Reading';   // no example number: it could match the real answer
     $('answer').value = ''; setFeedback('', '');
+    if (FE) FE.show(!!T.fracEntry(it));
+    if (T.onItem) T.onItem(it, i);
     $('check').disabled = it.state !== 'todo'; $('next').disabled = it.state === 'todo';
     if (it.state === 'todo' && !it.hinted) $('breakdown').classList.add('hidden'); else showBreakdown(it);
     hintState(it);
@@ -172,6 +251,7 @@ function start(T) {
     const it = cur(); if (it.state !== 'todo') return;
     const raw = $('answer').value.trim().replace(/\s*(cm|mm|inches|inch|in|ml|g|n|cc|oz|cups?|°c|°f|°)\.?$/i, '').trim().replace(/^\./, '0.');   // ".9" is read as 0.9; a unit typed after the number is ignored
     const noInput = T.noInput && T.noInput(it);     // e.g. fill-to-a-volume: nothing to type
+    if (FE && FE.on) { const m = FE.missing(); if (m) return setFeedback(m, 'bad'); }
     if (!raw && !noInput) return setFeedback('Type your reading first.', 'bad');
     if (raw && raw === it.lastRaw) return setFeedback('That is the same answer as before. Look again and change it, then press Check.', 'bad');   // a double Enter can't use up the second try
     const p = T.parse(raw, it);
@@ -246,11 +326,14 @@ function start(T) {
   }
   $('check').onclick = check;
   // Enter checks the answer; Enter again (once the object is finished) goes to the next object
-  $('answer').addEventListener('keydown', e => {
+  const focusAnswer = () => { if (FE && FE.on) FE.focus(); else $('answer').focus(); };
+  function onEnter(e) {
     if (e.key !== 'Enter') return;
     e.preventDefault();
-    if (cur().state !== 'todo' && !$('next').disabled) { $('next').click(); $('answer').focus(); } else check();
-  });
+    if (cur().state !== 'todo' && !$('next').disabled) { $('next').click(); focusAnswer(); } else check();
+  }
+  $('answer').addEventListener('keydown', onEnter);
+  if (FE) FE.boxes.forEach(b => b.addEventListener('keydown', onEnter));
   $('next').onclick = () => { const n = R.items.findIndex((x, i) => i > R.idx && x.state === 'todo'); const any = R.items.findIndex(x => x.state === 'todo');
     if (n >= 0) loadItem(n); else if (any >= 0) loadItem(any); else showSummary(); };
   $('objectSel').onchange = e => loadItem(Number(e.target.value));
@@ -258,10 +341,12 @@ function start(T) {
   // on-screen keypad (stops the phone keyboard covering the tool)
   (T.keys || ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '.', '⌫']).forEach(k => {
     const b = document.createElement('button'); b.textContent = k === ' ' ? 'space' : k; b.type = 'button';
-    b.onclick = () => { const a = $('answer'); if (k === '⌫') a.value = a.value.slice(0, -1); else if (k !== '.' || !a.value.includes('.')) a.value += k; };
+    b.onclick = () => { if (FE && FE.on) return FE.key(k);
+      const a = $('answer'); if (k === '⌫') a.value = a.value.slice(0, -1); else if (k !== '.' || !a.value.includes('.')) a.value += k; };
     $('keypad').append(b);
   });
-  function setKeypad(on) { $('keypad').classList.toggle('hidden', !on); $('kpToggle').setAttribute('aria-pressed', String(on)); $('answer').setAttribute('inputmode', on ? 'none' : (T.inputmode || 'decimal')); }
+  function setKeypad(on) { $('keypad').classList.toggle('hidden', !on); $('kpToggle').setAttribute('aria-pressed', String(on)); $('answer').setAttribute('inputmode', on ? 'none' : (T.inputmode || 'decimal'));
+    if (FE) FE.boxes.forEach(b => b.setAttribute('inputmode', on ? 'none' : b.dataset.im)); }
   $('kpToggle').onclick = () => setKeypad($('keypad').classList.contains('hidden'));
   setKeypad(matchMedia('(pointer:coarse)').matches);
 

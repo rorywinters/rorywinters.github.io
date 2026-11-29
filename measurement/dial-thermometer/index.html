@@ -68,7 +68,7 @@
 //  Temperatures are kept in tenths of a degree.
 // ==========================================================
 // tool menu (same list as the other pages)
-document.getElementById('toolNav').innerHTML = [['ruler','Ruler · Levels 1–2'],['building-tape','Building tape · Levels 1–2'],['sewing-tape','Sewing tape · Levels 1–2'],['graduated-cylinder','Graduated cylinder · Levels 1–5'],['triple-beam-balance','Triple beam balance · Levels 1–2'],['thermometer','Thermometer · Levels 1–6'],['dial-thermometer','Dial thermometer · Levels 1–2'],['syringe','Syringe · Levels 1–3'],['measuring-cup','Measuring cup · Levels 1–3'],['vernier-caliper','Vernier caliper · Levels 1–2']]
+document.getElementById('toolNav').innerHTML = [['ruler','Ruler · Levels 1–2'],['building-tape','Building tape · Levels 1–2'],['sewing-tape','Sewing tape · Levels 1–2'],['graduated-cylinder','Graduated cylinder · Levels 1–5'],['triple-beam-balance','Triple beam balance · Levels 1–2'],['thermometer','Thermometer · Levels 1–6'],['dial-thermometer','Dial thermometer · Levels 1–2'],['syringe','Syringe · Levels 1–3'],['measuring-cup','Measuring cup · Levels 1–4'],['vernier-caliper','Vernier caliper · Levels 1–2']]
   .map(([f, t]) => `<option value="../${f}/"${f === 'dial-thermometer' ? ' selected' : ''}>${t}</option>`).join('') + '<option disabled>Micrometer (coming soon)</option>';
 const { H } = MLab;
 let LEVEL = Math.min(2, Math.max(1, parseInt(new URLSearchParams(location.search).get('level'), 10) || 1));
