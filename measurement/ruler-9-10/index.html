@@ -16,11 +16,12 @@
     <option value="../building-tape/">Building tape measure (Gr 7–8)</option>
     <option value="../sewing-tape/">Sewing tape measure (Gr 7–8)</option>
     <option value="../graduated-cylinder/">Graduated cylinder (Gr 7–8)</option>
+    <option value="../triple-beam-balance/">Triple beam balance (Gr 7–8)</option>
     <option value="../ruler-9-10/" selected>Ruler · mm and 1/16 in (Gr 9–10)</option>
     <option value="../building-tape-9-10/">Building tape · feet and inches (Gr 9–10)</option>
     <option value="../sewing-tape-9-10/">Sewing tape · inches (Gr 9–10)</option>
     <option value="../graduated-cylinder-9-10/">Graduated cylinder · 10 and 25 mL (Gr 9–10)</option>
-    <option value="../vernier-caliper/">Vernier caliper · 0.1 mm</option>
+    <option value="../vernier-caliper/">Vernier caliper · 0.1 mm (Gr 9)</option>
     <option value="../vernier-caliper-002/">Vernier caliper · 0.02 mm (Gr 9–10)</option>
     <option disabled>Vernier caliper · 0.001 in (coming soon)</option>
     <option disabled>Micrometer (coming soon)</option>
@@ -72,7 +73,7 @@
 </main>
 <footer>V5 · Classroom ruler, 30 cm and 12 in. Grade 9–10: whole mm; inches to 1/16 in; objects start part way along. The reading is never shown until you answer.</footer>
 <script src="../common/session.js?v=1"></script>
-<script src="../common/lab.js?v=7"></script>
+<script src="../common/lab.js?v=8"></script>
 <script>window.ML_LEVEL = '9-10';</script>
 <script>
 // ==========================================================
@@ -204,6 +205,7 @@ function draw(g, it, revealed) {
 }
 
 function parse(raw, it) {
+  if (it.u === 'cm' && raw.includes('/')) return H.fracAnswer(raw, HI ? 1 : 10);
   if (it.u === 'cm' && HI) {
     if (!/^\d+$/.test(raw)) return { err: 'Give the length in whole millimetres, for example 124 (no decimal).' };
     return { key: Number(raw) };
@@ -218,7 +220,7 @@ function parse(raw, it) {
   if (v === null) return { err: 'Write inches like 3 5/8 (whole number, space, fraction), or 3/8 under one inch.' };
   const k = v * 16;
   if (Math.abs(k - Math.round(k)) > 1e-6) return { err: HI ? 'This ruler reads to 1/16 in. Use sixteenths, eighths, quarters or halves.' : 'This ruler reads to 1/8 in (1/16 in in the first inch). Use eighths or sixteenths.' };
-  return { key: Math.round(k) };
+  return { key: Math.round(k), fmt: /\./.test(raw) ? 'decimal' : undefined };
 }
 function hint(a, w, it) {
   if (it.off && a === it.key + it.off) return 'That is where it ends, but is the other end on 0? Zoom to 0 to check, then use Line up at 0.';

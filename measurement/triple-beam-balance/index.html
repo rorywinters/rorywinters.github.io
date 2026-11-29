@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<!-- MEASUREMENT LAB - TRIPLE BEAM BALANCE - V1 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<title>Measurement Lab — Triple beam balance (V1)</title>
+<link rel="stylesheet" href="../common/lab.css?v=4">
+<style>
+.riders{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.riders .group button{min-width:44px;font-weight:700}
+.riders .bl{font-size:.8rem;color:#5a6b78;padding:0 4px;white-space:nowrap}
+#balChip.ok{background:#dcf5e7;color:#0f5c37;border:1px solid #9fd8b6}
+#balChip.no{background:#fff3d6;color:#7a4b00;border:1px solid #f0d79a}
+@media (max-width:640px){.riders .group{width:100%;justify-content:space-between}.riders .group button{flex:1;padding:4px 2px}}
+</style>
+</head>
+<body>
+<div class="top">
+  <h1><a href="../" style="color:inherit;text-decoration:none">Measurement Lab</a></h1>
+  <select id="toolNav" class="toolnav" aria-label="Measuring tool">
+    <option value="../ruler/">Ruler · cm and inches (Gr 7–8)</option>
+    <option value="../building-tape/">Building tape measure (Gr 7–8)</option>
+    <option value="../sewing-tape/">Sewing tape measure (Gr 7–8)</option>
+    <option value="../graduated-cylinder/">Graduated cylinder (Gr 7–8)</option>
+    <option value="../triple-beam-balance/" selected>Triple beam balance (Gr 7–8)</option>
+    <option value="../ruler-9-10/">Ruler · mm and 1/16 in (Gr 9–10)</option>
+    <option value="../building-tape-9-10/">Building tape · feet and inches (Gr 9–10)</option>
+    <option value="../sewing-tape-9-10/">Sewing tape · inches (Gr 9–10)</option>
+    <option value="../graduated-cylinder-9-10/">Graduated cylinder · 10 and 25 mL (Gr 9–10)</option>
+    <option value="../vernier-caliper/">Vernier caliper · 0.1 mm (Gr 9)</option>
+    <option value="../vernier-caliper-002/">Vernier caliper · 0.02 mm (Gr 9–10)</option>
+    <option disabled>Vernier caliper · 0.001 in (coming soon)</option>
+    <option disabled>Micrometer (coming soon)</option>
+  </select>
+  <select id="objectSel" aria-label="Object to measure"></select>
+  <span class="chip" id="gradeChip">Grade 7–8</span>
+  <span class="spacer"></span>
+  <span class="chip" id="scoreChip">Score 0 / 10</span>
+</div>
+<main>
+  <div class="stagewrap">
+    <svg id="stage" role="img" aria-label="A triple beam balance with an object on the pan and three beams with sliding riders. Move the riders until the pointer is on 0, then read the mass. Drag to move the view; scroll or pinch to zoom." xmlns="http://www.w3.org/2000/svg"></svg>
+    <div class="overlay l"><span id="balChip" class="status no">Not balanced</span></div>
+    <div class="overlay r"><span id="zoomLbl" class="chip">×1.0</span></div>
+  </div>
+  <div class="bar">
+    <div class="group" id="views" role="group" aria-label="View"><span class="lbl">View</span></div>
+  </div>
+  <div class="bar riders" id="riders">
+    <div class="group" role="group" aria-label="100 gram rider"><span class="bl">100 g rider</span><button data-r="h" data-d="-1" aria-label="100 gram rider left">◀</button><button data-r="h" data-d="1" aria-label="100 gram rider right">▶</button></div>
+    <div class="group" role="group" aria-label="10 gram rider"><span class="bl">10 g rider</span><button data-r="t" data-d="-1" aria-label="10 gram rider left">◀</button><button data-r="t" data-d="1" aria-label="10 gram rider right">▶</button></div>
+    <div class="group" role="group" aria-label="1 gram rider"><span class="bl">1 g rider</span><button data-r="o" data-d="-10" aria-label="1 gram rider left 1 gram">◀◀</button><button data-r="o" data-d="-1" aria-label="1 gram rider left 0.1 gram">◀</button><button data-r="o" data-d="1" aria-label="1 gram rider right 0.1 gram">▶</button><button data-r="o" data-d="10" aria-label="1 gram rider right 1 gram">▶▶</button></div>
+  </div>
+  <div class="card">
+    <div class="answer">
+      <span class="task" id="task">Object 1 of 10</span>
+      <label for="answer" style="position:absolute;left:-9999px">Your reading in grams</label>
+      <input id="answer" autocomplete="off" inputmode="decimal" aria-describedby="feedback">
+      <span id="unit"></span>
+      <button id="check" class="primary">Check</button>
+      <button id="next" disabled><span class="long">Next object</span><span class="short">Next</span> ▶</button>
+      <button id="kpToggle" aria-pressed="false">Keypad</button>
+      <span id="feedback" aria-live="polite"></span>
+    </div>
+    <div id="keypad" class="keypad hidden" style="margin-top:6px"></div>
+    <div id="breakdown" class="hidden"></div>
+    <div id="summary" class="hidden" style="margin-top:6px"></div>
+    <details style="margin-top:6px">
+      <summary>How to use a triple beam balance</summary>
+      <ol style="margin:6px 0 0;padding-left:20px;line-height:1.6">
+        <li>The object sits on the <b>pan</b> on the left. Each beam has a <b>rider</b> you slide along it. When the riders add up to the object's mass, the <b>pointer</b> on the right sits on <b>0</b>.</li>
+        <li>Start with the biggest rider. Move the <b>100 g rider</b> right one notch at a time. If the pointer drops below 0, it's too far: go back one notch.</li>
+        <li>Do the same with the <b>10 g rider</b>.</li>
+        <li>Slide the <b>1 g rider</b> (◀◀ ▶▶ move 1 g, ◀ ▶ move 0.1 g) until the pointer is right on 0 (<em>Pointer</em> view). The chip says <b>Balanced</b>.</li>
+        <li>Add the three beams: 100 g beam + 10 g beam + 1 g beam. Read the 1 g beam where the line on its rider sits (<em>1 g beam</em> view): each small line is 0.1 g. Example: 300 + 40 + 6.7 = <b>346.7 g</b>.</li>
+      </ol>
+    </details>
+  </div>
+</main>
+<footer>V1 · Triple beam balance, 0–610 g (500 g + 100 g + 10 g beams). Grade 7–8: balance it, then read to 0.1 g. Matches Manitoba Grade 7–8 science (SCI.7.C.2, SCI.8.C.2: balance, mass in g and kg). The reading is never shown until you answer.</footer>
+<script src="../common/session.js?v=1"></script>
+<script src="../common/lab.js?v=8"></script>
+<script>window.ML_LEVEL = '7-8';</script>
+<script>
+// ==========================================================
+//  MEASUREMENT LAB - TRIPLE BEAM BALANCE - V1, grade 7–8
+//  Three beams: 100 g notches (0–500 g), 10 g notches (0–100 g),
+//  and a sliding 1 g beam (0–10 g, lines every 0.1 g).
+//  The student moves the riders until the pointer sits on 0,
+//  then reads and adds the three beams, to the nearest 0.1 g.
+//  Masses are kept in tenths of a gram inside the program.
+// ==========================================================
+const { H } = MLab;
+const SX = 70, SW = 1000;                     // scale start x and length on every beam
+const BY = { h: -160, t: -100, o: -40 }, BH = 30; // top of each beam (all above the main beam bar, so nothing covers the 1 g lines)
+const PIV = { x: -10, y: 0 };                 // knife edge
+const OBJ = [
+  { name: 'Eraser', min: 15, max: 32, draw: (g, c) => H.rect(c - 30, -44, 60, 24, { fill: '#f4a9b8', stroke: '#b35b6e', 'stroke-width': 2, rx: 6 }, g) },
+  { name: 'Apple', min: 120, max: 210, draw: (g, c) => { H.el('circle', { cx: c, cy: -42, r: 40, fill: '#d33b3b', stroke: '#8c1f1f', 'stroke-width': 2 }, g); H.line(c, -82, c + 6, -98, { stroke: '#6b4a2a', 'stroke-width': 4 }, g); } },
+  { name: 'Rock', min: 60, max: 420, draw: (g, c) => H.el('path', { d: `M${c - 52},-2 Q${c - 60},-46 ${c - 18},-62 Q${c + 30},-74 ${c + 54},-34 Q${c + 62},-6 ${c + 30},-2 Z`, fill: '#8d8a84', stroke: '#4d4a45', 'stroke-width': 2 }, g) },
+  { name: 'Steel bolt', min: 20, max: 85, draw: (g, c) => { H.rect(c - 48, -22, 18, 20, { fill: '#9aa4ad', stroke: '#4c565e', 'stroke-width': 2 }, g); H.rect(c - 30, -16, 80, 10, { fill: '#b8c0c7', stroke: '#4c565e', 'stroke-width': 2 }, g); } },
+  { name: 'Beaker of water', min: 160, max: 360, draw: (g, c) => { H.rect(c - 36, -96, 72, 94, { fill: '#e7f3fa', stroke: '#6d8392', 'stroke-width': 2 }, g); H.rect(c - 34, -60, 68, 57, { fill: '#7fb8e6', opacity: .8 }, g); } },
+  { name: 'Bar of soap', min: 90, max: 145, draw: (g, c) => H.rect(c - 44, -32, 88, 30, { fill: '#c6e7d3', stroke: '#5a9a74', 'stroke-width': 2, rx: 12 }, g) },
+  { name: 'Wooden block', min: 30, max: 130, draw: (g, c) => H.rect(c - 40, -52, 80, 50, { fill: '#e2bf86', stroke: '#9a7340', 'stroke-width': 2 }, g) },
+  { name: 'Brass cylinder', min: 60, max: 170, draw: (g, c) => { H.rect(c - 22, -82, 44, 80, { fill: '#d4aa4f', stroke: '#8a6a22', 'stroke-width': 2 }, g); H.el('ellipse', { cx: c, cy: -82, rx: 22, ry: 7, fill: '#e7c66f', stroke: '#8a6a22', 'stroke-width': 2 }, g); } },
+  { name: 'Bag of rice', min: 380, max: 600, draw: (g, c) => H.el('path', { d: `M${c - 58},-2 L${c - 50},-86 L${c + 50},-86 L${c + 58},-2 Z`, fill: '#f3ecd8', stroke: '#a89a72', 'stroke-width': 2 }, g) },
+  { name: 'Calculator', min: 80, max: 125, draw: (g, c) => { H.rect(c - 34, -20, 68, 18, { fill: '#3b4650', stroke: '#1d252b', 'stroke-width': 2, rx: 3 }, g); H.rect(c - 26, -18, 52, 6, { fill: '#b9d3a6' }, g); } },
+];
+function makeRound() {
+  return H.shuffle(OBJ.slice()).map(o => ({ name: o.name, o, key: Math.round(H.rnd(o.min, o.max) * 10),   // tenths of a gram
+    r: { h: 0, t: 0, o: 0 }, ask: 'mass in grams, to 0.1 g (balance it first)' }));
+}
+const riderTenths = it => it.r.h * 1000 + it.r.t * 100 + it.r.o;   // h: 0–5 hundreds, t: 0–10 tens, o: 0–100 tenths
+const balanced = it => riderTenths(it) === it.key;
+function tilt(it) {                       // degrees; + = pointer up (pan heavier than the riders)
+  const d = (it.key - riderTenths(it)) / 10;
+  return d === 0 ? 0 : Math.sign(d) * (0.3 + 1.6 * (1 - Math.exp(-Math.abs(d) / 3)));   // max 1.9°: the pointer stays on its scale
+}
+function beam(g, y, label) {
+  H.rect(SX - 40, y, SW + 80, BH, { fill: '#e9edf0', stroke: '#5c6a74', 'stroke-width': 2, rx: 4 }, g);
+  H.txt(SX - 34, y + 20, label, { 'font-size': 12, 'font-weight': 700, fill: '#5a6b78' }, g);
+}
+function draw(g, it, revealed) {
+  const th = tilt(it);
+  // base, post and pointer scale (these don't move)
+  H.rect(-470, 150, 1700, 34, { fill: '#3d4a54', rx: 8 }, g);
+  H.rect(PIV.x - 14, PIV.y, 28, 150, { fill: '#5c6a74' }, g);
+  H.el('path', { d: `M${PIV.x - 16},${PIV.y + 12} L${PIV.x},${PIV.y - 6} L${PIV.x + 16},${PIV.y + 12} Z`, fill: '#2b3238' }, g);
+  const PX = SX + SW + 110;                              // pointer tip x
+  H.rect(PX + 4, -70, 46, 220, { fill: '#5c6a74', rx: 4 }, g);
+  H.rect(PX + 8, -46, 34, 92, { fill: '#f7f9fa', stroke: '#2b3238', 'stroke-width': 1.5 }, g);
+  for (let k = -4; k <= 4; k++) H.line(PX + 8, k * 10, PX + (k ? 22 : 38), k * 10, { 'stroke-width': k ? 1 : 2.4 }, g);
+  H.txt(PX + 44, 5, '0', { 'font-size': 13, 'font-weight': 700, 'text-anchor': 'end' }, g);
+  // pan (moves straight up and down with the beam's left end)
+  const panDY = Math.sin(th * Math.PI / 180) * 380;     // left end goes DOWN when the pan is heavier
+  const pg = H.el('g', { transform: `translate(0,${panDY})` }, g);
+  H.rect(-330, 50, 16, 92, { fill: '#5c6a74' }, pg);
+  H.el('ellipse', { cx: -322, cy: 52, rx: 120, ry: 12, fill: '#c3ccd3', stroke: '#4c565e', 'stroke-width': 2 }, pg);
+  const og = H.el('g', { transform: 'translate(0,46)' }, pg); it.o.draw(og, -322);
+  // the beams rotate about the knife edge
+  const bg = H.el('g', { transform: `rotate(${-th} ${PIV.x} ${PIV.y})` }, g);
+  H.rect(-390, -10, PX - 30 + 390, 20, { fill: '#7d8a94', rx: 6 }, bg);                     // main beam body
+  H.line(PX - 60, 0, PX + 30, 0, { stroke: '#c2410c', 'stroke-width': 3 }, bg);             // pointer
+  H.el('path', { d: `M${PX + 30},-5 L${PX + 42},0 L${PX + 30},5 Z`, fill: '#c2410c' }, bg);
+  beam(bg, BY.h, '100 g'); beam(bg, BY.t, '10 g'); beam(bg, BY.o, '1 g');
+  const hx = v => SX + v / 500 * SW, tx = v => SX + v / 100 * SW, ox = v => SX + v / 10 * SW;
+  // 100 g beam: notches 0–500
+  for (let v = 0; v <= 500; v += 100) {
+    H.el('path', { d: `M${hx(v) - 7},${BY.h + BH} L${hx(v)},${BY.h + BH - 10} L${hx(v) + 7},${BY.h + BH} Z`, fill: '#5c6a74' }, bg);
+    H.txt(hx(v), BY.h + 14, String(v), { 'font-size': 13, 'font-weight': 700, 'text-anchor': 'middle' }, bg);
+  }
+  // 10 g beam: notches 0–100
+  for (let v = 0; v <= 100; v += 10) {
+    H.el('path', { d: `M${tx(v) - 6},${BY.t + BH} L${tx(v)},${BY.t + BH - 9} L${tx(v) + 6},${BY.t + BH} Z`, fill: '#5c6a74' }, bg);
+    H.txt(tx(v), BY.t + 14, String(v), { 'font-size': 13, 'font-weight': 700, 'text-anchor': 'middle' }, bg);
+  }
+  // 1 g beam: lines every 0.1 g along its TOP edge (where the rider's index line touches), numbers below
+  for (let k = 0; k <= 100; k++) {
+    const x = ox(k / 10), L = k % 10 === 0 ? 16 : k % 5 === 0 ? 11 : 7;
+    const cls = revealed ? (k === it.key % 100 ? 'hl' : '') : '';
+    H.line(x, BY.o, x, BY.o + L, { class: 'tick ' + cls, 'stroke-width': k % 10 ? 1 : 1.6 }, bg);
+    if (k % 10 === 0) H.txt(x, BY.o + BH - 2, String(k / 10), { 'font-size': 11, 'font-weight': 700, 'text-anchor': 'middle' }, bg);
+  }
+  // riders
+  const rider = (x, y, col) => {
+    H.el('path', { d: `M${x - 13},${y - 16} L${x + 13},${y - 16} L${x + 13},${y + BH - 4} L${x},${y + BH + 6} L${x - 13},${y + BH - 4} Z`, fill: col, stroke: '#2b3238', 'stroke-width': 1.5, opacity: .92 }, bg);
+  };
+  rider(hx(it.r.h * 100), BY.h, '#d97706');
+  rider(tx(it.r.t * 10), BY.t, '#d97706');
+  // 1 g rider: a frame that sits on top of the beam, with a thin index line down to the lines
+  const x1 = ox(it.r.o / 10);
+  H.rect(x1 - 15, BY.o - 22, 30, 22, { fill: '#d97706', stroke: '#2b3238', 'stroke-width': 1.5, rx: 3 }, bg);
+  H.line(x1, BY.o - 22, x1, BY.o + 18, { stroke: '#7c2d12', 'stroke-width': 1.6 }, bg);
+}
+function parse(raw, it) {
+  if (!balanced(it)) return { err: 'Balance it first: move the riders until the pointer sits on 0 and the chip says Balanced.' };
+  if (raw.includes('/')) return H.fracAnswer(raw, 10);
+  if (!/^\d+(\.\d)?$/.test(raw)) return { err: 'Use digits and one decimal place at most, for example 346.7' };
+  return { key: Math.round(Number(raw) * 10) };
+}
+function hint(a, w) {
+  if (Math.floor(a / 1000) !== Math.floor(w / 1000)) return 'Check the 100 g beam: which notch is its rider in?';
+  if (Math.floor(a / 100) !== Math.floor(w / 100)) return 'The hundreds are right. Check the 10 g beam: which notch is its rider in?';
+  return 'Hundreds and tens are right. On the 1 g beam, find the last number left of the rider\'s line, then count the 0.1 g lines up to it.';
+}
+const format = it => (it.key / 10).toFixed(1) + ' g';
+function breakdown(it) {
+  const h = Math.floor(it.key / 1000) * 100, t = Math.floor(it.key % 1000 / 100) * 10, o = (it.key % 100) / 10;
+  return `100 g beam <span class="m">${h} g</span> + 10 g beam <span class="m">${t} g</span> + 1 g beam <span class="v">${o.toFixed(1)} g</span> → <b>${h} + ${t} + ${o.toFixed(1)} = ${(it.key / 10).toFixed(1)} g</b>.`;
+}
+const views = [
+  { id: 'whole', label: 'Whole balance', short: 'Whole', home: true, box: () => [-470, -220, 1270, 200] },
+  { id: 'beams', label: 'All three beams', short: 'Beams', box: () => [SX - 60, -200, SX + SW + 60, 20] },
+  { id: 'pointer', label: 'Pointer', short: 'Pointer', box: (it, n) => [SX + SW + 10, -70, SX + SW + 180, 70] },
+  { id: 'one', label: '1 g beam', short: '1 g beam', read: true, box: (it, n) => { const x = SX + it.r.o / 100 * SW, w = n ? 220 : 330; return [x - w / 2, BY.o - 40, x + w / 2, BY.o + BH + 14]; } },
+];
+let API;
+function status() {
+  const it = API.cur(), ok = balanced(it), c = document.getElementById('balChip');
+  c.textContent = ok ? '✓ Balanced' : 'Not balanced'; c.className = 'status ' + (ok ? 'ok' : 'no');
+}
+MLab.start({ views, makeRound, draw: (g, it, rev) => { draw(g, it, rev); if (API) status(); }, parse, hint, format, breakdown,
+  unit: () => 'g', inputmode: 'decimal',
+  setup(api) {
+    API = api;
+    document.querySelectorAll('#riders [data-r]').forEach(b => b.onclick = () => {
+      const it = api.cur(); if (it.state !== 'todo') return;
+      const r = b.dataset.r, d = Number(b.dataset.d), max = { h: 5, t: 10, o: 100 }[r];
+      it.r[r] = Math.max(0, Math.min(max, it.r[r] + d));
+      api.redraw();
+    });
+  } });
+status();
+</script>
+</body>
+</html>

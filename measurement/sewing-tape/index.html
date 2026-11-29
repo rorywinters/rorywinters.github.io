@@ -16,11 +16,12 @@
     <option value="../building-tape/">Building tape measure (Gr 7–8)</option>
     <option value="../sewing-tape/" selected>Sewing tape measure (Gr 7–8)</option>
     <option value="../graduated-cylinder/">Graduated cylinder (Gr 7–8)</option>
+    <option value="../triple-beam-balance/">Triple beam balance (Gr 7–8)</option>
     <option value="../ruler-9-10/">Ruler · mm and 1/16 in (Gr 9–10)</option>
     <option value="../building-tape-9-10/">Building tape · feet and inches (Gr 9–10)</option>
     <option value="../sewing-tape-9-10/">Sewing tape · inches (Gr 9–10)</option>
     <option value="../graduated-cylinder-9-10/">Graduated cylinder · 10 and 25 mL (Gr 9–10)</option>
-    <option value="../vernier-caliper/">Vernier caliper · 0.1 mm</option>
+    <option value="../vernier-caliper/">Vernier caliper · 0.1 mm (Gr 9)</option>
     <option value="../vernier-caliper-002/">Vernier caliper · 0.02 mm (Gr 9–10)</option>
     <option disabled>Vernier caliper · 0.001 in (coming soon)</option>
     <option disabled>Micrometer (coming soon)</option>
@@ -67,7 +68,7 @@
 </main>
 <footer>V2 · Soft sewing tape in centimetres. Grade 7–8: cm to 0.1 cm. The picture is not to scale; read the zoomed-in strip. The reading is never shown until you answer.</footer>
 <script src="../common/session.js?v=1"></script>
-<script src="../common/lab.js?v=7"></script>
+<script src="../common/lab.js?v=8"></script>
 <script>window.ML_LEVEL = '7-8';</script>
 <script>
 // ==========================================================
@@ -161,8 +162,9 @@ function parse(raw) {
     if (v === null) return { err: 'Write inches like 8 5/8 (whole number, space, fraction).' };
     const k = v * 8;
     if (Math.abs(k - Math.round(k)) > 1e-6) return { err: 'This side reads to 1/8 in: use eighths, quarters or halves.' };
-    return { key: Math.round(k) };
+    return { key: Math.round(k), fmt: /\./.test(raw) ? 'decimal' : undefined };
   }
+  if (raw.includes('/')) return H.fracAnswer(raw, 10);
   if (!/^\d+(\.\d+)?$/.test(raw)) return { err: 'Use digits and a decimal point only, for example 22.4' };
   if ((raw.split('.')[1] || '').length > 1) return { err: 'This tape reads to 0.1 cm (1 mm), so give one decimal place at most.' };
   return { key: Math.round(Number(raw) * 10) };

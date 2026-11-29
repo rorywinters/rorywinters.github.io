@@ -1,5 +1,8 @@
 // ==========================================================
 //  MEASUREMENT LAB - shared practice engine - V3 (grade 7–8 tools)
+//  V5: right value in the wrong format (decimal for a fraction question,
+//  or a fraction for a decimal one): told to redo it, no try used.
+//  Wrong format again: ½ point. Tools flag it with p.fmt in parse().
 //  V4: finished rounds are logged for the certificate (session.js).
 //  V3: views can be marked home/read, so buttons can go in any order.
 //  V2: tools that set T.align get a "Line up at 0" button. Some
@@ -37,6 +40,11 @@ const H = {
     return w ? w + ' ' + f : f;
   },
   // "37 3/8", "37-3/8", "3/8", "37", "37.375", 3' 1 3/8"  -> inches (number) or null
+  // a fraction typed where a decimal is wanted: value × scale must be a whole number of units
+  fracAnswer(raw, scale) {
+    const v = H.parseIn(raw); if (v === null) return { err: 'Write it as a decimal, for example 12.4' };
+    const k = v * scale; return { key: Math.abs(k - Math.round(k)) < 1e-6 ? Math.round(k) : -1, fmt: 'fraction' };
+  },
   parseIn(raw) {
     let s = raw.trim().replace(/[″"]/g, '').replace(/\s+/g, ' ').replace(/(\d)-(\d)/g, '$1 $2');
     let ft = 0;
@@ -162,6 +170,14 @@ function start(T) {
     if (!raw) return setFeedback('Type your reading first.', 'bad');
     const p = T.parse(raw, it);
     if (p.err) return setFeedback(p.err, 'bad');
+    const wantNow = T.key ? T.key(it) : it.key;
+    if (p.fmt && p.key === wantNow) {           // right value, wrong format
+      const how = p.fmt === 'decimal' ? 'as a fraction of an inch, not a decimal' : 'as a decimal, not a fraction';
+      if (!it.fmtWarned) { it.fmtWarned = true; return setFeedback(`Right value, wrong format. Write it ${how}. Try again.`, 'bad'); }
+      it.tries++; it.points = 0.5; it.state = 'done';
+      setFeedback(`Right value, but still not in the right format: ½ point. Written correctly: ${T.format(it)}.`, 'bad');
+      return finish(it);
+    }
     it.tries++;
     const want = T.key ? T.key(it) : it.key;
     if (p.key === want) {

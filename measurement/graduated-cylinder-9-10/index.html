@@ -16,11 +16,12 @@
     <option value="../building-tape/">Building tape measure (Gr 7–8)</option>
     <option value="../sewing-tape/">Sewing tape measure (Gr 7–8)</option>
     <option value="../graduated-cylinder/">Graduated cylinder (Gr 7–8)</option>
+    <option value="../triple-beam-balance/">Triple beam balance (Gr 7–8)</option>
     <option value="../ruler-9-10/">Ruler · mm and 1/16 in (Gr 9–10)</option>
     <option value="../building-tape-9-10/">Building tape · feet and inches (Gr 9–10)</option>
     <option value="../sewing-tape-9-10/">Sewing tape · inches (Gr 9–10)</option>
     <option value="../graduated-cylinder-9-10/" selected>Graduated cylinder · 10 and 25 mL (Gr 9–10)</option>
-    <option value="../vernier-caliper/">Vernier caliper · 0.1 mm</option>
+    <option value="../vernier-caliper/">Vernier caliper · 0.1 mm (Gr 9)</option>
     <option value="../vernier-caliper-002/">Vernier caliper · 0.02 mm (Gr 9–10)</option>
     <option disabled>Vernier caliper · 0.001 in (coming soon)</option>
     <option disabled>Micrometer (coming soon)</option>
@@ -66,7 +67,7 @@
 </main>
 <footer>V2 · 10 mL cylinder (0.2 mL lines) and 25 mL cylinder (0.5 mL lines). Grade 9–10: one decimal place at the bottom of the meniscus. The reading is never shown until you answer.</footer>
 <script src="../common/session.js?v=1"></script>
-<script src="../common/lab.js?v=7"></script>
+<script src="../common/lab.js?v=8"></script>
 <script>window.ML_LEVEL = '9-10';</script>
 <script>
 // ==========================================================
@@ -132,6 +133,7 @@ function draw(g, it, revealed) {
     H.el('circle', { cx: ex - 2, cy: yv, r: 5, fill: '#1d2b36' }, g); }
 }
 function parse(raw) {
+  if (HI && raw.includes('/')) return H.fracAnswer(raw, 10);
   if (HI) {
     if (!/^\d+(\.\d)?$/.test(raw)) return { err: 'Use digits and one decimal place, for example 7.4' };
     return { key: Math.round(Number(raw) * 10) };
