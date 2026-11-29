@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- MEASUREMENT LAB - TRIPLE BEAM BALANCE - V3 (levels) -->
+<!-- MEASUREMENT LAB - TRIPLE BEAM BALANCE - V4 (looks like the real balances, Reset riders) -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<title>Measurement Lab — Triple beam balance (V3)</title>
+<title>Measurement Lab — Triple beam balance (V4)</title>
 <link rel="stylesheet" href="../common/lab.css?v=8">
 <style>
 .riders{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
@@ -13,7 +13,11 @@
 .riders .bl{font-size:.8rem;color:#5a6b78;padding:0 4px;white-space:nowrap}
 #balChip.ok{background:#dcf5e7;color:#0f5c37;border:1px solid #9fd8b6}
 #balChip.no{background:#fff3d6;color:#7a4b00;border:1px solid #f0d79a}
-@media (max-width:640px){.riders .group{width:100%;justify-content:space-between}.riders .group button{flex:1;padding:4px 2px}}
+#resetBtn{background:#fff7ed;border:2px solid #c2410c;color:#9a3412;font-weight:700;min-height:44px;padding:6px 14px}
+#resetBtn:hover{background:#ffedd5}
+#stage .rider{cursor:ew-resize}
+#stage .weight{cursor:pointer}
+@media (max-width:640px){.riders .group{width:100%;justify-content:space-between}.riders .group button{flex:1;padding:4px 2px}.riders #resetGroup button{min-height:48px;font-size:1rem}}
 </style>
 </head>
 <body>
@@ -39,7 +43,7 @@
 </div>
 <main>
   <div class="stagewrap">
-    <svg id="stage" role="img" aria-label="A triple beam balance with an object on the pan and three beams with sliding riders. Move the riders until the pointer is on 0, then read the mass. Drag to move the view; scroll or pinch to zoom." xmlns="http://www.w3.org/2000/svg"></svg>
+    <svg id="stage" role="img" aria-label="A triple beam balance: a round pan on the left, a pivot on the base, and three beams with riders running to the right, ending in a pointer beside a 0 mark. Drag a rider along its beam (or tap the beam) until the pointer settles on 0, then read the mass. Drag anywhere else to move the view; scroll or pinch to zoom." xmlns="http://www.w3.org/2000/svg"></svg>
     <div class="overlay l"><span id="balChip" class="status no">Not balanced</span></div>
     <div class="overlay r"><span id="zoomLbl" class="chip">×1.0</span></div>
   </div>
@@ -48,6 +52,7 @@
     <div class="group" role="group" aria-label="Level"><span class="lbl">Level</span><button data-level="1">7</button><button data-level="2">9</button></div>
   </div>
   <div class="bar riders" id="riders">
+    <div class="group" role="group" aria-label="Reset" id="resetGroup"><button id="resetBtn" type="button" title="Puts every rider back on 0, takes off the hanger weights and goes back to the whole view. It does not change the object or use a try.">↺ Reset riders</button></div>
     <div class="group" role="group" aria-label="Hang-on weights" id="hangGroup"><span class="bl">Hanger</span><button data-w="a" aria-pressed="false">1000 g</button><button data-w="b" aria-pressed="false">1000 g</button><button data-w="c" aria-pressed="false">500 g</button></div>
     <div class="group" role="group" aria-label="Back beam rider, 10 gram steps"><span class="bl">Back · 0–100 g</span><button data-r="t" data-d="-1" aria-label="back rider left">◀</button><button data-r="t" data-d="1" aria-label="back rider right">▶</button></div>
     <div class="group" role="group" aria-label="Middle beam rider, 100 gram steps"><span class="bl">Middle · 0–500 g</span><button data-r="h" data-d="-1" aria-label="middle rider left">◀</button><button data-r="h" data-d="1" aria-label="middle rider right">▶</button></div>
@@ -71,69 +76,80 @@
     <details style="margin-top:6px">
       <summary>How to use a triple beam balance</summary>
       <ol style="margin:6px 0 0;padding-left:20px;line-height:1.6">
-        <li>The object sits on the <b>pan</b> on the left. Each beam has a <b>rider</b> you slide along it. When the riders add up to the object's mass, the <b>pointer</b> on the right sits on <b>0</b>.</li>
+        <li>The object sits on the <b>pan</b> on the left. The beams rock on a <b>pivot</b> (a knife edge in a bearing on the base). Each beam has a <b>rider</b>: drag it along its beam, tap the beam where you want it, or use the ◀ ▶ buttons. When the riders add up to the object's mass, the <b>pointer</b> on the right settles on <b>0</b>.</li>
+        <li><b>Reset riders</b> puts every rider back on 0 and takes the hanger weights off. It does not change the object or use a try.</li>
         <li>Start with the biggest rider, on the <b>middle beam</b> (0–500 g, 100 g notches). Move it right one notch at a time. If the pointer drops below 0, it's too far: go back one notch.</li>
         <li>Do the same with the rider on the <b>back beam</b> (0–100 g, 10 g notches).</li>
         <li>Slide the thin rider on the <b>front beam</b> (0–10 g) (◀◀ ▶▶ move 1 g, ◀ ▶ move 0.1 g) until the pointer is right on 0 (<em>Pointer</em> view). The chip says <b>Balanced</b>.</li>
-        <li><b>Level 9 (heavy objects):</b> if the pointer stays up even with every rider at the far right, hang weights on the <b>hanger</b> at the right end (1000 g, 1000 g, 500 g). Add the biggest first and take it off if the pointer drops below 0. Then balance with the riders and add the hanger weights to your total.</li>
+        <li><b>Level 9 (heavy objects):</b> if the pointer stays up even with every rider at the far right, hang weights on the <b>hanger</b> under the right end of the beams (1000 g, 1000 g, 500 g): tap a weight on the base, or use the Hanger buttons. Add the biggest first and take it off if the pointer drops below 0. Then balance with the riders and add the hanger weights to your total.</li>
         <li>Add the three beams: middle + back + front. Read the front beam where the line on its rider sits (<em>1 g beam</em> view): each small line is 0.1 g. Example: 300 + 40 + 6.7 = <b>346.7 g</b>.</li>
       </ol>
     </details>
   </div>
 </main>
-<footer>V3 · Level 7: 0–610 g on the beams. Level 9: heavier objects up to 2610 g, using the hang-on weights (1000 g, 1000 g, 500 g) like a 2610 g school balance. · Triple beam balance, 0–610 g (500 g + 100 g + 10 g beams). Balance it, then read to 0.1 g. The reading is never shown until you answer.</footer>
+<footer>V4 · Level 7: 0–610 g on the beams. Level 9: heavier objects up to 2610 g, using the hang-on weights (1000 g, 1000 g, 500 g) like a 2610 g school balance. · Triple beam balance, 0–610 g (500 g + 100 g + 10 g beams). Balance it, then read to 0.1 g. The reading is never shown until you answer.</footer>
 <script src="../common/levels.js?v=1"></script>
 <script src="../common/session.js?v=4"></script>
-<script src="../common/lab.js?v=16"></script>
+<script src="../common/lab.js?v=17"></script>
 <script>window.ML_LEVEL = '7-8';</script>
 <script>
 // ==========================================================
-//  MEASUREMENT LAB - TRIPLE BEAM BALANCE - V3 (levels)
-//  Level 1: objects up to 600 g, beams only (0–610 g).
-//  Level 2: objects 650–2600 g: hang-on weights (1000, 1000, 500 g)
-//  go on the hanger at the right end, like a 2610 g school balance.
-//  8+/10 with no hints on Level 1 offers Level 2.
-//  V2: redrawn to look like a real school balance: pan on top,
-//  back 0–100 g / middle 0–500 g / front 0–10 g beams.
-//  Three beams: 100 g notches (0–500 g), 10 g notches (0–100 g),
-//  and a sliding 1 g beam (0–10 g, lines every 0.1 g).
-//  The student moves the riders until the pointer sits on 0,
-//  then reads and adds the three beams, to the nearest 0.1 g.
+//  MEASUREMENT LAB - TRIPLE BEAM BALANCE - V4 (looks like the real balances)
+//  V4: redrawn from Rory's photos of real school balances:
+//   - big round stainless pan on the LEFT on a pan support, knurled
+//     zero-adjust knob on the end of the black housing under it;
+//   - long cast base with a tray (blue 610 g model on Level 7,
+//     tan 2610 g model on Level 9);
+//   - a clear PIVOT: a knife edge on the beam resting in a bearing on
+//     the base, near the pan. The beams rock about it, swing, and settle;
+//   - three beams in a black frame running RIGHT: back 0–100 g (10 g
+//     notches), middle 0–500 g (100 g notches), front 0–10 g (0.1 g lines,
+//     thin sliding rider); pointer at the right end against a 0 mark;
+//   - Level 9: cylinder weights (1000, 1000, 500 g) hang on the hook
+//     under the beam ends; the ones not in use sit on the base tray.
+//  Riders: drag them, tap the beam, or use the ◀ ▶ buttons. Nothing
+//  moves on hover. "Reset riders" puts riders on 0, takes the hanger
+//  weights off and goes back to the whole view (not a try).
+//  Level 7 (internal 1): objects up to 600 g, beams only (0–610 g).
+//  Level 9 (internal 2): objects 650–2600 g with the hanger weights.
 //  Masses are kept in tenths of a gram inside the program.
 // ==========================================================
 const { H } = MLab;
-// Layout copied from real school balances (Ohaus / Adam TBB 610): pan on top at the left,
-// beams running right: 0-100 g beam at the back (top), 0-500 g in the middle, 0-10 g at the front,
-// pointer at the right end reading against a 0 plate on a tower.
-const SX = 80, SW = 980;                         // scale start x and length on every beam
-const BY = { t: -176, h: -122, o: -68 }, BH = 34; // top of each beam: t = 10 g (back), h = 100 g (middle), o = 1 g (front)
-const PIV = { x: -120, y: -30 };                 // knife edges under the pan housing
-const PX = 1170;                                 // pointer tip x
-const BLUE = '#2f6db5', BLUE_D = '#1f4f88';
-const OBJ = [
-  { name: 'Eraser', min: 15, max: 32, draw: (g, c) => H.rect(c - 30, -44, 60, 24, { fill: '#f4a9b8', stroke: '#b35b6e', 'stroke-width': 2, rx: 6 }, g) },
-  { name: 'Apple', min: 120, max: 210, draw: (g, c) => { H.el('circle', { cx: c, cy: -42, r: 40, fill: '#d33b3b', stroke: '#8c1f1f', 'stroke-width': 2 }, g); H.line(c, -82, c + 6, -98, { stroke: '#6b4a2a', 'stroke-width': 4 }, g); } },
-  { name: 'Rock', min: 60, max: 420, draw: (g, c) => H.el('path', { d: `M${c - 52},-2 Q${c - 60},-46 ${c - 18},-62 Q${c + 30},-74 ${c + 54},-34 Q${c + 62},-6 ${c + 30},-2 Z`, fill: '#8d8a84', stroke: '#4d4a45', 'stroke-width': 2 }, g) },
-  { name: 'Steel bolt', min: 20, max: 85, draw: (g, c) => { H.rect(c - 48, -22, 18, 20, { fill: '#9aa4ad', stroke: '#4c565e', 'stroke-width': 2 }, g); H.rect(c - 30, -16, 80, 10, { fill: '#b8c0c7', stroke: '#4c565e', 'stroke-width': 2 }, g); } },
-  { name: 'Beaker of water', min: 160, max: 360, draw: (g, c) => { H.rect(c - 36, -96, 72, 94, { fill: '#e7f3fa', stroke: '#6d8392', 'stroke-width': 2 }, g); H.rect(c - 34, -60, 68, 57, { fill: '#7fb8e6', opacity: .8 }, g); } },
-  { name: 'Bar of soap', min: 90, max: 145, draw: (g, c) => H.rect(c - 44, -32, 88, 30, { fill: '#c6e7d3', stroke: '#5a9a74', 'stroke-width': 2, rx: 12 }, g) },
-  { name: 'Wooden block', min: 30, max: 130, draw: (g, c) => H.rect(c - 40, -52, 80, 50, { fill: '#e2bf86', stroke: '#9a7340', 'stroke-width': 2 }, g) },
-  { name: 'Brass cylinder', min: 60, max: 170, draw: (g, c) => { H.rect(c - 22, -82, 44, 80, { fill: '#d4aa4f', stroke: '#8a6a22', 'stroke-width': 2 }, g); H.el('ellipse', { cx: c, cy: -82, rx: 22, ry: 7, fill: '#e7c66f', stroke: '#8a6a22', 'stroke-width': 2 }, g); } },
-  { name: 'Bag of rice', min: 380, max: 600, draw: (g, c) => H.el('path', { d: `M${c - 58},-2 L${c - 50},-86 L${c + 50},-86 L${c + 58},-2 Z`, fill: '#f3ecd8', stroke: '#a89a72', 'stroke-width': 2 }, g) },
-  { name: 'Calculator', min: 80, max: 125, draw: (g, c) => { H.rect(c - 34, -20, 68, 18, { fill: '#3b4650', stroke: '#1d252b', 'stroke-width': 2, rx: 3 }, g); H.rect(c - 26, -18, 52, 6, { fill: '#b9d3a6' }, g); } },
-];
+const SX = 150, SW = 980;                                 // scale start x and length on every beam
+const BT = { t: -178, h: -138, o: -98 }, BB = 32;          // top edge of each black beam bar: t = back (10 g), h = middle (100 g), o = front (1 g)
+const P = { x: 40, y: -22 };                              // PIVOT: knife-edge tip resting in the bearing on the base
+const PANX = -230, PANY = -196, PANR = 275;               // big round pan: centre x, top surface y, radius
+const FR = { x0: 100, x1: 1200 };                         // black frame ends
+const PTR = { y: -122, x: 1384 };                         // pointer tip
+const HOOK = { x: 1222, y: -58 };                         // hanger hook under the beam ends (Level 9)
+const WTS = [['a', 1000], ['b', 1000], ['c', 500]];
 let LEVEL = Math.min(2, Math.max(1, MLabLevels.index()));
-const HEAVY = [   // Level 2 objects (grams)
-  { name: 'Brick', min: 1800, max: 2500, draw: (g, c) => { H.rect(c - 60, -48, 120, 46, { fill: '#b5533c', stroke: '#6e2e1f', 'stroke-width': 2 }, g); } },
-  { name: 'Bag of flour', min: 950, max: 1050, draw: (g, c) => H.el('path', { d: `M${c - 52},-2 L${c - 46},-96 L${c + 46},-96 L${c + 52},-2 Z`, fill: '#f6f1e4', stroke: '#a89a72', 'stroke-width': 2 }, g) },
-  { name: 'Jug of water', min: 1100, max: 2100, draw: (g, c) => { H.rect(c - 40, -110, 80, 108, { fill: '#e7f3fa', stroke: '#6d8392', 'stroke-width': 2, rx: 10 }, g); H.rect(c - 38, -80, 76, 77, { fill: '#7fb8e6', opacity: .8 }, g); } },
-  { name: 'Steel block', min: 1500, max: 2600, draw: (g, c) => H.rect(c - 44, -40, 88, 38, { fill: '#9aa4ad', stroke: '#4c565e', 'stroke-width': 2 }, g) },
-  { name: 'Textbook', min: 900, max: 1600, draw: (g, c) => H.rect(c - 62, -30, 124, 28, { fill: '#2f6fb3', stroke: '#1d4f91', 'stroke-width': 2, rx: 2 }, g) },
-  { name: 'Large rock', min: 700, max: 2400, draw: (g, c) => H.el('path', { d: `M${c - 66},-2 Q${c - 74},-60 ${c - 22},-80 Q${c + 40},-92 ${c + 68},-44 Q${c + 76},-8 ${c + 38},-2 Z`, fill: '#8d8a84', stroke: '#4d4a45', 'stroke-width': 2 }, g) },
-  { name: 'Bag of sugar', min: 1900, max: 2050, draw: (g, c) => H.el('path', { d: `M${c - 50},-2 L${c - 44},-92 L${c + 44},-92 L${c + 50},-2 Z`, fill: '#ffffff', stroke: '#9aa3a9', 'stroke-width': 2 }, g) },
-  { name: 'Dumbbell', min: 650, max: 2300, draw: (g, c) => { H.rect(c - 70, -40, 22, 38, { fill: '#2b3238', rx: 4 }, g); H.rect(c + 48, -40, 22, 38, { fill: '#2b3238', rx: 4 }, g); H.rect(c - 48, -26, 96, 10, { fill: '#9aa4ad' }, g); } },
-  { name: 'Can of paint', min: 1000, max: 1500, draw: (g, c) => { H.rect(c - 42, -76, 84, 74, { fill: '#c9cdd2', stroke: '#5c6a74', 'stroke-width': 2 }, g); H.rect(c - 42, -56, 84, 30, { fill: '#e2a33c' }, g); } },
-  { name: 'Bowling pin', min: 1400, max: 1600, draw: (g, c) => H.el('path', { d: `M${c - 16},-2 Q${c - 34},-40 ${c - 12},-70 Q${c - 22},-96 ${c},-104 Q${c + 22},-96 ${c + 12},-70 Q${c + 34},-40 ${c + 16},-2 Z`, fill: '#ffffff', stroke: '#9aa3a9', 'stroke-width': 2 }, g) },
+const COL = () => LEVEL === 2
+  ? { base: '#cbb98e', top: '#ddd0ac', dark: '#9b8a5f', deep: '#7d6d45', rider: '#d3c39b', riderD: '#8f7e53' }    // tan 2610 g model
+  : { base: '#2f72c4', top: '#4d8fdc', dark: '#1f4f88', deep: '#173c69', rider: '#3d82d6', riderD: '#1f4f88' };  // blue 610 g model
+const OBJ = [
+  { name: 'Eraser', min: 15, max: 32, draw: (g, c) => H.rect(c - 30, -24, 60, 24, { fill: '#f4a9b8', stroke: '#b35b6e', 'stroke-width': 2, rx: 6 }, g) },
+  { name: 'Apple', min: 120, max: 210, draw: (g, c) => { H.el('circle', { cx: c, cy: -40, r: 40, fill: '#d33b3b', stroke: '#8c1f1f', 'stroke-width': 2 }, g); H.line(c, -80, c + 6, -96, { stroke: '#6b4a2a', 'stroke-width': 4 }, g); } },
+  { name: 'Rock', min: 60, max: 420, draw: (g, c) => H.el('path', { d: `M${c - 52},0 Q${c - 60},-44 ${c - 18},-60 Q${c + 30},-72 ${c + 54},-32 Q${c + 62},-4 ${c + 30},0 Z`, fill: '#8d8a84', stroke: '#4d4a45', 'stroke-width': 2 }, g) },
+  { name: 'Steel bolt', min: 20, max: 85, draw: (g, c) => { H.rect(c - 48, -20, 18, 20, { fill: '#9aa4ad', stroke: '#4c565e', 'stroke-width': 2 }, g); H.rect(c - 30, -15, 80, 10, { fill: '#b8c0c7', stroke: '#4c565e', 'stroke-width': 2 }, g); } },
+  { name: 'Beaker of water', min: 160, max: 360, draw: (g, c) => { H.rect(c - 36, -94, 72, 94, { fill: '#e7f3fa', stroke: '#6d8392', 'stroke-width': 2 }, g); H.rect(c - 34, -58, 68, 57, { fill: '#7fb8e6', opacity: .8 }, g); } },
+  { name: 'Bar of soap', min: 90, max: 145, draw: (g, c) => H.rect(c - 44, -30, 88, 30, { fill: '#c6e7d3', stroke: '#5a9a74', 'stroke-width': 2, rx: 12 }, g) },
+  { name: 'Wooden block', min: 30, max: 130, draw: (g, c) => H.rect(c - 40, -50, 80, 50, { fill: '#e2bf86', stroke: '#9a7340', 'stroke-width': 2 }, g) },
+  { name: 'Brass cylinder', min: 60, max: 170, draw: (g, c) => { H.rect(c - 22, -80, 44, 80, { fill: '#d4aa4f', stroke: '#8a6a22', 'stroke-width': 2 }, g); H.el('ellipse', { cx: c, cy: -80, rx: 22, ry: 7, fill: '#e7c66f', stroke: '#8a6a22', 'stroke-width': 2 }, g); } },
+  { name: 'Bag of rice', min: 380, max: 600, draw: (g, c) => H.el('path', { d: `M${c - 58},0 L${c - 50},-84 L${c + 50},-84 L${c + 58},0 Z`, fill: '#f3ecd8', stroke: '#a89a72', 'stroke-width': 2 }, g) },
+  { name: 'Calculator', min: 80, max: 125, draw: (g, c) => { H.rect(c - 34, -18, 68, 18, { fill: '#3b4650', stroke: '#1d252b', 'stroke-width': 2, rx: 3 }, g); H.rect(c - 26, -16, 52, 6, { fill: '#b9d3a6' }, g); } },
+];
+const HEAVY = [   // Level 9 objects (grams)
+  { name: 'Brick', min: 1800, max: 2500, draw: (g, c) => { H.rect(c - 60, -46, 120, 46, { fill: '#b5533c', stroke: '#6e2e1f', 'stroke-width': 2 }, g); } },
+  { name: 'Bag of flour', min: 950, max: 1050, draw: (g, c) => H.el('path', { d: `M${c - 52},0 L${c - 46},-94 L${c + 46},-94 L${c + 52},0 Z`, fill: '#f6f1e4', stroke: '#a89a72', 'stroke-width': 2 }, g) },
+  { name: 'Jug of water', min: 1100, max: 2100, draw: (g, c) => { H.rect(c - 40, -108, 80, 108, { fill: '#e7f3fa', stroke: '#6d8392', 'stroke-width': 2, rx: 10 }, g); H.rect(c - 38, -78, 76, 77, { fill: '#7fb8e6', opacity: .8 }, g); } },
+  { name: 'Steel block', min: 1500, max: 2600, draw: (g, c) => H.rect(c - 44, -38, 88, 38, { fill: '#9aa4ad', stroke: '#4c565e', 'stroke-width': 2 }, g) },
+  { name: 'Textbook', min: 900, max: 1600, draw: (g, c) => H.rect(c - 62, -28, 124, 28, { fill: '#2f6fb3', stroke: '#1d4f91', 'stroke-width': 2, rx: 2 }, g) },
+  { name: 'Large rock', min: 700, max: 2400, draw: (g, c) => H.el('path', { d: `M${c - 66},0 Q${c - 74},-58 ${c - 22},-78 Q${c + 40},-90 ${c + 68},-42 Q${c + 76},-6 ${c + 38},0 Z`, fill: '#8d8a84', stroke: '#4d4a45', 'stroke-width': 2 }, g) },
+  { name: 'Bag of sugar', min: 1900, max: 2050, draw: (g, c) => H.el('path', { d: `M${c - 50},0 L${c - 44},-90 L${c + 44},-90 L${c + 50},0 Z`, fill: '#ffffff', stroke: '#9aa3a9', 'stroke-width': 2 }, g) },
+  { name: 'Dumbbell', min: 650, max: 2300, draw: (g, c) => { H.rect(c - 70, -38, 22, 38, { fill: '#2b3238', rx: 4 }, g); H.rect(c + 48, -38, 22, 38, { fill: '#2b3238', rx: 4 }, g); H.rect(c - 48, -24, 96, 10, { fill: '#9aa4ad' }, g); } },
+  { name: 'Can of paint', min: 1000, max: 1500, draw: (g, c) => { H.rect(c - 42, -74, 84, 74, { fill: '#c9cdd2', stroke: '#5c6a74', 'stroke-width': 2 }, g); H.rect(c - 42, -54, 84, 30, { fill: '#e2a33c' }, g); } },
+  { name: 'Bowling pin', min: 1400, max: 1600, draw: (g, c) => H.el('path', { d: `M${c - 16},0 Q${c - 34},-38 ${c - 12},-68 Q${c - 22},-94 ${c},-102 Q${c + 22},-94 ${c + 12},-68 Q${c + 34},-38 ${c + 16},0 Z`, fill: '#ffffff', stroke: '#9aa3a9', 'stroke-width': 2 }, g) },
 ];
 function makeRound() {
   const list = LEVEL === 2 ? HEAVY : OBJ;
@@ -143,83 +159,205 @@ function makeRound() {
 const hangTenths = it => (it.w.a + it.w.b) * 10000 + it.w.c * 5000;   // hang-on weights, tenths of a gram
 const riderTenths = it => hangTenths(it) + it.r.h * 1000 + it.r.t * 100 + it.r.o;   // hanger + h: 0–5 hundreds, t: 0–10 tens, o: 0–100 tenths
 const balanced = it => riderTenths(it) === it.key;
-function tilt(it) {                       // degrees; + = pointer up (pan heavier than the riders)
+function tilt(it) {                       // resting angle, degrees; + = pan down / pointer up (pan heavier than the riders)
   const d = (it.key - riderTenths(it)) / 10;
   return d === 0 ? 0 : Math.sign(d) * (0.3 + 1.6 * (1 - Math.exp(-Math.abs(d) / 3)));   // max 1.9°: the pointer stays on its scale
 }
-function beamBar(g, y) {                          // black frame with a white printed scale strip
-  H.rect(SX - 70, y, SW + 120, BH, { fill: '#1f2326', rx: 3 }, g);
-  H.rect(SX - 22, y + 5, SW + 44, BH - 10, { fill: '#fbfbf8', stroke: '#9aa3a9', 'stroke-width': 1 }, g);
+const tx = v => SX + v / 100 * SW, hx = v => SX + v / 500 * SW, ox = v => SX + v / 10 * SW;
+
+// ---------- the swing: the beams rock about the pivot and settle ----------
+const SWING = { a: 0, v: 0, target: 0, t: 0, run: false };
+let G = {};                               // live groups from the last draw: pan, beam, hanger
+function rotPt(x, y, deg) {               // where a point on the beam goes when the beam is rotated by -deg about the pivot
+  const a = -deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+  return [P.x + (x - P.x) * c - (y - P.y) * s, P.y + (x - P.x) * s + (y - P.y) * c];
 }
+function applySwing() {
+  const a = SWING.a;
+  if (G.beam) G.beam.setAttribute('transform', `rotate(${(-a).toFixed(4)} ${P.x} ${P.y})`);
+  if (G.pan) { const [, y] = rotPt(PANX + 60, P.y - 20, a); G.pan.setAttribute('transform', `translate(0,${(y - (P.y - 20)).toFixed(3)})`); }
+  if (G.hang) { const [x, y] = rotPt(HOOK.x, HOOK.y, a); G.hang.setAttribute('transform', `translate(${(x - HOOK.x).toFixed(3)},${(y - HOOK.y).toFixed(3)})`); }
+}
+function step(ts) {
+  const dt = Math.min(0.05, SWING.t ? (ts - SWING.t) / 1000 : 0.016); SWING.t = ts;
+  const k = 26, c = 3.2;                  // spring and damping: a few slow swings, then it settles
+  SWING.v += (-k * (SWING.a - SWING.target) - c * SWING.v) * dt;
+  SWING.a += SWING.v * dt;
+  if (Math.abs(SWING.a) > 2.4) { SWING.a = Math.sign(SWING.a) * 2.4; SWING.v *= -0.3; }   // the beam hits its stop
+  applySwing();
+  if (Math.abs(SWING.a - SWING.target) < 0.002 && Math.abs(SWING.v) < 0.003) { SWING.a = SWING.target; SWING.v = 0; applySwing(); SWING.run = false; SWING.t = 0; return; }
+  requestAnimationFrame(step);
+}
+function swingTo(t) {
+  SWING.target = t;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { SWING.a = t; SWING.v = 0; applySwing(); return; }
+  if (!SWING.run) { SWING.run = true; SWING.t = 0; requestAnimationFrame(step); }
+}
+
+function cylWeight(g, cx, top, m, C, cls) {     // a cast cylinder weight with a slotted steel tab on top
+  const w = m === 1000 ? 54 : 44, h = m === 1000 ? 54 : 42, wg = H.el('g', cls ? { class: cls } : {}, g);
+  H.rect(cx - 6, top, 12, 16, { fill: '#c9cfd4', stroke: '#5b656d', 'stroke-width': 1.2, rx: 2 }, wg);           // tab
+  H.el('circle', { cx, cy: top + 6, r: 3, fill: '#fff', stroke: '#5b656d', 'stroke-width': 1 }, wg);             // hole in the tab
+  const y = top + 14;
+  H.rect(cx - w / 2, y + 4, w, h - 4, { fill: C.base, stroke: C.dark, 'stroke-width': 1.5 }, wg);
+  H.el('ellipse', { cx, cy: y + h, rx: w / 2, ry: 5, fill: C.base, stroke: C.dark, 'stroke-width': 1.5 }, wg);
+  H.rect(cx - w / 2 + 1, y + h - 6, w - 2, 6, { fill: C.base }, wg);
+  H.el('ellipse', { cx, cy: y + 4, rx: w / 2, ry: 5, fill: C.top, stroke: C.dark, 'stroke-width': 1.5 }, wg);
+  H.rect(cx - w / 2 + 5, y + 10, 5, h - 14, { fill: '#fff', opacity: .25 }, wg);
+  H.txt(cx, y + h / 2 + 8, m + ' g', { 'font-size': m === 1000 ? 11 : 10, 'font-weight': 700, 'text-anchor': 'middle', fill: C.deep }, wg);
+  return { g: wg, bottom: y + h + 5 };
+}
+function notchedTop(g, y, x0, x1, notches) {   // black beam bar with V notches cut in its top edge
+  let d = `M${x0},${y}`;
+  notches.forEach(x => { d += ` L${x - 6},${y} L${x},${y + 6} L${x + 6},${y}`; });
+  d += ` L${x1},${y} L${x1},${y + BB} L${x0},${y + BB} Z`;
+  H.el('path', { d, fill: '#1c2023', stroke: '#000', 'stroke-width': 1 }, g);
+}
+
 function draw(g, it, revealed) {
-  const th = tilt(it);
-  // ---- base (does not move) ----
-  H.el('path', { d: 'M-420,170 L1290,170 L1290,140 L1240,130 L1240,-150 L1155,-150 L1155,110 L-150,110 L-150,10 L-330,10 L-390,140 L-420,150 Z', fill: BLUE, stroke: BLUE_D, 'stroke-width': 2, 'stroke-linejoin': 'round' }, g);
-  H.rect(-300, 50, 110, 40, { fill: '#fff', stroke: '#555', rx: 3 }, g);
-  H.txt(-245, 70, 'TRIPLE BEAM', { 'font-size': 10, 'font-weight': 700, 'text-anchor': 'middle', fill: '#222' }, g);
-  H.txt(-245, 83, (LEVEL === 2 ? 'max 2610 g' : 'max 610 g') + ' · d 0.1 g', { 'font-size': 9, 'text-anchor': 'middle', fill: '#444' }, g);
-  // 0 plate on the tower
-  H.rect(PX + 10, PIV.y - 48, 44, 96, { fill: '#f7f9fa', stroke: '#1f2326', 'stroke-width': 1.5 }, g);
-  for (let k = -4; k <= 4; k++) H.line(PX + 10, PIV.y + k * 10, PX + (k ? 26 : 44), PIV.y + k * 10, { 'stroke-width': k ? 1 : 2.6 }, g);
-  H.txt(PX + 50, PIV.y + 5, '0', { 'font-size': 14, 'font-weight': 700, 'text-anchor': 'end' }, g);
-  // ---- pan on top of the left housing (goes down when the object is heavier) ----
-  const panDY = Math.sin(th * Math.PI / 180) * 220;
-  const pg = H.el('g', { transform: `translate(0,${panDY})` }, g);
-  H.el('path', { d: 'M-270,-30 L-250,-58 L-210,-58 L-190,-30 Z', fill: '#7d868e', stroke: '#3a4248', 'stroke-width': 1.5 }, pg);
-  H.el('ellipse', { cx: -230, cy: -62, rx: 135, ry: 16, fill: '#d3d8dc', stroke: '#6b747b', 'stroke-width': 2 }, pg);
-  H.el('ellipse', { cx: -230, cy: -66, rx: 128, ry: 12, fill: '#e9ecee' }, pg);
-  const og = H.el('g', { transform: 'translate(0,-64)' }, pg); it.o.draw(og, -230);
-  // ---- moving beam assembly (rotates about the knife edges) ----
-  const bg = H.el('g', { transform: `rotate(${-th} ${PIV.x} ${PIV.y})` }, g);
-  H.rect(-200, PIV.y - 18, 190, 40, { fill: '#1f2326', rx: 4 }, bg);                       // black body under the pan
-  H.el('circle', { cx: -212, cy: PIV.y + 2, r: 9, fill: '#b9bfc4', stroke: '#555' }, bg);     // zero-adjust knob
-  H.rect(-20, PIV.y - 7, SX - 50, 14, { fill: '#1f2326' }, bg);                                // link to the beams
-  H.rect(SX + SW + 40, PIV.y - 7, PX - (SX + SW + 40), 14, { fill: '#1f2326' }, bg);           // arm to the pointer
-  H.line(PX - 40, PIV.y, PX + 12, PIV.y, { stroke: '#c2410c', 'stroke-width': 2.5 }, bg);
-  H.el('path', { d: `M${PX - 6},${PIV.y - 6} L${PX + 14},${PIV.y} L${PX - 6},${PIV.y + 6} Z`, fill: '#c2410c' }, bg);   // pointer tip
-  H.rect(SX - 70, BY.t, 14, PIV.y - BY.t + 7, { fill: '#1f2326' }, bg);                       // beam end posts
-  H.rect(SX + SW + 36, BY.t, 14, PIV.y - BY.t + 7, { fill: '#1f2326' }, bg);
-  beamBar(bg, BY.t); beamBar(bg, BY.h); beamBar(bg, BY.o);
-  const tx = v => SX + v / 100 * SW, hx = v => SX + v / 500 * SW, ox = v => SX + v / 10 * SW;
-  // back beam: 0-100 g, notch every 10 g
-  for (let v = 0; v <= 100; v += 10) {
-    H.line(tx(v), BY.t + 5, tx(v), BY.t + 13, { 'stroke-width': 1.4 }, bg);
-    H.txt(tx(v), BY.t + 25, String(v) + (v === 100 ? ' g' : ''), { 'font-size': 12, 'text-anchor': 'middle' }, bg);
-  }
-  // middle beam: 0-500 g, notch every 100 g
-  for (let v = 0; v <= 500; v += 100) {
-    H.line(hx(v), BY.h + 5, hx(v), BY.h + 13, { 'stroke-width': 1.4 }, bg);
-    H.txt(hx(v), BY.h + 25, String(v) + (v === 500 ? ' g' : ''), { 'font-size': 12, 'text-anchor': 'middle' }, bg);
-  }
-  // front beam: 0-10 g, lines every 0.1 g along its TOP edge (where the rider's index line sits)
-  for (let k = 0; k <= 100; k++) {
-    const x = ox(k / 10), L = k % 10 === 0 ? 13 : k % 5 === 0 ? 9 : 6;
-    const cls = revealed ? (k === it.key % 100 ? 'hl' : '') : '';
-    H.line(x, BY.o + 5, x, BY.o + 5 + L, { class: 'tick ' + cls, 'stroke-width': k % 10 ? .9 : 1.4 }, bg);
-    if (k % 10 === 0) H.txt(x, BY.o + 29, String(k / 10) + (k === 100 ? ' g' : ''), { 'font-size': 11, 'text-anchor': 'middle' }, bg);
-  }
-  // hanger (hanging point) near the right end of the arm; Level 2 only
+  const C = COL();
+  const defs = H.el('defs', {}, g);
+  H.grad(defs, 'tbbSteel', [[0, '#f4f6f7'], [.45, '#d9dee2'], [1, '#9aa3aa']]);
+  H.grad(defs, 'tbbChrome', [[0, '#eef1f3'], [.5, '#a9b1b8'], [1, '#e3e7ea']], 1, 0);
+  H.grad(defs, 'tbbBase', [[0, C.top], [1, C.base]]);
+  // ================= BASE (does not move) =================
+  // long rail with a tray, running from the pedestal to the tower
+  H.el('path', { d: 'M40,120 L1440,120 L1470,140 L1470,196 L40,196 Z', fill: C.base, stroke: C.dark, 'stroke-width': 2, 'stroke-linejoin': 'round' }, g);
+  H.el('path', { d: 'M40,120 L1440,120 L1470,140 L60,140 Z', fill: C.top, stroke: C.dark, 'stroke-width': 1.5 }, g);   // top face
+  H.rect(120, 124, 1180, 12, { fill: C.dark, opacity: .45, rx: 4 }, g);                                                  // the tray
+  H.line(40, 196, 1470, 196, { stroke: C.deep, 'stroke-width': 3 }, g);
+  // pedestal under the pan and the pivot (tapered casting)
+  H.el('path', { d: 'M-440,196 L-410,30 Q-405,14 -388,14 L96,14 Q112,14 112,30 L120,196 Z', fill: 'url(#tbbBase)', stroke: C.dark, 'stroke-width': 2, 'stroke-linejoin': 'round' }, g);
+  H.el('ellipse', { cx: PANX, cy: 20, rx: 26, ry: 6, fill: '#3a3f44' }, g);                                             // hole the pan stem goes into
+  // capacity label (plain, no brand)
+  H.rect(-380, 70, 210, 84, { fill: '#fff', stroke: '#777', 'stroke-width': 1.2, rx: 3 }, g);
+  if (LEVEL === 2) H.rect(-380, 128, 210, 26, { fill: '#c62828', rx: 0 }, g);
+  H.txt(-275, 92, 'TRIPLE BEAM BALANCE', { 'font-size': 14, 'font-weight': 700, 'text-anchor': 'middle', fill: '#222' }, g);
+  H.txt(-275, 112, 'capacity ' + (LEVEL === 2 ? '2610 g (with weights)' : '610 g'), { 'font-size': 12, 'text-anchor': 'middle', fill: '#333' }, g);
+  H.txt(-275, 146, 'readability 0.1 g', { 'font-size': 12, 'text-anchor': 'middle', fill: LEVEL === 2 ? '#fff' : '#333', 'font-weight': LEVEL === 2 ? 700 : 400 }, g);
+  // tower at the right end with the 0 mark
+  H.el('path', { d: 'M1330,120 L1340,-40 L1352,-40 L1352,-206 L1452,-206 L1452,-40 L1462,-40 L1476,120 Z', fill: 'url(#tbbBase)', stroke: C.dark, 'stroke-width': 2, 'stroke-linejoin': 'round' }, g);
+  H.rect(1340, -46, 124, 10, { fill: C.top, stroke: C.dark, 'stroke-width': 1.5 }, g);
+  H.rect(1392, -186, 52, 128, { fill: '#f7f9fa', stroke: '#1f2326', 'stroke-width': 1.5 }, g);                  // zero plate
+  for (let k = -5; k <= 5; k++) H.line(1392, PTR.y + k * 11, 1392 + (k ? 16 : 30), PTR.y + k * 11, { 'stroke-width': k ? 1 : 3 }, g);
+  H.txt(1438, PTR.y + 7, '0', { 'font-size': 20, 'font-weight': 700, 'text-anchor': 'end' }, g);
+  // the PIVOT: bearing block on the base, a V cup for the knife edge
+  H.rect(P.x - 34, P.y + 6, 68, 36, { fill: 'url(#tbbChrome)', stroke: '#4c565e', 'stroke-width': 1.5, rx: 3 }, g);
+  H.el('path', { d: `M${P.x - 34},${P.y + 6} L${P.x - 12},${P.y + 6} L${P.x},${P.y + 2} L${P.x + 12},${P.y + 6} L${P.x + 34},${P.y + 6}`, fill: 'none', stroke: '#4c565e', 'stroke-width': 1.5 }, g);
+  H.el('path', { d: `M${P.x - 16},${P.y + 6} L${P.x},${P.y - 2} L${P.x + 16},${P.y + 6} Z`, fill: '#6d767d' }, g);   // the V cup
+  H.el('path', { d: `M${P.x},${P.y + 48} l-7,12 h14 Z`, fill: C.deep }, g);
+  H.txt(P.x, P.y + 80, 'pivot', { 'font-size': 16, 'font-weight': 700, 'text-anchor': 'middle', fill: C.deep }, g);
+  // ================= HANGER WEIGHTS NOT IN USE (Level 9): sitting on the base tray =================
   if (LEVEL === 2) {
-    const hx0 = SX + SW + 68;
-    H.line(hx0, PIV.y + 7, hx0, PIV.y + 26, { stroke: '#4c565e', 'stroke-width': 3 }, bg);
-    H.rect(hx0 - 14, PIV.y + 24, 28, 5, { fill: '#4c565e' }, bg);
-    let y = PIV.y + 29;
-    [['a', 1000], ['b', 1000], ['c', 500]].forEach(([k, m]) => { if (!it.w[k]) return;
-      const h = m === 1000 ? 28 : 21, w = m === 1000 ? 40 : 32;
-      H.rect(hx0 - w / 2, y, w, h, { fill: '#d8c9a3', stroke: '#8a7a52', 'stroke-width': 1.5, rx: 6 }, bg);
-      H.txt(hx0, y + h / 2 + 4, m + ' g', { 'font-size': 9, 'font-weight': 700, 'text-anchor': 'middle', fill: '#4a3f22' }, bg);
-      y += h + 2; });
+    let x = 470;
+    WTS.forEach(([k, m]) => { if (it.w[k]) { x += 80; return; }
+      const wg = H.el('g', { class: 'weight', 'data-w': k, role: 'button', 'aria-label': 'Hang the ' + m + ' g weight' }, g);
+      const top = m === 1000 ? 56 : 68;
+      cylWeight(wg, x, top, m, C);
+      H.rect(x - 34, top - 6, 68, 136 - top, { fill: 'transparent' }, wg);   // easy to tap
+      x += 80; });
+    H.txt(630, 178, 'tap a weight to hang it', { 'font-size': 13, 'text-anchor': 'middle', fill: C.deep }, g);
   }
-  // riders: back = small block with a V; middle = block with a V and a weight hanging below; front = thin sliding clip
-  const vx = tx(it.r.t * 10);
-  H.rect(vx - 20, BY.t - 16, 40, 18, { fill: BLUE, stroke: BLUE_D, 'stroke-width': 1.5, rx: 2 }, bg);
-  H.el('path', { d: `M${vx - 7},${BY.t - 14} L${vx},${BY.t} L${vx + 7},${BY.t - 14}`, fill: 'none', stroke: '#fff', 'stroke-width': 2 }, bg);
-  const mx = hx(it.r.h * 100);
-  H.rect(mx - 30, BY.h - 14, 60, 16, { fill: BLUE, stroke: BLUE_D, 'stroke-width': 1.5, rx: 2 }, bg);
-  H.el('path', { d: `M${mx - 7},${BY.h - 12} L${mx},${BY.h + 2} L${mx + 7},${BY.h - 12}`, fill: 'none', stroke: '#fff', 'stroke-width': 2 }, bg);
-  const fx = ox(it.r.o / 10);
-  H.rect(fx - 9, BY.o - 8, 18, 12, { fill: '#c8ced3', stroke: '#4c565e', 'stroke-width': 1.2, rx: 2 }, bg);
-  H.line(fx, BY.o - 8, fx, BY.o + 20, { stroke: '#7c2d12', 'stroke-width': 1.6 }, bg);       // index line down to the 0.1 g lines
+  // ================= PAN (stays level, moves up and down with the left end of the beam) =================
+  const pg = H.el('g', {}, g); G.pan = pg;
+  H.rect(PANX - 7, PANY + 30, 14, 190, { fill: 'url(#tbbChrome)', stroke: '#5b656d', 'stroke-width': 1.2 }, pg);    // pan stem (into the base)
+  H.el('path', { d: `M${PANX - 120},${PANY + 14} L${PANX - 24},${PANY + 50} L${PANX + 24},${PANY + 50} L${PANX + 120},${PANY + 14} Z`, fill: '#2a2f33', stroke: '#111', 'stroke-width': 1.5 }, pg);   // pan support (spider)
+  H.el('ellipse', { cx: PANX, cy: PANY + 10, rx: PANR, ry: 36, fill: '#8c959c', stroke: '#5b656d', 'stroke-width': 2 }, pg);   // pan rim (side)
+  H.el('ellipse', { cx: PANX, cy: PANY, rx: PANR, ry: 36, fill: 'url(#tbbSteel)', stroke: '#6b747b', 'stroke-width': 2 }, pg);  // pan top
+  H.el('ellipse', { cx: PANX - 30, cy: PANY - 6, rx: PANR * .55, ry: 12, fill: '#fff', opacity: .35 }, pg);
+  const og = H.el('g', { transform: `translate(${PANX},${PANY + 4}) scale(1.55) translate(${-PANX},0)` }, pg); it.o.draw(og, PANX);
+  try {   // the object's name on a tag above it
+    const bb = og.getBBox();
+    const yTop = PANY + 4 + bb.y * 1.55, w = Math.max(90, it.name.length * 11 + 24);
+    H.rect(PANX - w / 2, yTop - 42, w, 28, { fill: '#fff', stroke: '#9aa3a9', 'stroke-width': 1.2, rx: 14 }, pg);
+    H.txt(PANX, yTop - 22, it.name, { 'font-size': 17, 'font-weight': 700, 'text-anchor': 'middle', fill: '#1b2a35' }, pg);
+  } catch (e) {}
+  // ================= BEAM ASSEMBLY (rocks about the pivot) =================
+  const bg = H.el('g', {}, g); G.beam = bg;
+  // black housing under the pan, joined to the beams
+  H.el('path', { d: `M-350,-150 L${FR.x0 + 10},-150 L${FR.x0 + 10},-46 L${P.x + 20},-46 L${P.x + 10},-34 L-330,-34 L-350,-50 Z`, fill: '#1c2023', stroke: '#000', 'stroke-width': 1.5, 'stroke-linejoin': 'round' }, bg);
+  H.rect(-330, -140, 300, 6, { fill: '#3a4148', rx: 2 }, bg);
+  // chrome brackets on the housing (like the real ones)
+  [[-40, 'b'], [-320, 'b']].forEach(([x]) => H.rect(x, -128, 34, 70, { fill: 'url(#tbbChrome)', stroke: '#5b656d', 'stroke-width': 1.2, rx: 3 }, bg));
+  // knurled zero-adjust knob on the left end
+  H.rect(-392, -108, 42, 34, { fill: 'url(#tbbChrome)', stroke: '#4c565e', 'stroke-width': 1.5, rx: 4 }, bg);
+  for (let x = -388; x <= -354; x += 4) H.line(x, -106, x, -76, { stroke: '#5b656d', 'stroke-width': 1 }, bg);
+  H.rect(-352, -98, 6, 14, { fill: '#9aa3aa' }, bg);
+  // the KNIFE EDGE: a hard steel wedge under the beam, its sharp edge resting in the bearing
+  H.el('path', { d: `M${P.x - 18},-40 L${P.x + 18},-40 L${P.x},${P.y} Z`, fill: '#cfd5da', stroke: '#2b3238', 'stroke-width': 2, 'stroke-linejoin': 'round' }, bg);
+  // frame end posts
+  H.rect(FR.x0, BT.t - 6, 22, BT.o + BB - BT.t + 12, { fill: '#1c2023', rx: 3 }, bg);
+  H.rect(FR.x1 - 22, BT.t - 6, 22, BT.o + BB - BT.t + 12, { fill: '#1c2023', rx: 3 }, bg);
+  // arm out to the pointer
+  H.rect(FR.x1 - 4, PTR.y - 8, 130, 16, { fill: '#1c2023', rx: 2 }, bg);
+  H.el('path', { d: `M${FR.x1 + 120},${PTR.y - 8} L${PTR.x},${PTR.y} L${FR.x1 + 120},${PTR.y + 8} Z`, fill: '#1c2023' }, bg);
+  H.line(FR.x1 + 120, PTR.y, PTR.x + 2, PTR.y, { stroke: '#e11d48', 'stroke-width': 2.4 }, bg);   // pointer line
+  // the three beam bars with notches
+  const tN = [], hN = [];
+  for (let v = 0; v <= 100; v += 10) tN.push(tx(v));
+  for (let v = 0; v <= 500; v += 100) hN.push(hx(v));
+  notchedTop(bg, BT.t, FR.x0 + 16, FR.x1 - 16, tN);
+  notchedTop(bg, BT.h, FR.x0 + 16, FR.x1 - 16, hN);
+  // the middle rider's hanging block goes behind the front beam
+  const mx = hx(it.r.h * 100), C2 = C;
+  const mhg = H.el('g', { class: 'rider', 'data-r': 'h' }, bg);      // strap and hanging block (behind the front beam, so its scale stays clear)
+  H.rect(mx - 6, BT.h + BB, 12, 56, { fill: C2.riderD }, mhg);
+  H.rect(mx - 46, BT.o + BB + 6, 92, 46, { fill: C2.rider, stroke: C2.riderD, 'stroke-width': 1.5, rx: 3 }, mhg);
+  const mg = H.el('g', { class: 'rider', 'data-r': 'h' }, bg);
+  notchedTop(bg, BT.o, FR.x0 + 16, FR.x1 - 16, []);
+  // printed scale strips
+  const strip = (y) => H.rect(SX - 26, y + 6, SW + 60, BB - 12, { fill: '#fbfbf8', stroke: '#9aa3a9', 'stroke-width': 1 }, bg);
+  strip(BT.t + 2); strip(BT.h + 2); strip(BT.o);
+  for (let v = 0; v <= 100; v += 10) {
+    H.line(tx(v), BT.t + 8, tx(v), BT.t + 15, { 'stroke-width': 1.4 }, bg);
+    H.txt(tx(v), BT.t + 27, String(v) + (v === 100 ? ' g' : ''), { 'font-size': 12, 'text-anchor': 'middle' }, bg);
+  }
+  for (let v = 0; v <= 500; v += 100) {
+    H.line(hx(v), BT.h + 8, hx(v), BT.h + 15, { 'stroke-width': 1.4 }, bg);
+    H.txt(hx(v), BT.h + 27, String(v) + (v === 500 ? ' g' : ''), { 'font-size': 12, 'text-anchor': 'middle' }, bg);
+  }
+  // front beam: 0-10 g, lines every 0.1 g along the TOP edge of its strip (where the rider's line sits)
+  for (let k = 0; k <= 100; k++) {
+    const x = ox(k / 10), L = k % 10 === 0 ? 11 : k % 5 === 0 ? 8 : 5;
+    const cls = revealed ? (k === it.key % 100 ? 'hl' : '') : '';
+    H.line(x, BT.o + 6, x, BT.o + 6 + L, { class: 'tick ' + cls, 'stroke-width': k % 10 ? .9 : 1.4 }, bg);
+    if (k % 10 === 0) H.txt(x, BT.o + 25, String(k / 10) + (k === 100 ? ' g' : ''), { 'font-size': 10, 'text-anchor': 'middle' }, bg);
+  }
+  // tap a beam to move its rider there (invisible strips over each beam)
+  [['t', BT.t], ['h', BT.h], ['o', BT.o]].forEach(([r, y]) => H.rect(SX - 30, y - 4, SW + 60, BB + 8, { fill: 'transparent', class: 'rider', 'data-r': r, 'data-tap': '1' }, bg));
+  // riders on top. Back: block with a V; middle: bigger block with a V; front: thin metal clip with an index line
+  const vx = tx(it.r.t * 10), tg = H.el('g', { class: 'rider', 'data-r': 't' }, bg);
+  H.rect(vx - 26, BT.t - 22, 52, 26, { fill: C.rider, stroke: C.riderD, 'stroke-width': 1.5, rx: 3 }, tg);
+  H.el('path', { d: `M${vx - 8},${BT.t - 18} L${vx},${BT.t - 4} L${vx + 8},${BT.t - 18}`, fill: 'none', stroke: C.deep, 'stroke-width': 2.5 }, tg);
+  H.rect(vx - 34, BT.t - 30, 68, 44, { fill: 'transparent' }, tg);
+  H.rect(mx - 40, BT.h - 22, 80, 26, { fill: C.rider, stroke: C.riderD, 'stroke-width': 1.5, rx: 3 }, mg);
+  H.el('path', { d: `M${mx - 8},${BT.h - 18} L${mx},${BT.h - 4} L${mx + 8},${BT.h - 18}`, fill: 'none', stroke: C.deep, 'stroke-width': 2.5 }, mg);
+  H.rect(mx - 46, BT.h - 30, 92, 44, { fill: 'transparent' }, mg);
+  bg.appendChild(mg);   // keep the whole middle rider above the strips
+  const fx = ox(it.r.o / 10), fg = H.el('g', { class: 'rider', 'data-r': 'o' }, bg);
+  H.rect(fx - 9, BT.o - 8, 18, 8, { fill: 'url(#tbbChrome)', stroke: '#4c565e', 'stroke-width': 1.2, rx: 1 }, fg);   // clip over the top
+  H.rect(fx - 9, BT.o + BB, 18, 7, { fill: 'url(#tbbChrome)', stroke: '#4c565e', 'stroke-width': 1.2, rx: 1 }, fg);   // clip under the bottom
+  H.line(fx - 9, BT.o - 4, fx - 9, BT.o + BB + 4, { stroke: '#6d767d', 'stroke-width': 1.4 }, fg);
+  H.line(fx + 9, BT.o - 4, fx + 9, BT.o + BB + 4, { stroke: '#6d767d', 'stroke-width': 1.4 }, fg);
+  H.line(fx, BT.o - 8, fx, BT.o + 18, { stroke: '#b91c1c', 'stroke-width': 1.6 }, fg);                                // index line down onto the 0.1 g lines
+  H.rect(fx - 22, BT.o - 26, 44, BB + 40, { fill: 'transparent' }, fg);
+  // hook under the beam ends (Level 9)
+  if (LEVEL === 2) {
+    H.rect(HOOK.x - 4, BT.o + BB, 8, HOOK.y - BT.o - BB, { fill: '#5b656d' }, bg);
+    H.el('path', { d: `M${HOOK.x},${HOOK.y} q0,10 -8,10`, fill: 'none', stroke: '#5b656d', 'stroke-width': 4 }, bg);
+  }
+  // ================= HANGING WEIGHTS (stay upright, move with the hook) =================
+  const hg = H.el('g', {}, g); G.hang = hg;
+  if (LEVEL === 2) {
+    let top = HOOK.y + 4;
+    WTS.forEach(([k, m]) => { if (!it.w[k]) return;
+      const wg = H.el('g', { class: 'weight', 'data-w': k, role: 'button', 'aria-label': 'Take off the ' + m + ' g weight' }, hg);
+      const r = cylWeight(wg, HOOK.x, top, m, C);
+      H.rect(HOOK.x - 34, top, 68, r.bottom - top, { fill: 'transparent' }, wg);
+      H.el('path', { d: `M${HOOK.x},${r.bottom - 2} l0,8 q0,8 -8,8`, fill: 'none', stroke: '#5b656d', 'stroke-width': 3 }, wg);   // little hook under it
+      top = r.bottom + 10; });
+  }
+  applySwing();
 }
 function parse(raw, it) {
   if (!balanced(it)) return { err: 'Balance it first: move the riders until the pointer sits on 0 and the chip says Balanced.' };
@@ -242,10 +380,10 @@ function breakdown(it) {
   return `Middle beam <span class="m">${h} g</span> + back beam <span class="m">${t} g</span> + front beam <span class="v">${o.toFixed(1)} g</span> → <b>${h} + ${t} + ${o.toFixed(1)} = ${(it.key / 10).toFixed(1)} g</b>.`;
 }
 const views = [
-  { id: 'whole', label: 'Whole balance', short: 'Whole', home: true, box: () => [-430, -260, 1300, 200] },
-  { id: 'beams', label: 'All three beams', short: 'Beams', box: () => [SX - 80, -205, SX + SW + 60, -20] },
-  { id: 'pointer', label: 'Pointer', short: 'Pointer', box: () => [PX - 90, PIV.y - 75, PX + 80, PIV.y + 75] },
-  { id: 'one', label: '1 g beam', short: '1 g beam', read: true, box: (it, n) => { const x = SX + it.r.o / 100 * SW, w = n ? 200 : 300; return [x - w / 2, BY.o - 30, x + w / 2, BY.o + BH + 6]; } },
+  { id: 'whole', label: 'Whole balance', short: 'Whole', home: true, box: () => [-520, -440, 1485, 205] },
+  { id: 'beams', label: 'All three beams', short: 'Beams', box: () => [FR.x0 - 10, BT.t - 40, FR.x1 + 20, BT.o + BB + 60] },
+  { id: 'pointer', label: 'Pointer', short: 'Pointer', box: () => [1250, PTR.y - 80, 1470, PTR.y + 80] },
+  { id: 'one', label: '1 g beam', short: '1 g beam', read: true, box: (it, n) => { const x = ox(it.r.o / 10), w = n ? 200 : 300; return [x - w / 2, BT.o - 30, x + w / 2, BT.o + BB + 12]; } },
 ];
 let API;
 function status() {
@@ -254,9 +392,20 @@ function status() {
   c.textContent = ok ? '✓ Balanced' : 'Not balanced';
   const fb = document.getElementById('feedback'); if (ok && fb.textContent.startsWith('Balance it first')) { fb.textContent = ''; fb.className = ''; } c.className = 'status ' + (ok ? 'ok' : 'no');
 }
-MLab.start({ views, makeRound, draw: (g, it, rev) => { draw(g, it, rev); if (API) status(); }, parse, hint, format, breakdown,
+const MAX = { h: 5, t: 10, o: 100 };
+function riderAt(r, clientX, clientY) {             // screen x -> rider position on that beam (snapped to a notch / a 0.1 g line)
+  const m = G.beam.getScreenCTM(); if (!m) return null;
+  const p = new DOMPoint(clientX, clientY).matrixTransform(m.inverse());
+  const f = (p.x - SX) / SW;
+  return Math.max(0, Math.min(MAX[r], Math.round(f * MAX[r])));
+}
+function setRider(r, v) {
+  const it = API.cur(); if (it.state !== 'todo' || v === null || it.r[r] === v) return;
+  it.r[r] = v; API.redraw();
+}
+MLab.start({ views, makeRound, draw: (g, it, rev) => { draw(g, it, rev); if (API) { status(); swingTo(tilt(it)); } }, parse, hint, format, breakdown,
   unit: () => 'g', inputmode: 'decimal',
-  roundDone(items, el) {      // 8 or more with no hints on Level 1: offer Level 2
+  roundDone(items, el) {      // 8 or more with no hints on Level 7: offer Level 9
     const score = items.reduce((s, it) => s + it.points, 0), hints = items.some(it => it.hinted);
     if (el.querySelector('.nextLevel') || LEVEL >= 2) return;
     if (score >= 8 && !hints) { const b = document.createElement('button'); b.className = 'nextLevel'; b.textContent = 'Go to Level ' + MLabLevels.label(2) + ' ▶';
@@ -266,16 +415,36 @@ MLab.start({ views, makeRound, draw: (g, it, rev) => { draw(g, it, rev); if (API
   setup(api) {
     API = api;
     document.querySelectorAll('[data-level]').forEach(b => b.onclick = () => setLevel(+b.dataset.level));
-    document.querySelectorAll('#hangGroup [data-w]').forEach(b => b.onclick = () => {
-      const it = api.cur(); if (it.state !== 'todo') return;
-      it.w[b.dataset.w] = it.w[b.dataset.w] ? 0 : 1; api.redraw(); wState();
-    });
+    const toggleW = k => { const it = api.cur(); if (it.state !== 'todo') return; it.w[k] = it.w[k] ? 0 : 1; api.redraw(); wState(); };
+    document.querySelectorAll('#hangGroup [data-w]').forEach(b => b.onclick = () => toggleW(b.dataset.w));
     document.querySelectorAll('#riders [data-r]').forEach(b => b.onclick = () => {
       const it = api.cur(); if (it.state !== 'todo') return;
-      const r = b.dataset.r, d = Number(b.dataset.d), max = { h: 5, t: 10, o: 100 }[r];
-      it.r[r] = Math.max(0, Math.min(max, it.r[r] + d));
+      const r = b.dataset.r, d = Number(b.dataset.d);
+      it.r[r] = Math.max(0, Math.min(MAX[r], it.r[r] + d));
       api.redraw();
     });
+    // Reset riders: riders to 0, hanger weights off, whole view. Same object, no try used.
+    document.getElementById('resetBtn').onclick = () => {
+      const it = api.cur();
+      if (it.state === 'todo') { it.r = { h: 0, t: 0, o: 0 }; it.w = { a: 0, b: 0, c: 0 }; }
+      api.redraw(); wState(); api.preset('whole');
+      if (it.state === 'todo') document.getElementById('answer').focus({ preventScroll: true });   // ready to type, as on a new question
+      const fb = document.getElementById('feedback'); if (it.state === 'todo' && fb.textContent.startsWith('Balance it first')) { fb.textContent = ''; fb.className = ''; }
+    };
+    // drag a rider (or tap its beam). Only a press moves anything: nothing happens on hover.
+    const svg = document.getElementById('stage');
+    svg.addEventListener('pointerdown', e => {
+      const w = e.target.closest && e.target.closest('.weight');
+      if (w) { e.stopPropagation(); e.preventDefault(); toggleW(w.dataset.w); return; }
+      const t = e.target.closest && e.target.closest('.rider'); if (!t) return;
+      if (api.cur().state !== 'todo') return;          // finished: let the view pan as usual
+      e.stopPropagation(); e.preventDefault();
+      const r = t.dataset.r, id = e.pointerId;
+      setRider(r, riderAt(r, e.clientX, e.clientY));
+      const mv = ev => { if (ev.pointerId === id) setRider(r, riderAt(r, ev.clientX, ev.clientY)); };
+      const up = ev => { if (ev.pointerId !== id) return; window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up); };
+      window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+    }, true);   // capture phase: runs before the view's pan handler
   } });
 function wState() {
   const it = API.cur();
@@ -290,6 +459,7 @@ function showLevel() {
 function setLevel(n) { LEVEL = n; showLevel(); try { history.replaceState(null, '', MLabLevels.query(n)); } catch (e) {} API.newRound(); }
 showLevel();
 status();
+swingTo(tilt(API.cur()));
 </script>
 <script src="../common/menu.js?v=2"></script>
 </body>
