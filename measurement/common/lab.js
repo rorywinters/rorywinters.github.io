@@ -227,6 +227,7 @@ function start(T) {
     $('summary').classList.remove('hidden');
     $('again').onclick = newRound;
     if (window.MLabSession) MLabSession.roundDone(R.items, $('summary'));   // log it for the certificate
+    if (T.roundDone) T.roundDone(R.items, $('summary'));   // e.g. offer the next level
   }
   $('check').onclick = check;
   $('answer').addEventListener('keydown', e => { if (e.key === 'Enter') check(); });

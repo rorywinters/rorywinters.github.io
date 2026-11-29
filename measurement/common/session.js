@@ -26,6 +26,7 @@ function save(s) { s.last = Date.now(); mem = s; store.set(KEY, JSON.stringify(s
 function toolName() {
   const sel = document.getElementById('toolNav') || document.getElementById('instrument');
   const o = sel && sel.options[sel.selectedIndex];
+  if (window.MLabToolSuffix && o) return o.textContent.replace(/\s*·\s*Levels.*$/, '').trim() + ' · ' + window.MLabToolSuffix;   // tools with levels name the level
   return o ? o.textContent.trim() : document.title.replace(/^Measurement Lab\s*[—-]\s*/, '');
 }
 const fmtTime = t => new Date(t).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
