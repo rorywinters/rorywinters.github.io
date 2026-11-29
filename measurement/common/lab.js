@@ -147,7 +147,7 @@ function start(T) {
     redraw();
     $('task').innerHTML = `Object ${i + 1} of ${R.items.length}: ${it.name} <small>— ${it.ask}</small>`;
     $('unit').textContent = T.unit(it);
-    $('answer').placeholder = T.placeholder(it);
+    $('answer').placeholder = 'Reading';   // no example number: it could match the real answer
     $('answer').value = ''; setFeedback('', '');
     $('check').disabled = it.state !== 'todo'; $('next').disabled = it.state === 'todo';
     if (it.state === 'todo') $('breakdown').classList.add('hidden'); else showBreakdown(it);
