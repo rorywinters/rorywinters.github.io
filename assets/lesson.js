@@ -1,4 +1,4 @@
-// Shared behaviour for lesson pages: one part open at a time, remembered checkpoint ticks, screenshots.
+// Shared behaviour for lesson pages: one part open at a time, remembered checkpoint ticks, screenshots (plus brief.js and shots-toggle.js).
 (function () {
   try { document.querySelectorAll('img[data-shot]').forEach(function (im) { var s = window.SHOTS && window.SHOTS[im.getAttribute('data-shot')]; if (s) im.src = s; }); } catch (e) {}
   var KEY = 'ticks-' + location.pathname;
@@ -81,6 +81,10 @@
   var bs = document.createElement('script');
   bs.src = (document.currentScript && document.currentScript.src || '').replace(/lesson\.js(\?.*)?$/, 'brief.js$1');
   if (bs.src) document.body.appendChild(bs);
+  // Screenshots On/Off button lives in shots-toggle.js (also shared with Pong).
+  var st = document.createElement('script');
+  st.src = (document.currentScript && document.currentScript.src || '').replace(/lesson\.js(\?.*)?$/, 'shots-toggle.js$1');
+  if (st.src) document.body.appendChild(st);
 })();
 
 // tester mode panel (only on devices switched on with ?tester=on)
