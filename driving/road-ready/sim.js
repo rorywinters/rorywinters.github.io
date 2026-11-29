@@ -352,7 +352,7 @@ const CARS = {
   medium: { w: 1.75, half: 2.2, hood: 1.3, eye: 1.22, name: 'Medium car' },
   large:  { w: 1.95, half: 2.5, hood: 1.6, eye: 1.45, name: 'Large (SUV)' },
 };
-const SEATS = { low: -0.1, normal: 0, high: 0.14 };
+const SEATS = { low: -0.14, normal: 0, high: 0.24 };   // metres the driver's eye moves; the car body stays put, so the hood looks bigger/smaller
 const carCfg = { size: 'medium', seat: 'normal', hoodPct: 75 };   // starts 75% see-through (Rory's choice)   // hoodPct: how see-through the hood is (0-90 %)
 const frontWheels = [];
 const pillarMat = M(0x3d4f6b, { roughness: 0.5, metalness: 0.2 });
@@ -364,8 +364,13 @@ let hood = null, dash = null;
 function buildCar() {
   cabin.children.slice().forEach(o => { cabin.remove(o); if (o.geometry) o.geometry.dispose(); });
   const c = CARS[carCfg.size], hw = c.w / 2, eye = c.eye + SEATS[carCfg.seat];
-  const sill = eye - 0.32;                                    // bottom of the side windows
-  hood = box(c.w * 0.92, 0.22, c.hood, 0, sill - 0.12, 0.85 + c.hood / 2, hoodMat, cabin);
+  const sill = c.eye - 0.32;                                  // bottom of the side windows (fixed to the car, not to your eye, so seat height really changes the view)
+  // hood: rounded front corners (a flat outline extruded down 0.22 m)
+  { const W = c.w * 0.92, Lh = c.hood, r = Math.min(0.34, W * 0.22), sh = new THREE.Shape();
+    sh.moveTo(-W / 2, 0); sh.lineTo(W / 2, 0); sh.lineTo(W / 2, Lh - r); sh.quadraticCurveTo(W / 2, Lh, W / 2 - r, Lh);
+    sh.lineTo(-W / 2 + r, Lh); sh.quadraticCurveTo(-W / 2, Lh, -W / 2, Lh - r); sh.closePath();
+    const geo = new THREE.ExtrudeGeometry(sh, { depth: 0.22, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.03, bevelSegments: 3, curveSegments: 12 });
+    hood = new THREE.Mesh(geo, hoodMat); hood.rotation.x = Math.PI / 2; hood.position.set(0, sill - 0.01, 0.85); cabin.add(hood); }
   dash = box(c.w - 0.1, 0.1, 0.35, 0, sill - 0.16, 0.6, trimMat, cabin);
   for (const sx of [-1, 1]) {
     const p = box(0.07, 0.9, 0.06, sx * (hw + 0.04), sill + 0.42, 0.4, pillarMat, cabin); p.rotation.x = -0.55;   // A-pillars: body-coloured, out at the windshield edges (a thin black rod looked like a raised wiper)
@@ -373,7 +378,7 @@ function buildCar() {
     box(0.05, 0.6, 0.08, sx * (hw - 0.03), sill + 0.3, -0.85, trimMat, cabin);                                  // B-pillars
     box(0.16, 0.12, 0.08, sx * (hw + 0.12), sill + 0.04, 0.62, trimMat, cabin);                                 // mirror housings
   }
-  box(c.w - 0.1, 0.05, 1.2, 0, eye + 0.42, -0.5, trimMat, cabin);                                                // roof (above and behind you)
+  box(c.w - 0.1, 0.05, 1.2, 0, c.eye + 0.42, -0.5, trimMat, cabin);                                                // roof (above and behind you)
   // front tyres (they steer with the wheel) and the front bumper, seen through a see-through hood
   frontWheels.length = 0;
   for (const sx of [-1, 1]) {
