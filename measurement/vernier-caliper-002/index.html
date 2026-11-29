@@ -162,6 +162,7 @@ footer{font-size:.78rem;color:var(--muted);padding:0 12px 10px;max-width:1400px;
 </main>
 <footer>V1 (0.02 mm) · built from the V6 0.1 mm caliper. Metric 0.02 mm vernier, outside measurements only. The jaw opening is never shown as a number until you answer.</footer>
 
+<script src="../common/session.js?v=1"></script>
 <script>
 'use strict';
 (() => {
@@ -436,6 +437,7 @@ function showSummary(){
   $('summary').innerHTML = `<b>Round complete: ${score} / ${R.items.length}.</b> <button id="again" class="primary">New round (new sizes)</button>`;
   $('summary').classList.remove('hidden');
   $('again').onclick = newRound;
+  if (window.MLabSession) MLabSession.roundDone(R.items, $('summary'));   // log it for the certificate
 }
 function updateHighlights(){
   vTicks.forEach(t=>t.classList.remove('hl')); mTicks.forEach(t=>t.classList.remove('hl','hl0'));

@@ -1,5 +1,6 @@
 // ==========================================================
 //  MEASUREMENT LAB - shared practice engine - V3 (grade 7–8 tools)
+//  V4: finished rounds are logged for the certificate (session.js).
 //  V3: views can be marked home/read, so buttons can go in any order.
 //  V2: tools that set T.align get a "Line up at 0" button. Some
 //  objects start off 0 (it.off); the button slides them onto 0.
@@ -191,6 +192,7 @@ function start(T) {
     $('summary').innerHTML = `<b>Round complete: ${score} / ${R.items.length}.</b> <button id="again" class="primary">New round (new sizes)</button>`;
     $('summary').classList.remove('hidden');
     $('again').onclick = newRound;
+    if (window.MLabSession) MLabSession.roundDone(R.items, $('summary'));   // log it for the certificate
   }
   $('check').onclick = check;
   $('answer').addEventListener('keydown', e => { if (e.key === 'Enter') check(); });

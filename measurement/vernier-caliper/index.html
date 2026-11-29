@@ -159,8 +159,9 @@ footer{font-size:.78rem;color:var(--muted);padding:0 12px 10px;max-width:1400px;
     </details>
   </div>
 </main>
-<footer>V6 teaching prototype · metric 0.1 mm vernier, outside measurements only. Not yet built: 0.02 mm and inch verniers, inside jaws, depth rod, micrometer, certificates. Menu updated Nov 28 to link the grade 7–8 tools. The jaw opening is never shown as a number until you answer.</footer>
+<footer>V6 teaching prototype · metric 0.1 mm vernier, outside measurements only. Not yet built: 0.02 mm and inch verniers, inside jaws, depth rod, micrometer. Menu updated Nov 28 to link the grade 7–8 tools. The jaw opening is never shown as a number until you answer.</footer>
 
+<script src="../common/session.js?v=1"></script>
 <script>
 'use strict';
 (() => {
@@ -434,6 +435,7 @@ function showSummary(){
   $('summary').innerHTML = `<b>Round complete: ${score} / ${R.items.length}.</b> <button id="again" class="primary">New round (new sizes)</button>`;
   $('summary').classList.remove('hidden');
   $('again').onclick = newRound;
+  if (window.MLabSession) MLabSession.roundDone(R.items, $('summary'));   // log it for the certificate
 }
 function updateHighlights(){
   vTicks.forEach(t=>t.classList.remove('hl')); mTicks.forEach(t=>t.classList.remove('hl','hl0'));
