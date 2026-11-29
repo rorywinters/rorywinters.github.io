@@ -82,3 +82,6 @@
   bs.src = (document.currentScript && document.currentScript.src || '').replace(/lesson\.js(\?.*)?$/, 'brief.js$1');
   if (bs.src) document.body.appendChild(bs);
 })();
+
+// tester mode panel (only on devices switched on with ?tester=on)
+(function(){var s=document.createElement('script');s.src='/assets/tester.js?v=4';document.head.appendChild(s);})();

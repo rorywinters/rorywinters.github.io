@@ -32,3 +32,6 @@
   sel.onchange = () => { location.href = sel.value; };
   sel.removeAttribute('onchange');
 })();
+
+// tester mode panel (only on devices switched on with ?tester=on)
+(function(){var s=document.createElement('script');s.src='/assets/tester.js?v=4';document.head.appendChild(s);})();
