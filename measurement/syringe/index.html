@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<!-- MEASUREMENT LAB - SYRINGE - V1 (levels) -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<title>Measurement Lab — Syringe (V1)</title>
+<link rel="stylesheet" href="../common/lab.css?v=5">
+<style>.fillMode #answer,.fillMode #unit,.fillMode #kpToggle,.fillMode #keypad{display:none!important}</style>
+</head>
+<body>
+<div class="top">
+  <h1><a href="../" style="color:inherit;text-decoration:none">Measurement Lab</a></h1>
+  <select id="toolNav" class="toolnav" aria-label="Measuring tool"></select>
+  <select id="objectSel" aria-label="What is being measured"></select>
+  <span class="chip" id="gradeChip">Level 1</span>
+  <span class="spacer"></span>
+  <span class="chip" id="scoreChip">Score 0 / 10</span>
+</div>
+<main>
+  <div class="stagewrap">
+    <svg id="stage" role="img" aria-label="A plastic syringe lying sideways with liquid inside. Read the volume at the front edge of the rubber seal. Drag to move the view; scroll or pinch to zoom." xmlns="http://www.w3.org/2000/svg"></svg>
+    <div class="overlay r"><span id="zoomLbl" class="chip">×1.0</span></div>
+  </div>
+  <div class="bar">
+    <div class="group" id="views" role="group" aria-label="View"><span class="lbl">View</span></div>
+    <div class="group" role="group" aria-label="Level"><span class="lbl">Level</span><button data-level="1">1</button><button data-level="2">2</button><button data-level="3">3</button></div>
+    <div class="group hidden" role="group" aria-label="Plunger" id="fillGroup"><span class="lbl">Plunger</span><button data-f="-10">Push in</button><button data-f="-1">Push a little</button><button data-f="1">Pull a little</button><button data-f="10">Pull back</button></div>
+  </div>
+  <div class="card">
+    <div class="answer">
+      <span class="task" id="task">Object 1 of 10</span>
+      <label for="answer" style="position:absolute;left:-9999px">Your reading</label>
+      <input id="answer" autocomplete="off" inputmode="decimal" aria-describedby="feedback">
+      <span id="unit"></span>
+      <button id="check" class="primary">Check</button>
+      <button id="next" disabled><span class="long">Next object</span><span class="short">Next</span> ▶</button>
+      <button id="hintBtn" type="button">Hint (0 points)</button>
+      <button id="kpToggle" aria-pressed="false">Keypad</button>
+      <span id="feedback" aria-live="polite"></span>
+    </div>
+    <div id="keypad" class="keypad hidden" style="margin-top:6px"></div>
+    <div id="breakdown" class="hidden"></div>
+    <div id="summary" class="hidden" style="margin-top:6px"></div>
+    <details style="margin-top:6px">
+      <summary>How to read a syringe</summary>
+      <ol style="margin:6px 0 0;padding-left:20px;line-height:1.6">
+        <li>Read at the <b>front edge of the rubber seal</b>: the edge nearest the tip (<em>Seal close-up</em> view). Not the back edge of the seal, and not the end of the plunger rod.</li>
+        <li>The numbers <b>count up from the tip</b>: 0 is at the tip end of the barrel. Find the last numbered line before the front edge of the seal.</li>
+        <li><b>Work out what one small line is worth:</b> the gap between two numbers ÷ the number of spaces. 1 mL ÷ 5 spaces = 0.2 mL a line. Every syringe size is different.</li>
+        <li>Count the lines from that number to the front edge of the seal: 2 mL + 3 lines × 0.2 mL = <b>2.6 mL</b>.</li>
+        <li>Some syringes are marked <b>cc</b> (cubic centimetres) instead of mL. They are the same: <b>1 cc = 1 mL</b>.</li>
+        <li>Small syringes (lines worth 0.1 or 0.2 mL) are read to one decimal place, even when it is .0 (for example 2.0 mL).</li>
+        <li><b>Levels:</b> 1 · 20 and 60 mL syringes (1 mL lines). 2 · 3, 5 and 10 mL syringes (0.1 and 0.2 mL lines). 3 · draw up a dose: you're given an amount; use the plunger buttons to move the seal's front edge to that line, then press Check. Score 8 or more with no hints to move up.</li>
+      </ol>
+    </details>
+  </div>
+</main>
+<footer>V1 · Plastic syringes from 3 mL (0.1 mL lines) to 60 mL (1 mL lines), scale printed in black, marked mL or cc (1 cc = 1 mL). Levels 1–2 read the volume at the front edge of the seal; Level 3 draws up a given dose. The reading is never shown until you answer.</footer>
+<script src="../common/session.js?v=3"></script>
+<script src="../common/lab.js?v=13"></script>
+<script>
+// ==========================================================
+//  MEASUREMENT LAB - SYRINGE - V1 (levels)
+//  A plastic syringe drawn sideways: tip on the left, plunger and
+//  thumb rest on the right. The scale starts at 0 at the tip end and
+//  counts up toward the plunger. The reading is taken at the FRONT
+//  edge of the rubber seal. The lines run from the top edge of the
+//  barrel down past the middle, so they cross the seal's front edge.
+//  Level 1: 20 mL (1 mL lines, numbers every 5) and 60 mL (1 mL
+//           lines, numbers every 10, longer line every 5), whole mL.
+//  Level 2: 3 mL (0.1 mL lines, numbers every 0.5), 5 and 10 mL
+//           (0.2 mL lines, numbers every 1), one decimal place.
+//  Level 3: draw up a dose with the plunger buttons (mixed sizes).
+//  Volumes are kept in hundredths of a mL inside the program.
+// ==========================================================
+// tool menu (same list as the other pages)
+document.getElementById('toolNav').innerHTML = [['ruler','Ruler · Levels 1–2'],['building-tape','Building tape · Levels 1–2'],['sewing-tape','Sewing tape · Levels 1–2'],['graduated-cylinder','Graduated cylinder · Levels 1–5'],['triple-beam-balance','Triple beam balance · Levels 1–2'],['thermometer','Thermometer · Levels 1–6'],['dial-thermometer','Dial thermometer · Levels 1–2'],['syringe','Syringe · Levels 1–3'],['measuring-cup','Measuring cup · Levels 1–3'],['vernier-caliper','Vernier caliper · Levels 1–2']]
+  .map(([f, t]) => `<option value="../${f}/"${f === 'syringe' ? ' selected' : ''}>${t}</option>`).join('') + '<option disabled>Micrometer (coming soon)</option>';
+const { H } = MLab;
+let LEVEL = Math.min(3, Math.max(1, parseInt(new URLSearchParams(location.search).get('level'), 10) || 1));
+// g = mL per line, num = mL per number, mid = mL per longer line, hb = barrel height (drawing units)
+const SPEC = { 3: { g: 0.1, num: 0.5, mid: 0, hb: 60 }, 5: { g: 0.2, num: 1, mid: 0, hb: 70 }, 10: { g: 0.2, num: 1, mid: 0, hb: 84 },
+  20: { g: 1, num: 5, mid: 0, hb: 100 }, 60: { g: 1, num: 10, mid: 5, hb: 130 } };
+const LEVELS = {
+  1: { caps: [20, 60], name: 'Level 1 · 20 and 60 mL syringes' },
+  2: { caps: [3, 5, 10], name: 'Level 2 · 3, 5 and 10 mL syringes' },
+  3: { caps: [3, 5, 10, 20, 60], name: 'Level 3 · draw up a dose' },
+};
+const THINGS = [['Water for a plant experiment', '#4f9fe0'], ['Food colouring', '#d9534f'], ['Liquid for a pH test', '#7b4aa8'], ['Glue', '#ecebdc'],
+  ['Oil for a machine', '#d9b44a'], ['Vinegar', '#e9dfb8'], ['Saline', '#bfe0f2'], ['Pink liquid medicine', '#f08bb4'],
+  ['Green dye for a lab', '#4caf6a'], ['Iodine solution', '#a0522d'], ['Lemon juice', '#f2e27a'], ['Blue ink for a lab', '#2f6fd6']];
+const SP = 600;                                   // length of the scale (0 to full) in drawing units
+const SEAL = 38;                                   // seal width
+const g100 = it => Math.round(it.spec.g * 100), n100 = it => Math.round(it.spec.num * 100);
+const X = (it, h) => h / 100 / it.cap * SP;        // x of a volume (hundredths of a mL); 0 at the tip end
+const dec = it => it.spec.g < 1;
+const show = (it, h) => dec(it) ? (h / 100).toFixed(1) : String(h / 100);
+const numTxt = v => String(Math.round(v * 10) / 10);
+function makeRound() {
+  const L = LEVELS[LEVEL];
+  return H.shuffle(THINGS.slice()).slice(0, 10).map(([name, colour], i) => {
+    const cap = L.caps[i % L.caps.length], spec = SPEC[cap], st = Math.round(spec.g * 100);
+    const key = st * Math.round(H.rnd(cap * .1, cap * .95) * 100 / st);   // hundredths of a mL, always on a line
+    const print = Math.random() < .3 ? 'cc' : 'mL';
+    const it = { name, colour, cap, spec, key, print };
+    if (LEVEL === 3) return Object.assign(it, { v: 0, ask: `draw up <b>${show(it, key)} mL</b> in a ${cap} mL syringe: use the plunger buttons, then press Check` });
+    const cc = print === 'cc' ? ' (this one is marked cc: 1 cc = 1 mL)' : '';
+    return Object.assign(it, { ask: `volume in a ${cap} mL syringe, ${dec(it) ? 'to one decimal place' : 'to the nearest mL'}, at the front edge of the seal${cc}` });
+  }).sort(() => Math.random() - .5);
+}
+const val = it => LEVEL === 3 ? it.v : it.key;
+const rodLen = it => SP + 70;
+const thumbX = (it, h) => X(it, h) + SEAL + rodLen(it);
+function draw(g, it, revealed) {
+  const hb = it.spec.hb, top = -hb / 2, bot = hb / 2, xEnd = SP + 64, xL = -16;   // barrel from xL to xEnd
+  const h = val(it), xf = X(it, h), defs = H.el('defs', {}, g);
+  H.grad(defs, 'bar', [[0, '#e3ebf0'], [.18, '#fbfdfe'], [.5, '#ffffff'], [.85, '#edf3f6'], [1, '#d2dde4']]);
+  H.grad(defs, 'seal', [[0, '#5d646b'], [.25, '#3d4349'], [.75, '#2c3136'], [1, '#4a5157']]);
+  H.grad(defs, 'shine', [[0, 'rgba(255,255,255,.55)'], [.3, 'rgba(255,255,255,0)'], [1, 'rgba(255,255,255,0)']]);
+  const r = it.cap <= 10 ? 7 : 11, nx = xL - 30, sh = xL - 14;          // nozzle radius and the shoulder
+  // tip: shoulder, nozzle, and a needle on the small syringes
+  if (it.cap <= 10) { H.rect(nx - 30, -r - 3, 30, 2 * r + 6, { fill: '#2a7bbf', stroke: '#1d5a8c', 'stroke-width': 1.5, rx: 2 }, g);   // needle hub
+    H.line(nx - 30, 0, nx - 150, 0, { stroke: '#8c979e', 'stroke-width': 3 }, g);
+    H.el('path', { d: `M${nx - 150},-1.5 L${nx - 162},1.5 L${nx - 150},1.5 Z`, fill: '#8c979e' }, g); }
+  H.el('path', { d: `M${xL + 1},${top} L${sh},${top} L${nx},${-r} L${nx},${r} L${sh},${bot} L${xL + 1},${bot} Z`, fill: 'url(#bar)' }, g);
+  H.rect(xL, top, xEnd - xL, hb, { fill: 'url(#bar)' }, g);
+  // liquid: from the tip to the front edge of the seal
+  if (h > 0) {
+    H.el('path', { d: `M${nx + 1},${-r + 1} L${sh},${top + 2} L${xf},${top + 2} L${xf},${bot - 2} L${sh},${bot - 2} L${nx + 1},${r - 1} Z`, fill: it.colour, opacity: .8 }, g);
+  }
+  // plunger rod (cross-shaped, seen side on) and thumb rest
+  const tx = xf + SEAL + rodLen(it), rh = hb * .62;
+  H.rect(xf + SEAL - 2, -rh / 2, tx - xf - SEAL + 2, rh, { fill: '#f2f5f7', stroke: '#9aa8b2', 'stroke-width': 1.5 }, g);
+  H.rect(xf + SEAL - 2, -5, tx - xf - SEAL + 2, 10, { fill: '#dfe6eb', stroke: '#9aa8b2', 'stroke-width': 1 }, g);
+  H.rect(tx, -hb * .78, 14, hb * 1.56, { fill: '#f2f5f7', stroke: '#8796a1', 'stroke-width': 2, rx: 5 }, g);
+  // rubber seal: dark, two ridges; the FRONT edge (left) is the reading edge
+  H.rect(xf + 7, top + 6, SEAL - 14, hb - 12, { fill: 'url(#seal)' }, g);
+  H.rect(xf, top + 1, 9, hb - 2, { fill: 'url(#seal)', rx: 2 }, g);
+  H.rect(xf + SEAL - 9, top + 1, 9, hb - 2, { fill: 'url(#seal)', rx: 2 }, g);
+  // barrel glass shine and outline, finger flange
+  H.rect(xL, top, xEnd - xL, hb, { fill: 'url(#shine)' }, g);
+  H.el('path', { d: `M${xEnd},${top} L${sh},${top} L${nx},${-r} L${nx},${r} L${sh},${bot} L${xEnd},${bot} Z`, fill: 'none', stroke: '#7d8f9b', 'stroke-width': 2.2, 'stroke-linejoin': 'round' }, g);   // one outline: no line across the liquid
+  H.rect(xEnd, -hb * 1.05, 14, hb * 2.1, { fill: '#eef2f5', stroke: '#7d8f9b', 'stroke-width': 2, rx: 6 }, g);
+  // graduations printed in black: from the top edge of the barrel down past the middle,
+  // so they run across the seal's front edge. Numbers above the barrel.
+  const st = g100(it), nn = n100(it), mm = Math.round(it.spec.mid * 100), dx = X(it, st);
+  for (let t = 0; t <= it.cap * 100; t += st) {
+    const x = X(it, t), big = t % nn === 0, mid = !big && mm && t % mm === 0, L = hb * (big ? .8 : mid ? .68 : .58);
+    const cls = revealed ? (t === it.key ? 'hl' : t === Math.floor(it.key / nn) * nn ? 'hl0' : '') : '';
+    H.line(x, top, x, top + L, { stroke: '#fff', 'stroke-width': big ? 4 : 3, opacity: .55 }, g);    // light edge so lines show over the seal
+    H.line(x, top, x, top + L, { class: 'tick ' + cls, 'stroke-width': big ? 2 : Math.min(1.3, dx * .2 + .4) }, g);
+    if (big) H.txt(x, top - 9, numTxt(t / 100), { 'font-size': 20, 'font-weight': 700, 'text-anchor': 'middle' }, g);
+  }
+  H.txt(SP + 6 * numTxt(it.cap).length + 10, top - 9, it.print, { 'font-size': 20, 'font-weight': 700 }, g);   // printed unit: mL or cc
+  if (revealed) { const xr = X(it, it.key); H.line(xr, top - 34, xr, bot + 16, { stroke: '#c2410c', 'stroke-width': 1.8, 'stroke-dasharray': '5 4' }, g); }
+}
+function parse(raw, it) {
+  if (LEVEL === 3) return it.v ? { key: it.v } : { err: 'Draw up some liquid first: use Pull back.' };
+  raw = raw.replace(/\s*(ml|cc)$/i, '').trim();
+  if (raw.includes('/')) return H.fracAnswer(raw, 100);
+  if (!/^\d+(\.\d{1,2})?$/.test(raw)) return { err: dec(it) ? 'Use digits and one decimal place.' : 'Use digits only (whole mL).' };
+  return { key: Math.round(Number(raw) * 100) };
+}
+function hint(a, w, it) {
+  const st = g100(it), nn = n100(it), back = Math.round(SEAL / SP * it.cap * 100);
+  if (LEVEL === 3) return a > w ? 'Too much: push a little.' : 'Not enough: pull a little.';
+  if (a > w && Math.abs(a - w - back) <= 2 * st) return 'Read at the FRONT edge of the rubber seal (the edge nearest the tip), not the back edge.';
+  if (a > it.cap * 100) return 'Read at the front edge of the rubber seal, not the end of the plunger rod.';
+  if (Math.floor(a / nn) !== Math.floor(w / nn)) return `Check the last numbered line before the front edge of the seal. The numbers count up from the tip by ${numTxt(it.spec.num)} mL.`;
+  return it.spec.g === 1 ? 'The numbered line is right. Count the 1 mL lines from it to the front edge of the seal.'
+    : 'The numbered line is right. Work out what ONE line is worth (the gap between two numbers ÷ the number of spaces), then count to the front edge of the seal.';
+}
+const format = it => (LEVEL === 3 ? 'drawn up to ' : '') + show(it, it.key) + ' mL';
+function breakdown(it) {
+  const st = g100(it), nn = n100(it), base = Math.floor(it.key / nn) * nn, d = (it.key - base) / st, spaces = Math.round(nn / st);
+  const intro = `This is a ${it.cap} mL syringe${it.print === 'cc' ? ' (marked cc: 1 cc = 1 mL)' : ''}: numbers every ${numTxt(it.spec.num)} mL, with ${spaces} spaces between them, so one line is ${numTxt(it.spec.num)} ÷ ${spaces} = ${it.spec.g} mL. `;
+  return intro + (LEVEL === 3 ? 'To draw up the dose, the ' : 'The ') + `front edge of the seal is <span class="v">${d} line${d === 1 ? '' : 's'}</span> past <span class="m">${numTxt(base / 100)} mL</span> → <b>${numTxt(base / 100)} + ${d} × ${it.spec.g} = ${show(it, it.key)} mL</b>.`;
+}
+const views = [
+  { id: 'whole', label: 'Whole syringe', short: 'Whole', home: true, box: (it, n) => { const hb = it.spec.hb, right = n ? SP + 100 : thumbX(it, LEVEL === 3 ? it.cap * 100 : it.key) + 30;
+      return [it.cap <= 10 ? -230 : -90, -hb * 1.1 - 10, right, hb * 1.1 + 10]; } },
+  { id: 'seal', label: 'Seal close-up', short: 'Close-up', read: true, box: (it, n) => { const x = X(it, val(it)), hb = it.spec.hb, w = n ? 240 : 320; return [x - w / 2, -hb / 2 - 40, x + w / 2, hb / 2 + 14]; } },
+];
+function showLevel() {
+  document.getElementById('gradeChip').textContent = 'Level ' + LEVEL;
+  document.getElementById('fillGroup').classList.toggle('hidden', LEVEL !== 3);
+  document.body.classList.toggle('fillMode', LEVEL === 3);
+  document.querySelectorAll('[data-level]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.level === LEVEL)));
+  window.MLabToolSuffix = LEVELS[LEVEL].name;     // shown on My work and the certificate
+}
+let API;
+function setLevel(n) { LEVEL = n; showLevel(); try { history.replaceState(null, '', '?level=' + n); } catch (e) {} API.newRound(); }
+showLevel();
+MLab.start({ views, makeRound, noInput: () => LEVEL === 3, draw, parse, hint, format, breakdown,
+  unit: () => 'mL', keys: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '.', '⌫'],
+  setup(api) {
+    API = api;
+    document.querySelectorAll('[data-level]').forEach(b => b.onclick = () => setLevel(+b.dataset.level));
+    document.querySelectorAll('#fillGroup [data-f]').forEach(b => b.onclick = () => {     // pull back / push in = 10 lines, a little = 1 line
+      const it = api.cur(); if (it.state !== 'todo') return;
+      it.v = Math.max(0, Math.min(it.cap * 100, it.v + Number(b.dataset.f) * g100(it))); api.redraw();
+      const sb = document.querySelector('[data-view="seal"]');
+      if (sb && sb.getAttribute('aria-pressed') === 'true') api.preset('seal');   // the close-up follows the seal
+    });
+  },
+  roundDone(items, el) {      // 8 or more with no hints: offer the next level
+    const score = items.reduce((s, it) => s + it.points, 0), hints = items.some(it => it.hinted);
+    if (el.querySelector('.nextLevel') || LEVEL >= 3) return;
+    if (score >= 8 && !hints) { const b = document.createElement('button'); b.className = 'nextLevel'; b.textContent = `Go to Level ${LEVEL + 1} ▶`;
+      b.style.cssText = 'background:#16a34a;border-color:#15803d;color:#fff;font-weight:700;margin-left:6px'; b.onclick = () => setLevel(LEVEL + 1); el.append(b); }
+    else { const sp = document.createElement('span'); sp.className = 'nextLevel'; sp.textContent = ' Score 8 or more with no hints to unlock the next level.'; el.append(sp); }
+  },
+});
+</script>
+<script src="../common/menu.js?v=1"></script>
+</body>
+</html>

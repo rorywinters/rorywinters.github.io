@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<!-- MEASUREMENT LAB - DIAL THERMOMETER - V1 (levels) -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<title>Measurement Lab — Dial thermometer (V1)</title>
+<link rel="stylesheet" href="../common/lab.css?v=5">
+</head>
+<body>
+<div class="top">
+  <h1><a href="../" style="color:inherit;text-decoration:none">Measurement Lab</a></h1>
+  <select id="toolNav" class="toolnav" aria-label="Measuring tool"></select>
+  <select id="objectSel" aria-label="What is being measured"></select>
+  <span class="chip" id="gradeChip">Level 1</span>
+  <span class="spacer"></span>
+  <span class="chip" id="scoreChip">Score 0 / 10</span>
+</div>
+<main>
+  <div class="stagewrap">
+    <svg id="stage" role="img" aria-label="A round dial thermometer with a needle. Read where the needle points. Drag to move the view; scroll or pinch to zoom." xmlns="http://www.w3.org/2000/svg"></svg>
+    <div class="overlay r"><span id="zoomLbl" class="chip">×1.0</span></div>
+  </div>
+  <div class="bar">
+    <div class="group" id="views" role="group" aria-label="View"><span class="lbl">View</span></div>
+    <div class="group" role="group" aria-label="Level"><span class="lbl">Level</span><button data-level="1">1</button><button data-level="2">2</button></div>
+  </div>
+  <div class="card">
+    <div class="answer">
+      <span class="task" id="task">Object 1 of 10</span>
+      <label for="answer" style="position:absolute;left:-9999px">Your reading</label>
+      <input id="answer" autocomplete="off" inputmode="text" aria-describedby="feedback">
+      <span id="unit"></span>
+      <button id="check" class="primary">Check</button>
+      <button id="next" disabled><span class="long">Next object</span><span class="short">Next</span> ▶</button>
+      <button id="hintBtn" type="button">Hint (0 points)</button>
+      <button id="kpToggle" aria-pressed="false">Keypad</button>
+      <span id="feedback" aria-live="polite"></span>
+    </div>
+    <div id="keypad" class="keypad hidden" style="margin-top:6px"></div>
+    <div id="breakdown" class="hidden"></div>
+    <div id="summary" class="hidden" style="margin-top:6px"></div>
+    <details style="margin-top:6px">
+      <summary>How to read a dial thermometer</summary>
+      <ol style="margin:6px 0 0;padding-left:20px;line-height:1.6">
+        <li>Read where the <b>tip of the needle</b> points (<em>Needle tip</em> view). Look straight at the dial, not from the side.</li>
+        <li>The numbers go up <b>clockwise</b>. Find the last number the needle has passed.</li>
+        <li><b>Work out what one small line is worth:</b> the gap between two numbers ÷ the number of spaces. 10 °C ÷ 5 spaces = 2 °C a line.</li>
+        <li>Count the lines from that number to the needle: 60 °C + 3 lines × 2 °C = <b>66 °C</b>.</li>
+        <li><b>Level 2</b> dials have two scales: <b>°F</b> on the outside (black) and <b>°C</b> on the inside (red). Read the one the question asks for.</li>
+      </ol>
+    </details>
+  </div>
+</main>
+<footer>V1 · Dial (probe) thermometer like a Cooper kitchen/lab thermometer. Level 1: °C dial, 2 °C lines. Level 2: °F outside (2 °F lines), °C inside. The reading is never shown until you answer.</footer>
+<script src="../common/session.js?v=3"></script>
+<script src="../common/lab.js?v=13"></script>
+<script>
+// ==========================================================
+//  MEASUREMENT LAB - DIAL THERMOMETER - V1 (levels)
+//  The scale runs clockwise over 270°, from the bottom left to the
+//  bottom right. The needle reaches the outer lines (it touches them)
+//  and crosses the inner scale.
+//  Level 1: −10 to 110 °C, 2 °C lines, numbers every 10.
+//  Level 2: 0 to 220 °F outside (2 °F lines, numbers every 20) and
+//  °C inside in red (2 °C lines, numbers every 10); asks for one.
+//  Temperatures are kept in tenths of a degree.
+// ==========================================================
+// tool menu (same list as the other pages)
+document.getElementById('toolNav').innerHTML = [['ruler','Ruler · Levels 1–2'],['building-tape','Building tape · Levels 1–2'],['sewing-tape','Sewing tape · Levels 1–2'],['graduated-cylinder','Graduated cylinder · Levels 1–5'],['triple-beam-balance','Triple beam balance · Levels 1–2'],['thermometer','Thermometer · Levels 1–6'],['dial-thermometer','Dial thermometer · Levels 1–2'],['syringe','Syringe · Levels 1–3'],['measuring-cup','Measuring cup · Levels 1–3'],['vernier-caliper','Vernier caliper · Levels 1–2']]
+  .map(([f, t]) => `<option value="../${f}/"${f === 'dial-thermometer' ? ' selected' : ''}>${t}</option>`).join('') + '<option disabled>Micrometer (coming soon)</option>';
+const { H } = MLab;
+let LEVEL = Math.min(2, Math.max(1, parseInt(new URLSearchParams(location.search).get('level'), 10) || 1));
+const toC = f => (f - 32) * 5 / 9, toF = c => c * 9 / 5 + 32;
+const A0 = 135, SWEEP = 270, R = 200;               // degrees (SVG: 0 = right, clockwise)
+const C1 = { min: -10, max: 110 }, F2 = { min: 0, max: 220 };
+const THINGS = [['Ice water', 0, 4], ['Classroom air', 18, 24], ['Hot coffee', 60, 80], ['Milk for hot chocolate', 55, 70], ['Pot of soup', 75, 95],
+  ['Fridge', 2, 6], ['Bath water', 36, 42], ['Boiling water', 96, 100], ['Roast chicken (done)', 74, 82], ['Warm bread dough', 24, 30],
+  ['Tap water', 8, 15], ['Melted chocolate', 40, 48], ['Garage in March', -8, -1], ['Hot tea', 65, 85]];
+// angle for a value on a scale; Level 2 uses the °F scale for the angle and °C is placed by converting
+const ang = (it, c) => { const [lo, hi, v] = LEVEL === 1 ? [C1.min, C1.max, c] : [F2.min, F2.max, toF(c)]; return (A0 + (v - lo) / (hi - lo) * SWEEP) * Math.PI / 180; };
+const P = (a, r) => [r * Math.cos(a), r * Math.sin(a)];
+function makeRound() {
+  return H.shuffle(THINGS.filter(([, lo]) => LEVEL === 2 ? lo >= -17 : lo >= -9)).slice(0, 10).map(([name, lo, hi]) => {
+    if (LEVEL === 2 && Math.random() < .5) { const f = 2 * Math.round(toF(H.rnd(lo, hi)) / 2);
+      return { name, unit: 'F', key: f * 10, ck: toC(f) * 10, ask: 'temperature in <b>°F</b> (outer scale, where the needle points)' }; }
+    const c = 2 * Math.round(H.rnd(lo, hi) / 2);
+    return { name, unit: 'C', key: c * 10, ck: c * 10, ask: LEVEL === 2 ? 'temperature in <b>°C</b> (inner red scale, where the needle points)' : 'temperature in °C (where the needle points)' };
+  });
+}
+function draw(g, it, revealed) {
+  // case, dial face, stem
+  H.rect(-14, R + 20, 28, 260, { fill: '#c8ced3', stroke: '#6b747b' }, g);
+  H.el('circle', { cx: 0, cy: 0, r: R + 26, fill: '#d6dbdf', stroke: '#6b747b', 'stroke-width': 4 }, g);
+  H.el('circle', { cx: 0, cy: 0, r: R + 6, fill: '#fbfcfd', stroke: '#9aa3a9', 'stroke-width': 1.5 }, g);
+  const outer = LEVEL === 1 ? { lo: C1.min, hi: C1.max, g: 2, num: 10, mid: 0, toAng: v => ang(it, v), col: '#1b2a35', u: 'C' }
+                            : { lo: F2.min, hi: F2.max, g: 2, num: 20, mid: 10, toAng: v => ang(it, toC(v)), col: '#1b2a35', u: 'F' };
+  // outer scale: lines from the rim inward; the needle tip reaches them
+  for (let v = outer.lo; v <= outer.hi; v += outer.g) {
+    const a = outer.toAng(v), big = v % outer.num === 0, mid = !big && outer.mid && v % outer.mid === 0, L = big ? 26 : mid ? 18 : 11;
+    const want = it.unit === outer.u, cls = revealed && want ? (v * 10 === it.key ? 'hl' : v === Math.floor(it.key / (outer.num * 10)) * outer.num ? 'hl0' : '') : '';
+    const [x1, y1] = P(a, R), [x2, y2] = P(a, R - L);
+    H.line(x1, y1, x2, y2, { class: 'tick ' + cls, 'stroke-width': big ? 2.2 : 1.2 }, g);
+    if (big) { const [tx, ty] = P(a, R - 44); H.txt(tx, ty + 6, String(v), { 'font-size': 18, 'font-weight': 700, 'text-anchor': 'middle', fill: outer.col }, g); }
+  }
+  H.txt(0, -R * .42, '°' + outer.u, { 'font-size': 18, 'font-weight': 700, 'text-anchor': 'middle' }, g);
+  // inner red °C scale (Level 2)
+  if (LEVEL === 2) {
+    for (let c = -16; c <= 104; c += 2) {
+      const a = ang(it, c), big = c % 10 === 0, L = big ? 16 : 9, r0 = R - 66;
+      const cls = revealed && it.unit === 'C' ? (c * 10 === it.key ? 'hl' : c === Math.floor(it.key / 100) * 10 ? 'hl0' : '') : '';
+      const [x1, y1] = P(a, r0), [x2, y2] = P(a, r0 - L);
+      H.line(x1, y1, x2, y2, Object.assign({ class: 'tick ' + cls, 'stroke-width': big ? 1.8 : 1 }, cls ? {} : { style: 'stroke:#c62828' }), g);
+      if (big) { const [tx, ty] = P(a, r0 - 32); H.txt(tx, ty + 5, String(c), { 'font-size': 13, 'font-weight': 700, 'text-anchor': 'middle', fill: '#c62828' }, g); }
+    }
+    H.txt(0, -R * .2, '°C', { 'font-size': 14, 'font-weight': 700, 'text-anchor': 'middle', fill: '#c62828' }, g);
+  }
+  // needle: from the centre to the outer lines
+  const a = ang(it, it.ck / 10), [nx, ny] = P(a, R - 4), [bx, by] = P(a + Math.PI, 30);
+  H.line(bx, by, nx, ny, { stroke: '#1f2326', 'stroke-width': 4, 'stroke-linecap': 'round' }, g);
+  H.el('path', { d: `M${nx},${ny} L${P(a - .04, R - 34).join(',')} L${P(a + .04, R - 34).join(',')} Z`, fill: '#1f2326' }, g);
+  H.el('circle', { cx: 0, cy: 0, r: 12, fill: '#1f2326' }, g);
+  if (revealed) { const [ex, ey] = P(a, R + 22); H.line(0, 0, ex, ey, { stroke: '#c2410c', 'stroke-width': 1.6, 'stroke-dasharray': '4 3' }, g); }
+}
+function parse(raw) {
+  raw = raw.replace(/[−–]/g, '-').replace(/\s+/g, '').replace(/°?[cf]$/i, '');
+  if (raw.includes('/')) return H.fracAnswer(raw, 10);
+  if (!/^-?\d+(\.\d)?$/.test(raw)) return { err: 'Use digits only, for example 66 (a minus sign for below zero: -6)' };
+  return { key: Math.round(Number(raw) * 10) };
+}
+function hint(a, w, it) {
+  if (LEVEL === 2) { const other = it.unit === 'F' ? Math.round(it.ck) : Math.round(toF(it.key / 10) * 10);
+    if (Math.abs(a - other) <= 30) return `That is the reading on the other scale. This question asks for °${it.unit}: use the ${it.unit === 'F' ? 'OUTER black' : 'INNER red'} numbers.`; }
+  const num = it.unit === 'F' ? 20 : 10;
+  if (Math.floor(a / (num * 10)) !== Math.floor(w / (num * 10))) return `Check the last number the needle has passed (the numbers go up clockwise by ${num}).`;
+  return `The number is right. Each small line is 2 °${it.unit}: count the lines from that number to the needle tip.`;
+}
+const format = it => String(it.key / 10).replace('-', '−') + ' °' + it.unit;
+function breakdown(it) {
+  const num = it.unit === 'F' ? 20 : 10, base = Math.floor(it.key / (num * 10)) * num, d = (it.key / 10 - base) / 2;
+  const side = LEVEL === 2 ? (it.unit === 'F' ? 'On the outer (°F) scale: ' : 'On the inner red (°C) scale: ') : '';
+  return `${side}numbers every ${num} °${it.unit}, small lines every 2 °${it.unit}. The needle is <span class="v">${d} line${d === 1 ? '' : 's'}</span> past <span class="m">${String(base).replace('-', '−')} °${it.unit}</span> → <b>${String(base).replace('-', '−')} + ${d} × 2 = ${format(it)}</b>.`;
+}
+const views = [
+  { id: 'whole', label: 'Whole thermometer', short: 'Whole', home: true, box: () => [-R - 60, -R - 60, R + 60, R + 70] },
+  { id: 'tip', label: 'Needle tip', short: 'Needle tip', read: true, box: (it, n) => { const [x, y] = P(ang(it, it.ck / 10), R - 30), w = n ? 150 : 210; return [x - w / 2, y - w / 2, x + w / 2, y + w / 2]; } },
+];
+function showLevel() {
+  document.getElementById('gradeChip').textContent = 'Level ' + LEVEL;
+  document.querySelectorAll('[data-level]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.level === LEVEL)));
+  window.MLabToolSuffix = LEVEL === 2 ? 'Level 2 · °F outside, °C inside' : 'Level 1 · °C dial';
+}
+let API;
+function setLevel(n) { LEVEL = n; showLevel(); try { history.replaceState(null, '', '?level=' + n); } catch (e) {} API.newRound(); }
+showLevel();
+MLab.start({ views, makeRound, draw, parse, hint, format, breakdown,
+  unit: it => '°' + it.unit, inputmode: 'text', keys: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '-', '⌫'],
+  setup(api) { API = api; document.querySelectorAll('[data-level]').forEach(b => b.onclick = () => setLevel(+b.dataset.level)); },
+  roundDone(items, el) {
+    const score = items.reduce((s, it) => s + it.points, 0), hints = items.some(it => it.hinted);
+    if (el.querySelector('.nextLevel') || LEVEL >= 2) return;
+    if (score >= 8 && !hints) { const b = document.createElement('button'); b.className = 'nextLevel'; b.textContent = 'Go to Level 2 ▶';
+      b.style.cssText = 'background:#16a34a;border-color:#15803d;color:#fff;font-weight:700;margin-left:6px'; b.onclick = () => setLevel(2); el.append(b); }
+    else { const sp = document.createElement('span'); sp.className = 'nextLevel'; sp.textContent = ' Score 8 or more with no hints to unlock Level 2.'; el.append(sp); }
+  },
+});
+</script>
+<script src="../common/menu.js?v=1"></script>
+</body>
+</html>

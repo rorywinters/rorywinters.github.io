@@ -45,7 +45,7 @@ const H = {
   // "37 3/8", "37-3/8", "3/8", "37", "37.375", 3' 1 3/8"  -> inches (number) or null
   // a fraction typed where a decimal is wanted: value × scale must be a whole number of units
   fracAnswer(raw, scale) {
-    const v = H.parseIn(raw); if (v === null) return { err: 'Write it as a decimal, for example 12.4' };
+    const v = H.parseIn(raw); if (v === null) return { err: 'Write it as a decimal (digits and a decimal point).' };
     const k = v * scale; return { key: Math.abs(k - Math.round(k)) < 1e-6 ? Math.round(k) : -1, fmt: 'fraction' };
   },
   parseIn(raw) {
@@ -178,7 +178,7 @@ function start(T) {
     if (p.err) return setFeedback(p.err, 'bad');
     const wantNow = T.key ? T.key(it) : it.key;
     if (p.fmt && p.key === wantNow) {           // right value, wrong format
-      const how = p.fmt === 'decimal' ? 'as a fraction of an inch, not a decimal' : 'as a decimal, not a fraction';
+      const how = T.fmtHow ? T.fmtHow(p.fmt, it) : p.fmt === 'decimal' ? 'as a fraction, not a decimal' : 'as a decimal, not a fraction';   // tools can word this themselves
       if (!it.fmtWarned) { it.fmtWarned = true; return setFeedback(`Right value, wrong format. Write it ${how}. Try again.`, 'bad'); }
       it.tries++; it.points = it.hinted ? 0 : 0.5; it.state = 'done';
       setFeedback(`Right value, but still not in the right format: ½ point. Written correctly: ${T.format(it)}.`, 'bad');
@@ -213,6 +213,14 @@ function start(T) {
     setFeedback('Hint: here is how to read it. You can still answer, but this object now scores 0.', '');
   }
   if ($('hintBtn')) { $('hintBtn').onclick = useHint; $('hintBtn').title = 'Shows how to read it. Using a hint means 0 points for this object.'; }
+  // tools split over two pages (window.MLabNext): 8+ with no hints offers the next level
+  function offerNext(items, el) {
+    const N = window.MLabNext; if (!N || el.querySelector('.nextLevel')) return;
+    const score = items.reduce((a, x) => a + x.points, 0), hints = items.some(x => x.hinted);
+    if (score >= 8 && !hints) { const b = document.createElement('button'); b.className = 'nextLevel'; b.textContent = N.label;
+      b.style.cssText = 'background:#16a34a;border-color:#15803d;color:#fff;font-weight:700;margin-left:6px'; b.onclick = () => { location.href = N.url; }; el.append(b); }
+    else { const t = document.createElement('span'); t.className = 'nextLevel'; t.textContent = ' Score 8 or more with no hints to unlock the next level.'; el.append(t); }
+  }
   function finish(it) {
     if (T.align) it.off = 0;   // answer shown with the object on 0
     S.revealed = true; $('check').disabled = true; $('next').disabled = false;
@@ -232,6 +240,7 @@ function start(T) {
     $('again').onclick = newRound;
     if (window.MLabSession) MLabSession.roundDone(R.items, $('summary'));   // log it for the certificate
     if (T.roundDone) T.roundDone(R.items, $('summary'));   // e.g. offer the next level
+    offerNext(R.items, $('summary'));
   }
   $('check').onclick = check;
   // Enter checks the answer; Enter again (once the object is finished) goes to the next object

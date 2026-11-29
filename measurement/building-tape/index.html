@@ -12,22 +12,20 @@
 <div class="top">
   <h1><a href="../" style="color:inherit;text-decoration:none">Measurement Lab</a></h1>
   <select id="toolNav" class="toolnav" aria-label="Measuring tool">
-    <option value="../ruler/">Ruler · cm and inches (Gr 7–8)</option>
-    <option value="../building-tape/" selected>Building tape measure (Gr 7–8)</option>
-    <option value="../sewing-tape/">Sewing tape measure (Gr 7–8)</option>
+    <option value="../ruler/">Ruler · Levels 1–2</option>
+    <option value="../building-tape/" selected>Building tape · Levels 1–2</option>
+    <option value="../sewing-tape/">Sewing tape · Levels 1–2</option>
     <option value="../graduated-cylinder/">Graduated cylinder · Levels 1–5</option>
     <option value="../triple-beam-balance/">Triple beam balance · Levels 1–2</option>
     <option value="../thermometer/">Thermometer · Levels 1–6</option>
-    <option value="../ruler-9-10/">Ruler · mm and 1/16 in (Gr 9–10)</option>
-    <option value="../building-tape-9-10/">Building tape · feet and inches (Gr 9–10)</option>
-    <option value="../sewing-tape-9-10/">Sewing tape · inches (Gr 9–10)</option>
-    <option value="../vernier-caliper/">Vernier caliper · 0.1 mm (Gr 9)</option>
-    <option value="../vernier-caliper-002/">Vernier caliper · 0.02 mm (Gr 9–10)</option>
-    <option disabled>Vernier caliper · 0.001 in (coming soon)</option>
+    <option value="../dial-thermometer/">Dial thermometer · Levels 1–2</option>
+    <option value="../syringe/">Syringe · Levels 1–3</option>
+    <option value="../measuring-cup/">Measuring cup · Levels 1–3</option>
+    <option value="../vernier-caliper/">Vernier caliper · Levels 1–2</option>
     <option disabled>Micrometer (coming soon)</option>
   </select>
   <select id="objectSel" aria-label="Object to measure"></select>
-  <span class="chip" id="gradeChip">Grade 7–8</span>
+  <span class="chip" id="gradeChip">Level 1</span>
   <span class="spacer"></span>
   <span class="chip" id="scoreChip">Score 0 / 10</span>
 </div>
@@ -38,6 +36,7 @@
   </div>
   <div class="bar">
     <div class="group" id="views" role="group" aria-label="View"><span class="lbl">View</span></div>
+    <div class="group" role="group" aria-label="Level"><span class="lbl">Level</span><button type="button" aria-pressed="true" onclick="location.href='../building-tape/'">1</button><button type="button" aria-pressed="false" onclick="location.href='../building-tape-9-10/'">2</button></div>
 
   </div>
   <div class="card">
@@ -68,21 +67,22 @@
     </details>
   </div>
 </main>
-<footer>V4 · Imperial construction tape (25 ft). Grade 7–8: inches to the nearest 1/8 in. The reading is never shown until you answer.</footer>
+<footer>V4 · Imperial construction tape (25 ft). Level 1: inches to the nearest 1/8 in. The reading is never shown until you answer.</footer>
+<script>window.MLabToolSuffix = 'Level 1 · inches to 1/8 in'; window.MLabNext = { url: '../building-tape-9-10/', label: 'Go to Level 2 ▶' };</script>
 <script src="../common/session.js?v=3"></script>
-<script src="../common/lab.js?v=12"></script>
+<script src="../common/lab.js?v=13"></script>
 <script>window.ML_LEVEL = '7-8';</script>
 <script>
 // ==========================================================
-//  MEASUREMENT LAB - BUILDING TAPE MEASURE - V4, grade 7–8
+//  MEASUREMENT LAB - BUILDING TAPE MEASURE - V4, Level 1
 //  Imperial construction tape: 1/16 in lines, red boxes every
 //  16 in (stud spacing), red "F" foot marks every 12 in.
 //  Hook goes over the left end; read at the right end.
 //  V3: 3 objects in 10 sit a little away from the hook. Check at
 //  "Hook (0) end", then "Line up at 0" pushes the object to the hook.
 //  V4: buttons Hook (0) end | Whole tape | Reading point (opens on Whole).
-//  Grade 7–8: answer in inches to the nearest 1/8 in.
-//  Grade 9–10 (ML_LEVEL = '9-10'): to the nearest 1/16 in,
+//  Level 1: answer in inches to the nearest 1/8 in.
+//  Level 2 (ML_LEVEL = '9-10'): to the nearest 1/16 in,
 //  longer pieces (up to 15 ft), answer in feet and inches.
 // ==========================================================
 const HI = window.ML_LEVEL === '9-10';
@@ -179,5 +179,6 @@ MLab.start({ views, makeRound, draw, align: true,
   keys: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', ' ', '/', "'", '⌫'] });
 
 </script>
+<script src="../common/menu.js?v=1"></script>
 </body>
 </html>

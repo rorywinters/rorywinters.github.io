@@ -1,0 +1,605 @@
+<!doctype html>
+<!-- MEASUREMENT LAB - MICROMETER - V1 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Measurement Lab — Micrometer (V1)</title>
+<style>
+:root{--ink:#14232f;--muted:#5a6b78;--line:#d3dde5;--bg:#eef3f7;--accent:#0f6aa6;--good:#13784a;--bad:#a2421a;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{min-height:100vh;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:8px 12px;padding:6px 12px;background:#fff;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.top h1{font-size:1rem;margin:0;white-space:nowrap}
+.chip{font-size:.78rem;padding:3px 9px;border-radius:999px;background:#e6eef5;color:#2b4456;white-space:nowrap}
+.spacer{flex:1}
+select,input,button{font:inherit;color:inherit}
+select,button{border:1px solid #b4c4d0;background:#fff;border-radius:8px;padding:5px 10px;cursor:pointer;min-height:36px}
+select{max-width:100%}
+button:hover{background:#f2f7fb}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button.primary:hover{background:#0c5a8e}
+#hintBtn{border-color:#c2410c;color:#9a3412;background:#fff7ed}
+#hintBtn:hover:not(:disabled){background:#ffedd5}
+@media (max-width:640px){#hintBtn{order:2}}
+#next:not(:disabled){background:#16a34a;border-color:#15803d;color:#fff;font-weight:700;box-shadow:0 0 0 3px #bbf7d0}
+#next:not(:disabled):hover{background:#15803d}
+@media (max-width:640px){
+  .answer{gap:6px}
+  .answer .task{flex-basis:100%}
+  #answer{width:5.6em;flex:0 1 5.6em;min-width:0}
+  #kpToggle{order:2}
+  #feedback{order:3}
+}
+button[aria-pressed=true]{background:#d9ecfa;border-color:#3d8fc4;font-weight:600}
+button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid #f0b429;outline-offset:2px}
+main{flex:1;display:flex;flex-direction:column;gap:8px;padding:8px 12px 12px;max-width:1400px;width:100%;margin:0 auto}
+.stagewrap{position:relative;background:linear-gradient(#fbfdff,#e7eff5);border:1px solid var(--line);border-radius:10px;overflow:hidden;height:clamp(230px,52vh,620px)}
+#stage{width:100%;height:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+#stage.panning{cursor:grabbing}
+#thimble{cursor:ns-resize;outline:none}
+#thimble:focus-visible .thbody{stroke:#f0b429;stroke-width:4}
+.overlay{position:absolute;top:8px;display:flex;gap:6px;pointer-events:none}
+.overlay.l{left:8px}.overlay.r{right:8px}
+.status{font-size:.82rem;font-weight:600;padding:4px 10px;border-radius:999px;background:#fff3d6;color:#7a4b00;border:1px solid #f0d79a}
+.status.touch{background:#dcf5e7;color:#0f5c37;border-color:#9fd8b6}
+.bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.group{display:flex;gap:4px;align-items:center;padding:3px;border:1px solid var(--line);border-radius:10px;background:#fff;flex-wrap:wrap}
+.group .lbl{font-size:.75rem;color:var(--muted);padding:0 4px;text-transform:uppercase;letter-spacing:.04em}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.answer{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.task{font-weight:600}
+.task small{font-weight:400;color:var(--muted)}
+#answer{width:7em;font-size:1.15rem;padding:5px 8px;border:1px solid #9fb2c0;border-radius:8px;text-align:right;min-height:38px}
+#feedback{font-weight:600;min-height:1.3em;flex-basis:100%}
+#feedback.good{color:var(--good)}#feedback.bad{color:var(--bad)}
+.keypad{display:grid;grid-template-columns:repeat(6,minmax(40px,56px));gap:4px}
+.keypad button{padding:6px 0;font-size:1.05rem}
+#breakdown{margin-top:6px;padding:8px 10px;border-radius:8px;background:#f4f8fb;border:1px dashed #b9cad6;line-height:1.55}
+#breakdown .v{color:#c2410c;font-weight:700}#breakdown .m{color:var(--accent);font-weight:700}
+details{font-size:.92rem;color:#2b4456}
+details summary{cursor:pointer;font-weight:600}
+.hidden{display:none!important}
+.tick{stroke:#1b2a35}
+.hl{stroke:#c2410c!important;stroke-width:2.4!important}
+.hl0{stroke:#0f6aa6!important;stroke-width:2.4!important}
+.contactface{stroke:transparent;stroke-width:3}
+.touching .contactface{stroke:#16a34a}
+footer{font-size:.78rem;color:var(--muted);padding:0 12px 10px;max-width:1400px;margin:0 auto;width:100%}
+.short{display:none}
+@media (max-width:640px){
+  .top{padding:5px 6px;gap:5px}
+  .top h1{font-size:.9rem;flex-basis:100%}
+  .top select{flex:1;min-width:0;font-size:.85rem;padding:4px 6px}
+  #gradeChip{display:none}
+  main{padding:6px;gap:6px}
+  .stagewrap{height:clamp(170px,30vh,320px)}
+  .bar{gap:4px}
+  .group{flex-wrap:nowrap;width:100%;justify-content:space-between}
+  .group button{padding:4px 7px;flex:1}
+  .long{display:none}.short{display:inline}
+  .keypad{grid-template-columns:repeat(6,1fr);width:100%}
+  .group .lbl{display:none}
+  .task small{display:block}
+}
+</style>
+</head>
+<body>
+<div class="top">
+  <h1><a href="../" style="color:inherit;text-decoration:none">Measurement Lab</a></h1>
+  <select id="toolNav" aria-label="Measuring tool" onchange="location.href=this.value"></select>
+  <select id="objectSel" aria-label="Object to measure"></select>
+  <span class="chip" id="gradeChip">Level 1</span>
+  <span class="spacer"></span>
+  <span class="chip" id="scoreChip">Score 0 / 10</span>
+</div>
+
+<main>
+  <div class="stagewrap">
+    <svg id="stage" role="application" aria-label="Outside micrometer. Anvil on the left, spindle and thimble on the right. Turn the thimble with the buttons, by dragging it up or down, or with the arrow keys when it is focused. Drag the background to move the view; scroll or pinch to zoom." xmlns="http://www.w3.org/2000/svg"></svg>
+    <div class="overlay l"><span id="status" class="status" aria-live="polite">Spindle open</span></div>
+    <div class="overlay r"><span id="zoomLbl" class="chip">×1.0</span></div>
+  </div>
+
+  <div class="bar">
+    <div class="group" role="group" aria-label="View">
+      <span class="lbl">View</span>
+      <button data-view="whole" aria-pressed="true"><span class="long">Whole micrometer</span><span class="short">Whole</span></button>
+      <button data-view="jaws" aria-pressed="false"><span class="long">Anvil &amp; object</span><span class="short">Object</span></button>
+      <button data-view="scale" aria-pressed="false"><span class="long">Scale close-up</span><span class="short">Scale</span></button>
+      <button id="zoomOut" aria-label="Zoom out">−</button>
+      <button id="zoomIn" aria-label="Zoom in">+</button>
+    </div>
+    <div class="group" role="group" aria-label="Level"><span class="lbl">Level</span><button type="button" data-level="1">1</button><button type="button" data-level="2">2</button></div>
+    <div class="group" role="group" aria-label="Turn the thimble">
+      <span class="lbl">Thimble</span>
+      <button data-move="-turn" id="mvCT">◀◀<span class="long"> Close</span></button>
+      <button data-move="-1" id="mvCL">◀</button>
+      <button data-move="1" id="mvOL">▶</button>
+      <button data-move="turn" id="mvOT"><span class="long">Open </span>▶▶</button>
+      <button id="contactBtn"><span class="long">Close onto object (ratchet)</span><span class="short">Ratchet</span></button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="answer">
+      <span class="task" id="task">Object 1 of 10</span>
+      <label for="answer" id="answerLbl" style="position:absolute;left:-9999px">Your reading</label>
+      <input id="answer" autocomplete="off" inputmode="decimal" placeholder="Reading" aria-describedby="feedback">
+      <span id="unitLbl">mm</span>
+      <button id="check" class="primary">Check</button>
+      <button id="next" disabled><span class="long">Next object</span><span class="short">Next</span> ▶</button>
+      <button id="hintBtn" type="button">Hint (0 points)</button>
+      <button id="kpToggle" aria-pressed="false">Keypad</button>
+      <span id="feedback" aria-live="polite"></span>
+    </div>
+    <div id="keypad" class="keypad hidden" style="margin-top:6px"></div>
+    <div id="breakdown" class="hidden"></div>
+    <div id="summary" class="hidden" style="margin-top:6px"></div>
+    <details style="margin-top:6px" id="help1">
+      <summary>How to read a metric micrometer (0.01 mm)</summary>
+      <ol style="margin:6px 0 0;padding-left:20px;line-height:1.6">
+        <li>Turn the thimble until the spindle just touches the object. Finish with the <b>ratchet</b> so you don't squeeze too hard.</li>
+        <li>Open <em>Scale close-up</em>. On the sleeve, find the <b>last whole-millimetre line</b> showing to the left of the thimble edge (lines <b>above</b> the long datum line, numbered every 5 mm).</li>
+        <li>Look <b>below</b> the datum line. If a <b>half-millimetre line</b> is showing past that whole-millimetre line, add <b>0.5 mm</b>.</li>
+        <li>Find the thimble line that lines up with the datum line. Each thimble line is <b>0.01 mm</b> (50 lines = one turn = 0.5 mm).</li>
+        <li>Add them: sleeve + thimble. For example 7.5 mm + line 23 (0.23 mm) = <b>7.73 mm</b>. Always give two decimal places.</li>
+      </ol>
+      <p style="margin:6px 0 0">Careful: if the thimble reads in the high 40s, the half-millimetre line may be <em>almost</em> showing but not yet past the edge. Only count lines you can really see.</p>
+    </details>
+    <details style="margin-top:6px" id="help2">
+      <summary>How to read an inch micrometer (0.001 in)</summary>
+      <ol style="margin:6px 0 0;padding-left:20px;line-height:1.6">
+        <li>Turn the thimble until the spindle just touches the object. Finish with the <b>ratchet</b>.</li>
+        <li>Open <em>Scale close-up</em>. Find the <b>last number</b> showing on the sleeve to the left of the thimble edge. Each number is <b>0.100 in</b> (3 means 0.300 in).</li>
+        <li>Count the <b>small lines</b> showing past that number. Each one is <b>0.025 in</b> (there are 3 between numbers).</li>
+        <li>Find the thimble line that lines up with the datum line. Each thimble line is <b>0.001 in</b> (25 lines = one turn = 0.025 in).</li>
+        <li>Add all three: e.g. 0.300 + 2 × 0.025 + 0.013 = <b>0.363 in</b>. Always give three decimal places.</li>
+      </ol>
+    </details>
+  </div>
+</main>
+<footer id="foot">V1 · Outside micrometer. Level 1: metric 0–25 mm, reads to 0.01 mm. Level 2: inch 0–1 in, reads to 0.001 in. The spindle opening is never shown as a number until you answer.</footer>
+
+<script>
+// ---- level, tool menu, session info (set before session.js loads) ----
+window.MLabLevel = Math.min(2, Math.max(1, parseInt(new URLSearchParams(location.search).get('level'), 10) || 1));
+document.getElementById('toolNav').innerHTML = [['ruler','Ruler · Levels 1–2'],['building-tape','Building tape · Levels 1–2'],['sewing-tape','Sewing tape · Levels 1–2'],['graduated-cylinder','Graduated cylinder · Levels 1–5'],['triple-beam-balance','Triple beam balance · Levels 1–2'],['thermometer','Thermometer · Levels 1–6'],['dial-thermometer','Dial thermometer · Levels 1–2'],['syringe','Syringe · Levels 1–3'],['measuring-cup','Measuring cup · Levels 1–3'],['micrometer','Micrometer · Levels 1–2'],['vernier-caliper','Vernier caliper · Levels 1–2']]
+  .map(([f, t]) => `<option value="../${f}/"${f === 'micrometer' ? ' selected' : ''}>${t}</option>`).join('');
+window.MLabToolSuffix = window.MLabLevel === 2 ? 'Level 2 · inch 0.001 in' : 'Level 1 · metric 0.01 mm';
+if (window.MLabLevel === 1) window.MLabNext = { url: '?level=2', label: 'Go to Level 2 ▶' };
+</script>
+<script src="../common/session.js?v=3"></script>
+<script>
+// ==========================================================
+//  MEASUREMENT LAB - MICROMETER - V1
+//  Outside micrometer. Anvil face at world x = 0; the spindle face
+//  is at x = open × u. The thimble edge moves with the spindle and
+//  sits right on the sleeve's lines; the thimble's lines start at
+//  that edge and meet the sleeve's datum line (graduations touch
+//  what is read). All positions are kept as whole counts:
+//  Level 1 counts 0.01 mm (50 per turn), Level 2 counts 0.001 in
+//  (25 per turn). Reading only allowed with the spindle touching.
+// ==========================================================
+'use strict';
+(() => {
+const LEVEL = window.MLabLevel;
+const CFG = LEVEL === 1
+  ? { unit:'mm', unitName:'millimetres', dp:2, cntPer:100, pitch:50, N:50, u:0.2, max:2500, extra:[60,400], bad:[0,1,2,48,49], label:['0–25 mm','0.01 mm'] }
+  : { unit:'in', unitName:'inches',      dp:3, cntPer:1000, pitch:25, N:25, u:0.5, max:1000, extra:[25,160], bad:[0,1,24],     label:['0–1 in','0.001 in'] };
+// ---------- Geometry (world units; L1: 20 per mm, L2: 500 per inch) ----------
+const S0 = 680;          // sleeve zero line = thimble edge when closed
+const RS = 90, RT = 115, BEV = 14, RSP = 65; // sleeve radius, thimble radius, bevel length, spindle radius
+const NS = 'http://www.w3.org/2000/svg';
+const $ = id => document.getElementById(id);
+function el(tag, attrs, parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+function txt(x,y,s,attrs,parent){const t=el('text',Object.assign({x,y,'font-family':'Arial, Helvetica, sans-serif',fill:'#1b2a35'},attrs),parent);t.textContent=s;return t}
+const fmt = c => (c / CFG.cntPer).toFixed(CFG.dp);
+
+const svg = $('stage');
+const S = { open: 300, size: 200, revealed: false };
+
+// ---------- Static drawing ----------
+const defs = el('defs',{},svg);
+function grad(id, stops, vertical=true, radial=false){
+  const g = el(radial?'radialGradient':'linearGradient', radial?{id,cx:'35%',cy:'30%',r:'75%'}:(vertical?{id,x1:0,y1:0,x2:0,y2:1}:{id,x1:0,y1:0,x2:1,y2:0}), defs);
+  stops.forEach(([o,c])=>el('stop',{offset:o,'stop-color':c},g));
+}
+grad('gFrame',[[0,'#8c949b'],[.45,'#6e777f'],[1,'#4f575e']]);
+grad('gChrome',[[0,'#f4f7f9'],[.3,'#dde4e9'],[.55,'#b5c0c8'],[.8,'#e7ecef'],[1,'#98a5ae']]);
+grad('gSleeve',[[0,'#e9eef1'],[.25,'#fbfcfd'],[.6,'#d6dde2'],[1,'#aab6be']]);
+grad('gThim',[[0,'#9aa6ae'],[.2,'#dfe6ea'],[.45,'#f6f8fa'],[.75,'#c9d2d8'],[1,'#87949d']]);
+grad('gSteelV',[[0,'#8795a0'],[.3,'#e3e9ed'],[.7,'#c3ccd3'],[1,'#7d8b96']],false);
+grad('gSteel',[[0,'#f2f5f7'],[.6,'#bcc7cf'],[1,'#8e9ca7']],true,true);
+grad('gCopper',[[0,'#7a3d16'],[.35,'#e8a06b'],[.6,'#c8763f'],[1,'#7a3d16']],false);
+grad('gGoldV',[[0,'#8a6a1f'],[.35,'#f3d684'],[.7,'#d1a94a'],[1,'#8a6a1f']],false);
+grad('gNickel',[[0,'#8e979e'],[.4,'#e8ecef'],[1,'#9aa4ab']],false);
+grad('gFil',[[0,'#b2470c'],[.4,'#ffa45c'],[.7,'#f97316'],[1,'#b2470c']],false);
+grad('gBlack',[[0,'#1d2226'],[.4,'#5b646b'],[1,'#1d2226']],false);
+grad('gBatt',[[0,'#0d4f2e'],[.4,'#38b26e'],[1,'#0d4f2e']],false);
+
+const world = el('g',{},svg);
+// U-shaped frame (anvil post on the left, spindle hub on the right)
+el('path',{d:'M-190,-120 H-40 V170 Q-40,300 110,300 H400 Q520,300 520,170 V-120 H660 V250 Q660,470 420,470 H110 Q-190,470 -190,250 Z',
+  fill:'url(#gFrame)',stroke:'#3a4148','stroke-width':3,'stroke-linejoin':'round'},world);
+txt(240,390,CFG.label[0],{'font-size':30,'font-weight':700,'text-anchor':'middle',fill:'#eef2f4'},world);
+txt(240,428,CFG.label[1],{'font-size':24,'text-anchor':'middle',fill:'#dfe5e9'},world);
+// anvil (fixed); its face is at x = 0
+el('rect',{x:-44,y:-RSP,width:44,height:2*RSP,fill:'url(#gChrome)',stroke:'#5d6a74','stroke-width':2},world);
+el('line',{class:'contactface',x1:-1.5,y1:-RSP+4,x2:-1.5,y2:RSP-4},world);
+
+const objG = el('g',{'pointer-events':'none'},world);
+// spindle (moves); face at x = open*u
+const spindle = el('rect',{y:-RSP,height:2*RSP,fill:'url(#gChrome)',stroke:'#5d6a74','stroke-width':2},world);
+const spFace = el('line',{class:'contactface',y1:-RSP+4,y2:RSP-4},world);
+// hub and lock lever (over the spindle)
+el('rect',{x:516,y:-120,width:148,height:240,rx:8,fill:'url(#gFrame)',stroke:'#3a4148','stroke-width':3},world);
+el('rect',{x:560,y:-170,width:40,height:52,rx:8,fill:'#2f363c',stroke:'#1f2427','stroke-width':2},world);
+// sleeve (barrel)
+const SLEEVE_END = S0 + CFG.max*CFG.u + 70;
+el('rect',{x:660,y:-RS,width:SLEEVE_END-660,height:2*RS,fill:'url(#gSleeve)',stroke:'#7a8792','stroke-width':2},world);
+const sleeveG = el('g',{},world);
+el('line',{class:'tick',x1:S0-20,y1:0,x2:SLEEVE_END,y2:0,'stroke-width':1.6},sleeveG);   // datum line
+const sTicks = [];   // {cnt, el, main, half}
+if (LEVEL === 1) {
+  for (let i = 0; i <= 25; i++) {
+    const x = S0 + i*100*CFG.u, L = i%5===0 ? 30 : 21;
+    sTicks.push({cnt:i*100, main:true, el:el('line',{class:'tick',x1:x,y1:0,x2:x,y2:-L,'stroke-width':1.5},sleeveG)});
+    if (i%5===0) txt(x,-37,String(i),{'font-size':17,'font-weight':700,'text-anchor':'middle'},sleeveG);
+    if (i<25) { const xh = x + 50*CFG.u;
+      sTicks.push({cnt:i*100+50, half:true, el:el('line',{class:'tick',x1:xh,y1:0,x2:xh,y2:21,'stroke-width':1.5},sleeveG)}); }
+  }
+} else {
+  for (let k = 0; k <= 40; k++) {
+    const x = S0 + k*25*CFG.u, big = k%4===0, L = big ? 30 : 19;
+    sTicks.push({cnt:k*25, main:big, el:el('line',{class:'tick',x1:x,y1:0,x2:x,y2:-L,'stroke-width':1.4},sleeveG)});
+    if (big) txt(x,-37,String((k/4)%10),{'font-size':17,'font-weight':700,'text-anchor':'middle'},sleeveG);
+  }
+}
+// thimble + ratchet: one group, local x = 0 is the thimble's front edge
+const thimble = el('g',{id:'thimble',tabindex:0,role:'slider','aria-label':'Thimble. Up arrow opens one line, down arrow closes one line; Page Up / Page Down turn it a whole turn.','aria-valuetext':'reading hidden'},world);
+el('rect',{x:420,y:-72,width:110,height:144,rx:10,fill:'url(#gThim)',stroke:'#5d6a74','stroke-width':2},thimble);     // ratchet
+for (let k=0;k<12;k++) el('line',{x1:432+k*8.5,y1:-64,x2:432+k*8.5,y2:64,stroke:'#7a8792','stroke-width':1.4},thimble);
+el('path',{class:'thbody',d:`M0,${-RS} L${BEV},${-RT} H420 V${RT} H${BEV} L0,${RS} Z`,fill:'url(#gThim)',stroke:'#5d6a74','stroke-width':2,'stroke-linejoin':'round'},thimble);
+el('line',{x1:BEV,y1:-RT,x2:BEV,y2:RT,stroke:'#8a979f','stroke-width':1},thimble);
+for (let k=0;k<20;k++) el('line',{x1:250+k*8.5,y1:-RT+6,x2:250+k*8.5,y2:RT-6,stroke:'#8a979f','stroke-width':1.6},thimble);   // knurled grip
+const thLines = el('g',{},thimble);
+el('rect',{x:0,y:-RT,width:420,height:2*RT,fill:'transparent'},thimble);   // drag target
+
+// ---------- Objects (measured dimension = horizontal, between anvil and spindle) ----------
+const r2 = (a,b) => Math.round((a + Math.random()*(b-a))*100)/100;
+const pick = a => a[Math.floor(Math.random()*a.length)];
+const OBJECTS = [
+  {id:'drill',  name:'Drill bit',           dim:'shank diameter',  mm:()=> pick([3,3.5,4,4.5,5,5.5,6,6.5,7,8,9,10]) - r2(0.02,0.07), draw:drawDrill},
+  {id:'wire',   name:'Copper wire',         dim:'diameter',        mm:()=> r2(0.6,2.6),  draw:drawWire},
+  {id:'ball',   name:'Ball bearing',        dim:'diameter',        mm:()=> pick([3.175,3.969,4.763,5.556,7.144,7.938,9.525,11.112,12.7]) + r2(-0.01,0.01), draw:drawBall},
+  {id:'coin',   name:'Coin',                dim:'thickness (edge)',mm:()=> pick([1.22,1.76,1.58,1.95,1.75]) + r2(-0.02,0.01), draw:drawCoin},
+  {id:'feeler', name:'Feeler gauge blade',  dim:'thickness',       mm:()=> pick([0.15,0.2,0.25,0.3,0.38,0.4,0.45,0.6,0.7,0.8,0.9]), draw:drawFeeler},
+  {id:'washer', name:'Washer',              dim:'thickness',       mm:()=> r2(0.8,3.2),  draw:drawWasher},
+  {id:'pin',    name:'Steel pin',           dim:'diameter',        mm:()=> r2(2.1,9.9),  draw:drawPin},
+  {id:'fil',    name:'3D-printer filament', dim:'diameter',        mm:()=> r2(1.70,1.80), draw:drawFilament},
+  {id:'card',   name:'Sheet of card',       dim:'thickness',       mm:()=> r2(0.25,0.6), draw:drawCard},
+  {id:'bolt',   name:'Bolt',                dim:'shank diameter',  mm:()=> pick([3,4,5,6,8,10,12]) - r2(0.05,0.25), draw:drawBolt},
+  {id:'batt',   name:'AA battery',          dim:'diameter',        mm:()=> r2(13.9,14.5), draw:drawBattery},
+  {id:'rod',    name:'Steel rod',           dim:'diameter',        mm:()=> r2(15,22.5),  draw:drawRod},
+];
+const sw = w => Math.min(2, w/4);   // outline width: never fatter than the object
+function cyl(w,g,y0,y1,fill,stroke){ el('rect',{x:sw(w)/2,y:y0,width:w-sw(w),height:y1-y0,fill,stroke,'stroke-width':sw(w)},g); }
+function drawDrill(w,g){ cyl(w,g,-180,260,'url(#gGoldV)','#6b4f12');
+  el('path',{d:`M${w*0.04},-180 L${w/2},${-180-w*0.6} L${w*0.96},-180 Z`,fill:'url(#gGoldV)',stroke:'#6b4f12','stroke-width':sw(w)},g);
+  for(let k=0;k<6;k++){const y=-175+k*w*0.45; if(y>-90) break; el('line',{x1:w*0.05,y1:y+w*0.35,x2:w*0.95,y2:y,stroke:'#6b4f12','stroke-width':Math.max(1,w/20)},g);} }
+function drawWire(w,g){ cyl(w,g,-300,280,'url(#gCopper)','#5e2c0f'); }
+function drawBall(w,g){ el('circle',{cx:w/2,cy:0,r:w/2-sw(w)/2,fill:'url(#gSteel)',stroke:'#4f5f6b','stroke-width':sw(w)},g);
+  el('ellipse',{cx:w*0.36,cy:-w*0.17,rx:w*0.11,ry:w*0.07,fill:'#fff',opacity:.8},g); }
+function drawCoin(w,g){ const H=250; cyl(w,g,-H,H,'url(#gNickel)','#5f6970');
+  for(let y=-H+8;y<H;y+=7) el('line',{x1:sw(w),y1:y,x2:w-sw(w),y2:y,stroke:'#76828a','stroke-width':.8},g); }
+function drawFeeler(w,g){ el('path',{d:`M0,-330 H${w} V200 Q${w},240 ${w/2},250 Q0,240 0,200 Z`,fill:'#b9c3ca',stroke:'#5f6970','stroke-width':Math.min(1,w/4)},g); }
+function drawWasher(w,g){ const H=200; cyl(w,g,-H,H,'url(#gSteelV)','#4f5f6b');
+  el('line',{x1:w/2,y1:-H*0.45,x2:w/2,y2:H*0.45,stroke:'#4f5f6b','stroke-width':1,'stroke-dasharray':'8 6',opacity:.6},g); }
+function drawPin(w,g){ const c=Math.min(12,w*0.15); el('path',{d:`M${c},-220 H${w-c} L${w},${-220+c} V${240-c} L${w-c},240 H${c} L0,${240-c} V${-220+c} Z`,fill:'url(#gSteelV)',stroke:'#4f5f6b','stroke-width':sw(w)},g); }
+function drawFilament(w,g){ cyl(w,g,-320,280,'url(#gFil)','#9a3c0a'); }
+function drawCard(w,g){ el('rect',{x:0,y:-330,width:w,height:600,fill:'#f7f1e3',stroke:'#a08e6b','stroke-width':Math.min(1,w/4)},g); }
+function drawBolt(w,g){ const hw=w*1.7; cyl(w,g,-200,270,'url(#gSteelV)','#4f5f6b');
+  el('rect',{x:w/2-hw/2,y:-200-w*0.7,width:hw,height:w*0.7,rx:2,fill:'url(#gSteelV)',stroke:'#4f5f6b','stroke-width':sw(w)},g);
+  for(let y=110;y<262;y+=Math.max(6,w*0.12)) el('line',{x1:sw(w),y1:y,x2:w-sw(w),y2:y+Math.max(3,w*0.06),stroke:'#4f5f6b','stroke-width':1},g); }
+function drawBattery(w,g){ cyl(w,g,-560,260,'url(#gBatt)','#0b3a22');
+  el('rect',{x:w*0.35,y:-584,width:w*0.3,height:24,rx:3,fill:'url(#gSteelV)',stroke:'#4f5f6b'},g);
+  el('rect',{x:sw(w)/2,y:110,width:w-sw(w),height:150,fill:'url(#gBlack)'},g);
+  txt(w/2,-300,'+',{'font-size':60,'font-weight':700,'text-anchor':'middle',fill:'#e8f7ee'},g); }
+function drawRod(w,g){ cyl(w,g,-320,270,'url(#gSteelV)','#4f5f6b'); }
+
+// ---------- Spindle position & contact ----------
+const touching = () => S.open - S.size < 0.5;
+const TE = () => S0 + S.open*CFG.u;   // thimble edge (world x)
+function setOpen(v){
+  v = Math.round(Math.max(S.size, Math.min(CFG.max, v)));      // spindle cannot pass into the object
+  S.open = v;
+  const fx = S.open*CFG.u;
+  spindle.setAttribute('x', fx); spindle.setAttribute('width', 600 - fx);
+  spFace.setAttribute('x1', fx+1.5); spFace.setAttribute('x2', fx+1.5);
+  thimble.setAttribute('transform', `translate(${TE()} 0)`);
+  drawThimbleLines();
+  const t = touching();
+  world.classList.toggle('touching', t);
+  $('status').textContent = t ? '✓ Spindle touching the object' : 'Spindle open — not touching';
+  $('status').className = 'status' + (t ? ' touch' : '');
+  updateHighlights();
+}
+// Thimble lines: line j sits at angle (j − position) × 360°/N around the thimble.
+// Numbers go up downward, so opening the micrometer moves the lines up past the datum.
+function drawThimbleLines(){
+  thLines.replaceChildren();
+  const pos = S.open % CFG.pitch, hlJ = (S.revealed && touching()) ? Math.round(S.size % CFG.pitch) : -1;
+  for (let j = 0; j < CFG.N; j++) {
+    let d = ((j - pos) % CFG.N + CFG.N) % CFG.N; if (d > CFG.N/2) d -= CFG.N;
+    const a = d * 2*Math.PI / CFG.N, c = Math.cos(a), s = Math.sin(a);
+    if (c < 0.12) continue;
+    const big = j % 5 === 0, L = big ? 34 : 20;
+    el('polyline',{class:'tick'+(j===hlJ?' hl':''),points:`0,${RS*s} ${BEV},${RT*s} ${BEV+L},${RT*s}`,fill:'none','stroke-width':1.5,'data-j':j},thLines);
+    if (big) txt(0,0,String(j),{'font-size':17,'font-weight':700,transform:`translate(${BEV+L+6} ${RT*s}) scale(1 ${c.toFixed(3)})`,dy:6},thLines);
+  }
+}
+function nudge(d){ setOpen(S.open + d); if(view==='jaws'||view==='scale') preset(view); }
+
+// ---------- Camera (viewBox) ----------
+const cam = {cx:0, cy:0, w:1900};
+let view = 'whole', wholeW = 1900;
+const aspect = () => { const r = svg.getBoundingClientRect(), a = r.height/r.width; return (a > 0 && isFinite(a)) ? a : 0.45; };
+function applyCam(){
+  cam.w = Math.max(40, Math.min(4000, cam.w));
+  const h = cam.w*aspect();
+  svg.setAttribute('viewBox', `${cam.cx-cam.w/2} ${cam.cy-h/2} ${cam.w} ${h}`);
+  $('zoomLbl').textContent = '×' + (wholeW/cam.w).toFixed(1);
+  document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.view===view)));
+}
+function fit(x0,y0,x1,y1){ const a=aspect(); cam.w=Math.max(x1-x0,(y1-y0)/a); cam.cx=(x0+x1)/2; cam.cy=(y0+y1)/2; }
+function preset(v){
+  view = v;
+  fit(-220,-200,SLEEVE_END+520,490); wholeW = cam.w;
+  if(v==='jaws'){ const fx=S.open*CFG.u; fit(-120, -RSP-60, fx+120, RSP+60); }
+  else if(v==='scale'){
+    const a=aspect(), narrow=svg.clientWidth<600;
+    cam.w = Math.max(narrow?190:240, 150/a);
+    cam.cx = TE(); cam.cy = narrow ? -16 : -6;   // phone: leave room under the status badge
+  }
+  applyCam();
+}
+function zoomAt(f, sx, sy){
+  const h=cam.w*aspect(); const wx=cam.cx-cam.w/2+sx*cam.w, wy=cam.cy-h/2+sy*h;
+  cam.w/=f; const h2=cam.w*aspect(); cam.cx=wx-(sx-.5)*cam.w; cam.cy=wy-(sy-.5)*h2; view='free'; applyCam();
+}
+
+// ---------- Pointer input: turn thimble (drag up/down), pan view, pinch zoom ----------
+const pts = new Map(); let drag = null;
+const pxToWorld = () => cam.w / svg.getBoundingClientRect().width;
+const LINE_GAP = RT * 2*Math.PI / CFG.N;   // world distance between thimble lines at the datum
+svg.addEventListener('pointerdown', e => {
+  svg.setPointerCapture(e.pointerId);
+  pts.set(e.pointerId, {x:e.clientX, y:e.clientY});
+  if(pts.size===2){ const [a,b]=[...pts.values()]; drag={kind:'pinch', d:Math.hypot(a.x-b.x,a.y-b.y)}; return; }
+  if(e.target.closest('#thimble')){ thimble.focus({preventScroll:true}); drag={kind:'turn', y:e.clientY, start:S.open, k:pxToWorld()}; }
+  else { drag={kind:'pan', x:e.clientX, y:e.clientY, cx:cam.cx, cy:cam.cy, k:pxToWorld()}; svg.classList.add('panning'); }
+});
+svg.addEventListener('pointermove', e => {
+  if(!pts.has(e.pointerId) || !drag) return;
+  pts.set(e.pointerId, {x:e.clientX, y:e.clientY});
+  if(drag.kind==='turn'){ setOpen(drag.start - (e.clientY-drag.y)*drag.k/LINE_GAP); if(view==='scale') preset('scale'); }
+  else if(drag.kind==='pan'){ cam.cx = drag.cx-(e.clientX-drag.x)*drag.k; cam.cy = drag.cy-(e.clientY-drag.y)*drag.k; view='free'; applyCam(); }
+  else if(drag.kind==='pinch' && pts.size===2){
+    const [a,b]=[...pts.values()], d=Math.hypot(a.x-b.x,a.y-b.y), r=svg.getBoundingClientRect();
+    zoomAt(d/drag.d, ((a.x+b.x)/2-r.left)/r.width, ((a.y+b.y)/2-r.top)/r.height); drag.d=d;
+  }
+});
+function endPtr(e){ pts.delete(e.pointerId); if(pts.size===0){ if(drag&&drag.kind==='turn'&&view==='jaws') preset('jaws'); drag=null; svg.classList.remove('panning'); } else if(drag&&drag.kind==='pinch'){ drag=null; } }
+svg.addEventListener('pointerup', endPtr); svg.addEventListener('pointercancel', endPtr);
+svg.addEventListener('wheel', e => { e.preventDefault(); const r=svg.getBoundingClientRect(); zoomAt(e.deltaY<0?1.15:1/1.15,(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height); }, {passive:false});
+thimble.addEventListener('keydown', e => {
+  const m = {ArrowUp:1, ArrowRight:1, ArrowDown:-1, ArrowLeft:-1, PageUp:CFG.pitch, PageDown:-CFG.pitch}[e.key];
+  if(m){ e.preventDefault(); nudge(m); } else if(e.key==='Home'){ e.preventDefault(); nudge(-1e9); }
+});
+document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => preset(b.dataset.view));
+$('zoomIn').onclick = () => zoomAt(1.4,.5,.5);
+$('zoomOut').onclick = () => zoomAt(1/1.4,.5,.5);
+// thimble buttons: click = one step; hold = keeps turning
+const stepOf = b => b.dataset.move==='turn' ? CFG.pitch : b.dataset.move==='-turn' ? -CFG.pitch : Number(b.dataset.move);
+const T1 = LEVEL===1 ? ['0.5 mm (one turn)','0.01 mm (one thimble line)'] : ['0.025 in (one turn)','0.001 in (one thimble line)'];
+[['mvCT','Close '+T1[0]],['mvCL','Close '+T1[1]],['mvOL','Open '+T1[1]],['mvOT','Open '+T1[0]]].forEach(([id,t])=>{ $(id).title=t; $(id).setAttribute('aria-label',t); });
+document.querySelectorAll('[data-move]').forEach(b => {
+  let timer = null, rep = false;
+  const stop = () => { clearTimeout(timer); clearInterval(timer); timer = null; };
+  b.addEventListener('pointerdown', () => { rep = false; stop(); timer = setTimeout(() => { rep = true; timer = setInterval(() => nudge(stepOf(b)), 70); }, 420); });
+  ['pointerup','pointerleave','pointercancel'].forEach(ev => b.addEventListener(ev, stop));
+  b.addEventListener('click', () => { if(rep){ rep = false; return; } nudge(stepOf(b)); });
+});
+$('contactBtn').title = 'Turn the ratchet: closes the spindle gently until it touches the object';
+$('contactBtn').onclick = () => nudge(-1e9);
+new ResizeObserver(() => view==='free' ? applyCam() : preset(view)).observe(svg);
+
+// ---------- Practice round ----------
+const R = {items:[], idx:0};
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function makeSize(o){
+  for(let k=0;k<60;k++){
+    const mm = o.mm();
+    const c = LEVEL===1 ? Math.round(mm*100) : Math.round(mm/25.4*1000);
+    if(c>0 && !CFG.bad.includes(c % CFG.pitch)) return c;
+  }
+  return LEVEL===1 ? 123 : 47;
+}
+function newRound(){
+  R.items = shuffle(OBJECTS.slice()).slice(0,10).map(o => ({obj:o, size:makeSize(o), tries:0, points:0, state:'todo'}));
+  R.idx = 0; $('summary').classList.add('hidden'); fillSelect(); loadItem(0);
+}
+function fillSelect(){
+  const sel=$('objectSel'); sel.replaceChildren();
+  R.items.forEach((it,i)=>{const o=document.createElement('option');o.value=i;
+    o.textContent=`${i+1}. ${it.obj.name}${it.hinted?' (hint)':it.state==='todo'?'':it.points>0?' ✓':' ✗'}`;sel.append(o)});
+  sel.value = R.idx;
+  const score = R.items.reduce((s,it)=>s+it.points,0);
+  $('scoreChip').textContent = `Score ${score} / ${R.items.length}`;
+}
+function cur(){ return R.items[R.idx]; }
+const randInt = (a,b) => a + Math.floor(Math.random()*(b-a+1));
+function loadItem(i){
+  R.idx = i; const it = cur();
+  S.size = it.size; S.revealed = it.state!=='todo' || !!it.hinted;
+  objG.replaceChildren(); it.obj.draw(it.size*CFG.u, objG);
+  // start open by a random, non-round amount so the start position gives nothing away
+  let o; do { o = Math.min(CFG.max, it.size + randInt(CFG.extra[0], CFG.extra[1])); } while (o % CFG.pitch === 0 || o % 10 === 0);
+  setOpen(o);
+  $('task').innerHTML = `Object ${i+1} of ${R.items.length}: ${it.obj.name} <small>— measure the ${it.obj.dim}</small>`;
+  $('answer').value=''; setFeedback('', '');
+  $('check').disabled = it.state!=='todo'; $('next').disabled = it.state==='todo';
+  if(it.state==='todo' && !it.hinted) $('breakdown').classList.add('hidden'); else showBreakdown(it);
+  hintState(it);
+  fillSelect();
+  preset(view==='free' ? 'whole' : view);
+}
+function setFeedback(msg, cls){ const f=$('feedback'); f.textContent=msg; f.className=cls; }
+function check(){
+  const it = cur(); if(it.state!=='todo') return;
+  const raw = $('answer').value.trim().replace(/^\./, '0.');
+  if(!raw) return setFeedback('Type your reading first.', 'bad');
+  if(!/^\d+(\.\d+)?$/.test(raw)) return setFeedback('Use digits and one decimal point only.', 'bad');
+  if(!touching()) return setFeedback('The spindle is not touching the object yet. Turn the thimble (or use the ratchet) until it touches, then read the scales.', 'bad');
+  const dp = (raw.split('.')[1]||'').length;
+  if(dp!==CFG.dp) return setFeedback(LEVEL===1 ? 'Give your reading to exactly two decimal places (this micrometer reads to 0.01 mm).' : 'Give your reading to exactly three decimal places (this micrometer reads to 0.001 in).', 'bad');
+  if(raw === it.lastRaw) return setFeedback('That is the same answer as before. Look again and change it, then press Check.', 'bad');
+  it.lastRaw = raw;
+  it.tries++;
+  const a = Math.round(Number(raw)*CFG.cntPer), t = it.size;
+  if(a===t){
+    it.points = it.hinted ? 0 : it.tries===1 ? 1 : 0.5; it.state='done';
+    if(it.hinted) setFeedback(`✓ Correct — ${raw} ${CFG.unit} (hint used: 0 points).`, 'good'); else setFeedback(it.tries===1 ? `✓ Correct — ${raw} ${CFG.unit}.` : `✓ Correct on the second try — ${raw} ${CFG.unit} (½ point).`, 'good');
+    finishItem(it);
+  } else if(it.tries===1){
+    setFeedback('Not quite. ' + hintFor(a, t) + ' Try once more.', 'bad');
+  } else {
+    it.points = 0; it.state='done';
+    setFeedback(`Not quite — the reading is ${fmt(t)} ${CFG.unit}.`, 'bad');
+    finishItem(it);
+  }
+}
+// Hints for the usual mistakes (wrong half millimetre, wrong sleeve line, wrong thimble line)
+function hintFor(a, t){
+  const P = CFG.pitch;
+  if (Math.floor(a/P) === Math.floor(t/P)) return LEVEL===1
+    ? 'The sleeve part is right. Look again at which thimble line lines up exactly with the long datum line (each thimble line is 0.01 mm).'
+    : 'The sleeve part is right. Look again at which thimble line lines up exactly with the datum line (each thimble line is 0.001 in).';
+  if (LEVEL===1) {
+    if (a % P === t % P && Math.abs(a - t) === 50) return a > t
+      ? 'You added a half millimetre that is not there. Look BELOW the datum line: is a half-millimetre line really showing past the last whole millimetre?'
+      : 'You missed the half-millimetre line. Look BELOW the datum line, just left of the thimble edge: a half-millimetre line is showing, so add 0.5 mm.';
+    if (Math.floor(a/100) !== Math.floor(t/100)) return 'Check the whole millimetres: find the last line ABOVE the datum line that shows to the left of the thimble edge (numbers every 5 mm).';
+    return 'The whole millimetres are right. Check the half-millimetre line below the datum line, then the thimble line.';
+  }
+  if (Math.floor(a/100) !== Math.floor(t/100)) return 'Check the last NUMBER showing on the sleeve. Each number is 0.100 in (3 means 0.300 in).';
+  return 'The number is right. Count the small sleeve lines showing past it: each one is 0.025 in.';
+}
+function hintState(it){ const b=$('hintBtn'); b.disabled = it.state!=='todo' || !!it.hinted; b.textContent = it.hinted ? 'Hint shown' : 'Hint (0 points)'; }
+function useHint(){
+  const it=cur(); if(it.state!=='todo' || it.hinted) return;
+  it.hinted = true; S.revealed = true; showBreakdown(it); updateHighlights(); drawThimbleLines(); hintState(it); fillSelect();
+  setFeedback('Hint: here is how to read it. Close the spindle onto the object to see the lines that are used. You can still answer, but this object now scores 0.', '');
+}
+$('hintBtn').onclick = useHint; $('hintBtn').title = 'Shows how to read it. Using a hint means 0 points for this object.';
+function finishItem(it){
+  S.revealed = true; $('check').disabled = true; $('next').disabled = false;
+  showBreakdown(it); updateHighlights(); drawThimbleLines(); fillSelect();
+  if(R.items.every(x=>x.state!=='todo')) showSummary();
+}
+function breakdownHTML(t){
+  if (LEVEL===1) {
+    const mm = Math.floor(t/100), half = (t%100) >= 50, th = t % 50, sl = mm + (half ? 0.5 : 0);
+    return `Sleeve: the last whole-millimetre line showing (above the datum line) is <span class="m">${mm} mm</span>. ` +
+      (half ? `A half-millimetre line (below the datum line) is showing past it → <span class="m">+ 0.5 mm</span>, so the sleeve reads <span class="m">${sl.toFixed(1)} mm</span>. `
+            : `No half-millimetre line is showing past it, so the sleeve reads <span class="m">${sl.toFixed(1)} mm</span>. `) +
+      `Thimble: line <span class="v">${th}</span> lines up with the datum line → <span class="v">${th} × 0.01 = ${(th/100).toFixed(2)} mm</span>. ` +
+      `Reading: <b>${sl.toFixed(1)} + ${(th/100).toFixed(2)} = ${fmt(t)} mm</b>.`;
+  }
+  const n = Math.floor(t/100), k = Math.floor((t%100)/25), th = t % 25;
+  return `Sleeve: the last number showing is <span class="m">${n}</span> → <span class="m">${(n/10).toFixed(3)} in</span>. ` +
+    `${k} more small line${k===1?'':'s'} showing past it → <span class="m">${k} × 0.025 = ${(k*0.025).toFixed(3)} in</span>. ` +
+    `Thimble: line <span class="v">${th}</span> lines up with the datum line → <span class="v">${th} × 0.001 = ${(th/1000).toFixed(3)} in</span>. ` +
+    `Reading: <b>${(n/10).toFixed(3)} + ${(k*0.025).toFixed(3)} + ${(th/1000).toFixed(3)} = ${fmt(t)} in</b>.`;
+}
+function showBreakdown(it){
+  $('breakdown').innerHTML = breakdownHTML(it.size) + ` <button id="showMe">Show me on the scale</button>`;
+  $('breakdown').classList.remove('hidden');
+  $('showMe').onclick = () => { if(!touching()) setOpen(-1e9); preset('scale'); };
+}
+function showSummary(){
+  const score = R.items.reduce((s,it)=>s+it.points,0);
+  const nh = R.items.filter(x=>x.hinted).length;
+  $('summary').innerHTML = `<b>Round complete: ${score} / ${R.items.length}.</b>${nh ? ` ${nh} hint${nh>1?'s':''} used. When you're ready, do a round with no hints for your certificate.` : ' No hints used.'} <button id="again" class="primary">New round (new sizes)</button>`;
+  $('summary').classList.remove('hidden');
+  $('again').onclick = newRound;
+  if (window.MLabSession) MLabSession.roundDone(R.items, $('summary'));
+  const N = window.MLabNext, anyHint = R.items.some(x=>x.hinted);
+  if (N && !$('summary').querySelector('.nextLevel')) { const b = document.createElement(score>=8 && !anyHint ? 'button' : 'span'); b.className='nextLevel';
+    if (score>=8 && !anyHint) { b.textContent = N.label; b.style.cssText='background:#16a34a;border-color:#15803d;color:#fff;font-weight:700;margin-left:6px'; b.onclick=()=>{location.href=N.url;}; }
+    else b.textContent = ' Score 8 or more with no hints to unlock the next level.';
+    $('summary').append(b); }
+}
+// highlight the sleeve lines used (blue) once revealed; the thimble line is done in drawThimbleLines (orange)
+function updateHighlights(){
+  sTicks.forEach(s=>s.el.classList.remove('hl0'));
+  if(!S.revealed || !touching()) return;
+  const t = S.size;
+  if (LEVEL===1) {
+    const mm = Math.floor(t/100)*100, half = (t%100)>=50;
+    sTicks.forEach(s=>{ if(s.cnt===mm || (half && s.cnt===mm+50)) s.el.classList.add('hl0'); });
+  } else {
+    const n = Math.floor(t/100)*100, last = Math.floor(t/25)*25;
+    sTicks.forEach(s=>{ if(s.cnt===n || s.cnt===last) s.el.classList.add('hl0'); });
+  }
+}
+$('check').onclick = check;
+$('answer').addEventListener('keydown', e => { if(e.key!=='Enter') return; e.preventDefault(); if(cur().state!=='todo' && !$('next').disabled){ $('next').click(); $('answer').focus(); } else check(); });
+$('next').onclick = () => { const n = R.items.findIndex((x,i)=>i>R.idx && x.state==='todo'); const any = R.items.findIndex(x=>x.state==='todo');
+  if(n>=0) loadItem(n); else if(any>=0) loadItem(any); else showSummary(); };
+$('objectSel').onchange = e => loadItem(Number(e.target.value));
+
+// ---------- Level display ----------
+$('gradeChip').textContent = 'Level ' + LEVEL;
+document.querySelectorAll('[data-level]').forEach(b => { b.setAttribute('aria-pressed', String(+b.dataset.level===LEVEL)); b.onclick = () => { location.href = '?level=' + b.dataset.level; }; });
+$('unitLbl').textContent = CFG.unit;
+$('answerLbl').textContent = 'Your reading in ' + CFG.unitName;
+$(LEVEL===1 ? 'help2' : 'help1').classList.add('hidden');
+
+// On-screen keypad
+['1','2','3','4','5','6','7','8','9','0','.','⌫'].forEach(k => {
+  const b=document.createElement('button'); b.textContent=k; b.type='button';
+  b.onclick=()=>{const a=$('answer'); if(k==='⌫') a.value=a.value.slice(0,-1); else if(k!=='.'||!a.value.includes('.')) a.value+=k;};
+  $('keypad').append(b);
+});
+function setKeypad(on){ $('keypad').classList.toggle('hidden',!on); $('kpToggle').setAttribute('aria-pressed',String(on)); $('answer').setAttribute('inputmode', on?'none':'decimal'); }
+$('kpToggle').onclick = () => setKeypad($('keypad').classList.contains('hidden'));
+setKeypad(matchMedia('(pointer:coarse)').matches);
+
+// ---------- Test hook (automated checks; not shown to students) ----------
+function wpt(node, x, y){ const m = svg.getScreenCTM().inverse().multiply(node.getScreenCTM()); return {x:m.a*x+m.c*y+m.e, y:m.b*x+m.d*y+m.f}; }
+window.__ML = {
+  S, CFG, LEVEL, setOpen, preset, cam, OBJECTS, R, loadItem, check, fmt, touching,
+  trueReading(){ return fmt(S.size); },
+  // Read the micrometer like a student, from the rendered lines only.
+  readFromDOM(){
+    const te = wpt(thimble, 0, 0).x;
+    let sleeve = -1;
+    sTicks.forEach(s => { const x = wpt(s.el, s.el.x1.baseVal.value, 0).x; if (x < te - 0.05 && s.cnt > sleeve) sleeve = s.cnt; });
+    let best = null, bestY = 1e9;
+    thLines.querySelectorAll('polyline').forEach(p => { const pt = p.points.getItem(0), w = wpt(p, pt.x, pt.y); if (Math.abs(w.y) < Math.abs(bestY)) { bestY = w.y; best = +p.dataset.j; } });
+    const start = thLines.querySelector(`polyline[data-j="${best}"]`).points.getItem(0);
+    return { reading: fmt(sleeve + best), sleeveCnt: sleeve, thimbleLine: best, lineOffDatum: bestY, lineStartGap: wpt(thimble, start.x, 0).x - te };
+  }
+};
+
+newRound();
+})();
+</script>
+<script src="../common/menu.js?v=1"></script>
+</body>
+</html>

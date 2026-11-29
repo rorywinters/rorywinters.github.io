@@ -90,23 +90,21 @@ footer{font-size:.78rem;color:var(--muted);padding:0 12px 10px;max-width:1400px;
 <div class="top">
   <h1><a href="../" style="color:inherit;text-decoration:none">Measurement Lab</a></h1>
   <label class="sr" for="instrument" style="position:absolute;left:-9999px">Instrument</label>
-  <select id="instrument" aria-label="Instrument" onchange="if(this.value!=='vernier-caliper')location.href=this.value">
-    <option value="../ruler/">Ruler · cm and inches (Gr 7–8)</option>
-    <option value="../building-tape/">Building tape measure (Gr 7–8)</option>
-    <option value="../sewing-tape/">Sewing tape measure (Gr 7–8)</option>
+  <select id="instrument" aria-label="Instrument" onchange="location.href=this.value">
+    <option value="../ruler/">Ruler · Levels 1–2</option>
+    <option value="../building-tape/">Building tape · Levels 1–2</option>
+    <option value="../sewing-tape/">Sewing tape · Levels 1–2</option>
     <option value="../graduated-cylinder/">Graduated cylinder · Levels 1–5</option>
     <option value="../triple-beam-balance/">Triple beam balance · Levels 1–2</option>
     <option value="../thermometer/">Thermometer · Levels 1–6</option>
-    <option value="../ruler-9-10/">Ruler · mm and 1/16 in (Gr 9–10)</option>
-    <option value="../building-tape-9-10/">Building tape · feet and inches (Gr 9–10)</option>
-    <option value="../sewing-tape-9-10/">Sewing tape · inches (Gr 9–10)</option>
-    <option value="vernier-caliper" selected>Vernier caliper · 0.1 mm (Gr 9)</option>
-    <option value="../vernier-caliper-002/">Vernier caliper · 0.02 mm (Gr 9–10)</option>
-    <option disabled>Vernier caliper · 0.001 in (coming soon)</option>
+    <option value="../dial-thermometer/">Dial thermometer · Levels 1–2</option>
+    <option value="../syringe/">Syringe · Levels 1–3</option>
+    <option value="../measuring-cup/">Measuring cup · Levels 1–3</option>
+    <option value="../vernier-caliper/" selected>Vernier caliper · Levels 1–2</option>
     <option disabled>Micrometer (coming soon)</option>
   </select>
   <select id="objectSel" aria-label="Object to measure"></select>
-  <span class="chip" id="gradeChip">Grade 7–8 · answer to 0.1 mm</span>
+  <span class="chip" id="gradeChip">Level 1</span>
   <span class="spacer"></span>
   <span class="chip" id="scoreChip">Score 0 / 10</span>
 </div>
@@ -127,6 +125,7 @@ footer{font-size:.78rem;color:var(--muted);padding:0 12px 10px;max-width:1400px;
       <button id="zoomOut" aria-label="Zoom out">−</button>
       <button id="zoomIn" aria-label="Zoom in">+</button>
     </div>
+    <div class="group" role="group" aria-label="Level"><span class="lbl">Level</span><button type="button" aria-pressed="true" onclick="location.href='../vernier-caliper/'">1</button><button type="button" aria-pressed="false" onclick="location.href='../vernier-caliper-002/'">2</button><button type="button" aria-pressed="false" onclick="location.href='../vernier-caliper-inch/'">3</button></div>
     <div class="group" role="group" aria-label="Movable jaw">
       <span class="lbl">Jaw</span>
       <button data-move="-1" title="Close 1 mm" aria-label="Close 1 mm">◀◀<span class="long"> Close</span></button>
@@ -164,8 +163,9 @@ footer{font-size:.78rem;color:var(--muted);padding:0 12px 10px;max-width:1400px;
     </details>
   </div>
 </main>
-<footer>V6 teaching prototype · metric 0.1 mm vernier, outside measurements only. Not yet built: 0.02 mm and inch verniers, inside jaws, depth rod, micrometer. Menu updated Nov 28 to link the grade 7–8 tools. The jaw opening is never shown as a number until you answer.</footer>
+<footer>V6 teaching prototype · metric 0.1 mm vernier, outside measurements only. Not yet built: 0.02 mm and inch verniers, inside jaws, depth rod, micrometer. Menu updated Nov 28 to link the Level 1 tools. The jaw opening is never shown as a number until you answer.</footer>
 
+<script>window.MLabToolSuffix = 'Level 1 · 0.1 mm'; window.MLabNext = { url: '../vernier-caliper-002/', label: 'Go to Level 2 ▶' };</script>
 <script src="../common/session.js?v=3"></script>
 <script>
 'use strict';
@@ -453,6 +453,11 @@ function showSummary(){
   $('summary').classList.remove('hidden');
   $('again').onclick = newRound;
   if (window.MLabSession) MLabSession.roundDone(R.items, $('summary'));   // log it for the certificate
+  const N = window.MLabNext, sc = R.items.reduce((a,x)=>a+x.points,0), anyHint = R.items.some(x=>x.hinted);   // next level offer
+  if (N && !$('summary').querySelector('.nextLevel')) { const b = document.createElement(sc>=8 && !anyHint ? 'button' : 'span'); b.className='nextLevel';
+    if (sc>=8 && !anyHint) { b.textContent = N.label; b.style.cssText='background:#16a34a;border-color:#15803d;color:#fff;font-weight:700;margin-left:6px'; b.onclick=()=>{location.href=N.url;}; }
+    else b.textContent = ' Score 8 or more with no hints to unlock the next level.';
+    $('summary').append(b); }
 }
 function updateHighlights(){
   vTicks.forEach(t=>t.classList.remove('hl')); mTicks.forEach(t=>t.classList.remove('hl','hl0'));
@@ -496,5 +501,6 @@ window.__ML = {
 newRound();
 })();
 </script>
+<script src="../common/menu.js?v=1"></script>
 </body>
 </html>

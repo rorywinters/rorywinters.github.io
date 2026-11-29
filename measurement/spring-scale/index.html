@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<!-- MEASUREMENT LAB - SPRING SCALE - V1 (levels) -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<title>Measurement Lab — Spring scale (V1)</title>
+<link rel="stylesheet" href="../common/lab.css?v=5">
+</head>
+<body>
+<div class="top">
+  <h1><a href="../" style="color:inherit;text-decoration:none">Measurement Lab</a></h1>
+  <select id="toolNav" class="toolnav" aria-label="Measuring tool"></select>
+  <select id="objectSel" aria-label="What is being measured"></select>
+  <span class="chip" id="gradeChip">Level 1</span>
+  <span class="spacer"></span>
+  <span class="chip" id="scoreChip">Score 0 / 10</span>
+</div>
+<main>
+  <div class="stagewrap">
+    <svg id="stage" role="img" aria-label="A spring scale hanging from a stand with an object on its hook. Read the scale at the top edge of the red pointer. Drag to move the view; scroll or pinch to zoom." xmlns="http://www.w3.org/2000/svg"></svg>
+    <div class="overlay r"><span id="zoomLbl" class="chip">×1.0</span></div>
+  </div>
+  <div class="bar">
+    <div class="group" id="views" role="group" aria-label="View"><span class="lbl">View</span></div>
+    <div class="group" role="group" aria-label="Level"><span class="lbl">Level</span><button data-level="1">1</button><button data-level="2">2</button><button data-level="3">3</button></div>
+  </div>
+  <div class="card">
+    <div class="answer">
+      <span class="task" id="task">Object 1 of 10</span>
+      <label for="answer" style="position:absolute;left:-9999px">Your reading</label>
+      <input id="answer" autocomplete="off" inputmode="decimal" aria-describedby="feedback">
+      <span id="unit"></span>
+      <button id="check" class="primary">Check</button>
+      <button id="next" disabled><span class="long">Next object</span><span class="short">Next</span> ▶</button>
+      <button id="hintBtn" type="button">Hint (0 points)</button>
+      <button id="kpToggle" aria-pressed="false">Keypad</button>
+      <span id="feedback" aria-live="polite"></span>
+    </div>
+    <div id="keypad" class="keypad hidden" style="margin-top:6px"></div>
+    <div id="breakdown" class="hidden"></div>
+    <div id="summary" class="hidden" style="margin-top:6px"></div>
+    <details style="margin-top:6px">
+      <summary>How to read a spring scale</summary>
+      <ol style="margin:6px 0 0;padding-left:20px;line-height:1.6">
+        <li>A spring scale (force meter) measures <b>force</b>, such as the <b>weight</b> of an object, in <b>newtons (N)</b>. The heavier the object, the more the spring stretches and the further the red pointer slides down.</li>
+        <li><b>Check zero first:</b> with nothing hanging, the pointer should sit on 0.</li>
+        <li>Let the object hang still. Put your eye <b>level with the pointer</b> and read at its <b>top edge</b> (<em>Pointer close-up</em> view).</li>
+        <li>The numbers go up <b>downwards</b>. Find the last number the pointer has passed.</li>
+        <li><b>Work out what one line is worth:</b> the gap between two numbers ÷ the number of spaces. 1 N ÷ 5 spaces = 0.2 N a line.</li>
+        <li>Count the lines from that number to the pointer: 3 N + 2 lines × 0.2 N = <b>3.4 N</b>.</li>
+        <li><b>Level 2</b> scales come in different sizes (1 N, 2.5 N, 5 N, 10 N, 20 N, 50 N). Work out the line value again for each one.</li>
+        <li><b>Level 3:</b> these scales are <b>not on zero</b>. The second scale shows the same scale with nothing hanging: that reading is the <b>zero error</b>. Force = reading − zero error.</li>
+      </ol>
+    </details>
+  </div>
+</main>
+<footer>V1 · Tubular spring scale (force meter, newton meter) hanging from a stand. Level 1: 10 N scale, 0.2 N lines. Level 2: 1 N to 50 N scales — work out the line value. Level 3: zero error — subtract the empty-scale reading. The reading is never shown until you answer.</footer>
+<script src="../common/session.js?v=3"></script>
+<script src="../common/lab.js?v=13"></script>
+<script>
+// ==========================================================
+//  MEASUREMENT LAB - SPRING SCALE - V1 (levels)
+//  A tubular spring scale hangs from a stand; the object hangs from
+//  the hook. The red pointer slides down the clear tube; the scale
+//  lines are printed across the whole tube, so the pointer's top
+//  edge always meets them. Read at the pointer's top edge.
+//  Level 1: 10 N scale, numbers every 1 N, lines every 0.2 N.
+//  Level 2: 1, 2.5, 5, 10, 20 and 50 N scales (work out a line).
+//  Level 3: zero error. A second scale beside it shows the same scale
+//  with nothing hanging; force = reading − zero error.
+//  Forces are kept in hundredths of a newton; readings sit on a line.
+// ==========================================================
+// tool menu (same list as the other pages)
+document.getElementById('toolNav').innerHTML = [['ruler','Ruler · Levels 1–2'],['building-tape','Building tape · Levels 1–2'],['sewing-tape','Sewing tape · Levels 1–2'],['graduated-cylinder','Graduated cylinder · Levels 1–5'],['triple-beam-balance','Triple beam balance · Levels 1–2'],['spring-scale','Spring scale · Levels 1–3'],['thermometer','Thermometer · Levels 1–6'],['dial-thermometer','Dial thermometer · Levels 1–2'],['syringe','Syringe · Levels 1–3'],['measuring-cup','Measuring cup · Levels 1–3'],['vernier-caliper','Vernier caliper · Levels 1–2']]
+  .map(([f, t]) => `<option value="../${f}/"${f === 'spring-scale' ? ' selected' : ''}>${t}</option>`).join('') + '<option disabled>Micrometer (coming soon)</option>';
+const { H } = MLab;
+let LEVEL = Math.min(3, Math.max(1, parseInt(new URLSearchParams(location.search).get('level'), 10) || 1));
+// scales (hundredths of a newton): capacity, line value, numbered every, medium line every; cap colour like real colour-coded sets
+const SPECS = [
+  { cap: 100, line: 2, num: 10, mid: 0, col: '#f2c230' },
+  { cap: 250, line: 5, num: 50, mid: 25, col: '#e07b28' },
+  { cap: 500, line: 10, num: 100, mid: 50, col: '#3c8d3f' },
+  { cap: 1000, line: 20, num: 100, mid: 0, col: '#2f6fb3' },
+  { cap: 2000, line: 20, num: 200, mid: 100, col: '#7b4fa8' },
+  { cap: 5000, line: 100, num: 1000, mid: 500, col: '#b23a3a' },
+];
+const L1SPEC = SPECS[3];
+// objects: name, kind (drawing), weight range in N
+const THINGS = [['Eraser', 'eraser', 0.1, 0.45], ['Toy car', 'car', 0.3, 0.95], ['Set of keys', 'keys', 0.4, 1.4], ['Apple', 'apple', 1.0, 2.2],
+  ['Pencil case', 'pencil', 1.2, 3.0], ['Stapler', 'stapler', 1.5, 2.4], ['Bag of marbles', 'marbles', 1.0, 4.5], ['Running shoe', 'shoe', 3.0, 6.0],
+  ['Water bottle', 'bottle', 4.8, 7.5], ['Textbook', 'book', 8.0, 18], ['Bag of sand', 'sand', 10, 45], ['Bag of potatoes', 'potatoes', 20, 45],
+  ['Backpack', 'backpack', 25, 48], ['Mass hanger with slotted masses', 'hanger', 0.1, 48]];
+const TOP = 40, LEN = 600, TW = 40, DX = 330;           // zero line y, scale length, half tube width, x of the empty scale (Level 3)
+const yOf = (s, v) => TOP + v / s.cap * LEN;
+const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const nStr = h => String(h / 100);
+const dp = s => s.line < 10 ? 2 : s.line < 100 ? 1 : 0;
+const fN = (s, h) => (h / 100).toFixed(dp(s));
+// the range of readings (in lines) an object can have on a scale, or null if it doesn't suit it
+function fits(s, lo, hi, z) {
+  const a = Math.max(Math.round(lo * 100), 2 * s.line), b = Math.min(Math.round(hi * 100), s.cap - s.line - z);
+  if (LEVEL > 1 && hi * 100 < s.cap * 0.15) return null;
+  const l0 = Math.ceil(a / s.line), l1 = Math.floor(b / s.line);
+  return l1 >= l0 ? [l0, l1] : null;
+}
+function makeRound() {
+  const used = SPECS.map(() => 0), out = [];
+  for (const [name, kind, lo, hi] of H.shuffle(THINGS.slice())) {
+    if (out.length === 10) break;
+    let opts = (LEVEL === 1 ? [L1SPEC] : SPECS).map(s => [s, fits(s, lo, hi, LEVEL === 3 ? 4 * s.line : 0)]).filter(([, f]) => f);
+    if (!opts.length) continue;
+    const least = Math.min(...opts.map(([s]) => used[SPECS.indexOf(s)]));
+    const [s] = H.pick(opts.filter(([s]) => used[SPECS.indexOf(s)] === least)); used[SPECS.indexOf(s)]++;
+    const z = LEVEL === 3 ? s.line * ri(1, s.line >= 100 ? 3 : 4) : 0;
+    const [l0, l1] = fits(s, lo, hi, z), v = s.line * ri(l0, l1);
+    out.push({ name, kind, s, key: v, z, r: v + z,
+      ask: LEVEL === 3 ? 'force in N: reading − zero error (the empty scale shows the zero error)' : 'force in N (read at the top edge of the red pointer)' });
+  }
+  return out;
+}
+// ---------- drawing ----------
+function drawScale(g, it, x0, reading, hookLoad, revealed, hlAt, baseAt) {
+  const s = it.s, py = yOf(s, reading);
+  // ring, top cap
+  H.el('circle', { cx: x0, cy: -78, r: 18, fill: 'none', stroke: '#5d666d', 'stroke-width': 6 }, g);
+  H.rect(x0 - TW - 6, -60, 2 * TW + 12, 52, { rx: 8, fill: s.col, stroke: '#333', 'stroke-width': 1.5 }, g);
+  H.txt(x0, -27, nStr(s.cap) + ' N', { 'font-size': 20, 'font-weight': 700, 'text-anchor': 'middle', fill: '#fff', stroke: '#222', 'stroke-width': .6 }, g);
+  // spring (inside the tube, from the cap to the pointer)
+  const coils = 18, top = -6, bot = py; let d = `M${x0},${top}`;
+  for (let i = 0; i < coils; i++) { const y1 = top + (bot - top) * (i + .5) / coils, y2 = top + (bot - top) * (i + 1) / coils; d += ` L${x0 + (i % 2 ? -16 : 16)},${y1} L${x0},${y2}`; }
+  H.el('path', { d, fill: 'none', stroke: '#c9d0d5', 'stroke-width': 2 }, g);
+  // rod from the pointer down through the bottom of the tube to the hook
+  const tubeBot = TOP + LEN + 40, hy = py + LEN + 70;
+  H.rect(x0 - 3, py, 6, hy - py, { fill: '#b7c0c6', stroke: '#8b959c' }, g);
+  // clear tube (frosted)
+  H.rect(x0 - TW, -8, 2 * TW, tubeBot + 8, { rx: 6, fill: '#eef6fb', 'fill-opacity': .45, stroke: '#7c8c97', 'stroke-width': 2 }, g);
+  H.rect(x0 - TW - 6, tubeBot - 4, 2 * TW + 12, 16, { rx: 5, fill: s.col, stroke: '#333', 'stroke-width': 1.5 }, g);
+  // red pointer (a disc that fills the tube); its top edge is the reading line
+  H.rect(x0 - TW + 1, py, 2 * TW - 2, 16, { fill: '#e0312b', stroke: '#8f1712', 'stroke-width': 1 }, g);
+  H.line(x0 - TW + 1, py, x0 + TW - 1, py, { stroke: '#5a0b08', 'stroke-width': 1.6 }, g);
+  // scale printed across the tube: lines start at the left edge and run across to the pointer
+  for (let v = 0; v <= s.cap; v += s.line) {
+    const y = yOf(s, v), big = v % s.num === 0, mid = !big && s.mid && v % s.mid === 0;
+    const x2 = big ? x0 + TW : mid ? x0 + 16 : x0 + 2;
+    const cls = revealed ? (v === hlAt ? 'hl' : v === baseAt ? 'hl0' : '') : '';
+    H.line(x0 - TW, y, x2, y, { class: 'tick ' + cls, 'stroke-width': big ? 2 : 1.1 }, g);
+    if (big) H.txt(x0 - TW - 8, y + 6, nStr(v), { 'font-size': 17, 'font-weight': 700, 'text-anchor': 'end' }, g);
+  }
+  H.txt(x0 + TW + 8, TOP + 6, 'N', { 'font-size': 18, 'font-weight': 700 }, g);
+  // hook
+  H.el('path', { d: `M${x0},${hy - 2} L${x0},${hy + 16} A14,14 0 1 1 ${x0 - 20},${hy + 26}`, fill: 'none', stroke: '#5d666d', 'stroke-width': 5, 'stroke-linecap': 'round' }, g);
+  if (hookLoad) drawObj(g, it.kind, x0, hy + 30, it.key);
+  if (revealed) H.line(x0 - TW - 70, py, x0 + TW + 30, py, { stroke: '#c2410c', 'stroke-width': 1.6, 'stroke-dasharray': '5 4' }, g);
+  return hy;
+}
+function drawObj(g, kind, x, y, v) {
+  // a string loop from the hook, then the object below it
+  const str = (len) => H.line(x, y - 4, x, y + len, { stroke: '#6b5b45', 'stroke-width': 2 }, g);
+  const R = (a, b, w, h, f, extra) => H.rect(x + a, y + b, w, h, Object.assign({ fill: f, stroke: '#333', 'stroke-width': 1.5 }, extra || {}), g);
+  const C = (cx, cy, r, f, extra) => H.el('circle', Object.assign({ cx: x + cx, cy: y + cy, r, fill: f, stroke: '#333', 'stroke-width': 1.5 }, extra || {}), g);
+  const P = (d, f, extra) => H.el('path', Object.assign({ d, fill: f, stroke: '#333', 'stroke-width': 1.5, transform: `translate(${x},${y})` }, extra || {}), g);
+  switch (kind) {
+    case 'eraser': str(30); R(-30, 30, 60, 26, '#f7a8c0', { rx: 4 }); R(-30, 30, 22, 26, '#4a7bd0', { rx: 4 }); break;
+    case 'car': str(30); P('M-50,60 L-46,40 L-20,40 L-8,26 L24,26 L36,40 L50,44 L50,60 Z', '#d93a2b'); C(-28, 62, 10, '#222'); C(30, 62, 10, '#222'); R(-14, 30, 16, 10, '#bfe3f5'); R(6, 30, 16, 10, '#bfe3f5'); break;
+    case 'keys': C(0, 14, 14, 'none', { 'stroke-width': 3 });
+      [[-30, '#c9a227'], [0, '#a7adb2'], [28, '#c9a227']].forEach(([a, f]) => { const gk = H.el('g', { transform: `translate(${x},${y + 26}) rotate(${a})` }, g);
+        H.el('circle', { cx: 0, cy: 10, r: 11, fill: f, stroke: '#333', 'stroke-width': 1.5 }, gk); H.rect(-4, 18, 8, 50, { fill: f, stroke: '#333', 'stroke-width': 1.5 }, gk); H.rect(4, 50, 8, 6, { fill: f, stroke: '#333' }, gk); H.rect(4, 60, 6, 5, { fill: f, stroke: '#333' }, gk); }); break;
+    case 'apple': str(18); P('M0,40 C-20,22 -58,30 -54,68 C-50,104 -20,118 0,106 C20,118 50,104 54,68 C58,30 20,22 0,40 Z', '#d42f2f'); P('M0,40 L2,20', 'none', { 'stroke-width': 4, stroke: '#5b3a1a' }); P('M4,28 C18,14 34,20 36,24 C24,32 12,32 4,28 Z', '#4caf50'); break;
+    case 'pencil': str(24); R(-60, 24, 120, 46, '#2c6fbe', { rx: 14 }); H.line(x - 54, y + 30, x + 54, y + 30, { stroke: '#d9d9d9', 'stroke-width': 3, 'stroke-dasharray': '3 2' }, g); C(48, 30, 5, '#ddd'); break;
+    case 'stapler': str(24); P('M-70,62 L70,62 L70,74 L-70,74 Z', '#333'); P('M-66,62 L-66,44 C-66,34 -56,30 -46,30 L64,40 L64,62 Z', '#c62828'); break;
+    case 'marbles': str(16); P('M-14,16 C-60,30 -66,110 0,116 C66,110 60,30 14,16 Z', '#e8e2c8', { 'fill-opacity': .6 });
+      [[-24, 58, '#2b7bd3'], [0, 50, '#e53935'], [22, 62, '#43a047'], [-12, 84, '#fbc02d'], [16, 90, '#8e24aa'], [-30, 92, '#00897b'], [4, 72, '#f57c00']].forEach(([a, b, f]) => C(a, b, 12, f, { 'stroke-width': 1 }));
+      P('M-14,16 C-60,30 -66,110 0,116 C66,110 60,30 14,16 Z', 'none', { 'stroke-dasharray': '4 4', stroke: '#777' }); break;
+    case 'shoe': str(20); P('M-70,80 L-70,40 C-66,24 -40,20 -30,24 L-6,46 C10,56 44,58 64,66 C76,70 78,80 74,88 L-70,88 Z', '#3f4fa8'); P('M-70,80 L74,80 L74,90 L-70,90 Z', '#f5f5f5'); H.line(x - 34, y + 34, x - 12, y + 44, { stroke: '#fff', 'stroke-width': 3 }, g); break;
+    case 'bottle': str(10); R(-12, 10, 24, 18, '#1565c0', { rx: 3 }); P('M-12,28 L-12,40 C-34,48 -34,52 -34,64 L-34,190 C-34,198 34,198 34,190 L34,64 C34,52 34,48 12,40 L12,28 Z', '#9fd3f5', { 'fill-opacity': .8 }); R(-34, 100, 68, 40, '#fff', { 'stroke-width': 1 }); break;
+    case 'book': P('M0,-4 L-70,40 M0,-4 L70,40', 'none', { stroke: '#6b5b45', 'stroke-width': 2 }); R(-80, 40, 160, 120, '#1f5f99', { rx: 4 }); R(-80, 150, 160, 12, '#f3efe0'); H.txt(x, y + 100, 'SCIENCE', { 'font-size': 18, 'font-weight': 700, 'text-anchor': 'middle', fill: '#fff' }, g); break;
+    case 'sand': str(18); P('M-16,18 C-74,40 -80,170 -70,190 L70,190 C80,170 74,40 16,18 Z', '#d8c08e'); H.txt(x, y + 120, 'SAND', { 'font-size': 20, 'font-weight': 700, 'text-anchor': 'middle', fill: '#6b5329' }, g); break;
+    case 'potatoes': str(14); P('M-14,14 C-80,40 -86,180 0,192 C86,180 80,40 14,14 Z', '#f0e0b0', { 'fill-opacity': .4 });
+      [[-30, 70], [16, 60], [-6, 104], [34, 110], [-40, 128], [4, 150], [38, 152], [-24, 166]].forEach(([a, b]) => H.el('ellipse', { cx: x + a, cy: y + b, rx: 24, ry: 18, fill: '#b08850', stroke: '#5b4325', 'stroke-width': 1.2 }, g));
+      P('M-14,14 C-80,40 -86,180 0,192 C86,180 80,40 14,14 Z', 'none', { stroke: '#8a6d3b', 'stroke-dasharray': '6 4' }); break;
+    case 'backpack': P('M-30,30 C-30,0 30,0 30,30', 'none', { stroke: '#333', 'stroke-width': 6 }); P('M0,-4 L0,4', 'none', { stroke: '#6b5b45', 'stroke-width': 2 });
+      P('M-70,40 C-70,24 70,24 70,40 L76,190 C76,200 -76,200 -76,190 Z', '#2e7d5b'); R(-50, 110, 100, 60, '#256b4d', { rx: 10 }); H.line(x - 40, y + 120, x + 40, y + 120, { stroke: '#ccc', 'stroke-width': 2 }, g); break;
+    case 'hanger': { str(6); H.rect(x - 3, y + 6, 6, 40, { fill: '#8b959c', stroke: '#555' }, g);
+      const n = Math.max(1, Math.min(9, Math.round(v / 500) + 1)); let yy = y + 46;
+      for (let i = 0; i < n; i++) { H.rect(x - 46, yy, 92, 12, { rx: 3, fill: i % 2 ? '#b8a14a' : '#c9b35a', stroke: '#555', 'stroke-width': 1.2 }, g); yy += 12; }
+      H.rect(x - 52, yy, 104, 8, { rx: 2, fill: '#8b959c', stroke: '#555' }, g); break; }
+  }
+}
+function draw(g, it, revealed) {
+  const s = it.s, wx = LEVEL === 3 ? DX + 130 : 170;
+  // stand: base, pole, arm
+  H.rect(-300, 1760, wx + 330, 24, { rx: 4, fill: '#6b747b', stroke: '#444' }, g);
+  H.rect(-280, -160, 18, 1920, { fill: '#a0a8ae', stroke: '#555' }, g);
+  H.rect(-280, -160, wx + 280, 16, { fill: '#a0a8ae', stroke: '#555' }, g);
+  [0].concat(LEVEL === 3 ? [DX] : []).forEach(x => H.line(x, -144, x, -96, { stroke: '#5d666d', 'stroke-width': 5 }, g));
+  const base = r => Math.floor(r / s.num) * s.num;
+  drawScale(g, it, 0, it.r, true, revealed, it.r, base(it.r));
+  if (LEVEL === 3) {
+    const ly = drawScale(g, it, DX, it.z, false, revealed, it.z, 0) + 70;
+    H.rect(DX - 90, ly, 180, 56, { rx: 8, fill: '#fff7d6', stroke: '#d4a72c' }, g);
+    H.txt(DX, ly + 24, 'Same scale,', { 'font-size': 18, 'font-weight': 700, 'text-anchor': 'middle', fill: '#7a4b00' }, g);
+    H.txt(DX, ly + 46, 'nothing hanging', { 'font-size': 18, 'font-weight': 700, 'text-anchor': 'middle', fill: '#7a4b00' }, g);
+  }
+}
+// ---------- answers ----------
+function parse(raw) {
+  raw = raw.replace(/\s+/g, '').replace(/n$/i, '').replace(/,/g, '.');
+  if (raw.includes('/')) { const p = H.fracAnswer(raw, 100); return p.err ? { err: 'Write it as a decimal number of newtons.' } : p; }
+  if (!/^\d+(\.\d*)?$/.test(raw)) return { err: 'Use digits and a decimal point only.' };
+  if (/\.\d{3,}$/.test(raw)) return { err: 'Use at most two decimal places.' };
+  return { key: Math.round(Number(raw) * 100) };
+}
+function hint(a, w, it) {
+  const s = it.s, sp = s.num / s.line, lv = fN(s, s.line) + ' N', z = it.z;
+  if (LEVEL === 3) {
+    if (a === it.r) return `That is the reading with the object on. This scale is not on zero: look at the empty scale beside it and subtract its zero error.`;
+    if (a === it.r + z) return `Subtract the zero error, don't add it.`;
+  }
+  const aR = LEVEL === 3 ? a + z : a;
+  if (Math.floor(aR / s.num) !== Math.floor(it.r / s.num)) return `Check the last number the top edge of the red pointer has passed (going down the scale, the numbers go up by ${nStr(s.num)} N).`;
+  return `The number is right. On this scale one line is ${nStr(s.num)} N ÷ ${sp} spaces = ${lv}. Count the lines from that number to the top edge of the pointer.${LEVEL === 3 ? ' Then subtract the zero error.' : ''}`;
+}
+const format = it => fN(it.s, it.key) + ' N';
+function breakdown(it) {
+  const s = it.s, sp = s.num / s.line, b = Math.floor(it.r / s.num) * s.num, d = (it.r - b) / s.line, lv = fN(s, s.line);
+  let t = `This ${nStr(s.cap)} N scale has numbers every ${nStr(s.num)} N with ${sp} spaces between them → one line is ${nStr(s.num)} ÷ ${sp} = ${lv} N. The top edge of the pointer is <span class="v">${d} line${d === 1 ? '' : 's'}</span> past <span class="m">${nStr(b)} N</span> → `;
+  if (LEVEL < 3) return t + `<b>${nStr(b)} + ${d} × ${lv} = ${format(it)}</b>.`;
+  const zl = it.z / s.line;
+  return t + `reading ${nStr(b)} + ${d} × ${lv} = <b>${fN(s, it.r)} N</b>. With nothing hanging it reads ${zl} line${zl === 1 ? '' : 's'} past 0 = <b>${fN(s, it.z)} N</b> (the zero error). Force = <b>${fN(s, it.r)} − ${fN(s, it.z)} = ${format(it)}</b>.`;
+}
+const closeBox = (x, y, s, n) => { const hh = Math.max(85, s.num / s.cap * LEN * .8 + 25); return [x - 120, y - hh, x + 80, y + hh]; };
+const views = [
+  { id: 'whole', label: 'Whole scale', short: 'Whole', home: true, box: it => [-300, -170, LEVEL === 3 ? DX + 140 : 180, yOf(it.s, it.r) + LEN + 300] },
+  { id: 'pointer', label: 'Pointer close-up', short: 'Pointer', read: true, box: (it, n) => closeBox(0, yOf(it.s, it.r), it.s, n) },
+  { id: 'zero', label: 'Empty scale close-up', short: 'Empty scale', box: (it, n) => LEVEL === 3 ? closeBox(DX, yOf(it.s, it.z), it.s, n) : closeBox(0, yOf(it.s, it.r), it.s, n) },
+];
+function showLevel() {
+  document.getElementById('gradeChip').textContent = 'Level ' + LEVEL;
+  document.querySelectorAll('[data-level]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.level === LEVEL)));
+  const zb = document.querySelector('[data-view="zero"]'); if (zb) zb.classList.toggle('hidden', LEVEL !== 3);
+  window.MLabToolSuffix = LEVEL === 3 ? 'Level 3 · zero error' : LEVEL === 2 ? 'Level 2 · 1 N to 50 N scales' : 'Level 1 · 10 N scale';
+}
+let API;
+function setLevel(n) { LEVEL = n; showLevel(); try { history.replaceState(null, '', '?level=' + n); } catch (e) {} API.preset('whole'); API.newRound(); }
+showLevel();
+MLab.start({ views, makeRound, draw, parse, hint, format, breakdown,
+  unit: () => 'N', inputmode: 'decimal', keys: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '.', '⌫'],
+  setup(api) { API = api; showLevel(); document.querySelectorAll('[data-level]').forEach(b => b.onclick = () => setLevel(+b.dataset.level)); },
+  roundDone(items, el) {
+    const score = items.reduce((s, it) => s + it.points, 0), hints = items.some(it => it.hinted);
+    if (el.querySelector('.nextLevel') || LEVEL >= 3) return;
+    if (score >= 8 && !hints) { const b = document.createElement('button'); b.className = 'nextLevel'; b.textContent = `Go to Level ${LEVEL + 1} ▶`;
+      b.style.cssText = 'background:#16a34a;border-color:#15803d;color:#fff;font-weight:700;margin-left:6px'; b.onclick = () => setLevel(LEVEL + 1); el.append(b); }
+    else { const sp = document.createElement('span'); sp.className = 'nextLevel'; sp.textContent = ` Score 8 or more with no hints to unlock Level ${LEVEL + 1}.`; el.append(sp); }
+  },
+});
+</script>
+<script src="../common/menu.js?v=1"></script>
+</body>
+</html>
