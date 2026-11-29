@@ -1,6 +1,8 @@
 ---
 title: Star Catcher 1: The Game
 program: Construct 3
+demo: ../demos/star-catcher/
+demothumb: ../demos/star-catcher/thumb.png
 blurb: The capstone game, played with the phone held upright. Slide a basket to catch falling stars and dodge bombs; everything falls a little faster every 5 seconds. Every step uses a skill you already know. About one to two class periods.
 ---
 Your final project puts the whole course together. **Star Catcher** is played with the phone held upright: you slide a basket along the bottom, stars and bombs fall from random places, stars score, bombs cost a life, and the game speeds up as you go. There's **nothing new** in this lesson: each part links back to the lesson where you learned it, so you can look back whenever you need to. These steps are for Construct 3 in the browser ([editor.construct.net](https://editor.construct.net/)).

@@ -1,6 +1,8 @@
 ---
 title: Space Shooter 1: A Ship That Fires
 program: Construct 3
+demo: ../demos/space-shooter/
+demothumb: ../demos/space-shooter/thumb.png
 blurb: Start a new phone game. Your spaceship slides along the bottom of the screen under your finger (or mouse) and fires a laser up the screen every 0.3 seconds by itself. About one class period.
 ---
 The first of four space shooter lessons. You start a new 640 × 360 game, put your ship at the bottom, and make it follow your finger left and right. The ship **spawns** a laser every 0.3 seconds; each laser flies up with the **Bullet** behaviour and is removed by **Destroy outside layout** once it leaves the screen. These steps are for Construct 3 in the browser ([editor.construct.net](https://editor.construct.net/)).

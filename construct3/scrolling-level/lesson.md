@@ -1,6 +1,7 @@
 ---
 title: A Bigger Level That Scrolls
 program: Construct 3
+demolink: ../demos/platformer/
 blurb: Make the level three screens long, let the camera follow the player with Scroll To, and put the coin and lives counters on a HUD layer so they stay on the screen. About one class period.
 ---
 Your level is one screen wide. In this lesson you make it **three screens** long, add more platforms, coins and a second slime, and give the player the **Scroll To** behaviour so the camera follows. The counters move to a new **HUD** layer that doesn't scroll, so they stay in the corner. These steps are for Construct 3 in the browser ([editor.construct.net](https://editor.construct.net/)).

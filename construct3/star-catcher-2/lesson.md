@@ -1,6 +1,7 @@
 ---
 title: Star Catcher 2: Polish and Share
 program: Construct 3
+demolink: ../demos/star-catcher/
 blurb: Finish the capstone like a real game. Add a title screen with a Play button, a Game Over screen that shows your score and saved best, and sounds for catching stars and bombs. Then test it on a phone and hand it in. About one to two class periods.
 ---
 A game feels finished when it has a beginning and an end. In this last lesson Star Catcher gets a **Title** screen, a **Game Over** screen with your score and your best score kept by **Local Storage**, and sounds. Like Lesson 23, everything here is a skill you've already used; each part links back to where. These steps are for Construct 3 in the browser ([editor.construct.net](https://editor.construct.net/)).

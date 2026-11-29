@@ -1,6 +1,8 @@
 ---
 title: Tap to Fly
 program: Construct 3
+demo: ../demos/tap-to-fly/
+demothumb: ../demos/tap-to-fly/thumb.png
 blurb: A one-touch phone game. Gravity pulls the bird down; every tap flaps it up. Pairs of pipes with a gap at a random height slide in from the right. Squeeze through as many as you can. About one class period.
 ---
 A quick game that needs only one finger. The bird uses the **Bullet** behaviour with **Gravity**, so it falls on its own; each tap sends it upward. Every 2 seconds, two pipes are created with a gap between them at a random height and slide to the left. Hit a pipe or the ground and it starts again. These steps are for Construct 3 in the browser ([editor.construct.net](https://editor.construct.net/)).

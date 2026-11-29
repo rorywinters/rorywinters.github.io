@@ -1,6 +1,7 @@
 ---
 title: Space Shooter 3: Explosions
 program: Construct 3
+demolink: ../demos/space-shooter/
 blurb: When a laser breaks a rock, a burst of sparks flies out with a Particles object and a small "+1" floats up and fades away with the Fade behaviour. About one class period.
 ---
 Breaking a rock should feel good. You add a **Particles** object that throws out a one-time burst of your Piskel sparks, and a **+1** text that drifts up and fades out. Both are spawned by the rock in the laser-hits-rock event you already have, so the game still has 5 events. These steps are for Construct 3 in the browser ([editor.construct.net](https://editor.construct.net/)).

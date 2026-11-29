@@ -1,6 +1,7 @@
 ---
 title: Space Shooter 4: Tough Rocks
 program: Construct 3
+demolink: ../demos/space-shooter/
 blurb: Give every rock its own Health with an instance variable, so each one takes 3 hits and flashes when it's hit. Then give the ship 3 lives so a crash isn't the end. About one class period.
 ---
 One hit is too easy. In this lesson every rock gets its own **Health**, an **instance variable**: a number that each rock keeps for itself. A laser takes 1 off the rock it hits and makes it flash; only when that rock's Health reaches 0 does it break, with the sparks and +1 from Lesson 19. Then the ship gets 3 lives, the same way the platformer did. These steps are for Construct 3 in the browser ([editor.construct.net](https://editor.construct.net/)).

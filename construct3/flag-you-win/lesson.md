@@ -1,6 +1,7 @@
 ---
 title: Reach the Flag: You Win!
 program: Construct 3
+demolink: ../demos/platformer/
 blurb: Put a waving flag at the end of your scrolling level. Touching it opens a new You win! screen that shows how many coins you collected. About one class period.
 ---
 Your level needs an ending. You put the waving flag from Piskel on the last platform, make a second layout called **Win** with its own event sheet, and add one event that sends the player there when it touches the flag. The Win screen shows the coins you collected, because global variables keep their values when the game changes layout. These steps are for Construct 3 in the browser ([editor.construct.net](https://editor.construct.net/)).

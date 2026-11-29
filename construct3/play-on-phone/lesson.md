@@ -1,6 +1,7 @@
 ---
 title: Play Your Game on a Phone (Free)
 program: Construct 3
+demolink: ../demos/platformer/
 blurb: Two free ways to try a game on a phone. Every day, test it in a phone-shaped window on the laptop with Chrome's device toolbar. For a real phone, export the game for the web, hand the zip to your teacher, and open the class link on your phone. About half a class.
 ---
 The free edition of Construct 3 has no Remote preview, but it can **export a game for the web**, and a web game plays on any phone. In this lesson you test your Lesson 10 platformer two ways: first in a **phone-shaped window on the laptop** (Chrome's device toolbar), then on a **real phone** from a link your teacher posts. Everything here is free and needs no new account. These steps are for Construct 3 in the browser ([editor.construct.net](https://editor.construct.net/)) and [Google Chrome](https://www.google.com/chrome/) on the laptop.

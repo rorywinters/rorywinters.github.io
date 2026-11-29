@@ -1,6 +1,7 @@
 ---
 title: A Ghost That Finds You
 program: Construct 3
+demolink: ../demos/maze/
 blurb: Add a ghost to your maze that works out its own way around the walls to chase the rover, using the Pathfinding behaviour and a System event that repeats every second. One to two class periods.
 ---
 A chaser that moves in a straight line gets stuck on the first wall. The **Pathfinding** behaviour works out a route around the walls instead. You add a ghost, tell it once a second to **find a path** to the rover, and when the path is ready, to **move along** it. If it catches you, the maze starts over. These steps are for Construct 3 in the browser ([editor.construct.net](https://editor.construct.net/)).

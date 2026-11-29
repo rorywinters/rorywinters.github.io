@@ -1,6 +1,7 @@
 ---
 title: Jump Up Through and Ride: Jump-thru and Moving Platforms
 program: Construct 3
+demolink: ../demos/platformer/
 blurb: Open your saved platformer, turn the log into a platform you can jump up through from below, and make the block slide back and forth so the player rides it. About half a class.
 ---
 You start from the platformer you already saved. You change the log so the player can jump up through it from underneath and land on top, put a second log high above the top ground, and make the block slide left and right like a moving platform the player can ride. No new drawing and no new events. These steps are for Construct 3 in the browser ([editor.construct.net](https://editor.construct.net/)).

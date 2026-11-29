@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Top-Down Maze · Play the finished game · Winters Innovative Solutions</title>
+<style>
+:root { --ink:#1d2330; --quiet:#5b6475; --line:#d9dee7; --bg:#f6f7f9; --blue:#2f6fdb; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+.wrap { max-width: 960px; margin: 0 auto; padding: 16px 20px 48px; }
+a { color: #1f5fc4; }
+.crumb { font-size: 14px; color: var(--quiet); }
+h1 { font-size: 26px; margin: 4px 0 2px; }
+.sub { color: var(--quiet); margin: 0 0 10px; }
+.demo-note { margin: 0 0 12px; padding: 8px 12px; border-left: 4px solid var(--blue); background: #ecf2fd; border-radius: 0 8px 8px 0; font-size: 15px; }
+#stage { display: flex; flex-direction: column; align-items: center; justify-content: center; background: #1d2330; border-radius: 12px; padding: 0; overflow: hidden; }
+#stage:fullscreen { border-radius: 0; background: #000; }
+#game { display: block; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; outline: none; }
+#turn { margin: 6px 0 0; font-size: 14px; color: var(--quiet); text-align: center; }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; justify-content: center; }
+.bar button { font: inherit; font-weight: 700; padding: 10px 18px; border-radius: 10px; border: 0; cursor: pointer; background: #e3e8f0; color: var(--ink); min-height: 44px; }
+.bar button#restart { background: var(--blue); color: #fff; box-shadow: 0 3px 0 #1d4ea3; }
+.bar button[aria-pressed="true"] { background: #1e7a34; color: #fff; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 700px) { .cols { grid-template-columns: 1fr; } .wrap { padding: 10px 8px 40px; } h1 { font-size: 22px; } #stage { border-radius: 8px; } }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }
+.card h2 { font-size: 17px; margin: 0 0 6px; }
+.card table { border-collapse: collapse; width: 100%; font-size: 15px; }
+.card td, .card th { border-top: 1px solid var(--line); padding: 5px 6px; text-align: left; vertical-align: top; }
+.card th { width: 34%; color: var(--quiet); font-weight: 600; }
+.card ul { margin: 0; padding-left: 20px; }
+footer { margin-top: 24px; font-size: 14px; color: var(--quiet); }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="crumb"><a href="../../../">Lessons</a> › <a href="../../">Construct 3</a> › <a href="../">Play the finished games</a></div>
+  <h1>Top-Down Maze: play the finished game</h1>
+  <p class="sub">The maze you finish at the end of Lesson 16: a tile maze, a ghost that finds its way to you, and tap-to-move for phones.</p>
+</header>
+<p class="demo-note"><b>This is a demo of what you'll build</b> — made with plain JavaScript; your version is made in Construct 3.</p>
+<div id="stage"><canvas id="game" tabindex="0" aria-label="Top-Down Maze game"></canvas></div>
+<p id="turn" hidden>Tip: turn your phone sideways for a bigger game.</p>
+<div class="bar"><button type="button" id="restart">↻ Restart</button><button type="button" id="sound" aria-pressed="false">Sound: off</button><button type="button" id="full">Full screen</button></div>
+<div class="cols">
+<section class="card"><h2>How to play</h2><table><tr><th>Phone / mouse</th><td>Tap (or click) where you want to go: the rover finds its own way there</td></tr><tr><th>Keyboard</th><td>Arrow keys or W A S D (4 directions)</td></tr><tr><th>Goal</th><td>Reach the spinning coin at the bottom right before the ghost catches you</td></tr><tr><th>Timer</th><td>Your best time is kept by this browser (a demo extra)</td></tr></table></section>
+<section class="card"><h2>Build it in Construct 3</h2><ul><li><a href="../../tilemap-maze/">Lesson 14: A Maze Made of Tiles</a></li><li><a href="../../pathfinding-ghost/">Lesson 15: A Ghost That Finds You</a></li><li><a href="../../tap-to-move/">Lesson 16: Tap to Move</a></li></ul></section>
+</div>
+<footer>Winters Innovative Solutions · All pictures are the Piskel sprites from the lessons · <a href="../">All six game demos</a></footer>
+</div>
+<script>
+// Demo kit: canvas scaling, keyboard + touch input, fixed-step loop, sprites, beeps (muted by default), best score.
+var K = (function () {
+  'use strict';
+  var stage = document.getElementById('stage'), cv = document.getElementById('game'), ctx = cv.getContext('2d');
+  var W = 640, H = 360, scale = 1, game = null, imgs = {}, muted = true, actx = null;
+  var keys = {}, queue = [], pressed = {}, ptrs = new Map(), tapQ = [], taps = [];
+  var KEYMAP = { ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', ArrowUp: 'up', KeyW: 'up',
+    ArrowDown: 'down', KeyS: 'down', Space: 'space', Enter: 'enter', NumpadEnter: 'enter' };
+
+  function fit() {
+    var fs = document.fullscreenElement === stage;
+    var availW = fs ? innerWidth : stage.clientWidth;
+    var availH = fs ? innerHeight : Math.max(200, innerHeight - (innerWidth < 700 || innerHeight < 500 ? 16 : 60));
+    var s = Math.min(availW / W, availH / H);
+    var cw = Math.floor(W * s), ch = Math.floor(H * s), dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.style.width = cw + 'px'; cv.style.height = ch + 'px';
+    // Draw at screen resolution: pixel art stays sharp (no smoothing) and text stays smooth.
+    cv.width = Math.max(W, Math.round(cw * dpr)); cv.height = Math.round(cv.width * H / W);
+    scale = cv.width / W;
+    var hint = document.getElementById('turn');
+    if (hint) hint.hidden = !(W > H && innerWidth < 700 && innerHeight > innerWidth);
+  }
+  // Phones: after loading or turning the phone, nudge the page so the whole game is on the screen.
+  var lastOrient = null;
+  function showGame() {
+    if (!matchMedia('(pointer: coarse)').matches) return;
+    var o = innerWidth > innerHeight ? 'land' : 'port';
+    if (o === lastOrient) return;
+    lastOrient = o;
+    setTimeout(function () {
+      var r = cv.getBoundingClientRect(), d = r.bottom - innerHeight + 6;
+      if (d > 0) scrollBy(0, Math.min(d, r.top - 4));
+    }, 120);
+  }
+  addEventListener('resize', function () { fit(); showGame(); });
+  document.addEventListener('fullscreenchange', fit);
+
+  // Keyboard
+  addEventListener('keydown', function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA') return;
+    var k = KEYMAP[e.code];
+    if (e.code === 'KeyR') { e.preventDefault(); if (!e.repeat) restart(); return; }
+    if (e.code === 'KeyM') { if (!e.repeat) toggleSound(); return; }
+    if (!k) return;
+    e.preventDefault();
+    if (!keys[k]) queue.push(k);
+    keys[k] = true;
+  });
+  addEventListener('keyup', function (e) { var k = KEYMAP[e.code]; if (k) keys[k] = false; });
+  addEventListener('blur', function () { keys = {}; ptrs.clear(); });
+
+  // Pointer (touch, mouse, pen) in game coordinates
+  function toGame(e) {
+    var r = cv.getBoundingClientRect();
+    return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height };
+  }
+  cv.addEventListener('pointerdown', function (e) {
+    e.preventDefault();
+    try { cv.setPointerCapture(e.pointerId); } catch (err) {}
+    var p = toGame(e); ptrs.set(e.pointerId, p); tapQ.push({ x: p.x, y: p.y });
+    // On a phone the game may be partly off the screen: bring it into view.
+    var r = cv.getBoundingClientRect();
+    if (e.pointerType === 'touch' && (r.top < -4 || r.bottom > innerHeight + 4)) stage.scrollIntoView({ block: r.height > innerHeight ? 'start' : 'center', behavior: 'smooth' });
+  });
+  cv.addEventListener('pointermove', function (e) { if (ptrs.has(e.pointerId)) ptrs.set(e.pointerId, toGame(e)); });
+  function up(e) { ptrs.delete(e.pointerId); }
+  cv.addEventListener('pointerup', up);
+  cv.addEventListener('pointercancel', up);
+  cv.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+
+  // Images
+  function load(map) {
+    return Promise.all(Object.keys(map).map(function (k) {
+      return new Promise(function (res) {
+        var im = new Image();
+        im.onload = function () { imgs[k] = im; res(); };
+        im.onerror = function () { console.warn('Missing picture: ' + map[k]); res(); };
+        im.src = map[k];
+      });
+    }));
+  }
+  // Draw frame f of a sheet (frames in one row) centred on x, y at size w × h.
+  function spr(name, f, fw, fh, x, y, w, h, o) {
+    var im = imgs[name]; if (!im) return;
+    o = o || {};
+    ctx.save();
+    ctx.translate(x, y);
+    if (o.angle) ctx.rotate(o.angle);
+    if (o.mirror) ctx.scale(-1, 1);
+    if (o.alpha !== undefined) ctx.globalAlpha = o.alpha;
+    ctx.drawImage(im, f * fw, 0, fw, fh, -w / 2, -h / 2, w, h);
+    ctx.restore();
+  }
+  function text(s, x, y, size, colour, align, opts) {
+    opts = opts || {};
+    ctx.save();
+    ctx.font = (opts.bold ? 'bold ' : '') + size + 'px Arial, Helvetica, sans-serif';
+    ctx.fillStyle = colour || '#000';
+    ctx.textAlign = align || 'left';
+    ctx.textBaseline = opts.base || 'top';
+    if (opts.alpha !== undefined) ctx.globalAlpha = opts.alpha;
+    if (opts.shadow) { ctx.shadowColor = opts.shadow; ctx.shadowOffsetX = 2; ctx.shadowOffsetY = 2; }
+    ctx.fillText(s, x, y);
+    ctx.restore();
+  }
+  // A dim panel with lines of text, used for start / game over messages.
+  function panel(lines, opts) {
+    opts = opts || {};
+    var lh = opts.lh || Math.round(H / 12), big = opts.big || Math.round(H / 9);
+    var h = big * 1.4 + (lines.length - 1) * lh + 30, w = Math.min(W - 20, opts.w || W * 0.8);
+    var x = (W - w) / 2, y = (opts.y !== undefined ? opts.y : (H - h) / 2);
+    ctx.save();
+    ctx.fillStyle = 'rgba(10,14,30,0.78)';
+    roundRect(x, y, w, h, 14); ctx.fill();
+    ctx.restore();
+    text(lines[0], W / 2, y + 14, big, '#ffd84a', 'center', { bold: true });
+    for (var i = 1; i < lines.length; i++) text(lines[i], W / 2, y + 18 + big * 1.25 + (i - 1) * lh, Math.round(lh * 0.72), '#fff', 'center');
+  }
+  function roundRect(x, y, w, h, r) {
+    ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+  }
+
+  // Sound: tiny beeps, off until the Sound button (or M) turns them on.
+  function beep(f1, f2, dur, type, vol, delay) {
+    if (muted || !actx) return;
+    var t = actx.currentTime + (delay || 0), o = actx.createOscillator(), g = actx.createGain();
+    o.type = type || 'square';
+    o.frequency.setValueAtTime(f1, t);
+    if (f2 && f2 !== f1) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+    g.gain.setValueAtTime(vol || 0.05, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(actx.destination);
+    o.start(t); o.stop(t + dur + 0.02);
+  }
+  var sfx = {
+    coin: function () { beep(988, 988, 0.07, 'square', 0.04); beep(1319, 1319, 0.14, 'square', 0.04, 0.07); },
+    jump: function () { beep(300, 700, 0.15, 'square', 0.035); },
+    hurt: function () { beep(400, 90, 0.3, 'sawtooth', 0.05); },
+    shoot: function () { beep(1200, 500, 0.06, 'square', 0.015); },
+    boom: function () { beep(220, 40, 0.25, 'sawtooth', 0.05); },
+    tick: function () { beep(660, 660, 0.04, 'triangle', 0.05); },
+    win: function () { [523, 659, 784, 1047].forEach(function (f, i) { beep(f, f, 0.14, 'square', 0.04, i * 0.12); }); },
+    flap: function () { beep(500, 900, 0.08, 'triangle', 0.06); },
+    thud: function () { beep(150, 60, 0.12, 'triangle', 0.08); }
+  };
+  function toggleSound() {
+    muted = !muted;
+    if (!muted) {
+      try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.resume) actx.resume(); } catch (err) { actx = null; }
+      sfx.tick();
+    }
+    var b = document.getElementById('sound');
+    if (b) { b.textContent = muted ? 'Sound: off' : 'Sound: on'; b.setAttribute('aria-pressed', muted ? 'false' : 'true'); }
+  }
+
+  // Best score kept by this browser (like Local Storage in Construct).
+  function best(key) { try { return parseFloat(localStorage.getItem('c3demo-' + key)) || 0; } catch (e) { return 0; } }
+  function saveBest(key, v) { try { localStorage.setItem('c3demo-' + key, String(v)); } catch (e) {} }
+
+  function restart() { if (game) { keys = {}; game.restart(); } }
+
+  var last = 0, acc = 0, STEP = 1 / 60;
+  function frame(t) {
+    requestAnimationFrame(frame);
+    var dt = last ? Math.min(0.1, (t - last) / 1000) : 0; last = t; acc += dt;
+    var n = 0;
+    while (acc >= STEP && n < 6) {
+      pressed = {}; queue.forEach(function (k) { pressed[k] = true; }); queue = [];
+      taps = tapQ; tapQ = [];
+      game.update(STEP);
+      acc -= STEP; n++;
+    }
+    if (n === 6) acc = 0;
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    ctx.imageSmoothingEnabled = false;
+    game.draw(ctx);
+  }
+
+  function start(g) {
+    game = g; W = g.w; H = g.h;
+    fit();
+    document.getElementById('restart').addEventListener('click', function () { restart(); cv.focus(); });
+    document.getElementById('sound').addEventListener('click', toggleSound);
+    var fb = document.getElementById('full');
+    if (fb) {
+      if (!document.fullscreenEnabled) fb.hidden = true;
+      fb.addEventListener('click', function () {
+        if (document.fullscreenElement) document.exitFullscreen(); else stage.requestFullscreen().catch(function () {});
+      });
+    }
+    load(g.images).then(function () { (g.init || g.restart)(); window.demoReady = true; requestAnimationFrame(frame); showGame(); });
+  }
+
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function overlap(a, b) { return a.x1 < b.x2 && a.x2 > b.x1 && a.y1 < b.y2 && a.y2 > b.y1; }
+  function box(x, y, hw, hh) { return { x1: x - hw, y1: y - hh, x2: x + hw, y2: y + hh }; }
+  function inBox(p, x, y, hw, hh) { return Math.abs(p.x - x) <= hw && Math.abs(p.y - y) <= hh; }
+
+  return {
+    start: start, spr: spr, text: text, panel: panel, sfx: sfx, best: best, saveBest: saveBest,
+    rnd: rnd, clamp: clamp, overlap: overlap, box: box, inBox: inBox, img: function (n) { return imgs[n]; },
+    down: function (k) { return !!keys[k]; }, hit: function (k) { return !!pressed[k]; },
+    taps: function () { return taps; }, pointers: function () { return Array.from(ptrs.values()); },
+    touching: function () { return ptrs.size > 0; },
+    action: function () { return pressed.space || pressed.enter || pressed.up || taps.length > 0; },
+    ctx: function () { return ctx; }, roundRect: roundRect
+  };
+})();
+</script>
+<script>
+// Top-Down Maze: the finished game at the end of Construct 3 Lesson 16 (tilemap maze, chasing ghost, tap to move).
+(function () {
+  var P = '../../../piskel/';
+  var COLS = 40, ROWS = 22, T = 16;
+  var BEST_KEY = 'maze-best-time';
+  var grid = [];
+  for (var r = 0; r < ROWS; r++) { grid.push([]); for (var c = 0; c < COLS; c++) grid[r].push(-1); }
+  // Lesson 14, 3A: bush border · 3B: brick walls
+  for (c = 0; c < COLS; c++) { grid[0][c] = 1; grid[ROWS - 1][c] = 1; }
+  for (r = 1; r < ROWS - 1; r++) { grid[r][0] = 1; grid[r][COLS - 1] = 1; }
+  [5, 15, 25, 35].forEach(function (cc) { for (var rr = 1; rr <= 15; rr++) grid[rr][cc] = 0; });
+  [10, 20, 30].forEach(function (cc) { for (var rr = 6; rr <= 20; rr++) grid[rr][cc] = 0; });
+  function wall(c, r) { return c < 0 || r < 0 || c >= COLS || r >= ROWS || grid[r][c] >= 0; }
+  function hitsWall(x, y, h) {
+    var c1 = Math.floor((x - h) / T), c2 = Math.floor((x + h - 0.01) / T), r1 = Math.floor((y - h) / T), r2 = Math.floor((y + h - 0.01) / T);
+    for (var r = r1; r <= r2; r++) for (var c = c1; c <= c2; c++) if (wall(c, r)) return true;
+    return false;
+  }
+  // Pathfinding on 16-pixel cells (like Cell size 16), 8 directions without cutting corners, then smoothed.
+  function findPath(x, y, tx, ty, h) {
+    var sc = Math.floor(x / T), sr = Math.floor(y / T), tc = K.clamp(Math.floor(tx / T), 0, COLS - 1), tr = K.clamp(Math.floor(ty / T), 0, ROWS - 1);
+    if (wall(tc, tr)) { // nearest open cell to the tap
+      var bestD = 1e9, bc = tc, br = tr;
+      for (var r = 0; r < ROWS; r++) for (var c = 0; c < COLS; c++) if (!wall(c, r)) { var d = (c - tc) * (c - tc) + (r - tr) * (r - tr); if (d < bestD) { bestD = d; bc = c; br = r; } }
+      tc = bc; tr = br;
+    }
+    var prev = {}, q = [[sc, sr]], key = function (c, r) { return r * COLS + c; };
+    prev[key(sc, sr)] = -1;
+    var dirs = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]];
+    while (q.length) {
+      var cur = q.shift();
+      if (cur[0] === tc && cur[1] === tr) break;
+      for (var i = 0; i < 8; i++) {
+        var nc = cur[0] + dirs[i][0], nr = cur[1] + dirs[i][1];
+        if (wall(nc, nr) || prev[key(nc, nr)] !== undefined) continue;
+        if (i >= 4 && (wall(cur[0] + dirs[i][0], cur[1]) || wall(cur[0], cur[1] + dirs[i][1]))) continue;
+        prev[key(nc, nr)] = key(cur[0], cur[1]); q.push([nc, nr]);
+      }
+    }
+    if (prev[key(tc, tr)] === undefined) return [];
+    var cells = [], k = key(tc, tr);
+    while (k !== -1) { cells.unshift({ x: (k % COLS) * T + T / 2, y: Math.floor(k / COLS) * T + T / 2 }); k = prev[k]; }
+    cells[0] = { x: x, y: y };
+    // Smooth: skip points that can be seen in a straight line
+    var out = [cells[0]], i0 = 0;
+    while (i0 < cells.length - 1) {
+      var j = cells.length - 1;
+      while (j > i0 + 1 && !clear(cells[i0], cells[j], h)) j--;
+      out.push(cells[j]); i0 = j;
+    }
+    out.shift();
+    return out;
+  }
+  function clear(a, b, h) {
+    var n = Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / 3);
+    for (var i = 1; i <= n; i++) if (hitsWall(a.x + (b.x - a.x) * i / n, a.y + (b.y - a.y) * i / n, h + 1)) return false;
+    return true;
+  }
+
+  var s, screen = 'start', t = 0;
+  function reset() {
+    s = {
+      rover: { x: 40, y: 40, angle: 0, target: 0, path: [], lastDir: null },
+      ghost: { x: 600, y: 40, path: [], timer: 0 },
+      coin: { x: 600, y: 296, alive: true },
+      time: 0, tapMark: null, tries: (s ? s.tries : 0)
+    };
+  }
+  function moveAlong(o, speed, dt) {
+    var left = speed * dt;
+    while (left > 0 && o.path.length) {
+      var n = o.path[0], dx = n.x - o.x, dy = n.y - o.y, d = Math.hypot(dx, dy);
+      if (d <= left) { o.x = n.x; o.y = n.y; o.path.shift(); left -= d; }
+      else { o.x += dx / d * left; o.y += dy / d * left; o.heading = Math.atan2(dy, dx); left = 0; }
+    }
+  }
+  function turnToward(o, a, rate, dt) {
+    var d = Math.atan2(Math.sin(a - o.angle), Math.cos(a - o.angle)), m = rate * dt;
+    o.angle += Math.abs(d) <= m ? d : Math.sign(d) * m;
+  }
+
+  function update(dt) {
+    t += dt;
+    if (screen !== 'play') {
+      if (K.action() && (screen === 'start' || t > 0.4)) { if (screen !== 'start') reset(); screen = 'play'; t = 0; K.sfx.tick(); }
+      return;
+    }
+    s.time += dt;
+    var r = s.rover, g = s.ghost;
+    // Arrow keys: 8 Direction, 4 directions, Max speed 100 (Lesson 14)
+    var kx = 0, ky = 0;
+    ['left', 'right', 'up', 'down'].forEach(function (k) { if (K.hit(k)) r.lastDir = k; });
+    if (r.lastDir && !K.down(r.lastDir)) r.lastDir = ['left', 'right', 'up', 'down'].filter(function (k) { return K.down(k); })[0] || null;
+    if (r.lastDir === 'left') kx = -1; else if (r.lastDir === 'right') kx = 1; else if (r.lastDir === 'up') ky = -1; else if (r.lastDir === 'down') ky = 1;
+    if (kx || ky) {
+      r.path = []; s.tapMark = null;
+      var step = 100 * dt, H = 6;
+      if (kx) {
+        var nx = r.x + kx * step;
+        if (!hitsWall(nx, r.y, H)) r.x = nx;
+        else { // slide round a corner: nudge towards the middle of the row
+          var cy = Math.floor(r.y / T) * T + T / 2;
+          if (!hitsWall(nx, cy, H)) r.y += K.clamp(cy - r.y, -step, step);
+        }
+      } else {
+        var ny = r.y + ky * step;
+        if (!hitsWall(r.x, ny, H)) r.y = ny;
+        else { var cx = Math.floor(r.x / T) * T + T / 2; if (!hitsWall(cx, ny, H)) r.x += K.clamp(cx - r.x, -step, step); }
+      }
+      r.angle = Math.atan2(ky, kx); // Set angle: 90-degree intervals
+    }
+    // Tap to move: Pathfinding, Max speed 100, rotate object (Lesson 16)
+    K.taps().forEach(function (q) { r.path = findPath(r.x, r.y, q.x, q.y, 6); s.tapMark = { x: q.x, y: q.y, t: 0 }; });
+    if (r.path.length) { moveAlong(r, 100, dt); if (r.heading !== undefined) turnToward(r, r.heading, 12, dt); }
+    if (s.tapMark) { s.tapMark.t += dt; if (!r.path.length && s.tapMark.t > 0.6) s.tapMark = null; }
+    // Ghost: every 1 second find a path to the rover, Max speed 60 (Lesson 15)
+    g.timer -= dt;
+    if (g.timer <= 0) { g.timer = 1; g.path = findPath(g.x, g.y, r.x, r.y, 6); }
+    moveAlong(g, 60, dt);
+    if (Math.abs(g.x - r.x) < 12 && Math.abs(g.y - r.y) < 12) { screen = 'caught'; t = 0; s.tries++; K.sfx.hurt(); return; }
+    if (s.coin.alive && Math.abs(s.coin.x - r.x) < 12 && Math.abs(s.coin.y - r.y) < 12) {
+      s.coin.alive = false; screen = 'won'; t = 0; K.sfx.win();
+      var b = K.best(BEST_KEY); s.newBest = !b || s.time < b; if (s.newBest) K.saveBest(BEST_KEY, s.time.toFixed(1));
+    }
+  }
+
+  function draw(c) {
+    c.fillStyle = 'rgb(216,200,160)'; c.fillRect(0, 0, 640, 360);
+    var tiles = K.img('tiles');
+    for (var rr = 0; rr < ROWS; rr++) for (var cc = 0; cc < COLS; cc++) if (grid[rr][cc] >= 0) c.drawImage(tiles, grid[rr][cc] * 16, 0, 16, 16, cc * T, rr * T, T, T);
+    if (s.tapMark) {
+      c.save(); c.strokeStyle = 'rgba(47,111,219,' + Math.max(0, 1 - s.tapMark.t) + ')'; c.lineWidth = 2;
+      c.beginPath(); c.arc(s.tapMark.x, s.tapMark.y, 5 + s.tapMark.t * 8, 0, 7); c.stroke(); c.restore();
+    }
+    if (s.coin.alive) K.spr('coin', Math.floor(t * 8) % 4, 16, 16, s.coin.x, s.coin.y, 16, 16);
+    K.spr('rover', 0, 16, 16, Math.round(s.rover.x), Math.round(s.rover.y), 16, 16, { angle: s.rover.angle });
+    K.spr('ghost', Math.floor(t * 4) % 2, 16, 16, Math.round(s.ghost.x), Math.round(s.ghost.y), 16, 16);
+    K.text('Time: ' + s.time.toFixed(1) + ' s', 630, 346, 11, '#3b2f1e', 'right', { base: 'middle', bold: true });
+    var b = K.best(BEST_KEY);
+    if (b) K.text('Best: ' + b + ' s', 10, 346, 11, '#3b2f1e', 'left', { base: 'middle', bold: true });
+    if (screen === 'start') K.panel(['Maze Escape', 'Drive the rover to the spinning coin.', 'Tap where to go, or use the arrow keys.', 'Don\'t let the ghost catch you!', 'Tap or press Space to start'], { lh: 24, big: 34 });
+    if (screen === 'caught') K.panel(['Caught!', 'The ghost got you. Back to the start.', 'Tap or press Space to try again'], { lh: 24, big: 34 });
+    if (screen === 'won') K.panel(['You escaped!', 'Time: ' + s.time.toFixed(1) + ' s' + (s.newBest ? '  (new best!)' : ''), 'Tap or press Space to play again'], { lh: 24, big: 34 });
+  }
+
+  K.start({
+    w: 640, h: 360,
+    images: { tiles: P + 'lesson-07-maze-tiles-rover/img/maze-tiles.png', rover: P + 'lesson-07-maze-tiles-rover/img/rover.png', ghost: P + 'lesson-08-ghost/img/ghost.png', coin: P + 'lesson-03-spinning-coin/img/coin.png' },
+    init: function () { reset(); screen = 'start'; },
+    restart: function () { reset(); screen = 'play'; t = 0; },
+    update: update, draw: draw
+  });
+  window.demo = function () { return { screen: screen, x: s.rover.x, y: s.rover.y, gx: s.ghost.x, gy: s.ghost.y, time: s.time, path: s.rover.path.length }; };
+})();
+</script>
+</body>
+</html>

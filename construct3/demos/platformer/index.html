@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Platformer · Play the finished game · Winters Innovative Solutions</title>
+<style>
+:root { --ink:#1d2330; --quiet:#5b6475; --line:#d9dee7; --bg:#f6f7f9; --blue:#2f6fdb; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+.wrap { max-width: 960px; margin: 0 auto; padding: 16px 20px 48px; }
+a { color: #1f5fc4; }
+.crumb { font-size: 14px; color: var(--quiet); }
+h1 { font-size: 26px; margin: 4px 0 2px; }
+.sub { color: var(--quiet); margin: 0 0 10px; }
+.demo-note { margin: 0 0 12px; padding: 8px 12px; border-left: 4px solid var(--blue); background: #ecf2fd; border-radius: 0 8px 8px 0; font-size: 15px; }
+#stage { display: flex; flex-direction: column; align-items: center; justify-content: center; background: #1d2330; border-radius: 12px; padding: 0; overflow: hidden; }
+#stage:fullscreen { border-radius: 0; background: #000; }
+#game { display: block; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; outline: none; }
+#turn { margin: 6px 0 0; font-size: 14px; color: var(--quiet); text-align: center; }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; justify-content: center; }
+.bar button { font: inherit; font-weight: 700; padding: 10px 18px; border-radius: 10px; border: 0; cursor: pointer; background: #e3e8f0; color: var(--ink); min-height: 44px; }
+.bar button#restart { background: var(--blue); color: #fff; box-shadow: 0 3px 0 #1d4ea3; }
+.bar button[aria-pressed="true"] { background: #1e7a34; color: #fff; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 700px) { .cols { grid-template-columns: 1fr; } .wrap { padding: 10px 8px 40px; } h1 { font-size: 22px; } #stage { border-radius: 8px; } }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }
+.card h2 { font-size: 17px; margin: 0 0 6px; }
+.card table { border-collapse: collapse; width: 100%; font-size: 15px; }
+.card td, .card th { border-top: 1px solid var(--line); padding: 5px 6px; text-align: left; vertical-align: top; }
+.card th { width: 34%; color: var(--quiet); font-weight: 600; }
+.card ul { margin: 0; padding-left: 20px; }
+footer { margin-top: 24px; font-size: 14px; color: var(--quiet); }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="crumb"><a href="../../../">Lessons</a> › <a href="../../">Construct 3</a> › <a href="../">Play the finished games</a></div>
+  <h1>Platformer: play the finished game</h1>
+  <p class="sub">The platformer you finish at the end of Lesson 13: run, jump, collect coins, dodge the slime, reach the flag.</p>
+</header>
+<p class="demo-note"><b>This is a demo of what you'll build</b> — made with plain JavaScript; your version is made in Construct 3.</p>
+<div id="stage"><canvas id="game" tabindex="0" aria-label="Platformer game"></canvas></div>
+<p id="turn" hidden>Tip: turn your phone sideways for a bigger game.</p>
+<div class="bar"><button type="button" id="restart">↻ Restart</button><button type="button" id="sound" aria-pressed="false">Sound: off</button><button type="button" id="full">Full screen</button></div>
+<div class="cols">
+<section class="card"><h2>How to play</h2><table><tr><th>Keyboard</th><td>← → to run · ↑ or Space to jump</td></tr><tr><th>Phone / tablet</th><td>The ◀ ▶ ▲ buttons on the screen (turn the phone sideways)</td></tr><tr><th>Goal</th><td>Collect coins and reach the flag at the far right. 3 lives: the slime takes one, and you flash for 2 seconds. Fall off and you go back to the start.</td></tr><tr><th>Best score</th><td>Kept by this browser and shown on the title screen</td></tr></table></section>
+<section class="card"><h2>Build it in Construct 3</h2><p>Lessons 0 to 3 build the runner and platforms. Lessons 5 to 13 add the rest:</p><ul><li><a href="../../collect-coins/">Lesson 5: Collect Coins</a></li><li><a href="../../slime-enemy/">Lesson 6: A Slime Enemy</a></li><li><a href="../../three-lives/">Lesson 7: Three Lives and a Flash</a></li><li><a href="../../scrolling-level/">Lesson 8: A Bigger Level That Scrolls</a></li><li><a href="../../flag-you-win/">Lesson 9: Reach the Flag: You Win!</a></li><li><a href="../../title-game-over/">Lesson 10: Title Screen and Game Over</a></li><li><a href="../../touch-buttons/">Lesson 11: Touch Buttons</a></li><li><a href="../../sound-effects/">Lesson 12: Sound Effects</a></li><li><a href="../../best-score/">Lesson 13: Save the Best Score</a></li></ul></section>
+</div>
+<footer>Winters Innovative Solutions · All pictures are the Piskel sprites from the lessons · <a href="../">All six game demos</a></footer>
+</div>
+<script>
+// Demo kit: canvas scaling, keyboard + touch input, fixed-step loop, sprites, beeps (muted by default), best score.
+var K = (function () {
+  'use strict';
+  var stage = document.getElementById('stage'), cv = document.getElementById('game'), ctx = cv.getContext('2d');
+  var W = 640, H = 360, scale = 1, game = null, imgs = {}, muted = true, actx = null;
+  var keys = {}, queue = [], pressed = {}, ptrs = new Map(), tapQ = [], taps = [];
+  var KEYMAP = { ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', ArrowUp: 'up', KeyW: 'up',
+    ArrowDown: 'down', KeyS: 'down', Space: 'space', Enter: 'enter', NumpadEnter: 'enter' };
+
+  function fit() {
+    var fs = document.fullscreenElement === stage;
+    var availW = fs ? innerWidth : stage.clientWidth;
+    var availH = fs ? innerHeight : Math.max(200, innerHeight - (innerWidth < 700 || innerHeight < 500 ? 16 : 60));
+    var s = Math.min(availW / W, availH / H);
+    var cw = Math.floor(W * s), ch = Math.floor(H * s), dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.style.width = cw + 'px'; cv.style.height = ch + 'px';
+    // Draw at screen resolution: pixel art stays sharp (no smoothing) and text stays smooth.
+    cv.width = Math.max(W, Math.round(cw * dpr)); cv.height = Math.round(cv.width * H / W);
+    scale = cv.width / W;
+    var hint = document.getElementById('turn');
+    if (hint) hint.hidden = !(W > H && innerWidth < 700 && innerHeight > innerWidth);
+  }
+  // Phones: after loading or turning the phone, nudge the page so the whole game is on the screen.
+  var lastOrient = null;
+  function showGame() {
+    if (!matchMedia('(pointer: coarse)').matches) return;
+    var o = innerWidth > innerHeight ? 'land' : 'port';
+    if (o === lastOrient) return;
+    lastOrient = o;
+    setTimeout(function () {
+      var r = cv.getBoundingClientRect(), d = r.bottom - innerHeight + 6;
+      if (d > 0) scrollBy(0, Math.min(d, r.top - 4));
+    }, 120);
+  }
+  addEventListener('resize', function () { fit(); showGame(); });
+  document.addEventListener('fullscreenchange', fit);
+
+  // Keyboard
+  addEventListener('keydown', function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA') return;
+    var k = KEYMAP[e.code];
+    if (e.code === 'KeyR') { e.preventDefault(); if (!e.repeat) restart(); return; }
+    if (e.code === 'KeyM') { if (!e.repeat) toggleSound(); return; }
+    if (!k) return;
+    e.preventDefault();
+    if (!keys[k]) queue.push(k);
+    keys[k] = true;
+  });
+  addEventListener('keyup', function (e) { var k = KEYMAP[e.code]; if (k) keys[k] = false; });
+  addEventListener('blur', function () { keys = {}; ptrs.clear(); });
+
+  // Pointer (touch, mouse, pen) in game coordinates
+  function toGame(e) {
+    var r = cv.getBoundingClientRect();
+    return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height };
+  }
+  cv.addEventListener('pointerdown', function (e) {
+    e.preventDefault();
+    try { cv.setPointerCapture(e.pointerId); } catch (err) {}
+    var p = toGame(e); ptrs.set(e.pointerId, p); tapQ.push({ x: p.x, y: p.y });
+    // On a phone the game may be partly off the screen: bring it into view.
+    var r = cv.getBoundingClientRect();
+    if (e.pointerType === 'touch' && (r.top < -4 || r.bottom > innerHeight + 4)) stage.scrollIntoView({ block: r.height > innerHeight ? 'start' : 'center', behavior: 'smooth' });
+  });
+  cv.addEventListener('pointermove', function (e) { if (ptrs.has(e.pointerId)) ptrs.set(e.pointerId, toGame(e)); });
+  function up(e) { ptrs.delete(e.pointerId); }
+  cv.addEventListener('pointerup', up);
+  cv.addEventListener('pointercancel', up);
+  cv.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+
+  // Images
+  function load(map) {
+    return Promise.all(Object.keys(map).map(function (k) {
+      return new Promise(function (res) {
+        var im = new Image();
+        im.onload = function () { imgs[k] = im; res(); };
+        im.onerror = function () { console.warn('Missing picture: ' + map[k]); res(); };
+        im.src = map[k];
+      });
+    }));
+  }
+  // Draw frame f of a sheet (frames in one row) centred on x, y at size w × h.
+  function spr(name, f, fw, fh, x, y, w, h, o) {
+    var im = imgs[name]; if (!im) return;
+    o = o || {};
+    ctx.save();
+    ctx.translate(x, y);
+    if (o.angle) ctx.rotate(o.angle);
+    if (o.mirror) ctx.scale(-1, 1);
+    if (o.alpha !== undefined) ctx.globalAlpha = o.alpha;
+    ctx.drawImage(im, f * fw, 0, fw, fh, -w / 2, -h / 2, w, h);
+    ctx.restore();
+  }
+  function text(s, x, y, size, colour, align, opts) {
+    opts = opts || {};
+    ctx.save();
+    ctx.font = (opts.bold ? 'bold ' : '') + size + 'px Arial, Helvetica, sans-serif';
+    ctx.fillStyle = colour || '#000';
+    ctx.textAlign = align || 'left';
+    ctx.textBaseline = opts.base || 'top';
+    if (opts.alpha !== undefined) ctx.globalAlpha = opts.alpha;
+    if (opts.shadow) { ctx.shadowColor = opts.shadow; ctx.shadowOffsetX = 2; ctx.shadowOffsetY = 2; }
+    ctx.fillText(s, x, y);
+    ctx.restore();
+  }
+  // A dim panel with lines of text, used for start / game over messages.
+  function panel(lines, opts) {
+    opts = opts || {};
+    var lh = opts.lh || Math.round(H / 12), big = opts.big || Math.round(H / 9);
+    var h = big * 1.4 + (lines.length - 1) * lh + 30, w = Math.min(W - 20, opts.w || W * 0.8);
+    var x = (W - w) / 2, y = (opts.y !== undefined ? opts.y : (H - h) / 2);
+    ctx.save();
+    ctx.fillStyle = 'rgba(10,14,30,0.78)';
+    roundRect(x, y, w, h, 14); ctx.fill();
+    ctx.restore();
+    text(lines[0], W / 2, y + 14, big, '#ffd84a', 'center', { bold: true });
+    for (var i = 1; i < lines.length; i++) text(lines[i], W / 2, y + 18 + big * 1.25 + (i - 1) * lh, Math.round(lh * 0.72), '#fff', 'center');
+  }
+  function roundRect(x, y, w, h, r) {
+    ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+  }
+
+  // Sound: tiny beeps, off until the Sound button (or M) turns them on.
+  function beep(f1, f2, dur, type, vol, delay) {
+    if (muted || !actx) return;
+    var t = actx.currentTime + (delay || 0), o = actx.createOscillator(), g = actx.createGain();
+    o.type = type || 'square';
+    o.frequency.setValueAtTime(f1, t);
+    if (f2 && f2 !== f1) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+    g.gain.setValueAtTime(vol || 0.05, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(actx.destination);
+    o.start(t); o.stop(t + dur + 0.02);
+  }
+  var sfx = {
+    coin: function () { beep(988, 988, 0.07, 'square', 0.04); beep(1319, 1319, 0.14, 'square', 0.04, 0.07); },
+    jump: function () { beep(300, 700, 0.15, 'square', 0.035); },
+    hurt: function () { beep(400, 90, 0.3, 'sawtooth', 0.05); },
+    shoot: function () { beep(1200, 500, 0.06, 'square', 0.015); },
+    boom: function () { beep(220, 40, 0.25, 'sawtooth', 0.05); },
+    tick: function () { beep(660, 660, 0.04, 'triangle', 0.05); },
+    win: function () { [523, 659, 784, 1047].forEach(function (f, i) { beep(f, f, 0.14, 'square', 0.04, i * 0.12); }); },
+    flap: function () { beep(500, 900, 0.08, 'triangle', 0.06); },
+    thud: function () { beep(150, 60, 0.12, 'triangle', 0.08); }
+  };
+  function toggleSound() {
+    muted = !muted;
+    if (!muted) {
+      try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.resume) actx.resume(); } catch (err) { actx = null; }
+      sfx.tick();
+    }
+    var b = document.getElementById('sound');
+    if (b) { b.textContent = muted ? 'Sound: off' : 'Sound: on'; b.setAttribute('aria-pressed', muted ? 'false' : 'true'); }
+  }
+
+  // Best score kept by this browser (like Local Storage in Construct).
+  function best(key) { try { return parseFloat(localStorage.getItem('c3demo-' + key)) || 0; } catch (e) { return 0; } }
+  function saveBest(key, v) { try { localStorage.setItem('c3demo-' + key, String(v)); } catch (e) {} }
+
+  function restart() { if (game) { keys = {}; game.restart(); } }
+
+  var last = 0, acc = 0, STEP = 1 / 60;
+  function frame(t) {
+    requestAnimationFrame(frame);
+    var dt = last ? Math.min(0.1, (t - last) / 1000) : 0; last = t; acc += dt;
+    var n = 0;
+    while (acc >= STEP && n < 6) {
+      pressed = {}; queue.forEach(function (k) { pressed[k] = true; }); queue = [];
+      taps = tapQ; tapQ = [];
+      game.update(STEP);
+      acc -= STEP; n++;
+    }
+    if (n === 6) acc = 0;
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    ctx.imageSmoothingEnabled = false;
+    game.draw(ctx);
+  }
+
+  function start(g) {
+    game = g; W = g.w; H = g.h;
+    fit();
+    document.getElementById('restart').addEventListener('click', function () { restart(); cv.focus(); });
+    document.getElementById('sound').addEventListener('click', toggleSound);
+    var fb = document.getElementById('full');
+    if (fb) {
+      if (!document.fullscreenEnabled) fb.hidden = true;
+      fb.addEventListener('click', function () {
+        if (document.fullscreenElement) document.exitFullscreen(); else stage.requestFullscreen().catch(function () {});
+      });
+    }
+    load(g.images).then(function () { (g.init || g.restart)(); window.demoReady = true; requestAnimationFrame(frame); showGame(); });
+  }
+
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function overlap(a, b) { return a.x1 < b.x2 && a.x2 > b.x1 && a.y1 < b.y2 && a.y2 > b.y1; }
+  function box(x, y, hw, hh) { return { x1: x - hw, y1: y - hh, x2: x + hw, y2: y + hh }; }
+  function inBox(p, x, y, hw, hh) { return Math.abs(p.x - x) <= hw && Math.abs(p.y - y) <= hh; }
+
+  return {
+    start: start, spr: spr, text: text, panel: panel, sfx: sfx, best: best, saveBest: saveBest,
+    rnd: rnd, clamp: clamp, overlap: overlap, box: box, inBox: inBox, img: function (n) { return imgs[n]; },
+    down: function (k) { return !!keys[k]; }, hit: function (k) { return !!pressed[k]; },
+    taps: function () { return taps; }, pointers: function () { return Array.from(ptrs.values()); },
+    touching: function () { return ptrs.size > 0; },
+    action: function () { return pressed.space || pressed.enter || pressed.up || taps.length > 0; },
+    ctx: function () { return ctx; }, roundRect: roundRect
+  };
+})();
+</script>
+<script>
+// Platformer: the finished game at the end of Construct 3 Lesson 13. Numbers match the lessons.
+(function () {
+  var P = '../../../piskel/';
+  var LW = 3840, VW = 1280, VH = 720;
+  // Platform behaviour defaults used in the lessons: Max speed 330, Acceleration/Deceleration 1500, Jump strength 650, Gravity 1500, Max fall 1000.
+  var MAXV = 330, ACC = 1500, DEC = 1500, JUMP = 650, GRAV = 1500, MAXFALL = 1000;
+  var HW = 17, TOP = 29, BOT = 32;            // player collision box around its centre (64 × 64 sprite)
+  var BEST_KEY = 'platformer-best';
+  var LEVEL = [ // [type, x, y, w, h, sine?]  (Lessons 1, 3 and 8)
+    ['ground', 160, 620, 256, 64], ['log', 480, 540, 192, 64], ['block', 700, 460, 64, 64, 1], ['ground', 960, 380, 256, 64],
+    ['log', 960, 252, 192, 64], ['block', 1200, 420, 64, 64, 1], ['ground', 1440, 500, 256, 64], ['log', 1720, 440, 192, 64],
+    ['ground', 2000, 520, 256, 64], ['block', 2240, 440, 64, 64, 1], ['log', 2440, 380, 192, 64], ['ground', 2720, 460, 256, 64],
+    ['ground', 3100, 560, 256, 64], ['block', 3340, 480, 64, 64, 1], ['ground', 3560, 400, 256, 64]
+  ];
+  var COINS = [[320, 480], [480, 470], [700, 390], [1040, 310], [1440, 436], [1720, 376], [2000, 456], [2440, 316], [3100, 496], [3520, 336]];
+  var SLIMES = [[960, 327], [2720, 407]];
+  var FLAG = [3640, 336];
+  var BTN = { left: [100, 620], right: [260, 620], jump: [1180, 620] }; // HUD buttons, 128 × 128, opacity 60
+  function playBtn() { return [640, screen === 'win' ? 560 : 440]; } // Title and Game Over 640, 440 · Win 640, 560 (Lesson 10)
+
+  var s; // game state
+  var START_X = +(location.search.match(/[?&]x=(\d+)/) || [0, 160])[1]; // testing aid: ?x=3400 starts near the flag
+  var screen = 'title', Score = 0, Lives = 3, bestShown = 0, t = 0, winTime = 0;
+
+  function goTitle() {
+    screen = 'title'; t = 0;
+    var b = Math.max(Score, K.best(BEST_KEY)); K.saveBest(BEST_KEY, b); bestShown = b;
+  }
+  function startGame() { Score = 0; Lives = 3; startLayout(); screen = 'play'; }
+  function startLayout() {
+    s = {
+      time: 0,
+      plats: LEVEL.map(function (p) { return { type: p[0], bx: p[1], x: p[1], y: p[2], w: p[3], h: p[4], sine: !!p[5], dx: 0 }; }),
+      coins: COINS.map(function (c) { return { x: c[0], y: c[1], alive: true }; }),
+      slimes: SLIMES.map(function (c) { return { bx: c[0], x: c[0], y: c[1] }; }),
+      p: { x: START_X, y: 300, vx: 0, vy: 0, floor: null, mirror: false, flash: 0 },
+      cam: 0
+    };
+  }
+  function rect(o) { return { x1: o.x - o.w / 2, y1: o.y - o.h / 2, x2: o.x + o.w / 2, y2: o.y + o.h / 2 }; }
+  function pbox(p) { return { x1: p.x - HW, y1: p.y - TOP, x2: p.x + HW, y2: p.y + BOT }; }
+
+  // Which HUD buttons are being touched (any finger, or the mouse button held down)
+  function held(name) {
+    var b = BTN[name];
+    return K.pointers().some(function (q) { return K.inBox(q, b[0], b[1], 74, 74); });
+  }
+  function tappedOn(b, r) {
+    return K.taps().some(function (q) { return K.inBox(q, b[0], b[1], r, r); });
+  }
+
+  function update(dt) {
+    t += dt;
+    if (screen !== 'play') {
+      if (tappedOn(playBtn(), 80) || K.hit('space') || K.hit('enter') || (screen === 'title' && K.hit('up'))) {
+        if (screen === 'title') startGame(); else goTitle();
+        K.sfx.tick();
+      }
+      return;
+    }
+    s.time += dt;
+    var p = s.p;
+    // Sine platforms (Period 4, Magnitude 40) and slimes (Period 3, Magnitude 80)
+    s.plats.forEach(function (o) {
+      if (!o.sine) return;
+      var nx = o.bx + 40 * Math.sin(2 * Math.PI * s.time / 4);
+      o.dx = nx - o.x; o.x = nx;
+    });
+    s.slimes.forEach(function (o) { o.x = o.bx + 80 * Math.sin(2 * Math.PI * s.time / 3); });
+
+    // Ride a moving block
+    if (p.floor && p.floor.dx) p.x += p.floor.dx;
+
+    // Controls: keyboard or touch buttons (Simulate control)
+    var left = K.down('left') || held('left'), right = K.down('right') || held('right');
+    var jump = K.hit('up') || K.hit('space') || tappedOn(BTN.jump, 74);
+    if (left && !right) { p.vx = Math.max(-MAXV, p.vx - ACC * dt); p.mirror = true; }
+    else if (right && !left) { p.vx = Math.min(MAXV, p.vx + ACC * dt); p.mirror = false; }
+    else { var d = DEC * dt; p.vx = Math.abs(p.vx) <= d ? 0 : p.vx - Math.sign(p.vx) * d; }
+    if (jump && p.floor) { p.vy = -JUMP; p.floor = null; K.sfx.jump(); }
+
+    // Move across, stop at solids (ground and blocks)
+    p.x += p.vx * dt;
+    s.plats.forEach(function (o) {
+      if (o.type === 'log') return;
+      var r = rect(o), b = pbox(p);
+      if (!K.overlap(r, b)) return;
+      if (b.y2 - r.y1 < 6) return; // standing on top edge
+      if (p.x < o.x) p.x = r.x1 - HW; else p.x = r.x2 + HW;
+      p.vx = 0;
+    });
+    // Fall, land on solids and on jump-thru logs from above
+    var prevBottom = p.y + BOT;
+    p.vy = Math.min(MAXFALL, p.vy + GRAV * dt);
+    p.y += p.vy * dt;
+    p.floor = null;
+    s.plats.forEach(function (o) {
+      var r = rect(o), b = pbox(p);
+      if (!K.overlap(r, b)) return;
+      if (p.vy >= 0 && prevBottom <= r.y1 + 8) { p.y = r.y1 - BOT; p.vy = 0; p.floor = o; }
+      else if (o.type !== 'log' && p.vy < 0 && b.y1 < r.y2) { p.y = r.y2 + TOP; p.vy = 0; }
+    });
+    // Event 1: fell off → back to the start
+    if (p.y > 800) { p.x = 160; p.y = 500; p.vx = p.vy = 0; }
+
+    // Coins
+    var b = pbox(p);
+    s.coins.forEach(function (c) {
+      if (c.alive && K.overlap(b, K.box(c.x, c.y, 12, 14))) { c.alive = false; Score++; K.sfx.coin(); }
+    });
+    // Slime: lose a life unless flashing
+    if (p.flash > 0) p.flash -= dt;
+    s.slimes.forEach(function (o) {
+      if (p.flash <= 0 && K.overlap(b, { x1: o.x - 20, y1: o.y - 2, x2: o.x + 20, y2: o.y + 24 })) {
+        Lives--; p.flash = 2; K.sfx.hurt();
+      }
+    });
+    if (Lives <= 0) { screen = 'over'; t = 0; return; }
+    // Flag → You win!
+    if (K.overlap(b, K.box(FLAG[0], FLAG[1], 20, 30))) { screen = 'win'; t = 0; K.sfx.win(); return; }
+    // Scroll To: camera follows, stays inside the layout
+    s.cam = K.clamp(p.x - VW / 2, 0, LW - VW);
+  }
+
+  function sky(c) { c.fillStyle = 'rgb(135,206,235)'; c.fillRect(0, 0, VW, VH); }
+  function playButton(alpha) {
+    var pulse = 1 + 0.04 * Math.sin(t * 5);
+    var b = playBtn();
+    K.spr('bright', 0, 32, 32, b[0], b[1], 128 * pulse, 128 * pulse, { alpha: alpha === undefined ? 1 : alpha });
+  }
+
+  function draw(c) {
+    sky(c);
+    if (screen === 'title') {
+      K.text('COIN RUNNER', 640, 160, 96, '#fff', 'center', { bold: true, shadow: 'rgba(0,0,0,.35)' });
+      K.spr('runner', 0, 32, 32, 520, 318, 64, 64);
+      [600, 650, 700, 750].forEach(function (x, i) { K.spr('coin', (Math.floor(t * 8) + i) % 4, 16, 16, x, 322, 32, 32); });
+      K.spr('slime', Math.floor(t * 3) % 2, 16, 16, 810, 326, 48, 48);
+      playButton();
+      K.text('TAP TO PLAY', 640, 518, 30, '#1d2330', 'center', { bold: true, alpha: (Math.floor(t * 2) % 2) ? 0.35 : 1 });
+      K.text('Best: ' + bestShown, 640, 580, 36, '#000', 'center');
+      return;
+    }
+    if (screen === 'over' || screen === 'win') {
+      if (screen === 'over') {
+        K.text('GAME OVER', 640, 160, 96, '#fff', 'center', { bold: true, shadow: 'rgba(0,0,0,.35)' });
+        K.text('Coins: ' + Score, 640, 300, 44, '#000', 'center');
+      } else {
+        K.text('You win!', 640, 150, 96, '#fff', 'center', { bold: true, shadow: 'rgba(0,0,0,.35)' });
+        K.spr('flag', Math.floor(t * 3) % 2, 16, 16, 640, 320, 96, 96);
+        K.text('You collected ' + Score + ' coins', 640, 390, 48, '#000', 'center');
+      }
+      playButton();
+      K.text('Back to the title', 640, playBtn()[1] + 74, 26, '#1d2330', 'center', { bold: true });
+      return;
+    }
+    c.save();
+    c.translate(-Math.round(s.cam), 0);
+    s.plats.forEach(function (o) {
+      var im = o.type, fw = o.type === 'ground' ? 64 : o.type === 'log' ? 48 : 16;
+      K.spr(im, 0, fw, 16, Math.round(o.x), o.y, o.w, o.h);
+    });
+    var cf = Math.floor(s.time * 8) % 4;
+    s.coins.forEach(function (k) { if (k.alive) K.spr('coin', cf, 16, 16, k.x, k.y, 32, 32); });
+    var sf = Math.floor(s.time * 3) % 2;
+    s.slimes.forEach(function (o) { K.spr('slime', sf, 16, 16, Math.round(o.x), o.y, 48, 48); });
+    K.spr('flag', Math.floor(s.time * 3) % 2, 16, 16, FLAG[0], FLAG[1], 64, 64);
+    var p = s.p, visible = p.flash <= 0 || Math.floor(p.flash / 0.1) % 2 === 0;
+    if (visible) K.spr('runner', 0, 32, 32, Math.round(p.x), Math.round(p.y), 64, 64, { mirror: p.mirror });
+    c.restore();
+    // HUD layer (Parallax 0)
+    K.text('Coins: ' + Score, 30, 20, 36, '#000');
+    K.spr('heart', 0, 16, 16, 46, 116, 32, 32);
+    K.text('Lives: ' + Lives, 70, 98, 36, '#000');
+    [['bleft', 'left'], ['bright', 'right'], ['bjump', 'jump']].forEach(function (q) {
+      var b = BTN[q[1]], on = q[1] === 'jump' ? false : held(q[1]);
+      K.spr(q[0], 0, 32, 32, b[0], b[1], on ? 120 : 128, on ? 120 : 128, { alpha: on ? 0.85 : 0.6 });
+    });
+  }
+  K.start({
+    w: VW, h: VH,
+    images: {
+      ground: P + 'lesson-00-three-platforms/img/ground.png', log: P + 'lesson-00-three-platforms/img/log.png',
+      block: P + 'lesson-00-three-platforms/img/block.png', runner: P + 'lesson-02-side-view-runner/img/runner-sheet.png',
+      coin: P + 'lesson-03-spinning-coin/img/coin.png', slime: P + 'lesson-04-slime-enemy/img/slime.png',
+      heart: P + 'lesson-05-heart-and-flag/img/heart.png', flag: P + 'lesson-05-heart-and-flag/img/flag.png',
+      bleft: P + 'lesson-06-touch-buttons/img/button-left.png', bright: P + 'lesson-06-touch-buttons/img/button-right.png',
+      bjump: P + 'lesson-06-touch-buttons/img/button-jump.png'
+    },
+    restart: function () { startGame(); },
+    init: goTitle,
+    update: update,
+    draw: draw
+  });
+  window.demo = function () { return { screen: screen, score: Score, lives: Lives, best: K.best(BEST_KEY), x: s ? s.p.x : 0, y: s ? s.p.y : 0, floor: !!(s && s.p.floor), floorEnd: s && s.p.floor ? s.p.floor.x + s.p.floor.w / 2 : null, cam: s ? s.cam : 0 }; };
+})();
+</script>
+</body>
+</html>

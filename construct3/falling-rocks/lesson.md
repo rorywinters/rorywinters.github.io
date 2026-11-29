@@ -1,6 +1,7 @@
 ---
 title: Space Shooter 2: Falling Rocks
 program: Construct 3
+demolink: ../demos/space-shooter/
 blurb: Rocks appear at random places along the top every second and fall towards your ship. Lasers break them for points; a rock that hits the ship starts the game over. About one class period.
 ---
 Your ship can fire, so now it needs something to shoot. Every second a **System → Create object** action makes a new rock at a **random** spot along the top, and the rock falls with the Bullet behaviour. A laser that hits a rock destroys both and adds a point; a rock that hits the ship sets the score back to 0 and restarts. These steps are for Construct 3 in the browser ([editor.construct.net](https://editor.construct.net/)).

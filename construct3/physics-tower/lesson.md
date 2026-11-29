@@ -1,6 +1,8 @@
 ---
 title: Knock Down the Tower
 program: Construct 3
+demo: ../demos/physics-tower/
+demothumb: ../demos/physics-tower/thumb.png
 blurb: Build a tower of crates that obeys real-world physics, then tap anywhere to launch a ball at it and watch the crates tumble. A one-event phone game. About one class period.
 ---
 The **Physics** behaviour makes objects fall, stack, bounce and topple like real things. You build a tower of eight crates on the ground, and each tap launches a ball from the left towards the spot you tapped, with an **impulse**: a sudden push. These steps are for Construct 3 in the browser ([editor.construct.net](https://editor.construct.net/)).

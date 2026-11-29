@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Space Shooter · Play the finished game · Winters Innovative Solutions</title>
+<style>
+:root { --ink:#1d2330; --quiet:#5b6475; --line:#d9dee7; --bg:#f6f7f9; --blue:#2f6fdb; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+.wrap { max-width: 960px; margin: 0 auto; padding: 16px 20px 48px; }
+a { color: #1f5fc4; }
+.crumb { font-size: 14px; color: var(--quiet); }
+h1 { font-size: 26px; margin: 4px 0 2px; }
+.sub { color: var(--quiet); margin: 0 0 10px; }
+.demo-note { margin: 0 0 12px; padding: 8px 12px; border-left: 4px solid var(--blue); background: #ecf2fd; border-radius: 0 8px 8px 0; font-size: 15px; }
+#stage { display: flex; flex-direction: column; align-items: center; justify-content: center; background: #1d2330; border-radius: 12px; padding: 0; overflow: hidden; }
+#stage:fullscreen { border-radius: 0; background: #000; }
+#game { display: block; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; outline: none; }
+#turn { margin: 6px 0 0; font-size: 14px; color: var(--quiet); text-align: center; }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; justify-content: center; }
+.bar button { font: inherit; font-weight: 700; padding: 10px 18px; border-radius: 10px; border: 0; cursor: pointer; background: #e3e8f0; color: var(--ink); min-height: 44px; }
+.bar button#restart { background: var(--blue); color: #fff; box-shadow: 0 3px 0 #1d4ea3; }
+.bar button[aria-pressed="true"] { background: #1e7a34; color: #fff; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 700px) { .cols { grid-template-columns: 1fr; } .wrap { padding: 10px 8px 40px; } h1 { font-size: 22px; } #stage { border-radius: 8px; } }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }
+.card h2 { font-size: 17px; margin: 0 0 6px; }
+.card table { border-collapse: collapse; width: 100%; font-size: 15px; }
+.card td, .card th { border-top: 1px solid var(--line); padding: 5px 6px; text-align: left; vertical-align: top; }
+.card th { width: 34%; color: var(--quiet); font-weight: 600; }
+.card ul { margin: 0; padding-left: 20px; }
+footer { margin-top: 24px; font-size: 14px; color: var(--quiet); }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="crumb"><a href="../../../">Lessons</a> › <a href="../../">Construct 3</a> › <a href="../">Play the finished games</a></div>
+  <h1>Space Shooter: play the finished game</h1>
+  <p class="sub">The shooter you finish at the end of Lesson 20: an auto-firing ship, falling rocks that take 3 hits, sparks and a floating +1.</p>
+</header>
+<p class="demo-note"><b>This is a demo of what you'll build</b> — made with plain JavaScript; your version is made in Construct 3.</p>
+<div id="stage"><canvas id="game" tabindex="0" aria-label="Space Shooter game"></canvas></div>
+<p id="turn" hidden>Tip: turn your phone sideways for a bigger game.</p>
+<div class="bar"><button type="button" id="restart">↻ Restart</button><button type="button" id="sound" aria-pressed="false">Sound: off</button><button type="button" id="full">Full screen</button></div>
+<div class="cols">
+<section class="card"><h2>How to play</h2><table><tr><th>Phone</th><td>Slide your finger along the screen: the ship follows it</td></tr><tr><th>Mouse</th><td>Hold the button down and move</td></tr><tr><th>Keyboard</th><td>← → or A D</td></tr><tr><th>Goal</th><td>Each rock takes 3 hits and flashes when hit. Break it for +1. A rock that reaches the ship costs a life; you have 3.</td></tr></table></section>
+<section class="card"><h2>Build it in Construct 3</h2><ul><li><a href="../../space-ship-fires/">Lesson 17: Space Shooter 1: A Ship That Fires</a></li><li><a href="../../falling-rocks/">Lesson 18: Space Shooter 2: Falling Rocks</a></li><li><a href="../../explosions/">Lesson 19: Space Shooter 3: Explosions</a></li><li><a href="../../tough-rocks/">Lesson 20: Space Shooter 4: Tough Rocks</a></li></ul></section>
+</div>
+<footer>Winters Innovative Solutions · All pictures are the Piskel sprites from the lessons · <a href="../">All six game demos</a></footer>
+</div>
+<script>
+// Demo kit: canvas scaling, keyboard + touch input, fixed-step loop, sprites, beeps (muted by default), best score.
+var K = (function () {
+  'use strict';
+  var stage = document.getElementById('stage'), cv = document.getElementById('game'), ctx = cv.getContext('2d');
+  var W = 640, H = 360, scale = 1, game = null, imgs = {}, muted = true, actx = null;
+  var keys = {}, queue = [], pressed = {}, ptrs = new Map(), tapQ = [], taps = [];
+  var KEYMAP = { ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', ArrowUp: 'up', KeyW: 'up',
+    ArrowDown: 'down', KeyS: 'down', Space: 'space', Enter: 'enter', NumpadEnter: 'enter' };
+
+  function fit() {
+    var fs = document.fullscreenElement === stage;
+    var availW = fs ? innerWidth : stage.clientWidth;
+    var availH = fs ? innerHeight : Math.max(200, innerHeight - (innerWidth < 700 || innerHeight < 500 ? 16 : 60));
+    var s = Math.min(availW / W, availH / H);
+    var cw = Math.floor(W * s), ch = Math.floor(H * s), dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.style.width = cw + 'px'; cv.style.height = ch + 'px';
+    // Draw at screen resolution: pixel art stays sharp (no smoothing) and text stays smooth.
+    cv.width = Math.max(W, Math.round(cw * dpr)); cv.height = Math.round(cv.width * H / W);
+    scale = cv.width / W;
+    var hint = document.getElementById('turn');
+    if (hint) hint.hidden = !(W > H && innerWidth < 700 && innerHeight > innerWidth);
+  }
+  // Phones: after loading or turning the phone, nudge the page so the whole game is on the screen.
+  var lastOrient = null;
+  function showGame() {
+    if (!matchMedia('(pointer: coarse)').matches) return;
+    var o = innerWidth > innerHeight ? 'land' : 'port';
+    if (o === lastOrient) return;
+    lastOrient = o;
+    setTimeout(function () {
+      var r = cv.getBoundingClientRect(), d = r.bottom - innerHeight + 6;
+      if (d > 0) scrollBy(0, Math.min(d, r.top - 4));
+    }, 120);
+  }
+  addEventListener('resize', function () { fit(); showGame(); });
+  document.addEventListener('fullscreenchange', fit);
+
+  // Keyboard
+  addEventListener('keydown', function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA') return;
+    var k = KEYMAP[e.code];
+    if (e.code === 'KeyR') { e.preventDefault(); if (!e.repeat) restart(); return; }
+    if (e.code === 'KeyM') { if (!e.repeat) toggleSound(); return; }
+    if (!k) return;
+    e.preventDefault();
+    if (!keys[k]) queue.push(k);
+    keys[k] = true;
+  });
+  addEventListener('keyup', function (e) { var k = KEYMAP[e.code]; if (k) keys[k] = false; });
+  addEventListener('blur', function () { keys = {}; ptrs.clear(); });
+
+  // Pointer (touch, mouse, pen) in game coordinates
+  function toGame(e) {
+    var r = cv.getBoundingClientRect();
+    return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height };
+  }
+  cv.addEventListener('pointerdown', function (e) {
+    e.preventDefault();
+    try { cv.setPointerCapture(e.pointerId); } catch (err) {}
+    var p = toGame(e); ptrs.set(e.pointerId, p); tapQ.push({ x: p.x, y: p.y });
+    // On a phone the game may be partly off the screen: bring it into view.
+    var r = cv.getBoundingClientRect();
+    if (e.pointerType === 'touch' && (r.top < -4 || r.bottom > innerHeight + 4)) stage.scrollIntoView({ block: r.height > innerHeight ? 'start' : 'center', behavior: 'smooth' });
+  });
+  cv.addEventListener('pointermove', function (e) { if (ptrs.has(e.pointerId)) ptrs.set(e.pointerId, toGame(e)); });
+  function up(e) { ptrs.delete(e.pointerId); }
+  cv.addEventListener('pointerup', up);
+  cv.addEventListener('pointercancel', up);
+  cv.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+
+  // Images
+  function load(map) {
+    return Promise.all(Object.keys(map).map(function (k) {
+      return new Promise(function (res) {
+        var im = new Image();
+        im.onload = function () { imgs[k] = im; res(); };
+        im.onerror = function () { console.warn('Missing picture: ' + map[k]); res(); };
+        im.src = map[k];
+      });
+    }));
+  }
+  // Draw frame f of a sheet (frames in one row) centred on x, y at size w × h.
+  function spr(name, f, fw, fh, x, y, w, h, o) {
+    var im = imgs[name]; if (!im) return;
+    o = o || {};
+    ctx.save();
+    ctx.translate(x, y);
+    if (o.angle) ctx.rotate(o.angle);
+    if (o.mirror) ctx.scale(-1, 1);
+    if (o.alpha !== undefined) ctx.globalAlpha = o.alpha;
+    ctx.drawImage(im, f * fw, 0, fw, fh, -w / 2, -h / 2, w, h);
+    ctx.restore();
+  }
+  function text(s, x, y, size, colour, align, opts) {
+    opts = opts || {};
+    ctx.save();
+    ctx.font = (opts.bold ? 'bold ' : '') + size + 'px Arial, Helvetica, sans-serif';
+    ctx.fillStyle = colour || '#000';
+    ctx.textAlign = align || 'left';
+    ctx.textBaseline = opts.base || 'top';
+    if (opts.alpha !== undefined) ctx.globalAlpha = opts.alpha;
+    if (opts.shadow) { ctx.shadowColor = opts.shadow; ctx.shadowOffsetX = 2; ctx.shadowOffsetY = 2; }
+    ctx.fillText(s, x, y);
+    ctx.restore();
+  }
+  // A dim panel with lines of text, used for start / game over messages.
+  function panel(lines, opts) {
+    opts = opts || {};
+    var lh = opts.lh || Math.round(H / 12), big = opts.big || Math.round(H / 9);
+    var h = big * 1.4 + (lines.length - 1) * lh + 30, w = Math.min(W - 20, opts.w || W * 0.8);
+    var x = (W - w) / 2, y = (opts.y !== undefined ? opts.y : (H - h) / 2);
+    ctx.save();
+    ctx.fillStyle = 'rgba(10,14,30,0.78)';
+    roundRect(x, y, w, h, 14); ctx.fill();
+    ctx.restore();
+    text(lines[0], W / 2, y + 14, big, '#ffd84a', 'center', { bold: true });
+    for (var i = 1; i < lines.length; i++) text(lines[i], W / 2, y + 18 + big * 1.25 + (i - 1) * lh, Math.round(lh * 0.72), '#fff', 'center');
+  }
+  function roundRect(x, y, w, h, r) {
+    ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+  }
+
+  // Sound: tiny beeps, off until the Sound button (or M) turns them on.
+  function beep(f1, f2, dur, type, vol, delay) {
+    if (muted || !actx) return;
+    var t = actx.currentTime + (delay || 0), o = actx.createOscillator(), g = actx.createGain();
+    o.type = type || 'square';
+    o.frequency.setValueAtTime(f1, t);
+    if (f2 && f2 !== f1) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+    g.gain.setValueAtTime(vol || 0.05, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(actx.destination);
+    o.start(t); o.stop(t + dur + 0.02);
+  }
+  var sfx = {
+    coin: function () { beep(988, 988, 0.07, 'square', 0.04); beep(1319, 1319, 0.14, 'square', 0.04, 0.07); },
+    jump: function () { beep(300, 700, 0.15, 'square', 0.035); },
+    hurt: function () { beep(400, 90, 0.3, 'sawtooth', 0.05); },
+    shoot: function () { beep(1200, 500, 0.06, 'square', 0.015); },
+    boom: function () { beep(220, 40, 0.25, 'sawtooth', 0.05); },
+    tick: function () { beep(660, 660, 0.04, 'triangle', 0.05); },
+    win: function () { [523, 659, 784, 1047].forEach(function (f, i) { beep(f, f, 0.14, 'square', 0.04, i * 0.12); }); },
+    flap: function () { beep(500, 900, 0.08, 'triangle', 0.06); },
+    thud: function () { beep(150, 60, 0.12, 'triangle', 0.08); }
+  };
+  function toggleSound() {
+    muted = !muted;
+    if (!muted) {
+      try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.resume) actx.resume(); } catch (err) { actx = null; }
+      sfx.tick();
+    }
+    var b = document.getElementById('sound');
+    if (b) { b.textContent = muted ? 'Sound: off' : 'Sound: on'; b.setAttribute('aria-pressed', muted ? 'false' : 'true'); }
+  }
+
+  // Best score kept by this browser (like Local Storage in Construct).
+  function best(key) { try { return parseFloat(localStorage.getItem('c3demo-' + key)) || 0; } catch (e) { return 0; } }
+  function saveBest(key, v) { try { localStorage.setItem('c3demo-' + key, String(v)); } catch (e) {} }
+
+  function restart() { if (game) { keys = {}; game.restart(); } }
+
+  var last = 0, acc = 0, STEP = 1 / 60;
+  function frame(t) {
+    requestAnimationFrame(frame);
+    var dt = last ? Math.min(0.1, (t - last) / 1000) : 0; last = t; acc += dt;
+    var n = 0;
+    while (acc >= STEP && n < 6) {
+      pressed = {}; queue.forEach(function (k) { pressed[k] = true; }); queue = [];
+      taps = tapQ; tapQ = [];
+      game.update(STEP);
+      acc -= STEP; n++;
+    }
+    if (n === 6) acc = 0;
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    ctx.imageSmoothingEnabled = false;
+    game.draw(ctx);
+  }
+
+  function start(g) {
+    game = g; W = g.w; H = g.h;
+    fit();
+    document.getElementById('restart').addEventListener('click', function () { restart(); cv.focus(); });
+    document.getElementById('sound').addEventListener('click', toggleSound);
+    var fb = document.getElementById('full');
+    if (fb) {
+      if (!document.fullscreenEnabled) fb.hidden = true;
+      fb.addEventListener('click', function () {
+        if (document.fullscreenElement) document.exitFullscreen(); else stage.requestFullscreen().catch(function () {});
+      });
+    }
+    load(g.images).then(function () { (g.init || g.restart)(); window.demoReady = true; requestAnimationFrame(frame); showGame(); });
+  }
+
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function overlap(a, b) { return a.x1 < b.x2 && a.x2 > b.x1 && a.y1 < b.y2 && a.y2 > b.y1; }
+  function box(x, y, hw, hh) { return { x1: x - hw, y1: y - hh, x2: x + hw, y2: y + hh }; }
+  function inBox(p, x, y, hw, hh) { return Math.abs(p.x - x) <= hw && Math.abs(p.y - y) <= hh; }
+
+  return {
+    start: start, spr: spr, text: text, panel: panel, sfx: sfx, best: best, saveBest: saveBest,
+    rnd: rnd, clamp: clamp, overlap: overlap, box: box, inBox: inBox, img: function (n) { return imgs[n]; },
+    down: function (k) { return !!keys[k]; }, hit: function (k) { return !!pressed[k]; },
+    taps: function () { return taps; }, pointers: function () { return Array.from(ptrs.values()); },
+    touching: function () { return ptrs.size > 0; },
+    action: function () { return pressed.space || pressed.enter || pressed.up || taps.length > 0; },
+    ctx: function () { return ctx; }, roundRect: roundRect
+  };
+})();
+</script>
+<script>
+// Space Shooter: the finished game at the end of Construct 3 Lesson 20.
+(function () {
+  var P = '../../../piskel/';
+  var BEST_KEY = 'space-best';
+  var s, screen = 'start', t = 0;
+  function reset() {
+    s = { ship: { x: 320, y: 330 }, lasers: [], rocks: [], sparks: [], plus: [], score: 0, lives: 3, fire: 0, rockT: 0.5, time: 0 };
+  }
+  function burst(x, y) { // Particles: One-shot · Rate 30 · Spray cone 360 · Speed 150 · Size 8 · Timeout 0.6
+    for (var i = 0; i < 30; i++) {
+      var a = Math.random() * Math.PI * 2, v = 150 * K.rnd(0.6, 1.2);
+      s.sparks.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 0.6 });
+    }
+  }
+  function update(dt) {
+    t += dt;
+    if (screen !== 'play') {
+      if (K.action() && (screen === 'start' || t > 0.4)) { reset(); screen = 'play'; t = 0; K.sfx.tick(); }
+      return;
+    }
+    s.time += dt;
+    var sh = s.ship;
+    // Touch Is in touch → Set X clamp(Touch.X, 16, 624); arrow keys too
+    var ps = K.pointers();
+    if (ps.length) sh.x = K.clamp(ps[ps.length - 1].x, 16, 624);
+    if (K.down('left')) sh.x -= 320 * dt;
+    if (K.down('right')) sh.x += 320 * dt;
+    sh.x = K.clamp(sh.x, 16, 624);
+    // Every 0.3 seconds: Spawn Laser (Bullet Speed 400, angle of motion 270)
+    s.fire -= dt;
+    if (s.fire <= 0) { s.fire += 0.3; s.lasers.push({ x: sh.x, y: sh.y - 10 }); }
+    // Every 1 second: Create Rock at random(16, 624), 0 · Bullet Speed 120 down · Health 3
+    s.rockT -= dt;
+    if (s.rockT <= 0) { s.rockT += 1; s.rocks.push({ x: K.rnd(16, 624), y: 0, hp: 3, flash: 0 }); }
+    s.lasers.forEach(function (l) { l.y -= 400 * dt; });
+    s.rocks.forEach(function (r) { r.y += 120 * dt; if (r.flash > 0) r.flash -= dt; });
+    // Laser hits Rock: Health − 1, Flash 0.05, 0.05, 0.3; at 0: sparks, +1, Score + 1
+    s.lasers.forEach(function (l) {
+      if (l.dead) return;
+      for (var i = 0; i < s.rocks.length; i++) {
+        var r = s.rocks[i];
+        if (r.dead || Math.abs(l.x - r.x) > 16 || Math.abs(l.y - r.y) > 20) continue;
+        l.dead = true; r.hp--; r.flash = 0.3; K.sfx.tick();
+        if (r.hp <= 0) {
+          r.dead = true; burst(r.x, r.y); s.score++; K.sfx.boom();
+          s.plus.push({ x: r.x, y: r.y, age: 0 });
+        }
+        break;
+      }
+    });
+    // Ship hits Rock: Rock Destroy · Lives − 1 · sparks
+    s.rocks.forEach(function (r) {
+      if (!r.dead && Math.abs(r.x - sh.x) < 26 && Math.abs(r.y - sh.y) < 26) {
+        r.dead = true; s.lives--; burst(sh.x, sh.y); K.sfx.hurt(); s.shake = 0.3;
+      }
+    });
+    if (s.shake > 0) s.shake -= dt;
+    s.sparks.forEach(function (p) { p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt; });
+    s.plus.forEach(function (p) { p.y -= 40 * dt; p.age += dt; });
+    // Destroy outside layout
+    s.lasers = s.lasers.filter(function (l) { return !l.dead && l.y > -20; });
+    s.rocks = s.rocks.filter(function (r) { return !r.dead && r.y < 380; });
+    s.sparks = s.sparks.filter(function (p) { return p.life > 0; });
+    s.plus = s.plus.filter(function (p) { return p.age < 0.8; });
+    if (s.lives <= 0) {
+      screen = 'over'; t = 0;
+      var b = K.best(BEST_KEY); s.newBest = s.score > b; if (s.newBest) K.saveBest(BEST_KEY, s.score);
+    }
+  }
+  function draw(c) {
+    c.fillStyle = 'rgb(16,16,40)'; c.fillRect(0, 0, 640, 360);
+    c.save();
+    if (s.shake > 0) c.translate(K.rnd(-3, 3), K.rnd(-3, 3));
+    s.lasers.forEach(function (l) { K.spr('laser', 0, 4, 8, Math.round(l.x), Math.round(l.y), 8, 16); });
+    s.rocks.forEach(function (r) {
+      var hidden = r.flash > 0 && Math.floor(r.flash / 0.05) % 2 === 0;
+      if (!hidden) K.spr('rock', 0, 16, 16, Math.round(r.x), Math.round(r.y), 32, 32);
+    });
+    s.sparks.forEach(function (p) { K.spr('spark', 0, 4, 4, p.x, p.y, 8, 8, { alpha: Math.max(0, p.life / 0.6) }); });
+    s.plus.forEach(function (p) { K.text('+1', p.x, p.y, 14, '#fff', 'center', { base: 'middle', bold: true, alpha: p.age < 0.2 ? 1 : Math.max(0, 1 - (p.age - 0.2) / 0.6) }); });
+    if (screen !== 'over') K.spr('ship', 0, 16, 16, Math.round(s.ship.x), s.ship.y, 32, 32);
+    c.restore();
+    K.text('Score: ' + s.score, 10, 6, 18, '#fff');
+    K.text('Lives: ' + s.lives, 440, 6, 18, '#fff');
+    if (screen === 'start') K.panel(['Space Shooter', 'Slide your finger (or hold the mouse) along the', 'bottom, or use the ← → keys. The ship fires by itself.', 'Big rocks take 3 hits. You have 3 lives.', 'Tap or press Space to start'], { lh: 24, big: 34 });
+    if (screen === 'over') K.panel(['Game over', 'Score: ' + s.score + (s.newBest ? '  (new best!)' : ''), 'Best: ' + K.best(BEST_KEY), 'Tap or press Space to play again'], { lh: 26, big: 36 });
+  }
+  K.start({
+    w: 640, h: 360,
+    images: { ship: P + 'lesson-09-spaceship-laser/img/ship.png', laser: P + 'lesson-09-spaceship-laser/img/laser.png', rock: P + 'lesson-10-rock-spark/img/rock.png', spark: P + 'lesson-10-rock-spark/img/spark.png' },
+    init: function () { reset(); screen = 'start'; },
+    restart: function () { reset(); screen = 'play'; t = 0; },
+    update: update, draw: draw
+  });
+  window.demo = function () { return { screen: screen, score: s.score, lives: s.lives, x: s.ship.x, rocks: s.rocks.length, lasers: s.lasers.length }; };
+})();
+</script>
+</body>
+</html>

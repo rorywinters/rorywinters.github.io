@@ -1,6 +1,7 @@
 ---
 title: Sound Effects
 program: Construct 3
+demolink: ../demos/platformer/
 blurb: Make retro jump, coin and hurt sounds in your browser at sfxr.me, bring them into Construct 3, and play each one at the right moment with the Audio object. About one class period.
 ---
 Games feel alive when they make noise. You make three retro sound effects at **sfxr.me**, import them into your platformer, and add an **Audio** object. Then one new event and two new actions play a jump sound, a coin sound and a hurt sound. These steps are for Construct 3 in the browser ([editor.construct.net](https://editor.construct.net/)).

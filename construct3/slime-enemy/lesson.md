@@ -1,6 +1,7 @@
 ---
 title: A Slime Enemy
 program: Construct 3
+demolink: ../demos/platformer/
 blurb: Put a wobbling slime on the top ground that slides back and forth on its own. If the player touches it, the level starts over. About one class period.
 ---
 Your platformer gets its first enemy: the slime from Piskel. It wobbles, patrols the top ground with the **Sine** behaviour you already know, and one event starts the level over when the player runs into it. These steps are for Construct 3 in the browser ([editor.construct.net](https://editor.construct.net/)).

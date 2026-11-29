@@ -1,6 +1,8 @@
 ---
 title: Collect Coins and Keep Score
 program: Construct 3
+demo: ../demos/platformer/
+demothumb: ../demos/platformer/thumb.png
 blurb: Add four spinning coins to your platformer. When the player touches one, it disappears and the score at the top of the screen goes up. About one class period.
 ---
 You open your platformer, bring in the spinning coin from Piskel, and place four coins where the player has to run and jump to reach them. One event makes a coin vanish when the player touches it and adds 1 to a **Coins:** counter at the top of the screen. These steps are for Construct 3 in the browser ([editor.construct.net](https://editor.construct.net/)).

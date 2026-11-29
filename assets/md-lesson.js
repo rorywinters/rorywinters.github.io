@@ -151,6 +151,11 @@
       (meta.blurb ? '<p class="sub">' + inline(meta.blurb) + '</p>' : '') + '</header>';
     if (meta.simulator) html += '<p class="simlink"><a href="' + meta.simulator + '">Simulator</a></p>';
     if (meta.video) html += '<p class="vidlink"><a href="' + meta.video + '" target="_blank" rel="noreferrer">▶ Watch the video for this lesson</a></p>';
+    // demo: link to a playable finished game (big button); demolink: the same as a small line.
+    if (meta.demo) html += '<a class="demoplay" href="' + meta.demo + '" style="display:flex;align-items:center;gap:14px;margin:12px 0 16px;padding:12px 16px;border-radius:12px;background:#7a4fd6;color:#fff;text-decoration:none;box-shadow:0 3px 0 #5232a0;flex-wrap:wrap">' +
+      (meta.demothumb ? '<img src="' + meta.demothumb + '" alt="" style="width:128px;max-width:40%;border-radius:8px;border:2px solid rgba(255,255,255,.6);image-rendering:pixelated">' : '') +
+      '<span style="flex:1 1 200px"><b style="display:block;font-size:22px;letter-spacing:.02em">▶ Play the finished game</b><span style="font-size:15px;opacity:.95">Try the game you will build, on a laptop or a phone. It is a demo made with plain JavaScript; your version is made in Construct 3.</span></span></a>';
+    if (meta.demolink) html += '<p class="demolink" style="margin:8px 0 14px"><a href="' + meta.demolink + '" style="display:inline-block;padding:6px 12px;border-radius:8px;background:#7a4fd6;color:#fff;text-decoration:none;font-size:14px">▶ Play the finished game</a> <span style="color:#5b6475;font-size:14px">the game these lessons build</span></p>';
 
     // Split: intro (before first ## or ```brief), brief, parts.
     var intro = [], brief = null, parts = [], cur = null, i = 0;

@@ -1,6 +1,7 @@
 ---
 title: Three Lives and a Flash
 program: Construct 3
+demolink: ../demos/platformer/
 blurb: Give the player 3 lives shown with a heart. Touching the slime costs a life and makes the player flash, and while it flashes it can't be hurt. Out of lives, the level starts over. About one class period.
 ---
 Right now one touch of the slime sends you back to the start. In this lesson the player gets **3 lives**. A hit takes one away and makes the player blink for 2 seconds, and while it blinks the slime can't hurt it again. When the lives run out, the level starts over. These steps are for Construct 3 in the browser ([editor.construct.net](https://editor.construct.net/)).

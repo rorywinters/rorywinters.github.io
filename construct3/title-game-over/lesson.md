@@ -1,6 +1,7 @@
 ---
 title: Title Screen and Game Over
 program: Construct 3
+demolink: ../demos/platformer/
 blurb: Add a title screen with a Play button that works with a tap or a click, a Game Over screen for when the lives run out, and a button on the Win screen, so the game loops like a real one. About one class period.
 ---
 Your game starts straight in the level and restarts when the lives run out. In this lesson it gets a **Title** screen with a **Play** button, a **Game Over** screen, and a way back to the title from both Game Over and Win. Buttons use the **Touch** object, so the same button works with a mouse click on the laptop and a finger tap on a phone. These steps are for Construct 3 in the browser ([editor.construct.net](https://editor.construct.net/)).

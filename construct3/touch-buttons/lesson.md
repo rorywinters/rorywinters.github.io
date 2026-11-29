@@ -1,6 +1,7 @@
 ---
 title: Touch Buttons: Play It on Your Phone
 program: Construct 3
+demolink: ../demos/platformer/
 blurb: Put left, right and jump buttons on the HUD layer, make them drive the player with Simulate control, and play your platformer on a phone. About one class period.
 ---
 A phone has no arrow keys. In this lesson you put three buttons on the screen: ◀ and ▶ along the bottom left and ▲ on the bottom right. Holding a button makes the player run, and tapping ▲ makes it jump, using the Platform behaviour's **Simulate control** action. Then you play the game on your phone. These steps are for Construct 3 in the browser ([editor.construct.net](https://editor.construct.net/)).

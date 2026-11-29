@@ -1,6 +1,8 @@
 ---
 title: A Maze Made of Tiles
 program: Construct 3
+demo: ../demos/maze/
+demothumb: ../demos/maze/thumb.png
 blurb: Start a new top-down game. Paint a maze with a Tilemap and your Piskel tiles, make the walls solid, and drive the rover through it with the arrow keys to the coin at the end. About one class period.
 ---
 This is a new game. You paint a maze with a **Tilemap**, an object that draws a whole grid of tiles from one small tileset picture. The walls get the **Solid** behaviour, the rover gets **8 Direction** set to four directions, and one event says **You escaped!** when the rover reaches the coin. These steps are for Construct 3 in the browser ([editor.construct.net](https://editor.construct.net/)).

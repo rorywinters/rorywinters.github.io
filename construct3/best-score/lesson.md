@@ -1,6 +1,7 @@
 ---
 title: Save the Best Score
 program: Construct 3
+demolink: ../demos/platformer/
 blurb: Show a Best score on the title screen that is kept by the browser with Local Storage, so it's still there after you close the game and come back tomorrow. About one class period.
 ---
 Variables forget everything when the game closes. **Local Storage** saves a value in the browser, like a tiny file, so it's still there next time. In this lesson the title screen checks the saved best score each time it opens, keeps whichever is bigger, the saved best or the score you just got, and shows **Best: 12**. These steps are for Construct 3 in the browser ([editor.construct.net](https://editor.construct.net/)).

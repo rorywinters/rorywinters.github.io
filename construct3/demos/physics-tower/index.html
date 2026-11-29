@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knock Down the Tower · Play the finished game · Winters Innovative Solutions</title>
+<style>
+:root { --ink:#1d2330; --quiet:#5b6475; --line:#d9dee7; --bg:#f6f7f9; --blue:#2f6fdb; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+.wrap { max-width: 960px; margin: 0 auto; padding: 16px 20px 48px; }
+a { color: #1f5fc4; }
+.crumb { font-size: 14px; color: var(--quiet); }
+h1 { font-size: 26px; margin: 4px 0 2px; }
+.sub { color: var(--quiet); margin: 0 0 10px; }
+.demo-note { margin: 0 0 12px; padding: 8px 12px; border-left: 4px solid var(--blue); background: #ecf2fd; border-radius: 0 8px 8px 0; font-size: 15px; }
+#stage { display: flex; flex-direction: column; align-items: center; justify-content: center; background: #1d2330; border-radius: 12px; padding: 0; overflow: hidden; }
+#stage:fullscreen { border-radius: 0; background: #000; }
+#game { display: block; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; outline: none; }
+#turn { margin: 6px 0 0; font-size: 14px; color: var(--quiet); text-align: center; }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; justify-content: center; }
+.bar button { font: inherit; font-weight: 700; padding: 10px 18px; border-radius: 10px; border: 0; cursor: pointer; background: #e3e8f0; color: var(--ink); min-height: 44px; }
+.bar button#restart { background: var(--blue); color: #fff; box-shadow: 0 3px 0 #1d4ea3; }
+.bar button[aria-pressed="true"] { background: #1e7a34; color: #fff; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 700px) { .cols { grid-template-columns: 1fr; } .wrap { padding: 10px 8px 40px; } h1 { font-size: 22px; } #stage { border-radius: 8px; } }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }
+.card h2 { font-size: 17px; margin: 0 0 6px; }
+.card table { border-collapse: collapse; width: 100%; font-size: 15px; }
+.card td, .card th { border-top: 1px solid var(--line); padding: 5px 6px; text-align: left; vertical-align: top; }
+.card th { width: 34%; color: var(--quiet); font-weight: 600; }
+.card ul { margin: 0; padding-left: 20px; }
+footer { margin-top: 24px; font-size: 14px; color: var(--quiet); }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="crumb"><a href="../../../">Lessons</a> › <a href="../../">Construct 3</a> › <a href="../">Play the finished games</a></div>
+  <h1>Knock Down the Tower: play the finished game</h1>
+  <p class="sub">The physics game from Lesson 22: tap anywhere and a heavy ball flies towards your tap at a tower of 8 crates.</p>
+</header>
+<p class="demo-note"><b>This is a demo of what you'll build</b> — made with plain JavaScript; your version is made in Construct 3.</p>
+<div id="stage"><canvas id="game" tabindex="0" aria-label="Knock Down the Tower game"></canvas></div>
+<p id="turn" hidden>Tip: turn your phone sideways for a bigger game.</p>
+<div class="bar"><button type="button" id="restart">↻ Restart</button><button type="button" id="sound" aria-pressed="false">Sound: off</button><button type="button" id="full">Full screen</button></div>
+<div class="cols">
+<section class="card"><h2>How to play</h2><table><tr><th>Phone / mouse</th><td>Tap or click where you want the ball to go. Tap above the tower to lob it.</td></tr><tr><th>Keyboard</th><td>Arrow keys move the red aim · Space throws</td></tr><tr><th>Goal</th><td>Knock all 8 crates over in as few throws as you can (the counters are a demo extra)</td></tr><tr><th>Start again</th><td>Restart button or R</td></tr></table></section>
+<section class="card"><h2>Build it in Construct 3</h2><ul><li><a href="../../physics-tower/">Lesson 22: Knock Down the Tower</a></li></ul></section>
+</div>
+<footer>Winters Innovative Solutions · All pictures are the Piskel sprites from the lessons · <a href="../">All six game demos</a></footer>
+</div>
+<script>
+// Demo kit: canvas scaling, keyboard + touch input, fixed-step loop, sprites, beeps (muted by default), best score.
+var K = (function () {
+  'use strict';
+  var stage = document.getElementById('stage'), cv = document.getElementById('game'), ctx = cv.getContext('2d');
+  var W = 640, H = 360, scale = 1, game = null, imgs = {}, muted = true, actx = null;
+  var keys = {}, queue = [], pressed = {}, ptrs = new Map(), tapQ = [], taps = [];
+  var KEYMAP = { ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', ArrowUp: 'up', KeyW: 'up',
+    ArrowDown: 'down', KeyS: 'down', Space: 'space', Enter: 'enter', NumpadEnter: 'enter' };
+
+  function fit() {
+    var fs = document.fullscreenElement === stage;
+    var availW = fs ? innerWidth : stage.clientWidth;
+    var availH = fs ? innerHeight : Math.max(200, innerHeight - (innerWidth < 700 || innerHeight < 500 ? 16 : 60));
+    var s = Math.min(availW / W, availH / H);
+    var cw = Math.floor(W * s), ch = Math.floor(H * s), dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.style.width = cw + 'px'; cv.style.height = ch + 'px';
+    // Draw at screen resolution: pixel art stays sharp (no smoothing) and text stays smooth.
+    cv.width = Math.max(W, Math.round(cw * dpr)); cv.height = Math.round(cv.width * H / W);
+    scale = cv.width / W;
+    var hint = document.getElementById('turn');
+    if (hint) hint.hidden = !(W > H && innerWidth < 700 && innerHeight > innerWidth);
+  }
+  // Phones: after loading or turning the phone, nudge the page so the whole game is on the screen.
+  var lastOrient = null;
+  function showGame() {
+    if (!matchMedia('(pointer: coarse)').matches) return;
+    var o = innerWidth > innerHeight ? 'land' : 'port';
+    if (o === lastOrient) return;
+    lastOrient = o;
+    setTimeout(function () {
+      var r = cv.getBoundingClientRect(), d = r.bottom - innerHeight + 6;
+      if (d > 0) scrollBy(0, Math.min(d, r.top - 4));
+    }, 120);
+  }
+  addEventListener('resize', function () { fit(); showGame(); });
+  document.addEventListener('fullscreenchange', fit);
+
+  // Keyboard
+  addEventListener('keydown', function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA') return;
+    var k = KEYMAP[e.code];
+    if (e.code === 'KeyR') { e.preventDefault(); if (!e.repeat) restart(); return; }
+    if (e.code === 'KeyM') { if (!e.repeat) toggleSound(); return; }
+    if (!k) return;
+    e.preventDefault();
+    if (!keys[k]) queue.push(k);
+    keys[k] = true;
+  });
+  addEventListener('keyup', function (e) { var k = KEYMAP[e.code]; if (k) keys[k] = false; });
+  addEventListener('blur', function () { keys = {}; ptrs.clear(); });
+
+  // Pointer (touch, mouse, pen) in game coordinates
+  function toGame(e) {
+    var r = cv.getBoundingClientRect();
+    return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height };
+  }
+  cv.addEventListener('pointerdown', function (e) {
+    e.preventDefault();
+    try { cv.setPointerCapture(e.pointerId); } catch (err) {}
+    var p = toGame(e); ptrs.set(e.pointerId, p); tapQ.push({ x: p.x, y: p.y });
+    // On a phone the game may be partly off the screen: bring it into view.
+    var r = cv.getBoundingClientRect();
+    if (e.pointerType === 'touch' && (r.top < -4 || r.bottom > innerHeight + 4)) stage.scrollIntoView({ block: r.height > innerHeight ? 'start' : 'center', behavior: 'smooth' });
+  });
+  cv.addEventListener('pointermove', function (e) { if (ptrs.has(e.pointerId)) ptrs.set(e.pointerId, toGame(e)); });
+  function up(e) { ptrs.delete(e.pointerId); }
+  cv.addEventListener('pointerup', up);
+  cv.addEventListener('pointercancel', up);
+  cv.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+
+  // Images
+  function load(map) {
+    return Promise.all(Object.keys(map).map(function (k) {
+      return new Promise(function (res) {
+        var im = new Image();
+        im.onload = function () { imgs[k] = im; res(); };
+        im.onerror = function () { console.warn('Missing picture: ' + map[k]); res(); };
+        im.src = map[k];
+      });
+    }));
+  }
+  // Draw frame f of a sheet (frames in one row) centred on x, y at size w × h.
+  function spr(name, f, fw, fh, x, y, w, h, o) {
+    var im = imgs[name]; if (!im) return;
+    o = o || {};
+    ctx.save();
+    ctx.translate(x, y);
+    if (o.angle) ctx.rotate(o.angle);
+    if (o.mirror) ctx.scale(-1, 1);
+    if (o.alpha !== undefined) ctx.globalAlpha = o.alpha;
+    ctx.drawImage(im, f * fw, 0, fw, fh, -w / 2, -h / 2, w, h);
+    ctx.restore();
+  }
+  function text(s, x, y, size, colour, align, opts) {
+    opts = opts || {};
+    ctx.save();
+    ctx.font = (opts.bold ? 'bold ' : '') + size + 'px Arial, Helvetica, sans-serif';
+    ctx.fillStyle = colour || '#000';
+    ctx.textAlign = align || 'left';
+    ctx.textBaseline = opts.base || 'top';
+    if (opts.alpha !== undefined) ctx.globalAlpha = opts.alpha;
+    if (opts.shadow) { ctx.shadowColor = opts.shadow; ctx.shadowOffsetX = 2; ctx.shadowOffsetY = 2; }
+    ctx.fillText(s, x, y);
+    ctx.restore();
+  }
+  // A dim panel with lines of text, used for start / game over messages.
+  function panel(lines, opts) {
+    opts = opts || {};
+    var lh = opts.lh || Math.round(H / 12), big = opts.big || Math.round(H / 9);
+    var h = big * 1.4 + (lines.length - 1) * lh + 30, w = Math.min(W - 20, opts.w || W * 0.8);
+    var x = (W - w) / 2, y = (opts.y !== undefined ? opts.y : (H - h) / 2);
+    ctx.save();
+    ctx.fillStyle = 'rgba(10,14,30,0.78)';
+    roundRect(x, y, w, h, 14); ctx.fill();
+    ctx.restore();
+    text(lines[0], W / 2, y + 14, big, '#ffd84a', 'center', { bold: true });
+    for (var i = 1; i < lines.length; i++) text(lines[i], W / 2, y + 18 + big * 1.25 + (i - 1) * lh, Math.round(lh * 0.72), '#fff', 'center');
+  }
+  function roundRect(x, y, w, h, r) {
+    ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+  }
+
+  // Sound: tiny beeps, off until the Sound button (or M) turns them on.
+  function beep(f1, f2, dur, type, vol, delay) {
+    if (muted || !actx) return;
+    var t = actx.currentTime + (delay || 0), o = actx.createOscillator(), g = actx.createGain();
+    o.type = type || 'square';
+    o.frequency.setValueAtTime(f1, t);
+    if (f2 && f2 !== f1) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+    g.gain.setValueAtTime(vol || 0.05, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(actx.destination);
+    o.start(t); o.stop(t + dur + 0.02);
+  }
+  var sfx = {
+    coin: function () { beep(988, 988, 0.07, 'square', 0.04); beep(1319, 1319, 0.14, 'square', 0.04, 0.07); },
+    jump: function () { beep(300, 700, 0.15, 'square', 0.035); },
+    hurt: function () { beep(400, 90, 0.3, 'sawtooth', 0.05); },
+    shoot: function () { beep(1200, 500, 0.06, 'square', 0.015); },
+    boom: function () { beep(220, 40, 0.25, 'sawtooth', 0.05); },
+    tick: function () { beep(660, 660, 0.04, 'triangle', 0.05); },
+    win: function () { [523, 659, 784, 1047].forEach(function (f, i) { beep(f, f, 0.14, 'square', 0.04, i * 0.12); }); },
+    flap: function () { beep(500, 900, 0.08, 'triangle', 0.06); },
+    thud: function () { beep(150, 60, 0.12, 'triangle', 0.08); }
+  };
+  function toggleSound() {
+    muted = !muted;
+    if (!muted) {
+      try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.resume) actx.resume(); } catch (err) { actx = null; }
+      sfx.tick();
+    }
+    var b = document.getElementById('sound');
+    if (b) { b.textContent = muted ? 'Sound: off' : 'Sound: on'; b.setAttribute('aria-pressed', muted ? 'false' : 'true'); }
+  }
+
+  // Best score kept by this browser (like Local Storage in Construct).
+  function best(key) { try { return parseFloat(localStorage.getItem('c3demo-' + key)) || 0; } catch (e) { return 0; } }
+  function saveBest(key, v) { try { localStorage.setItem('c3demo-' + key, String(v)); } catch (e) {} }
+
+  function restart() { if (game) { keys = {}; game.restart(); } }
+
+  var last = 0, acc = 0, STEP = 1 / 60;
+  function frame(t) {
+    requestAnimationFrame(frame);
+    var dt = last ? Math.min(0.1, (t - last) / 1000) : 0; last = t; acc += dt;
+    var n = 0;
+    while (acc >= STEP && n < 6) {
+      pressed = {}; queue.forEach(function (k) { pressed[k] = true; }); queue = [];
+      taps = tapQ; tapQ = [];
+      game.update(STEP);
+      acc -= STEP; n++;
+    }
+    if (n === 6) acc = 0;
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    ctx.imageSmoothingEnabled = false;
+    game.draw(ctx);
+  }
+
+  function start(g) {
+    game = g; W = g.w; H = g.h;
+    fit();
+    document.getElementById('restart').addEventListener('click', function () { restart(); cv.focus(); });
+    document.getElementById('sound').addEventListener('click', toggleSound);
+    var fb = document.getElementById('full');
+    if (fb) {
+      if (!document.fullscreenEnabled) fb.hidden = true;
+      fb.addEventListener('click', function () {
+        if (document.fullscreenElement) document.exitFullscreen(); else stage.requestFullscreen().catch(function () {});
+      });
+    }
+    load(g.images).then(function () { (g.init || g.restart)(); window.demoReady = true; requestAnimationFrame(frame); showGame(); });
+  }
+
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function overlap(a, b) { return a.x1 < b.x2 && a.x2 > b.x1 && a.y1 < b.y2 && a.y2 > b.y1; }
+  function box(x, y, hw, hh) { return { x1: x - hw, y1: y - hh, x2: x + hw, y2: y + hh }; }
+  function inBox(p, x, y, hw, hh) { return Math.abs(p.x - x) <= hw && Math.abs(p.y - y) <= hh; }
+
+  return {
+    start: start, spr: spr, text: text, panel: panel, sfx: sfx, best: best, saveBest: saveBest,
+    rnd: rnd, clamp: clamp, overlap: overlap, box: box, inBox: inBox, img: function (n) { return imgs[n]; },
+    down: function (k) { return !!keys[k]; }, hit: function (k) { return !!pressed[k]; },
+    taps: function () { return taps; }, pointers: function () { return Array.from(ptrs.values()); },
+    touching: function () { return ptrs.size > 0; },
+    action: function () { return pressed.space || pressed.enter || pressed.up || taps.length > 0; },
+    ctx: function () { return ctx; }, roundRect: roundRect
+  };
+})();
+</script>
+<script>
+// Knock Down the Tower: the finished game at the end of Construct 3 Lesson 22.
+// A small box-physics engine (after Box2D-Lite: boxes + one ball, friction, stacking) stands in for Construct's Physics behaviour.
+(function () {
+  var P = '../../../piskel/';
+  var PPM = 50, GRAV = 10, ITER = 14, LAUNCH = 13; // 50 pixels per metre (like Construct), gravity 10, launch speed in m/s
+  var BEST_KEY = 'tower-best-throws';
+  var bodies, arbs, s, t = 0;
+
+  function body(o) {
+    var b = { x: o.x / PPM, y: o.y / PPM, a: 0, vx: 0, vy: 0, w: 0, fric: o.fric || 0.5, kind: o.r ? 'circle' : 'box', name: o.name, x0: o.x, y0: o.y };
+    if (o.r) b.r = o.r / PPM; else { b.hw = o.w / 2 / PPM; b.hh = o.h / 2 / PPM; }
+    if (o.immovable) { b.invM = 0; b.invI = 0; }
+    else {
+      var m = (o.r ? Math.PI * b.r * b.r : 4 * b.hw * b.hh) * (o.density || 1);
+      var I = o.r ? 0.5 * m * b.r * b.r : m * (4 * b.hw * b.hw + 4 * b.hh * b.hh) / 12;
+      b.invM = 1 / m; b.invI = 1 / I;
+    }
+    bodies.push(b); return b;
+  }
+
+  // Box against box: find the axis of least overlap, then clip the incident edge (up to 2 contact points). Normal points A → B.
+  function boxBox(A, B) {
+    var ca = Math.cos(A.a), sa = Math.sin(A.a), cb = Math.cos(B.a), sb = Math.sin(B.a);
+    var dpx = B.x - A.x, dpy = B.y - A.y;
+    var dAx = ca * dpx + sa * dpy, dAy = -sa * dpx + ca * dpy;
+    var dBx = cb * dpx + sb * dpy, dBy = -sb * dpx + cb * dpy;
+    var d = B.a - A.a, ac = Math.abs(Math.cos(d)), as = Math.abs(Math.sin(d));
+    var fAx = Math.abs(dAx) - A.hw - (ac * B.hw + as * B.hh), fAy = Math.abs(dAy) - A.hh - (as * B.hw + ac * B.hh);
+    if (fAx > 0 || fAy > 0) return null;
+    var fBx = Math.abs(dBx) - (ac * A.hw + as * A.hh) - B.hw, fBy = Math.abs(dBy) - (as * A.hw + ac * A.hh) - B.hh;
+    if (fBx > 0 || fBy > 0) return null;
+    var axis = 0, sep = fAx, nx = dAx > 0 ? ca : -ca, ny = dAx > 0 ? sa : -sa, rel = 0.95, abs = 0.01;
+    if (fAy > rel * sep + abs * A.hh) { axis = 1; sep = fAy; nx = dAy > 0 ? -sa : sa; ny = dAy > 0 ? ca : -ca; }
+    if (fBx > rel * sep + abs * B.hw) { axis = 2; sep = fBx; nx = dBx > 0 ? cb : -cb; ny = dBx > 0 ? sb : -sb; }
+    if (fBy > rel * sep + abs * B.hh) { axis = 3; sep = fBy; nx = dBy > 0 ? -sb : sb; ny = dBy > 0 ? cb : -cb; }
+    var R, I, fnx, fny, front, snx, sny, side, negSide, posSide;
+    if (axis < 2) { R = A; I = B; fnx = nx; fny = ny; } else { R = B; I = A; fnx = -nx; fny = -ny; }
+    var cr = Math.cos(R.a), sr = Math.sin(R.a);
+    var hx = axis % 2 === 0 ? R.hw : R.hh, hy = axis % 2 === 0 ? R.hh : R.hw;
+    front = R.x * fnx + R.y * fny + hx;
+    if (axis % 2 === 0) { snx = -sr; sny = cr; } else { snx = cr; sny = sr; }
+    side = R.x * snx + R.y * sny; negSide = -side + hy; posSide = side + hy;
+    // Incident edge on I: the edge whose normal is most against the reference normal
+    var ci = Math.cos(I.a), si = Math.sin(I.a);
+    var lnx = -(ci * fnx + si * fny), lny = -(-si * fnx + ci * fny), v0, v1;
+    if (Math.abs(lnx) > Math.abs(lny)) {
+      if (lnx > 0) { v0 = [I.hw, -I.hh]; v1 = [I.hw, I.hh]; } else { v0 = [-I.hw, I.hh]; v1 = [-I.hw, -I.hh]; }
+    } else {
+      if (lny > 0) { v0 = [I.hw, I.hh]; v1 = [-I.hw, I.hh]; } else { v0 = [-I.hw, -I.hh]; v1 = [I.hw, -I.hh]; }
+    }
+    var pts = [[I.x + ci * v0[0] - si * v0[1], I.y + si * v0[0] + ci * v0[1]], [I.x + ci * v1[0] - si * v1[1], I.y + si * v1[0] + ci * v1[1]]];
+    pts = clip(pts, -snx, -sny, negSide); if (pts.length < 2) return null;
+    pts = clip(pts, snx, sny, posSide); if (pts.length < 2) return null;
+    var out = [];
+    pts.forEach(function (p) {
+      var sp = fnx * p[0] + fny * p[1] - front;
+      if (sp <= 0) out.push({ x: p[0] - sp * fnx, y: p[1] - sp * fny, nx: nx, ny: ny, sep: sp });
+    });
+    return out.length ? out : null;
+  }
+  function clip(v, nx, ny, off) {
+    var out = [], d0 = nx * v[0][0] + ny * v[0][1] - off, d1 = nx * v[1][0] + ny * v[1][1] - off;
+    if (d0 <= 0) out.push(v[0]); if (d1 <= 0) out.push(v[1]);
+    if (d0 * d1 < 0) { var k = d0 / (d0 - d1); out.push([v[0][0] + k * (v[1][0] - v[0][0]), v[0][1] + k * (v[1][1] - v[0][1])]); }
+    return out;
+  }
+  // Box A against ball B. Normal points A → B.
+  function boxCircle(A, B) {
+    var c = Math.cos(A.a), s2 = Math.sin(A.a), dx = B.x - A.x, dy = B.y - A.y;
+    var lx = c * dx + s2 * dy, ly = -s2 * dx + c * dy;
+    var px = K.clamp(lx, -A.hw, A.hw), py = K.clamp(ly, -A.hh, A.hh), nlx, nly, sep;
+    if (px !== lx || py !== ly) {
+      var ex = lx - px, ey = ly - py, dd = Math.hypot(ex, ey);
+      if (dd > B.r) return null;
+      nlx = ex / dd; nly = ey / dd; sep = dd - B.r;
+    } else {
+      var ox = A.hw - Math.abs(lx), oy = A.hh - Math.abs(ly);
+      if (ox < oy) { nlx = lx > 0 ? 1 : -1; nly = 0; px = nlx * A.hw; sep = -ox - B.r; }
+      else { nly = ly > 0 ? 1 : -1; nlx = 0; py = nly * A.hh; sep = -oy - B.r; }
+    }
+    return [{ x: A.x + c * px - s2 * py, y: A.y + s2 * px + c * py, nx: c * nlx - s2 * nly, ny: s2 * nlx + c * nly, sep: sep }];
+  }
+
+  function step(dt) {
+    var next = {};
+    for (var i = 0; i < bodies.length; i++) for (var j = i + 1; j < bodies.length; j++) {
+      var A = bodies[i], B = bodies[j];
+      if (!A.invM && !B.invM) continue;
+      var ra = A.r || Math.hypot(A.hw, A.hh), rb = B.r || Math.hypot(B.hw, B.hh);
+      if (Math.abs(A.x - B.x) > ra + rb || Math.abs(A.y - B.y) > ra + rb) continue;
+      var a = A, b = B, cs;
+      if (A.kind === 'circle' && B.kind === 'circle') continue;
+      if (A.kind === 'circle') { a = B; b = A; }
+      cs = b.kind === 'circle' ? boxCircle(a, b) : boxBox(a, b);
+      if (!cs) continue;
+      var key = bodies.indexOf(a) + '-' + bodies.indexOf(b), old = arbs[key];
+      cs.forEach(function (c) {
+        c.Pn = 0; c.Pt = 0;
+        if (old) old.cs.forEach(function (o) { if (Math.abs(o.x - c.x) < 0.06 && Math.abs(o.y - c.y) < 0.06) { c.Pn = o.Pn; c.Pt = o.Pt; } });
+      });
+      next[key] = { a: a, b: b, cs: cs, f: Math.sqrt(a.fric * b.fric) };
+    }
+    arbs = next;
+    bodies.forEach(function (b) { if (b.invM) b.vy += GRAV * dt; });
+    var list = Object.keys(arbs).map(function (k) { return arbs[k]; }), inv = 1 / dt;
+    list.forEach(function (r) {
+      var A = r.a, B = r.b;
+      r.cs.forEach(function (c) {
+        c.r1x = c.x - A.x; c.r1y = c.y - A.y; c.r2x = c.x - B.x; c.r2y = c.y - B.y;
+        var rn1 = c.r1x * c.nx + c.r1y * c.ny, rn2 = c.r2x * c.nx + c.r2y * c.ny;
+        c.mn = 1 / (A.invM + B.invM + A.invI * (c.r1x * c.r1x + c.r1y * c.r1y - rn1 * rn1) + B.invI * (c.r2x * c.r2x + c.r2y * c.r2y - rn2 * rn2));
+        var tx = c.ny, ty = -c.nx, rt1 = c.r1x * tx + c.r1y * ty, rt2 = c.r2x * tx + c.r2y * ty;
+        c.mt = 1 / (A.invM + B.invM + A.invI * (c.r1x * c.r1x + c.r1y * c.r1y - rt1 * rt1) + B.invI * (c.r2x * c.r2x + c.r2y * c.r2y - rt2 * rt2));
+        c.bias = -0.2 * inv * Math.min(0, c.sep + 0.01);
+        var vn = rel(A, B, c, c.nx, c.ny);
+        if (vn < -1.5) c.bias = Math.max(c.bias, -0.2 * vn); // Elasticity 0.2
+        apply(A, B, c, c.Pn * c.nx + c.Pt * tx, c.Pn * c.ny + c.Pt * ty);
+      });
+    });
+    for (var it = 0; it < ITER; it++) list.forEach(function (r) {
+      var A = r.a, B = r.b;
+      r.cs.forEach(function (c) {
+        var vn = rel(A, B, c, c.nx, c.ny), dPn = c.mn * (-vn + c.bias), P0 = c.Pn;
+        c.Pn = Math.max(P0 + dPn, 0); dPn = c.Pn - P0;
+        apply(A, B, c, dPn * c.nx, dPn * c.ny);
+        var tx = c.ny, ty = -c.nx, vt = rel(A, B, c, tx, ty), dPt = c.mt * -vt, maxPt = r.f * c.Pn, T0 = c.Pt;
+        c.Pt = K.clamp(T0 + dPt, -maxPt, maxPt); dPt = c.Pt - T0;
+        apply(A, B, c, dPt * tx, dPt * ty);
+      });
+    });
+    bodies.forEach(function (b) {
+      if (!b.invM) return;
+      b.x += b.vx * dt; b.y += b.vy * dt; b.a += b.w * dt;
+      if (b.kind === 'circle') { b.w *= 0.995; b.vx *= 0.999; }
+    });
+  }
+  function rel(A, B, c, nx, ny) {
+    var dvx = B.vx - B.w * c.r2y - A.vx + A.w * c.r1y, dvy = B.vy + B.w * c.r2x - A.vy - A.w * c.r1x;
+    return dvx * nx + dvy * ny;
+  }
+  function apply(A, B, c, px, py) {
+    A.vx -= A.invM * px; A.vy -= A.invM * py; A.w -= A.invI * (c.r1x * py - c.r1y * px);
+    B.vx += B.invM * px; B.vy += B.invM * py; B.w += B.invI * (c.r2x * py - c.r2y * px);
+  }
+
+  function reset() {
+    bodies = []; arbs = {};
+    body({ name: 'ground', x: 320, y: 408, w: 640, h: 160, immovable: true, fric: 0.6 });   // Immovable
+    [216, 248, 280, 312].reverse().forEach(function (y) { [464, 496].forEach(function (x) { body({ name: 'crate', x: x, y: y, w: 31.5, h: 32 }); }); });
+    s = { ball: body({ name: 'ball', x: 100, y: 300, r: 8, density: 5 }), throws: 0, aim: { x: 480, y: 190 }, done: false, doneT: 0 };
+  }
+  function launch(tx, ty) { // Set position 100, 300 · Set velocity 0, 0 · Apply impulse toward position (Touch.X, Touch.Y)
+    var b = s.ball; b.x = 100 / PPM; b.y = 300 / PPM; b.vx = b.vy = b.w = 0;
+    var dx = tx - 100, dy = ty - 300, d = Math.hypot(dx, dy) || 1;
+    b.vx = dx / d * LAUNCH; b.vy = dy / d * LAUNCH;
+    s.throws++; s.aim = { x: tx, y: ty }; s.flashAim = 0.4; K.sfx.flap();
+  }
+  function crates() { return bodies.filter(function (b) { return b.name === 'crate'; }); }
+  function knocked(b) { return b.gone || Math.abs(Math.sin(b.a * 2)) > 0.35 || b.y * PPM - b.y0 > 12 || Math.abs(b.x * PPM - b.x0) > 30; }
+
+  function update(dt) {
+    t += dt;
+    K.taps().forEach(function (q) { launch(q.x, q.y); });
+    // Keyboard: arrows move the aim, Space throws
+    if (K.down('left')) s.aim.x -= 220 * dt; if (K.down('right')) s.aim.x += 220 * dt;
+    if (K.down('up')) s.aim.y -= 220 * dt; if (K.down('down')) s.aim.y += 220 * dt;
+    s.aim.x = K.clamp(s.aim.x, 0, 640); s.aim.y = K.clamp(s.aim.y, 0, 360);
+    if (K.hit('space') || K.hit('enter')) launch(s.aim.x, s.aim.y);
+    if (s.flashAim > 0) s.flashAim -= dt;
+    step(dt);
+    bodies = bodies.filter(function (b) { var off = b.y * PPM > 520 || b.x * PPM < -150 || b.x * PPM > 790; if (off && b.name === 'crate') { b.gone = true; s.goneCount = (s.goneCount || 0) + 1; } return !off || b.name === 'ball'; });
+    if (s.ball.y * PPM > 520) { s.ball.x = 100 / PPM; s.ball.y = 300 / PPM; s.ball.vx = s.ball.vy = 0; }
+    var n = crates().filter(knocked).length + (s.goneCount || 0);
+    s.down = n;
+    if (n >= 8 && !s.done) {
+      s.done = true; K.sfx.win();
+      var b = K.best(BEST_KEY); s.newBest = !b || s.throws < b; if (s.newBest) K.saveBest(BEST_KEY, s.throws);
+    }
+  }
+  function draw(c) {
+    c.fillStyle = 'rgb(135,206,235)'; c.fillRect(0, 0, 640, 360);
+    bodies.forEach(function (b) {
+      var x = b.x * PPM, y = b.y * PPM;
+      if (b.name === 'ground') K.spr('ground', 0, 64, 16, x, y, 640, 160);
+      else if (b.name === 'crate') K.spr('crate', 0, 16, 16, x, y, 32, 32, { angle: b.a });
+      else K.spr('ball', 0, 8, 8, x, y, 16, 16, { angle: b.a });
+    });
+    // Aim mark (where the last tap was, or the keyboard aim)
+    var a = s.aim, al = s.flashAim > 0 ? 1 : 0.55;
+    c.save(); c.strokeStyle = 'rgba(196,48,43,' + al + ')'; c.lineWidth = 2;
+    c.beginPath(); c.arc(a.x, a.y, 9, 0, 7); c.moveTo(a.x - 14, a.y); c.lineTo(a.x + 14, a.y); c.moveTo(a.x, a.y - 14); c.lineTo(a.x, a.y + 14); c.stroke();
+    c.setLineDash([4, 6]); c.strokeStyle = 'rgba(29,35,48,0.25)'; c.beginPath(); c.moveTo(100, 300); c.lineTo(a.x, a.y); c.stroke(); c.restore();
+    K.text('Throws: ' + s.throws, 10, 8, 16, '#1d2330', 'left', { bold: true });
+    K.text('Crates knocked: ' + Math.min(8, s.down || 0) + ' / 8', 630, 8, 16, '#1d2330', 'right', { bold: true });
+    var b = K.best(BEST_KEY);
+    if (b) K.text('Best: all 8 in ' + b + ' throws', 10, 28, 13, '#1d2330', 'left');
+    if (!s.throws) K.text('Tap anywhere: the ball flies towards your tap', 320, 60, 18, '#1d2330', 'center', { bold: true, alpha: 0.6 + 0.4 * Math.sin(t * 4) });
+    if (s.done) K.panel(['Tower down!', 'All 8 crates in ' + s.throws + ' throws' + (s.newBest ? ' (new best!)' : ''), 'Press Restart (or R) to build it again'], { lh: 24, big: 32, y: 70, w: 420 });
+  }
+  K.start({
+    w: 640, h: 360,
+    images: { ground: P + 'lesson-00-three-platforms/img/ground.png', crate: P + 'lesson-12-crate-ball/img/crate.png', ball: P + 'lesson-12-crate-ball/img/ball.png' },
+    restart: function () { reset(); },
+    update: update, draw: draw
+  });
+  window.demo = function () {
+    return { screen: s.done ? 'done' : 'play', score: s.down || 0, throws: s.throws, ball: [s.ball.x * PPM, s.ball.y * PPM],
+      crates: crates().map(function (b) { return [Math.round(b.x * PPM), Math.round(b.y * PPM), +b.a.toFixed(2)]; }) };
+  };
+})();
+</script>
+</body>
+</html>
