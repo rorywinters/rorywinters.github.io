@@ -96,6 +96,7 @@
 //  Level 3 and 4, 2000 mL (20 mL lines) added to Level 4.
 //  V5: Level 4 adds worksheet-style cylinders (scale along the left wall,
 //  numbers outside) and odd scales (2, 10, 20 mL lines; a 20 mL size).
+//  Level 4 also: Eisco-style glass with blue print and a yellow bumper ring.
 //  Level 4 double scale: like Kimax cylinders, a second set of numbers on
 //  the left counts DOWN from the top; read the numbers that count UP.
 //  Level 5: FILL it. A target volume is given; pour, then use the
@@ -137,7 +138,7 @@ function makeRound() {
     const plastic = odd && Math.random() < .35;
     const side = odd && !plastic && Math.random() < .4;                         // worksheet style: scale on the left wall
     const dbl = odd && !side && Math.random() < .4;                             // double scale: a second set of numbers counting DOWN
-    const geo = { sp: odd ? Math.round(H.rnd(430, 680)) : 600, w: WIDTH[cap] * (odd ? H.rnd(.8, 1.2) : 1), plastic, side, dbl, ink: plastic ? '#1d4f91' : odd && !side && Math.random() < .5 ? '#b45309' : null };
+    const geo = { sp: odd ? Math.round(H.rnd(430, 680)) : 600, w: WIDTH[cap] * (odd ? H.rnd(.8, 1.2) : 1), plastic, side, dbl, ink: plastic ? '#1d4f91' : odd && !side ? H.pick(['#b45309', '#1f5fa8', null]) : null, bumper: odd && !plastic && !side && Math.random() < .35 };   // Eisco-style: blue print, yellow bumper ring
     if (LEVEL === 5) return { name, colour, cap, key, spec, geo, v: 0, ask: `fill it to <b>${dec({ spec }) ? (key / 10).toFixed(1) : key / 10} mL</b>: pour, then use the pipette, then press Check` };
     const ask = LEVEL === 4 ? 'volume: check which cylinder this is and what one line is worth (bottom of the meniscus)'
       : `volume in a ${cap} mL cylinder, ${dec({ cap }) ? 'to one decimal place' : 'to the nearest mL'} (bottom of the meniscus)`;
@@ -177,10 +178,12 @@ function draw(g, it, revealed) {
     if (big && it.geo.side) H.txt(X0 - 8, y + 6, String(t / 10), { 'font-size': 16, 'font-weight': 700, 'text-anchor': 'end', fill: '#1b2a35' }, g);
     else if (big) H.txt(x2 + 6, y + 6, String(t / 10), { 'font-size': 16, 'font-weight': 700, fill: ink || '#1b2a35', stroke: '#fff', 'stroke-width': 3, 'paint-order': 'stroke', 'stroke-linejoin': 'round' }, g);
   }
+  if (it.geo.bumper) { const by = top + 6; H.el('path', { d: `M${X0 - 16},${by} L${-X0 + 16},${by} L${-X0 + 24},${by + 9} L${-X0 + 16},${by + 18} L${X0 - 16},${by + 18} L${X0 - 24},${by + 9} Z`, fill: '#f2c318', stroke: '#b8920c', 'stroke-width': 1.5 }, g); }   // yellow bumper ring
   // printed label near the top, like real cylinders: capacity : one line, and the tolerance
   const lc = ink || '#9a3412', fs = LEVEL === 4 ? 9 : 12;
-  if (!it.geo.side) H.txt(0, top + 26, `${it.cap} mL : ${sp.g} mL`, { 'font-size': fs + 2, 'font-weight': 700, 'text-anchor': 'middle', fill: lc }, g);
-  if (!it.geo.side) H.txt(0, top + 26 + fs + 3, `Ex 20°C ±${TOL[it.cap]} mL`, { 'font-size': fs, 'text-anchor': 'middle', fill: lc }, g);
+  const ly = top + (it.geo.bumper ? 40 : 26);   // label sits below the bumper ring
+  if (!it.geo.side) H.txt(0, ly, `${it.cap} mL : ${sp.g} mL`, { 'font-size': fs + 2, 'font-weight': 700, 'text-anchor': 'middle', fill: lc }, g);
+  if (!it.geo.side) H.txt(0, ly + fs + 3, it.geo.bumper ? `±${TOL[it.cap]} mL · TC 20°C` : `Ex 20°C ±${TOL[it.cap]} mL`, { 'font-size': fs, 'text-anchor': 'middle', fill: lc }, g);
   if (LEVEL === 5) {    // pipette held above the opening
     const px = X0 + W * .3, py = top - 30;
     H.el('ellipse', { cx: px, cy: py - 120, rx: 16, ry: 22, fill: '#d33b3b', stroke: '#8c1f1f', 'stroke-width': 1.5 }, g);
