@@ -1,5 +1,11 @@
 // ==========================================================
-//  ROAD READY - PROGRAM 4 (browser driving simulator, Three.js)
+//  ROAD READY - PROGRAM 5 (browser driving simulator, Three.js)
+//  P5 (Rory's feedback on P4): start in a PARKING LOT: check the rear-view mirror
+//  and do a shoulder check before backing out, look back while backing, stop
+//  before the sidewalk, look both ways, signal, and merge into a gap in traffic.
+//  Mirrors look like mirrors: rear-view at the top of the windshield, both side
+//  mirrors always showing; tap a mirror (M / Z / X) to check it. A-pillars now
+//  run from the roof to the corners of the dash.
 //  P4 (Rory's feedback on P3): GPS, speed limit, speed, gear and lights moved
 //  off the windshield onto a dash panel on the right; steering wheel lowered
 //  (only the top shows) with BRAKE and GAS in its two open gaps; higher seat
@@ -32,7 +38,9 @@
 import * as THREE from 'three';
 
 const B = 110, EXT = B + 70, LANE = 2.0, LINE = 11, CW = 9.6, CAR_HALF = 2.2, STOPS_TO_FINISH = 8;
-const LIMIT = 50, SCHOOL_LIMIT = 30;
+const LIMIT = 50, SCHOOL_LIMIT = 30, LOT_LIMIT = 20;
+// P5: parking lot on the south side of the south street, between x = -100 and -20
+const LOT = { x0: -100, x1: -20, z0: 110 + 11.5, z1: 110 + 33.5, exitX: -60, exitHalf: 6, stopZ: 110 + 9.0 };
 const DIRS = [[0, -1], [-1, 0], [0, 1], [1, 0]];          // travel direction toward the centre, coming FROM S, E, N, W
 const SIDE_NAME = ['south', 'east', 'north', 'west'];
 const right = (d) => [-d[1], d[0]];
@@ -83,6 +91,14 @@ const MAT = {
   amberOff: new THREE.MeshBasicMaterial({ color: 0x5a3a08, side: THREE.DoubleSide }),
   amberOn: new THREE.MeshBasicMaterial({ color: 0xffa21a, side: THREE.DoubleSide }),
 };
+function strut(a, b, w, d, m, parent = scene) {          // P5: a bar from point a to point b
+  const dir = new THREE.Vector3().subVectors(b, a), len = dir.length();
+  const o = new THREE.Mesh(new THREE.BoxGeometry(w, len, d), m);
+  o.position.copy(a).add(b).multiplyScalar(0.5);
+  o.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
+  parent.add(o);
+  return o;
+}
 function box(w, h, d, x, y, z, m, parent = scene) {
   const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m);
   o.position.set(x, y, z);
@@ -199,18 +215,32 @@ for (const c of LINES) {
   }
 }
 // sidewalks between intersections, boulevard trees, houses
+const inLotArea = (x, z, m) => x > LOT.x0 - 1 - m && x < LOT.x1 + 1 + m && z > LOT.z0 - 3 - m && z < LOT.z1 + 22 + m;
 const houseCols = [0xd9c9a3, 0xa9c2d6, 0xe3e1da, 0xc98f6e, 0x9fb99a, 0xd6b2b2, 0xb8b0d9, 0xefe0b0];
 function sideStuff(x0, z0, x1, z1, along) {     // one block face of a street, along x or z
   const len = along === 'x' ? x1 - x0 : z1 - z0;
   if (len < 4) return;
+  const lotFace = along === 'x' && z0 === B && x0 === -B + 9;
   for (const s of [-1, 1]) {
     const off = 7.5 * s;
+    if (lotFace && s === 1) {          // P5: the parking lot side: sidewalk, curb with a gap for the driveway, a few trees
+      const g0 = LOT.exitX - LOT.exitHalf, g1 = LOT.exitX + LOT.exitHalf;
+      box(g0 - x0, 0.16, 0.25, (x0 + g0) / 2, 0.08, z0 + 5.12, MAT.curb);
+      box(x1 - g1, 0.16, 0.25, (g1 + x1) / 2, 0.08, z0 + 5.12, MAT.curb);
+      box(len, 0.15, 2, (x0 + x1) / 2, 0.075, z0 + off, MAT.walk);
+      for (const tx of [-96, -82, -40, -26]) {
+        box(0.35, 2.4, 0.35, tx, 1.2, z0 + 10, MAT.trunk);
+        const leaf = new THREE.Mesh(new THREE.SphereGeometry(2.1, 10, 8), MAT.leaf); leaf.position.set(tx, 3.8, z0 + 10); scene.add(leaf);
+      }
+      continue;
+    }
     // P4: raised curb at the edge of the road
     if (along === 'x') box(len, 0.16, 0.25, (x0 + x1) / 2, 0.08, z0 + 5.12 * s, MAT.curb); else box(0.25, 0.16, len, x0 + 5.12 * s, 0.08, (z0 + z1) / 2, MAT.curb);
     if (along === 'x') box(len, 0.15, 2, (x0 + x1) / 2, 0.075, z0 + off, MAT.walk);
     else box(2, 0.15, len, x0 + off, 0.075, (z0 + z1) / 2, MAT.walk);
     for (let t = 6; t < len - 4; t += 22) {
       const tx = along === 'x' ? x0 + t : x0 + 10.5 * s, tz = along === 'x' ? z0 + 10.5 * s : z0 + t;
+      if (inLotArea(tx, tz, 2.5)) continue;
       box(0.35, 2.4, 0.35, tx, 1.2, tz, MAT.trunk);
       const leaf = new THREE.Mesh(new THREE.SphereGeometry(2.1, 10, 8), MAT.leaf);
       leaf.position.set(tx, 3.8, tz); scene.add(leaf);
@@ -219,6 +249,7 @@ function sideStuff(x0, z0, x1, z1, along) {     // one block face of a street, a
       const w = rnd(8, 11), d = rnd(8, 11), h = rnd(3.2, 5.5);
       const hx = along === 'x' ? x0 + t + w / 2 : x0 + (20 + d / 2) * s, hz = along === 'x' ? z0 + (20 + d / 2) * s : z0 + t + w / 2;
       const hw = along === 'x' ? w : d, hd = along === 'x' ? d : w;
+      if (inLotArea(hx, hz, Math.max(hw, hd) / 2 + 3)) continue;     // P5: no houses in the parking lot or the store
       box(hw, h, hd, hx, h / 2, hz, M(pick(houseCols)));
       const roof = new THREE.Mesh(new THREE.ConeGeometry(Math.max(hw, hd) * 0.75, 2.6, 4), MAT.roof);
       roof.rotation.y = Math.PI / 4; roof.scale.set(hw / Math.max(hw, hd), 1, hd / Math.max(hw, hd));
@@ -253,7 +284,8 @@ for (const n of NODES) {
 for (const n of NODES) for (let a = 0; a < 4; a++) {
   const d = DIRS[a], r = right(d);
   if (!exitNode(n, [-d[0], -d[1]])) continue;          // the street behind must be a full block
-  sign(n.x - d[0] * 65 + r[0] * 6.4, n.z - d[1] * 65 + r[1] * 6.4, d, SIGN.stopAhead, 0.85, 0.85, 2.3);
+  let k = 65; if (Math.abs(n.x - d[0] * k + r[0] * 6.4 - LOT.exitX) < LOT.exitHalf + 3 && Math.abs(n.z - d[1] * k + r[1] * 6.4 - (B + 6.4)) < 1) k = 48;   // P5: not in the lot driveway
+  sign(n.x - d[0] * k + r[0] * 6.4, n.z - d[1] * k + r[1] * 6.4, d, SIGN.stopAhead, 0.85, 0.85, 2.3);
 }
 // P3: dashed yellow centre line on every street, not inside the intersections
 for (const c of LINES) for (let k = 0; k < ends.length; k += 2) {
@@ -278,7 +310,7 @@ scene.add(school.group);
 function placeSchool() {
   school.group.clear();
   const pairs = [];
-  for (const n of NODES) for (const e of [[1, 0], [0, 1]]) { const m = exitNode(n, e); if (m) pairs.push([n, m]); }
+  for (const n of NODES) for (const e of [[1, 0], [0, 1]]) { const m = exitNode(n, e); if (m && !(n.j === 1 && n.i === -1 && e[0] === 1)) pairs.push([n, m]); }   // P5: not beside the parking lot
   const [a, b] = pick(pairs);
   school.n0 = a; school.n1 = b;
   const e = [Math.sign(b.x - a.x), Math.sign(b.z - a.z)], side = right(e);
@@ -313,6 +345,8 @@ function onRoad(x, z) {
     }
   }
   for (const n of NODES) if (Math.abs(x - n.x) <= 8.5 && Math.abs(z - n.z) <= 8.5) return true;
+  if (x >= LOT.x0 && x <= LOT.x1 && z >= LOT.z0 && z <= LOT.z1) return true;                                  // P5: parking lot
+  if (Math.abs(x - LOT.exitX) <= LOT.exitHalf && z >= B + 4 && z <= LOT.z0 + 0.5) return true;                // and its driveway
   return false;
 }
 
@@ -335,6 +369,44 @@ function carMesh(col) {
   g.userData.sigR = [box(0.18, 0.12, 0.06, -0.82, 0.7, 2.2, MAT.amberOff, g), box(0.18, 0.12, 0.06, -0.82, 0.8, -2.2, MAT.amberOff, g)];
   scene.add(g);
   return g;
+}
+
+// ---------- P5: the parking lot ----------
+const PARKED = [];
+const STALL = 3.0, ROW_S = LOT.z1 - 2.75, ROW_N = LOT.z0 + 2.75;    // stall centres (5.5 m deep)
+const MY_STALL = LOT.x0 + 2 + STALL / 2 + 6 * STALL;    // a stall centre (x = -79.8)
+{
+  box(LOT.x1 - LOT.x0, 0.02, LOT.z1 - LOT.z0, (LOT.x0 + LOT.x1) / 2, 0.013, (LOT.z0 + LOT.z1) / 2, MAT.road);
+  // driveway across the boulevard and the sidewalk
+  box(LOT.exitHalf * 2, 0.156, LOT.z0 - (B + 5.25), LOT.exitX, 0.078, (LOT.z0 + B + 5.25) / 2, MAT.road);
+  box(LOT.exitHalf * 2 - 4, 0.02, 0.5, LOT.exitX - 1, 0.165, LOT.stopZ, MAT.white);                 // stop line before the sidewalk
+  sign(LOT.exitX + LOT.exitHalf + 0.8, LOT.stopZ + 0.6, [0, -1], SIGN.stop, 0.6, 0.6, 2.0);
+  box(0.12, 0.02, 2.4, LOT.exitX, 0.03, LOT.z0 + 4, MAT.yellow);                                  // arrow-ish exit mark
+  const lot20 = signMat(canvasTex(192, 256, (g, w, h) => limitSign(g, w, h, 20)));
+  sign(LOT.x1 - 3, LOT.z0 + 1, [-1, 0], lot20, 0.5, 0.66, 1.9);
+  const MATp = M(0xe8e8e8);
+  for (let x = LOT.x0 + 2; x <= LOT.x1 - 2 + 0.01; x += STALL) {
+    box(0.12, 0.02, 5.2, x, 0.03, ROW_S, MATp);                                                    // stall lines
+    if (Math.abs(x - LOT.exitX) > LOT.exitHalf + 0.5) box(0.12, 0.02, 5.2, x, 0.03, ROW_N, MATp);
+  }
+  box(LOT.x1 - LOT.x0, 0.2, 0.3, (LOT.x0 + LOT.x1) / 2, 0.1, LOT.z1 + 0.2, MAT.curb);             // curb at the front of the stalls
+  box(LOT.x1 - LOT.x0, 0.15, 5.6, (LOT.x0 + LOT.x1) / 2, 0.075, LOT.z1 + 3.1, MAT.walk);             // walkway
+  box(LOT.x1 - LOT.x0 - 6, 6, 14, (LOT.x0 + LOT.x1) / 2, 3, LOT.z1 + 13, M(0xcfc4ae));            // a store
+  box(LOT.x1 - LOT.x0 - 4, 0.5, 15, (LOT.x0 + LOT.x1) / 2, 6.2, LOT.z1 + 13, M(0x6b4a3a));
+  for (const wx of [-88, -72, -48, -32]) box(8, 2.4, 0.1, wx, 1.6, LOT.z1 + 5.95, MAT.glass);    // windows
+  box(3, 2.4, 0.1, -60, 1.3, LOT.z1 + 5.95, M(0x4a6a8a));                                          // door
+  const storeSign = new THREE.Mesh(new THREE.PlaneGeometry(14, 2.2), new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, map: canvasTex(512, 80, (g, w, h) => {
+    g.fillStyle = '#1f4e79'; g.fillRect(0, 0, w, h); g.fillStyle = '#fff'; g.font = 'bold 52px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('HARDWARE', w / 2, h / 2 + 2); }) }));
+  storeSign.position.set(-80, 4.0, LOT.z1 + 5.9); storeSign.rotation.y = Math.PI; scene.add(storeSign);
+}
+function fillLot() {
+  PARKED.forEach(c => scene.remove(c.mesh)); PARKED.length = 0;
+  for (let x = LOT.x0 + 2 + STALL / 2; x < LOT.x1 - 2; x += STALL) {
+    const mine = Math.abs(x - MY_STALL) < 0.5, beside = Math.abs(Math.abs(x - MY_STALL) - STALL) < 0.5;
+    if (!mine && (beside || Math.random() < 0.55)) PARKED.push({ x: x + rnd(-0.15, 0.15), z: ROW_S + rnd(-0.2, 0.2), h: 0 });
+    if (Math.abs(x - LOT.exitX) > LOT.exitHalf + 1.5 && Math.random() < 0.45) PARKED.push({ x: x + rnd(-0.15, 0.15), z: ROW_N, h: Math.PI });
+  }
+  for (const c of PARKED) { c.mesh = carMesh(pick(carCols)); c.mesh.position.set(c.x, 0, c.z); c.mesh.rotation.y = c.h; c.v = 0; }
 }
 
 // ---------- the player ----------
@@ -373,12 +445,14 @@ function buildCar() {
     hood = new THREE.Mesh(geo, hoodMat); hood.rotation.x = Math.PI / 2; hood.position.set(0, sill - 0.01, 0.85); cabin.add(hood); }
   dash = box(c.w - 0.1, 0.1, 0.35, 0, sill - 0.16, 0.6, trimMat, cabin);
   for (const sx of [-1, 1]) {
-    const p = box(0.07, 0.9, 0.06, sx * (hw + 0.04), sill + 0.42, 0.4, pillarMat, cabin); p.rotation.x = -0.55;   // A-pillars: body-coloured, out at the windshield edges (a thin black rod looked like a raised wiper)
+    // P5: A-pillars run from the corner of the dash (bottom of the windshield) up and back to the roof
+    strut(new THREE.Vector3(sx * (hw - 0.02), sill, 0.85), new THREE.Vector3(sx * (hw - 0.16), c.eye + 0.42, 0.28), 0.075, 0.06, pillarMat, cabin);
     box(0.05, 0.2, 2.0, sx * (hw - 0.02), sill - 0.12, -0.35, trimMat, cabin);                                  // door tops
-    box(0.05, 0.6, 0.08, sx * (hw - 0.03), sill + 0.3, -0.85, trimMat, cabin);                                  // B-pillars
+    box(0.06, c.eye + 0.52 - sill, 0.1, sx * (hw - 0.05), (sill - 0.1 + c.eye + 0.42) / 2, -0.85, trimMat, cabin);   // B-pillars, sill to roof
     box(0.16, 0.12, 0.08, sx * (hw + 0.12), sill + 0.04, 0.62, trimMat, cabin);                                 // mirror housings
   }
-  box(c.w - 0.1, 0.05, 1.2, 0, c.eye + 0.42, -0.5, trimMat, cabin);                                                // roof (above and behind you)
+  box(c.w - 0.1, 0.05, 1.5, 0, c.eye + 0.42, -0.45, trimMat, cabin);
+  box(c.w - 0.2, 0.07, 0.1, 0, c.eye + 0.4, 0.3, pillarMat, cabin);                                              // P5: top edge of the windshield                                                // roof (above and behind you)
   // front tyres (they steer with the wheel) and the front bumper, seen through a see-through hood
   frontWheels.length = 0;
   for (const sx of [-1, 1]) {
@@ -406,13 +480,17 @@ myBody.visible = false;           // only drawn in the mirrors (see render)
 
 const P = { trans: 'auto' };
 const START = { x: -B + 34, z: B + LANE, h: Math.PI / 2 };   // eastbound on the south street
+const LOT_START = { x: MY_STALL, z: ROW_S, h: 0 };            // P5: nose-in to a stall, facing south
+let SCENARIO = 'lot';                                         // 'lot' = parking lot then four-way stops; 'stops' = four-way stops only
 function resetPlayer() {
+  const S0 = SCENARIO === 'lot' ? LOT_START : START;
   Object.assign(P, {
-    x: START.x, z: START.z, h: START.h, v: 0, wheel: 0, gas: 0, brake: false, signal: 0, look: 0, yaw: 0,
+    x: S0.x, z: S0.z, h: S0.h, lot: SCENARIO === 'lot', chkRear: false, chkShoulder: false, chkL: false, chkR: false, revStarted: false,
+    revBlind: 0, backedOut: false, exStop: false, exL: false, exR: false, onWalk: false, entered: false, exitSig: 0, mergeAt: -99, v: 0, wheel: 0, gas: 0, brake: false, signal: 0, look: 0, yaw: 0,
     node: null, s: 999, stoppedAtLine: false, arr: null, arrEff: null, lookedL: false, lookedR: false,
     inNode: null, entryH: 0, signalAtLine: 0, gps: null, gpsFor: null, stops: 0, overSpeedT: 0, okT: 0,
     t: 0, done: false, failed: false, keyL: false, keyR: false, dragging: false, stoppedOverLine: false,
-    gear: P.trans === 'manual' ? 'N' : 'P', clutch: false, lights: false, darkT: 0, stalled: false, wiper: 0, blindT: 0,
+    hold: 0, wasGas: false, gear: P.trans === 'manual' ? 'N' : 'P', clutch: false, lights: false, darkT: 0, stalled: false, wiper: 0, blindT: 0,
   });
 }
 
@@ -463,14 +541,40 @@ const shirtCols = [0xe74c3c, 0x3498db, 0x2ecc71, 0xf39c12, 0x9b59b6, 0x1abc9c, 0
 function spawnPed(n, side, delay) {
   const d = DIRS[side], r = right(d), dir = Math.random() < 0.5 ? 1 : -1;
   const mid = [n.x - d[0] * CW, n.z - d[1] * CW];
+  const g = pedMesh();
+  const p = { node: n, side, mid, r, dir, t: -delay, off: -7.8 * dir, speed: rnd(1.1, 1.5), mesh: g, x: 0, z: 0 };
+  placePed(p);
+  PEDS.push(p);
+}
+function pedMesh() {
   const g = new THREE.Group();
   box(0.45, 0.8, 0.3, 0, 1.15, 0, M(pick(shirtCols)), g);
   box(0.4, 0.75, 0.28, 0, 0.38, 0, M(0x2c3e50), g);
   const head = new THREE.Mesh(new THREE.SphereGeometry(0.15, 10, 8), MAT.skin); head.position.y = 1.72; g.add(head);
   scene.add(g);
-  const p = { node: n, side, mid, r, dir, t: -delay, off: -7.8 * dir, speed: rnd(1.1, 1.5), mesh: g, x: 0, z: 0 };
-  placePed(p);
-  PEDS.push(p);
+  return g;
+}
+// P5: people walking in a straight line (across the parking lot, along the sidewalk past the driveway)
+let WALK = [];
+function spawnWalker(x, z, dx, dz, len, delay) {
+  const w = { x, z, dx, dz, len, gone: 0, t: -delay, speed: rnd(1.1, 1.4), mesh: pedMesh(), y: dz === 0 && z > B + 6 && z < B + 9 ? 0.15 : 0 };
+  w.mesh.rotation.y = Math.atan2(dx, dz); w.mesh.position.set(x, w.y, z); w.mesh.visible = false;
+  WALK.push(w);
+}
+function stepWalkers(dt) {
+  for (const w of WALK) {
+    w.t += dt;
+    if (w.t < 0) continue;
+    w.mesh.visible = true;
+    const nx = w.x + w.dx * 1.4, nz = w.z + w.dz * 1.4;
+    const f = [Math.sin(P.h), Math.cos(P.h)];
+    // waits if your car is right there and moving
+    const near = [-1.5, 0, 1.5].some(k => Math.hypot(P.x + f[0] * k - nx, P.z + f[1] * k - nz) < 2.6);
+    if (!(near && Math.abs(P.v) > 0.2)) { w.x += w.dx * w.speed * dt; w.z += w.dz * w.speed * dt; w.gone += w.speed * dt; }
+    w.mesh.position.set(w.x, w.y, w.z);
+    w.mesh.children.forEach((o, k) => { if (k < 2) o.rotation.x = 0.15 * Math.sin(w.t * 7 + k * Math.PI); });
+  }
+  WALK = WALK.filter(w => { if (w.gone > w.len) { scene.remove(w.mesh); return false; } return true; });
 }
 function placePed(p) {
   p.x = p.mid[0] + p.r[0] * p.off; p.z = p.mid[1] + p.r[1] * p.off;
@@ -657,13 +761,22 @@ function stepRain(dt) {
 function reset() {
   AI.forEach(removeCar); AI = [];
   PEDS.forEach(p => scene.remove(p.mesh)); PEDS = [];
+  WALK.forEach(w => scene.remove(w.mesh)); WALK = [];
   resetPlayer();
+  fillLot();
+  if (P.lot) {          // P5: traffic already on the street, maybe someone walking across the lot
+    lotCar(true, rnd(30, 45)); lotCar(false, rnd(50, 80)); lotSpawnT = rnd(2, 5);
+    if (Math.random() < 0.75) spawnWalker(MY_STALL + 22, ROW_S - 7, -1, 0, 45, rnd(3, 10));
+  }
+  $('goalText').innerHTML = P.lot ? GOAL_LOT : GOAL_STOPS;
   drops = [];
   placeSchool();
   $('fail').hidden = true; $('done').hidden = true; $('goal').hidden = false;
   msg('');
 }
 let msgT = 0;
+const GOAL_LOT = 'Back out of your parking spot, leave the lot and merge into traffic, then follow the GPS through 8 four-way stops.<small>Before you back up: tap the rear-view mirror (M) and do a shoulder check (&darr;). Keep looking back while you reverse. Stop before the sidewalk, look both ways, signal, and wait for a gap.</small>';
+const GOAL_STOPS = 'Follow the GPS through 8 four-way stops without breaking a rule of the road.';
 function msg(t, secs = 3) { $('msg').textContent = t; $('msg').hidden = !t; msgT = secs; }
 
 // work out which stop is ahead of the player
@@ -712,6 +825,12 @@ function stepPlayer(dt) {
   }
   let acc = dir * drive - Math.sign(P.v) * (0.15 + 0.002 * P.v * P.v);
   if (creep && !P.stalled && !brake && gas === 0 && dir * P.v < creep) acc += dir * 0.9;
+  // P5: speed hold: let go of the gas above about 15 km/h and the car holds that speed until you brake (or press gas again)
+  const gasOn = gas > 0.02, fwdGear = !man ? ['D', '3', '2', '1'].includes(g) : !['N', 'R'].includes(g) && !clutch;
+  if (!holdOn || brake || P.stalled || !fwdGear) { P.hold = 0; P.wasGas = gasOn; }
+  else if (gasOn) { P.hold = 0; P.wasGas = true; }
+  else if (P.wasGas) { P.wasGas = false; if (P.v > 4) P.hold = P.v; }
+  if (P.hold && !gasOn) acc = Math.max(-1.5, Math.min(2, (P.hold - P.v) * 1.5));
   if (brake) acc = -Math.sign(P.v) * 7.5;
   if (!man && g === 'P') acc = -Math.sign(P.v) * 8;     // park holds the car
   const nv = P.v + acc * dt;
@@ -722,7 +841,7 @@ function stepPlayer(dt) {
   P.x += Math.sin(P.h) * P.v * dt;
   P.z += Math.cos(P.h) * P.v * dt;
   // looking: smooth turn of the head (±1 = look left/right, ±2 = shoulder check)
-  const want = (Math.abs(P.look) === 2 ? 135 : 75) * Math.sign(P.look) * Math.PI / 180;
+  const want = (Math.abs(P.look) === 2 ? (P.gear === 'R' ? 155 : 135) : 75) * Math.sign(P.look) * Math.PI / 180;
   P.yaw += (want - P.yaw) * Math.min(1, dt * 6);
 }
 
@@ -758,7 +877,7 @@ function checkRules(dt) {
   // wrong side, between intersections
   const nearNode = NODES.some(n => Math.abs(P.x - n.x) < 13 && Math.abs(P.z - n.z) < 13);
   const nearEnd = Math.abs(P.x) > EXT - 16 || Math.abs(P.z) > EXT - 16;
-  if (!nearNode && !nearEnd && P.v > 1) {
+  if (!nearNode && !nearEnd && P.v > 1 && !P.lot && now - P.mergeAt > 4) {
     for (const c of LINES) {
       if (Math.abs(P.z - c) < 5 && Math.abs(f[0]) > 0.7 && (P.z - c) * Math.sign(f[0]) < -0.6)
         return fail('WRONG SIDE OF THE ROAD', 'In Canada you drive on the right side of the street.');
@@ -767,8 +886,8 @@ function checkRules(dt) {
     }
   }
   // speed
-  const limit = inSchool(P.x, P.z) ? SCHOOL_LIMIT : LIMIT;
-  if (Math.abs(P.v) * 3.6 > limit + 3) { P.overSpeedT += dt; if (P.overSpeedT > 1.5) return fail('SPEEDING', 'The limit here is ' + limit + ' km/h' + (limit === SCHOOL_LIMIT ? ' (school zone).' : '.')); }
+  const limit = P.lot ? LOT_LIMIT : inSchool(P.x, P.z) ? SCHOOL_LIMIT : LIMIT;
+  if (Math.abs(P.v) * 3.6 > limit + 3) { P.overSpeedT += dt; if (P.overSpeedT > 1.5) return fail('SPEEDING', 'The limit here is ' + limit + ' km/h' + (limit === SCHOOL_LIMIT ? ' (school zone).' : P.lot ? ' (parking lot).' : '.')); }
   else P.overSpeedT = 0;
   // P2: driving in the rain with the windshield covered
   if (rain && drops.length > 260 && Math.abs(P.v) > 2) { P.blindT += dt; if (P.blindT > 5) return fail("COULDN'T SEE THE ROAD", 'Rain covered your windshield. Turn on your wipers when it rains.'); }
@@ -778,11 +897,12 @@ function checkRules(dt) {
   else P.darkT = 0;
   // crashes
   const myC = [[P.x + f[0] * 1.1, P.z + f[1] * 1.1], [P.x - f[0] * 1.1, P.z - f[1] * 1.1]];
-  for (const c of AI) {
+  for (const c of AI.concat(PARKED)) {
     const cf = [Math.sin(c.h), Math.cos(c.h)];
     for (const [ax, az] of myC) for (const s of [1.1, -1.1])
       if (Math.hypot(ax - (c.x + cf[0] * s), az - (c.z + cf[1] * s)) < 1.95) return fail('CRASH', 'You hit another car.');
   }
+  for (const w of WALK) for (const [ax, az] of myC) if (w.t >= 0 && Math.abs(P.v) > 0.3 && Math.hypot(ax - w.x, az - w.z) < 1.3) return fail('YOU HIT A PERSON', 'Watch for people walking, and look where the car is going, forward or backward.');
   for (const p of PEDS) {
     for (const [ax, az] of myC) if (Math.abs(P.v) > 0.3 && Math.hypot(ax - p.x, az - p.z) < 1.3) return fail('YOU HIT A PERSON', 'People walking in a crosswalk always go first.');
     // driving at someone in a crosswalk
@@ -891,6 +1011,16 @@ function stepAI(dt) {
     c.mesh.userData.sigR.forEach(o => { o.material = blink && c.turn === 'R' ? MAT.amberOn : MAT.amberOff; });
     c.mesh.userData.tails.forEach(o => { o.material = c.braking || night ? MAT.tailOn : MAT.tail; });
   }
+  // P5: traffic passing the parking lot keeps driving on to the next stop instead of vanishing
+  for (const c of AI) {
+    if (!c.chain || c.u < c.path.len - 0.5) continue;
+    const e = exitDir(DIRS[c.a], c.turn), m = exitNode(c.node, e);
+    if (!m || Math.hypot(c.x - P.x, c.z - P.z) > 120) continue;
+    const a = dirIndex(e), ok = ['S', 'L', 'R'].filter(t => exitNode(m, exitDir(e, t)));
+    Object.assign(c, { node: m, a, turn: pick(ok.length ? ok : ['S']), u: 0, state: 'approach', arr: null, waitT: 0 });
+    c.path = buildPath(m, a, c.turn, 30);
+    c.chain = P.lot;
+  }
   AI = AI.filter(c => {
     const gone = c.u >= c.path.len - 0.5 || (c.state === 'exit' && Math.hypot(c.x - P.x, c.z - P.z) > 150);
     if (gone) removeCar(c);
@@ -923,10 +1053,79 @@ function stepPeds(dt) {
   });
 }
 
+// ---------- P5: the parking lot: backing out, the exit, merging ----------
+let lotSpawnT = 0;
+function lotCar(east, s0) {
+  const c = east ? spawnCar(nodeAt(-1, 1), 3, 'S', s0) : spawnCar(nodeAt(0, 1), 1, 'S', s0);
+  c.chain = true;
+  return c;
+}
+function stepLotTraffic(dt) {
+  if (!P.lot) return;
+  if ((lotSpawnT -= dt) > 0) return;
+  lotSpawnT = rnd(3, 7);
+  if (AI.filter(c => Math.abs(c.z - B) < 4).length > 7) return;
+  lotCar(Math.random() < 0.6, rnd(30, 60));
+}
+// is a car on the street too close to pull out in front of? (side: 1 = cars coming from the west in the near lane, -1 = from the east in the far lane)
+function gapTooSmall(side) {
+  for (const c of AI) {
+    const inLane = side > 0 ? Math.abs(c.z - (B + LANE)) < 1.6 && Math.sin(c.h) > 0.7 : Math.abs(c.z - (B - LANE)) < 1.6 && Math.sin(c.h) < -0.7;
+    if (!inLane) continue;
+    const d = side > 0 ? P.x - c.x : c.x - P.x;           // how far away it is, coming toward you
+    if (d < -3 || d > 45) continue;
+    if (d < 9 || (c.v > 1.5 && d / c.v < 3.2)) return true;
+  }
+  return false;
+}
+function stepLot(dt) {
+  if (!P.lot || P.failed || P.done) return;
+  const f = [Math.sin(P.h), Math.cos(P.h)];
+  const frontZ = P.z + f[1] * CAR_HALF_P;
+  const still = Math.abs(P.v) < 0.3;
+  if (still && Math.abs(P.yaw) > 1.9) P.chkShoulder = true;
+  // backing out of the stall
+  if (P.v < -0.2 && !P.revStarted) {
+    P.revStarted = true;
+    if (!P.chkRear) return fail('CHECK YOUR MIRROR FIRST', 'Before you back up, check the rear-view mirror (tap it, or press M).');
+    if (!P.chkShoulder) return fail('SHOULDER CHECK FIRST', 'Before you back up, turn and look back over your shoulder (press \u2193, or tap LOOK LEFT or LOOK RIGHT twice).');
+  }
+  if (P.v < -10 / 3.6) return fail('BACKING UP TOO FAST', 'Back up slowly, about walking speed, so you can stop for anything behind you.');
+  if (P.v < -0.5 && Math.abs(P.yaw) < 1.8) { P.revBlind += dt; if (P.revBlind > 2.5) return fail('LOOK BACK WHILE YOU BACK UP', 'Keep looking back over your shoulder the whole time the car is moving backward.'); }
+  else P.revBlind = 0;
+  if (!P.backedOut && P.z + CAR_HALF_P < ROW_S - 2.75) {
+    P.backedOut = true;
+    if (Math.random() < 0.6) { const from = Math.random() < 0.5 ? 1 : -1; spawnWalker(LOT.exitX + from * 30, B + 7.5, -from, 0, 60, rnd(4, 14)); }   // someone on the sidewalk
+  }
+  // the exit
+  const atExit = Math.abs(P.x - LOT.exitX) < LOT.exitHalf && f[1] < -0.6;
+  if (atExit && Math.abs(P.v) < 0.15 && frontZ <= LOT.stopZ + 3.5 && frontZ >= LOT.stopZ - 0.7) P.exStop = true;
+  if (atExit && P.exStop && Math.abs(P.v) < 0.5) { if (P.yaw > 0.8) P.exL = true; if (P.yaw < -0.8) P.exR = true; }
+  if (atExit && !P.onWalk && frontZ < LOT.stopZ - 0.7) {
+    P.onWalk = true;
+    if (!P.exStop) return fail("DIDN'T STOP BEFORE THE SIDEWALK", 'Leaving a parking lot or driveway, stop before the sidewalk every time.');
+  }
+  if (frontZ < B + 9 && frontZ > B + 5 && P.v > 0.3 && WALK.some(w => w.t >= 0 && Math.abs(w.z - (B + 7.5)) < 1.2 && Math.abs(w.x - P.x) < 4.5))
+    return fail("DIDN'T YIELD TO A PERSON WALKING", 'People on the sidewalk go first. Wait until they are past the driveway.');
+  if (!P.entered && frontZ < B + 5.0 && Math.abs(P.x - LOT.exitX) < LOT.exitHalf + 2) {
+    P.entered = true; P.exitSig = P.signal;
+    if (!(P.exL && P.exR)) return fail("DIDN'T LOOK BOTH WAYS", 'Stopped at the sidewalk, look left and look right before you pull out.');
+    if (!P.signal) return fail('NO SIGNAL', 'Signal which way you will turn before you pull out of the lot.');
+    if (gapTooSmall(1) || (P.signal < 0 && gapTooSmall(-1))) return fail('PULLED OUT IN FRONT OF A CAR', 'Wait for a big enough gap. A car on the street should not have to slow down for you.');
+  }
+  if (P.entered && Math.abs(f[0]) > 0.95) {
+    const went = f[0] > 0 ? 1 : -1;
+    if (P.exitSig !== went) return fail('WRONG SIGNAL', 'Your signal showed the other drivers the wrong way. Signal the way you are turning.');
+    P.lot = false; P.mergeAt = now; P.signal = 0;
+    AI.forEach(c => { c.chain = false; });
+    msg('Nice merge! Now follow the GPS.', 3);
+  }
+}
+
 function finish() {
   P.done = true;
   const t = Math.round(P.t);
-  $('doneText').textContent = STOPS_TO_FINISH + ' four-way stops, no rules broken. Time ' + Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0') + '.';
+  $('doneText').textContent = (SCENARIO === 'lot' ? 'Out of the parking lot and ' : '') + STOPS_TO_FINISH + ' four-way stops, no rules broken. Time ' + Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0') + '.';
   $('done').hidden = false;
   beep(660, 0, 0.15, 0.1, 'sine'); beep(880, 0.16, 0.25, 0.1, 'sine');
 }
@@ -939,6 +1138,7 @@ function hud() {
   wheelEl.style.transform = 'rotate(' + P.wheel + 'deg)';
   $('speed').textContent = Math.round(Math.abs(P.v) * 3.6);
   $('gearShow').textContent = P.stalled ? 'STALL' : P.gear;
+  $('holdShow').hidden = !P.hold; $('holdShow').textContent = 'HOLD ' + Math.round(P.hold * 3.6);
   document.querySelectorAll('#shifter [data-g]').forEach(b => { b.hidden = !(P.trans === 'manual' ? MAN_GEARS : AUTO_GEARS).includes(b.dataset.g); b.classList.toggle('on', b.dataset.g === P.gear); b.style.order = (P.trans === 'manual' ? MAN_GEARS : AUTO_GEARS).indexOf(b.dataset.g); });
   $('clutchBtn').hidden = P.trans !== 'manual';
   $('clutchBtn').classList.toggle('on', P.clutch || keyClutch);
@@ -950,10 +1150,13 @@ function hud() {
   $('dashL').classList.toggle('lit', P.signal < 0 && Math.floor(now * 2.5) % 2 === 0);
   $('dashR').classList.toggle('lit', P.signal > 0 && Math.floor(now * 2.5) % 2 === 0);
   $('lookC').classList.toggle('on', P.look === 0);
-  const limit = inSchool(P.x, P.z) ? SCHOOL_LIMIT : LIMIT;
+  const limit = P.lot ? LOT_LIMIT : inSchool(P.x, P.z) ? SCHOOL_LIMIT : LIMIT;
   $('limit').textContent = limit;
   $('limitBox').classList.toggle('school', limit === SCHOOL_LIMIT);
-  if (P.node && P.gps && !P.inNode) {
+  if (P.lot) {          // P5: parking lot directions
+    const t = !P.backedOut ? ['\u2193', 'Back out of your spot'] : !P.exStop ? ['\u2191', 'Drive to the exit. Stop before the sidewalk'] : ['\u21b1', 'Turn right onto the street'];
+    $('gpsArrow').textContent = t[0]; $('gpsText').textContent = t[1]; $('gpsDist').textContent = ''; $('gpsBar').style.width = '0%';
+  } else if (P.node && P.gps && !P.inNode) {
     const dist = Math.max(0, Math.round(P.s - LINE - CAR_HALF_P));
     $('gpsArrow').textContent = ARROW[P.gps];
     $('gpsText').textContent = WORD[P.gps] + ' at the stop';
@@ -963,8 +1166,9 @@ function hud() {
     $('gpsArrow').textContent = ARROW[P.gps]; $('gpsText').textContent = WORD[P.gps]; $('gpsDist').textContent = '';
   } else { $('gpsArrow').textContent = '↑'; $('gpsText').textContent = 'Follow the road'; $('gpsDist').textContent = ''; }
   if (!(P.node && P.gps && !P.inNode)) $('gpsBar').style.width = '0%';
+  ['rear', 'left', 'right'].forEach(k => mirrorBoxes[k].classList.toggle('chk', now - (mirrorFlash[k] || -9) < 0.7));
   $('lightsBtn').classList.toggle('on', !!P.lights); $('dashLights').classList.toggle('lit', !!P.lights);
-  $('gpsCount').textContent = 'Stop ' + Math.min(P.stops + 1, STOPS_TO_FINISH) + ' of ' + STOPS_TO_FINISH;
+  $('gpsCount').textContent = P.lot ? 'Parking lot' : 'Stop ' + Math.min(P.stops + 1, STOPS_TO_FINISH) + ' of ' + STOPS_TO_FINISH;
   const blink = Math.floor(now * 2.5) % 2 === 0;
   $('lookL').classList.toggle('on', P.look > 0); $('lookR').classList.toggle('on', P.look < 0);
   void blink;
@@ -975,6 +1179,12 @@ function hud() {
 // ---------- every frame ----------
 let last = performance.now(), lastBlink = 0;
 const mirrorBoxes = { rear: $('mirrorRear'), left: $('mirrorLeft'), right: $('mirrorRight') };
+const mirrorFlash = {};
+function checkMirror(k) {          // P5: tap a mirror (or M / Z / X) to check it
+  start(); mirrorFlash[k] = now;
+  if (k === 'rear') P.chkRear = true; else if (k === 'left') P.chkL = true; else P.chkR = true;
+  msg({ rear: 'Rear-view mirror checked', left: 'Left mirror checked', right: 'Right mirror checked' }[k], 1.2);
+}
 function resize() {
   const w = view.clientWidth, h = view.clientHeight;
   renderer.setSize(w, h, false);
@@ -1002,8 +1212,8 @@ function frame(t) {
     if (window.ROAD_BOT) window.ROAD_BOT(dt);
     now += dt; P.t += dt;
     stepPlayer(dt);
-    stepAI(dt); stepPeds(dt);
-    stepIntersections(dt);
+    stepAI(dt); stepPeds(dt); stepWalkers(dt); stepLotTraffic(dt);
+    stepIntersections(dt); stepLot(dt);
     checkRules(dt);
   }
   if (P.signal && Math.floor(now * 2.5) !== lastBlink) { lastBlink = Math.floor(now * 2.5); if (lastBlink % 2 === 0) tick(); }
@@ -1015,9 +1225,14 @@ function frame(t) {
   myBody.position.set(P.x, 0, P.z); myBody.rotation.y = P.h;
   frontWheels.forEach(g => { g.rotation.y = -(P.wheel / 15) * Math.PI / 180; });   // tyres steer
   hud();
-  // side mirror shows when you look that way
-  mirrorBoxes.left.hidden = P.yaw < 0.6 || P.yaw > 1.8;
-  mirrorBoxes.right.hidden = P.yaw > -0.6 || P.yaw < -1.8;
+  // P5: both side mirrors show at the edges when you look ahead; turn your head and that mirror moves toward the middle
+  const ahead = Math.abs(P.yaw) < 0.6;
+  mirrorBoxes.left.hidden = !(ahead || (P.yaw >= 0.6 && P.yaw <= 1.8));
+  mirrorBoxes.right.hidden = !(ahead || (P.yaw <= -0.6 && P.yaw >= -1.8));
+  mirrorBoxes.left.classList.toggle('ahead', ahead); mirrorBoxes.right.classList.toggle('ahead', ahead);
+  mirrorBoxes.rear.hidden = Math.abs(P.yaw) > 1.2;
+  if (P.yaw >= 0.6 && P.yaw <= 1.8) P.chkL = true;
+  if (P.yaw <= -0.6 && P.yaw >= -1.8) P.chkR = true;
   stepRain(dt);
   // main view
   const w = view.clientWidth, h = view.clientHeight;
@@ -1036,12 +1251,12 @@ function frame(t) {
 }
 
 // ---------- input ----------
-let keyGas = false, keyBrake = false, keyClutch = false, started = false;
+let keyGas = false, keyBrake = false, keyClutch = false, started = false, holdOn = true;
 function start() { if (!started) { started = true; } $('goal').hidden = true; ac(); }
 // P2: arrows drive the car; W A S D move your head
 const KEY = { KeyW: 'gas', KeyS: 'brake', Space: 'brake', KeyA: 'left', KeyD: 'right' };   // P3: W A S D drive
 const ACT_KEY = { ArrowUp: 'LOOKC', ArrowLeft: 'LOOKL', ArrowRight: 'LOOKR', ArrowDown: 'SHOULDER',   // P3: arrows = head
-  KeyQ: 'SIGL', KeyE: 'SIGR', KeyF: 'WIPER', KeyH: 'LIGHTS',
+  KeyQ: 'SIGL', KeyE: 'SIGR', KeyF: 'WIPER', KeyH: 'LIGHTS', KeyM: 'MIR_rear', KeyZ: 'MIR_left', KeyX: 'MIR_right',
   KeyP: 'G_P', KeyR: 'G_R', KeyN: 'G_N', KeyG: 'G_D', Digit1: 'G_1', Digit2: 'G_2', Digit3: 'G_3', Digit4: 'G_4',
   Numpad1: 'G_1', Numpad2: 'G_2', Numpad3: 'G_3', Numpad4: 'G_4', PageUp: 'G_UP', PageDown: 'G_DOWN' };
 window.addEventListener('keydown', e => {
@@ -1067,7 +1282,10 @@ function act(a) {
   if (a === 'RESET') return reset();
   if (a === 'NIGHT') return setNight(!night);
   if (a === 'SCEN') { $('scen').hidden = false; return; }
-  if (a === 'SCEN1') { $('scen').hidden = true; return reset(); }
+  if (a === 'SCEN1') { $('scen').hidden = true; SCENARIO = 'lot'; return reset(); }
+  if (a === 'SCEN2') { $('scen').hidden = true; SCENARIO = 'stops'; return reset(); }
+  if (a.startsWith('MIR_')) return checkMirror(a.slice(4));
+  if (a === 'HOLD') { holdOn = !holdOn; P.hold = 0; $('holdBtn').textContent = holdOn ? 'SPEED HOLD ON' : 'SPEED HOLD OFF'; return; }
   if (a === 'RAIN') { rain = !rain; applySky(); return; }
   if (a === 'HOOD') { const L = [0, 25, 50, 75, 90]; carCfg.hoodPct = L[(L.indexOf(carCfg.hoodPct) + 1) % L.length]; $('hoodSel').value = carCfg.hoodPct; buildCar(); return; }
   if (a === 'TRANS') {
@@ -1080,7 +1298,7 @@ function act(a) {
   else if (a === 'LOOKL') P.look = P.look === 1 ? 2 : 1;          // tap again for a shoulder check
   else if (a === 'LOOKR') P.look = P.look === -1 ? -2 : -1;
   else if (a === 'LOOKC') P.look = 0;
-  else if (a === 'SHOULDER') P.look = P.look < 0 ? -2 : 2;
+  else if (a === 'SHOULDER') P.look = P.gear === 'R' ? (P.look > 0 ? 2 : -2) : (P.look < 0 ? -2 : 2);   // P5: backing up straight = look over your right shoulder (MPI handbook)
   else if (a === 'WIPER') P.wiper = (P.wiper + 1) % 4;
   else if (a === 'LIGHTS') { P.lights = !P.lights; applySky(); }
   else if (a === 'G_UP') shiftStep(-1);
@@ -1103,8 +1321,10 @@ $('hoodSel').addEventListener('change', e => { carCfg.hoodPct = +e.target.value;
     mirrorAim.pitch = Math.max(-0.2, Math.min(0.2, drag[3] - (e.clientY - drag[1]) * 0.004));
     rearCam.rotation.set(mirrorAim.pitch, mirrorAim.yaw, 0);
   });
-  const up = () => { drag = null; };
-  el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+  el.addEventListener('pointerup', e => { if (drag && Math.hypot(e.clientX - drag[0], e.clientY - drag[1]) < 6) checkMirror('rear'); drag = null; });
+  el.addEventListener('pointercancel', () => { drag = null; });
+  $('mirrorLeft').addEventListener('click', () => checkMirror('left'));
+  $('mirrorRight').addEventListener('click', () => checkMirror('right'));
 }
 // P3: the GOAL message goes away on the first click, tap or key anywhere
 window.addEventListener('pointerdown', () => { $('goal').hidden = true; }, true);
@@ -1154,4 +1374,4 @@ buildCar();
 setNight(false);
 resize();
 requestAnimationFrame(frame);
-window.ROAD = { shift, get keyClutch() { return keyClutch; }, set keyClutch(v) { keyClutch = v; }, P, get AI() { return AI; }, get PEDS() { return PEDS; }, NODES, act, buildPath, blockReason, LINE, CAR_HALF, start: () => start() };   // for testing
+window.ROAD = { gapTooSmall, lotCar, get WALK() { return WALK; }, PARKED, LOT, B, checkMirror, shift, get keyClutch() { return keyClutch; }, set keyClutch(v) { keyClutch = v; }, P, get AI() { return AI; }, get PEDS() { return PEDS; }, NODES, act, buildPath, blockReason, LINE, CAR_HALF, start: () => start() };   // for testing
