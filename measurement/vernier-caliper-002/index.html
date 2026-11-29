@@ -407,6 +407,8 @@ function check(){
   const dp = (raw.split('.')[1]||'').length;
   if(dp!==2) return setFeedback(dp===0 ? `Give your reading to two decimal places (0.02 mm). If the vernier 0 line lines up, write ${raw}.00` : 'This caliper reads to 0.02 mm, so give exactly two decimal places.', 'bad');
   if(Math.round(Number(raw)*100)%2) return setFeedback('On a 0.02 mm vernier the last digit is always even (0, 2, 4, 6 or 8). Look again for the line that lines up.', 'bad');
+  if(raw === it.lastRaw) return setFeedback('That is the same answer as before. Look again and change it, then press Check.', 'bad');   // a double Enter can't use up the second try
+  it.lastRaw = raw;
   it.tries++;
   const ans10 = Math.round(Number(raw)*100), true10 = Math.round(it.size*100);   // hundredths of a mm
   if(ans10===true10){
@@ -461,7 +463,8 @@ function updateHighlights(){
   mTicks[whole].classList.add('hl0'); vTicks[n].classList.add('hl'); if(mTicks[whole+n]) mTicks[whole+n].classList.add('hl');
 }
 $('check').onclick = check;
-$('answer').addEventListener('keydown', e => { if(e.key==='Enter') check(); });
+// Enter checks the answer; Enter again (once the object is finished) goes to the next object
+$('answer').addEventListener('keydown', e => { if(e.key!=='Enter') return; e.preventDefault(); if(cur().state!=='todo' && !$('next').disabled){ $('next').click(); $('answer').focus(); } else check(); });
 $('next').onclick = () => { const n = R.items.findIndex((x,i)=>i>R.idx && x.state==='todo'); const any = R.items.findIndex(x=>x.state==='todo');
   if(n>=0) loadItem(n); else if(any>=0) loadItem(any); else showSummary(); };
 $('objectSel').onchange = e => loadItem(Number(e.target.value));

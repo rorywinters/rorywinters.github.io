@@ -1,5 +1,6 @@
 // ==========================================================
 //  MEASUREMENT LAB - shared practice engine - V3 (grade 7–8 tools)
+//  V7: Enter twice = check, then go to the next object.
 //  V6: Hint button: shows the worked reading and the highlighted lines
 //  before answering. The object then scores 0; the round can be redone.
 //  V5: right value in the wrong format (decimal for a fraction question,
@@ -172,6 +173,7 @@ function start(T) {
     const raw = $('answer').value.trim().replace(/^\./, '0.');   // ".9" is read as 0.9
     const noInput = T.noInput && T.noInput(it);     // e.g. fill-to-a-volume: nothing to type
     if (!raw && !noInput) return setFeedback('Type your reading first.', 'bad');
+    if (raw && raw === it.lastRaw) return setFeedback('That is the same answer as before. Look again and change it, then press Check.', 'bad');   // a double Enter can't use up the second try
     const p = T.parse(raw, it);
     if (p.err) return setFeedback(p.err, 'bad');
     const wantNow = T.key ? T.key(it) : it.key;
@@ -182,6 +184,7 @@ function start(T) {
       setFeedback(`Right value, but still not in the right format: ½ point. Written correctly: ${T.format(it)}.`, 'bad');
       return finish(it);
     }
+    it.lastRaw = raw;
     it.tries++;
     const want = T.key ? T.key(it) : it.key;
     if (p.key === want) {
@@ -231,7 +234,12 @@ function start(T) {
     if (T.roundDone) T.roundDone(R.items, $('summary'));   // e.g. offer the next level
   }
   $('check').onclick = check;
-  $('answer').addEventListener('keydown', e => { if (e.key === 'Enter') check(); });
+  // Enter checks the answer; Enter again (once the object is finished) goes to the next object
+  $('answer').addEventListener('keydown', e => {
+    if (e.key !== 'Enter') return;
+    e.preventDefault();
+    if (cur().state !== 'todo' && !$('next').disabled) { $('next').click(); $('answer').focus(); } else check();
+  });
   $('next').onclick = () => { const n = R.items.findIndex((x, i) => i > R.idx && x.state === 'todo'); const any = R.items.findIndex(x => x.state === 'todo');
     if (n >= 0) loadItem(n); else if (any >= 0) loadItem(any); else showSummary(); };
   $('objectSel').onchange = e => loadItem(Number(e.target.value));
