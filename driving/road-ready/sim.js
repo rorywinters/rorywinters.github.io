@@ -353,8 +353,9 @@ const CARS = {
   large:  { w: 1.95, half: 2.5, hood: 1.6, eye: 1.45, name: 'Large (SUV)' },
 };
 const SEATS = { low: -0.1, normal: 0, high: 0.14 };
-const carCfg = { size: 'medium', seat: 'normal', hoodPct: 0 };   // hoodPct: how see-through the hood is (0-90 %)
+const carCfg = { size: 'medium', seat: 'normal', hoodPct: 75 };   // starts 75% see-through (Rory's choice)   // hoodPct: how see-through the hood is (0-90 %)
 const frontWheels = [];
+const pillarMat = M(0x3d4f6b, { roughness: 0.5, metalness: 0.2 });
 const hoodMat = M(0x3d4f6b, { roughness: 0.4, metalness: 0.3, transparent: true, opacity: 1 });
 const trimMat = M(0x1b1c1f);
 const cabin = new THREE.Group();
@@ -367,7 +368,7 @@ function buildCar() {
   hood = box(c.w * 0.92, 0.22, c.hood, 0, sill - 0.12, 0.85 + c.hood / 2, hoodMat, cabin);
   dash = box(c.w - 0.1, 0.1, 0.35, 0, sill - 0.16, 0.6, trimMat, cabin);
   for (const sx of [-1, 1]) {
-    const p = box(0.035, 0.8, 0.035, sx * (hw + 0.01), sill + 0.36, 0.92, trimMat, cabin); p.rotation.x = -0.75;   // thin A-pillars, well forward
+    const p = box(0.07, 0.9, 0.06, sx * (hw + 0.04), sill + 0.42, 0.4, pillarMat, cabin); p.rotation.x = -0.55;   // A-pillars: body-coloured, out at the windshield edges (a thin black rod looked like a raised wiper)
     box(0.05, 0.2, 2.0, sx * (hw - 0.02), sill - 0.12, -0.35, trimMat, cabin);                                  // door tops
     box(0.05, 0.6, 0.08, sx * (hw - 0.03), sill + 0.3, -0.85, trimMat, cabin);                                  // B-pillars
     box(0.16, 0.12, 0.08, sx * (hw + 0.12), sill + 0.04, 0.62, trimMat, cabin);                                 // mirror housings
