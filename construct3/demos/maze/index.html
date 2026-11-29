@@ -48,7 +48,7 @@ footer { margin-top: 24px; font-size: 14px; color: var(--quiet); }
 <p id="turn" hidden>Tip: turn your phone sideways for a bigger game.</p>
 <div class="bar"><button type="button" id="restart">↻ Restart</button><button type="button" id="sound" aria-pressed="false">Sound: off</button><button type="button" id="full">Full screen</button></div>
 <div class="cols">
-<section class="card"><h2>How to play</h2><table><tr><th>Phone / mouse</th><td>Tap (or click) where you want to go: the rover finds its own way there</td></tr><tr><th>Keyboard</th><td>Arrow keys or W A S D (4 directions)</td></tr><tr><th>Goal</th><td>Reach the spinning coin at the bottom right before the ghost catches you</td></tr><tr><th>Timer</th><td>Your best time is kept by this browser (a demo extra)</td></tr></table></section>
+<section class="card"><h2>How to play</h2><table><tr><th>Phone</th><td>Hold the arrow buttons (bottom left) to drive, or tap anywhere else in the maze: the rover finds its own way there</td></tr><tr><th>Mouse</th><td>Click where you want to go</td></tr><tr><th>Keyboard</th><td>Arrow keys or W A S D (4 directions)</td></tr><tr><th>Goal</th><td>Reach the spinning coin at the bottom right before the ghost catches you</td></tr><tr><th>Timer</th><td>Your best time is kept by this browser (a demo extra)</td></tr></table></section>
 <section class="card"><h2>Build it in Construct 3</h2><ul><li><a href="../../tilemap-maze/">Lesson 14: A Maze Made of Tiles</a></li><li><a href="../../pathfinding-ghost/">Lesson 15: A Ghost That Finds You</a></li><li><a href="../../tap-to-move/">Lesson 16: Tap to Move</a></li></ul></section>
 </div>
 <footer>Winters Innovative Solutions · All pictures are the Piskel sprites from the lessons · <a href="../">All six game demos</a></footer>
@@ -327,6 +327,17 @@ var K = (function () {
     return true;
   }
 
+  // Arrow pad for phones (bottom left): the Piskel arrow button from Lesson 6, turned to face each way.
+  var PAD = { up: [52, 252, -Math.PI / 2], down: [52, 320, Math.PI / 2], left: [18, 286, Math.PI], right: [86, 286, 0] }, PB = 34;
+  var showPad = matchMedia('(pointer: coarse)').matches;
+  document.getElementById('game').addEventListener('pointerdown', function (e) { if (e.pointerType === 'touch') showPad = true; });
+  function padHeld() {
+    if (!showPad) return null;
+    var ps = K.pointers();
+    for (var k in PAD) if (ps.some(function (q) { return K.inBox(q, PAD[k][0], PAD[k][1], PB / 2 + 3, PB / 2 + 3); })) return k;
+    return null;
+  }
+  function onPad(q) { return showPad && q.x < 112 && q.y > 226; }
   var s, screen = 'start', t = 0;
   function reset() {
     s = {
@@ -360,7 +371,8 @@ var K = (function () {
     // Arrow keys: 8 Direction, 4 directions, Max speed 100 (Lesson 14)
     var kx = 0, ky = 0;
     ['left', 'right', 'up', 'down'].forEach(function (k) { if (K.hit(k)) r.lastDir = k; });
-    if (r.lastDir && !K.down(r.lastDir)) r.lastDir = ['left', 'right', 'up', 'down'].filter(function (k) { return K.down(k); })[0] || null;
+    if (r.lastDir && !K.down(r.lastDir) && r.lastDir !== padHeld()) r.lastDir = ['left', 'right', 'up', 'down'].filter(function (k) { return K.down(k); })[0] || null;
+    var pd = padHeld(); if (pd) r.lastDir = pd;
     if (r.lastDir === 'left') kx = -1; else if (r.lastDir === 'right') kx = 1; else if (r.lastDir === 'up') ky = -1; else if (r.lastDir === 'down') ky = 1;
     if (kx || ky) {
       r.path = []; s.tapMark = null;
@@ -380,7 +392,7 @@ var K = (function () {
       r.angle = Math.atan2(ky, kx); // Set angle: 90-degree intervals
     }
     // Tap to move: Pathfinding, Max speed 100, rotate object (Lesson 16)
-    K.taps().forEach(function (q) { r.path = findPath(r.x, r.y, q.x, q.y, 6); s.tapMark = { x: q.x, y: q.y, t: 0 }; });
+    K.taps().forEach(function (q) { if (onPad(q)) return; r.path = findPath(r.x, r.y, q.x, q.y, 6); s.tapMark = { x: q.x, y: q.y, t: 0 }; });
     if (r.path.length) { moveAlong(r, 100, dt); if (r.heading !== undefined) turnToward(r, r.heading, 12, dt); }
     if (s.tapMark) { s.tapMark.t += dt; if (!r.path.length && s.tapMark.t > 0.6) s.tapMark = null; }
     // Ghost: every 1 second find a path to the rover, Max speed 60 (Lesson 15)
@@ -407,20 +419,24 @@ var K = (function () {
     K.spr('ghost', Math.floor(t * 4) % 2, 16, 16, Math.round(s.ghost.x), Math.round(s.ghost.y), 16, 16);
     K.text('Time: ' + s.time.toFixed(1) + ' s', 630, 346, 11, '#3b2f1e', 'right', { base: 'middle', bold: true });
     var b = K.best(BEST_KEY);
-    if (b) K.text('Best: ' + b + ' s', 10, 346, 11, '#3b2f1e', 'left', { base: 'middle', bold: true });
-    if (screen === 'start') K.panel(['Maze Escape', 'Drive the rover to the spinning coin.', 'Tap where to go, or use the arrow keys.', 'Don\'t let the ghost catch you!', 'Tap or press Space to start'], { lh: 24, big: 34 });
+    if (b) K.text('Best: ' + b + ' s', showPad ? 530 : 10, 346, 11, '#3b2f1e', showPad ? 'right' : 'left', { base: 'middle', bold: true });
+    if (showPad && screen === 'play') {
+      var held = padHeld();
+      for (var k in PAD) { var on = k === held; K.spr('btn', 0, 32, 32, PAD[k][0], PAD[k][1], on ? PB - 3 : PB, on ? PB - 3 : PB, { angle: PAD[k][2], alpha: on ? 0.9 : 0.55 }); }
+    }
+    if (screen === 'start') K.panel(['Maze Escape', 'Drive the rover to the spinning coin.', (showPad ? 'Hold the arrow buttons, or tap where to go.' : 'Click where to go, or use the arrow keys.'), 'Don\'t let the ghost catch you!', 'Tap or press Space to start'], { lh: 24, big: 34 });
     if (screen === 'caught') K.panel(['Caught!', 'The ghost got you. Back to the start.', 'Tap or press Space to try again'], { lh: 24, big: 34 });
     if (screen === 'won') K.panel(['You escaped!', 'Time: ' + s.time.toFixed(1) + ' s' + (s.newBest ? '  (new best!)' : ''), 'Tap or press Space to play again'], { lh: 24, big: 34 });
   }
 
   K.start({
     w: 640, h: 360,
-    images: { tiles: P + 'lesson-07-maze-tiles-rover/img/maze-tiles.png', rover: P + 'lesson-07-maze-tiles-rover/img/rover.png', ghost: P + 'lesson-08-ghost/img/ghost.png', coin: P + 'lesson-03-spinning-coin/img/coin.png' },
+    images: { tiles: P + 'lesson-07-maze-tiles-rover/img/maze-tiles.png', rover: P + 'lesson-07-maze-tiles-rover/img/rover.png', ghost: P + 'lesson-08-ghost/img/ghost.png', coin: P + 'lesson-03-spinning-coin/img/coin.png', btn: P + 'lesson-06-touch-buttons/img/button-right.png' },
     init: function () { reset(); screen = 'start'; },
     restart: function () { reset(); screen = 'play'; t = 0; },
     update: update, draw: draw
   });
-  window.demo = function () { return { screen: screen, x: s.rover.x, y: s.rover.y, gx: s.ghost.x, gy: s.ghost.y, time: s.time, path: s.rover.path.length }; };
+  window.demo = function () { return { screen: screen, x: s.rover.x, y: s.rover.y, gx: s.ghost.x, gy: s.ghost.y, time: s.time, path: s.rover.path.length, pad: showPad }; };
 })();
 </script>
 </body>
