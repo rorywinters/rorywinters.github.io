@@ -20,6 +20,9 @@ select{max-width:100%}
 button:hover{background:#f2f7fb}
 button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
 button.primary:hover{background:#0c5a8e}
+#hintBtn{border-color:#c2410c;color:#9a3412;background:#fff7ed}
+#hintBtn:hover:not(:disabled){background:#ffedd5}
+@media (max-width:640px){#hintBtn{order:2}}
 #next:not(:disabled){background:#16a34a;border-color:#15803d;color:#fff;font-weight:700;box-shadow:0 0 0 3px #bbf7d0}
 #next:not(:disabled):hover{background:#15803d}
 @media (max-width:640px){
@@ -142,6 +145,7 @@ footer{font-size:.78rem;color:var(--muted);padding:0 12px 10px;max-width:1400px;
       <span>mm</span>
       <button id="check" class="primary">Check</button>
       <button id="next" disabled><span class="long">Next object</span><span class="short">Next</span> ▶</button>
+      <button id="hintBtn" type="button">Hint (0 points)</button>
       <button id="kpToggle" aria-pressed="false">Keypad</button>
       <span id="feedback" aria-live="polite"></span>
     </div>
@@ -162,7 +166,7 @@ footer{font-size:.78rem;color:var(--muted);padding:0 12px 10px;max-width:1400px;
 </main>
 <footer>V6 teaching prototype · metric 0.1 mm vernier, outside measurements only. Not yet built: 0.02 mm and inch verniers, inside jaws, depth rod, micrometer. Menu updated Nov 28 to link the grade 7–8 tools. The jaw opening is never shown as a number until you answer.</footer>
 
-<script src="../common/session.js?v=1"></script>
+<script src="../common/session.js?v=2"></script>
 <script>
 'use strict';
 (() => {
@@ -372,7 +376,7 @@ function newRound(){
 function fillSelect(){
   const sel=$('objectSel'); sel.replaceChildren();
   R.items.forEach((it,i)=>{const o=document.createElement('option');o.value=i;
-    o.textContent=`${i+1}. ${it.obj.name}${it.state==='todo'?'':it.points>0?' ✓':' ✗'}`;sel.append(o)});
+    o.textContent=`${i+1}. ${it.obj.name}${it.hinted?' (hint)':it.state==='todo'?'':it.points>0?' ✓':' ✗'}`;sel.append(o)});
   sel.value = R.idx;
   const score = R.items.reduce((s,it)=>s+it.points,0);
   $('scoreChip').textContent = `Score ${score} / ${R.items.length}`;
@@ -380,14 +384,15 @@ function fillSelect(){
 function cur(){ return R.items[R.idx]; }
 function loadItem(i){
   R.idx = i; const it = cur();
-  S.size = it.size; S.revealed = it.state!=='todo';
+  S.size = it.size; S.revealed = it.state!=='todo' || !!it.hinted;
   objG.replaceChildren(); it.obj.draw(it.size*U, objG);
   // start the jaw open by a random, non-round amount so the start position gives nothing away
   setOpen(it.size + 4 + Math.random()*9);
   $('task').innerHTML = `Object ${i+1} of ${R.items.length}: ${it.obj.name} <small>— measure the ${it.obj.dim}</small>`;
   $('answer').value=''; setFeedback('', '');
   $('check').disabled = it.state!=='todo'; $('next').disabled = it.state==='todo';
-  if(it.state==='todo') $('breakdown').classList.add('hidden'); else showBreakdown(it);
+  if(it.state==='todo' && !it.hinted) $('breakdown').classList.add('hidden'); else showBreakdown(it);
+  hintState(it);
   fillSelect();
   preset(view==='free' ? 'whole' : view);
 }
@@ -403,8 +408,8 @@ function check(){
   it.tries++;
   const ans10 = Math.round(Number(raw)*10), true10 = Math.round(it.size*10);
   if(ans10===true10){
-    it.points = it.tries===1 ? 1 : 0.5; it.state='done';
-    setFeedback(it.tries===1 ? `✓ Correct — ${raw} mm.` : `✓ Correct on the second try — ${raw} mm (½ point).`, 'good');
+    it.points = it.hinted ? 0 : it.tries===1 ? 1 : 0.5; it.state='done';
+    if(it.hinted) setFeedback(`✓ Correct — ${raw} mm (hint used: 0 points).`, 'good'); else setFeedback(it.tries===1 ? `✓ Correct — ${raw} mm.` : `✓ Correct on the second try — ${raw} mm (½ point).`, 'good');
     finishItem(it);
   } else if(it.tries===1){
     const hint = Math.floor(ans10/10)!==Math.floor(true10/10)
@@ -417,6 +422,14 @@ function check(){
     finishItem(it);
   }
 }
+// Hint: the worked reading before answering; this object then scores 0
+function hintState(it){ const b=$('hintBtn'); if(!b) return; b.disabled = it.state!=='todo' || !!it.hinted; b.textContent = it.hinted ? 'Hint shown' : 'Hint (0 points)'; }
+function useHint(){
+  const it=cur(); if(it.state!=='todo' || it.hinted) return;
+  it.hinted = true; S.revealed = true; showBreakdown(it); updateHighlights(); hintState(it); fillSelect();
+  setFeedback('Hint: here is how to read it. Close the jaw onto the object to see the lines that match. You can still answer, but this object now scores 0.', '');
+}
+$('hintBtn').onclick = useHint; $('hintBtn').title = 'Shows how to read it. Using a hint means 0 points for this object.';
 function finishItem(it){
   S.revealed = true; $('check').disabled = true; $('next').disabled = false;
   showBreakdown(it); updateHighlights(); fillSelect();
@@ -433,7 +446,8 @@ function showBreakdown(it){
 }
 function showSummary(){
   const score = R.items.reduce((s,it)=>s+it.points,0);
-  $('summary').innerHTML = `<b>Round complete: ${score} / ${R.items.length}.</b> <button id="again" class="primary">New round (new sizes)</button>`;
+  const nh = R.items.filter(x=>x.hinted).length;
+  $('summary').innerHTML = `<b>Round complete: ${score} / ${R.items.length}.</b>${nh ? ` ${nh} hint${nh>1?'s':''} used. When you're ready, do a round with no hints for your certificate.` : ' No hints used.'} <button id="again" class="primary">New round (new sizes)</button>`;
   $('summary').classList.remove('hidden');
   $('again').onclick = newRound;
   if (window.MLabSession) MLabSession.roundDone(R.items, $('summary'));   // log it for the certificate

@@ -1,5 +1,7 @@
 // ==========================================================
 //  MEASUREMENT LAB - shared practice engine - V3 (grade 7–8 tools)
+//  V6: Hint button: shows the worked reading and the highlighted lines
+//  before answering. The object then scores 0; the round can be redone.
 //  V5: right value in the wrong format (decimal for a fraction question,
 //  or a fraction for a decimal one): told to redo it, no try used.
 //  Wrong format again: ½ point. Tools flag it with p.fmt in parse().
@@ -142,7 +144,7 @@ function start(T) {
   function fillSelect() {
     const sel = $('objectSel'); sel.replaceChildren();
     R.items.forEach((it, i) => { const o = document.createElement('option'); o.value = i;
-      o.textContent = `${i + 1}. ${it.name}${it.state === 'todo' ? '' : it.points > 0 ? ' ✓' : ' ✗'}`; sel.append(o); });
+      o.textContent = `${i + 1}. ${it.name}${it.hinted ? ' (hint)' : it.state === 'todo' ? '' : it.points > 0 ? ' ✓' : ' ✗'}`; sel.append(o); });
     sel.value = R.idx;
     const score = R.items.reduce((s, it) => s + it.points, 0);
     $('scoreChip').textContent = `Score ${score} / ${R.items.length}`;
@@ -151,14 +153,15 @@ function start(T) {
   function redraw() { world.replaceChildren(); T.draw(world, cur(), S.revealed); }
   function loadItem(i) {
     R.idx = i; const it = cur();
-    S.revealed = it.state !== 'todo';
+    S.revealed = it.state !== 'todo' || !!it.hinted;
     redraw();
     $('task').innerHTML = `Object ${i + 1} of ${R.items.length}: ${it.name} <small>— ${it.ask}</small>`;
     $('unit').textContent = T.unit(it);
     $('answer').placeholder = 'Reading';   // no example number: it could match the real answer
     $('answer').value = ''; setFeedback('', '');
     $('check').disabled = it.state !== 'todo'; $('next').disabled = it.state === 'todo';
-    if (it.state === 'todo') $('breakdown').classList.add('hidden'); else showBreakdown(it);
+    if (it.state === 'todo' && !it.hinted) $('breakdown').classList.add('hidden'); else showBreakdown(it);
+    hintState(it);
     fillSelect();
     // tools where objects may be off 0 always open a new question zoomed out (whole view), so the view never gives it away
     preset(T.align && it.state === 'todo' ? HOME.id : view === 'free' ? HOME.id : view);
@@ -174,15 +177,15 @@ function start(T) {
     if (p.fmt && p.key === wantNow) {           // right value, wrong format
       const how = p.fmt === 'decimal' ? 'as a fraction of an inch, not a decimal' : 'as a decimal, not a fraction';
       if (!it.fmtWarned) { it.fmtWarned = true; return setFeedback(`Right value, wrong format. Write it ${how}. Try again.`, 'bad'); }
-      it.tries++; it.points = 0.5; it.state = 'done';
+      it.tries++; it.points = it.hinted ? 0 : 0.5; it.state = 'done';
       setFeedback(`Right value, but still not in the right format: ½ point. Written correctly: ${T.format(it)}.`, 'bad');
       return finish(it);
     }
     it.tries++;
     const want = T.key ? T.key(it) : it.key;
     if (p.key === want) {
-      it.points = it.tries === 1 ? 1 : 0.5; it.state = 'done';
-      setFeedback(it.tries === 1 ? `✓ Correct — ${T.format(it)}.` : `✓ Correct on the second try — ${T.format(it)} (½ point).`, 'good');
+      it.points = it.hinted ? 0 : it.tries === 1 ? 1 : 0.5; it.state = 'done';
+      if (it.hinted) setFeedback(`✓ Correct — ${T.format(it)} (hint used: 0 points).`, 'good'); else setFeedback(it.tries === 1 ? `✓ Correct — ${T.format(it)}.` : `✓ Correct on the second try — ${T.format(it)} (½ point).`, 'good');
       finish(it);
     } else if (it.tries === 1) {
       setFeedback('Not quite. ' + T.hint(p.key, want, it) + ' Try once more.', 'bad');
@@ -192,6 +195,20 @@ function start(T) {
       finish(it);
     }
   }
+  // ---------- Hint: the worked reading before answering; this object then scores 0 ----------
+  function hintState(it) {
+    const b = $('hintBtn'); if (!b) return;
+    b.disabled = it.state !== 'todo' || !!it.hinted;
+    b.textContent = it.hinted ? 'Hint shown' : 'Hint (0 points)';
+  }
+  function useHint() {
+    const it = cur(); if (it.state !== 'todo' || it.hinted) return;
+    it.hinted = true;
+    if (T.align && it.off) it.off = 0;      // the hint lines it up on 0 too
+    S.revealed = true; redraw(); showBreakdown(it); hintState(it); fillSelect();
+    setFeedback('Hint: here is how to read it. You can still answer, but this object now scores 0.', '');
+  }
+  if ($('hintBtn')) { $('hintBtn').onclick = useHint; $('hintBtn').title = 'Shows how to read it. Using a hint means 0 points for this object.'; }
   function finish(it) {
     if (T.align) it.off = 0;   // answer shown with the object on 0
     S.revealed = true; $('check').disabled = true; $('next').disabled = false;
@@ -205,7 +222,8 @@ function start(T) {
   }
   function showSummary() {
     const score = R.items.reduce((s, it) => s + it.points, 0);
-    $('summary').innerHTML = `<b>Round complete: ${score} / ${R.items.length}.</b> <button id="again" class="primary">New round (new sizes)</button>`;
+    const nh = R.items.filter(x => x.hinted).length;
+    $('summary').innerHTML = `<b>Round complete: ${score} / ${R.items.length}.</b>${nh ? ` ${nh} hint${nh > 1 ? 's' : ''} used. When you're ready, do a round with no hints for your certificate.` : ' No hints used.'} <button id="again" class="primary">New round (new sizes)</button>`;
     $('summary').classList.remove('hidden');
     $('again').onclick = newRound;
     if (window.MLabSession) MLabSession.roundDone(R.items, $('summary'));   // log it for the certificate

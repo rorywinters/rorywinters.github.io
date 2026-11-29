@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <title>Measurement Lab — Triple beam balance (V1)</title>
-<link rel="stylesheet" href="../common/lab.css?v=4">
+<link rel="stylesheet" href="../common/lab.css?v=5">
 <style>
 .riders{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .riders .group button{min-width:44px;font-weight:700}
@@ -61,6 +61,7 @@
       <span id="unit"></span>
       <button id="check" class="primary">Check</button>
       <button id="next" disabled><span class="long">Next object</span><span class="short">Next</span> ▶</button>
+      <button id="hintBtn" type="button">Hint (0 points)</button>
       <button id="kpToggle" aria-pressed="false">Keypad</button>
       <span id="feedback" aria-live="polite"></span>
     </div>
@@ -80,8 +81,8 @@
   </div>
 </main>
 <footer>V1 · Triple beam balance, 0–610 g (500 g + 100 g + 10 g beams). Grade 7–8: balance it, then read to 0.1 g. Matches Manitoba Grade 7–8 science (SCI.7.C.2, SCI.8.C.2: balance, mass in g and kg). The reading is never shown until you answer.</footer>
-<script src="../common/session.js?v=1"></script>
-<script src="../common/lab.js?v=8"></script>
+<script src="../common/session.js?v=2"></script>
+<script src="../common/lab.js?v=9"></script>
 <script>window.ML_LEVEL = '7-8';</script>
 <script>
 // ==========================================================

@@ -1,5 +1,6 @@
 // ==========================================================
-//  MEASUREMENT LAB - SESSION LOG + CERTIFICATE - V1
+//  MEASUREMENT LAB - SESSION LOG + CERTIFICATE - V2
+//  V2: each round records how many hints were used.
 //  Every finished round (10 objects) on any Measurement Lab tool
 //  is logged in this browser. "My work" in the top bar lists them;
 //  "Make certificate" draws a PNG the student can download and
@@ -73,7 +74,7 @@ function roundDone(items, summaryEl) {
     items.__mlLogged = true;
     const s = load();
     s.rounds.push({ tool: toolName(), score: items.reduce((a, it) => a + (it.points || 0), 0), total: items.length,
-      first: items.filter(it => it.points === 1).length, time: Date.now() });
+      first: items.filter(it => it.points === 1).length, hints: items.filter(it => it.hinted).length, time: Date.now() });
     save(s); updateTop();
   }
   if (summaryEl && !summaryEl.querySelector('.ml-finish')) {
@@ -87,10 +88,10 @@ function openDialog() {
   closeDialog();
   const s = load(), name = store.get(NAME_KEY) || '';
   const d = document.createElement('div'); d.id = 'mlDlg';
-  const rows = s.rounds.map((r, i) => `<tr><td>${i + 1}</td><td>${esc(r.tool)}</td><td><b>${pts(r.score)} / ${r.total}</b></td><td>${r.first} / ${r.total}</td><td>${fmtTime(r.time)}</td></tr>`).join('');
+  const rows = s.rounds.map((r, i) => `<tr><td>${i + 1}</td><td>${esc(r.tool)}</td><td><b>${pts(r.score)} / ${r.total}</b></td><td>${r.first} / ${r.total}</td><td>${r.hints || 0}</td><td>${fmtTime(r.time)}</td></tr>`).join('');
   d.innerHTML = `<div class="box" role="dialog" aria-modal="true" aria-labelledby="mlDlgT">
     <h2 id="mlDlgT">My work this session</h2>
-    ${s.rounds.length ? `<table><tr><th>#</th><th>Tool</th><th>Score</th><th>Right first try</th><th>Finished</th></tr>${rows}</table>`
+    ${s.rounds.length ? `<table><tr><th>#</th><th>Tool</th><th>Score</th><th>Right first try</th><th>Hints</th><th>Finished</th></tr>${rows}</table>`
       : `<p>No rounds finished yet. Finish a round of 10 objects and it will show up here.</p>`}
     <p class="note">Saved in this browser only. It starts fresh after 8 hours, or when you start a new session.</p>
     <label for="mlName"><b>Your name</b> (goes on the certificate)</label><br>
@@ -145,12 +146,12 @@ function makePNG(name, s, out) {
   const start = s.rounds.length ? s.rounds[0].time : s.start, end = s.rounds.length ? s.rounds[n - 1].time : Date.now();
   g.fillText(`${fmtDate(end)} · ${fmtTime(start)} to ${fmtTime(end)}`, W / 2, 362);
   // table
-  const cols = [110, 200, 990, 1230, 1500], y0 = 420;
+  const cols = [110, 200, 900, 1110, 1360], y0 = 420;
   g.textAlign = 'left'; g.font = `bold 26px ${F}`; g.fillStyle = '#3b2d7a';
-  ['#', 'Tool', 'Score', 'Right first try'].forEach((h, i) => g.fillText(h, cols[i], y0));
+  ['#', 'Tool', 'Score', 'Right first try', 'Hints'].forEach((h, i) => g.fillText(h, cols[i], y0));
   g.strokeStyle = '#5b4b9a'; g.lineWidth = 2; g.beginPath(); g.moveTo(100, y0 + 14); g.lineTo(W - 100, y0 + 14); g.stroke();
   g.font = `26px ${F}`;
-  let tot = 0, totMax = 0, totFirst = 0;
+  let tot = 0, totMax = 0, totFirst = 0, clean = s.rounds.filter(r => !r.hints).length;
   s.rounds.forEach((r, i) => {
     const y = y0 + 14 + (i + 1) * rowH - 14;
     if (i % 2 === 0) { g.fillStyle = '#f3f0fc'; g.fillRect(100, y - 36, W - 200, rowH); }
@@ -158,13 +159,14 @@ function makePNG(name, s, out) {
     g.fillText(String(i + 1), cols[0], y); g.fillText(fit(g, r.tool, cols[2] - cols[1] - 20), cols[1], y);
     g.font = `bold 26px ${F}`; g.fillText(`${pts(r.score)} / ${r.total}`, cols[2], y); g.font = `26px ${F}`;
     g.fillText(`${r.first} / ${r.total}`, cols[3], y);
+    g.fillText(String(r.hints || 0), cols[4], y);
     tot += r.score; totMax += r.total; totFirst += r.first;
   });
   const yS = y0 + 14 + n * rowH + 56;
   g.textAlign = 'center'; g.fillStyle = '#14232f'; g.font = `bold 30px ${F}`;
   g.fillText(`${n} round${n === 1 ? '' : 's'} finished · ${totMax} objects measured · total score ${pts(tot)} / ${totMax}`, W / 2, yS);
   g.fillStyle = '#5a6b78'; g.font = `22px ${F}`;
-  g.fillText('Score: 1 point right on the first try, ½ point on the second try.', W / 2, yS + 40);
+  g.fillText(`Rounds with no hints: ${clean} of ${n}  ·  Score: 1 point first try, ½ point second try, 0 with a hint.`, W / 2, yS + 40);
   g.fillText('rorywinters.github.io/measurement · Winters Innovative Solutions', W / 2, H - 70);
   // show + download
   c.toBlob(blob => {

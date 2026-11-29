@@ -84,3 +84,8 @@ footer{font-size:.78rem;color:var(--muted);padding:0 12px 10px;max-width:1400px;
 /* "Line up at 0" stands out (always the same, so it never gives away which objects are off 0) */
 #alignBtn{background:#fde68a;border-color:#d97706;color:#7c2d12;font-weight:700}
 #alignBtn:hover{background:#fcd34d}
+
+/* Hint button (costs the point) */
+#hintBtn{border-color:#c2410c;color:#9a3412;background:#fff7ed}
+#hintBtn:hover:not(:disabled){background:#ffedd5}
+@media (max-width:640px){#hintBtn{order:2}}
