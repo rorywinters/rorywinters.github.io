@@ -13,7 +13,7 @@
 
   // Pictures in a lesson's img/ folder are pixel-art grids and finished sprites students draw from: keep them.
   function isArt(im) { return /(^|\/)img\/|maze-plan/i.test(im.getAttribute('src') || ''); }
-  function keep(el) { return el.closest('.brief, .demoplay, .demolink, .vidlink, .simlink, table, a, .hex, header, footer'); }
+  function keep(el) { return el.closest('.keepshot, .brief, .demoplay, .demolink, .vidlink, .simlink, table, a, .hex, header, footer'); }
   function tag(el) {
     el.classList.add('lshot');
     // A box that only held this picture would leave an empty gap: hide it too.

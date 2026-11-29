@@ -80,7 +80,7 @@ Lens change | Frame 1 · key Focal Length 35 | Frame 120 · 50 mm · key
 
 ### 1A · Open and save your copy
 
-@figure practice-room.png The practice room: a bed, a desk with a lamp and chair, a bookshelf, a plant, and a globe on a round table in the middle.
+@figure+ practice-room.png The practice room: a bed, a desk with a lamp and chair, a bookshelf, a plant, and a globe on a round table in the middle.
 
 1. Download [camera_practice_scene.blend](camera_practice_scene.blend) and open it with **File → Open**. You see the room in the picture above, made from simple shapes.
 2. Choose **File → Save As** and name it `camera1_yourname.blend`. The new name appears at the top of the window.
@@ -129,7 +129,7 @@ Other fields stay at their defaults.
 
 3. Type the values from the table into the **Location** and **Rotation** boxes, pressing **Enter** after each one. The camera jumps to its new spot.
 
-@figure start-shot-50mm.png Camera view after 2A. The lens is still 50 mm (the file starts there), so the room fills the frame from edge to edge. In 2B you widen it.
+@figure+ start-shot-50mm.png Camera view after 2A. The lens is still 50 mm (the file starts there), so the room fills the frame from edge to edge. In 2B you widen it.
 
 The camera sits 14 m in front of the scene, at about eye height (2 m), looking straight ahead and tipped slightly down. **Rotation X 90°** would look perfectly level; **85°** tips it 5° toward the floor.
 

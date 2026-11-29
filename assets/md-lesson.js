@@ -103,8 +103,10 @@
       }
       var img = l.match(/^!\[([^\]]*)\]\(([^)]+)\)\s*$/);
       if (img) { flush(); out += '<details class="shot"><summary>Show screenshot</summary><img src="' + img[2] + '" alt="' + esc(img[1]) + '" loading="lazy"></details>'; i++; continue; }
-      var fig = l.match(/^@figure\s+(\S+)(?:\s+(.*))?$/);
-      if (fig) { flush(); var isVid = /\.(mp4|webm)$/i.test(fig[1]); out += '<figure class="fig' + (isVid || isArt(fig[1]) ? '' : ' lshot') + '">' + (isVid ? '<video src="' + fig[1] + '" controls muted loop playsinline preload="metadata"></video>' : '<img src="' + fig[1] + '" alt="' + esc(fig[2] || '') + '" loading="lazy">') + (fig[2] ? '<figcaption>' + inline(fig[2]) + '</figcaption>' : '') + '</figure>'; i++; continue; }
+      // @figure+ marks a picture that always shows (a "what you'll make" picture), even with Screenshots Off
+      var fig = l.match(/^@figure(\+?)\s+(\S+)(?:\s+(.*))?$/);
+      if (fig) { var keepPic = fig[1] === '+'; fig = [fig[0], fig[2], fig[3]]; }
+      if (fig) { flush(); var isVid = /\.(mp4|webm)$/i.test(fig[1]); out += '<figure class="fig' + (isVid || isArt(fig[1]) ? '' : (keepPic ? ' keepshot' : ' lshot')) + '">' + (isVid ? '<video src="' + fig[1] + '" controls muted loop playsinline preload="metadata"></video>' : '<img src="' + fig[1] + '" alt="' + esc(fig[2] || '') + '" loading="lazy">') + (fig[2] ? '<figcaption>' + inline(fig[2]) + '</figcaption>' : '') + '</figure>'; i++; continue; }
       var vid = l.match(/^@video\s+(\S+)(?:\s+(.*))?$/);
       if (vid) { flush(); out += '<details class="shot"><summary>▶ ' + esc(vid[2] || 'Show video') + '</summary><div class="video"><iframe src="' + ytEmbed(vid[1]) + '" allowfullscreen loading="lazy"></iframe></div></details>'; i++; continue; }
       para.push(l.trim()); i++;
@@ -186,6 +188,6 @@
     });
     html += '<footer>Winters Innovative Solutions · <a href="https://www.youtube.com/@winters.innovative.solutions" target="_blank" rel="noreferrer">YouTube channel</a></footer>';
     root.innerHTML = html;
-    var s = document.createElement('script'); s.src = base + 'assets/lesson.js?v=20261129a'; document.body.appendChild(s);
+    var s = document.createElement('script'); s.src = base + 'assets/lesson.js?v=20261129b'; document.body.appendChild(s);
   }).catch(function () { root.innerHTML = '<p>Sorry, this lesson could not be loaded.</p>'; });
 })();
