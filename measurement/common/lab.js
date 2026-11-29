@@ -147,7 +147,8 @@ function start(T) {
     $('check').disabled = it.state !== 'todo'; $('next').disabled = it.state === 'todo';
     if (it.state === 'todo') $('breakdown').classList.add('hidden'); else showBreakdown(it);
     fillSelect();
-    preset(view === 'free' ? T.views[0].id : view);
+    // tools where objects may be off 0 always open a new question zoomed out (whole view), so the view never gives it away
+    preset(T.align && it.state === 'todo' ? T.views[0].id : view === 'free' ? T.views[0].id : view);
   }
   function setFeedback(msg, cls) { const f = $('feedback'); f.textContent = msg; f.className = cls; }
   function check() {
