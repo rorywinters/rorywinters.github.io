@@ -99,7 +99,7 @@
     </details>
   </div>
 </main>
-<footer>V1 · Level 7: kitchen scale in grams (1 g display), tare and pour to the target ± 2 g. Level 9: lab balance (0.1 g display), tare and pour ± 0.2 g, and mass-of-contents subtraction. Level 10: kitchen scale in oz and lb:oz (0.1 oz display, ± 0.1 oz), reading after a unit change, and a 0.01 g lab balance with a draft shield (± 0.02 g). 1 oz = 28.35 g, 16 oz = 1 lb.</footer>
+<footer>V1 · Level 7: kitchen scale in grams (1 g display), tare and pour to the target ± 2 g, and 'forgot to tare' subtraction. Level 9: lab balance (0.1 g display), tare and pour ± 0.2 g, and mass-of-contents subtraction. Level 10: kitchen scale in oz and lb:oz (0.1 oz display; a kitchen scale is a guide, so ± 0.2 oz under 4 oz, ± 0.5 oz for 4–16 oz, ± 1 oz over 1 lb), reading after a unit change, and a 0.01 g lab balance with a draft shield (± 0.02 g). 1 oz = 28.35 g, 16 oz = 1 lb.</footer>
 <script src="../common/levels.js?v=5"></script>
 <script src="../common/session.js?v=4"></script>
 <script src="../common/lab.js?v=18"></script>
@@ -173,10 +173,13 @@ const roundTo = (v, r) => Math.round(v / r) * r;
 
 // ---------- making questions ----------
 function baseState(it) { return { on: false, boot: 0, contOn: false, ing: 0, fall: [], tare: 0, unit: 'g', door: 'closed', disp: 0, noise: 0, pour: null, srcUntil: 0, scoopT: -9, scoopDone: true, tapT: -9 }; }
+// kitchen scale in oz / lb:oz is a guide, so the ± grows with the amount (tc in 0.1 oz counts):
+// under 4 oz ± 0.2 oz, 4 to 16 oz ± 0.5 oz, more than 16 oz (1 lb and up) ± 1 oz. Lab balances stay tight.
+const ozTol = tc => tc < 40 ? 2 : tc <= 160 ? 5 : 10;
 function mkPour(dev, ingK, contK, tc, unit) {
   const c = CONT[contK], d = DEV[dev];
   const it = { type: 'pour', dev, ingK, ing: ING[ingK], contK, cont: c, cm: dev === 'kitchen' ? Math.round(rr(c.m[0], c.m[1])) : roundTo(rr(c.m[0], c.m[1]), d.res.g),
-    unit, tc, tolc: unit === 'g' ? 2 : 1 };
+    unit, tc, tolc: unit === 'g' ? 2 : dev === 'kitchen' ? ozTol(tc) : 1 };
   it.name = ING[ingK].name + (unit === 'g' ? '' : unit === 'oz' ? ' (oz)' : ' (lb:oz)');
   it.ask = `put the ${c.noun} on, TARE, then pour to the target and press Check`;
   it.s = baseState(it); it.s0 = JSON.parse(JSON.stringify(it.s));
@@ -196,8 +199,8 @@ function mkContents(dev, ingK, contK, g) {   // not tared: display shows contain
   const it = { type: 'contents', dev, ingK, ing: ING[ingK], contK, cont: c, cm: roundTo(rr(c.m[0], c.m[1]), r), unit: 'g' };
   if (Math.abs(it.cm / r - Math.round(it.cm / r / 10) * 10) < 1e-6) it.cm += r * (1 + Math.floor(Math.random() * 8));   // the empty container is not a whole number
   it.cm = +it.cm.toFixed(dec(dev, 'g'));
-  it.name = 'Mass of ' + ING[ingK].name.toLowerCase();
-  it.ask = `mass of the ${ING[ingK].name.toLowerCase()} only, in grams (the scale was not tared)`;
+  it.name = dev === 'kitchen' ? 'Forgot to tare: ' + ING[ingK].name.toLowerCase() : 'Mass of ' + ING[ingK].name.toLowerCase();
+  it.ask = dev === 'kitchen' ? `nobody pressed TARE, so the display counts the ${c.noun} too. Type the mass of the ${ING[ingK].name.toLowerCase()} only, in grams` : `mass of the ${ING[ingK].name.toLowerCase()} only, in grams (the scale was not tared)`;
   it.s = baseState(it); Object.assign(it.s, { on: true, contOn: true, ing: g, tare: 0, unit: 'g', disp: it.cm + g });
   it.s0 = JSON.parse(JSON.stringify(it.s));
   return it;
@@ -231,9 +234,12 @@ function pickIng(opts, used) { const f = opts.filter(o => (used[o[0]] || 0) < 3)
 function makeRound(L) {
   const out = [], used = {};
   if (L === 1) {
-    const bins = [[5, 30], [30, 75], [75, 150], [150, 250], [250, 350], [350, 450], [450, 600], [600, 750], [750, 900], [900, 1000]];
+    // 8 pour-to-target questions spread across the range, plus 2 'forgot to tare' subtraction questions
+    const bins = [[5, 40], [40, 120], [120, 250], [250, 380], [380, 500], [500, 650], [650, 820], [820, 1000]];
     bins.forEach(([a, b]) => { let g = Math.round(rr(a, b)); if (Math.random() < 0.4 && g > 30) g = roundTo(g, 5);
       const [ik, ck] = pickIng(kitchenFor(g), used); out.push(mkPour('kitchen', ik, ck, g, 'g')); });
+    [[60, 350], [350, 900]].forEach(([a, b]) => { const g = Math.round(rr(a, b));
+      const [ik, ck] = pick(kitchenFor(g).filter(o => o[0] !== 'salt')); out.push(mkContents('kitchen', ik, ck, g)); });
   } else if (L === 2) {
     [[1.5, 5], [5, 12], [12, 30], [30, 60], [60, 120], [120, 240]].forEach(([a, b]) => {
       const g = niceTarget(a, b, 0.1, true), opts = [];
@@ -247,7 +253,7 @@ function makeRound(L) {
       out.push(mkContents('lab1', ik, ck, niceTarget(a, b, 0.1, true))));
   } else {
     // kitchen scale in ounces and pounds:ounces
-    [[1.5, 8], [8, 30]].forEach(([a, b]) => { const oz = niceTarget(a, b, 0.1, true), g = oz * GOZ; const [ik, ck] = pickIng(kitchenFor(g), used); out.push(mkPour('kitchen', ik, ck, Math.round(oz * 10), 'oz')); });
+    [[1.5, 3.9], [4.5, 15.5]].forEach(([a, b]) => { const oz = niceTarget(a, b, 0.1, true), g = oz * GOZ; const [ik, ck] = pickIng(kitchenFor(g), used); out.push(mkPour('kitchen', ik, ck, Math.round(oz * 10), 'oz')); });
     [[16.5, 32], [32, 52]].forEach(([a, b]) => { const oz = niceTarget(a, b, 0.1, true), g = oz * GOZ; const [ik, ck] = pickIng(kitchenFor(g), used); out.push(mkPour('kitchen', ik, ck, Math.round(oz * 10), 'lboz')); });
     { const g = rr(60, 420); const [ik, ck] = pick(kitchenFor(g)); out.push(mkUnit(ik, ck, g, 'oz')); }
     { const g = rr(560, 1400); const [ik, ck] = pick(kitchenFor(g).filter(o => o[0] !== 'salt')); out.push(mkUnit(ik, ck, g, 'lboz')); }
@@ -323,7 +329,7 @@ function actUnit() { const it = cur(); if (!canAct(it)) return; const s = it.s;
   if (!s.on) return say('The scale is off. Press ON/OFF first.', 'bad');
   s.unit = s.unit === 'g' ? 'oz' : s.unit === 'oz' ? 'lboz' : 'g'; dirty = true; }
 function actCont() { const it = cur(); if (!canAct(it)) return; const s = it.s;
-  if (it.type !== 'pour') { say(it.type === 'contents' ? 'Leave the container on: you need its reading.' : 'Leave the bowl on: read the display.', ''); return; }
+  if (it.type !== 'pour') { say(it.type === 'contents' ? `Leave the ${it.cont.noun} on: you need its reading.` : 'Leave the bowl on: read the display.', ''); return; }
   if (it.dev === 'lab2' && s.door === 'closed') { s.door = 'open'; say('The draft-shield door opens so you can reach the pan. Close it again before you read.', ''); }
   s.contOn = !s.contOn; s.pour = null; dirty = true; }
 function actDoor() { const it = cur(); if (!canAct(it)) return; const s = it.s; if (it.dev !== 'lab2') return; s.door = s.door === 'open' ? 'closed' : 'open'; dirty = true; }
@@ -593,12 +599,12 @@ function drawCard(g, it) {   // recipe card / lab sheet with the task, pinned on
   const kit = it.dev === 'kitchen';
   if (it.type === 'contents') {
     H.rect(40, 190, 210, 150, { fill: '#fff9c4', stroke: '#d8c56a', 'stroke-width': 1.5, rx: 3 }, g);
-    H.txt(52, 214, 'Lab notebook', { 'font-size': 14, 'font-weight': 800, fill: '#5b4a00' }, g);
+    H.txt(52, 214, kit ? 'Sticky note' : 'Lab notebook', { 'font-size': 14, 'font-weight': 800, fill: '#5b4a00' }, g);
     H.txt(52, 236, `Empty ${it.cont.name},`, { 'font-size': 12.5, fill: '#333' }, g);
     H.txt(52, 252, 'weighed earlier:', { 'font-size': 12.5, fill: '#333' }, g);
     const fake = Object.assign({}, it, { s: Object.assign({}, it.s, { contOn: true, ing: 0, tare: 0, disp: it.cm, noise: 0, unit: 'g', fall: [], pour: null, boot: 0, on: true }) });
     drawLCD(g, fake, [58, 266, 174, 38]);
-    H.txt(52, 328, 'Now: the same container, filled.', { 'font-size': 11, fill: '#555' }, g);
+    H.txt(52, 328, kit ? `Now: the same ${it.cont.noun}, filled. No TARE.` : 'Now: the same container, filled.', { 'font-size': 11, fill: '#555' }, g);
     return;
   }
   H.rect(40, 190, 210, 112, { fill: kit ? '#fffdf5' : '#ffffff', stroke: kit ? '#d8c9a0' : '#b8c4cc', 'stroke-width': 1.5, rx: 3 }, g);
@@ -836,7 +842,7 @@ function checkRead(it) {
   const d = it.type === 'unit' ? 1 : dec(it.dev, 'g');
   if (!/^\d+(\.\d+)?$/.test(a) || (lb && !/^\d+$/.test(b))) return say(lb ? 'Use digits only: whole pounds in the lb box, ounces (with one decimal place) in the oz box.' : 'Use digits and one decimal point only.', 'bad');
   const places = (a.split('.')[1] || '').length;
-  if (places > d) return say(`This display shows ${d} decimal place${d > 1 ? 's' : ''}. Write it the same way.`, 'bad');
+  if (places > d) return say(d === 0 ? 'This display shows whole grams only. Write it without a decimal point.' : `This display shows ${d} decimal place${d > 1 ? 's' : ''}. Write it the same way.`, 'bad');
   const res = it.type === 'unit' ? 0.1 : DEV[it.dev].res.g;
   let v = Math.round(Number(a) / res); if (lb) v += Number(b) * 160;
   const raw = a + '|' + b;
@@ -852,8 +858,13 @@ function checkRead(it) {
       else if (lb && Math.round(Number(a) * 10) === totOz) why = 'That is all of it in ounces. On the lb:oz setting the pounds are shown on their own: read the lb digits, then the oz digits.';
       else why = lb ? 'Read the two groups of digits: the lb digits first, then the oz digits (with one decimal place).' : 'Read the digits again, and watch where the decimal point is.';
     } else {
-      const r = DEV[it.dev].res.g, tot = Math.round(it.s0.disp / r), cm = Math.round(it.cm / r);
-      if (v === tot) why = `That is the whole reading: the display still counts the ${it.cont.noun}. Subtract the empty ${it.cont.noun}'s mass from the notebook.`;
+      const r = DEV[it.dev].res.g, tot = Math.round(it.s0.disp / r), cm = Math.round(it.cm / r), n = it.cont.noun;
+      if (it.dev === 'kitchen') {
+        if (v === tot) why = `That is the whole reading. Nobody pressed TARE, so the display still counts the ${n}. Subtract the ${n}: reading now − empty ${n} (from the sticky note).`;
+        else if (v === cm) why = `That is the empty ${n} from the sticky note. The ${it.ing.name.toLowerCase()} is the difference: reading now − empty ${n}.`;
+        else if (v === tot + cm) why = `You added the ${n} on. The display already counts the ${n}, so take it away: reading now − empty ${n}.`;
+        else why = `The display still counts the ${n}, so subtract the ${n}: reading now − empty ${n} (from the sticky note). Check your subtraction.`;
+      } else if (v === tot) why = `That is the whole reading: the display still counts the ${it.cont.noun}. Subtract the empty ${it.cont.noun}'s mass from the notebook.`;
       else if (v === cm) why = `That is the empty ${it.cont.noun}. The contents are the difference: reading now − empty ${it.cont.noun}.`;
       else why = 'Subtract: reading now − empty container. Line up the decimal points before you subtract.';
     }
@@ -881,7 +892,7 @@ function showBreakdown(it) {
     else h += ` → the display reads <span class="v">${fmtC(want, 'oz', 'kitchen')}</span>.`;
   } else {
     const r = DEV[it.dev].res.g, d = dec(it.dev, 'g'), tot = (Math.round(it.s0.disp / r) * r).toFixed(d), cm = it.cm.toFixed(d), want = keyOf(it);
-    h = `Not tared, so the display counts the ${it.cont.noun} too. Reading now <span class="m">${tot} g</span> − empty ${it.cont.noun} <span class="m">${cm} g</span> = <span class="v">${(want * r).toFixed(d)} g</span> of ${it.ing.name.toLowerCase()}.`;
+    h = `${it.dev === 'kitchen' ? 'Nobody pressed TARE' : 'Not tared'}, so the display counts the ${it.cont.noun} too. Reading now <span class="m">${tot} g</span> − empty ${it.cont.noun} <span class="m">${cm} g</span> = <span class="v">${(want * r).toFixed(d)} g</span> of ${it.ing.name.toLowerCase()}.`;
   }
   $('breakdown').innerHTML = h + ' <button id="showMe" type="button">Show me</button>';
   $('breakdown').classList.remove('hidden');

@@ -1,5 +1,12 @@
 [
   {
+    "id": "ds-v2",
+    "date": "Nov 29",
+    "title": "Digital scale: 'forgot to tare' questions + kitchen oz tolerance by size",
+    "url": "/measurement/digital-scale/",
+    "note": "Level 7 has 2 sticky-note subtraction questions. Level 10 oz tolerance: ±0.2 under 4 oz, ±0.5 for 4–16 oz, ±1 oz over 1 lb. Please test holding Pour on your phone."
+  },
+  {
     "id": "digital-scale-v1",
     "date": "Nov 28",
     "title": "Digital scale: tare, then pour to a target (kitchen scale + lab balance)",
