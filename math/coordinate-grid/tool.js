@@ -166,7 +166,7 @@ function readPoint(raw) {
   return m ? [Number(m[1]), Number(m[2])] : null;
 }
 function readEq(raw) {     // y = mx + b
-  let s = raw.replace(/\s+/g, '').replace(/[−–]/g, '-').toLowerCase();
+  let s = raw.replace(/\s+/g, '').replace(/[−–]/g, '-').replace(/[+-]{2,}/g, g => (g.split('-').length - 1) % 2 ? '-' : '+').toLowerCase();
   if (!s.startsWith('y=')) return null; s = s.slice(2);
   s = s.replace(/([+-]?)\((-?)(\d+\/\d+)\)/g, (q, sg, neg, f) => ((sg === '-') !== (neg === '-') ? '-' : sg ? '+' : '') + f);   // (−3/2)x -> -3/2x
   s = s.replace(/(^|[+-])(\d*)x\/(\d+)/, (q, sg, n, d) => `${sg}${n || 1}/${d}x`);                 // x/2 -> 1/2x, 3x/2 -> 3/2x

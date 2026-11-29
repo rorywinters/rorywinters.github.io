@@ -57,7 +57,7 @@ function readSum(s) {
   return { c, dup: seen.some(n => n > 1) };
 }
 function readPoly(raw) {
-  const s = raw.replace(/\s+/g, '').replace(/[−–]/g, '-').replace(/²/g, '^2').replace(/\*\*/g, '^').replace(/X/g, 'x').replace(/\)\*\(/g, ')(');
+  const s = raw.replace(/\s+/g, '').replace(/[−–]/g, '-').replace(/[+-]{2,}/g, g => (g.split('-').length - 1) % 2 ? '-' : '+').replace(/²/g, '^2').replace(/\*\*/g, '^').replace(/X/g, 'x').replace(/\)\*\(/g, ')(');
   if (!s || /[^0-9x^+\-()*]/.test(s)) return null;
   if (!s.includes('(')) { const r = readSum(s); return r && { c: r.c, dup: r.dup, brackets: false }; }
   const m = s.match(/^(-?\d*)(x?)\*?((\([^()]+\)(\^2)?)+)$/); if (!m) return null;
