@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<!-- MATH LAB - COORDINATE GRID AND SLOPE - V1 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<title>Math Lab — Coordinate grid and slope</title>
+<link rel="stylesheet" href="../common/math.css?v=1">
+</head>
+<body class="test">
+<div class="top">
+  <h1><a href="../" style="color:inherit;text-decoration:none">Math Lab</a></h1>
+  <select id="toolNav" class="toolnav" aria-label="Math tool"><option>Coordinate grid and slope</option></select>
+  <select id="objectSel" aria-label="Question"></select>
+  <span class="chip" id="gradeChip">Level 1</span>
+  <span class="spacer"></span>
+  <span class="chip" id="scoreChip">Score 0 / 10</span>
+</div>
+<main>
+  <div class="stagewrap">
+    <svg id="stage" role="img" aria-label="A coordinate grid with an x-axis and a y-axis. Points are written as (x, y). Tap the grid to plot a point." xmlns="http://www.w3.org/2000/svg"></svg>
+  </div>
+  <details class="card help" style="margin-top:2px">
+    <summary>How to use the coordinate grid</summary>
+    <ol style="margin:6px 0 0;padding-left:20px;line-height:1.6">
+        <li>A point is written <b>(x, y)</b>. Start at the <b>origin</b> (0, 0). <b>x</b> is how far across (right is +, left is −). <b>y</b> is how far up (+) or down (−). Always x first.</li>
+        <li>The axes split the grid into four <b>quadrants</b>. Left of the y-axis, x is negative; below the x-axis, y is negative.</li>
+        <li><b>Slope</b> = rise ÷ run. Go from one point to the other: the <b>run</b> is across (left to right), the <b>rise</b> is up (+) or down (−). Write it as a fraction in lowest terms or a whole number. A flat line has slope 0.</li>
+        <li><b>y = mx + b:</b> m is the slope and b is the <b>y-intercept</b>, where the line crosses the y-axis.</li>
+        <li><b>Test mode:</b> 10 questions. Type points as (x, y), slopes as a fraction or whole number, and lines as y = mx + b, then press <b>Enter</b>; Enter again for the next one. Plot questions: tap the grid, then Check. 2 tries: 1 point first try, ½ point second try. <b>Hint</b> shows the working, but that question scores 0.</li>
+        <li><b>Teach mode:</b> tap the grid to put point A, tap again for B (a third tap starts again from B). The rise and run triangle, slope and line are shown; use Next step to work through them. Switch between the first quadrant (0 to 10) and four quadrants.</li>
+        <li><b>Levels:</b> 1 · read a point (first quadrant). 2 · read a point (four quadrants). 3 · plot a point. 4 · slope. 5 · equation of a line. Score 8 or more with no hints to move up.</li>
+    </ol>
+  </details>
+</main>
+<footer>V1 · Coordinate grid: reading and plotting points in one or four quadrants, slope as rise over run, and y = mx + b. Nothing is sent anywhere.</footer>
+<script src="../common/session.js?v=1"></script>
+<script src="../common/mathlab.js?v=1"></script>
+<script src="tool.js?v=1"></script>
+<script src="../common/menu.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<!-- MATH LAB - ARRAYS AND AREA MODEL - V1 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<title>Math Lab — Arrays and area model</title>
+<link rel="stylesheet" href="../common/math.css?v=1">
+</head>
+<body class="test">
+<div class="top">
+  <h1><a href="../" style="color:inherit;text-decoration:none">Math Lab</a></h1>
+  <select id="toolNav" class="toolnav" aria-label="Math tool"><option>Arrays and area model</option></select>
+  <select id="objectSel" aria-label="Question"></select>
+  <span class="chip" id="gradeChip">Level 1</span>
+  <span class="spacer"></span>
+  <span class="chip" id="scoreChip">Score 0 / 10</span>
+</div>
+<main>
+  <div class="stagewrap">
+    <svg id="stage" role="img" aria-label="Multiplication shown as equal rows of dots, a grid of squares, or an area model split into parts." xmlns="http://www.w3.org/2000/svg"></svg>
+  </div>
+  <details class="card help" style="margin-top:2px">
+    <summary>How to use arrays and the area model</summary>
+    <ol style="margin:6px 0 0;padding-left:20px;line-height:1.6">
+        <li>An <b>array</b> is equal rows. <b>Rows × the number in each row = how many in all.</b> 3 rows of 5 is 3 × 5 = 15.</li>
+        <li><b>Turn it:</b> 3 rows of 5 and 5 rows of 3 have the same total, so 3 × 5 = 5 × 3.</li>
+        <li><b>Area model:</b> for bigger numbers, split each number by place value (34 = 30 + 4). Each coloured part is a smaller multiplication (a <b>partial product</b>). Add the parts: 6 × 34 = 180 + 24 = 204. (Very thin parts are drawn a little bigger so you can read them.)</li>
+        <li><b>Division:</b> share the counters into equal rows. 24 ÷ 4 asks: 4 rows of how many make 24?</li>
+        <li><b>Test mode:</b> 10 questions. Type the answer and press <b>Enter</b>; Enter again for the next one. 2 tries: 1 point first try, ½ point second try. <b>Hint</b> shows the working, but that question scores 0.</li>
+        <li><b>Teach mode:</b> change the rows and columns, switch between Dots, Grid and Area model, Turn it, and use Next step to show the partial products one at a time. Labels off hides the totals so the class can work them out.</li>
+        <li><b>Levels:</b> 1 · arrays to 5 × 5. 2 · facts to 9 × 9. 3 · area model, 2-digit × 1-digit. 4 · area model, 2-digit × 2-digit. 5 · division into equal rows. Score 8 or more with no hints to move up.</li>
+    </ol>
+  </details>
+</main>
+<footer>V1 · Arrays and the area model: multiplication facts, partial products and sharing into equal rows. Nothing is sent anywhere.</footer>
+<script src="../common/session.js?v=1"></script>
+<script src="../common/mathlab.js?v=1"></script>
+<script src="tool.js?v=1"></script>
+<script src="../common/menu.js?v=1"></script>
+</body>
+</html>

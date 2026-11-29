@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<!-- MATH LAB - ANGLES AND PROTRACTOR - V1 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<title>Math Lab — Angles and protractor</title>
+<link rel="stylesheet" href="../common/math.css?v=1">
+</head>
+<body class="test">
+<div class="top">
+  <h1><a href="../" style="color:inherit;text-decoration:none">Math Lab</a></h1>
+  <select id="toolNav" class="toolnav" aria-label="Math tool"><option>Angles and protractor</option></select>
+  <select id="objectSel" aria-label="Question"></select>
+  <span class="chip" id="gradeChip">Level 1</span>
+  <span class="spacer"></span>
+  <span class="chip" id="scoreChip">Score 0 / 10</span>
+</div>
+<main>
+  <div class="stagewrap">
+    <svg id="stage" role="img" aria-label="An angle drawn on a protractor. The vertex is on the protractor centre and one arm is on the zero line. Drag the blue arm to change the angle." xmlns="http://www.w3.org/2000/svg"></svg>
+  </div>
+  <details class="card help" style="margin-top:2px">
+    <summary>How to use the angles and protractor</summary>
+    <ol style="margin:6px 0 0;padding-left:20px;line-height:1.6">
+        <li><b>Kinds of angles:</b> acute is less than 90°; right is exactly 90° (a square corner); obtuse is between 90° and 180°; straight is 180°; reflex is more than 180°.</li>
+        <li><b>Measuring:</b> put the protractor's centre on the vertex (the corner) and line up the 0 line with one arm.</li>
+        <li><b>Two rows of numbers:</b> use the row that starts at <b>0</b> on the arm you lined up. If the angle starts on the right arm, read the inner row; if it starts on the left arm, read the outer row. Check: an acute angle must read less than 90.</li>
+        <li><b>Reading:</b> follow the other arm out to the edge, where it crosses the graduations. Find the numbered line just before it and count on: each small line is 1°, the medium lines are 5°. On a phone, the round ×3 magnifier under the protractor shows where the arm crosses the edge.</li>
+        <li><b>Standard position (full circle):</b> the angle starts on the positive x-axis and turns counter-clockwise: 90° straight up, 180° to the left, 270° straight down, 360° all the way round.</li>
+        <li><b>Test mode:</b> 10 questions. Type the angle in degrees and press <b>Enter</b>; Enter again for the next one. Name questions: tap the kind of angle. Make questions: drag the arm (or use the turn buttons), then Check. 2 tries: 1 point first try, ½ point second try. <b>Hint</b> shows the reading, but that question scores 0.</li>
+        <li><b>Teach mode:</b> drag the blue arm, turn it 1° or 10° at a time, start on the left or right, show or hide the protractor, or use the full circle. Next step walks through measuring.</li>
+        <li><b>Levels:</b> 1 · name the angle. 2 · read to 10°. 3 · read to 1° (either side). 4 · make an angle. 5 · angles to 360° (standard position). Score 8 or more with no hints to move up.</li>
+    </ol>
+  </details>
+</main>
+<footer>V1 · Angles: kinds of angles, reading a protractor with two rows of numbers, making angles, and angles in standard position. The arm always runs right across the graduations. Nothing is sent anywhere.</footer>
+<script src="../common/session.js?v=1"></script>
+<script src="../common/mathlab.js?v=1"></script>
+<script src="tool.js?v=1"></script>
+<script src="../common/menu.js?v=1"></script>
+</body>
+</html>

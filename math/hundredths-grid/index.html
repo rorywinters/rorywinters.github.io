@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<!-- MATH LAB - HUNDREDTHS GRID - V1 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<title>Math Lab — Hundredths grid</title>
+<link rel="stylesheet" href="../common/math.css?v=1">
+</head>
+<body class="test">
+<div class="top">
+  <h1><a href="../" style="color:inherit;text-decoration:none">Math Lab</a></h1>
+  <select id="toolNav" class="toolnav" aria-label="Math tool"><option>Hundredths grid</option></select>
+  <select id="objectSel" aria-label="Question"></select>
+  <span class="chip" id="gradeChip">Level 1</span>
+  <span class="spacer"></span>
+  <span class="chip" id="scoreChip">Score 0 / 10</span>
+</div>
+<main>
+  <div class="stagewrap">
+    <svg id="stage" role="img" aria-label="A 10 by 10 grid. Each column is one tenth and each small square is one hundredth, or 1 percent. Tap a square to shade up to it." xmlns="http://www.w3.org/2000/svg"></svg>
+  </div>
+  <details class="card help" style="margin-top:2px">
+    <summary>How to use the hundredths grid</summary>
+    <ol style="margin:6px 0 0;padding-left:20px;line-height:1.6">
+        <li>The whole grid is <b>1</b>. It has 10 columns: each column is <b>one tenth</b> (0.1). It has 100 small squares: each square is <b>one hundredth</b> (0.01).</li>
+        <li><b>Decimal:</b> count the full columns (tenths), then the extra squares (hundredths). 3 columns and 5 squares = 0.35.</li>
+        <li><b>Percent</b> means <b>out of 100</b>. 35 squares out of 100 = 35%.</li>
+        <li><b>Fraction:</b> 35 squares out of 100 = 35/100. In lowest terms, divide the top and bottom by the same number: 35/100 = 7/20.</li>
+        <li><b>Shade a fraction:</b> change it to hundredths. 3/4 = 75/100, so shade 75 squares. Tap a square to shade up to it; tap the last shaded square to take one away.</li>
+        <li><b>Test mode:</b> 10 questions. Type your answer in the form asked (decimal, percent or fraction) and press <b>Enter</b>; Enter again for the next one. The right value in the wrong form is sent back once without using a try. 2 tries: 1 point first try, ½ point second try. <b>Hint</b> shows the working, but that question scores 0.</li>
+        <li><b>Teach mode:</b> tap squares, use the ±1 square and ±1 column buttons or the quick fractions, and use Next step to go from tenths to hundredths to the decimal, percent and fraction. Labels off hides the answers.</li>
+        <li><b>Levels:</b> 1 · tenths. 2 · hundredths. 3 · shade a fraction. 4 · percent. 5 · fraction, decimal or percent. Score 8 or more with no hints to move up.</li>
+    </ol>
+  </details>
+</main>
+<footer>V1 · Hundredths grid: tenths, hundredths, percent and fractions as parts of one whole. Nothing is sent anywhere.</footer>
+<script src="../common/session.js?v=1"></script>
+<script src="../common/mathlab.js?v=1"></script>
+<script src="tool.js?v=1"></script>
+<script src="../common/menu.js?v=1"></script>
+</body>
+</html>

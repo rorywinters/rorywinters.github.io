@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<!-- MATH LAB - BALANCE EQUATIONS - V1 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<title>Math Lab — Balance equations</title>
+<link rel="stylesheet" href="../common/math.css?v=1">
+</head>
+<body class="test">
+<div class="top">
+  <h1><a href="../" style="color:inherit;text-decoration:none">Math Lab</a></h1>
+  <select id="toolNav" class="toolnav" aria-label="Math tool"><option>Balance equations</option></select>
+  <select id="objectSel" aria-label="Question"></select>
+  <span class="chip" id="gradeChip">Level 1</span>
+  <span class="spacer"></span>
+  <span class="chip" id="scoreChip">Score 0 / 10</span>
+</div>
+<main>
+  <div class="stagewrap">
+    <svg id="stage" role="img" aria-label="A balance scale. Each bag is the mystery number x and each small cube is 1. When the scale is level, both sides are equal." xmlns="http://www.w3.org/2000/svg"></svg>
+  </div>
+  <details class="card help" style="margin-top:2px">
+    <summary>How to use the balance</summary>
+    <ol style="margin:6px 0 0;padding-left:20px;line-height:1.6">
+        <li>Each orange <b>bag</b> holds the same mystery number, <b>x</b>. Each small blue <b>cube</b> is <b>1</b>.</li>
+        <li>A <b>level</b> scale means both sides are <b>equal</b>: that is an equation. 2 bags and 3 cubes balancing 11 cubes is 2x + 3 = 11.</li>
+        <li><b>Keep it balanced:</b> whatever you do to one side, do to the other side. Take the same number of cubes (or bags) off both sides.</li>
+        <li><b>Get one bag alone:</b> first take the bags off the side with fewer bags, then take the cubes off the bag side, then split both sides into equal groups, one group for each bag. 2x + 3 = 11 → 2x = 8 → x = 4.</li>
+        <li><b>Check:</b> put your answer in for x. Both sides must come out the same.</li>
+        <li><b>Test mode:</b> 10 questions. Type the value of x and press <b>Enter</b>; Enter again for the next one. 2 tries: 1 point first try, ½ point second try. <b>Hint</b> shows each step on the scale, but that question scores 0.</li>
+        <li><b>Teach mode:</b> put bags and cubes on each side (the scale tips when the sides are not equal), set the hidden value of x, take the same from both sides, split both sides with ÷, and use Next step to solve it one step at a time.</li>
+        <li><b>Levels:</b> 1 · x + a = b. 2 · ax = b. 3 · ax + b = c. 4 · x on both sides. Score 8 or more with no hints to move up.</li>
+    </ol>
+  </details>
+</main>
+<footer>V1 · Balance equations: equality as balance, one-step and two-step linear equations, and x on both sides. Nothing is sent anywhere.</footer>
+<script src="../common/session.js?v=1"></script>
+<script src="../common/mathlab.js?v=1"></script>
+<script src="tool.js?v=1"></script>
+<script src="../common/menu.js?v=1"></script>
+</body>
+</html>

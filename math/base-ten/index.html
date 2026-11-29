@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<!-- MATH LAB - BASE-TEN BLOCKS - V1 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<title>Math Lab — Base-ten blocks</title>
+<link rel="stylesheet" href="../common/math.css?v=1">
+</head>
+<body class="test">
+<div class="top">
+  <h1><a href="../" style="color:inherit;text-decoration:none">Math Lab</a></h1>
+  <select id="toolNav" class="toolnav" aria-label="Math tool"><option>Base-ten blocks</option></select>
+  <select id="objectSel" aria-label="Question"></select>
+  <span class="chip" id="gradeChip">Level 1</span>
+  <span class="spacer"></span>
+  <span class="chip" id="scoreChip">Score 0 / 10</span>
+</div>
+<main>
+  <div class="stagewrap">
+    <svg id="stage" role="img" aria-label="Base-ten blocks on a place-value mat: small cubes are ones, rods are tens, flats are hundreds and big cubes are thousands." xmlns="http://www.w3.org/2000/svg"></svg>
+  </div>
+  <details class="card help" style="margin-top:2px">
+    <summary>How to use the base-ten blocks</summary>
+    <ol style="margin:6px 0 0;padding-left:20px;line-height:1.6">
+        <li>A small cube is <b>1</b>. A rod is <b>10</b> cubes in a row. A flat is <b>100</b> (10 rods). A big cube is <b>1000</b> (10 flats).</li>
+        <li><b>Read the number:</b> count each column, biggest blocks first. 3 flats, 4 rods and 5 cubes is 300 + 40 + 5 = 345.</li>
+        <li><b>Regrouping:</b> 10 ones make 1 ten, 10 tens make 1 hundred, 10 hundreds make 1 thousand. If a column has 10 or more, trade them for 1 of the next block. Tap a rod, flat or big cube to break it into 10 smaller blocks.</li>
+        <li><b>Test mode:</b> 10 questions. Type the number and press <b>Enter</b>; press Enter again for the next one. 2 tries: 1 point first try, ½ point second try. <b>Hint</b> shows the counting, but that question scores 0. On Build questions, use the Add and Take away buttons, then press Check; use the fewest blocks.</li>
+        <li><b>Teach mode:</b> add, take away and trade blocks, turn the labels (counts and expanded form) on or off, and use Next step to count one column at a time.</li>
+        <li><b>Levels:</b> 1 · tens and ones. 2 · hundreds, tens and ones. 3 · build the number. 4 · more than 9 in a column: regroup. 5 · thousands. Score 8 or more with no hints to move up.</li>
+    </ol>
+  </details>
+</main>
+<footer>V1 · Base-ten blocks on a place-value mat: read, build and regroup numbers to 9999. Nothing is sent anywhere.</footer>
+<script src="../common/session.js?v=1"></script>
+<script src="../common/mathlab.js?v=1"></script>
+<script src="tool.js?v=1"></script>
+<script src="../common/menu.js?v=1"></script>
+</body>
+</html>

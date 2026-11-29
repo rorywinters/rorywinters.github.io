@@ -1,0 +1,125 @@
+/* MATH LAB - shared styles - V1. Same look as the Measurement Lab (copied from its lab.css), with Teach/Test modes added. */
+
+:root{--ink:#14232f;--muted:#5a6b78;--line:#d3dde5;--bg:#eef3f7;--accent:#0f6aa6;--good:#13784a;--bad:#a2421a;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{min-height:100vh;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:8px 12px;padding:6px 12px;background:#fff;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.top h1{font-size:1rem;margin:0;white-space:nowrap}
+.chip{font-size:.78rem;padding:3px 9px;border-radius:999px;background:#e6eef5;color:#2b4456;white-space:nowrap}
+.spacer{flex:1}
+select,input,button{font:inherit;color:inherit}
+select,button{border:1px solid #b4c4d0;background:#fff;border-radius:8px;padding:5px 10px;cursor:pointer;min-height:36px}
+select{max-width:100%}
+button:hover{background:#f2f7fb}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button.primary:hover{background:#0c5a8e}
+button[aria-pressed=true]{background:#d9ecfa;border-color:#3d8fc4;font-weight:600}
+button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid #f0b429;outline-offset:2px}
+main{flex:1;display:flex;flex-direction:column;gap:8px;padding:8px 12px 12px;max-width:1400px;width:100%;margin:0 auto}
+.stagewrap{position:relative;background:linear-gradient(#fbfdff,#e7eff5);border:1px solid var(--line);border-radius:10px;overflow:hidden;height:clamp(230px,52vh,620px)}
+#stage{width:100%;height:100%;display:block;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.overlay{position:absolute;top:8px;display:flex;gap:6px;pointer-events:none}
+.overlay.l{left:8px}.overlay.r{right:8px}
+.status{font-size:.82rem;font-weight:600;padding:4px 10px;border-radius:999px;background:#fff3d6;color:#7a4b00;border:1px solid #f0d79a}
+.status.touch{background:#dcf5e7;color:#0f5c37;border-color:#9fd8b6}
+.bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.group{display:flex;gap:4px;align-items:center;padding:3px;border:1px solid var(--line);border-radius:10px;background:#fff;flex-wrap:wrap}
+.group .lbl{font-size:.75rem;color:var(--muted);padding:0 4px;text-transform:uppercase;letter-spacing:.04em}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.answer{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.task{font-weight:600}
+.task small{font-weight:400;color:var(--muted)}
+#answer{width:7em;font-size:1.15rem;padding:5px 8px;border:1px solid #9fb2c0;border-radius:8px;text-align:right;min-height:38px}
+#feedback{font-weight:600;min-height:1.3em;flex-basis:100%}
+#feedback.good{color:var(--good)}#feedback.bad{color:var(--bad)}
+.keypad{display:grid;grid-template-columns:repeat(6,minmax(40px,56px));gap:4px}
+.keypad button{padding:6px 0;font-size:1.05rem}
+#breakdown{margin-top:6px;padding:8px 10px;border-radius:8px;background:#f4f8fb;border:1px dashed #b9cad6;line-height:1.55}
+#breakdown .v{color:#c2410c;font-weight:700}#breakdown .m{color:var(--accent);font-weight:700}
+details{font-size:.92rem;color:#2b4456}
+details summary{cursor:pointer;font-weight:600}
+.hidden{display:none!important}
+.tick{stroke:#1b2a35}
+.hl{stroke:#c2410c!important;stroke-width:2.2!important}
+.hl0{stroke:#0f6aa6!important;stroke-width:2.2!important}
+footer{font-size:.78rem;color:var(--muted);padding:0 12px 10px;max-width:1400px;margin:0 auto;width:100%}
+.short{display:none}
+@media (max-width:640px){
+  .top{padding:5px 6px;gap:5px}
+  .top h1{font-size:.9rem;flex-basis:100%}
+  .top select{flex:1;min-width:0;font-size:.85rem;padding:4px 6px}
+  #gradeChip{display:none}
+  main{padding:6px;gap:6px}
+  .stagewrap{height:clamp(170px,30vh,320px)}
+  .bar{gap:4px}
+  .group{flex-wrap:nowrap;width:100%;justify-content:space-between}
+  .group button{padding:4px 7px;flex:1}
+  .long{display:none}.short{display:inline}
+  .keypad{grid-template-columns:repeat(6,1fr);width:100%}
+  .group .lbl{display:none}
+  .task small{display:block}
+}
+
+.toolnav{max-width:100%}
+.mode button{min-width:3.2em}
+#breakdown .hlword{color:#c2410c;font-weight:700}
+
+/* green "Next object" button once the object is finished */
+#next:not(:disabled){background:#16a34a;border-color:#15803d;color:#fff;font-weight:700;box-shadow:0 0 0 3px #bbf7d0}
+#next:not(:disabled):hover{background:#15803d}
+
+/* phones: Next sits right beside Check on the answer line; Keypad drops below */
+@media (max-width:640px){
+  .answer{gap:6px}
+  .answer .task{flex-basis:100%}
+  #answer{width:5.2em;flex:0 1 5.2em;min-width:0}
+  #kpToggle{order:2}
+  #feedback{order:3}
+}
+
+/* "Line up at 0" stands out (always the same, so it never gives away which objects are off 0) */
+#alignBtn{background:#fde68a;border-color:#d97706;color:#7c2d12;font-weight:700}
+#alignBtn:hover{background:#fcd34d}
+
+/* Hint button (costs the point) */
+#hintBtn{border-color:#c2410c;color:#9a3412;background:#fff7ed}
+#hintBtn:hover:not(:disabled){background:#ffedd5}
+@media (max-width:640px){#hintBtn{order:2}}
+
+/* phones: the tool and object menus get a full line each so their names aren't cut off */
+@media (max-width:640px){ .top select{flex:1 1 100%!important;max-width:100%} }
+
+/* ---------- Math Lab additions ---------- */
+.stagewrap{height:clamp(260px,56vh,720px)}
+body.teach .stagewrap{height:clamp(280px,66vh,860px)}
+@media (max-width:640px){ .stagewrap{height:clamp(230px,44vh,400px)} body.teach .stagewrap{height:clamp(250px,50vh,440px)} }
+.mode button{min-width:4.2em;font-weight:600}
+.mode button[data-mode=teach][aria-pressed=true]{background:#fef3c7;border-color:#d97706;color:#7c2d12}
+.mode button[data-mode=test][aria-pressed=true]{background:#d9ecfa;border-color:#3d8fc4}
+body.teach #scoreChip,body.teach #objectSel,body.teach #testCard{display:none!important}
+body.test #teachCard{display:none!important}
+#teachInfo{font-size:1.05rem;line-height:1.5}
+#teachInfo .big{font-size:1.35rem;font-weight:700}
+#stepText{margin-top:4px;padding:6px 10px;border-radius:8px;background:#fffbeb;border:1px dashed #e5c07b;line-height:1.5}
+#stepText:empty{display:none}
+#toolGroup:empty{display:none}
+#choices{display:flex;flex-wrap:wrap;gap:6px}
+#choices:empty{display:none}
+#choices button{min-width:3.4em;font-size:1.15rem;font-weight:700}
+#choices button.picked{background:#fde68a;border-color:#d97706}
+body.choiceMode #answer,body.choiceMode #unit,body.choiceMode #kpToggle,body.choiceMode #keypad,body.noInput #answer,body.noInput #unit,body.noInput #kpToggle,body.noInput #keypad{display:none!important}
+#answer{width:9em}
+#answer.wide{width:14em}
+.keypad{grid-template-columns:repeat(8,minmax(40px,56px))}
+@media (max-width:640px){ .keypad{grid-template-columns:repeat(6,1fr)} #answer{width:7.5em;flex:1 1 7.5em} #answer.wide{width:auto;flex:1 1 10em} }
+.sv-click{cursor:pointer}
+.lblHide .lbl-t{display:none}
+@media (min-width:1600px){ .task{font-size:1.15rem} #feedback,#breakdown,#teachInfo{font-size:1.15rem} .bar button,.top select{font-size:1.05rem} }
+@media (min-width:1600px){ main,footer{max-width:1760px} }
+@media (max-width:640px){ #levelGroup .lbl{display:inline;font-size:.7rem;padding:0 2px} #levelGroup button{padding:4px 2px} }
+.dot{display:inline-block;width:.8em;height:.8em;border-radius:50%;border:1px solid #1d2b36;vertical-align:-.05em}
+@media (max-width:640px){ #toolGroup,#teachGroup{flex-wrap:wrap;justify-content:flex-start} #toolGroup button{flex:1 0 auto;min-width:2.6em} #toolGroup .lbl{display:inline;font-size:.68rem;padding:0 2px;flex-basis:auto} }
+@media (min-width:1600px){ body.teach .stagewrap{height:min(54vh,620px)} body.test .stagewrap{height:min(54vh,640px)} }

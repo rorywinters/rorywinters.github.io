@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<!-- MATH LAB - FRACTION PIES - V1 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<title>Math Lab — Fraction pies</title>
+<link rel="stylesheet" href="../common/math.css?v=1">
+</head>
+<body class="test">
+<div class="top">
+  <h1><a href="../" style="color:inherit;text-decoration:none">Math Lab</a></h1>
+  <select id="toolNav" class="toolnav" aria-label="Math tool"><option>Fraction pies</option></select>
+  <select id="objectSel" aria-label="Question"></select>
+  <span class="chip" id="gradeChip">Level 1</span>
+  <span class="spacer"></span>
+  <span class="chip" id="scoreChip">Score 0 / 10</span>
+</div>
+<main>
+  <div class="stagewrap">
+    <svg id="stage" role="img" aria-label="Round pies cut into equal slices. The shaded slices show a fraction. Tap a slice to shade it." xmlns="http://www.w3.org/2000/svg"></svg>
+  </div>
+  <details class="card help" style="margin-top:2px">
+    <summary>How to use the fraction pies</summary>
+    <ol style="margin:6px 0 0;padding-left:20px;line-height:1.6">
+        <li>The <b>bottom number</b> (denominator) is how many <b>equal</b> slices the pie is cut into. The <b>top number</b> (numerator) is how many slices are shaded.</li>
+        <li><b>Compare:</b> look at how much of the pie is shaded, not how many slices. More slices means smaller slices.</li>
+        <li><b>Equivalent fractions</b> cover the same amount: cut every slice into 2 and you get twice as many slices, so 1/3 = 2/6. Multiply (or divide) the top and bottom by the same number.</li>
+        <li><b>Lowest terms:</b> divide the top and bottom by the same number until you can't any more (4/8 → 1/2). Answers must be in lowest terms.</li>
+        <li><b>Add:</b> the slices must be the same size. If the bottoms are different, change one or both fractions so they have the same bottom (a common denominator), then add the tops.</li>
+        <li><b>Mixed numbers:</b> 2 whole pies and 3/4 of a pie is the mixed number 2 3/4 (type a space between the whole number and the fraction). As an improper fraction it is 11/4 (2 × 4 + 3 = 11 quarters).</li>
+        <li><b>Test mode:</b> 10 questions. Type the fraction with a slash and press <b>Enter</b>; Enter again for the next one. Compare questions: tap &lt;, = or &gt;. Equivalent questions: tap slices, then Check. 2 tries: 1 point first try, ½ point second try. <b>Hint</b> shows the working, but that question scores 0.</li>
+        <li><b>Teach mode:</b> tap slices to shade them, tap a pie's crust to choose it and pick how many slices, add pies to show mixed numbers or to compare. Labels off hides the fractions.</li>
+        <li><b>Levels:</b> 1 · name the fraction. 2 · compare. 3 · equivalent fractions. 4 · mixed numbers and improper fractions. 5 · add fractions. Score 8 or more with no hints to move up.</li>
+    </ol>
+  </details>
+</main>
+<footer>V1 · Fraction pies: naming, comparing, equivalent fractions, adding, mixed numbers and improper fractions. Nothing is sent anywhere.</footer>
+<script src="../common/session.js?v=1"></script>
+<script src="../common/mathlab.js?v=1"></script>
+<script src="tool.js?v=1"></script>
+<script src="../common/menu.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<!-- MATH LAB - TEN FRAMES - V1 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<title>Math Lab — Ten frames</title>
+<link rel="stylesheet" href="../common/math.css?v=1">
+</head>
+<body class="test">
+<div class="top">
+  <h1><a href="../" style="color:inherit;text-decoration:none">Math Lab</a></h1>
+  <select id="toolNav" class="toolnav" aria-label="Math tool"><option>Ten frames</option></select>
+  <select id="objectSel" aria-label="Question"></select>
+  <span class="chip" id="gradeChip">Level 1</span>
+  <span class="spacer"></span>
+  <span class="chip" id="scoreChip">Score 0 / 10</span>
+</div>
+<main>
+  <div class="stagewrap">
+    <svg id="stage" role="img" aria-label="A ten frame: two rows of five squares with counters in them. Tap a square to add or take away a counter." xmlns="http://www.w3.org/2000/svg"></svg>
+  </div>
+  <details class="card help" style="margin-top:2px">
+    <summary>How to use the ten frames</summary>
+    <ol style="margin:6px 0 0;padding-left:20px;line-height:1.6">
+        <li>A ten frame has <b>2 rows of 5</b>. Counters fill the top row first, then the bottom row, so you can see 5 and 10 without counting one by one.</li>
+        <li><b>Count smart:</b> a full top row is 5. Count on from 5 with the bottom row (5, 6, 7…). A full frame is 10.</li>
+        <li><b>How many more make 10?</b> Count the empty squares.</li>
+        <li><b>Two frames:</b> a full frame is 10, so count on from 10 with the second frame (11, 12, 13…).</li>
+        <li><b>Test mode:</b> answer 10 questions. Type the number and press <b>Enter</b> (or Check); press Enter again for the next question. You get 2 tries: 1 point the first time, ½ point the second. <b>Hint</b> shows how to count it, but that question scores 0.</li>
+        <li><b>Teach mode:</b> tap squares, use +1 and −1, switch colours to show two parts (like 4 and 3), use Quick look to flash the frame, and Next step to count it together. Labels can be turned off so the class answers.</li>
+        <li><b>Levels:</b> 1 · how many (to 10). 2 · build the number: tap squares to show it. 3 · how many more make 10. 4 · two colours: how many in all. 5 · two ten frames (11 to 20). 6 · quick look: the frame is hidden after 2 seconds. Score 8 or more with no hints to move up.</li>
+    </ol>
+  </details>
+</main>
+<footer>V1 · Ten frames: counting, making 10, two parts of a number, teen numbers and quick-look counting. Nothing is sent anywhere.</footer>
+<script src="../common/session.js?v=1"></script>
+<script src="../common/mathlab.js?v=1"></script>
+<script src="tool.js?v=1"></script>
+<script src="../common/menu.js?v=1"></script>
+</body>
+</html>

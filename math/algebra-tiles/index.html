@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<!-- MATH LAB - ALGEBRA TILES - V1 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<title>Math Lab — Algebra tiles</title>
+<link rel="stylesheet" href="../common/math.css?v=1">
+</head>
+<body class="test">
+<div class="top">
+  <h1><a href="../" style="color:inherit;text-decoration:none">Math Lab</a></h1>
+  <select id="toolNav" class="toolnav" aria-label="Math tool"><option>Algebra tiles</option></select>
+  <select id="objectSel" aria-label="Question"></select>
+  <span class="chip" id="gradeChip">Level 1</span>
+  <span class="spacer"></span>
+  <span class="chip" id="scoreChip">Score 0 / 10</span>
+</div>
+<main>
+  <div class="stagewrap">
+    <svg id="stage" role="img" aria-label="Algebra tiles: big square x squared tiles, long x tiles and small 1 tiles. Rose tiles with a minus sign are negative. Multiplying builds a rectangle." xmlns="http://www.w3.org/2000/svg"></svg>
+  </div>
+  <details class="card help" style="margin-top:2px">
+    <summary>How to use the algebra tiles</summary>
+    <ol style="margin:6px 0 0;padding-left:20px;line-height:1.6">
+        <li>The big blue square is <b>x²</b>, the long green tile is <b>x</b>, the small yellow square is <b>1</b>. A rose tile with a <b>−</b> is the negative of that tile.</li>
+        <li><b>Name it:</b> count each kind of tile. 2 x² tiles, 3 negative x tiles and 1 small tile is 2x² − 3x + 1. Type x^2 (or use the x² key) for x squared.</li>
+        <li><b>Zero pairs:</b> a positive and a negative tile of the same shape cancel (they are worth 0). To add polynomials, put the tiles together and take out the zero pairs.</li>
+        <li><b>Multiply (expand):</b> the top and the side of a rectangle are the two factors; the tiles inside are the product. Every tile on the top times every tile on the side. A tile is negative when exactly one of its top and side tiles is negative. Collect like terms.</li>
+        <li><b>Factor:</b> arrange the tiles into a rectangle; its sides are the factors. For x² + bx + c, find two numbers that multiply to c and add to b. Write the answer in brackets, for example (x + ?)(x + ?).</li>
+        <li><b>Form matters:</b> an expand or add answer must be multiplied out with like terms collected; a factor answer must be in brackets. The right polynomial in the wrong form is sent back once without using a try.</li>
+        <li><b>Test mode:</b> 10 questions. Type the answer and press <b>Enter</b>; Enter again for the next one. 2 tries: 1 point first try, ½ point second try. <b>Hint</b> shows the tiles worked out, but that question scores 0.</li>
+        <li><b>Teach mode:</b> set the top and the side with +x, −x, +1 and −1 (negatives allowed), then use Next step to fill the rectangle part by part; Pile shows the same product as a loose pile of tiles.</li>
+        <li><b>Levels:</b> 1 · name the polynomial. 2 · add polynomials. 3 · expand. 4 · factor x² + bx + c. 5 · factor with negatives. Score 8 or more with no hints to move up.</li>
+    </ol>
+  </details>
+</main>
+<footer>V1 · Algebra tiles: naming and adding polynomials, multiplying with a rectangle (area model) and factoring trinomials. Nothing is sent anywhere.</footer>
+<script src="../common/session.js?v=1"></script>
+<script src="../common/mathlab.js?v=1"></script>
+<script src="tool.js?v=1"></script>
+<script src="../common/menu.js?v=1"></script>
+</body>
+</html>

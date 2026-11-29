@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<!-- MATH LAB - INTEGER CHIPS - V1 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<title>Math Lab — Integer chips</title>
+<link rel="stylesheet" href="../common/math.css?v=1">
+</head>
+<body class="test">
+<div class="top">
+  <h1><a href="../" style="color:inherit;text-decoration:none">Math Lab</a></h1>
+  <select id="toolNav" class="toolnav" aria-label="Math tool"><option>Integer chips</option></select>
+  <select id="objectSel" aria-label="Question"></select>
+  <span class="chip" id="gradeChip">Level 1</span>
+  <span class="spacer"></span>
+  <span class="chip" id="scoreChip">Score 0 / 10</span>
+</div>
+<main>
+  <div class="stagewrap">
+    <svg id="stage" role="img" aria-label="Integer chips: amber chips are plus one, indigo chips are minus one. A plus chip and a minus chip make a zero pair worth zero." xmlns="http://www.w3.org/2000/svg"></svg>
+  </div>
+  <details class="card help" style="margin-top:2px">
+    <summary>How to use the integer chips</summary>
+    <ol style="margin:6px 0 0;padding-left:20px;line-height:1.6">
+        <li>An amber <b>+</b> chip is <b>+1</b>. An indigo <b>−</b> chip is <b>−1</b>.</li>
+        <li>A <b>zero pair</b> is one + chip and one − chip: together they are worth <b>0</b>. Take out all the zero pairs and count what is left.</li>
+        <li><b>Add:</b> put the two groups together, take out the zero pairs, count what is left. 3 + (−5): 3 zero pairs, 2 − chips left, so −2.</li>
+        <li><b>Subtract</b> means <b>take away</b>. If there are not enough chips of the kind you need, add zero pairs first (they don't change the value), then take away. 2 − 5: add 3 zero pairs, take away 5 + chips, 3 − chips are left: −3.</li>
+        <li><b>Multiply:</b> 3 × (−2) is 3 groups of (−2) = −6. A negative number of groups, like −3 × 2, means <b>take away</b> 3 groups of 2: start with zero pairs, take away the + chips, and −6 is left.</li>
+        <li><b>Test mode:</b> 10 questions. Type the integer (use the minus key for negatives) and press <b>Enter</b>; Enter again for the next one. 2 tries: 1 point first try, ½ point second try. <b>Hint</b> shows the chips moving (dashed chips are added zero pairs; crossed-out chips are taken away), but that question scores 0.</li>
+        <li><b>Teach mode:</b> add + and − chips or zero pairs, tap a chip to take it away, remove zero pairs, and use Next step to pair, cancel and count. Labels off hides the value.</li>
+        <li><b>Levels:</b> 1 · what integer is it. 2 · add. 3 · subtract. 4 · multiply. Score 8 or more with no hints to move up.</li>
+    </ol>
+  </details>
+</main>
+<footer>V1 · Integer chips with zero pairs: the value of a set of chips, adding, subtracting and multiplying integers. Nothing is sent anywhere.</footer>
+<script src="../common/session.js?v=1"></script>
+<script src="../common/mathlab.js?v=1"></script>
+<script src="tool.js?v=1"></script>
+<script src="../common/menu.js?v=1"></script>
+</body>
+</html>

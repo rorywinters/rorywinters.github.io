@@ -1,5 +1,12 @@
 [
   {
+    "id": "math-lab",
+    "date": "Nov 28",
+    "title": "Math Lab: 11 math tools with Teach and Test modes",
+    "url": "/math/",
+    "note": "Ten frames, base-ten, number line, arrays, fraction pies, hundredths grid, integer chips, algebra balance, algebra tiles, coordinate grid, angles. Teach mode for the projector, Test mode with certificates."
+  },
+  {
     "id": "reset-caliper",
     "date": "Nov 28",
     "title": "Reset button on calipers and micrometer",

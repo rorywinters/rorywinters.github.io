@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<!-- MATH LAB - NUMBER LINE JUMPS - V1 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<title>Math Lab — Number line jumps</title>
+<link rel="stylesheet" href="../common/math.css?v=1">
+</head>
+<body class="test">
+<div class="top">
+  <h1><a href="../" style="color:inherit;text-decoration:none">Math Lab</a></h1>
+  <select id="toolNav" class="toolnav" aria-label="Math tool"><option>Number line jumps</option></select>
+  <select id="objectSel" aria-label="Question"></select>
+  <span class="chip" id="gradeChip">Level 1</span>
+  <span class="spacer"></span>
+  <span class="chip" id="scoreChip">Score 0 / 10</span>
+</div>
+<main>
+  <div class="stagewrap">
+    <svg id="stage" role="img" aria-label="A number line with a start dot. Jumps are drawn as arcs: right means add, left means subtract." xmlns="http://www.w3.org/2000/svg"></svg>
+  </div>
+  <details class="card help" style="margin-top:2px">
+    <summary>How to use the number line</summary>
+    <ol style="margin:6px 0 0;padding-left:20px;line-height:1.6">
+        <li>Find the <b>start</b> dot. A jump to the <b>right</b> adds; a jump to the <b>left</b> subtracts.</li>
+        <li><b>Count the jumps, not the lines.</b> Don't count the number you start on.</li>
+        <li><b>Big numbers:</b> jump by tens first, then by ones. 46 + 27: 46 → 56 → 66 → 73.</li>
+        <li><b>What number is at the arrow?</b> Work out what one small line counts by: the gap between two numbers ÷ the number of spaces. Then count from the nearest number.</li>
+        <li><b>Integers:</b> negative numbers are left of 0. Adding a negative jumps left. Subtracting a negative jumps right (it is the same as adding the positive).</li>
+        <li><b>Test mode:</b> 10 questions. Type the number and press <b>Enter</b>; Enter again for the next one. 2 tries: 1 point first try, ½ point second try. <b>Hint</b> shows the jumps, but that question scores 0. Use the minus key for negative numbers.</li>
+        <li><b>Teach mode:</b> pick a line (0 to 20, 0 to 100, −10 to 10, −20 to 20), tap a number to start there, add jumps, and use Next step to show the jumps one at a time. Labels off hides most numbers so the class can count.</li>
+        <li><b>Levels:</b> 1 · jumps to 20. 2 · add and subtract to 100. 3 · what number is at the arrow. 4 · integers: add. 5 · integers: subtract. Score 8 or more with no hints to move up.</li>
+    </ol>
+  </details>
+</main>
+<footer>V1 · Number line jumps: adding and subtracting, counting by 2s, 5s, 10s, 25s and 100s, and integers. Nothing is sent anywhere.</footer>
+<script src="../common/session.js?v=1"></script>
+<script src="../common/mathlab.js?v=1"></script>
+<script src="tool.js?v=1"></script>
+<script src="../common/menu.js?v=1"></script>
+</body>
+</html>
