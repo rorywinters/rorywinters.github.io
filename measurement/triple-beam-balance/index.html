@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- MEASUREMENT LAB - TRIPLE BEAM BALANCE - V1 -->
+<!-- MEASUREMENT LAB - TRIPLE BEAM BALANCE - V2 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<title>Measurement Lab — Triple beam balance (V1)</title>
+<title>Measurement Lab — Triple beam balance (V2)</title>
 <link rel="stylesheet" href="../common/lab.css?v=5">
 <style>
 .riders{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
@@ -48,9 +48,9 @@
     <div class="group" id="views" role="group" aria-label="View"><span class="lbl">View</span></div>
   </div>
   <div class="bar riders" id="riders">
-    <div class="group" role="group" aria-label="100 gram rider"><span class="bl">100 g rider</span><button data-r="h" data-d="-1" aria-label="100 gram rider left">◀</button><button data-r="h" data-d="1" aria-label="100 gram rider right">▶</button></div>
-    <div class="group" role="group" aria-label="10 gram rider"><span class="bl">10 g rider</span><button data-r="t" data-d="-1" aria-label="10 gram rider left">◀</button><button data-r="t" data-d="1" aria-label="10 gram rider right">▶</button></div>
-    <div class="group" role="group" aria-label="1 gram rider"><span class="bl">1 g rider</span><button data-r="o" data-d="-10" aria-label="1 gram rider left 1 gram">◀◀</button><button data-r="o" data-d="-1" aria-label="1 gram rider left 0.1 gram">◀</button><button data-r="o" data-d="1" aria-label="1 gram rider right 0.1 gram">▶</button><button data-r="o" data-d="10" aria-label="1 gram rider right 1 gram">▶▶</button></div>
+    <div class="group" role="group" aria-label="Back beam rider, 10 gram steps"><span class="bl">Back · 0–100 g</span><button data-r="t" data-d="-1" aria-label="back rider left">◀</button><button data-r="t" data-d="1" aria-label="back rider right">▶</button></div>
+    <div class="group" role="group" aria-label="Middle beam rider, 100 gram steps"><span class="bl">Middle · 0–500 g</span><button data-r="h" data-d="-1" aria-label="middle rider left">◀</button><button data-r="h" data-d="1" aria-label="middle rider right">▶</button></div>
+    <div class="group" role="group" aria-label="1 gram rider"><span class="bl">Front · 0–10 g</span><button data-r="o" data-d="-10" aria-label="1 gram rider left 1 gram">◀◀</button><button data-r="o" data-d="-1" aria-label="1 gram rider left 0.1 gram">◀</button><button data-r="o" data-d="1" aria-label="1 gram rider right 0.1 gram">▶</button><button data-r="o" data-d="10" aria-label="1 gram rider right 1 gram">▶▶</button></div>
   </div>
   <div class="card">
     <div class="answer">
@@ -71,21 +71,23 @@
       <summary>How to use a triple beam balance</summary>
       <ol style="margin:6px 0 0;padding-left:20px;line-height:1.6">
         <li>The object sits on the <b>pan</b> on the left. Each beam has a <b>rider</b> you slide along it. When the riders add up to the object's mass, the <b>pointer</b> on the right sits on <b>0</b>.</li>
-        <li>Start with the biggest rider. Move the <b>100 g rider</b> right one notch at a time. If the pointer drops below 0, it's too far: go back one notch.</li>
-        <li>Do the same with the <b>10 g rider</b>.</li>
-        <li>Slide the <b>1 g rider</b> (◀◀ ▶▶ move 1 g, ◀ ▶ move 0.1 g) until the pointer is right on 0 (<em>Pointer</em> view). The chip says <b>Balanced</b>.</li>
-        <li>Add the three beams: 100 g beam + 10 g beam + 1 g beam. Read the 1 g beam where the line on its rider sits (<em>1 g beam</em> view): each small line is 0.1 g. Example: 300 + 40 + 6.7 = <b>346.7 g</b>.</li>
+        <li>Start with the biggest rider, on the <b>middle beam</b> (0–500 g, 100 g notches). Move it right one notch at a time. If the pointer drops below 0, it's too far: go back one notch.</li>
+        <li>Do the same with the rider on the <b>back beam</b> (0–100 g, 10 g notches).</li>
+        <li>Slide the thin rider on the <b>front beam</b> (0–10 g) (◀◀ ▶▶ move 1 g, ◀ ▶ move 0.1 g) until the pointer is right on 0 (<em>Pointer</em> view). The chip says <b>Balanced</b>.</li>
+        <li>Add the three beams: middle + back + front. Read the front beam where the line on its rider sits (<em>1 g beam</em> view): each small line is 0.1 g. Example: 300 + 40 + 6.7 = <b>346.7 g</b>.</li>
       </ol>
     </details>
   </div>
 </main>
-<footer>V1 · Triple beam balance, 0–610 g (500 g + 100 g + 10 g beams). Grade 7–8: balance it, then read to 0.1 g. Matches Manitoba Grade 7–8 science (SCI.7.C.2, SCI.8.C.2: balance, mass in g and kg). The reading is never shown until you answer.</footer>
+<footer>V2 · Triple beam balance, 0–610 g (500 g + 100 g + 10 g beams). Grade 7–8: balance it, then read to 0.1 g. Matches Manitoba Grade 7–8 science (SCI.7.C.2, SCI.8.C.2: balance, mass in g and kg). The reading is never shown until you answer.</footer>
 <script src="../common/session.js?v=3"></script>
 <script src="../common/lab.js?v=10"></script>
 <script>window.ML_LEVEL = '7-8';</script>
 <script>
 // ==========================================================
-//  MEASUREMENT LAB - TRIPLE BEAM BALANCE - V1, grade 7–8
+//  MEASUREMENT LAB - TRIPLE BEAM BALANCE - V2, grade 7–8
+//  V2: redrawn to look like a real school balance: pan on top,
+//  back 0–100 g / middle 0–500 g / front 0–10 g beams.
 //  Three beams: 100 g notches (0–500 g), 10 g notches (0–100 g),
 //  and a sliding 1 g beam (0–10 g, lines every 0.1 g).
 //  The student moves the riders until the pointer sits on 0,
@@ -93,9 +95,14 @@
 //  Masses are kept in tenths of a gram inside the program.
 // ==========================================================
 const { H } = MLab;
-const SX = 70, SW = 1000;                     // scale start x and length on every beam
-const BY = { h: -160, t: -100, o: -40 }, BH = 30; // top of each beam (all above the main beam bar, so nothing covers the 1 g lines)
-const PIV = { x: -10, y: 0 };                 // knife edge
+// Layout copied from real school balances (Ohaus / Adam TBB 610): pan on top at the left,
+// beams running right: 0-100 g beam at the back (top), 0-500 g in the middle, 0-10 g at the front,
+// pointer at the right end reading against a 0 plate on a tower.
+const SX = 80, SW = 980;                         // scale start x and length on every beam
+const BY = { t: -176, h: -122, o: -68 }, BH = 34; // top of each beam: t = 10 g (back), h = 100 g (middle), o = 1 g (front)
+const PIV = { x: -120, y: -30 };                 // knife edges under the pan housing
+const PX = 1170;                                 // pointer tip x
+const BLUE = '#2f6db5', BLUE_D = '#1f4f88';
 const OBJ = [
   { name: 'Eraser', min: 15, max: 32, draw: (g, c) => H.rect(c - 30, -44, 60, 24, { fill: '#f4a9b8', stroke: '#b35b6e', 'stroke-width': 2, rx: 6 }, g) },
   { name: 'Apple', min: 120, max: 210, draw: (g, c) => { H.el('circle', { cx: c, cy: -42, r: 40, fill: '#d33b3b', stroke: '#8c1f1f', 'stroke-width': 2 }, g); H.line(c, -82, c + 6, -98, { stroke: '#6b4a2a', 'stroke-width': 4 }, g); } },
@@ -118,61 +125,67 @@ function tilt(it) {                       // degrees; + = pointer up (pan heavie
   const d = (it.key - riderTenths(it)) / 10;
   return d === 0 ? 0 : Math.sign(d) * (0.3 + 1.6 * (1 - Math.exp(-Math.abs(d) / 3)));   // max 1.9°: the pointer stays on its scale
 }
-function beam(g, y, label) {
-  H.rect(SX - 40, y, SW + 80, BH, { fill: '#e9edf0', stroke: '#5c6a74', 'stroke-width': 2, rx: 4 }, g);
-  H.txt(SX - 34, y + 20, label, { 'font-size': 12, 'font-weight': 700, fill: '#5a6b78' }, g);
+function beamBar(g, y) {                          // black frame with a white printed scale strip
+  H.rect(SX - 70, y, SW + 120, BH, { fill: '#1f2326', rx: 3 }, g);
+  H.rect(SX - 22, y + 5, SW + 44, BH - 10, { fill: '#fbfbf8', stroke: '#9aa3a9', 'stroke-width': 1 }, g);
 }
 function draw(g, it, revealed) {
   const th = tilt(it);
-  // base, post and pointer scale (these don't move)
-  H.rect(-470, 150, 1700, 34, { fill: '#3d4a54', rx: 8 }, g);
-  H.rect(PIV.x - 14, PIV.y, 28, 150, { fill: '#5c6a74' }, g);
-  H.el('path', { d: `M${PIV.x - 16},${PIV.y + 12} L${PIV.x},${PIV.y - 6} L${PIV.x + 16},${PIV.y + 12} Z`, fill: '#2b3238' }, g);
-  const PX = SX + SW + 110;                              // pointer tip x
-  H.rect(PX + 4, -70, 46, 220, { fill: '#5c6a74', rx: 4 }, g);
-  H.rect(PX + 8, -46, 34, 92, { fill: '#f7f9fa', stroke: '#2b3238', 'stroke-width': 1.5 }, g);
-  for (let k = -4; k <= 4; k++) H.line(PX + 8, k * 10, PX + (k ? 22 : 38), k * 10, { 'stroke-width': k ? 1 : 2.4 }, g);
-  H.txt(PX + 44, 5, '0', { 'font-size': 13, 'font-weight': 700, 'text-anchor': 'end' }, g);
-  // pan (moves straight up and down with the beam's left end)
-  const panDY = Math.sin(th * Math.PI / 180) * 380;     // left end goes DOWN when the pan is heavier
+  // ---- base (does not move) ----
+  H.el('path', { d: 'M-420,170 L1290,170 L1290,140 L1240,130 L1240,-150 L1120,-150 L1120,110 L-150,110 L-150,10 L-330,10 L-390,140 L-420,150 Z', fill: BLUE, stroke: BLUE_D, 'stroke-width': 2, 'stroke-linejoin': 'round' }, g);
+  H.rect(-300, 50, 110, 40, { fill: '#fff', stroke: '#555', rx: 3 }, g);
+  H.txt(-245, 70, 'TRIPLE BEAM', { 'font-size': 10, 'font-weight': 700, 'text-anchor': 'middle', fill: '#222' }, g);
+  H.txt(-245, 83, 'max 610 g · d 0.1 g', { 'font-size': 9, 'text-anchor': 'middle', fill: '#444' }, g);
+  // 0 plate on the tower
+  H.rect(PX + 10, PIV.y - 48, 44, 96, { fill: '#f7f9fa', stroke: '#1f2326', 'stroke-width': 1.5 }, g);
+  for (let k = -4; k <= 4; k++) H.line(PX + 10, PIV.y + k * 10, PX + (k ? 26 : 44), PIV.y + k * 10, { 'stroke-width': k ? 1 : 2.6 }, g);
+  H.txt(PX + 50, PIV.y + 5, '0', { 'font-size': 14, 'font-weight': 700, 'text-anchor': 'end' }, g);
+  // ---- pan on top of the left housing (goes down when the object is heavier) ----
+  const panDY = Math.sin(th * Math.PI / 180) * 220;
   const pg = H.el('g', { transform: `translate(0,${panDY})` }, g);
-  H.rect(-330, 50, 16, 92, { fill: '#5c6a74' }, pg);
-  H.el('ellipse', { cx: -322, cy: 52, rx: 120, ry: 12, fill: '#c3ccd3', stroke: '#4c565e', 'stroke-width': 2 }, pg);
-  const og = H.el('g', { transform: 'translate(0,46)' }, pg); it.o.draw(og, -322);
-  // the beams rotate about the knife edge
+  H.el('path', { d: 'M-270,-30 L-250,-58 L-210,-58 L-190,-30 Z', fill: '#7d868e', stroke: '#3a4248', 'stroke-width': 1.5 }, pg);
+  H.el('ellipse', { cx: -230, cy: -62, rx: 135, ry: 16, fill: '#d3d8dc', stroke: '#6b747b', 'stroke-width': 2 }, pg);
+  H.el('ellipse', { cx: -230, cy: -66, rx: 128, ry: 12, fill: '#e9ecee' }, pg);
+  const og = H.el('g', { transform: 'translate(0,-64)' }, pg); it.o.draw(og, -230);
+  // ---- moving beam assembly (rotates about the knife edges) ----
   const bg = H.el('g', { transform: `rotate(${-th} ${PIV.x} ${PIV.y})` }, g);
-  H.rect(-390, -10, PX - 30 + 390, 20, { fill: '#7d8a94', rx: 6 }, bg);                     // main beam body
-  H.line(PX - 60, 0, PX + 30, 0, { stroke: '#c2410c', 'stroke-width': 3 }, bg);             // pointer
-  H.el('path', { d: `M${PX + 30},-5 L${PX + 42},0 L${PX + 30},5 Z`, fill: '#c2410c' }, bg);
-  beam(bg, BY.h, '100 g'); beam(bg, BY.t, '10 g'); beam(bg, BY.o, '1 g');
-  const hx = v => SX + v / 500 * SW, tx = v => SX + v / 100 * SW, ox = v => SX + v / 10 * SW;
-  // 100 g beam: notches 0–500
-  for (let v = 0; v <= 500; v += 100) {
-    H.el('path', { d: `M${hx(v) - 7},${BY.h + BH} L${hx(v)},${BY.h + BH - 10} L${hx(v) + 7},${BY.h + BH} Z`, fill: '#5c6a74' }, bg);
-    H.txt(hx(v), BY.h + 14, String(v), { 'font-size': 13, 'font-weight': 700, 'text-anchor': 'middle' }, bg);
-  }
-  // 10 g beam: notches 0–100
+  H.rect(-200, PIV.y - 18, 190, 40, { fill: '#1f2326', rx: 4 }, bg);                       // black body under the pan
+  H.el('circle', { cx: -212, cy: PIV.y + 2, r: 9, fill: '#b9bfc4', stroke: '#555' }, bg);     // zero-adjust knob
+  H.rect(-20, PIV.y - 7, SX - 50, 14, { fill: '#1f2326' }, bg);                                // link to the beams
+  H.rect(SX + SW + 40, PIV.y - 7, PX - (SX + SW + 40), 14, { fill: '#1f2326' }, bg);           // arm to the pointer
+  H.line(PX - 40, PIV.y, PX + 12, PIV.y, { stroke: '#c2410c', 'stroke-width': 2.5 }, bg);
+  H.el('path', { d: `M${PX - 6},${PIV.y - 6} L${PX + 14},${PIV.y} L${PX - 6},${PIV.y + 6} Z`, fill: '#c2410c' }, bg);   // pointer tip
+  H.rect(SX - 70, BY.t, 14, PIV.y - BY.t + 7, { fill: '#1f2326' }, bg);                       // beam end posts
+  H.rect(SX + SW + 36, BY.t, 14, PIV.y - BY.t + 7, { fill: '#1f2326' }, bg);
+  beamBar(bg, BY.t); beamBar(bg, BY.h); beamBar(bg, BY.o);
+  const tx = v => SX + v / 100 * SW, hx = v => SX + v / 500 * SW, ox = v => SX + v / 10 * SW;
+  // back beam: 0-100 g, notch every 10 g
   for (let v = 0; v <= 100; v += 10) {
-    H.el('path', { d: `M${tx(v) - 6},${BY.t + BH} L${tx(v)},${BY.t + BH - 9} L${tx(v) + 6},${BY.t + BH} Z`, fill: '#5c6a74' }, bg);
-    H.txt(tx(v), BY.t + 14, String(v), { 'font-size': 13, 'font-weight': 700, 'text-anchor': 'middle' }, bg);
+    H.line(tx(v), BY.t + 5, tx(v), BY.t + 13, { 'stroke-width': 1.4 }, bg);
+    H.txt(tx(v), BY.t + 25, String(v) + (v === 100 ? ' g' : ''), { 'font-size': 12, 'text-anchor': 'middle' }, bg);
   }
-  // 1 g beam: lines every 0.1 g along its TOP edge (where the rider's index line touches), numbers below
+  // middle beam: 0-500 g, notch every 100 g
+  for (let v = 0; v <= 500; v += 100) {
+    H.line(hx(v), BY.h + 5, hx(v), BY.h + 13, { 'stroke-width': 1.4 }, bg);
+    H.txt(hx(v), BY.h + 25, String(v) + (v === 500 ? ' g' : ''), { 'font-size': 12, 'text-anchor': 'middle' }, bg);
+  }
+  // front beam: 0-10 g, lines every 0.1 g along its TOP edge (where the rider's index line sits)
   for (let k = 0; k <= 100; k++) {
-    const x = ox(k / 10), L = k % 10 === 0 ? 16 : k % 5 === 0 ? 11 : 7;
+    const x = ox(k / 10), L = k % 10 === 0 ? 13 : k % 5 === 0 ? 9 : 6;
     const cls = revealed ? (k === it.key % 100 ? 'hl' : '') : '';
-    H.line(x, BY.o, x, BY.o + L, { class: 'tick ' + cls, 'stroke-width': k % 10 ? 1 : 1.6 }, bg);
-    if (k % 10 === 0) H.txt(x, BY.o + BH - 2, String(k / 10), { 'font-size': 11, 'font-weight': 700, 'text-anchor': 'middle' }, bg);
+    H.line(x, BY.o + 5, x, BY.o + 5 + L, { class: 'tick ' + cls, 'stroke-width': k % 10 ? .9 : 1.4 }, bg);
+    if (k % 10 === 0) H.txt(x, BY.o + 29, String(k / 10) + (k === 100 ? ' g' : ''), { 'font-size': 11, 'text-anchor': 'middle' }, bg);
   }
-  // riders
-  const rider = (x, y, col) => {
-    H.el('path', { d: `M${x - 13},${y - 16} L${x + 13},${y - 16} L${x + 13},${y + BH - 4} L${x},${y + BH + 6} L${x - 13},${y + BH - 4} Z`, fill: col, stroke: '#2b3238', 'stroke-width': 1.5, opacity: .92 }, bg);
-  };
-  rider(hx(it.r.h * 100), BY.h, '#d97706');
-  rider(tx(it.r.t * 10), BY.t, '#d97706');
-  // 1 g rider: a frame that sits on top of the beam, with a thin index line down to the lines
-  const x1 = ox(it.r.o / 10);
-  H.rect(x1 - 15, BY.o - 22, 30, 22, { fill: '#d97706', stroke: '#2b3238', 'stroke-width': 1.5, rx: 3 }, bg);
-  H.line(x1, BY.o - 22, x1, BY.o + 18, { stroke: '#7c2d12', 'stroke-width': 1.6 }, bg);
+  // riders: back = small block with a V; middle = block with a V and a weight hanging below; front = thin sliding clip
+  const vx = tx(it.r.t * 10);
+  H.rect(vx - 20, BY.t - 16, 40, 18, { fill: BLUE, stroke: BLUE_D, 'stroke-width': 1.5, rx: 2 }, bg);
+  H.el('path', { d: `M${vx - 7},${BY.t - 14} L${vx},${BY.t} L${vx + 7},${BY.t - 14}`, fill: 'none', stroke: '#fff', 'stroke-width': 2 }, bg);
+  const mx = hx(it.r.h * 100);
+  H.rect(mx - 30, BY.h - 14, 60, 16, { fill: BLUE, stroke: BLUE_D, 'stroke-width': 1.5, rx: 2 }, bg);
+  H.el('path', { d: `M${mx - 7},${BY.h - 12} L${mx},${BY.h + 2} L${mx + 7},${BY.h - 12}`, fill: 'none', stroke: '#fff', 'stroke-width': 2 }, bg);
+  const fx = ox(it.r.o / 10);
+  H.rect(fx - 9, BY.o - 8, 18, 12, { fill: '#c8ced3', stroke: '#4c565e', 'stroke-width': 1.2, rx: 2 }, bg);
+  H.line(fx, BY.o - 8, fx, BY.o + 20, { stroke: '#7c2d12', 'stroke-width': 1.6 }, bg);       // index line down to the 0.1 g lines
 }
 function parse(raw, it) {
   if (!balanced(it)) return { err: 'Balance it first: move the riders until the pointer sits on 0 and the chip says Balanced.' };
@@ -181,20 +194,20 @@ function parse(raw, it) {
   return { key: Math.round(Number(raw) * 10) };
 }
 function hint(a, w) {
-  if (Math.floor(a / 1000) !== Math.floor(w / 1000)) return 'Check the 100 g beam: which notch is its rider in?';
-  if (Math.floor(a / 100) !== Math.floor(w / 100)) return 'The hundreds are right. Check the 10 g beam: which notch is its rider in?';
-  return 'Hundreds and tens are right. On the 1 g beam, find the last number left of the rider\'s line, then count the 0.1 g lines up to it.';
+  if (Math.floor(a / 1000) !== Math.floor(w / 1000)) return 'Check the middle beam (0–500 g): which notch is its rider in?';
+  if (Math.floor(a / 100) !== Math.floor(w / 100)) return 'The hundreds are right. Check the back beam (0–100 g): which notch is its rider in?';
+  return 'Hundreds and tens are right. On the front beam, find the last number left of the rider\'s line, then count the 0.1 g lines up to it.';
 }
 const format = it => (it.key / 10).toFixed(1) + ' g';
 function breakdown(it) {
   const h = Math.floor(it.key / 1000) * 100, t = Math.floor(it.key % 1000 / 100) * 10, o = (it.key % 100) / 10;
-  return `100 g beam <span class="m">${h} g</span> + 10 g beam <span class="m">${t} g</span> + 1 g beam <span class="v">${o.toFixed(1)} g</span> → <b>${h} + ${t} + ${o.toFixed(1)} = ${(it.key / 10).toFixed(1)} g</b>.`;
+  return `Middle beam <span class="m">${h} g</span> + back beam <span class="m">${t} g</span> + front beam <span class="v">${o.toFixed(1)} g</span> → <b>${h} + ${t} + ${o.toFixed(1)} = ${(it.key / 10).toFixed(1)} g</b>.`;
 }
 const views = [
-  { id: 'whole', label: 'Whole balance', short: 'Whole', home: true, box: () => [-470, -220, 1270, 200] },
-  { id: 'beams', label: 'All three beams', short: 'Beams', box: () => [SX - 60, -200, SX + SW + 60, 20] },
-  { id: 'pointer', label: 'Pointer', short: 'Pointer', box: (it, n) => [SX + SW + 10, -70, SX + SW + 180, 70] },
-  { id: 'one', label: '1 g beam', short: '1 g beam', read: true, box: (it, n) => { const x = SX + it.r.o / 100 * SW, w = n ? 220 : 330; return [x - w / 2, BY.o - 40, x + w / 2, BY.o + BH + 14]; } },
+  { id: 'whole', label: 'Whole balance', short: 'Whole', home: true, box: () => [-430, -260, 1300, 185] },
+  { id: 'beams', label: 'All three beams', short: 'Beams', box: () => [SX - 80, -205, SX + SW + 60, -20] },
+  { id: 'pointer', label: 'Pointer', short: 'Pointer', box: () => [PX - 90, PIV.y - 75, PX + 80, PIV.y + 75] },
+  { id: 'one', label: '1 g beam', short: '1 g beam', read: true, box: (it, n) => { const x = SX + it.r.o / 100 * SW, w = n ? 200 : 300; return [x - w / 2, BY.o - 30, x + w / 2, BY.o + BH + 6]; } },
 ];
 let API;
 function status() {
