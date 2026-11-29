@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<!-- MEASUREMENT LAB - THERMOMETER - V1 (levels) -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<title>Measurement Lab — Thermometer (V1)</title>
+<link rel="stylesheet" href="../common/lab.css?v=5">
+</head>
+<body>
+<div class="top">
+  <h1><a href="../" style="color:inherit;text-decoration:none">Measurement Lab</a></h1>
+  <select id="toolNav" class="toolnav" aria-label="Measuring tool">
+    <option value="../ruler/">Ruler · cm and inches (Gr 7–8)</option>
+    <option value="../building-tape/">Building tape measure (Gr 7–8)</option>
+    <option value="../sewing-tape/">Sewing tape measure (Gr 7–8)</option>
+    <option value="../graduated-cylinder/">Graduated cylinder · Levels 1–5</option>
+    <option value="../triple-beam-balance/">Triple beam balance · Levels 1–2</option>
+    <option value="../thermometer/" selected>Thermometer · Levels 1–6</option>
+    <option value="../ruler-9-10/">Ruler · mm and 1/16 in (Gr 9–10)</option>
+    <option value="../building-tape-9-10/">Building tape · feet and inches (Gr 9–10)</option>
+    <option value="../sewing-tape-9-10/">Sewing tape · inches (Gr 9–10)</option>
+    <option value="../vernier-caliper/">Vernier caliper · 0.1 mm (Gr 9)</option>
+    <option value="../vernier-caliper-002/">Vernier caliper · 0.02 mm (Gr 9–10)</option>
+    <option disabled>Vernier caliper · 0.001 in (coming soon)</option>
+    <option disabled>Micrometer (coming soon)</option>
+  </select>
+  <select id="objectSel" aria-label="What is being measured"></select>
+  <span class="chip" id="gradeChip">Level 1</span>
+  <span class="spacer"></span>
+  <span class="chip" id="scoreChip">Score 0 / 10</span>
+</div>
+<main>
+  <div class="stagewrap">
+    <svg id="stage" role="img" aria-label="A lab thermometer with a coloured liquid column. Read the temperature at the top of the column. Drag to move the view; scroll or pinch to zoom." xmlns="http://www.w3.org/2000/svg"></svg>
+    <div class="overlay r"><span id="zoomLbl" class="chip">×1.0</span></div>
+  </div>
+  <div class="bar">
+    <div class="group" id="views" role="group" aria-label="View"><span class="lbl">View</span></div>
+    <div class="group" role="group" aria-label="Level"><span class="lbl">Level</span><button data-level="1">1</button><button data-level="2">2</button><button data-level="3">3</button><button data-level="4">4</button><button data-level="5">5</button><button data-level="6">6</button></div>
+  </div>
+  <div class="card">
+    <div class="answer">
+      <span class="task" id="task">Object 1 of 10</span>
+      <label for="answer" style="position:absolute;left:-9999px">Your reading in degrees Celsius</label>
+      <input id="answer" autocomplete="off" inputmode="text" aria-describedby="feedback">
+      <span id="unit"></span>
+      <button id="check" class="primary">Check</button>
+      <button id="next" disabled><span class="long">Next object</span><span class="short">Next</span> ▶</button>
+      <button id="hintBtn" type="button">Hint (0 points)</button>
+      <button id="kpToggle" aria-pressed="false">Keypad</button>
+      <span id="feedback" aria-live="polite"></span>
+    </div>
+    <div id="keypad" class="keypad hidden" style="margin-top:6px"></div>
+    <div id="breakdown" class="hidden"></div>
+    <div id="summary" class="hidden" style="margin-top:6px"></div>
+    <details style="margin-top:6px">
+      <summary>How to read a thermometer</summary>
+      <ol style="margin:6px 0 0;padding-left:20px;line-height:1.6">
+        <li>Read at the <b>top of the coloured column</b>, with your eye level with it (<em>Top of the column</em> view).</li>
+        <li><b>Work out what one small line is worth:</b> the gap between two numbers ÷ the number of spaces. 10 °C ÷ 10 spaces = 1 °C a line.</li>
+        <li>Find the last numbered line <b>below</b> the top of the column and count the small lines up: 20 °C + 4 lines = <b>24 °C</b>.</li>
+        <li><b>Below zero</b> the numbers get bigger going <em>down</em>. Start at the numbered line below the column and count up toward 0: −10 + 3 lines = <b>−7 °C</b>. Type the minus sign.</li>
+        <li><b>Levels:</b> 1 · −10 to 110 °C thermometer, readings above 0. 2 · readings below zero too, including Winnipeg winter. 3 · 0.5 °C lines, one decimal place. 4 · mixed thermometers, 2 °C lines, different colours. 5 · an industrial thermometer with <b>°F on the left and °C on the right</b>: read the scale the question asks for. 6 · a clinical (fever) thermometer: 35–42 °C with <b>0.1 °C</b> lines; normal body temperature is marked in red at 37. Score 8 or more with no hints to move up.</li>
+      </ol>
+    </details>
+  </div>
+</main>
+<footer>V1 · Lab thermometers (−40 to 150 °C, 0.5 to 2 °C lines). Matches Manitoba Grade 7–8 science (SCI.7.C.2, SCI.8.C.2: thermometer, temperature in °C). The reading is never shown until you answer.</footer>
+<script src="../common/session.js?v=3"></script>
+<script src="../common/lab.js?v=11"></script>
+<script>
+// ==========================================================
+//  MEASUREMENT LAB - THERMOMETER - V1 (levels)
+//  Liquid-in-glass lab thermometers like the school ones (red, blue
+//  or green alcohol; white or yellow backing).
+//  Level 1: −10 to 110 °C, 1 °C lines, readings above 0.
+//  Level 2: same plus a −40 to 50 °C thermometer: readings below 0.
+//  Level 3: −10 to 50 °C with 0.5 °C lines, one decimal place.
+//  Level 4: mixed, including −20 to 150 °C with 2 °C lines.
+//  Level 5: industrial dual-scale thermometer, °F (30–240, 2 °F lines)
+//  on the left and °C (0–110, 1 °C lines) on the right; the question asks
+//  for one of them.
+//  Level 6: clinical (fever) thermometer, 35–42 °C, 0.1 °C lines,
+//  numbers on alternate sides, red mark at 37 °C (normal).
+//  The lines cross the column (they touch the top of the liquid);
+//  numbers are to the right. Temperatures are kept in tenths of a degree.
+// ==========================================================
+const { H } = MLab;
+const SPECS = {
+  A: { min: -10, max: 110, g: 1, num: 10, mid: 5 },
+  D: { min: -40, max: 50, g: 1, num: 10, mid: 5 },
+  B: { min: -10, max: 50, g: 0.5, num: 5, mid: 1 },
+  C: { min: -20, max: 150, g: 2, num: 20, mid: 10 },
+  E: { min: 0, max: 110, g: 1, num: 10, mid: 5 },
+  F: { min: 35, max: 42, g: 0.1, num: 1, mid: 0.5 },
+};
+const LEVELS = { 1: { specs: ['A'], neg: false, name: 'Level 1 · above zero' }, 2: { specs: ['A', 'D'], neg: true, name: 'Level 2 · below zero too' },
+  3: { specs: ['B'], neg: true, name: 'Level 3 · 0.5 °C lines' }, 4: { specs: ['A', 'B', 'C', 'D'], neg: true, name: 'Level 4 · mixed thermometers' },
+  5: { specs: ['E'], neg: false, name: 'Level 5 · °F and °C dual scale' },
+  6: { specs: ['F'], neg: false, name: 'Level 6 · clinical thermometer, 0.1 °C' } };
+const FSP = { min: 30, max: 240, g: 2, num: 20, mid: 10 };           // the °F side of the dual thermometer
+const toC = f => (f - 32) * 5 / 9, toF = c => c * 9 / 5 + 32;
+let LEVEL = Math.min(6, Math.max(1, parseInt(new URLSearchParams(location.search).get('level'), 10) || 1));
+const THINGS = [
+  ['Ice water', 0, 4], ['Classroom air', 18, 24], ['Warm tap water', 35, 48], ['Hot tea', 60, 85], ['Boiling water', 96, 100],
+  ['Under the arm', 35, 37.5], ['Fridge', 2, 6], ['Bath water', 36, 42], ['Soup on the stove', 70, 95], ['Cold lake water', 4, 12],
+  ['Greenhouse', 25, 38], ['Hot chocolate', 55, 75], ['Freezer', -20, -12], ['Winnipeg winter day', -35, -15], ['Snowbank', -15, -2],
+  ['Salt and ice mix', -18, -8], ['Garage in March', -9, -1], ['Chilled pop', 1, 5],
+];
+const COLOURS = [['#d32f2f', 'red'], ['#1e5bbf', 'blue'], ['#2e8b57', 'green']];
+const SPAN = sp => sp.max - sp.min;
+const BODY = [['Healthy person', 36.3, 37.2], ['Person with a fever', 37.8, 40.5], ['After a cold walk', 35.5, 36.2], ['Child with a high fever', 39, 41.2], ['After exercise', 37, 37.9]];
+function makeRound() {
+  const L = LEVELS[LEVEL], out = [];
+  if (LEVEL === 6) {
+    for (let i = 0; i < 10; i++) { const [name, lo, hi] = BODY[i % BODY.length], sp = SPECS.F, key = Math.round(H.rnd(lo, hi) * 10);
+      out.push({ name: name + (i >= BODY.length ? ' (again)' : ''), sp, key, ck: key, unit: 'C', clinical: true, colour: '#d4a017', len: 760, ymin: sp.min - .3, ymax: sp.max + .2, ask: 'temperature in °C, to one decimal place (top of the column)' }); }
+    return H.shuffle(out);
+  }
+  const pool = H.shuffle(THINGS.slice());
+  for (const [name, lo, hi] of pool) {
+    if (out.length === 10) break;
+    if (!L.neg && lo < 0) continue;
+    const fits = L.specs.filter(k => lo >= SPECS[k].min + 1 && hi <= SPECS[k].max - 1);
+    if (!fits.length) continue;
+    const sp = SPECS[H.pick(fits)], g10 = Math.round(sp.g * 10);
+    const key = g10 * Math.round(H.rnd(lo, hi) * 10 / g10);          // tenths of a degree, always on a line
+    if (LEVEL === 5) {
+      const unit = Math.random() < .5 ? 'F' : 'C';
+      if (unit === 'F') { const f = 2 * Math.round(toF(H.rnd(lo, hi)) / 2);
+        out.push({ name, sp: FSP, unit, key: f * 10, ck: toC(f) * 10, dual: true, colour: '#1e5bbf', ymin: toC(30), ymax: toC(240), len: 760, ask: 'temperature in <b>°F</b> (top of the column)' }); }
+      else out.push({ name, sp, unit, key, ck: key, dual: true, colour: '#1e5bbf', ymin: toC(30), ymax: toC(240), len: 760, ask: 'temperature in <b>°C</b> (top of the column)' });
+      continue;
+    }
+    const odd = LEVEL === 4, col = odd ? H.pick(COLOURS) : COLOURS[0];
+    out.push({ name, sp, key, ck: key, unit: 'C', colour: col[0], yellow: odd && Math.random() < .3, len: odd ? Math.round(H.rnd(620, 820)) : 760, ymin: sp.min, ymax: sp.max,
+      ask: `temperature in °C${sp.g < 1 ? ', to one decimal place' : ''} (top of the column)` });
+  }
+  return out;
+}
+const PX = it => it.len / (it.ymax - it.ymin);                  // px per °C
+const Y = (it, t) => -(t - it.ymin) * PX(it);                   // t in °C
+const dec = it => it.sp.g < 1;
+function draw(g, it, revealed) {
+  if (it.dual) return drawDual(g, it, revealed);
+  const sp = it.sp, g10 = Math.round(sp.g * 10), n10 = sp.num * 10, m10 = sp.mid * 10, k = PX(it);
+  const top = Y(it, it.ymax) - 60;
+  // glass tube with a backing strip (white or yellow), bulb at the bottom
+  H.rect(-34, top, 68, -top + 40, { fill: '#eef4f7', stroke: '#8fa3b1', 'stroke-width': 2, rx: 30 }, g);
+  H.rect(-28, top + 20, 56, -top + 2, { fill: it.yellow ? '#f6d33c' : '#fbfcfd', opacity: .9 }, g);
+  H.el('ellipse', { cx: 0, cy: 46, rx: 18, ry: 30, fill: it.colour, stroke: '#3a4248', 'stroke-width': 1.5 }, g);
+  H.rect(-4, top + 10, 8, -top + 20, { fill: '#e9eef1', stroke: '#b5c2cb', 'stroke-width': 1 }, g);   // capillary
+  const yt = Y(it, it.ck / 10);
+  H.rect(-4, yt, 8, -yt + 30, { fill: it.colour }, g);                                              // liquid column
+  // graduations crossing the column, numbers on the right
+  for (let t = Math.round(sp.min * 10); t <= Math.round(sp.max * 10); t += g10) {
+    const y = Y(it, t / 10), big = t % n10 === 0, mid = !big && m10 && t % m10 === 0;
+    const L = big ? 44 : mid ? 32 : 20;
+    const cls = revealed ? (t === it.key ? 'hl' : t === Math.floor(it.key / n10) * n10 ? 'hl0' : '') : '';
+    H.line(-L / 2, y, L / 2, y, { class: 'tick ' + cls, 'stroke-width': big ? 1.6 : .9 }, g);
+    if (big && it.clinical) { const left = (t / 10) % 2 === 0;
+      H.txt(left ? -L / 2 - 4 : L / 2 + 4, y + 5, String(t / 10), { 'font-size': 14, 'font-weight': 700, 'text-anchor': left ? 'end' : 'start', fill: t === 370 ? '#d32f2f' : '#1b2a35' }, g);
+      if (t === 370) H.el('path', { d: `M${-L / 2 - 26},${y - 14} L${-L / 2 - 18},${y - 2} L${-L / 2 - 10},${y - 14} Z`, fill: '#d32f2f' }, g); }
+    else if (big) H.txt(L / 2 + 4, y + 5, String(t / 10), { 'font-size': 14, 'font-weight': 700 }, g);
+  }
+  H.txt(0, top + 16, '°C', { 'font-size': 12, 'font-weight': 700, 'text-anchor': 'middle', fill: '#31424e' }, g);
+  if (revealed) H.line(-46, yt, 46, yt, { stroke: '#c2410c', 'stroke-width': 1.6, 'stroke-dasharray': '4 3' }, g);
+}
+function drawDual(g, it, revealed) {      // industrial thermometer: black case, white panel, °F left, °C right
+  const top = Y(it, it.ymax) - 50, bot = 40, yt = Y(it, it.ck / 10);
+  H.rect(-120, top - 20, 240, bot - top + 50, { fill: '#1f2326', rx: 6 }, g);
+  H.rect(-106, top - 6, 212, bot - top + 22, { fill: '#fbfcfd' }, g);
+  H.rect(-4, top + 6, 8, bot - top - 6, { fill: '#e9eef1', stroke: '#b5c2cb', 'stroke-width': 1 }, g);
+  H.el('ellipse', { cx: 0, cy: bot, rx: 9, ry: 14, fill: it.colour }, g);
+  H.rect(-4, yt, 8, bot - yt, { fill: it.colour }, g);
+  H.txt(-70, top + 12, 'F', { 'font-size': 18, 'font-weight': 700, 'text-anchor': 'middle' }, g);
+  H.txt(70, top + 12, 'C', { 'font-size': 18, 'font-weight': 700, 'text-anchor': 'middle' }, g);
+  // °F lines on the left (2 °F each, numbers every 20), touching the column
+  for (let f = 30; f <= 240; f += 2) { const y = Y(it, toC(f)), big = f % 20 === 0, mid = !big && f % 10 === 0, L = big ? 30 : mid ? 22 : 14;
+    const cls = revealed && it.unit === 'F' ? (f * 10 === it.key ? 'hl' : f === Math.floor(it.key / 200) * 20 ? 'hl0' : '') : '';
+    H.line(-4 - L, y, -4, y, { class: 'tick ' + cls, 'stroke-width': big ? 1.6 : .9 }, g);
+    if (big || f === 30) H.txt(-4 - L - 6, y + 6, String(f), { 'font-size': 16, 'font-weight': 700, 'text-anchor': 'end' }, g); }
+  // °C lines on the right (1 °C each, numbers every 10), touching the column
+  for (let c = 0; c <= 110; c++) { const y = Y(it, c), big = c % 10 === 0, mid = !big && c % 5 === 0, L = big ? 30 : mid ? 22 : 14;
+    const cls = revealed && it.unit === 'C' ? (c * 10 === it.key ? 'hl' : c === Math.floor(it.key / 100) * 10 ? 'hl0' : '') : '';
+    H.line(4, y, 4 + L, y, { class: 'tick ' + cls, 'stroke-width': big ? 1.6 : .9 }, g);
+    if (big) H.txt(4 + L + 6, y + 6, String(c), { 'font-size': 16, 'font-weight': 700 }, g); }
+  // stem below the case
+  H.rect(-14, bot + 30, 28, 60, { fill: '#1f2326', rx: 6 }, g); H.rect(-8, bot + 90, 16, 90, { fill: '#b8c0c7', stroke: '#6b747b' }, g);
+  if (revealed) H.line(-110, yt, 110, yt, { stroke: '#c2410c', 'stroke-width': 1.6, 'stroke-dasharray': '4 3' }, g);
+}
+function parse(raw, it) {
+  raw = raw.replace(/[−–]/g, '-').replace(/\s+/g, '').replace(/°?c$/i, '');
+  if (raw.includes('/')) { const neg = raw.startsWith('-'); const r = H.fracAnswer(raw.replace('-', ''), 10); if (r.key > 0 && neg) r.key = -r.key; return r; }
+  if (!/^-?\d+(\.\d)?$/.test(raw)) return { err: dec(it) ? 'Use digits and one decimal place, for example 23.5 (a minus sign for below zero: -7.5)' : 'Use digits only, for example 24 (a minus sign for below zero: -7)' };
+  return { key: Math.round(Number(raw) * 10) };
+}
+function hint(a, w, it) {
+  const sp = it.sp, n = sp.num;
+  if (it.dual) { const other = it.unit === 'F' ? Math.round(it.ck) : Math.round(toF(it.key / 10) * 10);
+    if (Math.abs(a - other) <= 20) return `That is the reading on the other side. This question asks for °${it.unit}: use the ${it.unit === 'F' ? 'LEFT (F)' : 'RIGHT (C)'} scale.`; }
+  if (w < 0 && a === -w) return 'Is the top of the column above or below 0? Below zero, write a minus sign.';
+  if (w < 0 && a < 0 && Math.abs(a) < Math.abs(w) - 0 && Math.floor(a / (n * 10)) !== Math.floor(w / (n * 10))) return 'Below zero, count from the numbered line BELOW the column, upward toward 0.';
+  if (Math.floor(a / (n * 10)) !== Math.floor(w / (n * 10))) return `Check the last numbered line below the top of the column. The numbers go up by ${n}.`;
+  return sp.g === 1 ? 'The numbered line is right. Count the 1 °C lines up to the top of the column.'
+    : `The numbered line is right. Work out what one small line is worth (${n} °C ÷ number of spaces), then count up to the top of the column.`;
+}
+const show = (it, t) => dec(it) ? (t / 10).toFixed(1) : String(t / 10);
+const format = it => show(it, it.key).replace('-', '−') + ' °' + (it.unit || 'C');
+function breakdown(it) {
+  const sp = it.sp, n10 = sp.num * 10, g10 = Math.round(sp.g * 10), base = Math.floor(it.key / n10) * n10, d = (it.key - base) / g10;
+  const spaces = Math.round(sp.num / sp.g), b = show(it, base).replace('-', '−');
+  const u = '°' + (it.unit || 'C'), side = it.dual ? (it.unit === 'F' ? 'On the left (°F) scale: ' : 'On the right (°C) scale: ') : '';
+  return `${side}Numbers every ${sp.num} ${u} with ${spaces} spaces between them, so one line is ${sp.g} ${u}. The top of the column is <span class="v">${d} line${d === 1 ? '' : 's'}</span> above <span class="m">${b} ${u}</span> → <b>${b} + ${d} × ${sp.g} = ${format(it)}</b>.`;
+}
+const views = [
+  { id: 'whole', label: 'Whole thermometer', short: 'Whole', home: true, box: it => [-220, Y(it, it.ymax) - 80, 220, it.dual ? 200 : 90] },
+  { id: 'top', label: 'Top of the column', short: 'Top', read: true, box: (it, n) => { const y = Y(it, it.ck / 10), h = n ? 110 : 140, w = it.dual ? 130 : 80; return [-w, y - h / 2, w, y + h / 2]; } },
+];
+function showLevel() {
+  document.getElementById('gradeChip').textContent = 'Level ' + LEVEL;
+  document.querySelectorAll('[data-level]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.level === LEVEL)));
+  window.MLabToolSuffix = LEVELS[LEVEL].name;
+}
+let API;
+function setLevel(n) { LEVEL = n; showLevel(); try { history.replaceState(null, '', '?level=' + n); } catch (e) {} API.newRound(); }
+showLevel();
+MLab.start({ views, makeRound, draw, parse, hint, format, breakdown,
+  unit: it => '°' + (it.unit || 'C'), inputmode: 'text', keys: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '.', '-', '⌫'],
+  setup(api) { API = api; document.querySelectorAll('[data-level]').forEach(b => b.onclick = () => setLevel(+b.dataset.level)); },
+  roundDone(items, el) {      // 8 or more with no hints: offer the next level
+    const score = items.reduce((s, it) => s + it.points, 0), hints = items.some(it => it.hinted);
+    if (el.querySelector('.nextLevel') || LEVEL >= 6) return;
+    if (score >= 8 && !hints) { const b = document.createElement('button'); b.className = 'nextLevel'; b.textContent = `Go to Level ${LEVEL + 1} ▶`;
+      b.style.cssText = 'background:#16a34a;border-color:#15803d;color:#fff;font-weight:700;margin-left:6px'; b.onclick = () => setLevel(LEVEL + 1); el.append(b); }
+    else { const sp = document.createElement('span'); sp.className = 'nextLevel'; sp.textContent = ' Score 8 or more with no hints to unlock the next level.'; el.append(sp); }
+  },
+});
+</script>
+</body>
+</html>
