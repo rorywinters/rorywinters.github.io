@@ -1,6 +1,7 @@
 // ==========================================================
 //  MEASUREMENT LAB - shared practice engine - V3 (grade 7–8 tools)
 //  V10: the cursor starts in the answer box on every new question (also after Next).
+//  V11: fraction entry: a one-digit top number jumps to the bottom box by itself (a 1 after a short pause).
 //  V9: opt-in uncertainty (± notation) for the Grade 10 levels.
 //  T.pm(it) returns the uncertainty (half of one small line, in the
 //  answer's unit) or null. When it is set, the answer must be written
@@ -109,6 +110,11 @@ function fracEntry(o) {
     clean(b); compose();
     if (b === W && full(W, 'w') && !W.value.includes('.')) go(N);
     else if (b === N && full(N, 'n')) go(D);
+    else if (b === N && N.value.length === 1) {   // Option B (Rory's choice): 2–9 can't start a two-digit top number, so jump now; a "1" waits a moment, then jumps
+      clearTimeout(F.tm);
+      if (+N.value * 10 >= (o.maxDen || 16)) go(D);
+      else F.tm = setTimeout(() => { if (last === N && N.value.length === 1) { go(D); boxes.forEach(x => x.classList.toggle('feCur', x === D)); } }, 900);
+    }
   }
   boxes.forEach(b => {
     b.addEventListener('focus', () => { last = b; });

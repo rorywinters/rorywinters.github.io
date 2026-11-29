@@ -1097,13 +1097,17 @@ let feLast = null;
 const FEB = [$('feW'), $('feN'), $('feD')];
 function feGo(b) { b.focus({ preventScroll: true }); feLast = b; try { b.setSelectionRange(b.value.length, b.value.length); } catch (e) {} FEB.forEach(x => x.classList.toggle('feCur', x === b)); }
 function feSlash(b) { if (b === $('feW') && $('feW').value && !$('feN').value && !$('feW').value.includes('.')) { $('feN').value = $('feW').value; $('feW').value = ''; feGo($('feD')); } else feGo(b === $('feW') ? $('feN') : $('feD')); }
+// Option B (Rory's choice): a lone "1" might be the start of 10–15, so wait a moment, then jump to the next box by itself
+let feTimer = null;
+function feWait(box, next) { clearTimeout(feTimer); feTimer = setTimeout(() => { if (feLast === box && box.value === '1') feGo(next); }, 900); }
 function feAfter(b) {
   const W = $('feW'), N = $('feN');
   b.value = b.value.replace(b === W ? /[^\d.]/g : /\D/g, '');
   if (b === W && !W.value.includes('.')) {
     if (W.value.length === 2 && +W.value > 12) { N.value = W.value[1]; W.value = W.value[0]; feGo(N); return feAfter(N); }
     if (W.value.length >= 2 || (W.value.length === 1 && W.value >= '2')) feGo(N);
-  } else if (b === N) { if ((N.value.length === 1 && N.value >= '2') || N.value.length >= 2) feGo($('feD')); }
+    else if (W.value === '1') feWait(W, N);
+  } else if (b === N) { if ((N.value.length === 1 && N.value >= '2') || N.value.length >= 2) feGo($('feD')); else if (N.value === '1') feWait(N, $('feD')); }
   else if (b === $('feD') && b.value.length > 2) b.value = b.value.slice(0, 2);
 }
 FEB.forEach(b => {
