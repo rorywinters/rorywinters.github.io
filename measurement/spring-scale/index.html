@@ -19,7 +19,7 @@
 </div>
 <main>
   <div class="stagewrap">
-    <svg id="stage" role="img" aria-label="A spring scale hanging from a stand with an object on its hook. Read the scale at the top edge of the red pointer. Drag to move the view; scroll or pinch to zoom." xmlns="http://www.w3.org/2000/svg"></svg>
+    <svg id="stage" role="img" aria-label="A spring scale hanging from a stand with an object on its hook. Read the scale where the red indicator line is. Drag to move the view; scroll or pinch to zoom." xmlns="http://www.w3.org/2000/svg"></svg>
     <div class="overlay r"><span id="zoomLbl" class="chip">×1.0</span></div>
   </div>
   <div class="bar">
@@ -47,7 +47,7 @@
         <li>A spring scale (force meter) measures <b>force</b>, such as the <b>weight</b> of an object, in <b>newtons (N)</b>. The heavier the object, the more the spring stretches and the further the red pointer slides down.</li>
         <li>Not sure what is hanging? Press <b>Object close-up</b> to see it and its name tag.</li>
         <li><b>Check zero first:</b> with nothing hanging, the pointer should sit on 0.</li>
-        <li>Let the object hang still. Put your eye <b>level with the pointer</b> and read at its <b>top edge</b> (<em>Pointer close-up</em> view).</li>
+        <li>Let the object hang still. Put your eye <b>level with the red indicator line</b> and read where it sits on the scale (<em>Pointer close-up</em> view). It is the same line that sits on 0 when nothing hangs.</li>
         <li>The numbers go up <b>downwards</b>. Find the last number the pointer has passed.</li>
         <li><b>Work out what one line is worth:</b> the gap between two numbers ÷ the number of spaces. 1 N ÷ 5 spaces = 0.2 N a line.</li>
         <li>Count the lines from that number to the pointer: 3 N + 2 lines × 0.2 N = <b>3.4 N</b>.</li>
@@ -69,8 +69,8 @@
 //  tag and an Object close-up view; the spring is visible in the tube.
 //  A tubular spring scale hangs from a stand; the object hangs from
 //  the hook. The red pointer slides down the clear tube; the scale
-//  lines are printed across the whole tube, so the pointer's top
-//  edge always meets them. Read at the pointer's top edge.
+//  lines are printed across the whole tube, so the thin red indicator
+//  line always meets them. Read at the indicator line (the line that sits on 0 when empty).
 //  Level 1: 10 N scale, numbers every 1 N, lines every 0.2 N.
 //  Level 2: 1, 2.5, 5, 10, 20 and 50 N scales (work out a line).
 //  Level 3: zero error. A second scale beside it shows the same scale
@@ -151,7 +151,7 @@ function tryRound() {
   }
   return slots.map(({ s, band, r, z, key, thing: [name, kind, lo, hi, k] }) => ({ name, kind, s, band, key, z, r,
     k: 1.5 * (kind === 'hanger' ? k : k * (0.85 + 0.3 * (key / 100 - lo) / Math.max(1e-9, hi - lo))),   // 1.5: big enough to see in the whole view
-    ask: LEVEL === 3 ? 'force in N: reading − zero error (the empty scale shows the zero error)' : 'force in N (read at the top edge of the red pointer)' }));
+    ask: LEVEL === 3 ? 'force in N: reading − zero error (the empty scale shows the zero error)' : 'force in N (read at the red indicator line)' }));
 }
 function makeRound() {
   for (let t = 0; t < 2000; t++) { const out = tryRound(); if (out) { lastKey = out[out.length - 1].key; return out; } }
@@ -181,9 +181,11 @@ function drawScale(g, it, x0, reading, hookLoad, revealed, hlAt, baseAt) {
   H.rect(x0 - TW, -8, 2 * TW, tubeBot + 8, { rx: 6, fill: '#eef6fb', 'fill-opacity': .55, stroke: '#5f7180', 'stroke-width': 2.5 }, g);
   H.rect(x0 + TW - 12, 0, 5, tubeBot - 10, { fill: '#fff', 'fill-opacity': .6 }, g);
   H.rect(x0 - TW - 6, tubeBot - 4, 2 * TW + 12, 18, { rx: 5, fill: s.col, stroke: '#333', 'stroke-width': 1.5 }, g);
-  // red pointer (a disc that fills the tube); its top edge is the reading line
-  H.rect(x0 - TW + 1, py, 2 * TW - 2, 16, { fill: '#e0312b', stroke: '#8f1712', 'stroke-width': 1 }, g);
-  H.line(x0 - TW + 1, py, x0 + TW - 1, py, { stroke: '#5a0b08', 'stroke-width': 1.6 }, g);
+  // red indicator: the thin line across the tube is the reading line
+  // V3: a thin red indicator centred on the reading line (no thick disc, so there is no 'top or bottom edge' question), plus a tab arrow
+  H.rect(x0 - TW + 1, py - 3, 2 * TW - 2, 6, { fill: '#e0312b', 'fill-opacity': .85 }, g);
+  H.line(x0 - TW + 1, py, x0 + TW - 1, py, { stroke: '#8f1712', 'stroke-width': 1.8 }, g);
+  H.el('path', { d: `M${x0 + TW + 2},${py} l14,-9 v18 z`, fill: '#e0312b', stroke: '#8f1712', 'stroke-width': 1 }, g);
   // scale printed across the tube: lines start at the left edge and run across to the pointer
   for (let v = 0; v <= s.cap; v += s.line) {
     const y = yOf(s, v), big = v % s.num === 0, mid = !big && s.mid && v % s.mid === 0;
@@ -319,13 +321,13 @@ function hint(a, w, it) {
     if (a === it.r + z) return `Subtract the zero error, don't add it.`;
   }
   const aR = LEVEL === 3 ? a + z : a;
-  if (Math.floor(aR / s.num) !== Math.floor(it.r / s.num)) return `Check the last number the top edge of the red pointer has passed (going down the scale, the numbers go up by ${nStr(s.num)} N).`;
-  return `The number is right. On this scale one line is ${nStr(s.num)} N ÷ ${sp} spaces = ${lv}. Count the lines from that number to the top edge of the pointer.${LEVEL === 3 ? ' Then subtract the zero error.' : ''}`;
+  if (Math.floor(aR / s.num) !== Math.floor(it.r / s.num)) return `Check the last number the red indicator line has passed (going down the scale, the numbers go up by ${nStr(s.num)} N).`;
+  return `The number is right. On this scale one line is ${nStr(s.num)} N ÷ ${sp} spaces = ${lv}. Count the lines from that number to the red indicator line.${LEVEL === 3 ? ' Then subtract the zero error.' : ''}`;
 }
 const format = it => fN(it.s, it.key) + ' N';
 function breakdown(it) {
   const s = it.s, sp = s.num / s.line, b = Math.floor(it.r / s.num) * s.num, d = (it.r - b) / s.line, lv = fN(s, s.line);
-  let t = `This ${nStr(s.cap)} N scale has numbers every ${nStr(s.num)} N with ${sp} spaces between them → one line is ${nStr(s.num)} ÷ ${sp} = ${lv} N. The top edge of the pointer is <span class="v">${d} line${d === 1 ? '' : 's'}</span> past <span class="m">${nStr(b)} N</span> → `;
+  let t = `This ${nStr(s.cap)} N scale has numbers every ${nStr(s.num)} N with ${sp} spaces between them → one line is ${nStr(s.num)} ÷ ${sp} = ${lv} N. The red indicator line is <span class="v">${d} line${d === 1 ? '' : 's'}</span> past <span class="m">${nStr(b)} N</span> → `;
   if (LEVEL < 3) return t + `<b>${nStr(b)} + ${d} × ${lv} = ${format(it)}</b>.`;
   const zl = it.z / s.line;
   return t + `reading ${nStr(b)} + ${d} × ${lv} = <b>${fN(s, it.r)} N</b>. With nothing hanging it reads ${zl} line${zl === 1 ? '' : 's'} past 0 = <b>${fN(s, it.z)} N</b> (the zero error). Force = <b>${fN(s, it.r)} − ${fN(s, it.z)} = ${format(it)}</b>.`;
