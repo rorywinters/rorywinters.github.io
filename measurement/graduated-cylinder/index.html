@@ -1,12 +1,13 @@
 <!DOCTYPE html>
-<!-- MEASUREMENT LAB - GRADUATED CYLINDER - V3 (levels) -->
+<!-- MEASUREMENT LAB - GRADUATED CYLINDER - V5 (levels) -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<title>Measurement Lab — Graduated cylinder (V3)</title>
+<title>Measurement Lab — Graduated cylinder (V5)</title>
 <link rel="stylesheet" href="../common/lab.css?v=5">
+<style>.fillMode #answer,.fillMode #unit,.fillMode #kpToggle,.fillMode #keypad{display:none!important}</style>
 </head>
 <body>
 <div class="top">
@@ -15,7 +16,7 @@
     <option value="../ruler/">Ruler · cm and inches (Gr 7–8)</option>
     <option value="../building-tape/">Building tape measure (Gr 7–8)</option>
     <option value="../sewing-tape/">Sewing tape measure (Gr 7–8)</option>
-    <option value="../graduated-cylinder/" selected>Graduated cylinder · Levels 1–4</option>
+    <option value="../graduated-cylinder/" selected>Graduated cylinder · Levels 1–5</option>
     <option value="../triple-beam-balance/">Triple beam balance · Levels 1–2</option>
     <option value="../ruler-9-10/">Ruler · mm and 1/16 in (Gr 9–10)</option>
     <option value="../building-tape-9-10/">Building tape · feet and inches (Gr 9–10)</option>
@@ -37,7 +38,8 @@
   </div>
   <div class="bar">
     <div class="group" id="views" role="group" aria-label="View"><span class="lbl">View</span></div>
-    <div class="group" role="group" aria-label="Level"><span class="lbl">Level</span><button data-level="1">1</button><button data-level="2">2</button><button data-level="3">3</button><button data-level="4">4</button></div>
+    <div class="group" role="group" aria-label="Level"><span class="lbl">Level</span><button data-level="1">1</button><button data-level="2">2</button><button data-level="3">3</button><button data-level="4">4</button><button data-level="5">5</button></div>
+    <div class="group hidden" role="group" aria-label="Fill" id="fillGroup"><span class="lbl">Fill</span><button data-f="-10">Pour out</button><button data-f="-1">Pipette: take out</button><button data-f="1">Pipette: add a drop</button><button data-f="10">Pour in</button></div>
 
   </div>
   <div class="card">
@@ -62,14 +64,15 @@
         <li><b>Work out what one small line is worth.</b> Take the gap between two numbers and divide by the number of spaces: 10 mL ÷ 5 spaces = 2 mL a line. Every cylinder size is different.</li>
         <li>Start at the last numbered line below the meniscus and count the small lines up to it: 60 mL + 3 lines × 2 mL = <b>66 mL</b>.</li>
         <li>Small cylinders (lines worth 0.2 or 0.5 mL) are read to one decimal place, even when it is .0 (for example 12.0 mL).</li>
-        <li><b>Levels:</b> 1 · 50 and 100 mL. 2 · 250, 500 and 1000 mL. 3 · 10 and 25 mL. 4 · any size and shape, and the size isn't printed for you. Score 8 or more with no hints to move up.</li>
+        <li>Real cylinders have a small label near the top, for example <b>100 mL : 1 mL</b> (holds 100 mL, each small line is 1 mL) and <b>Ex 20°C ±1 mL</b> (how accurate it is). Use it to check what one line is worth.</li>
+        <li><b>Levels:</b> 1 · 50 and 100 mL. 2 · 250, 500 and 1000 mL. 3 · 5, 10 and 25 mL. 4 · any size from 5 to 2000 mL, glass or plastic, black, amber or blue print, small print you have to look closely at, and some with a <b>double scale</b>: a second set of numbers that counts <em>down</em> from the top. Always read the numbers that count <b>up</b> from the bottom. Level 5 · you're given a volume: pour, then use the pipette to fill it exactly to that line. Score 8 or more with no hints to move up.</li>
       </ol>
     </details>
   </div>
 </main>
-<footer>V3 · Real school cylinder sizes: 10 mL (0.2 mL lines), 25 (0.5), 50 and 100 (1), 250 (2), 500 (5) and 1000 mL (10). Four levels; the first 10% of each cylinder has no lines, like real ones. The reading is never shown until you answer.</footer>
+<footer>V5 · Real school cylinder sizes from 5 mL (0.1 mL lines) to 2000 mL (20 mL lines), with the printed size and tolerance near the top. Levels 1–4 read the volume; Level 5 fills to a given volume with a pipette. The first 10% of each cylinder has no lines, like real ones. The reading is never shown until you answer.</footer>
 <script src="../common/session.js?v=3"></script>
-<script src="../common/lab.js?v=10"></script>
+<script src="../common/lab.js?v=11"></script>
 <script>
 // ==========================================================
 //  MEASUREMENT LAB - GRADUATED CYLINDER - V3 (levels)
@@ -86,98 +89,140 @@
 //           like real ones.
 //  Score 8+/10 with no hints and the next level is offered.
 //  V3 replaces the separate grade 7–8 and 9–10 cylinder pages.
+//  V4: looks like real cylinders: printed label near the top
+//  ("100 mL : 1 mL  Ex 20°C ±1 mL"), round flared glass foot, amber or
+//  black print (Level 4 also blue plastic), 5 mL (0.1 mL lines) added to
+//  Level 3 and 4, 2000 mL (20 mL lines) added to Level 4.
+//  V5: Level 4 adds worksheet-style cylinders (scale along the left wall,
+//  numbers outside) and odd scales (2, 10, 20 mL lines; a 20 mL size).
+//  Level 4 double scale: like Kimax cylinders, a second set of numbers on
+//  the left counts DOWN from the top; read the numbers that count UP.
+//  Level 5: FILL it. A target volume is given; pour, then use the
+//  pipette (one line a drop) to add or take out until it sits on the line.
 //  Volumes are kept in tenths of a mL inside the program.
 // ==========================================================
 // g = mL per small line, num = mL per number, mid = mL per medium line
-const SPEC = { 10: { g: 0.2, num: 1, mid: 0 }, 25: { g: 0.5, num: 5, mid: 1 }, 50: { g: 1, num: 5, mid: 0 }, 100: { g: 1, num: 10, mid: 5 },
-  250: { g: 2, num: 20, mid: 10 }, 500: { g: 5, num: 50, mid: 25 }, 1000: { g: 10, num: 100, mid: 50 } };
-const WIDTH = { 10: 84, 25: 100, 50: 118, 100: 132, 250: 170, 500: 205, 1000: 240 };
+const SPEC = { 5: { g: 0.1, num: 1, mid: 0.5 }, 10: { g: 0.2, num: 1, mid: 0 }, 25: { g: 0.5, num: 5, mid: 1 }, 50: { g: 1, num: 5, mid: 0 }, 100: { g: 1, num: 10, mid: 5 },
+  250: { g: 2, num: 20, mid: 10 }, 500: { g: 5, num: 50, mid: 25 }, 1000: { g: 10, num: 100, mid: 50 }, 2000: { g: 20, num: 200, mid: 100 } };
+// tolerance printed on each cylinder (class B, Fisher catalogue)
+const TOL = { 5: 0.1, 10: 0.2, 20: 0.2, 25: 0.5, 50: 0.5, 100: 1, 250: 2, 500: 4, 1000: 6, 2000: 12 };
+const WIDTH = { 5: 70, 10: 84, 20: 92, 25: 100, 50: 118, 100: 132, 250: 170, 500: 205, 1000: 240, 2000: 280 };
 const LEVELS = {
   1: { caps: [50, 100], name: 'Level 1 · 50 and 100 mL' },
   2: { caps: [250, 500, 1000], name: 'Level 2 · 250, 500 and 1000 mL' },
-  3: { caps: [10, 25], name: 'Level 3 · 10 and 25 mL' },
-  4: { caps: [10, 25, 50, 100, 250, 500, 1000], name: 'Level 4 · mixed sizes and shapes' },
+  3: { caps: [5, 10, 25], name: 'Level 3 · 5, 10 and 25 mL' },
+  4: { caps: [5, 10, 20, 25, 50, 100, 250, 500, 1000, 2000], name: 'Level 4 · mixed sizes and shapes' },
+  5: { caps: [10, 25, 50, 100, 250], name: 'Level 5 · fill to a volume with a pipette' },
 };
 const { H } = MLab;
-let LEVEL = Math.min(4, Math.max(1, parseInt(new URLSearchParams(location.search).get('level'), 10) || 1));
+let LEVEL = Math.min(5, Math.max(1, parseInt(new URLSearchParams(location.search).get('level'), 10) || 1));
 const LIQ = [
   ['Water (blue dye)', '#4f9fe0'], ['Salt water', '#a9d6f2'], ['Grape juice', '#6b2b6e'], ['Green dye water', '#4caf6a'],
   ['Vinegar', '#f2ecd0'], ['Lemonade', '#f2e27a'], ['Red dye water', '#d9534f'], ['Apple juice', '#e0a33c'],
   ['Tea', '#a86b32'], ['Sports drink', '#5bc0de'], ['Plain water', '#dceef8'], ['Cooking oil', '#e8c95a'],
 ];
-const dec = it => SPEC[it.cap].g < 1;   // small cylinders read to one decimal place
+// Level 4 odd scales (like worksheet diagrams): numbers and line steps that differ from the usual
+const ODD = { 20: { g: 1, num: 10, mid: 5 }, 50: { g: 2, num: 10, mid: 0 }, 100: { g: 2, num: 20, mid: 10 }, 250: { g: 10, num: 50, mid: 0 }, 500: { g: 10, num: 100, mid: 50 } };
+const SP = it => it.spec || SPEC[it.cap];
+const dec = it => (it.spec || SPEC[it.cap]).g < 1;   // small cylinders read to one decimal place
 function makeRound() {
   const L = LEVELS[LEVEL];
   return H.shuffle(LIQ.slice()).slice(0, 10).map(([name, colour], i) => {
-    const cap = L.caps[i % L.caps.length], g10 = Math.round(SPEC[cap].g * 10);
+    const cap = L.caps[i % L.caps.length];
+    const spec = LEVEL === 4 && ODD[cap] && (cap === 20 || Math.random() < .5) ? ODD[cap] : SPEC[cap];
+    const g10 = Math.round(spec.g * 10);
     const key = g10 * Math.round(H.rnd(cap * .12, cap * .95) * 10 / g10);     // tenths of a mL, always on a line
     const odd = LEVEL === 4;
-    const geo = { sp: odd ? Math.round(H.rnd(430, 680)) : 600, w: WIDTH[cap] * (odd ? H.rnd(.8, 1.2) : 1), plastic: odd && Math.random() < .45 };
+    const plastic = odd && Math.random() < .35;
+    const side = odd && !plastic && Math.random() < .4;                         // worksheet style: scale on the left wall
+    const dbl = odd && !side && Math.random() < .4;                             // double scale: a second set of numbers counting DOWN
+    const geo = { sp: odd ? Math.round(H.rnd(430, 680)) : 600, w: WIDTH[cap] * (odd ? H.rnd(.8, 1.2) : 1), plastic, side, dbl, ink: plastic ? '#1d4f91' : odd && !side && Math.random() < .5 ? '#b45309' : null };
+    if (LEVEL === 5) return { name, colour, cap, key, spec, geo, v: 0, ask: `fill it to <b>${dec({ spec }) ? (key / 10).toFixed(1) : key / 10} mL</b>: pour, then use the pipette, then press Check` };
     const ask = LEVEL === 4 ? 'volume: check which cylinder this is and what one line is worth (bottom of the meniscus)'
       : `volume in a ${cap} mL cylinder, ${dec({ cap }) ? 'to one decimal place' : 'to the nearest mL'} (bottom of the meniscus)`;
-    return { name, colour, cap, key, geo, ask };
+    return { name, colour, cap, key, spec, geo, ask };
   }).sort(() => Math.random() - .5);
 }
 const Y = (it, v) => -v * it.geo.sp / it.cap;
+const level5Box = it => LEVEL === 5 ? it.v : it.key;
 function draw(g, it, revealed) {
-  const W = it.geo.w, X0 = -W / 2, top = Y(it, it.cap) - 70, k = it.geo.sp / it.cap, sp = SPEC[it.cap];
+  const W = it.geo.w, X0 = -W / 2, top = Y(it, it.cap) - 70, k = it.geo.sp / it.cap, sp = SP(it);
   const g10 = Math.round(sp.g * 10), n10 = sp.num * 10, m10 = sp.mid * 10;
-  const ink = it.geo.plastic ? '#1d4f91' : null;        // plastic cylinders: blue printed scale
+  const ink = it.geo.ink;                               // printed scale colour: black, amber, or blue on plastic
   const defs = H.el('defs', {}, g);
   H.grad(defs, 'glass', it.geo.plastic ? [[0, '#d9e3ea'], [.5, '#f6f9fb'], [1, '#d3dee6']] : [[0, '#cfdde6'], [.15, '#f7fbfd'], [.5, '#ffffff'], [.85, '#eaf2f7'], [1, '#c3d3de']], 1, 0);
   // base and tube (plastic: blue hexagon-style base)
   if (it.geo.plastic) H.el('path', { d: `M${X0 - 60},40 L${-X0 + 60},40 L${-X0 + 75},26 L${-X0 + 48},12 L${X0 - 48},12 L${X0 - 75},26 Z`, fill: '#2f6fb3', stroke: '#1d4f91', 'stroke-width': 2 }, g);
-  else H.el('path', { d: `M${X0 - 70},40 L${-X0 + 70},40 L${-X0 + 40},12 L${X0 - 40},12 Z`, fill: '#cdd9e1', stroke: '#6d8392', 'stroke-width': 2 }, g);
+  else { H.el('path', { d: `M${X0 - 4},12 Q${X0 - 6},30 ${X0 - 70},34 Q${X0 - 82},40 ${X0 - 70},44 L${-X0 + 70},44 Q${-X0 + 82},40 ${-X0 + 70},34 Q${-X0 + 6},30 ${-X0 + 4},12 Z`, fill: '#e6eef3', stroke: '#8fa3b1', 'stroke-width': 2, opacity: .95 }, g);
+    H.el('ellipse', { cx: 0, cy: 34, rx: -X0 + 52, ry: 5, fill: 'none', stroke: '#b5c5d0', 'stroke-width': 1.5 }, g); }   // round flared glass foot
   H.rect(X0, top, W, -top + 12, { fill: 'url(#glass)', stroke: '#6d8392', 'stroke-width': 2.5 }, g);
   H.el('path', { d: `M${-X0 - 4},${top} L${-X0 + 16},${top - 14} L${-X0 + 16},${top + 4}`, fill: 'none', stroke: '#6d8392', 'stroke-width': 2.5 }, g);   // spout
   // liquid with a concave meniscus (lowest in the middle)
-  const yv = Y(it, it.key / 10), m = Math.max(7, Math.min(16, 1.3 * k, W * .12));
-  H.el('path', { d: `M${X0 + 2},${yv - m} Q${X0 + 8},${yv} 0,${yv} Q${-X0 - 8},${yv} ${-X0 - 2},${yv - m} L${-X0 - 2},10 L${X0 + 2},10 Z`, fill: it.colour, opacity: .78 }, g);
-  H.el('path', { d: `M${X0 + 2},${yv - m} Q${X0 + 8},${yv} 0,${yv} Q${-X0 - 8},${yv} ${-X0 - 2},${yv - m}`, fill: 'none', stroke: '#1d2b36', 'stroke-width': 1.6, opacity: .7 }, g);
+  const lv = LEVEL === 5 ? it.v : it.key, yv = Y(it, lv / 10), m = Math.max(7, Math.min(16, 1.3 * k, W * .12));
+  if (lv > 0) { H.el('path', { d: `M${X0 + 2},${yv - m} Q${X0 + 8},${yv} 0,${yv} Q${-X0 - 8},${yv} ${-X0 - 2},${yv - m} L${-X0 - 2},10 L${X0 + 2},10 Z`, fill: it.colour, opacity: .78 }, g);
+  H.el('path', { d: `M${X0 + 2},${yv - m} Q${X0 + 8},${yv} 0,${yv} Q${-X0 - 8},${yv} ${-X0 - 2},${yv - m}`, fill: 'none', stroke: '#1d2b36', 'stroke-width': 1.6, opacity: .7 }, g); }
   // graduations on the FRONT of the glass, centred so they cross the bottom of the meniscus;
   // numbers to the right of the long lines. No lines in the first 10% (like real cylinders).
   const first = Math.ceil(it.cap / 10 * 10 / g10) * g10;
   for (let t = first; t <= it.cap * 10; t += g10) {
     const y = Y(it, t / 10), big = t % n10 === 0, mid = !big && m10 && t % m10 === 0;
-    const L = big ? 56 : mid ? 36 : 20;
     const cls = revealed ? (t === it.key ? 'hl' : t === Math.floor(it.key / n10) * n10 ? 'hl0' : '') : '';
-    H.line(-L / 2, y, L / 2, y, { stroke: '#fff', 'stroke-width': big ? 3.4 : 2.6, opacity: .4 }, g);   // white edge
-    H.line(-L / 2, y, L / 2, y, Object.assign({ class: 'tick ' + cls, 'stroke-width': big ? 1.8 : 1.1 }, ink && !cls ? { style: `stroke:${ink}` } : {}), g);
-    if (big) H.txt(L / 2 + 6, y + 6, String(t / 10), { 'font-size': 16, 'font-weight': 700, fill: ink || '#1b2a35', stroke: '#fff', 'stroke-width': 3, 'paint-order': 'stroke', 'stroke-linejoin': 'round' }, g);
+    // front style: lines centred on the glass; side style (worksheet): lines from the left wall to past the middle
+    const L = it.geo.side ? W * (big ? .58 : mid ? .5 : .44) : big ? 56 : mid ? 36 : 20;
+    const x1 = it.geo.side ? X0 + 2 : -L / 2, x2 = x1 + L;
+    H.line(x1, y, x2, y, { stroke: '#fff', 'stroke-width': big ? 3.4 : 2.6, opacity: .4 }, g);   // white edge
+    H.line(x1, y, x2, y, Object.assign({ class: 'tick ' + cls, 'stroke-width': big ? 1.8 : 1.1 }, ink && !cls ? { style: `stroke:${ink}` } : {}), g);
+    if (big && it.geo.dbl && t < it.cap * 10) H.txt(x1 - 6, y + 5, String((it.cap * 10 - t) / 10), { 'font-size': 12, 'font-style': 'italic', 'text-anchor': 'end', fill: ink || '#1b2a35', stroke: '#fff', 'stroke-width': 3, 'paint-order': 'stroke' }, g);   // reversed numbers (count down)
+    if (big && it.geo.side) H.txt(X0 - 8, y + 6, String(t / 10), { 'font-size': 16, 'font-weight': 700, 'text-anchor': 'end', fill: '#1b2a35' }, g);
+    else if (big) H.txt(x2 + 6, y + 6, String(t / 10), { 'font-size': 16, 'font-weight': 700, fill: ink || '#1b2a35', stroke: '#fff', 'stroke-width': 3, 'paint-order': 'stroke', 'stroke-linejoin': 'round' }, g);
   }
-  H.txt(-X0 - 8, top + 34, 'mL', { 'font-size': 15, 'text-anchor': 'end', fill: ink || '#31424e' }, g);
-  if (LEVEL !== 4) H.txt(-X0 - 8, top + 52, it.cap + ' mL', { 'font-size': 12, 'text-anchor': 'end', fill: '#5a6b78' }, g);
-  if (revealed) H.line(X0 - 30, yv, -X0 + 30, yv, { stroke: '#c2410c', 'stroke-width': 1.6, 'stroke-dasharray': '4 3' }, g);
+  // printed label near the top, like real cylinders: capacity : one line, and the tolerance
+  const lc = ink || '#9a3412', fs = LEVEL === 4 ? 9 : 12;
+  if (!it.geo.side) H.txt(0, top + 26, `${it.cap} mL : ${sp.g} mL`, { 'font-size': fs + 2, 'font-weight': 700, 'text-anchor': 'middle', fill: lc }, g);
+  if (!it.geo.side) H.txt(0, top + 26 + fs + 3, `Ex 20°C ±${TOL[it.cap]} mL`, { 'font-size': fs, 'text-anchor': 'middle', fill: lc }, g);
+  if (LEVEL === 5) {    // pipette held above the opening
+    const px = X0 + W * .3, py = top - 30;
+    H.el('ellipse', { cx: px, cy: py - 120, rx: 16, ry: 22, fill: '#d33b3b', stroke: '#8c1f1f', 'stroke-width': 1.5 }, g);
+    H.rect(px - 5, py - 100, 10, 110, { fill: '#e9f3f8', stroke: '#8fa3b1', 'stroke-width': 1.5 }, g);
+    H.el('path', { d: `M${px - 5},${py + 10} L${px},${py + 30} L${px + 5},${py + 10} Z`, fill: '#e9f3f8', stroke: '#8fa3b1', 'stroke-width': 1.5 }, g);
+  }
+  const ry = Y(it, it.key / 10);
+  if (revealed) H.line(X0 - 30, ry, -X0 + 30, ry, { stroke: '#c2410c', 'stroke-width': 1.6, 'stroke-dasharray': '4 3' }, g);
   if (revealed) { const ex = -X0 + 46;     // eye-level marker
     H.el('path', { d: `M${ex - 16},${yv} Q${ex},${yv - 12} ${ex + 16},${yv} Q${ex},${yv + 12} ${ex - 16},${yv} Z`, fill: '#fff', stroke: '#1d2b36', 'stroke-width': 1.6 }, g);
     H.el('circle', { cx: ex - 2, cy: yv, r: 5, fill: '#1d2b36' }, g); }
 }
 function parse(raw, it) {
+  if (LEVEL === 5) return it.v ? { key: it.v } : { err: 'Fill it first: use Pour in, then the pipette.' };          // Level 5: the answer is how full it is
   if (raw.includes('/')) return H.fracAnswer(raw, 10);
   if (!/^\d+(\.\d)?$/.test(raw)) return { err: dec(it) ? 'Use digits and one decimal place, for example 7.4' : 'Use digits only, for example 36' };
   return { key: Math.round(Number(raw) * 10) };
 }
 function hint(a, w, it) {
-  const sp = SPEC[it.cap], n = sp.num, g10 = Math.round(sp.g * 10);
+  const sp = SP(it), n = sp.num, g10 = Math.round(sp.g * 10);
+  if (LEVEL === 5) return a > w ? 'Too full: take some out with the pipette (one line a drop).' : 'Not full enough: add more. Pour gets you close; the pipette adds one line a drop.';
+  if (it.geo.dbl && Math.abs(a - (it.cap * 10 - w)) <= g10) return 'This cylinder has two sets of numbers. The slanted ones on the left count DOWN from the top: read the numbers that count UP from the bottom.';
   if (a > w && a - w <= 2 * g10) return 'Read at the bottom of the curved surface (the meniscus), not where the liquid climbs the glass.';
   if (Math.floor(a / (n * 10)) !== Math.floor(w / (n * 10))) return `Check the last numbered line below the bottom of the meniscus. On this cylinder the numbers go up by ${n} mL.`;
   return sp.g === 1 ? 'The numbered line is right. Count the 1 mL lines up from it to the bottom of the meniscus.'
     : 'The numbered line is right. Work out what ONE small line is worth (the gap between two numbers ÷ the number of spaces), then count up to the bottom of the meniscus.';
 }
-const format = it => dec(it) ? (it.key / 10).toFixed(1) + ' mL' : it.key / 10 + ' mL';
+const format = it => LEVEL === 5 ? 'filled to ' + (dec(it) ? (it.key / 10).toFixed(1) : it.key / 10) + ' mL' : dec(it) ? (it.key / 10).toFixed(1) + ' mL' : it.key / 10 + ' mL';
 function breakdown(it) {
-  const sp = SPEC[it.cap], n10 = sp.num * 10, g10 = Math.round(sp.g * 10), base = Math.floor(it.key / n10) * n10, d = (it.key - base) / g10;
+  const sp = SP(it), n10 = sp.num * 10, g10 = Math.round(sp.g * 10), base = Math.floor(it.key / n10) * n10, d = (it.key - base) / g10;
   const show = t => dec(it) ? (t / 10).toFixed(1) : String(t / 10);
   const spaces = Math.round(sp.num / sp.g);
   return `This is a ${it.cap} mL cylinder: numbers every ${sp.num} mL, with ${spaces} spaces between them, so one small line is ${sp.num} ÷ ${spaces} = ${sp.g} mL. ` +
     `The bottom of the meniscus is <span class="v">${d} line${d === 1 ? '' : 's'}</span> above <span class="m">${base / 10} mL</span> → <b>${base / 10} + ${d} × ${sp.g} = ${show(it.key)} mL</b>.`;
 }
 const views = [
-  { id: 'whole', label: 'Whole cylinder', short: 'Whole', home: true, box: it => [-280, Y(it, it.cap) - 110, 280, 60] },
-  { id: 'eye', label: 'Eye level at the meniscus', short: 'Eye level', read: true, box: (it, n) => { const y = Y(it, it.key / 10), h = n ? 120 : 150, X0 = -it.geo.w / 2; return [X0 - 50, y - h / 2, -X0 + 50, y + h / 2]; } },
+  { id: 'whole', label: 'Whole cylinder', short: 'Whole', home: true, box: it => [-300, Y(it, it.cap) - (LEVEL === 5 ? 280 : 110), 300, 60] },
+  { id: 'eye', label: 'Eye level at the meniscus', short: 'Eye level', read: true, box: (it, n) => { const y = Y(it, level5Box(it) / 10), h = n ? 120 : 150, X0 = -it.geo.w / 2; return [X0 - 50, y - h / 2, -X0 + 50, y + h / 2]; } },
 ];
 function showLevel() {
   document.getElementById('gradeChip').textContent = 'Level ' + LEVEL;
+  document.getElementById('fillGroup').classList.toggle('hidden', LEVEL !== 5);
+  document.body.classList.toggle('fillMode', LEVEL === 5);
   document.querySelectorAll('[data-level]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.level === LEVEL)));
   window.MLabToolSuffix = LEVELS[LEVEL].name;     // shown on My work and the certificate
 }
@@ -188,19 +233,24 @@ function setLevel(n) {
   API.newRound();
 }
 showLevel();
-MLab.start({ views, makeRound, draw, parse, hint, format, breakdown,
+MLab.start({ views, makeRound, noInput: () => LEVEL === 5, draw, parse, hint, format, breakdown,
   unit: () => 'mL', keys: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '.', '⌫'],
   setup(api) {
     API = api;
     document.querySelectorAll('[data-level]').forEach(b => b.onclick = () => setLevel(+b.dataset.level));
+    document.querySelectorAll('#fillGroup [data-f]').forEach(b => b.onclick = () => {     // pour = 10 lines, pipette = 1 line a drop
+      const it = api.cur(); if (it.state !== 'todo') return;
+      const g10 = Math.round(SP(it).g * 10);
+      it.v = Math.max(0, Math.min(it.cap * 10, it.v + Number(b.dataset.f) * g10)); api.redraw();
+    });
   },
   roundDone(items, el) {      // 8 or more with no hints: offer the next level
     const score = items.reduce((s, it) => s + it.points, 0), hints = items.some(it => it.hinted);
-    if (LEVEL < 4 && score >= 8 && !hints && !el.querySelector('.nextLevel')) {
+    if (LEVEL < 5 && score >= 8 && !hints && !el.querySelector('.nextLevel')) {
       const b = document.createElement('button'); b.className = 'nextLevel'; b.textContent = `Go to Level ${LEVEL + 1} ▶`;
       b.style.cssText = 'background:#16a34a;border-color:#15803d;color:#fff;font-weight:700;margin-left:6px';
       b.onclick = () => setLevel(LEVEL + 1); el.append(b);
-    } else if (LEVEL < 4 && !el.querySelector('.nextLevel')) {
+    } else if (LEVEL < 5 && !el.querySelector('.nextLevel')) {
       const sp = document.createElement('span'); sp.className = 'nextLevel'; sp.textContent = ' Score 8 or more with no hints to unlock the next level.'; el.append(sp);
     }
   },
