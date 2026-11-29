@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- MEASUREMENT LAB - TRIPLE BEAM BALANCE - V2 -->
+<!-- MEASUREMENT LAB - TRIPLE BEAM BALANCE - V3 (levels) -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<title>Measurement Lab — Triple beam balance (V2)</title>
+<title>Measurement Lab — Triple beam balance (V3)</title>
 <link rel="stylesheet" href="../common/lab.css?v=5">
 <style>
 .riders{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
@@ -24,7 +24,7 @@
     <option value="../building-tape/">Building tape measure (Gr 7–8)</option>
     <option value="../sewing-tape/">Sewing tape measure (Gr 7–8)</option>
     <option value="../graduated-cylinder/">Graduated cylinder · Levels 1–4</option>
-    <option value="../triple-beam-balance/" selected>Triple beam balance (Gr 7–8)</option>
+    <option value="../triple-beam-balance/" selected>Triple beam balance · Levels 1–2</option>
     <option value="../ruler-9-10/">Ruler · mm and 1/16 in (Gr 9–10)</option>
     <option value="../building-tape-9-10/">Building tape · feet and inches (Gr 9–10)</option>
     <option value="../sewing-tape-9-10/">Sewing tape · inches (Gr 9–10)</option>
@@ -34,7 +34,7 @@
     <option disabled>Micrometer (coming soon)</option>
   </select>
   <select id="objectSel" aria-label="Object to measure"></select>
-  <span class="chip" id="gradeChip">Grade 7–8</span>
+  <span class="chip" id="gradeChip">Level 1</span>
   <span class="spacer"></span>
   <span class="chip" id="scoreChip">Score 0 / 10</span>
 </div>
@@ -46,8 +46,10 @@
   </div>
   <div class="bar">
     <div class="group" id="views" role="group" aria-label="View"><span class="lbl">View</span></div>
+    <div class="group" role="group" aria-label="Level"><span class="lbl">Level</span><button data-level="1">1</button><button data-level="2">2</button></div>
   </div>
   <div class="bar riders" id="riders">
+    <div class="group" role="group" aria-label="Hang-on weights" id="hangGroup"><span class="bl">Hanger</span><button data-w="a" aria-pressed="false">1000 g</button><button data-w="b" aria-pressed="false">1000 g</button><button data-w="c" aria-pressed="false">500 g</button></div>
     <div class="group" role="group" aria-label="Back beam rider, 10 gram steps"><span class="bl">Back · 0–100 g</span><button data-r="t" data-d="-1" aria-label="back rider left">◀</button><button data-r="t" data-d="1" aria-label="back rider right">▶</button></div>
     <div class="group" role="group" aria-label="Middle beam rider, 100 gram steps"><span class="bl">Middle · 0–500 g</span><button data-r="h" data-d="-1" aria-label="middle rider left">◀</button><button data-r="h" data-d="1" aria-label="middle rider right">▶</button></div>
     <div class="group" role="group" aria-label="1 gram rider"><span class="bl">Front · 0–10 g</span><button data-r="o" data-d="-10" aria-label="1 gram rider left 1 gram">◀◀</button><button data-r="o" data-d="-1" aria-label="1 gram rider left 0.1 gram">◀</button><button data-r="o" data-d="1" aria-label="1 gram rider right 0.1 gram">▶</button><button data-r="o" data-d="10" aria-label="1 gram rider right 1 gram">▶▶</button></div>
@@ -74,18 +76,23 @@
         <li>Start with the biggest rider, on the <b>middle beam</b> (0–500 g, 100 g notches). Move it right one notch at a time. If the pointer drops below 0, it's too far: go back one notch.</li>
         <li>Do the same with the rider on the <b>back beam</b> (0–100 g, 10 g notches).</li>
         <li>Slide the thin rider on the <b>front beam</b> (0–10 g) (◀◀ ▶▶ move 1 g, ◀ ▶ move 0.1 g) until the pointer is right on 0 (<em>Pointer</em> view). The chip says <b>Balanced</b>.</li>
+        <li><b>Level 2 (heavy objects):</b> if the pointer stays up even with every rider at the far right, hang weights on the <b>hanger</b> at the right end (1000 g, 1000 g, 500 g). Add the biggest first and take it off if the pointer drops below 0. Then balance with the riders and add the hanger weights to your total.</li>
         <li>Add the three beams: middle + back + front. Read the front beam where the line on its rider sits (<em>1 g beam</em> view): each small line is 0.1 g. Example: 300 + 40 + 6.7 = <b>346.7 g</b>.</li>
       </ol>
     </details>
   </div>
 </main>
-<footer>V2 · Triple beam balance, 0–610 g (500 g + 100 g + 10 g beams). Grade 7–8: balance it, then read to 0.1 g. Matches Manitoba Grade 7–8 science (SCI.7.C.2, SCI.8.C.2: balance, mass in g and kg). The reading is never shown until you answer.</footer>
+<footer>V3 · Level 1: 0–610 g on the beams. Level 2: heavier objects up to 2610 g, using the hang-on weights (1000 g, 1000 g, 500 g) like a 2610 g school balance. · Triple beam balance, 0–610 g (500 g + 100 g + 10 g beams). Grade 7–8: balance it, then read to 0.1 g. Matches Manitoba Grade 7–8 science (SCI.7.C.2, SCI.8.C.2: balance, mass in g and kg). The reading is never shown until you answer.</footer>
 <script src="../common/session.js?v=3"></script>
 <script src="../common/lab.js?v=10"></script>
 <script>window.ML_LEVEL = '7-8';</script>
 <script>
 // ==========================================================
-//  MEASUREMENT LAB - TRIPLE BEAM BALANCE - V2, grade 7–8
+//  MEASUREMENT LAB - TRIPLE BEAM BALANCE - V3 (levels)
+//  Level 1: objects up to 600 g, beams only (0–610 g).
+//  Level 2: objects 650–2600 g: hang-on weights (1000, 1000, 500 g)
+//  go on the hanger at the right end, like a 2610 g school balance.
+//  8+/10 with no hints on Level 1 offers Level 2.
 //  V2: redrawn to look like a real school balance: pan on top,
 //  back 0–100 g / middle 0–500 g / front 0–10 g beams.
 //  Three beams: 100 g notches (0–500 g), 10 g notches (0–100 g),
@@ -115,11 +122,26 @@ const OBJ = [
   { name: 'Bag of rice', min: 380, max: 600, draw: (g, c) => H.el('path', { d: `M${c - 58},-2 L${c - 50},-86 L${c + 50},-86 L${c + 58},-2 Z`, fill: '#f3ecd8', stroke: '#a89a72', 'stroke-width': 2 }, g) },
   { name: 'Calculator', min: 80, max: 125, draw: (g, c) => { H.rect(c - 34, -20, 68, 18, { fill: '#3b4650', stroke: '#1d252b', 'stroke-width': 2, rx: 3 }, g); H.rect(c - 26, -18, 52, 6, { fill: '#b9d3a6' }, g); } },
 ];
+let LEVEL = Math.min(2, Math.max(1, parseInt(new URLSearchParams(location.search).get('level'), 10) || 1));
+const HEAVY = [   // Level 2 objects (grams)
+  { name: 'Brick', min: 1800, max: 2500, draw: (g, c) => { H.rect(c - 60, -48, 120, 46, { fill: '#b5533c', stroke: '#6e2e1f', 'stroke-width': 2 }, g); } },
+  { name: 'Bag of flour', min: 950, max: 1050, draw: (g, c) => H.el('path', { d: `M${c - 52},-2 L${c - 46},-96 L${c + 46},-96 L${c + 52},-2 Z`, fill: '#f6f1e4', stroke: '#a89a72', 'stroke-width': 2 }, g) },
+  { name: 'Jug of water', min: 1100, max: 2100, draw: (g, c) => { H.rect(c - 40, -110, 80, 108, { fill: '#e7f3fa', stroke: '#6d8392', 'stroke-width': 2, rx: 10 }, g); H.rect(c - 38, -80, 76, 77, { fill: '#7fb8e6', opacity: .8 }, g); } },
+  { name: 'Steel block', min: 1500, max: 2600, draw: (g, c) => H.rect(c - 44, -40, 88, 38, { fill: '#9aa4ad', stroke: '#4c565e', 'stroke-width': 2 }, g) },
+  { name: 'Textbook', min: 900, max: 1600, draw: (g, c) => H.rect(c - 62, -30, 124, 28, { fill: '#2f6fb3', stroke: '#1d4f91', 'stroke-width': 2, rx: 2 }, g) },
+  { name: 'Large rock', min: 700, max: 2400, draw: (g, c) => H.el('path', { d: `M${c - 66},-2 Q${c - 74},-60 ${c - 22},-80 Q${c + 40},-92 ${c + 68},-44 Q${c + 76},-8 ${c + 38},-2 Z`, fill: '#8d8a84', stroke: '#4d4a45', 'stroke-width': 2 }, g) },
+  { name: 'Bag of sugar', min: 1900, max: 2050, draw: (g, c) => H.el('path', { d: `M${c - 50},-2 L${c - 44},-92 L${c + 44},-92 L${c + 50},-2 Z`, fill: '#ffffff', stroke: '#9aa3a9', 'stroke-width': 2 }, g) },
+  { name: 'Dumbbell', min: 650, max: 2300, draw: (g, c) => { H.rect(c - 70, -40, 22, 38, { fill: '#2b3238', rx: 4 }, g); H.rect(c + 48, -40, 22, 38, { fill: '#2b3238', rx: 4 }, g); H.rect(c - 48, -26, 96, 10, { fill: '#9aa4ad' }, g); } },
+  { name: 'Can of paint', min: 1000, max: 1500, draw: (g, c) => { H.rect(c - 42, -76, 84, 74, { fill: '#c9cdd2', stroke: '#5c6a74', 'stroke-width': 2 }, g); H.rect(c - 42, -56, 84, 30, { fill: '#e2a33c' }, g); } },
+  { name: 'Bowling pin', min: 1400, max: 1600, draw: (g, c) => H.el('path', { d: `M${c - 16},-2 Q${c - 34},-40 ${c - 12},-70 Q${c - 22},-96 ${c},-104 Q${c + 22},-96 ${c + 12},-70 Q${c + 34},-40 ${c + 16},-2 Z`, fill: '#ffffff', stroke: '#9aa3a9', 'stroke-width': 2 }, g) },
+];
 function makeRound() {
-  return H.shuffle(OBJ.slice()).map(o => ({ name: o.name, o, key: Math.round(H.rnd(o.min, o.max) * 10),   // tenths of a gram
-    r: { h: 0, t: 0, o: 0 }, ask: 'mass in grams, to 0.1 g (balance it first)' }));
+  const list = LEVEL === 2 ? HEAVY : OBJ;
+  return H.shuffle(list.slice()).map(o => ({ name: o.name, o, key: Math.round(H.rnd(o.min, o.max) * 10),   // tenths of a gram
+    r: { h: 0, t: 0, o: 0 }, w: { a: 0, b: 0, c: 0 }, ask: LEVEL === 2 ? 'mass in grams, to 0.1 g (use the hanger weights, then balance it)' : 'mass in grams, to 0.1 g (balance it first)' }));
 }
-const riderTenths = it => it.r.h * 1000 + it.r.t * 100 + it.r.o;   // h: 0–5 hundreds, t: 0–10 tens, o: 0–100 tenths
+const hangTenths = it => (it.w.a + it.w.b) * 10000 + it.w.c * 5000;   // hang-on weights, tenths of a gram
+const riderTenths = it => hangTenths(it) + it.r.h * 1000 + it.r.t * 100 + it.r.o;   // hanger + h: 0–5 hundreds, t: 0–10 tens, o: 0–100 tenths
 const balanced = it => riderTenths(it) === it.key;
 function tilt(it) {                       // degrees; + = pointer up (pan heavier than the riders)
   const d = (it.key - riderTenths(it)) / 10;
@@ -132,10 +154,10 @@ function beamBar(g, y) {                          // black frame with a white pr
 function draw(g, it, revealed) {
   const th = tilt(it);
   // ---- base (does not move) ----
-  H.el('path', { d: 'M-420,170 L1290,170 L1290,140 L1240,130 L1240,-150 L1120,-150 L1120,110 L-150,110 L-150,10 L-330,10 L-390,140 L-420,150 Z', fill: BLUE, stroke: BLUE_D, 'stroke-width': 2, 'stroke-linejoin': 'round' }, g);
+  H.el('path', { d: 'M-420,170 L1290,170 L1290,140 L1240,130 L1240,-150 L1155,-150 L1155,110 L-150,110 L-150,10 L-330,10 L-390,140 L-420,150 Z', fill: BLUE, stroke: BLUE_D, 'stroke-width': 2, 'stroke-linejoin': 'round' }, g);
   H.rect(-300, 50, 110, 40, { fill: '#fff', stroke: '#555', rx: 3 }, g);
   H.txt(-245, 70, 'TRIPLE BEAM', { 'font-size': 10, 'font-weight': 700, 'text-anchor': 'middle', fill: '#222' }, g);
-  H.txt(-245, 83, 'max 610 g · d 0.1 g', { 'font-size': 9, 'text-anchor': 'middle', fill: '#444' }, g);
+  H.txt(-245, 83, (LEVEL === 2 ? 'max 2610 g' : 'max 610 g') + ' · d 0.1 g', { 'font-size': 9, 'text-anchor': 'middle', fill: '#444' }, g);
   // 0 plate on the tower
   H.rect(PX + 10, PIV.y - 48, 44, 96, { fill: '#f7f9fa', stroke: '#1f2326', 'stroke-width': 1.5 }, g);
   for (let k = -4; k <= 4; k++) H.line(PX + 10, PIV.y + k * 10, PX + (k ? 26 : 44), PIV.y + k * 10, { 'stroke-width': k ? 1 : 2.6 }, g);
@@ -176,6 +198,18 @@ function draw(g, it, revealed) {
     H.line(x, BY.o + 5, x, BY.o + 5 + L, { class: 'tick ' + cls, 'stroke-width': k % 10 ? .9 : 1.4 }, bg);
     if (k % 10 === 0) H.txt(x, BY.o + 29, String(k / 10) + (k === 100 ? ' g' : ''), { 'font-size': 11, 'text-anchor': 'middle' }, bg);
   }
+  // hanger (hanging point) near the right end of the arm; Level 2 only
+  if (LEVEL === 2) {
+    const hx0 = SX + SW + 68;
+    H.line(hx0, PIV.y + 7, hx0, PIV.y + 26, { stroke: '#4c565e', 'stroke-width': 3 }, bg);
+    H.rect(hx0 - 14, PIV.y + 24, 28, 5, { fill: '#4c565e' }, bg);
+    let y = PIV.y + 29;
+    [['a', 1000], ['b', 1000], ['c', 500]].forEach(([k, m]) => { if (!it.w[k]) return;
+      const h = m === 1000 ? 28 : 21, w = m === 1000 ? 40 : 32;
+      H.rect(hx0 - w / 2, y, w, h, { fill: '#d8c9a3', stroke: '#8a7a52', 'stroke-width': 1.5, rx: 6 }, bg);
+      H.txt(hx0, y + h / 2 + 4, m + ' g', { 'font-size': 9, 'font-weight': 700, 'text-anchor': 'middle', fill: '#4a3f22' }, bg);
+      y += h + 2; });
+  }
   // riders: back = small block with a V; middle = block with a V and a weight hanging below; front = thin sliding clip
   const vx = tx(it.r.t * 10);
   H.rect(vx - 20, BY.t - 16, 40, 18, { fill: BLUE, stroke: BLUE_D, 'stroke-width': 1.5, rx: 2 }, bg);
@@ -193,31 +227,48 @@ function parse(raw, it) {
   if (!/^\d+(\.\d)?$/.test(raw)) return { err: 'Use digits and one decimal place at most, for example 346.7' };
   return { key: Math.round(Number(raw) * 10) };
 }
-function hint(a, w) {
+function hint(a, w, it) {
+  if (LEVEL === 2 && Math.floor(a / 5000) !== Math.floor(w / 5000)) return 'Check the hanger: add up the weights you hung on (1000 g, 1000 g, 500 g), then add the beams.';
   if (Math.floor(a / 1000) !== Math.floor(w / 1000)) return 'Check the middle beam (0–500 g): which notch is its rider in?';
   if (Math.floor(a / 100) !== Math.floor(w / 100)) return 'The hundreds are right. Check the back beam (0–100 g): which notch is its rider in?';
   return 'Hundreds and tens are right. On the front beam, find the last number left of the rider\'s line, then count the 0.1 g lines up to it.';
 }
 const format = it => (it.key / 10).toFixed(1) + ' g';
 function breakdown(it) {
+  const hang = hangTenths(it) / 10, rest = it.key - Math.round(hang * 10);
+  if (LEVEL === 2) { const h2 = Math.floor(rest / 1000) * 100, t2 = Math.floor(rest % 1000 / 100) * 10, o2 = (rest % 100) / 10;
+    return `Hanger weights <span class="m">${hang} g</span> + middle beam <span class="m">${h2} g</span> + back beam <span class="m">${t2} g</span> + front beam <span class="v">${o2.toFixed(1)} g</span> → <b>${hang} + ${h2} + ${t2} + ${o2.toFixed(1)} = ${(it.key / 10).toFixed(1)} g</b>.`; }
   const h = Math.floor(it.key / 1000) * 100, t = Math.floor(it.key % 1000 / 100) * 10, o = (it.key % 100) / 10;
   return `Middle beam <span class="m">${h} g</span> + back beam <span class="m">${t} g</span> + front beam <span class="v">${o.toFixed(1)} g</span> → <b>${h} + ${t} + ${o.toFixed(1)} = ${(it.key / 10).toFixed(1)} g</b>.`;
 }
 const views = [
-  { id: 'whole', label: 'Whole balance', short: 'Whole', home: true, box: () => [-430, -260, 1300, 185] },
+  { id: 'whole', label: 'Whole balance', short: 'Whole', home: true, box: () => [-430, -260, 1300, 200] },
   { id: 'beams', label: 'All three beams', short: 'Beams', box: () => [SX - 80, -205, SX + SW + 60, -20] },
   { id: 'pointer', label: 'Pointer', short: 'Pointer', box: () => [PX - 90, PIV.y - 75, PX + 80, PIV.y + 75] },
   { id: 'one', label: '1 g beam', short: '1 g beam', read: true, box: (it, n) => { const x = SX + it.r.o / 100 * SW, w = n ? 200 : 300; return [x - w / 2, BY.o - 30, x + w / 2, BY.o + BH + 6]; } },
 ];
 let API;
 function status() {
+  if (API && document.getElementById('hangGroup')) wState();
   const it = API.cur(), ok = balanced(it), c = document.getElementById('balChip');
   c.textContent = ok ? '✓ Balanced' : 'Not balanced'; c.className = 'status ' + (ok ? 'ok' : 'no');
 }
 MLab.start({ views, makeRound, draw: (g, it, rev) => { draw(g, it, rev); if (API) status(); }, parse, hint, format, breakdown,
   unit: () => 'g', inputmode: 'decimal',
+  roundDone(items, el) {      // 8 or more with no hints on Level 1: offer Level 2
+    const score = items.reduce((s, it) => s + it.points, 0), hints = items.some(it => it.hinted);
+    if (el.querySelector('.nextLevel') || LEVEL >= 2) return;
+    if (score >= 8 && !hints) { const b = document.createElement('button'); b.className = 'nextLevel'; b.textContent = 'Go to Level 2 ▶';
+      b.style.cssText = 'background:#16a34a;border-color:#15803d;color:#fff;font-weight:700;margin-left:6px'; b.onclick = () => setLevel(2); el.append(b); }
+    else { const sp = document.createElement('span'); sp.className = 'nextLevel'; sp.textContent = ' Score 8 or more with no hints to unlock Level 2.'; el.append(sp); }
+  },
   setup(api) {
     API = api;
+    document.querySelectorAll('[data-level]').forEach(b => b.onclick = () => setLevel(+b.dataset.level));
+    document.querySelectorAll('#hangGroup [data-w]').forEach(b => b.onclick = () => {
+      const it = api.cur(); if (it.state !== 'todo') return;
+      it.w[b.dataset.w] = it.w[b.dataset.w] ? 0 : 1; api.redraw(); wState();
+    });
     document.querySelectorAll('#riders [data-r]').forEach(b => b.onclick = () => {
       const it = api.cur(); if (it.state !== 'todo') return;
       const r = b.dataset.r, d = Number(b.dataset.d), max = { h: 5, t: 10, o: 100 }[r];
@@ -225,6 +276,18 @@ MLab.start({ views, makeRound, draw: (g, it, rev) => { draw(g, it, rev); if (API
       api.redraw();
     });
   } });
+function wState() {
+  const it = API.cur();
+  document.querySelectorAll('#hangGroup [data-w]').forEach(b => b.setAttribute('aria-pressed', String(!!it.w[b.dataset.w])));
+}
+function showLevel() {
+  document.getElementById('gradeChip').textContent = 'Level ' + LEVEL;
+  document.querySelectorAll('[data-level]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.level === LEVEL)));
+  document.getElementById('hangGroup').classList.toggle('hidden', LEVEL !== 2);
+  window.MLabToolSuffix = LEVEL === 2 ? 'Level 2 · up to 2610 g with hang-on weights' : 'Level 1 · up to 610 g';
+}
+function setLevel(n) { LEVEL = n; showLevel(); try { history.replaceState(null, '', '?level=' + n); } catch (e) {} API.newRound(); }
+showLevel();
 status();
 </script>
 </body>
