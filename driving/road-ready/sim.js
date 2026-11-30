@@ -1855,7 +1855,7 @@ function resetPlayer() {
   Object.assign(P, {
     visSig: false, visRb: false, sigPrev: null, ambD: 0, ambV: 0, entryLight: null, ltChecked: false, rbStopT: 0, rbSigT: -99,
     x: S0.x, z: S0.z, h: S0.h, lot: SCENARIO !== 'stops', lotFwd: SCENARIO === 'lot', chkRear: false, chkShoulder: false, chkL: false, chkR: false, revStarted: false,
-    revBlind: 0, backedOut: false, exStop: false, exL: false, exR: false, onWalk: false, entered: false, exitSig: 0, mergeAt: -99, v: 0, wheel: 0, gas: 0, brake: false, signal: 0, look: 0, yaw: 0,
+    revBlind: 0, backedOut: false, exStop: false, exL: false, exR: false, onWalk: false, entered: false, exitSig: 0, mergeAt: -99, v: 0, wheel: 0, gas: 0, brake: false, signal: 0, look: 0, lookDeg: 0, yaw: 0,
     node: null, s: 999, stoppedAtLine: false, arr: null, arrEff: null, lookedL: false, lookedR: false,
     inNode: null, entryH: 0, signalAtLine: 0, gps: null, gpsFor: null, stops: 0, overSpeedT: 0, okT: 0,
     t: 0, done: false, failed: false, keyL: false, keyR: false, dragging: false, stoppedOverLine: false,
@@ -2696,7 +2696,7 @@ function stepPlayer(dt) {
   P.h -= (P.v / sz.wb) * Math.tan(delta) * sg * dt;   // P7: the same wheel turns the car less at speed
   P.x = rx + Math.sin(P.h) * rb; P.z = rz + Math.cos(P.h) * rb;
   // looking: smooth turn of the head (±1 = look left/right, ±2 = shoulder check)
-  const want = (Math.abs(P.look) === 2 ? (P.gear === 'R' ? 155 : 135) : 75) * Math.sign(P.look) * Math.PI / 180;
+  const want = (P.lookDeg || 0) * Math.PI / 180;     // build 21 (Rory): each LOOK tap turns the head 45°, up to 180° each way
   P.yaw += (want - P.yaw) * Math.min(1, dt * 6);
 }
 
@@ -2853,8 +2853,8 @@ function stepIntersections(dt) {
   }
   // looking both ways while stopped
   if (Math.abs(P.v) < 0.5 && front < LINE + 8) {
-    if (P.yaw > 0.8) P.lookedL = true;
-    if (P.yaw < -0.8) P.lookedR = true;
+    if (P.yaw > 0.7) P.lookedL = true;
+    if (P.yaw < -0.7) P.lookedR = true;
   }
   // took too long: the other drivers go first
   if (P.stoppedAtLine) {
@@ -2892,8 +2892,8 @@ function approachSignal(prevFront, front) {
     P.stoppedAtLine = true; P.arr = now;             // P7: counted once
   }
   if (Math.abs(P.v) < 0.5 && front < LINE + 8) {
-    if (P.yaw > 0.8) P.lookedL = true;
-    if (P.yaw < -0.8) P.lookedR = true;
+    if (P.yaw > 0.7) P.lookedL = true;
+    if (P.yaw < -0.7) P.lookedR = true;
   }
   if (prevFront >= LINE - 1.5 && front < LINE - 1.5) {
     const t = pTurn();
@@ -2915,7 +2915,7 @@ function approachSignal(prevFront, front) {
 // P6: coming up to the roundabout: slow down, look left, yield at the line
 function approachRoundabout(prevFront, front) {
   const n = P.node;
-  if (front < RB.yl + 24 && P.yaw > 0.8) P.lookedL = true;
+  if (front < RB.yl + 24 && P.yaw > 0.7) P.lookedL = true;
   if (prevFront >= RB.cw - 1.2 && front < RB.cw - 1.2 && P.v > 0.3 && pedBlocks(n, [P.a])) mistake("DIDN'T YIELD TO A PERSON WALKING", 'Stop for people in the crosswalk before the roundabout.');
   if (prevFront >= RB.yl - 0.6 && front < RB.yl - 0.6) {      // P7b: 0.6 m past the teeth is still 'at the line'
     P.rbCutChk = true;
@@ -3136,7 +3136,7 @@ function stepLot(dt) {
   const f = [Math.sin(P.h), Math.cos(P.h)];
   const frontZ = P.z + f[1] * CAR_HALF_P;
   const still = Math.abs(P.v) < 0.3;
-  if (still && Math.abs(P.yaw) > 1.9) P.chkShoulder = true;
+  if (still && Math.abs(P.yaw) > 1.45) P.chkShoulder = true;   // build 21: 90° or more
   // backing out of the stall
   if (P.v < -0.2 && !P.revStarted) {
     P.revStarted = true;
@@ -3157,7 +3157,7 @@ function stepLot(dt) {
   // the exit
   const atExit = Math.abs(P.x - LOT.exitX) < LOT.exitHalf && f[1] < -0.6;
   if (atExit && Math.abs(P.v) < 0.15 && frontZ <= LOT.stopZ + 3.5 && frontZ >= LOT.stopZ - 0.7) P.exStop = true;
-  if (atExit && P.exStop && Math.abs(P.v) < 0.5) { if (P.yaw > 0.8) P.exL = true; if (P.yaw < -0.8) P.exR = true; }
+  if (atExit && P.exStop && Math.abs(P.v) < 0.5) { if (P.yaw > 0.7) P.exL = true; if (P.yaw < -0.7) P.exR = true; }
   if (atExit && !P.onWalk && frontZ < LOT.stopZ - 0.7) {
     P.onWalk = true;
     if (!P.exStop) mistake("DIDN'T STOP BEFORE THE SIDEWALK", 'Leaving a parking lot or driveway, stop before the sidewalk every time.');
@@ -3289,6 +3289,8 @@ function hud() {
 let last = performance.now(), lastBlink = 0;
 const mirrorBoxes = { rear: $('mirrorRear'), left: $('mirrorLeft'), right: $('mirrorRight') };
 const mirrorFlash = {};
+// build 21: head angle in 45° steps; P.look keeps the old meaning for the rest of the code (±1 mirror glance, ±2 shoulder check or more)
+function setLook(deg) { P.lookDeg = deg; const m = Math.abs(deg); P.look = Math.sign(deg) * (m >= 90 ? 2 : m >= 45 ? 1 : 0); }
 function checkMirror(k) {          // P5: tap a mirror (or M / Z / X) to check it
   start(); mirrorFlash[k] = now;
   if (k === 'rear') P.chkRear = true; else if (k === 'left') P.chkL = true; else P.chkR = true;
@@ -3421,10 +3423,18 @@ function act(a) {
   if (a === 'SIGL') P.signal = P.signal < 0 ? 0 : -1;
   else if (a === 'SIGR') P.signal = P.signal > 0 ? 0 : 1;
   // P7: LOOK once = glance at that side mirror (counts as checking it); again = shoulder check over that shoulder
-  else if (a === 'LOOKL') { if (P.look === 1) P.look = 2; else { P.look = 1; mirrorFlash.left = now; P.chkL = true; msg('Left mirror. Tap LOOK LEFT again for a shoulder check', 1.5); } }
-  else if (a === 'LOOKR') { if (P.look === -1) P.look = -2; else { P.look = -1; mirrorFlash.right = now; P.chkR = true; msg('Right mirror. Tap LOOK RIGHT again for a shoulder check', 1.5); } }
-  else if (a === 'LOOKC') { if (P.look === 0 && Math.abs(P.yaw) < 0.3) checkMirror('rear'); else P.look = 0; }   // build 20: up arrow = rear-view mirror when already looking ahead, otherwise look ahead
-  else if (a === 'SHOULDER') P.look = P.gear === 'R' ? (P.look > 0 ? 2 : -2) : (P.look < 0 ? -2 : 2);   // P5: backing up straight = look over your right shoulder (MPI handbook)
+  // build 21 (Rory): each tap turns the head 45° that way (left +, right −), never more than 180° from straight ahead.
+  //   45° = that side mirror (counts as checking it) · 90° = shoulder check · 135° = over the shoulder · 180° = straight behind
+  else if (a === 'LOOKL' || a === 'LOOKR') {
+    const d = a === 'LOOKL' ? 45 : -45;
+    setLook(Math.max(-180, Math.min(180, (P.lookDeg || 0) + d)));
+    if (P.lookDeg === 45) { mirrorFlash.left = now; P.chkL = true; msg('Left mirror. Tap LOOK LEFT again for a shoulder check', 1.5); }
+    else if (P.lookDeg === -45) { mirrorFlash.right = now; P.chkR = true; msg('Right mirror. Tap LOOK RIGHT again for a shoulder check', 1.5); }
+    else if (Math.abs(P.lookDeg) === 90) msg((P.lookDeg > 0 ? 'Left' : 'Right') + ' shoulder check', 1.2);
+    else if (Math.abs(P.lookDeg) === 180) msg('Looking straight behind', 1.2);
+  }
+  else if (a === 'LOOKC') { if (!P.lookDeg) checkMirror('rear'); else setLook(0); }   // build 20: up arrow = rear-view mirror when already looking ahead, otherwise look ahead
+  else if (a === 'SHOULDER') { setLook((P.lookDeg || 0) > 0 ? 180 : (P.lookDeg || 0) < 0 || P.gear === 'R' ? -180 : 180); msg('Looking straight behind', 1.2); }   // build 21: down arrow = look directly behind (over the right shoulder when backing up)
   else if (a === 'WIPER') P.wiper = (P.wiper + 1) % 4;
   else if (a === 'LIGHTS') { P.lights = !P.lights; applySky(); }
   else if (a === 'BEAMS') { P.beam = BEAMS[(BEAMS.indexOf(P.beam) + 1) % 3]; updateBeams(true); msg({ low: 'Low beams', high: 'High beams', auto: 'Auto high beams: they dim for other cars' }[P.beam], 1.5); }
