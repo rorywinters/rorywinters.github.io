@@ -1,5 +1,12 @@
 [
   {
+    "id": "ruler-v7-practice-test",
+    "date": "Nov 30",
+    "title": "Ruler V7: Origin / Whole / Measurement, Level 8, Practice & Test",
+    "url": "/measurement/ruler/",
+    "note": "Line up at 0 is far left; every object starts loose near the ruler (Check waits until it's lined up). Origin = yellow, Measurement = green. New Level 8 (1/16 in ruler, answer to 1/8 in). Mode: Practice keeps the Questions row; Test hides it and offers Centimetre / Inches / Mixed tests (Hint = 0 for that object, test carries on). Practice/Test is also on every other tool except multimeter, digital scale, combination square and speed square (coming next)."
+  },
+  {
     "id": "ds-v2",
     "date": "Nov 29",
     "title": "Digital scale: 'forgot to tare' questions + kitchen oz tolerance by size",
