@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- MEASUREMENT LAB - AREA & VOLUME CONVERSIONS - V6 (test version for Rory) -->
+<!-- MEASUREMENT LAB - AREA & VOLUME CONVERSIONS - V7 (test version for Rory) -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<title>Measurement Lab — Area &amp; volume conversions (V6)</title>
+<title>Measurement Lab — Area &amp; volume conversions (V7)</title>
 <link rel="stylesheet" href="../common/lab.css?v=9">
 <style>
 .pic{background:linear-gradient(#fbfdff,#e7eff5);border:1px solid var(--line);border-radius:10px;padding:6px}
@@ -36,6 +36,7 @@
   <div class="pic"><svg id="stage" role="img" aria-label="The object with its measurements in centimetres" viewBox="0 0 600 320" xmlns="http://www.w3.org/2000/svg"></svg></div>
   <div class="bar">
     <div class="group" role="group" aria-label="Level"><span class="lbl">Level</span><button data-level="1">10</button><button data-level="2">10+</button><button data-level="3">10++</button></div>
+    <div class="group" id="shapeRow" role="group" aria-label="Shape"><span class="lbl">Shape</span><button data-shape="one">Single</button><button data-shape="combo">Combined</button></div>
     <div class="group mode" id="methodRow" role="group" aria-label="Method"><span class="lbl">Method</span>
       <button data-m="first"><span class="long">Convert first</span><span class="short">First</span></button>
       <button data-m="after"><span class="long">Convert after</span><span class="short">After</span></button>
@@ -66,14 +67,14 @@
     </details>
   </div>
 </main>
-<footer>V6 · Test version. Level 10: lengths. Level 10+: area of a rectangle. Level 10++: volume of a box. Whole centimetres under 10. Manitoba Grade 10 Introduction to Applied and Pre-Calculus Mathematics, 10I.M.2 and 10I.M.3.</footer>
+<footer>V7 · Test version. Level 10: lengths. Level 10+: area of a rectangle. Level 10++: volume of a box. Shape: Combined adds an L shape (two rectangles) and a box with a cube on top. Whole centimetres under 10. Manitoba Grade 10 Introduction to Applied and Pre-Calculus Mathematics, 10I.M.2 and 10I.M.3.</footer>
 <script src="../common/levels.js?v=6"></script>
 <script src="../common/session.js?v=7"></script>
 <script src="../common/testmode.js?v=2"></script>
 <script src="../common/results.js?v=2"></script>
 <script>
 // ==========================================================
-//  MEASUREMENT LAB - AREA & VOLUME CONVERSIONS - V6
+//  MEASUREMENT LAB - AREA & VOLUME CONVERSIONS - V7
 //  Level 1 (10): convert one length, cm -> in.
 //  Level 2 (10+): rectangle, area cm² -> in².  Level 3 (10++): box, volume cm³ -> in³.
 //  All sizes are whole centimetres from 1 to 9.
@@ -96,6 +97,17 @@ const TWO = [['Sticky note', 7, 7, 7, 7], ['Playing card', 9, 9, 6, 6], ['Bookma
 const THREE = [['Dice', 2, 2, 2, 2, 2, 2], ['Eraser', 5, 6, 2, 3, 1, 1], ['Rubik\'s-style cube', 6, 6, 6, 6, 6, 6], ['Juice box', 6, 7, 4, 4, 9, 9], ['Matchbox', 5, 6, 4, 4, 2, 2], ['Gift box', 8, 9, 8, 9, 5, 7],
   ['Tea box', 9, 9, 7, 8, 6, 7], ['Ring box', 5, 6, 5, 6, 4, 5], ['Sugar cube', 1, 1, 1, 1, 1, 1], ['Lego brick', 3, 3, 2, 2, 1, 1], ['Butter block', 9, 9, 6, 6, 3, 4], ['Sticky note pad', 7, 7, 7, 7, 2, 3], ['Battery pack', 7, 8, 3, 4, 2, 3], ['Candle', 5, 6, 5, 6, 7, 9]];
 
+// V7: COMBINED shapes (Rory): a smaller part joined to a bigger one. Area: two rectangles (an L shape).
+// Volume: a box with a smaller cube sitting on top. [name, big part ranges..., small part ranges...]
+const TWO_C = [['L-shaped sticker', 6, 9, 5, 8, 2, 4, 2, 3], ['Tetris L block', 6, 9, 4, 7, 2, 3, 1, 3], ['Folder with a tab', 7, 9, 6, 9, 2, 3, 1, 2], ['Key tag with a tab', 5, 7, 3, 5, 2, 3, 1, 2],
+  ['Shelf bracket', 6, 9, 5, 8, 2, 4, 1, 3], ['Name badge with a clip tab', 6, 9, 4, 6, 2, 3, 1, 2], ['Puzzle piece (L)', 5, 8, 4, 7, 2, 4, 1, 3], ['Bookend (side view)', 5, 7, 6, 9, 2, 4, 1, 3],
+  ['Stamp with a tab', 4, 6, 3, 5, 1, 2, 1, 2], ['Step template', 6, 9, 5, 8, 2, 4, 2, 4]];
+const THREE_C = [['Two-tier gift box', 6, 9, 5, 8, 3, 5, 2, 4], ['Toy block on a box', 6, 9, 5, 8, 3, 6, 2, 4], ['Box with a cube lid knob', 7, 9, 6, 8, 2, 4, 1, 2], ['Podium (1st place block)', 6, 9, 4, 6, 3, 5, 2, 3],
+  ['Tea box with a sugar cube', 7, 9, 5, 7, 4, 6, 1, 2], ['Stacked boxes', 6, 9, 6, 9, 3, 5, 2, 5], ['Cake with a top tier', 7, 9, 7, 9, 3, 4, 2, 4], ['Robot base with a sensor block', 6, 9, 5, 8, 2, 4, 2, 3],
+  ['Dice on a jewellery box', 5, 8, 5, 8, 2, 4, 1, 2], ['Speaker with a cube tweeter', 6, 8, 5, 7, 4, 7, 2, 3]];
+let SHAPE = /[?&]shape=comb/i.test(location.search) ? 'combo' : 'one';
+try { if (!/[?&]shape=/i.test(location.search)) SHAPE = localStorage.getItem('avc-shape') || 'one'; } catch (e) {}
+const combo = () => LEVEL > 1 && SHAPE === 'combo';
 const ML = window.MLabLevels;
 let LEVEL = Math.min(3, Math.max(1, ML.index('area-volume', 1)));
 let prMethod = 'first';
@@ -104,10 +116,20 @@ const TM = MLabTest({ bar: document.querySelector('.bar'), before: $('methodRow'
   tests: [{ id: 'first', label: 'Convert-first test', short: 'First' }, { id: 'after', label: 'Convert-after test', short: 'After' }],
   hide: [$('methodRow')], onChange: () => newRound() });
 const method = () => LEVEL === 1 ? 'one' : TM.mode === 'test' ? TM.test.id : prMethod;
-window.MLabToolSuffix = 'Level ' + ML.label(LEVEL);
+const suffix = () => 'Level ' + ML.label(LEVEL) + (combo() ? ' · Combined' : '');
+window.MLabToolSuffix = suffix();
 
 // ---------- questions ----------
 function makeRound() {
+  if (combo()) {          // V7: big part + small part; the small part always fits on the big one
+    const src = LEVEL === 2 ? TWO_C : THREE_C;
+    return shuffle(src.slice()).slice(0, 10).map(r => {
+      if (LEVEL === 2) { const a = ri(r[1], r[2]), b = ri(r[3], r[4]), c = Math.min(ri(r[5], r[6]), a - 1), e = Math.min(ri(r[7], r[8]), b - 1);
+        return { name: r[0], combo: true, d: [a, b], d2: [c, e], points: 0, tries: 0, hinted: false }; }
+      const L = ri(r[1], r[2]), W = ri(r[3], r[4]), H = ri(r[5], r[6]), c = Math.min(ri(r[7], r[8]), L - 1, W - 1);
+      return { name: r[0], combo: true, d: [L, W, H], d2: [c, c, c], points: 0, tries: 0, hinted: false };
+    });
+  }
   const src = LEVEL === 1 ? ONE : LEVEL === 2 ? TWO : THREE;
   return shuffle(src.slice()).slice(0, 10).map(r => {
     const d = []; for (let i = 1; i < r.length; i += 2) d.push(ri(r[i], r[i + 1]));
@@ -117,6 +139,7 @@ function makeRound() {
 const DN = ['Length', 'Width', 'Height'];
 // the steps a question needs, for the current method
 function steps(it) {
+  if (it.combo) return stepsCombo(it);
   const m = method(), d = it.d, n = d.length, S = [];
   const prod = d.reduce((a, b) => a * b, 1), u = n === 2 ? '²' : '³', KK = n === 2 ? K2 : K3, kTxt = n === 2 ? '6.4516' : '16.387';
   if (m === 'one') { S.push({ id: 'L', lbl: 'Length in inches', sum: `${d[0]} cm ÷ 2.54 =`, unit: 'in', val: d[0] / K, tol: 0.011, how: `${d[0]} ÷ 2.54 = ${f2(d[0] / K)} in` }); return S; }
@@ -133,6 +156,30 @@ function steps(it) {
   }
   return S;
 }
+// V7: combined shapes: find each part, then add them
+function stepsCombo(it) {
+  const m = method(), n = it.d.length, u = n === 2 ? '²' : '³', KK = n === 2 ? K2 : K3, kTxt = n === 2 ? '6.4516' : '16.387', S = [];
+  const P = n === 2 ? [{ nm: 'Big part', d: it.d }, { nm: 'Small part', d: it.d2 }] : [{ nm: 'Box', d: it.d }, { nm: 'Cube', d: it.d2, cube: true }];
+  const q = n === 2 ? 'Area' : 'Volume', prod = d => d.reduce((a, b) => a * b, 1), rin = d => d.reduce((a, v) => a * r2(v / K), 1);
+  const totCm = P.reduce((a, p) => a + prod(p.d), 0), totIn = totCm / KK, totAlt = P.reduce((a, p) => a + rin(p.d), 0);
+  if (m === 'first' || m === 'both') {
+    if (m === 'both') S.push({ head: 'Convert first' });
+    P.forEach((p, k) => {
+      const dims = p.cube ? [[p.d[0], 'Cube side']] : p.d.map((v, i) => [v, p.nm + ' ' + DN[i].toLowerCase()]);
+      dims.forEach(([v, lbl], i) => S.push({ id: 'c' + k + i, lbl: lbl + ' in inches', sum: `${v} cm ÷ 2.54 =`, unit: 'in', val: v / K, tol: 0.011, how: `${v} ÷ 2.54 = ${f2(v / K)} in` }));
+    });
+    P.forEach((p, k) => S.push({ id: 'pf' + k, lbl: p.nm + ' ' + q.toLowerCase() + ' in in' + u, sum: p.cube ? 'side × side × side =' : 'multiply its inches =', unit: 'in' + u, val: prod(p.d) / KK, alt: rin(p.d), rel: 0.02,
+      how: `${p.nm}: ${p.d.map(v => f2(v / K)).join(' × ')} = ${f2(rin(p.d))} in${u}` }));
+    S.push({ id: 'tf', lbl: 'Total ' + q.toLowerCase() + ' in in' + u, sum: 'add the two parts =', unit: 'in' + u, val: totIn, alt: totAlt, rel: 0.02, how: `${P.map(p => f2(rin(p.d))).join(' + ')} = ${f2(totAlt)} in${u}` });
+  }
+  if (m === 'after' || m === 'both') {
+    if (m === 'both') S.push({ head: 'Convert after' });
+    P.forEach((p, k) => S.push({ id: 'pc' + k, lbl: p.nm + ' ' + q.toLowerCase() + ' in cm' + u, sum: p.d.join(' cm × ') + ' cm =', unit: 'cm' + u, val: prod(p.d), tol: 0.001, how: `${p.nm}: ${p.d.join(' × ')} = ${prod(p.d)} cm${u}` }));
+    S.push({ id: 'tc', lbl: 'Total ' + q.toLowerCase() + ' in cm' + u, sum: 'add the two parts =', unit: 'cm' + u, val: totCm, tol: 0.001, how: `${P.map(p => prod(p.d)).join(' + ')} = ${totCm} cm${u}` });
+    S.push({ id: 'ta', lbl: 'Total ' + q.toLowerCase() + ' in in' + u, sum: `cm${u} ÷ ${kTxt} =`, unit: 'in' + u, val: totIn, rel: 0.02, how: `${totCm} ÷ ${kTxt} = ${f2(totIn)} in${u}` });
+  }
+  return S;
+}
 const ok = (s, raw) => { const v = parseFloat(String(raw).replace(',', '.')); if (!isFinite(v)) return false;
   const e = Math.abs(v - s.val); if (s.alt !== undefined && Math.abs(v - s.alt) <= 0.011) return true;   // the product of the rounded inches is right too
   return s.rel ? e <= Math.max(0.011, s.val * s.rel) : e <= s.tol; };
@@ -145,23 +192,55 @@ function draw(it) {
   // the dimension line; the dimension line ends in narrow filled arrowheads that touch the extension lines; the size
   // sits in a break in the middle of the dimension line and always reads horizontally (unidirectional).
   const LC = '#c2410c', TC = '#9a3412', GAP = 4, EXT = 7, OFF = 34, FS = 20, TIPGAP = 3;
+  let SIDE = 1;    // which side of a level dimension line a too-long size goes on (1 below, -1 above)
   const tw = (t) => t.length * FS * 0.56 + 12;                       // width of the break for the text
   const ext = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${LC}" stroke-width="1.3"/>`;
   const txt = (x, y, t) => `<text x="${x}" y="${y + FS * 0.36}" font-size="${FS}" font-weight="700" fill="${TC}" text-anchor="middle">${t}</text>`;
   // a dimension between points P and Q (already moved off the object), with the text in a break at the middle
   const dimLine = (px, py, qx, qy, t) => {
-    const L = Math.hypot(qx - px, qy - py), ux = (qx - px) / L, uy = (qy - py) / L, mx = (px + qx) / 2, my = (py + qy) / 2;
+    const L = Math.hypot(qx - px, qy - py), ux = (qx - px) / L, uy = (qy - py) / L, mx = (px + qx) / 2, my = (py + qy) / 2, P0 = [px, py], Q0 = [qx, qy];
     px += ux * TIPGAP; py += uy * TIPGAP; qx -= ux * TIPGAP; qy -= uy * TIPGAP;   // V6: a small space between the arrow tips and the extension lines (Rory)
     const br = Math.abs(ux) > 0.9 ? tw(t) / 2 : FS * 0.75;            // horizontal text: wide break on a level line, short on an upright one
     const half = Math.min(br, L / 2 - 14);
-    if (half < 6) return `<line x1="${px}" y1="${py}" x2="${qx}" y2="${qy}" stroke="${LC}" stroke-width="1.5" marker-start="url(#a)" marker-end="url(#a)"/>` + txt(mx, my - FS, t);
+    // V7: too short for the size to fit in a break: unbroken line, size just outside it (below a level line, beside an upright one)
+    // V7 (drafting convention for small sizes): the arrows go OUTSIDE the extension lines and point in,
+    // a thin line joins the extension lines, and the size is written outside (below / above a level line, to the left of an upright one)
+    if (half < br - 1) {
+      const A = 20, tp = [P0[0] - ux * TIPGAP, P0[1] - uy * TIPGAP], tq = [Q0[0] + ux * TIPGAP, Q0[1] + uy * TIPGAP];
+      return `<line x1="${P0[0]}" y1="${P0[1]}" x2="${Q0[0]}" y2="${Q0[1]}" stroke="${LC}" stroke-width="1.2"/>` +
+        `<line x1="${tp[0] - ux * A}" y1="${tp[1] - uy * A}" x2="${tp[0]}" y2="${tp[1]}" stroke="${LC}" stroke-width="1.5" marker-end="url(#a)"/>` +
+        `<line x1="${tq[0] + ux * A}" y1="${tq[1] + uy * A}" x2="${tq[0]}" y2="${tq[1]}" stroke="${LC}" stroke-width="1.5" marker-end="url(#a)"/>` +
+        (Math.abs(ux) > 0.9 ? txt(mx, my + (SIDE < 0 ? -FS * 0.95 : FS * 0.95), t) : `<text x="${mx + (SIDE === 2 ? 12 : -12)}" y="${my + FS * 0.36}" font-size="${FS}" font-weight="700" fill="${TC}" text-anchor="${SIDE === 2 ? 'start' : 'end'}">${t}</text>`);
+    }
     return `<line x1="${px}" y1="${py}" x2="${mx - ux * half}" y2="${my - uy * half}" stroke="${LC}" stroke-width="1.5" marker-start="url(#a)"/>` +
       `<line x1="${mx + ux * half}" y1="${my + uy * half}" x2="${qx}" y2="${qy}" stroke="${LC}" stroke-width="1.5" marker-end="url(#a)"/>` + txt(mx, my, t);
   };
   const dimBelow = (x1, x2, yObj, t) => { const y = yObj + OFF; return ext(x1, yObj + GAP, x1, y + EXT) + ext(x2, yObj + GAP, x2, y + EXT) + dimLine(x1, y, x2, y, t); };
   const dimLeft = (y1, y2, xObj, t) => { const x = xObj - OFF - tw(t) / 2 + 10; return ext(xObj - GAP, y1, x - EXT, y1) + ext(xObj - GAP, y2, x - EXT, y2) + dimLine(x, y1, x, y2, t); };
+  const dimRight = (y1, y2, xObj, t) => { const x = xObj + OFF; SIDE = 2; const r = ext(xObj + GAP, y1, x + EXT, y1) + ext(xObj + GAP, y2, x + EXT, y2) + dimLine(x, y1, x, y2, t); SIDE = 1; return r; };
+  const dimAbove = (x1, x2, yObj, t) => { const y = yObj - OFF; return ext(x1, yObj - GAP, x1, y - EXT) + ext(x2, yObj - GAP, x2, y - EXT) + dimLine(x1, y, x2, y, t); };
+  const box3 = (x, y, w, hh, dp) => `<polygon points="${x},${y} ${x + dp},${y - dp} ${x + w + dp},${y - dp} ${x + w},${y}" fill="#ddd3f7" stroke="${col}" stroke-width="2"/>` +
+    `<polygon points="${x + w},${y} ${x + w + dp},${y - dp} ${x + w + dp},${y + hh - dp} ${x + w},${y + hh}" fill="#b4a3e6" stroke="${col}" stroke-width="2"/>` +
+    `<rect x="${x}" y="${y}" width="${w}" height="${hh}" fill="#cdbff3" stroke="${col}" stroke-width="2"/>`;
+  const depthDim = (ax, ay, bx, by, t) => { const o = OFF, L = Math.hypot(bx - ax, by - ay), ux = (bx - ax) / L, uy = (by - ay) / L, mx = (ax + bx) / 2 + o, my = (ay + by) / 2;
+    return ext(ax + GAP, ay, ax + o + EXT, ay) + ext(bx + GAP, by, bx + o + EXT, by) +
+      `<line x1="${ax + o + ux * TIPGAP}" y1="${ay + uy * TIPGAP}" x2="${bx + o - ux * TIPGAP}" y2="${by - uy * TIPGAP}" stroke="${LC}" stroke-width="1.5" marker-start="url(#a)" marker-end="url(#a)"/>` +
+      `<text x="${mx + 14}" y="${my + FS * 0.36}" font-size="${FS}" font-weight="700" fill="${TC}" text-anchor="start">${t}</text>`; };
   const big = Math.max(...d), S = Math.min(44, 300 / big);   // px per cm: small objects are drawn bigger (not to scale)
-  if (d.length === 1) {
+  if (it.combo && d.length === 2) {           // V7: L shape: big rectangle with a smaller one joined on its right, bottoms level
+    const [a, b] = d, [c, e] = it.d2, k = Math.min(40, 330 / (a + c), 190 / b), x = 300 - (a + c) * k / 2 + 20, y = 175 - b * k / 2, wa = a * k, ha = b * k, wc = c * k, he = e * k, yb = y + ha;
+    h += `<path d="M${x},${y} H${x + wa} V${yb - he} H${x + wa + wc} V${yb} H${x} Z" fill="#cdbff3" stroke="${col}" stroke-width="2" stroke-linejoin="round"/>` +
+      `<line x1="${x + wa}" y1="${yb - he}" x2="${x + wa}" y2="${yb}" stroke="${col}" stroke-width="1.2" stroke-dasharray="5 4"/>` +
+      dimBelow(x, x + wa, yb, a + ' cm') + dimBelow(x + wa, x + wa + wc, yb, c + ' cm').replace(/<line x1="[^"]*" y1="[^"]*" x2="[^"]*" y2="[^"]*" stroke="#c2410c" stroke-width="1.3"\/>/, '') +
+      dimLeft(y, yb, x, b + ' cm') + dimRight(yb - he, yb, x + wa + wc, e + ' cm');
+  } else if (it.combo) {                       // V7: a box with a smaller cube on top, front faces level, at the left
+    const [L, W, H] = d, c = it.d2[0], s = Math.min(36, 280 / (L + W * .5), 220 / (H + c + W * .5)), w = L * s, hh = H * s, dp = W * s * .5, cw = c * s, cdp = c * s * .5;
+    const x = 300 - (w + dp) / 2, y = 215 - (hh - dp) / 2 + (cw + dp / 2) / 2;
+    const cx = x + (w - cw) / 2 + dp / 2, cy = y - dp / 2 - cw;      // cube in the middle of the top
+    h += box3(x, y, w, hh, dp) + box3(cx, cy, cw, cw, cdp) +
+      dimBelow(x, x + w, y + hh, L + ' cm') + dimLeft(y, y + hh, x, H + ' cm') + depthDim(x + w, y + hh, x + w + dp, y + hh - dp, W + ' cm') +
+      (() => { const yl = cy - cdp - 22; SIDE = -1; const r = ext(cx, cy - GAP, cx, yl - EXT) + ext(cx + cw, cy - GAP, cx + cw, yl - EXT) + dimLine(cx, yl, cx + cw, yl, c + ' cm'); SIDE = 1; return r; })();   // the cube's side, above it
+  } else if (d.length === 1) {
     const w = d[0] * S, x = 300 - w / 2;
     h += `<rect x="${x}" y="130" width="${w}" height="34" rx="8" fill="#cdbff3" stroke="${col}" stroke-width="2"/>` + dimBelow(x, x + w, 164, d[0] + ' cm');
   } else if (d.length === 2) {
@@ -183,7 +262,7 @@ function draw(it) {
   }
   g.innerHTML = `<defs><marker id="a" viewBox="0 0 12 6" refX="12" refY="3" markerWidth="12" markerHeight="6" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.6 L12,3 L0,5.4 z" fill="#c2410c"/></marker></defs>
     <text x="16" y="34" font-size="22" font-weight="700" fill="#1b2a35">${it.name}</text>
-    <text x="16" y="58" font-size="15" fill="#5a6b78">${d.length === 1 ? 'length' : d.length === 2 ? 'length × width (a flat rectangle)' : 'length × width × height (a box)'} · not drawn to scale</text>${h}`;
+    <text x="16" y="58" font-size="15" fill="#5a6b78">${it.combo ? (d.length === 2 ? 'two rectangles joined (find each area, then add)' : 'a box with a cube on top (find each volume, then add)') : d.length === 1 ? 'length' : d.length === 2 ? 'length × width (a flat rectangle)' : 'length × width × height (a box)'} · not drawn to scale</text>${h}`;
   // fit everything (labels included) inside the picture, so nothing is cut off at the bottom or sides
   try {
     const b = g.getBBox(), x0 = Math.min(0, b.x - 12), y0 = Math.min(0, b.y - 12);
@@ -195,7 +274,9 @@ function draw(it) {
 // ---------- round ----------
 let items = [], cur = 0, done = false, reviewing = false;
 function newRound() {
-  ML.paint(LEVEL); window.MLabToolSuffix = 'Level ' + ML.label(LEVEL);
+  ML.paint(LEVEL); window.MLabToolSuffix = suffix();
+  $('shapeRow').style.display = LEVEL === 1 ? 'none' : '';
+  document.querySelectorAll('[data-shape]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.shape === SHAPE)));
   document.querySelectorAll('[data-m]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === prMethod)));
   $('methodRow').style.display = LEVEL === 1 ? 'none' : '';
   items = makeRound(); cur = 0; $('summary').classList.add('hidden'); $('summary').innerHTML = ''; show();
@@ -261,9 +342,11 @@ function endRound() {
     b.textContent = 'Go to Level ' + ML.label(LEVEL + 1) + ' ▶'; b.onclick = () => setLevel(LEVEL + 1); $('summary').append(b); }
   try { localStorage.setItem('avc-pass-' + LEVEL, '1'); } catch (e) {}
 }
-function setLevel(l) { LEVEL = l; history.replaceState(null, '', l > 1 ? ML.query(l, 'area-volume') : location.pathname); newRound(); }
+function setLevel(l) { LEVEL = l; history.replaceState(null, '', (l > 1 ? ML.query(l, 'area-volume') : location.pathname) + (l > 1 && SHAPE === 'combo' ? (l > 1 ? '&' : '?') + 'shape=combined' : '')); newRound(); }
 document.querySelectorAll('[data-level]').forEach(b => b.onclick = () => setLevel(+b.dataset.level));
 document.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { prMethod = b.dataset.m; try { localStorage.setItem('avc-method', prMethod); } catch (e) {} newRound(); });
+document.querySelectorAll('[data-shape]').forEach(b => b.onclick = () => { SHAPE = b.dataset.shape; try { localStorage.setItem('avc-shape', SHAPE); } catch (e) {}
+  const u = new URL(location.href); if (SHAPE === 'combo') u.searchParams.set('shape', 'combined'); else u.searchParams.delete('shape'); history.replaceState(null, '', u.pathname + u.search.replace(/%2B/g, '+')); newRound(); });
 $('check').onclick = check; $('hintBtn').onclick = hint;
 $('next').onclick = () => { if (cur < 9) { cur++; show(); } };
 newRound();
