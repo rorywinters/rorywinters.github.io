@@ -182,8 +182,7 @@ DefaultPawn already has its own built-in **Mesh Component**. Don't change it: sw
 Copy this list into the YouTube description to add chapters to the video.
 
 ```
-0:00 Intro
-0:08 New Blank project and Basic level
+0:00 Intro / New Blank project and Basic level
 0:47 Blueprint from DefaultPawn
 1:33 Add a Static Mesh cube
 2:33 Spring Arm

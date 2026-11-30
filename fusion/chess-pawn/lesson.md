@@ -340,8 +340,7 @@ Copy this list into the YouTube description to add chapters to the video.
 4:49 Delete the box
 4:59 Draw the axis line
 5:22 Revolve
-5:45 A flat bottom for printing
-5:53 Render workspace
+5:45 A flat bottom for printing / Render workspace
 6:04 Change the appearance
 6:36 Render it shiny
 6:46 Wrap up

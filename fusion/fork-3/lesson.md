@@ -241,6 +241,5 @@ Copy this list into the YouTube description to add chapters to the video.
 5:52 End past the line and trim
 6:16 The other side
 7:05 Drag points to adjust the curve
-7:37 Finish the sketch
-7:45 Next: extrude and cut with the side view
+7:37 Finish the sketch / Next: extrude and cut with the side view
 ```

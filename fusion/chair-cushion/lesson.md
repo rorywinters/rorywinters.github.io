@@ -291,11 +291,9 @@ Optional.
 Copy this list into the YouTube description to add chapters to the video.
 
 ```
-0:00 Introduction to the formal chair
-0:08 Units: millimetres
+0:00 Introduction to the formal chair / Units: millimetres
 0:32 The parts of the chair
-1:06 Create Form for the cushion
-1:14 Box: 400 x 400 from the centre
+1:06 Create Form for the cushion / Box: 400 x 400 from the centre
 1:56 The soft cushion shape
 2:20 Show the origin planes
 2:35 Offset plane past the edge

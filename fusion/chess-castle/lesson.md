@@ -342,8 +342,7 @@ Optional.
 Copy this list into the YouTube description to add chapters to the video.
 
 ```
-0:00 Next piece: the castle
-0:08 Centre rectangle 30 x 60 mm
+0:00 Next piece: the castle / Centre rectangle 30 x 60 mm
 0:38 Insert the same SVG and fit it
 0:57 Delete the box and extra pieces
 1:28 Move the axis line to the centre

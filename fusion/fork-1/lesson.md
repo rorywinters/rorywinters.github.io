@@ -235,7 +235,6 @@ Copy this list into the YouTube description to add chapters to the video.
 4:30 Finish the sketch, insert again
 4:53 Turn it 90 or 180
 5:09 Size it inside the box
-5:40 The canvas in the Browser
-5:47 Calibrate (preview)
+5:40 The canvas in the Browser / Calibrate (preview)
 6:13 Next: the side view
 ```

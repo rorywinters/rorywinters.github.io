@@ -151,4 +151,15 @@ Make a **fancy column** using the skills from this lesson: loop cuts, selecting 
 
 Copy this list into the YouTube description to add chapters to the video.
 
-0:00 Intro · 0:11 Set up the cube · 0:55 Add loop cuts · 1:36 Remove a loop cut · 2:26 Show tool names · 2:57 Squeeze a ring · 3:16 Move a ring · 4:24 Shape two rings at once · 6:28 Make it fancy · 7:13 Assignment
+```
+0:00 Intro
+0:11 Set up the cube
+0:55 Add loop cuts
+1:36 Remove a loop cut
+2:26 Show tool names
+2:57 Squeeze a ring
+3:16 Move a ring
+4:24 Shape two rings at once
+6:28 Make it fancy
+7:13 Assignment
+```

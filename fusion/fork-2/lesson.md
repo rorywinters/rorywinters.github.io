@@ -185,8 +185,7 @@ Copy this list into the YouTube description to add chapters to the video.
 1:07 Insert the side view on the XZ plane
 1:35 Turn it 90, 180 or 270
 1:50 Flip it right side up
-2:15 Scale it to match
-2:22 Canvas opacity
+2:15 Scale it to match / Canvas opacity
 2:38 Distance, angle and flips
 2:56 Slide it into place
 3:13 Calibrate the side view to 19 mm
