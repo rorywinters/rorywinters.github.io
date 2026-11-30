@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- MEASUREMENT LAB - AREA & VOLUME CONVERSIONS - V2 (test version for Rory) -->
+<!-- MEASUREMENT LAB - AREA & VOLUME CONVERSIONS - V3 (test version for Rory) -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<title>Measurement Lab — Area &amp; volume conversions (V2)</title>
+<title>Measurement Lab — Area &amp; volume conversions (V3)</title>
 <link rel="stylesheet" href="../common/lab.css?v=9">
 <style>
 .pic{background:linear-gradient(#fbfdff,#e7eff5);border:1px solid var(--line);border-radius:10px;padding:6px}
@@ -53,7 +53,7 @@
     </div>
     <div id="breakdown" class="hidden"></div>
     <div id="summary" class="hidden" style="margin-top:6px"></div>
-    <details style="margin-top:6px">
+    <details id="howTo" style="margin-top:6px">
       <summary>How to convert centimetres to inches</summary>
       <ol style="margin:6px 0 0;padding-left:20px;line-height:1.6">
         <li><b>1 inch = 2.54 cm.</b> To change centimetres to inches, <b>divide by 2.54</b>.</li>
@@ -66,14 +66,14 @@
     </details>
   </div>
 </main>
-<footer>V2 · Test version. Level 10: lengths. Level 10+: area of a rectangle. Level 10++: volume of a box. Whole centimetres under 10. Manitoba Grade 10 Introduction to Applied and Pre-Calculus Mathematics, 10I.M.2 and 10I.M.3.</footer>
+<footer>V3 · Test version. Level 10: lengths. Level 10+: area of a rectangle. Level 10++: volume of a box. Whole centimetres under 10. Manitoba Grade 10 Introduction to Applied and Pre-Calculus Mathematics, 10I.M.2 and 10I.M.3.</footer>
 <script src="../common/levels.js?v=6"></script>
 <script src="../common/session.js?v=6"></script>
 <script src="../common/testmode.js?v=2"></script>
 <script src="../common/results.js?v=2"></script>
 <script>
 // ==========================================================
-//  MEASUREMENT LAB - AREA & VOLUME CONVERSIONS - V2
+//  MEASUREMENT LAB - AREA & VOLUME CONVERSIONS - V3
 //  Level 1 (10): convert one length, cm -> in.
 //  Level 2 (10+): rectangle, area cm² -> in².  Level 3 (10++): box, volume cm³ -> in³.
 //  All sizes are whole centimetres from 1 to 9.
@@ -184,9 +184,10 @@ function show(review) {
   draw(it);
   const badge = TM.mode === 'test' && LEVEL > 1 ? ` <span class="tmBanner">${TM.test.label}</span>` : TM.mode === 'test' ? ' <span class="tmBanner">Test</span>' : '';
   $('task').innerHTML = `Object ${cur + 1} of 10: ${it.name}${badge}`;
+  { const ht = document.getElementById('howTo'); if (ht) { ht.hidden = TM.mode === 'test'; if (ht.hidden) ht.open = false; } }   // V3: no formulas or how-to in a test
   $('facts').innerHTML = '<span class="fact">1 in = 2.54 cm</span>' + (method() === 'after' || method() === 'both' ? (LEVEL === 2 ? '<span class="fact">1 in² = 6.4516 cm²</span>' : '<span class="fact">1 in³ = 16.387 cm³</span>') : '') + '<span class="fact">Round inches to 2 decimal places</span>';
   $('work').innerHTML = S.map(s => s.head ? `<div class="whead">${s.head}</div>` :
-    `<div class="wrow"><span class="wl">${s.lbl}</span><span class="sum">${s.sum}</span><input data-s="${s.id}" inputmode="decimal" autocomplete="off" aria-label="${s.lbl}"><span>${s.unit}</span><span class="tag"></span></div>`).join('') +
+    `<div class="wrow"><span class="wl">${s.lbl}</span><span class="sum">${TM.mode === 'test' ? '' : s.sum}</span><input data-s="${s.id}" inputmode="decimal" autocomplete="off" aria-label="${s.lbl}"><span>${s.unit}</span><span class="tag"></span></div>`).join('') +
     (method() === 'both' ? '<div class="match" id="matchNote">Both ways should give the same answer (give or take a hundredth from rounding).</div>' : '');
   const ins = $('work').querySelectorAll('input');
   ins.forEach(inp => inp.addEventListener('keydown', e => { if (e.key === 'Enter') check(); }));
@@ -248,5 +249,6 @@ newRound();
 }
 </script>
 <script>(function(){var s=document.createElement('script');s.src='/assets/tester.js?v=4';document.head.appendChild(s);})();</script>
+<script src="/assets/newversion.js" defer></script>
 </body>
 </html>
