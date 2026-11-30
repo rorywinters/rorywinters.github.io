@@ -7,7 +7,7 @@ blurb: Start backed into a parking spot at a hardware store. Look along the aisl
 You start in a parked car, backed into a spot in front of a hardware store. You pull forward out of the spot, drive to the exit, and merge into traffic on the street, the way the Manitoba rules say to. It runs on any phone, computer or Chromebook in a web browser, with nothing to download.
 
 - **Learning objective:** We are learning to leave a parking lot safely: look before moving, stop before the sidewalk, yield to people walking and traffic, signal, and merge into a safe gap.
-- **Prior knowledge:** None. [Road Ready 1: Four-Way Stops](../road-ready-four-way-stops/) teaches the same controls, so doing it first helps (gas, brake, steering, gears, looking left and right).
+- **Prior knowledge:** None. [Road Ready: Four-Way Stops](../road-ready-four-way-stops/) teaches the same controls, so doing it first helps (gas, brake, steering, gears, looking left and right).
 - **What you need:** a phone or a computer with a web browser. On a phone, turn it sideways. Press the big green **Simulator** button at the top of this page.
 - **Time:** about 15 minutes
 
@@ -159,7 +159,7 @@ Busy try | RESET · drive it 3 times · 0 points | Try NIGHT with HEADLIGHTS
 ### 4B · Drive to the first four-way stop
 
 1. Speed up to near 50 km/h, staying in the right-hand lane.
-2. The GPS now counts intersections. Stop at the first four-way stop's white line (see [Road Ready 1: Four-Way Stops](../road-ready-four-way-stops/), Part 2).
+2. The GPS now counts intersections. Stop at the first four-way stop's white line (see [Road Ready: Four-Way Stops](../road-ready-four-way-stops/), Part 2).
 3. That's the end of this lesson. Click **MISTAKES** to see if anything went wrong, then **RESET** to try the parking lot again. Every try is different: the parked cars, people walking and traffic change.
 
 > Coming in the next build: a **Course** menu where **Parking lot** ends by itself at the first intersection. Until then, the drive keeps going through 8 intersections if you want to carry on.

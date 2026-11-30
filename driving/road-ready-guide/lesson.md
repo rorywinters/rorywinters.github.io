@@ -11,7 +11,7 @@ Road Ready is a driving simulator that runs in a web browser on a laptop, phone 
 - **What you need:** a laptop (keyboard and mouse) or a phone with a web browser. Chrome or Edge works best.
 - **Time:** about 15 minutes
 
-Road Ready lessons: **How to use the simulator** (this lesson) · [Road Ready 1: Four-Way Stops](../road-ready-four-way-stops/)
+Road Ready lessons: **How to use the simulator** (this lesson) · [Practice lot pylon drills](../road-ready-practice-lot/) · [Pulling away from the curb](../road-ready-curb/) · [Empty parking lot](../road-ready-empty-lot/) · [Busy lot, pull forward out](../road-ready-parking-lot/) · [Busy lot, back out](../road-ready-parking-lot-back-out/) · [Four-way stops](../road-ready-four-way-stops/) · [Traffic lights](../road-ready-traffic-lights/) · [Roundabouts](../road-ready-roundabouts/) · [Intersections, the whole town](../road-ready-town/) · [Narrow residential streets](../road-ready-narrow-streets/) · [The country road](../road-ready-country/) · [Parking skills](../road-ready-parking-skills/) · [Parallel parking on the street](../road-ready-parallel/) · [Road Ready Challenge](../road-ready-challenge/)
 
 > **Coming in the next build:** some things on this page are being added to Road Ready right now. They are marked **Coming in the next build**. If you don't see them yet, the simulator you have is the older build. A flashing **★ Test new build ★** button will tell you when the new one is ready (see 5D).
 
@@ -273,7 +273,7 @@ These are being built now. Steps may change when you test them.
 | Share one link | [rorywinters.github.io/driving](../) in Google Classroom |
 | Laptops or phones | Laptop keys are easiest · phones sideways |
 | Sound | Headphones, or low volume (signals tick, warnings beep) |
-| First class | This page (15 min), then [Road Ready 1: Four-Way Stops](../road-ready-four-way-stops/) |
+| First class | This page (15 min), then [Road Ready: Four-Way Stops](../road-ready-four-way-stops/) |
 | Everyone on the same course | Same **SCENARIO** (later **Course** and **Difficulty**), so scores can be compared |
 
 1. Post the link to the Driving page in [Google Classroom](https://classroom.google.com/). Nothing to install, no accounts.

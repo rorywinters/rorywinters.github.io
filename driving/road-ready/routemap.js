@@ -487,6 +487,8 @@
     const res = paint(ovG, ovSide, true);
     const names = (res ? res.gl : []).map(n => n.round ? 'the roundabout' : n.sig ? 'the traffic lights' : 'a stop').filter((v, k, a) => a.indexOf(v) === k);
     const tot = R.STOPS_TO_FINISH || 8;
+    const CHL = window.RR_CHALLENGE;   // build challenge: a challenge segment is short, and does not go back to the start
+    if (CHL && CHL.running && CHL.cur) { ov.querySelector('.visit').textContent = 'Challenge segment ' + (CHL.k + 1) + ' of ' + CHL.segs.length + ': ' + CHL.cur.name + '. Follow the GPS (and the yellow arrows, if there are any). The segment ends by itself when the skill is done.'; return; }
     if (R.SCENARIO === 'country') { ov.querySelector('.visit').textContent = 'From the yard at HOME to the FARM yard at the end of the road. The GPS tells you when to turn.'; return; }   // build feel
     ov.querySelector('.visit').textContent = 'Follow the yellow arrows: ' + tot + ' intersections' + (names.length ? ' (through ' + names.join(' and ') + ')' : '') + ', then back to the start (FINISH). The GPS tells you each turn, and the one after it.';
   }

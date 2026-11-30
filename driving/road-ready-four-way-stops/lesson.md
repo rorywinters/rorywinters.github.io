@@ -1,5 +1,5 @@
 ---
-title: Road Ready 1: Four-Way Stops
+title: Road Ready: Four-Way Stops
 program: Driving
 simulator: ../road-ready/?course=stops
 blurb: Drive a pretend car through a neighbourhood of four-way stops in your web browser. Shift into drive, follow the GPS, stop at the line, look both ways, take your turn, signal, watch for people walking and slow down in the school zone. Break a rule and the alarm goes off. About 20 minutes.

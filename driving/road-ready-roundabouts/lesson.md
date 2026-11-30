@@ -7,7 +7,7 @@ blurb: Drive a pretend car through two roundabouts in your web browser. Slow to 
 You drive the pretend car through the two roundabouts in town, four times, taking a different exit each time. It runs on any phone, computer or Chromebook in a web browser, with nothing to download. A mistake costs a point and you keep driving, so it's a safe place to learn what each rule feels like.
 
 - **Learning objective:** We are learning to drive through a single-lane roundabout: slow down, yield, go counter-clockwise and signal our exit.
-- **Prior knowledge:** [Road Ready 1: Four-Way Stops](../road-ready-four-way-stops/) (shifting into drive, steering, the LOOK buttons, signalling, stopping at the line). Reading the [roundabouts page of the MPI Driver's Handbook](https://apps.mpi.mb.ca/comms/drivershandbook/roundabouts.html) first helps.
+- **Prior knowledge:** [Road Ready: Four-Way Stops](../road-ready-four-way-stops/) (shifting into drive, steering, the LOOK buttons, signalling, stopping at the line). Reading the [roundabouts page of the MPI Driver's Handbook](https://apps.mpi.mb.ca/comms/drivershandbook/roundabouts.html) first helps.
 - **What you need:** a phone or a computer with a web browser. On a phone, turn it sideways. Press the big green **Simulator** button at the top of this page.
 - **Time:** about 15 minutes
 
@@ -41,10 +41,10 @@ You drive the pretend car through the two roundabouts in town, four times, takin
 | **GPS** | Dash panel, bottom right. At a roundabout it shows **↺** and the exit number, for example **↺3**, with the words "Roundabout: take the 3rd exit" and how far away it is |
 | **Pass counter** | Under the GPS: **Roundabout pass 1 of 4**. *(Coming in the next build. Today it says Intersection 1 of 8.)* |
 | **Speed limit** | The small sign in the dash panel. It turns **yellow** and reads **30** as you come up to a roundabout |
-| **LOOK LEFT** | Bottom left. Same as in [Road Ready 1](../road-ready-four-way-stops/) |
+| **LOOK LEFT** | Bottom left. Same as in [Road Ready: Four-Way Stops](../road-ready-four-way-stops/) |
 | **Signal stalk** | Left of the steering wheel: tap the **top half** for a right signal (or **E**) |
 | **MISTAKES** | Top. Opens the list of mistakes so far, with what you did and why |
-| Everything else | Same places as in [Road Ready 1: Four-Way Stops](../road-ready-four-way-stops/) |
+| Everything else | Same places as in [Road Ready: Four-Way Stops](../road-ready-four-way-stops/) |
 
 ```brief
 Part 1 · Start the course
@@ -65,7 +65,7 @@ Extra · Finished early? (optional)
 Harder drive | DIFFICULTY: Standard, then Road test | More cars, more people, stricter speed
 ```
 
-Links for this lesson: [Road Ready](../road-ready/?course=stops) · [MPI Driver's Handbook: Roundabouts](https://apps.mpi.mb.ca/comms/drivershandbook/roundabouts.html) · [City of Winnipeg: Roundabouts](https://legacy.winnipeg.ca/publicworks/trafficControl/roundabout.stm) · [Road Ready 1: Four-Way Stops](../road-ready-four-way-stops/)
+Links for this lesson: [Road Ready](../road-ready/?course=stops) · [MPI Driver's Handbook: Roundabouts](https://apps.mpi.mb.ca/comms/drivershandbook/roundabouts.html) · [City of Winnipeg: Roundabouts](https://legacy.winnipeg.ca/publicworks/trafficControl/roundabout.stm) · [Road Ready: Four-Way Stops](../road-ready-four-way-stops/)
 
 ## Part 1 · Start the course
 

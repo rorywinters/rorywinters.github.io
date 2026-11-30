@@ -1851,6 +1851,7 @@ function crYardRules(ps, inYard, frontOnRoad) {
   return false;
 }
 function crFinish() {
+  if (CH && CH.finishHook()) return;      // build challenge: the country road segment of a challenge ended
   P.done = true;
   const t = Math.round(P.t);
   $('doneText').textContent = 'Country road complete: out of the yard, 2 km of paved highway and gravel, over the hills, past the tractor and the animals, and into the farmyard. Time ' + Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0') + '.';
@@ -2155,6 +2156,7 @@ const CURB_START = { x: -38, z: B + 3.9, h: Math.PI / 2 }, CURB_GAP = 7.5, CURB_
 const BELT_COUNTS = ['curb'];      // build curb: (kept for testing) — build 28: Rory: the seatbelt must be worn in ALL situations
 // 'lot' = pull forward out of a parking spot, then the town (default); 'lotback' = back out of the spot (harder), then the town; 'stops' = the town only
 let SCENARIO = 'lot';
+let CH = null;      // build challenge: the Road Ready Challenge (challenge.js), set up after the PARA block
 { // build curb: ?course= in the page link opens that course (a lesson page links straight to its course)
   const q = (new URLSearchParams(location.search).get('course') || '').toLowerCase();
   if (['curb', 'lot', 'lotback', 'stops', 'country'].includes(q)) SCENARIO = q;
@@ -3046,13 +3048,15 @@ function reset() {
   levelDrive();   // build diff: Standard / Road test: rain on about 10% of drives
   applySky();   // hotfix Nov 30: headlight beam matches the lights setting after RESET
   // P7: points back to 0, the list cleared, a fresh drive
-  MISTAKES = []; lastMistake = {};
+  if (!(CH && CH.keep)) MISTAKES = [];     // build challenge: a challenge segment keeps the points from the segments before it
+  lastMistake = {};
   $('warn').hidden = true; warnT = 0; $('mlist').hidden = true;
   showScore();
   P.plan = null; P.planK = 0; P.homeLeg = false; P.rbWant = null; P.wrong = 0; if (['lot', 'lotback', 'stops', 'curb'].includes(SCENARIO)) planFrom(HOME_B, 3);   // Build 10: the whole route, planned now
   practiceReset();          // P7e: the practice lot (or switch it off for any other scenario)
   paraReset();              // PARA: parallel parking streets (or switch them off)
   narrowReset();            // NARROW: narrow streets (or switch them off)
+  if (CH) CH.afterReset();  // build challenge: put the car where this challenge segment starts (town segments), segment GOAL text
   SAFE = [{ t: now, x: P.x, z: P.z, h: P.h }];      // P7: the first safe spot to go back to
 }
 // MP: RESET / RESTART / DRIVE AGAIN in a multiplayer drive: a fresh drive for you (points back to 0) from your
@@ -4036,6 +4040,7 @@ function gpsThen() {            // Build 10: the turn after this one, smaller, u
   if (el.textContent !== txt) el.textContent = txt;
 }
 function finish() {
+  if (CH && CH.finishHook()) return;      // build challenge: a challenge segment ended (no normal finish card)
   P.done = true;
   const t = Math.round(P.t);
   const n = MISTAKES.length;
@@ -4098,6 +4103,13 @@ function paraReset() {     // PARA
 }
 function startParallel(level, round) { $('scen').hidden = true; SCENARIO = 'parallel'; PARA.choose(level, round); reset(); }   // PARA
 window.startParallel = startParallel;   // PARA
+
+// ---------- build challenge: ROAD READY CHALLENGE (everything else is in challenge.js) ----------
+import { makeChallenge } from './challenge.js?v=1';   // build challenge
+CH = makeChallenge({ P, get SCENARIO() { return SCENARIO; }, set SCENARIO(v) { SCENARIO = v; }, reset: () => reset(),   // build challenge
+  startPracticeLot: (m, d) => startPracticeLot(m, d), PRACTICE, NODES, nodeAt, DIRS, right, exitDir, exitNode, dirIndex, SIG_NODE, RB_NODES, school, LANE, B,
+  get MISTAKES() { return MISTAKES; }, clearMistakes: () => { MISTAKES = []; lastMistake = {}; showScore(); }, msg: (t, s) => msg(t, s), beep,
+  levelCard: () => levelCard(), fillList: (el) => fillList(el), LEVELS, get level() { return LEVEL; }, setLevel: (l) => setLevel(l), rrTestMode: () => rrTestMode(), mp: () => mpOn(), applySky: () => applySky() });
 
 // ---------- HUD ----------
 const wheelEl = $('wheel');
@@ -4209,6 +4221,7 @@ function frame(t) {
     if (SCENARIO === 'country') crStep(dt);   // P7g
     checkRules(dt); checkBeams(dt);
   }
+  if (CH && CH.running) CH.tick();            // build challenge: has this segment been done?
   if (mpOn() && MPH.frame) MPH.frame();       // MP: draw the other players (and, on a joiner, the host's traffic)
   updateBeams(false);
   if (P.signal && Math.floor(now * 2.5) !== lastBlink) { lastBlink = Math.floor(now * 2.5); if (lastBlink % 2 === 0) tick(); }
@@ -4304,7 +4317,8 @@ window.addEventListener('keyup', e => {
   if (k === 'gas') keyGas = false; else if (k === 'brake') keyBrake = false; else if (k === 'left') P.keyL = false; else if (k === 'right') P.keyR = false;
 });
 function act(a) {
-  if (a === 'RESET') return reset();
+  if (a === 'RESET') return CH && CH.on ? CH.restart() : reset();     // build challenge: RESET / DRIVE AGAIN in the challenge = back to the length card
+  if (a === 'SCEN_CHAL') return CH.open();                               // build challenge
   if (a === 'NIGHT') { setNight(!night); if (night && !P.lights) msg('It is dark: turn on your headlights (H)', 4); return; }   // P7: say so
   if (a === 'SCEN') { $('scen').hidden = false; return; }
   if (a === 'SCEN_CURB') { $('scen').hidden = true; SCENARIO = 'curb'; return reset(); }   // build curb
@@ -4428,6 +4442,7 @@ requestAnimationFrame(frame);
 { const q = (new URLSearchParams(location.search).get('course') || '').toLowerCase();   // build curb: ?course=practice / parking (practice lot)
   if (q === 'practice') startPracticeLot('drive'); else if (q === 'parking') startPracticeLot('park', 'a'); }
 if ((new URLSearchParams(location.search).get('course') || '').toLowerCase() === 'narrow') startNarrowStreets();   // NARROW: ?course=narrow
+if ((new URLSearchParams(location.search).get('course') || '').toLowerCase() === 'challenge') CH.open();   // build challenge: ?course=challenge
 { const u = new URLSearchParams(location.search); if ((u.get('course') || '').toLowerCase() === 'parallel') startParallel((u.get('level') || '').toLowerCase(), (u.get('round') || '').toLowerCase()); }   // PARA: ?course=parallel[&level=learner|standard|roadtest][&round=big|tight|left|uphill|downhill]
 window.ROAD = { gapTooSmall, lotCar, get WALK() { return WALK; }, PARKED, LOT, B, checkMirror, shift, get keyClutch() { return keyClutch; }, set keyClutch(v) { keyClutch = v; }, P, get AI() { return AI; }, get PEDS() { return PEDS; }, NODES, act, buildPath, blockReason, LINE, CAR_HALF, start: () => start(),
   SIG, RB, SIG_NODE, RB_NODE, lightFor, sigPhase, rbBlocked, ringVehicles, spawnCar, removeCar, pedBlocks, spawnPed, oncomingFor, redRightBlocked, pathPos, legAng, angOf, wrap2,

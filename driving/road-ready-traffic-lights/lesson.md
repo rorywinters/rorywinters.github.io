@@ -7,7 +7,7 @@ blurb: Drive through the traffic lights three times in your web browser: straigh
 You drive a pretend car through the traffic lights in the middle of town three times: once straight through, once turning right on a red light, and once turning left on a green light. It runs on any phone, computer or Chromebook in a web browser, with nothing to download. A mistake costs 1 point and you keep driving, so it's a safe place to learn what each rule feels like.
 
 - **Learning objective:** We are learning what green, amber and red lights mean, and how to turn right on red and left on green safely, by driving them in a simulator.
-- **Prior knowledge:** [Road Ready 1: Four-Way Stops](../road-ready-four-way-stops/) (starting the car, gears, gas, brake, steering, signals, looking left and right).
+- **Prior knowledge:** [Road Ready: Four-Way Stops](../road-ready-four-way-stops/) (starting the car, gears, gas, brake, steering, signals, looking left and right).
 - **What you need:** a phone or a computer with a web browser. On a phone, turn it sideways. Press the big green **Simulator** button at the top of this page. Reading the [traffic signals page of the MPI Driver's Handbook](https://apps.mpi.mb.ca/comms/drivershandbook/traffic-signs.html) first helps.
 - **Time:** about 20 minutes
 
@@ -35,7 +35,7 @@ You drive a pretend car through the traffic lights in the middle of town three t
 
 | Thing | Where on the screen |
 | --- | --- |
-| **Controls, dash panel, mirrors, LOOK buttons, signal stalk, shifter** | Same places as in [Road Ready 1](../road-ready-four-way-stops/) (see its **Where things are** table) |
+| **Controls, dash panel, mirrors, LOOK buttons, signal stalk, shifter** | Same places as in [Road Ready: Four-Way Stops](../road-ready-four-way-stops/) (see its **Where things are** table) |
 | **Traffic light** | Hanging over the intersection on a pole with an arm, facing you. Look at the bottom lamp for green, middle for amber, top for red |
 | **GPS** | In the dash panel: **Go straight at the lights**, **Turn right at the lights** or **Turn left at the lights**, and how far away they are |
 | **Lights pass counter** | In the GPS: **Lights pass 1 of 3** (coming in the next build) |
@@ -62,7 +62,7 @@ Extra · Finished early? (optional)
 Harder drives | DIFFICULTY → Standard, then Road test · NIGHT with HEADLIGHTS | More cars, shorter lights
 ```
 
-Links for this lesson: [Road Ready](../road-ready/?course=stops) · [MPI Driver's Handbook: traffic signals](https://apps.mpi.mb.ca/comms/drivershandbook/traffic-signs.html) · [MPI Driver's Handbook: left turns](https://apps.mpi.mb.ca/comms/drivershandbook/left-turns.html) · [MPI Driver's Handbook: right turns](https://apps.mpi.mb.ca/comms/drivershandbook/right-turns.html) · [Road Ready 1: Four-Way Stops](../road-ready-four-way-stops/)
+Links for this lesson: [Road Ready](../road-ready/?course=stops) · [MPI Driver's Handbook: traffic signals](https://apps.mpi.mb.ca/comms/drivershandbook/traffic-signs.html) · [MPI Driver's Handbook: left turns](https://apps.mpi.mb.ca/comms/drivershandbook/left-turns.html) · [MPI Driver's Handbook: right turns](https://apps.mpi.mb.ca/comms/drivershandbook/right-turns.html) · [Road Ready: Four-Way Stops](../road-ready-four-way-stops/)
 
 ## Part 1 · Start the course
 
