@@ -29,7 +29,7 @@ const fmt = (v, n = 0) => (Number.isFinite(v) ? v.toFixed(n) : '--');
 const RW = W.RWY;
 
 // ---------- settings (saved in this browser; ?wind=x10 etc. override) ----------
-const SET = Object.assign({ diff: 'learner', mode: 'practice', wind: 'calm', xside: 'right', cloud: 'none', vis: 'clear', rain: 'off', wiper: 'off', skin: 'cessna', sound: 'on', touch: 'auto', tilt: 'auto', haptics: 'on' },
+const SET = Object.assign({ diff: 'learner', mode: 'practice', wind: 'calm', xside: 'right', cloud: 'none', vis: 'clear', rain: 'off', wiper: 'off', skin: 'cessna', sound: 'on', touch: 'auto' },
   (() => { try { return JSON.parse(localStorage.getItem('sky-settings') || '{}'); } catch (e) { return {}; } })());
 for (const k of Object.keys(SET)) if (Q.get(k)) SET[k] = Q.get(k);
 const saveSet = () => { try { localStorage.setItem('sky-settings', JSON.stringify(SET)); } catch (e) { } };
@@ -628,7 +628,7 @@ function readControls(dt) {
     if (touch.rudL || touch.rudR) tR = (touch.rudR ? 1 : 0) - (touch.rudL ? 1 : 0);
   }
   const ramp = (cur, tgt, kb) => { const r = tgt === 0 ? 4 : kb; return cur + clamp(tgt - cur, -r * dt, r * dt); };
-  const kb = (touch.on && (touch.x || touch.y)) || tl ? 12 : 2.4;
+  const kb = (touch.on && (touch.x || touch.y)) || tl ? 12 : 2.4;   // tilt and the pad follow the hand quickly
   ctl.elev = ramp(ctl.elev, tE, kb); ctl.ail = ramp(ctl.ail, tA, kb); ctl.rud = ramp(ctl.rud, tR, touch.rudL || touch.rudR ? 6 : kb);
   if (k('ArrowUp')) ctl.thr = clamp(ctl.thr + 0.5 * dt, 0, 1);
   if (k('ArrowDown')) ctl.thr = clamp(ctl.thr - 0.5 * dt, 0, 1);
@@ -640,30 +640,53 @@ function readControls(dt) {
 // ---------- tilt to fly (phones) and haptics ----------
 // Rory: "on phones the plane should fly by TILTING the phone: forward = nose down, back = pull up,
 // left/right = roll (with coordinated rudder). Throttle stays on the on-screen lever."
-// The shared /assets/tilt.js (window.Tilt.read()) and /assets/haptics.js are loaded if they exist.
-// Clean input hook for anything else: SKY.tiltInput({ roll, pitch }) with -1..1
+// Uses the site's shared /assets/tilt.js (window.Tilt) and /assets/haptics.js (window.Haptics), loaded in index.html.
+// Tilt.enable() must run from a tap (iPhone asks for permission): the TILT button in the top bar does that
+// (phones only), and SETTINGS has the shared Tilt panel (switch, pose, CALIBRATE, sensitivity) and VIBRATION.
+// The Tilt ring (indicator) shows on screen while tilt is on.
+// Other input hook (tests, other sensors): SKY.tiltInput({ roll, pitch }) -1..1
 // (roll + = right, pitch + = tilted FORWARD = stick forward = nose down); SKY.tiltInput(null) turns it off.
-const TILT = { on: false, ext: null, roll: 0, pitch: 0 };
-function loadShared(src, cb) { fetch(src, { method: 'HEAD' }).then(r => { if (!r.ok) return; const s = document.createElement('script'); s.src = src; s.onload = cb; document.head.appendChild(s); }).catch(() => {}); }
-loadShared('/assets/tilt.js', () => { TILT.lib = window.Tilt || null; setupTilt(); });
-loadShared('/assets/haptics.js', () => {});
-function setupTilt() { TILT.on = !!TILT.lib && (SET.tilt === 'on' || (SET.tilt !== 'off' && touch.on)); }
+const TILT = { ext: null, lib: window.Tilt || null };
+const HAP = window.Haptics || null;
 function readTilt() {
   if (TILT.ext) return TILT.ext;
-  if (!TILT.on || !TILT.lib || !TILT.lib.read) return null;
-  try { const r = TILT.lib.read() || {}; const roll = r.roll ?? r.steer ?? 0, pitch = r.pitch ?? r.fwd ?? 0; return { roll: clamp(+roll || 0, -1, 1), pitch: clamp(+pitch || 0, -1, 1) }; } catch (e) { return null; }
+  const T = TILT.lib; if (!T || !T.read) return null;
+  try { const r = T.read() || {}; if (!r.on) return null; return { roll: clamp(+(r.roll ?? r.steer) || 0, -1, 1), pitch: clamp(+(r.pitch ?? r.fwd) || 0, -1, 1) }; } catch (e) { return null; }
 }
-const VIB = { stall: [40, 60, 40], thump: [35], jolt: [120, 40, 160], rumble: [15, 25, 15] };
-let vibT = 0;
+function tiltOn() { return !!(TILT.lib && TILT.lib.read && TILT.lib.read().on); }
+function updTiltBtn() { const b = $('tiltBtn'); if (!b) return; const on = tiltOn(); b.textContent = on ? 'TILT: ON' : 'TILT: OFF'; b.classList.toggle('on', on); }
+function setupTilt() {
+  const T = TILT.lib; if (!T) { $('tiltBtn').hidden = true; $('tiltSet').hidden = true; return; }
+  T.buildPanel($('tiltBox'), { title: 'TILT TO FLY', help: 'Tilt forward = nose down, tilt back = nose up, tilt left / right = roll and turn. Throttle: the lever on the right.' });
+  T.mountIndicator(document.body, { id: 'tiltIndFl', label: (o) => (o.fwd > 0.02 ? 'NOSE DOWN' : o.fwd < -0.02 ? 'NOSE UP' : Math.abs(o.steer) > 0.02 ? (o.steer > 0 ? 'ROLL R' : 'ROLL L') : 'LEVEL') });
+  T.on('enabled', updTiltBtn); T.on('disabled', updTiltBtn); T.on('settings', updTiltBtn);
+  // the TILT button (phones): the tap turns tilt on (permission on iPhone) and opens SETTINGS at the Tilt panel (CALIBRATE)
+  $('tiltBtn').onclick = (e) => {
+    e.stopPropagation();
+    const open = () => { openSettings(); $('tiltSet').scrollIntoView({ block: 'start' }); };
+    if (!tiltOn()) T.enable().then((ok) => { updTiltBtn(); if (!ok) say('Tilt is not available here (no tilt sensor, or permission refused). Use the STICK pad.', 4); else say('Tilt is ON. Hold the phone the way you like and tap CALIBRATE.', 4); open(); });
+    else open();
+  };
+  updTiltBtn();
+}
+function setupVibration() {
+  const b = $('vibBtn'); if (!b) return;
+  if (!HAP) { b.hidden = true; return; }
+  const paint = () => { const on = HAP.enabled(); b.textContent = 'VIBRATION: ' + (on ? 'ON' : 'OFF') + (HAP.supported() ? '' : ' (this phone can\'t vibrate)'); b.classList.toggle('on', on); };
+  b.onclick = () => { HAP.setEnabled(!HAP.enabled()); if (HAP.enabled()) HAP.play('tap'); paint(); };
+  paint();
+}
+const VIB = { stall: [40, 60, 40], thump: [35], jolt: [120, 40, 160] };
 function vib(name) {
-  if (!touch.on || SET.haptics === 'off') return;
-  try { if (window.Haptics && typeof window.Haptics.play === 'function') window.Haptics.play(name); else if (window.Haptics && typeof window.Haptics[name] === 'function') window.Haptics[name](); else if (navigator.vibrate) navigator.vibrate(VIB[name] || 30); } catch (e) { }
+  try { if (HAP) { if (HAP.enabled()) HAP.play(name); } else if (touch.on && navigator.vibrate) navigator.vibrate(VIB[name] || 30); } catch (e) { }
 }
+let vibT = 0, rumbleOn = false;
 function hapticsTick(dt) {
-  vibT -= dt; if (vibT > 0) return;
   const o = plane.out;
-  if (o.stallWarn && !o.onGround) { vib('stall'); vibT = 0.5; }
-  else if (o.onGround && o.gs > 5 && W.surface(plane.pos.x, plane.pos.z) === 'grass') { vib('rumble'); vibT = 0.3; }
+  const rough = !!(o.onGround && o.gs > 5 && W.surface(plane.pos.x, plane.pos.z) === 'grass' && !S.paused);
+  if (HAP && rough !== rumbleOn) { rumbleOn = rough; try { HAP.rumble(rough && HAP.enabled()); } catch (e) { } }
+  vibT -= dt; if (vibT > 0) return;
+  if (o.stallWarn && !o.onGround && !S.paused) { vib('stall'); vibT = 0.5; }
 }
 
 // ---------- input: touch (stick, pedals, throttle, buttons) ----------
@@ -863,7 +886,7 @@ function openSettings() { $('setPanel').hidden = false; $('setBtn').classList.ad
 function closeSettings() { $('setPanel').hidden = true; $('setBtn').classList.remove('on'); S.paused = !!S.wasPaused; }
 function openList() { fillList($('mlistOl')); $('mlistSum').textContent = `${MISTAKES.length} mistake${MISTAKES.length === 1 ? '' : 's'} so far · Points: ${MISTAKES.length ? '−' + MISTAKES.length : 0}`; $('mlistCard').hidden = false; }
 function setupUI() {
-  for (const [id, k] of [['sDiff', 'diff'], ['sMode', 'mode'], ['sWind', 'wind'], ['sXside', 'xside'], ['sCloud', 'cloud'], ['sVis', 'vis'], ['sRain', 'rain'], ['sWiper', 'wiper'], ['sSkin', 'skin'], ['sSound', 'sound'], ['sTouch', 'touch'], ['sTilt', 'tilt'], ['sHapt', 'haptics']]) {
+  for (const [id, k] of [['sDiff', 'diff'], ['sMode', 'mode'], ['sWind', 'wind'], ['sXside', 'xside'], ['sCloud', 'cloud'], ['sVis', 'vis'], ['sRain', 'rain'], ['sWiper', 'wiper'], ['sSkin', 'skin'], ['sSound', 'sound'], ['sTouch', 'touch']]) {
     const el = $(id); el.value = SET[k];
     el.onchange = () => {
       SET[k] = el.value; saveSet();
@@ -871,7 +894,6 @@ function setupUI() {
       if (['cloud', 'vis', 'rain', 'wiper'].includes(k)) applyWeather();
       if (k === 'skin') setSkin();
       if (k === 'touch') { setupTouch(); resize(); }
-      if (k === 'tilt' || k === 'touch') setupTilt();
       if (k === 'diff') { plane.opt.learner = learner(); plane.opt.pfactor = learner() ? 0.4 : 1; buildGuide(); }
       if (k === 'sound' && SET.sound === 'off' && AU.ctx) { AU.eng.gain.value = 0; AU.horn.gain.value = 0; }
     };
@@ -957,7 +979,7 @@ window.SKY = {
 };
 
 // ---------- go ----------
-setupUI(); setupTouch(); setSkin(); setWind(); applyWeather(); resize();
+setupUI(); setupTouch(); setupTilt(); setupVibration(); setSkin(); setWind(); applyWeather(); resize();
 startLesson(lesson); buildGuide();
 $('startCard').hidden = Q.get('skipstart') === '1';
 if (!$('startCard').hidden) { $('goal').hidden = true; $('checkCard').hidden = true; }
