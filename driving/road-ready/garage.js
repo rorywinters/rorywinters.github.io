@@ -1,5 +1,5 @@
 // ==========================================================
-//  ROAD READY - PARKING GARAGE - V1
+//  ROAD READY - PARKING GARAGE - V1 (v2: signs clear of walls, facing the driver)
 //  A multi-level PARKADE far west of the town (x about -4000; its map area is the box
 //  x -4400..-3600, z -400..400 - the rrY hook in sim.js tests exactly that box; out of sight of the
 //  town, the practice lot (z 470..665) and the country road (x > 3000)).
@@ -451,23 +451,36 @@ export function makeGarage(api) {
     STOPS.push({ L: R.lo, axis: 'w', at: RW, dir: 1, lat: [b.u0 + 0.4, b.uc], ri, what: 'bottom of the ramp' });        // coming DOWN, out onto the south aisle
   });
   STOPS.push({ L: 0, axis: 'w', at: 9.6, dir: 1, lat: [END, BX - 0.35], what: 'corner by the entrance' });
+  // V2 (Rory): every sign stands clear of walls and columns and faces the driver who must obey it.
   for (const st of STOPS) {
-    const y = st.L * H, side = st.dir < 0 ? st.lat[1] : st.lat[0];        // the sign is on the driver's right
-    const su = side + (st.dir < 0 ? 0.2 : -0.2), sw = st.at - st.dir * 0.25, yaw = st.dir < 0 ? 0 : Math.PI;
-    boxA(MT.post, su - 0.04, su + 0.04, y, y + 1.6, sw - 0.04, sw + 0.04);
-    plane(TX.stop, su, y + 1.85, sw + (st.dir < 0 ? 0.05 : -0.05), yaw, 0.6, 0.6);
-    strip(MT.white, [st.lat[0] + 0.1, st.at - st.dir * 0.25], [st.lat[1] - 0.1, st.at - st.dir * 0.25], 0.22, y + 0.02 + (st.ri !== undefined ? 0 : 0));
-    // a convex mirror on the far side of the aisle, so you can see round the blind corner
-    const mw = st.dir < 0 ? -WALL_IN + 0.15 : WALL_IN - 0.15, mu = (st.lat[0] + st.lat[1]) / 2;
-    disc(MT.orange, mu, y + 2.05, mw + (st.dir < 0 ? 0.01 : -0.01), st.dir < 0 ? 0 : Math.PI, 0.42);
-    disc(MT.mirror, mu, y + 2.05, mw + (st.dir < 0 ? 0.04 : -0.04), st.dir < 0 ? 0 : Math.PI, 0.36);
+    const y = st.L * H, yaw = st.dir < 0 ? 0 : Math.PI, lineW = st.at - st.dir * 0.25;
+    strip(MT.white, [st.lat[0] + 0.1, lineW], [st.lat[1] - 0.1, lineW], 0.22, y + 0.02);
+    if (st.ri !== undefined) {
+      // ramp exits: the sign hangs on a bracket from the shaft wall on the driver's right, just before the line,
+      // its edge 5 cm in from the wall face, its bottom 1.8 m above the ramp (cars pass under it)
+      const R = RAMPS[st.ri], b = BAYS[R.bay], sw = st.at - st.dir * 0.7, yr = rampY(R, sw);
+      const face = st.dir < 0 ? b.u1 - 0.4 : b.u0 + 0.4, su = face + (st.dir < 0 ? -0.36 : 0.36);
+      boxA(MT.post, Math.min(face, su), Math.max(face, su), yr + 2.38, yr + 2.43, sw - 0.025, sw + 0.025);      // bracket from the wall
+      boxA(MT.post, su - 0.02, su + 0.02, yr + 2.1, yr + 2.43, sw + st.dir * 0.03 - 0.02, sw + st.dir * 0.03 + 0.02);
+      plane(TX.stop, su, yr + 2.08, sw - st.dir * 0.01, yaw, 0.56, 0.56);
+    } else {
+      const su = st.lat[0] - 0.45, sw = lineW - st.dir * 0.2;       // ground corner: on a post on the driver's right, clear of the stalls
+      boxA(MT.post, su - 0.04, su + 0.04, y, y + 1.7, sw - 0.04, sw + 0.04);
+      plane(TX.stop, su, y + 1.95, sw - st.dir * 0.06, yaw, 0.6, 0.6);
+    }
+    // a convex mirror on a post at the far wall of the aisle, so you can see round the blind corner
+    const mw = st.dir < 0 ? -WALL_IN + 0.08 : WALL_IN - 0.08, mu = (st.lat[0] + st.lat[1]) / 2, pw = st.dir < 0 ? -WALL_IN - 0.05 : WALL_IN + 0.05;
+    boxA(MT.post, mu - 0.04, mu + 0.04, y + 1.0, y + 2.1, pw - 0.04, pw + 0.04);
+    disc(MT.orange, mu, y + 2.15, mw + (st.dir < 0 ? 0.01 : -0.01), yaw, 0.42);
+    disc(MT.mirror, mu, y + 2.15, mw + (st.dir < 0 ? 0.04 : -0.04), yaw, 0.36);
   }
   for (let L = 0; L < NL; L++) {
     const y = L * H, top = L === NL - 1;
     // corner mirrors (every floor), facing into the building at 45 degrees
     for (const [su, sw] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {
-      const yaw = Math.atan2(-su, -sw), cu = su * (BX - 0.9), cw = sw * (WALL_IN - 0.7);
-      disc(MT.orange, cu, y + 2.1, cw, yaw, 0.42); disc(MT.mirror, cu - su * 0.03, y + 2.1, cw - sw * 0.03, yaw, 0.36);
+      const yaw = Math.atan2(-su, -sw), cu = su * (BX - 0.6), cw = sw * (WALL_IN - 0.25);
+      boxA(MT.post, cu + su * 0.3 - 0.04, cu + su * 0.3 + 0.04, y + 1.0, y + 2.1, cw + sw * 0.3 - 0.04, cw + sw * 0.3 + 0.04);   // post on the parapet corner
+      disc(MT.orange, cu, y + 2.15, cw, yaw, 0.42); disc(MT.mirror, cu - su * 0.03, y + 2.15, cw - sw * 0.03, yaw, 0.36);
     }
     // one-way and do-not-enter signs hung over the aisles (between beams)
     const hy = y + (top ? 1.9 : 2.4), hang = (tex, u, w, yaw, ww, hh) => { if (!top) boxA(MT.post, u - 0.02, u + 0.02, hy + hh / 2, (L + 1) * H - SLAB, w - 0.02, w + 0.02); else boxA(MT.post, u - 0.04, u + 0.04, y, hy, w - 0.04, w + 0.04); plane(tex, u, hy, w, yaw, ww, hh); };
@@ -479,13 +492,21 @@ export function makeGarage(api) {
     RAMPS.forEach((R, ri) => {
       const b = BAYS[R.bay];
       if (R.lo === L) { hang(TX_UP[ri], b.uc + 4.2, 14.9, Math.PI / 2, 1.6, 0.4); }
-      if (R.lo + 1 === L) { hang(TX.down, b.uc - 4.2, -14.9, -Math.PI / 2, 1.6, 0.4); plane(TX.banner[L], b.uc + 1.8, y + (top ? 1.35 : 2.0), -WALL_IN + 0.02, 0, 2.4, 0.6); }
-      if (R.lo === L) plane(TX.banner[L], b.uc - 1.8, y + 2.0, WALL_IN - 0.02, Math.PI, 2.4, 0.6);
+      const banner = (u, s) => {          // a level banner on two posts standing on the parapet, facing into the building
+        const w = s * (WALL_IN - 0.03), by = y + (top ? 1.45 : 1.75);
+        for (const du of [-1.0, 1.0]) boxA(MT.post, u + du - 0.03, u + du + 0.03, y + 1.0, by, w + s * 0.08 - 0.03, w + s * 0.08 + 0.03);
+        plane(TX.banner[L], u, by, w - s * 0.02, s < 0 ? 0 : Math.PI, 2.4, 0.6);
+      };
+      if (R.lo + 1 === L) { hang(TX.down, b.uc - 4.2, -14.9, -Math.PI / 2, 1.6, 0.4); banner(b.uc + 1.8, -1); }
+      if (R.lo === L) banner(b.uc - 1.8, 1);
     });
     if (L === 0) hang(TX.exit, 26, -14.9, -Math.PI / 2, 1.6, 0.4);
     // 10 km/h on the wall where you arrive on each floor
-    plane(TX.max10, -BX + 0.37, y + 1.7, -13, Math.PI / 2, 0.45, 0.6);
-    plane(TX.max10, BX - 0.37, y + 1.7, 13, -Math.PI / 2, 0.45, 0.6);
+    for (const s of [-1, 1]) {          // 10 km/h on a post at each end wall, facing the cars driving toward it (clear of the entrance and exit)
+      const u = s * (BX - 0.4), w = -s * 18.5;
+      boxA(MT.post, u + s * 0.08 - 0.03, u + s * 0.08 + 0.03, y + 1.05, y + 1.75, w - 0.03, w + 0.03);
+      plane(TX.max10, u - s * 0.05, y + 1.75, w, s < 0 ? Math.PI / 2 : -Math.PI / 2, 0.45, 0.6);
+    }
   }
   buildGeo(); buildTex();
 

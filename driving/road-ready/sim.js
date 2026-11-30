@@ -4104,7 +4104,7 @@ window.startPracticeLot = startPracticeLot;
 document.querySelectorAll('[data-pl]').forEach(b => b.addEventListener('click', () => { startPracticeLot(b.dataset.pl, b.dataset.drill); b.blur(); }));
 
 // ---------- GARAGE: PARKING GARAGE hooks (everything else is in garage.js) ----------
-import { makeGarage } from './garage.js?v=1';
+import { makeGarage } from './garage.js?v=2';
 const GARAGE = makeGarage({ THREE, scene, P, renderer, myBody, MAT, hemi, sun, headlight, beep, carMesh, pedMesh, removeMesh, applySky: () => applySky(),
   mistake: (t, w) => mistake(t, w), msg: (t, s) => msg(t, s), start: (lv) => startGarage(lv), get MISTAKES() { return MISTAKES; },
   get carHalf() { return CAR_HALF_P; }, get carHW() { return CAR_HW; }, get now() { return now; }, get night() { return night; } });
