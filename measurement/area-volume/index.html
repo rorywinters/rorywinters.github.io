@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- MEASUREMENT LAB - AREA & VOLUME CONVERSIONS - V3 (test version for Rory) -->
+<!-- MEASUREMENT LAB - AREA & VOLUME CONVERSIONS - V4 (test version for Rory) -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<title>Measurement Lab — Area &amp; volume conversions (V3)</title>
+<title>Measurement Lab — Area &amp; volume conversions (V4)</title>
 <link rel="stylesheet" href="../common/lab.css?v=9">
 <style>
 .pic{background:linear-gradient(#fbfdff,#e7eff5);border:1px solid var(--line);border-radius:10px;padding:6px}
@@ -66,14 +66,14 @@
     </details>
   </div>
 </main>
-<footer>V3 · Test version. Level 10: lengths. Level 10+: area of a rectangle. Level 10++: volume of a box. Whole centimetres under 10. Manitoba Grade 10 Introduction to Applied and Pre-Calculus Mathematics, 10I.M.2 and 10I.M.3.</footer>
+<footer>V4 · Test version. Level 10: lengths. Level 10+: area of a rectangle. Level 10++: volume of a box. Whole centimetres under 10. Manitoba Grade 10 Introduction to Applied and Pre-Calculus Mathematics, 10I.M.2 and 10I.M.3.</footer>
 <script src="../common/levels.js?v=6"></script>
 <script src="../common/session.js?v=6"></script>
 <script src="../common/testmode.js?v=2"></script>
 <script src="../common/results.js?v=2"></script>
 <script>
 // ==========================================================
-//  MEASUREMENT LAB - AREA & VOLUME CONVERSIONS - V3
+//  MEASUREMENT LAB - AREA & VOLUME CONVERSIONS - V4
 //  Level 1 (10): convert one length, cm -> in.
 //  Level 2 (10+): rectangle, area cm² -> in².  Level 3 (10++): box, volume cm³ -> in³.
 //  All sizes are whole centimetres from 1 to 9.
@@ -160,7 +160,7 @@ function draw(it) {
       dim(x + w + 14, y + hh + 6, x + w + dp + 14, y + hh - dp + 6, '', 0, 0) + `<text x="${x + w + dp / 2 + 26}" y="${y + hh - dp / 2 + 22}" font-size="20" font-weight="700" fill="#9a3412">${d[1]} cm</text>` +
       dim(x - 18, y, x - 18, y + hh, '', 0, 0) + `<text x="${x - 28}" y="${y + hh / 2 + 7}" font-size="20" font-weight="700" fill="#9a3412" text-anchor="end">${d[2]} cm</text>`;
   }
-  g.innerHTML = `<defs><marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#c2410c"/></marker></defs>
+  g.innerHTML = `<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#c2410c"/></marker></defs>
     <text x="16" y="34" font-size="22" font-weight="700" fill="#1b2a35">${it.name}</text>
     <text x="16" y="58" font-size="15" fill="#5a6b78">${d.length === 1 ? 'length' : d.length === 2 ? 'length × width (a flat rectangle)' : 'length × width × height (a box)'} · not drawn to scale</text>${h}`;
   // fit everything (labels included) inside the picture, so nothing is cut off at the bottom or sides
@@ -250,5 +250,6 @@ newRound();
 </script>
 <script>(function(){var s=document.createElement('script');s.src='/assets/tester.js?v=4';document.head.appendChild(s);})();</script>
 <script src="/assets/newversion.js" defer></script>
+<script src="/assets/calc.js" defer></script>
 </body>
 </html>
