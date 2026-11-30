@@ -1,5 +1,12 @@
 [
   {
+    "id": "rr-guide",
+    "date": "Nov 30",
+    "title": "NEW lesson (not listed yet): Road Ready — How to use the simulator",
+    "url": "/driving/road-ready-guide/",
+    "note": "Controls, top bar, scoring, teacher section. New-build features marked 'coming in the next build'. Not on the Driving page yet — say if it should be listed first (before Four-way stops)."
+  },
+  {
     "id": "vocab-group-c",
     "date": "Nov 30",
     "title": "Vocabulary: vernier calipers, micrometer, combination square, speed square, multimeter",
