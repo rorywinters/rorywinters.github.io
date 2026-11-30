@@ -1,5 +1,9 @@
 // ==========================================================
 //  MEASUREMENT LAB - shared practice engine - V3 (grade 7–8 tools)
+//  V14: T.alignFirst puts "Line up at 0" at the far left (before View).
+//  T.onAlign(it) -> message: the tool moves the object itself (ruler: objects
+//  start loose near the ruler). T.mustAlign(it) -> message blocks Check
+//  (no try used) until the object is lined up.
 //  V13: Practice / Test mode (common/testmode.js). Tools may set T.tests
 //  [{id,label,short}] and T.onTestMode(mode, test) to set up the round;
 //  rows with class "mode" (the ruler's Questions row) show in Practice only.
@@ -242,10 +246,11 @@ function start(T) {
     ab.innerHTML = '<span class="long">Line up at 0</span><span class="short">Line up at 0</span>';
     ab.onclick = () => {
       const it = cur(); if (it.state !== 'todo') return;
+      if (T.onAlign) { const m = T.onAlign(it); redraw(); preset(view === 'free' ? HOME.id : view); return setFeedback(m, 'good'); }
       if (it.off) { it.off = 0; redraw(); setFeedback(T.alignMoved || 'Moved: the start is now on 0. Now read the other end.', 'good'); }
       else setFeedback(T.alignAlready || 'Already lined up on 0. No need to move it.', 'good');
     };
-    ag.append(ab); vg.after(ag);
+    ag.append(ab); if (T.alignFirst) vg.before(ag); else vg.after(ag);
   }
   // ---------- Practice / Test (common/testmode.js) ----------
   let TM = null;
@@ -315,6 +320,8 @@ function start(T) {
       if (!/^\d*\.?\d+$/.test(ps)) return setFeedback('After the ± sign, type the uncertainty as a number.', 'bad');
       pv = Number(ps);
     }
+    const mustMsg = T.mustAlign && T.mustAlign(it);
+    if (mustMsg) return setFeedback(mustMsg, 'bad');   // e.g. the ruler: line the object up first (no try used)
     const noInput = T.noInput && T.noInput(it);     // e.g. fill-to-a-volume: nothing to type
     if (FE && FE.on) { const m = FE.missing(); if (m) return setFeedback(m, 'bad'); }
     if (!raw && !noInput) return setFeedback('Type your reading first.', 'bad');
@@ -361,6 +368,7 @@ function start(T) {
     const it = cur(); if (it.state !== 'todo' || it.hinted) return;
     it.hinted = true;
     if (T.align && it.off) it.off = 0;      // the hint lines it up on 0 too
+    if (T.align) it.loose = null;
     S.revealed = true; redraw(); showBreakdown(it); hintState(it); fillSelect();
     setFeedback('Hint: here is how to read it. You can still answer, but this object now scores 0.', '');
   }
@@ -385,7 +393,7 @@ function start(T) {
   }
   function finish(it) {
     hintState(it);
-    if (T.align) it.off = 0;   // answer shown with the object on 0
+    if (T.align) { it.off = 0; it.loose = null; }   // answer shown with the object on 0
     S.revealed = true; $('check').disabled = true; $('next').disabled = false;
     redraw(); showBreakdown(it); fillSelect(); hintState(it);
     if (R.items.every(x => x.state !== 'todo')) showSummary();
