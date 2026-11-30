@@ -1417,7 +1417,51 @@ function prepareNode(n) {
 }
 
 // ---------- GPS ----------
+// Build 10: the WHOLE route is planned when the drive starts (shown on the overview and the MAP with arrows).
+// It goes through the traffic lights and the roundabout and ends back on the start street. A wrong turn re-plans.
+const HOME_A = nodeAt(-1, 1), HOME_B = nodeAt(0, 1);          // the start street: south street, west block
+const homeX = () => SCENARIO === 'stops' ? START.x : LOT.exitX;
+const isHomeExit = (n, e) => (n === HOME_A && e[0] > 0.5) || (n === HOME_B && e[0] < -0.5);
+function makePlan(n, a, needSig, needRb, minLen) {
+  for (let L = Math.max(1, minLen); L <= minLen + 7; L++) {
+    let best = null, bestCost = 1e9;
+    for (let tries = 0; tries < 700; tries++) {
+      let cn = n, ca = a, sg = needSig, rb = needRb; const steps = [], seen = new Map(); let ok = true, cost = 0;
+      for (let k = 0; k < L; k++) {
+        const d = DIRS[ca];
+        let opts = ['S', 'L', 'R'].filter(t => exitNode(cn, exitDir(d, t)));
+        if (k === L - 1) opts = opts.filter(t => isHomeExit(cn, exitDir(d, t)));
+        if (!opts.length) { ok = false; break; }
+        const t = pick(opts);
+        steps.push({ n: cn, a: ca, t });
+        cost += (seen.get(cn.id) || 0) * 2; seen.set(cn.id, (seen.get(cn.id) || 0) + 1);
+        if (cn.sig) sg = false;
+        if (cn.round) rb = false;
+        const e = exitDir(d, t); cn = exitNode(cn, e); ca = dirIndex(e);
+      }
+      if (!ok || sg || rb) continue;
+      cost += steps.filter(q => q.t === 'S').length * 0.3;          // a few more turns makes a better lesson
+      if (cost < bestCost) { best = steps; bestCost = cost; if (cost < 1.5) break; }
+    }
+    if (best) return best;
+  }
+  return null;
+}
+function planFrom(n, a) {
+  P.plan = makePlan(n, a, !P.visSig, !P.visRb, Math.max(1, STOPS_TO_FINISH - P.stops)); P.planK = 0; P.homeLeg = false;
+}
+const planTotal = () => P.plan ? P.stops + (P.plan.length - P.planK) : STOPS_TO_FINISH;
+const planStep = () => P.plan && P.plan[P.planK];
+function homeLegCheck() {      // on the last street: finish when you are back at the start
+  if (!P.homeLeg || P.done) return;
+  const h = P.homeLeg, w = [P.x - h.n.x, P.z - h.n.z], along = dot(w, h.e), lat = Math.abs(w[0] * h.e[1] - w[1] * h.e[0]);
+  if (lat < 8 && along >= Math.abs(homeX() - h.n.x) - 3) finish();
+  else if (lat > 14 || along < -20) { P.homeLeg = false; P.plan = null; }   // left the start street: re-plan at the next corner
+}
 function chooseGps(n, a) {
+  let st = planStep();
+  if (!st || st.n !== n || st.a !== a) { planFrom(n, a); st = planStep(); }
+  if (st) return st.t;
   const d = DIRS[a];
   const ok = ['S', 'L', 'R'].filter(t => exitNode(n, exitDir(d, t)));
   // P6: the route takes you through the traffic lights, then the roundabout, then anywhere
@@ -1436,19 +1480,39 @@ const EXIT_NO = { R: 1, S: 2, L: 3 }, ORD = ['', '1st', '2nd', '3rd', '4th'];
 // It takes 1 point, shows a really small note above the wheel, and the drive goes on.
 // The same mistake is not counted again for 6 s.
 const MISTAKE_LOG = []; let POINTS = 0; const lastMis = {};
+// Build 10: TEST mode (window.RR_TEST_MODE or ?mode=test) shows nothing but the -1 until the end report
+const rrTestMode = () => !!window.RR_TEST_MODE || /[?&]mode=test\b/.test(location.search);
+const sentence = (t) => t.charAt(0) + t.slice(1).toLowerCase();
+function showMinus() {          // a small red -1 just above the steering wheel for one second
+  let n = document.getElementById('misNote');
+  if (!n) { n = document.createElement('div'); n.id = 'misNote';
+    n.style.cssText = 'position:fixed;z-index:6;pointer-events:none;transform:translate(-50%,-100%);color:#ff4a4a;font:900 18px/1 system-ui,Arial,sans-serif;text-shadow:0 1px 3px #000,0 0 2px #000;transition:opacity .25s';
+    document.body.appendChild(n); }
+  const w = document.getElementById('wheelWrap'), r = w ? w.getBoundingClientRect() : null;
+  n.style.left = (r && r.width ? r.left + r.width / 2 : innerWidth / 2) + 'px';
+  n.style.top = (r && r.width ? r.top - 4 : innerHeight - 260) + 'px';
+  n.textContent = '\u22121'; n.style.opacity = '1';
+  clearTimeout(showMinus.tm); showMinus.tm = setTimeout(() => { n.style.opacity = '0'; }, 1000);
+}
+function instructorTip(title, why) {   // PRACTICE mode: your driving instructor says why, top-right corner
+  let b = document.getElementById('rrTip');
+  if (!b) { b = document.createElement('div'); b.id = 'rrTip';
+    b.style.cssText = 'position:fixed;top:60px;right:10px;z-index:6;pointer-events:none;max-width:260px;background:rgba(255,255,255,.94);color:#1b1f24;font:600 13px/1.3 system-ui,Arial,sans-serif;padding:7px 10px 8px;border-radius:12px 12px 2px 12px;box-shadow:0 3px 12px rgba(0,0,0,.45);transition:opacity .4s';
+    document.body.appendChild(b); }
+  b.innerHTML = '<div style="font-size:11px;color:#2c6cb5;font-weight:800;letter-spacing:.5px">YOUR INSTRUCTOR</div><b></b><div></div>';
+  b.querySelector('b').textContent = sentence(title) + '.';
+  b.lastChild.textContent = why || '';
+  b.style.opacity = '1';
+  clearTimeout(instructorTip.tm); instructorTip.tm = setTimeout(() => { b.style.opacity = '0'; }, 6500);
+}
 function fail(title, why) {
   if (P.done) return;
   const t = performance.now() / 1000;
   if (lastMis[title] && t - lastMis[title] < 6) return;
   lastMis[title] = t;
   POINTS -= 1; MISTAKE_LOG.push({ title, why, t: P.t });
-  let n = document.getElementById('misNote');
-  if (!n) { n = document.createElement('div'); n.id = 'misNote';
-    n.style.cssText = 'position:fixed;left:50%;bottom:300px;transform:translateX(-50%);z-index:6;pointer-events:none;background:rgba(20,22,26,.78);color:#ff8a8a;font:700 13px/1.3 system-ui,Arial,sans-serif;padding:3px 9px;border-radius:7px;max-width:300px;text-align:center;transition:opacity .4s';
-    document.body.appendChild(n); }
-  n.textContent = '\u22121  ' + title.charAt(0) + title.slice(1).toLowerCase() + '   (' + POINTS + ')';
-  n.title = why; n.style.opacity = '1';
-  clearTimeout(fail.tm); fail.tm = setTimeout(() => { n.style.opacity = '0'; }, 1800);
+  showMinus();
+  if (!rrTestMode()) instructorTip(title, why);
   alarm();
 }
 const $ = (id) => document.getElementById(id);
@@ -1542,6 +1606,7 @@ function reset() {
   msg('');
   applySky();   // hotfix Nov 30: headlight beam matches the lights setting after RESET
   POINTS = 0; MISTAKE_LOG.length = 0; for (const k in lastMis) delete lastMis[k];   // interim points reset
+  P.plan = null; P.planK = 0; P.homeLeg = false; planFrom(HOME_B, 3);   // Build 10: the whole route, planned now
   practiceReset();          // P7e: the practice lot (or switch it off for any other scenario)
 }
 let msgT = 0;
@@ -1701,11 +1766,17 @@ function leaveNode(n, turn) {
   if (n.sig) P.visSig = true;
   if (n.round) P.visRb = true;
   if (P.gps && turn !== P.gps) msg('Recalculating...');
+  const st = planStep();
+  if (st && st.n === n && st.t === turn) {
+    P.planK++;
+    if (P.planK >= P.plan.length) { P.homeLeg = { n, e: exitDir(DIRS[st.a], turn) }; msg('Last turn done! Drive back to the start.', 3); }
+  } else if (st) P.plan = null;                       // wrong way: a new plan at the next intersection
   P.inNode = null; P.node = null; P.gps = null;
-  if (P.stops >= STOPS_TO_FINISH) finish();
+  if (!P.plan && !P.homeLeg && P.stops >= STOPS_TO_FINISH + 12) finish();    // safety net
 }
 function stepIntersections(dt) {
   if (P.failed || P.done) return;
+  homeLegCheck();
   // leaving an intersection
   if (P.inNode) {
     const n = P.inNode;
@@ -1718,10 +1789,10 @@ function stepIntersections(dt) {
       const dh = wrapA(P.h - P.entryH);
       const turn = dh > Math.PI / 4 ? 'L' : dh < -Math.PI / 4 ? 'R' : 'S';
       const want = turn === 'L' ? -1 : turn === 'R' ? 1 : 0;
-      if (n.sig && P.entryLight === 'R' && turn !== 'R') return fail('RAN A RED LIGHT', 'Red means stop behind the stop line and wait for the green light.');
-      if (P.signalAtLine !== want) {
-        if (turn === 'S') return fail('SIGNAL ON BUT WENT STRAIGHT', 'Your signal told the other drivers you were turning. Only signal for a turn.');
-        return fail('NO ' + (turn === 'L' ? 'LEFT' : 'RIGHT') + ' SIGNAL', n.sig ? 'Signal before you turn, as you come up to the lights.' : 'Signal before you turn, while you wait at the stop line.');
+      if (n.sig && P.entryLight === 'R' && turn !== 'R') fail('RAN A RED LIGHT', 'Red means stop behind the stop line and wait for the green light.');
+      if (P.signalAtLine !== want) {     // build 10: count it and still leave the intersection (the drive keeps going)
+        if (turn === 'S') fail('SIGNAL ON BUT WENT STRAIGHT', 'Your signal told the other drivers you were turning. Only signal for a turn.');
+        else fail('NO ' + (turn === 'L' ? 'LEFT' : 'RIGHT') + ' SIGNAL', n.sig ? 'Signal before you turn, as you come up to the lights.' : 'Signal before you turn, while you wait at the stop line.');
       }
       leaveNode(n, turn);
     }
@@ -1826,7 +1897,7 @@ function stepRoundabout(dt) {
     const e = Math.abs(dx) > Math.abs(dz) ? [Math.sign(dx), 0] : [0, Math.sign(dz)];
     const k = Math.round(wrap2(angOf(e[0], e[1]) - legAng(P.a)) / (Math.PI / 2)) % 4;
     const turn = ['U', 'R', 'S', 'L'][k];
-    if (P.signal <= 0 && now - P.rbSigT > 1.0) return fail('NO RIGHT SIGNAL BEFORE YOUR EXIT', 'Signal right before you leave a roundabout, so drivers waiting to go in know you are getting off.');
+    if (P.signal <= 0 && now - P.rbSigT > 1.0) fail('NO RIGHT SIGNAL BEFORE YOUR EXIT', 'Signal right before you leave a roundabout, so drivers waiting to go in know you are getting off.');
     leaveNode(n, turn);
   }
 }
@@ -2044,10 +2115,29 @@ function stepLot(dt) {
   }
 }
 
+function gpsThen() {            // Build 10: the turn after this one, smaller, under the GPS
+  let el = document.getElementById('gpsThen');
+  if (!el) { const g = document.getElementById('gps'); if (!g) return; el = document.createElement('div'); el.id = 'gpsThen';
+    el.style.cssText = 'order:2;width:100%;font-size:9.5px;line-height:1.1;color:#b9cbe2;font-weight:600'; g.insertBefore(el, document.getElementById('gpsCount')); }
+  let txt = '';
+  if (P.plan && !P.homeLeg && !P.done) {
+    const ahead = P.lot || (!P.node && !P.inNode), k = P.lot ? 0 : P.planK + (ahead ? 0 : 1), q = P.plan[k];
+    if (q) txt = (ahead && !P.lot ? 'Next: ' : 'Then: ') + (q.n.round ? 'roundabout, ' + ORD[EXIT_NO[q.t]] + ' exit' : WORD[q.t].toLowerCase() + (q.n.sig ? ' at the lights' : ' at the stop'));
+    else if (P.plan.length) txt = 'Then: back to the start';
+  }
+  if (el.textContent !== txt) el.textContent = txt;
+}
 function finish() {
   P.done = true;
   const t = Math.round(P.t);
-  $('doneText').textContent = (SCENARIO !== 'stops' ? 'Out of the parking lot and ' : '') + STOPS_TO_FINISH + ' intersections (four-way stops, a traffic light and a roundabout). Time ' + Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0') + '. ' + (MISTAKE_LOG.length ? 'Mistakes: ' + MISTAKE_LOG.length + ' (' + POINTS + ' points): ' + MISTAKE_LOG.map(m => m.title.toLowerCase()).join('; ') + '.' : 'No mistakes!');
+  const dt = $('doneText');
+  dt.textContent = (SCENARIO !== 'stops' ? 'Out of the parking lot, ' : '') + P.stops + ' intersections (four-way stops, a traffic light and a roundabout) and back to the start. Time ' + Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0') + '. ' + (MISTAKE_LOG.length ? 'Mistakes: ' + MISTAKE_LOG.length + ' (' + POINTS + ' points)' : 'No mistakes!');
+  if (MISTAKE_LOG.length) {       // Build 10: every mistake with the reason (what the instructor would say)
+    const ul = document.createElement('ul');
+    ul.style.cssText = 'text-align:left;margin:8px 0 0;padding-left:20px;max-height:38vh;overflow:auto;font-size:13px;line-height:1.35';
+    MISTAKE_LOG.forEach(m => { const li = document.createElement('li'), b = document.createElement('b'); b.textContent = '\u22121 ' + sentence(m.title) + ': '; li.append(b, m.why || ''); ul.append(li); });
+    dt.append(ul);
+  }
   $('done').hidden = false;
   beep(660, 0, 0.15, 0.1, 'sine'); beep(880, 0.16, 0.25, 0.1, 'sine');
 }
@@ -2110,11 +2200,15 @@ function hud() {
     if (P.inNode.round) { $('gpsArrow').textContent = '\u21ba' + EXIT_NO[P.gps]; $('gpsText').textContent = 'Take the ' + ORD[EXIT_NO[P.gps]] + ' exit. Signal right before it'; }
     else { $('gpsArrow').textContent = ARROW[P.gps]; $('gpsText').textContent = WORD[P.gps]; }
     $('gpsDist').textContent = '';
+  } else if (P.homeLeg) {
+    const h = P.homeLeg, d = Math.max(0, Math.round(Math.abs(homeX() - h.n.x) - dot([P.x - h.n.x, P.z - h.n.z], h.e)));
+    $('gpsArrow').textContent = '\u2691'; $('gpsText').textContent = 'Back to the start'; $('gpsDist').textContent = d + ' m';
   } else { $('gpsArrow').textContent = '↑'; $('gpsText').textContent = 'Follow the road'; $('gpsDist').textContent = ''; }
+  gpsThen();
   if (!(P.node && P.gps && !P.inNode)) $('gpsBar').style.width = '0%';
   ['rear', 'left', 'right'].forEach(k => mirrorBoxes[k].classList.toggle('chk', now - (mirrorFlash[k] || -9) < 0.7));
   $('lightsBtn').classList.toggle('on', !!P.lights); $('dashLights').classList.toggle('lit', !!P.lights);
-  $('gpsCount').textContent = P.lot ? 'Parking lot' : 'Intersection ' + Math.min(P.stops + 1, STOPS_TO_FINISH) + ' of ' + STOPS_TO_FINISH;
+  $('gpsCount').textContent = P.lot ? 'Parking lot' : P.homeLeg ? 'Last street' : 'Intersection ' + Math.min(P.stops + 1, planTotal()) + ' of ' + planTotal();
   const blink = Math.floor(now * 2.5) % 2 === 0;
   $('lookL').classList.toggle('on', P.look > 0); $('lookR').classList.toggle('on', P.look < 0);
   void blink;
@@ -2327,4 +2421,4 @@ resize();
 requestAnimationFrame(frame);
 window.ROAD = { gapTooSmall, lotCar, get WALK() { return WALK; }, PARKED, LOT, B, checkMirror, shift, get keyClutch() { return keyClutch; }, set keyClutch(v) { keyClutch = v; }, P, get AI() { return AI; }, get PEDS() { return PEDS; }, NODES, act, buildPath, blockReason, LINE, CAR_HALF, start: () => start(),
   SIG, RB, SIG_NODE, RB_NODE, lightFor, sigPhase, rbBlocked, ringVehicles, spawnCar, removeCar, pedBlocks, spawnPed, oncomingFor, redRightBlocked, pathPos, legAng, angOf, wrap2,
-  get now() { return now; }, get SCENARIO() { return SCENARIO; }, onRoad, reset };   // for testing
+  get now() { return now; }, get SCENARIO() { return SCENARIO; }, get STOPS_TO_FINISH() { return planTotal(); }, testFail: (t, w) => fail(t, w), get HOME() { return { x: homeX(), z: B, a: HOME_A, b: HOME_B }; }, makePlan, onRoad, reset };   // for testing

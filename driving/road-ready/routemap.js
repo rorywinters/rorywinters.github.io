@@ -1,5 +1,8 @@
 // ==========================================================
-//  ROAD READY - ROUTE MAP - V1
+//  ROAD READY - ROUTE MAP - V2
+//  V2 (build 10): draws the WHOLE planned route (sim.js plans it at the start) as a
+//  yellow line with little direction arrows, from START, through every turn, back to
+//  the start (chequered FINISH). The MAP shows what is left of it from your car.
 //  A toggleable ROUTE OVERVIEW MAP (Rory: "Have a button to give an
 //  overview of the path that can be toggled.").
 //  - Adds a MAP button to the top bar and the V key. Press again, tap the
@@ -161,12 +164,46 @@
     return out;
   }
 
+  // ---------- V2: the planned route as world points ----------
+  function routePts(R, whole) {
+    const P = R.P, plan = P.plan, B = R.B || 110, L = R.LOT, H = R.HOME;
+    if (!plan || !plan.length || !H) return [];
+    const OFF = 3, IN = 17;
+    const rt = (d) => rightOf(d);
+    const pts = [];
+    const k0 = whole ? 0 : Math.min(P.planK || 0, plan.length);
+    if (whole || P.lot) {
+      if (P.lot && L) pts.push([P.x, P.z], [L.exitX, L.z0], [L.exitX, B + OFF]);
+      else if (whole && R.SCENARIO !== 'stops' && L) pts.push([L.exitX, L.z0], [L.exitX, B + OFF]);
+      else pts.push([P.x, P.z]);
+    } else if (!P.homeLeg) pts.push([P.x, P.z]);
+    for (let k = whole || P.lot ? 0 : k0; k < plan.length; k++) {
+      const st = plan[k], n = st.n, d = DIRS[st.a], e = st.t === 'L' ? leftOf(d) : st.t === 'R' ? rightOf(d) : d;
+      const rd = rt(d), re = rt(e);
+      if (!(k === k0 && !whole && !P.lot && P.inNode === n)) pts.push([n.x - d[0] * IN + rd[0] * OFF, n.z - d[1] * IN + rd[1] * OFF]);
+      if (n.round) {
+        const rc = 9.25;
+        let a0 = Math.atan2(-d[1], -d[0]) - 0.35, a1 = Math.atan2(e[1], e[0]) + 0.35;
+        while (a1 > a0) a1 -= 2 * Math.PI;
+        for (let q = 0; q <= 10; q++) { const a = a0 + (a1 - a0) * q / 10; pts.push([n.x + Math.cos(a) * rc, n.z + Math.sin(a) * rc]); }
+      } else if (st.t === 'S') pts.push([n.x + rd[0] * OFF, n.z + rd[1] * OFF]);
+      else pts.push([n.x + (rd[0] + re[0]) * OFF, n.z + (rd[1] + re[1]) * OFF]);
+      pts.push([n.x + e[0] * IN + re[0] * OFF, n.z + e[1] * IN + re[1] * OFF]);
+      if (k === plan.length - 1) pts.push([H.x, n.z + re[1] * OFF]);
+    }
+    if (!whole && P.homeLeg) {
+      const h = P.homeLeg, re = rt(h.e);
+      pts.length = 0; pts.push([P.x, P.z], [H.x, h.n.z + re[1] * OFF]);
+    }
+    return pts;
+  }
+
   // ---------- drawing ----------
   function paint(g, side, ov) {            // draws the map into canvas context g (side x side px); ov = the start overview
     const R = window.ROAD;
     if (!R || !R.P) return null;
     const P = R.P, nodes = R.NODES || [], B = R.B || 110, EXT = R.EXT || B + 70;
-    const total = R.STOPS_TO_FINISH || 8;
+    const total = R.STOPS_TO_FINISH || 8;   // V2: sim.js reports the planned total
     const hw = highwayPolys();
     // world bounds
     let x0 = -EXT - 16, x1 = EXT + 16, z0 = -EXT - 16, z1 = EXT + 16;
@@ -286,6 +323,39 @@
       g.strokeRect(X(L.exitX - L.exitHalf) - 2, Z(B + 5) - 2, L.exitHalf * 2 * s + 4, (L.z0 - B - 5) * s + 4);
     }
 
+    // V2: the planned route with direction arrows (whole route on the overview, what is left on the MAP)
+    const route = routePts(R, ov);
+    if (route.length > 1) {
+      g.save();
+      g.strokeStyle = 'rgba(0,0,0,.45)'; g.lineWidth = Math.max(5, sym * 0.6);
+      g.beginPath(); route.forEach(([x, z], k) => k ? g.lineTo(X(x), Z(z)) : g.moveTo(X(x), Z(z))); g.stroke();
+      g.strokeStyle = '#ffd84a'; g.lineWidth = Math.max(2.5, sym * 0.32);
+      g.beginPath(); route.forEach(([x, z], k) => k ? g.lineTo(X(x), Z(z)) : g.moveTo(X(x), Z(z))); g.stroke();
+      // little arrows along the line, every so many pixels
+      const gap = Math.max(34, sym * 3.4), head = Math.max(5, sym * 0.62);
+      let carry = gap * 0.5;
+      g.fillStyle = '#ffd84a'; g.strokeStyle = '#3a2a00'; g.lineWidth = 1;
+      for (let k = 1; k < route.length; k++) {
+        const ax = X(route[k - 1][0]), az = Z(route[k - 1][1]), bx = X(route[k][0]), bz = Z(route[k][1]);
+        const len = Math.hypot(bx - ax, bz - az); if (len < 0.5) continue;
+        const ang = Math.atan2(bz - az, bx - ax);
+        let at = carry;
+        while (at < len) {
+          const x = ax + (bx - ax) * at / len, z = az + (bz - az) * at / len;
+          g.beginPath(); g.moveTo(x + Math.cos(ang) * head, z + Math.sin(ang) * head);
+          g.lineTo(x + Math.cos(ang + 2.45) * head, z + Math.sin(ang + 2.45) * head);
+          g.lineTo(x + Math.cos(ang - 2.45) * head, z + Math.sin(ang - 2.45) * head); g.closePath(); g.fill(); g.stroke();
+          at += gap;
+        }
+        carry = at - len;
+      }
+      // FINISH flag (chequered square) where the route ends = back at the start
+      const [fx2, fz2] = route[route.length - 1], q = Math.max(4, sym * 0.42);
+      for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) { g.fillStyle = (a + b) % 2 ? '#111' : '#fff'; g.fillRect(X(fx2) - 1.5 * q + a * q, Z(fz2) - 1.5 * q + b * q, q, q); }
+      g.fillStyle = '#fff'; g.font = '800 ' + Math.round(sym * 0.9) + 'px system-ui,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'top';
+      g.fillText('FINISH', X(fx2), Z(fz2) + 1.7 * q);
+      g.restore();
+    }
     // other cars
     const ai = R.AI || [];
     g.fillStyle = '#e8e8e8';
@@ -303,29 +373,7 @@
     // north marker
     g.fillStyle = '#cfd8e3'; g.font = '800 11px system-ui,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'top'; g.fillText('N ↑', side - 16, 4);
 
-    // start overview: where you start, and the road to the first intersection (the GPS picks the turn there)
     if (ov) {
-      let pts = [[P.x, P.z]], first = null;
-      if (P.lot && L) {
-        pts.push([L.exitX, L.z0], [L.exitX, B + 2]);
-        first = nodes.filter(n => Math.abs(n.z - B) < 1 && n.x > L.exitX).sort((a, b) => a.x - b.x)[0] || null;
-        if (first) pts.push([first.x, B + 2]);
-      } else {
-        const f = [Math.sin(P.h), Math.cos(P.h)];
-        let best = 1e9;
-        for (const n of nodes) {
-          const w = [n.x - P.x, n.z - P.z], d = w[0] * f[0] + w[1] * f[1], lat = Math.abs(w[0] * f[1] - w[1] * f[0]);
-          if (lat < 6 && d > 5 && d < best) { best = d; first = n; }
-        }
-        if (first) pts.push([P.x + f[0] * best, P.z + f[1] * best]);
-      }
-      g.strokeStyle = '#ffd84a'; g.lineWidth = Math.max(3, sym * 0.35); g.setLineDash([sym * 0.8, sym * 0.6]);
-      g.beginPath(); pts.forEach(([x, z], k) => k ? g.lineTo(X(x), Z(z)) : g.moveTo(X(x), Z(z))); g.stroke(); g.setLineDash([]);
-      if (first) {
-        g.strokeStyle = '#ffd84a'; g.lineWidth = 3; g.beginPath(); g.arc(X(first.x), Z(first.z), Math.max(sym * 1.6, first.round ? 12.5 * s + 4 : 0), 0, 7); g.stroke();
-        g.fillStyle = '#ffd84a'; g.font = '800 ' + Math.round(sym * 0.95) + 'px system-ui,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'bottom';
-        g.fillText('1st turn: GPS tells you here', X(first.x), Z(first.z) - sym * 1.9);
-      }
       g.fillStyle = '#1a9a3a'; g.strokeStyle = '#fff'; g.lineWidth = 2;
       g.beginPath(); g.arc(px, pz, sz * 1.5, 0, 7); g.stroke();
       g.fillStyle = '#9fe8a8'; g.font = '900 ' + Math.round(sym * 1.05) + 'px system-ui,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'bottom';
@@ -405,7 +453,8 @@
     const R = window.ROAD; if (!R || !R.P) return;
     const res = paint(ovG, ovSide, true);
     const names = (res ? res.gl : []).map(n => n.round ? 'the roundabout' : n.sig ? 'the traffic lights' : 'a stop').filter((v, k, a) => a.indexOf(v) === k);
-    ov.querySelector('.visit').textContent = names.length ? 'Your route must go through ' + names.join(' and ') + ' (pink dashed rings). The GPS picks each turn as you come up to an intersection.' : '';
+    const tot = R.STOPS_TO_FINISH || 8;
+    ov.querySelector('.visit').textContent = 'Follow the yellow arrows: ' + tot + ' intersections' + (names.length ? ' (through ' + names.join(' and ') + ')' : '') + ', then back to the start (FINISH). The GPS tells you each turn, and the one after it.';
   }
   function showOverview() {
     const goal = document.getElementById('goal'), gt = document.getElementById('goalText');
