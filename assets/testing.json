@@ -1,5 +1,12 @@
 [
   {
+    "id": "rr-parallel-v1",
+    "date": "Nov 30",
+    "title": "NEW: Road Ready build 29 — Parallel parking on the street",
+    "url": "/driving/road-ready/?course=parallel",
+    "note": "4 random rounds then pull out: big space, tight space, left side on one-way Elm St, uphill/downhill (wheel direction + parking brake: L key or P-BRAKE). Learner has guide marks and TOP VIEW (T). Try ?course=parallel&level=roadtest too. Check: hydrant 3 m, crosswalk 3 m, corner 9 m, bus stop 18 m, curb ≤30 cm good / ≤45 OK; is a 10% hill too steep?"
+  },
+  {
     "id": "mlab-cash-register-v1",
     "date": "Nov 30",
     "title": "NEW: Math Lab — Cash register (V1)",
