@@ -848,6 +848,7 @@ function oncomingFor(n, a, T, ignore) {
   }
   if (ignore && P.node === n && !P.inNode && P.a === o && pTurn() !== 'L' && P.v > 1 && lightFor(o) !== 'R' && (P.s - CAR_HALF_P - LINE) / P.v < T) return P;
   if (ignore && P.inNode === n && P.a === o && P.signalAtLine >= 0 && Math.hypot(P.x - n.x, P.z - n.z) < 12) return P;
+  if (ignore && P.node === n && !P.inNode && P.a === o && pTurn() !== 'L' && lightFor(o) === 'G' && (P.s - CAR_HALF_P - LINE) < 12) return P;   // hotfix Nov 30: a player waiting at the line goes first on the green (left-turners wait)
   return null;
 }
 // cars on the cross street still in the middle of the intersection (they went on the amber)
@@ -1298,7 +1299,9 @@ function approachSignal(prevFront, front) {
   if (Math.abs(P.v) < 0.15 && front <= LINE + 3.5 && front >= LINE - 0.6) {
     if (!P.stoppedAtLine) { P.stoppedAtLine = true; P.arr = now; }
   }
-  if (L !== 'G' && Math.abs(P.v) < 0.15 && front < LINE - 0.6 && front > LINE - 1.5 && !P.stoppedAtLine)
+  if (L === 'G' && Math.abs(P.v) < 0.15 && front < LINE - 0.6) P.stoppedOverLine = true;   // hotfix Nov 30: stopped there on green (waiting to turn) is not a stop-line mistake
+  if (Math.abs(P.v) >= 0.5) P.stoppedOverLine = false;
+  if (L !== 'G' && Math.abs(P.v) < 0.15 && front < LINE - 0.6 && front > LINE - 1.5 && !P.stoppedAtLine && !P.stoppedOverLine)
     return fail('STOPPED PAST THE STOP LINE', 'At a red or amber light, stop with the front of your car behind the white stop line.');
   if (Math.abs(P.v) < 0.5 && front < LINE + 8) {
     if (P.yaw > 0.8) P.lookedL = true;

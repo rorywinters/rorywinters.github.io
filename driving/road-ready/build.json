@@ -1,1 +1,1 @@
-{ "build": "20261130-4", "note": "Fix: rain no longer fails you with wipers on; headlights correct after RESET" }
+{ "build": "20261130-5", "note": "Fix: no CRASH when a left-turning car cuts across you on the green; no stop-line mistake for waiting on green" }
