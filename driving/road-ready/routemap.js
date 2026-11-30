@@ -167,7 +167,7 @@
       const want = P.route.concat(P.routeOpt ? [P.routeOpt] : []);
       return want.filter(n => n && !(P.vis && P.vis.has && P.vis.has(n.id)));
     }
-    return nodes.filter(n => (n.sig && !P.visSig) || (n.round && !P.visRb));
+    return nodes.filter(n => (n.sig && !P.visSig) || (n.round && (P.rbLeft ? P.rbLeft.includes(n) : !P.visRb)));   // P7b: two roundabouts
   }
 
   // ---------- highway (only if another version exposes one) ----------

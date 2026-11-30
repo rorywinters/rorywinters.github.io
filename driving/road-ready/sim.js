@@ -1,5 +1,12 @@
 // ==========================================================
 //  ROAD READY - PROGRAM 7 (browser driving simulator, Three.js)
+//  P7b: a SECOND ROUNDABOUT on the west street (same size and rules). Every
+//  planned route goes through at least one roundabout, sometimes both. Fairer
+//  roundabouts: the inner part of each splitter is flat painted hatching (only
+//  the part past the crosswalk is a raised curb), the corners where the streets
+//  meet the circle are flared, 15 cm of give on the island and splitter curbs;
+//  the yield check allows 0.6 m past the teeth and keeps watching until you are
+//  on the circle (no cutting in); AI cars brake for anything stopped on their path.
 //  P7 (Rory's request): a mistake no longer ends the drive. Each one costs 1 point
 //  (Points: -1, -2, ...), shows a small '-1' above the steering wheel for about a
 //  second with one quiet beep (what and why go in the MISTAKES list), and you keep driving. The same mistake isn't counted again for 6 s,
@@ -114,12 +121,15 @@ const exitDir = (d, t) => t === 'L' ? left(d) : t === 'R' ? right(d) : d;
 const exitNode = (n, e) => nodeAt(n.i + Math.round(e[0]), n.j + Math.round(e[1]));
 // P6: the centre corner has TRAFFIC LIGHTS, the middle of the east street has a ROUNDABOUT
 const SIG_NODE = nodeAt(0, 0), RB_NODE = nodeAt(1, 0);
-SIG_NODE.sig = true; RB_NODE.round = true;
+const RB_NODES = [RB_NODE, nodeAt(-1, 0)];        // P7b: a second roundabout on the west street
+SIG_NODE.sig = true; RB_NODES.forEach(n => { n.round = true; });
+const nearRb = (x, z) => RB_NODES.reduce((b, n) => Math.hypot(x - n.x, z - n.z) < Math.hypot(x - b.x, z - b.z) ? n : b);   // P7b: the closest roundabout
 // signal cycle (seconds): north-south green, amber, all red, then east-west green, amber, all red
 const SIG = { g: 12, y: 3.5, ar: 1.5, t0: 0 };
 SIG.cyc = 2 * (SIG.g + SIG.y + SIG.ar);
 // roundabout sizes (m from its centre): island, outer edge, the path cars drive, yield line, crosswalk, splitter islands
-const RB = { r0: 6, r1: 12.5, rc: 9.25, yl: 13, cw: 19.5, s0: 12.8, s1: 26, zone: 40, inOff: 0.6, outOff: 0.6 };
+const RB = { r0: 6, r1: 12.5, rc: 9.25, yl: 13, cw: 19.5, s0: 12.8, s1: 26, zone: 40, inOff: 0.6, outOff: 0.6, fr: 5 };   // P7b: fr = radius of the flared corners
+const rbFlare = () => { const cl = 5 + RB.fr; return { cl, ca: Math.sqrt((RB.r1 + RB.fr) ** 2 - cl * cl) }; };   // P7b: centre of a corner flare (along, across the street)
 const RB_LIMIT = 30;
 const angOf = (vx, vz) => Math.atan2(-vz, vx);                 // map angle: 0 = east, +90 deg = north (counter-clockwise seen from above)
 const wrap2 = (a) => ((a % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
@@ -385,7 +395,7 @@ const ends = [-EXT + 16, -B - 9, -B + 9, -9, 9, B - 9, B + 9, EXT - 16];
 // P6: the streets stop a little further back from the roundabout (it is wider than a four-way stop)
 function trimEnd(v, c, along) {
   const n = NODES.find(q => q.round && (along === 'x' ? q.z === c && Math.abs(Math.abs(q.x - v) - 9) < 0.01 : q.x === c && Math.abs(Math.abs(q.z - v) - 9) < 0.01));
-  return n ? (along === 'x' ? n.x : n.z) + Math.sign(v - (along === 'x' ? n.x : n.z)) * 11.6 : v;
+  return n ? (along === 'x' ? n.x : n.z) + Math.sign(v - (along === 'x' ? n.x : n.z)) * rbFlare().ca : v;   // P7b: past the flared corner
 }
 for (const c of LINES) for (let k = 0; k < ends.length; k += 2) {
   sideStuff(trimEnd(ends[k], c, 'x'), c, trimEnd(ends[k + 1], c, 'x'), c, 'x');
@@ -443,9 +453,8 @@ function updateSignals() {
     for (const k of ['R', 'Y', 'G']) LAMP_MAT[ax][k].color.setHex(LAMP_COL[k][L === k ? 1 : 0]);
   }
 }
-// P6: the roundabout: round road, raised island with grass, curbs, splitter islands, yield lines, crosswalks set back
-{
-  const n = RB_NODE;
+// P6: the roundabout: round road, raised island with grass, curbs, splitter islands, yield lines, crosswalks set back (P7b: each one)
+for (const n of RB_NODES) {
   const flat = (geo, m, y) => { const o = new THREE.Mesh(geo, m); o.rotation.x = -Math.PI / 2; o.position.set(n.x, y, n.z); scene.add(o); return o; };
   flat(new THREE.CircleGeometry(RB.r1, 64), MAT.road, 0.015);
   flat(new THREE.RingGeometry(RB.rc - 0.08, RB.rc + 0.08, 64), M(0x55575c), 0.02);        // faint wear line where cars drive
@@ -454,8 +463,8 @@ function updateSignals() {
   box(0.35, 1.6, 0.35, n.x, 0.9, n.z, MAT.trunk);
   const leaf = new THREE.Mesh(new THREE.SphereGeometry(1.5, 12, 9), MAT.leaf); leaf.position.set(n.x, 2.5, n.z); scene.add(leaf);
   for (let k = 0; k < 8; k++) { const b = new THREE.Mesh(new THREE.SphereGeometry(0.55, 8, 6), MAT.leaf); const t = k * Math.PI / 4 + 0.4; b.position.set(n.x + 3.6 * Math.cos(t), 0.45, n.z + 3.6 * Math.sin(t)); scene.add(b); }
-  // outer curb between the streets
-  const dl = Math.asin(5 / RB.r1);
+  // outer curb between the streets (P7b: it starts where the flared corners end)
+  const FL = rbFlare(), dl = Math.atan2(FL.cl, FL.ca);
   for (let q = 0; q < 4; q++) {
     const t0 = q * Math.PI / 2 + dl, len = Math.PI / 2 - 2 * dl;
     const wall = new THREE.Mesh(new THREE.CylinderGeometry(RB.r1 + 0.05, RB.r1 + 0.05, 0.16, 20, 1, true, t0 + Math.PI / 2, len), MAT.curb);
@@ -467,8 +476,24 @@ function updateSignals() {
     const along = (s0, s1, l0, l1, h, m, y) => { const c = at((s0 + s1) / 2, (l0 + l1) / 2), L = s1 - s0, W = l1 - l0;
       return d[0] === 0 ? box(W, h, L, c[0], y, c[1], m) : box(L, h, W, c[0], y, c[1], m); };
     // splitter island down the middle of each street, with a gap for the crosswalk
-    along(RB.s0, RB.cw - 1.5, -0.65, 0.65, 0.16, MAT.curb, 0.08);
-    along(RB.cw + 1.5, RB.s1, -0.65, 0.65, 0.16, MAT.curb, 0.08);
+    // P7b: the part next to the circle is flat painted hatching (you may touch it); past the crosswalk it is a raised curb
+    along(RB.s0, RB.cw - 1.5, -0.65, 0.65, 0.01, MAT.white, 0.03);
+    for (let h = RB.s0 + 0.6; h < RB.cw - 2; h += 1.2) along(h, h + 0.6, -0.5, 0.5, 0.012, MAT.road, 0.034);
+    along(RB.cw + 2.5, RB.s1, -0.65, 0.65, 0.16, MAT.curb, 0.08);
+    // P7b: flared corners on both sides of the street: asphalt out to a curved curb
+    for (const sd of [-1, 1]) {
+      const loc = (al, lat) => at(al, sd * lat), pts = [];
+      const t0 = Math.atan2(5 - FL.cl, 0), t1 = Math.atan2(-FL.cl, -FL.ca);
+      for (let k = 0; k <= 10; k++) { const t = t0 + (t1 - t0) * k / 10; pts.push([FL.ca + RB.fr * Math.cos(t), FL.cl + RB.fr * Math.sin(t)]); }
+      const tr = Math.atan2(FL.cl, FL.ca), tq = Math.asin(5 / RB.r1);
+      for (let k = 1; k <= 6; k++) { const t = tr + (tq - tr) * k / 6; pts.push([RB.r1 * Math.cos(t), RB.r1 * Math.sin(t)]); }
+      const sh = new THREE.Shape(pts.map(([al, lat]) => { const w = loc(al, lat); return new THREE.Vector2(w[0], -w[1]); }));
+      const fm = new THREE.Mesh(new THREE.ShapeGeometry(sh), MAT.road); fm.rotation.x = -Math.PI / 2; fm.position.y = 0.016; scene.add(fm);
+      for (let k = 0; k < 10; k++) {            // the curved curb along the flare
+        const p0 = loc(...pts[k]), p1 = loc(...pts[k + 1]), L = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]);
+        const cb = box(L + 0.05, 0.16, 0.3, (p0[0] + p1[0]) / 2, 0.08, (p0[1] + p1[1]) / 2, MAT.curb); cb.rotation.y = -Math.atan2(p1[1] - p0[1], p1[0] - p0[0]);
+      }
+    }
     // yield line: a row of white triangles ("shark teeth") pointing at you
     for (let l = 1.0; l <= 4.6; l += 0.72) {
       const sh = new THREE.Shape(); sh.moveTo(-0.28, 0); sh.lineTo(0.28, 0); sh.lineTo(0, 0.75); sh.closePath();
@@ -552,12 +577,17 @@ function inSchool(x, z) {
 // ---------- where is road ----------
 function onRoad(x, z) {
   if (x > 3000) return crOnRoad(x, z);   // P7g: country road
-  {  // P6: the roundabout: island and splitter islands are curb; inside the outer edge is road
-    const dx = x - RB_NODE.x, dz = z - RB_NODE.z, r = Math.hypot(dx, dz);
-    if (r < RB.r0) return false;
+  for (const n of RB_NODES) {  // P6: the roundabout: island and splitter islands are curb; inside the outer edge is road
+    const dx = x - n.x, dz = z - n.z, r = Math.hypot(dx, dz);
+    if (r < RB.r0 - 0.15) return false;                  // P7b: 15 cm of give on the island and splitter curbs
     for (const [al, lat] of [[Math.abs(dx), Math.abs(dz)], [Math.abs(dz), Math.abs(dx)]])
-      if (lat < 0.65 && al > RB.s0 && al < RB.s1 && Math.abs(al - RB.cw) > 1.5) return false;
+      if (lat < 0.5 && al > RB.cw + 2.5 && al < RB.s1) return false;     // P7b: only the splitter past the crosswalk is raised
     if (r <= RB.r1) return true;
+    if (r < RB.r1 + 2 * RB.fr) {                         // P7b: the flared corners where each street meets the circle
+      const { cl, ca } = rbFlare();
+      for (const [al, lat] of [[Math.abs(dx), Math.abs(dz)], [Math.abs(dz), Math.abs(dx)]])
+        if (lat > 4.9 && al < ca && lat < cl && Math.atan2(lat, al) < Math.atan2(cl, ca) && Math.hypot(al - ca, lat - cl) > RB.fr - 0.15) return true;
+    }
   }
   for (const c of LINES) {
     if (Math.abs(z - c) <= 5 && Math.abs(x) <= EXT) return true;
@@ -1898,7 +1928,7 @@ function spawnCar(n, a, turn, s0, cruise = rnd(10, 12.5)) {
 const fogFar = () => night ? 170 : rain ? 130 : 180;
 function seeThrough(x, z) {
   if (inLotArea(x, z, 0) || onRoad(x, z)) return true;
-  if (Math.hypot(x - RB_NODE.x, z - RB_NODE.z) < RB.r1 + 8) return true;
+  if (RB_NODES.some(n => Math.hypot(x - n.x, z - n.z) < RB.r1 + 8)) return true;   // P7b: both roundabouts
   for (const c of LINES) {
     if (Math.abs(z - c) < 19 && Math.abs(x) <= EXT) return true;
     if (Math.abs(x - c) < 19 && Math.abs(z) <= EXT) return true;
@@ -2151,7 +2181,22 @@ function rbBlocked(who, a, n, strict) {
       return 'car';
     }
   }
+  if (!strict) for (const c of AI)         // P7b: a car just pulling in from the entry before mine (not on the circle yet) goes first
+    if (c !== who && c.node === n && c.state === 'crossing' && c.u < c.path.uIn + 1 && c.u > c.path.uStop - 1
+      && wrap2(thE - legAng(c.a) - RB.inOff) < 2.1) return 'car';
   return '';
+}
+// P7b: the player's yield: a car going round that would reach my joining point within T seconds (and isn't getting off first)
+function rbCutIn(n, a, T) {
+  const thE = legAng(a) + RB.inOff;
+  for (const V of ringVehicles(n)) {
+    if (V.who === P || V.exiting || V.v < 2) continue;
+    const up = wrap2(thE - V.th);
+    if (up > Math.PI) continue;
+    if (V.thOut !== undefined && wrap2(V.thOut - V.th) < up - 0.1) continue;
+    if (up * RB.rc / V.v < T) return V.who;
+  }
+  return null;
 }
 
 // ---------- scenarios: what's waiting at the next stop ----------
@@ -2208,11 +2253,12 @@ function prepareNode(n) {
 const HOME_A = nodeAt(-1, 1), HOME_B = nodeAt(0, 1);          // the start street: south street, west block
 const homeX = () => SCENARIO === 'stops' ? START.x : LOT.exitX;
 const isHomeExit = (n, e) => (n === HOME_A && e[0] > 0.5) || (n === HOME_B && e[0] < -0.5);
+// P7b: needRb = true (any roundabout) or a list of the roundabouts the route must go through
 function makePlan(n, a, needSig, needRb, minLen) {
   for (let L = Math.max(1, minLen); L <= minLen + 7; L++) {
     let best = null, bestCost = 1e9;
     for (let tries = 0; tries < 700; tries++) {
-      let cn = n, ca = a, sg = needSig, rb = needRb; const steps = [], seen = new Map(); let ok = true, cost = 0;
+      let cn = n, ca = a, sg = needSig, rb = Array.isArray(needRb) ? needRb.slice() : needRb; const steps = [], seen = new Map(); let ok = true, cost = 0;
       for (let k = 0; k < L; k++) {
         const d = DIRS[ca];
         let opts = ['S', 'L', 'R'].filter(t => exitNode(cn, exitDir(d, t)));
@@ -2222,10 +2268,10 @@ function makePlan(n, a, needSig, needRb, minLen) {
         steps.push({ n: cn, a: ca, t });
         cost += (seen.get(cn.id) || 0) * 2; seen.set(cn.id, (seen.get(cn.id) || 0) + 1);
         if (cn.sig) sg = false;
-        if (cn.round) rb = false;
+        if (cn.round) rb = Array.isArray(rb) ? rb.filter(q => q !== cn) : false;
         const e = exitDir(d, t); cn = exitNode(cn, e); ca = dirIndex(e);
       }
-      if (!ok || sg || rb) continue;
+      if (!ok || sg || (Array.isArray(rb) ? rb.length : rb)) continue;
       cost += steps.filter(q => q.t === 'S').length * 0.3;          // a few more turns makes a better lesson
       if (cost < bestCost) { best = steps; bestCost = cost; if (cost < 1.5) break; }
     }
@@ -2234,7 +2280,16 @@ function makePlan(n, a, needSig, needRb, minLen) {
   return null;
 }
 function planFrom(n, a) {
-  P.plan = makePlan(n, a, !P.visSig, !P.visRb, Math.max(1, STOPS_TO_FINISH - P.stops)); P.planK = 0; P.homeLeg = false;
+  // P7b: each drive wants one roundabout (picked at random), and half the time both if they fit in the same number of intersections
+  if (!P.rbWant) { const r = pick(RB_NODES); P.rbWant = Math.random() < 0.5 ? [r, ...RB_NODES.filter(q => q !== r)] : [r]; P.rbVis = new Set(); }
+  const minLen = Math.max(1, STOPS_TO_FINISH - P.stops), left = P.rbWant.filter(q => !P.rbVis.has(q.id));
+  let plan = makePlan(n, a, !P.visSig, left, minLen);
+  if (left.length > 1 && (!plan || plan.length > minLen)) {       // both won't fit: just the first one
+    P.rbWant = [P.rbWant[0]];
+    plan = makePlan(n, a, !P.visSig, P.rbWant.filter(q => !P.rbVis.has(q.id)), minLen);
+  }
+  P.rbLeft = P.rbWant.filter(q => !P.rbVis.has(q.id));
+  P.plan = plan; P.planK = 0; P.homeLeg = false;
 }
 const planTotal = () => P.plan ? P.stops + (P.plan.length - P.planK) : STOPS_TO_FINISH;
 const planStep = () => P.plan && P.plan[P.planK];
@@ -2245,13 +2300,14 @@ function homeLegCheck() {      // on the last street: finish when you are back a
   else if (lat > 14 || along < -20) { P.homeLeg = false; P.plan = null; }   // left the start street: re-plan at the next corner
 }
 function chooseGps(n, a) {
+  if (P.homeLeg) return null;      // P7b fix: on the last street the corner ahead is past the finish, so don't re-plan (it cleared homeLeg and the drive never ended)
   let st = planStep();
   if (!st || st.n !== n || st.a !== a) { planFrom(n, a); st = planStep(); }
   if (st) return st.t;
   const d = DIRS[a];
   const ok = ['S', 'L', 'R'].filter(t => exitNode(n, exitDir(d, t)));
   // P6: the route takes you through the traffic lights, then the roundabout, then anywhere
-  const target = !P.visSig && n !== SIG_NODE ? SIG_NODE : !P.visRb && n !== RB_NODE ? RB_NODE : null;
+  const target = !P.visSig && n !== SIG_NODE ? SIG_NODE : !P.visRb && !n.round ? nearRb(n.x, n.z) : null;
   if (target && target !== n) {
     const far = (t) => { const m = exitNode(n, exitDir(d, t)); return Math.abs(m.i - target.i) + Math.abs(m.j - target.j); };
     const best = Math.min(...ok.map(far));
@@ -2369,7 +2425,7 @@ function wrongSide(x, z, h) {
   return false;
 }
 function rbWrongWay(x, z, h) {
-  const dx = x - RB_NODE.x, dz = z - RB_NODE.z, r = Math.hypot(dx, dz);
+  const rn = nearRb(x, z), dx = x - rn.x, dz = z - rn.z, r = Math.hypot(dx, dz);   // P7b: the closest roundabout
   return r < RB.r1 + 0.3 && dot([Math.sin(h), Math.cos(h)], rbTan(angOf(dx, dz))) < -0.4;
 }
 function poseOk() {
@@ -2554,15 +2610,15 @@ function reset() {
   MISTAKES = []; lastMistake = {};
   $('warn').hidden = true; warnT = 0; $('mlist').hidden = true;
   showScore();
-  P.plan = null; P.planK = 0; P.homeLeg = false; if (['lot', 'lotback', 'stops'].includes(SCENARIO)) planFrom(HOME_B, 3);   // Build 10: the whole route, planned now
+  P.plan = null; P.planK = 0; P.homeLeg = false; P.rbWant = null; P.wrong = 0; if (['lot', 'lotback', 'stops'].includes(SCENARIO)) planFrom(HOME_B, 3);   // Build 10: the whole route, planned now
   practiceReset();          // P7e: the practice lot (or switch it off for any other scenario)
   SAFE = [{ t: now, x: P.x, z: P.z, h: P.h }];      // P7: the first safe spot to go back to
 }
 let msgT = 0;
-const GOAL_TOWN = 'follow the GPS through 8 intersections: four-way stops, a traffic light and a roundabout.';
+const GOAL_TOWN = 'follow the GPS through 8 intersections: four-way stops, a traffic light and roundabouts.';
 const GOAL_LOT_FWD = 'Pull forward out of your parking spot, leave the lot and merge into traffic, then ' + GOAL_TOWN + '<small>At the exit: stop before the sidewalk, look both ways, signal, and wait for a gap.</small>';
 const GOAL_LOT = 'Back out of your parking spot, leave the lot and merge into traffic, then ' + GOAL_TOWN + '<small>Before you back up: tap the rear-view mirror (M) and do a shoulder check (&darr;). Keep looking back while you reverse. Stop before the sidewalk, look both ways, signal, and wait for a gap.</small>';
-const GOAL_STOPS = 'Follow the GPS through 8 intersections (four-way stops, a traffic light and a roundabout) without breaking a rule of the road.';
+const GOAL_STOPS = 'Follow the GPS through 8 intersections (four-way stops, a traffic light and roundabouts) without breaking a rule of the road.';
 function msg(t, secs = 3) { $('msg').textContent = t; $('msg').hidden = !t; msgT = secs; }
 
 // work out which stop is ahead of the player
@@ -2664,7 +2720,7 @@ function shiftStep(k) {
   shift(list[Math.max(0, Math.min(list.length - 1, i + k))]);
 }
 
-const rbDist = () => Math.hypot(P.x - RB_NODE.x, P.z - RB_NODE.z);
+const rbDist = () => { const n = nearRb(P.x, P.z); return Math.hypot(P.x - n.x, P.z - n.z); };   // P7b: the closest roundabout
 const curLimit = () => SCENARIO === 'country' ? crLimit() : P.lot ? LOT_LIMIT : rbDist() < RB.zone ? RB_LIMIT : inSchool(P.x, P.z) ? SCHOOL_LIMIT : LIMIT;   // P7g: country road limit
 function checkRules(dt) {
   if (P.failed || P.done) return;
@@ -2674,9 +2730,9 @@ function checkRules(dt) {
   for (const [lx, lz] of [[CAR_HW, CAR_HALF_P], [-CAR_HW, CAR_HALF_P], [CAR_HW, -CAR_HALF_P], [-CAR_HW, -CAR_HALF_P]]) {
     const x = P.x + f[0] * lz - r[0] * lx, z = P.z + f[1] * lz - r[1] * lx;
     if (!onRoad(x, z)) {
-      const rr = Math.hypot(x - RB_NODE.x, z - RB_NODE.z);
+      const rn = nearRb(x, z), rr = Math.hypot(x - rn.x, z - rn.z), rlat = Math.min(Math.abs(x - rn.x), Math.abs(z - rn.z));   // P7b
       if (rr < RB.r0) mistake('DROVE ONTO THE ROUNDABOUT ISLAND', 'Go around the centre island counter-clockwise: keep it on your left and stay in the circle.');
-      else if (rr < RB.s1 + 1) mistake('HIT THE SPLITTER ISLAND', 'Stay to the right of the raised island in the middle of the street.');
+      else if (rr < RB.s1 + 1 && rlat < 1) mistake('HIT THE SPLITTER ISLAND', 'Stay to the right of the raised island in the middle of the street.');
       else mistake('HIT THE CURB', 'Your car left the road. Steer to stay in your lane.');
       return putBack();
     }
@@ -2726,8 +2782,12 @@ function leaveNode(n, turn) {
   if (turn !== 'S' || n.round) P.signal = 0;             // the signal cancels itself after the turn
   P.stops++;
   if (n.sig) P.visSig = true;
-  if (n.round) P.visRb = true;
-  if (P.gps && turn !== P.gps) msg('Recalculating...');
+  if (n.round) { P.visRb = true; if (P.rbVis) P.rbVis.add(n.id); if (P.rbLeft) P.rbLeft = P.rbLeft.filter(q => q !== n); }   // P7b
+  if (P.gps && turn !== P.gps) {        // P7b: count wrong turns; a wrong turn into a dead end says to turn around
+    P.wrong = (P.wrong || 0) + 1;
+    const e = turn === 'U' ? [-DIRS[P.a][0], -DIRS[P.a][1]] : exitDir(DIRS[P.a], turn);
+    msg(exitNode(n, e) ? 'Wrong turn: recalculating...' : 'Wrong turn: dead end. Turn around in the circle at the end of the street', 4);
+  }
   const st = planStep();
   if (st && st.n === n && st.t === turn) {
     P.planK++;
@@ -2849,9 +2909,10 @@ function approachRoundabout(prevFront, front) {
   const n = P.node;
   if (front < RB.yl + 24 && P.yaw > 0.8) P.lookedL = true;
   if (prevFront >= RB.cw - 1.2 && front < RB.cw - 1.2 && P.v > 0.3 && pedBlocks(n, [P.a])) mistake("DIDN'T YIELD TO A PERSON WALKING", 'Stop for people in the crosswalk before the roundabout.');
-  if (prevFront >= RB.yl && front < RB.yl) {
+  if (prevFront >= RB.yl - 0.6 && front < RB.yl - 0.6) {      // P7b: 0.6 m past the teeth is still 'at the line'
+    P.rbCutChk = true;
     if (!P.lookedL) mistake("DIDN'T LOOK LEFT", 'Before you go into a roundabout, look left for cars already going around.');
-    else if (rbBlocked(P, P.a, n, true)) mistake("DIDN'T YIELD AT THE ROUNDABOUT", 'Cars already in the roundabout (coming from your left) go first. Slow down and wait at the yield line for a gap.');
+    else if (rbBlocked(P, P.a, n, true) || rbCutIn(n, P.a, 2)) { P.rbCutChk = false; mistake("DIDN'T YIELD AT THE ROUNDABOUT", 'Cars already in the roundabout (coming from your left) go first. Slow down and wait at the yield line for a gap.'); }
     P.inNode = n; P.entryH = P.h; P.signalAtLine = P.signal; P.rbStopT = 0; P.rbSigT = P.signal > 0 ? now : -99;
   }
 }
@@ -2860,6 +2921,8 @@ function stepRoundabout(dt) {
   const n = P.inNode, dx = P.x - n.x, dz = P.z - n.z, r = Math.hypot(dx, dz), th = angOf(dx, dz);
   const f = [Math.sin(P.h), Math.cos(P.h)];
   if (P.signal > 0) P.rbSigT = now;
+  if (P.rbCutChk && r < RB.r1 - 0.5) P.rbCutChk = false;   // P7b: joined the circle
+  if (P.rbCutChk && P.v > 1 && rbCutIn(n, P.a, 1.2)) { P.rbCutChk = false; mistake("DIDN'T YIELD AT THE ROUNDABOUT", 'You pulled out in front of a car already going around. Wait at the yield line until there is a gap.'); }
   if (r < RB.r1 + 0.3 && P.v > 1 && dot(f, rbTan(th)) < -0.4) {
     mistake('WRONG WAY IN THE ROUNDABOUT', 'Traffic goes around a roundabout counter-clockwise. Turn right as you go in and keep the island on your left.');
     return putBack();                                   // P7: back to where you were going the right way
@@ -2884,7 +2947,7 @@ function rbYieldToPlayer(c, n) {
   const front = P.s - CAR_HALF_P - RB.yl;
   return front < 4 && front > -1;
 }
-const inRing = (x, z) => Math.hypot(x - RB_NODE.x, z - RB_NODE.z) < RB.r1 + 0.8;
+const inRing = (x, z) => RB_NODES.some(n => Math.hypot(x - n.x, z - n.z) < RB.r1 + 0.8);
 function stepAI(dt) {
   for (const c of AI) {
     const n = c.node, rb = !!n.round, sg = !!n.sig;
@@ -2940,6 +3003,11 @@ function stepAI(dt) {
       const dd = Math.hypot(o.x - c.x, o.z - c.z);
       if (dd < 14) vt = Math.min(vt, Math.sqrt(2 * 3 * Math.max(0, dd - 6.6)));
     }
+    if (rb && c.state !== 'approach' && c.state !== 'waiting')         // P7b: brake for anything stopped on my own path (e.g. you, waiting for a person on the exit)
+      for (let du = 2; du <= 22; du += 1) {
+        const q = pathPos({ path: c.path, u: c.u + du });
+        if (Math.hypot(P.x - q.x, P.z - q.z) < 1.8 || AI.some(o => o !== c && Math.hypot(o.x - q.x, o.z - q.z) < 1.8)) { vt = Math.min(vt, Math.sqrt(6 * Math.max(0, du - 6.0))); break; }
+      }
     if (rb && c.state !== 'approach' && c.state !== 'waiting') for (const o of AI) {     // close-range safety round the curves
       if (o === c || Math.abs(o.x - c.x) > 7 || Math.abs(o.z - c.z) > 7) continue;
       const w = [o.x - c.x, o.z - c.z], along = dot(w, f), lat = Math.abs(w[0] * f[1] - w[1] * f[0]);
@@ -3121,7 +3189,7 @@ function finish() {
   P.done = true;
   const t = Math.round(P.t);
   const n = MISTAKES.length;
-  $('doneText').textContent = (SCENARIO !== 'stops' ? 'Out of the parking lot, ' : '') + P.stops + ' intersections (four-way stops, a traffic light and a roundabout) and back to the start. Time ' + Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0') + '.';
+  $('doneText').textContent = (SCENARIO !== 'stops' ? 'Out of the parking lot, ' : '') + P.stops + ' intersections (four-way stops, a traffic light and ' + (P.rbVis && P.rbVis.size > 1 ? 'two roundabouts' : 'a roundabout') + ') and back to the start' + (P.wrong ? ', ' + P.wrong + ' wrong turn' + (P.wrong > 1 ? 's' : '') : '') + '. Time ' + Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0') + '.';
   // P7: the score and the list of mistakes
   $('doneScore').textContent = n ? 'Finished with ' + n + (n === 1 ? ' mistake' : ' mistakes') + ' (\u2212' + n + (n === 1 ? ' point' : ' points') + ')' : 'Finished with no mistakes (0 points). No rules broken!';
   $('doneScore').classList.toggle('neg', n > 0);
@@ -3177,7 +3245,7 @@ function hud() {
   $('limitBox').classList.toggle('school', limit === SCHOOL_LIMIT && !rbNear);
   $('limitBox').classList.toggle('advis', rbNear);
   if (P.lot) {          // P5: parking lot directions
-    const t = !P.backedOut ? (P.lotFwd ? ['\u2191', 'Pull forward out of your spot'] : ['\u2193', 'Back out of your spot']) : !P.exStop ? ['\u2191', 'Drive to the exit. Stop before the sidewalk'] : ['\u21b1', 'Turn right onto the street'];
+    const t = !P.backedOut ? (P.lotFwd ? ['\u2191', 'Pull forward out of your spot'] : ['\u2193', 'Back out of your spot']) : !P.exStop ? ['\u2191', 'Drive to the exit. Stop before the sidewalk'] : ['\u21b1', 'Turn onto the street: right is easiest, left is OK too'];
     $('gpsArrow').textContent = t[0]; $('gpsText').textContent = t[1]; $('gpsDist').textContent = ''; $('gpsBar').style.width = '0%';
   } else if (P.node && P.gps && !P.inNode) {
     const n = P.node, dist = Math.max(0, Math.round(P.s - (n.round ? RB.yl : LINE) - CAR_HALF_P));
@@ -3192,6 +3260,8 @@ function hud() {
   } else if (P.homeLeg) {
     const h = P.homeLeg, d = Math.max(0, Math.round(Math.abs(homeX() - h.n.x) - dot([P.x - h.n.x, P.z - h.n.z], h.e)));
     $('gpsArrow').textContent = '\u2691'; $('gpsText').textContent = 'Back to the start'; $('gpsDist').textContent = d + ' m';
+  } else if (!P.inNode && !P.homeLeg && (Math.abs(P.x) > B + 9 || Math.abs(P.z) > B + 9) && (P.x * Math.sin(P.h) + P.z * Math.cos(P.h)) > 0) {   // P7b: heading into a dead end
+    $('gpsArrow').textContent = '\u27f2'; $('gpsText').textContent = 'Dead end ahead: turn around in the circle at the end of the street'; $('gpsDist').textContent = '';
   } else { $('gpsArrow').textContent = '↑'; $('gpsText').textContent = 'Follow the road'; $('gpsDist').textContent = ''; }
   gpsThen();
   if (!(P.node && P.gps && !P.inNode)) $('gpsBar').style.width = '0%';
@@ -3428,4 +3498,4 @@ window.ROAD = { gapTooSmall, lotCar, get WALK() { return WALK; }, PARKED, LOT, B
   SIG, RB, SIG_NODE, RB_NODE, lightFor, sigPhase, rbBlocked, ringVehicles, spawnCar, removeCar, pedBlocks, spawnPed, oncomingFor, redRightBlocked, pathPos, legAng, angOf, wrap2,
   get now() { return now; }, get SCENARIO() { return SCENARIO; }, get STOPS_TO_FINISH() { return planTotal(); }, testFail: (t, w) => fail(t, w), get HOME() { return { x: homeX(), z: B, a: HOME_A, b: HOME_B }; }, makePlan, onRoad, reset,
   mistake, putBack, openList, closeList, finish, get MISTAKES() { return MISTAKES; }, get SAFE() { return SAFE; }, checkRules, stepIntersections, stepLot, set ROAD_NIGHT(v) { setNight(v); },
-  playerSees, steerGain, get spawnLog() { return spawnLog; }, set spawnLog(v) { spawnLog = v; }, nodeAt, stepLotTraffic, beamCars, get carGeom() { const z = CARS[carCfg.size] || CARS.medium; return { wb: z.wb, rb: z.half - z.rearOH, half: z.half }; }, get highOn() { return highOn; }, _headlight: headlight, _scene: scene, _THREE: THREE, _rig: rig, findNext };   // for testing
+  playerSees, steerGain, get spawnLog() { return spawnLog; }, set spawnLog(v) { spawnLog = v; }, nodeAt, stepLotTraffic, beamCars, get carGeom() { const z = CARS[carCfg.size] || CARS.medium; return { wb: z.wb, rb: z.half - z.rearOH, half: z.half }; }, get highOn() { return highOn; }, _headlight: headlight, _scene: scene, _THREE: THREE, _rig: rig, findNext, RB_NODES, get rbLeft() { return P.rbLeft || []; } };   // for testing (P7b: RB_NODES, rbLeft = roundabouts the plan still has to visit)

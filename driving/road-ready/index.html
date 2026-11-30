@@ -3,7 +3,7 @@
 <head>
 <!-- ROAD READY - PROGRAM 7 (P7: mistakes cost 1 point each and the drive goes on; small -1 above the wheel, MISTAKES list with RESTART, score on the finish card, session resets at -100 points; P6: traffic lights at the centre corner, a roundabout on the east street, pull-forward parking lot start; P5: parking lot start, real-looking mirrors you tap to check, A-pillars to the dash corners; P4: dash panel on the right: GPS, limit, speed; lowered wheel with BRAKE and GAS in its gaps; seat, hood, car size; curbs; interior; mirror aim) -->
 <!-- P7c: a divided highway crosses the town: the east and west streets go UNDER it (bridge, piers, 4.2 m clearance), the centre street goes OVER it on a ramp and bridge -->
-<!-- ROAD READY - PROGRAM 6 (P7e: PRACTICE LOT with pylon drills and PARKING SKILLS, see practicelot.js; P6: traffic lights at the centre corner, a roundabout on the east street, pull-forward parking lot start; P5: parking lot start, real-looking mirrors you tap to check, A-pillars to the dash corners; P4: dash panel on the right: GPS, limit, speed; lowered wheel with BRAKE and GAS in its gaps; seat, hood, car size; curbs; interior; mirror aim) -->
+<!-- ROAD READY - PROGRAM 6 (P7b: a second roundabout on the west street; P7e: PRACTICE LOT with pylon drills and PARKING SKILLS, see practicelot.js; P6: traffic lights at the centre corner, a roundabout on the east street, pull-forward parking lot start; P5: parking lot start, real-looking mirrors you tap to check, A-pillars to the dash corners; P4: dash panel on the right: GPS, limit, speed; lowered wheel with BRAKE and GAS in its gaps; seat, hood, car size; curbs; interior; mirror aim) -->
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
@@ -399,9 +399,9 @@
   <div class="btns"><button data-a="RESET">RESTART</button><button id="mlistClose">CLOSE</button></div></div></div>
 <div class="over" id="scen" hidden><div class="card">
   <div class="scenHd"><h2>Scenario</h2><button id="scenClose" type="button">Close &#10005;</button></div>
-  <button class="item" data-a="SCEN1"><b>1 &middot; Parking lot (drive forward out), then intersections</b><span>Pull forward out of a stall, leave the lot, merge into traffic, then 8 intersections: four-way stops, a traffic light and a roundabout.</span></button>
+  <button class="item" data-a="SCEN1"><b>1 &middot; Parking lot (drive forward out), then intersections</b><span>Pull forward out of a stall, leave the lot, merge into traffic, then 8 intersections: four-way stops, a traffic light and roundabouts.</span></button>
   <button class="item" data-a="SCEN2"><b>2 &middot; Backing out of a parking spot (harder), then intersections</b><span>Check your mirror, shoulder check, back out slowly while looking back, then the same drive.</span></button>
-  <button class="item" data-a="SCEN3"><b>3 &middot; Intersections only</b><span>Start on the street. Four-way stops, a traffic light, a roundabout, a school zone, people walking. 8 intersections.</span></button>
+  <button class="item" data-a="SCEN3"><b>3 &middot; Intersections only</b><span>Start on the street. Four-way stops, a traffic light, two roundabouts, a school zone on some drives, people walking. 8 intersections.</span></button>
   <button class="item" data-a="SCEN4"><b>4 &middot; Country road: hills, gravel, a tractor and deer</b><span>2 km outside town: an 80 km/h highway over rolling hills (no passing on the solid line at hill crests and curves), then PAVEMENT ENDS and a 60 km/h gravel road to a farm. Follow a slow tractor (orange triangle), meet cars and trucks, and stop for deer or a cow on the road. Gravel takes longer to stop. More deer at NIGHT.</span></button>
   <p style="margin:6px 2px;font-size:13px;opacity:.85">New: a highway crosses the town. The east and west streets go <b>under</b> it; the centre street climbs a ramp and goes <b>over</b> it on a bridge. Stay in your lane: the bridge piers and walls count as the curb.</p>
   <!-- P7e: practice lot (practicelot.js). Buttons with data-pl call startPracticeLot(mode, drill) in sim.js -->
@@ -414,9 +414,9 @@
   <button class="item soon"><b>Highway: merging and passing</b><span>Coming later</span></button>
 </div></div>
 
-<script type="module" src="sim.js?v=20261130b13"></script>
+<script type="module" src="sim.js?v=20261130b14"></script>
 <script src="routemap.js?v=5" defer></script>
-<script>window.RR_BUILD = '20261130-13';</script>
+<script>window.RR_BUILD = '20261130-14';</script>
 <script src="buildcheck.js?v=2"></script>
 <script>
 // UI-1: SETTINGS panel (open/close) and tap outside the SCENARIO card to close it. Layout only; sim.js wires the buttons inside.
