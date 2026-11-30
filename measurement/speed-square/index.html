@@ -1,10 +1,11 @@
 <!doctype html>
+<!-- V3: question tabs (common/qtabs.js): "Questions 1 2 … 10" above the task, do them in any order; finished ones are read-only -->
 <!-- MEASUREMENT LAB - SPEED SQUARE - V2 · V2: vocabulary (Show names in Practice, Vocabulary test under Test) -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Measurement Lab — Speed square (V1)</title>
+<title>Measurement Lab — Speed square (V3)</title>
 <style>
 :root{--ink:#14232f;--muted:#5a6b78;--line:#d3dde5;--bg:#eef3f7;--accent:#0f6aa6;--good:#13784a;--bad:#a2421a;
   font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
@@ -212,7 +213,7 @@ footer{font-size:.78rem;color:var(--muted);padding:0 12px 10px;max-width:1400px;
     </div>
   </details>
 </main>
-<footer id="foot">V1 · Speed square (7-inch rafter square). Level 10: read and mark angles 0–90°. Level 10+: roof pitch on the COMMON row, pitch ↔ degrees. Original drawing. Nothing is sent anywhere.</footer>
+<footer id="foot">V3 · Speed square (7-inch rafter square). Level 10: read and mark angles 0–90°. Level 10+: roof pitch on the COMMON row, pitch ↔ degrees. Original drawing. Nothing is sent anywhere.</footer>
 <script src="../common/levels.js?v=5"></script>
 <script>
 // ---- level + mode from the link (works before levels.js knows this tool) ----
@@ -231,7 +232,8 @@ footer{font-size:.78rem;color:var(--muted);padding:0 12px 10px;max-width:1400px;
 </script>
 <script src="../common/session.js?v=7"></script>
 <script src="../common/results.js?v=2"></script>
-<script src="../common/vocab.js?v=1"></script>
+<script src="../common/qtabs.js?v=1"></script>
+<script src="../common/vocab.js?v=2"></script>
 <script>
 // ==========================================================
 //  MEASUREMENT LAB - SPEED SQUARE - V2
@@ -715,8 +717,12 @@ function enterKey(){ if (V && V.isTest()) return; const it = cur(); if (it.state
 $('check').onclick = check;
 $('answer').addEventListener('keydown', e => { if(e.key!=='Enter') return; e.preventDefault(); enterKey(); });
 $('next').onclick = () => { const n = R.items.findIndex((x,i)=>i>R.idx && x.state==='todo'), any = R.items.findIndex(x=>x.state==='todo');
-  if (n>=0) loadItem(n); else if (any>=0) loadItem(any); else showSummary(); };
+  if (n>=0) loadItem(n); else if (any>=0) loadItem(any); };   // question tabs: nothing left = the round has already ended
 $('objectSel').onchange = e => loadItem(Number(e.target.value));
+// question tabs (common/qtabs.js): Questions 1–10 above the task, any order; finished ones read-only
+const QT = window.QTabs ? QTabs.attach({ select: $('objectSel'), before: $('task').closest('.answer') || $('task'),
+  items: () => R.items, cur: () => R.idx, next: $('next'), feedback: $('feedback'), answer: $('answer'), keypad: $('keypad'),
+  name: it => it.name || (it.obj && it.obj.name) || '', ended: () => !$('summary').classList.contains('hidden') }) : null;
 
 // on-screen keypad
 ['1','2','3','4','5','6','7','8','9','0','.','/','⌫'].forEach(k => {

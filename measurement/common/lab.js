@@ -1,5 +1,8 @@
 // ==========================================================
-//  MEASUREMENT LAB - shared practice engine - V17
+//  MEASUREMENT LAB - shared practice engine - V18
+//  V18: question tabs (common/qtabs.js, load it before lab.js): "Questions 1 2 … 10" above the
+//  task line, any order. A finished question opens read-only ("Done: 1 point…"); Next goes to the
+//  next unfinished one; the round ends when all are done. The objectSel drop-down is kept, hidden.
 //  V17: opt-in vocabulary (common/vocab.js, load it before lab.js). A tool passes
 //  vocab: { parts: [{ name, def, at(it) -> {x,y}, label: {dx,dy}, when(it), syn }],
 //  extra: [wrong-answer words], prep(it) } and gets a teal "Show names" button in
@@ -293,7 +296,10 @@ function start(T) {
     sel.value = R.idx;
     const score = R.items.reduce((s, it) => s + it.points, 0);
     $('scoreChip').textContent = `Score ${score} / ${R.items.length}`;
+    if (QT) QT.paint();
   }
+  // V18: question tabs (common/qtabs.js)
+  let QT = null;
   const cur = () => R.items[R.idx];
   function redraw() { world.replaceChildren(); T.draw(world, cur(), S.revealed);
     const it = cur(); if (S.review && T.markAnswer && it.wrongKey != null && it.wrongKey !== (T.key ? T.key(it) : it.key)) T.markAnswer(world, it, it.wrongKey); }
@@ -310,7 +316,8 @@ function start(T) {
     $('answer').classList.toggle('pmWide', pmOn);
     document.querySelectorAll('#keypad [data-k="±"]').forEach(b => b.classList.toggle('hidden', !pmOn));
     $('answer').value = ''; setFeedback('', '');
-    if (FE) FE.show(!!T.fracEntry(it));
+    if (FE) { FE.show(!!T.fracEntry(it)); FE.boxes.forEach(b => { b.readOnly = it.state !== 'todo'; }); }
+    $('answer').readOnly = it.state !== 'todo';
     if (T.onItem) T.onItem(it, i);
     $('check').disabled = it.state !== 'todo'; $('next').disabled = it.state === 'todo';
     if (it.state === 'todo' && !it.hinted) $('breakdown').classList.add('hidden'); else showBreakdown(it);
@@ -461,7 +468,7 @@ function start(T) {
   $('answer').addEventListener('keydown', onEnter);
   if (FE) FE.boxes.forEach(b => b.addEventListener('keydown', onEnter));
   $('next').onclick = () => { const n = R.items.findIndex((x, i) => i > R.idx && x.state === 'todo'); const any = R.items.findIndex(x => x.state === 'todo');
-    if (n >= 0) loadItem(n); else if (any >= 0) loadItem(any); else showSummary(); };
+    if (n >= 0) loadItem(n); else if (any >= 0) loadItem(any); };   // V18: nothing left = the round has already ended
   $('objectSel').onchange = e => loadItem(Number(e.target.value));
 
   // on-screen keypad (stops the phone keyboard covering the tool)
@@ -483,7 +490,10 @@ function start(T) {
   // tool menu
   $('toolNav').onchange = e => { location.href = e.target.value; };
 
-  const api = { tm: () => TM, live: () => LIVE, R, S, cam, preset, loadItem, check, newRound, redraw, cur, fmt: T.format };
+  if (window.QTabs) QT = QTabs.attach({ select: $('objectSel'), before: ($('task').closest('.answer') || $('task')),
+    items: () => R.items, cur: () => R.idx, go: i => { if (R.items[i]) loadItem(i); }, next: $('next'), feedback: $('feedback'),
+    answer: $('answer'), keypad: $('keypad'), ended: () => !$('summary').classList.contains('hidden') || S.review });
+  const api = { tm: () => TM, qtabs: () => QT, live: () => LIVE, R, S, cam, preset, loadItem, check, newRound, redraw, cur, fmt: T.format };
   if (T.setup) T.setup(api);
   if (TM && T.onTestMode && !isVocab(TM.mode, TM.test)) T.onTestMode(TM.mode, TM.test);
   newRound();

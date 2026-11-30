@@ -1,5 +1,8 @@
 // ==========================================================
-//  MATH LAB - shared engine - V1
+//  MATH LAB - shared engine - V2
+//  V2: question tabs (measurement/common/qtabs.js, load it before mathlab.js): "Questions 1 2 … 10"
+//  above the question, any order. A finished question opens read-only ("Done: 1 point…"); Next goes
+//  to the next unfinished one; the round ends when all 10 are done. The objectSel drop-down is kept, hidden.
 //  Every Math Lab tool runs in two modes:
 //   Teach: the teacher demonstrates on a projector. Free play with the
 //          tool's own buttons, labels on/off, a step-by-step reveal
@@ -232,7 +235,9 @@ function start(T) {
     sel.value = R.idx;
     const score = R.items.reduce((s, it) => s + it.points, 0);
     $('scoreChip').textContent = `Score ${pts(score)} / ${R.items.length}`;
+    if (QT) QT.paint();
   }
+  let QT = null;   // V2: question tabs
   const pts = n => (Math.round(n * 2) / 2).toString().replace('.5', '½').replace(/^0½$/, '½');
   function loadItem(i) {
     R.idx = i; const it = cur();
@@ -342,7 +347,7 @@ function start(T) {
   }
   document.addEventListener('keydown', enterKey);
   $('next').onclick = () => { const n = R.items.findIndex((x, i) => i > R.idx && x.state === 'todo'); const any = R.items.findIndex(x => x.state === 'todo');
-    if (n >= 0) loadItem(n); else if (any >= 0) loadItem(any); else showSummary(); };
+    if (n >= 0) loadItem(n); else if (any >= 0) loadItem(any); };   // V2: nothing left = the round has already ended
   if ($('objectSel')) $('objectSel').onchange = e => loadItem(Number(e.target.value));
 
   // on-screen keypad (stops the phone keyboard covering the tool)
@@ -362,6 +367,9 @@ function start(T) {
   // world coordinates of a pointer event (for tools that click on the drawing)
   function toWorld(e) { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; const m = svg.getScreenCTM(); return m ? p.matrixTransform(m.inverse()) : { x: 0, y: 0 }; }
 
+  if (window.QTabs) QT = QTabs.attach({ select: $('objectSel'), before: testCard.querySelector('.answer'),
+    items: () => R.items, cur: () => R.idx, go: i => { if (R.items[i]) loadItem(i); }, next: $('next'), feedback: $('feedback'),
+    answer: $('answer'), keypad: $('keypad'), name: it => it.ask || '', ended: () => !$('summary').classList.contains('hidden') });
   const api = { R, S, cur, model, redraw, loadItem, check, newRound, setMode, setLevel, toWorld, svg, fmt: it => T.format(it), key: it => String(T.key ? T.key(it) : it.key), ans: it => T.answer ? T.answer(it) : String(T.key ? T.key(it) : it.key), solve: it => T.solve && T.solve(it), T };
   window.__ML = api;   // test hook (not shown to students)
   showChrome();

@@ -1,5 +1,8 @@
 // ==========================================================
-//  MEASUREMENT LAB - VOCABULARY (Show names + Vocabulary test) - V1
+//  MEASUREMENT LAB - VOCABULARY (Show names + Vocabulary test) - V2
+//  V2: question tabs (common/qtabs.js) above the vocabulary test: any order; an answered
+//  question opens read-only; Next goes to the next unanswered one (wrapping); the score shows
+//  once every question is answered.
 //  Rory's ask: a vocabulary test on each measuring tool. In Practice
 //  a "Show names" button labels every part of the tool, to help students
 //  learn the words. In Test a "Vocabulary test" is multiple choice (no
@@ -182,7 +185,9 @@ window.MLabVocab = function (o) {
     if (pool.length < 4 && window.console) console.warn('MLabVocab: fewer than 4 wrong answers for', p.name, '- add more `extra` words');
     return shuffle(shuffle(pool).slice(0, 4).concat(p.name));
   }
-  let panel = null, hidden = [];
+  let panel = null, hidden = [], QT = null, qbox = null;   // V2: question tabs
+  const nextOpen = () => { if (!T) return -1; const n = T.qs.length; for (let k = 1; k <= n; k++) { const i = (T.i + k) % n; if (T.qs[i].state === 'todo') return i; } return -1; };
+  const nextLbl = () => nextOpen() < 0 ? 'See my score ▶' : 'Next question ▶';
   function setHidden(hide) {
     if (hide) { hidden = (typeof o.hide === 'function' ? o.hide() : o.hide || []).filter(Boolean); hidden.forEach(e => e.classList.add('vocabHidden')); }
     else { hidden.forEach(e => e.classList.remove('vocabHidden')); hidden = []; }
@@ -199,6 +204,9 @@ window.MLabVocab = function (o) {
       name: rev.has(i) ? 'Choose the word for a meaning' : 'Name the marked part' })) };
     panel = document.createElement('div'); panel.id = 'vocabPanel'; panel.setAttribute('role', 'group'); panel.setAttribute('aria-label', 'Vocabulary test');
     (o.panelBefore || o.summary).before(panel);
+    if (window.QTabs) { qbox = document.createElement('div'); qbox.id = 'vocabTabs'; panel.before(qbox);
+      QT = QTabs.attach({ box: qbox, items: () => T ? T.qs : [], cur: () => T ? T.i : 0, hidden: () => !T,
+        go: i => { if (!T || !T.qs[i]) return; if (T.done) { T.reviewing = true; ask(i, true); } else ask(i); } }); }
     ask(0);
   }
   function showObj(q) {        // draw the object for this question; if the part is not on it, try the others
@@ -216,11 +224,11 @@ window.MLabVocab = function (o) {
         : `<div class="vqQ">What is this part called? <small style="font-weight:400;color:#5a6b78">Look for the orange ring and arrow on the tool.</small></div>`}
       <div class="vqOpts">${opts}</div>
       <div class="vqFb" aria-live="polite"></div>
-      <div class="vqNav">${review ? '' : `<button type="button" class="vqNext vocabHidden">${last ? 'See my score ▶' : 'Next question ▶'}</button>`}</div>`;
+      <div class="vqNav">${review ? '' : `<button type="button" class="vqNext vocabHidden">${nextLbl()}</button>`}</div>`;
     panel.querySelectorAll('.vqOpts button').forEach(x => x.onclick = () => answer(+x.dataset.n));
     const nx = panel.querySelector('.vqNext'); if (nx) nx.onclick = next;
     if (q.state !== 'todo') paintAnswer(q);
-    score(); draw();
+    score(); draw(); if (QT) QT.paint();
     if (!review) setTimeout(() => { try { panel.scrollIntoView({ block: 'nearest' }); } catch (e) {} }, 0);
   }
   function paintAnswer(q) {
@@ -230,20 +238,20 @@ window.MLabVocab = function (o) {
     fb.className = 'vqFb ' + (ok ? 'good' : 'bad');
     fb.innerHTML = (ok ? `✓ Correct: <b>${esc(q.right)}</b>` : `✗ Not quite${q.chosen ? ` (you chose ${esc(q.chosen)})` : ''}. The right answer is <b>${esc(q.right)}</b>`) +
       ` <span class="vqDefTxt">— ${esc(q.part.def)}</span>`;
-    const nx = panel.querySelector('.vqNext'); if (nx) nx.classList.remove('vocabHidden');
+    const nx = panel.querySelector('.vqNext'); if (nx) { nx.classList.remove('vocabHidden'); nx.textContent = nextLbl(); }
   }
   function answer(n) {
     const q = T && T.qs[T.i]; if (!q || q.state !== 'todo' || T.reviewing) return;
     q.chosen = q.opts[n]; if (q.chosen == null) return;
     q.tries = 1; q.state = 'done'; q.points = q.chosen === q.right ? 1 : 0;
     if (!q.points) q.wrongRaw = q.chosen;
-    paintAnswer(q); score(); draw();
+    paintAnswer(q); score(); draw(); if (QT) QT.paint();
     const nx = panel.querySelector('.vqNext'); if (nx) nx.focus({ preventScroll: true });
   }
   function next() {
     if (!T) return; const q = T.qs[T.i]; if (q.state === 'todo') return;
-    const n = T.qs.findIndex((x, i) => i > T.i && x.state === 'todo');
-    if (n >= 0) ask(n); else finish();
+    const n = nextOpen();   // V2: the next unanswered question, wrapping round
+    if (n >= 0) ask(n); else if (!T.done) finish();
   }
   function finish() {
     T.done = true; T.reviewing = false;
@@ -261,7 +269,7 @@ window.MLabVocab = function (o) {
   }
   function stop(quiet) {
     if (!T && !panel) return;
-    T = null; if (panel) { panel.remove(); panel = null; }
+    T = null; if (panel) { panel.remove(); panel = null; } if (QT) QT.destroy(); if (qbox) qbox.remove(); qbox = null; QT = null;
     const rv = document.getElementById('resReview'); if (rv) rv.remove();
     setHidden(false);
     if (!quiet) draw();

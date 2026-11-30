@@ -1,11 +1,12 @@
 <!DOCTYPE html>
+<!-- V2: question tabs (common/qtabs.js): "Questions 1 2 … 10" above the task, do them in any order; finished ones are read-only -->
 <!-- MEASUREMENT LAB - COMBINATION SQUARE - V1 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<title>Measurement Lab — Combination square (V1)</title>
+<title>Measurement Lab — Combination square (V2)</title>
 <link rel="stylesheet" href="../common/lab.css?v=8">
 <style>
 #head{cursor:ew-resize;outline:none}
@@ -124,7 +125,7 @@
     </details>
   </div>
 </main>
-<footer id="foot">V1 · Combination square, 12 in / 300 mm blade with a sliding head (90° and 45° faces, lock nut, level vial, scriber). Teach mode explains each use step by step. Test: Level 7 metric (1 mm, then 0.5 mm), Level 10 inch to 1/16 in, Level 10+ set the square and check corners. The reading is never shown until you answer.</footer>
+<footer id="foot">V2 · Combination square, 12 in / 300 mm blade with a sliding head (90° and 45° faces, lock nut, level vial, scriber). Teach mode explains each use step by step. Test: Level 7 metric (1 mm, then 0.5 mm), Level 10 inch to 1/16 in, Level 10+ set the square and check corners. The reading is never shown until you answer.</footer>
 <script src="../common/levels.js?v=5"></script>
 <script>
 // ---- level and session info (set before session.js loads) ----
@@ -144,7 +145,8 @@
 </script>
 <script src="../common/session.js?v=7"></script>
 <script src="../common/results.js?v=2"></script>
-<script src="../common/vocab.js?v=1"></script>
+<script src="../common/qtabs.js?v=1"></script>
+<script src="../common/vocab.js?v=2"></script>
 <script>
 // ==========================================================
 //  MEASUREMENT LAB - COMBINATION SQUARE - V2
@@ -1108,8 +1110,12 @@ function showSummary() {
 }
 $('check').onclick = check;
 $('next').onclick = () => { const n = R.items.findIndex((x, i) => i > R.idx && x.state === 'todo'), any = R.items.findIndex(x => x.state === 'todo');
-  if (n >= 0) loadItem(n); else if (any >= 0) loadItem(any); else showSummary(); };
+  if (n >= 0) loadItem(n); else if (any >= 0) loadItem(any); };   // question tabs: nothing left = the round has already ended
 $('objectSel').onchange = e => { const it = cur(); if (it && it.kind === 'set') { it.cur = S.du; it.lockedNow = S.locked; } loadItem(+e.target.value); };
+// question tabs (common/qtabs.js): Questions 1–10 above the task, any order; finished ones read-only
+const QT = window.QTabs ? QTabs.attach({ select: $('objectSel'), before: $('task').closest('.answer') || $('task'),
+  items: () => R.items, cur: () => R.idx, next: $('next'), feedback: $('feedback'), answer: $('answer'), keypad: $('keypad'),
+  name: it => it.name || (it.obj && it.obj.name) || '', ended: () => !$('summary').classList.contains('hidden') }) : null;
 // Enter checks; Enter again goes to the next question (answer boxes, the head, the Yes/No buttons)
 document.addEventListener('keydown', e => {
   if (e.key !== 'Enter' || S.mode !== 'test' || (V && V.isTest())) return;

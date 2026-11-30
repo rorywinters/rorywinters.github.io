@@ -1,11 +1,12 @@
 <!DOCTYPE html>
+<!-- V3: question tabs (common/qtabs.js): "Questions 1 2 … 10" above the task, do them in any order; finished ones are read-only -->
 <!-- MEASUREMENT LAB - DIGITAL SCALE - V2 (vocabulary: Show names + Vocabulary test) -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<title>Measurement Lab — Digital scale (V2)</title>
+<title>Measurement Lab — Digital scale (V3)</title>
 <link rel="stylesheet" href="../common/lab.css?v=8">
 <style>
 .ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
@@ -105,12 +106,13 @@
     </details>
   </div>
 </main>
-<footer>V2 · Level 7: kitchen scale in grams (1 g display), tare and pour to the target ± 2 g, and 'forgot to tare' subtraction. Level 9: lab balance (0.1 g display), tare and pour ± 0.2 g, and mass-of-contents subtraction. Level 10: kitchen scale in oz and lb:oz (0.1 oz display; a kitchen scale is a guide, so ± 0.2 oz under 4 oz, ± 0.5 oz for 4–16 oz, ± 1 oz over 1 lb), reading after a unit change, and a 0.01 g lab balance with a draft shield (± 0.02 g). 1 oz = 28.35 g, 16 oz = 1 lb.</footer>
+<footer>V3 · Level 7: kitchen scale in grams (1 g display), tare and pour to the target ± 2 g, and 'forgot to tare' subtraction. Level 9: lab balance (0.1 g display), tare and pour ± 0.2 g, and mass-of-contents subtraction. Level 10: kitchen scale in oz and lb:oz (0.1 oz display; a kitchen scale is a guide, so ± 0.2 oz under 4 oz, ± 0.5 oz for 4–16 oz, ± 1 oz over 1 lb), reading after a unit change, and a 0.01 g lab balance with a draft shield (± 0.02 g). 1 oz = 28.35 g, 16 oz = 1 lb.</footer>
 <script src="../common/levels.js?v=5"></script>
 <script src="../common/session.js?v=7"></script>
 <script src="../common/results.js?v=2"></script>
-<script src="../common/vocab.js?v=1"></script>
-<script src="../common/lab.js?v=25"></script>
+<script src="../common/qtabs.js?v=1"></script>
+<script src="../common/vocab.js?v=2"></script>
+<script src="../common/lab.js?v=26"></script>
 <script>
 // ==========================================================
 //  MEASUREMENT LAB - DIGITAL SCALE - V1
@@ -939,8 +941,12 @@ function showSummary() {
 }
 $('check').onclick = check;
 $('next').onclick = () => { const n = S.items.findIndex((x, i) => i > S.idx && x.state === 'todo'), any = S.items.findIndex(x => x.state === 'todo');
-  if (n >= 0) loadItem(n); else if (any >= 0) loadItem(any); else showSummary(); };
+  if (n >= 0) loadItem(n); else if (any >= 0) loadItem(any); };   // question tabs: nothing left = the round has already ended
 $('objectSel').onchange = e => loadItem(Number(e.target.value));
+// question tabs (common/qtabs.js): Questions 1–10 above the task, any order; finished ones read-only
+const QT = window.QTabs ? QTabs.attach({ select: $('objectSel'), before: $('task').closest('.answer') || $('task'),
+  items: () => S.items, cur: () => S.idx, next: $('next'), feedback: $('feedback'), answer: $('answer'), keypad: $('keypad'),
+  name: it => it.name || (it.obj && it.obj.name) || '', ended: () => !$('summary').classList.contains('hidden') }) : null;
 // Enter checks; Enter again (once the question is finished) goes to the next one. Works for doing questions too (no box to type in).
 document.addEventListener('keydown', e => {
   if (e.key !== 'Enter' || S.mode !== 'test' || (VOC && VOC.isTest())) return;   // V2: the vocabulary test has its own Enter
