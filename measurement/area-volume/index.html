@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<!-- MEASUREMENT LAB - AREA & VOLUME CONVERSIONS - V12 (test version for Rory) -->
+<!-- MEASUREMENT LAB - AREA & VOLUME CONVERSIONS - V13 (test version for Rory) -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<title>Measurement Lab — Area &amp; volume conversions (V12)</title>
-<link rel="stylesheet" href="../common/lab.css?v=9">
+<title>Measurement Lab — Area &amp; volume conversions (V13)</title>
+<link rel="stylesheet" href="../common/lab.css?v=10">
 <!-- V12: Three.js (local copy) for the 3D view; only loaded when "3D view" is pressed -->
 <script type="importmap">{ "imports": { "three": "../../assets/three/three.module.min.js" } }</script>
 <style>
@@ -57,7 +57,7 @@
   <div class="bar">
     <div class="group" role="group" aria-label="Level"><span class="lbl">Level</span><button data-level="1">10</button><button data-level="2">10+</button><button data-level="3">10++</button></div>
     <div class="group" id="dirRow" role="group" aria-label="Direction"><span class="lbl">Change</span><button data-dir="cm2in">cm → in</button><button data-dir="in2cm">in → cm</button></div>
-    <div class="group" id="shapeRow" role="group" aria-label="Shape"><span class="lbl">Shape</span><button data-shape="one">Single</button><button data-shape="combo">Combined</button></div>
+    <div class="group" id="shapeRow" role="group" aria-label="Shape"><span class="lbl">Shape</span><button data-shape="one">Single</button><button data-shape="combo" title="Two parts added together (or two equal side parts)">Combined</button><button data-shape="combo2" title="Harder: three different parts, and shapes with a part cut out">Combined+</button></div>
     <div class="group mode" id="methodRow" role="group" aria-label="Method"><span class="lbl">Method</span>
       <button data-m="first"><span class="long">Convert first</span><span class="short">First</span></button>
       <button data-m="after"><span class="long">Convert after</span><span class="short">After</span></button>
@@ -89,14 +89,16 @@
     </details>
   </div>
 </main>
-<footer>V12 · Test version. Every object has its own drawing; Levels 10+ and 10++ have a 3D view you can turn and zoom. Level 10: lengths. Level 10+: area of a rectangle. Level 10++: volume of a box. Shape: Combined adds an L shape (two rectangles) and a box with a cube on top. Change: cm → in or in → cm. Whole numbers under 10. Manitoba Grade 10 Introduction to Applied and Pre-Calculus Mathematics, 10I.M.2 and 10I.M.3.</footer>
+<footer>V13 · Test version. Every object has its own drawing; Levels 10+ and 10++ have a 3D view you can turn and zoom. Level 10: lengths. Level 10+: area of a rectangle. Level 10++: volume of a box. Shape: Combined joins two parts (or two equal side parts) in many ways; Combined+ is harder: three different parts, and shapes with a part cut out (main − cut-out). Change: cm → in or in → cm. Whole numbers under 10. Manitoba Grade 10 Introduction to Applied and Pre-Calculus Mathematics, 10I.M.2 and 10I.M.3.</footer>
 <script src="../common/levels.js?v=6"></script>
 <script src="../common/session.js?v=7"></script>
 <script src="../common/testmode.js?v=2"></script>
 <script src="../common/results.js?v=2"></script>
 <script>
 // ==========================================================
-//  MEASUREMENT LAB - AREA & VOLUME CONVERSIONS - V12
+//  MEASUREMENT LAB - AREA & VOLUME CONVERSIONS - V13
+//  V13 (Rory): combined shapes in many arrangements (L, T, tabs, steps, side, front, top, three parts) and cut-outs (notch, hole);
+//    Shape: Combined (easier) | Combined+ (harder). Each part gets its own rows; cut-outs are taken away.
 //  V12 (Rory): each object has its own simple drawing (ART1 / ART2 / ART3 / ART2C / ART3C), same outline and dimensions.
 //  Level 1 (10): convert one length, cm -> in.
 //  Level 2 (10+): rectangle, area cm² -> in².  Level 3 (10++): box, volume cm³ -> in³.
@@ -120,19 +122,91 @@ const TWO = [['Sticky note', 7, 7, 7, 7], ['Playing card', 9, 9, 6, 6], ['Bookma
 const THREE = [['Dice', 2, 2, 2, 2, 2, 2], ['Eraser', 5, 6, 2, 3, 1, 1], ['Puzzle cube', 6, 6, 6, 6, 6, 6], ['Juice box', 6, 7, 4, 4, 9, 9], ['Matchbox', 5, 6, 4, 4, 2, 2], ['Gift box', 8, 9, 8, 9, 5, 7],
   ['Tea box', 9, 9, 7, 8, 6, 7], ['Ring box', 5, 6, 5, 6, 4, 5], ['Sugar cube', 1, 1, 1, 1, 1, 1], ['Building block', 3, 3, 2, 2, 1, 1], ['Butter block', 9, 9, 6, 6, 3, 4], ['Sticky note pad', 7, 7, 7, 7, 2, 3], ['Battery pack', 7, 8, 3, 4, 2, 3], ['Candle', 5, 6, 5, 6, 7, 9]];
 
-// V7: COMBINED shapes (Rory): a smaller part joined to a bigger one. Area: two rectangles (an L shape).
-// Volume: a box with a smaller cube sitting on top. [name, big part ranges..., small part ranges...]
-const TWO_C = [['L-shaped sticker', 6, 9, 5, 8, 2, 4, 2, 3], ['Game L block', 6, 9, 4, 7, 2, 3, 1, 3], ['Folder with a tab', 7, 9, 6, 9, 2, 3, 1, 2], ['Key tag with a tab', 5, 7, 3, 5, 2, 3, 1, 2],
-  ['Shelf bracket', 6, 9, 5, 8, 2, 4, 1, 3], ['Name badge with a clip tab', 6, 9, 4, 6, 2, 3, 1, 2], ['Puzzle piece (L)', 5, 8, 4, 7, 2, 4, 1, 3], ['Bookend (side view)', 5, 7, 6, 9, 2, 4, 1, 3],
-  ['Stamp with a tab', 4, 6, 3, 5, 1, 2, 1, 2], ['Step template', 6, 9, 5, 8, 2, 4, 2, 4]];
-const THREE_C = [['Two-tier gift box', 6, 9, 5, 8, 3, 5, 2, 4], ['Toy block on a box', 6, 9, 5, 8, 3, 6, 2, 4], ['Box with a cube lid knob', 7, 9, 6, 8, 2, 4, 1, 2], ['Podium (1st place block)', 6, 9, 4, 6, 3, 5, 2, 3],
-  ['Tea box with a sugar cube', 7, 9, 5, 7, 4, 6, 1, 2], ['Stacked boxes', 6, 9, 6, 9, 3, 5, 2, 5], ['Cake with a top tier', 7, 9, 7, 9, 3, 4, 2, 4], ['Robot base with a sensor block', 6, 9, 5, 8, 2, 4, 2, 3],
-  ['Dice on a jewellery box', 5, 8, 5, 8, 2, 4, 1, 2], ['Speaker with a cube tweeter', 6, 8, 5, 7, 4, 7, 2, 3]];
+// V13 (Rory): combined shapes come in many arrangements. Each entry: [name, arrangement, tier, size ranges...]
+// Tier 1 = "Combined" (add two parts, or two equal side parts). Tier 2 = "Combined+" (three different parts, and cut-outs: main − cut).
+// Every pair of parts shares part or all of a side (2D) or a whole face (3D), flush; nothing floats or overhangs.
+// 2D ranges: main a × b, then the other parts.  L / side: second part on the right, bottoms level.  T: a bar on a narrower stem.
+//   tabTop / tabSide / tabBottom: a tab on that side.  sides2: a part on each side, bottoms level.  stairs3: three bars going up.
+//   notch2: a corner cut off.  hole2: a rectangular hole in the middle.
+const TWO_C = [['L-shaped sticker', 'L', 1, 6, 9, 5, 8, 2, 4, 2, 3], ['Game L block', 'L', 1, 6, 9, 4, 7, 2, 3, 1, 3], ['Bookend (side view)', 'L', 1, 5, 7, 6, 9, 2, 4, 1, 3], ['Shelf bracket', 'L', 1, 6, 9, 5, 8, 2, 4, 1, 3],
+  ['Step template', 'L', 1, 6, 9, 5, 8, 2, 4, 2, 4], ['Two buildings side by side', 'side', 1, 3, 5, 6, 9, 3, 5, 3, 5], ['Bar graph (two bars)', 'side', 1, 2, 3, 5, 9, 2, 3, 2, 4],
+  ['Game T block', 'T', 1, 6, 9, 2, 3, 2, 3, 2, 4], ['T-shaped sign', 'T', 1, 6, 9, 2, 4, 1, 2, 3, 6],
+  ['Folder with a tab', 'tabTop', 1, 7, 9, 5, 8, 2, 4, 1, 2], ['Name badge with a clip tab', 'tabTop', 1, 6, 9, 4, 6, 2, 3, 1, 2], ['Key tag with a tab', 'tabTop', 1, 4, 6, 3, 5, 2, 3, 1, 2],
+  ['Thumb drive (outline)', 'tabSide', 1, 4, 6, 2, 3, 1, 2, 1, 1], ['Puzzle piece with a tab', 'tabSide', 1, 4, 7, 4, 7, 1, 2, 2, 3], ['Stamp with a tab', 'tabSide', 1, 4, 6, 3, 5, 1, 2, 1, 2],
+  ['Computer monitor on a stand', 'tabBottom', 1, 7, 9, 4, 6, 2, 3, 2, 3], ['Sign with a bottom tab', 'tabBottom', 1, 5, 8, 3, 5, 1, 3, 1, 2],
+  ['Building with two equal wings', 'sides2E', 1, 3, 5, 6, 9, 2, 3, 3, 5], ['Podium with two equal side steps', 'sides2E', 1, 3, 4, 4, 6, 2, 3, 2, 3],
+  ['Winners podium (three places)', 'sides2H', 2, 3, 4, 5, 7, 2, 4, 3, 4, 2, 4, 1, 3], ['Town skyline (three buildings)', 'sides2H', 2, 2, 4, 6, 9, 2, 4, 3, 6, 2, 4, 2, 5],
+  ['Staircase outline (three steps)', 'stairs3', 2, 2, 4, 6, 9, 2, 3, 3, 5, 2, 3, 1, 2], ['Bar graph (three bars)', 'stairs3', 2, 2, 3, 6, 9, 2, 3, 4, 6, 2, 3, 1, 3],
+  ['Paper with a corner cut off', 'notch2', 2, 6, 9, 5, 8, 2, 4, 2, 3], ['Floor tile with a corner notch', 'notch2', 2, 6, 9, 6, 9, 2, 3, 2, 3],
+  ['Picture frame', 'hole2', 2, 6, 9, 5, 8, 3, 4, 2, 3], ['Washer plate with a square hole', 'hole2', 2, 6, 9, 6, 8, 3, 4, 2, 3]];
+// 3D ranges: main L × W × H, then the other parts.  cube: a cube on top, flush front-left.  top: a box on top, flush front, left and back.
+//   step: a lower box beside it, same width.  beside: a lower, shallower box beside it.  front: a lower box in front, same length.
+//   sides2E / sides2H: a lower block on each side.  stairs3: three blocks going up like steps.
+//   notch: a corner cut out along the top (front to back).  hole: a rectangular hole all the way through, front to back.
+const THREE_C = [['Dice on a jewellery box', 'cube', 1, 5, 8, 5, 8, 2, 4, 1, 2], ['Tea box with a sugar cube', 'cube', 1, 7, 9, 5, 7, 4, 6, 1, 2],
+  ['Podium (1st place block)', 'cube', 1, 6, 9, 4, 6, 3, 5, 2, 3], ['Toy block on a box', 'cube', 1, 6, 9, 5, 8, 3, 6, 2, 4],
+  ['Stacked shipping boxes', 'top', 1, 6, 9, 4, 7, 3, 5, 3, 6, 2, 4], ['Two-tier gift box', 'top', 1, 6, 9, 5, 8, 3, 5, 3, 5, 2, 4],
+  ['Cake with a top tier', 'top', 1, 7, 9, 5, 8, 3, 4, 3, 5, 2, 3], ['Bookshelf with a top cabinet', 'top', 1, 5, 8, 3, 4, 5, 7, 3, 5, 2, 3],
+  ['Two-step stool', 'step', 1, 3, 4, 4, 6, 4, 6, 3, 4, 2, 3], ['Building with a garage', 'step', 1, 4, 6, 4, 7, 5, 8, 3, 5, 2, 4], ['Toy block towers', 'step', 1, 2, 4, 2, 4, 5, 8, 2, 4, 2, 4],
+  ['Bookshelf with a side unit', 'beside', 1, 4, 6, 4, 6, 6, 9, 3, 5, 2, 3, 2, 4], ['L-shaped desk block', 'beside', 1, 5, 7, 5, 7, 5, 6, 3, 5, 2, 3, 2, 3], ['Robot base with a battery box', 'beside', 1, 5, 7, 5, 7, 4, 6, 2, 4, 2, 3, 1, 2],
+  ['Kitchen island with a step', 'front', 1, 5, 8, 3, 5, 5, 8, 2, 3, 1, 3], ['Planter boxes', 'front', 1, 5, 8, 3, 5, 4, 6, 2, 4, 2, 3], ['Stage with a front step', 'front', 1, 6, 9, 3, 5, 3, 5, 2, 3, 1, 2],
+  ['Building with two equal wings', 'sides2E', 1, 3, 5, 3, 5, 6, 9, 2, 3, 2, 3], ['Bookshelf with two equal side units', 'sides2E', 1, 3, 4, 2, 3, 6, 8, 2, 3, 2, 4],
+  ['Winners podium (three places)', 'sides2H', 2, 3, 4, 2, 4, 6, 8, 2, 4, 2, 3, 2, 4, 1, 3, 1, 2], ['Stage with two side steps', 'sides2H', 2, 4, 6, 3, 4, 6, 8, 2, 3, 2, 3, 2, 3, 2, 3, 1, 2],
+  ['Stool with two steps', 'stairs3', 2, 2, 3, 2, 3, 2, 3, 2, 3], ['Stair blocks (three steps)', 'stairs3', 2, 2, 4, 2, 3, 2, 4, 2, 4],
+  ['Wooden block with a notch', 'notch', 2, 6, 9, 3, 6, 4, 7, 2, 4, 1, 3], ['Cheese block with a corner cut', 'notch', 2, 5, 8, 4, 6, 3, 5, 2, 3, 1, 2],
+  ['Concrete block with a hole', 'hole', 2, 6, 9, 3, 5, 5, 8, 3, 4, 2, 3], ['Foam block with a tunnel', 'hole', 2, 6, 9, 3, 6, 5, 7, 3, 4, 2, 3]];
+// the parts' names in the steps
+const PN2 = { L: ['Big part', 'Small part'], side: ['Left part', 'Right part'], T: ['Top bar', 'Stem'], tabTop: ['Main part', 'Tab'], tabSide: ['Main part', 'Tab'], tabBottom: ['Main part', 'Tab'],
+  sides2E: ['Main part', 'Left part', 'Right part'], sides2H: ['Main part', 'Left part', 'Right part'], stairs3: ['Tall part', 'Middle part', 'Low part'], notch2: ['Main part', 'Cut-out'], hole2: ['Main part', 'Cut-out (hole)'] };
+const PN3 = { cube: ['Box', 'Cube'], top: ['Bottom box', 'Top box'], step: ['Main block', 'Side block'], beside: ['Main block', 'Side block'], front: ['Back block', 'Front block'],
+  sides2E: ['Main block', 'Left block', 'Right block'], sides2H: ['Main block', 'Left block', 'Right block'], stairs3: ['Tall block', 'Middle step', 'Low step'], notch: ['Main block', 'Cut-out'], hole: ['Main block', 'Cut-out (hole)'] };
+const CUT = { notch2: 1, hole2: 1, notch: 1, hole: 1 };
+// a size that one part shares with another is dimensioned once; this line under the name says so
+function sharedNote(it) {
+  const a = it.arr, p = it.p;
+  if (it.p[0].length === 2) return '';
+  return { top: 'The top box has the same width (front to back) as the bottom box.', step: 'The side block has the same width (front to back) as the main block.',
+    front: 'The front block has the same length as the back block.', sides2E: 'The side blocks have the same width (front to back) as the main block.',
+    sides2H: p[2] && p[2][1] === p[0][1] ? 'Both side blocks have the same width (front to back) as the main block.' : 'The left block has the same width (front to back) as the main block.',
+    stairs3: 'All three blocks have the same width (front to back).', notch: 'The notch goes all the way from the front to the back.', hole: 'The hole goes all the way through, front to back.' }[a] || '';
+}
+// make one object's sizes from its entry
+function genCombo(r, level) {
+  const arr = r[1]; let k = 3; const N = () => { const v = ri(r[k], r[k + 1]); k += 2; return v; }, mn = Math.min, mx = Math.max;
+  let p;
+  if (level === 2) {
+    const a = N(), b = N();
+    if (arr === 'sides2E') { const c = N(), e = mn(N(), b - 1); p = [[a, b], [c, e], [c, e]]; }
+    else if (arr === 'sides2H') { const c1 = N(), e1 = mn(N(), b - 1); let c2 = N(), e2 = mn(N(), b - 1); if (c1 === c2 && e1 === e2) e2 = e2 > 1 ? e2 - 1 : e2 + 1; p = [[a, b], [c1, e1], [c2, e2]]; }
+    else if (arr === 'stairs3') { const c1 = N(), e1 = mx(2, mn(N(), b - 1)), c2 = N(), e2 = mx(1, mn(N(), e1 - 1)); p = [[a, b], [c1, e1], [c2, e2]]; }
+    else { let c = N(), e = N();
+      if (arr === 'L' || arr === 'T' || arr === 'tabTop' || arr === 'tabBottom' || arr === 'notch2') c = mx(1, mn(c, a - 1));
+      if (arr === 'L' || arr === 'side' || arr === 'tabSide' || arr === 'notch2') e = mx(1, mn(e, b - 1));
+      if (arr === 'hole2') { c = mn(c, a - 2); e = mn(e, b - 2); }
+      p = [[a, b], [c, e]]; }
+  } else {
+    const L = N(), W = N();
+    if (arr === 'stairs3') { const l1 = N(), l2 = N(), st = Math.floor(W / 2) + 1, h2 = ri(1, 2), h1 = h2 + st + ri(0, 1), H = mn(9, h1 + st + ri(0, 2)); p = [[L, W, H], [l1, W, h1], [l2, W, h2]]; }
+    else { const H = N();
+      if (arr === 'cube') { const c = mx(1, mn(N(), L - 1, W - 1)); p = [[L, W, H], [c, c, c]]; }
+      else if (arr === 'top') { const l = mn(N(), L - 1), h = N(); p = [[L, W, H], [l, W, h]]; }
+      else if (arr === 'step') { const l = N(), h = mn(N(), H - 1); p = [[L, W, H], [l, W, h]]; }
+      else if (arr === 'beside') { const l = N(), w = mn(N(), W - 1), h = mx(1, mn(N(), H - 1, Math.floor(H - 1 - w / 2))); p = [[L, W, H], [l, w, h]]; }
+      else if (arr === 'front') { const w = N(), h = mn(N(), H - 1); p = [[L, W, H], [L, w, h]]; }
+      else if (arr === 'sides2E') { const l = N(), h = mx(1, mn(N(), Math.floor(H - 1 - W / 2))); p = [[L, W, H], [l, W, h], [l, W, h]]; }
+      else if (arr === 'sides2H') { const l1 = N(), h1 = mx(1, mn(N(), Math.floor(H - 1 - W / 2))); let l2 = N(), w2 = mn(N(), W), h2 = N();
+        h2 = mx(1, w2 < W ? mn(h2, H - 1, Math.floor(H - 1 - w2 / 2)) : mn(h2, H - 1)); if (l1 === l2 && h1 === h2 && w2 === W) l2++; p = [[L, W, H], [l1, W, h1], [l2, w2, h2]]; }
+      else if (arr === 'notch') { const c = mn(N(), L - 1), e = mn(N(), H - 1); p = [[L, W, H], [c, W, e]]; }
+      else if (arr === 'hole') { const c = mn(N(), L - 2), e = mn(N(), H - 2); p = [[L, W, H], [c, W, e]]; } }
+  }
+  const nm = (level === 2 ? PN2 : PN3)[arr];
+  return { name: r[0], combo: true, arr, p, d: p[0], d2: p[1], parts: p.map((d, i) => ({ nm: nm[i], d, sign: i && CUT[arr] ? -1 : 1, cube: arr === 'cube' && i === 1 })), points: 0, tries: 0, hinted: false };
+}
 let DIR = /[?&]dir=in/i.test(location.search) ? 'in2cm' : 'cm2in';
 try { if (!/[?&]dir=/i.test(location.search)) DIR = localStorage.getItem('avc-dir') || 'cm2in'; } catch (e) {}
-let SHAPE = /[?&]shape=comb/i.test(location.search) ? 'combo' : 'one';
+let SHAPE = /[?&]shape=combined-plus/i.test(location.search) ? 'combo2' : /[?&]shape=comb/i.test(location.search) ? 'combo' : 'one';
 try { if (!/[?&]shape=/i.test(location.search)) SHAPE = localStorage.getItem('avc-shape') || 'one'; } catch (e) {}
-const combo = () => LEVEL > 1 && SHAPE === 'combo';
+const combo = () => LEVEL > 1 && (SHAPE === 'combo' || SHAPE === 'combo2');   // V13: Combined (easier) or Combined+ (harder)
 const ML = window.MLabLevels;
 let LEVEL = Math.min(3, Math.max(1, ML.index('area-volume', 1)));
 let prMethod = 'first';
@@ -141,19 +215,15 @@ const TM = MLabTest({ bar: document.querySelector('.bar'), before: $('methodRow'
   tests: [{ id: 'first', label: 'Convert-first test', short: 'First' }, { id: 'after', label: 'Convert-after test', short: 'After' }],
   hide: [$('methodRow')], onChange: () => newRound() });
 const method = () => LEVEL === 1 ? 'one' : TM.mode === 'test' ? TM.test.id : prMethod;
-const suffix = () => 'Level ' + ML.label(LEVEL) + (DIR === 'in2cm' ? ' · in → cm' : '') + (combo() ? ' · Combined' : '');
+const suffix = () => 'Level ' + ML.label(LEVEL) + (DIR === 'in2cm' ? ' · in → cm' : '') + (combo() ? (SHAPE === 'combo2' ? ' · Combined+' : ' · Combined') : '');
 window.MLabToolSuffix = suffix();
 
 // ---------- questions ----------
 function makeRound() {
-  if (combo()) {          // V7: big part + small part; the small part always fits on the big one
-    const src = LEVEL === 2 ? TWO_C : THREE_C;
-    return shuffle(src.slice()).slice(0, 10).map(r => {
-      if (LEVEL === 2) { const a = ri(r[1], r[2]), b = ri(r[3], r[4]), c = Math.min(ri(r[5], r[6]), a - 1), e = Math.min(ri(r[7], r[8]), b - 1);
-        return { name: r[0], combo: true, d: [a, b], d2: [c, e], points: 0, tries: 0, hinted: false }; }
-      const L = ri(r[1], r[2]), W = ri(r[3], r[4]), H = ri(r[5], r[6]), c = Math.min(ri(r[7], r[8]), L - 1, W - 1);
-      return { name: r[0], combo: true, d: [L, W, H], d2: [c, c, c], points: 0, tries: 0, hinted: false };
-    });
+  if (combo()) {          // V13: Combined = tier 1 (add two parts, or two equal side parts); Combined+ = tier 2 (three different parts, cut-outs)
+    const tier = SHAPE === 'combo2' ? 2 : 1, pool = (LEVEL === 2 ? TWO_C : THREE_C).filter(r => r[2] === tier);
+    let list = []; while (list.length < 10) list = list.concat(shuffle(pool.slice()));
+    return list.slice(0, 10).map(r => genCombo(r, LEVEL));
   }
   const src = LEVEL === 1 ? ONE : LEVEL === 2 ? TWO : THREE;
   return shuffle(src.slice()).slice(0, 10).map(r => {
@@ -187,12 +257,13 @@ function steps(it) {
   }
   return S;
 }
-// V7: combined shapes: find each part, then add them
+// V7: combined shapes: find each part, then add them. V13: any number of parts; a cut-out is taken away (main − cut-out)
 function stepsCombo(it) {
   const m = method(), n = it.d.length, u = n === 2 ? '²' : '³', kTxt = n === 2 ? '6.4516' : '16.387', S = [], u0 = U(), { A, B, BW, OP, cv } = u0;
-  const P = n === 2 ? [{ nm: 'Big part', d: it.d }, { nm: 'Small part', d: it.d2 }] : [{ nm: 'Box', d: it.d }, { nm: 'Cube', d: it.d2, cube: true }];
-  const q = n === 2 ? 'Area' : 'Volume', prod = d => d.reduce((a, b) => a * b, 1), rin = d => d.reduce((a, v) => a * r2(cv(v)), 1);
-  const totA = P.reduce((a, p) => a + prod(p.d), 0), totB = u0.cvN(totA, n), totAlt = P.reduce((a, p) => a + rin(p.d), 0);
+  const P = it.parts, cut = P.some(p => p.sign < 0), q = n === 2 ? 'Area' : 'Volume', prod = d => d.reduce((a, b) => a * b, 1), rin = d => d.reduce((a, v) => a * r2(cv(v)), 1);
+  const totA = P.reduce((a, p) => a + p.sign * prod(p.d), 0), totB = u0.cvN(totA, n), totAlt = P.reduce((a, p) => a + p.sign * rin(p.d), 0);
+  const join = arr => arr.map((v, i) => (i ? (P[i].sign < 0 ? ' − ' : ' + ') : '') + v).join('');
+  const totL = 'Total ' + q.toLowerCase() + (cut ? ' (main − cut-out)' : ''), totS = cut ? 'main − cut-out =' : P.length > 2 ? 'add the three parts =' : 'add the two parts =';
   if (m === 'first' || m === 'both') {
     if (m === 'both') S.push({ head: 'Convert first' });
     P.forEach((p, k) => {
@@ -201,13 +272,13 @@ function stepsCombo(it) {
     });
     P.forEach((p, k) => S.push({ id: 'pf' + k, lbl: p.nm + ' ' + q.toLowerCase() + ' in ' + B + u, sum: p.cube ? 'side × side × side =' : 'multiply its ' + BW + ' =', unit: B + u, val: u0.cvN(prod(p.d), n), alt: rin(p.d), rel: 0.02,
       how: `${p.nm}: ${p.d.map(v => f2(cv(v))).join(' × ')} = ${f2(rin(p.d))} ${B}${u}` }));
-    S.push({ id: 'tf', lbl: 'Total ' + q.toLowerCase() + ' in ' + B + u, sum: 'add the two parts =', unit: B + u, val: totB, alt: totAlt, rel: 0.02, how: `${P.map(p => f2(rin(p.d))).join(' + ')} = ${f2(totAlt)} ${B}${u}` });
+    S.push({ id: 'tf', lbl: totL + ' in ' + B + u, sum: totS, unit: B + u, val: totB, alt: totAlt, rel: 0.02, how: `${join(P.map(p => f2(rin(p.d))))} = ${f2(totAlt)} ${B}${u}` });
   }
   if (m === 'after' || m === 'both') {
     if (m === 'both') S.push({ head: 'Convert after' });
     P.forEach((p, k) => S.push({ id: 'pc' + k, lbl: p.nm + ' ' + q.toLowerCase() + ' in ' + A + u, sum: p.d.join(` ${A} × `) + ` ${A} =`, unit: A + u, val: prod(p.d), tol: 0.001, how: `${p.nm}: ${p.d.join(' × ')} = ${prod(p.d)} ${A}${u}` }));
-    S.push({ id: 'tc', lbl: 'Total ' + q.toLowerCase() + ' in ' + A + u, sum: 'add the two parts =', unit: A + u, val: totA, tol: 0.001, how: `${P.map(p => prod(p.d)).join(' + ')} = ${totA} ${A}${u}` });
-    S.push({ id: 'ta', lbl: 'Total ' + q.toLowerCase() + ' in ' + B + u, sum: `${A}${u} ${OP} ${kTxt} =`, unit: B + u, val: totB, rel: 0.02, how: `${totA} ${OP} ${kTxt} = ${f2(totB)} ${B}${u}` });
+    S.push({ id: 'tc', lbl: totL + ' in ' + A + u, sum: totS, unit: A + u, val: totA, tol: 0.001, how: `${join(P.map(p => prod(p.d)))} = ${totA} ${A}${u}` });
+    S.push({ id: 'ta', lbl: totL + ' in ' + B + u, sum: `${A}${u} ${OP} ${kTxt} =`, unit: B + u, val: totB, rel: 0.02, how: `${totA} ${OP} ${kTxt} = ${f2(totB)} ${B}${u}` });
   }
   return S;
 }
@@ -399,7 +470,7 @@ function faces(x, y, w, hh, dp, f, t, s, line = false) {
     `<rect x="${x}" y="${y}" width="${w}" height="${hh}" ${line ? st : `fill="${f}"`}/>`;
 }
 // a box style: colours [front, top, side] and a decorator (x, y, w, hh, dp, o) -> svg drawn on the faces; the outline is drawn last
-const BOX = (cols, dec) => Object.assign((x, y, w, hh, dp, o = {}) => faces(x, y, w, hh, dp, ...cols) + (dec ? dec(x, y, w, hh, dp, o) : '') + faces(x, y, w, hh, dp, 0, 0, 0, true), { cols });
+const BOX = (cols, dec) => Object.assign((x, y, w, hh, dp, o = {}) => faces(x, y, w, hh, dp, ...cols) + (dec ? dec(x, y, w, hh, dp, o) : '') + faces(x, y, w, hh, dp, 0, 0, 0, true), { cols, dec });
 const topPt = (x, y, w, dp, u, v) => [x + u * w + v * dp, y - v * dp];
 const STY = {
   plain: BOX(['#cdbff3', '#ddd3f7', '#b4a3e6']),
@@ -491,40 +562,181 @@ STY.giftRed = STY.gift(); STY.giftBlue = STY.gift(['#2563eb', '#60a5fa', '#1d4ed
 const ART3 = { 'Dice': 'dice', 'Eraser': 'eraser', 'Puzzle cube': 'puzzle', 'Juice box': 'juice', 'Matchbox': 'matchbox', 'Gift box': 'giftRed', 'Tea box': 'tea', 'Ring box': 'ring',
   'Sugar cube': 'sugar', 'Building block': 'studs', 'Butter block': 'butter', 'Sticky note pad': 'notepad', 'Battery pack': 'battery', 'Candle': 'candle' };
 // combined: [big box style, cube style]
-const ART3C = { 'Two-tier gift box': ['giftRed', 'giftBlue'], 'Toy block on a box': ['cardboard', 'toyblock'], 'Box with a cube lid knob': ['wood', 'knob'], 'Podium (1st place block)': ['podium', 'gold'],
-  'Tea box with a sugar cube': ['tea', 'sugar'], 'Stacked boxes': ['cardboard', 'cardboard'], 'Cake with a top tier': ['cake', 'cake'], 'Robot base with a sensor block': ['robot', 'sensor'],
-  'Dice on a jewellery box': ['wood', 'dice'], 'Speaker with a cube tweeter': ['speaker', 'tweeter'] };
+// ===== V13: more box looks for the combined shapes =====
+const winGrid = (x, y, w, hh, door) => { let s = ''; const cols = Math.max(1, Math.floor((w - 8) / 22)), rows = Math.max(1, Math.floor((hh - (door ? 30 : 10)) / 26)), gx = (w - cols * 22) / 2 + 5;
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) s += `<rect x="${n1(x + gx + c * 22)}" y="${n1(y + 8 + r * 26)}" width="12" height="14" fill="#93c5fd" stroke="#475569" stroke-width="1.2"/>`;
+  if (door && hh > 44) s += `<rect x="${n1(x + w / 2 - 7)}" y="${n1(y + hh - 22)}" width="14" height="22" fill="#7c4a2a" stroke="${OL}" stroke-width="1.2"/>`;
+  return s; };
+Object.assign(STY, {
+  toyblue: BOX(['#60a5fa', '#bfdbfe', '#3b82f6'], STY.toyblock.dec),
+  silver: BOX(['#cbd5e1', '#e2e8f0', '#94a3b8'], STY.gold.dec), bronze: BOX(['#d9884a', '#e8a56f', '#b56a2e'], STY.gold.dec),
+  shelf: BOX(['#b7793f', '#c98f55', '#8a5523'], (x, y, w, hh) => { const m = Math.max(3, Math.min(w, hh) * .07), ix = x + m, iy = y + m, iw = w - 2 * m, ih = hh - 2 * m, rows = cl(Math.round(ih / 45), 1, 4), rh = ih / rows, R = seeded(5), bc = ['#ef4444', '#3b82f6', '#22c55e', '#eab308', '#a855f7', '#f97316'];
+    let s = `<rect x="${ix}" y="${iy}" width="${iw}" height="${ih}" fill="#5b3716"/>`;
+    for (let r = 0; r < rows; r++) { const by = iy + (r + 1) * rh; let bx = ix + 2, i = 0;
+      while (true) { const bw = 5 + R() * 6, bh = Math.min(rh - 6, rh * (.55 + R() * .35)); if (bx + bw > ix + iw - 2) break; s += `<rect x="${n1(bx)}" y="${n1(by - 3 - bh)}" width="${n1(bw)}" height="${n1(bh)}" fill="${bc[(i++ + r) % 6]}"/>`; bx += bw + 1.5; if (R() < .15) bx += 7; }
+      s += `<rect x="${ix}" y="${n1(by - 3)}" width="${iw}" height="3" fill="#c98f55"/>`; }
+    return s; }),
+  stool: BOX(['#d6b98c', '#e8cfa6', '#b8915c'], (x, y, w, hh) => [1, 2].map(i => `<line x1="${x}" y1="${y + hh * i / 3}" x2="${x + w}" y2="${y + hh * i / 3}" stroke="#b8915c" stroke-width="1.5"/>`).join('') +
+    (hh > 30 && w > 40 ? `<rect x="${x + w * .35}" y="${y + Math.min(10, hh * .12)}" width="${w * .3}" height="${Math.min(10, hh * .12)}" rx="4" fill="#7a5a32"/>` : '')),
+  building: BOX(['#cbd5e1', '#e2e8f0', '#94a3b8'], (x, y, w, hh) => winGrid(x, y, w, hh, true)),
+  garage: BOX(['#e7d3b5', '#f3e6d0', '#c9b18c'], (x, y, w, hh) => { const gx = x + w * .12, gy = y + hh * .3, gw = w * .76, gh = hh * .7; let s = `<rect x="${gx}" y="${gy}" width="${gw}" height="${gh}" fill="#f8fafc" stroke="${OL}" stroke-width="1.2"/>`;
+    for (let yy = gy + 7; yy < gy + gh - 2; yy += 7) s += `<line x1="${gx}" y1="${yy}" x2="${gx + gw}" y2="${yy}" stroke="#94a3b8" stroke-width="1"/>`; return s; }),
+  island: BOX(['#f8fafc', '#9ca3af', '#e2e8f0'], (x, y, w, hh) => { const n = Math.max(1, Math.round(w / 45)), dw = w / n, tp = Math.min(6, hh * .1); let s = `<rect x="${x}" y="${y}" width="${w}" height="${tp}" fill="#6b7280"/>`;
+    for (let i = 0; i < n; i++) s += `<rect x="${x + i * dw + 4}" y="${y + tp + 4}" width="${dw - 8}" height="${hh - tp - 8}" fill="none" stroke="#94a3b8" stroke-width="1.5"/><rect x="${x + i * dw + dw / 2 - 6}" y="${y + tp + 10}" width="12" height="3" rx="1.5" fill="#475569"/>`;
+    return s; }),
+  planter: BOX(['#a16207', '#3f2d20', '#854d0e'], (x, y, w, hh, dp) => [1, 2, 3].map(i => `<line x1="${x}" y1="${y + hh * i / 4}" x2="${x + w}" y2="${y + hh * i / 4}" stroke="#713f12" stroke-width="1.5"/>`).join('') +
+    on(MT(x, y, w, dp), [15, 38, 62, 85].map((u, i) => `<ellipse cx="${u}" cy="${i % 2 ? 35 : 65}" rx="7" ry="9" fill="#22c55e"/>`).join(''))),
+  stage: BOX(['#991b1b', '#b7793f', '#7f1d1d'], (x, y, w, hh, dp) => { let s = ''; for (let xx = x + 8; xx < x + w - 2; xx += 10) s += `<line x1="${xx}" y1="${y + 2}" x2="${xx}" y2="${y + hh - 2}" stroke="#7f1d1d" stroke-width="2"/>`;
+    return s + on(MT(x, y, w, dp), [20, 40, 60, 80].map(v => `<line x1="0" y1="${v}" x2="100" y2="${v}" stroke="#8a5523" stroke-width="1.2"/>`).join('')); }),
+  wood2: BOX(['#c98f55', '#ddb07a', '#a8713d'], (x, y, w, hh) => [.25, .5, .75].map(v => `<path d="M${x},${y + hh * v} C${x + w * .3},${y + hh * (v - .05)} ${x + w * .6},${y + hh * (v + .05)} ${x + w},${y + hh * v}" fill="none" stroke="#a8713d" stroke-width="1.5"/>`).join('')),
+  cheese: BOX(['#facc15', '#fde68a', '#eab308'], (x, y, w, hh, dp) => { const R = seeded(9); let s = ''; for (let i = 0; i < Math.max(2, Math.round(w * hh / 2500)); i++) s += `<ellipse cx="${n1(x + 8 + R() * (w - 16))}" cy="${n1(y + 8 + R() * (hh - 16))}" rx="${n1(3 + R() * 4)}" ry="${n1(2.5 + R() * 3)}" fill="#ca8a04"/>`;
+    return s + on(MS(x, y, w, hh, dp), `<ellipse cx="40" cy="50" rx="12" ry="10" fill="#ca8a04"/>`); }),
+  concrete: BOX(['#a8a29e', '#d6d3d1', '#78716c'], (x, y, w, hh) => { const R = seeded(13); let s = ''; for (let i = 0; i < Math.round(w * hh / 300); i++) s += `<circle cx="${n1(x + 3 + R() * (w - 6))}" cy="${n1(y + 3 + R() * (hh - 6))}" r="1.3" fill="#78716c"/>`; return s; }),
+  foam: BOX(['#60a5fa', '#93c5fd', '#3b82f6'], (x, y, w, hh) => { const R = seeded(17); let s = ''; for (let i = 0; i < Math.round(w * hh / 260); i++) s += `<circle cx="${n1(x + 3 + R() * (w - 6))}" cy="${n1(y + 3 + R() * (hh - 6))}" r="1.6" fill="#bfdbfe"/>`; return s; }),
+});
+// combined 3D: the look of each part, in the order of it.p (main first)
+const ART3C = { 'Dice on a jewellery box': ['wood', 'dice'], 'Tea box with a sugar cube': ['tea', 'sugar'], 'Podium (1st place block)': ['podium', 'gold'], 'Toy block on a box': ['cardboard', 'toyblock'],
+  'Stacked shipping boxes': ['cardboard', 'cardboard'], 'Two-tier gift box': ['giftRed', 'giftBlue'], 'Cake with a top tier': ['cake', 'cake'], 'Bookshelf with a top cabinet': ['shelf', 'wood'],
+  'Two-step stool': ['stool', 'stool'], 'Building with a garage': ['building', 'garage'], 'Toy block towers': ['toyblock', 'toyblue'],
+  'Bookshelf with a side unit': ['shelf', 'shelf'], 'L-shaped desk block': ['wood2', 'wood2'], 'Robot base with a battery box': ['robot', 'battery'],
+  'Kitchen island with a step': ['island', 'stool'], 'Planter boxes': ['planter', 'planter'], 'Stage with a front step': ['stage', 'stool'],
+  'Building with two equal wings': ['building', 'building', 'building'], 'Bookshelf with two equal side units': ['shelf', 'shelf', 'shelf'],
+  'Winners podium (three places)': ['gold', 'silver', 'bronze'], 'Stage with two side steps': ['stage', 'stool', 'stool'],
+  'Stool with two steps': ['stool', 'stool', 'stool'], 'Stair blocks (three steps)': ['concrete', 'concrete', 'concrete'],
+  'Wooden block with a notch': ['wood2'], 'Cheese block with a corner cut': ['cheese'], 'Concrete block with a hole': ['concrete'], 'Foam block with a tunnel': ['foam'] };
 
-// ===== combined flat shapes (L): ART2C[name](g) with g = { d: outline path, x, y, wa, ha, wc, he, yb } -> svg inside the same outline
-const L2 = (fill, dec) => g => `<path d="${g.d}" fill="${fill}"/>` + (dec ? clipG('lc', `<path d="${g.d}"/>`, dec(g)) : '') + `<path d="${g.d}" fill="none" ${SW}/>`;
+// ===== combined flat shapes: ART2C[name](g), g from geo2 (outline path d, pts, Rs = the parts, R1, R2, cut, bb) =====
+const C2 = (fill, dec) => g => `<path d="${g.d}" fill="${fill}" fill-rule="evenodd"/>` + (dec ? clipG('lc', `<path d="${g.d}" clip-rule="evenodd"/>`, dec(g)) : '') + `<path d="${g.d}" fill="none" ${SW}/>`;
+const L2 = C2;
+const rectF = (r, f, extra = '') => `<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" fill="${f}" ${extra}/>`;
 const ART2C = {
-  'L-shaped sticker': L2('#f472b6', g => `<path d="${g.d}" fill="none" stroke="#fff" stroke-width="12"/>` + star(g.x + g.wa * .35, g.y + g.ha * .4, Math.min(g.wa, g.ha) * .16, '#fde047') + star(g.x + g.wa * .68, g.y + g.ha * .68, Math.min(g.wa, g.ha) * .1, '#fff') +
+  'L-shaped sticker': C2('#f472b6', g => `<path d="${g.d}" fill="none" stroke="#fff" stroke-width="12"/>` + star(g.x + g.wa * .35, g.y + g.ha * .4, Math.min(g.wa, g.ha) * .16, '#fde047') + star(g.x + g.wa * .68, g.y + g.ha * .68, Math.min(g.wa, g.ha) * .1, '#fff') +
     star(g.x + g.wa + g.wc * .5, g.yb - g.he * .5, Math.min(g.wc, g.he) * .26, '#fde047') + `<path d="M${g.x},${g.y + 18} L${g.x + 18},${g.y} L${g.x + 14},${g.y + 14} Z" fill="#fbcfe8" stroke="${OL}" stroke-width="1.2"/>`),
-  'Game L block': L2('#f59e0b', g => `<path d="${g.d}" fill="none" stroke="#fcd34d" stroke-width="16"/>` +
-    `<path d="M${g.x + 8},${g.yb - 8} H${g.x + g.wa + g.wc - 8} V${g.yb}" fill="none" stroke="#b45309" stroke-width="8" opacity=".55"/><rect x="${g.x + 14}" y="${g.y + 14}" width="10" height="10" fill="#fff" opacity=".7"/>`),
-  'Folder with a tab': L2('#f3cf7a', g => `<rect x="${g.x + g.wa * .06}" y="${g.y - 2}" width="${g.wa * .88}" height="${g.ha * .14}" fill="#fff" stroke="#c9a14a" stroke-width="1.2"/><rect x="${g.x}" y="${g.y + g.ha * .1}" width="${g.wa}" height="${g.ha}" fill="#f7d98f" stroke="#c9a14a" stroke-width="1.5"/>` +
-    `<rect x="${g.x + g.wa + g.wc * .15}" y="${g.yb - g.he * .75}" width="${g.wc * .6}" height="${g.he * .5}" rx="2" fill="#fff" stroke="#c9a14a" stroke-width="1.2"/>`),
-  'Key tag with a tab': L2('#38bdf8', g => `<rect x="${g.x + g.wa * .12}" y="${g.y + g.ha * .18}" width="${g.wa * .76}" height="${g.ha * .5}" rx="4" fill="#fff" stroke="#0369a1" stroke-width="1.5"/>` + squig(g.x + g.wa * .2, g.y + g.ha * .43, g.wa * .55, '#0f172a', 2, 4) +
-    `<circle cx="${g.x + g.wa + g.wc * .45}" cy="${g.yb - g.he * .5}" r="${Math.min(g.wc, g.he) * .24}" fill="${BG}" stroke="#94a3b8" stroke-width="3"/>`),
-  'Shelf bracket': L2('#a3acb9', g => `<path d="M${g.x + g.wa * .2},${g.yb - 6} L${g.x + g.wa - 6},${g.y + g.ha * .2}" stroke="#6b7280" stroke-width="5" stroke-linecap="round"/>` +
-    [[g.x + g.wa * .2, g.y + g.ha * .18], [g.x + g.wa * .2, g.y + g.ha * .55], [g.x + g.wa + g.wc * .5, g.yb - g.he * .5]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="${cl(Math.min(g.wc, g.he) * .14, 3, 7)}" fill="#334155"/><line x1="${a - 4}" y1="${b}" x2="${a + 4}" y2="${b}" stroke="#a3acb9" stroke-width="1.5"/>`).join('') +
-    `<rect x="${g.x}" y="${g.y}" width="${g.wa + g.wc}" height="5" fill="#fff" opacity=".35"/>`),
-  'Name badge with a clip tab': L2('#fff', g => `<rect x="${g.x}" y="${g.y}" width="${g.wa}" height="${g.ha * .26}" fill="#2563eb"/>` + squig(g.x + g.wa * .18, g.y + g.ha * .6, g.wa * .6, '#1e3a8a', 3, 6) +
-    `<rect x="${g.x + g.wa}" y="${g.yb - g.he}" width="${g.wc}" height="${g.he}" fill="#cbd5e1"/><rect x="${g.x + g.wa + g.wc * .2}" y="${g.yb - g.he * .75}" width="${g.wc * .5}" height="${g.he * .5}" rx="3" fill="#94a3b8" stroke="#475569" stroke-width="1.5"/>`),
-  'Puzzle piece (L)': L2('#93c5fd', g => `<ellipse cx="${g.x + g.wa * .35}" cy="${g.y + g.ha * .3}" rx="${g.wa * .2}" ry="${g.ha * .08}" fill="#fff"/><ellipse cx="${g.x + g.wa * .45}" cy="${g.y + g.ha * .24}" rx="${g.wa * .14}" ry="${g.ha * .08}" fill="#fff"/>` +
-    `<path d="M${g.x},${g.yb - g.he * .45} Q${g.x + (g.wa + g.wc) * .4},${g.yb - g.he * .8} ${g.x + g.wa + g.wc},${g.yb - g.he * .35} V${g.yb} H${g.x} Z" fill="#4ade80"/><circle cx="${g.x + g.wa * .8}" cy="${g.y + g.ha * .2}" r="${Math.min(g.wa, g.ha) * .1}" fill="#fbbf24"/>`),
-  'Bookend (side view)': L2('#b7793f', g => [.2, .4, .6, .8].map(v => `<path d="M${g.x},${g.y + g.ha * v} C${g.x + g.wa * .3},${g.y + g.ha * (v - .06)} ${g.x + g.wa * .6},${g.y + g.ha * (v + .06)} ${g.x + g.wa + g.wc},${g.y + g.ha * v}" fill="none" stroke="#8a5523" stroke-width="2"/>`).join('') +
-    `<ellipse cx="${g.x + g.wa * .55}" cy="${g.y + g.ha * .5}" rx="${g.wa * .08}" ry="${g.ha * .04}" fill="none" stroke="#8a5523" stroke-width="2"/>`),
-  'Stamp with a tab': g => { const pr = cl(Math.min(g.wc, g.he) * .1, 3, 5), m = pr * 2.4, pts = [[g.x, g.y], [g.x + g.wa, g.y], [g.x + g.wa, g.yb - g.he], [g.x + g.wa + g.wc, g.yb - g.he], [g.x + g.wa + g.wc, g.yb], [g.x, g.yb]];
-    return `<path d="${perf(pts, pr)}" fill="#fff" ${SW}/>` + stampPic(g.x + m, g.y + m, g.wa - 2 * m, g.ha - 2 * m) + `<rect x="${g.x + m}" y="${g.y + m}" width="${g.wa - 2 * m}" height="${g.ha - 2 * m}" fill="none" stroke="#475569" stroke-width="1.2"/>` +
-      (g.wc > 2 * m + 4 && g.he > 2 * m + 4 ? `<rect x="${g.x + g.wa + m * .6}" y="${g.yb - g.he + m}" width="${g.wc - m * 1.6}" height="${g.he - 2 * m}" fill="#fde68a" stroke="#475569" stroke-width="1.2"/>` : ''); },
-  'Step template': L2('#d6b98c', g => `<path d="M${g.x},${g.y + 3} H${g.x + g.wa} M${g.x + g.wa},${g.yb - g.he + 3} H${g.x + g.wa + g.wc}" stroke="#8b5e34" stroke-width="8"/>` +
-    `<path d="M${g.x},${g.y + g.ha * .55} H${g.x + g.wa}" stroke="#c4a172" stroke-width="2"/>`),
+  'Game L block': C2('#f59e0b', g => `<path d="${g.d}" fill="none" stroke="#fcd34d" stroke-width="16"/><rect x="${g.x + 14}" y="${g.y + 14}" width="10" height="10" fill="#fff" opacity=".7"/>`),
+  'Bookend (side view)': C2('#b7793f', g => [.2, .4, .6, .8].map(v => `<path d="M${g.bb.x},${g.bb.y + g.bb.h * v} C${g.bb.x + g.bb.w * .3},${g.bb.y + g.bb.h * (v - .06)} ${g.bb.x + g.bb.w * .6},${g.bb.y + g.bb.h * (v + .06)} ${g.bb.x + g.bb.w},${g.bb.y + g.bb.h * v}" fill="none" stroke="#8a5523" stroke-width="2"/>`).join('')),
+  'Shelf bracket': C2('#a3acb9', g => `<path d="M${g.x + g.wa * .2},${g.yb - 6} L${g.x + g.wa - 6},${g.y + g.ha * .2}" stroke="#6b7280" stroke-width="5" stroke-linecap="round"/>` +
+    [[g.x + g.wa * .2, g.y + g.ha * .18], [g.x + g.wa * .2, g.y + g.ha * .55], [g.R2.x + g.R2.w * .5, g.R2.y + g.R2.h * .5]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="${cl(Math.min(g.wc, g.he) * .14, 3, 7)}" fill="#334155"/>`).join('')),
+  'Step template': C2('#d6b98c', g => g.Rs.map(r => `<rect x="${r.x}" y="${r.y}" width="${r.w}" height="6" fill="#8b5e34"/>`).join('')),
+  'Two buildings side by side': C2('#94a3b8', g => rectF(g.R2, '#cbd5e1') + winGrid(g.R1.x, g.R1.y, g.R1.w, g.R1.h, true) + winGrid(g.R2.x, g.R2.y, g.R2.w, g.R2.h, true)),
+  'Bar graph (two bars)': C2('#3b82f6', g => rectF(g.R2, '#f59e0b') + [.25, .5, .75].map(v => `<line x1="${g.bb.x}" y1="${g.bb.y + g.bb.h * v}" x2="${g.bb.x + g.bb.w}" y2="${g.bb.y + g.bb.h * v}" stroke="#fff" stroke-width="1" opacity=".5"/>`).join('')),
+  'Game T block': C2('#a855f7', g => `<path d="${g.d}" fill="none" stroke="#d8b4fe" stroke-width="16"/><rect x="${g.R1.x + 14}" y="${g.R1.y + 12}" width="10" height="10" fill="#fff" opacity=".7"/>`),
+  'T-shaped sign': C2('#15803d', g => rectF(g.R2, '#9ca3af') + `<rect x="${g.R1.x + 6}" y="${g.R1.y + 6}" width="${g.R1.w - 12}" height="${g.R1.h - 12}" rx="4" fill="none" stroke="#fff" stroke-width="2.5"/>` +
+    `<path d="M${g.R1.x + g.R1.w * .25},${g.R1.y + g.R1.h / 2} H${g.R1.x + g.R1.w * .68} m-10,-9 l10,9 l-10,9" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`),
+  'Folder with a tab': C2('#f3cf7a', g => `<rect x="${g.R1.x + 8}" y="${g.R1.y + g.R1.h * .04}" width="${g.R1.w - 16}" height="${g.R1.h * .12}" fill="#fff" stroke="#c9a14a" stroke-width="1.2"/>` +
+    `<rect x="${g.R1.x}" y="${g.R1.y + g.R1.h * .12}" width="${g.R1.w}" height="${g.R1.h}" fill="#f7d98f" stroke="#c9a14a" stroke-width="1.5"/><rect x="${g.R2.x + g.R2.w * .15}" y="${g.R2.y + g.R2.h * .25}" width="${g.R2.w * .7}" height="${g.R2.h * .5}" rx="2" fill="#fff" stroke="#c9a14a" stroke-width="1.2"/>`),
+  'Name badge with a clip tab': C2('#fff', g => rectF(g.R2, '#cbd5e1') + `<rect x="${g.R2.x + g.R2.w * .25}" y="${g.R2.y + g.R2.h * .3}" width="${g.R2.w * .5}" height="${g.R2.h * .35}" rx="3" fill="#64748b"/>` +
+    `<rect x="${g.R1.x}" y="${g.R1.y}" width="${g.R1.w}" height="${g.R1.h * .26}" fill="#2563eb"/>` + squig(g.R1.x + g.R1.w * .18, g.R1.y + g.R1.h * .62, g.R1.w * .6, '#1e3a8a', 3, 6)),
+  'Key tag with a tab': C2('#38bdf8', g => `<rect x="${g.R1.x + g.R1.w * .12}" y="${g.R1.y + g.R1.h * .2}" width="${g.R1.w * .76}" height="${g.R1.h * .55}" rx="4" fill="#fff" stroke="#0369a1" stroke-width="1.5"/>` + squig(g.R1.x + g.R1.w * .2, g.R1.y + g.R1.h * .48, g.R1.w * .55, '#0f172a', 2, 4) +
+    `<circle cx="${g.R2.x + g.R2.w / 2}" cy="${g.R2.y + g.R2.h * .5}" r="${Math.min(g.R2.w, g.R2.h) * .25}" fill="${BG}" stroke="#94a3b8" stroke-width="3"/>`),
+  'Thumb drive (outline)': C2('#14a39a', g => rectF(g.R2, '#d4d9e0') + [.3, .6].map(v => `<rect x="${g.R2.x + g.R2.w * .3}" y="${g.R2.y + g.R2.h * v - 3}" width="${g.R2.w * .35}" height="6" fill="#4b5563"/>`).join('') +
+    [.3, .45, .6, .75].map(u => `<line x1="${g.R1.x + g.R1.w * u}" y1="${g.R1.y + g.R1.h * .25}" x2="${g.R1.x + g.R1.w * u}" y2="${g.R1.y + g.R1.h * .75}" stroke="#0d7c74" stroke-width="3" stroke-linecap="round"/>`).join('')),
+  'Puzzle piece with a tab': C2('#93c5fd', g => `<ellipse cx="${g.bb.x + g.bb.w * .3}" cy="${g.bb.y + g.bb.h * .3}" rx="${g.bb.w * .15}" ry="${g.bb.h * .07}" fill="#fff"/>` +
+    `<path d="M${g.bb.x},${g.bb.y + g.bb.h * .7} Q${g.bb.x + g.bb.w * .4},${g.bb.y + g.bb.h * .5} ${g.bb.x + g.bb.w},${g.bb.y + g.bb.h * .68} V${g.bb.y + g.bb.h} H${g.bb.x} Z" fill="#4ade80"/><circle cx="${g.R1.x + g.R1.w * .78}" cy="${g.R1.y + g.R1.h * .22}" r="${Math.min(g.R1.w, g.R1.h) * .1}" fill="#fbbf24"/>`),
+  'Stamp with a tab': g => { const pr = cl(Math.min(g.R2.w, g.R2.h) * .1, 3, 5), m = pr * 2.4;
+    return `<path d="${perf(g.pts, pr)}" fill="#fff" ${SW}/>` + stampPic(g.R1.x + m, g.R1.y + m, g.R1.w - 2 * m, g.R1.h - 2 * m) + `<rect x="${g.R1.x + m}" y="${g.R1.y + m}" width="${g.R1.w - 2 * m}" height="${g.R1.h - 2 * m}" fill="none" stroke="#475569" stroke-width="1.2"/>` +
+      (g.R2.w > 2 * m + 4 && g.R2.h > 2 * m + 4 ? `<rect x="${g.R2.x + m * .6}" y="${g.R2.y + m}" width="${g.R2.w - m * 1.6}" height="${g.R2.h - 2 * m}" fill="#fde68a" stroke="#475569" stroke-width="1.2"/>` : ''); },
+  'Computer monitor on a stand': C2('#111827', g => `<rect x="${g.R1.x + 7}" y="${g.R1.y + 7}" width="${g.R1.w - 14}" height="${g.R1.h - 14}" fill="#2563eb"/><path d="M${g.R1.x + 7},${g.R1.y + g.R1.h - 7} L${g.R1.x + g.R1.w * .6},${g.R1.y + 7} H${g.R1.x + g.R1.w - 7} V${g.R1.y + g.R1.h - 7} Z" fill="#38bdf8" opacity=".6"/>` +
+    rectF(g.R2, '#9ca3af') + `<rect x="${g.R2.x}" y="${g.R2.y + g.R2.h - 6}" width="${g.R2.w}" height="6" fill="#6b7280"/>`),
+  'Sign with a bottom tab': C2('#fff', g => rectF(g.R2, '#b7793f') + `<rect x="${g.R1.x + 6}" y="${g.R1.y + 6}" width="${g.R1.w - 12}" height="${g.R1.h - 12}" fill="none" stroke="#dc2626" stroke-width="3"/>` +
+    squig(g.R1.x + g.R1.w * .2, g.R1.y + g.R1.h * .4, g.R1.w * .6, '#1e3a8a', 3, 5) + squig(g.R1.x + g.R1.w * .2, g.R1.y + g.R1.h * .65, g.R1.w * .45, '#1e3a8a', 3, 5)),
+  'Building with two equal wings': C2('#cbd5e1', g => g.Rs.map((r, i) => (i ? rectF(r, '#94a3b8') : '') + winGrid(r.x, r.y, r.w, r.h, !i)).join('')),
+  'Podium with two equal side steps': C2('#f5c542', g => g.Rs.map((r, i) => (i ? rectF(r, '#cbd5e1') : '') + star(r.x + r.w / 2, r.y + r.h * .45, Math.min(r.w, r.h) * .25, '#fff', `stroke="#b7791f" stroke-width="1.2"`)).join('')),
+  'Winners podium (three places)': C2('#f5c542', g => g.Rs.map((r, i) => (i ? rectF(r, i === 1 ? '#cbd5e1' : '#d9884a') : '') + star(r.x + r.w / 2, r.y + r.h * .45, Math.min(r.w, r.h) * .25, '#fff', `stroke="#7c5a1a" stroke-width="1.2"`)).join('')),
+  'Town skyline (three buildings)': C2('#94a3b8', g => g.Rs.map((r, i) => rectF(r, ['#94a3b8', '#cbd5e1', '#a5b4fc'][i]) + winGrid(r.x, r.y, r.w, r.h, true)).join('')),
+  'Staircase outline (three steps)': C2('#d6b98c', g => g.Rs.map(r => `<rect x="${r.x}" y="${r.y}" width="${r.w}" height="6" fill="#8b5e34"/>`).join('')),
+  'Bar graph (three bars)': C2('#3b82f6', g => g.Rs.map((r, i) => rectF(r, ['#3b82f6', '#f59e0b', '#22c55e'][i])).join('')),
+  'Paper with a corner cut off': C2('#fff', g => [.3, .45, .6, .75].map(v => `<line x1="${g.R1.x + 10}" y1="${g.R1.y + g.R1.h * v}" x2="${g.R1.x + g.R1.w - 10}" y2="${g.R1.y + g.R1.h * v}" stroke="#93c5fd" stroke-width="1.5"/>`).join('') +
+    `<line x1="${g.R1.x + g.R1.w * .12}" y1="${g.R1.y}" x2="${g.R1.x + g.R1.w * .12}" y2="${g.R1.y + g.R1.h}" stroke="#fca5a5" stroke-width="1.5"/>`),
+  'Floor tile with a corner notch': C2('#d6d3d1', g => `<path d="M${g.R1.x + 8},${g.R1.y + g.R1.h * .4} C${g.R1.x + g.R1.w * .3},${g.R1.y + g.R1.h * .3} ${g.R1.x + g.R1.w * .5},${g.R1.y + g.R1.h * .65} ${g.R1.x + g.R1.w - 8},${g.R1.y + g.R1.h * .6}" fill="none" stroke="#a8a29e" stroke-width="2"/>`),
+  'Picture frame': C2('#b7793f', g => `<path d="${g.d}" fill="none" stroke="#d6a36a" stroke-width="10"/>` + `<rect x="${g.cut.x - 5}" y="${g.cut.y - 5}" width="${g.cut.w + 10}" height="${g.cut.h + 10}" fill="none" stroke="#8a5523" stroke-width="2"/>`),
+  'Washer plate with a square hole': C2('#b6bec9', g => [[.08, .1], [.92, .1], [.08, .9], [.92, .9]].map(([u, v]) => `<circle cx="${g.R1.x + g.R1.w * u}" cy="${g.R1.y + g.R1.h * v}" r="4" fill="#475569"/>`).join('') + `<rect x="${g.R1.x}" y="${g.R1.y}" width="${g.R1.w}" height="5" fill="#fff" opacity=".4"/>`),
 };
+
+// ===== V13: where the parts sit, and which sizes are dimensioned (every needed size once) =====
+// 3D: X to the right, Y up, Z to the back (units). boxes = the solid pieces to draw, in back-to-front order, each with
+// the index of the part whose look it takes. D = dimensions {A, B, dir, v, clr, tier}.
+const dm = (A, B, dir, v, o = {}) => Object.assign({ A, B, dir, v }, o);
+function combo3(it) {
+  const a = it.arr, P = it.p, [L, W, H] = P[0], D = [], bx = (X, Y, Z, l, h, w, s = 0) => ({ X, Y, Z, l, h, w, s });
+  let boxes = [], solid3 = null, phantom = null, hole = null;
+  if (a === 'cube' || a === 'top') { const [l, w, h] = P[1]; boxes = [bx(0, 0, 0, L, H, W), bx(0, H, 0, l, h, w, 1)];
+    D.push(dm([0, 0, 0], [L, 0, 0], 'front', L), dm([0, 0, 0], [0, H, 0], 'left', H), dm([L, 0, 0], [L, 0, W], 'depth', W));
+    if (a === 'cube') D.push(dm([0, H + l, 0], [l, H + l, 0], 'up', l, { clr: l }));
+    else D.push(dm([0, H, 0], [0, H + h, 0], 'left', h), dm([0, H + h, 0], [l, H + h, 0], 'up', l, { clr: W })); }
+  else if (a === 'step' || a === 'beside') { const [l, w, h] = P[1]; boxes = [bx(0, 0, 0, L, H, W), bx(L, 0, 0, l, h, w, 1)];
+    D.push(dm([0, 0, 0], [L, 0, 0], 'front', L), dm([L, 0, 0], [L + l, 0, 0], 'front', l), dm([0, 0, 0], [0, H, 0], 'left', H));
+    if (a === 'step') D.push(dm([L + l, 0, 0], [L + l, 0, W], 'depth', W), dm([L + l, 0, W], [L + l, h, W], 'right', h));
+    else D.push(dm([0, H, 0], [0, H, W], 'depthUp', W), dm([L + l, 0, 0], [L + l, 0, w], 'depth', w), dm([L + l, 0, w], [L + l, h, w], 'right', h)); }
+  else if (a === 'front') { const [, w, h] = P[1]; boxes = [bx(0, 0, w, L, H, W), bx(0, 0, 0, L, h, w, 1)];
+    D.push(dm([0, 0, 0], [L, 0, 0], 'front', L), dm([0, 0, 0], [0, h, 0], 'left', h), dm([L, 0, 0], [L, 0, w], 'depth', w), dm([0, H, w], [0, H, w + W], 'depthUp', W), dm([L, 0, w + W], [L, H, w + W], 'right', H)); }
+  else if (a === 'sides2E' || a === 'sides2H') { const [l1, , h1] = P[1], [l2, w2, h2] = P[2], E = l1 + L + l2;
+    boxes = [bx(0, 0, 0, l1, h1, W, 1), bx(l1, 0, 0, L, H, W, 0), bx(l1 + L, 0, 0, l2, h2, w2, 2)];
+    D.push(dm([0, 0, 0], [l1, 0, 0], 'front', l1), dm([l1, 0, 0], [l1 + L, 0, 0], 'front', L), dm([l1 + L, 0, 0], [E, 0, 0], 'front', l2),
+      dm([0, 0, 0], [0, h1, 0], 'left', h1), dm([0, 0, 0], [l1, H, 0], 'left', H, { tier: 2 }));
+    if (w2 === W) D.push(dm([E, 0, 0], [E, 0, W], 'depth', W), dm([E, 0, W], [E, h2, W], 'right', h2));
+    else D.push(dm([l1, H, 0], [l1, H, W], 'depthUp', W), dm([E, 0, 0], [E, 0, w2], 'depth', w2), dm([E, 0, w2], [E, h2, w2], 'right', h2)); }
+  else if (a === 'stairs3') { const [l1, , h1] = P[1], [l2, , h2] = P[2], E = l2 + l1 + L;
+    boxes = [bx(0, 0, 0, l2, h2, W, 2), bx(l2, 0, 0, l1, h1, W, 1), bx(l2 + l1, 0, 0, L, H, W, 0)];
+    D.push(dm([0, 0, 0], [l2, 0, 0], 'front', l2), dm([l2, 0, 0], [l2 + l1, 0, 0], 'front', l1), dm([l2 + l1, 0, 0], [E, 0, 0], 'front', L),
+      dm([0, 0, 0], [0, h2, 0], 'left', h2), dm([0, 0, 0], [l2, h1, 0], 'left', h1, { tier: 2 }), dm([0, 0, 0], [l2 + l1, H, 0], 'left', H, { tier: 3 }), dm([E, 0, 0], [E, 0, W], 'depth', W)); }
+  else if (a === 'notch') { const [c, , e] = P[1]; boxes = [bx(0, 0, 0, L, H - e, W), bx(0, H - e, 0, L - c, e, W)]; phantom = bx(L - c, H - e, 0, c, e, W);
+    D.push(dm([0, 0, 0], [L, 0, 0], 'front', L), dm([0, 0, 0], [0, H, 0], 'left', H), dm([L, 0, 0], [L, 0, W], 'depth', W),
+      dm([L - c, H, 0], [L, H, 0], 'up', c, { clr: W }), dm([L, H - e, W], [L, H, W], 'right', e)); }
+  else if (a === 'hole') { const [c, , e] = P[1], hx = (L - c) / 2, hy = (H - e) / 2; boxes = [bx(0, 0, 0, L, H, W)]; hole = { X: hx, Y: hy, l: c, h: e, w: W };
+    solid3 = [bx(0, 0, 0, hx, H, W), bx(hx + c, 0, 0, L - hx - c, H, W), bx(hx, 0, 0, c, hy, W), bx(hx, hy + e, 0, c, H - hy - e, W)];
+    // the hole's sizes go outside, with extension lines from its corners (H moves to the back-right edge to leave the left side for the hole)
+    D.push(dm([0, 0, 0], [L, 0, 0], 'front', L), dm([L, 0, 0], [L, 0, W], 'depth', W), dm([L, 0, W], [L, H, W], 'right', H),
+      dm([hx, hy + e, 0], [hx + c, hy + e, 0], 'up', c, { clr: W, R: [0, H, 0] }), dm([hx, hy, 0], [hx, hy + e, 0], 'left', e)); }
+  return { boxes, solid3: solid3 || boxes, phantom, hole, D };
+}
+// 2D: x to the right, y down (units). rects = the parts (main first, as in it.p); cut = the removed part; joins = shared edges (dashed)
+function combo2(it) {
+  const A = it.arr, P = it.p, [a, b] = P[0], D = [], rc = (x, y, w, h) => ({ x, y, w, h });
+  let rects, cut = null, joins = [], pts;
+  if (A === 'L' || A === 'side') { const [c, e] = P[1]; rects = [rc(0, 0, a, b), rc(a, b - e, c, e)]; joins = [[a, b - e, a, b]];
+    D.push(dm([0, b], [a, b], 'below', a), dm([a, b], [a + c, b], 'below', c), dm([0, 0], [0, b], 'left', b), dm([a + c, b - e], [a + c, b], 'right', e)); }
+  else if (A === 'T' || A === 'tabBottom') { const [c, e] = P[1], sx = (a - c) / 2; rects = [rc(0, 0, a, b), rc(sx, b, c, e)]; joins = [[sx, b, sx + c, b]];
+    D.push(dm([0, 0], [a, 0], 'above', a), dm([0, 0], [0, b], 'left', b), dm([sx, b + e], [sx + c, b + e], 'below', c), dm([a, b], [sx + c, b + e], 'right', e)); }
+  else if (A === 'tabTop') { const [c, e] = P[1], tx = (a - c) / 2; rects = [rc(0, e, a, b), rc(tx, 0, c, e)]; joins = [[tx, e, tx + c, e]];
+    D.push(dm([0, e + b], [a, e + b], 'below', a), dm([0, e], [0, e + b], 'left', b), dm([tx, 0], [tx + c, 0], 'above', c), dm([tx + c, 0], [a, e], 'right', e)); }
+  else if (A === 'tabSide') { const [c, e] = P[1], ty = (b - e) / 2; rects = [rc(0, 0, a, b), rc(a, ty, c, e)]; joins = [[a, ty, a, ty + e]];
+    D.push(dm([0, b], [a, b], 'below', a), dm([a, b], [a + c, ty + e], 'below', c), dm([0, 0], [0, b], 'left', b), dm([a + c, ty], [a + c, ty + e], 'right', e)); }
+  else if (A === 'sides2E' || A === 'sides2H') { const [c1, e1] = P[1], [c2, e2] = P[2], E = c1 + a + c2; rects = [rc(c1, 0, a, b), rc(0, b - e1, c1, e1), rc(c1 + a, b - e2, c2, e2)];
+    joins = [[c1, b - e1, c1, b], [c1 + a, b - e2, c1 + a, b]];
+    pts = [[0, b - e1], [c1, b - e1], [c1, 0], [c1 + a, 0], [c1 + a, b - e2], [E, b - e2], [E, b], [0, b]];
+    D.push(dm([0, b], [c1, b], 'below', c1), dm([c1, b], [c1 + a, b], 'below', a), dm([c1 + a, b], [E, b], 'below', c2),
+      dm([0, b - e1], [0, b], 'left', e1), dm([c1, 0], [0, b], 'left', b, { tier: 2 }), dm([E, b - e2], [E, b], 'right', e2)); }
+  else if (A === 'stairs3') { const [c1, e1] = P[1], [c2, e2] = P[2], E = c2 + c1 + a; rects = [rc(c2 + c1, 0, a, b), rc(c2, b - e1, c1, e1), rc(0, b - e2, c2, e2)];
+    joins = [[c2, b - e2, c2, b], [c2 + c1, b - e1, c2 + c1, b]];
+    pts = [[0, b - e2], [c2, b - e2], [c2, b - e1], [c2 + c1, b - e1], [c2 + c1, 0], [E, 0], [E, b], [0, b]];
+    D.push(dm([0, b], [c2, b], 'below', c2), dm([c2, b], [c2 + c1, b], 'below', c1), dm([c2 + c1, b], [E, b], 'below', a),
+      dm([0, b - e2], [0, b], 'left', e2), dm([c2, b - e1], [0, b], 'left', e1, { tier: 2 }), dm([c2 + c1, 0], [0, b], 'left', b, { tier: 3 })); }
+  else if (A === 'notch2') { const [c, e] = P[1]; rects = [rc(0, 0, a, b)]; cut = rc(a - c, 0, c, e);
+    pts = [[0, 0], [a - c, 0], [a - c, e], [a, e], [a, b], [0, b]];
+    D.push(dm([0, b], [a, b], 'below', a), dm([0, 0], [0, b], 'left', b), dm([a - c, 0], [a, 0], 'above', c), dm([a, 0], [a, e], 'right', e)); }
+  else { const [c, e] = P[1], hx = (a - c) / 2, hy = (b - e) / 2; rects = [rc(0, 0, a, b)]; cut = rc(hx, hy, c, e); pts = [[0, 0], [a, 0], [a, b], [0, b]];   // hole2
+    D.push(dm([0, b], [a, b], 'below', a), dm([0, 0], [0, b], 'left', b), dm([hx, hy], [hx + c, hy], 'above', c, { R: [0, 0] }), dm([hx + c, hy], [hx + c, hy + e], 'right', e, { R: [a, 0] })); }
+  if (!pts) { const R1 = rects[0], R2 = rects[1], r1r = R1.x + R1.w, r1b = R1.y + R1.h, r2r = R2.x + R2.w, r2b = R2.y + R2.h;
+    if (A === 'L' || A === 'side' || A === 'tabSide') pts = [[R1.x, R1.y], [r1r, R1.y], [r1r, R2.y], [r2r, R2.y], [r2r, r2b], [r1r, r2b], [r1r, r1b], [R1.x, r1b]];
+    else if (A === 'tabTop') pts = [[R1.x, R1.y], [R2.x, R1.y], [R2.x, R2.y], [r2r, R2.y], [r2r, R1.y], [r1r, R1.y], [r1r, r1b], [R1.x, r1b]];
+    else pts = [[R1.x, R1.y], [r1r, R1.y], [r1r, r1b], [r2r, r1b], [r2r, r2b], [R2.x, r2b], [R2.x, r1b], [R1.x, r1b]]; }
+  pts = pts.filter((p, i) => { const q = pts[(i + pts.length - 1) % pts.length]; return Math.abs(p[0] - q[0]) > 1e-9 || Math.abs(p[1] - q[1]) > 1e-9; });
+  const Wt = Math.max(...rects.map(r => r.x + r.w)), Ht = Math.max(...rects.map(r => r.y + r.h));
+  return { rects, cut, joins, pts, D, Wt, Ht, A };
+}
+// the 2D art's geometry in pixels: k px per unit, top-left at (x0, y0)
+function geo2(c2, k, x0, y0) {
+  const R = r => r && { x: x0 + r.x * k, y: y0 + r.y * k, w: r.w * k, h: r.h * k }, Rs = c2.rects.map(R), cut = R(c2.cut), pts = c2.pts.map(([x, y]) => [x0 + x * k, y0 + y * k]);
+  let d = 'M' + pts.map(p => n1(p[0]) + ',' + n1(p[1])).join(' L') + ' Z';
+  if (c2.A === 'hole2') d += ` M${n1(cut.x)},${n1(cut.y)} V${n1(cut.y + cut.h)} H${n1(cut.x + cut.w)} V${n1(cut.y)} Z`;
+  const R1 = Rs[0], R2 = Rs[1] || cut;
+  return { d, pts, Rs, R1, R2, cut, arr: c2.A, bb: { x: x0, y: y0, w: c2.Wt * k, h: c2.Ht * k },
+    x: R1.x, y: R1.y, wa: R1.w, ha: R1.h, wc: R2.w, he: R2.h, yb: R1.y + R1.h };   // the V12 names for the L shape, still used by some drawings
+}
 
 // ---------- drawing ----------
 function draw(it) {
-  const g = $('stage'), d = it.d, C = 'class', col = '#5b4b9a';
+  const g = $('stage'), d = it.d, C = 'class', col = '#5b4b9a', note = it.combo ? sharedNote(it) : '';
   let h = '';
   // V5: drafting conventions (Rory): thin extension lines that start a small gap off the object and run a little past
   // the dimension line; the dimension line ends in narrow filled arrowheads that touch the extension lines; the size
@@ -570,21 +782,52 @@ function draw(it) {
       `<line x1="${ax + o + ux * TIPGAP}" y1="${ay + uy * TIPGAP}" x2="${bx + o - ux * TIPGAP}" y2="${by - uy * TIPGAP}" stroke="${LC}" stroke-width="1.5" marker-start="url(#a)" marker-end="url(#a)"/>` +
       `<text x="${mx + 14}" y="${my + FS * 0.36}" font-size="${FS}" font-weight="700" fill="${TC}" text-anchor="start">${t}</text>`; };
   const big = Math.max(...d), S = Math.min(44, 300 / big);   // px per cm: small objects are drawn bigger (not to scale)
-  if (it.combo && d.length === 2) {           // V7: L shape: big rectangle with a smaller one joined on its right, bottoms level
-    const [a, b] = d, [c, e] = it.d2, k = Math.min(40, 330 / (a + c), 190 / b), x = 300 - (a + c) * k / 2 + 20, y = 175 - b * k / 2, wa = a * k, ha = b * k, wc = c * k, he = e * k, yb = y + ha;
-    const dL = `M${x},${y} H${x + wa} V${yb - he} H${x + wa + wc} V${yb} H${x} Z`;
-    h += (ART2C[it.name] || L2('#cdbff3'))({ d: dL, x, y, wa, ha, wc, he, yb }) +
-      `<line x1="${x + wa}" y1="${yb - he}" x2="${x + wa}" y2="${yb}" stroke="${col}" stroke-width="1.2" stroke-dasharray="5 4"/>` +
-      dimBelow(x, x + wa, yb, a + ' ' + U().A) + dimBelow(x + wa, x + wa + wc, yb, c + ' ' + U().A).replace(/<line x1="[^"]*" y1="[^"]*" x2="[^"]*" y2="[^"]*" stroke="#c2410c" stroke-width="1.3"\/>/, '') +
-      dimLeft(y, yb, x, b + ' ' + U().A) + dimRight(yb - he, yb, x + wa + wc, e + ' ' + U().A);
-  } else if (it.combo) {                       // V7: a box with a smaller cube on top, front faces level, at the left
-    const [L, W, H] = d, c = it.d2[0], s = Math.min(36, 280 / (L + W * .5), 220 / (H + c + W * .5)), w = L * s, hh = H * s, dp = W * s * .5, cw = c * s, cdp = c * s * .5;
-    const x = 300 - (w + dp) / 2, y = 215 - (hh - dp) / 2 + (cw + dp / 2) / 2;
-    const cx = x, cy = y - cw;      // V12 (Rory): the cube sits flush at the front-left: its front face is in the box's front plane and its left side lines up, so they share the front-left edges
-    const [sa, sb] = ART3C[it.name] || ['plain', 'plain'];
-    h += STY[sa](x, y, w, hh, dp, { noTop: true }) + STY[sb](cx, cy, cw, cw, cdp, { noTop: true }) +
-      dimBelow(x, x + w, y + hh, L + ' ' + U().A) + dimLeft(y, y + hh, x, H + ' ' + U().A) + depthDim(x + w, y + hh, x + w + dp, y + hh - dp, W + ' ' + U().A) +
-      (() => { const yl = cy - cdp - 22; SIDE = -1; const r = ext(cx, cy - GAP, cx, yl - EXT) + ext(cx + cw, cy - GAP, cx + cw, yl - EXT) + dimLine(cx, yl, cx + cw, yl, c + ' ' + U().A); SIDE = 1; return r; })();   // the cube's side, above it
+  // V13: dimensions for the combined shapes, from a list of screen points. below: one shared line under everything;
+  // left: tiers (baseline) further out; right: an upright size beside an edge (moved out past a depth size that ends there);
+  // depth: along a receding edge; inH / inV: inside a hole, arrows to its edges.
+  const dimsFlat = (list, xmin, ybot) => { let out = '', last = null;
+    list.forEach(q => { const t = q.v + ' ' + U().A, [ax, ay] = q.a, [bx, by] = q.b, was = last; last = null;
+      if (q.dir === 'below' || q.dir === 'front') { const y = ybot + OFF; out += ext(ax, ay + GAP, ax, y + EXT) + ext(bx, by + GAP, bx, y + EXT) + dimLine(ax, y, bx, y, t); }
+      else if (q.dir === 'above' || q.dir === 'up') { const y = (q.r ? q.r[1] : Math.min(ay, by)) - (q.clr ? q.clr + 22 : OFF); SIDE = -1; out += ext(ax, ay - GAP, ax, y - EXT) + ext(bx, by - GAP, bx, y - EXT) + dimLine(ax, y, bx, y, t); SIDE = 1; }
+      else if (q.dir === 'left') { const tier = q.tier || 1, x = xmin - OFF - tw(t) / 2 + 10 - (tier - 1) * (tw(t) + 18);
+        out += ext(ax - GAP, ay, x - EXT, ay) + ext(bx - GAP, by, x - EXT, by) + dimLine(x, Math.min(ay, by), x, Math.max(ay, by), t); }
+      else if (q.dir === 'right') { const x0r = q.r ? q.r[0] : Math.max(ax, bx), x = was && Math.hypot(was.b[0] - ax, was.b[1] - ay) < 1 ? Math.max(x0r + 2 * OFF, was.end + 10 + tw(t) / 2) : x0r + OFF;   // past the depth size's text
+        SIDE = 2; out += ext(ax + GAP, ay, x + EXT, ay) + ext(bx + GAP, by, x + EXT, by) + dimLine(x, Math.min(ay, by), x, Math.max(ay, by), t); SIDE = 1; }
+      else if (q.dir === 'depth') { out += depthDim(ax, ay, bx, by, t); last = { b: q.b, end: (Math.hypot(bx - ax, by - ay) < 46 ? bx + OFF + 19 : (ax + bx) / 2 + OFF + 14) + t.length * FS * .56 }; }
+      else if (q.dir === 'depthUp') {   // a receding edge on top, dimensioned above it: extension lines straight up, size to the upper left
+        const L = Math.hypot(bx - ax, by - ay), ux = (bx - ax) / L, uy = (by - ay) / L, p = [ax, ay - OFF], r = [bx, by - OFF], mx = (p[0] + r[0]) / 2, my = (p[1] + r[1]) / 2;
+        out += ext(ax, ay - GAP, ax, p[1] - EXT) + ext(bx, by - GAP, bx, r[1] - EXT);
+        if (L < 46) { const A = 18; out += `<line x1="${p[0] - ux * (A + TIPGAP)}" y1="${p[1] - uy * (A + TIPGAP)}" x2="${p[0] - ux * TIPGAP}" y2="${p[1] - uy * TIPGAP}" stroke="${LC}" stroke-width="1.5" marker-end="url(#a)"/>` +
+            `<line x1="${r[0] + ux * (A + TIPGAP)}" y1="${r[1] + uy * (A + TIPGAP)}" x2="${r[0] + ux * TIPGAP}" y2="${r[1] + uy * TIPGAP}" stroke="${LC}" stroke-width="1.5" marker-end="url(#a)"/>`; }
+        else out += `<line x1="${p[0] + ux * TIPGAP}" y1="${p[1] + uy * TIPGAP}" x2="${r[0] - ux * TIPGAP}" y2="${r[1] - uy * TIPGAP}" stroke="${LC}" stroke-width="1.5" marker-start="url(#a)" marker-end="url(#a)"/>`;
+        out += `<text x="${mx - 12}" y="${my - 6}" font-size="${FS}" font-weight="700" fill="${TC}" text-anchor="end">${t}</text>`; }
+      else { if (q.dir === 'inV') SIDE = 2; out += dimLine(ax, ay, bx, by, t); SIDE = 1; } });
+    return out; };
+  const dash = (x1, y1, x2, y2) => `<line x1="${n1(x1)}" y1="${n1(y1)}" x2="${n1(x2)}" y2="${n1(y2)}" stroke="${OL}" stroke-width="1.4" stroke-dasharray="6 4"/>`;
+  if (it.combo && d.length === 2) {           // V13: two or three rectangles joined, or a rectangle with a part cut out
+    const c2 = combo2(it), k = Math.min(40, 330 / c2.Wt, 190 / c2.Ht), x0 = 300 - c2.Wt * k / 2 + 20, y0 = 175 - c2.Ht * k / 2, gg = geo2(c2, k, x0, y0), Pp = ([x, y]) => [x0 + x * k, y0 + y * k];
+    h += (ART2C[it.name] || C2('#cdbff3'))(gg) +
+      c2.joins.map(([a1, b1, a2, b2]) => `<line x1="${x0 + a1 * k}" y1="${y0 + b1 * k}" x2="${x0 + a2 * k}" y2="${y0 + b2 * k}" stroke="${col}" stroke-width="1.2" stroke-dasharray="5 4"/>`).join('') +
+      (c2.A === 'notch2' ? dash(gg.cut.x, gg.cut.y, gg.cut.x + gg.cut.w, gg.cut.y) + dash(gg.cut.x + gg.cut.w, gg.cut.y, gg.cut.x + gg.cut.w, gg.cut.y + gg.cut.h) : '') +   // the cut-off corner, as a phantom
+      dimsFlat(c2.D.map(q => Object.assign({}, q, { a: Pp(q.A), b: Pp(q.B), r: q.R && Pp(q.R) })), x0, y0 + c2.Ht * k);
+  } else if (it.combo) {                       // V13: boxes joined flush (a whole face shared), or a box with a notch or a hole
+    const G = combo3(it), all = G.boxes.concat(G.phantom ? [G.phantom] : []), mx = f => Math.max(...all.map(f));
+    const Xt = mx(b => b.X + b.l), Yt = mx(b => b.Y + b.h), Zt = mx(b => b.Z + b.w), s = Math.min(36, 290 / (Xt + Zt * .5), 210 / (Yt + Zt * .5));
+    const ox = 300 - (Xt + Zt * .5) * s / 2, oy = 205 + (Yt + Zt * .5) * s / 2, P = (X, Y, Z) => [ox + X * s + Z * s * .5, oy - Y * s - Z * s * .5], st = ART3C[it.name] || [];
+    G.boxes.forEach(b => { const [fx, fy] = P(b.X, b.Y + b.h, b.Z); h += (STY[st[b.s]] || STY.plain)(fx, fy, b.l * s, b.h * s, b.w * s * .5, { noTop: true }); });
+    if (G.hole) {   // a hole all the way through: we see its left and bottom walls, the far opening, and (dashed) the hidden back edges
+      const o = G.hole, sty = STY[st[0]] || STY.plain, [, ct, cs] = sty.cols, [fx, fy] = P(o.X, o.Y + o.h, 0), fw = o.l * s, fh = o.h * s, dp = o.w * s * .5;
+      h += clipG('hc', `<rect x="${fx}" y="${fy}" width="${fw}" height="${fh}"/>`, `<rect x="${fx}" y="${fy}" width="${fw}" height="${fh}" fill="${BG}"/>` +
+          `<polygon points="${fx},${fy} ${fx + dp},${fy - dp} ${fx + dp},${fy + fh - dp} ${fx},${fy + fh}" fill="${cs}" ${SW}/>` +
+          `<polygon points="${fx},${fy + fh} ${fx + dp},${fy + fh - dp} ${fx + fw + dp},${fy + fh - dp} ${fx + fw},${fy + fh}" fill="${ct}" ${SW}/>` +
+          `<rect x="${fx + dp}" y="${fy - dp}" width="${fw}" height="${fh}" fill="none" stroke="${OL}" stroke-width="1.6"/>`) +
+        `<rect x="${fx + dp}" y="${fy - dp}" width="${fw}" height="${fh}" fill="none" stroke="${OL}" stroke-width="1.4" stroke-dasharray="6 4"/><rect x="${fx}" y="${fy}" width="${fw}" height="${fh}" fill="none" ${SW}/>`;
+    }
+    if (G.phantom) {  // the notch: the removed corner as a phantom (dashed)
+      const f = G.phantom, X0 = f.X, X1 = f.X + f.l, Y0 = f.Y, Y1 = f.Y + f.h, Z1 = f.Z + f.w, L = (A, B) => dash(...P(...A), ...P(...B));
+      h += L([X0, Y1, 0], [X1, Y1, 0]) + L([X1, Y1, 0], [X1, Y0, 0]) + L([X1, Y1, 0], [X1, Y1, Z1]) + L([X0, Y1, Z1], [X1, Y1, Z1]) + L([X1, Y1, Z1], [X1, Y0, Z1]) + L([X0, Y1, 0], [X0, Y1, Z1]);
+    }
+    h += dimsFlat(G.D.map(q => Object.assign({}, q, { a: P(...q.A), b: P(...q.B), r: q.R && P(...q.R), clr: q.clr ? q.clr * s * .5 : 0 })), ox, oy);
   } else if (d.length === 1) {
     const w = d[0] * S, x = 300 - w / 2;
     const A = ART1[it.name];
@@ -602,9 +845,9 @@ function draw(it) {
   }
   g.innerHTML = `<defs><marker id="a" viewBox="0 0 12 6" refX="12" refY="3" markerWidth="12" markerHeight="6" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.6 L12,3 L0,5.4 z" fill="#c2410c"/></marker></defs>
     <text x="16" y="34" font-size="22" font-weight="700" fill="#1b2a35">${it.name}</text>
-    <text x="16" y="58" font-size="15" fill="#5a6b78">${it.combo ? (d.length === 2 ? 'two rectangles joined (find each area, then add)' : 'a box with a cube on top (find each volume, then add)') : d.length === 1 ? 'length' : d.length === 2 ? 'length × width (a flat rectangle)' : 'length × width × height (a box)'} · not drawn to scale</text><g id="objG">${h}</g>`;
+    <text x="16" y="58" font-size="15" fill="#5a6b78">${it.combo ? (d.length === 2 ? (CUT[it.arr] ? 'a rectangle with a part cut out (main area − cut-out)' : 'rectangles joined (find each area, then add)') : (CUT[it.arr] ? 'a box with a part cut out (main volume − cut-out)' : 'boxes joined (find each volume, then add)')) : d.length === 1 ? 'length' : d.length === 2 ? 'length × width (a flat rectangle)' : 'length × width × height (a box)'} · not drawn to scale</text>${note ? `<text x="16" y="80" font-size="15" font-weight="700" fill="#5b4b9a">${note}</text>` : ''}<g id="objG">${h}</g>`;
   // V12: a straw, flame or tall coin must not run into the name at the top: move the whole drawing down if needed
-  try { const og = $('objG'), t = og.getBBox().y; if (t < 70) og.setAttribute('transform', `translate(0,${70 - t})`); } catch (e) { /* keep it where it is */ }
+  try { const og = $('objG'), t = og.getBBox().y, top = note ? 92 : 70; if (t < top) og.setAttribute('transform', `translate(0,${top - t})`); } catch (e) { /* keep it where it is */ }
   // fit everything (labels included) inside the picture, so nothing is cut off at the bottom or sides
   try {
     const b = g.getBBox(), x0 = Math.min(0, b.x - 12), y0 = Math.min(0, b.y - 12);
@@ -636,16 +879,31 @@ function labelSprite(T, text, size) {
   sp.scale.set(size * c.width / c.height, size, 1); sp.renderOrder = 10; return sp;
 }
 // a dimension in 3D: ends a and b on the object, moved out by the vector off; thin extension lines, arrows, a label
-function dim3(T, grp, a, b, off, text, s) {
+function dim3(T, grp, a, b, off, text, s) { dim3e(T, grp, a, b, a.clone().add(off), b.clone().add(off), text, s); }
+// V13: a dimension whose line runs from A to B; thin extension lines from the object points a and b out to it (none when they are the same, inside a hole)
+function dim3e(T, grp, a, b, A, B, text, s) {
   const mat = new T.LineBasicMaterial({ color: 0xc2410c, depthTest: false, transparent: true });
-  const n = off.clone().normalize(), gap = n.clone().multiplyScalar(s * .02), over = n.clone().multiplyScalar(s * .04);
-  const A = a.clone().add(off), B = b.clone().add(off);
   const seg = (p, q) => { const l = new T.Line(new T.BufferGeometry().setFromPoints([p, q]), mat); l.renderOrder = 9; grp.add(l); };
-  seg(a.clone().add(gap), A.clone().add(over)); seg(b.clone().add(gap), B.clone().add(over)); seg(A, B);
+  let n = A.clone().sub(a);
+  if (n.length() > 1e-6) { n.normalize(); [[a, A], [b, B]].forEach(([p, q]) => { const m = q.clone().sub(p); if (m.length() < 1e-6) return; const u = m.clone().normalize(); seg(p.clone().addScaledVector(u, s * .02), q.clone().addScaledVector(u, s * .04)); }); }
+  else n = new T.Vector3(0, 0, 1);
+  seg(A, B);
   const ah = Math.min(s * .07, A.distanceTo(B) * .3), cone = new T.ConeGeometry(ah * .32, ah, 12), cm = new T.MeshBasicMaterial({ color: 0xc2410c, depthTest: false, transparent: true });
   [[A, B], [B, A]].forEach(([p, q]) => { const m = new T.Mesh(cone, cm), dir = p.clone().sub(q).normalize(); m.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), dir);
     m.position.copy(p).addScaledVector(dir, -ah / 2); m.renderOrder = 9; grp.add(m); });
   const sp = labelSprite(T, text, s * .12); sp.position.copy(A).add(B).multiplyScalar(.5).addScaledVector(n, s * .09); grp.add(sp);
+}
+// V13: the line ends for a combined-shape dimension (see combo3 / combo2), in the 3D scene's coordinates
+function dimEnds(T, q, W3, o) {
+  const a = W3(q.A), b = W3(q.B), t = q.tier || 1, V = (x, y, z) => new T.Vector3(x, y, z);
+  if (q.dir === 'front' || q.dir === 'below') return [a, b, V(a.x, a.y, Math.max(a.z, b.z) + o), V(b.x, b.y, Math.max(a.z, b.z) + o)];
+  if (q.dir === 'above') { const z = (q.R ? W3(q.R).z : Math.min(a.z, b.z)) - o; return [a, b, V(a.x, a.y, z), V(b.x, b.y, z)]; }
+  if (q.dir === 'left') { const x = Math.min(a.x, b.x) - o * (1 + .9 * (t - 1)); return [a, b, V(x, a.y, a.z), V(x, b.y, b.z)]; }
+  if (q.dir === 'right') { const x = (q.R ? W3(q.R).x : Math.max(a.x, b.x)) + o; return [a, b, V(x, a.y, a.z), V(x, b.y, b.z)]; }
+  if (q.dir === 'depth') return [a, b, a.clone().add(V(o, 0, 0)), b.clone().add(V(o, 0, 0))];
+  if (q.dir === 'depthUp') return [a, b, a.clone().add(V(0, o, 0)), b.clone().add(V(0, o, 0))];
+  if (q.dir === 'up') { const y = (q.R ? W3(q.R).y : Math.max(a.y, b.y)) + o; return [a, b, V(a.x, y, a.z), V(b.x, y, b.z)]; }
+  return [a, b, a.clone(), b.clone()];   // inside a hole
 }
 async function boxMesh(T, style, L, H, W) {
   const st = STY[style] || STY.plain, [cf, ct, cs] = st.cols || ['#cdbff3', '#ddd3f7', '#b4a3e6'];
@@ -656,8 +914,9 @@ async function boxMesh(T, style, L, H, W) {
   return mesh;
 }
 // a flat shape (rectangle or L) as a thin slab lying on the table, with the drawing on top
-async function slab(T, pts, svg, Wt, Ht, t) {
+async function slab(T, pts, svg, Wt, Ht, t, hole) {
   const sh = new T.Shape(pts.map(([x, y]) => new T.Vector2(x, y)));
+  if (hole) sh.holes.push(new T.Path(hole.map(([x, y]) => new T.Vector2(x, y))));   // V13: a hole all the way through
   const geo = new T.ExtrudeGeometry(sh, { depth: t, bevelEnabled: false });
   const tex = new T.CanvasTexture(await svgCanvas(svg, Wt * PX, Ht * PX)); tex.colorSpace = T.SRGBColorSpace; tex.repeat.set(1 / Wt, 1 / Ht);
   const mesh = new T.Mesh(geo, [new T.MeshBasicMaterial({ map: tex }), new T.MeshBasicMaterial({ color: 0x94a3b8 })]);
@@ -670,25 +929,26 @@ async function build3(it) {
   const T = V3.T; if (!T || !it) return; const tok = ++V3.tok, V = (x, y, z) => new T.Vector3(x, y, z), u = ' ' + U().A, d = it.d;
   const obj = new T.Group(), dims = new T.Group();
   let s;
-  if (d.length === 3) {
-    const [L, W, H] = d; s = Math.max(L, W, H + (it.combo ? it.d2[0] : 0)); const o = s * .16;
-    const sa = it.combo ? (ART3C[it.name] || ['plain'])[0] : (ART3[it.name] || 'plain'), box = await boxMesh(T, sa, L, H, W); box.position.set(0, H / 2, 0); obj.add(box);
+  if (it.combo && d.length === 3) {   // V13: the same boxes as the drawing (a hole is built from 4 boxes around it, a notch from 2)
+    const G = combo3(it), st = ART3C[it.name] || [], all = G.boxes.concat(G.phantom ? [G.phantom] : []), mx = f => Math.max(...all.map(f));
+    s = Math.max(mx(b => b.X + b.l), mx(b => b.Y + b.h), mx(b => b.Z + b.w)); const o = s * .14;
+    for (const b of G.solid3) { const m = await boxMesh(T, st[b.s] || 'plain', b.l, b.h, b.w); m.position.set(b.X + b.l / 2, b.Y + b.h / 2, -(b.Z + b.w / 2)); obj.add(m); }
+    if (G.phantom) { const f = G.phantom, ln = new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(f.l, f.h, f.w)), new T.LineDashedMaterial({ color: 0x3d3654, dashSize: s * .035, gapSize: s * .025 }));
+      ln.computeLineDistances(); ln.position.set(f.X + f.l / 2, f.Y + f.h / 2, -(f.Z + f.w / 2)); obj.add(ln); }
+    const W3 = ([X, Y, Z]) => V(X, Y, -Z);
+    G.D.forEach(q => { const [a, b, A, B] = dimEnds(T, q, W3, o); dim3e(T, dims, a, b, A, B, q.v + u, s); });
+  } else if (d.length === 3) {
+    const [L, W, H] = d; s = Math.max(L, W, H); const o = s * .16;
+    const box = await boxMesh(T, ART3[it.name] || 'plain', L, H, W); box.position.set(0, H / 2, 0); obj.add(box);
     dim3(T, dims, V(-L / 2, 0, W / 2), V(L / 2, 0, W / 2), V(0, 0, o), L + u, s);
     dim3(T, dims, V(-L / 2, 0, W / 2), V(-L / 2, H, W / 2), V(-o, 0, 0), H + u, s);
     dim3(T, dims, V(L / 2, 0, W / 2), V(L / 2, 0, -W / 2), V(o, 0, 0), W + u, s);
-    if (it.combo) { const c = it.d2[0], cube = await boxMesh(T, (ART3C[it.name] || [0, 'plain'])[1], c, c, c);
-      cube.position.set(-L / 2 + c / 2, H + c / 2, W / 2 - c / 2); obj.add(cube);   // flush with the front and left faces, like the drawing
-      dim3(T, dims, V(-L / 2, H + c, W / 2), V(-L / 2 + c, H + c, W / 2), V(0, o, 0), c + u, s); }
-  } else if (it.combo) {
-    const [a, b] = d, [c, e] = it.d2; s = Math.max(a + c, b); const t = s * .05, o = s * .14;
-    const g = { d: `M0,0 H${a * PX} V${(b - e) * PX} H${(a + c) * PX} V${b * PX} H0 Z`, x: 0, y: 0, wa: a * PX, ha: b * PX, wc: c * PX, he: e * PX, yb: b * PX };
-    const m = await slab(T, [[0, 0], [a + c, 0], [a + c, e], [a, e], [a, b], [0, b]], (ART2C[it.name] || L2('#cdbff3'))(g), a + c, b, t);
-    m.position.set(-(a + c) / 2, 0, b / 2); obj.add(m);
-    const x0 = -(a + c) / 2, z0 = b / 2;
-    dim3(T, dims, V(x0, t, z0), V(x0 + a, t, z0), V(0, 0, o), a + u, s);
-    dim3(T, dims, V(x0 + a, t, z0), V(x0 + a + c, t, z0), V(0, 0, o), c + u, s);
-    dim3(T, dims, V(x0, t, z0), V(x0, t, z0 - b), V(-o, 0, 0), b + u, s);
-    dim3(T, dims, V(x0 + a + c, t, z0), V(x0 + a + c, t, z0 - e), V(o, 0, 0), e + u, s);
+  } else if (it.combo) {   // V13: flat combined shapes as a thin slab
+    const c2 = combo2(it); s = Math.max(c2.Wt, c2.Ht); const t = s * .05, o = s * .14, Wt = c2.Wt, Ht = c2.Ht, up = ([x, y]) => [x, Ht - y];
+    const hole = c2.A === 'hole2' ? [[c2.cut.x, c2.cut.y], [c2.cut.x, c2.cut.y + c2.cut.h], [c2.cut.x + c2.cut.w, c2.cut.y + c2.cut.h], [c2.cut.x + c2.cut.w, c2.cut.y]].map(up) : null;
+    const m = await slab(T, c2.pts.map(up), (ART2C[it.name] || C2('#cdbff3'))(geo2(c2, PX, 0, 0)), Wt, Ht, t, hole); m.position.set(-Wt / 2, 0, Ht / 2); obj.add(m);
+    const W3 = ([x, y]) => V(x - Wt / 2, t, y - Ht / 2);
+    c2.D.forEach(q => { const [a, b, A, B] = dimEnds(T, q, W3, o); dim3e(T, dims, a, b, A, B, q.v + u, s); });
   } else {
     const [a, b] = d; s = Math.max(a, b); const t = s * .05, o = s * .14;
     const art = ART2[it.name] || ((x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#cdbff3"/>`);
@@ -823,18 +1083,18 @@ function endRound() {
     b.textContent = 'Go to Level ' + ML.label(LEVEL + 1) + ' ▶'; b.onclick = () => setLevel(LEVEL + 1); $('summary').append(b); }
   try { localStorage.setItem('avc-pass-' + LEVEL, '1'); } catch (e) {}
 }
-function setLevel(l) { LEVEL = l; const q = []; if (l > 1) q.push(ML.query(l, 'area-volume').slice(1)); if (l > 1 && SHAPE === 'combo') q.push('shape=combined'); if (DIR === 'in2cm') q.push('dir=in');
+function setLevel(l) { LEVEL = l; const q = []; if (l > 1) q.push(ML.query(l, 'area-volume').slice(1)); if (l > 1 && SHAPE !== 'one') q.push(SHAPE === 'combo2' ? 'shape=combined-plus' : 'shape=combined'); if (DIR === 'in2cm') q.push('dir=in');
   history.replaceState(null, '', location.pathname + (q.length ? '?' + q.join('&') : '')); newRound(); }
 document.querySelectorAll('[data-level]').forEach(b => b.onclick = () => setLevel(+b.dataset.level));
 document.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { prMethod = b.dataset.m; try { localStorage.setItem('avc-method', prMethod); } catch (e) {} newRound(); });
 document.querySelectorAll('[data-dir]').forEach(b => b.onclick = () => { DIR = b.dataset.dir; try { localStorage.setItem('avc-dir', DIR); } catch (e) {}
   const u = new URL(location.href); if (DIR === 'in2cm') u.searchParams.set('dir', 'in'); else u.searchParams.delete('dir'); history.replaceState(null, '', u.pathname + u.search.replace(/%2B/g, '+')); newRound(); });
 document.querySelectorAll('[data-shape]').forEach(b => b.onclick = () => { SHAPE = b.dataset.shape; try { localStorage.setItem('avc-shape', SHAPE); } catch (e) {}
-  const u = new URL(location.href); if (SHAPE === 'combo') u.searchParams.set('shape', 'combined'); else u.searchParams.delete('shape'); history.replaceState(null, '', u.pathname + u.search.replace(/%2B/g, '+')); newRound(); });
+  const u = new URL(location.href); if (SHAPE !== 'one') u.searchParams.set('shape', SHAPE === 'combo2' ? 'combined-plus' : 'combined'); else u.searchParams.delete('shape'); history.replaceState(null, '', u.pathname + u.search.replace(/%2B/g, '+')); newRound(); });
 $('check').onclick = check; $('hintBtn').onclick = hint;
 $('next').onclick = () => { const i = nextOpen(); if (i >= 0) { cur = i; show(); } };
 // V12: test hook (only with ?arttest in the address) so every object's drawing can be checked
-if (/[?&]arttest/.test(location.search)) window.AVCArt = { V3, setView, draw, lists: { ONE, TWO, THREE, TWO_C, THREE_C }, dir: v => { DIR = v; } };
+if (/[?&]arttest/.test(location.search)) window.AVCArt = { V3, setView, draw, steps, ok, genCombo, lists: { ONE, TWO, THREE, TWO_C, THREE_C }, dir: v => { DIR = v; }, meth: v => { prMethod = v; } };
 newRound();
 }
 </script>
