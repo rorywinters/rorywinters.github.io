@@ -115,10 +115,11 @@
       const legH = W < 420 ? 74 : 40;
       side = Math.max(140, Math.floor(Math.min(W - 28, H - 100 - legH)));     // UI-1: was H - 70 - legH (legend went off the bottom)
     } else {
-      panel.style.top = '8px'; panel.style.right = '8px'; panel.style.left = 'auto'; panel.style.transform = 'none';
+      panel.style.top = '44px'; panel.style.right = '8px';   // build 13: below the Points / MISTAKES row
+      panel.style.left = 'auto'; panel.style.transform = 'none';
       // UI-1: legend beside the map (class "side"), and the panel stays right of the rear-view mirror and ends above the side mirrors (top 44%)
       const rm = document.getElementById('mirrorRear'), rr = rm && !rm.hidden ? rm.getBoundingClientRect().right : W * 0.72;
-      side = Math.max(140, Math.floor(Math.min(360, W - rr - 8 - 16 - 130, H * 0.44 - 8 - 12 - 62)));
+      side = Math.max(140, Math.floor(Math.min(360, W - rr - 8 - 16 - 130, H * 0.44 - 44 - 12 - 62)));
     }
     panel.classList.toggle('side', !phone);
     panel.style.width = (side + 20 + (phone ? 0 : 124)) + 'px';

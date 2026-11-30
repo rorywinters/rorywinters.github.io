@@ -1,5 +1,25 @@
 // ==========================================================
-//  ROAD READY - PROGRAM 6 (browser driving simulator, Three.js)
+//  ROAD READY - PROGRAM 7 (browser driving simulator, Three.js)
+//  P7 (Rory's request): a mistake no longer ends the drive. Each one costs 1 point
+//  (Points: -1, -2, ...), shows a small '-1' above the steering wheel for about a
+//  second with one quiet beep (what and why go in the MISTAKES list), and you keep driving. The same mistake isn't counted again for 6 s,
+//  and the timer that set it off starts over, so holding a mistake only counts every
+//  few seconds; intersection, roundabout and lot checks count once each time. Hit the
+//  curb, a car or a person, or drive on the wrong side / the wrong way round: the car
+//  stops and goes back to where it last was on the road (2 s grace for crashes).
+//  MISTAKES (n) button: the list (time, mistake, why, where) with RESTART. The finish
+//  card shows the score and the list. 100 mistakes (-100 points) resets the session.
+//  P7 also: speed-sensitive steering (full effect to 15 km/h, about half at 50, a third
+//  at 70+; the wheel turns slower and centres softer at speed); the car now pivots about
+//  its REAR AXLE (bicycle model, wheelbase 2.6 / 2.75 / 2.9 m) so the back follows inside
+//  the front; new cars only appear out of sight (never ahead of you, never within 40 m,
+//  never where you can see them); lot traffic comes in small groups with real gaps to
+//  merge into; brighter headlights with LOW / HIGH / AUTO beams (B; AUTO dims for any
+//  oncoming car in view and within 60 m behind a car; 'HIGH BEAMS NOT DIMMED' mistake,
+//  switch: HB_CHECK); LOOK LEFT / RIGHT once = that mirror, twice = shoulder check; four-way
+//  fixes (judged by your real stop time, tie deadlock broken after 8 s, 'STOPPED TOO FAR
+//  BACK', NOT YOUR TURN says which car); menus/panels pause the drive and the mirrors;
+//  memory freed on RESET; the clock waits after RESET; live hotfixes (builds 3-5) merged.
 //  P7g: COUNTRY ROAD (Scenario 4, startCountryRoad()): 2 km out of town, an 80 km/h
 //  paved highway that turns into a 60 km/h GRAVEL road over rolling HILLS (crests you
 //  can't see over, curves, solid / dashed lines), fields, fences, farms. A slow TRACTOR,
@@ -501,7 +521,7 @@ for (const n of NODES) for (let a = 0; a < 4; a++) {
 const school = { group: new THREE.Group(), n0: null, n1: null };
 scene.add(school.group);
 function placeSchool() {
-  school.group.clear();
+  disposeTree(school.group, false); school.group.clear();     // P7: free the old school's geometry
   const pairs = [];
   for (const n of NODES) for (const e of [[1, 0], [0, 1]]) { const m = exitNode(n, e); if (m && !(n.j === 1 && n.i === -1 && e[0] === 1) && !n.round && !m.round) pairs.push([n, m]); }   // P5: not beside the parking lot; P6: not next to the roundabout
   rrSchoolPairs(pairs);          // P7c: not where the highway crosses
@@ -708,7 +728,7 @@ const MY_STALL = LOT.x0 + 2 + STALL / 2 + 6 * STALL;    // a stall centre (x = -
   storeSign.position.set(-80, 4.0, LOT.z1 + 5.9); storeSign.rotation.y = Math.PI; scene.add(storeSign);
 }
 function fillLot() {
-  PARKED.forEach(c => scene.remove(c.mesh)); PARKED.length = 0;
+  PARKED.forEach(c => removeMesh(c.mesh)); PARKED.length = 0;
   for (let x = LOT.x0 + 2 + STALL / 2; x < LOT.x1 - 2; x += STALL) {
     const mine = Math.abs(x - MY_STALL) < 0.5, beside = Math.abs(Math.abs(x - MY_STALL) - STALL) < 0.5;
     if (!mine && (beside || Math.random() < 0.55)) PARKED.push({ x: x + rnd(-0.15, 0.15), z: ROW_S + rnd(-0.2, 0.2), h: 0 });
@@ -1606,9 +1626,9 @@ rig.add(leftCam); leftCam.position.set(1.0, 1.0, 0.9); leftCam.rotation.set(0.0,
 rig.add(rightCam); rightCam.position.set(-1.0, 1.0, 0.9); rightCam.rotation.set(0.0, 0.32, 0);
 // P4: the car you sit in: size, seat height, see-through hood, interior that you see when you turn your head
 const CARS = {
-  small:  { w: 1.55, half: 1.95, hood: 1.0, eye: 1.12, name: 'Small car' },
-  medium: { w: 1.75, half: 2.2, hood: 1.3, eye: 1.22, name: 'Medium car' },
-  large:  { w: 1.95, half: 2.5, hood: 1.6, eye: 1.45, name: 'Large (SUV)' },
+  small:  { w: 1.55, half: 1.95, hood: 1.0, eye: 1.12, name: 'Small car', wb: 2.6, rearOH: 0.85 },     // P7: wheelbase and rear overhang (m)
+  medium: { w: 1.75, half: 2.2, hood: 1.3, eye: 1.22, name: 'Medium car', wb: 2.75, rearOH: 0.95 },
+  large:  { w: 1.95, half: 2.5, hood: 1.6, eye: 1.45, name: 'Large (SUV)', wb: 2.9, rearOH: 1.05 },
 };
 const SEATS = { low: -0.14, normal: 0, high: 0.24 };   // metres the driver's eye moves; the car body stays put, so the hood looks bigger/smaller
 const carCfg = { size: 'medium', seat: 'normal', hoodPct: 75 };   // starts 75% see-through (Rory's choice)   // hoodPct: how see-through the hood is (0-90 %)
@@ -1784,6 +1804,7 @@ function buildRear(c, hw, sill) {
 const headlight = new THREE.SpotLight(0xfff3d6, 0, 70, 0.5, 0.5, 1.2);
 headlight.position.set(0, 0.8, 2.2); rig.add(headlight);
 const hlTarget = new THREE.Object3D(); hlTarget.position.set(0, 0, 20); rig.add(hlTarget); headlight.target = hlTarget;
+
 // a body for the mirrors to see (and for others to see us)
 const myBody = carMesh(0x3d4f6b);
 myBody.visible = false;           // only drawn in the mirrors (see render)
@@ -1804,6 +1825,7 @@ function resetPlayer() {
     inNode: null, entryH: 0, signalAtLine: 0, gps: null, gpsFor: null, stops: 0, overSpeedT: 0, okT: 0,
     t: 0, done: false, failed: false, keyL: false, keyR: false, dragging: false, stoppedOverLine: false,
     hold: 0, wasGas: false, gear: P.trans === 'manual' ? 'N' : 'P', clutch: false, lights: false, darkT: 0, stalled: false, wiper: 0, blindT: 0,
+    graceT: 0, safeT: -99, redRan: false, beam: P.beam || 'low',     // P7
   });
 }
 
@@ -1869,10 +1891,55 @@ function spawnCar(n, a, turn, s0, cruise = rnd(10, 12.5)) {
   AI.push(c);
   return c;
 }
-function removeCar(c) {
-  scene.remove(c.mesh);
-  c.mesh.traverse(o => { if (o.geometry) o.geometry.dispose(); });
+// P7 (Rory: 'a car should never spawn in front of the driver'): a new car may only appear where the
+// student can't see it: not within 40 m, not in their lane ahead, and not in view (within 70 degrees of
+// where the car points or where they are looking, or in the mirrors within 60 m behind) with a clear
+// line of sight. Houses (20 m or more from a street's centre) block the view; fog limits it.
+const fogFar = () => night ? 170 : rain ? 130 : 180;
+function seeThrough(x, z) {
+  if (inLotArea(x, z, 0) || onRoad(x, z)) return true;
+  if (Math.hypot(x - RB_NODE.x, z - RB_NODE.z) < RB.r1 + 8) return true;
+  for (const c of LINES) {
+    if (Math.abs(z - c) < 19 && Math.abs(x) <= EXT) return true;
+    if (Math.abs(x - c) < 19 && Math.abs(z) <= EXT) return true;
+  }
+  return false;
 }
+function playerSees(x, z) {
+  const dx = x - P.x, dz = z - P.z, d = Math.hypot(dx, dz);
+  if (d < 40) return true;                                   // never close by, any direction
+  if (d > fogFar()) return false;
+  const f = [Math.sin(P.h), Math.cos(P.h)], ca = (dx * f[0] + dz * f[1]) / d;
+  if (ca > 0 && Math.abs(dx * f[1] - dz * f[0]) < 3.5) return true;     // in your lane ahead
+  for (let t = 4; t < d - 2; t += 3) if (!seeThrough(P.x + dx * t / d, P.z + dz * t / d)) return false;   // a house is in the way
+  const cone = Math.cos(70 * Math.PI / 180), hl = P.h + P.yaw, look = (dx * Math.sin(hl) + dz * Math.cos(hl)) / d;
+  if (ca > cone || look > cone) return true;                 // ahead, or where you're looking
+  if (ca < -cone && d < 60) return true;                     // in the mirrors
+  return false;
+}
+let spawnLog = null;     // tests: set to [] to record every spawn
+function spawnHidden(n, a, turn, sList, cruise) {
+  for (const s0 of sList) {
+    const path = buildPath(n, a, turn, s0), q = pathPos({ path, u: 0 });
+    if (!playerSees(q.x, q.z)) { const c = spawnCar(n, a, turn, s0, cruise); if (spawnLog) spawnLog.push(spawnInfo(c)); return c; }
+  }
+  return null;
+}
+function spawnInfo(c) {
+  const dx = c.x - P.x, dz = c.z - P.z, d = Math.hypot(dx, dz);
+  return { x: c.x, z: c.z, px: P.x, pz: P.z, d, ang: Math.acos(Math.max(-1, Math.min(1, (dx * Math.sin(P.h) + dz * Math.cos(P.h)) / d))) * 180 / Math.PI, sees: playerSees(c.x, c.z), t: now, ph: P.h, yaw: P.yaw, car: c };
+}
+function removeCar(c) { removeMesh(c.mesh); }
+// P7 (QA env #3): free the memory of cars and people that are taken away (shared MAT materials are kept)
+let SHARED_MATS = null;
+function disposeTree(o, mats = true) {
+  if (!SHARED_MATS) SHARED_MATS = new Set(Object.values(MAT));
+  o.traverse(q => {
+    if (q.geometry) q.geometry.dispose();
+    if (mats && q.material) (Array.isArray(q.material) ? q.material : [q.material]).forEach(m => { if (!SHARED_MATS.has(m)) m.dispose(); });
+  });
+}
+function removeMesh(m) { scene.remove(m); disposeTree(m); }
 
 // pedestrians walk across one crosswalk of a node
 const shirtCols = [0xe74c3c, 0x3498db, 0x2ecc71, 0xf39c12, 0x9b59b6, 0x1abc9c, 0xffffff];
@@ -1897,23 +1964,48 @@ function pedMesh() {
 let WALK = [];
 function spawnWalker(x, z, dx, dz, len, delay) {
   const w = { x, z, dx, dz, len, gone: 0, t: -delay, speed: rnd(1.1, 1.4), mesh: pedMesh(), y: dz === 0 && z > B + 6 && z < B + 9 ? 0.15 : 0 };
-  w.mesh.rotation.y = Math.atan2(dx, dz); w.mesh.position.set(x, w.y, z); w.mesh.visible = false;
+  w.mesh.rotation.y = Math.atan2(dx, dz); w.mesh.position.set(x, w.y, z);
+  w.mesh.visible = true;          // P7 (QA parking #1): seen from the start, standing still until it's time to walk
   WALK.push(w);
+}
+// P7 (QA parking #1): a person may only be placed where the student can't see them appear: well away from
+// the car and not in view (within 70 degrees of where the car points or where they are looking, clear sight)
+function personHidden(x, z) {
+  const dx = x - P.x, dz = z - P.z, d = Math.hypot(dx, dz);
+  if (d < 20) return false;
+  if (d > fogFar()) return true;
+  for (let t = 4; t < d - 2; t += 3) if (!seeThrough(P.x + dx * t / d, P.z + dz * t / d)) return true;
+  const cone = Math.cos(70 * Math.PI / 180), hl = P.h + P.yaw;
+  const ca = (dx * Math.sin(P.h) + dz * Math.cos(P.h)) / d, look = (dx * Math.sin(hl) + dz * Math.cos(hl)) / d;
+  return !(ca > cone || look > cone || (ca < -cone && d < 40));
+}
+// P7 (QA parking #2): is a car body (yours, a parked car or an AI car) within r of this spot?
+function carBodyAt(x, z, r, onlyMine) {
+  const hit = (c, half) => { const f = [Math.sin(c.h), Math.cos(c.h)];
+    for (let k = -half; k <= half + 0.01; k += half / 2) if (Math.hypot(c.x + f[0] * k - x, c.z + f[1] * k - z) < r) return true; return false; };
+  return hit(P, CAR_HALF_P) || (!onlyMine && (AI.some(c => hit(c, 2.2)) || PARKED.some(c => hit(c, 2.2))));
+}
+// P7 (QA parking #2): touching a person is the student's fault only if the car is moving toward them:
+// 3 km/h or more, or the person is in front of the bumper the car is moving toward. A person who walks into
+// the side of a stopped or creeping car is not the student's fault.
+function hitIsMine(x, z) {
+  if (Math.abs(P.v) <= 0.3) return false;
+  const f = [Math.sin(P.h), Math.cos(P.h)], along = ((x - P.x) * f[0] + (z - P.z) * f[1]) * Math.sign(P.v);
+  return along > 0 && (Math.abs(P.v) >= 0.83 || along > CAR_HALF_P - 0.4);
 }
 function stepWalkers(dt) {
   for (const w of WALK) {
     w.t += dt;
     if (w.t < 0) continue;
-    w.mesh.visible = true;
     const nx = w.x + w.dx * 1.4, nz = w.z + w.dz * 1.4;
     const f = [Math.sin(P.h), Math.cos(P.h)];
-    // waits if your car is right there and moving
+    // waits if your car is right there and moving; P7: and never walks into any car, moving or stopped
     const near = [-1.5, 0, 1.5].some(k => Math.hypot(P.x + f[0] * k - nx, P.z + f[1] * k - nz) < 2.6);
-    if (!(near && Math.abs(P.v) > 0.2)) { w.x += w.dx * w.speed * dt; w.z += w.dz * w.speed * dt; w.gone += w.speed * dt; }
+    if (!(near && Math.abs(P.v) > 0.2) && !carBodyAt(nx, nz, 1.5)) { w.x += w.dx * w.speed * dt; w.z += w.dz * w.speed * dt; w.gone += w.speed * dt; }
     w.mesh.position.set(w.x, w.y, w.z);
     w.mesh.children.forEach((o, k) => { if (k < 2) o.rotation.x = 0.15 * Math.sin(w.t * 7 + k * Math.PI); });
   }
-  WALK = WALK.filter(w => { if (w.gone > w.len) { scene.remove(w.mesh); return false; } return true; });
+  WALK = WALK.filter(w => { if (w.gone > w.len) { removeMesh(w.mesh); return false; } return true; });
 }
 function placePed(p) {
   p.x = p.mid[0] + p.r[0] * p.off; p.z = p.mid[1] + p.r[1] * p.off;
@@ -1927,6 +2019,27 @@ function waitingAt(n) {
   const list = AI.filter(c => c.node === n && c.state === 'waiting').map(c => ({ who: c, a: c.a, turn: c.turn, arr: c.arr }));
   if (P.node === n && P.stoppedAtLine && !P.inNode) list.push({ who: P, a: P.a, turn: P.signal < 0 ? 'L' : P.signal > 0 ? 'R' : 'S', arr: P.arrEff });
   return list;
+}
+// P7 (QA four-way #2): cars that stopped at the very same moment can all wait for the car on their right
+// forever. After 8 s, the car that has waited longest (lowest approach number on a tie) goes, if the
+// student isn't the one whose turn it is.
+function aiDeadlockGo(c) {
+  const n = c.node;
+  if (P.node === n && P.stoppedAtLine && !P.inNode) {
+    const me = { who: P, a: P.a, turn: pTurn(), arr: P.arr };
+    if (blockReason(me, n) !== 'turn') return false;          // the student may go: no fallback
+  }
+  return AI.every(o => o === c || o.node !== n || o.state !== 'waiting' || o.waitT < c.waitT || (o.waitT === c.waitT && o.a > c.a));
+}
+// P7 (QA four-way #4): say which car had the turn
+function turnWhy(me, n) {
+  const W = waitingAt(n).filter(Y => Y.who !== P && precedes(Y, me));
+  if (!W.length) return 'The first car to stop goes first. If two stop at the same time, the car on the right goes first. A left turn waits for oncoming cars.';
+  const Y = W.reduce((m, q) => (q.arr < m.arr ? q : m), W[0]);
+  const rel = (Y.a - me.a + 4) % 4, who = rel === 1 ? 'The car on your right' : rel === 3 ? 'The car on your left' : 'The oncoming car';
+  if (me.arr - Y.arr > 0.8) return who + ' stopped before you did, so it goes first.';
+  if (rel === 2) return 'The oncoming car goes first: a left turn waits for oncoming cars going straight or turning right.';
+  return 'You and the car on your right stopped at about the same time, so the car on the right goes first.';
 }
 function precedes(Y, X) {
   const dt = X.arr - Y.arr;
@@ -2053,32 +2166,34 @@ function prepareNode(n) {
     const cruise = rnd(9, 11.5);
     const s0 = Math.min(B - 16, Math.max(28, LINE + CAR_HALF + cruise * (eta + off) - cruise * cruise / 5));
     const s1 = exitNode(n, [-DIRS[a][0], -DIRS[a][1]]) ? s0 : Math.min(s0, 60);   // the cul-de-sac side is short
-    const turns = validTurns(a);
-    spawnCar(n, a, pick(turns.length ? turns : ['S']), s1, cruise);
+    const turns = validTurns(a), tn = pick(turns.length ? turns : ['S']);
+    const sMax = exitNode(n, [-DIRS[a][0], -DIRS[a][1]]) ? B - 16 : 60;
+    const list = [s1]; for (let q = s1 + 8; q <= sMax; q += 8) list.push(q); list.push(sMax);
+    // P7: only out of sight; if this street can be seen, try another one
+    if (!spawnHidden(n, a, tn, list, cruise)) { const b = pick(others.filter(o => o !== a)); spawnHidden(n, b, pick(validTurns(b).length ? validTurns(b) : ['S']), [s1, sMax], cruise); }
   };
   const roll = Math.random();
-  if (roll < 0.25) { /* alone */ }
+  if (roll < 0.2) { /* alone */ }
   else if (roll < 0.62) fromSide(pick(others), rnd(-3.5, 1.5));
   else { const k = 2 + Math.floor(Math.random() * 2); for (let q = 0; q < k; q++) fromSide(pick(others), rnd(-6, 4)); }
-  // one or two cars ahead of you in your lane
-  if (Math.random() < 0.3 && P.s > 60) {
-    const k = Math.random() < 0.6 ? 1 : 2;
-    for (let q = 0; q < k; q++) {
-      const s0 = P.s - 26 - q * 9;
-      if (s0 > LINE + 6) { const c = spawnCar(n, P.a, pick(validTurns(P.a)), s0, 7.5); c.v = Math.min(c.v, 7); }
-    }
+  // P7: a car ahead of you in your lane only 70 m or more away and only where you can't see it appear
+  if (Math.random() < 0.3 && P.s - 70 > LINE + 6) {
+    const list = []; for (let q = P.s - 70; q > LINE + 6; q -= 6) list.push(q);
+    const c = spawnHidden(n, P.a, pick(validTurns(P.a)), list, 7.5);
+    if (c) c.v = Math.min(c.v, 7);
   }
-  // a car behind you (you'll see it in the mirror)
-  if (Math.random() < 0.35 && P.s + 30 < B - 12) {
-    const c = spawnCar(n, P.a, pick(validTurns(P.a)), P.s + 30, 11);
-    c.v = P.v;
+  // P7: a car behind you only far back, past the mirrors
+  if (Math.random() < 0.35 && P.s + 60 < B - 12) {
+    const c = spawnHidden(n, P.a, pick(validTurns(P.a)), [P.s + 60], 11);
+    if (c) c.v = P.v;
   }
   // P6: a car or two already going round the roundabout
   if (n.round) for (let q = 0; q < 2; q++) if (Math.random() < 0.5) {
     const a = pick(others), c = spawnCar(n, a, pick(validTurns(a)), 40, rnd(9, 11));
     c.u = c.path.uIn + rnd(0, Math.max(0.1, c.path.uArc - c.path.uIn - 3)); c.state = 'crossing'; c.go = true; c.v = 6;
-    if (AI.some(o => o !== c && Math.hypot(o.x - c.x, o.z - c.z) < 9) || ringVehicles(n).length > 3) { AI.splice(AI.indexOf(c), 1); removeCar(c); }
-    else Object.assign(c, pathPos(c));
+    Object.assign(c, pathPos(c));
+    if (playerSees(c.x, c.z) || AI.some(o => o !== c && Math.hypot(o.x - c.x, o.z - c.z) < 9) || ringVehicles(n).length > 3) { AI.splice(AI.indexOf(c), 1); removeCar(c); }   // P7: not where you can see it
+    else if (spawnLog) spawnLog.push(spawnInfo(c));
   }
   // people walking
   if (Math.random() < 0.45) {
@@ -2147,11 +2262,7 @@ function chooseGps(n, a) {
 const EXIT_NO = { R: 1, S: 2, L: 3 }, ORD = ['', '1st', '2nd', '3rd', '4th'];
 
 // ---------- rule breaks ----------
-// Nov 30 (interim, until the full points build): a mistake no longer stops the drive.
-// It takes 1 point, shows a really small note above the wheel, and the drive goes on.
-// The same mistake is not counted again for 6 s.
-const MISTAKE_LOG = []; let POINTS = 0; const lastMis = {};
-// Build 10: TEST mode (window.RR_TEST_MODE or ?mode=test) shows nothing but the -1 until the end report
+// Build 10 / P7: the points system. Every rule check calls mistake() (fail() is the same thing, for older code).
 const rrTestMode = () => !!window.RR_TEST_MODE || /[?&]mode=test\b/.test(location.search);
 const sentence = (t) => t.charAt(0) + t.slice(1).toLowerCase();
 function showMinus() {          // a small red -1 just above the steering wheel for one second
@@ -2168,7 +2279,7 @@ function showMinus() {          // a small red -1 just above the steering wheel 
 function instructorTip(title, why) {   // PRACTICE mode: your driving instructor says why, top-right corner
   let b = document.getElementById('rrTip');
   if (!b) { b = document.createElement('div'); b.id = 'rrTip';
-    b.style.cssText = 'position:fixed;top:60px;right:10px;z-index:6;pointer-events:none;max-width:260px;background:rgba(255,255,255,.94);color:#1b1f24;font:600 13px/1.3 system-ui,Arial,sans-serif;padding:7px 10px 8px;border-radius:12px 12px 2px 12px;box-shadow:0 3px 12px rgba(0,0,0,.45);transition:opacity .4s';
+    b.style.cssText = 'position:fixed;top:84px;right:10px;z-index:6;pointer-events:none;max-width:260px;background:rgba(255,255,255,.94);color:#1b1f24;font:600 13px/1.3 system-ui,Arial,sans-serif;padding:7px 10px 8px;border-radius:12px 12px 2px 12px;box-shadow:0 3px 12px rgba(0,0,0,.45);transition:opacity .4s';
     document.body.appendChild(b); }
   b.innerHTML = '<div style="font-size:11px;color:#2c6cb5;font-weight:800;letter-spacing:.5px">YOUR INSTRUCTOR</div><b></b><div></div>';
   b.querySelector('b').textContent = sentence(title) + '.';
@@ -2176,15 +2287,131 @@ function instructorTip(title, why) {   // PRACTICE mode: your driving instructor
   b.style.opacity = '1';
   clearTimeout(instructorTip.tm); instructorTip.tm = setTimeout(() => { b.style.opacity = '0'; }, 6500);
 }
-function fail(title, why) {
-  if (P.done) return;
-  const t = performance.now() / 1000;
-  if (lastMis[title] && t - lastMis[title] < 6) return;
-  lastMis[title] = t;
-  POINTS -= 1; MISTAKE_LOG.push({ title, why, t: P.t });
+// P7: a mistake costs 1 point and the drive goes on. The same mistake (same title) is not counted
+// again for MISTAKE_GAP seconds; the timers that set it off are reset where it is counted, so it
+// only counts again if the student keeps doing it. 100 mistakes (-100 points) ends the session.
+const MISTAKE_GAP = 6, MISTAKE_LIMIT = 100, WARN_SECS = 1.2;
+let MISTAKES = [], lastMistake = {}, warnT = 0;
+function whereNow() {
+  if (SCENARIO === 'country') return 'Country road';     // P7g
+  if (SCENARIO === 'practice') return 'Practice lot';     // P7e
+  if (P.lot) return 'Parking lot';
+  const n = P.inNode || (P.node && P.s < 45 ? P.node : null);
+  const no = Math.min(P.stops + 1, planTotal());
+  if (!n) return P.homeLeg ? 'Last street, back to the start' : 'Road to intersection ' + no;
+  return 'Intersection ' + no + ' (' + (n.round ? 'roundabout' : n.sig ? 'traffic lights' : 'four-way stop') + ')';
+}
+function mmss(t) { t = Math.max(0, Math.floor(t)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); }
+// returns true if it was counted (false = the same mistake was counted a moment ago)
+function mistake(title, why) {
+  if (P.failed || P.done) return false;
+  if (now - (lastMistake[title] ?? -1e9) < MISTAKE_GAP) return false;
+  lastMistake[title] = now;
+  MISTAKES.push({ t: P.t, title, why, where: whereNow() });
+  showScore();
+  // Build 10 feedback: only a small -1 above the wheel, plus the instructor's reason in PRACTICE mode (nothing in TEST mode)
   showMinus();
   if (!rrTestMode()) instructorTip(title, why);
   alarm();
+  if (MISTAKES.length >= MISTAKE_LIMIT) sessionOver();
+  return true;
+}
+function fail(title, why) { return mistake(title, why); }     // older code and practicelot.js call fail()
+const pts = () => MISTAKES.length ? '−' + MISTAKES.length : '0';
+function showScore() {
+  const n = MISTAKES.length;
+  $('ptsChip').textContent = 'Points: ' + pts();
+  $('ptsChip').classList.toggle('neg', n > 0);
+  $('mistBtn').textContent = 'MISTAKES (' + n + ')';
+}
+function fillList(el) {
+  el.innerHTML = '';
+  if (!MISTAKES.length) { const li = document.createElement('li'); li.className = 'none'; li.textContent = 'No mistakes yet.'; el.appendChild(li); return; }
+  MISTAKES.forEach((m, k) => {
+    const li = document.createElement('li');
+    const head = document.createElement('div'), t = document.createElement('span'), b = document.createElement('b'), w = document.createElement('span');
+    t.className = 'mt'; t.textContent = (k + 1) + '. ' + mmss(m.t);
+    b.textContent = m.title; w.className = 'mw'; w.textContent = m.where;
+    head.append(t, ' ', b, ' ', w);
+    const p = document.createElement('div'); p.className = 'my'; p.textContent = m.why;
+    li.append(head, p); el.appendChild(li);
+  });
+}
+function openList() { if ($('fail').hidden && $('done').hidden) { fillList($('mlistOl')); $('mlistSum').textContent = MISTAKES.length + (MISTAKES.length === 1 ? ' mistake' : ' mistakes') + ' so far · Points: ' + pts(); $('mlist').hidden = false; } }
+function closeList() { $('mlist').hidden = true; }
+function sessionOver() {
+  P.failed = true;
+  $('warn').hidden = true; $('mlist').hidden = true;
+  $('failTitle').textContent = 'Session reset — ' + MISTAKE_LIMIT + ' mistakes';
+  $('failWhy').textContent = 'That is −' + MISTAKE_LIMIT + ' points. Look over your mistakes below, then press RESTART for a new drive.';
+  fillList($('failList'));
+  $('fail').hidden = false;
+  alarm();
+}
+// P7: physical mistakes (curb, island, crash, a person, wrong side, wrong way): stop the car and put it back
+// where it last was on the road, safe and legal (about a second ago), with a short grace period for crashes.
+let SAFE = [];
+function carOverlap(x, z, h, gap) {
+  const f = [Math.sin(h), Math.cos(h)];
+  const myC = [[x + f[0] * 1.1, z + f[1] * 1.1], [x - f[0] * 1.1, z - f[1] * 1.1]];
+  return (c) => { const cf = [Math.sin(c.h), Math.cos(c.h)];
+    return myC.some(([ax, az]) => [1.1, -1.1].some(s => Math.hypot(ax - (c.x + cf[0] * s), az - (c.z + cf[1] * s)) < gap)); };
+}
+function wrongSide(x, z, h) {
+  const f = [Math.sin(h), Math.cos(h)];
+  const nearNode = NODES.some(n => Math.abs(x - n.x) < (n.round ? 15 : 13) && Math.abs(z - n.z) < (n.round ? 15 : 13));
+  const nearEnd = Math.abs(x) > EXT - 16 || Math.abs(z) > EXT - 16;
+  if (nearNode || nearEnd || P.lot) return false;
+  for (const c of LINES) {
+    if (Math.abs(z - c) < 5 && Math.abs(f[0]) > 0.7 && (z - c) * Math.sign(f[0]) < -0.6) return true;
+    if (Math.abs(x - c) < 5 && Math.abs(f[1]) > 0.7 && (x - c) * -Math.sign(f[1]) < -0.6) return true;
+  }
+  return false;
+}
+function rbWrongWay(x, z, h) {
+  const dx = x - RB_NODE.x, dz = z - RB_NODE.z, r = Math.hypot(dx, dz);
+  return r < RB.r1 + 0.3 && dot([Math.sin(h), Math.cos(h)], rbTan(angOf(dx, dz))) < -0.4;
+}
+function poseOk() {
+  const f = [Math.sin(P.h), Math.cos(P.h)], r = [-f[1], f[0]];
+  for (const [lx, lz] of [[CAR_HW, CAR_HALF_P], [-CAR_HW, CAR_HALF_P], [CAR_HW, -CAR_HALF_P], [-CAR_HW, -CAR_HALF_P]])
+    if (!onRoad(P.x + f[0] * lz - r[0] * lx, P.z + f[1] * lz - r[1] * lx)) return false;
+  if (wrongSide(P.x, P.z, P.h) || rbWrongWay(P.x, P.z, P.h)) return false;
+  const hit = carOverlap(P.x, P.z, P.h, 2.3);
+  return !AI.concat(PARKED).some(hit);
+}
+function saveSafe() {
+  if (now - P.safeT < 0.5 || now < P.graceT || !poseOk()) return;
+  P.safeT = now;
+  SAFE.push({ t: now, x: P.x, z: P.z, h: P.h });
+  if (SAFE.length > 12) SAFE.shift();
+}
+function putBack() {
+  let pose = null;
+  for (let k = SAFE.length - 1; k >= 0; k--) if (SAFE[k].t <= now - 1.0) { pose = SAFE[k]; break; }
+  if (!pose) pose = SAFE[0];
+  if (pose) { SAFE = SAFE.filter(s => s.t <= pose.t); Object.assign(P, { x: pose.x, z: pose.z, h: pose.h }); }
+  snapToLane();
+  Object.assign(P, { v: 0, wheel: 0, hold: 0, wasGas: false, overSpeedT: 0, revBlind: 0, rbStopT: 0, graceT: now + 2, safeT: now });
+  // nothing may be left inside the car: cars that are in the way go, people step aside
+  const hit = carOverlap(P.x, P.z, P.h, 2.6);
+  AI = AI.filter(c => { if (hit(c)) { removeCar(c); return false; } return true; });
+  const f = [Math.sin(P.h), Math.cos(P.h)];
+  const inCar = (x, z) => [-2.2, -1.1, 0, 1.1, 2.2].some(k => Math.hypot(P.x + f[0] * k - x, P.z + f[1] * k - z) < 2);
+  PEDS = PEDS.filter(p => { if (inCar(p.x, p.z)) { removeMesh(p.mesh); return false; } return true; });
+  WALK = WALK.filter(w => { if (inCar(w.x, w.z)) { removeMesh(w.mesh); return false; } return true; });
+}
+// P7: put back on a straight street: point the car along the street, in the middle of the right-hand lane
+function snapToLane() {
+  if (P.lot) return;
+  if (NODES.some(n => Math.abs(P.x - n.x) < (n.round ? 26 : 16) && Math.abs(P.z - n.z) < (n.round ? 26 : 16))) return;
+  if (Math.abs(P.x) > EXT - 16 || Math.abs(P.z) > EXT - 16) return;
+  const ew = Math.abs(Math.sin(P.h)) > Math.abs(Math.cos(P.h));
+  const near = LINES.filter(c => Math.abs((ew ? P.z : P.x) - c) < 5);
+  if (near.length !== 1) return;
+  const c = near[0];
+  if (ew) { const e = Math.sin(P.h) > 0 ? 1 : -1; P.h = e > 0 ? Math.PI / 2 : -Math.PI / 2; P.z = c + e * LANE; }
+  else { const s = Math.cos(P.h) > 0 ? 1 : -1; P.h = s > 0 ? 0 : Math.PI; P.x = c - s * LANE; }
 }
 const $ = (id) => document.getElementById(id);
 
@@ -2209,8 +2436,51 @@ function applySky() {
   scene.background = new THREE.Color(sky);
   scene.fog = new THREE.Fog(sky, night ? 25 : rain ? 35 : 60, night ? 110 : rain ? 130 : 180);
   hemi.intensity = night ? 0.18 : rain ? 0.9 : 1.4; sun.intensity = night ? 0.05 : rain ? 0.4 : 2.0;
-  headlight.intensity = P.lights ? (night ? 60 : 8) : 0;
+  updateBeams(true);
   $('nightBtn').textContent = night ? 'DAY' : 'NIGHT';
+}
+// P7: brighter headlights with LOW / HIGH / AUTO beams. MPI Driver's Handbook: dim your high beams at least
+// 450 m from oncoming vehicles and 60 m when following. The town is smaller than 450 m and the night fog ends
+// before that, so AUTO dims for ANY oncoming car in view ahead on your street, and within 60 m when following.
+const HB_CHECK = false;       // the 'HIGH BEAMS NOT DIMMED' mistake: off until the Road test difficulty (true = on)
+const BEAMS = ['low', 'high', 'auto'];
+let highOn = false, beamKey = '';
+function beamCars() {      // what needs low beams right now: { car, why } or null
+  const f = [Math.sin(P.h), Math.cos(P.h)];
+  for (const c of AI) {
+    const w = [c.x - P.x, c.z - P.z], along = dot(w, f), lat = Math.abs(w[0] * f[1] - w[1] * f[0]);
+    const same = Math.sin(c.h) * f[0] + Math.cos(c.h) * f[1];
+    if (along > 0 && along < fogFar() && lat < 9 && same < -0.6) return { car: c, why: 'oncoming' };
+    if (along > 0 && along < 60 && lat < 3 && same > 0.6) return { car: c, why: 'following' };
+  }
+  return null;
+}
+function updateBeams(force) {
+  const on = !!P.lights;
+  const high = on && (P.beam === 'high' || (P.beam === 'auto' && !beamCars()));
+  const key = on + '|' + high + '|' + night;
+  highOn = high;
+  if (!force && key === beamKey) return;
+  beamKey = key;
+  if (!on) headlight.intensity = 0;
+  else if (!night) { Object.assign(headlight, { intensity: 8, distance: 70, angle: 0.5, penumbra: 0.5 }); hlTarget.position.set(0, 0, 20); }
+  else if (high) {         // high beams: long and bright, aimed far down the road
+    Object.assign(headlight, { intensity: 900, distance: 190, angle: 0.62, penumbra: 0.55 }); hlTarget.position.set(0, 0.4, 70);
+  } else {                 // low beams: aimed down at the road, about 50 m, wide enough for curbs and sidewalks
+    Object.assign(headlight, { intensity: 420, distance: 95, angle: 0.7, penumbra: 0.6 }); hlTarget.position.set(0, 0, 26);
+  }
+  if (night && scene.fog) { scene.fog.near = on ? (high ? 50 : 35) : 25; scene.fog.far = on ? (high ? 170 : 135) : 110; }
+}
+// P7: high beams left on (not AUTO) when they should be dimmed: one mistake per car, after 2 s to react
+function checkBeams(dt) {
+  if (!HB_CHECK || !night || !P.lights || P.beam !== 'high') return;
+  const b = beamCars();
+  if (!b || b.car.hbWarned) return;
+  b.car.hbT = (b.car.hbT || 0) + dt;
+  if (b.car.hbT > 2) {
+    b.car.hbWarned = true;
+    mistake('HIGH BEAMS NOT DIMMED', 'Dim your high beams when an oncoming car comes into view (the handbook says at least 450 m away) and when you are within 60 m behind another car. Press B for low beams, or use AUTO.');
+  }
 }
 
 // ---------- P2: rain drops on the windshield and the wipers ----------
@@ -2259,16 +2529,18 @@ function stepRain(dt) {
     rg.clearRect(r.left - v.left - 4, r.top - v.top - 4, r.width + 8, r.height + 8);
   }
 }
+const overlayOpen = () => !$('mlist').hidden || !$('scen').hidden || !$('fail').hidden || !$('done').hidden;   // P7
 function reset() {
+  started = false;          // P7 (QA gps #4): the clock waits for the student after RESET / DRIVE AGAIN
   AI.forEach(removeCar); AI = [];
-  PEDS.forEach(p => scene.remove(p.mesh)); PEDS = [];
-  WALK.forEach(w => scene.remove(w.mesh)); WALK = [];
+  PEDS.forEach(p => removeMesh(p.mesh)); PEDS = [];
+  WALK.forEach(w => removeMesh(w.mesh)); WALK = [];
   resetPlayer();
   crReset();          // P7g: country road (places you there, or clears its traffic)
   fillLot();
   if (P.lot) {          // P5: traffic already on the street, maybe someone walking across the lot
-    lotCar(true, rnd(30, 45)); lotCar(false, rnd(50, 80)); lotSpawnT = rnd(2, 5);
-    if (Math.random() < 0.75) spawnWalker(MY_STALL + 22, ROW_S - 7, -1, 0, 45, rnd(3, 10));
+    lotCar(true, rnd(30, 45)); lotCar(false, rnd(50, 80)); lotSpawnT = rnd(2, 5); lotRun = 1;
+    if (Math.random() < 0.75 && personHidden(MY_STALL + 22, ROW_S - 7)) spawnWalker(MY_STALL + 22, ROW_S - 7, -1, 0, 45, rnd(3, 10));   // P7: only out of view
   }
   SIG.t0 = now - rnd(0, SIG.cyc);          // P6: the lights start at a random point in their cycle
   $('goalText').innerHTML = SCENARIO === 'lot' ? GOAL_LOT_FWD : SCENARIO === 'lotback' ? GOAL_LOT : GOAL_STOPS;
@@ -2278,9 +2550,13 @@ function reset() {
   $('fail').hidden = true; $('done').hidden = true; $('goal').hidden = false;
   msg('');
   applySky();   // hotfix Nov 30: headlight beam matches the lights setting after RESET
-  POINTS = 0; MISTAKE_LOG.length = 0; for (const k in lastMis) delete lastMis[k];   // interim points reset
+  // P7: points back to 0, the list cleared, a fresh drive
+  MISTAKES = []; lastMistake = {};
+  $('warn').hidden = true; warnT = 0; $('mlist').hidden = true;
+  showScore();
   P.plan = null; P.planK = 0; P.homeLeg = false; if (['lot', 'lotback', 'stops'].includes(SCENARIO)) planFrom(HOME_B, 3);   // Build 10: the whole route, planned now
   practiceReset();          // P7e: the practice lot (or switch it off for any other scenario)
+  SAFE = [{ t: now, x: P.x, z: P.z, h: P.h }];      // P7: the first safe spot to go back to
 }
 let msgT = 0;
 const GOAL_TOWN = 'follow the GPS through 8 intersections: four-way stops, a traffic light and a roundabout.';
@@ -2307,9 +2583,10 @@ function findNext() {
 function stepPlayer(dt) {
   // controls
   const steerKey = (P.keyR ? 1 : 0) - (P.keyL ? 1 : 0);
-  if (steerKey) P.wheel = Math.max(-450, Math.min(450, P.wheel + steerKey * 320 * dt));
+  const sg = steerGain(Math.abs(P.v) * 3.6);           // P7: speed-sensitive steering
+  if (steerKey) P.wheel = Math.max(-450, Math.min(450, P.wheel + steerKey * 320 * (0.4 + 0.6 * sg) * dt));   // slower wheel at speed: small corrections
   else if (!P.dragging) {   // the wheel comes back to centre by itself when moving
-    const back = (40 + Math.abs(P.v) * 22) * dt;
+    const back = (40 + Math.abs(P.v) * 22 * sg) * dt;
     P.wheel = Math.abs(P.wheel) <= back ? 0 : P.wheel - Math.sign(P.wheel) * back;
   }
   const gas = Math.max(P.gas, keyGas ? 0.7 : 0), brake = P.brake || keyBrake;
@@ -2347,14 +2624,25 @@ function stepPlayer(dt) {
   P.v = (P.v !== 0 && Math.sign(nv) !== Math.sign(P.v) && !(drive > 0 && Math.sign(nv) === dir)) ? 0 : nv;
   if (Math.abs(P.v) < 0.02 && (brake || (!creep && !drive) || P.stalled)) P.v = 0;
   const delta = (P.wheel / 15) * Math.PI / 180;       // road wheels
-  P.h -= (P.v / 2.7) * Math.tan(delta) * dt;
-  P.x += Math.sin(P.h) * P.v * dt;
-  P.z += Math.cos(P.h) * P.v * dt;
+  // P7: bicycle model: the car pivots about its REAR AXLE (the back wheels follow inside the front ones),
+  // not about its middle. P.x / P.z stay the middle of the car; the rear axle is 'rb' behind it.
+  const sz = CARS[carCfg.size] || CARS.medium, rb = sz.half - sz.rearOH;
+  let rx = P.x - Math.sin(P.h) * rb, rz = P.z - Math.cos(P.h) * rb;
+  rx += Math.sin(P.h) * P.v * dt; rz += Math.cos(P.h) * P.v * dt;
+  P.h -= (P.v / sz.wb) * Math.tan(delta) * sg * dt;   // P7: the same wheel turns the car less at speed
+  P.x = rx + Math.sin(P.h) * rb; P.z = rz + Math.cos(P.h) * rb;
   // looking: smooth turn of the head (±1 = look left/right, ±2 = shoulder check)
   const want = (Math.abs(P.look) === 2 ? (P.gear === 'R' ? 155 : 135) : 75) * Math.sign(P.look) * Math.PI / 180;
   P.yaw += (want - P.yaw) * Math.min(1, dt * 6);
 }
 
+// P7: how much the wheel turns the car: full up to 15 km/h, about half at 50, about a third at 70 and up
+function steerGain(kmh) {
+  if (kmh <= 15) return 1;
+  if (kmh <= 50) return 1 - 0.5 * (kmh - 15) / 35;
+  if (kmh <= 70) return 0.5 - 0.17 * (kmh - 50) / 20;
+  return 0.33;
+}
 function stall() {
   P.stalled = true; P.v = Math.abs(P.v) < 1 ? 0 : P.v;
   msg('STALLED', 2.5); beep(90, 0, 0.35, 0.15, 'sawtooth');
@@ -2382,56 +2670,56 @@ function checkRules(dt) {
   if (P.failed || P.done) return;
   if (SCENARIO === 'country' && crRules(dt)) return;   // P7g: country road rules first
   const f = [Math.sin(P.h), Math.cos(P.h)], r = [-f[1], f[0]];
-  // curb
+  // curb (P7: counted once, then the car is put back on the road)
   for (const [lx, lz] of [[CAR_HW, CAR_HALF_P], [-CAR_HW, CAR_HALF_P], [CAR_HW, -CAR_HALF_P], [-CAR_HW, -CAR_HALF_P]]) {
     const x = P.x + f[0] * lz - r[0] * lx, z = P.z + f[1] * lz - r[1] * lx;
     if (!onRoad(x, z)) {
       const rr = Math.hypot(x - RB_NODE.x, z - RB_NODE.z);
-      if (rr < RB.r0) return fail('DROVE ONTO THE ROUNDABOUT ISLAND', 'Go around the centre island counter-clockwise: keep it on your left and stay in the circle.');
-      if (rr < RB.s1 + 1) return fail('HIT THE SPLITTER ISLAND', 'Stay to the right of the raised island in the middle of the street.');
-      return fail('HIT THE CURB', 'Your car left the road. Steer to stay in your lane.');
+      if (rr < RB.r0) mistake('DROVE ONTO THE ROUNDABOUT ISLAND', 'Go around the centre island counter-clockwise: keep it on your left and stay in the circle.');
+      else if (rr < RB.s1 + 1) mistake('HIT THE SPLITTER ISLAND', 'Stay to the right of the raised island in the middle of the street.');
+      else mistake('HIT THE CURB', 'Your car left the road. Steer to stay in your lane.');
+      return putBack();
     }
   }
   // wrong side, between intersections
-  const nearNode = NODES.some(n => Math.abs(P.x - n.x) < (n.round ? 15 : 13) && Math.abs(P.z - n.z) < (n.round ? 15 : 13));
-  const nearEnd = Math.abs(P.x) > EXT - 16 || Math.abs(P.z) > EXT - 16;
-  if (!nearNode && !nearEnd && P.v > 1 && !P.lot && now - P.mergeAt > 4) {
-    for (const c of LINES) {
-      if (Math.abs(P.z - c) < 5 && Math.abs(f[0]) > 0.7 && (P.z - c) * Math.sign(f[0]) < -0.6)
-        return fail('WRONG SIDE OF THE ROAD', 'In Canada you drive on the right side of the street.');
-      if (Math.abs(P.x - c) < 5 && Math.abs(f[1]) > 0.7 && (P.x - c) * -Math.sign(f[1]) < -0.6)
-        return fail('WRONG SIDE OF THE ROAD', 'In Canada you drive on the right side of the street.');
-    }
+  if (P.v > 1 && now - P.mergeAt > 4 && wrongSide(P.x, P.z, P.h)) {
+    mistake('WRONG SIDE OF THE ROAD', 'In Canada you drive on the right side of the street.');
+    return putBack();
   }
   // speed
   const limit = curLimit();
   const rbz = !P.lot && rbDist() < RB.zone;
-  if (Math.abs(P.v) * 3.6 > limit + 3) { P.overSpeedT += dt; if (P.overSpeedT > 1.5) return fail(rbz ? 'TOO FAST FOR THE ROUNDABOUT' : 'SPEEDING', rbz ? 'Slow down to 30 km/h before you get to a roundabout, and keep it slow while you go around.' : 'The limit here is ' + limit + ' km/h' + (limit === SCHOOL_LIMIT ? ' (school zone).' : P.lot ? ' (parking lot).' : '.')); }
-  else P.overSpeedT = 0;
+  if (Math.round(Math.abs(P.v) * 3.6) > limit + 3) {       // P7 (QA physics): the speed shown on the dash
+    P.overSpeedT += dt;
+    if (P.overSpeedT > 1.5) { P.overSpeedT = 0; mistake(rbz ? 'TOO FAST FOR THE ROUNDABOUT' : 'SPEEDING', rbz ? 'Slow down to 30 km/h before you get to a roundabout, and keep it slow while you go around.' : 'The limit here is ' + limit + ' km/h' + (limit === SCHOOL_LIMIT ? ' (school zone).' : P.lot ? ' (parking lot).' : '.')); }
+  } else P.overSpeedT = 0;
   // P2: driving in the rain with the windshield covered
-  if (rain && P.wiper === 0 && drops.length > 260 && Math.abs(P.v) > 2) {   // hotfix Nov 30: wipers on = never 'couldn't see' (blades can't reach the corners)
-   P.blindT += dt; if (P.blindT > 5) return fail("COULDN'T SEE THE ROAD", 'Rain covered your windshield. Turn on your wipers when it rains.'); }
+  if (rain && P.wiper === 0 && drops.length > 260 && Math.abs(P.v) > 2) { P.blindT += dt;   // hotfix Nov 30: wipers on = never 'couldn't see' (blades can't reach the corners)
+    if (P.blindT > 5) { P.blindT = 0; mistake("COULDN'T SEE THE ROAD", 'Rain covered your windshield. Turn on your wipers when it rains.'); } }
   else P.blindT = 0;
   // P3: headlights must be on at night
-  if (night && !P.lights && Math.abs(P.v) > 1) { P.darkT += dt; if (P.darkT > 4) return fail('NO HEADLIGHTS', 'At night, turn your headlights on before you drive.'); }
+  if (night && !P.lights && Math.abs(P.v) > 1) { P.darkT += dt; if (P.darkT > 4) { P.darkT = 0; mistake('NO HEADLIGHTS', 'At night, turn your headlights on before you drive.'); } }
   else P.darkT = 0;
-  // crashes
-  const myC = [[P.x + f[0] * 1.1, P.z + f[1] * 1.1], [P.x - f[0] * 1.1, P.z - f[1] * 1.1]];
-  for (const c of AI.concat(PARKED)) {
-    const cf = [Math.sin(c.h), Math.cos(c.h)];
-    for (const [ax, az] of myC) for (const s of [1.1, -1.1])
-      if (Math.hypot(ax - (c.x + cf[0] * s), az - (c.z + cf[1] * s)) < 1.95) return fail('CRASH', 'You hit another car.');
-  }
-  for (const w of WALK) for (const [ax, az] of myC) if (w.t >= 0 && Math.abs(P.v) > 0.3 && Math.hypot(ax - w.x, az - w.z) < 1.3) return fail('YOU HIT A PERSON', 'Watch for people walking, and look where the car is going, forward or backward.');
-  for (const p of PEDS) {
-    for (const [ax, az] of myC) if (Math.abs(P.v) > 0.3 && Math.hypot(ax - p.x, az - p.z) < 1.3) return fail('YOU HIT A PERSON', 'People walking in a crosswalk always go first.');
-    // driving at someone in a crosswalk
-    const zr = p.node.round ? 24 : 14;
-    if (pedInRoad(p) && P.v > 0.8 && Math.abs(P.x - p.node.x) < zr && Math.abs(P.z - p.node.z) < zr) {
-      const w = [p.x - P.x, p.z - P.z], ahead = dot(w, f), lat = Math.abs(dot(w, r));
-      if (ahead > 0 && ahead < 6.5 && lat < 2.2) return fail("DIDN'T YIELD TO A PERSON WALKING", 'Wait until people are out of your way before you go.');
+  // crashes (P7: not during the short grace period after the car is put back)
+  if (now >= P.graceT) {
+    const myC = [[P.x + f[0] * 1.1, P.z + f[1] * 1.1], [P.x - f[0] * 1.1, P.z - f[1] * 1.1]];
+    if (AI.concat(PARKED).some(carOverlap(P.x, P.z, P.h, 1.95))) { mistake('CRASH', 'You hit another car.'); return putBack(); }
+    for (const w of WALK) for (const [ax, az] of myC) if (w.t >= 0 && Math.hypot(ax - w.x, az - w.z) < 1.3 && hitIsMine(w.x, w.z)) {
+      mistake('YOU HIT A PERSON', 'Watch for people walking, and look where the car is going, forward or backward.'); return putBack();
+    }
+    for (const p of PEDS) for (const [ax, az] of myC) if (Math.hypot(ax - p.x, az - p.z) < 1.3 && hitIsMine(p.x, p.z)) {
+      mistake('YOU HIT A PERSON', 'People walking in a crosswalk always go first.'); return putBack();
     }
   }
+  // driving at someone in a crosswalk (P7: once for each person)
+  for (const p of PEDS) {
+    const zr = p.node.round ? 24 : 14;
+    if (!p.warned && pedInRoad(p) && P.v > 0.8 && Math.abs(P.x - p.node.x) < zr && Math.abs(P.z - p.node.z) < zr) {
+      const w = [p.x - P.x, p.z - P.z], ahead = dot(w, f), lat = Math.abs(dot(w, r));
+      if (ahead > 0 && ahead < 6.5 && lat < 2.2) { p.warned = true; mistake("DIDN'T YIELD TO A PERSON WALKING", 'Wait until people are out of your way before you go.'); }
+    }
+  }
+  saveSafe();          // P7: remember this spot if it is a good one to come back to
 }
 
 function leaveNode(n, turn) {
@@ -2457,16 +2745,17 @@ function stepIntersections(dt) {
     if (n.round) return stepRoundabout(dt);
     if (n.sig && P.signalAtLine < 0 && !P.ltChecked && wrapA(P.h - P.entryH) > 0.45) {      // P6: cutting across for a left turn
       P.ltChecked = true;
-      if (oncomingFor(n, P.a, 2.5, null)) return fail('TURNED LEFT IN FRONT OF ONCOMING TRAFFIC', 'On a green light, a left turn waits for oncoming cars to go by (you may wait in the intersection). Turn when there is a safe gap, even if the light turns amber or red.');
+      if (oncomingFor(n, P.a, 2.5, null)) mistake('TURNED LEFT IN FRONT OF ONCOMING TRAFFIC', 'On a green light, a left turn waits for oncoming cars to go by (you may wait in the intersection). Turn when there is a safe gap, even if the light turns amber or red.');
     }
     if (Math.hypot(P.x - n.x, P.z - n.z) > 15) {
       const dh = wrapA(P.h - P.entryH);
       const turn = dh > Math.PI / 4 ? 'L' : dh < -Math.PI / 4 ? 'R' : 'S';
       const want = turn === 'L' ? -1 : turn === 'R' ? 1 : 0;
-      if (n.sig && P.entryLight === 'R' && turn !== 'R') fail('RAN A RED LIGHT', 'Red means stop behind the stop line and wait for the green light.');
-      if (P.signalAtLine !== want) {     // build 10: count it and still leave the intersection (the drive keeps going)
-        if (turn === 'S') fail('SIGNAL ON BUT WENT STRAIGHT', 'Your signal told the other drivers you were turning. Only signal for a turn.');
-        else fail('NO ' + (turn === 'L' ? 'LEFT' : 'RIGHT') + ' SIGNAL', n.sig ? 'Signal before you turn, as you come up to the lights.' : 'Signal before you turn, while you wait at the stop line.');
+      // P7: each of these counts once for this intersection, then the drive goes on
+      if (n.sig && P.entryLight === 'R' && turn !== 'R' && !P.redRan) mistake('RAN A RED LIGHT', 'Red means stop behind the stop line and wait for the green light.');
+      if (P.signalAtLine !== want) {
+        if (turn === 'S') mistake('SIGNAL ON BUT WENT STRAIGHT', 'Your signal told the other drivers you were turning. Only signal for a turn.');
+        else mistake('NO ' + (turn === 'L' ? 'LEFT' : 'RIGHT') + ' SIGNAL', n.sig ? 'Signal before you turn, as you come up to the lights.' : 'Signal before you turn, while you wait at the stop line.');
       }
       leaveNode(n, turn);
     }
@@ -2475,7 +2764,7 @@ function stepIntersections(dt) {
   const nx = findNext();
   if (!nx) { P.node = null; return; }
   if (nx.n !== P.node) {      // a new intersection ahead
-    Object.assign(P, { node: nx.n, a: nx.a, s: nx.s, stoppedAtLine: false, stoppedOverLine: false, arr: null, arrEff: null, lookedL: false, lookedR: false, okT: 0 });
+    Object.assign(P, { node: nx.n, a: nx.a, s: nx.s, stoppedAtLine: false, stoppedOverLine: false, stoppedBack: false, arr: null, arrEff: null, lookedL: false, lookedR: false, okT: 0 });
     P.gps = chooseGps(nx.n, nx.a);
     if (nx.n.sig) { P.sigPrev = lightFor(nx.a); P.ambD = nx.s - CAR_HALF_P - LINE; P.ambV = P.v; }
     prepareNode(nx.n);
@@ -2486,11 +2775,14 @@ function stepIntersections(dt) {
   if (P.node.round) return approachRoundabout(prevFront, front);
   if (P.node.sig) return approachSignal(prevFront, front);
   // stopping at the line
+  if (Math.abs(P.v) < 0.15 && front > LINE + 3.5 && front < LINE + 25) P.stoppedBack = true;     // P7: stopped, but too far back
   if (Math.abs(P.v) < 0.15 && front <= LINE + 3.5 && front >= LINE - 0.6) {
     if (!P.stoppedAtLine) { P.stoppedAtLine = true; P.arr = now; P.arrEff = now; }
   }
-  if (Math.abs(P.v) < 0.15 && front < LINE - 0.6 && front > LINE - 1.5 && !P.stoppedAtLine)
-    return fail('STOPPED PAST THE STOP LINE', 'Stop with the front of your car behind the white line.');
+  if (Math.abs(P.v) < 0.15 && front < LINE - 0.6 && front > LINE - 1.5 && !P.stoppedAtLine) {
+    mistake('STOPPED PAST THE STOP LINE', 'Stop with the front of your car behind the white line.');
+    P.stoppedAtLine = true; P.arr = now; P.arrEff = now;     // P7: it still counts as your stop (no second mistake for 'ran the stop sign')
+  }
   // looking both ways while stopped
   if (Math.abs(P.v) < 0.5 && front < LINE + 8) {
     if (P.yaw > 0.8) P.lookedL = true;
@@ -2504,13 +2796,17 @@ function stepIntersections(dt) {
   }
   // crossing the line into the intersection
   if (prevFront >= LINE - 1.5 && front < LINE - 1.5) {     // front of the car reaches the crosswalk
-    if (!P.stoppedAtLine) return fail('RAN THE STOP SIGN', 'Come to a full stop (0 km/h) at the stop line every time.');
-    if (!(P.lookedL && P.lookedR)) return fail("DIDN'T LOOK BOTH WAYS", 'While you are stopped, look left and look right before you go.');
-    const me = { who: P, a: P.a, turn: P.signal < 0 ? 'L' : P.signal > 0 ? 'R' : 'S', arr: P.arrEff };
-    const why = blockReason(me, P.node);
-    if (why === 'box') return fail('THE INTERSECTION WAS NOT CLEAR', 'Wait until the other car is all the way through.');
-    if (why === 'ped') return fail("DIDN'T YIELD TO A PERSON WALKING", 'People in the crosswalk go first.');
-    if (why === 'turn') return fail('NOT YOUR TURN', 'The first car to stop goes first. If two stop at the same time, the car on the right goes first. A left turn waits for oncoming cars.');
+    // P7: the first rule broken here counts (once); you go into the intersection either way
+    if (!P.stoppedAtLine && P.stoppedBack) mistake('STOPPED TOO FAR BACK', 'You stopped, but too far before the white line (or behind another car). Creep forward and stop again with your front bumper at the line.');
+    else if (!P.stoppedAtLine) mistake('RAN THE STOP SIGN', 'Come to a full stop (0 km/h) at the stop line every time.');
+    else if (!(P.lookedL && P.lookedR)) mistake("DIDN'T LOOK BOTH WAYS", 'While you are stopped, look left and look right before you go.');
+    else {
+      const me = { who: P, a: P.a, turn: P.signal < 0 ? 'L' : P.signal > 0 ? 'R' : 'S', arr: P.arr };     // P7 (QA four-way #1): judged by your real stop time
+      const why = blockReason(me, P.node);
+      if (why === 'box') mistake('THE INTERSECTION WAS NOT CLEAR', 'Wait until the other car is all the way through.');
+      else if (why === 'ped') mistake("DIDN'T YIELD TO A PERSON WALKING", 'People in the crosswalk go first.');
+      else if (why === 'turn') mistake('NOT YOUR TURN', turnWhy(me, P.node));
+    }
     P.inNode = P.node; P.entryH = P.h; P.signalAtLine = P.signal;
   }
 }
@@ -2523,25 +2819,28 @@ function approachSignal(prevFront, front) {
   }
   if (L === 'G' && Math.abs(P.v) < 0.15 && front < LINE - 0.6) P.stoppedOverLine = true;   // hotfix Nov 30: stopped there on green (waiting to turn) is not a stop-line mistake
   if (Math.abs(P.v) >= 0.5) P.stoppedOverLine = false;
-  if (L !== 'G' && Math.abs(P.v) < 0.15 && front < LINE - 0.6 && front > LINE - 1.5 && !P.stoppedAtLine && !P.stoppedOverLine)
-    return fail('STOPPED PAST THE STOP LINE', 'At a red or amber light, stop with the front of your car behind the white stop line.');
+  if (L !== 'G' && Math.abs(P.v) < 0.15 && front < LINE - 0.6 && front > LINE - 1.5 && !P.stoppedAtLine && !P.stoppedOverLine) {
+    mistake('STOPPED PAST THE STOP LINE', 'At a red or amber light, stop with the front of your car behind the white stop line.');
+    P.stoppedAtLine = true; P.arr = now;             // P7: counted once
+  }
   if (Math.abs(P.v) < 0.5 && front < LINE + 8) {
     if (P.yaw > 0.8) P.lookedL = true;
     if (P.yaw < -0.8) P.lookedR = true;
   }
   if (prevFront >= LINE - 1.5 && front < LINE - 1.5) {
     const t = pTurn();
+    P.redRan = false;
+    // P7: the first rule broken here counts (once); you go into the intersection either way
     if (L === 'R') {
-      if (t !== 'R') return fail('RAN A RED LIGHT', 'Red means stop behind the stop line and wait for the green light.');
-      if (!P.stoppedAtLine) return fail('RIGHT ON RED WITHOUT A FULL STOP', 'You may turn right on a red light only after a full stop at the stop line, and only when it is clear.');
-      if (!(P.lookedL && P.lookedR)) return fail("DIDN'T LOOK BOTH WAYS", 'Before you turn right on a red light, look left and right while you are stopped.');
-      const why = redRightBlocked(n, P.a, P);
-      if (why === 'car') return fail("DIDN'T YIELD ON A RIGHT TURN ON RED", 'On a red light you go only when it is clear. Cars with the green light go first.');
+      if (t !== 'R') { P.redRan = mistake('RAN A RED LIGHT', 'Red means stop behind the stop line and wait for the green light.') || true; }
+      else if (!P.stoppedAtLine) mistake('RIGHT ON RED WITHOUT A FULL STOP', 'You may turn right on a red light only after a full stop at the stop line, and only when it is clear.');
+      else if (!(P.lookedL && P.lookedR)) mistake("DIDN'T LOOK BOTH WAYS", 'Before you turn right on a red light, look left and right while you are stopped.');
+      else if (redRightBlocked(n, P.a, P) === 'car') mistake("DIDN'T YIELD ON A RIGHT TURN ON RED", 'On a red light you go only when it is clear. Cars with the green light go first.');
     } else if (L === 'Y') {
       const sd = P.ambV * 0.75 + P.ambV * P.ambV / 9;        // reaction time + a firm, normal stop (4.5 m/s2)
-      if (P.ambV < 1 || P.ambD > sd + 6) return fail('WENT THROUGH ON AMBER', 'Amber means stop if you can do it safely. You had room to stop at the line, so you should have stopped.');
-    } else if (sigBoxBusy(n, P.a, t, P)) return fail('THE INTERSECTION WAS NOT CLEAR', 'Even on a green light, wait for cars that are still in the intersection.');
-    if (pedBlocks(n, [P.a])) return fail("DIDN'T YIELD TO A PERSON WALKING", 'People in the crosswalk go first, even when your light is green.');
+      if (P.ambV < 1 || P.ambD > sd + 6) mistake('WENT THROUGH ON AMBER', 'Amber means stop if you can do it safely. You had room to stop at the line, so you should have stopped.');
+    } else if (sigBoxBusy(n, P.a, t, P)) mistake('THE INTERSECTION WAS NOT CLEAR', 'Even on a green light, wait for cars that are still in the intersection.');
+    if (pedBlocks(n, [P.a])) mistake("DIDN'T YIELD TO A PERSON WALKING", 'People in the crosswalk go first, even when your light is green.');
     P.inNode = n; P.entryH = P.h; P.signalAtLine = P.signal; P.entryLight = L; P.ltChecked = false;
   }
 }
@@ -2549,10 +2848,10 @@ function approachSignal(prevFront, front) {
 function approachRoundabout(prevFront, front) {
   const n = P.node;
   if (front < RB.yl + 24 && P.yaw > 0.8) P.lookedL = true;
-  if (prevFront >= RB.cw - 1.2 && front < RB.cw - 1.2 && P.v > 0.3 && pedBlocks(n, [P.a])) return fail("DIDN'T YIELD TO A PERSON WALKING", 'Stop for people in the crosswalk before the roundabout.');
+  if (prevFront >= RB.cw - 1.2 && front < RB.cw - 1.2 && P.v > 0.3 && pedBlocks(n, [P.a])) mistake("DIDN'T YIELD TO A PERSON WALKING", 'Stop for people in the crosswalk before the roundabout.');
   if (prevFront >= RB.yl && front < RB.yl) {
-    if (!P.lookedL) return fail("DIDN'T LOOK LEFT", 'Before you go into a roundabout, look left for cars already going around.');
-    if (rbBlocked(P, P.a, n, true)) return fail("DIDN'T YIELD AT THE ROUNDABOUT", 'Cars already in the roundabout (coming from your left) go first. Slow down and wait at the yield line for a gap.');
+    if (!P.lookedL) mistake("DIDN'T LOOK LEFT", 'Before you go into a roundabout, look left for cars already going around.');
+    else if (rbBlocked(P, P.a, n, true)) mistake("DIDN'T YIELD AT THE ROUNDABOUT", 'Cars already in the roundabout (coming from your left) go first. Slow down and wait at the yield line for a gap.');
     P.inNode = n; P.entryH = P.h; P.signalAtLine = P.signal; P.rbStopT = 0; P.rbSigT = P.signal > 0 ? now : -99;
   }
 }
@@ -2561,17 +2860,19 @@ function stepRoundabout(dt) {
   const n = P.inNode, dx = P.x - n.x, dz = P.z - n.z, r = Math.hypot(dx, dz), th = angOf(dx, dz);
   const f = [Math.sin(P.h), Math.cos(P.h)];
   if (P.signal > 0) P.rbSigT = now;
-  if (r < RB.r1 + 0.3 && P.v > 1 && dot(f, rbTan(th)) < -0.4)
-    return fail('WRONG WAY IN THE ROUNDABOUT', 'Traffic goes around a roundabout counter-clockwise. Turn right as you go in and keep the island on your left.');
+  if (r < RB.r1 + 0.3 && P.v > 1 && dot(f, rbTan(th)) < -0.4) {
+    mistake('WRONG WAY IN THE ROUNDABOUT', 'Traffic goes around a roundabout counter-clockwise. Turn right as you go in and keep the island on your left.');
+    return putBack();                                   // P7: back to where you were going the right way
+  }
   if (r < RB.r1 && Math.abs(P.v) < 0.3) {
     const needed = AI.some(c => Math.hypot(c.x - P.x, c.z - P.z) < 11) || PEDS.some(p => p.node === n && pedInRoad(p) && Math.hypot(p.x - P.x, p.z - P.z) < 14);
-    if (!needed) { P.rbStopT += dt; if (P.rbStopT > 3) return fail('STOPPED IN THE ROUNDABOUT', 'Once you are in a roundabout you have the right-of-way. Keep moving slowly. Stop only to avoid a crash or for people walking.'); }
+    if (!needed) { P.rbStopT += dt; if (P.rbStopT > 3) { P.rbStopT = 0; mistake('STOPPED IN THE ROUNDABOUT', 'Once you are in a roundabout you have the right-of-way. Keep moving slowly. Stop only to avoid a crash or for people walking.'); } }
   } else P.rbStopT = 0;
   if (r > 14 && dot(f, [dx / r, dz / r]) > 0.75) {         // driving out along one of the streets
     const e = Math.abs(dx) > Math.abs(dz) ? [Math.sign(dx), 0] : [0, Math.sign(dz)];
     const k = Math.round(wrap2(angOf(e[0], e[1]) - legAng(P.a)) / (Math.PI / 2)) % 4;
     const turn = ['U', 'R', 'S', 'L'][k];
-    if (P.signal <= 0 && now - P.rbSigT > 1.0) fail('NO RIGHT SIGNAL BEFORE YOUR EXIT', 'Signal right before you leave a roundabout, so drivers waiting to go in know you are getting off.');
+    if (P.signal <= 0 && now - P.rbSigT > 1.0) mistake('NO RIGHT SIGNAL BEFORE YOUR EXIT', 'Signal right before you leave a roundabout, so drivers waiting to go in know you are getting off.');
     leaveNode(n, turn);
   }
 }
@@ -2660,7 +2961,10 @@ function stepAI(dt) {
     if (c.state === 'approach' && toStop < 0.35 && c.v < 0.1) { c.state = 'waiting'; c.arr = now; c.waitT = 0; }
     if (c.state === 'waiting') {
       c.waitT += dt;
-      if (!rb && !sg && c.waitT > 1.3 && !blockReason({ who: c, a: c.a, turn: c.turn, arr: c.arr }, c.node)) c.state = 'crossing';
+      if (!rb && !sg && c.waitT > 1.3) {
+        const br = blockReason({ who: c, a: c.a, turn: c.turn, arr: c.arr }, c.node);
+        if (!br || (br === 'turn' && c.waitT > 8 && aiDeadlockGo(c))) c.state = 'crossing';
+      }
     }
     if (c.state === 'crossing' && c.u > c.path.uOut) c.state = 'exit';
     if (c.v < 0.05) c.stillT = (c.stillT || 0) + dt; else c.stillT = 0;
@@ -2700,7 +3004,7 @@ function stepPeds(dt) {
       // also won't step off the curb in front of a car that is already moving toward the crosswalk
       // P6: at the lights, people start across only on the green going their way (with time left to cross)
       const ph = p.node.sig ? sigPhase((p.side + 1) % 4) : null;
-      const waitLight = ph && Math.abs(p.off) > 6.25 && !(ph[0] === 'G' && ph[1] > 5);     // wait up on the curb, out of the road
+      const waitLight = ph && Math.sign(p.off) === -p.dir && Math.abs(p.off) > 6.25 && !(ph[0] === 'G' && ph[1] > 10);     // wait up on the START curb (P7 QA: not the far one), and only start with 10 s of green left
       const inWay = waitLight || (Math.abs(p.off) > 5.4 && AI.concat([P]).some(c => {
         const dd = Math.hypot(c.x - nx, c.z - nz);
         if (dd < 3) return true;
@@ -2708,32 +3012,38 @@ function stepPeds(dt) {
         const inBox = !p.node.round && !p.node.sig && Math.hypot(c.x - p.node.x, c.z - p.node.z) < 16;   // or a car turning through the intersection
         return Math.abs(c.v) > 0.2 && ((dd < 20 && toward > 0) || inBox);
       }));
-      if (!inWay) p.off += p.dir * p.speed * dt;
+      if (!inWay && !carBodyAt(nx, nz, 1.3, true)) p.off += p.dir * p.speed * dt;     // P7 (QA parking #2): never walk into a car
     }
     placePed(p);
     p.mesh.children.forEach((o, k) => { if (k < 2 && p.t >= 0) o.rotation.x = 0.15 * Math.sin(p.t * 7 + k * Math.PI); });
   }
   PEDS = PEDS.filter(p => {
     const gone = Math.abs(p.off) > 8.5 && Math.sign(p.off) === p.dir;
-    if (gone) scene.remove(p.mesh);
+    if (gone) removeMesh(p.mesh);
     return !gone;
   });
 }
 
 // ---------- P5: the parking lot: backing out, the exit, merging ----------
-let lotSpawnT = 0;
+let lotSpawnT = 0, lotRun = 0;
 function lotCar(east, s0) {
-  const c = east ? spawnCar(nodeAt(-1, 1), 3, 'S', s0) : spawnCar(nodeAt(0, 1), 1, 'S', s0);
-  c.chain = true;
+  // P7: out of sight only (further up the street if that spot can be seen)
+  const list = [s0]; for (let q = s0 + 10; q <= B - 16; q += 10) list.push(q);
+  const c = east ? spawnHidden(nodeAt(-1, 1), 3, 'S', list) : spawnHidden(nodeAt(0, 1), 1, 'S', list);
+  if (c) c.chain = true;
   return c;
 }
 function stepLotTraffic(dt) {
   if (!P.lot) return;
   if ((lotSpawnT -= dt) > 0) return;
-  lotSpawnT = rnd(3, 7);
-  if (AI.filter(c => Math.abs(c.z - B) < 4).length > 7) return;
+  // P7 (Rory: bigger gaps to merge into): traffic comes in small groups of 1 to 3 cars, then a pause, so a
+  // safe gap comes along every so often (never a steady stream)
+  if (--lotRun < 0) { lotRun = 1 + Math.floor(Math.random() * 3); lotSpawnT = LOT_PAUSE[0] + Math.random() * (LOT_PAUSE[1] - LOT_PAUSE[0]); return; }
+  lotSpawnT = rnd(2.5, 5);
+  if (AI.filter(c => Math.abs(c.z - B) < 4).length > 6) return;
   lotCar(Math.random() < 0.6, rnd(30, 60));
 }
+const LOT_PAUSE = [10, 14];
 // is a car on the street too close to pull out in front of? (side: 1 = cars coming from the west in the near lane, -1 = from the east in the far lane)
 function gapTooSmall(side) {
   for (const c of AI) {
@@ -2754,15 +3064,19 @@ function stepLot(dt) {
   // backing out of the stall
   if (P.v < -0.2 && !P.revStarted) {
     P.revStarted = true;
-    if (!P.chkRear) return fail('CHECK YOUR MIRROR FIRST', 'Before you back up, check the rear-view mirror (tap it, or press M).');
-    if (!P.chkShoulder) return fail('SHOULDER CHECK FIRST', 'Before you back up, turn and look back over your shoulder (press \u2193, or tap LOOK LEFT or LOOK RIGHT twice).');
+    if (!P.chkRear) mistake('CHECK YOUR MIRROR FIRST', 'Before you back up, check the rear-view mirror (tap it, or press M).');
+    else if (!P.chkShoulder) mistake('SHOULDER CHECK FIRST', 'Before you back up, turn and look back over your shoulder (press \u2193, or tap LOOK LEFT or LOOK RIGHT twice).');
   }
-  if (P.v < -10 / 3.6) return fail('BACKING UP TOO FAST', 'Back up slowly, about walking speed, so you can stop for anything behind you.');
-  if (P.v < -0.5 && Math.abs(P.yaw) < 1.8) { P.revBlind += dt; if (P.revBlind > 2.5) return fail('LOOK BACK WHILE YOU BACK UP', 'Keep looking back over your shoulder the whole time the car is moving backward.'); }
+  if (P.v < -10 / 3.6) { if (!P.revFastT) msg('Too fast! Back up at walking speed', 1.5); P.revFastT = (P.revFastT || 0) + dt; } else P.revFastT = 0;   // P7 (QA parking #3): a warning first
+  if (P.revFastT > 1.5 && (P.revFastT = 0, true)) mistake('BACKING UP TOO FAST', 'Back up slowly, about walking speed, so you can stop for anything behind you.');
+  if (P.v < -0.5 && Math.abs(P.yaw) < 1.8) { P.revBlind += dt; if (P.revBlind > 2.5) { P.revBlind = 0; mistake('LOOK BACK WHILE YOU BACK UP', 'Keep looking back over your shoulder the whole time the car is moving backward.'); } }
   else P.revBlind = 0;
   if (!P.backedOut && P.z + CAR_HALF_P < ROW_S - 2.75) {     // the whole car is out of the stall (backing out, or P6: pulling forward out)
     P.backedOut = true;
-    if (Math.random() < 0.6) { const from = Math.random() < 0.5 ? 1 : -1; spawnWalker(LOT.exitX + from * 30, B + 7.5, -from, 0, 60, rnd(4, 14)); }   // someone on the sidewalk
+    if (Math.random() < 0.6) {       // someone on the sidewalk (P7: from a side where you can't see them appear)
+      const sides = [1, -1].sort(() => Math.random() - 0.5).filter(from => personHidden(LOT.exitX + from * 30, B + 7.5));
+      if (sides.length) spawnWalker(LOT.exitX + sides[0] * 30, B + 7.5, -sides[0], 0, 60, rnd(4, 14));
+    }
   }
   // the exit
   const atExit = Math.abs(P.x - LOT.exitX) < LOT.exitHalf && f[1] < -0.6;
@@ -2770,19 +3084,21 @@ function stepLot(dt) {
   if (atExit && P.exStop && Math.abs(P.v) < 0.5) { if (P.yaw > 0.8) P.exL = true; if (P.yaw < -0.8) P.exR = true; }
   if (atExit && !P.onWalk && frontZ < LOT.stopZ - 0.7) {
     P.onWalk = true;
-    if (!P.exStop) return fail("DIDN'T STOP BEFORE THE SIDEWALK", 'Leaving a parking lot or driveway, stop before the sidewalk every time.');
+    if (!P.exStop) mistake("DIDN'T STOP BEFORE THE SIDEWALK", 'Leaving a parking lot or driveway, stop before the sidewalk every time.');
   }
-  if (frontZ < B + 9 && frontZ > B + 5 && P.v > 0.3 && WALK.some(w => w.t >= 0 && Math.abs(w.z - (B + 7.5)) < 1.2 && Math.abs(w.x - P.x) < 4.5))
-    return fail("DIDN'T YIELD TO A PERSON WALKING", 'People on the sidewalk go first. Wait until they are past the driveway.');
+  if (frontZ < B + 9 && frontZ > B + 5 && P.v > 0.3) {      // P7: once for each person
+    const w = WALK.find(w => !w.warned && w.t >= 0 && Math.abs(w.z - (B + 7.5)) < 1.2 && Math.abs(w.x - P.x) < 4.5);
+    if (w) { w.warned = true; mistake("DIDN'T YIELD TO A PERSON WALKING", 'People on the sidewalk go first. Wait until they are past the driveway.'); }
+  }
   if (!P.entered && frontZ < B + 5.0 && Math.abs(P.x - LOT.exitX) < LOT.exitHalf + 2) {
     P.entered = true; P.exitSig = P.signal;
-    if (!(P.exL && P.exR)) return fail("DIDN'T LOOK BOTH WAYS", 'Stopped at the sidewalk, look left and look right before you pull out.');
-    if (!P.signal) return fail('NO SIGNAL', 'Signal which way you will turn before you pull out of the lot.');
-    if (gapTooSmall(1) || (P.signal < 0 && gapTooSmall(-1))) return fail('PULLED OUT IN FRONT OF A CAR', 'Wait for a big enough gap. A car on the street should not have to slow down for you.');
+    if (!(P.exL && P.exR)) mistake("DIDN'T LOOK BOTH WAYS", 'Stopped at the sidewalk, look left and look right before you pull out.');
+    if (!P.signal) mistake('NO SIGNAL', 'Signal which way you will turn before you pull out of the lot.');
+    if (gapTooSmall(1) || (P.signal < 0 && gapTooSmall(-1))) mistake('PULLED OUT IN FRONT OF A CAR', 'Wait for a big enough gap. A car on the street should not have to slow down for you.');
   }
   if (P.entered && Math.abs(f[0]) > 0.95) {
     const went = f[0] > 0 ? 1 : -1;
-    if (P.exitSig !== went) return fail('WRONG SIGNAL', 'Your signal showed the other drivers the wrong way. Signal the way you are turning.');
+    if (P.exitSig && P.exitSig !== went) mistake('WRONG SIGNAL', 'Your signal showed the other drivers the wrong way. Signal the way you are turning.');
     P.lot = false; P.mergeAt = now; P.signal = 0;
     AI.forEach(c => { c.chain = false; });
     msg('Nice merge! Now follow the GPS.', 3);
@@ -2804,14 +3120,13 @@ function gpsThen() {            // Build 10: the turn after this one, smaller, u
 function finish() {
   P.done = true;
   const t = Math.round(P.t);
-  const dt = $('doneText');
-  dt.textContent = (SCENARIO !== 'stops' ? 'Out of the parking lot, ' : '') + P.stops + ' intersections (four-way stops, a traffic light and a roundabout) and back to the start. Time ' + Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0') + '. ' + (MISTAKE_LOG.length ? 'Mistakes: ' + MISTAKE_LOG.length + ' (' + POINTS + ' points)' : 'No mistakes!');
-  if (MISTAKE_LOG.length) {       // Build 10: every mistake with the reason (what the instructor would say)
-    const ul = document.createElement('ul');
-    ul.style.cssText = 'text-align:left;margin:8px 0 0;padding-left:20px;max-height:38vh;overflow:auto;font-size:13px;line-height:1.35';
-    MISTAKE_LOG.forEach(m => { const li = document.createElement('li'), b = document.createElement('b'); b.textContent = '\u22121 ' + sentence(m.title) + ': '; li.append(b, m.why || ''); ul.append(li); });
-    dt.append(ul);
-  }
+  const n = MISTAKES.length;
+  $('doneText').textContent = (SCENARIO !== 'stops' ? 'Out of the parking lot, ' : '') + P.stops + ' intersections (four-way stops, a traffic light and a roundabout) and back to the start. Time ' + Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0') + '.';
+  // P7: the score and the list of mistakes
+  $('doneScore').textContent = n ? 'Finished with ' + n + (n === 1 ? ' mistake' : ' mistakes') + ' (\u2212' + n + (n === 1 ? ' point' : ' points') + ')' : 'Finished with no mistakes (0 points). No rules broken!';
+  $('doneScore').classList.toggle('neg', n > 0);
+  fillList($('doneList')); $('doneList').hidden = !n;
+  $('warn').hidden = true; $('mlist').hidden = true;
   $('done').hidden = false;
   beep(660, 0, 0.15, 0.1, 'sine'); beep(880, 0.16, 0.25, 0.1, 'sine');
 }
@@ -2882,6 +3197,8 @@ function hud() {
   if (!(P.node && P.gps && !P.inNode)) $('gpsBar').style.width = '0%';
   ['rear', 'left', 'right'].forEach(k => mirrorBoxes[k].classList.toggle('chk', now - (mirrorFlash[k] || -9) < 0.7));
   $('lightsBtn').classList.toggle('on', !!P.lights); $('dashLights').classList.toggle('lit', !!P.lights);
+  $('beamBtn').textContent = { low: 'LOW BEAMS', high: 'HIGH BEAMS', auto: 'AUTO BEAMS' }[P.beam]; $('beamBtn').classList.toggle('on', P.beam !== 'low');   // P7
+  $('dashHigh').classList.toggle('lit', highOn);
   $('gpsCount').textContent = P.lot ? 'Parking lot' : P.homeLeg ? 'Last street' : 'Intersection ' + Math.min(P.stops + 1, planTotal()) + ' of ' + planTotal();
   const blink = Math.floor(now * 2.5) % 2 === 0;
   $('lookL').classList.toggle('on', P.look > 0); $('lookR').classList.toggle('on', P.look < 0);
@@ -2922,7 +3239,7 @@ function frame(t) {
   const dt = Math.min(0.05, (t - last) / 1000);
   last = t;
   for (let k = 0; k < (window.ROAD_FAST || 1); k++) {     // ROAD_FAST: test speed-up only
-    if (P.failed || P.done || !started) break;
+    if (P.failed || P.done || !started || overlayOpen()) break;     // P7: any menu or panel pauses the drive
     if (window.ROAD_BOT) window.ROAD_BOT(dt);
     now += dt; P.t += dt;
     stepPlayer(dt);
@@ -2930,10 +3247,12 @@ function frame(t) {
     stepAI(dt); stepPeds(dt); stepWalkers(dt); stepLotTraffic(dt);
     stepIntersections(dt); stepLot(dt);
     if (SCENARIO === 'country') crStep(dt);   // P7g
-    checkRules(dt);
+    checkRules(dt); checkBeams(dt);
   }
+  updateBeams(false);
   if (P.signal && Math.floor(now * 2.5) !== lastBlink) { lastBlink = Math.floor(now * 2.5); if (lastBlink % 2 === 0) tick(); }
   if (msgT > 0 && (msgT -= dt) <= 0) msg('');
+  if (warnT > 0 && (warnT -= dt) <= 0) $('warn').hidden = true;     // P7
   // camera rig = the car
   rig.position.set(P.x, 0, P.z);
   rig.rotation.y = P.h;
@@ -2963,9 +3282,11 @@ function frame(t) {
   // mirrors
   renderer.setScissorTest(true);
   cabin.visible = false;
-  renderMirror(rearCam, mirrorBoxes.rear);
-  renderMirror(leftCam, mirrorBoxes.left);
-  renderMirror(rightCam, mirrorBoxes.right);
+  if (!overlayOpen()) {     // P7 (QA env #4): no mirror drawing while a panel is open
+    renderMirror(rearCam, mirrorBoxes.rear);
+    renderMirror(leftCam, mirrorBoxes.left);
+    renderMirror(rightCam, mirrorBoxes.right);
+  }
   renderer.setScissorTest(false);
   requestAnimationFrame(frame);
 }
@@ -2976,12 +3297,13 @@ function start() { if (!started) { started = true; } $('goal').hidden = true; ac
 // P2: arrows drive the car; W A S D move your head
 const KEY = { KeyW: 'gas', KeyS: 'brake', Space: 'brake', KeyA: 'left', KeyD: 'right' };   // P3: W A S D drive
 const ACT_KEY = { ArrowUp: 'LOOKC', ArrowLeft: 'LOOKL', ArrowRight: 'LOOKR', ArrowDown: 'SHOULDER',   // P3: arrows = head
-  KeyQ: 'SIGL', KeyE: 'SIGR', KeyF: 'WIPER', KeyH: 'LIGHTS', KeyM: 'MIR_rear', KeyZ: 'MIR_left', KeyX: 'MIR_right',
+  KeyQ: 'SIGL', KeyE: 'SIGR', KeyF: 'WIPER', KeyH: 'LIGHTS', KeyB: 'BEAMS', KeyM: 'MIR_rear', KeyZ: 'MIR_left', KeyX: 'MIR_right',
   KeyP: 'G_P', KeyR: 'G_R', KeyN: 'G_N', KeyG: 'G_D', Digit1: 'G_1', Digit2: 'G_2', Digit3: 'G_3', Digit4: 'G_4',
   Numpad1: 'G_1', Numpad2: 'G_2', Numpad3: 'G_3', Numpad4: 'G_4', PageUp: 'G_UP', PageDown: 'G_DOWN' };
 window.addEventListener('keydown', e => {
   if (e.ctrlKey || e.altKey || e.metaKey) return;
   if (!$('scen').hidden) { if (e.code === 'Escape') $('scen').hidden = true; return; }
+  if (!$('mlist').hidden) { if (e.code === 'Escape') closeList(); return; }       // P7
   const k = KEY[e.code];
   if (k) {
     e.preventDefault(); start();
@@ -3000,7 +3322,7 @@ window.addEventListener('keyup', e => {
 });
 function act(a) {
   if (a === 'RESET') return reset();
-  if (a === 'NIGHT') return setNight(!night);
+  if (a === 'NIGHT') { setNight(!night); if (night && !P.lights) msg('It is dark: turn on your headlights (H)', 4); return; }   // P7: say so
   if (a === 'SCEN') { $('scen').hidden = false; return; }
   if (a === 'SCEN1') { $('scen').hidden = true; SCENARIO = 'lot'; return reset(); }
   if (a === 'SCEN2') { $('scen').hidden = true; SCENARIO = 'lotback'; return reset(); }
@@ -3008,7 +3330,7 @@ function act(a) {
   if (a === 'SCEN4') { $('scen').hidden = true; SCENARIO = 'country'; return reset(); }   // P7g
   if (a.startsWith('MIR_')) return checkMirror(a.slice(4));
   if (a === 'HOLD') { holdOn = !holdOn; P.hold = 0; $('holdBtn').textContent = holdOn ? 'SPEED HOLD ON' : 'SPEED HOLD OFF'; return; }
-  if (a === 'RAIN') { rain = !rain; applySky(); return; }
+  if (a === 'RAIN') { rain = !rain; applySky(); if (rain && !P.wiper) msg('It is raining: turn on your wipers (F)', 4); return; }   // P7: say so
   if (a === 'HOOD') { const L = [0, 25, 50, 75, 90]; carCfg.hoodPct = L[(L.indexOf(carCfg.hoodPct) + 1) % L.length]; $('hoodSel').value = carCfg.hoodPct; buildCar(); return; }
   if (a === 'TRANS') {
     if (Math.abs(P.v) > 0.1) return msg('Stop the car first', 2);
@@ -3017,18 +3339,24 @@ function act(a) {
   start();
   if (a === 'SIGL') P.signal = P.signal < 0 ? 0 : -1;
   else if (a === 'SIGR') P.signal = P.signal > 0 ? 0 : 1;
-  else if (a === 'LOOKL') P.look = P.look === 1 ? 2 : 1;          // tap again for a shoulder check
-  else if (a === 'LOOKR') P.look = P.look === -1 ? -2 : -1;
+  // P7: LOOK once = glance at that side mirror (counts as checking it); again = shoulder check over that shoulder
+  else if (a === 'LOOKL') { if (P.look === 1) P.look = 2; else { P.look = 1; mirrorFlash.left = now; P.chkL = true; msg('Left mirror. Tap LOOK LEFT again for a shoulder check', 1.5); } }
+  else if (a === 'LOOKR') { if (P.look === -1) P.look = -2; else { P.look = -1; mirrorFlash.right = now; P.chkR = true; msg('Right mirror. Tap LOOK RIGHT again for a shoulder check', 1.5); } }
   else if (a === 'LOOKC') P.look = 0;
   else if (a === 'SHOULDER') P.look = P.gear === 'R' ? (P.look > 0 ? 2 : -2) : (P.look < 0 ? -2 : 2);   // P5: backing up straight = look over your right shoulder (MPI handbook)
   else if (a === 'WIPER') P.wiper = (P.wiper + 1) % 4;
   else if (a === 'LIGHTS') { P.lights = !P.lights; applySky(); }
+  else if (a === 'BEAMS') { P.beam = BEAMS[(BEAMS.indexOf(P.beam) + 1) % 3]; updateBeams(true); msg({ low: 'Low beams', high: 'High beams', auto: 'Auto high beams: they dim for other cars' }[P.beam], 1.5); }
   else if (a === 'G_UP') shiftStep(-1);
   else if (a === 'G_DOWN') shiftStep(1);
   else if (a.startsWith('G_')) shift(a.slice(2));
 }
-document.querySelectorAll('[data-a]').forEach(b => b.addEventListener('click', () => { act(b.dataset.a); b.blur(); }));
+// P7 (QA ui #1): controls react on pointerdown, so a second finger works while one holds BRAKE or GAS
+document.querySelectorAll('[data-a]').forEach(b => b.addEventListener(b.closest('#controls') ? 'pointerdown' : 'click', () => { act(b.dataset.a); b.blur(); }));
 $('scenClose').addEventListener('click', () => { $('scen').hidden = true; });
+// P7: the mistakes list
+$('mistBtn').addEventListener('click', e => { openList(); e.currentTarget.blur(); });
+$('mlistClose').addEventListener('click', closeList);
 // P4: car size and seat height
 $('carSize').addEventListener('change', e => { carCfg.size = e.target.value; buildCar(); e.target.blur(); });
 $('seatSel').addEventListener('change', e => { carCfg.seat = e.target.value; buildCar(); e.target.blur(); });
@@ -3045,8 +3373,8 @@ $('hoodSel').addEventListener('change', e => { carCfg.hoodPct = +e.target.value;
   });
   el.addEventListener('pointerup', e => { if (drag && Math.hypot(e.clientX - drag[0], e.clientY - drag[1]) < 6) checkMirror('rear'); drag = null; });
   el.addEventListener('pointercancel', () => { drag = null; });
-  $('mirrorLeft').addEventListener('click', () => checkMirror('left'));
-  $('mirrorRight').addEventListener('click', () => checkMirror('right'));
+  $('mirrorLeft').addEventListener('pointerdown', () => checkMirror('left'));
+  $('mirrorRight').addEventListener('pointerdown', () => checkMirror('right'));
 }
 // P3: the GOAL message goes away on the first click, tap or key anywhere
 window.addEventListener('pointerdown', () => { $('goal').hidden = true; }, true);
@@ -3085,10 +3413,10 @@ const clutchEl = $('clutchBtn');
 clutchEl.addEventListener('pointerdown', e => { start(); clutchEl.setPointerCapture(e.pointerId); P.clutch = true; });
 const clutchUp = () => { P.clutch = false; };
 clutchEl.addEventListener('pointerup', clutchUp); clutchEl.addEventListener('pointercancel', clutchUp);
-document.querySelectorAll('#shifter [data-g]').forEach(b => b.addEventListener('click', () => { start(); shift(b.dataset.g); }));
+document.querySelectorAll('#shifter [data-g]').forEach(b => b.addEventListener('pointerdown', () => { start(); shift(b.dataset.g); }));
 // signal stalk: push up = right, push down = left (tap the same half again to cancel)
-$('sigStalk').addEventListener('click', e => { const r = e.currentTarget.getBoundingClientRect(); act(e.clientY < r.top + r.height / 2 ? 'SIGR' : 'SIGL'); });
-$('wiperStalk').addEventListener('click', () => act('WIPER'));
+$('sigStalk').addEventListener('pointerdown', e => { const r = e.currentTarget.getBoundingClientRect(); act(e.clientY < r.top + r.height / 2 ? 'SIGR' : 'SIGL'); });
+$('wiperStalk').addEventListener('pointerdown', () => act('WIPER'));
 document.addEventListener('contextmenu', e => { if (e.target.closest('#controls')) e.preventDefault(); });
 
 reset();
@@ -3098,4 +3426,6 @@ resize();
 requestAnimationFrame(frame);
 window.ROAD = { gapTooSmall, lotCar, get WALK() { return WALK; }, PARKED, LOT, B, checkMirror, shift, get keyClutch() { return keyClutch; }, set keyClutch(v) { keyClutch = v; }, P, get AI() { return AI; }, get PEDS() { return PEDS; }, NODES, act, buildPath, blockReason, LINE, CAR_HALF, start: () => start(),
   SIG, RB, SIG_NODE, RB_NODE, lightFor, sigPhase, rbBlocked, ringVehicles, spawnCar, removeCar, pedBlocks, spawnPed, oncomingFor, redRightBlocked, pathPos, legAng, angOf, wrap2,
-  get now() { return now; }, get SCENARIO() { return SCENARIO; }, get STOPS_TO_FINISH() { return planTotal(); }, testFail: (t, w) => fail(t, w), get HOME() { return { x: homeX(), z: B, a: HOME_A, b: HOME_B }; }, makePlan, onRoad, reset };   // for testing
+  get now() { return now; }, get SCENARIO() { return SCENARIO; }, get STOPS_TO_FINISH() { return planTotal(); }, testFail: (t, w) => fail(t, w), get HOME() { return { x: homeX(), z: B, a: HOME_A, b: HOME_B }; }, makePlan, onRoad, reset,
+  mistake, putBack, openList, closeList, finish, get MISTAKES() { return MISTAKES; }, get SAFE() { return SAFE; }, checkRules, stepIntersections, stepLot, set ROAD_NIGHT(v) { setNight(v); },
+  playerSees, steerGain, get spawnLog() { return spawnLog; }, set spawnLog(v) { spawnLog = v; }, nodeAt, stepLotTraffic, beamCars, get carGeom() { const z = CARS[carCfg.size] || CARS.medium; return { wb: z.wb, rb: z.half - z.rearOH, half: z.half }; }, get highOn() { return highOn; }, _headlight: headlight, _scene: scene, _THREE: THREE, _rig: rig, findNext };   // for testing

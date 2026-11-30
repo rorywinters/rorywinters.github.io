@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- ROAD READY - PROGRAM 6 (P6: traffic lights at the centre corner, a roundabout on the east street, pull-forward parking lot start; P5: parking lot start, real-looking mirrors you tap to check, A-pillars to the dash corners; P4: dash panel on the right: GPS, limit, speed; lowered wheel with BRAKE and GAS in its gaps; seat, hood, car size; curbs; interior; mirror aim) -->
+<!-- ROAD READY - PROGRAM 7 (P7: mistakes cost 1 point each and the drive goes on; small -1 above the wheel, MISTAKES list with RESTART, score on the finish card, session resets at -100 points; P6: traffic lights at the centre corner, a roundabout on the east street, pull-forward parking lot start; P5: parking lot start, real-looking mirrors you tap to check, A-pillars to the dash corners; P4: dash panel on the right: GPS, limit, speed; lowered wheel with BRAKE and GAS in its gaps; seat, hood, car size; curbs; interior; mirror aim) -->
 <!-- P7c: a divided highway crosses the town: the east and west streets go UNDER it (bridge, piers, 4.2 m clearance), the centre street goes OVER it on a ramp and bridge -->
 <!-- ROAD READY - PROGRAM 6 (P7e: PRACTICE LOT with pylon drills and PARKING SKILLS, see practicelot.js; P6: traffic lights at the centre corner, a roundabout on the east street, pull-forward parking lot start; P5: parking lot start, real-looking mirrors you tap to check, A-pillars to the dash corners; P4: dash panel on the right: GPS, limit, speed; lowered wheel with BRAKE and GAS in its gaps; seat, hood, car size; curbs; interior; mirror aim) -->
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -10,7 +10,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Road Ready (P6) · Winters Innovative Solutions</title>
+<title>Road Ready (P7) · Winters Innovative Solutions</title>
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; height: 100%; overflow: hidden; background: #111; color: #eee;
@@ -61,7 +61,10 @@
     border-radius: 4px; text-align: center; font-weight: 800; padding: 2px 0; pointer-events: none; }
   #dashLights { position: absolute; left: calc(50% - 118px); bottom: 204px; font-size: 13px; font-weight: 800; color: #24324a;
     background: #15171a; border-radius: 6px; padding: 3px 6px; pointer-events: none; }
-  #dashLights.lit { color: #4da3ff; text-shadow: 0 0 6px #4da3ff; }
+  #dashLights.lit { color: #3dff5a; text-shadow: 0 0 6px #3dff5a; }
+  #dashHigh { font-size: 10px; font-weight: 800; color: #24324a; white-space: nowrap; }
+  #dashHigh.lit { color: #4da3ff; text-shadow: 0 0 6px #4da3ff; }
+  #dashLamps { display: flex; flex-direction: column; gap: 2px; background: #15171a; border-radius: 6px; padding: 3px 5px; }
   kbd { font: 700 10px system-ui, sans-serif; background: rgba(255,255,255,.18); border-radius: 3px; padding: 0 4px; margin-left: 3px; }
   #limitBox small { display: block; font-size: 8px; letter-spacing: 0; }
   #limitBox b { font-size: 22px; line-height: 1; }
@@ -76,10 +79,11 @@
   #mirrorRear::before { content: ''; position: absolute; left: 50%; top: -62px; width: 12px; height: 56px; transform: translateX(-50%); background: #1b1c1f; border-radius: 4px; }
   /* side mirrors: body-coloured housings */
   #mirrorLeft, #mirrorRight { border: 7px solid #3d4f6b; }
-  #mirrorLeft { top: 36%; right: 8%; width: 24vw; height: 15vw; border-radius: 30px 14px 14px 30px; }
-  #mirrorRight { top: 36%; left: 8%; width: 24vw; height: 15vw; border-radius: 14px 30px 30px 14px; }
-  #mirrorLeft.ahead { left: 1.2%; right: auto; top: 44%; width: 16vw; height: 8.5vw; max-width: 220px; max-height: 118px; }
-  #mirrorRight.ahead { right: 1.2%; left: auto; top: 44%; width: 16vw; height: 8.5vw; max-width: 220px; max-height: 118px; }
+  /* P7: a mirror glance (LOOK once) puts that side mirror in the middle of the screen */
+  #mirrorLeft { top: 36%; left: 50%; transform: translateX(-50%); width: 24vw; height: 15vw; border-radius: 30px 14px 14px 30px; }
+  #mirrorRight { top: 36%; left: 50%; transform: translateX(-50%); width: 24vw; height: 15vw; border-radius: 14px 30px 30px 14px; }
+  #mirrorLeft.ahead { left: 1.2%; right: auto; transform: none; top: 44%; width: 16vw; height: 8.5vw; max-width: 220px; max-height: 118px; }
+  #mirrorRight.ahead { right: 1.2%; left: auto; transform: none; top: 44%; width: 16vw; height: 8.5vw; max-width: 220px; max-height: 118px; }
   .mirror.chk { border-color: #ffd84a !important; box-shadow: 0 0 16px #ffd84a; }
   @media (max-height: 520px) { #mirrorLeft.ahead, #mirrorRight.ahead { top: 23%; } #mirrorRear { top: 60px; } }
   /* controls */
@@ -150,7 +154,7 @@
   #rightPad { right: auto; left: calc(var(--cx) + 180px); bottom: 6px; }
   #shifter button { padding: 2px 0; font-size: 14px; }
   #sigStalk { left: calc(var(--cx) - 240px); bottom: 70px; }
-  #wiperStalk { left: calc(var(--cx) + 240px); bottom: 150px; }
+  #wiperStalk { left: calc(var(--cx) + 240px); bottom: 166px; }   /* build 13: above the taller dash (two lamp lines) */
   #dashPanel { position: absolute; left: calc(var(--cx) + 240px); bottom: 6px; width: 260px; background: #111317; border: 2px solid #2a2d33;
     border-radius: 12px; padding: 6px 8px; pointer-events: none; }
   #dashRow { display: flex; align-items: center; gap: 6px; margin-bottom: 5px; }
@@ -160,7 +164,8 @@
   #gearShow { font-size: 18px; min-width: 22px; text-align: center; }
   #limitBox { position: static; margin-left: auto; width: 50px; }
   #limitBox b { font-size: 18px; }
-  #dashLights { position: static; font-size: 10px; text-align: center; line-height: 1.1; color: #4a5568; }
+  #dashLights { position: static; font-size: 10px; text-align: center; line-height: 1.1; white-space: nowrap; padding: 0; background: none; color: #4a5568; }
+  #dashHigh { color: #4a5568; }
   #dashRow { gap: 5px; }
   #gps { position: static; transform: none; width: auto; height: auto; padding: 4px 8px; }
   @media (max-width: 1000px) {
@@ -169,32 +174,70 @@
     #dashRow { gap: 2px; } #dashRow .dashSig { font-size: 14px; }
     #speed { font-size: 22px; } #speedBox { width: 40px; } #gearShow { font-size: 15px; min-width: 14px; }
     #sigStalk { left: calc(var(--cx) - 226px); }
-    #wiperStalk { left: auto; right: 4px; bottom: 156px; }
+    #wiperStalk { left: auto; right: 4px; bottom: 166px; }
     #top { gap: 4px; }
     #top button, #top select { font-size: 11px; padding: 5px 7px; }
     #setBtn { font-size: 13px !important; }
     #limitBox { width: 40px; } #limitBox small { font-size: 6.5px; } #limitBox b { font-size: 15px; }
-    #dashLights { font-size: 7.5px; padding: 2px 3px; }
+    #dashLights, #dashHigh { font-size: 7.5px; } #dashLamps { padding: 2px 3px; }
+    #ptsChip { font-size: 12px; padding: 3px 7px; } #mistBtn { font-size: 11px !important; padding: 5px 7px !important; }
   }
   @media (max-width: 800px) { #setBtn .lbl { display: none; } }
+  @media (max-width: 1000px) { #lightsBtn .hd { display: none; } }
   /* UI-1: small landscape phones (iPhone SE 667x375): signal stalk above the LOOK buttons, slimmer dash */
   @media (max-width: 700px) and (orientation: landscape) {
     #controls { --cx: min(50%, calc(100% - 400px)); }
     #sigStalk { left: 12px; bottom: 118px; }
     #dashPanel { width: 164px; }
     #speedBox { width: 34px; } #speed { font-size: 20px; }
+    #wiperStalk { bottom: 178px; }
+    #dashRow { gap: 1px; } #dashLights, #dashHigh { font-size: 6.5px; } #dashLamps { padding: 1px 2px; }
   }
   @media (orientation: portrait) { #controls { --cx: 50%; } }
   /* UI-1: landscape phones: side mirrors a little higher and shorter, wiper stalk shorter, so the stalk never sits on the right mirror */
   @media (max-height: 520px) {
     #mirrorLeft.ahead, #mirrorRight.ahead { top: 20% !important; height: 7.5vw; }
-    #wiperStalk { height: 70px; } #wiperStalk .arm { top: 24px; } #wiperStalk .tip { top: 2px; } #wiperStalk .hint { top: 42px !important; }
+    #wiperStalk { height: 64px; } #wiperStalk .arm { top: 22px; } #wiperStalk .tip { top: 2px; } #wiperStalk .hint { top: 38px !important; }
   }
   /* overlays */
   #msg { position: fixed; top: 30%; left: 50%; transform: translateX(-50%); background: rgba(20,60,110,.9); padding: 8px 16px;
     border-radius: 8px; font-weight: 800; z-index: 4; }
-  #msg[hidden], #fail[hidden], #done[hidden], #goal[hidden], #scen[hidden] { display: none; }
+  #msg[hidden], #fail[hidden], #done[hidden], #goal[hidden], #scen[hidden], #warn[hidden], #mlist[hidden], .mlist[hidden] { display: none; }
+  /* P7: points chip, mistakes button, red warning banner, the mistakes list */
+  /* build 13: Points chip + MISTAKES in one row at the top right (the MAP panel opens below it, the instructor bubble sits under it) */
+  #score { position: fixed; top: 6px; right: 8px; z-index: 3; display: flex; flex-direction: row; align-items: center; gap: 6px; }
+  #ptsChip { background: rgba(40,44,50,.9); border: 2px solid #4dff66; color: #b8ffc2; border-radius: 8px; padding: 4px 10px; font-weight: 800;
+    font-size: 15px; white-space: nowrap; text-shadow: 0 1px 2px #000; pointer-events: none; }
+  #ptsChip.neg { border-color: #e33; color: #ff8a8a; }
+  #mistBtn { font-size: 13px; padding: 6px 9px; background: rgba(40,44,50,.85); white-space: nowrap; }
+  /* P7: a small '-1' just above the steering wheel for about a second */
+  #warn { position: fixed; left: 50%; bottom: 158px; transform: translateX(-50%); z-index: 4; pointer-events: none; text-align: center;
+    animation: warnFade 1.2s ease-out forwards; text-shadow: 0 1px 3px #000; }
+  #warn b { display: block; color: #ff5a5a; font-size: 26px; line-height: 1; }
+  #warn span { display: block; color: #ffb0b0; font-size: 10px; font-weight: 700; white-space: nowrap; }
+  #warn { display: none !important; }   /* build 13: build 10 feedback only (the small -1 above the wheel + instructor bubble), never the red banner */
+  @keyframes warnFade { 0% { opacity: 0; transform: translate(-50%, 6px); } 12% { opacity: 1; transform: translate(-50%, 0); } 70% { opacity: 1; } 100% { opacity: 0; } }
+  .card { max-height: calc(100% - 4px); overflow-y: auto; }
+  .mlist { list-style: none; margin: 10px 0; padding: 0; text-align: left; max-height: 42vh; overflow-y: auto; font-size: 13px;
+    background: #1f2226; border-radius: 8px; }
+  .mlist li { padding: 6px 10px; border-bottom: 1px solid #383c42; }
+  .mlist li:last-child { border-bottom: 0; }
+  .mlist li.none { color: #aaa; }
+  .mlist .mt { color: #aaa; font-variant-numeric: tabular-nums; }
+  .mlist b { color: #ff8a8a; }
+  .mlist .mw { color: #9cc9ff; font-size: 11px; white-space: nowrap; }
+  .mlist .my { color: #ccc; font-size: 12px; margin-top: 2px; }
+  #mlist .card { border: 3px solid #e3a33a; }
+  #mlist h2 { color: #ffc65e; margin: 0 0 4px; }
+  #mlist .btns, #fail .btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  #mlist #mlistClose { background: #4b4f55; }
+  #doneScore { font-weight: 800; color: #4dff66; }
+  #doneScore.neg { color: #ff8a8a; }
   .over { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 6; padding: 12px; overflow-y: auto; }
+  /* build 13: landscape phones: the instructor bubble goes under the rear-view mirror, left of the right side mirror */
+  @media (max-height: 520px) { #rrTip { top: 118px !important; right: calc(1.2% + 16vw + 10px) !important; max-width: 230px !important; font-size: 11px !important; padding: 5px 8px 6px !important; } }
+  /* build 13: on laptops, while the MAP panel is open the instructor bubble moves under the rear-view mirror so it never covers the map */
+  @media (min-height: 521px) and (min-width: 701px) { #rrMap:not([hidden]) ~ #rrTip { top: 168px !important; right: auto !important; left: 58%; transform: translateX(-50%); } }
   .card { background: #2b2e33; border-radius: 12px; padding: 18px 20px; width: min(480px, 100%); text-align: center; box-shadow: 0 4px 24px rgba(0,0,0,.6); }
   #fail .card { border: 3px solid #e33; }
   #fail h2 { color: #ff6a6a; margin: 0 0 8px; }
@@ -261,9 +304,10 @@
 
 <!-- UI-1: one-row top bar (the most-used buttons); the rest are in the SETTINGS panel below. routemap.js adds MAP before RESET. -->
 <div id="top">
-  <span class="title">ROAD READY</span>
+  <span class="title">ROAD READY P7</span>
   <button data-a="SCEN">SCENARIO</button>
-  <button data-a="LIGHTS" id="lightsBtn">HEADLIGHTS <kbd>H</kbd></button>
+  <button data-a="LIGHTS" id="lightsBtn"><span class="hd">HEAD</span>LIGHTS <kbd>H</kbd></button>
+  <button data-a="BEAMS" id="beamBtn" title="Headlight beams: LOW, HIGH, or AUTO (dims for other cars). Key B">LOW BEAMS</button>
   <button data-a="RESET">RESET</button>
   <button id="setBtn" type="button" aria-expanded="false" aria-controls="setPanel" title="Settings: speed hold, night, rain, automatic or manual, car size, seat, see-through car, help">&#9881;<span class="lbl"> SETTINGS</span></button>
 </div>
@@ -278,8 +322,9 @@
   <label>Seat <select id="seatSel" title="Seat height"><option value="low">Seat low</option><option value="normal" selected>Seat normal</option><option value="high">Seat high</option></select></label>
   <label>See-through car <select id="hoodSel" title="See-through car body (hood and back of the car): helps you judge the stop line and see behind you while you learn"><option value="0">Car body solid (0%)</option><option value="25">Car body 25% see-through</option><option value="50">Car body 50% see-through</option><option value="75" selected>Car body 75% see-through</option><option value="90">Car body 90% see-through</option></select></label>
   <div class="help">
+    <b>Points:</b> each mistake costs 1 point and you keep driving (MISTAKES shows the list). At &minus;100 the drive starts over.<br>
     <b>Shifting out of Park:</b> hold BRAKE and tap D. <span class="mouse">With a mouse: hold <kbd>S</kbd> on the keyboard (brake) and click D, or press <kbd>G</kbd>.</span><br>
-    <span class="keys"><b>Keys:</b> W A S D drive &middot; arrows look (&darr; = shoulder check) &middot; hold S + P R N G = gears &middot; Q / E signals &middot; H headlights &middot; F wipers &middot; M Z X mirrors &middot; V map</span>
+    <span class="keys"><b>Keys:</b> W A S D drive &middot; arrows look (&darr; = shoulder check) &middot; hold S + P R N G = gears &middot; Q / E signals &middot; H headlights &middot; B high / low / auto beams &middot; F wipers &middot; M Z X mirrors &middot; V map</span>
   </div>
   <a href="../road-ready-four-way-stops/">How to use it</a>
 </div>
@@ -291,9 +336,9 @@
 
 <div id="controls">
   <div id="leftPad">
-    <button id="lookL" data-a="LOOKL" title="Look left. Tap again for a shoulder check">LOOK LEFT<br><kbd>&larr;</kbd></button>
+    <button id="lookL" data-a="LOOKL" title="Tap once: glance at the left mirror. Tap again: shoulder check over your left shoulder">LOOK LEFT<br><kbd>&larr;</kbd></button>
     <button id="lookC" data-a="LOOKC" title="Look ahead">AHEAD<br><kbd>&uarr;</kbd></button>
-    <button id="lookR" data-a="LOOKR" title="Look right. Tap again for a shoulder check">LOOK RIGHT<br><kbd>&rarr;</kbd></button>
+    <button id="lookR" data-a="LOOKR" title="Tap once: glance at the right mirror. Tap again: shoulder check over your right shoulder">LOOK RIGHT<br><kbd>&rarr;</kbd></button>
     <button id="clutchBtn" hidden title="Clutch">CLUTCH <kbd>C</kbd></button>
   </div>
   <div class="stalk" id="sigStalk" data-s="0" title="Signal: top half = right, bottom half = left (Q / E)">
@@ -324,7 +369,7 @@
       <div id="gearShow">P</div>
       <span class="dashSig" id="dashR">&#9654;</span>
       <div id="limitBox"><small>MAXIMUM</small><b id="limit">50</b><small>km/h</small></div>
-      <div id="dashLights">&#9681;<br>LIGHTS</div>
+      <div id="dashLamps"><div id="dashLights">&#9681; LIGHTS</div><div id="dashHigh" title="High beams on">&#8801;D HIGH</div></div>
     </div>
     <div id="gps"><div id="gpsArrow">&uarr;</div><div id="gpsText">Follow the road</div><div id="gpsDist"></div>
       <div id="gpsBarWrap"><div id="gpsBar"></div></div><div id="gpsCount"></div></div>
@@ -343,11 +388,15 @@
   <p class="small">Not turning? Check that your phone's rotation lock is off.</p>
 </div></div>
 
+<div id="score"><div id="ptsChip">Points: 0</div><button id="mistBtn" title="See the list of your mistakes">MISTAKES (0)</button></div>
 <div id="msg" hidden></div>
+<div id="warn" hidden><b>&minus;1</b><span id="warnTitle"></span></div>
 <div id="goal"><b>GOAL</b><br><span id="goalText"></span>
-  <small>Tap a mirror to check it (M rear-view, Z left, X right).<br>Hold BRAKE and tap D to shift out of Park (with a mouse: hold S and click D), drag the wheel to steer, slide GAS up to go, hold BRAKE to stop.<br>Keyboard: W A S D drive &middot; arrows look (&darr; = shoulder check) &middot; gears P R N G 1 2 3 4 &middot; C clutch &middot; Q / E signals &middot; H headlights &middot; F wipers<br>MAP (or V) shows a route map: the next turn and the places still to visit.<br>Tip: press Ctrl and + to make the instruments bigger, Ctrl and &minus; to make them smaller (Ctrl 0 resets).</small></div>
-<div class="over" id="fail" hidden><div class="card"><h2 id="failTitle"></h2><p id="failWhy"></p><button data-a="RESET">RESET</button></div></div>
-<div class="over" id="done" hidden><div class="card"><h2>Drive complete!</h2><p id="doneText"></p><button data-a="RESET">DRIVE AGAIN</button></div></div>
+  <small>Tap a mirror to check it (M rear-view, Z left, X right). Tap LOOK LEFT / LOOK RIGHT once for that mirror, twice for a shoulder check.<br>Hold BRAKE and tap D to shift out of Park (with a mouse: hold S and click D), drag the wheel to steer, slide GAS up to go, hold BRAKE to stop.<br>Each mistake costs 1 point and you keep driving (tap MISTAKES to see them). At &minus;100 points the drive starts over.<br>Keyboard: W A S D drive &middot; &larr; &rarr; look (once = mirror, twice = shoulder check; &darr; = shoulder check) &middot; gears P R N G 1 2 3 4 &middot; C clutch &middot; Q / E signals &middot; H headlights &middot; B high / low / auto beams &middot; F wipers<br>MAP (or V) shows a route map: the next turn and the places still to visit.<br>Tip: press Ctrl and + to make the instruments bigger, Ctrl and &minus; to make them smaller (Ctrl 0 resets).</small></div>
+<div class="over" id="fail" hidden><div class="card"><h2 id="failTitle"></h2><p id="failWhy"></p><ol class="mlist" id="failList"></ol><button data-a="RESET">RESTART</button></div></div>
+<div class="over" id="done" hidden><div class="card"><h2>Drive complete!</h2><p id="doneText"></p><p id="doneScore"></p><ol class="mlist" id="doneList" hidden></ol><button data-a="RESET">DRIVE AGAIN</button></div></div>
+<div class="over" id="mlist" hidden><div class="card"><h2>Mistakes</h2><p id="mlistSum" style="margin:0"></p><ol class="mlist" id="mlistOl"></ol>
+  <div class="btns"><button data-a="RESET">RESTART</button><button id="mlistClose">CLOSE</button></div></div></div>
 <div class="over" id="scen" hidden><div class="card">
   <div class="scenHd"><h2>Scenario</h2><button id="scenClose" type="button">Close &#10005;</button></div>
   <button class="item" data-a="SCEN1"><b>1 &middot; Parking lot (drive forward out), then intersections</b><span>Pull forward out of a stall, leave the lot, merge into traffic, then 8 intersections: four-way stops, a traffic light and a roundabout.</span></button>
@@ -365,9 +414,9 @@
   <button class="item soon"><b>Highway: merging and passing</b><span>Coming later</span></button>
 </div></div>
 
-<script type="module" src="sim.js?v=20261130b12"></script>
-<script src="routemap.js?v=4" defer></script>
-<script>window.RR_BUILD = '20261130-12';</script>
+<script type="module" src="sim.js?v=20261130b13"></script>
+<script src="routemap.js?v=5" defer></script>
+<script>window.RR_BUILD = '20261130-13';</script>
 <script src="buildcheck.js?v=2"></script>
 <script>
 // UI-1: SETTINGS panel (open/close) and tap outside the SCENARIO card to close it. Layout only; sim.js wires the buttons inside.
