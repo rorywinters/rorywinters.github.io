@@ -26,6 +26,8 @@ export const MPI = {
 export const RULES = {
   FOLLOW_S: 3,             // seconds: closer than this for 3 s = FOLLOWING TOO CLOSE (MPI recommends 4)
   SIGNAL_M: 250,           // metres with a signal on and no turn = SIGNAL LEFT ON
+  SIG_CANCEL_DEG: 60,      // build 37: degrees turned the signalled way before the signal can cancel itself
+  SIG_STEADY_S: 1,         // build 37: ... and seconds riding straight after it
   HEAD_S: 10,              // seconds before a turn that a head check counts
   CENTRE_D: 0.45,          // metres right of the centre line: closer = ON THE CENTRE LINE
   RIGHT_PART: 0.62,        // fraction of the lane: further right than this for 6 s = LANE POSITION
@@ -168,15 +170,21 @@ export function rules(dt) {
       if (!(t >= R.nodeT - RULES.HEAD_S)) sim.mistake('NO HEAD CHECK', 'Before you turn ' + (right ? 'right' : 'left') + ', do a head check over your ' + (right ? 'right' : 'left') + ' shoulder (LOOK ' + (right ? 'RIGHT' : 'LEFT') + ' twice) for a cyclist or car in your blind spot. On a bike, mirrors are small and shake.');
     }
   }
-  // signals don't cancel themselves on a motorcycle
-  if (P.signal !== R.sigOn) { R.sigOn = P.signal; R.sigH = P.h; R.sigDist = 0; R.sigTurned = false; R.steadyT = 0; }
+  // build 37 (Rory): the signal SELF-CANCELS after a turn, like the car's: once the bike has turned SIG_CANCEL_DEG or more
+  // the way it signalled and the heading has been steady for SIG_STEADY_S, it switches off. A lane change (small
+  // heading change) doesn't cancel it: cancel that one by hand, or it's SIGNAL LEFT ON after SIGNAL_M metres.
+  if (P.signal !== R.sigOn) { R.sigOn = P.signal; R.sigH = P.h; R.sigDist = 0; R.sigTurned = false; R.steadyT = 0; R.sigBest = 0; }
   if (P.signal) {
     R.sigDist += v * dt;
+    const turned = -Math.sign(P.signal) * wrapA(P.h - R.sigH);          // + = turned the way the signal points (right turn: heading goes down)
+    R.sigBest = Math.max(R.sigBest || 0, turned);
     if (Math.abs(wrapA(P.h - R.sigH)) > 1.0) R.sigTurned = true;
-    if (R.sigTurned && !P.inNode) { R.steadyT = Math.abs(P.yawRate || 0) < 0.06 && v > 3 ? R.steadyT + dt : 0; }
-    if ((R.sigTurned && R.steadyT > 3) || (!R.sigTurned && R.sigDist > RULES.SIGNAL_M)) {
-      sim.mistake('SIGNAL LEFT ON', 'Motorcycle signals don’t turn off by themselves. Cancel the signal (tap it again) when your turn or lane change is done, or drivers will think you’re about to turn.');
-      R.sigH = P.h; R.sigDist = 0; R.sigTurned = false; R.steadyT = 0;
+    if (R.sigTurned) R.steadyT = Math.abs(P.yawRate || 0) < 0.06 && v > 1 ? R.steadyT + dt : 0;
+    if (R.sigBest > RULES.SIG_CANCEL_DEG * DEG && R.steadyT > RULES.SIG_STEADY_S) {
+      P.signal = 0; R.sigOn = 0; if (V.log) V.log.push({ t: now, ev: 'signal-cancel' });
+    } else if ((R.sigTurned && R.steadyT > 3) || (!R.sigTurned && R.sigDist > RULES.SIGNAL_M)) {
+      sim.mistake('SIGNAL LEFT ON', 'Cancel the signal (tap it again) when your lane change is done, or drivers will think you’re about to turn. It only switches itself off after a turn.');
+      R.sigH = P.h; R.sigDist = 0; R.sigTurned = false; R.steadyT = 0; R.sigBest = 0;
     }
   }
   // no lane splitting; following distance

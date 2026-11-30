@@ -32,16 +32,16 @@ async function boot() {
   }
   const V = window.RR_VEHICLE;
   const src = (re) => { const s = scripts.find(q => q.getAttribute('src') && re.test(q.getAttribute('src'))); return s ? s.getAttribute('src') : null; };
-  const ui = await import('./moto/ui.js?v=1');
+  const ui = await import('./moto/ui.js?v=2');
   ui.adapt();
   for (const s of scripts) if (!s.src && !s.type && !/RR_BUILD/.test(s.textContent)) { const n = document.createElement('script'); n.textContent = s.textContent; document.body.append(n); }
   // build 36: Road Ready's tilt + vibration (build 35): shared modules and the Road Ready glue (SETTINGS > TILT TO DRIVE)
   await addScript('/assets/tilt.js?v=1'); await addScript('/assets/haptics.js?v=1');
   await addScript(MAIN + (src(/^tiltdrive\.js/) || 'tiltdrive.js?v=1'));
-  const phys = await import('./moto/physics.js?v=1');
-  await import('./moto/view.js?v=1');
-  await import('./moto/rules.js?v=1');
-  await import('./moto/drills.js?v=1');
+  const phys = await import('./moto/physics.js?v=2');
+  await import('./moto/view.js?v=2');
+  await import('./moto/rules.js?v=2');
+  await import('./moto/drills.js?v=2');
   V.onReset = (P) => { phys.onReset(P); P.hlWarned = false; P.shLT = P.shRT = -99; if (V.onRulesReset) V.onRulesReset(); };
   V.ready = (sim) => { V.readyRules(sim); ui.wire(); };
   const simSrc = src(/^sim\.js/) || 'sim.js?v=0';

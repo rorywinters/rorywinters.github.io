@@ -150,15 +150,42 @@ function carRingShown(sim) {
   const lot = sim.scene.getObjectByName('practiceLot');
   return lot.children.some(o => o.visible && o.geometry && o.geometry.type === 'RingGeometry');
 }
+// build 37: the next two steps after the current gate (short: the words before the first ':' or '.')
+function short(t) { const m = String(t).match(/^[^:.]+/); return m ? m[0].trim() : t; }
+function upcoming() {
+  if (D.done) return [];
+  const out = [];
+  for (let k = D.seg, i = D.gate + 1; k < SEGS.length && out.length < 2; k++, i = 0) {
+    const S = SEGS[k];
+    for (; i < S.gates.length && out.length < 2; i++) out.push(short(S.gates[i][2]));
+    if (S.stop && out.length < 2 && k === D.seg && D.gate === S.gates.length - 1) out.push('Squeeze both brakes at the yellow line');
+  }
+  if (out.length < 2) out.push('Drills done');
+  return out.slice(0, 2);
+}
+function gpsLine(id, txt, px, col) {     // the same small line under the GPS that sim.js uses for 'Then:' (#gpsThen), plus #gpsAfter under it
+  let el = document.getElementById(id);
+  if (!el) { const g = document.getElementById('gps'); if (!g) return; el = document.createElement('div'); el.id = id; g.insertBefore(el, document.getElementById('gpsCount')); }
+  const css = 'order:2;width:100%;font-size:' + px + 'px;line-height:1.1;color:' + col + ';font-weight:600';
+  if (el.style.cssText !== css) el.style.cssText = css;
+  if (el.textContent !== txt) el.textContent = txt;
+}
 export function practiceHud() {
   const sim = V.sim;
-  if (sim.SCENARIO !== 'practice') return false;
+  if (sim.SCENARIO !== 'practice') { const a = document.getElementById('gpsAfter'); if (a && a.textContent) a.textContent = ''; return false; }   // build 37: clear our third line
   if (!D.active || carRingShown(sim)) begin();
   const P = sim.P, $ = (id) => document.getElementById(id);
   const S = SEGS[D.seg], g = S && S.gates[D.gate];
-  $('gpsArrow').textContent = D.done ? '✔' : '↑';
-  $('gpsText').textContent = D.done ? 'Drills done. RESET to go again.' : g ? g[2] : S && S.stop ? 'Squeeze both brakes at the yellow line. Stop in the box.' : '';
-  $('gpsDist').textContent = g ? Math.round(Math.hypot(P.x - g[0], P.z - g[1])) + ' m' : '';
+  // build 37 (Rory): GPS in three levels like a real one: this instruction big, 'Then: ...' smaller, 'After that: ...' smaller still
+  const up = upcoming(), arrow = D.done ? '✔' : '↑';
+  const nowTxt = D.done ? 'Drills done. RESET to go again.' : g ? g[2] : S && S.stop ? 'Squeeze both brakes at the yellow line. Stop in the box.' : '';
+  const dist = g ? Math.round(Math.hypot(P.x - g[0], P.z - g[1])) + ' m' : '';
+  const next = up[0] ? 'Then: ' + up[0] : '', then = up[1] ? 'After that: ' + up[1] : '';
+  if (typeof window.RR_GPS_SET === 'function') window.RR_GPS_SET({ now: nowTxt, next, then, dist, arrow });
+  else {
+    $('gpsArrow').textContent = arrow; $('gpsText').textContent = nowTxt; $('gpsDist').textContent = dist;
+    gpsLine('gpsThen', next, 9.5, '#b9cbe2'); gpsLine('gpsAfter', then, 8.5, '#8da3bf');
+  }
   $('gpsCount').textContent = 'Cone drills · ' + (S ? (D.seg + 1) + ' of ' + SEGS.length + ': ' + S.name : 'done');
   $('limit').textContent = 35;
   return true;

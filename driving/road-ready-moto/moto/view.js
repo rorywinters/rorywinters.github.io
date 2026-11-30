@@ -22,7 +22,21 @@ const MAT = {
   tyre: M(0x1c1c1c, { roughness: 0.95 }), glove: M(0x2a2a2e, { roughness: 0.9 }), grip: M(0x0e0e0f, { roughness: 1 }), seat: M(0x222326, { roughness: 0.95 }),
   jacket: M(0x2e3c55, { roughness: 0.85 }), helmet: M(0xf2f2f2, { roughness: 0.3, metalness: 0.1 }), visor: M(0x1d2a38, { roughness: 0.1, metalness: 0.6 }),
   glass: new THREE.MeshBasicMaterial({ color: 0xbfe3ff }), lamp: new THREE.MeshBasicMaterial({ color: 0xfff3c4 }),
+  // build 37: the headlight shell and the cluster box in front of you are see-through (like the car's hood), so the front tyre shows
+  shell: M(0x151618, { roughness: 0.8, transparent: true, opacity: 0.25, depthWrite: false }),
+  fender: M(0xb3261e, { roughness: 0.35, metalness: 0.3, transparent: true, opacity: 0.25, depthWrite: false }),
 };
+// build 37: how see-through the headlight is follows the car's 'Car body % see-through' setting (#hoodSel, 75 % to start;
+// the road test makes it solid, like the car). If the setting isn't there, 70 %.
+function seeThroughPct() { const e = document.getElementById('hoodSel'); const v = e ? +e.value : NaN; return isFinite(v) ? Math.max(0, Math.min(90, v)) : 70; }
+function applySeeThrough() {
+  const pct = seeThroughPct() / 100;
+  if (MAT.shell.userData.pct === pct) return;
+  MAT.shell.userData.pct = pct;
+  for (const m of [MAT.shell, MAT.fender]) { m.opacity = 1 - pct; m.transparent = pct > 0; m.depthWrite = pct === 0; m.needsUpdate = true; }
+  const c = FP.cluster && FP.cluster.material;       // the cluster screen stays a little readable (the big dash on the screen has the same numbers)
+  if (c) { c.opacity = Math.max(0.35, 1 - pct); c.transparent = pct > 0; c.depthWrite = pct === 0; c.needsUpdate = true; }
+}
 export const VIEW = { EYE: 1.42, EYE_Z: -0.12, BAR_Y: 1.0, BAR_Z: 0.5, HALF: 1.05, HW: 0.42, rollK: 0.55, level: false, chase: false };
 try { VIEW.level = localStorage.getItem('rrMotoLevel') === '1'; } catch (e) { /* private mode */ }
 
@@ -129,11 +143,11 @@ export function buildView(cabin, camera, cams) {
   }
   // instrument cluster and headlight shell
   const cl = new THREE.Mesh(new THREE.PlaneGeometry(0.2, 0.1), new THREE.MeshBasicMaterial({ map: CL.tex })); cl.position.set(0, VIEW.BAR_Y + 0.07, 0.05); cl.rotation.set(-0.5, Math.PI, 0); bars.add(cl); FP.cluster = cl;
-  const clb = bx(0.23, 0.12, 0.05, 0, VIEW.BAR_Y + 0.065, 0.075, MAT.black, bars); clb.rotation.x = -0.5;
-  const shellL = new THREE.Mesh(new THREE.SphereGeometry(0.13, 18, 12, 0, Math.PI * 2, 0, Math.PI / 2), MAT.black); shellL.rotation.x = Math.PI / 2; shellL.position.set(0, VIEW.BAR_Y - 0.12, 0.16); bars.add(shellL);
+  const clb = bx(0.23, 0.12, 0.05, 0, VIEW.BAR_Y + 0.065, 0.075, MAT.shell, bars); clb.rotation.x = -0.5;
+  const shellL = new THREE.Mesh(new THREE.SphereGeometry(0.13, 18, 12, 0, Math.PI * 2, 0, Math.PI / 2), MAT.shell); shellL.rotation.x = Math.PI / 2; shellL.position.set(0, VIEW.BAR_Y - 0.12, 0.16); bars.add(shellL);
   // forks, fender, front wheel
   for (const sx of [-1, 1]) cyl(0.028, 0.028, 0.85, sx * 0.11, 0.62, 0.22, MAT.chrome, bars, -0.42, 0, 10);
-  const fender = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.15, 24, 1, true, -0.2, 1.9), MAT.paint); fender.rotation.z = Math.PI / 2; fender.rotation.y = 0; fender.position.set(0, 0.33, 0.42); bars.add(fender);
+  const fender = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.15, 24, 1, true, -0.2, 1.9), MAT.fender);   // build 37: see-through, the tyre shows fender.rotation.z = Math.PI / 2; fender.rotation.y = 0; fender.position.set(0, 0.33, 0.42); bars.add(fender);
   FP.front = wheel(0.32, 0.12, bars, 0.42);
   // the chase-cam bike (hidden in the rider view)
   FP.bike = makeBikeMesh(); FP.bike.visible = false; cabin.add(FP.bike);
@@ -168,14 +182,18 @@ export function frame(dt) {
     cam.rotation.set(0.24, Math.PI + P.yaw, 0);      // (three.js: with the PI turn, a POSITIVE x looks down) down at the bike, so it sits above the controls
   } else {
     FP.lean.visible = true; FP.bike.visible = false;
-    const eye = VIEW.EYE;
-    cam.position.set(-Math.sin(lean) * eye, Math.cos(lean) * eye, VIEW.EYE_Z);
-    cam.rotation.set(0.05, Math.PI + P.yaw, VIEW.level ? 0 : -lean * VIEW.rollK);   // a little down: the bars, the cluster and the road
+    const eye = VIEW.EYE, TU = V.TUNE || {};
+    // build 37: the head (camera) follows the lean a little behind it, eased with dt, so the view never snaps
+    const tau = TU.CAM_ROLL_TAU ?? 0.25, k = tau > 0 ? 1 - Math.exp(-dt / tau) : 1;
+    VIEW.camLean = VIEW.camLean === undefined ? lean : VIEW.camLean + (lean - VIEW.camLean) * k;
+    const cl = VIEW.camLean;
+    cam.position.set(-Math.sin(cl) * eye, Math.cos(cl) * eye, VIEW.EYE_Z);
+    cam.rotation.set(TU.VIEW_PITCH ?? 0.05, Math.PI + P.yaw, VIEW.level ? 0 : -cl * (TU.CAM_ROLL_K ?? VIEW.rollK));   // a little down: the bars, the cluster and the road
   }
   // mirror cameras ride on the bars
   const c = FP.cams;
   if (c) { const yb = VIEW.BAR_Y + 0.26; for (const [cm, sx] of [[c.leftCam, 1], [c.rightCam, -1]]) { cm.position.set(sx * 0.36 * Math.cos(lean) - Math.sin(lean) * yb, Math.cos(lean) * yb + sx * 0.36 * Math.sin(lean), VIEW.BAR_Z + 0.07); cm.rotation.z = 0; } }
-  CL.t += dt; if (CL.t > 0.12) { CL.t = 0; drawCluster(P, sim); }
+  CL.t += dt; if (CL.t > 0.12) { CL.t = 0; drawCluster(P, sim); applySeeThrough(); }
 }
 export function setChase(on) { VIEW.chase = on === undefined ? !VIEW.chase : !!on; return VIEW.chase; }
 export function setLevel(on) { VIEW.level = on === undefined ? !VIEW.level : !!on; try { localStorage.setItem('rrMotoLevel', VIEW.level ? '1' : '0'); } catch (e) { /* */ } return VIEW.level; }

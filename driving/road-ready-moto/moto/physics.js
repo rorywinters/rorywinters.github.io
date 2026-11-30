@@ -22,8 +22,35 @@
 const V = window.RR_VEHICLE;
 const G = 9.81, WB = 1.45;
 const DEG = Math.PI / 180;
+// ==========================================================
+//  STEERING FEEL - TUNING (build moto-37, Rory: "too glitchy, the movements are
+//  too big and it reacts too fast, add smoothness"). Change the numbers here.
+//  Bigger *_W = quicker (snappier); smaller = smoother and slower.
+//  Rates are the most the bars / lean can change in one second.
+//  All of it uses dt (seconds), so it feels the same at any frame rate.
+//  Before build 37: bars 35 deg at 140 deg/s, lean 40 deg at 55 deg/s, keys ramped
+//  straight to full in 0.4 s (that was the jerky part).
+// ==========================================================
+export const TUNE = {
+  STEER_W: 4.2,          // how fast the A / D keys (and the LEAN pad / tilt) build up: about 1 s to full
+  STEER_W_BACK: 5.0,     // how fast the steering returns to centre when you let go: about 0.8 s
+  STEER_RATE: 1.4,       // fastest change of the steering input (full = 1) per second
+  MAX_BAR: 26,           // degrees: most the handlebars turn at walking speed (was 35)
+  BAR_RATE: 50,          // degrees per second the handlebars can turn (was 140)
+  LOW_SPEED_G: 0.45,     // handlebar turns between walking speed and 25 km/h never ask for more than this much sideways g (less lean; was 0.75)
+  MAX_LEAN: 26,          // degrees: most lean at full input at speed (was 40)
+  LEAN_RATE: 24,         // degrees per second the bike can roll into / out of a lean (was 55)
+  LEAN_TAU: 0.18,        // seconds: the lean eases toward what you ask for, then the bike stands itself up smoothly when you let go
+  COUNTER_MAX: 3,        // degrees: biggest counter-steer flick of the bars (was 6)
+  WOBBLE: 1.5,           // degrees: balance wobble below 5 km/h (was 4)
+  CAM_ROLL_TAU: 0.25,    // seconds: rider-view camera roll lags the lean this much (0 = locked to the bike)
+  CAM_ROLL_K: 0.45,      // how much of the lean the view rolls (0 = level horizon, 1 = full; was 0.55)
+  VIEW_PITCH: 0.09,      // radians the rider view looks down (was 0.05): a bit more of the bars, the front fender and the tyre
+  HEAD_GLANCE_S: 0.8,    // seconds: one LOOK tap (mirror glance) and the head comes back to the front by itself
+  HEAD_CHECK_S: 1.2,     // seconds: two quick taps (shoulder check) held this long, then the head comes back by itself
+};
 export const PHYS = {
-  WB, MAX_LEAN: 40 * DEG, LEAN_RATE: 55 * DEG, MAX_BAR: 35 * DEG, BAR_RATE: 140 * DEG,
+  WB, MAX_LEAN: TUNE.MAX_LEAN * DEG, LEAN_RATE: TUNE.LEAN_RATE * DEG, MAX_BAR: TUNE.MAX_BAR * DEG, BAR_RATE: TUNE.BAR_RATE * DEG,
   LOW: 12, HIGH: 25,                      // km/h: handlebars below LOW, lean above HIGH
   MU: 0.95, MU_GRAVEL: 0.58, MU_WET: 0.78, // grip (friction): dry pavement, gravel, wet (rain) multiplier
   FRONT: 5.6, REAR: 2.6,                   // m/s^2 with each brake fully on (about 70 / 30; both = about 0.84 g)
@@ -34,6 +61,20 @@ export const PHYS = {
 };
 const smooth = (x, a, b) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 const toward = (x, t, r) => (Math.abs(t - x) <= r ? t : x + Math.sign(t - x) * r);
+// build 37: critically damped spring (no overshoot, eases in AND out) with a top rate; small sub-steps so a slow frame can't jump
+function ease(P, key, target, dt) {
+  const back = Math.abs(target) < Math.abs(P[key] || 0) - 1e-3;
+  const w = back ? TUNE.STEER_W_BACK : TUNE.STEER_W, vk = key + 'V';
+  let x = P[key] || 0, xv = P[vk] || 0;
+  const n = Math.max(1, Math.ceil(dt / (1 / 120))), h = dt / n;
+  for (let i = 0; i < n; i++) {
+    xv += (w * w * (target - x) - 2 * w * xv) * h;
+    xv = Math.max(-TUNE.STEER_RATE, Math.min(TUNE.STEER_RATE, xv));
+    x += xv * h;
+  }
+  P[key] = Math.max(-1, Math.min(1, x)); P[vk] = xv;
+  return P[key];
+}
 
 // what is under the wheels: dry pavement, gravel (country gravel, gravel patches at corners), wet
 export function gripAt(P) {
@@ -60,6 +101,7 @@ function stall(P) {
 
 export function step(P, dt, inp) {
   const sim = V.sim;
+  if (V.headStep) V.headStep(P, dt);       // build 37: the head comes back to the front by itself after a LOOK (moto/ui.js)
   if (P.trans !== 'manual' && P.trans !== 'auto') P.trans = 'auto';
   // ---- a fall in progress: the bike slides down, then CRASH and back to a safe spot
   if (P.fallen) {
@@ -78,9 +120,9 @@ export function step(P, dt, inp) {
   const keyS = (P.keyR ? 1 : 0) - (P.keyL ? 1 : 0);
   const T = P.padDown ? null : (inp.tilt && inp.tilt.on ? inp.tilt : V.tiltInput ? V.tiltInput() : null);   // phones: TILT (Tilt.read() via tiltdrive.js when .on, or ui.js's fallback)
   P.tiltGas = T ? Math.max(0, T.fwd) : 0; P.tiltBrake = T ? Math.min(1, Math.max(0, -T.fwd) * 1.15) : 0;   // forward = throttle, back = both brakes (front 70 % of it)
-  if (T && !keyS) P.steerK = toward(P.steerK || 0, Math.max(-1, Math.min(1, T.steer)), 6 * dt);
-  else if (P.leanIn !== null && P.leanIn !== undefined) P.steerK = P.leanIn;
-  else P.steerK = toward(P.steerK || 0, keyS, (keyS ? 2.6 : 3.5) * dt);
+  // build 37: keys, LEAN pad and tilt all ease toward what you ask for (TUNE.STEER_*), no steps
+  const steerT = T && !keyS ? Math.max(-1, Math.min(1, T.steer)) : (P.leanIn !== null && P.leanIn !== undefined) ? P.leanIn : keyS;
+  ease(P, 'steerK', steerT, dt);
   const s = Math.max(-1, Math.min(1, P.steerK));
   const gas = Math.max(P.gas || 0, inp.gas ? 0.7 : 0, P.tiltGas);
   const front = Math.max(P.brake ? 1 : 0, P.fKey ? 1 : 0, inp.brake ? 0.75 : 0, P.fIn || 0, P.tiltBrake * 0.7);      // S / Space = both brakes, front a little gentler than a full grab; tilt back = both, blended
@@ -149,16 +191,18 @@ export function step(P, dt, inp) {
     return fall(P, 'CRASH', 'You grabbed the front brake with the handlebars turned at low speed, and the bike tipped over. At walking speed, straighten the bars before you brake, and use the rear brake.');
   // ---- steering: handlebars at low speed, lean at speed
   const a = smooth(kmh, PHYS.LOW, PHYS.HIGH);                           // 0 = handlebars, 1 = lean
-  const barMax = Math.min(PHYS.MAX_BAR, Math.atan(0.75 * G * WB / Math.max(0.01, v * v)));
+  const barMax = Math.min(PHYS.MAX_BAR, Math.atan(TUNE.LOW_SPEED_G * G * WB / Math.max(0.01, v * v)));
   const barLowT = s * barMax;
   P.barLow = toward(P.barLow || 0, barLowT, PHYS.BAR_RATE * dt);
   const yawLow = v * Math.tan(P.barLow) / WB;
   const leanEqLow = Math.atan(v * yawLow / G);
   const leanT = (1 - a) * leanEqLow + a * s * PHYS.MAX_LEAN;
   const before = P.lean || 0;
-  P.lean = toward(before, leanT, (PHYS.LEAN_RATE * (0.6 + 0.4 * a) + (1 - a) * 2) * dt);
+  const leanStep = (leanT - before) * (1 - Math.exp(-dt / TUNE.LEAN_TAU));                    // build 37: eased (no snap at the start or end) ...
+  const leanMax = (PHYS.LEAN_RATE * (0.6 + 0.4 * a) + (1 - a) * 2) * dt;                       // ... and never faster than LEAN_RATE
+  P.lean = before + Math.max(-leanMax, Math.min(leanMax, leanStep));
   // counter-steer: to start a lean to the right, the bars turn briefly LEFT (push the right grip)
-  const cs = -Math.max(-6 * DEG, Math.min(6 * DEG, (leanT - P.lean) * 0.5));
+  const cs = -Math.max(-TUNE.COUNTER_MAX * DEG, Math.min(TUNE.COUNTER_MAX * DEG, (leanT - P.lean) * 0.5));
   const steadyBar = Math.atan(WB * G * Math.tan(P.lean) / Math.max(1, v * v));
   P.bar = (1 - a) * P.barLow + a * (cs + steadyBar);
   P.counter = a > 0.5 && Math.abs(cs) > 1 * DEG && Math.sign(cs) !== Math.sign(leanT || 1) ? Math.sign(cs) : 0;
@@ -173,8 +217,8 @@ export function step(P, dt, inp) {
   if (k < 2 && (front + rear > 0 || P.v === 0)) { if (!P.footDown && P.v < 0.3) P.footDown = true; }
   if (k > 3.2 || (k > 0.8 && gas > 0.05 && front + rear === 0)) P.footDown = false;     // feet up as soon as you ride off
   P.wobT = (P.wobT || 0) + dt;
-  const wobAmp = k > 0.3 && k < 5 && !P.footDown ? (1 - k / 5) * 4 * DEG : 0;
-  P.wob = wobAmp * (Math.sin(P.wobT * 3.1) * 0.6 + Math.sin(P.wobT * 7.3 + 1) * 0.4);
+  const wobAmp = k > 0.3 && k < 5 && !P.footDown ? (1 - k / 5) * TUNE.WOBBLE * DEG : 0;
+  P.wob = wobAmp * (Math.sin(P.wobT * 2.1) * 0.7 + Math.sin(P.wobT * 3.7 + 1) * 0.3);      // build 37: smaller, slower sway
   if (P.footDown) P.lean = toward(P.lean, P.v < 0.05 ? -3 * DEG : 0, 30 * DEG * dt);   // stopped: leaning a little onto the left foot
   P.wheel = (P.bar || 0) / DEG;       // for the HUD (degrees of handlebar)
   // ---- log for tests
@@ -182,13 +226,13 @@ export function step(P, dt, inp) {
 }
 
 export function onReset(P) {
-  Object.assign(P, { lean: 0, bar: 0, barLow: 0, steerK: 0, leanIn: null, fallen: null, footDown: true, wob: 0, rBrake: false, fKey: false, rKey: false, fIn: 0, rIn: 0,
+  Object.assign(P, { lean: 0, bar: 0, barLow: 0, steerK: 0, steerKV: 0, leanIn: null, fallen: null, footDown: true, wob: 0, rBrake: false, fKey: false, rKey: false, fIn: 0, rIn: 0,
     skid: '', counter: 0, yawRate: 0, radius: Infinity, autoG: 1, decel: 0 });
   if (!P.trans || P.trans === 'auto') { P.trans = 'auto'; P.gear = 'D'; } else P.gear = 'N';
   P.belt = false;       // the helmet goes on first (K)
 }
 export function onPutBack(P) {
-  Object.assign(P, { lean: 0, bar: 0, barLow: 0, steerK: 0, fallen: null, footDown: true, skid: '', stalled: false });
+  Object.assign(P, { lean: 0, bar: 0, barLow: 0, steerK: 0, steerKV: 0, fallen: null, footDown: true, skid: '', stalled: false });
   if (P.trans === 'manual') P.gear = 'N';
 }
 
@@ -211,4 +255,4 @@ export function shiftStep(k) {       // sim.js: Page Up = -1 (up a gear), Page D
   shift(L[Math.max(0, Math.min(L.length - 1, i - k))]);
 }
 
-Object.assign(V, { step, onReset, onPutBack, shift, shiftStep, PHYS, gripAt });
+Object.assign(V, { step, onReset, onPutBack, shift, shiftStep, PHYS, TUNE, gripAt });

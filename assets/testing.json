@@ -1,5 +1,12 @@
 [
   {
+    "id": "moto-37",
+    "date": "Nov 30",
+    "title": "Motorcycle moto-37 — smoother steering, signals cancel, head checks return",
+    "url": "/driving/road-ready-moto/",
+    "note": "Steering builds up and returns gradually, less lean, bike stands up on its own. Signal turns off after a 60°+ turn. One tap = glance, two taps = shoulder check; head comes back by itself. Cone drills: 3-line GPS. Tuning numbers: TUNE block at top of moto/physics.js. Front tyre still hidden under the tank — needs a camera change (your call)."
+  },
+  {
     "id": "rr-garage-v1",
     "date": "Nov 30",
     "title": "NEW: Road Ready build 37 — Parking garage",

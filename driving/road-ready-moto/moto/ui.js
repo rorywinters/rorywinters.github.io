@@ -9,7 +9,7 @@
 //   * CLUTCH (C) and a gear lever 1-N-2-3-4-5 (or AUTOMATIC)
 //   * two symmetrical mirrors, no rear-view mirror, no wipers, no cruise
 //   * VISOR (Y) wipes rain off the visor; CHASE CAM (T); HORIZON tilts / level
-//   LOOK taps stay the same: 45 deg steps, twice = head (shoulder) check.
+//   LOOK taps: 45 deg steps, twice = head (shoulder) check; build 37: the head comes back to the front by itself.
 // ==========================================================
 const V = window.RR_VEHICLE;
 const $ = (id) => document.getElementById(id);
@@ -75,7 +75,7 @@ export function adapt() {
     const help = panel.querySelector('.help');
     if (help) help.innerHTML = '<b>Points:</b> each mistake costs 1 point and you keep riding (MISTAKES shows the list). At &minus;100 the ride starts over.<br>' +
       '<b>Steering:</b> below about 20 km/h you turn the handlebars; above it you <b>lean</b>. To lean right, the bike first steers a little left (counter-steering): the handlebars on the screen show it.<br>' +
-      '<span class="keys"><b>Keys:</b> A / D lean (or turn the bars when slow) &middot; W throttle &middot; S or Space both brakes &middot; F front brake &middot; V rear brake &middot; C clutch &middot; 1&ndash;5 and N gears (hold C), Page Up / Down &middot; &larr; &rarr; LOOK 45&deg; a tap (twice = head check) &middot; &uarr; look ahead &middot; &darr; look behind &middot; Z / X mirrors &middot; Q / E signals (they stay on: tap again to cancel) &middot; K helmet &middot; H headlight &middot; B high / low beam &middot; Y wipe the visor &middot; T chase cam</span>';
+      '<span class="keys"><b>Keys:</b> A / D lean (or turn the bars when slow) &middot; W throttle &middot; S or Space both brakes &middot; F front brake &middot; V rear brake &middot; C clutch &middot; 1&ndash;5 and N gears (hold C), Page Up / Down &middot; &larr; &rarr; LOOK: a tap = mirror glance, two quick taps = head check (the head comes back by itself) &middot; &uarr; look ahead &middot; &darr; look behind &middot; Z / X mirrors &middot; Q / E signals (they switch off after a turn; tap again to cancel after a lane change) &middot; K helmet &middot; H headlight &middot; B high / low beam &middot; Y wipe the visor &middot; T chase cam</span>';
   }
   // mirrors: tap Z / X; no rear-view mirror
   const mr = $('mirrorRear'); if (mr) mr.title = '';
@@ -101,8 +101,8 @@ export function adapt() {
     sh.title = 'Gear lever: manual 1-N-2-3-4-5 (hold the CLUTCH, then tap a gear; keys 1-5 and N), automatic D / N';
     sh.innerHTML = '<span id="shiftHint">hold <kbd>C</kbd><br>+ tap</span>' + ['5', '4', '3', '2', 'N', '1', 'D'].map(g => '<button data-mg="' + g + '">' + g + '</button>').join('');
   }
-  // signal stalk is the switch on the left grip: it stays on
-  const sig = $('sigStalk'); if (sig) { sig.title = 'Turn signal (left grip): top = right, bottom = left. It does NOT turn off by itself: tap again to cancel (Q / E)'; const sm = sig.querySelector('small'); if (sm) sm.textContent = 'SIGNAL'; }
+  // signal stalk is the switch on the left grip: build 37, it cancels itself after a turn (not after a lane change)
+  const sig = $('sigStalk'); if (sig) { sig.title = 'Turn signal (left grip): top = right, bottom = left. It switches off by itself after a turn; after a lane change, tap again to cancel (Q / E)'; const sm = sig.querySelector('small'); if (sm) sm.textContent = 'SIGNAL'; }
   // goal card and SCENARIO menu
   const goal = $('goal'); const small = goal && goal.querySelector('small');
   if (small) small.innerHTML = 'HELMET (K) and HEADLIGHT (H) before you ride. Tap a mirror to check it (Z left, X right). LOOK LEFT / LOOK RIGHT once for that mirror, twice for a head check: do one before every turn.<br>' +
@@ -216,6 +216,18 @@ export function wire() {
 }
 function updTiltBtn() { const b = $('tiltBtn'); if (b) { b.textContent = 'TILT CONTROL: ' + (tilt ? 'ON' : 'OFF'); b.classList.toggle('on', tilt); } }
 
+// ---------- build 37 (Rory): the head comes back to the front ON ITS OWN after a look ----------
+// sim.js still turns the head (act LOOKL / LOOKR / SHOULDER -> setLook -> P.lookDeg, eased into P.yaw in stepPlayer).
+// One tap = 45 deg glance at that mirror, back after TUNE.HEAD_GLANCE_S; two quick taps = 90 deg shoulder check,
+// held TUNE.HEAD_CHECK_S after the last tap, then back. Called from moto/physics.js step() every frame.
+V.headStep = (P, dt) => {
+  const sim = V.sim, T = V.TUNE || {};
+  if (!P.lookDeg) { P.lookT = null; return; }
+  if (P.lookT === null || P.lookT === undefined) P.lookT = sim.now;     // looked some other way (e.g. a touch button): time it from now
+  const hold = Math.abs(P.lookDeg) >= 90 ? (T.HEAD_CHECK_S ?? 1.2) : (T.HEAD_GLANCE_S ?? 0.8);
+  if (sim.now - P.lookT >= hold) { sim.setLook(0); P.lookT = null; }
+};
+
 // ---------- controls sim.js would treat as a car's ----------
 export function act(a) {
   const sim = V.sim, P = sim.P;
@@ -225,7 +237,8 @@ export function act(a) {
   if (a === 'MIR_left' || a === 'MIR_right') { P.rearT = sim.now; P.chkRear = true; return false; }   // a side mirror counts as 'checked your mirror' (curb start)
   if (a === 'CRUISE') { sim.msg('No cruise control on this bike', 1.5); return true; }
   if (a === 'LOOKC' && !P.lookDeg) { sim.msg('Looking ahead', 0.8); return true; }
-  if (a === 'LOOKL' || a === 'LOOKR') { const d = (P.lookDeg || 0) + (a === 'LOOKL' ? 45 : -45); if (Math.abs(d) === 45) { P.rearT = sim.now; P.chkRear = true; } return false; }
+  if (a === 'LOOKL' || a === 'LOOKR') { const d = (P.lookDeg || 0) + (a === 'LOOKL' ? 45 : -45); if (Math.abs(d) === 45) { P.rearT = sim.now; P.chkRear = true; } P.lookT = sim.now; return false; }   // build 37: lookT starts the auto-return timer
+  if (a === 'SHOULDER') { P.lookT = sim.now; return false; }
   if (a === 'TRANS') {
     if (Math.abs(P.v) > 0.1) { sim.msg('Stop the bike first', 2); return true; }
     P.trans = P.trans === 'manual' ? 'auto' : 'manual'; P.gear = P.trans === 'manual' ? 'N' : 'D'; P.stalled = false;
