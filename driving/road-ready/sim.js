@@ -1954,7 +1954,7 @@ const LOT_FWD_START = { x: MY_STALL, z: ROW_S, h: Math.PI };   // P6: backed int
 // build curb: 'curb' = parked at the right-hand curb of the start street (south street, west block), facing east.
 // z is worked out from the car width in resetPlayer() so the right side sits 25 cm from the curb (on the road).
 const CURB_START = { x: -38, z: B + 3.9, h: Math.PI / 2 }, CURB_GAP = 7.5, CURB_PARK_Z = B + 4.15;
-const BELT_COUNTS = ['curb'];      // build curb: NO SEATBELT is only a mistake in these scenarios for now (Rory decides the rest)
+const BELT_COUNTS = ['curb'];      // build curb: (kept for testing) — build 28: Rory: the seatbelt must be worn in ALL situations
 // 'lot' = pull forward out of a parking spot, then the town (default); 'lotback' = back out of the spot (harder), then the town; 'stops' = the town only
 let SCENARIO = 'lot';
 { // build curb: ?course= in the page link opens that course (a lesson page links straight to its course)
@@ -1966,7 +1966,7 @@ function resetPlayer() {
   Object.assign(P, {
     visSig: false, visRb: false, sigPrev: null, ambD: 0, ambV: 0, entryLight: null, ltChecked: false, rbStopT: 0, rbSigT: -99,
     x: S0.x, z: S0.z, h: S0.h, lot: SCENARIO !== 'stops' && SCENARIO !== 'curb', lotFwd: SCENARIO === 'lot', chkRear: false, chkShoulder: false, chkL: false, chkR: false, revStarted: false,
-    revBlind: 0, backedOut: false, exStop: false, exL: false, exR: false, onWalk: false, entered: false, exitSig: 0, mergeAt: -99, v: 0, wheel: 0, gas: 0, brake: false, signal: 0, look: 0, lookDeg: 0, yaw: 0,
+    revBlind: 0, backedOut: false, exStop: false, exL: false, exR: false, onWalk: false, entered: false, exitSig: 0, mergeAt: -99, v: 0, wheel: 0, gas: 0, brake: false, signal: 0, look: 0, lookDeg: 0, yaw: 0, cruise: 0,
     node: null, s: 999, stoppedAtLine: false, arr: null, arrEff: null, lookedL: false, lookedR: false,
     inNode: null, entryH: 0, signalAtLine: 0, gps: null, gpsFor: null, stops: 0, overSpeedT: 0, okT: 0,
     t: 0, done: false, failed: false, keyL: false, keyR: false, dragging: false, stoppedOverLine: false,
@@ -2728,7 +2728,7 @@ let LEVEL = (() => {
   return 'learner';
 })();
 const roadTest = () => LEVEL === 'roadtest';
-const beltCounts = () => BELT_COUNTS.includes(SCENARIO) || roadTest();
+const beltCounts = () => true;     // build 28 (Rory): "Seatbelt should be worn in all situations": NO SEATBELT counts in every course and difficulty
 function speedOver() { return Math.round(Math.abs(P.v) * 3.6) - (P.spLimit || 999); }
 function isSerious(title) {
   if (SPEED_TITLES.includes(title)) return speedOver() >= SERIOUS_SPEED_OVER;
@@ -2939,6 +2939,10 @@ function stepPlayer(dt) {
   else if (gasOn) { P.hold = 0; P.wasGas = true; }
   else if (P.wasGas) { P.wasGas = false; if (P.v > 4) P.hold = P.v; }
   if (P.hold && !gasOn) acc = Math.max(-1.5, Math.min(2, (P.hold - P.v) * 1.5));
+  // build 28 (Rory): CRUISE: set it once you're up to speed; the car keeps that speed. Gas to go faster (back to the set speed when you let go).
+  // Any brake (or a stall, Park, Neutral, Reverse) turns cruise OFF.
+  if (P.cruise && (brake || P.stalled || !fwdGear)) { P.cruise = 0; msg('Cruise off', 1.2); }
+  if (P.cruise && !gasOn) acc = Math.max(-1.5, Math.min(2, (P.cruise - P.v) * 1.5));
   if (brake) acc = -Math.sign(P.v) * 7.5 * crGrip();   // P7g: less grip on gravel
   if (!man && g === 'P') acc = -Math.sign(P.v) * 8;     // park holds the car
   const nv = P.v + acc * dt;
@@ -3810,7 +3814,8 @@ function hud() {
   wheelEl.style.transform = 'rotate(' + P.wheel + 'deg)';
   $('speed').textContent = Math.round(Math.abs(P.v) * 3.6);
   $('gearShow').textContent = P.stalled ? 'STALL' : P.gear;
-  $('holdShow').hidden = !P.hold; $('holdShow').textContent = 'HOLD ' + Math.round(P.hold * 3.6);
+  $('holdShow').hidden = !P.hold && !P.cruise; $('holdShow').textContent = P.cruise ? 'CRUISE ' + Math.round(P.cruise * 3.6) : 'HOLD ' + Math.round(P.hold * 3.6);
+  { const cb = $('cruiseBtn'); if (cb) { cb.classList.toggle('on', !!P.cruise); cb.setAttribute('aria-pressed', String(!!P.cruise)); } }
   document.querySelectorAll('#shifter [data-g]').forEach(b => { b.hidden = !(P.trans === 'manual' ? MAN_GEARS : AUTO_GEARS).includes(b.dataset.g); b.classList.toggle('on', b.dataset.g === P.gear); b.style.order = (P.trans === 'manual' ? MAN_GEARS : AUTO_GEARS).indexOf(b.dataset.g); });
   $('clutchBtn').hidden = P.trans !== 'manual';
   $('clutchBtn').classList.toggle('on', P.clutch || keyClutch);
@@ -3976,7 +3981,7 @@ function start() { if (MPH && MPH.lobby) return; if (!started) { started = true;
 // P2: arrows drive the car; W A S D move your head
 const KEY = { KeyW: 'gas', KeyS: 'brake', Space: 'brake', KeyA: 'left', KeyD: 'right' };   // P3: W A S D drive
 const ACT_KEY = { ArrowUp: 'LOOKC', ArrowLeft: 'LOOKL', ArrowRight: 'LOOKR', ArrowDown: 'SHOULDER',   // P3: arrows = head
-  KeyQ: 'SIGL', KeyE: 'SIGR', KeyF: 'WIPER', KeyH: 'LIGHTS', KeyB: 'BEAMS', KeyK: 'BELT', KeyM: 'MIR_rear', KeyZ: 'MIR_left', KeyX: 'MIR_right',
+  KeyQ: 'SIGL', KeyE: 'SIGR', KeyF: 'WIPER', KeyH: 'LIGHTS', KeyB: 'BEAMS', KeyK: 'BELT', KeyJ: 'CRUISE', KeyM: 'MIR_rear', KeyZ: 'MIR_left', KeyX: 'MIR_right',
   KeyP: 'G_P', KeyR: 'G_R', KeyN: 'G_N', KeyG: 'G_D', Digit1: 'G_1', Digit2: 'G_2', Digit3: 'G_3', Digit4: 'G_4',
   Numpad1: 'G_1', Numpad2: 'G_2', Numpad3: 'G_3', Numpad4: 'G_4', PageUp: 'G_UP', PageDown: 'G_DOWN' };
 window.addEventListener('keydown', e => {
@@ -4010,6 +4015,12 @@ function act(a) {
   if (a === 'SCEN3') { $('scen').hidden = true; SCENARIO = 'stops'; return reset(); }
   if (a === 'SCEN4') { $('scen').hidden = true; SCENARIO = 'country'; return reset(); }   // P7g
   if (a.startsWith('MIR_')) return checkMirror(a.slice(4));
+  if (a === 'CRUISE') {      // build 28: set / cancel cruise control
+    if (P.cruise) { P.cruise = 0; msg('Cruise off', 1.2); }
+    else if (P.v * 3.6 >= 30 && P.gear !== 'R' && P.gear !== 'P' && P.gear !== 'N') { P.cruise = Math.round(P.v * 3.6) / 3.6; msg('Cruise set at ' + Math.round(P.cruise * 3.6) + ' km/h. Brake to turn it off.', 2); }
+    else msg('Get up to speed first (30 km/h or more), then set the cruise', 2);
+    return;
+  }
   if (a === 'HOLD') { holdOn = !holdOn; P.hold = 0; $('holdBtn').textContent = holdOn ? 'SPEED HOLD ON' : 'SPEED HOLD OFF'; return; }
   if (a === 'RAIN') { rain = !rain; applySky(); if (rain && !P.wiper) msg('It is raining: turn on your wipers (F)', 4); return; }   // P7: say so
   if (a === 'HOOD' && roadTest()) return msg('Road test: the car body stays solid', 1.5);   // build diff
