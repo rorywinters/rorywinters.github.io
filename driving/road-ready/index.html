@@ -40,6 +40,24 @@
   #setPanel select { font: inherit; font-size: 13px; font-weight: 700; color: #fff; background: #3a3f46; border: 0; border-radius: 8px; padding: 6px; max-width: 70%; }
   #setPanel .help { font-size: 12px; line-height: 1.45; color: #cfd8e3; border-top: 1px solid #3a4b63; padding-top: 6px; white-space: normal; }
   #setPanel a { color: #9cc9ff; font-size: 13px; }
+  /* build 18: SETTINGS > CLASS: classmates' ghost cars (ghosts.js) */
+  #classBtn .cs { font-weight: 800; color: #ffd84a; }
+  #classBox { display: flex; flex-direction: column; gap: 6px; background: #1d2530; border: 1px solid #3a4b63; border-radius: 8px; padding: 7px 8px; }
+  #classBox[hidden] { display: none; }
+  #classBox .cbRow { display: flex; gap: 8px; flex-wrap: wrap; }
+  #classBox .cbRow label { justify-content: flex-start; }
+  #classBox input[type=text] { font: inherit; font-size: 15px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: #fff; background: #3a3f46;
+    border: 1px solid #56606c; border-radius: 6px; padding: 4px 6px; width: 64px; user-select: text; -webkit-user-select: text; }
+  #classBox input#classCode { width: 72px; }
+  #classBox label.chk { justify-content: flex-start; font-weight: 600; font-size: 12px; }
+  #classBox #classJoin { background: #1a9a3a; } #classBox #classLeave { background: #8c1e1e; }
+  #classBox button[hidden] { display: none; }
+  #classStatus { font-size: 12px; color: #cfd8e3; white-space: normal; }
+  #classStatus.ok { color: #7fe08a; } #classStatus.bad { color: #ffb0a0; }
+  #classBox .note { font-size: 11px; color: #9fb8d8; line-height: 1.35; white-space: normal; }
+  #classToast { position: fixed; top: 46px; left: 50%; transform: translateX(-50%); z-index: 26; max-width: min(520px, calc(100vw - 24px)); background: rgba(40,30,20,.95);
+    border: 2px solid #e3a33a; color: #ffe2b0; border-radius: 8px; padding: 7px 12px; font-size: 13px; font-weight: 700; text-align: center; pointer-events: none; }
+  #classToast[hidden] { display: none; }
   @media (hover: none) and (pointer: coarse) { kbd, #setPanel .help .mouse, #setPanel .help .keys, #shiftHint { display: none !important; } }
   #shiftHint { font-size: 9px; line-height: 1.15; color: #ffd84a; text-align: center; padding: 1px 0 3px; white-space: nowrap; }
   #shiftHint kbd { margin: 0; font-size: 9px; }
@@ -323,6 +341,15 @@
   <label>Car size <select id="carSize" title="Car size"><option value="small">Small car</option><option value="medium" selected>Medium car</option><option value="large">Large (SUV)</option></select></label>
   <label>Seat <select id="seatSel" title="Seat height"><option value="low">Seat low</option><option value="normal" selected>Seat normal</option><option value="high">Seat high</option></select></label>
   <label>See-through car <select id="hoodSel" title="See-through car body (hood and back of the car): helps you judge the stop line and see behind you while you learn"><option value="0">Car body solid (0%)</option><option value="25">Car body 25% see-through</option><option value="50">Car body 50% see-through</option><option value="75" selected>Car body 75% see-through</option><option value="90">Car body 90% see-through</option></select></label>
+  <div class="row"><button id="classBtn" type="button" title="See your classmates driving: see-through cars with a coloured arrow and their initials. Off until you join a class code.">&#128101; CLASS <span class="cs" id="classState">OFF</span></button></div>
+  <div id="classBox" hidden>
+    <div class="cbRow"><label>Initials <input type="text" id="classIni" maxlength="3" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC" title="2 or 3 letters. Initials only, never your full name."></label>
+      <label>Class code <input type="text" id="classCode" maxlength="4" inputmode="numeric" autocomplete="off" placeholder="1234" title="The 4-digit code your teacher writes on the board"></label></div>
+    <label class="chk"><input type="checkbox" id="classLocal"> Test on one computer (tabs of this browser)</label>
+    <div class="row"><button id="classJoin" type="button">JOIN</button><button id="classLeave" type="button" hidden>LEAVE</button></div>
+    <div id="classStatus">Off. Classmates are not shown.</div>
+    <div class="note">Classmates in the same place as you show as see-through cars with an arrow and their initials (also on the MAP). They are ghosts: they can't hit you, don't count for right-of-way and never cost points.</div>
+  </div>
   <div class="help">
     <b>Points:</b> each mistake costs 1 point and you keep driving (MISTAKES shows the list). At &minus;100 the drive starts over.<br>
     <b>Shifting out of Park:</b> hold BRAKE and tap D. <span class="mouse">With a mouse: hold <kbd>S</kbd> on the keyboard (brake) and click D, or press <kbd>G</kbd>.</span><br>
@@ -417,9 +444,10 @@
   <button class="item soon"><b>Highway: merging and passing</b><span>Coming later</span></button>
 </div></div>
 
-<script type="module" src="sim.js?v=20261130b18"></script>
-<script src="routemap.js?v=5" defer></script>
-<script>window.RR_BUILD = '20261130-18';</script>
+<script type="module" src="sim.js?v=20261130b19"></script>
+<script type="module" src="ghosts.js?v=1"></script>
+<script src="routemap.js?v=6" defer></script>
+<script>window.RR_BUILD = '20261130-19';</script>
 <script src="buildcheck.js?v=2"></script>
 <script>
 // UI-1: SETTINGS panel (open/close) and tap outside the SCENARIO card to close it. Layout only; sim.js wires the buttons inside.

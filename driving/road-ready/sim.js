@@ -1635,6 +1635,11 @@ function crMap(g, side) {
   g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(pad * 0.5, side - prof * 0.95, side - pad, prof * 0.9);
   g.strokeStyle = '#e8eef6'; g.lineWidth = 2; g.beginPath(); for (let s = 0; s <= CR.L; s += 10) { const y = py - crH(s) * sc; s ? g.lineTo(px(s), y) : g.moveTo(px(s), y); } g.stroke();
   g.fillStyle = '#4da3ff'; g.beginPath(); g.arc(px(Math.max(0, Math.min(CR.L, CRK.ps))), py - crH(CRK.ps) * sc, 5, 0, 7); g.fill();
+  if (window.RR_GHOSTS) for (const gh of window.RR_GHOSTS.list()) {     // build 18: classmates (ghost cars) as dots with initials
+    const q = crProj(gh.x, gh.z), [x, y] = at(q.s, q.d), r = Math.max(4, side * 0.011);
+    g.fillStyle = gh.css; g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.stroke();
+    g.fillStyle = '#fff'; g.font = '800 ' + Math.round(Math.max(10, side * 0.026)) + 'px system-ui,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'bottom'; g.fillText(gh.ini, x, y - r - 1);
+  }
   g.fillStyle = '#cfd8e3'; g.font = '600 ' + Math.round(side * 0.026) + 'px system-ui,sans-serif'; g.textAlign = 'left'; g.fillText('Hills (side view): yellow on the map = no passing', pad * 0.6, side - prof * 0.82);
   return true;
 }
@@ -3353,6 +3358,7 @@ function frame(t) {
   renderer.setScissorTest(false);
   renderer.setViewport(0, 0, w, h);
   cabin.visible = true; myBody.visible = false;
+  if (window.RR_GHOST_TICK) { try { window.RR_GHOST_TICK(dt); } catch (e) { /* classmates' ghost cars must never stop the sim */ } }   // build 18: ghosts.js
   renderer.render(scene, camera);
   // mirrors
   renderer.setScissorTest(true);
@@ -3377,6 +3383,7 @@ const ACT_KEY = { ArrowUp: 'LOOKC', ArrowLeft: 'LOOKL', ArrowRight: 'LOOKR', Arr
   Numpad1: 'G_1', Numpad2: 'G_2', Numpad3: 'G_3', Numpad4: 'G_4', PageUp: 'G_UP', PageDown: 'G_DOWN' };
 window.addEventListener('keydown', e => {
   if (e.ctrlKey || e.altKey || e.metaKey) return;
+  if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;     // build 18: typing initials / the class code does not drive
   if (!$('scen').hidden) { if (e.code === 'Escape') $('scen').hidden = true; return; }
   if (!$('mlist').hidden) { if (e.code === 'Escape') closeList(); return; }       // P7
   const k = KEY[e.code];
@@ -3503,4 +3510,6 @@ window.ROAD = { gapTooSmall, lotCar, get WALK() { return WALK; }, PARKED, LOT, B
   SIG, RB, SIG_NODE, RB_NODE, lightFor, sigPhase, rbBlocked, ringVehicles, spawnCar, removeCar, pedBlocks, spawnPed, oncomingFor, redRightBlocked, pathPos, legAng, angOf, wrap2,
   get now() { return now; }, get SCENARIO() { return SCENARIO; }, get STOPS_TO_FINISH() { return planTotal(); }, testFail: (t, w) => fail(t, w), get HOME() { return { x: homeX(), z: B, a: HOME_A, b: HOME_B }; }, makePlan, onRoad, reset,
   mistake, putBack, openList, closeList, finish, get MISTAKES() { return MISTAKES; }, get SAFE() { return SAFE; }, checkRules, stepIntersections, stepLot, set ROAD_NIGHT(v) { setNight(v); },
-  playerSees, steerGain, get spawnLog() { return spawnLog; }, set spawnLog(v) { spawnLog = v; }, nodeAt, stepLotTraffic, beamCars, get carGeom() { const z = CARS[carCfg.size] || CARS.medium; return { wb: z.wb, rb: z.half - z.rearOH, half: z.half }; }, get highOn() { return highOn; }, _headlight: headlight, _scene: scene, _THREE: THREE, _rig: rig, findNext, RB_NODES, get rbLeft() { return P.rbLeft || []; } };   // for testing (P7b: RB_NODES, rbLeft = roundabouts the plan still has to visit)
+  playerSees, steerGain, get spawnLog() { return spawnLog; }, set spawnLog(v) { spawnLog = v; }, nodeAt, stepLotTraffic, beamCars, get carGeom() { const z = CARS[carCfg.size] || CARS.medium; return { wb: z.wb, rb: z.half - z.rearOH, half: z.half }; }, get highOn() { return highOn; }, _headlight: headlight, _scene: scene, _THREE: THREE, _rig: rig, carMesh, rrPose, MAT, get camera() { return camera; }, get keyBrake() { return keyBrake; },
+  get AREA() { return SCENARIO === 'country' || P.x > 3000 ? 'c' : PRACTICE.active ? 'p' : 't'; },   /* build 18: which world you are in (ghosts.js shows only classmates in the same one) */
+  findNext, RB_NODES, get rbLeft() { return P.rbLeft || []; } };   // for testing (P7b: RB_NODES, rbLeft = roundabouts the plan still has to visit)

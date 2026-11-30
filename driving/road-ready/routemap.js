@@ -1,5 +1,5 @@
 // ==========================================================
-//  ROAD READY - ROUTE MAP - V2
+//  ROAD READY - ROUTE MAP - V2 (build 18: classmates' ghost cars as dots with initials)
 //  V2 (build 10): draws the WHOLE planned route (sim.js plans it at the start) as a
 //  yellow line with little direction arrows, from START, through every turn, back to
 //  the start (chequered FINISH). The MAP shows what is left of it from your car.
@@ -382,6 +382,16 @@
     const ai = R.AI || [];
     g.fillStyle = '#e8e8e8';
     for (const c of ai) if (c && typeof c.x === 'number' && typeof c.z === 'number') { g.beginPath(); g.arc(X(c.x), Z(c.z), Math.max(2, 1.6 * s + 1), 0, 7); g.fill(); }
+    // build 18: classmates (ghost cars, ghosts.js): coloured dots with their initials
+    if (window.RR_GHOSTS) {
+      const gr = Math.max(4, sym * 0.5);
+      g.font = '800 ' + Math.max(10, Math.round(sym * 0.85)) + 'px system-ui,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'bottom';
+      for (const gh of window.RR_GHOSTS.list()) {
+        const gx = X(gh.x), gz = Z(gh.z);
+        g.fillStyle = gh.css; g.strokeStyle = '#111'; g.lineWidth = 1.5; g.beginPath(); g.arc(gx, gz, gr, 0, 7); g.fill(); g.stroke();
+        g.lineWidth = 3; g.strokeStyle = '#111'; g.strokeText(gh.ini, gx, gz - gr - 1); g.fillStyle = '#fff'; g.fillText(gh.ini, gx, gz - gr - 1);
+      }
+    }
     // you: an arrow pointing the way the car faces
     const px = X(P.x), pz = Z(P.z), fx = Math.sin(P.h), fz = Math.cos(P.h), sz = Math.max(8, sym * 1.25);
     const rx = -fz, rz = fx;
