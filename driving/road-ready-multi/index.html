@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- ROAD READY MULTIPLAYER M1: up to 4 drivers (lobby + PeerJS / BroadcastChannel in multi.js + net.js). Copied from ROAD READY - PROGRAM 6 (P6: traffic lights at the centre corner, a roundabout on the east street, pull-forward parking lot start; P5: parking lot start, real-looking mirrors you tap to check, A-pillars to the dash corners; P4: dash panel on the right: GPS, limit, speed; lowered wheel with BRAKE and GAS in its gaps; seat, hood, car size; curbs; interior; mirror aim) -->
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Road Ready Multiplayer · Winters Innovative Solutions</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #111; color: #eee;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; user-select: none; -webkit-user-select: none; }
+  #view { position: fixed; inset: 0; }
+  #view canvas { display: block; width: 100%; height: 100%; }
+  button { font: inherit; font-weight: 700; border: 0; border-radius: 8px; color: #fff; background: #4b4f55;
+    padding: 8px 10px; cursor: pointer; touch-action: none; }
+  /* top bar */
+  #top { position: fixed; top: 6px; left: 8px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; max-width: 56%; z-index: 3; }
+  #top .title { font-weight: 800; letter-spacing: 1px; text-shadow: 0 1px 3px #000; margin-right: 4px; }
+  #top a { color: #9cc9ff; font-size: 13px; text-shadow: 0 1px 3px #000; }
+  #top button { font-size: 13px; padding: 6px 9px; background: rgba(40,44,50,.85); }
+  /* GPS */
+  /* P3: GPS screen on the dash, seen through the top of the steering wheel */
+  #gps { position: absolute; left: 50%; bottom: 92px; transform: translateX(-50%); width: 212px; height: 84px;
+    background: #0d2240; border: 2px solid #2a4f80; border-radius: 10px; padding: 3px 26px; display: flex; flex-wrap: wrap;
+    justify-content: center; align-items: center; align-content: center; column-gap: 6px; pointer-events: none; text-align: center; }
+  #gpsArrow { order: 0; font-size: 24px; line-height: 1; color: #9fd0ff; }
+  #gpsDist { order: 1; font-size: 17px; font-weight: 800; color: #fff; }
+  #gpsText { order: 2; width: 100%; font-weight: 800; font-size: 11px; line-height: 1.15; }
+  #gpsBarWrap { order: 3; width: 100%; margin-top: 2px; height: 6px; background: #22344d; border-radius: 3px; overflow: hidden; }
+  #gpsBar { height: 100%; width: 0; background: linear-gradient(90deg, #3dff5a, #ffd21a 70%, #ff4a3d); }
+  #gpsCount { order: 4; width: 100%; font-size: 10px; color: #9fb8d8; }
+  #limitBox { position: absolute; left: calc(50% - 176px); bottom: 196px; width: 46px; background: #fff; color: #111; border: 3px solid #111;
+    border-radius: 4px; text-align: center; font-weight: 800; padding: 2px 0; pointer-events: none; }
+  #dashLights { position: absolute; left: calc(50% - 118px); bottom: 204px; font-size: 13px; font-weight: 800; color: #24324a;
+    background: #15171a; border-radius: 6px; padding: 3px 6px; pointer-events: none; }
+  #dashLights.lit { color: #4da3ff; text-shadow: 0 0 6px #4da3ff; }
+  kbd { font: 700 10px system-ui, sans-serif; background: rgba(255,255,255,.18); border-radius: 3px; padding: 0 4px; margin-left: 3px; }
+  #limitBox small { display: block; font-size: 8px; letter-spacing: .5px; }
+  #limitBox b { font-size: 22px; line-height: 1; }
+  #limitBox.school { background: #c8e81e; }
+  #limitBox.advis { background: #f5c400; }
+  /* mirrors */
+  .mirror { position: fixed; border: 4px solid #222; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.6); z-index: 2; cursor: pointer; }
+  .mirror[hidden] { display: none; }
+  /* P5: rear-view mirror hangs from the top of the windshield, a little right of you (the middle of the car) */
+  #mirrorRear { top: 62px; left: 58%; transform: translateX(-50%); width: 27vw; height: 7vw; max-width: 380px; max-height: 92px; min-height: 42px;
+    border: 6px solid #1b1c1f; border-radius: 18px; }
+  #mirrorRear::before { content: ''; position: absolute; left: 50%; top: -62px; width: 12px; height: 56px; transform: translateX(-50%); background: #1b1c1f; border-radius: 4px; }
+  /* side mirrors: body-coloured housings */
+  #mirrorLeft, #mirrorRight { border: 7px solid #3d4f6b; }
+  #mirrorLeft { top: 36%; right: 8%; width: 24vw; height: 15vw; border-radius: 30px 14px 14px 30px; }
+  #mirrorRight { top: 36%; left: 8%; width: 24vw; height: 15vw; border-radius: 14px 30px 30px 14px; }
+  #mirrorLeft.ahead { left: 1.2%; right: auto; top: 44%; width: 16vw; height: 8.5vw; max-width: 220px; max-height: 118px; }
+  #mirrorRight.ahead { right: 1.2%; left: auto; top: 44%; width: 16vw; height: 8.5vw; max-width: 220px; max-height: 118px; }
+  .mirror.chk { border-color: #ffd84a !important; box-shadow: 0 0 16px #ffd84a; }
+  @media (max-height: 520px) { #mirrorLeft.ahead, #mirrorRight.ahead { top: 23%; } #mirrorRear { top: 60px; } }
+  /* controls */
+  #controls { position: fixed; left: 0; right: 0; bottom: 0; height: 250px; z-index: 3; pointer-events: none; }
+  #controls > * { pointer-events: auto; }
+  #leftPad { position: absolute; left: 10px; bottom: 12px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; width: 228px; }
+  #leftPad #clutchBtn { grid-column: span 3; background: #5a4a1e; height: 52px; }
+  #leftPad #clutchBtn.on { background: #c9a227; color: #231a00; }
+  #leftPad button[hidden] { display: none; }
+  #rainCv { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+  #top button.on { background: #2c6cb5; }
+  /* P2: stalks on the steering column, shifter, dash lights */
+  .stalk { position: absolute; bottom: 96px; width: 74px; height: 96px; touch-action: none; cursor: pointer; }
+  .stalk .arm { position: absolute; top: 40px; height: 14px; width: 70px; background: #33363b; border-radius: 7px; transition: transform .12s;
+    box-shadow: 0 2px 4px rgba(0,0,0,.6); }
+  .stalk .tip { position: absolute; top: 2px; width: 18px; height: 10px; border-radius: 5px; background: #555; }
+  .stalk small { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; font-size: 10px; font-weight: 800; color: #ccc;
+    text-shadow: 0 1px 2px #000; }
+  .stalk .hint { position: absolute; left: 0; right: 0; font-size: 11px; color: #9a9; text-align: center; }
+  #sigStalk { left: calc(50% - 212px); }
+  #sigStalk .arm { right: 0; transform-origin: right center; }
+  #sigStalk .tip { left: 2px; }
+  #sigStalk[data-s="-1"] .arm { transform: rotate(-16deg); }
+  #sigStalk[data-s="1"] .arm { transform: rotate(16deg); }
+  #wiperStalk { left: calc(50% + 136px); bottom: 150px; }
+  #wiperStalk .arm { left: 0; transform-origin: left center; }
+  #wiperStalk .tip { right: 2px; background: #2c6cb5; }
+  #wiperStalk[data-m="INT"] .arm { transform: rotate(-8deg); }
+  #wiperStalk[data-m="LO"] .arm { transform: rotate(-16deg); }
+  #wiperStalk[data-m="HI"] .arm { transform: rotate(-24deg); }
+  #shifter { display: flex; flex-direction: column; gap: 2px; background: rgba(25,27,30,.92); border-radius: 10px; padding: 5px; }
+  #shifter button { width: 40px; padding: 3px 0; font-size: 15px; background: transparent; color: #888; }
+  #shifter button[hidden] { display: none; }
+  #shifter button.on { background: #e8e8e8; color: #111; }
+  #gearShow { font-size: 12px; font-weight: 800; color: #4dff66; }
+  .dashSig { position: absolute; top: 50%; transform: translateY(-50%); font-size: 22px; color: #18381c; pointer-events: none; }
+  .dashSig.lit { color: #3dff5a; text-shadow: 0 0 8px #3dff5a; }
+  #dashL { left: -30px; } #dashR { right: -30px; }
+  #leftPad button { padding: 12px 4px; background: rgba(40,44,50,.88); font-size: 14px; }
+  #leftPad button.on { background: #2c6cb5; }
+  .sig { font-size: 22px !important; color: #6b5a2a; }
+  .sig.on { color: #ffb21a; background: rgba(60,50,20,.9) !important; }
+  .sig.lit { color: #ffd25e; text-shadow: 0 0 10px #ffa21a; }
+  #wheelWrap { position: absolute; left: 50%; bottom: 0; width: 250px; height: 250px; transform: translate(-50%, 50px);
+    touch-action: none; cursor: grab; }
+  #wheel { width: 100%; height: 100%; }
+  #speedBox { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: center; pointer-events: none;
+    background: #15171a; border-radius: 50%; width: 76px; height: 76px; display: flex; flex-direction: column; justify-content: center; }
+  #speed { font-size: 30px; font-weight: 800; line-height: 1; }
+  #speedBox small { font-size: 11px; color: #aaa; }
+  #rightPad { position: absolute; right: 12px; bottom: 12px; display: flex; gap: 10px; align-items: flex-end; }
+  /* P3: pedals under the wheel: brake on the left, gas on the right */
+  #brakeBtn { position: absolute; left: calc(50% - 238px); bottom: 8px; width: 96px; height: 66px; background: #8c1e1e; font-size: 17px; }
+  #brakeBtn.on { background: #e33; }
+  #gas { position: absolute; left: calc(50% + 140px); bottom: 8px; width: 64px; height: 132px; background: rgba(30,32,36,.9); border: 2px solid #555; border-radius: 10px;
+    touch-action: none; overflow: hidden; cursor: ns-resize; }
+  #gasFill { position: absolute; left: 0; right: 0; bottom: 0; height: 0; background: linear-gradient(#5ee36b, #1a9a3a); }
+  #gas span { position: absolute; left: 0; right: 0; top: 6px; text-align: center; font-size: 11px; font-weight: 800; color: #ccc; }
+  /* P4: lowered wheel (only the top shows), pedals in its two gaps, shifter beside it, dash panel on the right */
+  #top select { font: inherit; font-size: 13px; font-weight: 700; color: #fff; background: rgba(40,44,50,.85); border: 0; border-radius: 8px; padding: 6px 6px; }
+  #mirrorRear { pointer-events: auto; cursor: move; }
+  #speedBox { position: relative; } #holdShow { position: absolute; left: 50%; top: -14px; transform: translateX(-50%); font-size: 10px; color: #7fe08a; white-space: nowrap; }
+  #holdShow[hidden] { display: none; }
+  #wheelWrap { width: 330px; height: 330px; transform: translate(-50%, 185px); }
+  #brakeBtn { left: calc(50% - 126px); bottom: 6px; width: 88px; height: 74px; z-index: 2; }
+  #gas { left: calc(50% + 40px); bottom: 6px; width: 84px; height: 104px; z-index: 2; }
+  #rightPad { right: auto; left: calc(50% + 180px); bottom: 6px; }
+  #shifter button { padding: 2px 0; font-size: 14px; }
+  #sigStalk { left: calc(50% - 240px); bottom: 70px; }
+  #wiperStalk { left: calc(50% + 240px); bottom: 150px; }
+  #dashPanel { position: absolute; left: calc(50% + 240px); bottom: 6px; width: 260px; background: #111317; border: 2px solid #2a2d33;
+    border-radius: 12px; padding: 6px 8px; pointer-events: none; }
+  #dashRow { display: flex; align-items: center; gap: 6px; margin-bottom: 5px; }
+  #dashRow .dashSig { position: static; transform: none; font-size: 18px; }
+  #speedBox { position: static; transform: none; width: 64px; height: auto; background: none; border-radius: 0; }
+  #speed { font-size: 30px; }
+  #gearShow { font-size: 18px; min-width: 22px; text-align: center; }
+  #limitBox { position: static; margin-left: auto; width: 42px; }
+  #limitBox b { font-size: 18px; }
+  #dashLights { position: static; font-size: 10px; text-align: center; line-height: 1.1; }
+  #gps { position: static; transform: none; width: auto; height: auto; padding: 4px 8px; }
+  @media (max-width: 1000px) {
+    #dashPanel { width: 186px; left: calc(50% + 228px); }
+    #speed { font-size: 24px; } #speedBox { width: 50px; }
+    #sigStalk { left: calc(50% - 226px); }
+    #wiperStalk { left: auto; right: 4px; bottom: 156px; }
+    #top { gap: 4px; max-width: 66%; }
+    #top button, #top select { font-size: 11px; padding: 4px 6px; }
+    #top .title { font-size: 12px; }
+    #limitBox { width: 36px; } #limitBox small { font-size: 6px; } #limitBox b { font-size: 15px; }
+    #dashLights { font-size: 8px; }
+  }
+  /* overlays */
+  #msg { position: fixed; top: 30%; left: 50%; transform: translateX(-50%); background: rgba(20,60,110,.9); padding: 8px 16px;
+    border-radius: 8px; font-weight: 800; z-index: 4; }
+  #msg[hidden], #fail[hidden], #done[hidden], #goal[hidden], #scen[hidden] { display: none; }
+  .over { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 6; padding: 12px; }
+  .card { background: #2b2e33; border-radius: 12px; padding: 18px 20px; width: min(480px, 100%); text-align: center; box-shadow: 0 4px 24px rgba(0,0,0,.6); }
+  #fail .card { border: 3px solid #e33; }
+  #fail h2 { color: #ff6a6a; margin: 0 0 8px; }
+  #done .card { border: 3px solid #4dff66; }
+  #done h2 { color: #4dff66; margin: 0 0 8px; }
+  .card p { line-height: 1.4; }
+  .card button { font-size: 18px; padding: 10px 26px; background: #1a9a3a; }
+  #goal { position: fixed; left: 50%; top: 40%; transform: translate(-50%, -50%); width: min(560px, calc(100% - 24px));
+    background: rgba(20,22,26,.9); border: 2px solid #4dff66; border-radius: 10px; padding: 14px 18px; text-align: center;
+    font-size: 17px; line-height: 1.4; z-index: 5; pointer-events: none; }
+  #goal b { color: #4dff66; letter-spacing: 2px; }
+  #goal small { display: block; margin-top: 8px; font-size: 13px; color: #bbb; }
+  #scen .card { text-align: left; }
+  #scen .card button.item { display: block; width: 100%; text-align: left; margin: 6px 0; font-size: 15px; padding: 10px 12px; }
+  #scen .card button.item.soon { background: #3a3d42; color: #999; cursor: default; }
+  #scen .card button.item span { display: block; font-weight: 400; font-size: 12px; color: #ccc; }
+  #rotate { display: none; }
+  /* MP: lobby and scoreboard */
+  #lobby { z-index: 30; background: rgba(8,12,18,.96); }
+  #lobby[hidden], #mpBoard[hidden], #lobby [hidden] { display: none; }
+  .lob { width: min(560px, 100%); border: 3px solid #4da3ff; max-height: calc(100vh - 24px); overflow: auto; }
+  .lob h2 { margin: 0 0 4px; letter-spacing: 2px; color: #ffd84a; }
+  .lob h2 span { display: block; font-size: 15px; letter-spacing: 1px; color: #9fc9ff; }
+  .lob .sub { margin: 4px 0 12px; font-size: 14px; color: #cfd8e3; }
+  .lob .fld { display: block; margin: 8px 0; font-weight: 700; }
+  .lob input[type=text], .lob input:not([type]) , .lob input[inputmode] { display: block; width: 100%; margin-top: 4px; font: inherit; font-size: 22px; padding: 8px 10px; border-radius: 8px;
+    border: 2px solid #4b4f55; background: #15171a; color: #fff; text-align: center; user-select: text; -webkit-user-select: text; }
+  #lobCodeIn { font-size: 34px !important; letter-spacing: 10px; }
+  .lob .two { display: flex; gap: 10px; margin: 12px 0 8px; }
+  .lob .two button { flex: 1; }
+  .lob button.big { font-size: 20px; padding: 14px 10px; background: #1a9a3a; }
+  .lob button.big.alt { background: #2c6cb5; }
+  .lob button.big:disabled { background: #3a3d42; color: #888; cursor: default; }
+  .lob .chk { display: block; margin: 10px 0 4px; font-size: 14px; color: #cfd8e3; }
+  .lob .chk input { transform: scale(1.3); margin-right: 8px; }
+  .lob .solo { display: inline-block; margin-top: 8px; color: #9cc9ff; font-size: 14px; }
+  .lob .code { font: 900 72px/1 system-ui, sans-serif; letter-spacing: 14px; color: #4dff66; margin: 4px 0; }
+  .lob .codeLbl, .lob .hint { color: #cfd8e3; font-size: 14px; }
+  .lob ol { list-style: none; padding: 0; margin: 10px 0; text-align: left; }
+  .lob li { display: flex; align-items: center; gap: 8px; padding: 6px 10px; margin: 4px 0; background: #1d2024; border-radius: 8px; font-weight: 700; }
+  .lob li i { width: 14px; height: 14px; border-radius: 50%; background: var(--c); flex: none; }
+  .lob li span { margin-left: auto; font-size: 12px; color: #9fb8d8; font-weight: 600; }
+  .lob li span::before { content: 'first heading '; }
+  .lob li.empty { color: #777; font-weight: 600; }
+  .lob li.empty i { opacity: .35; }
+  #lobStatus { margin-top: 10px; min-height: 1.3em; font-weight: 800; }
+  #lobStatus.ok { color: #4dff66; } #lobStatus.bad { color: #ff7a6a; }
+  #lobHint { margin-top: 6px; font-size: 12px; line-height: 1.35; color: #ffd84a; text-align: left; background: #1d2024; border-radius: 8px; padding: 8px 10px; user-select: text; -webkit-user-select: text; }
+  #lobBack { margin-top: 10px; font-size: 14px; padding: 6px 14px; background: #4b4f55; }
+  #mpBoard { position: fixed; top: 6px; right: 8px; z-index: 4; background: rgba(14,18,24,.86); border: 2px solid #3a4b63; border-radius: 10px;
+    padding: 4px 8px 6px; font-size: 12px; pointer-events: none; }
+  #mpBoard .hd { font-weight: 800; color: #9fc9ff; letter-spacing: 1px; margin-bottom: 2px; }
+  #mpBoard table { border-collapse: collapse; }
+  #mpBoard th { font-size: 10px; color: #9fb8d8; font-weight: 700; padding: 0 5px; text-align: right; }
+  #mpBoard th:first-child, #mpBoard td:first-child { text-align: left; }
+  #mpBoard td { padding: 1px 5px; text-align: right; font-weight: 700; white-space: nowrap; }
+  #mpBoard td i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; }
+  #mpBoard tr.me td { color: #ffd84a; }
+  /* P3: narrow screens (phones sideways): look buttons in one column so the brake fits */
+  @media (max-width: 1000px) {
+    #leftPad { grid-template-columns: 1fr; width: 86px; gap: 4px; bottom: 8px; }
+    #leftPad button { padding: 5px 2px; font-size: 11px; }
+    #leftPad #clutchBtn { grid-column: span 1; height: 40px; }
+  }
+  @media (orientation: portrait) and (max-width: 700px) {
+    #rotate { display: block; position: fixed; top: 210px; left: 8px; right: 8px; text-align: center; font-size: 13px; color: #ddd;
+      background: rgba(0,0,0,.55); border-radius: 8px; padding: 6px; z-index: 3; }
+    #wheelWrap { width: 180px; height: 180px; transform: translate(-50%, 30px); }
+    #leftPad { width: 128px; bottom: 96px; } #leftPad button { font-size: 12px; padding: 10px 2px; }
+    #gas { height: 150px; width: 54px; } #brakeBtn { width: 70px; height: 60px; font-size: 15px; }
+    #rightPad { bottom: 96px; }
+    #controls { height: 290px; }
+  }
+</style>
+<script type="importmap">
+{ "imports": { "three": "../../assets/three/three.module.min.js" } }
+</script>
+</head>
+<body>
+<div id="view"></div>
+<canvas id="rainCv"></canvas>
+
+<div id="top">
+  <span class="title">ROAD READY &middot; MULTI</span>
+  <button data-a="HOLD" id="holdBtn" title="Let go of the gas and the car keeps its speed until you brake">SPEED HOLD ON</button>
+  <button data-a="NIGHT" id="nightBtn">NIGHT</button>
+  <button data-a="RAIN" id="rainBtn">RAIN</button>
+  <button data-a="LIGHTS" id="lightsBtn">HEADLIGHTS <kbd>H</kbd></button>
+  <button data-a="TRANS" id="transBtn">AUTOMATIC</button>
+  <select id="carSize" title="Car size"><option value="small">Small car</option><option value="medium" selected>Medium car</option><option value="large">Large (SUV)</option></select>
+  <select id="seatSel" title="Seat height"><option value="low">Seat low</option><option value="normal" selected>Seat normal</option><option value="high">Seat high</option></select>
+  <select id="hoodSel" title="See-through hood: helps judge the stop line while you learn"><option value="0">Hood solid</option><option value="25">Hood 25% see-through</option><option value="50">Hood 50% see-through</option><option value="75" selected>Hood 75% see-through</option><option value="90">Hood 90% see-through</option></select>
+  <button data-a="RESET">RESET</button>
+  <a href="../road-ready-four-way-stops/">How to use it</a>
+  <a href="./" title="Leave this drive and go back to the lobby">LEAVE</a>
+</div>
+
+
+<div class="mirror" id="mirrorRear"></div>
+<div class="mirror" id="mirrorLeft" hidden></div>
+<div class="mirror" id="mirrorRight" hidden></div>
+
+<div id="controls">
+  <div id="leftPad">
+    <button id="lookL" data-a="LOOKL" title="Look left. Tap again for a shoulder check">LOOK LEFT<br><kbd>&larr;</kbd></button>
+    <button id="lookC" data-a="LOOKC" title="Look ahead">AHEAD<br><kbd>&uarr;</kbd></button>
+    <button id="lookR" data-a="LOOKR" title="Look right. Tap again for a shoulder check">LOOK RIGHT<br><kbd>&rarr;</kbd></button>
+    <button id="clutchBtn" hidden title="Clutch">CLUTCH <kbd>C</kbd></button>
+  </div>
+  <div class="stalk" id="sigStalk" data-s="0" title="Signal: top half = right, bottom half = left (Q / E)">
+    <div class="hint" style="top:6px">&#9650; right <kbd>E</kbd></div><div class="arm"><div class="tip"></div></div><div class="hint" style="top:62px">&#9660; left <kbd>Q</kbd></div><small>SIGNAL</small></div>
+  <div id="wheelWrap">
+    <svg id="wheel" viewBox="-100 -100 200 200">
+      <circle r="92" fill="none" stroke="#202226" stroke-width="16"/>
+      <circle r="92" fill="none" stroke="#3a3d42" stroke-width="4"/>
+      <path d="M -84 -10 L -40 -6 L -40 10 L -84 14 Z M 84 -10 L 40 -6 L 40 10 L 84 14 Z M -12 40 L 12 40 L 10 86 L -10 86 Z" fill="#26282c"/>
+      <circle r="44" fill="#26282c"/>
+      <rect x="-6" y="-100" width="12" height="16" rx="2" fill="#d33"/>
+    </svg>
+  </div>
+  <button id="brakeBtn" title="Brake (hold S or Space)">BRAKE<br><kbd>S</kbd></button>
+  <div id="gas" title="Gas (slide up, or hold W)"><div id="gasFill"></div><span>GAS <kbd>W</kbd></span></div>
+  <div id="rightPad">
+    <div id="shifter" title="Gears: P R N G (drive) 1 2 3 4, or Page Up / Page Down">
+      <button data-g="P">P</button><button data-g="R">R</button><button data-g="N">N</button><button data-g="D">D<kbd>G</kbd></button>
+      <button data-g="1">1</button><button data-g="2">2</button><button data-g="3">3</button><button data-g="4">4</button></div>
+  </div>
+  <div class="stalk" id="wiperStalk" data-m="OFF" title="Wipers: tap for OFF, INT, LO, HI (F)">
+    <div class="arm"><div class="tip"></div></div><div class="hint" style="top:62px"><span id="wiperLbl">OFF</span> <kbd>F</kbd></div><small>WIPERS</small></div>
+  <div id="dashPanel">
+    <div id="dashRow">
+      <span class="dashSig" id="dashL">&#9664;</span>
+      <div id="speedBox"><div id="speed">0</div><small>km/h</small><b id="holdShow" hidden></b></div>
+      <div id="gearShow">P</div>
+      <span class="dashSig" id="dashR">&#9654;</span>
+      <div id="limitBox"><small>MAXIMUM</small><b id="limit">50</b><small>km/h</small></div>
+      <div id="dashLights">&#9681;<br>LIGHTS</div>
+    </div>
+    <div id="gps"><div id="gpsArrow">&uarr;</div><div id="gpsText">Follow the road</div><div id="gpsDist"></div>
+      <div id="gpsBarWrap"><div id="gpsBar"></div></div><div id="gpsCount"></div></div>
+  </div>
+</div>
+<div id="rotate">Turn your phone sideways for a bigger view.</div>
+
+<div id="msg" hidden></div>
+<div id="goal"><b>GOAL</b><br><span id="goalText"></span>
+  <small>Tap a mirror to check it (M rear-view, Z left, X right).<br>Shift into D, drag the wheel to steer, slide GAS up to go, hold BRAKE to stop.<br>Keyboard: W A S D drive &middot; arrows look (&darr; = shoulder check) &middot; gears P R N G 1 2 3 4 &middot; C clutch &middot; Q / E signals &middot; H headlights &middot; F wipers<br>MAP (or V) shows a route map: the next turn and the places still to visit.<br>Tip: press Ctrl and + to make the instruments bigger, Ctrl and &minus; to make them smaller (Ctrl 0 resets).</small></div>
+<div class="over" id="lobby"><div class="card lob">
+  <h2>ROAD READY<span>Drive together &middot; up to 4 drivers</span></h2>
+  <p class="sub">One driver presses <b>Host a drive</b> and reads out the 4-digit code. Everyone else presses <b>Join a drive</b> and types it. You start near each other at the traffic lights and each head a different way.</p>
+  <div id="lobStart">
+    <label class="fld">Your name <input id="lobName" maxlength="12" autocomplete="off" spellcheck="false" placeholder="First name"></label>
+    <div class="two"><button id="lobHostBtn" class="big" type="button">Host a drive</button><button id="lobJoinBtn" class="big alt" type="button">Join a drive</button></div>
+    <label class="chk"><input type="checkbox" id="lobLocal"> Test on one computer (open this page in more tabs of the same browser)</label>
+    <a class="solo" href="../road-ready/">Drive alone instead</a>
+  </div>
+  <div id="lobHost" hidden>
+    <div class="codeLbl">Your drive code</div><div id="lobCode" class="code">&middot;&middot;&middot;&middot;</div>
+    <div class="hint">Tell the other drivers this code. Press START when everyone is in.</div>
+    <ol id="lobList"></ol>
+    <button id="lobGo" class="big" type="button" disabled>START</button>
+  </div>
+  <div id="lobJoin" hidden>
+    <label class="fld">Drive code <input id="lobCodeIn" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000"></label>
+    <button id="lobJoinGo" class="big alt" type="button">Join</button>
+    <ol id="lobList2"></ol>
+  </div>
+  <div id="lobStatus"></div><div id="lobHint" hidden></div>
+  <button id="lobBack" type="button" hidden>Back</button>
+</div></div>
+<div id="mpBoard" hidden></div>
+<div class="over" id="fail" hidden><div class="card"><h2 id="failTitle"></h2><p id="failWhy"></p><button data-a="RESET">RESET</button></div></div>
+<div class="over" id="done" hidden><div class="card"><h2>Drive complete!</h2><p id="doneText"></p><button data-a="RESET">DRIVE AGAIN</button></div></div>
+<div class="over" id="scen" hidden><div class="card">
+  <h2 style="margin-top:0">Scenario</h2>
+  <button class="item" data-a="SCEN1"><b>1 &middot; Parking lot (drive forward out), then intersections</b><span>Pull forward out of a stall, leave the lot, merge into traffic, then 8 intersections: four-way stops, a traffic light and a roundabout.</span></button>
+  <button class="item" data-a="SCEN2"><b>2 &middot; Backing out of a parking spot (harder), then intersections</b><span>Check your mirror, shoulder check, back out slowly while looking back, then the same drive.</span></button>
+  <button class="item" data-a="SCEN3"><b>3 &middot; Intersections only</b><span>Start on the street. Four-way stops, a traffic light, a roundabout, a school zone, people walking. 8 intersections.</span></button>
+  <button class="item soon"><b>Out of a back lane across a sidewalk</b><span>Coming later</span></button>
+  <button class="item soon"><b>Busy city lights: two lanes, advance greens</b><span>Coming later</span></button>
+  <button class="item soon"><b>Highway: merging and passing</b><span>Coming later</span></button>
+  <button id="scenClose" style="margin-top:8px">Close</button>
+</div></div>
+
+<script type="module" src="sim.js?v=m1"></script>
+<script type="module" src="multi.js?v=m1"></script>
+<script src="routemap.js?v=1" defer></script>
+<script>window.RR_BUILD = 'multi-20261130-1';</script>
+<script src="buildcheck.js?v=1"></script>
+<script src="/assets/tester.js?v=4"></script>
+</body>
+</html>
