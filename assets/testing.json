@@ -1,5 +1,12 @@
 [
   {
+    "id": "rr-lesson-lights",
+    "date": "Nov 30",
+    "title": "NEW lesson (unlisted): Road Ready — Traffic lights",
+    "url": "/driving/road-ready-traffic-lights/",
+    "note": "3 passes: straight (green/amber/red), right on red, left on green. Course-menu steps flagged for the next build."
+  },
+  {
     "id": "rr-lesson-rb",
     "date": "Nov 30",
     "title": "NEW lesson (unlisted): Road Ready — Roundabouts",
