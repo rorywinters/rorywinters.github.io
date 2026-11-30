@@ -1445,7 +1445,7 @@ function beep(f, t0, dur, vol = 0.12, type = 'square') {
   o.connect(g); g.connect(a.destination);
   o.start(a.currentTime + t0); o.stop(a.currentTime + t0 + dur);
 }
-function alarm() { for (let k = 0; k < 6; k++) { beep(880, k * 0.3, 0.14); beep(660, k * 0.3 + 0.15, 0.14); } }
+function alarm() { beep(880, 0, 0.12, 0.012); }   // Nov 30: one short quiet beep (was 6 loud double beeps)
 function tick() { beep(1800, 0, 0.02, 0.05, 'square'); }
 
 // ---------- the drive ----------
