@@ -1,5 +1,5 @@
 // ==========================================================
-//  ROAD READY - CLASS GHOST CARS - G1 (build 18)
+//  ROAD READY - CLASS GHOST CARS - G1 (build 18; build 26: labelTex exported for multiplayer)
 //  Rory: "there is an arrow with their initials over their car, and it is
 //  doing what they are doing". Off until a student presses JOIN in
 //  SETTINGS > CLASS (initials 2-3 letters + the 4-digit class code on the board).
@@ -217,13 +217,17 @@ function leave() {
 window.addEventListener('pagehide', () => { if (role !== 'off') dropNet(); });
 
 // ---------------- ghost cars ----------------
-function labelTex(THREE, ini, css) {
+// build 26: exported for Road Ready Multiplayer (road-ready-multi/mpsim.js draws the other players' name labels with it);
+// a longer text (a first name) gets a smaller font so it fits the bubble
+export function labelTex(THREE, ini, css) {
   const cv = document.createElement('canvas'); cv.width = 256; cv.height = 256;
   const g = cv.getContext('2d');
   g.fillStyle = css; g.strokeStyle = '#111'; g.lineWidth = 8; g.lineJoin = 'round';
   g.beginPath(); g.roundRect ? g.roundRect(28, 8, 200, 120, 26) : g.rect(28, 8, 200, 120); g.fill(); g.stroke();
   g.beginPath(); g.moveTo(78, 140); g.lineTo(178, 140); g.lineTo(128, 248); g.closePath(); g.fill(); g.stroke();      // arrow pointing down at the car
-  g.font = '900 ' + (ini.length > 2 ? 78 : 92) + 'px system-ui, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  let fs = ini.length > 2 ? 78 : 92;
+  g.font = '900 ' + fs + 'px system-ui, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  while (ini.length > 3 && fs > 24 && g.measureText(ini).width > 184) { fs -= 4; g.font = '900 ' + fs + 'px system-ui, Arial, sans-serif'; }
   g.lineWidth = 10; g.strokeStyle = '#111'; g.strokeText(ini, 128, 72); g.fillStyle = '#fff'; g.fillText(ini, 128, 72);
   const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace || tex.colorSpace;
   return tex;

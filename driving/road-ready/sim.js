@@ -545,12 +545,12 @@ for (const n of NODES) for (let a = 0; a < 4; a++) {
 // ---------- school zone (one random block each RESET) ----------
 const school = { group: new THREE.Group(), n0: null, n1: null };
 scene.add(school.group);
-function placeSchool() {
+function placeSchool(force) {        // MP: force = [node id, node id] chosen by the host
   disposeTree(school.group, false); school.group.clear();     // P7: free the old school's geometry
   const pairs = [];
   for (const n of NODES) for (const e of [[1, 0], [0, 1]]) { const m = exitNode(n, e); if (m && !(n.j === 1 && n.i === -1 && e[0] === 1) && !n.round && !m.round) pairs.push([n, m]); }   // P5: not beside the parking lot; P6: not next to the roundabout
   rrSchoolPairs(pairs);          // P7c: not where the highway crosses
-  const [a, b] = pick(pairs);
+  const [a, b] = force ? [NODES[force[0]], NODES[force[1]]] : pick(pairs);
   school.n0 = a; school.n1 = b;
   const e = [Math.sign(b.x - a.x), Math.sign(b.z - a.z)], side = right(e);
   const mid = [(a.x + b.x) / 2, (a.z + b.z) / 2];
@@ -757,14 +757,15 @@ const MY_STALL = LOT.x0 + 2 + STALL / 2 + 6 * STALL;    // a stall centre (x = -
     g.fillStyle = '#1f4e79'; g.fillRect(0, 0, w, h); g.fillStyle = '#fff'; g.font = 'bold 52px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('HARDWARE', w / 2, h / 2 + 2); }) }));
   storeSign.position.set(-80, 4.0, LOT.z1 + 5.9); storeSign.rotation.y = Math.PI; scene.add(storeSign);
 }
-function fillLot() {
+function fillLot(list) {             // MP: list = [[x, z, heading, colour], ...] from the host (everyone has the same parked cars)
   PARKED.forEach(c => removeMesh(c.mesh)); PARKED.length = 0;
-  for (let x = LOT.x0 + 2 + STALL / 2; x < LOT.x1 - 2; x += STALL) {
+  if (list) list.forEach(([x, z, h, col]) => PARKED.push({ x, z, h, col }));
+  else for (let x = LOT.x0 + 2 + STALL / 2; x < LOT.x1 - 2; x += STALL) {
     const mine = Math.abs(x - MY_STALL) < 0.5, beside = Math.abs(Math.abs(x - MY_STALL) - STALL) < 0.5;
     if (!mine && (beside || Math.random() < 0.55)) PARKED.push({ x: x + rnd(-0.15, 0.15), z: ROW_S + rnd(-0.2, 0.2), h: 0 });
     if (Math.abs(x - LOT.exitX) > LOT.exitHalf + 1.5 && Math.random() < 0.45) PARKED.push({ x: x + rnd(-0.15, 0.15), z: ROW_N, h: Math.PI });
   }
-  for (const c of PARKED) { c.mesh = carMesh(pick(carCols)); c.mesh.position.set(c.x, 0, c.z); c.mesh.rotation.y = c.h; c.v = 0; }
+  for (const c of PARKED) { c.col = c.col ?? pick(carCols); c.mesh = carMesh(c.col); c.mesh.position.set(c.x, 0, c.z); c.mesh.rotation.y = c.h; c.v = 0; }
 }
 
 // ==========================================================
@@ -1933,7 +1934,21 @@ const myBody = carMesh(0x3d4f6b);
 myBody.visible = false;           // only drawn in the mirrors (see render)
 
 const P = { trans: 'auto' };
-const START = { x: -B + 34, z: B + LANE, h: Math.PI / 2 };   // eastbound on the south street
+// ---------- Build 26: MULTIPLAYER HOOK (driving/road-ready-multi/ loads this same file) ----------
+// The multiplayer page sets window.RR_MP before this file loads; mpsim.js there fills it in.
+// Single player: window.RR_MP is not set, MPH is null, mpOthers() is always empty, and every
+// line marked 'MP' below does nothing. In a drive: MPH.on = true, MPH.host = this laptop runs the
+// traffic, MPH.others() = the other players in town (driver objects with P's field names:
+// x z h v signal node a s stoppedAtLine inNode arrEff signalAtLine yaw), MPH.crash(D) = you hit
+// player D, MPH.spawnSpot() = your start spot, MPH.goal() = GOAL text, MPH.lobby = still in the lobby.
+const MPH = window.RR_MP || null;
+const NO_OTHERS = [], YOU = P;
+const mpOn = () => !!(MPH && MPH.on);
+const mpOthers = () => (MPH && MPH.on && MPH.others ? MPH.others() : NO_OTHERS);
+const drivers = () => (MPH && MPH.on ? [P].concat(mpOthers()) : [P]);           // you, then (MP) the other players
+const dNear = (x, z) => Math.min(...drivers().map(D => Math.hypot(D.x - x, D.z - z)));   // distance to the closest driver
+const turnOf = (s) => (s < 0 ? 'L' : s > 0 ? 'R' : 'S');
+const START ={ x: -B + 34, z: B + LANE, h: Math.PI / 2 };   // eastbound on the south street
 const LOT_START = { x: MY_STALL, z: ROW_S, h: 0 };            // P5: nose-in to a stall, facing south (you back out)
 const LOT_FWD_START = { x: MY_STALL, z: ROW_S, h: Math.PI };   // P6: backed into the stall, facing north (you pull forward out)
 // build curb: 'curb' = parked at the right-hand curb of the start street (south street, west block), facing east.
@@ -2038,23 +2053,25 @@ function seeThrough(x, z) {
   }
   return false;
 }
-function playerSees(x, z) {
+function playerSees(x, z, D) {
+  const P = D || YOU;                 // MP: or another player (D)
   const dx = x - P.x, dz = z - P.z, d = Math.hypot(dx, dz);
   if (d < 40) return true;                                   // never close by, any direction
   if (d > fogFar()) return false;
   const f = [Math.sin(P.h), Math.cos(P.h)], ca = (dx * f[0] + dz * f[1]) / d;
   if (ca > 0 && Math.abs(dx * f[1] - dz * f[0]) < 3.5) return true;     // in your lane ahead
   for (let t = 4; t < d - 2; t += 3) if (!seeThrough(P.x + dx * t / d, P.z + dz * t / d)) return false;   // a house is in the way
-  const cone = Math.cos(70 * Math.PI / 180), hl = P.h + P.yaw, look = (dx * Math.sin(hl) + dz * Math.cos(hl)) / d;
+  const cone = Math.cos(70 * Math.PI / 180), hl = P.h + (P.yaw || 0), look = (dx * Math.sin(hl) + dz * Math.cos(hl)) / d;
   if (ca > cone || look > cone) return true;                 // ahead, or where you're looking
   if (ca < -cone && d < 60) return true;                     // in the mirrors
   return false;
 }
+const seenByAny = (x, z) => playerSees(x, z) || mpOthers().some(D => playerSees(x, z, D));   // MP: no player may see a car appear
 let spawnLog = null;     // tests: set to [] to record every spawn
 function spawnHidden(n, a, turn, sList, cruise) {
   for (const s0 of sList) {
     const path = buildPath(n, a, turn, s0), q = pathPos({ path, u: 0 });
-    if (!playerSees(q.x, q.z)) { const c = spawnCar(n, a, turn, s0, cruise); if (spawnLog) spawnLog.push(spawnInfo(c)); return c; }
+    if (!seenByAny(q.x, q.z)) { const c = spawnCar(n, a, turn, s0, cruise); if (spawnLog) spawnLog.push(spawnInfo(c)); return c; }
   }
   return null;
 }
@@ -2116,7 +2133,7 @@ function personHidden(x, z) {
 function carBodyAt(x, z, r, onlyMine) {
   const hit = (c, half) => { const f = [Math.sin(c.h), Math.cos(c.h)];
     for (let k = -half; k <= half + 0.01; k += half / 2) if (Math.hypot(c.x + f[0] * k - x, c.z + f[1] * k - z) < r) return true; return false; };
-  return hit(P, CAR_HALF_P) || (!onlyMine && (AI.some(c => hit(c, 2.2)) || PARKED.some(c => hit(c, 2.2))));
+  return hit(P, CAR_HALF_P) || mpOthers().some(D => hit(D, CAR_HALF)) || (!onlyMine && (AI.some(c => hit(c, 2.2)) || PARKED.some(c => hit(c, 2.2))));   // MP: other players too
 }
 // P7 (QA parking #2): touching a person is the student's fault only if the car is moving toward them:
 // 3 km/h or more, or the person is in front of the bumper the car is moving toward. A person who walks into
@@ -2134,7 +2151,7 @@ function stepWalkers(dt) {
     const f = [Math.sin(P.h), Math.cos(P.h)];
     // waits if your car is right there and moving; P7: and never walks into any car, moving or stopped
     const near = [-1.5, 0, 1.5].some(k => Math.hypot(P.x + f[0] * k - nx, P.z + f[1] * k - nz) < 2.6);
-    if (!(near && Math.abs(P.v) > 0.2) && !carBodyAt(nx, nz, 1.5)) { w.x += w.dx * w.speed * dt; w.z += w.dz * w.speed * dt; w.gone += w.speed * dt; }
+    if (!(near && Math.abs(P.v) > 0.2) && !carBodyAt(nx, nz, 1.5) && !mpOthers().some(D => Math.abs(D.v) > 0.2 && [-1.5, 0, 1.5].some(k => Math.hypot(D.x + Math.sin(D.h) * k - nx, D.z + Math.cos(D.h) * k - nz) < 2.6))) { w.x += w.dx * w.speed * dt; w.z += w.dz * w.speed * dt; w.gone += w.speed * dt; }
     if (w.turnX !== undefined && w.dx > 0 && w.x >= w.turnX) { w.x = w.turnX; w.dx = 0; w.dz = 1; w.turnX = undefined; w.mesh.rotation.y = 0; }   // build curb: the cyclist turns right
     w.mesh.position.set(w.x, w.y, w.z);
     w.mesh.children.forEach((o, k) => { if (k < 2) o.rotation.x = 0.15 * Math.sin(w.t * 7 + k * Math.PI); });
@@ -2152,6 +2169,7 @@ const pedInRoad = (p) => p.t >= 0 && Math.abs(p.off) < 6.2;
 function waitingAt(n) {
   const list = AI.filter(c => c.node === n && c.state === 'waiting').map(c => ({ who: c, a: c.a, turn: c.turn, arr: c.arr }));
   if (P.node === n && P.stoppedAtLine && !P.inNode) list.push({ who: P, a: P.a, turn: P.signal < 0 ? 'L' : P.signal > 0 ? 'R' : 'S', arr: P.arrEff });
+  for (const D of mpOthers()) if (D.node === n && D.stoppedAtLine && !D.inNode && D.arrEff != null) list.push({ who: D, a: D.a, turn: turnOf(D.signal), arr: D.arrEff });   // MP: the other players stopped here
   return list;
 }
 // P7 (QA four-way #2): cars that stopped at the very same moment can all wait for the car on their right
@@ -2196,6 +2214,11 @@ function boxBusy(n, X) {
   // you rolling forward from the line = you've taken your turn (other drivers wait)
   if (X.who !== P && P.node === n && P.stoppedAtLine && !P.inNode && P.v > 0.3) return 'car';
   if (X.who !== P && P.inNode === n && conflicts(P.a, P.signalAtLine < 0 ? 'L' : P.signalAtLine > 0 ? 'R' : 'S', X.a, X.turn)) return 'car';
+  for (const D of mpOthers()) {          // MP: the other players, the same way
+    if (X.who === D) continue;
+    if (D.node === n && D.stoppedAtLine && !D.inNode && D.v > 0.3) return 'car';
+    if (D.inNode === n && conflicts(D.a, turnOf(D.signalAtLine), X.a, X.turn)) return 'car';
+  }
   return '';
 }
 function pedBlocks(n, sides) {
@@ -2231,6 +2254,12 @@ function oncomingFor(n, a, T, ignore) {
   if (ignore && P.node === n && !P.inNode && P.a === o && pTurn() !== 'L' && P.v > 1 && lightFor(o) !== 'R' && (P.s - CAR_HALF_P - LINE) / P.v < T) return P;
   if (ignore && P.inNode === n && P.a === o && P.signalAtLine >= 0 && Math.hypot(P.x - n.x, P.z - n.z) < 12) return P;
   if (ignore && P.node === n && !P.inNode && P.a === o && pTurn() !== 'L' && lightFor(o) === 'G' && (P.s - CAR_HALF_P - LINE) < 12) return P;   // hotfix Nov 30: a player waiting at the line goes first on the green (left-turners wait)
+  for (const D of mpOthers()) {          // MP: the other players are oncoming traffic too (for you and for the traffic)
+    if (D === ignore || D.a !== o) continue;
+    if (D.node === n && !D.inNode && turnOf(D.signal) !== 'L' && D.v > 1 && lightFor(o) !== 'R' && (D.s - CAR_HALF - LINE) / D.v < T) return D;
+    if (D.inNode === n && D.signalAtLine >= 0 && Math.hypot(D.x - n.x, D.z - n.z) < 12) return D;
+    if (ignore && D.node === n && !D.inNode && turnOf(D.signal) !== 'L' && lightFor(o) === 'G' && (D.s - CAR_HALF - LINE) < 12) return D;
+  }
   return null;
 }
 // cars on the cross street still in the middle of the intersection (they went on the amber)
@@ -2241,6 +2270,7 @@ function sigBoxBusy(n, a, turn, who) {
     if (Math.hypot(v.x - n.x, v.z - n.z) < (who === P ? 7.5 : 12)) return v;
   }
   if (who !== P && P.inNode === n && P.a % 2 !== a % 2 && Math.hypot(P.x - n.x, P.z - n.z) < 12) return P;
+  for (const D of mpOthers()) if (D !== who && D.inNode === n && D.a % 2 !== a % 2 && Math.hypot(D.x - n.x, D.z - n.z) < (who === P ? 7.5 : 12)) return D;   // MP
   return null;
 }
 // a right turn on a red light: wait for anything heading into the same street, and for people walking
@@ -2254,6 +2284,11 @@ function redRightBlocked(n, a, who) {
   }
   if (who !== P && P.node === n && !P.inNode && P.a !== a && lightFor(P.a) === 'G' && P.v > 1 && P.s < 50) return 'car';
   if (who !== P && P.inNode === n) return 'car';
+  for (const D of mpOthers()) {          // MP: the other players
+    if (D === who) continue;
+    if (D.node === n && !D.inNode && D.a !== a && lightFor(D.a) === 'G' && D.v > 1 && D.s < 50) return 'car';
+    if (D.inNode === n && (who !== P || D.a !== a)) return 'car';
+  }
   if (pedBlocks(n, [a, dirIndex([-e[0], -e[1]])])) return 'ped';
   return '';
 }
@@ -2269,6 +2304,10 @@ function ringVehicles(n) {
   if (P.inNode === n) {
     const r = Math.hypot(P.x - n.x, P.z - n.z);
     if (r < RB.r1 + 1.5) out.push({ who: P, th: angOf(P.x - n.x, P.z - n.z), r, v: P.v, exiting: false });
+  }
+  for (const D of mpOthers()) if (D.inNode === n) {          // MP: other players going round
+    const r = Math.hypot(D.x - n.x, D.z - n.z);
+    if (r < RB.r1 + 1.5) out.push({ who: D, th: angOf(D.x - n.x, D.z - n.z), r, v: D.v, exiting: false });
   }
   return out;
 }
@@ -2304,9 +2343,13 @@ function rbCutIn(n, a, T) {
 }
 
 // ---------- scenarios: what's waiting at the next stop ----------
-function prepareNode(n) {
+function prepareNode(n, D) {         // MP: D = the driver coming up to n (another player); only the host makes traffic
+  const P = D || YOU;                 // MP: the rest of this function reads the driver as P
+  if (MPH && MPH.on && (!MPH.host || now - (n.mpPrepT ?? -99) < 8)) return;     // MP: a joiner never makes traffic; nor right after another player made some here
+  if (MPH && MPH.on) n.mpPrepT = now;
+  const old = MPH && MPH.on ? new Set(AI) : null;
   // clear far-away leftovers
-  AI = AI.filter(c => { const keep = Math.hypot(c.x - P.x, c.z - P.z) < 170; if (!keep) removeCar(c); return keep; });
+  AI = AI.filter(c => { const keep = dNear(c.x, c.z) < 170; if (!keep) removeCar(c); return keep; });
   const dist = Math.max(10, P.s - LINE - CAR_HALF);
   const eta = dist / Math.max(P.v, 8) + 2.5;
   const others = [0, 1, 2, 3].filter(a => a !== P.a);
@@ -2344,7 +2387,7 @@ function prepareNode(n) {
     const a = pick(others), c = spawnCar(n, a, pick(validTurns(a)), 40, rnd(9, 11));
     c.u = c.path.uIn + rnd(0, Math.max(0.1, c.path.uArc - c.path.uIn - 3)); c.state = 'crossing'; c.go = true; c.v = 6;
     Object.assign(c, pathPos(c));
-    if (playerSees(c.x, c.z) || AI.some(o => o !== c && Math.hypot(o.x - c.x, o.z - c.z) < 9) || ringVehicles(n).length > 3) { AI.splice(AI.indexOf(c), 1); removeCar(c); }   // P7: not where you can see it
+    if (seenByAny(c.x, c.z) || AI.some(o => o !== c && Math.hypot(o.x - c.x, o.z - c.z) < 9) || ringVehicles(n).length > 3) { AI.splice(AI.indexOf(c), 1); removeCar(c); }   // P7: not where you can see it
     else if (spawnLog) spawnLog.push(spawnInfo(c));
   }
   // people walking
@@ -2352,6 +2395,8 @@ function prepareNode(n) {
     const k = Math.random() < 0.7 ? 1 : 2;
     for (let q = 0; q < k; q++) spawnPed(n, Math.floor(Math.random() * 4), Math.max(0, eta + rnd(-6, 2)));
   }
+  // MP: never drop a new car on top of (or right in front of) any player
+  if (old) AI = AI.filter(c => { const bad = !old.has(c) && dNear(c.x, c.z) < 12; if (bad) removeCar(c); return !bad; });
 }
 
 // ---------- GPS ----------
@@ -2390,6 +2435,10 @@ function planFrom(n, a) {
   // P7b: each drive wants one roundabout (picked at random), and half the time both if they fit in the same number of intersections
   if (!P.rbWant) { const r = pick(RB_NODES); P.rbWant = Math.random() < 0.5 ? [r, ...RB_NODES.filter(q => q !== r)] : [r]; P.rbVis = new Set(); }
   const minLen = Math.max(1, STOPS_TO_FINISH - P.stops), left = P.rbWant.filter(q => !P.rbVis.has(q.id));
+  if (mpOn() && P.mpFirst && n === SIG_NODE && P.stops === 0) {     // MP: each player's first turn is straight through the lights (each a different way)
+    const m = exitNode(n, DIRS[a]), rest = m && makePlan(m, a, false, left, minLen - 1);
+    if (rest) { P.rbLeft = left; P.plan = [{ n, a, t: 'S' }].concat(rest); P.planK = 0; P.homeLeg = false; return; }
+  }
   let plan = makePlan(n, a, !P.visSig, left, minLen);
   if (left.length > 1 && (!plan || plan.length > minLen)) {       // both won't fit: just the first one
     P.rbWant = [P.rbWant[0]];
@@ -2540,7 +2589,7 @@ function poseOk() {
     if (!onRoad(P.x + f[0] * lz - r[0] * lx, P.z + f[1] * lz - r[1] * lx)) return false;
   if (wrongSide(P.x, P.z, P.h) || rbWrongWay(P.x, P.z, P.h)) return false;
   const hit = carOverlap(P.x, P.z, P.h, 2.3);
-  return !AI.concat(PARKED).some(hit);
+  return !AI.concat(PARKED, mpOthers()).some(hit);      // MP: not on top of another player
 }
 function saveSafe() {
   if (now - P.safeT < 0.5 || now < P.graceT || !poseOk()) return;
@@ -2557,7 +2606,7 @@ function putBack() {
   Object.assign(P, { v: 0, wheel: 0, hold: 0, wasGas: false, overSpeedT: 0, revBlind: 0, rbStopT: 0, graceT: now + 2, safeT: now });
   // nothing may be left inside the car: cars that are in the way go, people step aside
   const hit = carOverlap(P.x, P.z, P.h, 2.6);
-  AI = AI.filter(c => { if (hit(c)) { removeCar(c); return false; } return true; });
+  if (!mpOn() || MPH.host) AI = AI.filter(c => { if (hit(c)) { removeCar(c); return false; } return true; });   // MP: on a joiner the host does this (it sees the put-back)
   const f = [Math.sin(P.h), Math.cos(P.h)];
   const inCar = (x, z) => [-2.2, -1.1, 0, 1.1, 2.2].some(k => Math.hypot(P.x + f[0] * k - x, P.z + f[1] * k - z) < 2);
   PEDS = PEDS.filter(p => { if (inCar(p.x, p.z)) { removeMesh(p.mesh); return false; } return true; });
@@ -2609,7 +2658,7 @@ const BEAMS = ['low', 'high', 'auto'];
 let highOn = false, beamKey = '';
 function beamCars() {      // what needs low beams right now: { car, why } or null
   const f = [Math.sin(P.h), Math.cos(P.h)];
-  for (const c of AI) {
+  for (const c of AI.concat(mpOthers())) {          // MP: other players too
     const w = [c.x - P.x, c.z - P.z], along = dot(w, f), lat = Math.abs(w[0] * f[1] - w[1] * f[0]);
     const same = Math.sin(c.h) * f[0] + Math.cos(c.h) * f[1];
     if (along > 0 && along < fogFar() && lat < 9 && same < -0.6) return { car: c, why: 'oncoming' };
@@ -2693,6 +2742,7 @@ function stepRain(dt) {
 }
 const overlayOpen = () => !$('mlist').hidden || !$('scen').hidden || !$('fail').hidden || !$('done').hidden;   // P7
 function reset() {
+  if (mpOn()) return mpReset();       // MP: the town keeps going; only you go back to your start spot
   started = false;          // P7 (QA gps #4): the clock waits for the student after RESET / DRIVE AGAIN
   AI.forEach(removeCar); AI = [];
   PEDS.forEach(p => removeMesh(p.mesh)); PEDS = [];
@@ -2720,6 +2770,30 @@ function reset() {
   P.plan = null; P.planK = 0; P.homeLeg = false; P.rbWant = null; P.wrong = 0; if (['lot', 'lotback', 'stops', 'curb'].includes(SCENARIO)) planFrom(HOME_B, 3);   // Build 10: the whole route, planned now
   practiceReset();          // P7e: the practice lot (or switch it off for any other scenario)
   SAFE = [{ t: now, x: P.x, z: P.z, h: P.h }];      // P7: the first safe spot to go back to
+}
+// MP: RESET / RESTART / DRIVE AGAIN in a multiplayer drive: a fresh drive for you (points back to 0) from your
+// start spot by the traffic lights (or the country road / practice lot on your own). The traffic, the people
+// walking, the lights, the school and the parked cars belong to the whole drive and are not touched.
+function mpReset() {
+  started = false;
+  if (!['stops', 'country', 'practice'].includes(SCENARIO)) SCENARIO = 'stops';
+  resetPlayer();
+  crReset();
+  const S = MPH.spawnSpot();
+  if (SCENARIO === 'stops') Object.assign(P, { x: S.x, z: S.z, h: S.h, lot: false, lotFwd: false, backedOut: true, mpFirst: true });
+  $('goalText').innerHTML = SCENARIO === 'country' ? CR_GOAL : SCENARIO === 'stops' && MPH.goal ? MPH.goal() : GOAL_STOPS;
+  drops = [];
+  $('fail').hidden = true; $('done').hidden = true; $('goal').hidden = false;
+  msg(''); applySky();
+  MISTAKES = []; lastMistake = {};
+  $('warn').hidden = true; warnT = 0; $('mlist').hidden = true;
+  showScore();
+  P.plan = null; P.planK = 0; P.homeLeg = false; P.rbWant = null; P.wrong = 0;
+  if (SCENARIO === 'stops') planFrom(SIG_NODE, S.a);
+  if (SCENARIO === 'practice') { P.lot = false; PRACTICE.reset(); } else PRACTICE.stop();
+  SAFE = [{ t: now, x: P.x, z: P.z, h: P.h }];
+  P.graceT = now + 2.5;               // a moment to get going (the host clears traffic off your spot)
+  if (MPH.onReset) MPH.onReset();
 }
 let msgT = 0;
 const GOAL_TOWN = 'follow the GPS through 8 intersections: four-way stops, a traffic light and roundabouts.';
@@ -2868,6 +2942,8 @@ function checkRules(dt) {
   if (now >= P.graceT) {
     const myC = [[P.x + f[0] * 1.1, P.z + f[1] * 1.1], [P.x - f[0] * 1.1, P.z - f[1] * 1.1]];
     if (AI.some(carOverlap(P.x, P.z, P.h, P.curb && !P.curbOut ? 1.8 : 1.95)) || PARKED.some(carOverlap(P.x, P.z, P.h, 1.95))) { mistake('CRASH', 'You hit another car.'); return putBack(); }   // build curb: at the curb, a car going by in the lane is not touching you
+    const hitD = mpOthers().find(carOverlap(P.x, P.z, P.h, 1.95));       // MP: touching another player = a crash for both drivers
+    if (hitD) { if (MPH.crash) MPH.crash(hitD); mistake('CRASH', 'You hit ' + (hitD.name || 'another player') + "'s car. A crash between two players counts for both drivers."); return putBack(); }
     for (const w of WALK) for (const [ax, az] of myC) if (w.t >= 0 && Math.hypot(ax - w.x, az - w.z) < 1.3 && hitIsMine(w.x, w.z)) {
       mistake('YOU HIT A PERSON', 'Watch for people walking, and look where the car is going, forward or backward.'); return putBack();
     }
@@ -3036,7 +3112,7 @@ function stepRoundabout(dt) {
     return putBack();                                   // P7: back to where you were going the right way
   }
   if (r < RB.r1 && Math.abs(P.v) < 0.3) {
-    const needed = AI.some(c => Math.hypot(c.x - P.x, c.z - P.z) < 11) || PEDS.some(p => p.node === n && pedInRoad(p) && Math.hypot(p.x - P.x, p.z - P.z) < 14);
+    const needed = AI.concat(mpOthers()).some(c => Math.hypot(c.x - P.x, c.z - P.z) < 11) || PEDS.some(p => p.node === n && pedInRoad(p) && Math.hypot(p.x - P.x, p.z - P.z) < 14);
     if (!needed) { P.rbStopT += dt; if (P.rbStopT > 3) { P.rbStopT = 0; mistake('STOPPED IN THE ROUNDABOUT', 'Once you are in a roundabout you have the right-of-way. Keep moving slowly. Stop only to avoid a crash or for people walking.'); } }
   } else P.rbStopT = 0;
   if (r > 14 && dot(f, [dx / r, dz / r]) > 0.75) {         // driving out along one of the streets
@@ -3050,9 +3126,16 @@ function stepRoundabout(dt) {
 
 // P6: two cars at the roundabout at once: the one on the right goes first (so a car on your left waits for you)
 function rbYieldToPlayer(c, n) {
+  if (mpOthers().some(D => rbYieldTo(c, n, D, CAR_HALF))) return true;     // MP: another player on the right, at the line
   if (P.node !== n || P.inNode || c.waitT > 5) return false;
   if (Math.abs(wrapA(legAng(P.a) - legAng(c.a) - Math.PI / 2)) > 0.1) return false;
   const front = P.s - CAR_HALF_P - RB.yl;
+  return front < 4 && front > -1;
+}
+function rbYieldTo(c, n, D, half) {     // MP: the same check for another player
+  if (D.node !== n || D.inNode || c.waitT > 5) return false;
+  if (Math.abs(wrapA(legAng(D.a) - legAng(c.a) - Math.PI / 2)) > 0.1) return false;
+  const front = D.s - half - RB.yl;
   return front < 4 && front > -1;
 }
 const inRing = (x, z) => RB_NODES.some(n => Math.hypot(x - n.x, z - n.z) < RB.r1 + 0.8);
@@ -3063,10 +3146,24 @@ const inRing = (x, z) => RB_NODES.some(n => Math.hypot(x - n.x, z - n.z) < RB.r1
 // crosswalk or with a car coming; then they wait. A car only partly in the lane gets nudged round if
 // there is room in the lane. None of this ever counts as a mistake for the student.
 const PASS = { gap: 2.15, clear: 2.8, wait: 3, nodeD: 22, maxOff: -(2 * LANE + 0.8), slow: 1.0, back: 2.45 };
-function pBodyPts() {          // points along the middle of the student's car, bumper to bumper
+function pBodyPts(D) {         // points along the middle of the student's car, bumper to bumper (MP: or another player's, D)
+  const P = D || YOU, half = D && D !== YOU ? CAR_HALF : CAR_HALF_P;
   const f = [Math.sin(P.h), Math.cos(P.h)], out = [];
-  for (let q = 0; q <= 6; q++) { const k = -CAR_HALF_P + CAR_HALF_P * q / 3; out.push([P.x + f[0] * k, P.z + f[1] * k]); }
+  for (let q = 0; q <= 6; q++) { const k = -half + half * q / 3; out.push([P.x + f[0] * k, P.z + f[1] * k]); }
   return out;
+}
+// MP: which player's car this AI car watches and may go round (single player: always you)
+function passTarget(c) {
+  const O = mpOthers();
+  if (!O.length) return YOU;
+  const f = [Math.sin(c.h), Math.cos(c.h)];
+  let best = YOU, bestA = 1e9;
+  for (const D of [YOU].concat(O)) {
+    const w = [D.x - c.x, D.z - c.z], al = dot(w, f), lt = Math.abs(w[0] * f[1] - w[1] * f[0]);
+    const score = al > -5 && lt < 6 ? al : 500 + Math.hypot(w[0], w[1]);
+    if (score < bestA) { bestA = score; best = D; }
+  }
+  return best;
 }
 function laneFrame(c) {        // the AI car's lane centre (no sideways offset), forward and right
   const q = pathPos(c), f = [Math.sin(q.h), Math.cos(q.h)];
@@ -3100,9 +3197,10 @@ function passClear(c, L, len, near) {
   return true;
 }
 // the student's car: brake for it, and decide when to go round it (sets c.pVt = speed limit, c.offT = sideways target)
-function passLogic(c, dt) {
+function passLogic(c, dt, D) {
+  const P = D || YOU;                 // MP: the player this car is watching (single player: you)
   if (P.curb && !P.pulling && !P.curbOut) { c.offT = c.nudgeR > now ? 1.1 : 0; c.pass = 0; return; }   // build curb: parked at the curb, out of the lane: drive on by
-  const L = laneFrame(c), pr = pBodyPts().map(([x, z]) => relTo(L, x, z));
+  const L = laneFrame(c), pr = pBodyPts(P).map(([x, z]) => relTo(L, x, z));
   const slowP = Math.abs(P.v) < PASS.slow && !P.inNode;
   // 1. never into it: stop 4 m behind a stopped car (room to pull out), 2.6 m behind a moving one
   //    (further back if it will take more room to steer round, up to 7 m)
@@ -3191,7 +3289,8 @@ function stepAI(dt) {
       }
     } else {
       const meIn = inRing(c.x, c.z);
-      for (const o of AI) {
+      const tgt = passTarget(c);          // MP: the player it may go round; any other player is kept behind like a car
+      for (const o of mpOthers().length ? AI.concat(drivers().filter(D => D !== tgt)) : AI) {
         if (o === c || o === c.squeeze) continue;
         if (!meIn && inRing(o.x, o.z)) continue;          // cars going round are handled by the yield rule
         const w = [o.x - c.x, o.z - c.z], along = dot(w, f), lat = Math.abs(w[0] * f[1] - w[1] * f[0]);
@@ -3206,7 +3305,7 @@ function stepAI(dt) {
         if (along > 0 && along < 26 && lat < 1.7) vt = Math.min(vt, Math.sqrt(2 * 3 * Math.max(0, along - 4.4)));
       }
       // Build 20: the student's car (its whole length, not just its middle)
-      if (meIn || !inRing(P.x, P.z)) passLogic(c, dt);
+      if (meIn || !inRing(tgt.x, tgt.z)) passLogic(c, dt, tgt);
       else c.pass = 0;
       if (c.pVt < vt) vt = c.pVt;
     }
@@ -3223,7 +3322,7 @@ function stepAI(dt) {
       if (dd < 14) vt = Math.min(vt, Math.sqrt(2 * 3 * Math.max(0, dd - 6.6)));
     }
     if (!rb && c.state === 'crossing') {          // Build 20: turning through an intersection: brake for the student's car anywhere on my path
-      const pts = pBodyPts();
+      const pts = mpOthers().length ? drivers().flatMap(D => pBodyPts(D)) : pBodyPts();      // MP: every player's car
       for (let du = 2; du <= 20; du += 1) {
         const q = pathPos({ path: c.path, u: c.u + du });
         if (pts.some(([x, z]) => Math.hypot(x - q.x, z - q.z) < 2.1)) { vt = Math.min(vt, Math.sqrt(6 * Math.max(0, du - 5.6))); break; }
@@ -3232,7 +3331,7 @@ function stepAI(dt) {
     if (rb && c.state !== 'approach' && c.state !== 'waiting')         // P7b: brake for anything stopped on my own path (e.g. you, waiting for a person on the exit)
       for (let du = 2; du <= 22; du += 1) {
         const q = pathPos({ path: c.path, u: c.u + du });
-        if (Math.hypot(P.x - q.x, P.z - q.z) < 1.8 || AI.some(o => o !== c && Math.hypot(o.x - q.x, o.z - q.z) < 1.8)) { vt = Math.min(vt, Math.sqrt(6 * Math.max(0, du - 6.0))); break; }
+        if (drivers().some(D => Math.hypot(D.x - q.x, D.z - q.z) < 1.8) || AI.some(o => o !== c && Math.hypot(o.x - q.x, o.z - q.z) < 1.8)) { vt = Math.min(vt, Math.sqrt(6 * Math.max(0, du - 6.0))); break; }
       }
     if (rb && c.state !== 'approach' && c.state !== 'waiting') for (const o of AI) {     // close-range safety round the curves
       if (o === c || Math.abs(o.x - c.x) > 7 || Math.abs(o.z - c.z) > 7) continue;
@@ -3285,14 +3384,14 @@ function stepAI(dt) {
   for (const c of AI) {
     if (!c.chain || c.u < c.path.len - 0.5) continue;
     const e = exitDir(DIRS[c.a], c.turn), m = exitNode(c.node, e);
-    if (!m || Math.hypot(c.x - P.x, c.z - P.z) > 120) continue;
+    if (!m || dNear(c.x, c.z) > 120) continue;
     const a = dirIndex(e), ok = ['S', 'L', 'R'].filter(t => exitNode(m, exitDir(e, t)));
     Object.assign(c, { node: m, a, turn: pick(ok.length ? ok : ['S']), u: 0, state: 'approach', arr: null, waitT: 0, go: false, commitY: undefined });
     c.path = buildPath(m, a, c.turn, 30);
     c.chain = P.lot || curbChain();      // build curb: keep cars coming along the start street until you leave it
   }
   AI = AI.filter(c => {
-    const gone = c.u >= c.path.len - 0.5 || (c.state === 'exit' && Math.hypot(c.x - P.x, c.z - P.z) > 150);
+    const gone = c.u >= c.path.len - 0.5 || (c.state === 'exit' && dNear(c.x, c.z) > 150);
     if (gone) removeCar(c);
     return !gone;
   });
@@ -3307,7 +3406,7 @@ function stepPeds(dt) {
       // P6: at the lights, people start across only on the green going their way (with time left to cross)
       const ph = p.node.sig ? sigPhase((p.side + 1) % 4) : null;
       const waitLight = ph && Math.sign(p.off) === -p.dir && Math.abs(p.off) > 6.25 && !(ph[0] === 'G' && ph[1] > 10);     // wait up on the START curb (P7 QA: not the far one), and only start with 10 s of green left
-      const inWay = waitLight || (Math.abs(p.off) > 5.4 && AI.concat([P]).some(c => {
+      const inWay = waitLight || (Math.abs(p.off) > 5.4 && AI.concat(drivers()).some(c => {      // MP: every player
         const dd = Math.hypot(c.x - nx, c.z - nz);
         if (dd < 3) return true;
         const toward = (nx - c.x) * Math.sin(c.h) + (nz - c.z) * Math.cos(c.h);
@@ -3644,9 +3743,11 @@ function renderMirror(cam, el) {
   renderer.render(scene, cam);
 }
 function frame(t) {
-  const dt = Math.min(0.05, (t - last) / 1000);
+  let dt = Math.min(0.05, (t - last) / 1000), subs = 1;
+  if (mpOn()) { const el = Math.max(0, (t - last) / 1000); subs = Math.max(1, Math.min(20, Math.ceil(el / 0.05))); dt = Math.min(0.05, el / subs); }   // MP: a slow frame is done in small steps (game time keeps up with real time)
   last = t;
-  for (let k = 0; k < (window.ROAD_FAST || 1); k++) {     // ROAD_FAST: test speed-up only
+  for (let k = 0; k < subs * (window.ROAD_FAST || 1); k++) {     // ROAD_FAST: test speed-up only
+    if (mpOn()) { mpStep(dt); continue; }                         // MP: the town keeps going while you read a card
     if (P.failed || P.done || !started || overlayOpen()) break;     // P7: any menu or panel pauses the drive
     if (window.ROAD_BOT) window.ROAD_BOT(dt);
     now += dt; P.t += dt;
@@ -3657,6 +3758,7 @@ function frame(t) {
     if (SCENARIO === 'country') crStep(dt);   // P7g
     checkRules(dt); checkBeams(dt);
   }
+  if (mpOn() && MPH.frame) MPH.frame();       // MP: draw the other players (and, on a joiner, the host's traffic)
   updateBeams(false);
   if (P.signal && Math.floor(now * 2.5) !== lastBlink) { lastBlink = Math.floor(now * 2.5); if (lastBlink % 2 === 0) tick(); }
   if (msgT > 0 && (msgT -= dt) <= 0) msg('');
@@ -3682,6 +3784,7 @@ function frame(t) {
   if (P.yaw >= 0.6 && P.yaw <= 1.8) P.chkL = true;
   if (P.yaw <= -0.6 && P.yaw >= -1.8) P.chkR = true;
   stepRain(dt);
+  if (window.ROAD_NORENDER) { requestAnimationFrame(frame); return; }     // tests only: run without drawing (several tabs on one slow test machine)
   // main view
   const w = view.clientWidth, h = view.clientHeight;
   renderer.setScissorTest(false);
@@ -3701,9 +3804,24 @@ function frame(t) {
   requestAnimationFrame(frame);
 }
 
+// MP: one step of a multiplayer drive. Only the host moves the traffic and the people walking; you drive
+// whenever you have started (menus don't pause it: the other players keep going).
+function mpStep(dt) {
+  const playing = started && !P.failed && !P.done;
+  if (playing && window.ROAD_BOT) window.ROAD_BOT(dt);
+  now += dt;
+  if (playing) { P.t += dt; stepPlayer(dt); }
+  if (MPH.host) { stepAI(dt); stepPeds(dt); stepWalkers(dt); if (MPH.hostStep) MPH.hostStep(); }
+  if (!playing) return;
+  if (PRACTICE.active) return PRACTICE.step(dt);
+  stepIntersections(dt);
+  if (SCENARIO === 'country') crStep(dt);
+  checkRules(dt); checkBeams(dt);
+}
+
 // ---------- input ----------
 let keyGas = false, keyBrake = false, keyClutch = false, started = false, holdOn = true;
-function start() { if (!started) { started = true; } $('goal').hidden = true; ac(); }
+function start() { if (MPH && MPH.lobby) return; if (!started) { started = true; } $('goal').hidden = true; ac(); }   // MP: nothing starts behind the lobby
 // P2: arrows drive the car; W A S D move your head
 const KEY = { KeyW: 'gas', KeyS: 'brake', Space: 'brake', KeyA: 'left', KeyD: 'right' };   // P3: W A S D drive
 const ACT_KEY = { ArrowUp: 'LOOKC', ArrowLeft: 'LOOKL', ArrowRight: 'LOOKR', ArrowDown: 'SHOULDER',   // P3: arrows = head
@@ -3854,3 +3972,12 @@ window.ROAD = { gapTooSmall, lotCar, get WALK() { return WALK; }, PARKED, LOT, B
   playerSees, steerGain, get spawnLog() { return spawnLog; }, set spawnLog(v) { spawnLog = v; }, nodeAt, stepLotTraffic, beamCars, get carGeom() { const z = CARS[carCfg.size] || CARS.medium; return { wb: z.wb, rb: z.half - z.rearOH, half: z.half }; }, get highOn() { return highOn; }, _headlight: headlight, _scene: scene, _THREE: THREE, _rig: rig, carMesh, rrPose, MAT, get camera() { return camera; }, get keyBrake() { return keyBrake; },
   get AREA() { return SCENARIO === 'country' || P.x > 3000 ? 'c' : PRACTICE.active ? 'p' : 't'; },   /* build 18: which world you are in (ghosts.js shows only classmates in the same one) */
   findNext, RB_NODES, get rbLeft() { return P.rbLeft || []; }, CURB_START, BELT_COUNTS, spawnCurbBike: () => curbBike(true) };   /* build curb */   // for testing (P7b: RB_NODES, rbLeft = roundabouts the plan still has to visit)
+// Build 26: MP: what the multiplayer page (road-ready-multi/mpsim.js) may use. Not set in single player.
+if (MPH) MPH.sim = {
+  get now() { return now; }, set now(v) { now = v; }, get AI() { return AI; }, set AI(v) { AI = v; }, get PEDS() { return PEDS; }, set PEDS(v) { PEDS = v; },
+  get WALK() { return WALK; }, set WALK(v) { WALK = v; }, get started() { return started; }, get night() { return night; }, get SCENARIO() { return SCENARIO; },
+  get MISTAKES() { return MISTAKES; }, get keyBrake() { return keyBrake; }, planTotal: () => planTotal(),
+  P, NODES, DIRS, SIG, SIG_NODE, RB, CW, LANE, LINE, CAR_HALF, PARKED, school, MAT, scene, THREE, right,
+  buildPath, pathPos, carMesh, removeCar, removeMesh, pedMesh, placePed, prepareNode, fillLot, placeSchool, rrPose,
+  waitingAt, blockReason, msg: (t, s) => msg(t, s), mistake: (t, w) => mistake(t, w), putBack: () => putBack(), reset: () => reset(), carOverlap, act: (a) => act(a),
+};

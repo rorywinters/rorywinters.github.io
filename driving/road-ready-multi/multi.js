@@ -1,5 +1,8 @@
 // ==========================================================
-//  ROAD READY MULTIPLAYER - LOBBY + SYNC - M1
+//  ROAD READY MULTIPLAYER - LOBBY + SYNC - M2
+//  M2: the drive itself is the MAIN simulator (../road-ready/sim.js) with the
+//  multiplayer layer in mpsim.js; this file is unchanged apart from the
+//  scoreboard (intersections, points, drives done) and crashes (crashFrom).
 //  Lobby: "Host a drive" (makes a 4-digit code, lists who joined, START) or
 //  "Join a drive" (type the code + your name). 4 drivers at most.
 //  Star network: every joiner talks only to the host; the host passes each
@@ -101,8 +104,8 @@ function onHostConn(conn) {
     stats.rx++;
     if (m.t === 'st') { m.id = id; mp.applyState(m, roster.get(id)); broadcast(m, id); }
     else if (m.t === 'crash') {
-      const fwd = { t: 'crash', from: id, to: m.to };
-      if (m.to === 0) gotCrash(id); else { const c2 = conns.get(m.to); if (c2) c2.conn.send(fwd); }
+      const fwd = { t: 'crash', from: id, to: m.to, x: m.x, z: m.z };
+      if (m.to === 0) gotCrash(id, m.x, m.z); else { const c2 = conns.get(m.to); if (c2) c2.conn.send(fwd); }
     } else if (m.t === 'bye') conn.close();
   });
   conn.onClose(() => { clearTimeout(timer); if (id !== null && conns.get(id) && conns.get(id).conn === conn) dropPlayer(id); });
@@ -166,7 +169,7 @@ function onJoinData(m) {
     case 'w': if (running) mp.applyWorld(m); break;
     case 'st': if (running && m.id !== myId) mp.applyState(m, roster.get(m.id)); break;
     case 'left': roster.delete(m.id); mp.remove(m.id, ' left the drive.'); renderRoster(); board(); break;
-    case 'crash': if (m.to === myId) gotCrash(m.from); break;
+    case 'crash': if (m.to === myId) gotCrash(m.from, m.x, m.z); break;
     case 'end': hostGone(); break;
   }
 }
@@ -194,13 +197,13 @@ function leaveNet() {
 }
 
 // ---------------- during the drive ----------------
-function gotCrash(fromId) {
-  const n = roster.get(fromId) || 'Another player', D = MP.remotes.get(fromId);
-  if (D && Math.hypot(D.x - R.P.x, D.z - R.P.z) > 10) return;      // old news: you are nowhere near them now (e.g. you already pressed RESET)
-  mp.fail('CRASH', n + ' hit your car. A crash between two players counts for both drivers.');
+function gotCrash(fromId, x, z) {
+  const n = roster.get(fromId) || 'Another player';
+  if (typeof x === 'number' && Math.hypot(x - R.P.x, z - R.P.z) > 8) return;      // old news: you are nowhere near where it happened now (e.g. you pressed RESET)
+  mp.crashFrom(n);
 }
-MP.onCrash = (id) => {
-  const m = { t: 'crash', from: myId, to: id };
+MP.onCrash = (id, x, z) => {
+  const m = { t: 'crash', from: myId, to: id, x, z };
   if (role === 'host') { const c = conns.get(id); if (c) c.conn.send(m); }
   else if (role === 'join' && hostConn) hostConn.send(m);
 };
@@ -226,19 +229,21 @@ function tick() {
   }
   if (tickN % 3 === 0) board();
 }
-// the scoreboard: name, intersections done this drive, mistakes (fails), drives finished
+// the scoreboard: name, intersections done this drive, points this drive (−1 a mistake), drives finished
+const WHERE = { c: ' (country road)', p: ' (practice lot)' };
 function board() {
   const rows = [];
   for (const { id, name } of rosterList()) {
-    const D = id === myId ? null : MP.remotes.get(id);
-    if (id !== myId && !D && running) continue;
-    const st = id === myId ? R.P.stops || 0 : D ? D.stops : 0;
-    const fl = id === myId ? MP.fails : D ? D.fails : 0;
-    const fi = id === myId ? MP.finished : D ? D.finished : 0;
-    const state = id === myId ? (R.P.failed ? ' ✖' : R.P.done ? ' ✔' : '') : D && D.failed ? ' ✖' : D && D.done ? ' ✔' : '';
-    rows.push('<tr' + (id === myId ? ' class="me"' : '') + '><td><i style="background:' + mp.SLOT_CSS[id % 4] + '"></i>' + esc(name) + state + '</td><td>' + st + '/8</td><td>' + fl + '</td><td>' + fi + '</td></tr>');
+    const me = id === myId, D = me ? null : MP.remotes.get(id);
+    if (!me && !D && running) continue;
+    const st = me ? R.P.stops || 0 : D ? D.stops : 0, tot = me ? R.STOPS_TO_FINISH : D ? D.tot : 8;
+    const pt = me ? R.MISTAKES.length : D ? D.points : 0;
+    const fi = me ? MP.finished : D ? D.finished : 0;
+    const area = me ? R.AREA : D ? D.area : 't';
+    const state = me ? (R.P.failed ? ' ✖' : R.P.done ? ' ✔' : '') : D && D.failed ? ' ✖' : D && D.done ? ' ✔' : '';
+    rows.push('<tr' + (me ? ' class="me"' : '') + '><td><i style="background:' + mp.SLOT_CSS[id % 4] + '"></i>' + esc(name) + state + (WHERE[area] ? '<small>' + WHERE[area] + '</small>' : '') + '</td><td>' + (area === 't' ? st + '/' + tot : '–') + '</td><td>' + (pt ? '−' + pt : '0') + '</td><td>' + fi + '</td></tr>');
   }
-  $('mpBoard').innerHTML = '<div class="hd">Drive ' + esc(code) + (role === 'solo' ? ' (ended)' : '') + '</div><table><tr><th>Driver</th><th title="Intersections done in this drive">Int.</th><th title="Mistakes (fails)">Fails</th><th title="Drives finished">Done</th></tr>' + rows.join('') + '</table>';
+  $('mpBoard').innerHTML = '<div class="hd">Drive ' + esc(code) + (role === 'solo' ? ' (ended)' : '') + '</div><table><tr><th>Driver</th><th title="Intersections done in this drive">Int.</th><th title="Points this drive: each mistake costs 1">Points</th><th title="Drives finished">Done</th></tr>' + rows.join('') + '</table>';
 }
 window.addEventListener('pagehide', () => {
   if (role === 'host') broadcast({ t: 'end' });
