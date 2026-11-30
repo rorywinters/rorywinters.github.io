@@ -1,12 +1,14 @@
 <!DOCTYPE html>
-<!-- MEASUREMENT LAB - AREA & VOLUME CONVERSIONS - V11 (test version for Rory) -->
+<!-- MEASUREMENT LAB - AREA & VOLUME CONVERSIONS - V12 (test version for Rory) -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<title>Measurement Lab — Area &amp; volume conversions (V11)</title>
+<title>Measurement Lab — Area &amp; volume conversions (V12)</title>
 <link rel="stylesheet" href="../common/lab.css?v=9">
+<!-- V12: Three.js (local copy) for the 3D view; only loaded when "3D view" is pressed -->
+<script type="importmap">{ "imports": { "three": "../../assets/three/three.module.min.js" } }</script>
 <style>
 .pic{background:linear-gradient(#fbfdff,#e7eff5);border:1px solid var(--line);border-radius:10px;padding:6px}
 .pic svg{display:block;width:100%;height:clamp(180px,34vh,320px)}
@@ -29,6 +31,13 @@
 .qtabs button.half{background:#fef9c3;border-color:#ca8a04;color:#713f12}
 .qtabs button.no{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
 .qtabs button.tried{border-style:dashed}
+/* V12: 3D view */
+.v3{width:100%;height:clamp(180px,34vh,320px);touch-action:none;cursor:grab;border-radius:8px;overflow:hidden;position:relative}
+.v3 canvas{display:block;width:100%!important;height:100%!important}
+.viewbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
+.viewbar button[aria-pressed="true"]{background:#e0ecf7;border-color:#0c5a8e;font-weight:700}
+.viewbar .v3msg{font-size:.85rem;color:var(--muted,#5a6b78)}
+#stage .ns *{vector-effect:non-scaling-stroke}
 #nextLevel{background:#16a34a;border-color:#15803d;color:#fff;font-weight:700}
 @media (max-width:640px){.wrow .wl{min-width:0;flex-basis:100%}}
 </style>
@@ -42,7 +51,9 @@
   <span class="chip" id="scoreChip">Score 0 / 10</span>
 </div>
 <main>
-  <div class="pic"><svg id="stage" role="img" aria-label="The object with its measurements in centimetres" viewBox="0 0 600 320" xmlns="http://www.w3.org/2000/svg"></svg></div>
+  <div class="pic"><svg id="stage" role="img" aria-label="The object with its measurements in centimetres" viewBox="0 0 600 320" xmlns="http://www.w3.org/2000/svg"></svg>
+    <div id="v3" class="v3" hidden aria-label="3D view of the object: drag to turn it, pinch or scroll to zoom"></div>
+    <div class="viewbar" id="viewbar"><button type="button" id="v3on">3D view</button><button type="button" id="v3off">Flat drawing</button><button type="button" id="v3reset" hidden>Reset view</button><span class="v3msg" id="v3msg"></span></div></div>
   <div class="bar">
     <div class="group" role="group" aria-label="Level"><span class="lbl">Level</span><button data-level="1">10</button><button data-level="2">10+</button><button data-level="3">10++</button></div>
     <div class="group" id="dirRow" role="group" aria-label="Direction"><span class="lbl">Change</span><button data-dir="cm2in">cm → in</button><button data-dir="in2cm">in → cm</button></div>
@@ -78,14 +89,15 @@
     </details>
   </div>
 </main>
-<footer>V11 · Test version. Level 10: lengths. Level 10+: area of a rectangle. Level 10++: volume of a box. Shape: Combined adds an L shape (two rectangles) and a box with a cube on top. Change: cm → in or in → cm. Whole numbers under 10. Manitoba Grade 10 Introduction to Applied and Pre-Calculus Mathematics, 10I.M.2 and 10I.M.3.</footer>
+<footer>V12 · Test version. Every object has its own drawing; Levels 10+ and 10++ have a 3D view you can turn and zoom. Level 10: lengths. Level 10+: area of a rectangle. Level 10++: volume of a box. Shape: Combined adds an L shape (two rectangles) and a box with a cube on top. Change: cm → in or in → cm. Whole numbers under 10. Manitoba Grade 10 Introduction to Applied and Pre-Calculus Mathematics, 10I.M.2 and 10I.M.3.</footer>
 <script src="../common/levels.js?v=6"></script>
 <script src="../common/session.js?v=7"></script>
 <script src="../common/testmode.js?v=2"></script>
 <script src="../common/results.js?v=2"></script>
 <script>
 // ==========================================================
-//  MEASUREMENT LAB - AREA & VOLUME CONVERSIONS - V11
+//  MEASUREMENT LAB - AREA & VOLUME CONVERSIONS - V12
+//  V12 (Rory): each object has its own simple drawing (ART1 / ART2 / ART3 / ART2C / ART3C), same outline and dimensions.
 //  Level 1 (10): convert one length, cm -> in.
 //  Level 2 (10+): rectangle, area cm² -> in².  Level 3 (10++): box, volume cm³ -> in³.
 //  All sizes are whole centimetres from 1 to 9.
@@ -101,16 +113,16 @@ const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.f
 const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const f2 = v => v.toFixed(2), r2 = v => Math.round(v * 100) / 100;
 const K = 2.54, K2 = 6.4516, K3 = 16.387064;
-const ONE = [['Paper clip', 3, 5], ['Eraser', 4, 6], ['AA battery', 5, 5], ['Crayon', 8, 9], ['Pencil sharpener', 3, 4], ['Key', 5, 7], ['Toonie (across)', 3, 3], ['Lego brick', 3, 3],
+const ONE = [['Paper clip', 3, 5], ['Eraser', 4, 6], ['AA battery', 5, 5], ['Crayon', 8, 9], ['Pencil sharpener', 3, 4], ['Key', 5, 7], ['Toonie (across)', 3, 3], ['Building block', 3, 3],
   ['Thumb drive', 4, 6], ['Golf tee', 5, 5], ['Bottle cap (across)', 3, 3], ['Chalk', 7, 8], ['Matchbox', 5, 6], ['Domino', 4, 5]];
 const TWO = [['Sticky note', 7, 7, 7, 7], ['Playing card', 9, 9, 6, 6], ['Bookmark', 8, 9, 2, 3], ['Coaster', 9, 9, 9, 9], ['Eraser top', 5, 6, 2, 2], ['Photo booth strip', 9, 9, 4, 5],
   ['Stamp', 3, 4, 2, 3], ['Name tag', 8, 9, 5, 6], ['Domino face', 4, 5, 2, 2], ['Phone screen', 9, 9, 5, 6], ['Floor tile sample', 7, 9, 7, 9], ['Bandage', 7, 8, 2, 2], ['Gum pack', 7, 8, 2, 3], ['Business card', 9, 9, 5, 5]];
-const THREE = [['Dice', 2, 2, 2, 2, 2, 2], ['Eraser', 5, 6, 2, 3, 1, 1], ['Rubik\'s-style cube', 6, 6, 6, 6, 6, 6], ['Juice box', 6, 7, 4, 4, 9, 9], ['Matchbox', 5, 6, 4, 4, 2, 2], ['Gift box', 8, 9, 8, 9, 5, 7],
-  ['Tea box', 9, 9, 7, 8, 6, 7], ['Ring box', 5, 6, 5, 6, 4, 5], ['Sugar cube', 1, 1, 1, 1, 1, 1], ['Lego brick', 3, 3, 2, 2, 1, 1], ['Butter block', 9, 9, 6, 6, 3, 4], ['Sticky note pad', 7, 7, 7, 7, 2, 3], ['Battery pack', 7, 8, 3, 4, 2, 3], ['Candle', 5, 6, 5, 6, 7, 9]];
+const THREE = [['Dice', 2, 2, 2, 2, 2, 2], ['Eraser', 5, 6, 2, 3, 1, 1], ['Puzzle cube', 6, 6, 6, 6, 6, 6], ['Juice box', 6, 7, 4, 4, 9, 9], ['Matchbox', 5, 6, 4, 4, 2, 2], ['Gift box', 8, 9, 8, 9, 5, 7],
+  ['Tea box', 9, 9, 7, 8, 6, 7], ['Ring box', 5, 6, 5, 6, 4, 5], ['Sugar cube', 1, 1, 1, 1, 1, 1], ['Building block', 3, 3, 2, 2, 1, 1], ['Butter block', 9, 9, 6, 6, 3, 4], ['Sticky note pad', 7, 7, 7, 7, 2, 3], ['Battery pack', 7, 8, 3, 4, 2, 3], ['Candle', 5, 6, 5, 6, 7, 9]];
 
 // V7: COMBINED shapes (Rory): a smaller part joined to a bigger one. Area: two rectangles (an L shape).
 // Volume: a box with a smaller cube sitting on top. [name, big part ranges..., small part ranges...]
-const TWO_C = [['L-shaped sticker', 6, 9, 5, 8, 2, 4, 2, 3], ['Tetris L block', 6, 9, 4, 7, 2, 3, 1, 3], ['Folder with a tab', 7, 9, 6, 9, 2, 3, 1, 2], ['Key tag with a tab', 5, 7, 3, 5, 2, 3, 1, 2],
+const TWO_C = [['L-shaped sticker', 6, 9, 5, 8, 2, 4, 2, 3], ['Game L block', 6, 9, 4, 7, 2, 3, 1, 3], ['Folder with a tab', 7, 9, 6, 9, 2, 3, 1, 2], ['Key tag with a tab', 5, 7, 3, 5, 2, 3, 1, 2],
   ['Shelf bracket', 6, 9, 5, 8, 2, 4, 1, 3], ['Name badge with a clip tab', 6, 9, 4, 6, 2, 3, 1, 2], ['Puzzle piece (L)', 5, 8, 4, 7, 2, 4, 1, 3], ['Bookend (side view)', 5, 7, 6, 9, 2, 4, 1, 3],
   ['Stamp with a tab', 4, 6, 3, 5, 1, 2, 1, 2], ['Step template', 6, 9, 5, 8, 2, 4, 2, 4]];
 const THREE_C = [['Two-tier gift box', 6, 9, 5, 8, 3, 5, 2, 4], ['Toy block on a box', 6, 9, 5, 8, 3, 6, 2, 4], ['Box with a cube lid knob', 7, 9, 6, 8, 2, 4, 1, 2], ['Podium (1st place block)', 6, 9, 4, 6, 3, 5, 2, 3],
@@ -203,6 +215,313 @@ const ok = (s, raw) => { const v = parseFloat(String(raw).replace(',', '.')); if
   const e = Math.abs(v - s.val); if (s.alt !== undefined && Math.abs(v - s.alt) <= 0.011) return true;   // the product of the rounded inches is right too
   return s.rel ? e <= Math.max(0.011, s.val * s.rel) : e <= s.tol; };
 
+// ---------- V12 object art (Rory: "all of your objects look the same, only the name changes") ----------
+// Every object gets its own simple flat drawing. Each drawing fills EXACTLY the measured outline
+// (lengths: from x to x + w; rectangles: the rectangle; boxes: the box), so the dimension lines still
+// meet the object's ends. A name with no art falls back to the plain shape. No logos, brands or text.
+const OL = '#3d3654', BG = '#eef3f8';
+const SW = `stroke="${OL}" stroke-width="2" stroke-linejoin="round"`;
+const cl = (v, a, b) => Math.max(a, Math.min(b, v));
+const n1 = v => Math.round(v * 10) / 10;
+const seeded = s => () => (s = (s * 9301 + 49297) % 233280) / 233280;
+const heart = (cx, cy, s, f) => `<path d="M${cx},${cy + s * .5} C${cx - s * 1.1},${cy - s * .15} ${cx - s * .5},${cy - s * .85} ${cx},${cy - s * .3} C${cx + s * .5},${cy - s * .85} ${cx + s * 1.1},${cy - s * .15} ${cx},${cy + s * .5}Z" fill="${f}"/>`;
+const star = (cx, cy, r, f, st = '') => { let p = ''; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * .45 : r; p += (i ? 'L' : 'M') + n1(cx + rr * Math.cos(a)) + ',' + n1(cy + rr * Math.sin(a)); } return `<path d="${p}Z" fill="${f}" ${st}/>`; };
+const squig = (x, y, w, c = '#2b59c3', sw = 2, a = 3) => { let p = `M${n1(x)},${n1(y)}`; const n = Math.max(3, Math.round(w / 14)); for (let i = 1; i <= n; i++) p += ` Q${n1(x + (i - .5) * w / n)},${n1(y + (i % 2 ? -a : a))} ${n1(x + i * w / n)},${n1(y)}`; return `<path d="${p}" fill="none" stroke="${c}" stroke-width="${sw}" stroke-linecap="round"/>`; };
+const PIPS = { 1: [[.5, .5]], 2: [[.27, .27], [.73, .73]], 3: [[.25, .25], [.5, .5], [.75, .75]], 4: [[.27, .27], [.73, .27], [.27, .73], [.73, .73]],
+  5: [[.27, .27], [.73, .27], [.5, .5], [.27, .73], [.73, .73]], 6: [[.27, .22], [.73, .22], [.27, .5], [.73, .5], [.27, .78], [.73, .78]] };
+const pipsAt = (x, y, w, h, n, r, f = '#1f2937') => PIPS[n].map(([u, v]) => `<circle cx="${n1(x + u * w)}" cy="${n1(y + v * h)}" r="${n1(r)}" fill="${f}"/>`).join('');
+const clipG = (id, shape, inner) => `<clipPath id="${id}">${shape}</clipPath><g clip-path="url(#${id})">${inner}</g>`;
+// a scalloped (perforated) outline around a clockwise polygon, like the edge of a stamp
+const perf = (pts, pr) => { let d = `M${n1(pts[0][0])},${n1(pts[0][1])}`;
+  for (let i = 0; i < pts.length; i++) { const [ax, ay] = pts[i], [bx, by] = pts[(i + 1) % pts.length], L = Math.hypot(bx - ax, by - ay), ux = (bx - ax) / L, uy = (by - ay) / L, n = Math.max(1, Math.round(L / (pr * 3.3))), sp = L / n;
+    for (let k = 0; k < n; k++) { const c = (k + .5) * sp; d += ` L${n1(ax + ux * (c - pr))},${n1(ay + uy * (c - pr))} A${pr},${pr} 0 0 0 ${n1(ax + ux * (c + pr))},${n1(ay + uy * (c + pr))}`; }
+    d += ` L${n1(bx)},${n1(by)}`; }
+  return d + 'Z'; };
+
+// ===== Level 10: lengths. ART1[name](x, w, cy) -> { s: svg, yb: lowest point, yl / yr: y of the left / right end }
+const ART1 = {
+  'Paper clip': (x, w, cy) => { const H = cl(w * .3, 30, 52), t = 4, r1 = H / 2 - t / 2, x0 = x + t / 2, x1 = x + w - t / 2, ra = r1 * .82, rb = r1 * .5, y2 = cy + r1 - 2 * ra, xi = x0 + w * .16;
+    const d = `M${x0 + w * .8},${cy - r1} H${x0 + r1} A${r1},${r1} 0 0 0 ${x0 + r1},${cy + r1} H${x1 - ra} A${ra},${ra} 0 0 0 ${x1 - ra},${y2} H${xi + rb} A${rb},${rb} 0 0 0 ${xi + rb},${y2 + 2 * rb} H${x0 + w * .66}`;
+    return { s: `<path d="${d}" fill="none" stroke="#5f6b7a" stroke-width="${t}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#e2e8f0" stroke-width="1.3" stroke-linecap="round"/>`, yb: cy + H / 2, yl: cy, yr: cy + r1 - ra }; },
+  'Eraser': (x, w, cy) => { const H = cl(w * .32, 34, 56), y = cy - H / 2; return { s: eraserFlat(x, y, w, H), yb: y + H, yl: y + H - 5, yr: y + H - 5 }; },
+  'AA battery': (x, w, cy) => { const H = cl(w * .26, 30, 54), nw = cl(w * .035, 6, 10), nh = H * .38, bw = w - nw, y = cy - H / 2, bx = x + bw * .66;
+    return { s: `<rect x="${x + bw - 4}" y="${cy - nh / 2}" width="${nw + 4}" height="${nh}" rx="2" fill="#c7ccd4" ${SW}/>` +
+      clipG('oc', `<rect x="${x}" y="${y}" width="${bw}" height="${H}" rx="5"/>`, `<rect x="${x}" y="${y}" width="${bw}" height="${H}" fill="#2f3442"/><rect x="${bx}" y="${y}" width="${x + bw - bx}" height="${H}" fill="#f2b632"/>` +
+        `<rect x="${x}" y="${y}" width="5" height="${H}" fill="#c7ccd4"/><rect x="${x + bw - 5}" y="${y}" width="5" height="${H}" fill="#c7ccd4"/><rect x="${x}" y="${y + H * .14}" width="${bw}" height="${H * .12}" fill="#fff" opacity=".22"/>`) +
+      `<rect x="${x}" y="${y}" width="${bw}" height="${H}" rx="5" fill="none" ${SW}/>` +
+      `<path d="M${bx + (x + bw - bx) / 2 - 7},${cy} h14 M${bx + (x + bw - bx) / 2},${cy - 7} v14" stroke="#2f3442" stroke-width="3.5" stroke-linecap="round"/><path d="M${x + 14},${cy} h12" stroke="#c7ccd4" stroke-width="3.5" stroke-linecap="round"/>`,
+      yb: y + H, yl: y + H - 5, yr: cy + nh / 2 }; },
+  'Crayon': (x, w, cy) => { const H = cl(w * .11, 30, 40), tl = H * 1.5, y = cy - H / 2, c = '#e2453c', dk = '#9f2a23', wx = x + tl + H * .5, ww = w - tl - H * .5 - H * .35;
+    let zz = ''; [wx + 6, wx + 16, wx + ww - 16, wx + ww - 6].forEach(zx => { zz += `<path d="M${zx},${y} l-4,${H / 4} l4,${H / 4} l-4,${H / 4} l4,${H / 4}" fill="none" stroke="${dk}" stroke-width="2"/>`; });
+    return { s: `<path d="M${x + tl + 2},${y} L${x + tl * .35},${cy - H * .18} L${x},${cy - H * .12} L${x},${cy + H * .12} L${x + tl * .35},${cy + H * .18} L${x + tl + 2},${y + H} Z" fill="${c}" ${SW}/>` +
+      `<rect x="${x + tl}" y="${y}" width="${w - tl}" height="${H}" rx="3" fill="${c}" ${SW}/><rect x="${wx}" y="${y}" width="${ww}" height="${H}" fill="#f6b4ae" ${SW}/>` + zz +
+      `<ellipse cx="${wx + ww / 2}" cy="${cy}" rx="${ww * .2}" ry="${H * .3}" fill="${dk}"/><rect x="${x + tl}" y="${y + 4}" width="${w - tl - 4}" height="3" fill="#fff" opacity=".3"/>`,
+      yb: y + H, yl: cy + H * .12, yr: y + H - 3 }; },
+  'Pencil sharpener': (x, w, cy) => { const H = cl(w * .5, 50, 80), y = cy - H / 2;
+    return { s: `<rect x="${x}" y="${y}" width="${w}" height="${H}" rx="7" fill="#3b82f6" ${SW}/><rect x="${x + 4}" y="${y + 4}" width="${w - 8}" height="${H * .18}" rx="4" fill="#fff" opacity=".2"/>` +
+      `<rect x="${x + w * .1}" y="${y + H * .1}" width="${w * .8}" height="${H * .22}" rx="2" fill="#cbd5e1" ${SW}/><circle cx="${x + w * .5}" cy="${y + H * .21}" r="${H * .06}" fill="#94a3b8" stroke="${OL}" stroke-width="1.2"/>` +
+      `<circle cx="${x + w * .3}" cy="${cy + H * .14}" r="${H * .22}" fill="#1e293b" ${SW}/><circle cx="${x + w * .3}" cy="${cy + H * .14}" r="${H * .1}" fill="#0f172a" stroke="#475569" stroke-width="1.5"/>` +
+      [0, 1, 2, 3].map(i => `<line x1="${x + w * (.62 + i * .08)}" y1="${cy - H * .02}" x2="${x + w * (.62 + i * .08)}" y2="${cy + H * .32}" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round"/>`).join(''),
+      yb: y + H, yl: y + H - 7, yr: y + H - 7 }; },
+  'Key': (x, w, cy) => { const H = cl(w * .3, 54, 84), R = H / 2, ty = cy - H * .16, by = cy + H * .1, tY = cy + H * .3, tipL = H * .3, xa = x + w - tipL, xb = x + H * 1.3, n = 5, tw = (xa - xb) / n, dep = [1, .55, .9, .45, .8];
+    let teeth = ''; for (let i = 0; i < n; i++) { const s = xa - i * tw, yy = by + dep[i] * (tY - by); teeth += ` L${n1(s)},${n1(by)} L${n1(s - tw * .3)},${n1(yy)} L${n1(s - tw * .65)},${n1(yy)} L${n1(s - tw)},${n1(by)}`; }
+    return { s: `<path d="M${x + H * .9},${ty} H${xa} L${x + w},${(ty + by) / 2} L${xa},${by}${teeth} L${x + H * .9},${by} Z" fill="#e0b341" ${SW}/>` +
+      `<line x1="${x + H * 1.15}" y1="${cy - H * .04}" x2="${xa - 4}" y2="${cy - H * .04}" stroke="#a87a17" stroke-width="2.5" stroke-linecap="round"/>` +
+      `<rect x="${x + H * .86}" y="${cy - H * .25}" width="${H * .2}" height="${H * .5}" rx="3" fill="#d29f2a" ${SW}/>` +
+      `<circle cx="${x + R}" cy="${cy}" r="${R - 1}" fill="#e0b341" ${SW}/><circle cx="${x + R}" cy="${cy}" r="${R * .72}" fill="none" stroke="#b8891f" stroke-width="2"/><circle cx="${x + R * .62}" cy="${cy}" r="${R * .26}" fill="${BG}" ${SW}/>`,
+      yb: cy + R, yl: cy, yr: (ty + by) / 2 }; },
+  'Toonie (across)': (x, w, cy) => { const r = w / 2, cx = x + r;
+    return { s: `<circle cx="${cx}" cy="${cy}" r="${r - 1}" fill="#cfd6de" ${SW}/><circle cx="${cx}" cy="${cy}" r="${r * .88}" fill="none" stroke="#9aa3ad" stroke-width="3" stroke-dasharray="1.5 5" stroke-linecap="round"/>` +
+      `<circle cx="${cx}" cy="${cy}" r="${r * .6}" fill="#d8b24a" stroke="#9c7a22" stroke-width="2"/><circle cx="${cx}" cy="${cy}" r="${r * .48}" fill="none" stroke="#b48f2c" stroke-width="1.5"/>` +
+      `<path d="M${cx - r * .62},${cy - r * .5} A${r * .8},${r * .8} 0 0 1 ${cx + r * .1},${cy - r * .8}" fill="none" stroke="#fff" stroke-width="3" opacity=".6" stroke-linecap="round"/>`,
+      yb: cy + r, yl: cy, yr: cy }; },
+  'Building block': (x, w, cy) => { const H = w * .36, y = cy - H / 2 + 4, sh = H * .22, sw = w * .14; let st = '';
+    for (let i = 0; i < 4; i++) { const sx = x + w * (.125 + i * .25) - sw / 2; st += `<rect x="${sx}" y="${y - sh}" width="${sw}" height="${sh + 3}" rx="2" fill="#d93a30" ${SW}/><rect x="${sx + 3}" y="${y - sh + 3}" width="${sw * .3}" height="${sh - 4}" fill="#fff" opacity=".3"/>`; }
+    return { s: st + `<rect x="${x}" y="${y}" width="${w}" height="${H}" rx="3" fill="#d93a30" ${SW}/><rect x="${x + 4}" y="${y + H * .7}" width="${w - 8}" height="${H * .22}" fill="#000" opacity=".12"/><rect x="${x + 4}" y="${y + 4}" width="${w * .5}" height="3" fill="#fff" opacity=".3"/>`,
+      yb: y + H, yl: y + H - 3, yr: y + H - 3 }; },
+  'Thumb drive': (x, w, cy) => { const H = cl(w * .3, 40, 62), pw = w * .24, ph = H * .62, rr = H * .3, t = cy - H / 2, b = cy + H / 2;
+    return { s: `<rect x="${x}" y="${cy - ph / 2}" width="${pw + 4}" height="${ph}" rx="2" fill="#d4d9e0" ${SW}/><rect x="${x + pw * .25}" y="${cy - ph * .25}" width="${pw * .18}" height="${ph * .18}" fill="#4b5563"/><rect x="${x + pw * .6}" y="${cy - ph * .25}" width="${pw * .18}" height="${ph * .18}" fill="#4b5563"/>` +
+      `<path d="M${x + pw},${t} H${x + w - rr} A${rr},${rr} 0 0 1 ${x + w},${t + rr} V${b - rr} A${rr},${rr} 0 0 1 ${x + w - rr},${b} H${x + pw} Z" fill="#14a39a" ${SW}/>` +
+      [0, 1, 2, 3].map(i => `<line x1="${x + pw + (w - pw) * (.2 + i * .1)}" y1="${t + H * .25}" x2="${x + pw + (w - pw) * (.2 + i * .1)}" y2="${b - H * .25}" stroke="#0d7c74" stroke-width="3" stroke-linecap="round"/>`).join('') +
+      `<circle cx="${x + w - rr}" cy="${cy}" r="${H * .12}" fill="${BG}" ${SW}/><circle cx="${x + pw + (w - pw) * .1}" cy="${t + H * .22}" r="2.5" fill="#86efac"/>`,
+      yb: b, yl: cy + ph / 2, yr: b - rr }; },
+  'Golf tee': (x, w, cy) => { const H = cl(w * .2, 32, 46);
+    return { s: `<path d="M${x},${cy - H / 2} Q${x + H * .3},${cy} ${x},${cy + H / 2} C${x + w * .08},${cy + H * .45} ${x + w * .12},${cy + H * .14} ${x + w * .22},${cy + H * .12} L${x + w * .86},${cy + H * .1} L${x + w},${cy} L${x + w * .86},${cy - H * .1} L${x + w * .22},${cy - H * .12} C${x + w * .12},${cy - H * .14} ${x + w * .08},${cy - H * .45} ${x},${cy - H / 2} Z" fill="#f4c27a" ${SW}/>` +
+      `<line x1="${x + w * .24}" y1="${cy - H * .04}" x2="${x + w * .84}" y2="${cy - H * .04}" stroke="#fff" stroke-width="2" opacity=".6" stroke-linecap="round"/><path d="M${x + 3},${cy - H * .36} Q${x + H * .2},${cy} ${x + 3},${cy + H * .36}" fill="none" stroke="#c98b3a" stroke-width="2"/>`,
+      yb: cy + H / 2, yl: cy + H / 2, yr: cy }; },
+  'Bottle cap (across)': (x, w, cy) => { const r = w / 2 - 1, cx = x + w / 2, n = 24; let p = '';
+    for (let k = 0; k < 2 * n; k++) { const a = k * Math.PI / n, rr = k % 2 ? r * .9 : r; p += (k ? 'L' : 'M') + n1(cx + rr * Math.cos(a)) + ',' + n1(cy + rr * Math.sin(a)); }
+    return { s: `<path d="${p}Z" fill="#d33a2c" ${SW}/><circle cx="${cx}" cy="${cy}" r="${r * .76}" fill="#e5574a" stroke="#a52a20" stroke-width="2"/><circle cx="${cx}" cy="${cy}" r="${r * .6}" fill="none" stroke="#f08a80" stroke-width="2"/>` +
+      `<path d="M${cx - r * .55},${cy - r * .3} A${r * .62},${r * .62} 0 0 1 ${cx - r * .1},${cy - r * .62}" fill="none" stroke="#fff" stroke-width="3" opacity=".55" stroke-linecap="round"/>`, yb: cy + r + 1, yl: cy, yr: cy }; },
+  'Chalk': (x, w, cy) => { const H = cl(w * .1, 26, 34), e = H * .2, t = cy - H / 2, b = cy + H / 2;
+    return { s: `<path d="M${x + e},${t} H${x + w - e} A${e},${H / 2} 0 0 1 ${x + w - e},${b} H${x + e} A${e},${H / 2} 0 0 1 ${x + e},${t} Z" fill="#f8fafc" ${SW}/>` +
+      `<rect x="${x + e}" y="${cy + H * .15}" width="${w - 2 * e}" height="${H * .3}" fill="#dfe5ec"/><ellipse cx="${x + w - e}" cy="${cy}" rx="${e - 1}" ry="${H / 2 - 1}" fill="#fff" stroke="${OL}" stroke-width="1.5"/>` +
+      [.2, .37, .55, .71].map((u, i) => `<circle cx="${x + w * u}" cy="${cy - H * (i % 2 ? .1 : .25)}" r="1.6" fill="#cbd5e1"/>`).join(''), yb: b, yl: cy, yr: cy }; },
+  'Matchbox': (x, w, cy) => { const H = cl(w * .42, 60, 100), y = cy - H / 2; return { s: matchTop(x, y, w, H), yb: y + H, yl: y + H - 4, yr: y + H - 4 }; },
+  'Domino': (x, w, cy) => { const H = w * .5, y = cy - H / 2; return { s: domino(x, y, w, H), yb: y + H, yl: y + H - 6, yr: y + H - 6 }; },
+};
+function eraserFlat(x, y, w, h) {
+  const r = Math.min(5, h * .2);
+  return clipG('oc', `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/>`, `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#f7a8b8"/>` +
+    `<rect x="${x + w * .4}" y="${y}" width="${w * .42}" height="${h}" fill="#3b82f6"/><rect x="${x + w * .4}" y="${y + h * .42}" width="${w * .42}" height="${h * .16}" fill="#fff" opacity=".85"/>` +
+    `<rect x="${x}" y="${y + h * .1}" width="${w}" height="${h * .1}" fill="#fff" opacity=".25"/>`) +
+    `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="none" ${SW}/><line x1="${x + w * .4}" y1="${y}" x2="${x + w * .4}" y2="${y + h}" stroke="${OL}" stroke-width="1.5"/><line x1="${x + w * .82}" y1="${y}" x2="${x + w * .82}" y2="${y + h}" stroke="${OL}" stroke-width="1.5"/>`;
+}
+function flame(cx, by, h) { return `<path d="M${cx},${by} C${cx - h * .42},${by} ${cx - h * .36},${by - h * .5} ${cx},${by - h} C${cx + h * .36},${by - h * .5} ${cx + h * .42},${by} ${cx},${by} Z" fill="#f59e0b" stroke="#b45309" stroke-width="1.2"/>` +
+  `<path d="M${cx},${by - 1} C${cx - h * .2},${by - 1} ${cx - h * .17},${by - h * .32} ${cx},${by - h * .58} C${cx + h * .17},${by - h * .32} ${cx + h * .2},${by - 1} ${cx},${by - 1} Z" fill="#fde047"/>`; }
+function matchTop(x, y, w, h) {
+  const s = h * .14, lx = x + w * .14, lw = w * .72, ly = y + h * .14, lh = h * .62;
+  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="#2f6fb5" ${SW}/><rect x="${x + 3}" y="${y + h - s - 3}" width="${w - 6}" height="${s}" fill="#7c4a2a"/>` +
+    `<rect x="${lx}" y="${ly}" width="${lw}" height="${lh}" rx="3" fill="#fff8e7" stroke="#1e4f86" stroke-width="2"/>` +
+    `<line x1="${lx + lw * .25}" y1="${ly + lh * .78}" x2="${lx + lw * .6}" y2="${ly + lh * .78}" stroke="#d9a45b" stroke-width="${Math.max(3, lh * .07)}" stroke-linecap="round"/><circle cx="${lx + lw * .25}" cy="${ly + lh * .78}" r="${Math.max(3, lh * .07)}" fill="#c0392b"/>` +
+    flame(lx + lw * .25, ly + lh * .7, lh * .5) + [.2, .4, .6, .8].map(u => `<circle cx="${x + w * u}" cy="${y + h - s / 2 - 3}" r="1.5" fill="#4a2a14"/>`).join('');
+}
+function domino(x, y, w, h) {
+  const a = Math.min(w, h), r = a * .075, half = w / 2;
+  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="#fbf7ec" ${SW}/><line x1="${x + half}" y1="${y + h * .12}" x2="${x + half}" y2="${y + h * .88}" stroke="${OL}" stroke-width="2"/>` +
+    pipsAt(x + (half - a) / 2, y + (h - a) / 2, a, a, 3, r) + pipsAt(x + half + (half - a) / 2, y + (h - a) / 2, a, a, 5, r) +
+    `<circle cx="${x + half}" cy="${y + h / 2}" r="${r * .7}" fill="#c9a44c"/>`;
+}
+function stampPic(x, y, w, h) {
+  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#bfe0fb"/><circle cx="${x + w * .74}" cy="${y + h * .3}" r="${Math.min(w, h) * .13}" fill="#fbbf24"/>` +
+    `<path d="M${x},${y + h * .75} L${x + w * .3},${y + h * .42} L${x + w * .5},${y + h * .62} L${x + w * .68},${y + h * .48} L${x + w},${y + h * .78} V${y + h} H${x} Z" fill="#4ade80" stroke="#15803d" stroke-width="1.5"/>`;
+}
+
+// ===== Level 10+: rectangles. ART2[name](x, y, w, h): fills the rectangle exactly
+const ART2 = {
+  'Sticky note': (x, y, w, h) => { const f = Math.min(w, h) * .18;
+    return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fde047"/><rect x="${x}" y="${y}" width="${w}" height="${h * .13}" fill="#facc15"/>` +
+      [.35, .52, .69].map((v, i) => squig(x + w * .14, y + h * v, w * (i === 2 ? .45 : .68))).join('') +
+      `<path d="M${x + w - f},${y + h} L${x + w},${y + h - f} L${x + w - f * .9},${y + h - f * .9} Z" fill="#eab308" stroke="${OL}" stroke-width="1.3" stroke-linejoin="round"/>` +
+      `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" ${SW}/>`; },
+  'Playing card': (x, y, w, h) => { const a = Math.min(w, h), i = a * .1;
+    return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="#fff" ${SW}/><rect x="${x + i}" y="${y + i}" width="${w - 2 * i}" height="${h - 2 * i}" rx="4" fill="none" stroke="#f3b4b4" stroke-width="1.5"/>` +
+      heart(x + w / 2, y + h / 2 + a * .05, a * .26, '#dc2626') + heart(x + i * .55, y + i * .65, a * .05, '#dc2626') + heart(x + w - i * .55, y + h - i * .45, a * .05, '#dc2626'); },
+  'Bookmark': (x, y, w, h) => { const n = Math.min(h * .5, w * .1), d = `M${x},${y} H${x + w} L${x + w - n},${y + h / 2} L${x + w},${y + h} H${x} Z`; let dia = '';
+    const k = Math.max(3, Math.floor((w - n - h * 1.2) / (h * .7))); for (let i = 0; i < k; i++) { const cx = x + h * 1.1 + i * h * .7, s = h * .16; dia += `<path d="M${cx},${y + h / 2 - s} l${s},${s} l${-s},${s} l${-s},${-s} Z" fill="#fcd34d"/>`; }
+    return `<path d="${d}" fill="#6d28d9" ${SW}/><path d="M${x + 5},${y + 5} H${x + w - 6} M${x + 5},${y + h - 5} H${x + w - 6}" stroke="#fcd34d" stroke-width="2"/>` + dia +
+      `<circle cx="${x + h * .42}" cy="${y + h / 2}" r="${h * .13}" fill="${BG}" ${SW}/>`; },
+  'Coaster': (x, y, w, h) => { const a = Math.min(w, h), R = seeded(7); let sp = '';
+    for (let i = 0; i < 60; i++) sp += `<circle cx="${n1(x + 6 + R() * (w - 12))}" cy="${n1(y + 6 + R() * (h - 12))}" r="${n1(1 + R() * 1.6)}" fill="#a8713d" opacity=".7"/>`;
+    return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="#d39c62" ${SW}/>` + sp +
+      `<circle cx="${x + w / 2}" cy="${y + h / 2}" r="${a * .36}" fill="none" stroke="#8b5a2b" stroke-width="4"/><circle cx="${x + w / 2}" cy="${y + h / 2}" r="${a * .28}" fill="none" stroke="#8b5a2b" stroke-width="1.5"/>`; },
+  'Eraser top': (x, y, w, h) => eraserFlat(x, y, w, h),
+  'Photo booth strip': (x, y, w, h) => { const m = Math.min(w, h) * .08, fw = (w - 5 * m) / 4, fh = h - 2 * m, sh = ['#ef4444', '#3b82f6', '#22c55e', '#a855f7']; let fr = '';
+    for (let i = 0; i < 4; i++) { const fx = x + m + i * (fw + m), fy = y + m, r = Math.min(fw, fh) * .17, hx = fx + fw / 2 + (i % 2 ? fw * .08 : -fw * .06);
+      fr += clipG('pf' + i, `<rect x="${fx}" y="${fy}" width="${fw}" height="${fh}"/>`, `<rect x="${fx}" y="${fy}" width="${fw}" height="${fh}" fill="#bfdbfe"/>` +
+        `<path d="M${hx - fw * .36},${fy + fh} Q${hx - fw * .34},${fy + fh * .62} ${hx},${fy + fh * .62} Q${hx + fw * .34},${fy + fh * .62} ${hx + fw * .36},${fy + fh} Z" fill="${sh[i]}"/>` +
+        `<circle cx="${hx}" cy="${fy + fh * .62 - r * 1.15}" r="${r}" fill="#f2c9a0" stroke="#7a5230" stroke-width="1.2"/>`) + `<rect x="${fx}" y="${fy}" width="${fw}" height="${fh}" fill="none" stroke="#94a3b8" stroke-width="1.2"/>`; }
+    return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fff" ${SW}/>` + fr; },
+  'Stamp': (x, y, w, h) => { const pr = cl(Math.min(w, h) * .045, 3, 6), m = pr * 2.4;
+    return `<path d="${perf([[x, y], [x + w, y], [x + w, y + h], [x, y + h]], pr)}" fill="#fff" ${SW}/>` + stampPic(x + m, y + m, w - 2 * m, h - 2 * m) +
+      `<rect x="${x + m}" y="${y + m}" width="${w - 2 * m}" height="${h - 2 * m}" fill="none" stroke="#475569" stroke-width="1.2"/>`; },
+  'Name tag': (x, y, w, h) => { const r = `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/>`;
+    return clipG('oc', r, `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fff"/><rect x="${x}" y="${y}" width="${w}" height="${h * .3}" fill="#dc2626"/><rect x="${x}" y="${y + h * .9}" width="${w}" height="${h * .1}" fill="#dc2626"/>` +
+      `<rect x="${x + w * .3}" y="${y + h * .08}" width="${w * .4}" height="${h * .08}" rx="2" fill="#fff"/><rect x="${x + w * .36}" y="${y + h * .19}" width="${w * .28}" height="${h * .05}" rx="2" fill="#fecaca"/>`) +
+      squig(x + w * .18, y + h * .6, w * .6, '#1e3a8a', 3, 6) + `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="none" ${SW}/>`; },
+  'Domino face': (x, y, w, h) => domino(x, y, w, h),
+  'Phone screen': (x, y, w, h) => { const b = Math.min(w, h) * .07, sx = x + b * 1.6, sy = y + b, sw = w - b * 3.2, sh = h - 2 * b, col = ['#f87171', '#fbbf24', '#34d399', '#60a5fa', '#a78bfa', '#f472b6'];
+    let ap = ''; const cols = 6, rows = 3, cw = sw / cols, ch = sh / (rows + .6), s = Math.min(cw, ch) * .62;
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) ap += `<rect x="${sx + c * cw + (cw - s) / 2}" y="${sy + ch * .45 + r * ch + (ch - s) / 2}" width="${s}" height="${s}" rx="${s * .25}" fill="${col[(r * 2 + c) % 6]}"/>`;
+    return `<defs><linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e3a8a"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs>` +
+      `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="#111827" ${SW}/><rect x="${sx}" y="${sy}" width="${sw}" height="${sh}" rx="3" fill="url(#scr)"/>` + ap +
+      `<rect x="${sx + 6}" y="${sy + ch * .15}" width="${sw * .12}" height="3" rx="1.5" fill="#fff" opacity=".8"/><circle cx="${x + b * .8}" cy="${y + h / 2}" r="${b * .3}" fill="#374151"/>`; },
+  'Floor tile sample': (x, y, w, h) => { const i = Math.min(w, h) * .07;
+    return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#d6d3d1" ${SW}/><rect x="${x + i}" y="${y + i}" width="${w - 2 * i}" height="${h - 2 * i}" fill="#e7e5e4"/>` +
+      `<path d="M${x},${y} L${x + i},${y + i} M${x + w},${y} L${x + w - i},${y + i} M${x},${y + h} L${x + i},${y + h - i} M${x + w},${y + h} L${x + w - i},${y + h - i}" stroke="#a8a29e" stroke-width="1.5"/>` +
+      `<path d="M${x + i},${y + h * .3} C${x + w * .3},${y + h * .25} ${x + w * .45},${y + h * .55} ${x + w - i},${y + h * .5} M${x + w * .2},${y + h - i} C${x + w * .35},${y + h * .7} ${x + w * .6},${y + h * .8} ${x + w * .7},${y + h * .6}" fill="none" stroke="#a8a29e" stroke-width="2"/>` +
+      `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" ${SW}/>`; },
+  'Bandage': (x, y, w, h) => { const r = Math.min(6, h * .25), pw = w * .32, ph = h * .7; let dots = '';
+    [[x + w * .08, x + w * .3], [x + w * .7, x + w * .92]].forEach(([a, b]) => { for (let cx = a; cx <= b; cx += 12) for (let k = 1; k <= 3; k++) dots += `<circle cx="${n1(cx)}" cy="${n1(y + h * k / 4)}" r="1.6" fill="#c98b5d"/>`; });
+    return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="#e9b98f" ${SW}/>` + dots +
+      `<rect x="${x + (w - pw) / 2}" y="${y + (h - ph) / 2}" width="${pw}" height="${ph}" rx="3" fill="#fbeee0" stroke="#d29b6c" stroke-width="1.5"/>`; },
+  'Gum pack': (x, y, w, h) => { const cy = y + h / 2, lx = x + w * .5, s = h * .2;
+    return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="#22c55e" ${SW}/><rect x="${x + 2}" y="${cy - h * .17}" width="${w - 4}" height="${h * .34}" fill="#f0fdf4"/>` +
+      `<line x1="${x + 2}" y1="${y + h * .14}" x2="${x + w - 2}" y2="${y + h * .14}" stroke="#ef4444" stroke-width="2.5"/><line x1="${x + w * .08}" y1="${y + 2}" x2="${x + w * .08}" y2="${y + h - 2}" stroke="#15803d" stroke-width="1.5" stroke-dasharray="3 3"/>` +
+      `<path d="M${lx - s * 1.6},${cy} Q${lx - s * .8},${cy - s} ${lx},${cy} Q${lx - s * .8},${cy + s} ${lx - s * 1.6},${cy} Z M${lx},${cy} Q${lx + s * .8},${cy - s} ${lx + s * 1.6},${cy} Q${lx + s * .8},${cy + s} ${lx},${cy} Z" fill="#16a34a"/>`; },
+  'Business card': (x, y, w, h) => { const a = Math.min(w, h), r = a * .16, lx = x + a * .3, ly = y + h * .42;
+    return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="#fff" ${SW}/><rect x="${x + 1}" y="${y + h * .86}" width="${w - 2}" height="${h * .14 - 1}" fill="#2563eb"/>` +
+      `<circle cx="${lx}" cy="${ly}" r="${r}" fill="#2563eb"/><path d="M${lx - r * .5},${ly + r * .35} L${lx},${ly - r * .5} L${lx + r * .5},${ly + r * .35} Z" fill="#fff"/>` +
+      `<rect x="${lx + r * 1.6}" y="${ly - r * .6}" width="${w * .42}" height="${Math.max(5, h * .08)}" rx="2" fill="#1f2937"/><rect x="${lx + r * 1.6}" y="${ly + r * .2}" width="${w * .3}" height="${Math.max(3, h * .045)}" rx="1.5" fill="#94a3b8"/>` +
+      `<rect x="${x + w * .55}" y="${y + h * .66}" width="${w * .36}" height="${Math.max(3, h * .04)}" rx="1.5" fill="#94a3b8"/><rect x="${x + w * .55}" y="${y + h * .74}" width="${w * .28}" height="${Math.max(3, h * .04)}" rx="1.5" fill="#94a3b8"/>`; },
+};
+
+// ===== Level 10++: boxes. Faces: front (x, y, w, hh), top and right side go back by dp.
+// Helpers map 0..100 face coordinates onto each face (circles on the top and side become ellipses, like perspective).
+const MF = (x, y, w, hh) => `matrix(${w / 100},0,0,${hh / 100},${x},${y})`;
+const MT = (x, y, w, dp) => `matrix(${w / 100},0,${dp / 100},${-dp / 100},${x},${y})`;
+const MS = (x, y, w, hh, dp) => `matrix(${dp / 100},${-dp / 100},0,${hh / 100},${x + w},${y})`;
+const on = (m, inner) => `<g class="ns" transform="${m}">${inner}</g>`;
+function faces(x, y, w, hh, dp, f, t, s, line = false) {
+  const st = line ? `fill="none" ${SW}` : '';
+  return `<polygon points="${x},${y} ${x + dp},${y - dp} ${x + w + dp},${y - dp} ${x + w},${y}" ${line ? st : `fill="${t}"`}/>` +
+    `<polygon points="${x + w},${y} ${x + w + dp},${y - dp} ${x + w + dp},${y + hh - dp} ${x + w},${y + hh}" ${line ? st : `fill="${s}"`}/>` +
+    `<rect x="${x}" y="${y}" width="${w}" height="${hh}" ${line ? st : `fill="${f}"`}/>`;
+}
+// a box style: colours [front, top, side] and a decorator (x, y, w, hh, dp, o) -> svg drawn on the faces; the outline is drawn last
+const BOX = (cols, dec) => Object.assign((x, y, w, hh, dp, o = {}) => faces(x, y, w, hh, dp, ...cols) + (dec ? dec(x, y, w, hh, dp, o) : '') + faces(x, y, w, hh, dp, 0, 0, 0, true), { cols });
+const topPt = (x, y, w, dp, u, v) => [x + u * w + v * dp, y - v * dp];
+const STY = {
+  plain: BOX(['#cdbff3', '#ddd3f7', '#b4a3e6']),
+  dice: BOX(['#ffffff', '#f1f5f9', '#d9e1ea'], (x, y, w, hh, dp) => pipsAt(x, y, w, hh, 5, Math.min(w, hh) * .09) +
+    on(MT(x, y, w, dp), PIPS[3].map(([u, v]) => `<circle cx="${u * 100}" cy="${v * 100}" r="9" fill="#1f2937"/>`).join('')) +
+    on(MS(x, y, w, hh, dp), PIPS[2].map(([u, v]) => `<circle cx="${u * 100}" cy="${v * 100}" r="9" fill="#1f2937"/>`).join(''))),
+  eraser: BOX(['#f7a8b8', '#fbc4cf', '#e88a9e'], (x, y, w, hh, dp) => on(MF(x, y, w, hh), `<rect x="38" y="0" width="44" height="100" fill="#3b82f6"/><rect x="38" y="40" width="44" height="20" fill="#fff" opacity=".85"/>`) +
+    on(MT(x, y, w, dp), `<rect x="38" y="0" width="44" height="100" fill="#60a5fa"/>`)),
+  puzzle: BOX(['#1f2937', '#1f2937', '#111827'], (x, y, w, hh, dp) => { const cells = c => { let s = ''; for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) s += `<rect x="${i * 33.3 + 3.5}" y="${j * 33.3 + 3.5}" width="26.3" height="26.3" rx="3" fill="${c}"/>`; return s; };
+    return on(MF(x, y, w, hh), cells('#22a447')) + on(MT(x, y, w, dp), cells('#f8fafc')) + on(MS(x, y, w, hh, dp), cells('#dc2626')); }),
+  juice: BOX(['#22c55e', '#86efac', '#16a34a'], (x, y, w, hh, dp, o) => { const a = Math.min(w, hh), cx = x + w * .5, cy = y + hh * .56, r = a * .22;
+    let s = on(MF(x, y, w, hh), `<path d="M0,22 Q25,14 50,22 T100,22 V34 Q75,42 50,34 T0,34 Z" fill="#fff"/>`) +
+      `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fb923c" stroke="#c2570c" stroke-width="2"/><circle cx="${cx - r * .3}" cy="${cy - r * .3}" r="${r * .22}" fill="#fff" opacity=".5"/>` +
+      `<path d="M${cx},${cy - r} q${r * .5},${-r * .55} ${r * .9},${-r * .25} q${-r * .45},${r * .4} ${-r * .9},${r * .25} Z" fill="#15803d"/>` +
+      on(MS(x, y, w, hh, dp), `<path d="M0,0 L50,12 L100,0" fill="none" stroke="#14532d" stroke-width="1.5"/>`);
+    if (!o.noTop) { const [px, py] = topPt(x, y, w, dp, .72, .55), L1 = Math.max(26, hh * .28);
+      s += `<ellipse cx="${px}" cy="${py}" rx="5" ry="3" fill="#475569"/><path d="M${px},${py} V${py - L1} L${px + L1 * .35},${py - L1 * 1.35}" fill="none" stroke="${OL}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>` +
+        `<path d="M${px},${py} V${py - L1} L${px + L1 * .35},${py - L1 * 1.35}" fill="none" stroke="#f472b6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`; }
+    return s; }),
+  matchbox: BOX(['#2f6fb5', '#3b82c4', '#e8d5b0'], (x, y, w, hh, dp) => on(MF(x, y, w, hh), `<rect x="4" y="22" width="92" height="56" fill="#7c4a2a"/>`) +
+    [.15, .3, .45, .6, .75, .9].map(u => `<circle cx="${x + w * u - 4}" cy="${y + hh * .5}" r="1.4" fill="#3b2412"/>`).join('') +
+    on(MT(x, y, w, dp), `<rect x="14" y="16" width="72" height="68" rx="3" fill="#fff8e7" stroke="#1e4f86" stroke-width="1.5"/>`) +
+    on(MT(x, y, w, dp), `<rect x="40" y="33" width="34" height="7" fill="#d9a45b"/><circle cx="40" cy="36.5" r="5" fill="#c0392b"/>`) +
+    (() => { const [fx, fy] = topPt(x, y, w, dp, .4, .42); return flame(fx, fy, Math.min(dp * .5, w * .26)); })() +
+    on(MS(x, y, w, hh, dp), `<rect x="8" y="14" width="84" height="72" fill="#d9be8c" stroke="#a07a45" stroke-width="1.5"/>` + [22, 40, 58, 76].map(u => `<circle cx="${u}" cy="38" r="8" fill="#c0392b"/>`).join(''))),
+  gift: (c = ['#dc2626', '#ef4444', '#b91c1c'], rb = '#facc15') => BOX(c, (x, y, w, hh, dp, o) => {
+    let s = on(MF(x, y, w, hh), `<rect x="44" y="0" width="12" height="100" fill="${rb}"/>`) + on(MT(x, y, w, dp), `<rect x="44" y="0" width="12" height="100" fill="${rb}"/><rect x="0" y="44" width="100" height="12" fill="${rb}"/>`) +
+      on(MS(x, y, w, hh, dp), `<rect x="44" y="0" width="12" height="100" fill="${rb}"/>`);
+    if (!o.noTop) { const [bx, by] = topPt(x, y, w, dp, .5, .5), b = cl(Math.min(w, hh) * .2, 12, 34);
+      s += `<ellipse cx="${bx - b * .55}" cy="${by - b * .35}" rx="${b * .6}" ry="${b * .32}" transform="rotate(-25 ${bx - b * .55} ${by - b * .35})" fill="${rb}" stroke="#a16207" stroke-width="1.5"/>` +
+        `<ellipse cx="${bx + b * .55}" cy="${by - b * .35}" rx="${b * .6}" ry="${b * .32}" transform="rotate(25 ${bx + b * .55} ${by - b * .35})" fill="${rb}" stroke="#a16207" stroke-width="1.5"/><circle cx="${bx}" cy="${by - b * .15}" r="${b * .2}" fill="#eab308" stroke="#a16207" stroke-width="1.5"/>`; }
+    return s; }),
+  tea: BOX(['#166534', '#15803d', '#14532d'], (x, y, w, hh, dp) => { const px = x + w * .18, py = y + hh * .2, pw = w * .64, ph = hh * .6, cx = px + pw * .45, cy = py + ph * .62, cr = Math.min(pw, ph) * .26;
+    return `<rect x="${px}" y="${py}" width="${pw}" height="${ph}" rx="4" fill="#fef3c7" stroke="#a16207" stroke-width="1.5"/>` +
+      `<path d="M${cx - cr},${cy - cr * .4} H${cx + cr} Q${cx + cr},${cy + cr * .9} ${cx},${cy + cr * .9} Q${cx - cr},${cy + cr * .9} ${cx - cr},${cy - cr * .4} Z" fill="#fff" stroke="#166534" stroke-width="2"/>` +
+      `<path d="M${cx + cr},${cy - cr * .1} q${cr * .55},0 ${cr * .45},${cr * .45} q${-cr * .1},${cr * .3} ${-cr * .55},${cr * .25}" fill="none" stroke="#166534" stroke-width="2"/>` +
+      `<path d="M${cx - cr * .4},${cy - cr * .6} q-4,-6 0,-12 q4,-6 0,-12 M${cx + cr * .2},${cy - cr * .6} q-4,-6 0,-12 q4,-6 0,-12" fill="none" stroke="#a3a3a3" stroke-width="2" stroke-linecap="round"/>` +
+      `<path d="M${px + pw * .78},${py + ph * .18} q${pw * .12},${ph * .02} ${pw * .1},${ph * .2} q${-pw * .14},${-ph * .02} ${-pw * .1},${-ph * .2} Z" fill="#22c55e"/>` +
+      on(MT(x, y, w, dp), `<rect x="10" y="30" width="80" height="40" fill="none" stroke="#bbf7d0" stroke-width="1.5" stroke-dasharray="4 3"/>`); }),
+  ringbox: (c = ['#1e3a8a', '#2747a6', '#172e6e'], ln = '#93a5d8') => BOX(c, (x, y, w, hh, dp) => on(MF(x, y, w, hh), `<line x1="0" y1="35" x2="100" y2="35" stroke="${ln}" stroke-width="2"/>`) +
+    on(MS(x, y, w, hh, dp), `<line x1="0" y1="35" x2="100" y2="35" stroke="${ln}" stroke-width="2"/>`) + on(MT(x, y, w, dp), `<rect x="10" y="10" width="80" height="80" fill="none" stroke="${ln}" stroke-width="1.2" opacity=".7"/>`) +
+    `<rect x="${x + w / 2 - Math.max(5, w * .06)}" y="${y + hh * .35 - Math.max(4, hh * .05)}" width="${Math.max(10, w * .12)}" height="${Math.max(8, hh * .1)}" rx="2" fill="#e0b341" stroke="#8a6512" stroke-width="1.2"/>`),
+  sugar: BOX(['#ffffff', '#f8fafc', '#e2e8f0'], (x, y, w, hh, dp) => { const R = seeded(3), g = () => { let s = ''; for (let i = 0; i < 26; i++) s += `<rect x="${n1(6 + R() * 86)}" y="${n1(6 + R() * 86)}" width="5" height="5" fill="#cbd5e1"/>`; return s; };
+    return on(MF(x, y, w, hh), g()) + on(MT(x, y, w, dp), g()) + on(MS(x, y, w, hh, dp), g()); }),
+  studs: BOX(['#d93a30', '#ef5a4f', '#b02a22'], (x, y, w, hh, dp) => { const sh = cl(hh * .22, 4, 12); let s = '';
+    [.75, .25].forEach(v => [.125, .375, .625, .875].forEach(u => { const c = `<circle cx="${u * 100}" cy="${v * 100}" r="9"`;
+      s += [0, .33, .66].map(k => `<g transform="translate(0,${-sh * k})">${on(MT(x, y, w, dp), c + ` fill="#b02a22"/>`)}</g>`).join('') + `<g transform="translate(0,${-sh})">${on(MT(x, y, w, dp), c + ` fill="#ef5a4f" stroke="${OL}" stroke-width="1.3"/>`)}</g>`; }));
+    return on(MF(x, y, w, hh), `<rect x="0" y="80" width="100" height="20" fill="#000" opacity=".12"/>`) + s; }),
+  butter: BOX(['#fff8dc', '#fffbea', '#f3e7b3'], (x, y, w, hh, dp) => on(MF(x, y, w, hh), `<rect x="0" y="32" width="100" height="36" fill="#facc15"/><line x1="0" y1="28" x2="100" y2="28" stroke="#2563eb" stroke-width="2"/><line x1="0" y1="72" x2="100" y2="72" stroke="#2563eb" stroke-width="2"/>`) +
+    on(MS(x, y, w, hh, dp), `<path d="M0,0 L50,42 L100,0 M0,100 L50,58 L100,100 M50,42 V58" fill="none" stroke="#c9b26a" stroke-width="1.5"/>`) + on(MT(x, y, w, dp), `<line x1="0" y1="72" x2="100" y2="72" stroke="#d6c58a" stroke-width="1.5"/>`)),
+  notepad: BOX(['#fef08a', '#fde047', '#fde68a'], (x, y, w, hh, dp) => { let l = ''; for (let v = 10; v < 100; v += 11) l += `<line x1="0" y1="${v}" x2="100" y2="${v}" stroke="#ca8a04" stroke-width="1"/>`;
+    return on(MF(x, y, w, hh), l) + on(MS(x, y, w, hh, dp), l) + on(MT(x, y, w, dp), `<rect x="0" y="84" width="100" height="16" fill="#facc15"/>`) +
+      on(MT(x, y, w, dp), `<path d="M15,55 q8,-6 16,0 t16,0 t16,0 t16,0 M15,30 q8,-6 16,0 t16,0 t16,0" fill="none" stroke="#2b59c3" stroke-width="1.6"/>`); }),
+  battery: BOX(['#374151', '#4b5563', '#1f2937'], (x, y, w, hh, dp) => on(MF(x, y, w, hh), [0, 1, 2, 3].map(i => `<rect x="${52 + i * 10}" y="38" width="7" height="24" fill="${i < 3 ? '#22c55e' : '#6b7280'}"/>`).join('') + `<rect x="50" y="34" width="44" height="32" fill="none" stroke="#9ca3af" stroke-width="1.5"/>`) +
+    `<circle cx="${x + w * .18}" cy="${y + hh * .5}" r="${cl(Math.min(w, hh) * .06, 2.5, 6)}" fill="#60a5fa" stroke="#93c5fd" stroke-width="1"/>` +
+    on(MS(x, y, w, hh, dp), `<rect x="25" y="38" width="50" height="24" rx="6" fill="#0b0f19" stroke="#9ca3af" stroke-width="1.2"/>`)),
+  candle: BOX(['#fdf2d0', '#fff8e1', '#efdca6'], (x, y, w, hh, dp, o) => { let d = `M${x},${y} H${x + w} V${y + hh * .06}`; const n = 4;
+    for (let i = n; i > 0; i--) { const a = x + w * (i / n), b = x + w * ((i - .5) / n), L = hh * (.1 + ((i * 37) % 5) * .05); d += ` L${a},${y + hh * .06} Q${b + w * .08 / n},${y + hh * .06} ${b + w * .1 / n},${y + L} Q${b},${y + L + w * .12 / n} ${b - w * .1 / n},${y + L} Q${b - w * .08 / n},${y + hh * .06} ${x + w * ((i - 1) / n)},${y + hh * .06}`; }
+    let s = `<path d="${d} Z" fill="#fffaf0" stroke="#d6c48a" stroke-width="1.3"/>` + on(MT(x, y, w, dp), `<circle cx="50" cy="50" r="26" fill="#f6e3a6"/>`);
+    if (!o.noTop) { const [cx, cy] = topPt(x, y, w, dp, .5, .5), fh = cl(hh * .28, 22, 46); s += `<line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy - 8}" stroke="#1f2937" stroke-width="2.5"/>` + flame(cx, cy - 6, fh); }
+    return s; }),
+  cardboard: BOX(['#c8955a', '#d9aa73', '#a8763f'], (x, y, w, hh, dp) => on(MT(x, y, w, dp), `<rect x="0" y="42" width="100" height="16" fill="#ecc98c" opacity=".9"/>`) + on(MS(x, y, w, hh, dp), `<rect x="42" y="0" width="16" height="30" fill="#ecc98c" opacity=".9"/>`) +
+    (() => { const a = Math.min(w, hh) * .14, bx = x + w * .78, by = y + hh * .3; return [0, 1].map(i => `<path d="M${bx + i * a * 1.1},${by + a} v${-a} m${-a * .4},${a * .4} l${a * .4},${-a * .4} l${a * .4},${a * .4}" fill="none" stroke="#5b3a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`).join(''); })() +
+    `<rect x="${x + w * .1}" y="${y + hh * .62}" width="${w * .4}" height="${hh * .22}" fill="#f5e6c8" stroke="#8a5a2b" stroke-width="1.2"/>`),
+  toyblock: BOX(['#fbbf24', '#fde68a', '#f59e0b'], (x, y, w, hh, dp) => on(MF(x, y, w, hh), `<rect x="9" y="9" width="82" height="82" fill="none" stroke="#b45309" stroke-width="2.5"/>`) + star(x + w / 2, y + hh * .53, Math.min(w, hh) * .3, '#ef4444') +
+    on(MT(x, y, w, dp), `<rect x="9" y="9" width="82" height="82" fill="none" stroke="#b45309" stroke-width="2"/><path d="M50,22 L78,74 H22 Z" fill="#22c55e"/>`) +
+    on(MS(x, y, w, hh, dp), `<rect x="9" y="9" width="82" height="82" fill="none" stroke="#b45309" stroke-width="2"/><circle cx="50" cy="50" r="26" fill="#3b82f6"/>`)),
+  knob: BOX(['#d4a72c', '#e8c15a', '#b38a1d'], (x, y, w, hh) => `<rect x="${x + 3}" y="${y + 3}" width="${Math.max(2, w * .18)}" height="${hh - 6}" fill="#fff" opacity=".35"/>`),
+  podium: BOX(['#3b82f6', '#60a5fa', '#1d4ed8'], (x, y, w, hh) => on(MF(x, y, w, hh), `<rect x="0" y="8" width="100" height="8" fill="#fff" opacity=".85"/>`)),
+  gold: BOX(['#f5c542', '#fcd96a', '#d9a520'], (x, y, w, hh) => star(x + w / 2, y + hh * .55, Math.min(w, hh) * .32, '#fff', `stroke="#b7791f" stroke-width="1.5"`)),
+  cake: BOX(['#f9a8d4', '#fdf2f8', '#f472b6'], (x, y, w, hh, dp) => { let d = `M${x},${y} H${x + w} V${y + hh * .12}`; const n = 6;
+    for (let i = n; i > 0; i--) { const b = x + w * ((i - .5) / n), L = hh * (.18 + (i % 3) * .07), r = w / n * .22; d += ` L${x + w * (i / n) - r},${y + hh * .12} Q${b + r},${y + hh * .12} ${b + r},${y + L} A${r},${r} 0 0 1 ${b - r},${y + L} Q${b - r},${y + hh * .12} ${x + w * ((i - 1) / n) + r},${y + hh * .12}`; }
+    const R = seeded(11), sp = ['#ef4444', '#3b82f6', '#22c55e', '#eab308']; let sprinkle = ''; for (let i = 0; i < 16; i++) { const a = n1(14 + R() * 72), b = n1(14 + R() * 72); sprinkle += `<rect x="${a - 4}" y="${b - 1.5}" width="8" height="3" fill="${sp[i % 4]}" transform="rotate(${Math.round(R() * 180)} ${a} ${b})"/>`; }
+    return on(MF(x, y, w, hh), `<rect x="0" y="56" width="100" height="10" fill="#fff7ed"/>`) + on(MS(x, y, w, hh, dp), `<rect x="0" y="56" width="100" height="10" fill="#fde2ef"/>`) +
+      `<path d="${d} Z" fill="#fff" stroke="#f0a6c9" stroke-width="1.2"/>` + on(MT(x, y, w, dp), sprinkle); }),
+  robot: BOX(['#64748b', '#94a3b8', '#475569'], (x, y, w, hh, dp) => { const r = Math.min(hh * .22, w * .14), bolt = cl(Math.min(w, hh) * .03, 2, 4);
+    return [.2, .8].map(u => `<circle cx="${x + w * u}" cy="${y + hh - r - 3}" r="${r}" fill="#111827" stroke="${OL}" stroke-width="1.5"/><circle cx="${x + w * u}" cy="${y + hh - r - 3}" r="${r * .4}" fill="#9ca3af"/>`).join('') +
+      [[.05, .1], [.95, .1]].map(([u, v]) => `<circle cx="${x + w * u}" cy="${y + hh * v + bolt}" r="${bolt}" fill="#cbd5e1" stroke="#334155" stroke-width="1"/>`).join('') +
+      `<rect x="${x + w * .36}" y="${y + hh * .2}" width="${w * .28}" height="${hh * .2}" rx="2" fill="#0f172a"/><circle cx="${x + w * .42}" cy="${y + hh * .3}" r="${Math.max(2, hh * .04)}" fill="#22c55e"/>` +
+      on(MS(x, y, w, hh, dp), [25, 40, 55, 70].map(u => `<line x1="${u}" y1="20" x2="${u}" y2="60" stroke="#334155" stroke-width="2.5" stroke-linecap="round"/>`).join('')); }),
+  sensor: BOX(['#1f2937', '#374151', '#111827'], (x, y, w, hh) => { const r = Math.min(w * .17, hh * .28);
+    return [.28, .72].map(u => `<circle cx="${x + w * u}" cy="${y + hh * .52}" r="${r}" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5"/><circle cx="${x + w * u}" cy="${y + hh * .52}" r="${r * .6}" fill="#334155"/>`).join(''); }),
+  speaker: BOX(['#1f2937', '#374151', '#111827'], (x, y, w, hh) => { const r = Math.min(w, hh) * .32, cx = x + w / 2, cy = y + hh * .55;
+    return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#4b5563" stroke="#9ca3af" stroke-width="2"/><circle cx="${cx}" cy="${cy}" r="${r * .7}" fill="#374151" stroke="#6b7280" stroke-width="1.5"/><circle cx="${cx}" cy="${cy}" r="${r * .25}" fill="#9ca3af"/>` +
+      `<circle cx="${x + w * .15}" cy="${y + hh * .12}" r="${Math.max(2, r * .08)}" fill="#6b7280"/>`; }),
+  tweeter: BOX(['#1f2937', '#374151', '#111827'], (x, y, w, hh) => { const r = Math.min(w, hh) * .28; return `<circle cx="${x + w / 2}" cy="${y + hh / 2}" r="${r}" fill="#4b5563" stroke="#9ca3af" stroke-width="1.5"/><circle cx="${x + w / 2}" cy="${y + hh / 2}" r="${r * .5}" fill="#d1d5db"/>`; }),
+};
+STY.giftRed = STY.gift(); STY.giftBlue = STY.gift(['#2563eb', '#60a5fa', '#1d4ed8'], '#f8fafc'); STY.ring = STY.ringbox(); STY.wood = STY.ringbox(['#9a5b2a', '#b87333', '#7a4520'], '#e3b98a');
+const ART3 = { 'Dice': 'dice', 'Eraser': 'eraser', 'Puzzle cube': 'puzzle', 'Juice box': 'juice', 'Matchbox': 'matchbox', 'Gift box': 'giftRed', 'Tea box': 'tea', 'Ring box': 'ring',
+  'Sugar cube': 'sugar', 'Building block': 'studs', 'Butter block': 'butter', 'Sticky note pad': 'notepad', 'Battery pack': 'battery', 'Candle': 'candle' };
+// combined: [big box style, cube style]
+const ART3C = { 'Two-tier gift box': ['giftRed', 'giftBlue'], 'Toy block on a box': ['cardboard', 'toyblock'], 'Box with a cube lid knob': ['wood', 'knob'], 'Podium (1st place block)': ['podium', 'gold'],
+  'Tea box with a sugar cube': ['tea', 'sugar'], 'Stacked boxes': ['cardboard', 'cardboard'], 'Cake with a top tier': ['cake', 'cake'], 'Robot base with a sensor block': ['robot', 'sensor'],
+  'Dice on a jewellery box': ['wood', 'dice'], 'Speaker with a cube tweeter': ['speaker', 'tweeter'] };
+
+// ===== combined flat shapes (L): ART2C[name](g) with g = { d: outline path, x, y, wa, ha, wc, he, yb } -> svg inside the same outline
+const L2 = (fill, dec) => g => `<path d="${g.d}" fill="${fill}"/>` + (dec ? clipG('lc', `<path d="${g.d}"/>`, dec(g)) : '') + `<path d="${g.d}" fill="none" ${SW}/>`;
+const ART2C = {
+  'L-shaped sticker': L2('#f472b6', g => `<path d="${g.d}" fill="none" stroke="#fff" stroke-width="12"/>` + star(g.x + g.wa * .35, g.y + g.ha * .4, Math.min(g.wa, g.ha) * .16, '#fde047') + star(g.x + g.wa * .68, g.y + g.ha * .68, Math.min(g.wa, g.ha) * .1, '#fff') +
+    star(g.x + g.wa + g.wc * .5, g.yb - g.he * .5, Math.min(g.wc, g.he) * .26, '#fde047') + `<path d="M${g.x},${g.y + 18} L${g.x + 18},${g.y} L${g.x + 14},${g.y + 14} Z" fill="#fbcfe8" stroke="${OL}" stroke-width="1.2"/>`),
+  'Game L block': L2('#f59e0b', g => `<path d="${g.d}" fill="none" stroke="#fcd34d" stroke-width="16"/>` +
+    `<path d="M${g.x + 8},${g.yb - 8} H${g.x + g.wa + g.wc - 8} V${g.yb}" fill="none" stroke="#b45309" stroke-width="8" opacity=".55"/><rect x="${g.x + 14}" y="${g.y + 14}" width="10" height="10" fill="#fff" opacity=".7"/>`),
+  'Folder with a tab': L2('#f3cf7a', g => `<rect x="${g.x + g.wa * .06}" y="${g.y - 2}" width="${g.wa * .88}" height="${g.ha * .14}" fill="#fff" stroke="#c9a14a" stroke-width="1.2"/><rect x="${g.x}" y="${g.y + g.ha * .1}" width="${g.wa}" height="${g.ha}" fill="#f7d98f" stroke="#c9a14a" stroke-width="1.5"/>` +
+    `<rect x="${g.x + g.wa + g.wc * .15}" y="${g.yb - g.he * .75}" width="${g.wc * .6}" height="${g.he * .5}" rx="2" fill="#fff" stroke="#c9a14a" stroke-width="1.2"/>`),
+  'Key tag with a tab': L2('#38bdf8', g => `<rect x="${g.x + g.wa * .12}" y="${g.y + g.ha * .18}" width="${g.wa * .76}" height="${g.ha * .5}" rx="4" fill="#fff" stroke="#0369a1" stroke-width="1.5"/>` + squig(g.x + g.wa * .2, g.y + g.ha * .43, g.wa * .55, '#0f172a', 2, 4) +
+    `<circle cx="${g.x + g.wa + g.wc * .45}" cy="${g.yb - g.he * .5}" r="${Math.min(g.wc, g.he) * .24}" fill="${BG}" stroke="#94a3b8" stroke-width="3"/>`),
+  'Shelf bracket': L2('#a3acb9', g => `<path d="M${g.x + g.wa * .2},${g.yb - 6} L${g.x + g.wa - 6},${g.y + g.ha * .2}" stroke="#6b7280" stroke-width="5" stroke-linecap="round"/>` +
+    [[g.x + g.wa * .2, g.y + g.ha * .18], [g.x + g.wa * .2, g.y + g.ha * .55], [g.x + g.wa + g.wc * .5, g.yb - g.he * .5]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="${cl(Math.min(g.wc, g.he) * .14, 3, 7)}" fill="#334155"/><line x1="${a - 4}" y1="${b}" x2="${a + 4}" y2="${b}" stroke="#a3acb9" stroke-width="1.5"/>`).join('') +
+    `<rect x="${g.x}" y="${g.y}" width="${g.wa + g.wc}" height="5" fill="#fff" opacity=".35"/>`),
+  'Name badge with a clip tab': L2('#fff', g => `<rect x="${g.x}" y="${g.y}" width="${g.wa}" height="${g.ha * .26}" fill="#2563eb"/>` + squig(g.x + g.wa * .18, g.y + g.ha * .6, g.wa * .6, '#1e3a8a', 3, 6) +
+    `<rect x="${g.x + g.wa}" y="${g.yb - g.he}" width="${g.wc}" height="${g.he}" fill="#cbd5e1"/><rect x="${g.x + g.wa + g.wc * .2}" y="${g.yb - g.he * .75}" width="${g.wc * .5}" height="${g.he * .5}" rx="3" fill="#94a3b8" stroke="#475569" stroke-width="1.5"/>`),
+  'Puzzle piece (L)': L2('#93c5fd', g => `<ellipse cx="${g.x + g.wa * .35}" cy="${g.y + g.ha * .3}" rx="${g.wa * .2}" ry="${g.ha * .08}" fill="#fff"/><ellipse cx="${g.x + g.wa * .45}" cy="${g.y + g.ha * .24}" rx="${g.wa * .14}" ry="${g.ha * .08}" fill="#fff"/>` +
+    `<path d="M${g.x},${g.yb - g.he * .45} Q${g.x + (g.wa + g.wc) * .4},${g.yb - g.he * .8} ${g.x + g.wa + g.wc},${g.yb - g.he * .35} V${g.yb} H${g.x} Z" fill="#4ade80"/><circle cx="${g.x + g.wa * .8}" cy="${g.y + g.ha * .2}" r="${Math.min(g.wa, g.ha) * .1}" fill="#fbbf24"/>`),
+  'Bookend (side view)': L2('#b7793f', g => [.2, .4, .6, .8].map(v => `<path d="M${g.x},${g.y + g.ha * v} C${g.x + g.wa * .3},${g.y + g.ha * (v - .06)} ${g.x + g.wa * .6},${g.y + g.ha * (v + .06)} ${g.x + g.wa + g.wc},${g.y + g.ha * v}" fill="none" stroke="#8a5523" stroke-width="2"/>`).join('') +
+    `<ellipse cx="${g.x + g.wa * .55}" cy="${g.y + g.ha * .5}" rx="${g.wa * .08}" ry="${g.ha * .04}" fill="none" stroke="#8a5523" stroke-width="2"/>`),
+  'Stamp with a tab': g => { const pr = cl(Math.min(g.wc, g.he) * .1, 3, 5), m = pr * 2.4, pts = [[g.x, g.y], [g.x + g.wa, g.y], [g.x + g.wa, g.yb - g.he], [g.x + g.wa + g.wc, g.yb - g.he], [g.x + g.wa + g.wc, g.yb], [g.x, g.yb]];
+    return `<path d="${perf(pts, pr)}" fill="#fff" ${SW}/>` + stampPic(g.x + m, g.y + m, g.wa - 2 * m, g.ha - 2 * m) + `<rect x="${g.x + m}" y="${g.y + m}" width="${g.wa - 2 * m}" height="${g.ha - 2 * m}" fill="none" stroke="#475569" stroke-width="1.2"/>` +
+      (g.wc > 2 * m + 4 && g.he > 2 * m + 4 ? `<rect x="${g.x + g.wa + m * .6}" y="${g.yb - g.he + m}" width="${g.wc - m * 1.6}" height="${g.he - 2 * m}" fill="#fde68a" stroke="#475569" stroke-width="1.2"/>` : ''); },
+  'Step template': L2('#d6b98c', g => `<path d="M${g.x},${g.y + 3} H${g.x + g.wa} M${g.x + g.wa},${g.yb - g.he + 3} H${g.x + g.wa + g.wc}" stroke="#8b5e34" stroke-width="8"/>` +
+    `<path d="M${g.x},${g.y + g.ha * .55} H${g.x + g.wa}" stroke="#c4a172" stroke-width="2"/>`),
+};
+
 // ---------- drawing ----------
 function draw(it) {
   const g = $('stage'), d = it.d, C = 'class', col = '#5b4b9a';
@@ -236,10 +555,9 @@ function draw(it) {
   const dimBelow = (x1, x2, yObj, t) => { const y = yObj + OFF; return ext(x1, yObj + GAP, x1, y + EXT) + ext(x2, yObj + GAP, x2, y + EXT) + dimLine(x1, y, x2, y, t); };
   const dimLeft = (y1, y2, xObj, t) => { const x = xObj - OFF - tw(t) / 2 + 10; return ext(xObj - GAP, y1, x - EXT, y1) + ext(xObj - GAP, y2, x - EXT, y2) + dimLine(x, y1, x, y2, t); };
   const dimRight = (y1, y2, xObj, t) => { const x = xObj + OFF; SIDE = 2; const r = ext(xObj + GAP, y1, x + EXT, y1) + ext(xObj + GAP, y2, x + EXT, y2) + dimLine(x, y1, x, y2, t); SIDE = 1; return r; };
+  // V12: extension lines start at the object's own ends (a coin's or key's ends are not at its bottom)
+  const dimBelowE = (x1, x2, yb, yl, yr, t) => { const y = yb + OFF; return ext(x1, yl + GAP, x1, y + EXT) + ext(x2, yr + GAP, x2, y + EXT) + dimLine(x1, y, x2, y, t); };
   const dimAbove = (x1, x2, yObj, t) => { const y = yObj - OFF; return ext(x1, yObj - GAP, x1, y - EXT) + ext(x2, yObj - GAP, x2, y - EXT) + dimLine(x1, y, x2, y, t); };
-  const box3 = (x, y, w, hh, dp) => `<polygon points="${x},${y} ${x + dp},${y - dp} ${x + w + dp},${y - dp} ${x + w},${y}" fill="#ddd3f7" stroke="${col}" stroke-width="2"/>` +
-    `<polygon points="${x + w},${y} ${x + w + dp},${y - dp} ${x + w + dp},${y + hh - dp} ${x + w},${y + hh}" fill="#b4a3e6" stroke="${col}" stroke-width="2"/>` +
-    `<rect x="${x}" y="${y}" width="${w}" height="${hh}" fill="#cdbff3" stroke="${col}" stroke-width="2"/>`;
   const depthDim = (ax, ay, bx, by, t) => { const o = OFF, L = Math.hypot(bx - ax, by - ay), ux = (bx - ax) / L, uy = (by - ay) / L, mx = (ax + bx) / 2 + o, my = (ay + by) / 2;
     const e1 = ext(ax + GAP, ay, ax + o + EXT, ay) + ext(bx + GAP, by, bx + o + EXT, by), tx = `<text x="${mx + 14}" y="${my + FS * 0.36}" font-size="${FS}" font-weight="700" fill="${TC}" text-anchor="start">${t}</text>`;
     if (L < 46) {    // short: arrows outside, pointing in, no line between (drafting convention)
@@ -254,42 +572,164 @@ function draw(it) {
   const big = Math.max(...d), S = Math.min(44, 300 / big);   // px per cm: small objects are drawn bigger (not to scale)
   if (it.combo && d.length === 2) {           // V7: L shape: big rectangle with a smaller one joined on its right, bottoms level
     const [a, b] = d, [c, e] = it.d2, k = Math.min(40, 330 / (a + c), 190 / b), x = 300 - (a + c) * k / 2 + 20, y = 175 - b * k / 2, wa = a * k, ha = b * k, wc = c * k, he = e * k, yb = y + ha;
-    h += `<path d="M${x},${y} H${x + wa} V${yb - he} H${x + wa + wc} V${yb} H${x} Z" fill="#cdbff3" stroke="${col}" stroke-width="2" stroke-linejoin="round"/>` +
+    const dL = `M${x},${y} H${x + wa} V${yb - he} H${x + wa + wc} V${yb} H${x} Z`;
+    h += (ART2C[it.name] || L2('#cdbff3'))({ d: dL, x, y, wa, ha, wc, he, yb }) +
       `<line x1="${x + wa}" y1="${yb - he}" x2="${x + wa}" y2="${yb}" stroke="${col}" stroke-width="1.2" stroke-dasharray="5 4"/>` +
       dimBelow(x, x + wa, yb, a + ' ' + U().A) + dimBelow(x + wa, x + wa + wc, yb, c + ' ' + U().A).replace(/<line x1="[^"]*" y1="[^"]*" x2="[^"]*" y2="[^"]*" stroke="#c2410c" stroke-width="1.3"\/>/, '') +
       dimLeft(y, yb, x, b + ' ' + U().A) + dimRight(yb - he, yb, x + wa + wc, e + ' ' + U().A);
   } else if (it.combo) {                       // V7: a box with a smaller cube on top, front faces level, at the left
     const [L, W, H] = d, c = it.d2[0], s = Math.min(36, 280 / (L + W * .5), 220 / (H + c + W * .5)), w = L * s, hh = H * s, dp = W * s * .5, cw = c * s, cdp = c * s * .5;
     const x = 300 - (w + dp) / 2, y = 215 - (hh - dp) / 2 + (cw + dp / 2) / 2;
-    const cx = x + (w - cw) / 2 + dp / 2, cy = y - dp / 2 - cw;      // cube in the middle of the top
-    h += box3(x, y, w, hh, dp) + box3(cx, cy, cw, cw, cdp) +
+    const cx = x, cy = y - cw;      // V12 (Rory): the cube sits flush at the front-left: its front face is in the box's front plane and its left side lines up, so they share the front-left edges
+    const [sa, sb] = ART3C[it.name] || ['plain', 'plain'];
+    h += STY[sa](x, y, w, hh, dp, { noTop: true }) + STY[sb](cx, cy, cw, cw, cdp, { noTop: true }) +
       dimBelow(x, x + w, y + hh, L + ' ' + U().A) + dimLeft(y, y + hh, x, H + ' ' + U().A) + depthDim(x + w, y + hh, x + w + dp, y + hh - dp, W + ' ' + U().A) +
       (() => { const yl = cy - cdp - 22; SIDE = -1; const r = ext(cx, cy - GAP, cx, yl - EXT) + ext(cx + cw, cy - GAP, cx + cw, yl - EXT) + dimLine(cx, yl, cx + cw, yl, c + ' ' + U().A); SIDE = 1; return r; })();   // the cube's side, above it
   } else if (d.length === 1) {
     const w = d[0] * S, x = 300 - w / 2;
-    h += `<rect x="${x}" y="130" width="${w}" height="34" rx="8" fill="#cdbff3" stroke="${col}" stroke-width="2"/>` + dimBelow(x, x + w, 164, d[0] + ' ' + U().A);
+    const A = ART1[it.name];
+    if (A) { const o = A(x, w, 147); h += o.s + dimBelowE(x, x + w, o.yb, o.yl, o.yr, d[0] + ' ' + U().A); }
+    else h += `<rect x="${x}" y="130" width="${w}" height="34" rx="8" fill="#cdbff3" stroke="${col}" stroke-width="2"/>` + dimBelow(x, x + w, 164, d[0] + ' ' + U().A);
   } else if (d.length === 2) {
     const k = Math.min(S, 190 / d[1]), w = d[0] * k, hh = d[1] * k, x = 330 - w / 2, y = 175 - hh / 2;
-    h += `<rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="4" fill="#cdbff3" stroke="${col}" stroke-width="2"/>` +
+    h += (ART2[it.name] || ((x, y, w, hh) => `<rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="4" fill="#cdbff3" stroke="${col}" stroke-width="2"/>`))(x, y, w, hh) +
       dimBelow(x, x + w, y + hh, d[0] + ' ' + U().A) + dimLeft(y, y + hh, x, d[1] + ' ' + U().A);
   } else {
     const s = Math.min(40, 260 / (d[0] + d[1] * .5), 190 / (d[2] + d[1] * .5)), w = d[0] * s, hh = d[2] * s, dp = d[1] * s * .5, x = 300 - (w + dp) / 2, y = 175 - (hh - dp) / 2;   // front face at (x,y)
-    h += `<polygon points="${x},${y} ${x + dp},${y - dp} ${x + w + dp},${y - dp} ${x + w},${y}" fill="#ddd3f7" stroke="${col}" stroke-width="2"/>` +
-      `<polygon points="${x + w},${y} ${x + w + dp},${y - dp} ${x + w + dp},${y + hh - dp} ${x + w},${y + hh}" fill="#b4a3e6" stroke="${col}" stroke-width="2"/>` +
-      `<rect x="${x}" y="${y}" width="${w}" height="${hh}" fill="#cdbff3" stroke="${col}" stroke-width="2"/>` +
+    h += STY[ART3[it.name] || 'plain'](x, y, w, hh, dp) +
       dimBelow(x, x + w, y + hh, d[0] + ' ' + U().A) + dimLeft(y, y + hh, x, d[2] + ' ' + U().A);
     h += depthDim(x + w, y + hh, x + w + dp, y + hh - dp, d[1] + ' ' + U().A);   // depth: along the receding edge, off to the right
   }
   g.innerHTML = `<defs><marker id="a" viewBox="0 0 12 6" refX="12" refY="3" markerWidth="12" markerHeight="6" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.6 L12,3 L0,5.4 z" fill="#c2410c"/></marker></defs>
     <text x="16" y="34" font-size="22" font-weight="700" fill="#1b2a35">${it.name}</text>
-    <text x="16" y="58" font-size="15" fill="#5a6b78">${it.combo ? (d.length === 2 ? 'two rectangles joined (find each area, then add)' : 'a box with a cube on top (find each volume, then add)') : d.length === 1 ? 'length' : d.length === 2 ? 'length × width (a flat rectangle)' : 'length × width × height (a box)'} · not drawn to scale</text>${h}`;
+    <text x="16" y="58" font-size="15" fill="#5a6b78">${it.combo ? (d.length === 2 ? 'two rectangles joined (find each area, then add)' : 'a box with a cube on top (find each volume, then add)') : d.length === 1 ? 'length' : d.length === 2 ? 'length × width (a flat rectangle)' : 'length × width × height (a box)'} · not drawn to scale</text><g id="objG">${h}</g>`;
+  // V12: a straw, flame or tall coin must not run into the name at the top: move the whole drawing down if needed
+  try { const og = $('objG'), t = og.getBBox().y; if (t < 70) og.setAttribute('transform', `translate(0,${70 - t})`); } catch (e) { /* keep it where it is */ }
   // fit everything (labels included) inside the picture, so nothing is cut off at the bottom or sides
   try {
     const b = g.getBBox(), x0 = Math.min(0, b.x - 12), y0 = Math.min(0, b.y - 12);
     const x1 = Math.max(600, b.x + b.width + 12), y1 = Math.max(320, b.y + b.height + 12);
     g.setAttribute('viewBox', `${x0} ${y0} ${x1 - x0} ${y1 - y0}`);
   } catch (e) { /* keep the default view */ }
+  V3.it = it; if (V3.on) build3(it);   // V12: the 3D view follows the object on screen
 }
+
+// ---------- V12 (Rory): 3D view. Three.js is imported only the first time "3D view" is pressed. ----------
+// Same object, same proportions and colours; drag to orbit all the way round, pinch / scroll to zoom, Reset view.
+const V3 = { on: false, T: null, OC: null, ren: null, scene: null, cam: null, ctl: null, raf: 0, it: null, tok: 0, ro: null };
+const PX = 40;   // texture pixels per unit
+async function svgCanvas(svg, w, h) {
+  const k = 2, c = document.createElement('canvas'); c.width = Math.max(8, Math.round(w * k)); c.height = Math.max(8, Math.round(h * k));
+  const im = new Image();
+  im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${c.width}" height="${c.height}" viewBox="0 0 ${w} ${h}"><style>.ns *{vector-effect:non-scaling-stroke}</style>${svg}</svg>`);
+  try { await im.decode(); c.getContext('2d').drawImage(im, 0, 0); } catch (e) { /* plain colour if the picture can't be made */ }
+  return c;
+}
+function labelSprite(T, text, size) {
+  const c = document.createElement('canvas'), fs = 64, ctx = c.getContext('2d'); ctx.font = `700 ${fs}px system-ui, sans-serif`;
+  const tw = ctx.measureText(text).width; c.width = Math.ceil(tw + fs * .7); c.height = Math.ceil(fs * 1.35);
+  ctx.font = `700 ${fs}px system-ui, sans-serif`; ctx.fillStyle = 'rgba(255,255,255,.88)';
+  const r = 18; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(0, 0, c.width, c.height, r) : ctx.rect(0, 0, c.width, c.height); ctx.fill();
+  ctx.fillStyle = '#9a3412'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, c.width / 2, c.height / 2 + 2);
+  const tex = new T.CanvasTexture(c); tex.colorSpace = T.SRGBColorSpace;
+  const sp = new T.Sprite(new T.SpriteMaterial({ map: tex, depthTest: false, transparent: true }));
+  sp.scale.set(size * c.width / c.height, size, 1); sp.renderOrder = 10; return sp;
+}
+// a dimension in 3D: ends a and b on the object, moved out by the vector off; thin extension lines, arrows, a label
+function dim3(T, grp, a, b, off, text, s) {
+  const mat = new T.LineBasicMaterial({ color: 0xc2410c, depthTest: false, transparent: true });
+  const n = off.clone().normalize(), gap = n.clone().multiplyScalar(s * .02), over = n.clone().multiplyScalar(s * .04);
+  const A = a.clone().add(off), B = b.clone().add(off);
+  const seg = (p, q) => { const l = new T.Line(new T.BufferGeometry().setFromPoints([p, q]), mat); l.renderOrder = 9; grp.add(l); };
+  seg(a.clone().add(gap), A.clone().add(over)); seg(b.clone().add(gap), B.clone().add(over)); seg(A, B);
+  const ah = Math.min(s * .07, A.distanceTo(B) * .3), cone = new T.ConeGeometry(ah * .32, ah, 12), cm = new T.MeshBasicMaterial({ color: 0xc2410c, depthTest: false, transparent: true });
+  [[A, B], [B, A]].forEach(([p, q]) => { const m = new T.Mesh(cone, cm), dir = p.clone().sub(q).normalize(); m.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), dir);
+    m.position.copy(p).addScaledVector(dir, -ah / 2); m.renderOrder = 9; grp.add(m); });
+  const sp = labelSprite(T, text, s * .12); sp.position.copy(A).add(B).multiplyScalar(.5).addScaledVector(n, s * .09); grp.add(sp);
+}
+async function boxMesh(T, style, L, H, W) {
+  const st = STY[style] || STY.plain, [cf, ct, cs] = st.cols || ['#cdbff3', '#ddd3f7', '#b4a3e6'];
+  const tex = new T.CanvasTexture(await svgCanvas(st(0, 0, L * PX, H * PX, 0, { noTop: true }), L * PX, H * PX)); tex.colorSpace = T.SRGBColorSpace;
+  const M = c => new T.MeshBasicMaterial({ color: c }), front = new T.MeshBasicMaterial({ map: tex });
+  const mesh = new T.Mesh(new T.BoxGeometry(L, H, W), [M(cs), M(cs), M(ct), M(cs), front, front]);
+  mesh.add(new T.LineSegments(new T.EdgesGeometry(mesh.geometry), new T.LineBasicMaterial({ color: 0x3d3654 })));
+  return mesh;
+}
+// a flat shape (rectangle or L) as a thin slab lying on the table, with the drawing on top
+async function slab(T, pts, svg, Wt, Ht, t) {
+  const sh = new T.Shape(pts.map(([x, y]) => new T.Vector2(x, y)));
+  const geo = new T.ExtrudeGeometry(sh, { depth: t, bevelEnabled: false });
+  const tex = new T.CanvasTexture(await svgCanvas(svg, Wt * PX, Ht * PX)); tex.colorSpace = T.SRGBColorSpace; tex.repeat.set(1 / Wt, 1 / Ht);
+  const mesh = new T.Mesh(geo, [new T.MeshBasicMaterial({ map: tex }), new T.MeshBasicMaterial({ color: 0x94a3b8 })]);
+  mesh.rotation.x = -Math.PI / 2;   // the shape's "up" goes to the back, the thickness goes up
+  const e = new T.LineSegments(new T.EdgesGeometry(geo), new T.LineBasicMaterial({ color: 0x3d3654 })); mesh.add(e);
+  return mesh;
+}
+function v3dispose() { if (!V3.scene) return; V3.scene.traverse(o => { if (o.geometry) o.geometry.dispose(); const ms = o.material ? [].concat(o.material) : []; ms.forEach(m => { if (m.map) m.map.dispose(); m.dispose(); }); }); }
+async function build3(it) {
+  const T = V3.T; if (!T || !it) return; const tok = ++V3.tok, V = (x, y, z) => new T.Vector3(x, y, z), u = ' ' + U().A, d = it.d;
+  const obj = new T.Group(), dims = new T.Group();
+  let s;
+  if (d.length === 3) {
+    const [L, W, H] = d; s = Math.max(L, W, H + (it.combo ? it.d2[0] : 0)); const o = s * .16;
+    const sa = it.combo ? (ART3C[it.name] || ['plain'])[0] : (ART3[it.name] || 'plain'), box = await boxMesh(T, sa, L, H, W); box.position.set(0, H / 2, 0); obj.add(box);
+    dim3(T, dims, V(-L / 2, 0, W / 2), V(L / 2, 0, W / 2), V(0, 0, o), L + u, s);
+    dim3(T, dims, V(-L / 2, 0, W / 2), V(-L / 2, H, W / 2), V(-o, 0, 0), H + u, s);
+    dim3(T, dims, V(L / 2, 0, W / 2), V(L / 2, 0, -W / 2), V(o, 0, 0), W + u, s);
+    if (it.combo) { const c = it.d2[0], cube = await boxMesh(T, (ART3C[it.name] || [0, 'plain'])[1], c, c, c);
+      cube.position.set(-L / 2 + c / 2, H + c / 2, W / 2 - c / 2); obj.add(cube);   // flush with the front and left faces, like the drawing
+      dim3(T, dims, V(-L / 2, H + c, W / 2), V(-L / 2 + c, H + c, W / 2), V(0, o, 0), c + u, s); }
+  } else if (it.combo) {
+    const [a, b] = d, [c, e] = it.d2; s = Math.max(a + c, b); const t = s * .05, o = s * .14;
+    const g = { d: `M0,0 H${a * PX} V${(b - e) * PX} H${(a + c) * PX} V${b * PX} H0 Z`, x: 0, y: 0, wa: a * PX, ha: b * PX, wc: c * PX, he: e * PX, yb: b * PX };
+    const m = await slab(T, [[0, 0], [a + c, 0], [a + c, e], [a, e], [a, b], [0, b]], (ART2C[it.name] || L2('#cdbff3'))(g), a + c, b, t);
+    m.position.set(-(a + c) / 2, 0, b / 2); obj.add(m);
+    const x0 = -(a + c) / 2, z0 = b / 2;
+    dim3(T, dims, V(x0, t, z0), V(x0 + a, t, z0), V(0, 0, o), a + u, s);
+    dim3(T, dims, V(x0 + a, t, z0), V(x0 + a + c, t, z0), V(0, 0, o), c + u, s);
+    dim3(T, dims, V(x0, t, z0), V(x0, t, z0 - b), V(-o, 0, 0), b + u, s);
+    dim3(T, dims, V(x0 + a + c, t, z0), V(x0 + a + c, t, z0 - e), V(o, 0, 0), e + u, s);
+  } else {
+    const [a, b] = d; s = Math.max(a, b); const t = s * .05, o = s * .14;
+    const art = ART2[it.name] || ((x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#cdbff3"/>`);
+    const m = await slab(T, [[0, 0], [a, 0], [a, b], [0, b]], art(0, 0, a * PX, b * PX), a, b, t); m.position.set(-a / 2, 0, b / 2); obj.add(m);
+    dim3(T, dims, V(-a / 2, t, b / 2), V(a / 2, t, b / 2), V(0, 0, o), a + u, s);
+    dim3(T, dims, V(-a / 2, t, b / 2), V(-a / 2, t, -b / 2), V(-o, 0, 0), b + u, s);
+  }
+  if (tok !== V3.tok) return;   // a newer object was asked for while the pictures were being made
+  v3dispose(); const sc = new T.Scene(); sc.add(obj, dims); V3.scene = sc;
+  const ctr = new T.Box3().setFromObject(obj).getCenter(new T.Vector3());
+  // fit the object and its dimensions in the picture (short landscape phones too)
+  const r = new T.Box3().setFromObject(obj).getBoundingSphere(new T.Sphere()).radius + s * .25, half = Math.min(V3.cam.fov, 2 * Math.atan(Math.tan(V3.cam.fov * Math.PI / 360) * V3.cam.aspect) * 180 / Math.PI) * Math.PI / 360;
+  V3.cam.position.copy(ctr).add(new T.Vector3(.75, .7, 1.35).normalize().multiplyScalar(Math.max(s * 1.2, r / Math.sin(half) * 1.02))); V3.ctl.target.copy(ctr);
+  V3.ctl.minDistance = s * .9; V3.ctl.maxDistance = s * 8; V3.ctl.update(); V3.ctl.saveState();
+}
+function v3size() { const el = $('v3'), w = el.clientWidth, h = el.clientHeight; if (!w || !h || !V3.ren) return; V3.ren.setSize(w, h, false); V3.cam.aspect = w / h; V3.cam.updateProjectionMatrix(); }
+function v3loop() { if (!V3.on) { V3.raf = 0; return; } V3.ctl.update(); if (V3.scene) V3.ren.render(V3.scene, V3.cam); V3.raf = requestAnimationFrame(v3loop); }
+function paintViewbar() {
+  $('viewbar').style.display = LEVEL === 1 ? 'none' : '';
+  $('v3on').setAttribute('aria-pressed', String(V3.on)); $('v3off').setAttribute('aria-pressed', String(!V3.on));
+  $('v3reset').hidden = !V3.on; $('stage').style.display = V3.on ? 'none' : ''; $('v3').hidden = !V3.on;
+  if (!V3.on && $('v3msg').dataset.err !== '1') $('v3msg').textContent = '';
+}
+async function setView(on) {
+  if (on && LEVEL === 1) on = false;
+  if (on && !V3.T) {
+    $('v3msg').textContent = 'Loading the 3D view…';
+    try {
+      const [T, OC] = await Promise.all([import('three'), import('../../assets/three/OrbitControls.js')]);
+      const el = $('v3'), ren = new T.WebGLRenderer({ antialias: true, alpha: true });
+      ren.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); ren.setClearColor(0xf3f7fa, 1); el.appendChild(ren.domElement);
+      V3.T = T; V3.ren = ren; V3.cam = new T.PerspectiveCamera(35, 2, .05, 500);
+      V3.ctl = new OC.OrbitControls(V3.cam, ren.domElement); V3.ctl.enableDamping = true; V3.ctl.enablePan = false;
+      V3.ro = new ResizeObserver(v3size); V3.ro.observe(el);
+    } catch (e) { $('v3msg').textContent = 'The 3D view could not start on this device. The flat drawing still works.'; $('v3msg').dataset.err = '1'; V3.on = false; paintViewbar(); return; }
+  }
+  V3.on = on; paintViewbar();
+  if (on) { $('v3msg').textContent = 'Drag to turn it all the way round. Pinch or scroll to zoom.'; v3size(); await build3(V3.it); v3size(); if (!V3.raf) v3loop(); }
+}
+$('v3on').onclick = () => setView(true); $('v3off').onclick = () => setView(false);
+$('v3reset').onclick = () => { if (V3.ctl) V3.ctl.reset(); };
 
 // ---------- round ----------
 let items = [], cur = 0, done = false, reviewing = false, ended = false;
@@ -306,6 +746,8 @@ function paintTabs() {
 const nextOpen = () => { for (let k = 1; k <= 10; k++) { const i = (cur + k) % 10; if (!items[i].done) return i; } return -1; };
 function newRound() {
   ML.paint(LEVEL); window.MLabToolSuffix = suffix();
+  if (LEVEL === 1 && V3.on) V3.on = false;
+  paintViewbar();
   $('shapeRow').style.display = LEVEL === 1 ? 'none' : '';
   document.querySelectorAll('[data-shape]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.shape === SHAPE)));
   document.querySelectorAll('[data-dir]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.dir === DIR)));
@@ -391,6 +833,8 @@ document.querySelectorAll('[data-shape]').forEach(b => b.onclick = () => { SHAPE
   const u = new URL(location.href); if (SHAPE === 'combo') u.searchParams.set('shape', 'combined'); else u.searchParams.delete('shape'); history.replaceState(null, '', u.pathname + u.search.replace(/%2B/g, '+')); newRound(); });
 $('check').onclick = check; $('hintBtn').onclick = hint;
 $('next').onclick = () => { const i = nextOpen(); if (i >= 0) { cur = i; show(); } };
+// V12: test hook (only with ?arttest in the address) so every object's drawing can be checked
+if (/[?&]arttest/.test(location.search)) window.AVCArt = { V3, setView, draw, lists: { ONE, TWO, THREE, TWO_C, THREE_C }, dir: v => { DIR = v; } };
 newRound();
 }
 </script>
