@@ -7,6 +7,11 @@
 //  P7f car detail: crowned hood with a centre crease, shaped dash, gauge hood,
 //  window sills, parked wipers; AI cars are sedans, hatchbacks and pickups with
 //  cabins, tinted glass, rims, bumpers, mirrors and lights (fewer meshes than before).
+//  P7c: UNDERPASS and OVERPASS. A divided highway (2 lanes each way, barriers,
+//  fences) crosses the town between the centre and south streets. The east and
+//  west streets pass UNDER it (bridge, piers, 4.2 m clearance signs); the centre
+//  street climbs a ramp OVER it on a bridge with walls and rails. Your car and the
+//  AI cars follow the ramp height; piers and bridge walls count as the curb.
 //  P6: TRAFFIC LIGHTS at the centre intersection (poles with mast arms, red /
 //  amber / green heads, a timed cycle; Manitoba rules: stop on red, stop on
 //  amber if you safely can, right on red only after a full stop and when clear,
@@ -486,6 +491,7 @@ function placeSchool() {
   school.group.clear();
   const pairs = [];
   for (const n of NODES) for (const e of [[1, 0], [0, 1]]) { const m = exitNode(n, e); if (m && !(n.j === 1 && n.i === -1 && e[0] === 1) && !n.round && !m.round) pairs.push([n, m]); }   // P5: not beside the parking lot; P6: not next to the roundabout
+  rrSchoolPairs(pairs);          // P7c: not where the highway crosses
   const [a, b] = pick(pairs);
   school.n0 = a; school.n1 = b;
   const e = [Math.sign(b.x - a.x), Math.sign(b.z - a.z)], side = right(e);
@@ -696,6 +702,220 @@ function fillLot() {
   }
   for (const c of PARKED) { c.mesh = carMesh(pick(carCols)); c.mesh.position.set(c.x, 0, c.z); c.mesh.rotation.y = c.h; c.v = 0; }
 }
+
+// ==========================================================
+// ---------- P7c: underpass and overpass ----------
+// A divided HIGHWAY (2 lanes each way, concrete barriers, fenced) crosses the town
+// east-west at z = 55, between the centre street and the south street.
+//  * UNDERPASS: the east and west streets (x = +/-110) pass UNDER the highway at
+//    ground level; the highway is up on an embankment and a bridge (deck,
+//    girders, abutments, piers beside the curb, 4.2 m clearance signs, shade).
+//  * OVERPASS: the centre street (x = 0) climbs a ramp onto a bridge OVER the
+//    highway (which dips into a cut there) and comes back down. rrY(x, z) is the
+//    road height; the player car, the camera and the AI cars follow it.
+// Highway cars run on fixed loops and never touch the player. Piers, bridge walls,
+// abutments and fences are all off the road, so hitting them is the normal curb fail.
+// ==========================================================
+const HW = { z: 55, e0: 45.3, e1: 64.7, zA: 33, zB: 77, hi: 5.4, lo: -3.4, gap: 9.5, len: 450, UNDER: [-B, B], OVER: 0 };
+// overpass on the centre street: ramp up from z0 to za, bridge deck za..zb, ramp down to z1
+const OVP = { x: 0, z0: 16, za: 44.6, zb: 65.4, z1: 94, top: 2.1, half: 5.6 };
+// highway road height: high (on the bridge) at the east and west streets, low (in a cut) at the centre street
+function rrHwyY(x) {
+  const a = Math.abs(x);
+  return a >= B ? HW.hi : (HW.hi + HW.lo) / 2 - (HW.hi - HW.lo) / 2 * Math.cos(Math.PI * a / B);
+}
+function rrRampY(z) {
+  if (z <= OVP.z0 || z >= OVP.z1) return 0;
+  if (z >= OVP.za && z <= OVP.zb) return OVP.top;
+  const t = z < OVP.za ? (z - OVP.z0) / (OVP.za - OVP.z0) : (OVP.z1 - z) / (OVP.z1 - OVP.zb);
+  return OVP.top * t * t * (3 - 2 * t);
+}
+// height of the town road surface at (x, z): the overpass ramp on the centre street, 0 everywhere else
+function rrY(x, z) { return Math.abs(x - OVP.x) < 8 ? rrRampY(z) : 0; }
+// put a car (or the player's rig) at the road height and tip it to match the slope it is facing
+function rrPose(obj, x, z, h) {
+  const f0 = Math.sin(h), f1 = Math.cos(h);
+  obj.rotation.order = 'YXZ';
+  obj.position.y = rrY(x, z);
+  obj.rotation.x = -Math.atan((rrY(x + f0 * 1.5, z + f1 * 1.5) - rrY(x - f0 * 1.5, z - f1 * 1.5)) / 3);
+}
+// P7c: the school is never put on a block that the highway runs through (or beside it)
+function rrSchoolPairs(pairs) {
+  const keep = pairs.filter(([n, m]) => !((n.i === m.i && n.j + m.j === 1) || (n.j === m.j && n.j === 0)));
+  if (keep.length) pairs.splice(0, pairs.length, ...keep);
+}
+{
+  const MATc = M(0xa8a49b), MATd = M(0x85827b), MATfence = M(0x9aa0a6, { transparent: true, opacity: 0.35, metalness: 0.3 });
+  // ---- merged geometry builder: one mesh per material keeps it light for laptops and phones ----
+  const GEO = new Map();
+  const quad = (m, a, b, c, d) => { if (!GEO.has(m)) GEO.set(m, []); GEO.get(m).push(...a, ...b, ...c, ...a, ...c, ...d); };
+  // a solid bar swept along x or z: cross-section c0..c1 (the other axis), from bot(a) up to top(a)
+  function sweep(m, axis, a0, a1, step, c0, c1, bot, top, ends = true) {
+    const n = Math.max(1, Math.ceil((a1 - a0) / step));
+    const P3 = (a, c, y) => axis === 'x' ? [a, y, c] : [c, y, a];
+    for (let k = 0; k < n; k++) {
+      const a = a0 + (a1 - a0) * k / n, b = a0 + (a1 - a0) * (k + 1) / n;
+      quad(m, P3(a, c0, top(a)), P3(b, c0, top(b)), P3(b, c1, top(b)), P3(a, c1, top(a)));
+      quad(m, P3(a, c0, bot(a)), P3(b, c0, bot(b)), P3(b, c1, bot(b)), P3(a, c1, bot(a)));
+      quad(m, P3(a, c0, bot(a)), P3(b, c0, bot(b)), P3(b, c0, top(b)), P3(a, c0, top(a)));
+      quad(m, P3(a, c1, bot(a)), P3(b, c1, bot(b)), P3(b, c1, top(b)), P3(a, c1, top(a)));
+    }
+    if (ends) for (const a of [a0, a1]) quad(m, P3(a, c0, bot(a)), P3(a, c1, bot(a)), P3(a, c1, top(a)), P3(a, c0, top(a)));
+  }
+  const hy = (k) => (x) => rrHwyY(x) + k, ry = (k) => (z) => rrRampY(z) + k, at = (k) => () => k;
+
+  // ---- 1. clear the corridor: houses, trees, driveways go; street pieces are cut; signs move out ----
+  scene.updateMatrixWorld(true);
+  const bb = new THREE.Box3();
+  for (const o of scene.children.slice()) {
+    if (o === ground || o.isLight || o.isCamera) continue;
+    bb.setFromObject(o);
+    if (bb.isEmpty() || bb.max.z < HW.zA || bb.min.z > HW.zB) continue;
+    const c = LINES.reduce((p, q) => Math.abs(q - o.position.x) < Math.abs(p - o.position.x) ? q : p);
+    const dx = Math.abs(o.position.x - c), sx = bb.max.x - bb.min.x, sz = bb.max.z - bb.min.z;
+    const under = HW.UNDER.includes(c);
+    if (o.isGroup && sx < 3 && sz < 3 && dx < 9) { o.position.z = o.position.z < HW.z ? 28 : 82; continue; }     // a sign on a post: move it out
+    if (o.isMesh && o.geometry.type === 'BoxGeometry' && sz > 30 && sx < 12 && dx < 9) {                      // a long N-S street piece
+      if (under) continue;                                                                                    // it goes under the bridge
+      const [k0, k1] = dx < 6 ? [OVP.z0, OVP.z1] : [HW.zA, HW.zB];
+      const { width: w, height: h } = o.geometry.parameters;
+      if (bb.min.z < k0 - 0.5) box(w, h, k0 - bb.min.z, o.position.x, o.position.y, (bb.min.z + k0) / 2, o.material);
+      if (bb.max.z > k1 + 0.5) box(w, h, bb.max.z - k1, o.position.x, o.position.y, (k1 + bb.max.z) / 2, o.material);
+      scene.remove(o); continue;
+    }
+    if (under && dx < HW.gap && bb.max.y < 1) continue;                                                       // road marks under the bridge stay
+    scene.remove(o);
+  }
+  // overpass road pieces between the ramp ends and the corridor (the cut above removed them)
+  for (const o of scene.children.slice()) {
+    if (!o.isMesh || o.geometry.type !== 'BoxGeometry' || Math.abs(o.position.x - OVP.x) > 6 || o.position.y > 0.5) continue;
+    if (o.position.z > OVP.z0 + 0.5 && o.position.z < OVP.z1 - 0.5) scene.remove(o);       // centre-line dashes on the ramp
+  }
+
+  // ---- 2. ground: the old flat ground is replaced by ground with the highway corridor taken out ----
+  ground.visible = false;
+  const gN = new THREE.Mesh(new THREE.PlaneGeometry(2 * HW.len, HW.len + HW.zA), MAT.grass);
+  gN.rotation.x = -Math.PI / 2; gN.position.z = (HW.zA - HW.len) / 2; scene.add(gN);
+  const gS = new THREE.Mesh(new THREE.PlaneGeometry(2 * HW.len, HW.len - HW.zB), MAT.grass);
+  gS.rotation.x = -Math.PI / 2; gS.position.z = (HW.zB + HW.len) / 2; scene.add(gS);
+  // the corridor: embankment (highway up high) or cut (highway down low), with a gap at each underpass
+  const spans = [[-HW.len, -B - HW.gap], [-B + HW.gap, B - HW.gap], [B + HW.gap, HW.len]];
+  const sec = (x) => [[HW.zA, 0], [HW.e0 - 0.4, rrHwyY(x) - 0.05], [HW.e1 + 0.4, rrHwyY(x) - 0.05], [HW.zB, 0]];
+  for (const [x0, x1] of spans) {
+    const n = Math.ceil((x1 - x0) / 5);
+    for (let k = 0; k < n; k++) {
+      const a = x0 + (x1 - x0) * k / n, b = x0 + (x1 - x0) * (k + 1) / n, sa = sec(a), sb = sec(b);
+      for (let q = 0; q < 3; q++) quad(MAT.grass, [a, sa[q][1], sa[q][0]], [b, sb[q][1], sb[q][0]], [b, sb[q + 1][1], sb[q + 1][0]], [a, sa[q + 1][1], sa[q + 1][0]]);
+    }
+  }
+  for (const c of HW.UNDER) quad(MAT.grass, [c - HW.gap, 0, HW.zA], [c + HW.gap, 0, HW.zA], [c + HW.gap, 0, HW.zB], [c - HW.gap, 0, HW.zB]);
+
+  // ---- 3. the highway: pavement, lines, barriers, fences ----
+  sweep(MAT.road, 'x', -HW.len, HW.len, 5, HW.e0, HW.e1, hy(-0.3), hy(0));
+  for (const zc of [HW.e0 + 0.9, HW.e1 - 0.9]) sweep(MAT.white, 'x', -HW.len, HW.len, 5, zc - 0.08, zc + 0.08, hy(0), hy(0.025));            // edge lines
+  for (const zc of [HW.z - 0.75, HW.z + 0.75]) sweep(MAT.yellow, 'x', -HW.len, HW.len, 5, zc - 0.07, zc + 0.07, hy(0), hy(0.025));        // median lines
+  for (const zc of [HW.z - 4.1, HW.z + 4.1]) for (let x = -HW.len; x < HW.len - 3; x += 12) sweep(MAT.white, 'x', x, x + 3, 3, zc - 0.07, zc + 0.07, hy(0), hy(0.025), false);   // lane dashes
+  for (const [z0, z1] of [[HW.e0, HW.e0 + 0.45], [HW.e1 - 0.45, HW.e1], [HW.z - 0.3, HW.z + 0.3]]) sweep(MATc, 'x', -HW.len, HW.len, 5, z0, z1, hy(0), hy(0.85));   // concrete barriers
+  // chain-link fences along both edges of the corridor, open only where a street crosses
+  const fenceSpans = [[-HW.len, -B - HW.gap], [-B + HW.gap, OVP.x - OVP.half], [OVP.x + OVP.half, B - HW.gap], [B + HW.gap, HW.len]];
+  const posts = [];
+  for (const zf of [HW.zA, HW.zB]) for (const [x0, x1] of fenceSpans) {
+    sweep(MATfence, 'x', x0, x1, 50, zf - 0.02, zf + 0.02, at(0), at(1.8));
+    sweep(MAT.post, 'x', x0, x1, 50, zf - 0.03, zf + 0.03, at(1.75), at(1.82), false);
+    for (let x = x0; x <= x1 + 0.01; x += 6) posts.push([x, zf]);
+  }
+  const postMesh = new THREE.InstancedMesh(new THREE.BoxGeometry(0.07, 1.85, 0.07), MAT.post, posts.length);
+  const dmy = new THREE.Object3D();
+  posts.forEach(([x, z], k) => { dmy.position.set(x, 0.92, z); dmy.updateMatrix(); postMesh.setMatrixAt(k, dmy.matrix); });
+  scene.add(postMesh);
+
+  // ---- 4. UNDERPASSES: the east and west streets go under the highway bridge ----
+  const shade = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.33, depthWrite: false, side: THREE.DoubleSide });
+  const clr = (txt) => signMat(canvasTex(256, 192, (g, w, h) => {
+    g.fillStyle = '#f5c400'; g.fillRect(0, 0, w, h); g.strokeStyle = '#111'; g.lineWidth = 10; g.strokeRect(6, 6, w - 12, h - 12);
+    g.fillStyle = '#111'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = 'bold 84px Arial'; g.fillText(txt, w / 2, h / 2 + 4);
+    g.beginPath(); g.moveTo(w / 2 - 22, 40); g.lineTo(w / 2 + 22, 40); g.lineTo(w / 2, 18); g.fill();               // arrow up
+    g.beginPath(); g.moveTo(w / 2 - 22, h - 40); g.lineTo(w / 2 + 22, h - 40); g.lineTo(w / 2, h - 18); g.fill();   // arrow down
+  }));
+  const CLR_UNDER = clr('4.2 m'), CLR_OVER = clr('4.5 m');
+  const colGeo = new THREE.CylinderGeometry(0.4, 0.4, 1, 14);
+  for (const c of HW.UNDER) {
+    const xa = c - HW.gap - 0.8, xb = c + HW.gap + 0.8;
+    sweep(MATc, 'x', xa, xb, 1, HW.e0 - 0.6, HW.e1 + 0.6, hy(-0.35), hy(-0.02));                                // deck slab
+    for (let zg = HW.e0 + 0.6; zg <= HW.e1 - 0.5; zg += 2.7) sweep(MATd, 'x', xa, xb, 1, zg - 0.25, zg + 0.25, hy(-1.0), hy(-0.35));   // girders
+    for (const s of [-1, 1]) {
+      // abutment: a concrete wall the shape of the embankment, closing it off beside the street
+      const x0 = s < 0 ? c - HW.gap - 0.8 : c + HW.gap, xe = c + s * HW.gap;
+      const shp = new THREE.Shape();
+      shp.moveTo(-(HW.zA - 1), 0); shp.lineTo(-(HW.e0 - 0.6), rrHwyY(xe)); shp.lineTo(-(HW.e1 + 0.6), rrHwyY(xe)); shp.lineTo(-(HW.zB + 1), 0); shp.closePath();
+      const ab = new THREE.Mesh(new THREE.ExtrudeGeometry(shp, { depth: 0.8, bevelEnabled: false }), MATc);
+      ab.rotation.y = Math.PI / 2; ab.position.x = x0; scene.add(ab);
+      // a row of piers just past the curb, under a cap beam
+      const xp = c + s * 5.85, yCap = rrHwyY(xp) - 1.0;
+      box(0.9, 0.5, HW.e1 - HW.e0, xp, yCap - 0.25, HW.z, MATd);
+      for (const zp of [HW.e0 + 2.2, HW.z, HW.e1 - 2.2]) {
+        const col = new THREE.Mesh(colGeo, MATc); col.scale.y = yCap - 0.5; col.position.set(xp, (yCap - 0.5) / 2, zp); scene.add(col);
+      }
+    }
+    // shade under the bridge
+    const sh = new THREE.Mesh(new THREE.PlaneGeometry(2 * HW.gap, HW.e1 - HW.e0 + 1.2), shade);
+    sh.rotation.x = -Math.PI / 2; sh.position.set(c, 0.17, HW.z); scene.add(sh);
+    // clearance signs on the bridge (over the road) and one ahead on a post for each direction
+    for (const [zf, ry] of [[HW.e0 - 0.63, Math.PI], [HW.e1 + 0.63, 0]]) {
+      const p = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 0.9), CLR_UNDER);
+      p.position.set(c, rrHwyY(c) - 0.6, zf); p.rotation.y = ry; scene.add(p);
+    }
+    sign(c - 6.4, 36, [0, 1], CLR_UNDER, 0.8, 0.6, 2.4);
+    sign(c + 6.4, 74, [0, -1], CLR_UNDER, 0.8, 0.6, 2.4);
+  }
+
+  // ---- 5. OVERPASS: the centre street goes up a ramp, over the highway and back down ----
+  const { x: ox, half: oh } = OVP;
+  sweep(MATc, 'z', OVP.z0, OVP.za, 1, ox - oh, ox + oh, at(-3.6), ry(-0.06));           // ramp fill (retaining walls) north
+  sweep(MATc, 'z', OVP.zb, OVP.z1, 1, ox - oh, ox + oh, at(-3.6), ry(-0.06));           // and south
+  sweep(MATc, 'z', OVP.za, OVP.zb, 2, ox - oh, ox + oh, at(OVP.top - 0.9), ry(-0.06));  // bridge deck
+  for (const xg of [-3.6, 0, 3.6]) sweep(MATd, 'z', OVP.za, OVP.zb, 2, ox + xg - 0.3, ox + xg + 0.3, at(OVP.top - 1.2 + 0.25), at(OVP.top - 0.9));
+  sweep(MAT.road, 'z', OVP.z0, OVP.z1, 1, ox - 5.12, ox + 5.12, ry(-0.05), ry(0.025), false);    // road surface
+  for (let z = OVP.z0 + 2; z < OVP.z1 - 4; z += 9) sweep(MAT.yellow, 'z', z, z + 3, 1, ox - 0.07, ox + 0.07, ry(0.025), ry(0.035), false);   // dashed centre line
+  for (const s of [-1, 1]) {
+    const c0 = ox + s * 5.12, c1 = ox + s * oh;
+    sweep(MATc, 'z', OVP.z0, OVP.z1, 1, Math.min(c0, c1), Math.max(c0, c1), ry(-0.06), ry(0.9));                       // concrete barrier walls
+    sweep(MAT.post, 'z', OVP.za - 6, OVP.zb + 6, 2, ox + s * 5.3, ox + s * 5.45, ry(1.25), ry(1.33));                    // metal rail on the bridge
+    for (let z = OVP.za - 6; z <= OVP.zb + 6.01; z += 2) box(0.08, 0.4, 0.08, ox + s * 5.37, rrRampY(z) + 1.1, z, MAT.post);
+  }
+  box(2 * oh - 2, OVP.top - 1.2 - rrHwyY(ox) + 0.2, 0.8, ox, (OVP.top - 1.2 + rrHwyY(ox)) / 2, HW.z, MATc);   // pier in the median
+  const sh2 = new THREE.Mesh(new THREE.PlaneGeometry(2 * oh, HW.e1 - HW.e0), shade);
+  sh2.rotation.x = -Math.PI / 2; sh2.position.set(ox, rrHwyY(ox) + 0.04, HW.z); scene.add(sh2);
+  for (const [s, zc] of [[-1, HW.z + 4.1], [1, HW.z - 4.1]]) {           // clearance signs facing the highway traffic
+    const p = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 0.9), CLR_OVER);
+    p.position.set(ox + s * (oh + 0.03), OVP.top - 0.45, zc); p.rotation.y = s * Math.PI / 2; scene.add(p);
+  }
+
+  // ---- 6. build the merged meshes ----
+  for (const [m, arr] of GEO) {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(arr, 3));
+    g.computeVertexNormals();
+    scene.add(new THREE.Mesh(g, m));
+  }
+}
+// ---- highway traffic: simple cars on fixed loops (eastbound on the south half, westbound on the north half) ----
+const RR_HCARS = [];
+for (const [zl, dir, v, k] of [[HW.z + 2.3, 1, 30, 3], [HW.z + 5.9, 1, 25, 2], [HW.z - 2.3, -1, 29, 3], [HW.z - 5.9, -1, 24, 2]])
+  for (let q = 0; q < k; q++) RR_HCARS.push({ mesh: carMesh(pick(carCols)), x: -HW.len + (2 * HW.len) * (q + Math.random() * 0.5) / k, z: zl, dir, v });
+function rrStepHwy(dt) {
+  for (const c of RR_HCARS) {
+    c.x += c.dir * c.v * dt;
+    if (c.x > HW.len) c.x -= 2 * HW.len; else if (c.x < -HW.len) c.x += 2 * HW.len;
+    const h = c.dir > 0 ? Math.PI / 2 : -Math.PI / 2;
+    c.mesh.rotation.order = 'YXZ';
+    c.mesh.position.set(c.x, rrHwyY(c.x), c.z); c.mesh.rotation.y = h;
+    c.mesh.rotation.x = -Math.atan((rrHwyY(c.x + c.dir) - rrHwyY(c.x - c.dir)) / 2);
+    c.mesh.userData.tails.forEach(o => { o.material = night ? MAT.tailOn : MAT.tail; });
+  }
+}
+window.ROAD_HWY = { HW, OVP, rrY, rrHwyY, rrRampY, cars: RR_HCARS, scene, renderer, get camera() { return camera; }, get rig() { return rig; } };   // for testing
+// ---------- end of P7c ----------
 
 // ---------- the player ----------
 const rig = new THREE.Group();
@@ -1682,6 +1902,7 @@ function stepAI(dt) {
     Object.assign(c, pathPos(c));
     c.mesh.position.set(c.x, 0, c.z);
     c.mesh.rotation.y = c.h;
+    rrPose(c.mesh, c.x, c.z, c.h);          // P7c: up and over the overpass
     // signals: at the roundabout only a right signal, just before the exit
     const sigTurn = rb ? (c.state !== 'exit' && c.u > c.path.uArc - 9 ? 'R' : '') : c.turn;
     const blink = Math.floor(now * 2.5) % 2 === 0 && c.state !== 'exit';
@@ -1908,6 +2129,7 @@ function frame(t) {
   rig.rotation.y = P.h;
   camera.rotation.set(-0.06, Math.PI + P.yaw, 0);
   myBody.position.set(P.x, 0, P.z); myBody.rotation.y = P.h;
+  rrPose(rig, P.x, P.z, P.h); rrPose(myBody, P.x, P.z, P.h); rrStepHwy(dt);   // P7c: follow the overpass ramp; highway traffic
   frontWheels.forEach(g => { g.rotation.y = -(P.wheel / 15) * Math.PI / 180; });   // tyres steer
   p7fTick();                                                                        // P7f: wipers parked unless sweeping
   hud(); updateSignals();
