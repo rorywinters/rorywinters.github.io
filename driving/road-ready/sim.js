@@ -1758,9 +1758,15 @@ const CARS = {
 const SEATS = { low: -0.14, normal: 0, high: 0.24 };   // metres the driver's eye moves; the car body stays put, so the hood looks bigger/smaller
 const carCfg = { size: 'medium', seat: 'normal', hoodPct: 75 };   // starts 75% see-through (Rory's choice)   // hoodPct: how see-through the hood is (0-90 %)
 const frontWheels = [];
-const pillarMat = M(0x3d4f6b, { roughness: 0.5, metalness: 0.2 });
+const pillarMat = M(0x3d4f6b, { roughness: 0.5, metalness: 0.2, transparent: true, opacity: 1 });   // build pillar: follows the car-body see-through setting
 const hoodMat = M(0x3d4f6b, { roughness: 0.4, metalness: 0.3, transparent: true, opacity: 1 });
-const trimMat = M(0x1b1c1f);
+const trimMat = M(0x1b1c1f, { transparent: true, opacity: 1 });                                     // build pillar: dash, door tops, roof: see-through like the body
+// build pillar: dark outline on the pillars and roof frame, a bit less see-through than the body, so the blind spots stay easy to find
+const pillarEdgeMat = new THREE.LineBasicMaterial({ color: 0x07080a, transparent: true, opacity: 1 });
+function pillarEdge(o) {             // build pillar: outline a pillar / roof-frame mesh (added to the cabin so buildCar clears it)
+  const l = new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry), pillarEdgeMat);
+  l.position.copy(o.position); l.quaternion.copy(o.quaternion); l.scale.copy(o.scale); cabin.add(l); return o;
+}
 const cabin = new THREE.Group();
 rig.add(cabin);
 let hood = null, dash = null;
@@ -1777,13 +1783,18 @@ function buildCar() {
   dash = box(c.w - 0.1, 0.1, 0.35, 0, sill - 0.16, 0.6, trimMat, cabin);
   for (const sx of [-1, 1]) {
     // P5: A-pillars run from the corner of the dash (bottom of the windshield) up and back to the roof
-    strut(new THREE.Vector3(sx * (hw - 0.02), sill, 0.85), new THREE.Vector3(sx * (hw - 0.16), c.eye + 0.42, 0.28), 0.075, 0.06, pillarMat, cabin);
+    // build pillar (Rory: "the pillars ... are not attached to anything"): each A-pillar now stands on a cowl
+    // corner block that joins the dash, the door top and the base of the windshield, and its top ends in the
+    // windshield header, which runs into a roof rail back to the B-pillar. Nothing floats.
+    pillarEdge(strut(new THREE.Vector3(sx * (hw - 0.06), sill - 0.04, 0.84), new THREE.Vector3(sx * (hw - 0.16), c.eye + 0.4, 0.29), 0.08, 0.07, pillarMat, cabin));
+    pillarEdge(box(0.16, 0.16, 0.3, sx * (hw - 0.07), sill - 0.08, 0.74, trimMat, cabin));                      // build pillar: cowl corner (pillar foot on the dash)
     box(0.05, 0.2, 2.0, sx * (hw - 0.02), sill - 0.12, -0.35, trimMat, cabin);                                  // door tops
-    box(0.06, c.eye + 0.52 - sill, 0.1, sx * (hw - 0.05), (sill - 0.1 + c.eye + 0.42) / 2, -0.85, trimMat, cabin);   // B-pillars, sill to roof
+    pillarEdge(box(0.06, c.eye + 0.52 - sill, 0.1, sx * (hw - 0.05), (sill - 0.1 + c.eye + 0.42) / 2, -0.85, trimMat, cabin));   // B-pillars, sill to roof
+    pillarEdge(box(0.1, 0.08, 1.2, sx * (hw - 0.08), c.eye + 0.39, -0.3, trimMat, cabin));                       // build pillar: roof rail, A-pillar top to B-pillar
     box(0.16, 0.12, 0.08, sx * (hw + 0.12), sill + 0.04, 0.62, trimMat, cabin);                                 // mirror housings
   }
   box(c.w - 0.1, 0.05, 1.5, 0, c.eye + 0.42, -0.45, trimMat, cabin);
-  box(c.w - 0.2, 0.07, 0.1, 0, c.eye + 0.4, 0.3, pillarMat, cabin);                                              // P5: top edge of the windshield                                                // roof (above and behind you)
+  pillarEdge(box(c.w - 0.08, 0.08, 0.12, 0, c.eye + 0.4, 0.29, pillarMat, cabin));   // build pillar: header joins both A-pillar tops                                              // P5: top edge of the windshield                                                // roof (above and behind you)
   // front tyres (they steer with the wheel) and the front bumper, seen through a see-through hood
   frontWheels.length = 0;
   for (const sx of [-1, 1]) {
@@ -1821,10 +1832,12 @@ const rearShellMat = M(0x3d4f6b, { roughness: 0.4, metalness: 0.3, transparent: 
 const rearTrimMat = M(0x1b1c1f, { transparent: true, opacity: 1 });                                   // pillars, frames, roof lining
 const rearSeatMat = M(0x4a4d54, { roughness: 0.95, transparent: true, opacity: 1 });                  // seats and headrests
 const rearTyreMat = M(0x232323, { transparent: true, opacity: 1 });
-const BODY_MATS = [hoodMat, rearShellMat, rearTrimMat, rearSeatMat];
+const p7fSillMatB = M(0x26282c, { transparent: true, opacity: 1 });   // build pillar: padded window sills, see-through with the body
+const BODY_MATS = [hoodMat, rearShellMat, rearTrimMat, rearSeatMat, pillarMat, trimMat, p7fSillMatB];   // build pillar: + pillars, dash, door tops, roof, sills
 function applyBodySeeThrough() {
   const pct = Math.max(0, Math.min(90, carCfg.hoodPct)) / 100;
   for (const m of BODY_MATS) { m.opacity = 1 - pct; m.depthWrite = pct === 0; m.transparent = pct > 0; m.needsUpdate = true; }
+  pillarEdgeMat.opacity = 1 - pct * 0.5; pillarEdgeMat.needsUpdate = true;   // build pillar: outlines stay readable
   p7fHoodEdgeMat.opacity = 1 - pct * 0.5; p7fHoodEdgeMat.depthWrite = pct === 0; p7fHoodEdgeMat.transparent = pct > 0; p7fHoodEdgeMat.needsUpdate = true;
 }
 function setBodySeeThrough(pct) {    // 0 = solid ... 90; used by the menu and by the Difficulty menu (final level = 0)
@@ -1874,7 +1887,7 @@ function buildCockpitDetail(c, hw, sill) {
   const brow = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.46, 14, 1, true, 0, Math.PI), trimMat);
   brow.rotation.z = Math.PI / 2; brow.position.set(dx, sill - 0.09, 0.52); brow.scale.set(1, 1, 0.75); cabin.add(brow);
   // padded window sills along the tops of the doors
-  for (const sx of [-1, 1]) box(0.12, 0.04, 1.5, sx * (hw - 0.08), sill - 0.01, -0.1, p7fSillMat, cabin);
+  for (const sx of [-1, 1]) box(0.12, 0.04, 1.5, sx * (hw - 0.08), sill - 0.01, -0.1, p7fSillMatB, cabin);
   // wipers parked at the bottom of the windshield (arm + blade, both sides), one mesh
   const V = (x, y, z) => new THREE.Vector3(x, y, z), parts = [];
   for (const [x0, x1] of [[-0.72, -0.12], [0.02, 0.6]]) {
@@ -1893,7 +1906,7 @@ function buildRear(c, hw, sill) {
   if (roofEnd < -1.2) box(c.w - 0.1, 0.05, -1.2 - roofEnd, 0, roofY, (-1.2 + roofEnd) / 2, rearTrimMat, cabin);
   for (const sx of [-1, 1]) {
     // C-pillar: wide, from the roof down to the trunk lid (the big blind spot over your shoulder)
-    strut(new THREE.Vector3(sx * (hw - 0.14), roofY, roofEnd + 0.18), new THREE.Vector3(sx * (hw - 0.05), sill, deck + 0.12), 0.07, 0.34, rearTrimMat, cabin);
+    pillarEdge(strut(new THREE.Vector3(sx * (hw - 0.14), roofY, roofEnd + 0.18), new THREE.Vector3(sx * (hw - 0.05), sill, deck + 0.12), 0.07, 0.34, rearTrimMat, cabin));   // build pillar: outlined
     // rear door window frame post and the rear door top
     box(0.04, roofY - sill, 0.05, sx * (hw - 0.06), (roofY + sill) / 2, -1.38 - (c.half - 2.2) * 0.3, rearTrimMat, cabin);
     box(0.05, 0.2, -1.35 - deck, sx * (hw - 0.02), sill - 0.12, (-1.35 + deck) / 2, rearTrimMat, cabin);
