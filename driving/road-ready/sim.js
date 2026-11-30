@@ -1,5 +1,11 @@
 // ==========================================================
 //  ROAD READY - PROGRAM 6 (browser driving simulator, Three.js)
+//  P7g: COUNTRY ROAD (Scenario 4, startCountryRoad()): 2 km out of town, an 80 km/h
+//  paved highway that turns into a 60 km/h GRAVEL road over rolling HILLS (crests you
+//  can't see over, curves, solid / dashed lines), fields, fences, farms. A slow TRACTOR,
+//  a few cars, pickups and trucks, and DEER (and a cow) standing on or jumping onto the
+//  road (more at night). Gravel braking is longer. Checked: speed, the solid line on hills
+//  and curves, the shoulder, crashes and animals.
 //  P7f: REAR OF THE CAR: C-pillars, rear seats and headrests, rear window frame,
 //  parcel shelf, trunk lid and bumper when you shoulder check or back up (pillars
 //  make real blind spots). 'Car body % see-through' covers the hood and the rear;
@@ -525,6 +531,7 @@ function inSchool(x, z) {
 
 // ---------- where is road ----------
 function onRoad(x, z) {
+  if (x > 3000) return crOnRoad(x, z);   // P7g: country road
   {  // P6: the roundabout: island and splitter islands are curb; inside the outer edge is road
     const dx = x - RB_NODE.x, dz = z - RB_NODE.z, r = Math.hypot(dx, dz);
     if (r < RB.r0) return false;
@@ -738,7 +745,8 @@ function rrRampY(z) {
   return OVP.top * t * t * (3 - 2 * t);
 }
 // height of the town road surface at (x, z): the overpass ramp on the centre street, 0 everywhere else
-function rrY(x, z) { return Math.abs(x - OVP.x) < 8 ? rrRampY(z) : 0; }
+function rrY(x, z) { if (x > 3000) return crY(x, z);   // P7g: country road
+  return Math.abs(x - OVP.x) < 8 ? rrRampY(z) : 0; }
 // put a car (or the player's rig) at the road height and tip it to match the slope it is facing
 function rrPose(obj, x, z, h) {
   const f0 = Math.sin(h), f1 = Math.cos(h);
@@ -923,6 +931,669 @@ function rrStepHwy(dt) {
 }
 window.ROAD_HWY = { HW, OVP, rrY, rrHwyY, rrRampY, cars: RR_HCARS, scene, renderer, get camera() { return camera; }, get rig() { return rig; } };   // for testing
 // ---------- end of P7c ----------
+
+// ---------- P7g: country road ----------
+// Rory: "add gravel road and hills" and "driving on a country road with a few cars and trucks
+// and tractors and animals jumping and standing on the road."
+// A separate area far east of the town (x about 4000; the town and highway are out of sight),
+// reached with Scenario 4 (SCENARIO = 'country') or startCountryRoad().
+//  * The road: a 2 km two-lane highway, 80 km/h, paved with dashed / solid yellow centre lines
+//    and white edge lines, then PAVEMENT ENDS and a GRAVEL road (60 km/h, no centre line, wheel
+//    tracks) to a farm at the end. Gravel shoulders, grass ditches, fence lines, power poles,
+//    fields, round bales, two farmyards with grain bins, a pasture with cows.
+//  * Rolling HILLS: crH(s) is a smooth height profile. Two hill crests you cannot see over
+//    (HILL + LIMITED SIGHT signs, solid line / keep right) and two gentle curves (curve signs).
+//    rrY() returns the country road height, so your car, the camera and every vehicle follow it.
+//  * Traffic (few): a TRACTOR (25 km/h, orange slow-moving-vehicle triangle, amber beacon) that
+//    pulls into a field approach at about 900 m; oncoming cars, pickups, a grain truck and a
+//    semi; now and then a car comes up behind you. They all stop for animals.
+//  * ANIMALS: a deer standing on the road (always far enough past a hill to stop at the limit),
+//    a deer that jumps out of the ditch and freezes in your lane, and sometimes a cow that got
+//    out of the pasture. More at night. They leave when you stop and wait.
+//  * Braking on gravel takes longer (less grip: about 0.72 of the paved braking).
+//  * Rules checked: speeding (80 paved, 60 gravel), crossing the solid centre line on a hill or a
+//    curve (gravel: keep right on hills and curves), staying on the wrong side too long after a
+//    pass, wheels on the shoulder or in the ditch, hitting a vehicle or an animal. Each counts
+//    once (flags reset when you are back in your lane / under the limit).
+// Road coordinates: s = metres along the road (the way you drive), d = metres to the RIGHT of the
+// centre line. Hooks in older code are one line each, marked 'P7g'.
+// ==========================================================
+const CR = {
+  X0: 4000, Z0: 400, L: 2000, DS: 2, SMIN: -200, SMAX: 2300, GRAVEL: 950,
+  PAVE_EDGE: 3.6, GRAV_EDGE: 4.1, SHOULDER: 5.0, LANE_P: 1.8, LANE_G: 2.0,
+  // height bumps [centre s, half-width, height m] (cos^2 shape, so the profile is smooth)
+  BUMPS: [[190, 160, 1.0], [440, 170, 7], [700, 140, -2], [1070, 150, 1.4], [1340, 150, 6.5], [1600, 120, -1.5], [1840, 150, 1.6]],
+  CURVES: [[620, 840, 0.49], [1480, 1720, -0.56]],                 // [s0, s1, total turn in radians, + = left]
+  NOPASS: [[290, 585, 'hill'], [585, 860, 'curve'], [1180, 1470, 'hill'], [1470, 1740, 'curve']],
+  APPROACH: [[900, 935, 1]],                                        // field approach (ditch filled in), side +1 = right
+  LIM_P: 80, LIM_G: 60, SIGN60: 925, ENF60: 965,                    // the 60 sign is at 925 m; enforced from 965 m
+};
+const crGravel = (s) => s >= CR.GRAVEL;
+const crEdge = (s) => crGravel(s) ? CR.GRAV_EDGE : CR.PAVE_EDGE;
+const crLane = (s) => crGravel(s) ? CR.LANE_G : CR.LANE_P;
+const crSS = (t) => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
+function crH(s) {                       // height of the road at s
+  let y = 0;
+  for (const [c, w, h] of CR.BUMPS) { const u = (s - c) / w; if (u > -1 && u < 1) { const k = Math.cos(Math.PI * u / 2); y += h * k * k; } }
+  return y;
+}
+function crK(s) {                       // curvature (1/m), + = turning left
+  for (const [s0, s1, turn] of CR.CURVES) {
+    if (s < s0 || s > s1) continue;
+    const R = 60, km = turn / (s1 - s0 - R);
+    return km * Math.min(1, (s - s0) / R, (s1 - s) / R);
+  }
+  return 0;
+}
+// the centre line, sampled every 2 m
+const CRN = Math.round((CR.SMAX - CR.SMIN) / CR.DS) + 1;
+const CRX = new Float64Array(CRN), CRZ = new Float64Array(CRN), CRHD = new Float64Array(CRN);
+{
+  let x = 0, z = 0, h = Math.PI;        // h = PI: heading north (-z) at the start
+  for (let i = 0; i < CRN; i++) {
+    CRX[i] = x; CRZ[i] = z; CRHD[i] = h;
+    const s = CR.SMIN + i * CR.DS, hm = h + crK(s + CR.DS / 2) * CR.DS / 2;
+    x += Math.sin(hm) * CR.DS; z += Math.cos(hm) * CR.DS; h += crK(s + CR.DS / 2) * CR.DS;
+  }
+  const i0 = Math.round(-CR.SMIN / CR.DS), ox = CR.X0 - CRX[i0], oz = CR.Z0 - CRZ[i0];
+  for (let i = 0; i < CRN; i++) { CRX[i] += ox; CRZ[i] += oz; }
+}
+// a 20 m grid of which samples are where, for fast 'where am I on the road?' lookups
+const CR_CELL = 20, CR_HASH = new Map();
+const crKey = (ix, iz) => (ix + 100000) * 200000 + (iz + 100000);
+for (let i = 0; i < CRN; i++) {
+  const k = crKey(Math.floor(CRX[i] / CR_CELL), Math.floor(CRZ[i] / CR_CELL));
+  if (!CR_HASH.has(k)) CR_HASH.set(k, []);
+  CR_HASH.get(k).push(i);
+}
+function crPoint(s, d = 0) {            // world [x, z, heading] at s, d metres right of the centre line
+  const f = Math.max(0, Math.min(CRN - 1.0001, (s - CR.SMIN) / CR.DS)), i = Math.floor(f), t = f - i;
+  const x = CRX[i] + (CRX[i + 1] - CRX[i]) * t, z = CRZ[i] + (CRZ[i + 1] - CRZ[i]) * t, h = CRHD[i] + (CRHD[i + 1] - CRHD[i]) * t;
+  return [x - Math.cos(h) * d, z + Math.sin(h) * d, h];
+}
+function crProj(x, z) {                 // world -> { s, d, h }
+  const cx = Math.floor(x / CR_CELL), cz = Math.floor(z / CR_CELL);
+  let best = -1, bd = 1e18, foundR = -1;
+  for (let r = 0; r <= 14; r++) {
+    if (foundR >= 0 && r > foundR + 1) break;
+    for (let ix = cx - r; ix <= cx + r; ix++) for (let iz = cz - r; iz <= cz + r; iz++) {
+      if (Math.max(Math.abs(ix - cx), Math.abs(iz - cz)) !== r) continue;
+      const arr = CR_HASH.get(crKey(ix, iz));
+      if (!arr) continue;
+      for (const i of arr) { const dd = (CRX[i] - x) ** 2 + (CRZ[i] - z) ** 2; if (dd < bd) { bd = dd; best = i; } }
+      if (foundR < 0 && best >= 0) foundR = r;
+    }
+  }
+  if (best < 0) return { s: -9999, d: 9999, h: 0 };
+  let bi = best, bt = 0, bdd = 1e18;
+  for (const i of [best - 1, best]) {
+    if (i < 0 || i >= CRN - 1) continue;
+    const ax = CRX[i], az = CRZ[i], vx = CRX[i + 1] - ax, vz = CRZ[i + 1] - az;
+    const t = Math.max(0, Math.min(1, ((x - ax) * vx + (z - az) * vz) / (vx * vx + vz * vz)));
+    const dd = (ax + vx * t - x) ** 2 + (az + vz * t - z) ** 2;
+    if (dd < bdd) { bdd = dd; bi = i; bt = t; }
+  }
+  const s = CR.SMIN + (bi + bt) * CR.DS, [px, pz, h] = crPoint(s, 0);
+  return { s, d: (x - px) * -Math.cos(h) + (z - pz) * Math.sin(h), h };
+}
+function crCross(s, d) {                // height across the road: shoulder, ditch, field
+  const a = Math.abs(d), e = crEdge(s);
+  if (a <= e) return 0;
+  let y = -0.04 * (Math.min(a, CR.SHOULDER) - e);
+  if (a > CR.SHOULDER) {
+    const fill = CR.APPROACH.some(([s0, s1, side]) => s >= s0 - 6 && s <= s1 + 6 && Math.sign(d) === side);
+    const dep = fill ? 0 : 1.1;
+    y -= dep * (a < 9.5 ? crSS((a - 5) / 3) : 1 - crSS((a - 9.5) / 3.5));
+    const g = Math.max(0, Math.min(1, (a - 14) / 30));
+    y += g * (1.3 * Math.sin(s / 41 + d / 27) + 0.9 * Math.sin(d / 53 - s / 77));
+  }
+  return y;
+}
+const crSurf = (s, d) => crH(s) + crCross(s, d);
+function crY(x, z) { const q = crProj(x, z); return crSurf(q.s, q.d); }
+function crOnRoad(x, z) { const q = crProj(x, z); return q.s > CR.SMIN + 5 && q.s < CR.SMAX - 5 && Math.abs(q.d) < 12; }   // the country rules (crRules) catch the shoulder first
+function crSight(s, eye = 1.1, obj = 0.7, max = 300) {   // how far ahead along the road a driver at s can see something obj m tall (hills only)
+  const y0 = crH(s) + eye; let maxA = -1e9;
+  for (let t = 4; t <= max; t += 4) {
+    const yt = crH(s + t);
+    if ((yt + obj - y0) / t < maxA) return t - 4;
+    maxA = Math.max(maxA, (yt - y0) / t);
+  }
+  return max;
+}
+const crZone = (s) => CR.NOPASS.find(([a, b]) => s >= a && s <= b);
+const crShowLimit = (s) => s < CR.SIGN60 ? CR.LIM_P : CR.LIM_G;      // what the last sign said
+const crLimit = () => (CRK.ps < CR.ENF60 ? CR.LIM_P : CR.LIM_G);     // what is checked (a little after the sign, to give time to slow down)
+const crGrip = () => (SCENARIO === 'country' && crGravel(CRK.ps) ? 0.72 : 1);
+
+// ---- scenery (merged geometry: a few meshes for the whole road) ----
+const CRG = new THREE.Group(); scene.add(CRG);
+const crColor = (hex) => new THREE.Color(hex);
+function crStrip(s0, s1, step, ds, yfn, colfn, uvfn) {   // a grid that follows the road: rows along s, columns across (d)
+  const rows = Math.round((s1 - s0) / step) + 1, cols = ds.length, pos = [], col = [], uv = [], idx = [];
+  for (let r = 0; r < rows; r++) {
+    const s = s0 + r * step;
+    for (const d of ds) {
+      const [x, z] = crPoint(s, d); pos.push(x, yfn(s, d), z);
+      if (colfn) { const c = colfn(s, d); col.push(c.r, c.g, c.b); }
+      if (uvfn) uv.push(...uvfn(s, d));
+    }
+  }
+  for (let r = 0; r < rows - 1; r++) for (let c = 0; c < cols - 1; c++) {
+    const a = r * cols + c, b = a + 1, e = a + cols, f = e + 1;
+    idx.push(a, b, e, b, f, e);                        // counter-clockwise seen from above
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  if (colfn) g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  if (uvfn) g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  g.setIndex(idx); g.computeVertexNormals(); return g;
+}
+const CR_FIELDS = [0xc9b26b, 0xd9cf3c, 0x6f9a3e, 0x5f8f45, 0x7a6248, 0xb7a160, 0x86a64a];   // wheat, canola, green crop, pasture, fallow, stubble, hay
+const crFieldOf = (s, side) => CR_FIELDS[Math.abs(Math.floor((s + (side > 0 ? 90 : 0)) / 260) * 3 + (side > 0 ? 4 : 0)) % CR_FIELDS.length];
+const CR_TCOL = { gravel: crColor(0x9c8b6e), ditch: crColor(0x5d8c45), verge: crColor(0x6c9a4c) };
+function crTerrainCol(s, d) {
+  const a = Math.abs(d);
+  if (a <= CR.SHOULDER + 0.01) return CR_TCOL.gravel;
+  if (a < 14) return a < 7 ? CR_TCOL.verge : CR_TCOL.ditch;
+  if (s > 1750 && s < 1960 && d < 0) return crColor(0x5f8f45);        // the cow pasture
+  const c = crColor(crFieldOf(s, Math.sign(d))), k = 0.93 + 0.07 * Math.sin(s * 0.13 + d * 0.21);
+  return new THREE.Color(c.r * k, c.g * k, c.b * k);
+}
+const CR_DT = [-230, -160, -110, -75, -50, -34, -24, -17, -14, -11.2, -9.5, -8, -6.5, -5, -4.2, -3.7, 3.7, 4.2, 5, 6.5, 8, 9.5, 11.2, 14, 17, 24, 34, 50, 75, 110, 160, 230];
+CRG.add(new THREE.Mesh(crStrip(CR.SMIN, CR.SMAX, 4, CR_DT, crSurf, crTerrainCol), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, side: THREE.DoubleSide })));   // double: the mirrors flip faces
+// paved road and gravel road
+const CR_GRAVEL_TEX = canvasTex(256, 256, (g, w, h) => {
+  g.fillStyle = '#9b8a6d'; g.fillRect(0, 0, w, h);
+  for (const u of [0.167, 0.357, 0.643, 0.833]) { g.fillStyle = 'rgba(95,82,62,0.45)'; g.fillRect(u * w - 9, 0, 18, h); }   // wheel tracks
+  g.fillStyle = 'rgba(190,175,145,0.5)'; g.fillRect(w / 2 - 10, 0, 20, h);                                                 // loose gravel in the middle
+  for (let k = 0; k < 2600; k++) { const v = 90 + Math.floor(Math.random() * 120); g.fillStyle = 'rgb(' + v + ',' + Math.floor(v * 0.9) + ',' + Math.floor(v * 0.72) + ')'; g.fillRect(Math.random() * w, Math.random() * h, 2, 2); }
+});
+CR_GRAVEL_TEX.wrapS = CR_GRAVEL_TEX.wrapT = THREE.RepeatWrapping; CR_GRAVEL_TEX.anisotropy = 4;
+CRG.add(new THREE.Mesh(crStrip(CR.SMIN, CR.GRAVEL, 2, [-3.75, 0, 3.75], (s) => crH(s) + 0.03), M(0x46484c, { roughness: 0.9 })));
+CRG.add(new THREE.Mesh(crStrip(CR.GRAVEL, CR.SMAX, 2, [-4.2, -2.1, 0, 2.1, 4.2], (s) => crH(s) + 0.03, null, (s, d) => [(d + 4.2) / 8.4, s / 8]),
+  new THREE.MeshStandardMaterial({ map: CR_GRAVEL_TEX, roughness: 1, side: THREE.DoubleSide })));
+// lines: white edges, yellow centre (solid in the no-passing zones, dashed where you may pass)
+{
+  const parts = { w: [], y: [] };
+  const seg = (arr, s0, s1, d, wd) => { if (s1 - s0 > 0.3) arr.push(crStrip(s0, s1, Math.min(2, s1 - s0), [d - wd / 2, d + wd / 2], (s) => crH(s) + 0.05)); };
+  for (const side of [-1, 1]) seg(parts.w, CR.SMIN, CR.GRAVEL - 1, side * 3.45, 0.13);
+  for (let s = CR.SMIN; s < CR.GRAVEL - 12; s += 2) {
+    if (crZone(s) || crZone(s + 2)) seg(parts.y, s, s + 2, 0, 0.13);
+    else if ((s - CR.SMIN) % 12 === 0) seg(parts.y, s, s + 3, 0, 0.13);
+  }
+  CRG.add(new THREE.Mesh(p7fMerge(parts.w), MAT.white), new THREE.Mesh(p7fMerge(parts.y), MAT.yellow));
+}
+// fences, power poles, farms, bales, trees: geometry by material, merged at the end
+const CRB = { post: [], pole: [], house: [], house2: [], roof: [], barn: [], bin: [], trunk: [], leaf: [], bale: [], cowW: [], cowB: [] };
+const crPut = (key, geo, s, d, yaw = 0, sink = 0) => {        // geo built round its own origin (base at y = 0), facing +z
+  const [x, z, h] = crPoint(s, d);
+  geo.rotateY(h + yaw); geo.translate(x, crSurf(s, d) - sink, z); CRB[key].push(geo);
+};
+const CR_WIRES = [];
+const CR_NOFENCE = [[-1, 1140, 1180], [1, 895, 940], [1, 1990, 2090], [-1, 1835, 1850]];   // gaps: farm lanes, the field approach, the pasture gate (open: the cow got out)
+for (const side of [-1, 1]) {
+  let prev = null;
+  for (let s = CR.SMIN + 4; s < CR.SMAX - 4; s += 5) {
+    if (CR_NOFENCE.some(([sd, a, b]) => sd === side && s > a && s < b)) { prev = null; continue; }
+    const d = side * 15, y = crSurf(s, d), [x, z] = crPoint(s, d);
+    crPut('post', new THREE.BoxGeometry(0.12, 1.3, 0.12).translate(0, 0.62, 0), s, d);
+    if (prev) for (const hh of [0.5, 0.85, 1.15]) CR_WIRES.push(prev[0], prev[1] + hh, prev[2], x, y + hh, z);
+    prev = [x, y, z];
+  }
+}
+{
+  let prev = null;
+  for (let s = CR.SMIN + 10; s < CR.SMAX - 10; s += 55) {
+    const d = -19, y = crSurf(s, d), [x, z, h] = crPoint(s, d);
+    crPut('pole', new THREE.CylinderGeometry(0.11, 0.15, 9, 6).translate(0, 4.5, 0), s, d);
+    crPut('pole', new THREE.BoxGeometry(2.2, 0.12, 0.12).translate(0, 8.4, 0).rotateY(Math.PI / 2), s, d);
+    const ends = [-1, 1].map(k => [x + Math.sin(h) * k * 1.0, y + 8.5, z + Math.cos(h) * k * 1.0]);
+    if (prev) for (let k = 0; k < 2; k++) {
+      const a = prev[k], b = ends[k], m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 - 0.6, (a[2] + b[2]) / 2];
+      CR_WIRES.push(...a, ...m, ...m, ...b);
+    }
+    prev = ends;
+  }
+}
+const crWireGeo = new THREE.BufferGeometry(); crWireGeo.setAttribute('position', new THREE.Float32BufferAttribute(CR_WIRES, 3));
+CRG.add(new THREE.LineSegments(crWireGeo, new THREE.LineBasicMaterial({ color: 0x55585c })));
+function crHouse(s, d, yaw, w, l, hgt, key) {
+  crPut(key, new THREE.BoxGeometry(w, hgt, l).translate(0, hgt / 2, 0), s, d, yaw, 0.3);
+  const rw = w / 2 / Math.cos(0.6) + 0.3;
+  for (const k of [-1, 1]) crPut('roof', new THREE.BoxGeometry(rw, 0.18, l + 0.6).rotateZ(-k * 0.6).translate(k * w / 4, hgt + Math.tan(0.6) * w / 4 - 0.05, 0), s, d, yaw, 0.3);
+}
+function crBin(s, d, r, hgt) {
+  crPut('bin', new THREE.CylinderGeometry(r, r, hgt, 16).translate(0, hgt / 2, 0), s, d, 0, 0.3);
+  crPut('bin', new THREE.ConeGeometry(r * 1.04, r * 0.65, 16).translate(0, hgt + r * 0.32, 0), s, d, 0, 0.3);
+}
+function crTree(s, d, sc = 1) {
+  crPut('trunk', new THREE.CylinderGeometry(0.15 * sc, 0.2 * sc, 2.2 * sc, 5).translate(0, 1.1 * sc, 0), s, d);
+  crPut('leaf', new THREE.ConeGeometry(1.7 * sc, 5.5 * sc, 7).translate(0, 4.6 * sc, 0), s, d);
+}
+// farm 1 (left side, lane at 1160 m): house, red barn, three grain bins, shelterbelt
+crHouse(1160, -62, 0, 8, 11, 3.2, 'house'); crHouse(1185, -82, Math.PI / 2, 12, 18, 6, 'barn');
+crBin(1135, -70, 3.2, 6.5); crBin(1127, -78, 3.2, 6.5); crBin(1119, -86, 3.6, 7.5);
+for (let s = 1100; s <= 1230; s += 7) crTree(s, -105 + Math.sin(s) * 2, 1 + 0.2 * Math.sin(s * 3));
+// farm 2 (right side, at the end of the drive)
+crHouse(2035, 48, 0, 9, 12, 3.4, 'house2'); crHouse(2070, 70, Math.PI / 2, 10, 16, 5.5, 'barn');
+crBin(2005, 62, 3.4, 7); crBin(2000, 72, 3.4, 7); crBin(1995, 82, 3.8, 8);
+for (let s = 1980; s <= 2110; s += 7) crTree(s, 100 + Math.sin(s) * 2, 1.1);
+// shelterbelts and a few trees along the fields
+for (let s = 120; s <= 380; s += 8) crTree(s, -60 + Math.sin(s * 0.7) * 3, 0.9 + 0.2 * Math.sin(s));
+for (let s = 1300; s <= 1520; s += 8) crTree(s, 70 + Math.sin(s * 0.5) * 3, 1);
+for (let s = 600; s <= 700; s += 9) crTree(s, -45, 1);
+// round hay bales in a field
+for (let k = 0; k < 16; k++) { const s = 300 + (k * 37) % 220, d = 35 + (k * 53) % 90; crPut('bale', new THREE.CylinderGeometry(0.85, 0.85, 1.4, 10).rotateZ(Math.PI / 2).translate(0, 0.8, 0), s, d, k * 0.7, 0.1); }
+// cows in the pasture (left, 1750-1960 m)
+function crCowGeo(key, w) {            // simple cow shape, facing +z (white parts or black parts)
+  const g = [];
+  if (key === 'cowW') { g.push(new THREE.BoxGeometry(0.75, 0.75, 1.7).translate(0, 1.1, 0)); for (const [x, z] of [[-0.25, 0.6], [0.25, 0.6], [-0.25, -0.6], [0.25, -0.6]]) g.push(new THREE.BoxGeometry(0.16, 0.75, 0.16).translate(x, 0.37, z)); }
+  else { g.push(new THREE.BoxGeometry(0.42, 0.42, 0.55).translate(0, 1.35, 1.0), new THREE.BoxGeometry(0.78, 0.5, 0.6).translate(0, 1.15, 0.25 * w), new THREE.BoxGeometry(0.77, 0.6, 0.4).translate(0, 1.1, -0.55)); }
+  return p7fMerge(g);
+}
+for (let k = 0; k < 6; k++) { const s = 1770 + k * 30 + (k % 2) * 9, d = -30 - (k * 17) % 45, yaw = k * 1.3; crPut('cowW', crCowGeo('cowW', 1), s, d, yaw); crPut('cowB', crCowGeo('cowB', 1), s, d, yaw); }
+{
+  const CRM = { post: M(0x7a6650), pole: M(0x6d5a45), house: M(0xe8e2d0), house2: M(0xc9d6e0), roof: M(0x4a4f57), barn: M(0xa33224),
+    bin: M(0xb9bec4, { roughness: 0.45, metalness: 0.6 }), trunk: MAT.trunk, leaf: M(0x2f5f2c), bale: M(0xc9ae62), cowW: M(0xf2f0ea), cowB: M(0x1b1b1b) };
+  for (const k in CRB) if (CRB[k].length) CRG.add(new THREE.Mesh(p7fMerge(CRB[k]), CRM[k]));
+}
+// ---- signs ----
+const crDiamondTex = (drawIcon) => canvasTex(256, 256, (g, w) => { diamond(g, w); g.fillStyle = '#111'; g.strokeStyle = '#111'; drawIcon(g, w); });
+const crPlateTex = (text, bg = '#f5c400') => canvasTex(256, 80, (g, w, h) => {
+  g.fillStyle = '#111'; g.fillRect(0, 0, w, h); g.fillStyle = bg; g.fillRect(6, 6, w - 12, h - 12);
+  g.fillStyle = '#111'; g.font = 'bold 34px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, w / 2, h / 2 + 2);
+});
+function crDeerIcon(g, w, x = w / 2, y = w / 2, k = 1) {
+  g.save(); g.translate(x, y); g.scale(k, k);
+  g.beginPath(); g.ellipse(-6, 10, 42, 17, -0.15, 0, 7); g.fill();                    // body
+  g.lineWidth = 9; g.beginPath();
+  for (const [a, b] of [[-36, 30], [-24, 32], [18, 26], [30, 22]]) { g.moveTo(a, 18); g.lineTo(b + (a < 0 ? -12 : 14), 60); }   // legs (leaping)
+  g.moveTo(26, 0); g.lineTo(46, -36); g.stroke();                                          // neck
+  g.beginPath(); g.ellipse(52, -40, 14, 8, -0.4, 0, 7); g.fill();                         // head
+  g.lineWidth = 5; g.beginPath(); g.moveTo(46, -46); g.lineTo(38, -72); g.moveTo(41, -62); g.lineTo(28, -70); g.moveTo(50, -46); g.lineTo(56, -74); g.stroke();   // antlers
+  g.restore();
+}
+const CR_SIGN = {
+  max80: signMat(canvasTex(192, 256, (g, w, h) => limitSign(g, w, h, 80))),
+  max60: signMat(canvasTex(192, 256, (g, w, h) => limitSign(g, w, h, 60))),
+  hill: signMat(crDiamondTex((g, w) => {              // truck on a steep hill
+    g.beginPath(); g.moveTo(52, 186); g.lineTo(204, 120); g.lineTo(204, 186); g.closePath(); g.fill();
+    g.save(); g.translate(108, 140); g.rotate(-0.41); g.fillRect(-26, -34, 52, 30); g.fillRect(28, -26, 20, 22);
+    g.beginPath(); g.arc(-14, 0, 8, 0, 7); g.arc(36, 0, 8, 0, 7); g.fill(); g.restore();
+  })),
+  curveL: signMat(crDiamondTex((g, w) => { g.lineWidth = 18; g.beginPath(); g.moveTo(150, 205); g.quadraticCurveTo(150, 110, 100, 92); g.stroke(); g.beginPath(); g.moveTo(70, 82); g.lineTo(118, 60); g.lineTo(112, 116); g.closePath(); g.fill(); })),
+  curveR: signMat(crDiamondTex((g, w) => { g.lineWidth = 18; g.beginPath(); g.moveTo(106, 205); g.quadraticCurveTo(106, 110, 156, 92); g.stroke(); g.beginPath(); g.moveTo(186, 82); g.lineTo(138, 60); g.lineTo(144, 116); g.closePath(); g.fill(); })),
+  deer: signMat(crDiamondTex((g, w) => crDeerIcon(g, w, w / 2 - 4, w / 2 + 6, 1.15))),
+  cattle: signMat(crDiamondTex((g, w) => {
+    g.fillRect(70, 100, 100, 52); g.fillRect(160, 88, 34, 30);
+    for (const x of [74, 96, 140, 158]) g.fillRect(x, 148, 10, 40);
+    g.fillRect(60, 104, 10, 30);
+  })),
+  paveEnds: signMat(crDiamondTex((g, w) => { g.font = 'bold 36px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('PAVEMENT', w / 2, w / 2 - 20); g.fillText('ENDS', w / 2, w / 2 + 22); })),
+  noPass: signMat(canvasTex(192, 256, (g, w, h) => {
+    g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.strokeStyle = '#111'; g.lineWidth = 8; g.strokeRect(6, 6, w - 12, h - 12);
+    g.fillStyle = '#111'; g.font = 'bold 46px Arial'; g.textAlign = 'center'; g.fillText('DO', w / 2, 76); g.fillText('NOT', w / 2, 136); g.fillText('PASS', w / 2, 196);
+  })),
+  farm: signMat(canvasTex(384, 160, (g, w, h) => {
+    g.fillStyle = '#6b4a2e'; g.fillRect(0, 0, w, h); g.fillStyle = '#f3ead2'; g.fillRect(10, 10, w - 20, h - 20);
+    g.fillStyle = '#2f5f2c'; g.font = 'bold 40px Georgia'; g.textAlign = 'center'; g.fillText('PRAIRIE VIEW', w / 2, 62); g.fillText('FARM', w / 2, 108);
+    g.font = 'bold 22px Arial'; g.fillStyle = '#a33224'; g.fillText('END OF THE DRIVE', w / 2, 140);
+  })),
+};
+const CR_PLATE = { sight: signMat(crPlateTex('LIMITED SIGHT')), gravel: signMat(crPlateTex('GRAVEL', '#ffffff')), km: signMat(crPlateTex('NEXT 2 km')) };
+function crSign(s, mat, w, h, plate, plateWH, dSide = 5.6) {
+  const [x, z, hd] = crPoint(s, dSide);
+  const g = sign(x, z, [Math.sin(hd), Math.cos(hd)], mat, w, h, 2.2, plate, plateWH);
+  g.position.y = crSurf(s, dSide) - 0.05;
+  scene.remove(g); CRG.add(g);
+  return g;
+}
+crSign(30, CR_SIGN.max80, 0.75, 1.0);
+crSign(150, CR_SIGN.deer, 0.95, 0.95, CR_PLATE.km, [0.9, 0.28]);
+crSign(250, CR_SIGN.hill, 0.95, 0.95, CR_PLATE.sight, [0.95, 0.3]);
+crSign(292, CR_SIGN.noPass, 0.7, 0.93);
+crSign(540, CR_SIGN.curveL, 0.95, 0.95);
+crSign(830, CR_SIGN.paveEnds, 0.95, 0.95);
+crSign(CR.SIGN60, CR_SIGN.max60, 0.75, 1.0, CR_PLATE.gravel, [0.75, 0.24]);
+crSign(1160 - 30, CR_SIGN.hill, 0.95, 0.95, CR_PLATE.sight, [0.95, 0.3]);
+crSign(1400, CR_SIGN.curveR, 0.95, 0.95);
+crSign(1745, CR_SIGN.cattle, 0.95, 0.95);
+crSign(CR.L, CR_SIGN.farm, 2.0, 0.84, null, null, 6.2);
+
+// ---- vehicles and animals ----
+const CR_SMV = new THREE.MeshBasicMaterial({ map: canvasTex(128, 112, (g, w, h) => {
+  const tri = (m) => { g.beginPath(); g.moveTo(w / 2, 4 + m); g.lineTo(w - 4 - m * 1.15, h - 4 - m * 0.6); g.lineTo(4 + m * 1.15, h - 4 - m * 0.6); g.closePath(); };
+  g.fillStyle = '#c4161c'; tri(0); g.fill(); g.fillStyle = '#ff7a1a'; tri(12); g.fill();
+}), transparent: true, side: THREE.DoubleSide });
+const CR_BEACON = [new THREE.MeshBasicMaterial({ color: 0x6a4a10 }), new THREE.MeshBasicMaterial({ color: 0xffb020, fog: false })];
+const CR_VMAT = { tractor: M(0x2e7d32, { roughness: 0.5 }), yellowRim: M(0xf2c230, { roughness: 0.5 }), red: M(0xb3261e, { roughness: 0.45, metalness: 0.2 }),
+  white: M(0xe9e9e4, { roughness: 0.5 }), steel: M(0x8e9399, { roughness: 0.5, metalness: 0.5 }), tarp: M(0x2c3a2c), deer: M(0x8b6a45, { roughness: 0.95 }),
+  deerW: M(0xe8e0d0), eye: new THREE.MeshBasicMaterial({ color: 0xf4ffe0, fog: false }), dark: M(0x1d1d1d) };
+function crGroupMerged(byMat) {                 // { material key -> [geometries] } -> group of merged meshes
+  const g = new THREE.Group();
+  for (const [m, parts] of byMat) g.add(new THREE.Mesh(p7fMerge(parts), m));
+  return g;
+}
+const crWheel = (r, w, x, y, z) => new THREE.CylinderGeometry(r, r, w, 14).rotateZ(Math.PI / 2).translate(x, y, z);
+function crTractorMesh() {
+  const g = crGroupMerged([
+    [CR_VMAT.tractor, [p7fBox(1.1, 0.9, 2.0, 0, 1.25, 0.9), p7fBox(1.5, 0.25, 1.2, 0, 1.75, -0.7), p7fBox(1.7, 0.12, 1.5, 0, 3.05, -0.7)]],
+    [P7F_MAT.dark, [crWheel(0.85, 0.5, 0.95, 0.85, -0.85), crWheel(0.85, 0.5, -0.95, 0.85, -0.85), crWheel(0.5, 0.32, 0.8, 0.5, 1.35), crWheel(0.5, 0.32, -0.8, 0.5, 1.35),
+      p7fBox(0.08, 1.2, 0.08, -0.62, 2.0, 1.4), p7fBar(new THREE.Vector3(0.72, 1.85, -1.3), new THREE.Vector3(0.72, 3.0, -1.3), 0.06, 0.06), p7fBar(new THREE.Vector3(-0.72, 1.85, -1.3), new THREE.Vector3(-0.72, 3.0, -1.3), 0.06, 0.06),
+      p7fBar(new THREE.Vector3(0.72, 1.85, -0.05), new THREE.Vector3(0.72, 3.0, -0.05), 0.06, 0.06), p7fBar(new THREE.Vector3(-0.72, 1.85, -0.05), new THREE.Vector3(-0.72, 3.0, -0.05), 0.06, 0.06)]],
+    [CR_VMAT.yellowRim, [crWheel(0.5, 0.52, 0.95, 0.85, -0.85), crWheel(0.5, 0.52, -0.95, 0.85, -0.85), crWheel(0.28, 0.34, 0.8, 0.5, 1.35), crWheel(0.28, 0.34, -0.8, 0.5, 1.35)]],
+    [P7F_MAT.glass, [p7fBox(1.4, 1.05, 1.2, 0, 2.42, -0.7)]],
+  ]);
+  const smv = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.44), CR_SMV); smv.position.set(0, 1.55, -1.42); smv.rotation.y = Math.PI; g.add(smv);
+  const bc = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.14, 0.16), CR_BEACON[0]); bc.position.set(0.6, 3.18, -0.7); g.add(bc);
+  g.userData.beacon = bc;
+  g.userData.tails = [box(0.14, 0.1, 0.04, 0.7, 1.5, -1.42, MAT.tail, g), box(0.14, 0.1, 0.04, -0.7, 1.5, -1.42, MAT.tail, g)];
+  g.userData.heads = [box(0.2, 0.12, 0.04, 0.4, 1.5, 1.92, MAT.head, g), box(0.2, 0.12, 0.04, -0.4, 1.5, 1.92, MAT.head, g)];
+  scene.add(g); return g;
+}
+function crTruckMesh(kind) {                    // 'semi' (cab + grain hopper trailer, 16 m) or 'grain' (single-unit grain truck, 9 m)
+  const semi = kind === 'semi', cabZ = semi ? 6.3 : 3.2, cabCol = pick([CR_VMAT.red, CR_VMAT.white, P7F_MAT.body.get(0x2e86de) || M(0x2e86de)]);
+  const wheels = [], body = [], dark = [], glass = [], steel = [];
+  body.push(p7fBox(2.4, 1.9, 2.0, 0, 2.15, cabZ - 0.4), p7fBox(2.2, 1.0, 1.4, 0, 1.6, cabZ + 1.2));          // cab and hood
+  glass.push(p7fBox(2.2, 0.75, 0.06, 0, 2.6, cabZ + 0.62));
+  dark.push(p7fBox(2.3, 0.3, 0.2, 0, 0.75, cabZ + 1.95), p7fBox(2.4, 0.35, (semi ? 15.5 : 8.6), 0, 0.95, semi ? -0.2 : -0.1));   // bumper, frame
+  if (semi) { steel.push(p7fBox(2.5, 2.1, 10.5, 0, 2.55, -2.7), p7fBox(1.2, 1.0, 10.0, 0, 1.2, -2.7)); dark.push(p7fBox(2.45, 0.08, 10.4, 0, 3.62, -2.7)); }
+  else steel.push(p7fBox(2.45, 1.6, 5.6, 0, 2.2, -1.4));
+  const axles = semi ? [cabZ + 0.9, cabZ - 1.6, cabZ - 2.9, -6.0, -7.3] : [cabZ + 0.9, -2.2, -3.4];
+  for (const z of axles) for (const x of [-1.0, 1.0]) wheels.push(crWheel(0.52, 0.4, x, 0.52, z));
+  const g = crGroupMerged([[cabCol, body], [P7F_MAT.dark, dark.concat(wheels)], [P7F_MAT.glass, glass], [CR_VMAT.steel, steel]]);
+  const rear = semi ? -8.0 : -4.25, front = cabZ + 2.06;
+  g.userData.tails = [box(0.25, 0.15, 0.05, 0.9, 1.1, rear, MAT.tail, g), box(0.25, 0.15, 0.05, -0.9, 1.1, rear, MAT.tail, g)];
+  g.userData.heads = [box(0.3, 0.18, 0.05, 0.85, 1.25, front, MAT.head, g), box(0.3, 0.18, 0.05, -0.85, 1.25, front, MAT.head, g)];
+  scene.add(g); return g;
+}
+function crDeerMesh() {
+  const legs = [];
+  for (const [x, z] of [[-0.14, 0.42], [0.14, 0.42], [-0.14, -0.45], [0.14, -0.45]]) legs.push(p7fBox(0.08, 0.78, 0.08, x, 0.39, z));
+  const g = crGroupMerged([
+    [CR_VMAT.deer, legs.concat([p7fBox(0.42, 0.48, 1.25, 0, 1.0, 0), p7fBar(new THREE.Vector3(0, 1.05, 0.5), new THREE.Vector3(0, 1.55, 0.8), 0.18, 0.2),
+      p7fBox(0.2, 0.22, 0.42, 0, 1.6, 0.95), p7fBox(0.05, 0.16, 0.08, 0.12, 1.78, 0.78), p7fBox(0.05, 0.16, 0.08, -0.12, 1.78, 0.78)])],
+    [CR_VMAT.deerW, [p7fBox(0.14, 0.22, 0.06, 0, 1.12, -0.64)]],
+  ]);
+  for (const x of [-0.08, 0.08]) { const e = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.05, 0.03), CR_VMAT.eye); e.position.set(x, 1.66, 1.16); g.add(e); }   // eye shine
+  scene.add(g); return g;
+}
+function crCowMesh() {
+  const g = crGroupMerged([[M(0xf2f0ea), [crCowGeo('cowW', 1)]], [M(0x1b1b1b), [crCowGeo('cowB', 1)]]]);
+  scene.add(g); return g;
+}
+const CR_KIND = {                       // len: metres; hw: half width; vp / vg: cruising speed paved / gravel (m/s)
+  car: { len: 4.4, hw: 0.9, vp: 21.5, vg: 15.5, name: 'car' }, pickup: { len: 5.2, hw: 0.95, vp: 21.5, vg: 15.5, name: 'pickup truck' },
+  semi: { len: 16, hw: 1.25, vp: 20.5, vg: 14, name: 'semi truck' }, grain: { len: 9, hw: 1.22, vp: 20, vg: 14, name: 'grain truck' },
+  tractor: { len: 3.8, hw: 1.25, vp: 7, vg: 7, name: 'tractor' },
+};
+const CRK = { ps: 0, pd: 0, veh: [], ani: [], spawnT: 0, behindT: 0, flags: {}, spT: 0, wrongT: 0, lineT: 0, hits: 0, msgs: {}, tgT: 0 };
+function crAddVeh(kind, s, dir, v) {
+  const K = CR_KIND[kind];
+  const mesh = kind === 'tractor' ? crTractorMesh() : kind === 'semi' || kind === 'grain' ? crTruckMesh(kind) : carMesh(pick(carCols), kind === 'pickup' ? 'pickup' : pick(['sedan', 'sedan', 'hatchback']));
+  const c = { kind, K, mesh, s, dir, v: v === undefined ? (crGravel(s) ? K.vg : K.vp) : v, off: 0, state: 'drive', x: 0, z: 0, h: 0, hit: false, id: Math.random() };
+  c.off = dir * (kind === 'tractor' ? 2.3 : crLane(s));
+  CRK.veh.push(c); crPoseVeh(c); return c;
+}
+function crPoseVeh(c) {
+  const [x, z, h] = crPoint(c.s, c.off);
+  c.x = x; c.z = z; c.h = c.dir > 0 ? h : h + Math.PI;
+  if (c.yaw) c.h += c.yaw;
+  const o = c.mesh; o.rotation.order = 'YXZ';
+  o.position.set(x, crSurf(c.s, c.off), z); o.rotation.y = c.h;
+  o.rotation.x = -Math.atan((crSurf(c.s + c.dir * 1.5, c.off) - crSurf(c.s - c.dir * 1.5, c.off)) / 3);
+}
+function crAddAnimal(kind, s, d, state, opts = {}) {
+  const a = Object.assign({ kind, mesh: kind === 'cow' ? crCowMesh() : crDeerMesh(), s, d, state, t: 0, hop: 0, face: Math.random() < 0.5 ? 1 : -1, hit: false, waitT: 0, id: Math.random() }, opts);
+  CRK.ani.push(a); crPoseAnimal(a); return a;
+}
+function crPoseAnimal(a) {
+  const [x, z, h] = crPoint(a.s, a.d);
+  a.x = x; a.z = z;
+  a.h = a.hit ? h + 0.4 : a.state === 'walk' ? h + (a.face > 0 ? 0 : Math.PI) : h - a.face * Math.PI / 2;   // face > 0: facing / moving to the right
+  a.mesh.position.set(x, crSurf(a.s, a.d) + a.hop - (a.hit ? 0.55 : 0), z);
+  a.mesh.rotation.set(0, a.h, a.hit ? Math.PI / 2 : 0, 'YXZ');
+}
+function crClear() {
+  CRK.veh.forEach(c => scene.remove(c.mesh)); CRK.ani.forEach(a => scene.remove(a.mesh));
+  CRK.veh = []; CRK.ani = [];
+}
+const crOnRoadNow = (a) => !a.hit && Math.abs(a.d) < 4.6;
+function crPlan() {                     // where the animals will be this drive (fair: far enough past a hill to stop at the limit)
+  const nightX = night;
+  const canSee = (s, need) => crSight(s - need) >= need;
+  const pickS = (a, b, need) => { const ok = []; for (let s = a; s <= b; s += 10) if (canSee(s, need)) ok.push(s); return ok.length ? pick(ok) : null; };
+  const standRanges = [[150, 270, 160], [1000, 1110, 130]];
+  const jumpRanges = [[480, 840, 85, 100], [1140, 1450, 70, 85]];     // [from, to, trigger distance, needed sight]
+  const st = nightX ? standRanges : [pick(standRanges)];
+  for (const [a, b, need] of st) { const s = pickS(a, b, need); if (s !== null) crAddAnimal('deer', s, rnd(0.6, 2.6), 'stand'); }
+  const jr = nightX ? jumpRanges : [pick(jumpRanges)];
+  for (const [a, b, D, need] of jr) {
+    const ok = []; for (let s = a; s <= b; s += 10) if (crSight(s - D) >= need) ok.push(s);
+    if (!ok.length) continue;
+    const s = pick(ok), side = Math.random() < 0.6 ? 1 : -1;
+    crAddAnimal('deer', s, side * 9.5, 'hide', { trig: s - D, face: -side, side, stopD: rnd(1.2, 2.4) });
+  }
+  if (nightX || Math.random() < 0.7) crAddAnimal('cow', rnd(1800, 1880), rnd(0.8, 2.2), 'stand', { cow: true });
+}
+function crReset() {
+  crClear();
+  CRK.flags = {}; CRK.spT = 0; CRK.wrongT = 0; CRK.lineT = 0; CRK.hits = 0; CRK.msgs = {}; CRK.tgT = 0; CRK.behindDone = false;
+  if (SCENARIO !== 'country') return;
+  const [x, z, h] = crPoint(12, CR.LANE_P);
+  Object.assign(P, { x, z, h, lot: false, lotFwd: false, backedOut: true });
+  CRK.ps = 12; CRK.pd = CR.LANE_P;
+  crAddVeh('tractor', 430, 1, 0);
+  CRK.spawnT = rnd(4, 8); CRK.behindT = rnd(50, 80);
+  crPlan();
+}
+// one simulation step of the country road (vehicles, animals, hints); called from the frame loop
+function crStep(dt) {
+  const q = crProj(P.x, P.z); CRK.ps = q.s; CRK.pd = q.d;
+  const ps = q.s, fwd = Math.cos(P.h - q.h) >= 0 ? 1 : -1;      // which way you are driving along the road
+  // spawn oncoming traffic now and then (out of sight: far ahead, beyond the fog)
+  if ((CRK.spawnT -= dt) <= 0) {
+    CRK.spawnT = rnd(18, 38);
+    const s0 = ps + 270;
+    if (s0 < CR.SMAX - 10 && CRK.veh.filter(c => c.dir < 0).length < 3 && !CRK.veh.some(c => c.dir < 0 && Math.abs(c.s - s0) < 50))
+      crAddVeh(pick(['car', 'car', 'pickup', 'pickup', 'semi', 'grain']), s0, -1);
+  }
+  // a car comes up behind you once
+  if (!CRK.behindDone && (CRK.behindT -= dt) <= 0 && ps > 60 && ps < CR.L - 400) { CRK.behindDone = true; crAddVeh(pick(['car', 'pickup']), ps - 170, 1); }
+  // vehicles
+  for (const c of CRK.veh) {
+    const K = c.K;
+    let vt = crGravel(c.s) ? K.vg : K.vp;
+    if (c.kind === 'tractor') {
+      if (c.state === 'drive' && c.s >= CR.APPROACH[0][0] - 2) c.state = 'pull';
+      if (c.state === 'pull') { vt = 2.5; c.off = Math.min(7.2, c.off + c.v * dt * 0.35); c.yaw = -0.33; if (c.off >= 7.2) { c.state = 'parked'; c.yaw = -0.15; } }
+      if (c.state === 'parked') vt = 0;
+      c.mesh.userData.beacon.material = CR_BEACON[Math.floor(now * 1.6) % 2];
+    } else c.off = c.dir * crLane(c.s);
+    // anything ahead in my lane?
+    let gap = 1e9, gv = 0;
+    const lane = c.off, look = (o_s, o_d, o_len, o_v) => {
+      if (Math.abs(o_d - lane) > 2.3) return;
+      const ahead = (o_s - c.s) * c.dir - (K.len + o_len) / 2;
+      if (ahead > -1.5 && ahead < gap) { gap = ahead; gv = o_v; }
+    };
+    for (const o of CRK.veh) if (o !== c && o.state !== 'parked') look(o.s, o.off, o.K.len, o.dir === c.dir ? o.v : 0);
+    for (const a of CRK.ani) if (crOnRoadNow(a)) look(a.s, a.d, a.kind === 'cow' ? 2 : 1.4, 0);
+    look(ps, q.d, 4.4, fwd === c.dir ? Math.max(0, P.v) : 0);
+    if (gap < 1e9 && c.state !== 'parked') vt = Math.min(vt, gv + Math.sqrt(2 * 3.5 * Math.max(0, gap - 5 - 1.2 * gv)));
+    c.v = c.v < vt ? Math.min(vt, c.v + 1.6 * dt) : Math.max(vt, c.v - 9 * dt);
+    if (gap < 1) c.v = Math.min(c.v, gv);
+    c.s += c.dir * c.v * dt;
+    crPoseVeh(c);
+    const lit = night ? MAT.tailOn : MAT.tail; c.mesh.userData.tails.forEach(o => { o.material = lit; });
+  }
+  CRK.veh = CRK.veh.filter(c => {
+    const gone = (c.dir < 0 && (c.s < ps - 140 || c.s < CR.SMIN + 15)) || (c.dir > 0 && c.kind !== 'tractor' && (c.s < ps - 260 || c.s > CR.SMAX - 15));
+    if (gone) scene.remove(c.mesh);
+    return !gone;
+  });
+  // animals
+  const near = (a) => (a.s - ps) * fwd;                     // metres ahead of you (along the road)
+  for (const a of CRK.ani) {
+    a.t += dt; a.hop = 0;
+    if (a.hit) { crPoseAnimal(a); continue; }
+    const ahead = near(a), slow = Math.abs(P.v) < 0.6;
+    if (a.state === 'stand') {
+      // it leaves when you stop and wait near it, or creep up slowly
+      if ((slow && ahead > -5 && ahead < 70) || (ahead > 0 && ahead < 22 && Math.abs(P.v) < 4)) a.waitT += dt; else a.waitT = Math.max(0, a.waitT - dt * 0.5);
+      if (a.waitT > (a.kind === 'cow' ? 3 : 2.2)) { a.state = 'leave'; a.face = a.kind === 'cow' ? -1 : (a.d > 0 ? 1 : -1); a.t = 0; }
+    } else if (a.state === 'hide') {
+      if (ps >= a.trig && ps < a.s) { a.state = 'jump'; a.t = 0; }
+    } else if (a.state === 'jump') {                       // bounds out of the ditch into your lane and freezes there
+      const target = a.stopD;                             // the middle of your lane
+      const v = 6.5 * dt; a.d += Math.sign(target - a.d) * Math.min(v, Math.abs(target - a.d));
+      a.hop = Math.abs(Math.sin(a.t * 5.5)) * 0.7;
+      if (Math.abs(a.d - target) < 0.05) { a.state = 'freeze'; a.t = 0; }
+    } else if (a.state === 'freeze') {
+      if (a.t > 2.4) { a.state = 'leave'; a.t = 0; a.face = -a.side; }
+    } else if (a.state === 'leave') {                     // walks (cow) or bounds (deer) off the road and into the field
+      const sp = a.kind === 'cow' ? 1.1 : 5.5;
+      a.d += a.face * sp * dt;
+      if (a.kind !== 'cow') a.hop = Math.abs(Math.sin(a.t * 5.5)) * 0.6;
+      if (Math.abs(a.d) > (a.kind === 'cow' ? 20 : 26)) { a.state = 'gone'; }
+    }
+    crPoseAnimal(a);
+  }
+  // hints that teach (messages only, never a mistake)
+  const tr = CRK.veh.find(c => c.kind === 'tractor' && c.state === 'drive');
+  if (tr) {
+    const gap = (tr.s - ps) * fwd - 4;
+    if (!CRK.msgs.smv && gap > 0 && gap < 150 && crSight(ps) > gap) { CRK.msgs.smv = 1; msg('Slow-moving vehicle ahead (orange triangle). Slow down and follow it.', 4); }
+    if (gap > 0 && gap < 40 && P.v > 3 && Math.abs(q.d - tr.off) < 2.5 && gap / Math.max(1, P.v) < 2) {
+      CRK.tgT += dt; if (CRK.tgT > 1.5 && now - (CRK.msgs.tg || -99) > 8) { CRK.msgs.tg = now; msg('Too close! Stay at least 3 seconds behind the tractor.', 3); }
+    } else CRK.tgT = 0;
+  }
+  if (!CRK.msgs.gravel && ps > CR.GRAVEL) { CRK.msgs.gravel = 1; msg('Gravel road: keep right, 60 km/h, and leave more room to stop.', 4); }
+}
+// the rules on the country road; returns true if it found a mistake (it calls fail)
+function crRules(dt) {
+  if (P.failed || P.done) return true;
+  const ps = CRK.ps, F = CRK.flags;
+  if (ps >= CR.L) { crFinish(); return true; }
+  const f = [Math.sin(P.h), Math.cos(P.h)], r = [-f[1], f[0]];
+  let dMin = 99, dMax = -99;
+  for (const [lx, lz] of [[CAR_HW, CAR_HALF_P], [-CAR_HW, CAR_HALF_P], [CAR_HW, -CAR_HALF_P], [-CAR_HW, -CAR_HALF_P]]) {
+    const d = crProj(P.x + f[0] * lz - r[0] * lx, P.z + f[1] * lz - r[1] * lx).d;
+    dMin = Math.min(dMin, d); dMax = Math.max(dMax, d);
+  }
+  const edge = crEdge(ps) + 0.25, grav = crGravel(ps);
+  P.overSpeedT = -1;                                   // the town speed check stays quiet here: this one has the country messages
+  // wheels on the shoulder / in the ditch
+  if (dMax > edge || dMin < -edge) {
+    if (!F.off) { F.off = true; return fail(dMax > edge ? 'ON THE SHOULDER' : 'OFF THE LEFT SIDE OF THE ROAD', dMax > edge
+      ? 'Your wheels went onto the soft shoulder. Keep all four wheels on the road: look far ahead down your lane and steer early and gently on curves. If you do drop a wheel, ease off the gas and steer back gently.'
+      : 'You drove off the far side of the road. Stay in the right lane, and look far ahead through curves.'), true; }
+  } else if (dMax < edge - 0.15 && dMin > -edge + 0.15) F.off = false;
+  // crossing the centre where you can't see (solid line on a hill or a curve; gravel: keep right)
+  const zone = crZone(ps) || crZone(ps + CAR_HALF_P);
+  if (dMin < -0.25 && zone) {
+    CRK.lineT += dt;
+    if (CRK.lineT > 0.3 && !F.line) {
+      F.line = true;
+      if (grav) return fail('KEEP RIGHT ON ' + (zone[2] === 'hill' ? 'HILLS' : 'CURVES'), 'A gravel road has no centre line, but on a ' + zone[2] + ' you cannot see what is coming. Keep to the right half of the road until you can see far ahead.'), true;
+      return fail('CROSSED THE SOLID LINE', zone[2] === 'hill'
+        ? 'You crossed the centre line going over a hill. You cannot see what is coming over the top, so the solid yellow line means NO PASSING. Stay right until the line is dashed and you can see far ahead.'
+        : 'You crossed the solid centre line on a curve. You cannot see far enough around a curve to pass safely. Stay right until the line is dashed.'), true;
+    }
+  } else if (dMin > 0) { CRK.lineT = 0; F.line = false; }
+  // on the left side too long (passing is fine where it is allowed; get back right after)
+  if (CRK.pd < 0 && Math.abs(P.v) > 1) {
+    CRK.wrongT += dt;
+    if (CRK.wrongT > 12 && !F.wrong) { F.wrong = true; return fail('WRONG SIDE OF THE ROAD', 'Pass only where the line is dashed (or the gravel road is straight) and you can see far ahead, then get back into the right lane as soon as you are safely past.'), true; }
+  } else if (CRK.pd > 0.5) { CRK.wrongT = 0; F.wrong = false; }
+  // speed
+  const lim = crLimit(), kmh = Math.abs(P.v) * 3.6;
+  if (kmh > lim + 3) {
+    CRK.spT += dt;
+    if (CRK.spT > 1.5 && !F.speed) { F.speed = true; return fail('SPEEDING', lim === CR.LIM_G
+      ? 'The limit on this gravel road is 60 km/h. Gravel is loose: the car takes longer to stop and can slide, so slow down when the pavement ends.'
+      : 'The limit on this highway is 80 km/h. On a country road, hills, curves, farm machines and animals can be just ahead.'), true; }
+  } else { CRK.spT = 0; if (kmh <= lim) F.speed = false; }
+  // crashes: other vehicles (a car running into the back of you is not your mistake)
+  const myC = [-1.3, 0, 1.3].map(k => [P.x + f[0] * k, P.z + f[1] * k]);
+  for (const c of CRK.veh) {
+    if (c.dir > 0 && c.s < ps - 2 && c.kind !== 'tractor') continue;
+    const cf = [Math.sin(c.h), Math.cos(c.h)], n = Math.max(1, Math.round(c.K.len / 1.6));
+    let touch = false;
+    for (let k = 0; k <= n && !touch; k++) {
+      const u = -c.K.len / 2 + c.K.hw + (c.K.len - 2 * c.K.hw) * k / n, cx = c.x + cf[0] * u, cz = c.z + cf[1] * u;
+      for (const [ax, az] of myC) if (Math.hypot(ax - cx, az - cz) < 0.95 + c.K.hw) touch = true;
+    }
+    if (touch && !c.hit) { c.hit = true; return fail('CRASH', c.kind === 'tractor'
+      ? 'You hit the tractor. A slow-moving vehicle (orange triangle) goes about 25 km/h: slow down early, follow at a safe distance, and pass only where it is legal and you can see far ahead.'
+      : 'You hit a ' + c.K.name + '. Stay in your lane, and only pass where the line is dashed and you can see far enough ahead.'), true; }
+    if (!touch) c.hit = false;
+  }
+  // animals: each one counts once
+  for (const a of CRK.ani) {
+    if (a.hit || Math.abs(P.v) < 0.3) continue;
+    const af = [Math.sin(a.h), Math.cos(a.h)], ra = a.kind === 'cow' ? 0.55 : 0.4, L2 = a.kind === 'cow' ? 0.75 : 0.45;
+    let touch = false;
+    for (const k of [-L2, 0, L2]) for (const [ax, az] of myC) if (Math.hypot(ax - (a.x + af[0] * k), az - (a.z + af[1] * k)) < 0.95 + ra) touch = true;
+    if (touch) {
+      a.hit = true; CRK.hits++; a.d = (a.d >= CRK.pd ? 1 : -1) * 6.5 + (a.d - CRK.pd) * 0.2; a.state = 'gone'; crPoseAnimal(a);
+      return fail(a.kind === 'cow' ? 'HIT A COW' : 'HIT A DEER', a.kind === 'cow'
+        ? 'Farm animals sometimes get out onto country roads. When you see one, slow right down or stop, and wait for it to move off the road.'
+        : 'Deer often stand on country roads or jump out of the ditch, most of all at dusk and at night. Scan the ditches, drive at a speed you can stop in, and brake hard in a straight line. Do not swerve into the ditch or into oncoming traffic.'), true;
+    }
+  }
+  return false;
+}
+function crFinish() {
+  P.done = true;
+  const t = Math.round(P.t);
+  $('doneText').textContent = 'Country road complete: 2 km of paved highway and gravel, over the hills, past the tractor and the animals, no rules broken. Time ' + Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0') + '.';
+  $('done').hidden = false;
+  beep(660, 0, 0.15, 0.1, 'sine'); beep(880, 0.16, 0.25, 0.1, 'sine');
+}
+function crHud() {
+  const ps = Math.max(0, CRK.ps);
+  $('limit').textContent = crShowLimit(ps);
+  $('limitBox').classList.remove('school', 'advis');
+  $('gpsArrow').textContent = '↑';
+  $('gpsText').textContent = ps < CR.GRAVEL - 120 ? 'Country road: follow the highway' : ps < CR.GRAVEL ? 'Pavement ends ahead' : 'Gravel road to the farm';
+  $('gpsDist').textContent = Math.max(0, Math.round(CR.L - ps)) + ' m';
+  $('gpsBar').style.width = Math.max(0, Math.min(100, ps / CR.L * 100)) + '%';
+  $('gpsCount').textContent = 'Country road · ' + (crGravel(ps) ? 'gravel' : 'paved');
+}
+const CR_GOAL = 'Drive the country road to the farm at the end (2 km): 80 km/h on the paved highway, 60 km/h on the gravel. Follow the tractor until it is safe and legal to pass, never cross the solid line on a hill or a curve, keep your wheels off the shoulder, and watch the ditches for deer.<small>Gravel takes longer to stop. A deer or a cow on the road: brake and wait for it to leave.</small>';
+// the MAP / start overview (routemap.js) draws this instead of the town while you are on the country road
+function crMap(g, side) {
+  if (SCENARIO !== 'country') return false;
+  let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9;
+  for (let s = 0; s <= CR.L + 60; s += 20) { const [x, z] = crPoint(s); x0 = Math.min(x0, x); x1 = Math.max(x1, x); z0 = Math.min(z0, z); z1 = Math.max(z1, z); }
+  const prof = side * 0.24, pad = side * 0.1, span = Math.max(x1 - x0, z1 - z0), k = (side - 2 * pad - prof) / span;
+  const ox = pad + (side - 2 * pad - (x1 - x0) * k) / 2, oz = pad * 0.6 + (side - pad - prof - (z1 - z0) * k) / 2;
+  const at = (s, d = 0) => { const [x, z] = crPoint(s, d); return [ox + (x - x0) * k, oz + (z - z0) * k]; };
+  g.fillStyle = '#3d5a2e'; g.fillRect(0, 0, side, side);
+  const line = (a, b, col, w) => { g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.beginPath(); for (let s = a; s <= b; s += 10) { const [x, y] = at(s); s === a ? g.moveTo(x, y) : g.lineTo(x, y); } g.stroke(); };
+  line(0, CR.GRAVEL, '#5b5e63', side * 0.03); line(CR.GRAVEL, CR.L + 60, '#b39c74', side * 0.03);
+  for (const [a, b] of CR.NOPASS) line(a, b, '#f2c230', side * 0.008);
+  const lab = (t, s, col, dy = -1) => { const [x, y] = at(s); g.fillStyle = col; g.font = '800 ' + Math.round(side * 0.032) + 'px system-ui,sans-serif'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(t, x + side * 0.03, y + dy * side * 0.0); };
+  for (const [c, , h] of CR.BUMPS) if (h > 4) lab('\u25B2 HILL', c, '#ffe27a');
+  lab('START 80', 0, '#9fe8a8'); lab('GRAVEL 60', CR.GRAVEL, '#e8d3a6'); lab('FARM (finish)', CR.L, '#9fe8a8');
+  const tr = CRK.veh.find(c => c.kind === 'tractor'); if (tr) { const [x, y] = at(tr.s, tr.off); g.fillStyle = '#ff7a1a'; g.beginPath(); g.arc(x, y, side * 0.012, 0, 7); g.fill(); }
+  { const q = crProj(P.x, P.z), [x, y] = at(q.s, q.d), a = P.h; g.save(); g.translate(x, y); g.rotate(-a + Math.PI); g.fillStyle = '#4da3ff'; g.beginPath(); g.moveTo(0, -side * 0.025); g.lineTo(side * 0.016, side * 0.018); g.lineTo(-side * 0.016, side * 0.018); g.closePath(); g.fill(); g.restore(); }
+  // side view of the hills along the drive
+  const py = side - prof * 0.14, sc = prof * 0.075, px = (s) => pad + (side - 2 * pad) * s / CR.L;
+  g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(pad * 0.5, side - prof * 0.95, side - pad, prof * 0.9);
+  g.strokeStyle = '#e8eef6'; g.lineWidth = 2; g.beginPath(); for (let s = 0; s <= CR.L; s += 10) { const y = py - crH(s) * sc; s ? g.lineTo(px(s), y) : g.moveTo(px(s), y); } g.stroke();
+  g.fillStyle = '#4da3ff'; g.beginPath(); g.arc(px(Math.max(0, Math.min(CR.L, CRK.ps))), py - crH(CRK.ps) * sc, 5, 0, 7); g.fill();
+  g.fillStyle = '#cfd8e3'; g.font = '600 ' + Math.round(side * 0.026) + 'px system-ui,sans-serif'; g.textAlign = 'left'; g.fillText('Hills (side view): yellow on the map = no passing', pad * 0.6, side - prof * 0.82);
+  return true;
+}
+window.RR_COUNTRY_MAP = crMap;
+function startCountryRoad() { act('SCEN4'); }       // for the Course menu
+window.startCountryRoad = startCountryRoad;
+window.ROAD_COUNTRY = { CR, CRK, crH, crPoint, crProj, crSurf, crSight, crZone, crLimit, crShowLimit, crLane, crEdge, crGravel, crGrip, crAddAnimal, crAddVeh, crClear, crReset, startCountryRoad,
+  get veh() { return CRK.veh; }, get ani() { return CRK.ani; } };   // for testing
+// ---------- end of P7g ----------
 
 // ---------- the player ----------
 const rig = new THREE.Group();
@@ -1593,6 +2264,7 @@ function reset() {
   PEDS.forEach(p => scene.remove(p.mesh)); PEDS = [];
   WALK.forEach(w => scene.remove(w.mesh)); WALK = [];
   resetPlayer();
+  crReset();          // P7g: country road (places you there, or clears its traffic)
   fillLot();
   if (P.lot) {          // P5: traffic already on the street, maybe someone walking across the lot
     lotCar(true, rnd(30, 45)); lotCar(false, rnd(50, 80)); lotSpawnT = rnd(2, 5);
@@ -1600,13 +2272,14 @@ function reset() {
   }
   SIG.t0 = now - rnd(0, SIG.cyc);          // P6: the lights start at a random point in their cycle
   $('goalText').innerHTML = SCENARIO === 'lot' ? GOAL_LOT_FWD : SCENARIO === 'lotback' ? GOAL_LOT : GOAL_STOPS;
+  if (SCENARIO === 'country') $('goalText').innerHTML = CR_GOAL;   // P7g
   drops = [];
   placeSchool();
   $('fail').hidden = true; $('done').hidden = true; $('goal').hidden = false;
   msg('');
   applySky();   // hotfix Nov 30: headlight beam matches the lights setting after RESET
   POINTS = 0; MISTAKE_LOG.length = 0; for (const k in lastMis) delete lastMis[k];   // interim points reset
-  P.plan = null; P.planK = 0; P.homeLeg = false; planFrom(HOME_B, 3);   // Build 10: the whole route, planned now
+  P.plan = null; P.planK = 0; P.homeLeg = false; if (['lot', 'lotback', 'stops'].includes(SCENARIO)) planFrom(HOME_B, 3);   // Build 10: the whole route, planned now
   practiceReset();          // P7e: the practice lot (or switch it off for any other scenario)
 }
 let msgT = 0;
@@ -1668,7 +2341,7 @@ function stepPlayer(dt) {
   else if (gasOn) { P.hold = 0; P.wasGas = true; }
   else if (P.wasGas) { P.wasGas = false; if (P.v > 4) P.hold = P.v; }
   if (P.hold && !gasOn) acc = Math.max(-1.5, Math.min(2, (P.hold - P.v) * 1.5));
-  if (brake) acc = -Math.sign(P.v) * 7.5;
+  if (brake) acc = -Math.sign(P.v) * 7.5 * crGrip();   // P7g: less grip on gravel
   if (!man && g === 'P') acc = -Math.sign(P.v) * 8;     // park holds the car
   const nv = P.v + acc * dt;
   P.v = (P.v !== 0 && Math.sign(nv) !== Math.sign(P.v) && !(drive > 0 && Math.sign(nv) === dir)) ? 0 : nv;
@@ -1704,9 +2377,10 @@ function shiftStep(k) {
 }
 
 const rbDist = () => Math.hypot(P.x - RB_NODE.x, P.z - RB_NODE.z);
-const curLimit = () => P.lot ? LOT_LIMIT : rbDist() < RB.zone ? RB_LIMIT : inSchool(P.x, P.z) ? SCHOOL_LIMIT : LIMIT;
+const curLimit = () => SCENARIO === 'country' ? crLimit() : P.lot ? LOT_LIMIT : rbDist() < RB.zone ? RB_LIMIT : inSchool(P.x, P.z) ? SCHOOL_LIMIT : LIMIT;   // P7g: country road limit
 function checkRules(dt) {
   if (P.failed || P.done) return;
+  if (SCENARIO === 'country' && crRules(dt)) return;   // P7g: country road rules first
   const f = [Math.sin(P.h), Math.cos(P.h)], r = [-f[1], f[0]];
   // curb
   for (const [lx, lz] of [[CAR_HW, CAR_HALF_P], [-CAR_HW, CAR_HALF_P], [CAR_HW, -CAR_HALF_P], [-CAR_HW, -CAR_HALF_P]]) {
@@ -2255,6 +2929,7 @@ function frame(t) {
     if (PRACTICE.active) { PRACTICE.step(dt); continue; }   // P7e: practice lot: no traffic, its own rules (practicelot.js)
     stepAI(dt); stepPeds(dt); stepWalkers(dt); stepLotTraffic(dt);
     stepIntersections(dt); stepLot(dt);
+    if (SCENARIO === 'country') crStep(dt);   // P7g
     checkRules(dt);
   }
   if (P.signal && Math.floor(now * 2.5) !== lastBlink) { lastBlink = Math.floor(now * 2.5); if (lastBlink % 2 === 0) tick(); }
@@ -2269,6 +2944,7 @@ function frame(t) {
   p7fTick();                                                                        // P7f: wipers parked unless sweeping
   hud(); updateSignals();
   if (PRACTICE.active) PRACTICE.hud();      // P7e
+  if (SCENARIO === 'country') crHud();   // P7g
   // P5: both side mirrors show at the edges when you look ahead; turn your head and that mirror moves toward the middle
   const ahead = Math.abs(P.yaw) < 0.6;
   mirrorBoxes.left.hidden = !(ahead || (P.yaw >= 0.6 && P.yaw <= 1.8));
@@ -2329,6 +3005,7 @@ function act(a) {
   if (a === 'SCEN1') { $('scen').hidden = true; SCENARIO = 'lot'; return reset(); }
   if (a === 'SCEN2') { $('scen').hidden = true; SCENARIO = 'lotback'; return reset(); }
   if (a === 'SCEN3') { $('scen').hidden = true; SCENARIO = 'stops'; return reset(); }
+  if (a === 'SCEN4') { $('scen').hidden = true; SCENARIO = 'country'; return reset(); }   // P7g
   if (a.startsWith('MIR_')) return checkMirror(a.slice(4));
   if (a === 'HOLD') { holdOn = !holdOn; P.hold = 0; $('holdBtn').textContent = holdOn ? 'SPEED HOLD ON' : 'SPEED HOLD OFF'; return; }
   if (a === 'RAIN') { rain = !rain; applySky(); return; }

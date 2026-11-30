@@ -202,6 +202,7 @@
   function paint(g, side, ov) {            // draws the map into canvas context g (side x side px); ov = the start overview
     const R = window.ROAD;
     if (!R || !R.P) return null;
+    if (window.RR_COUNTRY_MAP && window.RR_COUNTRY_MAP(g, side, ov)) return { gl: [], total: 0 };   // P7g: country road map (sim.js)
     const P = R.P, nodes = R.NODES || [], B = R.B || 110, EXT = R.EXT || B + 70;
     const total = R.STOPS_TO_FINISH || 8;   // V2: sim.js reports the planned total
     const hw = highwayPolys();
@@ -388,6 +389,7 @@
     // header text
     const done = Math.min(P.stops || 0, total);
     document.getElementById('rrMapCount').textContent = P.lot ? 'Parking lot · 0 of ' + total : done + ' of ' + total + ' done';
+    if (window.ROAD_COUNTRY && R.SCENARIO === 'country') document.getElementById('rrMapCount').textContent = 'Country road';   // P7g
     const ga = document.getElementById('gpsArrow'), gt = document.getElementById('gpsText'), gd = document.getElementById('gpsDist');
     const left = gl.map(n => n.round ? 'roundabout' : n.sig ? 'traffic lights' : 'stop').filter((v, k, a) => a.indexOf(v) === k);
     document.getElementById('rrMapNext').textContent = 'Next: ' + ((ga ? ga.textContent + ' ' : '') + (gt ? gt.textContent : '') + (gd && gd.textContent ? ' · ' + gd.textContent : '')).trim() +
