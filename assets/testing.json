@@ -1,5 +1,12 @@
 [
   {
+    "id": "vocab-group-a",
+    "date": "Nov 30",
+    "title": "Vocabulary: building tape, sewing tape, syringe, measuring cup",
+    "url": "/measurement/syringe/",
+    "note": "Show names in Practice and Vocabulary test in Test on these 4 tools (both levels of the tapes). Measuring cup uses 'Liquid surface' (not meniscus) since the cup page says kitchen-cup liquid is read flat."
+  },
+  {
     "id": "vocab-pilot",
     "date": "Nov 30",
     "title": "Vocabulary: Show names + Vocabulary test (ruler and graduated cylinder)",

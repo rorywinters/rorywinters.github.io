@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- MEASUREMENT LAB - SYRINGE - V2 (needle-free, levels) -->
+<!-- MEASUREMENT LAB - SYRINGE - V3 (needle-free, levels) -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<title>Measurement Lab — Syringe (V2)</title>
+<title>Measurement Lab — Syringe (V3)</title>
 <link rel="stylesheet" href="../common/lab.css?v=9">
 <style>.fillMode #answer,.fillMode #unit,.fillMode #kpToggle,.fillMode #keypad{display:none!important}</style>
 </head>
@@ -54,20 +54,22 @@
         <li>Some syringes are marked <b>cc</b> (cubic centimetres) instead of mL. They are the same: <b>1 cc = 1 mL</b>.</li>
         <li>Small syringes (lines worth 0.1 or 0.2 mL) are read to one decimal place, even when it is .0 (for example 2.0 mL).</li>
         <li><b>Levels:</b> 7 · 20 and 60 mL syringes (1 mL lines). 9 · 3, 5 and 10 mL syringes (0.1 and 0.2 mL lines). 10 · draw up a dose: you're given an amount; use the plunger buttons to move the seal's front edge to that line, then press Check. Score 8 or more with no hints to move up.</li>
+        <li>Press <em>Show names</em> to see the name of each part of the syringe (barrel, plunger, rubber seal, tip…). The <em>Vocabulary test</em> in Test asks you to name them.</li>
       </ol>
     </details>
   </div>
 </main>
-<footer>V2 · Needle-free oral and lab dosing syringes from 3 mL (0.1 mL lines) to 60 mL (1 mL lines), scale printed in black, marked mL or cc (1 cc = 1 mL). Levels 7 and 9 read the volume at the front edge of the seal; Level 10 draws up a given dose. The reading is never shown until you answer.</footer>
+<footer>V3 · Needle-free oral and lab dosing syringes from 3 mL (0.1 mL lines) to 60 mL (1 mL lines), scale printed in black, marked mL or cc (1 cc = 1 mL). Levels 7 and 9 read the volume at the front edge of the seal; Level 10 draws up a given dose. The reading is never shown until you answer.</footer>
 <script src="../common/levels.js?v=5"></script>
 <script src="../common/session.js?v=6"></script>
 <script src="../common/testmode.js?v=2"></script>
 <script src="../common/liveread.js?v=2"></script>
 <script src="../common/results.js?v=2"></script>
+<script src="../common/vocab.js?v=1"></script>
 <script src="../common/lab.js?v=25"></script>
 <script>
 // ==========================================================
-//  MEASUREMENT LAB - SYRINGE - V2 (needle-free, levels)
+//  MEASUREMENT LAB - SYRINGE - V3 (needle-free, levels, vocabulary)
 //  A needle-free oral / lab dosing syringe drawn sideways: short blunt
 //  plastic tip (sometimes with a coloured tip cap) on the left, plunger and
 //  thumb rest on the right. The scale starts at 0 at the tip end and
@@ -79,6 +81,8 @@
 //  Level 2: 3 mL (0.1 mL lines, numbers every 0.5), 5 and 10 mL
 //           (0.2 mL lines, numbers every 1), one decimal place.
 //  Level 3: draw up a dose with the plunger buttons (mixed sizes).
+//  V3: vocabulary. Show names (Practice) labels the barrel, plunger, seal, tip…;
+//  Vocabulary test in the Test row (common/vocab.js).
 //  Volumes are kept in hundredths of a mL inside the program.
 // ==========================================================
 // tool menu (same list as the other pages)
@@ -246,6 +250,34 @@ const views = [
       return [-100, -hb * 1.1 - 10, right, hb * 1.1 + 10]; } },
   { id: 'seal', label: 'Seal close-up', short: 'Close-up', read: true, box: (it, n) => { const x = X(it, val(it)), hb = it.spec.hb, w = n ? 240 : 320; return [x - w / 2, -hb / 2 - 40, x + w / 2, hb / 2 + 14]; } },
 ];
+// V3: vocabulary (common/vocab.js): Show names in Practice, Vocabulary test in Test.
+// Coordinates follow draw(): barrel from xL = -16 to xEnd = SP + 64, seal front edge at X(it, val(it)).
+const SXEND = SP + 64;
+const sealX = it => X(it, val(it));
+const VOCAB = {
+  parts: [
+    { name: 'Barrel', syn: ['Tube', 'Body', 'Cylinder'], def: 'The clear tube that holds the liquid. The scale is printed on it.',
+      at: it => ({ x: SXEND - 20, y: it.spec.hb / 2 - 5 }), label: { dx: -50, dy: 80 } },
+    { name: 'Plunger', syn: ['Plunger rod', 'Rod', 'Piston'], def: 'The rod you pull back to draw liquid in, and push in to squirt it out.',
+      at: it => ({ x: (SXEND + 14 + thumbX(it, val(it))) / 2, y: -it.spec.hb * .31 + 3 }), label: { dx: 20, dy: -80 } },
+    { name: 'Thumb rest', syn: ['Thumb press', 'Thumb plate', 'Plunger head', 'Thumb flange'], def: 'The flat end of the plunger where your thumb pushes.',
+      at: it => ({ x: thumbX(it, val(it)) + 7, y: -it.spec.hb * .6 }), label: { dx: 40, dy: -60 } },
+    { name: 'Finger flange', syn: ['Flange', 'Finger grip', 'Finger rest', 'Finger wings'], def: 'The wide flat piece at the end of the barrel. Two fingers hold it while your thumb pushes.',
+      at: it => ({ x: SXEND + 7, y: -it.spec.hb * .95 }), label: { dx: -30, dy: -70 } },
+    { name: 'Rubber seal', syn: ['Plunger seal', 'Rubber stopper', 'Stopper', 'Seal', 'Plunger tip', 'Gasket'], def: 'The dark rubber end of the plunger inside the barrel. Read the volume at its front edge.',
+      at: it => ({ x: sealX(it) + SEAL / 2, y: it.spec.hb / 2 - 10 }), label: { dx: -40, dy: 80 } },
+    { name: 'Tip', syn: ['Nozzle', 'Tip end', 'Opening'], def: 'The short, blunt end where liquid goes in and out. These dosing syringes have no needle.',
+      when: it => !it.capOn, at: it => ({ x: -46 - (it.cap <= 10 ? 22 : 28) + 4, y: 0 }), label: { dx: -40, dy: 75 } },
+    { name: 'Tip cap', syn: ['Cap', 'Nozzle cap', 'Tip cover'], def: 'The coloured cover pushed onto the tip to keep the liquid in and the tip clean.',
+      when: it => it.capOn, at: it => ({ x: -46 - (it.cap <= 10 ? 22 : 28) + 2, y: 0 }), label: { dx: -40, dy: 75 } },
+    { name: 'Graduations', syn: ['Scale lines', 'Graduation marks', 'Markings', 'Lines', 'Scale'], def: 'The printed lines along the barrel. Each line stands for an amount of liquid.',
+      at: it => ({ x: X(it, n100(it) + g100(it)), y: -it.spec.hb / 2 + it.spec.hb * .3 }), label: { dx: -60, dy: -90 } },
+    { name: 'Capacity', syn: ['Largest volume', 'Maximum volume', 'Full mark', 'Total volume'], def: 'The most the syringe holds: the biggest number on its scale, like 10 mL.',
+      at: it => ({ x: SP, y: -it.spec.hb / 2 - 32 }), label: { dx: -40, dy: -50 } },
+  ],
+  extra: ['Spout', 'Hook', 'Thimble', 'Beam', 'Rider', 'Vernier scale', 'Pointer', 'Bulb', 'Stopcock', 'Balance pan'],
+  prep(it) { if (LEVEL === 3 && !it.v) it.v = it.key; },   // Level 10: some liquid drawn up, so the seal is away from the tip
+};
 function showLevel() {
   document.getElementById('gradeChip').textContent = 'Level ' + MLabLevels.label(LEVEL); MLabLevels.paint(LEVEL);
   document.getElementById('fillGroup').classList.toggle('hidden', LEVEL !== 3);
@@ -256,7 +288,7 @@ function showLevel() {
 let API;
 function setLevel(n) { LEVEL = n; showLevel(); try { history.replaceState(null, '', MLabLevels.query(n)); } catch (e) {} API.newRound(); }
 showLevel();
-MLab.start({ views, makeRound, noInput: () => LEVEL === 3, draw, parse, hint, format, breakdown,
+MLab.start({ views, makeRound, noInput: () => LEVEL === 3, draw, vocab: VOCAB, parse, hint, format, breakdown,
   live: it => LEVEL === 3 ? { big: show(it, it.v) + ' mL', small: 'drawn up so far · target ' + show(it, it.key) + ' mL' } : null,   // Show reading follows the plunger
   unit: () => 'mL', keys: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '.', '⌫'],
   setup(api) {

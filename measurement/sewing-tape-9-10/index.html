@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- MEASUREMENT LAB - SEWING TAPE · INCHES - V2 -->
+<!-- MEASUREMENT LAB - SEWING TAPE · INCHES - V3 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<title>Measurement Lab — Sewing tape · inches (V2)</title>
+<title>Measurement Lab — Sewing tape · inches (V3)</title>
 <link rel="stylesheet" href="../common/lab.css?v=9">
 </head>
 <body>
@@ -61,17 +61,19 @@
         <li>This is the <b>inch side</b>. Each small line is <b>1/8 in</b>: the longest line between numbers is 1/2, the next are 1/4 and 3/4.</li>
         <li>Read the tape underneath at the end of the metal tip: whole inches, then eighths. 8 in and 6 eighths = <b>8 3/4 in</b>.</li>
         <li>Sewing patterns use inches like this for chest, waist and wrist sizes.</li>
+        <li>Press <em>Show names</em> to see the name of each part of the tape (metal tip, inch side, eighth-inch mark…). The <em>Vocabulary test</em> in Test asks you to name them.</li>
       </ol>
     </details>
   </div>
 </main>
-<footer>V2 · Soft sewing tape, inch side. Level 10: to the nearest 1/8 in. The picture is not to scale; read the zoomed-in strip. The reading is never shown until you answer.</footer>
+<footer>V3 · Soft sewing tape, inch side. Level 10: to the nearest 1/8 in. The picture is not to scale; read the zoomed-in strip. The reading is never shown until you answer.</footer>
 <script>window.MLabToolSuffix = 'Level 10 · inches'; </script>
 <script src="../common/levels.js?v=5"></script>
 <script src="../common/session.js?v=6"></script>
 <script src="../common/testmode.js?v=2"></script>
 <script src="../common/liveread.js?v=2"></script>
 <script src="../common/results.js?v=2"></script>
+<script src="../common/vocab.js?v=1"></script>
 <script src="../common/lab.js?v=25"></script>
 <script>window.ML_LEVEL = '9-10';</script>
 <script>
@@ -82,6 +84,8 @@
 //  V2: the lower tape's marks run down to the edge the tip lies on
 //  (numbers moved to the top), so the tip's end touches the marks.
 //  Level 1: answer in cm to 0.1 cm (millimetre lines).
+//  V3: vocabulary. Show names (Practice) labels the tape, metal tip and marks;
+//  Vocabulary test in the Test row (common/vocab.js).
 //  Level 2 (ML_LEVEL = '9-10'): the inch side, to 1/8 in.
 // ==========================================================
 const HI = window.ML_LEVEL === '9-10';
@@ -196,12 +200,48 @@ function breakdown(it) {
   const c = Math.floor(it.key / 10), m = it.key % 10;
   return `The end of the metal tip is <span class="v">${m} mm</span> past the <span class="m">${c} cm</span> line → <b>${c} + ${(m / 10).toFixed(1)} = ${(it.key / 10).toFixed(1)} cm</b> around.`;
 }
+// V3: vocabulary (common/vocab.js): Show names in Practice, Vocabulary test in Test.
+// Before Wrap the tape only the loose tape and its metal tip are named; after, the close-up strip too.
+const BY = PY + 178;                                   // top of the tape band around the object (picture(): y0 + h/2 - 12)
+const LOOSE = it => ({ x: it.o.w / 2 + 60, y: PY + 60 });  // start of the loose tape (picture(), not wrapped)
+const RW = it => Math.floor(it.key / SC.sub);           // the whole unit at or before the reading
+const SX = (it, v) => (v - it.key / SC.sub) * SC.px;    // x of a tape value on the close-up strip (strip(): x)
+const wrapped = it => !it.loose;
+const VOCAB = {
+  parts: [
+    { name: 'Tape', syn: ['Soft tape', 'Tape measure', 'Flexible tape', 'Cloth tape'], def: 'The soft, bendy strip that wraps around round things like a wrist or a jar.',
+      at: it => it.loose ? { x: LOOSE(it).x + 110, y: LOOSE(it).y + 220 } : { x: (it.o.shape === 'pot' ? it.o.w * .88 : it.o.w) * .3, y: BY + 27 }, label: { dx: 110, dy: -40 } },
+    { name: 'Metal tip', syn: ['Metal end', 'Tip', 'End cap', 'Zero end', '0 end'], def: 'The small metal cap on the 0 end of the tape. It keeps the end from fraying, and its end is 0.',
+      at: it => it.loose ? LOOSE(it) : { x: -SC.tip * SC.px / 2, y: UT + 8 }, label: { dx: -140, dy: 40 } },
+    { name: 'Where the ends meet', syn: ['Meeting point', 'Overlap', 'Reading point'], def: 'The spot where the 0 end lies on top of the tape after one wrap. Read the tape here.',
+      when: wrapped, at: () => ({ x: 34, y: BY + 28 }), label: { dx: 120, dy: 20 } },
+    HI ? { name: 'Inch side', syn: ['Imperial side', 'Inch scale', 'Inch edge'], def: 'The side of the tape marked in inches, with eighth-inch lines between the numbers.',
+           when: wrapped, at: () => ({ x: SC.span * SC.px - 60, y: ST + 4 }), label: { dx: 30, dy: -60 } }
+       : { name: 'Centimetre side', syn: ['Metric side', 'cm side', 'Centimetre scale', 'Metric scale'], def: 'The side of the tape marked in centimetres, with millimetre lines between the numbers.',
+           when: wrapped, at: () => ({ x: SC.span * SC.px - 60, y: ST + 4 }), label: { dx: 30, dy: -60 } },
+    HI ? { name: 'Inch mark', syn: ['Whole-inch mark', 'Inch line', 'Numbered line'], def: 'The longest line, with a number beside it. It marks each whole inch.',
+           when: wrapped, at: it => ({ x: SX(it, RW(it) + 2), y: UT - 6 }), label: { dx: 10, dy: -175 } }
+       : { name: 'Centimetre mark', syn: ['cm mark', 'Centimetre line', 'Numbered line'], def: 'The longest line, with a number beside it. It marks each whole centimetre.',
+           when: wrapped, at: it => ({ x: SX(it, RW(it) + 2), y: UT - 6 }), label: { dx: 10, dy: -175 } },
+    HI ? { name: 'Half-inch mark', syn: ['1/2 inch mark', 'Half-inch line'], def: 'The longest line between two whole inches. It marks 1/2 inch.',
+           when: wrapped, at: it => ({ x: SX(it, RW(it) + 1.5), y: UT - 6 }), label: { dx: -70, dy: -150 } }
+       : { name: 'Half-centimetre mark', syn: ['5 mm mark', 'Half-centimetre line', '0.5 cm mark'], def: 'The middle line between two whole centimetres. It marks 5 mm (0.5 cm).',
+           when: wrapped, at: it => ({ x: SX(it, RW(it) + 1.5), y: UT - 6 }), label: { dx: -70, dy: -150 } },
+    HI ? { name: 'Eighth-inch mark', syn: ['1/8 inch mark', 'Eighth-inch line', 'Smallest mark'], def: 'The shortest line on the inch side. Each space is 1/8 inch.',
+           when: wrapped, at: it => ({ x: SX(it, RW(it) + 2.125), y: UT - 3 }), label: { dx: 90, dy: -150 } }
+       : { name: 'Millimetre mark', syn: ['mm mark', 'Millimetre line', 'Smallest mark'], def: 'The shortest line on the centimetre side. Each space is 1 mm (0.1 cm).',
+           when: wrapped, at: it => ({ x: SX(it, RW(it) + 2.3), y: UT - 3 }), label: { dx: 90, dy: -150 } },
+  ].concat(HI ? [{ name: 'Quarter-inch mark', syn: ['1/4 inch mark', 'Quarter-inch line'], def: 'The lines halfway between a whole inch and the 1/2 inch line. They mark 1/4 and 3/4 inch.',
+           when: wrapped, at: it => ({ x: SX(it, RW(it) + 2.75), y: UT - 4 }), label: { dx: 150, dy: -175 } }] : []),
+  extra: ['Hook', 'Case', 'Stud mark', 'Foot mark', 'Vernier scale', 'Meniscus', 'Thimble', 'Plunger', 'Spout', 'Balance pan'],
+  prep(it) { it.loose = false; },   // wrapped around the object
+};
 // buttons: Whole picture | Measurement (green), with Wrap the tape at the far left (like Line up at 0 on the ruler)
 const views = [
   { id: 'whole', label: 'Whole picture', short: 'Whole', home: true, box: () => [-SC.span * SC.px - 20, PY - 30, SC.span * SC.px + 20, UT + SH + 40] },
   { id: 'end', label: 'Measurement', short: 'Measure', cls: 'vMeasure', read: true, title: 'Zoom to where the ends meet', box: (it, n) => { const w = (n ? 144 : 240) * (HI ? 1.1 : 1); return [-w / 2, ST - 20, w / 2, UT + SH + 10]; } },
 ];
-MLab.start({ views, makeRound, draw, parse, hint, format, breakdown,
+MLab.start({ views, makeRound, draw, parse, hint, format, breakdown, vocab: VOCAB,
   align: true, alignFirst: true, alignLabel: 'Wrap the tape',
   onAlign(it) { if (it.loose) { it.loose = false; return 'Wrapped: the tape goes once around the middle and the 0 end lies on top. Now press Measurement and read where the ends meet.'; } return 'The tape is already wrapped around it.'; },
   mustAlign: it => it.loose ? 'First wrap the tape around it: press Wrap the tape (far left).' : '',

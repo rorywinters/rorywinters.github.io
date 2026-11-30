@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- MEASUREMENT LAB - MEASURING CUP - V2 (levels, glass cup + jug, fraction boxes) -->
+<!-- MEASUREMENT LAB - MEASURING CUP - V3 (levels, glass cup + jug, fraction boxes) -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<title>Measurement Lab — Measuring cup (V2)</title>
+<title>Measurement Lab — Measuring cup (V3)</title>
 <link rel="stylesheet" href="../common/lab.css?v=9">
 <style>
 /* big red "Answer in ..." so a change of unit can't be missed */
@@ -62,20 +62,24 @@
         <li><b>Millilitres:</b> numbers every 100 mL with a line halfway between, so one line is 50 mL. 300 mL + 1 line = <b>350 mL</b>.</li>
         <li><b>Cups:</b> the quarter lines (¼, ½, ¾) and third lines (⅓, ⅔) sit close together, so read the label beside the line. Use the answer boxes: the <b>big box</b> is the whole number of cups (leave it empty if it's less than 1 cup), the <b>top box</b> is the top of the fraction and the <b>bottom box</b> is the bottom. The cursor moves on by itself, so there is no slash or space to type. Use <b>lowest terms</b>.</li>
         <li><b>Ounces:</b> 1 cup = 8 fl oz ≈ 237 mL. Not every line has a number: work out what one line is worth (the gap between two numbers ÷ the spaces), then count lines up from the last number.</li>
+        <li>Press <em>Show names</em> to see the name of each part of the cup (spout, handle, metric scale, cup scale…). The <em>Vocabulary test</em> in Test asks you to name them.</li>
       </ol>
     </details>
   </div>
 </main>
-<footer>V2 · Two kinds of kitchen measuring cup with red printed markings: a straight-sided glass cup (1, 2 or 4 cups) and a 2-cup / 500 mL kitchen jug with sloped sides (its lines get closer together near the top). Level 7: METRIC side (50 mL lines). Level 10: CUPS side (fractions). Level 10+: OZ side. Level 10++: mL and cups mixed, the unit changes from question to question. 1 cup = 8 US fl oz = 236.6 mL. The reading is never shown until you answer.</footer>
+<footer>V3 · Two kinds of kitchen measuring cup with red printed markings: a straight-sided glass cup (1, 2 or 4 cups) and a 2-cup / 500 mL kitchen jug with sloped sides (its lines get closer together near the top). Level 7: METRIC side (50 mL lines). Level 10: CUPS side (fractions). Level 10+: OZ side. Level 10++: mL and cups mixed, the unit changes from question to question. 1 cup = 8 US fl oz = 236.6 mL. The reading is never shown until you answer.</footer>
 <script src="../common/levels.js?v=5"></script>
 <script src="../common/session.js?v=6"></script>
 <script src="../common/testmode.js?v=2"></script>
 <script src="../common/liveread.js?v=2"></script>
 <script src="../common/results.js?v=2"></script>
+<script src="../common/vocab.js?v=1"></script>
 <script src="../common/lab.js?v=25"></script>
 <script>
 // ==========================================================
-//  MEASUREMENT LAB - MEASURING CUP - V2 (levels)
+//  MEASUREMENT LAB - MEASURING CUP - V3 (levels, vocabulary)
+//  V3: vocabulary. Show names (Practice) labels the spout, handle, scales, lines;
+//  Vocabulary test in the Test row (common/vocab.js).
 //  V2: two kinds of cup, picked with the Cup buttons (?cup=glass|jug|both):
 //   - straight glass cup (1, 2 or 4 cups): straight sides, even lines;
 //   - kitchen jug (2 cups / 500 mL): sloped sides, so it is wider at the
@@ -307,6 +311,35 @@ const views = [
   { id: 'whole', label: 'Whole cup', short: 'Whole', home: true, box: it => { const c = it.cup, w = topHalfW(c); return [-w - 105, cupTop(c) - 25, w + 120, 40]; } },
   { id: 'eye', label: 'Eye level', short: 'Eye level', read: true, box: (it, n) => { const c = it.cup, y = Y(c, it.ml), w = c.wall(-y), h = n ? 150 : 200; return [-w - 92, y - h / 2, w + 20, y + h / 2]; } },
 ];
+// V3: vocabulary (common/vocab.js): Show names in Practice, Vocabulary test in Test.
+// Coordinates follow draw(), drawGlassBody() and drawJugBody().
+let lsSide = 1;                                         // Liquid surface: which side its name tag goes (set by its at())
+const capPos = c => { const y = Y(c, c.cap); return { y, x: c.wall(-y) - 5 }; };      // top printed line: the METRIC / CUPS headings sit above it
+const VOCAB = {
+  parts: [
+    { name: 'Spout', syn: ['Pouring lip', 'Lip', 'Pour spout'], def: 'The shaped edge at the top that lets you pour without spilling.',
+      at: it => { const c = it.cup, T = cupTop(c); return c.kind === 'jug' ? { x: -topHalfW(c) - 7 - 30, y: T - 6 } : { x: -c.w - 8 - 20, y: T - 4 }; }, label: { dx: -120, dy: 10 } },
+    { name: 'Handle', syn: ['Grip'], def: 'The loop on the side that you hold, so your hand stays off the cup.',
+      at: it => { const c = it.cup, T = cupTop(c);
+        if (c.kind === 'jug') { const yA = T + 50, yB = T + (-T) * .55, xA = c.wall(-yA) + 4, xB = c.wall(-yB) + 4; return { x: (xA + xB) / 2 + 85, y: (yA + yB) / 2 + 5 }; }
+        return { x: c.w + 77, y: T + 40 + ((-T) * .62 - 40) / 2 }; }, label: { dx: 50, dy: 60 } },
+    { name: 'Rim', syn: ['Top edge', 'Brim', 'Edge'], def: 'The top edge of the cup. Never fill past the top line, or it may spill.',
+      at: it => ({ x: topHalfW(it.cup) * .45, y: cupTop(it.cup) }), label: { dx: 10, dy: -40 } },
+    { name: 'Metric scale', syn: ['mL scale', 'Millilitre scale', 'METRIC side', 'Millilitre side'], def: 'The side marked in millilitres (mL). On this cup it is the left side.',
+      at: it => { const p = capPos(it.cup); return { x: -p.x + 74, y: p.y - 30 }; }, label: { dx: -170, dy: 45 } },
+    { name: 'Cup scale', syn: ['CUPS side', 'Cups scale', 'Cup side'], def: 'The side marked in cups and fractions of a cup (¼, ⅓, ½…).',
+      when: it => it.mode !== 'oz', at: it => { const p = capPos(it.cup); return { x: p.x, y: p.y - 30 }; }, label: { dx: 130, dy: 25 } },
+    { name: 'Ounce scale', syn: ['OZ side', 'Fluid ounce scale', 'fl oz scale', 'Ounce side'], def: 'The side marked in fluid ounces (fl oz). 8 fl oz = 1 cup.',
+      when: it => it.mode === 'oz', at: it => { const p = capPos(it.cup); return { x: p.x, y: p.y - 30 }; }, label: { dx: 130, dy: 25 } },
+    { name: 'Graduations', syn: ['Scale lines', 'Graduation marks', 'Markings', 'Lines', 'Scale'], def: 'The printed lines on the cup. Each line stands for an amount of liquid.',
+      at: it => { const c = it.cup, hp = c.h(c.mlNum + c.mlLine); return { x: -(c.wall(hp) - 5) + c.lenShort * .6, y: -hp }; }, label: { dx: -150, dy: -20 } },
+    { name: 'Liquid surface', syn: ['Surface', 'Top of the liquid', 'Liquid level', 'Meniscus', 'Water line'], def: 'The flat top of the liquid. Read the line it touches, with your eye at the same level.',
+      // pointed at on the side whose scale is NOT being read, so the dot sits on the surface, not on the printed line it touches
+      at: it => { const y = Y(it.cup, it.ml); lsSide = it.mode === 'ml' ? 1 : -1; return { x: lsSide * it.cup.wall(-y) * .5, y }; },
+      get label() { return { dx: 140 * lsSide, dy: 40 }; } },
+  ],
+  extra: ['Plunger', 'Barrel', 'Hook', 'Thimble', 'Vernier scale', 'Beam', 'Rider', 'Stopcock', 'Nozzle', 'Balance pan'],
+};
 // big red "Answer in ..." that flashes when the unit changes
 let lastMode = null;
 function onItem(it) {
@@ -329,7 +362,7 @@ function saveUrl() { try { history.replaceState(null, '', MLabLevels.query(LEVEL
 function setLevel(n) { LEVEL = n; lastMode = null; showLevel(); saveUrl(); API.newRound(); }
 function setCup(k) { CUPSEL = k; showLevel(); saveUrl(); API.newRound(); }
 showLevel();
-MLab.start({ views, makeRound, draw, parse, hint, format, breakdown, onItem,
+MLab.start({ views, makeRound, draw, parse, hint, format, breakdown, onItem, vocab: VOCAB,
   unit: it => UNIT[it.mode], inputmode: 'numeric', keys: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '/', '⌫'],
   fracEntry: it => it.mode === 'cup', fracOpts: { wholeMax: 1, numMax: 1, denMax: 1 },
   fmtHow: f => f === 'decimal' ? 'as a fraction (big box and fraction boxes), not a decimal' : 'as a decimal, not a fraction',

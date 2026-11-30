@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- MEASUREMENT LAB - BUILDING TAPE · FEET AND INCHES - V5 -->
+<!-- MEASUREMENT LAB - BUILDING TAPE · FEET AND INCHES - V6 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<title>Measurement Lab — Building tape · feet and inches (V5)</title>
+<title>Measurement Lab — Building tape · feet and inches (V6)</title>
 <link rel="stylesheet" href="../common/lab.css?v=9">
 </head>
 <body>
@@ -61,17 +61,19 @@
         <li>Find the last whole inch, then count <b>every sixteenth</b> line past it. Simplify: 8/16 = 1/2, 4/16 = 1/4, 2/16 = 1/8, 6/16 = 3/8.</li>
         <li>Turn the inches into feet and inches: 1 ft = 12 in. 75 7/16 in = 6 ft 3 7/16 in, written <b>6' 3 7/16"</b>. The red <b>F</b> marks help: 6F is at 72 in.</li>
         <li>You can type it as <b>6' 3 7/16</b> (feet, the ' key, then inches) or as total inches (75 7/16).</li>
+        <li>Press <em>Show names</em> to see the name of each part of the tape (hook, blade, case, stud mark…). The <em>Vocabulary test</em> in Test asks you to name them.</li>
       </ol>
     </details>
   </div>
 </main>
-<footer>V5 · Imperial construction tape (25 ft). Level 10+: to the nearest 1/16 in, pieces up to 15 ft, answer in feet and inches. The reading is never shown until you answer.</footer>
+<footer>V6 · Imperial construction tape (25 ft). Level 10+: to the nearest 1/16 in, pieces up to 15 ft, answer in feet and inches. The reading is never shown until you answer.</footer>
 <script>window.MLabToolSuffix = 'Level 10+ · feet and inches to 1/16 in'; </script>
 <script src="../common/levels.js?v=5"></script>
 <script src="../common/session.js?v=6"></script>
 <script src="../common/testmode.js?v=2"></script>
 <script src="../common/liveread.js?v=2"></script>
 <script src="../common/results.js?v=2"></script>
+<script src="../common/vocab.js?v=1"></script>
 <script src="../common/lab.js?v=25"></script>
 <script>window.ML_LEVEL = '9-10';</script>
 <script>
@@ -88,6 +90,8 @@
 //  waits until it is lined up. Views: Origin (yellow, the hook) | Whole
 //  tape | Measurement (green). Review draws a red "your answer" line.
 //  Level 1: answer in inches to the nearest 1/8 in.
+//  V6: vocabulary. Show names (Practice) labels the hook, blade, case, marks;
+//  Vocabulary test in the Test row (common/vocab.js).
 //  Level 2 (ML_LEVEL = '9-10'): to the nearest 1/16 in,
 //  longer pieces (up to 15 ft), answer in feet and inches.
 // ==========================================================
@@ -186,6 +190,31 @@ function breakdown(it) {
   return `The end is <span class="v">${e} eighths</span> past the <span class="m">${w} in</span> line → <b>${w} + ${e}/8 = ${H.fmtIn(it.key)} in</b>` +
     (ft ? ` (that's ${ft} ft ${H.fmtIn(it.key - ft * 192)} in, since 1 ft = 12 in).` : '.');
 }
+// V6: vocabulary (common/vocab.js): Show names in Practice, Vocabulary test in Test.
+// Parts are found on the tape whether the object is loose or lined up (the tape is drawn either way).
+const tapeEnd = it => (it.loose ? X(it.key) + it.loose.pull : X(it.key + (it.off || 0))) + 8 * P;   // where the case starts (same as drawTape)
+const VOCAB = {
+  parts: [
+    { name: 'Hook', syn: ['End hook', 'Hook end', 'Tang', 'Zero end'], def: 'The metal tab on the end of the tape. It catches the end of the board, and its inside face is 0.',
+      at: () => ({ x: -4, y: BOARD_T + 22 }), label: { dx: -40, dy: 70 } },
+    { name: 'Blade', syn: ['Tape', 'Steel tape', 'Tape blade', 'Ribbon'], def: 'The long, curved steel strip with the marks printed on it. It pulls out of the case.',
+      at: () => ({ x: 4.5 * P, y: BT + 8 }), label: { dx: -20, dy: -70 } },
+    { name: 'Case', syn: ['Housing', 'Body', 'Shell'], def: 'The hard box the blade rolls up into. A spring inside pulls the blade back in.',
+      at: it => ({ x: tapeEnd(it) + 1.8 * P, y: BT + 62 }), label: { dx: 30, dy: 70 } },
+    { name: 'Inch mark', syn: ['Whole-inch mark', 'Inch line', 'Numbered line'], def: 'The longest line, with a number beside it. It marks each whole inch.',
+      at: () => ({ x: 7 * P, y: BT + BH - 10 }), label: { dx: -40, dy: -135 } },
+    { name: 'Half-inch mark', syn: ['1/2 inch mark', 'Half-inch line'], def: 'The longest line between two whole inches. It marks 1/2 inch.',
+      at: () => ({ x: 9.5 * P, y: BT + BH - 8 }), label: { dx: 0, dy: -110 } },
+    { name: 'Sixteenth-inch mark', syn: ['1/16 inch mark', 'Sixteenth line', 'Smallest mark'], def: 'The shortest line on the tape. Each space is 1/16 inch.',
+      at: () => ({ x: X(10 * 16 + 3), y: BT + BH - 4 }), label: { dx: 40, dy: -90 } },
+    { name: 'Foot mark', syn: ['Foot line', 'F mark', 'Foot marker'], def: 'The red F number shows every 12 inches. 1F = 1 foot, 2F = 2 feet.',
+      at: () => ({ x: 12 * P + 17, y: BT + BH - 24 }), label: { dx: 30, dy: -110 } },
+    { name: 'Stud mark', syn: ['Stud marker', 'Red box', 'Stud spacing mark'], def: 'The red box every 16 inches. It shows where wall studs go when framing a wall.',
+      at: () => ({ x: 16 * P + 11, y: BT + 21 }), label: { dx: 40, dy: -90 } },
+  ],
+  extra: ['Thimble', 'Meniscus', 'Plunger', 'Vernier scale', 'Millimetre mark', 'Spout', 'Balance pan', 'Rider', 'Barrel', 'Pointer'],
+  prep(it) { it.loose = null; it.off = 0; },   // the object pushed up to the hook
+};
 // buttons left to right: Origin (the hook, yellow) | Whole tape | Measurement (green), like the ruler
 const looseEnd = (it, n) => { const w = (n ? 5 : 8) * P, x = it.loose.x + X(it.key), y = it.loose.y + it.o.h / 2; return [x - w / 2, y - w * .3, x + w / 2, y + w * .3]; };
 const views = [
@@ -194,7 +223,7 @@ const views = [
   { id: 'end', label: 'Measurement', short: 'Measure', cls: 'vMeasure', read: true, title: 'Zoom to where you read the length', box: (it, n) => { if (it.loose) return looseEnd(it, n);
       const x = X(it.key + (it.off || 0)), w = (n ? 3.2 : 5) * P; return [x - w / 2, BT - 20, x + w / 2, BOARD_T + 60]; } },
 ];
-MLab.start({ views, makeRound, draw, align: true, alignFirst: true,
+MLab.start({ views, makeRound, draw, align: true, alignFirst: true, vocab: VOCAB,
   onAlign(it) { if (it.loose) { it.loose = null; it.off = 0; return 'Pushed up to the hook: its left end is now on 0. Now press Measurement and read the other end.'; } return 'Already touching the hook, so it is on 0.'; },
   mustAlign: it => it.loose ? 'First put the object against the hook: press Line up at 0 (far left).' : '',
   onItem(it) { if (it.loose && it.state === 'todo') { const f = document.getElementById('feedback'); f.className = ''; f.textContent = 'The object is not at the tape yet. Press Line up at 0 (far left) to push it up to the hook.'; } },
