@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- V3: Show reading (0 points) beside the tool: the blade reading at the head face (or square / not square), live as the head slides; Next stays off once the round is over -->
 <!-- V2: question tabs (common/qtabs.js): "Questions 1 2 … 10" above the task, do them in any order; finished ones are read-only -->
 <!-- MEASUREMENT LAB - COMBINATION SQUARE - V1 -->
 <html lang="en">
@@ -6,8 +7,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<title>Measurement Lab — Combination square (V2)</title>
-<link rel="stylesheet" href="../common/lab.css?v=8">
+<title>Measurement Lab — Combination square (V3)</title>
+<link rel="stylesheet" href="../common/lab.css?v=10">
 <style>
 #head{cursor:ew-resize;outline:none}
 #stage.dragTool #head, #stage.dragTool .bladeG{cursor:grab}
@@ -125,7 +126,7 @@
     </details>
   </div>
 </main>
-<footer id="foot">V2 · Combination square, 12 in / 300 mm blade with a sliding head (90° and 45° faces, lock nut, level vial, scriber). Teach mode explains each use step by step. Test: Level 7 metric (1 mm, then 0.5 mm), Level 10 inch to 1/16 in, Level 10+ set the square and check corners. The reading is never shown until you answer.</footer>
+<footer id="foot">V3 · Combination square, 12 in / 300 mm blade with a sliding head (90° and 45° faces, lock nut, level vial, scriber). Teach mode explains each use step by step. Test: Level 7 metric (1 mm, then 0.5 mm), Level 10 inch to 1/16 in, Level 10+ set the square and check corners. The reading is never shown until you answer.</footer>
 <script src="../common/levels.js?v=5"></script>
 <script>
 // ---- level and session info (set before session.js loads) ----
@@ -145,8 +146,9 @@
 </script>
 <script src="../common/session.js?v=7"></script>
 <script src="../common/results.js?v=2"></script>
-<script src="../common/qtabs.js?v=1"></script>
+<script src="../common/qtabs.js?v=2"></script>
 <script src="../common/vocab.js?v=2"></script>
+<script src="../common/liveread.js?v=3"></script>
 <script>
 // ==========================================================
 //  MEASUREMENT LAB - COMBINATION SQUARE - V2
@@ -884,11 +886,12 @@ function itemScene(it) {
   if (it.kind === 'set') return sceneTool({ blade: it.blade, face: 'front' });
   return sceneCorner({ blade: 'in', face: 'front', mitre: it.mitre, ok: it.ok, err: it.err, pivotTop: it.pivotTop, mat: pick(['pine', 'oak']), label: it.mitre ? 'frame piece' : 'board' });
 }
+let LIVE = null;   // V3: Show reading (set up below, before the vocabulary)
 let reviewing = false;   // true while the results review is stepping through missed questions
 function newRound() { reviewing = false; const rv = document.getElementById('resReview'); if (rv) rv.remove(); R.items = makeRound(); R.idx = 0; $('summary').classList.add('hidden'); fillSelect(); loadItem(0); }
 function fillSelect() {
   const sel = $('objectSel'); sel.replaceChildren();
-  R.items.forEach((it, i) => { const o = document.createElement('option'); o.value = i; o.textContent = `${i + 1}. ${it.name}${it.hinted ? ' (hint)' : it.state === 'todo' ? '' : it.points > 0 ? ' ✓' : ' ✗'}`; sel.append(o); });
+  R.items.forEach((it, i) => { const o = document.createElement('option'); o.value = i; o.textContent = `${i + 1}. ${it.name}${it.hinted ? ' (hint)' : it.shown ? ' (reading shown)' : it.state === 'todo' ? '' : it.points > 0 ? ' ✓' : ' ✗'}`; sel.append(o); });
   sel.value = R.idx;
   $('scoreChip').textContent = `Score ${R.items.reduce((s, it) => s + it.points, 0)} / ${R.items.length}`;
 }
@@ -923,9 +926,10 @@ function loadItem(i) {
   $('answer').placeholder = 'Reading';
   setFeedback('', '');
   $('check').classList.toggle('hidden', it.kind === 'corner');
-  $('check').disabled = done; $('next').disabled = !done;
+  $('check').disabled = done; $('next').disabled = !done || !R.items.some(x => x.state === 'todo');   // V3: round over = Next stays off
   document.querySelectorAll('[data-yn]').forEach(b => { b.disabled = done; });
   if (done || it.hinted) showBreakdown(it); else $('breakdown').classList.add('hidden');
+  if (window.MLabLive) MLabLive.mark(LIVE, it);   // V3: Show reading on = this question scores 0
   hintState(it); fillSelect();
   preset('whole');          // every question opens zoomed out
   if (!done) setTimeout(() => { try { focusAnswer(); } catch (e) {} }, 0);
@@ -1005,15 +1009,15 @@ function check() {
     const how = p.fmt === 'lowest' ? 'with the fraction in lowest terms' : p.fmt === 'improper' ? 'as a mixed number: whole inches in the big box and a fraction smaller than 1' : 'as a fraction (big box and fraction boxes), not a decimal';
     if (!it.fmtWarned) { it.fmtWarned = true; return setFeedback(`Right value, wrong format. Write it ${how}. Try again.`, 'bad'); }
     it.wrongRaw = ansText(it, p);   // kept for the review
-    it.tries++; it.points = it.hinted ? 0 : .5; it.state = 'done';
+    it.tries++; it.points = (it.hinted || it.shown) ? 0 : .5; it.state = 'done';
     setFeedback(`Right value, but still not in the right format: ½ point. Written correctly: ${fmtC(it.blade, it.du)}.`, 'bad');
     return finish(it);
   }
   it.lastRaw = p.raw; it.lastKey = p.key; it.tries++;
-  if (p.key !== it.du || it.hinted) it.wrongRaw = ansText(it, p);   // kept for the review
+  if (p.key !== it.du || it.hinted || it.shown) it.wrongRaw = ansText(it, p);   // kept for the review
   if (p.key === it.du) {
-    it.points = it.hinted ? 0 : it.tries === 1 ? 1 : .5; it.state = 'done';
-    setFeedback(it.hinted ? `✓ Correct — ${fmtC(it.blade, it.du)} (hint used: 0 points).` : it.tries === 1 ? `✓ Correct — ${fmtC(it.blade, it.du)}.` : `✓ Correct on the second try — ${fmtC(it.blade, it.du)} (½ point).`, 'good');
+    it.points = (it.hinted || it.shown) ? 0 : it.tries === 1 ? 1 : .5; it.state = 'done';
+    setFeedback(it.hinted ? `✓ Correct — ${fmtC(it.blade, it.du)} (hint used: 0 points).` : it.shown ? `✓ Correct — ${fmtC(it.blade, it.du)} (reading shown: 0 points).` : it.tries === 1 ? `✓ Correct — ${fmtC(it.blade, it.du)}.` : `✓ Correct on the second try — ${fmtC(it.blade, it.du)} (½ point).`, 'good');
     finish(it);
   } else if (it.tries === 1) setFeedback('Not quite. ' + hintFor(it, p.key) + ' Try once more.', 'bad');
   else { it.points = 0; it.state = 'done'; setFeedback(`Not quite — the reading is ${fmtC(it.blade, it.du)}.`, 'bad'); finish(it); }
@@ -1022,10 +1026,10 @@ function checkSet(it) {
   if (!S.locked) return setFeedback('Lock the head first (press Unlocked so it says Locked) so your setting cannot slip, then press Check.', 'bad');
   if (it.tries && S.du === it.lastKey) return setFeedback('The head has not moved since your last check. Slide it, lock it, then press Check.', 'bad');
   it.lastKey = S.du; it.tries++;
-  if (S.du !== it.du || it.hinted) it.wrongRaw = 'set to ' + fmtC(it.blade, S.du);   // kept for the review
+  if (S.du !== it.du || it.hinted || it.shown) it.wrongRaw = 'set to ' + fmtC(it.blade, S.du);   // kept for the review
   if (S.du === it.du) {
-    it.points = it.hinted ? 0 : it.tries === 1 ? 1 : .5; it.state = 'done';
-    setFeedback(it.hinted ? `✓ Set correctly — ${fmtC(it.blade, it.du)} (hint used: 0 points).` : it.tries === 1 ? `✓ Set correctly — ${fmtC(it.blade, it.du)}.` : `✓ Set correctly on the second try — ${fmtC(it.blade, it.du)} (½ point).`, 'good');
+    it.points = (it.hinted || it.shown) ? 0 : it.tries === 1 ? 1 : .5; it.state = 'done';
+    setFeedback(it.hinted ? `✓ Set correctly — ${fmtC(it.blade, it.du)} (hint used: 0 points).` : it.shown ? `✓ Set correctly — ${fmtC(it.blade, it.du)} (reading shown: 0 points).` : it.tries === 1 ? `✓ Set correctly — ${fmtC(it.blade, it.du)}.` : `✓ Set correctly on the second try — ${fmtC(it.blade, it.du)} (½ point).`, 'good');
     return finish(it);
   }
   if (it.tries === 1) {
@@ -1042,15 +1046,15 @@ function checkSet(it) {
 function answerYN(v) {
   const it = cur(); if (it.state !== 'todo' || it.kind !== 'corner') return;
   const right = (v === 'yes') === it.ok;
-  it.tries = 1; it.state = 'done'; it.points = right && !it.hinted ? 1 : 0;
-  if (!right || it.hinted) it.wrongRaw = v === 'yes' ? 'Yes' : 'No';   // kept for the review
+  it.tries = 1; it.state = 'done'; it.points = right && !it.hinted && !it.shown ? 1 : 0;
+  if (!right || it.hinted || it.shown) it.wrongRaw = v === 'yes' ? 'Yes' : 'No';   // kept for the review
   const what = it.mitre ? 'a true 45°' : 'square';
-  setFeedback(right ? (it.hinted ? `✓ Correct — it is ${it.ok ? '' : 'not '}${what} (hint used: 0 points).` : `✓ Correct — it is ${it.ok ? '' : 'not '}${what}.`) : `Not quite — it is ${it.ok ? '' : 'not '}${what}. ${it.ok ? 'The blade edge touches the cut all the way along.' : 'Look at both ends of the cut (Far end / Near end views): there is a thin wedge of light between the blade edge and the cut.'}`, right ? 'good' : 'bad');
+  setFeedback(right ? (it.hinted || it.shown ? `✓ Correct — it is ${it.ok ? '' : 'not '}${what} (${it.hinted ? 'hint used' : 'reading shown'}: 0 points).` : `✓ Correct — it is ${it.ok ? '' : 'not '}${what}.`) : `Not quite — it is ${it.ok ? '' : 'not '}${what}. ${it.ok ? 'The blade edge touches the cut all the way along.' : 'Look at both ends of the cut (Far end / Near end views): there is a thin wedge of light between the blade edge and the cut.'}`, right ? 'good' : 'bad');
   finish(it);
 }
 document.querySelectorAll('[data-yn]').forEach(b => b.onclick = () => answerYN(b.dataset.yn));
 function finish(it) {
-  $('check').disabled = true; $('next').disabled = false; document.querySelectorAll('[data-yn]').forEach(b => { b.disabled = true; });
+  $('check').disabled = true; $('next').disabled = !R.items.some(x => x.state === 'todo'); document.querySelectorAll('[data-yn]').forEach(b => { b.disabled = true; });
   if (it.kind === 'set') { S.movable = false; S.du = it.du; it.cur = it.du; setLocked(true); }
   if (it.kind === 'corner') it.sc.showGap(true); else S.hl = { edge: it.edge, c: it.du, target: it.kind === 'set' };
   applyD(); showBreakdown(it); hintState(it); fillSelect(); showStatus();
@@ -1085,7 +1089,7 @@ $('hintBtn').onclick = () => {
   setFeedback('Hint: here is how to do it. You can still answer, but this question now scores 0.', '');
 };
 function showSummary() {
-  const score = R.items.reduce((s, it) => s + it.points, 0), nh = R.items.filter(x => x.hinted).length;
+  const score = R.items.reduce((s, it) => s + it.points, 0), nh = R.items.filter(x => x.hinted || x.shown).length;
   if (window.MLabResults) {   // big results banner + review of the missed questions (common/results.js)
     const isTest = window.MLabRoundTag === 'Test';
     MLabResults({ summary: $('summary'), items: R.items, title: isTest ? 'Test' : 'Practice round',
@@ -1213,6 +1217,19 @@ window.__CSQ = { S, R, T, TOPICS, setMode, setLevel, loadItem, check, answerYN, 
 //  so the tags follow the head and the scene's rotation. Tag offsets are given for
 //  the square lying blade-on-top (theta 0) and turned with the scene.
 // ======================================================================
+// V3: Show reading (common/liveread.js): the live reading box beside the tool, the same as the other tools.
+// It shows the blade reading at the head's 90° face right now (in the blade's units) and follows the head as it slides.
+// Corner questions show what the square shows: square / not square (or 45°). Any question worked on while it is on
+// scores 0 (it.shown), like a hint. Works in Practice and Test; hidden in Teach (Teach has its own readout).
+function liveText() {
+  const it = cur(), sc = S.scene; if (!it || !sc) return null;
+  if (it.kind === 'corner') return { big: it.mitre ? (it.ok ? 'True 45°' : 'Not 45°') : (it.ok ? 'Square (90°)' : 'Not square') };
+  return { big: fmtC(sc.blade, S.du) };
+}
+LIVE = window.MLabLive ? MLabLive({ stage: svg, after: $('hintBtn'), read: liveText, apparatus: () => S.tool && S.tool.toolG,
+  anchor: () => { const it = cur(), sc = S.scene; if (!it || !sc || it.kind === 'corner' || !S.tool) return null;
+    const d = S.du * BASE[sc.blade], p = toWorld(sc, d, d - 1.7 * K, 1.6 * K); return { x: p[0], y: p[1] }; },   // off the tool: beside the 90° face, on the blade-end side
+  onTurnOn() { if (S.mode === 'test' && MLabLive.mark(LIVE, cur())) { fillSelect(); setFeedback('Reading shown: this question now scores 0. Turn Show reading off before the next question to earn points.', ''); } } }) : null;
 let V = null, vocChoice = 'read';
 const VKEY = 'mlab-test-' + location.pathname;
 try { vocChoice = localStorage.getItem(VKEY) === 'vocab' ? 'vocab' : 'read'; } catch (e) {}
@@ -1266,7 +1283,7 @@ function vocHome() {   // zoomed on the head and part of the blade, so the small
 }
 if (window.MLabVocab) {
   V = MLabVocab({ stage: svg, world, parts: VOCAB.parts, extra: VOCAB.extra,
-    item: () => S, after: $('hintBtn'),
+    item: () => S, after: $('showRead') || $('hintBtn'),
     hide: () => [document.querySelector('#testCard .answer'), $('keypad'), $('breakdown'), $('objectSel'), $('levelGroup'), $('headGroup'), $('tiltGroup')],
     panelBefore: document.querySelector('#testCard .answer'), summary: $('summary'), scoreChip: $('scoreChip'),
     fresh: () => {}, show: vocShow, home: vocHome });

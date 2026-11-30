@@ -1,11 +1,12 @@
 <!doctype html>
+<!-- V4: Show reading (0 points) beside the square: the angle (or COMMON pitch) it shows, live as it turns; Next stays off once the round is over; top bar stays on one row on wide screens -->
 <!-- V3: question tabs (common/qtabs.js): "Questions 1 2 … 10" above the task, do them in any order; finished ones are read-only -->
 <!-- MEASUREMENT LAB - SPEED SQUARE - V2 · V2: vocabulary (Show names in Practice, Vocabulary test under Test) -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Measurement Lab — Speed square (V3)</title>
+<title>Measurement Lab — Speed square (V4)</title>
 <style>
 :root{--ink:#14232f;--muted:#5a6b78;--line:#d3dde5;--bg:#eef3f7;--accent:#0f6aa6;--good:#13784a;--bad:#a2421a;
   font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
@@ -101,6 +102,14 @@ footer{font-size:.78rem;color:var(--muted);padding:0 12px 10px;max-width:1400px;
   #teachCard{font-size:.95rem}
 }
 @media (max-height:480px) and (min-width:641px){ .stagewrap{height:62vh} }
+/* V10: wide screens (900 px and up, e.g. 1280–1440) keep the top bar on one row: the menus shrink
+   instead of pushing the Score chip onto a second row. Phones still wrap (rules above). */
+@media (min-width:900px){
+  .top{flex-wrap:nowrap}
+  .top>*{flex-shrink:0}
+  .top select{flex:0 1 auto;min-width:7em;max-width:22em;text-overflow:ellipsis}
+  .top .spacer{flex:1 1 0;min-width:0}
+}
 </style>
 </head>
 <body>
@@ -213,7 +222,7 @@ footer{font-size:.78rem;color:var(--muted);padding:0 12px 10px;max-width:1400px;
     </div>
   </details>
 </main>
-<footer id="foot">V3 · Speed square (7-inch rafter square). Level 10: read and mark angles 0–90°. Level 10+: roof pitch on the COMMON row, pitch ↔ degrees. Original drawing. Nothing is sent anywhere.</footer>
+<footer id="foot">V4 · Speed square (7-inch rafter square). Level 10: read and mark angles 0–90°. Level 10+: roof pitch on the COMMON row, pitch ↔ degrees. Original drawing. Nothing is sent anywhere.</footer>
 <script src="../common/levels.js?v=5"></script>
 <script>
 // ---- level + mode from the link (works before levels.js knows this tool) ----
@@ -232,8 +241,9 @@ footer{font-size:.78rem;color:var(--muted);padding:0 12px 10px;max-width:1400px;
 </script>
 <script src="../common/session.js?v=7"></script>
 <script src="../common/results.js?v=2"></script>
-<script src="../common/qtabs.js?v=1"></script>
+<script src="../common/qtabs.js?v=2"></script>
 <script src="../common/vocab.js?v=2"></script>
+<script src="../common/liveread.js?v=3"></script>
 <script>
 // ==========================================================
 //  MEASUREMENT LAB - SPEED SQUARE - V2
@@ -267,6 +277,7 @@ const onRay = (deg, w) => { const c=Math.cos(deg*D2R), s=Math.sin(deg*D2R), t=w/
 
 const svg = $('stage');
 var V = null;   // V2: vocabulary (set up near the end)
+var LIVE = null;   // V4: Show reading (set up near the end)
 const S = { theta: 0, px: 0, locked: false, revealed: false, edgeLine: true, mode: window.SQ_MODE };
 
 // ---------- defs ----------
@@ -565,7 +576,7 @@ function fillSelect(){
   const sel=$('objectSel'); sel.replaceChildren();
   const nm = {read:'Read an angle', line:'Measure a line', mark:'Mark an angle', common:'Read a pitch', p2d:'Pitch → degrees', d2p:'Degrees → pitch'};
   R.items.forEach((it,i)=>{const o=document.createElement('option');o.value=i;
-    o.textContent=`${i+1}. ${nm[it.type]}${it.hinted?' (hint)':it.state==='todo'?'':it.points>0?' ✓':' ✗'}`;sel.append(o)});
+    o.textContent=`${i+1}. ${nm[it.type]}${it.hinted?' (hint)':it.shown?' (reading shown)':it.state==='todo'?'':it.points>0?' ✓':' ✗'}`;sel.append(o)});
   sel.value = R.idx;
   $('scoreChip').textContent = `Score ${R.items.reduce((s,it)=>s+it.points,0)} / ${R.items.length}`;
 }
@@ -586,10 +597,11 @@ function loadItem(i){
   $('unitLbl').textContent = (it.type==='common'||it.type==='d2p') ? 'in 12' : '°';
   $('answerLbl').textContent = (it.type==='common'||it.type==='d2p') ? 'Pitch: the rise in inches per 12 inches of run' : 'Angle in degrees';
   $('answer').value=''; setFeedback('', '');
-  $('check').disabled = it.state!=='todo'; $('next').disabled = it.state==='todo';
+  $('check').disabled = it.state!=='todo'; $('next').disabled = it.state==='todo' || !R.items.some(x=>x.state==='todo');   // V4: round over = Next stays off
   if (it.state==='todo') setTimeout(()=>{ try{ (typing ? $('answer') : sq).focus({preventScroll:true}); }catch(e){} },0);
   if (it.state==='todo' && !it.hinted) $('breakdown').classList.add('hidden'); else showBreakdown(it);
   if (S.revealed) markTargets(it);
+  if (window.MLabLive) MLabLive.mark(LIVE, it);   // V4: Show reading on = this question scores 0
   hintState(it); fillSelect(); preset('whole');
 }
 function setFeedback(msg, cls){ const f=$('feedback'); f.textContent=msg; f.className=cls; }
@@ -616,12 +628,12 @@ function check(){
     else if (it.type==='p2d') ok = Math.abs(a - it.target) <= 0.6;
     else ok = Math.abs(a - it.target) < 0.5;
   }
-  if (!ok || it.hinted) it.wrongRaw = it.type==='mark' ? S.theta.toFixed(1) + '°' : pitch ? it.lastRaw.replace(/\s*(\/|:|in|on)\s*12$/i, '') + ' in 12' : it.lastRaw.replace(/\s*(°|deg(rees)?)$/i, '') + '°';   // kept for the review
+  if (!ok || it.hinted || it.shown) it.wrongRaw = it.type==='mark' ? S.theta.toFixed(1) + '°' : pitch ? it.lastRaw.replace(/\s*(\/|:|in|on)\s*12$/i, '') + ' in 12' : it.lastRaw.replace(/\s*(°|deg(rees)?)$/i, '') + '°';   // kept for the review
   it.tries++;
   if (ok) {
-    it.points = it.hinted ? 0 : it.tries===1 ? 1 : 0.5; it.state='done';
+    it.points = (it.hinted || it.shown) ? 0 : it.tries===1 ? 1 : 0.5; it.state='done';
     if (it.type==='mark') { setTheta(it.target); markRuler(); }
-    setFeedback(it.hinted ? '✓ Correct (hint used: 0 points).' : it.tries===1 ? '✓ Correct.' : '✓ Correct on the second try (½ point).', 'good');
+    setFeedback(it.hinted ? '✓ Correct (hint used: 0 points).' : it.shown ? '✓ Correct (reading shown: 0 points).' : it.tries===1 ? '✓ Correct.' : '✓ Correct on the second try (½ point).', 'good');
     finishItem(it);
   } else if (it.tries===1) {
     setFeedback('Not quite. ' + hintFor(it, a) + ' Try once more.', 'bad');
@@ -667,7 +679,7 @@ function markTargets(it){
 }
 function finishItem(it){
   S.revealed = true; S.locked = false; sq.classList.remove('locked'); document.querySelectorAll('[data-turn],#lipBtn').forEach(b => b.disabled = false);
-  $('check').disabled = true; $('next').disabled = false;
+  $('check').disabled = true; $('next').disabled = !R.items.some(x=>x.state==='todo');   // V4: last one done = no Next under the results
   setTimeout(() => hintState(it)); showBreakdown(it); markTargets(it); fillSelect();
   if (R.items.every(x=>x.state!=='todo')) showSummary();
 }
@@ -689,7 +701,7 @@ function showBreakdown(it){
   $('showMe').onclick = () => { S.locked=false; animateTo(it.target, 700, () => preset((it.type==='common'||it.type==='d2p'||it.type==='p2d') ? 'rows' : 'deg')); };
 }
 function showSummary(){
-  const score = R.items.reduce((s,it)=>s+it.points,0), nh = R.items.filter(x=>x.hinted).length;
+  const score = R.items.reduce((s,it)=>s+it.points,0), nh = R.items.filter(x=>x.hinted || x.shown).length;
   const nm = {read:'read an angle', line:'measure a line', mark:'mark an angle', common:'read a pitch', p2d:'pitch → degrees', d2p:'degrees → pitch'};
   R.items.forEach(it => { if (!it.name) it.name = nm[it.type]; });   // the review names each question
   if (window.MLabResults) {   // big results banner + review of the missed questions (common/results.js)
@@ -707,7 +719,7 @@ function showSummary(){
     $('again').onclick = newRound;
   }
   if (window.MLabSession) MLabSession.roundDone(R.items, $('summary'));
-  const N = window.MLabNext, anyHint = R.items.some(x=>x.hinted);
+  const N = window.MLabNext, anyHint = R.items.some(x=>x.hinted || x.shown);
   if (N && !$('summary').querySelector('.nextLevel')) { const b = document.createElement(score>=8 && !anyHint ? 'button' : 'span'); b.className='nextLevel';
     if (score>=8 && !anyHint) { b.textContent = N.label; b.style.cssText='background:#16a34a;border-color:#15803d;color:#fff;font-weight:700;margin-left:6px'; b.onclick=()=>{location.href=N.url+'&mode=test';}; }
     else b.textContent = ' Score 8 or more with no hints to unlock the next level.';
@@ -974,9 +986,20 @@ function vocShow() {   // the vocabulary test: the square turned a little, nothi
   const q = V && V.isTest() && V._q(); preset(q && /Degree|Common|Hip/.test(q.part) ? 'rows' : 'whole'); return S;
 }
 const modeGroup = document.querySelector('[data-mode="teach"]').parentElement;
+// V4: Show reading (common/liveread.js): the live reading box beside the square, the same as the other tools.
+// It shows what the square reads right now at the board edge: degrees, or the COMMON pitch (rise in 12) on pitch questions.
+// Any question worked on while it is on scores 0 (it.shown), like a hint. Works in Practice and Test.
+function liveText(){
+  const it = cur(), pitch = it && (it.type==='common' || it.type==='d2p');
+  if (pitch) { const r = 12*Math.tan(S.theta*D2R), n = Math.round(r); return { big: (Math.abs(r-n) < 0.08 ? n : r.toFixed(1)) + ' in 12' }; }
+  const h = Math.round(S.theta*2)/2; return { big: (h % 1 ? h.toFixed(1) : String(h)) + '°' };
+}
+LIVE = window.MLabLive ? MLabLive({ stage: svg, after: $('hintBtn'), read: liveText, apparatus: () => sq,
+  anchor: () => ({ x: (crossAt(S7) + 0.9)*K, y: 0.35*K }),   // on the board, just past where the board edge leaves the long edge
+  onTurnOn(){ if (S.mode==='test' && MLabLive.mark(LIVE, cur())) { fillSelect(); setFeedback('Reading shown: this question now scores 0. Turn Show reading off before the next question to earn points.', ''); } } }) : null;
 if (window.MLabVocab) {
   V = MLabVocab({ stage: svg, world, parts: VOCAB.parts, extra: VOCAB.extra,
-    item: () => S, after: $('hintBtn'),
+    item: () => S, after: $('showRead') || $('hintBtn'),
     hide: () => [document.querySelector('#testCard .answer'), $('keypad'), $('breakdown'), $('objectSel'), document.querySelector('[data-level]').parentElement, document.querySelector('[aria-label="Turn the square"]')],
     panelBefore: document.querySelector('#testCard .answer'), summary: $('summary'), scoreChip: $('scoreChip'),
     fresh: () => {}, show: vocShow, home: () => preset('whole') });

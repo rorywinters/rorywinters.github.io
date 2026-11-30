@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- V7: Next stays off once the round is over (lab.js V19); top bar stays on one row on wide screens (lab.css V10); question tabs keep the view still (qtabs.js V2) -->
 <!-- V6: question tabs (common/qtabs.js): "Questions 1 2 … 10" above the task, do them in any order; finished ones are read-only -->
 <!-- MEASUREMENT LAB - TRIPLE BEAM BALANCE - V5 (vocabulary: Show names + Vocabulary test) -->
 <html lang="en">
@@ -6,8 +7,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<title>Measurement Lab — Triple beam balance (V6)</title>
-<link rel="stylesheet" href="../common/lab.css?v=9">
+<title>Measurement Lab — Triple beam balance (V7)</title>
+<link rel="stylesheet" href="../common/lab.css?v=10">
 <style>
 .riders{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .riders .group button{min-width:44px;font-weight:700}
@@ -90,15 +91,15 @@ body:has(#vocabPanel) #riders{display:none}   /* V5: the rider buttons are not n
     </details>
   </div>
 </main>
-<footer>V6 · Level 7: 0–610 g on the beams. Level 9: heavier objects up to 2610 g, using the hang-on weights (1000 g, 1000 g, 500 g) like a 2610 g school balance. · Triple beam balance, 0–610 g (500 g + 100 g + 10 g beams). Balance it, then read to 0.1 g. The reading is never shown until you answer.</footer>
+<footer>V7 · Level 7: 0–610 g on the beams. Level 9: heavier objects up to 2610 g, using the hang-on weights (1000 g, 1000 g, 500 g) like a 2610 g school balance. · Triple beam balance, 0–610 g (500 g + 100 g + 10 g beams). Balance it, then read to 0.1 g. The reading is never shown until you answer.</footer>
 <script src="../common/levels.js?v=5"></script>
 <script src="../common/session.js?v=7"></script>
 <script src="../common/testmode.js?v=2"></script>
-<script src="../common/liveread.js?v=2"></script>
+<script src="../common/liveread.js?v=3"></script>
 <script src="../common/results.js?v=2"></script>
 <script src="../common/vocab.js?v=2"></script>
-<script src="../common/qtabs.js?v=1"></script>
-<script src="../common/lab.js?v=26"></script>
+<script src="../common/qtabs.js?v=2"></script>
+<script src="../common/lab.js?v=27"></script>
 <script>window.ML_LEVEL = '7-8';</script>
 <script>
 // ==========================================================

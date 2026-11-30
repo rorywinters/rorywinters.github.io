@@ -1,5 +1,7 @@
 // ==========================================================
-//  MEASUREMENT LAB - shared practice engine - V18
+//  MEASUREMENT LAB - shared practice engine - V19
+//  V19: once every question is done, Next stays off (greyed) under the results banner; the
+//  question tabs still open any question for review.
 //  V18: question tabs (common/qtabs.js, load it before lab.js): "Questions 1 2 … 10" above the
 //  task line, any order. A finished question opens read-only ("Done: 1 point…"); Next goes to the
 //  next unfinished one; the round ends when all are done. The objectSel drop-down is kept, hidden.
@@ -319,7 +321,7 @@ function start(T) {
     if (FE) { FE.show(!!T.fracEntry(it)); FE.boxes.forEach(b => { b.readOnly = it.state !== 'todo'; }); }
     $('answer').readOnly = it.state !== 'todo';
     if (T.onItem) T.onItem(it, i);
-    $('check').disabled = it.state !== 'todo'; $('next').disabled = it.state === 'todo';
+    $('check').disabled = it.state !== 'todo'; $('next').disabled = it.state === 'todo' || !R.items.some(x => x.state === 'todo');   // V19: round over = Next stays off (review with the question tabs)
     if (it.state === 'todo' && !it.hinted) $('breakdown').classList.add('hidden'); else showBreakdown(it);
     hintState(it);
     if (window.MLabLive) MLabLive.mark(LIVE, it);   // Show reading on = this object scores 0
@@ -429,7 +431,7 @@ function start(T) {
   function finish(it) {
     hintState(it);
     if (T.align) { it.off = 0; it.loose = null; }   // answer shown with the object on 0
-    S.revealed = true; $('check').disabled = true; $('next').disabled = false;
+    S.revealed = true; $('check').disabled = true; $('next').disabled = !R.items.some(x => x.state === 'todo');   // V19: last one done = no Next under the results
     redraw(); showBreakdown(it); fillSelect(); hintState(it);
     if (R.items.every(x => x.state !== 'todo')) showSummary();
   }

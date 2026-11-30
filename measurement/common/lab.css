@@ -1,4 +1,4 @@
-/* Measurement Lab shared styles (V1, grade 7–8 tools). Copied from the V6 caliper so every tool looks the same. */
+/* Measurement Lab shared styles (V10: one-row top bar on wide screens; V1, grade 7–8 tools). Copied from the V6 caliper so every tool looks the same. */
 
 :root{--ink:#14232f;--muted:#5a6b78;--line:#d3dde5;--bg:#eef3f7;--accent:#0f6aa6;--good:#13784a;--bad:#a2421a;
   font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
@@ -113,3 +113,12 @@ button.vOrigin:hover{background:#fcd34d}
 button.vMeasure{background:#bbf7d0;border-color:#16a34a;color:#14532d;font-weight:700}
 button.vMeasure:hover{background:#86efac}
 button.vOrigin[aria-pressed=true],button.vMeasure[aria-pressed=true]{box-shadow:inset 0 0 0 2px currentColor}
+
+/* V10: wide screens (900 px and up, e.g. 1280–1440) keep the top bar on one row: the menus shrink
+   instead of pushing the Score chip onto a second row. Phones still wrap (rules above). */
+@media (min-width:900px){
+  .top{flex-wrap:nowrap}
+  .top>*{flex-shrink:0}
+  .top select{flex:0 1 auto;min-width:7em;max-width:22em;text-overflow:ellipsis}
+  .top .spacer{flex:1 1 0;min-width:0}
+}

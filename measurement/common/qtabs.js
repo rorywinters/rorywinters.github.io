@@ -1,5 +1,7 @@
 // ==========================================================
-//  MEASUREMENT LAB / MATH LAB - QUESTION TABS - V1
+//  MEASUREMENT LAB / MATH LAB - QUESTION TABS - V2
+//  V2: clicking a question keeps the page where it is, so the picture never jumps
+//  partly off the top of the screen (focus or a taller answer row could scroll it).
 //  Rory's ask: a row "QUESTIONS 1 2 3 … 10" above the task line, so a
 //  student can see every question in the round and do them in any order.
 //  Same look and behaviour as the area & volume page (V10/V11):
@@ -87,7 +89,11 @@ function attach(o) {
       o.feedback.className = it.points ? 'good' : 'bad';
     }
   }
-  box.addEventListener('click', e => { const b = e.target.closest('button[data-q]'); if (!b || !box.contains(b)) return; go(+b.dataset.q); paint(); });
+  box.addEventListener('click', e => { const b = e.target.closest('button[data-q]'); if (!b || !box.contains(b)) return;
+    const x0 = window.scrollX, y0 = window.scrollY;
+    go(+b.dataset.q); paint();
+    const keep = () => { if (Math.abs(window.scrollY - y0) > 1) window.scrollTo(x0, y0); };   // V2: the view stays put
+    keep(); requestAnimationFrame(keep); setTimeout(keep, 80); });
   // repaint after anything that may change a question (Check, Hint, Next, Enter, a choice) without each page calling paint()
   let queued = false;
   const later = () => { if (queued) return; queued = true; setTimeout(() => { queued = false; paint(); }, 0); };

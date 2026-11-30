@@ -1,5 +1,7 @@
 // ==========================================================
-//  MEASUREMENT LAB - LIVE READING ("Show reading") - V2
+//  MEASUREMENT LAB - LIVE READING ("Show reading") - V3
+//  V3: optional apparatus: () => element (the tool's own group), so the box goes beside the tool itself
+//  when the picture also holds a big board or bench (speed square, combination square).
 //  V2: just the reading (no small line under it); the box sits beside the apparatus when there is room, so it never covers it.
 //  Teaching help for every tool. A "Show reading (0 points)" button
 //  sits next to Hint. When it is on, a box on the tool shows the
@@ -14,6 +16,7 @@
 //         anchor: () => ({ x, y }) | null,      // a point in the svg's own coordinates
 //         offSide: 'left',                     // optional: zoomed in past the anchor -> bottom-left corner
 //         onTurnOn: () => {} });                // mark the current object
+//         apparatus: () => svgGroup              // optional (V3): the part the box must sit beside (default: the first <g>)
 //  L.isOn(), L.update()
 // ==========================================================
 (function () {
@@ -51,7 +54,7 @@ window.MLabLive = function (o) {
     }
     // V2: beside the apparatus, not on top of it, when there is room at its side (cylinder, syringe, thermometer...)
     try {
-      const r = wrap.getBoundingClientRect(), g = svg.querySelector('g'), gb = g && g.getBoundingClientRect();
+      const r = wrap.getBoundingClientRect(), g = (o.apparatus && o.apparatus()) || svg.querySelector('g'), gb = g && g.getBoundingClientRect();
       if (gb && gb.width) {
         const gl = Math.max(0, gb.left - r.left), gr = Math.min(W, gb.right - r.left), cy = a && svg.getScreenCTM() ? y - 8 : Hh / 2;
         const ty = Math.max(6, Math.min(Hh - bh - 6, cy - bh / 2));

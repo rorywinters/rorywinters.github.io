@@ -1,11 +1,12 @@
 <!doctype html>
+<!-- V5: Next stays off once the round is over; top bar stays on one row on wide screens; question tabs keep the view still -->
 <!-- V4: question tabs (common/qtabs.js): "Questions 1 2 … 10" above the task, do them in any order; finished ones are read-only -->
 <!-- MEASUREMENT LAB - MICROMETER - V3 (V2 thimble numbers; V3 Show reading: live reading under the thimble, 0 points while on) -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Measurement Lab — Micrometer (V4)</title>
+<title>Measurement Lab — Micrometer (V5)</title>
 <style>
 :root{--ink:#14232f;--muted:#5a6b78;--line:#d3dde5;--bg:#eef3f7;--accent:#0f6aa6;--good:#13784a;--bad:#a2421a;
   font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
@@ -90,6 +91,14 @@ footer{font-size:.78rem;color:var(--muted);padding:0 12px 10px;max-width:1400px;
   .task small{display:block}
 }
   @media (max-width:640px){ .top select{flex:1 1 100%!important;max-width:100%} }   /* phones: menus get a full line */
+/* V10: wide screens (900 px and up, e.g. 1280–1440) keep the top bar on one row: the menus shrink
+   instead of pushing the Score chip onto a second row. Phones still wrap (rules above). */
+@media (min-width:900px){
+  .top{flex-wrap:nowrap}
+  .top>*{flex-shrink:0}
+  .top select{flex:0 1 auto;min-width:7em;max-width:22em;text-overflow:ellipsis}
+  .top .spacer{flex:1 1 0;min-width:0}
+}
 </style>
 </head>
 <body>
@@ -175,7 +184,7 @@ footer{font-size:.78rem;color:var(--muted);padding:0 12px 10px;max-width:1400px;
     </details>
   </div>
 </main>
-<footer id="foot">V4 · Outside micrometer. Level 10: metric 0–25 mm, reads to 0.01 mm. Level 10+: inch 0–1 in, reads to 0.001 in. The spindle opening is never shown as a number until you answer, unless you turn on Show reading (teaching help, 0 points).</footer>
+<footer id="foot">V5 · Outside micrometer. Level 10: metric 0–25 mm, reads to 0.01 mm. Level 10+: inch 0–1 in, reads to 0.001 in. The spindle opening is never shown as a number until you answer, unless you turn on Show reading (teaching help, 0 points).</footer>
 <script src="../common/levels.js?v=5"></script>
 <script>
 // ---- level, tool menu, session info (set before session.js loads) ----
@@ -185,11 +194,11 @@ document.getElementById('toolNav').innerHTML = [['ruler','Ruler · Levels 7–9'
 window.MLabToolSuffix = window.MLabLevel === 2 ? 'Level ' + MLabLevels.label(2) + ' · inch 0.001 in' : 'Level ' + MLabLevels.label(1) + ' · metric 0.01 mm';
 if (window.MLabLevel === 1) window.MLabNext = { url: MLabLevels.query(2), label: 'Go to Level ' + MLabLevels.label(2) + ' ▶' };
 </script>
-<script src="../common/liveread.js?v=2"></script>
+<script src="../common/liveread.js?v=3"></script>
 <script src="../common/session.js?v=7"></script>
 <script src="../common/testmode.js?v=2"></script>
 <script src="../common/results.js?v=2"></script>
-<script src="../common/qtabs.js?v=1"></script>
+<script src="../common/qtabs.js?v=2"></script>
 <script src="../common/vocab.js?v=2"></script>
 <script>
 // ==========================================================
@@ -480,7 +489,7 @@ function loadItem(i){
   setOpen(it.start);
   $('task').innerHTML = `${typeof tmBanner === 'function' ? tmBanner() : ''}Object ${i+1} of ${R.items.length}: ${it.obj.name} <small>— measure the ${it.obj.dim}</small>`;
   $('answer').value=''; setFeedback('', '');
-  $('check').disabled = it.state!=='todo'; $('next').disabled = it.state==='todo'; if(it.state==='todo') setTimeout(()=>{ try{ $('answer').focus({preventScroll:true}); }catch(e){} },0);   // cursor waits in the answer box
+  $('check').disabled = it.state!=='todo'; $('next').disabled = it.state==='todo' || !R.items.some(x=>x.state==='todo');   // round over = Next stays off if(it.state==='todo') setTimeout(()=>{ try{ $('answer').focus({preventScroll:true}); }catch(e){} },0);   // cursor waits in the answer box
   if(it.state==='todo' && !it.hinted) $('breakdown').classList.add('hidden'); else showBreakdown(it);
   hintState(it);
   MLabLive.mark(LIVE, it);   // Show reading on = this object scores 0
@@ -538,7 +547,7 @@ function useHint(){
 }
 $('hintBtn').onclick = useHint; $('hintBtn').title = 'Shows how to read it. Using a hint means 0 points for this object.';
 function finishItem(it){ if (typeof hintState === 'function') setTimeout(() => hintState(it)); 
-  S.revealed = true; $('check').disabled = true; $('next').disabled = false;
+  S.revealed = true; $('check').disabled = true; $('next').disabled = !R.items.some(x=>x.state==='todo');   // last one done = no Next under the results
   showBreakdown(it); updateHighlights(); drawThimbleLines(); fillSelect();
   if(R.items.every(x=>x.state!=='todo')) showSummary();
 }
