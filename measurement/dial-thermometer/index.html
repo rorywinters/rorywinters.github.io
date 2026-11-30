@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- MEASUREMENT LAB - DIAL THERMOMETER - V1 (levels) -->
+<!-- MEASUREMENT LAB - DIAL THERMOMETER - V2 (vocabulary: Show names + Vocabulary test) -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<title>Measurement Lab — Dial thermometer (V1)</title>
+<title>Measurement Lab — Dial thermometer (V2)</title>
 <link rel="stylesheet" href="../common/lab.css?v=9">
 </head>
 <body>
@@ -49,16 +49,18 @@
         <li><b>Work out what one small line is worth:</b> the gap between two numbers ÷ the number of spaces. 10 °C ÷ 5 spaces = 2 °C a line.</li>
         <li>Count the lines from that number to the needle: 60 °C + 3 lines × 2 °C = <b>66 °C</b>.</li>
         <li><b>Level 10</b> dials have two scales: <b>°F</b> on the outside (black) and <b>°C</b> on the inside (red). Read the one the question asks for.</li>
+        <li><b>Words:</b> in Practice, <b>Show names</b> labels each part of the thermometer (dial, needle, stem …). In Test, the <b>Vocabulary test</b> asks the name of each part (5 choices each).</li>
       </ol>
     </details>
   </div>
 </main>
-<footer>V1 · Dial (probe) thermometer like a Cooper kitchen/lab thermometer. Level 7: °C dial, 2 °C lines. Level 10: °F outside (2 °F lines), °C inside. The reading is never shown until you answer.</footer>
+<footer>V2 · Dial (probe) thermometer like a Cooper kitchen/lab thermometer. Level 7: °C dial, 2 °C lines. Level 10: °F outside (2 °F lines), °C inside. The reading is never shown until you answer.</footer>
 <script src="../common/levels.js?v=5"></script>
 <script src="../common/session.js?v=6"></script>
 <script src="../common/testmode.js?v=2"></script>
 <script src="../common/liveread.js?v=2"></script>
 <script src="../common/results.js?v=2"></script>
+<script src="../common/vocab.js?v=1"></script>
 <script src="../common/lab.js?v=25"></script>
 <script>
 // ==========================================================
@@ -70,6 +72,8 @@
 //  Level 2: 0 to 220 °F outside (2 °F lines, numbers every 20) and
 //  °C inside in red (2 °C lines, numbers every 10); asks for one.
 //  Temperatures are kept in tenths of a degree.
+//  V2: vocabulary (common/vocab.js): Show names (Practice) and a Vocabulary
+//  test (Test row: Reading test | Vocabulary test).
 // ==========================================================
 // tool menu (same list as the other pages)
 document.getElementById('toolNav').innerHTML = [['ruler','Ruler · Levels 7–9'],['building-tape','Building tape · Levels 10–10+'],['sewing-tape','Sewing tape · Levels 7–10'],['graduated-cylinder','Graduated cylinder · Levels 7–10+'],['triple-beam-balance','Triple beam balance · Levels 7–9'],['thermometer','Thermometer · Levels 7–10++'],['dial-thermometer','Dial thermometer · Levels 7–10'],['syringe','Syringe · Levels 7–10'],['measuring-cup','Measuring cup · Levels 7–10++'],['vernier-caliper','Vernier caliper · Levels 9–10+']]
@@ -150,6 +154,33 @@ const views = [
   { id: 'whole', label: 'Whole thermometer', short: 'Whole', home: true, box: () => [-R - 60, -R - 60, R + 60, R + 70] },
   { id: 'tip', label: 'Needle tip', short: 'Needle tip', read: true, box: (it, n) => { const [x, y] = P(ang(it, it.ck / 10), R - 30), w = n ? 150 : 210; return [x - w / 2, y - w / 2, x + w / 2, y + w / 2]; } },
 ];
+// V2: vocabulary (common/vocab.js): Show names in Practice, Vocabulary test in Test.
+// Every `at` is in draw()'s own coordinates (R, P(), ang()).
+const PT = ([x, y]) => ({ x, y });
+const VOCAB = {
+  parts: [
+    { name: 'Dial', syn: ['Dial face', 'Face', 'Dial plate'], def: 'The round white face that the scale is printed on.',
+      at: () => ({ x: 0, y: R * .8 }), label: { dx: -190, dy: 60 } },
+    { name: 'Needle', syn: ['Pointer', 'Indicator', 'Hand'], def: 'The thin arm that turns and points to the temperature.',
+      at: it => PT(P(ang(it, it.ck / 10), R * .55)),
+      get label() { const it = API && API.cur(); if (!it) return { dx: 330, dy: -150 }; const a = ang(it, it.ck / 10) + .5; return { dx: Math.cos(a) * 300, dy: Math.sin(a) * 300 }; } },   // out past the rim, beside the needle
+    { name: 'Pivot', syn: ['Hub', 'Centre', 'Center', 'Needle pivot'], def: 'The round centre that the needle turns on.',
+      at: () => ({ x: 0, y: 0 }), label: { dx: -320, dy: 40 } },
+    { name: 'Case', syn: ['Bezel', 'Rim', 'Housing'], def: 'The metal ring around the dial that holds the glass and protects the face.',
+      at: () => PT(P(-Math.PI * .75, R + 16)), label: { dx: -110, dy: -40 } },
+    { name: 'Stem', syn: ['Probe', 'Probe stem', 'Sensing stem'], def: 'The long metal rod under the dial. Put its tip into the food or liquid to measure it.',
+      at: () => ({ x: 14, y: R + 45 }), label: { dx: 140, dy: 0 } },
+    { name: 'Graduations', syn: ['Degree marks', 'Scale lines', 'Lines', 'Marks', 'Scale', 'Divisions'], def: 'The small lines around the edge of the dial. Here each one is worth 2 degrees.',
+      at: it => PT(P(LEVEL === 1 ? ang(it, 32) : ang(it, 0), R - 5)), label: { dx: -160, dy: -40 } },
+    { name: 'Unit symbol', syn: ['Unit', '°C', '°F', 'Degrees'], def: 'The ° sign and letter on the dial: °C means degrees Celsius, °F means degrees Fahrenheit.',
+      at: () => ({ x: 17, y: R * .4 - 6 }), label: { dx: 280, dy: 60 } },
+    { name: 'Fahrenheit scale', syn: ['°F scale', 'F scale', 'Outer scale'], def: 'The black numbers on the outside, in degrees Fahrenheit (°F). Water freezes at 32 °F.',
+      when: () => LEVEL === 2, at: it => { const [x, y] = P(ang(it, toC(100)), R - 44); return { x: x + 18, y }; }, label: { dx: 250, dy: -15 } },
+    { name: 'Celsius scale', syn: ['°C scale', 'C scale', 'Inner scale'], def: 'The red numbers on the inside, in degrees Celsius (°C). Water freezes at 0 °C.',
+      when: () => LEVEL === 2, at: it => { const [x, y] = P(ang(it, 50), R - 98); return { x: x + 12, y: y + 1 }; }, label: { dx: 300, dy: 20 } },
+  ],
+  extra: ['Bulb', 'Capillary tube', 'Rider', 'Beam', 'Spring', 'Hook', 'Vernier scale', 'Tare button', 'Anvil', 'Spout'],
+};
 function showLevel() {
   document.getElementById('gradeChip').textContent = 'Level ' + MLabLevels.label(LEVEL); MLabLevels.paint(LEVEL);
   document.querySelectorAll('[data-level]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.level === LEVEL)));
@@ -158,7 +189,7 @@ function showLevel() {
 let API;
 function setLevel(n) { LEVEL = n; showLevel(); try { history.replaceState(null, '', MLabLevels.query(n)); } catch (e) {} API.newRound(); }
 showLevel();
-MLab.start({ views, makeRound, draw, parse, hint, format, breakdown,
+MLab.start({ views, makeRound, vocab: VOCAB, draw, parse, hint, format, breakdown,
   unit: it => '°' + it.unit, inputmode: 'text', keys: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '-', '⌫'],
   setup(api) { API = api; document.querySelectorAll('[data-level]').forEach(b => b.onclick = () => setLevel(+b.dataset.level)); },
   roundDone(items, el) {

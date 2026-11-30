@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- MEASUREMENT LAB - TRIPLE BEAM BALANCE - V4 (looks like the real balances, Reset riders) -->
+<!-- MEASUREMENT LAB - TRIPLE BEAM BALANCE - V5 (vocabulary: Show names + Vocabulary test) -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<title>Measurement Lab — Triple beam balance (V4)</title>
+<title>Measurement Lab — Triple beam balance (V5)</title>
 <link rel="stylesheet" href="../common/lab.css?v=9">
 <style>
 .riders{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
@@ -17,6 +17,7 @@
 #resetBtn:hover{background:#ffedd5}
 #stage .rider{cursor:ew-resize}
 #stage .weight{cursor:pointer}
+body:has(#vocabPanel) #riders{display:none}   /* V5: the rider buttons are not needed in the vocabulary test */
 @media (max-width:640px){.riders .group{width:100%;justify-content:space-between}.riders .group button{flex:1;padding:4px 2px}.riders #resetGroup button{min-height:48px;font-size:1rem}}
 </style>
 </head>
@@ -83,16 +84,18 @@
         <li>Slide the thin rider on the <b>front beam</b> (0–10 g) (◀◀ ▶▶ move 1 g, ◀ ▶ move 0.1 g) until the pointer is right on 0 (<em>Pointer</em> view). The chip says <b>Balanced</b>.</li>
         <li><b>Level 9 (heavy objects):</b> if the pointer stays up even with every rider at the far right, hang weights on the <b>hanger</b> under the right end of the beams (1000 g, 1000 g, 500 g): tap a weight on the base, or use the Hanger buttons. Add the biggest first and take it off if the pointer drops below 0. Then balance with the riders and add the hanger weights to your total.</li>
         <li>Add the three beams: middle + back + front. Read the front beam where the line on its rider sits (<em>1 g beam</em> view): each small line is 0.1 g. Example: 300 + 40 + 6.7 = <b>346.7 g</b>.</li>
+        <li><b>Words:</b> in Practice, <b>Show names</b> labels each part of the balance (pan, beams, riders, pointer …). In Test, the <b>Vocabulary test</b> asks the name of each part (5 choices each).</li>
       </ol>
     </details>
   </div>
 </main>
-<footer>V4 · Level 7: 0–610 g on the beams. Level 9: heavier objects up to 2610 g, using the hang-on weights (1000 g, 1000 g, 500 g) like a 2610 g school balance. · Triple beam balance, 0–610 g (500 g + 100 g + 10 g beams). Balance it, then read to 0.1 g. The reading is never shown until you answer.</footer>
+<footer>V5 · Level 7: 0–610 g on the beams. Level 9: heavier objects up to 2610 g, using the hang-on weights (1000 g, 1000 g, 500 g) like a 2610 g school balance. · Triple beam balance, 0–610 g (500 g + 100 g + 10 g beams). Balance it, then read to 0.1 g. The reading is never shown until you answer.</footer>
 <script src="../common/levels.js?v=5"></script>
 <script src="../common/session.js?v=6"></script>
 <script src="../common/testmode.js?v=2"></script>
 <script src="../common/liveread.js?v=2"></script>
 <script src="../common/results.js?v=2"></script>
+<script src="../common/vocab.js?v=1"></script>
 <script src="../common/lab.js?v=25"></script>
 <script>window.ML_LEVEL = '7-8';</script>
 <script>
@@ -116,6 +119,9 @@
 //  Level 7 (internal 1): objects up to 600 g, beams only (0–610 g).
 //  Level 9 (internal 2): objects 650–2600 g with the hanger weights.
 //  Masses are kept in tenths of a gram inside the program.
+//  V5: vocabulary (common/vocab.js): Show names (Practice) and a Vocabulary
+//  test (Test row: Reading test | Vocabulary test). In the vocabulary test
+//  each balance is shown balanced (riders set, pointer on 0).
 // ==========================================================
 const { H } = MLab;
 const SX = 150, SW = 980;                                 // scale start x and length on every beam
@@ -388,6 +394,41 @@ const views = [
   { id: 'pointer', label: 'Pointer', short: 'Pointer', box: () => [1250, PTR.y - 80, 1470, PTR.y + 80] },
   { id: 'one', label: '1 g beam', short: '1 g beam', read: true, box: (it, n) => { const x = ox(it.r.o / 10), w = n ? 200 : 300; return [x - w / 2, BT.o - 30, x + w / 2, BT.o + BB + 12]; } },
 ];
+// V5: vocabulary (common/vocab.js): Show names in Practice, Vocabulary test in Test.
+// Every `at` is in draw()'s own coordinates. Parts on the beam are turned to where the
+// beam comes to rest (rotPt with SWING.target), like applySwing() does.
+const onBeam = (x, y) => { const [a, b] = rotPt(x, y, SWING.target); return { x: a, y: b }; };
+const panDy = () => rotPt(PANX + 60, P.y - 20, SWING.target)[1] - (P.y - 20);
+const VOCAB = {
+  parts: [
+    { name: 'Pan', syn: ['Weighing pan', 'Platform', 'Plate', 'Dish'], def: 'The round tray on the left. The object being measured sits on it.',
+      at: () => ({ x: PANX - 205, y: PANY + 6 + panDy() }), label: { dx: 40, dy: -70 } },
+    { name: 'Back beam', syn: ['10 g beam', '100 g beam', 'Tens beam'], def: 'The beam at the back, 0 to 100 g, with a notch every 10 g.',
+      at: () => onBeam(1085, BT.t + 11), label: { dx: 90, dy: -90 } },
+    { name: 'Middle beam', syn: ['500 g beam', 'Hundreds beam'], def: 'The middle beam, 0 to 500 g, with a notch every 100 g. Move its rider first.',
+      at: () => onBeam(1040, BT.h + 11), label: { dx: -60, dy: -150 } },
+    { name: 'Front beam', syn: ['1 g beam', '10 g scale', 'Ones beam'], def: 'The front beam, 0 to 10 g, with lines every 0.1 g. Its rider slides to any line.',
+      at: () => onBeam(1100, BT.o + 18), label: { dx: -40, dy: 120 } },
+    { name: 'Rider', syn: ['Riders', 'Poise', 'Slider', 'Sliding mass', 'Sliding weight'], def: 'A sliding weight on a beam. Move the riders until the balance is level; they add up to the mass.',
+      at: it => onBeam(hx(it.r.h * 100), BT.h - 12), label: { dx: 100, dy: -150 } },
+    { name: 'Notch', syn: ['Notches', 'V notch', 'Groove'], def: 'A small V cut in a beam. A rider clicks into it, so it sits on an exact value.',
+      when: () => LEVEL === 1, at: it => onBeam(tx(it.r.t === 5 ? 30 : 50), BT.t + 3), label: { dx: -90, dy: -100 } },
+    { name: 'Pointer', syn: ['Indicator', 'Needle', 'Beam pointer'], def: 'The thin arm at the right end of the beams. When the balance is balanced it points to 0.',
+      at: () => onBeam(PTR.x - 34, PTR.y), label: { dx: -60, dy: -110 } },
+    { name: 'Zero mark', syn: ['Zero line', 'Zero', '0 mark', 'Balance mark'], def: 'The 0 line on the right. Line the pointer up with it to know the balance is balanced.',
+      at: () => ({ x: 1442, y: PTR.y }), label: { dx: -30, dy: 110 } },
+    { name: 'Zero-adjust knob', syn: ['Zero adjust', 'Adjustment knob', 'Calibration knob', 'Tare knob', 'Zero adjustment'], def: 'The knob under the pan. Turn it so the pointer sits on 0 when the pan is empty.',
+      at: () => onBeam(-371, -91), label: { dx: -10, dy: 65 } },
+    { name: 'Hanger', syn: ['Hook', 'Weight hanger', 'Hanging hook'], def: 'The hook under the end of the beams. Extra weights hang on it for heavy objects.',
+      when: () => LEVEL === 2, at: () => onBeam(HOOK.x, HOOK.y - 3), label: { dx: 60, dy: 130 } },
+  ],
+  extra: ['Spring', 'Bulb', 'Meniscus', 'Capillary tube', 'Vernier scale', 'Tare button', 'Thimble', 'Spout', 'Display', 'Anvil'],
+  prep(it) {     // shown balanced: riders (and hanger weights on Level 9) add up to the mass, pointer on 0
+    let rest = it.key; it.w = { a: 0, b: 0, c: 0 };
+    if (LEVEL === 2) { [['a', 10000], ['b', 10000], ['c', 5000]].forEach(([k, m]) => { if (rest - m >= 0) { it.w[k] = 1; rest -= m; } }); }
+    it.r = { h: Math.floor(rest / 1000), t: Math.floor(rest % 1000 / 100), o: rest % 100 };
+  },
+};
 let API;
 function status() {
   if (API && document.getElementById('hangGroup')) wState();
@@ -406,7 +447,7 @@ function setRider(r, v) {
   const it = API.cur(); if (it.state !== 'todo' || v === null || it.r[r] === v) return;
   it.r[r] = v; API.redraw();
 }
-MLab.start({ views, homeEachItem: true, makeRound, draw: (g, it, rev) => { draw(g, it, rev); if (API) { status(); swingTo(tilt(it)); } }, parse, hint, format, breakdown,
+MLab.start({ views, homeEachItem: true, makeRound, vocab: VOCAB, draw: (g, it, rev) => { draw(g, it, rev); if (API) { status(); swingTo(tilt(it)); } }, parse, hint, format, breakdown,
   unit: () => 'g', inputmode: 'decimal',
   live: it => ({ big: (riderTenths(it) / 10).toFixed(1) + ' g', small: balanced(it) ? 'balanced: the riders add up to the mass' : 'what the riders add up to (not balanced yet)' }),   // Show reading follows the riders
   roundDone(items, el) {      // 8 or more with no hints on Level 7: offer Level 9

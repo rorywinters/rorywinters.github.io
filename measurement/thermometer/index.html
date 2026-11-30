@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- MEASUREMENT LAB - THERMOMETER - V2 (levels, ± at Levels 10 and 10++) -->
+<!-- MEASUREMENT LAB - THERMOMETER - V3 (vocabulary: Show names + Vocabulary test) -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<title>Measurement Lab — Thermometer (V2)</title>
+<title>Measurement Lab — Thermometer (V3)</title>
 <link rel="stylesheet" href="../common/lab.css?v=9">
 </head>
 <body>
@@ -62,16 +62,18 @@
         <li><b>Below zero</b> the numbers get bigger going <em>down</em>. Start at the numbered line below the column and count up toward 0: −10 + 3 lines = <b>−7 °C</b>. Type the minus sign.</li>
         <li><b>Uncertainty (Levels 10 and 10++):</b> write how far off your reading could be: <b>reading ± half of one small line</b>. Work out what one line is worth, halve it, and write it after a ± sign (use the <b>±</b> button).</li>
         <li><b>Levels:</b> 7 · −10 to 110 °C thermometer, readings above 0. 8 · readings below zero too, including Winnipeg winter. 9 · 0.5 °C lines, one decimal place. 10 · mixed thermometers, 2 °C lines, different colours; write the uncertainty too (see above). 10+ · an industrial thermometer with <b>°F on the left and °C on the right</b>: read the scale the question asks for. 10++ · a clinical (fever) thermometer: 35–42 °C with <b>0.1 °C</b> lines; normal body temperature is marked in red at 37; write the uncertainty too. Score 8 or more with no hints to move up.</li>
+        <li><b>Words:</b> in Practice, <b>Show names</b> labels each part of the thermometer (bulb, capillary tube, liquid column …). In Test, the <b>Vocabulary test</b> asks the name of each part (5 choices each).</li>
       </ol>
     </details>
   </div>
 </main>
-<footer>V2 · Lab thermometers (−40 to 150 °C, 0.5 to 2 °C lines). The reading is never shown until you answer.</footer>
+<footer>V3 · Lab thermometers (−40 to 150 °C, 0.5 to 2 °C lines). The reading is never shown until you answer.</footer>
 <script src="../common/levels.js?v=5"></script>
 <script src="../common/session.js?v=6"></script>
 <script src="../common/testmode.js?v=2"></script>
 <script src="../common/liveread.js?v=2"></script>
 <script src="../common/results.js?v=2"></script>
+<script src="../common/vocab.js?v=1"></script>
 <script src="../common/lab.js?v=25"></script>
 <script>
 // ==========================================================
@@ -89,6 +91,8 @@
 //  numbers on alternate sides, red mark at 37 °C (normal).
 //  The lines cross the column (they touch the top of the liquid);
 //  numbers are to the right. Temperatures are kept in tenths of a degree.
+//  V3: vocabulary (common/vocab.js): Show names (Practice) and a Vocabulary
+//  test (Test row: Reading test | Vocabulary test).
 // ==========================================================
 const { H } = MLab;
 const SPECS = {
@@ -223,6 +227,34 @@ const views = [
   { id: 'whole', label: 'Whole thermometer', short: 'Whole', home: true, box: it => [-220, Y(it, it.ymax) - 80, 220, it.dual ? 200 : 90] },
   { id: 'top', label: 'Top of the column', short: 'Top', read: true, box: (it, n) => { const y = Y(it, it.ck / 10), h = n ? 110 : 140, w = it.dual ? 130 : 80; return [-w, y - h / 2, w, y + h / 2]; } },
 ];
+// V3: vocabulary (common/vocab.js): Show names in Practice, Vocabulary test in Test.
+// Every `at` is in draw()'s own coordinates (Y(), PX(), the same tops as draw / drawDual).
+const tTop = it => it.dual ? Y(it, it.ymax) - 50 : Y(it, it.ymax) - 60;
+const VOCAB = {
+  parts: [
+    { name: 'Bulb', syn: ['Reservoir', 'Liquid bulb'], def: 'The round end at the bottom that holds most of the liquid. It goes into the thing being measured.',
+      at: it => ({ x: 0, y: it.dual ? 40 : 46 }), label: { dx: -150, dy: 10 } },
+    { name: 'Liquid column', syn: ['Column', 'Thread', 'Liquid', 'Liquid thread'], def: 'The coloured liquid in the tube. It rises when it gets warmer; read the top of it.',
+      at: it => ({ x: 0, y: (Y(it, it.ck / 10) + (it.dual ? 30 : 16)) / 2 }), label: { dx: -170, dy: -20 } },
+    { name: 'Capillary tube', syn: ['Capillary', 'Bore', 'Tube'], def: 'The very thin tube inside the glass that the liquid moves up and down in.',
+      at: it => ({ x: 0, y: tTop(it) + (it.dual ? 28 : 38) }), label: { dx: -160, dy: -10 } },
+    { name: 'Stem', syn: ['Glass stem', 'Body', 'Probe'], def: 'The long, thin body of the thermometer. It holds the capillary tube and the scale.',
+      at: it => it.dual ? { x: 8, y: 180 } : { x: -34, y: Y(it, it.ymin + (it.ymax - it.ymin) * .55) }, label: { dx: -150, dy: 30 } },
+    { name: 'Graduations', syn: ['Degree marks', 'Scale lines', 'Lines', 'Marks', 'Scale', 'Divisions'], def: 'The lines on the scale. Each small line is worth part of a degree or a few degrees.',
+      at: it => it.dual ? { x: 14, y: Y(it, 13) } : { x: 8, y: Y(it, it.sp.min + it.sp.num + 3 * it.sp.g) }, label: { dx: 160, dy: -10 } },
+    { name: 'Unit symbol', syn: ['Unit', 'Degrees Celsius', '°C'], def: 'The °C at the top: it tells you the scale is in degrees Celsius.',
+      when: it => !it.dual, at: it => ({ x: 10, y: tTop(it) + 12 }), label: { dx: 140, dy: -20 } },
+    { name: 'Normal temperature mark', syn: ['Normal mark', 'Body temperature mark', '37 mark'], def: 'The red mark at 37 °C: normal human body temperature.',
+      when: it => !!it.clinical, at: it => ({ x: -40, y: Y(it, 37) - 8 }), label: { dx: -170, dy: -30 } },
+    { name: 'Fahrenheit scale', syn: ['°F scale', 'F scale'], def: 'The numbers on the left, in degrees Fahrenheit (°F). Water freezes at 32 °F.',
+      when: it => !!it.dual, at: it => ({ x: -74, y: Y(it, toC(140)) }), label: { dx: -150, dy: -20 } },
+    { name: 'Celsius scale', syn: ['°C scale', 'C scale'], def: 'The numbers on the right, in degrees Celsius (°C). Water freezes at 0 °C.',
+      when: it => !!it.dual, at: it => ({ x: 64, y: Y(it, 50) }), label: { dx: 150, dy: -20 } },
+    { name: 'Case', syn: ['Housing', 'Frame', 'Body'], def: 'The black metal case that protects the glass tube and holds the scales.',
+      when: it => !!it.dual, at: it => ({ x: -113, y: Y(it, toC(200)) }), label: { dx: -120, dy: -40 } },
+  ],
+  extra: ['Needle', 'Dial', 'Rider', 'Spring', 'Hook', 'Vernier scale', 'Tare button', 'Spout', 'Pan', 'Anvil'],
+};
 function showLevel() {
   document.getElementById('gradeChip').textContent = 'Level ' + MLabLevels.label(LEVEL); MLabLevels.paint(LEVEL);
   document.querySelectorAll('[data-level]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.level === LEVEL)));
@@ -231,7 +263,7 @@ function showLevel() {
 let API;
 function setLevel(n) { LEVEL = n; showLevel(); try { history.replaceState(null, '', MLabLevels.query(n)); } catch (e) {} API.newRound(); }
 showLevel();
-MLab.start({ views, makeRound, draw, parse, hint, format, breakdown,
+MLab.start({ views, makeRound, vocab: VOCAB, draw, parse, hint, format, breakdown,
   pm: it => LEVEL === 4 || LEVEL === 6 ? it.sp.g / 2 : null,   // Levels 10 and 10++ (Grade 10 science, SCI.10.C.2): reading ± half of one line
   unit: it => '°' + (it.unit || 'C'), inputmode: 'text', keys: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '.', '-', '⌫'],
   setup(api) { API = api; document.querySelectorAll('[data-level]').forEach(b => b.onclick = () => setLevel(+b.dataset.level)); },

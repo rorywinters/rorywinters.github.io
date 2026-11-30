@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- MEASUREMENT LAB - DIGITAL SCALE - V1 (kitchen scale + lab balance: zero/tare, pour to a target) -->
+<!-- MEASUREMENT LAB - DIGITAL SCALE - V2 (vocabulary: Show names + Vocabulary test) -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<title>Measurement Lab — Digital scale (V1)</title>
+<title>Measurement Lab — Digital scale (V2)</title>
 <link rel="stylesheet" href="../common/lab.css?v=8">
 <style>
 .ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
@@ -28,6 +28,10 @@
 .ulab{font-weight:700;color:#1f4f8a}
 #targetBox{font-weight:800;color:#c62828;border:2px solid #c62828;border-radius:8px;background:#fff5f5;padding:2px 10px;white-space:nowrap}
 #stage .act{cursor:pointer}
+/* V2: vocabulary. Test row (Scale test | Vocabulary test), shown only in Test; .tmBanner as in testmode.js */
+#dsTests{border-color:#b9aee6;background:#f6f3fe}
+#dsTests button[aria-pressed="true"]{background:#5b4b9a;border-color:#4c3d87;color:#fff;font-weight:700}
+.tmBanner{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#5b4b9a;color:#fff;font-size:.75rem;font-weight:700;vertical-align:middle}
 @media (max-width:640px){.ctl .group{width:100%;justify-content:space-between;flex-wrap:nowrap}.ctl .group button{flex:1;padding:4px 3px;font-size:.9rem}.ctl .bl{display:none}#resetGroup button{min-height:46px}}
 </style>
 </head>
@@ -49,6 +53,7 @@
   <div class="bar">
     <div class="group" id="views" role="group" aria-label="View"><span class="lbl">View</span></div>
     <div class="group mode" role="group" aria-label="Mode"><span class="lbl">Mode</span><button data-mode="teach" title="Teacher demonstration on the projector: step by step, no scoring">Teach</button><button data-mode="test" title="10 questions, scored">Test</button></div>
+    <div class="group hidden" role="group" aria-label="Which test" id="dsTests"><span class="lbl">Test</span><button type="button" data-dstest="scale"><span class="long">Scale test</span><span class="short">Scale</span></button><button type="button" data-dstest="vocab"><span class="long">Vocabulary test</span><span class="short">Vocab</span></button></div>
     <div class="group" role="group" aria-label="Level"><span class="lbl">Level</span><button data-level="1">7</button><button data-level="2">9</button><button data-level="3">10</button></div>
     <div class="group hidden" role="group" aria-label="Scale to demonstrate" id="devGroup"><span class="lbl">Scale</span><button data-dev="kitchen"><span class="long">Kitchen scale</span><span class="short">Kitchen</span></button><button data-dev="lab1"><span class="long">Lab balance 0.1 g</span><span class="short">0.1 g</span></button><button data-dev="lab2"><span class="long">Lab balance 0.01 g</span><span class="short">0.01 g</span></button></div>
   </div>
@@ -94,15 +99,17 @@
         <li><b>Forgot to tare?</b> Then the display still counts the bowl: it shows container + ingredient, so you stop too early. To find the ingredient's mass from a reading that wasn't tared, subtract: <b>reading with contents − empty container</b>.</li>
         <li><b>UNIT</b> (kitchen scale) changes the display: g → oz → lb:oz. 1 oz ≈ 28.35 g and 16 oz = 1 lb. The mass doesn't change, only how it is shown.</li>
         <li><b>Draft shield</b> (0.01 g balance): open the door to pour, close it to read. At 0.01 g, moving air on the pan makes the last digit wander.</li>
+        <li><b>Words:</b> in Practice (and Teach), <b>Show names</b> labels each part of the scale (display, TARE button, platform …). In Test, choose <b>Vocabulary test</b> to name each part (5 choices each).</li>
         <li><b>Reset</b> empties the container, takes it off and puts the display back to how the question started. It doesn't use a try.</li>
       </ol>
     </details>
   </div>
 </main>
-<footer>V1 · Level 7: kitchen scale in grams (1 g display), tare and pour to the target ± 2 g, and 'forgot to tare' subtraction. Level 9: lab balance (0.1 g display), tare and pour ± 0.2 g, and mass-of-contents subtraction. Level 10: kitchen scale in oz and lb:oz (0.1 oz display; a kitchen scale is a guide, so ± 0.2 oz under 4 oz, ± 0.5 oz for 4–16 oz, ± 1 oz over 1 lb), reading after a unit change, and a 0.01 g lab balance with a draft shield (± 0.02 g). 1 oz = 28.35 g, 16 oz = 1 lb.</footer>
+<footer>V2 · Level 7: kitchen scale in grams (1 g display), tare and pour to the target ± 2 g, and 'forgot to tare' subtraction. Level 9: lab balance (0.1 g display), tare and pour ± 0.2 g, and mass-of-contents subtraction. Level 10: kitchen scale in oz and lb:oz (0.1 oz display; a kitchen scale is a guide, so ± 0.2 oz under 4 oz, ± 0.5 oz for 4–16 oz, ± 1 oz over 1 lb), reading after a unit change, and a 0.01 g lab balance with a draft shield (± 0.02 g). 1 oz = 28.35 g, 16 oz = 1 lb.</footer>
 <script src="../common/levels.js?v=5"></script>
 <script src="../common/session.js?v=6"></script>
 <script src="../common/results.js?v=2"></script>
+<script src="../common/vocab.js?v=1"></script>
 <script src="../common/lab.js?v=25"></script>
 <script>
 // ==========================================================
@@ -120,6 +127,9 @@
 //  Teach mode: step-by-step demonstration that runs the scale itself.
 //  Levels (internal 1/2/3 = labels 7/9/10).
 //  Masses are kept in grams (floats); displays count whole steps.
+//  V2: vocabulary (common/vocab.js, created here as a stand-alone tool):
+//  Show names in Practice and Teach; in Test a row "Scale test |
+//  Vocabulary test" (the choice is remembered, like testmode.js).
 // ==========================================================
 const { H } = MLab;
 const $ = id => document.getElementById(id);
@@ -933,7 +943,7 @@ $('next').onclick = () => { const n = S.items.findIndex((x, i) => i > S.idx && x
 $('objectSel').onchange = e => loadItem(Number(e.target.value));
 // Enter checks; Enter again (once the question is finished) goes to the next one. Works for doing questions too (no box to type in).
 document.addEventListener('keydown', e => {
-  if (e.key !== 'Enter' || S.mode !== 'test') return;
+  if (e.key !== 'Enter' || S.mode !== 'test' || (VOC && VOC.isTest())) return;   // V2: the vocabulary test has its own Enter
   const a = document.activeElement;
   if (a && (a.tagName === 'SELECT' || a.tagName === 'SUMMARY' || (a.closest && (a.closest('#mlDlg') || a.closest('#summary') || a.closest('.top'))))) return;
   if (a && a.tagName === 'BUTTON' && (a.id === 'next' || a.id === 'check' || a.id === 'showMe')) { /* handled below */ }
@@ -1029,9 +1039,98 @@ S.tdev = DEVFOR[S.level];
 if (S.mode === 'teach') { S.teach = makeTeach(S.tdev); showChrome(); showTeach(); } else { showChrome(); newRound(); }
 preset('whole');
 requestAnimationFrame(loop);
-window.__DS = { S, cur, DEV, counts, dispCounts, stable, keyOf, check, loadItem, newRound, setLevel, setMode, startPour, stopPour, actTap, actTare, actOn, actCont, actUnit, actDoor, actScoop, actReset, total, tgtG, preset };   // test hook (not shown to students)
+
+// ---------- V2: vocabulary (common/vocab.js) ----------
+// Every `at` is in draw()'s own coordinates (drawScale / drawLCD / drawContainer / drawShield).
+const KIT = it => it.dev === 'kitchen';
+const LCDB = it => KIT(it) ? [390, 414, 220, 56] : [392, 424, 216, 42];     // same boxes as drawScale's G.lcd
+const VOCAB = {
+  parts: [
+    { name: 'Display', syn: ['Screen', 'Readout', 'LCD', 'Digital display'], def: 'The screen that shows the mass in numbers.',
+      at: it => { const [x, y, w] = LCDB(it); return { x: x + w * .55, y: y + 2 }; }, label: { dx: -90, dy: -150 } },
+    { name: 'On/off button', syn: ['Power button', 'ON/OFF', 'Power switch', 'On button'], def: 'Turns the scale on or off. When it turns on, it sets itself to 0.',
+      at: it => KIT(it) ? { x: 312, y: 434 } : { x: 342, y: 439 }, label: { dx: -170, dy: 20 } },
+    { name: 'TARE button', syn: ['Tare', 'Tare key', 'Zero button', 'Tare/zero button'], def: 'Sets the display to 0 with the container on, so only what you add is weighed.',
+      at: it => KIT(it) ? { x: 700, y: 434 } : { x: 658, y: 439 }, label: { dx: 190, dy: 30 } },
+    { name: 'UNIT button', syn: ['Unit', 'Unit key', 'Mode button'], def: 'Changes the unit on the display: grams, ounces or pounds and ounces.',
+      when: KIT, at: () => ({ x: 648, y: 434 }), label: { dx: 150, dy: 90 } },
+    { name: 'Platform', syn: ['Weighing platform', 'Pan', 'Plate', 'Weighing pan', 'Tray'], def: 'The flat steel top that the container sits on to be weighed.',
+      when: KIT, at: () => ({ x: 690, y: 382 }), label: { dx: 190, dy: -40 } },
+    { name: 'Pan', syn: ['Weighing pan', 'Platform', 'Plate', 'Weighing platform', 'Tray'], def: 'The round metal plate that the container sits on to be weighed.',
+      when: it => !KIT(it), at: it => ({ x: 500 + (it.dev === 'lab2' ? 62 : 112) - 10, y: 366 }), label: { dx: 200, dy: -50 } },
+    { name: 'Container', syn: ['Bowl', 'Jug', 'Beaker', 'Weighing boat', 'Watch glass', 'Dish', 'Vessel'], def: 'What holds the stuff being weighed. Its own mass is taken away by pressing TARE.',
+      at: it => { const on = it.s.contOn, cx = on ? 500 : (KIT(it) ? 140 : 175), by = on ? (KIT(it) ? 380 : 364) : 480, sh = it.cont.sh;
+        return { x: cx + sh.wt / 2 - 3, y: by - sh.h + 2 }; }, label: { dx: -200, dy: -60 } },
+    { name: 'NET indicator', syn: ['NET', 'Net', 'Net sign', 'Net mark'], def: 'Lights up after TARE: the display shows only the net mass (what you added).',
+      at: it => { const [x, y, w, h] = LCDB(it); return KIT(it) ? { x: x + 22, y: y + h * .3 - 3 } : { x: x + 19, y: y + h * .62 - 2 }; }, label: { dx: -240, dy: 40 } },
+    { name: 'Stability indicator', syn: ['Stable mark', 'Stable sign', 'Stability mark', 'Stable indicator'], def: 'The ○ mark that lights when the reading has stopped changing. Read it then.',
+      when: it => !KIT(it), at: it => { const [x, y, w, h] = LCDB(it); return { x: x + 16, y: y + h * .34 - 3 }; }, label: { dx: -230, dy: -30 } },
+    { name: 'Level bubble', syn: ['Spirit level', 'Bubble level', 'Levelling bubble', 'Leveling bubble', 'Level indicator'], def: 'A bubble in a little window. The balance is level when the bubble is in the middle of the circle.',
+      when: it => !KIT(it), at: () => ({ x: 690, y: 395 }), label: { dx: 170, dy: -10 } },
+    { name: 'Draft shield', syn: ['Glass shield', 'Wind shield', 'Draught shield', 'Glass case'], def: 'The glass box around the pan. Closing it stops moving air from changing a 0.01 g reading.',
+      when: it => it.dev === 'lab2', at: () => ({ x: 612, y: 260 }), label: { dx: 180, dy: -40 } },
+  ],
+  extra: ['Rider', 'Beam', 'Spring', 'Hook', 'Meniscus', 'Vernier scale', 'Bulb', 'Pointer', 'Graduations', 'Thimble'],
+  prep(it) {     // ready for naming: switched on, container on the scale, some of the ingredient in, tared
+    const s = it.s; s.on = true; s.boot = 0; s.contOn = true; s.pour = null; s.fall = []; s.srcUntil = 0; s.noise = 0; s.door = 'closed';
+    if (it.type === 'pour') { s.ing = tgtG(it); s.tare = it.cm; }
+    s.disp = total(it);
+  },
+};
+let VOC = null;   // the MLabVocab object (made after teachpractice.js, at the end of the page)
+window.__DS = { S, cur, DEV, counts, dispCounts, stable, keyOf, check, loadItem, newRound, setLevel, setMode, startPour, stopPour, actTap, actTare, actOn, actCont, actUnit, actDoor, actScoop, actReset, total, tgtG, preset, vocab: () => VOC };   // test hook (not shown to students)
 </script>
 <script src="../common/teachpractice.js?v=1"></script>
+<script>
+// ==========================================================
+//  DIGITAL SCALE V2: vocabulary wiring (common/vocab.js V1)
+//  Teach | Practice | Test come from this page and teachpractice.js.
+//  Practice and Teach: the teal Show names button (in Teach it sits with
+//  the step buttons). Test: a row "Scale test | Vocabulary test"; the
+//  vocabulary test hides the answer row and the scale's control bar,
+//  and is logged as "Digital scale · … · Vocabulary test".
+// ==========================================================
+(function () {
+  if (!window.MLabVocab) return;
+  const TKEY = 'mlab-test-' + location.pathname;
+  const get = () => { try { return localStorage.getItem(TKEY); } catch (e) { return null; } };
+  const put = v => { try { localStorage.setItem(TKEY, v); } catch (e) {} };
+  let choice = get() === 'vocab' ? 'vocab' : 'scale';
+  const bTeach = document.querySelector('[data-mode="teach"]'), bTest = document.querySelector('[data-mode="test"]'), bP = document.querySelector('[data-pmode="practice"]');
+  const modeNow = () => bTeach.getAttribute('aria-pressed') === 'true' ? 'teach' : (bP && bP.getAttribute('aria-pressed') === 'true') ? 'practice' : 'test';
+  VOC = MLabVocab({ stage: svg, world, parts: VOCAB.parts, extra: VOCAB.extra,
+    item: () => cur(), after: $('hintBtn'),
+    hide: () => [document.querySelector('#testCard .answer'), $('keypad'), $('breakdown'), $('objectSel'), document.querySelector('.bar.ctl')],
+    panelBefore: document.querySelector('#testCard .answer'), summary: $('summary'), scoreChip: $('scoreChip'),
+    fresh: () => newRound(),
+    show: i => { S.idx = i % S.items.length; const it = cur(); VOCAB.prep(it); dirty = true; draw(); dirty = false; preset('whole'); return it; },
+    home: () => preset('whole') });
+  const vb = $('vocabBtn'), row = $('dsTests');
+  let last = null;
+  function paintRow(m) {
+    row.classList.toggle('hidden', m !== 'test');
+    row.querySelectorAll('[data-dstest]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.dstest === choice)));
+  }
+  function apply() {
+    const m = modeNow(), was = VOC.isTest();
+    last = m; paintRow(m);
+    VOC.stop(); VOC.mode(m === 'test' ? 'test' : 'practice');
+    if (m === 'teach') document.querySelector('#teachCard .tg').append(vb); else $('hintBtn').after(vb);   // Show names: with the step buttons in Teach
+    if (m === 'test' && choice === 'vocab') { window.MLabRoundTag = 'Vocabulary test'; VOC.startTest(); return; }
+    if (was && m === 'test') { window.MLabRoundTag = 'Test'; newRound(); }      // back from the vocabulary test to the scale test
+    VOC.refresh();
+  }
+  // teachpractice.js and the page repaint the mode buttons; act once they have settled
+  const later = () => setTimeout(() => { if (modeNow() !== last) apply(); }, 30);
+  [bTeach, bTest, bP].filter(Boolean).forEach(b => {
+    new MutationObserver(later).observe(b, { attributes: true, attributeFilter: ['aria-pressed'] });
+    b.addEventListener('click', () => setTimeout(apply, 30));      // pressing Test again starts a new round: restart the vocabulary test too
+  });
+  row.querySelectorAll('[data-dstest]').forEach(b => b.onclick = () => { choice = b.dataset.dstest; put(choice); apply(); });
+  document.querySelectorAll('[data-level]').forEach(b => b.addEventListener('click', () => setTimeout(() => { if (VOC.isTest()) { window.MLabRoundTag = 'Vocabulary test'; VOC.startTest(); } }, 30)));   // a new level: new vocabulary test (after teachpractice.js repaints the tag)
+  apply();
+})();
+</script>
 <script src="../common/menu.js?v=6"></script>
 <script>
 // until this tool is in menu.js: make sure the tool menu names this page (the certificate reads it)

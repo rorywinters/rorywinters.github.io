@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- MEASUREMENT LAB - SPRING SCALE - V2 (levels, spread readings, clear objects) -->
+<!-- MEASUREMENT LAB - SPRING SCALE - V3 (vocabulary: Show names + Vocabulary test) -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<title>Measurement Lab — Spring scale (V2)</title>
+<title>Measurement Lab — Spring scale (V3)</title>
 <link rel="stylesheet" href="../common/lab.css?v=9">
 </head>
 <body>
@@ -53,16 +53,18 @@
         <li>Count the lines from that number to the pointer: 3 N + 2 lines × 0.2 N = <b>3.4 N</b>.</li>
         <li><b>Level 8</b> scales come in different sizes (1 N, 2.5 N, 5 N, 10 N, 20 N, 50 N). Work out the line value again for each one.</li>
         <li><b>Level 9:</b> these scales are <b>not on zero</b>. The second scale shows the same scale with nothing hanging: that reading is the <b>zero error</b>. Force = reading − zero error.</li>
+        <li><b>Words:</b> in Practice, <b>Show names</b> labels each part of the spring scale (hook, spring, indicator …). In Test, the <b>Vocabulary test</b> asks the name of each part (5 choices each).</li>
       </ol>
     </details>
   </div>
 </main>
-<footer>V2 · Every round of 10 uses the whole scale (one question in each part of it) and a different object each time. Tubular spring scale (force meter, newton meter) hanging from a stand. Level 7: 10 N scale, 0.2 N lines. Level 8: 1 N to 50 N scales — work out the line value. Level 9: zero error — subtract the empty-scale reading. The reading is never shown until you answer.</footer>
+<footer>V3 · Every round of 10 uses the whole scale (one question in each part of it) and a different object each time. Tubular spring scale (force meter, newton meter) hanging from a stand. Level 7: 10 N scale, 0.2 N lines. Level 8: 1 N to 50 N scales — work out the line value. Level 9: zero error — subtract the empty-scale reading. The reading is never shown until you answer.</footer>
 <script src="../common/levels.js?v=5"></script>
 <script src="../common/session.js?v=6"></script>
 <script src="../common/testmode.js?v=2"></script>
 <script src="../common/liveread.js?v=2"></script>
 <script src="../common/results.js?v=2"></script>
+<script src="../common/vocab.js?v=1"></script>
 <script src="../common/lab.js?v=25"></script>
 <script>
 // ==========================================================
@@ -79,6 +81,8 @@
 //  Level 3: zero error. A second scale beside it shows the same scale
 //  with nothing hanging; force = reading − zero error.
 //  Forces are kept in hundredths of a newton; readings sit on a line.
+//  V3: vocabulary (common/vocab.js): Show names (Practice) and a Vocabulary
+//  test (Test row: Reading test | Vocabulary test).
 // ==========================================================
 // tool menu (same list as the other pages)
 document.getElementById('toolNav').innerHTML = [['ruler','Ruler · Levels 7–9'],['building-tape','Building tape · Levels 10–10+'],['sewing-tape','Sewing tape · Levels 7–10'],['graduated-cylinder','Graduated cylinder · Levels 7–10+'],['triple-beam-balance','Triple beam balance · Levels 7–9'],['spring-scale','Spring scale · Levels 7–9'],['thermometer','Thermometer · Levels 7–10++'],['dial-thermometer','Dial thermometer · Levels 7–10'],['syringe','Syringe · Levels 7–10'],['measuring-cup','Measuring cup · Levels 7–10++'],['vernier-caliper','Vernier caliper · Levels 9–10+']]
@@ -343,6 +347,33 @@ const views = [
   { id: 'object', label: 'Object close-up', short: 'Object', box: objBox },
   { id: 'zero', label: 'Empty scale close-up', short: 'Empty scale', box: (it, n) => LEVEL === 3 ? closeBox(DX, yOf(it.s, it.z), it.s, n) : closeBox(0, yOf(it.s, it.r), it.s, n) },
 ];
+// V3: vocabulary (common/vocab.js): Show names in Practice, Vocabulary test in Test.
+// Every `at` is in drawScale()'s own coordinates (TOP, LEN, TW, yOf(), hookY(); main scale at x = 0).
+const coilAt = it => { const top = -6, bot = yOf(it.s, it.r), n = Math.max(3, Math.min(16, Math.round((bot - top) / 40))); return { x: TW - 9, y: top + (bot - top) * 1.25 / n }; };
+const RX = dx => LEVEL === 3 ? 80 : dx;     // Level 9: the empty scale is on the right, so tags stay between the two scales
+const VOCAB = {
+  parts: [
+    { name: 'Ring', syn: ['Top ring', 'Loop', 'Hanging ring', 'Eye'], def: 'The loop at the top. The scale hangs from it on a stand or your finger.',
+      at: () => ({ x: -20, y: -96 }), label: { dx: -120, dy: -10 } },
+    { name: 'Capacity', syn: ['Capacity label', 'Maximum force', 'Cap', 'Top cap', 'Range'], def: 'The largest force the scale can measure, printed on the top cap (for example 10 N).',
+      at: () => ({ x: TW + 6, y: -40 }), get label() { return { dx: RX(130), dy: -30 }; } },
+    { name: 'Spring', syn: ['Coil', 'Coil spring'], def: 'The coiled steel spring inside. It stretches more when a bigger force pulls on it.',
+      at: coilAt, get label() { return { dx: RX(150), dy: 10 }; } },
+    { name: 'Tube', syn: ['Barrel', 'Casing', 'Body', 'Clear tube', 'Housing'], def: 'The clear tube that holds the spring and has the scale printed on it.',
+      at: () => ({ x: TW, y: TOP + LEN + 20 }), get label() { return { dx: RX(140), dy: 0 }; } },
+    { name: 'Indicator', syn: ['Pointer', 'Indicator line', 'Marker', 'Red indicator', 'Needle'], def: 'The red line that moves down with the spring. Read the scale where it sits.',
+      at: it => ({ x: TW + 12, y: yOf(it.s, it.r) }), get label() { return { dx: RX(150), dy: 30 }; } },
+    { name: 'Graduations', syn: ['Scale lines', 'Lines', 'Marks', 'Scale', 'Divisions', 'Newton scale'], def: 'The lines printed on the tube, in newtons (N). Each small line is part of a newton.',
+      at: it => ({ x: -TW + 20, y: yOf(it.s, it.s.num + it.s.line) }), label: { dx: -170, dy: 10 } },
+    { name: 'Zero mark', syn: ['Zero line', 'Zero', '0 mark', 'Zero point'], def: 'The 0 line at the top of the scale. With nothing hanging, the indicator should sit on it.',
+      at: () => ({ x: -TW + 8, y: TOP }), label: { dx: -170, dy: -30 } },
+    { name: 'Hook', syn: ['Load hook'], def: 'The hook at the bottom. The object being weighed hangs from it.',
+      at: it => ({ x: -7, y: hookY(it, it.r) + 44 }), label: { dx: -150, dy: 10 } },
+    { name: 'Zero error', syn: ['Zero offset', 'Offset'], def: 'The reading when nothing is hanging. Take it away from the reading to get the force.',
+      when: () => LEVEL === 3, at: it => ({ x: DX + TW + 12, y: yOf(it.s, it.z) }), label: { dx: 150, dy: 20 } },
+  ],
+  extra: ['Rider', 'Beam', 'Pan', 'Bulb', 'Meniscus', 'Vernier scale', 'Tare button', 'Thimble', 'Counterweight', 'Anvil'],
+};
 function showLevel() {
   document.getElementById('gradeChip').textContent = 'Level ' + MLabLevels.label(LEVEL); MLabLevels.paint(LEVEL);
   document.querySelectorAll('[data-level]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.level === LEVEL)));
@@ -352,7 +383,7 @@ function showLevel() {
 let API;
 function setLevel(n) { LEVEL = n; showLevel(); try { history.replaceState(null, '', MLabLevels.query(n)); } catch (e) {} API.preset('whole'); API.newRound(); }
 showLevel();
-MLab.start({ views, makeRound, draw, parse, hint, format, breakdown,
+MLab.start({ views, makeRound, vocab: VOCAB, draw, parse, hint, format, breakdown,
   unit: () => 'N', inputmode: 'decimal', keys: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '.', '⌫'],
   setup(api) { API = api; showLevel(); document.querySelectorAll('[data-level]').forEach(b => b.onclick = () => setLevel(+b.dataset.level)); },
   roundDone(items, el) {
