@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- MEASUREMENT LAB - AREA & VOLUME CONVERSIONS - V7 (test version for Rory) -->
+<!-- MEASUREMENT LAB - AREA & VOLUME CONVERSIONS - V8 (test version for Rory) -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<title>Measurement Lab — Area &amp; volume conversions (V7)</title>
+<title>Measurement Lab — Area &amp; volume conversions (V8)</title>
 <link rel="stylesheet" href="../common/lab.css?v=9">
 <style>
 .pic{background:linear-gradient(#fbfdff,#e7eff5);border:1px solid var(--line);border-radius:10px;padding:6px}
@@ -67,14 +67,14 @@
     </details>
   </div>
 </main>
-<footer>V7 · Test version. Level 10: lengths. Level 10+: area of a rectangle. Level 10++: volume of a box. Shape: Combined adds an L shape (two rectangles) and a box with a cube on top. Whole centimetres under 10. Manitoba Grade 10 Introduction to Applied and Pre-Calculus Mathematics, 10I.M.2 and 10I.M.3.</footer>
+<footer>V8 · Test version. Level 10: lengths. Level 10+: area of a rectangle. Level 10++: volume of a box. Shape: Combined adds an L shape (two rectangles) and a box with a cube on top. Whole centimetres under 10. Manitoba Grade 10 Introduction to Applied and Pre-Calculus Mathematics, 10I.M.2 and 10I.M.3.</footer>
 <script src="../common/levels.js?v=6"></script>
 <script src="../common/session.js?v=7"></script>
 <script src="../common/testmode.js?v=2"></script>
 <script src="../common/results.js?v=2"></script>
 <script>
 // ==========================================================
-//  MEASUREMENT LAB - AREA & VOLUME CONVERSIONS - V7
+//  MEASUREMENT LAB - AREA & VOLUME CONVERSIONS - V8
 //  Level 1 (10): convert one length, cm -> in.
 //  Level 2 (10+): rectangle, area cm² -> in².  Level 3 (10++): box, volume cm³ -> in³.
 //  All sizes are whole centimetres from 1 to 9.
@@ -203,12 +203,11 @@ function draw(it) {
     const br = Math.abs(ux) > 0.9 ? tw(t) / 2 : FS * 0.75;            // horizontal text: wide break on a level line, short on an upright one
     const half = Math.min(br, L / 2 - 14);
     // V7: too short for the size to fit in a break: unbroken line, size just outside it (below a level line, beside an upright one)
-    // V7 (drafting convention for small sizes): the arrows go OUTSIDE the extension lines and point in,
-    // a thin line joins the extension lines, and the size is written outside (below / above a level line, to the left of an upright one)
+    // V7 (drafting convention for small sizes): the arrows go OUTSIDE the extension lines and point in
+    // (V8: no line between the extension lines, Rory), and the size is written outside (below / above a level line, to the left of an upright one)
     if (half < br - 1) {
       const A = 20, tp = [P0[0] - ux * TIPGAP, P0[1] - uy * TIPGAP], tq = [Q0[0] + ux * TIPGAP, Q0[1] + uy * TIPGAP];
-      return `<line x1="${P0[0]}" y1="${P0[1]}" x2="${Q0[0]}" y2="${Q0[1]}" stroke="${LC}" stroke-width="1.2"/>` +
-        `<line x1="${tp[0] - ux * A}" y1="${tp[1] - uy * A}" x2="${tp[0]}" y2="${tp[1]}" stroke="${LC}" stroke-width="1.5" marker-end="url(#a)"/>` +
+      return `<line x1="${tp[0] - ux * A}" y1="${tp[1] - uy * A}" x2="${tp[0]}" y2="${tp[1]}" stroke="${LC}" stroke-width="1.5" marker-end="url(#a)"/>` +
         `<line x1="${tq[0] + ux * A}" y1="${tq[1] + uy * A}" x2="${tq[0]}" y2="${tq[1]}" stroke="${LC}" stroke-width="1.5" marker-end="url(#a)"/>` +
         (Math.abs(ux) > 0.9 ? txt(mx, my + (SIDE < 0 ? -FS * 0.95 : FS * 0.95), t) : `<text x="${mx + (SIDE === 2 ? 12 : -12)}" y="${my + FS * 0.36}" font-size="${FS}" font-weight="700" fill="${TC}" text-anchor="${SIDE === 2 ? 'start' : 'end'}">${t}</text>`);
     }
@@ -223,6 +222,12 @@ function draw(it) {
     `<polygon points="${x + w},${y} ${x + w + dp},${y - dp} ${x + w + dp},${y + hh - dp} ${x + w},${y + hh}" fill="#b4a3e6" stroke="${col}" stroke-width="2"/>` +
     `<rect x="${x}" y="${y}" width="${w}" height="${hh}" fill="#cdbff3" stroke="${col}" stroke-width="2"/>`;
   const depthDim = (ax, ay, bx, by, t) => { const o = OFF, L = Math.hypot(bx - ax, by - ay), ux = (bx - ax) / L, uy = (by - ay) / L, mx = (ax + bx) / 2 + o, my = (ay + by) / 2;
+    const e1 = ext(ax + GAP, ay, ax + o + EXT, ay) + ext(bx + GAP, by, bx + o + EXT, by), tx = `<text x="${mx + 14}" y="${my + FS * 0.36}" font-size="${FS}" font-weight="700" fill="${TC}" text-anchor="start">${t}</text>`;
+    if (L < 46) {    // short: arrows outside, pointing in, no line between (drafting convention)
+      const A = 18, p = [ax + o - ux * TIPGAP, ay - uy * TIPGAP], q = [bx + o + ux * TIPGAP, by + uy * TIPGAP];
+      return e1 + `<line x1="${p[0] - ux * A}" y1="${p[1] - uy * A}" x2="${p[0]}" y2="${p[1]}" stroke="${LC}" stroke-width="1.5" marker-end="url(#a)"/>` +
+        `<line x1="${q[0] + ux * A}" y1="${q[1] + uy * A}" x2="${q[0]}" y2="${q[1]}" stroke="${LC}" stroke-width="1.5" marker-end="url(#a)"/>` + tx;
+    }
     return ext(ax + GAP, ay, ax + o + EXT, ay) + ext(bx + GAP, by, bx + o + EXT, by) +
       `<line x1="${ax + o + ux * TIPGAP}" y1="${ay + uy * TIPGAP}" x2="${bx + o - ux * TIPGAP}" y2="${by - uy * TIPGAP}" stroke="${LC}" stroke-width="1.5" marker-start="url(#a)" marker-end="url(#a)"/>` +
       `<text x="${mx + 14}" y="${my + FS * 0.36}" font-size="${FS}" font-weight="700" fill="${TC}" text-anchor="start">${t}</text>`; };
@@ -253,12 +258,7 @@ function draw(it) {
       `<polygon points="${x + w},${y} ${x + w + dp},${y - dp} ${x + w + dp},${y + hh - dp} ${x + w},${y + hh}" fill="#b4a3e6" stroke="${col}" stroke-width="2"/>` +
       `<rect x="${x}" y="${y}" width="${w}" height="${hh}" fill="#cdbff3" stroke="${col}" stroke-width="2"/>` +
       dimBelow(x, x + w, y + hh, d[0] + ' cm') + dimLeft(y, y + hh, x, d[2] + ' cm');
-    // depth: along the receding edge, off to the right; extension lines run level out from the two bottom-right corners
-    const ax = x + w, ay = y + hh, bx = x + w + dp, by = y + hh - dp, o = OFF;
-    const t3 = d[1] + ' cm', mx = (ax + bx) / 2 + o, my = (ay + by) / 2;   // a short slanted dimension: unbroken line, size beside it
-    h += ext(ax + GAP, ay, ax + o + EXT, ay) + ext(bx + GAP, by, bx + o + EXT, by) +
-      `<line x1="${ax + o + (bx - ax) / Math.hypot(bx - ax, by - ay) * TIPGAP}" y1="${ay + (by - ay) / Math.hypot(bx - ax, by - ay) * TIPGAP}" x2="${bx + o - (bx - ax) / Math.hypot(bx - ax, by - ay) * TIPGAP}" y2="${by - (by - ay) / Math.hypot(bx - ax, by - ay) * TIPGAP}" stroke="${LC}" stroke-width="1.5" marker-start="url(#a)" marker-end="url(#a)"/>` +
-      `<text x="${mx + 14}" y="${my + FS * 0.36}" font-size="${FS}" font-weight="700" fill="${TC}" text-anchor="start">${t3}</text>`;
+    h += depthDim(x + w, y + hh, x + w + dp, y + hh - dp, d[1] + ' cm');   // depth: along the receding edge, off to the right
   }
   g.innerHTML = `<defs><marker id="a" viewBox="0 0 12 6" refX="12" refY="3" markerWidth="12" markerHeight="6" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.6 L12,3 L0,5.4 z" fill="#c2410c"/></marker></defs>
     <text x="16" y="34" font-size="22" font-weight="700" fill="#1b2a35">${it.name}</text>
