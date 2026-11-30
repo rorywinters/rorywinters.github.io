@@ -1438,6 +1438,63 @@ function crReset() {
   CRK.spawnT = rnd(4, 8); CRK.behindT = rnd(50, 80);
   crPlan();
 }
+// Build 20: a vehicle stuck behind you on the country road for 3 s goes round you, but only where the
+// centre line is dashed (no hill or curve), it can see far enough ahead, and nothing is coming
+function crSightDir(s, dir, max = 300) {
+  const y0 = crH(s) + 1.1; let maxA = -1e9;
+  for (let t = 4; t <= max; t += 4) {
+    const yt = crH(s + dir * t);
+    if ((yt + 0.7 - y0) / t < maxA) return t - 4;
+    maxA = Math.max(maxA, (yt - y0) / t);
+  }
+  return max;
+}
+function crPass(c, dt, gapP, pdMin, pdMax, slowP, ps) {
+  const K = c.K, lane = crLane(c.s), edge = crEdge(c.s);
+  const eMin = c.dir > 0 ? pdMin : -pdMax;                       // your car's left-most edge, as this driver sees the road (+ = its right)
+  const eT = Math.min(-lane, eMin - K.hw - 0.8);                  // where its centre goes: the other lane, clear of you
+  const fits = eT >= -(edge - K.hw - 0.15);
+  const rel = (ps - c.s) * c.dir;                                 // how far ahead of it you are
+  const blocked = gapP < 1e9 && gapP < 40;
+  if (blocked && slowP) { if (c.v < 2.5) c.pblkT = (c.pblkT || 0) + dt; } else if (!c.pass) c.pblkT = 0;
+  const len = Math.max(0, rel) + K.len / 2 + CAR_HALF_P + 15;
+  const clear = () => {
+    const s1 = c.s + c.dir * len;
+    if (Math.min(c.s, s1) < CR.SMIN + 20 || Math.max(c.s, s1) > CR.SMAX - 20) return false;
+    for (let t = 0; t <= len; t += 4) if (crZone(c.s + c.dir * t)) return false;                 // solid line (hill or curve)
+    if (crSightDir(c.s, c.dir) < len + 150) return false;                                       // can't see far enough
+    for (const o of CRK.veh) {
+      if (o === c) continue;
+      const a = (o.s - c.s) * c.dir;
+      if (o.dir !== c.dir && a > -10 && a < len + 250) return false;                            // something coming
+      if (o.dir === c.dir && o.pass && Math.abs(a) < len + 40) return false;                    // someone else is going round
+      if (o.dir === c.dir && a > rel && a < rel + 30) return false;                             // a line of traffic ahead of you
+    }
+    for (const a of CRK.ani) if (crOnRoadNow(a) && (a.s - c.s) * c.dir > -5 && (a.s - c.s) * c.dir < len + 40) return false;
+    return true;
+  };
+  if (!c.pass && blocked && slowP && fits && c.pblkT > 3 && clear()) { c.pass = 2; c.passT = now; }
+  if (c.pass) {
+    const beside = (c.s + c.dir * K.len / 2 - (ps - c.dir * CAR_HALF_P)) * c.dir > -0.6;         // its front is up beside you
+    if (rel < -(K.len / 2 + CAR_HALF_P + 4)) c.pass = 0;                                        // past you: back into its lane
+    else if (!beside && (Math.abs(P.v) > 1.5 || !fits || !clear())) c.pass = 0;                 // you moved off, or something is coming
+  }
+  const besideNow = rel > -(K.len / 2 + CAR_HALF_P + 4) && rel < K.len / 2 + CAR_HALF_P + 1;
+  let tgt = c.pass ? (now - c.passT < 1 ? (c.sw || 0) : Math.max(0, lane - eT)) : 0;
+  if (!c.pass && besideNow && (c.sw || 0) > 0) tgt = c.sw;                                     // never slide back into you
+  c.swT = tgt;
+}
+function crSide(c, dt) {
+  const sw = c.sw || 0, tgt = c.swT || 0;
+  if (!sw && !tgt && !c.yaw) return;
+  const rate = Math.min(1.5, Math.max(0.15, c.v * (0.3 + 0.5 * Math.max(0, Math.min(1, (6 - c.v) / 4)))));
+  const d = Math.max(-rate * dt, Math.min(rate * dt, tgt - sw));
+  c.sw = sw + d;
+  const yt = Math.max(-0.5, Math.min(0.5, Math.atan2(d, Math.max(c.v * dt, 1e-3))));
+  c.yaw = (c.yaw || 0) + (yt - (c.yaw || 0)) * Math.min(1, dt * 6);
+  if (Math.abs(c.yaw) < 1e-3 && Math.abs(c.sw) < 1e-3) { c.yaw = 0; c.sw = 0; }
+  c.off = c.dir * (crLane(c.s) - c.sw);
+}
 // one simulation step of the country road (vehicles, animals, hints); called from the frame loop
 function crStep(dt) {
   const q = crProj(P.x, P.z); CRK.ps = q.s; CRK.pd = q.d;
@@ -1451,32 +1508,63 @@ function crStep(dt) {
   }
   // a car comes up behind you once
   if (!CRK.behindDone && (CRK.behindT -= dt) <= 0 && ps > 60 && ps < CR.L - 400) { CRK.behindDone = true; crAddVeh(pick(['car', 'pickup']), ps - 170, 1); }
+  // Build 20: the student's car across the road (all four corners), for the other vehicles
+  const pf = [Math.sin(P.h), Math.cos(P.h)], pr = [-pf[1], pf[0]];
+  let pdMin = 99, pdMax = -99;
+  for (const [lx, lz] of [[CAR_HW, CAR_HALF_P], [-CAR_HW, CAR_HALF_P], [CAR_HW, -CAR_HALF_P], [-CAR_HW, -CAR_HALF_P]]) {
+    const d = crProj(P.x + pf[0] * lz + pr[0] * lx, P.z + pf[1] * lz + pr[1] * lx).d;
+    pdMin = Math.min(pdMin, d); pdMax = Math.max(pdMax, d);
+  }
+  const slowP = Math.abs(P.v) < 1;
   // vehicles
   for (const c of CRK.veh) {
     const K = c.K;
+    c.blk = null;
     let vt = crGravel(c.s) ? K.vg : K.vp;
     if (c.kind === 'tractor') {
       if (c.state === 'drive' && c.s >= CR.APPROACH[0][0] - 2) c.state = 'pull';
       if (c.state === 'pull') { vt = 2.5; c.off = Math.min(7.2, c.off + c.v * dt * 0.35); c.yaw = -0.33; if (c.off >= 7.2) { c.state = 'parked'; c.yaw = -0.15; } }
       if (c.state === 'parked') vt = 0;
       c.mesh.userData.beacon.material = CR_BEACON[Math.floor(now * 1.6) % 2];
-    } else c.off = c.dir * crLane(c.s);
+    } else c.off = c.dir * (crLane(c.s) - (c.sw || 0));      // Build 20: sw = how far left of its lane it has moved to go round you
     // anything ahead in my lane?
     let gap = 1e9, gv = 0;
-    const lane = c.off, look = (o_s, o_d, o_len, o_v) => {
-      if (Math.abs(o_d - lane) > 2.3) return;
+    let gapP = 1e9;
+    const lane = c.off, look = (o_s, o_d, o_len, o_v, who) => {
+      if (Math.abs(o_d - lane) > 2.3 || who === c.squeeze) return;
       const ahead = (o_s - c.s) * c.dir - (K.len + o_len) / 2;
-      if (ahead > -1.5 && ahead < gap) { gap = ahead; gv = o_v; }
+      if (ahead > -1.5 && ahead < gap) { gap = ahead; gv = o_v; c.blk = who; }
     };
-    for (const o of CRK.veh) if (o !== c && o.state !== 'parked') look(o.s, o.off, o.K.len, o.dir === c.dir ? o.v : 0);
-    for (const a of CRK.ani) if (crOnRoadNow(a)) look(a.s, a.d, a.kind === 'cow' ? 2 : 1.4, 0);
-    look(ps, q.d, 4.4, fwd === c.dir ? Math.max(0, P.v) : 0);
-    if (gap < 1e9 && c.state !== 'parked') vt = Math.min(vt, gv + Math.sqrt(2 * 3.5 * Math.max(0, gap - 5 - 1.2 * gv)));
+    for (const o of CRK.veh) if (o !== c && o.state !== 'parked') look(o.s, o.off, o.K.len, o.dir === c.dir ? o.v : 0, o);
+    for (const a of CRK.ani) if (crOnRoadNow(a)) look(a.s, a.d, a.kind === 'cow' ? 2 : 1.4, 0, a);
+    // Build 20: you, by where your whole car is across the road (not just its middle)
+    if (c.off - K.hw - 0.45 < pdMax && c.off + K.hw + 0.45 > pdMin) {
+      const ahead = (ps - c.s) * c.dir - (K.len + 2 * CAR_HALF_P) / 2;
+      if (ahead > -1.5 && ahead < gap) { gap = ahead; gv = fwd === c.dir ? Math.max(0, P.v) : 0; c.blk = P; }
+      if (ahead > -1.5) gapP = ahead;
+    }
+    if (c.kind !== 'tractor') crPass(c, dt, gapP, pdMin, pdMax, slowP, ps);
+    if (gap < 1e9 && c.state !== 'parked') vt = Math.min(vt, gv + Math.sqrt(2 * 3.5 * Math.max(0, gap - (c.blk === P ? (c.pass ? 0.8 : gv < 0.5 ? 4 : 5) : 5) - 1.2 * gv)));
+    if (c.pass) vt = Math.min(vt, now - c.passT < 1 ? 0 : 12);
     c.v = c.v < vt ? Math.min(vt, c.v + 1.6 * dt) : Math.max(vt, c.v - 9 * dt);
     if (gap < 1) c.v = Math.min(c.v, gv);
     c.s += c.dir * c.v * dt;
+    if (c.kind !== 'tractor') crSide(c, dt);
     crPoseVeh(c);
     const lit = night ? MAT.tailOn : MAT.tail; c.mesh.userData.tails.forEach(o => { o.material = lit; });
+    const ud = c.mesh.userData;      // Build 20: signal out (left) and back in (right) when going round you
+    if (ud.sigL && (c.pass || c.sw || c.sigOn)) {
+      const sg = c.pass ? ((c.sw || 0) < (c.swT || 0) - 0.2 || now - c.passT < 1 ? 'L' : '') : (c.sw || 0) > 0.4 ? 'R' : '', bl = Math.floor(now * 2.5) % 2 === 0;
+      ud.sigL.forEach(o => { o.material = bl && sg === 'L' ? MAT.amberOn : MAT.amberOff; });
+      ud.sigR.forEach(o => { o.material = bl && sg === 'R' ? MAT.amberOn : MAT.amberOff; });
+      c.sigOn = !!sg;
+    }
+  }
+  for (const c of CRK.veh) {     // Build 20: two vehicles stopped nose to nose for 6 s, each waiting for the other: let them by
+    if (c.squeeze && (!CRK.veh.includes(c.squeeze) || Math.abs(c.squeeze.s - c.s) > 30)) c.squeeze = null;
+    const o = c.blk;
+    if (o && o.K && c.v < 0.05 && o.blk === c && o.v < 0.05) { c.dlT = (c.dlT || 0) + dt; if (c.dlT > 6) { c.squeeze = o; o.squeeze = c; c.dlT = 0; } }
+    else c.dlT = 0;
   }
   CRK.veh = CRK.veh.filter(c => {
     const gone = (c.dir < 0 && (c.s < ps - 140 || c.s < CR.SMIN + 15)) || (c.dir > 0 && c.kind !== 'tractor' && (c.s < ps - 260 || c.s > CR.SMAX - 15));
@@ -2956,9 +3044,107 @@ function rbYieldToPlayer(c, n) {
   return front < 4 && front > -1;
 }
 const inRing = (x, z) => RB_NODES.some(n => Math.hypot(x - n.x, z - n.z) < RB.r1 + 0.8);
+// ---------- Build 20 (Rory: 'NPCs sometimes don't go around the car') ----------
+// AI cars and the student's car: they never drive into it (they stop 2-4 m behind). If the student is
+// stopped or crawling in their lane in the middle of a block for 3 s, they signal, swing out round it
+// when the other lane is clear, and pull back in. Never in an intersection, a roundabout, near a
+// crosswalk or with a car coming; then they wait. A car only partly in the lane gets nudged round if
+// there is room in the lane. None of this ever counts as a mistake for the student.
+const PASS = { gap: 2.15, clear: 2.8, wait: 3, nodeD: 22, maxOff: -(2 * LANE + 0.8), slow: 1.0, back: 2.45 };
+function pBodyPts() {          // points along the middle of the student's car, bumper to bumper
+  const f = [Math.sin(P.h), Math.cos(P.h)], out = [];
+  for (let q = 0; q <= 6; q++) { const k = -CAR_HALF_P + CAR_HALF_P * q / 3; out.push([P.x + f[0] * k, P.z + f[1] * k]); }
+  return out;
+}
+function laneFrame(c) {        // the AI car's lane centre (no sideways offset), forward and right
+  const q = pathPos(c), f = [Math.sin(q.h), Math.cos(q.h)];
+  return { x: q.x, z: q.z, h: q.h, f, r: [-f[1], f[0]] };
+}
+const relTo = (L, x, z) => { const w = [x - L.x, z - L.z]; return [dot(w, L.f), dot(w, L.r)]; };    // [ahead, to the right]
+// one straight piece of street from u0 to u1 on my path, well away from every intersection and roundabout
+function straightRun(c, u0, u1) {
+  if (u1 > c.path.len - 1) return false;
+  const h0 = pathPos({ path: c.path, u: Math.max(0, u0) }).h;
+  for (let u = Math.max(0, u0); ; u += 2) {
+    const q = pathPos({ path: c.path, u: Math.min(u, u1) });
+    if (Math.abs(wrapA(q.h - h0)) > 0.02) return false;
+    for (const n of NODES) if (Math.max(Math.abs(q.x - n.x), Math.abs(q.z - n.z)) < (n.round ? RB.s1 + 8 : PASS.nodeD)) return false;
+    if (u >= u1) return true;
+  }
+}
+// is the other lane clear for going round the student (len = metres of street the pass needs)?
+function passClear(c, L, len, near) {
+  const far = Math.max(...near.map(p => p[0]));
+  for (const o of AI) {
+    if (o === c) continue;
+    const [al, lt] = relTo(L, o.x, o.z), same = Math.cos(o.h - L.h) > 0.7;
+    if (lt < -0.8 && lt > -9 && al > -12 && al < len + (same ? 15 : 80)) return false;      // in the other lane (coming, or already going round)
+    if (!same && al > -12 && al < len + 60 && Math.abs(lt) < 14) return false;              // turning in from the next intersection
+    if (Math.abs(lt) < 1.8 && al > far - 1 && al < far + 25) return false;                  // a car just ahead of the student: a line of cars, or no room to get back in
+    if (o.pass === 2 && al > -30 && al < len + 30) return false;                            // someone else is already going round
+  }
+  for (const p of PEDS) if (pedInRoad(p)) { const [al, lt] = relTo(L, p.x, p.z); if (al > -5 && al < len + 20 && Math.abs(lt) < 9) return false; }
+  for (const w of WALK) { const [al, lt] = relTo(L, w.x, w.z); if (al > -5 && al < len + 10 && lt > -8 && lt < 3) return false; }
+  return true;
+}
+// the student's car: brake for it, and decide when to go round it (sets c.pVt = speed limit, c.offT = sideways target)
+function passLogic(c, dt) {
+  const L = laneFrame(c), pr = pBodyPts().map(([x, z]) => relTo(L, x, z));
+  const slowP = Math.abs(P.v) < PASS.slow && !P.inNode;
+  // 1. never into it: stop 4 m behind a stopped car (room to pull out), 2.6 m behind a moving one
+  //    (further back if it will take more room to steer round, up to 7 m)
+  let minAl = 99, sideC = 0;
+  for (const [al, lt] of pr) {
+    if (al > -1.5 && al < 32 && Math.abs(lt - c.off) < PASS.gap) minAl = Math.min(minAl, al);
+    if (al > -4.7 && al < 32) sideC = Math.min(sideC, lt - PASS.gap);
+  }
+  const stopGap = c.pass === 2 ? 0.8 : slowP ? Math.min(7, Math.max(4, -sideC / 0.75 + 0.8)) : 2.6;
+  if (minAl < 99) c.pVt = Math.sqrt(2 * 3 * Math.max(0, minAl - 2.2 - stopGap));
+  // 2. how far left my centre would have to be to clear it
+  const near = pr.filter(p => p[0] > -4.7 && p[0] < 32);
+  const inLane = near.some(p => Math.abs(p[1]) < PASS.gap);
+  let need = 0, needN = 0;                // out into the other lane: 2.8 m centre to centre; a nudge in my lane: 2.45 m
+  if (inLane || c.pass) for (const [, lt] of near) { need = Math.min(need, lt - PASS.clear); needN = Math.min(needN, lt - PASS.back); }
+  const fits = need >= PASS.maxOff, cross = needN < -(LANE - 0.95);
+  if (minAl < 99 && slowP) { if (c.v < 2.5) c.pblkT = (c.pblkT || 0) + dt; } else if (!c.pass) c.pblkT = 0;
+  const len = near.length ? Math.max(...near.map(p => p[0])) + 14 : 0;
+  if (!c.pass && inLane && slowP && fits && (c.state === 'approach' || c.state === 'exit') && straightRun(c, c.u - 3, c.u + len)) {
+    if (!cross) c.pass = 1;                                                            // nudge round inside my own lane
+    else if (c.pblkT > PASS.wait && passClear(c, L, len, near)) { c.pass = 2; c.passT = now; }   // out into the other lane
+  }
+  if (c.pass) {
+    const beside = near.length && Math.min(...near.map(p => p[0])) < 2.2 + 0.6;      // my front is up beside the student's car
+    if (!near.length) c.pass = 0;                                                     // past it: pull back in
+    else if (!beside && (Math.abs(P.v) > 1.5 || !fits || (c.pass === 2 && !passClear(c, L, len, near)) || (c.pass === 1 && cross))) c.pass = 0;   // it moved off, or a car is coming: stay behind
+  }
+  if (c.pass === 2) c.pVt = Math.min(c.pVt, now - c.passT < 1 ? 0 : 7);           // signal first, then go round at a walking-pace-to-25 km/h
+  if (c.pass === 1) c.pVt = Math.min(c.pVt, 8);
+  let tgt = c.pass === 2 ? Math.max(PASS.maxOff, need) : c.pass === 1 ? needN : c.nudgeR > now ? 1.1 : 0;
+  if (c.pass === 2 && now - c.passT < 1) tgt = c.off;
+  for (const [al, lt] of pr) if (al > -2.6 && al < 2.6) {                            // never slide sideways into it (beside my body)
+    if (lt >= c.off) tgt = Math.min(tgt, Math.max(c.off, lt - PASS.back));
+    else tgt = Math.max(tgt, Math.min(c.off, lt + PASS.back));
+  }
+  c.offT = tgt;
+  c.passSig = c.pass === 2 ? (c.off > need + 0.3 ? 'L' : '') : !c.pass && c.off < -0.6 ? 'R' : '';
+}
+// move the car sideways toward c.offT (smoothly, like steering), and turn it the way it is moving
+function sideStep(c, dt) {
+  if (c.offT === undefined) c.offT = 0;
+  if (c.offT === 0 && c.off === 0 && !c.yawO) return;
+  const rate = Math.max(0.15, c.v * (0.3 + 0.5 * Math.max(0, Math.min(1, (6 - c.v) / 4))));    // tight at walking pace, gentle at speed
+  const d = Math.max(-rate * dt, Math.min(rate * dt, c.offT - c.off));
+  c.off += d;
+  const yt = Math.max(-0.6, Math.min(0.6, Math.atan2(-d, Math.max(c.v * dt, 1e-3))));
+  c.yawO = (c.yawO || 0) + (yt - (c.yawO || 0)) * Math.min(1, dt * 6);
+  if (Math.abs(c.yawO) < 1e-3 && Math.abs(c.off) < 1e-3) { c.yawO = 0; c.off = 0; }
+  const r = [-Math.cos(c.h), Math.sin(c.h)];
+  c.x += r[0] * c.off; c.z += r[1] * c.off; c.h += c.yawO;
+}
 function stepAI(dt) {
   for (const c of AI) {
     const n = c.node, rb = !!n.round, sg = !!n.sig;
+    c.blk = null; c.pVt = 99; c.off = c.off || 0; c.offT = 0;
     const toStop = c.path.uStop - c.u;
     const onExit = rb && c.u > c.path.uArc;
     let vt = c.state === 'crossing' ? (rb ? (onExit ? Math.min(c.cruise, 6.5 + (c.u - c.path.uArc) * 0.35) : 6.5) : c.turn === 'S' ? c.cruise : 5.5) : c.cruise;
@@ -2992,12 +3178,20 @@ function stepAI(dt) {
       }
     } else {
       const meIn = inRing(c.x, c.z);
-      const others = AI.filter(o => o !== c).map(o => [o.x, o.z]).concat([[P.x, P.z]]);
-      for (const [ox, oz] of others) {
-        if (!meIn && inRing(ox, oz)) continue;            // cars going round are handled by the yield rule
-        const w = [ox - c.x, oz - c.z], along = dot(w, f), lat = Math.abs(w[0] * f[1] - w[1] * f[0]);
-        if (along > 0 && along < 26 && lat < (meIn ? 1.4 : 1.7)) vt = Math.min(vt, Math.sqrt(2 * 3 * Math.max(0, along - 4.4 - 2.4)));
+      for (const o of AI) {
+        if (o === c || o === c.squeeze) continue;
+        if (!meIn && inRing(o.x, o.z)) continue;          // cars going round are handled by the yield rule
+        const w = [o.x - c.x, o.z - c.z], along = dot(w, f), lat = Math.abs(w[0] * f[1] - w[1] * f[0]);
+        if (along > 0 && along < 26 && lat < (meIn ? 1.4 : 1.7)) {
+          const lim = Math.sqrt(2 * 3 * Math.max(0, along - 4.4 - 2.4));
+          if (lim < vt) { vt = lim; if (lim < 1) c.blk = o; }
+          if (o.pass === 2 && Math.cos(o.h - c.h) < -0.5 && !meIn) c.nudgeR = now + 1.5;   // Build 20: a car coming round the student: squeeze over to the right
+        }
       }
+      // Build 20: the student's car (its whole length, not just its middle)
+      if (meIn || !inRing(P.x, P.z)) passLogic(c, dt);
+      else c.pass = 0;
+      if (c.pVt < vt) vt = c.pVt;
     }
     // P6: same lane into the same intersection: keep a gap even on a curve (lights let several cars through at once)
     if (sg || rb) for (const o of AI) {
@@ -3010,6 +3204,13 @@ function stepAI(dt) {
       if (!ahead) continue;
       const dd = Math.hypot(o.x - c.x, o.z - c.z);
       if (dd < 14) vt = Math.min(vt, Math.sqrt(2 * 3 * Math.max(0, dd - 6.6)));
+    }
+    if (!rb && c.state === 'crossing') {          // Build 20: turning through an intersection: brake for the student's car anywhere on my path
+      const pts = pBodyPts();
+      for (let du = 2; du <= 20; du += 1) {
+        const q = pathPos({ path: c.path, u: c.u + du });
+        if (pts.some(([x, z]) => Math.hypot(x - q.x, z - q.z) < 2.1)) { vt = Math.min(vt, Math.sqrt(6 * Math.max(0, du - 5.6))); break; }
+      }
     }
     if (rb && c.state !== 'approach' && c.state !== 'waiting')         // P7b: brake for anything stopped on my own path (e.g. you, waiting for a person on the exit)
       for (let du = 2; du <= 22; du += 1) {
@@ -3045,15 +3246,23 @@ function stepAI(dt) {
     if (c.state === 'crossing' && c.u > c.path.uOut) c.state = 'exit';
     if (c.v < 0.05) c.stillT = (c.stillT || 0) + dt; else c.stillT = 0;
     Object.assign(c, pathPos(c));
+    sideStep(c, dt);                         // Build 20: the sideways offset for going round the student
     c.mesh.position.set(c.x, 0, c.z);
     c.mesh.rotation.y = c.h;
     rrPose(c.mesh, c.x, c.z, c.h);          // P7c: up and over the overpass
     // signals: at the roundabout only a right signal, just before the exit
-    const sigTurn = rb ? (c.state !== 'exit' && c.u > c.path.uArc - 9 ? 'R' : '') : c.turn;
-    const blink = Math.floor(now * 2.5) % 2 === 0 && c.state !== 'exit';
+    const sigTurn = c.passSig || (rb ? (c.state !== 'exit' && c.u > c.path.uArc - 9 ? 'R' : '') : c.turn);
+    const blink = Math.floor(now * 2.5) % 2 === 0 && (c.state !== 'exit' || !!c.passSig);
     c.mesh.userData.sigL.forEach(o => { o.material = blink && sigTurn === 'L' ? MAT.amberOn : MAT.amberOff; });
     c.mesh.userData.sigR.forEach(o => { o.material = blink && sigTurn === 'R' ? MAT.amberOn : MAT.amberOff; });
     c.mesh.userData.tails.forEach(o => { o.material = c.braking || night ? MAT.tailOn : MAT.tail; });
+  }
+  // Build 20: two AI cars stopped nose to nose, each waiting for the other, for 6 s: let them squeeze by
+  for (const c of AI) {
+    if (c.squeeze && (!AI.includes(c.squeeze) || Math.hypot(c.squeeze.x - c.x, c.squeeze.z - c.z) > 10)) c.squeeze = null;
+    const o = c.blk;
+    if (o && c.v < 0.05 && o.blk === c && o.v < 0.05) { c.dlT = (c.dlT || 0) + dt; if (c.dlT > 6) { c.squeeze = o; o.squeeze = c; c.dlT = 0; } }
+    else c.dlT = 0;
   }
   // P5: traffic passing the parking lot keeps driving on to the next stop instead of vanishing
   for (const c of AI) {
