@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- MATH: DISTANCE, AREA, VOLUME - SECTION PAGE - V1 (Rory: tabs for Distance, Area and Volume) -->
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Math: distance, area, volume · Winters Innovative Solutions</title>
+<link rel="stylesheet" href="../assets/lesson.css?v=20261129b">
+<style>
+.tbtns{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.tbtn{font:inherit;font-size:16px;padding:9px 18px;min-height:42px;border-radius:99px;border:1px solid #9cc7cf;background:#fff;color:#0e5566;cursor:pointer}
+.tbtn[aria-pressed="true"]{background:#0e7490;border-color:#0e7490;color:#fff;font-weight:700}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:4px 0 20px}
+.tcard{display:block;background:#fff;border:1px solid var(--line);border-left:8px solid #0e7490;border-radius:12px;padding:12px 14px;text-decoration:none;color:inherit}
+.tcard:hover{background:#f1f9fb}
+.tcard .lv{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#0e7490;margin-bottom:3px}
+.tcard b{display:block;font-size:16px;margin-bottom:3px}.tcard span.d{display:block;color:var(--quiet);font-size:14px}
+.tnote{color:var(--quiet);font-size:14px;margin:0 0 6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="crumb"><a href="../">Lessons</a> › Math: distance, area, volume</div>
+  <h1>Math: distance, area, volume</h1>
+  <p class="sub">Change centimetres to inches, then work out area and volume. Pick Distance, Area or Volume, then open a tool. Each tool has Practice and Test, a calculator, and a certificate when you finish.</p>
+</header>
+<div class="tbtns" role="group" aria-label="Topic">
+  <button type="button" class="tbtn" data-t="distance" aria-pressed="false" aria-controls="t-distance">Distance</button>
+  <button type="button" class="tbtn" data-t="area" aria-pressed="false" aria-controls="t-area">Area</button>
+  <button type="button" class="tbtn" data-t="volume" aria-pressed="false" aria-controls="t-volume">Volume</button>
+</div>
+<div class="tpanel" id="t-distance" role="region" aria-label="Distance" hidden>
+  <p class="tnote">Lengths: change centimetres to inches (1 in = 2.54 cm).</p>
+  <div class="tgrid">
+    <a class="tcard" href="../measurement/area-volume/"><span class="lv">Level 10</span><b>Centimetres to inches</b><span class="d">One length of an everyday object. Divide by 2.54 and round to 2 decimal places.</span></a>
+  </div>
+</div>
+<div class="tpanel" id="t-area" role="region" aria-label="Area" hidden>
+  <p class="tnote">Area in square inches (in²). Convert first, or multiply in cm² and convert after (÷ 6.4516).</p>
+  <div class="tgrid">
+    <a class="tcard" href="../measurement/area-volume/?level=10p&amp;shape=single"><span class="lv">Level 10+</span><b>Area of a rectangle</b><span class="d">Length × width of a flat rectangle, from cm to in².</span></a>
+    <a class="tcard" href="../measurement/area-volume/?level=10p&amp;shape=combined"><span class="lv">Level 10+ · Combined</span><b>Two rectangles joined</b><span class="d">An L shape: find the area of each rectangle, then add them.</span></a>
+  </div>
+</div>
+<div class="tpanel" id="t-volume" role="region" aria-label="Volume" hidden>
+  <p class="tnote">Volume in cubic inches (in³). Convert first, or multiply in cm³ and convert after (÷ 16.387).</p>
+  <div class="tgrid">
+    <a class="tcard" href="../measurement/area-volume/?level=10pp&amp;shape=single"><span class="lv">Level 10++</span><b>Volume of a box</b><span class="d">Length × width × height of a box, from cm to in³.</span></a>
+    <a class="tcard" href="../measurement/area-volume/?level=10pp&amp;shape=combined"><span class="lv">Level 10++ · Combined</span><b>A box with a cube on top</b><span class="d">Find the volume of the box and of the cube, then add them.</span></a>
+  </div>
+</div>
+<footer>Winters Innovative Solutions · <a href="https://www.youtube.com/@winters.innovative.solutions" target="_blank" rel="noreferrer">YouTube channel</a></footer>
+</div>
+<script>
+// one tab shows at a time; #distance, #area or #volume in the link opens that tab (Distance by default)
+(function () {
+  const btns = document.querySelectorAll('.tbtn[data-t]');
+  function show(k) {
+    btns.forEach(b => { const on = b.dataset.t === k; b.setAttribute('aria-pressed', String(on)); document.getElementById('t-' + b.dataset.t).hidden = !on; });
+    history.replaceState(null, '', '#' + k);
+  }
+  btns.forEach(b => b.onclick = () => show(b.dataset.t));
+  const h = location.hash.slice(1);
+  show(['distance', 'area', 'volume'].includes(h) ? h : 'distance');
+  window.addEventListener('hashchange', () => { const k = location.hash.slice(1); if (['distance', 'area', 'volume'].includes(k)) show(k); });
+})();
+</script>
+<script src="/assets/newversion.js" defer></script>
+<script src="/assets/nav.js" defer></script>
+<script src="/assets/calc.js?v=4" defer></script>
+</body>
+</html>
