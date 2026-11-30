@@ -1,5 +1,12 @@
 [
   {
+    "id": "building-tape-v5",
+    "date": "Nov 30",
+    "title": "Building tape V5: objects start off the tape, ruler-style buttons",
+    "url": "/measurement/building-tape/",
+    "note": "Same as the ruler: Line up at 0 is far left; every object starts lying below the tape (tape pulled out a random amount so it gives nothing away); Check waits until it's pushed to the hook. Views: Origin (yellow, the hook) | Whole tape | Measurement (green). Review shows a red 'your answer' line. Both levels (10 and 10+)."
+  },
+  {
     "id": "liveread-v2",
     "date": "Nov 30",
     "title": "Show reading box: beside the apparatus, reading only",
