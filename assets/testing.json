@@ -1,5 +1,12 @@
 [
   {
+    "id": "rr-tilt-v1",
+    "date": "Nov 30",
+    "title": "NEW: Road Ready build 35 — Tilt to drive + vibration (phones)",
+    "url": "/driving/road-ready/",
+    "note": "On your Samsung, sideways: SETTINGS > TILT TO DRIVE: ON. Try each neutral pose (Flat, Upright, Tilted 45°) and CALIBRATE. Tilt forward = gas, back = brake, left/right = steer; the ring on the left, under the mirror, shows what the phone reads. VIBRATION: buzz on a mistake, bump on the curb, rumble on the country-road gravel; SIGNAL TICK is optional."
+  },
+  {
     "id": "sky-ready-v1",
     "date": "Nov 30",
     "title": "NEW (draft): Sky Ready — flight simulator (Cessna-style trainer)",

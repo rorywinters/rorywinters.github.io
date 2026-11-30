@@ -2724,6 +2724,7 @@ function mistake(title, why) {
   if (now - (lastMistake[key] ?? -1e9) < MISTAKE_GAP) return false;
   lastMistake[key] = now;
   MISTAKES.push({ t: P.t, title, why, where: whereNow(), serious });
+  if (window.RR_HAPTIC) window.RR_HAPTIC.mistake(title, rrTestMode());   // build tilt: vibration
   showScore();
   // Build 10 feedback: only a small -1 above the wheel, plus the instructor's reason in PRACTICE mode (nothing in TEST mode)
   // build diff: on a Road test a serious mistake is an automatic FAIL, but the drive goes on (the finish card says so)
@@ -3108,6 +3109,7 @@ function findNext() {
 }
 
 function stepPlayer(dt) {
+  const TL = window.RR_TILT ? window.RR_TILT.step(P, dt, { gravel: SCENARIO === 'country' && crGravel(CRK.ps), auto: P.trans !== 'manual', moto: !!(typeof VEH !== 'undefined' && VEH) }) : null;   // build tilt: tiltdrive.js (also sets P.tilt for the motorcycle)
   // controls
   const steerKey = (P.keyR ? 1 : 0) - (P.keyL ? 1 : 0);
   const kmhNow = Math.abs(P.v) * 3.6;
@@ -3122,7 +3124,8 @@ function stepPlayer(dt) {
     const back = (40 + Math.abs(P.v) * 22 * sg) * (P.kbSteer ? kbSlow : 1) * dt;   // build feel: after a key tap it comes back as gently as the keys turn it
     P.wheel = Math.abs(P.wheel) <= back ? 0 : P.wheel - Math.sign(P.wheel) * back;
   }
-  const gas = Math.max(P.gas, keyGas ? 0.7 : 0), brake = P.brake || keyBrake;
+  if (TL && TL.on) P.wheel = TL.wheel;   // build tilt: tilt wins over the touch wheel while it's on
+  const gas = Math.max(P.gas, keyGas ? 0.7 : 0, TL && TL.on ? TL.gas : 0), brakeK = P.brake || keyBrake ? 1 : TL && TL.on ? TL.brake : 0, brake = brakeK > 0;   // build tilt: proportional tilt gas / brake
   const clutch = P.clutch || keyClutch, g = P.gear, man = P.trans === 'manual';
   // P2: gears. dir = which way the engine pushes; max = top speed in that gear (m/s)
   let drive = 0, creep = 0, dir = g === 'R' ? -1 : 1, max = 1;
@@ -3169,7 +3172,7 @@ function stepPlayer(dt) {
   // Any brake (or a stall, Park, Neutral, Reverse) turns cruise OFF.
   if (P.cruise && (brake || P.stalled || !fwdGear)) { P.cruise = 0; msg('Cruise off', 1.2); }
   if (P.cruise && !gasOn) { acc = Math.max(-1.5, Math.min(2, (P.cruise - P.v) * 1.5)); if (P.hold) P.hold = P.v; }   // build feel: cruise off with J -> the speed hold carries on from here
-  if (brake) acc = -Math.sign(P.v) * 7.5 * crGrip();   // P7g: less grip on gravel
+  if (brake) acc = -Math.sign(P.v) * 7.5 * crGrip() * brakeK;   // P7g: less grip on gravel (build tilt: * brakeK, 1 for the button / key)
   if (!man && g === 'P') acc = -Math.sign(P.v) * 8;     // park holds the car
   const nv = P.v + acc * dt;
   P.v = (P.v !== 0 && Math.sign(nv) !== Math.sign(P.v) && !(drive > 0 && Math.sign(nv) === dir)) ? 0 : nv;
@@ -3248,7 +3251,7 @@ function shift(g) {
   if (P.trans === 'manual') {
     if (!(P.clutch || keyClutch) || wrongWay) { beep(140, 0, 0.3, 0.12, 'sawtooth'); msg('GRIND!', 1.5); return; }
   } else if (wrongWay) { msg('Stop before shifting into ' + g, 2); return; }
-  else if (P.gear === 'P' && !(P.brake || keyBrake)) { msg('Hold the brake to shift out of Park', 2.5); return; }   // P4
+  else if (P.gear === 'P' && !(P.brake || keyBrake || (P.tilt && P.tilt.fwd < -0.1))) { msg('Hold the brake to shift out of Park', 2.5); return; }   // P4 (build tilt: tilt back = holding the brake)
   P.gear = g;
 }
 function shiftStep(k) {
@@ -4207,6 +4210,7 @@ function frame(t) {
   let dt = Math.min(0.05, (t - last) / 1000), subs = 1;
   if (mpOn()) { const el = Math.max(0, (t - last) / 1000); subs = Math.max(1, Math.min(20, Math.ceil(el / 0.05))); dt = Math.min(0.05, el / subs); }   // MP: a slow frame is done in small steps (game time keeps up with real time)
   last = t;
+  if (window.RR_TILT && !started && window.RR_TILT.wantsStart()) start();   // build tilt: tilt forward / back starts the drive
   for (let k = 0; k < subs * (window.ROAD_FAST || 1); k++) {     // ROAD_FAST: test speed-up only
     if (mpOn()) { mpStep(dt); continue; }                         // MP: the town keeps going while you read a card
     if (P.failed || P.done || !started || overlayOpen()) break;     // P7: any menu or panel pauses the drive
