@@ -1,5 +1,12 @@
 [
   {
+    "id": "rr-build15-mirrors",
+    "date": "Nov 30",
+    "title": "Road Ready build 15: side mirror no longer blocks shoulder checks",
+    "url": "/driving/road-ready/",
+    "note": "Try ↓ (shoulder check), and LOOK LEFT / LOOK RIGHT twice. The mirror should only come to the middle on the first LOOK (mirror glance). Same fix in the 2-player version."
+  },
+  {
     "id": "mlab-area-volume-v1",
     "date": "Nov 30",
     "title": "NEW: Measurement Lab — Math section + Area & volume conversions (V1)",

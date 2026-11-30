@@ -1752,8 +1752,10 @@ function frame() {
   hud(); updateSignals();
   // P5: both side mirrors show at the edges when you look ahead; turn your head and that mirror moves toward the middle
   const ahead = Math.abs(P.yaw) < 0.6;
-  mirrorBoxes.left.hidden = !(ahead || (P.yaw >= 0.6 && P.yaw <= 1.8));
-  mirrorBoxes.right.hidden = !(ahead || (P.yaw <= -0.6 && P.yaw >= -1.8));
+  // build 15 (Rory): a side mirror only moves to the middle when you GLANCE at it (LOOK once). During a shoulder
+  // check (LOOK twice, or the down arrow) the head swings past the mirror, so the mirror stays out of the way.
+  mirrorBoxes.left.hidden = !(ahead || (P.look === 1 && P.yaw >= 0.6 && P.yaw <= 1.8));
+  mirrorBoxes.right.hidden = !(ahead || (P.look === -1 && P.yaw <= -0.6 && P.yaw >= -1.8));
   mirrorBoxes.left.classList.toggle('ahead', ahead); mirrorBoxes.right.classList.toggle('ahead', ahead);
   mirrorBoxes.rear.hidden = Math.abs(P.yaw) > 1.2;
   if (P.yaw >= 0.6 && P.yaw <= 1.8) P.chkL = true;
