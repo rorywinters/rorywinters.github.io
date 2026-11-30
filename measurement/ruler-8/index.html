@@ -81,7 +81,8 @@
 <script src="../common/session.js?v=6"></script>
 <script src="../common/testmode.js?v=1"></script>
 <script src="../common/liveread.js?v=1"></script>
-<script src="../common/lab.js?v=21"></script>
+<script src="../common/results.js?v=1"></script>
+<script src="../common/lab.js?v=22"></script>
 <script>window.ML_LEVEL = '8';</script>
 <script>
 // ==========================================================
@@ -300,6 +301,11 @@ const TESTS = [{ id: 'cm', label: HI ? 'Millimetre test' : 'Centimetre test', sh
 MLab.start({
   views, makeRound: () => misplace(makeRound()), draw, align: !HI, parse, hint, format, breakdown,
   unit: it => it.u === 'cm' && HI ? 'mm' : it.u, placeholder: it => it.u === 'cm' ? (HI ? 'e.g. 124' : 'e.g. 12.4') : (HI ? 'e.g. 3 11/16' : 'e.g. 3 5/8'),
+  markAnswer(g, it, k) {   // review: where the student's answer would be on the ruler
+    if (!(k > 0)) return; const x = toPx(it, it.start + k), above = it.u === 'cm';
+    if (x > BX1) return;
+    H.line(x, above ? TOP - 34 : BOT + 34, x, above ? TOP + 30 : BOT - 34, { stroke: '#b91c1c', 'stroke-width': 2.6, 'stroke-dasharray': '6 3' }, g);
+    H.txt(x, above ? TOP - 37 : BOT + 43, 'your answer', { 'font-size': 8, 'font-weight': 700, fill: '#b91c1c', 'text-anchor': 'middle' }, g); },
   tests: TESTS, alignFirst: true,
   onAlign(it) { if (it.loose) { it.loose = null; it.off = 0; return 'Lined up: the end is on 0. Now press Measurement and read the other end.'; } return 'Already lined up on 0.'; },
   mustAlign: it => it.loose ? 'First put the object on the ruler: press Line up at 0 (far left).' : '',

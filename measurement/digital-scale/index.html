@@ -102,7 +102,8 @@
 <footer>V1 · Level 7: kitchen scale in grams (1 g display), tare and pour to the target ± 2 g, and 'forgot to tare' subtraction. Level 9: lab balance (0.1 g display), tare and pour ± 0.2 g, and mass-of-contents subtraction. Level 10: kitchen scale in oz and lb:oz (0.1 oz display; a kitchen scale is a guide, so ± 0.2 oz under 4 oz, ± 0.5 oz for 4–16 oz, ± 1 oz over 1 lb), reading after a unit change, and a 0.01 g lab balance with a draft shield (± 0.02 g). 1 oz = 28.35 g, 16 oz = 1 lb.</footer>
 <script src="../common/levels.js?v=5"></script>
 <script src="../common/session.js?v=6"></script>
-<script src="../common/lab.js?v=19"></script>
+<script src="../common/results.js?v=1"></script>
+<script src="../common/lab.js?v=22"></script>
 <script>
 // ==========================================================
 //  MEASUREMENT LAB - DIGITAL SCALE - V1
@@ -754,7 +755,8 @@ function fillSelect() {
   sel.value = S.idx;
   $('scoreChip').textContent = `Score ${S.items.reduce((a, it) => a + it.points, 0)} / ${S.items.length}`;
 }
-function newRound() { S.items = makeRound(S.level); S.idx = 0; $('summary').classList.add('hidden'); loadItem(0); }
+let reviewing = false;   // true while the results review is stepping through missed questions
+function newRound() { reviewing = false; const rv = document.getElementById('resReview'); if (rv) rv.remove(); S.items = makeRound(S.level); S.idx = 0; $('summary').classList.add('hidden'); loadItem(0); }
 const isRead = it => it.type !== 'pour';
 function loadItem(i) {
   S.idx = i; const it = cur(); S.auto = null;
@@ -806,6 +808,7 @@ function checkPour(it) {
   it.lastKey = key; it.tries++;
   const ok = Math.abs(amt - it.tc) <= it.tolc, ti = tareInfo(it), shown = dispCounts(it);
   it.got = amt; it.tareGot = ti;
+  if (!ok || it.hinted) it.wrongRaw = 'poured ' + fmtC(amt, it.unit, it.dev);   // kept for the review
   if (ok) {
     const extra = ti === 'ok' ? '' : ' It is the right amount, but next time press TARE with the empty ' + noun + ' on: then the display shows only what you add.';
     say((it.hinted ? '✓ On target (hint used: 0 points).' : it.tries === 1 ? '✓ On target.' : '✓ On target on the second try (½ point).') + ` ${it.ing.name}: ${fmtC(amt, it.unit, it.dev)}.` + extra, 'good');
@@ -849,6 +852,7 @@ function checkRead(it) {
   if (raw === it.lastRaw) return say('That is the same answer as before. Look again and change it, then press Check.', 'bad');
   it.lastRaw = raw; it.tries++;
   const want = keyOf(it), ans = fmtC(want, it.unit, it.dev);
+  if (v !== want || it.hinted) it.wrongRaw = lb ? `${b} lb ${a} oz` : `${a} ${it.type === 'unit' ? 'oz' : 'g'}`;   // kept for the review
   if (v === want) { say((it.hinted ? `✓ Correct — ${ans} (hint used: 0 points).` : it.tries === 1 ? `✓ Correct — ${ans}.` : `✓ Correct on the second try — ${ans} (½ point).`), 'good'); return finishPts(it, true); }
   if (it.tries === 1) {
     let why;
@@ -903,8 +907,19 @@ function useHint() { const it = cur(); if (it.state !== 'todo' || it.hinted) ret
 $('hintBtn').onclick = useHint; $('hintBtn').title = 'Shows how to do it. Using a hint means 0 points for this question.';
 function showSummary() {
   const score = S.items.reduce((a, it) => a + it.points, 0), nh = S.items.filter(x => x.hinted).length;
-  $('summary').innerHTML = `<b>Round complete: ${score} / ${S.items.length}.</b>${nh ? ` ${nh} hint${nh > 1 ? 's' : ''} used. When you're ready, do a round with no hints for your certificate.` : ' No hints used.'} <button id="again" class="primary" type="button">New round</button>`;
-  $('summary').classList.remove('hidden'); $('again').onclick = newRound;
+  if (window.MLabResults) {   // big results banner + review of the missed questions (common/results.js)
+    const isTest = window.MLabRoundTag === 'Test';
+    MLabResults({ summary: $('summary'), items: S.items, title: isTest ? 'Test' : 'Practice round',
+      again: newRound, againLabel: isTest ? 'Take the test again (new amounts)' : 'New round (new amounts)',
+      right: it => it.type === 'pour' ? 'target ' + fmtC(it.tc, it.unit, it.dev) + ' ± ' + (it.tolc * resU(it.dev, it.unit)).toFixed(dec(it.dev, it.unit)) + (it.unit === 'g' ? ' g' : ' oz') : fmtC(keyOf(it), it.unit, it.dev),
+      unit: () => '', marks: false,
+      open: i => { reviewing = true; loadItem(i); },
+      show: () => preset('display'),
+      onReview: on => { reviewing = on; } });
+  } else {
+    $('summary').innerHTML = `<b>Round complete: ${score} / ${S.items.length}.</b>${nh ? ` ${nh} hint${nh > 1 ? 's' : ''} used. When you're ready, do a round with no hints for your certificate.` : ' No hints used.'} <button id="again" class="primary" type="button">New round</button>`;
+    $('summary').classList.remove('hidden'); $('again').onclick = newRound;
+  }
   if (window.MLabSession) MLabSession.roundDone(S.items, $('summary'));
   if (S.level < 3) {
     if (score >= 8 && !nh) { const b = document.createElement('button'); b.type = 'button'; b.className = 'nextLevel'; b.textContent = 'Go to Level ' + lab(S.level + 1) + ' ▶';

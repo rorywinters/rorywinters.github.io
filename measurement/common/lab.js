@@ -1,5 +1,9 @@
 // ==========================================================
 //  MEASUREMENT LAB - shared practice engine - V3 (grade 7–8 tools)
+//  V15: end of round = big results banner (common/results.js) with
+//  "Review the ones I missed": each missed object reopens with its reading
+//  shown and zoomed; T.markAnswer(g, it, key) can also draw where the
+//  student's (wrong) answer would be. Review never changes the score.
 //  V14: T.alignFirst puts "Line up at 0" at the far left (before View).
 //  T.onAlign(it) -> message: the tool moves the object itself (ruler: objects
 //  start loose near the ruler). T.mustAlign(it) -> message blocks Check
@@ -267,6 +271,7 @@ function start(T) {
 
   // ---------- practice round ----------
   function newRound() {
+    S.review = false; const rv = document.getElementById('resReview'); if (rv) rv.remove();
     R.items = T.makeRound().map(it => Object.assign(it, { tries: 0, points: 0, state: 'todo' }));
     R.idx = 0; $('summary').classList.add('hidden'); fillSelect(); loadItem(0);
   }
@@ -279,7 +284,8 @@ function start(T) {
     $('scoreChip').textContent = `Score ${score} / ${R.items.length}`;
   }
   const cur = () => R.items[R.idx];
-  function redraw() { world.replaceChildren(); T.draw(world, cur(), S.revealed); }
+  function redraw() { world.replaceChildren(); T.draw(world, cur(), S.revealed);
+    const it = cur(); if (S.review && T.markAnswer && it.wrongKey != null && it.wrongKey !== (T.key ? T.key(it) : it.key)) T.markAnswer(world, it, it.wrongKey); }
   function loadItem(i) {
     R.idx = i; const it = cur();
     S.revealed = it.state !== 'todo' || !!it.hinted;
@@ -340,6 +346,7 @@ function start(T) {
       return finish(it);
     }
     it.lastRaw = rawAll; it.lastKey = keyAll;
+    if (p.key !== (T.key ? T.key(it) : it.key) || !pmOk) { it.wrongKey = p.key; it.wrongRaw = rawAll; }   // kept for the review
     it.tries++;
     const want = T.key ? T.key(it) : it.key;
     if (p.key === want && pmOk) {
@@ -405,12 +412,19 @@ function start(T) {
     $('showMe').onclick = () => preset(READ.id);
   }
   function showSummary() {
-    const score = R.items.reduce((s, it) => s + it.points, 0);
-    const nh = R.items.filter(x => x.hinted || x.shown).length;
     const isTest = TM && TM.mode === 'test';
-    $('summary').innerHTML = `<b>${isTest ? TM.tag() + ' complete' : 'Practice round complete'}: ${score} / ${R.items.length}.</b>${nh ? ` ${nh} object${nh > 1 ? 's' : ''} used a hint or Show reading (0 points each).${isTest ? '' : ' When you\'re ready, switch to Test for your certificate.'}` : ' No hints used.'} <button id="again" class="primary">${isTest ? 'Take the test again (new sizes)' : 'New round (new sizes)'}</button>`;
-    $('summary').classList.remove('hidden');
-    $('again').onclick = newRound;
+    if (window.MLabResults) {
+      MLabResults({ summary: $('summary'), items: R.items, title: isTest ? TM.tag() : 'Practice round',
+        again: newRound, againLabel: isTest ? 'Take the test again (new sizes)' : 'New round (new sizes)',
+        right: FT, unit: it => T.unit(it), marks: !!T.markAnswer,
+        open: i => { S.review = true; loadItem(i); },
+        show: () => preset(READ.id),
+        onReview: on => { S.review = on; if (!on) redraw(); } });
+    } else {
+      const score = R.items.reduce((s, it) => s + it.points, 0);
+      $('summary').innerHTML = `<b>${isTest ? TM.tag() + ' complete' : 'Practice round complete'}: ${score} / ${R.items.length}.</b> <button id="again" class="primary">New round (new sizes)</button>`;
+      $('summary').classList.remove('hidden'); $('again').onclick = newRound;
+    }
     if (window.MLabSession) MLabSession.roundDone(R.items, $('summary'));   // log it for the certificate
     if (T.roundDone) T.roundDone(R.items, $('summary'));   // e.g. offer the next level
     offerNext(R.items, $('summary'));

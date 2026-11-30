@@ -1,5 +1,12 @@
 [
   {
+    "id": "results-review-v1",
+    "date": "Nov 30",
+    "title": "Every tool: big score banner + Review the ones I missed",
+    "url": "/measurement/graduated-cylinder/",
+    "note": "Finish a round (Practice or Test): big banner with score, %, how it was earned. 'Review the N I missed' steps through each missed object: your answer vs the right answer, reading shown and zoomed on the tool (ruler also draws a red dashed 'your answer' line). Score never changes. On all 21 tool pages."
+  },
+  {
     "id": "ruler-v7-practice-test",
     "date": "Nov 30",
     "title": "Ruler V7: Origin / Whole / Measurement, Level 8, Practice & Test",

@@ -142,6 +142,7 @@
 })();
 </script>
 <script src="../common/session.js?v=6"></script>
+<script src="../common/results.js?v=1"></script>
 <script>
 // ==========================================================
 //  MEASUREMENT LAB - COMBINATION SQUARE - V1
@@ -876,7 +877,8 @@ function itemScene(it) {
   if (it.kind === 'set') return sceneTool({ blade: it.blade, face: 'front' });
   return sceneCorner({ blade: 'in', face: 'front', mitre: it.mitre, ok: it.ok, err: it.err, pivotTop: it.pivotTop, mat: pick(['pine', 'oak']), label: it.mitre ? 'frame piece' : 'board' });
 }
-function newRound() { R.items = makeRound(); R.idx = 0; $('summary').classList.add('hidden'); fillSelect(); loadItem(0); }
+let reviewing = false;   // true while the results review is stepping through missed questions
+function newRound() { reviewing = false; const rv = document.getElementById('resReview'); if (rv) rv.remove(); R.items = makeRound(); R.idx = 0; $('summary').classList.add('hidden'); fillSelect(); loadItem(0); }
 function fillSelect() {
   const sel = $('objectSel'); sel.replaceChildren();
   R.items.forEach((it, i) => { const o = document.createElement('option'); o.value = i; o.textContent = `${i + 1}. ${it.name}${it.hinted ? ' (hint)' : it.state === 'todo' ? '' : it.points > 0 ? ' ✓' : ' ✗'}`; sel.append(o); });
@@ -978,6 +980,12 @@ function hintFor(it, a) {
   if (Math.floor(a / 64) === Math.floor(w / 64)) return 'The whole inches are right. Count the sixteenths from the last inch line to the head face, then reduce the fraction.';
   return 'Find the head\'s 90° face. Take the last whole inch before it, then count sixteenths up to the face.';
 }
+// the student's typed answer as it reads on the blade ("2 3/16 in", "41.5 mm"), kept for the review
+function ansText(it, p) {
+  if (it.blade === 'mm') return p.raw + ' mm';
+  const [w, n, d] = p.raw.split('|');
+  return (n ? (w ? w + ' ' : '') + n + '/' + d : (w || '0')) + ' in';
+}
 function check() {
   const it = cur(); if (it.state !== 'todo') return;
   if (it.kind === 'set') return checkSet(it);
@@ -989,11 +997,13 @@ function check() {
   if (p.fmt && p.key === it.du) {
     const how = p.fmt === 'lowest' ? 'with the fraction in lowest terms' : p.fmt === 'improper' ? 'as a mixed number: whole inches in the big box and a fraction smaller than 1' : 'as a fraction (big box and fraction boxes), not a decimal';
     if (!it.fmtWarned) { it.fmtWarned = true; return setFeedback(`Right value, wrong format. Write it ${how}. Try again.`, 'bad'); }
+    it.wrongRaw = ansText(it, p);   // kept for the review
     it.tries++; it.points = it.hinted ? 0 : .5; it.state = 'done';
     setFeedback(`Right value, but still not in the right format: ½ point. Written correctly: ${fmtC(it.blade, it.du)}.`, 'bad');
     return finish(it);
   }
   it.lastRaw = p.raw; it.lastKey = p.key; it.tries++;
+  if (p.key !== it.du || it.hinted) it.wrongRaw = ansText(it, p);   // kept for the review
   if (p.key === it.du) {
     it.points = it.hinted ? 0 : it.tries === 1 ? 1 : .5; it.state = 'done';
     setFeedback(it.hinted ? `✓ Correct — ${fmtC(it.blade, it.du)} (hint used: 0 points).` : it.tries === 1 ? `✓ Correct — ${fmtC(it.blade, it.du)}.` : `✓ Correct on the second try — ${fmtC(it.blade, it.du)} (½ point).`, 'good');
@@ -1005,6 +1015,7 @@ function checkSet(it) {
   if (!S.locked) return setFeedback('Lock the head first (press Unlocked so it says Locked) so your setting cannot slip, then press Check.', 'bad');
   if (it.tries && S.du === it.lastKey) return setFeedback('The head has not moved since your last check. Slide it, lock it, then press Check.', 'bad');
   it.lastKey = S.du; it.tries++;
+  if (S.du !== it.du || it.hinted) it.wrongRaw = 'set to ' + fmtC(it.blade, S.du);   // kept for the review
   if (S.du === it.du) {
     it.points = it.hinted ? 0 : it.tries === 1 ? 1 : .5; it.state = 'done';
     setFeedback(it.hinted ? `✓ Set correctly — ${fmtC(it.blade, it.du)} (hint used: 0 points).` : it.tries === 1 ? `✓ Set correctly — ${fmtC(it.blade, it.du)}.` : `✓ Set correctly on the second try — ${fmtC(it.blade, it.du)} (½ point).`, 'good');
@@ -1025,6 +1036,7 @@ function answerYN(v) {
   const it = cur(); if (it.state !== 'todo' || it.kind !== 'corner') return;
   const right = (v === 'yes') === it.ok;
   it.tries = 1; it.state = 'done'; it.points = right && !it.hinted ? 1 : 0;
+  if (!right || it.hinted) it.wrongRaw = v === 'yes' ? 'Yes' : 'No';   // kept for the review
   const what = it.mitre ? 'a true 45°' : 'square';
   setFeedback(right ? (it.hinted ? `✓ Correct — it is ${it.ok ? '' : 'not '}${what} (hint used: 0 points).` : `✓ Correct — it is ${it.ok ? '' : 'not '}${what}.`) : `Not quite — it is ${it.ok ? '' : 'not '}${what}. ${it.ok ? 'The blade edge touches the cut all the way along.' : 'Look at both ends of the cut (Far end / Near end views): there is a thin wedge of light between the blade edge and the cut.'}`, right ? 'good' : 'bad');
   finish(it);
@@ -1067,9 +1079,20 @@ $('hintBtn').onclick = () => {
 };
 function showSummary() {
   const score = R.items.reduce((s, it) => s + it.points, 0), nh = R.items.filter(x => x.hinted).length;
-  $('summary').innerHTML = `<b>Round complete: ${score} / ${R.items.length}.</b>${nh ? ` ${nh} hint${nh > 1 ? 's' : ''} used. When you're ready, do a round with no hints for your certificate.` : ' No hints used.'} <button id="again" class="primary" type="button">New round</button>`;
-  $('summary').classList.remove('hidden');
-  $('again').onclick = newRound;
+  if (window.MLabResults) {   // big results banner + review of the missed questions (common/results.js)
+    const isTest = window.MLabRoundTag === 'Test';
+    MLabResults({ summary: $('summary'), items: R.items, title: isTest ? 'Test' : 'Practice round',
+      again: newRound, againLabel: isTest ? 'Take the test again (new sizes)' : 'New round (new sizes)',
+      right: it => it.kind === 'corner' ? (it.ok ? 'Yes' : 'No') + ' — it is ' + (it.ok ? '' : 'not ') + (it.mitre ? 'a true 45°' : 'square') : (it.kind === 'set' ? 'set to ' : '') + fmtC(it.blade, it.du),
+      unit: () => '', marks: false,
+      open: i => { reviewing = true; loadItem(i); },
+      show: () => { const it = cur(); preset(it.kind === 'corner' ? 'corner' : 'face'); },
+      onReview: on => { reviewing = on; } });
+  } else {
+    $('summary').innerHTML = `<b>Round complete: ${score} / ${R.items.length}.</b>${nh ? ` ${nh} hint${nh > 1 ? 's' : ''} used. When you're ready, do a round with no hints for your certificate.` : ' No hints used.'} <button id="again" class="primary" type="button">New round</button>`;
+    $('summary').classList.remove('hidden');
+    $('again').onclick = newRound;
+  }
   if (window.MLabSession) MLabSession.roundDone(R.items, $('summary'));
   if (S.level < 3 && !$('summary').querySelector('.nextLevel')) {
     const ok = score >= 8 && !nh, b = document.createElement(ok ? 'button' : 'span'); b.className = 'nextLevel';

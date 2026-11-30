@@ -228,6 +228,7 @@ footer{font-size:.78rem;color:var(--muted);padding:0 12px 10px;max-width:1400px;
 })();
 </script>
 <script src="../common/session.js?v=6"></script>
+<script src="../common/results.js?v=1"></script>
 <script>
 // ==========================================================
 //  MEASUREMENT LAB - SPEED SQUARE - V1
@@ -535,7 +536,8 @@ function makeRound(){
   });
   return items;
 }
-function newRound(){ R.items = makeRound(); R.idx = 0; $('summary').classList.add('hidden'); loadItem(0); }
+let reviewing = false;   // true while the results review is stepping through missed questions
+function newRound(){ reviewing = false; const rv = document.getElementById('resReview'); if (rv) rv.remove(); R.items = makeRound(); R.idx = 0; $('summary').classList.add('hidden'); loadItem(0); }
 function cur(){ return R.items[R.idx]; }
 const needsTyping = it => it.type !== 'mark';
 function taskHTML(it, i){
@@ -604,6 +606,7 @@ function check(){
     else if (it.type==='p2d') ok = Math.abs(a - it.target) <= 0.6;
     else ok = Math.abs(a - it.target) < 0.5;
   }
+  if (!ok || it.hinted) it.wrongRaw = it.type==='mark' ? S.theta.toFixed(1) + '°' : pitch ? it.lastRaw.replace(/\s*(\/|:|in|on)\s*12$/i, '') + ' in 12' : it.lastRaw.replace(/\s*(°|deg(rees)?)$/i, '') + '°';   // kept for the review
   it.tries++;
   if (ok) {
     it.points = it.hinted ? 0 : it.tries===1 ? 1 : 0.5; it.state='done';
@@ -677,9 +680,22 @@ function showBreakdown(it){
 }
 function showSummary(){
   const score = R.items.reduce((s,it)=>s+it.points,0), nh = R.items.filter(x=>x.hinted).length;
-  $('summary').innerHTML = `<b>Round complete: ${score} / ${R.items.length}.</b>${nh ? ` ${nh} hint${nh>1?'s':''} used. When you're ready, do a round with no hints for your certificate.` : ' No hints used.'} <button id="again" class="primary">New round (new angles)</button>`;
-  $('summary').classList.remove('hidden');
-  $('again').onclick = newRound;
+  const nm = {read:'read an angle', line:'measure a line', mark:'mark an angle', common:'read a pitch', p2d:'pitch → degrees', d2p:'degrees → pitch'};
+  R.items.forEach(it => { if (!it.name) it.name = nm[it.type]; });   // the review names each question
+  if (window.MLabResults) {   // big results banner + review of the missed questions (common/results.js)
+    const isTest = window.MLabRoundTag === 'Test', pitch = it => it.type==='common' || it.type==='d2p';
+    MLabResults({ summary: $('summary'), items: R.items, title: isTest ? 'Test' : 'Practice round',
+      again: newRound, againLabel: isTest ? 'Take the test again (new angles)' : 'New round (new angles)',
+      right: it => pitch(it) ? `${it.n} in 12` : `${it.type==='p2d' ? Math.round(it.target) : it.target}°`,
+      unit: () => '', marks: false,
+      open: i => { reviewing = true; loadItem(i); },
+      show: () => { const it = cur(); S.locked=false; animateTo(it.target, 700, () => preset((it.type==='common'||it.type==='d2p'||it.type==='p2d') ? 'rows' : 'deg')); },
+      onReview: on => { reviewing = on; } });
+  } else {
+    $('summary').innerHTML = `<b>Round complete: ${score} / ${R.items.length}.</b>${nh ? ` ${nh} hint${nh>1?'s':''} used. When you're ready, do a round with no hints for your certificate.` : ' No hints used.'} <button id="again" class="primary">New round (new angles)</button>`;
+    $('summary').classList.remove('hidden');
+    $('again').onclick = newRound;
+  }
   if (window.MLabSession) MLabSession.roundDone(R.items, $('summary'));
   const N = window.MLabNext, anyHint = R.items.some(x=>x.hinted);
   if (N && !$('summary').querySelector('.nextLevel')) { const b = document.createElement(score>=8 && !anyHint ? 'button' : 'span'); b.className='nextLevel';

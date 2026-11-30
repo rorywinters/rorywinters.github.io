@@ -185,6 +185,7 @@ if (window.MLabLevel === 1) window.MLabNext = { url: MLabLevels.query(2), label:
 <script src="../common/liveread.js?v=1"></script>
 <script src="../common/session.js?v=6"></script>
 <script src="../common/testmode.js?v=1"></script>
+<script src="../common/results.js?v=1"></script>
 <script>
 // ==========================================================
 //  MEASUREMENT LAB - MICROMETER - V1
@@ -444,7 +445,9 @@ function makeSize(o){
   }
   return LEVEL===1 ? 123 : 47;
 }
+let reviewing = false;   // true while the results review is stepping through missed objects
 function newRound(){
+  reviewing = false; const rv = document.getElementById('resReview'); if (rv) rv.remove();
   R.items = shuffle(OBJECTS.slice()).slice(0,10).map(o => ({obj:o, size:makeSize(o), tries:0, points:0, state:'todo'}));
   R.idx = 0; $('summary').classList.add('hidden'); fillSelect(); loadItem(0);
 }
@@ -493,8 +496,10 @@ function check(){
     if(it.hinted) setFeedback(`✓ Correct — ${raw} ${CFG.unit} (hint used: 0 points).`, 'good'); else if(it.shown) setFeedback(`✓ Correct — ${raw} ${CFG.unit} (reading shown: 0 points).`, 'good'); else setFeedback(it.tries===1 ? `✓ Correct — ${raw} ${CFG.unit}.` : `✓ Correct on the second try — ${raw} ${CFG.unit} (½ point).`, 'good');
     finishItem(it);
   } else if(it.tries===1){
+    it.wrongRaw = raw;   // kept for the review
     setFeedback('Not quite. ' + hintFor(a, t) + ' Try once more.', 'bad');
   } else {
+    it.wrongRaw = raw;   // kept for the review
     it.points = 0; it.state='done';
     setFeedback(`Not quite — the reading is ${fmt(t)} ${CFG.unit}.`, 'bad');
     finishItem(it);
@@ -551,9 +556,20 @@ function showBreakdown(it){
 function showSummary(){
   const score = R.items.reduce((s,it)=>s+it.points,0);
   const nh = R.items.filter(x=>x.hinted||x.shown).length;
-  $('summary').innerHTML = `<b>${typeof TM !== 'undefined' && TM && TM.mode === 'test' ? 'Test complete' : 'Practice round complete'}: ${score} / ${R.items.length}.</b>${nh ? ` ${nh} object${nh>1?'s':''} used a hint or Show reading. When you're ready, do a round with neither for your certificate.` : ' No hints used.'} <button id="again" class="primary">New round (new sizes)</button>`;
-  $('summary').classList.remove('hidden');
-  $('again').onclick = newRound;
+  const isTest = typeof TM !== 'undefined' && TM && TM.mode === 'test';
+  R.items.forEach(it => { if (!it.name) it.name = it.obj.name; });   // the review names each object
+  if (window.MLabResults) {   // big results banner + review of the missed objects (common/results.js)
+    MLabResults({ summary: $('summary'), items: R.items, title: isTest ? 'Test' : 'Practice round',
+      again: newRound, againLabel: isTest ? 'Take the test again (new sizes)' : 'New round (new sizes)',
+      right: it => fmt(it.size)+' '+CFG.unit, unit: it => CFG.unit, marks: false,
+      open: i => { reviewing = true; loadItem(i); },
+      show: () => { if(!touching()) setOpen(-1e9); preset('scale'); },
+      onReview: on => { reviewing = on; } });
+  } else {
+    $('summary').innerHTML = `<b>${typeof TM !== 'undefined' && TM && TM.mode === 'test' ? 'Test complete' : 'Practice round complete'}: ${score} / ${R.items.length}.</b>${nh ? ` ${nh} object${nh>1?'s':''} used a hint or Show reading. When you're ready, do a round with neither for your certificate.` : ' No hints used.'} <button id="again" class="primary">New round (new sizes)</button>`;
+    $('summary').classList.remove('hidden');
+    $('again').onclick = newRound;
+  }
   if (window.MLabSession) MLabSession.roundDone(R.items, $('summary'));
   const N = window.MLabNext, anyHint = R.items.some(x=>x.hinted||x.shown);
   if (N && !$('summary').querySelector('.nextLevel')) { const b = document.createElement(score>=8 && !anyHint ? 'button' : 'span'); b.className='nextLevel';

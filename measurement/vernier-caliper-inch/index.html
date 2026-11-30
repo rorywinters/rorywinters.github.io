@@ -175,6 +175,7 @@ footer{font-size:.78rem;color:var(--muted);padding:0 12px 10px;max-width:1400px;
 <script src="../common/liveread.js?v=1"></script>
 <script src="../common/session.js?v=6"></script>
 <script src="../common/testmode.js?v=1"></script>
+<script src="../common/results.js?v=1"></script>
 <script>
 'use strict';
 (() => {
@@ -391,7 +392,9 @@ new ResizeObserver(() => view==='free' ? applyCam() : preset(view)).observe(svg)
 // ---------- Practice round ----------
 const R = {items:[], idx:0};
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let reviewing = false;   // true while the results review is stepping through missed objects
 function newRound(){
+  reviewing = false; const rv = document.getElementById('resReview'); if (rv) rv.remove();
   R.items = shuffle(OBJECTS.slice()).map(o => { const t = Math.round((o.min+Math.random()*(o.max-o.min))*1000); return {obj:o, t, size:t/1000, tries:0, points:0, state:'todo'}; });
   R.idx = 0; $('summary').classList.add('hidden'); fillSelect(); loadItem(0);
 }
@@ -440,8 +443,10 @@ function check(){
     if(it.hinted) setFeedback(`✓ Correct — ${raw} in (hint used: 0 points).`, 'good'); else if(it.shown) setFeedback(`✓ Correct — ${raw} in (reading shown: 0 points).`, 'good'); else setFeedback(it.tries===1 ? `✓ Correct — ${raw} in.` : `✓ Correct on the second try — ${raw} in (½ point).`, 'good');
     finishItem(it);
   } else if(it.tries===1){
+    it.wrongRaw = raw;   // kept for the review
     setFeedback('Not quite. ' + hint(a, t) + ' Try once more.', 'bad');
   } else {
+    it.wrongRaw = raw;   // kept for the review
     it.points = 0; it.state='done';
     setFeedback(`Not quite — the reading is ${(t/1000).toFixed(3)} in.`, 'bad');
     finishItem(it);
@@ -484,9 +489,20 @@ function showBreakdown(it){
 function showSummary(){
   const score = R.items.reduce((s,it)=>s+it.points,0);
   const nh = R.items.filter(x=>x.hinted||x.shown).length;
-  $('summary').innerHTML = `<b>${typeof TM !== 'undefined' && TM && TM.mode === 'test' ? 'Test complete' : 'Practice round complete'}: ${score} / ${R.items.length}.</b>${nh ? ` ${nh} object${nh>1?'s':''} used a hint or Show reading. When you're ready, do a round with neither for your certificate.` : ' No hints used.'} <button id="again" class="primary">New round (new sizes)</button>`;
-  $('summary').classList.remove('hidden');
-  $('again').onclick = newRound;
+  const isTest = typeof TM !== 'undefined' && TM && TM.mode === 'test';
+  R.items.forEach(it => { if (!it.name) it.name = it.obj.name; });   // the review names each object
+  if (window.MLabResults) {   // big results banner + review of the missed objects (common/results.js)
+    MLabResults({ summary: $('summary'), items: R.items, title: isTest ? 'Test' : 'Practice round',
+      again: newRound, againLabel: isTest ? 'Take the test again (new sizes)' : 'New round (new sizes)',
+      right: it => (it.t/1000).toFixed(3)+' in', unit: it => 'in', marks: false,
+      open: i => { reviewing = true; loadItem(i); },
+      show: () => { if(!touching()) setOpen(-1e9); preset('scale'); },
+      onReview: on => { reviewing = on; } });
+  } else {
+    $('summary').innerHTML = `<b>${typeof TM !== 'undefined' && TM && TM.mode === 'test' ? 'Test complete' : 'Practice round complete'}: ${score} / ${R.items.length}.</b>${nh ? ` ${nh} object${nh>1?'s':''} used a hint or Show reading. When you're ready, do a round with neither for your certificate.` : ' No hints used.'} <button id="again" class="primary">New round (new sizes)</button>`;
+    $('summary').classList.remove('hidden');
+    $('again').onclick = newRound;
+  }
   if (window.MLabSession) MLabSession.roundDone(R.items, $('summary'));   // log it for the certificate
   const N = window.MLabNext, sc = R.items.reduce((a,x)=>a+x.points,0), anyHint = R.items.some(x=>x.hinted||x.shown);   // next level offer
   if (N && !$('summary').querySelector('.nextLevel')) { const b = document.createElement(sc>=8 && !anyHint ? 'button' : 'span'); b.className='nextLevel';
