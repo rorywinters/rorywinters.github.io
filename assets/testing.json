@@ -1,5 +1,12 @@
 [
   {
+    "id": "mlab-cash-register-v1",
+    "date": "Nov 30",
+    "title": "NEW: Math Lab — Cash register (V1)",
+    "url": "/math/cash-register/",
+    "note": "Make change from the drawer with the fewest pieces. Levels 1–6: whole dollars → 5¢ rounding → Manitoba GST+PST → low drawer, count it back, refunds. Card terminal (tap limit $200) from Level 4. Teach mode: pick items and the bill. Play money: check the loonie/toonie aren't too real."
+  },
+  {
     "id": "rr-build15-mirrors",
     "date": "Nov 30",
     "title": "Road Ready build 15: side mirror no longer blocks shoulder checks",

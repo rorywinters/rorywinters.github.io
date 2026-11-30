@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<!-- MATH LAB - CASH REGISTER - V1 -->
+<!-- A till: scan the items, take the payment, make change from the cash drawer with the fewest pieces. Question tabs (common/qtabs.js) as in the other tools. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<title>Math Lab — Cash register</title>
+<link rel="stylesheet" href="../common/math.css?v=1">
+<style>
+  /* the drawing sets its own height from its shape (register.js) */
+  .stagewrap{height:auto!important}
+  #stage{height:auto;max-height:70vh}
+  body.teach #stage{max-height:74vh}
+  @media (max-width:640px){ #stage,body.teach #stage{max-height:none} }
+  #stage [data-k]:focus{outline:none}
+  #stage [data-k]:focus-visible > rect:first-child,#stage [data-k]:focus-visible .trayHit{stroke:#f0b429;stroke-width:5}
+  #cardHost{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:10px;background:rgba(238,243,247,.88);z-index:5;overflow:auto;padding:12px}
+  #cardHost[hidden]{display:none}
+  #cardHost .cardMsg{font-weight:700;font-size:1.05rem;text-align:center}
+  #teachPanel{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+  #teachPanel .tpRow{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+  #teachPanel .lbl{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;padding:0 4px}
+  #teachPanel select{max-width:16em}
+</style>
+</head>
+<body class="test">
+<div class="top">
+  <h1><a href="../" style="color:inherit;text-decoration:none">Math Lab</a></h1>
+  <select id="toolNav" class="toolnav" aria-label="Math tool"><option>Cash register</option></select>
+  <select id="objectSel" aria-label="Question"></select>
+  <span class="chip" id="gradeChip">Level 1</span>
+  <span class="spacer"></span>
+  <span class="chip" id="scoreChip">Score 0 / 10</span>
+</div>
+<main>
+  <div class="stagewrap">
+    <svg id="stage" role="img" aria-label="A store counter: a customer, the receipt, an open cash drawer with bills at the back and coins at the front, and a mat for the change." xmlns="http://www.w3.org/2000/svg"></svg>
+  </div>
+  <details class="card help" style="margin-top:2px">
+    <summary>How to use the cash register</summary>
+    <ol style="margin:6px 0 0;padding-left:20px;line-height:1.6">
+        <li>The items are scanned onto the receipt. The customer pays, and you give the <b>change</b>: change = cash paid − total.</li>
+        <li><b>Make change:</b> tap a bill or coin in the cash drawer to put it on the change mat. Tap a piece on the mat to put it back. Each tray shows how many are left. Keyboard: Tab to a tray, then Enter or Space; Backspace puts back the last piece.</li>
+        <li><b>Use the fewest pieces.</b> Right amount with more pieces than needed scores ½. Some drawers run low on a bill or coin, so you have to find another way.</li>
+        <li><b>No pennies (Canada):</b> a cash total is rounded to the nearest 5¢. Last digit 1 or 2: round down to 0. 3 or 4: up to 5. 6 or 7: down to 5. 8 or 9: up to the next 10¢. Card payments are not rounded.</li>
+        <li><b>Manitoba taxes:</b> GST 5% and PST 7% on the items marked T. Basic groceries (milk, bread, eggs, fruit and vegetables) are not taxed; snacks, pop and candy are.</li>
+        <li><b>Count it back:</b> start at the total and count up to what the customer paid, smallest pieces first: "$15.35 … $15.40, $15.50, $16.00, $18.00, $20.00."</li>
+        <li><b>Test mode:</b> 10 customers. Press <b>Check</b> (or Enter). 2 tries per customer: 1 point first try, ½ point second try. <b>Hint</b> shows the working and the best change, but that customer scores 0.</li>
+        <li><b>Teach mode:</b> choose the items and what the customer pays, build the change on the drawer, then <b>Show best change</b>, <b>Count it back</b>, or Next step to build it one piece at a time. <b>Pay by card</b> opens the card terminal.</li>
+        <li><b>Levels:</b> 1 · whole dollars. 2 · quarters. 3 · any 5¢ total, big bills. 4 · cash rounding. 5 · Manitoba taxes. 6 · a low drawer, extra coins from the customer, and counting it back. Card payments start at Level 4. Score 8 or more with no hints to move up.</li>
+    </ol>
+  </details>
+</main>
+<footer>V1 · Cash register: making change with Canadian money, cash rounding and Manitoba taxes. Nothing is sent anywhere.</footer>
+<script src="../common/session.js?v=2"></script>
+<script src="../../measurement/common/qtabs.js?v=1"></script>
+<script src="../common/mathlab.js?v=2"></script>
+<script src="../common/menu.js?v=2"></script>
+<script type="module" src="register.js?v=1"></script>
+<script src="/assets/newversion.js" defer></script>
+<script src="/assets/nav.js?v=2" defer></script>
+<script src="/assets/calc.js?v=4" defer></script>
+<script src="/assets/tester.js?v=4" defer></script>
+</body>
+</html>

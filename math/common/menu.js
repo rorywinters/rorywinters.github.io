@@ -18,6 +18,7 @@
     ['algebra-tiles', 'Algebra tiles · Levels 1–5'],
     ['coordinate-grid', 'Coordinate grid and slope · Levels 1–5'],
     ['angles', 'Angles and protractor · Levels 1–5'],
+    ['cash-register', 'Cash register · Levels 1–6'],
   ];
   const sel = document.getElementById('toolNav');
   if (!sel) return;
