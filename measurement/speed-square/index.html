@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- MEASUREMENT LAB - SPEED SQUARE - V1 -->
+<!-- MEASUREMENT LAB - SPEED SQUARE - V2 · V2: vocabulary (Show names in Practice, Vocabulary test under Test) -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -181,6 +181,7 @@ footer{font-size:.78rem;color:var(--muted);padding:0 12px 10px;max-width:1400px;
         <li>Find the last numbered line before the edge, then count the small lines: each small line is <b>1°</b>, the longer lines are every 5°.</li>
         <li><b>Read a pencil line:</b> first swing the square until its ruler edge lies right on the line, then read.</li>
         <li><b>Mark an angle:</b> swing until the board edge sits on the angle you want, then press <b>Check</b> (or Enter).</li>
+        <li><b>Words:</b> in Practice, <b>Show names</b> labels each part of the square. Under Test, the <b>Vocabulary test</b> asks the name of each part (5 choices each).</li>
       </ol>
     </details>
     <details style="margin-top:6px" id="help2">
@@ -191,6 +192,7 @@ footer{font-size:.78rem;color:var(--muted);padding:0 12px 10px;max-width:1400px;
         <li><b>Read a pitch:</b> find the COMMON number that the board edge runs through.</li>
         <li><b>Pitch to degrees:</b> swing the square until the edge runs through the pitch number on COMMON, then read the degree scale at the same edge, to the nearest degree.</li>
         <li><b>Degrees to pitch:</b> swing until the edge sits on the angle on the degree scale, then read the COMMON number. Answer with the rise only (type 8 or 8/12 for 8 in 12).</li>
+        <li><b>Words:</b> in Practice, <b>Show names</b> labels each part of the square. Under Test, the <b>Vocabulary test</b> asks the name of each part (5 choices each).</li>
       </ol>
     </details>
   </div>
@@ -229,9 +231,13 @@ footer{font-size:.78rem;color:var(--muted);padding:0 12px 10px;max-width:1400px;
 </script>
 <script src="../common/session.js?v=6"></script>
 <script src="../common/results.js?v=2"></script>
+<script src="../common/vocab.js?v=1"></script>
 <script>
 // ==========================================================
-//  MEASUREMENT LAB - SPEED SQUARE - V1
+//  MEASUREMENT LAB - SPEED SQUARE - V2
+//  V2: vocabulary (common/vocab.js): Show names in Practice (labels each part and
+//  turns with the square), and a Vocabulary test under Test (Test row: Reading test |
+//  Vocabulary test).
 //  World units: 1/100 inch (K = 100), y down. The board's working
 //  edge is the line y = 0 (board below it). The square's pivot P sits
 //  on that edge. Square local axes: u along the lip leg, v along the
@@ -258,6 +264,7 @@ const pt = (u,v) => `${(u*K).toFixed(2)},${(v*K).toFixed(2)}`;
 const onRay = (deg, w) => { const c=Math.cos(deg*D2R), s=Math.sin(deg*D2R), t=w/(c+s); return [t*c, t*s]; };   // local point on ray deg with u+v = w
 
 const svg = $('stage');
+var V = null;   // V2: vocabulary (set up near the end)
 const S = { theta: 0, px: 0, locked: false, revealed: false, edgeLine: true, mode: window.SQ_MODE };
 
 // ---------- defs ----------
@@ -378,6 +385,7 @@ function setTheta(t, snap){
   if (S.theta < 0.05) { st.textContent = 'Lip flat against the edge'; st.className = 'status touch'; }
   else { st.textContent = S.locked ? 'Square held in place — read it' : 'Pivot pressed on the edge'; st.className = 'status'; }
   if (S.mode === 'test') { const it = cur(); if (it && it.type === 'mark' && it.state === 'todo') {} }
+  if (V) V.refresh();   // V2: name tags turn with the square
 }
 function turn(d){
   if (S.locked) return lockedMsg();
@@ -703,7 +711,7 @@ function showSummary(){
     else b.textContent = ' Score 8 or more with no hints to unlock the next level.';
     $('summary').append(b); }
 }
-function enterKey(){ const it = cur(); if (it.state!=='todo' && !$('next').disabled) { $('next').click(); } else check(); }
+function enterKey(){ if (V && V.isTest()) return; const it = cur(); if (it.state!=='todo' && !$('next').disabled) { $('next').click(); } else check(); }
 $('check').onclick = check;
 $('answer').addEventListener('keydown', e => { if(e.key!=='Enter') return; e.preventDefault(); enterKey(); });
 $('next').onclick = () => { const n = R.items.findIndex((x,i)=>i>R.idx && x.state==='todo'), any = R.items.findIndex(x=>x.state==='todo');
@@ -910,6 +918,93 @@ document.addEventListener('keydown', e => {   // Enter checks / goes on in Test 
 // ---------- test hook (automated checks; not shown to students) ----------
 window.__SQ = { S, R, makeRound, setTheta, comDeg, hipDeg, check, loadItem, showStep, STEPS, crossAt, cur, preset, cam,
   degTickWorld(a){ const l = degTicks[a]; const m = svg.getScreenCTM().inverse().multiply(l.getScreenCTM()); const f=(x,y)=>[(m.a*x+m.c*y+m.e)/K,(m.b*x+m.d*y+m.f)/K]; return [f(+l.getAttribute('x1'),+l.getAttribute('y1')), f(+l.getAttribute('x2'),+l.getAttribute('y2'))]; } };
+
+
+// =====================================================================
+//  V2: VOCABULARY (common/vocab.js)
+//  Points are in the square's own frame (u along the lip leg, v along the ruler
+//  leg, inches) and turned into world units with toWorld() × K, so the tags turn
+//  with the square. Tag offsets are given for theta 0 and turned the same way.
+// =====================================================================
+let vocChoice = 'read';
+const VKEY = 'mlab-test-' + location.pathname;
+try { vocChoice = localStorage.getItem(VKEY) === 'vocab' ? 'vocab' : 'read'; } catch (e) {}
+const LP = (u, v) => { const [x, y] = toWorld(u, v); return { x: x * K, y: y * K }; };
+const narrow = () => svg.clientWidth < 600;
+const turned = (dx, dy, nx, ny) => { const X = () => narrow() && nx !== undefined ? nx : dx, Y = () => narrow() && ny !== undefined ? ny : dy;   // nx, ny: phones
+  return { get dx() { const t = S.theta * D2R; return X() * Math.cos(t) + Y() * Math.sin(t); },
+           get dy() { const t = S.theta * D2R; return -X() * Math.sin(t) + Y() * Math.cos(t); } }; };
+const RAY = (a, w) => { const [u, v] = onRay(a, w); return LP(u, v); };
+// the first candidate that is on screen (zoomed views), else the first one
+function pickVis(pts) {
+  const h = cam.w * aspect(), mx = cam.w * .06, my = h * .06;
+  return pts.find(p => p.x > cam.cx - cam.w / 2 + mx && p.x < cam.cx + cam.w / 2 - mx && p.y > cam.cy - h / 2 + my && p.y < cam.cy + h / 2 - my) || pts[0];
+}
+const near = () => { const r = Math.round(S.theta); return [r + 2, r - 2, r + 3, r - 3].filter(a => a >= 1 && a <= 89); };   // rays beside the board edge
+const VOCAB = {
+  parts: [
+    { name: 'Pivot point', syn: ['Pivot', 'Pivot corner'], def: 'The square corner you hold against the board edge and swing the square around.',
+      at: () => LP(.14, .14), label: turned(-110, -45) },
+    { name: 'Lip', syn: ['Fence', 'Lipped fence'], def: 'The raised edge you hook against the side of the board.',
+      at: () => LP(4.2, -.21), label: turned(30, -80, 80, -30) },
+    { name: 'Inch scale', syn: ['Ruler edge', 'Ruler', 'Inch ruler'], def: 'The ruler along one leg of the square, marked in inches and eighths of an inch.',
+      at: () => LP(.1, 4.5), label: turned(-130, 10) },
+    { name: 'Degree scale', syn: ['Degrees', 'Angle scale', 'Protractor scale'], def: 'The 0° to 90° scale along the long edge. Read it where the board edge crosses it.',
+      at: () => pickVis([62].concat(near()).map(a => RAY(a, S7 - .08))), label: turned(90, 80) },
+    { name: 'Common rafter scale', syn: ['COMMON row', 'Common scale', 'Common rafter row'], def: 'The COMMON row of numbers. Each number is a roof pitch: inches of rise for every 12 inches of run.',
+      at: () => pickVis([6].concat(Array.from({ length: 30 }, (_, i) => i + 1).sort((a, b) => Math.abs(comDeg(a) - S.theta) - Math.abs(comDeg(b) - S.theta)).slice(1, 6)).map(n => RAY(comDeg(n), 6.68))), label: turned(150, -5) },
+    { name: 'Hip-valley scale', syn: ['HIP-VAL row', 'Hip and valley scale', 'Hip-val scale'], def: 'The HIP-VAL row, used to lay out hip and valley rafters (rise for every 17 inches of run).',
+      at: () => pickVis([12].concat(Array.from({ length: 30 }, (_, i) => i + 1).sort((a, b) => Math.abs(hipDeg(a) - S.theta) - Math.abs(hipDeg(b) - S.theta)).slice(1, 6)).map(n => RAY(hipDeg(n), 6.28))), label: turned(160, 45) },
+    { name: 'Scribe notches', syn: ['Notches', 'Scribing notches', 'Pencil notches'], def: 'The notches every 1/4 inch. Put a pencil in one and slide the square to draw a line parallel to the edge.',
+      at: () => LP(.92, 2.5), label: turned(120, 20) },
+  ],
+  // wrong answers: real measuring words that are NOT parts of this square
+  extra: ['Thimble', 'Vernier scale', 'Anvil', 'Spindle', 'Lock nut', 'Spirit level vial', 'Datum line', 'Sliding jaw', 'Depth rod', 'Ratchet stop'],
+};
+function vocShow() {   // the vocabulary test: the square turned a little, nothing drawn on the board
+  cancelAnim(); stopScribe(); S.px = 0; marks.replaceChildren(); qLine.replaceChildren(); clearHL();
+  S.locked = true; sq.classList.add('locked'); setTheta(25);
+  // the three scales on the long edge sit close together: show them on the Pitch rows view so the ring is clearly on one of them
+  const q = V && V.isTest() && V._q(); preset(q && /Degree|Common|Hip/.test(q.part) ? 'rows' : 'whole'); return S;
+}
+const modeGroup = document.querySelector('[data-mode="teach"]').parentElement;
+if (window.MLabVocab) {
+  V = MLabVocab({ stage: svg, world, parts: VOCAB.parts, extra: VOCAB.extra,
+    item: () => S, after: $('hintBtn'),
+    hide: () => [document.querySelector('#testCard .answer'), $('keypad'), $('breakdown'), $('objectSel'), document.querySelector('[data-level]').parentElement, document.querySelector('[aria-label="Turn the square"]')],
+    panelBefore: document.querySelector('#testCard .answer'), summary: $('summary'), scoreChip: $('scoreChip'),
+    fresh: () => {}, show: vocShow, home: () => preset('whole') });
+  // the certificate names the round "… · Vocabulary test" while it runs (teachpractice.js sets "Test" / "Practice")
+  let tag = window.MLabRoundTag;
+  Object.defineProperty(window, 'MLabRoundTag', { configurable: true, get() { return V && V.isTest() ? 'Vocabulary test' : tag; }, set(v) { tag = v; } });
+}
+const vocMode = () => S.mode === 'teach' ? 'teach' : (() => { try { return localStorage.getItem('mlab-mode') === 'test' ? 'test' : 'practice'; } catch (e) { return 'practice'; } })();
+let vocRow = null;
+function vocSync(restart) {   // after any Teach / Practice / Test click
+  if (!V) return;
+  const m = vocMode();
+  if (vocRow) { vocRow.classList.toggle('hidden', m !== 'test'); vocRow.querySelectorAll('[data-test]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.test === vocChoice))); }
+  if (m !== 'test' || vocChoice !== 'vocab') { if (V.isTest()) { V.stop(); if (S.mode === 'test') newRound(); } V.mode(m === 'test' ? 'test' : 'practice'); return; }
+  V.mode('test'); if (restart || !V.isTest()) V.startTest();
+}
+function vocPick(t) {
+  vocChoice = t; try { localStorage.setItem(VKEY, t); } catch (e) {}
+  if (t === 'read') { V.stop(); V.mode('test'); newRound(); }
+  vocSync(t === 'vocab');
+}
+document.addEventListener('DOMContentLoaded', () => {   // after teachpractice.js has added its Practice button
+  if (!V) return;
+  vocRow = document.createElement('div'); vocRow.className = 'group hidden'; vocRow.id = 'vocTests'; vocRow.setAttribute('role', 'group'); vocRow.setAttribute('aria-label', 'Which test');
+  vocRow.innerHTML = '<span class="lbl">Test</span><button type="button" data-test="read"><span class="long">Reading test</span><span class="short">Reading</span></button><button type="button" data-test="vocab"><span class="long">Vocabulary test</span><span class="short">Vocab</span></button>';
+  vocRow.style.cssText = 'border-color:#b9aee6;background:#f6f3fe';
+  modeGroup.after(vocRow);
+  const st = document.createElement('style'); st.textContent = '#vocTests button[aria-pressed="true"]{background:#5b4b9a;border-color:#4c3d87;color:#fff;font-weight:700}' +
+    '.tmBanner{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#5b4b9a;color:#fff;font-size:.75rem;font-weight:700;vertical-align:middle}'; document.head.append(st);
+  vocRow.querySelectorAll('[data-test]').forEach(b => b.onclick = () => vocPick(b.dataset.test));
+  document.querySelectorAll('[data-mode],[data-pmode]').forEach(b => b.addEventListener('click', () => setTimeout(() => vocSync(true), 0)));
+  vocSync(false);
+});
+window.__VOC = () => V;   // test hook
 
 newRound();
 setMode(S.mode);

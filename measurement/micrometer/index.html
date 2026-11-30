@@ -154,6 +154,7 @@ footer{font-size:.78rem;color:var(--muted);padding:0 12px 10px;max-width:1400px;
         <li><b>Sleeve, bottom row</b> (below the long line): these are the <b>half-millimetres</b>. If a bottom line shows <b>after</b> that last top line, add <b>0.5 mm</b>.</li>
         <li><b>Thimble:</b> find the thimble line that touches the long datum line. Its number is in <b>hundredths</b>: line 23 means 0.23 mm. The numbers count <b>up as you go up</b> the thimble.</li>
         <li><b>Add them:</b> 7 mm + 0.5 mm + 0.23 mm = <b>7.73 mm</b>. Always give two decimal places.</li>
+        <li><b>Words:</b> in Practice, <b>Show names</b> labels each part of the micrometer. In Test, the <b>Vocabulary test</b> asks the name of each part (5 choices each).</li>
       </ol>
       <p style="margin:6px 0 0"><b>Why the halves?</b> One full turn of the thimble moves the spindle only 0.5 mm, so the thimble counts 0 to 49 twice for every millimetre. The bottom row tells you which half you are in.</p>
       <p style="margin:6px 0 0"><b>Tip:</b> tap <em>See-through thimble</em> to watch the sleeve lines that are hidden under the thimble. Only count lines left of the thimble edge.</p>
@@ -167,6 +168,7 @@ footer{font-size:.78rem;color:var(--muted);padding:0 12px 10px;max-width:1400px;
         <li>Count the <b>small lines</b> showing past that number. Each is <b>0.025 in</b> (3 between numbers).</li>
         <li>Find the thimble line touching the datum line. Each thimble line is <b>0.001 in</b> (25 lines = one turn = 0.025 in). The numbers count <b>up as you go up</b> the thimble.</li>
         <li>Add all three: 0.300 + 2 × 0.025 + 0.013 = <b>0.363 in</b>. Always give three decimal places.</li>
+        <li><b>Words:</b> in Practice, <b>Show names</b> labels each part of the micrometer. In Test, the <b>Vocabulary test</b> asks the name of each part (5 choices each).</li>
       </ol>
       <p style="margin:6px 0 0"><b>Tip:</b> tap <em>See-through thimble</em> to see the hidden sleeve lines. Only count lines left of the thimble edge.</p>
     </details>
@@ -186,9 +188,12 @@ if (window.MLabLevel === 1) window.MLabNext = { url: MLabLevels.query(2), label:
 <script src="../common/session.js?v=6"></script>
 <script src="../common/testmode.js?v=2"></script>
 <script src="../common/results.js?v=2"></script>
+<script src="../common/vocab.js?v=1"></script>
 <script>
 // ==========================================================
-//  MEASUREMENT LAB - MICROMETER - V1
+//  MEASUREMENT LAB - MICROMETER - V3
+//  V3: vocabulary (common/vocab.js): Show names in Practice, Vocabulary test in Test
+//  (Reading test | Vocabulary test). The name tags follow the spindle and thimble.
 //  Outside micrometer. Anvil face at world x = 0; the spindle face
 //  is at x = open × u. The thimble edge moves with the spindle and
 //  sits right on the sleeve's lines; the thimble's lines start at
@@ -213,6 +218,7 @@ function txt(x,y,s,attrs,parent){const t=el('text',Object.assign({x,y,'font-fami
 const fmt = c => (c / CFG.cntPer).toFixed(CFG.dp);
 
 const svg = $('stage');
+var V = null;            // V3: vocabulary (set up near the end)
 const S = { open: 300, size: 200, revealed: false };
 
 // ---------- Static drawing ----------
@@ -340,6 +346,7 @@ function setOpen(v){
   $('status').textContent = t ? '✓ Spindle touching the object' : 'Spindle open — not touching';
   $('status').className = 'status' + (t ? ' touch' : '');
   updateHighlights();
+  if (V) V.refresh();   // V3: name tags follow the spindle and thimble
 }
 // Thimble lines: line j sits at angle (j − position) × 360°/N around the thimble.
 // V2 fix: on a real micrometer the numbers go UP the front of the thimble (just above the datum is
@@ -639,10 +646,50 @@ const LIVE = MLabLive({ stage: svg, after: $('hintBtn'),
   offSide: 'left',   // Scale close-up: bottom-left, so the thimble numbers stay clear
   onTurnOn(){ if (MLabLive.mark(LIVE, cur())) { fillSelect(); setFeedback('Reading shown: this object now scores 0. Turn Show reading off before the next object to earn points.', ''); } } });
 
-// Practice / Test mode (common/testmode.js): one test on this tool. Hint still works in a test (0 points for that object).
-var TM = window.MLabTest ? MLabTest({ bar: document.querySelector('.bar'), onChange(m) { newRound(); const f = $('feedback'); f.className = ''; f.textContent = m === 'test' ? 'Test: 10 objects. Hint still works, but that object scores 0.' : 'Practice round.'; } }) : null;
+// ---------- V3: vocabulary (common/vocab.js): Show names in Practice, Vocabulary test in Test ----------
+// Points are in the svg's own coordinates (the world <g> has no transform). The spindle face is at
+// x = S.open*CFG.u and the thimble's front edge at TE(), so those parts follow the thimble.
+const FX = () => S.open*CFG.u;
+const narrow = () => svg.clientWidth < 600;   // phones: some tags go below the tool, clear of the status badge
+const inView = (x, a, b) => { const m = cam.w * .08, lo = Math.max(a, cam.cx - cam.w/2 + m), hi = Math.min(b, cam.cx + cam.w/2 - m); return lo <= hi ? Math.max(lo, Math.min(hi, x)) : x; };   // keep a point on screen when zoomed in
+const VOCAB = {
+  parts: [
+    { name: 'Frame', syn: ['C-frame', 'U-frame', 'Body'], def: 'The C-shaped (U-shaped) body that holds the anvil and the sleeve. Hold the micrometer by the frame.',
+      at: () => ({ x: 40, y: 405 }), label: { dx: -150, dy: 10 } },
+    { name: 'Anvil', syn: ['Fixed anvil'], def: 'The fixed measuring face on the frame. The object sits against it.',
+      at: () => ({ x: -22, y: -35 }), label: { get dx() { return narrow() ? 20 : 70; }, get dy() { return narrow() ? 125 : -95; } } },
+    { name: 'Spindle', syn: ['Moving spindle'], def: 'The round rod that moves toward the anvil when you turn the thimble. The object is held between the spindle and the anvil.',
+      at: () => ({ x: FX() + Math.max(5, (516 - FX()) / 2), y: -35 }), label: { get dx() { return narrow() ? 70 : 10; }, get dy() { return narrow() ? 130 : -105; } } },
+    { name: 'Spindle lock', syn: ['Lock nut', 'Lock lever', 'Lock ring', 'Locking lever'], def: 'The small lever that locks the spindle so the reading cannot change.',
+      at: () => ({ x: 580, y: -150 }), label: { get dx() { return narrow() ? 120 : -40; }, get dy() { return narrow() ? -25 : -55; } } },
+    { name: 'Sleeve', syn: ['Barrel', 'Sleeve scale', 'Barrel scale'], def: 'The fixed tube with the main scale printed on it (whole and half millimetres, or 0.025 in steps).',
+      at: () => ({ x: Math.max(672, 660 + (TE() - 660) * .6), y: 55 }), label: { dx: -40, dy: 95 } },
+    { name: 'Datum line', syn: ['Reference line', 'Index line'], def: 'The long line along the sleeve. Read the thimble line that sits on it.',
+      at: () => ({ x: Math.max(668, 660 + (TE() - 660) * .25), y: 0 }), label: { dx: -150, dy: -60 } },
+    { name: 'Thimble', syn: ['Thimble scale'], def: 'The part you turn. Its scale around the edge gives the hundredths of a millimetre (or thousandths of an inch).',
+      at: () => ({ x: inView(TE() + 190, TE() + 95, TE() + 400), y: 30 }), label: { dx: 60, dy: 90 } },
+    { name: 'Ratchet stop', syn: ['Ratchet', 'Ratchet knob'], def: 'The knob on the end. Turn it last: it clicks and slips so you never squeeze the object too hard.',
+      at: () => ({ x: TE() + 475, y: 35 }), label: { dx: 90, dy: -70 } },
+  ],
+  // wrong answers: real measuring words that are NOT parts of this micrometer
+  extra: ['Vernier scale', 'Sliding jaw', 'Beam', 'Thumb grip', 'Pivot point', 'Meniscus', 'Needle', 'Blade', 'Rider'],
+};
+V = window.MLabVocab ? MLabVocab({ stage: svg, world, parts: VOCAB.parts, extra: VOCAB.extra,
+  item: () => S, after: $('showRead') || $('hintBtn'),
+  hide: () => [document.querySelector('.answer'), $('keypad'), $('breakdown'), $('objectSel'), document.querySelector('[aria-label="Turn the thimble"]')],
+  panelBefore: document.querySelector('.answer'), summary: $('summary'), scoreChip: $('scoreChip'),
+  fresh: () => {},
+  show: () => { objG.replaceChildren(); S.size = 0; S.revealed = false; setOpen(Math.round(CFG.max * .45)); preset('whole'); return S; },   // spindle open, no object: every part shows
+  home: () => preset('whole') }) : null;
+window.__ML.vocab = () => V; window.__VOC = () => V;   // test hooks
+
+// Practice / Test mode (common/testmode.js): Reading test and Vocabulary test. Hint still works in the reading test (0 points for that object).
+var TM = window.MLabTest ? MLabTest({ bar: document.querySelector('.bar'), vocab: !!V, onChange(m, t) {
+  if (V) { V.stop(); V.mode(m); if (m === 'test' && t.id === 'vocab') return V.startTest(); }
+  newRound(); const f = $('feedback'); f.className = ''; f.textContent = m === 'test' ? 'Test: 10 objects. Hint still works, but that object scores 0.' : 'Practice round.'; } }) : null;
 var tmBanner = () => TM && TM.mode === 'test' ? '<span class="tmBanner">Test</span> ' : '';
 newRound();
+if (V) { V.mode(TM ? TM.mode : 'practice'); if (TM && TM.mode === 'test' && TM.test.id === 'vocab') V.startTest(); }
 })();
 </script>
 <script src="../common/menu.js?v=6"></script>

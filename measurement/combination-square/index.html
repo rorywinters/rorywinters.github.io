@@ -119,6 +119,7 @@
         <li><b>Inch (16THS edge):</b> longest line = inch, then ½, ¼, ⅛, and the shortest lines are 1/16. Count sixteenths past the last whole inch, then write the fraction in <b>lowest terms</b>. Use the boxes: big box = whole inches, top and bottom boxes = the fraction. Press <b>/</b> (or tap the bottom box) to go to the bottom number.</li>
         <li><b>Setting a distance (Level 10+):</b> slide the head until the face sits on the line you want, <b>lock</b> it, then press Check.</li>
         <li><b>Square or not?</b> With the 90° (or 45°) face tight against the edge, look along the blade edge. Any wedge of light means the cut is not true.</li>
+        <li><b>Words:</b> in Practice, <b>Show names</b> labels each part of the square. Under Test, the <b>Vocabulary test</b> asks the name of each part (5 choices each).</li>
       </ol>
     </details>
   </div>
@@ -143,9 +144,13 @@
 </script>
 <script src="../common/session.js?v=6"></script>
 <script src="../common/results.js?v=2"></script>
+<script src="../common/vocab.js?v=1"></script>
 <script>
 // ==========================================================
-//  MEASUREMENT LAB - COMBINATION SQUARE - V1
+//  MEASUREMENT LAB - COMBINATION SQUARE - V2
+//  V2: vocabulary (common/vocab.js): Show names in Practice (labels every part of the
+//  square, in every scene), and a Vocabulary test under Test (Test row: Reading test |
+//  Vocabulary test). The vocabulary test shows the square on its own.
 //  Own code (like the micrometer page), using lab.css, levels.js,
 //  session.js (certificate) and menu.js.
 //  The tool is drawn in its own "local" frame: the blade lies along x
@@ -1107,7 +1112,7 @@ $('next').onclick = () => { const n = R.items.findIndex((x, i) => i > R.idx && x
 $('objectSel').onchange = e => { const it = cur(); if (it && it.kind === 'set') { it.cur = S.du; it.lockedNow = S.locked; } loadItem(+e.target.value); };
 // Enter checks; Enter again goes to the next question (answer boxes, the head, the Yes/No buttons)
 document.addEventListener('keydown', e => {
-  if (e.key !== 'Enter' || S.mode !== 'test') return;
+  if (e.key !== 'Enter' || S.mode !== 'test' || (V && V.isTest())) return;
   const t = e.target, inAns = t.id === 'answer' || t.closest && (t.closest('#fracEntry') || t.closest('#head'));
   const it = cur(); if (!it) return;
   if (!inAns && !(t === document.body) && !(t.dataset && t.dataset.yn !== undefined && it.state !== 'todo')) return;
@@ -1194,6 +1199,104 @@ window.__CSQ = { S, R, T, TOPICS, setMode, setLevel, loadItem, check, answerYN, 
     if (!t) return null; const m = svg.getScreenCTM().inverse().multiply(t.getScreenCTM()), x = +t.getAttribute('x1');
     const p = [m.a * x + m.e, m.b * x + m.f], q = toWorld(sc, d, d, 0); return Math.hypot(p[0] - q[0], p[1] - q[1]);
   } };
+
+// ======================================================================
+//  V2: VOCABULARY (common/vocab.js)
+//  Points are worked out in the tool's own frame (blade along x, 0 end at x = 0,
+//  edge A at y = 0, head face at x = d) and turned into scene points with toWorld(),
+//  so the tags follow the head and the scene's rotation. Tag offsets are given for
+//  the square lying blade-on-top (theta 0) and turned with the scene.
+// ======================================================================
+let V = null, vocChoice = 'read';
+const VKEY = 'mlab-test-' + location.pathname;
+try { vocChoice = localStorage.getItem(VKEY) === 'vocab' ? 'vocab' : 'read'; } catch (e) {}
+const dNow = () => S.du * BASE[S.scene.blade];
+const LP = (x, y) => { const p = toWorld(S.scene, dNow(), x, y); return { x: p[0], y: p[1] }; };
+const turned = (dx, dy) => ({ get dx() { const t = (S.scene ? S.scene.theta : 0) * Math.PI / 180; return dx * Math.cos(t) - dy * Math.sin(t); },
+                              get dy() { const t = (S.scene ? S.scene.theta : 0) * Math.PI / 180; return dx * Math.sin(t) + dy * Math.cos(t); } });
+// candidate points along a part (tool frame): the first one that is on screen (zoomed views)
+function pickVis(c) {
+  const h = cam.w * aspect(), mx = cam.w * .06, my = h * .06, pts = c.map(([x, y]) => LP(x, y));
+  const inV = p => p.x > cam.cx - cam.w / 2 + mx && p.x < cam.cx + cam.w / 2 - mx && p.y > cam.cy - h / 2 + my && p.y < cam.cy + h / 2 - my;
+  return pts.find(inV) || pts[0];   // the first one (the usual spot) that is on screen
+}
+const bareXs = () => { const d = dNow(), L = BLADE_L[S.scene.blade], xs = [], a = [[.3 * K, d - .3 * K], [d + HEAD_COVER + .3 * K, L - .3 * K]];
+  const first = (d >= L - d - HEAD_COVER) ? a : a.reverse();      // the longer bare stretch first (its middle is the default)
+  first.forEach(([x0, x1]) => { if (x1 <= x0) return; const m = (x0 + x1) / 2; xs.push(m); for (let x = x0; x <= x1; x += .2 * K) xs.push(x); });
+  return xs; };
+const rng = (a, b, n) => Array.from({ length: n }, (_, i) => a + (b - a) * i / (n - 1));
+const hasTool = it => !!(it && it.scene && it.tool);
+const VOCAB = {
+  parts: [
+    { name: 'Blade', syn: ['Rule', 'Steel rule', 'Ruler'], def: 'The steel ruler of the square. Its numbers count from the blade end (the 0 end).',
+      when: hasTool, at: () => pickVis(bareXs().map(x => [x, BW * .33])), label: turned(-30, -95) },
+    { name: 'Graduations', syn: ['Scale', 'Markings', 'Scale lines'], def: 'The measuring lines along each edge of the blade. Each edge has its own size of step.',
+      when: hasTool, at: () => pickVis(bareXs().map(x => x + .45 * K).filter(x => x < BLADE_L[S.scene.blade] - .1 * K && (x < dNow() - .05 * K || x > dNow() + HEAD_COVER)).map(x => [x, BW * .06])), label: turned(90, -75) },
+    { name: 'Square head', syn: ['Head', 'Stock'], def: 'The heavy block that slides along the blade and can be locked anywhere.',
+      when: hasTool, at: () => pickVis([[.62, 2.25], [.4, .62], [.75, .3], [.25, 2.95], [.8, 1.75]].map(([u, y]) => [dNow() + u * K, y * K])), label: turned(150, 60) },
+    { name: '90° face', syn: ['Square face', 'Right-angle face', '90 degree face'], def: 'The flat face of the head that is exactly square (90°) to the blade. Read the blade where this face crosses it.',
+      when: hasTool, at: () => pickVis([2.75].concat(rng(.15, 3.15, 11)).map(y => [dNow() + 1.6, y * K])), label: turned(-140, 40) },
+    { name: '45° face', syn: ['Mitre face', '45 degree face'], def: 'The angled face of the head. Against an edge it holds the blade at 45°, for mitres.',
+      when: hasTool, at: () => LP(dNow() + 2.12 * K, .83 * K), label: turned(130, -25) },
+    { name: 'Lock nut', syn: ['Locking nut', 'Knurled nut', 'Lock knob'], def: 'The knurled knob that locks the head to the blade so the setting cannot slip.',
+      when: hasTool, at: () => LP(dNow() + 1.92 * K, .41 * K), label: turned(110, -90) },
+    { name: 'Level vial', syn: ['Spirit level', 'Bubble level', 'Vial', 'Spirit level vial'], def: 'A small spirit level in the head. The bubble sits between the two lines when the blade is level.',
+      when: hasTool, at: () => LP(dNow() + .45 * K, 1.31 * K), label: turned(-150, -15) },
+    { name: 'Scriber', syn: ['Scribe', 'Scratch awl'], def: 'A sharp steel pin kept in the head. Pull it out to scratch a fine line on metal.',
+      when: hasTool, at: () => LP(dNow() + .575 * K, 3.43 * K), label: turned(-110, 55) },
+  ],
+  // wrong answers: real measuring words that are NOT parts of this square
+  extra: ['Thimble', 'Vernier scale', 'Anvil', 'Spindle', 'Sliding jaw', 'Pivot point', 'Depth rod', 'Ratchet stop', 'Datum line', 'Needle'],
+};
+function vocShow() {   // the vocabulary test shows the square on its own, head part way along, locked
+  setScene(sceneTool({ blade: 'in', face: 'front', callouts: true }), 4 * 64 + 8);
+  S.movable = false; setLocked(true); S.hl = null; applyD();
+  $('headGroup').classList.add('hidden'); $('tiltGroup').classList.add('hidden'); $('status').classList.add('hidden');
+  vocHome(); return S;
+}
+function vocHome() {   // zoomed on the head and part of the blade, so the small parts are easy to see
+  preset('whole');
+  if (S.scene && S.scene.kind === 'tool') { const d = dNow(); fit([d - 2.6 * K, -1.7 * K, d + 4.8 * K, 4.9 * K]); view = 'free'; applyCam(); }
+}
+if (window.MLabVocab) {
+  V = MLabVocab({ stage: svg, world, parts: VOCAB.parts, extra: VOCAB.extra,
+    item: () => S, after: $('hintBtn'),
+    hide: () => [document.querySelector('#testCard .answer'), $('keypad'), $('breakdown'), $('objectSel'), $('levelGroup'), $('headGroup'), $('tiltGroup')],
+    panelBefore: document.querySelector('#testCard .answer'), summary: $('summary'), scoreChip: $('scoreChip'),
+    fresh: () => {}, show: vocShow, home: vocHome });
+  // labels follow the head as it slides, and the tilt
+  const _applyD = applyD; applyD = function () { _applyD(); V.refresh(); };
+  // the certificate names the round "… · Vocabulary test" while it runs (teachpractice.js sets "Test" / "Practice")
+  let tag = window.MLabRoundTag;
+  Object.defineProperty(window, 'MLabRoundTag', { configurable: true, get() { return V && V.isTest() ? 'Vocabulary test' : tag; }, set(v) { tag = v; } });
+}
+const vocMode = () => S.mode === 'teach' ? 'teach' : (() => { try { return localStorage.getItem('mlab-mode') === 'test' ? 'test' : 'practice'; } catch (e) { return 'practice'; } })();
+let vocRow = null;
+function vocSync(restart) {   // after any Teach / Practice / Test click
+  if (!V) return;
+  const m = vocMode();
+  if (vocRow) { vocRow.classList.toggle('hidden', m !== 'test'); vocRow.querySelectorAll('[data-test]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.test === vocChoice))); }
+  if (m !== 'test' || vocChoice !== 'vocab') { if (V.isTest()) { V.stop(); if (S.mode === 'test') newRound(); } V.mode(m === 'test' ? 'test' : 'practice'); return; }
+  V.mode('test'); if (restart || !V.isTest()) V.startTest();
+}
+function vocPick(t) {
+  vocChoice = t; try { localStorage.setItem(VKEY, t); } catch (e) {}
+  if (t === 'read') { V.stop(); V.mode('test'); newRound(); }
+  vocSync(t === 'vocab');
+}
+document.addEventListener('DOMContentLoaded', () => {   // after teachpractice.js has added its Practice button
+  if (!V) return;
+  vocRow = document.createElement('div'); vocRow.className = 'group hidden'; vocRow.id = 'vocTests'; vocRow.setAttribute('role', 'group'); vocRow.setAttribute('aria-label', 'Which test');
+  vocRow.innerHTML = '<span class="lbl">Test</span><button type="button" data-test="read"><span class="long">Reading test</span><span class="short">Reading</span></button><button type="button" data-test="vocab"><span class="long">Vocabulary test</span><span class="short">Vocab</span></button>';
+  vocRow.style.cssText = 'border-color:#b9aee6;background:#f6f3fe';
+  $('modeGroup').after(vocRow);
+  const st = document.createElement('style'); st.textContent = '#vocTests button[aria-pressed="true"]{background:#5b4b9a;border-color:#4c3d87;color:#fff;font-weight:700}' +
+    '.tmBanner{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#5b4b9a;color:#fff;font-size:.75rem;font-weight:700;vertical-align:middle}'; document.head.append(st);
+  vocRow.querySelectorAll('[data-test]').forEach(b => b.onclick = () => vocPick(b.dataset.test));
+  document.querySelectorAll('[data-mode],[data-pmode]').forEach(b => b.addEventListener('click', () => setTimeout(() => vocSync(true), 0)));
+  vocSync(false);
+});
+window.__VOC = () => V;   // test hook
 chrome(); saveUrl();
 if (S.mode === 'teach') teachStart(); else newRound();
 })();

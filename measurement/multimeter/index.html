@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- MEASUREMENT LAB - ANALOG MULTIMETER - V1 (Levels 9, 10, 10+; Teach and Test) -->
+<!-- MEASUREMENT LAB - ANALOG MULTIMETER - V2 (Levels 9, 10, 10+; Teach and Test) · V2: vocabulary (Show names in Practice, Vocabulary test under Test) -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -91,6 +91,7 @@
         <li><b>Parallax:</b> look straight at the needle so its mirror image hides behind it. From the side, the needle seems to point at the wrong line.</li>
         <li><b>Ω (ohms):</b> read the green top arc. It runs backward (0 on the right, ∞ on the left) and its lines are not evenly spaced. Multiply the printed number by the range (×1, ×10, ×1k). Before measuring, touch the probes together and turn <b>0Ω ADJ</b> until the needle sits on 0.</li>
         <li><b>Mechanical zero:</b> with the meter off and nothing connected, the needle should rest on the left 0. If it doesn't, a teacher turns the small screw under the window.</li>
+        <li><b>Words:</b> in Practice, <b>Show names</b> labels each part of the meter. Under Test, the <b>Vocabulary test</b> asks the name of each part (5 choices each).</li>
       </ol>
     </details>
     <details style="margin-top:6px">
@@ -105,10 +106,13 @@
 <script src="../common/session.js?v=6"></script>
 <script src="../common/liveread.js?v=2"></script>
 <script src="../common/results.js?v=2"></script>
+<script src="../common/vocab.js?v=1"></script>
 <script src="../common/lab.js?v=25"></script>
 <script>
 // ==========================================================
-//  MEASUREMENT LAB - ANALOG MULTIMETER - V1
+//  MEASUREMENT LAB - ANALOG MULTIMETER - V2
+//  V2: vocabulary (common/vocab.js, through lab.js V17): Show names in Practice,
+//  and a Vocabulary test under Test (Test row: Reading test | Vocabulary test).
 //  Needle pivot at (0,0). The scale sweeps 96° (−48° to +48° from
 //  straight up). f = fraction of full scale (0 = left, 1 = right).
 //  Arcs, from the outside in: green Ω arc (ticks point outward and the
@@ -514,8 +518,40 @@ $('tBack').onclick = () => { TSTEP = Math.max(0, TSTEP - 1); teachShow(); };
 $('tLabels').onclick = () => { LABELS = !LABELS; teachShow(); API.preset('whole'); };
 $('tNew').onclick = () => { TS = randTeach(); TS0 = { id: TS.g.id, d: TS.d, t: TS.t }; TSTEP = 0; teachShow(); API.preset('whole'); };
 
+
+// ---------- V2: vocabulary (common/vocab.js): parts, in the same coordinates drawMeter() uses ----------
+const needleA = it => ang(fOf(it));                       // the needle's angle; scale points go on the other side so they don't sit under it
+const away = (it, a) => needleA(it) > 0 ? -a : a;
+const narrow = () => $('stage').clientWidth < 600;   // phones: keep the tags clear of the Range chip at the top
+const side = (it, k) => (needleA(it) > 0 ? -1 : 1) * k;   // tags for the scale parts go out on that side too
+const VOCAB = {
+  parts: [
+    { name: 'Needle', syn: ['Pointer'], def: 'The thin pointer that swings over the scales. Read the scale line under its tip.',
+      at: it => { const [x, y] = P(250, needleA(it)); return { x, y }; }, label: { get dx() { const it = API && API.cur(); return it && needleA(it) > 0 ? 210 : -210; }, get dy() { return narrow() ? 45 : -30; } } },
+    { name: 'Mirror strip', syn: ['Mirror', 'Mirror scale', 'Anti-parallax mirror'], def: 'The shiny strip under the needle. Look straight at the needle so it hides its own reflection (no parallax).',
+      at: it => { const [x, y] = P(309, away(it, 30)); return { x, y }; }, label: { get dx() { const it = API && API.cur(); return it ? side(it, 240) : 240; }, dy: -5 } },
+    { name: 'Ohms scale', syn: ['Resistance scale', 'Ω scale', 'Ohm scale'], def: 'The green top scale for resistance (Ω). It reads backward: 0 on the right, ∞ on the left.',
+      at: it => { const [x, y] = P(337, away(it, 18)); return { x, y }; }, label: { get dx() { const it = API && API.cur(); return it ? side(it, 170) : 170; }, get dy() { return narrow() ? 30 : -60; } } },
+    { name: 'DC scale', syn: ['DC V·mA scale', 'Voltage scale', 'DC volts scale', 'Black scale'], def: 'The black scale for DC volts and milliamps, with three rows of numbers (0–10, 0–50, 0–250).',
+      at: it => { const [x, y] = P(279, away(it, 40)); return { x, y }; }, label: { get dx() { const it = API && API.cur(); return it ? side(it, 210) : 210; }, get dy() { return narrow() ? 75 : 50; } } },
+    { name: 'Zero-adjust screw', syn: ['Mechanical zero screw', 'Zero screw', 'Mechanical zero'], def: 'The small screw under the window. With nothing connected, turn it so the needle rests on the left 0.',
+      at: () => ({ x: 9, y: 82 }), label: { dx: -230, dy: 0 } },
+    { name: 'Ohms-adjust knob', syn: ['0Ω ADJ', 'Zero ohms knob', 'Ohms zero knob', 'Zero-ohm adjust'], def: 'The knob marked 0Ω ADJ. Touch the probes together and turn it until the needle sits on 0 Ω.',
+      at: () => ({ x: 285, y: 222 }), label: { dx: 190, dy: -10 } },
+    { name: 'Range knob', syn: ['Function knob', 'Selector switch', 'Range switch', 'Rotary switch', 'Selector knob'], def: 'The big turning knob. It picks what you measure (V, mA or Ω) and the range.',
+      at: () => ({ x: -55, y: 300 }), label: { dx: -210, dy: 10 } },
+    { name: 'COM jack', syn: ['Common jack', 'COM socket', 'Negative jack'], def: 'The common (negative) socket. The black lead always plugs in here.',
+      at: () => ({ x: -220, y: 530 }), label: { dx: -150, dy: -25 } },
+    { name: 'Test leads', syn: ['Probes', 'Probe leads', 'Leads', 'Test probes'], def: 'The two wires with probes, red and black, that touch the circuit.',
+      at: () => ({ x: 242, y: 584 }), label: { dx: 160, dy: 10 } },
+  ],
+  // wrong answers: real measuring words that are NOT parts of this meter
+  extra: ['Thimble', 'Vernier scale', 'Anvil', 'Spindle', 'Lock nut', 'Datum line', 'Balance pan', 'Rider', 'Spirit level vial', 'Meniscus'],
+  prep() { PARA = false; paraPaint(); },
+};
+
 showLevel();
-MLab.start({ views, makeRound, draw, parse, hint, format, breakdown,
+MLab.start({ views, makeRound, draw, parse, hint, format, breakdown, vocab: VOCAB,
   unit: it => UNIT[it.g.kind], inputmode: 'decimal',
   keys: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '.', 'k', '⌫'],
   onItem(it) {
@@ -535,6 +571,39 @@ MLab.start({ views, makeRound, draw, parse, hint, format, breakdown,
   },
 });
 setMode(MODE);
+
+// ---------- V2: Vocabulary test under Test (Teach | Practice | Test come from teachpractice.js) ----------
+(function () {
+  const V = API && API.vocab && API.vocab(); if (!V) return;
+  const VKEY = 'mlab-test-' + location.pathname, lvl = document.querySelector('[data-level]').parentElement;
+  let choice = 'read'; try { choice = localStorage.getItem(VKEY) === 'vocab' ? 'vocab' : 'read'; } catch (e) {}
+  // the certificate names the round "… · Vocabulary test" while it runs (teachpractice.js sets "Test" / "Practice")
+  let tag = window.MLabRoundTag;
+  Object.defineProperty(window, 'MLabRoundTag', { configurable: true, get() { return V.isTest() ? 'Vocabulary test' : tag; }, set(v) { tag = v; } });
+  const mode = () => MODE === 'teach' ? 'teach' : (() => { try { return localStorage.getItem('mlab-mode') === 'test' ? 'test' : 'practice'; } catch (e) { return 'practice'; } })();
+  let row = null;
+  function start() { V.mode('test'); V.startTest(); lvl.classList.add('vocabHidden'); }
+  function stop() { const was = V.isTest(); V.stop(); lvl.classList.remove('vocabHidden'); if (was && MODE === 'test') API.newRound(); }
+  function sync(restart) {
+    const m = mode();
+    if (row) { row.classList.toggle('hidden', m !== 'test'); row.querySelectorAll('[data-test]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.test === choice))); }
+    if (m !== 'test' || choice !== 'vocab') { stop(); V.mode(m === 'test' ? 'test' : 'practice'); return; }
+    if (restart || !V.isTest()) start();
+  }
+  function pick(t) { choice = t; try { localStorage.setItem(VKEY, t); } catch (e) {} if (t === 'read') stop(); sync(t === 'vocab'); }
+  document.addEventListener('DOMContentLoaded', () => {   // after teachpractice.js has added its Practice button
+    row = document.createElement('div'); row.className = 'group hidden'; row.id = 'vocTests'; row.setAttribute('role', 'group'); row.setAttribute('aria-label', 'Which test');
+    row.innerHTML = '<span class="lbl">Test</span><button type="button" data-test="read"><span class="long">Reading test</span><span class="short">Reading</span></button><button type="button" data-test="vocab"><span class="long">Vocabulary test</span><span class="short">Vocab</span></button>';
+    row.style.cssText = 'border-color:#b9aee6;background:#f6f3fe';
+    document.querySelector('[data-mode="test"]').parentElement.after(row);
+    const st = document.createElement('style'); st.textContent = '#vocTests button[aria-pressed="true"]{background:#5b4b9a;border-color:#4c3d87;color:#fff;font-weight:700}' +
+      '.tmBanner{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#5b4b9a;color:#fff;font-size:.75rem;font-weight:700;vertical-align:middle}'; document.head.append(st);
+    row.querySelectorAll('[data-test]').forEach(b => b.onclick = () => pick(b.dataset.test));
+    document.querySelectorAll('[data-mode],[data-pmode]').forEach(b => b.addEventListener('click', () => setTimeout(() => sync(true), 0)));
+    sync(false);
+  });
+  window.__VOC = () => V;   // test hook
+})();
 </script>
 <script src="../common/teachpractice.js?v=1"></script>
 <script src="../common/menu.js?v=6"></script>

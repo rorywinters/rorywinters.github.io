@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- V2: vocabulary (common/vocab.js): Show names in Practice, Vocabulary test in Test (Reading test | Vocabulary test). -->
 <!-- MEASUREMENT LAB - VERNIER CALIPER 0.001 IN - V1 · Show reading -->
 <html lang="en">
 <head>
@@ -163,6 +164,7 @@ footer{font-size:.78rem;color:var(--muted);padding:0 12px 10px;max-width:1400px;
         <li><b>0.025 steps:</b> count the small main-scale lines past that numbered line, up to the vernier 0 (0, 1, 2 or 3). Each one adds <b>0.025 in</b>.</li>
         <li><b>Vernier:</b> find the <b>one</b> vernier line (0 to 25) that lines up best with any main-scale line. Each vernier line is <b>0.001 in</b>.</li>
         <li>Add them. Worked example: 1 in + 0.2 + 1 × 0.025 + vernier line 12 × 0.001 = <b>1.237 in</b>. Always give three decimal places.</li>
+        <li><b>Words:</b> in Practice, <b>Show names</b> labels each part of the caliper. In Test, the <b>Vocabulary test</b> asks the name of each part (5 choices each).</li>
       </ol>
       <p style="margin:6px 0 0">Why it works: the 25 vernier spaces cover 24 main-scale spaces (0.600 in), so each vernier space is 0.024 in, which is 0.001 in shorter than a 0.025 in main-scale space.</p>
     </details>
@@ -176,6 +178,7 @@ footer{font-size:.78rem;color:var(--muted);padding:0 12px 10px;max-width:1400px;
 <script src="../common/session.js?v=6"></script>
 <script src="../common/testmode.js?v=2"></script>
 <script src="../common/results.js?v=2"></script>
+<script src="../common/vocab.js?v=1"></script>
 <script>
 'use strict';
 (() => {
@@ -195,6 +198,7 @@ function el(tag, attrs, parent){const e=document.createElementNS(NS,tag);for(con
 function txt(x,y,s,attrs,parent){const t=el('text',Object.assign({x,y,'font-family':'Arial, Helvetica, sans-serif',fill:'#1b2a35'},attrs),parent);t.textContent=s;return t}
 
 const svg = $('stage');
+var V = null;            // V2: vocabulary (set up near the end)
 const S = { open: 1.5, size: 1, revealed: false };
 
 // ---------- Static drawing ----------
@@ -323,6 +327,7 @@ function setOpen(v){
   $('status').textContent = t ? '✓ Jaw touching the object' : 'Jaw open — not touching';
   $('status').className = 'status' + (t ? ' touch' : '');
   updateHighlights();
+  if (V) V.refresh();   // V2: name tags follow the jaw
 }
 function nudge(d){ setOpen(S.open + d); if(view==='jaws'||view==='scale') preset(view); }
 
@@ -555,10 +560,54 @@ const LIVE = MLabLive({ stage: svg, after: $('hintBtn'),
   anchor(){ return { x: X0 + S.open*U + VDIV*VSPACE*U/2, y: PLATE_BOT+4 }; },
   onTurnOn(){ if (MLabLive.mark(LIVE, cur())) { fillSelect(); setFeedback('Reading shown: this object now scores 0. Turn Show reading off before the next object to earn points.', ''); } } });
 
-// Practice / Test mode (common/testmode.js): one test on this tool. Hint still works in a test (0 points for that object).
-var TM = window.MLabTest ? MLabTest({ bar: document.querySelector('.bar'), onChange(m) { newRound(); const f = $('feedback'); f.className = ''; f.textContent = m === 'test' ? 'Test: 10 objects. Hint still works, but that object scores 0.' : 'Practice round.'; } }) : null;
+// ---------- V2: vocabulary (common/vocab.js): Show names in Practice, Vocabulary test in Test ----------
+// Every point is in the svg's own coordinates (the world <g> has no transform). The sliding jaw
+// is drawn at local x + X0 + S.open*U, so its parts follow the jaw as it moves.
+const VC = { slR: 520, thumb: 460, step: STEP*U, beamEnd: X0+(MAXIN+0.7)*U, demo: 1 };
+const narrow = () => svg.clientWidth < 600;                       // phones: the Main scale tag stays clear of the status badge
+const SLX = () => X0 + S.open*U;                                   // sliding jaw's inside face = vernier 0
+const bare = () => {                                               // the longest stretch of beam the slider does not cover
+  const r0 = SLX() + VC.slR + 20, r1 = VC.beamEnd - 20, l0 = X0 + 20, l1 = SLX() - 40;
+  return (r1 - r0) >= (l1 - l0) ? [r0, r1] : [l0, l1];
+};
+const onTick = x => X0 + Math.round((x - X0) / VC.step) * VC.step;   // snap onto a main-scale line
+const inView = (x, a, b) => { const m = cam.w * .08, lo = Math.max(a, cam.cx - cam.w/2 + m), hi = Math.min(b, cam.cx + cam.w/2 - m); return lo <= hi ? Math.max(lo, Math.min(hi, x)) : x; };   // keep a point on screen when zoomed in
+const VOCAB = {
+  parts: [
+    { name: 'Fixed jaw', syn: ['Fixed outside jaw', 'Stationary jaw'], def: 'The jaw that is part of the beam and never moves. The object sits against its inside face.',
+      at: () => ({ x: X0 - 35, y: PLATE_BOT + 175 }), label: { dx: -150, dy: 20 } },
+    { name: 'Sliding jaw', syn: ['Movable jaw', 'Moving jaw', 'Sliding outside jaw'], def: 'The jaw that slides along the beam. Close it until it just touches the object.',
+      at: () => ({ x: SLX() + 35, y: PLATE_BOT + 175 }), label: { dx: 150, dy: 20 } },
+    { name: 'Beam', syn: ['Bar', 'Main bar'], def: 'The long, flat bar of the caliper. The main scale is printed on it and the sliding jaw moves along it.',
+      at: () => { const [a, b] = bare(); return { x: inView(a + (b - a) * .6, a, b), y: BEAM_TOP + 9 }; }, label: { dx: 40, dy: -55 } },
+    { name: 'Main scale', syn: ['Fixed scale', 'Beam scale'], def: 'The scale on the beam. It gives the inches, tenths and 0.025 in steps up to the vernier 0.',
+      at: () => ({ x: onTick(inView(SLX() - 2.5 * VC.step * (VC.step === U ? 1 : 4), X0 + VC.step, VC.beamEnd - 40)), y: EDGE - 8 }), label: { get dx() { return narrow() ? -40 : -70; }, get dy() { return narrow() ? -38 : -70; } } },
+    { name: 'Vernier scale', syn: ['Vernier', 'Sliding scale'], def: 'The short scale on the sliding jaw. The one line that lines up with a main-scale line gives the fine part of the reading.',
+      at: () => ({ x: SLX() + 18 * VSPACE * U, y: EDGE + 9 }), label: { dx: 70, dy: 75 } },
+    { name: 'Vernier zero', syn: ['Zero line', 'Index line', 'Vernier zero line'], def: 'The 0 line of the vernier scale. The main-scale marks at or before it give the inches, tenths and 0.025 in steps.',
+      at: () => ({ x: SLX(), y: EDGE + 14 }), label: { dx: -120, dy: 70 } },
+    { name: 'Thumb grip', syn: ['Thumb rest', 'Thumb wheel', 'Thumb screw'], def: 'The ridged part you push with your thumb to slide the jaw.',
+      at: () => ({ x: SLX() + VC.thumb, y: PLATE_BOT + 11 }), label: { dx: 110, dy: 55 } },
+  ],
+  // wrong answers: real measuring words that are NOT parts drawn on this caliper
+  extra: ['Thimble', 'Anvil', 'Spindle', 'Ratchet stop', 'Sleeve', 'Rider', 'Spirit level vial', 'Pivot point', 'Meniscus', 'Needle'],
+};
+V = window.MLabVocab ? MLabVocab({ stage: svg, world, parts: VOCAB.parts, extra: VOCAB.extra,
+  item: () => S, after: $('showRead') || $('hintBtn'),
+  hide: () => [document.querySelector('.answer'), $('keypad'), $('breakdown'), $('objectSel'), document.querySelector('[aria-label="Movable jaw"]')],
+  panelBefore: document.querySelector('.answer'), summary: $('summary'), scoreChip: $('scoreChip'),
+  fresh: () => {},
+  show: () => { objG.replaceChildren(); S.size = 0; S.revealed = false; setOpen(VC.demo); updateHighlights(); preset('whole'); return S; },   // jaw open, no object: every part shows
+  home: () => preset('whole') }) : null;
+window.__ML.vocab = () => V; window.__VOC = () => V;   // test hook
+
+// Practice / Test mode (common/testmode.js): Reading test and Vocabulary test. Hint still works in the reading test (0 points for that object).
+var TM = window.MLabTest ? MLabTest({ bar: document.querySelector('.bar'), vocab: !!V, onChange(m, t) {
+  if (V) { V.stop(); V.mode(m); if (m === 'test' && t.id === 'vocab') return V.startTest(); }
+  newRound(); const f = $('feedback'); f.className = ''; f.textContent = m === 'test' ? 'Test: 10 objects. Hint still works, but that object scores 0.' : 'Practice round.'; } }) : null;
 var tmBanner = () => TM && TM.mode === 'test' ? '<span class="tmBanner">Test</span> ' : '';
 newRound();
+if (V) { V.mode(TM ? TM.mode : 'practice'); if (TM && TM.mode === 'test' && TM.test.id === 'vocab') V.startTest(); }
 })();
 </script>
 <script src="../common/menu.js?v=6"></script>
