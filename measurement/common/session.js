@@ -1,5 +1,6 @@
 // ==========================================================
 //  MEASUREMENT LAB - SESSION LOG + CERTIFICATE - V3
+//  V5: rounds are named Practice or with the test's name (testmode.js).
 //  V4: objects done with Show reading on count as hint objects (0 points).
 //  V3: the student chooses to include or leave out rounds where hints
 //  were used ("Include rounds where I used hints"). The certificate says
@@ -33,6 +34,8 @@ function toolName() {
   if (window.MLabToolSuffix && o) return o.textContent.replace(/\s*·\s*Levels.*$/, '').trim() + ' · ' + window.MLabToolSuffix;   // tools with levels name the level
   return o ? o.textContent.trim() : document.title.replace(/^Measurement Lab\s*[—-]\s*/, '');
 }
+// V5: Practice / Test (testmode.js) names the round: "… · Practice" or "… · CM test"
+const roundName = () => toolName() + (window.MLabRoundTag ? ' · ' + window.MLabRoundTag : '');
 const fmtTime = t => new Date(t).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
 const fmtDate = t => new Date(t).toLocaleDateString([], { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
 const pts = n => (Math.round(n * 2) / 2).toString().replace('.5', '½').replace(/^0½$/, '½');
@@ -80,7 +83,7 @@ function roundDone(items, summaryEl) {
   if (!items.__mlLogged) {
     items.__mlLogged = true;
     const s = load();
-    s.rounds.push({ tool: toolName(), score: items.reduce((a, it) => a + (it.points || 0), 0), total: items.length,
+    s.rounds.push({ tool: roundName(), test: /test/i.test(window.MLabRoundTag || ''), score: items.reduce((a, it) => a + (it.points || 0), 0), total: items.length,
       first: items.filter(it => it.points === 1).length, hints: items.filter(it => it.hinted || it.shown).length, time: Date.now() });
     save(s); updateTop();
   }

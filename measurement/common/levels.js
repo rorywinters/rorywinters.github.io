@@ -14,7 +14,7 @@
 // ==========================================================
 (function () {
   const L = {
-    'ruler': ['7', '9'],
+    'ruler': ['7', '8', '9'],
     'building-tape': ['10', '10+'],
     'sewing-tape': ['7', '10'],
     'graduated-cylinder': ['7', '8', '9', '10', '10+'],
@@ -33,13 +33,13 @@
   };
   // pages that hold one level of a split tool: folder -> [tool, internal level]
   const PAGES = {
-    'ruler': ['ruler', 1], 'ruler-9-10': ['ruler', 2],
+    'ruler': ['ruler', 1], 'ruler-8': ['ruler', 2], 'ruler-9-10': ['ruler', 3],
     'building-tape': ['building-tape', 1], 'building-tape-9-10': ['building-tape', 2],
     'sewing-tape': ['sewing-tape', 1], 'sewing-tape-9-10': ['sewing-tape', 2],
     'vernier-caliper': ['vernier-caliper', 1], 'vernier-caliper-002': ['vernier-caliper', 2], 'vernier-caliper-inch': ['vernier-caliper', 3],
   };
   const SPLIT = {
-    'ruler': ['ruler', 'ruler-9-10'], 'building-tape': ['building-tape', 'building-tape-9-10'], 'sewing-tape': ['sewing-tape', 'sewing-tape-9-10'],
+    'ruler': ['ruler', 'ruler-8', 'ruler-9-10'], 'building-tape': ['building-tape', 'building-tape-9-10'], 'sewing-tape': ['sewing-tape', 'sewing-tape-9-10'],
     'vernier-caliper': ['vernier-caliper', 'vernier-caliper-002', 'vernier-caliper-inch'],
   };
   const parts = location.pathname.split('/').filter(Boolean);

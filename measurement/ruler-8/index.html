@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<!-- MEASUREMENT LAB - RULER · LEVEL 8 (1/8 IN ON A 1/16 IN RULER) - V6 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<title>Measurement Lab — Ruler · Level 8 (V6)</title>
+<link rel="stylesheet" href="../common/lab.css?v=9">
+</head>
+<body>
+<div class="top">
+  <h1><a href="../" style="color:inherit;text-decoration:none">Measurement Lab</a></h1>
+  <select id="toolNav" class="toolnav" aria-label="Measuring tool">
+    <option value="../ruler/" selected>Ruler · Levels 7–9</option>
+    <option value="../building-tape/">Building tape · Levels 10–10+</option>
+    <option value="../sewing-tape/">Sewing tape · Levels 7–10</option>
+    <option value="../graduated-cylinder/">Graduated cylinder · Levels 7–10+</option>
+    <option value="../triple-beam-balance/">Triple beam balance · Levels 7–9</option>
+    <option value="../thermometer/">Thermometer · Levels 7–10++</option>
+    <option value="../dial-thermometer/">Dial thermometer · Levels 7–10</option>
+    <option value="../syringe/">Syringe · Levels 7–10</option>
+    <option value="../measuring-cup/">Measuring cup · Levels 7–10++</option>
+    <option value="../vernier-caliper/">Vernier caliper · Levels 9–10+</option>
+    <option disabled>Micrometer (coming soon)</option>
+  </select>
+  <select id="objectSel" aria-label="Object to measure"></select>
+  <span class="chip" id="gradeChip">Level 8</span>
+  <span class="spacer"></span>
+  <span class="chip" id="scoreChip">Score 0 / 10</span>
+</div>
+<main>
+  <div class="stagewrap">
+    <svg id="stage" role="img" aria-label="Classroom ruler with centimetres on the top edge and inches on the bottom edge, and an object laid along it from the 0 line. Drag to move the view; scroll or pinch to zoom." xmlns="http://www.w3.org/2000/svg"></svg>
+    <div class="overlay r"><span id="zoomLbl" class="chip">×1.0</span></div>
+  </div>
+  <div class="bar">
+    <div class="group" id="views" role="group" aria-label="View"><span class="lbl">View</span></div>
+    <div class="group" role="group" aria-label="Level"><span class="lbl">Level</span><button type="button" data-level="1" aria-pressed="false" onclick="location.href='../ruler/'">7</button><button type="button" data-level="2" aria-pressed="true" onclick="location.href='../ruler-8/'">8</button><button type="button" data-level="3" aria-pressed="false" onclick="location.href='../ruler-9-10/'">9</button></div>
+    <div class="group mode" role="group" aria-label="Questions in this round">
+      <span class="lbl">Questions</span>
+      <button data-mode="cm" aria-pressed="false"><span class="long">cm only</span><span class="short">cm</span></button>
+      <button data-mode="in" aria-pressed="false"><span class="long">Inches only</span><span class="short">in</span></button>
+      <button data-mode="cmFirst" aria-pressed="false"><span class="long">cm, then inches</span><span class="short">cm→in</span></button>
+      <button data-mode="inFirst" aria-pressed="false"><span class="long">Inches, then cm</span><span class="short">in→cm</span></button>
+      <button data-mode="both" aria-pressed="true">Mixed</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="answer">
+      <span class="task" id="task">Object 1 of 10</span>
+      <label for="answer" style="position:absolute;left:-9999px">Your reading</label>
+      <input id="answer" autocomplete="off" inputmode="decimal" aria-describedby="feedback">
+      <span id="unit"></span>
+      <button id="check" class="primary">Check</button>
+      <button id="next" disabled><span class="long">Next object</span><span class="short">Next</span> ▶</button>
+      <button id="hintBtn" type="button">Hint (0 points)</button>
+      <button id="kpToggle" aria-pressed="false">Keypad</button>
+      <span id="feedback" aria-live="polite"></span>
+    </div>
+    <div id="keypad" class="keypad hidden" style="margin-top:6px"></div>
+    <div id="breakdown" class="hidden"></div>
+    <div id="summary" class="hidden" style="margin-top:6px"></div>
+    <details style="margin-top:6px">
+      <summary>How to read the ruler</summary>
+      <ol style="margin:6px 0 0;padding-left:20px;line-height:1.6">
+        <li>First check the start: press <em>Origin</em> to zoom to 0. The object's left end must be on the <b>0</b> line. If it isn't, press <em>Line up at 0</em>. Then press <em>Measurement</em> to zoom to where its other end lands, and read it.</li>
+        <li><b>cm edge (top):</b> find the last numbered centimetre line at or before the end. Then count the small millimetre lines past it. 1 mm = 0.1 cm, so 12 cm and 4 mm is <b>12.4 cm</b>.</li>
+        <li><b>Inch edge (bottom):</b> find the last whole inch, then count the eighth-inch spaces past it: the longest middle line is 1/2, the next are 1/4 and 3/4, the shortest are eighths. 3 in and 5 eighths is <b>3 5/8 in</b>.</li>
+        <li>This ruler has <b>sixteenth</b> lines all the way along, but give inch answers to the nearest <b>1/8 in</b>: count every second small line. 10/16 = 5/8.</li>
+        <li><b>Show</b> switches between both edges, only cm, or only inches. It starts a new round.</li>
+        <li><b>Practice</b> mode: the <b>Questions</b> buttons choose the round: all cm, all inches, 5 cm then 5 inches, 5 inches then 5 cm, or mixed. Choosing one starts a new round. With "cm only" or "Inches only" just that edge of the ruler is shown.</li>
+        <li><b>Test</b> mode: pick the <b>CM test</b>, the <b>Inches test</b> or the <b>Mixed test</b> (10 objects each). Hint still works, but that object scores 0.</li>
+      </ol>
+    </details>
+  </div>
+</main>
+<footer>V6 · Classroom ruler, 30 cm and 12 in. Level 8: cm to 0.1 cm; inches to the nearest 1/8 in on a ruler marked in 1/16 in; half the objects start off 0. The reading is never shown until you answer.</footer>
+<script>window.MLabToolSuffix = 'Level 8 · cm and 1/8 in'; window.MLabNext = { url: '../ruler-9-10/', label: 'Go to Level 9 ▶' };</script>
+<script src="../common/levels.js?v=5"></script>
+<script src="../common/session.js?v=6"></script>
+<script src="../common/testmode.js?v=1"></script>
+<script src="../common/liveread.js?v=1"></script>
+<script src="../common/lab.js?v=20"></script>
+<script>window.ML_LEVEL = '8';</script>
+<script>
+// ==========================================================
+//  MEASUREMENT LAB - RULER (cm and inches) - V6, Level 1
+//  V6: view buttons Origin (yellow, zoom to 0) | Whole ruler | Measurement
+//  (green, close-up where it is read). Practice / Test mode: Test hides the
+//  Questions row and offers a CM test, Inches test and Mixed test.
+//  Level 8 (ML_LEVEL = '8'): 1/16 in lines all the way, but every inch
+//  answer is to the nearest 1/8 in; 5 objects in 10 start off 0.
+//  cm side: millimetre lines, answer in cm to 0.1 cm.
+//  inch side: 1/8 in lines, 1/16 in lines in the first inch.
+//  Answer to the nearest 1/8 in (1/16 in under 1 in).
+//  Show: Both / cm / in toggle. Objects start at the 0 line.
+//  V3: every object lies UNDER a see-through ruler, so the marks
+//  lie right across its ends (V2 did this for the bead and clip only).
+//  V5: objects are centred on the ruler's marked edge, so pointed ends
+//  (pencil, pen, nail, crayon) touch the edge where the marks start.
+//  V4 (Level 1): 3 objects in 10 start a little off 0. "Zoom to 0"
+//  view to check, "Line up at 0" button slides the object onto 0.
+//  Level 2 (same script, ML_LEVEL = '9-10'): answers in mm,
+//  1/16 in lines all the way, and objects do NOT start at 0,
+//  so students subtract the start reading from the end reading.
+// ==========================================================
+const HI = window.ML_LEVEL === '9-10', L8 = window.ML_LEVEL === '8';
+const { H } = MLab;
+const U = 40, PI = U * 2.54;              // px per cm, px per inch
+const TOP = 0, BOT = 130, BX0 = -24, BX1 = 12 * PI + 28;
+let mode = 'both', practiceMode = 'both';
+
+// objects: name, cm range, height px, draw(g, L, h)
+const body = (g, L, h, fill, stroke, rx = 2) => H.rect(0, 0, L, h, { fill, stroke, 'stroke-width': 1.5, rx }, g);
+const OBJ = [
+  { name: 'Pencil', min: 9, max: 19, h: 26, draw(g, L, h) {
+      const t = Math.min(34, L * .16);
+      H.rect(0, 0, 14, h, { fill: '#f19aa9', stroke: '#9c4d5b', 'stroke-width': 1.5, rx: 3 }, g);
+      H.rect(14, 0, 14, h, { fill: '#c9c9c4', stroke: '#777', 'stroke-width': 1.5 }, g);
+      H.rect(28, 0, L - t - 28, h, { fill: '#f6c331', stroke: '#9a7413', 'stroke-width': 1.5 }, g);
+      H.el('path', { d: `M${L - t},0 L${L},${h / 2} L${L - t},${h} Z`, fill: '#e8c79a', stroke: '#8a6a3a', 'stroke-width': 1.5 }, g);
+      H.el('path', { d: `M${L - t * .3},${h * .35} L${L},${h / 2} L${L - t * .3},${h * .65} Z`, fill: '#333' }, g); } },
+  { name: 'Crayon', min: 7, max: 9.5, h: 24, draw(g, L, h) {
+      const t = 26; H.rect(0, 0, L - t, h, { fill: '#2f6fdb', stroke: '#1d4a94', 'stroke-width': 1.5, rx: 3 }, g);
+      H.rect(L * .2, 0, L * .5, h, { fill: '#fff', opacity: .25 }, g);
+      H.el('path', { d: `M${L - t},2 L${L - 4},${h / 2 - 3} L${L},${h / 2} L${L - 4},${h / 2 + 3} L${L - t},${h - 2} Z`, fill: '#2f6fdb', stroke: '#1d4a94', 'stroke-width': 1.5 }, g); } },
+  { name: 'Eraser', min: 3, max: 6.5, h: 36, draw(g, L, h) { body(g, L, h, '#f4a9b8', '#b35b6e', 8); } },
+  { name: 'Nail', min: 2.5, max: 10, h: 22, draw(g, L, h) {
+      H.rect(0, 0, 5, h, { fill: '#9aa4ad', stroke: '#555', 'stroke-width': 1.2 }, g);
+      H.el('path', { d: `M5,${h / 2 - 4} L${L - 12},${h / 2 - 4} L${L},${h / 2} L${L - 12},${h / 2 + 4} L5,${h / 2 + 4} Z`, fill: '#b8c0c7', stroke: '#555', 'stroke-width': 1.2 }, g); } },
+  { name: 'Paper clip', min: 2.8, max: 5, h: 22, under: true, draw(g, L, h) {
+      H.rect(1, 1, L - 2, h - 2, { fill: 'none', stroke: '#6d7a85', 'stroke-width': 2.4, rx: (h - 2) / 2 }, g);
+      H.rect(8, 6, L - 22, h - 12, { fill: 'none', stroke: '#6d7a85', 'stroke-width': 2.4, rx: (h - 12) / 2 }, g); } },
+  { name: 'Craft stick', min: 10, max: 11.5, h: 30, draw(g, L, h) { body(g, L, h, '#e9cf9c', '#a17d3f', 15); } },
+  { name: 'Straw', min: 15, max: 21, h: 16, draw(g, L, h) {
+      body(g, L, h, '#fff', '#c43b3b', 2);
+      for (let x = 10; x < L - 6; x += 22) H.el('path', { d: `M${x},0 L${x + 10},0 L${x + 2},${h} L${x - 8},${h} Z`, fill: '#e05252' }, g); } },
+  { name: 'Chalk', min: 5, max: 8.5, h: 22, draw(g, L, h) { body(g, L, h, '#f7f7f2', '#9a9a8f', 4); } },
+  { name: 'Bead', min: 0.8, max: 2.3, h: 24, under: true, draw(g, L, h) {
+      H.el('ellipse', { cx: L / 2, cy: h / 2, rx: L / 2, ry: h / 2, fill: '#7a4fd6', stroke: '#4b2c91', 'stroke-width': 1.5 }, g); } },
+  { name: 'Pen', min: 12, max: 15, h: 22, draw(g, L, h) {
+      body(g, L - 14, h, '#1f4f9c', '#122f5e', 4);
+      H.rect(L * .05, -4, L * .3, 6, { fill: '#1f4f9c', stroke: '#122f5e', 'stroke-width': 1.2 }, g);
+      H.el('path', { d: `M${L - 14},4 L${L},${h / 2} L${L - 14},${h - 4} Z`, fill: '#7d8790', stroke: '#2b3238', 'stroke-width': 1.2 }, g); } },
+];
+
+function makeRound() {
+  // Questions: cm only, inches only, 5 cm then 5 inches, 5 inches then 5 cm, or mixed (5 + 5 in random order)
+  const five = u => Array(5).fill(u);
+  const units = mode === 'both' ? H.shuffle([...five('cm'), ...five('in')]) : mode === 'cmFirst' ? [...five('cm'), ...five('in')] : mode === 'inFirst' ? [...five('in'), ...five('cm')] : Array(10).fill(mode);
+  const objs = H.shuffle(OBJ.slice());
+  return units.map((u, i) => {
+    const o = objs[i % objs.length];
+    let key, start = 0;
+    if (u === 'cm') {
+      key = Math.round(H.rnd(o.min, o.max) * 10);                          // millimetres
+      if (HI) start = Math.round(H.rnd(5, Math.min(60, 295 - key)));        // starts between 0.5 and 6 cm
+    } else {
+      const inch = H.rnd(o.min, o.max) / 2.54;
+      if (HI) { key = Math.max(4, Math.round(inch * 16)); start = 2 * Math.round(H.rnd(4, Math.min(16, (190 - key) / 2))); }
+      else if (L8) key = Math.max(1, Math.round(inch * 8)) * 2;                                   // Level 8: eighths everywhere
+      else key = inch < 1 ? Math.max(4, Math.round(inch * 16)) : Math.round(inch * 8) * 2;   // sixteenths
+    }
+    const ask = HI
+      ? (u === 'cm' ? 'length in millimetres (it does NOT start at 0)' : 'length in inches, to the nearest 1/16 in (it does NOT start at 0)')
+      : (u === 'cm' ? 'length in centimetres, to 0.1 cm (on the cm edge)' : L8 ? 'length in inches, to the nearest 1/8 in (on the inch edge)' : 'length in inches, to the nearest 1/8 in (1/16 in under 1 inch) (on the inch edge)');
+    return { name: o.name, o, u, key, start, end: start + key, ask };
+  });
+}
+// Level 1: about 3 objects in 10 start a little off the 0 line
+function misplace(items) {
+  if (HI) return items;
+  H.shuffle(items.map((_, i) => i)).slice(0, L8 ? 5 : 3).forEach(i => { const it = items[i];
+    it.off = it.u === 'cm' ? Math.round(H.rnd(3, 12)) : (L8 ? 2 * Math.round(H.rnd(2, 5)) : Math.round(H.rnd(3, 10))); });   // 3–12 mm, or 3/16–5/8 in
+  return items;
+}
+const toPx = (it, k) => it.u === 'cm' ? k / 10 * U : k / 16 * PI;
+const lenPx = it => toPx(it, it.end);
+
+function draw(g, it, revealed) {
+  const x0 = toPx(it, it.start + (it.off || 0)), L = toPx(it, it.end + (it.off || 0)), above = it.u === 'cm', under = true;
+  // objects lie UNDER the ruler: draw them first, then a see-through ruler on top
+  if (under) {
+    const ug = H.el('g', { transform: `translate(${x0},${(above ? TOP : BOT) - it.o.h / 2})` }, g);   // centred on the marked edge
+    it.o.draw(ug, L - x0, it.o.h);
+  }
+  // ruler body: clear plastic
+  H.rect(BX0, TOP, BX1 - BX0, BOT - TOP, { fill: '#eef6fb', 'fill-opacity': under ? .45 : 1, stroke: '#7d97ab', 'stroke-width': 2, rx: 6 }, g);
+  H.rect(BX0 + 4, TOP + 52, BX1 - BX0 - 8, 26, { fill: '#dcebf5', opacity: under ? .3 : .6 }, g);
+  const showCm = mode !== 'in', showIn = mode !== 'cm';
+  const hl = revealed ? (it.u === 'cm' ? it.key : it.key) : -1;
+  if (showCm) {
+    for (let mm = 0; mm <= 300; mm++) {
+      const x = mm / 10 * U, L = mm % 10 === 0 ? 24 : mm % 5 === 0 ? 16 : 10;
+      const cls = revealed && it.u === 'cm' ? (mm === it.end ? 'hl' : (HI ? mm === it.start : mm === Math.floor(it.key / 10) * 10) ? 'hl0' : '') : '';
+      H.line(x, TOP, x, TOP + L, { class: 'tick ' + cls, 'stroke-width': mm % 10 ? 1 : 1.5 }, g);
+      if (mm % 10 === 0) H.txt(x, TOP + 42, String(mm / 10), { 'font-size': 15, 'text-anchor': 'middle' }, g);
+    }
+    H.txt(BX1 - 10, TOP + 64, 'cm', { 'font-size': 14, fill: '#5a6b78', 'text-anchor': 'end' }, g);
+  }
+  if (showIn) {
+    for (let s = 0; s <= 192; s++) {
+      if (!HI && !L8 && s >= 16 && s % 2) continue;         // Level 7: 1/16 lines only in the first inch (Level 8 and 9: all the way)
+      const x = s / 16 * PI;
+      const L = s % 16 === 0 ? 30 : s % 8 === 0 ? 23 : s % 4 === 0 ? 17 : s % 2 === 0 ? 12 : 8;
+      const cls = revealed && it.u === 'in' ? (s === it.end ? 'hl' : (HI ? s === it.start : s === Math.floor(it.key / 16) * 16) ? 'hl0' : '') : '';
+      H.line(x, BOT, x, BOT - L, { class: 'tick ' + cls, 'stroke-width': s % 16 ? 1 : 1.5 }, g);
+      if (s % 16 === 0 && s) H.txt(x, BOT - 38, String(s / 16), { 'font-size': 15, 'text-anchor': 'middle' }, g);
+    }
+    H.txt(BX1 - 10, BOT - 52, 'in', { 'font-size': 14, fill: '#5a6b78', 'text-anchor': 'end' }, g);
+  }
+  // other objects sit beside the edge being read, left end on the 0 line
+  if (!under) {
+    const og = H.el('g', { transform: above ? `translate(${x0},${TOP - 2 - it.o.h})` : `translate(${x0},${BOT + 2})` }, g);
+    it.o.draw(og, L - x0, it.o.h);
+  }
+  const far = under ? 12 : it.o.h + 8;
+  if (revealed && HI) H.line(x0, above ? TOP - far : BOT + far, x0, above ? TOP + 30 : BOT - 34, { stroke: '#0f6aa6', 'stroke-width': 1.6, 'stroke-dasharray': '4 3' }, g);
+  if (revealed) H.line(L, above ? TOP - far : BOT + far, L, above ? TOP + 30 : BOT - 34, { stroke: '#c2410c', 'stroke-width': 1.6, 'stroke-dasharray': '4 3' }, g);
+}
+
+function parse(raw, it) {
+  if (it.u === 'cm' && raw.includes('/')) return H.fracAnswer(raw, HI ? 1 : 10);
+  if (it.u === 'cm' && HI) {
+    if (!/^\d+$/.test(raw)) return { err: 'Give the length in whole millimetres.' };
+    return { key: Number(raw) };
+  }
+  if (it.u === 'cm') {
+    if (!/^\d+(\.\d+)?$/.test(raw)) return { err: 'Use digits and a decimal point only' };
+    const dp = (raw.split('.')[1] || '').length;
+    if (dp > 1) return { err: 'This ruler reads to 0.1 cm (1 mm), so give one decimal place at most.' };
+    return { key: Math.round(Number(raw) * 10) };
+  }
+  const v = H.parseIn(raw);
+  if (v === null) return { err: 'Write inches like 3 5/8 (whole number, space, fraction), or 3/8 under one inch.' };
+  const k = v * 16;
+  if (L8 && Math.abs(v * 8 - Math.round(v * 8)) > 1e-6) return { err: 'Give the length to the nearest 1/8 in: eighths, quarters or halves (not sixteenths).' };
+  if (Math.abs(k - Math.round(k)) > 1e-6) return { err: HI ? 'This ruler reads to 1/16 in. Use sixteenths, eighths, quarters or halves.' : 'This ruler reads to 1/8 in (1/16 in in the first inch). Use eighths or sixteenths.' };
+  return { key: Math.round(k), fmt: /\.\d*[1-9]/.test(raw) ? 'decimal' : undefined };
+}
+function hint(a, w, it) {
+  if (it.off && a === it.key + it.off) return 'That is where it ends, but is the other end on 0? Press Origin to check, then use Line up at 0.';
+  if (it.off) return 'Check the start first: press Origin. If the object is not on the 0 line, use Line up at 0, then read the end.';
+  if (HI) {
+    if (a === it.end) return 'That is where the object ENDS. It does not start at 0: subtract the reading where it starts.';
+    const unit = it.u === 'cm' ? 'millimetre' : 'sixteenth';
+    return `Read both ends carefully (use the two close-ups), then subtract: end − start. Count every ${unit} line.`;
+  }
+  if (it.u === 'cm') return Math.floor(a / 10) !== Math.floor(w / 10)
+    ? 'Check the whole centimetres: the last numbered line at or before the end of the object.'
+    : 'The whole centimetres are right. Count the small millimetre lines past it (the middle line is 5 mm).';
+  return Math.floor(a / 16) !== Math.floor(w / 16)
+    ? 'Check the whole inches: the last numbered line at or before the end of the object.'
+    : L8 ? 'The whole inches are right. This ruler has sixteenth lines, but count only the eighth-inch spaces (every second small line). The longest middle line is 1/2.'
+    : w < 16 ? 'Under one inch the lines are sixteenths. Count them from 0 and simplify (for example 6/16 = 3/8).'
+    : 'The whole inches are right. Count the eighth-inch spaces past it (the longest line in the middle is 1/2).';
+}
+const format = it => it.u === 'cm' ? (HI ? it.key + ' mm' : (it.key / 10).toFixed(1) + ' cm') : H.fmtIn(it.key) + ' in';
+function breakdown(it) {
+  if (HI) return it.u === 'cm'
+    ? `It ends at <span class="v">${it.end} mm</span> (${(it.end / 10).toFixed(1)} cm) and starts at <span class="m">${it.start} mm</span> (${(it.start / 10).toFixed(1)} cm) → <b>${it.end} − ${it.start} = ${it.key} mm</b>.`
+    : `It ends at <span class="v">${H.fmtIn(it.end)} in</span> and starts at <span class="m">${H.fmtIn(it.start)} in</span> → <b>${it.end}/16 − ${it.start}/16 = ${it.key}/16 = ${H.fmtIn(it.key)} in</b>.`;
+  if (it.u === 'cm') {
+    const c = Math.floor(it.key / 10), m = it.key % 10;
+    return `The end of the ${it.name.toLowerCase()} is <span class="v">${m} mm</span> past the <span class="m">${c} cm</span> line → <b>${c} + ${(m / 10).toFixed(1)} = ${(it.key / 10).toFixed(1)} cm</b>.`;
+  }
+  const w = Math.floor(it.key / 16), r = it.key % 16;
+  if (it.key < 16 && !L8) return `Under 1 inch: the end is <span class="v">${r} sixteenths</span> past 0 → <b>${r}/16 = ${H.fmtIn(it.key)} in</b>.`;
+  return `The end is <span class="v">${r / 2} eighths</span> (${r} sixteenths) past the <span class="m">${w} in</span> line → <b>${w} + ${r / 2}/8 = ${H.fmtIn(it.key)} in</b>.`;
+}
+const closeAt = x => (it, narrow) => { const w = narrow ? 150 : 240;
+  return it.u === 'cm' ? [x(it) - w / 2, TOP - 50, x(it) + w / 2, TOP + 60] : [x(it) - w / 2, BOT - 60, x(it) + w / 2, BOT + 50]; };
+const views = HI ? [
+  { id: 'start', label: 'Start', short: 'Start', cls: 'vOrigin', title: 'Zoom to where the object starts', box: closeAt(it => toPx(it, it.start)) },
+  { id: 'whole', label: 'Whole ruler', short: 'Whole', home: true, box: () => [BX0 - 20, TOP - 70, BX1 + 20, BOT + 70] },
+  { id: 'end', label: 'End', short: 'End', cls: 'vMeasure', read: true, title: 'Zoom to where the object ends', box: closeAt(lenPx) },
+] : [
+  { id: 'zero', label: 'Origin', short: 'Origin', cls: 'vOrigin', title: 'Zoom to the 0 line', box: (it, narrow) => { const w = narrow ? 150 : 240;
+      return it.u === 'cm' ? [-w * .35, TOP - 50, w * .65, TOP + 60] : [-w * .35, BOT - 60, w * .65, BOT + 50]; } },
+  { id: 'whole', label: 'Whole ruler', short: 'Whole', home: true, box: () => [BX0 - 20, TOP - 70, BX1 + 20, BOT + 70] },
+  { id: 'end', label: 'Measurement', short: 'Measure', cls: 'vMeasure', read: true, title: 'Zoom to where you read the length', box: (it, narrow) => closeAt(x => lenPx(x) + toPx(x, x.off || 0))(it, narrow) },
+];
+const TESTS = [{ id: 'cm', label: HI ? 'MM test' : 'CM test', short: HI ? 'mm' : 'cm' }, { id: 'in', label: 'Inches test', short: 'in' }, { id: 'both', label: 'Mixed test', short: 'Mixed' }];
+MLab.start({
+  views, makeRound: () => misplace(makeRound()), draw, align: !HI, parse, hint, format, breakdown,
+  unit: it => it.u === 'cm' && HI ? 'mm' : it.u, placeholder: it => it.u === 'cm' ? (HI ? 'e.g. 124' : 'e.g. 12.4') : (HI ? 'e.g. 3 11/16' : 'e.g. 3 5/8'),
+  tests: TESTS,
+  onTestMode(m, t) { mode = m === 'test' ? t.id : practiceMode; },
+  inputmode: 'text', keys: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '.', ' ', '/', '⌫'],
+  setup(api) {
+    document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => {
+      mode = practiceMode = b.dataset.mode;
+      document.querySelectorAll('[data-mode]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      api.newRound();
+      const f = document.getElementById('feedback'); f.className = '';
+      f.textContent = 'New round: ' + { cm: 'all 10 in centimetres (only the cm edge is shown).', in: 'all 10 in inches (only the inch edge is shown).', cmFirst: '5 in centimetres first, then 5 in inches.', inFirst: '5 in inches first, then 5 in centimetres.', both: '5 in centimetres and 5 in inches, mixed.' }[mode];
+    });
+  },
+});
+
+</script>
+<script src="../common/menu.js?v=6"></script>
+</body>
+</html>

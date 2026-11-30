@@ -9,7 +9,7 @@
 // ==========================================================
 (function () {
   const TOOLS = [
-    ['ruler', 'Ruler · Levels 7–9', ['ruler-9-10']],
+    ['ruler', 'Ruler · Levels 7–9', ['ruler-8', 'ruler-9-10']],
     ['building-tape', 'Building tape · Levels 10–10+', ['building-tape-9-10']],
     ['sewing-tape', 'Sewing tape · Levels 7–10', ['sewing-tape-9-10']],
     ['graduated-cylinder', 'Graduated cylinder · Levels 7–10+', ['graduated-cylinder-9-10']],

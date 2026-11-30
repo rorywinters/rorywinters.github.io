@@ -1,5 +1,9 @@
 // ==========================================================
 //  MEASUREMENT LAB - shared practice engine - V3 (grade 7–8 tools)
+//  V13: Practice / Test mode (common/testmode.js). Tools may set T.tests
+//  [{id,label,short}] and T.onTestMode(mode, test) to set up the round;
+//  rows with class "mode" (the ruler's Questions row) show in Practice only.
+//  Views may set cls (e.g. 'vOrigin', 'vMeasure') to colour their button.
 //  V12: Show reading (common/liveread.js): a live reading box on the tool for teaching.
 //  Objects worked on while it is on score 0 (it.shown), like a hint. Tools can set
 //  T.live(it) -> {big, small} for a reading that moves (riders, plunger, pour) and
@@ -227,6 +231,7 @@ function start(T) {
   T.views.forEach((v, i) => {
     const b = document.createElement('button'); b.dataset.view = v.id; b.setAttribute('aria-pressed', String(i === 0));
     b.innerHTML = `<span class="long">${v.label}</span><span class="short">${v.short || v.label}</span>`;
+    if (v.cls) b.className = v.cls; if (v.title) b.title = v.title;
     b.onclick = () => preset(v.id); vg.append(b);
   });
   ['−', '+'].forEach((s, i) => { const b = document.createElement('button'); b.textContent = s; b.setAttribute('aria-label', i ? 'Zoom in' : 'Zoom out'); b.onclick = () => zoomAt(i ? 1.4 : 1 / 1.4, .5, .5); vg.append(b); });
@@ -241,6 +246,17 @@ function start(T) {
       else setFeedback(T.alignAlready || 'Already lined up on 0. No need to move it.', 'good');
     };
     ag.append(ab); vg.after(ag);
+  }
+  // ---------- Practice / Test (common/testmode.js) ----------
+  let TM = null;
+  if (window.MLabTest && !T.noTestMode && !document.querySelector('[data-mode="teach"]')) {
+    const rows = [...document.querySelectorAll('.bar .group.mode')];
+    TM = MLabTest({ bar: vg.parentElement, before: rows[0] || null, tests: T.tests, hide: rows,
+      onChange(m, t) {
+        if (T.onTestMode) T.onTestMode(m, t);
+        newRound();
+        setFeedback(m === 'test' ? `Test: ${TM.tag()}. 10 objects. Hint still works, but that object scores 0.` : 'Practice: choose the kind of questions you want.', '');
+      } });
   }
   new ResizeObserver(() => view === 'free' ? applyCam() : preset(view)).observe(svg);
 
@@ -263,7 +279,7 @@ function start(T) {
     R.idx = i; const it = cur();
     S.revealed = it.state !== 'todo' || !!it.hinted;
     redraw();
-    $('task').innerHTML = `Object ${i + 1} of ${R.items.length}: ${it.name} <small>— ${it.ask}</small>`;
+    $('task').innerHTML = `${TM && TM.mode === 'test' ? `<span class="tmBanner">${TM.tag()}</span> ` : ''}Object ${i + 1} of ${R.items.length}: ${it.name} <small>— ${it.ask}</small>`;
     $('unit').textContent = T.unit(it);
     const pmOn = !!PM(it);
     $('answer').placeholder = pmOn ? 'Reading ± uncertainty' : 'Reading';   // no example number: it could match the real answer
@@ -383,7 +399,8 @@ function start(T) {
   function showSummary() {
     const score = R.items.reduce((s, it) => s + it.points, 0);
     const nh = R.items.filter(x => x.hinted || x.shown).length;
-    $('summary').innerHTML = `<b>Round complete: ${score} / ${R.items.length}.</b>${nh ? ` ${nh} object${nh > 1 ? 's' : ''} used a hint or Show reading. When you're ready, do a round with neither for your certificate.` : ' No hints used.'} <button id="again" class="primary">New round (new sizes)</button>`;
+    const isTest = TM && TM.mode === 'test';
+    $('summary').innerHTML = `<b>${isTest ? TM.tag() + ' complete' : 'Practice round complete'}: ${score} / ${R.items.length}.</b>${nh ? ` ${nh} object${nh > 1 ? 's' : ''} used a hint or Show reading (0 points each).${isTest ? '' : ' When you\'re ready, switch to Test for your certificate.'}` : ' No hints used.'} <button id="again" class="primary">${isTest ? 'Take the test again (new sizes)' : 'New round (new sizes)'}</button>`;
     $('summary').classList.remove('hidden');
     $('again').onclick = newRound;
     if (window.MLabSession) MLabSession.roundDone(R.items, $('summary'));   // log it for the certificate
@@ -423,8 +440,9 @@ function start(T) {
   // tool menu
   $('toolNav').onchange = e => { location.href = e.target.value; };
 
-  const api = { live: () => LIVE, R, S, cam, preset, loadItem, check, newRound, redraw, cur, fmt: T.format };
+  const api = { tm: () => TM, live: () => LIVE, R, S, cam, preset, loadItem, check, newRound, redraw, cur, fmt: T.format };
   if (T.setup) T.setup(api);
+  if (TM && T.onTestMode) T.onTestMode(TM.mode, TM.test);
   newRound();
   window.__ML = api;   // test hook (not shown to students)
   return api;

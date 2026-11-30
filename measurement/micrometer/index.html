@@ -183,7 +183,8 @@ window.MLabToolSuffix = window.MLabLevel === 2 ? 'Level ' + MLabLevels.label(2) 
 if (window.MLabLevel === 1) window.MLabNext = { url: MLabLevels.query(2), label: 'Go to Level ' + MLabLevels.label(2) + ' ▶' };
 </script>
 <script src="../common/liveread.js?v=1"></script>
-<script src="../common/session.js?v=5"></script>
+<script src="../common/session.js?v=6"></script>
+<script src="../common/testmode.js?v=1"></script>
 <script>
 // ==========================================================
 //  MEASUREMENT LAB - MICROMETER - V1
@@ -465,7 +466,7 @@ function loadItem(i){
   let o; do { o = Math.min(CFG.max, it.size + randInt(CFG.extra[0], CFG.extra[1])); } while (o % CFG.pitch === 0 || o % 10 === 0);
   if(it.start===undefined) it.start = o;   // remembered so Reset puts it back exactly here
   setOpen(it.start);
-  $('task').innerHTML = `Object ${i+1} of ${R.items.length}: ${it.obj.name} <small>— measure the ${it.obj.dim}</small>`;
+  $('task').innerHTML = `${typeof tmBanner === 'function' ? tmBanner() : ''}Object ${i+1} of ${R.items.length}: ${it.obj.name} <small>— measure the ${it.obj.dim}</small>`;
   $('answer').value=''; setFeedback('', '');
   $('check').disabled = it.state!=='todo'; $('next').disabled = it.state==='todo'; if(it.state==='todo') setTimeout(()=>{ try{ $('answer').focus({preventScroll:true}); }catch(e){} },0);   // cursor waits in the answer box
   if(it.state==='todo' && !it.hinted) $('breakdown').classList.add('hidden'); else showBreakdown(it);
@@ -550,7 +551,7 @@ function showBreakdown(it){
 function showSummary(){
   const score = R.items.reduce((s,it)=>s+it.points,0);
   const nh = R.items.filter(x=>x.hinted||x.shown).length;
-  $('summary').innerHTML = `<b>Round complete: ${score} / ${R.items.length}.</b>${nh ? ` ${nh} object${nh>1?'s':''} used a hint or Show reading. When you're ready, do a round with neither for your certificate.` : ' No hints used.'} <button id="again" class="primary">New round (new sizes)</button>`;
+  $('summary').innerHTML = `<b>${typeof TM !== 'undefined' && TM && TM.mode === 'test' ? 'Test complete' : 'Practice round complete'}: ${score} / ${R.items.length}.</b>${nh ? ` ${nh} object${nh>1?'s':''} used a hint or Show reading. When you're ready, do a round with neither for your certificate.` : ' No hints used.'} <button id="again" class="primary">New round (new sizes)</button>`;
   $('summary').classList.remove('hidden');
   $('again').onclick = newRound;
   if (window.MLabSession) MLabSession.roundDone(R.items, $('summary'));
@@ -622,6 +623,9 @@ const LIVE = MLabLive({ stage: svg, after: $('hintBtn'),
   offSide: 'left',   // Scale close-up: bottom-left, so the thimble numbers stay clear
   onTurnOn(){ if (MLabLive.mark(LIVE, cur())) { fillSelect(); setFeedback('Reading shown: this object now scores 0. Turn Show reading off before the next object to earn points.', ''); } } });
 
+// Practice / Test mode (common/testmode.js): one test on this tool. Hint still works in a test (0 points for that object).
+var TM = window.MLabTest ? MLabTest({ bar: document.querySelector('.bar'), onChange(m) { newRound(); const f = $('feedback'); f.className = ''; f.textContent = m === 'test' ? 'Test: 10 objects. Hint still works, but that object scores 0.' : 'Practice round.'; } }) : null;
+var tmBanner = () => TM && TM.mode === 'test' ? '<span class="tmBanner">Test</span> ' : '';
 newRound();
 })();
 </script>
