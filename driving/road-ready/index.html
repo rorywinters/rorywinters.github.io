@@ -20,10 +20,32 @@
   button { font: inherit; font-weight: 700; border: 0; border-radius: 8px; color: #fff; background: #4b4f55;
     padding: 8px 10px; cursor: pointer; touch-action: none; }
   /* top bar */
-  #top { position: fixed; top: 6px; left: 8px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; max-width: 56%; z-index: 3; }
+  /* UI-1: one row only (less-used options are in the SETTINGS panel), so it ends above the rear-view mirror (top 60px) */
+  #top { position: fixed; top: 6px; left: 8px; display: flex; gap: 6px; align-items: center; flex-wrap: nowrap; white-space: nowrap; z-index: 3; }
   #top .title { font-weight: 800; letter-spacing: 1px; text-shadow: 0 1px 3px #000; margin-right: 4px; }
   #top a { color: #9cc9ff; font-size: 13px; text-shadow: 0 1px 3px #000; }
   #top button { font-size: 13px; padding: 6px 9px; background: rgba(40,44,50,.85); }
+  #setBtn { font-size: 14px !important; }
+  #setBtn.on { background: #2c6cb5 !important; }
+  @media (max-width: 1400px) { #top .title { display: none; } }
+  /* UI-1: SETTINGS panel (drops down under the top bar; tap outside, Esc or the gear button closes it) */
+  #setPanel { position: fixed; top: 44px; left: 8px; z-index: 25; width: min(420px, calc(100vw - 16px)); max-height: calc(100vh - 52px); max-height: calc(100dvh - 52px);
+    overflow-y: auto; background: rgba(24,27,32,.97); border: 2px solid #3a4b63; border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column;
+    gap: 7px; box-shadow: 0 4px 18px rgba(0,0,0,.6); font-size: 13px; }
+  #setPanel[hidden] { display: none; }
+  #setPanel .row { display: flex; flex-wrap: wrap; gap: 6px; }
+  #setPanel button { font-size: 13px; padding: 7px 10px; background: #3a3f46; }
+  #setPanel button.on { background: #2c6cb5; }
+  #setPanel label { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-weight: 700; }
+  #setPanel select { font: inherit; font-size: 13px; font-weight: 700; color: #fff; background: #3a3f46; border: 0; border-radius: 8px; padding: 6px; max-width: 70%; }
+  #setPanel .help { font-size: 12px; line-height: 1.45; color: #cfd8e3; border-top: 1px solid #3a4b63; padding-top: 6px; white-space: normal; }
+  #setPanel a { color: #9cc9ff; font-size: 13px; }
+  @media (hover: none) and (pointer: coarse) { kbd, #setPanel .help .mouse, #setPanel .help .keys, #shiftHint { display: none !important; } }
+  #shiftHint { font-size: 9px; line-height: 1.15; color: #ffd84a; text-align: center; padding: 1px 0 3px; white-space: nowrap; }
+  #shiftHint kbd { margin: 0; font-size: 9px; }
+  /* UI-1: the "Test new build" badge (buildcheck.js) sits on the sky under the top bar, above the left mirror */
+  body #rrNewBuild { top: 46px; bottom: auto; max-width: 210px; }
+  @media (max-height: 520px), (max-width: 1000px) { body #rrNewBuild { top: 40px; font-size: 12px; padding: 5px 9px; } }
   /* GPS */
   /* P3: GPS screen on the dash, seen through the top of the steering wheel */
   #gps { position: absolute; left: 50%; bottom: 92px; transform: translateX(-50%); width: 212px; height: 96px;
@@ -41,7 +63,7 @@
     background: #15171a; border-radius: 6px; padding: 3px 6px; pointer-events: none; }
   #dashLights.lit { color: #4da3ff; text-shadow: 0 0 6px #4da3ff; }
   kbd { font: 700 10px system-ui, sans-serif; background: rgba(255,255,255,.18); border-radius: 3px; padding: 0 4px; margin-left: 3px; }
-  #limitBox small { display: block; font-size: 8px; letter-spacing: .5px; }
+  #limitBox small { display: block; font-size: 8px; letter-spacing: 0; }
   #limitBox b { font-size: 22px; line-height: 1; }
   #limitBox.school { background: #c8e81e; }
   #limitBox.advis { background: #f5c400; }
@@ -117,44 +139,62 @@
   #gasFill { position: absolute; left: 0; right: 0; bottom: 0; height: 0; background: linear-gradient(#5ee36b, #1a9a3a); }
   #gas span { position: absolute; left: 0; right: 0; top: 6px; text-align: center; font-size: 11px; font-weight: 800; color: #ccc; }
   /* P4: lowered wheel (only the top shows), pedals in its two gaps, shifter beside it, dash panel on the right */
-  #top select { font: inherit; font-size: 13px; font-weight: 700; color: #fff; background: rgba(40,44,50,.85); border: 0; border-radius: 8px; padding: 6px 6px; }
   #mirrorRear { pointer-events: auto; cursor: move; }
   #speedBox { position: relative; } #holdShow { position: absolute; left: 50%; top: -14px; transform: translateX(-50%); font-size: 10px; color: #7fe08a; white-space: nowrap; }
   #holdShow[hidden] { display: none; }
-  #wheelWrap { width: 330px; height: 330px; transform: translate(-50%, 185px); }
-  #brakeBtn { left: calc(50% - 126px); bottom: 6px; width: 88px; height: 74px; z-index: 2; }
-  #gas { left: calc(50% + 40px); bottom: 6px; width: 84px; height: 104px; z-index: 2; }
-  #rightPad { right: auto; left: calc(50% + 180px); bottom: 6px; }
+  /* UI-1: --cx = the centre line of the wheel group (wheel, pedals, stalks, shifter, dash); narrow screens move it left so the dash fits */
+  #controls { --cx: 50%; }
+  #wheelWrap { left: var(--cx); width: 330px; height: 330px; transform: translate(-50%, 185px); }
+  #brakeBtn { left: calc(var(--cx) - 126px); bottom: 6px; width: 88px; height: 74px; z-index: 2; }
+  #gas { left: calc(var(--cx) + 40px); bottom: 6px; width: 84px; height: 104px; z-index: 2; }
+  #rightPad { right: auto; left: calc(var(--cx) + 180px); bottom: 6px; }
   #shifter button { padding: 2px 0; font-size: 14px; }
-  #sigStalk { left: calc(50% - 240px); bottom: 70px; }
-  #wiperStalk { left: calc(50% + 240px); bottom: 150px; }
-  #dashPanel { position: absolute; left: calc(50% + 240px); bottom: 6px; width: 260px; background: #111317; border: 2px solid #2a2d33;
+  #sigStalk { left: calc(var(--cx) - 240px); bottom: 70px; }
+  #wiperStalk { left: calc(var(--cx) + 240px); bottom: 150px; }
+  #dashPanel { position: absolute; left: calc(var(--cx) + 240px); bottom: 6px; width: 260px; background: #111317; border: 2px solid #2a2d33;
     border-radius: 12px; padding: 6px 8px; pointer-events: none; }
   #dashRow { display: flex; align-items: center; gap: 6px; margin-bottom: 5px; }
   #dashRow .dashSig { position: static; transform: none; font-size: 18px; }
   #speedBox { position: static; transform: none; width: 64px; height: auto; background: none; border-radius: 0; }
   #speed { font-size: 30px; }
   #gearShow { font-size: 18px; min-width: 22px; text-align: center; }
-  #limitBox { position: static; margin-left: auto; width: 42px; }
+  #limitBox { position: static; margin-left: auto; width: 50px; }
   #limitBox b { font-size: 18px; }
-  #dashLights { position: static; font-size: 10px; text-align: center; line-height: 1.1; }
+  #dashLights { position: static; font-size: 10px; text-align: center; line-height: 1.1; color: #4a5568; }
+  #dashRow { gap: 5px; }
   #gps { position: static; transform: none; width: auto; height: auto; padding: 4px 8px; }
   @media (max-width: 1000px) {
-    #dashPanel { width: 186px; left: calc(50% + 228px); }
-    #speed { font-size: 24px; } #speedBox { width: 50px; }
-    #sigStalk { left: calc(50% - 226px); }
+    #controls { --cx: min(50%, calc(100% - 416px)); }
+    #dashPanel { width: 180px; left: calc(var(--cx) + 232px); padding: 5px 6px; }
+    #dashRow { gap: 2px; } #dashRow .dashSig { font-size: 14px; }
+    #speed { font-size: 22px; } #speedBox { width: 40px; } #gearShow { font-size: 15px; min-width: 14px; }
+    #sigStalk { left: calc(var(--cx) - 226px); }
     #wiperStalk { left: auto; right: 4px; bottom: 156px; }
-    #top { gap: 4px; max-width: 66%; }
-    #top button, #top select { font-size: 11px; padding: 4px 6px; }
-    #top .title { font-size: 12px; }
-    #limitBox { width: 36px; } #limitBox small { font-size: 6px; } #limitBox b { font-size: 15px; }
-    #dashLights { font-size: 8px; }
+    #top { gap: 4px; }
+    #top button, #top select { font-size: 11px; padding: 5px 7px; }
+    #setBtn { font-size: 13px !important; }
+    #limitBox { width: 40px; } #limitBox small { font-size: 6.5px; } #limitBox b { font-size: 15px; }
+    #dashLights { font-size: 7.5px; padding: 2px 3px; }
+  }
+  @media (max-width: 800px) { #setBtn .lbl { display: none; } }
+  /* UI-1: small landscape phones (iPhone SE 667x375): signal stalk above the LOOK buttons, slimmer dash */
+  @media (max-width: 700px) and (orientation: landscape) {
+    #controls { --cx: min(50%, calc(100% - 400px)); }
+    #sigStalk { left: 12px; bottom: 118px; }
+    #dashPanel { width: 164px; }
+    #speedBox { width: 34px; } #speed { font-size: 20px; }
+  }
+  @media (orientation: portrait) { #controls { --cx: 50%; } }
+  /* UI-1: landscape phones: side mirrors a little higher and shorter, wiper stalk shorter, so the stalk never sits on the right mirror */
+  @media (max-height: 520px) {
+    #mirrorLeft.ahead, #mirrorRight.ahead { top: 20% !important; height: 7.5vw; }
+    #wiperStalk { height: 70px; } #wiperStalk .arm { top: 24px; } #wiperStalk .tip { top: 2px; } #wiperStalk .hint { top: 42px !important; }
   }
   /* overlays */
   #msg { position: fixed; top: 30%; left: 50%; transform: translateX(-50%); background: rgba(20,60,110,.9); padding: 8px 16px;
     border-radius: 8px; font-weight: 800; z-index: 4; }
   #msg[hidden], #fail[hidden], #done[hidden], #goal[hidden], #scen[hidden] { display: none; }
-  .over { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 6; padding: 12px; }
+  .over { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 6; padding: 12px; overflow-y: auto; }
   .card { background: #2b2e33; border-radius: 12px; padding: 18px 20px; width: min(480px, 100%); text-align: center; box-shadow: 0 4px 24px rgba(0,0,0,.6); }
   #fail .card { border: 3px solid #e33; }
   #fail h2 { color: #ff6a6a; margin: 0 0 8px; }
@@ -167,11 +207,36 @@
     font-size: 17px; line-height: 1.4; z-index: 5; pointer-events: none; }
   #goal b { color: #4dff66; letter-spacing: 2px; }
   #goal small { display: block; margin-top: 8px; font-size: 13px; color: #bbb; }
-  #scen .card { text-align: left; }
+  /* UI-1: the SCENARIO card scrolls inside the screen; its header (with Close) stays at the top; tap outside closes it */
+  #scen { background: rgba(0,0,0,.35); }
+  #scen .card { text-align: left; max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); overflow-y: auto; padding-top: 0; }
+  #scen .scenHd { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    background: #2b2e33; padding: 14px 0 6px; }
+  #scen .scenHd h2 { margin: 0; }
+  #scen #scenClose { font-size: 15px; padding: 8px 14px; background: #4b4f55; flex: none; }
+  @media (max-height: 520px) {
+    #scen .card { padding: 0 14px 10px; }
+    #scen .scenHd { padding: 8px 0 4px; } #scen .scenHd h2 { font-size: 18px; }
+    #scen .card button.item { margin: 4px 0; padding: 7px 10px; font-size: 13px; }
+    #scen .card button.item span { font-size: 11px; }
+  }
   #scen .card button.item { display: block; width: 100%; text-align: left; margin: 6px 0; font-size: 15px; padding: 10px 12px; }
   #scen .card button.item.soon { background: #3a3d42; color: #999; cursor: default; }
   #scen .card button.item span { display: block; font-weight: 400; font-size: 12px; color: #ccc; }
+  /* UI-1: portrait on a touch screen: full-screen "turn sideways" card over everything (z-index above the overview and build badge) */
   #rotate { display: none; }
+  @media (pointer: coarse) and (orientation: portrait) {
+    #rotate { display: flex; position: fixed; inset: 0; z-index: 50; align-items: center; justify-content: center; padding: 24px;
+      background: radial-gradient(circle at 50% 35%, #1c2a3d, #0b0f15 70%); color: #e8eef6; text-align: center; touch-action: none; }
+    #rotate .rotIn { max-width: 340px; }
+    #rotate .rotIcon { width: 128px; height: 128px; }
+    #rotate .rotPhone { transform-box: view-box; transform-origin: 60px 54px; animation: rrRot 2.6s ease-in-out infinite; }
+    #rotate h2 { margin: 12px 0 8px; font-size: 25px; line-height: 1.2; color: #ffd84a; }
+    #rotate p { margin: 6px 0; font-size: 16px; line-height: 1.45; }
+    #rotate p.small { font-size: 13px; color: #9fb8d8; }
+  }
+  @keyframes rrRot { 0%, 20% { transform: rotate(0deg); } 50%, 80% { transform: rotate(-90deg); } 100% { transform: rotate(0deg); } }
+  @media (prefers-reduced-motion: reduce) { #rotate .rotPhone { animation: none; transform: rotate(-90deg); } }
   /* P3: narrow screens (phones sideways): look buttons in one column so the brake fits */
   @media (max-width: 1000px) {
     #leftPad { grid-template-columns: 1fr; width: 86px; gap: 4px; bottom: 8px; }
@@ -179,8 +244,6 @@
     #leftPad #clutchBtn { grid-column: span 1; height: 40px; }
   }
   @media (orientation: portrait) and (max-width: 700px) {
-    #rotate { display: block; position: fixed; top: 210px; left: 8px; right: 8px; text-align: center; font-size: 13px; color: #ddd;
-      background: rgba(0,0,0,.55); border-radius: 8px; padding: 6px; z-index: 3; }
     #wheelWrap { width: 180px; height: 180px; transform: translate(-50%, 30px); }
     #leftPad { width: 128px; bottom: 96px; } #leftPad button { font-size: 12px; padding: 10px 2px; }
     #gas { height: 150px; width: 54px; } #brakeBtn { width: 70px; height: 60px; font-size: 15px; }
@@ -196,18 +259,28 @@
 <div id="view"></div>
 <canvas id="rainCv"></canvas>
 
+<!-- UI-1: one-row top bar (the most-used buttons); the rest are in the SETTINGS panel below. routemap.js adds MAP before RESET. -->
 <div id="top">
-  <span class="title">ROAD READY P6</span>
+  <span class="title">ROAD READY</span>
   <button data-a="SCEN">SCENARIO</button>
-  <button data-a="HOLD" id="holdBtn" title="Let go of the gas and the car keeps its speed until you brake">SPEED HOLD ON</button>
-  <button data-a="NIGHT" id="nightBtn">NIGHT</button>
-  <button data-a="RAIN" id="rainBtn">RAIN</button>
   <button data-a="LIGHTS" id="lightsBtn">HEADLIGHTS <kbd>H</kbd></button>
-  <button data-a="TRANS" id="transBtn">AUTOMATIC</button>
-  <select id="carSize" title="Car size"><option value="small">Small car</option><option value="medium" selected>Medium car</option><option value="large">Large (SUV)</option></select>
-  <select id="seatSel" title="Seat height"><option value="low">Seat low</option><option value="normal" selected>Seat normal</option><option value="high">Seat high</option></select>
-  <select id="hoodSel" title="See-through car body (hood and back of the car): helps you judge the stop line and see behind you while you learn"><option value="0">Car body solid (0%)</option><option value="25">Car body 25% see-through</option><option value="50">Car body 50% see-through</option><option value="75" selected>Car body 75% see-through</option><option value="90">Car body 90% see-through</option></select>
   <button data-a="RESET">RESET</button>
+  <button id="setBtn" type="button" aria-expanded="false" aria-controls="setPanel" title="Settings: speed hold, night, rain, automatic or manual, car size, seat, see-through car, help">&#9881;<span class="lbl"> SETTINGS</span></button>
+</div>
+<div id="setPanel" hidden>
+  <div class="row">
+    <button data-a="HOLD" id="holdBtn" title="Let go of the gas and the car keeps its speed until you brake">SPEED HOLD ON</button>
+    <button data-a="NIGHT" id="nightBtn">NIGHT</button>
+    <button data-a="RAIN" id="rainBtn">RAIN</button>
+    <button data-a="TRANS" id="transBtn" title="Automatic or manual (stick shift). Stop the car first.">AUTOMATIC</button>
+  </div>
+  <label>Car size <select id="carSize" title="Car size"><option value="small">Small car</option><option value="medium" selected>Medium car</option><option value="large">Large (SUV)</option></select></label>
+  <label>Seat <select id="seatSel" title="Seat height"><option value="low">Seat low</option><option value="normal" selected>Seat normal</option><option value="high">Seat high</option></select></label>
+  <label>See-through car <select id="hoodSel" title="See-through car body (hood and back of the car): helps you judge the stop line and see behind you while you learn"><option value="0">Car body solid (0%)</option><option value="25">Car body 25% see-through</option><option value="50">Car body 50% see-through</option><option value="75" selected>Car body 75% see-through</option><option value="90">Car body 90% see-through</option></select></label>
+  <div class="help">
+    <b>Shifting out of Park:</b> hold BRAKE and tap D. <span class="mouse">With a mouse: hold <kbd>S</kbd> on the keyboard (brake) and click D, or press <kbd>G</kbd>.</span><br>
+    <span class="keys"><b>Keys:</b> W A S D drive &middot; arrows look (&darr; = shoulder check) &middot; hold S + P R N G = gears &middot; Q / E signals &middot; H headlights &middot; F wipers &middot; M Z X mirrors &middot; V map</span>
+  </div>
   <a href="../road-ready-four-way-stops/">How to use it</a>
 </div>
 
@@ -237,7 +310,8 @@
   <button id="brakeBtn" title="Brake (hold S or Space)">BRAKE<br><kbd>S</kbd></button>
   <div id="gas" title="Gas (slide up, or hold W)"><div id="gasFill"></div><span>GAS <kbd>W</kbd></span></div>
   <div id="rightPad">
-    <div id="shifter" title="Gears: P R N G (drive) 1 2 3 4, or Page Up / Page Down">
+    <div id="shifter" title="Gears: hold BRAKE (S) and tap a gear. Keys: hold S + P R N G (drive) 1 2 3 4, or Page Up / Page Down">
+      <span id="shiftHint">hold <kbd>S</kbd><br>+ click</span>
       <button data-g="P">P</button><button data-g="R">R</button><button data-g="N">N</button><button data-g="D">D<kbd>G</kbd></button>
       <button data-g="1">1</button><button data-g="2">2</button><button data-g="3">3</button><button data-g="4">4</button></div>
   </div>
@@ -256,15 +330,26 @@
       <div id="gpsBarWrap"><div id="gpsBar"></div></div><div id="gpsCount"></div></div>
   </div>
 </div>
-<div id="rotate">Turn your phone sideways for a bigger view.</div>
+<!-- UI-1: portrait phones/tablets: full-screen "turn sideways" screen (blocks taps, so the drive does not start until landscape) -->
+<div id="rotate" role="alertdialog" aria-label="Turn your phone sideways to drive"><div class="rotIn">
+  <svg class="rotIcon" viewBox="0 0 120 120" aria-hidden="true">
+    <g class="rotPhone"><rect x="38" y="14" width="44" height="80" rx="8" fill="#1d2633" stroke="#9fd0ff" stroke-width="4"/>
+      <rect x="45" y="24" width="30" height="56" rx="2" fill="#2c6cb5"/><circle cx="60" cy="87" r="3" fill="#9fd0ff"/></g>
+    <path d="M 106 80 A 46 46 0 0 1 70 110" fill="none" stroke="#4dff66" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 77 102 L 69 110 L 78 116" fill="none" stroke="#4dff66" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <h2>Turn your phone sideways to drive</h2>
+  <p>Road Ready needs the wide view. Sideways, the mirrors, wheel, pedals, gear selector and dash all fit on the screen.</p>
+  <p class="small">Not turning? Check that your phone's rotation lock is off.</p>
+</div></div>
 
 <div id="msg" hidden></div>
 <div id="goal"><b>GOAL</b><br><span id="goalText"></span>
-  <small>Tap a mirror to check it (M rear-view, Z left, X right).<br>Shift into D, drag the wheel to steer, slide GAS up to go, hold BRAKE to stop.<br>Keyboard: W A S D drive &middot; arrows look (&darr; = shoulder check) &middot; gears P R N G 1 2 3 4 &middot; C clutch &middot; Q / E signals &middot; H headlights &middot; F wipers<br>MAP (or V) shows a route map: the next turn and the places still to visit.<br>Tip: press Ctrl and + to make the instruments bigger, Ctrl and &minus; to make them smaller (Ctrl 0 resets).</small></div>
+  <small>Tap a mirror to check it (M rear-view, Z left, X right).<br>Hold BRAKE and tap D to shift out of Park (with a mouse: hold S and click D), drag the wheel to steer, slide GAS up to go, hold BRAKE to stop.<br>Keyboard: W A S D drive &middot; arrows look (&darr; = shoulder check) &middot; gears P R N G 1 2 3 4 &middot; C clutch &middot; Q / E signals &middot; H headlights &middot; F wipers<br>MAP (or V) shows a route map: the next turn and the places still to visit.<br>Tip: press Ctrl and + to make the instruments bigger, Ctrl and &minus; to make them smaller (Ctrl 0 resets).</small></div>
 <div class="over" id="fail" hidden><div class="card"><h2 id="failTitle"></h2><p id="failWhy"></p><button data-a="RESET">RESET</button></div></div>
 <div class="over" id="done" hidden><div class="card"><h2>Drive complete!</h2><p id="doneText"></p><button data-a="RESET">DRIVE AGAIN</button></div></div>
 <div class="over" id="scen" hidden><div class="card">
-  <h2 style="margin-top:0">Scenario</h2>
+  <div class="scenHd"><h2>Scenario</h2><button id="scenClose" type="button">Close &#10005;</button></div>
   <button class="item" data-a="SCEN1"><b>1 &middot; Parking lot (drive forward out), then intersections</b><span>Pull forward out of a stall, leave the lot, merge into traffic, then 8 intersections: four-way stops, a traffic light and a roundabout.</span></button>
   <button class="item" data-a="SCEN2"><b>2 &middot; Backing out of a parking spot (harder), then intersections</b><span>Check your mirror, shoulder check, back out slowly while looking back, then the same drive.</span></button>
   <button class="item" data-a="SCEN3"><b>3 &middot; Intersections only</b><span>Start on the street. Four-way stops, a traffic light, a roundabout, a school zone, people walking. 8 intersections.</span></button>
@@ -278,13 +363,25 @@
   <button class="item soon"><b>Out of a back lane across a sidewalk</b><span>Coming later</span></button>
   <button class="item soon"><b>Busy city lights: two lanes, advance greens</b><span>Coming later</span></button>
   <button class="item soon"><b>Highway: merging and passing</b><span>Coming later</span></button>
-  <button id="scenClose" style="margin-top:8px">Close</button>
 </div></div>
 
-<script type="module" src="sim.js?v=20261130b11"></script>
-<script src="routemap.js?v=3" defer></script>
-<script>window.RR_BUILD = '20261130-11';</script>
+<script type="module" src="sim.js?v=20261130b12"></script>
+<script src="routemap.js?v=4" defer></script>
+<script>window.RR_BUILD = '20261130-12';</script>
 <script src="buildcheck.js?v=2"></script>
+<script>
+// UI-1: SETTINGS panel (open/close) and tap outside the SCENARIO card to close it. Layout only; sim.js wires the buttons inside.
+(function () {
+  const btn = document.getElementById('setBtn'), panel = document.getElementById('setPanel'), scen = document.getElementById('scen');
+  function setOpen(on) { panel.hidden = !on; btn.classList.toggle('on', on); btn.setAttribute('aria-expanded', on ? 'true' : 'false'); }
+  btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(panel.hidden); btn.blur(); });
+  // tap or click anywhere outside the panel closes it (the tap still reaches the control under it)
+  document.addEventListener('pointerdown', (e) => { if (!panel.hidden && !panel.contains(e.target) && !btn.contains(e.target)) setOpen(false); }, true);
+  window.addEventListener('keydown', (e) => { if (e.code === 'Escape' && !panel.hidden) setOpen(false); });
+  // the SCENARIO menu: a tap on the dark backdrop (outside the card) closes it, like Close or Esc
+  scen.addEventListener('click', (e) => { if (e.target === scen) scen.hidden = true; });
+})();
+</script>
 <script src="/assets/tester.js?v=4"></script>
 </body>
 </html>

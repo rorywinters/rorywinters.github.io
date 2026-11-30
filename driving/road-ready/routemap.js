@@ -60,6 +60,10 @@
     '#rrMapLeg .me{width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:11px solid #4da3ff}',
     '#rrMapLeg .ai{width:7px;height:7px;border-radius:50%;background:#e8e8e8}',
     '#rrMapBtn.on{background:#2c6cb5 !important}',
+    // UI-1: on laptops the legend is a column beside the map, so the panel is short enough to end above the right side mirror
+    '#rrMap.side{display:grid;grid-template-columns:auto 116px;column-gap:8px;align-items:start}',
+    '#rrMap.side .hd,#rrMap.side #rrMapNext{grid-column:1/-1}',
+    '#rrMap.side #rrMapLeg{flex-direction:column;flex-wrap:nowrap;margin-top:0;gap:4px}',
   ].join('');
   document.head.append(css);
 
@@ -90,7 +94,7 @@
   function toggle(on) {
     panel.hidden = on === undefined ? !panel.hidden : !on;
     if (btn) btn.classList.toggle('on', !panel.hidden);
-    if (!panel.hidden) { layout(); draw(); }
+    if (!panel.hidden) { layout(); draw(); fit(); }
   }
   panel.addEventListener('click', () => toggle(false));
   // (the start overview below is a separate full-screen card)
@@ -109,13 +113,29 @@
     if (phone) {
       panel.style.top = '6px'; panel.style.right = 'auto'; panel.style.left = '50%'; panel.style.transform = 'translateX(-50%)';
       const legH = W < 420 ? 74 : 40;
-      side = Math.max(160, Math.floor(Math.min(W - 28, H - 70 - legH)));
+      side = Math.max(140, Math.floor(Math.min(W - 28, H - 100 - legH)));     // UI-1: was H - 70 - legH (legend went off the bottom)
     } else {
       panel.style.top = '8px'; panel.style.right = '8px'; panel.style.left = 'auto'; panel.style.transform = 'none';
-      side = Math.max(180, Math.floor(Math.min(360, W * 0.3, H - 330)));      // stays above the dash and the pedals
+      // UI-1: legend beside the map (class "side"), and the panel stays right of the rear-view mirror and ends above the side mirrors (top 44%)
+      const rm = document.getElementById('mirrorRear'), rr = rm && !rm.hidden ? rm.getBoundingClientRect().right : W * 0.72;
+      side = Math.max(140, Math.floor(Math.min(360, W - rr - 8 - 16 - 130, H * 0.44 - 8 - 12 - 62)));
     }
-    panel.style.width = (side + 20) + 'px';
+    panel.classList.toggle('side', !phone);
+    panel.style.width = (side + 20 + (phone ? 0 : 124)) + 'px';
     const dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = Math.round(side * dpr); cv.height = Math.round(side * dpr);
+    cv.style.width = side + 'px'; cv.style.height = side + 'px';
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    fit();
+  }
+  // UI-1: if the header, the "Next" line or the legend wrapped, shrink the map until the panel fits (phones: on screen; laptops: above the side mirrors)
+  function fit() {
+    const W = window.innerWidth, H = window.innerHeight, limit = (W <= 700 || H <= 520) ? H - 6 : H * 0.44 - 6;
+    for (let i = 0; i < 3; i++) { const over = panel.getBoundingClientRect().bottom - limit; if (over <= 1 || side <= 140) break; side = Math.max(140, Math.floor(side - over)); setSide(); }
+  }
+  function setSide() {          // UI-1: re-apply a smaller side (same sizing as above)
+    const phone = window.innerWidth <= 700 || window.innerHeight <= 520, dpr = Math.min(2, window.devicePixelRatio || 1);
+    panel.style.width = (side + 20 + (phone ? 0 : 124)) + 'px';
     cv.width = Math.round(side * dpr); cv.height = Math.round(side * dpr);
     cv.style.width = side + 'px'; cv.style.height = side + 'px';
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -488,7 +508,7 @@
   function loop() {
     const R = window.ROAD;
     if (R && R.P && !watching) { watching = true; watchGoal(); }
-    if (R && R.P) { try { track(R); if (!panel.hidden) draw(); if (!ov.hidden) ovDraw(); } catch (err) { /* the map must never stop the sim */ console.warn('route map', err); } }
+    if (R && R.P) { try { track(R); if (!panel.hidden) { draw(); fit(); } if (!ov.hidden) ovDraw(); } catch (err) { /* the map must never stop the sim */ console.warn('route map', err); } }
     if (!btn) addButton();
     requestAnimationFrame(loop);
   }
