@@ -1,5 +1,6 @@
 // ==========================================================
-//  MEASUREMENT LAB - LIVE READING ("Show reading") - V1
+//  MEASUREMENT LAB - LIVE READING ("Show reading") - V2
+//  V2: just the reading (no small line under it); the box sits beside the apparatus when there is room, so it never covers it.
 //  Teaching help for every tool. A "Show reading (0 points)" button
 //  sits next to Hint. When it is on, a box on the tool shows the
 //  reading the tool is showing right now and updates as the tool
@@ -48,13 +49,23 @@ window.MLabLive = function (o) {
       // the part is below the picture (zoomed in): tools can ask for the bottom-left corner instead, so the box doesn't cover the scale being read
       if (o.offSide === 'left' && y > Hh - bh - 6) x = bw / 2 + 6;
     }
+    // V2: beside the apparatus, not on top of it, when there is room at its side (cylinder, syringe, thermometer...)
+    try {
+      const r = wrap.getBoundingClientRect(), g = svg.querySelector('g'), gb = g && g.getBoundingClientRect();
+      if (gb && gb.width) {
+        const gl = Math.max(0, gb.left - r.left), gr = Math.min(W, gb.right - r.left), cy = a && svg.getScreenCTM() ? y - 8 : Hh / 2;
+        const ty = Math.max(6, Math.min(Hh - bh - 6, cy - bh / 2));
+        if (W - gr >= bw + 24) { box.style.left = (gr + 14) + 'px'; box.style.top = ty + 'px'; return; }
+        if (gl >= bw + 24) { box.style.left = (gl - bw - 14) + 'px'; box.style.top = ty + 'px'; return; }
+      }
+    } catch (e) {}
     const left = Math.max(6, Math.min(W - bw - 6, x - bw / 2)), top = Math.max(6, Math.min(Hh - bh - 6, y));
     box.style.left = left + 'px'; box.style.top = top + 'px';
   }
   function update() {
     if (!on || !b.offsetParent) { box.classList.add('hidden'); return; }   // hidden with its card (e.g. a Teach mode)
     const r = o.read() || { big: '—' };
-    const html = `<div class="lrT">Reading</div><div class="lrB">${r.big}</div>${r.small ? `<div class="lrS">${r.small}</div>` : ''}`;
+    const html = `<div class="lrT">Reading</div><div class="lrB">${r.big}</div>`;
     if (html !== last) { box.innerHTML = html; last = html; }
     box.classList.remove('hidden');
     place();

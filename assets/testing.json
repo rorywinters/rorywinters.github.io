@@ -1,5 +1,12 @@
 [
   {
+    "id": "liveread-v2",
+    "date": "Nov 30",
+    "title": "Show reading box: beside the apparatus, reading only",
+    "url": "/measurement/graduated-cylinder/?level=8",
+    "note": "The reading box now sits beside the cylinder, syringe, thermometer, spring scale etc. instead of on top of them (wide tools like the ruler still put it underneath). Only the reading shows now; the small line under it is gone."
+  },
+  {
     "id": "results-review-v1",
     "date": "Nov 30",
     "title": "Every tool: big score banner + Review the ones I missed",
