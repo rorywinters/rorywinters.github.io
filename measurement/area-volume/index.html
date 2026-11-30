@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- MEASUREMENT LAB - AREA & VOLUME CONVERSIONS - V13 (test version for Rory) -->
+<!-- MEASUREMENT LAB - AREA & VOLUME CONVERSIONS - V14 (test version for Rory) -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<title>Measurement Lab — Area &amp; volume conversions (V13)</title>
+<title>Measurement Lab — Area &amp; volume conversions (V14)</title>
 <link rel="stylesheet" href="../common/lab.css?v=10">
 <!-- V12: Three.js (local copy) for the 3D view; only loaded when "3D view" is pressed -->
 <script type="importmap">{ "imports": { "three": "../../assets/three/three.module.min.js" } }</script>
@@ -89,14 +89,16 @@
     </details>
   </div>
 </main>
-<footer>V13 · Test version. Every object has its own drawing; Levels 10+ and 10++ have a 3D view you can turn and zoom. Level 10: lengths. Level 10+: area of a rectangle. Level 10++: volume of a box. Shape: Combined joins two parts (or two equal side parts) in many ways; Combined+ is harder: three different parts, and shapes with a part cut out (main − cut-out). Change: cm → in or in → cm. Whole numbers under 10. Manitoba Grade 10 Introduction to Applied and Pre-Calculus Mathematics, 10I.M.2 and 10I.M.3.</footer>
+<footer>V14 · Test version. New in V14: the piece on top is a rectangular prism, never a single cube; some boxes have two equal cubes on top (at most one per round). Every object has its own drawing; Levels 10+ and 10++ have a 3D view you can turn and zoom. Level 10: lengths. Level 10+: area of a rectangle. Level 10++: volume of a box. Shape: Combined joins two parts (or two equal side parts) in many ways; Combined+ is harder: three different parts, and shapes with a part cut out (main − cut-out). Change: cm → in or in → cm. Whole numbers under 10. Manitoba Grade 10 Introduction to Applied and Pre-Calculus Mathematics, 10I.M.2 and 10I.M.3.</footer>
 <script src="../common/levels.js?v=6"></script>
 <script src="../common/session.js?v=7"></script>
 <script src="../common/testmode.js?v=2"></script>
 <script src="../common/results.js?v=2"></script>
 <script>
 // ==========================================================
-//  MEASUREMENT LAB - AREA & VOLUME CONVERSIONS - V13
+//  MEASUREMENT LAB - AREA & VOLUME CONVERSIONS - V14
+//  V14 (Rory): no single cube on top; pieces on top are rectangular prisms (three different sizes); new "two equal cubes on top"
+//    shapes (stereo with two speaker cubes, two dice on a game box), at most one per round of 10.
 //  V13 (Rory): combined shapes in many arrangements (L, T, tabs, steps, side, front, top, three parts) and cut-outs (notch, hole);
 //    Shape: Combined (easier) | Combined+ (harder). Each part gets its own rows; cut-outs are taken away.
 //  V12 (Rory): each object has its own simple drawing (ART1 / ART2 / ART3 / ART2C / ART3C), same outline and dimensions.
@@ -139,12 +141,15 @@ const TWO_C = [['L-shaped sticker', 'L', 1, 6, 9, 5, 8, 2, 4, 2, 3], ['Game L bl
   ['Staircase outline (three steps)', 'stairs3', 2, 2, 4, 6, 9, 2, 3, 3, 5, 2, 3, 1, 2], ['Bar graph (three bars)', 'stairs3', 2, 2, 3, 6, 9, 2, 3, 4, 6, 2, 3, 1, 3],
   ['Paper with a corner cut off', 'notch2', 2, 6, 9, 5, 8, 2, 4, 2, 3], ['Floor tile with a corner notch', 'notch2', 2, 6, 9, 6, 9, 2, 3, 2, 3],
   ['Picture frame', 'hole2', 2, 6, 9, 5, 8, 3, 4, 2, 3], ['Washer plate with a square hole', 'hole2', 2, 6, 9, 6, 8, 3, 4, 2, 3]];
-// 3D ranges: main L × W × H, then the other parts.  cube: a cube on top, flush front-left.  top: a box on top, flush front, left and back.
+// 3D ranges: main L × W × H, then the other parts.  cubes2 (V14): two equal cubes on top, one at each end (side c).  top: a box on top, flush front, left and back.
 //   step: a lower box beside it, same width.  beside: a lower, shallower box beside it.  front: a lower box in front, same length.
 //   sides2E / sides2H: a lower block on each side.  stairs3: three blocks going up like steps.
 //   notch: a corner cut out along the top (front to back).  hole: a rectangular hole all the way through, front to back.
-const THREE_C = [['Dice on a jewellery box', 'cube', 1, 5, 8, 5, 8, 2, 4, 1, 2], ['Tea box with a sugar cube', 'cube', 1, 7, 9, 5, 7, 4, 6, 1, 2],
-  ['Podium (1st place block)', 'cube', 1, 6, 9, 4, 6, 3, 5, 2, 3], ['Toy block on a box', 'cube', 1, 6, 9, 5, 8, 3, 6, 2, 4],
+// V14 (Rory): no single cube on top. A piece on top is a rectangular prism (length, width, height all different);
+//   cubes2: TWO equal cubes on top, at opposite ends (at most one of these per round).
+const THREE_C = [['Jewellery box with a lid tray', 'top', 1, 6, 9, 4, 6, 3, 5, 3, 6, 1, 2], ['Tea box with a sugar box on top', 'top', 1, 7, 9, 4, 6, 4, 6, 3, 6, 2, 3],
+  ['Podium with a top step', 'top', 1, 6, 9, 4, 6, 3, 5, 3, 6, 1, 3], ['Toy chest with a storage box on top', 'top', 1, 6, 9, 4, 7, 3, 6, 3, 6, 2, 4],
+  ['Stereo with two speaker cubes', 'cubes2', 1, 7, 9, 3, 5, 2, 4, 2, 3], ['Two dice on a gift box', 'cubes2', 1, 7, 9, 3, 5, 1, 3, 2, 3],
   ['Stacked shipping boxes', 'top', 1, 6, 9, 4, 7, 3, 5, 3, 6, 2, 4], ['Two-tier gift box', 'top', 1, 6, 9, 5, 8, 3, 5, 3, 5, 2, 4],
   ['Cake with a top tier', 'top', 1, 7, 9, 5, 8, 3, 4, 3, 5, 2, 3], ['Bookshelf with a top cabinet', 'top', 1, 5, 8, 3, 4, 5, 7, 3, 5, 2, 3],
   ['Two-step stool', 'step', 1, 3, 4, 4, 6, 4, 6, 3, 4, 2, 3], ['Building with a garage', 'step', 1, 4, 6, 4, 7, 5, 8, 3, 5, 2, 4], ['Toy block towers', 'step', 1, 2, 4, 2, 4, 5, 8, 2, 4, 2, 4],
@@ -158,20 +163,29 @@ const THREE_C = [['Dice on a jewellery box', 'cube', 1, 5, 8, 5, 8, 2, 4, 1, 2],
 // the parts' names in the steps
 const PN2 = { L: ['Big part', 'Small part'], side: ['Left part', 'Right part'], T: ['Top bar', 'Stem'], tabTop: ['Main part', 'Tab'], tabSide: ['Main part', 'Tab'], tabBottom: ['Main part', 'Tab'],
   sides2E: ['Main part', 'Left part', 'Right part'], sides2H: ['Main part', 'Left part', 'Right part'], stairs3: ['Tall part', 'Middle part', 'Low part'], notch2: ['Main part', 'Cut-out'], hole2: ['Main part', 'Cut-out (hole)'] };
-const PN3 = { cube: ['Box', 'Cube'], top: ['Bottom box', 'Top box'], step: ['Main block', 'Side block'], beside: ['Main block', 'Side block'], front: ['Back block', 'Front block'],
+const PN3 = { cubes2: ['Box', 'Left cube', 'Right cube'], top: ['Bottom box', 'Top box'], step: ['Main block', 'Side block'], beside: ['Main block', 'Side block'], front: ['Back block', 'Front block'],
   sides2E: ['Main block', 'Left block', 'Right block'], sides2H: ['Main block', 'Left block', 'Right block'], stairs3: ['Tall block', 'Middle step', 'Low step'], notch: ['Main block', 'Cut-out'], hole: ['Main block', 'Cut-out (hole)'] };
 const CUT = { notch2: 1, hole2: 1, notch: 1, hole: 1 };
 // a size that one part shares with another is dimensioned once; this line under the name says so
 function sharedNote(it) {
   const a = it.arr, p = it.p;
   if (it.p[0].length === 2) return '';
-  return { top: 'The top box has the same width (front to back) as the bottom box.', step: 'The side block has the same width (front to back) as the main block.',
+  return { cubes2: 'The two cubes are the same size (every side the same).', top: 'The top box has the same width (front to back) as the bottom box.', step: 'The side block has the same width (front to back) as the main block.',
     front: 'The front block has the same length as the back block.', sides2E: 'The side blocks have the same width (front to back) as the main block.',
     sides2H: p[2] && p[2][1] === p[0][1] ? 'Both side blocks have the same width (front to back) as the main block.' : 'The left block has the same width (front to back) as the main block.',
     stairs3: 'All three blocks have the same width (front to back).', notch: 'The notch goes all the way from the front to the back.', hole: 'The hole goes all the way through, front to back.' }[a] || '';
 }
 // make one object's sizes from its entry
+// V14: a box that is not meant to be a cube must not come out as one; a piece on top (and the box under two cubes) has three different sizes
 function genCombo(r, level) {
+  let it; for (let i = 0; i < 300; i++) { it = genCombo1(r, level); if (comboOk(it)) break; } return it;
+}
+function comboOk(it) {
+  if (it.p[0].length !== 3) return true;
+  return it.parts.every((q, i) => { if (q.cube) return true; const [a, b, c] = q.d, diff = a !== b && b !== c && a !== c;
+    if ((it.arr === 'top' || it.arr === 'cubes2') && !diff) return false; return !(a === b && b === c); });
+}
+function genCombo1(r, level) {
   const arr = r[1]; let k = 3; const N = () => { const v = ri(r[k], r[k + 1]); k += 2; return v; }, mn = Math.min, mx = Math.max;
   let p;
   if (level === 2) {
@@ -188,7 +202,7 @@ function genCombo(r, level) {
     const L = N(), W = N();
     if (arr === 'stairs3') { const l1 = N(), l2 = N(), st = Math.floor(W / 2) + 1, h2 = ri(1, 2), h1 = h2 + st + ri(0, 1), H = mn(9, h1 + st + ri(0, 2)); p = [[L, W, H], [l1, W, h1], [l2, W, h2]]; }
     else { const H = N();
-      if (arr === 'cube') { const c = mx(1, mn(N(), L - 1, W - 1)); p = [[L, W, H], [c, c, c]]; }
+      if (arr === 'cubes2') { const c = mx(1, mn(N(), W - 1, Math.floor((L - 1) / 2))); p = [[L, W, H], [c, c, c], [c, c, c]]; }
       else if (arr === 'top') { const l = mn(N(), L - 1), h = N(); p = [[L, W, H], [l, W, h]]; }
       else if (arr === 'step') { const l = N(), h = mn(N(), H - 1); p = [[L, W, H], [l, W, h]]; }
       else if (arr === 'beside') { const l = N(), w = mn(N(), W - 1), h = mx(1, mn(N(), H - 1, Math.floor(H - 1 - w / 2))); p = [[L, W, H], [l, w, h]]; }
@@ -200,7 +214,7 @@ function genCombo(r, level) {
       else if (arr === 'hole') { const c = mn(N(), L - 2), e = mn(N(), H - 2); p = [[L, W, H], [c, W, e]]; } }
   }
   const nm = (level === 2 ? PN2 : PN3)[arr];
-  return { name: r[0], combo: true, arr, p, d: p[0], d2: p[1], parts: p.map((d, i) => ({ nm: nm[i], d, sign: i && CUT[arr] ? -1 : 1, cube: arr === 'cube' && i === 1 })), points: 0, tries: 0, hinted: false };
+  return { name: r[0], combo: true, arr, p, d: p[0], d2: p[1], parts: p.map((d, i) => ({ nm: nm[i], d, sign: i && CUT[arr] ? -1 : 1, cube: arr === 'cubes2' && i > 0 })), points: 0, tries: 0, hinted: false };
 }
 let DIR = /[?&]dir=in/i.test(location.search) ? 'in2cm' : 'cm2in';
 try { if (!/[?&]dir=/i.test(location.search)) DIR = localStorage.getItem('avc-dir') || 'cm2in'; } catch (e) {}
@@ -222,8 +236,11 @@ window.MLabToolSuffix = suffix();
 function makeRound() {
   if (combo()) {          // V13: Combined = tier 1 (add two parts, or two equal side parts); Combined+ = tier 2 (three different parts, cut-outs)
     const tier = SHAPE === 'combo2' ? 2 : 1, pool = (LEVEL === 2 ? TWO_C : THREE_C).filter(r => r[2] === tier);
-    let list = []; while (list.length < 10) list = list.concat(shuffle(pool.slice()));
-    return list.slice(0, 10).map(r => genCombo(r, LEVEL));
+    const twoC = pool.filter(r => r[1] === 'cubes2'), rest = pool.filter(r => r[1] !== 'cubes2');
+    let list = []; while (list.length < 10) list = list.concat(shuffle(rest.slice()));
+    list = list.slice(0, 10);
+    if (twoC.length && Math.random() < 0.6) list[ri(0, 9)] = twoC[ri(0, twoC.length - 1)];   // V14: at most ONE two-cubes question per round
+    return list.map(r => genCombo(r, LEVEL));
   }
   const src = LEVEL === 1 ? ONE : LEVEL === 2 ? TWO : THREE;
   return shuffle(src.slice()).slice(0, 10).map(r => {
@@ -263,11 +280,12 @@ function stepsCombo(it) {
   const P = it.parts, cut = P.some(p => p.sign < 0), q = n === 2 ? 'Area' : 'Volume', prod = d => d.reduce((a, b) => a * b, 1), rin = d => d.reduce((a, v) => a * r2(cv(v)), 1);
   const totA = P.reduce((a, p) => a + p.sign * prod(p.d), 0), totB = u0.cvN(totA, n), totAlt = P.reduce((a, p) => a + p.sign * rin(p.d), 0);
   const join = arr => arr.map((v, i) => (i ? (P[i].sign < 0 ? ' − ' : ' + ') : '') + v).join('');
-  const totL = 'Total ' + q.toLowerCase() + (cut ? ' (main − cut-out)' : ''), totS = cut ? 'main − cut-out =' : P.length > 2 ? 'add the three parts =' : 'add the two parts =';
+  const totL = 'Total ' + q.toLowerCase() + (cut ? ' (main − cut-out)' : ''), totS = cut ? 'main − cut-out =' : it.arr === 'cubes2' ? 'box + cube + cube =' : P.length > 2 ? 'add the three parts =' : 'add the two parts =';
   if (m === 'first' || m === 'both') {
     if (m === 'both') S.push({ head: 'Convert first' });
     P.forEach((p, k) => {
-      const dims = p.cube ? [[p.d[0], 'Cube side']] : p.d.map((v, i) => [v, p.nm + ' ' + DN[i].toLowerCase()]);
+      if (p.cube && k > 1 && P[k - 1].cube) return;   // V14: two equal cubes: the side is converted once
+      const dims = p.cube ? [[p.d[0], it.arr === 'cubes2' ? 'Cube side (each cube)' : 'Cube side']] : p.d.map((v, i) => [v, p.nm + ' ' + DN[i].toLowerCase()]);
       dims.forEach(([v, lbl], i) => S.push({ id: 'c' + k + i, lbl: lbl + ' in ' + BW, sum: `${v} ${A} ${OP} 2.54 =`, unit: B, val: cv(v), tol: 0.011, how: `${v} ${OP} 2.54 = ${f2(cv(v))} ${B}` }));
     });
     P.forEach((p, k) => S.push({ id: 'pf' + k, lbl: p.nm + ' ' + q.toLowerCase() + ' in ' + B + u, sum: p.cube ? 'side × side × side =' : 'multiply its ' + BW + ' =', unit: B + u, val: u0.cvN(prod(p.d), n), alt: rin(p.d), rel: 0.02,
@@ -592,10 +610,15 @@ Object.assign(STY, {
   cheese: BOX(['#facc15', '#fde68a', '#eab308'], (x, y, w, hh, dp) => { const R = seeded(9); let s = ''; for (let i = 0; i < Math.max(2, Math.round(w * hh / 2500)); i++) s += `<ellipse cx="${n1(x + 8 + R() * (w - 16))}" cy="${n1(y + 8 + R() * (hh - 16))}" rx="${n1(3 + R() * 4)}" ry="${n1(2.5 + R() * 3)}" fill="#ca8a04"/>`;
     return s + on(MS(x, y, w, hh, dp), `<ellipse cx="40" cy="50" rx="12" ry="10" fill="#ca8a04"/>`); }),
   concrete: BOX(['#a8a29e', '#d6d3d1', '#78716c'], (x, y, w, hh) => { const R = seeded(13); let s = ''; for (let i = 0; i < Math.round(w * hh / 300); i++) s += `<circle cx="${n1(x + 3 + R() * (w - 6))}" cy="${n1(y + 3 + R() * (hh - 6))}" r="1.3" fill="#78716c"/>`; return s; }),
+  stereo: BOX(['#334155', '#475569', '#1e293b'], (x, y, w, hh) => { const kr = cl(Math.min(w, hh) * .12, 3, 9), dy = y + hh * .5;   // V14: a stereo front: a display and two knobs
+    return `<rect x="${n1(x + w * .3)}" y="${n1(y + hh * .25)}" width="${n1(w * .4)}" height="${n1(hh * .35)}" rx="3" fill="#22d3ee" stroke="#0e7490" stroke-width="1.5"/>` +
+      [.15, .85].map(u => `<circle cx="${n1(x + w * u)}" cy="${n1(dy)}" r="${n1(kr)}" fill="#94a3b8" stroke="#0f172a" stroke-width="1.2"/>`).join('') +
+      `<rect x="${n1(x + w * .3)}" y="${n1(y + hh * .72)}" width="${n1(w * .4)}" height="${n1(Math.max(2, hh * .06))}" rx="1" fill="#0f172a"/>`; }),
   foam: BOX(['#60a5fa', '#93c5fd', '#3b82f6'], (x, y, w, hh) => { const R = seeded(17); let s = ''; for (let i = 0; i < Math.round(w * hh / 260); i++) s += `<circle cx="${n1(x + 3 + R() * (w - 6))}" cy="${n1(y + 3 + R() * (hh - 6))}" r="1.6" fill="#bfdbfe"/>`; return s; }),
 });
 // combined 3D: the look of each part, in the order of it.p (main first)
-const ART3C = { 'Dice on a jewellery box': ['wood', 'dice'], 'Tea box with a sugar cube': ['tea', 'sugar'], 'Podium (1st place block)': ['podium', 'gold'], 'Toy block on a box': ['cardboard', 'toyblock'],
+const ART3C = { 'Jewellery box with a lid tray': ['wood', 'ring'], 'Tea box with a sugar box on top': ['tea', 'sugar'], 'Podium with a top step': ['podium', 'gold'], 'Toy chest with a storage box on top': ['toyblue', 'toyblock'],
+  'Stereo with two speaker cubes': ['stereo', 'speaker', 'speaker'], 'Two dice on a gift box': ['giftBlue', 'dice', 'dice'],
   'Stacked shipping boxes': ['cardboard', 'cardboard'], 'Two-tier gift box': ['giftRed', 'giftBlue'], 'Cake with a top tier': ['cake', 'cake'], 'Bookshelf with a top cabinet': ['shelf', 'wood'],
   'Two-step stool': ['stool', 'stool'], 'Building with a garage': ['building', 'garage'], 'Toy block towers': ['toyblock', 'toyblue'],
   'Bookshelf with a side unit': ['shelf', 'shelf'], 'L-shaped desk block': ['wood2', 'wood2'], 'Robot base with a battery box': ['robot', 'battery'],
@@ -659,10 +682,13 @@ const dm = (A, B, dir, v, o = {}) => Object.assign({ A, B, dir, v }, o);
 function combo3(it) {
   const a = it.arr, P = it.p, [L, W, H] = P[0], D = [], bx = (X, Y, Z, l, h, w, s = 0) => ({ X, Y, Z, l, h, w, s });
   let boxes = [], solid3 = null, phantom = null, hole = null;
-  if (a === 'cube' || a === 'top') { const [l, w, h] = P[1]; boxes = [bx(0, 0, 0, L, H, W), bx(0, H, 0, l, h, w, 1)];
+  if (a === 'top') { const [l, w, h] = P[1]; boxes = [bx(0, 0, 0, L, H, W), bx(0, H, 0, l, h, w, 1)];
     D.push(dm([0, 0, 0], [L, 0, 0], 'front', L), dm([0, 0, 0], [0, H, 0], 'left', H), dm([L, 0, 0], [L, 0, W], 'depth', W));
-    if (a === 'cube') D.push(dm([0, H + l, 0], [l, H + l, 0], 'up', l, { clr: l }));
-    else D.push(dm([0, H, 0], [0, H + h, 0], 'left', h), dm([0, H + h, 0], [l, H + h, 0], 'up', l, { clr: W })); }
+    D.push(dm([0, H, 0], [0, H + h, 0], 'left', h), dm([0, H + h, 0], [l, H + h, 0], 'up', l, { clr: W })); }
+  else if (a === 'cubes2') { const c = P[1][0], z = (W - c) / 2;   // V14: two equal cubes, one at each end, centred front to back; the side is marked once, "each"
+    boxes = [bx(0, 0, 0, L, H, W), bx(0, H, z, c, c, c, 1), bx(L - c, H, z, c, c, c, 2)];
+    D.push(dm([0, 0, 0], [L, 0, 0], 'front', L), dm([0, 0, 0], [0, H, 0], 'left', H), dm([L, 0, 0], [L, 0, W], 'depth', W),
+      dm([0, H + c, z], [c, H + c, z], 'up', c, { clr: c, each: 1 })); }
   else if (a === 'step' || a === 'beside') { const [l, w, h] = P[1]; boxes = [bx(0, 0, 0, L, H, W), bx(L, 0, 0, l, h, w, 1)];
     D.push(dm([0, 0, 0], [L, 0, 0], 'front', L), dm([L, 0, 0], [L + l, 0, 0], 'front', l), dm([0, 0, 0], [0, H, 0], 'left', H));
     if (a === 'step') D.push(dm([L + l, 0, 0], [L + l, 0, W], 'depth', W), dm([L + l, 0, W], [L + l, h, W], 'right', h));
@@ -786,7 +812,7 @@ function draw(it) {
   // left: tiers (baseline) further out; right: an upright size beside an edge (moved out past a depth size that ends there);
   // depth: along a receding edge; inH / inV: inside a hole, arrows to its edges.
   const dimsFlat = (list, xmin, ybot) => { let out = '', last = null;
-    list.forEach(q => { const t = q.v + ' ' + U().A, [ax, ay] = q.a, [bx, by] = q.b, was = last; last = null;
+    list.forEach(q => { const t = q.v + ' ' + U().A + (q.each ? ' each' : ''), [ax, ay] = q.a, [bx, by] = q.b, was = last; last = null;
       if (q.dir === 'below' || q.dir === 'front') { const y = ybot + OFF; out += ext(ax, ay + GAP, ax, y + EXT) + ext(bx, by + GAP, bx, y + EXT) + dimLine(ax, y, bx, y, t); }
       else if (q.dir === 'above' || q.dir === 'up') { const y = (q.r ? q.r[1] : Math.min(ay, by)) - (q.clr ? q.clr + 22 : OFF); SIDE = -1; out += ext(ax, ay - GAP, ax, y - EXT) + ext(bx, by - GAP, bx, y - EXT) + dimLine(ax, y, bx, y, t); SIDE = 1; }
       else if (q.dir === 'left') { const tier = q.tier || 1, x = xmin - OFF - tw(t) / 2 + 10 - (tier - 1) * (tw(t) + 18);
@@ -936,7 +962,7 @@ async function build3(it) {
     if (G.phantom) { const f = G.phantom, ln = new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(f.l, f.h, f.w)), new T.LineDashedMaterial({ color: 0x3d3654, dashSize: s * .035, gapSize: s * .025 }));
       ln.computeLineDistances(); ln.position.set(f.X + f.l / 2, f.Y + f.h / 2, -(f.Z + f.w / 2)); obj.add(ln); }
     const W3 = ([X, Y, Z]) => V(X, Y, -Z);
-    G.D.forEach(q => { const [a, b, A, B] = dimEnds(T, q, W3, o); dim3e(T, dims, a, b, A, B, q.v + u, s); });
+    G.D.forEach(q => { const [a, b, A, B] = dimEnds(T, q, W3, o); dim3e(T, dims, a, b, A, B, q.v + u + (q.each ? ' each' : ''), s); });
   } else if (d.length === 3) {
     const [L, W, H] = d; s = Math.max(L, W, H); const o = s * .16;
     const box = await boxMesh(T, ART3[it.name] || 'plain', L, H, W); box.position.set(0, H / 2, 0); obj.add(box);
@@ -1094,7 +1120,7 @@ document.querySelectorAll('[data-shape]').forEach(b => b.onclick = () => { SHAPE
 $('check').onclick = check; $('hintBtn').onclick = hint;
 $('next').onclick = () => { const i = nextOpen(); if (i >= 0) { cur = i; show(); } };
 // V12: test hook (only with ?arttest in the address) so every object's drawing can be checked
-if (/[?&]arttest/.test(location.search)) window.AVCArt = { V3, setView, draw, steps, ok, genCombo, lists: { ONE, TWO, THREE, TWO_C, THREE_C }, dir: v => { DIR = v; }, meth: v => { prMethod = v; } };
+if (/[?&]arttest/.test(location.search)) window.AVCArt = { V3, setView, draw, steps, ok, genCombo, round: makeRound, items: () => items, cur: () => cur, lists: { ONE, TWO, THREE, TWO_C, THREE_C }, dir: v => { DIR = v; }, meth: v => { prMethod = v; } };
 newRound();
 }
 </script>

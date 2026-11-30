@@ -802,6 +802,7 @@ function rrRampY(z) {
 }
 // height of the town road surface at (x, z): the overpass ramp on the centre street, 0 everywhere else
 function rrY(x, z) { if (x > 3000) return crY(x, z);   // P7g: country road
+  if (x > -4400 && x < -3600 && z > -400 && z < 400 && window.RR_GARAGE) return window.RR_GARAGE.y(x, z);   // GARAGE: parkade floors and ramps (garage.js), area x -4400..-3600, z -400..400
   if (x > -2900 && x < -2140 && z > -3000 && z < -2320) return paraY(x, z);         // PARA: parallel parking streets (parallel.js)
   return Math.abs(x - OVP.x) < 8 ? rrRampY(z) : 0; }
 // put a car (or the player's rig) at the road height and tip it to match the slope it is facing
@@ -2719,6 +2720,7 @@ let MISTAKES = [], lastMistake = {}, warnT = 0;
 function whereNow() {
   if (SCENARIO === 'country') return 'Country road';     // P7g
   if (SCENARIO === 'practice') return 'Practice lot';     // P7e
+  if (SCENARIO === 'garage') return GARAGE.where();       // GARAGE
   if (SCENARIO === 'narrow') return NARROW.where();       // NARROW: narrow streets (narrowstreets.js)
   if (SCENARIO === 'parallel') return PARA.where();       // PARA
   if (P.lot) return 'Parking lot';
@@ -2999,7 +3001,7 @@ const WIPE = [null, { pause: 4, sweep: 1.3 }, { pause: 0.5, sweep: 1.2 }, { paus
 function stepRain(dt) {
   const W = rainCv.clientWidth, H = rainCv.clientHeight;
   if (rainCv.width !== W || rainCv.height !== H) { rainCv.width = W; rainCv.height = H; }
-  if (rain && started && !P.failed && !P.done) {
+  if (rain && started && !P.failed && !P.done && !GARAGE.covered) {   // GARAGE: no rain under the parkade roof
     let n = (6 + Math.abs(P.v) * 1.5) * dt * 6;
     while (n > 0) { if (Math.random() < n) drops.push({ x: Math.random() * W, y: Math.random() * H * 0.78, r: rnd(2, 6) }); n -= 1; }
     if (drops.length > 600) drops.splice(0, drops.length - 600);
@@ -3072,6 +3074,7 @@ function reset() {
   practiceReset();          // P7e: the practice lot (or switch it off for any other scenario)
   paraReset();              // PARA: parallel parking streets (or switch them off)
   narrowReset();            // NARROW: narrow streets (or switch them off)
+  garageReset();            // GARAGE: the parking garage (or switch it off)
   if (CH) CH.afterReset();  // build challenge: put the car where this challenge segment starts (town segments), segment GOAL text
   SAFE = [{ t: now, x: P.x, z: P.z, h: P.h }];      // P7: the first safe spot to go back to
 }
@@ -4100,6 +4103,18 @@ function startPracticeLot(mode = 'drive', drill) {
 window.startPracticeLot = startPracticeLot;
 document.querySelectorAll('[data-pl]').forEach(b => b.addEventListener('click', () => { startPracticeLot(b.dataset.pl, b.dataset.drill); b.blur(); }));
 
+// ---------- GARAGE: PARKING GARAGE hooks (everything else is in garage.js) ----------
+import { makeGarage } from './garage.js?v=1';
+const GARAGE = makeGarage({ THREE, scene, P, renderer, myBody, MAT, hemi, sun, headlight, beep, carMesh, pedMesh, removeMesh, applySky: () => applySky(),
+  mistake: (t, w) => mistake(t, w), msg: (t, s) => msg(t, s), start: (lv) => startGarage(lv), get MISTAKES() { return MISTAKES; },
+  get carHalf() { return CAR_HALF_P; }, get carHW() { return CAR_HW; }, get now() { return now; }, get night() { return night; } });
+function garageReset() {
+  if (SCENARIO !== 'garage') return GARAGE.stop();
+  AI.forEach(removeCar); AI = []; WALK.forEach(w => removeMesh(w.mesh)); WALK = []; PEDS.forEach(p => removeMesh(p.mesh)); PEDS = [];
+  P.lot = false; GARAGE.reset();
+}
+function startGarage(level) { $('scen').hidden = true; SCENARIO = 'garage'; GARAGE.choose(level || LEVEL); reset(); }   // level: 'learner' | 'standard' | 'roadtest' (none = the DIFFICULTY menu's)
+window.startGarage = startGarage;
 // ---------- NARROW: NARROW STREETS hooks (everything else is in narrowstreets.js) ----------
 import { makeNarrowStreets } from './narrowstreets.js?v=1';
 const NARROW = makeNarrowStreets({ THREE, scene, P, renderer, MAT, carMesh, pedMesh, removeMesh, canvasTex, SIGN, beep,
@@ -4242,6 +4257,7 @@ function frame(t) {
     if (PRACTICE.active) { if (!(VEH && VEH.practiceStep && VEH.practiceStep(dt))) PRACTICE.step(dt); continue; }   // P7e: practice lot: no traffic, its own rules (practicelot.js) (build 36 moto: or the motorcycle cone drills)
     if (PARA.active) { PARA.step(dt); continue; }           // PARA: parallel parking: its own traffic and rules (parallel.js)
     if (NARROW.active) { NARROW.step(dt); continue; }       // NARROW: narrow streets: its own traffic and rules (narrowstreets.js)
+    if (GARAGE.active) { GARAGE.step(dt); continue; }       // GARAGE: parking garage: its own traffic and rules (garage.js)
     stepAI(dt); stepPeds(dt); stepWalkers(dt); stepLotTraffic(dt);
     stepIntersections(dt); stepLot(dt);
     if (SCENARIO === 'country') crStep(dt);   // P7g
@@ -4268,6 +4284,7 @@ function frame(t) {
   if (PRACTICE.active && !(VEH && VEH.practiceHud && VEH.practiceHud())) PRACTICE.hud();      // P7e (build 36 moto: or the motorcycle drills)
   if (PARA.active) PARA.hud();              // PARA
   if (NARROW.active) NARROW.hud();          // NARROW
+  if (GARAGE.active) GARAGE.hud();          // GARAGE
   if (SCENARIO === 'country') crHud();   // P7g
   // P5: both side mirrors show at the edges when you look ahead; turn your head and that mirror moves toward the middle
   // build 20 (Rory): the side mirrors never change location: they stay at their places at the edges of the screen
@@ -4472,6 +4489,7 @@ requestAnimationFrame(frame);
 { const q = (new URLSearchParams(location.search).get('course') || '').toLowerCase();   // build curb: ?course=practice / parking (practice lot)
   if (q === 'practice') startPracticeLot('drive'); else if (q === 'parking') startPracticeLot('park', 'a'); }
 if ((new URLSearchParams(location.search).get('course') || '').toLowerCase() === 'narrow') startNarrowStreets();   // NARROW: ?course=narrow
+if ((new URLSearchParams(location.search).get('course') || '').toLowerCase() === 'garage') startGarage(new URLSearchParams(location.search).get('level'));   // GARAGE: ?course=garage (&level=learner|standard|roadtest)
 if ((new URLSearchParams(location.search).get('course') || '').toLowerCase() === 'challenge') CH.open();   // build challenge: ?course=challenge
 { const u = new URLSearchParams(location.search); if ((u.get('course') || '').toLowerCase() === 'parallel') startParallel((u.get('level') || '').toLowerCase(), (u.get('round') || '').toLowerCase()); }   // PARA: ?course=parallel[&level=learner|standard|roadtest][&round=big|tight|left|uphill|downhill]
 window.ROAD = { gapTooSmall, lotCar, get WALK() { return WALK; }, PARKED, LOT, B, checkMirror, shift, get keyClutch() { return keyClutch; }, set keyClutch(v) { keyClutch = v; }, P, get AI() { return AI; }, get PEDS() { return PEDS; }, NODES, act, buildPath, blockReason, LINE, CAR_HALF, start: () => start(),
@@ -4479,7 +4497,7 @@ window.ROAD = { gapTooSmall, lotCar, get WALK() { return WALK; }, PARKED, LOT, B
   get now() { return now; }, get SCENARIO() { return SCENARIO; }, get STOPS_TO_FINISH() { return planTotal(); }, testFail: (t, w) => fail(t, w), get HOME() { return { x: homeX(), z: B, a: HOME_A, b: HOME_B }; }, makePlan, onRoad, reset,
   mistake, putBack, openList, closeList, finish, get MISTAKES() { return MISTAKES; }, get SAFE() { return SAFE; }, checkRules, stepIntersections, stepLot, set ROAD_NIGHT(v) { setNight(v); },
   playerSees, steerGain, get spawnLog() { return spawnLog; }, set spawnLog(v) { spawnLog = v; }, nodeAt, stepLotTraffic, beamCars, get carGeom() { const z = CARS[carCfg.size] || CARS.medium; return { wb: z.wb, rb: z.half - z.rearOH, half: z.half }; }, get highOn() { return highOn; }, _headlight: headlight, _scene: scene, _THREE: THREE, _rig: rig, carMesh, rrPose, MAT, get camera() { return camera; }, get keyBrake() { return keyBrake; },
-  get AREA() { return SCENARIO === 'country' || P.x > 3000 ? 'c' : PRACTICE.active ? 'p' : PARA.active ? 'pp' : NARROW.active || NARROW.inBox(P.x, P.z) ? 'n' : 't'; },   /* build 18: which world you are in (ghosts.js shows only classmates in the same one) */
+  get AREA() { return SCENARIO === 'country' || P.x > 3000 ? 'c' : PRACTICE.active ? 'p' : PARA.active ? 'pp' : GARAGE.active ? 'g' : NARROW.active || NARROW.inBox(P.x, P.z) ? 'n' : 't'; },   /* build 18: which world you are in (ghosts.js shows only classmates in the same one) */
   findNext, RB_NODES, get rbLeft() { return P.rbLeft || []; }, CURB_START, BELT_COUNTS, spawnCurbBike: () => curbBike(true) };   /* build curb */   // for testing (P7b: RB_NODES, rbLeft = roundabouts the plan still has to visit)
 // Build 26: MP: what the multiplayer page (road-ready-multi/mpsim.js) may use. Not set in single player.
 if (MPH) MPH.sim = {

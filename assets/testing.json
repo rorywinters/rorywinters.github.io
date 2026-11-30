@@ -1,5 +1,19 @@
 [
   {
+    "id": "rr-garage-v1",
+    "date": "Nov 30",
+    "title": "NEW: Road Ready build 37 — Parking garage",
+    "url": "/driving/road-ready/?course=garage",
+    "note": "Take a ticket (T or button), up the ramps (keep right, 10 km/h), park on the GPS level, back out, down, pay. Check: headlights inside are only a tip; mirrors are decorative."
+  },
+  {
+    "id": "mlab-area-volume-v14",
+    "date": "Nov 30",
+    "title": "Area & volume V14 — no single cube on top",
+    "url": "/measurement/area-volume/",
+    "note": "Level 10++ Combined: pieces on top are boxes (all sides different). Cubes only come in pairs (stereo with two speakers, two dice on a gift box), at most one per round, in about 60% of rounds."
+  },
+  {
     "id": "rr-moto-m1",
     "date": "Nov 30",
     "title": "DRAFT: Road Ready Motorcycle (M1) — try it",
