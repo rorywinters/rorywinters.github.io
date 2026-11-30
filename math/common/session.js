@@ -75,7 +75,7 @@ function roundDone(items, summaryEl) {
     items.__mlLogged = true;
     const s = load();
     s.rounds.push({ tool: toolName(), score: items.reduce((a, it) => a + (it.points || 0), 0), total: items.length,
-      first: items.filter(it => it.points === 1).length, hints: items.filter(it => it.hinted).length, time: Date.now() });
+      first: items.filter(it => it.points === 1).length, hints: items.filter(it => it.hinted).length, time: Date.now(), calc: !!(window.SITE_CALC && window.SITE_CALC.takeUsed()) });   // calculator: noted, not marked down
     save(s); updateTop();
   }
   if (summaryEl && !summaryEl.querySelector('.ml-finish')) {
@@ -89,10 +89,10 @@ function openDialog() {
   closeDialog();
   const s = load(), name = store.get(NAME_KEY) || '';
   const d = document.createElement('div'); d.id = 'mlDlg'; d.dataset.math = '1';
-  const rows = s.rounds.map((r, i) => `<tr><td>${i + 1}</td><td>${esc(r.tool)}</td><td><b>${pts(r.score)} / ${r.total}</b></td><td>${r.first} / ${r.total}</td><td>${r.hints || 0}</td><td>${fmtTime(r.time)}</td></tr>`).join('');
+  const rows = s.rounds.map((r, i) => `<tr><td>${i + 1}</td><td>${esc(r.tool)}</td><td><b>${pts(r.score)} / ${r.total}</b></td><td>${r.first} / ${r.total}</td><td>${r.hints || 0}</td><td>${r.calc ? 'Yes' : '—'}</td><td>${fmtTime(r.time)}</td></tr>`).join('');
   d.innerHTML = `<div class="box" role="dialog" aria-modal="true" aria-labelledby="mlDlgT">
     <h2 id="mlDlgT">My work this session</h2>
-    ${s.rounds.length ? `<table><tr><th>#</th><th>Tool</th><th>Score</th><th>Right first try</th><th>Hints</th><th>Finished</th></tr>${rows}</table>`
+    ${s.rounds.length ? `<table><tr><th>#</th><th>Tool</th><th>Score</th><th>Right first try</th><th>Hints</th><th>Calculator</th><th>Finished</th></tr>${rows}</table>`
       : `<p>No rounds finished yet. Finish a Test round of 10 questions and it will show up here.</p>`}
     <p class="note">Saved in this browser only. It starts fresh after 8 hours, or when you start a new session.</p>
     <label for="mlName"><b>Your name</b> (goes on the certificate)</label><br>
@@ -127,7 +127,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 
 // ---------- certificate picture ----------
 function makePNG(name, s, out) {
-  const W = 1600, rowH = 52, n = s.rounds.length, H = 670 + n * rowH;
+  const W = 1600, rowH = 52, n = s.rounds.length, H = 710 + n * rowH;
   const c = document.createElement('canvas'); c.width = W; c.height = H;
   const g = c.getContext('2d'), F = 'Arial, Helvetica, sans-serif';
   // background and border
@@ -149,9 +149,9 @@ function makePNG(name, s, out) {
   const start = s.rounds.length ? s.rounds[0].time : s.start, end = s.rounds.length ? s.rounds[n - 1].time : Date.now();
   g.fillText(`${fmtDate(end)} · ${fmtTime(start)} to ${fmtTime(end)}`, W / 2, 362);
   // table
-  const cols = [110, 200, 1040, 1200, 1420], y0 = 420;
+  const cols = [110, 200, 960, 1110, 1240, 1360], y0 = 420;
   g.textAlign = 'left'; g.font = `bold 26px ${F}`; g.fillStyle = '#115e59';
-  ['#', 'Tool', 'Score', 'Right first try', 'Hints'].forEach((h, i) => g.fillText(h, cols[i], y0));
+  ['#', 'Tool', 'Score', 'First try', 'Hints', 'Calculator'].forEach((h, i) => g.fillText(h, cols[i], y0));
   g.strokeStyle = '#0f766e'; g.lineWidth = 2; g.beginPath(); g.moveTo(100, y0 + 14); g.lineTo(W - 100, y0 + 14); g.stroke();
   g.font = `26px ${F}`;
   let tot = 0, totMax = 0, totFirst = 0, clean = s.rounds.filter(r => !r.hints).length;
@@ -163,6 +163,7 @@ function makePNG(name, s, out) {
     g.font = `bold 26px ${F}`; g.fillText(`${pts(r.score)} / ${r.total}`, cols[2], y); g.font = `26px ${F}`;
     g.fillText(`${r.first} / ${r.total}`, cols[3], y);
     g.fillText(String(r.hints || 0), cols[4], y);
+    g.fillText(r.calc ? 'Used' : '\u2014', cols[5], y);
     tot += r.score; totMax += r.total; totFirst += r.first;
   });
   const yS = y0 + 14 + n * rowH + 56;
@@ -170,6 +171,8 @@ function makePNG(name, s, out) {
   g.fillText(`${n} round${n === 1 ? '' : 's'} finished · ${totMax} questions answered · total score ${pts(tot)} / ${totMax}`, W / 2, yS);
   g.fillStyle = '#5a6b78'; g.font = `22px ${F}`;
   g.fillText(`Rounds with no hints: ${clean} of ${n}  ·  Score: 1 point first try, ½ point second try, 0 with a hint.`, W / 2, yS + 40);
+  { const rounds = s.rounds, nc = rounds.filter(r => r.calc).length;   // calculator: allowed, just noted for the teacher
+    g.fillText(nc ? `Calculator used in ${nc} of ${rounds.length} round${rounds.length === 1 ? '' : 's'} shown (marked "Used" above).` : 'No calculator used in the rounds shown.', W / 2, yS + 76); }
   g.fillText('rorywinters.github.io/math · Winters Innovative Solutions', W / 2, H - 96);
   // show + download
   c.toBlob(blob => {

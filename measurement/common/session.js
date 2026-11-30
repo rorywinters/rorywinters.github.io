@@ -84,7 +84,7 @@ function roundDone(items, summaryEl) {
     items.__mlLogged = true;
     const s = load();
     s.rounds.push({ tool: roundName(), test: /test/i.test(window.MLabRoundTag || ''), score: items.reduce((a, it) => a + (it.points || 0), 0), total: items.length,
-      first: items.filter(it => it.points === 1).length, hints: items.filter(it => it.hinted || it.shown).length, time: Date.now() });
+      first: items.filter(it => it.points === 1).length, hints: items.filter(it => it.hinted || it.shown).length, time: Date.now(), calc: !!(window.SITE_CALC && window.SITE_CALC.takeUsed()) });   // calculator: noted, not marked down
     save(s); updateTop();
   }
   if (summaryEl && !summaryEl.querySelector('.ml-finish')) {
@@ -98,10 +98,10 @@ function openDialog() {
   closeDialog();
   const s = load(), name = store.get(NAME_KEY) || '';
   const d = document.createElement('div'); d.id = 'mlDlg';
-  const rows = s.rounds.map((r, i) => `<tr><td>${i + 1}</td><td>${esc(r.tool)}</td><td><b>${pts(r.score)} / ${r.total}</b></td><td>${r.first} / ${r.total}</td><td>${r.hints || 0}</td><td>${fmtTime(r.time)}</td></tr>`).join('');
+  const rows = s.rounds.map((r, i) => `<tr><td>${i + 1}</td><td>${esc(r.tool)}</td><td><b>${pts(r.score)} / ${r.total}</b></td><td>${r.first} / ${r.total}</td><td>${r.hints || 0}</td><td>${r.calc ? 'Yes' : '—'}</td><td>${fmtTime(r.time)}</td></tr>`).join('');
   d.innerHTML = `<div class="box" role="dialog" aria-modal="true" aria-labelledby="mlDlgT">
     <h2 id="mlDlgT">My work this session</h2>
-    ${s.rounds.length ? `<table><tr><th>#</th><th>Tool</th><th>Score</th><th>Right first try</th><th>Hints</th><th>Finished</th></tr>${rows}</table>`
+    ${s.rounds.length ? `<table><tr><th>#</th><th>Tool</th><th>Score</th><th>Right first try</th><th>Hints</th><th>Calculator</th><th>Finished</th></tr>${rows}</table>`
       : `<p>No rounds finished yet. Finish a round of 10 objects and it will show up here.</p>`}
     <p class="note">Saved in this browser only. It starts fresh after 8 hours, or when you start a new session.</p>
     <label for="mlName"><b>Your name</b> (goes on the certificate)</label><br>
@@ -142,7 +142,7 @@ function makePNG(name, s, out, incl = true) {
   const all = s.rounds.map((r, i) => Object.assign({ num: i + 1 }, r));
   const hinted = all.filter(r => r.hints).length, rounds = incl ? all : all.filter(r => !r.hints);
   if (!rounds.length) { out.innerHTML = '<p class="note" style="color:#a2421a"><b>Every round so far used hints.</b> Tick "Include rounds where I used hints", or finish a round with no hints first.</p>'; return; }
-  const W = 1600, rowH = 52, n = rounds.length, H = 690 + n * rowH;
+  const W = 1600, rowH = 52, n = rounds.length, H = 730 + n * rowH;
   const c = document.createElement('canvas'); c.width = W; c.height = H;
   const g = c.getContext('2d'), F = 'Arial, Helvetica, sans-serif';
   // background and border
@@ -162,9 +162,9 @@ function makePNG(name, s, out, incl = true) {
   const start = rounds[0].time, end = rounds[n - 1].time;
   g.fillText(`${fmtDate(end)} · ${fmtTime(start)} to ${fmtTime(end)}`, W / 2, 362);
   // table
-  const cols = [110, 200, 900, 1110, 1360], y0 = 420;
+  const cols = [110, 200, 860, 1040, 1200, 1340], y0 = 420;
   g.textAlign = 'left'; g.font = `bold 26px ${F}`; g.fillStyle = '#3b2d7a';
-  ['#', 'Tool', 'Score', 'Right first try', 'Hints'].forEach((h, i) => g.fillText(h, cols[i], y0));
+  ['#', 'Tool', 'Score', 'First try', 'Hints', 'Calculator'].forEach((h, i) => g.fillText(h, cols[i], y0));
   g.strokeStyle = '#5b4b9a'; g.lineWidth = 2; g.beginPath(); g.moveTo(100, y0 + 14); g.lineTo(W - 100, y0 + 14); g.stroke();
   g.font = `26px ${F}`;
   let tot = 0, totMax = 0, totFirst = 0, clean = all.length - hinted;
@@ -176,6 +176,7 @@ function makePNG(name, s, out, incl = true) {
     g.font = `bold 26px ${F}`; g.fillText(`${pts(r.score)} / ${r.total}`, cols[2], y); g.font = `26px ${F}`;
     g.fillText(`${r.first} / ${r.total}`, cols[3], y);
     g.fillText(String(r.hints || 0), cols[4], y);
+    g.fillText(r.calc ? 'Used' : '\u2014', cols[5], y);
     tot += r.score; totMax += r.total; totFirst += r.first;
   });
   const yS = y0 + 14 + n * rowH + 56;
@@ -190,6 +191,8 @@ function makePNG(name, s, out, incl = true) {
   g.fillStyle = incl ? '#1f4f8a' : '#8a3d06'; g.fillText(choice, W / 2, yS + 46);
   g.fillStyle = '#5a6b78'; g.font = `22px ${F}`;
   g.fillText(`Rounds with no hints: ${clean} of ${all.length} this session  ·  Score: 1 point first try, ½ point second try, 0 with a hint or Show reading.`, W / 2, yS + 92);
+  { const nc = rounds.filter(r => r.calc).length;   // calculator: allowed, just noted for the teacher
+    g.fillText(nc ? `Calculator used in ${nc} of ${rounds.length} round${rounds.length === 1 ? '' : 's'} shown (marked "Used" above).` : 'No calculator used in the rounds shown.', W / 2, yS + 128); }
   g.fillText('rorywinters.github.io/measurement · Winters Innovative Solutions', W / 2, H - 70);
   // show + download
   c.toBlob(blob => {

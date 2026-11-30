@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- MEASUREMENT LAB - AREA & VOLUME CONVERSIONS - V5 (test version for Rory) -->
+<!-- MEASUREMENT LAB - AREA & VOLUME CONVERSIONS - V6 (test version for Rory) -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<title>Measurement Lab — Area &amp; volume conversions (V5)</title>
+<title>Measurement Lab — Area &amp; volume conversions (V6)</title>
 <link rel="stylesheet" href="../common/lab.css?v=9">
 <style>
 .pic{background:linear-gradient(#fbfdff,#e7eff5);border:1px solid var(--line);border-radius:10px;padding:6px}
@@ -66,14 +66,14 @@
     </details>
   </div>
 </main>
-<footer>V5 · Test version. Level 10: lengths. Level 10+: area of a rectangle. Level 10++: volume of a box. Whole centimetres under 10. Manitoba Grade 10 Introduction to Applied and Pre-Calculus Mathematics, 10I.M.2 and 10I.M.3.</footer>
+<footer>V6 · Test version. Level 10: lengths. Level 10+: area of a rectangle. Level 10++: volume of a box. Whole centimetres under 10. Manitoba Grade 10 Introduction to Applied and Pre-Calculus Mathematics, 10I.M.2 and 10I.M.3.</footer>
 <script src="../common/levels.js?v=6"></script>
-<script src="../common/session.js?v=6"></script>
+<script src="../common/session.js?v=7"></script>
 <script src="../common/testmode.js?v=2"></script>
 <script src="../common/results.js?v=2"></script>
 <script>
 // ==========================================================
-//  MEASUREMENT LAB - AREA & VOLUME CONVERSIONS - V5
+//  MEASUREMENT LAB - AREA & VOLUME CONVERSIONS - V6
 //  Level 1 (10): convert one length, cm -> in.
 //  Level 2 (10+): rectangle, area cm² -> in².  Level 3 (10++): box, volume cm³ -> in³.
 //  All sizes are whole centimetres from 1 to 9.
@@ -144,13 +144,14 @@ function draw(it) {
   // V5: drafting conventions (Rory): thin extension lines that start a small gap off the object and run a little past
   // the dimension line; the dimension line ends in narrow filled arrowheads that touch the extension lines; the size
   // sits in a break in the middle of the dimension line and always reads horizontally (unidirectional).
-  const LC = '#c2410c', TC = '#9a3412', GAP = 4, EXT = 7, OFF = 34, FS = 20;
+  const LC = '#c2410c', TC = '#9a3412', GAP = 4, EXT = 7, OFF = 34, FS = 20, TIPGAP = 3;
   const tw = (t) => t.length * FS * 0.56 + 12;                       // width of the break for the text
   const ext = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${LC}" stroke-width="1.3"/>`;
   const txt = (x, y, t) => `<text x="${x}" y="${y + FS * 0.36}" font-size="${FS}" font-weight="700" fill="${TC}" text-anchor="middle">${t}</text>`;
   // a dimension between points P and Q (already moved off the object), with the text in a break at the middle
   const dimLine = (px, py, qx, qy, t) => {
     const L = Math.hypot(qx - px, qy - py), ux = (qx - px) / L, uy = (qy - py) / L, mx = (px + qx) / 2, my = (py + qy) / 2;
+    px += ux * TIPGAP; py += uy * TIPGAP; qx -= ux * TIPGAP; qy -= uy * TIPGAP;   // V6: a small space between the arrow tips and the extension lines (Rory)
     const br = Math.abs(ux) > 0.9 ? tw(t) / 2 : FS * 0.75;            // horizontal text: wide break on a level line, short on an upright one
     const half = Math.min(br, L / 2 - 14);
     if (half < 6) return `<line x1="${px}" y1="${py}" x2="${qx}" y2="${qy}" stroke="${LC}" stroke-width="1.5" marker-start="url(#a)" marker-end="url(#a)"/>` + txt(mx, my - FS, t);
@@ -177,7 +178,7 @@ function draw(it) {
     const ax = x + w, ay = y + hh, bx = x + w + dp, by = y + hh - dp, o = OFF;
     const t3 = d[1] + ' cm', mx = (ax + bx) / 2 + o, my = (ay + by) / 2;   // a short slanted dimension: unbroken line, size beside it
     h += ext(ax + GAP, ay, ax + o + EXT, ay) + ext(bx + GAP, by, bx + o + EXT, by) +
-      `<line x1="${ax + o}" y1="${ay}" x2="${bx + o}" y2="${by}" stroke="${LC}" stroke-width="1.5" marker-start="url(#a)" marker-end="url(#a)"/>` +
+      `<line x1="${ax + o + (bx - ax) / Math.hypot(bx - ax, by - ay) * TIPGAP}" y1="${ay + (by - ay) / Math.hypot(bx - ax, by - ay) * TIPGAP}" x2="${bx + o - (bx - ax) / Math.hypot(bx - ax, by - ay) * TIPGAP}" y2="${by - (by - ay) / Math.hypot(bx - ax, by - ay) * TIPGAP}" stroke="${LC}" stroke-width="1.5" marker-start="url(#a)" marker-end="url(#a)"/>` +
       `<text x="${mx + 14}" y="${my + FS * 0.36}" font-size="${FS}" font-weight="700" fill="${TC}" text-anchor="start">${t3}</text>`;
   }
   g.innerHTML = `<defs><marker id="a" viewBox="0 0 12 6" refX="12" refY="3" markerWidth="12" markerHeight="6" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.6 L12,3 L0,5.4 z" fill="#c2410c"/></marker></defs>
@@ -270,6 +271,6 @@ newRound();
 </script>
 <script>(function(){var s=document.createElement('script');s.src='/assets/tester.js?v=4';document.head.appendChild(s);})();</script>
 <script src="/assets/newversion.js" defer></script>
-<script src="/assets/calc.js" defer></script>
+<script src="/assets/calc.js?v=2" defer></script>
 </body>
 </html>

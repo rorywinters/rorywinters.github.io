@@ -68,7 +68,9 @@
     let r = n2[0]; o2.forEach((o, i) => { r = o === '+' ? r + n2[i + 1] : r - n2[i + 1]; });
     return r;
   }
+  let used = false;
   function press(k) {
+    used = true;
     const isOp = '÷×−+'.includes(k);
     if (k === 'C') { expr = ''; line.textContent = ''; justDone = false; }
     else if (k === '⌫') { expr = justDone ? '' : expr.slice(0, -1); justDone = false; }
@@ -121,5 +123,5 @@
   const pos = (store.get('siteCalcPos') || '').split(',');
   if (pos.length === 2 && pos[0]) Object.assign(box.style, { left: pos[0], top: pos[1], right: 'auto', bottom: 'auto' });
   if (store.get('siteCalcOpen') === '1') setOpen(true);
-  window.SITE_CALC = { press, evaluate, open: setOpen };   // for testing
+  window.SITE_CALC = { press, evaluate, open: setOpen, get used() { return used; }, takeUsed() { const u = used; used = false; return u; } };   // for testing
 })();
