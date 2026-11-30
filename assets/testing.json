@@ -1,5 +1,26 @@
 [
   {
+    "id": "rr-lesson-rb",
+    "date": "Nov 30",
+    "title": "NEW lesson (unlisted): Road Ready — Roundabouts",
+    "url": "/driving/road-ready-roundabouts/",
+    "note": "Check the signalling wording and the 'don't stop inside' / 'missed your exit, go round again' lines (not stated in the MPI handbook)."
+  },
+  {
+    "id": "rr-lesson-lot-back",
+    "date": "Nov 30",
+    "title": "NEW lesson (unlisted): Road Ready — Backing out of a parking spot",
+    "url": "/driving/road-ready-parking-lot-back-out/",
+    "note": "Mirror + shoulder check, keep looking back, stop before the sidewalk."
+  },
+  {
+    "id": "rr-lesson-lot-fwd",
+    "date": "Nov 30",
+    "title": "NEW lesson (unlisted): Road Ready — Pulling forward out of a parking spot",
+    "url": "/driving/road-ready-parking-lot/",
+    "note": "Steps needing the next build are flagged."
+  },
+  {
     "id": "rr-guide",
     "date": "Nov 30",
     "title": "NEW lesson (not listed yet): Road Ready — How to use the simulator",
