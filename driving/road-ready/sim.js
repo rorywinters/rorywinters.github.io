@@ -1,5 +1,10 @@
 // ==========================================================
 //  ROAD READY - PROGRAM 7 (browser driving simulator, Three.js)
+//  build feel (build 33, Rory after trying the country road): small A / D corrections at highway speed with a
+//  gentle road-crown + wind drift; STICKY GAS (the speed hold bleeds off slowly, a brake tap slows then holds);
+//  D / 4th gear can now reach highway speed; loose, under-damped GRAVEL handling with side-slip, a gravel road that
+//  looks like gravel, dust, a clear PAVEMENT ENDS; the country road starts in a HOME yard and ends in the FARM yard.
+//  All marked 'build feel'.
 //  P7b: a SECOND ROUNDABOUT on the west street (same size and rules). Every
 //  planned route goes through at least one roundabout, sometimes both. Fairer
 //  roundabouts: the inner part of each splitter is flat painted hatching (only
@@ -1017,13 +1022,28 @@ const CR = {
   BUMPS: [[190, 160, 1.0], [440, 170, 7], [700, 140, -2], [1070, 150, 1.4], [1340, 150, 6.5], [1600, 120, -1.5], [1840, 150, 1.6]],
   CURVES: [[620, 840, 0.49], [1480, 1720, -0.56]],                 // [s0, s1, total turn in radians, + = left]
   NOPASS: [[290, 585, 'hill'], [585, 860, 'curve'], [1180, 1470, 'hill'], [1470, 1740, 'curve']],
-  APPROACH: [[900, 935, 1]],                                        // field approach (ditch filled in), side +1 = right
+  APPROACH: [[900, 935, 1], [2140, 2160, 1]],                       // field approaches (ditch filled in), side +1 = right (build feel: 2nd = the turn-around past the farm)
+  // build feel (Rory): the drive starts parked in a HOME yard and ends by pulling into the FARM yard.
+  // s = driveway centre, dw = driveway width, yard rectangle s0..s1 along the road and d0..d1 out from the centre line (side +1 = right)
+  HOME: { s: 70, side: 1, dw: 6, s0: 50, s1: 92, d0: 15, d1: 30, park: 23 },
+  FARM: { s: 2010, side: 1, dw: 8, s0: 1995, s1: 2058, d0: 15, d1: 42 },
+  TURN: { s: 2150, side: 1, dw: 16, s0: 2143, s1: 2157, d0: 9, d1: 15 },   // the field approach where the GPS sends you to turn around if you miss the farm driveway
   LIM_P: 80, LIM_G: 60, SIGN60: 925, ENF60: 965,                    // the 60 sign is at 925 m; enforced from 965 m
 };
 const crGravel = (s) => s >= CR.GRAVEL;
 const crEdge = (s) => crGravel(s) ? CR.GRAV_EDGE : CR.PAVE_EDGE;
 const crLane = (s) => crGravel(s) ? CR.LANE_G : CR.LANE_P;
 const crSS = (t) => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
+// build feel: yards. How far (m) is (s, d) from yard Y (its driveway or its yard rectangle)? 0 = inside
+const crRectD = (s, a, sa, sb, aa, ab) => Math.hypot(Math.max(sa - s, 0, s - sb), Math.max(aa - a, 0, a - ab));
+const crFlareW = (Y, a) => Y.dw / 2 + 6 * crSS(1 - (a - 4) / 10);   // half-width of a driveway: flared (12 m wider) where it meets the road, room to swing in
+function crYardDist(Y, s, d) {
+  const a = d * Y.side, hw = crFlareW(Y, Math.max(0, a));
+  return Math.min(crRectD(s, a, Y.s - hw, Y.s + hw, 0, Y.d0 + 1), crRectD(s, a, Y.s0, Y.s1, Y.d0, Y.d1));
+}
+const crYards = () => [CR.HOME, CR.FARM, CR.TURN];
+const crInYard = (s, d, give = 0) => crYards().some(Y => crYardDist(Y, s, d) <= give);
+function crYardW(s, d) { let w = 0; for (const Y of crYards()) w = Math.max(w, 1 - crSS(crYardDist(Y, s, d) / 5)); return w; }   // 1 inside, 0 five metres away
 function crH(s) {                       // height of the road at s
   let y = 0;
   for (const [c, w, h] of CR.BUMPS) { const u = (s - c) / w; if (u > -1 && u < 1) { const k = Math.cos(Math.PI * u / 2); y += h * k * k; } }
@@ -1099,11 +1119,13 @@ function crCross(s, d) {                // height across the road: shoulder, dit
     const g = Math.max(0, Math.min(1, (a - 14) / 30));
     y += g * (1.3 * Math.sin(s / 41 + d / 27) + 0.9 * Math.sin(d / 53 - s / 77));
   }
+  const yw = crYardW(s, d);                      // build feel: driveways and yards are flat (ditch filled in)
+  if (yw > 0) y = y * (1 - yw) - 0.04 * (Math.min(a, CR.SHOULDER) - e) * yw;
   return y;
 }
 const crSurf = (s, d) => crH(s) + crCross(s, d);
 function crY(x, z) { const q = crProj(x, z); return crSurf(q.s, q.d); }
-function crOnRoad(x, z) { const q = crProj(x, z); return q.s > CR.SMIN + 5 && q.s < CR.SMAX - 5 && Math.abs(q.d) < 12; }   // the country rules (crRules) catch the shoulder first
+function crOnRoad(x, z) { const q = crProj(x, z); return (q.s > CR.SMIN + 5 && q.s < CR.SMAX - 5 && Math.abs(q.d) < 12) || crInYard(q.s, q.d, 1.5); }   // build feel: + the yards   // the country rules (crRules) catch the shoulder first
 function crSight(s, eye = 1.1, obj = 0.7, max = 300) {   // how far ahead along the road a driver at s can see something obj m tall (hills only)
   const y0 = crH(s) + eye; let maxA = -1e9;
   for (let t = 4; t <= max; t += 4) {
@@ -1143,28 +1165,78 @@ function crStrip(s0, s1, step, ds, yfn, colfn, uvfn) {   // a grid that follows 
 }
 const CR_FIELDS = [0xc9b26b, 0xd9cf3c, 0x6f9a3e, 0x5f8f45, 0x7a6248, 0xb7a160, 0x86a64a];   // wheat, canola, green crop, pasture, fallow, stubble, hay
 const crFieldOf = (s, side) => CR_FIELDS[Math.abs(Math.floor((s + (side > 0 ? 90 : 0)) / 260) * 3 + (side > 0 ? 4 : 0)) % CR_FIELDS.length];
-const CR_TCOL = { gravel: crColor(0x9c8b6e), ditch: crColor(0x5d8c45), verge: crColor(0x6c9a4c) };
+const CR_TCOL = { lawn: crColor(0x5b9a3a), gravel: crColor(0x9c8b6e), ditch: crColor(0x5d8c45), verge: crColor(0x6c9a4c) };
 function crTerrainCol(s, d) {
   const a = Math.abs(d);
   if (a <= CR.SHOULDER + 0.01) return CR_TCOL.gravel;
+  if (crYardW(s, d) > 0.4) return CR_TCOL.lawn;                       // build feel: mowed lawn round the yards
   if (a < 14) return a < 7 ? CR_TCOL.verge : CR_TCOL.ditch;
   if (s > 1750 && s < 1960 && d < 0) return crColor(0x5f8f45);        // the cow pasture
   const c = crColor(crFieldOf(s, Math.sign(d))), k = 0.93 + 0.07 * Math.sin(s * 0.13 + d * 0.21);
   return new THREE.Color(c.r * k, c.g * k, c.b * k);
 }
-const CR_DT = [-230, -160, -110, -75, -50, -34, -24, -17, -14, -11.2, -9.5, -8, -6.5, -5, -4.2, -3.7, 3.7, 4.2, 5, 6.5, 8, 9.5, 11.2, 14, 17, 24, 34, 50, 75, 110, 160, 230];
+const CR_DT = [-230, -160, -110, -75, -50, -44, -40, -34, -29, -24, -17, -14, -11.2, -9.5, -8, -6.5, -5, -4.2, -3.7, 3.7, 4.2, 5, 6.5, 8, 9.5, 11.2, 14, 17, 24, 29, 34, 40, 44, 50, 75, 110, 160, 230];   // build feel: more columns where the yards are
 CRG.add(new THREE.Mesh(crStrip(CR.SMIN, CR.SMAX, 4, CR_DT, crSurf, crTerrainCol), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, side: THREE.DoubleSide })));   // double: the mirrors flip faces
 // paved road and gravel road
-const CR_GRAVEL_TEX = canvasTex(256, 256, (g, w, h) => {
-  g.fillStyle = '#9b8a6d'; g.fillRect(0, 0, w, h);
-  for (const u of [0.167, 0.357, 0.643, 0.833]) { g.fillStyle = 'rgba(95,82,62,0.45)'; g.fillRect(u * w - 9, 0, 18, h); }   // wheel tracks
-  g.fillStyle = 'rgba(190,175,145,0.5)'; g.fillRect(w / 2 - 10, 0, 20, h);                                                 // loose gravel in the middle
-  for (let k = 0; k < 2600; k++) { const v = 90 + Math.floor(Math.random() * 120); g.fillStyle = 'rgb(' + v + ',' + Math.floor(v * 0.9) + ',' + Math.floor(v * 0.72) + ')'; g.fillRect(Math.random() * w, Math.random() * h, 2, 2); }
-});
-CR_GRAVEL_TEX.wrapS = CR_GRAVEL_TEX.wrapT = THREE.RepeatWrapping; CR_GRAVEL_TEX.anisotropy = 4;
+// build feel (Rory: "it's not gravel"): a lighter tan-grey road of loose stones. Packed, darker wheel tracks
+// (two per lane), loose ridges of stones in the middle and at the edges, stones of three sizes with shadows.
+function crGravelDraw(g, w, h, tracks) {
+  g.fillStyle = '#b3a68c'; g.fillRect(0, 0, w, h);
+  const R = (a, b) => a + Math.random() * (b - a);
+  for (let k = 0; k < 9000; k++) { const v = R(120, 200); g.fillStyle = 'rgba(' + Math.round(v) + ',' + Math.round(v * 0.94) + ',' + Math.round(v * 0.82) + ',0.55)'; g.fillRect(R(0, w), R(0, h), 2, 2); }   // grit
+  for (const u of tracks) {                         // packed wheel tracks: darker and smoother
+    const gr = g.createLinearGradient(u * w - 22, 0, u * w + 22, 0);
+    gr.addColorStop(0, 'rgba(110,98,80,0)'); gr.addColorStop(0.5, 'rgba(110,98,80,0.55)'); gr.addColorStop(1, 'rgba(110,98,80,0)');
+    g.fillStyle = gr; g.fillRect(u * w - 22, 0, 44, h);
+  }
+  const ridge = (u, n) => {                         // loose stones piled up between the tracks
+    for (let k = 0; k < n; k++) {
+      const x = u * w + (Math.random() + Math.random() - 1) * 26, y = R(0, h), r = R(1.5, 4.5), v = R(135, 235);
+      g.fillStyle = 'rgba(60,52,42,0.55)'; g.beginPath(); g.ellipse(x + 1.2, y + 1.4, r, r * 0.8, 0, 0, 7); g.fill();
+      g.fillStyle = 'rgb(' + Math.round(v) + ',' + Math.round(v * R(0.9, 0.98)) + ',' + Math.round(v * R(0.78, 0.92)) + ')'; g.beginPath(); g.ellipse(x, y, r, r * 0.8, R(0, 3), 0, 7); g.fill();
+    }
+  };
+  for (const u of tracks.length === 4 ? [0.5, 0.03, 0.97] : [0.5]) ridge(u, 700);
+  for (let k = 0; k < 2600; k++) {                 // stones everywhere (fewer in the tracks)
+    const x = R(0, w), y = R(0, h);
+    if (tracks.some(u => Math.abs(x / w - u) < 0.035) && Math.random() < 0.75) continue;
+    const r = Math.random() < 0.85 ? R(1, 2.5) : R(2.5, 5), v = R(100, 235);
+    g.fillStyle = 'rgba(55,48,40,0.5)'; g.fillRect(x + 1, y + 1, r * 1.6, r * 1.3);
+    g.fillStyle = 'rgb(' + Math.round(v) + ',' + Math.round(v * R(0.88, 0.98)) + ',' + Math.round(v * R(0.75, 0.92)) + ')'; g.fillRect(x, y, r * 1.6, r * 1.3);
+  }
+}
+const CR_GRAVEL_TEX = canvasTex(512, 512, (g, w, h) => crGravelDraw(g, w, h, [0.173, 0.351, 0.649, 0.827]));
+CR_GRAVEL_TEX.wrapS = CR_GRAVEL_TEX.wrapT = THREE.RepeatWrapping; CR_GRAVEL_TEX.anisotropy = 8;
+const CR_YARD_TEX = canvasTex(256, 256, (g, w, h) => crGravelDraw(g, w, h, [0.3, 0.7]));      // driveways and yards
+CR_YARD_TEX.wrapS = CR_YARD_TEX.wrapT = THREE.RepeatWrapping; CR_YARD_TEX.anisotropy = 8;
 CRG.add(new THREE.Mesh(crStrip(CR.SMIN, CR.GRAVEL, 2, [-3.75, 0, 3.75], (s) => crH(s) + 0.03), M(0x46484c, { roughness: 0.9 })));
 CRG.add(new THREE.Mesh(crStrip(CR.GRAVEL, CR.SMAX, 2, [-4.2, -2.1, 0, 2.1, 4.2], (s) => crH(s) + 0.03, null, (s, d) => [(d + 4.2) / 8.4, s / 8]),
-  new THREE.MeshStandardMaterial({ map: CR_GRAVEL_TEX, roughness: 1, side: THREE.DoubleSide })));
+  new THREE.MeshStandardMaterial({ map: CR_GRAVEL_TEX, bumpMap: CR_GRAVEL_TEX, bumpScale: 1.5, roughness: 1, side: THREE.DoubleSide })));
+// build feel: PAVEMENT ENDS you can see: the asphalt ends in a broken, patched edge with a dark lip
+{
+  const bits = [crStrip(CR.GRAVEL - 0.4, CR.GRAVEL + 0.1, 0.5, [-3.75, 3.75], (s) => crH(s) + 0.045)];
+  for (let d = -3.6; d < 3.6; d += 0.6) { const L = 0.4 + Math.abs(Math.sin(d * 7.3)) * 2.2; bits.push(crStrip(CR.GRAVEL, CR.GRAVEL + L, L, [d, d + 0.45 + Math.abs(Math.sin(d * 3.1)) * 0.3], (s) => crH(s) + 0.04)); }
+  CRG.add(new THREE.Mesh(p7fMerge(bits), M(0x2f3134, { roughness: 0.95, side: THREE.DoubleSide })));
+}
+// build feel: driveways and yard pads (gravel), home at the start and the farm at the end
+{
+  const ym = new THREE.MeshStandardMaterial({ map: CR_YARD_TEX, roughness: 1, side: THREE.DoubleSide });
+  for (const Y of crYards()) {
+    const e = crEdge(Y.s), ds = [], dy = [];
+    for (let a = e - 0.2; a < Y.d0 + 1.5; a += 1.5) ds.push(a * Y.side);
+    ds.push((Y.d0 + 1.5) * Y.side);
+    for (let a = Y.d0; a < Y.d1; a += 2.5) dy.push(a * Y.side);
+    dy.push(Y.d1 * Y.side);
+    const yf = (s, d) => crSurf(s, d) + 0.04, uvf = (s, d) => [d / 6, s / 6];
+    {                                            // the driveway, flared where it meets the road
+      const pos = [], uv = [], idx = [], n = 12;
+      ds.forEach((d, r) => { const hw = crFlareW(Y, Math.abs(d)); for (let k = 0; k <= n; k++) { const ss = Y.s - hw + 2 * hw * k / n, [x, z] = crPoint(ss, d); pos.push(x, yf(ss, d), z); uv.push(...uvf(ss, d)); if (r && k < n) { const a0 = (r - 1) * (n + 1) + k, b0 = r * (n + 1) + k; idx.push(a0, b0, a0 + 1, a0 + 1, b0, b0 + 1); } } });
+      const gg = new THREE.BufferGeometry(); gg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); gg.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); gg.setIndex(idx); gg.computeVertexNormals();
+      CRG.add(new THREE.Mesh(gg, ym));
+    }
+    CRG.add(new THREE.Mesh(crStrip(Y.s0, Y.s1, 2, dy, yf, null, uvf), ym));
+  }
+}
 // lines: white edges, yellow centre (solid in the no-passing zones, dashed where you may pass)
 {
   const parts = { w: [], y: [] };
@@ -1177,13 +1249,13 @@ CRG.add(new THREE.Mesh(crStrip(CR.GRAVEL, CR.SMAX, 2, [-4.2, -2.1, 0, 2.1, 4.2],
   CRG.add(new THREE.Mesh(p7fMerge(parts.w), MAT.white), new THREE.Mesh(p7fMerge(parts.y), MAT.yellow));
 }
 // fences, power poles, farms, bales, trees: geometry by material, merged at the end
-const CRB = { post: [], pole: [], house: [], house2: [], roof: [], barn: [], bin: [], trunk: [], leaf: [], bale: [], cowW: [], cowB: [] };
+const CRB = { garage: [], door: [], post: [], pole: [], house: [], house2: [], roof: [], barn: [], bin: [], trunk: [], leaf: [], bale: [], cowW: [], cowB: [] };
 const crPut = (key, geo, s, d, yaw = 0, sink = 0) => {        // geo built round its own origin (base at y = 0), facing +z
   const [x, z, h] = crPoint(s, d);
   geo.rotateY(h + yaw); geo.translate(x, crSurf(s, d) - sink, z); CRB[key].push(geo);
 };
 const CR_WIRES = [];
-const CR_NOFENCE = [[-1, 1140, 1180], [1, 895, 940], [1, 1990, 2090], [-1, 1835, 1850]];   // gaps: farm lanes, the field approach, the pasture gate (open: the cow got out)
+const CR_NOFENCE = [[-1, 1140, 1180], [1, 895, 940], [1, 1990, 2090], [-1, 1835, 1850], [1, 45, 97], [1, 2135, 2165]];   // build feel: + the home yard and the turn-around   // gaps: farm lanes, the field approach, the pasture gate (open: the cow got out)
 for (const side of [-1, 1]) {
   let prev = null;
   for (let s = CR.SMIN + 4; s < CR.SMAX - 4; s += 5) {
@@ -1231,6 +1303,14 @@ for (let s = 1100; s <= 1230; s += 7) crTree(s, -105 + Math.sin(s) * 2, 1 + 0.2 
 crHouse(2035, 48, 0, 9, 12, 3.4, 'house2'); crHouse(2070, 70, Math.PI / 2, 10, 16, 5.5, 'barn');
 crBin(2005, 62, 3.4, 7); crBin(2000, 72, 3.4, 7); crBin(1995, 82, 3.8, 8);
 for (let s = 1980; s <= 2110; s += 7) crTree(s, 100 + Math.sin(s) * 2, 1.1);
+// build feel: HOME (the start): a house and a garage beside the driveway; the FARM gets a garage too
+function crGarage(s, d, side, w = 7, l = 6.5) {
+  crHouse(s, d, side > 0 ? 0 : Math.PI, w, l, 2.8, 'garage');
+  crPut('door', new THREE.BoxGeometry(0.08, 2.2, l * 0.55).translate(w / 2 + 0.04, 1.1, 0), s, d, side > 0 ? 0 : Math.PI);   // door faces the road
+}
+crHouse(CR.HOME.s + 12, 34, 0, 8, 11, 3.2, 'house'); crGarage(CR.HOME.s - 10, 33.5, 1);
+for (let s = 40; s <= 105; s += 7) crTree(s, 46 + Math.sin(s) * 2, 0.9);
+crGarage(2020, 46, 1);
 // shelterbelts and a few trees along the fields
 for (let s = 120; s <= 380; s += 8) crTree(s, -60 + Math.sin(s * 0.7) * 3, 0.9 + 0.2 * Math.sin(s));
 for (let s = 1300; s <= 1520; s += 8) crTree(s, 70 + Math.sin(s * 0.5) * 3, 1);
@@ -1246,7 +1326,7 @@ function crCowGeo(key, w) {            // simple cow shape, facing +z (white par
 }
 for (let k = 0; k < 6; k++) { const s = 1770 + k * 30 + (k % 2) * 9, d = -30 - (k * 17) % 45, yaw = k * 1.3; crPut('cowW', crCowGeo('cowW', 1), s, d, yaw); crPut('cowB', crCowGeo('cowB', 1), s, d, yaw); }
 {
-  const CRM = { post: M(0x7a6650), pole: M(0x6d5a45), house: M(0xe8e2d0), house2: M(0xc9d6e0), roof: M(0x4a4f57), barn: M(0xa33224),
+  const CRM = { garage: M(0xd9d2c0), door: M(0x6b6f75, { roughness: 0.6 }), post: M(0x7a6650), pole: M(0x6d5a45), house: M(0xe8e2d0), house2: M(0xc9d6e0), roof: M(0x4a4f57), barn: M(0xa33224),
     bin: M(0xb9bec4, { roughness: 0.45, metalness: 0.6 }), trunk: MAT.trunk, leaf: M(0x2f5f2c), bale: M(0xc9ae62), cowW: M(0xf2f0ea), cowB: M(0x1b1b1b) };
   for (const k in CRB) if (CRB[k].length) CRG.add(new THREE.Mesh(p7fMerge(CRB[k]), CRM[k]));
 }
@@ -1307,11 +1387,12 @@ crSign(250, CR_SIGN.hill, 0.95, 0.95, CR_PLATE.sight, [0.95, 0.3]);
 crSign(292, CR_SIGN.noPass, 0.7, 0.93);
 crSign(540, CR_SIGN.curveL, 0.95, 0.95);
 crSign(830, CR_SIGN.paveEnds, 0.95, 0.95);
+crSign(CR.GRAVEL - 12, CR_SIGN.paveEnds, 1.2, 1.2);              // build feel: a second, bigger one right at the end of the pavement
 crSign(CR.SIGN60, CR_SIGN.max60, 0.75, 1.0, CR_PLATE.gravel, [0.75, 0.24]);
 crSign(1160 - 30, CR_SIGN.hill, 0.95, 0.95, CR_PLATE.sight, [0.95, 0.3]);
 crSign(1400, CR_SIGN.curveR, 0.95, 0.95);
 crSign(1745, CR_SIGN.cattle, 0.95, 0.95);
-crSign(CR.L, CR_SIGN.farm, 2.0, 0.84, null, null, 6.2);
+crSign(CR.FARM.s - 22, CR_SIGN.farm, 2.0, 0.84, null, null, 6.2);   // build feel: clear of the farm driveway
 
 // ---- vehicles and animals ----
 const CR_SMV = new THREE.MeshBasicMaterial({ map: canvasTex(128, 112, (g, w, h) => {
@@ -1380,7 +1461,29 @@ const CR_KIND = {                       // len: metres; hw: half width; vp / vg:
   semi: { len: 16, hw: 1.25, vp: 20.5, vg: 14, name: 'semi truck' }, grain: { len: 9, hw: 1.22, vp: 20, vg: 14, name: 'grain truck' },
   tractor: { len: 3.8, hw: 1.25, vp: 7, vg: 7, name: 'tractor' },
 };
-const CRK = { ps: 0, pd: 0, veh: [], ani: [], spawnT: 0, behindT: 0, flags: {}, spT: 0, wrongT: 0, lineT: 0, hits: 0, msgs: {}, tgT: 0 };
+const CRK = { ps: 0, pd: 0, veh: [], ani: [], spawnT: 0, behindT: 0, flags: {}, spT: 0, wrongT: 0, lineT: 0, hits: 0, msgs: {}, tgT: 0,
+  home: 'out', lkL: false, lkR: false, relT: -1, farm: '', missed: false, fwd: 1 };   // build feel: home yard -> road -> farm yard
+// build feel: DUST behind vehicles on the gravel (a small pool of soft sprites; you also see your own in the mirrors)
+const CR_DUST = { list: [], i: 0, mat: null };
+{
+  const tex = canvasTex(64, 64, (g, w) => { const gr = g.createRadialGradient(w / 2, w / 2, 2, w / 2, w / 2, w / 2); gr.addColorStop(0, 'rgba(214,200,170,0.9)'); gr.addColorStop(1, 'rgba(214,200,170,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, w); });
+  for (let k = 0; k < 40; k++) {
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, opacity: 0 }));
+    sp.visible = false; sp.userData = { t: 9, life: 2.6, a0: 0 }; CRG.add(sp); CR_DUST.list.push(sp);
+  }
+}
+function crDust(x, z, s, d, v) {          // one puff behind something moving v m/s on gravel
+  const sp = CR_DUST.list[CR_DUST.i++ % CR_DUST.list.length];
+  sp.position.set(x + (Math.random() - 0.5) * 0.8, crSurf(s, d) + 0.6, z + (Math.random() - 0.5) * 0.8);
+  sp.userData.t = 0; sp.userData.a0 = Math.min(0.6, 0.2 + v / 35); sp.visible = true; sp.scale.setScalar(1.2);
+}
+function crDustStep(dt) {
+  for (const sp of CR_DUST.list) {
+    const u = sp.userData; if (!sp.visible) continue;
+    u.t += dt; if (u.t > u.life) { sp.visible = false; continue; }
+    const k = u.t / u.life; sp.scale.setScalar(1.5 + 6 * k); sp.position.y += 0.35 * dt; sp.material.opacity = u.a0 * (1 - k) * (1 - k);
+  }
+}
 function crAddVeh(kind, s, dir, v) {
   const K = CR_KIND[kind];
   const mesh = kind === 'tractor' ? crTractorMesh() : kind === 'semi' || kind === 'grain' ? crTruckMesh(kind) : carMesh(pick(carCols), kind === 'pickup' ? 'pickup' : pick(['sedan', 'sedan', 'hatchback']));
@@ -1433,9 +1536,11 @@ function crReset() {
   crClear();
   CRK.flags = {}; CRK.spT = 0; CRK.wrongT = 0; CRK.lineT = 0; CRK.hits = 0; CRK.msgs = {}; CRK.tgT = 0; CRK.behindDone = false;
   if (SCENARIO !== 'country') return;
-  const [x, z, h] = crPoint(12, CR.LANE_P);
-  Object.assign(P, { x, z, h, lot: false, lotFwd: false, backedOut: true });
-  CRK.ps = 12; CRK.pd = CR.LANE_P;
+  const Hm = CR.HOME, [x, z, h] = crPoint(Hm.s, Hm.side * Hm.park);      // build feel: parked in the home yard, nose to the road
+  Object.assign(P, { x, z, h: h + Hm.side * Math.PI / 2, lot: false, lotFwd: false, backedOut: true });
+  CRK.ps = Hm.s; CRK.pd = Hm.side * Hm.park;
+  Object.assign(CRK, { home: 'yard', lkL: false, lkR: false, relT: -1, farm: '', missed: false, fwd: 1, dustT: 0 });
+  CR_DUST.list.forEach(sp => { sp.visible = false; });
   crAddVeh('tractor', 430, 1, 0);
   CRK.spawnT = rnd(4, 8); CRK.behindT = rnd(50, 80);
   crPlan();
@@ -1501,6 +1606,15 @@ function crSide(c, dt) {
 function crStep(dt) {
   const q = crProj(P.x, P.z); CRK.ps = q.s; CRK.pd = q.d;
   const ps = q.s, fwd = Math.cos(P.h - q.h) >= 0 ? 1 : -1;      // which way you are driving along the road
+  if (Math.abs(Math.cos(P.h - q.h)) > 0.5) CRK.fwd = fwd;          // build feel: (kept while you are side-on, pulling out or in)
+  // build feel: leaving the home yard: once you start rolling down the driveway, a car comes along the road from your left
+  if (CRK.home === 'yard' && CRK.relT < 0 && Math.abs(P.v) > 0.5) { CRK.relT = 0; if (Math.random() < 0.85) crAddVeh(pick(['car', 'pickup']), CR.SMIN + 15, 1, 22); }
+  crDustStep(dt);
+  if ((CRK.dustT = (CRK.dustT || 0) - dt) <= 0) {
+    CRK.dustT = 0.14;
+    if (crGravel(ps) && Math.abs(P.v) > 5 && Math.abs(q.d) < 5) crDust(P.x - Math.sin(P.h) * 2.6 * Math.sign(P.v), P.z - Math.cos(P.h) * 2.6 * Math.sign(P.v), ps - fwd * 2.6, q.d, Math.abs(P.v));
+    for (const c of CRK.veh) if (crGravel(c.s) && c.v > 5) { const [x, z] = crPoint(c.s - c.dir * (c.K.len / 2 + 0.6), c.off); crDust(x, z, c.s, c.off, c.v); }
+  }
   // spawn oncoming traffic now and then (out of sight: far ahead, beyond the fog)
   if ((CRK.spawnT -= dt) <= 0) {
     CRK.spawnT = rnd(18, 38);
@@ -1509,7 +1623,7 @@ function crStep(dt) {
       crAddVeh(pick(['car', 'car', 'pickup', 'pickup', 'semi', 'grain']), s0, -1);
   }
   // a car comes up behind you once
-  if (!CRK.behindDone && (CRK.behindT -= dt) <= 0 && ps > 60 && ps < CR.L - 400) { CRK.behindDone = true; crAddVeh(pick(['car', 'pickup']), ps - 170, 1); }
+  if (!CRK.behindDone && CRK.home === 'out' && (CRK.behindT -= dt) <= 0 && ps > 60 && ps < CR.L - 400) { CRK.behindDone = true; crAddVeh(pick(['car', 'pickup']), ps - 170, 1); }
   // Build 20: the student's car across the road (all four corners), for the other vehicles
   const pf = [Math.sin(P.h), Math.cos(P.h)], pr = [-pf[1], pf[0]];
   let pdMin = 99, pdMax = -99;
@@ -1609,30 +1723,36 @@ function crStep(dt) {
       CRK.tgT += dt; if (CRK.tgT > 1.5 && now - (CRK.msgs.tg || -99) > 8) { CRK.msgs.tg = now; msg('Too close! Stay at least 3 seconds behind the tractor.', 3); }
     } else CRK.tgT = 0;
   }
-  if (!CRK.msgs.gravel && ps > CR.GRAVEL) { CRK.msgs.gravel = 1; msg('Gravel road: keep right, 60 km/h, and leave more room to stop.', 4); }
+  if (!CRK.msgs.gravel && ps > CR.GRAVEL) { CRK.msgs.gravel = 1; msg('PAVEMENT ENDS. Gravel road: keep right, 60 km/h, steer smoothly and leave more room to stop.', 5); }
 }
 // the rules on the country road; returns true if it found a mistake (it calls fail)
 function crRules(dt) {
   if (P.failed || P.done) return true;
   const ps = CRK.ps, F = CRK.flags;
-  if (ps >= CR.L) { crFinish(); return true; }
   const f = [Math.sin(P.h), Math.cos(P.h)], r = [-f[1], f[0]];
-  let dMin = 99, dMax = -99;
-  for (const [lx, lz] of [[CAR_HW, CAR_HALF_P], [-CAR_HW, CAR_HALF_P], [CAR_HW, -CAR_HALF_P], [-CAR_HW, -CAR_HALF_P]]) {
-    const d = crProj(P.x + f[0] * lz - r[0] * lx, P.z + f[1] * lz - r[1] * lx).d;
-    dMin = Math.min(dMin, d); dMax = Math.max(dMax, d);
-  }
+  let dMin = 99, dMax = -99, offRoad = false, inYard = 0, frontOnRoad = false;
   const edge = crEdge(ps) + 0.25, grav = crGravel(ps);
+  for (const [lx, lz] of [[CAR_HW, CAR_HALF_P], [-CAR_HW, CAR_HALF_P], [CAR_HW, -CAR_HALF_P], [-CAR_HW, -CAR_HALF_P]]) {
+    const cq = crProj(P.x + f[0] * lz - r[0] * lx, P.z + f[1] * lz - r[1] * lx), d = cq.d;
+    dMin = Math.min(dMin, d); dMax = Math.max(dMax, d);
+    const yard = Math.abs(d) > crEdge(cq.s) - 0.2 && crInYard(cq.s, d, 0.4);     // build feel: driveways and yards are allowed
+    if (yard) inYard++;
+    if (Math.abs(d) > crEdge(cq.s) + 0.25 && !yard) offRoad = true;
+    if (lz > 0 && Math.abs(d) < crEdge(cq.s)) frontOnRoad = true;
+  }
   P.overSpeedT = -1;                                   // the town speed check stays quiet here: this one has the country messages
+  if (crYardRules(ps, inYard, frontOnRoad)) return true;     // build feel: pulling out of the home yard, into the farm yard
+  if (P.done) return true;
+  const fw = CRK.fwd;                                  // build feel: which way you are going (back toward the farm after turning round = -1)
   // wheels on the shoulder / in the ditch
-  if (dMax > edge || dMin < -edge) {
+  if (offRoad) {
     if (!F.off) { F.off = true; return fail(dMax > edge ? 'ON THE SHOULDER' : 'OFF THE LEFT SIDE OF THE ROAD', dMax > edge
       ? 'Your wheels went onto the soft shoulder. Keep all four wheels on the road: look far ahead down your lane and steer early and gently on curves. If you do drop a wheel, ease off the gas and steer back gently.'
       : 'You drove off the far side of the road. Stay in the right lane, and look far ahead through curves.'), true; }
-  } else if (dMax < edge - 0.15 && dMin > -edge + 0.15) F.off = false;
+  } else if ((dMax < edge - 0.15 && dMin > -edge + 0.15) || inYard) F.off = false;
   // crossing the centre where you can't see (solid line on a hill or a curve; gravel: keep right)
   const zone = crZone(ps) || crZone(ps + CAR_HALF_P);
-  if (dMin < -0.25 && zone) {
+  if ((fw > 0 ? -dMin : dMax) > 0.25 && zone && !inYard) {
     CRK.lineT += dt;
     if (CRK.lineT > 0.3 && !F.line) {
       F.line = true;
@@ -1641,12 +1761,12 @@ function crRules(dt) {
         ? 'You crossed the centre line going over a hill. You cannot see what is coming over the top, so the solid yellow line means NO PASSING. Stay right until the line is dashed and you can see far ahead.'
         : 'You crossed the solid centre line on a curve. You cannot see far enough around a curve to pass safely. Stay right until the line is dashed.'), true;
     }
-  } else if (dMin > 0) { CRK.lineT = 0; F.line = false; }
+  } else if ((fw > 0 ? dMin : -dMax) > 0) { CRK.lineT = 0; F.line = false; }
   // on the left side too long (passing is fine where it is allowed; get back right after)
-  if (CRK.pd < 0 && Math.abs(P.v) > 1) {
+  if (CRK.pd * fw < 0 && Math.abs(P.v) > 1 && !inYard) {
     CRK.wrongT += dt;
     if (CRK.wrongT > 12 && !F.wrong) { F.wrong = true; return fail('WRONG SIDE OF THE ROAD', 'Pass only where the line is dashed (or the gravel road is straight) and you can see far ahead, then get back into the right lane as soon as you are safely past.'), true; }
-  } else if (CRK.pd > 0.5) { CRK.wrongT = 0; F.wrong = false; }
+  } else if (CRK.pd * fw > 0.5) { CRK.wrongT = 0; F.wrong = false; }
   // speed
   const lim = crLimit(), kmh = Math.abs(P.v) * 3.6;
   if (kmh > lim + 3) {
@@ -1685,24 +1805,78 @@ function crRules(dt) {
   }
   return false;
 }
+// build feel (Rory): pull out of the HOME yard (seatbelt, look both ways, signal, wait for a safe gap: road traffic
+// goes first) and finish by pulling into the FARM yard (signal, slow, turn in, stop in the yard). Missed the farm
+// driveway: -1, and the GPS sends you to the field approach past it to turn around.
+function crYardRules(ps, inYard, frontOnRoad) {
+  const Hm = CR.HOME, Fm = CR.FARM, F = CRK.flags, still = Math.abs(P.v) < 1;
+  const q = crProj(P.x, P.z);
+  if (CRK.home === 'yard') {
+    const nearRoad = crYardDist(Hm, q.s, q.d) <= 0.5 && Math.abs(q.d) < Hm.d0 + 4;     // at the end of the driveway (or on it)
+    if (nearRoad && still) { if (P.yaw > 0.7) CRK.lkL = true; if (P.yaw < -0.7) CRK.lkR = true; }
+    if (frontOnRoad) {
+      CRK.home = 'out';
+      const want = Hm.side;                                  // the GPS says turn right (toward the farm)
+      if (!(CRK.lkL && CRK.lkR)) mistake("DIDN'T LOOK BOTH WAYS", 'Stopped at the end of the driveway, look left and look right (LOOK, or the arrow keys) before you pull out. Traffic on the road can be coming fast from either side.');
+      if (!P.signal) mistake('NO SIGNAL', 'Signal the way you will turn before you pull out of a driveway, so drivers on the road know what you are doing.');
+      else if (P.signal !== want) mistake('WRONG SIGNAL', 'Your signal showed the wrong way. You are turning right toward the farm: signal right.');
+      for (const c of CRK.veh) {
+        if (c.state === 'parked') continue;
+        const toMe = (Hm.s - c.s) * c.dir;                 // metres before it reaches the driveway
+        const near = c.dir === Hm.side ? 70 : 40, tMin = c.dir === Hm.side ? 4.5 : 2.5;
+        if (toMe > -4 && toMe < near && (toMe < 14 || toMe / Math.max(0.1, c.v) < tMin)) { mistake('PULLED OUT IN FRONT OF A VEHICLE', 'Coming out of a private driveway you must yield to everything on the road. Wait until there is a big enough gap that nobody has to slow down for you.'); break; }
+      }
+    }
+    return false;
+  }
+  if (CRK.home === 'out' && !CRK.msgs.out && Math.abs(Math.cos(P.h - q.h)) > 0.97 && Math.abs(q.d) < 4) {
+    CRK.msgs.out = 1; if (P.signal) { P.signal = 0; msg('Signal off. Follow the road to the farm.', 2.5); }
+  }
+  // the farm
+  const inFarm = Math.abs(q.d) > crEdge(q.s) && crYardDist(Fm, q.s, q.d) <= 0.5;
+  if (!CRK.farm && inFarm && inYard) {
+    CRK.farm = 'in';
+    const want = Fm.side * CRK.fwd;                       // right on the way out; left if you turned round and came back
+    if (!P.signal) mistake('NO SIGNAL', 'Signal before you turn into a driveway, and slow down early, so the drivers behind you know you are turning.');
+    else if (P.signal !== want) mistake('WRONG SIGNAL', 'Your signal showed the wrong way. Signal the way you are turning into the driveway.');
+  }
+  if (CRK.farm === 'in' && !inFarm && Math.abs(q.d) < crEdge(q.s)) CRK.farm = '';   // backed out onto the road again
+  if (!CRK.farm && !CRK.missed && CRK.fwd > 0 && q.s > Fm.s + Fm.dw / 2 + 12 && Math.abs(q.d) < 6) {
+    CRK.missed = true;
+    mistake('MISSED THE DRIVEWAY', 'Watch the GPS: it tells you 300 m ahead. Slow down, signal, and turn in. If you miss a turn, never stop or back up on the road: go on to a safe place, turn around and come back.');
+    msg('Missed the farm driveway. Turn around safely at the field approach ahead on the right.', 5);
+  }
+  // finished: stopped with the whole car in the farm yard
+  if (CRK.farm === 'in' && inYard === 4 && Math.abs(P.v) < 0.3 && crRectD(q.s, q.d * Fm.side, Fm.s0, Fm.s1, Fm.d0, Fm.d1) === 0) { crFinish(); return true; }
+  return false;
+}
 function crFinish() {
   P.done = true;
   const t = Math.round(P.t);
-  $('doneText').textContent = 'Country road complete: 2 km of paved highway and gravel, over the hills, past the tractor and the animals, no rules broken. Time ' + Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0') + '.';
+  $('doneText').textContent = 'Country road complete: out of the yard, 2 km of paved highway and gravel, over the hills, past the tractor and the animals, and into the farmyard. Time ' + Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0') + '.';
   $('done').hidden = false;
   beep(660, 0, 0.15, 0.1, 'sine'); beep(880, 0.16, 0.25, 0.1, 'sine');
 }
 function crHud() {
-  const ps = Math.max(0, CRK.ps);
+  const ps = Math.max(0, CRK.ps), Fm = CR.FARM;
   $('limit').textContent = crShowLimit(ps);
   $('limitBox').classList.remove('school', 'advis');
-  $('gpsArrow').textContent = '↑';
-  $('gpsText').textContent = ps < CR.GRAVEL - 120 ? 'Country road: follow the highway' : ps < CR.GRAVEL ? 'Pavement ends ahead' : 'Gravel road to the farm';
-  $('gpsDist').textContent = Math.max(0, Math.round(CR.L - ps)) + ' m';
-  $('gpsBar').style.width = Math.max(0, Math.min(100, ps / CR.L * 100)) + '%';
-  $('gpsCount').textContent = 'Country road · ' + (crGravel(ps) ? 'gravel' : 'paved');
+  // build feel: the GPS from the home yard to the farm yard
+  let arrow = '↑', text, dist = Fm.s - ps;
+  if (CRK.home === 'yard') { arrow = Fm.side > 0 ? '↱' : '↰'; text = 'Pull out of the driveway: turn ' + (Fm.side > 0 ? 'RIGHT' : 'LEFT') + ' onto the road'; dist = Math.max(0, Math.abs(CRK.pd) - crEdge(ps)); }
+  else if (CRK.farm) { arrow = '■'; text = 'Stop in the farmyard'; dist = 0; }
+  else if (CRK.fwd < 0 && !CRK.missed && ps < Fm.s - 30) { arrow = '↻'; text = 'Wrong way: turn around safely and head for the farm'; }
+  else if (CRK.fwd < 0) { arrow = Fm.side > 0 ? '↰' : '↱'; dist = ps - Fm.s; text = dist < 60 ? 'Turn LEFT into the farm driveway' : 'In ' + Math.round(dist / 10) * 10 + ' m turn left into the farm driveway'; }
+  else if (CRK.missed) { arrow = '↻'; dist = CR.TURN.s - ps; text = dist > 0 ? 'Missed the driveway: turn around safely at the field approach on the right' : 'Turn around in the field approach, then drive back to the farm'; }
+  else if (dist <= 300) { arrow = Fm.side > 0 ? '↱' : '↰'; text = dist < 60 ? 'Turn RIGHT into the farm driveway' : 'In ' + Math.round(dist / 10) * 10 + ' m turn right into the farm driveway'; }
+  else text = ps < CR.GRAVEL - 120 ? 'Country road: follow the highway' : ps < CR.GRAVEL ? 'Pavement ends ahead' : 'Gravel road to the farm';
+  $('gpsArrow').textContent = arrow;
+  $('gpsText').textContent = text;
+  $('gpsDist').textContent = Math.max(0, Math.round(dist)) + ' m';
+  $('gpsBar').style.width = Math.max(0, Math.min(100, (ps - CR.HOME.s) / (Fm.s - CR.HOME.s) * 100)) + '%';
+  $('gpsCount').textContent = 'Country road · ' + (CRK.home === 'yard' ? 'home yard' : CRK.farm ? 'farmyard' : crGravel(ps) ? 'gravel' : 'paved');
 }
-const CR_GOAL = 'Drive the country road to the farm at the end (2 km): 80 km/h on the paved highway, 60 km/h on the gravel. Follow the tractor until it is safe and legal to pass, never cross the solid line on a hill or a curve, keep your wheels off the shoulder, and watch the ditches for deer.<small>Gravel takes longer to stop. A deer or a cow on the road: brake and wait for it to leave.</small>';
+const CR_GOAL = 'You start parked in the yard at home. Buckle up, drive to the end of the driveway, look both ways, signal right and wait for a safe gap: traffic on the road goes first. Then drive the country road (2 km: 80 km/h paved, 60 km/h gravel) and turn right into the farm at the end: signal, slow down, turn in and stop in the farmyard.<small>Follow the tractor until it is safe and legal to pass, never cross the solid line on a hill or a curve, and watch the ditches for deer. On the gravel, steer gently: the car slides. Miss the farm driveway? The GPS shows you where to turn around.</small>';
 // the MAP / start overview (routemap.js) draws this instead of the town while you are on the country road
 function crMap(g, side) {
   if (SCENARIO !== 'country') return false;
@@ -1714,10 +1888,20 @@ function crMap(g, side) {
   g.fillStyle = '#3d5a2e'; g.fillRect(0, 0, side, side);
   const line = (a, b, col, w) => { g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.beginPath(); for (let s = a; s <= b; s += 10) { const [x, y] = at(s); s === a ? g.moveTo(x, y) : g.lineTo(x, y); } g.stroke(); };
   line(0, CR.GRAVEL, '#5b5e63', side * 0.03); line(CR.GRAVEL, CR.L + 60, '#b39c74', side * 0.03);
+  for (const Y of crYards()) {           // build feel: the home yard, the farm yard and the turn-around, with their driveways (drawn bigger than life so they show)
+    const [rx, ry] = at(Y.s, 0), [yx, yy] = at(Y.s, Y.side * 60), ux = (yx - rx) / Math.hypot(yx - rx, yy - ry), uy = (yy - ry) / Math.hypot(yx - rx, yy - ry);
+    const L = Y === CR.TURN ? side * 0.025 : side * 0.05, q = side * (Y === CR.TURN ? 0.012 : 0.03);
+    g.strokeStyle = '#cdbb92'; g.lineWidth = side * 0.012; g.lineCap = 'butt'; g.beginPath(); g.moveTo(rx, ry); g.lineTo(rx + ux * L, ry + uy * L); g.stroke();
+    if (Y !== CR.TURN) {
+      const cx = rx + ux * (L + q * 0.6), cy = ry + uy * (L + q * 0.6);
+      g.fillStyle = Y === CR.HOME ? '#9fe8a8' : '#f2d27a'; g.fillRect(cx - q / 2, cy - q / 2, q, q);
+      g.fillStyle = '#3d5a2e'; g.beginPath(); g.moveTo(cx - q * 0.32, cy + q * 0.3); g.lineTo(cx - q * 0.32, cy - q * 0.02); g.lineTo(cx, cy - q * 0.32); g.lineTo(cx + q * 0.32, cy - q * 0.02); g.lineTo(cx + q * 0.32, cy + q * 0.3); g.closePath(); g.fill();   // a little house
+    }
+  }
   for (const [a, b] of CR.NOPASS) line(a, b, '#f2c230', side * 0.008);
-  const lab = (t, s, col, dy = -1) => { const [x, y] = at(s); g.fillStyle = col; g.font = '800 ' + Math.round(side * 0.032) + 'px system-ui,sans-serif'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(t, x + side * 0.03, y + dy * side * 0.0); };
+  const lab = (t, s, col, dy = -1) => { const [x, y] = at(s); g.fillStyle = col; g.font = '800 ' + Math.round(side * 0.032) + 'px system-ui,sans-serif'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(t, x + side * (dy === 3 ? 0.1 : 0.03), y + (dy === -3 ? -side * 0.03 : 0)); };   // build feel: labels beside the yards
   for (const [c, , h] of CR.BUMPS) if (h > 4) lab('\u25B2 HILL', c, '#ffe27a');
-  lab('START 80', 0, '#9fe8a8'); lab('GRAVEL 60', CR.GRAVEL, '#e8d3a6'); lab('FARM (finish)', CR.L, '#9fe8a8');
+  lab('HOME yard (start) 80', CR.HOME.s, '#9fe8a8', 3); lab('GRAVEL 60', CR.GRAVEL, '#e8d3a6'); lab('FARM yard (finish)', CR.FARM.s, '#f2d27a', 3); lab('turn-around', CR.TURN.s + 40, '#cfd8e3', -3);
   const tr = CRK.veh.find(c => c.kind === 'tractor'); if (tr) { const [x, y] = at(tr.s, tr.off); g.fillStyle = '#ff7a1a'; g.beginPath(); g.arc(x, y, side * 0.012, 0, 7); g.fill(); }
   { const q = crProj(P.x, P.z), [x, y] = at(q.s, q.d), a = P.h; g.save(); g.translate(x, y); g.rotate(-a + Math.PI); g.fillStyle = '#4da3ff'; g.beginPath(); g.moveTo(0, -side * 0.025); g.lineTo(side * 0.016, side * 0.018); g.lineTo(-side * 0.016, side * 0.018); g.closePath(); g.fill(); g.restore(); }
   // side view of the hills along the drive
@@ -1984,7 +2168,7 @@ function resetPlayer() {
     node: null, s: 999, stoppedAtLine: false, arr: null, arrEff: null, lookedL: false, lookedR: false,
     inNode: null, entryH: 0, signalAtLine: 0, gps: null, gpsFor: null, stops: 0, overSpeedT: 0, okT: 0,
     t: 0, done: false, failed: false, keyL: false, keyR: false, dragging: false, stoppedOverLine: false,
-    hold: 0, wasGas: false, gear: P.trans === 'manual' ? 'N' : 'P', clutch: false, lights: false, darkT: 0, stalled: false, wiper: 0, blindT: 0,
+    hold: 0, wasGas: false, brakeT: 0, holdB: false, yr: 0, yrd: 0, slipV: 0, gn: 0, windPh: Math.random() * 200, gear: P.trans === 'manual' ? 'N' : 'P', clutch: false, lights: false, darkT: 0, stalled: false, wiper: 0, blindT: 0,
     graceT: 0, safeT: -99, redRan: false, beam: P.beam || 'low',     // P7
     // build curb: seatbelt (every scenario) and the pull-away-from-the-curb checks
     belt: false, beltWarned: false, curb: SCENARIO === 'curb', movedOff: false, pulling: false, curbOut: false, rearT: -99, shLT: -99, halfT: 0, halfWarned: false, bikeTried: false,
@@ -2622,7 +2806,7 @@ function putBack() {
   if (!pose) pose = SAFE[0];
   if (pose) { SAFE = SAFE.filter(s => s.t <= pose.t); Object.assign(P, { x: pose.x, z: pose.z, h: pose.h }); }
   snapToLane();
-  Object.assign(P, { v: 0, wheel: 0, hold: 0, wasGas: false, overSpeedT: 0, revBlind: 0, rbStopT: 0, graceT: now + 2, safeT: now });
+  Object.assign(P, { v: 0, wheel: 0, hold: 0, wasGas: false, brakeT: 0, holdB: false, yr: 0, yrd: 0, slipV: 0, gn: 0, overSpeedT: 0, revBlind: 0, rbStopT: 0, graceT: now + 2, safeT: now });
   // nothing may be left inside the car: cars that are in the way go, people step aside
   const hit = carOverlap(P.x, P.z, P.h, 2.6);
   if (!mpOn() || MPH.host) AI = AI.filter(c => { if (hit(c)) { removeCar(c); return false; } return true; });   // MP: on a joiner the host does this (it sees the put-back)
@@ -2922,10 +3106,16 @@ function findNext() {
 function stepPlayer(dt) {
   // controls
   const steerKey = (P.keyR ? 1 : 0) - (P.keyL ? 1 : 0);
-  const sg = steerGain(Math.abs(P.v) * 3.6);           // P7: speed-sensitive steering
-  if (steerKey) P.wheel = Math.max(-450, Math.min(450, P.wheel + steerKey * 320 * (0.4 + 0.6 * sg) * dt));   // slower wheel at speed: small corrections
+  const kmhNow = Math.abs(P.v) * 3.6;
+  const sg = steerGain(kmhNow);           // P7: speed-sensitive steering
+  // build feel (Rory): at highway speed each A / D tap is a SMALL correction (the keys turn the wheel more slowly
+  // above 50 km/h: x1 at 50, x0.5 at 80 and up). Touch / mouse dragging is not changed.
+  const kbSlow = 1 - 0.5 * Math.max(0, Math.min(1, (kmhNow - 50) / 30));
+  const wheelWas = P.wheel;
+  if (steerKey) P.kbSteer = true; else if (P.dragging) P.kbSteer = false;
+  if (steerKey) P.wheel = Math.max(-450, Math.min(450, P.wheel + steerKey * 320 * (0.4 + 0.6 * sg) * kbSlow * dt));   // slower wheel at speed: small corrections
   else if (!P.dragging) {   // the wheel comes back to centre by itself when moving
-    const back = (40 + Math.abs(P.v) * 22 * sg) * dt;
+    const back = (40 + Math.abs(P.v) * 22 * sg) * (P.kbSteer ? kbSlow : 1) * dt;   // build feel: after a key tap it comes back as gently as the keys turn it
     P.wheel = Math.abs(P.wheel) <= back ? 0 : P.wheel - Math.sign(P.wheel) * back;
   }
   const gas = Math.max(P.gas, keyGas ? 0.7 : 0), brake = P.brake || keyBrake;
@@ -2938,29 +3128,43 @@ function stepPlayer(dt) {
       max = { R: 4, 1: 7, 2: 12.5, 3: 18, 4: 24 }[g];
       const power = { R: 2.6, 1: 3.4, 2: 2.6, 3: 1.9, 4: 1.4 }[g];
       drive = gas * power * Math.max(0, 1 - (dir * P.v) / max);
+      if (g === '4') drive = Math.max(drive, gas * 3.2 * hwyPull(P.v));   // build feel: 4th gear can reach highway speed
       if (g === '1' || g === 'R') creep = 1.7;          // first and reverse idle along at about 6 km/h
       const minV = g === '2' ? 2.5 : g === '3' ? 5 : g === '4' ? 8 : 0;  // too slow for this gear: the engine stalls
       if ((minV && dir * P.v < minV && gas < 0.25) || (!minV && brake && Math.abs(P.v) < 0.5)) stall();
-      if (dir * P.v > max + 0.5) drive -= 2;            // engine braking
+      if (dir * P.v > (g === '4' ? 30 : max) + 0.5) drive -= 2;            // engine braking (build feel: 4th up to 108 km/h)
     }
   } else if (g !== 'P' && g !== 'N') {
     max = { R: 4, D: 22, 3: 18, 2: 12.5, 1: 7 }[g];
-    drive = gas * 3.2 * Math.max(0, 1 - (dir * P.v) / max);
+    drive = gas * 3.2 * Math.max(0, 1 - (dir * P.v) / max, g === 'D' ? hwyPull(P.v) : 0);   // build feel: D can reach highway speed
     creep = g === 'R' ? 1.0 : 1.4;                       // an automatic creeps unless you hold the brake
-    if (dir * P.v > max + 0.5) drive -= 1.5;
+    if (dir * P.v > (g === 'D' ? 30 : max) + 0.5) drive -= 1.5;
   }
   let acc = dir * drive - Math.sign(P.v) * (0.15 + 0.002 * P.v * P.v);
   if (creep && !P.stalled && !brake && gas === 0 && dir * P.v < creep) acc += dir * 0.9;
-  // P5: speed hold: let go of the gas above about 15 km/h and the car holds that speed until you brake (or press gas again)
+  // P5: speed hold: let go of the gas above about 15 km/h and the car holds that speed.
+  // build feel (Rory: "sticky gas", not cruise): the held speed slowly bleeds off (about 1.5 km/h every 4 s).
+  // Tap the gas: it speeds up and holds the new speed. Tap the BRAKE: it slows, then holds the new lower speed
+  // when you let go. A long brake (over 2.5 s) or braking below 15 km/h (to a stop) ends the hold.
   const gasOn = gas > 0.02, fwdGear = !man ? ['D', '3', '2', '1'].includes(g) : !['N', 'R'].includes(g) && !clutch;
-  if (!holdOn || brake || P.stalled || !fwdGear) { P.hold = 0; P.wasGas = gasOn; }
+  if (!holdOn || P.stalled || !fwdGear) { P.hold = 0; P.wasGas = gasOn; P.brakeT = 0; P.holdB = false; }
+  else if (brake) {
+    if (!P.brakeT) P.holdB = !!(P.hold || P.cruise || P.wasGas);   // was the hold (or the gas) on when the brake went on?
+    P.brakeT = (P.brakeT || 0) + dt; P.hold = 0; P.wasGas = false;
+    if (P.brakeT > 2.5) P.holdB = false;                             // a long brake: the hold is over
+  }
+  else if (P.brakeT) { P.brakeT = 0; if (P.holdB && P.v > 4) P.hold = P.v; P.holdB = false; }   // brake let go: hold the new speed
   else if (gasOn) { P.hold = 0; P.wasGas = true; }
   else if (P.wasGas) { P.wasGas = false; if (P.v > 4) P.hold = P.v; }
-  if (P.hold && !gasOn) acc = Math.max(-1.5, Math.min(2, (P.hold - P.v) * 1.5));
+  if (P.hold && !gasOn && !brake) {
+    P.hold -= HOLD_BLEED * dt;
+    if (P.hold < 4) P.hold = 0;                                      // below 15 km/h it lets go (coast)
+    else acc = Math.max(-1.5, Math.min(2, (P.hold - P.v) * 1.5));
+  }
   // build 28 (Rory): CRUISE: set it once you're up to speed; the car keeps that speed. Gas to go faster (back to the set speed when you let go).
   // Any brake (or a stall, Park, Neutral, Reverse) turns cruise OFF.
   if (P.cruise && (brake || P.stalled || !fwdGear)) { P.cruise = 0; msg('Cruise off', 1.2); }
-  if (P.cruise && !gasOn) acc = Math.max(-1.5, Math.min(2, (P.cruise - P.v) * 1.5));
+  if (P.cruise && !gasOn) { acc = Math.max(-1.5, Math.min(2, (P.cruise - P.v) * 1.5)); if (P.hold) P.hold = P.v; }   // build feel: cruise off with J -> the speed hold carries on from here
   if (brake) acc = -Math.sign(P.v) * 7.5 * crGrip();   // P7g: less grip on gravel
   if (!man && g === 'P') acc = -Math.sign(P.v) * 8;     // park holds the car
   const nv = P.v + acc * dt;
@@ -2972,13 +3176,55 @@ function stepPlayer(dt) {
   const sz = CARS[carCfg.size] || CARS.medium, rb = sz.half - sz.rearOH;
   let rx = P.x - Math.sin(P.h) * rb, rz = P.z - Math.cos(P.h) * rb;
   rx += Math.sin(P.h) * P.v * dt; rz += Math.cos(P.h) * P.v * dt;
-  P.h -= (P.v / sz.wb) * Math.tan(delta) * sg * dt;   // P7: the same wheel turns the car less at speed
+  const yrCmd = (P.v / sz.wb) * Math.tan(delta) * sg;   // P7: the same wheel turns the car less at speed (yaw rate, + = right)
+  P.h -= feelYaw(yrCmd, (P.wheel - wheelWas) / Math.max(dt, 1e-4), dt) * dt;   // build feel: road crown + wind at speed, loose gravel
   P.x = rx + Math.sin(P.h) * rb; P.z = rz + Math.cos(P.h) * rb;
+  if (P.slipV) { P.x += -Math.cos(P.h) * P.slipV * dt; P.z += Math.sin(P.h) * P.slipV * dt; }   // build feel: gravel side-slip (+ = to the right)
   // looking: smooth turn of the head (±1 = look left/right, ±2 = shoulder check)
   const want = (P.lookDeg || 0) * Math.PI / 180;     // build 21 (Rory): each LOOK tap turns the head 45°, up to 180° each way
   P.yaw += (want - P.yaw) * Math.min(1, dt * 6);
 }
 
+// ---------- build feel (Rory, after trying the country road) ----------
+// 1. HIGHWAY KEYS: A / D turn the wheel half as fast at 80 km/h (kbSlow in stepPlayer), so a tap is a small
+//    correction. At speed the car slowly wanders: a road-crown pull to the right plus a light, smooth, gusty
+//    wind (sums of slow sine waves: no sudden jerks). Nothing below 55 km/h; full at 80 km/h.
+// 2. STICKY GAS: the speed hold bleeds off HOLD_BLEED; the brake slows and then holds (stepPlayer).
+// 3. GRAVEL: the car's yaw rate follows the steering through an UNDER-DAMPED spring (it lags, then overshoots),
+//    looser the faster you go, with a random side-slip wobble that grows with speed, steering and jerky wheel
+//    moves. Pavement: the car turns exactly as the wheel says (as before).
+const HOLD_BLEED = 0.1;                 // m/s per second = 0.36 km/h per second (about 1.5 km/h every 4 s)
+const FEEL = { crown: 0.0005, wind: 0.0012, gwn: 3.6, gz0: 0.55, gz1: 0.3, slip: 0.3, on: true };
+function feelDrift(kmh) {              // yaw-rate push (rad/s, + = to the right) from the crown and the wind
+  const k = Math.max(0, Math.min(1, (kmh - 55) / 25)) * Math.min(1.25, kmh / 80);
+  if (!k || !FEEL.on) return 0;
+  const t = now + (P.windPh || 0);
+  const gust = 0.55 * Math.sin(t * 0.37) + 0.3 * Math.sin(t * 0.83 + 1.7) + 0.15 * Math.sin(t * 1.61 + 4.1);
+  const from = Math.sin(t * 0.045 + 0.6) >= -0.35 ? 1 : -1;           // the wind blows from one side for a minute or more (1 = pushes you right)
+  return k * (FEEL.crown + FEEL.wind * (0.45 + gust) * from);
+}
+function feelYaw(yrCmd, wheelRate, dt) {
+  const kmh = Math.abs(P.v) * 3.6, drift = feelDrift(kmh) * Math.sign(P.v || 1);
+  const grip = crGrip();
+  if (grip >= 1 || !FEEL.on || Math.abs(P.v) < 0.5) { P.yr = yrCmd + drift; P.yrd = 0; P.slipV = 0; P.gn = 0; return P.yr; }
+  // gravel: under-damped yaw. zeta 0.5 (crawling) down to 0.22 at 60 km/h and looser above
+  const u = Math.max(0, kmh - 20) / 40, zeta = Math.max(0.15, FEEL.gz0 - (FEEL.gz0 - FEEL.gz1) * u), wn = FEEL.gwn;
+  // the random wobble: a smooth random signal, bigger with speed, steering and jerky wheel moves
+  const sp = Math.min(2.5, (kmh / 60) ** 2), exc = sp * (0.4 + Math.abs(yrCmd) * 3 + Math.min(4, Math.abs(wheelRate) / 200));
+  P.gn = Math.max(-0.25, Math.min(0.25, (P.gn || 0) + (-(P.gn || 0) * 1.2 * dt + (Math.random() - 0.5) * 0.9 * Math.sqrt(dt) * exc * 0.06)));
+  const yr = P.yr === undefined ? yrCmd : P.yr;
+  P.yrd = (P.yrd || 0) + (wn * wn * (yrCmd + P.gn - yr) - 2 * zeta * wn * (P.yrd || 0)) * dt;
+  P.yr = Math.max(-1.2, Math.min(1.2, yr + P.yrd * dt));
+  // side-slip: the back steps out a little when the yaw rate runs ahead of the steering (+ the wobble)
+  const slipT = FEEL.slip * sp * ((P.yr - yrCmd) * 4 + P.gn * 6) * Math.abs(P.v) / 16.7;
+  P.slipV = Math.max(-2, Math.min(2, (P.slipV || 0) + (slipT - (P.slipV || 0)) * Math.min(1, dt * 3)));
+  return P.yr + drift;
+}
+// build feel: an automatic in D (and a manual in 4th) can pull up to highway speed. Below 55 km/h the old
+// curve is stronger, so town driving is the same. Top speed: about 90 km/h with the W key, about 95 floored.
+function hwyPull(v) { return 0.75 * Math.max(0, Math.min(1, (v - 13) / 5)) * Math.max(0, Math.min(1, (30 - v) / 6)); }
+window.ROAD_FEEL = { FEEL, feelDrift, hwyPull, HOLD_BLEED };   // for testing
+// ---------- end build feel ----------
 // P7: how much the wheel turns the car: full up to 15 km/h, about half at 50, about a third at 70 and up
 function steerGain(kmh) {
   if (kmh <= 15) return 1;
