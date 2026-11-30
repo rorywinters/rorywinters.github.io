@@ -1,0 +1,214 @@
+// ==========================================================
+//  ROAD READY MOTORCYCLE - PHYSICS - M1 (moto build 1)
+//  Rory: "at slower speeds it's turning the handlebars, but at higher speeds
+//  it's more of a lean than turning the wheel."
+//  sim.js calls RR_VEHICLE.step(P, dt, input) instead of the car physics.
+//  Steering input s (-1 left ... +1 right): A / D keys (ramped) or the LEAN
+//  pad (P.leanIn, -1 ... 1, null when not touched).
+//   * Below about 12 km/h: s turns the handlebars (up to 35 deg, less as the
+//     speed rises so the bike never turns tighter than it can lean for).
+//   * Above about 25 km/h: s asks for a LEAN (up to 40 deg). The lean builds at
+//     a limited rate; a short COUNTER-STEER (bars the other way) starts it; let
+//     go and the bike stands itself up. Turn radius: tan(lean) = v^2 / (g r).
+//   * 12 to 25 km/h: a smooth blend of the two (half and half at about 18-20).
+//  Brakes: front (F, FRONT BRAKE) about 70 %, rear (V, REAR BRAKE) about 30 %,
+//  S / Space = both. Grip: friction circle; too much lean for the grip, or too
+//  hard a front brake while leaned, is a low-side FALL (a CRASH mistake, then
+//  the bike is put back at a safe spot, like the car).
+//  Gears: 5-speed manual (lever 1-N-2-3-4-5, clutch C) or automatic.
+//  Balance: wobble below about 5 km/h; a foot goes down below about 2 km/h.
+//  Units: metres, seconds, radians. P.lean > 0 = leaning right.
+// ==========================================================
+const V = window.RR_VEHICLE;
+const G = 9.81, WB = 1.45;
+const DEG = Math.PI / 180;
+export const PHYS = {
+  WB, MAX_LEAN: 40 * DEG, LEAN_RATE: 55 * DEG, MAX_BAR: 35 * DEG, BAR_RATE: 140 * DEG,
+  LOW: 12, HIGH: 25,                      // km/h: handlebars below LOW, lean above HIGH
+  MU: 0.95, MU_GRAVEL: 0.58, MU_WET: 0.78, // grip (friction): dry pavement, gravel, wet (rain) multiplier
+  FRONT: 5.6, REAR: 2.6,                   // m/s^2 with each brake fully on (about 70 / 30; both = about 0.84 g)
+  GEARS: ['1', 'N', '2', '3', '4', '5'],   // the lever: 1 down, N half a click up, then 2-5
+  TOP: { 1: 13, 2: 20, 3: 27, 4: 33, 5: 40 },        // m/s top speed in each gear (47, 72, 97, 119, 144 km/h)
+  POW: { 1: 4.6, 2: 3.7, 3: 2.9, 4: 2.2, 5: 1.7 },    // m/s^2 at full throttle (low in the gear)
+  MIN: { 1: 0, 2: 2.5, 3: 5.5, 4: 8, 5: 10.5 },       // m/s: slower than this with the clutch out and little throttle = stall
+};
+const smooth = (x, a, b) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+const toward = (x, t, r) => (Math.abs(t - x) <= r ? t : x + Math.sign(t - x) * r);
+
+// what is under the wheels: dry pavement, gravel (country gravel, gravel patches at corners), wet
+export function gripAt(P) {
+  const sim = V.sim;
+  let mu = PHYS.MU, surf = 'pavement';
+  if (sim && sim.SCENARIO === 'country' && P.x > 3000) { const q = sim.crProj(P.x, P.z); if (sim.crGravel(q.s)) { mu = PHYS.MU_GRAVEL; surf = 'gravel'; } }
+  if (V.surfaceAt) { const s = V.surfaceAt(P.x, P.z); if (s === 'gravel') { mu = PHYS.MU_GRAVEL; surf = 'gravel'; } }
+  if (sim && sim.rain) { mu *= PHYS.MU_WET; surf = surf === 'gravel' ? 'wet gravel' : 'wet pavement'; }
+  return { mu, surf };
+}
+
+function fall(P, title, why) {
+  if (P.fallen) return;
+  P.fallen = { t: 0, side: Math.sign(P.lean) || 1, title, why };
+  if (V.sim) { V.sim.msg(title === 'CRASH' ? 'DOWN!' : title, 2); V.sim.beep(70, 0, 0.5, 0.2, 'sawtooth'); }
+  if (V.haptic) V.haptic('fall');
+  V.log && V.log.push({ t: V.sim ? V.sim.now : 0, ev: 'fall', why });
+}
+
+function stall(P) {
+  P.stalled = true;
+  if (V.sim) { V.sim.msg('STALLED: pull the clutch (C) to restart', 2.5); V.sim.beep(90, 0, 0.35, 0.15, 'sawtooth'); }
+}
+
+export function step(P, dt, inp) {
+  const sim = V.sim;
+  if (P.trans !== 'manual' && P.trans !== 'auto') P.trans = 'auto';
+  // ---- a fall in progress: the bike slides down, then CRASH and back to a safe spot
+  if (P.fallen) {
+    const F = P.fallen; F.t += dt;
+    P.lean = toward(P.lean, F.side * 80 * DEG, 160 * DEG * dt);
+    P.v = Math.max(0, P.v - 6 * dt);
+    P.x += Math.sin(P.h) * P.v * dt; P.z += Math.cos(P.h) * P.v * dt;
+    if (F.t > 1.3) {
+      P.fallen = null;
+      if (sim) { sim.mistake('CRASH', F.why); sim.putBack(); }
+      onPutBack(P);
+    }
+    return;
+  }
+  // ---- inputs
+  const keyS = (P.keyR ? 1 : 0) - (P.keyL ? 1 : 0);
+  const T = P.padDown ? null : (inp.tilt && inp.tilt.on ? inp.tilt : V.tiltInput ? V.tiltInput() : null);   // phones: TILT (Tilt.read() via tiltdrive.js when .on, or ui.js's fallback)
+  P.tiltGas = T ? Math.max(0, T.fwd) : 0; P.tiltBrake = T ? Math.min(1, Math.max(0, -T.fwd) * 1.15) : 0;   // forward = throttle, back = both brakes (front 70 % of it)
+  if (T && !keyS) P.steerK = toward(P.steerK || 0, Math.max(-1, Math.min(1, T.steer)), 6 * dt);
+  else if (P.leanIn !== null && P.leanIn !== undefined) P.steerK = P.leanIn;
+  else P.steerK = toward(P.steerK || 0, keyS, (keyS ? 2.6 : 3.5) * dt);
+  const s = Math.max(-1, Math.min(1, P.steerK));
+  const gas = Math.max(P.gas || 0, inp.gas ? 0.7 : 0, P.tiltGas);
+  const front = Math.max(P.brake ? 1 : 0, P.fKey ? 1 : 0, inp.brake ? 0.75 : 0, P.fIn || 0, P.tiltBrake * 0.7);      // S / Space = both brakes, front a little gentler than a full grab; tilt back = both, blended
+  const rear = Math.max(P.rBrake ? 1 : 0, P.rKey ? 1 : 0, inp.brake ? 1 : 0, P.rIn || 0, P.tiltBrake);
+  const clutch = !!(P.clutch || inp.clutch);
+  const man = P.trans === 'manual';
+  const v = Math.max(0, P.v), kmh = v * 3.6;
+  // ---- engine and gears
+  let drive = 0, creep = 0;
+  if (man) {
+    if (P.stalled && clutch) { P.stalled = false; sim && sim.msg('Engine running', 1.2); }
+    const g = P.gear;
+    if (g !== 'N' && !P.stalled && !clutch) {
+      drive = gas * PHYS.POW[g] * Math.max(0, 1 - v / PHYS.TOP[g]);
+      if (g === '1') creep = 1.8;                                       // first gear idles along at about 6 km/h
+      if (v < PHYS.MIN[g] && gas < 0.25 && g !== '1') stall(P);
+      else if (g === '1' && v < 0.4 && front + rear > 0.3) stall(P);  // stopped in gear with the clutch out
+      if (v > PHYS.TOP[g] + 0.5) drive -= 2.5;
+      if (gas < 0.02 && v > 1) drive -= 0.5 + v * 0.04 * (6 - +g) / 5;  // engine braking, stronger in low gears
+    }
+  } else {
+    if (P.gear !== 'N') {
+      const ag = v < 5.5 ? 1 : v < 10 ? 2 : v < 15 ? 3 : v < 21 ? 4 : 5;
+      P.autoG = ag;
+      drive = gas * PHYS.POW[ag] * Math.max(0, 1 - v / PHYS.TOP[5]);
+      if (gas < 0.02 && v > 1) drive -= 0.35 + v * 0.02;              // a little engine braking
+    }
+  }
+  // throttle hold (SETTINGS > SPEED HOLD, like the car): let go above 15 km/h and the bike keeps that speed until you brake
+  const gasOn = gas > 0.02, inGear = man ? (P.gear !== 'N' && !clutch && !P.stalled) : P.gear !== 'N';
+  if (!inp.holdOn || front + rear > 0 || !inGear) { P.hold = 0; P.wasGas = gasOn; }
+  else if (gasOn) { P.hold = 0; P.wasGas = true; }
+  else if (P.wasGas) { P.wasGas = false; if (v > 4.2) P.hold = v; }
+  let acc = drive - (0.12 + 0.0014 * v * v);                            // rolling + air
+  if (P.hold && !gasOn) acc = Math.max(-1.5, Math.min(2, (P.hold - v) * 1.5));
+  if (creep && !P.stalled && front + rear === 0 && gas === 0 && v < creep) acc += 0.9;
+  // ---- brakes and grip (friction circle)
+  const { mu, surf } = gripAt(P);
+  P.surf = surf; P.mu = mu;
+  if (V.haptic && surf.includes('gravel') && v > 2) V.haptic('gravel');
+  let brakeDec = front * PHYS.FRONT + rear * PHYS.REAR;
+  const lat = Math.tan(Math.abs(P.lean || 0));                          // sideways grip used by the lean (in g)
+  const room = Math.sqrt(Math.max(0, mu * mu - lat * lat)) * G;          // braking grip left
+  P.skid = '';
+  // the front tyre does the braking AND holds the lean: too much front brake for what grip is left = the front tucks (low-side)
+  if (v > 3 && front > 0.3 && Math.abs(P.lean) > 8 * DEG && front * PHYS.FRONT > 0.68 * room)
+    return fall(P, 'CRASH', 'Too much front brake while leaning (' + Math.round(Math.abs(P.lean) / DEG) + '\u00b0) on ' + surf + ': the front tyre slid out (a low-side). Brake before the curve, while the bike is straight up.');
+  // gravel: a hard front brake locks the front wheel (it carries most of the braking, and loose stones roll under it)
+  if (v > 3 && surf.includes('gravel') && front * PHYS.FRONT > 0.8 * room) return fall(P, 'CRASH', 'The front wheel locked on gravel. On gravel, brake gently and use more rear brake.');
+  if (v > 0.3 && brakeDec > room) {
+    const leanDeg = Math.abs(P.lean) / DEG;
+    if (front > 0.3 && leanDeg > 8) return fall(P, 'CRASH', 'Too much front brake while leaning (' + Math.round(leanDeg) + '°) on ' + surf + ': the front tyre slid out (a low-side). Brake before the curve, while the bike is straight up.');
+    P.skid = front > 0.3 ? 'front' : 'rear';
+    if (V.haptic) V.haptic(P.skid === 'front' ? 'lock' : 'slide');
+    brakeDec = room * 0.92;                                             // the tyre skids: less braking
+  }
+  if (lat > mu + 0.02 && v > 2) return fall(P, 'CRASH', 'Too much lean for the grip on ' + surf + ' (' + Math.round(Math.abs(P.lean) / DEG) + '°). Slow down before the curve so you need less lean.');
+  if (brakeDec > 0 && v > 0) acc -= brakeDec;
+  let nv = v + acc * dt;
+  if (nv < 0) nv = 0;
+  if (nv < 0.03 && (front + rear > 0 || (!drive && !creep) || P.stalled)) nv = 0;
+  P.v = nv;
+  P.decel = Math.max(0, -acc);
+  // low-speed drop: front brake grabbed with the bars turned a lot
+  if (v > 0.6 && v < 3 && front > 0.5 && Math.abs(P.bar || 0) > 24 * DEG && !P.footDown)
+    return fall(P, 'CRASH', 'You grabbed the front brake with the handlebars turned at low speed, and the bike tipped over. At walking speed, straighten the bars before you brake, and use the rear brake.');
+  // ---- steering: handlebars at low speed, lean at speed
+  const a = smooth(kmh, PHYS.LOW, PHYS.HIGH);                           // 0 = handlebars, 1 = lean
+  const barMax = Math.min(PHYS.MAX_BAR, Math.atan(0.75 * G * WB / Math.max(0.01, v * v)));
+  const barLowT = s * barMax;
+  P.barLow = toward(P.barLow || 0, barLowT, PHYS.BAR_RATE * dt);
+  const yawLow = v * Math.tan(P.barLow) / WB;
+  const leanEqLow = Math.atan(v * yawLow / G);
+  const leanT = (1 - a) * leanEqLow + a * s * PHYS.MAX_LEAN;
+  const before = P.lean || 0;
+  P.lean = toward(before, leanT, (PHYS.LEAN_RATE * (0.6 + 0.4 * a) + (1 - a) * 2) * dt);
+  // counter-steer: to start a lean to the right, the bars turn briefly LEFT (push the right grip)
+  const cs = -Math.max(-6 * DEG, Math.min(6 * DEG, (leanT - P.lean) * 0.5));
+  const steadyBar = Math.atan(WB * G * Math.tan(P.lean) / Math.max(1, v * v));
+  P.bar = (1 - a) * P.barLow + a * (cs + steadyBar);
+  P.counter = a > 0.5 && Math.abs(cs) > 1 * DEG && Math.sign(cs) !== Math.sign(leanT || 1) ? Math.sign(cs) : 0;
+  const yawHigh = v > 0.5 ? G * Math.tan(P.lean) / v : 0;
+  const yaw = (1 - a) * yawLow + a * yawHigh;
+  P.yawRate = yaw;
+  P.radius = Math.abs(yaw) > 1e-4 ? v / Math.abs(yaw) : Infinity;
+  P.h -= yaw * dt;
+  P.x += Math.sin(P.h) * P.v * dt; P.z += Math.cos(P.h) * P.v * dt;
+  // ---- balance at walking speed
+  const k = P.v * 3.6;
+  if (k < 2 && (front + rear > 0 || P.v === 0)) { if (!P.footDown && P.v < 0.3) P.footDown = true; }
+  if (k > 3.2 || (k > 0.8 && gas > 0.05 && front + rear === 0)) P.footDown = false;     // feet up as soon as you ride off
+  P.wobT = (P.wobT || 0) + dt;
+  const wobAmp = k > 0.3 && k < 5 && !P.footDown ? (1 - k / 5) * 4 * DEG : 0;
+  P.wob = wobAmp * (Math.sin(P.wobT * 3.1) * 0.6 + Math.sin(P.wobT * 7.3 + 1) * 0.4);
+  if (P.footDown) P.lean = toward(P.lean, P.v < 0.05 ? -3 * DEG : 0, 30 * DEG * dt);   // stopped: leaning a little onto the left foot
+  P.wheel = (P.bar || 0) / DEG;       // for the HUD (degrees of handlebar)
+  // ---- log for tests
+  if (V.trace) V.trace.push({ t: sim ? +sim.now.toFixed(2) : 0, kmh: +k.toFixed(1), lean: +(P.lean / DEG).toFixed(1), bar: +(P.bar / DEG).toFixed(1), r: isFinite(P.radius) ? +P.radius.toFixed(1) : null, s: +s.toFixed(2), cs: P.counter });
+}
+
+export function onReset(P) {
+  Object.assign(P, { lean: 0, bar: 0, barLow: 0, steerK: 0, leanIn: null, fallen: null, footDown: true, wob: 0, rBrake: false, fKey: false, rKey: false, fIn: 0, rIn: 0,
+    skid: '', counter: 0, yawRate: 0, radius: Infinity, autoG: 1, decel: 0 });
+  if (!P.trans || P.trans === 'auto') { P.trans = 'auto'; P.gear = 'D'; } else P.gear = 'N';
+  P.belt = false;       // the helmet goes on first (K)
+}
+export function onPutBack(P) {
+  Object.assign(P, { lean: 0, bar: 0, barLow: 0, steerK: 0, fallen: null, footDown: true, skid: '', stalled: false });
+  if (P.trans === 'manual') P.gear = 'N';
+}
+
+// gear lever: 1-N-2-3-4-5 (manual, clutch in), or D / N (automatic)
+export function shift(g) {
+  const P = V.sim.P, sim = V.sim;
+  if (P.trans !== 'manual') {
+    if (g === 'N' || g === 'D') P.gear = g;
+    else if (/^[1-5]$/.test(g)) P.gear = 'D';
+    return;
+  }
+  if (!PHYS.GEARS.includes(g) || g === P.gear) return;
+  if (!(P.clutch || sim.keyClutch)) { sim.beep(140, 0, 0.3, 0.12, 'sawtooth'); sim.msg('Pull the clutch (C) to shift', 1.5); return; }
+  P.gear = g;
+}
+export function shiftStep(k) {       // sim.js: Page Up = -1 (up a gear), Page Down = +1
+  const P = V.sim.P;
+  if (P.trans !== 'manual') return shift(k < 0 ? 'D' : 'N');
+  const L = PHYS.GEARS, i = L.indexOf(P.gear);
+  shift(L[Math.max(0, Math.min(L.length - 1, i - k))]);
+}
+
+Object.assign(V, { step, onReset, onPutBack, shift, shiftStep, PHYS, gripAt });

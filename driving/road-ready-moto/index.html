@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- ROAD READY MOTORCYCLE M1 (moto build 1, DRAFT): the ride is the MAIN simulator. boot.js loads ../road-ready/index.html
+     (its styles and controls) and ../road-ready/sim.js, so this page has the same town, country road and practice lot
+     as the car. The motorcycle parts (moto/*.js) hook into sim.js through window.RR_VEHICLE. -->
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="robots" content="noindex">
+<title>Road Ready Motorcycle (draft) · Winters Innovative Solutions</title>
+<style id="motoPageStyle">
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #111; color: #eee; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  #motoLoad { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; color: #9fc9ff; z-index: 40; background: #0b0f15; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "../../assets/three/three.module.min.js" } }
+</script>
+</head>
+<body>
+<div id="motoLoad">Loading Road Ready Motorcycle…</div>
+<script>window.RR_BUILD = 'moto-20261130-36';</script>
+<script type="module" src="boot.js?v=1"></script>
+</body>
+</html>

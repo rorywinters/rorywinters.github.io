@@ -1957,6 +1957,7 @@ rig.add(cabin);
 let hood = null, dash = null;
 function buildCar() {
   cabin.children.slice().forEach(o => { cabin.remove(o); if (o.geometry) o.geometry.dispose(); });
+  if (VEH && VEH.buildView) { const g = VEH.buildView(cabin, camera, { leftCam, rightCam, rearCam }); CAR_HALF_P = g.half; CAR_HW = g.hw; frontWheels.length = 0; return; }   // build 36 (moto): rider's view, no car body
   const c = CARS[carCfg.size], hw = c.w / 2, eye = c.eye + SEATS[carCfg.seat];
   const sill = c.eye - 0.32;                                  // bottom of the side windows (fixed to the car, not to your eye, so seat height really changes the view)
   // hood: rounded front corners (a flat outline extruded down 0.22 m)
@@ -2141,6 +2142,16 @@ const P = { trans: 'auto' };
 // x z h v signal node a s stoppedAtLine inNode arrEff signalAtLine yaw), MPH.crash(D) = you hit
 // player D, MPH.spawnSpot() = your start spot, MPH.goal() = GOAL text, MPH.lobby = still in the lobby.
 const MPH = window.RR_MP || null;
+// ---------- build 36 (moto): VEHICLE HOOK (driving/road-ready-moto/ loads this same file) ----------
+// The motorcycle page sets window.RR_VEHICLE before this file loads (moto/physics.js, view.js, rules.js, ui.js
+// fill it in). Car page: window.RR_VEHICLE is not set, VEH is null and every line marked "build 36 (moto)" does nothing.
+// VEH.kind = 'moto'; VEH.step(P, dt, input) replaces the car physics; VEH.buildView(cabin, camera, cams) replaces
+// the car body; VEH.frame(dt) after the camera is placed; VEH.mirrors = 'two' (no rear-view mirror);
+// VEH.act(a) / VEH.shift(g) / VEH.shiftStep(k) take controls first (return true = done); VEH.rename(title, why)
+// changes or drops a mistake ([title, why] or null); VEH.rules(dt) after checkRules; VEH.practiceStep(dt) /
+// VEH.practiceHud() (return true = handled) for the motorcycle cone drills; VEH.manualSignals = signals never
+// cancel by themselves; VEH.onReset(P) / VEH.onPutBack(P); VEH.ready(VEH.sim) once everything is built.
+const VEH = window.RR_VEHICLE || null;     // build 36 (moto)
 const NO_OTHERS = [], YOU = P;
 const mpOn = () => !!(MPH && MPH.on);
 const mpOthers = () => (MPH && MPH.on && MPH.others ? MPH.others() : NO_OTHERS);
@@ -2175,6 +2186,7 @@ function resetPlayer() {
     // build curb: seatbelt (every scenario) and the pull-away-from-the-curb checks
     belt: false, beltWarned: false, curb: SCENARIO === 'curb', movedOff: false, pulling: false, curbOut: false, rearT: -99, shLT: -99, halfT: 0, halfWarned: false, bikeTried: false,
   });
+  if (VEH && VEH.onReset) VEH.onReset(P);     // build 36 (moto)
 }
 
 // ---------- traffic ----------
@@ -2720,6 +2732,7 @@ function mmss(t) { t = Math.max(0, Math.floor(t)); return Math.floor(t / 60) + '
 // returns true if it was counted (false = the same mistake was counted a moment ago)
 function mistake(title, why) {
   if (P.failed || P.done) return false;
+  if (VEH && VEH.rename) { const r = VEH.rename(title, why); if (!r) return false; [title, why] = r; }     // build 36 (moto): NO SEATBELT -> NO HELMET etc.
   const serious = isSerious(title), key = title + (serious ? '!' : '');      // build diff: a serious one counts even right after a plain one (speeding)
   if (now - (lastMistake[key] ?? -1e9) < MISTAKE_GAP) return false;
   lastMistake[key] = now;
@@ -2810,6 +2823,7 @@ function putBack() {
   if (pose) { SAFE = SAFE.filter(s => s.t <= pose.t); Object.assign(P, { x: pose.x, z: pose.z, h: pose.h }); }
   snapToLane();
   Object.assign(P, { v: 0, wheel: 0, hold: 0, wasGas: false, brakeT: 0, holdB: false, yr: 0, yrd: 0, slipV: 0, gn: 0, overSpeedT: 0, revBlind: 0, rbStopT: 0, graceT: now + 2, safeT: now });
+  if (VEH && VEH.onPutBack) VEH.onPutBack(P);     // build 36 (moto): bike upright again
   // nothing may be left inside the car: cars that are in the way go, people step aside
   const hit = carOverlap(P.x, P.z, P.h, 2.6);
   if (!mpOn() || MPH.host) AI = AI.filter(c => { if (hit(c)) { removeCar(c); return false; } return true; });   // MP: on a joiner the host does this (it sees the put-back)
@@ -2934,6 +2948,7 @@ const roadTest = () => LEVEL === 'roadtest';
 const beltCounts = () => true;     // build 28 (Rory): "Seatbelt should be worn in all situations": NO SEATBELT counts in every course and difficulty
 function speedOver() { return Math.round(Math.abs(P.v) * 3.6) - (P.spLimit || 999); }
 function isSerious(title) {
+  if (VEH && VEH.serious && VEH.serious.includes(title)) return true;     // build 36 (moto): NO HELMET on a Road test
   if (SPEED_TITLES.includes(title)) return speedOver() >= SERIOUS_SPEED_OVER;
   return SERIOUS_MISTAKES.includes(title);
 }
@@ -3110,6 +3125,11 @@ function findNext() {
 
 function stepPlayer(dt) {
   const TL = window.RR_TILT ? window.RR_TILT.step(P, dt, { gravel: SCENARIO === 'country' && crGravel(CRK.ps), auto: P.trans !== 'manual', moto: !!(typeof VEH !== 'undefined' && VEH) }) : null;   // build tilt: tiltdrive.js (also sets P.tilt for the motorcycle)
+  if (VEH && VEH.step) {     // build 36 (moto): the vehicle's own physics; looking works the same
+    VEH.step(P, dt, { gas: keyGas, brake: keyBrake, clutch: keyClutch, grip: crGrip(), holdOn, rain, tilt: TL && TL.on ? P.tilt : null });   // build 36 (moto): tilt = lean / throttle / brake
+    P.yaw += ((P.lookDeg || 0) * Math.PI / 180 - P.yaw) * Math.min(1, dt * 6);
+    return;
+  }
   // controls
   const steerKey = (P.keyR ? 1 : 0) - (P.keyL ? 1 : 0);
   const kmhNow = Math.abs(P.v) * 3.6;
@@ -3245,6 +3265,7 @@ function stall() {
 }
 const AUTO_GEARS = ['P', 'R', 'N', 'D', '3', '2', '1'], MAN_GEARS = ['R', 'N', '1', '2', '3', '4'];
 function shift(g) {
+  if (VEH && VEH.shift) return VEH.shift(g);     // build 36 (moto)
   const list = P.trans === 'manual' ? MAN_GEARS : AUTO_GEARS;
   if (!list.includes(g) || g === P.gear) return;
   const wrongWay = (g === 'R' && P.v > 0.5) || (g !== 'R' && g !== 'N' && g !== 'P' && P.v < -0.5) || (g === 'P' && Math.abs(P.v) > 0.5);
@@ -3255,6 +3276,7 @@ function shift(g) {
   P.gear = g;
 }
 function shiftStep(k) {
+  if (VEH && VEH.shiftStep) return VEH.shiftStep(k);     // build 36 (moto)
   const list = P.trans === 'manual' ? MAN_GEARS : AUTO_GEARS;
   const i = list.indexOf(P.gear);
   shift(list[Math.max(0, Math.min(list.length - 1, i + k))]);
@@ -3325,7 +3347,7 @@ function checkRules(dt) {
 }
 
 function leaveNode(n, turn) {
-  if (turn !== 'S' || n.round) P.signal = 0;             // the signal cancels itself after the turn
+  if ((turn !== 'S' || n.round) && !(VEH && VEH.manualSignals)) P.signal = 0;             // the signal cancels itself after the turn (build 36 moto: a motorcycle's doesn't)
   P.stops++;
   if (n.sig) P.visSig = true;
   if (n.round) { P.visRb = true; if (P.rbVis) P.rbVis.add(n.id); if (P.rbLeft) P.rbLeft = P.rbLeft.filter(q => q !== n); }   // P7b
@@ -4217,13 +4239,14 @@ function frame(t) {
     if (window.ROAD_BOT) window.ROAD_BOT(dt);
     now += dt; P.t += dt;
     stepPlayer(dt);
-    if (PRACTICE.active) { PRACTICE.step(dt); continue; }   // P7e: practice lot: no traffic, its own rules (practicelot.js)
+    if (PRACTICE.active) { if (!(VEH && VEH.practiceStep && VEH.practiceStep(dt))) PRACTICE.step(dt); continue; }   // P7e: practice lot: no traffic, its own rules (practicelot.js) (build 36 moto: or the motorcycle cone drills)
     if (PARA.active) { PARA.step(dt); continue; }           // PARA: parallel parking: its own traffic and rules (parallel.js)
     if (NARROW.active) { NARROW.step(dt); continue; }       // NARROW: narrow streets: its own traffic and rules (narrowstreets.js)
     stepAI(dt); stepPeds(dt); stepWalkers(dt); stepLotTraffic(dt);
     stepIntersections(dt); stepLot(dt);
     if (SCENARIO === 'country') crStep(dt);   // P7g
     checkRules(dt); checkBeams(dt);
+    if (VEH && VEH.rules) VEH.rules(dt);     // build 36 (moto): motorcycle rules (moto/rules.js)
   }
   if (CH && CH.running) CH.tick();            // build challenge: has this segment been done?
   if (mpOn() && MPH.frame) MPH.frame();       // MP: draw the other players (and, on a joiner, the host's traffic)
@@ -4239,8 +4262,10 @@ function frame(t) {
   rrPose(rig, P.x, P.z, P.h); rrPose(myBody, P.x, P.z, P.h); rrStepHwy(dt);   // P7c: follow the overpass ramp; highway traffic
   frontWheels.forEach(g => { g.rotation.y = -(P.wheel / 15) * Math.PI / 180; });   // tyres steer
   p7fTick();                                                                        // P7f: wipers parked unless sweeping
+  if (VEH && VEH.frame) VEH.frame(dt);                                              // build 36 (moto): lean, camera roll, chase cam, grips
   hud(); updateSignals();
-  if (PRACTICE.active) PRACTICE.hud();      // P7e
+  if (VEH && VEH.hud) VEH.hud();     // build 36 (moto): motorcycle dash, helmet light, gear lever, lean bar
+  if (PRACTICE.active && !(VEH && VEH.practiceHud && VEH.practiceHud())) PRACTICE.hud();      // P7e (build 36 moto: or the motorcycle drills)
   if (PARA.active) PARA.hud();              // PARA
   if (NARROW.active) NARROW.hud();          // NARROW
   if (SCENARIO === 'country') crHud();   // P7g
@@ -4250,7 +4275,7 @@ function frame(t) {
   const shoulder = Math.abs(P.look) === 2;
   mirrorBoxes.left.hidden = shoulder; mirrorBoxes.right.hidden = shoulder;
   mirrorBoxes.left.classList.add('ahead'); mirrorBoxes.right.classList.add('ahead');
-  mirrorBoxes.rear.hidden = Math.abs(P.yaw) > 1.2;
+  mirrorBoxes.rear.hidden = Math.abs(P.yaw) > 1.2 || !!(VEH && VEH.mirrors === 'two');   // build 36 (moto): no rear-view mirror on a motorcycle
   if (P.yaw >= 0.6 && P.yaw <= 1.8) P.chkL = true;
   if (P.yaw <= -0.6 && P.yaw >= -1.8) P.chkR = true;
   stepRain(dt);
@@ -4321,6 +4346,7 @@ window.addEventListener('keyup', e => {
   if (k === 'gas') keyGas = false; else if (k === 'brake') keyBrake = false; else if (k === 'left') P.keyL = false; else if (k === 'right') P.keyR = false;
 });
 function act(a) {
+  if (VEH && VEH.act && VEH.act(a)) return;     // build 36 (moto): HELMET, no wipers / rear-view mirror / cruise, VISOR, CHASE CAM
   if (a === 'RESET') return CH && CH.on ? CH.restart() : reset();     // build challenge: RESET / DRIVE AGAIN in the challenge = back to the length card
   if (a === 'SCEN_CHAL') return CH.open();                               // build challenge
   if (a === 'NIGHT') { setNight(!night); if (night && !P.lights) msg('It is dark: turn on your headlights (H)', 4); return; }   // P7: say so
@@ -4464,3 +4490,18 @@ if (MPH) MPH.sim = {
   buildPath, pathPos, carMesh, removeCar, removeMesh, pedMesh, placePed, prepareNode, fillLot, placeSchool, rrPose,
   waitingAt, blockReason, msg: (t, s) => msg(t, s), mistake: (t, w) => mistake(t, w), putBack: () => putBack(), reset: () => reset(), carOverlap, act: (a) => act(a),
 };
+// build 36 (moto): what the motorcycle page (driving/road-ready-moto/moto/*.js) may use. Not set on the car page.
+if (VEH) {
+  VEH.sim = {
+    get now() { return now; }, get started() { return started; }, get night() { return night; }, get rain() { return rain; }, get SCENARIO() { return SCENARIO; },
+    get MISTAKES() { return MISTAKES; }, get keyGas() { return keyGas; }, get keyBrake() { return keyBrake; }, get keyClutch() { return keyClutch; }, get holdOn() { return holdOn; },
+    get drops() { return drops; }, set drops(v) { drops = v; }, get AI() { return AI; }, get PEDS() { return PEDS; }, get WALK() { return WALK; }, get LEVEL() { return LEVEL; }, get highOn() { return highOn; },
+    P, THREE, scene, camera, rig, cabin, myBody, leftCam, rightCam, rearCam, renderer, NODES, LINES, B, LANE, LINE, CW, RB, SIG_NODE, PRACTICE,
+    CR, crProj, crGravel, crLane, crEdge, crPoint, onRoad, inSchool, nodeAt, dot, right,
+    mistake: (t, w) => mistake(t, w), msg: (t, s) => msg(t, s), putBack: () => putBack(), reset: () => reset(), act: (a) => act(a), start: () => start(),
+    setLook: (d) => setLook(d), startPracticeLot: (m, d) => startPracticeLot(m, d), roadTest: () => roadTest(), isSerious: (t) => isSerious(t), rrTestMode: () => rrTestMode(),
+    instructorTip: (t, w) => instructorTip(t, w), beep: (f, t0, d, v, ty) => beep(f, t0, d, v, ty), curLimit: () => curLimit(), buildCar: () => buildCar(),
+    set SCENARIO(v) { SCENARIO = v; },
+  };
+  if (VEH.ready) VEH.ready(VEH.sim);
+}
