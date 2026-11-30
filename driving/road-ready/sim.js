@@ -1064,6 +1064,7 @@ function reset() {
   placeSchool();
   $('fail').hidden = true; $('done').hidden = true; $('goal').hidden = false;
   msg('');
+  applySky();   // hotfix Nov 30: headlight beam matches the lights setting after RESET
 }
 let msgT = 0;
 const GOAL_TOWN = 'follow the GPS through 8 intersections: four-way stops, a traffic light and a roundabout.';
@@ -1191,7 +1192,8 @@ function checkRules(dt) {
   if (Math.abs(P.v) * 3.6 > limit + 3) { P.overSpeedT += dt; if (P.overSpeedT > 1.5) return fail(rbz ? 'TOO FAST FOR THE ROUNDABOUT' : 'SPEEDING', rbz ? 'Slow down to 30 km/h before you get to a roundabout, and keep it slow while you go around.' : 'The limit here is ' + limit + ' km/h' + (limit === SCHOOL_LIMIT ? ' (school zone).' : P.lot ? ' (parking lot).' : '.')); }
   else P.overSpeedT = 0;
   // P2: driving in the rain with the windshield covered
-  if (rain && drops.length > 260 && Math.abs(P.v) > 2) { P.blindT += dt; if (P.blindT > 5) return fail("COULDN'T SEE THE ROAD", 'Rain covered your windshield. Turn on your wipers when it rains.'); }
+  if (rain && P.wiper === 0 && drops.length > 260 && Math.abs(P.v) > 2) {   // hotfix Nov 30: wipers on = never 'couldn't see' (blades can't reach the corners)
+   P.blindT += dt; if (P.blindT > 5) return fail("COULDN'T SEE THE ROAD", 'Rain covered your windshield. Turn on your wipers when it rains.'); }
   else P.blindT = 0;
   // P3: headlights must be on at night
   if (night && !P.lights && Math.abs(P.v) > 1) { P.darkT += dt; if (P.darkT > 4) return fail('NO HEADLIGHTS', 'At night, turn your headlights on before you drive.'); }

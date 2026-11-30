@@ -1,1 +1,1 @@
-{ "build": "20261130-3", "note": "Fix: waiting at a four-way stop no longer gives an unfair NOT YOUR TURN" }
+{ "build": "20261130-4", "note": "Fix: rain no longer fails you with wipers on; headlights correct after RESET" }
