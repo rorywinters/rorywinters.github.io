@@ -2223,9 +2223,12 @@ function prepareNode(n) {
   else { const k = 2 + Math.floor(Math.random() * 2); for (let q = 0; q < k; q++) fromSide(pick(others), rnd(-6, 4)); }
   // P7: a car ahead of you in your lane only 70 m or more away and only where you can't see it appear
   if (Math.random() < 0.3 && P.s - 70 > LINE + 6) {
-    const list = []; for (let q = P.s - 70; q > LINE + 6; q -= 6) list.push(q);
-    const c = spawnHidden(n, P.a, pick(validTurns(P.a)), list, 7.5);
-    if (c) c.v = Math.min(c.v, 7);
+    // Build 15 (Rory: yes): it may appear far down the street (70 m+), so students practise following a car to a stop
+    const s0 = Math.max(LINE + 6, P.s - rnd(70, 95));
+    if (P.s - s0 >= 70 && !AI.some(o => Math.hypot(o.x - P.x, o.z - P.z) < 100 && o.a === P.a)) {
+      const c = spawnCar(n, P.a, pick(validTurns(P.a)), s0, 7.5);
+      if (c) c.v = Math.min(c.v, 7);
+    }
   }
   // P7: a car behind you only far back, past the mirrors
   if (Math.random() < 0.35 && P.s + 60 < B - 12) {
