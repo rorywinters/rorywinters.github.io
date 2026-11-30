@@ -1,6 +1,7 @@
 ---
 title: Jump Up Through and Ride: Jump-thru and Moving Platforms
 program: Construct 3
+video: https://youtu.be/NK9VvvWP_Zs
 demolink: ../demos/platformer/
 blurb: Open your saved platformer, turn the log into a platform you can jump up through from below, and make the block slide back and forth so the player rides it. About half a class.
 ---
@@ -56,22 +57,24 @@ If a bar is missing, open **Menu → View** and tick it.
 
 ```brief
 Part 1 · Open your platformer
-1 · Open | Menu → Project → Open | Your Lesson 1 or 2 platformer | Preview still works
+1 · Open | Menu → Project → Open | Your Lesson 1 or 2 platformer | Preview still works | [▶ 0:00](https://youtu.be/NK9VvvWP_Zs?t=0)
 Part 2 · Jump up through a log
-2A · Jump-thru | log → Behaviors | Remove Solid · Add Jump-thru (Attributes)
-2B · Log stairs | Drag log from Object types ×3 | Positions 160, 492 · 160, 364 · 160, 236
-2C · Test | Stand on the starting ground | Jump straight up: through each log, up, up, up
+2A · Jump-thru | log → Behaviors | Remove Solid · Add Jump-thru (Attributes) | [▶ 1:42](https://youtu.be/NK9VvvWP_Zs?t=102)
+2B · Log stairs | Drag log from Object types ×3 | Positions 160, 492 · 160, 364 · 160, 236 | [▶ 2:20](https://youtu.be/NK9VvvWP_Zs?t=140)
+2C · Test | Stand on the starting ground | Jump straight up: through each log, up, up, up | [▶ 3:20](https://youtu.be/NK9VvvWP_Zs?t=200)
 Part 3 · A moving block
-3A · Sine | block → Behaviors → Add Sine (Movements) | Movement Horizontal · Wave Sine | Period 4 · Magnitude 40
-3B · Ride it | Preview · land on the block | It slides 40 px each way and carries you
+3A · Sine | block → Behaviors → Add Sine (Movements) | Movement Horizontal · Wave Sine | Period 4 · Magnitude 40 | [▶ 3:43](https://youtu.be/NK9VvvWP_Zs?t=223)
+3B · Ride it | Preview · land on the block | It slides 40 px each way and carries you | [▶ 4:26](https://youtu.be/NK9VvvWP_Zs?t=266)
 Part 4 · Save as a new game
-4 · Save as | Menu → Project → Save as | New name · Download a copy → Google Classroom
+4 · Save as | Menu → Project → Save as | New name · Download a copy → Google Classroom | [▶ 4:51](https://youtu.be/NK9VvvWP_Zs?t=291)
 Extra · Finished early? (optional)
 Drop down | Keyboard Down is down | Player → Platform → Fall through
 Faster ride | block Sine Period 2
 ```
 
 ## Part 1 · Open your platformer
+
+[▶ Watch this part (0:00)](https://youtu.be/NK9VvvWP_Zs?t=0)
 
 You don't start from scratch. You open the platformer you already built and saved.
 
@@ -86,9 +89,13 @@ You don't start from scratch. You open the platformer you already built and save
 
 ## Part 2 · Jump up through a log
 
+[▶ Watch this part (1:42)](https://youtu.be/NK9VvvWP_Zs?t=102)
+
 Right now every platform is **Solid**: the player bumps its head on the underside. In this part the log becomes **Jump-thru**, so the player can jump up through it from below and land on top. Then you stack three more logs right above the starting ground, like stairs, so the player can jump straight up through them: up, up, up.
 
 ### 2A · Solid becomes Jump-thru
+
+[▶ Watch (1:42)](https://youtu.be/NK9VvvWP_Zs?t=102)
 
 | log behaviours | Before | After |
 | --- | --- | --- |
@@ -111,6 +118,8 @@ Quick notes: one platform gets **either** Solid **or** Jump-thru, never both. Be
 
 ### 2B · Log stairs above the start
 
+[▶ Watch (2:20)](https://youtu.be/NK9VvvWP_Zs?t=140)
+
 | Object | Position X, Y |
 | --- | --- |
 | log (stair 1) | `160`, `492` |
@@ -130,6 +139,8 @@ Quick notes: X 160 puts every log right above the starting ground, where the pla
 
 ### 2C · Test it
 
+[▶ Watch (3:20)](https://youtu.be/NK9VvvWP_Zs?t=200)
+
 1. Click **Preview** ![Preview button: a black play triangle](../../assets/construct3/icon-preview.png). The player starts on the starting ground, right under the stairs.
 2. Press the **Up arrow**. The player jumps straight up **through** the first log and lands **on top** of it. Press Up again for the second log, and again for the third: up, up, up.
 3. Walk off the end of a log. The player drops back down.
@@ -140,9 +151,13 @@ Quick notes: X 160 puts every log right above the starting ground, where the pla
 
 ## Part 3 · A moving block
 
+[▶ Watch this part (3:43)](https://youtu.be/NK9VvvWP_Zs?t=223)
+
 The **Sine** behaviour slides the block left and right on its own, forever, with no events. The block keeps its **Solid**, so the player can stand on it, and the **Platform** behaviour carries the player along while it moves.
 
 ### 3A · Add Sine to the block
+
+[▶ Watch (3:43)](https://youtu.be/NK9VvvWP_Zs?t=223)
 
 | block → Sine | Value |
 | --- | --- |
@@ -169,6 +184,8 @@ Quick notes: the block slides 40 pixels each way from where you placed it (700),
 
 ### 3B · Ride it
 
+[▶ Watch (4:26)](https://youtu.be/NK9VvvWP_Zs?t=266)
+
 1. Click **Preview** ![Preview button: a black play triangle](../../assets/construct3/icon-preview.png). The block slides smoothly left and right, slowing down at each end, then coming back.
 2. Climb onto the log, wait for the block to come close, and jump onto it. Stand still. The block carries the player left and right.
 3. When the block slides toward the top ground, jump across.
@@ -180,6 +197,8 @@ Quick notes: the block slides 40 pixels each way from where you placed it (700),
 - [ ] Standing still on the block, the player rides along with it
 
 ## Part 4 · Save as a new game
+
+[▶ Watch this part (4:51)](https://youtu.be/NK9VvvWP_Zs?t=291)
 
 Use **Save as**, not Save, so your earlier game stays as it was and this becomes a new game.
 
