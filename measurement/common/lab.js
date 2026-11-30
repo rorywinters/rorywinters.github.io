@@ -1,5 +1,6 @@
 // ==========================================================
 //  MEASUREMENT LAB - shared practice engine - V3 (grade 7–8 tools)
+//  V16: T.homeEachItem: every new question opens on the whole (home) view.
 //  V15: end of round = big results banner (common/results.js) with
 //  "Review the ones I missed": each missed object reopens with its reading
 //  shown and zoomed; T.markAnswer(g, it, key) can also draw where the
@@ -307,7 +308,7 @@ function start(T) {
     if (window.MLabLive) MLabLive.mark(LIVE, it);   // Show reading on = this object scores 0
     fillSelect();
     // tools where objects may be off 0 always open a new question zoomed out (whole view), so the view never gives it away
-    preset(T.align && it.state === 'todo' ? HOME.id : view === 'free' ? HOME.id : view);
+    preset((T.align || T.homeEachItem) && it.state === 'todo' && !S.review ? HOME.id : view === 'free' ? HOME.id : view);
     // V10: the cursor waits in the answer box for every new question (type the reading straight away; click elsewhere to do anything else)
     if (it.state === 'todo' && !(T.noInput && T.noInput(it))) setTimeout(() => { try { focusAnswer(); } catch (e) {} }, 0);
   }

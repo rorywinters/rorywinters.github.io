@@ -93,7 +93,7 @@
 <script src="../common/testmode.js?v=1"></script>
 <script src="../common/liveread.js?v=2"></script>
 <script src="../common/results.js?v=1"></script>
-<script src="../common/lab.js?v=22"></script>
+<script src="../common/lab.js?v=23"></script>
 <script>window.ML_LEVEL = '7-8';</script>
 <script>
 // ==========================================================
@@ -406,7 +406,7 @@ function setRider(r, v) {
   const it = API.cur(); if (it.state !== 'todo' || v === null || it.r[r] === v) return;
   it.r[r] = v; API.redraw();
 }
-MLab.start({ views, makeRound, draw: (g, it, rev) => { draw(g, it, rev); if (API) { status(); swingTo(tilt(it)); } }, parse, hint, format, breakdown,
+MLab.start({ views, homeEachItem: true, makeRound, draw: (g, it, rev) => { draw(g, it, rev); if (API) { status(); swingTo(tilt(it)); } }, parse, hint, format, breakdown,
   unit: () => 'g', inputmode: 'decimal',
   live: it => ({ big: (riderTenths(it) / 10).toFixed(1) + ' g', small: balanced(it) ? 'balanced: the riders add up to the mass' : 'what the riders add up to (not balanced yet)' }),   // Show reading follows the riders
   roundDone(items, el) {      // 8 or more with no hints on Level 7: offer Level 9

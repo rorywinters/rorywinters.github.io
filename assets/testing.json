@@ -1,5 +1,12 @@
 [
   {
+    "id": "tbb-whole-each",
+    "date": "Nov 30",
+    "title": "Triple beam balance: each new question opens on the whole balance",
+    "url": "/measurement/triple-beam-balance/",
+    "note": "Zoom into the 1 g beam, answer, press Next: the next object starts on Whole balance."
+  },
+  {
     "id": "building-tape-v5",
     "date": "Nov 30",
     "title": "Building tape V5: objects start off the tape, ruler-style buttons",
