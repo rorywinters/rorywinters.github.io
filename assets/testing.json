@@ -1,5 +1,12 @@
 [
   {
+    "id": "rr-narrow-v1",
+    "date": "Nov 30",
+    "title": "NEW: Road Ready build 30 — Narrow residential streets",
+    "url": "/driving/road-ready/?course=narrow",
+    "note": "Cars parked on one or both sides; meet oncoming cars where only one fits. Whose side is blocked waits in a gap; both blocked = first one in goes; one rude driver per drive. Learner shows hints on the GPS. Check the yield rules, 1 m from parked cars, playground zone hours 7:00–21:00."
+  },
+  {
     "id": "rr-parallel-v1",
     "date": "Nov 30",
     "title": "NEW: Road Ready build 29 — Parallel parking on the street",
