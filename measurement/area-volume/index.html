@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- MEASUREMENT LAB - AREA & VOLUME CONVERSIONS - V9 (test version for Rory) -->
+<!-- MEASUREMENT LAB - AREA & VOLUME CONVERSIONS - V10 (test version for Rory) -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<title>Measurement Lab — Area &amp; volume conversions (V9)</title>
+<title>Measurement Lab — Area &amp; volume conversions (V10)</title>
 <link rel="stylesheet" href="../common/lab.css?v=9">
 <style>
 .pic{background:linear-gradient(#fbfdff,#e7eff5);border:1px solid var(--line);border-radius:10px;padding:6px}
@@ -20,6 +20,15 @@
 .wrow .tag{font-size:.85rem;font-weight:700}.wrow .tag.ok{color:var(--good)}.wrow .tag.no{color:var(--bad)}
 .whead{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#5b4b9a;margin-top:4px}
 .match{padding:6px 10px;border-radius:8px;background:#f6f3fe;border:1px solid #cfc5f2;color:#3b2d7a;font-weight:600}
+/* V10: question tabs: do the 10 objects in any order */
+.qtabs{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 8px;align-items:center}
+.qtabs::before{content:'Questions';font-size:.75rem;color:var(--muted,#5a6b78);text-transform:uppercase;letter-spacing:.04em;margin-right:4px}
+.qtabs button{min-width:36px;min-height:34px;padding:2px 8px;border-radius:8px;border:1px solid #b4c4d0;background:#fff;font:inherit;font-weight:700;cursor:pointer;color:#1b2a35}
+.qtabs button.cur{outline:3px solid #f5b301;outline-offset:1px}
+.qtabs button.ok{background:#dcfce7;border-color:#16a34a;color:#14532d}
+.qtabs button.half{background:#fef9c3;border-color:#ca8a04;color:#713f12}
+.qtabs button.no{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+.qtabs button.tried{border-style:dashed}
 #nextLevel{background:#16a34a;border-color:#15803d;color:#fff;font-weight:700}
 @media (max-width:640px){.wrow .wl{min-width:0;flex-basis:100%}}
 </style>
@@ -43,6 +52,7 @@
       <button data-m="both">Both</button></div>
   </div>
   <div class="card">
+    <div class="qtabs" id="qtabs" role="group" aria-label="Questions: pick any one"></div>
     <div class="task" id="task">Object 1 of 10</div>
     <div id="facts" style="margin-top:4px"></div>
     <div class="work" id="work"></div>
@@ -67,14 +77,14 @@
     </details>
   </div>
 </main>
-<footer>V9 · Test version. Level 10: lengths. Level 10+: area of a rectangle. Level 10++: volume of a box. Shape: Combined adds an L shape (two rectangles) and a box with a cube on top. Whole centimetres under 10. Manitoba Grade 10 Introduction to Applied and Pre-Calculus Mathematics, 10I.M.2 and 10I.M.3.</footer>
+<footer>V10 · Test version. Level 10: lengths. Level 10+: area of a rectangle. Level 10++: volume of a box. Shape: Combined adds an L shape (two rectangles) and a box with a cube on top. Whole centimetres under 10. Manitoba Grade 10 Introduction to Applied and Pre-Calculus Mathematics, 10I.M.2 and 10I.M.3.</footer>
 <script src="../common/levels.js?v=6"></script>
 <script src="../common/session.js?v=7"></script>
 <script src="../common/testmode.js?v=2"></script>
 <script src="../common/results.js?v=2"></script>
 <script>
 // ==========================================================
-//  MEASUREMENT LAB - AREA & VOLUME CONVERSIONS - V9
+//  MEASUREMENT LAB - AREA & VOLUME CONVERSIONS - V10
 //  Level 1 (10): convert one length, cm -> in.
 //  Level 2 (10+): rectangle, area cm² -> in².  Level 3 (10++): box, volume cm³ -> in³.
 //  All sizes are whole centimetres from 1 to 9.
@@ -273,18 +283,29 @@ function draw(it) {
 }
 
 // ---------- round ----------
-let items = [], cur = 0, done = false, reviewing = false;
+let items = [], cur = 0, done = false, reviewing = false, ended = false;
+// V10 (Rory): question tabs so a student can see all 10 and do them in any order
+function paintTabs() {
+  const box = $('qtabs'); if (!box) return;
+  box.innerHTML = items.map((it, i) => {
+    const c = it.done ? (it.points === 1 ? 'ok' : it.points === 0.5 ? 'half' : 'no') : it.tries ? 'tried' : '';
+    const st = it.done ? (it.points === 1 ? 'right' : it.points === 0.5 ? 'right on the second try' : 'not right') : it.tries ? 'started' : 'not done yet';
+    return `<button type="button" data-q="${i}" class="${c}${i === cur ? ' cur' : ''}" title="Question ${i + 1}: ${it.name} (${st})" aria-label="Question ${i + 1}, ${st}">${i + 1}${it.done ? (it.points === 1 ? ' ✓' : it.points === 0.5 ? ' ½' : ' ✗') : ''}</button>`;
+  }).join('');
+  box.querySelectorAll('button').forEach(b => b.onclick = () => { cur = +b.dataset.q; show(items[cur].done); });
+}
+const nextOpen = () => { for (let k = 1; k <= 10; k++) { const i = (cur + k) % 10; if (!items[i].done) return i; } return -1; };
 function newRound() {
   ML.paint(LEVEL); window.MLabToolSuffix = suffix();
   $('shapeRow').style.display = LEVEL === 1 ? 'none' : '';
   document.querySelectorAll('[data-shape]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.shape === SHAPE)));
   document.querySelectorAll('[data-m]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === prMethod)));
   $('methodRow').style.display = LEVEL === 1 ? 'none' : '';
-  items = makeRound(); cur = 0; $('summary').classList.add('hidden'); $('summary').innerHTML = ''; show();
+  items = makeRound(); cur = 0; ended = false; $('summary').classList.add('hidden'); $('summary').innerHTML = ''; show();
 }
 function show(review) {
   const it = items[cur], S = steps(it); reviewing = !!review;
-  draw(it);
+  draw(it); paintTabs();
   const badge = TM.mode === 'test' && LEVEL > 1 ? ` <span class="tmBanner">${TM.test.label}</span>` : TM.mode === 'test' ? ' <span class="tmBanner">Test</span>' : '';
   $('task').innerHTML = `Object ${cur + 1} of 10: ${it.name}${badge}`;
   { const ht = document.getElementById('howTo'); if (ht) { ht.hidden = TM.mode === 'test'; if (ht.hidden) ht.open = false; } }   // V3: no formulas or how-to in a test
@@ -295,7 +316,10 @@ function show(review) {
   const ins = $('work').querySelectorAll('input');
   ins.forEach(inp => inp.addEventListener('keydown', e => { if (e.key === 'Enter') check(); }));
   if (review) { S.filter(s => !s.head).forEach(s => { const inp = $('work').querySelector(`[data-s="${s.id}"]`); inp.value = s.alt !== undefined ? f2(s.alt) : s.tol < 0.01 ? String(s.val) : f2(s.val); inp.readOnly = true; inp.className = 'ok'; });
-    $('breakdown').innerHTML = '<b>Working:</b><br>' + S.filter(s => !s.head).map(s => s.how).join('<br>'); $('breakdown').classList.remove('hidden'); return; }
+    $('breakdown').innerHTML = '<b>Working:</b><br>' + S.filter(s => !s.head).map(s => s.how).join('<br>'); $('breakdown').classList.remove('hidden');
+    $('check').disabled = true; $('hintBtn').disabled = true; $('next').disabled = !items.length || nextOpen() < 0;   // V10: looking back at a finished question
+    if (!ended) { $('feedback').textContent = 'Done: ' + (it.points === 1 ? '1 point' : it.points === 0.5 ? '½ point' : '0 points') + '. The right answers are shown.'; $('feedback').className = it.points ? 'good' : 'bad'; }
+    return; }
   done = false; $('feedback').textContent = ''; $('feedback').className = ''; $('breakdown').classList.add('hidden');
   $('next').disabled = true; $('check').disabled = false; $('hintBtn').disabled = false;
   $('scoreChip').textContent = `Score ${fmt(items.reduce((a, x) => a + x.points, 0))} / 10`;
@@ -319,7 +343,8 @@ function finish(msg, good) {
   $('breakdown').innerHTML = '<b>Working:</b><br>' + S.map(s => s.how).join('<br>'); $('breakdown').classList.remove('hidden');
   $('check').disabled = true; $('hintBtn').disabled = true; $('next').disabled = false;
   $('scoreChip').textContent = `Score ${fmt(items.reduce((a, x) => a + x.points, 0))} / 10`;
-  if (cur === 9) { $('next').disabled = true; endRound(); } else $('next').focus();
+  it.done = true; paintTabs();
+  if (nextOpen() < 0) { $('next').disabled = true; if (!ended) { ended = true; endRound(); } } else $('next').focus();
 }
 function hint() {
   if (done) return; const it = items[cur], S = steps(it).filter(s => !s.head);
@@ -349,7 +374,7 @@ document.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { prMethod 
 document.querySelectorAll('[data-shape]').forEach(b => b.onclick = () => { SHAPE = b.dataset.shape; try { localStorage.setItem('avc-shape', SHAPE); } catch (e) {}
   const u = new URL(location.href); if (SHAPE === 'combo') u.searchParams.set('shape', 'combined'); else u.searchParams.delete('shape'); history.replaceState(null, '', u.pathname + u.search.replace(/%2B/g, '+')); newRound(); });
 $('check').onclick = check; $('hintBtn').onclick = hint;
-$('next').onclick = () => { if (cur < 9) { cur++; show(); } };
+$('next').onclick = () => { const i = nextOpen(); if (i >= 0) { cur = i; show(); } };
 newRound();
 }
 </script>
