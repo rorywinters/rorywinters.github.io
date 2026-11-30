@@ -431,13 +431,13 @@ function updLamps() {
 }
 
 // ---------- AI traffic on final (taxi lesson: give way) ----------
-function aiStart() { Object.assign(ai, { on: true, phase: 'final', x: RW.x1 + 1300, z: RW.z, y: 1300 * Math.tan(3 * Math.PI / 180) + 1.2, h: 270, v: 34, t: 0 }); ai.mesh.visible = true; }
+function aiStart() { Object.assign(ai, { on: true, phase: 'final', x: RW.x1 + 420, z: RW.z, y: 640 * Math.tan(3 * Math.PI / 180) + 1.2, h: 270, v: 36, t: 0 }); ai.mesh.visible = true; }   // short final: about 18 s to touchdown, about 35 s until the runway is clear
 function aiStop() { ai.on = false; ai.mesh.visible = false; ai.phase = ''; }
 function aiStep(dt) {
   if (!ai.on) return;
   ai.t += dt;
-  if (ai.phase === 'final') { ai.x -= ai.v * dt; const aim = RW.x1 - 280; ai.y = Math.max(1.22, (ai.x - aim) * Math.tan(3 * Math.PI / 180) + 1.22 + Math.max(0, 6 - (ai.x - aim) * 0.05)); if (ai.x < aim + 20) ai.phase = 'roll'; }
-  else if (ai.phase === 'roll') { ai.y = 1.22; ai.v = Math.max(7, ai.v - 2.6 * dt); ai.x -= ai.v * dt; if (ai.x < W.TWY.conn[1] + 12) { ai.phase = 'exit'; ai.v = 6; } }
+  if (ai.phase === 'final') { ai.x -= ai.v * dt; const aim = RW.x1 - 220; ai.y = Math.max(1.22, (ai.x - aim) * Math.tan(3 * Math.PI / 180) + 1.22 + Math.max(0, 6 - (ai.x - aim) * 0.05)); if (ai.x < aim + 20) ai.phase = 'roll'; }
+  else if (ai.phase === 'roll') { ai.y = 1.22; ai.v = Math.max(8, ai.v - 4 * dt); ai.x -= ai.v * dt; if (ai.x < W.TWY.conn[1] + 12) { ai.phase = 'exit'; ai.v = 6; } }
   else if (ai.phase === 'exit') { ai.h = Math.min(180, ai.h + 0) ; ai.h -= 0; const tx = W.TWY.conn[1]; ai.x += (tx - ai.x) * Math.min(1, dt * 1.5); ai.z += ai.v * dt; ai.h = 180 + 90 * clamp((RW.z + 30 - ai.z) / 30, 0, 1); if (ai.z > RW.z + 40) ai.phase = 'clear'; }
   else if (ai.phase === 'clear') { ai.z += 5 * dt; if (ai.z > W.TWY.z - 8) { ai.v = 0; } }
   ai.mesh.position.set(ai.x, ai.y, ai.z);
@@ -513,25 +513,46 @@ function rainTick(dt, eye) {
   }
   if (SET.rain !== 'on' || viewMode !== 'cockpit') { RAIN.drops.length = 0; return; }
   const top = 0, bot = H_ - (panelPx || H_ * 0.3);
-  const rate = (cloudDepth(eye) > 0.3 ? 0 : 60) * dt * (1 + (plane.out.kias || 0) / 60);
-  for (let k = 0; k < rate; k++) if (RAIN.drops.length < 500) RAIN.drops.push({ x: Math.random() * W_, y: top + Math.random() * (bot - top), r: 1 + Math.random() * 2.2, v: 0 });
-  // air flow pushes drops up the screen when fast
-  const flow = clamp(((plane.out.kias || 0) - 30) / 60, 0, 1);
-  // the wiper (pivot at the bottom middle of the windscreen)
-  if (S.wiper && SET.wiper === 'on') { RAIN.wipe += RAIN.wipeDir * dt * 1.6; if (RAIN.wipe > 1) { RAIN.wipe = 1; RAIN.wipeDir = -1; } if (RAIN.wipe < 0) { RAIN.wipe = 0; RAIN.wipeDir = 1; } }
-  const pivX = W_ * 0.5, pivY = bot, len = Math.min(W_ * 0.42, (bot - top) * 1.1), ang = Math.PI * (0.08 + 0.84 * RAIN.wipe);
-  const wx = pivX - Math.cos(ang) * len, wy = pivY - Math.sin(ang) * len;
-  rainG.fillStyle = 'rgba(200,215,235,.55)';
+  // drops land on the glass (fewer inside a cloud: there it is mist), more when fast
+  const kias = plane.out.kias || 0;
+  const rate = (cloudDepth(eye) > 0.3 ? 15 : 90) * dt * (1 + kias / 50);
+  for (let k = 0; k < rate; k++) if (RAIN.drops.length < 700) RAIN.drops.push({ x: Math.random() * W_, y: top + Math.random() * (bot - top), r: 1.4 + Math.random() * 3, tx: 0, ty: 0, age: 0 });
+  // at speed the air pushes drops UP and OUT across the glass; slow or stopped, big drops run DOWN
+  const flow = clamp((kias - 25) / 60, 0, 1);
+  // the wiper (fun: a real Cessna has none). One arm, pivot at the bottom middle of the windscreen.
+  const wOn = SET.wiper === 'on';
+  if (S.wiper && wOn) { RAIN.wipe += RAIN.wipeDir * dt * 1.7; if (RAIN.wipe > 1) { RAIN.wipe = 1; RAIN.wipeDir = -1; } if (RAIN.wipe < 0) { RAIN.wipe = 0; RAIN.wipeDir = 1; } }
+  else if (RAIN.wipe > 0) RAIN.wipe = Math.max(0, RAIN.wipe - dt * 1.7);          // parks at the bottom
+  const pivX = W_ * 0.5, pivY = bot + 6, len = Math.min(W_ * 0.44, (bot - top) * 1.05), ang = Math.PI * (0.04 + 0.92 * RAIN.wipe);
+  const ux = -Math.cos(ang), uy = -Math.sin(ang), b0 = len * 0.3;           // the blade covers 30-100 % of the arm
+  // wet glass tint
+  rainG.fillStyle = 'rgba(170,185,200,0.07)'; rainG.fillRect(0, top, W_, bot - top);
   RAIN.drops = RAIN.drops.filter(d => {
-    d.y -= flow * 80 * dt * (0.5 + d.r / 3); d.x += (d.x - W_ / 2) / W_ * flow * 40 * dt;
-    if (d.y < top) return false;
-    if (S.wiper && SET.wiper === 'on') {        // distance from the wiper blade line
-      const t = clamp(((d.x - pivX) * (wx - pivX) + (d.y - pivY) * (wy - pivY)) / (len * len), 0, 1);
-      if (Math.hypot(d.x - (pivX + (wx - pivX) * t), d.y - (pivY + (wy - pivY) * t)) < 9) return false;
+    d.age += dt;
+    let vx = (d.x - W_ / 2) / W_ * flow * 90, vy = -flow * 140 * (0.4 + d.r / 4);
+    if (flow < 0.2 && d.r > 3.2) vy += 25 * (1 - flow * 5);                  // heavy drops run down when slow
+    d.x += vx * dt; d.y += vy * dt;
+    if (d.y < top - 4 || d.y > bot + 4 || d.x < -4 || d.x > W_ + 4) return false;
+    if (wOn && (S.wiper || RAIN.wipe > 0)) {          // wiped off when the blade passes over it
+      const px = d.x - pivX, py = d.y - pivY, along = px * ux + py * uy, across = Math.abs(px * uy - py * ux);
+      if (along > b0 - 4 && along < len + 4 && across < 10) return false;
     }
-    rainG.beginPath(); rainG.arc(d.x, d.y, d.r, 0, 7); rainG.fill(); return true;
+    // a drop: a dark rim, a bright spot (it bends the light), a streak when it moves
+    const sp = Math.hypot(vx, vy);
+    if (sp > 20) { rainG.strokeStyle = 'rgba(205,220,238,.35)'; rainG.lineWidth = d.r * 0.9; rainG.beginPath(); rainG.moveTo(d.x, d.y); rainG.lineTo(d.x - vx * 0.06, d.y - vy * 0.06); rainG.stroke(); }
+    rainG.fillStyle = 'rgba(40,55,70,.35)'; rainG.beginPath(); rainG.arc(d.x, d.y, d.r, 0, 7); rainG.fill();
+    rainG.fillStyle = 'rgba(225,235,245,.75)'; rainG.beginPath(); rainG.arc(d.x - d.r * 0.3, d.y - d.r * 0.35, d.r * 0.45, 0, 7); rainG.fill();
+    return true;
   });
-  if (SET.wiper === 'on') { rainG.strokeStyle = '#111'; rainG.lineWidth = 6; rainG.beginPath(); rainG.moveTo(pivX, pivY); rainG.lineTo(wx, wy); rainG.stroke(); }
+  if (wOn) {
+    const ex = pivX + ux * len, ey = pivY + uy * len, bx = pivX + ux * b0, by = pivY + uy * b0;
+    rainG.lineCap = 'round';
+    rainG.strokeStyle = '#2a2d31'; rainG.lineWidth = 5; rainG.beginPath(); rainG.moveTo(pivX, pivY); rainG.lineTo(ex - ux * 8, ey - uy * 8); rainG.stroke();          // arm
+    rainG.strokeStyle = '#0b0c0d'; rainG.lineWidth = 9; rainG.beginPath(); rainG.moveTo(bx, by); rainG.lineTo(ex, ey); rainG.stroke();                              // blade
+    rainG.strokeStyle = '#4a4f56'; rainG.lineWidth = 2; rainG.beginPath(); rainG.moveTo(bx + uy * 3, by - ux * 3); rainG.lineTo(ex + uy * 3, ey - ux * 3); rainG.stroke();   // its metal frame
+    rainG.fillStyle = '#1a1c1f'; rainG.beginPath(); rainG.arc(pivX, pivY, 9, 0, 7); rainG.fill();
+    rainG.lineCap = 'butt';
+  }
 }
 
 // ---------- the Learner guide: circuit path and glide slope in the air ----------

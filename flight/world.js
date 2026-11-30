@@ -129,6 +129,7 @@ export function surface(x, z) {
 // buildings you can fly into (axis-aligned boxes: x0, x1, z0, z1, top)
 export const OBST = [];
 export function hitObstacle(x, y, z) {
+  if (y > 25) return false;
   for (const o of OBST) if (y < o.top && x > o.x0 && x < o.x1 && z > o.z0 && z < o.z1) return true;
   return false;
 }
@@ -335,6 +336,32 @@ export function buildWorld(scene, renderer) {
     for (let s = 120; s <= 380; s += 16) trees.push([...at(s, -60)].filter((_, k) => k !== 1 && k !== 3).concat(0.9));
     for (let s = 1300; s <= 1520; s += 16) trees.push([...at(s, 70)].filter((_, k) => k !== 1 && k !== 3).concat(1));
     add(merge(farm), M(0xc9302c)); add(merge(roofs), M(0x5a5a5a)); add(merge(bins), M(0xb9bec4));
+  }
+  // --- the other Road Ready map boxes, seen from the air (simple: streets, houses, a park) ---
+  // NARROW STREETS (narrowstreets.js): a 4 x 3 grid, X0 1600, Z0 -2900, blocks 150 x 130 m, three street widths.
+  // PARALLEL PARKING streets (parallel.js): Main St and Hill St crossing at (-2600, -2600).
+  {
+    const streets = [], nh = [], park = [];
+    const NX0 = 1600, NZ0 = -2900, BX = 150, BZ = 130, W_EW = [10, 8.6, 6.8], W_NS = [6.8, 10, 8.6, 6.8];
+    for (let j = 0; j < 3; j++) streets.push(rect(NX0 - 3, NX0 + 3 * BX + 3, NZ0 + j * BZ - W_EW[j] / 2, NZ0 + j * BZ + W_EW[j] / 2, 0.06));
+    for (let i = 0; i < 4; i++) streets.push(rect(NX0 + i * BX - W_NS[i] / 2, NX0 + i * BX + W_NS[i] / 2, NZ0 - 3, NZ0 + 2 * BZ + 3, 0.061));
+    const houseAt = (x, z, w, d) => { nh.push([x, z, w, d, rr(3.2, 5), pick(houseCols)]); };
+    for (let j = 0; j < 3; j++) for (let i = 0; i < 3; i++) for (const s of [-1, 1]) {
+      if (j === 1 && i === 1 && s === -1) continue;                         // the park (playground zone) north of this block
+      for (let x = NX0 + i * BX + 12; x < NX0 + (i + 1) * BX - 12; x += 13) houseAt(x, NZ0 + j * BZ + s * (W_EW[j] / 2 + 10), 9, 10);
+    }
+    park.push(rect(NX0 + BX + 8, NX0 + 2 * BX - 8, NZ0 + BZ - 60, NZ0 + BZ - 9, 0.05));
+    const PO = { x: -2600, z: -2600 };
+    streets.push(rect(PO.x - 260, PO.x + 260, PO.z - 6, PO.z + 6, 0.06), rect(PO.x - 6, PO.x + 6, PO.z - 300, PO.z + 300, 0.061));
+    for (let t = -240; t <= 240; t += 14) for (const s of [-1, 1]) { if (Math.abs(t) > 16) { houseAt(PO.x + t, PO.z + s * 20, 9, 10); } }
+    for (let t = -280; t <= 280; t += 14) for (const s of [-1, 1]) { if (Math.abs(t) > 26) houseAt(PO.x + s * 20, PO.z + t, 10, 9); }
+    add(merge(streets), roadMat); add(merge(park), M(0x5f9a45));
+    const box = new THREE.BoxGeometry(1, 1, 1); box.translate(0, 0.5, 0);
+    const walls = new THREE.InstancedMesh(box, M(0xffffff), nh.length);
+    const roofG = new THREE.ConeGeometry(0.75, 1, 4); roofG.rotateY(Math.PI / 4); roofG.translate(0, 0.5, 0);
+    const roofs = new THREE.InstancedMesh(roofG, M(0x6b4a3a), nh.length), m4 = new THREE.Matrix4(), col = new THREE.Color();
+    nh.forEach(([x, z, w, d, h, c], i) => { m4.makeScale(w, h, d).setPosition(x, 0, z); walls.setMatrixAt(i, m4); walls.setColorAt(i, col.setHex(c)); m4.makeScale(w * 1.35, 2.6, d * 1.35).setPosition(x, h, z); roofs.setMatrixAt(i, m4); OBST.push({ x0: x - w / 2, x1: x + w / 2, z0: z - d / 2, z1: z + d / 2, top: h + 2 }); });
+    G.group.add(walls, roofs);
   }
   // --- shelterbelts and trees around (instanced cones) ---
   for (let i = 0; i < 260; i++) { const x = rr(-3000, 6000), z = rr(-4000, 3000); if (surface(x, z) !== 'grass' || (x > TOWN.x0 - 30 && x < TOWN.x1 + 30 && z > TOWN.z0 - 30 && z < PLOT.z1 + 30) || (x > RWY.x0 - 350 && x < RWY.x1 + 350 && z > RWY.z - 220 && z < -40) || (x > CBOX.x0 && x < CBOX.x1 && z > CBOX.z0 && z < CBOX.z1) || Math.abs(x - STRIP.x) < 120) continue; const n = 4 + (rnd() * 8 | 0), ax = rnd() < 0.5; for (let k = 0; k < n; k++) trees.push([x + (ax ? k * 9 : 0), z + (ax ? 0 : k * 9), rr(0.9, 1.4)]); }
