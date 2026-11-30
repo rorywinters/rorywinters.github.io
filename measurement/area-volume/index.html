@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- MEASUREMENT LAB - AREA & VOLUME CONVERSIONS - V4 (test version for Rory) -->
+<!-- MEASUREMENT LAB - AREA & VOLUME CONVERSIONS - V5 (test version for Rory) -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<title>Measurement Lab — Area &amp; volume conversions (V4)</title>
+<title>Measurement Lab — Area &amp; volume conversions (V5)</title>
 <link rel="stylesheet" href="../common/lab.css?v=9">
 <style>
 .pic{background:linear-gradient(#fbfdff,#e7eff5);border:1px solid var(--line);border-radius:10px;padding:6px}
@@ -66,14 +66,14 @@
     </details>
   </div>
 </main>
-<footer>V4 · Test version. Level 10: lengths. Level 10+: area of a rectangle. Level 10++: volume of a box. Whole centimetres under 10. Manitoba Grade 10 Introduction to Applied and Pre-Calculus Mathematics, 10I.M.2 and 10I.M.3.</footer>
+<footer>V5 · Test version. Level 10: lengths. Level 10+: area of a rectangle. Level 10++: volume of a box. Whole centimetres under 10. Manitoba Grade 10 Introduction to Applied and Pre-Calculus Mathematics, 10I.M.2 and 10I.M.3.</footer>
 <script src="../common/levels.js?v=6"></script>
 <script src="../common/session.js?v=6"></script>
 <script src="../common/testmode.js?v=2"></script>
 <script src="../common/results.js?v=2"></script>
 <script>
 // ==========================================================
-//  MEASUREMENT LAB - AREA & VOLUME CONVERSIONS - V4
+//  MEASUREMENT LAB - AREA & VOLUME CONVERSIONS - V5
 //  Level 1 (10): convert one length, cm -> in.
 //  Level 2 (10+): rectangle, area cm² -> in².  Level 3 (10++): box, volume cm³ -> in³.
 //  All sizes are whole centimetres from 1 to 9.
@@ -141,26 +141,46 @@ const ok = (s, raw) => { const v = parseFloat(String(raw).replace(',', '.')); if
 function draw(it) {
   const g = $('stage'), d = it.d, C = 'class', col = '#5b4b9a';
   let h = '';
-  const dim = (x1, y1, x2, y2, t, tx, ty) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#c2410c" stroke-width="2" marker-start="url(#a)" marker-end="url(#a)"/><text x="${tx}" y="${ty}" font-size="20" font-weight="700" fill="#9a3412" text-anchor="middle">${t}</text>`;
+  // V5: drafting conventions (Rory): thin extension lines that start a small gap off the object and run a little past
+  // the dimension line; the dimension line ends in narrow filled arrowheads that touch the extension lines; the size
+  // sits in a break in the middle of the dimension line and always reads horizontally (unidirectional).
+  const LC = '#c2410c', TC = '#9a3412', GAP = 4, EXT = 7, OFF = 34, FS = 20;
+  const tw = (t) => t.length * FS * 0.56 + 12;                       // width of the break for the text
+  const ext = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${LC}" stroke-width="1.3"/>`;
+  const txt = (x, y, t) => `<text x="${x}" y="${y + FS * 0.36}" font-size="${FS}" font-weight="700" fill="${TC}" text-anchor="middle">${t}</text>`;
+  // a dimension between points P and Q (already moved off the object), with the text in a break at the middle
+  const dimLine = (px, py, qx, qy, t) => {
+    const L = Math.hypot(qx - px, qy - py), ux = (qx - px) / L, uy = (qy - py) / L, mx = (px + qx) / 2, my = (py + qy) / 2;
+    const br = Math.abs(ux) > 0.9 ? tw(t) / 2 : FS * 0.75;            // horizontal text: wide break on a level line, short on an upright one
+    const half = Math.min(br, L / 2 - 14);
+    if (half < 6) return `<line x1="${px}" y1="${py}" x2="${qx}" y2="${qy}" stroke="${LC}" stroke-width="1.5" marker-start="url(#a)" marker-end="url(#a)"/>` + txt(mx, my - FS, t);
+    return `<line x1="${px}" y1="${py}" x2="${mx - ux * half}" y2="${my - uy * half}" stroke="${LC}" stroke-width="1.5" marker-start="url(#a)"/>` +
+      `<line x1="${mx + ux * half}" y1="${my + uy * half}" x2="${qx}" y2="${qy}" stroke="${LC}" stroke-width="1.5" marker-end="url(#a)"/>` + txt(mx, my, t);
+  };
+  const dimBelow = (x1, x2, yObj, t) => { const y = yObj + OFF; return ext(x1, yObj + GAP, x1, y + EXT) + ext(x2, yObj + GAP, x2, y + EXT) + dimLine(x1, y, x2, y, t); };
+  const dimLeft = (y1, y2, xObj, t) => { const x = xObj - OFF - tw(t) / 2 + 10; return ext(xObj - GAP, y1, x - EXT, y1) + ext(xObj - GAP, y2, x - EXT, y2) + dimLine(x, y1, x, y2, t); };
   const big = Math.max(...d), S = Math.min(44, 300 / big);   // px per cm: small objects are drawn bigger (not to scale)
   if (d.length === 1) {
     const w = d[0] * S, x = 300 - w / 2;
-    h += `<rect x="${x}" y="130" width="${w}" height="34" rx="8" fill="#cdbff3" stroke="${col}" stroke-width="2"/>` + dim(x, 200, x + w, 200, d[0] + ' cm', 300, 232);
+    h += `<rect x="${x}" y="130" width="${w}" height="34" rx="8" fill="#cdbff3" stroke="${col}" stroke-width="2"/>` + dimBelow(x, x + w, 164, d[0] + ' cm');
   } else if (d.length === 2) {
-    const k = Math.min(S, 190 / d[1]), w = d[0] * k, hh = d[1] * k, x = 300 - w / 2, y = 185 - hh / 2;
+    const k = Math.min(S, 190 / d[1]), w = d[0] * k, hh = d[1] * k, x = 330 - w / 2, y = 175 - hh / 2;
     h += `<rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="4" fill="#cdbff3" stroke="${col}" stroke-width="2"/>` +
-      dim(x, y + hh + 18, x + w, y + hh + 18, d[0] + ' cm', 300, y + hh + 46) + dim(x - 18, y, x - 18, y + hh, '', 0, 0) +
-      `<text x="${x - 28}" y="${y + hh / 2 + 7}" font-size="20" font-weight="700" fill="#9a3412" text-anchor="end">${d[1]} cm</text>`;
+      dimBelow(x, x + w, y + hh, d[0] + ' cm') + dimLeft(y, y + hh, x, d[1] + ' cm');
   } else {
-    const s = Math.min(40, 260 / (d[0] + d[1] * .5), 190 / (d[2] + d[1] * .5)), w = d[0] * s, hh = d[2] * s, dp = d[1] * s * .5, x = 290 - (w + dp) / 2, y = 175 - (hh - dp) / 2;   // front face at (x,y)
+    const s = Math.min(40, 260 / (d[0] + d[1] * .5), 190 / (d[2] + d[1] * .5)), w = d[0] * s, hh = d[2] * s, dp = d[1] * s * .5, x = 300 - (w + dp) / 2, y = 175 - (hh - dp) / 2;   // front face at (x,y)
     h += `<polygon points="${x},${y} ${x + dp},${y - dp} ${x + w + dp},${y - dp} ${x + w},${y}" fill="#ddd3f7" stroke="${col}" stroke-width="2"/>` +
       `<polygon points="${x + w},${y} ${x + w + dp},${y - dp} ${x + w + dp},${y + hh - dp} ${x + w},${y + hh}" fill="#b4a3e6" stroke="${col}" stroke-width="2"/>` +
       `<rect x="${x}" y="${y}" width="${w}" height="${hh}" fill="#cdbff3" stroke="${col}" stroke-width="2"/>` +
-      dim(x, y + hh + 18, x + w, y + hh + 18, d[0] + ' cm', x + w / 2, y + hh + 46) +
-      dim(x + w + 14, y + hh + 6, x + w + dp + 14, y + hh - dp + 6, '', 0, 0) + `<text x="${x + w + dp / 2 + 26}" y="${y + hh - dp / 2 + 22}" font-size="20" font-weight="700" fill="#9a3412">${d[1]} cm</text>` +
-      dim(x - 18, y, x - 18, y + hh, '', 0, 0) + `<text x="${x - 28}" y="${y + hh / 2 + 7}" font-size="20" font-weight="700" fill="#9a3412" text-anchor="end">${d[2]} cm</text>`;
+      dimBelow(x, x + w, y + hh, d[0] + ' cm') + dimLeft(y, y + hh, x, d[2] + ' cm');
+    // depth: along the receding edge, off to the right; extension lines run level out from the two bottom-right corners
+    const ax = x + w, ay = y + hh, bx = x + w + dp, by = y + hh - dp, o = OFF;
+    const t3 = d[1] + ' cm', mx = (ax + bx) / 2 + o, my = (ay + by) / 2;   // a short slanted dimension: unbroken line, size beside it
+    h += ext(ax + GAP, ay, ax + o + EXT, ay) + ext(bx + GAP, by, bx + o + EXT, by) +
+      `<line x1="${ax + o}" y1="${ay}" x2="${bx + o}" y2="${by}" stroke="${LC}" stroke-width="1.5" marker-start="url(#a)" marker-end="url(#a)"/>` +
+      `<text x="${mx + 14}" y="${my + FS * 0.36}" font-size="${FS}" font-weight="700" fill="${TC}" text-anchor="start">${t3}</text>`;
   }
-  g.innerHTML = `<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#c2410c"/></marker></defs>
+  g.innerHTML = `<defs><marker id="a" viewBox="0 0 12 6" refX="12" refY="3" markerWidth="12" markerHeight="6" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.6 L12,3 L0,5.4 z" fill="#c2410c"/></marker></defs>
     <text x="16" y="34" font-size="22" font-weight="700" fill="#1b2a35">${it.name}</text>
     <text x="16" y="58" font-size="15" fill="#5a6b78">${d.length === 1 ? 'length' : d.length === 2 ? 'length × width (a flat rectangle)' : 'length × width × height (a box)'} · not drawn to scale</text>${h}`;
   // fit everything (labels included) inside the picture, so nothing is cut off at the bottom or sides
