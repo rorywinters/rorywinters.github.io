@@ -1649,7 +1649,7 @@ function crRules(dt) {
   // speed
   const lim = crLimit(), kmh = Math.abs(P.v) * 3.6;
   if (kmh > lim + 3) {
-    CRK.spT += dt;
+    CRK.spT += dt; P.spLimit = lim;   // build diff
     if (CRK.spT > 1.5 && !F.speed) { F.speed = true; return fail('SPEEDING', lim === CR.LIM_G
       ? 'The limit on this gravel road is 60 km/h. Gravel is loose: the car takes longer to stop and can slide, so slow down when the pavement ends.'
       : 'The limit on this highway is 80 km/h. On a country road, hills, curves, farm machines and animals can be just ahead.'), true; }
@@ -2518,12 +2518,14 @@ function mmss(t) { t = Math.max(0, Math.floor(t)); return Math.floor(t / 60) + '
 // returns true if it was counted (false = the same mistake was counted a moment ago)
 function mistake(title, why) {
   if (P.failed || P.done) return false;
-  if (now - (lastMistake[title] ?? -1e9) < MISTAKE_GAP) return false;
-  lastMistake[title] = now;
-  MISTAKES.push({ t: P.t, title, why, where: whereNow() });
+  const serious = isSerious(title), key = title + (serious ? '!' : '');      // build diff: a serious one counts even right after a plain one (speeding)
+  if (now - (lastMistake[key] ?? -1e9) < MISTAKE_GAP) return false;
+  lastMistake[key] = now;
+  MISTAKES.push({ t: P.t, title, why, where: whereNow(), serious });
   showScore();
   // Build 10 feedback: only a small -1 above the wheel, plus the instructor's reason in PRACTICE mode (nothing in TEST mode)
-  if (!rrTestMode()) { showMinus(); instructorTip(title, why); alarm(); }   // build curb: TEST mode shows nothing until the finish card
+  // build diff: on a Road test a serious mistake is an automatic FAIL, but the drive goes on (the finish card says so)
+  if (!rrTestMode()) { showMinus(); instructorTip(title, serious && roadTest() ? why + ' Serious mistake: on a road test this is an automatic FAIL. You may finish the drive.' : why); alarm(); }   // build curb: TEST mode shows nothing until the finish card
   if (MISTAKES.length >= MISTAKE_LIMIT) sessionOver();
   return true;
 }
@@ -2544,6 +2546,7 @@ function fillList(el) {
     t.className = 'mt'; t.textContent = (k + 1) + '. ' + mmss(m.t);
     b.textContent = m.title; w.className = 'mw'; w.textContent = m.where;
     head.append(t, ' ', b, ' ', w);
+    if (m.serious && roadTest()) { const sv = document.createElement('span'); sv.className = 'ser'; sv.textContent = 'SERIOUS (automatic FAIL)'; head.append(' ', sv); }   // build diff
     const p = document.createElement('div'); p.className = 'my'; p.textContent = m.why;
     li.append(head, p); el.appendChild(li);
   });
@@ -2653,16 +2656,17 @@ function applySky() {
 // P7: brighter headlights with LOW / HIGH / AUTO beams. MPI Driver's Handbook: dim your high beams at least
 // 450 m from oncoming vehicles and 60 m when following. The town is smaller than 450 m and the night fog ends
 // before that, so AUTO dims for ANY oncoming car in view ahead on your street, and within 60 m when following.
-const HB_CHECK = false;       // the 'HIGH BEAMS NOT DIMMED' mistake: off until the Road test difficulty (true = on)
-const BEAMS = ['low', 'high', 'auto'];
+let HB_CHECK = false;         // the 'HIGH BEAMS NOT DIMMED' mistake: on only at the Road test difficulty (build diff)
+let BEAMS = ['low', 'high', 'auto'];   // build diff: Road test = ['low', 'high'] (no AUTO)
+const HB_DIM = { oncoming: 450, following: 60 };   // build diff: MPI rule, dim at 450 m oncoming and 60 m following
 let highOn = false, beamKey = '';
 function beamCars() {      // what needs low beams right now: { car, why } or null
   const f = [Math.sin(P.h), Math.cos(P.h)];
   for (const c of AI.concat(mpOthers())) {          // MP: other players too
     const w = [c.x - P.x, c.z - P.z], along = dot(w, f), lat = Math.abs(w[0] * f[1] - w[1] * f[0]);
     const same = Math.sin(c.h) * f[0] + Math.cos(c.h) * f[1];
-    if (along > 0 && along < fogFar() && lat < 9 && same < -0.6) return { car: c, why: 'oncoming' };
-    if (along > 0 && along < 60 && lat < 3 && same > 0.6) return { car: c, why: 'following' };
+    if (along > 0 && along < Math.min(HB_DIM.oncoming, fogFar()) && lat < 9 && same < -0.6) return { car: c, why: 'oncoming' };
+    if (along > 0 && along < HB_DIM.following && lat < 3 && same > 0.6) return { car: c, why: 'following' };
   }
   return null;
 }
@@ -2690,9 +2694,85 @@ function checkBeams(dt) {
   b.car.hbT = (b.car.hbT || 0) + dt;
   if (b.car.hbT > 2) {
     b.car.hbWarned = true;
-    mistake('HIGH BEAMS NOT DIMMED', 'Dim your high beams when an oncoming car comes into view (the handbook says at least 450 m away) and when you are within 60 m behind another car. Press B for low beams, or use AUTO.');
+    mistake('HIGH BEAMS NOT DIMMED', 'Dim your high beams when an oncoming car comes into view (the handbook says at least 450 m away) and when you are within 60 m behind another car. Press B for low beams' + (BEAMS.includes('auto') ? ', or use AUTO.' : '.'));
   }
 }
+
+// ==========================================================
+// build diff: DIFFICULTY  Learner | Standard | Road test (SETTINGS, beside the PRACTICE | TEST switch)
+//   Learner  : as before: AUTO beams allowed, no rain.
+//   Standard : rain on about 10% of drives.
+//   Road test: rain like Standard; LOW and HIGH beams only and HB_CHECK on (MPI: dim at 450 m oncoming, 60 m
+//              following); car body solid (0%) and the see-through menu locked; NO SEATBELT counts in every
+//              course; PASS with ROADTEST_PASS_MAX mistakes or fewer; any SERIOUS_MISTAKES = automatic FAIL,
+//              but the student may finish the drive. The finish card shows PASS / FAIL, the reason, difficulty and mode.
+// Choice kept in localStorage ('rrLevel'); ?level=learner|standard|roadtest in the link wins.
+// ==========================================================
+const LEVELS = { learner: 'Learner', standard: 'Standard', roadtest: 'Road test' };
+const RAIN_CHANCE = { learner: 0, standard: 0.1, roadtest: 0.1 };
+const ROADTEST_PASS_MAX = 3;
+const SERIOUS_MISTAKES = [          // Road test: any one of these is an automatic FAIL (titles as mistake() gets them)
+  'RAN A RED LIGHT', 'RIGHT ON RED WITHOUT A FULL STOP', 'RAN THE STOP SIGN',      // ran a red light or a stop sign
+  'CRASH',                                                                          // crash
+  'YOU HIT A PERSON', 'HIT A DEER', 'HIT A COW',                                    // hit a person or an animal
+  'WRONG WAY IN THE ROUNDABOUT', 'WRONG SIDE OF THE ROAD',                          // wrong way
+  "DIDN'T YIELD TO A PERSON WALKING",                                               // didn't yield to a person
+  'SPEEDING 20+',                                                                   // speeding by 20 km/h or more (see isSerious)
+  'CROSSED THE SOLID LINE',                                                         // passing on a solid line
+];
+const SERIOUS_SPEED_OVER = 20, SPEED_TITLES = ['SPEEDING', 'TOO FAST FOR THE ROUNDABOUT'];
+let LEVEL = (() => {
+  const q = (new URLSearchParams(location.search).get('level') || '').toLowerCase();
+  if (LEVELS[q]) return q;
+  try { const v = localStorage.getItem('rrLevel'); if (LEVELS[v]) return v; } catch (e) { /* private mode */ }
+  return 'learner';
+})();
+const roadTest = () => LEVEL === 'roadtest';
+const beltCounts = () => BELT_COUNTS.includes(SCENARIO) || roadTest();
+function speedOver() { return Math.round(Math.abs(P.v) * 3.6) - (P.spLimit || 999); }
+function isSerious(title) {
+  if (SPEED_TITLES.includes(title)) return speedOver() >= SERIOUS_SPEED_OVER;
+  return SERIOUS_MISTAKES.includes(title);
+}
+let seeThroughBefore = null;
+function applyLevel() {
+  const rt = roadTest();
+  HB_CHECK = rt;
+  BEAMS = rt ? ['low', 'high'] : ['low', 'high', 'auto'];
+  if (!BEAMS.includes(P.beam)) P.beam = 'low';
+  if (rt) { if (seeThroughBefore === null) seeThroughBefore = carCfg.hoodPct; setBodySeeThrough(0); }
+  else if (seeThroughBefore !== null) { setBodySeeThrough(seeThroughBefore); seeThroughBefore = null; }
+  const hs = $('hoodSel'); if (hs) { hs.disabled = rt; hs.title = rt ? 'Road test: the car body is solid (0%)' : hs.title.replace(/^Road test.*$/, 'See-through car body (hood and back of the car)'); }
+  const ls = $('levelSel'); if (ls) ls.value = LEVEL;
+  $('beamBtn').title = rt ? 'Headlight beams: LOW or HIGH (Road test: no AUTO). Dim for oncoming cars and when following. Key B' : 'Headlight beams: LOW, HIGH, or AUTO (dims for other cars). Key B';
+  document.body.classList.toggle('rrRoadTest', rt);
+  updateBeams(true);
+}
+function setLevel(l) {
+  if (!LEVELS[l]) return;
+  LEVEL = l;
+  try { localStorage.setItem('rrLevel', l); } catch (e) { /* private mode */ }
+  if (!RAIN_CHANCE[l]) rain = false;      // Learner: no rain
+  applyLevel(); reset();
+  msg('Difficulty: ' + LEVELS[l] + '. New drive.', 2.5);
+}
+function levelDrive() {             // called by reset(): this drive's weather
+  if (RAIN_CHANCE[LEVEL]) rain = Math.random() < RAIN_CHANCE[LEVEL];
+}
+function levelCard() {              // the finish card: PASS / FAIL (Road test), difficulty and mode
+  const v = $('doneVerdict'), n = MISTAKES.length, ser = MISTAKES.filter(m => m.serious);
+  $('doneLevel').textContent = 'Difficulty: ' + LEVELS[LEVEL] + ' · Mode: ' + (rrTestMode() ? 'Test' : 'Practice');
+  if (!roadTest()) { v.hidden = true; return null; }
+  const pass = !ser.length && n <= ROADTEST_PASS_MAX;
+  const why = ser.length ? 'Serious mistake: ' + sentence(ser[0].title) + (ser.length > 1 ? ' (and ' + (ser.length - 1) + ' more serious)' : '') + '. A serious mistake is an automatic fail.'
+    : n > ROADTEST_PASS_MAX ? n + ' mistakes. To pass you need ' + ROADTEST_PASS_MAX + ' or fewer.'
+    : (n ? n + (n === 1 ? ' mistake' : ' mistakes') : 'No mistakes') + ' and no serious mistakes (' + ROADTEST_PASS_MAX + ' or fewer to pass).';
+  v.innerHTML = ''; v.append(pass ? 'PASS' : 'FAIL'); const sm = document.createElement('small'); sm.textContent = why; v.append(sm);
+  v.className = pass ? 'pass' : 'fail'; v.hidden = false;
+  return { pass, why };
+}
+$('levelSel').addEventListener('change', e => { setLevel(e.target.value); e.target.blur(); });
+window.RR_LEVEL = { get level() { return LEVEL; }, set: setLevel, LEVELS, SERIOUS_MISTAKES, ROADTEST_PASS_MAX, RAIN_CHANCE, isSerious, levelCard, get rain() { return rain; }, get BEAMS() { return BEAMS; }, get HB_CHECK() { return HB_CHECK; }, get hoodPct() { return carCfg.hoodPct; }, beltCounts };   // build diff: for testing
 
 // ---------- P2: rain drops on the windshield and the wipers ----------
 const rainCv = $('rainCv'), rg = rainCv.getContext('2d');
@@ -2748,6 +2828,7 @@ function reset() {
   PEDS.forEach(p => removeMesh(p.mesh)); PEDS = [];
   WALK.forEach(w => removeMesh(w.mesh)); WALK = [];
   resetPlayer();
+  lotWait = null;     // build diff
   crReset();          // P7g: country road (places you there, or clears its traffic)
   fillLot();
   if (P.curb) curbReset();      // build curb: the two parked cars, light traffic, maybe someone walking
@@ -2762,6 +2843,7 @@ function reset() {
   placeSchool();
   $('fail').hidden = true; $('done').hidden = true; $('goal').hidden = false;
   msg('');
+  levelDrive();   // build diff: Standard / Road test: rain on about 10% of drives
   applySky();   // hotfix Nov 30: headlight beam matches the lights setting after RESET
   // P7: points back to 0, the list cleared, a fresh drive
   MISTAKES = []; lastMistake = {};
@@ -2778,6 +2860,7 @@ function mpReset() {
   started = false;
   if (!['stops', 'country', 'practice'].includes(SCENARIO)) SCENARIO = 'stops';
   resetPlayer();
+  lotWait = null;     // build diff
   crReset();
   const S = MPH.spawnSpot();
   if (SCENARIO === 'stops') Object.assign(P, { x: S.x, z: S.z, h: S.h, lot: false, lotFwd: false, backedOut: true, mpFirst: true });
@@ -2906,6 +2989,10 @@ const rbDist = () => { const n = nearRb(P.x, P.z); return Math.hypot(P.x - n.x, 
 const curLimit = () => SCENARIO === 'country' ? crLimit() : P.lot ? LOT_LIMIT : rbDist() < RB.zone ? RB_LIMIT : inSchool(P.x, P.z) ? SCHOOL_LIMIT : LIMIT;   // P7g: country road limit
 function checkRules(dt) {
   if (P.failed || P.done) return;
+  if (!P.curb && !P.belt && !P.beltWarned && Math.abs(P.v) > 1 / 3.6 && beltCounts()) {     // build diff: NO SEATBELT in every course on a Road test (the curb course checks it in stepCurb)
+    P.beltWarned = true;
+    mistake('NO SEATBELT', 'Buckle up (SEATBELT, or K) before the car moves. In Manitoba every driver and passenger must wear a seatbelt.');
+  }
   if (SCENARIO === 'country' && crRules(dt)) return;   // P7g: country road rules first
   const f = [Math.sin(P.h), Math.cos(P.h)], r = [-f[1], f[0]];
   // curb (P7: counted once, then the car is put back on the road)
@@ -2928,7 +3015,7 @@ function checkRules(dt) {
   const limit = curLimit();
   const rbz = !P.lot && rbDist() < RB.zone;
   if (Math.round(Math.abs(P.v) * 3.6) > limit + 3) {       // P7 (QA physics): the speed shown on the dash
-    P.overSpeedT += dt;
+    P.overSpeedT += dt; P.spLimit = limit;   // build diff: for 'speeding by 20 km/h or more'
     if (P.overSpeedT > 1.5) { P.overSpeedT = 0; mistake(rbz ? 'TOO FAST FOR THE ROUNDABOUT' : 'SPEEDING', rbz ? 'Slow down to 30 km/h before you get to a roundabout, and keep it slow while you go around.' : 'The limit here is ' + limit + ' km/h' + (limit === SCHOOL_LIMIT ? ' (school zone).' : P.lot ? ' (parking lot).' : '.')); }
   } else P.overSpeedT = 0;
   // P2: driving in the rain with the windshield covered
@@ -3356,7 +3443,7 @@ function stepAI(dt) {
       c.waitT += dt;
       if (!rb && !sg && c.waitT > 1.3) {
         const br = blockReason({ who: c, a: c.a, turn: c.turn, arr: c.arr }, c.node);
-        if (!br || (br === 'turn' && c.waitT > 8 && aiDeadlockGo(c))) c.state = 'crossing';
+        if ((!br || (br === 'turn' && c.waitT > 8 && aiDeadlockGo(c))) && !lotHold(c)) c.state = 'crossing';   // build diff: lotHold = merge gaps at the lot exit
       }
     }
     if (c.state === 'crossing' && c.u > c.path.uOut) c.state = 'exit';
@@ -3434,10 +3521,73 @@ function lotCar(east, s0) {
   if (c) c.chain = true;
   return c;
 }
+// ==========================================================
+// build diff: MERGE GAPS AT THE LOT EXIT (MPI-ish, and Rory's rule: waiting time 4-10 s max).
+// Once the student is waiting at the exit (stopped at LOT.stopZ), traffic on the street (both lanes) comes
+// in bunches that last at most LOT_GAP.span s at the exit, with at least LOT_GAP.need s clear between bunches,
+// so a gap of 4 s or more in BOTH directions always comes within about 10 s. How: a lot car waiting at
+// the four-way stop up the street (HOME_A or HOME_B) only goes when its arrival at the exit (worked out
+// from its distance, speed and acceleration) keeps that rule; new spawns are held back while 2 or more
+// lot cars are still on their way on that side. Nothing changes before the student is waiting.
+// window.RR_LOTGAP.log = cars passing the exit while waiting (for tests).
+// ==========================================================
+const LOT_GAP = { need: 4.6, span: 4.0, accel: 2.2, keep: 15 };
+let lotWait = null;     // { t0, passes: [{ t, lane }], prev: Map }
+function lotEta(d, v, cruise) {          // seconds to cover d metres from speed v, speeding up at LOT_GAP.accel to cruise
+  const a = LOT_GAP.accel; v = Math.max(0, v);
+  if (v >= cruise) return d / Math.max(v, 0.1);
+  const da = (cruise * cruise - v * v) / (2 * a);
+  if (da >= d) return (-v + Math.sqrt(v * v + 2 * a * d)) / a;
+  return (cruise - v) / a + (d - da) / cruise;
+}
+function lotTowardExit(c) {     // a car on the start street going toward the exit: its distance to the exit, or -1
+  const e = exitDir(DIRS[c.a], c.turn), mine = c.node === HOME_A ? 1 : c.node === HOME_B ? -1 : 0;
+  if (!mine || e[0] !== mine || e[1] !== 0) return -1;        // HOME_A: going east past the exit; HOME_B: going west
+  const d = (LOT.exitX - c.x) * mine;
+  return d > 0 ? d : -1;
+}
+function lotPredicted(except) {          // exit arrival times: recent passes plus cars already past their stop line
+  const T = lotWait.passes.filter(p => now - p.t < LOT_GAP.keep).map(p => p.t);
+  for (const c of AI) {
+    if (c === except || (c.state !== 'crossing' && c.state !== 'exit')) continue;
+    const d = lotTowardExit(c);
+    if (d > 0) T.push(now + lotEta(d, c.v, c.cruise));
+  }
+  return T;
+}
+function lotSpanOk(T, a) {               // with a car arriving at time a: does its bunch still last LOT_GAP.span s or less?
+  const S = T.concat([a]).sort((x, y) => x - y);
+  let k = S.indexOf(a), lo = k, hi = k;
+  while (lo > 0 && S[lo] - S[lo - 1] < LOT_GAP.need) lo--;
+  while (hi < S.length - 1 && S[hi + 1] - S[hi] < LOT_GAP.need) hi++;
+  return S[hi] - S[lo] <= LOT_GAP.span;
+}
+function lotHold(c) {                    // stepAI asks: may this car (waiting at its stop line) not go yet?
+  if (!lotWait || !P.lot) return false;
+  const d = lotTowardExit(c);
+  if (d < 0) return false;
+  return !lotSpanOk(lotPredicted(c), now + lotEta(d, 0, c.cruise));
+}
+function stepLotWait() {
+  const f = [Math.sin(P.h), Math.cos(P.h)], frontZ = P.z + f[1] * CAR_HALF_P;
+  const atExit = Math.abs(P.x - LOT.exitX) < LOT.exitHalf && f[1] < -0.6;
+  if (!lotWait && P.lot && atExit && Math.abs(P.v) < 0.15 && frontZ <= LOT.stopZ + 3.5) lotWait = { t0: now, passes: [], prev: new Map() };
+  if (lotWait && (!P.lot || P.entered)) lotWait = null;
+  if (!lotWait) return;
+  for (const c of AI) {           // log cars passing the exit (both lanes)
+    const lane = Math.abs(c.z - (B + LANE)) < 1.8 ? 'E' : Math.abs(c.z - (B - LANE)) < 1.8 ? 'W' : null, px = lotWait.prev.get(c);
+    if (lane && px !== undefined && Math.sign(px - LOT.exitX) !== Math.sign(c.x - LOT.exitX)) { lotWait.passes.push({ t: now, lane }); lotGapLog.push({ t: +(now - lotWait.t0).toFixed(2), lane }); }
+    lotWait.prev.set(c, c.x);
+  }
+}
+let lotGapLog = [];
+window.RR_LOTGAP = { get log() { return lotGapLog; }, clear() { lotGapLog = []; }, get waiting() { return lotWait ? now - lotWait.t0 : -1; }, LOT_GAP };   // build diff: for testing
 function stepLotTraffic(dt) {
   if (P.curb) return stepCurb(dt);      // build curb
-  if (!P.lot) return;
+  if (!P.lot) { lotWait = null; return; }
+  stepLotWait();                        // build diff
   if ((lotSpawnT -= dt) > 0) return;
+  if (lotWait && AI.filter(c => c.chain && (c.state === 'approach' || c.state === 'waiting') && lotTowardExit(c) > 0).length >= 2) { lotSpawnT = 1; return; }   // build diff: hold back new spawns while 2 wait up the street
   // P7 (Rory: bigger gaps to merge into): traffic comes in small groups of 1 to 3 cars, then a pause, so a
   // safe gap comes along every so often (never a steady stream)
   if (--lotRun < 0) { lotRun = 1 + Math.floor(Math.random() * 3); lotSpawnT = LOT_PAUSE[0] + Math.random() * (LOT_PAUSE[1] - LOT_PAUSE[0]); return; }
@@ -3574,7 +3724,7 @@ function stepCurb(dt) {
   const still = Math.abs(P.v) < 0.3;
   if (still && P.yaw > 1.45) P.shLT = now;                      // left shoulder check (head 90 deg or more to the left), while still
   // seatbelt: driving off (over 1 km/h) without it
-  if (!P.belt && !P.beltWarned && Math.abs(P.v) > 1 / 3.6 && BELT_COUNTS.includes(SCENARIO)) {
+  if (!P.belt && !P.beltWarned && Math.abs(P.v) > 1 / 3.6 && beltCounts()) {   // build diff: Road test = every course
     P.beltWarned = true;
     mistake('NO SEATBELT', 'Buckle up (SEATBELT, or K) before the car moves. In Manitoba every driver and passenger must wear a seatbelt.');
   }
@@ -3626,6 +3776,7 @@ function finish() {
   $('doneScore').textContent = n ? 'Finished with ' + n + (n === 1 ? ' mistake' : ' mistakes') + ' (\u2212' + n + (n === 1 ? ' point' : ' points') + ')' : 'Finished with no mistakes (0 points). No rules broken!';
   $('doneScore').classList.toggle('neg', n > 0);
   fillList($('doneList')); $('doneList').hidden = !n;
+  levelCard();   // build diff: PASS / FAIL (Road test), difficulty and mode
   $('warn').hidden = true; $('mlist').hidden = true;
   $('done').hidden = false;
   beep(660, 0, 0.15, 0.1, 'sine'); beep(880, 0.16, 0.25, 0.1, 'sine');
@@ -3861,6 +4012,7 @@ function act(a) {
   if (a.startsWith('MIR_')) return checkMirror(a.slice(4));
   if (a === 'HOLD') { holdOn = !holdOn; P.hold = 0; $('holdBtn').textContent = holdOn ? 'SPEED HOLD ON' : 'SPEED HOLD OFF'; return; }
   if (a === 'RAIN') { rain = !rain; applySky(); if (rain && !P.wiper) msg('It is raining: turn on your wipers (F)', 4); return; }   // P7: say so
+  if (a === 'HOOD' && roadTest()) return msg('Road test: the car body stays solid', 1.5);   // build diff
   if (a === 'HOOD') { const L = [0, 25, 50, 75, 90]; carCfg.hoodPct = L[(L.indexOf(carCfg.hoodPct) + 1) % L.length]; $('hoodSel').value = carCfg.hoodPct; buildCar(); return; }
   if (a === 'TRANS') {
     if (Math.abs(P.v) > 0.1) return msg('Stop the car first', 2);
@@ -3885,7 +4037,7 @@ function act(a) {
   else if (a === 'SHOULDER') { setLook((P.lookDeg || 0) > 0 ? 180 : (P.lookDeg || 0) < 0 || P.gear === 'R' ? -180 : 180); msg('Looking straight behind', 1.2); }   // build 21: down arrow = look directly behind (over the right shoulder when backing up)
   else if (a === 'WIPER') P.wiper = (P.wiper + 1) % 4;
   else if (a === 'LIGHTS') { P.lights = !P.lights; applySky(); }
-  else if (a === 'BEAMS') { P.beam = BEAMS[(BEAMS.indexOf(P.beam) + 1) % 3]; updateBeams(true); msg({ low: 'Low beams', high: 'High beams', auto: 'Auto high beams: they dim for other cars' }[P.beam], 1.5); }
+  else if (a === 'BEAMS') { P.beam = BEAMS[(BEAMS.indexOf(P.beam) + 1) % BEAMS.length]; updateBeams(true); msg({ low: 'Low beams', high: 'High beams', auto: 'Auto high beams: they dim for other cars' }[P.beam], 1.5); }   // build diff: % BEAMS.length (Road test has no AUTO)
   else if (a === 'G_UP') shiftStep(-1);
   else if (a === 'G_DOWN') shiftStep(1);
   else if (a.startsWith('G_')) shift(a.slice(2));
@@ -3958,6 +4110,7 @@ $('sigStalk').addEventListener('pointerdown', e => { const r = e.currentTarget.g
 $('wiperStalk').addEventListener('pointerdown', () => act('WIPER'));
 document.addEventListener('contextmenu', e => { if (e.target.closest('#controls')) e.preventDefault(); });
 
+applyLevel();   // build diff
 reset();
 buildCar();
 setNight(false);

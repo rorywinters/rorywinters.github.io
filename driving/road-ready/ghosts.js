@@ -237,7 +237,7 @@ function makeGhost(id, ini) {
   const css = COLS[hash(id) % COLS.length], hex = parseInt(css.slice(1), 16);
   const mesh = R.carMesh(hex, 'sedan');
   const mats = new Map(), own = [];
-  const see = (m0, op) => { const m = m0.clone(); m.transparent = true; m.opacity = op; m.depthWrite = false; own.push(m); return m; };
+  const see = (m0, op) => { const m = m0.clone(); m.transparent = true; m.opacity = op; m.userData.op0 = op; m.depthWrite = false; own.push(m); return m; };   // build diff: op0 = full ghost opacity (for the fade)
   mesh.traverse(o => { if (o.isMesh) { let m = mats.get(o.material); if (!m) { m = see(o.material, 0.5); mats.set(o.material, m); } o.material = m; o.renderOrder = 2; } });
   const L = { tailOff: see(R.MAT.tail, 0.55), tailOn: see(R.MAT.tailOn, 0.95), ambOff: see(R.MAT.amberOff, 0.55), ambOn: see(R.MAT.amberOn, 0.95) };
   const sm = new THREE.SpriteMaterial({ map: labelTex(THREE, ini, css), transparent: true, depthTest: false, depthWrite: false });
@@ -282,6 +282,27 @@ function poseAt(G, rt) {
   return { x: a.x + Math.sin(a.h) * a.v * dt, z: a.z + Math.cos(a.h) * a.v * dt, h: a.h, v: a.v, fl: a.fl, t: rt };
 }
 const camPos = { x: 0, y: 0, z: 0 };
+// build diff: a classmate's ghost near your own car (e.g. the same start spot) was drawn over your car and tinted the
+// cockpit red. Now: the ghost fades out as its body comes within NEAR_FADE m of your car's box, and is hidden (car and
+// label) inside NEAR_HIDE m or inside your car's box.
+const NEAR_FADE = 4, NEAR_HIDE = 1.5, MY_HW = 0.95;
+function gapToMe(R, p) {          // shortest distance from the ghost's body (5 points along its length) to your car's box (0 = touching / inside)
+  const P = R.P, half = (R.carGeom && R.carGeom.half) || 2.3, f = [Math.sin(P.h), Math.cos(P.h)], g = [Math.sin(p.h), Math.cos(p.h)];
+  let best = 1e9;
+  for (const s of [-2.2, -1.1, 0, 1.1, 2.2]) {
+    const wx = p.x + g[0] * s - P.x, wz = p.z + g[1] * s - P.z;
+    const along = wx * f[0] + wz * f[1], lat = wx * f[1] - wz * f[0];
+    const dx = Math.max(0, Math.abs(along) - half), dz = Math.max(0, Math.abs(lat) - MY_HW);
+    best = Math.min(best, Math.hypot(dx, dz) - 0.9);           // 0.9 = half the ghost's width
+  }
+  return Math.max(0, best);
+}
+function fadeGhost(G, k) {
+  if (G.fade === k) return;
+  G.fade = k;
+  G.own.forEach(m => { m.opacity = m.userData.op0 * k; });
+  G.label.material.opacity = Math.max(0.35, k);
+}
 function tick() {
   if (!ghosts.size) return;
   const R = window.ROAD; if (!R) return;
@@ -294,6 +315,10 @@ function tick() {
     G.mesh.visible = G.label.visible = G.shown = show;
     if (!show) continue;
     G.x = p.x; G.z = p.z; G.h = p.h;
+    const gap = R.P ? gapToMe(R, p) : 99, k = Math.max(0, Math.min(1, (gap - NEAR_HIDE) / (NEAR_FADE - NEAR_HIDE)));   // build diff
+    G.near = gap < NEAR_FADE;
+    if (k <= 0) { G.mesh.visible = G.label.visible = false; G.fade = 0; continue; }
+    fadeGhost(G, Math.round(k * 20) / 20);
     G.mesh.position.set(p.x, 0, p.z); G.mesh.rotation.y = p.h;
     if (R.rrPose) R.rrPose(G.mesh, p.x, p.z, p.h);
     const u = G.mesh.userData, L = G.L;

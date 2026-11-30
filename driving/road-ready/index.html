@@ -37,6 +37,12 @@
   #setPanel button { font-size: 13px; padding: 7px 10px; background: #3a3f46; }
   #setPanel button.on { background: #2c6cb5; }
   #setPanel label { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-weight: 700; }
+  #setPanel .lvlRow { align-items: center; } #setPanel .lvlRow select { max-width: none; padding: 7px 8px; }   /* build diff */
+  #setPanel select:disabled { opacity: .55; }
+  .mlist .ser { color: #ff6b5e; font-size: 11px; font-weight: 900; margin-left: 4px; }
+  #doneVerdict { font-size: 22px; font-weight: 900; margin: 4px 0; } #doneVerdict.pass { color: #4dff66; } #doneVerdict.fail { color: #ff4a3d; }
+  #doneVerdict small { display: block; font-size: 13px; font-weight: 700; color: #e6e9ee; }
+  #doneLevel { font-size: 12px; color: #9fb8d8; margin: 2px 0 6px; }
   #setPanel select { font: inherit; font-size: 13px; font-weight: 700; color: #fff; background: #3a3f46; border: 0; border-radius: 8px; padding: 6px; max-width: 70%; }
   #setPanel .help { font-size: 12px; line-height: 1.45; color: #cfd8e3; border-top: 1px solid #3a4b63; padding-top: 6px; white-space: normal; }
   #setPanel a { color: #9cc9ff; font-size: 13px; }
@@ -221,6 +227,11 @@
     #mirrorLeft.ahead, #mirrorRight.ahead { top: 20% !important; height: 7.5vw; }
     #wiperStalk { height: 64px; } #wiperStalk .arm { top: 22px; } #wiperStalk .tip { top: 2px; } #wiperStalk .hint { top: 38px !important; }
   }
+  /* build diff: warning lamps in one strip under the speed row, full panel width, never cut off */
+  #dashLamps { flex-direction: row; justify-content: space-around; align-items: center; gap: 4px; margin: -2px 0 4px; padding: 2px 4px; }
+  #dashLights, #dashHigh, #dashBelt { font-size: 11px !important; line-height: 1.2; white-space: nowrap; }
+  @media (min-width: 1001px) { #wiperStalk { bottom: 186px; } }   /* above the taller dash */
+  @media (max-width: 1000px) { #dashLights, #dashHigh, #dashBelt { font-size: 9.5px !important; } #dashLamps { padding: 1px 3px; margin: -2px 0 3px; } }
   /* overlays */
   #msg { position: fixed; top: 30%; left: 50%; transform: translateX(-50%); background: rgba(20,60,110,.9); padding: 8px 16px;
     border-radius: 8px; font-weight: 800; z-index: 4; }
@@ -339,10 +350,14 @@
 <div id="setPanel" hidden>
   <div class="row">
     <button data-a="HOLD" id="holdBtn" title="Let go of the gas and the car keeps its speed until you brake">SPEED HOLD ON</button>
-    <button id="modeBtn" type="button" title="PRACTICE: the -1 and your instructor's tip show for each mistake. TEST: nothing shows until the finish card.">MODE: PRACTICE</button>
     <button data-a="NIGHT" id="nightBtn">NIGHT</button>
     <button data-a="RAIN" id="rainBtn">RAIN</button>
     <button data-a="TRANS" id="transBtn" title="Automatic or manual (stick shift). Stop the car first.">AUTOMATIC</button>
+  </div>
+  <!-- build diff: PRACTICE | TEST switch with the DIFFICULTY menu beside it (sim.js wires #levelSel; ?level=learner|standard|roadtest) -->
+  <div class="row lvlRow">
+    <button id="modeBtn" type="button" title="PRACTICE: the -1 and your instructor's tip show for each mistake. TEST: nothing shows until the finish card.">MODE: PRACTICE</button>
+    <select id="levelSel" aria-label="Difficulty" title="Difficulty. Learner: AUTO beams, no rain. Standard: rain on some drives. Road test: no AUTO beams, high beams must be dimmed, solid car body, seatbelt counts, PASS with 3 mistakes or fewer, a serious mistake is an automatic FAIL (you may finish the drive). Changing it starts a new drive."><option value="learner">DIFFICULTY: LEARNER</option><option value="standard">DIFFICULTY: STANDARD</option><option value="roadtest">DIFFICULTY: ROAD TEST</option></select>
   </div>
   <label>Car size <select id="carSize" title="Car size"><option value="small">Small car</option><option value="medium" selected>Medium car</option><option value="large">Large (SUV)</option></select></label>
   <label>Seat <select id="seatSel" title="Seat height"><option value="low">Seat low</option><option value="normal" selected>Seat normal</option><option value="high">Seat high</option></select></label>
@@ -405,8 +420,9 @@
       <div id="gearShow">P</div>
       <span class="dashSig" id="dashR">&#9654;</span>
       <div id="limitBox"><small>MAXIMUM</small><b id="limit">50</b><small>km/h</small></div>
-      <div id="dashLamps"><div id="dashBelt" class="lit" title="Seatbelt not buckled">&#9888; BELT</div><div id="dashLights">&#9681; LIGHTS</div><div id="dashHigh" title="High beams on">&#8801;D HIGH</div></div>
     </div>
+    <!-- build diff: the warning lamps get their own strip under the speed row (they were cut off beside the speed panel) -->
+    <div id="dashLamps"><div id="dashBelt" class="lit" title="Seatbelt not buckled">&#9888; BELT</div><div id="dashLights">&#9681; LIGHTS</div><div id="dashHigh" title="High beams on">&#8801;D HIGH</div></div>
     <div id="gps"><div id="gpsArrow">&uarr;</div><div id="gpsText">Follow the road</div><div id="gpsDist"></div>
       <div id="gpsBarWrap"><div id="gpsBar"></div></div><div id="gpsCount"></div></div>
   </div>
@@ -431,7 +447,7 @@
 <div id="goal"><b>GOAL</b><br><span id="goalText"></span>
   <small>Tap a mirror to check it (M rear-view, Z left, X right). Tap LOOK LEFT / LOOK RIGHT once for that mirror, twice for a shoulder check.<br>Hold BRAKE and tap D to shift out of Park (with a mouse: hold S and click D), drag the wheel to steer, slide GAS up to go, hold BRAKE to stop.<br>Each mistake costs 1 point and you keep driving (tap MISTAKES to see them). At &minus;100 points the drive starts over.<br>Keyboard: W A S D drive &middot; &larr; &rarr; turn your head 45° a tap (1 tap = side mirror, 2 = shoulder check, up to 180°) &middot; &uarr; = look ahead (already ahead: rear-view mirror) &middot; &darr; = look straight behind &middot; gears P R N G 1 2 3 4 &middot; C clutch &middot; Q / E signals &middot; K seatbelt &middot; H headlights &middot; B high / low / auto beams &middot; F wipers<br>MAP (or V) shows a route map: the next turn and the places still to visit.<br>Tip: press Ctrl and + to make the instruments bigger, Ctrl and &minus; to make them smaller (Ctrl 0 resets).</small></div>
 <div class="over" id="fail" hidden><div class="card"><h2 id="failTitle"></h2><p id="failWhy"></p><ol class="mlist" id="failList"></ol><button data-a="RESET">RESTART</button></div></div>
-<div class="over" id="done" hidden><div class="card"><h2>Drive complete!</h2><p id="doneText"></p><p id="doneScore"></p><ol class="mlist" id="doneList" hidden></ol><button data-a="RESET">DRIVE AGAIN</button></div></div>
+<div class="over" id="done" hidden><div class="card"><h2>Drive complete!</h2><p id="doneVerdict" hidden></p><p id="doneLevel"></p><p id="doneText"></p><p id="doneScore"></p><ol class="mlist" id="doneList" hidden></ol><button data-a="RESET">DRIVE AGAIN</button></div></div>
 <div class="over" id="mlist" hidden><div class="card"><h2>Mistakes</h2><p id="mlistSum" style="margin:0"></p><ol class="mlist" id="mlistOl"></ol>
   <div class="btns"><button data-a="RESET">RESTART</button><button id="mlistClose">CLOSE</button></div></div></div>
 <div class="over" id="scen" hidden><div class="card">
@@ -452,10 +468,10 @@
   <button class="item soon"><b>Highway: merging and passing</b><span>Coming later</span></button>
 </div></div>
 
-<script type="module" src="sim.js?v=20261130b26"></script>
-<script type="module" src="ghosts.js?v=2"></script>
+<script type="module" src="sim.js?v=20261130b27"></script>
+<script type="module" src="ghosts.js?v=3"></script>
 <script src="routemap.js?v=7" defer></script>
-<script>window.RR_BUILD = '20261130-26';</script>
+<script>window.RR_BUILD = '20261130-27';</script>
 <script src="buildcheck.js?v=2"></script>
 <script>
 // UI-1: SETTINGS panel (open/close) and tap outside the SCENARIO card to close it. Layout only; sim.js wires the buttons inside.

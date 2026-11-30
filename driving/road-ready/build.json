@@ -1,1 +1,1 @@
-{ "build": "20261130-26", "note": "Multiplayer now runs this same simulator (small multiplayer hooks; single-player driving is unchanged)" }
+{ "build": "20261130-27", "note": "DIFFICULTY menu (Learner, Standard, Road test with PASS / FAIL), a merge gap at the parking lot exit within 10 s, classmates' ghost cars fade near your car, warning lamps get their own strip on the dash" }
