@@ -17,8 +17,9 @@
   const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) { } } };
   const css = document.createElement('style');
   css.textContent = `
-#scBtn{position:fixed;right:12px;bottom:12px;z-index:9000;font:800 15px/1 system-ui,Arial,sans-serif;padding:10px 14px;border-radius:12px;border:2px solid #1e40af;background:#fff;color:#1e40af;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.25)}
-#scBtn.on{background:#1e40af;color:#fff}
+#scBtn:not(.inl){position:fixed;right:12px;bottom:12px;z-index:9000;font:800 15px/1 system-ui,Arial,sans-serif;padding:10px 14px;border-radius:12px;border:2px solid #1e40af;background:#fff;color:#1e40af;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+#scBtn.on:not(.inl){background:#1e40af;color:#fff}
+#scBtn.inl.on{background:#1e40af!important;color:#fff!important;border-color:#1e40af!important}
 #scBox{position:fixed;right:12px;bottom:62px;z-index:9000;width:236px;background:#1f2937;border-radius:14px;padding:10px;box-shadow:0 8px 28px rgba(0,0,0,.4);font:700 18px/1 system-ui,Arial,sans-serif;color:#fff;outline:none;touch-action:manipulation}
 #scBox[hidden]{display:none}
 #scHead{display:flex;align-items:center;gap:6px;margin:-2px 0 6px;font-size:12px;color:#9ca3af;cursor:move;user-select:none}
@@ -35,7 +36,7 @@
   document.head.append(css);
 
   const btn = document.createElement('button');
-  btn.id = 'scBtn'; btn.type = 'button'; btn.textContent = '🧮 Calculator';
+  btn.id = 'scBtn'; btn.type = 'button'; btn.textContent = '🧮 Calculator'; btn.setAttribute('aria-pressed', 'false');
   btn.title = 'Open or close the calculator (you can use your own instead)';
   const box = document.createElement('div');
   box.id = 'scBox'; box.hidden = true; box.tabIndex = 0; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Calculator');
@@ -44,6 +45,20 @@
     '<div id="scLine"></div><div id="scOut">0</div><div id="scKeys">' +
     keys.map(k => `<button type="button" data-k="${k}" class="${k === 'C' ? 'cl' : k === '=' ? 'eq' : '÷×−+'.includes(k) ? 'op' : k === '⌫' || k === '±' || k === 'Copy' ? 'fn' : ''}">${k}</button>`).join('') + '</div>';
   document.body.append(btn, box);
+  // V3: put the button with the tool's own buttons (after Keypad, or after Hint) when the page has them
+  function placeBtn() {
+    const a = document.getElementById('kpToggle') || document.getElementById('hintBtn');
+    if (!a || !a.parentNode) return false;
+    if (btn.previousElementSibling !== a) a.after(btn);
+    btn.className = (a.className || '') + ' inl' + (box.hidden ? '' : ' on');
+    btn.classList.remove('hidden');
+    return true;
+  }
+  if (!placeBtn()) {          // some tools build their buttons a moment later
+    const mo = new MutationObserver(() => { if (placeBtn()) mo.disconnect(); });
+    mo.observe(document.body, { childList: true, subtree: true });
+    setTimeout(() => mo.disconnect(), 8000);
+  }
   const out = box.querySelector('#scOut'), line = box.querySelector('#scLine');
 
   let expr = '', justDone = false;
@@ -101,7 +116,15 @@
     if (k) { e.preventDefault(); e.stopPropagation(); press(k); }
   });
   function setOpen(o) {
-    box.hidden = !o; btn.classList.toggle('on', o); store.set('siteCalcOpen', o ? '1' : '0');
+    box.hidden = !o; btn.classList.toggle('on', o); btn.setAttribute('aria-pressed', String(o)); store.set('siteCalcOpen', o ? '1' : '0');
+    if (o && btn.classList.contains('inl') && !store.get('siteCalcPos')) {     // open beside the button, on screen
+      const r = btn.getBoundingClientRect(), bw = box.offsetWidth, bh = box.offsetHeight;
+      // the right-hand side, just above the buttons: keeps the answer boxes and Check button clear
+      const ck = document.getElementById('check'), top = Math.min(r.top, ck ? ck.getBoundingClientRect().top : r.top);
+      let x = innerWidth - bw - 16, y = top - bh - 12;
+      y = Math.max(8, Math.min(innerHeight - bh - 8, y));
+      Object.assign(box.style, { left: x + 'px', top: y + 'px', right: 'auto', bottom: 'auto' });
+    }
     if (o) {
       const r = box.getBoundingClientRect();     // keep it on screen (a saved spot may be off a smaller screen)
       if (box.style.left && (r.right > innerWidth || r.bottom > innerHeight || r.left < 0 || r.top < 0)) Object.assign(box.style, { left: '', top: '', right: '12px', bottom: '62px' });
