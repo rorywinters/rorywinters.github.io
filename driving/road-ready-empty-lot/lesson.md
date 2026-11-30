@@ -1,7 +1,7 @@
 ---
 title: Road Ready 2: Pulling out of an empty parking lot
 program: Driving
-simulator: ../road-ready/
+simulator: ../road-ready/?course=lot
 blurb: An empty hardware-store parking lot: no parked cars, nobody walking, no traffic. Shift into drive, pull out of the stall, drive slowly along the aisle, stop before the sidewalk, look both ways, signal, turn right and stop at the first stop sign. About 15 minutes.
 ---
 You start in a parked car in an **empty** parking lot in front of a hardware store: no other parked cars, nobody walking and no traffic on the street. With nothing else to watch, you can practise the basics: getting the car moving gently, steering out of the stall, driving slowly to the exit, stopping before the sidewalk, and turning onto the street. The drive ends when you stop at the first stop sign. It runs on any phone, computer or Chromebook in a web browser, with nothing to download.
@@ -63,7 +63,7 @@ Extra · Finished early? (optional)
 Smooth runs | RESET · 3 tries · 0 points | Try Standard: a few cars on the street
 ```
 
-**Links for this lesson:** [Road Ready](../road-ready/) · [MPI Driver's Handbook: Right-of-way](https://apps.mpi.mb.ca/comms/drivershandbook/right-of-way.html) · [MPI Driver's Handbook: Turning](https://apps.mpi.mb.ca/comms/drivershandbook/turning.html) · [MPI Driver's Handbook: Four-way stop signs](https://apps.mpi.mb.ca/comms/drivershandbook/four-way-signs.html)
+**Links for this lesson:** [Road Ready](../road-ready/?course=lot) · [MPI Driver's Handbook: Right-of-way](https://apps.mpi.mb.ca/comms/drivershandbook/right-of-way.html) · [MPI Driver's Handbook: Turning](https://apps.mpi.mb.ca/comms/drivershandbook/turning.html) · [MPI Driver's Handbook: Four-way stop signs](https://apps.mpi.mb.ca/comms/drivershandbook/four-way-signs.html)
 
 ## Part 1 · Get ready
 
@@ -71,16 +71,16 @@ Smooth runs | RESET · 3 tries · 0 points | Try Standard: a few cars on the str
 
 | Item | Value | Quick notes |
 | --- | --- | --- |
-| Link | [Road Ready](../road-ready/) | Phone sideways |
+| Link | [Road Ready](../road-ready/?course=lot) | Phone sideways |
 | Course | **2 · Empty parking lot** | **COURSE**, top left (next build) |
 | Difficulty | **Learner** | **DIFFICULTY**, top left (next build) · no traffic |
 
-1. Click the [Road Ready](../road-ready/) link. On a phone, turn it sideways.
+1. Click the [Road Ready](../road-ready/?course=lot) link. On a phone, turn it sideways.
 2. Click **COURSE** (top left), then **2 · Empty parking lot**. The menu closes and you are sitting in a parked car, facing out of the stall across an empty parking lot.
 3. Click **DIFFICULTY**, then **Learner**. There is no traffic on the street.
 4. A **GOAL** message sits across the screen: *Pull forward out of your parking spot, drive slowly to the exit …* It goes away when you touch a control.
 
-> Coming in the next build: the **COURSE** and **DIFFICULTY** menus and the empty lot. Until then, click **SCENARIO** → **1 · Parking lot (drive forward out)**. That lot has parked cars and people walking, so drive extra slowly and wait for anyone in your way.
+> Coming in the next build: the **COURSE** and **DIFFICULTY** menus and the empty lot. Until then, click **SCENARIO** → **2 · Parking lot (drive forward out)**. That lot has parked cars and people walking, so drive extra slowly and wait for anyone in your way.
 
 ### 1B · Make the dash bigger or smaller
 

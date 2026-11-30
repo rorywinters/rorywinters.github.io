@@ -195,7 +195,7 @@
     const k0 = whole ? 0 : Math.min(P.planK || 0, plan.length);
     if (whole || P.lot) {
       if (P.lot && L) pts.push([P.x, P.z], [L.exitX, L.z0], [L.exitX, B + OFF]);
-      else if (whole && R.SCENARIO !== 'stops' && L) pts.push([L.exitX, L.z0], [L.exitX, B + OFF]);
+      else if (whole && R.SCENARIO !== 'stops' && R.SCENARIO !== 'curb' && L) pts.push([L.exitX, L.z0], [L.exitX, B + OFF]);
       else pts.push([P.x, P.z]);
     } else if (!P.homeLeg) pts.push([P.x, P.z]);
     for (let k = whole || P.lot ? 0 : k0; k < plan.length; k++) {

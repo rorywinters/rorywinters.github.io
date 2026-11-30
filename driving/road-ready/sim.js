@@ -1936,19 +1936,29 @@ const P = { trans: 'auto' };
 const START = { x: -B + 34, z: B + LANE, h: Math.PI / 2 };   // eastbound on the south street
 const LOT_START = { x: MY_STALL, z: ROW_S, h: 0 };            // P5: nose-in to a stall, facing south (you back out)
 const LOT_FWD_START = { x: MY_STALL, z: ROW_S, h: Math.PI };   // P6: backed into the stall, facing north (you pull forward out)
+// build curb: 'curb' = parked at the right-hand curb of the start street (south street, west block), facing east.
+// z is worked out from the car width in resetPlayer() so the right side sits 25 cm from the curb (on the road).
+const CURB_START = { x: -38, z: B + 3.9, h: Math.PI / 2 }, CURB_GAP = 7.5, CURB_PARK_Z = B + 4.15;
+const BELT_COUNTS = ['curb'];      // build curb: NO SEATBELT is only a mistake in these scenarios for now (Rory decides the rest)
 // 'lot' = pull forward out of a parking spot, then the town (default); 'lotback' = back out of the spot (harder), then the town; 'stops' = the town only
 let SCENARIO = 'lot';
+{ // build curb: ?course= in the page link opens that course (a lesson page links straight to its course)
+  const q = (new URLSearchParams(location.search).get('course') || '').toLowerCase();
+  if (['curb', 'lot', 'lotback', 'stops', 'country'].includes(q)) SCENARIO = q;
+}
 function resetPlayer() {
-  const S0 = SCENARIO === 'lot' ? LOT_FWD_START : SCENARIO === 'lotback' ? LOT_START : START;
+  const S0 = SCENARIO === 'curb' ? { x: CURB_START.x, z: B + 5 - CAR_HW - 0.25, h: CURB_START.h } : SCENARIO === 'lot' ? LOT_FWD_START : SCENARIO === 'lotback' ? LOT_START : START;   // build curb
   Object.assign(P, {
     visSig: false, visRb: false, sigPrev: null, ambD: 0, ambV: 0, entryLight: null, ltChecked: false, rbStopT: 0, rbSigT: -99,
-    x: S0.x, z: S0.z, h: S0.h, lot: SCENARIO !== 'stops', lotFwd: SCENARIO === 'lot', chkRear: false, chkShoulder: false, chkL: false, chkR: false, revStarted: false,
+    x: S0.x, z: S0.z, h: S0.h, lot: SCENARIO !== 'stops' && SCENARIO !== 'curb', lotFwd: SCENARIO === 'lot', chkRear: false, chkShoulder: false, chkL: false, chkR: false, revStarted: false,
     revBlind: 0, backedOut: false, exStop: false, exL: false, exR: false, onWalk: false, entered: false, exitSig: 0, mergeAt: -99, v: 0, wheel: 0, gas: 0, brake: false, signal: 0, look: 0, lookDeg: 0, yaw: 0,
     node: null, s: 999, stoppedAtLine: false, arr: null, arrEff: null, lookedL: false, lookedR: false,
     inNode: null, entryH: 0, signalAtLine: 0, gps: null, gpsFor: null, stops: 0, overSpeedT: 0, okT: 0,
     t: 0, done: false, failed: false, keyL: false, keyR: false, dragging: false, stoppedOverLine: false,
     hold: 0, wasGas: false, gear: P.trans === 'manual' ? 'N' : 'P', clutch: false, lights: false, darkT: 0, stalled: false, wiper: 0, blindT: 0,
     graceT: 0, safeT: -99, redRan: false, beam: P.beam || 'low',     // P7
+    // build curb: seatbelt (every scenario) and the pull-away-from-the-curb checks
+    belt: false, beltWarned: false, curb: SCENARIO === 'curb', movedOff: false, pulling: false, curbOut: false, rearT: -99, shLT: -99, halfT: 0, halfWarned: false, bikeTried: false,
   });
 }
 
@@ -2125,6 +2135,7 @@ function stepWalkers(dt) {
     // waits if your car is right there and moving; P7: and never walks into any car, moving or stopped
     const near = [-1.5, 0, 1.5].some(k => Math.hypot(P.x + f[0] * k - nx, P.z + f[1] * k - nz) < 2.6);
     if (!(near && Math.abs(P.v) > 0.2) && !carBodyAt(nx, nz, 1.5)) { w.x += w.dx * w.speed * dt; w.z += w.dz * w.speed * dt; w.gone += w.speed * dt; }
+    if (w.turnX !== undefined && w.dx > 0 && w.x >= w.turnX) { w.x = w.turnX; w.dx = 0; w.dz = 1; w.turnX = undefined; w.mesh.rotation.y = 0; }   // build curb: the cyclist turns right
     w.mesh.position.set(w.x, w.y, w.z);
     w.mesh.children.forEach((o, k) => { if (k < 2) o.rotation.x = 0.15 * Math.sin(w.t * 7 + k * Math.PI); });
   }
@@ -2347,7 +2358,7 @@ function prepareNode(n) {
 // Build 10: the WHOLE route is planned when the drive starts (shown on the overview and the MAP with arrows).
 // It goes through the traffic lights and the roundabout and ends back on the start street. A wrong turn re-plans.
 const HOME_A = nodeAt(-1, 1), HOME_B = nodeAt(0, 1);          // the start street: south street, west block
-const homeX = () => SCENARIO === 'stops' ? START.x : LOT.exitX;
+const homeX = () => SCENARIO === 'stops' ? START.x : SCENARIO === 'curb' ? CURB_START.x : LOT.exitX;   // build curb: the curb start
 const isHomeExit = (n, e) => (n === HOME_A && e[0] > 0.5) || (n === HOME_B && e[0] < -0.5);
 // P7b: needRb = true (any roundabout) or a list of the roundabouts the route must go through
 function makePlan(n, a, needSig, needRb, minLen) {
@@ -2415,7 +2426,7 @@ const EXIT_NO = { R: 1, S: 2, L: 3 }, ORD = ['', '1st', '2nd', '3rd', '4th'];
 
 // ---------- rule breaks ----------
 // Build 10 / P7: the points system. Every rule check calls mistake() (fail() is the same thing, for older code).
-const rrTestMode = () => !!window.RR_TEST_MODE || /[?&]mode=test\b/.test(location.search);
+const rrTestMode = () => window.RR_TEST_MODE !== undefined ? !!window.RR_TEST_MODE : /[?&]mode=test\b/.test(location.search);   // build curb: the PRACTICE | TEST switch sets RR_TEST_MODE
 const sentence = (t) => t.charAt(0) + t.slice(1).toLowerCase();
 function showMinus() {          // a small red -1 just above the steering wheel for one second
   let n = document.getElementById('misNote');
@@ -2448,6 +2459,7 @@ function whereNow() {
   if (SCENARIO === 'country') return 'Country road';     // P7g
   if (SCENARIO === 'practice') return 'Practice lot';     // P7e
   if (P.lot) return 'Parking lot';
+  if (P.curb && !P.curbOut) return P.pulling ? 'Pulling out' : 'At the curb';     // build curb
   const n = P.inNode || (P.node && P.s < 45 ? P.node : null);
   const no = Math.min(P.stops + 1, planTotal());
   if (!n) return P.homeLeg ? 'Last street, back to the start' : 'Road to intersection ' + no;
@@ -2462,9 +2474,7 @@ function mistake(title, why) {
   MISTAKES.push({ t: P.t, title, why, where: whereNow() });
   showScore();
   // Build 10 feedback: only a small -1 above the wheel, plus the instructor's reason in PRACTICE mode (nothing in TEST mode)
-  showMinus();
-  if (!rrTestMode()) instructorTip(title, why);
-  alarm();
+  if (!rrTestMode()) { showMinus(); instructorTip(title, why); alarm(); }   // build curb: TEST mode shows nothing until the finish card
   if (MISTAKES.length >= MISTAKE_LIMIT) sessionOver();
   return true;
 }
@@ -2555,7 +2565,7 @@ function putBack() {
 }
 // P7: put back on a straight street: point the car along the street, in the middle of the right-hand lane
 function snapToLane() {
-  if (P.lot) return;
+  if (P.lot || (P.curb && !P.curbOut)) return;      // build curb: back at the curb, not in the lane
   if (NODES.some(n => Math.abs(P.x - n.x) < (n.round ? 26 : 16) && Math.abs(P.z - n.z) < (n.round ? 26 : 16))) return;
   if (Math.abs(P.x) > EXT - 16 || Math.abs(P.z) > EXT - 16) return;
   const ew = Math.abs(Math.sin(P.h)) > Math.abs(Math.cos(P.h));
@@ -2690,12 +2700,13 @@ function reset() {
   resetPlayer();
   crReset();          // P7g: country road (places you there, or clears its traffic)
   fillLot();
+  if (P.curb) curbReset();      // build curb: the two parked cars, light traffic, maybe someone walking
   if (P.lot) {          // P5: traffic already on the street, maybe someone walking across the lot
     lotCar(true, rnd(30, 45)); lotCar(false, rnd(50, 80)); lotSpawnT = rnd(2, 5); lotRun = 1;
     if (Math.random() < 0.75 && personHidden(MY_STALL + 22, ROW_S - 7)) spawnWalker(MY_STALL + 22, ROW_S - 7, -1, 0, 45, rnd(3, 10));   // P7: only out of view
   }
   SIG.t0 = now - rnd(0, SIG.cyc);          // P6: the lights start at a random point in their cycle
-  $('goalText').innerHTML = SCENARIO === 'lot' ? GOAL_LOT_FWD : SCENARIO === 'lotback' ? GOAL_LOT : GOAL_STOPS;
+  $('goalText').innerHTML = SCENARIO === 'curb' ? GOAL_CURB : SCENARIO === 'lot' ? GOAL_LOT_FWD : SCENARIO === 'lotback' ? GOAL_LOT : GOAL_STOPS;   // build curb
   if (SCENARIO === 'country') $('goalText').innerHTML = CR_GOAL;   // P7g
   drops = [];
   placeSchool();
@@ -2706,7 +2717,7 @@ function reset() {
   MISTAKES = []; lastMistake = {};
   $('warn').hidden = true; warnT = 0; $('mlist').hidden = true;
   showScore();
-  P.plan = null; P.planK = 0; P.homeLeg = false; P.rbWant = null; P.wrong = 0; if (['lot', 'lotback', 'stops'].includes(SCENARIO)) planFrom(HOME_B, 3);   // Build 10: the whole route, planned now
+  P.plan = null; P.planK = 0; P.homeLeg = false; P.rbWant = null; P.wrong = 0; if (['lot', 'lotback', 'stops', 'curb'].includes(SCENARIO)) planFrom(HOME_B, 3);   // Build 10: the whole route, planned now
   practiceReset();          // P7e: the practice lot (or switch it off for any other scenario)
   SAFE = [{ t: now, x: P.x, z: P.z, h: P.h }];      // P7: the first safe spot to go back to
 }
@@ -2714,6 +2725,7 @@ let msgT = 0;
 const GOAL_TOWN = 'follow the GPS through 8 intersections: four-way stops, a traffic light and roundabouts.';
 const GOAL_LOT_FWD = 'Pull forward out of your parking spot, leave the lot and merge into traffic, then ' + GOAL_TOWN + '<small>At the exit: stop before the sidewalk, look both ways, signal, and wait for a gap.</small>';
 const GOAL_LOT = 'Back out of your parking spot, leave the lot and merge into traffic, then ' + GOAL_TOWN + '<small>Before you back up: tap the rear-view mirror (M) and do a shoulder check (&darr;). Keep looking back while you reverse. Stop before the sidewalk, look both ways, signal, and wait for a gap.</small>';
+const GOAL_CURB = 'Pull away from the curb, then ' + GOAL_TOWN + ' The drive ends back where you started.<small>Before you move: SEATBELT (K), check the rear-view mirror (M), shoulder check left (LOOK LEFT twice), signal left (Q), and wait for a safe gap. Pull out without touching the car ahead. There are no hand signals in this simulator.</small>';   // build curb
 const GOAL_STOPS = 'Follow the GPS through 8 intersections (four-way stops, a traffic light and roundabouts) without breaking a rule of the road.';
 function msg(t, secs = 3) { $('msg').textContent = t; $('msg').hidden = !t; msgT = secs; }
 
@@ -2855,7 +2867,7 @@ function checkRules(dt) {
   // crashes (P7: not during the short grace period after the car is put back)
   if (now >= P.graceT) {
     const myC = [[P.x + f[0] * 1.1, P.z + f[1] * 1.1], [P.x - f[0] * 1.1, P.z - f[1] * 1.1]];
-    if (AI.concat(PARKED).some(carOverlap(P.x, P.z, P.h, 1.95))) { mistake('CRASH', 'You hit another car.'); return putBack(); }
+    if (AI.some(carOverlap(P.x, P.z, P.h, P.curb && !P.curbOut ? 1.8 : 1.95)) || PARKED.some(carOverlap(P.x, P.z, P.h, 1.95))) { mistake('CRASH', 'You hit another car.'); return putBack(); }   // build curb: at the curb, a car going by in the lane is not touching you
     for (const w of WALK) for (const [ax, az] of myC) if (w.t >= 0 && Math.hypot(ax - w.x, az - w.z) < 1.3 && hitIsMine(w.x, w.z)) {
       mistake('YOU HIT A PERSON', 'Watch for people walking, and look where the car is going, forward or backward.'); return putBack();
     }
@@ -3089,6 +3101,7 @@ function passClear(c, L, len, near) {
 }
 // the student's car: brake for it, and decide when to go round it (sets c.pVt = speed limit, c.offT = sideways target)
 function passLogic(c, dt) {
+  if (P.curb && !P.pulling && !P.curbOut) { c.offT = c.nudgeR > now ? 1.1 : 0; c.pass = 0; return; }   // build curb: parked at the curb, out of the lane: drive on by
   const L = laneFrame(c), pr = pBodyPts().map(([x, z]) => relTo(L, x, z));
   const slowP = Math.abs(P.v) < PASS.slow && !P.inNode;
   // 1. never into it: stop 4 m behind a stopped car (room to pull out), 2.6 m behind a moving one
@@ -3188,6 +3201,10 @@ function stepAI(dt) {
           if (o.pass === 2 && Math.cos(o.h - c.h) < -0.5 && !meIn) c.nudgeR = now + 1.5;   // Build 20: a car coming round the student: squeeze over to the right
         }
       }
+      for (const w of WALK) if (w.bike && w.t >= 0) {     // build curb: stay behind a cyclist
+        const q = [w.x - c.x, w.z - c.z], along = dot(q, f), lat = Math.abs(q[0] * f[1] - q[1] * f[0]);
+        if (along > 0 && along < 26 && lat < 1.7) vt = Math.min(vt, Math.sqrt(2 * 3 * Math.max(0, along - 4.4)));
+      }
       // Build 20: the student's car (its whole length, not just its middle)
       if (meIn || !inRing(P.x, P.z)) passLogic(c, dt);
       else c.pass = 0;
@@ -3272,7 +3289,7 @@ function stepAI(dt) {
     const a = dirIndex(e), ok = ['S', 'L', 'R'].filter(t => exitNode(m, exitDir(e, t)));
     Object.assign(c, { node: m, a, turn: pick(ok.length ? ok : ['S']), u: 0, state: 'approach', arr: null, waitT: 0, go: false, commitY: undefined });
     c.path = buildPath(m, a, c.turn, 30);
-    c.chain = P.lot;
+    c.chain = P.lot || curbChain();      // build curb: keep cars coming along the start street until you leave it
   }
   AI = AI.filter(c => {
     const gone = c.u >= c.path.len - 0.5 || (c.state === 'exit' && Math.hypot(c.x - P.x, c.z - P.z) > 150);
@@ -3319,6 +3336,7 @@ function lotCar(east, s0) {
   return c;
 }
 function stepLotTraffic(dt) {
+  if (P.curb) return stepCurb(dt);      // build curb
   if (!P.lot) return;
   if ((lotSpawnT -= dt) > 0) return;
   // P7 (Rory: bigger gaps to merge into): traffic comes in small groups of 1 to 3 cars, then a pause, so a
@@ -3390,6 +3408,104 @@ function stepLot(dt) {
   }
 }
 
+// ---------- build curb: PULL AWAY FROM THE CURB ----------
+// You start parked at the right-hand curb of the start street (facing east, a block before HOME_B), engine on, in P,
+// with a parked car ahead and one behind. Checks (each -1, the drive goes on): seatbelt before the car moves,
+// rear-view mirror and a left shoulder check in the last 6 s before moving off, left signal on before the car
+// leaves the curb lane, a safe gap (no car or cyclist has to brake hard), not stopping half-way out. The signal
+// turns itself off once you are straight in the lane. Then the planned route (build 10) and back to the start.
+const CURB_CHECK_SECS = 6;
+const curbChain = () => SCENARIO === 'curb' && P.curb && P.stops === 0;      // cars keep coming along the start street
+let curbSpawnT = 0, curbRun = 0;
+function curbReset() {
+  for (const dx of [CURB_GAP, -CURB_GAP]) {
+    const c = { x: CURB_START.x + dx + rnd(-0.2, 0.2), z: CURB_PARK_Z, h: Math.PI / 2 };
+    c.mesh = carMesh(pick(carCols)); c.mesh.position.set(c.x, 0, c.z); c.mesh.rotation.y = c.h; c.v = 0;
+    PARKED.push(c);
+  }
+  curbCar(true, rnd(30, 45)); curbCar(false, rnd(30, 60));     // one car coming up behind you soon, one in the far lane
+  curbSpawnT = rnd(8, 12); curbRun = 0;
+  if (Math.random() < 0.5) {         // someone walking along the sidewalk, from behind (out of sight)
+    const x0 = CURB_START.x - rnd(45, 60);
+    if (personHidden(x0, B + 7.5)) spawnWalker(x0, B + 7.5, 1, 0, 140, rnd(0, 8));
+  }
+}
+function curbCar(east, s0) {          // hidden spawns only (spawnHidden): east = behind you in your lane, else the far lane
+  const list = [s0]; for (let q = s0 + 10; q <= B - 16; q += 10) list.push(q);
+  const c = east ? spawnHidden(nodeAt(-1, 1), 3, 'S', list) : spawnHidden(nodeAt(1, 1), 1, 'S', list);
+  if (c) c.chain = true;
+  return c;
+}
+function curbBike(force) {            // sometimes a cyclist comes up behind you in the lane, then turns right at the corner
+  const z = B + 2.2;          // rides clear of the parked cars (and you)
+  for (let back = 62; back <= 90; back += 7) {
+    const x = P.x - back;
+    if (!playerSees(x, z) || force) {
+      spawnWalker(x, z, 1, 0, (-3 - x) + 75, 0);
+      const w = WALK[WALK.length - 1];
+      Object.assign(w, { bike: true, speed: rnd(5, 6), turnX: -3, y: 0 });
+      w.mesh.children.forEach(o => { o.position.y += 0.35; });
+      for (const wz of [-0.55, 0.55]) {
+        const wh = new THREE.Mesh(new THREE.TorusGeometry(0.33, 0.04, 6, 16), MAT.post);
+        wh.rotation.y = Math.PI / 2; wh.position.set(0, 0.35, wz); w.mesh.add(wh);
+      }
+      strut(new THREE.Vector3(0, 0.4, -0.55), new THREE.Vector3(0, 0.75, 0.5), 0.05, 0.05, MAT.post, w.mesh);
+      w.mesh.position.set(w.x, 0, w.z);
+      return w;
+    }
+  }
+  return null;
+}
+function stepCurb(dt) {
+  if (P.failed || P.done) return;
+  // traffic: light, in small groups with long gaps, coming along the start street until you leave it
+  if (P.stops === 0 && (curbSpawnT -= dt) <= 0) {
+    if (--curbRun < 0) { curbRun = Math.floor(Math.random() * 2); curbSpawnT = rnd(9, 13); }
+    else {
+      curbSpawnT = rnd(2.8, 4.5);
+      if (AI.filter(c => Math.abs(c.z - B) < 4).length < 6) curbCar(Math.random() < 0.7, rnd(30, 50));
+    }
+  }
+  if (!P.bikeTried && P.gear !== 'P' && P.gear !== 'N' && P.gear !== 'R' && !P.movedOff) {   // the first time you put it in drive
+    P.bikeTried = true;
+    if (Math.random() < 0.35) curbBike(false);
+  }
+  if (P.curbOut) return;
+  const f = [Math.sin(P.h), Math.cos(P.h)];
+  const still = Math.abs(P.v) < 0.3;
+  if (still && P.yaw > 1.45) P.shLT = now;                      // left shoulder check (head 90 deg or more to the left), while still
+  // seatbelt: driving off (over 1 km/h) without it
+  if (!P.belt && !P.beltWarned && Math.abs(P.v) > 1 / 3.6 && BELT_COUNTS.includes(SCENARIO)) {
+    P.beltWarned = true;
+    mistake('NO SEATBELT', 'Buckle up (SEATBELT, or K) before the car moves. In Manitoba every driver and passenger must wear a seatbelt.');
+  }
+  // moving off: mirror and shoulder check in the last few seconds
+  if (!P.movedOff && P.v > 1 / 3.6) {
+    P.movedOff = true;
+    if (now - P.rearT > CURB_CHECK_SECS) mistake("DIDN'T CHECK YOUR MIRROR", 'Before you pull away from the curb, check the rear-view mirror (tap it, or M) for traffic coming up behind you.');
+    if (now - P.shLT > CURB_CHECK_SECS) mistake('NO SHOULDER CHECK', 'Just before you move, look over your left shoulder (LOOK LEFT twice) into your blind spot. The mirrors do not show it.');
+  }
+  // the front-left corner leaves the curb lane: signal and gap
+  const flz = P.z + f[1] * CAR_HALF_P - f[0] * CAR_HW;
+  if (!P.pulling && flz < B + 2.9) {
+    P.pulling = true;
+    if (!(P.signal < 0)) mistake('NO SIGNAL PULLING AWAY', 'Turn on your left signal (the side away from the curb) before you pull out. There are no hand signals in this simulator.');
+    if (gapTooSmall(1)) mistake('PULLED OUT IN FRONT OF A CAR', 'Wait for a big enough gap. A car coming up behind should not have to slow down for you.');
+    else if (WALK.some(w => w.bike && w.t >= 0 && Math.abs(w.z - (B + LANE)) < 1.6 && w.dx > 0 && P.x - w.x > -3 && P.x - w.x < 30 && (P.x - w.x < 6 || (P.x - w.x) / w.speed < 2.5)))
+      mistake('PULLED OUT IN FRONT OF A CYCLIST', 'A cyclist was coming up behind you. Shoulder check and wait until they have gone past.');
+  }
+  if (P.pulling) {           // half in the lane: keep going
+    if (still) { P.halfT += dt; if (P.halfT > 2 && !P.halfWarned) { P.halfWarned = true; mistake('STOPPED HALFWAY OUT', 'Once you start pulling out, keep going smoothly. If it is not safe, wait at the curb.'); } }
+    else P.halfT = 0;
+  }
+  // straight in the lane: the curb part is done, the signal turns itself off
+  const straight = Math.abs(wrapA(P.h - Math.PI / 2)) < 8 * Math.PI / 180;
+  if ((P.pulling && Math.abs(P.z - (B + LANE)) < 0.7 && straight) || P.inNode || P.x > CURB_START.x + 40) {
+    P.curbOut = true; P.mergeAt = now;
+    if (P.signal) { P.signal = 0; msg('Signal off. Now follow the GPS.', 2.5); } else msg('Now follow the GPS.', 2);
+  }
+}
+
 function gpsThen() {            // Build 10: the turn after this one, smaller, under the GPS
   let el = document.getElementById('gpsThen');
   if (!el) { const g = document.getElementById('gps'); if (!g) return; el = document.createElement('div'); el.id = 'gpsThen';
@@ -3406,7 +3522,7 @@ function finish() {
   P.done = true;
   const t = Math.round(P.t);
   const n = MISTAKES.length;
-  $('doneText').textContent = (SCENARIO !== 'stops' ? 'Out of the parking lot, ' : '') + P.stops + ' intersections (four-way stops, a traffic light and ' + (P.rbVis && P.rbVis.size > 1 ? 'two roundabouts' : 'a roundabout') + ') and back to the start' + (P.wrong ? ', ' + P.wrong + ' wrong turn' + (P.wrong > 1 ? 's' : '') : '') + '. Time ' + Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0') + '.';
+  $('doneText').textContent = (SCENARIO === 'curb' ? 'Pulled away from the curb, ' : SCENARIO !== 'stops' ? 'Out of the parking lot, ' : '') + P.stops + ' intersections (four-way stops, a traffic light and ' + (P.rbVis && P.rbVis.size > 1 ? 'two roundabouts' : 'a roundabout') + ') and back to the start' + (P.wrong ? ', ' + P.wrong + ' wrong turn' + (P.wrong > 1 ? 's' : '') : '') + '. Time ' + Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0') + '.';
   // P7: the score and the list of mistakes
   $('doneScore').textContent = n ? 'Finished with ' + n + (n === 1 ? ' mistake' : ' mistakes') + ' (\u2212' + n + (n === 1 ? ' point' : ' points') + ')' : 'Finished with no mistakes (0 points). No rules broken!';
   $('doneScore').classList.toggle('neg', n > 0);
@@ -3464,6 +3580,8 @@ function hud() {
   if (P.lot) {          // P5: parking lot directions
     const t = !P.backedOut ? (P.lotFwd ? ['\u2191', 'Pull forward out of your spot'] : ['\u2193', 'Back out of your spot']) : !P.exStop ? ['\u2191', 'Drive to the exit. Stop before the sidewalk'] : ['\u21b1', 'Turn onto the street: right is easiest, left is OK too'];
     $('gpsArrow').textContent = t[0]; $('gpsText').textContent = t[1]; $('gpsDist').textContent = ''; $('gpsBar').style.width = '0%';
+  } else if (P.curb && !P.pulling && !P.curbOut) {          // build curb: still parked
+    $('gpsArrow').textContent = '\u21b0'; $('gpsText').textContent = "Seatbelt, mirror, shoulder check, signal left, then pull away when it's clear"; $('gpsDist').textContent = '';
   } else if (P.node && P.gps && !P.inNode) {
     const n = P.node, dist = Math.max(0, Math.round(P.s - (n.round ? RB.yl : LINE) - CAR_HALF_P));
     $('gpsArrow').textContent = n.round ? '\u21ba' + EXIT_NO[P.gps] : ARROW[P.gps];
@@ -3486,7 +3604,8 @@ function hud() {
   $('lightsBtn').classList.toggle('on', !!P.lights); $('dashLights').classList.toggle('lit', !!P.lights);
   $('beamBtn').textContent = { low: 'LOW BEAMS', high: 'HIGH BEAMS', auto: 'AUTO BEAMS' }[P.beam]; $('beamBtn').classList.toggle('on', P.beam !== 'low');   // P7
   $('dashHigh').classList.toggle('lit', highOn);
-  $('gpsCount').textContent = P.lot ? 'Parking lot' : P.homeLeg ? 'Last street' : 'Intersection ' + Math.min(P.stops + 1, planTotal()) + ' of ' + planTotal();
+  { const bl = $('dashBelt'); if (bl) bl.classList.toggle('lit', !P.belt); const bb = $('beltBtn'); if (bb) bb.classList.toggle('on', !!P.belt); }   // build curb: red BELT light until you buckle up
+  $('gpsCount').textContent = P.lot ? 'Parking lot' : P.curb && !P.curbOut ? 'At the curb' : P.homeLeg ? 'Last street' : 'Intersection ' + Math.min(P.stops + 1, planTotal()) + ' of ' + planTotal();
   const blink = Math.floor(now * 2.5) % 2 === 0;
   $('lookL').classList.toggle('on', P.look > 0); $('lookR').classList.toggle('on', P.look < 0);
   void blink;
@@ -3502,7 +3621,7 @@ const mirrorFlash = {};
 function setLook(deg) { P.lookDeg = deg; const m = Math.abs(deg); P.look = Math.sign(deg) * (m >= 90 ? 2 : m >= 45 ? 1 : 0); }
 function checkMirror(k) {          // P5: tap a mirror (or M / Z / X) to check it
   start(); mirrorFlash[k] = now;
-  if (k === 'rear') P.chkRear = true; else if (k === 'left') P.chkL = true; else P.chkR = true;
+  if (k === 'rear') { P.chkRear = true; P.rearT = now; } else if (k === 'left') P.chkL = true; else P.chkR = true;
   msg({ rear: 'Rear-view mirror checked', left: 'Left mirror checked', right: 'Right mirror checked' }[k], 1.2);
 }
 function resize() {
@@ -3588,7 +3707,7 @@ function start() { if (!started) { started = true; } $('goal').hidden = true; ac
 // P2: arrows drive the car; W A S D move your head
 const KEY = { KeyW: 'gas', KeyS: 'brake', Space: 'brake', KeyA: 'left', KeyD: 'right' };   // P3: W A S D drive
 const ACT_KEY = { ArrowUp: 'LOOKC', ArrowLeft: 'LOOKL', ArrowRight: 'LOOKR', ArrowDown: 'SHOULDER',   // P3: arrows = head
-  KeyQ: 'SIGL', KeyE: 'SIGR', KeyF: 'WIPER', KeyH: 'LIGHTS', KeyB: 'BEAMS', KeyM: 'MIR_rear', KeyZ: 'MIR_left', KeyX: 'MIR_right',
+  KeyQ: 'SIGL', KeyE: 'SIGR', KeyF: 'WIPER', KeyH: 'LIGHTS', KeyB: 'BEAMS', KeyK: 'BELT', KeyM: 'MIR_rear', KeyZ: 'MIR_left', KeyX: 'MIR_right',
   KeyP: 'G_P', KeyR: 'G_R', KeyN: 'G_N', KeyG: 'G_D', Digit1: 'G_1', Digit2: 'G_2', Digit3: 'G_3', Digit4: 'G_4',
   Numpad1: 'G_1', Numpad2: 'G_2', Numpad3: 'G_3', Numpad4: 'G_4', PageUp: 'G_UP', PageDown: 'G_DOWN' };
 window.addEventListener('keydown', e => {
@@ -3616,6 +3735,7 @@ function act(a) {
   if (a === 'RESET') return reset();
   if (a === 'NIGHT') { setNight(!night); if (night && !P.lights) msg('It is dark: turn on your headlights (H)', 4); return; }   // P7: say so
   if (a === 'SCEN') { $('scen').hidden = false; return; }
+  if (a === 'SCEN_CURB') { $('scen').hidden = true; SCENARIO = 'curb'; return reset(); }   // build curb
   if (a === 'SCEN1') { $('scen').hidden = true; SCENARIO = 'lot'; return reset(); }
   if (a === 'SCEN2') { $('scen').hidden = true; SCENARIO = 'lotback'; return reset(); }
   if (a === 'SCEN3') { $('scen').hidden = true; SCENARIO = 'stops'; return reset(); }
@@ -3629,6 +3749,7 @@ function act(a) {
     P.trans = P.trans === 'manual' ? 'auto' : 'manual'; P.gear = P.trans === 'manual' ? 'N' : 'P'; P.stalled = false; return;
   }
   start();
+  if (a === 'BELT') { P.belt = !P.belt; msg(P.belt ? 'Seatbelt on' : 'Seatbelt off', 1.2); return; }   // build curb
   if (a === 'SIGL') P.signal = P.signal < 0 ? 0 : -1;
   else if (a === 'SIGR') P.signal = P.signal > 0 ? 0 : 1;
   // P7: LOOK once = glance at that side mirror (counts as checking it); again = shoulder check over that shoulder
@@ -3724,10 +3845,12 @@ buildCar();
 setNight(false);
 resize();
 requestAnimationFrame(frame);
+{ const q = (new URLSearchParams(location.search).get('course') || '').toLowerCase();   // build curb: ?course=practice / parking (practice lot)
+  if (q === 'practice') startPracticeLot('drive'); else if (q === 'parking') startPracticeLot('park', 'a'); }
 window.ROAD = { gapTooSmall, lotCar, get WALK() { return WALK; }, PARKED, LOT, B, checkMirror, shift, get keyClutch() { return keyClutch; }, set keyClutch(v) { keyClutch = v; }, P, get AI() { return AI; }, get PEDS() { return PEDS; }, NODES, act, buildPath, blockReason, LINE, CAR_HALF, start: () => start(),
   SIG, RB, SIG_NODE, RB_NODE, lightFor, sigPhase, rbBlocked, ringVehicles, spawnCar, removeCar, pedBlocks, spawnPed, oncomingFor, redRightBlocked, pathPos, legAng, angOf, wrap2,
   get now() { return now; }, get SCENARIO() { return SCENARIO; }, get STOPS_TO_FINISH() { return planTotal(); }, testFail: (t, w) => fail(t, w), get HOME() { return { x: homeX(), z: B, a: HOME_A, b: HOME_B }; }, makePlan, onRoad, reset,
   mistake, putBack, openList, closeList, finish, get MISTAKES() { return MISTAKES; }, get SAFE() { return SAFE; }, checkRules, stepIntersections, stepLot, set ROAD_NIGHT(v) { setNight(v); },
   playerSees, steerGain, get spawnLog() { return spawnLog; }, set spawnLog(v) { spawnLog = v; }, nodeAt, stepLotTraffic, beamCars, get carGeom() { const z = CARS[carCfg.size] || CARS.medium; return { wb: z.wb, rb: z.half - z.rearOH, half: z.half }; }, get highOn() { return highOn; }, _headlight: headlight, _scene: scene, _THREE: THREE, _rig: rig, carMesh, rrPose, MAT, get camera() { return camera; }, get keyBrake() { return keyBrake; },
   get AREA() { return SCENARIO === 'country' || P.x > 3000 ? 'c' : PRACTICE.active ? 'p' : 't'; },   /* build 18: which world you are in (ghosts.js shows only classmates in the same one) */
-  findNext, RB_NODES, get rbLeft() { return P.rbLeft || []; } };   // for testing (P7b: RB_NODES, rbLeft = roundabouts the plan still has to visit)
+  findNext, RB_NODES, get rbLeft() { return P.rbLeft || []; }, CURB_START, BELT_COUNTS, spawnCurbBike: () => curbBike(true) };   /* build curb */   // for testing (P7b: RB_NODES, rbLeft = roundabouts the plan still has to visit)

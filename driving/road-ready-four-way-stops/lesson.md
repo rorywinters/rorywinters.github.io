@@ -1,7 +1,7 @@
 ---
 title: Road Ready 1: Four-Way Stops
 program: Driving
-simulator: ../road-ready/
+simulator: ../road-ready/?course=stops
 blurb: Drive a pretend car through a neighbourhood of four-way stops in your web browser. Shift into drive, follow the GPS, stop at the line, look both ways, take your turn, signal, watch for people walking and slow down in the school zone. Break a rule and the alarm goes off. About 20 minutes.
 ---
 You drive a pretend car through a neighbourhood with eight four-way stops in a row. It runs on any phone, computer or Chromebook in a web browser, with nothing to download. Breaking a rule here only costs you a RESET, so it's a safe place to learn what each rule feels like.
@@ -75,10 +75,10 @@ Night drive | NIGHT · drive again | Headlights only
 
 | Item | Value |
 | --- | --- |
-| Link | [Road Ready](../road-ready/) |
+| Link | [Road Ready](../road-ready/?course=stops) |
 | Title at the top | **ROAD READY P4** |
 
-1. Click the [Road Ready](../road-ready/) link. On a phone, turn it sideways.
+1. Click the [Road Ready](../road-ready/?course=stops) link. On a phone, turn it sideways.
 2. A **GOAL** message sits across the road: *Follow the GPS through 8 four-way stops without breaking a rule of the road.* It goes away when you touch a control.
 
 ### 1B · Drive down the street

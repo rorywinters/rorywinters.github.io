@@ -1,7 +1,7 @@
 ---
 title: Road Ready: Traffic lights
 program: Driving
-simulator: ../road-ready/
+simulator: ../road-ready/?course=stops
 blurb: Drive through the traffic lights three times in your web browser: straight through on green, amber and red, a right turn on red after a full stop, and a left turn on green that waits for oncoming cars and people walking. About 20 minutes.
 ---
 You drive a pretend car through the traffic lights in the middle of town three times: once straight through, once turning right on a red light, and once turning left on a green light. It runs on any phone, computer or Chromebook in a web browser, with nothing to download. A mistake costs 1 point and you keep driving, so it's a safe place to learn what each rule feels like.
@@ -62,7 +62,7 @@ Extra · Finished early? (optional)
 Harder drives | DIFFICULTY → Standard, then Road test · NIGHT with HEADLIGHTS | More cars, shorter lights
 ```
 
-Links for this lesson: [Road Ready](../road-ready/) · [MPI Driver's Handbook: traffic signals](https://apps.mpi.mb.ca/comms/drivershandbook/traffic-signs.html) · [MPI Driver's Handbook: left turns](https://apps.mpi.mb.ca/comms/drivershandbook/left-turns.html) · [MPI Driver's Handbook: right turns](https://apps.mpi.mb.ca/comms/drivershandbook/right-turns.html) · [Road Ready 1: Four-Way Stops](../road-ready-four-way-stops/)
+Links for this lesson: [Road Ready](../road-ready/?course=stops) · [MPI Driver's Handbook: traffic signals](https://apps.mpi.mb.ca/comms/drivershandbook/traffic-signs.html) · [MPI Driver's Handbook: left turns](https://apps.mpi.mb.ca/comms/drivershandbook/left-turns.html) · [MPI Driver's Handbook: right turns](https://apps.mpi.mb.ca/comms/drivershandbook/right-turns.html) · [Road Ready 1: Four-Way Stops](../road-ready-four-way-stops/)
 
 ## Part 1 · Start the course
 
@@ -70,12 +70,12 @@ Links for this lesson: [Road Ready](../road-ready/) · [MPI Driver's Handbook: t
 
 | Item | Value | Quick notes |
 | --- | --- | --- |
-| Link | [Road Ready](../road-ready/) | phone sideways |
+| Link | [Road Ready](../road-ready/?course=stops) | phone sideways |
 | Course | **Traffic lights** | **COURSE** button, top left |
 | Difficulty | **Learner** | **DIFFICULTY** button, top left |
 
-1. Click the [Road Ready](../road-ready/) link. On a phone, turn it sideways.
-2. Click **COURSE** and pick **Traffic lights**. *(Coming in the next build. Until then, click **SCENARIO** and pick **3 · Intersections only**. The GPS takes you through the lights once on the way, with a turn it picks.)*
+1. Click the [Road Ready](../road-ready/?course=stops) link. On a phone, turn it sideways.
+2. Click **COURSE** and pick **Traffic lights**. *(Coming in the next build. Until then, click **SCENARIO** and pick **4 · Intersections only**. The GPS takes you through the lights once on the way, with a turn it picks.)*
 3. Click **DIFFICULTY** and pick **Learner**. *(Coming in the next build.)*
 4. A **GOAL** message sits across the road: *Follow the GPS through the traffic lights 3 times: straight through, a right turn on red, and a left turn on green.* It goes away when you touch a control.
 
@@ -202,4 +202,4 @@ Optional.
 | The car keeps rolling at the red light | That's the automatic creep. Hold **BRAKE** the whole time you're stopped. |
 | The light turned amber right as I reached the line | Keep going at the same speed. Stopping hard in the crosswalk is worse. |
 | The GPS took me somewhere else | You turned a different way. It says **Recalculating...** and leads you back to the lights. That's not a mistake. |
-| I can't find the **COURSE** button | It's coming in the next build. Use **SCENARIO** → **3 · Intersections only** for now. |
+| I can't find the **COURSE** button | It's coming in the next build. Use **SCENARIO** → **4 · Intersections only** for now. |

@@ -1,7 +1,7 @@
 ---
 title: Road Ready: Roundabouts
 program: Driving
-simulator: ../road-ready/
+simulator: ../road-ready/?course=stops
 blurb: Drive a pretend car through two roundabouts in your web browser. Slow to 30 km/h, look left, yield to cars already going round, go counter-clockwise, keep moving inside, signal right before your exit and watch the crosswalks. Four passes: a 3rd exit, a full circle, a 2nd exit and a 1st exit. About 15 minutes.
 ---
 You drive the pretend car through the two roundabouts in town, four times, taking a different exit each time. It runs on any phone, computer or Chromebook in a web browser, with nothing to download. A mistake costs a point and you keep driving, so it's a safe place to learn what each rule feels like.
@@ -65,7 +65,7 @@ Extra · Finished early? (optional)
 Harder drive | DIFFICULTY: Standard, then Road test | More cars, more people, stricter speed
 ```
 
-Links for this lesson: [Road Ready](../road-ready/) · [MPI Driver's Handbook: Roundabouts](https://apps.mpi.mb.ca/comms/drivershandbook/roundabouts.html) · [City of Winnipeg: Roundabouts](https://legacy.winnipeg.ca/publicworks/trafficControl/roundabout.stm) · [Road Ready 1: Four-Way Stops](../road-ready-four-way-stops/)
+Links for this lesson: [Road Ready](../road-ready/?course=stops) · [MPI Driver's Handbook: Roundabouts](https://apps.mpi.mb.ca/comms/drivershandbook/roundabouts.html) · [City of Winnipeg: Roundabouts](https://legacy.winnipeg.ca/publicworks/trafficControl/roundabout.stm) · [Road Ready 1: Four-Way Stops](../road-ready-four-way-stops/)
 
 ## Part 1 · Start the course
 
@@ -73,16 +73,16 @@ Links for this lesson: [Road Ready](../road-ready/) · [MPI Driver's Handbook: R
 
 | Item | Value |
 | --- | --- |
-| Link | [Road Ready](../road-ready/) |
+| Link | [Road Ready](../road-ready/?course=stops) |
 | Course | **Roundabouts** |
 | Difficulty | **Learner** |
 
-1. Click the [Road Ready](../road-ready/) link. On a phone, turn it sideways.
+1. Click the [Road Ready](../road-ready/?course=stops) link. On a phone, turn it sideways.
 2. Click **COURSE** at the top left and pick **Roundabouts**. Then click **DIFFICULTY** and pick **Learner**. *(Coming in the next build.)*
 3. A **GOAL** message sits across the road: *Follow the GPS through 4 roundabout passes: a 3rd exit, a full circle, a 2nd exit and a 1st exit.* It goes away when you touch a control.
 4. Your car is on the middle street, facing west, with the traffic lights behind you.
 
-> Until the Course menu arrives, click **SCENARIO** and pick **3 · Intersections only**. That drive has one roundabout in it, so you can practise Parts 2 and 3 there.
+> Until the Course menu arrives, click **SCENARIO** and pick **4 · Intersections only**. That drive has one roundabout in it, so you can practise Parts 2 and 3 there.
 
 ### 1B · Drive to the first roundabout
 
@@ -207,7 +207,7 @@ Optional.
 
 | Problem | Fix |
 | --- | --- |
-| I can't find **COURSE** | It's coming in the next build. Use **SCENARIO** → **3 · Intersections only** to practise one roundabout. |
+| I can't find **COURSE** | It's coming in the next build. Use **SCENARIO** → **4 · Intersections only** to practise one roundabout. |
 | **TOO FAST FOR THE ROUNDABOUT** | Be at 30 km/h by the time the dash sign turns yellow. Let go of **GAS** early. |
 | **DIDN'T LOOK LEFT** | Tap **LOOK LEFT** as you come up to the yield line, before your front bumper reaches the white triangles. |
 | **DIDN'T YIELD AT THE ROUNDABOUT** | A car in the circle was coming from your left. Stop at the white triangles and let it pass. |

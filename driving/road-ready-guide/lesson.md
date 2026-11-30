@@ -175,7 +175,7 @@ Manual and night | MANUAL · CLUTCH (C) · start in 1 | NIGHT · HEADLIGHTS (H)
 | **Hood solid … 90% see-through** | See your bumper and front tyres through the hood | 75% to learn the stop line |
 | **RESET** | A brand-new drive | Points back to 0 |
 
-1. Click **SCENARIO**. A box lists the scenarios. Click **3 · Intersections only**. The box closes and a new drive starts on the street. Greyed-out scenarios say **Coming later**.
+1. Click **SCENARIO**. A box lists the scenarios. Click **4 · Intersections only**. The box closes and a new drive starts on the street. Greyed-out scenarios say **Coming later**.
 2. Change **Hood** to **Hood 50% see-through**. The front of the car fades and you see your front tyres.
 3. Click **RESET**. The car goes back to the start and the **GOAL** box comes back.
 

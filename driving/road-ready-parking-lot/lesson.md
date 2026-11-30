@@ -1,7 +1,7 @@
 ---
 title: Road Ready: Leaving a Parking Lot 1 · Pull Forward Out
 program: Driving
-simulator: ../road-ready/
+simulator: ../road-ready/?course=lot
 blurb: Start backed into a parking spot at a hardware store. Look along the aisle, pull forward out, drive slowly to the exit, stop before the sidewalk, look both ways, signal, wait for a safe gap and merge into traffic. About 15 minutes.
 ---
 You start in a parked car, backed into a spot in front of a hardware store. You pull forward out of the spot, drive to the exit, and merge into traffic on the street, the way the Manitoba rules say to. It runs on any phone, computer or Chromebook in a web browser, with nothing to download.
@@ -49,7 +49,7 @@ You start in a parked car, backed into a spot in front of a hardware store. You 
 
 ```brief
 Part 1 · Start in the parking spot
-1A · Open it | Road Ready link · phone sideways | SCENARIO → 1 · Parking lot (drive forward out)
+1A · Open it | Road Ready link · phone sideways | SCENARIO → 2 · Parking lot (drive forward out)
 1B · Into drive | Hold BRAKE · tap D (or G) | D lit · speed limit 20
 Part 2 · Pull out of the spot
 2A · Look first | LOOK LEFT · LOOK RIGHT along the aisle | People and cars go first
@@ -66,7 +66,7 @@ Extra · Finished early? (optional)
 Busy try | RESET · drive it 3 times · 0 points | Try NIGHT with HEADLIGHTS
 ```
 
-**Links for this lesson:** [Road Ready](../road-ready/) · [MPI Driver's Handbook: Right-of-way](https://apps.mpi.mb.ca/comms/drivershandbook/right-of-way.html) · [MPI Driver's Handbook: Starting](https://apps.mpi.mb.ca/comms/drivershandbook/starting.html) · [MPI Driver's Handbook: Turning](https://apps.mpi.mb.ca/comms/drivershandbook/turning.html)
+**Links for this lesson:** [Road Ready](../road-ready/?course=lot) · [MPI Driver's Handbook: Right-of-way](https://apps.mpi.mb.ca/comms/drivershandbook/right-of-way.html) · [MPI Driver's Handbook: Starting](https://apps.mpi.mb.ca/comms/drivershandbook/starting.html) · [MPI Driver's Handbook: Turning](https://apps.mpi.mb.ca/comms/drivershandbook/turning.html)
 
 ## Part 1 · Start in the parking spot
 
@@ -74,12 +74,12 @@ Busy try | RESET · drive it 3 times · 0 points | Try NIGHT with HEADLIGHTS
 
 | Item | Value | Quick notes |
 | --- | --- | --- |
-| Link | [Road Ready](../road-ready/) | Phone sideways |
-| Scenario | **1 · Parking lot (drive forward out), then intersections** | **SCENARIO**, top left · it's the one the page starts with |
+| Link | [Road Ready](../road-ready/?course=lot) | Phone sideways |
+| Scenario | **2 · Parking lot (drive forward out), then intersections** | **SCENARIO**, top left · it's the one the page starts with |
 | Title at the top | **ROAD READY P7** | Older number? Reload the page |
 
-1. Click the [Road Ready](../road-ready/) link. On a phone, turn it sideways.
-2. Click **SCENARIO** (top left), then **1 · Parking lot (drive forward out), then intersections**. The menu closes and you are sitting in a parked car, facing out of the stall across the parking lot, with parked cars on both sides.
+1. Click the [Road Ready](../road-ready/?course=lot) link. On a phone, turn it sideways.
+2. Click **SCENARIO** (top left), then **2 · Parking lot (drive forward out), then intersections**. The menu closes and you are sitting in a parked car, facing out of the stall across the parking lot, with parked cars on both sides.
 3. A **GOAL** message sits across the screen: *Pull forward out of your parking spot, leave the lot and merge into traffic …* It goes away when you touch a control.
 
 ### 1B · Shift into drive
@@ -180,7 +180,7 @@ Optional.
 | Problem | Fix |
 | --- | --- |
 | The screen is black | Reload the page. Try Chrome or Edge. |
-| I'm facing the store, not the aisle | That's the back-out start. Click **SCENARIO** → **1 · Parking lot (drive forward out)**. |
+| I'm facing the store, not the aisle | That's the back-out start. Click **SCENARIO** → **2 · Parking lot (drive forward out)**. |
 | **Hold the brake to shift out of Park** | Hold **BRAKE** (or **S**) while you tap **D**. |
 | The car keeps rolling | That's the automatic creep. Hold **BRAKE** whenever you want to stay stopped. |
 | **HIT THE CURB** or **CRASH** | Pull further forward before you turn, and turn the wheel less. The car goes back to where it was. |
