@@ -1,5 +1,12 @@
 [
   {
+    "id": "sky-ready-v1",
+    "date": "Nov 30",
+    "title": "NEW (draft): Sky Ready — flight simulator (Cessna-style trainer)",
+    "url": "/flight/?mission=takeoff",
+    "note": "Fly over the Road Ready town and country road from Sky Ready Field. Keys: W/S pitch, A or D alone = rudder, A+W/D+W/A+S/D+S = roll and turn, arrows = throttle, F/R flaps, Q/E trim, K seatbelt. 6 lessons + 2 bonus (lesson list: /flight/lessons/). Settings: wind incl. crosswind 5-15 kt, clouds, fog, rain, wiper (fun), flying car (fun). Phones: tilt to fly once tilt.js is live, STICK pad until then. Check: does it feel like a Cessna? Is Learner forgiving enough?"
+  },
+  {
     "id": "rr-narrow-v1",
     "date": "Nov 30",
     "title": "NEW: Road Ready build 30 — Narrow residential streets",

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- SKY READY - FLIGHT SIMULATOR - DRAFT 1 (build flight)
+     Rory: "A plane simulator - a single-person Cessna. Take off from runways and land, deal with
+     crosswind, yaw, pull back and forward on the stick. We still follow the air rules."
+     Files: fdm.js (flight model), world.js (the Road Ready town + country road from the air,
+     the airport), planes.js (models), sim.js (controls, cockpit, lessons, rules, weather). -->
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Sky Ready (draft) · Winters Innovative Solutions</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0d1520; color: #eee;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; user-select: none; -webkit-user-select: none; }
+  #view { position: fixed; inset: 0; touch-action: none; }
+  #view canvas { display: block; width: 100%; height: 100%; }
+  button { font: inherit; font-weight: 700; border: 0; border-radius: 8px; color: #fff; background: #4b4f55; padding: 8px 10px; cursor: pointer; touch-action: manipulation; }
+  kbd { display: inline-block; min-width: 1.5em; padding: 0 5px; border: 1px solid #8894a3; border-bottom-width: 2px; border-radius: 4px; background: #2a3038; font: 700 12px/1.5 system-ui, sans-serif; color: #fff; text-align: center; }
+  /* top bar (nav.js puts Home / Back at its front because it has class "top") */
+  .top { position: fixed; top: 6px; left: 8px; right: 8px; display: flex; gap: 6px; align-items: center; flex-wrap: nowrap; white-space: nowrap; z-index: 5; pointer-events: none; }
+  .top > * { pointer-events: auto; }
+  .top .siteNav a { background: rgba(40,44,50,.85); color: #dce8f6; border-color: #4a5563; min-height: 30px; padding: 5px 8px; font-size: 13px; }
+  .top .title { font-weight: 800; letter-spacing: 1px; text-shadow: 0 1px 3px #000; }
+  .top .title small { color: #ffd84a; font-size: 11px; margin-left: 4px; }
+  .top button, .top select { font-size: 13px; padding: 6px 9px; background: rgba(40,44,50,.88); color: #fff; border: 0; border-radius: 8px; font-weight: 700; }
+  .top button.on { background: #2c6cb5; }
+  #ptsChip { font-weight: 800; font-size: 13px; background: rgba(20,24,30,.85); border-radius: 8px; padding: 5px 9px; }
+  #ptsChip.bad { color: #ff8a7a; }
+  @media (max-width: 1100px) { .top .title { display: none; } }
+  @media (max-width: 760px) { .top button, .top select { font-size: 11px; padding: 5px 6px; } .top .siteNav a { font-size: 11px; padding: 4px 6px; } }
+  /* goal and tips */
+  #goal { position: fixed; top: 46px; left: 50%; transform: translateX(-50%); width: min(640px, calc(100vw - 24px)); background: rgba(14,32,58,.9); border: 2px solid #3d79c4;
+    border-radius: 10px; padding: 7px 12px; font-size: 14px; line-height: 1.35; z-index: 4; text-align: center; }
+  #goal b { color: #ffd84a; } #goal small { display: block; color: #b8cbe2; font-size: 12px; margin-top: 2px; }
+  #goal[hidden] { display: none; }
+  #tip { position: fixed; top: 46px; right: 10px; max-width: min(330px, 40vw); background: rgba(70,20,14,.94); border: 2px solid #ff7a5a; border-radius: 10px; padding: 7px 10px; font-size: 13px; z-index: 6; }
+  #tip b { display: block; color: #ffb39e; font-size: 14px; } #tip[hidden] { display: none; }
+  #minus { position: fixed; top: 40%; left: 50%; transform: translateX(-50%); font: 900 44px system-ui; color: #ff4a3d; text-shadow: 0 2px 8px #000; z-index: 6; pointer-events: none; opacity: 0; transition: opacity .3s; }
+  #radio { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--panelH, 30vh) + 10px); max-width: min(620px, calc(100vw - 24px)); background: rgba(10,40,20,.92);
+    border: 2px solid #4dd07a; border-radius: 10px; padding: 6px 12px; font-size: 13px; z-index: 4; }
+  #radio b { color: #7dffa6; } #radio[hidden] { display: none; }
+  #msg { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--panelH, 30vh) + 60px); background: rgba(20,24,30,.9); border-radius: 8px; padding: 5px 12px; font-size: 14px; font-weight: 700; z-index: 4; }
+  #msg[hidden] { display: none; }
+  /* the instrument panel (drawn on a canvas) and the warning lights */
+  #panel { position: fixed; left: 0; right: 0; bottom: 0; height: var(--panelH, 30vh); z-index: 3; }
+  #panel canvas { width: 100%; height: 100%; display: block; }
+  body.chase #panel { opacity: .92; }
+  #lamps { position: fixed; left: 8px; bottom: calc(var(--panelH, 30vh) + 8px); display: flex; gap: 5px; z-index: 4; flex-wrap: wrap; max-width: 46vw; }
+  #lamps button { font-size: 12px; padding: 5px 8px; background: rgba(30,34,40,.9); border: 2px solid #555; }
+  #lamps button.red { border-color: #ff3b2f; color: #ffb0a8; animation: lampF 1s infinite; }
+  #lamps button.ok { border-color: #31c45a; color: #a8f5bd; }
+  @keyframes lampF { 50% { background: rgba(120,20,14,.9); } }
+  #stallLamp { position: fixed; top: 30%; left: 50%; transform: translateX(-50%); font: 900 26px system-ui; color: #fff; background: #c81e1e; padding: 4px 14px; border-radius: 8px; z-index: 6; display: none; }
+  #stallLamp.on { display: block; animation: lampF .4s infinite; }
+  #whiteout { position: fixed; inset: 0; background: #e9edf1; opacity: 0; pointer-events: none; z-index: 2; }
+  #rain { position: fixed; inset: 0; pointer-events: none; z-index: 2; width: 100%; height: 100%; }
+  /* cards */
+  .card { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(5,10,18,.72); z-index: 30; padding: 10px; }
+  .card[hidden] { display: none; }
+  #startCard { z-index: 35; }
+  .card .box { background: #17202b; border: 2px solid #3d79c4; border-radius: 14px; padding: 14px 18px; width: min(760px, 100%); max-height: calc(100vh - 20px); max-height: calc(100dvh - 20px); overflow-y: auto; font-size: 14px; line-height: 1.45; }
+  .card h2 { margin: 0 0 6px; color: #ffd84a; } .card h3 { margin: 10px 0 4px; color: #9cc9ff; font-size: 15px; }
+  .card .row { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+  .card .row button { background: #2f3a48; } .card .row button.on { background: #2c6cb5; }
+  .card .go { background: #16a34a; font-size: 17px; padding: 10px 22px; }
+  .card table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  .card td { padding: 3px 6px; border-top: 1px solid #2d3a4a; vertical-align: top; }
+  .card td:first-child { white-space: nowrap; }
+  .card .draft { background: #3b2f0c; border: 1px solid #ffd84a; color: #ffe9a8; border-radius: 8px; padding: 5px 9px; font-size: 12px; }
+  .card a { color: #9cc9ff; }
+  #checkList { list-style: none; padding: 0; margin: 6px 0; }
+  #checkList li { display: flex; align-items: center; gap: 8px; padding: 6px 4px; border-top: 1px solid #2d3a4a; }
+  #checkList li .tick { width: 26px; height: 26px; border-radius: 6px; border: 2px solid #7b8796; display: flex; align-items: center; justify-content: center; font-weight: 900; flex: none; }
+  #checkList li.done .tick { background: #16a34a; border-color: #16a34a; }
+  #checkList li .what { flex: 1; } #checkList li .what small { display: block; color: #a8b7c9; }
+  #checkList li button { font-size: 12px; padding: 5px 9px; background: #2f3a48; }
+  #ctlTest span { display: inline-block; padding: 1px 6px; border-radius: 5px; background: #333b46; margin: 1px; font-size: 12px; }
+  #ctlTest span.ok { background: #16a34a; }
+  .mlist ol { margin: 4px 0 0 18px; padding: 0; } .mlist li { margin: 3px 0; } .mlist li small { display: block; color: #b8c3d0; }
+  /* settings */
+  #setPanel { position: fixed; top: 44px; right: 8px; z-index: 25; width: min(440px, calc(100vw - 16px)); max-height: calc(100vh - 52px); max-height: calc(100dvh - 52px); overflow-y: auto;
+    background: rgba(24,27,32,.97); border: 2px solid #3a4b63; border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; gap: 7px; font-size: 13px; }
+  #setPanel[hidden] { display: none; }
+  #setPanel label { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-weight: 700; }
+  #setPanel select { font: inherit; font-size: 13px; font-weight: 700; color: #fff; background: #3a3f46; border: 0; border-radius: 8px; padding: 6px; max-width: 64%; }
+  #setPanel .help { font-size: 12px; line-height: 1.45; color: #cfd8e3; border-top: 1px solid #3a4b63; padding-top: 6px; }
+  #setPanel .help table { border-collapse: collapse; } #setPanel .help td { padding: 2px 4px; vertical-align: top; }
+  #setPanel .fun { color: #ffd84a; font-weight: 600; font-size: 11px; }
+  /* touch controls (phones / tablets, landscape) */
+  #touch { display: none; }
+  body.touch #touch { display: block; }
+  #stick { position: fixed; left: 10px; bottom: 10px; width: min(21vw, 170px); height: min(21vw, 170px); border-radius: 50%; background: rgba(30,40,55,.55); border: 2px solid #6d87a8; z-index: 8; touch-action: none; }
+  #stickKnob { position: absolute; width: 40%; height: 40%; left: 30%; top: 30%; border-radius: 50%; background: #c9d6e6; box-shadow: 0 2px 8px #000; pointer-events: none; }
+  #stick .lbl, #thrLever .lbl { position: absolute; top: -18px; width: 100%; text-align: center; font-size: 11px; font-weight: 800; color: #cfe0f4; text-shadow: 0 1px 2px #000; }
+  #thrLever { position: fixed; right: 12px; bottom: 10px; width: 64px; height: min(32vh, 170px); border-radius: 12px; background: rgba(30,40,55,.55); border: 2px solid #6d87a8; z-index: 8; touch-action: none; }
+  #thrKnob { position: absolute; left: 6px; right: 6px; height: 26px; border-radius: 8px; background: #222; border: 3px solid #ddd; bottom: 0; pointer-events: none; }
+  #tbtns { position: fixed; right: 86px; bottom: 10px; display: grid; grid-template-columns: repeat(2, 62px); gap: 5px; z-index: 8; }
+  #pedals { position: fixed; left: calc(min(21vw, 170px) + 22px); bottom: 10px; display: flex; gap: 6px; z-index: 8; }
+  #touch button { font-size: 12px; padding: 7px 4px; background: rgba(40,50,64,.85); border: 2px solid #6d87a8; touch-action: none; }
+  #touch button.held { background: #2c6cb5; }
+  #pedals button { width: 66px; height: 54px; }
+  body.touch #panel { left: 25%; right: 25%; }
+  body.touch #lamps { bottom: calc(var(--panelH, 30vh) + 8px); left: 25%; }
+  /* phones in landscape: buttons above the panel, smaller texts, so nothing overlaps */
+  body.touch #pedals { left: 25%; bottom: calc(var(--panelH, 30vh) + 6px); }
+  body.touch #pedals button { width: 64px; height: 40px; }
+  body.touch #tbtns { right: 25%; bottom: calc(var(--panelH, 30vh) + 6px); grid-template-columns: repeat(3, 58px); }
+  body.touch #tbtns button { padding: 5px 2px; font-size: 11px; }
+  body.touch #lamps { left: 8px; bottom: auto; top: 42px; max-width: 30vw; flex-direction: column; align-items: flex-start; }
+  body.touch #lamps button { font-size: 10px; padding: 3px 6px; }
+  body.touch #radio { bottom: auto; top: 96px; font-size: 11px; padding: 4px 8px; }
+  body.touch #msg { bottom: auto; top: 140px; font-size: 12px; }
+  @media (max-height: 520px) {
+    #goal { font-size: 11.5px; padding: 4px 8px; top: 40px; width: min(520px, calc(100vw - 280px)); } #goal small { display: none; }
+    .top { gap: 4px; } .top .siteNav { margin-right: 2px; } .top .siteNav a.gc { display: none; } #lessonSel { max-width: 150px; }
+    #tip { top: 40px; font-size: 11px; max-width: 30vw; }
+  }
+  #rotate { display: none; }
+  @media (orientation: portrait) { body.touch #rotate { display: flex; position: fixed; inset: 0; z-index: 40; background: #0d1520; align-items: center; justify-content: center; text-align: center; font-size: 20px; padding: 20px; } }
+</style>
+<script type="importmap">
+{ "imports": { "three": "../assets/three/three.module.min.js" } }
+</script>
+</head>
+<body>
+<div id="view"></div>
+<div id="whiteout"></div>
+<canvas id="rain"></canvas>
+<div class="top" id="top">
+  <span class="title">SKY READY<small>DRAFT</small></span>
+  <select id="lessonSel" title="Lesson"></select>
+  <button id="viewBtn" title="Cockpit or chase view (V)">VIEW</button>
+  <button id="setBtn" title="Settings (Esc)">⚙ SETTINGS</button>
+  <button id="mistBtn" title="Mistakes (M)">MISTAKES (0)</button>
+  <button id="resetBtn" title="Restart this lesson">RESTART</button>
+  <span id="ptsChip">Points: 0</span>
+</div>
+<div id="goal" hidden></div>
+<div id="tip" hidden></div>
+<div id="minus">−1</div>
+<div id="radio" hidden></div>
+<div id="msg" hidden></div>
+<div id="stallLamp">STALL</div>
+<div id="lamps">
+  <button id="beltLamp" class="red" title="Seatbelt and shoulder harness (K)">SEATBELT (K)</button>
+  <button id="lightLamp" title="Landing light (L)">LANDING LIGHT (L)</button>
+  <button id="engLamp" title="Start the engine (Enter)">START ENGINE</button>
+  <button id="wiperLamp" title="Wiper (X) — just for fun" hidden>WIPER (X)</button>
+</div>
+<div id="panel"><canvas id="panelCv"></canvas></div>
+
+<div id="touch">
+  <div id="stick"><div class="lbl">STICK</div><div id="stickKnob"></div></div>
+  <div id="pedals"><button id="pedL">◀ RUDDER</button><button id="pedR">RUDDER ▶</button><button id="brkT">BRAKE</button></div>
+  <div id="tbtns"><button id="flapDn">FLAPS ▼</button><button id="flapUp">FLAPS ▲</button><button id="trimUp">TRIM nose▲</button><button id="trimDn">TRIM nose▼</button><button id="viewT">VIEW</button><button id="lookT">LOOK ◀▶</button></div>
+  <div id="thrLever"><div class="lbl">THROTTLE</div><div id="thrKnob"></div></div>
+</div>
+<div id="rotate">Turn your phone sideways (landscape) to fly.</div>
+
+<div class="card" id="startCard"><div class="box">
+  <h2>Sky Ready — flight simulator</h2>
+  <p class="draft">DRAFT for testing. A simple Cessna 172-style trainer. The airport is just east of the Road Ready town; the country road is further east.</p>
+  <h3>Pick a lesson</h3>
+  <div class="row" id="lessonBtns"></div>
+  <p id="lessonInfo" style="margin:4px 0;color:#cfe0f4"></p>
+  <h3>Keys</h3>
+  <table id="keysTable"></table>
+  <p style="font-size:12px;color:#a8b7c9">On a phone or tablet: turn it sideways. STICK (left) = W/S/A+W style pitch and roll, RUDDER pedals, THROTTLE lever (right), FLAPS, TRIM, BRAKE buttons.</p>
+  <div class="row"><button class="go" id="goBtn">START</button></div>
+</div></div>
+
+<div class="card" id="checkCard" hidden><div class="box">
+  <h2>Pre-flight checklist</h2>
+  <p style="margin:0 0 4px">Do each item before you start the engine. A real pilot reads the checklist every time.</p>
+  <ul id="checkList"></ul>
+  <div class="row"><button class="go" id="checkGo">CLEAR PROP! — START ENGINE (Enter)</button><button id="checkHide">Hide the list</button></div>
+</div></div>
+
+<div class="card" id="qCard" hidden><div class="box">
+  <h2 id="qTitle">Question</h2><p id="qText"></p><div class="row" id="qBtns"></div>
+</div></div>
+
+<div class="card" id="doneCard" hidden><div class="box">
+  <h2 id="doneTitle">Lesson complete</h2>
+  <p id="doneSum"></p>
+  <div class="mlist"><ol id="doneList"></ol></div>
+  <div class="row"><button class="go" id="againBtn">FLY AGAIN</button><button id="nextBtn">NEXT LESSON</button><button id="freeBtn">KEEP FLYING</button></div>
+</div></div>
+
+<div class="card" id="crashCard" hidden><div class="box">
+  <h2 style="color:#ff6b5e">CRASH</h2>
+  <p id="crashWhy"></p>
+  <p id="crashTip" style="color:#cfe0f4"></p>
+  <div class="row"><button class="go" id="crashReset">RESET</button></div>
+</div></div>
+
+<div class="card" id="mlistCard" hidden><div class="box mlist">
+  <h2>Mistakes</h2><p id="mlistSum"></p><ol id="mlistOl"></ol>
+  <div class="row"><button class="go" id="mlistClose">CLOSE</button><button id="mlistRestart">RESTART</button></div>
+</div></div>
+
+<div id="setPanel" hidden>
+  <label>Difficulty <select id="sDiff"><option value="learner">Learner (forgiving, helpers on)</option><option value="pilot">Pilot (realistic)</option></select></label>
+  <label>Mode <select id="sMode"><option value="practice">Practice (tips right away)</option><option value="test">Test (mistakes shown at the end)</option></select></label>
+  <label>Wind <select id="sWind">
+    <option value="calm">Calm</option><option value="light">Light: 5 kt down the runway (from the west)</option><option value="gusty">Gusty: 12 kt gusting 20 (from 250°)</option>
+    <option value="x5">Crosswind 5 kt</option><option value="x10">Crosswind 10 kt</option><option value="x15">Crosswind 15 kt</option></select></label>
+  <label>Crosswind from <select id="sXside"><option value="right">the right (north, 360°)</option><option value="left">the left (south, 180°)</option></select></label>
+  <label>Clouds <select id="sCloud"><option value="none">None (clear)</option><option value="few">A few at 3500 ft</option><option value="broken">Broken layer at 2500 ft</option><option value="low">Low layer at 1500 ft</option></select></label>
+  <label>Visibility <select id="sVis"><option value="clear">Clear (15 km)</option><option value="haze">Haze (6 km)</option><option value="fog">Fog / low visibility (2 km)</option></select></label>
+  <label>Rain <select id="sRain"><option value="off">No rain</option><option value="on">Rain</option></select></label>
+  <label>Windscreen wiper <select id="sWiper"><option value="off">Off (a real Cessna has none)</option><option value="on">Show it (just for fun, X key)</option></select></label>
+  <label>Plane <select id="sSkin"><option value="cessna">Cessna-style trainer</option><option value="car">FLYING CAR (just for fun!)</option></select></label>
+  <label>Sound <select id="sSound"><option value="on">On</option><option value="off">Off</option></select></label>
+  <label>Tilt to fly (phones) <select id="sTilt"><option value="auto">Auto (on with the touch controls)</option><option value="on">On</option><option value="off">Off (use the STICK pad)</option></select></label>
+  <label>Vibration (phones) <select id="sHapt"><option value="on">On</option><option value="off">Off</option></select></label>
+  <label>Controls on screen <select id="sTouch"><option value="auto">Auto (phones and tablets)</option><option value="on">Always</option><option value="off">Never</option></select></label>
+  <div class="fun">The flying car is just for fun. There are no rules for flying cars, so it follows the air rules too.</div>
+  <div class="help" id="setHelp"></div>
+</div>
+
+<script type="module" src="sim.js?v=1"></script>
+<script>window.RR_BUILD = window.SKY_BUILD = '20261130-f1';</script>
+<script src="buildcheck.js?v=1"></script>
+<script src="/assets/tester.js?v=4"></script>
+<script src="/assets/newversion.js" defer></script>
+<script src="/assets/nav.js?v=2" defer></script>
+</body>
+</html>
