@@ -12,6 +12,13 @@
 //  west streets pass UNDER it (bridge, piers, 4.2 m clearance signs); the centre
 //  street climbs a ramp OVER it on a bridge with walls and rails. Your car and the
 //  AI cars follow the ramp height; piers and bridge walls count as the curb.
+//  P7e: PRACTICE LOT + PARKING SKILLS (all in practicelot.js; small hooks here
+//  marked 'P7e'). A huge empty lot far south of the town: pylon drills (lane
+//  keeping, slalom, figure 8, stop box), painted stalls to keep out of (soft
+//  warning), and parking drills for the hard level: forward and reverse into a
+//  stall, angle parking, parallel parking between cone cars (MPI handbook
+//  steps). SCENARIO menu entries; startPracticeLot(mode, drill) for the Course
+//  menu; a 'Practise in the training lot' button after a drive with 5+ mistakes.
 //  P6: TRAFFIC LIGHTS at the centre intersection (poles with mast arms, red /
 //  amber / green heads, a timed cycle; Manitoba rules: stop on red, stop on
 //  amber if you safely can, right on red only after a full stop and when clear,
@@ -1425,12 +1432,23 @@ function chooseGps(n, a) {
 const EXIT_NO = { R: 1, S: 2, L: 3 }, ORD = ['', '1st', '2nd', '3rd', '4th'];
 
 // ---------- rule breaks ----------
+// Nov 30 (interim, until the full points build): a mistake no longer stops the drive.
+// It takes 1 point, shows a really small note above the wheel, and the drive goes on.
+// The same mistake is not counted again for 6 s.
+const MISTAKE_LOG = []; let POINTS = 0; const lastMis = {};
 function fail(title, why) {
-  if (P.failed || P.done) return;
-  P.failed = true;
-  $('failTitle').textContent = title;
-  $('failWhy').textContent = why;
-  $('fail').hidden = false;
+  if (P.done) return;
+  const t = performance.now() / 1000;
+  if (lastMis[title] && t - lastMis[title] < 6) return;
+  lastMis[title] = t;
+  POINTS -= 1; MISTAKE_LOG.push({ title, why, t: P.t });
+  let n = document.getElementById('misNote');
+  if (!n) { n = document.createElement('div'); n.id = 'misNote';
+    n.style.cssText = 'position:fixed;left:50%;bottom:300px;transform:translateX(-50%);z-index:6;pointer-events:none;background:rgba(20,22,26,.78);color:#ff8a8a;font:700 13px/1.3 system-ui,Arial,sans-serif;padding:3px 9px;border-radius:7px;max-width:300px;text-align:center;transition:opacity .4s';
+    document.body.appendChild(n); }
+  n.textContent = '\u22121  ' + title.charAt(0) + title.slice(1).toLowerCase() + '   (' + POINTS + ')';
+  n.title = why; n.style.opacity = '1';
+  clearTimeout(fail.tm); fail.tm = setTimeout(() => { n.style.opacity = '0'; }, 1800);
   alarm();
 }
 const $ = (id) => document.getElementById(id);
@@ -1523,6 +1541,8 @@ function reset() {
   $('fail').hidden = true; $('done').hidden = true; $('goal').hidden = false;
   msg('');
   applySky();   // hotfix Nov 30: headlight beam matches the lights setting after RESET
+  POINTS = 0; MISTAKE_LOG.length = 0; for (const k in lastMis) delete lastMis[k];   // interim points reset
+  practiceReset();          // P7e: the practice lot (or switch it off for any other scenario)
 }
 let msgT = 0;
 const GOAL_TOWN = 'follow the GPS through 8 intersections: four-way stops, a traffic light and a roundabout.';
@@ -2027,10 +2047,30 @@ function stepLot(dt) {
 function finish() {
   P.done = true;
   const t = Math.round(P.t);
-  $('doneText').textContent = (SCENARIO !== 'stops' ? 'Out of the parking lot and ' : '') + STOPS_TO_FINISH + ' intersections (four-way stops, a traffic light and a roundabout), no rules broken. Time ' + Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0') + '.';
+  $('doneText').textContent = (SCENARIO !== 'stops' ? 'Out of the parking lot and ' : '') + STOPS_TO_FINISH + ' intersections (four-way stops, a traffic light and a roundabout). Time ' + Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0') + '. ' + (MISTAKE_LOG.length ? 'Mistakes: ' + MISTAKE_LOG.length + ' (' + POINTS + ' points): ' + MISTAKE_LOG.map(m => m.title.toLowerCase()).join('; ') + '.' : 'No mistakes!');
   $('done').hidden = false;
   beep(660, 0, 0.15, 0.1, 'sine'); beep(880, 0.16, 0.25, 0.1, 'sine');
 }
+
+// ---------- P7e: PRACTICE LOT hooks (everything else is in practicelot.js) ----------
+import { makePracticeLot } from './practicelot.js?v=1';
+const PRACTICE = makePracticeLot({ THREE, scene, P, renderer, myBody, fail: (t, w) => fail(t, w), msg: (t, s) => msg(t, s), beep,
+  get carHalf() { return CAR_HALF_P; }, get carHW() { return CAR_HW; }, get now() { return now; }, start: (m, d) => startPracticeLot(m, d) });
+function practiceReset() {
+  if (SCENARIO !== 'practice') return PRACTICE.stop();
+  AI.forEach(removeCar); AI = [];
+  WALK.forEach(w => scene.remove(w.mesh)); WALK = [];
+  P.lot = false;
+  PRACTICE.reset();
+}
+// mode 'drive' = pylon drills; 'park' = parking skills, drill 'a' 'b' 'c' or 'd'
+function startPracticeLot(mode = 'drive', drill) {
+  $('scen').hidden = true;
+  SCENARIO = 'practice'; PRACTICE.choose(mode, drill);
+  reset();
+}
+window.startPracticeLot = startPracticeLot;
+document.querySelectorAll('[data-pl]').forEach(b => b.addEventListener('click', () => { startPracticeLot(b.dataset.pl, b.dataset.drill); b.blur(); }));
 
 // ---------- HUD ----------
 const wheelEl = $('wheel');
@@ -2118,6 +2158,7 @@ function frame(t) {
     if (window.ROAD_BOT) window.ROAD_BOT(dt);
     now += dt; P.t += dt;
     stepPlayer(dt);
+    if (PRACTICE.active) { PRACTICE.step(dt); continue; }   // P7e: practice lot: no traffic, its own rules (practicelot.js)
     stepAI(dt); stepPeds(dt); stepWalkers(dt); stepLotTraffic(dt);
     stepIntersections(dt); stepLot(dt);
     checkRules(dt);
@@ -2133,6 +2174,7 @@ function frame(t) {
   frontWheels.forEach(g => { g.rotation.y = -(P.wheel / 15) * Math.PI / 180; });   // tyres steer
   p7fTick();                                                                        // P7f: wipers parked unless sweeping
   hud(); updateSignals();
+  if (PRACTICE.active) PRACTICE.hud();      // P7e
   // P5: both side mirrors show at the edges when you look ahead; turn your head and that mirror moves toward the middle
   const ahead = Math.abs(P.yaw) < 0.6;
   mirrorBoxes.left.hidden = !(ahead || (P.yaw >= 0.6 && P.yaw <= 1.8));

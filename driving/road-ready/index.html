@@ -3,6 +3,7 @@
 <head>
 <!-- ROAD READY - PROGRAM 6 (P6: traffic lights at the centre corner, a roundabout on the east street, pull-forward parking lot start; P5: parking lot start, real-looking mirrors you tap to check, A-pillars to the dash corners; P4: dash panel on the right: GPS, limit, speed; lowered wheel with BRAKE and GAS in its gaps; seat, hood, car size; curbs; interior; mirror aim) -->
 <!-- P7c: a divided highway crosses the town: the east and west streets go UNDER it (bridge, piers, 4.2 m clearance), the centre street goes OVER it on a ramp and bridge -->
+<!-- ROAD READY - PROGRAM 6 (P7e: PRACTICE LOT with pylon drills and PARKING SKILLS, see practicelot.js; P6: traffic lights at the centre corner, a roundabout on the east street, pull-forward parking lot start; P5: parking lot start, real-looking mirrors you tap to check, A-pillars to the dash corners; P4: dash panel on the right: GPS, limit, speed; lowered wheel with BRAKE and GAS in its gaps; seat, hood, car size; curbs; interior; mirror aim) -->
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
@@ -268,15 +269,20 @@
   <button class="item" data-a="SCEN2"><b>2 &middot; Backing out of a parking spot (harder), then intersections</b><span>Check your mirror, shoulder check, back out slowly while looking back, then the same drive.</span></button>
   <button class="item" data-a="SCEN3"><b>3 &middot; Intersections only</b><span>Start on the street. Four-way stops, a traffic light, a roundabout, a school zone, people walking. 8 intersections.</span></button>
   <p style="margin:6px 2px;font-size:13px;opacity:.85">New: a highway crosses the town. The east and west streets go <b>under</b> it; the centre street climbs a ramp and goes <b>over</b> it on a bridge. Stay in your lane: the bridge piers and walls count as the curb.</p>
+  <!-- P7e: practice lot (practicelot.js). Buttons with data-pl call startPracticeLot(mode, drill) in sim.js -->
+  <button class="item" data-pl="drive"><b>4 &middot; Practice lot: pylon drills</b><span>A huge empty lot, no cars, no people. Lane keeping, slalom, figure 8 and a stop box. Hitting a pylon is a mistake; the painted stalls show where cars could be parked, so keep out of them. Limit 20 km/h.</span></button>
+  <button class="item" data-pl="park" data-drill="a"><b>5 &middot; Parking skills (hard)</b><span>Park in the green space: stopped, inside the lines, within 10&deg; of straight, in Park. Time and touches are shown. Steps from the MPI Driver's Handbook (links below).</span></button>
+  <div class="plRow"><button data-pl="park" data-drill="a">a) Forward in</button><button data-pl="park" data-drill="b">b) Reverse in</button><button data-pl="park" data-drill="c">c) Angle</button><button data-pl="park" data-drill="d">d) Parallel</button></div>
+  <p class="plLinks" style="margin:0 0 8px;font-size:12px;color:#ccc">MPI Driver's Handbook: <a href="https://apps.mpi.mb.ca/comms/drivershandbook/angle-parking.html" target="_blank" rel="noopener">Angle parking</a> &middot; <a href="https://apps.mpi.mb.ca/comms/drivershandbook/reverse-angle-parking.html" target="_blank" rel="noopener">Reverse angle parking</a> &middot; <a href="https://apps.mpi.mb.ca/comms/drivershandbook/parallel-parking.html" target="_blank" rel="noopener">Parallel parking</a> &middot; <a href="https://apps.mpi.mb.ca/comms/drivershandbook/parking-pointers.html" target="_blank" rel="noopener">Parking pointers</a></p>
   <button class="item soon"><b>Out of a back lane across a sidewalk</b><span>Coming later</span></button>
   <button class="item soon"><b>Busy city lights: two lanes, advance greens</b><span>Coming later</span></button>
   <button class="item soon"><b>Highway: merging and passing</b><span>Coming later</span></button>
   <button id="scenClose" style="margin-top:8px">Close</button>
 </div></div>
 
-<script type="module" src="sim.js?v=20261130p6g"></script>
+<script type="module" src="sim.js?v=20261130p7e2"></script>
 <script src="routemap.js?v=1" defer></script>
-<script>window.RR_BUILD = '20261130-8';</script>
+<script>window.RR_BUILD = '20261130-9';</script>
 <script src="buildcheck.js?v=2"></script>
 <script src="/assets/tester.js?v=4"></script>
 </body>
