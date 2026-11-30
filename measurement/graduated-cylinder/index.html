@@ -65,6 +65,7 @@
         <li>Small cylinders (lines worth 0.2 or 0.5 mL) are read to one decimal place, even when it is .0 (for example 12.0 mL).</li>
         <li><b>Level 10: uncertainty.</b> No reading is perfect, so write how far off it could be: <b>reading ± half of one small line</b>. Work out what one line is worth, halve it, and write it after a ± sign (use the <b>±</b> button). The ± on the glass label is something else: it says how accurate the cylinder itself is.</li>
         <li>Real cylinders have a small label near the top, for example <b>100 mL : 1 mL</b> (holds 100 mL, each small line is 1 mL) and <b>Ex 20°C ±1 mL</b> (how accurate it is). Use it to check what one line is worth.</li>
+        <li><b>Words:</b> in Practice, <b>Show names</b> labels each part of the cylinder. In Test, the <b>Vocabulary test</b> asks the name of each part (5 choices each).</li>
         <li><b>Levels:</b> 7 · 50 and 100 mL. 8 · 250, 500 and 1000 mL. 9 · 5, 10 and 25 mL. 10 · any size from 5 to 2000 mL, glass or plastic, black, amber or blue print, small print you have to look closely at, and some with a <b>double scale</b>: a second set of numbers that counts <em>down</em> from the top. Always read the numbers that count <b>up</b> from the bottom. On Level 10, write the uncertainty too (see above). 10+ · you're given a volume: pour, then use the pipette to fill it exactly to that line. Score 8 or more with no hints to move up.</li>
       </ol>
     </details>
@@ -73,10 +74,11 @@
 <footer>V6 · Real school cylinder sizes from 5 mL (0.1 mL lines) to 2000 mL (20 mL lines), with the printed size and tolerance near the top. Levels 7–10 read the volume; Level 10+ fills to a given volume with a pipette. The first 10% of each cylinder has no lines, like real ones. The reading is never shown until you answer.</footer>
 <script src="../common/levels.js?v=5"></script>
 <script src="../common/session.js?v=6"></script>
-<script src="../common/testmode.js?v=1"></script>
+<script src="../common/testmode.js?v=2"></script>
 <script src="../common/liveread.js?v=2"></script>
-<script src="../common/results.js?v=1"></script>
-<script src="../common/lab.js?v=23"></script>
+<script src="../common/results.js?v=2"></script>
+<script src="../common/vocab.js?v=1"></script>
+<script src="../common/lab.js?v=25"></script>
 <script>
 // ==========================================================
 //  MEASUREMENT LAB - GRADUATED CYLINDER - V3 (levels)
@@ -105,6 +107,8 @@
 //  Level 5: FILL it. A target volume is given; pour, then use the
 //  pipette (one line a drop) to add or take out until it sits on the line.
 //  Volumes are kept in tenths of a mL inside the program.
+//  V7: vocabulary (common/vocab.js): Show names (Practice) and a Vocabulary test
+//  (Test row: Reading test | Vocabulary test).
 // ==========================================================
 // g = mL per small line, num = mL per number, mid = mL per medium line
 const SPEC = { 5: { g: 0.1, num: 1, mid: 0.5 }, 10: { g: 0.2, num: 1, mid: 0 }, 25: { g: 0.5, num: 5, mid: 1 }, 50: { g: 1, num: 5, mid: 0 }, 100: { g: 1, num: 10, mid: 5 },
@@ -226,6 +230,40 @@ const views = [
   { id: 'whole', label: 'Whole cylinder', short: 'Whole', home: true, box: it => [-300, Y(it, it.cap) - (LEVEL === 5 ? 280 : 110), 300, 60] },
   { id: 'eye', label: 'Eye level at the meniscus', short: 'Eye level', read: true, box: (it, n) => { const y = Y(it, level5Box(it) / 10), h = n ? 120 : 150, X0 = -it.geo.w / 2; return [X0 - 50, y - h / 2, -X0 + 50, y + h / 2]; } },
 ];
+// V7: vocabulary (common/vocab.js): Show names in Practice, Vocabulary test in Test.
+// at(it) = the part in cylinder coordinates (0 mL at y = 0, Y(it, v) up the glass, x = 0 in the middle).
+const cylTop = it => Y(it, it.cap) - 70;
+const labelY = it => cylTop(it) + (it.geo.bumper ? 40 : 26);
+const labelFs = () => LEVEL === 4 ? 9 : 12;   // same sizes as draw()
+const labelEnd = (it, txt, fs) => Math.min(txt.length * fs * .28 + 3, it.geo.w / 2 - 4);   // right end of the centred printed text
+function gradLine(it) {       // a small line (not numbered) about halfway up, away from the meniscus
+  const sp = SP(it), g10 = Math.round(sp.g * 10), n10 = sp.num * 10, m10 = sp.mid * 10, lv = LEVEL === 5 ? it.v : it.key;
+  const pick = f => { let t = Math.round(it.cap * 10 * f / g10) * g10; for (let n = 0; n < 20 && (t % n10 === 0 || (m10 && t % m10 === 0)); n++) t += g10; return t; };
+  let t = pick(.55); if (Math.abs(t - lv) < it.cap * 1.5) t = pick(lv > it.cap * 5 ? .3 : .8);
+  return { x: it.geo.side ? -it.geo.w / 2 + 6 : -6, y: Y(it, t / 10) };
+}
+const VOCAB = {
+  parts: [
+    { name: 'Meniscus', syn: ['Curve', 'Liquid surface'], def: 'The curved top surface of a liquid. Read the volume at the bottom of the curve.',
+      when: it => (LEVEL === 5 ? it.v : it.key) > 0, at: it => ({ x: 0, y: Y(it, (LEVEL === 5 ? it.v : it.key) / 10) }), label: { dx: -190, dy: 30 } },
+    { name: 'Graduations', syn: ['Graduation marks', 'Scale marks', 'Scale lines', 'Scale'], def: 'The lines marked on the side to measure the volume.',
+      at: gradLine, label: { dx: -180, dy: -40 } },
+    { name: 'Spout', syn: ['Pouring lip', 'Lip', 'Pour spout'], def: 'The small lip at the top, used to pour the liquid out cleanly.',
+      at: it => ({ x: it.geo.w / 2 + 10, y: cylTop(it) - 9 }), label: { dx: 110, dy: -25 } },
+    { name: 'Base', syn: ['Foot', 'Stand'], def: 'The wide foot at the bottom that keeps the cylinder from tipping over.',
+      at: it => ({ x: -it.geo.w / 2 - 45, y: 36 }), label: { dx: -120, dy: 25 } },
+    { name: 'Cylinder wall', syn: ['Tube', 'Column', 'Body', 'Wall'], def: 'The clear glass or plastic tube that holds the liquid.',
+      at: it => ({ x: it.geo.w / 2, y: Y(it, it.cap * .2) }), label: { dx: 130, dy: 20 } },
+    { name: 'Capacity', syn: ['Capacity label', 'Maximum volume', 'Size'], def: 'The most the cylinder is made to measure, printed near the top (for example 100 mL).',
+      when: it => !it.geo.side, at: it => ({ x: labelEnd(it, `${it.cap} mL : ${SP(it).g} mL`, labelFs() + 2), y: labelY(it) - (labelFs() + 2) * .35 }), label: { dx: 170, dy: -20 } },
+    { name: 'Tolerance', syn: ['Accuracy', 'Error'], def: 'The ± amount printed on the glass: how accurate the cylinder itself is.',
+      when: it => !it.geo.side, at: it => ({ x: labelEnd(it, it.geo.bumper ? `±${TOL[it.cap]} mL · TC 20°C` : `Ex 20°C ±${TOL[it.cap]} mL`, labelFs()), y: labelY(it) + labelFs() * .65 + 3 }), label: { dx: 170, dy: 22 } },
+    { name: 'Pipette', syn: ['Dropper'], def: 'A thin tube with a bulb that adds or takes out liquid a drop at a time.',
+      when: () => LEVEL === 5, at: it => ({ x: -it.geo.w / 2 + it.geo.w * .3, y: cylTop(it) - 90 }), label: { dx: -130, dy: 0 } },
+  ],
+  extra: ['Beaker', 'Burette', 'Stopcock', 'Funnel', 'Flask neck', 'Balance pan', 'Vernier scale', 'Thermometer bulb'],
+  prep(it) { if (LEVEL === 5) it.v = it.key; it.geo.side = false; },   // liquid in, label on the glass
+};
 function showLevel() {
   document.getElementById('gradeChip').textContent = 'Level ' + MLabLevels.label(LEVEL); MLabLevels.paint(LEVEL);
   document.getElementById('fillGroup').classList.toggle('hidden', LEVEL !== 5);
@@ -240,7 +278,7 @@ function setLevel(n) {
   API.newRound();
 }
 showLevel();
-MLab.start({ views, makeRound, noInput: () => LEVEL === 5, draw, parse, hint, format, breakdown,
+MLab.start({ views, makeRound, vocab: VOCAB, noInput: () => LEVEL === 5, draw, parse, hint, format, breakdown,
   live: it => LEVEL === 5 ? { big: (dec(it) ? (it.v / 10).toFixed(1) : it.v / 10) + ' mL', small: 'in the cylinder now · target ' + format(it) } : null,   // Show reading follows the pour
   pm: it => LEVEL === 4 ? SP(it).g / 2 : null,      // Level 10 (Grade 10 science, SCI.10.C.2): reading ± half of one line
   pmTol: it => TOL[it.cap],

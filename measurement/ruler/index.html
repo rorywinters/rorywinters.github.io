@@ -70,7 +70,7 @@
         <li>In the first inch the lines are <b>sixteenths</b>. Simplify your answer: 6/16 = 3/8.</li>
         <li><b>Show</b> switches between both edges, only cm, or only inches. It starts a new round.</li>
         <li><b>Practice</b> mode: the <b>Questions</b> buttons choose the round: all cm, all inches, 5 cm then 5 inches, 5 inches then 5 cm, or mixed. Choosing one starts a new round. With "cm only" or "Inches only" just that edge of the ruler is shown.</li>
-        <li><b>Test</b> mode: pick the <b>Centimetre test</b>, the <b>Inches test</b> or the <b>Mixed test</b> (10 objects each). Hint still works, but that object scores 0.</li>
+        <li><b>Test</b> mode: pick the <b>Centimetre test</b>, the <b>Inches test</b> or the <b>Mixed test</b> (10 objects each). Hint still works, but that object scores 0. The <b>Vocabulary test</b> asks the names of the ruler's parts (5 choices each). In Practice, <b>Show names</b> labels every part.</li>
       </ol>
     </details>
   </div>
@@ -79,14 +79,16 @@
 <script>window.MLabToolSuffix = 'Level 7 · cm and inches'; window.MLabNext = { url: '../ruler-8/', label: 'Go to Level 8 ▶' };</script>
 <script src="../common/levels.js?v=5"></script>
 <script src="../common/session.js?v=6"></script>
-<script src="../common/testmode.js?v=1"></script>
+<script src="../common/testmode.js?v=2"></script>
 <script src="../common/liveread.js?v=2"></script>
-<script src="../common/results.js?v=1"></script>
-<script src="../common/lab.js?v=23"></script>
+<script src="../common/results.js?v=2"></script>
+<script src="../common/vocab.js?v=1"></script>
+<script src="../common/lab.js?v=25"></script>
 <script>window.ML_LEVEL = '7-8';</script>
 <script>
 // ==========================================================
 //  MEASUREMENT LAB - RULER (cm and inches) - V6, Level 1
+//  V8: vocabulary (common/vocab.js): Show names (Practice) and a Vocabulary test.
 //  V6: view buttons Origin (yellow, zoom to 0) | Whole ruler | Measurement
 //  (green, close-up where it is read). Practice / Test mode: Test hides the
 //  Questions row and offers a CM test, Inches test and Mixed test.
@@ -140,7 +142,9 @@ const OBJ = [
   { name: 'Craft stick', min: 10, max: 11.5, h: 30, draw(g, L, h) { body(g, L, h, '#e9cf9c', '#a17d3f', 15); } },
   { name: 'Straw', min: 15, max: 21, h: 16, draw(g, L, h) {
       body(g, L, h, '#fff', '#c43b3b', 2);
-      for (let x = 10; x < L - 6; x += 22) H.el('path', { d: `M${x},0 L${x + 10},0 L${x + 2},${h} L${x - 8},${h} Z`, fill: '#e05252' }, g); } },
+      const c = v => Math.max(0, Math.min(L, v));   // stripes stop at the ends of the straw (never past them)
+      for (let x = 10; x < L + 8; x += 22) H.el('path', { d: `M${c(x)},0 L${c(x + 10)},0 L${c(x + 2)},${h} L${c(x - 8)},${h} Z`, fill: '#e05252' }, g);
+      H.rect(0, 0, L, h, { fill: 'none', stroke: '#c43b3b', 'stroke-width': 1.5, rx: 2 }, g); } },
   { name: 'Chalk', min: 5, max: 8.5, h: 22, draw(g, L, h) { body(g, L, h, '#f7f7f2', '#9a9a8f', 4); } },
   { name: 'Bead', min: 0.8, max: 2.3, h: 24, under: true, draw(g, L, h) {
       H.el('ellipse', { cx: L / 2, cy: h / 2, rx: L / 2, ry: h / 2, fill: '#7a4fd6', stroke: '#4b2c91', 'stroke-width': 1.5 }, g); } },
@@ -297,6 +301,31 @@ const views = HI ? [
   { id: 'end', label: 'Measurement', short: 'Measure', cls: 'vMeasure', read: true, title: 'Zoom to where you read the length', box: (it, narrow) => { if (it.loose) { const w = narrow ? 220 : 340, x = it.loose.x + toPx(it, it.key), y = it.loose.y + it.o.h / 2; return [x - w / 2, y - w * .25, x + w / 2, y + w * .25]; }
       return closeAt(x => lenPx(x) + toPx(x, x.off || 0))(it, narrow); } },
 ];
+// V8: vocabulary (common/vocab.js): Show names in Practice, Vocabulary test in Test.
+// at(it) = the part in ruler coordinates (U px a cm, PI px an inch; cm edge at TOP, inch edge at BOT).
+const cmOn = () => mode !== 'in', inOn = () => mode !== 'cm';
+const VOCAB = {
+  parts: [
+    { name: 'Zero mark', syn: ['Origin', 'Zero line', '0 line', 'Starting line'], def: 'The 0 line where measuring starts. Line up one end of the object here.',
+      when: cmOn, at: () => ({ x: 0, y: TOP + 12 }), label: { dx: -10, dy: -80 } },
+    { name: 'Measuring edge', syn: ['Edge', 'Marked edge', 'Scale edge'], def: 'The straight edge with the marks on it. Lay it right along the object.',
+      at: () => ({ x: BX1 - 120, y: TOP }), label: { dx: 0, dy: -70 } },
+    { name: 'Centimetre scale', syn: ['Metric scale', 'cm scale', 'Centimetre edge'], def: 'The metric edge, numbered in centimetres, with millimetre lines between the numbers.',
+      when: cmOn, at: () => ({ x: 8.5 * U, y: TOP + 34 }), label: { dx: 10, dy: -95 } },
+    { name: 'Millimetre mark', syn: ['mm mark', 'Millimetre line'], def: 'The smallest line on the metric edge. Each space is 1 mm (0.1 cm).',
+      when: cmOn, at: () => ({ x: 3.3 * U, y: TOP + 6 }), label: { dx: 30, dy: -70 } },
+    { name: 'Inch scale', syn: ['Imperial scale', 'Inch edge'], def: 'The imperial edge, numbered in inches, with fraction lines between the numbers.',
+      when: inOn, at: () => ({ x: 6.5 * PI, y: BOT - 20 }), label: { dx: 0, dy: 95 } },
+    { name: 'Half-inch mark', syn: ['1/2 inch mark', 'Half-inch line'], def: 'The longest line between two whole inches. It marks 1/2 inch.',
+      when: inOn, at: () => ({ x: 4.5 * PI, y: BOT - 12 }), label: { dx: -20, dy: 75 } },
+    { name: 'Quarter-inch mark', syn: ['1/4 inch mark', 'Quarter-inch line'], def: 'The lines halfway between a whole inch and the 1/2 inch line. They mark 1/4 and 3/4 inch.',
+      when: inOn, at: () => ({ x: 2.25 * PI, y: BOT - 9 }), label: { dx: 10, dy: 75 } },
+    { name: 'Sixteenth-inch mark', syn: ['1/16 inch mark', 'Sixteenth line'], def: 'The shortest line on the inch edge. Each space is 1/16 inch.',
+      when: inOn, at: () => ({ x: 3 / 16 * PI, y: BOT - 4 }), label: { dx: -10, dy: 75 } },
+  ],
+  extra: ['Decimetre mark', 'Metre mark', 'Foot scale', 'Vernier scale', 'Kilometre scale', 'Meniscus', 'Thimble', 'Protractor scale'],
+  prep(it) { mode = 'both'; it.loose = null; it.off = 0; },   // both edges, object lined up on 0
+};
 const TESTS = [{ id: 'cm', label: HI ? 'Millimetre test' : 'Centimetre test', short: HI ? 'mm' : 'cm' }, { id: 'in', label: 'Inches test', short: 'in' }, { id: 'both', label: 'Mixed test', short: 'Mixed' }];
 MLab.start({
   views, makeRound: () => misplace(makeRound()), draw, align: !HI, parse, hint, format, breakdown,
@@ -306,7 +335,7 @@ MLab.start({
     if (x > BX1) return;
     H.line(x, above ? TOP - 34 : BOT + 34, x, above ? TOP + 30 : BOT - 34, { stroke: '#b91c1c', 'stroke-width': 2.6, 'stroke-dasharray': '6 3' }, g);
     H.txt(x, above ? TOP - 37 : BOT + 43, 'your answer', { 'font-size': 8, 'font-weight': 700, fill: '#b91c1c', 'text-anchor': 'middle' }, g); },
-  tests: TESTS, alignFirst: true,
+  tests: TESTS, alignFirst: true, vocab: VOCAB,
   onAlign(it) { if (it.loose) { it.loose = null; it.off = 0; return 'Lined up: the end is on 0. Now press Measurement and read the other end.'; } return 'Already lined up on 0.'; },
   mustAlign: it => it.loose ? 'First put the object on the ruler: press Line up at 0 (far left).' : '',
   onItem(it) { if (it.loose && it.state === 'todo') { const f = document.getElementById('feedback'); f.className = ''; f.textContent = 'The object is not on the ruler yet. Press Line up at 0 (far left) to lay it on the ruler with its end on 0.'; } },

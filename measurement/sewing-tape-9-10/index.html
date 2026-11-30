@@ -69,10 +69,10 @@
 <script>window.MLabToolSuffix = 'Level 10 · inches'; </script>
 <script src="../common/levels.js?v=5"></script>
 <script src="../common/session.js?v=6"></script>
-<script src="../common/testmode.js?v=1"></script>
+<script src="../common/testmode.js?v=2"></script>
 <script src="../common/liveread.js?v=2"></script>
-<script src="../common/results.js?v=1"></script>
-<script src="../common/lab.js?v=23"></script>
+<script src="../common/results.js?v=2"></script>
+<script src="../common/lab.js?v=25"></script>
 <script>window.ML_LEVEL = '9-10';</script>
 <script>
 // ==========================================================
@@ -106,11 +106,11 @@ const OBJ = [
   { name: 'Tree branch', min: 15, max: 30, shape: 'cyl', w: 160, h: 340, fill: '#7a5636', band: '#5e412a' },
 ];
 function makeRound() {
-  return H.shuffle(OBJ.slice()).map(o => ({ name: o.name, o,
+  return H.shuffle(OBJ.slice()).map(o => ({ name: o.name, o, loose: true,   // V-wrap: the tape starts lying beside the object
     key: HI ? Math.round(H.rnd(o.min, o.max) / 2.54 * 8) : Math.round(H.rnd(o.min, o.max) * 10),   // eighths of an inch, or millimetres
     ask: HI ? 'distance around it in inches, to the nearest 1/8 in (where the 0 end meets the tape)' : 'distance around it in centimetres, to 0.1 cm (where the 0 end meets the tape)' }));
 }
-function picture(g, o) {
+function picture(g, o, wrapped = true) {
   const w = o.w, h = o.h, x0 = -w / 2, y0 = PY + (380 - h) / 2, ell = w * 0.16;
   const st = { fill: o.fill, stroke: '#3a4650', 'stroke-width': 2 };
   if (o.shape === 'ball') H.el('ellipse', Object.assign({ cx: 0, cy: y0 + h / 2, rx: w / 2, ry: h / 2 }, st), g);
@@ -126,6 +126,14 @@ function picture(g, o) {
   }
   if (o.label) { H.rect(x0, y0 + h * .25, w, h * .5, { fill: o.band, stroke: '#3a4650', 'stroke-width': 1 }, g);
     H.txt(0, y0 + h * .75 - 12, o.label, { 'font-size': 26, 'font-weight': 700, 'text-anchor': 'middle', fill: '#fff' }, g); }
+  if (!wrapped) {   // the tape lies loose beside the object, not wrapped yet
+    const lx = o.w / 2 + 60, ly = PY + 60;
+    H.el('path', { d: `M${lx},${ly} C${lx + 140},${ly + 40} ${lx - 40},${ly + 140} ${lx + 110},${ly + 220} S${lx + 60},${ly + 300} ${lx + 160},${ly + 320}`, fill: 'none', stroke: '#a38d1c', 'stroke-width': 28, 'stroke-linecap': 'butt' }, g);
+    H.el('path', { d: `M${lx},${ly} C${lx + 140},${ly + 40} ${lx - 40},${ly + 140} ${lx + 110},${ly + 220} S${lx + 60},${ly + 300} ${lx + 160},${ly + 320}`, fill: 'none', stroke: '#fbe98a', 'stroke-width': 24, 'stroke-linecap': 'butt' }, g);
+    H.rect(lx - 6, ly - 15, 12, 30, { fill: '#b6bec5', stroke: '#4c565e', 'stroke-width': 1.2, rx: 2, transform: `rotate(-60 ${lx} ${ly})` }, g);
+    H.txt(0, ST - 20, 'The tape is not around it yet: press Wrap the tape.', { 'font-size': 22, fill: '#0f6aa6', 'font-weight': 700, 'text-anchor': 'middle' }, g);
+    return;
+  }
   // the tape around the middle, ends meeting at the front
   const by = y0 + h / 2 - 12, bw = o.shape === 'pot' ? w * .88 : w;
   H.el('path', { d: `M${-bw / 2},${by} Q0,${by + 22} ${bw / 2},${by} L${bw / 2},${by + 26} Q0,${by + 48} ${-bw / 2},${by + 26} Z`, fill: '#fbe98a', stroke: '#a38d1c', 'stroke-width': 1.5 }, g);
@@ -159,7 +167,7 @@ function strip(g, it, revealed) {
   H.txt(x(lo) + 6, UT + SH + 22, '← the 0 end (metal tip) lies on top', { 'font-size': 14, fill: '#5a6b78' }, g);
   if (HI) H.txt(x(hi) - 6, UT + SH + 22, 'inch side', { 'font-size': 14, fill: '#5a6b78', 'text-anchor': 'end' }, g);
 }
-function draw(g, it, revealed) { picture(g, it.o); strip(g, it, revealed); }
+function draw(g, it, revealed) { if (it.loose) return picture(g, it.o, false); picture(g, it.o); strip(g, it, revealed); }
 function parse(raw) {
   if (HI) {
     const v = H.parseIn(raw);
@@ -188,11 +196,20 @@ function breakdown(it) {
   const c = Math.floor(it.key / 10), m = it.key % 10;
   return `The end of the metal tip is <span class="v">${m} mm</span> past the <span class="m">${c} cm</span> line → <b>${c} + ${(m / 10).toFixed(1)} = ${(it.key / 10).toFixed(1)} cm</b> around.`;
 }
+// buttons: Whole picture | Measurement (green), with Wrap the tape at the far left (like Line up at 0 on the ruler)
 const views = [
-  { id: 'whole', label: 'Whole picture', short: 'Whole', box: () => [-SC.span * SC.px - 20, PY - 30, SC.span * SC.px + 20, UT + SH + 40] },
-  { id: 'end', label: 'Close-up where the ends meet', short: 'Close-up', box: (it, n) => { const w = (n ? 144 : 240) * (HI ? 1.1 : 1); return [-w / 2, ST - 20, w / 2, UT + SH + 10]; } },
+  { id: 'whole', label: 'Whole picture', short: 'Whole', home: true, box: () => [-SC.span * SC.px - 20, PY - 30, SC.span * SC.px + 20, UT + SH + 40] },
+  { id: 'end', label: 'Measurement', short: 'Measure', cls: 'vMeasure', read: true, title: 'Zoom to where the ends meet', box: (it, n) => { const w = (n ? 144 : 240) * (HI ? 1.1 : 1); return [-w / 2, ST - 20, w / 2, UT + SH + 10]; } },
 ];
 MLab.start({ views, makeRound, draw, parse, hint, format, breakdown,
+  align: true, alignFirst: true, alignLabel: 'Wrap the tape',
+  onAlign(it) { if (it.loose) { it.loose = false; return 'Wrapped: the tape goes once around the middle and the 0 end lies on top. Now press Measurement and read where the ends meet.'; } return 'The tape is already wrapped around it.'; },
+  mustAlign: it => it.loose ? 'First wrap the tape around it: press Wrap the tape (far left).' : '',
+  onItem(it) { if (it.loose && it.state === 'todo') { const f = document.getElementById('feedback'); f.className = ''; f.textContent = 'The tape is lying beside the object. Press Wrap the tape (far left) to put it around the middle.'; } },
+  markAnswer(g, it, k) {   // review: where the student's answer would be on the close-up strip
+    const x = (k / SC.sub - it.key / SC.sub) * SC.px; if (!(k > 0) || Math.abs(x) > SC.span * SC.px) return;
+    H.line(x, ST - 30, x, UT + SH + 8, { stroke: '#b91c1c', 'stroke-width': 2.6, 'stroke-dasharray': '6 3' }, g);
+    H.txt(x, ST - 36, 'your answer', { 'font-size': 13, 'font-weight': 700, fill: '#b91c1c', 'text-anchor': 'middle' }, g); },
   unit: () => HI ? 'in' : 'cm', placeholder: () => HI ? 'e.g. 8 5/8' : 'e.g. 22.4', inputmode: HI ? 'text' : 'decimal',
   keys: HI ? ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', ' ', '/', '⌫'] : undefined });
 

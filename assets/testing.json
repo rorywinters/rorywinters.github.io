@@ -1,5 +1,19 @@
 [
   {
+    "id": "vocab-pilot",
+    "date": "Nov 30",
+    "title": "Vocabulary: Show names + Vocabulary test (ruler and graduated cylinder)",
+    "url": "/measurement/graduated-cylinder/",
+    "note": "Practice: teal Show names labels each part. Test: Vocabulary test (ruler: in the Test row; cylinder: Reading test | Vocabulary test). 5 choices, one right; some questions show a definition instead. Ruler 8 terms, cylinder 7 (8 at Level 10+). Also live: sewing tape Wrap the tape, whole view on each new question, straw stripes fixed."
+  },
+  {
+    "id": "sewing-wrap-whole",
+    "date": "Nov 30",
+    "title": "Sewing tape: Wrap the tape step · every tool opens new questions on the whole view",
+    "url": "/measurement/sewing-tape/",
+    "note": "Sewing tape: the tape starts lying beside the object; Wrap the tape (far left) puts it around; Check waits until wrapped. Views: Whole picture | Measurement (green). Review draws a red 'your answer' line on the close-up. All tools: each new question opens on the whole view."
+  },
+  {
     "id": "tbb-whole-each",
     "date": "Nov 30",
     "title": "Triple beam balance: each new question opens on the whole balance",

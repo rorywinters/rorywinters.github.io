@@ -1,5 +1,7 @@
 // ==========================================================
-//  MEASUREMENT LAB - RESULTS BANNER + REVIEW - V1
+//  MEASUREMENT LAB - RESULTS BANNER + REVIEW - V2
+//  V2: optional wording for rounds that are not readings (vocabulary test):
+//  itemWord ('question'), perfect (all-right text), why(it), note.
 //  At the end of a round (Practice or Test) a big banner shows the
 //  score, the percentage and how it was earned, with buttons:
 //  "Review the ones I missed", "Take the test again" (or "New round"),
@@ -56,7 +58,7 @@ window.MLabResults = function (o) {
     <p class="rT">${esc(o.title)} complete</p>
     <div class="rBig"><span class="rScore">${pts(score)} / ${total}</span><span class="rPct">${pct}%</span></div>
     <p class="rLine">${bits.join(' · ')}.</p>
-    <div class="rBtns">${missed.length ? `<button type="button" class="rRev">Review the ${missed.length === 1 ? 'one' : missed.length} I missed</button>` : '<b style="color:#15803d">Every object right on the first try!</b>'}
+    <div class="rBtns">${missed.length ? `<button type="button" class="rRev">Review the ${missed.length === 1 ? 'one' : missed.length} I missed</button>` : `<b style="color:#15803d">${esc(o.perfect || 'Every object right on the first try!')}</b>`}
       <button type="button" class="primary rAgain">${esc(o.againLabel || 'New round (new sizes)')}</button></div>
   </div>`;
   el.classList.remove('hidden');
@@ -75,11 +77,11 @@ window.MLabResults = function (o) {
     if (o.onReview) o.onReview(true, it);
     o.open(i);
     if (!bar) { bar = document.createElement('div'); bar.id = 'resReview'; const card = el.closest('.card') || el.parentElement; card.prepend(bar); }
-    const why = it.hinted ? 'You used a hint (0 points).' : it.shown ? 'Show reading was on (0 points).' : it.points === 0.5 ? 'Right on the second try (½ point).' : 'Not right after two tries (0 points).';
+    const why = o.why ? o.why(it) : it.hinted ? 'You used a hint (0 points).' : it.shown ? 'Show reading was on (0 points).' : it.points === 0.5 ? 'Right on the second try (½ point).' : 'Not right after two tries (0 points).';
     const ans = it.wrongRaw || it.lastRaw, yours = ans ? `${esc(String(ans).replace('±', ' ± '))} ${esc(o.unit(it) || '')}` : '—';
-    bar.innerHTML = `<div class="rvT">Review ${k + 1} of ${missed.length}: object ${i + 1}, ${esc(it.name)}</div>
+    bar.innerHTML = `<div class="rvT">Review ${k + 1} of ${missed.length}: ${esc(o.itemWord || 'object')} ${i + 1}, ${esc(it.name)}</div>
       <div class="rvA"><span>Your answer: <span class="yours">${yours}</span></span><span>Right answer: <span class="right">${esc(o.right(it))}</span></span></div>
-      <div class="rvNote">${why} Reviewing does not change your score. ${o.marks ? 'On the tool the right reading is highlighted, and the <b style="color:#b91c1c">red dashed line</b> shows where your answer would be.' : 'The tool shows where the right reading is.'}</div>
+      <div class="rvNote">${why} Reviewing does not change your score. ${o.note ? o.note : o.marks ? 'On the tool the right reading is highlighted, and the <b style="color:#b91c1c">red dashed line</b> shows where your answer would be.' : 'The tool shows where the right reading is.'}</div>
       <div class="rvB"><button type="button" class="rvP"${k ? '' : ' disabled'}>◀ Previous</button><button type="button" class="rvN"${k < missed.length - 1 ? '' : ' disabled'}>Next ▶</button>
       <button type="button" class="rvS">Show me on the tool</button><button type="button" class="primary rvX">Back to my score</button></div>`;
     bar.querySelector('.rvP').onclick = () => review(k - 1);

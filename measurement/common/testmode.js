@@ -1,5 +1,8 @@
 // ==========================================================
-//  MEASUREMENT LAB - PRACTICE / TEST MODE - V1
+//  MEASUREMENT LAB - PRACTICE / TEST MODE - V2
+//  V2: vocab: true adds a "Vocabulary test" (id 'vocab', common/vocab.js) to the
+//  Test row. A tool with one test then shows "Reading test" and "Vocabulary test".
+//  Tools that don't pass vocab are unchanged.
 //  Every tool gets two mode buttons: Practice and Test.
 //  Practice: the tool's practice options stay on screen (for example
 //  the ruler's "Questions" row: cm only, inches only, mixed ...).
@@ -10,7 +13,7 @@
 //  Finished rounds are logged as "Practice" or with the test's name,
 //  so the certificate shows which rounds were tests.
 //  The choice is remembered in this browser for every tool.
-//  Use: const TM = MLabTest({ bar, before, tests: [{ id, label, short }],
+//  Use: const TM = MLabTest({ bar, before, tests: [{ id, label, short }], vocab: true|false,
 //         hide: [elements shown only in Practice],
 //         onChange(mode, test) {} });   // called when the student switches
 //  TM.mode ('practice' | 'test'), TM.test ({id,label}), TM.tag()
@@ -29,7 +32,11 @@ const get = k => { try { return localStorage.getItem(k); } catch (e) { return nu
 const set = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
 
 window.MLabTest = function (o) {
-  const tests = (o.tests && o.tests.length) ? o.tests : [{ id: 'test', label: 'Test' }];
+  let tests = (o.tests && o.tests.length) ? o.tests.slice() : [{ id: 'test', label: 'Test' }];
+  if (o.vocab) {     // V2: the vocabulary test joins the Test row
+    if (!(o.tests && o.tests.length)) tests = [{ id: 'test', label: 'Reading test', short: 'Reading' }];
+    tests.push({ id: 'vocab', label: 'Vocabulary test', short: 'Vocab' });
+  }
   const TM = { mode: get(KEY) === 'test' ? 'test' : 'practice', test: tests.find(t => t.id === get(TKEY)) || tests[0], tests };
   const mk = (cls, label) => { const g = document.createElement('div'); g.className = 'group'; g.setAttribute('role', 'group'); g.setAttribute('aria-label', label); return g; };
   const btn = (txt, short, attrs) => { const b = document.createElement('button'); b.type = 'button';

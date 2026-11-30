@@ -1,6 +1,13 @@
 // ==========================================================
-//  MEASUREMENT LAB - shared practice engine - V3 (grade 7–8 tools)
-//  V16: T.homeEachItem: every new question opens on the whole (home) view.
+//  MEASUREMENT LAB - shared practice engine - V17
+//  V17: opt-in vocabulary (common/vocab.js, load it before lab.js). A tool passes
+//  vocab: { parts: [{ name, def, at(it) -> {x,y}, label: {dx,dy}, when(it), syn }],
+//  extra: [wrong-answer words], prep(it) } and gets a teal "Show names" button in
+//  Practice and a "Vocabulary test" in the Test row (single-test tools then show
+//  "Reading test" and "Vocabulary test"). prep(it) readies an object for naming
+//  (e.g. lined up on 0, liquid in the cylinder). Tools without vocab are unchanged.
+//  V16: every new question opens on the whole (home) view (T.homeEachItem: false turns it off).
+//  T.alignLabel renames the Line up at 0 button (sewing tape: "Wrap the tape").
 //  V15: end of round = big results banner (common/results.js) with
 //  "Review the ones I missed": each missed object reopens with its reading
 //  shown and zoomed; T.markAnswer(g, it, key) can also draw where the
@@ -248,7 +255,7 @@ function start(T) {
   if (T.align) {
     const ag = document.createElement('div'); ag.className = 'group'; ag.setAttribute('role', 'group'); ag.setAttribute('aria-label', 'Line up');
     const ab = document.createElement('button'); ab.id = 'alignBtn';
-    ab.innerHTML = '<span class="long">Line up at 0</span><span class="short">Line up at 0</span>';
+    const al = T.alignLabel || 'Line up at 0'; ab.innerHTML = `<span class="long">${al}</span><span class="short">${al}</span>`;
     ab.onclick = () => {
       const it = cur(); if (it.state !== 'todo') return;
       if (T.onAlign) { const m = T.onAlign(it); redraw(); preset(view === 'free' ? HOME.id : view); return setFeedback(m, 'good'); }
@@ -258,11 +265,14 @@ function start(T) {
     ag.append(ab); if (T.alignFirst) vg.before(ag); else vg.after(ag);
   }
   // ---------- Practice / Test (common/testmode.js) ----------
-  let TM = null;
+  let TM = null, VOC = null;
+  const hasVocab = !!(T.vocab && window.MLabVocab);
+  const isVocab = (m, t) => hasVocab && m === 'test' && t && t.id === 'vocab';
   if (window.MLabTest && !T.noTestMode && !document.querySelector('[data-mode="teach"]')) {
     const rows = [...document.querySelectorAll('.bar .group.mode')];
-    TM = MLabTest({ bar: vg.parentElement, before: rows[0] || null, tests: T.tests, hide: rows,
+    TM = MLabTest({ bar: vg.parentElement, before: rows[0] || null, tests: T.tests, hide: rows, vocab: hasVocab,
       onChange(m, t) {
+        if (VOC) { VOC.stop(); VOC.mode(m); if (isVocab(m, t)) return VOC.startTest(); }   // V17: Vocabulary test (common/vocab.js)
         if (T.onTestMode) T.onTestMode(m, t);
         newRound();
         setFeedback(m === 'test' ? `Test: ${TM.tag()}. 10 objects. Hint still works, but that object scores 0.` : 'Practice: choose the kind of questions you want.', '');
@@ -308,7 +318,7 @@ function start(T) {
     if (window.MLabLive) MLabLive.mark(LIVE, it);   // Show reading on = this object scores 0
     fillSelect();
     // tools where objects may be off 0 always open a new question zoomed out (whole view), so the view never gives it away
-    preset((T.align || T.homeEachItem) && it.state === 'todo' && !S.review ? HOME.id : view === 'free' ? HOME.id : view);
+    preset(T.homeEachItem !== false && it.state === 'todo' && !S.review ? HOME.id : view === 'free' ? HOME.id : view);
     // V10: the cursor waits in the answer box for every new question (type the reading straight away; click elsewhere to do anything else)
     if (it.state === 'todo' && !(T.noInput && T.noInput(it))) setTimeout(() => { try { focusAnswer(); } catch (e) {} }, 0);
   }
@@ -390,6 +400,16 @@ function start(T) {
       anchor: () => (T.liveAnchor && cur()) ? T.liveAnchor(cur()) : null,
       onTurnOn() { if (MLabLive.mark(LIVE, cur())) { fillSelect(); setFeedback('Reading shown: this object now scores 0. Turn Show reading off before the next object to earn points.', ''); } } });
   }
+  // ---------- V17: vocabulary (common/vocab.js): Show names in Practice, Vocabulary test in Test ----------
+  if (hasVocab) {
+    VOC = MLabVocab({ stage: svg, world, parts: T.vocab.parts, extra: T.vocab.extra,
+      item: () => cur(), after: $('showRead') || $('hintBtn') || $('check'),
+      hide: () => [document.querySelector('.answer'), $('keypad'), $('breakdown'), $('objectSel'), $('alignBtn') && $('alignBtn').parentElement, $('fillGroup')],
+      panelBefore: document.querySelector('.answer') || $('summary'), summary: $('summary'), scoreChip: $('scoreChip'),
+      fresh: () => newRound(),
+      show: i => { R.idx = i % R.items.length; const it = cur(); if (T.vocab.prep) T.vocab.prep(it); S.revealed = false; S.review = false; redraw(); preset(HOME.id); return it; },
+      home: () => preset(HOME.id) });
+  }
   if ($('hintBtn')) { $('hintBtn').onclick = useHint; $('hintBtn').title = 'Shows how to read it. Using a hint means 0 points for this object.'; }
   // tools split over two pages (window.MLabNext): 8+ with no hints offers the next level
   function offerNext(items, el) {
@@ -465,8 +485,10 @@ function start(T) {
 
   const api = { tm: () => TM, live: () => LIVE, R, S, cam, preset, loadItem, check, newRound, redraw, cur, fmt: T.format };
   if (T.setup) T.setup(api);
-  if (TM && T.onTestMode) T.onTestMode(TM.mode, TM.test);
+  if (TM && T.onTestMode && !isVocab(TM.mode, TM.test)) T.onTestMode(TM.mode, TM.test);
   newRound();
+  if (VOC) { VOC.mode(TM ? TM.mode : 'practice'); if (TM && isVocab(TM.mode, TM.test)) VOC.startTest(); }
+  api.vocab = () => VOC;
   window.__ML = api;   // test hook (not shown to students)
   return api;
 }
