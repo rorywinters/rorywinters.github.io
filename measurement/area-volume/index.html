@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<!-- MEASUREMENT LAB - AREA & VOLUME CONVERSIONS - V1 (test version for Rory) -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<title>Measurement Lab — Area &amp; volume conversions (V1)</title>
+<link rel="stylesheet" href="../common/lab.css?v=9">
+<style>
+.pic{background:linear-gradient(#fbfdff,#e7eff5);border:1px solid var(--line);border-radius:10px;padding:6px}
+.pic svg{display:block;width:100%;height:clamp(180px,34vh,320px)}
+.fact{display:inline-block;background:#eef6ff;border:1px solid #bcd7f0;color:#0c4a75;border-radius:8px;padding:3px 9px;font-weight:600;font-size:.92rem;margin:2px 4px 2px 0}
+.work{display:grid;gap:6px;margin:8px 0 4px}
+.wrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fbfcfd}
+.wrow .wl{min-width:9.5em;font-weight:600}
+.wrow .sum{font-variant-numeric:tabular-nums;font-size:1.05rem}
+.wrow input{width:6.5em;font-size:1.1rem;padding:5px 8px;border:1px solid #9fb2c0;border-radius:8px;text-align:right;min-height:38px}
+.wrow input.ok{border-color:#16a34a;background:#ecfdf3}.wrow input.no{border-color:#b91c1c;background:#fef2f2}
+.wrow .tag{font-size:.85rem;font-weight:700}.wrow .tag.ok{color:var(--good)}.wrow .tag.no{color:var(--bad)}
+.whead{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#5b4b9a;margin-top:4px}
+.match{padding:6px 10px;border-radius:8px;background:#f6f3fe;border:1px solid #cfc5f2;color:#3b2d7a;font-weight:600}
+#nextLevel{background:#16a34a;border-color:#15803d;color:#fff;font-weight:700}
+@media (max-width:640px){.wrow .wl{min-width:0;flex-basis:100%}}
+</style>
+</head>
+<body>
+<div class="top">
+  <h1><a href="../" style="color:inherit;text-decoration:none">Measurement Lab</a></h1>
+  <select id="toolNav" class="toolnav" aria-label="Tool"><option value="" selected>Area &amp; volume conversions · Levels 10–10++</option><option value="../#math">All math tools…</option><option value="../">All measuring tools…</option></select>
+  <span class="chip" id="gradeChip">Level 10</span>
+  <span class="spacer"></span>
+  <span class="chip" id="scoreChip">Score 0 / 10</span>
+</div>
+<main>
+  <div class="pic"><svg id="stage" role="img" aria-label="The object with its measurements in centimetres" viewBox="0 0 600 320" xmlns="http://www.w3.org/2000/svg"></svg></div>
+  <div class="bar">
+    <div class="group" role="group" aria-label="Level"><span class="lbl">Level</span><button data-level="1">10</button><button data-level="2">10+</button><button data-level="3">10++</button></div>
+    <div class="group mode" id="methodRow" role="group" aria-label="Method"><span class="lbl">Method</span>
+      <button data-m="first"><span class="long">Convert first</span><span class="short">First</span></button>
+      <button data-m="after"><span class="long">Convert after</span><span class="short">After</span></button>
+      <button data-m="both">Both</button></div>
+  </div>
+  <div class="card">
+    <div class="task" id="task">Object 1 of 10</div>
+    <div id="facts" style="margin-top:4px"></div>
+    <div class="work" id="work"></div>
+    <div class="answer">
+      <button id="check" class="primary">Check</button>
+      <button id="next" disabled><span class="long">Next object</span><span class="short">Next</span> ▶</button>
+      <button id="hintBtn" type="button">Hint (0 points)</button>
+      <span id="feedback" aria-live="polite"></span>
+    </div>
+    <div id="breakdown" class="hidden"></div>
+    <div id="summary" class="hidden" style="margin-top:6px"></div>
+    <details style="margin-top:6px">
+      <summary>How to convert centimetres to inches</summary>
+      <ol style="margin:6px 0 0;padding-left:20px;line-height:1.6">
+        <li><b>1 inch = 2.54 cm.</b> To change centimetres to inches, <b>divide by 2.54</b>.</li>
+        <li><b>Convert first:</b> change every measurement to inches, then multiply. Length × width gives in², length × width × height gives in³.</li>
+        <li><b>Convert after:</b> multiply in centimetres first (cm² or cm³), then convert. Area has two lengths multiplied, so divide by 2.54 <b>twice</b>: 2.54 × 2.54 = 6.4516. Volume has three, so divide by 2.54 <b>three times</b>: 2.54 × 2.54 × 2.54 = 16.387.</li>
+        <li>Dividing cm² or cm³ by just 2.54 is the most common mistake: the answer comes out far too big.</li>
+        <li>Round inches to <b>2 decimal places</b>. The two methods can be a hundredth or so apart because of rounding; both are marked right.</li>
+        <li>When you multiply decimals on paper, line the numbers up one over the other and count the decimal places in the numbers you multiply: 1.18 × 1.97 has 2 + 2 = 4 decimal places.</li>
+      </ol>
+    </details>
+  </div>
+</main>
+<footer>V1 · Test version. Level 10: lengths. Level 10+: area of a rectangle. Level 10++: volume of a box. Whole centimetres under 10. Manitoba Grade 10 Introduction to Applied and Pre-Calculus Mathematics, 10I.M.2 and 10I.M.3.</footer>
+<script src="../common/levels.js?v=6"></script>
+<script src="../common/session.js?v=6"></script>
+<script src="../common/testmode.js?v=2"></script>
+<script src="../common/results.js?v=2"></script>
+<script>
+// ==========================================================
+//  MEASUREMENT LAB - AREA & VOLUME CONVERSIONS - V1
+//  Level 1 (10): convert one length, cm -> in.
+//  Level 2 (10+): rectangle, area cm² -> in².  Level 3 (10++): box, volume cm³ -> in³.
+//  All sizes are whole centimetres from 1 to 9.
+//  Method (Practice): Convert first | Convert after | Both (both must match).
+//  Test: Convert-first test | Convert-after test (Levels 10+ and 10++).
+//  Each object: fill every step, Check. All right first try = 1, second try = ½,
+//  Hint = 0 and fills the first wrong step with its working.
+// ==========================================================
+{
+const $ = id => document.getElementById(id);
+const nav = $('toolNav'); nav.onchange = () => { if (nav.value) location.href = nav.value; };
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const f2 = v => v.toFixed(2), r2 = v => Math.round(v * 100) / 100;
+const K = 2.54, K2 = 6.4516, K3 = 16.387064;
+const ONE = [['Paper clip', 3, 5], ['Eraser', 4, 6], ['AA battery', 5, 5], ['Crayon', 8, 9], ['Pencil sharpener', 3, 4], ['Key', 5, 7], ['Toonie (across)', 3, 3], ['Lego brick', 3, 3],
+  ['Thumb drive', 4, 6], ['Golf tee', 5, 5], ['Bottle cap (across)', 3, 3], ['Chalk', 7, 8], ['Matchbox', 5, 6], ['Domino', 4, 5]];
+const TWO = [['Sticky note', 7, 7, 7, 7], ['Playing card', 9, 9, 6, 6], ['Bookmark', 8, 9, 2, 3], ['Coaster', 9, 9, 9, 9], ['Eraser top', 5, 6, 2, 2], ['Photo booth strip', 9, 9, 4, 5],
+  ['Stamp', 3, 4, 2, 3], ['Name tag', 8, 9, 5, 6], ['Domino face', 4, 5, 2, 2], ['Phone screen', 9, 9, 5, 6], ['Floor tile sample', 7, 9, 7, 9], ['Bandage', 7, 8, 2, 2], ['Gum pack', 7, 8, 2, 3], ['Business card', 9, 9, 5, 5]];
+const THREE = [['Dice', 2, 2, 2, 2, 2, 2], ['Eraser', 5, 6, 2, 3, 1, 1], ['Rubik\'s-style cube', 6, 6, 6, 6, 6, 6], ['Juice box', 6, 7, 4, 4, 9, 9], ['Matchbox', 5, 6, 4, 4, 2, 2], ['Gift box', 8, 9, 8, 9, 5, 7],
+  ['Tea box', 9, 9, 7, 8, 6, 7], ['Ring box', 5, 6, 5, 6, 4, 5], ['Sugar cube', 1, 1, 1, 1, 1, 1], ['Lego brick', 3, 3, 2, 2, 1, 1], ['Butter block', 9, 9, 6, 6, 3, 4], ['Sticky note pad', 7, 7, 7, 7, 2, 3], ['Battery pack', 7, 8, 3, 4, 2, 3], ['Candle', 5, 6, 5, 6, 7, 9]];
+
+const ML = window.MLabLevels;
+let LEVEL = Math.min(3, Math.max(1, ML.index('area-volume', 1)));
+let prMethod = 'first';
+try { prMethod = localStorage.getItem('avc-method') || 'first'; } catch (e) {}
+const TM = MLabTest({ bar: document.querySelector('.bar'), before: $('methodRow'),
+  tests: [{ id: 'first', label: 'Convert-first test', short: 'First' }, { id: 'after', label: 'Convert-after test', short: 'After' }],
+  hide: [$('methodRow')], onChange: () => newRound() });
+const method = () => LEVEL === 1 ? 'one' : TM.mode === 'test' ? TM.test.id : prMethod;
+window.MLabToolSuffix = 'Level ' + ML.label(LEVEL);
+
+// ---------- questions ----------
+function makeRound() {
+  const src = LEVEL === 1 ? ONE : LEVEL === 2 ? TWO : THREE;
+  return shuffle(src.slice()).slice(0, 10).map(r => {
+    const d = []; for (let i = 1; i < r.length; i += 2) d.push(ri(r[i], r[i + 1]));
+    return { name: r[0], d, points: 0, tries: 0, hinted: false };
+  });
+}
+const DN = ['Length', 'Width', 'Height'];
+// the steps a question needs, for the current method
+function steps(it) {
+  const m = method(), d = it.d, n = d.length, S = [];
+  const prod = d.reduce((a, b) => a * b, 1), u = n === 2 ? '²' : '³', KK = n === 2 ? K2 : K3, kTxt = n === 2 ? '6.4516' : '16.387';
+  if (m === 'one') { S.push({ id: 'L', lbl: 'Length in inches', sum: `${d[0]} cm ÷ 2.54 =`, unit: 'in', val: d[0] / K, tol: 0.011, how: `${d[0]} ÷ 2.54 = ${f2(d[0] / K)} in` }); return S; }
+  if (m === 'first' || m === 'both') {
+    if (m === 'both') S.push({ head: 'Convert first' });
+    d.forEach((v, i) => S.push({ id: 'c' + i, lbl: DN[i] + ' in inches', sum: `${v} cm ÷ 2.54 =`, unit: 'in', val: v / K, tol: 0.011, how: `${v} ÷ 2.54 = ${f2(v / K)} in` }));
+    const mult = d.map(v => f2(v / K)).join(' × ');
+    S.push({ id: 'pf', lbl: (n === 2 ? 'Area' : 'Volume') + ' in in' + u, sum: 'multiply the inches =', unit: 'in' + u, val: prod / KK, alt: d.reduce((a, v) => a * r2(v / K), 1), rel: 0.02, how: `${mult} = ${f2(d.reduce((a, v) => a * r2(v / K), 1))} in${u}` });
+  }
+  if (m === 'after' || m === 'both') {
+    if (m === 'both') S.push({ head: 'Convert after' });
+    S.push({ id: 'pc', lbl: (n === 2 ? 'Area' : 'Volume') + ' in cm' + u, sum: d.join(' cm × ') + ' cm =', unit: 'cm' + u, val: prod, tol: 0.001, how: `${d.join(' × ')} = ${prod} cm${u}` });
+    S.push({ id: 'pa', lbl: (n === 2 ? 'Area' : 'Volume') + ' in in' + u, sum: `cm${u} ÷ ${kTxt} =`, unit: 'in' + u, val: prod / KK, rel: 0.02, how: `${prod} ÷ ${kTxt} = ${f2(prod / KK)} in${u}` });
+  }
+  return S;
+}
+const ok = (s, raw) => { const v = parseFloat(String(raw).replace(',', '.')); if (!isFinite(v)) return false;
+  const e = Math.abs(v - s.val); if (s.alt !== undefined && Math.abs(v - s.alt) <= 0.011) return true;   // the product of the rounded inches is right too
+  return s.rel ? e <= Math.max(0.011, s.val * s.rel) : e <= s.tol; };
+
+// ---------- drawing ----------
+function draw(it) {
+  const g = $('stage'), d = it.d, C = 'class', col = '#5b4b9a';
+  let h = '';
+  const dim = (x1, y1, x2, y2, t, tx, ty) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#c2410c" stroke-width="2" marker-start="url(#a)" marker-end="url(#a)"/><text x="${tx}" y="${ty}" font-size="20" font-weight="700" fill="#9a3412" text-anchor="middle">${t}</text>`;
+  const big = Math.max(...d), S = Math.min(44, 300 / big);   // px per cm: small objects are drawn bigger (not to scale)
+  if (d.length === 1) {
+    const w = d[0] * S, x = 300 - w / 2;
+    h += `<rect x="${x}" y="130" width="${w}" height="34" rx="8" fill="#cdbff3" stroke="${col}" stroke-width="2"/>` + dim(x, 200, x + w, 200, d[0] + ' cm', 300, 232);
+  } else if (d.length === 2) {
+    const k = Math.min(S, 190 / d[1]), w = d[0] * k, hh = d[1] * k, x = 300 - w / 2, y = 185 - hh / 2;
+    h += `<rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="4" fill="#cdbff3" stroke="${col}" stroke-width="2"/>` +
+      dim(x, y + hh + 18, x + w, y + hh + 18, d[0] + ' cm', 300, y + hh + 46) + dim(x - 18, y, x - 18, y + hh, '', 0, 0) +
+      `<text x="${x - 28}" y="${y + hh / 2 + 7}" font-size="20" font-weight="700" fill="#9a3412" text-anchor="end">${d[1]} cm</text>`;
+  } else {
+    const s = Math.min(40, 260 / (d[0] + d[1] * .5), 190 / (d[2] + d[1] * .5)), w = d[0] * s, hh = d[2] * s, dp = d[1] * s * .5, x = 290 - (w + dp) / 2, y = 175 - (hh - dp) / 2;   // front face at (x,y)
+    h += `<polygon points="${x},${y} ${x + dp},${y - dp} ${x + w + dp},${y - dp} ${x + w},${y}" fill="#ddd3f7" stroke="${col}" stroke-width="2"/>` +
+      `<polygon points="${x + w},${y} ${x + w + dp},${y - dp} ${x + w + dp},${y + hh - dp} ${x + w},${y + hh}" fill="#b4a3e6" stroke="${col}" stroke-width="2"/>` +
+      `<rect x="${x}" y="${y}" width="${w}" height="${hh}" fill="#cdbff3" stroke="${col}" stroke-width="2"/>` +
+      dim(x, y + hh + 18, x + w, y + hh + 18, d[0] + ' cm', x + w / 2, y + hh + 46) +
+      dim(x + w + 14, y + hh + 6, x + w + dp + 14, y + hh - dp + 6, '', 0, 0) + `<text x="${x + w + dp / 2 + 26}" y="${y + hh - dp / 2 + 22}" font-size="20" font-weight="700" fill="#9a3412">${d[1]} cm</text>` +
+      dim(x - 18, y, x - 18, y + hh, '', 0, 0) + `<text x="${x - 28}" y="${y + hh / 2 + 7}" font-size="20" font-weight="700" fill="#9a3412" text-anchor="end">${d[2]} cm</text>`;
+  }
+  g.innerHTML = `<defs><marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#c2410c"/></marker></defs>
+    <text x="16" y="34" font-size="22" font-weight="700" fill="#1b2a35">${it.name}</text>
+    <text x="16" y="58" font-size="15" fill="#5a6b78">${d.length === 1 ? 'length' : d.length === 2 ? 'length × width (a flat rectangle)' : 'length × width × height (a box)'} · not drawn to scale</text>${h}`;
+}
+
+// ---------- round ----------
+let items = [], cur = 0, done = false, reviewing = false;
+function newRound() {
+  ML.paint(LEVEL); window.MLabToolSuffix = 'Level ' + ML.label(LEVEL);
+  document.querySelectorAll('[data-m]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === prMethod)));
+  $('methodRow').style.display = LEVEL === 1 ? 'none' : '';
+  items = makeRound(); cur = 0; $('summary').classList.add('hidden'); $('summary').innerHTML = ''; show();
+}
+function show(review) {
+  const it = items[cur], S = steps(it); reviewing = !!review;
+  draw(it);
+  const badge = TM.mode === 'test' && LEVEL > 1 ? ` <span class="tmBanner">${TM.test.label}</span>` : TM.mode === 'test' ? ' <span class="tmBanner">Test</span>' : '';
+  $('task').innerHTML = `Object ${cur + 1} of 10: ${it.name}${badge}`;
+  $('facts').innerHTML = '<span class="fact">1 in = 2.54 cm</span>' + (method() === 'after' || method() === 'both' ? (LEVEL === 2 ? '<span class="fact">1 in² = 6.4516 cm²</span>' : '<span class="fact">1 in³ = 16.387 cm³</span>') : '') + '<span class="fact">Round inches to 2 decimal places</span>';
+  $('work').innerHTML = S.map(s => s.head ? `<div class="whead">${s.head}</div>` :
+    `<div class="wrow"><span class="wl">${s.lbl}</span><span class="sum">${s.sum}</span><input data-s="${s.id}" inputmode="decimal" autocomplete="off" aria-label="${s.lbl}"><span>${s.unit}</span><span class="tag"></span></div>`).join('') +
+    (method() === 'both' ? '<div class="match" id="matchNote">Both ways should give the same answer (give or take a hundredth from rounding).</div>' : '');
+  const ins = $('work').querySelectorAll('input');
+  ins.forEach(inp => inp.addEventListener('keydown', e => { if (e.key === 'Enter') check(); }));
+  if (review) { S.filter(s => !s.head).forEach(s => { const inp = $('work').querySelector(`[data-s="${s.id}"]`); inp.value = s.alt !== undefined ? f2(s.alt) : s.tol < 0.01 ? String(s.val) : f2(s.val); inp.readOnly = true; inp.className = 'ok'; });
+    $('breakdown').innerHTML = '<b>Working:</b><br>' + S.filter(s => !s.head).map(s => s.how).join('<br>'); $('breakdown').classList.remove('hidden'); return; }
+  done = false; $('feedback').textContent = ''; $('feedback').className = ''; $('breakdown').classList.add('hidden');
+  $('next').disabled = true; $('check').disabled = false; $('hintBtn').disabled = false;
+  $('scoreChip').textContent = `Score ${fmt(items.reduce((a, x) => a + x.points, 0))} / 10`;
+  if (ins[0] && matchMedia('(pointer:fine)').matches) ins[0].focus();
+}
+const fmt = n => (Math.round(n * 2) / 2).toString().replace('.5', '½').replace(/^0½$/, '½');
+function check() {
+  if (done || reviewing) return;
+  const it = items[cur], S = steps(it).filter(s => !s.head); let all = true, raws = [];
+  S.forEach(s => { const inp = $('work').querySelector(`[data-s="${s.id}"]`), tag = inp.parentElement.querySelector('.tag'), good = ok(s, inp.value);
+    raws.push(inp.value || '—'); inp.className = good ? 'ok' : 'no'; tag.className = 'tag ' + (good ? 'ok' : 'no'); tag.textContent = good ? '✓' : inp.value ? '✗' : 'fill this in'; if (!good) all = false; });
+  it.lastRaw = raws[raws.length - 1];
+  if (all) { it.points = it.hinted ? 0 : it.tries ? 0.5 : 1; finish(it.hinted ? 'Right, with a hint (0 points).' : it.tries ? 'Right on the second try (½ point).' : 'Right! (1 point)', true); return; }
+  it.tries++; it.wrongRaw = raws[raws.length - 1];
+  if (it.tries >= 2) { it.points = 0; finish('Not right after two tries (0 points). The working is below.', false); }
+  else { $('feedback').textContent = 'Some steps are not right yet (marked ✗). Fix them and press Check again for ½ point.'; $('feedback').className = 'bad'; }
+}
+function finish(msg, good) {
+  done = true; const it = items[cur], S = steps(it).filter(s => !s.head);
+  $('feedback').textContent = msg; $('feedback').className = good ? 'good' : 'bad';
+  $('breakdown').innerHTML = '<b>Working:</b><br>' + S.map(s => s.how).join('<br>'); $('breakdown').classList.remove('hidden');
+  $('check').disabled = true; $('hintBtn').disabled = true; $('next').disabled = false;
+  $('scoreChip').textContent = `Score ${fmt(items.reduce((a, x) => a + x.points, 0))} / 10`;
+  if (cur === 9) { $('next').disabled = true; endRound(); } else $('next').focus();
+}
+function hint() {
+  if (done) return; const it = items[cur], S = steps(it).filter(s => !s.head);
+  const s = S.find(s => !ok(s, $('work').querySelector(`[data-s="${s.id}"]`).value)); if (!s) return;
+  it.hinted = true; const inp = $('work').querySelector(`[data-s="${s.id}"]`);
+  inp.value = s.alt !== undefined ? f2(s.alt) : s.tol !== undefined && s.tol < 0.01 ? String(s.val) : f2(s.val); inp.className = 'ok';
+  $('feedback').textContent = 'Hint: ' + s.how + '. This object now scores 0; carry on with the next step.'; $('feedback').className = 'bad';
+}
+function endRound() {
+  const title = TM.mode === 'test' ? (LEVEL > 1 ? TM.test.label : 'Test') : 'Practice round';
+  items.forEach(it => { it.right = steps(it).filter(s => !s.head).pop(); });
+  MLabResults({ summary: $('summary'), items, title,
+    again: newRound, againLabel: TM.mode === 'test' ? 'Take the test again' : 'New round (new sizes)',
+    right: it => f2(it.right.val) + ' ' + it.right.unit, unit: it => it.right.unit, itemWord: 'object',
+    note: 'The full working is shown under the object.',
+    open: i => { cur = i; show(true); }, show: () => $('work').scrollIntoView({ behavior: 'smooth', block: 'center' }),
+    onReview: on => { if (!on) { reviewing = false; } } });
+  MLabSession.roundDone(items, $('summary'));
+  const score = items.reduce((a, x) => a + x.points, 0), hints = items.filter(x => x.hinted).length;
+  if (score >= 8 && !hints && LEVEL < 3) { const b = document.createElement('button'); b.id = 'nextLevel'; b.type = 'button';
+    b.textContent = 'Go to Level ' + ML.label(LEVEL + 1) + ' ▶'; b.onclick = () => setLevel(LEVEL + 1); $('summary').append(b); }
+  try { localStorage.setItem('avc-pass-' + LEVEL, '1'); } catch (e) {}
+}
+function setLevel(l) { LEVEL = l; history.replaceState(null, '', l > 1 ? ML.query(l, 'area-volume') : location.pathname); newRound(); }
+document.querySelectorAll('[data-level]').forEach(b => b.onclick = () => setLevel(+b.dataset.level));
+document.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { prMethod = b.dataset.m; try { localStorage.setItem('avc-method', prMethod); } catch (e) {} newRound(); });
+$('check').onclick = check; $('hintBtn').onclick = hint;
+$('next').onclick = () => { if (cur < 9) { cur++; show(); } };
+newRound();
+}
+</script>
+<script>(function(){var s=document.createElement('script');s.src='/assets/tester.js?v=4';document.head.appendChild(s);})();</script>
+</body>
+</html>

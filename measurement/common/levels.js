@@ -30,6 +30,7 @@
     'combination-square': ['7', '10', '10+'],
     'speed-square': ['10', '10+'],
     'multimeter': ['9', '10', '10+'],
+    'area-volume': ['10', '10+', '10++'],
   };
   // pages that hold one level of a split tool: folder -> [tool, internal level]
   const PAGES = {
