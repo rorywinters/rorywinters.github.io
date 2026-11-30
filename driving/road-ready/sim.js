@@ -3343,12 +3343,11 @@ function frame(t) {
   if (PRACTICE.active) PRACTICE.hud();      // P7e
   if (SCENARIO === 'country') crHud();   // P7g
   // P5: both side mirrors show at the edges when you look ahead; turn your head and that mirror moves toward the middle
-  const ahead = Math.abs(P.yaw) < 0.6;
-  // build 15 (Rory): a side mirror only moves to the middle when you GLANCE at it (LOOK once). During a shoulder
-  // check (LOOK twice, or the down arrow) the head swings past the mirror, so the mirror stays out of the way.
-  mirrorBoxes.left.hidden = !(ahead || (P.look === 1 && P.yaw >= 0.6 && P.yaw <= 1.8));
-  mirrorBoxes.right.hidden = !(ahead || (P.look === -1 && P.yaw <= -0.6 && P.yaw >= -1.8));
-  mirrorBoxes.left.classList.toggle('ahead', ahead); mirrorBoxes.right.classList.toggle('ahead', ahead);
+  // build 20 (Rory): the side mirrors never change location: they stay at their places at the edges of the screen
+  // (glance with LOOK once: that mirror flashes and counts as checked). They are hidden only during a shoulder check.
+  const shoulder = Math.abs(P.look) === 2;
+  mirrorBoxes.left.hidden = shoulder; mirrorBoxes.right.hidden = shoulder;
+  mirrorBoxes.left.classList.add('ahead'); mirrorBoxes.right.classList.add('ahead');
   mirrorBoxes.rear.hidden = Math.abs(P.yaw) > 1.2;
   if (P.yaw >= 0.6 && P.yaw <= 1.8) P.chkL = true;
   if (P.yaw <= -0.6 && P.yaw >= -1.8) P.chkR = true;
@@ -3424,7 +3423,7 @@ function act(a) {
   // P7: LOOK once = glance at that side mirror (counts as checking it); again = shoulder check over that shoulder
   else if (a === 'LOOKL') { if (P.look === 1) P.look = 2; else { P.look = 1; mirrorFlash.left = now; P.chkL = true; msg('Left mirror. Tap LOOK LEFT again for a shoulder check', 1.5); } }
   else if (a === 'LOOKR') { if (P.look === -1) P.look = -2; else { P.look = -1; mirrorFlash.right = now; P.chkR = true; msg('Right mirror. Tap LOOK RIGHT again for a shoulder check', 1.5); } }
-  else if (a === 'LOOKC') P.look = 0;
+  else if (a === 'LOOKC') { if (P.look === 0 && Math.abs(P.yaw) < 0.3) checkMirror('rear'); else P.look = 0; }   // build 20: up arrow = rear-view mirror when already looking ahead, otherwise look ahead
   else if (a === 'SHOULDER') P.look = P.gear === 'R' ? (P.look > 0 ? 2 : -2) : (P.look < 0 ? -2 : 2);   // P5: backing up straight = look over your right shoulder (MPI handbook)
   else if (a === 'WIPER') P.wiper = (P.wiper + 1) % 4;
   else if (a === 'LIGHTS') { P.lights = !P.lights; applySky(); }
