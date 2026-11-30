@@ -329,7 +329,7 @@
     #controls { height: 290px; }
   }
   /* build 28: keep the top bar on one row with SEATBELT and CRUISE added (narrow screens drop the key hints) */
-  @media (max-width: 900px) { #top kbd { display: none; } #top button, #top select { padding-left: 6px !important; padding-right: 6px !important; } }
+  @media (max-width: 900px) { #top kbd, #homeBtn .hlbl { display: none; } #top button, #top select { padding-left: 6px !important; padding-right: 6px !important; } }
 </style>
 <script type="importmap">
 { "imports": { "three": "../../assets/three/three.module.min.js" } }
@@ -342,6 +342,7 @@
 <!-- UI-1: one-row top bar (the most-used buttons); the rest are in the SETTINGS panel below. routemap.js adds MAP before RESET. -->
 <div id="top">
   <span class="title">ROAD READY P7</span>
+  <a id="homeBtn" href="../" title="Leave the simulator: back to the Driving lessons (pick another lesson)" style="display:inline-flex;align-items:center;text-decoration:none;color:#fff;background:#2c3440;border-radius:8px;padding:6px 10px;font-weight:700;font-size:14px;white-space:nowrap">&#8962;<span class="hlbl">&nbsp;LESSONS</span></a>
   <button data-a="SCEN">SCENARIO</button>
   <button data-a="BELT" id="beltBtn" title="Seatbelt: buckle up before you move (key K)">SEATBELT <kbd>K</kbd></button>
   <button data-a="CRUISE" id="cruiseBtn" aria-pressed="false" title="Cruise control: get up to speed (30 km/h or more) and press to keep that speed. Gas to go faster; any brake turns it off. (key J)">CRUISE <kbd>J</kbd></button>
