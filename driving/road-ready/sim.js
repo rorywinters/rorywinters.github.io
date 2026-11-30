@@ -1274,7 +1274,7 @@ function stepIntersections(dt) {
   // took too long: the other drivers go first
   if (P.stoppedAtLine) {
     const me = { who: P, a: P.a, turn: P.signal < 0 ? 'L' : P.signal > 0 ? 'R' : 'S', arr: P.arrEff };
-    if (!blockReason(me, P.node) && Math.abs(P.v) < 0.1) { P.okT += dt; if (P.okT > 6) { P.arrEff = now; P.okT = 0; } }
+    if (!blockReason(me, P.node) && Math.abs(P.v) < 0.1) { P.okT += dt; if (P.okT > 15) { P.arrEff = now; P.okT = 0; msg('You waited a long time, so the other drivers may go first now. Check whose turn it is.', 5); } }   // hotfix Nov 30: was 6 s (too short for students)
     if (Math.abs(P.v) >= 0.1) P.okT = 0;
   }
   // crossing the line into the intersection
