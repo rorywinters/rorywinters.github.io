@@ -1,5 +1,12 @@
 // ==========================================================
 //  ROAD READY - PROGRAM 6 (browser driving simulator, Three.js)
+//  P7f: REAR OF THE CAR: C-pillars, rear seats and headrests, rear window frame,
+//  parcel shelf, trunk lid and bumper when you shoulder check or back up (pillars
+//  make real blind spots). 'Car body % see-through' covers the hood and the rear;
+//  setBodySeeThrough(0) makes it solid (final level).
+//  P7f car detail: crowned hood with a centre crease, shaped dash, gauge hood,
+//  window sills, parked wipers; AI cars are sedans, hatchbacks and pickups with
+//  cabins, tinted glass, rims, bumpers, mirrors and lights (fewer meshes than before).
 //  P6: TRAFFIC LIGHTS at the centre intersection (poles with mast arms, red /
 //  amber / green heads, a timed cycle; Manitoba rules: stop on red, stop on
 //  amber if you safely can, right on red only after a full stop and when clear,
@@ -527,7 +534,113 @@ function onRoad(x, z) {
 
 // ---------- cars ----------
 const carCols = [0xc0392b, 0x2e86de, 0xf1c40f, 0x27ae60, 0xecf0f1, 0x2c3e50, 0x8e44ad, 0x7f8c8d, 0xd35400];
+// ==========================================================
+// P7f: car detail (Rory: "you can make the car a bit more detailed").
+// AI and parked cars: rounded (bevelled) body, separate cabin with tinted
+// windows and pillars, wheels with rims, bumpers, grille, side mirrors, head /
+// tail lights and signals, in three styles (sedan, hatchback, pickup). Each
+// style is built ONCE and merged into a few shared geometries, so a car is only
+// 8 meshes (the old box car was 15): body, dark trim, glass, rims, heads, tails,
+// left signals, right signals. userData.heads / tails / sigL / sigR keep the
+// same meaning (brake lights glow and signals blink as before).
+// ==========================================================
+function p7fMerge(parts) {             // parts: geometries already moved into place -> one geometry (position + normal)
+  let n = 0; const flat = parts.map(g => { const q = g.index ? g.toNonIndexed() : g; n += q.attributes.position.count; return q; });
+  const pos = new Float32Array(n * 3), nor = new Float32Array(n * 3); let o = 0;
+  for (const q of flat) { pos.set(q.attributes.position.array, o * 3); nor.set(q.attributes.normal.array, o * 3); o += q.attributes.position.count; }
+  parts.forEach(g => g.dispose()); flat.forEach(g => g.dispose());
+  const out = new THREE.BufferGeometry();
+  out.setAttribute('position', new THREE.BufferAttribute(pos, 3)); out.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
+  out.computeBoundingSphere(); return out;
+}
+const p7fBox = (w, h, d, x, y, z, rx = 0) => { const g = new THREE.BoxGeometry(w, h, d); if (rx) g.rotateX(rx); return g.translate(x, y, z); };
+function p7fBar(a, b, w, d) {          // like strut(), but returns a geometry
+  const dir = new THREE.Vector3().subVectors(b, a), g = new THREE.BoxGeometry(w, dir.length(), d);
+  g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize()));
+  return g.translate((a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2);
+}
+function p7fSlab(W, L, r, y0, h) {     // rounded-corner slab (top view), bevelled edges: W wide, L long, from y0 up h
+  const b = 0.05, w = W / 2 - b, l = L / 2 - b, rr = Math.max(0.05, r - b), sh = new THREE.Shape();
+  sh.moveTo(-w + rr, -l); sh.lineTo(w - rr, -l); sh.quadraticCurveTo(w, -l, w, -l + rr); sh.lineTo(w, l - rr); sh.quadraticCurveTo(w, l, w - rr, l);
+  sh.lineTo(-w + rr, l); sh.quadraticCurveTo(-w, l, -w, l - rr); sh.lineTo(-w, -l + rr); sh.quadraticCurveTo(-w, -l, -w + rr, -l);
+  const g = new THREE.ExtrudeGeometry(sh, { depth: h - 2 * b, bevelEnabled: true, bevelThickness: b, bevelSize: b, bevelSegments: 2, curveSegments: 4 });
+  g.deleteAttribute('uv'); g.rotateX(-Math.PI / 2); return g.translate(0, y0 + b, 0);
+}
+function p7fProfile(pts, W) {          // side-view outline [[z, y], ...] pushed out W across the car
+  const sh = new THREE.Shape(); pts.forEach(([z, y], i) => i ? sh.lineTo(z, y) : sh.moveTo(z, y));
+  const g = new THREE.ExtrudeGeometry(sh, { depth: W, bevelEnabled: false }); g.deleteAttribute('uv');
+  g.rotateY(-Math.PI / 2); return g.translate(W / 2, 0, 0);
+}
+const P7F_STYLES = {
+  //       body length / top, cabin side outline (rear-bottom, rear-top, front-top, front-bottom), wheel radius, B-pillar z
+  sedan:     { L: 4.4, top: 0.92, cab: [[-1.45, 0.92], [-0.78, 1.42], [0.32, 1.42], [1.05, 0.92]], wr: 0.34, bz: -0.25 },
+  hatchback: { L: 4.0, top: 0.94, cab: [[-1.92, 0.94], [-1.72, 1.46], [0.3, 1.46], [0.98, 0.94]], wr: 0.33, bz: -0.4 },
+  pickup:    { L: 4.4, top: 1.02, cab: [[-0.62, 1.02], [-0.58, 1.6], [0.42, 1.6], [0.98, 1.02]], wr: 0.38, bz: -0.1 },
+};
+const P7F_GEO = {};
+function p7fStyleGeo(name) {
+  if (P7F_GEO[name]) return P7F_GEO[name];
+  const s = P7F_STYLES[name], hl = s.L / 2, top = s.top, bot = s.wr - 0.02, cab = s.cab, cw = 1.5;
+  const roofY = cab[1][1], V = (x, y, z) => new THREE.Vector3(x, y, z);
+  const body = [p7fSlab(1.78, s.L, 0.3, bot, top - bot)], dark = [], glass = [], rim = [];
+  glass.push(p7fProfile(cab, cw));
+  body.push(p7fBox(cw - 0.06, 0.06, cab[2][0] - cab[1][0] + 0.04, 0, roofY + 0.02, (cab[1][0] + cab[2][0]) / 2));   // roof
+  for (const sx of [-1, 1]) {
+    const x = sx * (cw / 2 - 0.02);
+    body.push(p7fBar(V(x, cab[3][1], cab[3][0]), V(x, roofY, cab[2][0]), 0.07, 0.09));          // A-pillar
+    body.push(p7fBar(V(x, cab[0][1], cab[0][0]), V(x, roofY, cab[1][0]), 0.07, 0.16));          // C-pillar
+    body.push(p7fBox(0.07, roofY - top, 0.1, x, (roofY + top) / 2, s.bz));                     // B-pillar
+    body.push(p7fBox(0.07, 0.11, 0.17, sx * 0.97, top + 0.1, cab[3][0] - 0.12));                // side mirror
+    dark.push(p7fBox(0.11, 0.03, 0.03, sx * 0.84, top + 0.07, cab[3][0] - 0.12));               // its arm
+    dark.push(p7fBox(0.03, (top - bot) * 0.3, s.L * 0.45, sx * 0.905, bot + 0.1, 0));          // rocker strip
+    for (const sz of [-1, 1]) {
+      const wz = sz * (hl - 0.85 - (name === 'hatchback' ? -0.05 : 0));
+      dark.push(new THREE.CylinderGeometry(s.wr, s.wr, 0.24, 14).rotateZ(Math.PI / 2).translate(sx * 0.79, s.wr, wz));
+      rim.push(new THREE.CylinderGeometry(s.wr * 0.58, s.wr * 0.58, 0.26, 10).rotateZ(Math.PI / 2).translate(sx * 0.79, s.wr, wz));
+      dark.push(p7fBox(0.04, 0.1, s.wr * 2.3, sx * 0.905, s.wr + s.wr * 0.95, wz));            // wheel-arch lip
+    }
+  }
+  for (const sz of [-1, 1]) dark.push(p7fBox(1.84, 0.2, 0.16, 0, bot + 0.1, sz * (hl - 0.02)));   // bumpers
+  dark.push(p7fBox(0.9, 0.16, 0.04, 0, top - 0.2, hl - 0.03));                                    // grille
+  if (name === 'pickup') {                                                                         // open bed: sides, front wall, tailgate, liner
+    const bz0 = cab[0][0] - 0.05, bz1 = -hl + 0.06, bl = bz0 - bz1, wallH = 0.36;
+    for (const sx of [-1, 1]) body.push(p7fBox(0.07, wallH, bl, sx * 0.85, top + wallH / 2, (bz0 + bz1) / 2));
+    body.push(p7fBox(1.7, wallH, 0.07, 0, top + wallH / 2, bz1));
+    body.push(p7fBox(1.7, wallH, 0.07, 0, top + wallH / 2, bz0));
+    dark.push(p7fBox(1.62, 0.02, bl - 0.08, 0, top + 0.01, (bz0 + bz1) / 2));
+  }
+  const ty = name === 'pickup' ? top + 0.18 : top - 0.14, ly = top - 0.12;
+  const lamp = (x, y, z, w = 0.38) => p7fBox(w, 0.13, 0.06, x, y, z);
+  P7F_GEO[name] = {
+    body: p7fMerge(body), dark: p7fMerge(dark), glass: p7fMerge(glass), rim: p7fMerge(rim),
+    heads: p7fMerge([lamp(0.55, ly, hl - 0.03), lamp(-0.55, ly, hl - 0.03)]),
+    tails: p7fMerge([lamp(0.58, ty, -hl + 0.03, 0.34), lamp(-0.58, ty, -hl + 0.03, 0.34), p7fBox(0.3, 0.04, 0.04, 0, roofY - 0.05, cab[1][0] - 0.02)]),   // with a third brake light
+    sigL: p7fMerge([p7fBox(0.16, 0.1, 0.06, 0.8, ly - 0.14, hl - 0.06), p7fBox(0.14, 0.1, 0.06, 0.8, ty - 0.13, -hl + 0.04)]),   // local +x is the car's LEFT
+    sigR: p7fMerge([p7fBox(0.16, 0.1, 0.06, -0.8, ly - 0.14, hl - 0.06), p7fBox(0.14, 0.1, 0.06, -0.8, ty - 0.13, -hl + 0.04)]),
+  };
+  for (const k in P7F_GEO[name]) P7F_GEO[name][k].dispose = () => {};   // shared by every car of this style: removing one car must not free them
+  return P7F_GEO[name];
+}
+const P7F_MAT = { dark: M(0x18191b, { roughness: 0.9 }), glass: M(0x1e2b38, { roughness: 0.12, metalness: 0.6 }), rim: M(0xb9bec4, { roughness: 0.35, metalness: 0.7 }), body: new Map() };
+const P7F_PICK = ['sedan', 'sedan', 'sedan', 'hatchback', 'hatchback', 'pickup', 'pickup'];
+function carMeshDetail(col, style) {
+  style = style || (col === 0x3d4f6b ? 'sedan' : P7F_PICK[Math.floor(Math.random() * P7F_PICK.length)]);   // your own car (seen by the mirrors) is a sedan
+  const G = p7fStyleGeo(style), g = new THREE.Group();
+  if (!P7F_MAT.body.has(col)) P7F_MAT.body.set(col, M(col, { roughness: 0.45, metalness: 0.25 }));
+  const add = (geo, m) => { const o = new THREE.Mesh(geo, m); g.add(o); return o; };
+  add(G.body, P7F_MAT.body.get(col)); add(G.dark, P7F_MAT.dark); add(G.glass, P7F_MAT.glass); add(G.rim, P7F_MAT.rim);
+  g.userData.style = style;
+  g.userData.heads = [add(G.heads, MAT.head)];
+  g.userData.tails = [add(G.tails, MAT.tail)];
+  g.userData.sigL = [add(G.sigL, MAT.amberOff)];
+  g.userData.sigR = [add(G.sigR, MAT.amberOff)];
+  scene.add(g);
+  return g;
+}
+let P7F_DETAIL = true;                 // false = the old box cars
+// ---------- end P7f: car detail ----------
 function carMesh(col) {
+  if (P7F_DETAIL) return carMeshDetail(col, arguments[1]);   // P7f: car detail (optional 2nd argument: 'sedan' / 'hatchback' / 'pickup')
   const g = new THREE.Group();
   const body = M(col, { roughness: 0.5, metalness: 0.2 });
   box(1.8, 0.75, 4.4, 0, 0.65, 0, body, g);
@@ -640,12 +753,136 @@ function buildCar() {
   box(c.w * 0.8, 0.1, 0.2, 0, 0.72, c.half - 0.12, MAT.post, cabin);
   const pct = carCfg.hoodPct / 100;
   hoodMat.opacity = 1 - pct; hoodMat.depthWrite = pct === 0; hoodMat.transparent = pct > 0; hoodMat.needsUpdate = true;
+  buildRear(c, hw, sill);                                    // P7f: rear of the car (and the car-body see-through setting)
   camera.position.set(hw * 0.42, eye, 0.05);
   rearCam.position.set(0, eye + 0.12, 0.45);
   leftCam.position.set(hw + 0.12, sill + 0.04, 0.62); rightCam.position.set(-hw - 0.12, sill + 0.04, 0.62);
   CAR_HALF_P = c.half; CAR_HW = hw;
 }
 let CAR_HALF_P = 2.2, CAR_HW = 0.88;
+// ==========================================================
+// P7f: rear of the car. What you see when you look back over your shoulder or
+// back up: C-pillars, rear door frames, rear seats and headrests, the front
+// passenger seat, rear window frame, parcel shelf, trunk lid, rear bumper and
+// rear tyres. Pillars and headrests block part of the view, like a real car.
+// The car-body see-through setting (carCfg.hoodPct) now covers the hood AND the
+// back of the car. setBodySeeThrough(pct) / window.setBodySeeThrough lets the
+// Difficulty menu force Solid (0) on the final level.
+// ==========================================================
+const REAR = {                       // fractions of the half-length: where the roof ends (top of the rear window) and where the trunk lid starts
+  small:  { roof: 0.64, deck: 0.86 },
+  medium: { roof: 0.66, deck: 0.88 },
+  large:  { roof: 0.84, deck: 0.95 },  // SUV: long roof, near-upright rear window, cargo cover instead of a trunk
+};
+const rearShellMat = M(0x3d4f6b, { roughness: 0.4, metalness: 0.3, transparent: true, opacity: 1 });   // painted body (same colour as the hood)
+const rearTrimMat = M(0x1b1c1f, { transparent: true, opacity: 1 });                                   // pillars, frames, roof lining
+const rearSeatMat = M(0x4a4d54, { roughness: 0.95, transparent: true, opacity: 1 });                  // seats and headrests
+const rearTyreMat = M(0x232323, { transparent: true, opacity: 1 });
+const BODY_MATS = [hoodMat, rearShellMat, rearTrimMat, rearSeatMat];
+function applyBodySeeThrough() {
+  const pct = Math.max(0, Math.min(90, carCfg.hoodPct)) / 100;
+  for (const m of BODY_MATS) { m.opacity = 1 - pct; m.depthWrite = pct === 0; m.transparent = pct > 0; m.needsUpdate = true; }
+  p7fHoodEdgeMat.opacity = 1 - pct * 0.5; p7fHoodEdgeMat.depthWrite = pct === 0; p7fHoodEdgeMat.transparent = pct > 0; p7fHoodEdgeMat.needsUpdate = true;
+}
+function setBodySeeThrough(pct) {    // 0 = solid ... 90; used by the menu and by the Difficulty menu (final level = 0)
+  carCfg.hoodPct = Math.max(0, Math.min(90, Math.round(+pct || 0)));
+  const sel = document.getElementById('hoodSel');
+  if (sel) { if (![...sel.options].some(o => +o.value === carCfg.hoodPct)) sel.add(new Option('Car body ' + carCfg.hoodPct + '% see-through', carCfg.hoodPct)); sel.value = carCfg.hoodPct; }
+  applyBodySeeThrough();
+}
+window.setBodySeeThrough = setBodySeeThrough;
+window.RR_P7F = { get renderer() { return renderer; }, setDetail(on) { P7F_DETAIL = !!on; }, carMesh: (col, style) => carMesh(col, style) };   // test hook: draw-call counts, old/new AI cars
+// P7f: cockpit detail: crowned hood with a centre crease and rolled edges, shaped dash top with a rounded
+// lip, instrument-cluster hood in front of the driver, padded window sills, wipers resting at the base of the
+// windshield (hidden while the 2D wiper blades sweep). The rear-view mirror housing is the HTML mirror overlay.
+let p7fWipers = null;
+const p7fHoodEdgeMat = M(0x34445d, { roughness: 0.4, metalness: 0.3, transparent: true }), p7fVentMat = M(0x0c0c0d), p7fSillMat = M(0x26282c), p7fWiperMat = M(0x0e0e0f);
+function p7fHoodGeo(W, Lh) {
+  const r = Math.min(0.34, W * 0.22), U = [-1, -0.85, -0.65, -0.4, -0.2, -0.05, 0, 0.05, 0.2, 0.4, 0.65, 0.85, 1];
+  const Vs = [0, 0.2, 0.4, 0.55, 0.7, 0.8, 0.87, 0.93, 0.97, 1], cols = U.length + 2, rows = Vs.length + 1, pos = [], idx = [];
+  for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+    const v = Vs[Math.min(j, Vs.length - 1)], u = U[Math.max(0, Math.min(U.length - 1, i - 1))], z = v * Lh;
+    const hwv = W / 2 - r + Math.sqrt(Math.max(0, r * r - Math.max(0, z - (Lh - r)) ** 2));
+    let y = 0.03 + 0.035 * (1 - u * u) - 0.07 * v * v + (u === 0 ? 0.014 : 0);           // crown, sloping down to the nose, centre crease
+    if (i === 0 || i === cols - 1 || j === rows - 1) y -= 0.26;                         // rolled edges (fenders and nose)
+    pos.push(u * hwv, y, z + (j === rows - 1 ? 0.02 : 0));
+  }
+  const edge = [];
+  for (let j = 0; j < rows - 1; j++) for (let i = 0; i < cols - 1; i++) {
+    const a = j * cols + i, b = a + 1, c2 = a + cols, d = c2 + 1;
+    (i === 0 || i === cols - 2 || j === rows - 2 ? edge : idx).push(a, c2, b, b, c2, d);
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+  const e = new THREE.BufferGeometry(); e.setAttribute('position', g.attributes.position); e.setIndex(edge); e.computeVertexNormals();
+  return [g, e];                       // top of the hood, and its rolled edges (drawn a bit less see-through so you can always find the end of the hood)
+}
+function buildCockpitDetail(c, hw, sill) {
+  if (hood) {
+    const [top, edge] = p7fHoodGeo(c.w * 0.92, c.hood);
+    hood.geometry.dispose(); hood.geometry = top; hood.rotation.set(0, 0, 0);
+    const e = new THREE.Mesh(edge, p7fHoodEdgeMat); e.position.copy(hood.position); cabin.add(e);
+  }
+  const dx = hw * 0.42;                                                                    // the driver's side (camera x)
+  // dash: rounded lip toward you and a vent strip at the base of the windshield
+  const lip = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, c.w - 0.14, 12), trimMat); lip.rotation.z = Math.PI / 2; lip.position.set(0, sill - 0.13, 0.43); cabin.add(lip);
+  strut(new THREE.Vector3(0, sill - 0.11, 0.62), new THREE.Vector3(0, sill - 0.01, 0.86), c.w - 0.18, 0.04, trimMat, cabin);   // dash top, sloping up to the glass
+  box(c.w * 0.55, 0.012, 0.05, 0, sill - 0.005, 0.8, p7fVentMat, cabin);                                                     // defroster vent
+  // instrument-cluster hood (a half tube arching over the gauges)
+  const brow = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.46, 14, 1, true, 0, Math.PI), trimMat);
+  brow.rotation.z = Math.PI / 2; brow.position.set(dx, sill - 0.09, 0.52); brow.scale.set(1, 1, 0.75); cabin.add(brow);
+  // padded window sills along the tops of the doors
+  for (const sx of [-1, 1]) box(0.12, 0.04, 1.5, sx * (hw - 0.08), sill - 0.01, -0.1, p7fSillMat, cabin);
+  // wipers parked at the bottom of the windshield (arm + blade, both sides), one mesh
+  const V = (x, y, z) => new THREE.Vector3(x, y, z), parts = [];
+  for (const [x0, x1] of [[-0.72, -0.12], [0.02, 0.6]]) {
+    parts.push(p7fBar(V(x0, sill + 0.02, 0.9), V(x1, sill + 0.05, 0.84), 0.025, 0.02));
+    parts.push(p7fBar(V(x0 + 0.04, sill + 0.045, 0.875), V(x1 + 0.04, sill + 0.065, 0.83), 0.03, 0.03));
+  }
+  p7fWipers = new THREE.Mesh(p7fMerge(parts), p7fWiperMat); cabin.add(p7fWipers);
+}
+function p7fTick() { if (p7fWipers) p7fWipers.visible = !(wipeAng > 0.01); }
+function buildRear(c, hw, sill) {
+  buildCockpitDetail(c, hw, sill);
+  const r = REAR[carCfg.size] || REAR.medium;
+  const roofY = c.eye + 0.42, roofEnd = -c.half * r.roof, deck = -c.half * r.deck, back = -c.half;
+  const backZ = -(0.85 + 0.62 + (c.half - 2.2) * 0.4);       // rear seat back
+  // roof lining from the existing roof back to the rear window
+  if (roofEnd < -1.2) box(c.w - 0.1, 0.05, -1.2 - roofEnd, 0, roofY, (-1.2 + roofEnd) / 2, rearTrimMat, cabin);
+  for (const sx of [-1, 1]) {
+    // C-pillar: wide, from the roof down to the trunk lid (the big blind spot over your shoulder)
+    strut(new THREE.Vector3(sx * (hw - 0.14), roofY, roofEnd + 0.18), new THREE.Vector3(sx * (hw - 0.05), sill, deck + 0.12), 0.07, 0.34, rearTrimMat, cabin);
+    // rear door window frame post and the rear door top
+    box(0.04, roofY - sill, 0.05, sx * (hw - 0.06), (roofY + sill) / 2, -1.38 - (c.half - 2.2) * 0.3, rearTrimMat, cabin);
+    box(0.05, 0.2, -1.35 - deck, sx * (hw - 0.02), sill - 0.12, (-1.35 + deck) / 2, rearTrimMat, cabin);
+    // body side below the rear windows
+    box(0.05, sill - 0.32, -0.85 - back - 0.1, sx * (hw - 0.02), (sill - 0.02 + 0.3) / 2, (-0.85 + back + 0.1) / 2, rearShellMat, cabin);
+    // outer rear headrests
+    box(0.26, 0.2, 0.1, sx * (hw - 0.42), sill + 0.36, backZ - 0.12, rearSeatMat, cabin);
+    // rear tyres (seen through a see-through body)
+    const t = box(0.26, 0.72, 0.72, sx * (hw - 0.22), 0.36, back + 0.75, rearTyreMat, cabin);
+    t.geometry.dispose(); t.geometry = new THREE.CylinderGeometry(0.36, 0.36, 0.26, 16); t.rotation.z = Math.PI / 2;
+  }
+  // rear seat: cushion, tilted back, middle headrest
+  box(c.w - 0.3, 0.14, 0.5, 0, sill - 0.39, backZ + 0.3, rearSeatMat, cabin);
+  box(c.w - 0.3, 0.56, 0.14, 0, sill - 0.05, backZ, rearSeatMat, cabin).rotation.x = -0.2;
+  box(0.24, 0.16, 0.1, 0, sill + 0.32, backZ - 0.12, rearSeatMat, cabin);
+  // front passenger seat back and headrest (blocks part of a right shoulder check)
+  box(0.5, 0.6, 0.12, -hw * 0.42, sill - 0.08, -0.38, rearSeatMat, cabin).rotation.x = -0.15;
+  box(0.26, 0.2, 0.1, -hw * 0.42, sill + 0.34, -0.5, rearSeatMat, cabin);
+  // parcel shelf (cargo cover in the SUV) from the seat back to the rear window
+  box(c.w - 0.2, 0.03, Math.max(0.1, backZ - 0.1 - deck), 0, sill + 0.04, (backZ - 0.1 + deck) / 2, rearTrimMat, cabin);
+  // rear window frame: top bar (with the third brake light) and bottom bar
+  box(c.w - 0.3, 0.08, 0.1, 0, roofY - 0.02, roofEnd, rearTrimMat, cabin);
+  box(0.32, 0.04, 0.04, 0, roofY - 0.08, roofEnd + 0.05, MAT.tail, cabin);
+  box(c.w - 0.2, 0.06, 0.1, 0, sill + 0.03, deck, rearTrimMat, cabin);
+  // trunk lid (SUV: short tailgate top), rear bumper, tail lights
+  box(c.w * 0.94, 0.06, Math.max(0.08, deck - back - 0.05), 0, sill - 0.04, (deck + back + 0.05) / 2, rearShellMat, cabin);
+  box(c.w * 0.94, sill - 0.6, 0.06, 0, (sill - 0.07 + 0.53) / 2, back + 0.06, rearShellMat, cabin);
+  box(c.w, 0.28, 0.18, 0, 0.5, back + 0.08, rearShellMat, cabin);
+  for (const sx of [-1, 1]) box(0.32, 0.12, 0.04, sx * (hw - 0.22), sill - 0.16, back + 0.02, MAT.tail, cabin);
+  applyBodySeeThrough();
+}
+// ---------- end P7f ----------
 const headlight = new THREE.SpotLight(0xfff3d6, 0, 70, 0.5, 0.5, 1.2);
 headlight.position.set(0, 0.8, 2.2); rig.add(headlight);
 const hlTarget = new THREE.Object3D(); hlTarget.position.set(0, 0, 20); rig.add(hlTarget); headlight.target = hlTarget;
@@ -1672,6 +1909,7 @@ function frame(t) {
   camera.rotation.set(-0.06, Math.PI + P.yaw, 0);
   myBody.position.set(P.x, 0, P.z); myBody.rotation.y = P.h;
   frontWheels.forEach(g => { g.rotation.y = -(P.wheel / 15) * Math.PI / 180; });   // tyres steer
+  p7fTick();                                                                        // P7f: wipers parked unless sweeping
   hud(); updateSignals();
   // P5: both side mirrors show at the edges when you look ahead; turn your head and that mirror moves toward the middle
   const ahead = Math.abs(P.yaw) < 0.6;
