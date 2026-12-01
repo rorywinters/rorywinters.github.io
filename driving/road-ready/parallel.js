@@ -22,7 +22,13 @@
 //     at least 4 s). Each round is scored: distance from the curb, angle,
 //     centred between the cars, direction changes, touches (and wheels +
 //     parking brake on a hill).
-//   * Levels: LEARNER (green space, red no-parking zones with their rule,
+//   * V1b (Rory): SCENE LEVELS 1-4 (what is in the street; ?plevel=1..4, remembered):
+//     1 = quiet street, nothing moving, one marked box (bigger space, cone at each
+//     end) with ONE parked car ahead to line up beside; 2 = quiet street, a normal
+//     space between two parked cars; 3 = gaps to judge (some too short), light
+//     traffic from behind, the one-way left side; 4 = the full course below.
+//     GPS: the step now (big), 'Then: ...' and 'After that: ...' under it.
+//   * Helper DIFFICULTY: LEARNER (green space, red no-parking zones with their rule,
 //     guide marks: where to stop, the 45 degree point, where to steer the
 //     other way; a TOP VIEW helper camera, key T), STANDARD (steps on the
 //     dash only), ROAD TEST (no steps, no helpers, solid car body).
@@ -99,6 +105,8 @@ export const PARA_RULES = {
   bigExtra: 3.0,     // big space = your car's length + 3.0 m (CHECK: MPI suggests a space about 1.5 car lengths)
   tightExtra: 1.8,   // tighter space = your car's length + 1.8 m
   limit: 50,         // km/h on these streets (CHECK: Winnipeg residential default)
+  l1Factor: 1.8,     // Level 1 space = 1.8 x your car's length (bigger than normal: easy). CHECK
+  l2Factor: 1.5,     // Level 2 space = 1.5 x your car's length (the usual 'big enough' guideline). CHECK
 };
 
 export function makeParallel(api) {
@@ -451,7 +459,17 @@ export function makeParallel(api) {
     uphill:   { name: 'Uphill, curb on the right', street: 'hill', dir: -1, side: 'R', size: 'big', sec: -20, decoys: ['short'], hill: 'up' },
     downhill: { name: 'Downhill, curb on the right', street: 'hill', dir: -1, side: 'R', size: 'big', sec: -88, decoys: ['short'], hill: 'down' },
   };
+  KINDS.q1 = { name: 'Quiet street, marked space', street: 'main', dir: 1, side: 'R', size: 'l1', simple: 'box', decoys: [] };
+  KINDS.q2 = { name: 'Quiet street, between two cars', street: 'main', dir: 1, side: 'R', size: 'l2', simple: 'cars', decoys: [] };
   const KIND_ORDER = ['big', 'tight', 'left', 'uphill', 'downhill'];
+  // SCENE LEVELS: what is in the street (the helper difficulty Learner / Standard / Road test is separate)
+  const LEVELS = {
+    1: { name: 'Level 1 · marked space, quiet street', plan: () => ['q1', 'q1', 'q1'], traffic: 'none', peds: false, door: false, zones: false, other: 0.3, signs: false, pullOut: false },
+    2: { name: 'Level 2 · between two cars, quiet street', plan: () => ['q2', 'q2', 'q2'], traffic: 'none', peds: false, door: false, zones: false, other: 0.5, signs: true, pullOut: false },
+    3: { name: 'Level 3 · judge the gaps, light traffic', plan: () => ['big'].concat(shuffle(['left', 'tight'])), traffic: 'behind', peds: false, door: false, zones: false, decoys: ['short', 'short'], other: 0.7, signs: true, pullOut: false },
+    4: { name: 'Level 4 · full street: traffic, zones, hills, pull out', plan: () => ['big'].concat(shuffle(['tight', 'left', 'uphill', 'downhill']).slice(0, 3)), traffic: 'full', peds: true, door: true, zones: true, other: 0.7, signs: true, pullOut: true },
+  };
+  const cfg = () => LEVELS[PA.only ? 4 : PA.plevel] || LEVELS[4];
   const ZONE_TXT = {
     hydrant: ['PARKED BY A FIRE HYDRANT', 'You may not park within ' + RU.hydrant + ' m of a fire hydrant: fire trucks need it.', 'FIRE HYDRANT · NO PARKING WITHIN ' + RU.hydrant + ' m'],
     driveway: ['BLOCKED A DRIVEWAY', 'Never park in front of a driveway (keep ' + RU.driveway + ' m clear each side): people must be able to get in and out.', 'DRIVEWAY · NO PARKING'],
@@ -467,6 +485,11 @@ export function makeParallel(api) {
     pbrake: false, topView: false, results: [], t0: 0,
   };
   try { const lv = localStorage.getItem('rrParaLevel'); if (['learner', 'standard', 'roadtest'].includes(lv)) PA.level = lv; } catch (e) { /* no storage */ }
+  PA.plevel = 1;
+  try { const pl = +localStorage.getItem('rrParaPLevel'); if (pl >= 1 && pl <= 4) PA.plevel = pl; } catch (e) { /* no storage */ }
+  PA.setPLevel = (n) => { n = +n; if (n >= 1 && n <= 4) { PA.plevel = n; try { localStorage.setItem('rrParaPLevel', String(n)); } catch (e) { /* ok */ } } };
+  PA.LEVELS = LEVELS; PA.CONES = [];
+  { const q = +new URLSearchParams(location.search).get('plevel'); if (q >= 1 && q <= 4) PA.setPLevel(q); }   // ?plevel=1..4 (remembered)
   const playerL = () => api.carGeom.half * 2;
 
   function clearDyn() {
@@ -542,7 +565,8 @@ export function makeParallel(api) {
     clearDyn(); PA.CARS = []; PA.ZONES = [];
     const K = KINDS[kindKey], S = SB[K.street], dir = K.dir, rs = rSign(S, dir), side = K.side === 'R' ? rs : -rs;
     const L = playerL();
-    const tgtLen = K.size === 'big' ? Math.max(7.2, L + RU.bigExtra) : L + RU.tightExtra;
+    const tgtLen = K.size === 'l1' ? RU.l1Factor * L : K.size === 'l2' ? RU.l2Factor * L : K.size === 'big' ? Math.max(7.2, L + RU.bigExtra) : L + RU.tightExtra;
+    const C = cfg(); PA.CONES = [];
     // corner zones on every curb segment
     const segsBy = new Map();
     for (const S2 of ST) {
@@ -564,7 +588,7 @@ export function makeParallel(api) {
     const A = (u) => aS + dir * u;                         // driving-order distance -> along
     const range = (u0, u1) => [Math.min(A(u0), A(u1)), Math.max(A(u0), A(u1))];
     const carAt = (u, type) => { const L2 = PTYPES[type].L, [lo] = range(u, u + L2); return addCar(S, side, lo, type, PA.CARS); };
-    let decoys = shuffle(K.decoys.slice()), plan;
+    let decoys = shuffle((C.decoys && !K.simple ? C.decoys : K.decoys).slice()), plan;
     const secU = K.sec !== undefined ? (LA(S, K.sec) - aS) * dir : uStart;
     for (let tries = 0; tries < 6; tries++) {
       // dry run: how long is this sequence?
@@ -572,6 +596,7 @@ export function makeParallel(api) {
       plan.push({ k: 'cars', n: K.hill ? 1 : 2 });
       for (const d of decoys) { plan.push({ k: d }); plan.push({ k: 'cars', n: K.hill ? 1 : 1 + (Math.random() < 0.5 ? 1 : 0) }); }
       plan.push({ k: 'target' }); plan.push({ k: 'cars', n: 1 });
+      if (K.simple) plan = [{ k: 'gapfree', len: 26 }].concat(K.simple === 'cars' ? [{ k: 'cars', n: 1 }] : []).concat([{ k: 'target' }]).concat(K.simple === 'cars' ? [{ k: 'cars', n: 1 }] : []);   // the target step places the car ahead itself
       const need = plan.reduce((s, it) => s + (it.k === 'cars' ? it.n * 6.0 : it.k === 'target' ? tgtLen : it.k === 'bus' ? RU.busStop : it.k === 'crosswalk' ? 3 + 2 * RU.crosswalk + 1.5 : L + 3), 0);
       if (secU + need < uEnd - 4) break;
       decoys = decoys.slice(0, -1);
@@ -586,11 +611,12 @@ export function makeParallel(api) {
         for (let i = 0; i < it.n; i++) { const type = pick(TYPE_BAG); if (prevCar) u += rnd(0.8, 1.3); prevCar = carAt(u, type); roundCars.push(prevCar); u += PTYPES[type].L; }
         continue;
       }
+      if (it.k === 'gapfree') { u += it.len; continue; }
       if (it.k === 'target') {
         const len = tgtLen;
         const [lo, hi] = range(u, u + len);
         R.tgt = { S, side, a0: lo, a1: hi, len, uStart: u };
-        u += len; prevCar = null;
+        u += len + (K.simple === 'box' ? 0.8 : 0); prevCar = null;      // Level 1: room for the cone between the box and the car ahead
         const type = pick(['sedan', 'suv', 'sedan', 'pickup']);
         const fc = carAt(u, type); roundCars.push(fc); R.tgt.front = fc; u += PTYPES[type].L; prevCar = fc;
         continue;
@@ -609,6 +635,7 @@ export function makeParallel(api) {
       u += len; prevCar = null;
     }
     // rest of the round's curb
+    if (K.simple === 'box') { u = uEnd; }
     if (uEnd - u > 5) { const [lo, hi] = range(u + 0.9, uEnd); fillCurb(S, side, lo, hi, 0.95, PA.CARS); }
     // ---- every other curb in the neighbourhood: cars, a hydrant or a driveway here and there ----
     for (const S2 of ST) for (const sd of [-1, 1]) {
@@ -617,18 +644,31 @@ export function makeParallel(api) {
         const lo = p + RU.corner, hi = q - RU.corner;
         if (hi - lo < 8) continue;
         // pre-placed zones on this curb (crosswalk across the street, random hydrant / driveway)
-        if (hi - lo > 40 && Math.random() < 0.55) { const m = rnd(lo + 8, hi - 8); addZone(S2, sd, m - RU.hydrant - 0.2, m + RU.hydrant + 0.2, 'hydrant'); }
-        if (hi - lo > 40 && Math.random() < 0.4) { const m = rnd(lo + 8, hi - 8), apr = 4; if (!PA.ZONES.some(z => z.S === S2 && z.side === sd && z.kind !== 'corner' && z.a0 < m + 5 && z.a1 > m - 5)) addZone(S2, sd, m - apr / 2 - RU.driveway, m + apr / 2 + RU.driveway, 'driveway', { apron: apr }); }
+        if (C.zones && hi - lo > 40 && Math.random() < 0.55) { const m = rnd(lo + 8, hi - 8); addZone(S2, sd, m - RU.hydrant - 0.2, m + RU.hydrant + 0.2, 'hydrant'); }
+        if (C.zones && hi - lo > 40 && Math.random() < 0.4) { const m = rnd(lo + 8, hi - 8), apr = 4; if (!PA.ZONES.some(z => z.S === S2 && z.side === sd && z.kind !== 'corner' && z.a0 < m + 5 && z.a1 > m - 5)) addZone(S2, sd, m - apr / 2 - RU.driveway, m + apr / 2 + RU.driveway, 'driveway', { apron: apr }); }
         const blocks = PA.ZONES.filter(z => z.S === S2 && z.side === sd && z.kind !== 'corner' && z.a1 > lo && z.a0 < hi).sort((a, b) => a.a0 - b.a0);
         let c = lo;
-        for (const z of blocks) { if (z.a0 - c > 5) fillCurb(S2, sd, c, z.a0 - 0.2, 0.7, PA.CARS); c = Math.max(c, z.a1 + 0.2); }
-        if (hi - c > 5) fillCurb(S2, sd, c, hi, 0.7, PA.CARS);
+        for (const z of blocks) { if (z.a0 - c > 5) fillCurb(S2, sd, c, z.a0 - 0.2, C.other, PA.CARS); c = Math.max(c, z.a1 + 0.2); }
+        if (hi - c > 5) fillCurb(S2, sd, c, hi, C.other, PA.CARS);
       }
     }
     // ---- 2 HR signs on long legal stretches; zone props ----
     for (const z of PA.ZONES) if (z.kind !== 'corner') zoneProps(z);
+    if (K.simple === 'box' && R.tgt) {          // Level 1: a painted box with a cone at each end
+      const T = R.tgt, o0 = side * (S.hw - 0.05), o1 = side * (S.hw - 2.3), lo = Math.min(o0, o1), hi = Math.max(o0, o1);
+      strip('white', S, T.a0, T.a1, lo, lo + 0.12, 0.02, 2); strip('white', S, T.a0, T.a1, hi - 0.12, hi, 0.02, 2);
+      strip('white', S, T.a0, T.a0 + 0.12, lo, hi, 0.02, 2); strip('white', S, T.a1 - 0.12, T.a1, lo, hi, 0.02, 2);
+      const orange = COL(0xff6a00), band = COL(0xffffff);
+      for (const a of [T.a0 - 0.35, T.a1 + 0.35]) {
+        const [x, z] = pos(S, a, side * (S.hw - 1.15)), y = paraY(x, z);
+        pushGeo('deco', new THREE.ConeGeometry(0.18, 0.7, 12), mat4(x, y + 0.37, z), orange);
+        pushGeo('deco', new THREE.CylinderGeometry(0.105, 0.125, 0.1, 12), mat4(x, y + 0.44, z), band);
+        pushGeo('deco', new THREE.BoxGeometry(0.42, 0.04, 0.42), mat4(x, y + 0.02, z), COL(0x222222));
+        PA.CONES.push({ x, z });
+      }
+    }
     for (const S2 of ST) for (const sd of [-1, 1]) for (const [p, q] of segsBy.get(S2)) {
-      for (let a = p + RU.corner + 6; a < q - RU.corner - 2; a += 34) {
+      for (let a = p + RU.corner + 6; C.signs && a < q - RU.corner - 2; a += 34) {
         if (PA.ZONES.some(z => z.S === S2 && z.side === sd && a > z.a0 - 1 && a < z.a1 + 1)) continue;
         const [x, zz] = pos(S2, a, sd * (S2.hw + 0.7)), dv = dirVec(S2, -faceOf(S2, sd));
         signB('p2hr', x, zz, dv[0], dv[1], 0.4, 0.6, 2.5);
@@ -639,7 +679,7 @@ export function makeParallel(api) {
     for (const S2 of ST) buildCarChunk(PA.CARS.filter(c => c.S === S2), dyn);
     // where you start: in the lane, 22 m before the first item
     const laneOff = S.oneway ? side * 1.6 : rs * 1.7;
-    const a0 = A(Math.max(uStart, secU) - 22);
+    const a0 = K.simple && R.tgt ? (R.dir > 0 ? R.tgt.a0 : R.tgt.a1) - R.dir * 22 : A(Math.max(uStart, secU) - 22);
     R.start = { x: pos(S, a0, laneOff)[0], z: pos(S, a0, laneOff)[1], h: hOf(S, dir) };
     R.laneOff = laneOff; R.roundCars = roundCars;
     if (R.tgt) { const f = R.tgt.front; R.tgt.Af = dir > 0 ? f.a0 : f.a1; R.tgt.rear = PA.CARS.filter(c => c.S === S && c.side === side).reduce((b, c) => { const e = dir > 0 ? c.a1 : c.a0; const d2 = (R.tgt.Af - dir * R.tgt.len - e) * dir; return d2 >= -0.2 && (!b || d2 < b.d) ? { c, d: d2 } : b; }, null)?.c || null; }
@@ -677,7 +717,7 @@ export function makeParallel(api) {
     const S = R.S, sd = R.side, dir = R.dir, o = (d) => sd * (S.hw - d);    // d = metres out from the curb
     // zones on the round's curb
     for (const z of PA.ZONES) {
-      if (z.S !== S || z.side !== sd) continue;
+      if (z.S !== S || z.side !== sd || (R.K.simple && z.kind === 'corner')) continue;
       groundRect(S, z.a0, z.a1, o(0.1), o(2.2), LM.red);
       if (z.kind !== 'corner' || z.a1 - z.a0 > 5) groundLabel(ZONE_TXT[z.kind][2], '#ffb3ad', S, (z.a0 + z.a1) / 2, o(2.3), dir, 4.2);
     }
@@ -951,7 +991,9 @@ export function makeParallel(api) {
     let ahead = null, behind = null;
     for (const c of mine) { if (c.a0 >= amax - 0.05 && (!ahead || c.a0 < ahead.a0)) ahead = c; if (c.a1 <= amin + 0.05 && (!behind || c.a1 > behind.a1)) behind = c; }
     const gA = ahead ? ahead.a0 - amax : Infinity, gB = behind ? amin - behind.a1 : Infinity;
-    const cen = isFinite(gA) && isFinite(gB) ? Math.abs(gA - gB) / 2 : 0;
+    let cen = isFinite(gA) && isFinite(gB) ? Math.abs(gA - gB) / 2 : 0;
+    const T0 = PA.R && PA.R.tgt, inTarget = !!T0 && T0.S === S && T0.side === side && amin >= T0.a0 - 0.3 && amax <= T0.a1 + 0.3;
+    if (inTarget) cen = Math.abs((amin + amax) / 2 - (T0.a0 + T0.a1) / 2);
     const zone = PA.ZONES.find(z => z.S === S && z.side === side && z.a0 < amax - 0.05 && z.a1 > amin + 0.05) || null;
     const gr = gradeAhead(), hill = Math.abs(gr) > RU.hillGrade ? (gr > 0 ? 'up' : 'down') : null;
     let wheelsOk = true, wheelsWant = '';
@@ -962,7 +1004,7 @@ export function makeParallel(api) {
     }
     const R = PA.R, roundCurb = !!R && S === R.S && side === R.side;
     const inLane = curb <= PLW - 0.2 && ang < 30;
-    return { found: true, S, side, curb, ang, cen, gA, gB, zone, hill, wheelsOk, wheelsWant, wrongWay, roundCurb, inLane, amin, amax, gr, curbOnRight };
+    return { found: true, S, side, curb, ang, cen, inTarget, gA, gB, zone, hill, wheelsOk, wheelsWant, wrongWay, roundCurb, inLane, amin, amax, gr, curbOnRight };
   }
   const isParkedGear = (hill) => {
     if (P.trans === 'manual') return hill ? ((P.gear === '1' || P.gear === 'R') && PA.pbrake) || P.gear === 'N' : P.gear === 'N' || (PA.pbrake && (P.gear === '1' || P.gear === 'R'));
@@ -990,6 +1032,7 @@ export function makeParallel(api) {
     const hillTxt = R.K.hill === 'up' ? 'Uphill with a curb: turn the wheels AWAY from the curb (' + O2.toLowerCase() + '), set the parking brake (L), then shift into ' + (P.trans === 'manual' ? '1st gear' : 'P') + '.'
       : R.K.hill === 'down' ? 'Downhill with a curb: turn the wheels TOWARD the curb (' + S.toLowerCase() + '), set the parking brake (L), then shift into ' + (P.trans === 'manual' ? 'R' : 'P') + '.' : '';
     return [
+      R.K.simple ? 'Signal ' + S + ' early and drive slowly toward the ' + (R.K.simple === 'box' ? 'white box with the cones' : 'space between the two parked cars') + ' on your ' + S.toLowerCase() + '.' :
       'Signal ' + S + ' early. Drive slowly along ' + R.S.name + ' and find a legal space on your ' + S.toLowerCase() + ' that is big enough. Pass spaces that are too short or where parking is not allowed.',
       'Check your mirror. Stop beside the car AHEAD of the space, about 1 m out, with your back bumper lined up with its back bumper.',
       'A car behind you? Let it go around first. Then shift into R, check your mirrors and shoulder check (' + (R.K.side === 'R' ? '→ twice' : '← twice') + ').',
@@ -1000,6 +1043,26 @@ export function makeParallel(api) {
       hillTxt || (P.trans === 'manual' ? 'Shift into N (Neutral counts as Park for a manual on level ground).' : 'Shift into P (Park).'),
     ][k];
   };
+  const SHORT_TXT = (R, k) => {          // short form of each step, for the 'Then:' / 'After that:' lines
+    const S = R.K.side === 'R' ? 'right' : 'left', O2 = R.K.side === 'R' ? 'left' : 'right';
+    return ['find a space on your ' + S, 'stop beside the car ahead, back bumpers lined up', 'shift into R, mirrors and shoulder check',
+      'back up, steering sharply ' + S + ' to 45°', 'straighten the wheels, keep backing', 'steer sharply ' + O2 + ' into the space',
+      'straighten up and centre the car', R.K.hill ? 'wheels ' + (R.K.hill === 'up' ? 'away from' : 'toward') + ' the curb, parking brake, Park' : (P.trans === 'manual' ? 'shift into N' : 'shift into P'),
+      R.last && cfg().pullOut ? 'pull out into traffic' : 'round done'][k] || '';
+  };
+  // three-level GPS (Rory): now = big, next = 'Then: ...', then = 'After that: ...' (shared helper RR_GPS_SET when sim.js has it)
+  function gpsSet(o) {
+    if (typeof window.RR_GPS_SET === 'function') { window.RR_GPS_SET(o); return; }
+    $('gpsText').textContent = o.now || '';
+    if (o.arrow !== undefined) $('gpsArrow').textContent = o.arrow;
+    if (o.dist !== undefined) $('gpsDist').textContent = o.dist;
+    let n = $('gpsNext');
+    if (!n) { const t = $('gpsText'); if (!t) return; n = document.createElement('div'); n.id = 'gpsNext'; t.insertAdjacentElement('afterend', n); }
+    const nt = o.next ? 'Then: ' + o.next : '';
+    if (n.textContent !== nt) n.textContent = nt;
+    const th = $('gpsThen'), tt = o.then ? 'After that: ' + o.then : '';
+    if (th && th.textContent !== tt) th.textContent = tt;
+  }
   function where() {
     const R = PA.R; if (!R) return 'Parallel parking';
     return 'Parallel parking · round ' + (PA.ri + 1) + ' (' + R.S.name + (R.out ? ', pulling out)' : ', ' + R.K.name.toLowerCase() + ')');
@@ -1015,8 +1078,10 @@ export function makeParallel(api) {
     P.gear = P.trans === 'manual' ? 'N' : 'D'; P.stalled = false;
     PA.pbrake = false; PA.wheelHold = 0;
     SAFE = [{ t: api.now, x: P.x, z: P.z, h: P.h }]; prevPose = { x: P.x, z: P.z, h: P.h }; prevDepth = 0; curbTouch = false;
-    setupDoor(R); spawnWalkers(R);
-    if (Math.random() < 0.6) { const c = spawnOncoming(); if (c) c.a = loc(R.S, P.x, P.z)[0] + R.dir * rnd(60, 110); }
+    PA.door = null;
+    if (cfg().door) setupDoor(R);
+    if (cfg().peds) spawnWalkers(R);
+    if (cfg().traffic === 'full' && Math.random() < 0.6) { const c = spawnOncoming(); if (c) c.a = loc(R.S, P.x, P.z)[0] + R.dir * rnd(60, 110); }
     learnG.visible = PA.level === 'learner';
     api.msg('Round ' + (i + 1) + ' of ' + PA.plan.length + ': ' + R.K.name + ' on ' + R.S.name, 3);
   }
@@ -1036,12 +1101,13 @@ export function makeParallel(api) {
   const LEVEL_NAME = { learner: 'Learner', standard: 'Standard', roadtest: 'Road test' };
   PA.reset = () => {          // from sim.js reset() when SCENARIO === 'parallel' (town traffic already cleared)
     PA.active = true; root.visible = true; card.hidden = true;
-    PA.plan = PA.only ? [PA.only] : ['big'].concat(shuffle(['tight', 'left', 'uphill', 'downhill']).slice(0, 3));
+    PA.plan = PA.only ? [PA.only] : cfg().plan();
     PA.results = [];
     applyLevel();
     UI.show(true); if (PA.markLevel) PA.markLevel();
     startRound(0);
-    $('goalText').innerHTML = 'PARALLEL PARKING ON THE STREET · ' + LEVEL_NAME[PA.level] + ' · ' + PA.plan.length + (PA.plan.length === 1 ? ' round' : ' rounds') +
+    $('goalText').innerHTML = 'PARALLEL PARKING ON THE STREET · ' + (PA.only ? 'Level 4' : cfg().name) + ' · ' + LEVEL_NAME[PA.level] + ' · ' + PA.plan.length + (PA.plan.length === 1 ? ' round' : ' rounds') +
+      (cfg().traffic === 'none' ? '<br>A quiet street: no other cars moving, nobody walking. Just practise the parallel park, on the RIGHT side: ' + (PA.plevel === 1 ? 'stop beside the parked car, then back into the white box between the cones.' : 'back into the space between the two parked cars.') : '') +
       '<br>Find a legal space that fits on the RIGHT (on the one-way street: the LEFT), park within 30 cm of the curb, straight and centred, then Park. On a hill: turn the wheels the right way and set the PARKING BRAKE (L). The last round ends by pulling out into traffic.' +
       '<small>Pass spaces that are too short and places you may not park: fire hydrant (' + RU.hydrant + ' m), driveway, crosswalk (' + RU.crosswalk + ' m), bus stop, signed zones, near the corner (' + RU.corner + ' m). Signal, check your mirror and shoulder check before you back up; let traffic pass. Steps: <a href="https://apps.mpi.mb.ca/comms/drivershandbook/parallel-parking.html" target="_blank" rel="noopener">MPI Driver\'s Handbook</a>.' +
       (PA.level === 'learner' ? ' Learner: green = your space, red = no parking, guide marks on the road, TOP VIEW (T).' : PA.level === 'roadtest' ? ' Road test: no steps, no helpers.' : '') + '</small>';
@@ -1051,6 +1117,7 @@ export function makeParallel(api) {
     PA.active = false; root.visible = false; card.hidden = true; clearTraffic(); PA.R = null; PA.topView = false;
     if (seeThroughBefore !== null && api.setBodySeeThrough) { api.setBodySeeThrough(seeThroughBefore); seeThroughBefore = null; }
     UI.show(false);
+    const gn = $('gpsNext'); if (gn) gn.textContent = '';
   };
   PA.choose = choose;
   PA.where = where;
@@ -1070,13 +1137,13 @@ export function makeParallel(api) {
   function roundDone(e) {
     const R = PA.R;
     R.result = scoreRound(e, R);
-    const last = PA.ri === PA.plan.length - 1;
+    const last = PA.ri === PA.plan.length - 1, pull = last && cfg().pullOut;
     api.beep(660, 0, 0.15, 0.1, 'sine'); api.beep(880, 0.16, 0.25, 0.1, 'sine');
     const rows = R.result.items.map(([n, v, p]) => '<tr><td>' + n + '</td><td>' + v + '</td><td class="' + (p === 2 ? 'g' : p === 1 ? 'o' : 'b') + '">' + (p === 2 ? 'good' : p === 1 ? 'OK' : 'work on it') + '</td></tr>').join('');
     P.done = true;
     showCard('Parked! Round ' + (PA.ri + 1) + ' of ' + PA.plan.length, '<b>' + R.K.name + '</b> · ' + R.S.name + ' · ' + clock(R.result.time) + ' · score ' + R.result.pts + ' / ' + R.result.max +
-      '<table class="ppT">' + rows + '</table>' + (last ? '<p>Last part: <b>pull out</b> into traffic. Release the parking brake, signal ' + (R.K.side === 'R' ? 'LEFT' : 'RIGHT') + ', check your mirror and shoulder check, and wait for a gap of at least ' + RU.gapSecs + ' s.</p>' : ''),
-      [[last ? 'PULL OUT' : 'NEXT ROUND', () => { P.done = false; if (last) beginPullOut(); else { PA.results.push(R.result); startRound(PA.ri + 1); } }]]);
+      '<table class="ppT">' + rows + '</table>' + (pull ? '<p>Last part: <b>pull out</b> into traffic. Release the parking brake, signal ' + (R.K.side === 'R' ? 'LEFT' : 'RIGHT') + ', check your mirror and shoulder check, and wait for a gap of at least ' + RU.gapSecs + ' s.</p>' : ''),
+      [[pull ? 'PULL OUT' : last ? 'SEE RESULTS' : 'NEXT ROUND', () => { P.done = false; if (pull) beginPullOut(); else if (last) finishDrive(); else { PA.results.push(R.result); startRound(PA.ri + 1); } }]]);
   }
   function beginPullOut() {
     const R = PA.R; R.out = true; R.outPhase = 0; R.outStart = { x: P.x, z: P.z, a: loc(R.S, P.x, P.z)[0] };
@@ -1140,6 +1207,10 @@ export function makeParallel(api) {
       prevDepth = Math.max(0, Math.max(...carFrame().tyres.map(([x, z]) => curbDepth(x, z))));
       // parked cars
       const mb = myBox(carFrame());
+      for (const k of PA.CONES) {
+        const c2 = carFrame(), l = (k.x - P.x) * c2.f[0] + (k.z - P.z) * c2.f[1], t = (k.x - P.x) * c2.r[0] + (k.z - P.z) * c2.r[1];
+        if (Math.abs(l) < c2.hl + 0.18 && Math.abs(t) < c2.hw + 0.18) { R.touches++; api.beep(220, 0, 0.12, 0.12, 'triangle'); mistake('HIT A CONE', 'The cones mark the ends of the space. Go slower and watch the corners of your car in the mirrors.'); putBack(); return finishStep(); }
+      }
       for (const c of PA.CARS) {
         if (Math.abs(c.x - P.x) > 9 || Math.abs(c.z - P.z) > 9) continue;
         if (obbHit(mb, carBox(c))) {
@@ -1192,10 +1263,12 @@ export function makeParallel(api) {
     if (R.out) stepPullOut(dt, cf); else stepRoundPark(dt, cf);
     // ---- traffic and people ----
     const [pa] = loc(R.S, P.x, P.z), uIn = R.tgt ? (pa - R.tgt.Af) * R.dir : 0;
-    if (!R.out) {
+    const TR = cfg().traffic;
+    if (!R.out && TR !== 'none') {
       if (!R.behindDone && (uIn > -30 || P.t - R.t0 > 14)) { R.behindDone = true; if (Math.random() < 0.85) spawnBehind('car'); }
-      if (P.t - R.t0 > R.bikeAt && R.bikeAt > 0) { R.bikeAt = -1; if (Math.random() < 0.55) spawnBehind('bike'); }
-      R.oncT -= dt; if (R.oncT <= 0) { R.oncT = rnd(9, 22); spawnOncoming(); }
+      if (TR === 'full' && P.t - R.t0 > R.bikeAt && R.bikeAt > 0) { R.bikeAt = -1; if (Math.random() < 0.55) spawnBehind('bike'); }
+      if (TR === 'full') { R.oncT -= dt; if (R.oncT <= 0) { R.oncT = rnd(9, 22); spawnOncoming(); } }
+    } else if (!R.out) {
     } else if (now >= R.nextCarT) {
       const c = spawnBehind('car', 11); R.nextCarT = now + (R.gaps.length ? R.gaps.shift() : rnd(4, 10)) + (c ? 0 : 1);
       if (!R.outBike && Math.random() < 0.3) { R.outBike = true; spawnBehind('bike'); }
@@ -1265,7 +1338,9 @@ export function makeParallel(api) {
     if (!parked) R.parkedPrev = false;
     if (parked && e.found && e.hill && !PA.pbrake && now - R.parkedAt > 3 && !R.pbFired) { R.pbFired = true; mistake('FORGOT THE PARKING BRAKE', 'On a hill, always set the parking brake (L) as well as Park. It holds the car if the transmission slips.'); }
     if (!parked) R.pbFired = false;
-    const success = parked && e.found && e.inLane && e.roundCurb && !e.zone && !e.wrongWay && e.curb <= RU.curbMax && e.ang <= RU.angleMax &&
+    if (parked && R.K.simple && e.found && e.roundCurb && !e.inTarget && !R.boxMsg) { R.boxMsg = true; api.msg('Park in the marked space' + (R.K.simple === 'box' ? ' (the white box between the cones)' : ' between the two cars'), 3); }
+    if (!parked) R.boxMsg = false;
+    const success = parked && e.found && e.inLane && e.roundCurb && !e.zone && !e.wrongWay && e.curb <= RU.curbMax && e.ang <= RU.angleMax && (!R.K.simple || e.inTarget) &&
       (!e.hill || (e.wheelsOk && PA.pbrake && (P.trans !== 'manual' || P.gear === '1' || P.gear === 'R')));
     if (success) roundDone(e);
   }
@@ -1324,7 +1399,8 @@ export function makeParallel(api) {
     '#ppTop span{position:absolute;left:4px;top:2px;font:800 11px system-ui,Arial;color:#3dff6a;text-shadow:0 1px 2px #000}' +
     '#ppPB{color:#4a5568;font-size:10px;font-weight:800;white-space:nowrap;text-align:center;line-height:1.1}#ppPB.lit{color:#ff3b30;text-shadow:0 0 6px #ff3b30}' +
     '.ppBtn.on{background:#b3261e!important;color:#fff}#ppTopBtn.on{background:#2c8a3e!important}' +
-    '#scen .ppLv button.on{outline:2px solid #4dff66}' +
+    '#scen .ppLv button.on,#scen .ppPv button.on{outline:2px solid #4dff66}#scen .ppPv button{background:#2f6b45}' +
+    '#gpsNext{order:2;width:100%;font-size:10px;line-height:1.15;color:#d6e4f5;font-weight:700}' +
     'body.ppOn #rrOv .visit,body.ppOn #rrOv .leg,body.ppOn #rrMapLeg,body.ppOn #rrMapCount{display:none}';   // routemap.js: town-only lines
   document.head.appendChild(css);
   const card = document.createElement('div'); card.className = 'over'; card.id = 'ppCard'; card.hidden = true;
@@ -1369,11 +1445,13 @@ export function makeParallel(api) {
     if (cardEl) {
       const box = document.createElement('div');
       box.innerHTML = '<button class="item" type="button" data-pp="go"><b>8 &middot; Parallel parking: street</b><span>Real streets, real parked cars, traffic. Find a legal space that fits (pass the short ones, hydrants, driveways, crosswalks, bus stops), park on the right, on the left on a one-way street, and uphill / downhill with the wheels turned the right way and the parking brake (L). Ends by pulling out into traffic. Several rounds, each one scored.</span></button>' +
+        '<div class="plRow ppPv"><button type="button" data-ppv="1" title="Quiet street, a big marked space with cones">Level 1</button><button type="button" data-ppv="2" title="Quiet street, a normal space between two parked cars">Level 2</button><button type="button" data-ppv="3" title="Gaps to judge, light traffic, the one-way street">Level 3</button><button type="button" data-ppv="4" title="Full street: traffic, cyclist, doors, no-parking zones, hills, pull out">Level 4</button></div>' +
         '<div class="plRow ppLv"><button type="button" data-ppl="learner">Learner</button><button type="button" data-ppl="standard">Standard</button><button type="button" data-ppl="roadtest">Road test</button></div>' +
         '<div class="plRow ppRd"><button type="button" data-ppr="big">Big space</button><button type="button" data-ppr="tight">Tighter</button><button type="button" data-ppr="left">Left (one-way)</button><button type="button" data-ppr="uphill">Uphill</button><button type="button" data-ppr="downhill">Downhill</button></div>';
       const anchor = cardEl.querySelector('.plLinks');
       if (anchor && anchor.nextSibling) cardEl.insertBefore(box, anchor.nextSibling); else cardEl.appendChild(box);
-      const mark = () => box.querySelectorAll('[data-ppl]').forEach(b => b.classList.toggle('on', b.dataset.ppl === PA.level));
+      const mark = () => { box.querySelectorAll('[data-ppl]').forEach(b => b.classList.toggle('on', b.dataset.ppl === PA.level)); box.querySelectorAll('[data-ppv]').forEach(b => b.classList.toggle('on', +b.dataset.ppv === PA.plevel)); };
+      box.querySelectorAll('[data-ppv]').forEach(b => b.addEventListener('click', () => { PA.setPLevel(b.dataset.ppv); mark(); api.start(PA.level, ''); b.blur(); }));
       mark();
       box.querySelector('[data-pp]').addEventListener('click', (e) => { api.start(PA.level, ''); e.currentTarget.blur(); });
       box.querySelectorAll('[data-ppl]').forEach(b => b.addEventListener('click', () => { PA.level = b.dataset.ppl; mark(); api.start(b.dataset.ppl, ''); b.blur(); }));
@@ -1392,20 +1470,20 @@ export function makeParallel(api) {
     UI.pb.classList.toggle('on', PA.pbrake); UI.lamp.classList.toggle('lit', PA.pbrake);
     UI.top.classList.toggle('on', PA.topView); UI.frame.hidden = !(PA.topView && PA.level === 'learner') || !card.hidden;
     const T = R.tgt, tc = T ? pos(R.S, (T.a0 + T.a1) / 2, R.side * (R.S.hw - 1.1)) : [P.x, P.z];
-    let txt;
+    let txt, nx = '', th = '';
+    R.last = PA.ri === PA.plan.length - 1;
     if (R.out) {
       const s = R.K.side === 'R' ? 'LEFT' : 'RIGHT';
       txt = PA.level === 'roadtest' ? 'Pull out and drive on.' : (R.outMoved ? 'Pull out smoothly into the lane, straighten up and drive on.' :
         (PA.pbrake ? 'Release the parking brake (L). ' : '') + 'Shift into ' + (P.trans === 'manual' ? '1st' : 'D') + ', signal ' + s + ', check your mirror and shoulder check ' + s + '. Wait for a gap of at least ' + RU.gapSecs + ' s, then pull out.');
-      $('gpsArrow').textContent = R.K.side === 'R' ? '↰' : '↱';
     } else {
       txt = PA.level === 'roadtest' ? 'Round ' + (PA.ri + 1) + ': park on the ' + (R.K.side === 'R' ? 'right' : 'left') + ' side of ' + R.S.name + (R.K.hill ? ' (hill)' : '') + '.'
         : (R.phase + 1) + '. ' + PHASE_TXT(R, R.phase);
-      $('gpsArrow').textContent = Math.hypot(tc[0] - P.x, tc[1] - P.z) < 5 ? 'P' : arrowTo(tc[0], tc[1]);
+      if (PA.level !== 'roadtest') { nx = SHORT_TXT(R, R.phase + 1); th = R.phase <= 5 ? SHORT_TXT(R, R.phase + 2) : ''; }
     }
-    $('gpsText').textContent = txt;
-    $('gpsDist').textContent = R.out || PA.level === 'roadtest' ? '' : Math.round(Math.hypot(tc[0] - P.x, tc[1] - P.z)) + ' m';
-    $('gpsCount').textContent = 'Parallel parking · round ' + (PA.ri + 1) + ' of ' + PA.plan.length + ' · ' + R.S.name + ' · touches ' + R.touches;
+    gpsSet({ now: txt, next: nx, then: th, dist: R.out || PA.level === 'roadtest' ? '' : Math.round(Math.hypot(tc[0] - P.x, tc[1] - P.z)) + ' m',
+      arrow: R.out ? (R.K.side === 'R' ? '↰' : '↱') : Math.hypot(tc[0] - P.x, tc[1] - P.z) < 5 ? 'P' : arrowTo(tc[0], tc[1]) });
+    $('gpsCount').textContent = 'L' + (PA.only ? 4 : PA.plevel) + ' · round ' + (PA.ri + 1) + ' of ' + PA.plan.length + ' · ' + R.S.name + ' · touches ' + R.touches;
     $('gpsBar').style.width = '0%';
   };
   // ---------- the helper camera (after the mirrors are drawn) ----------

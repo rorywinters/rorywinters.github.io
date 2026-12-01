@@ -1,1 +1,1 @@
-{ "build": "20261130-37", "note": "NEW course: Parking garage (?course=garage, SCENARIO 10): ticket gate, ramps between 3 levels and the roof, one-way aisles, stalls, people walking, cars backing out, pay at the exit. Challenge is now SCENARIO 11." }
+{ "build": "20261130-38", "note": "NEW: Highway multi-lane (?course=highway, SCENARIO 12). Parallel parking now has Levels 1-4 (Level 1: quiet street, big painted space, nothing moving; ?plevel=1..4)." }

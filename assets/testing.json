@@ -1,5 +1,19 @@
 [
   {
+    "id": "rr-highway-v1",
+    "date": "Nov 30",
+    "title": "NEW: Road Ready build 38 — Multi-lane highway",
+    "url": "/driving/road-ready/?course=highway",
+    "note": "Start on the on-ramp, merge, pass a slow truck, move over for a stopped car, lane drop, Exit 14. 100 km/h, 3 lanes each way. Check: 2 s gap (3 s rain), 60 km/h move-over, passing on the right counted, 80 km/h 'too slow' in the left lane."
+  },
+  {
+    "id": "rr-parallel-levels",
+    "date": "Nov 30",
+    "title": "Parallel parking Levels 1–4 (build 38)",
+    "url": "/driving/road-ready/?course=parallel&plevel=1",
+    "note": "Level 1: quiet street, no cars moving, no people, painted box 1.8× car length with cones, one parked car to line up beside. Level 2 normal space, Level 3 gaps + light traffic, Level 4 full course."
+  },
+  {
     "id": "moto-37",
     "date": "Nov 30",
     "title": "Motorcycle moto-37 — smoother steering, signals cancel, head checks return",
