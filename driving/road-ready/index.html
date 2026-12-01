@@ -474,6 +474,8 @@
   <div class="gaRow"><button data-garage="learner">Learner</button><button data-garage="standard">Standard</button><button data-garage="roadtest">Road test</button></div>
     <!-- build challenge: the Road Ready Challenge (challenge.js): pick 5, 10, 15 or 20 minutes of skill segments -->
   <button class="item" data-a="SCEN_CHAL"><b>11 &middot; Road Ready Challenge (5 to 20 minutes)</b><span>The final test: pick 5, 10, 15 or 20 minutes. One drive strings skills together: pulling out, four-way stops, traffic lights, a roundabout, the school zone, narrow streets, the country road and parking. Longer drives use more of them. The finish card shows your mistakes in each skill.</span></button>
+  <!-- build oneway: one-way streets (oneway.js). data-ow buttons call startOneWay() -->
+  <button class="item" data-ow="1"><b>13 &middot; One-way streets</b><span>Downtown blocks where the inside streets are ONE WAY: two lanes going the same way, ONE WAY arrows and DO NOT ENTER signs. Turn left from the left lane, right from the right lane, signal lane changes, and turn LEFT ON RED from a one-way onto a one-way after a full stop. Traffic lights and all-way stops. About 4 minutes.</span></button>
   <button class="item soon"><b>Out of a back lane across a sidewalk</b><span>Coming later</span></button>
   <button class="item soon"><b>Busy city lights: two lanes, advance greens</b><span>Coming later</span></button>
   <!-- HWY: multi-lane highway (highway.js). data-hw buttons call startHighway() -->
@@ -484,10 +486,10 @@
 <script src="/assets/tilt.js?v=1"></script>
 <script src="/assets/haptics.js?v=1"></script>
 <script src="tiltdrive.js?v=1"></script>
-<script type="module" src="sim.js?v=20261130b38"></script>
+<script type="module" src="sim.js?v=20261130b39"></script>
 <script type="module" src="ghosts.js?v=3"></script>
 <script src="routemap.js?v=9" defer></script>
-<script>window.RR_BUILD = '20261130-38';</script>
+<script>window.RR_BUILD = '20261130-39';</script>
 <script src="buildcheck.js?v=2"></script>
 <script>
 // UI-1: SETTINGS panel (open/close) and tap outside the SCENARIO card to close it. Layout only; sim.js wires the buttons inside.

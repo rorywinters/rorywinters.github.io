@@ -1,1 +1,1 @@
-{ "build": "20261130-38", "note": "NEW: Highway multi-lane (?course=highway, SCENARIO 12). Parallel parking now has Levels 1-4 (Level 1: quiet street, big painted space, nothing moving; ?plevel=1..4)." }
+{ "build": "20261130-39", "note": "Build 39: NEW course One-way streets (?course=oneway): ONE WAY and DO NOT ENTER signs, two-lane one-ways, left on red from one-way to one-way after a full stop, lane rules, one-way-aware GPS and traffic" }
