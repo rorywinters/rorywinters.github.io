@@ -86,7 +86,7 @@ Ledge | Copy the Floor · 300 × 40 at 300 · 420 | JUMP_VELOCITY −600
 @figure ../../assets/godot/scene-level-staticbody2d.png StaticBody2D sits under Level. The yellow triangle goes away once it has a collision shape (step 3).
 
 @figure ../../assets/godot/search-staticbody2d.png Searching staticbody2d: StaticBody2D is at the bottom of the matches, under Node2D.
-2. In the Inspector, set its **Position** to `576`, `600`, near the bottom of the game window.
+2. Click **StaticBody2D** in the **Scene** dock to select it. Then in the **Inspector** (right side), open **Transform** under **Node2D** and set **Position** to x `576`, y `600`. That's near the bottom of the game window.
 3. With **StaticBody2D** selected, add a child **CollisionShape2D**. In the Inspector, click **Shape → <empty>** and choose **New RectangleShape2D**. A small blue box appears and the warning goes away.
 4. Click the word **RectangleShape2D** in the Inspector to open it. Set **Size** to `1152` and `40`. The blue box stretches across the window.
 5. Select **StaticBody2D** again and add a child **ColorRect**. In the Inspector, open **Layout → Transform** and set **Position** to `-576`, `-20` and **Size** to `1152`, `40`. Set **Color** to **#3A9D23** (click a code on this page to copy it, then paste it into the colour picker's hex box). A green strip now covers the blue box.
