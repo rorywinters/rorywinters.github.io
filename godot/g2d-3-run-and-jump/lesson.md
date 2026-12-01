@@ -81,7 +81,7 @@ Ledge | Copy the Floor · 300 × 40 at 300 · 420 | JUMP_VELOCITY −600
 |  | Size | x `1152`, y `40` |
 | ColorRect | Color | **#3A9D23** (green) |
 
-1. Click **Level**, click **+** ![Add Child Node button: a plus sign](../../assets/godot/icon-add-child-node.png) (Add Child Node), type `staticbody2d` in Search, click **StaticBody2D** and click **Create**. It shows a yellow warning triangle: it has no shape yet.
+1. Click **Level**, click **+** ![Add Child Node button: a plus sign](../../assets/godot/icon-add-child-node.png) (Add Child Node), type `staticbody2d` in Search, click **StaticBody2D** and click **Create**. It shows a yellow warning triangle ![StaticBody2D in the Scene dock with a yellow warning triangle](../../assets/godot/staticbody2d-warning.png): it has no shape yet.
 
 @figure ../../assets/godot/search-staticbody2d.png Searching staticbody2d: StaticBody2D is at the bottom of the matches, under Node2D.
 2. In the Inspector, set its **Position** to `576`, `600`, near the bottom of the game window.
