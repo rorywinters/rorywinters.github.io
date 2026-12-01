@@ -43,7 +43,7 @@ This lesson has no amber or red settings.
 | Thing | Where on the screen |
 | --- | --- |
 | **Scene → New Scene** | Menu bar, top-left (Shortcut: Ctrl+N) |
-| **Run Current Scene** (▶ with a clapper board) | Top-right, beside Run Project (Shortcut: F6) |
+| **Run Current Scene** ![Run Current Scene button: a clapper board with a play triangle](../../assets/godot/icon-run-current-scene.png) | Top-right, beside Run Project (Shortcut: F6) |
 | **Yellow warning triangle** | Beside a node in the Scene dock when it's missing something |
 | **Scene**, **FileSystem**, **Inspector**, **Attach Script** | Same places as in [Lesson 2](../g2d-2-arrow-keys/) |
 
@@ -118,7 +118,7 @@ Ledge | Copy the Floor · 300 × 40 at 300 · 420 | JUMP_VELOCITY −600
 
 1. Click **Player**, then **Attach Script**. Set **Template** to **CharacterBody2D: Basic Movement**. Change the file name at the end of **Path** to `player.gd`. Click **Create**.
 2. Godot writes the script for you. Read it with the table below. You don't need to change anything.
-3. Choose **Scene → Save Scene** (Shortcut: Ctrl+S), then click **Run Current Scene** (▶ with a clapper board, top-right; Shortcut: F6). The logo falls and lands on the green floor.
+3. Choose **Scene → Save Scene** (Shortcut: Ctrl+S), then click **Run Current Scene** ![Run Current Scene button: a clapper board with a play triangle](../../assets/godot/icon-run-current-scene.png) (top-right; Shortcut: F6). The logo falls and lands on the green floor.
 4. Press **←** and **→** to run and **Space** to jump. Close the window when you're done.
 
 | Part of the script | What it does |

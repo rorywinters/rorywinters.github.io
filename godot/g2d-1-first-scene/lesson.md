@@ -185,8 +185,10 @@ More logos | Ctrl+D duplicate × 3 | Modulate colours · Rotation 45°
 
 @figure ../../assets/godot/save-scene-as.png The Save Scene As window. Godot fills in main.tscn from the root node's name, saved in res://, your project folder. Click Save.
  It appears in the FileSystem dock.
-2. Click **Run Project** (▶, top-right, Shortcut: F5). Godot asks which scene to start with. Click **Select Current**.
-3. A game window opens with the logo in the middle. Close it, or press **Stop** (■, Shortcut: F8).
+@figure ../../assets/godot/run-buttons.png The run buttons, top-right: Run Project (▶), Pause, Stop (■), then Run Current Scene (the clapper board with ▶).
+
+2. Click **Run Project** ![Run Project button: a play triangle](../../assets/godot/icon-run-project.png) (top-right). **Shortcut: F5** Godot asks which scene to start with. Click **Select Current**.
+3. A game window opens with the logo in the middle. Close it, or click **Stop** ![Stop button: a square](../../assets/godot/icon-stop.png). **Shortcut: F8**
 
 - [ ] **main.tscn** is in the FileSystem dock
 - [ ] Run Project opens a window with the logo in the middle
