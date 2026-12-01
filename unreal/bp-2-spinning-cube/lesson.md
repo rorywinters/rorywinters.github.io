@@ -136,7 +136,9 @@ Every frame, the cube turns 2° more around Z. At 60 frames a second, that's 120
 
 1. Click your level's tab at the very top of the window.
 2. Drag **BP_Spinner** from the Content Drawer into the viewport, close to where the game character stands. The cube appears in the level and is selected.
-3. In the **Details** panel (right side), set **Location Z** to `100.0`. The cube sits up off the floor. It doesn't spin yet, because the code only runs when you Play.
+@figure ../../assets/unreal/details-panel.png The Details panel for an actor in the level. In **Transform**, each row has three boxes: **X** (red edge), **Y** (green edge) and **Z** (blue edge). Location Z is the blue box on the Location row.
+
+3. In the **Details** panel (right side), set **Location Z** (the blue-edged box on the **Location** row) to `100.0`. The cube sits up off the floor. It doesn't spin yet, because the code only runs when you Play.
 4. Click **Play** (green ▶). Walk up to the cube with **W**, **A**, **S** and **D**. It spins like a top.
 5. Press **Esc**. Save everything: **File → Save All** ![Save All icon: a stack of floppy disks](../../assets/unreal/icon-file-save-all.png) (Shortcut: Ctrl+Shift+S).
 
