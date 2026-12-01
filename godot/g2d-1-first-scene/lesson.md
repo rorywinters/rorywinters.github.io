@@ -110,6 +110,9 @@ More logos | Ctrl+D duplicate × 3 | Modulate colours · Rotation 45°
 1. Click **2D** ![2D button](../../assets/godot/icon-main-2d.png) in the main screen buttons (top middle). The viewport shows a flat grid.
 2. Find the **Scene** dock (top-left), the **FileSystem** dock (bottom-left) and the **Inspector** (right side).
 3. In the FileSystem dock, find **icon.svg**. It's the Godot logo, and every new project has it.
+
+@figure ../../assets/godot/filesystem-icon-svg.png The FileSystem dock (bottom-left): res:// is your project folder, and icon.svg is inside it.
+
 4. Scroll in the viewport to zoom, and middle-drag to move around. A faint **purple-blue rectangle** shows the edges of the game window. Your scene should fit inside it.
 
 - [ ] You can find the Scene, FileSystem and Inspector docks
