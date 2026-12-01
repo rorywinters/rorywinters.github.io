@@ -1,5 +1,19 @@
 [
   {
+    "id": "unreal-blueprint-basics-1-5",
+    "date": "Dec 1",
+    "title": "NEW: Unreal Blueprint Basics 1–5 (Lessons 6–10)",
+    "url": "/unreal/bp-1-hello-world/",
+    "note": "Five very basic Blueprint lessons in the Third Person project: 1 Hello, World (Level Blueprint, Print String) · 2 Spinning cube (Actor Blueprint, Event Tick) · 3 Spin Speed variable (Instance Editable) · 4 Press F to hop (key event, reference, offset) · 5 Collect the coins (overlap, Destroy Actor). Old Lessons 6–10 are now 11–15."
+  },
+  {
+    "id": "unreal-hills-selection-mode",
+    "date": "Dec 1",
+    "title": "Rolling Hills: Selection Mode menu names + your screenshot",
+    "url": "/unreal/lesson-01-rolling-hills-grass/#part2",
+    "note": "Step 2A now says Selection Mode ▾ → Landscape (Shift+2) with your menu screenshot; 4C goes back with Landscape Mode ▾ → Selection (Shift+1)."
+  },
+  {
     "id": "mlab-area-volume-v15",
     "date": "Dec 1",
     "title": "Math: Distance / Area / Volume + Surface area of cubes and boxes (V15)",

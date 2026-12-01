@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 630 130" width="630" height="130" font-family="Segoe UI, Roboto, Arial, sans-serif">
+<defs><pattern id="g" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="#2a2a2a" stroke-width="1"/></pattern><pattern id="G" width="128" height="128" patternUnits="userSpaceOnUse"><rect width="128" height="128" fill="url(#g)"/><path d="M128 0H0V128" fill="none" stroke="#111" stroke-width="2"/></pattern></defs>
+<rect width="630" height="130" fill="#262626"/><rect width="630" height="130" fill="url(#G)"/>
+<path d="M220,77 C280,77 240,77 300,77" fill="none" stroke="#ffffff" stroke-width="3"/>
+<defs><linearGradient id="hbp" x1="0" x2="1"><stop offset="0" stop-color="#8c1515"/><stop offset="1" stop-color="#3a0707"/></linearGradient></defs>
+<rect x="20" y="30" width="200" height="70" rx="8" fill="#141414" fill-opacity=".95" stroke="#000" stroke-width="2"/>
+<path d="M21,64 V38 a7,7 0 0 1 7,-7 H212 a7,7 0 0 1 7,7 V64 Z" fill="url(#hbp)"/>
+<text x="32" y="53" font-size="15" fill="#fff" opacity=".9">◆</text><text x="52" y="53" font-size="15" font-weight="700" fill="#fff">Event BeginPlay</text>
+<polygon points="199,70 207,70 213,77 207,84 199,84" fill="#ffffff" stroke="#ffffff" stroke-width="1.8"/>
+<defs><linearGradient id="hps" x1="0" x2="1"><stop offset="0" stop-color="#235a8f"/><stop offset="1" stop-color="#0f2a45"/></linearGradient></defs>
+<rect x="300" y="30" width="300" height="96" rx="8" fill="#141414" fill-opacity=".95" stroke="#000" stroke-width="2"/>
+<path d="M301,64 V38 a7,7 0 0 1 7,-7 H592 a7,7 0 0 1 7,7 V64 Z" fill="url(#hps)"/>
+<text x="312" y="53" font-size="15" fill="#fff" opacity=".9">ƒ</text><text x="332" y="53" font-size="15" font-weight="700" fill="#fff">Print String</text>
+<polygon points="307,70 315,70 321,77 315,84 307,84" fill="#ffffff" stroke="#ffffff" stroke-width="1.8"/>
+<circle cx="314" cy="103" r="6" fill="none" stroke="#fc1ec9" stroke-width="2"/>
+<text x="326" y="108" font-size="13" fill="#dcdcdc">In String</text>
+<rect x="406.4" y="92" width="118" height="22" rx="3" fill="#0d0d0d" stroke="#f5b301" stroke-width="2"/><text x="413.4" y="108" font-size="13" fill="#ffffff" font-weight="700">Hello, World!</text>
+<polygon points="579,70 587,70 593,77 587,84 579,84" fill="none" stroke="#ffffff" stroke-width="1.8"/>
+<text x="450.0" y="122" font-size="12" fill="#8a8a8a" text-anchor="middle">▾</text>
+</svg>

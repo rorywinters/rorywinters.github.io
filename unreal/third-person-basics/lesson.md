@@ -17,10 +17,10 @@ This lesson has no amber or red settings.
 | Where things are in Unreal | Location on screen |
 | --- | --- |
 | **Viewport** | The big middle area showing the level |
-| **Tool buttons** (Select, Move, Rotate, Scale) | Top-left of the viewport toolbar |
-| **Snapping buttons** | Top-right of the viewport toolbar |
-| **Viewpoint menu** (Perspective) and **View Mode** (Lit) | Top-left of the viewport, beside the tool buttons |
-| **Outliner** | Top-right panel (list of everything in the level) |
+| **Tool buttons**: Select ![Select: a white arrow](../../assets/unreal/icon-vp-select.png), Move ![Move: four blue arrows](../../assets/unreal/icon-vp-move.png), Rotate ![Rotate: a circular arrow](../../assets/unreal/icon-vp-rotate.png), Scale ![Scale: a square with a small filled corner](../../assets/unreal/icon-vp-scale.png) | Top-left of the viewport toolbar |
+| **Snapping buttons**: grid ![Grid snap: a blue grid with the number 10](../../assets/unreal/icon-vp-grid-snap.png) and rotation ![Rotation snap: a blue circular arrow with 10°](../../assets/unreal/icon-vp-rotate-snap.png) | Right of the tool buttons on the viewport toolbar |
+| **Viewpoint menu** ![Perspective drop-down: a movie camera](../../assets/unreal/icon-vp-perspective.png) and **View Mode** ![Lit drop-down: a shaded ball](../../assets/unreal/icon-vp-lit.png) | Right half of the viewport toolbar |
+| **Outliner** ![Outliner icon: three lines like a list](../../assets/unreal/icon-window-outliner.png) | Top-right panel (list of everything in the level) |
 | **Details** panel | Right side, under the Outliner. If it's missing: **Window → Details**. |
 | **Content Drawer** | Bottom-left corner button |
 | **Play** (green ▶) | Main toolbar, top middle |

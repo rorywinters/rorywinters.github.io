@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 260" width="660" height="260" font-family="Segoe UI, Roboto, Arial, sans-serif">
+<defs><pattern id="g" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="#2a2a2a" stroke-width="1"/></pattern><pattern id="G" width="128" height="128" patternUnits="userSpaceOnUse"><rect width="128" height="128" fill="url(#g)"/><path d="M128 0H0V128" fill="none" stroke="#111" stroke-width="2"/></pattern></defs>
+<rect width="660" height="260" fill="#262626"/><rect width="660" height="260" fill="url(#G)"/>
+<path d="M220,77 C280,77 240,77 300,77" fill="none" stroke="#ffffff" stroke-width="3"/>
+<defs><linearGradient id="hbp" x1="0" x2="1"><stop offset="0" stop-color="#8c1515"/><stop offset="1" stop-color="#3a0707"/></linearGradient></defs>
+<rect x="20" y="30" width="200" height="70" rx="8" fill="#141414" fill-opacity=".95" stroke="#000" stroke-width="2"/>
+<path d="M21,64 V38 a7,7 0 0 1 7,-7 H212 a7,7 0 0 1 7,7 V64 Z" fill="url(#hbp)"/>
+<text x="32" y="53" font-size="15" fill="#fff" opacity=".9">◆</text><text x="52" y="53" font-size="15" font-weight="700" fill="#fff">Event BeginPlay</text>
+<polygon points="199,70 207,70 213,77 207,84 199,84" fill="#ffffff" stroke="#ffffff" stroke-width="1.8"/>
+<defs><linearGradient id="hps" x1="0" x2="1"><stop offset="0" stop-color="#235a8f"/><stop offset="1" stop-color="#0f2a45"/></linearGradient></defs>
+<rect x="300" y="30" width="330" height="226" rx="8" fill="#141414" fill-opacity=".95" stroke="#000" stroke-width="2"/>
+<path d="M301,64 V38 a7,7 0 0 1 7,-7 H622 a7,7 0 0 1 7,7 V64 Z" fill="url(#hps)"/>
+<text x="312" y="53" font-size="15" fill="#fff" opacity=".9">ƒ</text><text x="332" y="53" font-size="15" font-weight="700" fill="#fff">Print String</text>
+<polygon points="307,70 315,70 321,77 315,84 307,84" fill="#ffffff" stroke="#ffffff" stroke-width="1.8"/>
+<circle cx="314" cy="103" r="6" fill="none" stroke="#fc1ec9" stroke-width="2"/>
+<text x="326" y="108" font-size="13" fill="#dcdcdc">In String</text>
+<rect x="406.4" y="92" width="118" height="22" rx="3" fill="#0d0d0d" stroke="#f5b301" stroke-width="2"/><text x="413.4" y="108" font-size="13" fill="#ffffff" font-weight="700">Hello, World!</text>
+<circle cx="314" cy="129" r="6" fill="none" stroke="#c40000" stroke-width="2"/>
+<text x="326" y="134" font-size="13" fill="#dcdcdc">Print to Screen</text>
+<rect x="452.0" y="121" width="16" height="16" rx="3" fill="#0d0d0d" stroke="#5a5a5a"/><path d="M455.0,129 l4,4 l6,-8" stroke="#fff" stroke-width="2" fill="none"/>
+<circle cx="314" cy="155" r="6" fill="none" stroke="#c40000" stroke-width="2"/>
+<text x="326" y="160" font-size="13" fill="#dcdcdc">Print to Log</text>
+<rect x="429.2" y="147" width="16" height="16" rx="3" fill="#0d0d0d" stroke="#5a5a5a"/><path d="M432.2,155 l4,4 l6,-8" stroke="#fff" stroke-width="2" fill="none"/>
+<circle cx="314" cy="181" r="6" fill="none" stroke="#2f6fb5" stroke-width="2"/>
+<text x="326" y="186" font-size="13" fill="#dcdcdc">Text Color</text>
+<rect x="414.0" y="173" width="40" height="16" rx="2" fill="#ffd400" stroke="#5a5a5a"/>
+<circle cx="314" cy="207" r="6" fill="none" stroke="#9cff5a" stroke-width="2"/>
+<text x="326" y="212" font-size="13" fill="#dcdcdc">Duration</text>
+<rect x="398.8" y="196" width="38" height="22" rx="3" fill="#0d0d0d" stroke="#f5b301" stroke-width="2"/><text x="405.8" y="212" font-size="13" fill="#ffffff" font-weight="700">5.0</text>
+<circle cx="314" cy="233" r="6" fill="none" stroke="#fc1ec9" stroke-width="2"/>
+<text x="326" y="238" font-size="13" fill="#dcdcdc">Key</text>
+<rect x="360.8" y="222" width="46" height="22" rx="3" fill="#0d0d0d" stroke="#4a4a4a" stroke-width="1"/><text x="367.8" y="238" font-size="13" fill="#a8a8a8" font-weight="400">None</text>
+<polygon points="609,70 617,70 623,77 617,84 609,84" fill="none" stroke="#ffffff" stroke-width="1.8"/>
+</svg>

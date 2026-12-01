@@ -10,7 +10,7 @@ You sculpt a landscape of rolling hills and cover it with 3D grass that appears 
 
 | Where things are in Unreal | Location on screen |
 | --- | --- |
-| **Modes** drop-down (Select, Landscape) | Main toolbar, top left |
+| **Selection Mode ▾** drop-down: **Selection** ![Selection icon: a grey box with a mouse pointer](../../assets/unreal/icon-selection-mode.png) and **Landscape** ![Landscape icon: two grey mountain peaks](../../assets/unreal/icon-landscape-mode.png) | Main toolbar, top left (it shows the name of the mode you are in) |
 | **Landscape** tool tabs (Manage, Sculpt) and brush settings | Left side panel, once Landscape mode is on |
 | **Details** panel | Right side of the window |
 | **Outliner** | Top-right panel |
@@ -29,7 +29,7 @@ The red setting is **Grass Density** in Part 4. Use **50** while you work if the
 Part 1 · Set up the project
 1 · Project | Games → Third Person · Blueprint · GrassHills | New Level → Basic · delete Floor · Hills_Level
 Part 2 · Sculpt the hills
-2A · Landscape | Modes → Landscape · Manage → Create
+2A · Landscape | Selection Mode ▾ → Landscape (Shift+2) · Manage → Create
 2B · Sculpt | Brush 8192 · Strength 0.29 | Shift-drag lowers
 2C · Smooth | Brush 2048 · Strength 0.29
 Part 3 · Grass in Blender
@@ -40,7 +40,7 @@ Part 3 · Grass in Blender
 Part 4 · Spread the grass
 4A · Grass type | GT_Grass · SM_Grass | Density 100 (red, work 50) · Cull 3000–6000
 4B · Ground material | M_Ground dark green | Landscape Grass Output ← Constant 1
-4C · Apply | Select mode · landscape | Landscape Material M_Ground
+4C · Apply | Landscape Mode ▾ → Selection (Shift+1) · click landscape | Landscape Material M_Ground
 Part 5 · Test
 5 · Walk | PlayerStart over a hill · End | Play · WASD
 ```
@@ -72,7 +72,9 @@ Use a large brush and low strength. Rolling hills have long, gentle slopes with 
 
 ### 2A · Create the landscape
 
-1. Open the **Modes** drop-down (main toolbar, top left) and select **Landscape**. The landscape tools open in the left side panel.
+@figure selection-mode-menu.png The Selection Mode drop-down, open. Landscape is the second choice.
+
+1. Click the **Selection Mode ▾** drop-down (main toolbar, top left) and choose **Landscape** ![Landscape icon: two grey mountain peaks](../../assets/unreal/icon-landscape-mode.png). (Shortcut: Shift+2) The landscape tools open in the left side panel, and the drop-down now reads **Landscape Mode**.
 2. On the **Manage** tab (left side panel), leave the default settings and click **Create**. A large flat grid appears.
 
 ### 2B · Sculpt the hills
@@ -210,7 +212,7 @@ A **Landscape Grass Type** tells Unreal which mesh to use. The landscape materia
 
 ### 4C · Apply the material
 
-1. Change the **Modes** drop-down (top left) back to **Select**.
+1. Click the mode drop-down (top left, now reading **Landscape Mode ▾**) and choose **Selection** ![Selection icon: a grey box with a mouse pointer](../../assets/unreal/icon-selection-mode.png). (Shortcut: Shift+1) The left side panel with the landscape tools closes.
 2. Click the landscape. In the **Details** panel (right side), find **Landscape Material**.
 3. Set it to **M_Ground**. The grass may take a moment to appear while Unreal compiles shaders.
 

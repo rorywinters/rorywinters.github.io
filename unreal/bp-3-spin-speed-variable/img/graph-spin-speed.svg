@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 290" width="780" height="290" font-family="Segoe UI, Roboto, Arial, sans-serif">
+<defs><pattern id="g" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="#2a2a2a" stroke-width="1"/></pattern><pattern id="G" width="128" height="128" patternUnits="userSpaceOnUse"><rect width="128" height="128" fill="url(#g)"/><path d="M128 0H0V128" fill="none" stroke="#111" stroke-width="2"/></pattern></defs>
+<rect width="780" height="290" fill="#262626"/><rect width="780" height="290" fill="url(#G)"/>
+<path d="M240,77 C300,77 270,93 330,93" fill="none" stroke="#ffffff" stroke-width="3"/>
+<path d="M260,232 C320,232 270,197 330,197" fill="none" stroke="#9cff5a" stroke-width="2.6"/>
+<defs><linearGradient id="htk" x1="0" x2="1"><stop offset="0" stop-color="#8c1515"/><stop offset="1" stop-color="#3a0707"/></linearGradient></defs>
+<rect x="20" y="30" width="220" height="96" rx="8" fill="#141414" fill-opacity=".95" stroke="#000" stroke-width="2"/>
+<path d="M21,64 V38 a7,7 0 0 1 7,-7 H232 a7,7 0 0 1 7,7 V64 Z" fill="url(#htk)"/>
+<text x="32" y="53" font-size="15" fill="#fff" opacity=".9">◆</text><text x="52" y="53" font-size="15" font-weight="700" fill="#fff">Event Tick</text>
+<polygon points="219,70 227,70 233,77 227,84 219,84" fill="#ffffff" stroke="#ffffff" stroke-width="1.8"/>
+<circle cx="226" cy="103" r="6" fill="none" stroke="#9cff5a" stroke-width="2"/>
+<text x="214" y="108" font-size="13" fill="#dcdcdc" text-anchor="end">Delta Seconds</text>
+<defs><linearGradient id="har" x1="0" x2="1"><stop offset="0" stop-color="#235a8f"/><stop offset="1" stop-color="#0f2a45"/></linearGradient></defs>
+<rect x="330" y="30" width="420" height="242" rx="8" fill="#141414" fill-opacity=".95" stroke="#000" stroke-width="2"/>
+<path d="M331,64 V38 a7,7 0 0 1 7,-7 H742 a7,7 0 0 1 7,7 V64 Z" fill="url(#har)"/>
+<text x="342" y="53" font-size="15" fill="#fff" opacity=".9">ƒ</text><text x="362" y="53" font-size="15" font-weight="700" fill="#fff">Add Actor Local Rotation</text>
+<text x="362" y="76" font-size="11.5" fill="#9a9a9a" font-style="italic">Target is Actor</text>
+<polygon points="337,86 345,86 351,93 345,100 337,100" fill="#ffffff" stroke="#ffffff" stroke-width="1.8"/>
+<circle cx="344" cy="119" r="6" fill="none" stroke="#00a8f4" stroke-width="2"/>
+<text x="356" y="124" font-size="13" fill="#dcdcdc">Target</text>
+<rect x="413.6" y="108" width="46" height="22" rx="3" fill="#0d0d0d" stroke="#4a4a4a" stroke-width="1"/><text x="420.6" y="124" font-size="13" fill="#a8a8a8" font-weight="400">self</text>
+<circle cx="344" cy="145" r="6" fill="none" stroke="#9cff5a" stroke-width="2"/>
+<text x="356" y="150" font-size="13" fill="#dcdcdc">Delta Rotation X (Roll)</text>
+<rect x="542.8" y="134" width="38" height="22" rx="3" fill="#0d0d0d" stroke="#4a4a4a" stroke-width="1"/><text x="549.8" y="150" font-size="13" fill="#a8a8a8" font-weight="400">0.0</text>
+<circle cx="344" cy="171" r="6" fill="none" stroke="#9cff5a" stroke-width="2"/>
+<text x="356" y="176" font-size="13" fill="#dcdcdc">Delta Rotation Y (Pitch)</text>
+<rect x="550.4" y="160" width="38" height="22" rx="3" fill="#0d0d0d" stroke="#4a4a4a" stroke-width="1"/><text x="557.4" y="176" font-size="13" fill="#a8a8a8" font-weight="400">0.0</text>
+<circle cx="344" cy="197" r="6" fill="#9cff5a" stroke="#9cff5a" stroke-width="2"/>
+<text x="356" y="202" font-size="13" fill="#dcdcdc">Delta Rotation Z (Yaw)</text>
+<circle cx="344" cy="223" r="6" fill="none" stroke="#c40000" stroke-width="2"/>
+<text x="356" y="228" font-size="13" fill="#dcdcdc">Sweep</text>
+<rect x="406.0" y="215" width="16" height="16" rx="3" fill="#0d0d0d" stroke="#5a5a5a"/>
+<circle cx="344" cy="249" r="6" fill="none" stroke="#c40000" stroke-width="2"/>
+<text x="356" y="254" font-size="13" fill="#dcdcdc">Teleport</text>
+<rect x="428.8" y="241" width="16" height="16" rx="3" fill="#0d0d0d" stroke="#5a5a5a"/>
+<polygon points="729,86 737,86 743,93 737,100 729,100" fill="none" stroke="#ffffff" stroke-width="1.8"/>
+<circle cx="736" cy="119" r="6" fill="none" stroke="#2f6fb5" stroke-width="2"/>
+<text x="724" y="124" font-size="13" fill="#dcdcdc" text-anchor="end">Sweep Hit Result</text>
+<rect x="110" y="215" width="150" height="34" rx="17" fill="#141414" fill-opacity=".95" stroke="#000" stroke-width="2"/><rect x="112" y="217" width="146" height="14" rx="7" fill="#9cff5a" fill-opacity=".18"/><text x="126" y="237" font-size="14" font-weight="700" fill="#fff">Spin Speed</text><circle cx="246" cy="232" r="6" fill="#9cff5a" stroke="#9cff5a" stroke-width="2"/>
+</svg>
