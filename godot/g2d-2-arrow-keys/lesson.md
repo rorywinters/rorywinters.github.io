@@ -124,6 +124,8 @@ func _process(delta):
 2. Close the game window. Change `300` to `600`, save (**File → Save**) and run again. It moves twice as fast.
 3. Try `150`. It moves at half the speed.
 
+@figure+ game-arrow-keys.png Your game: the arrow keys slide the logo up, down, left and right. Press two keys at once to go on a diagonal.
+
 - [ ] The arrow keys move the logo in the game window
 - [ ] Changing `speed` changes how fast it moves
 
