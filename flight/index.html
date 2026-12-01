@@ -224,6 +224,14 @@
   <label>Sound <select id="sSound"><option value="on">On</option><option value="off">Off</option></select></label>
   <div id="tiltSet" class="tiltSet"><b>Tilt to fly (phones)</b><div id="tiltBox"></div></div>
   <div><button id="vibBtn" type="button">VIBRATION</button></div>
+  <div class="tiltSet"><b>Game controller (USB or Bluetooth)</b>
+  <label>Type <select id="sPad"><option value="auto">Auto (recognise it)</option><option value="standard">Xbox / PlayStation / gamepad</option><option value="stick">Flight stick or yoke</option></select></label>
+  <label>Pitch <select id="sPadInv"><option value="normal">Normal (pull back = nose up)</option><option value="inverted">Inverted</option></select></label>
+  <label>Flight stick rudder <select id="sPadRud"><option value="auto">Auto (twist)</option><option value="-1">None</option><option value="0">axis 0</option><option value="1">axis 1</option><option value="2">axis 2</option><option value="3">axis 3</option><option value="4">axis 4</option><option value="5">axis 5</option><option value="6">axis 6</option><option value="7">axis 7</option></select></label>
+  <label>Flight stick throttle <select id="sPadThr"><option value="auto">Auto (slider)</option><option value="-1">None (use the arrow keys)</option><option value="0">axis 0</option><option value="1">axis 1</option><option value="2">axis 2</option><option value="3">axis 3</option><option value="4">axis 4</option><option value="5">axis 5</option><option value="6">axis 6</option><option value="7">axis 7</option></select></label>
+  <div id="padTest" style="font-size:12px;line-height:1.5;background:rgba(0,0,0,.3);border-radius:8px;padding:6px 8px">No controller yet. Plug it in (or pair it by Bluetooth), then press any button on it. Move the sticks and press buttons here to test them.</div>
+  <div style="font-size:12px;color:#cfe0f4"><b>Xbox / PlayStation:</b> left stick = stick · LT / RT = rudder · right stick up / down = throttle, left / right = look · B = brakes · A = start engine · X = landing light · Y = view · LB / RB = trim nose down / up · D-pad up / down = flaps up / down · D-pad left = seatbelt · Start = pause · Back = mistakes.<br><b>Flight stick:</b> stick = roll and pitch · twist = rudder · slider = throttle · trigger = brakes · buttons 2 to 6 = start engine, flaps down, flaps up, view, landing light.</div>
+  </div>
   <label>Controls on screen <select id="sTouch"><option value="auto">Auto (phones and tablets)</option><option value="on">Always</option><option value="off">Never</option></select></label>
   <div class="fun">The flying car is just for fun. There are no rules for flying cars, so it follows the air rules too.</div>
   <div class="help" id="setHelp"></div>
@@ -231,8 +239,8 @@
 
 <script src="/assets/tilt.js?v=1"></script>
 <script src="/assets/haptics.js?v=1"></script>
-<script type="module" src="sim.js?v=5"></script>
-<script>window.RR_BUILD = window.SKY_BUILD = '20261130-f5';</script>
+<script type="module" src="sim.js?v=6"></script>
+<script>window.RR_BUILD = window.SKY_BUILD = '20261130-f6';</script>
 <script src="buildcheck.js?v=1"></script>
 <script src="/assets/tester.js?v=4"></script>
 <script src="/assets/newversion.js" defer></script>

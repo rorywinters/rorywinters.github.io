@@ -29,7 +29,7 @@ const fmt = (v, n = 0) => (Number.isFinite(v) ? v.toFixed(n) : '--');
 const RW = W.RWY;
 
 // ---------- settings (saved in this browser; ?wind=x10 etc. override) ----------
-const SET = Object.assign({ diff: 'learner', mode: 'practice', wind: 'calm', xside: 'right', cloud: 'none', vis: 'clear', rain: 'off', wiper: 'off', skin: 'cessna', sound: 'on', touch: 'auto', autotrim: 'on' },
+const SET = Object.assign({ diff: 'learner', mode: 'practice', wind: 'calm', xside: 'right', cloud: 'none', vis: 'clear', rain: 'off', wiper: 'off', skin: 'cessna', sound: 'on', touch: 'auto', autotrim: 'on', pad: 'auto', padinv: 'normal', padrud: 'auto', padthr: 'auto' },
   (() => { try { return JSON.parse(localStorage.getItem('sky-settings') || '{}'); } catch (e) { return {}; } })());
 for (const k of Object.keys(SET)) if (Q.get(k)) SET[k] = Q.get(k);
 const saveSet = () => { try { localStorage.setItem('sky-settings', JSON.stringify(SET)); } catch (e) { } };
@@ -657,6 +657,70 @@ function checkCtl() {
   renderChecklist();
 }
 // the control mixing (Rory's scheme)
+// ---------- game controller (USB or Bluetooth) ----------
+// Rory: "if you plug a normal USB game controller into your computer, it will take over a lot of controls"
+// + "a settings thing so you can configure it for what type of control, but it would probably self-recognize".
+// Uses the browser Gamepad API (Chrome / Edge / Firefox on computers, Chrome on Android, Safari on iPhone).
+// Type: auto-detected. Xbox / PlayStation / most others report the 'standard' layout; a flight stick
+// (joystick or yoke) does not. SETTINGS > Controller can force the type, flip the pitch and pick the stick's axes.
+// Standard layout:  left stick = stick (roll + pitch)   triggers = rudder (LT left, RT right)
+//   right stick up / down = throttle, left / right = look     B = brakes
+//   A = start engine (also START on the first card)   X = landing light   Y = view
+//   LB / RB = trim nose down / nose up   D-pad up / down = flaps up / down   D-pad left = seatbelt
+//   Back / Select = mistakes   Start / Options = pause
+// Flight stick: X axis = roll, Y axis = pitch, twist = rudder, slider = throttle, trigger = brakes,
+//   buttons 2-6 = start engine, flaps down, flaps up, view, landing light (Settings shows each one live).
+const PAD = { on: false, id: '', kind: '', prev: [], tE: 0, tA: 0, tR: 0, thr: null, brake: 0, look: 0, trimT: 0, active: false };
+const DZ = (v, z = 0.12) => Math.abs(v) < z ? 0 : (v - Math.sign(v) * z) / (1 - z);
+function padKind(gp) {
+  if (SET.pad === 'standard' || SET.pad === 'stick') return SET.pad;
+  if (gp.mapping === 'standard') return 'standard';
+  return /stick|joy|yoke|flight|hotas|extreme 3d|t\.16000|x52|x56|saitek|thrustmaster/i.test(gp.id) ? 'stick' : 'standard';
+}
+function padName(id) { const n = id.replace(/\(.*?\)/g, '').replace(/\s+/g, ' ').trim(); return /xbox|xinput/i.test(id) ? 'Xbox controller' : /054c|dualshock|dualsense|playstation|wireless controller/i.test(id) ? 'PlayStation controller' : (n || 'Game controller'); }
+function getPad() { const ps = navigator.getGamepads ? navigator.getGamepads() : []; for (const g of ps) if (g && g.connected) return g; return null; }
+addEventListener('gamepadconnected', (e) => { PAD.on = true; PAD.id = e.gamepad.id; say('Controller connected: ' + padName(e.gamepad.id) + (padKind(e.gamepad) === 'stick' ? ' (flight stick)' : ''), 3); });
+addEventListener('gamepaddisconnected', () => { PAD.on = !!getPad(); PAD.active = false; say('Controller disconnected. Keyboard and screen controls are back.', 3); });
+function padPoll(dt) {        // called every frame (even when paused), so Start can un-pause
+  const gp = getPad(); PAD.on = !!gp; if (!gp) { PAD.active = false; return; }
+  PAD.id = gp.id; const kind = PAD.kind = padKind(gp), ax = gp.axes || [], b = gp.buttons || [];
+  const val = (i) => b[i] ? (typeof b[i] === 'object' ? (b[i].value || (b[i].pressed ? 1 : 0)) : b[i]) : 0;
+  const down = (i) => val(i) > 0.5;
+  const inv = SET.padinv === 'inverted' ? -1 : 1;
+  const edge = (i, fn) => { const d = down(i); if (d && !PAD.prev[i]) fn(); };
+  const act = (code) => keyAction(code, false);
+  const card = !$('startCard').hidden;
+  if (kind === 'standard') {
+    PAD.tA = DZ(ax[0] || 0); PAD.tE = inv * DZ(ax[1] || 0);          // stick back (down on the thumbstick) = nose up
+    const lt = val(6), rt = val(7); PAD.tR = rt - lt;
+    const ry = DZ(ax[3] || 0); PAD.thr = ry ? -ry : null;               // push the right stick up = more power
+    PAD.look = DZ(ax[2] || 0, 0.3); PAD.brake = down(1) ? 1 : 0;
+    if (card) { edge(0, () => $('goBtn').click()); edge(9, () => $('goBtn').click()); }
+    else {
+      edge(0, () => act('Enter')); edge(2, () => act('KeyL')); edge(3, () => act('KeyV'));
+      edge(12, () => act('KeyR')); edge(13, () => act('KeyF')); edge(14, () => act('KeyK'));
+      edge(8, () => act('KeyM')); edge(9, () => act('KeyP'));
+      if (down(4) || down(5)) { PAD.trimT -= dt; if (PAD.trimT <= 0) { act(down(4) ? 'KeyQ' : 'KeyE'); PAD.trimT = 0.12; } } else PAD.trimT = 0;
+    }
+    PAD.active = !!(PAD.tA || PAD.tE || PAD.tR || PAD.thr !== null || b.some(x => x && x.pressed));
+  } else {
+    const ri = SET.padrud === 'auto' ? (ax.length > 5 ? 5 : 2) : +SET.padrud, ti = SET.padthr === 'auto' ? (ax.length > 6 ? 6 : 3) : +SET.padthr;
+    PAD.tA = DZ(ax[0] || 0, 0.06); PAD.tE = inv * DZ(ax[1] || 0, 0.06); PAD.tR = ri >= 0 && ri < ax.length ? DZ(ax[ri] || 0, 0.15) : 0;
+    PAD.thr = ti >= 0 && ti < ax.length ? clamp((1 - (ax[ti] || 0)) / 2, 0, 1) : null;   // slider forward = full power
+    PAD.look = 0; PAD.brake = down(0) ? 1 : 0;
+    if (card) edge(1, () => $('goBtn').click());
+    else { edge(1, () => act('Enter')); edge(2, () => act('KeyF')); edge(3, () => act('KeyR')); edge(4, () => act('KeyV')); edge(5, () => act('KeyL')); }
+    PAD.active = true;
+  }
+  PAD.prev = b.map((x, i) => down(i));
+  if (!$('setPanel').hidden) padTestView(gp);
+}
+function padTestView(gp) {
+  const el = $('padTest'); if (!el) return;
+  const ax = (gp.axes || []).map((v, i) => `<span>axis ${i}: <b>${(+v).toFixed(2)}</b></span>`).join(' ');
+  const bt = (gp.buttons || []).map((x, i) => x && x.pressed ? i : null).filter(x => x !== null);
+  el.innerHTML = `<b>${padName(gp.id)}</b> · ${PAD.kind === 'stick' ? 'flight stick' : 'standard layout (Xbox / PlayStation)'}${gp.mapping === 'standard' ? '' : ' · not a standard layout'}<br>Stick: roll <b>${PAD.tA.toFixed(2)}</b>, pitch <b>${PAD.tE.toFixed(2)}</b>, rudder <b>${PAD.tR.toFixed(2)}</b>, throttle <b>${PAD.thr === null ? '--' : Math.round(PAD.thr * 100) + '%'}</b><br>Buttons pressed: <b>${bt.length ? bt.join(', ') : 'none'}</b><br><small>${ax}</small>`;
+}
 function readControls(dt) {
   const k = (x) => keys.has(x);
   const A = k('KeyA'), D = k('KeyD'), Wk = k('KeyW'), Sk = k('KeyS'), shift = k('ShiftLeft') || k('ShiftRight');
@@ -672,14 +736,16 @@ function readControls(dt) {
     if (touch.x || touch.y) { tA = touch.x; tE = touch.y; tR = touch.x * 0.32; }
     if (touch.rudL || touch.rudR) tR = (touch.rudR ? 1 : 0) - (touch.rudL ? 1 : 0);
   }
+  if (PAD.active && (PAD.tA || PAD.tE || PAD.tR)) { tA = PAD.tA; tE = PAD.tE; tR = PAD.tR || PAD.tA * 0.32; }   // the controller takes over the stick and pedals
   const ramp = (cur, tgt, kb) => { const r = tgt === 0 ? 4 : kb; return cur + clamp(tgt - cur, -r * dt, r * dt); };
-  const kb = (touch.on && (touch.x || touch.y)) || tl ? 12 : 2.4;   // tilt and the pad follow the hand quickly
+  const kb = (touch.on && (touch.x || touch.y)) || tl || PAD.active ? 12 : 2.4;   // tilt and the pad follow the hand quickly
   ctl.elev = ramp(ctl.elev, tE, kb); ctl.ail = ramp(ctl.ail, tA, kb); ctl.rud = ramp(ctl.rud, tR, touch.rudL || touch.rudR ? 6 : kb);
   if (k('ArrowUp')) ctl.thr = clamp(ctl.thr + 0.5 * dt, 0, 1);
   if (k('ArrowDown')) ctl.thr = clamp(ctl.thr - 0.5 * dt, 0, 1);
-  ctl.brake = k('Space') || touch.brake ? 1 : 0;
+  if (PAD.active && PAD.thr !== null) ctl.thr = PAD.kind === 'stick' ? PAD.thr : clamp(ctl.thr + 0.6 * PAD.thr * dt, 0, 1);
+  ctl.brake = k('Space') || touch.brake || PAD.brake ? 1 : 0;
   if (S.park) { if (ctl.engine && ctl.thr > 0.12) { S.park = false; say('Parking brake off.'); } else ctl.brake = 1; }
-  look.key = (k('KeyZ') ? -1 : 0) + (k('KeyC') ? 1 : 0) + touch.look;
+  look.key = (k('KeyZ') ? -1 : 0) + (k('KeyC') ? 1 : 0) + touch.look + (PAD.active ? PAD.look : 0);
 }
 
 // ---------- tilt to fly (phones) and haptics ----------
@@ -975,7 +1041,7 @@ function openSettings() { $('setPanel').hidden = false; $('setBtn').classList.ad
 function closeSettings() { $('setPanel').hidden = true; $('setBtn').classList.remove('on'); S.paused = !!S.wasPaused; }
 function openList() { fillList($('mlistOl')); $('mlistSum').textContent = `${MISTAKES.length} mistake${MISTAKES.length === 1 ? '' : 's'} so far · Points: ${MISTAKES.length ? '−' + MISTAKES.length : 0}`; $('mlistCard').hidden = false; }
 function setupUI() {
-  for (const [id, k] of [['sDiff', 'diff'], ['sMode', 'mode'], ['sWind', 'wind'], ['sXside', 'xside'], ['sCloud', 'cloud'], ['sVis', 'vis'], ['sRain', 'rain'], ['sWiper', 'wiper'], ['sSkin', 'skin'], ['sSound', 'sound'], ['sTouch', 'touch'], ['sAutoTrim', 'autotrim']]) {
+  for (const [id, k] of [['sDiff', 'diff'], ['sMode', 'mode'], ['sWind', 'wind'], ['sXside', 'xside'], ['sCloud', 'cloud'], ['sVis', 'vis'], ['sRain', 'rain'], ['sWiper', 'wiper'], ['sSkin', 'skin'], ['sSound', 'sound'], ['sTouch', 'touch'], ['sAutoTrim', 'autotrim'], ['sPad', 'pad'], ['sPadInv', 'padinv'], ['sPadRud', 'padrud'], ['sPadThr', 'padthr']]) {
     const el = $(id); el.value = SET[k];
     el.onchange = () => {
       SET[k] = el.value; saveSet();
@@ -1072,7 +1138,7 @@ function render(dt) {
 }
 function frame(now) {
   const dt = Math.min(0.1, (now - last) / 1000); last = now;
-  simStep(dt); render(dt);
+  padPoll(dt); simStep(dt); render(dt);
   requestAnimationFrame(frame);
 }
 
