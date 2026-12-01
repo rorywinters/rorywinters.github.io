@@ -1,5 +1,26 @@
 [
   {
+    "id": "mx-1",
+    "date": "Nov 30",
+    "title": "NEW: Motocross dirt bike (mx-20261130-1)",
+    "url": "/driving/motocross/",
+    "note": "Dirt track with berms, whoops, tabletop. Lean gauge (red zone moves out on berms), STAND/SIT (E), counter-steer sign, 8 lessons, VOCAB (B). Check: leaning feel at 20–30 km/h, whoops need standing, steady throttle over the tabletop, controller (RT throttle, left stick lean)."
+  },
+  {
+    "id": "sky-f6",
+    "date": "Nov 30",
+    "title": "Sky Ready f6 — game controller (USB or Bluetooth)",
+    "url": "/flight/?mission=takeoff",
+    "note": "Press any controller button once. Left stick = stick, LT/RT = rudder, right stick up/down = throttle, A start engine, B brakes, X light, Y view, LB/RB trim, D-pad flaps. Settings > Game controller shows a live test."
+  },
+  {
+    "id": "math-clock-v1",
+    "date": "Nov 30",
+    "title": "NEW: Math Lab Clock (Levels 1–8)",
+    "url": "/math/clock/",
+    "note": "Starts at Grade 2: o'clock, half past, quarter past/to, five minutes, to the minute, set the clock (drag hands), elapsed time, 24-hour. Check: dragging hands on the phone, hints when the hands are mixed up."
+  },
+  {
     "id": "moto-all-lessons",
     "date": "Nov 30",
     "title": "Every lesson on the motorcycle (car 43, moto-40)",
