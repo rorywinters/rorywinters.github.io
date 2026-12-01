@@ -82,15 +82,19 @@ Use a large brush and low strength. Rolling hills have long, gentle slopes with 
 
 ### 2B · Sculpt the hills
 
-| Sculpt tool (left side panel) | Value |
-| --- | --- |
-| **Brush Size** | 8192 |
-| **Tool Strength** | 0.29 |
+| Sculpt tool (left side panel) | Field | Value |
+| --- | --- | --- |
+| **Tool Settings** | Tool Strength | `0.29` |
+| **Brush Settings** | Brush Size | `8192` |
+|  | Brush Falloff | 0.5 (leave it) |
+
+@figure sculpt-settings.png The Sculpt tool's settings, in the left side panel. A curved arrow at the right of a row means it's been changed from the default; click the arrow to put it back.
 
 1. Click the **Sculpt** tab, then select the **Sculpt** tool (left side panel).
-2. Type the **Brush Size** and **Tool Strength**.
-3. Click and drag on the landscape to raise wide hills. Use short strokes and leave low ground between them.
-4. Hold **Shift** while dragging to lower an area and make a valley.
+2. Under **Tool Settings**, click in **Tool Strength**, type `0.29` and press **Enter**.
+3. Under **Brush Settings**, click in **Brush Size**, type `8192` and press **Enter**. Leave **Brush Falloff** at **0.5**. A curved arrow appears at the right of each row you changed.
+4. Click and drag on the landscape to raise wide hills. Use short strokes and leave low ground between them.
+5. Hold **Shift** while dragging to lower an area and make a valley.
 
 ### 2C · Smooth the hills
 
