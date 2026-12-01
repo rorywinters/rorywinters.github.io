@@ -79,10 +79,16 @@ More logos | Ctrl+D duplicate × 3 | Modulate colours · Rotation 45°
 | **Version Control Metadata** | leave it |
 
 1. Open **Godot**. The **Project Manager** window opens with a list of projects (empty the first time).
-2. Click **+ Create** (top-left). The **Create New Project** window opens.
+2. Click **+ Create** ![Create button: a plus sign and the word Create](../../assets/godot/icon-pm-create.png) (top-left). The **Create New Project** window opens.
 3. In **Project Name**, type `MyFirst2D`. Check that **Create Folder** is ticked, so Godot makes a folder for it.
 4. Under **Renderer**, choose **Forward+**. The school laptops have strong graphics cards, so they can use the best renderer.
 5. Click **Create** (or **Create & Edit**). The editor opens. It may take a few seconds the first time.
+
+> **Yellow warning: "The selected path is not empty"?** You already made MyFirst2D, maybe on another laptop. Your projects save to OneDrive, so they follow you to any school computer you sign in to. Don't click Create. Click **Cancel**, then click **Import** ![Import button: a folder and the word Import](../../assets/godot/icon-pm-import.png) in the Project Manager, open **OneDrive - Winnipeg School Division → Documents →** your MyFirst2D folder, and choose **project.godot**. If a box says **This folder is not empty**, click **Cancel**, never OK: OK pulls everything in that folder into your project.
+
+@figure ../../assets/godot/create-project-not-empty.png The yellow warning under Project Path means a folder with this name is already there. Cancel and use Import instead.
+
+@figure ../../assets/godot/warning-folder-not-empty.png If this box comes up, click Cancel.
 6. Next time, your project is listed in the Project Manager with its folder and the Godot version, **4.6**. Double-click it to open it.
 
 @figure project-list.png A project in the Project Manager list: its name, its folder in OneDrive Documents, and the Godot version (4.6) it was made with.
@@ -171,5 +177,6 @@ Optional. A row of coloured logos.
 | The viewport shows 3D, not a flat grid | Click **2D** in the main screen buttons. |
 | Texture box won't take the picture | Drag **icon.svg** right onto the box that says **<empty>**. |
 | The logo isn't in the game window | Check **Position** is 576, 324. Anything outside the purple-blue rectangle is off screen. |
+| "The selected path is not empty" when creating MyFirst2D | You already have it (it syncs through OneDrive). Cancel, then **Import** it from Documents. |
 | Run asks for a main scene every time | Click **Select Current**. Godot remembers it after that. |
 | Docks are in odd places | **Editor → Editor Layout → Default**. |

@@ -1,5 +1,12 @@
 [
   {
+    "id": "godot-import-note-dec1",
+    "date": "Dec 1",
+    "title": "Godot 1: 'folder not empty' → Import note, with your screenshots",
+    "url": "/godot/g2d-1-first-scene/#part1",
+    "note": "Part 1: Create and Import buttons shown as icons; a note for when MyFirst2D already exists (OneDrive sync): Cancel, then Import project.godot; never OK on the 'folder is not empty' box. Your two warning screenshots added, plus a Troubleshooting row. Lesson 2 Part 1 now shows your script editor screenshot at the checkpoint."
+  },
+  {
     "id": "unreal-grass-blender-keys-dec1",
     "date": "Dec 1",
     "title": "Rolling Hills Part 3: Face Select + Select All, bold Shortcut keys",

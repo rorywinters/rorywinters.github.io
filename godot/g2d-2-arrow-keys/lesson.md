@@ -72,6 +72,8 @@ Spin | rotation += 2 * delta | Turns while it moves
 4. The **Script** screen opens with one line: `extends Sprite2D`. A scroll icon now shows beside Sprite2D in the Scene dock.
 
 - [ ] Sprite2D has a scroll icon beside it in the Scene dock
+@figure ../../assets/godot/script-editor-extends.png The script editor after Create: Sprite2D has a scroll icon in the Scene dock, and the script shows one line, extends Sprite2D.
+
 - [ ] The script editor shows `extends Sprite2D`
 
 ## Part 2 · Type the code
