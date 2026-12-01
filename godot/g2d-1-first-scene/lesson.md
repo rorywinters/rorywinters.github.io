@@ -193,6 +193,8 @@ More logos | Ctrl+D duplicate × 3 | Modulate colours · Rotation 45°
 
 3. A game window opens with the logo in the middle. Close it, or click **Stop** ![Stop button: a square](../../assets/godot/icon-stop.png). **Shortcut: F8**
 
+@figure+ game-window.png Your game running: the MyFirst2D (DEBUG) window with the Godot logo in the middle. The toolbar along the top is Godot's game tools; you don't need it yet. Close the window with the X at the top right.
+
 - [ ] **main.tscn** is in the FileSystem dock
 - [ ] Run Project opens a window with the logo in the middle
 
