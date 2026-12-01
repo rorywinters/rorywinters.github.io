@@ -1,5 +1,12 @@
 [
   {
+    "id": "rr-cloverleaf-v1",
+    "date": "Nov 30",
+    "title": "NEW: Road Ready build 40 — Cloverleaf interchange",
+    "url": "/driving/road-ready/?course=cloverleaf",
+    "note": "Merge onto Freeway A, then a loop ramp (40 km/h, with a weave) and an outer ramp in random order, finish gantry. Freeways joined as a big figure 8 so you can go round again. Check: weave rule (entering cars yield to exiting), loop tolerance +10 Learner / +5 otherwise."
+  },
+  {
     "id": "rr-highway-v1",
     "date": "Nov 30",
     "title": "NEW: Road Ready build 38 — Multi-lane highway",

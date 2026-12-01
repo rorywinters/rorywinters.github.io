@@ -1,1 +1,1 @@
-{ "build": "20261130-39", "note": "Build 39: NEW course One-way streets (?course=oneway): ONE WAY and DO NOT ENTER signs, two-lane one-ways, left on red from one-way to one-way after a full stop, lane rules, one-way-aware GPS and traffic" }
+{ "build": "20261130-40", "note": "NEW: Cloverleaf interchange (?course=cloverleaf, SCENARIO 14): Freeway A over Freeway B, loop and outer ramps, weave lanes, 3-line GPS, overview map. (Build 39 added One-way streets.)" }

@@ -802,6 +802,7 @@ function rrRampY(z) {
 }
 // height of the town road surface at (x, z): the overpass ramp on the centre street, 0 everywhere else
 function rrY(x, z) { if (x > 3000) return crY(x, z);   // P7g: country road
+  if (x > -2000 && x < 2000 && z > -9500 && z < -5000) return clY(x, z);            // CLOVER: cloverleaf interchange (cloverleaf.js)
   if (x >= -9000 && x <= -6000 && z >= -4000 && z <= 4000) return hwyY(x, z);     // HWY: multi-lane highway (highway.js)
   if (x > -4400 && x < -3600 && z > -400 && z < 400 && window.RR_GARAGE) return window.RR_GARAGE.y(x, z);   // GARAGE: parkade floors and ramps (garage.js), area x -4400..-3600, z -400..400
   if (x > -2900 && x < -2140 && z > -3000 && z < -2320) return paraY(x, z);         // PARA: parallel parking streets (parallel.js)
@@ -2721,6 +2722,7 @@ let MISTAKES = [], lastMistake = {}, warnT = 0;
 function whereNow() {
   if (SCENARIO === 'country') return 'Country road';     // P7g
   if (SCENARIO === 'practice') return 'Practice lot';     // P7e
+  if (SCENARIO === 'cloverleaf') return CLOVER.where();   // CLOVER
   if (SCENARIO === 'highway') return HWY.where();         // HWY: multi-lane highway (highway.js)
   if (SCENARIO === 'garage') return GARAGE.where();       // GARAGE
   if (SCENARIO === 'narrow') return NARROW.where();       // NARROW: narrow streets (narrowstreets.js)
@@ -3081,6 +3083,7 @@ function reset() {
   garageReset();            // GARAGE: the parking garage (or switch it off)
   hwyReset();               // HWY: multi-lane highway (or switch it off)
   onewayReset();            // build oneway: one-way streets (or switch them off)
+  cloverReset();            // CLOVER: cloverleaf interchange (or switch it off)
   if (CH) CH.afterReset();  // build challenge: put the car where this challenge segment starts (town segments), segment GOAL text
   SAFE = [{ t: now, x: P.x, z: P.z, h: P.h }];      // P7: the first safe spot to go back to
 }
@@ -4109,6 +4112,19 @@ function startPracticeLot(mode = 'drive', drill) {
 window.startPracticeLot = startPracticeLot;
 document.querySelectorAll('[data-pl]').forEach(b => b.addEventListener('click', () => { startPracticeLot(b.dataset.pl, b.dataset.drill); b.blur(); }));
 
+// ---------- CLOVER: CLOVERLEAF INTERCHANGE hooks (everything else is in cloverleaf.js) ----------
+import { makeCloverleaf, clY } from './cloverleaf.js?v=1';   // CLOVER
+const CLOVER = makeCloverleaf({ THREE, scene, P, renderer, MAT, carMesh, removeMesh, canvasTex, beep, mistake: (t, w) => mistake(t, w), msg: (t, s) => msg(t, s),   // CLOVER
+  fillList: (el) => fillList(el), testMode: () => rrTestMode(), levelCard: () => levelCard(), start: () => startCloverleaf(), get mistakes() { return MISTAKES.length; },   // CLOVER
+  get carHalf() { return CAR_HALF_P; }, get carHW() { return CAR_HW; }, get now() { return now; }, get night() { return night; }, get rain() { return rain; }, get drops() { return drops.length; } });   // CLOVER
+function cloverReset() {   // CLOVER
+  if (SCENARIO !== 'cloverleaf') return CLOVER.stop();
+  AI.forEach(removeCar); AI = []; PEDS.forEach(p => removeMesh(p.mesh)); PEDS = []; WALK.forEach(w => removeMesh(w.mesh)); WALK = [];
+  P.lot = false; P.curb = false; CLOVER.reset();
+}
+function startCloverleaf() { $('scen').hidden = true; SCENARIO = 'cloverleaf'; reset(); }   // CLOVER
+window.startCloverleaf = startCloverleaf;   // CLOVER
+// ---------- end CLOVER hooks ----------
 // ---------- HWY: MULTI-LANE HIGHWAY hooks (everything else is in highway.js) ----------
 import { makeHighway, hwyY } from './highway.js?v=1';
 const HWY = makeHighway({ scene, P, renderer, MAT, carMesh, removeMesh, canvasTex, SIGN, beep,
@@ -4300,6 +4316,7 @@ function frame(t) {
     if (GARAGE.active) { GARAGE.step(dt); continue; }       // GARAGE: parking garage: its own traffic and rules (garage.js)
     if (HWY.active) { HWY.step(dt); continue; }             // HWY: multi-lane highway: its own traffic and rules (highway.js)
     if (ONEWAY.active) { ONEWAY.step(dt); continue; }       // build oneway: one-way streets (oneway.js)
+    if (CLOVER.active) { CLOVER.step(dt); continue; }       // CLOVER: cloverleaf interchange: its own traffic and rules (cloverleaf.js)
     stepAI(dt); stepPeds(dt); stepWalkers(dt); stepLotTraffic(dt);
     stepIntersections(dt); stepLot(dt);
     if (SCENARIO === 'country') crStep(dt);   // P7g
@@ -4329,6 +4346,7 @@ function frame(t) {
   if (GARAGE.active) GARAGE.hud();          // GARAGE
   if (HWY.active) HWY.hud();                // HWY
   if (ONEWAY.active) ONEWAY.hud();          // build oneway
+  if (CLOVER.active) CLOVER.hud();          // CLOVER
   if (SCENARIO === 'country') crHud();   // P7g
   // P5: both side mirrors show at the edges when you look ahead; turn your head and that mirror moves toward the middle
   // build 20 (Rory): the side mirrors never change location: they stay at their places at the edges of the screen
@@ -4534,6 +4552,7 @@ requestAnimationFrame(frame);
   if (q === 'practice') startPracticeLot('drive'); else if (q === 'parking') startPracticeLot('park', 'a'); }
 if ((new URLSearchParams(location.search).get('course') || '').toLowerCase() === 'narrow') startNarrowStreets();   // NARROW: ?course=narrow
 if ((new URLSearchParams(location.search).get('course') || '').toLowerCase() === 'highway') startHighway();   // HWY: ?course=highway
+if ((new URLSearchParams(location.search).get('course') || '').toLowerCase() === 'cloverleaf') startCloverleaf();   // CLOVER: ?course=cloverleaf
 if ((new URLSearchParams(location.search).get('course') || '').toLowerCase() === 'garage') startGarage(new URLSearchParams(location.search).get('level'));   // GARAGE: ?course=garage (&level=learner|standard|roadtest)
 if ((new URLSearchParams(location.search).get('course') || '').toLowerCase() === 'oneway') startOneWay();   // build oneway: ?course=oneway
 if ((new URLSearchParams(location.search).get('course') || '').toLowerCase() === 'challenge') CH.open();   // build challenge: ?course=challenge
@@ -4543,7 +4562,7 @@ window.ROAD = { gapTooSmall, lotCar, get WALK() { return WALK; }, PARKED, LOT, B
   get now() { return now; }, get SCENARIO() { return SCENARIO; }, get STOPS_TO_FINISH() { return planTotal(); }, testFail: (t, w) => fail(t, w), get HOME() { return { x: homeX(), z: B, a: HOME_A, b: HOME_B }; }, makePlan, onRoad, reset,
   mistake, putBack, openList, closeList, finish, get MISTAKES() { return MISTAKES; }, get SAFE() { return SAFE; }, checkRules, stepIntersections, stepLot, set ROAD_NIGHT(v) { setNight(v); },
   playerSees, steerGain, get spawnLog() { return spawnLog; }, set spawnLog(v) { spawnLog = v; }, nodeAt, stepLotTraffic, beamCars, get carGeom() { const z = CARS[carCfg.size] || CARS.medium; return { wb: z.wb, rb: z.half - z.rearOH, half: z.half }; }, get highOn() { return highOn; }, _headlight: headlight, _scene: scene, _THREE: THREE, _rig: rig, carMesh, rrPose, MAT, get camera() { return camera; }, get keyBrake() { return keyBrake; },
-  get AREA() { return SCENARIO === 'country' || P.x > 3000 ? 'c' : PRACTICE.active ? 'p' : PARA.active ? 'pp' : GARAGE.active ? 'g' : NARROW.active || NARROW.inBox(P.x, P.z) ? 'n' : HWY.active || HWY.inBox(P.x, P.z) ? 'h' : ONEWAY.active ? 'o' : 't'; },   /* build 18: which world you are in (ghosts.js shows only classmates in the same one) */
+  get AREA() { return SCENARIO === 'country' || P.x > 3000 ? 'c' : PRACTICE.active ? 'p' : PARA.active ? 'pp' : GARAGE.active ? 'g' : NARROW.active || NARROW.inBox(P.x, P.z) ? 'n' : HWY.active || HWY.inBox(P.x, P.z) ? 'h' : CLOVER.active || CLOVER.inBox(P.x, P.z) ? 'cl' : ONEWAY.active ? 'o' : 't'; },   /* build 18: which world you are in (ghosts.js shows only classmates in the same one) */
   findNext, RB_NODES, get rbLeft() { return P.rbLeft || []; }, CURB_START, BELT_COUNTS, spawnCurbBike: () => curbBike(true) };   /* build curb */   // for testing (P7b: RB_NODES, rbLeft = roundabouts the plan still has to visit)
 // Build 26: MP: what the multiplayer page (road-ready-multi/mpsim.js) may use. Not set in single player.
 if (MPH) MPH.sim = {
