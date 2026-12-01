@@ -1,5 +1,26 @@
 [
   {
+    "id": "rr-citylights-v1",
+    "date": "Nov 30",
+    "title": "NEW: Road Ready build 42 — City complex traffic lights",
+    "url": "/driving/road-ready/?course=citylights",
+    "note": "6 intersections: Manitoba flashing green, protected-only lefts, double left, green right arrow with red ball, NO RIGHT ON RED, NO LEFT TURN, flashing red and amber. Learner asks a question before each light (keys 1/2/3). Check: flashing green end, countdown, dual-left lanes; red arrow and flashing red = automatic Road test FAIL?"
+  },
+  {
+    "id": "rr-readlights-v1",
+    "date": "Nov 30",
+    "title": "NEW: Read the lights drill",
+    "url": "/driving/road-ready/?course=readlights",
+    "note": "16 rounds at a stop line: can you go? Yes / Yes after a full stop / No. Score and wrong answers at the end."
+  },
+  {
+    "id": "rr-garage-gps",
+    "date": "Nov 30",
+    "title": "Parking garage GPS: early, 3 lines",
+    "url": "/driving/road-ready/?course=garage",
+    "note": "Each step announced as soon as the last is done, with Then / After that."
+  },
+  {
     "id": "rr-b41-dash",
     "date": "Nov 30",
     "title": "Road Ready build 41 — head checks, signals, speedometer, 3-line GPS",

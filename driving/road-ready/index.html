@@ -505,7 +505,9 @@
   <!-- build oneway: one-way streets (oneway.js). data-ow buttons call startOneWay() -->
   <button class="item" data-ow="1"><b>13 &middot; One-way streets</b><span>Downtown blocks where the inside streets are ONE WAY: two lanes going the same way, ONE WAY arrows and DO NOT ENTER signs. Turn left from the left lane, right from the right lane, signal lane changes, and turn LEFT ON RED from a one-way onto a one-way after a full stop. Traffic lights and all-way stops. About 4 minutes.</span></button>
   <button class="item soon"><b>Out of a back lane across a sidewalk</b><span>Coming later</span></button>
-  <button class="item soon"><b>Busy city lights: two lanes, advance greens</b><span>Coming later</span></button>
+  <!-- CXL: complex traffic lights (citylights.js). data-cxl buttons call startCityLights('drive' | 'drill') -->
+  <button class="item" data-cxl="drive"><b>15 &middot; City: complex traffic lights</b><span>A downtown grid of six intersections on 4- and 6-lane streets. Pick your lane early (left-turn bays, a double left, right-turn-only lanes) and read the light for YOUR lane: a flashing green, green and red arrows, a green right arrow beside a red ball, NO RIGHT TURN ON RED, a flashing red and a flashing amber. People walk on WALK signals. Learner: a quick question about your light before each intersection.</span></button>
+  <button class="item" data-cxl="drill"><b>16 &middot; Read the lights drill</b><span>You sit at a stop line. 16 rounds: a light, a lane and what you want to do. Can you go? Yes, Yes after a full stop, or No (keys 1 2 3). Score at the end.</span></button>
   <!-- HWY: multi-lane highway (highway.js). data-hw buttons call startHighway() -->
   <button class="item" data-hw="1"><b>12 &middot; Highway: multi-lane</b><span>A divided 100 km/h highway, 3 lanes each way. Merge from the on-ramp (signal, mirror, shoulder check, match speed, find a gap), pass a slow truck and move back right, move over for a stopped car with flashing lights, handle a lane that ends, then take the exit: right lane early, slow down in the exit lane, 50 km/h ramp curve, stop sign. About 5 minutes.</span></button>
   <!-- CLOVER: cloverleaf interchange (cloverleaf.js). data-cl buttons call startCloverleaf() -->
@@ -516,10 +518,10 @@
 <script src="/assets/tilt.js?v=1"></script>
 <script src="/assets/haptics.js?v=1"></script>
 <script src="tiltdrive.js?v=1"></script>
-<script type="module" src="sim.js?v=20261130b41"></script>
+<script type="module" src="sim.js?v=20261130b42"></script>
 <script type="module" src="ghosts.js?v=3"></script>
 <script src="routemap.js?v=9" defer></script>
-<script>window.RR_BUILD = '20261130-41';</script>
+<script>window.RR_BUILD = '20261130-42';</script>
 <script src="buildcheck.js?v=2"></script>
 <script>
 // UI-1: SETTINGS panel (open/close) and tap outside the SCENARIO card to close it. Layout only; sim.js wires the buttons inside.

@@ -1,1 +1,1 @@
-{ "build": "20261130-41", "note": "Head checks come back by themselves (1 tap glance, 2 taps shoulder check; stays back in Reverse). Signals cancel after a turn; tapping either signal turns it off. Speedometer above the wheel; GPS shows now / Then / After that (RR_GPS_SET for all courses)." }
+{ "build": "20261130-42", "note": "NEW: City complex traffic lights (?course=citylights, SCENARIO 15) and Read the lights drill (?course=readlights, 16). Parking garage GPS: early, 3 lines. Multiplayer link hidden on the Operating Vehicles page." }

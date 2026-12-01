@@ -27,7 +27,8 @@
 <script>(function () { try { var q = new URLSearchParams(location.search).get('tester'); if (q === 'on' || (q !== 'off' && localStorage.getItem('rw-tester') === '1')) document.querySelectorAll('.vDraft').forEach(function (a) { a.hidden = false; }); } catch (e) {} })();</script>
 <h2 id="car" style="margin:8px 0 6px">Car: Road Ready</h2>
 <p style="margin:18px 0 22px"><a href="road-ready/" style="display:inline-block;background:#16a34a;color:#fff;font-weight:800;font-size:1.25rem;padding:14px 28px;border-radius:12px;text-decoration:none;box-shadow:0 4px 14px rgba(22,163,74,.35)">▶ Open the Road Ready simulator</a></p>
-<p style="margin:-10px 0 22px"><a href="road-ready-multi/" style="display:inline-block;background:#2563eb;color:#fff;font-weight:800;font-size:1.05rem;padding:10px 22px;border-radius:12px;text-decoration:none">👥 Drive with friends (up to 4 players, 4-digit code)</a></p>
+<!-- Multiplayer hidden for now (Rory, Nov 30: needs to work on the school network first) -->
+<!-- <p style="margin:-10px 0 22px"><a href="road-ready-multi/" style="display:inline-block;background:#2563eb;color:#fff;font-weight:800;font-size:1.05rem;padding:10px 22px;border-radius:12px;text-decoration:none">👥 Drive with friends (up to 4 players, 4-digit code)</a></p> -->
 <!-- moto build 1 (DRAFT): the Motorcycle simulator, shown only on Rory's tester devices (?tester=on), like the Ready to test list -->
 <p id="motoDraft" hidden style="margin:0 0 22px"><a href="road-ready-moto/" style="display:inline-block;background:#b3261e;color:#fff;font-weight:800;font-size:1.05rem;padding:10px 22px;border-radius:12px;text-decoration:none">🏍 Motorcycle (draft, testers only)</a></p>
 <script>(function () { try { var q = new URLSearchParams(location.search).get('tester'); if (q === 'on' || (q !== 'off' && localStorage.getItem('rw-tester') === '1')) document.getElementById('motoDraft').hidden = false; } catch (e) {} })();</script>

@@ -1,5 +1,5 @@
 // ==========================================================
-//  ROAD READY - PARKING GARAGE - V1 (v2: signs clear of walls, facing the driver)
+//  ROAD READY - PARKING GARAGE - V1 (v2: signs clear of walls; v3: three-line look-ahead GPS)
 //  A multi-level PARKADE far west of the town (x about -4000; its map area is the box
 //  x -4400..-3600, z -400..400 - the rrY hook in sim.js tests exactly that box; out of sight of the
 //  town, the practice lot (z 470..665) and the country road (x > 3000)).
@@ -1235,47 +1235,84 @@ export function makeGarage(api) {
     const rel = wrapA(Math.atan2(u - (P.x - GX), w - (P.z - GZ)) - P.h);
     return ARR[((Math.round(rel / (Math.PI / 4)) % 8) + 8) % 8];
   }
-  // the next point to drive to along the one-way loop, to reach loop position sT (then the point 'goal')
+  // V3 GPS (Rory: 'too little, too late'): three lines like a real GPS. NOW (big) = the next thing to do, with the
+  // distance to it, shown as soon as the step before is done; NEXT (small) = 'Then: ...'; THEN = 'After that: ...'.
+  // The next point to drive to along the one-way loop to reach loop position sT (then the point 'goal').
   function viaLoop(pu, pw, sT, goal) {
-    const sp = loopProject(pu, pw), d = mod(sT - sp, LOOP.len);
-    let wp = goal, dc = d;
-    for (const cs of CORNER_S) { const k = mod(cs - sp, LOOP.len); if (k > 3 && k < dc) { dc = k; const q = loopAt(cs); wp = [q.u, q.w]; } }
-    return { wp, dist: d + Math.hypot(goal[0] - loopAt(sT).u, goal[1] - loopAt(sT).w) };
+    const sp = loopProject(pu, pw), d = mod(sT - sp, LOOP.len), tail = Math.hypot(goal[0] - loopAt(sT).u, goal[1] - loopAt(sT).w);
+    let wp = goal, dc = d + tail, corner = false;
+    for (const cs of CORNER_S) { const k = mod(cs - sp, LOOP.len); if (k > 3 && k < d && k < dc) { dc = k; const q = loopAt(cs); wp = [q.u, q.w]; corner = true; } }
+    return { wp, dist: d + tail, dc, corner };
   }
+  const inM = (d) => d == null ? '' : d < 6 ? 'Now: ' : 'In ' + Math.max(5, Math.round(d / 5) * 5) + ' m: ';
+  const lvName = (L) => L === NL - 1 ? 'the Roof' : 'Level ' + (L + 1);
+  // what to say after you reach floor L going UP (or after parking) - used for the small lines
+  function afterArrive(L) {
+    const T = G.task;
+    if (T.any || L === T.L) return 'turn right and find an open stall on ' + lvName(L) + ': park ' + (T.rev ? 'REVERSE in (90° stall, outer wall)' : 'FORWARD in');
+    return L < T.L ? 'turn right and follow the arrows to the next UP ramp' : 'follow DOWN · EXIT back down to ' + lvName(T.L);
+  }
+  function afterDown(L) { return L === 0 ? 'turn right and follow the EXIT signs to the exit gate' : 'turn right and follow the arrows to the next DOWN ramp'; }
   function gps() {
     const pu = P.x - GX, pw = P.z - GZ, T = G.task, L = G.lvl, ph = G.phase, man = P.trans === 'manual';
-    const r = (wp, text, dist) => ({ wp, text, dist });
-    if (ph === 'street_in') return r([ST.u0 - 2, 13], 'Signal RIGHT and turn into the PARKADE entrance (on your right)', Math.hypot(ST.u0 - pu, 13 - pw));
-    if (ph === 'gate_in') return GATE_IN.want || GATE_IN.open > 0.9 ? r([BX - 2, 13], 'The arm is up: drive in slowly. 10 km/h', null)
-      : r([GATE_IN.u, 13], btnGate === GATE_IN ? 'Press TAKE TICKET (T) on the screen' : 'Stop at the gate arm, then press TAKE TICKET (T)', Math.max(0, pu - api.carHalf - GATE_IN.u));
-    if (ph === 'sidewalk') return r([ST.u0 + 2, -13], G.sideStop ? 'Signal and turn onto the street when it is clear' : 'STOP before the sidewalk. Then signal and turn onto the street', Math.max(0, WALK_STOP_U - pu - api.carHalf));
-    if (ph === 'street_out') return r([ST.uc + (Math.cos(P.h) > 0 ? -3 : 3), pw + (Math.cos(P.h) >= 0 ? 20 : -20)], 'Drive away along the street. Keep right', null);
-    if (ph === 'gate_out') return GATE_OUT.want || GATE_OUT.open > 0.9 ? r([ST.u0, -13], 'The arm is up: drive out slowly', null)
-      : r([GATE_OUT.u, -13], btnGate === GATE_OUT ? 'Press PAY / INSERT TICKET (T) on the screen' : 'Stop at the exit gate, then press PAY / INSERT TICKET (T)', Math.max(0, GATE_OUT.u - pu - api.carHalf));
-    if (ph === 'out') return r(null, G.parkedFwd ? 'Back out: check your mirror (M), shoulder check both ways (LOOK twice each way), shift into R, back out slowly' : 'Pull forward out of the stall slowly. Watch for people walking', null);
+    const firstUp = 'drive up the ramp to ' + lvName(Math.min(T.L, 1)) + ' (keep right, STOP at the top)';
+    const R0 = (wp, now, next, then, dist) => ({ wp, now, next: next ? 'Then: ' + next : '', then: then ? 'After that: ' + then : '', dist });
+    if (ph === 'street_in') { const d = Math.max(0, pw < 13 ? 13 - pw : 0); return R0([ST.u0 - 2, 13], inM(d) + 'signal RIGHT and turn right into the PARKADE entrance', 'stop at the gate arm and take a ticket (T)', 'follow the arrows to the UP ramp', d); }
+    if (ph === 'gate_in') {
+      const up = UPP[0], v = viaLoop(Math.min(pu, 34), 13, up.sIn, up.mouth);
+      if (GATE_IN.want || GATE_IN.open > 0.9) return R0([BX - 2, 13], 'The arm is up: drive in slowly (10 km/h)', 'in ' + Math.round(v.dist + Math.max(0, pu - 34)) + ' m the UP ramp is on your right', firstUp, null);
+      const d = Math.max(0, pu - api.carHalf - GATE_IN.u);
+      return R0([GATE_IN.u, 13], btnGate === GATE_IN ? 'Press TAKE TICKET (T) on the screen' : inM(d) + 'stop at the gate arm, then press TAKE TICKET (T)', 'drive in, the UP ramp is on your right', firstUp, d);
+    }
+    if (ph === 'gate_out') {
+      if (GATE_OUT.want || GATE_OUT.open > 0.9) return R0([ST.u0, -13], 'The arm is up: drive out slowly', 'STOP before the sidewalk', 'signal and turn onto the street', null);
+      const d = Math.max(0, GATE_OUT.u - pu - api.carHalf);
+      return R0([GATE_OUT.u, -13], btnGate === GATE_OUT ? 'Press PAY / INSERT TICKET (T) on the screen' : inM(d) + 'stop at the exit gate, then press PAY / INSERT TICKET (T)', 'STOP before the sidewalk', 'signal and turn onto the street', d);
+    }
+    if (ph === 'sidewalk') { const d = Math.max(0, WALK_STOP_U - pu - api.carHalf); return G.sideStop ? R0([ST.u0 + 2, -13], 'Signal and turn onto the street when it is clear', 'keep right and drive away', '', null) : R0([ST.u0 + 2, -13], inM(d) + 'STOP before the sidewalk (white line)', 'signal and turn onto the street when it is clear', 'keep right and drive away', d); }
+    if (ph === 'street_out') return R0([ST.uc + (Math.cos(P.h) > 0 ? -3 : 3), pw + (Math.cos(P.h) >= 0 ? 20 : -20)], 'Drive away along the street. Keep right', '', '', null);
+    if (ph === 'out') {
+      const dn = L > 0 ? DNP[RAMPS.findIndex(q => q.lo + 1 === L)] : null, v = dn ? viaLoop(pu, pw, dn.sIn, dn.mouth) : null;
+      return R0(null, G.parkedFwd ? 'Back out: mirror (M), shoulder check both ways (LOOK twice each way), then R and back out slowly' : 'Pull forward out of the stall slowly. Watch for people walking',
+        dn ? 'follow the arrows to the DOWN · EXIT ramp (about ' + Math.round(v.dist) + ' m)' : 'follow the EXIT signs to the exit gate', dn ? 'keep right down to ' + lvName(L - 1) + ', STOP at the bottom' : 'stop at the gate and pay', null);
+    }
     if (G.ramp >= 0) {
-      const R = RAMPS[G.ramp], b = BAYS[R.bay], up = Math.cos(P.h) < 0;
-      return up ? r([b.uc + 1.8, -RW - 3], 'Up the ramp to ' + LV_NAME[R.lo + 1] + '. Keep right of the yellow line. STOP at the top', null)
-        : r([b.uc - 1.8, RW + 3], 'Down the ramp to ' + LV_NAME[R.lo] + '. Keep right. STOP at the bottom', null);
+      const R = RAMPS[G.ramp], b = BAYS[R.bay], up = Math.cos(P.h) < 0, d = up ? Math.max(0, (pw - api.carHalf) - (-RW)) : Math.max(0, RW - (pw + api.carHalf));
+      if (up) return R0([b.uc + 1.8, -RW - 3], 'Keep right up the ramp to ' + lvName(R.lo + 1) + '. ' + inM(d) + 'STOP at the top', 'look both ways, then ' + afterArrive(R.lo + 1), R.lo + 1 === T.L || T.any ? 'stop inside the lines, then shift into ' + (man ? 'N' : 'P') : 'keep right up the next ramp', d);
+      return R0([b.uc - 1.8, RW + 3], 'Keep right down the ramp to ' + lvName(R.lo) + '. ' + inM(d) + 'STOP at the bottom', 'look both ways, then ' + afterDown(R.lo), R.lo === 0 ? 'stop at the exit gate and pay' : 'keep right down the next ramp', d);
     }
-    if (ph === 'up' || (ph === 'find' && !T.any && L !== T.L)) {
-      if (L < T.L) { const p = UPP[RAMPS.findIndex(R2 => R2.lo === L)], v = viaLoop(pu, pw, p.sIn, p.mouth); return r(v.wp, 'Follow the arrows to the UP ramp, then up to ' + LV_NAME[T.L], v.dist); }
-      const p = DNP[RAMPS.findIndex(R2 => R2.lo + 1 === L)], v = viaLoop(pu, pw, p.sIn, p.mouth);
-      return r(v.wp, 'You passed ' + LV_NAME[T.L] + ': follow DOWN · EXIT to go back down', v.dist);
+    const goingUp = ph === 'up' || (ph === 'find' && !T.any && L < T.L), goingDown = ph === 'down' || (ph === 'find' && !T.any && L > T.L);
+    if (goingUp || goingDown) {
+      let p, v, what, after, after2;
+      if (goingUp) { p = UPP[RAMPS.findIndex(q => q.lo === L)]; v = viaLoop(pu, pw, p.sIn, p.mouth); what = 'take the UP ramp on your right'; after = 'keep right up to ' + lvName(L + 1) + ', STOP at the top'; after2 = afterArrive(L + 1); }
+      else if (L > 0) { p = DNP[RAMPS.findIndex(q => q.lo + 1 === L)]; v = viaLoop(pu, pw, p.sIn, p.mouth); what = 'take the DOWN · EXIT ramp on your right'; after = 'keep right down to ' + lvName(L - 1) + ', STOP at the bottom'; after2 = afterDown(L - 1); }
+      else { v = viaLoop(pu, pw, loopProject(30, -13), [GATE_OUT.u, -13]); what = 'stop at the exit gate (straight ahead at the end of this aisle)'; after = 'press PAY / INSERT TICKET (T)'; after2 = 'STOP before the sidewalk'; }
+      if (v.corner) return R0(v.wp, inM(v.dc) + 'turn right, follow the arrows', 'in ' + Math.round(v.dist) + ' m ' + what, after, v.dc);
+      return R0(v.wp, inM(v.dist) + what, after, after2, v.dist);
     }
-    if (ph === 'find') {
-      const cf = myFrame(), here = stallHere(cf), how = T.rev ? 'REVERSE in (a 90° stall along the outer wall)' : 'FORWARD in';
-      if (here && here.m.inN >= 2) return r(here.st.c, (T.rev ? 'Back in slowly. ' : '') + 'Stop inside the lines and straight, then shift into ' + (man ? 'N (Neutral)' : 'P (Park)'), null);
-      if (T.stall) return r(T.stall.c, 'Park in the green stall on ' + LV_NAME[T.L] + ': ' + how, Math.hypot(T.stall.c[0] - pu, T.stall.c[1] - pw));
-      const sp = loopProject(pu, pw), q = loopAt(sp + 8);
-      return r([q.u, q.w], (T.any ? 'Find ANY open stall' : LV_NAME[T.L] + ': find an open stall') + ' and park ' + how, null);
-    }
-    if (ph === 'down') {
-      if (L > 0) { const p = DNP[RAMPS.findIndex(R2 => R2.lo + 1 === L)], v = viaLoop(pu, pw, p.sIn, p.mouth); return r(v.wp, 'Follow the DOWN · EXIT signs to the ramp down', v.dist); }
-      const v = viaLoop(pu, pw, loopProject(30, -13), [BX + 2, -13]);
-      return r(v.wp, 'Follow the EXIT signs to the exit gate', v.dist);
-    }
-    return r(null, 'Parking garage', null);
+    // find a stall
+    const cf = myFrame(), here = stallHere(cf), how = T.rev ? 'REVERSE in (a 90° stall along the outer wall)' : 'FORWARD in';
+    const leave = 'shift into ' + (man ? 'N (Neutral)' : 'P (Park)') + ', then back out and follow the EXIT signs down';
+    if (here && here.m.inN >= 2) return R0(here.st.c, (T.rev ? 'Back in slowly. ' : '') + 'Stop straight, inside the lines', 'shift into ' + (man ? 'N (Neutral)' : 'P (Park)'), 'back out and follow the EXIT signs down', null);
+    if (T.stall) { const d = Math.hypot(T.stall.c[0] - pu, T.stall.c[1] - pw); return R0(T.stall.c, inM(d) + 'park in the green stall: ' + how, 'stop straight, inside the lines', leave, d); }
+    const q = loopAt(loopProject(pu, pw) + 8);
+    return R0([q.u, q.w], (T.any ? 'Find ANY open stall' : lvName(L) + ': find an open stall') + ' and park ' + how, 'stop straight, inside the lines', leave, null);
+  }
+  function gpsLine(id, beforeId) {        // a small line under the big GPS text (only if sim.js has not made one)
+    let el = document.getElementById(id);
+    if (!el) { const g = document.getElementById('gps'); if (!g) return null; el = document.createElement('div'); el.id = id;
+      el.style.cssText = 'order:2;width:100%;font-size:9.5px;line-height:1.1;color:#b9cbe2;font-weight:600';
+      const ref = document.getElementById(beforeId); g.insertBefore(el, ref && ref.parentNode === g ? ref : null); }
+    return el;
+  }
+  function gpsShow(g, arrow) {
+    const o = { now: g.now, next: g.next, then: g.then, dist: g.dist == null ? null : Math.round(g.dist), arrow };
+    if (typeof window.RR_GPS_SET === 'function') { window.RR_GPS_SET(o); return; }
+    $('gpsArrow').textContent = arrow; $('gpsText').textContent = g.now;
+    $('gpsDist').textContent = g.dist != null ? Math.round(g.dist) + ' m' : '';
+    const n = gpsLine('gpsNext', 'gpsThen'), t = gpsLine('gpsThen', 'gpsCount');
+    if (n && n.textContent !== g.next) n.textContent = g.next;
+    if (t && t.textContent !== g.then) t.textContent = g.then;
   }
   GA.hud = () => {
     if (!G.active) return;
@@ -1283,13 +1320,10 @@ export function makeGarage(api) {
     $('limit').textContent = onStreet ? ST_LIMIT : LIMIT;
     $('limitBox').classList.remove('school'); $('limitBox').classList.remove('advis');
     const g = gps();
-    $('gpsArrow').textContent = g.wp ? (Math.hypot(g.wp[0] - pu, g.wp[1] - pw) < 3 && G.phase === 'find' ? 'P' : arrowTo(g.wp[0], g.wp[1])) : (G.phase === 'out' ? '↓' : '↑');
-    $('gpsText').textContent = g.text;
-    $('gpsDist').textContent = g.dist != null ? Math.round(g.dist) + ' m' : '';
+    gpsShow(g, g.wp ? (Math.hypot(g.wp[0] - pu, g.wp[1] - pw) < 3 && G.phase === 'find' ? 'P' : arrowTo(g.wp[0], g.wp[1])) : (G.phase === 'out' ? '\u2193' : '\u2191'));
     $('gpsBar').style.width = '0%';
     const where = G.ramp >= 0 ? 'Ramp ' + LV_SHORT[RAMPS[G.ramp].lo] + '↔' + LV_SHORT[RAMPS[G.ramp].lo + 1] : Math.abs(pu) < BX && Math.abs(pw) < BW ? (G.lvl === NL - 1 ? 'Roof' : 'Level ' + (G.lvl + 1)) : 'Outside';
     $('gpsCount').textContent = 'Parkade · ' + where + ' · ' + (G.task.any ? 'any stall' : 'park on ' + (G.task.L === NL - 1 ? 'Roof' : 'Level ' + (G.task.L + 1))) + ' · ' + clock(P.t);
-    const gt = document.getElementById('gpsThen'); if (gt) gt.textContent = '';
     const vis = document.querySelector('#rrOv .visit');            // routemap.js start overview: its town line does not fit here
     if (vis && vis.textContent.indexOf('intersections') >= 0) vis.textContent = 'Every floor has the same layout: one-way aisles (yellow arrows) and two ramp bays. Follow the GPS on the dash.';
     // Learner: a green arrow over where to go next
