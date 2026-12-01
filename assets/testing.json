@@ -1,5 +1,12 @@
 [
   {
+    "id": "forklift-fl2",
+    "date": "Nov 30",
+    "title": "Lift Ready fl2: open pallet pockets, new easy Lesson 0, KEY GUIDE",
+    "url": "/driving/forklift/?lesson=0",
+    "note": "Every pallet now has two open fork pockets (forks at 0 cm slide in). If the forks hit the pallet face, a tip says why (too high, not square, not centred, not level). New Lesson 0: three pallets in the open onto a rack with only the first beam. KEYS button shows the keys for the lesson and lights them up."
+  },
+  {
     "id": "haul-h1",
     "date": "Nov 30",
     "title": "NEW: Mining haul truck simulator (build h1)",

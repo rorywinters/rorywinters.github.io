@@ -31,7 +31,7 @@ const G = 9.81;
 
 // ---------- settings (remembered) ----------
 const SKEY = 'liftReadySet';
-const SET = Object.assign({ sound: 'on', centre: 'on', mode: 'practice', pad: 'auto' }, (() => { try { return JSON.parse(localStorage.getItem(SKEY) || '{}'); } catch (e) { return {}; } })());
+const SET = Object.assign({ sound: 'on', centre: 'on', mode: 'practice', pad: 'auto', keys: 'on' }, (() => { try { return JSON.parse(localStorage.getItem(SKEY) || '{}'); } catch (e) { return {}; } })());
 if (/[?&]mode=test\b/.test(location.search)) SET.mode = 'test';
 if (/[?&]mode=practice\b/.test(location.search)) SET.mode = 'practice';
 function saveSet() { try { localStorage.setItem(SKEY, JSON.stringify(SET)); } catch (e) { } }
@@ -211,9 +211,11 @@ function wall(x0, z0, x1, z1, title = 'HIT THE WALL', c = 0x8d939b, h = 7) { OBS
 // A pallet is 1.2 m long (the forks go in along its length) and 1.0 m wide, 0.15 m tall. Two fork pockets.
 function palletMesh(loadH, kind) {
   const g = new THREE.Group();
-  for (const z of [-0.47, 0, 0.47]) box(1.2, 0.1, 0.06, 0x9c7a4c, 0, 0.072, z, g);      // stringers (the forks go between them)
-  for (let i = 0; i < 7; i++) box(0.1, 0.022, 1.0, 0xb8925e, -0.55 + i * 0.183, 0.139, 0, g);   // top deck boards
-  for (const x of [-0.55, 0, 0.55]) box(0.1, 0.022, 1.0, 0xb8925e, x, 0.011, 0, g);         // bottom boards
+  // fl2 (Rory: "there's no space under the pallets"): 3 stringers run the way the forks go in, so both ends have two OPEN
+  // fork pockets from the floor up to 13 cm. Bottom boards run under the stringers only (nothing across the pockets).
+  for (const [z, w] of [[-0.47, 0.06], [0, 0.08], [0.47, 0.06]]) { box(1.2, 0.11, w, 0x8a6a3e, 0, 0.075, z, g); box(1.2, 0.02, w + 0.04, 0xa88452, 0, 0.01, z, g); }
+  for (let i = 0; i < 7; i++) box(0.1, 0.022, 1.0, 0xc9a26a, -0.55 + i * 0.183, 0.139, 0, g);   // top deck boards
+  { const sh = new THREE.Mesh(new THREE.PlaneGeometry(1.16, 0.96), new THREE.MeshBasicMaterial({ color: 0x1c1a17 })); sh.rotation.x = -Math.PI / 2; sh.position.y = 0.004; g.add(sh); }   // shadow under the deck: the pockets read as dark openings
   if (loadH > 0) {
     if (kind === 'drum') { for (const x of [-0.29, 0.29]) for (const z of [-0.25, 0.25]) { const d = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.27, loadH, 14), mat(0x1d4ed8)); d.position.set(x, 0.15 + loadH / 2, z); g.add(d); } }
     else if (kind === 'steel') { box(1.1, loadH, 0.9, 0x7a8592, 0, 0.15 + loadH / 2, 0, g); box(1.12, 0.03, 0.04, 0xd9a400, 0, 0.15 + loadH * 0.6, 0.46, g); }
@@ -351,7 +353,7 @@ const TR = {};
   box(0.06, 0.42, 0.98, 0x33373d, 0, 0.21, 0, car);
   for (let z = -0.42; z <= 0.43; z += 0.21) box(0.04, 0.75, 0.04, 0x33373d, -0.01, 0.78, z, car);   // load backrest
   box(0.04, 0.05, 0.92, 0x33373d, -0.01, 1.14, 0, car);
-  for (const z of [-0.3, 0.3]) { box(1.07, 0.045, 0.1, 0x202124, 0.535, 0.0225, z, car); box(0.045, 0.5, 0.1, 0x202124, 0.02, 0.25, z, car); }
+  for (const z of [-0.25, 0.25]) { box(1.07, 0.045, 0.1, 0x202124, 0.535, 0.0225, z, car); box(0.045, 0.5, 0.1, 0x202124, 0.02, 0.25, z, car); }
   TR.forkTips = car;
   // load-centre marker (vocab only)
   const lcm = new THREE.Mesh(new THREE.SphereGeometry(0.05, 10, 8), new THREE.MeshBasicMaterial({ color: 0x8cffa0 })); lcm.position.set(0.5, 0.1, 0); lcm.visible = false; car.add(lcm); TR.lcm = lcm;
@@ -417,13 +419,19 @@ function loadGeom(pose) {
 function pocketOK(p, pose) {
   const [lx, lz] = toLocal(pose, p.x, p.z);
   const da = Math.abs(Math.sin(wrapA(pose.h - p.h)));
+  const easy = !!(L.def && L.def.easy), tol = easy ? { a: 12, c: 0.16, lo: 0.03, hi: 0.08, t: 5 } : { a: 8, c: 0.12, lo: 0.02, hi: 0.07, t: 3 };
   const why = [];
-  if (da > Math.sin(10 * DEG)) why.push('square');
-  if (Math.abs(lz - pose.ss) > 0.22) why.push('centred');
-  if (pose.forkH < p.y - 0.03 || pose.forkH > p.y + 0.06) why.push('height');
-  if (Math.abs(pose.tilt) > 3) why.push('level');
+  if (da > Math.sin(tol.a * DEG)) why.push('square');
+  if (Math.abs(lz - pose.ss) > tol.c) why.push('centred');
+  if (pose.forkH < p.y - tol.lo || pose.forkH > p.y + tol.hi) why.push('height');
+  if (Math.abs(pose.tilt) > tol.t) why.push('level');
+  const ang = Math.round(Math.asin(Math.min(1, da)) / DEG), off = Math.round(Math.abs(lz - pose.ss) * 100), hcm = Math.round((pose.forkH - p.y) * 100);
+  const coach = why.includes('height') ? (hcm > 0 ? 'Forks are ' + hcm + ' cm above the pallet bottom. The pockets are 0 to ' + Math.round(tol.hi * 100) + ' cm: LOWER the forks.' : 'Forks are below the pallet. RAISE them a little (0 to ' + Math.round(tol.hi * 100) + ' cm).')
+    : why.includes('level') ? 'Forks are tilted ' + Math.round(Math.abs(pose.tilt)) + '°. Make them LEVEL (Tilt 0°) so they slide into the pockets.'
+    : why.includes('square') ? 'You are ' + ang + '° off square. Back up and point the truck straight at the pallet.'
+    : why.includes('centred') ? 'The forks are ' + off + ' cm off centre. Back up and steer so the forks line up with the two dark pockets (or side-shift Z / C).' : '';
   const inside = lx - 0.6 < TIP && lx + 0.6 > FACE - 0.05 && Math.abs(lz - pose.ss) < 0.7;   // the forks really are in (or at) this pallet
-  return { ok: why.length === 0, why, depth: inside ? clamp(TIP - (lx - 0.6), 0, 1.2) : 0, lx, lz, inside };
+  return { ok: why.length === 0, why, coach, depth: inside ? clamp(TIP - (lx - 0.6), 0, 1.2) : 0, lx, lz, inside };
 }
 function rackPart(r, poly, y0, y1) {
   const full = { x0: r.x0, x1: r.x1, z0: r.z0 - (r.face === 's' ? 0.3 : 0), z1: r.z1 + (r.face === 'n' ? 0.3 : 0) };
@@ -439,7 +447,7 @@ function rackPart(r, poly, y0, y1) {
 // check a pose: returns the first thing that blocks it, plus cones knocked
 function checkPose(pose) {
   const body = rectPoly(pose, REAR, FACE, -HALFW, HALFW);
-  const forks = rectPoly(pose, FACE, TIP, pose.ss - 0.36, pose.ss + 0.36);
+  const forks = rectPoly(pose, FACE, TIP, pose.ss - 0.31, pose.ss + 0.31);
   const [fy0, fy1] = forkSpan(pose);
   const ld = loadGeom(pose);
   const res = { hit: null, cones: [] };
@@ -462,17 +470,12 @@ function checkPose(pose) {
     const pp = palPoly(p), top = p.y + 0.15 + p.loadH;
     if (p.y < 2.2 && sat(body, pp)) {
       const pk = pocketOK(p, pose);
-      if (pk.ok) H('soft', '', '', 'body', p); else H('pallet', 'HIT A PALLET', 'Stop before you touch the load. Only the forks go into the pallet.', 'body', p);
+      if (pk.ok) H('soft', '', '', 'body', p); else H('coach', 'HIT A PALLET', pk.coach || 'Stop before you touch the load. Only the forks go into the pallet.', 'body', p);
       continue;
     }
     if (vOver(fy0, fy1, p.y, top) && sat(forks, pp)) {
       const pk = pocketOK(p, pose);
-      if (!pk.ok) {
-        const w = pk.why;
-        H('pallet', 'FORKS HIT THE PALLET', w.includes('level') ? 'Level the forks (tilt 0°) before you drive into a pallet: tilted forks dig into it.'
-          : w.includes('square') ? 'Line up square with the pallet before the forks go in.' : w.includes('centred') ? 'Centre the forks on the pallet before they go in.'
-          : 'Set the forks to the height of the pallet pockets before you drive in.', 'forks', p);
-      }
+      if (!pk.ok) H('coach', 'FORKS HIT THE PALLET', pk.coach || 'Line up with the pockets first.', 'forks', p);
     }
     if (ld && vOver(ld.y0, ld.y1, p.y, top) && sat(ld.poly, pp)) H('pallet', 'LOAD HIT A PALLET', 'Leave room around your load.', 'load', p);
   }
@@ -498,7 +501,7 @@ const GAP = 6;
 const SERIOUS = /PERSON|TIPPED/;
 function mistake(title, why) {
   if (L.done || !L.on) return false;
-  if (now - (lastM[title] ?? -1e9) < GAP) return false;
+  if (now - (lastM[title] ?? -1e9) < (L.def && L.def.gentle ? 15 : GAP)) return false;
   lastM[title] = now;
   MISTAKES.push({ t: now - L.t0, title, why, serious: SERIOUS.test(title), x: T.x, z: T.z });
   showScore();
@@ -509,7 +512,8 @@ function mistake(title, why) {
 function showScore() { const n = MISTAKES.length; $('ptsChip').textContent = 'Points: ' + (n ? '−' + n : '0'); $('ptsChip').classList.toggle('neg', n > 0); $('mistBtn').textContent = 'MISTAKES (' + n + ')'; }
 let minusT = 0, tipT = 0, msgT = 0;
 function showMinus() { $('minus').hidden = false; minusT = 1.1; }
-function tip(title, why) { const b = $('tipBox'); b.innerHTML = '<b></b><span></span>'; b.firstChild.textContent = title; b.lastChild.textContent = why; b.hidden = false; tipT = 6; }
+function tip(title, why) { const b = $('tipBox'); b.dataset.c = ''; b.innerHTML = '<b></b><span></span>'; b.firstChild.textContent = title; b.lastChild.textContent = why; b.hidden = false; tipT = 6; }
+function coachTip(t) { const b = $('tipBox'); if (!b.hidden && b.dataset.c === t) { tipT = Math.max(tipT, 3); return; } b.innerHTML = '<b>WHY IT STOPPED</b><span></span>'; b.lastChild.textContent = t; b.dataset.c = t; b.hidden = false; tipT = 5; msg('The forks are touching the pallet, not the pockets', 1.6); }
 function msg(t, s = 2.2) { const m = $('msg'); m.textContent = t; m.hidden = false; msgT = s; }
 const mmss = (t) => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
 function fillList(el) {
@@ -546,9 +550,42 @@ function S_park(where) { return { t: 'Finish: stop, forks flat on the floor, lev
 function S_pick(p, extra = '') { return { t: 'Pick up the pallet' + extra + ': forks level and low, line up square, drive the forks all the way in, lift 10 to 15 cm, tilt back (Q)', hint: 'Stop in front of it first. Forks level (Tilt 0°), centred on the pallet. Then lift a little and tilt the mast back so the load rests against the backrest.', ring: () => [p.x - Math.cos(p.ah) * 3.6, p.z - Math.sin(p.ah) * 3.6], pallet: p, check: () => T.carried === p && T.forkH >= 0.08 && T.forkH <= 0.3 && T.tilt >= 2 };
 }
 function S_clear(p, text) { return { t: text || 'Back out slowly (look behind, B), forks clear of the pallet, then lower the forks to travel height (10 to 15 cm)', hint: 'Level the forks first so they slide out of the pallet pockets.', check: () => !T.carried && forksClear(p) && T.forkH <= 0.3 && Math.hypot(T.x - p.x, T.z - p.z) > 2.6 } }
+// fl2: a rack that exists only in one lesson (meshes in LESSONG, removed when the lesson changes)
+function lessonRack(x0, x1, z0, z1, face, bays, beams) {
+  const ups = []; for (let i = 0; i <= bays; i++) ups.push(x0 + i * (x1 - x0) / bays);
+  const r = { x0, x1, z0, z1, face, ups, beams, name: 'lesson', lesson: true }; RACKS.push(r);
+  const top = beams[beams.length - 1] + 0.9, B = (w, h, d, c, x, y, z) => box(w, h, d, c, x, y, z, LESSONG);
+  for (const u of ups) { B(0.1, top, 0.08, 0x1e4fa3, u, top / 2, z0 + 0.04); B(0.1, top, 0.08, 0x1e4fa3, u, top / 2, z1 - 0.04); for (let y = 0.4; y < top; y += 0.9) B(0.04, 0.05, z1 - z0, 0x1e4fa3, u, y, (z0 + z1) / 2); }
+  for (const y of beams) { B(x1 - x0, 0.12, 0.08, 0xf07c1b, (x0 + x1) / 2, y - 0.06, z0 + 0.04); B(x1 - x0, 0.12, 0.08, 0xf07c1b, (x0 + x1) / 2, y - 0.06, z1 - 0.04); }
+  const back = face === 'n' ? z1 + 0.27 : z0 - 0.27; B(x1 - x0, top, 0.04, 0x51606f, (x0 + x1) / 2, top / 2, back);
+  return r;
+}
 function goSlot(x, z, y, axisH) { slotMark.visible = true; slotMark.position.set(x, y + 0.45, z); slotMark.rotation.y = -axisH; }
 
+function zeroSteps(p, nm) {       // fl2 Lesson 0: one pallet from the floor onto the first beam, with lots of prompts
+  const sz = 29.95, sq = () => Math.abs(Math.sin(wrapA(T.h - H90))) < Math.sin(5 * DEG);
+  return [
+    { t: 'Forks to the FLOOR (hold LOWER) and LEVEL (Tilt 0°)', hint: 'Forks 0 cm and Tilt 0° on the dash. Flat forks slide into the two dark pockets under the pallet.', check: () => T.forkH <= 0.05 && Math.abs(T.tilt) <= 2 },
+    { t: 'Drive up to the ' + nm + ' pallet and STOP about 1 m away, SQUARE and CENTRED', hint: 'Square = the truck points straight at the pallet. Centred = each fork is lined up with a dark pocket. Go slowly.', ring: () => [p.x, p.z - 3.4],
+      check: () => { const pk = pocketOK(p, T); return stopped() && T.z > p.z - 4.3 && T.z < p.z - 2.45 && sq() && Math.abs(pk.lz - T.ss) < 0.12; } },
+    { t: 'Drive in SLOWLY until the pallet touches the backrest', hint: 'The forks slide into the pockets. If it stops you, the tip on the left says why.', check: () => pocketOK(p, T).depth >= 0.95 || T.carried === p },
+    { t: 'LIFT a little: forks 10 to 15 cm', hint: 'Stopped. Hold LIFT (Up arrow) for a moment. The pallet comes off the floor.', check: () => T.carried === p && T.forkH >= 0.08 && T.forkH <= 0.25 },
+    { t: 'TILT BACK (Q) so the load leans on the backrest', hint: 'Tilt 3° or more back.', check: () => T.carried === p && T.tilt >= 3 },
+    { t: 'Drive to the rack with the load LOW. STOP square about 1 m in front of the green slot', hint: 'Straight ahead (forward, F). Forks stay at 10 to 15 cm while you move.', ring: () => [p.x, 27.0], onEnter: () => goSlot(p.x, sz, 1.6, H90),
+      check: () => T.carried === p && stopped() && Math.abs(T.x - p.x) < 0.15 && T.z > 26.3 && T.z < 27.6 && sq() },
+    { t: 'Stopped: RAISE the load just ABOVE the orange beam (Forks about 170 cm)', hint: 'The pallet bottom must clear the beam. Look up: the seat view follows the forks.', check: () => T.carried === p && T.forkH >= 1.66 && T.forkH <= 2.1 },
+    { t: 'Creep in SLOWLY until the load is over the beam, LEVEL the forks, then LOWER it onto the beam', hint: 'Very slow. When the pallet sits on the beam, the load number on the dash goes to "none".', check: () => placedIn(p, p.x, sz, 1.6, 0.3) },
+    { t: 'Back out slowly (R, look behind), STOP, then LOWER the forks to the floor', hint: 'Forks out of the rack first, then down.', onEnter: () => { slotMark.visible = false; }, check: () => !T.carried && T.forkH <= 0.1 && T.z < 27.7 },
+  ];
+}
 const LESSONS = [
+  { title: 'First pallets: pick up and put on a low rack', easy: true, gentle: true,
+    blurb: 'The easy start. Three pallets out in the open and one low rack with only the first beam. Forks down and level, line up, drive in, lift a little, tilt back, carry it low, raise above the beam, set it down, back out. Three times. Lots of tips.',
+    start: [8.6, 17.4, H90], limit: LIM,
+    setup: () => { lessonRack(6.6, 14.7, 29.4, 30.5, 'n', 3, [1.6]);
+      L.ps = [8.6, 11.3, 14.0].map((x, i) => makePallet({ x, z: 23.4, h: H90, ah: H90, w: [300, 350, 380][i], loadH: [0.7, 0.8, 0.6][i], kind: i === 1 ? 'drum' : 'box' }));
+      L.ps.forEach(p => floorBox(p.x - 0.7, p.z - 0.8, p.x + 0.7, p.z + 0.8, 0x4da3ff, '')); },
+    steps: () => [S_ready(), ...zeroSteps(L.ps[0], 'first'), ...zeroSteps(L.ps[1], 'second (middle)'), ...zeroSteps(L.ps[2], 'third'), S_park('Right here, clear of the rack.')] },
   { title: 'Controls tour and the pre-shift check', blurb: 'Sit in the truck in the parking spot. Seatbelt, horn, direction lever, park brake, lift, lower, tilt, the BACK wheels steering, and the VOCAB labels. Then a walk-around check quiz and park it properly.',
     start: [6, 36, -H90], limit: LIM,
     steps: () => [
@@ -584,7 +621,7 @@ const LESSONS = [
       return [S_ready(), ...W.map((w, i) => ({ t: 'Drive through the green ring ' + (i + 1) + ' of ' + W.length + ': ' + w[2], hint: i === 1 ? 'Turn the wheel right: the BACK swings LEFT. Watch the outside cones behind you.' : 'Watch the tail! The counterweight swings out on the outside of every turn.', ring: () => [w[0], w[1]], check: () => at(w[0], w[1], 1.2) })),
         { t: 'Stop, then park right here', hint: '', check: () => stopped() }, S_park()];
     } },
-  { title: 'Picking up a pallet from the floor', blurb: 'One pallet in a marked box. Forks level and low, line up square, drive the forks all the way in, lift a little, tilt back, back out. Then put it back where it was.',
+  { title: 'Picking up a pallet from the floor', easy: true, blurb: 'One pallet in a marked box. Forks level and low, line up square, drive the forks all the way in, lift a little, tilt back, back out. Then put it back where it was.',
     start: [6, 12.5, -H90], limit: LIM,
     setup: () => { L.p = makePallet({ x: 6, z: 4.0, h: H90, ah: -H90, w: 600, loadH: 0.9 }); floorBox(5.3, 3.2, 6.7, 4.8, 0x4da3ff, 'PALLET'); floorLine(4.8, 6.1, 7.2, 6.1, 0xf2c200, 0.12); },
     steps: () => { const p = L.p; return [S_ready(),
@@ -597,7 +634,7 @@ const LESSONS = [
       { t: 'Put it back: drive forward to the blue box, stop, LEVEL the forks, LOWER the pallet to the floor', hint: 'Stopped, then forks level, then lower all the way.', check: () => placedIn(p, 6, 4.0, 0, 0.4) },
       S_clear(p),
       S_park()]; } },
-  { title: 'Carrying a load and setting it down in a marked spot', blurb: 'Pick up a pallet, carry it low and tilted back around a corner, and set it down square in the blue box on the other side of the floor.',
+  { title: 'Carrying a load and setting it down in a marked spot', easy: true, blurb: 'Pick up a pallet, carry it low and tilted back around a corner, and set it down square in the blue box on the other side of the floor.',
     start: [19, 12.5, -H90], limit: LIM,
     setup: () => { L.p = makePallet({ x: 19, z: 4.0, h: H90, ah: -H90, w: 750, loadH: 1.0 }); floorBox(18.3, 3.2, 19.7, 4.8, 0x4da3ff, ''); floorBox(4.8, 9.0, 6.2, 10.2, 0x3dff5a, 'SET IT HERE'); goSlot(5.5, 9.6, 0, Math.PI); },
     steps: () => { const p = L.p; return [S_ready(), S_pick(p),
@@ -654,11 +691,12 @@ function resetTruck(x, z, h) {
   TR.tip.rotation.set(0, 0, 0); TR.tip.position.set(0, 0, 0);
 }
 function startLesson(n) {
-  const d = LESSONS[n - 1]; if (!d) return;
+  const d = LESSONS[n]; if (!d) return;
   for (const c of CONES) LESSONG.remove(c.mesh); CONES.length = 0;
   for (const p of PEOPLE) LESSONG.remove(p.mesh); PEOPLE.length = 0;
   while (LESSONG.children.length) LESSONG.remove(LESSONG.children[0]);
   clearLessonPallets(); slotMark.visible = false;
+  for (let i = RACKS.length - 1; i >= 0; i--) if (RACKS[i].lesson) RACKS.splice(i, 1);
   Object.assign(L, { n, def: d, on: true, done: false, step: 0, t0: now, flags: {}, quizDone: false, inZone: new Set(), revT: 0, cnt: 0, timer: d.timer || 0, p: null, q: null });
   MISTAKES.length = 0; for (const k in lastM) delete lastM[k]; showScore();
   $('tipBox').hidden = true; $('minus').hidden = true; $('msg').hidden = true; tipT = minusT = msgT = 0;
@@ -709,11 +747,12 @@ function finish(timeUp) {
   else if (!n) t += ' A clean run: no mistakes!';
   $('doneText').textContent = t;
   fillList($('doneList'));
-  $('doneNext').hidden = L.n >= LESSONS.length;
+  $('doneNext').hidden = L.n >= LESSONS.length - 1;
   $('done').hidden = false;
   if (!timeUp) { try { const d = JSON.parse(localStorage.getItem('liftReadyDone') || '{}'); d[L.n] = 1; localStorage.setItem('liftReadyDone', JSON.stringify(d)); } catch (e) { } }
 }
 function leaveTruck() {
+  kgFlash('leave');
   if (!L.on || L.done) return;
   const s = L.steps[L.step];
   const bad = [];
@@ -758,27 +797,27 @@ $('quizNext').onclick = () => { qi++; if (qi >= QUIZ.length) { $('quiz').hidden 
 function openMenu() {
   const box = $('menuList'); box.innerHTML = '';
   let done = {}; try { done = JSON.parse(localStorage.getItem('liftReadyDone') || '{}'); } catch (e) { }
-  LESSONS.forEach((d, i) => { const b = document.createElement('button'); b.className = 'item' + (done[i + 1] ? ' done' : ''); b.innerHTML = '<b></b><span></span>'; b.firstChild.textContent = (i + 1) + ' · ' + d.title; b.lastChild.textContent = d.blurb; b.onclick = () => openStart(i + 1); box.appendChild(b); });
+  LESSONS.forEach((d, i) => { const b = document.createElement('button'); b.className = 'item' + (done[i] ? ' done' : ''); b.innerHTML = '<b></b><span></span>'; b.firstChild.textContent = i + ' · ' + d.title; b.lastChild.textContent = d.blurb; b.onclick = () => openStart(i); box.appendChild(b); });
   $('menu').hidden = false;
 }
 let pendingLesson = 1;
 function openStart(n) {
-  pendingLesson = n; const d = LESSONS[n - 1];
+  pendingLesson = n; const d = LESSONS[n];
   $('menu').hidden = true; $('startTitle').textContent = 'Lesson ' + n + ': ' + d.title; $('startText').textContent = d.blurb;
   $('startGoals').textContent = (testMode() ? 'TEST mode: mistakes show on the finish card. ' : 'PRACTICE mode: each mistake shows a −1 and a tip. ') + 'Each mistake costs 1 point and you keep going.' + (d.timer ? ' You have ' + mmss(d.timer) + '.' : '');
   $('start').hidden = false;
 }
 $('goBtn').onclick = () => { startAudio(); startLesson(pendingLesson); };
 $('startMenu').onclick = () => { $('start').hidden = true; openMenu(); };
-$('menuClose').onclick = () => { $('menu').hidden = true; if (!L.on) openStart(1); };
+$('menuClose').onclick = () => { $('menu').hidden = true; if (!L.on) openStart(0); };
 $('lessonBtn').onclick = () => openMenu();
-$('doneNext').onclick = () => openStart(Math.min(LESSONS.length, L.n + 1));
+$('doneNext').onclick = () => openStart(Math.min(LESSONS.length - 1, L.n + 1));
 $('doneAgain').onclick = () => startLesson(L.n);
 $('doneMenu').onclick = () => { $('done').hidden = true; openMenu(); };
 $('mistBtn').onclick = () => { fillList($('mlistOl')); $('mlist').hidden = false; };
 $('mlistClose').onclick = () => { $('mlist').hidden = true; };
-$('mlistRestart').onclick = () => startLesson(L.n || 1);
-$('tipRestart').onclick = () => startLesson(L.n || 1);
+$('mlistRestart').onclick = () => startLesson(L.on ? L.n : 0);
+$('tipRestart').onclick = () => startLesson(L.on ? L.n : 0);
 $('tipBack').onclick = () => putBack();
 $('unpause').onclick = () => togglePause(false);
 
@@ -844,16 +883,17 @@ function keyAction(c) {
   else if (c === 'KeyL') leaveTruck();
   else if (c === 'KeyH') hornPress();
 }
-function toggleBelt() { T.belt = !T.belt; T.left = false; msg(T.belt ? 'Seatbelt buckled' : 'Seatbelt OFF', 1.2); hap('tap'); clickSound(); }
-function togglePB() { T.pb = !T.pb; msg(T.pb ? 'Park brake ON' : 'Park brake off', 1.2); clickSound(); }
+function toggleBelt() { kgFlash('belt'); T.belt = !T.belt; T.left = false; msg(T.belt ? 'Seatbelt buckled' : 'Seatbelt OFF', 1.2); hap('tap'); clickSound(); }
+function togglePB() { kgFlash('pb'); T.pb = !T.pb; msg(T.pb ? 'Park brake ON' : 'Park brake off', 1.2); clickSound(); }
 function setDir(d) {
+  kgFlash(d === 1 ? 'fwd' : d === 0 ? 'neu' : 'rev');
   if (T.dir === d) return;
   T.dir = d; clickSound();
   if (d === -1) { msg('REVERSE: look behind (B) before you move', 1.8); }
   if (d === 1 && T.look) { T.look = false; }
 }
-function toggleLook() { T.look = !T.look; }
-function hornPress() { T.hornT = now; }
+function toggleLook() { kgFlash('look'); T.look = !T.look; }
+function hornPress() { kgFlash('horn'); T.hornT = now; }
 function togglePause(v) { paused = v === undefined ? !paused : v; $('pauseCard').hidden = !paused; $('pauseBtn').classList.toggle('on', paused); if (paused) audioQuiet(); }
 
 // ---------- inputs: touch ----------
@@ -953,7 +993,7 @@ function readInputs(dt) {
   }
   if (OVR) { if (OVR.thr !== undefined) thr = OVR.thr; if (OVR.brk !== undefined) brk = OVR.brk; if (OVR.steer !== undefined) { st = OVR.steer; src = 'direct'; } if (OVR.lift !== undefined) lift = OVR.lift; if (OVR.tilt !== undefined) tilt = OVR.tilt; if (OVR.ss !== undefined) ss = OVR.ss; if (OVR.horn) horn = true; }
   if (horn) T.hornT = now;
-  Object.assign(I, { thr, brk, lift, tilt, ssc: ss, horn });
+  Object.assign(I, { thr, brk, lift, tilt, ssc: ss, horn, steerIn: st !== null && Math.abs(st) > 0.05 });
   // steering: keyboard turns the wheel at a steady rate; touch, tilt and the stick go straight to where you point
   let target = st;
   if (target === null) target = SET.centre === 'on' ? 0 : T.steer;
@@ -992,7 +1032,10 @@ function step(dt) {
     const r = checkPose(nx);
     for (const ch of r.cones) knockCone(ch.c, ch.part);
     if (r.hit) {
-      if (r.hit.kind !== 'soft') { mistake(r.hit.title, r.hit.why); hap('bump'); if (r.hit.kind === 'person') r.hit.obj.hit = true; bumpSound(); }
+      if (r.hit.kind === 'coach') {        // fl2: the forks touched the pallet face, not the pockets: say why (a point only if it was a real bump)
+        if (Math.abs(T.v) > 0.9) mistake(r.hit.title, r.hit.why); else coachTip(r.hit.why);
+        hap('bump');
+      } else if (r.hit.kind !== 'soft') { mistake(r.hit.title, r.hit.why); hap('bump'); if (r.hit.kind === 'person') r.hit.obj.hit = true; bumpSound(); }
       T.v = 0; T.aLong = 0; T.aLat = 0;
     } else { T.x = nx.x; T.z = nx.z; T.h = wrapA(nx.h); }
   }
@@ -1101,7 +1144,7 @@ const VIEWS = ['seat', 'chase', 'overhead'];
 let viewMode = 'seat', lookAng = 0, lookUp = 0;
 const camPos = new THREE.Vector3(), camTgt = new THREE.Vector3();
 function setView(v) { viewMode = v; $('viewBtn').innerHTML = 'VIEW: ' + v.toUpperCase() + '<kbd>V</kbd>'; camSnap = true; }
-function cycleView() { setView(VIEWS[(VIEWS.indexOf(viewMode) + 1) % VIEWS.length]); }
+function cycleView() { kgFlash('view'); setView(VIEWS[(VIEWS.indexOf(viewMode) + 1) % VIEWS.length]); }
 let camSnap = true;
 function updateCamera(dt) {
   TR.root.updateMatrixWorld(true);
@@ -1150,6 +1193,7 @@ const VOCAB = [
   ['Stability triangle', 'root', [-0.55, 0.05, 0], 'idea', 'Front wheels + the middle of the steer axle make a triangle. Keep the centre of gravity inside it or the truck tips.'],
 ];
 function toggleVocab() {
+  kgFlash('vocab');
   VOC.on = !VOC.on; $('vocabBtn').classList.toggle('on', VOC.on);
   $('vocabLayer').hidden = !VOC.on; $('gloss').hidden = !VOC.on; TR.tri.visible = VOC.on; TR.lcm.visible = VOC.on;
   document.body.classList.toggle('vocabOn', VOC.on); vocabOffset();
@@ -1189,12 +1233,54 @@ function updateTruck(dt) {
   TR.spot.visible = T.dir === -1;
 }
 
+// ---------- KEY GUIDE (fl2, Rory's idea from Motocross) ----------
+// A small card with ONLY the keys this lesson uses (with the game-controller and phone versions). A row lights up while
+// you use it. KEYS in the top bar (and SETTINGS) turns it on / off; on by default, remembered in this browser.
+const KG = {
+  belt: ['K', 'Seatbelt', 'D-pad ↑', 'SEATBELT'], pb: ['X', 'Park brake', 'D-pad ↓', 'BRAKE (top)'], fwd: ['F', 'Forward', 'B', 'F'], neu: ['N', 'Neutral', 'D-pad ←', 'N'],
+  rev: ['R', 'Reverse', 'B', 'R'], gas: ['W', 'Accelerator', 'RT', 'GAS'], brake: ['S', 'Brake', 'LT', 'BRAKE'], steer: ['A / D', 'Steer', 'Left stick', 'Wheel'],
+  lift: ['↑ / ↓', 'Lift / lower', 'Right stick ↑↓', 'LIFT / LOWER'], tilt: ['Q / E', 'Tilt back / fwd', 'Right stick ←→', 'TILT'], ss: ['Z / C', 'Side-shift', 'LB / RB', 'SHIFT'],
+  horn: ['H', 'Horn', 'A', 'HORN'], look: ['B', 'Look behind', 'X', 'LOOK'], view: ['V', 'View', 'Y', 'VIEW'], vocab: ['G', 'Vocab labels', 'Back', 'VOCAB'], leave: ['L', 'Leave truck', 'D-pad →', 'LEAVE'],
+};
+const KG_SETS = [
+  ['belt', 'pb', 'fwd', 'rev', 'neu', 'gas', 'brake', 'steer', 'lift', 'tilt', 'look', 'leave'],
+  ['belt', 'horn', 'fwd', 'neu', 'pb', 'lift', 'tilt', 'steer', 'view', 'vocab', 'leave'],
+  ['belt', 'pb', 'fwd', 'rev', 'neu', 'gas', 'brake', 'steer', 'look', 'leave'],
+  ['belt', 'pb', 'fwd', 'neu', 'gas', 'brake', 'steer', 'view', 'leave'],
+  ['belt', 'pb', 'fwd', 'rev', 'neu', 'gas', 'brake', 'steer', 'lift', 'tilt', 'look', 'leave'],
+  ['belt', 'pb', 'fwd', 'rev', 'neu', 'gas', 'brake', 'steer', 'lift', 'tilt', 'look', 'leave'],
+  ['belt', 'pb', 'fwd', 'rev', 'neu', 'gas', 'brake', 'steer', 'lift', 'tilt', 'look', 'leave'],
+  ['belt', 'pb', 'fwd', 'rev', 'neu', 'gas', 'brake', 'steer', 'lift', 'tilt', 'ss', 'look', 'horn', 'leave'],
+  ['belt', 'pb', 'fwd', 'rev', 'neu', 'gas', 'brake', 'steer', 'lift', 'tilt', 'look', 'horn', 'leave'],
+];
+const kgT = {};
+function kgFlash(id) { kgT[id] = performance.now(); }
+let kgDev = '', kgLesson = -1;
+function kgRender() {
+  const coarse = matchMedia('(pointer: coarse)').matches, dev = PAD.on ? 'pad' : coarse ? 'phone' : 'key';
+  if (dev === kgDev && kgLesson === L.n) return; kgDev = dev; kgLesson = L.n;
+  $('kgDev').textContent = dev === 'pad' ? '(controller)' : dev === 'phone' ? '(screen buttons)' : '';
+  $('kgRows').innerHTML = (KG_SETS[L.n] || KG_SETS[0]).map(id => { const k = KG[id]; const main = dev === 'pad' ? k[2] : dev === 'phone' ? k[3] : k[0];
+    const other = dev === 'key' ? '🎮 ' + k[2] : dev === 'pad' ? k[0] : ''; return '<div class="kr" data-k="' + id + '"><b>' + main + '</b><span>' + k[1] + '</span><small>' + other + '</small></div>'; }).join('');
+}
+function kgTick() {
+  const show = SET.keys === 'on' && L.on && !L.done;
+  $('keyGuide').hidden = !show; $('keysBtn').classList.toggle('on', SET.keys === 'on'); $('keysSet').textContent = 'KEY GUIDE: ' + (SET.keys === 'on' ? 'ON' : 'OFF');
+  if (!show) return; kgRender();
+  const t = performance.now(), live = { gas: I.thr > 0.02, brake: I.brk > 0.02, steer: I.steerIn, lift: !!I.lift, tilt: !!I.tilt, ss: !!I.ssc, horn: now - T.hornT < 0.25 };
+  for (const el of $('kgRows').children) { const id = el.dataset.k; el.classList.toggle('hit', !!live[id] || t - (kgT[id] || -1e9) < 400); }
+}
+function toggleKeys() { SET.keys = SET.keys === 'on' ? 'off' : 'on'; saveSet(); kgDev = ''; }
+$('keysBtn').onclick = () => toggleKeys();
+$('keysSet').onclick = () => toggleKeys();
+
 // ---------- dash / UI ----------
 let uiT = 0;
 function updateUI(dt) {
   if (minusT > 0) { minusT -= dt; if (minusT <= 0) $('minus').hidden = true; }
   if (tipT > 0) { tipT -= dt; if (tipT <= 0) $('tipBox').hidden = true; }
   if (msgT > 0) { msgT -= dt; if (msgT <= 0) { msgT = 0; $('msg').hidden = true; } }
+  kgTick(); document.body.classList.toggle('tipOn', !$('tipBox').hidden);
   uiT -= dt; if (uiT > 0) return; uiT = 0.08;
   $('spd').textContent = (Math.abs(T.v) * 3.6).toFixed(1);
   $('limitSign').textContent = Math.round(zoneLimit() * 3.6);
@@ -1296,6 +1382,28 @@ function frame(t) {
   updateTruck(dt); updateCamera(dt); updateUI(dt); soundTick(); updateVocab();
   if (T.risk > 0.85 && L.on && !T.tipped) { stabBeepT -= dt; if (stabBeepT <= 0) { beep(1400, 0, 0.08, 0.04); stabBeepT = 0.3; } }
   renderer.render(scene, camera);
+  forkCam();
+}
+// ---------- FORK CAMERA (fl2) ----------
+// From the seat the carriage and backrest hide the bottom of the pallet. Like the fork cameras on real trucks, a small
+// picture shows the fork tips and the pallet pockets whenever the forks are low and a pallet is close in front.
+const fcam = new THREE.PerspectiveCamera(72, 16 / 9, 0.03, 40);
+let fcOn = false;
+function forkCam() {
+  let near = false;
+  if (L.on && !L.done && !VOC.on && !T.tipped && T.forkH < 0.6 && viewMode === 'seat' && !T.look) for (const p of PALLETS) {
+    if (p.carried || p.stat || Math.abs(p.y - T.forkH) > 0.5) continue; const [lx, lz] = toLocal(T, p.x, p.z); if (lx > 0.4 && lx < 6 && Math.abs(lz) < 1.6) { near = true; break; }
+  }
+  fcOn = near; $('fcLabel').hidden = !near; if (!near) return;
+  const el = $('fcLabel').getBoundingClientRect(), H = innerHeight;
+  const w = Math.round(el.width), h = Math.round(el.height - 18), x = Math.round(el.left), y = Math.round(H - el.bottom);
+  TR.car.updateMatrixWorld(true);
+  fcam.position.copy(TR.car.localToWorld(new THREE.Vector3(0.06, 0.24, 0)));
+  fcam.lookAt(TR.car.localToWorld(new THREE.Vector3(2.4, 0.0, 0)));
+  fcam.aspect = w / h; fcam.updateProjectionMatrix();
+  renderer.setScissorTest(true); renderer.setScissor(x, y, w, h); renderer.setViewport(x, y, w, h);
+  renderer.render(scene, fcam);
+  renderer.setScissorTest(false); renderer.setViewport(0, 0, innerWidth, innerHeight);
 }
 
 // ---------- test hook ----------
@@ -1324,7 +1432,7 @@ const FORK = window.FORK = {
   leave: () => leaveTruck(),
   check: (dx = 0, dz = 0, dh = 0) => { const r = checkPose({ x: T.x + dx, z: T.z + dz, h: T.h + dh, forkH: T.forkH, tilt: T.tilt, ss: T.ss }); return r.hit ? { kind: r.hit.kind, title: r.hit.title, part: r.hit.part, obj: r.hit.obj && (r.hit.obj.id || r.hit.obj.name || r.hit.obj.title || r.hit.obj.x0) } : null; },
   mlog: () => MISTAKES.map(m => [m.title, +m.t.toFixed(1), +m.x.toFixed(2), +m.z.toFixed(2)]),
-  lessons: LESSONS.length,
+  lessons: LESSONS.length - 1,
   slots: () => L.slots,
   people: () => PEOPLE.map(p => [p.x, p.z]),
   freezePeople: () => PEOPLE.forEach(p => p.speed = 0),
@@ -1333,6 +1441,6 @@ const FORK = window.FORK = {
 // ---------- start ----------
 flushBatch();
 updateTruck(0);
-const qn = +(new URLSearchParams(location.search).get('lesson') || 0);
-if (qn >= 1 && qn <= LESSONS.length) openStart(qn); else openMenu();
+const qs = new URLSearchParams(location.search).get('lesson'), qn = qs === null ? -1 : +qs;
+if (qn >= 0 && qn < LESSONS.length) openStart(qn); else openMenu();
 requestAnimationFrame(frame);
