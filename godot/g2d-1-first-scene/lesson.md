@@ -139,14 +139,18 @@ More logos | Ctrl+D duplicate × 3 | Modulate colours · Rotation 45°
 | **Texture** | icon.svg |
 
 1. With **Main** selected, click the **+** ![Add Child Node button: a plus sign](../../assets/godot/icon-add-child-node.png) button at the top of the Scene dock (**Add Child Node**, Shortcut: Ctrl+A). The **Create New Node** window opens.
+
 @figure ../../assets/godot/create-new-node-window.png The Create New Node window. Type in the Search box at the top to find a node instead of scrolling the long list.
 
 2. Type `sprite2d`, click **Sprite2D** and click **Create**. **Sprite2D** appears, indented under Main.
-3. Drag **icon.svg** ![icon.svg in the FileSystem dock, under res://](../../assets/godot/icon-file-icon-svg.png) from the **FileSystem** dock onto the empty **Texture** box ![Texture box in the Inspector, showing <empty>](../../assets/godot/inspector-texture-empty.png) in the **Inspector**. The Godot logo appears in the viewport.
 
 @figure ../../assets/godot/search-sprite2d.png Searching sprite2d: pick Sprite2D (highlighted), not AnimatedSprite2D just above it.
 
 > **Pick the right one:** **Sprite2D**, not **Sprite3D** or **AnimatedSprite2D**. Sprite2D is the plain 2D picture node.
+
+3. Drag **icon.svg** ![icon.svg in the FileSystem dock, under res://](../../assets/godot/icon-file-icon-svg.png) from the **FileSystem** dock onto the empty **Texture** box ![Texture box in the Inspector, showing <empty>](../../assets/godot/inspector-texture-empty.png) in the **Inspector**. The Godot logo appears in the viewport.
+
+@figure ../../assets/godot/inspector-texture-filled.png The Texture box now shows the Godot logo. The curved arrow beside it means the setting was changed; clicking it would empty the box again.
 
 ### 3C · Place it, turn it, scale it
 
