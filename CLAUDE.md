@@ -4,7 +4,7 @@ Rory's lessons are now split into TWO sites / phone apps. Both are GitHub Pages 
 
 | App | Address | Repo | Home page shows |
 |---|---|---|---|
-| **Sisler CREATE: 3D Game Design** (students) | https://rorywinters.github.io | `rorywinters/rorywinters.github.io` (this repo) | ONLY Blender, Construct 3, Piskel, Unreal Engine, Unity |
+| **3D Game Design** (no "Sisler" in titles) (students) | https://rorywinters.github.io | `rorywinters/rorywinters.github.io` (this repo) | ONLY Blender, Construct 3, Piskel, Unreal Engine, Unity |
 | **Winters Innovative Solutions (WIS)** (Rory / company) | https://winters-innovative-solutions.github.io | `winters-innovative-solutions/winters-innovative-solutions.github.io` | Every section, plus a card to the Sisler page |
 
 ## Rules
