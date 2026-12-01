@@ -1,5 +1,12 @@
 [
   {
+    "id": "forklift-fl1",
+    "date": "Nov 30",
+    "title": "NEW: Lift Ready forklift simulator (build fl-1)",
+    "url": "/driving/forklift/",
+    "note": "Rear-wheel steering (the tail swings out), 8 lessons from the controls tour to a timed job with people walking, VOCAB labels, tip-over with the stability triangle, keyboard / touch / game controller. Forklift tile (draft) on the Driving page."
+  },
+  {
     "id": "mx-1",
     "date": "Nov 30",
     "title": "NEW: Motocross dirt bike (mx-20261130-1)",

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- LIFT READY - FORKLIFT SIMULATOR - F1 (build fl-1)
+     A counterbalance forklift in a warehouse. The big lesson: REAR-WHEEL STEERING (the back swings out the
+     opposite way to a car, it turns very tight, watch the tail). 8 lessons, easy to hard. Mistakes cost 1 point
+     (like Road Ready). Keyboard, phone touch, tilt, and a USB / Bluetooth game controller. Test hook: window.FORK -->
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Lift Ready: Forklift Simulator · Winters Innovative Solutions</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #1a1c20; color: #eee;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; user-select: none; -webkit-user-select: none; }
+  #view { position: fixed; inset: 0; }
+  #view canvas { display: block; width: 100%; height: 100%; }
+  button { font: inherit; font-weight: 700; border: 0; border-radius: 8px; color: #fff; background: #4b4f55; padding: 8px 10px; cursor: pointer; touch-action: none; }
+  button.on { background: #2c6cb5; }
+  kbd { font: 700 10px system-ui, sans-serif; background: rgba(255,255,255,.18); border-radius: 3px; padding: 0 4px; margin-left: 3px; }
+  @media (hover: none) and (pointer: coarse) { kbd, .keys { display: none !important; } }
+  [hidden] { display: none !important; }
+
+  /* top bar (one row) */
+  #top { position: fixed; top: 6px; left: 8px; right: 210px; display: flex; gap: 5px; align-items: center; flex-wrap: nowrap; white-space: nowrap; z-index: 5; overflow: hidden; }
+  #top .title { font-weight: 900; letter-spacing: 1px; color: #ffcc33; text-shadow: 0 1px 3px #000; margin-right: 2px; }
+  #top a.home { display: inline-flex; align-items: center; text-decoration: none; color: #fff; background: #2c3440; border-radius: 8px; padding: 6px 9px; font-weight: 700; font-size: 13px; }
+  #top button { font-size: 13px; padding: 6px 8px; background: rgba(40,44,50,.88); }
+  #top button.on { background: #2c6cb5; }
+  #top button.warnOn { background: #a3261d; }
+  #beltBtn.on { background: #1a8a3a; }
+  #pbBtn.on { background: #b3261d; }
+  @media (max-width: 1250px) { #top .title { display: none; } }
+  @media (max-width: 1000px) { #top kbd, #top .lbl2 { display: none; } #top button { padding: 5px 6px; font-size: 12px; } #top a.home { padding: 5px 7px; font-size: 12px; } #top .hl { display: none; } }
+  #score { position: fixed; top: 6px; right: 8px; z-index: 5; display: flex; gap: 6px; align-items: center; }
+  #ptsChip { font-weight: 800; font-size: 14px; background: rgba(20,22,26,.85); padding: 6px 10px; border-radius: 8px; }
+  #ptsChip.neg { color: #ff6b5e; }
+  #mistBtn { font-size: 13px; padding: 6px 9px; background: rgba(110,40,30,.9); }
+  #timer { font-weight: 800; font-size: 14px; background: rgba(20,22,26,.85); padding: 6px 10px; border-radius: 8px; color: #ffd84a; }
+  body.testMode #ptsChip, body.testMode #mistBtn { display: none; }
+  #testBadge { position: fixed; top: 44px; right: 8px; z-index: 5; background: #7c2d12; color: #fff; font-weight: 900; padding: 3px 9px; border-radius: 6px; font-size: 12px; }
+
+  /* goal box */
+  #goal { position: fixed; top: 44px; left: 50%; transform: translateX(-50%); z-index: 4; width: min(520px, calc(100% - 330px)); min-width: 300px;
+    background: rgba(14,24,40,.86); border: 2px solid #2a4f80; border-radius: 10px; padding: 6px 10px; pointer-events: none; }
+  #goalStep { font-size: 11px; font-weight: 800; letter-spacing: 1px; color: #4dff66; }
+  #goalText { font-size: 15px; font-weight: 800; line-height: 1.25; }
+  #goalHint { font-size: 12px; color: #c4d3e6; line-height: 1.3; margin-top: 2px; }
+  #goal.min #goalHint { display: none; }
+
+  /* messages */
+  #msg { position: fixed; top: 34%; left: 50%; transform: translateX(-50%); background: rgba(20,60,110,.92); padding: 8px 16px; border-radius: 10px; font-weight: 800;
+    z-index: 6; text-align: center; max-width: min(560px, 92vw); pointer-events: none; font-size: 16px; }
+  #stabWarn { position: fixed; top: 24%; left: 50%; transform: translateX(-50%); z-index: 6; background: #b91c1c; color: #fff; font-weight: 900; padding: 8px 16px;
+    border-radius: 10px; border: 3px solid #fff; animation: flash .5s infinite alternate; pointer-events: none; text-align: center; }
+  @keyframes flash { from { background: #b91c1c; } to { background: #f59e0b; } }
+  #minus { position: fixed; left: 50%; top: 46%; transform: translateX(-50%); z-index: 6; color: #ff5a5a; font-size: 34px; font-weight: 900; text-shadow: 0 2px 6px #000; pointer-events: none; }
+  #tipBox { position: fixed; left: 12px; top: 92px; z-index: 6; width: min(330px, 40vw); background: rgba(60,30,20,.94); border: 2px solid #e3a33a; color: #ffe2b0;
+    border-radius: 10px; padding: 7px 10px; font-size: 13px; line-height: 1.35; pointer-events: none; }
+  #tipBox b { display: block; color: #ffb36b; }
+  #lookBadge { position: fixed; top: 50%; left: 50%; transform: translate(-50%,-50%); z-index: 3; font-weight: 900; font-size: 15px; color: #ffd84a; background: rgba(0,0,0,.55);
+    padding: 4px 10px; border-radius: 8px; pointer-events: none; }
+
+  /* dash (fork height, tilt, load, stability) */
+  #dash { position: fixed; right: 8px; top: 44px; z-index: 4; width: 196px; background: rgba(14,16,20,.88); border: 2px solid #2d333b; border-radius: 10px; padding: 6px 8px;
+    font-size: 12px; pointer-events: none; }
+  #dash .r { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; line-height: 1.35; }
+  #dash .r b { font-size: 15px; }
+  #dash .big { font-size: 26px !important; }
+  #dirShow { font-size: 22px; font-weight: 900; letter-spacing: 3px; }
+  #dirShow .d { color: #4b5563; } #dirShow .d.on { color: #4dff66; } #dirShow .d.on.rv { color: #ffb020; }
+  #stabBar { height: 10px; background: #263040; border-radius: 5px; overflow: hidden; margin: 3px 0 2px; }
+  #stabFill { height: 100%; width: 0; background: #22c55e; }
+  #lamps { display: flex; gap: 5px; margin-top: 3px; flex-wrap: wrap; }
+  #lamps span { font-size: 10px; font-weight: 900; padding: 1px 5px; border-radius: 4px; background: #222831; color: #556; }
+  #lamps span.lit { background: #7f1d1d; color: #ffb4b4; } #lamps span.ok { background: #14532d; color: #a7f3c0; }
+  #limitSign { display: inline-block; background: #fff; color: #111; border: 2px solid #111; border-radius: 4px; font-weight: 900; padding: 0 4px; font-size: 13px; }
+
+  /* touch controls */
+  #controls { position: fixed; left: 0; right: 0; bottom: 0; height: 170px; z-index: 4; pointer-events: none; }
+  #controls > * { pointer-events: auto; }
+  #wheelWrap { position: absolute; left: 14px; bottom: 10px; width: 150px; height: 150px; touch-action: none; cursor: grab; }
+  #wheel { width: 100%; height: 100%; }
+  #hornBtn { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 56px; height: 56px; border-radius: 50%; background: #3b3f46; font-size: 11px; padding: 0; border: 2px solid #666; }
+  #hornBtn.on { background: #c98a00; }
+  #dirLever { position: absolute; left: 176px; bottom: 12px; display: flex; flex-direction: column; gap: 4px; }
+  #dirLever button { width: 52px; height: 42px; font-size: 18px; background: rgba(40,44,50,.92); }
+  #dirLever button.on { background: #1a8a3a; } #dirLever button.on.rv { background: #c2410c; }
+  #dirLever small { text-align: center; font-size: 10px; color: #bbb; font-weight: 700; }
+  #hyd { position: absolute; right: 196px; bottom: 10px; display: grid; grid-template-columns: 64px 64px; gap: 5px; }
+  #hyd button { height: 44px; font-size: 12px; line-height: 1.1; background: rgba(40,44,50,.92); padding: 2px; }
+  #hyd button.on { background: #2c6cb5; }
+  #hyd .lift { background: rgba(30,60,100,.92); }
+  #hyd .tilt { background: rgba(70,50,20,.92); }
+  #hyd .ss { height: 30px; font-size: 11px; background: rgba(50,50,60,.92); }
+  #brakeBtn { position: absolute; right: 104px; bottom: 10px; width: 84px; height: 84px; background: #8c1e1e; font-size: 16px; }
+  #brakeBtn.on { background: #e33; }
+  #gasBtn { position: absolute; right: 12px; bottom: 10px; width: 84px; height: 130px; background: rgba(30,32,36,.92); border: 2px solid #555; border-radius: 10px; overflow: hidden; touch-action: none; }
+  #gasFill { position: absolute; left: 0; right: 0; bottom: 0; height: 0; background: linear-gradient(#5ee36b, #1a9a3a); }
+  #gasBtn span { position: relative; font-size: 14px; }
+  @media (max-height: 520px) {
+    #controls { height: 128px; }
+    #wheelWrap { width: 112px; height: 112px; left: 8px; bottom: 6px; }
+    #hornBtn { width: 42px; height: 42px; font-size: 9px; }
+    #dirLever { left: 126px; bottom: 6px; gap: 2px; } #dirLever button { width: 44px; height: 32px; font-size: 15px; }
+    #hyd { right: 156px; bottom: 6px; grid-template-columns: 54px 54px; gap: 3px; } #hyd button { height: 34px; font-size: 10px; } #hyd .ss { height: 24px; }
+    #brakeBtn { right: 82px; bottom: 6px; width: 68px; height: 66px; font-size: 13px; }
+    #gasBtn { right: 8px; bottom: 6px; width: 68px; height: 100px; }
+    #dash { width: 160px; font-size: 10px; padding: 4px 6px; top: 40px; } #dash .r b { font-size: 12px; } #dash .big { font-size: 18px !important; } #dirShow { font-size: 16px; }
+    #goal { top: 40px; padding: 4px 8px; width: min(440px, calc(100% - 360px)); min-width: 250px; } #goalText { font-size: 13px; } #goalHint { font-size: 11px; }
+    #tipBox { top: 104px; font-size: 12px; width: min(260px, 32vw); }
+    #score { gap: 4px; } #ptsChip, #timer { font-size: 12px; padding: 5px 7px; } #mistBtn { font-size: 11px; padding: 5px 6px; }
+    #top { right: 190px; }
+  }
+
+  /* settings panel */
+  #setPanel { position: fixed; top: 44px; left: 8px; z-index: 25; width: min(440px, calc(100vw - 16px)); max-height: calc(100vh - 52px); max-height: calc(100dvh - 52px);
+    overflow-y: auto; background: rgba(24,27,32,.98); border: 2px solid #3a4b63; border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; gap: 7px; font-size: 13px; }
+  #setPanel .row { display: flex; flex-wrap: wrap; gap: 6px; }
+  #setPanel button { font-size: 13px; padding: 7px 10px; background: #3a3f46; }
+  #setPanel button.on { background: #2c6cb5; }
+  #setPanel .help { font-size: 12px; line-height: 1.5; color: #cfd8e3; border-top: 1px solid #3a4b63; padding-top: 6px; }
+  #setPanel .help b { color: #fff; }
+  #setPanel a { color: #9cc9ff; }
+  #setPanel h4 { margin: 4px 0 0; font-size: 13px; color: #ffd84a; }
+  #padTest { font-size: 11px; line-height: 1.45; color: #cfd8e3; background: #1d2530; border-radius: 8px; padding: 6px 8px; }
+  #padTest small span { margin-right: 8px; white-space: nowrap; }
+
+  /* cards */
+  .over { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 30; padding: 10px; background: rgba(0,0,0,.45); }
+  .card { background: #2b2e33; border-radius: 12px; padding: 14px 18px; width: min(560px, 100%); max-height: calc(100vh - 20px); max-height: calc(100dvh - 20px); overflow-y: auto;
+    box-shadow: 0 4px 24px rgba(0,0,0,.6); }
+  .card h2 { margin: 2px 0 8px; font-size: 22px; color: #ffcc33; }
+  .card p { line-height: 1.4; margin: 6px 0; }
+  .card .btns { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 10px; }
+  .card .btns button { font-size: 16px; padding: 9px 18px; background: #1a9a3a; }
+  .card .btns button.alt { background: #3a3f46; }
+  #menu .item { display: block; width: 100%; text-align: left; margin: 5px 0; font-size: 15px; padding: 8px 12px; background: #353a42; }
+  #menu .item span { display: block; font-weight: 400; font-size: 12px; color: #ccc; }
+  #menu .item.done b::after { content: '  ✔'; color: #4dff66; }
+  #menu .item:hover, #menu .item:focus { background: #3e5878; }
+  .mlist { list-style: none; margin: 8px 0; padding: 0; text-align: left; max-height: 40vh; overflow-y: auto; font-size: 13px; }
+  .mlist li { padding: 5px 0; border-top: 1px solid #444; } .mlist li:first-child { border-top: 0; }
+  .mlist .mt { color: #9fb8d8; margin-right: 6px; } .mlist .mw { display: block; color: #cfd8e3; font-size: 12px; }
+  .mlist li.none { color: #9fe0a8; }
+  #tipped .card { border: 3px solid #e33; }
+  #done .card { border: 3px solid #4dff66; }
+  #quiz .card { border: 3px solid #2c6cb5; }
+  #quiz .q { font-weight: 800; font-size: 16px; margin: 6px 0; }
+  #quiz .opts button { display: block; width: 100%; text-align: left; margin: 5px 0; background: #353a42; font-size: 14px; padding: 9px 12px; }
+  #quiz .opts button.right { background: #166534; } #quiz .opts button.wrong { background: #7f1d1d; }
+  #quizFb { min-height: 2.6em; font-size: 13px; color: #cfe3ff; }
+  .tri { display: block; margin: 6px auto; max-width: 100%; }
+  #doneVerdict { font-size: 22px; font-weight: 900; } #doneVerdict.pass { color: #4dff66; } #doneVerdict.fail { color: #ff4a3d; }
+
+  /* vocab labels */
+  #vocabLayer { position: fixed; inset: 0; z-index: 3; pointer-events: none; }
+  .vl { position: absolute; transform: translate(-50%, -100%); background: rgba(255,214,0,.95); color: #111; font-weight: 900; font-size: 12px; padding: 2px 6px; border-radius: 5px;
+    white-space: nowrap; box-shadow: 0 1px 4px rgba(0,0,0,.6); }
+  .vl::after { content: ''; position: absolute; left: 50%; bottom: -14px; width: 2px; height: 14px; background: #ffd600; transform: translateX(-50%); }
+  .vl.ctl { background: rgba(120,200,255,.95); } .vl.ctl::after { background: #78c8ff; }
+  .vl.idea { background: rgba(140,255,160,.95); } .vl.idea::after { background: #8cffa0; }
+  #gloss { position: fixed; left: 8px; top: 92px; bottom: 140px; width: min(300px, 36vw); z-index: 5; overflow-y: auto; background: rgba(20,22,26,.92); border: 2px solid #ffd600;
+    border-radius: 10px; padding: 6px 9px; font-size: 12px; line-height: 1.35; }
+  #gloss h3 { margin: 2px 0 4px; font-size: 14px; color: #ffd600; }
+  #gloss p { margin: 3px 0; } #gloss b { color: #fff; }
+  @media (max-height: 520px) { #gloss { top: 40px; bottom: 8px; font-size: 11px; width: min(250px, 32vw); } .vl { font-size: 10px; padding: 1px 4px; } }
+  body.vocabOn #controls, body.vocabOn #goal, body.vocabOn #tipBox { display: none !important; }
+  @media (max-height: 520px) { #tipped .tri { height: 86px; width: auto; } #tipped .card p { font-size: 12px; margin: 4px 0; } #tipped .card h2 { font-size: 18px; margin: 0 0 4px; } .card { padding: 10px 14px; } }
+
+  /* portrait phones */
+  #rotate { display: none; }
+  @media (orientation: portrait) and (max-width: 700px) and (pointer: coarse) {
+    #rotate { display: flex; position: fixed; inset: 0; z-index: 60; align-items: center; justify-content: center; padding: 24px; background: #111827; text-align: center; }
+    #rotate h2 { color: #ffd84a; }
+  }
+  body #rrNewBuild { top: 46px; bottom: auto; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "../../assets/three/three.module.min.js" } }
+</script>
+</head>
+<body>
+<div id="view"></div>
+<div id="vocabLayer" hidden></div>
+
+<div id="top">
+  <span class="title">LIFT READY</span>
+  <a class="home" href="../" title="Back to the Driving lessons">&#8962;<span class="hl">&nbsp;LESSONS</span></a>
+  <button id="lessonBtn" title="Pick a lesson (1 to 8)">LESSON</button>
+  <button id="beltBtn" title="Seatbelt: buckle up before you move (K)">SEATBELT<kbd>K</kbd></button>
+  <button id="pbBtn" class="on" title="Parking brake: on when you park, off to drive (X)">PARK BRAKE<kbd>X</kbd></button>
+  <button id="viewBtn" title="Camera: seat, chase or overhead (V)">VIEW<kbd>V</kbd></button>
+  <button id="lookBtn" title="Look behind (turn your head) for reversing (B)">LOOK BEHIND<kbd>B</kbd></button>
+  <button id="vocabBtn" title="Show or hide the names of the truck's parts (G)">VOCAB<kbd>G</kbd></button>
+  <button id="leaveBtn" title="Leave the truck: forks on the floor, NEUTRAL, PARK BRAKE on first (L)">LEAVE<span class="lbl2"> TRUCK</span><kbd>L</kbd></button>
+  <button id="setBtn" title="Settings, keys, help and sources (Esc)">&#9881;<span class="lbl2"> SETTINGS</span></button>
+</div>
+<div id="score"><span id="timer" hidden>10:00</span><span id="ptsChip">Points: 0</span><button id="mistBtn">MISTAKES (0)</button></div>
+<div id="testBadge" hidden>TEST</div>
+
+<div id="goal"><div id="goalStep">LESSON</div><div id="goalText">Pick a lesson</div><div id="goalHint"></div></div>
+<div id="dash">
+  <div class="r"><span>Speed</span><b><span id="spd" class="big">0</span> km/h</b></div>
+  <div class="r"><span>Limit <span id="limitSign">8</span></span><span id="dirShow"><span class="d" id="dF">F</span><span class="d on" id="dN">N</span><span class="d" id="dR">R</span></span></div>
+  <div class="r"><span>Forks</span><b id="forkShow">0 cm</b></div>
+  <div class="r"><span>Tilt</span><b id="tiltShow">0°</b></div>
+  <div class="r"><span>Load</span><b id="loadShow">none</b></div>
+  <div class="r" style="font-size:10px;color:#9fb8d8"><span>Capacity 1800 kg at 500 mm</span></div>
+  <div class="r"><span>Stability</span><b id="stabShow">OK</b></div>
+  <div id="stabBar"><div id="stabFill"></div></div>
+  <div id="lamps"><span id="lBelt" class="lit">BELT</span><span id="lPb" class="lit">P-BRAKE</span><span id="lPad" hidden class="ok">PAD</span></div>
+</div>
+<div id="lookBadge" hidden>LOOKING BEHIND</div>
+<div id="msg" hidden></div>
+<div id="stabWarn" hidden>&#9888; TIPPING! SLOW DOWN, STRAIGHTEN UP, LOWER THE LOAD</div>
+<div id="minus" hidden>&minus;1</div>
+<div id="tipBox" hidden></div>
+<div id="gloss" hidden></div>
+
+<div id="controls">
+  <div id="wheelWrap" title="Steering wheel: drag left / right (A / D)">
+    <svg id="wheel" viewBox="-100 -100 200 200">
+      <circle r="88" fill="none" stroke="#202226" stroke-width="18"/><circle r="88" fill="none" stroke="#3a3d42" stroke-width="4"/>
+      <path d="M -80 -8 L -30 -6 L -30 8 L -80 10 Z M 80 -8 L 30 -6 L 30 8 L 80 10 Z" fill="#26282c"/>
+      <circle cx="0" cy="-88" r="13" fill="#c0392b" stroke="#111" stroke-width="3"/>
+    </svg>
+    <button id="hornBtn" title="Horn (H)">HORN<br><kbd>H</kbd></button>
+  </div>
+  <div id="dirLever" title="Direction lever: F forward, N neutral, R reverse (F / N / R)">
+    <button data-dir="1" id="dirF">F</button><button data-dir="0" id="dirN" class="on">N</button><button data-dir="-1" id="dirR">R</button>
+  </div>
+  <div id="hyd">
+    <button class="lift" data-h="up" title="Lift: raise the forks (hold Up arrow)">LIFT &#9650;<kbd>&uarr;</kbd></button>
+    <button class="tilt" data-h="back" title="Tilt the mast back toward you (hold Q)">TILT BACK<kbd>Q</kbd></button>
+    <button class="lift" data-h="down" title="Lower the forks (hold Down arrow)">LOWER &#9660;<kbd>&darr;</kbd></button>
+    <button class="tilt" data-h="fwd" title="Tilt the mast forward (hold E)">TILT FWD<kbd>E</kbd></button>
+    <button class="ss" data-h="ssl" title="Side-shift the forks left (hold Z)">&#9664; SHIFT<kbd>Z</kbd></button>
+    <button class="ss" data-h="ssr" title="Side-shift the forks right (hold C)">SHIFT &#9654;<kbd>C</kbd></button>
+  </div>
+  <button id="brakeBtn" title="Brake / inching pedal (hold S or Space)">BRAKE<br><kbd>S</kbd></button>
+  <div id="gasBtn" title="Accelerator (hold W, or slide up)"><div id="gasFill"></div><span>GAS<br><kbd>W</kbd></span></div>
+</div>
+
+<div id="setPanel" hidden>
+  <div class="row">
+    <button id="modeBtn" title="PRACTICE: a -1 and a tip show for each mistake. TEST: nothing shows until the finish card.">MODE: PRACTICE</button>
+    <button id="soundBtn">SOUND: ON</button>
+    <button id="centreBtn" title="ON: the steering wheel straightens by itself (easier). OFF: like a real forklift, it stays where you leave it.">SELF-CENTRING STEERING: ON</button>
+    <button id="pauseBtn">PAUSE<kbd>P</kbd></button>
+  </div>
+  <div class="row"><button id="tiltBtn" title="Phones: tilt the phone left / right to steer">TILT STEERING: OFF</button><button id="vibBtn">VIBRATION</button></div>
+  <div id="tiltBox"></div>
+  <h4>Game controller (USB or Bluetooth)</h4>
+  <div id="padTest">No controller found. Plug one in (or turn on Bluetooth) and press any button.</div>
+  <div class="help" style="border-top:0;padding-top:0">Left stick = steer · RT = accelerator · LT = brake · right stick up / down = lift / lower · right stick left / right = tilt back / forward · A = horn · B = direction (forward / reverse) · X = look behind · Y = view · LB / RB = side-shift · D-pad up = seatbelt · D-pad down = park brake · D-pad left = neutral · D-pad right = leave truck · Back = vocab · Start = pause</div>
+  <div class="help keys"><b>Keys:</b> W accelerator (walking speed; Shift + W = faster) · S or Space brake · A / D steer · F forward · N neutral · R reverse (press again to go back to forward) · &uarr; / &darr; lift / lower · Q tilt back · E tilt forward · Z / C side-shift · H horn · K seatbelt · X park brake · L leave the truck · V view · B look behind · G vocab · P pause · M mistakes list · Esc settings</div>
+  <div class="help"><b>Rear-wheel steering:</b> a forklift steers with its BACK wheels. When you turn, the back of the truck (the heavy counterweight) swings OUT, the opposite way to a car. It turns very tight, so before you turn, check that nobody and nothing is beside the back of the truck.</div>
+  <div class="help"><b>The rules this simulator checks (each mistake costs 1 point):</b> seatbelt on before you move · travel with the forks low (about 10 to 15 cm) · tilt the mast back when you carry a load · walking speed or less (8 km/h, 5 km/h in the trailer and rack areas) · sound the horn at blind corners (yellow STOP · HORN boxes) · look behind when you reverse · don't hit racking, people, pallets, walls or cones · raise and lower a load only when the truck is stopped · forks all the way into the pallet · never over the capacity plate · leave the truck with the forks on the floor, the lever in NEUTRAL and the parking brake on.</div>
+  <div class="help"><b>This is a simplified simulator.</b> It is for learning the ideas, not a licence. In Manitoba, only a trained and authorized worker may run a forklift, after training on that truck at that workplace. Sources:
+    <a href="https://www.ccohs.ca/oshanswers/safety_haz/forklift/control.html" target="_blank" rel="noopener">CCOHS: Maintaining truck control</a> ·
+    <a href="https://www.ccohs.ca/oshanswers/safety_haz/forklift/load.html" target="_blank" rel="noopener">CCOHS: Load handling</a> ·
+    <a href="https://www.ccohs.ca/oshanswers/safety_haz/forklift/checks.html" target="_blank" rel="noopener">CCOHS: Daily checks</a> ·
+    <a href="https://www.ccohs.ca/oshanswers/safety_haz/forklift/loading.html" target="_blank" rel="noopener">CCOHS: Loading and unloading</a> ·
+    <a href="https://www.ccohs.ca/oshanswers/safety_haz/forklift/operator.html" target="_blank" rel="noopener">CCOHS: Professional operator</a> ·
+    <a href="https://www.wcb.mb.ca/topics/powered-mobile-equipment/" target="_blank" rel="noopener">SAFE Work Manitoba / WCB: Powered mobile equipment (WSH Regulation Part 22)</a> ·
+    <a href="https://www.osha.gov/etools/powered-industrial-trucks/operating-forklift/traveling-maneuvering" target="_blank" rel="noopener">OSHA (U.S.) eTool: Travelling and manoeuvring (tail swing, parking)</a> ·
+    <a href="https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.178AppA" target="_blank" rel="noopener">OSHA (U.S.): Stability of powered industrial trucks (stability triangle)</a></div>
+  <div class="row"><a href="/" style="padding:6px 12px;border-radius:8px;background:#2c3440;color:#fff;text-decoration:none;font-weight:700">&#8962; Home</a><a href="../" style="padding:6px 12px;border-radius:8px;background:#2c3440;color:#fff;text-decoration:none;font-weight:700">&larr; Driving lessons</a></div>
+  <div style="font-size:11px;color:#8a97a8">Build <span id="buildShow"></span></div>
+</div>
+
+<div class="over" id="menu" hidden><div class="card">
+  <h2>Lift Ready: forklift lessons</h2>
+  <p style="font-size:13px;margin-top:0">Easy to hard. A forklift steers with its <b>back</b> wheels, so the back swings out when you turn. Each mistake costs 1 point and you keep going.</p>
+  <div id="menuList"></div>
+  <div class="btns"><button id="menuClose" class="alt">CLOSE</button></div>
+</div></div>
+<div class="over" id="start" hidden><div class="card">
+  <h2 id="startTitle"></h2><p id="startText"></p><p id="startGoals" style="font-size:13px;color:#cfd8e3"></p>
+  <p style="font-size:12px;color:#9fb8d8" class="keys">Keys: W go · S brake · A / D steer · F / N / R direction · &uarr; &darr; lift · Q / E tilt · H horn · K seatbelt · X park brake · B look behind · V view · G vocab · L leave</p>
+  <div class="btns"><button id="goBtn">START <kbd>Enter</kbd></button><button id="startMenu" class="alt">ALL LESSONS</button></div>
+</div></div>
+<div class="over" id="quiz" hidden><div class="card">
+  <h2>Pre-shift walk-around check</h2>
+  <p id="quizCount" style="font-size:12px;color:#9fb8d8;margin:0"></p>
+  <p class="q" id="quizQ"></p><div class="opts" id="quizOpts"></div><p id="quizFb"></p>
+  <div class="btns"><button id="quizNext" hidden>NEXT</button></div>
+</div></div>
+<div class="over" id="tipped" hidden><div class="card">
+  <h2>The truck tipped over!</h2>
+  <p id="tipWhy"></p>
+  <svg class="tri" viewBox="0 0 300 150" width="300" height="150" aria-label="Stability triangle seen from above">
+    <rect x="40" y="25" width="200" height="100" rx="12" fill="#3a3f46"/>
+    <rect x="240" y="20" width="50" height="10" fill="#bbb"/><rect x="240" y="120" width="50" height="10" fill="#bbb"/>
+    <rect x="205" y="10" width="34" height="18" fill="#111"/><rect x="205" y="122" width="34" height="18" fill="#111"/>
+    <rect x="56" y="65" width="24" height="20" fill="#111"/>
+    <polygon points="222,19 222,131 68,75" fill="rgba(77,255,102,.25)" stroke="#4dff66" stroke-width="3"/>
+    <circle cx="150" cy="75" r="6" fill="#ffd600"/><text x="150" y="98" fill="#ffd600" font-size="11" text-anchor="middle" font-weight="700">centre of gravity</text>
+    <text x="236" y="80" fill="#fff" font-size="11">forks</text><text x="6" y="80" fill="#fff" font-size="11">back</text>
+  </svg>
+  <p style="font-size:13px">The <b>stability triangle</b> joins the two front wheels and the middle of the back (steer) axle. The truck stays up while its <b>centre of gravity</b> (the yellow dot) stays inside the triangle. A high load, a fast turn, a sudden stop or a heavy load far out on the forks moves the dot out of the triangle, and the truck goes over.</p>
+  <p style="font-size:13px"><b>If a forklift tips:</b> stay in the seat with the seatbelt on, hold the wheel, brace your feet and lean away from the fall. Never jump.</p>
+  <div class="btns"><button id="tipBack">PUT THE TRUCK BACK</button><button id="tipRestart" class="alt">RESTART LESSON</button></div>
+</div></div>
+<div class="over" id="done" hidden><div class="card">
+  <h2 id="doneTitle">Lesson complete!</h2><p id="doneVerdict" hidden></p><p id="doneText"></p><ol class="mlist" id="doneList"></ol>
+  <div class="btns"><button id="doneNext">NEXT LESSON</button><button id="doneAgain" class="alt">AGAIN</button><button id="doneMenu" class="alt">ALL LESSONS</button></div>
+</div></div>
+<div class="over" id="mlist" hidden><div class="card">
+  <h2>Mistakes</h2><ol class="mlist" id="mlistOl"></ol>
+  <div class="btns"><button id="mlistRestart" class="alt">RESTART LESSON</button><button id="mlistClose">CLOSE</button></div>
+</div></div>
+<div class="over" id="pauseCard" hidden><div class="card" style="text-align:center"><h2>Paused</h2><p>Press P (or Start on a controller) to keep going.</p><div class="btns"><button id="unpause">KEEP GOING</button></div></div></div>
+<div id="rotate"><div><h2>Turn your phone sideways</h2><p>The forklift needs the wide view: steering wheel on the left, levers and pedals on the right.</p><p style="font-size:13px;color:#9fb8d8">Not turning? Check that rotation lock is off.</p></div></div>
+
+<script src="/assets/tilt.js?v=1"></script>
+<script src="/assets/haptics.js?v=1"></script>
+<script>window.RR_BUILD = '20261130-fl1';</script>
+<script type="module" src="sim.js?v=fl1"></script>
+<script src="buildcheck.js?v=1"></script>
+<script src="/assets/tester.js?v=4"></script>
+</body>
+</html>
