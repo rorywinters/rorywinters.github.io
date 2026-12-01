@@ -188,6 +188,9 @@ More logos | Ctrl+D duplicate × 3 | Modulate colours · Rotation 45°
 @figure ../../assets/godot/run-buttons.png The run buttons, top-right: Run Project (▶), Pause, Stop (■), then Run Current Scene (the clapper board with ▶).
 
 2. Click **Run Project** ![Run Project button: a play triangle](../../assets/godot/icon-run-project.png) (top-right). **Shortcut: F5** Godot asks which scene to start with. Click **Select Current**.
+
+@figure ../../assets/godot/confirm-main-scene.png The first time you run a project, Godot asks for a main scene. Click Select Current to use the scene you have open (main.tscn).
+
 3. A game window opens with the logo in the middle. Close it, or click **Stop** ![Stop button: a square](../../assets/godot/icon-stop.png). **Shortcut: F8**
 
 - [ ] **main.tscn** is in the FileSystem dock
