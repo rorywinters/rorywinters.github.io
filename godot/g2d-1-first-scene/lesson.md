@@ -181,7 +181,10 @@ More logos | Ctrl+D duplicate × 3 | Modulate colours · Rotation 45°
 
 @figure ../../assets/godot/menu-scene-save.png The Scene menu (top-left). Save Scene is at the bottom of this part of the menu.
 
-1. Choose **Scene → Save Scene** (Shortcut: Ctrl+S). Keep the name `main.tscn` and click **Save**. It appears in the FileSystem dock.
+1. Choose **Scene → Save Scene** (Shortcut: Ctrl+S). Keep the name `main.tscn` and click **Save**.
+
+@figure ../../assets/godot/save-scene-as.png The Save Scene As window. Godot fills in main.tscn from the root node's name, saved in res://, your project folder. Click Save.
+ It appears in the FileSystem dock.
 2. Click **Run Project** (▶, top-right, Shortcut: F5). Godot asks which scene to start with. Click **Select Current**.
 3. A game window opens with the logo in the middle. Close it, or press **Stop** (■, Shortcut: F8).
 
