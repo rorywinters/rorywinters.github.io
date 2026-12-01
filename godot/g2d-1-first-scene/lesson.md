@@ -1,0 +1,173 @@
+---
+title: Godot 2D 1: Your First Scene
+program: Godot
+blurb: Your first time in Godot. Make a project, find your way around the editor, put a picture in a 2D scene, move, turn and scale it, then run it. About 30 minutes.
+---
+You make your first Godot project and a 2D scene with the Godot logo in it, then run it as a game window. These steps are for Godot 4.6, standard version (not .NET).
+
+- **Learning objective:** We are learning to find our way around the Godot editor and build a simple 2D scene.
+- **Prior knowledge:** none. This is the first Godot lesson.
+- **File you need:** none. Godot makes everything.
+- **Time:** about 30 minutes
+
+### Success criteria
+
+- I can make a new Godot project.
+- I can make a 2D scene and add a Sprite2D node with a picture.
+- I can move, turn and scale the picture with the tools and the Inspector.
+- I can save the scene and run it in a game window.
+
+### Key vocabulary
+
+| Word | Meaning |
+| --- | --- |
+| **Project** | One game. It's a folder holding every file the game uses. |
+| **Scene** | One piece of a game, like a level or a player, saved as a `.tscn` file. |
+| **Node** | One building block in a scene, like a picture, a sound or a camera. |
+| **Scene tree** | The list of nodes in a scene. Nodes can sit inside (under) other nodes. |
+| **Sprite2D** | A node that shows a 2D picture. |
+| **Inspector** | The panel that shows the settings of the selected node. |
+| **Texture** | The picture a Sprite2D shows. |
+
+**Godot 2D series:** 1 Your first scene (this lesson) · [2 Move with the arrow keys](../g2d-2-arrow-keys/) · [3 Run and jump](../g2d-3-run-and-jump/) · [4 Collect the coins](../g2d-4-coins/) · [5 Keep score](../g2d-5-score/)
+
+| Colour | Meaning |
+| --- | --- |
+| Green | Safe to change. No real effect on speed. |
+| Amber | Raises the load a little. Fine at the values given. |
+| Red | Use with caution. Big effect on speed or memory. |
+
+This lesson has no amber or red settings.
+
+### Where things are
+
+| Thing | Where on the screen |
+| --- | --- |
+| **Project Manager** | The first window when Godot opens. It lists your projects. |
+| **Main screen buttons**: **2D**, **3D**, **Script**, **Game**, **AssetLib** | Top middle of the editor |
+| **Viewport** | The big middle area where you see and arrange the scene |
+| **Scene** dock | Top-left. It shows the scene tree. |
+| **FileSystem** dock | Bottom-left. It shows the project's files. |
+| **Inspector** | Right side |
+| **Run** buttons (▶ Run Project, ▶ Run Current Scene, ■ Stop) | Top-right corner |
+| **Output** | Bottom panel. Click **Output** along the bottom edge to open it. |
+
+If a dock goes missing: **Editor → Editor Layout → Default**.
+
+```brief
+Part 1 · Make the project
+1 · Project | Project Manager → + Create | Name MyFirst2D · Forward+ · Create
+Part 2 · Look around
+2 · Tour | 2D button · Scene · FileSystem · Inspector | Scroll = zoom · middle-drag = pan
+Part 3 · Build the scene
+3A · Root | Scene dock → 2D Scene | Rename Main
+3B · Sprite | + Add Child Node → Sprite2D | Texture: drag icon.svg
+3C · Place it | Position 576 · 324 | W move · E rotate · S scale
+Part 4 · Save and run
+4 · Run | Ctrl+S → main.tscn | Run Project (F5) → Select Current · close window
+Extra · Finished early? (optional)
+More logos | Ctrl+D duplicate × 3 | Modulate colours · Rotation 45°
+```
+
+## Part 1 · Make the project
+
+| Create New Project | Value |
+| --- | --- |
+| **Project Name** | `MyFirst2D` |
+| **Project Path** | your **OneDrive - Winnipeg School Division → Documents** folder (Godot fills it in) |
+| **Renderer** | **Forward+** |
+| **Version Control Metadata** | leave it |
+
+1. Open **Godot**. The **Project Manager** window opens with a list of projects (empty the first time).
+2. Click **+ Create** (top-left). The **Create New Project** window opens.
+3. In **Project Name**, type `MyFirst2D`. Check that **Create Folder** is ticked, so Godot makes a folder for it.
+4. Under **Renderer**, choose **Forward+**. The school laptops have strong graphics cards, so they can use the best renderer.
+5. Click **Create** (or **Create & Edit**). The editor opens. It may take a few seconds the first time.
+6. Next time, your project is listed in the Project Manager with its folder and the Godot version, **4.6**. Double-click it to open it.
+
+@figure project-list.png A project in the Project Manager list: its name, its folder in OneDrive Documents, and the Godot version (4.6) it was made with.
+
+- [ ] The Godot editor is open, with **MyFirst2D** in the title bar
+
+## Part 2 · Look around
+
+| To do this in the viewport | Do this |
+| --- | --- |
+| Zoom in and out | Scroll the mouse wheel |
+| Move the view (pan) | Hold the **middle mouse button** and drag (or hold **Space** and drag) |
+
+1. Click **2D** in the main screen buttons (top middle). The viewport shows a flat grid.
+2. Find the **Scene** dock (top-left), the **FileSystem** dock (bottom-left) and the **Inspector** (right side).
+3. In the FileSystem dock, find **icon.svg**. It's the Godot logo, and every new project has it.
+4. Scroll in the viewport to zoom, and middle-drag to move around. A faint **purple-blue rectangle** shows the edges of the game window. Your scene should fit inside it.
+
+- [ ] You can find the Scene, FileSystem and Inspector docks
+- [ ] You can see the purple-blue game window rectangle in the 2D viewport
+
+## Part 3 · Build the scene
+
+### 3A · The root node
+
+1. In the **Scene** dock, click **2D Scene**. A node called **Node2D** appears. It is the **root**, the top of the scene tree.
+2. Double-click **Node2D**, type `Main` and press **Enter**.
+
+### 3B · Add a picture
+
+| Sprite2D (Inspector) | Value |
+| --- | --- |
+| **Texture** | icon.svg |
+
+1. With **Main** selected, click the **+** button at the top of the Scene dock (**Add Child Node**, Shortcut: Ctrl+A). The **Create New Node** window opens.
+2. Type `sprite2d`, click **Sprite2D** and click **Create**. **Sprite2D** appears, indented under Main.
+3. Drag **icon.svg** from the **FileSystem** dock onto the empty **Texture** box in the **Inspector**. The Godot logo appears in the viewport.
+
+> **Pick the right one:** **Sprite2D**, not **Sprite3D** or **AnimatedSprite2D**. Sprite2D is the plain 2D picture node.
+
+### 3C · Place it, turn it, scale it
+
+| Sprite2D → Transform (Inspector) | x | y |
+| --- | --- | --- |
+| **Position** | `576` | `324` |
+| **Rotation** | `0` ° | |
+| **Scale** | `1` | `1` |
+
+1. In the **Inspector**, find **Transform** under **Node2D** and click it to open it. Type **Position x** `576` and **y** `324`. The logo jumps to the middle of the game window. 576 × 324 is half of the window's 1152 × 648 pixels.
+2. Press **W** (Move tool) and drag the logo around. Watch the Position numbers change in the Inspector. Press **Ctrl+Z** to undo.
+3. Press **E** (Rotate tool) and drag to turn it. Press **S** (Scale tool) and drag to make it bigger or smaller.
+4. Type the values from the table again to put it back in the middle, straight and normal size.
+
+> In 2D, Godot measures in **pixels**, and **y goes down**: a bigger y is lower on the screen.
+
+- [ ] **Main** is the root, with **Sprite2D** indented under it
+- [ ] The Godot logo is in the middle of the purple-blue rectangle
+
+## Part 4 · Save and run
+
+1. Press **Ctrl+S**. Name the scene `main.tscn` and click **Save**. It appears in the FileSystem dock.
+2. Click **Run Project** (▶, top-right, Shortcut: F5). Godot asks which scene to start with. Click **Select Current**.
+3. A game window opens with the logo in the middle. Close it, or press **Stop** (■, Shortcut: F8).
+
+- [ ] **main.tscn** is in the FileSystem dock
+- [ ] Run Project opens a window with the logo in the middle
+
+## Extra · Finished early?
+
+Optional. A row of coloured logos.
+
+| Each copy → Visibility | Value |
+| --- | --- |
+| **Modulate** | a different colour on each |
+| **Rotation** (Transform) | `45` ° on one of them |
+
+1. Click **Sprite2D** and press **Ctrl+D** three times. Three copies appear in the Scene dock.
+2. Move each one, open **Visibility → Modulate** in the Inspector, and pick a colour. Run with **F5**.
+
+## Troubleshooting
+
+| Problem | Fix |
+| --- | --- |
+| The viewport shows 3D, not a flat grid | Click **2D** in the main screen buttons. |
+| Texture box won't take the picture | Drag **icon.svg** right onto the box that says **<empty>**. |
+| The logo isn't in the game window | Check **Position** is 576, 324. Anything outside the purple-blue rectangle is off screen. |
+| Run asks for a main scene every time | Click **Select Current**. Godot remembers it after that. |
+| Docks are in odd places | **Editor → Editor Layout → Default**. |

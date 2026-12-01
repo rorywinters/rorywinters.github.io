@@ -1,5 +1,12 @@
 [
   {
+    "id": "godot-unity-intro-dec1",
+    "date": "Dec 1",
+    "title": "NEW: Godot section (10 lessons) + 10 Unity intro lessons",
+    "url": "/godot/",
+    "note": "Godot 4.6, GDScript: 2D Games 0–4 (first scene, arrow keys, run and jump, coins, score) and 3D Games 5–9 (first 3D scene, spin, walk and jump, falling crates, collect and win). Unity 6000.0.30f1: Unity Basics 0–3 (editor, GameObjects, materials, physics/prefabs), C# Scripting 4–10 (your Move a Cube is now 4, then spinner, keys, jump, follow camera, coins, score) in Visual Studio. Godot card added to the home page."
+  },
+  {
     "id": "unreal-blueprint-basics-1-5",
     "date": "Dec 1",
     "title": "NEW: Unreal Blueprint Basics 1–5 (Lessons 6–10)",
