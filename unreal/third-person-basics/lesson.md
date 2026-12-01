@@ -20,8 +20,8 @@ This lesson has no amber or red settings.
 | **Tool buttons**: Select ![Select: a white arrow](../../assets/unreal/icon-vp-select.png), Move ![Move: four blue arrows](../../assets/unreal/icon-vp-move.png), Rotate ![Rotate: a circular arrow](../../assets/unreal/icon-vp-rotate.png), Scale ![Scale: a square with a small filled corner](../../assets/unreal/icon-vp-scale.png) | Top-left of the viewport toolbar |
 | **Snapping buttons**: grid ![Grid snap: a blue grid with the number 10](../../assets/unreal/icon-vp-grid-snap.png) and rotation ![Rotation snap: a blue circular arrow with 10°](../../assets/unreal/icon-vp-rotate-snap.png) | Right of the tool buttons on the viewport toolbar |
 | **Viewpoint menu** ![Perspective drop-down: a movie camera](../../assets/unreal/icon-vp-perspective.png) and **View Mode** ![Lit drop-down: a shaded ball](../../assets/unreal/icon-vp-lit.png) | Right half of the viewport toolbar |
-| **Outliner** ![Outliner icon: three lines like a list](../../assets/unreal/icon-window-outliner.png) | Top-right panel (list of everything in the level) |
-| **Details** panel | Right side, under the Outliner. If it's missing: **Window → Details**. |
+| **Outliner** ![Outliner icon: three lines like a list](../../assets/unreal/icon-outliner-tab.png) | Top-right panel (list of everything in the level) |
+| **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel | Right side, under the Outliner. If it's missing: **Window → Details**. |
 | **Content Drawer** | Bottom-left corner button |
 | **Play** (green ▶) | Main toolbar, top middle |
 
@@ -90,10 +90,10 @@ The keys you press show up on screen in the video. Most of this lesson uses the 
 
 | Key | Tool |
 | --- | --- |
-| **Q** | Select |
-| **W** | Move |
-| **E** | Rotate |
-| **R** | Scale |
+| **Q** | Select ![Select tool: a white arrow](../../assets/unreal/icon-vp-select.png) |
+| **W** | Move ![Move tool: four blue arrows](../../assets/unreal/icon-vp-move.png) |
+| **E** | Rotate ![Rotate tool: a circular arrow](../../assets/unreal/icon-vp-rotate.png) |
+| **R** | Scale ![Scale tool: a square with a small filled corner](../../assets/unreal/icon-vp-scale.png) |
 
 The four keys sit side by side on the keyboard (Q is beside Tab), which is why they were chosen.
 
@@ -111,7 +111,7 @@ The four keys sit side by side on the keyboard (Q is beside Tab), which is why t
 | **Rotation** | (Roll) | (Pitch) | (Yaw) |
 | **Scale** | 1.0 | 1.0 | 1.0 |
 
-1. With a block selected, find **Transform** in the **Details** panel (right side).
+1. With a block selected, find **Transform** in the **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel (right side).
 2. Click in a box and type a number, or drag left and right on the box to change it. Typing is handy for putting things exactly on the floor.
 3. Press **Ctrl+Z** to put it back.
 
@@ -128,8 +128,8 @@ The four keys sit side by side on the keyboard (Q is beside Tab), which is why t
 
 [▶ Watch this part (4:16)](https://youtu.be/xR1Yp8w400A?t=256)
 
-1. Click **Perspective** (top-left of the viewport) and choose **Right**. You see the level flat from the side. Change it back to **Perspective**.
-2. Click **Lit** and try **Unlit** and **Wireframe**. Go back to **Lit**.
+1. Click **Perspective** ![Perspective drop-down: a movie camera](../../assets/unreal/icon-vp-perspective.png) (top-left of the viewport) and choose **Right**. You see the level flat from the side. Change it back to **Perspective**.
+2. Click **Lit** ![Lit drop-down: a shaded ball](../../assets/unreal/icon-vp-lit.png) and try **Unlit** and **Wireframe**. Go back to **Lit**.
 3. Click **Show** to tick or untick what's drawn in the viewport.
 4. Click the four-squares button (top-right of the viewport) to see four views at once. Click it again to go back to one.
 
@@ -139,8 +139,8 @@ The four keys sit side by side on the keyboard (Q is beside Tab), which is why t
 
 [▶ Watch this part (5:17)](https://youtu.be/xR1Yp8w400A?t=317)
 
-1. The **Outliner** (top-right) lists everything in the level. Clicking a name selects it. The **eye** hides it.
-2. Drag the line between the Outliner and the **Details** panel up or down to give one more room.
+1. The **Outliner** ![Outliner icon: three lines like a list](../../assets/unreal/icon-outliner-tab.png) (top-right) lists everything in the level. Clicking a name selects it. The **eye** hides it.
+2. Drag the line between the Outliner and the **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel up or down to give one more room.
 3. Click **Content Drawer** (bottom-left). It holds every file in your project, in folders. Be careful here: don't move or delete files you don't recognise. Click back in the viewport to close it.
 
 Later lessons bring in things from Blender and from **Fab**, Epic's free asset store (see [Bringing Fab Content into Unreal](../lesson-02-fab-content/)).
@@ -167,7 +167,7 @@ Later lessons bring in things from Blender and from **Fab**, Epic's free asset s
 [▶ Watch this part (7:04)](https://youtu.be/xR1Yp8w400A?t=424)
 
 1. Click a block next to one you can't reach. (You could push it down into the floor with the blue arrow too.)
-2. Press **R** for **Scale**. Drag the blue handle down to make it lower, so it works as a step.
+2. Press **R** for **Scale** ![Scale tool: a square with a small filled corner](../../assets/unreal/icon-vp-scale.png). Drag the blue handle down to make it lower, so it works as a step.
 3. Do this for one or two more blocks, building steps up to a high place.
 4. Click **Play** and climb your steps.
 

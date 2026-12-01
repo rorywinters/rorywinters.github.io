@@ -145,7 +145,7 @@ The other fields stay at their defaults.
 4. Click **Collision → Auto Convex Collision**. A **Convex Decomposition** panel appears.
 5. Set **Hull Count** (amber) to **1** and **Max Hull Verts** (amber) to **16**, then click **Apply**.
 6. Check the thin green outline around the robot. That is the collision. The info box at top left should read **Num Collision Primitives: 1**, and the outline should follow the slope. If the wheels stick out, try **Hull Count** **2** or **3** and apply again.
-7. No outline? Click the **eye icon** in the viewport toolbar, between **Lit** and **LOD Auto**, and tick **Simple Collision**.
+7. No outline? Click the **eye icon** ![Show drop-down: an eye](../../assets/unreal/icon-vp-show.png) in the viewport toolbar, between **Lit** ![Lit drop-down: a shaded ball](../../assets/unreal/icon-vp-lit.png) and **LOD Auto**, and tick **Simple Collision**.
 8. Press **Ctrl + S** to save, then close the editor.
 
 > **Pick the right one:** choose **Auto Convex Collision**, not **Add Box Simplified Collision** or **Add 10DOP**. A box or 10DOP leaves a gap under the slope, so cubes catch on thin air.

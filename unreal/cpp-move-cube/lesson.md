@@ -252,7 +252,7 @@ Your first program is **line 20**: one line that jumps the cube 5 m left. Visual
 | **Static Mesh Component** | Static Mesh | Cube           |
 | **Transform**             | Location    | 0.0, 0.0, 50.0 |
 
-1. In the Content Browser, open **C++ Classes → CubeMove**. Drag **MoveCube** into the viewport and let go over the floor. **MoveCube** appears in the **Outliner**, but you can't see anything yet: it has no shape.
+1. In the Content Browser, open **C++ Classes → CubeMove**. Drag **MoveCube** into the viewport and let go over the floor. **MoveCube** appears in the **Outliner** ![Outliner icon: three lines like a list](../../assets/unreal/icon-outliner-tab.png), but you can't see anything yet: it has no shape.
 2. In **Details**, find **Static Mesh**, click its dropdown and type **Cube**. Pick **Cube**. A white cube appears.
 
 > **Can't find Cube?** In that dropdown, click the gear (**View Options**) and tick **Show Engine Content**. Pick the one named exactly **Cube**, not **Shape_Cube** or **1M_Cube**.

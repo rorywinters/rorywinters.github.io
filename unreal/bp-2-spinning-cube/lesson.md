@@ -43,9 +43,9 @@ This lesson has no amber or red settings. **Event Tick** runs every frame, but o
 | Thing | Where on the screen |
 | --- | --- |
 | **Content Drawer** | Bottom-left corner button (Shortcut: Ctrl+Space). It opens the list of your project's files along the bottom. |
-| **Components** panel (in a Blueprint) | Top-left of the Blueprint window, with **+ Add** at its top |
+| **Components** panel (in a Blueprint) | Top-left of the Blueprint window, with **+ Add** ![+ Add button: a green plus sign](../../assets/unreal/icon-cd-add.png) at its top |
 | **Viewport** and **Event Graph** tabs (in a Blueprint) | Along the top of the middle area of the Blueprint window |
-| **Details** panel | Right side of the window (in the level and in a Blueprint) |
+| **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel | Right side of the window (in the level and in a Blueprint) |
 | **Compile** and **Save** | Blueprint window toolbar, top-left |
 | **Play** (green ▶) | Main toolbar, middle |
 
@@ -74,7 +74,7 @@ Tumble | Delta Rotation X 1.0 · Z 2.0 | Spins and rolls
 | **Name** | `BP_Spinner` |
 
 1. Open your Third Person project. Click **Content Drawer** (bottom-left corner). Your project's folders open along the bottom.
-2. Click **+ Add** (top-left of the Content Drawer) and choose **Blueprint Class**. The **Pick Parent Class** window opens.
+2. Click **+ Add** ![+ Add button: a green plus sign](../../assets/unreal/icon-cd-add.png) (top-left of the Content Drawer) and choose **Blueprint Class**. The **Pick Parent Class** window opens.
 3. Under **Common Classes**, click **Actor** ![Actor icon: a grey ball on a stand](../../assets/unreal/icon-place-actor.png). The window closes and a new Blueprint appears in the Content Drawer with its name ready to type.
 4. Type `BP_Spinner` and press **Enter**. People start Blueprint names with **BP_** so they're easy to spot.
 5. Double-click **BP_Spinner**. The Blueprint window opens in a new tab.
@@ -95,7 +95,7 @@ Tumble | Delta Rotation X 1.0 · Z 2.0 | Spins and rolls
 All of these are the defaults. Leave them.
 
 1. Click the **Viewport** tab (top of the middle area). You see an empty space with a small white ball. That ball is the Blueprint's starting point, called **DefaultSceneRoot**.
-2. In the **Components** panel (top-left), click **+ Add**. Type `cube`.
+2. In the **Components** panel (top-left), click **+ Add** ![+ Add button: a green plus sign](../../assets/unreal/icon-cd-add.png). Type `cube`.
 3. Click **Cube**. A grey cube appears in the Viewport, and **Cube** shows in the Components list under **DefaultSceneRoot**.
 4. Click **Compile**, then **Save**.
 
@@ -138,7 +138,7 @@ Every frame, the cube turns 2° more around Z. At 60 frames a second, that's 120
 2. Drag **BP_Spinner** from the Content Drawer into the viewport, close to where the game character stands. The cube appears in the level and is selected.
 @figure ../../assets/unreal/details-panel.png The Details panel for an actor in the level. In **Transform**, each row has three boxes: **X** (red edge), **Y** (green edge) and **Z** (blue edge). Location Z is the blue box on the Location row.
 
-3. In the **Details** panel (right side), set **Location Z** (the blue-edged box on the **Location** row) to `100.0`. The cube sits up off the floor. It doesn't spin yet, because the code only runs when you Play.
+3. In the **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel (right side), set **Location Z** (the blue-edged box on the **Location** row) to `100.0`. The cube sits up off the floor. It doesn't spin yet, because the code only runs when you Play.
 4. Click **Play** (green ▶). Walk up to the cube with **W**, **A**, **S** and **D**. It spins like a top.
 5. Press **Esc**. Save everything: **File → Save All** ![Save All icon: a stack of floppy disks](../../assets/unreal/icon-file-save-all.png) (Shortcut: Ctrl+Shift+S).
 

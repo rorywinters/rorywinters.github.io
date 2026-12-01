@@ -12,8 +12,8 @@ You sculpt a landscape of rolling hills and cover it with 3D grass that appears 
 | --- | --- |
 | **Selection Mode ▾** drop-down: **Selection** ![Selection icon: a grey box with a mouse pointer](../../assets/unreal/icon-selection-mode.png) and **Landscape** ![Landscape icon: two grey mountain peaks](../../assets/unreal/icon-landscape-mode.png) | Main toolbar, top left (it shows the name of the mode you are in) |
 | **Landscape** tool tabs (Manage, Sculpt) and brush settings | Left side panel, once Landscape mode is on |
-| **Details** panel | Right side of the window |
-| **Outliner** | Top-right panel |
+| **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel | Right side of the window |
+| **Outliner** ![Outliner icon: three lines like a list](../../assets/unreal/icon-outliner-tab.png) | Top-right panel |
 | **Content Drawer** | Bottom-left corner button |
 | **Play** (green ▶) | Main toolbar, top middle |
 
@@ -154,7 +154,7 @@ You make one small clump of 5 blades. Unreal copies it thousands of times, so ke
 | **File name** | SM_Grass.fbx |
 
 1. Choose **File → Export → FBX**. Tick **Selected Objects**, name the file **SM_Grass.fbx**, and click **Export FBX**.
-2. In Unreal, open the **Content Drawer** (bottom-left corner) and click **Import**. Choose **SM_Grass.fbx** and accept the default settings.
+2. In Unreal, open the **Content Drawer** (bottom-left corner) and click **Import** ![Import button: an arrow going into a tray](../../assets/unreal/icon-cd-import.png). Choose **SM_Grass.fbx** and accept the default settings.
 3. Drag **SM_Grass** into the level beside the character to check its size. It should look like a small clump. Then delete this copy from the level.
 
 ### 3D · The grass material
@@ -165,7 +165,7 @@ You make one small clump of 5 blades. Unreal copies it thousands of times, so ke
 | **Base Color** | ← Constant3Vector, medium green |
 
 1. Right-click in the **Content Drawer** and choose **Material**. Name it **M_GrassBlade**.
-2. Open it. In the **Details** panel (left side of the material editor), tick **Two Sided**.
+2. Open it. In the **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel (left side of the material editor), tick **Two Sided**.
 3. Hold **3** and click the graph to add a colour node. Choose a medium green and connect it to **Base Color**.
 4. Click **Save**.
 5. Open **SM_Grass**, set its material to **M_GrassBlade**, and save.
@@ -204,7 +204,7 @@ A **Landscape Grass Type** tells Unreal which mesh to use. The landscape materia
 1. Create a new material named **M_Ground** and open it.
 2. Hold **3** and click the graph. Choose a dark green and connect it to **Base Color**.
 3. Right-click the graph, search for **Landscape Grass Output**, and add the node.
-4. Click that node. In the **Details** panel (left side), set its **Grass Type** to **GT_Grass**.
+4. Click that node. In the **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel (left side), set its **Grass Type** to **GT_Grass**.
 5. Hold **1** and click the graph to add a **Constant** node. Set its value to **1**.
 6. Connect the Constant to the input on **Landscape Grass Output**. This places grass everywhere. Click **Save**.
 
@@ -213,7 +213,7 @@ A **Landscape Grass Type** tells Unreal which mesh to use. The landscape materia
 ### 4C · Apply the material
 
 1. Click the mode drop-down (top left, now reading **Landscape Mode ▾**) and choose **Selection** ![Selection icon: a grey box with a mouse pointer](../../assets/unreal/icon-selection-mode.png). (Shortcut: Shift+1) The left side panel with the landscape tools closes.
-2. Click the landscape. In the **Details** panel (right side), find **Landscape Material**.
+2. Click the landscape. In the **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel (right side), find **Landscape Material**.
 3. Set it to **M_Ground**. The grass may take a moment to appear while Unreal compiles shaders.
 
 - [ ] The hills turn dark green
@@ -221,7 +221,7 @@ A **Landscape Grass Type** tells Unreal which mesh to use. The landscape materia
 
 ## Part 5 · Test your scene
 
-1. Find **PlayerStart** in the **Outliner** (top-right panel) and click it.
+1. Find **PlayerStart** in the **Outliner** ![Outliner icon: three lines like a list](../../assets/unreal/icon-outliner-tab.png) (top-right panel) and click it.
 2. Move it above a hill, then press **End** to drop it onto the ground.
 3. Click **Play** (green ▶, top middle).
 4. Walk over the hills with **W**, **A**, **S** and **D**. Press **Esc** to stop.

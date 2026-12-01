@@ -144,7 +144,7 @@ Everything else stays at its default.
 2. **File → Save Current Level As** → your Robot folder → **L_SumoRing**. Check the tab says L_SumoRing.
 3. **Window → World Settings** → set **GameMode Override** to **GM_SharpTurnRobot**.
 4. Click the floor. Set **Location** X and Y to **0** and **Scale** X and Y to **3**.
-5. In the Robot folder click **Import**, pick **SumoRing.fbx**, and keep the defaults.
+5. In the Robot folder click **Import** ![Import button: an arrow going into a tray](../../assets/unreal/icon-cd-import.png), pick **SumoRing.fbx**, and keep the defaults.
 6. Drag **SumoRing** into the level. Set **Location** to **0, 0, 25**.
 7. **Ctrl + S**.
 

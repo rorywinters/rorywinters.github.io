@@ -89,7 +89,7 @@ If the render later comes out black or from the wrong view, check here for a **C
 | **When finished** | Do Nothing |
 
 1. Choose **Window → Cinematics → Movie Render Queue**. The queue is empty. Drag the window bigger if you need to.
-2. Click **+ Add** (or **+ Render**) and choose your take. A row appears.
+2. Click **+ Add** ![+ Add button: a green plus sign](../../assets/unreal/icon-cd-add.png) (or **+ Render**) and choose your take. A row appears.
 3. Set the output to **MP4**, not PNG pictures.
 4. Click the **Output Directory** folder and pick a folder. You can right-click in the folder picker to make a new folder.
 5. Leave **When finished** on **Do Nothing**. (Open Directory opens the old default folder, not the one you chose.)

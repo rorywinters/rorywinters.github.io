@@ -15,8 +15,8 @@ By the end you'll have free models from **Fab** placed in your Third Person leve
 | Where things are in Unreal | Location on screen |
 | --- | --- |
 | **Window** menu (Fab is under Get Content) | Menu bar, top left |
-| **Content Drawer** (and its **Fab** button beside + Add) | Bottom-left corner button |
-| **Details** panel | Right side of the window |
+| **Content Drawer** (and its **Fab** ![Fab button: a small Fab logo](../../assets/unreal/icon-cd-fab.png) button beside + Add) | Bottom-left corner button |
+| **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel | Right side of the window |
 | **Play** (green ▶) | Main toolbar, top middle |
 | **Shader compile** counter | Bottom-right corner |
 
@@ -66,7 +66,7 @@ Getting an asset is **two separate steps**: **Add to My Library** (it now belong
 
 ### 2A · Open Fab inside Unreal
 
-1. Open the **Window** menu (menu bar, top left) and choose **Fab**, under **Get Content**. Or click the **Fab** button beside **+ Add** in the Content Drawer.
+1. Open the **Window** menu (menu bar, top left) and choose **Fab**, under **Get Content**. Or click the **Fab** ![Fab button: a small Fab logo](../../assets/unreal/icon-cd-fab.png) button beside **+ Add** ![+ Add button: a green plus sign](../../assets/unreal/icon-cd-add.png) in the Content Drawer.
 2. Sign in with your Epic Games account if it asks.
 3. Fab opens on the **Discover** page. It only shows products that work in Unreal.
 
@@ -109,7 +109,7 @@ Getting an asset is **two separate steps**: **Add to My Library** (it now belong
 | **Ground** | It sits on the floor, not floating or sunk | Select it and press **End** to drop it to the floor |
 
 1. Drag the Static Mesh from the Content Drawer into the viewport, near the player start.
-2. With it selected, use the **Details** panel (right side) to set **Location**, **Rotation** and **Scale**. Open each with its **▶** arrow if it shows as one line. (Shortcut: W move, E rotate, R scale)
+2. With it selected, use the **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel (right side) to set **Location**, **Rotation** and **Scale**. Open each with its **▶** arrow if it shows as one line. (Shortcut: W move, E rotate, R scale)
 3. Press **End** to drop it onto the floor.
 4. Place a few more objects near the player start.
 5. Click **Play** (green ▶, top middle) and walk up to each one. Check the four things in the table. Press **Esc** to stop. Make changes only when Play is stopped.
@@ -121,7 +121,7 @@ Getting an asset is **two separate steps**: **Add to My Library** (it now belong
 
 If your character walks through an object, that mesh needs collision.
 
-1. In the level, select the object. In the **Details** panel (right side), double-click its static mesh. The **Static Mesh Editor** opens.
+1. In the level, select the object. In the **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel (right side), double-click its static mesh. The **Static Mesh Editor** opens.
 2. Open the **Collision** menu (top of the Static Mesh Editor) and choose **Add Box Simplified Collision**. A green box outline appears around the mesh.
 3. Click **Save** in the Static Mesh Editor, then close it.
 4. Click **Play** and test again.

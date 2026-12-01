@@ -43,7 +43,7 @@ This lesson has no amber or red settings.
 | Thing | Where on the screen |
 | --- | --- |
 | **My Blueprint** panel (in a Blueprint) | Bottom-left of the Blueprint window, under Components. It has a **Variables** section with a **+** button. |
-| **Details** panel | Right side of the window. In a Blueprint, it shows the settings of whatever you last clicked. |
+| **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel | Right side of the window. In a Blueprint, it shows the settings of whatever you last clicked. |
 | **Content Drawer**, **Event Graph**, **Compile**, **Save**, **Play** | Same places as in [Lesson 2](../bp-2-spinning-cube/) |
 
 ```brief
@@ -72,7 +72,7 @@ Giant | 4th spinner · Scale 3 · 3 · 3 | Spin Speed 0.5
 1. Open the **Content Drawer** (bottom-left) and double-click **BP_Spinner**. Click the **Event Graph** tab.
 2. In the **My Blueprint** panel (bottom-left), find **Variables** and click its **+** button. A new variable called **NewVar** appears, with its name ready to type.
 3. Type `SpinSpeed` and press **Enter**.
-4. Look at the **Details** panel (right side). Find **Variable Type**. It shows a red pill that says **Boolean**. Click it and choose **Float**. The pill turns green.
+4. Look at the **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel (right side). Find **Variable Type**. It shows a red pill that says **Boolean**. Click it and choose **Float**. The pill turns green.
 5. Tick **Instance Editable**. In My Blueprint, the closed-eye icon beside SpinSpeed opens.
 6. Click **Compile**. A **Default Value** section appears at the bottom of the Details panel.
 7. Under **Default Value**, set **Spin Speed** to `2.0` and press **Enter**. Unreal shows the name with a space, **Spin Speed**. It's the same variable.
@@ -118,7 +118,7 @@ Giant | 4th spinner · Scale 3 · 3 · 3 | Spin Speed 0.5
 
 1. Click your level's tab at the very top of the window.
 2. Drag **BP_Spinner** from the Content Drawer into the level two more times, a few steps apart. Set each one's **Location Z** to `100.0`. You now have three spinners.
-3. Click the first spinner. In the **Details** panel (right side), find the **Default** section. It shows **Spin Speed** at **2.0**. Change it to `1.0`.
+3. Click the first spinner. In the **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel (right side), find the **Default** section. It shows **Spin Speed** at **2.0**. Change it to `1.0`.
 4. Click the second spinner and set its **Spin Speed** to `5.0`. Click the third and set it to `-3.0`.
 5. Click **Play**. Walk around them. One turns slowly, one fast, and one turns the other way.
 6. Press **Esc**. Save everything: **File → Save All** ![Save All icon: a stack of floppy disks](../../assets/unreal/icon-file-save-all.png) (Shortcut: Ctrl+Shift+S).

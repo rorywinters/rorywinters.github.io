@@ -14,8 +14,8 @@ In these steps, **YourCharacter** stands for your character's name. Use your own
 | --- | --- |
 | **Content Drawer** | Bottom-left corner button |
 | **Components** panel (in a Blueprint) | Top-left of the Blueprint editor |
-| **Details** panel | Right side of the window |
-| **Outliner** | Top-right panel |
+| **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel | Right side of the window |
+| **Outliner** ![Outliner icon: three lines like a list](../../assets/unreal/icon-outliner-tab.png) | Top-right panel |
 | **Play** (green ▶) | Main toolbar, top middle |
 
 This lesson has no heavy settings.
@@ -69,7 +69,7 @@ Give your character its own folder so its files stay together.
 4. Open the **YourCharacter** folder (not Anims) and drag your .fbx file into it.
 5. In the import window, check it's importing a **Skeletal Mesh** and leave **Skeleton** empty.
 6. Click **Import**. Ignore warnings about smoothing groups.
-7. Click **Save All**.
+7. Click **Save All** ![Save All button: a floppy disk](../../assets/unreal/icon-cd-save-all.png).
 
 You now see several new items: a **Skeletal Mesh** (your character, its thumbnail shows the whole body in a T-pose), a **Skeleton**, a **Physics Asset**, and materials and textures.
 
@@ -95,7 +95,7 @@ The Third Person template's animations were made for Unreal's mannequin skeleton
 4. In the list at the bottom right, click **ABP_Unarmed** so it's highlighted.
 5. Check the preview. Both characters stand side by side in the same pose, and the message at the bottom says **Success**.
 6. Click **Export Animations**. When it asks where to save, open **YourCharacter → Anims**. If it asks for a prefix, type **YourCharacter_**.
-7. Click **Export** and wait while it copies. Then click **Save All**.
+7. Click **Export** and wait while it copies. Then click **Save All** ![Save All button: a floppy disk](../../assets/unreal/icon-cd-save-all.png).
 
 Your Anims folder now holds a new animation blueprint, such as **YourCharacter_ABP_Unarmed**, plus idle, walk, run and jump animations.
 
@@ -112,7 +112,7 @@ The player is a Blueprint called **BP_ThirdPersonCharacter**. You swap its body 
 
 1. In the Content Drawer, go to **ThirdPerson → Blueprints** and double-click **BP_ThirdPersonCharacter**.
 2. In the **Components** panel (top-left), click **Mesh**. Don't click the Capsule Component.
-3. In the **Details** panel (right side), set **Skeletal Mesh Asset** and **Anim Class** from the table.
+3. In the **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel (right side), set **Skeletal Mesh Asset** and **Anim Class** from the table.
 4. Click **Compile**, then **Save**.
 
 Your character is probably the wrong size or in the wrong spot inside the capsule. Part 5 fixes that.
@@ -145,7 +145,7 @@ Always change the Mesh, never the Capsule Component.
 
 ## Part 6 · Save the level and test
 
-1. Go back to the level tab. Check there's a **Player Start** in the **Outliner** (top-right panel); that's where your character appears.
+1. Go back to the level tab. Check there's a **Player Start** ![Player Start icon: a flag and a game controller](../../assets/unreal/icon-outliner-player-start.png) in the **Outliner** ![Outliner icon: three lines like a list](../../assets/unreal/icon-outliner-tab.png) (top-right panel); that's where your character appears.
 2. Press **Ctrl+S**. If the level has never been saved, a **Save Level As** window opens.
 3. In that window, make a folder called **Maps** inside **Content**, open it, and name the level something like **L_YourCharacterTest**. Click **Save**.
 4. Click **Play** (green ▶, top middle). Press **Esc** to stop.

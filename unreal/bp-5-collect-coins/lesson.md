@@ -41,8 +41,8 @@ This lesson has no amber or red settings.
 
 | Thing | Where on the screen |
 | --- | --- |
-| **Content Drawer**, **Components** panel, **+ Add**, **Viewport** and **Event Graph** tabs | Same places as in [Lesson 2](../bp-2-spinning-cube/) |
-| **Details** panel → **Collision** section | Right side of the Blueprint window, with the cylinder selected. Scroll down, or type `collision` in the Details search box at its top. |
+| **Content Drawer**, **Components** panel, **+ Add** ![+ Add button: a green plus sign](../../assets/unreal/icon-cd-add.png), **Viewport** and **Event Graph** tabs | Same places as in [Lesson 2](../bp-2-spinning-cube/) |
+| **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel → **Collision** section | Right side of the Blueprint window, with the cylinder selected. Scroll down, or type `collision` in the Details search box at its top. |
 | **Move** tool ![Move tool: four blue arrows](../../assets/unreal/icon-vp-move.png) | Viewport toolbar, top-left of the level viewport (Shortcut: W) |
 
 ```brief
@@ -83,8 +83,8 @@ Coin trail | Move tool · Alt-drag copies | 10 coins in a line · Text Color FFD
 | **Rotation** | **90.0°** (Roll) | 0.0° (Pitch) | 0.0° (Yaw) |
 | **Scale** | 1.0 | 1.0 | **0.1** |
 
-1. Click the **Viewport** tab. In the **Components** panel, click **+ Add**, type `cylinder` and click **Cylinder**. A grey cylinder appears.
-2. With **Cylinder** selected, go to the **Details** panel (right side). In **Transform**, set **Scale Z** to `0.1`. The cylinder squashes into a flat disc.
+1. Click the **Viewport** tab. In the **Components** panel, click **+ Add** ![+ Add button: a green plus sign](../../assets/unreal/icon-cd-add.png), type `cylinder` and click **Cylinder**. A grey cylinder appears.
+2. With **Cylinder** selected, go to the **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel (right side). In **Transform**, set **Scale Z** to `0.1`. The cylinder squashes into a flat disc.
 3. Set **Rotation X** to `90.0`. The disc stands up on its edge, like a coin.
 
 > **Pick the right one:** the plain **Cylinder** shape, not **Capsule Collision** or anything with **Tool** in its name.
@@ -96,7 +96,7 @@ Coin trail | Move tool · Alt-drag copies | 10 coins in a line · Text Color FFD
 | **Generate Overlap Events** | ✓ ticked |
 | **Collision Presets** | **OverlapAllDynamic** |
 
-1. With **Cylinder** still selected, type `collision` in the search box at the top of the **Details** panel. The Collision section shows.
+1. With **Cylinder** still selected, type `collision` in the search box at the top of the **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel. The Collision section shows.
 2. Check that **Generate Overlap Events** is ticked. Tick it if it isn't.
 3. Click the **Collision Presets** drop-down (it says **BlockAllDynamic**) and choose **OverlapAllDynamic**.
 4. Clear the search box. Click **Compile**, then **Save**.

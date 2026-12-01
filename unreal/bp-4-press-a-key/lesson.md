@@ -40,7 +40,7 @@ This lesson has no amber or red settings.
 
 | Thing | Where on the screen |
 | --- | --- |
-| **Outliner** ![Outliner icon: three lines like a list](../../assets/unreal/icon-window-outliner.png) | Top-right panel. It lists everything in the level. If it's missing: **Window → Outliner**. |
+| **Outliner** ![Outliner icon: three lines like a list](../../assets/unreal/icon-outliner-tab.png) | Top-right panel. It lists everything in the level. If it's missing: **Window → Outliner**. |
 | **Blueprints** button | Main toolbar, left side, as in [Lesson 1](../bp-1-hello-world/) |
 | **Event Graph**, **Compile**, **Save**, **Play** | Same places as in [Lesson 1](../bp-1-hello-world/) |
 
@@ -60,7 +60,7 @@ Second hopper | Another spinner · key G | Z 200.0 and −200.0
 
 ## Part 1 · Point to a spinner
 
-1. Open your Third Person project. In the **Outliner** ![Outliner icon: three lines like a list](../../assets/unreal/icon-window-outliner.png) (top-right panel), click one of your spinners, for example **BP_Spinner**. It's selected in the viewport too, with an orange outline.
+1. Open your Third Person project. In the **Outliner** ![Outliner icon: three lines like a list](../../assets/unreal/icon-outliner-tab.png) (top-right panel), click one of your spinners, for example **BP_Spinner**. It's selected in the viewport too, with an orange outline.
 2. Click the **Blueprints** button on the main toolbar and choose **Open Level Blueprint**. You see your Hello, World nodes from Lesson 1. Leave them.
 3. Right-click an empty spot of the grid, below your Lesson 1 nodes. At the very top of the menu is **Create a Reference to BP_Spinner**. Click it.
 4. A small rounded node called **BP_Spinner** appears, with a blue pin on its right.

@@ -14,7 +14,7 @@ Work through the parts in order. Click **Compile** after every step in the Event
 | --- | --- |
 | **Content Drawer** | Bottom-left corner button |
 | **Components** panel (in a Blueprint) | Top-left of the Blueprint editor |
-| **Details** panel | Right side of the window |
+| **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel | Right side of the window |
 | **Event Graph** tab (in a Blueprint) | Middle of the Blueprint editor |
 | **Compile**, **Save**, **Class Defaults** | Blueprint editor toolbar, top |
 | **Play** (green ▶) | Main toolbar, top middle |
@@ -80,12 +80,12 @@ Part 5 · Place and test
 1. Open the **Content Drawer** (bottom-left corner) and click the **Content** folder. Don't use the Engine folder.
 2. Click **+ Add → Blueprint Class**. In the window that opens, click **Pawn** (not DefaultPawn this time).
 3. Name the Blueprint **BP_Robot** and double-click it to open it.
-4. In the **Components** panel (top-left), click **+ Add**, type **Cube**, and click it. This is your robot's body.
+4. In the **Components** panel (top-left), click **+ Add** ![+ Add button: a green plus sign](../../assets/unreal/icon-cd-add.png), type **Cube**, and click it. This is your robot's body.
 5. Drag the **Cube** up and drop it onto **DefaultSceneRoot**. The Cube becomes the top item in the list. This matters: the top item is what bumps into other robots.
-6. With the Cube selected, click **+ Add** and choose **Spring Arm**.
-7. With the Spring Arm selected, click **+ Add** and choose **Camera**. The camera sits underneath the Spring Arm.
-8. Click **+ Add**, type **Floating Pawn Movement**, and click it. This is what lets the robot move.
-9. Click the Spring Arm and set **Target Arm Length** to **400** and **Rotation Y (Pitch)** to **−20** in the **Details** panel (right side). The red line tips up behind the cube.
+6. With the Cube selected, click **+ Add** ![+ Add button: a green plus sign](../../assets/unreal/icon-cd-add.png) and choose **Spring Arm**.
+7. With the Spring Arm selected, click **+ Add** ![+ Add button: a green plus sign](../../assets/unreal/icon-cd-add.png) and choose **Camera**. The camera sits underneath the Spring Arm.
+8. Click **+ Add** ![+ Add button: a green plus sign](../../assets/unreal/icon-cd-add.png), type **Floating Pawn Movement**, and click it. This is what lets the robot move.
+9. Click the Spring Arm and set **Target Arm Length** to **400** and **Rotation Y (Pitch)** to **−20** in the **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel (right side). The red line tips up behind the cube.
 10. Click the **Camera**. It may point upward: set its own **Rotation Y (Pitch)** to **0**.
 11. Click **Compile**, then **Save**.
 
@@ -102,7 +102,7 @@ The robot needs permission to turn when you press A or D.
 | **Use Controller Rotation Yaw** | ticked |
 
 1. In BP_Robot, click **Class Defaults** in the top toolbar.
-2. In the **Details** panel (right side) search box, type **use controller rotation**. Check **Use Controller Rotation Yaw** is ticked. Without this, A and D do nothing.
+2. In the **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel (right side) search box, type **use controller rotation**. Check **Use Controller Rotation Yaw** is ticked. Without this, A and D do nothing.
 3. Click **Compile**, then **Save**, and close BP_Robot for now.
 
 - [ ] Use Controller Rotation Yaw is ticked
@@ -218,7 +218,7 @@ Open BP_Robot and click the **Event Graph** tab. You see three faded nodes. Keep
 | **Auto Possess Player** | Player 0 |
 
 1. Drag **BP_Robot** from the Content Drawer into the level. Type the **Location** values so it sits in the middle, above the floor. To find it in the viewport, click it in the Outliner and press **F**.
-2. With the robot selected, search the **Details** panel (right side) for **auto possess** and set **Auto Possess Player** to **Player 0**. This makes you control this robot when you press Play.
+2. With the robot selected, search the **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel (right side) for **auto possess** and set **Auto Possess Player** to **Player 0**. This makes you control this robot when you press Play.
 3. If an older robot in the level is also set to Player 0, delete it or set it back to **Disabled**.
 4. Click **Play** (green ▶), then click inside the game view. W and S drive, and A and D turn. Press **Esc** to stop.
 5. If A turns the same way as D, see the fix at [14:16 in the video](https://youtu.be/EeumtTpH4H8?t=856): open **IMC_Robot**, open the **A** key with its ▶ arrow, and make sure its modifier is **Negate**, not None. Save and try again.

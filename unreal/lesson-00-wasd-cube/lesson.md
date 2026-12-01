@@ -9,11 +9,11 @@ You make a cube that drives around the level with **W**, **A**, **S** and **D**,
 | Where things are in Unreal | Location on screen |
 | --- | --- |
 | **Content Drawer** | Bottom-left corner button (opens the asset browser along the bottom) |
-| **Details** panel | Right side of the window. If it's missing: **Window → Details**. |
-| **Outliner** | Top-right panel (list of everything in the level) |
+| **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel | Right side of the window. If it's missing: **Window → Details**. |
+| **Outliner** ![Outliner icon: three lines like a list](../../assets/unreal/icon-outliner-tab.png) | Top-right panel (list of everything in the level) |
 | **Play** (green ▶) | Main toolbar, top middle |
 | **Components** panel (in a Blueprint) | Top-left of the Blueprint editor |
-| **+ Add** (in a Blueprint) | Top of the Components panel |
+| **+ Add** ![+ Add button: a green plus sign](../../assets/unreal/icon-cd-add.png) (in a Blueprint) | Top of the Components panel |
 | **Compile**, **Save**, **Class Defaults** | Blueprint editor toolbar, along the top |
 
 This lesson has no heavy settings.
@@ -61,7 +61,7 @@ Part 6 · Place and test
 | **All Classes** search | DefaultPawn |
 | **Name** | Rob1 (or BP_Rob1) |
 
-1. Open the **Content Drawer** (bottom-left). Click **+ Add** and choose **Blueprint Class**.
+1. Open the **Content Drawer** (bottom-left). Click **+ Add** ![+ Add button: a green plus sign](../../assets/unreal/icon-cd-add.png) and choose **Blueprint Class**.
 2. At the bottom of the window, open **All Classes**. Type **default** and pick **DefaultPawn**. Click **Select**. (If the button is cut off, make the window bigger.)
 3. Name it **Rob1** and press **Enter**. People usually start Blueprint names with **BP_**, like **BP_Rob1**; either works.
 4. Double-click **Rob1**. The **Blueprint editor** opens in a new tab.
@@ -85,8 +85,8 @@ Part 6 · Place and test
 DefaultPawn already has its own built-in **Mesh Component**. Don't change it: swapping its shape can make it invisible in Play. Add a new one.
 
 1. In the **Components** panel (top-left), click the top item, **Rob1 (Self)**, so the new part attaches at the root.
-2. Click **+ Add** and choose **Static Mesh**. It's called **StaticMesh2** because DefaultPawn already has one.
-3. In the **Details** panel (right side), find **Static Mesh**. Click **None**, type **cube**, and pick a cube. A cube appears in the Blueprint viewport.
+2. Click **+ Add** ![+ Add button: a green plus sign](../../assets/unreal/icon-cd-add.png) and choose **Static Mesh**. It's called **StaticMesh2** because DefaultPawn already has one.
+3. In the **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel (right side), find **Static Mesh**. Click **None**, type **cube**, and pick a cube. A cube appears in the Blueprint viewport.
 4. If no cube shows in the list, click the settings gear in that list and tick **Show Engine Content**.
 5. Leave the material alone for now. Get it working first.
 
@@ -108,8 +108,8 @@ DefaultPawn already has its own built-in **Mesh Component**. Don't change it: sw
 | --- | --- | --- | --- |
 | **Rotation** | 0.0° (Roll) | **−20.0°** (Pitch) | 0.0° (Yaw) |
 
-1. Click **Rob1 (Self)** again, click **+ Add** and type **spring arm**. Add it. A red line appears in the viewport.
-2. In the **Details** panel, set **Target Arm Length** to **400** and **Rotation Y (Pitch)** to **−20**. The red line tips up behind the cube.
+1. Click **Rob1 (Self)** again, click **+ Add** ![+ Add button: a green plus sign](../../assets/unreal/icon-cd-add.png) and type **spring arm**. Add it. A red line appears in the viewport.
+2. In the **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel, set **Target Arm Length** to **400** and **Rotation Y (Pitch)** to **−20**. The red line tips up behind the cube.
 
 ### 4B · Camera
 
@@ -119,7 +119,7 @@ DefaultPawn already has its own built-in **Mesh Component**. Don't change it: sw
 | --- | --- | --- | --- |
 | **Rotation** | 0.0° (Roll) | **0.0°** (Pitch) | 0.0° (Yaw) |
 
-1. With **SpringArm** selected, click **+ Add** and add a **Camera**. In the Components list, Camera must sit **indented under SpringArm**.
+1. With **SpringArm** selected, click **+ Add** ![+ Add button: a green plus sign](../../assets/unreal/icon-cd-add.png) and add a **Camera**. In the Components list, Camera must sit **indented under SpringArm**.
 2. The camera may point upward. Set its own **Rotation Y (Pitch)** to **0**. It takes the −20 tilt from the Spring Arm.
 
 - [ ] Camera is indented under SpringArm
@@ -133,7 +133,7 @@ DefaultPawn already has its own built-in **Mesh Component**. Don't change it: sw
 | --- | --- |
 | **Auto Possess Player** | Player 0 |
 
-1. Click **Rob1 (Self)**, click **+ Add**, type **float** and add **Floating Pawn Movement**.
+1. Click **Rob1 (Self)**, click **+ Add** ![+ Add button: a green plus sign](../../assets/unreal/icon-cd-add.png), type **float** and add **Floating Pawn Movement**.
 2. Click **Class Defaults** in the toolbar. In the **Details** search box, type **poss**. Change **Auto Possess Player** from **Disabled** to **Player 0**.
 3. Click **Compile**, then **Save**. Compile shows a green tick. Close the Blueprint tab.
 
@@ -150,7 +150,7 @@ DefaultPawn already has its own built-in **Mesh Component**. Don't change it: sw
 | **Location** | where you drop it | where you drop it | **50** |
 
 1. Drag **Rob1** from the **Content Drawer** into the level. It sinks into the floor.
-2. In the **Details** panel, set **Location Z** to about **50** (or drag the blue arrow up) so it sits above the floor.
+2. In the **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel, set **Location Z** to about **50** (or drag the blue arrow up) so it sits above the floor.
 3. Click **Play** (green ▶). Click inside the game view and drive with **W**, **A**, **S** and **D**.
 4. Press **Esc** to stop playing.
 5. Record a short clip of it working and hand it in (see [Recording Gameplay](../lesson-05-record-gameplay/)).
