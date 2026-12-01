@@ -126,7 +126,7 @@ export class Plane {
     if (L && !o.onGround) {                           // Learner: bank stops at about 50 deg, and the wings creep level
       if (Math.abs(bank) > 0.75 && Math.sign(ail) === Math.sign(bank)) ail *= clamp((0.87 - Math.abs(bank)) / 0.12, 0, 1);
     }
-    const da = ail * AC.maxDa, dr = ctl.rud * AC.maxDr;
+    const da = ail * AC.maxDa, dr = Math.max(-1, Math.min(1, ctl.rud + (ctl.rtrim || 0))) * AC.maxDr;   // f5: + rudder trim (Num 4 / 6)
     // coefficients
     let CL = this.cl(alpha, f) + AC.CLq * qr * AC.c / (2 * Ve) + AC.CLde * de;
     const overS = Math.max(0, alpha - aS);

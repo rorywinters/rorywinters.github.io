@@ -8,7 +8,7 @@
 //   A+W, D+W, A+S, D+S = ROLL and turn that way (aileron + rudder together)
 //   Shift + A/D = ailerons only (for the wing-low crosswind method)
 //   Up / Down arrows = throttle, SPACE = brakes (and idle), F / R = flaps down / up,
-//   Q / E = trim nose down / up, K = seatbelt, L = landing light, Enter = start engine,
+//   Q / E or Num 8 / Num 2 = trim nose down / up, Num 4 / 6 = rudder trim, Num 5 = trim to middle, K = seatbelt, L = landing light, Enter = start engine,
 //   V = cockpit / chase view, Z / C = look left / right, X = wiper (fun), P = pause,
 //   M = mistakes, Esc = settings.
 //  LESSONS (?mission=): taxi, takeoff, turns, circuit, landing, crosswind, stall, xc.
@@ -17,7 +17,7 @@
 //  Test hook: window.SKY (advance(), press(), state()...).
 // ==========================================================
 import * as THREE from 'three';
-import { Plane, KT, FT, FPM, AC, STRIKE } from './fdm.js?v=4';
+import { Plane, KT, FT, FPM, AC, STRIKE } from './fdm.js?v=5';
 import * as W from './world.js';
 import { makeCessna, makeCockpit, makeFlyingCar, animate } from './planes.js';
 
@@ -364,12 +364,12 @@ function startLesson(id) {
     const h2 = hdg + crab, gam = id === 'landing' || id === 'crosswind' ? -3 * Math.PI / 180 : 0;
     plane.reset({ x, z, hdg: h2, kt, agl: altFt * FT + 1.22, pitch: t.alpha + gam, gamma: gam, flaps });
     plane.vel.add(w); void air;
-    Object.assign(ctl, { thr, flaps, trim: t.trim, engine: true, elev: 0, ail: 0, rud: 0, brake: 0 });
+    Object.assign(ctl, { thr, flaps, trim: t.trim, rtrim: 0, engine: true, elev: 0, ail: 0, rud: 0, brake: 0 });
     Object.assign(S, { belt: true, light: true, park: false, started: true });
   };
   const ground = (x, z, hdg) => {
     plane.reset({ x, z, hdg, onGround: true });
-    Object.assign(ctl, { thr: 0, flaps: 0, trim: 0, engine: false, elev: 0, ail: 0, rud: 0, brake: 0 });
+    Object.assign(ctl, { thr: 0, flaps: 0, trim: 0, rtrim: 0, engine: false, elev: 0, ail: 0, rud: 0, brake: 0 });
     Object.assign(S, { belt: false, light: false, park: true, started: false });
   };
   if (id === 'taxi') ground(2925, -138, 0);
@@ -623,7 +623,7 @@ addEventListener('keydown', (e) => {
   if (['ArrowUp', 'ArrowDown', 'Space'].includes(c)) e.preventDefault();
   if (c === 'Escape') { if (!$('setPanel').hidden) closeSettings(); else if (!$('mlistCard').hidden) $('mlistCard').hidden = true; else openSettings(); return; }
   if (!$('startCard').hidden) { if (c === 'Enter') { e.preventDefault(); $('goBtn').click(); } return; }
-  if (e.repeat && !['KeyQ', 'KeyE'].includes(c)) { keys.add(c); return; }
+  if (e.repeat && !['KeyQ', 'KeyE', 'Numpad8', 'Numpad2', 'Numpad4', 'Numpad6'].includes(c)) { keys.add(c); return; }
   keys.add(c);
   keyAction(c, e.shiftKey);
 });
@@ -634,6 +634,11 @@ function keyAction(c, shift) {
   else if (c === 'KeyR') { ctl.flaps = Math.max(0, ctl.flaps - 1); say('Flaps ' + AC.FLAPS[ctl.flaps] + '°'); }
   else if (c === 'KeyQ') { ctl.trim = clamp(ctl.trim - 0.04, -1, 1); CT.trimT = simT; }
   else if (c === 'KeyE') { ctl.trim = clamp(ctl.trim + 0.04, -1, 1); CT.trimT = simT; }
+  // f5 (Rory): number pad trim, like the trim on an RC transmitter. 8 = nose down, 2 = nose up, 4 / 6 = rudder trim, 5 = trim to the middle
+  else if (c === 'Numpad8') { ctl.trim = clamp(ctl.trim - 0.04, -1, 1); CT.trimT = simT; }
+  else if (c === 'Numpad2') { ctl.trim = clamp(ctl.trim + 0.04, -1, 1); CT.trimT = simT; }
+  else if (c === 'Numpad4' || c === 'Numpad6') { ctl.rtrim = clamp((ctl.rtrim || 0) + (c === 'Numpad4' ? -0.02 : 0.02), -0.3, 0.3); say('Rudder trim ' + (ctl.rtrim < 0 ? 'L ' : ctl.rtrim > 0 ? 'R ' : '') + Math.round(Math.abs(ctl.rtrim) * 100), 1.2); }
+  else if (c === 'Numpad5') { ctl.trim = 0; ctl.rtrim = 0; CT.trimT = simT; say('Trim centred (pitch and rudder)', 1.5); }
   else if (c === 'KeyK') toggleBelt();
   else if (c === 'KeyL') toggleLight();
   else if (c === 'Enter') startEngine();
@@ -960,7 +965,7 @@ const KEYS = [
   ['A+W, D+W, A+S, D+S', 'ROLL and TURN that way: ailerons + rudder together (two control surfaces). A+S / D+S also pull back a little, which holds your height in the turn.'],
   ['Shift + A / D', 'Ailerons only (for the wing-low crosswind method)'],
   ['↑ / ↓', 'Throttle: more / less power'], ['SPACE', 'Brakes on the ground (and throttle to idle)'],
-  ['F / R', 'Flaps down / up one step (0°, 10°, 20°, 30°)'], ['Q / E', 'Trim: nose down / nose up'],
+  ['F / R', 'Flaps down / up one step (0°, 10°, 20°, 30°)'], ['Q / E', 'Trim: nose down / nose up'], ['Num 8 / Num 2', 'Trim (number pad): nose down / nose up'], ['Num 4 / Num 6', 'Rudder trim left / right (stops a slow yaw hands-off)'], ['Num 5', 'Trim back to the middle (pitch and rudder)'],
   ['K', 'SEATBELT and shoulder harness (before the engine starts!)'], ['L', 'Landing light'], ['Enter', 'Start the engine'],
   ['V', 'Cockpit view / chase view'], ['Z / C', 'Look left / right (or drag on the view; double-click to look ahead)'],
   ['X', 'Windscreen wiper (just for fun: a real Cessna has none)'], ['P', 'Pause'], ['M', 'Mistakes list'], ['Esc', 'Settings'],
