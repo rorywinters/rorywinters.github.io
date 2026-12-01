@@ -125,6 +125,8 @@ More logos | Ctrl+D duplicate × 3 | Modulate colours · Rotation 45°
 
 2. Click the name **Node2D** (the words, not the blue circle icon beside them). When it turns into a box you can type in, type `Main` and press **Enter**. If it doesn't, right-click **Node2D** and choose **Rename** (Shortcut: F2).
 
+@figure ../../assets/godot/scene-dock-node2d.png The Scene dock: click the word Node2D to rename it, not the blue circle beside it.
+
 > Don't double-click the node: that only centres the view on it.
 
 ### 3B · Add a picture
