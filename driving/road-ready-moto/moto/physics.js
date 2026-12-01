@@ -32,9 +32,9 @@ const DEG = Math.PI / 180;
 //  straight to full in 0.4 s (that was the jerky part).
 // ==========================================================
 export const TUNE = {
-  STEER_W: 4.2,          // how fast the A / D keys (and the LEAN pad / tilt) build up: about 1 s to full
-  STEER_W_BACK: 5.0,     // how fast the steering returns to centre when you let go: about 0.8 s
-  STEER_RATE: 1.4,       // fastest change of the steering input (full = 1) per second
+  STEER_W: 3.0,          // how fast the A / D keys (and the LEAN pad / tilt) build up: about 1.3 s to full (build 37: 4.2, about 1 s)
+  STEER_W_BACK: 3.9,     // how fast the steering returns to centre when you let go: about 1 s (build 37: 5.0, about 0.8 s)
+  STEER_RATE: 1.1,       // fastest change of the steering input (full = 1) per second (build 37: 1.4)
   MAX_BAR: 26,           // degrees: most the handlebars turn at walking speed (was 35)
   BAR_RATE: 50,          // degrees per second the handlebars can turn (was 140)
   LOW_SPEED_G: 0.45,     // handlebar turns between walking speed and 25 km/h never ask for more than this much sideways g (less lean; was 0.75)
@@ -43,15 +43,20 @@ export const TUNE = {
   LEAN_TAU: 0.18,        // seconds: the lean eases toward what you ask for, then the bike stands itself up smoothly when you let go
   COUNTER_MAX: 3,        // degrees: biggest counter-steer flick of the bars (was 6)
   WOBBLE: 1.5,           // degrees: balance wobble below 5 km/h (was 4)
-  CAM_ROLL_TAU: 0.25,    // seconds: rider-view camera roll lags the lean this much (0 = locked to the bike)
-  CAM_ROLL_K: 0.45,      // how much of the lean the view rolls (0 = level horizon, 1 = full; was 0.55)
+  CAM_ROLL_TAU: 0.4,     // seconds: rider-view camera roll lags the lean this much (0 = locked to the bike; build 37: 0.25)
+  CAM_ROLL_K: 0.38,      // how much of the lean the view rolls (0 = level horizon, 1 = full; was 0.55, build 37: 0.45)
+  BLEND_LOW: 10, BLEND_HIGH: 28,   // km/h: handlebars below BLEND_LOW, lean above BLEND_HIGH, a gentle mix between (build 37: 12 and 25)
+  YAW_TAU: 0.15,         // seconds: the turn rate eases toward the new value, so going from bars to lean never jolts
   VIEW_PITCH: 0.09,      // radians the rider view looks down (was 0.05): a bit more of the bars, the front fender and the tyre
-  HEAD_GLANCE_S: 0.8,    // seconds: one LOOK tap (mirror glance) and the head comes back to the front by itself
-  HEAD_CHECK_S: 1.2,     // seconds: two quick taps (shoulder check) held this long, then the head comes back by itself
+  PUSH_KMH: 1.6,         // km/h: pushing the bike backwards with your feet (S + Space, or PUSH BACK)
+  HEAD_GLANCE_S: 0.35,   // seconds: one LOOK tap (mirror glance) held this long, then back by itself: about 0.5 s in all (build 37: 0.8)
+  HEAD_CHECK_S: 0.6,     // seconds: two quick taps (shoulder check) held this long, then back by itself: about 0.8 s in all (build 37: 1.2)
+  HEAD_TURN: 9,          // extra head-turn speed (1/s) on top of the car's 6: the head gets there in about 0.15 s
+  HEAD_DOUBLE_S: 0.6,    // seconds: a second tap this soon after the first (even if the head is already back) = shoulder check
 };
 export const PHYS = {
   WB, MAX_LEAN: TUNE.MAX_LEAN * DEG, LEAN_RATE: TUNE.LEAN_RATE * DEG, MAX_BAR: TUNE.MAX_BAR * DEG, BAR_RATE: TUNE.BAR_RATE * DEG,
-  LOW: 12, HIGH: 25,                      // km/h: handlebars below LOW, lean above HIGH
+  LOW: TUNE.BLEND_LOW, HIGH: TUNE.BLEND_HIGH,   // km/h: handlebars below LOW, lean above HIGH
   MU: 0.95, MU_GRAVEL: 0.58, MU_WET: 0.78, // grip (friction): dry pavement, gravel, wet (rain) multiplier
   FRONT: 5.6, REAR: 2.6,                   // m/s^2 with each brake fully on (about 70 / 30; both = about 0.84 g)
   GEARS: ['1', 'N', '2', '3', '4', '5'],   // the lever: 1 down, N half a click up, then 2-5
@@ -124,6 +129,19 @@ export function step(P, dt, inp) {
   const steerT = T && !keyS ? Math.max(-1, Math.min(1, T.steer)) : (P.leanIn !== null && P.leanIn !== undefined) ? P.leanIn : keyS;
   ease(P, 'steerK', steerT, dt);
   const s = Math.max(-1, Math.min(1, P.steerK));
+  // build 38 (Rory): PUSH BACK. No reverse gear on a motorcycle: stopped, the rider paddles it backwards with both feet
+  // at walking pace. The engine and gear don't matter; the bars still steer it (backing up turns the other way).
+  if (P.pushBack && (P.v || 0) < 0.3) {
+    P.v = 0; P.pushing = true; P.footDown = true; P.hold = 0;
+    P.pv = toward(P.pv || 0, TUNE.PUSH_KMH / 3.6, 1.2 * dt);
+    P.barLow = toward(P.barLow || 0, s * PHYS.MAX_BAR, PHYS.BAR_RATE * dt); P.bar = P.barLow; P.counter = 0;
+    P.lean = toward(P.lean || 0, 0, 30 * DEG * dt); P.wob = 0;
+    P.h += P.pv * Math.tan(P.bar) / WB * dt;
+    P.x -= Math.sin(P.h) * P.pv * dt; P.z -= Math.cos(P.h) * P.pv * dt;
+    P.yawRate = 0; P.radius = Infinity; P.decel = 0; P.wheel = P.bar / DEG;
+    return;
+  }
+  P.pushing = false; P.pv = 0;
   const gas = Math.max(P.gas || 0, inp.gas ? 0.7 : 0, P.tiltGas);
   const front = Math.max(P.brake ? 1 : 0, P.fKey ? 1 : 0, inp.brake ? 0.75 : 0, P.fIn || 0, P.tiltBrake * 0.7);      // S / Space = both brakes, front a little gentler than a full grab; tilt back = both, blended
   const rear = Math.max(P.rBrake ? 1 : 0, P.rKey ? 1 : 0, inp.brake ? 1 : 0, P.rIn || 0, P.tiltBrake);
@@ -208,9 +226,10 @@ export function step(P, dt, inp) {
   P.counter = a > 0.5 && Math.abs(cs) > 1 * DEG && Math.sign(cs) !== Math.sign(leanT || 1) ? Math.sign(cs) : 0;
   const yawHigh = v > 0.5 ? G * Math.tan(P.lean) / v : 0;
   const yaw = (1 - a) * yawLow + a * yawHigh;
-  P.yawRate = yaw;
-  P.radius = Math.abs(yaw) > 1e-4 ? v / Math.abs(yaw) : Infinity;
-  P.h -= yaw * dt;
+  const yawS = (P.yawRate || 0) + (yaw - (P.yawRate || 0)) * (1 - Math.exp(-dt / TUNE.YAW_TAU));   // build 39: eased turn rate
+  P.yawRate = yawS;
+  P.radius = Math.abs(yawS) > 1e-4 ? v / Math.abs(yawS) : Infinity;
+  P.h -= yawS * dt;
   P.x += Math.sin(P.h) * P.v * dt; P.z += Math.cos(P.h) * P.v * dt;
   // ---- balance at walking speed
   const k = P.v * 3.6;

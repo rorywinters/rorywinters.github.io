@@ -38,6 +38,10 @@ function applySeeThrough() {
   if (c) { c.opacity = Math.max(0.35, 1 - pct); c.transparent = pct > 0; c.depthWrite = pct === 0; c.needsUpdate = true; }
 }
 export const VIEW = { EYE: 1.42, EYE_Z: -0.12, BAR_Y: 1.0, BAR_Z: 0.5, HALF: 1.05, HW: 0.42, rollK: 0.55, level: false, chase: false };
+// build 38 (Rory): the two mirrors sit on stalks that come up and out from the bar ends, and turn with the bars.
+// MIR = where the top of each stalk is (bar-local metres: x out from the middle, y up from the bar, z forward);
+// the square mirror picture on the screen is placed with its bottom middle on that point every frame.
+VIEW.MIR = { x: 0.6, y: 0.33, z: -0.02 };
 try { VIEW.level = localStorage.getItem('rrMotoLevel') === '1'; } catch (e) { /* private mode */ }
 
 function bx(w, h, d, x, y, z, m, parent) { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); parent.add(o); return o; }
@@ -68,11 +72,13 @@ function drawCluster(P, sim) {
   // lamps: signals, high beam, neutral, helmet
   const blink = sim && Math.floor(sim.now * 2.5) % 2 === 0;
   const lamp = (x, txt, on, col) => { g.fillStyle = on ? col : '#1f262e'; g.font = 'bold 20px system-ui, Arial'; g.fillText(txt, x, 26); };
+  // build 38: all the warning lamps are here now (the dash box on the screen is for the GPS)
   lamp(22, '◀', P.signal < 0 && blink, '#3dff5a');
   lamp(234, '▶', P.signal > 0 && blink, '#3dff5a');
-  lamp(70, '≡D', !!(sim && sim.highOn), '#4da3ff');
-  lamp(118, 'N', P.trans === 'manual' && P.gear === 'N', '#3dff5a');
-  lamp(160, '⛑', !P.belt, '#ff3b30');
+  lamp(62, '⛑', !P.belt, '#ff3b30');
+  lamp(102, '◐', !!P.lights, '#3dff5a');
+  lamp(142, '≡D', !!(sim && sim.highOn), '#4da3ff');
+  lamp(180, 'N', P.trans === 'manual' && P.gear === 'N', '#3dff5a');
   CL.tex.needsUpdate = true;
 }
 
@@ -134,12 +140,19 @@ export function buildView(cabin, camera, cams) {
     const lev = new THREE.Mesh(new THREE.BoxGeometry(0.17, 0.012, 0.02), MAT.chrome); lev.position.set(sx * 0.32, VIEW.BAR_Y - 0.01, 0.0); lev.rotation.y = sx * 0.25; bars.add(lev);
     if (sx > 0) FP.clutchLever = lev; else FP.brakeLever = lev;
     // mirror stalks and heads: symmetrical, left and right
-    const st = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.26, 8), MAT.black); st.position.set(sx * 0.29, VIEW.BAR_Y + 0.12, -0.04); st.rotation.z = -sx * 0.35; bars.add(st);
+    // build 38: the stalk runs from the bar end up and out to the mirror (VIEW.MIR), so the mirror is joined to the bars
+    const a0 = new THREE.Vector3(sx * 0.37, VIEW.BAR_Y + 0.01, -0.1), a1 = new THREE.Vector3(sx * VIEW.MIR.x, VIEW.BAR_Y + VIEW.MIR.y, VIEW.MIR.z);
+    const len = a0.distanceTo(a1);
+    const st = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.011, len, 8), MAT.black);
+    st.position.copy(a0).add(a1).multiplyScalar(0.5);
+    st.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), a1.clone().sub(a0).normalize()); bars.add(st);
+    const tip = new THREE.Object3D(); tip.position.copy(a1); bars.add(tip);
+    if (sx > 0) FP.tipL = tip; else FP.tipR = tip;
     const head = new THREE.Group(); head.position.set(sx * 0.34, VIEW.BAR_Y + 0.24, -0.03); bars.add(head);
     const shell = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.03, 20), MAT.black); shell.rotation.x = Math.PI / 2; shell.scale.set(1.25, 1, 1); head.add(shell);
     const glass = new THREE.Mesh(new THREE.CircleGeometry(0.068, 20), new THREE.MeshStandardMaterial({ color: 0x8fa9c2, roughness: 0.05, metalness: 0.9 })); glass.scale.set(1.25, 1, 1); glass.position.z = -0.017; glass.rotation.y = Math.PI; head.add(glass);
     if (sx > 0) FP.mirrorL = head; else FP.mirrorR = head;
-    st.visible = head.visible = false;     // in the rider view the two round mirrors on the screen ARE these mirrors (3D heads this close would block the road)
+    head.visible = false;     // in the rider view the two square mirrors on the screen ARE these mirror heads (build 38: the stalks show)
   }
   // instrument cluster and headlight shell
   const cl = new THREE.Mesh(new THREE.PlaneGeometry(0.2, 0.1), new THREE.MeshBasicMaterial({ map: CL.tex })); cl.position.set(0, VIEW.BAR_Y + 0.07, 0.05); cl.rotation.set(-0.5, Math.PI, 0); bars.add(cl); FP.cluster = cl;
@@ -190,10 +203,29 @@ export function frame(dt) {
     cam.position.set(-Math.sin(cl) * eye, Math.cos(cl) * eye, VIEW.EYE_Z);
     cam.rotation.set(TU.VIEW_PITCH ?? 0.05, Math.PI + P.yaw, VIEW.level ? 0 : -cl * (TU.CAM_ROLL_K ?? VIEW.rollK));   // a little down: the bars, the cluster and the road
   }
+  placeMirrors(cam);
   // mirror cameras ride on the bars
   const c = FP.cams;
   if (c) { const yb = VIEW.BAR_Y + 0.26; for (const [cm, sx] of [[c.leftCam, 1], [c.rightCam, -1]]) { cm.position.set(sx * 0.36 * Math.cos(lean) - Math.sin(lean) * yb, Math.cos(lean) * yb + sx * 0.36 * Math.sin(lean), VIEW.BAR_Z + 0.07); cm.rotation.z = 0; } }
   CL.t += dt; if (CL.t > 0.12) { CL.t = 0; drawCluster(P, sim); applySeeThrough(); }
+}
+// build 38: put each on-screen mirror on top of its stalk (it moves with the bars when you steer, and with the lean)
+const _v = new THREE.Vector3();
+function placeMirrors(cam) {
+  const boxes = [[document.getElementById('mirrorLeft'), FP.tipL], [document.getElementById('mirrorRight'), FP.tipR]];
+  const cv = V.sim.renderer && V.sim.renderer.domElement, R = cv ? cv.getBoundingClientRect() : null;
+  for (const [el, tip] of boxes) {
+    if (!el || !tip) continue;
+    if (VIEW.chase || !R || el.hidden) { if (el.style.left) { el.style.removeProperty('left'); el.style.removeProperty('top'); el.style.removeProperty('right'); el.style.removeProperty('visibility'); } continue; }
+    cam.updateMatrixWorld(true); tip.updateWorldMatrix(true, false);
+    _v.setFromMatrixPosition(tip.matrixWorld).project(cam);
+    const w = el.offsetWidth, h = el.offsetHeight;
+    if (_v.z > 1 || _v.z < -1) { el.style.setProperty('visibility', 'hidden', 'important'); continue; }
+    const px = R.left + (_v.x + 1) / 2 * R.width, py = R.top + (1 - _v.y) / 2 * R.height;
+    const x = Math.max(R.left - w * 0.5, Math.min(R.right - w * 0.5, px - w / 2)), y = Math.max(R.top + 40, py - h);
+    el.style.setProperty('left', x.toFixed(1) + 'px', 'important'); el.style.setProperty('right', 'auto', 'important');
+    el.style.setProperty('top', y.toFixed(1) + 'px', 'important'); el.style.removeProperty('visibility');
+  }
 }
 export function setChase(on) { VIEW.chase = on === undefined ? !VIEW.chase : !!on; return VIEW.chase; }
 export function setLevel(on) { VIEW.level = on === undefined ? !VIEW.level : !!on; try { localStorage.setItem('rrMotoLevel', VIEW.level ? '1' : '0'); } catch (e) { /* */ } return VIEW.level; }

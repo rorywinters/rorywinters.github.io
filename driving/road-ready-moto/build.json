@@ -1,1 +1,1 @@
-{ "build": "moto-20261130-37", "note": "Motorcycle: smoother, smaller steering and lean (eased input, slower rates, eased camera roll), see-through headlight/cluster/fender, signals cancel after a turn, head returns to the front by itself after a look, three-level GPS in the cone drills" }
+{ "build": "moto-20261130-39", "note": "Motorcycle tuning: smoother steering (1.3 s build-up, 1 s return, eased turn rate, softer camera roll, gentler bars-to-lean blend), signal cancels as the bike comes upright out of a turn, quicker head glances and shoulder checks" }

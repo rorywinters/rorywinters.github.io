@@ -15,9 +15,9 @@ const V = window.RR_VEHICLE;
 const $ = (id) => document.getElementById(id);
 
 const CSS = `
-  /* moto: two round mirrors at the bar ends, the same size and height on both sides; no rear-view mirror */
+  /* moto: two mirrors on stalks from the bar ends (build 38: rectangular, so the picture fills the frame; view.js places them on the stalks); no rear-view mirror */
   #mirrorRear { display: none !important; }
-  #mirrorLeft, #mirrorRight { border: 7px solid #17181a !important; border-radius: 46% !important; }
+  #mirrorLeft, #mirrorRight { border: 6px solid #17181a !important; border-radius: 7px !important; }
   #mirrorLeft.ahead, #mirrorRight.ahead { top: 38% !important; width: 15vw !important; height: 9vw !important; max-width: 210px !important; max-height: 126px !important; }
   #mirrorLeft.ahead { left: 2% !important; } #mirrorRight.ahead { right: 2% !important; }
   @media (max-height: 520px) { #mirrorLeft.ahead, #mirrorRight.ahead { top: 17% !important; height: 8.5vw !important; } }
@@ -42,13 +42,25 @@ const CSS = `
   #dashN { font-size: 11px; font-weight: 800; color: #4a5568; } #dashN.lit { color: #3dff5a; text-shadow: 0 0 6px #3dff5a; }
   #motoFoot { position: fixed; left: 50%; bottom: 196px; transform: translateX(-50%); font: 800 12px system-ui, sans-serif; color: #ffd84a; background: rgba(20,22,26,.8); padding: 3px 8px; border-radius: 6px; pointer-events: none; z-index: 3; }
   #motoFoot[hidden] { display: none; }
+  /* build 38 (Rory): the dash box is for the GPS (now / Then / After that) and the speed limit; speed, gear and the warning lamps are on the bike's own cluster */
+  #dashPanel { display: flex !important; flex-direction: row; align-items: flex-start; gap: 6px; }
+  #dashRow { order: 2; margin: 0 !important; flex: none; }
+  #dashRow > :not(#limitBox), #dashLamps { display: none !important; }
+  #gps { order: 1; flex: 1; min-width: 0; }
+  #gpsText { font-size: 13px; }
+  /* build 38: PUSH BACK (no reverse on a motorcycle): hold it, or hold S + Space */
+  #pushBtn { position: absolute; left: calc(var(--cx) - 330px); bottom: 6px; width: 84px; height: 56px; background: #3d4656; font-size: 12px; z-index: 2; }
+  #pushBtn.on { background: #8fa3c4; color: #111; }
+  #motoPush { position: fixed; left: 50%; bottom: 222px; transform: translateX(-50%); font: 800 13px system-ui, sans-serif; color: #9fe0ff; background: rgba(20,22,26,.85); padding: 3px 10px; border-radius: 6px; pointer-events: none; z-index: 3; }
+  #motoPush[hidden] { display: none; }
   @media (max-width: 1000px) {
+    #pushBtn { left: calc(var(--cx) - 258px); width: 64px; height: 50px; font-size: 10px; }
     #leanPad { width: 210px; height: 60px; bottom: 82px; } #leanRead { bottom: 150px; font-size: 10px; }
     #brakeBtn { left: calc(var(--cx) - 190px) !important; width: 74px !important; height: 60px !important; font-size: 11px !important; }
     #rearBtn { left: calc(var(--cx) - 110px); width: 66px; height: 60px; font-size: 11px; }
     #gas { left: calc(var(--cx) + 40px) !important; width: 84px !important; height: 66px !important; }
   }
-  @media (max-height: 520px) { #leanPad { bottom: 74px; } #leanRead { bottom: 140px; } #motoFoot { bottom: 160px; } }
+  @media (max-height: 520px) { #leanPad { bottom: 74px; } #leanRead { bottom: 140px; } #motoFoot { bottom: 160px; } #motoPush { bottom: 182px; } }
 `;
 
 // ---------- before sim.js loads: change the copied car controls ----------
@@ -75,7 +87,7 @@ export function adapt() {
     const help = panel.querySelector('.help');
     if (help) help.innerHTML = '<b>Points:</b> each mistake costs 1 point and you keep riding (MISTAKES shows the list). At &minus;100 the ride starts over.<br>' +
       '<b>Steering:</b> below about 20 km/h you turn the handlebars; above it you <b>lean</b>. To lean right, the bike first steers a little left (counter-steering): the handlebars on the screen show it.<br>' +
-      '<span class="keys"><b>Keys:</b> A / D lean (or turn the bars when slow) &middot; W throttle &middot; S or Space both brakes &middot; F front brake &middot; V rear brake &middot; C clutch &middot; 1&ndash;5 and N gears (hold C), Page Up / Down &middot; &larr; &rarr; LOOK: a tap = mirror glance, two quick taps = head check (the head comes back by itself) &middot; &uarr; look ahead &middot; &darr; look behind &middot; Z / X mirrors &middot; Q / E signals (they switch off after a turn; tap again to cancel after a lane change) &middot; K helmet &middot; H headlight &middot; B high / low beam &middot; Y wipe the visor &middot; T chase cam</span>';
+      '<span class="keys"><b>Keys:</b> A / D lean (or turn the bars when slow) &middot; W throttle &middot; S or Space both brakes &middot; hold S + Space push the bike back (no reverse) &middot; F front brake &middot; V rear brake &middot; C clutch &middot; 1&ndash;5 and N gears (hold C), Page Up / Down &middot; &larr; &rarr; LOOK: a tap = mirror glance, two quick taps = head check (the head comes back by itself) &middot; &uarr; look ahead &middot; &darr; look behind &middot; Z / X mirrors &middot; Q / E signals (they switch off after a turn; tap again to cancel after a lane change) &middot; K helmet &middot; H headlight &middot; B high / low beam &middot; Y wipe the visor &middot; T chase cam</span>';
   }
   // mirrors: tap Z / X; no rear-view mirror
   const mr = $('mirrorRear'); if (mr) mr.title = '';
@@ -93,6 +105,8 @@ export function adapt() {
     controls.append(pad);
     const rd = document.createElement('div'); rd.id = 'leanRead'; controls.append(rd);
   }
+  if (controls) { const pb = document.createElement('button'); pb.id = 'pushBtn'; pb.type = 'button'; pb.innerHTML = 'PUSH<br>BACK <kbd>S+Spc</kbd>'; pb.title = 'No reverse on a motorcycle: hold to push (paddle) the bike backwards with your feet at walking pace. Keys: hold S and Space together. The bars still steer.'; controls.append(pb); }
+  const push = document.createElement('div'); push.id = 'motoPush'; push.hidden = true; push.textContent = '⇩ Pushing back'; document.body.append(push);
   const foot = document.createElement('div'); foot.id = 'motoFoot'; foot.hidden = true; foot.textContent = 'FOOT DOWN'; document.body.append(foot);
   const cl = $('clutchBtn'); if (cl) cl.title = 'Clutch (hold, or C): pull it to shift gears and to stop without stalling';
   // the gear lever: 5 4 3 2 N 1 (top to bottom), like the click order 1-N-2-3-4-5
@@ -161,21 +175,29 @@ setInterval(() => { if (lastBuzz.gravel && performance.now() - lastBuzz.gravel >
 // ---------- after sim.js loads ----------
 export function wire() {
   const sim = V.sim, P = sim.P;
+  const pushKeys = { KeyS: false, Space: false }; let pushHeld = false;
   // keys: F front brake, V rear brake, Y visor, T chase cam, 5 = fifth gear (sim.js never sees these)
   const down = (e) => {
     if (e.ctrlKey || e.altKey || e.metaKey) return;
     if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
     if (!$('scen').hidden || !$('mlist').hidden) return;
     const c = e.code;
+    if (c === 'KeyS' || c === 'Space') { pushKeys[c] = true; P.pushBack = !!(pushKeys.KeyS && pushKeys.Space) || pushHeld; }   // build 38: S + Space = push back (sim.js still sees the brakes)
     if (c === 'KeyF' || c === 'KeyV') { e.preventDefault(); e.stopPropagation(); sim.start(); if (c === 'KeyF') P.fKey = true; else P.rKey = true; return; }
     if (e.repeat) { if (['KeyY', 'KeyT', 'Digit5', 'Numpad5', 'KeyM', 'KeyJ'].includes(c)) e.stopPropagation(); return; }
     if (c === 'KeyY') { e.stopPropagation(); sim.act('VISOR'); }
     else if (c === 'KeyT') { e.stopPropagation(); sim.act('CHASE'); }
     else if (c === 'Digit5' || c === 'Numpad5') { e.stopPropagation(); sim.start(); V.shift('5'); }
   };
-  const up = (e) => { if (e.code === 'KeyF') P.fKey = false; if (e.code === 'KeyV') P.rKey = false; };
+  const up = (e) => { if (e.code === 'KeyF') P.fKey = false; if (e.code === 'KeyV') P.rKey = false; if (e.code === 'KeyS' || e.code === 'Space') { pushKeys[e.code] = false; P.pushBack = pushHeld; } };
   window.addEventListener('keydown', down, true); window.addEventListener('keyup', up, true);
-  window.addEventListener('blur', () => { P.fKey = P.rKey = false; P.leanIn = null; });
+  window.addEventListener('blur', () => { P.fKey = P.rKey = false; P.leanIn = null; pushKeys.KeyS = pushKeys.Space = false; pushHeld = false; P.pushBack = false; });
+  // build 38: PUSH BACK button (hold)
+  const pb = $('pushBtn');
+  if (pb) {
+    pb.addEventListener('pointerdown', e => { sim.start(); pb.setPointerCapture(e.pointerId); pushHeld = true; P.pushBack = true; });
+    const pbUp = () => { pushHeld = false; P.pushBack = !!(pushKeys.KeyS && pushKeys.Space); }; pb.addEventListener('pointerup', pbUp); pb.addEventListener('pointercancel', pbUp);
+  }
   // REAR BRAKE button (hold)
   const rb = $('rearBtn');
   rb.addEventListener('pointerdown', e => { sim.start(); rb.setPointerCapture(e.pointerId); P.rBrake = true; });
@@ -222,6 +244,8 @@ function updTiltBtn() { const b = $('tiltBtn'); if (b) { b.textContent = 'TILT C
 // held TUNE.HEAD_CHECK_S after the last tap, then back. Called from moto/physics.js step() every frame.
 V.headStep = (P, dt) => {
   const sim = V.sim, T = V.TUNE || {};
+  const want = (P.lookDeg || 0) * Math.PI / 180;          // build 39: turn the head faster (sim.js eases P.yaw too, after this)
+  P.yaw += (want - (P.yaw || 0)) * Math.min(1, dt * (T.HEAD_TURN ?? 0));
   if (!P.lookDeg) { P.lookT = null; return; }
   if (P.lookT === null || P.lookT === undefined) P.lookT = sim.now;     // looked some other way (e.g. a touch button): time it from now
   const hold = Math.abs(P.lookDeg) >= 90 ? (T.HEAD_CHECK_S ?? 1.2) : (T.HEAD_GLANCE_S ?? 0.8);
@@ -237,6 +261,13 @@ export function act(a) {
   if (a === 'MIR_left' || a === 'MIR_right') { P.rearT = sim.now; P.chkRear = true; return false; }   // a side mirror counts as 'checked your mirror' (curb start)
   if (a === 'CRUISE') { sim.msg('No cruise control on this bike', 1.5); return true; }
   if (a === 'LOOKC' && !P.lookDeg) { sim.msg('Looking ahead', 0.8); return true; }
+  if ((a === 'LOOKL' || a === 'LOOKR') && !P.lookDeg) {      // build 39: two quick taps = shoulder check, even when the glance already came back
+    const dir = a === 'LOOKL' ? 1 : -1, L = P.lastLook;
+    if (L && L.dir === dir && sim.now - L.t < ((V.TUNE && V.TUNE.HEAD_DOUBLE_S) ?? 0.6)) {
+      P.lastLook = null; sim.setLook(90 * dir); P.lookT = sim.now; sim.msg((dir > 0 ? 'Left' : 'Right') + ' shoulder check', 1.2); return true;
+    }
+    P.lastLook = { dir, t: sim.now };
+  }
   if (a === 'LOOKL' || a === 'LOOKR') { const d = (P.lookDeg || 0) + (a === 'LOOKL' ? 45 : -45); if (Math.abs(d) === 45) { P.rearT = sim.now; P.chkRear = true; } P.lookT = sim.now; return false; }   // build 37: lookT starts the auto-return timer
   if (a === 'SHOULDER') { P.lookT = sim.now; return false; }
   if (a === 'TRANS') {
@@ -271,7 +302,8 @@ export function hud() {
   const mode = kmh < 15 ? 'BARS' : kmh < 25 ? 'BARS + LEAN' : 'LEAN';
   $('leanRead').innerHTML = mode + ' &middot; lean <b>' + Math.round(Math.abs(P.lean || 0) / DEG) + '&deg;' + (Math.abs(P.lean) > 1 * DEG ? (P.lean > 0 ? ' R' : ' L') : '') + '</b> &middot; bars ' + Math.round((P.bar || 0) / DEG) + '&deg;' +
     (P.counter ? ' <span class="cs">counter-steer</span>' : '') + (P.surf && P.surf !== 'pavement' ? ' &middot; <b>' + P.surf.toUpperCase() + '</b>' : '') + (P.skid ? ' &middot; <b>' + P.skid.toUpperCase() + ' WHEEL SKIDDING</b>' : '');
-  $('motoFoot').hidden = !P.footDown;
+  $('motoFoot').hidden = !P.footDown || !!P.pushing;
+  $('motoPush').hidden = !P.pushing; const pbt = $('pushBtn'); if (pbt) pbt.classList.toggle('on', !!P.pushing);
   // the GPS line at the curb
   const gtx = $('gpsText'); if (gtx && /Seatbelt/.test(gtx.textContent)) gtx.textContent = 'Helmet, headlight, mirror, head check, signal left, then ride away when it’s clear';
   const mg = $('msg'); if (mg && /wipers \(F\)/.test(mg.textContent)) mg.textContent = 'It is raining: rain collects on your visor. Wipe it (VISOR, or Y). Wet roads have less grip.';

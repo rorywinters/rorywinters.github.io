@@ -1,5 +1,12 @@
 [
   {
+    "id": "moto-39",
+    "date": "Nov 30",
+    "title": "Motorcycle moto-39 — mirrors on the bars, push back, smoother",
+    "url": "/driving/road-ready-moto/",
+    "note": "Square mirrors on stalks from the bar ends. Hold S+Space (or PUSH BACK) to walk the bike backwards. GPS box: now/Then/After that + speed limit; speed, gear and lamps moved to the cluster. Smoother steering, signal cancels ~1 s after a turn, head checks ~0.5–0.8 s."
+  },
+  {
     "id": "rr-cloverleaf-v1",
     "date": "Nov 30",
     "title": "NEW: Road Ready build 40 — Cloverleaf interchange",
