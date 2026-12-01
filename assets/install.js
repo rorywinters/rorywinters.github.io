@@ -31,10 +31,16 @@
       if (outcome === 'accepted') { btn.hidden = true; note.textContent = 'Done! Look for the ' + APP + ' icon on your home screen.'; }
     } else if (isIOS) {
       showIOSSteps();
+    } else if (isAndroid) {
+      note.innerHTML = 'Tap the <b>⋮</b> menu (top right), then <b>Add to Home screen</b>, then <b>Install</b> (or <b>Add</b>).';
     } else {
-      note.textContent = 'In Chrome: tap the ⋮ menu (top right), then "Add to Home screen".';
+      note.innerHTML = 'Click the install icon at the right end of the address bar, or the <b>⋮</b> menu › <b>Cast, save and share</b> › <b>Install page as app</b>.';
     }
   });
+
+  // V2 (Dec 1, 2026): two apps share this site (Sisler at /, WIS at /wis/). When one is already on a phone,
+  // Chrome may not offer the install pop-up for the other, so the button always shows and gives the menu steps instead.
+  if (!isIOS) setTimeout(() => { if (!promptEvent && box.hidden) { note.textContent = 'Tap for the steps.'; box.hidden = false; } }, 1500);
 
   // Apple doesn't let a web page add itself to the home screen, so iPhones and iPads get a clear 3-step guide instead.
   if (isIOS) {
