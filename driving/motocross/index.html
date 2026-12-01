@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- MOTOCROSS PRACTICE - DIRT BIKE SIMULATOR - V1 (build mx-1, DRAFT)
+     Rory: "a dirt plot that's just kind of like a motocross track. Then you could have a stripped-down motorcycle
+     that's more like a motocross bike, and that'll help them get used to the leaning."
+     Files: dirt-track.js (the track: reusable, the RC car can load it too), bike.js (the dirt bike and rider),
+     mx.js (physics, controls, lessons, HUD, sound, game controller). Test hook: window.MX. -->
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="robots" content="noindex">
+<title>Motocross Practice (draft) · Winters Innovative Solutions</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #10151c; color: #eee;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; user-select: none; -webkit-user-select: none; }
+  #view { position: fixed; inset: 0; touch-action: none; }
+  #view canvas { display: block; width: 100%; height: 100%; }
+  button { font: inherit; font-weight: 700; border: 0; border-radius: 8px; color: #fff; background: #4b4f55; padding: 8px 10px; cursor: pointer; touch-action: manipulation; }
+  kbd { display: inline-block; min-width: 1.5em; padding: 0 5px; border: 1px solid #8894a3; border-bottom-width: 2px; border-radius: 4px; background: #2a3038; font: 700 12px/1.5 system-ui, sans-serif; color: #fff; text-align: center; }
+  /* top bar (nav.js puts Home / Back at its front because it has class "top") */
+  .top { position: fixed; top: 6px; left: 8px; right: 8px; display: flex; gap: 6px; align-items: center; flex-wrap: nowrap; white-space: nowrap; z-index: 5; pointer-events: none; }
+  .top > * { pointer-events: auto; }
+  .top .siteNav a { background: rgba(40,44,50,.85); color: #dce8f6; border-color: #4a5563; min-height: 30px; padding: 5px 8px; font-size: 13px; }
+  .top .title { font-weight: 800; letter-spacing: 1px; text-shadow: 0 1px 3px #000; }
+  .top .title small { color: #ffd84a; font-size: 11px; margin-left: 4px; }
+  .top button, .top select { font-size: 13px; padding: 6px 9px; background: rgba(40,44,50,.88); color: #fff; border: 0; border-radius: 8px; font-weight: 700; }
+  .top button.on { background: #6d28d9; }
+  #ptsChip { font-weight: 800; font-size: 13px; background: rgba(20,24,30,.85); border-radius: 8px; padding: 5px 9px; }
+  #ptsChip.bad { color: #ff8a7a; }
+  #lapChip { font-weight: 800; font-size: 13px; background: rgba(20,24,30,.85); border-radius: 8px; padding: 5px 9px; color: #9fe8a8; }
+  #lapChip[hidden] { display: none; }
+  @media (max-width: 1150px) { .top .title { display: none; } }
+  @media (max-width: 1000px) { .top .lg { display: none; } .top .siteNav a.gc { display: none; } }
+  body.vocabOn #goal { display: none; }
+  @media (max-height: 520px) { body.vocabOn #hud, body.vocabOn #tbtns, body.vocabOn #msg { display: none; } }
+  @media (max-width: 900px) { .top button, .top select { font-size: 11px; padding: 5px 6px; } .top .siteNav a { font-size: 11px; padding: 4px 6px; } #ptsChip, #lapChip { font-size: 11px; padding: 4px 6px; } }
+  /* goal, tips, messages */
+  #goal { position: fixed; top: 46px; left: 50%; transform: translateX(-50%); width: min(620px, calc(100vw - 24px)); background: rgba(40,22,70,.9); border: 2px solid #8b5cf6;
+    border-radius: 10px; padding: 6px 12px; font-size: 14px; line-height: 1.35; z-index: 4; text-align: center; }
+  #goal b { color: #ffd84a; } #goal small { display: block; color: #d6c9f2; font-size: 12px; margin-top: 2px; }
+  #goal[hidden] { display: none; }
+  #tip { position: fixed; top: 46px; right: 10px; max-width: min(330px, 40vw); background: rgba(70,20,14,.94); border: 2px solid #ff7a5a; border-radius: 10px; padding: 7px 10px; font-size: 13px; z-index: 6; }
+  #tip b { display: block; color: #ffb39e; font-size: 14px; } #tip[hidden] { display: none; }
+  #tip.good { background: rgba(14,60,30,.94); border-color: #4dd07a; } #tip.good b { color: #9dffb9; }
+  #minus { position: fixed; top: 38%; left: 50%; transform: translateX(-50%); font: 900 44px system-ui; color: #ff4a3d; text-shadow: 0 2px 8px #000; z-index: 6; pointer-events: none; opacity: 0; transition: opacity .3s; }
+  #msg { position: fixed; left: 50%; top: 30%; transform: translateX(-50%); background: rgba(20,24,30,.9); border-radius: 8px; padding: 6px 14px; font-size: 16px; font-weight: 800; z-index: 4; text-align: center; max-width: 90vw; }
+  #msg[hidden] { display: none; }
+  #warn { position: fixed; left: 50%; top: 22%; transform: translateX(-50%); font: 900 22px system-ui; color: #fff; background: #c81e1e; padding: 4px 14px; border-radius: 8px; z-index: 6; display: none; }
+  #warn.on { display: block; animation: wF .4s infinite; }
+  @keyframes wF { 50% { background: #7a1010; } }
+  #count { position: fixed; left: 50%; top: 34%; transform: translate(-50%, -50%); font: 900 90px system-ui; color: #ffd84a; text-shadow: 0 4px 16px #000; z-index: 6; pointer-events: none; }
+  #count[hidden] { display: none; }
+  /* HUD: lean gauge, speed, body position, counter-steer */
+  #hud { position: fixed; left: 50%; bottom: 8px; transform: translateX(-50%); display: flex; align-items: flex-end; gap: 8px; z-index: 4; pointer-events: none; }
+  #leanCv { width: 250px; height: 140px; display: block; }
+  #hudSide { display: flex; flex-direction: column; gap: 4px; min-width: 104px; }
+  #hudSide > div { background: rgba(14,18,24,.82); border-radius: 8px; padding: 4px 8px; font-size: 12px; font-weight: 700; text-align: center; }
+  #spd b { display: block; font-size: 30px; line-height: 1; color: #fff; } #spd { color: #a9b6c6; }
+  #body.stand { background: #16a34a; color: #fff; } #body { color: #ffd84a; }
+  #eng.off { background: #7a1d16; color: #ffd0c8; }
+  #bars { display: flex; gap: 4px; justify-content: center; }
+  #bars i { display: block; width: 14px; height: 34px; border-radius: 4px; background: #2b3138; position: relative; overflow: hidden; }
+  #bars i span { position: absolute; left: 0; right: 0; bottom: 0; height: 0; }
+  #thrBar span { background: #22c55e; } #fbBar span { background: #ef4444; } #rbBar span { background: #f59e0b; }
+  #cs { position: fixed; left: 50%; bottom: 156px; transform: translateX(-50%); font-size: 13px; font-weight: 800; background: rgba(109,40,217,.88); padding: 3px 10px; border-radius: 8px; z-index: 4; opacity: 0; transition: opacity .2s; pointer-events: none; white-space: nowrap; }
+  #cs.on { opacity: 1; }
+  /* vocab labels */
+  #vocab { position: fixed; inset: 0; pointer-events: none; z-index: 3; }
+  #vocab svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #vocab .lab { position: absolute; transform: translate(-50%, -50%); background: rgba(255,216,74,.95); color: #111; font-size: 12px; font-weight: 800; padding: 3px 7px; border-radius: 7px; white-space: nowrap; box-shadow: 0 2px 6px rgba(0,0,0,.5); }
+  #vocab .lab small { font-weight: 600; } #vocab .lab.trk { background: rgba(167,139,250,.95); white-space: normal; width: 190px; text-align: center; }
+  #vocab[hidden] { display: none; }
+  /* cards */
+  .card { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(5,8,14,.74); z-index: 30; padding: 10px; }
+  .card[hidden] { display: none; }
+  .card .box { background: #1a1d29; border: 2px solid #8b5cf6; border-radius: 14px; padding: 14px 18px; width: min(820px, 100%); max-height: calc(100vh - 20px); max-height: calc(100dvh - 20px); overflow-y: auto; font-size: 14px; line-height: 1.45; }
+  .card h2 { margin: 0 0 6px; color: #ffd84a; } .card h3 { margin: 10px 0 4px; color: #c4b5fd; font-size: 15px; }
+  .card .row { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+  .card .row button { background: #2f3446; } .card .row button.on { background: #6d28d9; outline: 2px solid #ffd84a; }
+  .card .go { background: #16a34a !important; font-size: 17px; padding: 10px 22px; }
+  .card table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  .card td { padding: 3px 6px; border-top: 1px solid #2d3346; vertical-align: top; }
+  .card td:first-child { white-space: nowrap; }
+  .card .draft { background: #3b2f0c; border: 1px solid #ffd84a; color: #ffe9a8; border-radius: 8px; padding: 5px 9px; font-size: 12px; }
+  .card a { color: #c4b5fd; }
+  #lessonBtns button { text-align: left; line-height: 1.2; } #lessonBtns button small { display: block; font-weight: 500; font-size: 11px; color: #c9cfdc; }
+  .lean101 { background: #222638; border-radius: 10px; padding: 6px 10px; margin: 6px 0; }
+  .lean101 p { margin: 4px 0; }
+  .mlist ol { margin: 4px 0 0 18px; padding: 0; } .mlist li { margin: 3px 0; } .mlist li small { display: block; color: #b8c3d0; }
+  /* settings */
+  #setPanel { position: fixed; top: 44px; right: 8px; z-index: 25; width: min(440px, calc(100vw - 16px)); max-height: calc(100vh - 52px); max-height: calc(100dvh - 52px); overflow-y: auto;
+    background: rgba(24,26,34,.97); border: 2px solid #5b4b8a; border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; gap: 7px; font-size: 13px; }
+  #setPanel[hidden] { display: none; }
+  #setPanel label { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-weight: 700; }
+  #setPanel select { font: inherit; font-size: 13px; font-weight: 700; color: #fff; background: #3a3f46; border: 0; border-radius: 8px; padding: 6px; max-width: 64%; }
+  #setPanel .help { font-size: 12px; line-height: 1.45; color: #cfd8e3; border-top: 1px solid #3a4b63; padding-top: 6px; }
+  .sect { border-top: 1px solid #3a3f56; padding-top: 6px; display: flex; flex-direction: column; gap: 6px; }
+  #setPanel .tiltPanel button { background: #3a3f46; } #setPanel .tiltPanel button.on, #vibBtn.on { background: #6d28d9; }
+  /* touch controls (phones / tablets, landscape) */
+  #touch { display: none; }
+  body.touch #touch { display: block; }
+  #leanPad { position: fixed; left: 10px; bottom: 10px; width: min(30vw, 250px); height: 74px; border-radius: 14px; background: rgba(30,36,50,.6); border: 2px solid #8b7bbf; z-index: 8; touch-action: none; }
+  #leanKnob { position: absolute; top: 8px; bottom: 8px; width: 54px; left: calc(50% - 27px); border-radius: 10px; background: #d9d0f2; box-shadow: 0 2px 8px #000; pointer-events: none; }
+  #leanPad .lbl, #thrLever .lbl { position: absolute; top: -18px; width: 100%; text-align: center; font-size: 11px; font-weight: 800; color: #e3dcf7; text-shadow: 0 1px 2px #000; }
+  #leanPad .mid { position: absolute; left: 50%; top: 6px; bottom: 6px; width: 2px; background: rgba(255,255,255,.35); }
+  #thrLever { position: fixed; right: 12px; bottom: 10px; width: 66px; height: min(40vh, 170px); border-radius: 12px; background: rgba(30,36,50,.6); border: 2px solid #8b7bbf; z-index: 8; touch-action: none; }
+  #thrKnob { position: absolute; left: 6px; right: 6px; height: 26px; border-radius: 8px; background: #222; border: 3px solid #ddd; bottom: 0; pointer-events: none; }
+  #tbtns { position: fixed; right: 88px; bottom: 10px; display: grid; grid-template-columns: repeat(2, 70px); gap: 6px; z-index: 8; }
+  #touch button { font-size: 12px; padding: 8px 4px; background: rgba(40,46,64,.86); border: 2px solid #8b7bbf; touch-action: none; }
+  #touch button.held { background: #6d28d9; }
+  #fbT.held { background: #b91c1c; } #rbT.held { background: #b45309; }
+  #standT.on { background: #16a34a; }
+  body.touch #hud { bottom: 6px; }
+  body.touch #leanCv { width: 190px; height: 106px; }
+  body.touch #hudSide { min-width: 84px; } body.touch #spd b { font-size: 22px; }
+  body.touch #cs { bottom: 118px; }
+  #tiltBtn { display: none; } body.touch #tiltBtn { display: inline-block; }
+  body #tiltIndMx { left: calc(min(30vw, 250px) / 2 - 21px); top: auto; bottom: 110px; }
+  @media (max-height: 520px) {
+    #goal { font-size: 11.5px; padding: 3px 8px; top: 40px; width: min(480px, calc(100vw - 300px)); } #goal small { display: none; }
+    .top { gap: 4px; } #lessonSel { max-width: 140px; }
+    #tip { top: 40px; font-size: 11px; max-width: 30vw; }
+    #msg { font-size: 13px; top: 26%; }
+    #hudSide > div { font-size: 10px; padding: 2px 6px; }
+    #bars i { height: 22px; }
+    #tbtns { grid-template-columns: repeat(2, 62px); gap: 4px; right: 84px; } #touch button { padding: 6px 3px; font-size: 11px; }
+    #thrLever { height: min(44vh, 150px); }
+  }
+  #rotate { display: none; }
+  @media (orientation: portrait) { body.touch #rotate { display: flex; position: fixed; inset: 0; z-index: 40; background: #10151c; align-items: center; justify-content: center; text-align: center; font-size: 20px; padding: 20px; } }
+</style>
+<script type="importmap">
+{ "imports": { "three": "../../assets/three/three.module.min.js" } }
+</script>
+</head>
+<body>
+<div id="view"></div>
+<div id="vocab" hidden><svg id="vocabSvg"></svg></div>
+<div class="top" id="top">
+  <span class="title">MOTOCROSS<small>DRAFT</small></span>
+  <select id="lessonSel" title="Lesson"></select>
+  <button id="tiltBtn" title="Tilt the phone to lean (tap to turn on, then CALIBRATE)">TILT</button>
+  <button id="vocabBtn" title="Label the bike's parts and the track (B)">VOCAB</button>
+  <button id="viewBtn" title="Chase or rider view (C)">VIEW</button>
+  <button id="setBtn" title="Settings (Esc)">⚙<span class="lg"> SETTINGS</span></button>
+  <button id="mistBtn" title="Mistakes (M)">✗<span class="lg"> MISTAKES</span> (0)</button>
+  <button id="resetBtn" title="Restart this lesson">RESTART</button>
+  <span id="ptsChip">Points: 0</span>
+  <span id="lapChip" hidden></span>
+</div>
+<div id="goal" hidden></div>
+<div id="tip" hidden></div>
+<div id="minus">−1</div>
+<div id="msg" hidden></div>
+<div id="warn"></div>
+<div id="count" hidden></div>
+<div id="cs">COUNTER-STEER</div>
+<div id="hud">
+  <canvas id="leanCv" width="500" height="280"></canvas>
+  <div id="hudSide">
+    <div id="spd"><b id="spdN">0</b>km/h</div>
+    <div id="body" title="Body position (E)">SITTING</div>
+    <div id="eng" class="off">ENGINE OFF</div>
+    <div id="bars" title="Throttle, front brake, rear brake"><i id="thrBar"><span></span></i><i id="fbBar"><span></span></i><i id="rbBar"><span></span></i></div>
+  </div>
+</div>
+
+<div id="touch">
+  <div id="leanPad"><div class="lbl">◀ LEAN ▶</div><div class="mid"></div><div id="leanKnob"></div></div>
+  <div id="tbtns"><button id="fbT">FRONT BRAKE</button><button id="rbT">REAR BRAKE</button><button id="standT">STAND</button><button id="startT">START</button></div>
+  <div id="thrLever"><div class="lbl">THROTTLE</div><div id="thrKnob"></div></div>
+</div>
+<div id="rotate">Turn your phone sideways (landscape) to ride.</div>
+
+<div class="card" id="startCard"><div class="box">
+  <h2>Motocross practice: learn to lean</h2>
+  <p class="draft">DRAFT for testing. A practice dirt track with berms, flat turns, rollers, whoops and a small tabletop jump, plus a flat pit area with cones. The bike is a stripped-down dirt bike: no lights, signals or mirrors. There are no traffic rules here; the lessons are about leaning, body position and throttle control.</p>
+  <h3>Pick a lesson (easy to hard)</h3>
+  <div class="row" id="lessonBtns"></div>
+  <p id="lessonInfo" style="margin:4px 0;color:#e3dcf7"></p>
+  <div class="row"><b style="align-self:center">Mode:</b><button id="mPractice">PRACTICE (tips right away)</button><button id="mTest">TEST (points at the end)</button>
+    <b style="align-self:center;margin-left:8px">Rider:</b><button id="dLearner">LEARNER</button><button id="dRider">EXPERIENCED</button></div>
+  <div class="row"><button class="go" id="goBtn">RIDE</button></div>
+  <h3>How leaning works</h3>
+  <div class="lean101">
+    <p><b>A bike turns by leaning.</b> Above a walking pace you don't really "steer" a motorcycle like a car. You lean it, and the lean makes it curve. More lean = a tighter turn. More speed needs more lean for the same turn.</p>
+    <p><b>Counter-steering.</b> To start a lean to the RIGHT, the handlebars turn a tiny bit to the LEFT for a moment (you push the right grip forward). The tyres run out from under the bike, it tips right, and then the bars point into the turn. In this sim, A / D (or the LEAN pad, tilt or the stick) asks for a lean, and the purple COUNTER-STEER sign shows the little push.</p>
+    <p><b>Grip has a limit.</b> Dirt is slippery. Lean too far (red on the gauge), grab the front brake while leaning, or open the throttle hard in a flat turn, and the tyres slide out: a <b>low-side</b> fall. A <b>berm</b> (banked turn) holds the tyres, so you can lean more and keep your speed.</p>
+    <p><b>Body position:</b> <b>STAND</b> on the foot pegs over bumps, whoops and jumps (your legs soak up the hits). <b>SIT</b> in the turns (weight on the seat helps the tyres grip). Press <kbd>E</kbd> or the STAND button.</p>
+  </div>
+  <h3>Keys</h3>
+  <table id="keysTable">
+    <tr><td><kbd>W</kbd> or <kbd>↑</kbd></td><td>Throttle (steady). Hold <kbd>Shift</kbd> too for full throttle.</td></tr>
+    <tr><td><kbd>A</kbd> <kbd>D</kbd> or <kbd>←</kbd> <kbd>→</kbd></td><td>Lean left / right (at walking speed it turns the handlebars)</td></tr>
+    <tr><td><kbd>S</kbd> <kbd>↓</kbd> or <kbd>Space</kbd></td><td>Both brakes · <kbd>F</kbd> front brake only · <kbd>V</kbd> rear brake only</td></tr>
+    <tr><td><kbd>E</kbd></td><td>Stand up / sit down</td></tr>
+    <tr><td><kbd>K</kbd> · <kbd>Enter</kbd></td><td>Kill switch (RUN / OFF) · start the engine</td></tr>
+    <tr><td><kbd>C</kbd> · <kbd>B</kbd></td><td>Chase or rider view · VOCAB labels on / off</td></tr>
+    <tr><td><kbd>R</kbd> · <kbd>P</kbd> · <kbd>M</kbd> · <kbd>Esc</kbd></td><td>Pick the bike up here (reset) · pause · mistakes · settings</td></tr>
+  </table>
+  <p style="font-size:12px;color:#b9b3cf">Phone or tablet: turn it sideways. LEAN pad (left), THROTTLE lever (right), FRONT / REAR BRAKE, STAND and START buttons. Or tap TILT and lean the phone. Game controller: plug it in and press a button (Settings shows the buttons).</p>
+</div></div>
+
+<div class="card" id="doneCard" hidden><div class="box">
+  <h2 id="doneTitle">Lesson complete</h2>
+  <p id="doneSum"></p>
+  <div class="mlist"><ol id="doneList"></ol></div>
+  <div class="row"><button class="go" id="againBtn">RIDE AGAIN</button><button id="nextBtn">NEXT LESSON</button><button id="freeBtn">FREE RIDE ON THE TRACK</button><button id="menuBtn">LESSONS</button></div>
+</div></div>
+
+<div class="card" id="mlistCard" hidden><div class="box mlist">
+  <h2>Mistakes</h2><p id="mlistSum"></p><ol id="mlistOl"></ol>
+  <div class="row"><button class="go" id="mlistClose">CLOSE</button><button id="mlistRestart">RESTART</button></div>
+</div></div>
+
+<div id="setPanel" hidden>
+  <label>Rider <select id="sDiff"><option value="learner">Learner (lean is limited to what the dirt can grip)</option><option value="rider">Experienced (you can lean too far)</option></select></label>
+  <label>Mode <select id="sMode"><option value="practice">Practice (tips right away)</option><option value="test">Test (mistakes shown at the end)</option></select></label>
+  <label>Camera <select id="sCam"><option value="chase">Chase (behind the bike)</option><option value="rider">Rider (helmet view)</option></select></label>
+  <label>Sound <select id="sSound"><option value="on">On</option><option value="off">Off</option></select></label>
+  <label>Controls on screen <select id="sTouch"><option value="auto">Auto (phones and tablets)</option><option value="on">Always</option><option value="off">Never</option></select></label>
+  <div id="tiltSet" class="sect"><b>Tilt to ride (phones)</b><div id="tiltBox"></div></div>
+  <div><button id="vibBtn" type="button">VIBRATION</button></div>
+  <div class="sect"><b>Game controller (USB or Bluetooth)</b>
+  <label>Type <select id="sPad"><option value="auto">Auto (recognise it)</option><option value="standard">Xbox / PlayStation / gamepad</option><option value="generic">Other (joystick: axis 0 = lean, axis 1 = throttle / brake)</option></select></label>
+  <div id="padTest" style="font-size:12px;line-height:1.5;background:rgba(0,0,0,.3);border-radius:8px;padding:6px 8px">No controller yet. Plug it in (or pair it by Bluetooth), then press any button on it. Move the sticks and press buttons here to test them.</div>
+  <div style="font-size:12px;color:#e3dcf7"><b>Xbox / PlayStation:</b> left stick = lean · RT (R2) = throttle · LT (L2) = front brake · LB (L1) or B (○) = rear brake · X (□) = stand / sit · A (✕) = start engine (and RIDE on the menu) · Y (△) = view · RB (R1) = VOCAB · D-pad up = kill switch · D-pad down = pick the bike up · Start = pause · Back = mistakes.</div>
+  </div>
+  <div class="help">Lean gauge: the needle is your lean. <b style="color:#4ade80">Green</b> = comfortable, <b style="color:#facc15">yellow</b> = near the grip limit, <b style="color:#f87171">red</b> = the tyres will slide. The limit moves: more on a berm, less on loose dirt.</div>
+</div>
+
+<script src="/assets/tilt.js?v=1"></script>
+<script src="/assets/haptics.js?v=1"></script>
+<script>window.RR_BUILD = 'mx-20261130-1';</script>
+<script type="module" src="mx.js?v=1"></script>
+<script src="buildcheck.js?v=1"></script>
+<script src="/assets/tester.js?v=4"></script>
+<script src="/assets/newversion.js" defer></script>
+<script src="/assets/nav.js?v=2" defer></script>
+</body>
+</html>

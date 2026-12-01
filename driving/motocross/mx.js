@@ -1,0 +1,1155 @@
+// ==========================================================
+//  MOTOCROSS PRACTICE - V1 (build mx-1, DRAFT)
+//  Rory: "a dirt plot that's just kind of like a motocross track. Then you could have a
+//  stripped-down motorcycle that's more like a motocross bike, and that'll help them get
+//  used to the leaning."
+//  TEACHING FOCUS: LEANING. Lean gauge (with the grip limit), speed, counter-steer sign,
+//  body position (STAND over bumps and jumps, SIT in turns).
+//  Physics: the Road Ready motorcycle model (moto/physics.js): handlebars at walking speed,
+//  lean at speed (tan(lean) = v^2 / (g r)), counter-steer, eased steering, friction circle,
+//  low-side falls. Tuned for dirt, plus berms (bank), jumps (air, pitch, landings), whoops.
+//  No traffic rules or signals.
+//  CONTROLS: W / Up = throttle (Shift = full), A D / Left Right = lean, S / Down / Space = both brakes,
+//   F = front brake, V = rear brake, E = stand / sit, K = kill switch, Enter = start engine,
+//   C = view, B = VOCAB, R = pick the bike up, P = pause, M = mistakes, Esc = settings.
+//  Phones: LEAN pad, THROTTLE lever (springs back), brakes, STAND, KILL, START, RESET; TILT.
+//  Game controller (USB or Bluetooth): Gamepad API, auto-detected (see padPoll).
+//  LESSONS (?lesson=1..8 or ?lesson=free, ?mode=test, ?diff=rider).
+//  Test hook: window.MX (start, advance, auto, state, press, release, vocab ...).
+// ==========================================================
+import * as THREE from 'three';
+import { buildDirtTrack } from './dirt-track.js?v=1';
+import { makeDirtBike } from './bike.js?v=1';
+
+const $ = (id) => document.getElementById(id);
+const Q = new URLSearchParams(location.search);
+const DEG = Math.PI / 180, G = 9.81, WB = 1.48;
+const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+const smooth = (x, a, b) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+const toward = (x, t, r) => (Math.abs(t - x) <= r ? t : x + Math.sign(t - x) * r);
+const fmtT = (t) => { const m = Math.floor(t / 60), s = t - m * 60; return m + ':' + (s < 10 ? '0' : '') + s.toFixed(1); };
+
+// ---------- settings (saved in this browser; ?mode=test etc. override) ----------
+const SET = Object.assign({ diff: 'learner', mode: 'practice', cam: 'chase', sound: 'on', touch: 'auto', pad: 'auto' },
+  (() => { try { return JSON.parse(localStorage.getItem('mx-settings') || '{}'); } catch (e) { return {}; } })());
+for (const k of Object.keys(SET)) if (Q.get(k)) SET[k] = Q.get(k);
+const saveSet = () => { try { localStorage.setItem('mx-settings', JSON.stringify(SET)); } catch (e) { } };
+const learner = () => SET.diff !== 'rider';
+const testMode = () => SET.mode === 'test';
+
+// ==========================================================
+//  TUNING (change the numbers here). Dirt bikes are lighter and quicker to lean than road bikes.
+// ==========================================================
+export const TUNE = {
+  STEER_W: 4.2, STEER_W_BACK: 4.8, STEER_RATE: 2.2,   // how fast A / D (and the pad / tilt / stick) build up and let go
+  MAX_BAR: 30, BAR_RATE: 90, LOW_SPEED_G: 0.5,        // handlebars at walking speed
+  LEAN_LEARNER: 35, LEAN_RIDER: 46,                   // degrees at full input (Learner stays just inside the grip of hard dirt)
+  LEAN_RATE: 50, LEAN_TAU: 0.14,                      // degrees per second, seconds
+  COUNTER_MAX: 4,                                     // degrees: the counter-steer flick of the bars
+  BLEND_LOW: 6, BLEND_HIGH: 18,                       // km/h: handlebars below, lean above
+  YAW_TAU: 0.12,
+  POW: 5.6, VMAX: 21,                                 // m/s^2 at full throttle (low speed), top speed m/s (about 75 km/h)
+  ROLL: 0.35, DRAG: 0.0035, ENGINE_BRAKE: 0.7,
+  FRONT: 6.2, REAR: 3.0,                              // m/s^2 with each brake fully on
+  KEY_GAS: 0.65,                                      // W alone = a steady throttle; Shift + W = full
+  WARN_AT: 0.88,                                      // grip used (of the limit) where the gauge turns yellow and NEAR THE LIMIT shows
+};
+const GRIP = { track: 0.8, berm: 0.85, pad: 0.8, loose: 0.55, grass: 0.5, out: 0.5 };
+const SURF_NAME = { track: 'hard-packed dirt', berm: 'the berm', pad: 'the pit area', loose: 'loose dirt at the edge', grass: 'grass', out: 'grass' };
+
+// ---------- renderer, scene, camera ----------
+const view = $('view');
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+view.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xa9cbe8);
+scene.fog = new THREE.Fog(0xc4d8ea, 140, 460);
+scene.add(new THREE.HemisphereLight(0xeaf3ff, 0x6b5a40, 1.5));
+const sun = new THREE.DirectionalLight(0xffffff, 1.5); sun.position.set(-0.5, 1, 0.35); scene.add(sun);
+const camera = new THREE.PerspectiveCamera(62, 1, 0.08, 1500);
+const T = buildDirtTrack(THREE);
+scene.add(T.group);
+const BIKE = makeDirtBike(THREE, { number: '17' });
+scene.add(BIKE.root);
+const shadowG = new THREE.Group(); scene.add(shadowG);
+const shadow = new THREE.Mesh(new THREE.CircleGeometry(0.5, 20), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.35, depthWrite: false }));
+shadow.rotation.x = -Math.PI / 2; shadow.scale.set(0.9, 2.2, 1); shadowG.add(shadow);
+const lessonG = new THREE.Group(); scene.add(lessonG);
+function resize() {
+  const w = innerWidth, h = innerHeight; renderer.setSize(w, h); camera.aspect = w / h;
+  camera.fov = w / h < 1.6 ? 66 : 60; camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize); resize();
+
+// ==========================================================
+//  RIDER + BIKE STATE
+// ==========================================================
+const P = {};
+function resetBike(x, z, h, opt = {}) {
+  Object.assign(P, {
+    x, z, h, y: T.heightAt(x, z), v: opt.v || 0, vy: 0, air: false, airT: 0, maxY: 0, lean: 0, bar: 0, barLow: 0, steerK: 0, steerKV: 0,
+    pitch: 0, pitchCtl: 0, gas: 0, gasK: 0, front: 0, rear: 0, stand: false, engine: !!opt.engine, kill: opt.kill || 'run',
+    fallen: null, yawRate: 0, counter: 0, bounce: 0, slideT: 0, overT: 0, warn: '', s: 0, d: 0, surf: 'pad', mu: 0.8, bank: 0, lip: null,
+    skid: '', hold: !!opt.hold, landed: null, grip: 0,
+  });
+  P.y = T.heightAt(x, z); P.pitch = groundPitch(x, z, h);
+  const pr = T.project(x, z); P.s = pr.s; P.d = pr.d;
+  SAFE.length = 0; SAFE.push({ x, z, h, t: 0 });
+}
+const SAFE = [];
+function groundPitch(x, z, h) { const fx = Math.sin(h), fz = Math.cos(h); return Math.atan2(T.heightAt(x + fx * 0.75, z + fz * 0.75) - T.heightAt(x - fx * 0.73, z - fz * 0.73), 1.48); }
+function groundBank(x, z, h) { const rx = -Math.cos(h), rz = Math.sin(h); return Math.atan2(-(T.heightAt(x + rx * 0.5, z + rz * 0.5) - T.heightAt(x - rx * 0.5, z - rz * 0.5)), 1.0); }
+
+// ==========================================================
+//  INPUT: keyboard, touch, tilt, game controller, autopilot (tests)
+// ==========================================================
+const keys = new Set();
+const touch = { on: false, lean: null, thr: 0, fb: false, rb: false };
+const AUTO = { on: false, out: null, plan: null };
+const SCRIPT = { on: false, steer: 0, gas: 0, front: 0, rear: 0 };
+function readInputs(dt) {
+  const k = (c) => keys.has(c);
+  let steer = ((k('KeyD') || k('ArrowRight')) ? 1 : 0) - ((k('KeyA') || k('ArrowLeft')) ? 1 : 0);
+  const shift = k('ShiftLeft') || k('ShiftRight');
+  const keyGasT = (k('KeyW') || k('ArrowUp')) ? (shift ? 1 : TUNE.KEY_GAS) : 0;
+  P.gasK = toward(P.gasK || 0, keyGasT, (keyGasT > (P.gasK || 0) ? 2.2 : 6) * dt);     // keys roll the throttle on smoothly
+  let gas = P.gasK;
+  const both = k('KeyS') || k('ArrowDown') || k('Space');
+  let front = Math.max(both ? 0.75 : 0, k('KeyF') ? 1 : 0), rear = Math.max(both ? 1 : 0, k('KeyV') ? 1 : 0);
+  let usingPad = false;
+  if (touch.lean !== null) { steer = touch.lean; usingPad = true; }
+  gas = Math.max(gas, touch.thr);
+  if (touch.fb) front = 1; if (touch.rb) rear = 1;
+  const tl = readTilt();
+  if (tl && !usingPad && !steer) steer = clamp(tl.steer, -1, 1);
+  if (tl) { if (tl.fwd > 0.05) gas = Math.max(gas, clamp(tl.fwd * 1.2, 0, 1)); else if (tl.fwd < -0.08) { const b = clamp(-tl.fwd * 1.3, 0, 1); front = Math.max(front, b * 0.75); rear = Math.max(rear, b); } }
+  if (PAD.active) {
+    if (PAD.lean) steer = PAD.lean;
+    gas = Math.max(gas, PAD.thr); front = Math.max(front, PAD.front); rear = Math.max(rear, PAD.rear);
+  }
+  if (SCRIPT.on) ({ steer, gas, front, rear } = SCRIPT);
+  if (AUTO.on && AUTO.out) ({ steer, gas, front, rear } = AUTO.out);
+  return { steer: clamp(steer, -1, 1), gas: clamp(gas, 0, 1), front: clamp(front, 0, 1), rear: clamp(rear, 0, 1) };
+}
+// critically damped ease (moto/physics.js, build 37): smooth, no overshoot
+function ease(key, target, dt) {
+  const back = Math.abs(target) < Math.abs(P[key] || 0) - 1e-3;
+  const w = back ? TUNE.STEER_W_BACK : TUNE.STEER_W, vk = key + 'V';
+  let x = P[key] || 0, xv = P[vk] || 0;
+  const n = Math.max(1, Math.ceil(dt / (1 / 120))), h = dt / n;
+  for (let i = 0; i < n; i++) { xv += (w * w * (target - x) - 2 * w * xv) * h; xv = clamp(xv, -TUNE.STEER_RATE, TUNE.STEER_RATE); x += xv * h; }
+  P[key] = clamp(x, -1, 1); P[vk] = xv; return P[key];
+}
+
+// ==========================================================
+//  PHYSICS STEP
+// ==========================================================
+const maxLean = () => (learner() ? TUNE.LEAN_LEARNER : TUNE.LEAN_RIDER) * DEG;
+let simT = 0;
+function physStep(dt, inp) {
+  if (P.fallen) return fallStep(dt);
+  if (P.hold) { P.v = 0; P.vy = 0; }
+  const gas = P.engine ? inp.gas : 0;
+  P.gas = gas; P.front = inp.front; P.rear = inp.rear;
+  ease('steerK', inp.steer, dt);
+  const s = P.steerK;
+  const v = P.v, kmh = v * 3.6;
+  const surf = T.surfaceAt(P.x, P.z);
+  P.surf = surf; P.mu = GRIP[surf] || 0.6;
+  const feat = Math.abs(P.d) < 5 ? T.featureAt(P.s) : null;
+  P.feat = feat;
+  const fx = Math.sin(P.h), fz = Math.cos(P.h);
+  if (!P.air) {
+    P.bank = groundBank(P.x, P.z, P.h);
+    // ---- engine, rolling, slope, brakes (friction circle)
+    let acc = 0;
+    if (P.engine) {
+      acc += gas * TUNE.POW * Math.max(0, 1 - v / TUNE.VMAX) * (v < 3 ? 0.75 + v / 12 : 1);
+      if (gas < 0.03 && v > 1) acc -= TUNE.ENGINE_BRAKE * (0.5 + v / 20);
+    }
+    if (v > 0.05) acc -= TUNE.ROLL + TUNE.DRAG * v * v;
+    acc -= G * Math.sin(P.pitch);
+    const rel = P.lean - P.bank;
+    const lat = Math.tan(Math.abs(rel));
+    const room = Math.sqrt(Math.max(0, P.mu * P.mu - lat * lat)) * G;
+    let brakeDec = inp.front * TUNE.FRONT + inp.rear * TUNE.REAR;
+    P.skid = '';
+    if (v > 3 && inp.front > 0.3 && Math.abs(rel) > 12 * DEG && inp.front * TUNE.FRONT > 0.62 * room)
+      return fall('Front brake while leaning', 'You grabbed the front brake while leaning ' + Math.round(Math.abs(P.lean) / DEG) + '°, and the front tyre slid out (a low-side). Brake BEFORE the turn, while the bike is straight up.');
+    if (v > 0.3 && brakeDec > room) { P.skid = inp.front > 0.3 ? 'front' : 'rear'; brakeDec = room * 0.9; }
+    if (v > 0.02) acc -= brakeDec;
+    let nv = v + acc * dt;
+    if (nv < 0) nv = 0;
+    if (nv < 0.05 && (inp.front + inp.rear > 0.1 || gas < 0.03)) nv = 0;
+    P.v = nv;
+    // ---- grip limit: too much lean = low-side
+    const standFlat = P.stand && feat && feat.kind === 'flat' && Math.abs(P.lean) > 18 * DEG;
+    const muEff = P.mu * (standFlat ? 0.92 : 1);
+    P.grip = lat / muEff;
+    P.warn = '';
+    if (v > 2 && lat > muEff) {
+      P.overT += dt; P.warn = 'SLIDING!';
+      if (P.overT > 0.28) return fall('Too much lean', 'Too much lean (' + Math.round(Math.abs(P.lean) / DEG) + '°) for the grip on ' + SURF_NAME[surf] + '. The tyres slid out: a low-side. Go slower into the turn, so you need less lean' + (surf === 'loose' || surf === 'grass' ? ', and stay on the packed dirt.' : '.'));
+    } else { P.overT = Math.max(0, P.overT - dt); if (v > 2 && P.grip > TUNE.WARN_AT) P.warn = 'NEAR THE GRIP LIMIT'; }
+    // ---- too much throttle while leaned on a flat (not banked) surface: the rear wheel spins and slides
+    if (v > 4 && surf !== 'berm' && Math.abs(rel) > 20 * DEG && gas > 0.82) {
+      P.slideT += dt; P.warn = 'REAR WHEEL SLIDING!';
+      if (P.slideT > 0.45) return fall('Too much throttle in a turn', 'Too much throttle while leaned over on a flat turn: the back tyre spun and slid out. In flat turns, sit down and roll the throttle on gently (W, not Shift + W).');
+    } else P.slideT = Math.max(0, P.slideT - dt * 2);
+    // ---- steering: handlebars at walking speed, lean at speed (Road Ready moto/physics.js)
+    const a = smooth(kmh, TUNE.BLEND_LOW, TUNE.BLEND_HIGH);
+    const barMax = Math.min(TUNE.MAX_BAR * DEG, Math.atan(TUNE.LOW_SPEED_G * G * WB / Math.max(0.01, v * v)));
+    P.barLow = toward(P.barLow, s * barMax, TUNE.BAR_RATE * DEG * dt);
+    const yawLow = v * Math.tan(P.barLow) / WB;
+    const leanEqLow = Math.atan(v * yawLow / G);
+    const leanT = (1 - a) * leanEqLow + a * s * maxLean();
+    const before = P.lean;
+    const step = (leanT - before) * (1 - Math.exp(-dt / TUNE.LEAN_TAU));
+    const lmax = (TUNE.LEAN_RATE * DEG * (0.6 + 0.4 * a) + (1 - a) * 2) * dt;
+    P.lean = before + clamp(step, -lmax, lmax);
+    const cs = -clamp((leanT - P.lean) * 0.5, -TUNE.COUNTER_MAX * DEG, TUNE.COUNTER_MAX * DEG);
+    const steadyBar = Math.atan(WB * G * Math.tan(P.lean) / Math.max(1, v * v));
+    P.bar = (1 - a) * P.barLow + a * (cs + steadyBar);
+    P.counter = a > 0.5 && Math.abs(cs) > 1 * DEG && Math.sign(cs) !== Math.sign(leanT || 1) ? Math.sign(cs) : 0;
+    const yawHigh = v > 0.5 ? G * Math.tan(P.lean) / v : 0;
+    const yaw = (1 - a) * yawLow + a * yawHigh;
+    P.yawRate += (yaw - P.yawRate) * (1 - Math.exp(-dt / TUNE.YAW_TAU));
+    P.h -= P.yawRate * dt;
+    if (P.v < 0.05) P.lean = toward(P.lean, 0, 20 * DEG * dt);
+  } else {
+    // ---- in the air: no steering; the bike keeps its heading. Throttle lifts the front, the rear brake drops it.
+    P.v = Math.max(0, P.v - TUNE.DRAG * P.v * P.v * dt);
+    P.lean = toward(P.lean, s * 8 * DEG, 25 * DEG * dt);
+    P.bar = toward(P.bar, 0, 1 * dt); P.counter = 0; P.yawRate = 0; P.warn = '';
+    const gam = Math.atan2(P.vy, Math.max(1, P.v));
+    let rate = (gam - P.pitch) / 0.9 + P.pitchCtl;
+    if (gas > 0.92) rate += 0.55;
+    if (inp.rear > 0.3) rate -= 1.0;
+    P.pitch += rate * dt;
+    P.airT += dt;
+  }
+  // ---- move, then the ground under the wheels
+  const fx2 = Math.sin(P.h), fz2 = Math.cos(P.h);
+  void fx; void fz;
+  P.x += fx2 * P.v * dt; P.z += fz2 * P.v * dt;
+  const gH = T.heightAt(P.x, P.z);
+  if (!P.air) {
+    // take off when the ground drops away faster than gravity can pull the bike down (the lip of a jump, the top of a bump)
+    const gA = T.heightAt(P.x + fx2 * P.v * dt, P.z + fz2 * P.v * dt), gvy = (gA - gH) / dt, vyB = P.vy - G * dt;
+    if (P.v > 3 && vyB > gvy + 0.6) { P.air = true; P.airT = 0; P.y = gH; P.vy = vyB; P.maxY = P.y; takeoff(inp); }
+    else { P.vy = (gH - P.y) / dt; P.y = gH; P.pitch = groundPitch(P.x, P.z, P.h); }
+  } else {
+    P.vy -= G * dt; P.y += P.vy * dt; P.maxY = Math.max(P.maxY, P.y);
+    if (P.y <= gH) land(gH);
+  }
+  const pr = T.project(P.x, P.z); P.s = pr.s; P.d = pr.d; P.dist = pr.dist;
+  // ---- hay bales and the fence
+  for (const c of T.colliders) {
+    const dx = P.x - c.x, dz = P.z - c.z, rr = c.r + 0.45;
+    if (dx * dx + dz * dz < rr * rr) {
+      if (P.v > 4.5) return fall('Ran into the hay bales', 'You ran wide into the hay bales: too fast for the turn. Slow down BEFORE the turn (brake while the bike is straight up), then lean.');
+      const dd = Math.sqrt(dx * dx + dz * dz) || 1; P.x = c.x + dx / dd * rr; P.z = c.z + dz / dd * rr; P.v = Math.min(P.v, 1); break;
+    }
+  }
+  if (P.surf === 'out' && !P.fallen) return fall('Hit the fence', 'You rode into the fence around the track. Look where you want to go, and slow down sooner.');
+  // ---- body position over bumps: STAND on the pegs (legs soak up the hits). Sitting = bounced around.
+  const bumpy = feat && (feat.kind === 'whoops' || feat.kind === 'rollers');
+  if (bumpy && !P.stand && kmh > 12) P.bounce += dt * (kmh - 12) / 14 * (feat.kind === 'whoops' ? 1.25 : 0.6);
+  else P.bounce = Math.max(0, P.bounce - dt * 0.8);
+  if (P.bounce > 1.1) return fall('Bounced off', 'Sitting down over the ' + (feat ? feat.kind : 'bumps') + ' bounced you off the bike. STAND on the foot pegs (E) before the bumps, knees bent, and let the bike move under you.');
+  hapticsRumble(bumpy && P.v > 3 && !P.fallen);
+  // ---- remember a safe spot (to pick the bike up after a fall)
+  if (!P.air && Math.abs(P.lean) < 20 * DEG && (P.surf === 'track' || P.surf === 'pad' || P.surf === 'berm') && simT - (SAFE[SAFE.length - 1] || { t: -9 }).t > 0.5) {
+    SAFE.push({ x: P.x, z: P.z, h: P.h, t: simT }); if (SAFE.length > 6) SAFE.shift();
+  }
+}
+function takeoff(inp) {
+  P.pitchCtl = 0;
+  const chop = inp.gas < 0.25, brake = inp.front + inp.rear > 0.3, pinned = inp.gas > 0.95;
+  if (brake) P.pitchCtl = -0.9; else if (chop) P.pitchCtl = -0.55; else if (pinned) P.pitchCtl = 0.35;
+  P.lip = { gas: inp.gas, chop, brake, pinned, kmh: P.v * 3.6, s: P.s, t: simT };
+  if (L.def && L.def.onTakeoff) L.def.onTakeoff(P.lip);
+}
+function land(gH) {
+  const slope = groundPitch(P.x, P.z, P.h);
+  const diff = (P.pitch - slope) / DEG;
+  const vn = P.v * Math.sin(slope) - P.vy * Math.cos(slope);      // speed into the ground
+  const airT = P.airT, drop = P.maxY - gH;
+  P.air = false; P.y = gH; P.vy = P.v * Math.tan(slope); P.pitch = slope; P.pitchCtl = 0;
+  if (airT < 0.28 && drop < 0.45) return;                           // a little skip over a bump
+  P.landed = { diff, vn, airT, drop, t: simT };
+  if (Math.abs(P.lean) > 18 * DEG) return fall('Landed leaning', 'You landed with the bike leaned over. In the air, keep the bike straight up and the bars straight.');
+  if (vn > (P.stand ? 7.5 : 6)) return fall('Landed too hard', 'That landing was too hard (' + vn.toFixed(1) + ' m/s down into the ground). Land on the downslope of the jump, not on the flat, and STAND so your legs soak it up.');
+  if (diff > 28) return fall('Looped out', 'The front end was way up when you landed (' + Math.round(diff) + '°): the bike looped out. Keep a STEADY throttle on the jump face; don\'t twist it wide open in the air.');
+  if (diff < -22) return fall('Nose dive', 'The front wheel hit first (nose ' + Math.round(-diff) + '° down): a nose dive. Don\'t chop the throttle or brake on the jump face. Keep it steady all the way up.');
+  sound('thud', clamp(vn / 6, 0.2, 1)); haptic('bump');
+  P.v *= Math.max(0.6, Math.cos(diff * DEG)) * (vn > 3.5 ? 0.92 : 1);
+  if (Math.abs(diff) > 12) mistake(diff > 0 ? 'Landed nose high' : 'Landed nose low', 'Land with both wheels together, the bike level with the landing. ' + (diff > 0 ? 'Too much throttle in the air lifts the front.' : 'Chopping the throttle or braking on the face drops the front.'));
+  else if (airT > 0.4) say('Nice landing: level, both wheels', 1.6);
+  if (!P.stand && vn > 2.2) mistake('Sitting on a landing', 'Stand on the foot pegs for jumps (E). Your knees and ankles soak up the landing; sitting slams the seat into you.');
+  if (L.def && L.def.onLand) L.def.onLand(P.landed);
+}
+function fall(title, why) {
+  if (P.fallen) return;
+  P.fallen = { t: 0, side: Math.sign(P.lean) || 1, title, why };
+  P.warn = '';
+  FALLS.push({ t: L.t, title, why });
+  mistake('FALL: ' + title, why, true);
+  say('DOWN! ' + title, 2); haptic('crash'); sound('crash', 1);
+}
+function fallStep(dt) {
+  const F = P.fallen; F.t += dt;
+  P.lean = toward(P.lean, F.side * 80 * DEG, 170 * DEG * dt);
+  P.v = Math.max(0, P.v - 7 * dt); P.gas = 0;
+  if (P.air) { P.vy -= G * dt; P.y += P.vy * dt; const gH = T.heightAt(P.x, P.z); if (P.y <= gH) { P.y = gH; P.air = false; } }
+  else P.y = T.heightAt(P.x, P.z);
+  P.x += Math.sin(P.h) * P.v * dt; P.z += Math.cos(P.h) * P.v * dt;
+  if (F.t > 1.5) { P.fallen = null; putBack(); showTip('FALL: ' + F.title, F.why + ' (The bike was picked up for you.)', true); }
+}
+function putBack() {
+  const sp = SAFE[0] || { x: P.x, z: P.z, h: P.h };
+  const eng = P.engine, kill = P.kill;
+  const keep = { gasK: 0 };
+  resetBike(sp.x, sp.z, sp.h, { engine: eng, kill });
+  Object.assign(P, keep);
+  if (L.def && L.def.onPutBack) L.def.onPutBack();
+}
+
+// ==========================================================
+//  MISTAKES AND POINTS (Road Ready style: -1 each, the ride goes on)
+// ==========================================================
+const MISTAKES = [], FALLS = [], lastM = {};
+function mistake(title, why, always) {
+  if (L.done) return false;
+  const t = L.t;
+  if (lastM[title] !== undefined && t - lastM[title] < 6) return false;
+  lastM[title] = t;
+  MISTAKES.push({ t, title, why });
+  updPoints();
+  if (!testMode() && !always) { showTip(title, why); flashMinus(); beep(); }
+  else if (!testMode()) flashMinus();
+  return true;
+}
+function updPoints() { $('ptsChip').textContent = 'Points: ' + (MISTAKES.length ? '−' + MISTAKES.length : '0'); $('ptsChip').classList.toggle('bad', MISTAKES.length > 0); $("mistBtn").innerHTML = `✗<span class="lg"> MISTAKES</span> (${MISTAKES.length})`; }
+let tipT = 0;
+function showTip(title, why, force, good) {
+  if (testMode() && !force) return;
+  $('tip').innerHTML = `<b>${title}</b>${why}`; $('tip').hidden = false; $('tip').classList.toggle('good', !!good); tipT = 8;
+}
+function flashMinus() { const m = $('minus'); m.style.opacity = 1; setTimeout(() => { m.style.opacity = 0; }, 900); }
+let msgT = 0;
+function say(text, sec = 3) { $('msg').textContent = text; $('msg').hidden = false; msgT = sec; }
+function fillList(el) {
+  el.innerHTML = '';
+  if (!MISTAKES.length) { el.innerHTML = '<li>No mistakes. Well ridden!</li>'; return; }
+  for (const m of MISTAKES) { const li = document.createElement('li'); li.innerHTML = `<b>${m.title}</b> <span style="color:#b9b3cf">(${fmtT(m.t)})</span><small>${m.why}</small>`; el.appendChild(li); }
+}
+
+// ==========================================================
+//  LESSONS
+// ==========================================================
+const L = { id: null, def: null, t: 0, step: 0, done: false, f: {}, stats: {} };
+const PAD_LANE = { z: 62, x0: 36, line: 92 };
+const WEAVE = { z: 85, cones: [46, 58, 70, 82, 94], finish: 106, A: 1.8 };
+const CIRC = { x: 70, z: 100, r: 10 };
+const feat = (kind, name) => T.features.find(f => f.kind === kind && (!name || f.name === name));
+const BERM1 = feat('berm', 'Berm 1'), FLAT1 = feat('flat', 'Flat turn 1'), WHOOPS = feat('whoops'), TABLE = feat('tabletop'), ROLLERS = feat('rollers'), GATE = feat('gate');
+function addCone(x, z, c) { const m = T.makeCone(c); m.position.set(x, T.heightAt(x, z), z); lessonG.add(m); return m; }
+function chalkLine(pts, color = 0xffffff, w = 0.18, dashed = false) {
+  // a flat strip on the ground through the points
+  const pos = [], idx = [];
+  for (let i = 0; i < pts.length; i++) {
+    const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)];
+    const dx = b[0] - a[0], dz = b[1] - a[1], L2 = Math.hypot(dx, dz) || 1, nx = -dz / L2 * w / 2, nz = dx / L2 * w / 2;
+    const y = T.heightAt(pts[i][0], pts[i][1]) + 0.02;
+    pos.push(pts[i][0] + nx, y, pts[i][1] + nz, pts[i][0] - nx, y, pts[i][1] - nz);
+    if (i < pts.length - 1 && (!dashed || i % 4 < 2)) { const k = i * 2; idx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); }
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx);
+  const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide, transparent: true, opacity: 0.9 })); lessonG.add(m); return m;
+}
+function trackLine(sv, color, w = 0.3) { const p = T.sample(sv), rx = -Math.cos(p.h), rz = Math.sin(p.h), pts = []; for (let d = -3.6; d <= 3.61; d += 0.4) pts.push([p.x + rx * d, p.z + rz * d]); return chalkLine(pts, color, w); }
+function spawnTrack(sv, opt) { const p = T.sample(sv); resetBike(p.x, p.z, p.h, Object.assign({ engine: true }, opt)); L.prog = 0; L.lastS = P.s; }
+function progress() { let ds = P.s - L.lastS; if (ds > T.length / 2) ds -= T.length; if (ds < -T.length / 2) ds += T.length; if (Math.abs(ds) < 15) L.prog += ds; L.lastS = P.s; return L.prog; }
+function offTrack() {
+  if (P.surf === 'pad') return;
+  if (Math.abs(P.d) > 5.6 && P.surf !== 'berm') mistake('Left the track', 'Stay on the packed dirt between the edges. Slow down before turns so you can make them.');
+  if (P.dist > 12 && !P.fallen) { putBack(); say('Back on the track', 1.5); }
+}
+const isTrackLesson = (id) => ['berm', 'flat', 'whoops', 'jump', 'lap', 'free'].includes(id);
+
+const LESSONS = [
+  { id: 'ride', n: 1, name: 'Start up and ride straight', short: 'Kill switch, START, ride, stop on the line',
+    info: 'Flip the kill switch to RUN (K), press START (Enter), ride straight down the cone lane and stop with your front wheel on the white line. Brake smoothly with BOTH brakes (S).',
+    setup() {
+      resetBike(PAD_LANE.x0, PAD_LANE.z, 90 * DEG, { engine: false, kill: 'off' });
+      for (let x = 40; x <= 96; x += 6) { addCone(x, PAD_LANE.z - 2.2); addCone(x, PAD_LANE.z + 2.2); }
+      chalkLine([[PAD_LANE.line, PAD_LANE.z - 2], [PAD_LANE.line, PAD_LANE.z + 2]], 0xffffff, 0.35);
+      chalkLine([[PAD_LANE.line - 1.5, PAD_LANE.z - 2], [PAD_LANE.line - 1.5, PAD_LANE.z + 2]], 0xffd84a, 0.08);
+      chalkLine([[PAD_LANE.line + 1.5, PAD_LANE.z - 2], [PAD_LANE.line + 1.5, PAD_LANE.z + 2]], 0xffd84a, 0.08);
+    },
+    goal() {
+      if (P.kill !== 'run') return '<b>Step 1:</b> flip the KILL SWITCH to RUN (<kbd>K</kbd>, or the KILL button)<small>The kill switch is the red button on the left handlebar. OFF = the engine can\'t run.</small>';
+      if (!P.engine) return '<b>Step 2:</b> press START (<kbd>Enter</kbd>, or the START button)';
+      return '<b>Step 3:</b> ride straight down the lane (<kbd>W</kbd>) and STOP with the front wheel on the white line (<kbd>S</kbd>)<small>Front wheel to the line: ' + Math.max(0, PAD_LANE.line - frontX()).toFixed(1) + ' m · stop between the yellow lines</small>';
+    },
+    tick() {
+      if (Math.abs(P.z - PAD_LANE.z) > 2.3) mistake('Left the lane', 'Ride straight: look far ahead at the end of the lane, not at your front wheel.');
+      if (P.engine && P.v < 0.03 && frontX() > PAD_LANE.line - 4 && L.t > 1) {
+        const off = frontX() - PAD_LANE.line;
+        L.stats.stop = off;
+        if (off > 1.5) mistake('Stopped past the line', 'You stopped ' + off.toFixed(1) + ' m past the line. Start braking sooner and squeeze the brakes smoothly.');
+        else if (off < -1.5) mistake('Stopped short of the line', 'You stopped ' + (-off).toFixed(1) + ' m before the line. Roll a little closer before you brake.');
+        return true;
+      }
+    },
+    result() { return L.stats.stop !== undefined ? 'Stopped ' + Math.abs(L.stats.stop).toFixed(1) + ' m ' + (L.stats.stop > 0 ? 'past' : 'before') + ' the line.' : ''; },
+    plan() { return { pts: [[PAD_LANE.x0, PAD_LANE.z], [PAD_LANE.line + 20, PAD_LANE.z]], speed: () => Math.min(22 / 3.6, Math.sqrt(Math.max(0, 2 * 2.6 * (PAD_LANE.line + 0.2 - frontX())))), stopAtEnd: true }; },
+  },
+  { id: 'weave', n: 2, name: 'Gentle lean: weave through cones', short: 'Small, smooth leans left and right',
+    info: 'Weave through the 5 cones: pass the first cone on your RIGHT side, the next on your LEFT, and so on. Ride about 15 to 20 km/h. Keep the leans gentle (under 25°): lean the bike, don\'t yank the bars.',
+    setup() {
+      resetBike(30, WEAVE.z, 90 * DEG, { engine: true });
+      L.f.cones = WEAVE.cones.map(x => ({ x, m: addCone(x, WEAVE.z), done: false }));
+      chalkLine([[WEAVE.finish, WEAVE.z - 4], [WEAVE.finish, WEAVE.z + 4]], 0xffffff, 0.35);
+      if (learner()) { const pts = []; for (let x = 32; x <= WEAVE.finish; x += 0.5) pts.push([x, weaveZ(x)]); chalkLine(pts, 0x9bd1ff, 0.12, true); }
+      L.stats.maxLean = 0;
+    },
+    goal() { const n = L.f.cones.filter(c => c.done).length; return '<b>Weave:</b> first cone on your RIGHT, then LEFT, RIGHT ... (' + n + ' of 5)<small>Gentle leans, under 25°. Watch the lean gauge. The blue dashes show a good line (Learner).</small>'; },
+    tick() {
+      L.stats.maxLean = Math.max(L.stats.maxLean, Math.abs(P.lean) / DEG);
+      if (Math.abs(P.lean) > 28 * DEG) mistake('Too much lean for a weave', 'A cone weave needs only small, gentle leans. Start each lean a little earlier and use less.');
+      L.f.cones.forEach((c, i) => {
+        if (c.done || P.x < c.x) return;
+        c.done = true;
+        const wantRight = i % 2 === 0, side = P.z < WEAVE.z;     // heading +x: the rider's right is +z, so a cone on the right means the bike is at lower z
+        if (Math.abs(P.z - WEAVE.z) < 0.55) { mistake('Hit a cone', 'Leave more room around each cone.'); c.m.rotation.z = 1.4; }
+        else if (side !== wantRight) mistake('Missed a cone', 'Cone ' + (i + 1) + ' should be on your ' + (wantRight ? 'RIGHT' : 'LEFT') + '. Plan the next lean early.');
+      });
+      if (Math.abs(P.z - WEAVE.z) > 6) mistake('Off the course', 'Stay close to the line of cones.');
+      return P.x > WEAVE.finish;
+    },
+    result() { return 'Most lean: ' + Math.round(L.stats.maxLean) + '°' + (L.stats.maxLean <= 25 ? ' (nice and gentle)' : ''); },
+    plan() { const pts = []; for (let x = 30; x <= WEAVE.finish + 15; x += 1) pts.push([x, WEAVE.z + (weaveZ(x) - WEAVE.z) * 1.25]); return { pts, speed: () => 15 / 3.6, tight: true }; },
+  },
+  { id: 'circle', n: 3, name: 'Lean angle: hold a steady lean', short: 'Two laps of a circle, needle steady',
+    info: 'Ride 2 laps around the chalk circle (10 m radius) at about 20 km/h. Find the lean that keeps you on the circle (about 15° to 25°), then HOLD it steady: the needle on the lean gauge should hardly move.',
+    setup() {
+      resetBike(CIRC.x - 14, CIRC.z - CIRC.r, 90 * DEG, { engine: true });
+      const pts = []; for (let a = 0; a <= 360; a += 3) pts.push([CIRC.x + Math.sin(a * DEG) * CIRC.r, CIRC.z - Math.cos(a * DEG) * CIRC.r]); chalkLine(pts, 0xffffff, 0.25);
+      for (let a = 0; a < 360; a += 30) addCone(CIRC.x + Math.sin(a * DEG) * (CIRC.r - 2.6), CIRC.z - Math.cos(a * DEG) * (CIRC.r - 2.6));
+      L.f.turned = 0; L.f.prevH = P.h; L.stats.samples = [];
+    },
+    goal() { return '<b>Circle:</b> ' + Math.min(2, Math.abs(L.f.turned) / (2 * Math.PI)).toFixed(1) + ' of 2 laps · hold a steady lean (about 15° to 25°)<small>Ride onto the circle, lean, then hold the throttle and the lean steady. The blue marks on the gauge show 15° to 25°.</small>'; },
+    tick(dt) {
+      const r = Math.hypot(P.x - CIRC.x, P.z - CIRC.z);
+      let dh = P.h - L.f.prevH; dh = ((dh + Math.PI * 3) % (Math.PI * 2)) - Math.PI; L.f.prevH = P.h;
+      const onRing = r > CIRC.r - 2.5 && r < CIRC.r + 2.5;
+      if (onRing) { L.f.turned += dh; L.f.on = true; }
+      if (L.f.on && Math.abs(L.f.turned) > 0.5) {
+        if (r > CIRC.r + 3.5) mistake('Ran wide', 'You drifted outside the circle: a little more lean (or a little less speed).');
+        if (r < CIRC.r - 3.5) mistake('Cut inside', 'You cut inside the circle: a little less lean (or a little more speed).');
+        if (onRing && P.v > 3) L.stats.samples.push(Math.abs(P.lean) / DEG);
+      }
+      void dt;
+      if (Math.abs(L.f.turned) >= 4 * Math.PI) {
+        const sm = L.stats.samples, n = sm.length || 1, mean = sm.reduce((a, b) => a + b, 0) / n, sd = Math.sqrt(sm.reduce((a, b) => a + (b - mean) * (b - mean), 0) / n);
+        L.stats.mean = mean; L.stats.sd = sd;
+        if (sd > 6) mistake('Lean was not steady', 'Your lean moved about ±' + sd.toFixed(1) + '°. Hold the throttle steady and make tiny, smooth changes.');
+        return true;
+      }
+    },
+    result() { return L.stats.mean !== undefined ? 'Average lean ' + L.stats.mean.toFixed(0) + '°, steadiness ±' + L.stats.sd.toFixed(1) + '° (under ±6° is steady).' : ''; },
+    plan() { const pts = [[CIRC.x - 14, CIRC.z - CIRC.r]]; for (let a = 0; a <= 1500; a += 4) pts.push([CIRC.x + Math.sin(a * DEG) * CIRC.r, CIRC.z - Math.cos(a * DEG) * CIRC.r]); return { pts, speed: () => 20 / 3.6, tight: true }; },
+  },
+  { id: 'berm', n: 4, name: 'Berms: carry speed', short: 'Lean into the bank, keep your speed',
+    info: 'Ride down the start straight and through Berm 1 (a banked turn). Brake BEFORE the berm, then lean into the bank with a steady throttle. The dirt wall holds your tyres, so you can keep your speed: stay above 20 km/h all the way around.',
+    setup() { spawnTrack(55); L.f.minV = 99; L.f.finish = BERM1.s1 + 14 - 55; trackLine(BERM1.s1 + 14, 0xffffff); },
+    goal() { return '<b>Berm 1:</b> brake before it, then lean in and keep your speed above ' + bermMin() + ' km/h' + (L.f.inBerm ? ' · in the berm: <b>' + Math.round(P.v * 3.6) + ' km/h</b>' : '') + '<small>Ride the outside half of the berm: it is steeper there, so it holds you better.</small>'; },
+    tick() {
+      offTrack();
+      const pg = progress(), inB = P.s > BERM1.s0 + 4 && P.s < BERM1.s1 - 4;
+      if (inB) { L.f.inBerm = true; L.f.minV = Math.min(L.f.minV, P.v * 3.6); if (P.front > 0.3 && Math.abs(P.lean) > 15 * DEG) mistake('Braking in the berm', 'Do your braking before the berm, while the bike is straight up. In the berm, lean and use a steady throttle.'); }
+      else L.f.inBerm = false;
+      if (pg >= L.f.finish) { if (L.f.minV < bermMin()) mistake('Lost speed in the berm', 'Your slowest speed in the berm was ' + Math.round(L.f.minV) + ' km/h. Trust the bank: lean in and keep a steady throttle.'); return true; }
+    },
+    result() { return L.f.minV < 99 ? 'Slowest speed in the berm: ' + Math.round(L.f.minV) + ' km/h (goal: ' + bermMin() + '+).' : ''; },
+    plan() { return trackPlan(55, BERM1.s1 + 30); },
+  },
+  { id: 'flat', n: 5, name: 'Flat turns: lean, less throttle', short: 'Slow first, sit, gentle throttle',
+    info: 'Flat turn 1 has no bank. Slow down BEFORE it (to about 20 to 25 km/h), SIT down, lean, and roll the throttle on gently. Too much throttle while leaned over makes the back wheel slide out.',
+    setup() { spawnTrack(ROLLERS.s1 + 1); L.f.finish = FLAT1.s1 + 12 - (ROLLERS.s1 + 1); L.f.entry = null; trackLine(FLAT1.s1 + 12, 0xffffff); trackLine(FLAT1.s0 - 2, 0xffd84a, 0.15); },
+    goal() { return '<b>Flat turn:</b> slow to about 20 to 25 km/h before the yellow line, sit, lean, gentle throttle' + (L.f.entry !== null ? ' · entry speed <b>' + Math.round(L.f.entry) + ' km/h</b>' : '') + '<small>Watch the gauge: no bank here, so the grip limit is lower than in a berm.</small>'; },
+    tick() {
+      offTrack();
+      const pg = progress();
+      if (L.f.entry === null && P.s > FLAT1.s0 - 2 && P.s < FLAT1.s1) {
+        L.f.entry = P.v * 3.6;
+        if (L.f.entry > flatMax()) mistake('Too fast into the flat turn', 'You came in at ' + Math.round(L.f.entry) + ' km/h. Brake while you are still straight, before the turn, to about 20 to 25 km/h.');
+      }
+      if (P.s > FLAT1.s0 && P.s < FLAT1.s1) {
+        if (P.stand && Math.abs(P.lean) > 15 * DEG) mistake('Standing in a flat turn', 'SIT down in flat turns (E). Your weight on the seat pushes the tyres into the dirt for more grip.');
+        if (P.gas > 0.82 && Math.abs(P.lean) > 18 * DEG) mistake('Too much throttle while leaned', 'Roll the throttle on gently in a flat turn (W, not Shift + W). Add more as the bike stands up at the exit.');
+      }
+      return pg >= L.f.finish;
+    },
+    result() { return L.f.entry !== null ? 'Entry speed: ' + Math.round(L.f.entry) + ' km/h (goal: ' + flatMax() + ' or less).' : ''; },
+    plan() { return trackPlan(ROLLERS.s1 + 1, FLAT1.s1 + 25); },
+  },
+  { id: 'whoops', n: 6, name: 'Bumps and whoops: stand up', short: 'Stand on the pegs, steady throttle',
+    info: 'The whoops are a row of small bumps. STAND on the foot pegs (E) BEFORE them, knees bent, eyes ahead, and keep a steady throttle (about 20 to 30 km/h). Sitting down over bumps bounces you off.',
+    setup() { spawnTrack(FLAT1.s1 + 1); L.f.finish = WHOOPS.s1 + 6 - (FLAT1.s1 + 1); trackLine(WHOOPS.s0 - 4, 0xffd84a, 0.15); trackLine(WHOOPS.s1 + 6, 0xffffff); L.f.entered = false; },
+    goal() { return '<b>Whoops:</b> ' + (P.stand ? 'you are STANDING, good. Steady throttle.' : 'STAND up (<kbd>E</kbd>) before the yellow line') + '<small>Body: ' + (P.stand ? 'standing on the foot pegs' : 'sitting') + ' · bounce meter ' + Math.round(P.bounce * 90) + '%</small>'; },
+    tick() {
+      offTrack();
+      const pg = progress();
+      if (!L.f.entered && P.s > WHOOPS.s0 && P.s < WHOOPS.s1) { L.f.entered = true; if (!P.stand) mistake('Sitting at the whoops', 'Stand up BEFORE the bumps start (E): on the pegs, knees bent, elbows up.'); }
+      if (P.bounce > 0.4) P.warn = 'STAND UP! (E)';
+      if (P.s > WHOOPS.s0 && P.s < WHOOPS.s1) { L.stats.n = (L.stats.n || 0) + 1; if (P.stand) L.stats.up = (L.stats.up || 0) + 1; L.stats.maxB = Math.max(L.stats.maxB || 0, P.bounce); }
+      return pg >= L.f.finish;
+    },
+    result() { return L.stats.n ? 'Standing for ' + Math.round(100 * (L.stats.up || 0) / L.stats.n) + '% of the whoops. Biggest bounce: ' + Math.round((L.stats.maxB || 0) * 90) + '%.' : ''; },
+    plan() { return trackPlan(FLAT1.s1 + 1, WHOOPS.s1 + 20); },
+  },
+  { id: 'jump', n: 7, name: 'Small jumps: steady throttle', short: 'Stand, steady throttle, land level',
+    info: 'The tabletop jump has a flat top, so a short jump lands safely on the top. STAND up, ride up the face with a STEADY throttle (W, about 30 km/h), don\'t chop the throttle or brake on the face, and land with both wheels together.',
+    setup() { spawnTrack(feat('berm', 'Berm 2').s1 + 3); L.f.finish = TABLE.s1 + 12 - L.lastS; trackLine(TABLE.s0 - 6, 0xffd84a, 0.15); trackLine(TABLE.s1 + 12, 0xffffff); L.f.jumped = false; L.f.land = null; },
+    goal() { return '<b>Tabletop:</b> stand up before the yellow line, steady throttle up the face, land level' + (L.f.land ? ' · landing: ' + (Math.abs(L.f.land.diff) <= 12 ? 'level' : L.f.land.diff > 0 ? 'nose high' : 'nose low') : '') + '<small>W = steady throttle. Shift + W in the air lifts the front; the rear brake (V) in the air drops it.</small>'; },
+    onTakeoff(lip) {
+      if (!(lip.s > TABLE.s0 - 1 && lip.s < TABLE.s0 + TABLE.up + 2)) return;
+      L.f.jumped = true; L.stats.lipKmh = lip.kmh;
+      if (lip.brake) mistake('Braked on the jump face', 'Never brake on the face of a jump: it pitches the front down. Set your speed before the face.');
+      else if (lip.chop) mistake('Chopped the throttle', 'You closed the throttle on the face. Keep it steady all the way up, or the front drops in the air.');
+      if (!P.stand) mistake('Sitting on a jump', 'Stand on the foot pegs (E) before the jump face.');
+    },
+    onLand(l) { if (L.f.jumped && !L.f.land) L.f.land = l; },
+    tick() {
+      offTrack();
+      const pg = progress();
+      if (P.s > TABLE.s0 - 1 && P.s < TABLE.s0 + 1 && !P.stand) P.warn = 'STAND UP! (E)';
+      return pg >= L.f.finish && !P.air;
+    },
+    result() { return (L.stats.lipKmh ? 'Speed on the lip: ' + Math.round(L.stats.lipKmh) + ' km/h. ' : '') + (L.f.land ? 'Landing: ' + (Math.abs(L.f.land.diff) <= 12 ? 'level (' : 'off by ') + Math.round(L.f.land.diff) + '°' + (Math.abs(L.f.land.diff) <= 12 ? ')' : '') + ', ' + L.f.land.airT.toFixed(2) + ' s in the air.' : ''); },
+    plan() { return trackPlan(feat('berm', 'Berm 2').s1 + 3, TABLE.s1 + 25); },
+  },
+  { id: 'lap', n: 8, name: 'Timed lap of the full track', short: 'Gate drop, one full lap',
+    info: 'Wait behind the start gate. When it drops, ride one full lap: Berm 1, the rollers, flat turn 1, the whoops, Berm 2, the tabletop and the last flat turn, back to the gate. Stand on bumps and jumps, sit in the turns. Your best lap is saved on this computer.',
+    setup() { spawnTrack(GATE.s0 - 2.2, { hold: true }); L.f.count = 3.2; T.gate.set(0); L.f.lap = null; lapSetup(); },
+    goal() { return L.f.count > 0 ? '<b>Get ready:</b> the gate drops in ' + Math.ceil(L.f.count) + '<small>Throttle ready. Sit for the start.</small>' : '<b>Lap:</b> ' + fmtT(L.f.lapT || 0) + ' · ' + Math.round(100 * Math.min(1, (L.prog || 0) / T.length)) + '% of the lap' + (bestLap() ? '<small>Best lap: ' + fmtT(bestLap()) + '</small>' : '<small>Follow the track all the way round.</small>'); },
+    tick(dt) {
+      if (L.f.count > 0) {
+        L.f.count -= dt; $('count').hidden = false; $('count').textContent = Math.ceil(L.f.count);
+        if (L.f.count <= 0) { P.hold = false; $('count').textContent = 'GO!'; setTimeout(() => { $('count').hidden = true; }, 700); L.f.drop = 0; L.f.lapT = 0; sound('gate', 1); }
+        return false;
+      }
+      if (L.f.drop !== undefined && L.f.drop < 1) { L.f.drop = Math.min(1, L.f.drop + dt * 4); T.gate.set(L.f.drop); }
+      L.f.lapT += dt; offTrack();
+      return lapTick();
+    },
+    result() { return L.f.lap ? 'Lap time: <b>' + fmtT(L.f.lap) + '</b>' + (L.f.best ? ' · NEW BEST LAP!' : bestLap() ? ' · best ' + fmtT(bestLap()) : '') : ''; },
+    plan() { return trackPlan(GATE.s0 - 2.2, GATE.s0 + T.length + 30); },
+  },
+  { id: 'free', n: 0, name: 'Free ride on the track', short: 'No goals: practise anything',
+    info: 'Ride the whole track as long as you like. Laps are timed from the gate.',
+    setup() { spawnTrack(GATE.s0 + 3); T.gate.set(1); lapSetup(); L.f.lapT = 0; },
+    goal() { return '<b>Free ride</b> · lap ' + fmtT(L.f.lapT || 0) + (bestLap() ? ' · best ' + fmtT(bestLap()) : '') + '<small>Try the lessons\' skills anywhere: berms, flat turns, rollers, whoops, the tabletop.</small>'; },
+    tick(dt) { L.f.lapT += dt; offTrack(); if (lapTick()) { say('Lap: ' + fmtT(L.f.lap) + (L.f.best ? ' · NEW BEST!' : ''), 3); lapSetup(); L.f.lapT = 0; } return false; },
+    result() { return ''; },
+    plan() { return trackPlan(GATE.s0 + 3, GATE.s0 + 3 + T.length * 3); },
+  },
+];
+function weaveZ(x) { return x < 40 ? WEAVE.z + WEAVE.A * smooth(x, 32, 40) : WEAVE.z - WEAVE.A * Math.cos(Math.PI * (x - WEAVE.cones[0]) / 12); }
+function frontX() { return P.x + Math.sin(P.h) * 0.76 + 0.37; }
+const bermMin = () => (learner() ? 20 : 26);
+const flatMax = () => (learner() ? 32 : 36);
+function bestLap() { try { return +localStorage.getItem('mx-best-' + SET.diff) || 0; } catch (e) { return 0; } }
+function lapSetup() { L.prog = 0; L.lastS = P.s; L.f.cps = []; for (let s = 25; s < T.length - 10; s += 25) L.f.cps.push(s); L.f.next = 0; L.f.startS = P.s; }
+function lapTick() {
+  const pg = progress();
+  const cps = L.f.cps;
+  while (L.f.next < cps.length) {
+    const target = (L.f.startS + cps[L.f.next]) % T.length; let ds = P.s - target; if (ds > T.length / 2) ds -= T.length; if (ds < -T.length / 2) ds += T.length;
+    if (ds >= 0 && ds < 15 && Math.abs(P.d) < 9) L.f.next++; else break;
+  }
+  if (pg >= T.length - (L.f.startS - GATE.s0)) {
+    const missed = cps.length - L.f.next;
+    if (missed > 1) { mistake('Cut the track', 'You skipped part of the track, so the lap does not count. Follow the track all the way round.'); lapSetup(); L.f.lapT = 0; return false; }
+    L.f.lap = L.f.lapT; L.f.best = false;
+    if (!bestLap() || L.f.lap < bestLap()) { L.f.best = true; try { localStorage.setItem('mx-best-' + SET.diff, L.f.lap.toFixed(2)); } catch (e) { } }
+    return true;
+  }
+  return false;
+}
+
+function startLesson(id) {
+  const def = LESSONS.find(l => l.id === id) || LESSONS[0];
+  while (lessonG.children.length) lessonG.remove(lessonG.children[0]);
+  Object.assign(L, { id: def.id, def, t: 0, step: 0, done: false, f: {}, stats: {}, prog: 0 });
+  MISTAKES.length = 0; FALLS.length = 0; for (const k in lastM) delete lastM[k]; updPoints();
+  T.gate.set(def.id === 'lap' ? 0 : 1);
+  $('count').hidden = true;
+  def.setup();
+  P.gasK = 0;
+  AUTO.plan = null;
+  $('lessonSel').value = def.id;
+  $('tip').hidden = true; $('doneCard').hidden = true; $('startCard').hidden = true; $('mlistCard').hidden = true;
+  $('goal').hidden = false;
+  $('lapChip').hidden = !(def.id === 'lap' || def.id === 'free');
+  camSnap = true;
+  S.paused = false;
+  try { history.replaceState(null, '', location.pathname + '?lesson=' + (def.n || def.id) + (testMode() ? '&mode=test' : '')); } catch (e) { }
+  if (!testMode()) say(def.name, 2.2);
+}
+function finishLesson() {
+  if (L.done) return;
+  L.done = true;
+  const def = L.def, n = MISTAKES.length, pass = n <= 3;
+  $('doneTitle').textContent = (def.n ? 'Lesson ' + def.n + ': ' : '') + def.name + ' — done!';
+  const res = def.result ? def.result() : '';
+  $('doneSum').innerHTML = `Points: <b>${n ? '−' + n : '0'}</b> · ${n} mistake${n === 1 ? '' : 's'} (${FALLS.length} fall${FALLS.length === 1 ? '' : 's'}) · time ${fmtT(L.t)}` + (res ? '<br>' + res : '') +
+    (testMode() ? `<br><b style="color:${pass ? '#4dff66' : '#ff6b5e'};font-size:18px">${pass ? 'PASS' : 'TRY AGAIN'}</b> (3 mistakes or fewer to pass)` : '');
+  fillList($('doneList'));
+  const i = LESSONS.findIndex(l => l.id === def.id);
+  $('nextBtn').hidden = !(LESSONS[i + 1] && LESSONS[i + 1].n);
+  $('doneCard').hidden = false; $('goal').hidden = true; AUTO.on && (AUTO.done = true);
+  L.result = { pass, mistakes: n, falls: FALLS.length, text: res, time: L.t };
+}
+
+// ==========================================================
+//  AUTOPILOT (for tests: a scripted rider that follows the lesson's line)
+// ==========================================================
+function trackPlan(s0, s1) {
+  const pts = [], sp = [], st = [];
+  for (let s = s0; s <= s1; s += 1) {
+    const f = T.featureAt(s), p = T.sample(s);
+    let d = 0;
+    if (f && f.kind === 'berm') d = -f.turn * 1.2;
+    const rx = -Math.cos(p.h), rz = Math.sin(p.h);
+    pts.push([p.x + rx * d, p.z + rz * d]);
+    let v = 46;
+    if (f) v = f.kind === 'berm' ? 31 : f.kind === 'flat' ? 21 : f.kind === 'whoops' ? 24 : f.kind === 'rollers' ? 30 : f.kind === 'tabletop' ? 31 : f.kind === 'gate' ? 46 : 46;
+    sp.push(v / 3.6);
+    const ahead = [0, 4, 8].map(k => T.featureAt(s + k)).find(q => q && ['whoops', 'rollers', 'tabletop'].includes(q.kind));
+    st.push(!!ahead || (f && ['whoops', 'rollers', 'tabletop'].includes(f.kind)));
+  }
+  for (let i = sp.length - 2; i >= 0; i--) sp[i] = Math.min(sp[i], Math.sqrt(sp[i + 1] * sp[i + 1] + 2 * 3.2 * 1));    // brake in time (3.2 m/s^2)
+  return { pts, sp, st };
+}
+function autoStep() {
+  if (!AUTO.on || !L.def) return;
+  if (L.def.id === 'ride') { if (P.kill !== 'run') toggleKill(); else if (!P.engine) startEngine(); }
+  if (!AUTO.plan) { AUTO.plan = L.def.plan(); AUTO.i = 0; }
+  const pl = AUTO.plan, pts = pl.pts;
+  // nearest point ahead
+  let best = AUTO.i, bd = 1e9;
+  for (let i = AUTO.i; i < Math.min(pts.length, AUTO.i + 40); i++) { const d = (pts[i][0] - P.x) ** 2 + (pts[i][1] - P.z) ** 2; if (d < bd) { bd = d; best = i; } }
+  if (bd > 36) for (let i = 0; i < pts.length; i++) { const d = (pts[i][0] - P.x) ** 2 + (pts[i][1] - P.z) ** 2; if (d < bd - 1e-6 && Math.abs(i - AUTO.i) < 120) { bd = d; best = i; } }
+  AUTO.i = best;
+  const v = P.v, Ld = pl.tight ? 2 + v * 0.3 : 3.5 + v * 0.6;
+  const wrapA = (x) => { x = (x + Math.PI) % (Math.PI * 2); if (x < 0) x += Math.PI * 2; return x - Math.PI; };
+  const hd = (i) => { const i0 = Math.min(pts.length - 2, i); return Math.atan2(pts[i0 + 1][0] - pts[i0][0], pts[i0 + 1][1] - pts[i0][1]); };
+  // predict where the bike will be in TL seconds (the steering and lean take a moment to respond), then steer from there
+  const TL = 0.45, hP = P.h - P.yawRate * TL * 0.8, pX = P.x + Math.sin(P.h - P.yawRate * TL * 0.4) * v * TL, pZ = P.z + Math.cos(P.h - P.yawRate * TL * 0.4) * v * TL;
+  let bp = best, bpd = 1e9;
+  for (let i = best; i < Math.min(pts.length, best + 30); i++) { const d = (pts[i][0] - pX) ** 2 + (pts[i][1] - pZ) ** 2; if (d < bpd) { bpd = d; bp = i; } }
+  const rx = -Math.cos(hP), rz = Math.sin(hP);
+  const e = (pts[bp][0] - pX) * rx + (pts[bp][1] - pZ) * rz;                     // + = the line is to the right
+  const eh = wrapA(hP - hd(bp + 1));                                             // + = the line points to the right of us
+  const ia = bp + Math.round(v * 0.25) + 1, ib = ia + 3;
+  const kff = ib < pts.length - 1 ? wrapA(hd(ia) - hd(ib)) / 3 : 0;              // the line's own curvature ahead (+ = right)
+  const kappa = kff + 2 * e / (Ld * Ld) + 2 * Math.sin(eh) / Ld;
+  const a = smooth(v * 3.6, TUNE.BLEND_LOW, TUNE.BLEND_HIGH);
+  const leanDes = Math.atan(v * v * kappa / G), barMax = Math.min(TUNE.MAX_BAR * DEG, Math.atan(TUNE.LOW_SPEED_G * G * WB / Math.max(0.01, v * v)));
+  const steer = clamp((1 - a) * Math.atan(kappa * WB) / barMax + a * leanDes / maxLean(), -1, 1);
+  AUTO.dbg = [+e.toFixed(2), +eh.toFixed(3), +kff.toFixed(3), +kappa.toFixed(3), +steer.toFixed(2), bp];
+  let vT = pl.sp ? pl.sp[Math.min(pl.sp.length - 1, best + 2)] : pl.speed();
+  if (pl.stopAtEnd) vT = pl.speed();
+  let gas = clamp((vT - v) * 0.9 + 0.12 * (vT > 0.5) + 0.03 * vT, 0, 0.8), front = 0, rear = 0;
+  if (v > vT + 0.8) { const b = clamp((v - vT) * 0.35, 0, 1); front = b * (Math.abs(P.lean) < 10 * DEG ? 0.7 : 0); rear = b; gas = 0; }
+  if (vT < 0.05 && v < 1.2) { front = 0.6; rear = 1; gas = 0; }
+  // jump face: a steady throttle, no braking
+  const f = P.feat;
+  if (f && f.kind === 'tabletop' && P.s < f.s0 + f.up + 1) { gas = clamp(gas, 0.4, 0.8); front = 0; rear = 0; }
+  if (f && f.kind === 'flat') gas = Math.min(gas, 0.6);
+  if (pl.st) { const want = pl.st[Math.min(pl.st.length - 1, best)]; if (want !== P.stand) toggleStand(); }
+  else if (P.stand) toggleStand();
+  AUTO.out = { steer, gas, front, rear };
+}
+
+// ==========================================================
+//  ACTIONS
+// ==========================================================
+const S = { paused: false };
+function toggleKill() { P.kill = P.kill === 'run' ? 'off' : 'run'; if (P.kill === 'off' && P.engine) { P.engine = false; say('Kill switch OFF: engine stopped', 1.6); } else say('Kill switch: ' + (P.kill === 'run' ? 'RUN' : 'OFF'), 1.3); haptic('tap'); }
+function startEngine() {
+  startAudio();
+  if (P.engine) return say('The engine is already running', 1.2);
+  if (P.kill !== 'run') { say('The kill switch is OFF. Flip it to RUN first (K).', 2.2); return; }
+  P.engine = true; say('Engine running', 1.2); sound('start', 1); haptic('tap');
+}
+function toggleStand() { P.stand = !P.stand; if (!AUTO.on) say(P.stand ? 'STANDING on the foot pegs' : 'SITTING', 0.9); haptic('tap'); }
+function toggleView() { SET.cam = SET.cam === 'chase' ? 'rider' : 'chase'; saveSet(); $('sCam').value = SET.cam; camSnap = true; }
+function togglePause() { S.paused = !S.paused; say(S.paused ? 'PAUSED (P)' : 'Go!', S.paused ? 1e9 : 1); }
+function openList() { $('mlistSum').textContent = MISTAKES.length ? `${MISTAKES.length} mistake${MISTAKES.length === 1 ? '' : 's'} so far.` : 'No mistakes so far.'; fillList($('mlistOl')); $('mlistCard').hidden = false; }
+function anyCard() { return !$('startCard').hidden || !$('doneCard').hidden || !$('mlistCard').hidden; }
+function keyAction(c) {
+  if (c === 'KeyE') toggleStand();
+  else if (c === 'KeyK') toggleKill();
+  else if (c === 'Enter') { if (!$('startCard').hidden) $('goBtn').click(); else if (!$('doneCard').hidden) $('againBtn').click(); else startEngine(); }
+  else if (c === 'KeyC') toggleView();
+  else if (c === 'KeyB') setVocab(!VOC.on);
+  else if (c === 'KeyR') { if (!P.fallen) { putBack(); say('Bike picked up', 1.2); } }
+  else if (c === 'KeyP') togglePause();
+  else if (c === 'KeyM') openList();
+  else if (c === 'Escape') { if (!$('mlistCard').hidden) $('mlistCard').hidden = true; else toggleSettings(); }
+}
+addEventListener('keydown', (e) => {
+  if (e.target && (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT')) return;
+  if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault();
+  startAudio();
+  if (!keys.has(e.code)) keyAction(e.code);
+  keys.add(e.code);
+});
+addEventListener('keyup', (e) => keys.delete(e.code));
+addEventListener('blur', () => keys.clear());
+
+// ==========================================================
+//  GAME CONTROLLER (USB or Bluetooth) - the same approach as Sky Ready (flight/sim.js)
+//  Browser Gamepad API (Chrome / Edge / Firefox on computers, Chrome on Android, Safari on iPhone).
+//  Type: auto-detected. Xbox / PlayStation / most others report the 'standard' layout.
+//  Standard: left stick = lean · RT = throttle · LT = front brake · LB or B = rear brake · X = stand / sit
+//   A = start engine (RIDE on the menu) · Y = view · RB = VOCAB · D-pad up = kill switch · D-pad down = pick up
+//   Start = pause · Back = mistakes.   Other (generic joystick): axis 0 = lean, axis 1 forward = throttle,
+//   back = both brakes, button 0 = start, 1 = stand, 2 = view.
+// ==========================================================
+const PAD = { on: false, id: '', kind: '', prev: [], lean: 0, thr: 0, front: 0, rear: 0, active: false };
+const DZ = (v, z = 0.12) => Math.abs(v) < z ? 0 : (v - Math.sign(v) * z) / (1 - z);
+function padKind(gp) { if (SET.pad === 'standard' || SET.pad === 'generic') return SET.pad; return gp.mapping === 'standard' ? 'standard' : 'generic'; }
+function padName(id) { const n = id.replace(/\(.*?\)/g, '').replace(/\s+/g, ' ').trim(); return /xbox|xinput/i.test(id) ? 'Xbox controller' : /054c|dualshock|dualsense|playstation|wireless controller/i.test(id) ? 'PlayStation controller' : (n || 'Game controller'); }
+function getPad() { const ps = navigator.getGamepads ? navigator.getGamepads() : []; for (const g of ps || []) if (g && g.connected) return g; return null; }
+addEventListener('gamepadconnected', (e) => { PAD.on = true; PAD.id = e.gamepad.id; say('Controller connected: ' + padName(e.gamepad.id), 3); });
+addEventListener('gamepaddisconnected', () => { PAD.on = !!getPad(); PAD.active = false; say('Controller disconnected. Keyboard and screen controls are back.', 3); });
+function padPoll() {
+  const gp = getPad(); PAD.on = !!gp; if (!gp) { PAD.active = false; return; }
+  PAD.id = gp.id; const kind = PAD.kind = padKind(gp), ax = gp.axes || [], b = gp.buttons || [];
+  const val = (i) => b[i] ? (typeof b[i] === 'object' ? (b[i].value || (b[i].pressed ? 1 : 0)) : b[i]) : 0;
+  const down = (i) => val(i) > 0.5;
+  const edge = (i, fn) => { if (down(i) && !PAD.prev[i]) fn(); };
+  const card = !$('startCard').hidden || !$('doneCard').hidden;
+  if (kind === 'standard') {
+    PAD.lean = DZ(ax[0] || 0); PAD.thr = val(7); PAD.front = val(6); PAD.rear = Math.max(down(4) ? 1 : 0, down(1) ? 1 : 0);
+    if (card) { edge(0, () => keyAction('Enter')); edge(9, () => keyAction('Enter')); }
+    else {
+      edge(0, () => startEngine()); edge(2, () => toggleStand()); edge(3, () => toggleView()); edge(5, () => setVocab(!VOC.on));
+      edge(12, () => toggleKill()); edge(13, () => keyAction('KeyR')); edge(8, () => openList()); edge(9, () => togglePause());
+    }
+    PAD.active = !!(PAD.lean || PAD.thr > 0.02 || PAD.front > 0.02 || PAD.rear || b.some(x => x && x.pressed));
+  } else {
+    PAD.lean = DZ(ax[0] || 0, 0.08); const y = DZ(ax[1] || 0, 0.1);
+    PAD.thr = y < 0 ? -y : 0; PAD.front = y > 0 ? y * 0.75 : 0; PAD.rear = y > 0 ? y : 0;
+    if (card) edge(0, () => keyAction('Enter'));
+    else { edge(0, () => startEngine()); edge(1, () => toggleStand()); edge(2, () => toggleView()); }
+    PAD.active = true;
+  }
+  PAD.prev = b.map((x, i) => down(i));
+  if (!$('setPanel').hidden) padTestView(gp);
+}
+function padTestView(gp) {
+  const el = $('padTest'); if (!el) return;
+  const ax = (gp.axes || []).map((v, i) => `<span>axis ${i}: <b>${(+v).toFixed(2)}</b></span>`).join(' ');
+  const bt = (gp.buttons || []).map((x, i) => x && x.pressed ? i : null).filter(x => x !== null);
+  el.innerHTML = `<b>${padName(gp.id)}</b> · ${PAD.kind === 'standard' ? 'standard layout (Xbox / PlayStation)' : 'other joystick (generic)'}${gp.mapping === 'standard' ? '' : ' · not a standard layout'}<br>Lean <b>${PAD.lean.toFixed(2)}</b> · throttle <b>${Math.round(PAD.thr * 100)}%</b> · front brake <b>${Math.round(PAD.front * 100)}%</b> · rear brake <b>${Math.round(PAD.rear * 100)}%</b><br>Buttons pressed: <b>${bt.length ? bt.join(', ') : 'none'}</b><br><small>${ax}</small>`;
+}
+
+// ==========================================================
+//  TILT (phones: shared /assets/tilt.js) and VIBRATION (/assets/haptics.js)
+//  Tilt left / right = lean, tilt forward = throttle, tilt back = both brakes.
+// ==========================================================
+const TILT = { ext: null, lib: window.Tilt || null };
+const HAP = window.Haptics || null;
+function readTilt() {
+  if (TILT.ext) return TILT.ext;
+  const Tl = TILT.lib; if (!Tl || !Tl.read) return null;
+  try { const r = Tl.read() || {}; if (!r.on) return null; return { steer: clamp(+r.steer || 0, -1, 1), fwd: clamp(+r.fwd || 0, -1, 1) }; } catch (e) { return null; }
+}
+function tiltOn() { return !!(TILT.lib && TILT.lib.read && TILT.lib.read().on); }
+function updTiltBtn() { const b = $('tiltBtn'); if (!b) return; const on = tiltOn(); b.textContent = on ? 'TILT: ON' : 'TILT: OFF'; b.classList.toggle('on', on); }
+function setupTilt() {
+  const Tl = TILT.lib; if (!Tl) { $('tiltBtn').hidden = true; $('tiltSet').hidden = true; return; }
+  Tl.buildPanel($('tiltBox'), { title: 'TILT TO RIDE', help: 'Tilt left / right = lean. Tilt forward = throttle, tilt back = brakes. The THROTTLE lever and brake buttons still work.' });
+  Tl.mountIndicator(document.body, { id: 'tiltIndMx', label: (o) => (o.fwd > 0.05 ? 'THROTTLE' : o.fwd < -0.08 ? 'BRAKE' : Math.abs(o.steer) > 0.02 ? (o.steer > 0 ? 'LEAN R' : 'LEAN L') : 'UPRIGHT') });
+  Tl.on('enabled', updTiltBtn); Tl.on('disabled', updTiltBtn); Tl.on('settings', updTiltBtn);
+  $('tiltBtn').onclick = (e) => {
+    e.stopPropagation();
+    const open = () => { openSettings(); $('tiltSet').scrollIntoView({ block: 'start' }); };
+    if (!tiltOn()) Tl.enable().then((ok) => { updTiltBtn(); say(ok ? 'Tilt is ON. Hold the phone the way you like and tap CALIBRATE.' : 'Tilt is not available here. Use the LEAN pad.', 4); open(); });
+    else open();
+  };
+  updTiltBtn();
+}
+function setupVibration() {
+  const b = $('vibBtn'); if (!b) return;
+  if (!HAP) { b.hidden = true; return; }
+  const paint = () => { const on = HAP.enabled(); b.textContent = 'VIBRATION: ' + (on ? 'ON' : 'OFF') + (HAP.supported() ? '' : ' (this device can\'t vibrate)'); b.classList.toggle('on', on); };
+  b.onclick = () => { HAP.setEnabled(!HAP.enabled()); if (HAP.enabled()) HAP.play('tap'); paint(); };
+  paint();
+}
+function haptic(name) { try { if (HAP && HAP.enabled()) HAP.play(name); } catch (e) { } }
+let rumbleOn = false;
+function hapticsRumble(on) { if (!HAP || on === rumbleOn) return; rumbleOn = on; try { HAP.rumble(on && HAP.enabled(), 'rumble'); } catch (e) { } }
+
+// ==========================================================
+//  TOUCH CONTROLS (phones / tablets)
+// ==========================================================
+function setupTouch() {
+  const on = SET.touch === 'on' || (SET.touch === 'auto' && matchMedia('(pointer: coarse)').matches);
+  touch.on = on; document.body.classList.toggle('touch', on);
+  const pad = $('leanPad'), knob = $('leanKnob');
+  const moveLean = (e) => { const r = pad.getBoundingClientRect(); const x = clamp((e.clientX - r.left) / r.width * 2 - 1, -1, 1); touch.lean = Math.abs(x) < 0.06 ? 0 : x; knob.style.left = `calc(${50 + x * 40}% - 27px)`; };
+  pad.addEventListener('pointerdown', (e) => { try { pad.setPointerCapture(e.pointerId); } catch (er) { } moveLean(e); startAudio(); });
+  pad.addEventListener('pointermove', (e) => { if (e.buttons || e.pointerType === 'touch') moveLean(e); });
+  const upL = () => { touch.lean = null; knob.style.left = 'calc(50% - 27px)'; };
+  pad.addEventListener('pointerup', upL); pad.addEventListener('pointercancel', upL);
+  const lever = $('thrLever'), tk = $('thrKnob');
+  const moveThr = (e) => { const r = lever.getBoundingClientRect(); touch.thr = clamp(1 - (e.clientY - r.top) / r.height, 0, 1); tk.style.bottom = `calc(${touch.thr * 100}% - ${touch.thr * 26}px)`; };
+  lever.addEventListener('pointerdown', (e) => { try { lever.setPointerCapture(e.pointerId); } catch (er) { } moveThr(e); startAudio(); });
+  lever.addEventListener('pointermove', (e) => { if (e.buttons || e.pointerType === 'touch') moveThr(e); });
+  const upT = () => { touch.thr = 0; tk.style.bottom = '0'; };      // a throttle springs back when you let go
+  lever.addEventListener('pointerup', upT); lever.addEventListener('pointercancel', upT);
+  const hold = (id, k) => { const b = $(id); b.addEventListener('pointerdown', (e) => { try { b.setPointerCapture(e.pointerId); } catch (er) { } touch[k] = true; b.classList.add('held'); startAudio(); }); const up = () => { touch[k] = false; b.classList.remove('held'); }; b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); };
+  hold('fbT', 'fb'); hold('rbT', 'rb');
+  $('standT').onclick = () => toggleStand();
+  $('startT').onclick = () => startEngine();
+  // KILL and RESET: extra buttons made here
+  const kb = document.createElement('button'); kb.id = 'killT'; kb.textContent = 'KILL: RUN'; kb.onclick = () => toggleKill();
+  const rb = document.createElement('button'); rb.id = 'resetT'; rb.textContent = 'PICK UP'; rb.onclick = () => keyAction('KeyR');
+  $('tbtns').append(kb, rb); $('tbtns').style.gridTemplateColumns = 'repeat(3, ' + (innerHeight < 520 ? 62 : 70) + 'px)';
+}
+
+// ==========================================================
+//  VOCAB: labels on the bike's parts and the track (like Sky Ready's VOCAB). B or the VOCAB button.
+// ==========================================================
+const VOC = { on: false, els: new Map() };
+const BIKE_WORDS = {
+  throttle: ['THROTTLE', 'right grip: twist to go'], frontBrake: ['FRONT BRAKE', 'right-hand lever'], clutch: ['CLUTCH', 'left lever (this sim shifts for you)'],
+  rearBrake: ['REAR BRAKE', 'right foot pedal'], pegs: ['FOOT PEGS', 'stand on these over bumps'], bars: ['HANDLEBARS', 'steer and counter-steer'],
+  kill: ['KILL SWITCH', 'red button: stops the engine'], tyres: ['KNOBBY TYRES', 'knobs dig into the dirt'], plate: ['NUMBER PLATE', 'no lights or mirrors on a dirt bike'],
+};
+function setVocab(on) {
+  VOC.on = on; $('vocab').hidden = !on; document.body.classList.toggle('vocabOn', on); $('vocabBtn').classList.toggle('on', on); $('vocabBtn').textContent = on ? 'VOCAB: ON' : 'VOCAB';
+  camSnap = true;
+  if (!on) return;
+  say('VOCAB: the bike\'s parts and the track words. Press VOCAB (B) again to hide them.', 2.5);
+}
+const V3 = new THREE.Vector3();
+function project(v) { V3.copy(v).project(camera); return { x: (V3.x + 1) / 2 * innerWidth, y: (1 - V3.y) / 2 * innerHeight, ok: V3.z < 1 && V3.z > -1 }; }
+function vocabFrame() {
+  if (!VOC.on) return;
+  const svg = $('vocabSvg'); let lines = '';
+  const used = new Set();
+  const el = (key, html, cls) => { let e = VOC.els.get(key); if (!e) { e = document.createElement('div'); e.className = 'lab ' + (cls || ''); e.innerHTML = html; $('vocab').appendChild(e); VOC.els.set(key, e); } used.add(key); return e; };
+  // bike parts: labels pushed out from the bike's centre on screen, then spread so they don't overlap
+  const c = project(BIKE.root.localToWorld(new THREE.Vector3(0, 0.9, 0)));
+  // two columns (left and right of the bike), each sorted top to bottom, so no label hides another
+  const items = [];
+  for (const k of Object.keys(BIKE_WORDS)) {
+    const a = BIKE.anchors[k]; if (!a) continue;
+    const p = project(a.getWorldPosition(new THREE.Vector3())); if (!p.ok) continue;
+    const w = BIKE_WORDS[k];
+    items.push({ k, p, html: '<b>' + w[0] + '</b> <small>' + w[1] + '</small>', wd: (w[0].length * 8.2 + w[1].length * 6.1) + 18 });
+  }
+  const byX = items.slice().sort((A, B) => A.p.x - B.p.x); byX.forEach((it, i) => { it.left = i < Math.floor(byX.length / 2); });
+  const small = innerHeight < 520, top = small ? 56 : 90, bot = innerHeight - (small ? 110 : 165);
+  for (const side of [true, false]) {
+    const col = items.filter(it => it.left === side).sort((A, B) => A.p.y - B.p.y);
+    if (!col.length) continue;
+    const gap = Math.min(34, (bot - top) / col.length);
+    const y0 = clamp(col.reduce((t, it) => t + it.p.y, 0) / col.length - gap * (col.length - 1) / 2, top, Math.max(top, bot - gap * (col.length - 1)));
+    const colX = side ? Math.min(c.x - 190, innerWidth * 0.3) : Math.max(c.x + 190, innerWidth * 0.7), edge = small && touch.on ? 92 : 6;
+    col.forEach((it, i) => {
+      it.ly = y0 + i * gap;
+      it.lx = side ? clamp(colX - it.wd / 2, it.wd / 2 + 6, innerWidth - it.wd / 2 - edge) : clamp(colX + it.wd / 2, it.wd / 2 + 6, innerWidth - it.wd / 2 - edge);
+      const e = el('b:' + it.k, it.html); e.style.left = it.lx + 'px'; e.style.top = it.ly + 'px';
+      const ex = side ? it.lx + it.wd / 2 : it.lx - it.wd / 2;
+      lines += `<line x1="${it.p.x}" y1="${it.p.y}" x2="${ex}" y2="${it.ly}" stroke="#ffd84a" stroke-width="2"/><circle cx="${it.p.x}" cy="${it.p.y}" r="4" fill="#ffd84a" stroke="#000" stroke-width="1"/>`;
+    });
+  }
+  // track words (berm, whoops, tabletop, rollers, flat turn, gate, hay bales) when they are in front and not too far
+  const cam = camera.position, placed = [];
+  const tl = T.labels.map(lb => ({ lb, wp: new THREE.Vector3(lb.x, lb.y, lb.z) })).map(o => Object.assign(o, { dist: o.wp.distanceTo(cam) })).sort((a, b) => a.dist - b.dist);
+  for (const { lb, wp, dist } of tl) {
+    if (dist > 85) continue;
+    const p = project(wp); if (!p.ok || p.x < -50 || p.x > innerWidth + 50 || p.y < 60 || p.y > innerHeight - 60) continue;
+    if (placed.some(q => Math.abs(q.x - p.x) < 200 && Math.abs(q.y - p.y) < 50)) continue;      // the nearer word wins when two would overlap
+    placed.push(p);
+    const e = el('t:' + lb.name, lb.text.replace(/^([A-Z ]+):/, '<b>$1:</b>'), 'trk');
+    const ly = p.y - 46;
+    e.style.left = p.x + 'px'; e.style.top = ly + 'px';
+    lines += `<line x1="${p.x}" y1="${p.y}" x2="${p.x}" y2="${ly}" stroke="#a78bfa" stroke-width="2"/><circle cx="${p.x}" cy="${p.y}" r="4" fill="#a78bfa" stroke="#000"/>`;
+  }
+  for (const [k, e] of VOC.els) e.style.display = used.has(k) ? '' : 'none';
+  svg.innerHTML = lines;
+}
+
+// ==========================================================
+//  SOUND (Web Audio; starts after the first key or tap). Hush-on-hide fix from Sky Ready / Road Ready:
+//  Rory: the sound kept playing after he closed the simulator. Silence it whenever the page is hidden,
+//  left or a link is clicked; close it when the page goes away.
+// ==========================================================
+const AU = { ctx: null };
+function startAudio() {
+  if (AU.ctx && AU.ctx.state === 'suspended') audioResume();
+  if (AU.ctx || SET.sound !== 'on' || document.hidden) return;
+  try {
+    const c = new (window.AudioContext || window.webkitAudioContext)(); AU.ctx = c;
+    const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 900; AU.lp = lp;
+    AU.eng = c.createGain(); AU.eng.gain.value = 0; lp.connect(AU.eng); AU.eng.connect(c.destination);
+    AU.o1 = c.createOscillator(); AU.o1.type = 'sawtooth'; AU.o2 = c.createOscillator(); AU.o2.type = 'square';
+    AU.o1.connect(lp); const g2 = c.createGain(); g2.gain.value = 0.45; AU.o2.connect(g2); g2.connect(lp); AU.o1.start(); AU.o2.start();
+    const len = c.sampleRate * 1, buf = c.createBuffer(1, len, c.sampleRate), d = buf.getChannelData(0); for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1; AU.noise = buf;
+  } catch (e) { AU.ctx = null; }
+}
+function audioStop(close) {
+  const c = AU.ctx; if (!c) return;
+  try { AU.eng.gain.value = 0; } catch (e) { }
+  if (close) { try { AU.o1.stop(); AU.o2.stop(); } catch (e) { } try { c.close(); } catch (e) { } AU.ctx = null; AU.closed = true; }
+  else if (c.state === 'running') c.suspend().catch(() => { });
+}
+function audioResume() { if (AU.ctx && !document.hidden && AU.ctx.state === 'suspended') AU.ctx.resume().catch(() => { }); }
+document.addEventListener('visibilitychange', () => { if (document.hidden) audioStop(false); else audioResume(); });
+addEventListener('pagehide', () => audioStop(true));
+addEventListener('beforeunload', () => audioStop(true));
+addEventListener('pageshow', (e) => { if (e.persisted) AU.closed = false; });
+document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('a'); if (a) audioStop(false); }, true);
+function audioTick() {
+  const c = AU.ctx; if (!c || c.state !== 'running') return;
+  const on = P.engine && !S.paused && !anyCard() && SET.sound === 'on';
+  const kmh = P.v * 3.6, bands = [0, 16, 30, 44, 58, 90];
+  let g = 1; while (g < 5 && kmh > bands[g]) g++;
+  const frac = clamp((kmh - bands[g - 1]) / (bands[g] - bands[g - 1]), 0, 1);
+  let rpm = kmh < 3 ? 1700 + P.gas * 7000 : 3200 + frac * 8000;
+  if (P.air) rpm = 3500 + P.gas * 9000;
+  AU.rpm = (AU.rpm || 1700) + (rpm - (AU.rpm || 1700)) * 0.15;
+  const f = AU.rpm / 60, t = c.currentTime;
+  AU.o1.frequency.setTargetAtTime(f * 0.5, t, 0.03); AU.o2.frequency.setTargetAtTime(f * 0.25, t, 0.03);
+  AU.lp.frequency.setTargetAtTime(500 + P.gas * 1400, t, 0.05);
+  AU.eng.gain.setTargetAtTime(on ? 0.05 + P.gas * 0.07 : 0, t, 0.05);
+}
+function sound(kind, amt = 1) {
+  const c = AU.ctx; if (!c || c.state !== 'running' || SET.sound !== 'on') return;
+  const t = c.currentTime;
+  if (kind === 'thud' || kind === 'crash') {
+    const src = c.createBufferSource(); src.buffer = AU.noise; const f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = kind === 'crash' ? 900 : 220;
+    const g = c.createGain(); g.gain.setValueAtTime(0.35 * amt, t); g.gain.exponentialRampToValueAtTime(0.001, t + (kind === 'crash' ? 0.9 : 0.25));
+    src.connect(f); f.connect(g); g.connect(c.destination); src.start(t); src.stop(t + 1);
+  } else if (kind === 'start' || kind === 'gate') {
+    const o = c.createOscillator(); o.type = kind === 'gate' ? 'square' : 'sawtooth'; o.frequency.setValueAtTime(kind === 'gate' ? 220 : 40, t); o.frequency.linearRampToValueAtTime(kind === 'gate' ? 110 : 90, t + 0.35);
+    const g = c.createGain(); g.gain.setValueAtTime(0.12, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.4); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 0.45);
+  }
+}
+function beep() {
+  const c = AU.ctx; if (!c || c.state !== 'running' || SET.sound !== 'on') return;
+  const o = c.createOscillator(), g = c.createGain(), t = c.currentTime; o.frequency.value = 520; g.gain.setValueAtTime(0.08, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.25); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 0.3);
+}
+
+// ==========================================================
+//  HUD: lean gauge (with the grip limit for the surface and bank under you), speed, body, engine
+// ==========================================================
+const lcv = $('leanCv'), lg = lcv.getContext('2d');
+function drawGauge() {
+  const W = 500, H = 280, cx = 250, cy = 250, R = 205;
+  lg.clearRect(0, 0, W, H);
+  lg.fillStyle = 'rgba(14,18,24,.82)'; lg.beginPath(); lg.arc(cx, cy, R + 30, Math.PI, 0); lg.lineTo(cx + R + 30, cy + 26); lg.lineTo(cx - R - 30, cy + 26); lg.closePath(); lg.fill();
+  const MAXG = 60 * DEG, ang = (th) => -Math.PI / 2 + th * (Math.PI / 2) / MAXG;     // 0 = straight up, +-60 deg at the sides
+  const lim = Math.atan(P.mu || 0.8);
+  const limR = lim + (P.bank || 0), limL = lim - (P.bank || 0);
+  const arc = (a0, a1, col, w = 26, r = R) => { lg.strokeStyle = col; lg.lineWidth = w; lg.beginPath(); lg.arc(cx, cy, r, ang(a0), ang(a1)); lg.stroke(); };
+  const warnF = Math.atan(TUNE.WARN_AT * (P.mu || 0.8));
+  // right side (positive) and left side (negative)
+  arc(0, Math.min(MAXG, warnF + (P.bank || 0)), '#22c55e'); arc(Math.min(MAXG, warnF + (P.bank || 0)), Math.min(MAXG, limR), '#facc15'); if (limR < MAXG) arc(limR, MAXG, '#ef4444');
+  arc(-Math.min(MAXG, warnF - (P.bank || 0)), 0, '#22c55e'); arc(-Math.min(MAXG, limL), -Math.min(MAXG, warnF - (P.bank || 0)), '#facc15'); if (limL < MAXG) arc(-MAXG, -limL, '#ef4444');
+  if (L.id === 'circle') { arc(15 * DEG, 25 * DEG, '#60a5fa', 10, R - 26); arc(-25 * DEG, -15 * DEG, '#60a5fa', 10, R - 26); }
+  // ticks
+  lg.strokeStyle = '#fff'; lg.lineWidth = 3; lg.fillStyle = '#dfe6ef'; lg.font = '700 20px system-ui'; lg.textAlign = 'center'; lg.textBaseline = 'middle';
+  for (let d = -60; d <= 60; d += 15) { const a = ang(d * DEG); lg.beginPath(); lg.moveTo(cx + Math.cos(a) * (R + 14), cy + Math.sin(a) * (R + 14)); lg.lineTo(cx + Math.cos(a) * (R - 14), cy + Math.sin(a) * (R - 14)); lg.stroke(); if (d % 30 === 0) lg.fillText(Math.abs(d) + '°', cx + Math.cos(a) * (R - 40), cy + Math.sin(a) * (R - 40)); }
+  // the bike (needle): a little bike from behind, leaning
+  const th = clamp(P.lean || 0, -MAXG * 1.4, MAXG * 1.4);
+  lg.save(); lg.translate(cx, cy); lg.rotate(th);
+  lg.strokeStyle = '#fff'; lg.lineWidth = 8; lg.lineCap = 'round'; lg.beginPath(); lg.moveTo(0, 0); lg.lineTo(0, -R + 20); lg.stroke();
+  lg.fillStyle = '#1b1b1d'; lg.fillRect(-11, -78, 22, 78);                   // tyre
+  lg.fillStyle = '#f4f4f2'; lg.fillRect(-30, -120, 60, 30);                  // fender / bike
+  lg.fillStyle = '#6d28d9'; lg.fillRect(-22, -150, 44, 30);                  // rider
+  lg.fillStyle = '#f4f4f2'; lg.beginPath(); lg.arc(0, -168, 16, 0, Math.PI * 2); lg.fill();   // helmet
+  lg.strokeStyle = '#ccc'; lg.lineWidth = 6; lg.beginPath(); lg.moveTo(-48, -112); lg.lineTo(48, -112); lg.stroke();   // bars
+  lg.restore();
+  lg.fillStyle = '#fff'; lg.font = '900 34px system-ui'; lg.textAlign = 'center';
+  const deg = Math.round(Math.abs(P.lean || 0) / DEG);
+  lg.fillStyle = 'rgba(14,18,24,.9)'; lg.fillRect(cx - 95, cy - 18, 190, 40); lg.fillStyle = '#fff';
+  lg.fillText('LEAN ' + deg + '°' + (deg ? (P.lean > 0 ? ' R' : ' L') : ''), cx, cy + 4);
+  lg.font = '700 18px system-ui'; lg.fillStyle = '#c4b5fd';
+  const limHere = (P.lean || 0) >= 0 ? limR : limL;
+  lg.fillText((P.surf === 'berm' ? 'BERM: bank ' + Math.round(Math.abs(P.bank || 0) / DEG) + '° · ' : '') + 'grip limit ' + Math.round(limHere / DEG) + '°', cx, cy - 34);
+}
+function hud(dt) {
+  drawGauge();
+  $('spdN').textContent = Math.round(P.v * 3.6);
+  const b = $('body'); b.textContent = P.stand ? 'STANDING' : 'SITTING'; b.classList.toggle('stand', P.stand);
+  const e = $('eng'); e.textContent = P.engine ? 'ENGINE ON' : P.kill === 'off' ? 'KILL: OFF' : 'ENGINE OFF'; e.classList.toggle('off', !P.engine);
+  $('thrBar').firstChild.style.height = Math.round(P.gas * 100) + '%'; $('fbBar').firstChild.style.height = Math.round(P.front * 100) + '%'; $('rbBar').firstChild.style.height = Math.round(P.rear * 100) + '%';
+  const cs = $('cs'); cs.classList.toggle('on', !!P.counter); if (P.counter) cs.textContent = 'COUNTER-STEER: push the ' + (P.counter < 0 ? 'RIGHT' : 'LEFT') + ' grip to lean ' + (P.counter < 0 ? 'right' : 'left');
+  const w = $('warn'); w.textContent = P.warn || ''; w.classList.toggle('on', !!P.warn && !P.fallen);
+  if (L.def && !L.done) $('goal').innerHTML = L.def.goal();
+  if (L.id === 'lap' || L.id === 'free') $('lapChip').textContent = 'Lap ' + fmtT(L.f.lapT || 0);
+  const st = $('standT'); if (st) { st.classList.toggle('on', P.stand); st.textContent = P.stand ? 'SIT DOWN' : 'STAND UP'; }
+  const kt = $('killT'); if (kt) kt.textContent = 'KILL: ' + (P.kill === 'run' ? 'RUN' : 'OFF');
+  if (tipT > 0) { tipT -= dt; if (tipT <= 0) $('tip').hidden = true; }
+  if (msgT > 0) { msgT -= dt; if (msgT <= 0) $('msg').hidden = true; }
+}
+
+// ==========================================================
+//  CAMERA
+// ==========================================================
+let camSnap = true;
+const camPos = new THREE.Vector3(), camLook = new THREE.Vector3();
+let camH = 0;
+function cameraFrame(dt) {
+  const fx = Math.sin(P.h), fz = Math.cos(P.h);
+  const k = camSnap ? 1 : 1 - Math.exp(-dt / 0.25);
+  let dh = P.h - camH; dh = ((dh + Math.PI * 3) % (Math.PI * 2)) - Math.PI; camH += dh * (camSnap ? 1 : 1 - Math.exp(-dt / 0.35));
+  const cx = Math.sin(camH), cz = Math.cos(camH);
+  if (VOC.on) {
+    // a close three-quarter view from the right-front, so the labels have room
+    const rx = -Math.cos(P.h), rz = Math.sin(P.h);
+    const tp = new THREE.Vector3(P.x + rx * 2.3 + fx * 1.9, P.y + 1.55, P.z + rz * 2.3 + fz * 1.9);
+    camPos.lerp(tp, camSnap ? 1 : 1 - Math.exp(-dt / 0.2)); camera.position.copy(camPos);
+    camLook.set(P.x + fx * 0.1, P.y + 0.85, P.z + fz * 0.1); camera.up.set(0, 1, 0); camera.lookAt(camLook);
+  } else if (SET.cam === 'rider') {
+    BIKE.root.updateMatrixWorld(true);
+    const eye = BIKE.roll.localToWorld(new THREE.Vector3(0, P.stand ? 1.95 : 1.72, P.stand ? -0.12 : -0.32));
+    const look = BIKE.pitch.localToWorld(new THREE.Vector3(0, -0.9, 9));
+    const up = BIKE.roll.localToWorld(new THREE.Vector3(0, 1, 0)).sub(BIKE.roll.localToWorld(new THREE.Vector3(0, 0, 0)));
+    camera.position.copy(eye); camera.up.set(0, 1, 0).lerp(up, 0.5).normalize(); camera.lookAt(look);
+  } else {
+    const back = 5.4, up = 2.2;
+    const gy = Math.max(P.y, T.heightAt(P.x - cx * back, P.z - cz * back));
+    const tp = new THREE.Vector3(P.x - cx * back, gy + up, P.z - cz * back);
+    camPos.lerp(tp, k); camera.position.copy(camPos);
+    camLook.set(P.x + cx * 3, P.y + 0.9, P.z + cz * 3);
+    camera.up.set(0, 1, 0); camera.lookAt(camLook);
+  }
+  if (P.bounce > 0.2 && !VOC.on) { camera.position.y += (Math.random() - 0.5) * P.bounce * 0.06; }
+  camSnap = false;
+}
+function bikeFrame(dt) {
+  BIKE.set({ x: P.x, y: P.y, z: P.z, h: P.h, pitch: P.pitch, lean: P.lean + (P.fallen ? 0 : 0), bar: clamp(P.bar, -0.6, 0.6), v: P.v, dt, stand: P.stand && !P.fallen, riderLean: P.stand ? -P.lean * 0.15 : 0, showRider: !(SET.cam === 'rider' && !VOC.on) });
+  const gH = T.heightAt(P.x, P.z);
+  shadowG.position.set(P.x, gH + 0.03, P.z); shadowG.rotation.y = P.h;
+  const hgt = Math.max(0, P.y - gH); shadow.material.opacity = clamp(0.38 - hgt * 0.08, 0.1, 0.38); shadow.scale.set(0.9 + hgt * 0.1, 2.2 + hgt * 0.1, 1);
+}
+
+// ==========================================================
+//  THE LOOP
+// ==========================================================
+const FIX = 1 / 120;
+function simStep(dt) {
+  simT += dt;
+  if (L.done) { const inp = readInputs(dt); physStep(dt, inp); return; }
+  L.t += dt;
+  autoStep();
+  const inp = readInputs(dt);
+  physStep(dt, inp);
+  if (L.def && !P.fallen) { if (L.def.tick(dt)) finishLesson(); }
+}
+let last = performance.now(), accT = 0;
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  padPoll();
+  if (!S.paused && !anyCard()) { accT += dt; while (accT >= FIX) { simStep(FIX); accT -= FIX; } } else accT = 0;
+  bikeFrame(dt); cameraFrame(dt); hud(dt); audioTick();
+  renderer.render(scene, camera);
+  vocabFrame();
+  requestAnimationFrame(frame);
+}
+
+// ==========================================================
+//  MENUS, SETTINGS
+// ==========================================================
+function openSettings() { $('setPanel').hidden = false; }
+function toggleSettings() { $('setPanel').hidden = !$('setPanel').hidden; }
+function setupMenus() {
+  const sel = $('lessonSel');
+  for (const l of LESSONS) { const o = document.createElement('option'); o.value = l.id; o.textContent = (l.n ? l.n + '. ' : '') + l.name; sel.appendChild(o); }
+  sel.onchange = () => { pick = sel.value; startLesson(sel.value); sel.blur(); };
+  let pick = LESSONS[0].id;
+  const btns = $('lessonBtns');
+  const paintPick = () => { for (const b of btns.children) b.classList.toggle('on', b.dataset.id === pick); const l = LESSONS.find(q => q.id === pick); $('lessonInfo').innerHTML = '<b>' + (l.n ? 'Lesson ' + l.n + ': ' : '') + l.name + '.</b> ' + l.info; };
+  for (const l of LESSONS) {
+    const b = document.createElement('button'); b.dataset.id = l.id; b.innerHTML = (l.n ? l.n + '. ' : '') + l.name + '<small>' + l.short + '</small>';
+    b.onclick = () => { pick = l.id; paintPick(); }; btns.appendChild(b);
+  }
+  const paintMode = () => { $('mPractice').classList.toggle('on', !testMode()); $('mTest').classList.toggle('on', testMode()); $('dLearner').classList.toggle('on', learner()); $('dRider').classList.toggle('on', !learner()); $('sMode').value = SET.mode; $('sDiff').value = SET.diff; };
+  $('mPractice').onclick = () => { SET.mode = 'practice'; saveSet(); paintMode(); };
+  $('mTest').onclick = () => { SET.mode = 'test'; saveSet(); paintMode(); };
+  $('dLearner').onclick = () => { SET.diff = 'learner'; saveSet(); paintMode(); };
+  $('dRider').onclick = () => { SET.diff = 'rider'; saveSet(); paintMode(); };
+  $('goBtn').onclick = () => { startAudio(); startLesson(pick); };
+  $('againBtn').onclick = () => startLesson(L.id);
+  $('nextBtn').onclick = () => { const i = LESSONS.findIndex(l => l.id === L.id); startLesson(LESSONS[i + 1].id); };
+  $('freeBtn').onclick = () => startLesson('free');
+  $('menuBtn').onclick = () => { pick = L.id || pick; paintPick(); $('doneCard').hidden = true; $('startCard').hidden = false; };
+  $('mlistClose').onclick = () => { $('mlistCard').hidden = true; };
+  $('mlistRestart').onclick = () => startLesson(L.id);
+  $('resetBtn').onclick = () => startLesson(L.id || pick);
+  $('mistBtn').onclick = () => openList();
+  $('setBtn').onclick = () => toggleSettings();
+  $('viewBtn').onclick = () => toggleView();
+  $('vocabBtn').onclick = () => setVocab(!VOC.on);
+  const bindSel = (id, key, after) => { const e = $(id); e.value = SET[key]; e.onchange = () => { SET[key] = e.value; saveSet(); paintMode(); if (after) after(); e.blur(); }; };
+  bindSel('sDiff', 'diff'); bindSel('sMode', 'mode'); bindSel('sCam', 'cam', () => { camSnap = true; }); bindSel('sSound', 'sound', () => { if (SET.sound !== 'on') audioStop(false); else startAudio(); });
+  bindSel('sTouch', 'touch', () => setupTouchClass()); bindSel('sPad', 'pad');
+  paintMode();
+  const ql = Q.get('lesson');
+  const want = ql && (LESSONS.find(l => String(l.n) === ql || l.id === ql));
+  if (want) pick = want.id;
+  paintPick();
+  return { want };
+}
+function setupTouchClass() { const on = SET.touch === 'on' || (SET.touch === 'auto' && matchMedia('(pointer: coarse)').matches); touch.on = on; document.body.classList.toggle('touch', on); }
+
+// ---------- start ----------
+resetBike(PAD_LANE.x0, PAD_LANE.z, 90 * DEG, { engine: false, kill: 'off' });
+L.def = LESSONS[0]; L.id = 'ride'; L.def.setup();
+const boot = setupMenus();
+setupTouch(); setupTilt(); setupVibration();
+if (boot.want && Q.get('go') === '1') startLesson(boot.want.id);
+requestAnimationFrame(frame);
+
+// ==========================================================
+//  TEST HOOK: window.MX
+// ==========================================================
+window.MX = {
+  version: 'mx-1', TUNE, P, T, L, LESSONS: LESSONS.map(l => l.id),
+  start(id, opt = {}) { if (opt.mode) SET.mode = opt.mode; if (opt.diff) SET.diff = opt.diff; startLesson(id); return this.state(); },
+  auto(on = true) { AUTO.on = on; AUTO.plan = null; AUTO.out = null; return on; },
+  script(o) { if (o === null) { SCRIPT.on = false; return; } Object.assign(SCRIPT, { steer: 0, gas: 0, front: 0, rear: 0 }, o, { on: true }); },
+  advance(sec, opts = {}) {
+    const n = Math.round(sec / FIX);
+    for (let i = 0; i < n; i++) { if (S.paused) break; simStep(FIX); if (opts.untilDone && L.done) break; if (opts.until && opts.until()) break; }
+    camSnap = true; bikeFrame(0); cameraFrame(0.016); hud(0); renderer.render(scene, camera); vocabFrame();
+    return this.state();
+  },
+  render() { bikeFrame(0); cameraFrame(0.016); hud(0); renderer.render(scene, camera); vocabFrame(); },
+  state() {
+    return { lesson: L.id, t: +L.t.toFixed(2), done: L.done, result: L.result || null, mistakes: MISTAKES.map(m => m.title), falls: FALLS.map(f => f.title),
+      x: +P.x.toFixed(2), z: +P.z.toFixed(2), y: +P.y.toFixed(2), kmh: +(P.v * 3.6).toFixed(1), lean: +(P.lean / DEG).toFixed(1), s: +P.s.toFixed(1), d: +P.d.toFixed(2),
+      air: P.air, stand: P.stand, engine: P.engine, kill: P.kill, fallen: !!P.fallen, surf: P.surf, warn: P.warn, vocab: VOC.on, pad: PAD.on ? { kind: PAD.kind, lean: PAD.lean, thr: PAD.thr } : null };
+  },
+  press(code) { if (!keys.has(code)) keyAction(code); keys.add(code); },
+  release(code) { keys.delete(code); },
+  vocab(on) { setVocab(on); return VOC.on; },
+  labels() { return [...VOC.els.entries()].filter(([, e]) => e.style.display !== 'none').map(([k]) => k); },
+  fall(why) { fall('Test', why || 'forced by the test hook'); },
+  tilt(o) { TILT.ext = o; },
+  pad: PAD, padPoll, AUTO,
+};
