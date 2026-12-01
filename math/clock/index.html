@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<!-- V1: analog clock with geared hands, Grade 2 up -->
+<!-- MATH LAB - CLOCK - V1 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<title>Math Lab — Clock</title>
+<link rel="stylesheet" href="../common/math.css?v=1">
+</head>
+<body class="test">
+<div class="top">
+  <h1><a href="../" style="color:inherit;text-decoration:none">Math Lab</a></h1>
+  <select id="toolNav" class="toolnav" aria-label="Math tool"><option>Clock</option></select>
+  <select id="objectSel" aria-label="Question"></select>
+  <span class="chip" id="gradeChip">Level 1</span>
+  <span class="spacer"></span>
+  <span class="chip" id="scoreChip">Score 0 / 10</span>
+</div>
+<main>
+  <div class="stagewrap">
+    <svg id="stage" role="img" aria-label="An analog clock with an hour hand and a minute hand. Drag the hands to change the time." xmlns="http://www.w3.org/2000/svg"></svg>
+  </div>
+  <details class="card help" style="margin-top:2px">
+    <summary>How to use the clock</summary>
+    <ol style="margin:6px 0 0;padding-left:20px;line-height:1.6">
+        <li><b>Two hands:</b> the <b>short hand</b> (red) shows the <b>hour</b>. The <b>long hand</b> (blue) shows the <b>minutes</b>.</li>
+        <li><b>The hour:</b> look at the number the short hand has just passed. If it is between 4 and 5, it is still 4 o'clock-something.</li>
+        <li><b>The minutes:</b> each number on the clock is 5 minutes. Count by 5s from the 12: 1 is 5, 2 is 10, 3 is 15 … The small lines between are 1 minute each.</li>
+        <li><b>Writing the time:</b> hour, then a colon, then two digits for the minutes: <b>4:05</b>, <b>10:30</b>. You can type 4.05 or 405 too.</li>
+        <li><b>Turning the hands:</b> drag near the edge to turn the minute hand, or near the middle to turn the hour hand. The hands are geared like a real clock, so the hour hand moves along slowly as the minutes go round.</li>
+        <li><b>24-hour time:</b> after 12 noon, add 12 to the hour (3:15 in the afternoon is 15:15). Just after midnight the hour is 00 (12:20 at night is 00:20).</li>
+        <li><b>Test mode:</b> 10 questions. Type the time and press <b>Enter</b>; Enter again for the next one. Set-the-clock questions: turn the hands, then Check. 2 tries: 1 point first try, ½ point second try. <b>Hint</b> shows how to work it out, but that question scores 0.</li>
+        <li><b>Teach mode:</b> drag the hands, add 1 minute, 5 minutes or 1 hour at a time, and show or hide the digital time and the minute numbers. Next step walks through reading the clock.</li>
+        <li><b>Levels:</b> 1 · o'clock. 2 · half past. 3 · quarter past and quarter to. 4 · five minutes. 5 · to the minute. 6 · set the clock. 7 · elapsed time. 8 · 24-hour time. Score 8 or more with no hints to move up.</li>
+    </ol>
+  </details>
+</main>
+<footer>V1 · Clock: read an analog clock from o'clock to the minute, set the hands, elapsed time and 24-hour time. The hands are geared like a real clock. Nothing is sent anywhere.</footer>
+<script src="../common/session.js?v=2"></script>
+<script src="../../measurement/common/qtabs.js?v=1"></script>
+<script src="../common/mathlab.js?v=2"></script>
+<script src="tool.js?v=1"></script>
+<script src="../common/menu.js?v=1"></script>
+<script src="/assets/newversion.js" defer></script>
+<script src="/assets/nav.js?v=2" defer></script>
+<script src="/assets/calc.js?v=4" defer></script>
+</body>
+</html>
