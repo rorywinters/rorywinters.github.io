@@ -141,6 +141,9 @@ You make one small clump of 5 blades. Unreal copies it thousands of times, so ke
 > If a transform does nothing, nothing is selected. Choose **Select → All** again before trying it.
 5. Use **Mesh → Transform → Rotate**, **Scale** and **Move** with the values from the table, one at a time, pressing the axis letter, typing the number and pressing **Enter**. The plane stands up as a thin strip with its bottom edge on the ground. **Hot shots: R X 90 · S X 0.02 · S Z 0.18 · G Z 0.18** (press Enter after each)
 6. Choose **Edge → Loop Cut and Slide** and hover over a long side so the cut runs across the blade. Click, right-click, and set **Number of Cuts** to **3** in the operator panel. **Hot shots: Ctrl+R**
+
+@figure blade-loop-cuts.png The blade standing up on the ground, with 3 loop cuts (yellow lines) across it.
+
 7. Click **Edge Select** in the header and click the top edge. Choose **Mesh → Merge → At Center**. The top becomes a point. **Hot shots: 2, then M → At Center**
 8. Click **Vertex Select**, click the tip, choose **Mesh → Transform → Move**, press **Y**, type **0.1** and press Enter. The tip bends. **Hot shots: 1, click the tip, G Y 0.1**
 9. Select the 2 vertices just below the tip and move them **Y 0.04** the same way. The blade curves gently. **Hot shots: G Y 0.04**
