@@ -1,6 +1,7 @@
 ---
 title: Godot 2D 2: Move with the Arrow Keys
 program: Godot
+status: approved
 blurb: Your first GDScript. Attach a script to the logo and make it move around the screen with the arrow keys, using _process, Input.get_vector and a speed variable. About 25 minutes.
 ---
 You write your first **GDScript**, Godot's own coding language. Your logo from Lesson 1 slides around the screen with the arrow keys. These steps are for Godot 4.6.
