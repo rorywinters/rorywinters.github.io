@@ -23,7 +23,8 @@
   if (window.__siteNav) return; window.__siteNav = true;
   const path = location.pathname.replace(/index\.html$/, '');
   if (/\/driving\/road-ready(-multi)?\/$/.test(path)) return;
-  const HOME = path === '/';          // home page: no Home / Back, but its cards still get the Classroom link button
+  const HOME = path === '/' || path === '/wis/';   // home pages (Sisler and WIS): no Home / Back, but cards still get the Classroom link button
+  let HOMEURL = '/'; try { HOMEURL = sessionStorage.getItem('siteHome') || '/'; } catch (x) { }   // opened from the WIS page: Home goes back there
   const css = document.createElement('style');
   css.textContent = `
 .siteNav{display:inline-flex;gap:6px;align-items:center;margin-right:10px;vertical-align:middle}
@@ -43,7 +44,7 @@
   const up = () => { const p = path.replace(/[^/]+\/$/, ''); return p || '/'; };
   function make() {
     const n = document.createElement('span'); n.className = 'siteNav'; n.setAttribute('role', 'navigation'); n.setAttribute('aria-label', 'Site');
-    n.innerHTML = '<a href="/" title="Home page">⌂ Home</a><a href="' + up() + '" title="Back">← Back</a>';
+    n.innerHTML = '<a href="' + HOMEURL + '" title="Home page">⌂ Home</a><a href="' + up() + '" title="Back">← Back</a>';
     n.lastChild.addEventListener('click', (e) => {
       let same = false; try { same = document.referrer && new URL(document.referrer).origin === location.origin && new URL(document.referrer).pathname !== location.pathname; } catch (x) { }
       if (same && history.length > 1) { e.preventDefault(); history.back(); }

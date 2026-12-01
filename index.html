@@ -17,10 +17,10 @@
   <p class="sub">Step-by-step guides for Interactive Digital Media · Winters Innovative Solutions</p>
 </header>
 <style>#install-box{display:flex}#install-box[hidden]{display:none}</style>
-<div id="install-box" hidden style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:0 0 16px;gap:12px;align-items:center;flex-wrap:wrap">
+<div id="install-box" data-app="3D Game Design" hidden style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:0 0 16px;gap:12px;align-items:center;flex-wrap:wrap">
   <img src="/assets/icons/icon-192.png" alt="" width="40" height="40">
   <button type="button" style="font:inherit;font-weight:600;color:#fff;background:var(--p1);border:0;border-radius:8px;padding:10px 16px;cursor:pointer">📱 Add to your phone</button>
-  <span class="install-note" style="color:var(--quiet);font-size:14px">Put a WIS Lessons icon on your home screen.</span>
+  <span class="install-note" style="color:var(--quiet);font-size:14px">Put a 3D Game Design icon on your home screen.</span>
 </div>
 <div class="cards">
   <a class="card" style="--c:#c26a12" href="blender/" data-p="Blender"><span class="num"></span><b>Blender</b><span>3D modelling, materials, animation and rendering.</span></a>
@@ -43,7 +43,8 @@ fetch('lessons.json', { cache: 'no-cache' }).then(function (r) { return r.json()
   });
 }).catch(function () {});
 </script>
-<script src="/assets/install.js?v=20261122d"></script>
+<script>try{if(!/\/wis\/$/.test(new URL(document.referrer).pathname))sessionStorage.removeItem("siteHome")}catch(e){try{sessionStorage.removeItem("siteHome")}catch(x){}}</script>
+<script src="/assets/install.js?v=20261201a"></script>
 <script src="/assets/tester.js?v=4"></script>
 <script src="/assets/newversion.js" defer></script>
 <script src="/assets/nav.js?v=2" defer></script>
