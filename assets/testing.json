@@ -1,5 +1,12 @@
 [
   {
+    "id": "unreal-grass-blender-keys-dec1",
+    "date": "Dec 1",
+    "title": "Rolling Hills Part 3: Face Select + Select All, bold Hot shots keys",
+    "url": "/unreal/lesson-01-rolling-hills-grass/#part3",
+    "note": "New step before rotating: Face Select, then Select → All (Hot shots: 3, then A), with a note that a transform does nothing when nothing is selected. An 'Already know Blender?' note at the top of Part 3, and every shortcut is now a bold Hot shots line (R X 90 · S X 0.02 · S Z 0.18 · G Z 0.18). Steps renumbered 1–10."
+  },
+  {
     "id": "unreal-camera-speed-dec1",
     "date": "Dec 1",
     "title": "Rolling Hills: camera speed help",
