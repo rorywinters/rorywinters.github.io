@@ -166,6 +166,8 @@ More logos | Ctrl+D duplicate × 3 | Modulate colours · Rotation 45°
 
 @figure ../../assets/godot/inspector-transform-open.png Transform open: Position x and y, Rotation, Scale and Skew. Click a number, type the new value and press Enter.
 
+@figure ../../assets/godot/toolbar-2d.png The 2D toolbar above the viewport. The first four buttons are Select, Move, Rotate and Scale. The one you're using is highlighted (here, Scale).
+
 2. Click the **Move** tool ![Move tool: four arrows](../../assets/godot/icon-tool-move.png) in the toolbar above the viewport, and drag the logo around. Watch the Position numbers change in the Inspector. Undo with **Edit → Undo**. **Shortcut: W** for Move, **Ctrl+Z** to undo
 3. Click the **Rotate** tool ![Rotate tool: a curved arrow](../../assets/godot/icon-tool-rotate.png) and drag to turn it. Click the **Scale** tool ![Scale tool: two diagonal arrows](../../assets/godot/icon-tool-scale.png) and drag to make it bigger or smaller. **Shortcut: E** for Rotate, **R** for Scale
 4. Type the values from the table again to put it back in the middle, straight and normal size.
