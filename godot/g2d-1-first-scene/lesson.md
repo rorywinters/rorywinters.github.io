@@ -1,9 +1,10 @@
 ---
 title: Godot 2D 1: Your First Scene
 program: Godot
+status: approved
 blurb: Your first time in Godot. Make a project, find your way around the editor, put a picture in a 2D scene, move, turn and scale it, then run it. About 30 minutes.
 ---
-You make your first Godot project and a 2D scene with the Godot logo in it, then run it as a game window. These steps are for Godot 4.6, standard version (not .NET).
+You make your first Godot project and a 2D scene with the Godot logo in it, then run it as a game window. These steps are for Godot 4.6. The standard and .NET versions both work.
 
 - **Learning objective:** We are learning to find our way around the Godot editor and build a simple 2D scene.
 - **Prior knowledge:** none. This is the first Godot lesson.
