@@ -3,7 +3,7 @@ title: Blueprint Basics 2: A Spinning Cube
 program: Unreal Engine
 blurb: Make your own Blueprint Class: an Actor with a cube inside it that spins all by itself, using Event Tick and Add Actor Local Rotation. Place it in the level and walk up to it. About 20 minutes.
 ---
-You make your own **Blueprint Class**, a cube that spins on the spot. You can drop it into the level as many times as you like. These steps are for Unreal Engine 5.8.
+You make your own **Blueprint Class** ![Blueprint Class icon: white boxes joined by lines, blue underline](../../assets/unreal/icon-add-blueprint-class.png), a cube that spins on the spot. You can drop it into the level as many times as you like. These steps are for Unreal Engine 5.8.
 
 - **Learning objective:** We are learning to make our own Blueprint object and give it code that runs every frame.
 - **Prior knowledge:** [Blueprint Basics 1: Hello, World](../bp-1-hello-world/) (the Event Graph, dragging from a white arrow to add a node, Compile and Save)
@@ -42,7 +42,7 @@ This lesson has no amber or red settings. **Event Tick** runs every frame, but o
 
 | Thing | Where on the screen |
 | --- | --- |
-| **Content Drawer** | Bottom-left corner button (Shortcut: Ctrl+Space). It opens the list of your project's files along the bottom. |
+| **Content Drawer** ![Content Drawer button: a folder with a magnifying glass and the words Content Drawer](../../assets/unreal/icon-content-drawer.png) | Bottom-left corner button (Shortcut: Ctrl+Space). It opens the list of your project's files along the bottom. |
 | **Components** panel (in a Blueprint) | Top-left of the Blueprint window, with **+ Add** ![+ Add button: a green plus sign](../../assets/unreal/icon-cd-add.png) at its top |
 | **Viewport** and **Event Graph** tabs (in a Blueprint) | Along the top of the middle area of the Blueprint window |
 | **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel | Right side of the window (in the level and in a Blueprint) |
@@ -73,8 +73,10 @@ Tumble | Delta Rotation X 1.0 · Z 2.0 | Spins and rolls
 | **Common Classes** | **Actor** ![Actor icon: a grey ball on a stand](../../assets/unreal/icon-place-actor.png) |
 | **Name** | `BP_Spinner` |
 
-1. Open your Third Person project. Click **Content Drawer** (bottom-left corner). Your project's folders open along the bottom.
-2. Click **+ Add** ![+ Add button: a green plus sign](../../assets/unreal/icon-cd-add.png) (top-left of the Content Drawer) and choose **Blueprint Class**. The **Pick Parent Class** window opens.
+1. Open your Third Person project. Click **Content Drawer** ![Content Drawer button: a folder with a magnifying glass and the words Content Drawer](../../assets/unreal/icon-content-drawer.png) (bottom-left corner). Your project's folders open along the bottom.
+@figure ../../assets/unreal/content-drawer-add-menu.png The Content Drawer's **+ Add** menu. **Blueprint Class** (blue underline) is in the **Create** group, second from the top.
+
+2. Click **+ Add** ![+ Add button: a green plus sign](../../assets/unreal/icon-cd-add.png) (top-left of the Content Drawer) and choose **Blueprint Class** ![Blueprint Class icon: white boxes joined by lines, blue underline](../../assets/unreal/icon-add-blueprint-class.png). The **Pick Parent Class** window opens.
 3. Under **Common Classes**, click **Actor** ![Actor icon: a grey ball on a stand](../../assets/unreal/icon-place-actor.png). The window closes and a new Blueprint appears in the Content Drawer with its name ready to type.
 4. Type `BP_Spinner` and press **Enter**. People start Blueprint names with **BP_** so they're easy to spot.
 5. Double-click **BP_Spinner**. The Blueprint window opens in a new tab.

@@ -22,7 +22,7 @@ This lesson has no amber or red settings.
 | **Viewpoint menu** ![Perspective drop-down: a movie camera](../../assets/unreal/icon-vp-perspective.png) and **View Mode** ![Lit drop-down: a shaded ball](../../assets/unreal/icon-vp-lit.png) | Right half of the viewport toolbar |
 | **Outliner** ![Outliner icon: three lines like a list](../../assets/unreal/icon-outliner-tab.png) | Top-right panel (list of everything in the level) |
 | **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel | Right side, under the Outliner. If it's missing: **Window → Details**. |
-| **Content Drawer** | Bottom-left corner button |
+| **Content Drawer** ![Content Drawer button: a folder with a magnifying glass and the words Content Drawer](../../assets/unreal/icon-content-drawer.png) | Bottom-left corner button |
 | **Play** (green ▶) | Main toolbar, top middle |
 
 ```brief
@@ -141,7 +141,7 @@ The four keys sit side by side on the keyboard (Q is beside Tab), which is why t
 
 1. The **Outliner** ![Outliner icon: three lines like a list](../../assets/unreal/icon-outliner-tab.png) (top-right) lists everything in the level. Clicking a name selects it. The **eye** hides it.
 2. Drag the line between the Outliner and the **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel up or down to give one more room.
-3. Click **Content Drawer** (bottom-left). It holds every file in your project, in folders. Be careful here: don't move or delete files you don't recognise. Click back in the viewport to close it.
+3. Click **Content Drawer** ![Content Drawer button: a folder with a magnifying glass and the words Content Drawer](../../assets/unreal/icon-content-drawer.png) (bottom-left). It holds every file in your project, in folders. Be careful here: don't move or delete files you don't recognise. Click back in the viewport to close it.
 
 Later lessons bring in things from Blender and from **Fab**, Epic's free asset store (see [Bringing Fab Content into Unreal](../lesson-02-fab-content/)).
 

@@ -17,7 +17,7 @@ The grey mannequin already walks with **W A S D** and jumps with **Space**. You 
 
 | Where things are in Unreal | Location on screen |
 | --- | --- |
-| **Content Drawer** | Button at the bottom-left corner |
+| **Content Drawer** ![Content Drawer button: a folder with a magnifying glass and the words Content Drawer](../../assets/unreal/icon-content-drawer.png) | Button at the bottom-left corner |
 | **Components** panel (in a Blueprint) | Top-left of the Blueprint editor |
 | **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel | Right side of the window |
 | **Play** (green ▶) | Main toolbar, top middle |
@@ -93,7 +93,7 @@ The player is a Blueprint called **BP_ThirdPersonCharacter**. It already has the
 | --- | --- |
 | **Skeletal Mesh Asset** | the Adventure Character mesh |
 
-1. Click **Content Drawer** (bottom-left corner). Go to **Content → ThirdPerson → Blueprints** and double-click **BP_ThirdPersonCharacter**. If a small window opens, click **Open Full Blueprint Editor**.
+1. Click **Content Drawer** ![Content Drawer button: a folder with a magnifying glass and the words Content Drawer](../../assets/unreal/icon-content-drawer.png) (bottom-left corner). Go to **Content → ThirdPerson → Blueprints** and double-click **BP_ThirdPersonCharacter**. If a small window opens, click **Open Full Blueprint Editor**.
 2. In the **Components** panel (top-left), click **Mesh (CharacterMesh0)**.
 3. In the **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel (right side), find **Skeletal Mesh Asset** and click its dropdown. Type **Adventure** in the search box and pick the Adventure Character mesh. If there are two, pick the one that isn't marked UE4. The grey mannequin turns into your character.
 4. Click **Compile**, then **Save** (top-left of the Blueprint toolbar).

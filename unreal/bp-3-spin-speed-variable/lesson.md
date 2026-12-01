@@ -44,7 +44,7 @@ This lesson has no amber or red settings.
 | --- | --- |
 | **My Blueprint** panel (in a Blueprint) | Bottom-left of the Blueprint window, under Components. It has a **Variables** section with a **+** button. |
 | **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel | Right side of the window. In a Blueprint, it shows the settings of whatever you last clicked. |
-| **Content Drawer**, **Event Graph**, **Compile**, **Save**, **Play** | Same places as in [Lesson 2](../bp-2-spinning-cube/) |
+| **Content Drawer** ![Content Drawer button: a folder with a magnifying glass and the words Content Drawer](../../assets/unreal/icon-content-drawer.png), **Event Graph**, **Compile**, **Save**, **Play** | Same places as in [Lesson 2](../bp-2-spinning-cube/) |
 
 ```brief
 Part 1 · Make the variable
@@ -69,7 +69,7 @@ Giant | 4th spinner · Scale 3 · 3 · 3 | Spin Speed 0.5
 | **Instance Editable** | ✓ ticked |
 | **Default Value → Spin Speed** | `2.0` |
 
-1. Open the **Content Drawer** (bottom-left) and double-click **BP_Spinner**. Click the **Event Graph** tab.
+1. Open the **Content Drawer** ![Content Drawer button: a folder with a magnifying glass and the words Content Drawer](../../assets/unreal/icon-content-drawer.png) (bottom-left) and double-click **BP_Spinner**. Click the **Event Graph** tab.
 2. In the **My Blueprint** panel (bottom-left), find **Variables** and click its **+** button. A new variable called **NewVar** appears, with its name ready to type.
 3. Type `SpinSpeed` and press **Enter**.
 4. Look at the **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel (right side). Find **Variable Type**. It shows a red pill that says **Boolean**. Click it and choose **Float**. The pill turns green.

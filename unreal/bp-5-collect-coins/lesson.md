@@ -41,7 +41,7 @@ This lesson has no amber or red settings.
 
 | Thing | Where on the screen |
 | --- | --- |
-| **Content Drawer**, **Components** panel, **+ Add** ![+ Add button: a green plus sign](../../assets/unreal/icon-cd-add.png), **Viewport** and **Event Graph** tabs | Same places as in [Lesson 2](../bp-2-spinning-cube/) |
+| **Content Drawer** ![Content Drawer button: a folder with a magnifying glass and the words Content Drawer](../../assets/unreal/icon-content-drawer.png), **Components** panel, **+ Add** ![+ Add button: a green plus sign](../../assets/unreal/icon-cd-add.png), **Viewport** and **Event Graph** tabs | Same places as in [Lesson 2](../bp-2-spinning-cube/) |
 | **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel → **Collision** section | Right side of the Blueprint window, with the cylinder selected. Scroll down, or type `collision` in the Details search box at its top. |
 | **Move** tool ![Move tool: four blue arrows](../../assets/unreal/icon-vp-move.png) | Viewport toolbar, top-left of the level viewport (Shortcut: W) |
 
@@ -71,7 +71,7 @@ Coin trail | Move tool · Alt-drag copies | 10 coins in a line · Text Color FFD
 | **Common Classes** | **Actor** ![Actor icon: a grey ball on a stand](../../assets/unreal/icon-place-actor.png) |
 | **Name** | `BP_Coin` |
 
-1. Open the **Content Drawer** (bottom-left). Click **+ Add → Blueprint Class**.
+1. Open the **Content Drawer** ![Content Drawer button: a folder with a magnifying glass and the words Content Drawer](../../assets/unreal/icon-content-drawer.png) (bottom-left). Click **+ Add → Blueprint Class** ![Blueprint Class icon: white boxes joined by lines, blue underline](../../assets/unreal/icon-add-blueprint-class.png).
 2. Click **Actor** ![Actor icon: a grey ball on a stand](../../assets/unreal/icon-place-actor.png). Type `BP_Coin` and press **Enter**.
 3. Double-click **BP_Coin**. Its Blueprint window opens.
 

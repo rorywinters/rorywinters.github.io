@@ -110,7 +110,7 @@ Make your folders first, then import, so the robot lands in the right place.
 
 **Folders**
 
-1. In the **Content Browser**, right-click the **Content** folder → **New Folder**. Name it with your **first name**.
+1. In the **Content Browser**, right-click the **Content** folder → **New Folder** ![New Folder icon: a folder with a plus](../../assets/unreal/icon-add-new-folder.png). Name it with your **first name**.
 2. Inside it, make a folder called **Robot** and open it.
 
 **Import**
@@ -188,7 +188,7 @@ A Blueprint is the robot's parts plus its instructions. Here you add the parts a
 
 Everything else stays at its default.
 
-1. In your **Robot** folder, right-click → **Blueprint Class** → **Pawn**. Name it **BP_SharpTurnRobot** and double-click to open it.
+1. In your **Robot** folder, right-click → **Blueprint Class** ![Blueprint Class icon: white boxes joined by lines, blue underline](../../assets/unreal/icon-add-blueprint-class.png) → **Pawn**. Name it **BP_SharpTurnRobot** and double-click to open it.
 2. In the **Components** panel (top left), click **+ Add → Static Mesh**. Name it **RobotMesh**.
 3. Drag **RobotMesh** on top of **DefaultSceneRoot**. It replaces it and becomes the root.
 4. With RobotMesh selected, go to **Details → Static Mesh** and pick your robot mesh.
@@ -415,7 +415,7 @@ You place the robot yourself and tell the game you control it. A Game Mode with 
 
 Everything else stays at its default.
 
-1. In your **Robot** folder, right-click → **Blueprint Class** → **Game Mode Base** (a big button under Common Classes). Name it **GM_SharpTurnRobot**.
+1. In your **Robot** folder, right-click → **Blueprint Class** ![Blueprint Class icon: white boxes joined by lines, blue underline](../../assets/unreal/icon-add-blueprint-class.png) → **Game Mode Base** (a big button under Common Classes). Name it **GM_SharpTurnRobot**.
 2. Open it. It shows a list of settings (a data-only Blueprint). That's normal.
 3. Under **Classes**, set **Default Pawn Class** to **None** (top of the list).
 4. **Compile**, **Save** and close.

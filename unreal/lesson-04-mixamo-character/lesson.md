@@ -12,7 +12,7 @@ In these steps, **YourCharacter** stands for your character's name. Use your own
 
 | Where things are in Unreal | Location on screen |
 | --- | --- |
-| **Content Drawer** | Bottom-left corner button |
+| **Content Drawer** ![Content Drawer button: a folder with a magnifying glass and the words Content Drawer](../../assets/unreal/icon-content-drawer.png) | Bottom-left corner button |
 | **Components** panel (in a Blueprint) | Top-left of the Blueprint editor |
 | **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel | Right side of the window |
 | **Outliner** ![Outliner icon: three lines like a list](../../assets/unreal/icon-outliner-tab.png) | Top-right panel |
@@ -63,8 +63,8 @@ Give your character its own folder so its files stay together.
 | **Import as** | Skeletal Mesh |
 | **Skeleton** | empty (Unreal makes a new one) |
 
-1. Open the **Content Drawer** (bottom-left corner button).
-2. Click **Content**, right-click in the empty area, choose **New Folder**, and name it **YourCharacter**.
+1. Open the **Content Drawer** ![Content Drawer button: a folder with a magnifying glass and the words Content Drawer](../../assets/unreal/icon-content-drawer.png) (bottom-left corner button).
+2. Click **Content**, right-click in the empty area, choose **New Folder** ![New Folder icon: a folder with a plus](../../assets/unreal/icon-add-new-folder.png), and name it **YourCharacter**.
 3. Inside that folder, make one more folder called **Anims**. You use it in Part 3.
 4. Open the **YourCharacter** folder (not Anims) and drag your .fbx file into it.
 5. In the import window, check it's importing a **Skeletal Mesh** and leave **Skeleton** empty.

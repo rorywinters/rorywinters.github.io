@@ -11,7 +11,7 @@ You record yourself playing your game with **Take Recorder**, then turn the reco
 | Where things are in Unreal | Location on screen |
 | --- | --- |
 | **Edit** and **Window** menus | Menu bar, top left |
-| **Content Drawer** | Bottom-left corner button |
+| **Content Drawer** ![Content Drawer button: a folder with a magnifying glass and the words Content Drawer](../../assets/unreal/icon-content-drawer.png) | Bottom-left corner button |
 | **Play** (green ▶) | Main toolbar, top middle |
 | **Take Recorder** and **Movie Render Queue** | Open as their own tabs (**Window → Cinematics**) |
 
@@ -70,7 +70,7 @@ If the mouse is stuck in the game and you can't reach Record, press **Shift+F1**
 
 [▶ Watch this part (2:23)](https://youtu.be/7SwtJIer1yU?t=143)
 
-1. Open the **Content Drawer**. A new **Cinematics** folder is there. Open **Cinematics → Takes** (and today's date folder if there is one).
+1. Open the **Content Drawer** ![Content Drawer button: a folder with a magnifying glass and the words Content Drawer](../../assets/unreal/icon-content-drawer.png). A new **Cinematics** folder is there. Open **Cinematics → Takes** (and today's date folder if there is one).
 2. Click your take, press **F2** and give it a name you'll recognise. Press **Enter**.
 3. Double-click it. It opens in the **Sequencer** along the bottom of the window.
 

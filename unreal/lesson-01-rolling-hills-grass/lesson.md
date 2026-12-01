@@ -14,7 +14,7 @@ You sculpt a landscape of rolling hills and cover it with 3D grass that appears 
 | **Landscape** tool tabs (Manage, Sculpt) and brush settings | Left side panel, once Landscape mode is on |
 | **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel | Right side of the window |
 | **Outliner** ![Outliner icon: three lines like a list](../../assets/unreal/icon-outliner-tab.png) | Top-right panel |
-| **Content Drawer** | Bottom-left corner button |
+| **Content Drawer** ![Content Drawer button: a folder with a magnifying glass and the words Content Drawer](../../assets/unreal/icon-content-drawer.png) | Bottom-left corner button |
 | **Play** (green ▶) | Main toolbar, top middle |
 
 | Colour | Meaning |
@@ -157,7 +157,7 @@ You make one small clump of 5 blades. Unreal copies it thousands of times, so ke
 | **File name** | SM_Grass.fbx |
 
 1. Choose **File → Export → FBX**. Tick **Selected Objects**, name the file **SM_Grass.fbx**, and click **Export FBX**.
-2. In Unreal, open the **Content Drawer** (bottom-left corner) and click **Import** ![Import button: an arrow going into a tray](../../assets/unreal/icon-cd-import.png). Choose **SM_Grass.fbx** and accept the default settings.
+2. In Unreal, open the **Content Drawer** ![Content Drawer button: a folder with a magnifying glass and the words Content Drawer](../../assets/unreal/icon-content-drawer.png) (bottom-left corner) and click **Import** ![Import button: an arrow going into a tray](../../assets/unreal/icon-cd-import.png). Choose **SM_Grass.fbx** and accept the default settings.
 3. Drag **SM_Grass** into the level beside the character to check its size. It should look like a small clump. Then delete this copy from the level.
 
 ### 3D · The grass material
@@ -167,7 +167,7 @@ You make one small clump of 5 blades. Unreal copies it thousands of times, so ke
 | **Two Sided** | ticked |
 | **Base Color** | ← Constant3Vector, medium green |
 
-1. Right-click in the **Content Drawer** and choose **Material**. Name it **M_GrassBlade**.
+1. Right-click in the **Content Drawer** ![Content Drawer button: a folder with a magnifying glass and the words Content Drawer](../../assets/unreal/icon-content-drawer.png) and choose **Material** ![Material icon: a checkered ball, green underline](../../assets/unreal/icon-add-material.png). Name it **M_GrassBlade**.
 2. Open it. In the **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel (left side of the material editor), tick **Two Sided**.
 3. Hold **3** and click the graph to add a colour node. Choose a medium green and connect it to **Base Color**.
 4. Click **Save**.
@@ -192,7 +192,7 @@ A **Landscape Grass Type** tells Unreal which mesh to use. The landscape materia
 | **Random Rotation** | On |
 | **Align to Surface** | On |
 
-1. Right-click in the **Content Drawer** and choose **Foliage → Landscape Grass Type**. Name it **GT_Grass**.
+1. Right-click in the **Content Drawer** ![Content Drawer button: a folder with a magnifying glass and the words Content Drawer](../../assets/unreal/icon-content-drawer.png) and choose **Foliage → Landscape Grass Type**. Name it **GT_Grass**.
 2. Open it and click the **+** beside **Grass Varieties**. Open the new entry with its **▶** arrow.
 3. Set the values from the table, then save.
 

@@ -78,7 +78,7 @@ Part 5 · Place and test
 | **Rotation** | 0.0° (Roll) | **0.0°** (Pitch) | 0.0° (Yaw) |
 
 1. Open the **Content Drawer** (bottom-left corner) and click the **Content** folder. Don't use the Engine folder.
-2. Click **+ Add → Blueprint Class**. In the window that opens, click **Pawn** (not DefaultPawn this time).
+2. Click **+ Add → Blueprint Class** ![Blueprint Class icon: white boxes joined by lines, blue underline](../../assets/unreal/icon-add-blueprint-class.png). In the window that opens, click **Pawn** (not DefaultPawn this time).
 3. Name the Blueprint **BP_Robot** and double-click it to open it.
 4. In the **Components** panel (top-left), click **+ Add** ![+ Add button: a green plus sign](../../assets/unreal/icon-cd-add.png), type **Cube**, and click it. This is your robot's body.
 5. Drag the **Cube** up and drop it onto **DefaultSceneRoot**. The Cube becomes the top item in the list. This matters: the top item is what bumps into other robots.
@@ -120,7 +120,7 @@ These files live in the **Content Drawer**, not inside BP_Robot. An **Input Acti
 | **IA_Move** | Axis1D (float) |
 | **IA_Turn** | Axis1D (float) |
 
-1. In the **Content Drawer**, inside Content, right-click an empty spot, choose **New Folder**, and name it **Input**. Double-click it to go inside.
+1. In the **Content Drawer**, inside Content, right-click an empty spot, choose **New Folder** ![New Folder icon: a folder with a plus](../../assets/unreal/icon-add-new-folder.png), and name it **Input**. Double-click it to go inside.
 2. Right-click an empty spot, hover over **Input**, and choose **Input Action**. Name it **IA_Move**.
 3. Double-click **IA_Move**, set **Value Type** to **Axis1D (float)**, then save and close it.
 4. Make a second one called **IA_Turn** the same way. (Shortcut: right-click IA_Move → Duplicate, and rename the copy.)

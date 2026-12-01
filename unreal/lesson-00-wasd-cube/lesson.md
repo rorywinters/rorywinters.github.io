@@ -8,7 +8,7 @@ You make a cube that drives around the level with **W**, **A**, **S** and **D**,
 
 | Where things are in Unreal | Location on screen |
 | --- | --- |
-| **Content Drawer** | Bottom-left corner button (opens the asset browser along the bottom) |
+| **Content Drawer** ![Content Drawer button: a folder with a magnifying glass and the words Content Drawer](../../assets/unreal/icon-content-drawer.png) | Bottom-left corner button (opens the asset browser along the bottom) |
 | **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel | Right side of the window. If it's missing: **Window → Details**. |
 | **Outliner** ![Outliner icon: three lines like a list](../../assets/unreal/icon-outliner-tab.png) | Top-right panel (list of everything in the level) |
 | **Play** (green ▶) | Main toolbar, top middle |
@@ -61,7 +61,7 @@ Part 6 · Place and test
 | **All Classes** search | DefaultPawn |
 | **Name** | Rob1 (or BP_Rob1) |
 
-1. Open the **Content Drawer** (bottom-left). Click **+ Add** ![+ Add button: a green plus sign](../../assets/unreal/icon-cd-add.png) and choose **Blueprint Class**.
+1. Open the **Content Drawer** ![Content Drawer button: a folder with a magnifying glass and the words Content Drawer](../../assets/unreal/icon-content-drawer.png) (bottom-left). Click **+ Add** ![+ Add button: a green plus sign](../../assets/unreal/icon-cd-add.png) and choose **Blueprint Class** ![Blueprint Class icon: white boxes joined by lines, blue underline](../../assets/unreal/icon-add-blueprint-class.png).
 2. At the bottom of the window, open **All Classes**. Type **default** and pick **DefaultPawn**. Click **Select**. (If the button is cut off, make the window bigger.)
 3. Name it **Rob1** and press **Enter**. People usually start Blueprint names with **BP_**, like **BP_Rob1**; either works.
 4. Double-click **Rob1**. The **Blueprint editor** opens in a new tab.
@@ -149,7 +149,7 @@ DefaultPawn already has its own built-in **Mesh Component**. Don't change it: sw
 | --- | --- | --- | --- |
 | **Location** | where you drop it | where you drop it | **50** |
 
-1. Drag **Rob1** from the **Content Drawer** into the level. It sinks into the floor.
+1. Drag **Rob1** from the **Content Drawer** ![Content Drawer button: a folder with a magnifying glass and the words Content Drawer](../../assets/unreal/icon-content-drawer.png) into the level. It sinks into the floor.
 2. In the **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel, set **Location Z** to about **50** (or drag the blue arrow up) so it sits above the floor.
 3. Click **Play** (green ▶). Click inside the game view and drive with **W**, **A**, **S** and **D**.
 4. Press **Esc** to stop playing.
