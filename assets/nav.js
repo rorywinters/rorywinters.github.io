@@ -24,7 +24,8 @@
   const path = location.pathname.replace(/index\.html$/, '');
   if (/\/driving\/road-ready(-multi)?\/$/.test(path)) return;
   const HOME = path === '/' || path === '/wis/';   // home pages (Sisler and WIS): no Home / Back, but cards still get the Classroom link button
-  let HOMEURL = '/'; try { HOMEURL = sessionStorage.getItem('siteHome') || '/'; } catch (x) { }   // opened from the WIS page: Home goes back there
+  let HOMEURL = '/';   // opened from the WIS site: Home goes back there for the rest of this visit
+  try { if (document.referrer && new URL(document.referrer).origin === 'https://winters-innovative-solutions.github.io') sessionStorage.setItem('siteHome', 'https://winters-innovative-solutions.github.io/'); HOMEURL = sessionStorage.getItem('siteHome') || '/'; } catch (x) { }
   const css = document.createElement('style');
   css.textContent = `
 .siteNav{display:inline-flex;gap:6px;align-items:center;margin-right:10px;vertical-align:middle}
