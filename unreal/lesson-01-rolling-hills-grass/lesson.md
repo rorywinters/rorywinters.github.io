@@ -75,7 +75,10 @@ Use a large brush and low strength. Rolling hills have long, gentle slopes with 
 @figure selection-mode-menu.png The Selection Mode drop-down, open. Landscape is the second choice.
 
 1. Click the **Selection Mode ▾** drop-down (main toolbar, top left) and choose **Landscape** ![Landscape icon: two grey mountain peaks](../../assets/unreal/icon-landscape-mode.png). (Shortcut: Shift+2) The landscape tools open in the left side panel, and the drop-down now reads **Landscape Mode**.
-2. On the **Manage** tab (left side panel), leave the default settings and click **Create**. A large flat grid appears.
+@figure landscape-manage-create.png The Landscape panel on the Manage tab: **New** is selected (blue), **Create New** is chosen, and the blue **Create** button is at the bottom.
+
+2. The left side panel opens on the **Manage** tab with **New** ![New button: a white landscape with a plus](../../assets/unreal/icon-landscape-new.png) selected and **Create New** chosen. Leave all the settings as they are (Section Size **63×63 Quads**, Number of Components **8 × 8**).
+3. Scroll to the bottom of the panel and click the blue **Create** ![Create button: a blue button](../../assets/unreal/icon-landscape-create.png) button. A large flat grid appears in the viewport.
 
 ### 2B · Sculpt the hills
 
