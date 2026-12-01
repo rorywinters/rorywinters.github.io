@@ -120,6 +120,9 @@ More logos | Ctrl+D duplicate × 3 | Modulate colours · Rotation 45°
 ### 3A · The root node
 
 1. In the **Scene** dock, click **2D Scene** ![2D Scene button: a blue circle and the words 2D Scene](../../assets/godot/icon-root-2d-scene.png). A node called **Node2D** appears. It is the **root**, the top of the scene tree.
+
+@figure ../../assets/godot/editor-2d-node2d-root.png After clicking 2D Scene: Node2D is the root in the Scene dock, and the purple-blue rectangle in the viewport is the edge of the game window.
+
 2. Click the name **Node2D** (the words, not the blue circle icon beside them). When it turns into a box you can type in, type `Main` and press **Enter**. If it doesn't, right-click **Node2D** and choose **Rename** (Shortcut: F2).
 
 > Don't double-click the node: that only centres the view on it.
@@ -130,7 +133,7 @@ More logos | Ctrl+D duplicate × 3 | Modulate colours · Rotation 45°
 | --- | --- |
 | **Texture** | icon.svg |
 
-1. With **Main** selected, click the **+** button at the top of the Scene dock (**Add Child Node**, Shortcut: Ctrl+A). The **Create New Node** window opens.
+1. With **Main** selected, click the **+** ![Add Child Node button: a plus sign](../../assets/godot/icon-add-child-node.png) button at the top of the Scene dock (**Add Child Node**, Shortcut: Ctrl+A). The **Create New Node** window opens.
 2. Type `sprite2d`, click **Sprite2D** and click **Create**. **Sprite2D** appears, indented under Main.
 3. Drag **icon.svg** from the **FileSystem** dock onto the empty **Texture** box in the **Inspector**. The Godot logo appears in the viewport.
 
