@@ -144,6 +144,8 @@ More logos | Ctrl+D duplicate × 3 | Modulate colours · Rotation 45°
 2. Type `sprite2d`, click **Sprite2D** and click **Create**. **Sprite2D** appears, indented under Main.
 3. Drag **icon.svg** ![icon.svg in the FileSystem dock, under res://](../../assets/godot/icon-file-icon-svg.png) from the **FileSystem** dock onto the empty **Texture** box in the **Inspector**. The Godot logo appears in the viewport.
 
+@figure ../../assets/godot/search-sprite2d.png Searching sprite2d: pick Sprite2D (highlighted), not AnimatedSprite2D just above it.
+
 > **Pick the right one:** **Sprite2D**, not **Sprite3D** or **AnimatedSprite2D**. Sprite2D is the plain 2D picture node.
 
 ### 3C · Place it, turn it, scale it
