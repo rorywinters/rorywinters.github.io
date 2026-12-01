@@ -16,6 +16,7 @@ You sculpt a landscape of rolling hills and cover it with 3D grass that appears 
 | **Outliner** ![Outliner icon: three lines like a list](../../assets/unreal/icon-outliner-tab.png) | Top-right panel |
 | **Content Drawer** ![Content Drawer button: a folder with a magnifying glass and the words Content Drawer](../../assets/unreal/icon-content-drawer.png) | Bottom-left corner button |
 | **Play** (green ▶) | Main toolbar, top middle |
+| **Camera Speed** ![Camera Speed button: a small movie camera with a number, such as 8.4](../../assets/unreal/icon-camera-speed.png) | Top-right corner of the viewport. If the side panels are too wide it's hidden: drag them narrower. |
 
 | Colour | Meaning |
 | --- | --- |
@@ -93,6 +94,8 @@ Use a large brush and low strength. Rolling hills have long, gentle slopes with 
 1. Click the **Sculpt** tab, then select the **Sculpt** tool (left side panel).
 2. Under **Tool Settings**, click in **Tool Strength**, type `0.29` and press **Enter**.
 3. Under **Brush Settings**, click in **Brush Size**, type `8192` and press **Enter**. Leave **Brush Falloff** at **0.5**. A curved arrow appears at the right of each row you changed.
+> **Moving around the viewport.** Hold the **right mouse button** and use **W A S D** to fly (**Q** down, **E** up). This doesn't paint, even with the Sculpt tool on. The landscape is big, so if the camera crawls or doesn't move, click **Camera Speed** ![Camera Speed button: a small movie camera with a number, such as 8.4](../../assets/unreal/icon-camera-speed.png) (top-right corner of the viewport) and drag it up to about `8`. To speed up while flying, hold the right button and roll the mouse wheel **up**; rolling down slows it.
+
 4. Click and drag on the landscape to raise wide hills. Use short strokes and leave low ground between them.
 5. Hold **Shift** while dragging to lower an area and make a valley.
 
@@ -246,5 +249,6 @@ A **Landscape Grass Type** tells Unreal which mesh to use. The landscape materia
 | Editor runs slowly | Lower Grass Density in GT_Grass to 50. |
 | Grass looks thin | Raise Grass Density in small steps. |
 | Player falls through the ground | Move PlayerStart above the landscape and press End again. |
+| Right mouse button + W A S D does nothing, or the camera crawls | Camera Speed is too low (0.36 is too slow here). Click **Camera Speed** ![Camera Speed button: a small movie camera with a number, such as 8.4](../../assets/unreal/icon-camera-speed.png) at the top right of the viewport and set it to about `8`. Can't see the button? Drag the Outliner and Landscape panels narrower so the viewport gets wider. |
 
 Sources: [Landscape Quick Start Guide](https://dev.epicgames.com/documentation/en-us/unreal-engine/landscape-quick-start-guide-in-unreal-engine) · [Grass Quick Start](https://dev.epicgames.com/documentation/en-us/unreal-engine/grass-quick-start-in-unreal-engine)

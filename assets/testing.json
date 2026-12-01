@@ -1,5 +1,12 @@
 [
   {
+    "id": "unreal-camera-speed-dec1",
+    "date": "Dec 1",
+    "title": "Rolling Hills: camera speed help",
+    "url": "/unreal/lesson-01-rolling-hills-grass/#part2",
+    "note": "Added your Camera Speed icon: a 'Moving around the viewport' note in Part 2B, a row in Where things are, and a Troubleshooting row for when right-click + WASD does nothing (speed too low, or the button hidden behind wide side panels)."
+  },
+  {
     "id": "code-copy-godot-fixes-dec1",
     "date": "Dec 1",
     "title": "Copy buttons on code boxes + Godot step fixes",
