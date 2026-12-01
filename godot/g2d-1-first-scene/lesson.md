@@ -142,7 +142,7 @@ More logos | Ctrl+D duplicate × 3 | Modulate colours · Rotation 45°
 @figure ../../assets/godot/create-new-node-window.png The Create New Node window. Type in the Search box at the top to find a node instead of scrolling the long list.
 
 2. Type `sprite2d`, click **Sprite2D** and click **Create**. **Sprite2D** appears, indented under Main.
-3. Drag **icon.svg** ![icon.svg in the FileSystem dock, under res://](../../assets/godot/icon-file-icon-svg.png) from the **FileSystem** dock onto the empty **Texture** box in the **Inspector**. The Godot logo appears in the viewport.
+3. Drag **icon.svg** ![icon.svg in the FileSystem dock, under res://](../../assets/godot/icon-file-icon-svg.png) from the **FileSystem** dock onto the empty **Texture** box ![Texture box in the Inspector, showing <empty>](../../assets/godot/inspector-texture-empty.png) in the **Inspector**. The Godot logo appears in the viewport.
 
 @figure ../../assets/godot/search-sprite2d.png Searching sprite2d: pick Sprite2D (highlighted), not AnimatedSprite2D just above it.
 
