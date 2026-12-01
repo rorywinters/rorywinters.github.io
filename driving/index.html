@@ -20,18 +20,17 @@
 <!-- OPERATING VEHICLES: one card per vehicle. Motorcycle and airplane are drafts, shown only on Rory's tester devices -->
 <h2 style="margin:8px 0 6px">Vehicles</h2>
 <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:8px 0 20px">
-  <a href="#car" style="display:block;padding:14px;border-radius:12px;background:#16a34a;color:#fff;text-decoration:none;font-weight:800">🚗 Car<small style="display:block;font-weight:500;opacity:.92">Road Ready: the rules of the road</small></a>
-  <a class="vDraft" hidden href="road-ready-moto/" style="display:block;padding:14px;border-radius:12px;background:#b3261e;color:#fff;text-decoration:none;font-weight:800">🏍 Motorcycle<small style="display:block;font-weight:500;opacity:.92">Draft (testers only)</small></a>
+  <a href="#car" style="display:block;padding:14px;border-radius:12px;background:#16a34a;color:#fff;text-decoration:none;font-weight:800">🚗 Car<small style="display:block;font-weight:500;opacity:.92">Road Ready car simulator</small></a>
+  <a href="road-ready-moto/" style="display:block;padding:14px;border-radius:12px;background:#16a34a;color:#fff;text-decoration:none;font-weight:800">🏍 Motorcycle<small style="display:block;font-weight:500;opacity:.92">Road Ready motorcycle simulator</small></a>
   <a href="../flight/" style="display:block;padding:14px;border-radius:12px;background:#0e7490;color:#fff;text-decoration:none;font-weight:800">✈ Airplane<small style="display:block;font-weight:500;opacity:.92">Sky Ready flight simulator (draft)</small></a>
 </div>
 <script>(function () { try { var q = new URLSearchParams(location.search).get('tester'); if (q === 'on' || (q !== 'off' && localStorage.getItem('rw-tester') === '1')) document.querySelectorAll('.vDraft').forEach(function (a) { a.hidden = false; }); } catch (e) {} })();</script>
-<h2 id="car" style="margin:8px 0 6px">Car: Road Ready</h2>
-<p style="margin:18px 0 22px"><a href="road-ready/" style="display:inline-block;background:#16a34a;color:#fff;font-weight:800;font-size:1.25rem;padding:14px 28px;border-radius:12px;text-decoration:none;box-shadow:0 4px 14px rgba(22,163,74,.35)">▶ Open the Road Ready simulator</a></p>
+<h2 id="car" style="margin:8px 0 6px">Road Ready: car and motorcycle</h2>
+<p style="margin:18px 0 22px"><a href="road-ready/" style="display:inline-block;background:#16a34a;color:#fff;font-weight:800;font-size:1.25rem;padding:14px 28px;border-radius:12px;text-decoration:none;box-shadow:0 4px 14px rgba(22,163,74,.35)">▶ Car simulator</a></p>
 <!-- Multiplayer hidden for now (Rory, Nov 30: needs to work on the school network first) -->
 <!-- <p style="margin:-10px 0 22px"><a href="road-ready-multi/" style="display:inline-block;background:#2563eb;color:#fff;font-weight:800;font-size:1.05rem;padding:10px 22px;border-radius:12px;text-decoration:none">👥 Drive with friends (up to 4 players, 4-digit code)</a></p> -->
-<!-- moto build 1 (DRAFT): the Motorcycle simulator, shown only on Rory's tester devices (?tester=on), like the Ready to test list -->
-<p id="motoDraft" hidden style="margin:0 0 22px"><a href="road-ready-moto/" style="display:inline-block;background:#b3261e;color:#fff;font-weight:800;font-size:1.05rem;padding:10px 22px;border-radius:12px;text-decoration:none">🏍 Motorcycle (draft, testers only)</a></p>
-<script>(function () { try { var q = new URLSearchParams(location.search).get('tester'); if (q === 'on' || (q !== 'off' && localStorage.getItem('rw-tester') === '1')) document.getElementById('motoDraft').hidden = false; } catch (e) {} })();</script>
+<!-- Motorcycle simulator: approved by Rory Nov 30, 2026 (public) -->
+<p style="margin:-10px 0 22px"><a href="road-ready-moto/" style="display:inline-block;background:#16a34a;color:#fff;font-weight:800;font-size:1.25rem;padding:14px 28px;border-radius:12px;text-decoration:none;box-shadow:0 4px 14px rgba(22,163,74,.35)">▶ Motorcycle simulator</a></p>
 <!-- DRIVING PAGE V2: every scenario as a button that opens the simulator straight in that course -->
 <h2 style="margin:8px 0 6px">Scenarios: jump straight in</h2>
 <style>
