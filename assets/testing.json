@@ -1,5 +1,12 @@
 [
   {
+    "id": "lesson-end-buttons-dec1",
+    "date": "Dec 1",
+    "title": "Home + Next Lesson buttons at the end of every lesson",
+    "url": "/godot/g2d-1-first-scene/",
+    "note": "Every lesson now ends with ⌂ Home and a blue Next Lesson button (next number in the same program, from lessons.json). The last lesson in a series shows 'All <program> lessons' instead. Also on the 7 hand-built HTML lessons (Pong, Construct 3 platformers, Piskel)."
+  },
+  {
     "id": "godot-import-note-dec1",
     "date": "Dec 1",
     "title": "Godot 1: 'folder not empty' → Import note, with your screenshots",

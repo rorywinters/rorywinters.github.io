@@ -210,5 +210,7 @@
       a.parentNode.insertBefore(b, a.nextSibling);
     });
     var s = document.createElement('script'); s.src = base + 'assets/lesson.js?v=20261201c'; document.body.appendChild(s);
+    document.body.setAttribute('data-program', meta.program || '');
+    var le = document.createElement('script'); le.src = base + 'assets/lesson-end.js?v=20261201d'; document.body.appendChild(le);
   }).catch(function () { root.innerHTML = '<p>Sorry, this lesson could not be loaded.</p>'; });
 })();
