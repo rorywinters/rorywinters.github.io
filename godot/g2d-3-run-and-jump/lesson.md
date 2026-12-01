@@ -62,6 +62,8 @@ Ledge | Copy the Floor · 300 × 40 at 300 · 420 | JUMP_VELOCITY −600
 
 ## Part 1 · New level scene
 
+@figure ../../assets/godot/menu-scene-save.png The Scene menu: New Scene is at the top, Save Scene further down.
+
 1. Open **MyFirst2D**. Choose **Scene → New Scene** (Shortcut: Ctrl+N). A new empty tab opens.
 2. In the **Scene** dock, click **2D Scene**. Rename **Node2D** to `Level`.
 3. Choose **Scene → Save Scene** (Shortcut: Ctrl+S) and save it as `level.tscn`.
