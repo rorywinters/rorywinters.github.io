@@ -118,7 +118,7 @@ Undo a stroke with **Ctrl+Z**. Save with **Ctrl+S** when you're happy with the s
 
 You make one small clump of 5 blades. Unreal copies it thousands of times, so keep it simple.
 
-> **Already know Blender?** You've used it all year, so use the keys you know. Each step gives the menu first, then a **Hot shots** line with the keys, such as **R X 90** for rotate 90° on X.
+> **Already know Blender?** You've used it all year, so use the keys you know. Each step gives the menu first, then a **Shortcut** line with the keys, such as **R X 90** for rotate 90° on X.
 
 ### 3A · Make one blade
 
@@ -135,19 +135,19 @@ You make one small clump of 5 blades. Unreal copies it thousands of times, so ke
 
 1. Open a new **General** file in Blender and delete the default cube (**Object → Delete**).
 2. Choose **Add → Mesh → Plane**.
-3. Choose **Edit Mode** from the mode menu (top-left of the 3D viewport). **Hot shots: Tab**
-4. Click **Face Select** in the header (the square with a filled face), then choose **Select → All**. The whole plane turns orange. **Hot shots: 3, then A**
+3. Choose **Edit Mode** from the mode menu (top-left of the 3D viewport). **Shortcut: Tab**
+4. Click **Face Select** in the header (the square with a filled face), then choose **Select → All**. The whole plane turns orange. **Shortcut: 3, then A**
 
 > If a transform does nothing, nothing is selected. Choose **Select → All** again before trying it.
-5. Use **Mesh → Transform → Rotate**, **Scale** and **Move** with the values from the table, one at a time, pressing the axis letter, typing the number and pressing **Enter**. The plane stands up as a thin strip with its bottom edge on the ground. **Hot shots: R X 90 · S X 0.02 · S Z 0.18 · G Z 0.18** (press Enter after each)
-6. Choose **Edge → Loop Cut and Slide** and hover over a long side so the cut runs across the blade. Click, right-click, and set **Number of Cuts** to **3** in the operator panel. **Hot shots: Ctrl+R**
+5. Use **Mesh → Transform → Rotate**, **Scale** and **Move** with the values from the table, one at a time, pressing the axis letter, typing the number and pressing **Enter**. The plane stands up as a thin strip with its bottom edge on the ground. **Shortcut: R X 90 · S X 0.02 · S Z 0.18 · G Z 0.18** (press Enter after each)
+6. Choose **Edge → Loop Cut and Slide** and hover over a long side so the cut runs across the blade. Click, right-click, and set **Number of Cuts** to **3** in the operator panel. **Shortcut: Ctrl+R**
 
 @figure blade-loop-cuts.png The blade standing up on the ground, with 3 loop cuts (yellow lines) across it.
 
-7. Click **Edge Select** in the header and click the top edge. Choose **Mesh → Merge → At Center**. The top becomes a point. **Hot shots: 2, then M → At Center**
-8. Click **Vertex Select**, click the tip, choose **Mesh → Transform → Move**, press **Y**, type **0.1** and press Enter. The tip bends. **Hot shots: 1, click the tip, G Y 0.1**
-9. Select the 2 vertices just below the tip and move them **Y 0.04** the same way. The blade curves gently. **Hot shots: G Y 0.04**
-10. Return to **Object Mode**. **Hot shots: Tab**
+7. Click **Edge Select** in the header and click the top edge. Choose **Mesh → Merge → At Center**. The top becomes a point. **Shortcut: 2, then M → At Center**
+8. Click **Vertex Select**, click the tip, choose **Mesh → Transform → Move**, press **Y**, type **0.1** and press Enter. The tip bends. **Shortcut: 1, click the tip, G Y 0.1**
+9. Select the 2 vertices just below the tip and move them **Y 0.04** the same way. The blade curves gently. **Shortcut: G Y 0.04**
+10. Return to **Object Mode**. **Shortcut: Tab**
 
 ### 3B · Make the clump
 
@@ -156,11 +156,11 @@ You make one small clump of 5 blades. Unreal copies it thousands of times, so ke
 | **Rotate Z** | 72° |
 | **Move X** | 0.03 m |
 
-1. Choose **Object → Duplicate Objects**, then right-click so the copy stays in place. **Hot shots: Shift+D, right-click**
-2. Rotate it **Z 72** and move it **X 0.03**. **Hot shots: R Z 72 · G X 0.03**
+1. Choose **Object → Duplicate Objects**, then right-click so the copy stays in place. **Shortcut: Shift+D, right-click**
+2. Rotate it **Z 72** and move it **X 0.03**. **Shortcut: R Z 72 · G X 0.03**
 3. Repeat until you have **5** blades.
-4. Choose **Select → All**, then **Object → Join**. The 5 blades become one object. **Hot shots: A, then Ctrl+J**
-5. Choose **Object → Apply → All Transforms**. **Hot shots: Ctrl+A → All Transforms**
+4. Choose **Select → All**, then **Object → Join**. The 5 blades become one object. **Shortcut: A, then Ctrl+J**
+5. Choose **Object → Apply → All Transforms**. **Shortcut: Ctrl+A → All Transforms**
 
 **What changed:** the clump doesn't move, but the N panel (View → Sidebar → Item) now reads Rotation 0 and Scale 1. Unreal gets the size you see.
 
