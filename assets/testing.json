@@ -1,5 +1,12 @@
 [
   {
+    "id": "mlab-area-volume-v15",
+    "date": "Dec 1",
+    "title": "Math: Distance / Area / Volume + Surface area of cubes and boxes (V15)",
+    "url": "/measurement/area-volume/?level=10p&shape=surface",
+    "note": "Math section (Level 10) now has three cards: Distance, Area, Volume. New Area shape: Surface area. The box is drawn beside its net (6 faces unfolded, matching pairs share a colour, with a size key). Box: front + back, top + bottom, left + right, then add. Cube: one face × 6. Convert first or convert after (÷ 6.4516)."
+  },
+  {
     "id": "forklift-fl2",
     "date": "Nov 30",
     "title": "Lift Ready fl2: open pallet pockets, new easy Lesson 0, KEY GUIDE",
@@ -27,7 +34,6 @@
     "url": "/driving/motocross/",
     "note": "Plug in the Xbox controller and press any button: the start card shows a drawing of the controller with what each stick and button does, and a small corner card lights up the stick/button you use while riding (KEYS button turns it on/off). Settings > Controller: Auto / Xbox / PlayStation / Generic changes the names. Stand = HOLD Numpad 8 (or 7 on the top row, controller X, phone STAND); let go = sit. E still toggles."
   },
-
   {
     "id": "sky-f6",
     "date": "Nov 30",
