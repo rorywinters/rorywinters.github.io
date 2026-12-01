@@ -1,5 +1,12 @@
 [
   {
+    "id": "sky-f4",
+    "date": "Nov 30",
+    "title": "Sky Ready f4 — levels off hands-off, Cessna six-pack, sound stops",
+    "url": "/flight/?mission=takeoff",
+    "note": "Bring power back to ~2300 RPM and let go: Learner auto-trim levels the plane (switch in Settings). Pitch bobbing damped. Six-pack panel (airspeed, attitude, altimeter / turn, heading, VSI). Sound stops when the page is hidden or closed."
+  },
+  {
     "id": "rr-citylights-v1",
     "date": "Nov 30",
     "title": "NEW: Road Ready build 42 — City complex traffic lights",

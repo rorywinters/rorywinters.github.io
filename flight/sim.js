@@ -17,7 +17,7 @@
 //  Test hook: window.SKY (advance(), press(), state()...).
 // ==========================================================
 import * as THREE from 'three';
-import { Plane, KT, FT, FPM, AC, STRIKE } from './fdm.js';
+import { Plane, KT, FT, FPM, AC, STRIKE } from './fdm.js?v=4';
 import * as W from './world.js';
 import { makeCessna, makeCockpit, makeFlyingCar, animate } from './planes.js';
 
@@ -29,7 +29,7 @@ const fmt = (v, n = 0) => (Number.isFinite(v) ? v.toFixed(n) : '--');
 const RW = W.RWY;
 
 // ---------- settings (saved in this browser; ?wind=x10 etc. override) ----------
-const SET = Object.assign({ diff: 'learner', mode: 'practice', wind: 'calm', xside: 'right', cloud: 'none', vis: 'clear', rain: 'off', wiper: 'off', skin: 'cessna', sound: 'on', touch: 'auto' },
+const SET = Object.assign({ diff: 'learner', mode: 'practice', wind: 'calm', xside: 'right', cloud: 'none', vis: 'clear', rain: 'off', wiper: 'off', skin: 'cessna', sound: 'on', touch: 'auto', autotrim: 'on' },
   (() => { try { return JSON.parse(localStorage.getItem('sky-settings') || '{}'); } catch (e) { return {}; } })());
 for (const k of Object.keys(SET)) if (Q.get(k)) SET[k] = Q.get(k);
 const saveSet = () => { try { localStorage.setItem('sky-settings', JSON.stringify(SET)); } catch (e) { } };
@@ -227,7 +227,7 @@ function buildSteps(id) {
       { enter: () => radio('"Sky Ready traffic, Cessna C-GSKY, backtracking... no: lining up runway 27, Sky Ready."'.replace('backtracking... no: ', '')) }),
   ];
   if (id === 'takeoff') return [...climbSteps(),
-    STEP('<b>Level off at 1000 ft</b> above the airport: lower the nose a little (<kbd>W</kbd>), power back to about 2300 RPM (<kbd>↓</kbd>), trim. Hold it there.', () => { if (Math.abs(o().aglFt - 1000) < 100 && Math.abs(o().vsFpm) < 300) MS.flags.lvl = (MS.flags.lvl || 0) + 1 / 60; else MS.flags.lvl = 0; return MS.flags.lvl > 5; })];
+    STEP('<b>Level off at 1000 ft</b> above the airport: lower the nose a little (<kbd>W</kbd>), power back to about 2300 RPM (<kbd>↓</kbd>), trim. Hold it there.<small>Full power keeps you climbing: reduce power to ~2300 RPM to level off. In Learner the trim then sets itself for cruise when you let go.</small>', () => { if (Math.abs(o().aglFt - 1000) < 100 && Math.abs(o().vsFpm) < 300) MS.flags.lvl = (MS.flags.lvl || 0) + 1 / 60; else MS.flags.lvl = 0; return MS.flags.lvl > 5; })];
   if (id === 'turns') return [
     STEP('<b>Straight and level:</b> hold 2000 ft (±100) and heading 360 for 15 seconds. Small <kbd>W</kbd>/<kbd>S</kbd>, then trim (<kbd>Q</kbd>/<kbd>E</kbd>).', () => MS.stepT > 15),
     STEP('<b>Turn LEFT to heading 270.</b> <kbd>A</kbd>+<kbd>S</kbd> to roll to about 20° of bank, let go of A, hold a little <kbd>S</kbd> so you don\'t lose height. Roll out with <kbd>D</kbd>+<kbd>S</kbd> about 10° before 270.', () => hdgNear(270, 8) && Math.abs(o().bank) < 0.17),
@@ -573,7 +573,8 @@ function buildGuide() {
 // ---------- sound (Web Audio; starts after the first key or tap) ----------
 const AU = { ctx: null };
 function startAudio() {
-  if (AU.ctx || SET.sound !== 'on') return;
+  if (AU.ctx && AU.ctx.state === 'suspended') audioResume();
+  if (AU.ctx || SET.sound !== 'on' || document.hidden) return;
   try {
     const c = new (window.AudioContext || window.webkitAudioContext)(); AU.ctx = c;
     const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 600;
@@ -584,8 +585,26 @@ function startAudio() {
     AU.h1 = c.createOscillator(); AU.h1.type = 'triangle'; AU.h1.frequency.value = 1450; AU.h1.connect(AU.horn); AU.h1.start();
   } catch (e) { AU.ctx = null; }
 }
+// Rory: the sound kept playing after he closed the simulator. Silence it whenever the page is
+// hidden, left or a link (Lessons / Home) is clicked; close it when the page goes away.
+function audioStop(close) {
+  const c = AU.ctx; if (!c) return;
+  try { AU.eng.gain.value = 0; AU.horn.gain.value = 0; } catch (e) { }
+  if (close) { try { AU.o1.stop(); AU.o2.stop(); AU.h1.stop(); } catch (e) { } try { c.close(); } catch (e) { } AU.ctx = null; AU.closed = true; }
+  else if (c.state === 'running') c.suspend().catch(() => { });
+}
+function audioResume() { if (AU.ctx && !document.hidden && AU.ctx.state === 'suspended') AU.ctx.resume().catch(() => { }); }
+document.addEventListener('visibilitychange', () => { if (document.hidden) audioStop(false); else audioResume(); });
+addEventListener('pagehide', () => audioStop(true));
+addEventListener('beforeunload', () => audioStop(true));
+addEventListener('pageshow', (e) => { if (e.persisted) AU.closed = false; });   // back from the cache: the next key starts the sound again
+document.addEventListener('click', (e) => {     // a link that leaves the simulator (Lessons, Home, the site menu)
+  const a = e.target && e.target.closest && e.target.closest('a[href]');
+  if (a && a.target !== '_blank' && !a.getAttribute('href').startsWith('#')) audioStop(false);
+}, true);
 function soundTick() {
-  if (!AU.ctx) return;
+  if (!AU.ctx || document.hidden) return;
+  if (AU.ctx.state === 'suspended') return;
   const o = plane.out, on = SET.sound === 'on' && !S.paused;
   const rpm = o.rpm || 0;
   AU.o1.frequency.value = 20 + rpm / 60 * 2; AU.o2.frequency.value = 40 + rpm / 60 * 4;
@@ -613,8 +632,8 @@ addEventListener('blur', () => keys.clear());
 function keyAction(c, shift) {
   if (c === 'KeyF') { ctl.flaps = Math.min(3, ctl.flaps + 1); say('Flaps ' + AC.FLAPS[ctl.flaps] + '°'); }
   else if (c === 'KeyR') { ctl.flaps = Math.max(0, ctl.flaps - 1); say('Flaps ' + AC.FLAPS[ctl.flaps] + '°'); }
-  else if (c === 'KeyQ') ctl.trim = clamp(ctl.trim - 0.04, -1, 1);
-  else if (c === 'KeyE') ctl.trim = clamp(ctl.trim + 0.04, -1, 1);
+  else if (c === 'KeyQ') { ctl.trim = clamp(ctl.trim - 0.04, -1, 1); CT.trimT = simT; }
+  else if (c === 'KeyE') { ctl.trim = clamp(ctl.trim + 0.04, -1, 1); CT.trimT = simT; }
   else if (c === 'KeyK') toggleBelt();
   else if (c === 'KeyL') toggleLight();
   else if (c === 'Enter') startEngine();
@@ -779,7 +798,7 @@ let panelPx = 0;
 function resize() {
   const w = innerWidth, h = innerHeight;
   renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
-  const ph = Math.round(touch.on ? clamp(h * 0.27, 90, 220) : viewMode === 'cockpit' ? clamp(h * 0.3, 110, 300) : clamp(h * 0.22, 90, 210));
+  const ph = Math.round(touch.on ? clamp(h * 0.27, 90, 220) : viewMode === 'cockpit' ? clamp(h * 0.36, 110, 340) : clamp(h * 0.27, 90, 250));
   document.body.style.setProperty('--panelH', ph + 'px'); document.body.style.setProperty('--panelHpx', ph);
   panelPx = ph;
   const r = pcv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
@@ -791,8 +810,30 @@ function drawPanel() {
   const g = pg; g.setTransform(d, 0, 0, d, 0, 0);
   g.fillStyle = viewMode === 'cockpit' ? '#24272b' : 'rgba(30,33,37,.9)'; g.fillRect(0, 0, Wd, H);
   g.fillStyle = '#1a1c1f'; g.fillRect(0, 0, Wd, 4);
+  // Cessna 172 'six-pack' (Rory: "check whether the instrument layout looks like a Cessna's"):
+  // top row airspeed, attitude, altimeter; bottom row turn coordinator, heading, vertical speed;
+  // then the tachometer, throttle (black) and mixture (red) in the centre, and the small gauges on the right.
+  const R6 = Math.min((H - 10) / 2 / 2.42, Wd / 13.5);
   const Rf = Math.min(H * 0.4, Wd / 16.5);
-  if (Rf >= 40) {
+  if (R6 >= 30) {
+    const R = R6, gap = R * 2.3, x0 = R * 1.25 + 6, rowH = (H - 6) / 2, cy1 = 4 + R * 1.1, cy2 = 4 + rowH + R * 1.1;
+    const xs = [x0, x0 + gap, x0 + gap * 2];
+    asi(xs[0], cy1, R, o.kias); attitude(xs[1], cy1, R, o.pitch, o.bank); altimeter(xs[2], cy1, R, o.altFt);
+    turnCo(xs[0], cy2, R, o); heading(xs[1], cy2, R, o.hdg); vsi(xs[2], cy2, R, o.vsFpm);
+    const lbl = [fmt(o.kias) + ' kt', fmt(o.pitch * 57.3) + '° / ' + fmt(Math.abs(o.bank * 57.3)) + '°', fmt(o.altFt) + ' ft', Math.abs(o.ball) < 0.25 ? 'ball centred' : o.ball > 0 ? 'ball → right' : 'ball ← left', String(Math.round(o.hdg) % 360).padStart(3, '0') + '°', (o.vsFpm > 0 ? '+' : '') + fmt(Math.round(o.vsFpm / 10) * 10) + ' fpm'];
+    g.textAlign = 'center'; g.font = `800 ${Math.round(clamp(R * 0.24, 10, 17))}px system-ui`;
+    lbl.forEach((t, i) => { g.fillStyle = i === 0 && o.stallWarn ? '#ff5a4a' : '#ffffff'; g.fillText(t, xs[i % 3], (i < 3 ? cy1 : cy2) + R * 1.3); });
+    // engine column: tachometer (top), oil temp / pressure (bottom)
+    const xt = xs[2] + gap;
+    tach(xt, cy1, R, o.rpm || 0);
+    g.fillStyle = '#ffffff'; g.textAlign = 'center'; g.font = `800 ${Math.round(clamp(R * 0.24, 10, 17))}px system-ui`; g.fillText(fmt(Math.round((o.rpm || 0) / 10) * 10) + ' RPM', xt, cy1 + R * 1.3);
+    engineMini(xt - R, cy2 - R * 0.9, R * 2, R * 2.1, o);
+    // throttle and mixture in the centre
+    const smW = Math.min(R * 5, Wd - xt - R * 4.4), xsm = Wd - smW - 10;
+    const lw = Math.max(70, R * 2.1), xc = Math.max(xt + R * 1.3, (xt + R * 1.2 + xsm) / 2 - lw / 2);
+    levers(xc, 10, lw, H - 20);
+    smalls(xsm, 8, smW, H - 14, o, true);
+  } else if (Rf >= 40) {
     const gap = Rf * 2.28, x0 = Math.max(Rf * 1.25, (Wd - (gap * 6 + Rf * 3.4)) / 2 + Rf), cy = H * 0.45;
     const xs = [0, 1, 2, 3, 4, 5].map(i => x0 + i * gap);
     asi(xs[0], cy, Rf, o.kias); attitude(xs[1], cy, Rf, o.pitch, o.bank); altimeter(xs[2], cy, Rf, o.altFt);
@@ -875,19 +916,41 @@ function turnCo(x, y, r, o) {
   g.strokeStyle = '#111'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(x - r * 0.12, ty - r * 0.12); g.lineTo(x - r * 0.12, ty + r * 0.12); g.moveTo(x + r * 0.12, ty - r * 0.12); g.lineTo(x + r * 0.12, ty + r * 0.12); g.stroke();
   g.fillStyle = '#111'; g.beginPath(); g.arc(x + clamp(o.ball || 0, -1, 1) * r * 0.38, ty, r * 0.1, 0, 7); g.fill();
 }
-function smalls(x, y, w, h, o) {
+function smalls(x, y, w, h, o, noRpm) {
   const g = pg; if (w < 60) return;
   const row = (i, label, val, frac, col) => {
     const yy = y + i * (h / 5); g.fillStyle = '#9aa6b4'; g.font = `700 ${Math.round(Math.min(12, h / 16))}px system-ui`; g.textAlign = 'left'; g.fillText(label, x, yy + 12);
     g.fillStyle = '#fff'; g.font = `800 ${Math.round(Math.min(16, h / 12))}px system-ui`; g.textAlign = 'right'; g.fillText(val, x + w, yy + 13);
     if (frac !== null) { g.fillStyle = '#333'; g.fillRect(x, yy + 18, w, 6); g.fillStyle = col || '#4da3ff'; g.fillRect(x, yy + 18, w * clamp(frac, 0, 1), 6); }
   };
-  row(0, 'THROTTLE · RPM', fmt(Math.round(o.rpm / 10) * 10), ctl.thr, '#4da3ff');
+  if (noRpm) row(0, 'THROTTLE', fmt(Math.round(ctl.thr * 100)) + '%', ctl.thr, '#4da3ff');
+  else row(0, 'THROTTLE · RPM', fmt(Math.round(o.rpm / 10) * 10), ctl.thr, '#4da3ff');
   row(1, 'FLAPS', fmt(o.flaps) + '° (' + AC.FLAPS[ctl.flaps] + '°)', o.flaps / 30, '#ddd');
   const yy = y + 2 * (h / 5); row(2, 'TRIM (T/O = green)', trimTxt(), null);
   g.fillStyle = '#333'; g.fillRect(x, yy + 18, w, 6); g.fillStyle = '#2ad14e'; g.fillRect(x + w * (TO_TRIM[0] + 1) / 2, yy + 18, w * (TO_TRIM[1] - TO_TRIM[0]) / 2, 6); g.fillStyle = '#fff'; g.fillRect(x + w * (ctl.trim + 1) / 2 - 2, yy + 15, 4, 12);
   row(3, 'WIND', windFromText(), null);
   row(4, 'FUEL L / R', 'FULL / FULL', 1, '#2ad14e');
+}
+
+function tach(x, y, r, rpm) {
+  bezel(x, y, r); const A = (v) => (clamp(v, 0, 3500) / 3500) * Math.PI * 1.5 - Math.PI * 0.75;
+  arc(x, y, r * 0.83, A(2100), A(2700), '#2ad14e', r * 0.07); arc(x, y, r * 0.83, A(2690), A(2730), '#ff2a1a', r * 0.12);
+  ticks(x, y, r, 35, -Math.PI * 0.75, Math.PI * 0.75, 5, (i) => i % 10 === 0 ? String(i) : null);
+  pg.fillStyle = '#aaa'; pg.font = `700 ${Math.round(r * 0.12)}px system-ui`; pg.textAlign = 'center'; pg.fillText('RPM', x, y - r * 0.3); pg.fillText('x100', x, y + r * 0.36);
+  needle(x, y, A(rpm), r * 0.82, r * 0.05, '#fff');
+}
+function engineMini(x, y, w, h, o) {
+  const g = pg, run = ctl.engine ? 1 : 0, rows = [['OIL TEMP', run ? 0.55 : 0.1], ['OIL PRESS', run ? clamp(0.35 + (o.rpm || 0) / 6000, 0, 0.85) : 0], ['FUEL L', 1], ['FUEL R', 1]];
+  g.fillStyle = '#16181b'; g.fillRect(x, y, w, h);
+  rows.forEach(([k, v], i) => { const yy = y + 6 + i * (h - 8) / 4; g.fillStyle = '#9aa6b4'; g.font = `700 ${Math.round(clamp(w / 11, 8, 11))}px system-ui`; g.textAlign = 'left'; g.fillText(k, x + 5, yy + 9); g.fillStyle = '#333'; g.fillRect(x + 5, yy + 13, w - 10, 5); g.fillStyle = '#2ad14e'; g.fillRect(x + 5, yy + 13, (w - 10) * v, 5); });
+}
+function levers(x, y, w, h) {       // throttle (light knob, easy to see on the dark panel) and mixture (red knob): pushed in = full
+  const g = pg, lv = (cx, frac, col, lab) => {
+    g.fillStyle = '#111'; g.fillRect(cx - 3, y + 14, 6, h - 30);
+    const ky = y + 14 + (1 - frac) * (h - 44); g.fillStyle = col; g.beginPath(); g.arc(cx, ky + 7, Math.min(11, w * 0.18), 0, 7); g.fill();
+    g.fillStyle = '#9aa6b4'; g.font = '700 10px system-ui'; g.textAlign = 'center'; g.fillText(w < 90 ? lab.slice(0, 3) : lab, cx, y + h - 2);
+  };
+  lv(x + w * 0.25, ctl.thr, '#e8e8e8', 'THROTTLE'); lv(x + w * 0.75, ctl.engine || S.crank > 0 ? 1 : 0, '#d0242c', 'MIXTURE');
 }
 
 // ---------- settings panel, lesson menu, start card ----------
@@ -907,7 +970,7 @@ function openSettings() { $('setPanel').hidden = false; $('setBtn').classList.ad
 function closeSettings() { $('setPanel').hidden = true; $('setBtn').classList.remove('on'); S.paused = !!S.wasPaused; }
 function openList() { fillList($('mlistOl')); $('mlistSum').textContent = `${MISTAKES.length} mistake${MISTAKES.length === 1 ? '' : 's'} so far · Points: ${MISTAKES.length ? '−' + MISTAKES.length : 0}`; $('mlistCard').hidden = false; }
 function setupUI() {
-  for (const [id, k] of [['sDiff', 'diff'], ['sMode', 'mode'], ['sWind', 'wind'], ['sXside', 'xside'], ['sCloud', 'cloud'], ['sVis', 'vis'], ['sRain', 'rain'], ['sWiper', 'wiper'], ['sSkin', 'skin'], ['sSound', 'sound'], ['sTouch', 'touch']]) {
+  for (const [id, k] of [['sDiff', 'diff'], ['sMode', 'mode'], ['sWind', 'wind'], ['sXside', 'xside'], ['sCloud', 'cloud'], ['sVis', 'vis'], ['sRain', 'rain'], ['sWiper', 'wiper'], ['sSkin', 'skin'], ['sSound', 'sound'], ['sTouch', 'touch'], ['sAutoTrim', 'autotrim']]) {
     const el = $(id); el.value = SET[k];
     el.onchange = () => {
       SET[k] = el.value; saveSet();
@@ -919,7 +982,7 @@ function setupUI() {
       if (k === 'sound' && SET.sound === 'off' && AU.ctx) { AU.eng.gain.value = 0; AU.horn.gain.value = 0; }
     };
   }
-  $('setHelp').innerHTML = '<b>Keys</b>' + keysHTML() + '<p><b>Air rules used here</b> (simplified): left-hand circuit at 1000 ft above the airport; at least 1000 ft over the town; seatbelt and harness before the engine starts; landing light on in the circuit; give way to planes on final; keep above the stall speed; stay on the runway and taxiway. Sources: <a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-96-433/section-602.96.html" target="_blank" rel="noreferrer">CARs 602.96</a>, <a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-96-433/section-602.14.html" target="_blank" rel="noreferrer">CARs 602.14</a>, <a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-96-433/section-605.27.html" target="_blank" rel="noreferrer">CARs 605.27</a>, <a href="https://tc.canada.ca/en/aviation/publications/aviation-safety-letter/issue-3-2024/back-circuit-changes-tc-aim" target="_blank" rel="noreferrer">Transport Canada: Back into the Circuit</a>.</p><p>The altimeter shows feet above the airport (the airport is at 0 ft here). Learner: the bank stops near 50°, the wing is kept just short of the stall (except in the stall lesson), gusts are softer, and a pink guide line shows the circuit and the glide slope.</p>';
+  $('setHelp').innerHTML = '<b>Keys</b>' + keysHTML() + '<p><b>Air rules used here</b> (simplified): left-hand circuit at 1000 ft above the airport; at least 1000 ft over the town; seatbelt and harness before the engine starts; landing light on in the circuit; give way to planes on final; keep above the stall speed; stay on the runway and taxiway. Sources: <a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-96-433/section-602.96.html" target="_blank" rel="noreferrer">CARs 602.96</a>, <a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-96-433/section-602.14.html" target="_blank" rel="noreferrer">CARs 602.14</a>, <a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-96-433/section-605.27.html" target="_blank" rel="noreferrer">CARs 605.27</a>, <a href="https://tc.canada.ca/en/aviation/publications/aviation-safety-letter/issue-3-2024/back-circuit-changes-tc-aim" target="_blank" rel="noreferrer">Transport Canada: Back into the Circuit</a>.</p><p>The altimeter shows feet above the airport (the airport is at 0 ft here). Learner: the bank stops near 50°, the wing is kept just short of the stall (except in the stall lesson), gusts are softer, the trim sets itself for level cruise when the power is about 2300 RPM and you let go (AUTO-TRIM), and a pink guide line shows the circuit and the glide slope.</p>';
   $('keysTable').innerHTML = keysHTML().replace(/^<table>|<\/table>$/g, '');
   const sel = $('lessonSel');
   for (const l of LESSONS) { const op = document.createElement('option'); op.value = l.id; op.textContent = (l.n ? l.n + '. ' : '') + l.name; sel.appendChild(op); }
@@ -944,13 +1007,36 @@ function setupUI() {
   $('viewBtn').textContent = viewMode === 'cockpit' ? 'VIEW: COCKPIT' : 'VIEW: CHASE'; document.body.classList.toggle('chase', viewMode === 'chase');
 }
 
+// ---------- cruise auto-trim (Learner) ----------
+// Rory: "when I take my fingers off the keys you'd think it would level out and not climb".
+// Like a real 172 the plane flies back to the speed it is TRIMMED for: with the take-off trim
+// (about 70 kt) and cruise power it climbs. In Learner, once the power is back to cruise
+// (about 2100-2450 RPM) and the stick is let go, the trim winds itself slowly toward level
+// flight (about 105 kt at 2300 RPM), like an instructor trimming for you. Full power: no help,
+// so the plane climbs at the trimmed speed. Settings -> AUTO-TRIM turns it off.
+const CT = { trimT: -99, hands: 0, told: false, hintT: 0 };
+function cruiseTrim(dt) {
+  const o = plane.out;
+  const handsOff = Math.abs(ctl.elev) < 0.02 && !keys.has('KeyW') && !keys.has('KeyS') && !(touch.on && touch.y);
+  CT.hands = handsOff ? CT.hands + dt : 0;
+  // hint: full power left on after the climb
+  if (!o.onGround && o.aglFt > 850 && ctl.thr > 0.97 && Math.abs(o.vsFpm) > 300 && ['takeoff', 'circuit', 'xc', 'free'].includes(lesson) && (CT.hintT -= dt) <= 0) {
+    CT.hintT = 12; say('Reduce power to ~2300 RPM (↓) to level off. Full power = climb.', 4);
+  }
+  if (!learner() || SET.autotrim === 'off' || o.onGround || o.aglFt < 300 || plane.flapPos > 1 || o.stallWarn) return;
+  if (o.rpm < 2100 || o.rpm > 2450 || ctl.thr > 0.97 || CT.hands < 1.5 || simT - CT.trimT < 4 || Math.abs(o.bank) > 0.35) return;
+  const before = ctl.trim;
+  ctl.trim = clamp(ctl.trim + clamp(-o.vsFpm * 0.0002, -0.04, 0.04) * dt, -0.45, 0.6);
+  if (!CT.told && Math.abs(ctl.trim - before) > 1e-4 && Math.abs(o.vsFpm) > 150) { CT.told = true; say('Auto-trim: setting the trim for level cruise (Learner).', 3); }
+}
+
 // ---------- the main loop ----------
 const DT = 1 / 240;
 let acc = 0, last = performance.now(), simT = 0;
 function simStep(dt) {
   if (S.paused || !$('startCard').hidden && !S.auto) return;
   simT += dt;
-  if (S.auto) S.auto(plane.out, ctl, simT); else readControls(dt);
+  if (S.auto) S.auto(plane.out, ctl, simT); else { readControls(dt); cruiseTrim(dt); }
   if (S.crank > 0) { S.crank -= dt; if (S.crank <= 0) { ctl.engine = true; updLamps(); say('Engine running.'); } }
   plane.wind.copy(windNow(simT));
   acc += dt;

@@ -29,6 +29,7 @@ export const AC = {
   CYb: -0.31, CYdr: 0.187,
   Clb: -0.089, Clp: -0.47, Clr: 0.096, Clda: 0.178, Cldr: 0.0147,
   Cnb: 0.065, Cnp: -0.03, Cnr: -0.099, Cnda: 0.053, Cndr: 0.0657,
+  Cmud: 0.02,
   maxDe: 0.30, maxDa: 0.13, maxDr: 0.30, trimDe: 0.10,
   thrustStatic: 2300, power: 70000,                // N, W of thrust power (prop efficiency included)
   FLAPS: [0, 10, 20, 30],
@@ -60,7 +61,7 @@ export class Plane {
     this.out = {};
     this.flapPos = 0;              // degrees, moves slowly toward the selected notch
     this.dropSign = 1; this.inStall = false;
-    this.ball = 0; this.t = 0; this.events = [];
+    this.ball = 0; this.t = 0; this.events = []; this.dVf = 0;
     this.contact = [false, false, false]; this.gearLoad = [0, 0, 0];
   }
   // place the plane: hdg in degrees (0 = north, 90 = east)
@@ -73,7 +74,7 @@ export class Plane {
     this.flapPos = AC.FLAPS[o.flaps || 0];
     const gy = this.world.groundY(o.x, o.z);
     this.pos.set(o.x, o.onGround ? gy + 1.22 + 0.05 : gy + (o.agl || 300), o.z);
-    this.inStall = false; this.ball = 0; this.events = []; this.airT = o.onGround ? 0 : 30; this.groundT = 0;
+    this.inStall = false; this.ball = 0; this.events = []; this.dVf = 0; this.Vp = undefined; this.airT = o.onGround ? 0 : 30; this.groundT = 0;
     this.crashed = null; this.out = {};
   }
   cl(a, f) {                       // lift coefficient (f = flaps 0..1)
@@ -131,7 +132,13 @@ export class Plane {
     const overS = Math.max(0, alpha - aS);
     let CD = AC.CD0 + AC.K * CL * CL + 0.05 * f + 1.1 * overS + 0.25 * beta * beta;
     const CY = AC.CYb * beta - AC.CYdr * dr;
-    let Cm = AC.Cm0 + AC.Cma * alpha + AC.Cmq * qr * AC.c / (2 * Ve) + AC.Cmde * de + AC.Cmf * f - 0.5 * overS;
+    // phugoid damper: a small nose-up moment while the plane speeds up (nose-down while it slows),
+    // so a hands-off plane settles back to its trimmed speed instead of porpoising up and down
+    if (this.Vp === undefined) this.Vp = V;
+    const dVdt = (V - this.Vp) / Math.max(dt, 1e-4); this.Vp = V;
+    this.dVf += (clamp(dVdt, -5, 5) - this.dVf) * Math.min(1, dt * 2);
+    const phug = o.onGround || this.airT < 3 ? 0 : AC.Cmud * clamp(this.dVf, -2, 2);
+    let Cm = AC.Cm0 + phug + AC.Cma * alpha + AC.Cmq * qr * AC.c / (2 * Ve) + AC.Cmde * de + AC.Cmf * f - 0.5 * overS;
     const clpK = overS > 0 ? 0.35 : 1;
     let Cl = AC.Clb * beta + AC.Clp * clpK * p * AC.b / (2 * Ve) + AC.Clr * r * AC.b / (2 * Ve) + AC.Clda * da - AC.Cldr * dr;
     let Cn = AC.Cnb * beta + AC.Cnp * p * AC.b / (2 * Ve) + AC.Cnr * r * AC.b / (2 * Ve) - AC.Cnda * (L ? 0.5 : 1) * da + AC.Cndr * dr;
