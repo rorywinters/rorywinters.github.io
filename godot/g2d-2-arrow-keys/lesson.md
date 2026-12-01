@@ -67,7 +67,9 @@ Spin | rotation += 2 * delta | Turns while it moves
 | **Path** | res://sprite_2d.gd (filled in for you) |
 
 1. Open your **MyFirst2D** project. In the **Scene** dock, click **Sprite2D**.
-2. Right-click **Sprite2D** and choose **Attach Script**. Or click the **Attach Script** button ![Attach Script button: a scroll with a green plus](../../assets/godot/icon-attach-script.png) at the top of the Scene dock. The **Attach Node Script** window opens.
+2. Right-click **Sprite2D** and choose **Attach Script** ![Attach Script... in the right-click menu](../../assets/godot/menu-item-attach-script.png). Or click the **Attach Script** button ![Attach Script button: a scroll with a green plus](../../assets/godot/icon-attach-script.png) at the top of the Scene dock. The **Attach Node Script** window opens.
+
+@figure ../../assets/godot/node-right-click-menu.png Right-clicking a node in the Scene dock opens this menu. Attach Script is in the middle; Rename and Duplicate are here too.
 3. Set **Template** to **Object: Empty**, and leave the rest. Click **Create**.
 4. The **Script** screen opens with one line: `extends Sprite2D`. A scroll icon now shows beside Sprite2D in the Scene dock.
 

@@ -94,7 +94,7 @@ func _process(delta):
 | **Box2** | `-3` | `2` |
 | **Box3** | `3` | `-4` (spins the other way) |
 
-1. Right-click **Box** and choose **Duplicate** (Shortcut: Ctrl+D). Do it twice. **Box2** and **Box3** appear. They're all in the same spot.
+1. Right-click **Box** and choose **Duplicate** ![Duplicate in the right-click menu](../../assets/godot/menu-item-duplicate.png) (Shortcut: Ctrl+D). Do it twice. **Box2** and **Box3** appear. They're all in the same spot.
 2. Set each one's **Position x** and **Spin Speed** from the table.
 3. Click **Run Current Scene** (top-right; Shortcut: F6). One spins slowly, one at normal speed, and one fast the other way.
 

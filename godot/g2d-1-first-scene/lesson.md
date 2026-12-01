@@ -127,7 +127,7 @@ More logos | Ctrl+D duplicate × 3 | Modulate colours · Rotation 45°
 
 @figure ../../assets/godot/editor-2d-node2d-root.png After clicking 2D Scene: Node2D is the root in the Scene dock, and the purple-blue rectangle in the viewport is the edge of the game window.
 
-2. Click the name **Node2D** (the words, not the blue circle icon beside them). When it turns into a box you can type in, type `Main` and press **Enter**. If it doesn't, right-click **Node2D** and choose **Rename** (Shortcut: F2).
+2. Click the name **Node2D** (the words, not the blue circle icon beside them). When it turns into a box you can type in, type `Main` and press **Enter**. If it doesn't, right-click **Node2D** and choose **Rename** ![Rename in the right-click menu](../../assets/godot/menu-item-rename.png). **Shortcut: F2**
 
 @figure ../../assets/godot/scene-dock-node2d.png The Scene dock: click the word Node2D to rename it, not the blue circle beside it.
 
@@ -208,7 +208,7 @@ Optional. A row of coloured logos.
 | **Modulate** | a different colour on each |
 | **Rotation** (Transform) | `45` ° on one of them |
 
-1. Right-click **Sprite2D** and choose **Duplicate** (Shortcut: Ctrl+D). Do it three times. Three copies appear in the Scene dock.
+1. Right-click **Sprite2D** and choose **Duplicate** ![Duplicate in the right-click menu](../../assets/godot/menu-item-duplicate.png). **Shortcut: Ctrl+D** Do it three times. Three copies appear in the Scene dock.
 2. Move each one, open **Visibility → Modulate** in the Inspector, and pick a colour. Run it with **Run Project** (▶, top-right).
 
 ## Troubleshooting

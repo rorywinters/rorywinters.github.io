@@ -143,7 +143,7 @@ Optional. A ledge to jump onto.
 | CollisionShape2D Size | `300` × `40` |
 | ColorRect Position / Size | `-150`, `-20` / `300` × `40` |
 
-1. Right-click **StaticBody2D** and choose **Duplicate** (Shortcut: Ctrl+D). On the copy's CollisionShape2D, click the shape and choose **Make Unique**, so changing its size doesn't change the floor. Then set the values above.
+1. Right-click **StaticBody2D** and choose **Duplicate** ![Duplicate in the right-click menu](../../assets/godot/menu-item-duplicate.png) (Shortcut: Ctrl+D). On the copy's CollisionShape2D, click the shape and choose **Make Unique**, so changing its size doesn't change the floor. Then set the values above.
 2. If the ledge is too high to reach, change `JUMP_VELOCITY` to `-600.0`.
 
 ## Troubleshooting

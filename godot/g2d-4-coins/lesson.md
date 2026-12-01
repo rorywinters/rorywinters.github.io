@@ -129,7 +129,7 @@ func _on_body_entered(body: Node2D) -> void:
 
 ## Extra · Finished early?
 
-Optional. A trail of coins. Right-click a coin in the level, choose **Duplicate** (Shortcut: Ctrl+D), and move the copy. Make 8 coins leading up to your ledge from Lesson 3, if you built it.
+Optional. A trail of coins. Right-click a coin in the level, choose **Duplicate** ![Duplicate in the right-click menu](../../assets/godot/menu-item-duplicate.png) (Shortcut: Ctrl+D), and move the copy. Make 8 coins leading up to your ledge from Lesson 3, if you built it.
 
 ## Troubleshooting
 
