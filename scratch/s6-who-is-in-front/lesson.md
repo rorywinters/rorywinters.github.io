@@ -1,0 +1,107 @@
+---
+title: Who's in Front?
+program: Scratch
+blurb: Make the cat walk behind the crate when it's farther away and in front when it's closer, by comparing y positions and changing layers. Then fade far things into the haze. This is depth sorting, which 3D engines do automatically. About 25 minutes.
+---
+Walk your cat up past the crate and something looks wrong: it's always drawn on top, even when it should be behind. You fix it by checking who is farther away and changing the drawing order. 3D engines do this for every pixel with a **depth buffer**; in Scratch you do it with one if block. These steps are for Scratch 3 at [scratch.mit.edu](https://scratch.mit.edu).
+
+- **Learning objective:** We are learning to sort sprites by depth so nearer things are drawn in front.
+- **Prior knowledge:** [Far Away Looks Small](../s5-far-looks-small/) (the size formula, y as depth)
+- **File you need:** your `depth-world-2.sb3` from Lesson 4
+- **Time:** about 25 minutes
+
+### Success criteria
+
+- I can see the layer problem and explain why it happens.
+- I can read another sprite's y position with the **of** block.
+- I can switch the cat between the front and back layer so it walks behind the crate.
+
+### Key vocabulary
+
+| Word | Meaning |
+| --- | --- |
+| **Layer** | Scratch draws sprites in order, like sheets of paper. The front layer is drawn last, on top. |
+| **Depth sorting** | Drawing far things first and near things last, so near things cover far ones. |
+| **Depth buffer** | How 3D engines sort: they remember how far away every pixel is and keep the nearest. |
+| **Sensing "of" block** | Reads a value, like y position, from a different sprite. |
+
+**The Scratch series:** [0 Meet Scratch](../s1-meet-scratch/) · [1 Smooth moves](../s2-forever-and-if/) · [2 Walk animation](../s3-walk-animation/) · [3 Draw a shaded box](../s4-shaded-box/) · [4 Far away looks small](../s5-far-looks-small/) · 5 Who's in front? (this lesson) · [6 The road comes to you](../s7-road-comes-to-you/) · [7 Dodge the barrels](../s8-dodge-the-barrels/) · [8 Score and speed](../s9-score-and-speed/) · [9 Title screen and game over](../s10-title-and-game-over/)
+
+| Colour | Meaning |
+| --- | --- |
+| Green | Safe to change. No real effect on speed. |
+| Amber | Raises the load a little. Fine at the values given. |
+| Red | Use with caution. Big effect on speed or memory. |
+
+This lesson has no amber or red settings.
+
+### Where things are
+
+Same places as in [Lesson 3](../s4-shaded-box/). The **( backdrop # ) of ( Stage )** block is near the bottom of **Sensing** (light blue).
+
+```brief
+Part 1 · See the problem
+1 · Look | Load depth-world-2.sb3 · Title depth-world-3 | Walk the cat up behind the crate: cat still on top
+Part 2 · Read the crate's depth
+2 · Of block | Sensing: (backdrop #) of (Stage) | change to (y position) of (Crate)
+Part 3 · Sort the layers
+3 · Sort | in the cat's forever: if y position < (y position of Crate) | go to front layer · else go to back layer
+Extra · Finished early? (optional)
+Haze | in forever: set ghost effect to ((y position + 180) ÷ 6)
+```
+
+## Part 1 · See the problem
+
+1. Open `depth-world-2.sb3` and name it `depth-world-3`.
+2. Click the green flag. Walk the cat to just above the crate (farther away), then left and right across it.
+3. The small, far-away cat is drawn on top of the crate. It looks like it's floating in front.
+
+Scratch draws whichever sprite was moved or clicked last on top. It knows nothing about near and far.
+
+- [ ] You can see the far-away cat drawn in front of the crate
+
+## Part 2 · Read the crate's depth
+
+| Block (Sensing) | Left dropdown | Right dropdown |
+| --- | --- | --- |
+| **( ) of ( )** | **y position** | **Crate** |
+
+1. Click the **cat** and **Sensing**. Near the bottom, find **(backdrop #) of (Stage)**. Drag it into an empty spot.
+2. Change the **right** dropdown first, from **Stage** to **Crate**. Then change the left one to **y position**.
+3. Click the block. A bubble shows `-20`, the crate's y position.
+
+> **Pick the right one:** change the right dropdown (the sprite) first. The left list changes to fit it.
+
+- [ ] Clicking the block shows the crate's y position, -20
+
+## Part 3 · Sort the layers
+
+| Add inside the cat's **forever** | Blocks |
+| --- | --- |
+| Sort | **if < (y position) < ( (y position) of (Crate) ) > then** → **go to [front] layer** **else** → **go to [back] layer** |
+
+1. Drag **if < > then else** (Control) into the cat's forever loop, at the bottom.
+2. Put **( ) < ( )** (Operators) in its hole. Put the cat's own **y position** (Motion) on the left, and your **(y position) of (Crate)** block on the right.
+3. In the top mouth, put **go to [front] layer** (Looks).
+4. In the **else** mouth, put another **go to [front] layer** and change it to **back**.
+5. Click the green flag. Walk above the crate: the cat goes behind it. Walk below: the cat is in front.
+
+A lower y is nearer to you, so if the cat's y is lower than the crate's, the cat is nearer and goes in front. The backdrop always stays at the very back.
+
+- [ ] Above the crate, the cat walks behind it
+- [ ] Below the crate, the cat walks in front of it
+- [ ] Saved as **depth-world-3.sb3**
+
+## Extra · Finished early?
+
+Optional. Far-off things look hazy. In the cat's forever loop add **set [ghost] effect to ( ( (y position) + (`180`) ) / (`6`) )** (Looks). The cat fades a little as it walks toward the horizon. Give the crate the same block in its script.
+
+## Troubleshooting
+
+| Problem | Fix |
+| --- | --- |
+| The **of** block shows the wrong number | Check the right dropdown says **Crate** and the left says **y position**. |
+| The cat is behind the crate when it's below it | The **<** is the wrong way round, or front and back are swapped. |
+| The cat flickers in front and behind | The cat's feet line up with the crate's. Walk a bit higher or lower; that's the swap point. |
+| The cat went behind the grass | It can't: the backdrop is always last. If the cat vanished, check it's not hidden behind the crate. |
+| The whole cat turned see-through | The ghost value is too high. Check the formula adds 180 and divides by 6. |

@@ -1,5 +1,12 @@
 [
   {
+    "id": "scratch-10-lessons-dec1",
+    "date": "Dec 1",
+    "title": "New Scratch section: 10 lessons + outside Scratch Team videos",
+    "url": "/scratch/",
+    "note": "Scratch card is first on the home page. Groups: Getting Started (0–2), Thinking in 3D (3–5), Barrel Run: a Fake-3D Game (6–9). Written without screenshots: please test the paint editor steps in Lessons 3 and 4 (Paint button, Convert to Bitmap, Reshape corners, colour sliders). Outside videos box at the bottom of the Scratch page has 10 Scratch Team tutorials."
+  },
+  {
     "id": "lesson-end-buttons-dec1",
     "date": "Dec 1",
     "title": "Home + Next Lesson buttons at the end of every lesson",

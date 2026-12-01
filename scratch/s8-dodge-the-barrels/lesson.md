@@ -1,0 +1,155 @@
+---
+title: Dodge the Barrels
+program: Scratch
+blurb: Draw a car seen from behind and steer it with the arrow keys, then spawn orange barrels in three lanes that spread apart as they come toward you. Hit one and the game stops. About 40 minutes.
+---
+Now the road needs a driver and something to dodge. You draw a car from behind, steer it left and right, and send barrels down three lanes. The lanes start together at the horizon and spread apart as they come closer, just like the edges of the road. These steps are for Scratch 3 at [scratch.mit.edu](https://scratch.mit.edu).
+
+- **Learning objective:** We are learning to place clones in lanes with perspective and detect when they hit the player.
+- **Prior knowledge:** [The Road Comes to You](../s7-road-comes-to-you/) (clones, the perspective formula)
+- **File you need:** your `barrel-run.sb3` from Lesson 6
+- **Time:** about 40 minutes
+
+### Success criteria
+
+- I can draw a car from behind and steer it, kept on the road.
+- I can make a "for this sprite only" variable that gives each clone its own lane.
+- I can make barrels spread into lanes as they come toward me.
+- I can stop the game when a barrel touches the car.
+
+### Key vocabulary
+
+| Word | Meaning |
+| --- | --- |
+| **Variable** | A named box that holds a number, like lane. |
+| **For this sprite only** | Each clone gets its own copy of the variable, so every barrel keeps its own lane. |
+| **Lane** | One of three paths down the road: −1 left, 0 middle, 1 right. |
+| **Collision** | Two objects touching. Games check for it every frame. |
+| **pick random** | Gives a different number each time, between the two you type. |
+
+**The Scratch series:** [0 Meet Scratch](../s1-meet-scratch/) · [1 Smooth moves](../s2-forever-and-if/) · [2 Walk animation](../s3-walk-animation/) · [3 Draw a shaded box](../s4-shaded-box/) · [4 Far away looks small](../s5-far-looks-small/) · [5 Who's in front?](../s6-who-is-in-front/) · [6 The road comes to you](../s7-road-comes-to-you/) · 7 Dodge the barrels (this lesson) · [8 Score and speed](../s9-score-and-speed/) · [9 Title screen and game over](../s10-title-and-game-over/)
+
+| Colour | Meaning |
+| --- | --- |
+| Green | Safe to change. No real effect on speed. |
+| Amber | Raises the load a little. Fine at the values given. |
+| Red | Use with caution. Big effect on speed or memory. |
+
+The barrel spawner's **wait** (Part 3) is red, the same as the stripes: don't go below 0.5 seconds.
+
+### Where things are
+
+Same places as before. **Make a Variable** is at the top of **Variables** (dark orange). **touching (mouse-pointer)?** is at the top of **Sensing**.
+
+```brief
+Part 1 · The car
+1A · Draw | Paint · name Car | Body #D93636 80×40 · window #BDE7F7 · 2 black wheels
+1B · Steer | flag → go to x 0 y −140 → forever | ← → change x by ±6 · keep x between −150 and 150
+Part 2 · The barrel
+2 · Draw | Paint · name Barrel | Orange circle #F28C28 about 30 · white stripe across
+Part 3 · Lanes
+3A · Variable | Make a Variable lane · For this sprite only
+3B · Spawner | flag → hide → forever | create clone of myself · wait (pick random 1 to 2) (red)
+3C · Clone | set lane to (pick random −1 to 1) · go to x 0 y 60 · show | repeat until y < −170: change y by ((y − 70) ÷ 15) · size (70 − y) · set x to (lane × (70 − y) × 0.6)
+Part 4 · Crash
+4 · Hit | inside the clone loop: if touching Car? | stop all
+Extra · Finished early? (optional)
+Crash sound | Sounds tab → Choose a Sound → Crash Cymbal · play sound until done before stop all
+```
+
+## Part 1 · The car
+
+### 1A · Draw it from behind
+
+| Rectangle | Fill | Size and place |
+| --- | --- | --- |
+| Body | **#D93636** | about 80 wide × 40 tall, in the middle |
+| Back window | **#BDE7F7** | about 50 × 15, on top of the body |
+| Wheels (2) | **#222222** | about 15 × 15, under the left and right corners |
+
+1. Open `barrel-run.sb3` and name it `barrel-run-2`.
+2. **Choose a Sprite → Paint**. Name the sprite `Car`. Draw the three parts from the table with the **Rectangle** tool and no outline.
+3. Select everything and drag it onto the canvas centre mark.
+
+### 1B · Steer
+
+| Car's script | Blocks |
+| --- | --- |
+| Start | **when green flag clicked** → **go to x:** `0` **y:** `-140` → **go to [front] layer** → **forever** |
+| In the loop | right arrow if: **change x by** `6` · left arrow if: **change x by** `-6` |
+| Keep on the road | **if x position > 150 → set x to** `150` · **if x position < -150 → set x to** `-150` |
+
+1. Build the car's script. The ifs are the same as [Lesson 1](../s2-forever-and-if/#part2).
+2. Click the green flag. The car sits at the bottom of the road, and the arrows steer it while the stripes rush past.
+
+- [ ] The car steers left and right and stops at the road edges
+
+## Part 2 · The barrel
+
+| Shape | Fill |
+| --- | --- |
+| Circle, about 30 across | **#F28C28** |
+| Thin rectangle across its middle | **#FFFFFF** |
+
+1. **Choose a Sprite → Paint**. Name it `Barrel`.
+2. Click the **Circle** tool. Hold **Shift** and drag to draw an orange circle about 30 across. Add a thin white rectangle across the middle.
+3. Select both and drag them onto the centre mark.
+
+- [ ] A sprite called **Barrel**: an orange circle with a white stripe
+
+## Part 3 · Lanes
+
+### 3A · A lane for each barrel
+
+1. Click **Barrel**, then **Variables**. Click **Make a Variable**.
+2. Name it `lane`, choose **For this sprite only** and click **OK**.
+3. Untick the box beside **lane** in the palette so it doesn't show on the stage.
+
+### 3B · Spawner
+
+| Barrel's script | Blocks |
+| --- | --- |
+| Spawner | **when green flag clicked** → **hide** → **forever** → **create clone of (myself)** → **wait ( pick random (`1`) to (`2`) ) seconds** |
+
+### 3C · Each barrel's trip
+
+| Barrel's clone script | Blocks |
+| --- | --- |
+| Start | **when I start as a clone** → **set [lane] to ( pick random (`-1`) to (`1`) )** → **go to x:** `0` **y:** `60` → **show** |
+| Loop | **repeat until < (y position) < (`-170`) >** |
+| Inside | **change y by ( ( (y position) − (`70`) ) / (`15`) )** → **set size to ( (`70`) − (y position) ) %** → **set x to ( ( (lane) * ( (`70`) − (y position) ) ) * (`0.6`) )** |
+| End | **delete this clone** |
+
+1. Build the clone script. It's the stripe's script from [Lesson 6](../s7-road-comes-to-you/#part4) with two more blocks: **set lane** at the start and **set x** in the loop. You can drag the stripe's clone script onto **Barrel** to copy it, then add them.
+2. Click the green flag. Barrels appear at the horizon and slide down the left, middle or right lane, spreading apart as they come.
+
+Lane × (70 − y) is 0 far away, so every barrel starts at the vanishing point, and it grows as the barrel gets close. At the bottom, the left lane is near x −144 and the right lane near x 144.
+
+- [ ] Barrels come down three lanes and spread apart toward the bottom
+
+## Part 4 · Crash
+
+| Add inside the barrel's **repeat until**, at the bottom | Blocks |
+| --- | --- |
+| Hit | **if < touching (Car)? > then** → **stop [all]** |
+
+1. Add the if from the table. Change **mouse-pointer** to **Car**.
+2. Click the green flag and steer into a barrel. Everything freezes. Click the green flag to play again.
+3. Save `barrel-run-2.sb3`.
+
+- [ ] Hitting a barrel stops the game, and missing it lets it pass
+- [ ] **barrel-run-2.sb3** is saved
+
+## Extra · Finished early?
+
+Optional. A crash sound: on **Barrel**, open the **Sounds** tab, **Choose a Sound**, search `crash` and pick **Crash Cymbal**. In the crash if, put **play sound (Crash Cymbal) until done** above **stop all**.
+
+## Troubleshooting
+
+| Problem | Fix |
+| --- | --- |
+| All barrels come down the middle | **lane** was made **For all sprites**. Delete it and make it again **For this sprite only**. |
+| Barrels jump to the side at the start | **set x** must use **70 − y**, which is near 0 at the horizon. |
+| The game stops as soon as it starts | A barrel starts touching the car. Check the car is at y −140 and barrels start at y 60. |
+| The car hides behind barrels | Add **go to [front] layer** under the car's green flag. |
+| Barrels miss the car in the side lanes | Change **0.6** a little (0.5 or 0.7) until the lanes line up with where the car can steer. |

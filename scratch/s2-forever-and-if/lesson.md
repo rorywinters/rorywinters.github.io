@@ -1,0 +1,135 @@
+---
+title: Smooth Moves with Forever and If
+program: Scratch
+blurb: Swap the jerky key scripts for one smooth game loop with forever and if blocks, the way real games check the keys every frame, and keep the cat on the stage. About 25 minutes.
+---
+In Lesson 0 the cat jerked and paused when you held a key down. Now you build one **game loop** that checks the keys over and over, so the cat glides smoothly, and you stop it from walking off the edge. Every game engine, Unreal and Godot included, runs a loop like this. These steps are for Scratch 3 at [scratch.mit.edu](https://scratch.mit.edu).
+
+- **Learning objective:** We are learning to use a forever loop and if blocks to check the keys every frame.
+- **Prior knowledge:** [Meet Scratch](../s1-meet-scratch/) (blocks, x and y, saving a project)
+- **File you need:** your `my-first-scratch.sb3` from Lesson 0
+- **Time:** about 25 minutes
+
+### Success criteria
+
+- I can open my Lesson 0 project and save a new version.
+- I can build a forever loop with four if blocks that moves the cat smoothly.
+- I can stop the cat at the edges of the stage.
+
+### Key vocabulary
+
+| Word | Meaning |
+| --- | --- |
+| **Loop** | Blocks that run again and again. **forever** never stops until you click Stop. |
+| **Game loop** | The loop that checks the keys and moves things, many times a second. Every game has one. |
+| **Condition** | A yes/no question, like "is the right arrow pressed?". It has pointed ends. |
+| **if … then** | Runs the blocks inside it only when its condition is true. |
+
+**The Scratch series:** [0 Meet Scratch](../s1-meet-scratch/) · 1 Smooth moves (this lesson) · [2 Walk animation](../s3-walk-animation/) · [3 Draw a shaded box](../s4-shaded-box/) · [4 Far away looks small](../s5-far-looks-small/) · [5 Who's in front?](../s6-who-is-in-front/) · [6 The road comes to you](../s7-road-comes-to-you/) · [7 Dodge the barrels](../s8-dodge-the-barrels/) · [8 Score and speed](../s9-score-and-speed/) · [9 Title screen and game over](../s10-title-and-game-over/)
+
+| Colour | Meaning |
+| --- | --- |
+| Green | Safe to change. No real effect on speed. |
+| Amber | Raises the load a little. Fine at the values given. |
+| Red | Use with caution. Big effect on speed or memory. |
+
+This lesson has no amber or red settings.
+
+### Where things are
+
+Same places as in [Lesson 0](../s1-meet-scratch/). **Control** (orange) holds **forever** and **if**. **Sensing** (light blue) holds **key (space) pressed?**.
+
+```brief
+Part 1 · Open and save a copy
+1 · Open | File → Load from your computer → my-first-scratch.sb3 | Title: smooth-moves
+Part 2 · Build the game loop
+2A · Clear out | Drag the 4 arrow scripts to the palette | Keep when green flag clicked
+2B · Loop | go to x: 0 y: 0 → forever
+2C · Four ifs | if key right arrow pressed? → change x by 5 | left −5 · up y 5 · down y −5
+Part 3 · Stay on the stage
+3 · Edges | if x position > 220 → set x to 220 | if < −220 → set x to −220
+Extra · Finished early? (optional)
+Top and bottom | if y position > 160 → set y to 160 | if < −160 → set y to −160
+```
+
+## Part 1 · Open and save a copy
+
+1. Go to [scratch.mit.edu](https://scratch.mit.edu) and click **Create**.
+2. Choose **File → Load from your computer**, pick `my-first-scratch.sb3` and click **Open**. Your five scripts appear.
+3. Change the title box to `smooth-moves`. Saving under a new name keeps Lesson 0 safe.
+
+- [ ] Your Lesson 0 scripts are in the code area
+- [ ] The title box says **smooth-moves**
+
+## Part 2 · Build the game loop
+
+### 2A · Clear out the old key scripts
+
+1. Hold the right arrow key down. The cat moves once, pauses, then keeps going. That pause is your keyboard's repeat delay. It feels bad in a game.
+2. Drag each of the four **when [ ] key pressed** scripts back onto the block palette. They disappear.
+3. Keep the **when green flag clicked → go to x: 0 y: 0** script.
+
+### 2B · Add the loop
+
+| Script | Blocks, top to bottom |
+| --- | --- |
+| Game loop | **when green flag clicked** → **go to x: (0) y: (0)** → **forever** (Control) |
+
+1. Click **Control** (orange). Drag **forever** under **go to x: 0 y: 0**. It snaps on and opens like a C-shaped mouth.
+
+### 2C · Four if blocks inside the loop
+
+| if … then | Condition (Sensing) | Block inside (Motion) |
+| --- | --- | --- |
+| 1 | **key (right arrow) pressed?** | **change x by** `5` |
+| 2 | **key (left arrow) pressed?** | **change x by** `-5` |
+| 3 | **key (up arrow) pressed?** | **change y by** `5` |
+| 4 | **key (down arrow) pressed?** | **change y by** `-5` |
+
+1. Drag **if < > then** (Control) inside the **forever** mouth.
+2. Click **Sensing** (light blue). Drag **key (space) pressed?** into the pointed hole of the **if**. The hole fits only pointed blocks. Change **space** to **right arrow**.
+3. Drag **change x by (10)** inside the **if** and type `5`.
+4. Right-click the **if** block and choose **duplicate**. Drop the copy under the first **if**, still inside **forever**. Do this until you have four. Change each one to match the table.
+5. Click the **green flag**, then hold the arrow keys. The cat glides with no pause. Hold two keys to go diagonally.
+
+The forever loop runs about 30 times a second. Each time round it asks four questions and moves the cat a little. Small steps, many times a second, look smooth. Godot calls this loop `_process`; in Unreal it's **Event Tick**.
+
+- [ ] One script: green flag → go to → forever with four ifs inside
+- [ ] Holding an arrow glides the cat with no pause, and diagonals work
+
+## Part 3 · Stay on the stage
+
+| if … then | Condition (Operators + Motion) | Block inside |
+| --- | --- | --- |
+| 5 | **(x position) > (`220`)** | **set x to** `220` |
+| 6 | **(x position) < (`-220`)** | **set x to** `-220` |
+
+1. Add a fifth **if** inside the forever loop, under the other four.
+2. Click **Operators** (green). Drag the **( ) > ( )** block into the if's pointed hole.
+3. Click **Motion**. Scroll to the bottom of the palette and drag the round **x position** block into the left space of **>**. Type `220` in the right space.
+4. Inside the if, put **set x to** and type `220`.
+5. Duplicate it for the left edge, using **( ) < ( )**, `-220` and **set x to** `-220`.
+6. Click the green flag and hold the right arrow. The cat stops at the edge instead of walking off.
+7. Choose **File → Save to your computer**. Your browser saves `smooth-moves.sb3`.
+
+- [ ] The cat stops at the left and right edges
+- [ ] **smooth-moves.sb3** is saved in your folder
+
+## Extra · Finished early?
+
+Optional. Do the same for the top and bottom with **y position**:
+
+| Condition | Block inside |
+| --- | --- |
+| **(y position) > (`160`)** | **set y to** `160` |
+| **(y position) < (`-160`)** | **set y to** `-160` |
+
+## Troubleshooting
+
+| Problem | Fix |
+| --- | --- |
+| Nothing moves | Click the green flag first. The loop only starts from the flag. |
+| The cat moves by itself without a key | A **change** block is outside an **if**, straight in the forever loop. Drag it inside its if. |
+| One arrow goes the wrong way | Check the number: right and up are positive, left and down are negative. |
+| The cat goes through the edge | Check **>** for 220 and **<** for −220, and that the ifs are inside **forever**. |
+| The cat is too fast or slow | Change the 5s to 3 (slower) or 8 (faster). Keep all four the same. |

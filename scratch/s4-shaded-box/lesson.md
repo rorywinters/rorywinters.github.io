@@ -1,0 +1,137 @@
+---
+title: Draw a Shaded 3D Box
+program: Scratch
+blurb: Draw a wooden crate that looks 3D from three flat shapes, using light, medium and dark colours the way a light from above shades a real box. The same idea as faces and lighting in Blender. About 30 minutes.
+---
+A computer screen is flat, so every 3D game is really a trick of the eye. You draw a crate from three flat shapes: a light top, a medium front and a dark side. That shading is enough to make it look solid. Blender and Unreal do the same thing, working out how bright each face is from where the light is. These steps are for Scratch 3 at [scratch.mit.edu](https://scratch.mit.edu).
+
+- **Learning objective:** We are learning to make a flat drawing look 3D with faces and shading.
+- **Prior knowledge:** [Walk Animation](../s3-walk-animation/) (costumes)
+- **File you need:** none. You start a new project, which you keep using in Lessons 4 and 5.
+- **Time:** about 30 minutes
+
+### Success criteria
+
+- I can paint a new sprite in vector mode and name it.
+- I can draw the front, top and side faces of a box with the Rectangle and Reshape tools.
+- I can shade the faces light, medium and dark so the box looks lit from above.
+
+### Key vocabulary
+
+| Word | Meaning |
+| --- | --- |
+| **Face** | One flat side of a 3D shape. A cube has 6; you can see at most 3 at once. |
+| **Shading** | Making faces lighter or darker depending on where the light comes from. |
+| **Vector** | A drawing made of shapes you can still move and reshape later. |
+| **Reshape tool** | Lets you drag the corner points of a shape to change it. |
+| **Costume centre** | The point a sprite turns and grows around. It should be in the middle of the drawing. |
+
+**The Scratch series:** [0 Meet Scratch](../s1-meet-scratch/) · [1 Smooth moves](../s2-forever-and-if/) · [2 Walk animation](../s3-walk-animation/) · 3 Draw a shaded box (this lesson) · [4 Far away looks small](../s5-far-looks-small/) · [5 Who's in front?](../s6-who-is-in-front/) · [6 The road comes to you](../s7-road-comes-to-you/) · [7 Dodge the barrels](../s8-dodge-the-barrels/) · [8 Score and speed](../s9-score-and-speed/) · [9 Title screen and game over](../s10-title-and-game-over/)
+
+| Colour | Meaning |
+| --- | --- |
+| Green | Safe to change. No real effect on speed. |
+| Amber | Raises the load a little. Fine at the values given. |
+| Red | Use with caution. Big effect on speed or memory. |
+
+This lesson has no amber or red settings.
+
+### Where things are
+
+| Thing | Where on the screen |
+| --- | --- |
+| **Choose a Sprite** button | Bottom-right corner of the sprite pane: a round blue button with a cat face. Hover it to see more buttons. |
+| **Paint** (paintbrush) | One of the buttons that pops up above **Choose a Sprite** |
+| **Paint editor** | The Costumes tab: tools down the left of the canvas, **Fill** and **Outline** across the top |
+| **Rectangle** tool | Left tool column, the square |
+| **Reshape** tool | Left tool column, beside the arrow (Select) |
+| **Convert to Bitmap** button | Under the canvas, bottom-left. If it says this, you're in vector mode (good). |
+
+```brief
+Part 1 · New project and a blank sprite
+1 · Start | Create · Title depth-world | Hover Choose a Sprite → Paint · name Crate
+Part 2 · Front face
+2 · Front | Rectangle · Fill #C8843C · Outline none | about 100 × 100
+Part 3 · Top and side faces
+3A · Top | Rectangle above front · Fill #E8B070 | Reshape: top 2 corners right ~30
+3B · Side | Rectangle right of front · Fill #8A5A28 | Reshape: right 2 corners up ~30
+3C · Centre | Select all · drag to canvas middle | Save depth-world.sb3
+Extra · Finished early? (optional)
+Planks | Line tool · #6B4420 · 2 lines across the front
+```
+
+## Part 1 · New project and a blank sprite
+
+1. At [scratch.mit.edu](https://scratch.mit.edu), click **Create**. Name the project `depth-world`. Keep the cat; it walks around your crate in Lessons 4 and 5.
+2. Hover the mouse over **Choose a Sprite** (bottom-right of the sprite pane). A column of buttons pops up. Click **Paint** (the paintbrush).
+3. A new sprite called **Sprite1** appears, and the **Costumes** tab opens with an empty canvas.
+4. In the sprite pane, click the **Sprite** name box, type `Crate` and press **Enter**.
+5. Under the canvas, check the button says **Convert to Bitmap**. That means you're in vector mode. Leave it.
+
+- [ ] A sprite called **Crate** with an empty canvas
+- [ ] The button under the canvas says **Convert to Bitmap**
+
+## Part 2 · The front face
+
+| Rectangle | Value |
+| --- | --- |
+| **Fill** | **#C8843C** (medium wood) |
+| **Outline** | none (the red line through the swatch) |
+| Size | about 100 × 100 on the canvas |
+
+1. Click the **Rectangle** tool.
+2. Click **Fill**. A colour chooser opens with **Color**, **Saturation** and **Brightness** sliders. Set a medium orange-brown like the code above. (Scratch has no box to paste a code into, so match it by eye.)
+3. Click **Outline** and choose the swatch with the red line through it (no outline).
+4. Drag on the canvas to draw a square, a bit left of and below the middle. Hold **Shift** while dragging to keep it square.
+
+- [ ] A medium-brown square on the canvas
+
+## Part 3 · The top and side faces
+
+### 3A · The top face (lightest)
+
+| Rectangle | Value |
+| --- | --- |
+| **Fill** | **#E8B070** (light wood) |
+| Reshape | drag the two **top** corners right about 30 |
+
+1. With the Rectangle tool, set **Fill** lighter (move **Brightness** up). Draw a flat rectangle sitting right on top of the front face, the same width and about a third as tall.
+2. Click the **Reshape** tool and click the new rectangle. Small squares show on its four corners.
+3. Drag the **top-left** corner right about 30. Then drag the **top-right** corner right the same amount. The rectangle leans into a slanted shape: the top of the crate.
+
+### 3B · The side face (darkest)
+
+| Rectangle | Value |
+| --- | --- |
+| **Fill** | **#8A5A28** (dark wood) |
+| Reshape | drag the two **right** corners up about 30 |
+
+1. With the Rectangle tool, set **Fill** darker. Draw a thin rectangle on the right of the front face, as tall as the front and about a third as wide.
+2. With **Reshape**, drag its **top-right** corner up about 30, until it meets the right corner of the top face. Drag the **bottom-right** corner up the same amount.
+3. The crate looks like a solid box lit from above: light top, medium front, dark side.
+
+> Light comes from above, so the top is brightest. The side faces away, so it's darkest. Blender works this out for you; here you choose the colours yourself.
+
+### 3C · Centre it and save
+
+1. Click the **Select** tool (the arrow). Drag a box around the whole crate to select all three faces.
+2. Drag the crate so its middle sits on the middle of the canvas. A small grey mark shows the canvas centre. This makes the crate grow and shrink around its middle in Lesson 4.
+3. Click the **Code** tab. On the stage, drag the crate a little left of the middle, a bit below the cat.
+4. Choose **File → Save to your computer** to save `depth-world.sb3`.
+
+- [ ] The crate has a light top, a medium front and a dark side, and looks solid
+- [ ] **depth-world.sb3** is saved with the cat and the crate
+
+## Extra · Finished early?
+
+Optional. Planks: with the **Line** tool, colour **#6B4420**, draw two lines across the front face to split it into three boards.
+
+## Troubleshooting
+
+| Problem | Fix |
+| --- | --- |
+| The shape has a black edge | Select it, click **Outline** and choose the swatch with the red line. |
+| Reshape shows lots of points, not four | You may be in bitmap mode. Undo, and check the button says **Convert to Bitmap**. |
+| The faces have gaps between them | Use **Reshape** to drag corners until the shapes touch. Overlapping a little is fine. |
+| The box looks flat | Make the three colours more different: top much lighter, side much darker. |
+| The crate is huge on the stage | Set **Size** in the sprite pane to `60`. You set it from code in Lesson 4. |
