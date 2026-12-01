@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#111111"/>
+  <g transform="translate(256 212) scale(0.74)" stroke="#111" stroke-width="7" stroke-linejoin="round">
+    <polygon points="0,-150 130,-75 0,0 -130,-75" fill="#e0262b"/>
+    <polygon points="-130,-75 0,0 0,150 -130,75" fill="#a3161b"/>
+    <polygon points="130,-75 0,0 0,150 130,75" fill="#6e0d11"/>
+  </g>
+  <text x="256" y="244" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="800" font-size="88" fill="#ffffff" stroke="#111" stroke-width="7" paint-order="stroke">3D</text>
+  <text x="256" y="388" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="800" font-size="70" fill="#ffffff" letter-spacing="6">GAME</text>
+</svg>
