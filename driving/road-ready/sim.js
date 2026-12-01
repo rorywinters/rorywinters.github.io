@@ -3116,7 +3116,7 @@ let msgT = 0;
 const GOAL_TOWN = 'follow the GPS through 8 intersections: four-way stops, a traffic light and roundabouts.';
 const GOAL_LOT_FWD = 'Pull forward out of your parking spot, leave the lot and merge into traffic, then ' + GOAL_TOWN + '<small>At the exit: stop before the sidewalk, look both ways, signal, and wait for a gap.</small>';
 const GOAL_LOT = 'Back out of your parking spot, leave the lot and merge into traffic, then ' + GOAL_TOWN + '<small>Before you back up: tap the rear-view mirror (M) and do a shoulder check (&darr;). Keep looking back while you reverse. Stop before the sidewalk, look both ways, signal, and wait for a gap.</small>';
-const GOAL_CURB = 'Pull away from the curb, then ' + GOAL_TOWN + ' The drive ends back where you started.<small>Before you move: SEATBELT (K), check the rear-view mirror (M), shoulder check left (LOOK LEFT twice), signal left (Q), and wait for a safe gap. Pull out without touching the car ahead. There are no hand signals in this simulator.</small>';   // build curb
+const GOAL_CURB = 'Pull away from the curb, then ' + GOAL_TOWN + ' The drive ends back where you started.<small>Before you move: SEATBELT (K), check the rear-view mirror (M), shoulder check left (tap LOOK LEFT twice quickly; your head comes back by itself), signal left (Q), and wait for a safe gap. Pull out without touching the car ahead. There are no hand signals in this simulator.</small>';   // build curb (HEADBACK: shoulder check wording)
 const GOAL_STOPS = 'Follow the GPS through 8 intersections (four-way stops, a traffic light and roundabouts) without breaking a rule of the road.';
 function msg(t, secs = 3) { $('msg').textContent = t; $('msg').hidden = !t; msgT = secs; }
 
@@ -3136,6 +3136,8 @@ function findNext() {
 }
 
 function stepPlayer(dt) {
+  hbTick();   // HEADBACK: the head returns to forward on its own
+  sigCancelTick(dt);   // SIGCANCEL: the signal switches itself off after a real turn
   const TL = window.RR_TILT ? window.RR_TILT.step(P, dt, { gravel: SCENARIO === 'country' && crGravel(CRK.ps), auto: P.trans !== 'manual', moto: !!(typeof VEH !== 'undefined' && VEH) }) : null;   // build tilt: tiltdrive.js (also sets P.tilt for the motorcycle)
   if (VEH && VEH.step) {     // build 36 (moto): the vehicle's own physics; looking works the same
     VEH.step(P, dt, { gas: keyGas, brake: keyBrake, clutch: keyClutch, grip: crGrip(), holdOn, rain, tilt: TL && TL.on ? P.tilt : null });   // build 36 (moto): tilt = lean / throttle / brake
@@ -3358,6 +3360,26 @@ function checkRules(dt) {
   saveSafe();          // P7: remember this spot if it is a good one to come back to
 }
 
+// SIGCANCEL (Rory): the turn signal cancels itself like a real car. Once the car has turned about SIG_TURN that way
+// (heading measured from when the signal went on, or from the last time the car straightened / turned the other way)
+// and then drives straight (wheel near centre, heading steady) for SIG_STEADY s, the signal goes off. A lane change or a
+// small curve never reaches SIG_TURN, so the driver cancels that by hand. Not inside an intersection or roundabout
+// (leaveNode cancels there, after the rules have read the signal), not while backing up, not on a motorcycle.
+const SIG_TURN = 60 * Math.PI / 180;   // SIGCANCEL: turned this much toward the signal = a real turn
+const SIG_STEADY = 0.7;                // SIGCANCEL: seconds of straight driving after the turn before it cancels
+const SC = { sig: 0, ref: 0, armed: false, steady: 0, lastH: 0 };   // SIGCANCEL
+function sigCancelTick(dt) {           // SIGCANCEL: called each step from stepPlayer
+  const rate = dt > 0 ? Math.abs(wrapA(P.h - SC.lastH)) / dt : 0; SC.lastH = P.h;
+  if (!P.signal || (VEH && VEH.manualSignals)) { SC.sig = 0; return; }
+  if (P.signal !== SC.sig) { SC.sig = P.signal; SC.ref = P.h; SC.armed = false; SC.steady = 0; }
+  if (P.v < -0.1) { SC.ref = P.h; SC.armed = false; return; }        // backing up: start again
+  const turned = -wrapA(P.h - SC.ref) * P.signal;                    // + = toward the signal (right turn makes P.h smaller)
+  if (turned < 0) { SC.ref = P.h; SC.armed = false; }                // turned the other way: measure from here
+  if (turned >= SIG_TURN) SC.armed = true;
+  if (!SC.armed || P.inNode) { SC.steady = 0; return; }
+  SC.steady = Math.abs(P.wheel) < 60 && rate < 0.07 && P.v > 0.5 ? SC.steady + dt : 0;
+  if (SC.steady >= SIG_STEADY) { P.signal = 0; SC.sig = 0; SC.armed = false; }
+}
 function leaveNode(n, turn) {
   if ((turn !== 'S' || n.round) && !(VEH && VEH.manualSignals)) P.signal = 0;             // the signal cancels itself after the turn (build 36 moto: a motorcycle's doesn't)
   P.stops++;
@@ -4041,7 +4063,7 @@ function stepCurb(dt) {
   if (!P.movedOff && P.v > 1 / 3.6) {
     P.movedOff = true;
     if (now - P.rearT > CURB_CHECK_SECS) mistake("DIDN'T CHECK YOUR MIRROR", 'Before you pull away from the curb, check the rear-view mirror (tap it, or M) for traffic coming up behind you.');
-    if (now - P.shLT > CURB_CHECK_SECS) mistake('NO SHOULDER CHECK', 'Just before you move, look over your left shoulder (LOOK LEFT twice) into your blind spot. The mirrors do not show it.');
+    if (now - P.shLT > CURB_CHECK_SECS) mistake('NO SHOULDER CHECK', 'Just before you move, look over your left shoulder (LOOK LEFT twice) into your blind spot. The mirrors do not show it.');   // HEADBACK: LOOK LEFT twice = two quick taps
   }
   // the front-left corner leaves the curb lane: signal and gap
   const flz = P.z + f[1] * CAR_HALF_P - f[0] * CAR_HW;
@@ -4064,17 +4086,38 @@ function stepCurb(dt) {
   }
 }
 
-function gpsThen() {            // Build 10: the turn after this one, smaller, under the GPS
-  let el = document.getElementById('gpsThen');
-  if (!el) { const g = document.getElementById('gps'); if (!g) return; el = document.createElement('div'); el.id = 'gpsThen';
-    el.style.cssText = 'order:2;width:100%;font-size:9.5px;line-height:1.1;color:#b9cbe2;font-weight:600'; g.insertBefore(el, document.getElementById('gpsCount')); }
-  let txt = '';
+// GPS3 (Rory): like a real GPS: the turn you need NOW is big (arrow, distance), the NEXT one under it ('Then: ...'),
+// and the one after that smaller still ('After that: ...').
+// Shared API for every course module (call it each frame while your course owns the GPS):
+//   window.RR_GPS_SET({ now, next, then, dist, arrow })
+//     now   = big instruction text (#gpsText)        next = 'Then: ...' line (#gpsNext)    then = 'After that: ...' line (#gpsThen)
+//     dist  = number (metres, shown as '120 m') or a string; arrow = arrow text (#gpsArrow). Leave any out to keep it as it is.
+//   While a module keeps calling it (within GPS_EXT_HOLD), the town route does not overwrite next / then.
+//   The next / then lines are cleared automatically when SCENARIO changes.
+const GPS_EXT_HOLD = 400;     // GPS3: ms a module's RR_GPS_SET call keeps the next / then lines its own
+const GPSX = { ext: -1e9, scen: null, big: false };   // GPS3: big = the big line shows P.plan[P.planK]
+function gpsLines(next, then) {   // GPS3: fill the two small lines (hidden when empty)
+  const a = $('gpsNext'), b = $('gpsThen'); if (!a || !b) return;
+  if (a.textContent !== next) a.textContent = next; a.hidden = !next;
+  if (b.textContent !== then) b.textContent = then; b.hidden = !then;
+}
+window.RR_GPS_SET = ({ now: nowTxt, next, then, dist, arrow } = {}) => {   // GPS3: the shared API (see above)
+  if (nowTxt != null) $('gpsText').textContent = nowTxt;
+  if (arrow != null) $('gpsArrow').textContent = arrow;
+  if (dist != null) $('gpsDist').textContent = typeof dist === 'number' ? Math.max(0, Math.round(dist)) + ' m' : dist;
+  gpsLines(next || '', then || ''); GPSX.ext = performance.now();
+};
+const gpsWords = (q) => q.n.round ? 'roundabout, take the ' + ORD[EXIT_NO[q.t]] + ' exit' : WORD[q.t].toLowerCase() + (q.n.sig ? ' at the lights' : ' at the stop');   // GPS3
+function gpsThen() {            // Build 10 / GPS3: the town route's Then / After that lines
+  if (GPSX.scen !== SCENARIO) { GPSX.scen = SCENARIO; GPSX.ext = -1e9; gpsLines('', ''); }   // GPS3: a new course: clear
+  if (performance.now() - GPSX.ext < GPS_EXT_HOLD) return;                                     // GPS3: a course module owns the lines
+  let a = '', b = '';
   if (P.plan && !P.homeLeg && !P.done) {
-    const ahead = P.lot || (!P.node && !P.inNode), k = P.lot ? 0 : P.planK + (ahead ? 0 : 1), q = P.plan[k];
-    if (q) txt = (ahead && !P.lot ? 'Next: ' : 'Then: ') + (q.n.round ? 'roundabout, ' + ORD[EXIT_NO[q.t]] + ' exit' : WORD[q.t].toLowerCase() + (q.n.sig ? ' at the lights' : ' at the stop'));
-    else if (P.plan.length) txt = 'Then: back to the start';
+    const k = P.lot ? 0 : P.planK + (GPSX.big ? 1 : 0), q1 = P.plan[k], q2 = P.plan[k + 1];
+    if (q1) { a = 'Then: ' + gpsWords(q1); b = q2 ? 'After that: ' + gpsWords(q2) : 'After that: back to the start'; }
+    else if (P.plan.length) a = 'Then: back to the start';
   }
-  if (el.textContent !== txt) el.textContent = txt;
+  gpsLines(a, b);
 }
 function finish() {
   if (CH && CH.finishHook()) return;      // build challenge: a challenge segment ended (no normal finish card)
@@ -4233,24 +4276,32 @@ function hud() {
   $('limit').textContent = limit;
   $('limitBox').classList.toggle('school', limit === SCHOOL_LIMIT && !rbNear);
   $('limitBox').classList.toggle('advis', rbNear);
+  GPSX.big = false;     // GPS3
   if (P.lot) {          // P5: parking lot directions
     const t = !P.backedOut ? (P.lotFwd ? ['\u2191', 'Pull forward out of your spot'] : ['\u2193', 'Back out of your spot']) : !P.exStop ? ['\u2191', 'Drive to the exit. Stop before the sidewalk'] : ['\u21b1', 'Turn onto the street: right is easiest, left is OK too'];
     $('gpsArrow').textContent = t[0]; $('gpsText').textContent = t[1]; $('gpsDist').textContent = ''; $('gpsBar').style.width = '0%';
   } else if (P.curb && !P.pulling && !P.curbOut) {          // build curb: still parked
     $('gpsArrow').textContent = '\u21b0'; $('gpsText').textContent = "Seatbelt, mirror, shoulder check, signal left, then pull away when it's clear"; $('gpsDist').textContent = '';
   } else if (P.node && P.gps && !P.inNode) {
+    GPSX.big = true;   // GPS3
     const n = P.node, dist = Math.max(0, Math.round(P.s - (n.round ? RB.yl : LINE) - CAR_HALF_P));
     $('gpsArrow').textContent = n.round ? '\u21ba' + EXIT_NO[P.gps] : ARROW[P.gps];
     $('gpsText').textContent = n.round ? 'Roundabout: take the ' + ORD[EXIT_NO[P.gps]] + ' exit' : WORD[P.gps] + (n.sig ? ' at the lights' : ' at the stop');
     $('gpsDist').textContent = dist + ' m';
     $('gpsBar').style.width = Math.max(0, Math.min(100, 100 - dist)) + '%';
   } else if (P.inNode && P.gps) {
+    GPSX.big = true;   // GPS3
     if (P.inNode.round) { $('gpsArrow').textContent = '\u21ba' + EXIT_NO[P.gps]; $('gpsText').textContent = 'Take the ' + ORD[EXIT_NO[P.gps]] + ' exit. Signal right before it'; }
     else { $('gpsArrow').textContent = ARROW[P.gps]; $('gpsText').textContent = WORD[P.gps]; }
     $('gpsDist').textContent = '';
   } else if (P.homeLeg) {
     const h = P.homeLeg, d = Math.max(0, Math.round(Math.abs(homeX() - h.n.x) - dot([P.x - h.n.x, P.z - h.n.z], h.e)));
     $('gpsArrow').textContent = '\u2691'; $('gpsText').textContent = 'Back to the start'; $('gpsDist').textContent = d + ' m';
+  } else if (!P.inNode && !P.homeLeg && planStep() && dot([Math.sin(P.h), Math.cos(P.h)], [planStep().n.x - P.x, planStep().n.z - P.z]) > 0) {   // GPS3: announce the next turn early (as soon as the last one is done)
+    const q = planStep(); GPSX.big = true;
+    $('gpsArrow').textContent = q.n.round ? '\u21ba' + EXIT_NO[q.t] : ARROW[q.t];
+    $('gpsText').textContent = q.n.round ? 'Roundabout: take the ' + ORD[EXIT_NO[q.t]] + ' exit' : WORD[q.t] + (q.n.sig ? ' at the lights' : ' at the stop');
+    $('gpsDist').textContent = Math.max(0, Math.round(Math.hypot(q.n.x - P.x, q.n.z - P.z) - (q.n.round ? RB.yl : LINE))) + ' m';
   } else if (!P.inNode && !P.homeLeg && (Math.abs(P.x) > B + 9 || Math.abs(P.z) > B + 9) && (P.x * Math.sin(P.h) + P.z * Math.cos(P.h)) > 0) {   // P7b: heading into a dead end
     $('gpsArrow').textContent = '\u27f2'; $('gpsText').textContent = 'Dead end ahead: turn around in the circle at the end of the street'; $('gpsDist').textContent = '';
   } else { $('gpsArrow').textContent = '↑'; $('gpsText').textContent = 'Follow the road'; $('gpsDist').textContent = ''; }
@@ -4273,8 +4324,30 @@ function hud() {
 let last = performance.now(), lastBlink = 0;
 const mirrorBoxes = { rear: $('mirrorRear'), left: $('mirrorLeft'), right: $('mirrorRight') };
 const mirrorFlash = {};
-// build 21: head angle in 45° steps; P.look keeps the old meaning for the rest of the code (±1 mirror glance, ±2 shoulder check or more)
+// build 21: head angle in 45° steps (HEADBACK: it now returns to forward on its own, see below); P.look keeps the old meaning for the rest of the code (±1 mirror glance, ±2 shoulder check or more)
 function setLook(deg) { P.lookDeg = deg; const m = Math.abs(deg); P.look = Math.sign(deg) * (m >= 90 ? 2 : m >= 45 ? 1 : 0); }
+// HEADBACK (Rory): the normal head position is FORWARD. The head comes back to forward ON ITS OWN, so the student never taps back.
+//   1 tap LOOK LEFT / RIGHT = quick glance at that side mirror (45°): holds GLANCE_HOLD, then returns to forward.
+//   2 quick taps (the 2nd within DOUBLE_TAP) = shoulder check (90°): holds SHOULDER_HOLD, then returns. More taps go further (up to 180°).
+//   Exceptions: in REVERSE (or rolling backward) a look of 90° or more stays back until you shift out of R or tap AHEAD;
+//   holding an arrow key keeps the head turned until you let go (then it returns after the hold time). AHEAD = instant return.
+//   The checks still count: the glance sets P.chkL / P.chkR at once, and the holds are long enough for P.yaw to pass the rule
+//   thresholds (0.7 rad glance, 1.45 rad shoulder), so P.shLT, P.lookedL, exL / exR etc. see them as before.
+const GLANCE_HOLD = 0.8;     // HEADBACK: seconds a one-tap mirror glance holds before the head returns
+const SHOULDER_HOLD = 1.2;   // HEADBACK: seconds a shoulder check (90° or more) holds before the head returns
+const DOUBLE_TAP = 0.5;      // HEADBACK: second tap within this many seconds = shoulder check
+const HB = { back: -99, tapT: -99, tapDir: 0, key: '' };   // HEADBACK: return time, last tap, arrow key being held
+function hbArm() { HB.back = now + (Math.abs(P.lookDeg || 0) >= 90 ? SHOULDER_HOLD : GLANCE_HOLD); }   // HEADBACK
+function hbTap(dir) {        // HEADBACK: new head angle for a LOOK tap (dir +1 left, -1 right)
+  const d = P.lookDeg || 0, quick = dir === HB.tapDir && now - HB.tapT <= DOUBLE_TAP;
+  HB.tapT = now; HB.tapDir = dir;
+  return Math.sign(d) === dir && (quick || Math.abs(d) >= 90) ? Math.max(-180, Math.min(180, d + 45 * dir)) : 45 * dir;
+}
+function hbTick() {          // HEADBACK: called each step from stepPlayer
+  if (!P.lookDeg) return;
+  if (HB.key || ((P.gear === 'R' || P.v < -0.3) && Math.abs(P.lookDeg) >= 90)) { hbArm(); return; }   // held key / reversing: stay turned
+  if (now >= HB.back) setLook(0);
+}
 function checkMirror(k) {          // P5: tap a mirror (or M / Z / X) to check it
   start(); mirrorFlash[k] = now;
   if (k === 'rear') { P.chkRear = true; P.rearT = now; } else if (k === 'left') P.chkL = true; else P.chkR = true;
@@ -4416,14 +4489,17 @@ window.addEventListener('keydown', e => {
   }
   if (e.code === 'KeyC') { keyClutch = true; start(); return; }   // P3: C = clutch
   if (e.repeat) return;
+  if (e.code === 'ArrowLeft' || e.code === 'ArrowRight' || e.code === 'ArrowDown') HB.key = e.code;   // HEADBACK: holding the key keeps the head turned
   const a = ACT_KEY[e.code];
   if (a) { e.preventDefault(); act(a); }
 });
 window.addEventListener('keyup', e => {
+  if (e.code === HB.key) { HB.key = ''; hbArm(); }   // HEADBACK: let go = the hold time starts, then the head returns
   const k = KEY[e.code];
   if (e.code === 'KeyC') keyClutch = false;
   if (k === 'gas') keyGas = false; else if (k === 'brake') keyBrake = false; else if (k === 'left') P.keyL = false; else if (k === 'right') P.keyR = false;
 });
+window.addEventListener('blur', () => { if (HB.key) { HB.key = ''; hbArm(); } });   // HEADBACK: a lost key-up never leaves the head stuck
 function act(a) {
   if (VEH && VEH.act && VEH.act(a)) return;     // build 36 (moto): HELMET, no wipers / rear-view mirror / cruise, VISOR, CHASE CAM
   if (a === 'RESET') return CH && CH.on ? CH.restart() : reset();     // build challenge: RESET / DRIVE AGAIN in the challenge = back to the length card
@@ -4452,21 +4528,21 @@ function act(a) {
   }
   start();
   if (a === 'BELT') { P.belt = !P.belt; msg(P.belt ? 'Seatbelt on' : 'Seatbelt off', 1.2); return; }   // build curb
-  if (a === 'SIGL') P.signal = P.signal < 0 ? 0 : -1;
-  else if (a === 'SIGR') P.signal = P.signal > 0 ? 0 : 1;
+  if (a === 'SIGL') P.signal = P.signal ? 0 : -1;   // DASH (Rory): any tap while a signal is on turns it OFF (same side or the other side);
+  else if (a === 'SIGR') P.signal = P.signal ? 0 : 1;   // DASH: a second tap then turns the new side on (Q / E keys, the stalk and touch all come here)
+  // HEADBACK: taps no longer add up forever: the head returns to forward on its own (hbTap / hbTick above)
   // P7: LOOK once = glance at that side mirror (counts as checking it); again = shoulder check over that shoulder
   // build 21 (Rory): each tap turns the head 45° that way (left +, right −), never more than 180° from straight ahead.
   //   45° = that side mirror (counts as checking it) · 90° = shoulder check · 135° = over the shoulder · 180° = straight behind
   else if (a === 'LOOKL' || a === 'LOOKR') {
-    const d = a === 'LOOKL' ? 45 : -45;
-    setLook(Math.max(-180, Math.min(180, (P.lookDeg || 0) + d)));
-    if (P.lookDeg === 45) { mirrorFlash.left = now; P.chkL = true; msg('Left mirror. Tap LOOK LEFT again for a shoulder check', 1.5); }
-    else if (P.lookDeg === -45) { mirrorFlash.right = now; P.chkR = true; msg('Right mirror. Tap LOOK RIGHT again for a shoulder check', 1.5); }
+    setLook(hbTap(a === 'LOOKL' ? 1 : -1)); hbArm();   // HEADBACK: 1 tap = glance, 2 quick taps = shoulder check; returns on its own
+    if (P.lookDeg === 45) { mirrorFlash.left = now; P.chkL = true; msg('Left mirror. Tap LOOK LEFT twice quickly for a shoulder check', 1.5); }   // HEADBACK
+    else if (P.lookDeg === -45) { mirrorFlash.right = now; P.chkR = true; msg('Right mirror. Tap LOOK RIGHT twice quickly for a shoulder check', 1.5); }   // HEADBACK
     else if (Math.abs(P.lookDeg) === 90) msg((P.lookDeg > 0 ? 'Left' : 'Right') + ' shoulder check', 1.2);
     else if (Math.abs(P.lookDeg) === 180) msg('Looking straight behind', 1.2);
   }
   else if (a === 'LOOKC') { if (!P.lookDeg) checkMirror('rear'); else setLook(0); }   // build 20: up arrow = rear-view mirror when already looking ahead, otherwise look ahead
-  else if (a === 'SHOULDER') { setLook((P.lookDeg || 0) > 0 ? 180 : (P.lookDeg || 0) < 0 || P.gear === 'R' ? -180 : 180); msg('Looking straight behind', 1.2); }   // build 21: down arrow = look directly behind (over the right shoulder when backing up)
+  else if (a === 'SHOULDER') { setLook((P.lookDeg || 0) > 0 ? 180 : (P.lookDeg || 0) < 0 || P.gear === 'R' ? -180 : 180); hbArm(); msg('Looking straight behind', 1.2); }   // build 21: down arrow = look directly behind (over the right shoulder when backing up)
   else if (a === 'WIPER') P.wiper = (P.wiper + 1) % 4;
   else if (a === 'LIGHTS') { P.lights = !P.lights; applySky(); }
   else if (a === 'BEAMS') { P.beam = BEAMS[(BEAMS.indexOf(P.beam) + 1) % BEAMS.length]; updateBeams(true); msg({ low: 'Low beams', high: 'High beams', auto: 'Auto high beams: they dim for other cars' }[P.beam], 1.5); }   // build diff: % BEAMS.length (Road test has no AUTO)

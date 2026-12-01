@@ -4,6 +4,7 @@
 <!-- ROAD READY - PROGRAM 7 (P7: mistakes cost 1 point each and the drive goes on; small -1 above the wheel, MISTAKES list with RESTART, score on the finish card, session resets at -100 points; P6: traffic lights at the centre corner, a roundabout on the east street, pull-forward parking lot start; P5: parking lot start, real-looking mirrors you tap to check, A-pillars to the dash corners; P4: dash panel on the right: GPS, limit, speed; lowered wheel with BRAKE and GAS in its gaps; seat, hood, car size; curbs; interior; mirror aim) -->
 <!-- P7c: a divided highway crosses the town: the east and west streets go UNDER it (bridge, piers, 4.2 m clearance), the centre street goes OVER it on a ramp and bridge -->
 <!-- ROAD READY - PROGRAM 6 (P7b: a second roundabout on the west street; P7e: PRACTICE LOT with pylon drills and PARKING SKILLS, see practicelot.js; P6: traffic lights at the centre corner, a roundabout on the east street, pull-forward parking lot start; P5: parking lot start, real-looking mirrors you tap to check, A-pillars to the dash corners; P4: dash panel on the right: GPS, limit, speed; lowered wheel with BRAKE and GAS in its gaps; seat, hood, car size; curbs; interior; mirror aim) -->
+<!-- HEADBACK: LOOK help text: 1 tap = mirror glance, 2 quick taps = shoulder check, the head comes back to ahead by itself -->
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
@@ -231,6 +232,29 @@
   #dashLamps { flex-direction: row; justify-content: space-around; align-items: center; gap: 4px; margin: -2px 0 4px; padding: 2px 4px; }
   #dashLights, #dashHigh, #dashBelt { font-size: 11px !important; line-height: 1.2; white-space: nowrap; }
   @media (min-width: 1001px) { #wiperStalk { bottom: 186px; } }   /* above the taller dash */
+  /* DASH (Rory): speedometer right above the wheel, centred, see-through with a soft dark backing; strong readable numbers */
+  #speedo { position: absolute; left: var(--cx); bottom: 150px; transform: translateX(-50%); display: flex; align-items: center; gap: 8px;
+    padding: 2px 12px; background: rgba(8,10,14,.42); border-radius: 12px; pointer-events: none; z-index: 2; text-shadow: 0 1px 3px #000, 0 0 2px #000; }
+  #speedo #speedBox { position: relative; left: auto; top: auto; transform: none; width: auto; min-width: 56px; height: auto; background: none; border-radius: 0; }
+  #speedo #speed { font-size: 32px; color: #fff; } #speedo #speedBox small { color: #e4e8ee; font-weight: 700; }
+  #speedo #gearShow { font-size: 20px; min-width: 22px; text-align: center; }
+  #speedo .dashSig { position: static; transform: none; font-size: 20px; color: rgba(120,160,125,.6); }
+  #speedo .dashSig.lit { color: #3dff5a; text-shadow: 0 0 8px #3dff5a; }
+  #dashRow #dashLamps { flex: 1; display: flex; flex-wrap: wrap; justify-content: space-around; align-items: center; gap: 2px 6px; margin: 0; }
+  #dashRow #limitBox { margin-left: 0; }
+  /* GPS3: the next instruction and the one after, smaller and dimmer under the big one */
+  #gpsNext { order: 2; width: 100%; font-size: 11px; line-height: 1.15; color: #c5d6ec; font-weight: 700; }
+  #gpsThen { order: 2; width: 100%; font-size: 10px; line-height: 1.1; color: #8fa6c4; font-weight: 600; }
+  #gpsNext[hidden], #gpsThen[hidden] { display: none; }
+  @media (max-width: 1000px) {
+    #speedo { bottom: 148px; gap: 5px; padding: 1px 9px; } #speedo #speed { font-size: 24px; } #speedo #speedBox { min-width: 40px; }
+    #speedo #gearShow { font-size: 16px; } #speedo .dashSig { font-size: 15px; }
+    #gpsNext { font-size: 9px; } #gpsThen { font-size: 8px; }
+    #dashPanel #gps { padding: 2px 5px; } #gpsArrow { font-size: 19px; } #gpsDist { font-size: 15px; } #gpsText { font-size: 10px; }
+    #dashRow { margin-bottom: 3px; } #dashRow #dashLamps { gap: 0 4px; }
+    #dashRow #dashLamps > div { font-size: 8px !important; }
+    #gpsCount { font-size: 8.5px; } #gpsBarWrap { height: 4px; }
+  }
   @media (max-width: 1000px) { #dashLights, #dashHigh, #dashBelt { font-size: 9.5px !important; } #dashLamps { padding: 1px 3px; margin: -2px 0 3px; } }
   /* overlays */
   #msg { position: fixed; top: 30%; left: 50%; transform: translateX(-50%); background: rgba(20,60,110,.9); padding: 8px 16px;
@@ -378,7 +402,7 @@
   <div class="help">
     <b>Points:</b> each mistake costs 1 point and you keep driving (MISTAKES shows the list). At &minus;100 the drive starts over.<br>
     <b>Shifting out of Park:</b> hold BRAKE and tap D. <span class="mouse">With a mouse: hold <kbd>S</kbd> on the keyboard (brake) and click D, or press <kbd>G</kbd>.</span><br>
-    <span class="keys"><b>Keys:</b> W A S D drive &middot; &larr; &rarr; 45° a tap (1 = side mirror, 2 = shoulder check, up to 180°) &middot; &uarr; = look ahead / rear-view mirror &middot; &darr; = look straight behind &middot; hold S + P R N G = gears &middot; Q / E signals &middot; K seatbelt &middot; H headlights &middot; B high / low / auto beams &middot; J cruise control (brake turns it off) &middot; F wipers &middot; M Z X mirrors &middot; V map</span>
+    <span class="keys"><b>Keys:</b> W A S D drive &middot; &larr; &rarr; look (1 tap = side mirror, 2 quick taps = shoulder check; your head comes back by itself, hold the key to keep looking) &middot; &uarr; = look ahead / rear-view mirror &middot; &darr; = look straight behind &middot; hold S + P R N G = gears &middot; Q / E signals &middot; K seatbelt &middot; H headlights &middot; B high / low / auto beams &middot; J cruise control (brake turns it off) &middot; F wipers &middot; M Z X mirrors &middot; V map</span>
   </div>
   <a href="../road-ready-guide/">How to use it</a>
   <div style="display:flex;gap:8px;margin-top:8px"><a href="/" style="padding:6px 12px;border-radius:8px;background:#2c3440;color:#fff;text-decoration:none;font-weight:700">⌂ Home</a><a href="../" style="padding:6px 12px;border-radius:8px;background:#2c3440;color:#fff;text-decoration:none;font-weight:700">← Driving lessons</a></div>
@@ -391,9 +415,9 @@
 
 <div id="controls">
   <div id="leftPad">
-    <button id="lookL" data-a="LOOKL" title="Each tap turns your head 45° to the left: 1 tap = left mirror, 2 taps = shoulder check, up to 180°">LOOK LEFT<br><kbd>&larr;</kbd></button>
+    <button id="lookL" data-a="LOOKL" title="1 tap = left mirror, 2 quick taps = shoulder check. Your head comes back to ahead by itself.">LOOK LEFT<br><kbd>&larr;</kbd></button>
     <button id="lookC" data-a="LOOKC" title="Look ahead. Already looking ahead: check the rear-view mirror">AHEAD<br><kbd>&uarr;</kbd></button>
-    <button id="lookR" data-a="LOOKR" title="Each tap turns your head 45° to the right: 1 tap = right mirror, 2 taps = shoulder check, up to 180°">LOOK RIGHT<br><kbd>&rarr;</kbd></button>
+    <button id="lookR" data-a="LOOKR" title="1 tap = right mirror, 2 quick taps = shoulder check. Your head comes back to ahead by itself.">LOOK RIGHT<br><kbd>&rarr;</kbd></button>
     <button id="clutchBtn" hidden title="Clutch">CLUTCH <kbd>C</kbd></button>
   </div>
   <div class="stalk" id="sigStalk" data-s="0" title="Signal: top half = right, bottom half = left (Q / E)">
@@ -417,17 +441,21 @@
   </div>
   <div class="stalk" id="wiperStalk" data-m="OFF" title="Wipers: tap for OFF, INT, LO, HI (F)">
     <div class="arm"><div class="tip"></div></div><div class="hint" style="top:62px"><span id="wiperLbl">OFF</span> <kbd>F</kbd></div><small>WIPERS</small></div>
-  <div id="dashPanel">
-    <div id="dashRow">
+  <!-- DASH (Rory): the speedometer (speed, gear, signal arrows) sits right above the steering wheel, see-through -->
+  <div id="speedo">
       <span class="dashSig" id="dashL">&#9664;</span>
       <div id="speedBox"><div id="speed">0</div><small>km/h</small><b id="holdShow" hidden></b></div>
       <div id="gearShow">P</div>
       <span class="dashSig" id="dashR">&#9654;</span>
+  </div>
+  <div id="dashPanel">
+    <!-- DASH: the right-hand panel = speed limit sign + warning lamps on top, the GPS (now / Then / After that) under them -->
+    <div id="dashRow">
       <div id="limitBox"><small>MAXIMUM</small><b id="limit">50</b><small>km/h</small></div>
+      <div id="dashLamps"><div id="dashBelt" class="lit" title="Seatbelt not buckled">&#9888; BELT</div><div id="dashLights">&#9681; LIGHTS</div><div id="dashHigh" title="High beams on">&#8801;D HIGH</div></div>
     </div>
-    <!-- build diff: the warning lamps get their own strip under the speed row (they were cut off beside the speed panel) -->
-    <div id="dashLamps"><div id="dashBelt" class="lit" title="Seatbelt not buckled">&#9888; BELT</div><div id="dashLights">&#9681; LIGHTS</div><div id="dashHigh" title="High beams on">&#8801;D HIGH</div></div>
     <div id="gps"><div id="gpsArrow">&uarr;</div><div id="gpsText">Follow the road</div><div id="gpsDist"></div>
+      <div id="gpsNext" hidden></div><div id="gpsThen" hidden></div><!-- GPS3: the next turn and the one after, smaller -->
       <div id="gpsBarWrap"><div id="gpsBar"></div></div><div id="gpsCount"></div></div>
   </div>
 </div>
@@ -449,7 +477,7 @@
 <div id="msg" hidden></div>
 <div id="warn" hidden><b>&minus;1</b><span id="warnTitle"></span></div>
 <div id="goal"><b>GOAL</b><br><span id="goalText"></span>
-  <small>Tap a mirror to check it (M rear-view, Z left, X right). Tap LOOK LEFT / LOOK RIGHT once for that mirror, twice for a shoulder check.<br>Hold BRAKE and tap D to shift out of Park (with a mouse: hold S and click D), drag the wheel to steer, slide GAS up to go, hold BRAKE to stop.<br>Each mistake costs 1 point and you keep driving (tap MISTAKES to see them). At &minus;100 points the drive starts over.<br>Keyboard: W A S D drive &middot; &larr; &rarr; turn your head 45° a tap (1 tap = side mirror, 2 = shoulder check, up to 180°) &middot; &uarr; = look ahead (already ahead: rear-view mirror) &middot; &darr; = look straight behind &middot; gears P R N G 1 2 3 4 &middot; C clutch &middot; Q / E signals &middot; K seatbelt &middot; H headlights &middot; B high / low / auto beams &middot; J cruise control (brake turns it off) &middot; F wipers<br>MAP (or V) shows a route map: the next turn and the places still to visit.<br>Tip: press Ctrl and + to make the instruments bigger, Ctrl and &minus; to make them smaller (Ctrl 0 resets).</small></div>
+  <small>Tap a mirror to check it (M rear-view, Z left, X right). Tap LOOK LEFT / LOOK RIGHT once for that mirror, twice quickly for a shoulder check. Your head comes back to ahead by itself (in reverse it stays looking back).<br>Hold BRAKE and tap D to shift out of Park (with a mouse: hold S and click D), drag the wheel to steer, slide GAS up to go, hold BRAKE to stop.<br>Each mistake costs 1 point and you keep driving (tap MISTAKES to see them). At &minus;100 points the drive starts over.<br>Keyboard: W A S D drive &middot; &larr; &rarr; look (1 tap = side mirror, 2 quick taps = shoulder check; your head comes back by itself, hold the key to keep looking) &middot; &uarr; = look ahead (already ahead: rear-view mirror) &middot; &darr; = look straight behind &middot; gears P R N G 1 2 3 4 &middot; C clutch &middot; Q / E signals &middot; K seatbelt &middot; H headlights &middot; B high / low / auto beams &middot; J cruise control (brake turns it off) &middot; F wipers<br>MAP (or V) shows a route map: the next turn and the places still to visit.<br>Tip: press Ctrl and + to make the instruments bigger, Ctrl and &minus; to make them smaller (Ctrl 0 resets).</small></div>
 <div class="over" id="fail" hidden><div class="card"><h2 id="failTitle"></h2><p id="failWhy"></p><ol class="mlist" id="failList"></ol><button data-a="RESET">RESTART</button></div></div>
 <div class="over" id="done" hidden><div class="card"><h2>Drive complete!</h2><p id="doneVerdict" hidden></p><p id="doneLevel"></p><p id="doneText"></p><p id="doneScore"></p><ol class="mlist" id="doneList" hidden></ol><button data-a="RESET">DRIVE AGAIN</button></div></div>
 <div class="over" id="mlist" hidden><div class="card"><h2>Mistakes</h2><p id="mlistSum" style="margin:0"></p><ol class="mlist" id="mlistOl"></ol>
@@ -488,10 +516,10 @@
 <script src="/assets/tilt.js?v=1"></script>
 <script src="/assets/haptics.js?v=1"></script>
 <script src="tiltdrive.js?v=1"></script>
-<script type="module" src="sim.js?v=20261130b40"></script>
+<script type="module" src="sim.js?v=20261130b41"></script>
 <script type="module" src="ghosts.js?v=3"></script>
 <script src="routemap.js?v=9" defer></script>
-<script>window.RR_BUILD = '20261130-40';</script>
+<script>window.RR_BUILD = '20261130-41';</script>
 <script src="buildcheck.js?v=2"></script>
 <script>
 // UI-1: SETTINGS panel (open/close) and tap outside the SCENARIO card to close it. Layout only; sim.js wires the buttons inside.

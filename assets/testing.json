@@ -1,5 +1,12 @@
 [
   {
+    "id": "rr-b41-dash",
+    "date": "Nov 30",
+    "title": "Road Ready build 41 — head checks, signals, speedometer, 3-line GPS",
+    "url": "/driving/road-ready/",
+    "note": "1 tap = glance, 2 taps = shoulder check, head returns on its own (stays back in R). Signal cancels after a turn; tap either side to turn it off. Speed above the wheel; right panel = limit, lamps, GPS with Then / After that."
+  },
+  {
     "id": "moto-39",
     "date": "Nov 30",
     "title": "Motorcycle moto-39 — mirrors on the bars, push back, smoother",
