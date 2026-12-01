@@ -149,6 +149,8 @@ More logos | Ctrl+D duplicate × 3 | Modulate colours · Rotation 45°
 | **Rotation** | `0` ° | |
 | **Scale** | `1` | `1` |
 
+@figure ../../assets/godot/inspector-node2d-transform.png The Inspector: Transform is the first row under the Node2D heading. Click the › arrow or the word to open it. (Sprite2D shows the same Node2D section, below its own Sprite2D settings.)
+
 1. In the **Inspector**, find **Transform** under **Node2D** and click it to open it. Type **Position x** `576` and **y** `324`. The logo jumps to the middle of the game window. 576 × 324 is half of the window's 1152 × 648 pixels.
 2. Press **W** (Move tool) and drag the logo around. Watch the Position numbers change in the Inspector. Press **Ctrl+Z** to undo.
 3. Press **E** (Rotate tool) and drag to turn it. Press **S** (Scale tool) and drag to make it bigger or smaller.
