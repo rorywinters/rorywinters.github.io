@@ -78,7 +78,10 @@ More logos | Ctrl+D duplicate × 3 | Modulate colours · Rotation 45°
 | **Renderer** | **Forward+** |
 | **Version Control Metadata** | leave it |
 
-1. Open **Godot**. The **Project Manager** window opens with a list of projects (empty the first time).
+1. Open **Godot**. The **Project Manager** window opens with a list of projects. The first time, it says **You don't have any projects yet**.
+
+@figure ../../assets/godot/project-manager-empty.png The Project Manager the first time: no projects yet. Create New Project in the middle does the same as + Create at the top left.
+
 2. Click **+ Create** ![Create button: a plus sign and the word Create](../../assets/godot/icon-pm-create.png) (top-left). The **Create New Project** window opens.
 3. In **Project Name**, type `MyFirst2D`. Check that **Create Folder** is ticked, so Godot makes a folder for it.
 4. Under **Renderer**, choose **Forward+**. The school laptops have strong graphics cards, so they can use the best renderer.
