@@ -96,6 +96,8 @@ More logos | Ctrl+D duplicate × 3 | Modulate colours · Rotation 45°
 
 @figure project-list.png A project in the Project Manager list: its name, its folder in OneDrive Documents, and the Godot version (4.6) it was made with.
 
+@figure ../../assets/godot/editor-new-project-3d.png A new project opens in the 3D view, with an empty scene. That's normal: you switch to 2D in Part 2.
+
 - [ ] The Godot editor is open, with **MyFirst2D** in the title bar
 
 ## Part 2 · Look around
@@ -105,7 +107,7 @@ More logos | Ctrl+D duplicate × 3 | Modulate colours · Rotation 45°
 | Zoom in and out | Scroll the mouse wheel |
 | Move the view (pan) | Hold the **middle mouse button** and drag (or hold **Space** and drag) |
 
-1. Click **2D** in the main screen buttons (top middle). The viewport shows a flat grid.
+1. Click **2D** ![2D button](../../assets/godot/icon-main-2d.png) in the main screen buttons (top middle). The viewport shows a flat grid.
 2. Find the **Scene** dock (top-left), the **FileSystem** dock (bottom-left) and the **Inspector** (right side).
 3. In the FileSystem dock, find **icon.svg**. It's the Godot logo, and every new project has it.
 4. Scroll in the viewport to zoom, and middle-drag to move around. A faint **purple-blue rectangle** shows the edges of the game window. Your scene should fit inside it.
@@ -117,7 +119,7 @@ More logos | Ctrl+D duplicate × 3 | Modulate colours · Rotation 45°
 
 ### 3A · The root node
 
-1. In the **Scene** dock, click **2D Scene**. A node called **Node2D** appears. It is the **root**, the top of the scene tree.
+1. In the **Scene** dock, click **2D Scene** ![2D Scene button: a blue circle and the words 2D Scene](../../assets/godot/icon-root-2d-scene.png). A node called **Node2D** appears. It is the **root**, the top of the scene tree.
 2. Click the name **Node2D** (the words, not the blue circle icon beside them). When it turns into a box you can type in, type `Main` and press **Enter**. If it doesn't, right-click **Node2D** and choose **Rename** (Shortcut: F2).
 
 > Don't double-click the node: that only centres the view on it.
