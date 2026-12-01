@@ -62,7 +62,7 @@ Part 2 · Look around
 Part 3 · Build the scene
 3A · Root | Scene dock → 2D Scene | Click the name · rename Main
 3B · Sprite | + Add Child Node → Sprite2D | Texture: drag icon.svg
-3C · Place it | Position 576 · 324 | W move · E rotate · S scale
+3C · Place it | Position 576 · 324 | Move · Rotate · Scale tools
 Part 4 · Save and run
 4 · Run | Scene → Save Scene → main.tscn | Run Project (F5) → Select Current · close window
 Extra · Finished early? (optional)
@@ -163,8 +163,11 @@ More logos | Ctrl+D duplicate × 3 | Modulate colours · Rotation 45°
 @figure ../../assets/godot/inspector-node2d-transform.png The Inspector: Transform is the first row under the Node2D heading. Click the › arrow or the word to open it. (Sprite2D shows the same Node2D section, below its own Sprite2D settings.)
 
 1. In the **Inspector**, find **Transform** under **Node2D** and click it to open it. Type **Position x** `576` and **y** `324`. The logo jumps to the middle of the game window. 576 × 324 is half of the window's 1152 × 648 pixels.
-2. Press **W** (Move tool) and drag the logo around. Watch the Position numbers change in the Inspector. Press **Ctrl+Z** to undo.
-3. Press **E** (Rotate tool) and drag to turn it. Press **S** (Scale tool) and drag to make it bigger or smaller.
+
+@figure ../../assets/godot/inspector-transform-open.png Transform open: Position x and y, Rotation, Scale and Skew. Click a number, type the new value and press Enter.
+
+2. Click the **Move** tool ![Move tool: four arrows](../../assets/godot/icon-tool-move.png) in the toolbar above the viewport, and drag the logo around. Watch the Position numbers change in the Inspector. Undo with **Edit → Undo**. **Shortcut: W** for Move, **Ctrl+Z** to undo
+3. Click the **Rotate** tool ![Rotate tool: a curved arrow](../../assets/godot/icon-tool-rotate.png) and drag to turn it. Click the **Scale** tool ![Scale tool: two diagonal arrows](../../assets/godot/icon-tool-scale.png) and drag to make it bigger or smaller. **Shortcut: E** for Rotate, **S** for Scale
 4. Type the values from the table again to put it back in the middle, straight and normal size.
 
 > In 2D, Godot measures in **pixels**, and **y goes down**: a bigger y is lower on the screen.
