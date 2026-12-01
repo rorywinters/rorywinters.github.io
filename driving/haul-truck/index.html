@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- HAUL TRUCK - OPEN-PIT MINE SIMULATOR - V1 (build haul-1)
+     Rory: "You could make a mining truck that goes into a pit mine, and it's enormous."
+     Files: world.js (the mine), truck.js (models), sim.js (driving, rules, lessons, controls, sound).
+     Same patterns as Road Ready and Sky Ready: Practice / Test, -1 point per mistake, MISTAKES list,
+     build.json + buildcheck.js, sound hushed when the page is hidden. -->
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Haul Truck: open-pit mine simulator · Winters Innovative Solutions</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #2a2622; color: #eee;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; user-select: none; -webkit-user-select: none; }
+  #view { position: fixed; inset: 0; touch-action: none; }
+  #view canvas { display: block; width: 100%; height: 100%; }
+  button { font: inherit; font-weight: 700; border: 0; border-radius: 8px; color: #fff; background: #4b4f55; padding: 8px 10px; cursor: pointer; touch-action: manipulation; }
+  kbd { display: inline-block; min-width: 1.5em; padding: 0 5px; border: 1px solid #8894a3; border-bottom-width: 2px; border-radius: 4px; background: #2a3038; font: 700 12px/1.5 system-ui, sans-serif; color: #fff; text-align: center; }
+  /* top bar (nav.js puts Home / Back at its front because it has class "top") */
+  .top { position: fixed; top: 6px; left: 8px; right: 8px; display: flex; gap: 6px; align-items: center; flex-wrap: nowrap; white-space: nowrap; z-index: 5; pointer-events: none; }
+  .top > * { pointer-events: auto; }
+  .top .siteNav a { background: rgba(40,44,50,.85); color: #dce8f6; border-color: #4a5563; min-height: 30px; padding: 5px 8px; font-size: 13px; }
+  .top .title { font-weight: 800; letter-spacing: 1px; text-shadow: 0 1px 3px #000; color: #ffd21a; }
+  .top button, .top select { font-size: 13px; padding: 6px 9px; background: rgba(40,44,50,.88); color: #fff; border: 0; border-radius: 8px; font-weight: 700; }
+  .top button.on { background: #b7791f; }
+  #lessonSel { max-width: 250px; }
+  #ptsChip { font-weight: 800; font-size: 13px; background: rgba(20,24,30,.85); border-radius: 8px; padding: 5px 9px; }
+  #ptsChip.bad { color: #ff8a7a; }
+  @media (max-width: 1250px) { .top .title { display: none; } }
+  @media (max-width: 900px) { .top button, .top select { font-size: 11px; padding: 5px 6px; } .top .siteNav a { font-size: 11px; padding: 4px 6px; } #lessonSel { max-width: 140px; } }
+  /* goal, tips, messages */
+  #goal { position: fixed; top: 46px; left: 50%; transform: translateX(-50%); width: min(620px, calc(100vw - 24px)); background: rgba(40,30,10,.9); border: 2px solid #e0a800;
+    border-radius: 10px; padding: 6px 12px; font-size: 14px; line-height: 1.35; z-index: 4; text-align: center; }
+  #goal b { color: #ffd84a; } #goal small { display: block; color: #e8d6a8; font-size: 11px; }
+  #goal[hidden] { display: none; }
+  #tip { position: fixed; top: 46px; right: 10px; max-width: min(330px, 30vw); background: rgba(70,20,14,.94); border: 2px solid #ff7a5a; border-radius: 10px; padding: 7px 10px; font-size: 13px; z-index: 6; }
+  #tip b { display: block; color: #ffb39e; font-size: 14px; } #tip[hidden] { display: none; }
+  #minus { position: fixed; top: 36%; left: 50%; transform: translateX(-50%); font: 900 48px system-ui; color: #ff4a3d; text-shadow: 0 2px 8px #000; z-index: 6; pointer-events: none; opacity: 0; }
+  #msg { position: fixed; left: 50%; transform: translateX(-50%); top: 128px; background: rgba(20,24,30,.9); border-radius: 8px; padding: 5px 12px; font-size: 14px; font-weight: 600; z-index: 4; max-width: calc(100vw - 20px); text-align: center; }
+  #msg b { color: #ffd84a; } #msg[hidden] { display: none; }
+  #brakeNow { position: fixed; top: 32%; left: 50%; transform: translateX(-50%); font: 900 40px system-ui; color: #fff; background: #c81e1e; padding: 6px 22px; border-radius: 10px; z-index: 6; animation: fl .5s infinite; pointer-events: none; }
+  #brakeNow[hidden] { display: none; }
+  @keyframes fl { 50% { background: #ff5a1a; } }
+  /* the cab frame (cab view only): the pillars and the canopy edge */
+  #cabFrame { position: fixed; inset: 0; pointer-events: none; z-index: 1; display: none; }
+  body.cab #cabFrame { display: block; }
+  #cabFrame::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2.2vw; background: linear-gradient(90deg, #1b1b1d, #2c2c30); }
+  #cabFrame::after { content: ''; position: absolute; right: 4vw; top: 0; bottom: 0; width: 1.6vw; background: linear-gradient(90deg, #2c2c30, #1b1b1d); }
+  /* the dash */
+  #dash { position: fixed; left: 8px; bottom: 8px; width: 372px; background: rgba(14,16,19,.92); border: 2px solid #4a4030; border-radius: 12px; padding: 6px 8px; z-index: 3; font-size: 11px; pointer-events: none; }
+  #dash .row { display: flex; gap: 6px; align-items: stretch; margin-bottom: 5px; }
+  #dash .cell { background: #1d2126; border-radius: 7px; padding: 3px 6px; display: flex; flex-direction: column; justify-content: center; }
+  #dash .lbl { font-size: 9px; font-weight: 800; color: #9aa6b4; letter-spacing: .5px; }
+  #dash .val { font-size: 15px; font-weight: 800; color: #fff; }
+  #dSpeedBox { min-width: 74px; text-align: center; } #dSpeed { font-size: 30px; font-weight: 900; line-height: 1; } #dSpeedBox.over #dSpeed { color: #ff4a3d; }
+  #dLimitBox { width: 50px; background: #fff !important; color: #111; border: 3px solid #111; text-align: center; border-radius: 5px; }
+  #dLimitBox .lbl { color: #111; } #dLimit { font-size: 20px; font-weight: 900; line-height: 1; }
+  #dDir { font-size: 26px; font-weight: 900; color: #4dff66; text-align: center; } #dDir.rev { color: #ff9a3d; }
+  #dEng { font-size: 10px; font-weight: 800; color: #777; } #dEng.on { color: #4dff66; }
+  #dRet { display: flex; gap: 2px; align-items: flex-end; height: 18px; } #dRet i { width: 9px; background: #333a42; border-radius: 2px; }
+  #dRet i:nth-child(1) { height: 6px } #dRet i:nth-child(2) { height: 9px } #dRet i:nth-child(3) { height: 12px } #dRet i:nth-child(4) { height: 15px } #dRet i:nth-child(5) { height: 18px }
+  #dRet i.on { background: #39a0ff; } #dRet span { margin-left: 4px; font-size: 15px; font-weight: 900; color: #9cd0ff; }
+  #dBody.up { color: #ffb21a; }
+  #dPayWrap { flex: 1; } #dPayBarBg { height: 8px; background: #333a42; border-radius: 4px; overflow: hidden; margin-top: 2px; } #dPayBar { height: 100%; width: 0; background: linear-gradient(90deg, #3dff5a, #ffd21a 75%, #ff4a3d); }
+  #dPayLights { display: flex; gap: 3px; } #dPayLights i { width: 11px; height: 11px; border-radius: 50%; background: #333; }
+  #dPayLights.some i:nth-child(1), #dPayLights.near i:nth-child(1), #dPayLights.full i:nth-child(1) { background: #3dff5a; }
+  #dPayLights.near i:nth-child(2), #dPayLights.full i:nth-child(2) { background: #ffd21a; } #dPayLights.full i:nth-child(3) { background: #ff4a3d; }
+  #dGapBox.over .val { color: #ff6a5a; } #dTempBg { height: 7px; width: 54px; background: #333a42; border-radius: 4px; overflow: hidden; margin-top: 3px; } #dTemp { height: 100%; width: 0; background: linear-gradient(90deg, #ffd21a, #ff4a3d); }
+  #dTempBox.over .lbl { color: #ff6a5a; }
+  #dStopL { font-size: 9px; color: #c8b98a; }
+  #dNext { display: flex; align-items: center; gap: 6px; } #dNext[hidden] { display: none; } #dArrow { font-size: 20px; color: #33ff66; display: inline-block; }
+  #dTimeBox[hidden] { display: none; }
+  /* the camera display (cab view) */
+  #camDisp { position: fixed; right: 10px; bottom: 10px; z-index: 3; display: flex; gap: 6px; pointer-events: none; }
+  #camDisp[hidden] { display: none; }
+  #camDisp .cv { position: relative; width: 250px; height: 150px; outline: 4px solid #0b0c0e; border-radius: 3px; box-shadow: 0 0 0 6px #333, 0 4px 14px rgba(0,0,0,.6); }
+  #camDisp .cv span { position: absolute; left: 4px; top: 3px; font-size: 10px; font-weight: 800; color: #ffd21a; background: rgba(0,0,0,.6); padding: 0 4px; border-radius: 3px; }
+  #actBtn { position: fixed; left: 50%; transform: translateX(-50%); bottom: 12px; z-index: 4; background: #16a34a; font-size: 15px; padding: 10px 18px; box-shadow: 0 3px 10px rgba(0,0,0,.5); }
+  #actBtn[hidden] { display: none; }
+  body.walking #dash { display: none; }
+  body.engineOn:not(.walking) #actBtn { background: rgba(60,64,70,.9); font-size: 12px; padding: 6px 10px; }
+  /* vocab labels */
+  #vocab { position: fixed; inset: 0; pointer-events: none; z-index: 2; }
+  #vocab .vl { position: absolute; transform: translate(-50%, -100%); background: rgba(255,210,26,.95); color: #1a1405; border-radius: 6px; padding: 2px 6px; font-size: 12px; line-height: 1.15; max-width: 180px; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,.5); }
+  #vocab .vl::after { content: ''; position: absolute; left: 50%; bottom: -6px; border: 6px solid transparent; border-top-color: rgba(255,210,26,.95); border-bottom: 0; transform: translateX(-50%); }
+  #vocab .vl b { display: block; font-size: 13px; } #vocab .vl small { font-size: 10px; }
+  /* touch controls */
+  #touch { display: none; }
+  body.touch #touch { display: block; }
+  #steerPad { position: fixed; left: 10px; bottom: 10px; width: min(30vw, 240px); height: 70px; border-radius: 35px; background: rgba(30,34,40,.6); border: 2px solid #8a7a50; z-index: 8; touch-action: none; }
+  #steerKnob { position: absolute; left: 50%; top: 50%; width: 58px; height: 58px; transform: translate(-50%, -50%); border-radius: 50%; background: #d9cfb0; box-shadow: 0 2px 8px #000; pointer-events: none; }
+  #steerPad .lbl, #gasPad .lbl { position: absolute; top: -17px; width: 100%; text-align: center; font-size: 11px; font-weight: 800; color: #f0e2b8; text-shadow: 0 1px 2px #000; }
+  #gasPad { position: fixed; right: 10px; bottom: 10px; width: 70px; height: min(42vh, 170px); border-radius: 12px; background: rgba(30,34,40,.6); border: 2px solid #8a7a50; z-index: 8; touch-action: none; overflow: visible; }
+  #gasFill { position: absolute; left: 0; right: 0; bottom: 0; height: 0; background: linear-gradient(#5ee36b, #1a9a3a); border-radius: 10px; pointer-events: none; }
+  #tBrake { position: fixed; right: 88px; bottom: 10px; width: 84px; height: 70px; background: #8c1e1e; z-index: 8; font-size: 15px; }
+  #tBrake.held { background: #e33; }
+  #tBtns { position: fixed; right: 88px; bottom: 86px; display: grid; grid-template-columns: repeat(3, 58px); gap: 5px; z-index: 8; }
+  #touch #tBtns button { font-size: 11px; padding: 7px 2px; background: rgba(40,46,54,.88); border: 2px solid #7a6a40; touch-action: none; }
+  #touch button.held { background: #b7791f !important; }
+  body.touch #dash { left: auto; right: 8px; top: 44px; bottom: auto; transform: scale(.78); transform-origin: top right; }
+  body.touch #camDisp { right: auto; left: 8px; } body.touch #camDisp .cv { width: 150px; height: 92px; }
+  body.touch.walking #gasPad, body.touch.walking #tBrake, body.touch.walking #tBtns { display: none; }
+  body.touch #tip { top: auto; bottom: 90px; right: auto; left: 50%; transform: translateX(-50%); max-width: 46vw; font-size: 11px; }
+  body.touch #camDisp { bottom: auto; top: 92px; }
+  body.touch #actBtn { left: 10px; right: auto; bottom: 100px; transform: none; font-size: 13px; padding: 7px 12px; }
+  body.touch.engineOn:not(.walking) #actBtn { font-size: 11px; padding: 5px 8px; }
+  body.touch #msg { top: auto; bottom: 100px; left: 50%; }
+  @media (max-width: 900px) { .top .siteNav a.gc { display: none; } #lessonSel { max-width: 118px; } .top { gap: 4px; } #ptsChip { font-size: 11px; padding: 4px 6px; } }
+  @media (max-height: 520px) {
+    #goal { font-size: 11.5px; padding: 3px 8px; top: 40px; width: min(440px, calc(100vw - 330px)); left: 8px; transform: none; } #goal small { display: none; }
+    body.touch #dash { top: 40px; transform: scale(.62); }
+  }
+  @media (max-width: 1000px) and (min-height: 521px) { #dash { transform: scale(.85); transform-origin: bottom left; } #camDisp .cv { width: 180px; height: 110px; } }
+  #rotate { display: none; }
+  @media (orientation: portrait) { body.touch #rotate { display: flex; position: fixed; inset: 0; z-index: 40; background: #2a2622; align-items: center; justify-content: center; text-align: center; font-size: 20px; padding: 20px; } }
+  /* cards */
+  .card { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(15,10,5,.72); z-index: 30; padding: 10px; }
+  .card[hidden] { display: none; }
+  #startCard { z-index: 35; }
+  .card .box { background: #221d16; border: 2px solid #e0a800; border-radius: 14px; padding: 14px 18px; width: min(780px, 100%); max-height: calc(100vh - 20px); max-height: calc(100dvh - 20px); overflow-y: auto; font-size: 14px; line-height: 1.45; }
+  .card h2 { margin: 0 0 6px; color: #ffd84a; } .card h3 { margin: 10px 0 4px; color: #f0c674; font-size: 15px; }
+  .card .row { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+  .card .row button { background: #3a3226; } .card .row button.on { background: #b7791f; }
+  .card .go { background: #16a34a !important; font-size: 17px; padding: 10px 22px; }
+  .card table { border-collapse: collapse; width: 100%; font-size: 13px; } .card td { padding: 3px 6px; border-top: 1px solid #3a3226; vertical-align: top; } .card td:first-child { white-space: nowrap; }
+  .card .note { background: #3b2f0c; border: 1px solid #ffd84a; color: #ffe9a8; border-radius: 8px; padding: 5px 9px; font-size: 12px; }
+  .card a { color: #9cc9ff; }
+  .mlist ol { margin: 4px 0 0 18px; padding: 0; } .mlist li { margin: 3px 0; } .mlist li small { display: block; color: #c8bba8; }
+  #qBtns button { font-size: 15px; padding: 10px 14px; }
+  /* settings */
+  #setPanel { position: fixed; top: 44px; right: 8px; z-index: 25; width: min(460px, calc(100vw - 16px)); max-height: calc(100vh - 52px); max-height: calc(100dvh - 52px); overflow-y: auto;
+    background: rgba(28,25,20,.97); border: 2px solid #6b5a30; border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; gap: 7px; font-size: 13px; }
+  #setPanel[hidden] { display: none; }
+  #setPanel label { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-weight: 700; }
+  #setPanel select { font: inherit; font-size: 13px; font-weight: 700; color: #fff; background: #3a3f46; border: 0; border-radius: 8px; padding: 6px; max-width: 62%; }
+  #setPanel .help { font-size: 12px; line-height: 1.45; color: #e3dccf; border-top: 1px solid #6b5a30; padding-top: 6px; }
+  #setPanel .help table { border-collapse: collapse; } #setPanel .help td { padding: 2px 4px; vertical-align: top; }
+  #setPanel a { color: #9cc9ff; }
+  #setPanel .sub { border-top: 1px solid #6b5a30; padding-top: 6px; display: flex; flex-direction: column; gap: 6px; }
+  #vibBtn.on { background: #b7791f; }
+  #hornCode { color: #ffd84a; font-size: 12px; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "../../assets/three/three.module.min.js" } }
+</script>
+</head>
+<body>
+<div id="view"></div>
+<div id="cabFrame"></div>
+<div id="vocab"></div>
+<div class="top" id="top">
+  <span class="title">HAUL TRUCK</span>
+  <select id="lessonSel" title="Lesson"></select>
+  <button id="viewBtn" title="Cab / chase / walk-around view (V)">VIEW</button>
+  <button id="camBtn" title="Camera display: front, right side, rear (C)">CAMERA</button>
+  <button id="vocabBtn" title="Label the parts and the mine (G)">VOCAB</button>
+  <button id="setBtn" title="Settings and help (Esc)">⚙ SETTINGS</button>
+  <button id="mistBtn" title="Mistakes (M)">MISTAKES (0)</button>
+  <button id="resetBtn" title="Restart this lesson">RESTART</button>
+  <span id="ptsChip">Points: 0</span>
+</div>
+<div id="goal" hidden></div>
+<div id="tip" hidden></div>
+<div id="minus">−1</div>
+<div id="msg" hidden></div>
+<div id="brakeNow" hidden>BRAKE NOW!</div>
+<div id="dash">
+  <div class="row">
+    <div class="cell" id="dSpeedBox"><span id="dSpeed">0</span><span class="lbl">km/h</span></div>
+    <div class="cell" id="dLimitBox"><span class="lbl">MAX</span><span id="dLimit">50</span></div>
+    <div class="cell"><span class="lbl">DIRECTION (R)</span><span id="dDir">F</span><span id="dEng">ENGINE OFF</span></div>
+    <div class="cell"><span class="lbl">RETARDER (Q / E)</span><div id="dRet"></div></div>
+    <div class="cell"><span class="lbl">BODY (U / J)</span><span class="val" id="dBody">DOWN</span></div>
+  </div>
+  <div class="row">
+    <div class="cell" id="dPayWrap"><span class="lbl">PAYLOAD (of 400 t)</span><div style="display:flex;gap:8px;align-items:center"><span class="val" id="dPay">0 t</span><div id="dPayLights"><i></i><i></i><i></i></div></div><div id="dPayBarBg"><div id="dPayBar"></div></div></div>
+    <div class="cell"><span class="lbl">GRADE</span><span class="val" id="dGrade">0 %</span></div>
+    <div class="cell" id="dTempBox"><span class="lbl">BRAKE HEAT</span><div id="dTempBg"><div id="dTemp"></div></div></div>
+  </div>
+  <div class="row" style="margin-bottom:0">
+    <div class="cell"><span class="lbl">STOPPING DISTANCE</span><span class="val" id="dStop">--</span><span id="dStopL"></span></div>
+    <div class="cell" id="dGapBox"><span class="lbl">GAP (truck lengths)</span><span class="val" id="dGap">--</span></div>
+    <div class="cell" id="dTimeBox" hidden><span class="lbl">TIME</span><span class="val" id="dTime">0:00</span></div>
+    <div class="cell" id="dNext"><span class="lbl">NEXT</span><span><span id="dArrow">▲</span> <b id="dDist" class="val">0 m</b></span></div>
+  </div>
+</div>
+<div id="camDisp" hidden><div class="cv" id="camV1"><span id="camL1">FRONT</span></div><div class="cv" id="camV2"><span>RIGHT SIDE</span></div></div>
+<button id="actBtn" type="button">CLIMB IN (Enter)</button>
+<div id="touch">
+  <div id="steerPad"><div class="lbl">STEER (walk-around: WALK)</div><div id="steerKnob"></div></div>
+  <div id="gasPad"><div class="lbl">GO</div><div id="gasFill"></div></div>
+  <button id="tBrake" type="button">BRAKE</button>
+  <div id="tBtns"><button id="tDir" type="button">F ▸ R</button><button id="tRetDn" type="button">RET −</button><button id="tRetUp" type="button">RET +</button>
+    <button id="tUp" type="button">BODY ▲</button><button id="tDown" type="button">BODY ▼</button><button id="tHorn" type="button">HORN</button></div>
+</div>
+<div id="rotate">Turn your phone sideways (landscape) to drive.</div>
+<div class="card" id="startCard"><div class="box">
+  <h2>Haul Truck: open-pit mine simulator</h2>
+  <p style="margin:0 0 6px">Drive an <b>ultra-class haul truck</b>: 15 m long, 9.5 m wide, tires 4 m tall, the cab 7 m up a stairway, and about 400 t of rock in the body. It is slow to speed up, slow to stop and you can't see a pickup parked right in front of you.</p>
+  <p class="note">A made-up mine and a made-up truck. The rules are simplified from Canadian mine safety guidance (sources in SETTINGS). Real mines train drivers for weeks, and every site has its own rules.</p>
+  <h3>Pick a lesson (easy to hard)</h3>
+  <div class="row" id="lessonBtns"></div>
+  <p id="lessonInfo" style="margin:4px 0;color:#f0e2b8"></p>
+  <div class="row"><button class="go" id="goBtn">START</button> <a href="lessons/" style="align-self:center">Lesson guide for students and teachers</a></div>
+  <h3>Keys</h3>
+  <table id="keysTable"></table>
+  <p style="font-size:12px;color:#c8bba8">On a phone or tablet: turn it sideways. STEER pad (left), GO and BRAKE (right), buttons for direction, retarder, body and horn. A game controller works too (SETTINGS).</p>
+</div></div>
+<div class="card" id="qCard" hidden><div class="box"><h2 id="qTitle">Quiz</h2><p id="qText"></p><div class="row" id="qBtns"></div></div></div>
+<div class="card" id="doneCard" hidden><div class="box">
+  <h2 id="doneTitle">Lesson complete</h2><p id="doneSum"></p><div class="mlist"><ol id="doneList"></ol></div>
+  <div class="row"><button class="go" id="againBtn">DRIVE AGAIN</button><button id="nextBtn">NEXT LESSON</button><button id="freeBtn">KEEP DRIVING</button></div>
+</div></div>
+<div class="card" id="crashCard" hidden><div class="box">
+  <h2 style="color:#ff6b5e">STOP: serious incident</h2><p id="crashWhy"></p><p id="crashTip" style="color:#f0e2b8"></p>
+  <div class="row"><button class="go" id="crashReset">RESTART</button></div>
+</div></div>
+<div class="card" id="mlistCard" hidden><div class="box mlist">
+  <h2>Mistakes</h2><p id="mlistSum"></p><ol id="mlistOl"></ol>
+  <div class="row"><button class="go" id="mlistClose">CLOSE</button><button id="mlistRestart">RESTART</button></div>
+</div></div>
+<div id="setPanel" hidden>
+  <label>Mode <select id="sMode"><option value="practice">Practice (tips right away)</option><option value="test">Test (mistakes shown at the end)</option></select></label>
+  <label>Horn code <select id="sHorn"><option value="sim">This simulator: 1 forward, 2 reverse, 3 stop</option><option value="manual">Many truck manuals: 2 forward, 3 reverse, 1 stop</option></select></label>
+  <div id="hornCode"></div>
+  <label>Show blind zones (red) <select id="sBlind"><option value="vocab">In lesson 8 and with VOCAB</option><option value="always">Always</option><option value="off">Only with VOCAB</option></select></label>
+  <label>Sound <select id="sSound"><option value="on">On</option><option value="off">Off</option></select></label>
+  <label>Graphics <select id="sQuality"><option value="auto">Auto (lower on phones)</option><option value="normal">Normal (shadows)</option><option value="low">Low (faster)</option></select></label>
+  <label>Controls on screen <select id="sTouch"><option value="auto">Auto (phones and tablets)</option><option value="on">Always</option><option value="off">Never</option></select></label>
+  <div id="tiltSet" class="sub"><b>Tilt to steer (phones)</b><div id="tiltBox"></div></div>
+  <div><button id="vibBtn" type="button">VIBRATION</button></div>
+  <div class="sub"><b>Game controller (USB or Bluetooth)</b>
+    <div id="padTest" style="font-size:12px;line-height:1.5;background:rgba(0,0,0,.3);border-radius:8px;padding:6px 8px">No controller yet. Plug it in (or pair it by Bluetooth), then press any button on it. Move the sticks and press buttons here to test them.</div>
+    <div style="font-size:12px;color:#e3dccf"><b>Xbox / PlayStation:</b> left stick = steer · RT = throttle · LT = brake · LB / RB = retarder down / up · right stick up / down = raise / lower the body · A = horn (hold) · B = forward / reverse · X = camera display · Y = view · D-pad up = VOCAB · D-pad down = climb in / engine · Start = pause · Back = mistakes.</div>
+  </div>
+  <div class="help">
+    <b>Keys</b><table id="helpKeys"></table>
+    <p><b>Simplified!</b> This is a learning game, not training to drive a real haul truck. Numbers are rounded for an ultra-class truck. Each mine sets its own rules, speed limits and horn code.</p>
+    <p><b>Keep right.</b> Mines choose which side of the haul road to drive on. Some keep left, so the driver (who sits on the left of the cab) is next to the passing trucks. This mine keeps <b>right</b>, like Manitoba roads, and the signs say so. On the right, the edge berm is on your blind side: use the camera display.</p>
+    <p><b>Mistakes cost 1 point:</b> no walk-around · no horn signal before starting, moving forward or reversing · speeding (signed limits; 30 km/h down a ramp empty, 20 loaded) · riding the service brakes downhill instead of the retarder · too close to the edge berm (3 m) · not stopping at a stop sign · following closer than 4 truck lengths · moving with someone in a blind zone · raising the body while moving or away from the stop block / berm · driving with the body up · wrong side of the road. Hitting a pickup, a person or another truck ends the drive.</p>
+    <p><b>Sources (Canadian first):</b></p>
+    <ul style="margin:0;padding-left:18px">
+      <li><a href="https://www.ontario.ca/laws/regulation/900854" target="_blank" rel="noreferrer">Ontario Reg. 854, Mines and Mining Plants</a>: barriers on the open side of ramps (s. 116), dump points that stop a vehicle going over the bank (s. 118), an alarm before moving a vehicle with a limited forward view (s. 105).</li>
+      <li><a href="https://workplacesafetynorth.ca/sites/default/files/2023-06/Pedestrian-Mobile-Equipment-Visibility.pdf" target="_blank" rel="noreferrer">Workplace Safety North: Pedestrian and Mobile Equipment Visibility</a>: mirrors and cameras for blind spots, never stop a small vehicle in a big machine's blind spot.</li>
+      <li><a href="https://nacg.ca/wp-content/uploads/2023/04/962C-SOP-016-R4-Operating-Haul-Trucks-General_2023-03-31.pdf" target="_blank" rel="noreferrer">North American Construction Group (Alberta): Operating Haul Trucks SOP</a>: horn before starting and moving (once forward, twice back), 4 truck lengths following distance, walk-around, buggy whips.</li>
+      <li><a href="https://www.worksafenb.ca/general-resources/publications/hazard-alerts/blind-spots-on-dump-trucks-create-dangerous-situations" target="_blank" rel="noreferrer">WorkSafeNB: Blind spots on dump trucks</a>.</li>
+      <li><a href="https://www.cdc.gov/niosh/mining/works/coversheet576.html" target="_blank" rel="noreferrer">NIOSH: Monitoring blind spots, a major concern for haul trucks</a>.</li>
+      <li><a href="https://www.msha.gov/sites/default/files/Alerts%20and%20Hazards/BP%20Cards/BP-11%20Powered%20Truck%20Haulage%20Dumping.pdf" target="_blank" rel="noreferrer">MSHA (U.S.): Truck haulage dumping best practices</a>: back up slowly, stop just before the berm, don't expect the berm to stop the truck.</li>
+      <li><a href="https://www.manualslib.com/manual/1365397/Komatsu-830e.html?page=38" target="_blank" rel="noreferrer">A haul truck operator's manual (horn signals)</a>: two blasts before moving forward, three before reversing. That's the second horn code in this panel: horn codes vary by site.</li>
+    </ul>
+  </div>
+</div>
+<script src="/assets/tilt.js?v=1"></script>
+<script src="/assets/haptics.js?v=1"></script>
+<script type="module" src="sim.js?v=1"></script>
+<script>window.RR_BUILD = window.HAUL_BUILD = '20261130-h1';</script>
+<script src="buildcheck.js?v=1"></script>
+<script src="/assets/tester.js?v=4"></script>
+<script src="/assets/newversion.js" defer></script>
+<script src="/assets/nav.js?v=2" defer></script>
+</body>
+</html>

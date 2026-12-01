@@ -1,5 +1,12 @@
 [
   {
+    "id": "haul-h1",
+    "date": "Nov 30",
+    "title": "NEW: Mining haul truck simulator (build h1)",
+    "url": "/driving/haul-truck/?lesson=1",
+    "note": "Ultra-class haul truck in an open-pit mine: walk-around at ground level (scale), cab 7 m up, camera display (C), VOCAB (G), retarder (Q/E), dump body (U/J), horn codes, 9 lessons. Check: does it feel enormous, the blind zone in lesson 8, phone controls, game controller. Lesson guide: /driving/haul-truck/lessons/"
+  },
+  {
     "id": "forklift-fl1",
     "date": "Nov 30",
     "title": "NEW: Lift Ready forklift simulator (build fl-1)",
