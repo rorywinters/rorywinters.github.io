@@ -16,3 +16,7 @@ Rory's lessons are now split into TWO sites / phone apps. Both are GitHub Pages 
 5. `rorywinters.github.io/wis/` only forwards to the WIS site. Don't put content there.
 6. The Home button (`assets/nav.js`) goes to `/`, or back to the WIS site when the visitor came from there. Section pages don't need changes for this.
 7. Lesson counts on both home pages come from this repo's `lessons.json` (the WIS page fetches it from here), so keep `lessons.json` up to date as before.
+
+## Lesson writing rule (Dec 1, 2026)
+
+8. In every tutorial, give the menu path (or on-screen button) as the main step, then the keys as an optional tip labelled **Shortcut**, e.g. `**Shortcut: R X 90**`. Never use the label "Hot shots".
