@@ -109,6 +109,8 @@ func _process(delta):
 
 > `ui_left`, `ui_right`, `ui_up` and `ui_down` are actions Godot already has. They're the arrow keys, so you don't have to set any keys up.
 
+@figure script-pasted.png The script after pasting. The small marks at the start of lines 6 and 7 are Tabs, so the indents are right. (*) beside the name means it isn't saved yet; it goes away when you save.
+
 - [ ] The script matches the box, with the last two lines indented
 - [ ] No red error shows at the bottom of the script editor
 
