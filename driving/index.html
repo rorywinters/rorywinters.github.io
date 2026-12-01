@@ -31,27 +31,32 @@
 <!-- <p style="margin:-10px 0 22px"><a href="road-ready-multi/" style="display:inline-block;background:#2563eb;color:#fff;font-weight:800;font-size:1.05rem;padding:10px 22px;border-radius:12px;text-decoration:none">👥 Drive with friends (up to 4 players, 4-digit code)</a></p> -->
 <!-- Motorcycle simulator: approved by Rory Nov 30, 2026 (public) -->
 <p style="margin:-10px 0 22px"><a href="road-ready-moto/" style="display:inline-block;background:#16a34a;color:#fff;font-weight:800;font-size:1.25rem;padding:14px 28px;border-radius:12px;text-decoration:none;box-shadow:0 4px 14px rgba(22,163,74,.35)">▶ Motorcycle simulator</a></p>
-<!-- DRIVING PAGE V2: every scenario as a button that opens the simulator straight in that course -->
+<!-- DRIVING PAGE V2: every scenario as a button that opens the simulator straight in that course (MOTO-ALL: with a motorcycle button under each) -->
 <h2 style="margin:8px 0 6px">Scenarios: jump straight in</h2>
 <style>
   .scgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:8px 0 26px}
   .scgrid a{display:block;padding:12px 14px;border-radius:12px;text-decoration:none;color:#fff;font-weight:800;line-height:1.25;box-shadow:0 2px 8px rgba(0,0,0,.12)}
   .scgrid a small{display:block;font-weight:500;opacity:.92;margin-top:3px}
   .scgrid a:hover,.scgrid a:focus{filter:brightness(1.1);outline:3px solid #fbbf24;outline-offset:2px}
+  /* MOTO-ALL: every scenario also rides on the motorcycle (car button first, the motorcycle under it) */
+  .scgrid .sc{display:flex;flex-direction:column;gap:6px}
+  .scgrid .sc>a:first-child{flex:1}
+  .scgrid a.motobtn,.scgrid .motobtn{padding:7px 12px;font-size:.9rem;background:#b45309;color:#fff;border-radius:10px;font-weight:800;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+  .scgrid .motobtn.caronly{background:#e5e7eb;color:#4b5563;font-weight:600;box-shadow:none}
 </style>
 <div class="scgrid">
-  <a href="road-ready/?course=practice" style="background:#2563eb">🔶 Practice lot pylons<small>Learn the controls</small></a>
-  <a href="road-ready/?course=curb" style="background:#7c3aed">Pull away from the curb<small>Mirrors, signal, shoulder check</small></a>
-  <a href="road-ready/?course=lot" style="background:#7c3aed">Parking lot: pull forward out<small>Busy lot, watch for cars</small></a>
-  <a href="road-ready/?course=lotback" style="background:#7c3aed">Parking lot: back out<small>Look behind as you reverse</small></a>
-  <a href="road-ready/?course=stops" style="background:#15803d">Town: four-way stops, lights, roundabouts<small>Follow the GPS route</small></a>
-  <a href="road-ready/?course=narrow" style="background:#be185d">Narrow streets<small>Parked cars, give way</small></a>
-  <a href="road-ready/?course=oneway" style="background:#be185d">One-way streets<small>Lanes, arrows, left on red</small></a>
-  <a href="road-ready/?course=highway" style="background:#be185d">Highway: multi-lane<small>Merge, pass, exit at 100 km/h</small></a>
-  <a href="road-ready/?course=country" style="background:#be185d">Country road<small>Yard to farm: highway, gravel, hills</small></a>
-  <a href="road-ready/?course=parking" style="background:#c2410c">Parking skills<small>Stall and angle parking</small></a>
-  <a href="road-ready/?course=parallel&amp;level=learner" style="background:#c2410c">Parallel parking<small>On a real street</small></a>
-  <a href="road-ready/?course=challenge" style="background:#166534">🏁 Road Ready Challenge<small>5, 10, 15 or 20 minutes</small></a>
+  <div class="sc"><a href="road-ready/?course=practice" style="background:#2563eb">🔶 Practice lot pylons<small>Learn the controls</small></a><a class="motobtn" href="road-ready-moto/?course=practice">🏍 Ride it on the motorcycle</a></div>
+  <div class="sc"><a href="road-ready/?course=curb" style="background:#7c3aed">Pull away from the curb<small>Mirrors, signal, shoulder check</small></a><a class="motobtn" href="road-ready-moto/?course=curb">🏍 Ride it on the motorcycle</a></div>
+  <div class="sc"><a href="road-ready/?course=lot" style="background:#7c3aed">Parking lot: pull forward out<small>Busy lot, watch for cars</small></a><a class="motobtn" href="road-ready-moto/?course=lot">🏍 Ride it on the motorcycle</a></div>
+  <div class="sc"><a href="road-ready/?course=lotback" style="background:#7c3aed">Parking lot: back out<small>Look behind as you reverse</small></a><a class="motobtn" href="road-ready-moto/?course=lotback">🏍 Ride it on the motorcycle</a></div>
+  <div class="sc"><a href="road-ready/?course=stops" style="background:#15803d">Town: four-way stops, lights, roundabouts<small>Follow the GPS route</small></a><a class="motobtn" href="road-ready-moto/?course=stops">🏍 Ride it on the motorcycle</a></div>
+  <div class="sc"><a href="road-ready/?course=narrow" style="background:#be185d">Narrow streets<small>Parked cars, give way</small></a><a class="motobtn" href="road-ready-moto/?course=narrow">🏍 Ride it on the motorcycle</a></div>
+  <div class="sc"><a href="road-ready/?course=oneway" style="background:#be185d">One-way streets<small>Lanes, arrows, left on red</small></a><a class="motobtn" href="road-ready-moto/?course=oneway">🏍 Ride it on the motorcycle</a></div>
+  <div class="sc"><a href="road-ready/?course=highway" style="background:#be185d">Highway: multi-lane<small>Merge, pass, exit at 100 km/h</small></a><a class="motobtn" href="road-ready-moto/?course=highway">🏍 Ride it on the motorcycle</a></div>
+  <div class="sc"><a href="road-ready/?course=country" style="background:#be185d">Country road<small>Yard to farm: highway, gravel, hills</small></a><a class="motobtn" href="road-ready-moto/?course=country">🏍 Ride it on the motorcycle</a></div>
+  <div class="sc"><a href="road-ready/?course=parking" style="background:#c2410c">Parking skills<small>Stall and angle parking</small></a><a class="motobtn" href="road-ready-moto/?course=parking">🏍 Ride it on the motorcycle</a></div>
+  <div class="sc"><a href="road-ready/?course=parallel&amp;level=learner" style="background:#c2410c">Parallel parking<small>On a real street</small></a><span class="motobtn caronly">Car only (motorcycles back in at an angle)</span></div>
+  <div class="sc"><a href="road-ready/?course=challenge" style="background:#166534">🏁 Road Ready Challenge<small>5, 10, 15 or 20 minutes</small></a><a class="motobtn" href="road-ready-moto/?course=challenge">🏍 Ride it on the motorcycle</a></div>
 </div>
 <h2 style="margin:8px 0 6px">Lessons</h2>
 <div id="lessons" data-program="Driving" data-colour="#1f6f8b" data-categories="Getting Started::Learn the controls, then your first drive in an empty practice lot with pylons|Pulling Out::Pull away from the curb and drive out of a parking lot, forward or backing out|Intersections::Four-way stops, traffic lights, roundabouts, then the whole town in one drive|Streets and Roads::Narrow streets with parked cars, one-way streets downtown, and a country road with hills, gravel, a tractor and deer|Parking::Park in a stall, at an angle and parallel, in the practice lot and on real streets|Final Challenge::One long drive that uses all the skills: pick 5, 10, 15 or 20 minutes">Loading…</div>

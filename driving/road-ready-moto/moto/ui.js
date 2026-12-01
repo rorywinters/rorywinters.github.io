@@ -51,10 +51,14 @@ const CSS = `
   /* build 38: PUSH BACK (no reverse on a motorcycle): hold it, or hold S + Space */
   #pushBtn { position: absolute; left: calc(var(--cx) - 330px); bottom: 6px; width: 84px; height: 56px; background: #3d4656; font-size: 12px; z-index: 2; }
   #pushBtn.on { background: #8fa3c4; color: #111; }
+  /* MOTO-ALL: KICKSTAND (P) above PUSH BACK: neutral + kickstand = parked (no Park on a bike) */
+  #standBtn { position: absolute; left: calc(var(--cx) - 330px); bottom: 68px; width: 84px; height: 40px; background: #3d4656; font-size: 11px; z-index: 2; }
+  #standBtn.on { background: #3dff5a; color: #111; }
   #motoPush { position: fixed; left: 50%; bottom: 222px; transform: translateX(-50%); font: 800 13px system-ui, sans-serif; color: #9fe0ff; background: rgba(20,22,26,.85); padding: 3px 10px; border-radius: 6px; pointer-events: none; z-index: 3; }
   #motoPush[hidden] { display: none; }
   @media (max-width: 1000px) {
     #pushBtn { left: calc(var(--cx) - 258px); width: 64px; height: 50px; font-size: 10px; }
+    #standBtn { left: calc(var(--cx) - 258px); bottom: 60px; width: 64px; height: 34px; font-size: 9px; }   /* MOTO-ALL */
     #leanPad { width: 210px; height: 60px; bottom: 82px; } #leanRead { bottom: 150px; font-size: 10px; }
     #brakeBtn { left: calc(var(--cx) - 190px) !important; width: 74px !important; height: 60px !important; font-size: 11px !important; }
     #rearBtn { left: calc(var(--cx) - 110px); width: 66px; height: 60px; font-size: 11px; }
@@ -105,7 +109,8 @@ export function adapt() {
     controls.append(pad);
     const rd = document.createElement('div'); rd.id = 'leanRead'; controls.append(rd);
   }
-  if (controls) { const pb = document.createElement('button'); pb.id = 'pushBtn'; pb.type = 'button'; pb.innerHTML = 'PUSH<br>BACK <kbd>S+Spc</kbd>'; pb.title = 'No reverse on a motorcycle: hold to push (paddle) the bike backwards with your feet at walking pace. Keys: hold S and Space together. The bars still steer.'; controls.append(pb); }
+  if (controls) { const pb = document.createElement('button'); pb.id = 'pushBtn'; pb.type = 'button'; pb.innerHTML = 'PUSH<br>BACK <kbd>S+Spc</kbd>'; pb.title = 'No reverse on a motorcycle: hold to push (paddle) the bike backwards with your feet at walking pace. Keys: hold S and Space together. The bars still steer.'; controls.append(pb);
+    const kb = document.createElement('button'); kb.id = 'standBtn'; kb.type = 'button'; kb.innerHTML = 'KICKSTAND <kbd>P</kbd>'; kb.title = 'No Park on a motorcycle: stopped, shift to N and put the kickstand down (key P) = parked. Tap again (or select a gear) to put it up.'; controls.append(kb); }   // MOTO-ALL
   const push = document.createElement('div'); push.id = 'motoPush'; push.hidden = true; push.textContent = '⇩ Pushing back'; document.body.append(push);
   const foot = document.createElement('div'); foot.id = 'motoFoot'; foot.hidden = true; foot.textContent = 'FOOT DOWN'; document.body.append(foot);
   const cl = $('clutchBtn'); if (cl) cl.title = 'Clutch (hold, or C): pull it to shift gears and to stop without stalling';
@@ -184,9 +189,9 @@ export function wire() {
     const c = e.code;
     if (c === 'KeyS' || c === 'Space') { pushKeys[c] = true; P.pushBack = !!(pushKeys.KeyS && pushKeys.Space) || pushHeld; }   // build 38: S + Space = push back (sim.js still sees the brakes)
     if (c === 'KeyF' || c === 'KeyV') { e.preventDefault(); e.stopPropagation(); sim.start(); if (c === 'KeyF') P.fKey = true; else P.rKey = true; return; }
-    if (e.repeat) { if (['KeyY', 'KeyT', 'Digit5', 'Numpad5', 'KeyM', 'KeyJ'].includes(c)) e.stopPropagation(); return; }
+    if (e.repeat) { if (c === 'KeyT' && $('gaBtn') && !$('gaBtn').hidden) return; if (['KeyY', 'KeyT', 'Digit5', 'Numpad5', 'KeyM', 'KeyJ'].includes(c)) e.stopPropagation(); return; }
     if (c === 'KeyY') { e.stopPropagation(); sim.act('VISOR'); }
-    else if (c === 'KeyT') { e.stopPropagation(); sim.act('CHASE'); }
+    else if (c === 'KeyT') { const ga = $('gaBtn'); if (ga && !ga.hidden) return; e.stopPropagation(); sim.act('CHASE'); }   // MOTO-ALL: at a parking-garage gate T = TAKE TICKET / PAY (as in the car)
     else if (c === 'Digit5' || c === 'Numpad5') { e.stopPropagation(); sim.start(); V.shift('5'); }
   };
   const up = (e) => { if (e.code === 'KeyF') P.fKey = false; if (e.code === 'KeyV') P.rKey = false; if (e.code === 'KeyS' || e.code === 'Space') { pushKeys[e.code] = false; P.pushBack = pushHeld; } };
@@ -198,6 +203,7 @@ export function wire() {
     pb.addEventListener('pointerdown', e => { sim.start(); pb.setPointerCapture(e.pointerId); pushHeld = true; P.pushBack = true; });
     const pbUp = () => { pushHeld = false; P.pushBack = !!(pushKeys.KeyS && pushKeys.Space); }; pb.addEventListener('pointerup', pbUp); pb.addEventListener('pointercancel', pbUp);
   }
+  const kbw = $('standBtn'); if (kbw) kbw.addEventListener('click', () => { sim.start(); V.shift('P'); kbw.blur(); });   // MOTO-ALL: kickstand
   // REAR BRAKE button (hold)
   const rb = $('rearBtn');
   rb.addEventListener('pointerdown', e => { sim.start(); rb.setPointerCapture(e.pointerId); P.rBrake = true; });
@@ -226,9 +232,15 @@ export function wire() {
   // the goal text and GPS lines the car page writes: motorcycle words
   const fix = (t) => t.replace(/SEATBELT \(K\)/g, 'HELMET (K)').replace(/Seatbelt/g, 'Helmet').replace(/seatbelt/g, 'helmet').replace(/rear-view mirror \(M\)/g, 'left mirror (Z)')
     .replace(/the rear-view mirror/g, 'your mirrors').replace(/Pull forward out of your parking spot/g, 'Ride out of your parking spot').replace(/the car ahead/g, 'the parked car ahead');
+  const fixAll = (t) => motoWords(fix(t));   // MOTO-ALL: Park / Reverse in motorcycle words too
   const gt = $('goalText');
-  gt.innerHTML = fix(gt.innerHTML);
-  new MutationObserver(() => { const n = fix(gt.innerHTML); if (n !== gt.innerHTML) gt.innerHTML = n; }).observe(gt, { childList: true, characterData: true, subtree: true });
+  gt.innerHTML = fixAll(gt.innerHTML);
+  new MutationObserver(() => { const n = fixAll(gt.innerHTML); if (n !== gt.innerHTML) gt.innerHTML = n; }).observe(gt, { childList: true, characterData: true, subtree: true });
+  // MOTO-ALL: the GPS lines the course modules write each frame (Park, Reverse steps) in motorcycle words
+  for (const id of ['gpsText', 'gpsNext', 'gpsThen']) {
+    const el = $(id); if (!el) continue;
+    new MutationObserver(() => { const n = motoWords(el.textContent); if (n !== el.textContent) el.textContent = n; }).observe(el, { childList: true, characterData: true, subtree: true });
+  }
   updTiltBtn();
   if (window.Tilt) { const tb = $('tiltBtn'); if (tb) tb.remove(); }       // the shared SETTINGS > TILT panel (tiltdrive.js) is used instead
   const tp = $('tiltPanel');
@@ -252,6 +264,12 @@ V.headStep = (P, dt) => {
   if (sim.now - P.lookT >= hold) { sim.setLook(0); P.lookT = null; }
 };
 
+// MOTO-ALL: course steps written for a car (Park, Reverse) in motorcycle words
+function motoWords(t) {
+  return t.replace(/[Ss]hift into P \(Park\)/g, 'Shift to N and put the kickstand down (P)').replace(/shift into N \(Neutral\)/g, 'shift to N and put the kickstand down (P)')
+    .replace(/[Ss]hift into R\. /g, 'Push the bike back (hold S + Space). ').replace(/[Ss]hift into R\b/g, 'push back (S + Space)')
+    .replace(/, in Park\b/g, ', in neutral on the kickstand').replace(/\bin Park\b/g, 'in neutral on the kickstand').replace(/\bthen Park\b/g, 'then neutral + kickstand');
+}
 // ---------- controls sim.js would treat as a car's ----------
 export function act(a) {
   const sim = V.sim, P = sim.P;
@@ -287,7 +305,8 @@ export function act(a) {
 // ---------- every frame, after sim.js hud() ----------
 export function hud() {
   const sim = V.sim, P = sim.P, DEG = Math.PI / 180;
-  $('gearShow').textContent = P.stalled ? 'STALL' : P.trans === 'manual' ? P.gear : P.gear === 'N' ? 'N' : 'D' + (P.autoG || 1);
+  $('gearShow').textContent = P.stalled ? 'STALL' : P.stand ? 'N + STAND' : P.trans === 'manual' ? P.gear : P.gear === 'N' ? 'N' : 'D' + (P.autoG || 1);
+  const kbs = $('standBtn'); if (kbs) kbs.classList.toggle('on', !!P.stand);   // MOTO-ALL
   const man = P.trans === 'manual';
   document.querySelectorAll('#shifter [data-mg]').forEach(b => { const g = b.dataset.mg; b.hidden = man ? g === 'D' : !(g === 'D' || g === 'N'); b.classList.toggle('on', g === P.gear); });
   const sh = $('shiftHint'); if (sh) sh.hidden = !man;

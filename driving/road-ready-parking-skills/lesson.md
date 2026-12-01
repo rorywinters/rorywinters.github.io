@@ -6,6 +6,8 @@ blurb: Back in the empty practice lot, park four ways in a row: forward into a s
 ---
 You go back to the empty practice lot and park the car four ways, one after another: forward into a stall, reverse into a stall, angle parking, and parallel parking between two "cone cars". Each drill shows the MPI Driver's Handbook steps on the dash, one at a time. It runs on any phone, computer or Chromebook in a web browser, with nothing to download. A mistake costs 1 point and you keep driving.
 
+> **On the motorcycle** (the orange **Ride it on the motorcycle** button): drills a, b and c work the same way, with two motorcycle changes. There is no Park: stop, shift to N and put the kickstand down (**KICKSTAND**, or P). There is no reverse: hold **PUSH BACK** (or S + Space) to push the bike backwards. Drill d (parallel parking) is for the car only.
+
 - **Learning objective:** We are learning to park a car accurately: inside the lines, straight, close to the curb, and in Park.
 - **Prior knowledge:** [Road Ready: The country road](../road-ready-country/) (the lesson just before). The steering you need here comes from [Road Ready: Practice lot pylon drills](../road-ready-practice-lot/).
 - **What you need:** a phone or a computer with a web browser. On a phone, turn it sideways. Press the big green **Simulator** button at the top of this page.

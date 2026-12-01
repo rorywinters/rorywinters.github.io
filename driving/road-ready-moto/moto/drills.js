@@ -89,7 +89,7 @@ function begin() {
 function bikePts(P) { const f = [Math.sin(P.h), Math.cos(P.h)]; return [-0.9, 0, 0.9].map(k => [P.x + f[0] * k, P.z + f[1] * k]); }
 export function practiceStep(dt) {
   const sim = V.sim, P = sim.P;
-  if (sim.SCENARIO !== 'practice') { D.active = false; return false; }
+  if (sim.SCENARIO !== 'practice' || (sim.PRACTICE && sim.PRACTICE.mode === 'park')) { D.active = false; return false; }   // MOTO-ALL: PARKING SKILLS (?course=parking) runs the car's parking drills on the bike
   if (!D.active || (D.ring && sim.scene.getObjectByName('practiceLot') && carRingShown(sim))) begin();
   if (P.failed || P.done || D.done) return true;
   const now = sim.now, kmh = Math.abs(P.v) * 3.6;
@@ -172,7 +172,7 @@ function gpsLine(id, txt, px, col) {     // the same small line under the GPS th
 }
 export function practiceHud() {
   const sim = V.sim;
-  if (sim.SCENARIO !== 'practice') { const a = document.getElementById('gpsAfter'); if (a && a.textContent) a.textContent = ''; return false; }   // build 37: clear our third line
+  if (sim.SCENARIO !== 'practice' || (sim.PRACTICE && sim.PRACTICE.mode === 'park')) { const a = document.getElementById('gpsAfter'); if (a && a.textContent) a.textContent = ''; return false; }   // MOTO-ALL: not in parking skills   // build 37: clear our third line
   if (!D.active || carRingShown(sim)) begin();
   const P = sim.P, $ = (id) => document.getElementById(id);
   const S = SEGS[D.seg], g = S && S.gates[D.gate];

@@ -131,6 +131,16 @@
     return { html: html + (ordered ? '</ol>' : '</ul>'), i: i };
   }
 
+  // MOTO-ALL: Road Ready courses ride on the motorcycle too. A link to the car simulator (../road-ready/?course=...) gets a
+  // matching 'Ride it on the motorcycle' link (../road-ready-moto/?course=..., the same query). Parallel parking is car only;
+  // 'moto: no' in a lesson's front matter turns the motorcycle buttons off for that lesson.
+  function motoHref(href) {
+    var m = /^(.*?(?:^|\/))road-ready\/(index\.html)?(\?[^#]*)?$/.exec(href || '');
+    if (!m || /[?&]course=parallel\b/.test(m[3] || '')) return null;
+    return m[1] + 'road-ready-moto/' + (m[3] || '');
+  }
+  var MOTO_BTN = 'background:#b45309;box-shadow:0 3px 0 #7c3a06';
+
   // Approval code: status: approved in the front matter = tried in class and bugs worked through.
   function statusBadge(st) {
     return st === 'approved' ? '<span class="status ok">✓ Tested and approved</span>' : '<span class="status wait">◷ Waiting for approval</span>';
@@ -155,6 +165,9 @@
       '<div class="lessonnum">' + esc(meta.program || '') + ' · Lesson ' + esc(meta.lesson || '') + ' ' + statusBadge(meta.status) + '</div><h1>' + inline(meta.title || '') + '</h1>' +
       (meta.blurb ? '<p class="sub">' + inline(meta.blurb) + '</p>' : '') + '</header>';
     if (meta.simulator) html += '<p class="simlink"><a href="' + meta.simulator + '">Simulator</a></p>';
+    var noMoto = /^(no|false|car only)$/i.test(String(meta.moto || '').trim());
+    var motoSim = noMoto ? null : motoHref(meta.simulator);      // MOTO-ALL: the same course on the motorcycle, under the car button
+    if (motoSim) html += '<p class="simlink motolink"><a href="' + motoSim + '" style="' + MOTO_BTN + '">Ride it on the motorcycle</a></p>';
     if (meta.video) html += '<p class="vidlink"><a href="' + meta.video + '" target="_blank" rel="noreferrer">▶ Watch the video for this lesson</a></p>';
     // demo: link to a playable finished game (big button); demolink: the same as a small line.
     if (meta.demo) html += '<a class="demoplay" href="' + meta.demo + '" style="display:flex;align-items:center;gap:14px;margin:12px 0 16px;padding:12px 16px;border-radius:12px;background:#7a4fd6;color:#fff;text-decoration:none;box-shadow:0 3px 0 #5232a0;flex-wrap:wrap">' +
@@ -188,6 +201,14 @@
     });
     html += '<footer>Winters Innovative Solutions · <a href="https://www.youtube.com/@winters.innovative.solutions" target="_blank" rel="noreferrer">YouTube channel</a></footer>';
     root.innerHTML = html;
+    // MOTO-ALL: every link in the lesson text that opens the car simulator gets a small motorcycle link right after it
+    if (!noMoto) Array.prototype.forEach.call(root.querySelectorAll('.intro a[href], .part a[href], .brief a[href]'), function (a) {
+      var mh = motoHref(a.getAttribute('href'));
+      if (!mh || (a.nextElementSibling && a.nextElementSibling.classList.contains('motoinline'))) return;
+      var b = document.createElement('a'); b.href = mh; b.className = 'motoinline'; b.textContent = 'Ride it on the motorcycle';
+      b.style.cssText = 'display:inline-block;margin:2px 0 2px 6px;padding:1px 8px;border-radius:8px;background:#b45309;color:#fff;text-decoration:none;font-size:.85em;font-weight:700;white-space:nowrap';
+      a.parentNode.insertBefore(b, a.nextSibling);
+    });
     var s = document.createElement('script'); s.src = base + 'assets/lesson.js?v=20261129b'; document.body.appendChild(s);
   }).catch(function () { root.innerHTML = '<p>Sorry, this lesson could not be loaded.</p>'; });
 })();

@@ -32,16 +32,16 @@ async function boot() {
   }
   const V = window.RR_VEHICLE;
   const src = (re) => { const s = scripts.find(q => q.getAttribute('src') && re.test(q.getAttribute('src'))); return s ? s.getAttribute('src') : null; };
-  const ui = await import('./moto/ui.js?v=4');
+  const ui = await import('./moto/ui.js?v=5');
   ui.adapt();
   for (const s of scripts) if (!s.src && !s.type && !/RR_BUILD/.test(s.textContent)) { const n = document.createElement('script'); n.textContent = s.textContent; document.body.append(n); }
   // build 36: Road Ready's tilt + vibration (build 35): shared modules and the Road Ready glue (SETTINGS > TILT TO DRIVE)
   await addScript('/assets/tilt.js?v=1'); await addScript('/assets/haptics.js?v=1');
   await addScript(MAIN + (src(/^tiltdrive\.js/) || 'tiltdrive.js?v=1'));
-  const phys = await import('./moto/physics.js?v=4');
+  const phys = await import('./moto/physics.js?v=5');
   await import('./moto/view.js?v=3');
   await import('./moto/rules.js?v=3');
-  await import('./moto/drills.js?v=2');
+  await import('./moto/drills.js?v=3');
   V.onReset = (P) => { phys.onReset(P); P.hlWarned = false; P.shLT = P.shRT = -99; if (V.onRulesReset) V.onRulesReset(); };
   V.ready = (sim) => { V.readyRules(sim); ui.wire(); };
   const simSrc = src(/^sim\.js/) || 'sim.js?v=0';
@@ -50,5 +50,11 @@ async function boot() {
   if (src(/^routemap\.js/)) await addScript(MAIN + src(/^routemap\.js/));
   addScript(MAIN + (src(/^buildcheck\.js/) || 'buildcheck.js'));       // it checks THIS page's build.json
   addScript('/assets/tester.js?v=4');
+  // MOTO-ALL: every course opens on the bike with the same link as the car (?course=practice, curb, lot, lotback, stops, narrow, oneway,
+  // garage, highway, cloverleaf, citylights, readlights, country, parking, challenge ...): sim.js reads this page's own ?course=.
+  // Parallel parking is a car course: a rider backs in to the curb at an angle, which the parallel course doesn't check yet.
+  if ((new URLSearchParams(location.search).get('course') || '').toLowerCase() === 'parallel' && V.sim) {
+    V.sim.msg('Parallel parking is a CAR course. On a motorcycle you back in to the curb at an angle (not built yet). You can still try the street.', 8);
+  }
 }
 boot().catch(e => { console.error(e); fail(String(e && e.message || e).slice(0, 80)); });

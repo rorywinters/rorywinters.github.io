@@ -4139,7 +4139,7 @@ function finish() {
 }
 
 // ---------- P7e: PRACTICE LOT hooks (everything else is in practicelot.js) ----------
-import { makePracticeLot } from './practicelot.js?v=1';
+import { makePracticeLot } from './practicelot.js?v=2';   // MOTO-ALL: v2
 const PRACTICE = makePracticeLot({ THREE, scene, P, renderer, myBody, fail: (t, w) => fail(t, w), msg: (t, s) => msg(t, s), beep,
   get carHalf() { return CAR_HALF_P; }, get carHW() { return CAR_HW; }, get now() { return now; }, start: (m, d) => startPracticeLot(m, d) });
 function practiceReset() {
@@ -4202,7 +4202,7 @@ function startHighway() { $('scen').hidden = true; SCENARIO = 'highway'; reset()
 window.startHighway = startHighway;
 // ---------- end HWY hooks ----------
 // ---------- GARAGE: PARKING GARAGE hooks (everything else is in garage.js) ----------
-import { makeGarage } from './garage.js?v=3';
+import { makeGarage } from './garage.js?v=4';   // MOTO-ALL: v4
 const GARAGE = makeGarage({ THREE, scene, P, renderer, myBody, MAT, hemi, sun, headlight, beep, carMesh, pedMesh, removeMesh, applySky: () => applySky(),
   mistake: (t, w) => mistake(t, w), msg: (t, s) => msg(t, s), start: (lv) => startGarage(lv), get MISTAKES() { return MISTAKES; },
   get carHalf() { return CAR_HALF_P; }, get carHW() { return CAR_HW; }, get now() { return now; }, get night() { return night; } });
@@ -4260,7 +4260,7 @@ function startParallel(level, round) { $('scen').hidden = true; SCENARIO = 'para
 window.startParallel = startParallel;   // PARA
 
 // ---------- build challenge: ROAD READY CHALLENGE (everything else is in challenge.js) ----------
-import { makeChallenge } from './challenge.js?v=1';   // build challenge
+import { makeChallenge } from './challenge.js?v=2';   // MOTO-ALL: v2   // build challenge
 CH = makeChallenge({ P, get SCENARIO() { return SCENARIO; }, set SCENARIO(v) { SCENARIO = v; }, reset: () => reset(),   // build challenge
   startPracticeLot: (m, d) => startPracticeLot(m, d), PRACTICE, NODES, nodeAt, DIRS, right, exitDir, exitNode, dirIndex, SIG_NODE, RB_NODES, school, LANE, B,
   get MISTAKES() { return MISTAKES; }, clearMistakes: () => { MISTAKES = []; lastMistake = {}; showScore(); }, msg: (t, s) => msg(t, s), beep,

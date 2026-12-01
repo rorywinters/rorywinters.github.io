@@ -1175,7 +1175,7 @@ export function makeGarage(api) {
     if (G.phase === 'gate_in' && GATE_IN.passed) G.phase = G.task.any ? 'find' : 'up';
     if (G.phase === 'up' && G.ramp < 0 && G.lvl === G.task.L) G.phase = 'find';
     // parking: when you shift into Park (manual: Neutral) and the car is stopped
-    const parkedGear = P.trans === 'manual' ? P.gear === 'N' : P.gear === 'P';
+    const parkedGear = (window.RR_VEHICLE && window.RR_VEHICLE.kind === 'moto') ? (P.gear === 'N' && !!P.stand) : P.trans === 'manual' ? P.gear === 'N' : P.gear === 'P';   // MOTO-ALL: neutral + kickstand (P) on a motorcycle
     if (parkedGear && !G.prevParked) G.parkPending = true;
     if (!parkedGear) G.parkPending = false;
     G.prevParked = parkedGear;

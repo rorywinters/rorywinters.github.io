@@ -347,7 +347,7 @@ export function makePracticeLot(api) {
     const onLine = T.lines.some(i => lineTouch(cf, LINES[i]));
     const aligned = ang <= ALIGN, curbOk = !T.parallel || curbGap <= 0.45;
     const ready = inN === 4 && aligned && stopped && !onLine && curbOk;
-    const parked = P.trans === 'manual' ? P.gear === 'N' : P.gear === 'P';
+    const parked = (window.RR_VEHICLE && window.RR_VEHICLE.kind === 'moto') ? (P.gear === 'N' && !!P.stand) : P.trans === 'manual' ? P.gear === 'N' : P.gear === 'P';   // MOTO-ALL: a motorcycle parks in neutral on its kickstand (P)
     return { inN, ang, stopped, curbGap, onLine, aligned, curbOk, ready, parked, success: ready && parked, cf };
   };
   function parkPhase(m) {

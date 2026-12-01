@@ -133,7 +133,7 @@ export function makeChallenge(api) {
       done: () => api.PRACTICE.active && P.done,
       goal: null },                             // the practice lot's steps on the dash
     { id: 'parallel', group: 'lot', name: 'Parallel parking on the street', mins: 3,
-      available: () => typeof window.startParallel === 'function',          // parallel.js (build 29)
+      available: () => typeof window.startParallel === 'function' && !(window.RR_VEHICLE && window.RR_VEHICLE.kind === 'moto'),   // parallel.js (build 29); MOTO-ALL: parallel parking is car only
       setup: () => { CH.keep = true; try { window.startParallel(api.level, 'big'); } finally { CH.keep = false; } },   // one round, then pull out
       done: () => { const A = window.RR_PARA; return !!(A && A.active && P.done && A.plan && A.results && A.results.length >= A.plan.length); },
       goal: null },                             // the parallel parking course's own GOAL text

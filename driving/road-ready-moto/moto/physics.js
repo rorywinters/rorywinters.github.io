@@ -131,6 +131,7 @@ export function step(P, dt, inp) {
   const s = Math.max(-1, Math.min(1, P.steerK));
   // build 38 (Rory): PUSH BACK. No reverse gear on a motorcycle: stopped, the rider paddles it backwards with both feet
   // at walking pace. The engine and gear don't matter; the bars still steer it (backing up turns the other way).
+  if (P.stand && (P.pushBack || Math.abs(P.v || 0) > 0.3)) { P.stand = false; if (V.sim) V.sim.msg('Kickstand up', 1.2); }   // MOTO-ALL: pushing or riding off puts the kickstand up
   if (P.pushBack && (P.v || 0) < 0.3) {
     P.v = 0; P.pushing = true; P.footDown = true; P.hold = 0;
     P.pv = toward(P.pv || 0, TUNE.PUSH_KMH / 3.6, 1.2 * dt);
@@ -246,7 +247,7 @@ export function step(P, dt, inp) {
 
 export function onReset(P) {
   Object.assign(P, { lean: 0, bar: 0, barLow: 0, steerK: 0, steerKV: 0, leanIn: null, fallen: null, footDown: true, wob: 0, rBrake: false, fKey: false, rKey: false, fIn: 0, rIn: 0,
-    skid: '', counter: 0, yawRate: 0, radius: Infinity, autoG: 1, decel: 0 });
+    skid: '', counter: 0, yawRate: 0, radius: Infinity, autoG: 1, decel: 0, stand: false });   // MOTO-ALL: stand = kickstand down
   if (!P.trans || P.trans === 'auto') { P.trans = 'auto'; P.gear = 'D'; } else P.gear = 'N';
   P.belt = false;       // the helmet goes on first (K)
 }
@@ -258,6 +259,16 @@ export function onPutBack(P) {
 // gear lever: 1-N-2-3-4-5 (manual, clutch in), or D / N (automatic)
 export function shift(g) {
   const P = V.sim.P, sim = V.sim;
+  // MOTO-ALL: a motorcycle has no Park or Reverse. P (the car's Park key) = neutral + kickstand down (stopped only); P again = stand up.
+  // A course that asks for Park (practice-lot parking, parking garage) counts the bike as parked in N on its kickstand.
+  if (g === 'P') {
+    if (P.stand) { P.stand = false; sim.msg('Kickstand up', 1.2); return; }
+    if (Math.abs(P.v || 0) > 0.1 || P.pushing) { sim.msg('Stop the bike first, then put the kickstand down', 1.8); return; }
+    if (P.trans === 'manual' && P.gear !== 'N') { sim.msg('Shift to N (Neutral) first: hold the clutch (C), tap N. Then the kickstand (P).', 2.5); return; }
+    P.gear = 'N'; P.stand = true; sim.msg('Neutral, kickstand down: parked', 1.8); return;
+  }
+  if (g === 'R') { sim.msg('No reverse on a motorcycle: hold S + Space (PUSH BACK) to push it backwards', 2.5); return; }
+  if (P.stand && g !== 'N') { P.stand = false; sim.msg('Kickstand up', 1.2); }
   if (P.trans !== 'manual') {
     if (g === 'N' || g === 'D') P.gear = g;
     else if (/^[1-5]$/.test(g)) P.gear = 'D';

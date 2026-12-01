@@ -1,5 +1,12 @@
 [
   {
+    "id": "moto-all-lessons",
+    "date": "Nov 30",
+    "title": "Every lesson on the motorcycle (car 43, moto-40)",
+    "url": "/driving/",
+    "note": "Each lesson and scenario tile has an orange 'Ride it on the motorcycle' button. Bike adaptations: KICKSTAND (P) for parking, push back (S+Space) instead of reverse, T takes the garage ticket. Parallel parking is car only."
+  },
+  {
     "id": "sky-f4",
     "date": "Nov 30",
     "title": "Sky Ready f4 — levels off hands-off, Cessna six-pack, sound stops",
