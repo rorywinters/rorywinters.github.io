@@ -1,5 +1,7 @@
 // ==========================================================
-//  MOTOCROSS PRACTICE - V1 (build mx-1, DRAFT)
+//  MOTOCROSS PRACTICE - V2 (build mx-2, DRAFT)
+//  mx-2: controller map on screen (Settings > Controller: Auto / Xbox / PlayStation / Generic; KEYS button),
+//   hold-to-stand (hold Numpad 8 or top-row 7, controller X, phone STAND; let go = sit; E = backup toggle).
 //  Rory: "a dirt plot that's just kind of like a motocross track. Then you could have a
 //  stripped-down motorcycle that's more like a motocross bike, and that'll help them get
 //  used to the leaning."
@@ -10,7 +12,7 @@
 //  low-side falls. Tuned for dirt, plus berms (bank), jumps (air, pitch, landings), whoops.
 //  No traffic rules or signals.
 //  CONTROLS: W / Up = throttle (Shift = full), A D / Left Right = lean, S / Down / Space = both brakes,
-//   F = front brake, V = rear brake, E = stand / sit, K = kill switch, Enter = start engine,
+//   F = front brake, V = rear brake, hold 8 / 7 = stand (E = toggle), K = kill switch, Enter = start engine,
 //   C = view, B = VOCAB, R = pick the bike up, P = pause, M = mistakes, Esc = settings.
 //  Phones: LEAN pad, THROTTLE lever (springs back), brakes, STAND, KILL, START, RESET; TILT.
 //  Game controller (USB or Bluetooth): Gamepad API, auto-detected (see padPoll).
@@ -30,9 +32,11 @@ const toward = (x, t, r) => (Math.abs(t - x) <= r ? t : x + Math.sign(t - x) * r
 const fmtT = (t) => { const m = Math.floor(t / 60), s = t - m * 60; return m + ':' + (s < 10 ? '0' : '') + s.toFixed(1); };
 
 // ---------- settings (saved in this browser; ?mode=test etc. override) ----------
-const SET = Object.assign({ diff: 'learner', mode: 'practice', cam: 'chase', sound: 'on', touch: 'auto', pad: 'auto' },
+const SET = Object.assign({ diff: 'learner', mode: 'practice', cam: 'chase', sound: 'on', touch: 'auto', pad: 'auto', keys: 'on' },
   (() => { try { return JSON.parse(localStorage.getItem('mx-settings') || '{}'); } catch (e) { return {}; } })());
 for (const k of Object.keys(SET)) if (Q.get(k)) SET[k] = Q.get(k);
+if (SET.pad === 'standard') SET.pad = 'auto';                          // mx-1 setting names
+if (!['auto', 'xbox', 'ps', 'generic', 'joystick'].includes(SET.pad)) SET.pad = 'auto';
 const saveSet = () => { try { localStorage.setItem('mx-settings', JSON.stringify(SET)); } catch (e) { } };
 const learner = () => SET.diff !== 'rider';
 const testMode = () => SET.mode === 'test';
@@ -105,7 +109,7 @@ function groundBank(x, z, h) { const rx = -Math.cos(h), rz = Math.sin(h); return
 //  INPUT: keyboard, touch, tilt, game controller, autopilot (tests)
 // ==========================================================
 const keys = new Set();
-const touch = { on: false, lean: null, thr: 0, fb: false, rb: false };
+const touch = { on: false, lean: null, thr: 0, fb: false, rb: false, stand: false };
 const AUTO = { on: false, out: null, plan: null };
 const SCRIPT = { on: false, steer: 0, gas: 0, front: 0, rear: 0 };
 function readInputs(dt) {
@@ -195,7 +199,7 @@ function physStep(dt, inp) {
     // ---- too much throttle while leaned on a flat (not banked) surface: the rear wheel spins and slides
     if (v > 4 && surf !== 'berm' && Math.abs(rel) > 20 * DEG && gas > 0.82) {
       P.slideT += dt; P.warn = 'REAR WHEEL SLIDING!';
-      if (P.slideT > 0.45) return fall('Too much throttle in a turn', 'Too much throttle while leaned over on a flat turn: the back tyre spun and slid out. In flat turns, sit down and roll the throttle on gently (W, not Shift + W).');
+      if (P.slideT > 0.45) return fall('Too much throttle in a turn', 'Too much throttle while leaned over on a flat turn: the back tyre spun and slid out. In flat turns, sit down and roll the throttle on gently ({GAS}, not {FULL}).');
     } else P.slideT = Math.max(0, P.slideT - dt * 2);
     // ---- steering: handlebars at walking speed, lean at speed (Road Ready moto/physics.js)
     const a = smooth(kmh, TUNE.BLEND_LOW, TUNE.BLEND_HIGH);
@@ -257,7 +261,7 @@ function physStep(dt, inp) {
   const bumpy = feat && (feat.kind === 'whoops' || feat.kind === 'rollers');
   if (bumpy && !P.stand && kmh > 12) P.bounce += dt * (kmh - 12) / 14 * (feat.kind === 'whoops' ? 1.25 : 0.6);
   else P.bounce = Math.max(0, P.bounce - dt * 0.8);
-  if (P.bounce > 1.1) return fall('Bounced off', 'Sitting down over the ' + (feat ? feat.kind : 'bumps') + ' bounced you off the bike. STAND on the foot pegs (E) before the bumps, knees bent, and let the bike move under you.');
+  if (P.bounce > 1.1) return fall('Bounced off', 'Sitting down over the ' + (feat ? feat.kind : 'bumps') + ' bounced you off the bike. STAND on the foot pegs ({STAND}) before the bumps, knees bent, and let the bike move under you.');
   hapticsRumble(bumpy && P.v > 3 && !P.fallen);
   // ---- remember a safe spot (to pick the bike up after a fall)
   if (!P.air && Math.abs(P.lean) < 20 * DEG && (P.surf === 'track' || P.surf === 'pad' || P.surf === 'berm') && simT - (SAFE[SAFE.length - 1] || { t: -9 }).t > 0.5) {
@@ -287,14 +291,14 @@ function land(gH) {
   P.v *= Math.max(0.6, Math.cos(diff * DEG)) * (vn > 3.5 ? 0.92 : 1);
   if (Math.abs(diff) > 12) mistake(diff > 0 ? 'Landed nose high' : 'Landed nose low', 'Land with both wheels together, the bike level with the landing. ' + (diff > 0 ? 'Too much throttle in the air lifts the front.' : 'Chopping the throttle or braking on the face drops the front.'));
   else if (airT > 0.4) say('Nice landing: level, both wheels', 1.6);
-  if (!P.stand && vn > 2.2) mistake('Sitting on a landing', 'Stand on the foot pegs for jumps (E). Your knees and ankles soak up the landing; sitting slams the seat into you.');
+  if (!P.stand && vn > 2.2) mistake('Sitting on a landing', 'Stand on the foot pegs for jumps ({STAND}). Your knees and ankles soak up the landing; sitting slams the seat into you.');
   if (L.def && L.def.onLand) L.def.onLand(P.landed);
 }
 function fall(title, why) {
   if (P.fallen) return;
   P.fallen = { t: 0, side: Math.sign(P.lean) || 1, title, why };
   P.warn = '';
-  FALLS.push({ t: L.t, title, why });
+  FALLS.push({ t: L.t, title, why: KT(why) });
   mistake('FALL: ' + title, why, true);
   say('DOWN! ' + title, 2); haptic('crash'); sound('crash', 1);
 }
@@ -325,6 +329,7 @@ function mistake(title, why, always) {
   const t = L.t;
   if (lastM[title] !== undefined && t - lastM[title] < 6) return false;
   lastM[title] = t;
+  title = KT(title); why = KT(why);
   MISTAKES.push({ t, title, why });
   updPoints();
   if (!testMode() && !always) { showTip(title, why); flashMinus(); beep(); }
@@ -335,11 +340,11 @@ function updPoints() { $('ptsChip').textContent = 'Points: ' + (MISTAKES.length 
 let tipT = 0;
 function showTip(title, why, force, good) {
   if (testMode() && !force) return;
-  $('tip').innerHTML = `<b>${title}</b>${why}`; $('tip').hidden = false; $('tip').classList.toggle('good', !!good); tipT = 8;
+  $('tip').innerHTML = `<b>${KT(title)}</b>${KT(why)}`; $('tip').hidden = false; $('tip').classList.toggle('good', !!good); tipT = 8;
 }
 function flashMinus() { const m = $('minus'); m.style.opacity = 1; setTimeout(() => { m.style.opacity = 0; }, 900); }
 let msgT = 0;
-function say(text, sec = 3) { $('msg').textContent = text; $('msg').hidden = false; msgT = sec; }
+function say(text, sec = 3) { $('msg').textContent = KT(text); $('msg').hidden = false; msgT = sec; }
 function fillList(el) {
   el.innerHTML = '';
   if (!MISTAKES.length) { el.innerHTML = '<li>No mistakes. Well ridden!</li>'; return; }
@@ -381,7 +386,7 @@ const isTrackLesson = (id) => ['berm', 'flat', 'whoops', 'jump', 'lap', 'free'].
 
 const LESSONS = [
   { id: 'ride', n: 1, name: 'Start up and ride straight', short: 'Kill switch, START, ride, stop on the line',
-    info: 'Flip the kill switch to RUN (K), press START (Enter), ride straight down the cone lane and stop with your front wheel on the white line. Brake smoothly with BOTH brakes (S).',
+    info: 'Flip the kill switch to RUN ({KILL}), press START ({START}), ride straight down the cone lane and stop with your front wheel on the white line. Brake smoothly with BOTH brakes ({BRAKE}).',
     setup() {
       resetBike(PAD_LANE.x0, PAD_LANE.z, 90 * DEG, { engine: false, kill: 'off' });
       for (let x = 40; x <= 96; x += 6) { addCone(x, PAD_LANE.z - 2.2); addCone(x, PAD_LANE.z + 2.2); }
@@ -390,9 +395,9 @@ const LESSONS = [
       chalkLine([[PAD_LANE.line + 1.5, PAD_LANE.z - 2], [PAD_LANE.line + 1.5, PAD_LANE.z + 2]], 0xffd84a, 0.08);
     },
     goal() {
-      if (P.kill !== 'run') return '<b>Step 1:</b> flip the KILL SWITCH to RUN (<kbd>K</kbd>, or the KILL button)<small>The kill switch is the red button on the left handlebar. OFF = the engine can\'t run.</small>';
-      if (!P.engine) return '<b>Step 2:</b> press START (<kbd>Enter</kbd>, or the START button)';
-      return '<b>Step 3:</b> ride straight down the lane (<kbd>W</kbd>) and STOP with the front wheel on the white line (<kbd>S</kbd>)<small>Front wheel to the line: ' + Math.max(0, PAD_LANE.line - frontX()).toFixed(1) + ' m · stop between the yellow lines</small>';
+      if (P.kill !== 'run') return '<b>Step 1:</b> flip the KILL SWITCH to RUN (<kbd>{KILL}</kbd>)<small>The kill switch is the red button on the left handlebar. OFF = the engine can\'t run.</small>';
+      if (!P.engine) return '<b>Step 2:</b> press START (<kbd>{START}</kbd>)';
+      return '<b>Step 3:</b> ride straight down the lane (<kbd>{GAS}</kbd>) and STOP with the front wheel on the white line (<kbd>{BRAKE}</kbd>)<small>Front wheel to the line: ' + Math.max(0, PAD_LANE.line - frontX()).toFixed(1) + ' m · stop between the yellow lines</small>';
     },
     tick() {
       if (Math.abs(P.z - PAD_LANE.z) > 2.3) mistake('Left the lane', 'Ride straight: look far ahead at the end of the lane, not at your front wheel.');
@@ -489,8 +494,8 @@ const LESSONS = [
         if (L.f.entry > flatMax()) mistake('Too fast into the flat turn', 'You came in at ' + Math.round(L.f.entry) + ' km/h. Brake while you are still straight, before the turn, to about 20 to 25 km/h.');
       }
       if (P.s > FLAT1.s0 && P.s < FLAT1.s1) {
-        if (P.stand && Math.abs(P.lean) > 15 * DEG) mistake('Standing in a flat turn', 'SIT down in flat turns (E). Your weight on the seat pushes the tyres into the dirt for more grip.');
-        if (P.gas > 0.82 && Math.abs(P.lean) > 18 * DEG) mistake('Too much throttle while leaned', 'Roll the throttle on gently in a flat turn (W, not Shift + W). Add more as the bike stands up at the exit.');
+        if (P.stand && Math.abs(P.lean) > 15 * DEG) mistake('Standing in a flat turn', 'SIT down in flat turns ({SIT}). Your weight on the seat pushes the tyres into the dirt for more grip.');
+        if (P.gas > 0.82 && Math.abs(P.lean) > 18 * DEG) mistake('Too much throttle while leaned', 'Roll the throttle on gently in a flat turn ({GAS}, not {FULL}). Add more as the bike stands up at the exit.');
       }
       return pg >= L.f.finish;
     },
@@ -498,14 +503,14 @@ const LESSONS = [
     plan() { return trackPlan(ROLLERS.s1 + 1, FLAT1.s1 + 25); },
   },
   { id: 'whoops', n: 6, name: 'Bumps and whoops: stand up', short: 'Stand on the pegs, steady throttle',
-    info: 'The whoops are a row of small bumps. STAND on the foot pegs (E) BEFORE them, knees bent, eyes ahead, and keep a steady throttle (about 20 to 30 km/h). Sitting down over bumps bounces you off.',
+    info: 'The whoops are a row of small bumps. STAND on the foot pegs ({STAND}) BEFORE them, knees bent, eyes ahead, and keep a steady throttle (about 20 to 30 km/h). Sitting down over bumps bounces you off.',
     setup() { spawnTrack(FLAT1.s1 + 1); L.f.finish = WHOOPS.s1 + 6 - (FLAT1.s1 + 1); trackLine(WHOOPS.s0 - 4, 0xffd84a, 0.15); trackLine(WHOOPS.s1 + 6, 0xffffff); L.f.entered = false; },
-    goal() { return '<b>Whoops:</b> ' + (P.stand ? 'you are STANDING, good. Steady throttle.' : 'STAND up (<kbd>E</kbd>) before the yellow line') + '<small>Body: ' + (P.stand ? 'standing on the foot pegs' : 'sitting') + ' · bounce meter ' + Math.round(P.bounce * 90) + '%</small>'; },
+    goal() { return '<b>Whoops:</b> ' + (P.stand ? 'you are STANDING, good. Steady throttle.' : 'STAND up (<kbd>{STAND}</kbd>) before the yellow line') + '<small>Body: ' + (P.stand ? 'standing on the foot pegs' : 'sitting') + ' · bounce meter ' + Math.round(P.bounce * 90) + '%</small>'; },
     tick() {
       offTrack();
       const pg = progress();
-      if (!L.f.entered && P.s > WHOOPS.s0 && P.s < WHOOPS.s1) { L.f.entered = true; if (!P.stand) mistake('Sitting at the whoops', 'Stand up BEFORE the bumps start (E): on the pegs, knees bent, elbows up.'); }
-      if (P.bounce > 0.4) P.warn = 'STAND UP! (E)';
+      if (!L.f.entered && P.s > WHOOPS.s0 && P.s < WHOOPS.s1) { L.f.entered = true; if (!P.stand) mistake('Sitting at the whoops', 'Stand up BEFORE the bumps start ({STAND}): on the pegs, knees bent, elbows up.'); }
+      if (P.bounce > 0.4) P.warn = 'STAND UP! ({STAND})';
       if (P.s > WHOOPS.s0 && P.s < WHOOPS.s1) { L.stats.n = (L.stats.n || 0) + 1; if (P.stand) L.stats.up = (L.stats.up || 0) + 1; L.stats.maxB = Math.max(L.stats.maxB || 0, P.bounce); }
       return pg >= L.f.finish;
     },
@@ -513,21 +518,21 @@ const LESSONS = [
     plan() { return trackPlan(FLAT1.s1 + 1, WHOOPS.s1 + 20); },
   },
   { id: 'jump', n: 7, name: 'Small jumps: steady throttle', short: 'Stand, steady throttle, land level',
-    info: 'The tabletop jump has a flat top, so a short jump lands safely on the top. STAND up, ride up the face with a STEADY throttle (W, about 30 km/h), don\'t chop the throttle or brake on the face, and land with both wheels together.',
+    info: 'The tabletop jump has a flat top, so a short jump lands safely on the top. STAND up, ride up the face with a STEADY throttle ({GAS}, about 30 km/h), don\'t chop the throttle or brake on the face, and land with both wheels together.',
     setup() { spawnTrack(feat('berm', 'Berm 2').s1 + 3); L.f.finish = TABLE.s1 + 12 - L.lastS; trackLine(TABLE.s0 - 6, 0xffd84a, 0.15); trackLine(TABLE.s1 + 12, 0xffffff); L.f.jumped = false; L.f.land = null; },
-    goal() { return '<b>Tabletop:</b> stand up before the yellow line, steady throttle up the face, land level' + (L.f.land ? ' · landing: ' + (Math.abs(L.f.land.diff) <= 12 ? 'level' : L.f.land.diff > 0 ? 'nose high' : 'nose low') : '') + '<small>W = steady throttle. Shift + W in the air lifts the front; the rear brake (V) in the air drops it.</small>'; },
+    goal() { return '<b>Tabletop:</b> stand up before the yellow line, steady throttle up the face, land level' + (L.f.land ? ' · landing: ' + (Math.abs(L.f.land.diff) <= 12 ? 'level' : L.f.land.diff > 0 ? 'nose high' : 'nose low') : '') + '<small>{GAS} = steady throttle. {FULL} in the air lifts the front; the rear brake ({REAR}) in the air drops it.</small>'; },
     onTakeoff(lip) {
       if (!(lip.s > TABLE.s0 - 1 && lip.s < TABLE.s0 + TABLE.up + 2)) return;
       L.f.jumped = true; L.stats.lipKmh = lip.kmh;
       if (lip.brake) mistake('Braked on the jump face', 'Never brake on the face of a jump: it pitches the front down. Set your speed before the face.');
       else if (lip.chop) mistake('Chopped the throttle', 'You closed the throttle on the face. Keep it steady all the way up, or the front drops in the air.');
-      if (!P.stand) mistake('Sitting on a jump', 'Stand on the foot pegs (E) before the jump face.');
+      if (!P.stand) mistake('Sitting on a jump', 'Stand on the foot pegs ({STAND}) before the jump face.');
     },
     onLand(l) { if (L.f.jumped && !L.f.land) L.f.land = l; },
     tick() {
       offTrack();
       const pg = progress();
-      if (P.s > TABLE.s0 - 1 && P.s < TABLE.s0 + 1 && !P.stand) P.warn = 'STAND UP! (E)';
+      if (P.s > TABLE.s0 - 1 && P.s < TABLE.s0 + 1 && !P.stand) P.warn = 'STAND UP! ({STAND})';
       return pg >= L.f.finish && !P.air;
     },
     result() { return (L.stats.lipKmh ? 'Speed on the lip: ' + Math.round(L.stats.lipKmh) + ' km/h. ' : '') + (L.f.land ? 'Landing: ' + (Math.abs(L.f.land.diff) <= 12 ? 'level (' : 'off by ') + Math.round(L.f.land.diff) + '°' + (Math.abs(L.f.land.diff) <= 12 ? ')' : '') + ', ' + L.f.land.airT.toFixed(2) + ' s in the air.' : ''); },
@@ -685,10 +690,19 @@ function toggleKill() { P.kill = P.kill === 'run' ? 'off' : 'run'; if (P.kill ==
 function startEngine() {
   startAudio();
   if (P.engine) return say('The engine is already running', 1.2);
-  if (P.kill !== 'run') { say('The kill switch is OFF. Flip it to RUN first (K).', 2.2); return; }
+  if (P.kill !== 'run') { say('The kill switch is OFF. Flip it to RUN first ({KILL}).', 2.2); return; }
   P.engine = true; say('Engine running', 1.2); sound('start', 1); haptic('tap');
 }
 function toggleStand() { P.stand = !P.stand; if (!AUTO.on) say(P.stand ? 'STANDING on the foot pegs' : 'SITTING', 0.9); haptic('tap'); }
+// HOLD TO STAND (mx-2, Rory): hold Numpad 8 (or top-row 7, controller X, phone STAND) = stand; let go = sit. E stays a toggle.
+const STH = { prev: false };
+function standHeld() { return keys.has('Numpad8') || keys.has('Digit7') || !!PAD.standHeld || !!touch.stand; }
+function standTick() {
+  const h = standHeld();
+  if (h && !STH.prev && !P.stand) { P.stand = true; haptic('tap'); }
+  else if (!h && STH.prev && P.stand) { P.stand = false; haptic('tap'); }
+  STH.prev = h;
+}
 function toggleView() { SET.cam = SET.cam === 'chase' ? 'rider' : 'chase'; saveSet(); $('sCam').value = SET.cam; camSnap = true; }
 function togglePause() { S.paused = !S.paused; say(S.paused ? 'PAUSED (P)' : 'Go!', S.paused ? 1e9 : 1); }
 function openList() { $('mlistSum').textContent = MISTAKES.length ? `${MISTAKES.length} mistake${MISTAKES.length === 1 ? '' : 's'} so far.` : 'No mistakes so far.'; fillList($('mlistOl')); $('mlistCard').hidden = false; }
@@ -725,13 +739,15 @@ addEventListener('blur', () => keys.clear());
 // ==========================================================
 const PAD = { on: false, id: '', kind: '', prev: [], lean: 0, thr: 0, front: 0, rear: 0, active: false };
 const DZ = (v, z = 0.12) => Math.abs(v) < z ? 0 : (v - Math.sign(v) * z) / (1 - z);
-function padKind(gp) { if (SET.pad === 'standard' || SET.pad === 'generic') return SET.pad; return gp.mapping === 'standard' ? 'standard' : 'generic'; }
+function padKind(gp) { if (SET.pad === 'joystick') return 'generic'; if (SET.pad !== 'auto') return 'standard'; return gp.mapping === 'standard' ? 'standard' : 'generic'; }
 function padName(id) { const n = id.replace(/\(.*?\)/g, '').replace(/\s+/g, ' ').trim(); return /xbox|xinput/i.test(id) ? 'Xbox controller' : /054c|dualshock|dualsense|playstation|wireless controller/i.test(id) ? 'PlayStation controller' : (n || 'Game controller'); }
 function getPad() { const ps = navigator.getGamepads ? navigator.getGamepads() : []; for (const g of ps || []) if (g && g.connected) return g; return null; }
-addEventListener('gamepadconnected', (e) => { PAD.on = true; PAD.id = e.gamepad.id; say('Controller connected: ' + padName(e.gamepad.id), 3); });
-addEventListener('gamepaddisconnected', () => { PAD.on = !!getPad(); PAD.active = false; say('Controller disconnected. Keyboard and screen controls are back.', 3); });
+addEventListener('gamepadconnected', (e) => { PAD.on = true; PAD.id = e.gamepad.id; say('Controller connected: ' + padName(e.gamepad.id) + '. Its map is in the corner (KEYS).', 3); cmDirty(); });
+addEventListener('gamepaddisconnected', () => { PAD.on = !!getPad(); PAD.active = false; PAD.standHeld = false; cmDirty(); say('Controller disconnected. Keyboard and screen controls are back.', 3); });
 function padPoll() {
-  const gp = getPad(); PAD.on = !!gp; if (!gp) { PAD.active = false; return; }
+  const gp = getPad(), was = PAD.on; PAD.on = !!gp;
+  if (!gp) { PAD.active = false; PAD.standHeld = false; PAD.b = []; if (was) cmDirty(); return; }
+  if (!was || gp.id !== PAD.id) { PAD.id = gp.id; cmDirty(); }     // a controller that was already plugged in shows up on the first poll that sees it
   PAD.id = gp.id; const kind = PAD.kind = padKind(gp), ax = gp.axes || [], b = gp.buttons || [];
   const val = (i) => b[i] ? (typeof b[i] === 'object' ? (b[i].value || (b[i].pressed ? 1 : 0)) : b[i]) : 0;
   const down = (i) => val(i) > 0.5;
@@ -741,25 +757,159 @@ function padPoll() {
     PAD.lean = DZ(ax[0] || 0); PAD.thr = val(7); PAD.front = val(6); PAD.rear = Math.max(down(4) ? 1 : 0, down(1) ? 1 : 0);
     if (card) { edge(0, () => keyAction('Enter')); edge(9, () => keyAction('Enter')); }
     else {
-      edge(0, () => startEngine()); edge(2, () => toggleStand()); edge(3, () => toggleView()); edge(5, () => setVocab(!VOC.on));
+      edge(0, () => startEngine()); edge(3, () => toggleView()); edge(5, () => setVocab(!VOC.on));
       edge(12, () => toggleKill()); edge(13, () => keyAction('KeyR')); edge(8, () => openList()); edge(9, () => togglePause());
     }
+    PAD.standHeld = !card && down(2);                                 // X (Square) held = stand, let go = sit
     PAD.active = !!(PAD.lean || PAD.thr > 0.02 || PAD.front > 0.02 || PAD.rear || b.some(x => x && x.pressed));
   } else {
     PAD.lean = DZ(ax[0] || 0, 0.08); const y = DZ(ax[1] || 0, 0.1);
     PAD.thr = y < 0 ? -y : 0; PAD.front = y > 0 ? y * 0.75 : 0; PAD.rear = y > 0 ? y : 0;
     if (card) edge(0, () => keyAction('Enter'));
-    else { edge(0, () => startEngine()); edge(1, () => toggleStand()); edge(2, () => toggleView()); }
+    else { edge(0, () => startEngine()); edge(2, () => toggleView()); }
+    PAD.standHeld = !card && down(1);
     PAD.active = true;
   }
-  PAD.prev = b.map((x, i) => down(i));
+  PAD.prev = b.map((x, i) => down(i)); PAD.b = PAD.prev; PAD.ax = ax;
   if (!$('setPanel').hidden) padTestView(gp);
 }
 function padTestView(gp) {
   const el = $('padTest'); if (!el) return;
   const ax = (gp.axes || []).map((v, i) => `<span>axis ${i}: <b>${(+v).toFixed(2)}</b></span>`).join(' ');
   const bt = (gp.buttons || []).map((x, i) => x && x.pressed ? i : null).filter(x => x !== null);
-  el.innerHTML = `<b>${padName(gp.id)}</b> · ${PAD.kind === 'standard' ? 'standard layout (Xbox / PlayStation)' : 'other joystick (generic)'}${gp.mapping === 'standard' ? '' : ' · not a standard layout'}<br>Lean <b>${PAD.lean.toFixed(2)}</b> · throttle <b>${Math.round(PAD.thr * 100)}%</b> · front brake <b>${Math.round(PAD.front * 100)}%</b> · rear brake <b>${Math.round(PAD.rear * 100)}%</b><br>Buttons pressed: <b>${bt.length ? bt.join(', ') : 'none'}</b><br><small>${ax}</small>`;
+  el.innerHTML = `<b>${padName(gp.id)}</b> · ${PAD.kind === 'standard' ? 'names: ' + STYLE_NAME[padStyle()] : 'other joystick (generic)'}${gp.mapping === 'standard' ? '' : ' · not a standard layout'}<br>Lean <b>${PAD.lean.toFixed(2)}</b> · throttle <b>${Math.round(PAD.thr * 100)}%</b> · front brake <b>${Math.round(PAD.front * 100)}%</b> · rear brake <b>${Math.round(PAD.rear * 100)}%</b><br>Buttons pressed: <b>${bt.length ? bt.join(', ') : 'none'}</b><br><small>${ax}</small>`;
+}
+
+// ==========================================================
+//  CONTROLLER MAP + KEY GUIDE (mx-2, Rory: "a drop-down that says Xbox and then which joysticks control
+//  what, so that it'll be kind of on the screen"). Settings > Controller: Auto / Xbox / PlayStation / Generic.
+//  An original drawing of an Xbox-style controller (no logos) with labels. Full size on the start card when a
+//  controller is connected; a small corner card while riding lights up the stick / button in use.
+//  KEYS (top bar, Settings) shows / hides it; on by default, remembered in this browser.
+// ==========================================================
+const PADN = {
+  xbox: { a: 'A', b: 'B', x: 'X', y: 'Y', lb: 'LB', rb: 'RB', lt: 'LT', rt: 'RT', view: 'View', menu: 'Menu', ls: 'Left stick', rs: 'Right stick', up: 'D-pad ↑', down: 'D-pad ↓' },
+  ps: { a: 'Cross ✕', b: 'Circle ○', x: 'Square □', y: 'Triangle △', lb: 'L1', rb: 'R1', lt: 'L2', rt: 'R2', view: 'Share', menu: 'Options', ls: 'Left stick', rs: 'Right stick', up: 'D-pad ↑', down: 'D-pad ↓' },
+  generic: { a: 'Bottom button', b: 'Right button', x: 'Left button', y: 'Top button', lb: 'Left bumper', rb: 'Right bumper', lt: 'Left trigger', rt: 'Right trigger', view: 'Select', menu: 'Start', ls: 'Left stick', rs: 'Right stick', up: 'D-pad ↑', down: 'D-pad ↓' },
+};
+const STYLE_NAME = { xbox: 'Xbox', ps: 'PlayStation', generic: 'generic gamepad' };
+const FACE = { xbox: { a: 'A', b: 'B', x: 'X', y: 'Y' }, ps: { a: '✕', b: '○', x: '□', y: '△' }, generic: { a: '', b: '', x: '', y: '' } };
+function padStyle() {
+  if (SET.pad === 'xbox' || SET.pad === 'ps' || SET.pad === 'generic') return SET.pad;
+  const id = PAD.id || '';
+  return !/xbox|xinput|045e/i.test(id) && /054c|dualshock|dualsense|playstation|wireless controller/i.test(id) ? 'ps' : 'xbox';   // Auto: Xbox names unless it looks like a PlayStation pad
+}
+// what each stick / button does in Motocross (the real mapping in padPoll)
+const CM_DO = { ls: 'lean left / right', lt: 'front brake', lb: 'rear brake', rt: 'throttle', b: 'rear brake', x: 'HOLD = stand (let go = sit)', a: 'start engine · RIDE on menus', y: 'camera view',
+  rb: 'VOCAB labels', up: 'kill switch RUN / OFF', down: 'pick the bike up', view: 'mistakes list', menu: 'pause', rs: 'not used' };
+// standard-layout button numbers for each part of the drawing
+const CM_BTN = { a: 0, b: 1, x: 2, y: 3, lb: 4, rb: 5, lt: 6, rt: 7, view: 8, menu: 9, up: 12, down: 13 };
+function ctrlSVG(full) {
+  const st = padStyle(), N = PADN[st], F = FACE[st];
+  const fc = st === 'ps' ? { a: '#8fb4ff', b: '#ff8080', x: '#f5a3dc', y: '#5fe0b2' } : { a: '#4ade80', b: '#f87171', x: '#60a5fa', y: '#facc15' };
+  const OX = full ? 250 : 0, OY = full ? 18 : 0;
+  const g = (id, inner) => `<g class="cs" data-c="${id}">${inner}</g>`;
+  const sh = (id, x, y, w, h, rx, fs, t) => g(id, `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}"/><text x="${x + w / 2}" y="${y + h / 2 + 0.5}" style="font-size:${fs}px">${t}</text>`);
+  const short = st === 'generic' ? { lt: 'LT', rt: 'RT', lb: 'LB', rb: 'RB' } : N;
+  let inner = sh('lt', 92, 6, 56, 24, 9, 13, short.lt) + sh('rt', 252, 6, 56, 24, 9, 13, short.rt) + sh('lb', 80, 33, 80, 17, 7, 11, short.lb) + sh('rb', 240, 33, 80, 17, 7, 11, short.rb);
+  inner += '<path class="body" d="M110,47 H290 C340,47 370,70 380,120 C392,180 380,222 350,222 C325,222 312,200 296,178 H104 C88,200 75,222 50,222 C20,222 8,180 20,120 C30,70 60,47 110,47 Z"/>';
+  inner += g('ls', '<circle cx="120" cy="100" r="25"/><circle cx="120" cy="100" r="15" style="fill:#525c70"/>');
+  inner += '<rect x="135" y="143" width="50" height="18" rx="3" style="fill:#3a4252;stroke:#9aa6b6;stroke-width:2"/>' +
+    g('up', '<rect x="151" y="127" width="18" height="17" rx="3"/>') + g('down', '<rect x="151" y="160" width="18" height="17" rx="3"/>') + '<rect x="152" y="144" width="16" height="16" style="fill:#3a4252"/>';
+  inner += g('rs', '<circle cx="240" cy="152" r="23"/><circle cx="240" cy="152" r="14" style="fill:#525c70"/>');
+  for (const [id, x, y] of [['y', 285, 76], ['x', 261, 100], ['b', 309, 100], ['a', 285, 124]])
+    inner += g(id, `<circle cx="${x}" cy="${y}" r="12"/><text x="${x}" y="${y + 0.5}" style="fill:${fc[id]}">${F[id]}</text>`);
+  inner += g('view', '<rect x="166" y="90" width="20" height="12" rx="6"/>') + g('menu', '<rect x="214" y="90" width="20" height="12" rx="6"/>');
+  inner += '<circle cx="200" cy="70" r="10" style="fill:#3a4150;stroke:#9aa6b6;stroke-width:2"/>';
+  if (!full) return `<svg viewBox="0 0 400 228" aria-hidden="true">${inner}</svg>`;
+  // callout labels: left column (right-aligned) and right column
+  const A = { lt: [120, 14], lb: [96, 40], ls: [120, 100], view: [176, 96], up: [160, 133], down: [160, 170], rt: [280, 14], rb: [304, 40], y: [285, 76], x: [261, 100], b: [309, 100], a: [285, 124], menu: [224, 96], rs: [240, 152] };
+  const LEFT = [['lt', 18], ['lb', 52], ['ls', 96], ['view', 140], ['up', 184], ['down', 228]];
+  const RIGHT = [['rt', 14], ['rb', 44], ['y', 74], ['x', 104], ['b', 134], ['a', 164], ['menu', 194], ['rs', 228]];
+  let lab = '';
+  const one = (id, ly, left) => {
+    const [ax, ay] = A[id], px = ax + OX, py = ay + OY, lx = left ? 240 : 660;
+    lab += `<g class="cl${id === 'rs' ? ' unused' : ''}" data-c="${id}"><line x1="${left ? lx + 4 : lx - 4}" y1="${ly}" x2="${px}" y2="${py}"/><circle cx="${px}" cy="${py}" r="3"/>` +
+      `<text x="${lx}" y="${ly}" text-anchor="${left ? 'end' : 'start'}"><tspan class="n">${N[id]}</tspan>: ${CM_DO[id]}</text></g>`;
+  };
+  LEFT.forEach(([id, y]) => one(id, y, true)); RIGHT.forEach(([id, y]) => one(id, y, false));
+  return `<svg viewBox="0 0 900 262" aria-hidden="true">${lab}<g transform="translate(${OX},${OY})">${inner}</g></svg>`;
+}
+let cmKey = '';
+function cmDirty() { cmKey = ''; }
+// which parts are in use right now (live), for the highlights
+function cmLive() {
+  const on = {}; if (!PAD.on || PAD.kind !== 'standard') return on;
+  const b = PAD.b || [];
+  for (const [id, i] of Object.entries(CM_BTN)) if (b[i]) on[id] = true;
+  if (PAD.thr > 0.05) on.rt = true; if (PAD.front > 0.05) on.lt = true;
+  const ax = PAD.ax || []; if (Math.abs(ax[0] || 0) > 0.15 || Math.abs(ax[1] || 0) > 0.3) on.ls = true; if (Math.abs(ax[2] || 0) > 0.3 || Math.abs(ax[3] || 0) > 0.3) on.rs = true;
+  return on;
+}
+function cmPaint(root, on) { if (!root) return; for (const el of root.querySelectorAll('[data-c]')) el.classList.toggle('hit', !!on[el.dataset.c]); }
+
+// KEY GUIDE rows: [action id, what it does, keyboard, controller part, phone button]
+const ACT = {
+  lean: ['Lean', 'A / D', 'ls', 'LEAN pad'], gas: ['Throttle', 'W (Shift+W full)', 'rt', 'THROTTLE'], brake: ['Both brakes', 'S', null, 'both BRAKES'],
+  front: ['Front brake', 'F', 'lt', 'FRONT BRAKE'], rear: ['Rear brake', 'V', 'lb', 'REAR BRAKE'], stand: ['Stand (hold)', 'hold 8 or 7', 'x', 'hold STAND'],
+  start: ['Start engine', 'Enter', 'a', 'START'], kill: ['Kill switch', 'K', 'up', 'KILL'], pickup: ['Pick bike up', 'R', 'down', 'PICK UP'],
+  view: ['Camera view', 'C', 'y', 'VIEW'],
+};
+const KG_ALL = ['lean', 'gas', 'front', 'rear', 'stand', 'start', 'kill', 'pickup'];
+const kgT = {};
+function kgFlash(id) { kgT[id] = performance.now(); }
+function kgDev() { return PAD.on && PAD.kind === 'standard' ? 'pad' : touch.on ? 'phone' : 'key'; }
+function kgSet() { return KG_ALL; }
+let kgKey = '';
+function kgTick() {
+  const dev = kgDev(), keysOn = SET.keys !== 'off';
+  $('keysBtn').classList.toggle('on', keysOn); $('keysBtn').textContent = 'KEYS: ' + (keysOn ? 'ON' : 'OFF');
+  if ($('sKeys').value !== SET.keys) $('sKeys').value = SET.keys;
+  // start-card map and the settings map / help (redrawn when the controller or the names change)
+  const key = [PAD.on, PAD.kind, padStyle(), dev, L.id].join('|');
+  if (key !== cmKey) {
+    cmKey = key; kgKey = '';
+    const st = padStyle(), N = PADN[st], showPad = PAD.on && PAD.kind === 'standard';
+    $('padMap').hidden = !(showPad && keysOn); $('padHint').hidden = PAD.on;
+    if (showPad) { $('padMapSvg').innerHTML = ctrlSVG(true); $('padMapT').textContent = 'Your controller (' + STYLE_NAME[st] + ' names): what each stick and button does'; }
+    $('padMapSet').innerHTML = ctrlSVG(true);
+    $('padHelp').innerHTML = '<b>' + STYLE_NAME[st] + ':</b> ' + ['ls', 'rt', 'lt', 'lb', 'b', 'x', 'a', 'y', 'rb', 'up', 'down', 'menu', 'view'].map(id => N[id] + ' = ' + CM_DO[id]).join(' · ') + '.';
+  }
+  const live = cmLive();
+  if (!$('startCard').hidden && !$('padMap').hidden) cmPaint($('padMap'), live);
+  if (!$('setPanel').hidden) cmPaint($('padMapSet'), live);
+  // the small corner card while riding
+  const show = keysOn && !anyCard() && L.def && !L.done && !VOC.on && dev === 'pad';
+  $('keyGuide').hidden = !show; document.body.classList.toggle('kgOn', show);
+  if (!show) return;
+  const set = kgSet(), N = PADN[padStyle()];
+  const k2 = dev + '|' + set.join(',') + '|' + padStyle();
+  if (k2 !== kgKey) {
+    kgKey = k2;
+    $('kgDev').textContent = dev === 'pad' ? '(' + (padStyle() === 'generic' ? 'gamepad' : STYLE_NAME[padStyle()]) + ')' : dev === 'phone' ? '(screen buttons)' : '(keyboard)';
+    $('kgPad').innerHTML = dev === 'pad' ? ctrlSVG(false) : '';
+    $('kgRows').innerHTML = set.map(id => { const a = ACT[id]; const main = dev === 'pad' ? (a[2] ? N[a[2]] + (id === 'rear' ? ' / ' + N.b : '') : N.lt + ' + ' + N.lb) : dev === 'phone' ? a[3] : a[1];
+      return '<div class="kr" data-k="' + id + '"><b>' + main + '</b><span>' + a[0] + '</span></div>'; }).join('');
+  }
+  const t = performance.now(), k = (c) => keys.has(c);
+  const act = {
+    lean: Math.abs(P.steerK || 0) > 0.05 && (dev !== 'pad' || live.ls), gas: dev === 'pad' ? !!live.rt : P.gas > 0.03,
+    front: dev === 'pad' ? !!live.lt : P.front > 0.05, rear: dev === 'pad' ? !!(live.lb || live.b) : P.rear > 0.05, brake: P.front > 0.05 && P.rear > 0.05,
+    stand: standHeld() || k('KeyE'), start: dev === 'pad' ? !!live.a : k('Enter'), kill: dev === 'pad' ? !!live.up : k('KeyK'), pickup: dev === 'pad' ? !!live.down : k('KeyR'), view: dev === 'pad' ? !!live.y : k('KeyC'),
+  };
+  for (const el of $('kgRows').children) { const id = el.dataset.k; el.classList.toggle('hit', !!act[id] || t - (kgT[id] || -1e9) < 400); }
+  if (dev === 'pad') cmPaint($('kgPad'), live);
+}
+function toggleKeys() { SET.keys = SET.keys === 'off' ? 'on' : 'off'; saveSet(); cmDirty(); }
+// device-aware key names in goals, tips and messages: {STAND} {SIT} {LEAN} {GAS} {FULL} {BRAKE} {FRONT} {REAR} {START} {KILL}
+function KT(s) {
+  if (!s || s.indexOf('{') < 0) return s;
+  const d = PAD.on ? (PAD.kind === 'standard' ? 'pad' : 'joy') : touch.on ? 'phone' : 'key', N = PADN[padStyle()];
+  const tok = d === 'pad' ? { STAND: 'hold ' + N.x, SIT: 'let go of ' + N.x, LEAN: N.ls, GAS: N.rt, FULL: N.rt + ' all the way', BRAKE: N.lt + ' + ' + N.lb, FRONT: N.lt, REAR: N.lb, START: N.a, KILL: N.up }
+    : d === 'joy' ? { STAND: 'hold button 2', SIT: 'let go of button 2', LEAN: 'the stick', GAS: 'stick forward', FULL: 'stick all the way forward', BRAKE: 'stick back', FRONT: 'stick back', REAR: 'stick back', START: 'button 1', KILL: 'K' }
+    : d === 'phone' ? { STAND: 'hold STAND', SIT: 'let go of STAND', LEAN: 'the LEAN pad', GAS: 'THROTTLE', FULL: 'THROTTLE to the top', BRAKE: 'both BRAKE buttons', FRONT: 'FRONT BRAKE', REAR: 'REAR BRAKE', START: 'START', KILL: 'KILL' }
+    : { STAND: 'hold 8', SIT: 'let go of 8', LEAN: 'A / D', GAS: 'W', FULL: 'Shift + W', BRAKE: 'S', FRONT: 'F', REAR: 'V', START: 'Enter', KILL: 'K' };
+  return s.replace(/\{([A-Z]+)\}/g, (m, k) => tok[k] !== undefined ? tok[k] : m);
 }
 
 // ==========================================================
@@ -819,7 +969,9 @@ function setupTouch() {
   lever.addEventListener('pointerup', upT); lever.addEventListener('pointercancel', upT);
   const hold = (id, k) => { const b = $(id); b.addEventListener('pointerdown', (e) => { try { b.setPointerCapture(e.pointerId); } catch (er) { } touch[k] = true; b.classList.add('held'); startAudio(); }); const up = () => { touch[k] = false; b.classList.remove('held'); }; b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); };
   hold('fbT', 'fb'); hold('rbT', 'rb');
-  $('standT').onclick = () => toggleStand();
+  { const b = $('standT');                                             // press and hold = stand, let go = sit (mx-2)
+    b.addEventListener('pointerdown', (e) => { try { b.setPointerCapture(e.pointerId); } catch (er) { } touch.stand = true; b.classList.add('held'); startAudio(); kgFlash('stand'); });
+    const up = () => { touch.stand = false; b.classList.remove('held'); }; b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); b.addEventListener('lostpointercapture', up); }
   $('startT').onclick = () => startEngine();
   // KILL and RESET: extra buttons made here
   const kb = document.createElement('button'); kb.id = 'killT'; kb.textContent = 'KILL: RUN'; kb.onclick = () => toggleKill();
@@ -998,10 +1150,10 @@ function hud(dt) {
   const e = $('eng'); e.textContent = P.engine ? 'ENGINE ON' : P.kill === 'off' ? 'KILL: OFF' : 'ENGINE OFF'; e.classList.toggle('off', !P.engine);
   $('thrBar').firstChild.style.height = Math.round(P.gas * 100) + '%'; $('fbBar').firstChild.style.height = Math.round(P.front * 100) + '%'; $('rbBar').firstChild.style.height = Math.round(P.rear * 100) + '%';
   const cs = $('cs'); cs.classList.toggle('on', !!P.counter); if (P.counter) cs.textContent = 'COUNTER-STEER: push the ' + (P.counter < 0 ? 'RIGHT' : 'LEFT') + ' grip to lean ' + (P.counter < 0 ? 'right' : 'left');
-  const w = $('warn'); w.textContent = P.warn || ''; w.classList.toggle('on', !!P.warn && !P.fallen);
-  if (L.def && !L.done) $('goal').innerHTML = L.def.goal();
+  const w = $('warn'); w.textContent = KT(P.warn || ''); w.classList.toggle('on', !!P.warn && !P.fallen);
+  if (L.def && !L.done) $('goal').innerHTML = KT(L.def.goal());
   if (L.id === 'lap' || L.id === 'free') $('lapChip').textContent = 'Lap ' + fmtT(L.f.lapT || 0);
-  const st = $('standT'); if (st) { st.classList.toggle('on', P.stand); st.textContent = P.stand ? 'SIT DOWN' : 'STAND UP'; }
+  const st = $('standT'); if (st) { st.classList.toggle('on', P.stand); st.textContent = P.stand ? 'STANDING' : 'HOLD: STAND'; }
   const kt = $('killT'); if (kt) kt.textContent = 'KILL: ' + (P.kill === 'run' ? 'RUN' : 'OFF');
   if (tipT > 0) { tipT -= dt; if (tipT <= 0) $('tip').hidden = true; }
   if (msgT > 0) { msgT -= dt; if (msgT <= 0) $('msg').hidden = true; }
@@ -1054,9 +1206,10 @@ function bikeFrame(dt) {
 const FIX = 1 / 120;
 function simStep(dt) {
   simT += dt;
-  if (L.done) { const inp = readInputs(dt); physStep(dt, inp); return; }
+  if (L.done) { standTick(); const inp = readInputs(dt); physStep(dt, inp); return; }
   L.t += dt;
   autoStep();
+  standTick();
   const inp = readInputs(dt);
   physStep(dt, inp);
   if (L.def && !P.fallen) { if (L.def.tick(dt)) finishLesson(); }
@@ -1066,7 +1219,7 @@ function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
   padPoll();
   if (!S.paused && !anyCard()) { accT += dt; while (accT >= FIX) { simStep(FIX); accT -= FIX; } } else accT = 0;
-  bikeFrame(dt); cameraFrame(dt); hud(dt); audioTick();
+  bikeFrame(dt); cameraFrame(dt); hud(dt); kgTick(); audioTick();
   renderer.render(scene, camera);
   vocabFrame();
   requestAnimationFrame(frame);
@@ -1083,7 +1236,7 @@ function setupMenus() {
   sel.onchange = () => { pick = sel.value; startLesson(sel.value); sel.blur(); };
   let pick = LESSONS[0].id;
   const btns = $('lessonBtns');
-  const paintPick = () => { for (const b of btns.children) b.classList.toggle('on', b.dataset.id === pick); const l = LESSONS.find(q => q.id === pick); $('lessonInfo').innerHTML = '<b>' + (l.n ? 'Lesson ' + l.n + ': ' : '') + l.name + '.</b> ' + l.info; };
+  const paintPick = () => { for (const b of btns.children) b.classList.toggle('on', b.dataset.id === pick); const l = LESSONS.find(q => q.id === pick); $('lessonInfo').innerHTML = '<b>' + (l.n ? 'Lesson ' + l.n + ': ' : '') + l.name + '.</b> ' + KT(l.info); };
   for (const l of LESSONS) {
     const b = document.createElement('button'); b.dataset.id = l.id; b.innerHTML = (l.n ? l.n + '. ' : '') + l.name + '<small>' + l.short + '</small>';
     b.onclick = () => { pick = l.id; paintPick(); }; btns.appendChild(b);
@@ -1107,7 +1260,8 @@ function setupMenus() {
   $('vocabBtn').onclick = () => setVocab(!VOC.on);
   const bindSel = (id, key, after) => { const e = $(id); e.value = SET[key]; e.onchange = () => { SET[key] = e.value; saveSet(); paintMode(); if (after) after(); e.blur(); }; };
   bindSel('sDiff', 'diff'); bindSel('sMode', 'mode'); bindSel('sCam', 'cam', () => { camSnap = true; }); bindSel('sSound', 'sound', () => { if (SET.sound !== 'on') audioStop(false); else startAudio(); });
-  bindSel('sTouch', 'touch', () => setupTouchClass()); bindSel('sPad', 'pad');
+  bindSel('sTouch', 'touch', () => { setupTouchClass(); cmDirty(); }); bindSel('sPad', 'pad', () => cmDirty()); bindSel('sKeys', 'keys', () => cmDirty());
+  $('keysBtn').onclick = () => toggleKeys();
   paintMode();
   const ql = Q.get('lesson');
   const want = ql && (LESSONS.find(l => String(l.n) === ql || l.id === ql));
@@ -1129,7 +1283,7 @@ requestAnimationFrame(frame);
 //  TEST HOOK: window.MX
 // ==========================================================
 window.MX = {
-  version: 'mx-1', TUNE, P, T, L, LESSONS: LESSONS.map(l => l.id),
+  version: 'mx-2', TUNE, P, T, L, LESSONS: LESSONS.map(l => l.id),
   start(id, opt = {}) { if (opt.mode) SET.mode = opt.mode; if (opt.diff) SET.diff = opt.diff; startLesson(id); return this.state(); },
   auto(on = true) { AUTO.on = on; AUTO.plan = null; AUTO.out = null; return on; },
   script(o) { if (o === null) { SCRIPT.on = false; return; } Object.assign(SCRIPT, { steer: 0, gas: 0, front: 0, rear: 0 }, o, { on: true }); },
@@ -1151,5 +1305,6 @@ window.MX = {
   labels() { return [...VOC.els.entries()].filter(([, e]) => e.style.display !== 'none').map(([k]) => k); },
   fall(why) { fall('Test', why || 'forced by the test hook'); },
   tilt(o) { TILT.ext = o; },
-  pad: PAD, padPoll, AUTO,
+  pad: PAD, padPoll, AUTO, SET, KT,
+  keyGuide() { const g = $('keyGuide'); return { shown: !g.hidden, rows: [...$('kgRows').children].map(e => e.textContent), hit: [...$('kgRows').querySelectorAll('.hit')].map(e => e.dataset.k), padHit: [...$('kgPad').querySelectorAll('.cs.hit')].map(e => e.dataset.c) }; },
 };

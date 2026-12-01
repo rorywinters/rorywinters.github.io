@@ -21,12 +21,13 @@
     "note": "Rear-wheel steering (the tail swings out), 8 lessons from the controls tour to a timed job with people walking, VOCAB labels, tip-over with the stability triangle, keyboard / touch / game controller. Forklift tile (draft) on the Driving page."
   },
   {
-    "id": "mx-1",
+    "id": "mx-2",
     "date": "Nov 30",
-    "title": "NEW: Motocross dirt bike (mx-20261130-1)",
+    "title": "Motocross mx-20261130-2: Xbox controller map on screen, hold to stand",
     "url": "/driving/motocross/",
-    "note": "Dirt track with berms, whoops, tabletop. Lean gauge (red zone moves out on berms), STAND/SIT (E), counter-steer sign, 8 lessons, VOCAB (B). Check: leaning feel at 20–30 km/h, whoops need standing, steady throttle over the tabletop, controller (RT throttle, left stick lean)."
+    "note": "Plug in the Xbox controller and press any button: the start card shows a drawing of the controller with what each stick and button does, and a small corner card lights up the stick/button you use while riding (KEYS button turns it on/off). Settings > Controller: Auto / Xbox / PlayStation / Generic changes the names. Stand = HOLD Numpad 8 (or 7 on the top row, controller X, phone STAND); let go = sit. E still toggles."
   },
+
   {
     "id": "sky-f6",
     "date": "Nov 30",

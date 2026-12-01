@@ -131,6 +131,36 @@
     #tbtns { grid-template-columns: repeat(2, 62px); gap: 4px; right: 84px; } #touch button { padding: 6px 3px; font-size: 11px; }
     #thrLever { height: min(44vh, 150px); }
   }
+  /* CONTROLLER MAP (mx-2) and the corner KEY GUIDE card. Original drawing, no logos. */
+  .cm svg { display: block; width: 100%; height: auto; }
+  .cm .cs > * { fill: #3a4252; stroke: #9aa6b6; stroke-width: 2; }
+  .cm .cs text, .cm .ft { fill: #fff; stroke: none; font: 800 13px system-ui, sans-serif; text-anchor: middle; dominant-baseline: central; }
+  .cm .body { fill: #262c38; stroke: #8894a3; stroke-width: 3; }
+  .cm .cs.hit > *:not(text) { fill: #ffd84a; stroke: #fff; }
+  .cm .cs.hit text { fill: #111; }
+  .cm .cl line { stroke: #8b7bbf; stroke-width: 1.5; } .cm .cl circle { fill: #8b7bbf; }
+  .cm .cl text { fill: #e6e9f0; font: 600 14px system-ui, sans-serif; dominant-baseline: central; } .cm .cl text tspan.n { font-weight: 900; fill: #ffd84a; }
+  .cm .cl.unused text { fill: #7d8796; } .cm .cl.unused text tspan.n { fill: #9aa3b0; }
+  .cm .cl.hit line { stroke: #ffd84a; stroke-width: 3; } .cm .cl.hit text { fill: #ffd84a; }
+  #padMap { background: #141826; border: 1px solid #3a3f56; border-radius: 10px; padding: 6px 8px; margin: 6px 0; }
+  #padMap[hidden], #padHint[hidden] { display: none; }
+  #padMap h3 { margin: 0 0 2px; }
+  #padHint { font-size: 12px; color: #ffe9a8; background: #2c2610; border: 1px dashed #b89a2c; border-radius: 8px; padding: 4px 8px; margin: 6px 0; }
+  #keyGuide { position: fixed; left: 8px; top: 46px; width: 216px; z-index: 4; background: rgba(16,20,30,.88); border: 2px solid #5b4b8a; border-radius: 10px; padding: 5px 7px; font-size: 12px; pointer-events: none; }
+  #keyGuide[hidden] { display: none; }
+  #keyGuide .kgHead { font-weight: 800; color: #c4b5fd; font-size: 11px; letter-spacing: .5px; margin-bottom: 2px; }
+  #keyGuide .kgHead span { color: #9aa6b6; font-weight: 600; }
+  #kgPad { margin: 0 6px 2px; }
+  #keyGuide .kr { display: flex; gap: 6px; align-items: baseline; padding: 1px 4px; border-radius: 5px; line-height: 1.3; }
+  #keyGuide .kr b { min-width: 74px; color: #fff; } #keyGuide .kr span { color: #cfd6e2; }
+  #keyGuide .kr.hit { background: #ffd84a; } #keyGuide .kr.hit b, #keyGuide .kr.hit span { color: #111; }
+  .top button#keysBtn.on { background: #6d28d9; }
+  @media (max-height: 520px) { #keyGuide { top: 40px; width: 168px; font-size: 10.5px; padding: 3px 5px; } #keyGuide .kr b { min-width: 58px; } #kgPad { margin: 0 14px 0; } #keyGuide .kr { padding: 0 3px; } }
+  @media (max-width: 900px) and (min-height: 521px) { #keyGuide { width: 176px; font-size: 11px; } }
+  body.touch #keyGuide { top: 40px; }
+  #keyGuide .kgHead { white-space: nowrap; overflow: hidden; }
+  body.kgOn #rrNewBuild { top: 340px; }
+  @media (max-height: 520px) { body.kgOn #rrNewBuild { left: auto; right: 8px; top: 96px; } }
   #rotate { display: none; }
   @media (orientation: portrait) { body.touch #rotate { display: flex; position: fixed; inset: 0; z-index: 40; background: #10151c; align-items: center; justify-content: center; text-align: center; font-size: 20px; padding: 20px; } }
 </style>
@@ -147,6 +177,7 @@
   <button id="tiltBtn" title="Tilt the phone to lean (tap to turn on, then CALIBRATE)">TILT</button>
   <button id="vocabBtn" title="Label the bike's parts and the track (B)">VOCAB</button>
   <button id="viewBtn" title="Chase or rider view (C)">VIEW</button>
+  <button id="keysBtn" title="Show or hide the controller map / key guide">KEYS: ON</button>
   <button id="setBtn" title="Settings (Esc)">⚙<span class="lg"> SETTINGS</span></button>
   <button id="mistBtn" title="Mistakes (M)">✗<span class="lg"> MISTAKES</span> (0)</button>
   <button id="resetBtn" title="Restart this lesson">RESTART</button>
@@ -160,6 +191,7 @@
 <div id="warn"></div>
 <div id="count" hidden></div>
 <div id="cs">COUNTER-STEER</div>
+<div id="keyGuide" hidden><div class="kgHead">CONTROLS <span id="kgDev"></span></div><div id="kgPad" class="cm"></div><div id="kgRows"></div></div>
 <div id="hud">
   <canvas id="leanCv" width="500" height="280"></canvas>
   <div id="hudSide">
@@ -172,7 +204,7 @@
 
 <div id="touch">
   <div id="leanPad"><div class="lbl">◀ LEAN ▶</div><div class="mid"></div><div id="leanKnob"></div></div>
-  <div id="tbtns"><button id="fbT">FRONT BRAKE</button><button id="rbT">REAR BRAKE</button><button id="standT">STAND</button><button id="startT">START</button></div>
+  <div id="tbtns"><button id="fbT">FRONT BRAKE</button><button id="rbT">REAR BRAKE</button><button id="standT">HOLD: STAND</button><button id="startT">START</button></div>
   <div id="thrLever"><div class="lbl">THROTTLE</div><div id="thrKnob"></div></div>
 </div>
 <div id="rotate">Turn your phone sideways (landscape) to ride.</div>
@@ -186,24 +218,27 @@
   <div class="row"><b style="align-self:center">Mode:</b><button id="mPractice">PRACTICE (tips right away)</button><button id="mTest">TEST (points at the end)</button>
     <b style="align-self:center;margin-left:8px">Rider:</b><button id="dLearner">LEARNER</button><button id="dRider">EXPERIENCED</button></div>
   <div class="row"><button class="go" id="goBtn">RIDE</button></div>
+  <p id="padHint">Using a game controller (Xbox, PlayStation)? Plug it in, then <b>press any button on it</b> so the browser can see it. Its map shows up here.</p>
+  <div id="padMap" class="cm" hidden><h3 id="padMapT">Your controller</h3><div id="padMapSvg"></div></div>
   <h3>How leaning works</h3>
   <div class="lean101">
     <p><b>A bike turns by leaning.</b> Above a walking pace you don't really "steer" a motorcycle like a car. You lean it, and the lean makes it curve. More lean = a tighter turn. More speed needs more lean for the same turn.</p>
     <p><b>Counter-steering.</b> To start a lean to the RIGHT, the handlebars turn a tiny bit to the LEFT for a moment (you push the right grip forward). The tyres run out from under the bike, it tips right, and then the bars point into the turn. In this sim, A / D (or the LEAN pad, tilt or the stick) asks for a lean, and the purple COUNTER-STEER sign shows the little push.</p>
     <p><b>Grip has a limit.</b> Dirt is slippery. Lean too far (red on the gauge), grab the front brake while leaning, or open the throttle hard in a flat turn, and the tyres slide out: a <b>low-side</b> fall. A <b>berm</b> (banked turn) holds the tyres, so you can lean more and keep your speed.</p>
-    <p><b>Body position:</b> <b>STAND</b> on the foot pegs over bumps, whoops and jumps (your legs soak up the hits). <b>SIT</b> in the turns (weight on the seat helps the tyres grip). Press <kbd>E</kbd> or the STAND button.</p>
+    <p><b>Body position:</b> <b>STAND</b> on the foot pegs over bumps, whoops and jumps (your legs soak up the hits). <b>SIT</b> in the turns (weight on the seat helps the tyres grip). <b>Hold</b> <kbd>8</kbd> on the number pad (or <kbd>7</kbd> on the top row) to stand; let go and you sit. Controller: hold X. Phone: hold STAND.</p>
   </div>
   <h3>Keys</h3>
   <table id="keysTable">
     <tr><td><kbd>W</kbd> or <kbd>↑</kbd></td><td>Throttle (steady). Hold <kbd>Shift</kbd> too for full throttle.</td></tr>
     <tr><td><kbd>A</kbd> <kbd>D</kbd> or <kbd>←</kbd> <kbd>→</kbd></td><td>Lean left / right (at walking speed it turns the handlebars)</td></tr>
     <tr><td><kbd>S</kbd> <kbd>↓</kbd> or <kbd>Space</kbd></td><td>Both brakes · <kbd>F</kbd> front brake only · <kbd>V</kbd> rear brake only</td></tr>
-    <tr><td><kbd>E</kbd></td><td>Stand up / sit down</td></tr>
+    <tr><td>Hold <kbd>8</kbd> (number pad) or <kbd>7</kbd></td><td>Stand on the foot pegs while held; let go = sit. <kbd>E</kbd> is a backup: stand / sit toggle.</td></tr>
     <tr><td><kbd>K</kbd> · <kbd>Enter</kbd></td><td>Kill switch (RUN / OFF) · start the engine</td></tr>
     <tr><td><kbd>C</kbd> · <kbd>B</kbd></td><td>Chase or rider view · VOCAB labels on / off</td></tr>
     <tr><td><kbd>R</kbd> · <kbd>P</kbd> · <kbd>M</kbd> · <kbd>Esc</kbd></td><td>Pick the bike up here (reset) · pause · mistakes · settings</td></tr>
+    <tr><td>KEYS button</td><td>Show / hide the controller map (or key guide) in the corner</td></tr>
   </table>
-  <p style="font-size:12px;color:#b9b3cf">Phone or tablet: turn it sideways. LEAN pad (left), THROTTLE lever (right), FRONT / REAR BRAKE, STAND and START buttons. Or tap TILT and lean the phone. Game controller: plug it in and press a button (Settings shows the buttons).</p>
+  <p style="font-size:12px;color:#b9b3cf">Phone or tablet: turn it sideways. LEAN pad (left), THROTTLE lever (right), FRONT / REAR BRAKE, STAND (press and hold) and START buttons. Or tap TILT and lean the phone. Game controller: plug it in and press any button; its map shows above and in the corner while you ride.</p>
 </div></div>
 
 <div class="card" id="doneCard" hidden><div class="box">
@@ -227,17 +262,19 @@
   <div id="tiltSet" class="sect"><b>Tilt to ride (phones)</b><div id="tiltBox"></div></div>
   <div><button id="vibBtn" type="button">VIBRATION</button></div>
   <div class="sect"><b>Game controller (USB or Bluetooth)</b>
-  <label>Type <select id="sPad"><option value="auto">Auto (recognise it)</option><option value="standard">Xbox / PlayStation / gamepad</option><option value="generic">Other (joystick: axis 0 = lean, axis 1 = throttle / brake)</option></select></label>
+  <label>Controller <select id="sPad"><option value="auto">Auto (recognise it)</option><option value="xbox">Xbox</option><option value="ps">PlayStation</option><option value="generic">Generic gamepad</option><option value="joystick">Other joystick (axis 0 = lean, axis 1 = throttle / brake)</option></select></label>
+  <label>Controller map / key guide <select id="sKeys"><option value="on">On (corner card)</option><option value="off">Off</option></select></label>
   <div id="padTest" style="font-size:12px;line-height:1.5;background:rgba(0,0,0,.3);border-radius:8px;padding:6px 8px">No controller yet. Plug it in (or pair it by Bluetooth), then press any button on it. Move the sticks and press buttons here to test them.</div>
-  <div style="font-size:12px;color:#e3dcf7"><b>Xbox / PlayStation:</b> left stick = lean · RT (R2) = throttle · LT (L2) = front brake · LB (L1) or B (○) = rear brake · X (□) = stand / sit · A (✕) = start engine (and RIDE on the menu) · Y (△) = view · RB (R1) = VOCAB · D-pad up = kill switch · D-pad down = pick the bike up · Start = pause · Back = mistakes.</div>
+  <div id="padHelp" style="font-size:12px;color:#e3dcf7"></div>
+  <div id="padMapSet" class="cm"></div>
   </div>
   <div class="help">Lean gauge: the needle is your lean. <b style="color:#4ade80">Green</b> = comfortable, <b style="color:#facc15">yellow</b> = near the grip limit, <b style="color:#f87171">red</b> = the tyres will slide. The limit moves: more on a berm, less on loose dirt.</div>
 </div>
 
 <script src="/assets/tilt.js?v=1"></script>
 <script src="/assets/haptics.js?v=1"></script>
-<script>window.RR_BUILD = 'mx-20261130-1';</script>
-<script type="module" src="mx.js?v=1"></script>
+<script>window.RR_BUILD = 'mx-20261130-2';</script>
+<script type="module" src="mx.js?v=2"></script>
 <script src="buildcheck.js?v=1"></script>
 <script src="/assets/tester.js?v=4"></script>
 <script src="/assets/newversion.js" defer></script>
