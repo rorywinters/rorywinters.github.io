@@ -120,7 +120,7 @@ func add_point():
 ## Part 4 · Place coins and play
 
 1. Drag **coin3d.tscn** into the level five times. Spread them around the floor and the ramp, each with **Position y** about `1`.
-2. Save and press **F6**. Walk into each coin. It vanishes and the counter goes up. After the fifth, it says **You win!**
+2. Choose **Scene → Save Scene** (Shortcut: Ctrl+S), then click **Run Current Scene** (▶ with a clapper board, top-right; Shortcut: F6). Walk into each coin. It vanishes and the counter goes up. After the fifth, it says **You win!**
 
 - [ ] Five spinning coins in the level
 - [ ] Collecting all five shows **You win!**

@@ -60,11 +60,11 @@ Part 1 · Make the project
 Part 2 · Look around
 2 · Tour | 2D button · Scene · FileSystem · Inspector | Scroll = zoom · middle-drag = pan
 Part 3 · Build the scene
-3A · Root | Scene dock → 2D Scene | Rename Main
+3A · Root | Scene dock → 2D Scene | Click the name · rename Main
 3B · Sprite | + Add Child Node → Sprite2D | Texture: drag icon.svg
 3C · Place it | Position 576 · 324 | W move · E rotate · S scale
 Part 4 · Save and run
-4 · Run | Ctrl+S → main.tscn | Run Project (F5) → Select Current · close window
+4 · Run | Scene → Save Scene → main.tscn | Run Project (F5) → Select Current · close window
 Extra · Finished early? (optional)
 More logos | Ctrl+D duplicate × 3 | Modulate colours · Rotation 45°
 ```
@@ -109,7 +109,9 @@ More logos | Ctrl+D duplicate × 3 | Modulate colours · Rotation 45°
 ### 3A · The root node
 
 1. In the **Scene** dock, click **2D Scene**. A node called **Node2D** appears. It is the **root**, the top of the scene tree.
-2. Double-click **Node2D**, type `Main` and press **Enter**.
+2. Click the name **Node2D** (the words, not the blue circle icon beside them). When it turns into a box you can type in, type `Main` and press **Enter**. If it doesn't, right-click **Node2D** and choose **Rename** (Shortcut: F2).
+
+> Don't double-click the node: that only centres the view on it.
 
 ### 3B · Add a picture
 
@@ -143,7 +145,7 @@ More logos | Ctrl+D duplicate × 3 | Modulate colours · Rotation 45°
 
 ## Part 4 · Save and run
 
-1. Press **Ctrl+S**. Name the scene `main.tscn` and click **Save**. It appears in the FileSystem dock.
+1. Choose **Scene → Save Scene** (Shortcut: Ctrl+S). Keep the name `main.tscn` and click **Save**. It appears in the FileSystem dock.
 2. Click **Run Project** (▶, top-right, Shortcut: F5). Godot asks which scene to start with. Click **Select Current**.
 3. A game window opens with the logo in the middle. Close it, or press **Stop** (■, Shortcut: F8).
 
@@ -159,8 +161,8 @@ Optional. A row of coloured logos.
 | **Modulate** | a different colour on each |
 | **Rotation** (Transform) | `45` ° on one of them |
 
-1. Click **Sprite2D** and press **Ctrl+D** three times. Three copies appear in the Scene dock.
-2. Move each one, open **Visibility → Modulate** in the Inspector, and pick a colour. Run with **F5**.
+1. Right-click **Sprite2D** and choose **Duplicate** (Shortcut: Ctrl+D). Do it three times. Three copies appear in the Scene dock.
+2. Move each one, open **Visibility → Modulate** in the Inspector, and pick a colour. Run it with **Run Project** (▶, top-right).
 
 ## Troubleshooting
 

@@ -103,7 +103,7 @@ Higher jump | JUMP_VELOCITY 7.0 | Platforms to climb
 
 1. Click **Player**, click **Attach Script**, choose **Template → CharacterBody3D: Basic Movement**, name it `player3d.gd`, and click **Create**. Godot writes the movement script.
 2. Click **Player** again and add a child **Camera3D**. Type the values from the table. The camera sits behind and above the player, looking down at it.
-3. Save and press **F6**. Walk with the **arrow keys** and jump with **Space**. Walk up the ramp. The camera follows because it's a child of Player.
+3. Choose **Scene → Save Scene** (Shortcut: Ctrl+S), then click **Run Current Scene** (▶ with a clapper board, top-right; Shortcut: F6). Walk with the **arrow keys** and jump with **Space**. Walk up the ramp. The camera follows because it's a child of Player.
 
 | Part of the script | What it does |
 | --- | --- |

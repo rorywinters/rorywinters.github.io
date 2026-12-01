@@ -77,6 +77,23 @@
     });
   });
 
+  // Code boxes: a Copy button on each, so students can copy the whole script.
+  // GDScript (Godot) copies with Tabs for indents, the way Godot's editor wants them.
+  Array.prototype.forEach.call(document.querySelectorAll('pre'), function (pre) {
+    if (pre.closest('.brief') || pre.querySelector('.copybtn')) return;
+    var code = pre.querySelector('code') || pre;
+    var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'copybtn'; btn.textContent = 'Copy';
+    btn.title = 'Copy this code';
+    btn.addEventListener('click', function () {
+      var s = code.textContent;
+      if (pre.getAttribute('data-lang') === 'gdscript') s = s.replace(/^( {4})+/gm, function (m) { return new Array(m.length / 4 + 1).join('\t'); });
+      function done() { btn.textContent = '✓ Copied'; btn.classList.add('copied'); clearTimeout(btn._t); btn._t = setTimeout(function () { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 1500); }
+      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(s).then(done, done); }
+      else { var ta = document.createElement('textarea'); ta.value = s; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} ta.remove(); done(); }
+    });
+    pre.classList.add('hascopy'); pre.insertBefore(btn, pre.firstChild);
+  });
+
   // Clickable lesson brief + Back to the brief button live in brief.js (shared with pages that don't use this file).
   var bs = document.createElement('script');
   bs.src = (document.currentScript && document.currentScript.src || '').replace(/lesson\.js(\?.*)?$/, 'brief.js$1');

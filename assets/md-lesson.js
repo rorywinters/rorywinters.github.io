@@ -67,9 +67,9 @@
       var l = lines[i];
       if (!l.trim()) { flush(); i++; continue; }
       if (/^```/.test(l)) {
-        flush(); var code = []; i++;
+        flush(); var code = [], lang = l.replace(/^```/, '').trim().replace(/[^\w-]/g, ''); i++;
         while (i < lines.length && !/^```/.test(lines[i])) { code.push(esc(lines[i])); i++; }
-        out += '<pre><code>' + code.join('\n') + '</code></pre>'; i++; continue;
+        out += '<pre' + (lang ? ' data-lang="' + lang + '"' : '') + '><code>' + code.join('\n') + '</code></pre>'; i++; continue;
       }
       if (/^#### /.test(l)) { flush(); out += '<h4>' + inline(l.slice(5)) + '</h4>'; i++; continue; }
       if (/^### /.test(l)) { flush(); out += '<h3>' + inline(l.slice(4)) + '</h3>'; i++; continue; }
@@ -209,6 +209,6 @@
       b.style.cssText = 'display:inline-block;margin:2px 0 2px 6px;padding:1px 8px;border-radius:8px;background:#b45309;color:#fff;text-decoration:none;font-size:.85em;font-weight:700;white-space:nowrap';
       a.parentNode.insertBefore(b, a.nextSibling);
     });
-    var s = document.createElement('script'); s.src = base + 'assets/lesson.js?v=20261129b'; document.body.appendChild(s);
+    var s = document.createElement('script'); s.src = base + 'assets/lesson.js?v=20261201c'; document.body.appendChild(s);
   }).catch(function () { root.innerHTML = '<p>Sorry, this lesson could not be loaded.</p>'; });
 })();

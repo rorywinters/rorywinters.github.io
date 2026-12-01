@@ -76,7 +76,7 @@ Spin | rotation += 2 * delta | Turns while it moves
 
 ## Part 2 · Type the code
 
-Type this under the first line. It's best to type it yourself; if you copy it, copy the whole box.
+Type this under the first line, or click **Copy** at the top right of the box and paste it over everything in the script (Ctrl+V). The Copy button keeps Godot's Tab indents, so the code works when pasted.
 
 ```gdscript
 extends Sprite2D
@@ -99,7 +99,7 @@ func _process(delta):
 2. Press **Enter** twice and type `func _process(delta):`. Press **Enter**. Godot indents the next line with one **Tab** for you.
 3. Type the two indented lines. Spelling and capitals matter: `Input.get_vector` has a capital **I**.
 4. Look at the bottom of the script editor. No red error line means the code makes sense to Godot.
-5. Press **Ctrl+S** to save the script.
+5. Save the script: **File → Save** in the script editor's menu bar (Shortcut: Ctrl+S).
 
 > `ui_left`, `ui_right`, `ui_up` and `ui_down` are actions Godot already has. They're the arrow keys, so you don't have to set any keys up.
 
@@ -112,8 +112,8 @@ func _process(delta):
 | --- | --- |
 | `speed` | `300`, then `600`, then `150` |
 
-1. Press **F5** (Run Project). Click inside the game window and hold the arrow keys. The logo slides around. Try two keys at once to go on a diagonal.
-2. Close the game window. Change `300` to `600`, save (**Ctrl+S**) and run again. It moves twice as fast.
+1. Click **Run Project** (▶, top-right; Shortcut: F5). Click inside the game window and hold the arrow keys. The logo slides around. Try two keys at once to go on a diagonal.
+2. Close the game window. Change `300` to `600`, save (**File → Save**) and run again. It moves twice as fast.
 3. Try `150`. It moves at half the speed.
 
 - [ ] The arrow keys move the logo in the game window

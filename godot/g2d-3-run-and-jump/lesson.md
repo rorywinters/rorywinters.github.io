@@ -64,7 +64,7 @@ Ledge | Copy the Floor · 300 × 40 at 300 · 420 | JUMP_VELOCITY −600
 
 1. Open **MyFirst2D**. Choose **Scene → New Scene** (Shortcut: Ctrl+N). A new empty tab opens.
 2. In the **Scene** dock, click **2D Scene**. Rename **Node2D** to `Level`.
-3. Press **Ctrl+S** and save it as `level.tscn`.
+3. Choose **Scene → Save Scene** (Shortcut: Ctrl+S) and save it as `level.tscn`.
 
 - [ ] A **level.tscn** tab is open with **Level** as the root
 
@@ -116,7 +116,7 @@ Ledge | Copy the Floor · 300 × 40 at 300 · 420 | JUMP_VELOCITY −600
 
 1. Click **Player**, then **Attach Script**. Set **Template** to **CharacterBody2D: Basic Movement**. Change the file name at the end of **Path** to `player.gd`. Click **Create**.
 2. Godot writes the script for you. Read it with the table below. You don't need to change anything.
-3. Save (**Ctrl+S**). Press **F6** (Run Current Scene). The logo falls and lands on the green floor.
+3. Choose **Scene → Save Scene** (Shortcut: Ctrl+S), then click **Run Current Scene** (▶ with a clapper board, top-right; Shortcut: F6). The logo falls and lands on the green floor.
 4. Press **←** and **→** to run and **Space** to jump. Close the window when you're done.
 
 | Part of the script | What it does |
@@ -141,7 +141,7 @@ Optional. A ledge to jump onto.
 | CollisionShape2D Size | `300` × `40` |
 | ColorRect Position / Size | `-150`, `-20` / `300` × `40` |
 
-1. Click **StaticBody2D** and press **Ctrl+D**. On the copy's CollisionShape2D, click the shape and choose **Make Unique**, so changing its size doesn't change the floor. Then set the values above.
+1. Right-click **StaticBody2D** and choose **Duplicate** (Shortcut: Ctrl+D). On the copy's CollisionShape2D, click the shape and choose **Make Unique**, so changing its size doesn't change the floor. Then set the values above.
 2. If the ledge is too high to reach, change `JUMP_VELOCITY` to `-600.0`.
 
 ## Troubleshooting

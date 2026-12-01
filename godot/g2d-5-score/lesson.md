@@ -114,7 +114,7 @@ func _on_body_entered(body: Node2D) -> void:
 ```
 
 2. Save. Because all three coins are copies of coin.tscn, they all get the new line.
-3. Click the **level.tscn** tab and press **F6**. Collect the coins. The label counts **Coins: 1**, **Coins: 2**, then says **You win!**
+3. Click the **level.tscn** tab and click **Run Current Scene** (▶ with a clapper board, top-right; Shortcut: F6). Collect the coins. The label counts **Coins: 1**, **Coins: 2**, then says **You win!**
 
 - [ ] The counter goes up by 1 for each coin
 - [ ] After the third coin, the label says **You win!**
@@ -123,7 +123,7 @@ func _on_body_entered(body: Node2D) -> void:
 
 Optional. Five coins and a yellow win message.
 
-1. Add two more coins to the level (drag coin.tscn in, or **Ctrl+D**).
+1. Add two more coins to the level (drag coin.tscn in, or right-click a coin → **Duplicate**).
 2. In level.gd, change `3` to `5`. Under the You win! line, add `$ScoreLabel.modulate = Color.YELLOW`, indented the same.
 
 ## Troubleshooting

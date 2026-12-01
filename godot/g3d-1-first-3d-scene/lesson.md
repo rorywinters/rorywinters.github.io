@@ -130,7 +130,7 @@ The viewport has a **preview** sun and sky, but they don't show up in the game. 
 
 1. Click **World**, add a child **Camera3D**, and type the Position and Rotation from the table. A purple camera shape points at the box.
 2. Tick **Preview** at the top-left of the viewport (it appears when the camera is selected) to look through the camera. Untick it again.
-3. Save and press **F6**. A game window shows the red box on the floor, lit by the sun, with a sky behind.
+3. Choose **Scene → Save Scene** (Shortcut: Ctrl+S), then click **Run Current Scene** (▶ with a clapper board, top-right; Shortcut: F6). A game window shows the red box on the floor, lit by the sun, with a sky behind.
 
 - [ ] On F6, the game shows a lit red box on a floor with a sky
 

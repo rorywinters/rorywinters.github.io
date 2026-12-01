@@ -1,5 +1,12 @@
 [
   {
+    "id": "code-copy-godot-fixes-dec1",
+    "date": "Dec 1",
+    "title": "Copy buttons on code boxes + Godot step fixes",
+    "url": "/godot/g2d-2-arrow-keys/",
+    "note": "Every code box on every lesson now has a Copy button (top right). Godot code copies with Tab indents. Godot lessons: rename now says click the name once (double-click only centres the view); Save and Run steps give the menu or button first, with the shortcut as a tip."
+  },
+  {
     "id": "godot-unity-intro-dec1",
     "date": "Dec 1",
     "title": "NEW: Godot section (10 lessons) + 10 Unity intro lessons",

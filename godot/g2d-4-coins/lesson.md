@@ -72,7 +72,7 @@ Coin trail | 8 coins up the ledge | Ctrl+D copies
 2. Add a child **Sprite2D** to Coin, drag **icon.svg** onto its **Texture**, and set **Scale** to `0.4`, `0.4`. The logo shrinks to coin size.
 3. Open **Visibility → Modulate**, and paste **#FFD400** into the hex box. The logo turns yellow.
 4. Select **Coin** and add a child **CollisionShape2D** with a **New CircleShape2D**. Click it and set **Radius** to `25`. A blue circle fits over the small logo.
-5. Press **Ctrl+S** and save as `coin.tscn`.
+5. Choose **Scene → Save Scene** (Shortcut: Ctrl+S) and save as `coin.tscn`.
 
 > **Pick the right one:** **Area2D**, not **StaticBody2D**. A StaticBody2D is solid, so the player would stand on the coin instead of collecting it.
 
@@ -105,7 +105,7 @@ func _on_body_entered(body: Node2D) -> void:
 	queue_free()
 ```
 
-4. Save (**Ctrl+S**).
+4. Save the script: **File → Save** in the script editor's menu bar (Shortcut: Ctrl+S).
 
 > **Pick the right one:** **body_entered**, not **area_entered** (only notices other Areas) or **body_shape_entered** (gives extra details we don't need).
 
@@ -122,14 +122,14 @@ func _on_body_entered(body: Node2D) -> void:
 
 1. Click the **level.tscn** tab. Drag **coin.tscn** from the FileSystem into the viewport three times. Each one shows as **Coin**, **Coin2** and **Coin3**, with a clapper-board icon that means it's an instance of a scene.
 2. Set each coin's **Position** from the table, so they float just above the floor where the player can run into them.
-3. Press **F6**. Run into each coin. It disappears, and **Coin collected!** appears in the **Output** panel each time.
+3. Click **Run Current Scene** (▶ with a clapper board, top-right; Shortcut: F6). Run into each coin. It disappears, and **Coin collected!** appears in the **Output** panel each time.
 
 - [ ] Three coins float above the floor
 - [ ] Touching a coin makes it disappear and prints **Coin collected!** in Output
 
 ## Extra · Finished early?
 
-Optional. A trail of coins. Click a coin in the level, press **Ctrl+D**, and move the copy. Make 8 coins leading up to your ledge from Lesson 3, if you built it.
+Optional. A trail of coins. Right-click a coin in the level, choose **Duplicate** (Shortcut: Ctrl+D), and move the copy. Make 8 coins leading up to your ledge from Lesson 3, if you built it.
 
 ## Troubleshooting
 

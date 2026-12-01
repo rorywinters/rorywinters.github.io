@@ -124,3 +124,9 @@ html.shots-off .lshot { display: none !important; }
 body.has-shotsbtn .wrap { padding-bottom: 88px; }
 @media (max-width: 600px) { .shotsbtn { left: 10px; bottom: 10px; font-size: 13px; padding: 7px 12px; } .backbrief { right: 10px; bottom: 10px; font-size: 14px; padding: 9px 14px; } }
 @media print { .shotsbtn { display: none; } }
+
+/* Copy button on code boxes (assets/lesson.js) */
+pre.hascopy{position:relative;padding-top:40px;tab-size:4}
+.copybtn{position:absolute;top:6px;right:6px;font:inherit;font-size:13px;font-weight:600;padding:4px 12px;min-height:30px;border-radius:6px;border:1px solid #2f6fdb;background:#fff;color:#2f6fdb;cursor:pointer}
+.copybtn:hover{background:#2f6fdb;color:#fff}
+.copybtn.copied{border-color:#2a8a2a;color:#2a8a2a;background:#fff}

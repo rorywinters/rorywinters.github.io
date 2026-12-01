@@ -65,7 +65,7 @@ func _process(delta):
 	rotate_y(2 * delta)
 ```
 
-3. Press **F6**. The box spins on the spot, about a third of a turn every second.
+3. Click **Run Current Scene** (▶ with a clapper board, top-right; Shortcut: F6). The box spins on the spot, about a third of a turn every second.
 
 - [ ] On F6, the red box spins around its up-and-down axis
 
@@ -94,9 +94,9 @@ func _process(delta):
 | **Box2** | `-3` | `2` |
 | **Box3** | `3` | `-4` (spins the other way) |
 
-1. Click **Box** and press **Ctrl+D** twice. **Box2** and **Box3** appear. They're all in the same spot.
+1. Right-click **Box** and choose **Duplicate** (Shortcut: Ctrl+D). Do it twice. **Box2** and **Box3** appear. They're all in the same spot.
 2. Set each one's **Position x** and **Spin Speed** from the table.
-3. Press **F6**. One spins slowly, one at normal speed, and one fast the other way.
+3. Click **Run Current Scene** (top-right; Shortcut: F6). One spins slowly, one at normal speed, and one fast the other way.
 
 - [ ] Three boxes side by side
 - [ ] On F6, they spin at three different speeds, one backwards
