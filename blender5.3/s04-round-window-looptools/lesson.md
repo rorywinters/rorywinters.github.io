@@ -26,7 +26,7 @@ Loop Tools used to be an add-on you had to switch on. In Blender 5.3 it is built
 | **Space Evenly** | Slides a loop's points so the gaps between them are equal. |
 | **Relax Edge Loops** | Smooths out bumps in a loop without changing its overall shape much. |
 
-**The Blender 5.3 series:** [0 Sidebar search and Outliner sorting](../s01-sidebar-search-outliner/) · [1 Quad Sphere](../s02-quad-sphere/) · [2 Edit Mode sizes and snapping](../s03-edit-dimensions-snap-origin/) · 3 Loop Tools round window (this lesson) · [4 Bloom and Vignette](../s05-bloom-vignette-effects/) · [5 Film look and effect order](../s06-film-look-effect-order/) · [6 Ripple editing](../s07-ripple-editing/) · [7 Fisheye and 360°](../s08-eevee-fisheye-360/) · [8 Glass dispersion rainbow](../s09-glass-dispersion-rainbow/) · [9 Toon shading with light nodes](../s10-toon-shading-light-nodes/)
+**The Blender 5.3 series:** [0 Find Anything: Sidebar Search and Outliner Sorting](../s01-sidebar-search-outliner/) · [1 The New Quad Sphere](../s02-quad-sphere/) · [2 Exact Sizes in Edit Mode and Snapping to Origins](../s03-edit-dimensions-snap-origin/) · 3 Round Windows with Built-in Loop Tools (this lesson) · [4 Sticky Notes for Your Nodes: the Comment Node](../s11-comment-node-notes/) · [5 Glow with Scene Effects: Bloom and Vignette](../s05-bloom-vignette-effects/) · [6 A Film Look: Grain, Chromatic Aberration and Effect Order](../s06-film-look-effect-order/) · [7 Make Your Own Scene Effect](../s20-make-your-own-scene-effect/) · [8 Ripple Editing in the Video Sequencer](../s07-ripple-editing/) · [9 Grease Pencil: Fix Lines Without Leaving Draw Mode](../s15-grease-pencil-edit-while-drawing/) · [10 Grease Pencil: The Carver Cookie Cutter](../s16-grease-pencil-carver/) · [11 Grease Pencil: Fill Many Spaces and Gradient Colours](../s17-grease-pencil-multi-fill-gradient/) · [12 Clay Renders with Ray-Traced Shadows in Solid Mode](../s12-clay-shadows-solid-mode/) · [13 A Sunset with the Sky Texture Sun](../s13-sunset-sky-sun-disc/) · [14 Real-Time Cycles with the DLSS Denoiser](../s14-realtime-cycles-dlss/) · [15 Fisheye and 360° Shots in EEVEE](../s08-eevee-fisheye-360/) · [16 A Rainbow Prism with Glass Dispersion](../s09-glass-dispersion-rainbow/) · [17 Frosted, Streaky Glass with Anisotropy](../s18-frosted-streaky-glass/) · [18 Cartoon Shading with Material Lighting Nodes](../s10-toon-shading-light-nodes/) · [19 Copy Animation from One Object to Another](../s19-copy-world-space-animation/) · [20 Fix a Flipping Spin by Converting Rotation Modes](../s21-convert-rotation-modes/)
 
 | Colour | Meaning |
 | --- | --- |
@@ -69,7 +69,7 @@ Arch | Select top half of a loop · Curve Edge Loops Between Selected
 | Z | `2` m |
 
 1. Choose **File → New → General**. Click the cube, switch to **Edit Mode** and choose **Select → All**.
-2. In the Sidebar **Item** tab, type the Dimensions from the table (new in 5.3, from Lesson 2). The cube becomes a thin wall.
+2. In the Sidebar **Item** tab, type the Dimensions from the table (new in 5.3, from the Edit Mode sizes lesson). The cube becomes a thin wall.
 
 ### 1B · Inset the front face
 

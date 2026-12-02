@@ -7,7 +7,7 @@ Scene Effects work like a modifier stack: the picture goes through the effects f
 
 - **Learning objective:** We are learning to build and order a stack of effects to get a look we choose.
 - **Prior knowledge:** [Glow with Scene Effects](../s05-bloom-vignette-effects/) (the glowing-balls file, Bloom, Vignette, the Compositor tab)
-- **File you need:** your saved file from Lesson 4 (or make the three glowing balls again)
+- **File you need:** your saved file from the Bloom lesson (or make the three glowing balls again)
 - **Time:** about 12 minutes
 
 ### Success criteria
@@ -24,7 +24,7 @@ Scene Effects work like a modifier stack: the picture goes through the effects f
 | **Chromatic Aberration** | Red and blue colour fringes near the edges, like a cheap camera lens. |
 | **Stack order** | The order effects run in. The top one runs first and the next one works on its result. |
 
-**The Blender 5.3 series:** [0 Sidebar search and Outliner sorting](../s01-sidebar-search-outliner/) · [1 Quad Sphere](../s02-quad-sphere/) · [2 Edit Mode sizes and snapping](../s03-edit-dimensions-snap-origin/) · [3 Loop Tools round window](../s04-round-window-looptools/) · [4 Bloom and Vignette](../s05-bloom-vignette-effects/) · 5 Film look and effect order (this lesson) · [6 Ripple editing](../s07-ripple-editing/) · [7 Fisheye and 360°](../s08-eevee-fisheye-360/) · [8 Glass dispersion rainbow](../s09-glass-dispersion-rainbow/) · [9 Toon shading with light nodes](../s10-toon-shading-light-nodes/)
+**The Blender 5.3 series:** [0 Find Anything: Sidebar Search and Outliner Sorting](../s01-sidebar-search-outliner/) · [1 The New Quad Sphere](../s02-quad-sphere/) · [2 Exact Sizes in Edit Mode and Snapping to Origins](../s03-edit-dimensions-snap-origin/) · [3 Round Windows with Built-in Loop Tools](../s04-round-window-looptools/) · [4 Sticky Notes for Your Nodes: the Comment Node](../s11-comment-node-notes/) · [5 Glow with Scene Effects: Bloom and Vignette](../s05-bloom-vignette-effects/) · 6 A Film Look: Grain, Chromatic Aberration and Effect Order (this lesson) · [7 Make Your Own Scene Effect](../s20-make-your-own-scene-effect/) · [8 Ripple Editing in the Video Sequencer](../s07-ripple-editing/) · [9 Grease Pencil: Fix Lines Without Leaving Draw Mode](../s15-grease-pencil-edit-while-drawing/) · [10 Grease Pencil: The Carver Cookie Cutter](../s16-grease-pencil-carver/) · [11 Grease Pencil: Fill Many Spaces and Gradient Colours](../s17-grease-pencil-multi-fill-gradient/) · [12 Clay Renders with Ray-Traced Shadows in Solid Mode](../s12-clay-shadows-solid-mode/) · [13 A Sunset with the Sky Texture Sun](../s13-sunset-sky-sun-disc/) · [14 Real-Time Cycles with the DLSS Denoiser](../s14-realtime-cycles-dlss/) · [15 Fisheye and 360° Shots in EEVEE](../s08-eevee-fisheye-360/) · [16 A Rainbow Prism with Glass Dispersion](../s09-glass-dispersion-rainbow/) · [17 Frosted, Streaky Glass with Anisotropy](../s18-frosted-streaky-glass/) · [18 Cartoon Shading with Material Lighting Nodes](../s10-toon-shading-light-nodes/) · [19 Copy Animation from One Object to Another](../s19-copy-world-space-animation/) · [20 Fix a Flipping Spin by Converting Rotation Modes](../s21-convert-rotation-modes/)
 
 | Colour | Meaning |
 | --- | --- |
@@ -36,7 +36,7 @@ This lesson has no amber or red settings.
 
 ### Where things are
 
-Same places as in [Lesson 4](../s05-bloom-vignette-effects/). Each effect in the list has an eye (on/off) and can be dragged or moved with the up/down arrows beside the list.
+Same places as in [the Bloom lesson](../s05-bloom-vignette-effects/). Each effect in the list has an eye (on/off) and can be dragged or moved with the up/down arrows beside the list.
 
 ```brief
 Part 1 · Add two more effects
@@ -53,7 +53,7 @@ Your own look | Stack of 3 of your choice · save my_look.png
 
 ## Part 1 · Add two more effects
 
-1. Open your Lesson 4 file. Check **Rendered** shading is on.
+1. Open your Bloom lesson file. Check **Rendered** shading is on.
 2. In the **Compositor** tab, click **Add Effect → Film Grain**. Fine speckles appear over the picture.
 3. Click **Add Effect → Chromatic Aberration**. Coloured fringes appear near the edges of the balls.
 4. The list now has four effects: **Bloom**, **Vignette**, **Film Grain**, **Chromatic Aberration**.

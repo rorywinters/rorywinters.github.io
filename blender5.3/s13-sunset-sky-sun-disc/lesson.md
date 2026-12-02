@@ -1,0 +1,109 @@
+---
+title: A Sunset with the Sky Texture Sun
+program: Blender 5.3
+blurb: In Blender 5.3 the Sky Texture's sun disc lights the scene in EEVEE too. Build a sky, lower the sun to make a sunset, and watch the shadows stretch. About 12 minutes.
+---
+The **Sky Texture** makes a realistic sky from a few numbers. In 5.3 its glowing sun disc now fully works in EEVEE, lighting your scene like a real sun. You make a sky, then drop the sun toward the horizon for a sunset with long orange shadows. These steps are for Blender 5.3.
+
+- **Learning objective:** We are learning to light a scene with a physical sky and control the time of day.
+- **Prior knowledge:** [Clay Renders](../s12-clay-shadows-solid-mode/) (the clay scene, rendering)
+- **File you need:** your clay scene, or any scene with a floor and a few objects
+- **Time:** about 12 minutes
+
+### Success criteria
+
+- I can set the World to a Sky Texture with the sun disc on.
+- I can change the sun's height and direction for midday and sunset.
+- I can render a sunset in EEVEE.
+
+### Key vocabulary
+
+| Word | Meaning |
+| --- | --- |
+| **World** | The surroundings of the scene: the sky colour and light that wrap around everything. |
+| **Sky Texture** | A World setting that builds a real-looking sky from the sun's position. |
+| **Sun disc** | The bright circle of the sun in the sky. In 5.3 it lights the scene in EEVEE. |
+| **Elevation** | How high the sun is above the horizon, in degrees. |
+
+**The Blender 5.3 series:** [0 Find Anything: Sidebar Search and Outliner Sorting](../s01-sidebar-search-outliner/) · [1 The New Quad Sphere](../s02-quad-sphere/) · [2 Exact Sizes in Edit Mode and Snapping to Origins](../s03-edit-dimensions-snap-origin/) · [3 Round Windows with Built-in Loop Tools](../s04-round-window-looptools/) · [4 Sticky Notes for Your Nodes: the Comment Node](../s11-comment-node-notes/) · [5 Glow with Scene Effects: Bloom and Vignette](../s05-bloom-vignette-effects/) · [6 A Film Look: Grain, Chromatic Aberration and Effect Order](../s06-film-look-effect-order/) · [7 Make Your Own Scene Effect](../s20-make-your-own-scene-effect/) · [8 Ripple Editing in the Video Sequencer](../s07-ripple-editing/) · [9 Grease Pencil: Fix Lines Without Leaving Draw Mode](../s15-grease-pencil-edit-while-drawing/) · [10 Grease Pencil: The Carver Cookie Cutter](../s16-grease-pencil-carver/) · [11 Grease Pencil: Fill Many Spaces and Gradient Colours](../s17-grease-pencil-multi-fill-gradient/) · [12 Clay Renders with Ray-Traced Shadows in Solid Mode](../s12-clay-shadows-solid-mode/) · 13 A Sunset with the Sky Texture Sun (this lesson) · [14 Real-Time Cycles with the DLSS Denoiser](../s14-realtime-cycles-dlss/) · [15 Fisheye and 360° Shots in EEVEE](../s08-eevee-fisheye-360/) · [16 A Rainbow Prism with Glass Dispersion](../s09-glass-dispersion-rainbow/) · [17 Frosted, Streaky Glass with Anisotropy](../s18-frosted-streaky-glass/) · [18 Cartoon Shading with Material Lighting Nodes](../s10-toon-shading-light-nodes/) · [19 Copy Animation from One Object to Another](../s19-copy-world-space-animation/) · [20 Fix a Flipping Spin by Converting Rotation Modes](../s21-convert-rotation-modes/)
+
+| Colour | Meaning |
+| --- | --- |
+| Green | Safe to change. No real effect on speed. |
+| Amber | Raises the load a little. Fine at the values given. |
+| Red | Use with caution. Big effect on speed or memory. |
+
+This lesson has no amber or red settings.
+
+### Where things are
+
+| Thing | Where on the screen |
+| --- | --- |
+| **World Properties** | Properties editor, the red globe icon |
+| **Viewport Shading** buttons | 3D Viewport header, top-right. The last circle is Rendered. |
+
+```brief
+Part 1 · A sky
+1 · Sky | World Properties → Surface: Background → Color: Sky Texture | Sun Disc on · delete the Light
+Part 2 · Midday
+2 · Noon | Sun Elevation 60° · Rendered view | short shadows, blue sky
+Part 3 · Sunset
+3A · Low sun | Sun Elevation 3° · Sun Rotation turn toward the camera | long orange shadows
+3B · Render | Render Engine EEVEE · F12 · save sunset.png
+Extra · Finished early? (optional)
+Night | Elevation −5° · add a Point light as a lamp
+```
+
+## Part 1 · A sky
+
+1. Open your clay scene (or any scene with a floor and shapes). Open **Render Properties** and set **Render Engine** to **EEVEE**.
+2. Click the **Light** in the Outliner and choose **Object → Delete**. The sun in the sky will light the scene instead.
+3. Open **World Properties**. Under **Surface**, click the round button beside **Color** and choose **Sky Texture**.
+4. Make sure **Sun Disc** is ticked.
+
+- [ ] The World uses a Sky Texture with Sun Disc ticked
+
+## Part 2 · Midday
+
+| Sky Texture | Value |
+| --- | --- |
+| Sun Elevation | `60`° |
+
+1. Click the **Rendered** viewport shading button. The background is a blue sky, and the scene is lit.
+2. Set **Sun Elevation** to `60`. The sun is high: shadows are short and the light is white.
+
+- [ ] Rendered view shows a blue sky and short shadows
+
+## Part 3 · Sunset
+
+### 3A · Drop the sun
+
+| Sky Texture | Value |
+| --- | --- |
+| Sun Elevation | `3`° |
+| Sun Rotation | turn until shadows point toward the camera |
+
+1. Set **Sun Elevation** to `3`. The sky turns orange and pink near the horizon, and shadows get very long.
+2. Drag **Sun Rotation** slowly. Watch the shadows swing around. Stop when they stretch toward the camera and the sun glows behind your shapes.
+
+Before 5.3, EEVEE didn't fully use the sun disc, so the sun looked flat. Now it lights the scene the same way Cycles does.
+
+### 3B · Render it
+
+1. Choose **Render → Render Image**. (Shortcut: F12) Save it with **Image → Save As** as `sunset.png`.
+
+- [ ] Long orange-lit shadows stretch across the floor
+- [ ] **sunset.png** is saved
+
+## Extra · Finished early?
+
+Optional. Set **Sun Elevation** to `-5` (the sun has set). Add a **Point** light with a warm colour as a street lamp and render `night.png`.
+
+## Troubleshooting
+
+| Problem | Fix |
+| --- | --- |
+| No Sky Texture choice | Click the small round button beside **Color**, not the colour box itself. |
+| The scene is very dark | Raise **Sun Elevation**, or check Sun Disc is ticked. |
+| The sky is fine but the old Light is still lighting things | Delete the Light from the Outliner. |
+| Shadows point away from the camera | Change **Sun Rotation**. |

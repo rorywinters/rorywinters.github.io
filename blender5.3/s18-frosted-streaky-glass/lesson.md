@@ -1,0 +1,112 @@
+---
+title: Frosted, Streaky Glass with Anisotropy
+program: Blender 5.3
+blurb: Cycles in Blender 5.3 lets rough glass blur in one direction, like brushed or ribbed glass. Make a frosted glass panel and stretch its blur sideways and up. About 12 minutes.
+---
+Frosted glass blurs what's behind it evenly. Real ribbed or brushed glass blurs more in one direction, making streaks. In 5.3, Cycles glass can do this with **anisotropy**. You put a glass panel in front of some colourful objects and stretch the blur. These steps are for Blender 5.3.
+
+- **Learning objective:** We are learning to control the direction of blur in rough glass.
+- **Prior knowledge:** [A Rainbow Prism with Glass Dispersion](../s09-glass-dispersion-rainbow/) (glass materials, Cycles)
+- **File you need:** none. Start a new General file.
+- **Time:** about 12 minutes
+
+### Success criteria
+
+- I can make a frosted glass panel in front of colourful objects.
+- I can add anisotropy so the blur streaks one way.
+- I can rotate the streaks and render a comparison.
+
+### Key vocabulary
+
+| Word | Meaning |
+| --- | --- |
+| **Frosted glass** | Rough glass that lets light through but blurs what's behind it. |
+| **Anisotropy** | Roughness that is stronger in one direction, so blur and highlights stretch into streaks. |
+| **Anisotropic Rotation** | Turns the direction of the streaks. |
+
+**The Blender 5.3 series:** [0 Find Anything: Sidebar Search and Outliner Sorting](../s01-sidebar-search-outliner/) · [1 The New Quad Sphere](../s02-quad-sphere/) · [2 Exact Sizes in Edit Mode and Snapping to Origins](../s03-edit-dimensions-snap-origin/) · [3 Round Windows with Built-in Loop Tools](../s04-round-window-looptools/) · [4 Sticky Notes for Your Nodes: the Comment Node](../s11-comment-node-notes/) · [5 Glow with Scene Effects: Bloom and Vignette](../s05-bloom-vignette-effects/) · [6 A Film Look: Grain, Chromatic Aberration and Effect Order](../s06-film-look-effect-order/) · [7 Make Your Own Scene Effect](../s20-make-your-own-scene-effect/) · [8 Ripple Editing in the Video Sequencer](../s07-ripple-editing/) · [9 Grease Pencil: Fix Lines Without Leaving Draw Mode](../s15-grease-pencil-edit-while-drawing/) · [10 Grease Pencil: The Carver Cookie Cutter](../s16-grease-pencil-carver/) · [11 Grease Pencil: Fill Many Spaces and Gradient Colours](../s17-grease-pencil-multi-fill-gradient/) · [12 Clay Renders with Ray-Traced Shadows in Solid Mode](../s12-clay-shadows-solid-mode/) · [13 A Sunset with the Sky Texture Sun](../s13-sunset-sky-sun-disc/) · [14 Real-Time Cycles with the DLSS Denoiser](../s14-realtime-cycles-dlss/) · [15 Fisheye and 360° Shots in EEVEE](../s08-eevee-fisheye-360/) · [16 A Rainbow Prism with Glass Dispersion](../s09-glass-dispersion-rainbow/) · 17 Frosted, Streaky Glass with Anisotropy (this lesson) · [18 Cartoon Shading with Material Lighting Nodes](../s10-toon-shading-light-nodes/) · [19 Copy Animation from One Object to Another](../s19-copy-world-space-animation/) · [20 Fix a Flipping Spin by Converting Rotation Modes](../s21-convert-rotation-modes/)
+
+| Colour | Meaning |
+| --- | --- |
+| Green | Safe to change. No real effect on speed. |
+| Amber | Raises the load a little. Fine at the values given. |
+| Red | Use with caution. Big effect on speed or memory. |
+
+**Render Samples** is amber: `128` is fine for this.
+
+### Where things are
+
+| Thing | Where on the screen |
+| --- | --- |
+| **Material Properties** | Properties editor, the red ball icon |
+| **Principled BSDF → Specular** section | Inside Material Properties; click the arrow to open it. Anisotropic is there. |
+
+```brief
+Part 1 · Panel and background
+1 · Setup | File → New → General · 3 Quad Spheres behind at Y 3 · colours · Plane panel: Rotation X 90 · Scale 1.5 · Y 0
+Part 2 · Frosted glass
+2 · Frost | Panel material: Transmission Weight 1 · Roughness 0.25 · IOR 1.5 · Cycles GPU · Samples 128 (amber)
+Part 3 · Streaks
+3 · Aniso | Specular → Anisotropic 0.9 | blur streaks sideways · Anisotropic Rotation 0.25 | streaks up · F12 · save frosted_streak.png
+Extra · Finished early? (optional)
+Shower door | Anisotropic 1 · Roughness 0.4
+```
+
+## Part 1 · Panel and background
+
+| Object | Settings |
+| --- | --- |
+| 3 Quad Spheres | Y `3`, X `-1.5`, `0`, `1.5`, Z `1`, colours **#E8414F**, **#3AB54A**, **#3A6FE0** |
+| Plane (the panel) | Location Y `0`, Z `1` · Rotation X `90`° · Scale `1.5` |
+
+1. Choose **File → New → General** and delete the cube.
+2. Add three Quad Spheres from the table, each with its own coloured material.
+3. Add a Plane and set it from the table. It stands up between the camera and the spheres.
+
+- [ ] Three coloured balls sit behind an upright panel
+
+## Part 2 · Frosted glass
+
+| Panel material | Value |
+| --- | --- |
+| Transmission → Weight | `1` |
+| Roughness | `0.25` |
+| IOR | `1.5` |
+
+| Render Properties | Value |
+| --- | --- |
+| Render Engine | Cycles, GPU Compute |
+| Samples | `128` (amber) |
+
+1. Give the panel a new material and set the values from the first table.
+2. Set Render Properties from the second table, and switch to **Rendered** shading.
+3. The balls show through the panel as soft round blurs.
+
+- [ ] The balls look evenly blurred through frosted glass
+
+## Part 3 · Streaks
+
+| Principled BSDF → Specular | Value |
+| --- | --- |
+| Anisotropic | `0.9` |
+| Anisotropic Rotation | `0`, then `0.25` |
+
+1. In the panel material, open **Specular** and set **Anisotropic** to `0.9`. In 5.3 this also affects glass: the blurry balls stretch into streaks in one direction.
+2. Set **Anisotropic Rotation** to `0.25`. The streaks turn a quarter turn.
+3. Pick the look you like and choose **Render → Render Image**. Save it as `frosted_streak.png`.
+
+- [ ] The blur stretches into streaks, and rotation turns them
+- [ ] **frosted_streak.png** is saved
+
+## Extra · Finished early?
+
+Optional. A shower-door look: **Anisotropic** `1` and **Roughness** `0.4`.
+
+## Troubleshooting
+
+| Problem | Fix |
+| --- | --- |
+| The panel is solid grey | Transmission Weight must be 1, and use Rendered view in Cycles. |
+| No streaks | Roughness must be above 0, and Anisotropic above 0. |
+| Streaks don't change when rotating | Rotation 0.5 looks like 0. Try 0.25. |
+| Looks the same in EEVEE | This is a Cycles feature. Switch the engine. |

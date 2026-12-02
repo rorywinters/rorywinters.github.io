@@ -1,0 +1,111 @@
+---
+title: Grease Pencil: Fix Lines Without Leaving Draw Mode
+program: Blender 5.3
+blurb: Draw a simple face with Grease Pencil, then select, move, rotate and copy strokes right in Draw Mode, new in 5.3. Flip the canvas to check your drawing. About 12 minutes.
+---
+Grease Pencil lets you draw in Blender. Before 5.3, fixing a line meant switching to Edit Mode and back again. Now Draw Mode has its own selection tools, so you draw, select, move and keep drawing. You draw a simple face, fix it and copy an eye. These steps are for Blender 5.3.
+
+- **Learning objective:** We are learning to draw and edit strokes in Grease Pencil's Draw Mode.
+- **Prior knowledge:** [Real-Time Cycles](../s14-realtime-cycles-dlss/) (Blender 5.3), or any earlier Blender 5.3 lesson
+- **File you need:** none. Start a new 2D Animation file.
+- **Time:** about 12 minutes
+
+### Success criteria
+
+- I can draw strokes in a 2D Animation file.
+- I can select strokes in Draw Mode and move, rotate and scale them.
+- I can copy a stroke and flip the view to check my drawing.
+
+### Key vocabulary
+
+| Word | Meaning |
+| --- | --- |
+| **Grease Pencil** | Blender's tool for drawing 2D lines and fills inside a 3D scene. |
+| **Stroke** | One line you draw, from pen-down to pen-up. |
+| **Draw Mode** | The Grease Pencil mode for drawing. In 5.3 you can also select there. |
+| **Flip View** | Shows the drawing mirrored, so mistakes stand out. Artists flip to check proportions. |
+
+**The Blender 5.3 series:** [0 Find Anything: Sidebar Search and Outliner Sorting](../s01-sidebar-search-outliner/) · [1 The New Quad Sphere](../s02-quad-sphere/) · [2 Exact Sizes in Edit Mode and Snapping to Origins](../s03-edit-dimensions-snap-origin/) · [3 Round Windows with Built-in Loop Tools](../s04-round-window-looptools/) · [4 Sticky Notes for Your Nodes: the Comment Node](../s11-comment-node-notes/) · [5 Glow with Scene Effects: Bloom and Vignette](../s05-bloom-vignette-effects/) · [6 A Film Look: Grain, Chromatic Aberration and Effect Order](../s06-film-look-effect-order/) · [7 Make Your Own Scene Effect](../s20-make-your-own-scene-effect/) · [8 Ripple Editing in the Video Sequencer](../s07-ripple-editing/) · 9 Grease Pencil: Fix Lines Without Leaving Draw Mode (this lesson) · [10 Grease Pencil: The Carver Cookie Cutter](../s16-grease-pencil-carver/) · [11 Grease Pencil: Fill Many Spaces and Gradient Colours](../s17-grease-pencil-multi-fill-gradient/) · [12 Clay Renders with Ray-Traced Shadows in Solid Mode](../s12-clay-shadows-solid-mode/) · [13 A Sunset with the Sky Texture Sun](../s13-sunset-sky-sun-disc/) · [14 Real-Time Cycles with the DLSS Denoiser](../s14-realtime-cycles-dlss/) · [15 Fisheye and 360° Shots in EEVEE](../s08-eevee-fisheye-360/) · [16 A Rainbow Prism with Glass Dispersion](../s09-glass-dispersion-rainbow/) · [17 Frosted, Streaky Glass with Anisotropy](../s18-frosted-streaky-glass/) · [18 Cartoon Shading with Material Lighting Nodes](../s10-toon-shading-light-nodes/) · [19 Copy Animation from One Object to Another](../s19-copy-world-space-animation/) · [20 Fix a Flipping Spin by Converting Rotation Modes](../s21-convert-rotation-modes/)
+
+| Colour | Meaning |
+| --- | --- |
+| Green | Safe to change. No real effect on speed. |
+| Amber | Raises the load a little. Fine at the values given. |
+| Red | Use with caution. Big effect on speed or memory. |
+
+This lesson has no amber or red settings.
+
+### Where things are
+
+| Thing | Where on the screen |
+| --- | --- |
+| **Toolbar** | Left edge of the 3D Viewport: Draw, Fill, Erase and, new in 5.3, select tools and Carver |
+| **Stroke** menu | 3D Viewport header in Draw Mode, new in 5.3 |
+| **View** menu | 3D Viewport header |
+
+```brief
+Part 1 · Draw a face
+1 · Draw | File → New → 2D Animation · Draw tool · circle head · 2 eyes · smile
+Part 2 · Fix it in Draw Mode
+2A · Select | Toolbar: Box or Lasso select · pick the smile
+2B · Move | Stroke → Transform → Move / Rotate / Scale | back to the Draw tool and keep drawing
+Part 3 · Copy and check
+3A · Copy | Select an eye · Stroke → Duplicate · move it
+3B · Flip | View → Flip View (camera view) | check · flip back · save face_v1.blend
+Extra · Finished early? (optional)
+Hair | Draw 3 hairs · select all 3 · rotate them together
+```
+
+## Part 1 · Draw a face
+
+1. Choose **File → New → 2D Animation**. You are already in **Draw Mode**, looking through the camera at a blank page.
+2. Click the **Draw** tool (the pencil) in the toolbar. Drag with the mouse (or pen) to draw a big circle for the head.
+3. Draw two small eyes and a smile.
+
+- [ ] A face with a head, two eyes and a smile
+
+## Part 2 · Fix it in Draw Mode
+
+### 2A · Select a stroke
+
+1. In the toolbar, click the **Box** select tool (new in Draw Mode). You're still in Draw Mode.
+2. Drag a box around the smile. It highlights.
+
+### 2B · Move, rotate, scale
+
+1. Choose **Stroke → Transform → Move** and slide the smile a little higher. Click to drop it.
+2. Choose **Stroke → Transform → Rotate** and tilt it into a crooked grin. Click.
+3. Click the **Draw** tool and add a nose. You never left Draw Mode.
+
+Before 5.3 each fix meant Mode → Edit Mode, fix, then Mode → Draw Mode again.
+
+- [ ] The smile moved and tilted, and you drew more without changing mode
+
+## Part 3 · Copy and check
+
+### 3A · Copy an eye
+
+1. With the **Lasso** select tool, circle one eye.
+2. Choose **Stroke → Duplicate** and move the copy. Delete the old eye if you like the new spot better with **Stroke → Delete**.
+
+### 3B · Flip to check
+
+1. Choose **View → Flip View** (in camera view). The drawing shows mirrored. Lopsided parts are easy to spot now. Fix anything that looks off.
+2. Choose **View → Flip View** again to flip back. The real drawing and the render were never mirrored.
+3. Save it as `face_v1.blend`.
+
+- [ ] You duplicated an eye and checked the face with Flip View
+- [ ] **face_v1.blend** is saved
+
+## Extra · Finished early?
+
+Optional. Draw three hairs, select all three with Box select and rotate them together.
+
+## Troubleshooting
+
+| Problem | Fix |
+| --- | --- |
+| No select tools in the toolbar | Check Blender 5.3 and that the Mode menu says Draw Mode. |
+| Dragging draws instead of selecting | Click a select tool first; the Draw tool always draws. |
+| No Flip View in the View menu | Look through the camera first (View → Cameras → Active Camera). |
+| Strokes are invisible | Check the material colour isn't white on a white page. |

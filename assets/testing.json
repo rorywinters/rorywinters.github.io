@@ -1,5 +1,12 @@
 [
   {
+    "id": "blender53-11-more-dec1",
+    "date": "Dec 1",
+    "title": "Blender 5.3: 11 more lessons (21 total), two new groups",
+    "url": "/blender5.3/",
+    "note": "New: Comment node, clay shadows in Solid mode, Sky sun disc sunset, DLSS real-time Cycles, 3 Grease Pencil lessons (edit in Draw Mode + Flip View, Carver, multi-fill + gradient), frosted streaky glass, your own Scene Effect, world-space animation copy, rotation mode convert. New groups: Grease Pencil Drawing, Animation. Lessons renumbered easy to hard inside groups."
+  },
+  {
     "id": "blender53-10-lessons-dec1",
     "date": "Dec 1",
     "title": "New Blender 5.3 section: 10 lessons on what's new",

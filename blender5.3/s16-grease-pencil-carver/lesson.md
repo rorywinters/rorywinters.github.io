@@ -1,0 +1,103 @@
+---
+title: Grease Pencil: The Carver Cookie Cutter
+program: Blender 5.3
+blurb: Draw a filled slice of cheese with Grease Pencil, then punch clean holes in it and cut off a corner with Blender 5.3's new Carver tool. About 12 minutes.
+---
+The new **Carver** tool in Grease Pencil's Draw Mode works like a cookie cutter. Draw around a spot and it cuts it out of your lines and fills, making clean holes. You draw a slice of cheese and carve holes in it. These steps are for Blender 5.3.
+
+- **Learning objective:** We are learning to cut shapes out of drawings with a boolean cut.
+- **Prior knowledge:** [Fix Lines Without Leaving Draw Mode](../s15-grease-pencil-edit-while-drawing/) (2D Animation file, Draw Mode, selecting strokes)
+- **File you need:** none. Start a new 2D Animation file.
+- **Time:** about 12 minutes
+
+### Success criteria
+
+- I can draw a closed shape with an outline and a fill.
+- I can carve holes inside it with the Carver tool.
+- I can cut a piece off its edge and move the piece away.
+
+### Key vocabulary
+
+| Word | Meaning |
+| --- | --- |
+| **Fill** | The coloured inside of a closed Grease Pencil shape. |
+| **Boolean cut** | Taking one shape away from another, like a cookie cutter. |
+| **Carver** | The 5.3 Draw Mode tool that does a boolean cut along the loop you draw. |
+
+**The Blender 5.3 series:** [0 Find Anything: Sidebar Search and Outliner Sorting](../s01-sidebar-search-outliner/) · [1 The New Quad Sphere](../s02-quad-sphere/) · [2 Exact Sizes in Edit Mode and Snapping to Origins](../s03-edit-dimensions-snap-origin/) · [3 Round Windows with Built-in Loop Tools](../s04-round-window-looptools/) · [4 Sticky Notes for Your Nodes: the Comment Node](../s11-comment-node-notes/) · [5 Glow with Scene Effects: Bloom and Vignette](../s05-bloom-vignette-effects/) · [6 A Film Look: Grain, Chromatic Aberration and Effect Order](../s06-film-look-effect-order/) · [7 Make Your Own Scene Effect](../s20-make-your-own-scene-effect/) · [8 Ripple Editing in the Video Sequencer](../s07-ripple-editing/) · [9 Grease Pencil: Fix Lines Without Leaving Draw Mode](../s15-grease-pencil-edit-while-drawing/) · 10 Grease Pencil: The Carver Cookie Cutter (this lesson) · [11 Grease Pencil: Fill Many Spaces and Gradient Colours](../s17-grease-pencil-multi-fill-gradient/) · [12 Clay Renders with Ray-Traced Shadows in Solid Mode](../s12-clay-shadows-solid-mode/) · [13 A Sunset with the Sky Texture Sun](../s13-sunset-sky-sun-disc/) · [14 Real-Time Cycles with the DLSS Denoiser](../s14-realtime-cycles-dlss/) · [15 Fisheye and 360° Shots in EEVEE](../s08-eevee-fisheye-360/) · [16 A Rainbow Prism with Glass Dispersion](../s09-glass-dispersion-rainbow/) · [17 Frosted, Streaky Glass with Anisotropy](../s18-frosted-streaky-glass/) · [18 Cartoon Shading with Material Lighting Nodes](../s10-toon-shading-light-nodes/) · [19 Copy Animation from One Object to Another](../s19-copy-world-space-animation/) · [20 Fix a Flipping Spin by Converting Rotation Modes](../s21-convert-rotation-modes/)
+
+| Colour | Meaning |
+| --- | --- |
+| Green | Safe to change. No real effect on speed. |
+| Amber | Raises the load a little. Fine at the values given. |
+| Red | Use with caution. Big effect on speed or memory. |
+
+This lesson has no amber or red settings.
+
+### Where things are
+
+| Thing | Where on the screen |
+| --- | --- |
+| **Toolbar** | Left edge of the 3D Viewport. Carver is new in Draw Mode. |
+| **Material Properties** | Properties editor, the red ball icon. Grease Pencil materials have **Stroke** and **Fill** sections. |
+
+```brief
+Part 1 · A slice of cheese
+1A · Material | File → New → 2D Animation · Material: Stroke #8A5A00 · Fill on #FFD24D
+1B · Draw | Draw tool · a big closed triangle wedge | outline + yellow fill
+Part 2 · Carve holes
+2 · Holes | Toolbar: Carver · draw small loops inside | clean holes with outlines
+Part 3 · Cut a piece off
+3 · Corner | Carver loop across the tip | Box select the tip · Stroke → Transform → Move away · save cheese.blend
+Extra · Finished early? (optional)
+Donut | Big circle with fill · carve the middle
+```
+
+## Part 1 · A slice of cheese
+
+### 1A · A filled material
+
+| Material Properties | Value |
+| --- | --- |
+| Stroke → Base Color | **#8A5A00** |
+| Fill | ticked |
+| Fill → Base Color | **#FFD24D** |
+
+1. Choose **File → New → 2D Animation**. Open **Material Properties** and click the material at the top of the list.
+2. Set the values from the table. Tick **Fill** so closed shapes get coloured inside.
+
+### 1B · Draw it
+
+1. With the **Draw** tool, draw a big wedge (a fat triangle) and finish where you started so it closes. It shows a brown outline and yellow fill.
+
+- [ ] A yellow wedge with a brown outline
+
+## Part 2 · Carve holes
+
+1. Click the **Carver** tool in the toolbar.
+2. Inside the wedge, drag a small loop where you want a hole. Let go. A hole is cut through the fill, and a new outline appears around the hole.
+3. Carve three or four more holes of different sizes.
+
+- [ ] The cheese has several clean holes, each with its own outline
+
+## Part 3 · Cut a piece off
+
+1. With the **Carver**, drag a loop across the pointy tip of the wedge so it crosses the edge. The tip is cut off as its own separate shape.
+2. With **Box** select, drag over the tip and choose **Stroke → Transform → Move**. Slide it away: it's a separate bite of cheese.
+3. Save as `cheese.blend`.
+
+- [ ] The tip is a separate piece moved away from the wedge
+- [ ] **cheese.blend** is saved
+
+## Extra · Finished early?
+
+Optional. Draw a big filled circle in a donut colour and carve out the middle. Add sprinkles with the Draw tool.
+
+## Troubleshooting
+
+| Problem | Fix |
+| --- | --- |
+| No fill colour | Tick **Fill** in the material, and close the shape (end where you started). |
+| The Carver cut nothing | The loop must cross or sit inside the shape. Try a bigger loop. |
+| Lines are smooth curves and won't cut | The Carver doesn't cut some curve types yet. Draw with the default Draw tool. |
+| Can't find Carver | Check Blender 5.3 and that you're in Draw Mode. |
