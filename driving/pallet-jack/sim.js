@@ -25,6 +25,8 @@
 //  always turn the jack toward the side you are looking at (the way you are going). Like a real ride-on jack, it
 //  slows down by itself on a sharp turn.
 //  Simplified: flat floors, no ramps, no tipping (pallet jacks are low), simple people.
+//  pj2 (Rory, Dec 2 2026): phones get /assets/phonedrive.js: THROTTLE SLIDER down the left edge (up = forks first,
+//   down = power unit first, springs back), TURN TO STEER (hold the phone like a steering wheel) and the 0 button.
 //  Test hook: window.JACK (see the end of this file).
 // ==========================================================
 import * as THREE from 'three';
@@ -877,12 +879,13 @@ $('vocabBtn').onclick = () => toggleVocab();
 $('leaveBtn').onclick = () => stepOff();
 
 // ---------- tilt steering (phones) ----------
-const TILT = window.Tilt || null, HAP = window.Haptics || null;
+const TILT = window.Tilt || null, HAP = window.Haptics || null, PD = window.PhoneDrive || null;
+if (PD) { PD.init({ mode: 'twoway', fwdLabel: '▲ FORKS<br>FIRST', revLabel: 'POWER<br>FIRST ▼' }); PD.buildSettings($('pdBox')); }
 function tiltOn() { try { return !!(TILT && TILT.read().on); } catch (e) { return false; } }
 function hap(n) { try { if (HAP && HAP.enabled()) HAP.play(n); } catch (e) { } }
 (function setupTilt() {
   const b = $('tiltBtn'); b.hidden = true; if (!TILT) { $('tiltBox').hidden = true; }
-  if (TILT) try { TILT.buildPanel($('tiltBox'), { title: 'TILT TO STEER', help: 'Tilt the phone left / right to steer. The throttle, brake and fork buttons stay on the screen.' }); } catch (e) { }
+  if (TILT) try { TILT.buildPanel($('tiltBox'), { title: 'TILT TO STEER', help: 'Hold the phone sideways like a steering wheel and turn it. Tap 0 to set straight. The brake and fork buttons stay on the screen.' }); } catch (e) { }
   const v = $('vibBtn'); if (!HAP) { v.hidden = true; return; }
   const pv = () => { v.textContent = 'VIBRATION: ' + (HAP.enabled() ? 'ON' : 'OFF'); v.classList.toggle('on', HAP.enabled()); };
   v.onclick = () => { HAP.setEnabled(!HAP.enabled()); pv(); }; pv();
@@ -932,7 +935,9 @@ function readInputs(dt) {
   const kd = (k('KeyD') ? 1 : 0) - (k('KeyA') ? 1 : 0);
   if (kd) st = kd;
   if (TOUCH.steer !== null) { st = TOUCH.steer; src = 'direct'; }
-  if (tiltOn() && TOUCH.steer === null && !kd) { try { st = clamp(TILT.read().steer, -1, 1); src = 'direct'; } catch (e) { } }
+  if (tiltOn() && TOUCH.steer === null && !kd) { try { const ps = PD ? PD.steer() : null; st = clamp(ps !== null ? ps : TILT.read().steer, -1, 1); src = 'direct'; } catch (e) { } }
+  // pj2 THROTTLE SLIDER (left edge, phones): up = forks first, down = power unit first; let go and it springs back
+  if (PD && PD.sliderOn()) { const sl = PD.throttle(); if (sl.v) thr = sl.v; }
   let lift = (k('ArrowUp') ? 1 : 0) - (k('ArrowDown') ? 1 : 0) || TOUCH.lift;
   let horn = k('KeyH') || TOUCH.horn;
   if (PAD.active) {

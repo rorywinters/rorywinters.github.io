@@ -28,6 +28,8 @@
 //   - FORK HEIGHT GAUGE on the dash with a green band (first beam, 160 cm) and a blue band (second beam, 320 cm);
 //     the rack beams carry matching colour tags. "Level" chip says when the pallet clears a beam.
 //   - BACK-WHEEL picture on the dash: steering while stopped only turns the back wheels (normal for a forklift).
+//  fl4 (Rory, Dec 2 2026): phones get the shared /assets/phonedrive.js: THROTTLE SLIDER down the left edge (up = forward,
+//   down = reverse, springs back to stop), TURN TO STEER (hold the phone like a steering wheel) and the 0 button (zero).
 // ==========================================================
 import * as THREE from 'three';
 
@@ -974,12 +976,13 @@ $('vocabBtn').onclick = () => toggleVocab();
 $('leaveBtn').onclick = () => leaveTruck();
 
 // ---------- tilt steering (phones) ----------
-const TILT = window.Tilt || null, HAP = window.Haptics || null;
+const TILT = window.Tilt || null, HAP = window.Haptics || null, PD = window.PhoneDrive || null;
+if (PD) { PD.init({ mode: 'twoway' }); PD.buildSettings($('pdBox')); }
 function tiltOn() { try { return !!(TILT && TILT.read().on); } catch (e) { return false; } }
 function hap(n) { try { if (HAP && HAP.enabled()) HAP.play(n); } catch (e) { } }
 (function setupTilt() {
   const b = $('tiltBtn'); b.hidden = true; if (!TILT) { $('tiltBox').hidden = true; }
-  if (TILT) try { TILT.buildPanel($('tiltBox'), { title: 'TILT TO STEER', help: 'Tilt the phone left / right to turn the steering wheel. Gas, brake and the levers stay on the screen.' }); } catch (e) { }
+  if (TILT) try { TILT.buildPanel($('tiltBox'), { title: 'TILT TO STEER', help: 'Hold the phone sideways like a steering wheel and turn it. Tap 0 to set straight. Lift, tilt and the levers stay on the screen.' }); } catch (e) { }
   const v = $('vibBtn'); if (!HAP) { v.hidden = true; return; }
   const pv = () => { v.textContent = 'VIBRATION: ' + (HAP.enabled() ? 'ON' : 'OFF'); v.classList.toggle('on', HAP.enabled()); };
   v.onclick = () => { HAP.setEnabled(!HAP.enabled()); pv(); }; pv();
@@ -1033,7 +1036,18 @@ function readInputs(dt) {
   const kd = (k('KeyD') ? 1 : 0) - (k('KeyA') ? 1 : 0);
   if (kd) st = kd;
   if (TOUCH.steer !== null) { st = TOUCH.steer; src = 'direct'; }
-  if (tiltOn() && TOUCH.steer === null && !kd) { try { st = clamp(TILT.read().steer, -1, 1); src = 'direct'; } catch (e) { } }
+  if (tiltOn() && TOUCH.steer === null && !kd) { try { const ps = PD ? PD.steer() : null; st = clamp(ps !== null ? ps : TILT.read().steer, -1, 1); src = 'direct'; } catch (e) { } }
+  // fl4 THROTTLE SLIDER (left edge): up = forward, down = reverse. It picks the direction lever for you when the truck
+  // is stopped; pulled the other way while rolling it brakes first. Let go and it springs back: the truck slows to a stop.
+  let cb = 0;
+  if (PD && PD.sliderOn()) {
+    const sl = PD.throttle();
+    if (sl.v) {
+      const want = Math.sign(sl.v), m = Math.abs(sl.v);
+      if (T.dir !== want) { if (Math.abs(T.v) < 0.05) setDir(want); else brk = Math.max(brk, m); }
+      if (T.dir === want) thr = Math.max(thr, m);
+    } else if (thr < 0.02 && brk < 0.02) cb = 1.2;      // slider at stop / let go: slow down like a real truck off the pedal
+  }
   let lift = (k('ArrowUp') ? 1 : 0) - (k('ArrowDown') ? 1 : 0) || TOUCH.lift;
   let tilt = (k('KeyQ') ? 1 : 0) - (k('KeyE') ? 1 : 0) || TOUCH.tilt;
   let ss = (k('KeyC') ? 1 : 0) - (k('KeyZ') ? 1 : 0) || TOUCH.ss;
@@ -1044,7 +1058,7 @@ function readInputs(dt) {
   }
   if (OVR) { if (OVR.thr !== undefined) thr = OVR.thr; if (OVR.brk !== undefined) brk = OVR.brk; if (OVR.steer !== undefined) { st = OVR.steer; src = 'direct'; } if (OVR.lift !== undefined) lift = OVR.lift; if (OVR.tilt !== undefined) tilt = OVR.tilt; if (OVR.ss !== undefined) ss = OVR.ss; if (OVR.horn) horn = true; }
   if (horn) T.hornT = now;
-  Object.assign(I, { thr, brk, lift, tilt, ssc: ss, horn, steerIn: st !== null && Math.abs(st) > 0.05 });
+  Object.assign(I, { cb, thr, brk, lift, tilt, ssc: ss, horn, steerIn: st !== null && Math.abs(st) > 0.05 });
   // steering: keyboard turns the wheel at a steady rate; touch, tilt and the stick go straight to where you point
   let target = st;
   if (target === null) target = SET.centre === 'on' ? 0 : T.steer;
@@ -1070,6 +1084,7 @@ function step(dt) {
     const vt = T.dir * I.thr * (T.dir > 0 ? VMAX_F : VMAX_R) * (1 - 0.85 * I.brk);
     if (T.dir !== 0 && I.thr > 0.02 && (T.dir > 0 ? T.v < vt : T.v > vt)) { acc = clamp((vt - T.v) * 2.5, -1.8 * mf, 1.8 * mf); T.v += acc * dt; }
     else { if (T.dir === 0 && I.thr > 0.1 && !msgT) msg('NEUTRAL: pick F (forward) or R (reverse)', 1.5); const d = 0.6 * dt; T.v = Math.abs(T.v) <= d ? 0 : T.v - Math.sign(T.v) * d; }
+    if (I.cb && I.thr < 0.02) { const d = I.cb * dt; T.v = Math.abs(T.v) <= d ? 0 : T.v - Math.sign(T.v) * d; }
     if (I.brk > 0) { const d = I.brk * 4.2 * dt; T.v = Math.abs(T.v) <= d ? 0 : T.v - Math.sign(T.v) * d; }
     T.v = clamp(T.v, -VMAX_R, VMAX_F);
   }

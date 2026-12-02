@@ -1,1 +1,1 @@
-{ "build": "20261201-pj1", "note": "Jack Ready pj1: first draft of the ride-on pallet jack simulator. 8 lessons: controls and the pivot, pick up and set down, horn at every intersection, narrow hallway with another jack, strip doors into the cooler, unloading and loading a trailer, timed job." }
+{ "build": "20261202-pj2", "note": "Jack Ready pj2: phones get a THROTTLE SLIDER on the left edge (up = forks first, down = power unit first, let go to stop), TURN TO STEER and the 0 button." }

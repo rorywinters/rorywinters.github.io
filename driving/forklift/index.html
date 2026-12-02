@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- LIFT READY - FORKLIFT SIMULATOR - F3 (build fl-3: green fork laser + distance, fork camera AUTO/ON/OFF, bird's-eye view,
+<!-- LIFT READY - FORKLIFT SIMULATOR - F4 (build fl-4: phone THROTTLE SLIDER + TURN TO STEER + 0 button; fl-3: green fork laser + distance, fork camera AUTO/ON/OFF, bird's-eye view,
      look left / right, fork height gauge with coloured rack levels, back-wheel angle on the dash; was fl-2)
      A counterbalance forklift in a warehouse. The big lesson: REAR-WHEEL STEERING (the back swings out the
      opposite way to a car, it turns very tight, watch the tail). 8 lessons, easy to hard. Mistakes cost 1 point
@@ -219,6 +219,14 @@
     #aids { top: 40px !important; left: 8px; right: auto; width: 190px; } #keyGuide { max-height: calc(100vh - 226px); } #dash .r[style] { display: none; } #rwShow { display: none; } #rwRow { justify-content: center; }
     #laserRow b { font-size: 10px !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 112px; } #tipBox { top: 70px; } }
   body.vocabOn #aids, body.vocabOn #beLabel { display: none !important; }
+  /* fl4: phone THROTTLE SLIDER on the left edge (assets/phonedrive.js): move the left-side controls over, no GAS pedal */
+  body.pdSlider #wheelWrap { left: 84px; } body.pdSlider #dirLever { left: 246px; }
+  body.pdSlider #gasBtn { display: none; } body.pdSlider #brakeBtn { right: 12px; } body.pdSlider #hyd { right: 104px; }
+  body.pdSlider #tipBox, body.pdSlider #keyGuide { left: 84px; }
+  body.pdSlider #pdTurnBtn, body.pdSlider #pdZero { top: auto; } body.pdSlider #pdTurnBtn { left: 306px; bottom: 12px; } body.pdSlider #pdZero { left: 314px; bottom: 66px; }
+  @media (max-height: 520px) { body.pdSlider #wheelWrap { left: 72px; } body.pdSlider #dirLever { left: 190px; }
+    body.pdSlider #brakeBtn { right: 8px; } body.pdSlider #hyd { right: 82px; } body.pdSlider #beLabel, body.pdSlider #keyGuide { left: 72px; }
+    body.pdSlider #pdTurnBtn { left: 248px; bottom: 6px; } body.pdSlider #pdZero { left: 250px; bottom: 44px; } }
 </style>
 <script type="importmap">
 { "imports": { "three": "../../assets/three/three.module.min.js" } }
@@ -318,6 +326,7 @@
   </div>
   <div class="row"><button id="tiltBtn" title="Phones: tilt the phone left / right to steer">TILT STEERING: OFF</button><button id="vibBtn">VIBRATION</button></div>
   <div id="tiltBox"></div>
+  <div id="pdBox"></div>
   <h4>Game controller (USB or Bluetooth)</h4>
   <div id="padTest">No controller found. Plug one in (or turn on Bluetooth) and press any button.</div>
   <div class="help" style="border-top:0;padding-top:0">Left stick = steer · RT = accelerator · LT = brake · right stick up / down = lift / lower · right stick left / right = tilt back / forward · A = horn · B = direction (forward / reverse) · X = look behind · Y = view · LB / RB = side-shift · press the left stick = look left · press the right stick = look right · D-pad up = seatbelt · D-pad down = park brake · D-pad left = neutral · D-pad right = leave truck · Back = vocab · Start = pause</div>
@@ -383,9 +392,10 @@
 <div id="rotate"><div><h2>Turn your phone sideways</h2><p>The forklift needs the wide view: steering wheel on the left, levers and pedals on the right.</p><p style="font-size:13px;color:#9fb8d8">Not turning? Check that rotation lock is off.</p></div></div>
 
 <script src="/assets/tilt.js?v=1"></script>
+<script src="/assets/phonedrive.js?v=1"></script>
 <script src="/assets/haptics.js?v=1"></script>
-<script>window.RR_BUILD = '20261201-fl3';</script>
-<script type="module" src="sim.js?v=fl3"></script>
+<script>window.RR_BUILD = '20261202-fl4';</script>
+<script type="module" src="sim.js?v=fl4"></script>
 <script src="buildcheck.js?v=1"></script>
 <script src="/assets/tester.js?v=4"></script>
 </body>

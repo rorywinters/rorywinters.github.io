@@ -182,6 +182,14 @@
     #rotate h2 { color: #ffd84a; }
   }
   body #rrNewBuild { top: 46px; bottom: auto; }
+  /* pj2: phone THROTTLE SLIDER on the left edge (assets/phonedrive.js): left controls move over, the right throttle hides */
+  body.pdSlider #wheelWrap { left: 84px; } body.pdSlider #glanceBtn { left: 246px; }
+  body.pdSlider #thrBtn { display: none; } body.pdSlider #brakeBtn { right: 12px; } body.pdSlider #hyd { right: 104px; }
+  body.pdSlider #tipBox, body.pdSlider #keyGuide { left: 84px; }
+  body.pdSlider #pdTurnBtn, body.pdSlider #pdZero { top: auto; } body.pdSlider #pdTurnBtn { left: 340px; bottom: 12px; } body.pdSlider #pdZero { left: 348px; bottom: 66px; }
+  @media (max-height: 520px) { body.pdSlider #wheelWrap { left: 72px; } body.pdSlider #glanceBtn { left: 190px; }
+    body.pdSlider #brakeBtn { right: 8px; } body.pdSlider #hyd { right: 82px; } body.pdSlider #keyGuide { left: 72px; }
+    body.pdSlider #pdTurnBtn { left: 280px; bottom: 6px; } body.pdSlider #pdZero { left: 282px; bottom: 44px; } }
 </style>
 <script type="importmap">
 { "imports": { "three": "../../assets/three/three.module.min.js" } }
@@ -255,6 +263,7 @@
   <div class="row" id="stanceRow"><button id="stL">LEFT: face the left side</button><button id="stR">RIGHT: face the right side</button></div>
   <div class="row"><button id="tiltBtn" title="Phones: tilt the phone left / right to steer">TILT STEERING: OFF</button><button id="vibBtn">VIBRATION</button></div>
   <div id="tiltBox"></div>
+  <div id="pdBox"></div>
   <h4>Game controller (USB or Bluetooth)</h4>
   <div id="padTest">No controller found. Plug one in (or turn on Bluetooth) and press any button.</div>
   <div class="help" style="border-top:0;padding-top:0">Left stick = steer · RT = drive forks first · LT = drive power unit first · B = brake · right stick up / down = raise / lower forks · A = horn · X = glance the other way · Y = view · LB = stance left / right · D-pad right = step off · Back = vocab · Start = pause</div>
@@ -296,9 +305,10 @@
 <div id="rotate"><div><h2>Turn your phone sideways</h2><p>The pallet jack needs the wide view: steering on the left, forks and throttle on the right.</p><p style="font-size:13px;color:#9fb8d8">Not turning? Check that rotation lock is off.</p></div></div>
 
 <script src="/assets/tilt.js?v=1"></script>
+<script src="/assets/phonedrive.js?v=1"></script>
 <script src="/assets/haptics.js?v=1"></script>
-<script>window.RR_BUILD = '20261201-pj1';</script>
-<script type="module" src="sim.js?v=pj1"></script>
+<script>window.RR_BUILD = '20261202-pj2';</script>
+<script type="module" src="sim.js?v=pj2"></script>
 <script src="buildcheck.js?v=1"></script>
 <script src="/assets/tester.js?v=4"></script>
 </body>
