@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="170" viewBox="0 0 200 170" role="img" aria-label="Red, green and blue axis arrows with the letters 3D">
+<g stroke-width="9" stroke-linecap="round">
+<path d="M70 120 L70 42" stroke="#2F6FDB"/><path d="M70 120 L142 150" stroke="#C8102E"/><path d="M70 120 L22 148" stroke="#2E9E4F"/>
+</g>
+<polygon points="70,18 84,44 56,44" fill="#2F6FDB"/>
+<polygon points="164,159 136,160 146,136" fill="#C8102E"/>
+<polygon points="2,159 18,136 30,157" fill="#2E9E4F"/>
+<circle cx="70" cy="120" r="9" fill="#141414"/>
+<text x="104" y="104" font-family="Space Grotesk, sans-serif" font-size="48" font-weight="700" fill="#141414">3D</text>
+</svg>

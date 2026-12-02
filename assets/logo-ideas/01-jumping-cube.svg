@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="170" viewBox="0 0 200 170" role="img" aria-label="A figure jumping above a red cube">
+<path d="M76 80 Q100 66 124 80" fill="none" stroke="#F5B700" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 8"/>
+<polygon points="100,85 132,103 100,121 68,103" fill="#E8414F"/>
+<polygon points="68,103 100,121 100,157 68,139" fill="#C8102E"/>
+<polygon points="100,121 132,103 132,139 100,157" fill="#8E0B20"/>
+<g fill="none" stroke="#141414" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="100" cy="18" r="8" fill="#141414" stroke="none"/>
+<path d="M100 28 L100 50"/><path d="M100 34 L85 23"/><path d="M100 34 L115 23"/>
+<path d="M100 50 L89 58 L95 67"/><path d="M100 50 L112 56 L109 66"/>
+</g>
+</svg>

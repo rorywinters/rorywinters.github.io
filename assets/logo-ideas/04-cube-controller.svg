@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="170" viewBox="0 0 200 170" role="img" aria-label="A black game controller with a small red cube as its direction pad">
+<path d="M58 52 L142 52 C172 52 186 84 182 116 C179 138 160 144 148 128 L134 112 L66 112 L52 128 C40 144 21 138 18 116 C14 84 28 52 58 52 Z" fill="#141414"/>
+<polygon points="62,66 80,76 62,86 44,76" fill="#E8414F"/><polygon points="44,76 62,86 62,106 44,96" fill="#C8102E"/><polygon points="62,86 80,76 80,96 62,106" fill="#8E0B20"/>
+<circle cx="132" cy="76" r="9" fill="#C8102E"/><circle cx="152" cy="92" r="9" fill="#F5B700"/>
+<rect x="88" y="70" width="10" height="5" rx="2.5" fill="#6B6B66"/><rect x="104" y="70" width="10" height="5" rx="2.5" fill="#6B6B66"/>
+</svg>

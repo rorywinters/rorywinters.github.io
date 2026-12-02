@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="170" viewBox="0 0 200 170" role="img" aria-label="A figure leaping along an arrow from a low block to a high block">
+<polygon points="20,128 52,112 84,128 52,144" fill="#E8414F"/><polygon points="20,128 52,144 52,160 20,144" fill="#C8102E"/><polygon points="52,144 84,128 84,144 52,160" fill="#8E0B20"/>
+<polygon points="116,80 148,64 180,80 148,96" fill="#E8414F"/><polygon points="116,80 148,96 148,140 116,124" fill="#C8102E"/><polygon points="148,96 180,80 180,124 148,140" fill="#8E0B20"/>
+<path d="M52 118 Q92 4 146 58" fill="none" stroke="#F5B700" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 9"/>
+<polygon points="156,66 136,62 148,48" fill="#F5B700"/>
+<g fill="none" stroke="#141414" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="96" cy="28" r="7" fill="#141414" stroke="none"/>
+<path d="M98 36 L104 54"/><path d="M99 41 L114 34"/><path d="M99 41 L86 46"/>
+<path d="M104 54 L116 58"/><path d="M104 54 L96 64"/>
+</g>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="170" viewBox="0 0 200 170" role="img" aria-label="Three cubes climbing like stairs with a figure on top and an arrow going up">
+<polygon points="42,118 62,129 42,140 22,129" fill="#E8414F"/><polygon points="22,129 42,140 42,162 22,151" fill="#C8102E"/><polygon points="42,140 62,129 62,151 42,162" fill="#8E0B20"/>
+<polygon points="90,92 110,103 90,114 70,103" fill="#E8414F"/><polygon points="70,103 90,114 90,136 70,125" fill="#C8102E"/><polygon points="90,114 110,103 110,125 90,136" fill="#8E0B20"/>
+<polygon points="138,66 158,77 138,88 118,77" fill="#E8414F"/><polygon points="118,77 138,88 138,110 118,99" fill="#C8102E"/><polygon points="138,88 158,77 158,99 138,110" fill="#8E0B20"/>
+<path d="M30 100 C60 70 100 52 162 26" fill="none" stroke="#F5B700" stroke-width="6" stroke-linecap="round"/>
+<polygon points="178,20 158,16 164,36" fill="#F5B700"/>
+<g fill="none" stroke="#141414" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="138" cy="34" r="6" fill="#141414" stroke="none"/>
+<path d="M138 41 L138 58"/><path d="M138 46 L128 40"/><path d="M138 46 L148 40"/><path d="M138 58 L132 70"/><path d="M138 58 L144 70"/>
+</g>
+</svg>

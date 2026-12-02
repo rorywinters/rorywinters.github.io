@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="170" viewBox="0 0 200 170" role="img" aria-label="Flat pixel squares, an arrow, then a 3D cube">
+<g fill="#C8102E">
+<rect x="14" y="110" width="16" height="16"/><rect x="32" y="110" width="16" height="16"/><rect x="50" y="110" width="16" height="16"/>
+<rect x="32" y="92" width="16" height="16"/><rect x="50" y="92" width="16" height="16"/><rect x="50" y="74" width="16" height="16"/>
+</g>
+<path d="M78 100 L106 100" stroke="#F5B700" stroke-width="8" stroke-linecap="round"/>
+<polygon points="118,100 102,88 102,112" fill="#F5B700"/>
+<polygon points="156,56 188,74 156,92 124,74" fill="#E8414F"/><polygon points="124,74 156,92 156,128 124,110" fill="#C8102E"/><polygon points="156,92 188,74 188,110 156,128" fill="#8E0B20"/>
+</svg>

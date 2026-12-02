@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="170" viewBox="0 0 200 170" role="img" aria-label="A red cube with a white play button on its side">
+<polygon points="100,22 148,50 100,78 52,50" fill="#E8414F"/>
+<polygon points="52,50 100,78 100,140 52,112" fill="#C8102E"/>
+<polygon points="100,78 148,50 148,112 100,140" fill="#8E0B20"/>
+<polygon points="66,76 66,110 92,107" fill="#FFFFFF"/>
+<path d="M156 46 L174 36 M158 66 L180 62" stroke="#F5B700" stroke-width="5" stroke-linecap="round"/>
+</svg>

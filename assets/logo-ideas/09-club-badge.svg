@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="170" viewBox="0 0 200 170" role="img" aria-label="A round red badge reading 3D Game Design around a cube and a jumping figure">
+<defs><path id="badge-ring" d="M100 85 m-60 0 a60 60 0 1 1 120 0 a60 60 0 1 1 -120 0"/></defs>
+<circle cx="100" cy="85" r="80" fill="#C8102E"/>
+<circle cx="100" cy="85" r="48" fill="#FFFFFF"/>
+<text font-family="Space Grotesk, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF" letter-spacing="2"><textPath href="#badge-ring">3D GAME DESIGN ★ 3D GAME DESIGN ★</textPath></text>
+<polygon points="100,86 122,98 100,110 78,98" fill="#E8414F"/><polygon points="78,98 100,110 100,128 78,116" fill="#C8102E"/><polygon points="100,110 122,98 122,116 100,128" fill="#8E0B20"/>
+<g fill="none" stroke="#141414" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="100" cy="50" r="6" fill="#141414" stroke="none"/>
+<path d="M100 57 L100 72"/><path d="M100 61 L90 54"/><path d="M100 61 L110 54"/><path d="M100 72 L93 79"/><path d="M100 72 L107 79"/>
+</g>
+</svg>

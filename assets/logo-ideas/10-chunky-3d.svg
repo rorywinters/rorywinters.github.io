@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="170" viewBox="0 0 200 170" role="img" aria-label="Thick 3D letters spelling 3D with a figure jumping off the D">
+<g font-family="Space Grotesk, sans-serif" font-size="96" font-weight="700">
+<text x="30" y="138" fill="#141414">3D</text>
+<text x="25" y="133" fill="#8E0B20">3D</text>
+<text x="20" y="128" fill="#C8102E">3D</text>
+</g>
+<path d="M150 44 Q170 20 184 34" fill="none" stroke="#F5B700" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 8"/>
+<g fill="none" stroke="#141414" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="148" cy="12" r="6" fill="#141414" stroke="none"/>
+<path d="M146 19 L142 34"/><path d="M145 24 L156 18"/><path d="M145 24 L134 22"/><path d="M142 34 L150 42"/><path d="M142 34 L134 40"/>
+</g>
+</svg>

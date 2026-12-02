@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="620" viewBox="0 0 640 640" role="img" aria-label="Story circle: a grey cube wakes up, grows legs and walks, then jumps and plays, around the words 3D Game Design">
+<defs>
+<path id="ringA" d="M320 320 m-281 0 a281 281 0 1 1 562 0 a281 281 0 1 1 -562 0"/>
+<marker id="headA" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#F5B700"/></marker>
+</defs>
+<circle cx="320" cy="320" r="304" fill="#C8102E"/>
+<circle cx="320" cy="320" r="258" fill="#FFFFFF"/>
+<text font-family="Space Grotesk, sans-serif" font-size="25" font-weight="700" fill="#FFFFFF" letter-spacing="4"><textPath href="#ringA" startOffset="0">BUILD IT ★ BRING IT TO LIFE ★ PLAY IT ★ BUILD IT ★ BRING IT TO LIFE ★ PLAY IT ★</textPath></text>
+<g fill="none" stroke="#F5B700" stroke-width="7" stroke-linecap="round" marker-end="url(#headA)">
+<path d="M415 156 A190 190 0 0 1 482 222"/>
+<path d="M484 415 A190 190 0 0 1 418 482"/>
+<path d="M225 484 A190 190 0 0 1 158 418"/>
+<path d="M156 225 A190 190 0 0 1 222 158"/>
+</g>
+
+<g transform="translate(320 122) scale(1.5)">
+<polygon points="0,-30 26,-15 0,0 -26,-15" fill="#DADAD5"/><polygon points="-26,-15 0,0 0,30 -26,15" fill="#B5B5AF"/><polygon points="0,0 26,-15 26,15 0,30" fill="#8F8F89"/>
+</g>
+<text x="320" y="196" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="17" font-weight="700" fill="#141414">1 · Just a cube</text>
+
+<g transform="translate(518 300) scale(1.5)">
+<polygon points="0,-30 26,-15 0,0 -26,-15" fill="#E8414F"/><polygon points="-26,-15 0,0 0,30 -26,15" fill="#C8102E"/><polygon points="0,0 26,-15 26,15 0,30" fill="#8E0B20"/>
+<ellipse cx="-17" cy="0" rx="5" ry="6" fill="#FFFFFF"/><ellipse cx="-7" cy="6" rx="5" ry="6" fill="#FFFFFF"/>
+<circle cx="-16" cy="1" r="2.5" fill="#141414"/><circle cx="-6" cy="7" r="2.5" fill="#141414"/>
+<path d="M18 -42 L20 -34 M30 -36 L25 -30 M8 -38 L12 -32" stroke="#F5B700" stroke-width="3" stroke-linecap="round"/>
+</g>
+<text x="518" y="372" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="17" font-weight="700" fill="#141414">2 · It wakes up</text>
+
+<g transform="translate(320 488) scale(1.5)">
+<g stroke="#141414" stroke-width="4" stroke-linecap="round" fill="none">
+<path d="M-10 25 L-16 42 L-22 42"/><path d="M10 25 L14 42 L20 42"/>
+<path d="M-24 6 L-36 16"/><path d="M24 0 L36 -10"/>
+</g>
+<polygon points="0,-30 26,-15 0,0 -26,-15" fill="#E8414F"/><polygon points="-26,-15 0,0 0,30 -26,15" fill="#C8102E"/><polygon points="0,0 26,-15 26,15 0,30" fill="#8E0B20"/>
+<ellipse cx="-17" cy="0" rx="5" ry="6" fill="#FFFFFF"/><ellipse cx="-7" cy="6" rx="5" ry="6" fill="#FFFFFF"/>
+<circle cx="-18" cy="1" r="2.5" fill="#141414"/><circle cx="-8" cy="7" r="2.5" fill="#141414"/>
+<path d="M-20 14 Q-14 20 -7 18" stroke="#FFFFFF" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+</g>
+<text x="320" y="570" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="17" font-weight="700" fill="#141414">3 · It walks</text>
+
+<g transform="translate(122 292) scale(1.5)">
+<path d="M-18 52 Q0 44 18 52" stroke="#F5B700" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="2 6"/>
+<g stroke="#141414" stroke-width="4" stroke-linecap="round" fill="none">
+<path d="M-10 25 L-18 34 L-12 40"/><path d="M10 25 L18 34 L12 40"/>
+<path d="M-24 2 L-34 -16"/><path d="M24 -4 L32 -22"/>
+</g>
+<polygon points="0,-30 26,-15 0,0 -26,-15" fill="#E8414F"/><polygon points="-26,-15 0,0 0,30 -26,15" fill="#C8102E"/><polygon points="0,0 26,-15 26,15 0,30" fill="#8E0B20"/>
+<ellipse cx="-17" cy="0" rx="5" ry="6" fill="#FFFFFF"/><ellipse cx="-7" cy="6" rx="5" ry="6" fill="#FFFFFF"/>
+<circle cx="-17" cy="-1" r="2.5" fill="#141414"/><circle cx="-7" cy="5" r="2.5" fill="#141414"/>
+<path d="M-21 12 Q-13 24 -4 16" stroke="#FFFFFF" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<circle cx="40" cy="-38" r="9" fill="#F5B700"/><path d="M33 -42 Q40 -36 47 -42" stroke="#141414" stroke-width="1.5" fill="none"/>
+</g>
+<text x="122" y="372" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="17" font-weight="700" fill="#141414">4 · It plays!</text>
+
+<text x="320" y="310" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="46" font-weight="700" fill="#141414">3D GAME</text>
+<text x="320" y="356" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="46" font-weight="700" fill="#C8102E">DESIGN</text>
+</svg>
