@@ -44,12 +44,12 @@ Full lesson | Round Windows with Built-in Loop Tools
 
 | Blender 5.2 (the old way) | Blender 5.3 (the new way) |
 | --- | --- |
-| **Edit → Preferences → Get Extensions** | Nothing to install |
-| Search `LoopTools` and click **Install** | Select the loop in Edit Mode |
-| Close Preferences | **Edit → Menu Search** → `circle` → **To Circle** |
+| Download and install the Loop Tools add-on | Nothing to install |
+| Switch the add-on on | Select the loop in Edit Mode |
+| Close the settings | **Edit → Menu Search** → `circle` → **To Circle** |
 | Select the loop, right-click → **LoopTools → Circle** | Done: the loop is round |
 
-1. Read the left column. That was the 5.2 workflow: 4 steps.
+1. Read the left column only; don't do it. Our lessons never use add-ons. That was the 5.2 workflow: 4 steps.
 2. Read the right column. That's 5.3: 4 steps.
 
 - [ ] You can say how many steps each version takes

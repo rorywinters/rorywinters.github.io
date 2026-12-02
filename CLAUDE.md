@@ -21,3 +21,4 @@ Rory's lessons are now split into TWO sites / phone apps. Both are GitHub Pages 
 
 8. In every tutorial, give the menu path (or on-screen button) as the main step, then the keys as an optional tip labelled **Shortcut**, e.g. `**Shortcut: R X 90**`. Never use the label "Hot shots".
 9. Every lesson ends with **⌂ Home** and **Next Lesson →** buttons (`assets/lesson-end.js`). lesson.md pages get them automatically; a new hand-built HTML lesson must add `<script src="/assets/lesson-end.js?v=20261201d" defer></script>` before `</body>`. Next Lesson follows the program's numbering in `lessons.json`, so keep that list right.
+10. **No add-ons** (Rory, Dec 1, 2026): lessons never ask students to install or switch on an add-on or extension. Use only what is built into the program.
