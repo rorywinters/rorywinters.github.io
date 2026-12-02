@@ -4,7 +4,7 @@ Rory's lessons are now split into TWO sites / phone apps. Both are GitHub Pages 
 
 | App | Address | Repo | Home page shows |
 |---|---|---|---|
-| **3D Game Design** (no "Sisler" in titles) (students) | https://rorywinters.github.io | `rorywinters/rorywinters.github.io` (this repo) | ONLY Scratch, Blender, Construct 3, Piskel, Unreal Engine, Unity, Godot (Godot and Scratch added Dec 1, 2026 with Rory's OK; Scratch card goes first) |
+| **3D Game Design** (no "Sisler" in titles) (students) | https://rorywinters.github.io | `rorywinters/rorywinters.github.io` (this repo) | ONLY Scratch, Blender, Construct 3, Piskel, Unreal Engine, Unity, Godot (Godot and Scratch added Dec 1, 2026 with Rory's OK; home page in three rows: Scratch, Construct 3, Piskel / Blender alone / Unreal Engine, Unity, Godot — no "Grade 9" label) |
 | **Winters Innovative Solutions (WIS)** (Rory / company) | https://winters-innovative-solutions.github.io | `winters-innovative-solutions/winters-innovative-solutions.github.io` | Every section, plus a card to the Sisler page |
 
 ## Rules
