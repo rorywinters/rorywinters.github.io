@@ -4,13 +4,13 @@ Rory's lessons are now split into TWO sites / phone apps. Both are GitHub Pages 
 
 | App | Address | Repo | Home page shows |
 |---|---|---|---|
-| **3D Game Design** (no "Sisler" in titles) (students) | https://rorywinters.github.io | `rorywinters/rorywinters.github.io` (this repo) | ONLY Scratch, Blender, Construct 3, Piskel, Unreal Engine, Unity, Godot (Godot and Scratch added Dec 1, 2026 with Rory's OK; home page in three rows: Scratch, Construct 3, Piskel / Blender alone / Unreal Engine, Unity, Godot — no "Grade 9" label) |
+| **3D Game Design** (no "Sisler" in titles) (students) | https://rorywinters.github.io | `rorywinters/rorywinters.github.io` (this repo) | ONLY Scratch, Blender (card label "Blender 5.2", folder blender/), Blender 5.3 (folder blender5.3/), Construct 3, Piskel, Unreal Engine, Unity, Godot (Godot and Scratch added Dec 1, 2026 with Rory's OK; home page in three rows: Scratch, Construct 3, Piskel / Blender 5.2 and Blender 5.3 / Unreal Engine, Unity, Godot — no "Grade 9" label) |
 | **Winters Innovative Solutions (WIS)** (Rory / company) | https://winters-innovative-solutions.github.io | `winters-innovative-solutions/winters-innovative-solutions.github.io` | Every section, plus a card to the Sisler page |
 
 ## Rules
 
 1. **All section folders, lessons, simulators and tools still live in THIS repo** (blender/, construct3/, piskel/, unreal/, unity/, godot/, robotics/, fusion/, nomad/, driving/, flight/, measurement/, math/, math-dav/, pong/ …). Keep pushing lesson and simulator work here, at the same paths. Old links and QR codes Rory has handed out must keep working — never move or rename a published path.
-2. **Do NOT add cards to this repo's home page (`/index.html`)** for anything except the seven Sisler programs above. New sections, simulators and tools (Robotics, Fusion, Nomad, Operating Vehicles, Flight, Measurement, Math, and anything new) get their home-page card on the **WIS repo's `index.html`** instead, with an absolute link back here, e.g. `href="https://rorywinters.github.io/measurement/"`.
+2. **Do NOT add cards to this repo's home page (`/index.html`)** for anything except the eight Sisler programs above. New sections, simulators and tools (Robotics, Fusion, Nomad, Operating Vehicles, Flight, Measurement, Math, and anything new) get their home-page card on the **WIS repo's `index.html`** instead, with an absolute link back here, e.g. `href="https://rorywinters.github.io/measurement/"`.
 3. **One-way link:** the WIS page links to the Sisler page; nothing on this site may link to the WIS site.
 4. Each app has its own install button and QR code. Sisler: `/site.webmanifest`, icon `assets/icons/icon-3d-*` (red 3D GAME cube), QR `assets/qr-site.png`. WIS: its own repo's manifest, WIS logo, its own QR.
 5. `rorywinters.github.io/wis/` only forwards to the WIS site. Don't put content there.

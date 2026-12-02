@@ -1,5 +1,12 @@
 [
   {
+    "id": "blender53-10-lessons-dec1",
+    "date": "Dec 1",
+    "title": "New Blender 5.3 section: 10 lessons on what's new",
+    "url": "/blender5.3/",
+    "note": "Old Blender card renamed Blender 5.2 (same address). Blender 5.3 card sits beside it. Written from the 5.3 release notes without screenshots, so menu names need checking in 5.3 (see the yes/no list in chat). Needs Blender 5.3 on the lab laptops."
+  },
+  {
     "id": "scratch-10-lessons-dec1",
     "date": "Dec 1",
     "title": "New Scratch section: 10 lessons + outside Scratch Team videos",

@@ -1,0 +1,117 @@
+---
+title: The New Quad Sphere
+program: Blender 5.3
+blurb: Add Blender 5.3's new Quad Sphere and compare it with the UV Sphere. See why all-square faces smooth into a rounder ball with no pinched poles. About 10 minutes.
+---
+Blender 5.3 adds a **Quad Sphere**: a ball made only of four-sided faces. You put one beside a UV Sphere, look at their wireframes, and smooth both to see why modellers wanted it. These steps are for Blender 5.3.
+
+- **Learning objective:** We are learning to choose the right sphere by looking at its faces.
+- **Prior knowledge:** [Sidebar Search and Outliner Sorting](../s01-sidebar-search-outliner/) (Blender 5.3 open, the Sidebar)
+- **File you need:** none. Start a new General file.
+- **Time:** about 10 minutes
+
+### Success criteria
+
+- I can add a Quad Sphere and change its settings.
+- I can compare its wireframe with a UV Sphere.
+- I can smooth both and explain which keeps the rounder shape.
+
+### Key vocabulary
+
+| Word | Meaning |
+| --- | --- |
+| **Quad** | A face with four sides. Quads smooth and bend cleanly. |
+| **Pole** | A point where many edges meet, like the top of a UV Sphere. Poles can pinch when smoothed. |
+| **Wireframe** | Showing only the edges of a model, so you can see its faces. |
+| **Subdivision Surface** | A modifier that splits every face to make the model smoother. |
+
+**The Blender 5.3 series:** [0 Sidebar search and Outliner sorting](../s01-sidebar-search-outliner/) · 1 Quad Sphere (this lesson) · [2 Edit Mode sizes and snapping](../s03-edit-dimensions-snap-origin/) · [3 Loop Tools round window](../s04-round-window-looptools/) · [4 Bloom and Vignette](../s05-bloom-vignette-effects/) · [5 Film look and effect order](../s06-film-look-effect-order/) · [6 Ripple editing](../s07-ripple-editing/) · [7 Fisheye and 360°](../s08-eevee-fisheye-360/) · [8 Glass dispersion rainbow](../s09-glass-dispersion-rainbow/) · [9 Toon shading with light nodes](../s10-toon-shading-light-nodes/)
+
+| Colour | Meaning |
+| --- | --- |
+| Green | Safe to change. No real effect on speed. |
+| Amber | Raises the load a little. Fine at the values given. |
+| Red | Use with caution. Big effect on speed or memory. |
+
+**Subdivision Surface Levels** (Part 3) is amber: 2 is fine, 4 or more slows the laptop.
+
+### Where things are
+
+| Thing | Where on the screen |
+| --- | --- |
+| **Add** menu | 3D Viewport header, top-left |
+| **Adjust Last Operation** panel | Bottom-left of the 3D Viewport, right after you add something. Click its title to open it. |
+| **Overlays** popover | 3D Viewport header, top-right, the ▾ beside the two-circles button |
+| **Modifier Properties** | Properties editor, the blue wrench icon |
+
+```brief
+Part 1 · Add the spheres
+1A · Clean up | File → New → General · delete the Cube
+1B · Quad Sphere | Add → Mesh → Quad Sphere | X −1.5
+1C · UV Sphere | Add → Mesh → UV Sphere | X 1.5
+Part 2 · Look at the faces
+2 · Wireframe | Overlays ▾ → Wireframe on | squares vs. triangle fans at the poles
+Part 3 · Smooth both
+3 · Smooth | Object → Shade Smooth · Add Modifier → Generate → Subdivision Surface · Levels 2 (amber) | compare the tops
+Extra · Finished early? (optional)
+Settings | Adjust Last Operation · Subdivisions 2 vs 5
+```
+
+## Part 1 · Add the spheres
+
+### 1A · Start clean
+
+1. Choose **File → New → General**. A new scene with a cube opens.
+2. Click the cube and choose **Object → Delete**. The cube disappears.
+
+### 1B · Add a Quad Sphere
+
+| Quad Sphere | Value |
+| --- | --- |
+| Location X | `-1.5` m |
+
+1. Choose **Add → Mesh → Quad Sphere**. A sphere appears at the 3D cursor.
+2. Open the **Adjust Last Operation** panel (bottom-left). Look at its settings: the number of subdivisions and the method. Leave them as they are.
+3. In the Sidebar **Item** tab, type `-1.5` in **Location X**. The sphere moves left.
+
+### 1C · Add a UV Sphere beside it
+
+1. Choose **Add → Mesh → UV Sphere**. Type `1.5` in **Location X**. It moves right.
+
+- [ ] A Quad Sphere on the left and a UV Sphere on the right
+
+## Part 2 · Look at the faces
+
+1. Open the **Overlays** popover and tick **Wireframe**. Edges show on both spheres.
+2. Look at the top of each. The UV Sphere's edges all squeeze into one point, with thin triangles around it. The Quad Sphere has squares everywhere, like a cube that was puffed up.
+
+The Quad Sphere is a cube pushed out into a ball, so it has no pinch point on top.
+
+- [ ] You can see thin triangles at the top of the UV Sphere and squares on the Quad Sphere
+
+## Part 3 · Smooth both
+
+| Subdivision Surface | Value |
+| --- | --- |
+| Levels Viewport | `2` (amber) |
+
+1. Click the Quad Sphere, then Shift-click the UV Sphere so both are selected. Choose **Object → Shade Smooth**. Both look smoother.
+2. Click the Quad Sphere alone. Open **Modifier Properties**, click **Add Modifier → Generate → Subdivision Surface** and set **Levels Viewport** to `2`.
+3. Do the same on the UV Sphere.
+4. Untick **Wireframe** in Overlays and look closely at the top of each ball. The UV Sphere can show a faint star or ripple at the pole; the Quad Sphere stays evenly round.
+
+- [ ] Both spheres are smooth with a Subdivision Surface modifier at level 2
+- [ ] The Quad Sphere's top looks even, with no star at the pole
+
+## Extra · Finished early?
+
+Optional. Add another Quad Sphere and, in **Adjust Last Operation**, try a low and a high subdivision number. Count how the squares change.
+
+## Troubleshooting
+
+| Problem | Fix |
+| --- | --- |
+| No Quad Sphere in Add → Mesh | Check you are in Blender 5.3 (Help → Splash Screen). |
+| Adjust Last Operation disappeared | It only stays until you do something else. Undo and add the sphere again. |
+| The modifier went on the wrong sphere | Click the right sphere first; the modifier goes on the active (lighter outlined) one. |
+| The laptop slows down | Levels is too high. Keep it at 2. |

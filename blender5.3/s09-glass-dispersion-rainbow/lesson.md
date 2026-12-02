@@ -1,0 +1,163 @@
+---
+title: A Rainbow Prism with Glass Dispersion
+program: Blender 5.3
+blurb: Cycles in Blender 5.3 can split light into colours. Make a glass prism, shine a narrow spotlight through it, and catch the rainbow on a wall. About 15 minutes.
+---
+Real glass bends each colour of light a different amount, so a prism splits white light into a rainbow. That is **dispersion**, and Cycles in Blender 5.3 can now do it for real. You build a glass prism, aim a narrow spotlight through it in a dark room, and catch the rainbow on a white wall. These steps are for Blender 5.3.
+
+- **Learning objective:** We are learning to make glass split light into colours with dispersion in Cycles.
+- **Prior knowledge:** [Fisheye and 360° Shots](../s08-eevee-fisheye-360/) (Blender 5.3, cameras and renders)
+- **File you need:** none. Start a new General file.
+- **Time:** about 15 minutes
+
+### Success criteria
+
+- I can model a triangular prism and give it a clear glass material.
+- I can light a dark scene with one narrow spotlight through the prism.
+- I can turn on dispersion and render a rainbow in Cycles.
+
+### Key vocabulary
+
+| Word | Meaning |
+| --- | --- |
+| **Refraction** | Light bending as it goes into or out of glass or water. |
+| **IOR** | Index of refraction: how strongly a material bends light. Glass is about 1.5. |
+| **Dispersion** | Each colour bending a different amount, which splits white light into a rainbow. |
+| **Abbe number** | A glass's dispersion number. A lower number spreads the colours more. |
+| **Cycles** | Blender's slower, more realistic render engine that traces light rays. |
+
+**The Blender 5.3 series:** [0 Sidebar search and Outliner sorting](../s01-sidebar-search-outliner/) · [1 Quad Sphere](../s02-quad-sphere/) · [2 Edit Mode sizes and snapping](../s03-edit-dimensions-snap-origin/) · [3 Loop Tools round window](../s04-round-window-looptools/) · [4 Bloom and Vignette](../s05-bloom-vignette-effects/) · [5 Film look and effect order](../s06-film-look-effect-order/) · [6 Ripple editing](../s07-ripple-editing/) · [7 Fisheye and 360°](../s08-eevee-fisheye-360/) · 8 Glass dispersion rainbow (this lesson) · [9 Toon shading with light nodes](../s10-toon-shading-light-nodes/)
+
+| Colour | Meaning |
+| --- | --- |
+| Green | Safe to change. No real effect on speed. |
+| Amber | Raises the load a little. Fine at the values given. |
+| Red | Use with caution. Big effect on speed or memory. |
+
+**Render Samples** (Part 3) is amber: `256` is fine; 1000+ takes a long time. **Transmission Dispersion Scale** is green.
+
+### Where things are
+
+| Thing | Where on the screen |
+| --- | --- |
+| **Render Properties** ![Render Properties icon: a camera back](../../assets/blender/icon-render-properties.png) | Properties editor, near the top |
+| **World Properties** | Properties editor, the red globe icon |
+| **Material Properties** | Properties editor, the red ball icon |
+| **Object Data Properties** for a light | Properties editor, the green light bulb, with the light selected |
+
+```brief
+Part 1 · Room and prism
+1A · Room | File → New → General · delete Cube · Plane Scale 6 (floor) · Plane: Z 3 · Y 4 · Rotation X 90 (wall)
+1B · Prism | Add → Mesh → Cylinder · Vertices 3 · Radius 0.5 · Depth 1.2 · Z 0.6
+1C · Glass | Material · Transmission Weight 1 · Roughness 0 · IOR 1.5
+Part 2 · Dark room, one beam
+2A · Dark | World Color #000000 · delete the Light
+2B · Spot | Add → Light → Spot · X −3 · Z 0.6 · aim at prism · Power 2000 W · Spot Size 4° · Radius 0
+Part 3 · Rainbow
+3A · Cycles | Render Engine Cycles · Samples 256 (amber)
+3B · Disperse | Prism material · Transmission Dispersion Scale 1 · Abbe Number 20 | F12 · save rainbow.png
+Extra · Finished early? (optional)
+Abbe | Abbe 10 vs 40 · DLSS denoiser in the viewport on NVIDIA laptops
+```
+
+## Part 1 · Room and prism
+
+### 1A · A floor and a wall
+
+| Object | Settings |
+| --- | --- |
+| Floor (Plane) | Scale `6`, `6`, `6` |
+| Wall (Plane) | Location X `0`, Y `4`, Z `3` · Rotation X `90`° · Scale `6` |
+
+1. Choose **File → New → General**. Delete the cube with **Object → Delete**.
+2. Choose **Add → Mesh → Plane** and type the floor values in the Sidebar Item tab.
+3. Add a second plane and type the wall values. It stands up behind the floor.
+
+### 1B · A triangular prism
+
+| Add Cylinder (Adjust Last Operation) | Value |
+| --- | --- |
+| Vertices | `3` |
+| Radius | `0.5` m |
+| Depth | `1.2` m |
+| Location Z | `0.6` m |
+
+1. Choose **Add → Mesh → Cylinder** and type the values in **Adjust Last Operation**. With only 3 sides, the cylinder becomes a triangular prism standing on the floor.
+
+### 1C · Clear glass
+
+| Material Properties → Principled BSDF | Value |
+| --- | --- |
+| Base Color | **#FFFFFF** |
+| Roughness | `0` |
+| IOR | `1.5` |
+| Transmission → Weight | `1` |
+
+1. With the prism selected, open **Material Properties** and click **New**.
+2. Set the values from the table. **Weight** is inside the **Transmission** section; click its arrow to open it.
+
+- [ ] A triangular prism stands on a floor in front of a wall, with a glass material
+
+## Part 2 · Dark room, one beam
+
+### 2A · Make it dark
+
+1. Open **World Properties** and set **Color** to **#000000** (black).
+2. Click the **Light** in the Outliner and choose **Object → Delete**. The room has no light now.
+
+### 2B · One narrow spotlight
+
+| Spot light | Value |
+| --- | --- |
+| Location | X `-3`, Y `-1`, Z `0.6` |
+| Power | `2000` W |
+| Spot Size | `4`° |
+| Radius | `0` m (a sharp beam) |
+
+1. Choose **Add → Light → Spot**. Type the location from the table.
+2. Rotate it so it points at the prism: in the Item tab, set **Rotation** to X `90`°, Y `0`°, Z `-70`°, then adjust Z until the beam hits the prism in Rendered view.
+3. In the light's **Object Data Properties**, set **Power**, **Spot Size** and **Radius** from the table.
+
+- [ ] In Rendered view, a thin beam of light hits the prism in a dark room
+
+## Part 3 · Rainbow
+
+### 3A · Switch to Cycles
+
+| Render Properties | Value |
+| --- | --- |
+| Render Engine | Cycles |
+| Device | GPU Compute |
+| Render → Samples | `256` (amber) |
+
+1. Open **Render Properties** and set the values from the table. The lab laptops have NVIDIA graphics, so pick **GPU Compute**.
+
+### 3B · Turn on dispersion
+
+| Principled BSDF → Transmission | Value |
+| --- | --- |
+| Dispersion Scale | `1` |
+| Dispersion Abbe Number | `20` |
+
+1. Click the prism. In its material's **Transmission** section, set **Dispersion Scale** to `1` and the **Abbe Number** to `20`. These are new in 5.3.
+2. Choose **Render → Render Image**. (Shortcut: F12) Where the beam leaves the prism and hits the wall or floor, it splits into a rainbow band.
+3. Save it as `rainbow.png` with **Image → Save As**.
+
+Set Dispersion Scale back to `0` and render again to compare: the light stays white.
+
+- [ ] The render shows a rainbow where the beam leaves the prism
+- [ ] **rainbow.png** is saved
+
+## Extra · Finished early?
+
+Optional. Try **Abbe Number** `10` and `40` and compare how wide the rainbow spreads. On an NVIDIA laptop, also look in **Render Properties → Sampling → Viewport → Denoise** for the new **DLSS** denoiser, and compare how fast the Rendered viewport cleans up.
+
+## Troubleshooting
+
+| Problem | Fix |
+| --- | --- |
+| The prism is black | Transmission Weight must be 1, and the render engine must be Cycles. |
+| No rainbow, just white light | Dispersion Scale is 0, or the beam misses the prism. Check in Rendered view. |
+| The whole scene is grey and lit | The World colour isn't black, or the default Light is still there. |
+| The beam is blurry | Set the spot's Radius to 0. |
+| Rendering is very slow | Use GPU Compute and keep Samples at 256. |
