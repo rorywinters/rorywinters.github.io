@@ -1,1 +1,1 @@
-{"build": "mx-20261202-6", "note": "Motocross mx-6: turn-to-steer lean swapped back the right way (Settings > TURN TO STEER DIRECTION to change it). Slider on the right edge, tilt forward = faster."}
+{"build": "mx-20261202-7", "note": "Motocross mx-7: about 3x more responsive. Lean and steering react 3x faster, and on the phone turn-to-steer and tilt-forward throttle are 3x more sensitive."}

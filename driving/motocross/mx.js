@@ -45,13 +45,15 @@ const testMode = () => SET.mode === 'test';
 //  TUNING (change the numbers here). Dirt bikes are lighter and quicker to lean than road bikes.
 // ==========================================================
 export const TUNE = {
-  STEER_W: 4.2, STEER_W_BACK: 4.8, STEER_RATE: 2.2,   // how fast A / D (and the pad / tilt / stick) build up and let go
-  MAX_BAR: 30, BAR_RATE: 90, LOW_SPEED_G: 0.5,        // handlebars at walking speed
+  // mx-7 (Rory, Dec 2 2026): about 3x more responsive (was STEER_W 4.2, BACK 4.8, RATE 2.2, BAR_RATE 90, LEAN_RATE 50, LEAN_TAU 0.14, YAW_TAU 0.12)
+  STEER_W: 12.6, STEER_W_BACK: 14.4, STEER_RATE: 6.6, // how fast A / D (and the pad / tilt / stick) build up and let go
+  MAX_BAR: 30, BAR_RATE: 270, LOW_SPEED_G: 0.5,        // handlebars at walking speed
   LEAN_LEARNER: 35, LEAN_RIDER: 46,                   // degrees at full input (Learner stays just inside the grip of hard dirt)
-  LEAN_RATE: 50, LEAN_TAU: 0.14,                      // degrees per second, seconds
+  LEAN_RATE: 150, LEAN_TAU: 0.047,                     // degrees per second, seconds
   COUNTER_MAX: 4,                                     // degrees: the counter-steer flick of the bars
   BLEND_LOW: 6, BLEND_HIGH: 18,                       // km/h: handlebars below, lean above
-  YAW_TAU: 0.12,
+  YAW_TAU: 0.04,
+  PHONE_TURN_GAIN: 3, PHONE_GAS_GAIN: 3.6,           // mx-7: phone turn-to-steer and tilt-forward throttle (were 1 and 1.2)
   POW: 5.6, VMAX: 21,                                 // m/s^2 at full throttle (low speed), top speed m/s (about 75 km/h)
   ROLL: 0.35, DRAG: 0.0035, ENGINE_BRAKE: 0.7,
   FRONT: 6.2, REAR: 3.0,                              // m/s^2 with each brake fully on
@@ -127,9 +129,9 @@ function readInputs(dt) {
   if (touch.fb) front = 1; if (touch.rb) rear = 1;
   const tl = readTilt();
   const ps = PD && !TILT.ext ? PD.steer() : null;              // mx-3: TURN TO STEER (hold the phone like handlebars), full lock = setting
-  if (tl && !usingPad && !steer) steer = clamp(ps !== null ? ps : tl.steer, -1, 1);
+  if (tl && !usingPad && !steer) steer = clamp((ps !== null ? ps : tl.steer) * TUNE.PHONE_TURN_GAIN, -1, 1);
   if (PD && PD.sliderOn()) gas = Math.max(gas, PD.throttle().v);  // mx-3: THROTTLE SLIDER on the left edge (springs back)
-  if (tl) { if (tl.fwd > 0.05) gas = Math.max(gas, clamp(tl.fwd * 1.2, 0, 1)); else if (tl.fwd < -0.08) { const b = clamp(-tl.fwd * 1.3, 0, 1); front = Math.max(front, b * 0.75); rear = Math.max(rear, b); } }
+  if (tl) { if (tl.fwd > 0.05) gas = Math.max(gas, clamp(tl.fwd * TUNE.PHONE_GAS_GAIN, 0, 1)); else if (tl.fwd < -0.08) { const b = clamp(-tl.fwd * 1.3, 0, 1); front = Math.max(front, b * 0.75); rear = Math.max(rear, b); } }
   if (PAD.active) {
     if (PAD.lean) steer = PAD.lean;
     gas = Math.max(gas, PAD.thr); front = Math.max(front, PAD.front); rear = Math.max(rear, PAD.rear);

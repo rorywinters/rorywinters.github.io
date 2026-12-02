@@ -1,5 +1,12 @@
 [
   {
+    "id": "motocross-mx7-dec2",
+    "date": "Dec 2",
+    "title": "Motocross mx-7: about 3x more responsive (lean and turning)",
+    "url": "/driving/motocross/",
+    "note": "Lesson 2 weave felt sluggish. Lean and steering now react about 3x faster on every control, and on the phone turn-to-steer and tilt-forward throttle are 3x more sensitive. If it's now too twitchy, Settings > TURN TO STEER FULL LOCK at 60 or 90 calms the turning down."
+  },
+  {
     "id": "pallet-jack-pj1-dec1",
     "date": "Dec 1",
     "title": "New: Jack Ready ride-on pallet jack simulator (8 lessons)",
