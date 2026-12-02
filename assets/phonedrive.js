@@ -1,4 +1,4 @@
-// LESSON SITE - PHONE DRIVE CONTROLS - V1  (script #1, Dec 2 2026)
+// LESSON SITE - PHONE DRIVE CONTROLS - V3  (script #1, Dec 2 2026; V3: tilt forward / back flipped, TILT GAS setting)
 // =====================================================================================
 // Rory (Dec 2 2026): "a throttle running up the side of the phone screen", "rotate the phone to turn left and
 // right", and "I really like the 0 button for calibrating the phone position". Used by every vehicle in Driving.
@@ -26,7 +26,11 @@
   'use strict';
   if (window.PhoneDrive) return;
   var KEY = 'lsPhoneDrive';
-  var S = (function () { var s = {}; try { s = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {} return { slider: s.slider !== 'off' ? 'on' : 'off', lock: [30, 45, 60, 90].indexOf(s.lock) >= 0 ? s.lock : 45 }; })();
+  var S = (function () { var s = {}; try { s = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {} return { slider: s.slider !== 'off' ? 'on' : 'off', lock: [30, 45, 60, 90].indexOf(s.lock) >= 0 ? s.lock : 45, fwd: s.fwd === 'std' ? 'std' : 'flip' }; })();
+  // V3 (Rory, Dec 2 2026, dirt bike): "with the phone, intuitively, you lean forward to go faster and pull back to go slower.
+  // I think it's opposite." So forward / back tilt is flipped by default on every vehicle (setting: TILT FORWARD).
+  function applyFwd() { window.__tiltFwdSign = S.fwd === 'flip' ? -1 : 1; }
+  applyFwd();
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
   var DZ = 0.1;                     // slider stop zone (fraction of half the track)
   var st = { v: 0, held: false, raw: 0, inZone: true, built: false, mode: 'twoway', opts: {} };
@@ -180,11 +184,14 @@
   function buildSettings(el) {
     if (!el) return; css();
     var box = document.createElement('div'); box.className = 'pdSet';
-    box.innerHTML = '<button type="button" class="pdSl"></button><button type="button" class="pdLk" title="How far you turn the phone for full steering"></button>';
+    box.innerHTML = '<button type="button" class="pdSl"></button><button type="button" class="pdLk" title="How far you turn the phone for full steering"></button>' +
+      '<button type="button" class="pdFw" title="Which way you tilt the phone (top edge) to speed up, when tilt gas / brake is used"></button>';
     el.appendChild(box);
-    var sl = box.querySelector('.pdSl'), lk = box.querySelector('.pdLk');
+    var sl = box.querySelector('.pdSl'), lk = box.querySelector('.pdLk'), fw = box.querySelector('.pdFw');
+    fw.addEventListener('click', function () { S.fwd = S.fwd === 'flip' ? 'std' : 'flip'; save(); applyFwd(); p(); });
     function p() { sl.textContent = 'THROTTLE SLIDER: ' + (S.slider === 'on' ? 'ON' : 'OFF'); sl.classList.toggle('on', S.slider === 'on');
-      lk.textContent = 'TURN TO STEER, FULL LOCK AT: ' + S.lock + '°'; }
+      lk.textContent = 'TURN TO STEER, FULL LOCK AT: ' + S.lock + '°';
+      fw.textContent = 'TILT GAS: ' + (S.fwd === 'flip' ? 'LEAN FORWARD = FASTER' : 'LEAN BACK = FASTER'); }
     sl.addEventListener('click', function () { S.slider = S.slider === 'on' ? 'off' : 'on'; save(); applySlider(); p(); });
     lk.addEventListener('click', function () { var a = [30, 45, 60, 90]; S.lock = a[(a.indexOf(S.lock) + 1) % a.length]; save(); p(); });
     p();

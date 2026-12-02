@@ -36,7 +36,7 @@ async function boot() {
   ui.adapt();
   for (const s of scripts) if (!s.src && !s.type && !/RR_BUILD/.test(s.textContent)) { const n = document.createElement('script'); n.textContent = s.textContent; document.body.append(n); }
   // build 36: Road Ready's tilt + vibration (build 35): shared modules and the Road Ready glue (SETTINGS > TILT TO DRIVE)
-  await addScript('/assets/tilt.js?v=1'); await addScript('/assets/haptics.js?v=1'); await addScript('/assets/phonedrive.js?v=2');   // build pd: THROTTLE SLIDER + TURN TO STEER + 0
+  await addScript('/assets/tilt.js?v=2'); await addScript('/assets/haptics.js?v=1'); await addScript('/assets/phonedrive.js?v=3');   // build pd: THROTTLE SLIDER + TURN TO STEER + 0
   await addScript(MAIN + (src(/^tiltdrive\.js/) || 'tiltdrive.js?v=1'));
   const phys = await import('./moto/physics.js?v=6');
   await import('./moto/view.js?v=3');

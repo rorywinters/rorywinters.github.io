@@ -1,4 +1,4 @@
-// LESSON SITE - TILT CONTROLS - V1
+// LESSON SITE - TILT CONTROLS - V2 (V2: window.__tiltFwdSign = -1 flips fwd; set by /assets/phonedrive.js)
 // =====================================================================================
 // README for the other simulator teams (Road Ready car, motorcycle, flight sim)
 // -------------------------------------------------------------------------------------
@@ -107,7 +107,7 @@
   }
   function read() {
     var on = state.on && state.got;
-    var st = on ? shape(state.sr) : 0, fw = on ? shape(state.sp) : 0;
+    var st = on ? shape(state.sr) : 0, fw = on ? shape(state.sp) * (window.__tiltFwdSign === -1 ? -1 : 1) : 0;   // V2: phonedrive.js can flip forward / back (Rory, Dec 2 2026)
     return { on: on, steer: st, fwd: fw, roll: st, pitch: fw,              // roll / pitch = the same -1..1 (flight sim names)
       deg: { pitch: state.sp, roll: state.sr }, raw: { pitch: state.rawPitch, roll: state.rawRoll } };
   }
