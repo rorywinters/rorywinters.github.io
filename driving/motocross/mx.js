@@ -698,7 +698,7 @@ function startEngine() {
   P.engine = true; say('Engine running', 1.2); sound('start', 1); haptic('tap');
 }
 function toggleStand() { P.stand = !P.stand; if (!AUTO.on) say(P.stand ? 'STANDING on the foot pegs' : 'SITTING', 0.9); haptic('tap'); }
-// HOLD TO STAND (mx-2, Rory): hold Numpad 8 (or top-row 7, controller X, phone STAND) = stand; let go = sit. E stays a toggle.
+// HOLD TO STAND (mx-2, Rory): hold Numpad 8 (or top-row 7, controller X) = stand; let go = sit. E stays a toggle. Phone STAND is a tap toggle (mx-8).
 const STH = { prev: false };
 function standHeld() { return keys.has('Numpad8') || keys.has('Digit7') || !!PAD.standHeld || !!touch.stand; }
 function standTick() {
@@ -855,7 +855,7 @@ function cmPaint(root, on) { if (!root) return; for (const el of root.querySelec
 // KEY GUIDE rows: [action id, what it does, keyboard, controller part, phone button]
 const ACT = {
   lean: ['Lean', 'A / D', 'ls', 'LEAN pad'], gas: ['Throttle', 'W (Shift+W full)', 'rt', 'THROTTLE'], brake: ['Both brakes', 'S', null, 'both BRAKES'],
-  front: ['Front brake', 'F', 'lt', 'FRONT BRAKE'], rear: ['Rear brake', 'V', 'lb', 'REAR BRAKE'], stand: ['Stand (hold)', 'hold 8 or 7', 'x', 'hold STAND'],
+  front: ['Front brake', 'F', 'lt', 'FRONT BRAKE'], rear: ['Rear brake', 'V', 'lb', 'REAR BRAKE'], stand: ['Stand (hold)', 'hold 8 or 7', 'x', 'tap STAND'],
   start: ['Start engine', 'Enter', 'a', 'START'], kill: ['Kill switch', 'K', 'up', 'KILL'], pickup: ['Pick bike up', 'R', 'down', 'PICK UP'],
   view: ['Camera view', 'C', 'y', 'VIEW'],
 };
@@ -911,7 +911,7 @@ function KT(s) {
   const d = PAD.on ? (PAD.kind === 'standard' ? 'pad' : 'joy') : touch.on ? 'phone' : 'key', N = PADN[padStyle()];
   const tok = d === 'pad' ? { STAND: 'hold ' + N.x, SIT: 'let go of ' + N.x, LEAN: N.ls, GAS: N.rt, FULL: N.rt + ' all the way', BRAKE: N.lt + ' + ' + N.lb, FRONT: N.lt, REAR: N.lb, START: N.a, KILL: N.up }
     : d === 'joy' ? { STAND: 'hold button 2', SIT: 'let go of button 2', LEAN: 'the stick', GAS: 'stick forward', FULL: 'stick all the way forward', BRAKE: 'stick back', FRONT: 'stick back', REAR: 'stick back', START: 'button 1', KILL: 'K' }
-    : d === 'phone' ? { STAND: 'hold STAND', SIT: 'let go of STAND', LEAN: 'the LEAN pad', GAS: 'THROTTLE', FULL: 'THROTTLE to the top', BRAKE: 'both BRAKE buttons', FRONT: 'FRONT BRAKE', REAR: 'REAR BRAKE', START: 'START', KILL: 'KILL' }
+    : d === 'phone' ? { STAND: 'tap STAND', SIT: 'tap STAND again', LEAN: 'the LEAN pad', GAS: 'THROTTLE', FULL: 'THROTTLE to the top', BRAKE: 'both BRAKE buttons', FRONT: 'FRONT BRAKE', REAR: 'REAR BRAKE', START: 'START', KILL: 'KILL' }
     : { STAND: 'hold 8', SIT: 'let go of 8', LEAN: 'A / D', GAS: 'W', FULL: 'Shift + W', BRAKE: 'S', FRONT: 'F', REAR: 'V', START: 'Enter', KILL: 'K' };
   return s.replace(/\{([A-Z]+)\}/g, (m, k) => tok[k] !== undefined ? tok[k] : m);
 }
@@ -977,9 +977,8 @@ function setupTouch() {
   lever.addEventListener('pointerup', upT); lever.addEventListener('pointercancel', upT);
   const hold = (id, k) => { const b = $(id); b.addEventListener('pointerdown', (e) => { try { b.setPointerCapture(e.pointerId); } catch (er) { } touch[k] = true; b.classList.add('held'); startAudio(); }); const up = () => { touch[k] = false; b.classList.remove('held'); }; b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); };
   hold('fbT', 'fb'); hold('rbT', 'rb');
-  { const b = $('standT');                                             // press and hold = stand, let go = sit (mx-2)
-    b.addEventListener('pointerdown', (e) => { try { b.setPointerCapture(e.pointerId); } catch (er) { } touch.stand = true; b.classList.add('held'); startAudio(); kgFlash('stand'); });
-    const up = () => { touch.stand = false; b.classList.remove('held'); }; b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); b.addEventListener('lostpointercapture', up); }
+  { const b = $('standT');                                             // mx-8 (Rory, Dec 2 2026): phone STAND is tap to stand, tap again to sit (big, see-through)
+    b.addEventListener('pointerdown', (e) => { e.preventDefault(); toggleStand(); kgFlash('stand'); startAudio(); }); }
   $('startT').onclick = () => startEngine();
   // KILL and RESET: extra buttons made here
   const kb = document.createElement('button'); kb.id = 'killT'; kb.textContent = 'KILL: RUN'; kb.onclick = () => toggleKill();
@@ -1161,7 +1160,7 @@ function hud(dt) {
   const w = $('warn'); w.textContent = KT(P.warn || ''); w.classList.toggle('on', !!P.warn && !P.fallen);
   if (L.def && !L.done) $('goal').innerHTML = KT(L.def.goal());
   if (L.id === 'lap' || L.id === 'free') $('lapChip').textContent = 'Lap ' + fmtT(L.f.lapT || 0);
-  const st = $('standT'); if (st) { st.classList.toggle('on', P.stand); st.textContent = P.stand ? 'STANDING' : 'HOLD: STAND'; }
+  const st = $('standT'); if (st) { st.classList.toggle('on', P.stand); st.textContent = P.stand ? 'STANDING (tap to sit)' : 'TAP: STAND'; }
   const kt = $('killT'); if (kt) kt.textContent = 'KILL: ' + (P.kill === 'run' ? 'RUN' : 'OFF');
   if (tipT > 0) { tipT -= dt; if (tipT <= 0) $('tip').hidden = true; }
   if (msgT > 0) { msgT -= dt; if (msgT <= 0) $('msg').hidden = true; }

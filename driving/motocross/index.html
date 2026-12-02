@@ -114,7 +114,9 @@
   #touch button { font-size: 12px; padding: 8px 4px; background: rgba(40,46,64,.86); border: 2px solid #8b7bbf; touch-action: none; }
   #touch button.held { background: #6d28d9; }
   #fbT.held { background: #b91c1c; } #rbT.held { background: #b45309; }
-  #standT.on { background: #16a34a; }
+  /* mx-8: STAND is twice the size and 80% see-through, so it's easy to hit while tilting the phone */
+  #touch #standT { grid-column: span 2; min-height: 84px; font-size: 15px; background: rgba(40,46,64,.2); border-color: rgba(139,123,191,.5); }
+  #touch #standT.on { background: rgba(22,163,74,.3); border-color: rgba(74,222,128,.75); }
   body.touch #hud { bottom: 6px; }
   body.touch #leanCv { width: 190px; height: 106px; }
   body.touch #hudSide { min-width: 84px; } body.touch #spd b { font-size: 22px; }
@@ -214,7 +216,7 @@
 
 <div id="touch">
   <div id="leanPad"><div class="lbl">◀ LEAN ▶</div><div class="mid"></div><div id="leanKnob"></div></div>
-  <div id="tbtns"><button id="fbT">FRONT BRAKE</button><button id="rbT">REAR BRAKE</button><button id="standT">HOLD: STAND</button><button id="startT">START</button></div>
+  <div id="tbtns"><button id="fbT">FRONT BRAKE</button><button id="rbT">REAR BRAKE</button><button id="standT">TAP: STAND</button><button id="startT">START</button></div>
   <div id="thrLever"><div class="lbl">THROTTLE</div><div id="thrKnob"></div></div>
 </div>
 <div id="rotate">Turn your phone sideways (landscape) to ride.</div>
@@ -235,7 +237,7 @@
     <p><b>A bike turns by leaning.</b> Above a walking pace you don't really "steer" a motorcycle like a car. You lean it, and the lean makes it curve. More lean = a tighter turn. More speed needs more lean for the same turn.</p>
     <p><b>Counter-steering.</b> To start a lean to the RIGHT, the handlebars turn a tiny bit to the LEFT for a moment (you push the right grip forward). The tyres run out from under the bike, it tips right, and then the bars point into the turn. In this sim, A / D (or the LEAN pad, tilt or the stick) asks for a lean, and the purple COUNTER-STEER sign shows the little push.</p>
     <p><b>Grip has a limit.</b> Dirt is slippery. Lean too far (red on the gauge), grab the front brake while leaning, or open the throttle hard in a flat turn, and the tyres slide out: a <b>low-side</b> fall. A <b>berm</b> (banked turn) holds the tyres, so you can lean more and keep your speed.</p>
-    <p><b>Body position:</b> <b>STAND</b> on the foot pegs over bumps, whoops and jumps (your legs soak up the hits). <b>SIT</b> in the turns (weight on the seat helps the tyres grip). <b>Hold</b> <kbd>8</kbd> on the number pad (or <kbd>7</kbd> on the top row) to stand; let go and you sit. Controller: hold X. Phone: hold STAND.</p>
+    <p><b>Body position:</b> <b>STAND</b> on the foot pegs over bumps, whoops and jumps (your legs soak up the hits). <b>SIT</b> in the turns (weight on the seat helps the tyres grip). <b>Hold</b> <kbd>8</kbd> on the number pad (or <kbd>7</kbd> on the top row) to stand; let go and you sit. Controller: hold X. Phone: tap STAND to stand, tap it again to sit.</p>
   </div>
   <h3>Keys</h3>
   <table id="keysTable">
@@ -284,8 +286,8 @@
 <script src="/assets/tilt.js?v=2"></script>
 <script src="/assets/phonedrive.js?v=5"></script>
 <script src="/assets/haptics.js?v=1"></script>
-<script>window.RR_BUILD = 'mx-20261202-7';</script>
-<script type="module" src="mx.js?v=5"></script>
+<script>window.RR_BUILD = 'mx-20261202-8';</script>
+<script type="module" src="mx.js?v=6"></script>
 <script src="buildcheck.js?v=1"></script>
 <script src="/assets/tester.js?v=4"></script>
 <script src="/assets/newversion.js" defer></script>
