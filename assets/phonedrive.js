@@ -1,4 +1,4 @@
-// LESSON SITE - PHONE DRIVE CONTROLS - V3  (script #1, Dec 2 2026; V3: tilt forward / back flipped, TILT GAS setting)
+// LESSON SITE - PHONE DRIVE CONTROLS - V5  (script #1, Dec 2 2026; V5: TURN TO STEER DIRECTION per vehicle. V4: slider on the RIGHT by default, SLIDER SIDE setting. V3: tilt forward / back flipped, TILT GAS setting)
 // =====================================================================================
 // Rory (Dec 2 2026): "a throttle running up the side of the phone screen", "rotate the phone to turn left and
 // right", and "I really like the 0 button for calibrating the phone position". Used by every vehicle in Driving.
@@ -7,12 +7,12 @@
 //
 //   PhoneDrive.init({ mode: 'twoway' | 'oneway', fwdLabel, revLabel, knob: [up, down, middle] words on the knob })
 //       Builds (phones / tablets only, or ?pd=1 to test on a laptop):
-//         - THROTTLE SLIDER down the left edge. twoway: middle = stop, up = forward, down = reverse.
+//         - THROTTLE SLIDER down the RIGHT edge (V4 default; SLIDER SIDE setting moves it to the left). twoway: middle = stop, up = forward, down = reverse.
 //           oneway: bottom = idle, up = more throttle. It SPRINGS BACK when you let go (like a deadman pedal).
 //           A small buzz when you cross into the stop zone.
 //         - TURN TO STEER button: hold the phone sideways like a steering wheel / handlebars and turn it.
 //         - the "0" button (zero): the way you hold the phone right now becomes straight. Shown while turn-to-steer is on.
-//       Body classes: pdSlider (slider showing: move your left-edge controls right by 78px), pdTurn (turn-to-steer on).
+//       Body classes: pdSlider (slider showing), pdL / pdR (which edge: move that edge's controls over ~70-80px), pdTurn (turn-to-steer on).
 //   PhoneDrive.throttle()  -> { held, v }   v: twoway -1..1 (+ forward), oneway 0..1. Shaped: fine control near stop.
 //   PhoneDrive.steer()     -> null when turn-to-steer is off, else -1..1 (turn right = +). Full lock at 45 deg (setting).
 //   PhoneDrive.sliderOn() / turnOn()
@@ -26,7 +26,8 @@
   'use strict';
   if (window.PhoneDrive) return;
   var KEY = 'lsPhoneDrive';
-  var S = (function () { var s = {}; try { s = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {} return { slider: s.slider !== 'off' ? 'on' : 'off', lock: [30, 45, 60, 90].indexOf(s.lock) >= 0 ? s.lock : 45, fwd: s.fwd === 'std' ? 'std' : 'flip' }; })();
+  var S = (function () { var s = {}; try { s = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {} return { slider: s.slider !== 'off' ? 'on' : 'off', lock: [30, 45, 60, 90].indexOf(s.lock) >= 0 ? s.lock : 45, fwd: s.fwd === 'std' ? 'std' : 'flip', side: s.side === 'left' ? 'left' : 'right', flip: s.flip && typeof s.flip === 'object' ? s.flip : {} }; })();
+  var PAGE = location.pathname.replace(/index\.html$/, '');   // V5: TURN direction is saved per vehicle page
   // V3 (Rory, Dec 2 2026, dirt bike): "with the phone, intuitively, you lean forward to go faster and pull back to go slower.
   // I think it's opposite." So forward / back tilt is flipped by default on every vehicle (setting: TILT FORWARD).
   function applyFwd() { window.__tiltFwdSign = S.fwd === 'flip' ? -1 : 1; }
@@ -57,12 +58,13 @@
     '#pdZero{left:80px;top:calc(50% + 24px);width:52px;height:52px;border-radius:50%;font-size:24px;background:#15803d;display:none}' +
     'body.pdTurn #pdZero{display:block}#pdZero:active{background:#ffd84a;color:#111}' +
     'body:not(.pdSlider) #pdTurnBtn,body:not(.pdSlider) #pdZero{left:8px}' +
+    'body.pdR #pdSlider{left:auto;right:8px}body.pdR #pdTurnBtn,body.pdR #pdZero{left:8px}' +
     '#pdNote{position:fixed;left:50%;top:30%;transform:translateX(-50%);z-index:40;max-width:min(460px,90vw);background:rgba(14,24,40,.96);border:2px solid #ffd84a;color:#fff;' +
     'border-radius:12px;padding:10px 14px;font:700 14px/1.4 system-ui,sans-serif;text-align:center}' +
     '#pdNote button{margin-top:8px;font:800 14px system-ui,sans-serif;padding:7px 16px;border:0;border-radius:8px;background:#1a9a3a;color:#fff}' +
     '.pdSet{display:flex;flex-wrap:wrap;gap:6px}' +
     '@media (max-height:520px){#pdSlider{width:56px;bottom:6px;height:calc(100vh - 84px);height:calc(100dvh - 84px)}#pdSlider .knob{height:28px;margin-top:-14px}' +
-    '#pdTurnBtn,#pdZero{left:70px}#pdZero{width:44px;height:44px;font-size:20px}#pdTurnBtn{font-size:10px;padding:4px 6px}}' +
+    '#pdTurnBtn,#pdZero{left:70px}#pdZero{width:44px;height:44px;font-size:20px}#pdTurnBtn{font-size:10px;padding:4px 6px}body.pdR #pdTurnBtn,body.pdR #pdZero{left:8px}}' +
     'body.vocabOn #pdSlider,body.vocabOn #pdTurnBtn,body.vocabOn #pdZero{display:none!important}' +
     '@media (orientation:portrait) and (max-width:700px){#pdSlider,#pdTurnBtn,#pdZero{display:none!important}}';
 
@@ -130,6 +132,7 @@
     var show = st.built && S.slider === 'on';
     if (els.slider) els.slider.hidden = !show;
     document.body.classList.toggle('pdSlider', show);
+    document.body.classList.toggle('pdL', show && S.side === 'left'); document.body.classList.toggle('pdR', show && S.side === 'right');
     if (!show && st.held) { st.held = false; setRaw(0); }
   }
   function turnOn() { var Tl = T(); try { return !!(Tl && Tl.read().on); } catch (e) { return false; } }
@@ -172,25 +175,35 @@
     setTimeout(function () { if (n.parentNode) n.remove(); }, 9000);
   }
 
+  // V5 (Rory, Dec 2 2026): "the leaning is now opposite for the dirt bike". A per-vehicle TURN setting; the dirt bike
+  // starts SWAPPED (PhoneDrive.init({ turnSwap: true })).
+  function flipped() { var f = S.flip[PAGE]; return f === undefined ? !!st.opts.turnSwap : !!f; }
   function steer() {
     var Tl = T(); if (!Tl) return null;
     var o; try { o = Tl.read(); } catch (e) { return null; }
     if (!o.on) return null;
     var d = o.deg.roll, dz = 3, m = Math.abs(d);
     if (m <= dz) return 0;
-    return Math.sign(d) * Math.min(1, (m - dz) / Math.max(5, S.lock - dz));
+    return (flipped() ? -1 : 1) * Math.sign(d) * Math.min(1, (m - dz) / Math.max(5, S.lock - dz));
   }
 
   function buildSettings(el) {
     if (!el) return; css();
     var box = document.createElement('div'); box.className = 'pdSet';
     box.innerHTML = '<button type="button" class="pdSl"></button><button type="button" class="pdLk" title="How far you turn the phone for full steering"></button>' +
+      '<button type="button" class="pdTs" title="Which way the vehicle turns when you turn the phone (saved for this vehicle)"></button>' +
+      '<button type="button" class="pdSd" title="Which edge of the screen the throttle slider sits on"></button>' +
       '<button type="button" class="pdFw" title="Which way you tilt the phone (top edge) to speed up, when tilt gas / brake is used"></button>';
     el.appendChild(box);
     var sl = box.querySelector('.pdSl'), lk = box.querySelector('.pdLk'), fw = box.querySelector('.pdFw');
+    var sd = box.querySelector('.pdSd'), ts = box.querySelector('.pdTs');
+    ts.addEventListener('click', function () { S.flip[PAGE] = !flipped(); save(); p(); });
+    sd.addEventListener('click', function () { S.side = S.side === 'right' ? 'left' : 'right'; save(); applySlider(); p(); });
     fw.addEventListener('click', function () { S.fwd = S.fwd === 'flip' ? 'std' : 'flip'; save(); applyFwd(); p(); });
     function p() { sl.textContent = 'THROTTLE SLIDER: ' + (S.slider === 'on' ? 'ON' : 'OFF'); sl.classList.toggle('on', S.slider === 'on');
       lk.textContent = 'TURN TO STEER, FULL LOCK AT: ' + S.lock + '°';
+      ts.textContent = 'TURN TO STEER DIRECTION: ' + (flipped() ? 'SWAPPED' : 'NORMAL');
+      sd.textContent = 'SLIDER SIDE: ' + (S.side === 'right' ? 'RIGHT' : 'LEFT');
       fw.textContent = 'TILT GAS: ' + (S.fwd === 'flip' ? 'LEAN FORWARD = FASTER' : 'LEAN BACK = FASTER'); }
     sl.addEventListener('click', function () { S.slider = S.slider === 'on' ? 'off' : 'on'; save(); applySlider(); p(); });
     lk.addEventListener('click', function () { var a = [30, 45, 60, 90]; S.lock = a[(a.indexOf(S.lock) + 1) % a.length]; save(); p(); });

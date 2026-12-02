@@ -680,6 +680,23 @@ function haulAt(road, s, down) {      // a loop position for a truck on road C (
   let best = 0, bd = 1e9; for (const q of haulLoop.pts) { const d = Math.hypot(q.x - p.x, q.z - p.z); const qa = loopAt(haulLoop, q.s), qb = loopAt(haulLoop, q.s + 4); const hd = Math.abs(angWrap(Math.atan2(qb.x - qa.x, qb.z - qa.z) - p.h)); if (d + hd * 40 < bd) { bd = d + hd * 40; best = q.s; } }
   return best;
 }
+// h4 GPS box (Rory, Dec 2 2026): a big arrow to the green ring, the distance, the turn in words, and the step after this one
+function gpsShow(ang, d) {
+  const b = $('gpsBox'); if (!b) return;
+  b.hidden = !S.inCab || S.done;
+  const deg = ang * 57.3, a = Math.abs(deg), side = deg > 0 ? 'right' : 'left';
+  const rev = S.dir < 0;
+  const words = d < 12 ? 'Stop in the green ring' : rev ? (a > 135 ? 'Back up to the ring' : 'Ring is ahead: stop, then go forward')
+    : a < 15 ? 'Straight ahead' : a < 60 ? 'Bear ' + side : a < 135 ? 'Turn ' + side : 'Behind you: turn around';
+  $('gpsArrow').style.transform = 'rotate(' + deg.toFixed(0) + 'deg)';
+  $('gpsTurn').textContent = words;
+  $('gpsDist').textContent = d >= 1000 ? (d / 1000).toFixed(1) + ' km' : (d > 100 ? Math.round(d / 10) * 10 : Math.round(d)) + ' m';
+  const nx = lesson && lesson.steps[S.step + 1];
+  let nt = ''; if (nx) { try { nt = typeof nx.goal === 'function' ? nx.goal() : nx.goal; } catch (e) { nt = ''; } }
+  nt = String(nt || '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+  if (nt.length > 70) nt = nt.slice(0, 68).replace(/\s\S*$/, '') + '…';
+  const el = $('gpsNext'), txt = nt ? 'Then: ' + nt : ''; if (el.textContent !== txt) el.textContent = txt;
+}
 function stepTarget() { const st = lesson && lesson.steps[S.step]; if (!st || !st.target) return null; return typeof st.target === 'function' ? st.target() : st.target; }
 function brakeTest() {
   const m = S.stopMeasure;
@@ -1110,8 +1127,9 @@ function dashTick() {
   if (t) {
     const l = toLocal(t.x, t.z), ang = Math.atan2(-l.x, l.z), d = Math.hypot(l.x, l.z);
     $('dArrow').style.transform = `rotate(${(ang * 57.3).toFixed(0)}deg)`; $('dDist').textContent = Math.round(d) + ' m';
+    gpsShow(ang, d);
     ring.visible = ringPole.visible = true; const y = W.height(t.x, t.z); ring.position.set(t.x, y + 0.6, t.z); ringPole.position.set(t.x, y + 15, t.z);
-  } else ring.visible = ringPole.visible = false;
+  } else { ring.visible = ringPole.visible = false; $('gpsBox').hidden = true; }
   // the camera display frames
   const show = S.camDisp || S.camDispAuto && S.dir < 0;
   $('camDisp').hidden = !(show && S.view === 'cab' && S.inCab);

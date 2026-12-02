@@ -183,13 +183,18 @@
   }
   body #rrNewBuild { top: 46px; bottom: auto; }
   /* pj2: phone THROTTLE SLIDER on the left edge (assets/phonedrive.js): left controls move over, the right throttle hides */
-  body.pdSlider #wheelWrap { left: 84px; } body.pdSlider #glanceBtn { left: 246px; }
-  body.pdSlider #thrBtn { display: none; } body.pdSlider #brakeBtn { right: 12px; } body.pdSlider #hyd { right: 104px; }
-  body.pdSlider #tipBox, body.pdSlider #keyGuide { left: 84px; }
-  body.pdSlider #pdTurnBtn, body.pdSlider #pdZero { top: auto; } body.pdSlider #pdTurnBtn { left: 340px; bottom: 12px; } body.pdSlider #pdZero { left: 348px; bottom: 66px; }
-  @media (max-height: 520px) { body.pdSlider #wheelWrap { left: 72px; } body.pdSlider #glanceBtn { left: 190px; }
-    body.pdSlider #brakeBtn { right: 8px; } body.pdSlider #hyd { right: 82px; } body.pdSlider #keyGuide { left: 72px; }
-    body.pdSlider #pdTurnBtn { left: 280px; bottom: 6px; } body.pdSlider #pdZero { left: 282px; bottom: 44px; } }
+  body.pdL #wheelWrap { left: 84px; } body.pdL #glanceBtn { left: 246px; }
+  body.pdSlider #thrBtn { display: none; } body.pdL #brakeBtn { right: 12px; } body.pdL #hyd { right: 104px; }
+  body.pdL #tipBox, body.pdL #keyGuide { left: 84px; }
+  body.pdL #pdTurnBtn, body.pdL #pdZero { top: auto; } body.pdL #pdTurnBtn { left: 340px; bottom: 12px; } body.pdL #pdZero { left: 348px; bottom: 66px; }
+  @media (max-height: 520px) { body.pdL #wheelWrap { left: 72px; } body.pdL #glanceBtn { left: 190px; }
+    body.pdL #brakeBtn { right: 8px; } body.pdL #hyd { right: 82px; } body.pdL #keyGuide { left: 72px; }
+    body.pdL #pdTurnBtn { left: 280px; bottom: 6px; } body.pdL #pdZero { left: 282px; bottom: 44px; } }
+  /* pj3: slider on the RIGHT edge (default): the right-side controls and the dash move left */
+  body.pdR #brakeBtn { right: 84px; } body.pdR #hyd { right: 176px; } body.pdR #dash { right: 76px; }
+  body.pdR.pdSlider #pdTurnBtn, body.pdR.pdSlider #pdZero { top: auto; } body.pdR.pdSlider #pdTurnBtn { left: 252px; bottom: 12px; } body.pdR.pdSlider #pdZero { left: 260px; bottom: 66px; }
+  @media (max-height: 520px) { body.pdR #brakeBtn { right: 72px; } body.pdR #hyd { right: 146px; } body.pdR #dash { right: 72px; }
+    body.pdR.pdSlider #pdTurnBtn { left: 190px; bottom: 6px; } body.pdR.pdSlider #pdZero { left: 194px; bottom: 44px; } }
 </style>
 <script type="importmap">
 { "imports": { "three": "../../assets/three/three.module.min.js" } }
@@ -305,9 +310,9 @@
 <div id="rotate"><div><h2>Turn your phone sideways</h2><p>The pallet jack needs the wide view: steering on the left, forks and throttle on the right.</p><p style="font-size:13px;color:#9fb8d8">Not turning? Check that rotation lock is off.</p></div></div>
 
 <script src="/assets/tilt.js?v=2"></script>
-<script src="/assets/phonedrive.js?v=3"></script>
+<script src="/assets/phonedrive.js?v=5"></script>
 <script src="/assets/haptics.js?v=1"></script>
-<script>window.RR_BUILD = '20261202-pj2';</script>
+<script>window.RR_BUILD = '20261202-pj3';</script>
 <script type="module" src="sim.js?v=pj2"></script>
 <script src="buildcheck.js?v=1"></script>
 <script src="/assets/tester.js?v=4"></script>

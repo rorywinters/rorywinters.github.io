@@ -1,1 +1,1 @@
-{ "build": "20261202-44", "note": "Car build pd: phones get a THROTTLE SLIDER on the left edge (up = gas, down = brake, springs back to coast), TURN TO STEER (hold the phone like a steering wheel) and the 0 button." }
+{"build": "20261202-45", "note": "Car: the THROTTLE SLIDER sits on the RIGHT edge now (Settings > SLIDER SIDE to move it left). Tilt forward = faster."}

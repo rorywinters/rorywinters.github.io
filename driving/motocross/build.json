@@ -1,1 +1,1 @@
-{ "build": "mx-20261202-4", "note": "Motocross mx-4: tilt forward = faster, back = slower (flipped). mx-3: phones get a THROTTLE SLIDER on the left edge (springs back), TURN TO STEER (hold the phone like handlebars) and the 0 button." }
+{"build": "mx-20261202-6", "note": "Motocross mx-6: turn-to-steer lean swapped back the right way (Settings > TURN TO STEER DIRECTION to change it). Slider on the right edge, tilt forward = faster."}

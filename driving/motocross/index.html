@@ -164,11 +164,15 @@
   #rotate { display: none; }
   @media (orientation: portrait) { body.touch #rotate { display: flex; position: fixed; inset: 0; z-index: 40; background: #10151c; align-items: center; justify-content: center; text-align: center; font-size: 20px; padding: 20px; } }
   /* mx-3: phone THROTTLE SLIDER on the left edge (assets/phonedrive.js): the right lever hides, the lean pad moves over */
-  body.pdSlider #thrLever { display: none; } body.pdSlider #tbtns { right: 12px; }
-  body.pdSlider #leanPad { left: 84px; width: min(28vw, 230px); } body.pdSlider #tiltIndMx { left: calc(84px + min(28vw, 230px) / 2 - 31px); }
-  body.pdSlider #pdTurnBtn, body.pdSlider #pdZero { top: auto; } body.pdSlider #pdTurnBtn { left: 84px; bottom: 112px; } body.pdSlider #pdZero { left: 244px; bottom: 106px; }
-  @media (max-height: 520px) { body.pdSlider #leanPad { left: 72px; } body.pdSlider #pdTurnBtn { left: 72px; bottom: 108px; } body.pdSlider #pdZero { left: 244px; bottom: 102px; }
-    body.pdSlider #tiltIndMx { left: calc(72px + min(28vw, 230px) / 2 - 31px); } }
+  body.pdSlider #thrLever { display: none; } body.pdL #tbtns { right: 12px; }
+  body.pdL #leanPad { left: 84px; width: min(28vw, 230px); } body.pdL #tiltIndMx { left: calc(84px + min(28vw, 230px) / 2 - 31px); }
+  body.pdL #pdTurnBtn, body.pdL #pdZero { top: auto; } body.pdL #pdTurnBtn { left: 84px; bottom: 112px; } body.pdL #pdZero { left: 244px; bottom: 106px; }
+  @media (max-height: 520px) { body.pdL #leanPad { left: 72px; } body.pdL #pdTurnBtn { left: 72px; bottom: 108px; } body.pdL #pdZero { left: 244px; bottom: 102px; }
+    body.pdL #tiltIndMx { left: calc(72px + min(28vw, 230px) / 2 - 31px); } }
+  /* mx-5: slider on the RIGHT edge (default): the brake / stand buttons move left */
+  body.pdR #tbtns { right: 80px; }
+  body.pdR.pdSlider #pdTurnBtn, body.pdR.pdSlider #pdZero { top: auto; } body.pdR.pdSlider #pdTurnBtn { left: 10px; bottom: 112px; } body.pdR.pdSlider #pdZero { left: 170px; bottom: 106px; }
+  @media (max-height: 520px) { body.pdR #tbtns { right: 70px; } body.pdR.pdSlider #pdTurnBtn { left: 10px; bottom: 108px; } body.pdR.pdSlider #pdZero { left: 172px; bottom: 102px; } }
 </style>
 <script type="importmap">
 { "imports": { "three": "../../assets/three/three.module.min.js" } }
@@ -278,10 +282,10 @@
 </div>
 
 <script src="/assets/tilt.js?v=2"></script>
-<script src="/assets/phonedrive.js?v=3"></script>
+<script src="/assets/phonedrive.js?v=5"></script>
 <script src="/assets/haptics.js?v=1"></script>
-<script>window.RR_BUILD = 'mx-20261202-4';</script>
-<script type="module" src="mx.js?v=3"></script>
+<script>window.RR_BUILD = 'mx-20261202-6';</script>
+<script type="module" src="mx.js?v=4"></script>
 <script src="buildcheck.js?v=1"></script>
 <script src="/assets/tester.js?v=4"></script>
 <script src="/assets/newversion.js" defer></script>

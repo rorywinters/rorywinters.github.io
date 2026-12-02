@@ -1,1 +1,1 @@
-{ "build": "moto-20261202-41", "note": "Motorcycle build pd: phones get a THROTTLE SLIDER on the left edge (up = throttle, down = both brakes, springs back), TURN TO STEER (hold the phone like handlebars) and the 0 button." }
+{"build": "moto-20261202-42", "note": "Motorcycle: the THROTTLE SLIDER sits on the RIGHT edge now (Settings > SLIDER SIDE to move it left). Tilt forward = faster."}
