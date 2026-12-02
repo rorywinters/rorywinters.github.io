@@ -1,1 +1,1 @@
-{ "build": "20261202-h2", "note": "Haul Truck h2: in the walk-around, the goal, check-point tips and messages moved to the bottom of the screen so they don't cover the truck." }
+{ "build": "20261202-h3", "note": "Haul Truck h3: phones get a THROTTLE SLIDER on the left edge (up = forward, down = reverse, let go = throttle off), TURN TO STEER and the 0 button. Walk-around text sits at the bottom." }

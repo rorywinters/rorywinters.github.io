@@ -155,6 +155,12 @@
   body.touch.walking #msg { bottom: 70px; left: 50%; transform: translateX(-50%); font-size: 12px; }
   body.touch.walking #actBtn { bottom: 96px; }
   @media (max-height: 520px) { body.walking:not(.touch) #goal { bottom: 56px; left: 50%; transform: translateX(-50%); width: min(520px, calc(100vw - 24px)); } }
+  /* h3: phone THROTTLE SLIDER on the left edge (assets/phonedrive.js): GO pad hides, left-side things move over */
+  body.pdSlider #gasPad { display: none; } body.pdSlider #tBrake { right: 12px; } body.pdSlider #tBtns { right: 12px; }
+  body.pdSlider #steerPad { left: 84px; width: min(28vw, 230px); } body.pdSlider.touch #actBtn { left: 84px; } body.pdSlider.touch #camDisp { left: 84px; }
+  body.pdSlider #pdTurnBtn, body.pdSlider #pdZero { top: auto; } body.pdSlider #pdTurnBtn { left: calc(96px + min(28vw, 230px)); bottom: 10px; } body.pdSlider #pdZero { left: calc(102px + min(28vw, 230px)); bottom: 62px; }
+  body.walking #pdSlider { display: none !important; }
+  @media (max-height: 520px) { body.pdSlider #goal { left: 76px; } }
 </style>
 <script type="importmap">
 { "imports": { "three": "../../assets/three/three.module.min.js" } }
@@ -243,7 +249,7 @@
   <label>Sound <select id="sSound"><option value="on">On</option><option value="off">Off</option></select></label>
   <label>Graphics <select id="sQuality"><option value="auto">Auto (lower on phones)</option><option value="normal">Normal (shadows)</option><option value="low">Low (faster)</option></select></label>
   <label>Controls on screen <select id="sTouch"><option value="auto">Auto (phones and tablets)</option><option value="on">Always</option><option value="off">Never</option></select></label>
-  <div id="tiltSet" class="sub"><b>Tilt to steer (phones)</b><div id="tiltBox"></div></div>
+  <div id="tiltSet" class="sub"><b>Tilt to steer (phones)</b><div id="tiltBox"></div><div id="pdBox"></div></div>
   <div><button id="vibBtn" type="button">VIBRATION</button></div>
   <div class="sub"><b>Game controller (USB or Bluetooth)</b>
     <div id="padTest" style="font-size:12px;line-height:1.5;background:rgba(0,0,0,.3);border-radius:8px;padding:6px 8px">No controller yet. Plug it in (or pair it by Bluetooth), then press any button on it. Move the sticks and press buttons here to test them.</div>
@@ -267,9 +273,10 @@
   </div>
 </div>
 <script src="/assets/tilt.js?v=1"></script>
+<script src="/assets/phonedrive.js?v=1"></script>
 <script src="/assets/haptics.js?v=1"></script>
-<script type="module" src="sim.js?v=2"></script>
-<script>window.RR_BUILD = window.HAUL_BUILD = '20261202-h2';</script>
+<script type="module" src="sim.js?v=3"></script>
+<script>window.RR_BUILD = window.HAUL_BUILD = '20261202-h3';</script>
 <script src="buildcheck.js?v=1"></script>
 <script src="/assets/tester.js?v=4"></script>
 <script src="/assets/newversion.js" defer></script>

@@ -853,7 +853,12 @@ function readControls(dt) {
   let steer = (k('KeyA') || k('ArrowLeft') ? 1 : 0) - (k('KeyD') || k('ArrowRight') ? 1 : 0);
   let thr = k('KeyW') || k('ArrowUp') ? 1 : 0, brake = k('KeyS') || k('ArrowDown') || k('Space') ? 1 : 0;
   if (touch.on) { if (touch.steer) steer = -touch.steer; if (touch.thr) thr = touch.thr; if (touch.brake) brake = 1; }
-  const tl = readTilt(); if (tl && !touch.steer) steer = -tl.steer;
+  const tl = readTilt(); if (tl && !touch.steer) { const ps = PD && !TILT.ext ? PD.steer() : null; steer = -(ps !== null ? ps : tl.steer); }
+  // h3 THROTTLE SLIDER (phones, left edge): up = forward, down = reverse. Stopped: it picks the direction for you
+  // (the horn rule still applies). Pulled the other way while rolling: it brakes first. Let go: the throttle comes off.
+  if (PD && PD.sliderOn()) { const sl = PD.throttle(); if (sl.v) { const want = Math.sign(sl.v), m = Math.abs(sl.v);
+    if (S.dir !== want) { if (stopped()) setDir(want); else brake = Math.max(brake, m); }
+    if (S.dir === want) thr = Math.max(thr, m); } }
   if (PAD.active) { if (PAD.steer) steer = -PAD.steer; if (PAD.thr) thr = PAD.thr; if (PAD.brake) brake = PAD.brake; }
   // keyboard: the throttle ramps (electric drive), the steering wheel turns at a steady rate
   ctl.thr = thr ? Math.min(thr, ctl.thr + dt * 0.8) : Math.max(0, ctl.thr - dt * 2.5);
@@ -900,6 +905,9 @@ function padTestView(gp) {
 // ---------- tilt (phones) and vibration: the site's shared tilt.js and haptics.js ----------
 const TILT = { ext: null, lib: window.Tilt || null };
 const HAP = window.Haptics || null;
+// h3 (Rory, Dec 2 2026): /assets/phonedrive.js gives phones the THROTTLE SLIDER (left edge), TURN TO STEER and the 0 button
+const PD = window.PhoneDrive || null;
+if (PD) { PD.init({ mode: 'twoway' }); PD.buildSettings($('pdBox')); }
 function readTilt() {
   if (TILT.ext) return TILT.ext;
   const T = TILT.lib; if (!T || !T.read) return null;
