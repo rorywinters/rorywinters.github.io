@@ -143,6 +143,18 @@
   #setPanel .sub { border-top: 1px solid #6b5a30; padding-top: 6px; display: flex; flex-direction: column; gap: 6px; }
   #vibBtn.on { background: #b7791f; }
   #hornCode { color: #ffd84a; font-size: 12px; }
+  /* h2 (Rory, Dec 2 2026): in the WALK-AROUND the goal, check-point tips and messages sat right over the truck.
+     They now sit along the bottom of the screen so the truck stays clear. */
+  body.walking #goal { top: auto; bottom: 64px; left: 50%; transform: translateX(-50%); width: min(520px, calc(100vw - 24px)); }
+  body.walking #tip { top: auto; bottom: 10px; right: 10px; left: auto; transform: none; max-width: min(330px, 30vw); }
+  body.walking #msg { top: auto; bottom: 122px; }
+  body.touch.walking #goal { bottom: 8px; left: calc(min(30vw, 240px) + 24px); transform: none; width: auto; right: calc(min(30vw, 330px) + 20px); font-size: 12px; padding: 4px 8px; }
+  body.touch.walking #goal small { display: none; }
+  body.touch.walking #tip { bottom: 8px; right: 8px; max-width: 30vw; font-size: 11px; padding: 5px 8px; }
+  body.touch.walking #tip b { font-size: 12px; }
+  body.touch.walking #msg { bottom: 70px; left: 50%; transform: translateX(-50%); font-size: 12px; }
+  body.touch.walking #actBtn { bottom: 96px; }
+  @media (max-height: 520px) { body.walking:not(.touch) #goal { bottom: 56px; left: 50%; transform: translateX(-50%); width: min(520px, calc(100vw - 24px)); } }
 </style>
 <script type="importmap">
 { "imports": { "three": "../../assets/three/three.module.min.js" } }
@@ -256,8 +268,8 @@
 </div>
 <script src="/assets/tilt.js?v=1"></script>
 <script src="/assets/haptics.js?v=1"></script>
-<script type="module" src="sim.js?v=1"></script>
-<script>window.RR_BUILD = window.HAUL_BUILD = '20261130-h1';</script>
+<script type="module" src="sim.js?v=2"></script>
+<script>window.RR_BUILD = window.HAUL_BUILD = '20261202-h2';</script>
 <script src="buildcheck.js?v=1"></script>
 <script src="/assets/tester.js?v=4"></script>
 <script src="/assets/newversion.js" defer></script>
