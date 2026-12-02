@@ -126,7 +126,9 @@ function readInputs(dt) {
   gas = Math.max(gas, touch.thr);
   if (touch.fb) front = 1; if (touch.rb) rear = 1;
   const tl = readTilt();
-  if (tl && !usingPad && !steer) steer = clamp(tl.steer, -1, 1);
+  const ps = PD && !TILT.ext ? PD.steer() : null;              // mx-3: TURN TO STEER (hold the phone like handlebars), full lock = setting
+  if (tl && !usingPad && !steer) steer = clamp(ps !== null ? ps : tl.steer, -1, 1);
+  if (PD && PD.sliderOn()) gas = Math.max(gas, PD.throttle().v);  // mx-3: THROTTLE SLIDER on the left edge (springs back)
   if (tl) { if (tl.fwd > 0.05) gas = Math.max(gas, clamp(tl.fwd * 1.2, 0, 1)); else if (tl.fwd < -0.08) { const b = clamp(-tl.fwd * 1.3, 0, 1); front = Math.max(front, b * 0.75); rear = Math.max(rear, b); } }
   if (PAD.active) {
     if (PAD.lean) steer = PAD.lean;
@@ -918,6 +920,9 @@ function KT(s) {
 // ==========================================================
 const TILT = { ext: null, lib: window.Tilt || null };
 const HAP = window.Haptics || null;
+// mx-3 (Rory, Dec 2 2026): /assets/phonedrive.js gives phones the THROTTLE SLIDER (left edge), TURN TO STEER and the 0 button
+const PD = window.PhoneDrive || null;
+if (PD) { PD.init({ mode: 'oneway', fwdLabel: '▲ GAS' }); PD.buildSettings($('pdBox')); }
 function readTilt() {
   if (TILT.ext) return TILT.ext;
   const Tl = TILT.lib; if (!Tl || !Tl.read) return null;
