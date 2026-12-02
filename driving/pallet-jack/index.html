@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- JACK READY - RIDE-ON ELECTRIC PALLET JACK SIMULATOR - pj1 (build 20261201-pj1)
+     The starter vehicle before the forklift (Lift Ready). Built the same way as driving/forklift/ (copied and changed,
+     nothing is loaded from that folder). The big ideas: the jack PIVOTS under the operator's feet so the forks swing
+     WIDE, you ride SIDEWAYS (left or right stance) and your head turns to where you are going, HORN AT EVERY
+     INTERSECTION, plastic STRIP DOORS into a cooler, people with HEADPHONES who can't hear you, a narrow hallway with
+     another jack coming, and a trailer at the dock. 8 lessons, easy to hard. Each mistake costs 1 point.
+     Keyboard, phone touch, tilt, and a USB / Bluetooth game controller. Test hook: window.JACK -->
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Jack Ready: Pallet Jack Simulator · Winters Innovative Solutions</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #1a1c20; color: #eee;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; user-select: none; -webkit-user-select: none; }
+  #view { position: fixed; inset: 0; }
+  #view canvas { display: block; width: 100%; height: 100%; }
+  button { font: inherit; font-weight: 700; border: 0; border-radius: 8px; color: #fff; background: #4b4f55; padding: 8px 10px; cursor: pointer; touch-action: none; }
+  button.on { background: #2c6cb5; }
+  kbd { font: 700 10px system-ui, sans-serif; background: rgba(255,255,255,.18); border-radius: 3px; padding: 0 4px; margin-left: 3px; }
+  @media (hover: none) and (pointer: coarse) { kbd, .keys { display: none !important; } }
+  [hidden] { display: none !important; }
+
+  /* top bar (one row) */
+  #top { position: fixed; top: 6px; left: 8px; right: 210px; display: flex; gap: 5px; align-items: center; flex-wrap: nowrap; white-space: nowrap; z-index: 5; overflow: hidden; }
+  #top .title { font-weight: 900; letter-spacing: 1px; color: #ffcc33; text-shadow: 0 1px 3px #000; margin-right: 2px; }
+  #top a.home { display: inline-flex; align-items: center; text-decoration: none; color: #fff; background: #2c3440; border-radius: 8px; padding: 6px 9px; font-weight: 700; font-size: 13px; }
+  #top button { font-size: 13px; padding: 6px 8px; background: rgba(40,44,50,.88); }
+  #top button.on { background: #2c6cb5; }
+  @media (max-width: 1250px) { #top .title { display: none; } }
+  @media (max-width: 1000px) { #top kbd, #top .lbl2 { display: none; } #top button { padding: 5px 6px; font-size: 12px; } #top a.home { padding: 5px 7px; font-size: 12px; } #top .hl { display: none; } }
+  #score { position: fixed; top: 6px; right: 8px; z-index: 5; display: flex; gap: 6px; align-items: center; }
+  #ptsChip { font-weight: 800; font-size: 14px; background: rgba(20,22,26,.85); padding: 6px 10px; border-radius: 8px; }
+  #ptsChip.neg { color: #ff6b5e; }
+  #mistBtn { font-size: 13px; padding: 6px 9px; background: rgba(110,40,30,.9); }
+  #timer { font-weight: 800; font-size: 14px; background: rgba(20,22,26,.85); padding: 6px 10px; border-radius: 8px; color: #ffd84a; }
+  body.testMode #ptsChip, body.testMode #mistBtn { display: none; }
+  #testBadge { position: fixed; top: 44px; right: 8px; z-index: 5; background: #7c2d12; color: #fff; font-weight: 900; padding: 3px 9px; border-radius: 6px; font-size: 12px; }
+
+  /* goal box */
+  #goal { position: fixed; top: 44px; left: 50%; transform: translateX(-50%); z-index: 4; width: min(520px, calc(100% - 330px)); min-width: 300px;
+    background: rgba(14,24,40,.86); border: 2px solid #2a4f80; border-radius: 10px; padding: 6px 10px; pointer-events: none; }
+  #goalStep { font-size: 11px; font-weight: 800; letter-spacing: 1px; color: #4dff66; }
+  #goalText { font-size: 15px; font-weight: 800; line-height: 1.25; }
+  #goalHint { font-size: 12px; color: #c4d3e6; line-height: 1.3; margin-top: 2px; }
+
+  /* messages */
+  #msg { position: fixed; top: 34%; left: 50%; transform: translateX(-50%); background: rgba(20,60,110,.92); padding: 8px 16px; border-radius: 10px; font-weight: 800;
+    z-index: 6; text-align: center; max-width: min(560px, 92vw); pointer-events: none; font-size: 16px; }
+  #minus { position: fixed; left: 50%; top: 46%; transform: translateX(-50%); z-index: 6; color: #ff5a5a; font-size: 34px; font-weight: 900; text-shadow: 0 2px 6px #000; pointer-events: none; }
+  #tipBox { position: fixed; left: 12px; top: 92px; z-index: 6; width: min(330px, 40vw); background: rgba(60,30,20,.94); border: 2px solid #e3a33a; color: #ffe2b0;
+    border-radius: 10px; padding: 7px 10px; font-size: 13px; line-height: 1.35; pointer-events: none; }
+  #tipBox b { display: block; color: #ffb36b; }
+  #lookBadge { position: fixed; top: 50%; left: 50%; transform: translate(-50%,-50%); z-index: 3; font-weight: 900; font-size: 15px; color: #ffd84a; background: rgba(0,0,0,.55);
+    padding: 4px 10px; border-radius: 8px; pointer-events: none; }
+  #coolBadge { position: fixed; top: 44px; right: 214px; z-index: 4; font-weight: 900; font-size: 12px; color: #0b3550; background: rgba(200,232,250,.92); padding: 3px 8px; border-radius: 6px; pointer-events: none; }
+
+  /* dash */
+  #dash { position: fixed; right: 8px; top: 44px; z-index: 4; width: 196px; background: rgba(14,16,20,.88); border: 2px solid #2d333b; border-radius: 10px; padding: 6px 8px;
+    font-size: 12px; pointer-events: none; }
+  #dash .r { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; line-height: 1.35; }
+  #dash .r b { font-size: 15px; }
+  #dash .big { font-size: 26px !important; }
+  #travel { font-size: 13px; font-weight: 900; letter-spacing: .5px; color: #4dff66; text-align: center; white-space: nowrap; background: rgba(255,255,255,.06); border-radius: 5px; margin: 2px 0; }
+  #travel.pw { color: #ffb020; }
+  #lamps { display: flex; gap: 5px; margin-top: 3px; flex-wrap: wrap; }
+  #lamps span { font-size: 10px; font-weight: 900; padding: 1px 5px; border-radius: 4px; background: #222831; color: #556; }
+  #lamps span.lit { background: #7f1d1d; color: #ffb4b4; } #lamps span.ok { background: #14532d; color: #a7f3c0; }
+  #limitSign { display: inline-block; background: #fff; color: #111; border: 2px solid #111; border-radius: 4px; font-weight: 900; padding: 0 4px; font-size: 13px; }
+
+  /* touch controls */
+  #controls { position: fixed; left: 0; right: 0; bottom: 0; height: 170px; z-index: 4; pointer-events: none; }
+  #controls > * { pointer-events: auto; }
+  #wheelWrap { position: absolute; left: 14px; bottom: 10px; width: 150px; height: 150px; touch-action: none; cursor: grab; }
+  #wheel { width: 100%; height: 100%; }
+  #hornBtn { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 56px; height: 56px; border-radius: 50%; background: #3b3f46; font-size: 11px; padding: 0; border: 2px solid #666; }
+  #hornBtn.on { background: #c98a00; }
+  #glanceBtn { position: absolute; left: 176px; bottom: 12px; width: 64px; height: 48px; font-size: 11px; line-height: 1.1; background: rgba(40,44,50,.92); padding: 2px; }
+  #glanceBtn.on { background: #2c6cb5; }
+  #hyd { position: absolute; right: 196px; bottom: 10px; display: grid; grid-template-columns: 70px; gap: 5px; }
+  #hyd button { height: 52px; font-size: 12px; line-height: 1.1; background: rgba(30,60,100,.92); padding: 2px; }
+  #hyd button.on { background: #2c6cb5; }
+  #brakeBtn { position: absolute; right: 104px; bottom: 10px; width: 84px; height: 84px; background: #8c1e1e; font-size: 16px; }
+  #brakeBtn.on { background: #e33; }
+  #thrBtn { position: absolute; right: 12px; bottom: 10px; width: 84px; height: 150px; background: rgba(30,32,36,.92); border: 2px solid #555; border-radius: 10px; overflow: hidden; touch-action: none; }
+  #thrBtn .mid { position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: #888; }
+  #thrFill { position: absolute; left: 0; right: 0; top: 50%; height: 0; background: linear-gradient(#5ee36b, #1a9a3a); }
+  #thrFill.pw { background: linear-gradient(#f59e0b, #c2410c); }
+  #thrBtn .t, #thrBtn .b { position: absolute; left: 0; right: 0; text-align: center; font-size: 11px; font-weight: 900; line-height: 1.1; pointer-events: none; }
+  #thrBtn .t { top: 6px; color: #a7f3c0; } #thrBtn .b { bottom: 6px; color: #fcd34d; }
+  @media (max-height: 520px) {
+    #controls { height: 128px; }
+    #wheelWrap { width: 112px; height: 112px; left: 8px; bottom: 6px; }
+    #hornBtn { width: 42px; height: 42px; font-size: 9px; }
+    #glanceBtn { left: 126px; bottom: 6px; width: 54px; height: 40px; font-size: 10px; }
+    #hyd { right: 156px; bottom: 6px; grid-template-columns: 60px; gap: 3px; } #hyd button { height: 40px; font-size: 10px; }
+    #brakeBtn { right: 82px; bottom: 6px; width: 68px; height: 66px; font-size: 13px; }
+    #thrBtn { right: 8px; bottom: 6px; width: 68px; height: 116px; }
+    #dash { width: 160px; font-size: 10px; padding: 4px 6px; top: 40px; } #dash .r b { font-size: 12px; } #dash .big { font-size: 18px !important; } #travel { font-size: 11px; }
+    #goal { top: 40px; padding: 4px 8px; width: min(440px, calc(100% - 360px)); min-width: 250px; } #goalText { font-size: 13px; } #goalHint { font-size: 11px; }
+    #tipBox { top: 104px; font-size: 12px; width: min(260px, 32vw); }
+    #score { gap: 4px; } #ptsChip, #timer { font-size: 12px; padding: 5px 7px; } #mistBtn { font-size: 11px; padding: 5px 6px; }
+    #top { right: 190px; }
+    #coolBadge { right: 176px; top: 40px; }
+  }
+
+  /* settings panel */
+  #setPanel { position: fixed; top: 44px; left: 8px; z-index: 25; width: min(440px, calc(100vw - 16px)); max-height: calc(100vh - 52px); max-height: calc(100dvh - 52px);
+    overflow-y: auto; background: rgba(24,27,32,.98); border: 2px solid #3a4b63; border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; gap: 7px; font-size: 13px; }
+  #setPanel .row { display: flex; flex-wrap: wrap; gap: 6px; }
+  #setPanel button { font-size: 13px; padding: 7px 10px; background: #3a3f46; }
+  #setPanel button.on { background: #2c6cb5; }
+  #setPanel .help { font-size: 12px; line-height: 1.5; color: #cfd8e3; border-top: 1px solid #3a4b63; padding-top: 6px; }
+  #setPanel .help b { color: #fff; }
+  #setPanel a { color: #9cc9ff; }
+  #setPanel h4 { margin: 4px 0 0; font-size: 13px; color: #ffd84a; }
+  #padTest { font-size: 11px; line-height: 1.45; color: #cfd8e3; background: #1d2530; border-radius: 8px; padding: 6px 8px; }
+  #padTest small span { margin-right: 8px; white-space: nowrap; }
+
+  /* cards */
+  .over { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 30; padding: 10px; background: rgba(0,0,0,.45); }
+  .card { background: #2b2e33; border-radius: 12px; padding: 14px 18px; width: min(560px, 100%); max-height: calc(100vh - 20px); max-height: calc(100dvh - 20px); overflow-y: auto;
+    box-shadow: 0 4px 24px rgba(0,0,0,.6); }
+  .card h2 { margin: 2px 0 8px; font-size: 22px; color: #ffcc33; }
+  .card p { line-height: 1.4; margin: 6px 0; }
+  .card .btns { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 10px; }
+  .card .btns button { font-size: 16px; padding: 9px 18px; background: #1a9a3a; }
+  .card .btns button.alt { background: #3a3f46; }
+  #menu .item { display: block; width: 100%; text-align: left; margin: 5px 0; font-size: 15px; padding: 8px 12px; background: #353a42; }
+  #menu .item span { display: block; font-weight: 400; font-size: 12px; color: #ccc; }
+  #menu .item.done b::after { content: '  ✔'; color: #4dff66; }
+  #menu .item:hover, #menu .item:focus { background: #3e5878; }
+  .mlist { list-style: none; margin: 8px 0; padding: 0; text-align: left; max-height: 40vh; overflow-y: auto; font-size: 13px; }
+  .mlist li { padding: 5px 0; border-top: 1px solid #444; } .mlist li:first-child { border-top: 0; }
+  .mlist .mt { color: #9fb8d8; margin-right: 6px; } .mlist .mw { display: block; color: #cfd8e3; font-size: 12px; }
+  .mlist li.none { color: #9fe0a8; }
+  #done .card { border: 3px solid #4dff66; }
+  #doneVerdict { font-size: 22px; font-weight: 900; } #doneVerdict.pass { color: #4dff66; } #doneVerdict.fail { color: #ff4a3d; }
+  #stanceRow button { flex: 1; }
+
+  /* vocab labels */
+  #vocabLayer { position: fixed; inset: 0; z-index: 3; pointer-events: none; }
+  .vl { position: absolute; transform: translate(-50%, -100%); background: rgba(255,214,0,.95); color: #111; font-weight: 900; font-size: 12px; padding: 2px 6px; border-radius: 5px;
+    white-space: nowrap; box-shadow: 0 1px 4px rgba(0,0,0,.6); }
+  .vl::after { content: ''; position: absolute; left: 50%; bottom: -14px; width: 2px; height: 14px; background: #ffd600; transform: translateX(-50%); }
+  .vl.ctl { background: rgba(120,200,255,.95); } .vl.ctl::after { background: #78c8ff; }
+  .vl.idea { background: rgba(140,255,160,.95); } .vl.idea::after { background: #8cffa0; }
+  #gloss { position: fixed; left: 8px; top: 92px; bottom: 140px; width: min(300px, 36vw); z-index: 5; overflow-y: auto; background: rgba(20,22,26,.92); border: 2px solid #ffd600;
+    border-radius: 10px; padding: 6px 9px; font-size: 12px; line-height: 1.35; }
+  #gloss h3 { margin: 2px 0 4px; font-size: 14px; color: #ffd600; }
+  #gloss p { margin: 3px 0; } #gloss b { color: #fff; }
+  @media (max-height: 520px) { #gloss { top: 40px; bottom: 8px; font-size: 11px; width: min(250px, 32vw); } .vl { font-size: 10px; padding: 1px 4px; } .card { padding: 10px 14px; } }
+  body.vocabOn #controls, body.vocabOn #goal, body.vocabOn #tipBox { display: none !important; }
+
+  /* FORK CAMERA inset (sim.js draws the picture inside this frame) */
+  #fcLabel { position: fixed; left: 50%; transform: translateX(-50%); bottom: 12px; width: 330px; height: 204px; z-index: 3; border: 3px solid #ffd84a; border-radius: 8px; pointer-events: none; }
+  #fcLabel span { position: absolute; left: 0; right: 0; top: 0; height: 18px; background: #ffd84a; color: #111; font-size: 10px; font-weight: 900; text-align: center; line-height: 18px; white-space: nowrap; overflow: hidden; }
+  @media (max-height: 520px) { #fcLabel { width: 200px; height: 124px; bottom: 6px; left: calc(50% - 40px); } #fcLabel span { font-size: 8px; } }
+  /* KEY GUIDE (only the keys for this lesson; a row lights up while you use it) */
+  #keyGuide { position: fixed; left: 8px; bottom: 178px; z-index: 4; width: 236px; max-height: calc(100vh - 290px); overflow-y: auto; background: rgba(14,16,20,.86);
+    border: 2px solid #2d333b; border-radius: 10px; padding: 4px 7px; font-size: 12px; pointer-events: none; }
+  #keyGuide .kgh { font-size: 10px; font-weight: 900; letter-spacing: 1px; color: #ffd84a; margin-bottom: 2px; }
+  #keyGuide .kgh small { color: #9fb8d8; letter-spacing: 0; font-weight: 700; }
+  #keyGuide .kr { display: flex; align-items: center; gap: 5px; padding: 1px 3px; border-radius: 5px; line-height: 1.3; }
+  #keyGuide .kr b { min-width: 46px; text-align: center; font-size: 11px; background: rgba(255,255,255,.14); border-radius: 4px; padding: 0 4px; white-space: nowrap; }
+  #keyGuide .kr span { flex: 1; }
+  #keyGuide .kr small { color: #9fb8d8; font-size: 10px; white-space: nowrap; }
+  #keyGuide .kr.hit { background: #2c6cb5; } #keyGuide .kr.hit b { background: #ffd84a; color: #111; }
+  body.vocabOn #keyGuide { display: none !important; }
+  @media (max-height: 520px) { #keyGuide { bottom: 134px; top: auto; width: 190px; font-size: 10px; max-height: calc(100vh - 180px); padding: 2px 5px; } #keyGuide .kr b { min-width: 38px; font-size: 9px; } #keyGuide .kr small { display: none; }
+    body.tipOn #keyGuide { display: none !important; } }
+  /* portrait phones */
+  #rotate { display: none; }
+  @media (orientation: portrait) and (max-width: 700px) and (pointer: coarse) {
+    #rotate { display: flex; position: fixed; inset: 0; z-index: 60; align-items: center; justify-content: center; padding: 24px; background: #111827; text-align: center; }
+    #rotate h2 { color: #ffd84a; }
+  }
+  body #rrNewBuild { top: 46px; bottom: auto; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "../../assets/three/three.module.min.js" } }
+</script>
+</head>
+<body>
+<div id="view"></div>
+<div id="vocabLayer" hidden></div>
+
+<div id="top">
+  <span class="title">JACK READY</span>
+  <a class="home" href="../" title="Back to Operating Vehicles">&#8962;<span class="hl">&nbsp;LESSONS</span></a>
+  <button id="lessonBtn" title="Pick a lesson (0 to 7)">LESSON</button>
+  <button id="stanceBtn" title="Stance: you ride sideways, facing the LEFT or the RIGHT side of the jack (T)">STANCE: R<kbd>T</kbd></button>
+  <button id="viewBtn" title="Camera: platform, chase or overhead (V)">VIEW<kbd>V</kbd></button>
+  <button id="lookBtn" title="Glance the other way for a moment (B)">GLANCE<kbd>B</kbd></button>
+  <button id="vocabBtn" title="Show or hide the names of the jack's parts (G)">VOCAB<kbd>G</kbd></button>
+  <button id="leaveBtn" title="Step off the jack: stopped, load set down, forks lowered first (L)">STEP OFF<kbd>L</kbd></button>
+  <button id="keysBtn" title="Show or hide the KEY GUIDE: the keys for this lesson">KEYS</button>
+  <button id="setBtn" title="Settings, keys, help and sources (Esc)">&#9881;<span class="lbl2"> SETTINGS</span></button>
+</div>
+<div id="score"><span id="timer" hidden>10:00</span><span id="ptsChip">Points: 0</span><button id="mistBtn">MISTAKES (0)</button></div>
+<div id="testBadge" hidden>TEST</div>
+<div id="coolBadge" hidden>&#10052; COOLER 2°C</div>
+
+<div id="goal"><div id="goalStep">LESSON</div><div id="goalText">Pick a lesson</div><div id="goalHint"></div></div>
+<div id="dash">
+  <div class="r"><span>Speed</span><b><span id="spd" class="big">0</span> km/h</b></div>
+  <div class="r"><span>Limit</span><span id="limitSign">8</span></div>
+  <div id="travel">FORKS FIRST</div>
+  <div class="r"><span>Forks</span><b id="forkShow">down</b></div>
+  <div class="r"><span>Load</span><b id="loadShow">none</b></div>
+  <div class="r"><span>Stance</span><b id="stanceShow">RIGHT</b></div>
+  <div id="lamps"><span id="lHorn">HORN</span><span id="lPad" hidden class="ok">PAD</span></div>
+</div>
+<div id="lookBadge" hidden>GLANCING THE OTHER WAY</div>
+<div id="msg" hidden></div>
+<div id="minus" hidden>&minus;1</div>
+<div id="tipBox" hidden></div>
+<div id="gloss" hidden></div>
+<div id="fcLabel" hidden><span>FORK CAMERA: line the fork tips up with the two dark pockets</span></div>
+<div id="keyGuide" hidden><div class="kgh">KEYS FOR THIS LESSON <small id="kgDev"></small></div><div id="kgRows"></div></div>
+
+<div id="controls">
+  <div id="wheelWrap" title="Steering: drag left / right (A / D)">
+    <svg id="wheel" viewBox="-100 -100 200 200">
+      <circle r="88" fill="none" stroke="#202226" stroke-width="18"/><circle r="88" fill="none" stroke="#3a3d42" stroke-width="4"/>
+      <path d="M -80 -8 L -30 -6 L -30 8 L -80 10 Z M 80 -8 L 30 -6 L 30 8 L 80 10 Z" fill="#26282c"/>
+      <circle cx="0" cy="-88" r="13" fill="#e8742a" stroke="#111" stroke-width="3"/>
+    </svg>
+    <button id="hornBtn" title="Horn (H)">HORN<br><kbd>H</kbd></button>
+  </div>
+  <button id="glanceBtn" title="Glance the other way (B)">GLANCE<br>OTHER WAY</button>
+  <div id="hyd">
+    <button data-h="up" title="Raise the forks (hold Up arrow)">RAISE &#9650;<kbd>&uarr;</kbd></button>
+    <button data-h="down" title="Lower the forks (hold Down arrow)">LOWER &#9660;<kbd>&darr;</kbd></button>
+  </div>
+  <button id="brakeBtn" title="Brake (hold Space)">BRAKE<br><kbd>Space</kbd></button>
+  <div id="thrBtn" title="Throttle (twist grip): slide UP = forks first (W), slide DOWN = power unit first (S)"><div class="mid"></div><div id="thrFill"></div><div class="t">&#9650; FORKS<br>FIRST <kbd>W</kbd></div><div class="b">POWER UNIT<br>FIRST &#9660; <kbd>S</kbd></div></div>
+</div>
+
+<div id="setPanel" hidden>
+  <div class="row">
+    <button id="modeBtn" title="PRACTICE: a -1 and a tip show for each mistake. TEST: nothing shows until the finish card.">MODE: PRACTICE</button>
+    <button id="soundBtn">SOUND: ON</button>
+    <button id="centreBtn" title="ON: the steering straightens by itself when you let go (easier).">SELF-CENTRING STEERING: ON</button>
+    <button id="pauseBtn">PAUSE<kbd>P</kbd></button>
+    <button id="keysSet" title="The small card that lists the keys for this lesson">KEY GUIDE: ON</button>
+  </div>
+  <h4>Stance (how you stand on the platform)</h4>
+  <div class="row" id="stanceRow"><button id="stL">LEFT: face the left side</button><button id="stR">RIGHT: face the right side</button></div>
+  <div class="row"><button id="tiltBtn" title="Phones: tilt the phone left / right to steer">TILT STEERING: OFF</button><button id="vibBtn">VIBRATION</button></div>
+  <div id="tiltBox"></div>
+  <h4>Game controller (USB or Bluetooth)</h4>
+  <div id="padTest">No controller found. Plug one in (or turn on Bluetooth) and press any button.</div>
+  <div class="help" style="border-top:0;padding-top:0">Left stick = steer · RT = drive forks first · LT = drive power unit first · B = brake · right stick up / down = raise / lower forks · A = horn · X = glance the other way · Y = view · LB = stance left / right · D-pad right = step off · Back = vocab · Start = pause</div>
+  <div class="help keys"><b>Keys:</b> W drive forks first · S drive power unit first (hold Shift with W or S to go faster) · Space brake · A / D steer · &uarr; / &darr; raise / lower the forks · H horn · B glance the other way · T stance (left / right) · V view · G vocab · L step off · P pause · M mistakes list · Esc settings</div>
+  <div class="help"><b>How the throttle works here:</b> a real ride-on jack has a twist grip on the control handle. Twist one way and it drives forks first, twist the other way and it drives power unit first. Let go and it slows down by itself. Here: W is forks first, S is power unit first, and Space is the brake. A and D always turn the jack toward the way you are looking (the way you are going).</div>
+  <div class="help"><b>Why the forks swing wide:</b> the drive and steer wheel is right under the operator's platform, so the jack pivots under your feet. When you turn, the long forks (and the pallet on them) swing out in a big arc. Before every turn, look at the fork tips and leave room on the outside of the turn, or you catch the pallets beside you.</div>
+  <div class="help"><b>The rules this simulator checks (each mistake costs 1 point):</b> sound the horn at every intersection, doorway and strip door (yellow HORN boxes) · walking speed (8 km/h on the main floor, 5 km/h in rooms, the cooler, the hallway and the trailer) · look where you are going · lift the pallet clear of the floor before you move it · forks all the way under the pallet · don't hit walls, pallets, people, cones or the other jack · stay well away from people walking (some wear headphones and can't hear your horn) · let the other jack pass in a narrow hallway · step off only when stopped, with the load set down and the forks lowered, and never in an intersection.</div>
+  <div class="help"><b>This is a simplified simulator.</b> It is for learning the ideas, not a licence. At work, only a trained and authorized worker may run a powered pallet truck, after training on that truck at that workplace. Sources:
+    <a href="https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.178" target="_blank" rel="noopener">OSHA 1910.178 (n)(4): slow down and sound the horn at cross aisles and where vision is blocked</a> ·
+    <a href="https://www.osha.gov/etools/powered-industrial-trucks/workplace/pedestrian-traffic" target="_blank" rel="noopener">OSHA eTool: Pedestrian traffic</a> ·
+    <a href="https://www.ccohs.ca/oshanswers/safety_haz/forklift/control.html" target="_blank" rel="noopener">CCOHS: Maintaining truck control</a> ·
+    <a href="https://www.ontario.ca/document/guideline-safe-operation-and-maintenance-powered-lift-trucks" target="_blank" rel="noopener">Ontario: Guideline for the safe operation of powered lift trucks</a> ·
+    <a href="https://ohsguide.worksafenb.ca/topic/lifttrucks.html" target="_blank" rel="noopener">WorkSafeNB: Industrial lift trucks</a> ·
+    <a href="https://www.wcb.mb.ca/topics/powered-mobile-equipment/" target="_blank" rel="noopener">SAFE Work Manitoba / WCB: Powered mobile equipment</a></div>
+  <div class="row"><a href="/" style="padding:6px 12px;border-radius:8px;background:#2c3440;color:#fff;text-decoration:none;font-weight:700">&#8962; Home</a><a href="../" style="padding:6px 12px;border-radius:8px;background:#2c3440;color:#fff;text-decoration:none;font-weight:700">&larr; Operating Vehicles</a><a href="../forklift/" style="padding:6px 12px;border-radius:8px;background:#2c3440;color:#fff;text-decoration:none;font-weight:700">Next vehicle: Forklift &rarr;</a></div>
+  <div style="font-size:11px;color:#8a97a8">Build <span id="buildShow"></span></div>
+</div>
+
+<div class="over" id="menu" hidden><div class="card">
+  <h2>Jack Ready: pallet jack lessons</h2>
+  <p style="font-size:13px;margin-top:0">Easy to hard. New? Start with Lesson 0. A ride-on pallet jack pivots right under your feet, so the long forks swing <b>wide</b> when you turn. You ride sideways and your head turns to where you are going. Each mistake costs 1 point and you keep going.</p>
+  <div id="menuList"></div>
+  <div class="btns"><button id="menuClose" class="alt">CLOSE</button></div>
+</div></div>
+<div class="over" id="start" hidden><div class="card">
+  <h2 id="startTitle"></h2><p id="startText"></p><p id="startGoals" style="font-size:13px;color:#cfd8e3"></p>
+  <p style="font-size:12px;color:#9fb8d8" class="keys">Keys: W forks first · S power unit first · Space brake · A / D steer · &uarr; &darr; forks · H horn · B glance · T stance · V view · G vocab · L step off</p>
+  <div class="btns"><button id="goBtn">START <kbd>Enter</kbd></button><button id="startMenu" class="alt">ALL LESSONS</button></div>
+</div></div>
+<div class="over" id="done" hidden><div class="card">
+  <h2 id="doneTitle">Lesson complete!</h2><p id="doneVerdict" hidden></p><p id="doneText"></p><ol class="mlist" id="doneList"></ol>
+  <div class="btns"><button id="doneNext">NEXT LESSON</button><button id="doneAgain" class="alt">AGAIN</button><button id="doneMenu" class="alt">ALL LESSONS</button></div>
+</div></div>
+<div class="over" id="mlist" hidden><div class="card">
+  <h2>Mistakes</h2><ol class="mlist" id="mlistOl"></ol>
+  <div class="btns"><button id="mlistRestart" class="alt">RESTART LESSON</button><button id="mlistClose">CLOSE</button></div>
+</div></div>
+<div class="over" id="pauseCard" hidden><div class="card" style="text-align:center"><h2>Paused</h2><p>Press P (or Start on a controller) to keep going.</p><div class="btns"><button id="unpause">KEEP GOING</button></div></div></div>
+<div id="rotate"><div><h2>Turn your phone sideways</h2><p>The pallet jack needs the wide view: steering on the left, forks and throttle on the right.</p><p style="font-size:13px;color:#9fb8d8">Not turning? Check that rotation lock is off.</p></div></div>
+
+<script src="/assets/tilt.js?v=1"></script>
+<script src="/assets/haptics.js?v=1"></script>
+<script>window.RR_BUILD = '20261201-pj1';</script>
+<script type="module" src="sim.js?v=pj1"></script>
+<script src="buildcheck.js?v=1"></script>
+<script src="/assets/tester.js?v=4"></script>
+</body>
+</html>

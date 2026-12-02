@@ -1,5 +1,12 @@
 [
   {
+    "id": "pallet-jack-pj1-dec1",
+    "date": "Dec 1",
+    "title": "New: Jack Ready ride-on pallet jack simulator (8 lessons)",
+    "url": "/driving/pallet-jack/",
+    "note": "Starter vehicle before the forklift. Rides sideways (left or right stance, T), pivots under your feet so the forks swing wide, forks lift about 17 cm. Horn at every HORN box. Lessons: controls and pivot, pick up and set down, horn at intersections (workers with headphones don't stop), narrow hallway with an oncoming jack, strip doors into the cooler, unloading and loading a trailer, timed job. W = forks first, S = power unit first, Space = brake."
+  },
+  {
     "id": "forklift-fl3-dec1",
     "date": "Dec 1",
     "title": "Forklift fl3: green fork laser, fork camera on/off, bird's-eye, look left/right, height gauge",
