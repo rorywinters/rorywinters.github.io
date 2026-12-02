@@ -1,5 +1,12 @@
 [
   {
+    "id": "blender53-minis-dec1",
+    "date": "Dec 1",
+    "title": "Blender 5.3: 6 'Now Easier' mini lessons (first group)",
+    "url": "/blender5.3/#cat-now-easier-in-5-3",
+    "note": "5-minute before-and-afters: Outliner order, Edit Mode sizes, Loop Tools built in, one-click Bloom, Grease Pencil select in Draw Mode, Ripple Delete. Placed as the first group, so all 5.3 lesson numbers moved up by 6."
+  },
+  {
     "id": "blender53-11-more-dec1",
     "date": "Dec 1",
     "title": "Blender 5.3: 11 more lessons (21 total), two new groups",
