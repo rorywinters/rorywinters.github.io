@@ -20,7 +20,7 @@
 //  Test hook: window.MX (start, advance, auto, state, press, release, vocab ...).
 // ==========================================================
 import * as THREE from 'three';
-import { buildDirtTrack } from './dirt-track.js?v=1';
+import { buildDirtTrack } from './dirt-track.js?v=2';
 import { makeDirtBike } from './bike.js?v=1';
 
 const $ = (id) => document.getElementById(id);
@@ -60,7 +60,7 @@ export const TUNE = {
   KEY_GAS: 0.65,                                      // W alone = a steady throttle; Shift + W = full
   WARN_AT: 0.88,                                      // grip used (of the limit) where the gauge turns yellow and NEAR THE LIMIT shows
 };
-const GRIP = { track: 0.8, berm: 0.85, pad: 0.8, loose: 0.55, grass: 0.5, out: 0.5 };
+const GRIP = { track: 0.92, berm: 0.98, pad: 0.92, loose: 0.66, grass: 0.6, out: 0.6 };   // mx-9 (Rory): falls less (was 0.8 / 0.85 / 0.8 / 0.55 / 0.5)
 const SURF_NAME = { track: 'hard-packed dirt', berm: 'the berm', pad: 'the pit area', loose: 'loose dirt at the edge', grass: 'grass', out: 'grass' };
 
 // ---------- renderer, scene, camera ----------
@@ -183,7 +183,7 @@ function physStep(dt, inp) {
     const room = Math.sqrt(Math.max(0, P.mu * P.mu - lat * lat)) * G;
     let brakeDec = inp.front * TUNE.FRONT + inp.rear * TUNE.REAR;
     P.skid = '';
-    if (v > 3 && inp.front > 0.3 && Math.abs(rel) > 12 * DEG && inp.front * TUNE.FRONT > 0.62 * room)
+    if (v > 3 && inp.front > 0.3 && Math.abs(rel) > 12 * DEG && inp.front * TUNE.FRONT > 0.85 * room)
       return fall('Front brake while leaning', 'You grabbed the front brake while leaning ' + Math.round(Math.abs(P.lean) / DEG) + '°, and the front tyre slid out (a low-side). Brake BEFORE the turn, while the bike is straight up.');
     if (v > 0.3 && brakeDec > room) { P.skid = inp.front > 0.3 ? 'front' : 'rear'; brakeDec = room * 0.9; }
     if (v > 0.02) acc -= brakeDec;
@@ -198,12 +198,12 @@ function physStep(dt, inp) {
     P.warn = '';
     if (v > 2 && lat > muEff) {
       P.overT += dt; P.warn = 'SLIDING!';
-      if (P.overT > 0.28) return fall('Too much lean', 'Too much lean (' + Math.round(Math.abs(P.lean) / DEG) + '°) for the grip on ' + SURF_NAME[surf] + '. The tyres slid out: a low-side. Go slower into the turn, so you need less lean' + (surf === 'loose' || surf === 'grass' ? ', and stay on the packed dirt.' : '.'));
+      if (P.overT > 0.75) return fall('Too much lean', 'Too much lean (' + Math.round(Math.abs(P.lean) / DEG) + '°) for the grip on ' + SURF_NAME[surf] + '. The tyres slid out: a low-side. Go slower into the turn, so you need less lean' + (surf === 'loose' || surf === 'grass' ? ', and stay on the packed dirt.' : '.'));
     } else { P.overT = Math.max(0, P.overT - dt); if (v > 2 && P.grip > TUNE.WARN_AT) P.warn = 'NEAR THE GRIP LIMIT'; }
     // ---- too much throttle while leaned on a flat (not banked) surface: the rear wheel spins and slides
     if (v > 4 && surf !== 'berm' && Math.abs(rel) > 20 * DEG && gas > 0.82) {
       P.slideT += dt; P.warn = 'REAR WHEEL SLIDING!';
-      if (P.slideT > 0.45) return fall('Too much throttle in a turn', 'Too much throttle while leaned over on a flat turn: the back tyre spun and slid out. In flat turns, sit down and roll the throttle on gently ({GAS}, not {FULL}).');
+      if (P.slideT > 0.9) return fall('Too much throttle in a turn', 'Too much throttle while leaned over on a flat turn: the back tyre spun and slid out. In flat turns, sit down and roll the throttle on gently ({GAS}, not {FULL}).');
     } else P.slideT = Math.max(0, P.slideT - dt * 2);
     // ---- steering: handlebars at walking speed, lean at speed (Road Ready moto/physics.js)
     const a = smooth(kmh, TUNE.BLEND_LOW, TUNE.BLEND_HIGH);
@@ -256,7 +256,7 @@ function physStep(dt, inp) {
   for (const c of T.colliders) {
     const dx = P.x - c.x, dz = P.z - c.z, rr = c.r + 0.45;
     if (dx * dx + dz * dz < rr * rr) {
-      if (P.v > 4.5) return fall('Ran into the hay bales', 'You ran wide into the hay bales: too fast for the turn. Slow down BEFORE the turn (brake while the bike is straight up), then lean.');
+      if (P.v > 6.5) return fall('Ran into the hay bales', 'You ran wide into the hay bales: too fast for the turn. Slow down BEFORE the turn (brake while the bike is straight up), then lean.');
       const dd = Math.sqrt(dx * dx + dz * dz) || 1; P.x = c.x + dx / dd * rr; P.z = c.z + dz / dd * rr; P.v = Math.min(P.v, 1); break;
     }
   }
@@ -265,7 +265,7 @@ function physStep(dt, inp) {
   const bumpy = feat && (feat.kind === 'whoops' || feat.kind === 'rollers');
   if (bumpy && !P.stand && kmh > 12) P.bounce += dt * (kmh - 12) / 14 * (feat.kind === 'whoops' ? 1.25 : 0.6);
   else P.bounce = Math.max(0, P.bounce - dt * 0.8);
-  if (P.bounce > 1.1) return fall('Bounced off', 'Sitting down over the ' + (feat ? feat.kind : 'bumps') + ' bounced you off the bike. STAND on the foot pegs ({STAND}) before the bumps, knees bent, and let the bike move under you.');
+  if (P.bounce > 1.6) return fall('Bounced off', 'Sitting down over the ' + (feat ? feat.kind : 'bumps') + ' bounced you off the bike. STAND on the foot pegs ({STAND}) before the bumps, knees bent, and let the bike move under you.');
   hapticsRumble(bumpy && P.v > 3 && !P.fallen);
   // ---- remember a safe spot (to pick the bike up after a fall)
   if (!P.air && Math.abs(P.lean) < 20 * DEG && (P.surf === 'track' || P.surf === 'pad' || P.surf === 'berm') && simT - (SAFE[SAFE.length - 1] || { t: -9 }).t > 0.5) {
@@ -279,6 +279,8 @@ function takeoff(inp) {
   P.lip = { gas: inp.gas, chop, brake, pinned, kmh: P.v * 3.6, s: P.s, t: simT };
   if (L.def && L.def.onTakeoff) L.def.onTakeoff(P.lip);
 }
+// mx-9: where on the tabletop the bike came down: 'top', 'down' (cleared it, on the downslope) or 'flat' (overshot)
+function tableZone() { const r = P.s - TABLE.s0; return r < TABLE.up + TABLE.top ? 'top' : r < TABLE.up + TABLE.top + TABLE.down ? 'down' : 'flat'; }
 function land(gH) {
   const slope = groundPitch(P.x, P.z, P.h);
   const diff = (P.pitch - slope) / DEG;
@@ -287,10 +289,10 @@ function land(gH) {
   P.air = false; P.y = gH; P.vy = P.v * Math.tan(slope); P.pitch = slope; P.pitchCtl = 0;
   if (airT < 0.28 && drop < 0.45) return;                           // a little skip over a bump
   P.landed = { diff, vn, airT, drop, t: simT };
-  if (Math.abs(P.lean) > 18 * DEG) return fall('Landed leaning', 'You landed with the bike leaned over. In the air, keep the bike straight up and the bars straight.');
-  if (vn > (P.stand ? 7.5 : 6)) return fall('Landed too hard', 'That landing was too hard (' + vn.toFixed(1) + ' m/s down into the ground). Land on the downslope of the jump, not on the flat, and STAND so your legs soak it up.');
-  if (diff > 28) return fall('Looped out', 'The front end was way up when you landed (' + Math.round(diff) + '°): the bike looped out. Keep a STEADY throttle on the jump face; don\'t twist it wide open in the air.');
-  if (diff < -22) return fall('Nose dive', 'The front wheel hit first (nose ' + Math.round(-diff) + '° down): a nose dive. Don\'t chop the throttle or brake on the jump face. Keep it steady all the way up.');
+  if (Math.abs(P.lean) > 26 * DEG) return fall('Landed leaning', 'You landed with the bike leaned over. In the air, keep the bike straight up and the bars straight.');
+  if (vn > (P.stand ? 9 : 7.5)) return fall('Landed too hard', 'That landing was too hard (' + vn.toFixed(1) + ' m/s down into the ground). Land on the downslope of the jump, not on the flat, and STAND so your legs soak it up.');
+  if (diff > 35) return fall('Looped out', 'The front end was way up when you landed (' + Math.round(diff) + '°): the bike looped out. Keep a STEADY throttle on the jump face; don\'t twist it wide open in the air.');
+  if (diff < -30) return fall('Nose dive', 'The front wheel hit first (nose ' + Math.round(-diff) + '° down): a nose dive. Don\'t chop the throttle or brake on the jump face. Keep it steady all the way up.');
   sound('thud', clamp(vn / 6, 0.2, 1)); haptic('bump');
   P.v *= Math.max(0.6, Math.cos(diff * DEG)) * (vn > 3.5 ? 0.92 : 1);
   if (Math.abs(diff) > 12) mistake(diff > 0 ? 'Landed nose high' : 'Landed nose low', 'Land with both wheels together, the bike level with the landing. ' + (diff > 0 ? 'Too much throttle in the air lifts the front.' : 'Chopping the throttle or braking on the face drops the front.'));
@@ -522,7 +524,7 @@ const LESSONS = [
     plan() { return trackPlan(FLAT1.s1 + 1, WHOOPS.s1 + 20); },
   },
   { id: 'jump', n: 7, name: 'Small jumps: steady throttle', short: 'Stand, steady throttle, land level',
-    info: 'The tabletop jump has a flat top, so a short jump lands safely on the top. STAND up, ride up the face with a STEADY throttle ({GAS}, about 30 km/h), don\'t chop the throttle or brake on the face, and land with both wheels together.',
+    info: 'The tabletop jump has a flat top, so a short jump lands safely on the top. STAND up, ride up the face with a STEADY throttle ({GAS}, about 30 km/h), don\'t chop the throttle or brake on the face, and land with both wheels together. (Clearing the whole top comes next, in Lesson 8.)',
     setup() { spawnTrack(feat('berm', 'Berm 2').s1 + 3); L.f.finish = TABLE.s1 + 12 - L.lastS; trackLine(TABLE.s0 - 6, 0xffd84a, 0.15); trackLine(TABLE.s1 + 12, 0xffffff); L.f.jumped = false; L.f.land = null; },
     goal() { return '<b>Tabletop:</b> stand up before the yellow line, steady throttle up the face, land level' + (L.f.land ? ' · landing: ' + (Math.abs(L.f.land.diff) <= 12 ? 'level' : L.f.land.diff > 0 ? 'nose high' : 'nose low') : '') + '<small>{GAS} = steady throttle. {FULL} in the air lifts the front; the rear brake ({REAR}) in the air drops it.</small>'; },
     onTakeoff(lip) {
@@ -542,7 +544,34 @@ const LESSONS = [
     result() { return (L.stats.lipKmh ? 'Speed on the lip: ' + Math.round(L.stats.lipKmh) + ' km/h. ' : '') + (L.f.land ? 'Landing: ' + (Math.abs(L.f.land.diff) <= 12 ? 'level (' : 'off by ') + Math.round(L.f.land.diff) + '°' + (Math.abs(L.f.land.diff) <= 12 ? ')' : '') + ', ' + L.f.land.airT.toFixed(2) + ' s in the air.' : ''); },
     plan() { return trackPlan(feat('berm', 'Berm 2').s1 + 3, TABLE.s1 + 25); },
   },
-  { id: 'lap', n: 8, name: 'Timed lap of the full track', short: 'Gate drop, one full lap',
+  { id: 'clear', n: 8, name: 'Clear the tabletop', short: 'More speed: fly over the top, land on the downslope',
+    info: 'Real motocross riders clear the whole tabletop: they jump off the face, fly over the flat top and land on the downslope on the far side. STAND up, then carry more speed up the face with a STEADY throttle: about 35 to 45 km/h on the lip. Too slow and you land on the top (safe, but try again faster). Too fast and you overshoot onto the flat ground (a hard landing).',
+    setup() { spawnTrack(feat('berm', 'Berm 2').s1 + 3); L.f.finish = TABLE.s1 + 12 - L.lastS; trackLine(TABLE.s0 - 6, 0xffd84a, 0.15); trackLine(TABLE.s0 + TABLE.up + TABLE.top, 0x4dff66, 0.15); trackLine(TABLE.s1 + 12, 0xffffff); L.f.jumped = false; L.f.land = null; L.f.zone = null; },
+    goal() { return '<b>Clear it:</b> stand, steady throttle, about 35 to 45 km/h on the lip, land past the green line' + (L.f.zone ? ' · landed: <b>' + (L.f.zone === 'down' ? 'on the downslope, CLEARED!' : L.f.zone === 'top' ? 'on the top (more speed)' : 'past the downslope (less speed)') + '</b>' : ' · now <b>' + Math.round(P.v * 3.6) + ' km/h</b>') + '<small>The green line is the end of the flat top. Build your speed out of Berm 2, then hold the throttle steady up the face ({GAS}).</small>'; },
+    onTakeoff(lip) {
+      if (!(lip.s > TABLE.s0 - 1 && lip.s < TABLE.s0 + TABLE.up + 2)) return;
+      L.f.jumped = true; L.stats.lipKmh = lip.kmh;
+      if (lip.brake) mistake('Braked on the jump face', 'Never brake on the face of a jump: it pitches the front down. Set your speed before the face.');
+      else if (lip.chop) mistake('Chopped the throttle', 'You closed the throttle on the face. Keep it steady all the way up, or the front drops in the air.');
+      if (!P.stand) mistake('Sitting on a jump', 'Stand on the foot pegs ({STAND}) before the jump face.');
+    },
+    onLand(l) {
+      if (!L.f.jumped || L.f.land) return;
+      L.f.land = l; L.f.zone = tableZone();
+      if (L.f.zone === 'down') say('CLEARED IT! Landed on the downslope', 2.2);
+      else if (L.f.zone === 'top') mistake('Landed on the top', 'You came up short and landed on the flat top (' + Math.round(L.stats.lipKmh || 0) + ' km/h on the lip). Carry more speed out of the berm: about 35 to 45 km/h on the lip.');
+      else mistake('Overshot the downslope', 'Too fast (' + Math.round(L.stats.lipKmh || 0) + ' km/h on the lip): you flew past the downslope and landed on the flat. Aim for about 35 to 45 km/h.');
+    },
+    tick() {
+      offTrack();
+      const pg = progress();
+      if (P.s > TABLE.s0 - 1 && P.s < TABLE.s0 + 1 && !P.stand) P.warn = 'STAND UP! ({STAND})';
+      return pg >= L.f.finish && !P.air;
+    },
+    result() { return (L.stats.lipKmh ? 'Speed on the lip: ' + Math.round(L.stats.lipKmh) + ' km/h. ' : '') + (L.f.zone === 'down' ? 'You cleared the tabletop!' : L.f.zone === 'top' ? 'Landed on the top: try more speed.' : L.f.zone === 'flat' ? 'Overshot: try a little less speed.' : ''); },
+    plan() { return trackPlan(feat('berm', 'Berm 2').s1 + 3, TABLE.s1 + 25); },
+  },
+  { id: 'lap', n: 9, name: 'Timed lap of the full track', short: 'Gate drop, one full lap',
     info: 'Wait behind the start gate. When it drops, ride one full lap: Berm 1, the rollers, flat turn 1, the whoops, Berm 2, the tabletop and the last flat turn, back to the gate. Stand on bumps and jumps, sit in the turns. Your best lap is saved on this computer.',
     setup() { spawnTrack(GATE.s0 - 2.2, { hold: true }); L.f.count = 3.2; T.gate.set(0); L.f.lap = null; lapSetup(); },
     goal() { return L.f.count > 0 ? '<b>Get ready:</b> the gate drops in ' + Math.ceil(L.f.count) + '<small>Throttle ready. Sit for the start.</small>' : '<b>Lap:</b> ' + fmtT(L.f.lapT || 0) + ' · ' + Math.round(100 * Math.min(1, (L.prog || 0) / T.length)) + '% of the lap' + (bestLap() ? '<small>Best lap: ' + fmtT(bestLap()) + '</small>' : '<small>Follow the track all the way round.</small>'); },

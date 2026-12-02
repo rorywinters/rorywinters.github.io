@@ -39,7 +39,7 @@ export function buildDirtTrack(THREE, opts = {}) {
     { turn: -90, R: 14, name: 'Flat turn 1' },
     { len: 50, name: 'Whoops straight', feats: [{ kind: 'whoops', at: 12, n: 9, L: 3.3, A: 0.42, name: 'Whoops' }] },
     { turn: 180, R: 15, berm: true, name: 'Berm 2' },
-    { len: 82, name: 'Jump straight', feats: [{ kind: 'tabletop', at: 24, up: 5.5, top: 8, down: 9, H: 1.4, name: 'Tabletop jump' }] },
+    { len: 82, name: 'Jump straight', feats: [{ kind: 'tabletop', at: 32, up: 5, top: 6, down: 10, H: 1.6, name: 'Tabletop jump' }  /* mx-9: longer run-up, steeper face, shorter top: about 30 km/h lands on top, about 35-45 km/h clears it */] },
     { turn: 90, R: 14, name: 'Flat turn 2' },
   ];
   const X = [], Z = [], HD = [];
@@ -304,7 +304,7 @@ export function buildDirtTrack(THREE, opts = {}) {
     if (f.kind === 'flat' && f.name === 'Flat turn 1') labels.push(Object.assign({ name: 'flat', text: 'FLAT TURN: no bank. Lean, sit, and use less throttle.' }, at(mid, 0, 1.4)));
     if (f.kind === 'whoops') labels.push(Object.assign({ name: 'whoops', text: 'WHOOPS: a row of small bumps close together. Stand up!' }, at(mid, 0, 1.6)));
     if (f.kind === 'rollers') labels.push(Object.assign({ name: 'rollers', text: 'ROLLERS: big, smooth bumps. Stand, let the bike roll over them.' }, at(mid, 0, 1.9)));
-    if (f.kind === 'tabletop') labels.push(Object.assign({ name: 'tabletop', text: 'TABLETOP: a jump with a flat top. Short jumps land on the top safely.' }, at(f.s0 + f.up + f.top / 2, 0, f.H + 1.2)));
+    if (f.kind === 'tabletop') labels.push(Object.assign({ name: 'tabletop', text: 'TABLETOP: a jump with a flat top. Short jumps land on the top safely; faster riders clear it and land on the downslope.' }, at(f.s0 + f.up + f.top / 2, 0, f.H + 1.2)));
     if (f.kind === 'gate') labels.push(Object.assign({ name: 'gate', text: 'START GATE: the bars drop and the race starts.' }, at(f.s0, -2, 1.6)));
   }
   labels.push(Object.assign({ name: 'bales', text: 'HAY BALES: soft walls on the outside of turns.' }, (() => { const b = bales[Math.floor(bales.length * 0.1)]; return { x: b.x, y: 1.2, z: b.z }; })()));
