@@ -3143,7 +3143,7 @@ function stepPlayer(dt) {
   sigCancelTick(dt);   // SIGCANCEL: the signal switches itself off after a real turn
   const TL = window.RR_TILT ? window.RR_TILT.step(P, dt, { gravel: SCENARIO === 'country' && crGravel(CRK.ps), auto: P.trans !== 'manual', moto: !!(typeof VEH !== 'undefined' && VEH) }) : null;   // build tilt: tiltdrive.js (also sets P.tilt for the motorcycle)
   if (VEH && VEH.step) {     // build 36 (moto): the vehicle's own physics; looking works the same
-    VEH.step(P, dt, { gas: keyGas, brake: keyBrake, clutch: keyClutch, grip: crGrip(), holdOn, rain, tilt: TL && TL.on ? P.tilt : null });   // build 36 (moto): tilt = lean / throttle / brake
+    VEH.step(P, dt, { gas: keyGas, brake: keyBrake, clutch: keyClutch, grip: crGrip(), holdOn, rain, tilt: TL && TL.on ? P.tilt : null, sGas: TL ? TL.sGas || 0 : 0, sBrake: TL ? TL.sBrake || 0 : 0 });   // build 36 (moto): tilt = lean / throttle / brake
     P.yaw += ((P.lookDeg || 0) * Math.PI / 180 - P.yaw) * Math.min(1, dt * 6);
     return;
   }
@@ -3162,7 +3162,7 @@ function stepPlayer(dt) {
     P.wheel = Math.abs(P.wheel) <= back ? 0 : P.wheel - Math.sign(P.wheel) * back;
   }
   if (TL && TL.on) P.wheel = TL.wheel;   // build tilt: tilt wins over the touch wheel while it's on
-  const gas = Math.max(P.gas, keyGas ? 0.7 : 0, TL && TL.on ? TL.gas : 0), brakeK = P.brake || keyBrake ? 1 : TL && TL.on ? TL.brake : 0, brake = brakeK > 0;   // build tilt: proportional tilt gas / brake
+  const gas = Math.max(P.gas, keyGas ? 0.7 : 0, TL && TL.on ? TL.gas : 0, TL ? TL.sGas || 0 : 0), brakeK = P.brake || keyBrake ? 1 : Math.max(TL && TL.on ? TL.brake : 0, TL ? TL.sBrake || 0 : 0), brake = brakeK > 0;   // build pd: + the phone THROTTLE SLIDER   // build tilt: proportional tilt gas / brake
   const clutch = P.clutch || keyClutch, g = P.gear, man = P.trans === 'manual';
   // P2: gears. dir = which way the engine pushes; max = top speed in that gear (m/s)
   let drive = 0, creep = 0, dir = g === 'R' ? -1 : 1, max = 1;

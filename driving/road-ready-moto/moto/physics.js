@@ -124,7 +124,7 @@ export function step(P, dt, inp) {
   // ---- inputs
   const keyS = (P.keyR ? 1 : 0) - (P.keyL ? 1 : 0);
   const T = P.padDown ? null : (inp.tilt && inp.tilt.on ? inp.tilt : V.tiltInput ? V.tiltInput() : null);   // phones: TILT (Tilt.read() via tiltdrive.js when .on, or ui.js's fallback)
-  P.tiltGas = T ? Math.max(0, T.fwd) : 0; P.tiltBrake = T ? Math.min(1, Math.max(0, -T.fwd) * 1.15) : 0;   // forward = throttle, back = both brakes (front 70 % of it)
+  P.tiltGas = Math.max(T ? Math.max(0, T.fwd) : 0, inp.sGas || 0); P.tiltBrake = Math.max(T ? Math.min(1, Math.max(0, -T.fwd) * 1.15) : 0, inp.sBrake || 0);   // build pd: + the phone THROTTLE SLIDER (up = throttle, down = both brakes)   // forward = throttle, back = both brakes (front 70 % of it)
   // build 37: keys, LEAN pad and tilt all ease toward what you ask for (TUNE.STEER_*), no steps
   const steerT = T && !keyS ? Math.max(-1, Math.min(1, T.steer)) : (P.leanIn !== null && P.leanIn !== undefined) ? P.leanIn : keyS;
   ease(P, 'steerK', steerT, dt);

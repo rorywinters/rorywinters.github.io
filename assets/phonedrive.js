@@ -3,9 +3,9 @@
 // Rory (Dec 2 2026): "a throttle running up the side of the phone screen", "rotate the phone to turn left and
 // right", and "I really like the 0 button for calibrating the phone position". Used by every vehicle in Driving.
 //
-// Load AFTER /assets/tilt.js:   <script src="/assets/tilt.js?v=1"></script><script src="/assets/phonedrive.js?v=1"></script>
+// Load AFTER /assets/tilt.js:   <script src="/assets/tilt.js?v=1"></script><script src="/assets/phonedrive.js?v=2"></script>
 //
-//   PhoneDrive.init({ mode: 'twoway' | 'oneway', fwdLabel, revLabel, onZero })
+//   PhoneDrive.init({ mode: 'twoway' | 'oneway', fwdLabel, revLabel, knob: [up, down, middle] words on the knob })
 //       Builds (phones / tablets only, or ?pd=1 to test on a laptop):
 //         - THROTTLE SLIDER down the left edge. twoway: middle = stop, up = forward, down = reverse.
 //           oneway: bottom = idle, up = more throttle. It SPRINGS BACK when you let go (like a deadman pedal).
@@ -40,7 +40,7 @@
     '#pdSlider{position:fixed;left:8px;bottom:10px;width:64px;height:min(330px,calc(100vh - 96px));height:min(330px,calc(100dvh - 96px));z-index:6;touch-action:none;' +
     'border-radius:14px;background:rgba(22,25,30,.9);border:2px solid #555;box-shadow:0 2px 10px rgba(0,0,0,.5);user-select:none;-webkit-user-select:none}' +
     '#pdSlider .fill{position:absolute;left:6px;right:6px;border-radius:8px;opacity:.9}' +
-    '#pdSlider .fill.f{background:linear-gradient(#5ee36b,#1a9a3a)}#pdSlider .fill.r{background:linear-gradient(#ff9a3d,#c2410c)}' +
+    '#pdSlider .fill.f{background:linear-gradient(#5ee36b,#1a9a3a)}#pdSlider .fill.r{background:linear-gradient(#ff9a3d,#c2410c)}#pdSlider.brk .fill.r{background:linear-gradient(#e33,#8c1e1e)}' +
     '#pdSlider .mid{position:absolute;left:0;right:0;height:3px;background:#fff;opacity:.7}' +
     '#pdSlider .zone{position:absolute;left:4px;right:4px;border:1px dashed rgba(255,255,255,.35);border-radius:6px}' +
     '#pdSlider .knob{position:absolute;left:2px;right:2px;height:34px;margin-top:-17px;border-radius:10px;background:#e8edf3;border:2px solid #111;box-shadow:0 2px 6px #000;' +
@@ -85,7 +85,8 @@
     els.fill.style.top = a + '%'; els.fill.style.height = (b - a) + '%';
     els.fill.className = 'fill ' + (st.raw < 0 ? 'r' : 'f');
     els.fill.style.display = st.v ? 'block' : 'none';
-    els.knob.textContent = st.v > 0 ? (two ? 'FWD' : Math.round(st.v * 100) + '%') : st.v < 0 ? 'REV' : (two ? 'STOP' : 'IDLE');
+    var kn = st.opts.knob || (two ? ['FWD', 'REV', 'STOP'] : null);
+    els.knob.textContent = st.v > 0 ? (kn ? kn[0] : Math.round(st.v * 100) + '%') : st.v < 0 ? kn[1] : (kn ? kn[2] : 'IDLE');
     s.classList.toggle('held', st.held);
   }
 
@@ -93,6 +94,7 @@
     css(); st.opts = opts || {}; st.mode = st.opts.mode === 'oneway' ? 'oneway' : 'twoway';
     var two = st.mode === 'twoway';
     var s = document.createElement('div'); s.id = 'pdSlider'; s.title = two ? 'Throttle: slide up to go forward, down to back up. Let go to stop.' : 'Throttle: slide up for more. Let go and it springs back.';
+    if (st.opts.brake) s.classList.add('brk');
     s.innerHTML = (two ? '<div class="zone" style="top:' + (50 - DZ * 50) + '%;height:' + (DZ * 100) + '%"></div><div class="mid" style="top:calc(50% - 1px)"></div>'
       : '<div class="zone" style="top:' + (100 - DZ * 100) + '%;height:' + (DZ * 100 - 1) + '%"></div>') +
       '<div class="fill f"></div>' +

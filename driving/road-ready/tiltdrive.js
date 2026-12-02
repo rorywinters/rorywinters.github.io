@@ -1,4 +1,4 @@
-// ROAD READY - TILT TO DRIVE + VIBRATION (build tilt)
+// ROAD READY - TILT TO DRIVE + VIBRATION (build tilt; build pd: phone THROTTLE SLIDER + TURN TO STEER + 0, Dec 2 2026)
 // Glue between sim.js and the shared site modules /assets/tilt.js and /assets/haptics.js.
 // sim.js calls (lines marked 'build tilt'):
 //   RR_TILT.step(P, dt, { gravel, auto, moto })  every sim step -> { on, wheel, gas 0..1, brake 0..1 }
@@ -18,16 +18,20 @@
 
   function step(P, dt, ctx) {
     ctx = ctx || {}; lastStep = performance.now();
-    var r = T.read(), out = { on: false, wheel: 0, gas: 0, brake: 0 };
+    var r = T.read(), out = { on: false, wheel: 0, gas: 0, brake: 0, sGas: 0, sBrake: 0 };
+    // build pd (Rory, Dec 2 2026): /assets/phonedrive.js. THROTTLE SLIDER (left edge): up = gas, down = brake, springs
+    // back to coast. TURN TO STEER: hold the phone like a steering wheel / handlebars; 0 = straight; full lock = setting.
+    var PD = window.PhoneDrive, sl = PD && PD.sliderOn() ? PD.throttle().v : 0, ps = PD && r.on ? PD.steer() : null;
+    out.sGas = Math.max(0, sl); out.sBrake = Math.max(0, -sl);
     if (r.on) {
-      var s = r.steer, f = r.fwd;
+      var s = ps !== null ? ps : r.steer, f = r.fwd;
       out.on = true;
       out.wheel = Math.sign(s) * Math.pow(Math.abs(s), 1.4) * 450;           // finer near the centre, full lock at full tilt
       if (f > 0) out.gas = f;
       else if (f < 0) out.brake = Math.min(1, -f * 1.15);                     // strong tilt back = firm brake
-      else if (ctx.auto && Math.abs(P.v) < 1.5) out.brake = 0.35;             // neutral, nearly stopped: hold still (automatic only)
+      else if (ctx.auto && Math.abs(P.v) < 1.5 && !out.sGas) out.brake = 0.35;  // neutral, nearly stopped: hold still (automatic only)
     }
-    P.tilt = { on: out.on, steer: out.on ? r.steer : 0, fwd: out.on ? r.fwd : 0, gas: out.gas, brake: out.brake };
+    P.tilt = { on: out.on, steer: out.on ? s : 0, fwd: out.on ? r.fwd : 0, gas: out.gas, brake: out.brake, sGas: out.sGas, sBrake: out.sBrake };
     // ---- vibration watchers ----
     if (P.belt && prev.belt === false) H.play('tap');                         // seatbelt click
     prev.belt = !!P.belt;
@@ -81,6 +85,8 @@
       tb.addEventListener('click', function () { H.option('signalTick', !H.option('signalTick')); if (H.option('signalTick')) H.play('tick'); paint(); tb.blur(); });
       paint();
     }
+    var PD = window.PhoneDrive;
+    if (PD) { PD.init({ mode: 'twoway', fwdLabel: '▲ GAS', revLabel: 'BRAKE ▼', knob: ['GAS', 'BRAKE', 'COAST'], brake: true }); PD.buildSettings(box); }
     var help = panel.querySelector('.help');
     panel.insertBefore(box, help || null);
     if (showTilt) T.mountIndicator(document.body, { id: 'tiltInd', label: function (o) {

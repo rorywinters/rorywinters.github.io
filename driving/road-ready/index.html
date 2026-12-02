@@ -354,6 +354,9 @@
   }
   /* build 28: keep the top bar on one row with SEATBELT and CRUISE added (narrow screens drop the key hints) */
   @media (max-width: 900px) { #top kbd, #homeBtn .hlbl { display: none; } #top button, #top select { padding-left: 6px !important; padding-right: 6px !important; } }
+  /* build pd: phone THROTTLE SLIDER on the left edge (/assets/phonedrive.js): the LOOK buttons and the left mirror move over */
+  body.pdSlider #leftPad { left: 76px !important; }
+  body.pdSlider #mirrorLeft.ahead { left: 76px !important; }
 </style>
 <script type="importmap">
 { "imports": { "three": "../../assets/three/three.module.min.js" } }
@@ -517,11 +520,12 @@
 <!-- build tilt: shared tilt + vibration modules (also for the motorcycle and flight sims), then the Road Ready glue -->
 <script src="/assets/tilt.js?v=1"></script>
 <script src="/assets/haptics.js?v=1"></script>
-<script src="tiltdrive.js?v=1"></script>
-<script type="module" src="sim.js?v=20261130b43"></script>
+<script src="/assets/phonedrive.js?v=2"></script>
+<script src="tiltdrive.js?v=2"></script>
+<script type="module" src="sim.js?v=20261202b44"></script>
 <script type="module" src="ghosts.js?v=3"></script>
 <script src="routemap.js?v=9" defer></script>
-<script>window.RR_BUILD = '20261130-43';</script>
+<script>window.RR_BUILD = '20261202-44';</script>
 <script src="buildcheck.js?v=2"></script>
 <script>
 // UI-1: SETTINGS panel (open/close) and tap outside the SCENARIO card to close it. Layout only; sim.js wires the buttons inside.
