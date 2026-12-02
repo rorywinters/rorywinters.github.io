@@ -1,5 +1,12 @@
 [
   {
+    "id": "forklift-fl3-dec1",
+    "date": "Dec 1",
+    "title": "Forklift fl3: green fork laser, fork camera on/off, bird's-eye, look left/right, height gauge",
+    "url": "/driving/forklift/?lesson=0",
+    "note": "Laser (T) paints a green line on whatever is in front of the forks, at fork height, and the dash shows the distance from the fork tips. Line on the orange beam = too low. Fork camera AUTO/ON/OFF (Y). Bird's-eye picture (U). Look left/right with , and . (tap = glance, two taps = turn right round). Fork height gauge with green (beam 1) and blue (beam 2) bands matching colour tags on the racks. Back-wheel picture on the dash."
+  },
+  {
     "id": "blender53-minis-dec1",
     "date": "Dec 1",
     "title": "Blender 5.3: 6 'Now Easier' mini lessons (first group)",

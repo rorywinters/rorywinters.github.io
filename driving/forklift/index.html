@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- LIFT READY - FORKLIFT SIMULATOR - F2 (build fl-2: open pallet pockets, Lesson 0, KEY GUIDE; was fl-1)
+<!-- LIFT READY - FORKLIFT SIMULATOR - F3 (build fl-3: green fork laser + distance, fork camera AUTO/ON/OFF, bird's-eye view,
+     look left / right, fork height gauge with coloured rack levels, back-wheel angle on the dash; was fl-2)
      A counterbalance forklift in a warehouse. The big lesson: REAR-WHEEL STEERING (the back swings out the
      opposite way to a car, it turns very tight, watch the tail). 8 lessons, easy to hard. Mistakes cost 1 point
      (like Road Ready). Keyboard, phone touch, tilt, and a USB / Bluetooth game controller. Test hook: window.FORK -->
@@ -195,6 +196,29 @@
     #rotate h2 { color: #ffd84a; }
   }
   body #rrNewBuild { top: 46px; bottom: auto; }
+  /* fl3: dash gauge, level chip, laser row, back wheels, aids buttons, bird's-eye inset */
+  #dash { display: flex; gap: 6px; width: 214px; }
+  #dashRows { flex: 1; min-width: 0; }
+  #gauge { position: relative; width: 16px; flex: none; background: #1d232c; border: 1px solid #3a4b63; border-radius: 4px; overflow: hidden; }
+  #gBands div { position: absolute; left: 0; right: 0; }
+  #gBands .m { height: 2px; background: #fff; opacity: .55; }
+  #gPtr { position: absolute; left: -2px; right: -2px; height: 3px; background: #ffd84a; box-shadow: 0 0 4px #ffd84a; }
+  .lvl { font-size: 12px !important; padding: 0 5px; border-radius: 4px; background: #263040; }
+  .lvl.l1 { background: #15803d; } .lvl.l2 { background: #1d4ed8; } .lvl.near { outline: 2px dashed #ffd84a; }
+  #laserRow b { color: #4dff66; font-size: 13px !important; } #laserRow span { color: #4dff66; }
+  #rwRow { align-items: center; margin-top: 2px; } #rwShow { font-size: 11px; color: #cfd8e3; line-height: 1.2; }
+  #aids { position: fixed; right: 8px; z-index: 4; display: flex; gap: 4px; width: 214px; }
+  #aids button { flex: 1; font-size: 11px; padding: 6px 3px; background: rgba(40,44,50,.9); white-space: nowrap; }
+  #aids button.on { background: #15803d; } #aids button.auto { background: #2c6cb5; }
+  #beLabel { position: fixed; left: calc(50% - 165px - 12px - 210px); bottom: 12px; width: 210px; height: 204px; z-index: 3; border: 3px solid #4dd0ff; border-radius: 8px; pointer-events: none; }
+  #beLabel span { position: absolute; left: 0; right: 0; top: 0; height: 18px; background: #4dd0ff; color: #111; font-size: 10px; font-weight: 900; text-align: center; line-height: 18px; white-space: nowrap; overflow: hidden; }
+  @media (max-width: 1150px) { #beLabel { left: 236px; bottom: 178px; width: 180px; height: 170px; } }
+  @media (max-height: 520px) { #dash { width: 176px; } #aids { width: 176px; } #aids button { font-size: 9px; padding: 4px 2px; } #aids kbd { display: none; }
+    #rwSvg { width: 40px; height: 26px; } #rwShow { font-size: 9px; } #gauge { width: 12px; }
+    #beLabel { left: 8px; bottom: 134px; width: 160px; height: 136px; } body.birdOn #keyGuide { display: none !important; }
+    #aids { top: 40px !important; left: 8px; right: auto; width: 190px; } #keyGuide { max-height: calc(100vh - 226px); } #dash .r[style] { display: none; } #rwShow { display: none; } #rwRow { justify-content: center; }
+    #laserRow b { font-size: 10px !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 112px; } #tipBox { top: 70px; } }
+  body.vocabOn #aids, body.vocabOn #beLabel { display: none !important; }
 </style>
 <script type="importmap">
 { "imports": { "three": "../../assets/three/three.module.min.js" } }
@@ -211,7 +235,9 @@
   <button id="beltBtn" title="Seatbelt: buckle up before you move (K)">SEATBELT<kbd>K</kbd></button>
   <button id="pbBtn" class="on" title="Parking brake: on when you park, off to drive (X)"><span class="lbl2">PARK </span>BRAKE<kbd>X</kbd></button>
   <button id="viewBtn" title="Camera: seat, chase or overhead (V)">VIEW<kbd>V</kbd></button>
+  <button id="lookLBtn" title="Look LEFT beside you (,). Tap = quick glance, tap twice = turn right round. Your head comes back to the front by itself.">&#9664;<span class="lbl2"> LOOK</span><kbd>,</kbd></button>
   <button id="lookBtn" title="Look behind (turn your head) for reversing (B)">LOOK<span class="lbl2"> BEHIND</span><kbd>B</kbd></button>
+  <button id="lookRBtn" title="Look RIGHT beside you (.). Tap = quick glance, tap twice = turn right round. Your head comes back to the front by itself.">LOOK<span class="lbl2"></span> &#9654;<kbd>.</kbd></button>
   <button id="vocabBtn" title="Show or hide the names of the truck's parts (G)">VOCAB<kbd>G</kbd></button>
   <button id="leaveBtn" title="Leave the truck: forks on the floor, NEUTRAL, PARK BRAKE on first (L)">LEAVE<span class="lbl2"> TRUCK</span><kbd>L</kbd></button>
   <button id="keysBtn" title="Show or hide the KEY GUIDE: the keys for this lesson">KEYS</button>
@@ -222,15 +248,31 @@
 
 <div id="goal"><div id="goalStep">LESSON</div><div id="goalText">Pick a lesson</div><div id="goalHint"></div></div>
 <div id="dash">
+  <div id="gauge" title="Fork height gauge: the coloured bands match the coloured tags on the rack beams"><div id="gBands"></div><div id="gPtr"></div></div>
+  <div id="dashRows">
   <div class="r"><span>Speed</span><b><span id="spd" class="big">0</span> km/h</b></div>
   <div class="r"><span>Limit <span id="limitSign">8</span></span><span id="dirShow"><span class="d" id="dF">F</span><span class="d on" id="dN">N</span><span class="d" id="dR">R</span></span></div>
   <div class="r"><span>Forks</span><b id="forkShow">0 cm</b></div>
+  <div class="r"><span>Level</span><b id="lvlShow" class="lvl">floor</b></div>
   <div class="r"><span>Tilt</span><b id="tiltShow">0°</b></div>
   <div class="r"><span>Load</span><b id="loadShow">none</b></div>
   <div class="r" style="font-size:10px;color:#9fb8d8"><span>Capacity 1800 kg at 500 mm</span></div>
   <div class="r"><span>Stability</span><b id="stabShow">OK</b></div>
   <div id="stabBar"><div id="stabFill"></div></div>
   <div id="lamps"><span id="lBelt" class="lit">BELT</span><span id="lPb" class="lit">P-BRAKE</span><span id="lPad" hidden class="ok">PAD</span></div>
+  <div class="r" id="laserRow"><span>&#9679; Laser</span><b id="laserShow">--</b></div>
+  <div class="r" id="rwRow"><svg id="rwSvg" viewBox="-30 -20 60 40" width="54" height="36" aria-label="Back wheels seen from above">
+      <rect x="-9" y="-16" width="18" height="30" rx="3" fill="#3a3f46"/><rect x="-6" y="-19" width="3" height="5" fill="#bbb"/><rect x="3" y="-19" width="3" height="5" fill="#bbb"/>
+      <rect x="-14" y="-12" width="4" height="8" fill="#111"/><rect x="10" y="-12" width="4" height="8" fill="#111"/>
+      <g id="rwL" transform="translate(-12 9)"><rect x="-2" y="-4" width="4" height="8" fill="#ffd84a"/></g><g id="rwR" transform="translate(12 9)"><rect x="-2" y="-4" width="4" height="8" fill="#ffd84a"/></g>
+      <path id="rwArrow" d="M0 0" fill="none" stroke="#ff8a3d" stroke-width="2.5" stroke-linecap="round"/></svg>
+    <span id="rwShow" style="text-align:right">Back wheels straight</span></div>
+  </div>
+</div>
+<div id="aids">
+  <button id="laserBtn" title="Green fork laser: a line on whatever is in front of the forks, plus the distance from the fork tips (T)">LASER<kbd>T</kbd></button>
+  <button id="fcamBtn" title="Fork camera: AUTO (shows when a pallet is close), ON (always) or OFF (Y)">CAM: AUTO<kbd>Y</kbd></button>
+  <button id="birdBtn" title="Bird's-eye view: a picture from above the truck, like a 360 camera in a car (U)">BIRD'S-EYE<kbd>U</kbd></button>
 </div>
 <div id="lookBadge" hidden>LOOKING BEHIND</div>
 <div id="msg" hidden></div>
@@ -239,6 +281,7 @@
 <div id="tipBox" hidden></div>
 <div id="gloss" hidden></div>
 <div id="fcLabel" hidden><span>FORK CAMERA: line the fork tips up with the two dark pockets</span></div>
+<div id="beLabel" hidden><span>BIRD'S-EYE (forks point up)</span></div>
 <div id="keyGuide" hidden><div class="kgh">KEYS FOR THIS LESSON <small id="kgDev"></small></div><div id="kgRows"></div></div>
 
 <div id="controls">
@@ -277,8 +320,9 @@
   <div id="tiltBox"></div>
   <h4>Game controller (USB or Bluetooth)</h4>
   <div id="padTest">No controller found. Plug one in (or turn on Bluetooth) and press any button.</div>
-  <div class="help" style="border-top:0;padding-top:0">Left stick = steer · RT = accelerator · LT = brake · right stick up / down = lift / lower · right stick left / right = tilt back / forward · A = horn · B = direction (forward / reverse) · X = look behind · Y = view · LB / RB = side-shift · D-pad up = seatbelt · D-pad down = park brake · D-pad left = neutral · D-pad right = leave truck · Back = vocab · Start = pause</div>
-  <div class="help keys"><b>Keys:</b> W accelerator (walking speed; Shift + W = faster) · S or Space brake · A / D steer · F forward · N neutral · R reverse (press again to go back to forward) · &uarr; / &darr; lift / lower · Q tilt back · E tilt forward · Z / C side-shift · H horn · K seatbelt · X park brake · L leave the truck · V view · B look behind · G vocab · P pause · M mistakes list · Esc settings</div>
+  <div class="help" style="border-top:0;padding-top:0">Left stick = steer · RT = accelerator · LT = brake · right stick up / down = lift / lower · right stick left / right = tilt back / forward · A = horn · B = direction (forward / reverse) · X = look behind · Y = view · LB / RB = side-shift · press the left stick = look left · press the right stick = look right · D-pad up = seatbelt · D-pad down = park brake · D-pad left = neutral · D-pad right = leave truck · Back = vocab · Start = pause</div>
+  <div class="help keys"><b>Keys:</b> W accelerator (walking speed; Shift + W = faster) · S or Space brake · A / D steer · F forward · N neutral · R reverse (press again to go back to forward) · &uarr; / &darr; lift / lower · Q tilt back · E tilt forward · Z / C side-shift · H horn · K seatbelt · X park brake · L leave the truck · V view · B look behind · , (comma) look left · . (period) look right (tap = glance, tap twice = turn right round) · T fork laser · Y fork camera (auto / on / off) · U bird's-eye view · G vocab · P pause · M mistakes list · Esc settings</div>
+  <div class="help"><b>Helpers (like real trucks):</b> the <b style="color:#4dff66">green fork laser</b> puts a line on whatever is straight in front of the forks, at fork height, and the dash says how far it is from the fork tips. If the line is on the orange beam, the forks are too low: raise them until the line is above it. The <b>fork camera</b> sits on the carriage between the forks. The <b>bird's-eye view</b> is a picture from above, like the 360 camera in a car. The <b>fork height gauge</b> on the dash has a <b style="color:#4ade80">green band</b> for the first beam (160 cm) and a <b style="color:#60a5fa">blue band</b> for the second (320 cm): the rack beams have the same colour tags. When the yellow pointer is in the band, the pallet clears that beam.</div>
   <div class="help"><b>Rear-wheel steering:</b> a forklift steers with its BACK wheels. When you turn, the back of the truck (the heavy counterweight) swings OUT, the opposite way to a car. It turns very tight, so before you turn, check that nobody and nothing is beside the back of the truck.</div>
   <div class="help"><b>The rules this simulator checks (each mistake costs 1 point):</b> seatbelt on before you move · travel with the forks low (about 10 to 15 cm) · tilt the mast back when you carry a load · walking speed or less (8 km/h, 5 km/h in the trailer and rack areas) · sound the horn at blind corners (yellow STOP · HORN boxes) · look behind when you reverse · don't hit racking, people, pallets, walls or cones · raise and lower a load only when the truck is stopped · forks all the way into the pallet · never over the capacity plate · leave the truck with the forks on the floor, the lever in NEUTRAL and the parking brake on.</div>
   <div class="help"><b>This is a simplified simulator.</b> It is for learning the ideas, not a licence. In Manitoba, only a trained and authorized worker may run a forklift, after training on that truck at that workplace. Sources:
@@ -340,8 +384,8 @@
 
 <script src="/assets/tilt.js?v=1"></script>
 <script src="/assets/haptics.js?v=1"></script>
-<script>window.RR_BUILD = '20261130-fl2';</script>
-<script type="module" src="sim.js?v=fl2"></script>
+<script>window.RR_BUILD = '20261201-fl3';</script>
+<script type="module" src="sim.js?v=fl3"></script>
 <script src="buildcheck.js?v=1"></script>
 <script src="/assets/tester.js?v=4"></script>
 </body>

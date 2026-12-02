@@ -19,6 +19,15 @@
 //  swings out.
 //  Simplified: one truck, no ramps, flat dock plate, simple stability numbers (see stability()).
 //  Test hook: window.FORK (see the end of this file).
+//
+//  fl3 (Rory, Dec 1 2026, after driving fl2: "no depth perception, I can't tell how close I am to the rack"):
+//   - GREEN FORK LASER (T): a line on whatever is straight ahead of the forks at fork height + the distance from the
+//     fork tips on the dash (real trucks have fork-mounted lasers).
+//   - FORK CAMERA has AUTO / ON / OFF (Y). BIRD'S-EYE inset from above the truck (U), like a car's 360 camera.
+//   - LOOK LEFT / RIGHT beside you (, and .): tap = glance, two taps = turn right round; the head comes back by itself.
+//   - FORK HEIGHT GAUGE on the dash with a green band (first beam, 160 cm) and a blue band (second beam, 320 cm);
+//     the rack beams carry matching colour tags. "Level" chip says when the pallet clears a beam.
+//   - BACK-WHEEL picture on the dash: steering while stopped only turns the back wheels (normal for a forklift).
 // ==========================================================
 import * as THREE from 'three';
 
@@ -31,7 +40,7 @@ const G = 9.81;
 
 // ---------- settings (remembered) ----------
 const SKEY = 'liftReadySet';
-const SET = Object.assign({ sound: 'on', centre: 'on', mode: 'practice', pad: 'auto', keys: 'on' }, (() => { try { return JSON.parse(localStorage.getItem(SKEY) || '{}'); } catch (e) { return {}; } })());
+const SET = Object.assign({ sound: 'on', centre: 'on', mode: 'practice', pad: 'auto', keys: 'on', laser: 'on', fcam: 'auto', bird: 'off' }, (() => { try { return JSON.parse(localStorage.getItem(SKEY) || '{}'); } catch (e) { return {}; } })());
 if (/[?&]mode=test\b/.test(location.search)) SET.mode = 'test';
 if (/[?&]mode=practice\b/.test(location.search)) SET.mode = 'practice';
 function saveSet() { try { localStorage.setItem(SKEY, JSON.stringify(SET)); } catch (e) { } }
@@ -92,6 +101,12 @@ function sign(lines, w, h, x, y, z, ry = 0, opt = {}) {
 }
 
 // ---------- the warehouse ----------
+// fl3: rack level colours (match the fork height gauge on the dash): first beam green, second beam blue
+const LEVEL_COL = (y) => y < 2.4 ? 0x22c55e : 0x3b82f6;
+function beamTags(r, put) {     // a coloured tag on the aisle face of every beam, in the middle of each bay
+  const zf = r.face === 'n' ? r.z0 - 0.012 : r.z1 + 0.012;
+  for (let i = 0; i < r.ups.length - 1; i++) { const cx = (r.ups[i] + r.ups[i + 1]) / 2; for (const y of r.beams) put(cx - 0.2, y - 0.11, Math.min(zf, zf + 0.0), cx + 0.2, y - 0.01, zf + 0.01, LEVEL_COL(y)); }
+}
 // floor: one canvas texture with the painted lines (32 px per metre)
 const PX = 24, FW = 60, FD = 54;     // floor covers z 0..54 (the trailer area outside is drawn too)
 const PALLETS = [];   // every pallet (lesson pallets + the ones stored in the north racks)
@@ -187,6 +202,7 @@ function wall(x0, z0, x1, z1, title = 'HIT THE WALL', c = 0x8d939b, h = 7) { OBS
     for (const u of ups) { sbox(u - 0.05, 0, z0, u + 0.05, 4.6, z0 + 0.08, 0x1e4fa3); sbox(u - 0.05, 0, z1 - 0.08, u + 0.05, 4.6, z1, 0x1e4fa3);
       for (let y = 0.4; y < 4.5; y += 0.9) sbox(u - 0.02, y, z0, u + 0.02, y + 0.05, z1, 0x1e4fa3); }
     for (const y of r.beams) { sbox(x0, y - 0.12, z0, x1, y, z0 + 0.08, 0xf07c1b); sbox(x0, y - 0.12, z1 - 0.08, x1, y, z1, 0xf07c1b); }
+    beamTags(r, (a, b, c, d, e, f, col) => sbox(a, b, c, d, e, f, col));
     const back = face === 'n' ? z1 : z0;
     sbox(x0, 0, back + (face === 'n' ? 0.25 : -0.29), x1, 4.6, back + (face === 'n' ? 0.29 : -0.25), 0x51606f);   // mesh back guard
     for (const u of ups) sbox(u - 0.03, 0, Math.min(back, back + (face === 'n' ? 0.27 : -0.27)), u + 0.03, 0.08, Math.max(back, back + (face === 'n' ? 0.27 : -0.27)), 0x1e4fa3);
@@ -365,6 +381,7 @@ const TR = {};
 // ---------- truck state ----------
 const T = { x: 6, z: 36, h: -Math.PI / 2, v: 0, steer: 0, dir: 0, forkH: 0, tilt: 0, ss: 0, belt: false, pb: true, look: false,
   hornT: -99, carried: null, tipped: false, tipT: 0, tipKind: '', tipSide: 1, aLong: 0, aLat: 0, risk: 0, rf: 0, rl: 0, left: false };
+const SIDE = { d: 0, until: 0, full: false, tapT: { '-1': -9, '1': -9 } };   // fl3: look left (-1) / right (1)
 let now = 0;        // sim time (s)
 let paused = false;
 const I = { thr: 0, brk: 0, steerT: 0, steerSrc: 'kb', lift: 0, tilt: 0, ssc: 0, horn: false };   // combined inputs (computed each step)
@@ -557,6 +574,7 @@ function lessonRack(x0, x1, z0, z1, face, bays, beams) {
   const top = beams[beams.length - 1] + 0.9, B = (w, h, d, c, x, y, z) => box(w, h, d, c, x, y, z, LESSONG);
   for (const u of ups) { B(0.1, top, 0.08, 0x1e4fa3, u, top / 2, z0 + 0.04); B(0.1, top, 0.08, 0x1e4fa3, u, top / 2, z1 - 0.04); for (let y = 0.4; y < top; y += 0.9) B(0.04, 0.05, z1 - z0, 0x1e4fa3, u, y, (z0 + z1) / 2); }
   for (const y of beams) { B(x1 - x0, 0.12, 0.08, 0xf07c1b, (x0 + x1) / 2, y - 0.06, z0 + 0.04); B(x1 - x0, 0.12, 0.08, 0xf07c1b, (x0 + x1) / 2, y - 0.06, z1 - 0.04); }
+  beamTags(r, (a, b, c, d, e, f, col) => B(d - a, e - b, f - c, col, (a + d) / 2, (b + e) / 2, (c + f) / 2));
   const back = face === 'n' ? z1 + 0.27 : z0 - 0.27; B(x1 - x0, top, 0.04, 0x51606f, (x0 + x1) / 2, top / 2, back);
   return r;
 }
@@ -872,7 +890,12 @@ function keyAction(c) {
   if (c === 'KeyP') { togglePause(); return; }
   if (c === 'KeyM') { $('mistBtn').click(); return; }
   if (paused) return;
-  if (c === 'KeyK') toggleBelt();
+  if (c === 'Comma') lookSide(-1);
+  else if (c === 'Period') lookSide(1);
+  else if (c === 'KeyT') toggleLaser();
+  else if (c === 'KeyY') cycleFcam();
+  else if (c === 'KeyU') toggleBird();
+  else if (c === 'KeyK') toggleBelt();
   else if (c === 'KeyX') togglePB();
   else if (c === 'KeyF') setDir(1);
   else if (c === 'KeyN') setDir(0);
@@ -892,7 +915,28 @@ function setDir(d) {
   if (d === -1) { msg('REVERSE: look behind (B) before you move', 1.8); }
   if (d === 1 && T.look) { T.look = false; }
 }
-function toggleLook() { kgFlash('look'); T.look = !T.look; }
+function toggleLook() { kgFlash('look'); T.look = !T.look; if (T.look) SIDE.d = 0; }
+// fl3: look beside you. One tap = a quick glance; a second tap soon after = turn right round. The head comes back by itself.
+function lookSide(d) {
+  kgFlash('side'); const t = performance.now() / 1000;
+  const twice = SIDE.d === d && t - SIDE.tapT[d] < 0.6;
+  SIDE.tapT[d] = t; SIDE.d = d; SIDE.full = twice; SIDE.until = t + (twice ? 2.2 : 1.3);
+  if (T.look) T.look = false;
+}
+function sideAngle() {
+  const t = performance.now() / 1000;
+  if (SIDE.d && (keys.has(SIDE.d < 0 ? 'Comma' : 'Period') || (PAD.held && PAD.held[SIDE.d]))) SIDE.until = Math.max(SIDE.until, t + 0.25);
+  if (!SIDE.d || t > SIDE.until) { SIDE.d = 0; return 0; }
+  return -SIDE.d * (SIDE.full ? 125 : 75) * DEG;     // a = h - lookAng: right (+z side) is h + 90 degrees
+}
+function toggleLaser() { kgFlash('laser'); SET.laser = SET.laser === 'on' ? 'off' : 'on'; saveSet(); paintAids(); msg('Fork laser ' + (SET.laser === 'on' ? 'ON' : 'OFF'), 1.2); }
+function cycleFcam() { kgFlash('cam'); SET.fcam = SET.fcam === 'auto' ? 'on' : SET.fcam === 'on' ? 'off' : 'auto'; saveSet(); paintAids(); msg('Fork camera: ' + SET.fcam.toUpperCase() + (SET.fcam === 'auto' ? ' (shows when a pallet is close)' : ''), 1.6); }
+function toggleBird() { kgFlash('bird'); SET.bird = SET.bird === 'on' ? 'off' : 'on'; saveSet(); paintAids(); }
+function paintAids() {
+  $('laserBtn').classList.toggle('on', SET.laser === 'on');
+  const f = $('fcamBtn'); f.innerHTML = 'CAM: ' + SET.fcam.toUpperCase() + '<kbd>Y</kbd>'; f.classList.toggle('on', SET.fcam === 'on'); f.classList.toggle('auto', SET.fcam === 'auto');
+  $('birdBtn').classList.toggle('on', SET.bird === 'on'); document.body.classList.toggle('birdOn', SET.bird === 'on');
+}
 function hornPress() { kgFlash('horn'); T.hornT = now; }
 function togglePause(v) { paused = v === undefined ? !paused : v; $('pauseCard').hidden = !paused; $('pauseBtn').classList.toggle('on', paused); if (paused) audioQuiet(); }
 
@@ -921,6 +965,11 @@ $('beltBtn').onclick = () => { startAudio(); toggleBelt(); };
 $('pbBtn').onclick = () => { startAudio(); togglePB(); };
 $('viewBtn').onclick = () => cycleView();
 $('lookBtn').onclick = () => toggleLook();
+$('lookLBtn').onclick = () => lookSide(-1);
+$('lookRBtn').onclick = () => lookSide(1);
+$('laserBtn').onclick = () => toggleLaser();
+$('fcamBtn').onclick = () => cycleFcam();
+$('birdBtn').onclick = () => toggleBird();
 $('vocabBtn').onclick = () => toggleVocab();
 $('leaveBtn').onclick = () => leaveTruck();
 
@@ -964,7 +1013,9 @@ function padPoll() {
     edge(0, () => hornPress()); edge(1, () => keyAction('KeyR')); edge(2, () => keyAction('KeyB')); edge(3, () => keyAction('KeyV'));
     edge(12, () => keyAction('KeyK')); edge(13, () => keyAction('KeyX')); edge(14, () => keyAction('KeyN')); edge(15, () => keyAction('KeyL'));
     edge(8, () => keyAction('KeyG')); edge(9, () => keyAction('KeyP'));
+    edge(10, () => lookSide(-1)); edge(11, () => lookSide(1));
   }
+  PAD.held = { '-1': down(10), '1': down(11) };
   if (PAD.steer || PAD.thr > 0.05 || PAD.brk > 0.05 || PAD.lift || PAD.tilt || b.some(x => x && x.pressed)) PAD.active = true;
   PAD.prev = b.map((x, i) => down(i));
   if (!$('setPanel').hidden) {
@@ -1150,7 +1201,7 @@ function updateCamera(dt) {
   TR.root.updateMatrixWorld(true);
   const F = new THREE.Vector3(Math.cos(T.h), 0, Math.sin(T.h)), P = new THREE.Vector3(T.x, 0, T.z);
   let pos, tgt, up = new THREE.Vector3(0, 1, 0);
-  const lookT = T.look ? Math.PI * 0.92 : 0;
+  const lookT = T.look ? Math.PI * 0.92 : sideAngle();
   lookAng += clamp(lookT - lookAng, -5 * dt, 5 * dt);
   if (VOC.on) {
     const k = innerHeight < 520 ? 0.78 : 1;
@@ -1170,7 +1221,8 @@ function updateCamera(dt) {
   const k = camSnap || viewMode === 'seat' && !VOC.on ? 1 : 1 - Math.exp(-6 * dt);
   camPos.lerp(pos, k); camTgt.lerp(tgt, k); camSnap = false;
   camera.position.copy(camPos); camera.up.copy(up); camera.lookAt(camTgt);
-  $('lookBadge').hidden = !T.look || VOC.on;
+  const sd = !T.look && SIDE.d; $('lookBadge').hidden = !(T.look || sd) || VOC.on;
+  $('lookBadge').textContent = T.look ? 'LOOKING BEHIND' : sd ? 'LOOKING ' + (SIDE.d < 0 ? 'LEFT' : 'RIGHT') : '';
 }
 
 // ---------- VOCAB labels ----------
@@ -1240,7 +1292,8 @@ const KG = {
   belt: ['K', 'Seatbelt', 'D-pad ↑', 'SEATBELT'], pb: ['X', 'Park brake', 'D-pad ↓', 'BRAKE (top)'], fwd: ['F', 'Forward', 'B', 'F'], neu: ['N', 'Neutral', 'D-pad ←', 'N'],
   rev: ['R', 'Reverse', 'B', 'R'], gas: ['W', 'Accelerator', 'RT', 'GAS'], brake: ['S', 'Brake', 'LT', 'BRAKE'], steer: ['A / D', 'Steer', 'Left stick', 'Wheel'],
   lift: ['↑ / ↓', 'Lift / lower', 'Right stick ↑↓', 'LIFT / LOWER'], tilt: ['Q / E', 'Tilt back / fwd', 'Right stick ←→', 'TILT'], ss: ['Z / C', 'Side-shift', 'LB / RB', 'SHIFT'],
-  horn: ['H', 'Horn', 'A', 'HORN'], look: ['B', 'Look behind', 'X', 'LOOK'], view: ['V', 'View', 'Y', 'VIEW'], vocab: ['G', 'Vocab labels', 'Back', 'VOCAB'], leave: ['L', 'Leave truck', 'D-pad →', 'LEAVE'],
+  horn: ['H', 'Horn', 'A', 'HORN'], look: ['B', 'Look behind', 'X', 'LOOK'], side: [', / .', 'Look left / right', 'Stick click', '◀ ▶'],
+  laser: ['T', 'Fork laser', '', 'LASER'], cam: ['Y', 'Fork camera', '', 'CAM'], bird: ['U', "Bird's-eye", '', "BIRD'S-EYE"], view: ['V', 'View', 'Y', 'VIEW'], vocab: ['G', 'Vocab labels', 'Back', 'VOCAB'], leave: ['L', 'Leave truck', 'D-pad →', 'LEAVE'],
 };
 const KG_SETS = [
   ['belt', 'pb', 'fwd', 'rev', 'neu', 'gas', 'brake', 'steer', 'lift', 'tilt', 'look', 'leave'],
@@ -1256,6 +1309,8 @@ const KG_SETS = [
 const kgT = {};
 function kgFlash(id) { kgT[id] = performance.now(); }
 let kgDev = '', kgLesson = -1;
+for (const i of [0, 4, 5, 6, 7, 8]) KG_SETS[i].splice(KG_SETS[i].indexOf('look') + 1, 0, 'side', 'laser', 'cam', 'bird');
+for (const i of [2, 3]) KG_SETS[i].push('side');
 function kgRender() {
   const coarse = matchMedia('(pointer: coarse)').matches, dev = PAD.on ? 'pad' : coarse ? 'phone' : 'key';
   if (dev === kgDev && kgLesson === L.n) return; kgDev = dev; kgLesson = L.n;
@@ -1287,6 +1342,7 @@ function updateUI(dt) {
   $('dF').className = 'd' + (T.dir === 1 ? ' on' : ''); $('dN').className = 'd' + (T.dir === 0 ? ' on' : ''); $('dR').className = 'd' + (T.dir === -1 ? ' on rv' : '');
   ['dirF', 'dirN', 'dirR'].forEach((id, i) => { const on = T.dir === [1, 0, -1][i]; $(id).classList.toggle('on', on); $(id).classList.toggle('rv', on && i === 2); });
   $('forkShow').textContent = Math.round(T.forkH * 100) + ' cm' + (T.forkH > 0.3 && Math.abs(T.v) > 0.3 ? ' ⚠' : '');
+  dashExtras();
   $('tiltShow').textContent = (T.tilt > 0.5 ? Math.round(T.tilt) + '° back' : T.tilt < -0.5 ? Math.round(-T.tilt) + '° fwd' : '0° level');
   $('loadShow').textContent = T.carried ? T.carried.w + ' kg' : 'none';
   const r = T.risk || 0, f = $('stabFill'); f.style.width = Math.min(100, r * 100) + '%'; f.style.background = r < 0.6 ? '#22c55e' : r < 0.85 ? '#f59e0b' : '#ef4444';
@@ -1370,7 +1426,127 @@ $('soundBtn').onclick = () => { SET.sound = SET.sound === 'on' ? 'off' : 'on'; s
 $('centreBtn').onclick = () => { SET.centre = SET.centre === 'on' ? 'off' : 'on'; saveSet(); paintSet(); };
 $('pauseBtn').onclick = () => togglePause();
 $('buildShow').textContent = BUILD;
-paintSet();
+paintSet(); paintAids();
+
+// ---------- fl3: fork height gauge, level chip, back wheels ----------
+const GMAX = FORK_MAX;
+(function buildGauge() {
+  const b = $('gBands'), pct = (y) => (100 - y / GMAX * 100) + '%';
+  for (const yb of [1.6, 3.2]) {
+    const band = document.createElement('div'); band.style.top = pct(yb + 0.5); band.style.height = (0.44 / GMAX * 100) + '%'; band.style.background = yb < 2.4 ? '#22c55e' : '#3b82f6'; b.appendChild(band);
+    const m = document.createElement('div'); m.className = 'm'; m.style.top = pct(yb); b.appendChild(m);
+  }
+})();
+let rwHintDone = -1;
+function dashExtras() {
+  const gh = $('gauge').getBoundingClientRect().height; $('gPtr').style.top = Math.round((1 - T.forkH / GMAX) * (gh - 3)) + 'px';
+  const lv = $('lvlShow'); let txt = 'floor', cls = 'lvl';
+  if (T.forkH >= 3.26 && T.forkH <= 3.7) { txt = 'BEAM 2 ✔ clears'; cls += ' l2'; }
+  else if (T.forkH >= 1.66 && T.forkH <= 2.1) { txt = 'BEAM 1 ✔ clears'; cls += ' l1'; }
+  else if (T.forkH > 3.7) txt = 'above beam 2';
+  else if (T.forkH > 2.1) txt = (T.forkH > 3.0 ? 'nearly beam 2' : 'above beam 1');
+  else if (T.forkH > 1.3) { txt = 'nearly beam 1'; cls += ' near'; }
+  else if (T.forkH > 0.3) txt = 'below beam 1';
+  else if (T.forkH > 0.02) txt = 'travel height';
+  if (T.forkH > 2.8 && T.forkH < 3.26) cls += ' near';
+  lv.textContent = txt; lv.className = cls;
+  // back wheels: angle + which way the tail will swing
+  const d = T.steer * DMAX / DEG;
+  $('rwL').setAttribute('transform', 'translate(-12 9) rotate(' + (-d).toFixed(1) + ')'); $('rwR').setAttribute('transform', 'translate(12 9) rotate(' + (-d).toFixed(1) + ')');
+  const a = Math.abs(d);
+  $('rwArrow').setAttribute('d', a < 5 ? 'M0 0' : d > 0 ? 'M4 17 Q-10 20 -18 12 M-18 12 l5 -1 M-18 12 l1 5' : 'M-4 17 Q10 20 18 12 M18 12 l-5 -1 M18 12 l-1 5');
+  $('rwShow').textContent = a < 5 ? 'Back wheels straight' : 'Back wheels ' + Math.round(a) + '° ' + (d > 0 ? 'right' : 'left') + (stopped() ? ': roll to turn' : ': tail swings ' + (d > 0 ? 'left' : 'right'));
+  if (L.on && !L.done && stopped() && a > 35 && I.thr < 0.05 && rwHintDone !== L.t0 && !msgT) { rwHintDone = L.t0; msg('Stopped, so only the BACK wheels turn. The truck turns when it rolls (that is normal).', 3.2); }
+  const db = $('dash').getBoundingClientRect(); $('aids').style.top = Math.round(db.bottom + 4) + 'px';
+  $('laserShow').textContent = SET.laser !== 'on' ? 'off' : LZ.hit ? LZ.text : 'nothing ahead';
+}
+
+// ---------- fl3: GREEN FORK LASER ----------
+// A laser on the carriage shines straight ahead at fork height. Where it lands it draws a short green line (as wide as the
+// forks), so you can see the forks will hit the beam (line on the orange beam) or slide into the pockets (line on the
+// pallet's dark openings). The dash shows the distance from the fork tips. Worked out with simple 2D boxes + heights.
+const LZ = { hit: false, text: '', d: 0 };
+const laserG = new THREE.Group(); scene.add(laserG); laserG.visible = false;
+const LZMAT = new THREE.MeshBasicMaterial({ color: 0x39ff4a });
+const laserLine = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.035, 0.3), LZMAT); laserG.add(laserLine);
+// a real line laser fans out sideways: the line is painted on whatever surfaces it reaches, a little piece per ray
+const LZ_SEG = [-1.5, -1.2, -0.9, -0.6, -0.3, 0.3, 0.6, 0.9, 1.2, 1.5].map(off => { const m = new THREE.Mesh(laserLine.geometry, LZMAT); laserG.add(m); return { off, m }; });
+const laserDot = new THREE.Mesh(new THREE.SphereGeometry(0.04, 10, 8), LZMAT); laserG.add(laserDot);
+const laserBeam = new THREE.Mesh(new THREE.BoxGeometry(1, 0.006, 0.006), new THREE.MeshBasicMaterial({ color: 0x39ff4a, transparent: true, opacity: 0.35, depthWrite: false })); laserG.add(laserBeam);
+function rayPoly(ox, oz, dx, dz, P) {      // nearest entry distance of the ray into a convex polygon (null if none / inside)
+  let best = null, inside = true;
+  for (let i = 0; i < P.length; i++) {
+    const a = P[i], b = P[(i + 1) % P.length], ex = b[0] - a[0], ez = b[1] - a[1];
+    if (ex * (oz - a[1]) - ez * (ox - a[0]) < 0) inside = false;
+    const den = dx * ez - dz * ex; if (Math.abs(den) < 1e-9) continue;
+    const t = ((a[0] - ox) * ez - (a[1] - oz) * ex) / den, u = ((a[0] - ox) * dz - (a[1] - oz) * dx) / den;
+    if (t > 1e-4 && u >= 0 && u <= 1 && (best === null || t < best)) best = t;
+  }
+  return inside ? null : best;
+}
+function laserTargets(y, ox, oz, R) {
+  const out = [], near = (x0, x1, z0, z1) => !(x1 < ox - R || x0 > ox + R || z1 < oz - R || z0 > oz + R);
+  const add = (o, kind) => { if (near(o.x0, o.x1, o.z0, o.z1)) out.push([boxPoly(o), kind]); };
+  for (const o of OBST) add(o, o.title.includes('TRAILER') ? 'trailer wall' : o.title.includes('OFFICE') ? 'office wall' : 'wall');
+  for (const r of RACKS) {
+    if (!near(r.x0 - 1, r.x1 + 1, r.z0 - 1, r.z1 + 1)) continue;
+    const top = r.lesson ? r.beams[r.beams.length - 1] + 0.9 : 4.6;
+    if (y > top) continue;
+    for (const u of r.ups) { add({ x0: u - 0.05, x1: u + 0.05, z0: r.z0, z1: r.z0 + 0.08 }, 'upright'); add({ x0: u - 0.05, x1: u + 0.05, z0: r.z1 - 0.08, z1: r.z1 }, 'upright'); }
+    for (const yb of r.beams) if (y >= yb - 0.12 && y <= yb) { add({ x0: r.x0, x1: r.x1, z0: r.z0, z1: r.z0 + 0.08 }, 'BEAM'); add({ x0: r.x0, x1: r.x1, z0: r.z1 - 0.08, z1: r.z1 }, 'BEAM'); }
+    add(r.face === 'n' ? { x0: r.x0, x1: r.x1, z0: r.z1 + 0.25, z1: r.z1 + 0.29 } : { x0: r.x0, x1: r.x1, z0: r.z0 - 0.29, z1: r.z0 - 0.25 }, 'rack back');
+  }
+  for (const p of PALLETS) {
+    if (p.carried || Math.abs(p.x - ox) > R || Math.abs(p.z - oz) > R) continue;
+    if (y < p.y || y > p.y + 0.15 + p.loadH) continue;
+    out.push([palPoly(p), y < p.y + 0.13 ? 'pallet pockets' : y < p.y + 0.15 ? 'pallet deck' : 'load']);
+  }
+  for (const pe of PEOPLE) if (y < 1.8) out.push([boxPoly({ x0: pe.x - 0.25, x1: pe.x + 0.25, z0: pe.z - 0.25, z1: pe.z + 0.25 }), 'PERSON']);
+  for (const c of CONES) if (!c.down && y < 0.62) out.push([boxPoly({ x0: c.x - 0.15, x1: c.x + 0.15, z0: c.z - 0.15, z1: c.z + 0.15 }), 'cone']);
+  return out;
+}
+function updateLaser() {
+  LZ.hit = false;
+  const on = SET.laser === 'on' && L.on && !T.tipped;
+  if (!on) { laserG.visible = false; return; }
+  const y = Math.max(0.02, T.forkH - 0.02), c = Math.cos(T.h), s = Math.sin(T.h);   // at the bottom of the forks: line above the beam = the pallet clears it
+  const [ox, oz] = toWorld(T, FACE, T.ss);
+  const R = 12; let best = null, kind = '';
+  for (const [P, k] of laserTargets(y, ox, oz, R)) {
+    if (/pallet|load/.test(k) && polyCircle(P, ox + c * 0.15, oz + s * 0.15, 0)) { laserG.visible = false; LZ.hit = true; LZ.d = 0; LZ.text = 'forks in the pallet'; return; }
+    const t = rayPoly(ox, oz, c, s, P); if (t !== null && t < R && (best === null || t < best)) { best = t; kind = k; } }
+  if (best === null) { laserG.visible = false; return; }
+  const hx = ox + c * (best - 0.012), hz = oz + s * (best - 0.012);
+  laserG.visible = true;
+  laserLine.position.set(hx, y, hz); laserLine.rotation.set(0, -T.h, 0);
+  const tg = laserTargets(y, ox, oz, R + 2);
+  for (const sg of LZ_SEG) {
+    const sx = ox - s * sg.off, sz = oz + c * sg.off; let b2 = null;
+    for (const [P] of tg) { const t = rayPoly(sx, sz, c, s, P); if (t !== null && t < R && (b2 === null || t < b2)) b2 = t; }
+    sg.m.visible = b2 !== null; if (b2 !== null) { sg.m.position.set(sx + c * (b2 - 0.012), y, sz + s * (b2 - 0.012)); sg.m.rotation.set(0, -T.h, 0); }
+  }
+  laserDot.position.set(hx, y, hz);
+  laserBeam.scale.x = Math.max(0.01, best); laserBeam.position.set(ox + c * best / 2, y, oz + s * best / 2); laserBeam.rotation.set(0, -T.h, 0);
+  const fromTips = best - FORKLEN;
+  LZ.hit = true; LZ.d = fromTips;
+  LZ.text = (fromTips <= 0.02 ? 'forks in' : fromTips.toFixed(2) + ' m') + ' · ' + kind;
+}
+
+// ---------- fl3: BIRD'S-EYE inset (looking straight down, forks pointing up the picture) ----------
+const bcam = new THREE.OrthographicCamera(-5, 5, 5, -5, 0.1, 12);
+function birdCam() {
+  const show = SET.bird === 'on' && L.on && !L.done && !VOC.on && !T.tipped;
+  $('beLabel').hidden = !show; if (!show) return;
+  const el = $('beLabel').getBoundingClientRect(), H = innerHeight;
+  const w = Math.round(el.width - 6), h = Math.round(el.height - 24), x = Math.round(el.left + 3), y = Math.round(H - el.bottom + 3);
+  if (w < 20 || h < 20) return;
+  const [cx, cz] = toWorld(T, 0.2, 0), half = 4.6, asp = w / h;
+  bcam.left = -half * asp; bcam.right = half * asp; bcam.top = half; bcam.bottom = -half; bcam.updateProjectionMatrix();
+  bcam.position.set(cx, 7.4, cz); bcam.up.set(Math.cos(T.h), 0, Math.sin(T.h)); bcam.lookAt(cx, 0, cz);
+  renderer.setScissorTest(true); renderer.setScissor(x, y, w, h); renderer.setViewport(x, y, w, h);
+  renderer.render(scene, bcam);
+  renderer.setScissorTest(false); renderer.setViewport(0, 0, innerWidth, innerHeight);
+}
 
 // ---------- main loop ----------
 let last = performance.now(), acc = 0;
@@ -1381,8 +1557,10 @@ function frame(t) {
   if (!FORK.manual) { acc += dt; while (acc >= 1 / 60) { step(1 / 60); acc -= 1 / 60; } }
   updateTruck(dt); updateCamera(dt); updateUI(dt); soundTick(); updateVocab();
   if (T.risk > 0.85 && L.on && !T.tipped) { stabBeepT -= dt; if (stabBeepT <= 0) { beep(1400, 0, 0.08, 0.04); stabBeepT = 0.3; } }
+  updateLaser();
   renderer.render(scene, camera);
   forkCam();
+  birdCam();
 }
 // ---------- FORK CAMERA (fl2) ----------
 // From the seat the carriage and backrest hide the bottom of the pallet. Like the fork cameras on real trucks, a small
@@ -1391,10 +1569,13 @@ const fcam = new THREE.PerspectiveCamera(72, 16 / 9, 0.03, 40);
 let fcOn = false;
 function forkCam() {
   let near = false;
-  if (L.on && !L.done && !VOC.on && !T.tipped && T.forkH < 0.6 && viewMode === 'seat' && !T.look) for (const p of PALLETS) {
+  const can = L.on && !L.done && !VOC.on && !T.tipped && SET.fcam !== 'off';
+  if (can && SET.fcam === 'on') near = true;
+  else if (can && T.forkH < 0.6 && viewMode === 'seat' && !T.look && !SIDE.d) for (const p of PALLETS) {
     if (p.carried || p.stat || Math.abs(p.y - T.forkH) > 0.5) continue; const [lx, lz] = toLocal(T, p.x, p.z); if (lx > 0.4 && lx < 6 && Math.abs(lz) < 1.6) { near = true; break; }
   }
   fcOn = near; $('fcLabel').hidden = !near; if (!near) return;
+  $('fcLabel').firstChild.textContent = SET.fcam === 'on' ? 'FORK CAMERA (Y = auto / on / off)' : 'FORK CAMERA: line the fork tips up with the two dark pockets';
   const el = $('fcLabel').getBoundingClientRect(), H = innerHeight;
   const w = Math.round(el.width), h = Math.round(el.height - 18), x = Math.round(el.left), y = Math.round(H - el.bottom);
   TR.car.updateMatrixWorld(true);
@@ -1436,6 +1617,7 @@ const FORK = window.FORK = {
   slots: () => L.slots,
   people: () => PEOPLE.map(p => [p.x, p.z]),
   freezePeople: () => PEOPLE.forEach(p => p.speed = 0),
+  laser: () => { updateLaser(); return { ...LZ, vis: laserG.visible }; }, side: (d) => lookSide(d), aids: () => ({ laser: SET.laser, fcam: SET.fcam, bird: SET.bird, fcOn }),
 };
 
 // ---------- start ----------
