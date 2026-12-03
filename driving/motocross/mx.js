@@ -962,6 +962,9 @@ function startEngine() {
   if (P.kill !== 'run') { say('The kill switch is OFF. Flip it to RUN first ({KILL}).', 2.2); return; }
   P.engine = true; say('Engine running', 1.2); sound('start', 1); haptic('tap');
 }
+// mx-26 (Rory, Dec 2 2026): "the start button should also be a stop button". Phone START turns into STOP while the engine runs.
+function stopEngine() { if (!P.engine) return; P.engine = false; say('Engine stopped', 1.2); haptic('tap'); }
+function startStopEngine() { if (P.engine) stopEngine(); else startEngine(); }
 function toggleStand() { P.stand = !P.stand; if (!AUTO.on) say(P.stand ? 'STANDING on the foot pegs' : 'SITTING', 0.9); haptic('tap'); }
 // HOLD TO STAND (mx-2, Rory): hold Numpad 8 (or top-row 7, controller X) = stand; let go = sit. E stays a toggle. Phone STAND is a tap toggle (mx-8).
 const STH = { prev: false };
@@ -1244,7 +1247,7 @@ function setupTouch() {
   hold('fbT', 'fb'); hold('rbT', 'rb');
   { const b = $('standT');                                             // mx-8 (Rory, Dec 2 2026): phone STAND is tap to stand, tap again to sit (big, see-through)
     b.addEventListener('pointerdown', (e) => { e.preventDefault(); toggleStand(); kgFlash('stand'); startAudio(); }); }
-  $('startT').onclick = () => startEngine();
+  $('startT').onclick = () => startStopEngine();
   // KILL and RESET: extra buttons made here
   const kb = document.createElement('button'); kb.id = 'killT'; kb.textContent = 'KILL: RUN'; kb.onclick = () => toggleKill();
   const rb = document.createElement('button'); rb.id = 'resetT'; rb.textContent = 'PICK UP'; rb.onclick = () => keyAction('KeyR');
@@ -1440,6 +1443,7 @@ function hud(dt) {
   if (L.def && !L.done) $('goal').innerHTML = KT(L.def.goal());
   if (L.id === 'lap' || L.id === 'free') $('lapChip').textContent = 'Lap ' + fmtT(L.f.lapT || 0);
   const st = $('standT'); if (st) { st.classList.toggle('on', P.stand); st.textContent = P.stand ? 'STANDING (tap to sit)' : 'TAP: STAND'; }
+  const sb = $('startT'); if (sb) { sb.textContent = P.engine ? 'STOP' : 'START'; sb.classList.toggle('stop', !!P.engine); }
   const kt = $('killT'); if (kt) kt.textContent = 'KILL: ' + (P.kill === 'run' ? 'RUN' : 'OFF');
   if (tipT > 0) { tipT -= dt; if (tipT <= 0) $('tip').hidden = true; }
   if (msgT > 0) { msgT -= dt; if (msgT <= 0) $('msg').hidden = true; }
