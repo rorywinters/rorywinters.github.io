@@ -1,5 +1,5 @@
 // ==========================================================
-//  BOAT READY - SMALL PLEASURE BOAT SIMULATOR - V1  (script #2, build bt-1, Dec 3 2026)
+//  BOAT READY - SMALL PLEASURE BOAT SIMULATOR - V2  (script #3, build bt-2, Dec 3 2026: tilt steering swapped, tilt to accelerate)
 //  Rory: "start with a small pleasure boat, 2 seats or 4 seats, steering wheel, and the controls should be fairly
 //  basic ... a lake and a simple dock ... go out around some islands, have some water hazards."
 //  Study companion for the Pleasure Craft Operator Card (Transport Canada Safe Boating Guide, TP 511E).
@@ -157,7 +157,8 @@ const T = { steer: 0, held: false };
   pad.addEventListener('pointerup', up); pad.addEventListener('pointercancel', up);
 })();
 if (matchMedia('(pointer: coarse)').matches || /[?&]pd=1\b/.test(location.search)) document.body.classList.add('touch');
-try { if (window.PhoneDrive) PhoneDrive.init({ mode: 'twoway', fwdLabel: '▲ FWD', revLabel: 'REV ▼', knob: ['FWD', 'REV', 'N'] }); } catch (e) {}
+// bt-2 (Rory, Dec 3 2026): "turns the wrong way when you tilt the phone" -> starts SWAPPED, same as the dirt bike
+try { if (window.PhoneDrive) PhoneDrive.init({ mode: 'twoway', fwdLabel: '▲ FWD', revLabel: 'REV ▼', knob: ['FWD', 'REV', 'N'], turnSwap: true }); } catch (e) {}
 function pad() { const gp = navigator.getGamepads ? [...navigator.getGamepads()].find(g => g && g.connected) : null; return gp || null; }
 let gpPrev = {};
 
@@ -444,6 +445,7 @@ function hullPts() {
 }
 function inDock(x, z) { return x > DOCK.x - DOCK.w / 2 && x < DOCK.x + DOCK.w / 2 && z > DOCK.z0 - 1 && z < DOCK.z1; }
 function crash() { P.crash = 1.6; P.u = 0; P.v = 0; P.r = 0; P.lever = 0; beep(90, 0.5); }
+const TILT_GAS_GAIN = 2.2, TILT_REV_GAIN = 1.4;   // bt-2: full forward at about 18 deg of tilt, reverse a bit gentler
 function step(dt) {
   // ----- controls -----
   let steerIn = 0, thrAbs = null;
@@ -460,6 +462,16 @@ function step(dt) {
     if (b(1) !== !!gpPrev[1]) horn(b(1));
     gpPrev = { 0: b(0), 1: b(1), 3: b(3) };
   }
+  // bt-2 (Rory, Dec 3 2026): "can you have tilt to accelerate?" -> like the dirt bike: with turn-to-steer on,
+  // tilt the phone forward = forward throttle, tilt back = slow down, then reverse. Level (after the 0 button) = neutral.
+  // The throttle slider still wins while your thumb is on it.
+  try {
+    const tl = window.Tilt && Tilt.read();
+    if (tl && tl.on && thrAbs === null) {
+      const f = clamp((tl.fwd || 0) * (tl.fwd > 0 ? TILT_GAS_GAIN : TILT_REV_GAIN), -1, 1);
+      thrAbs = Math.abs(f) < 0.05 ? 0 : Math.sign(f) * (0.12 + Math.abs(f) * 0.88);
+    }
+  } catch (e) {}
   try { const th = window.PhoneDrive && PhoneDrive.throttle(); if (th && th.held) thrAbs = Math.abs(th.v) < 0.05 ? 0 : Math.sign(th.v) * (0.12 + Math.abs(th.v) * 0.88); } catch (e) {}
   // phone slider and controller triggers spring back to neutral when you let go
   if (thrAbs !== null) { P.lever = thrAbs; step.abs = true; } else if (step.abs) { step.abs = false; P.lever = 0; }
