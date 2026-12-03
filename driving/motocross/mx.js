@@ -304,7 +304,7 @@ function physStep(dt, inp) {
   // ---- hay bales and the fence
   for (const c of T.colliders) {
     const dx = P.x - c.x, dz = P.z - c.z, rr = c.r + 0.45;
-    if (dx * dx + dz * dz < rr * rr) {
+    if (dx * dx + dz * dz < rr * rr && P.y - T.heightAt(c.x, c.z) < 0.7) {   // mx-23: flying over the bales (off the top of a berm) is not hitting them
       if (P.v > 6.5) return fall('Ran into the hay bales', 'You ran wide into the hay bales: too fast for the turn. Slow down BEFORE the turn (brake while the bike is straight up), then lean.', 'over');
       const dd = Math.sqrt(dx * dx + dz * dz) || 1; P.x = c.x + dx / dd * rr; P.z = c.z + dz / dd * rr; P.v = Math.min(P.v, 1); break;
     }
@@ -340,7 +340,7 @@ function land(gH) {
   if (P.airT > 0.2 && typeof dustPuff === 'function') dustPuff(P.x, gH, P.z, Math.min(16, 4 + Math.round(vn * 2)), 2.2, 0.8, 0.8);   // mx-15: landing dust
   if (airT < 0.28 && drop < 0.45) return;                           // a little skip over a bump
   P.landed = { diff, vn, airT, drop, t: simT };
-  if (Math.abs(P.lean) > 26 * DEG) return fall('Landed leaning', 'You landed with the bike leaned over. In the air, keep the bike straight up and the bars straight.');
+  if (Math.abs(P.lean) > 38 * DEG && airT > 0.35) return fall('Landed leaning'   /* mx-23: was 26°, any air time */, 'You landed with the bike leaned over. In the air, keep the bike straight up and the bars straight.');
   if (vn > (P.stand ? 9 : 7.5)) return fall('Landed too hard', 'That landing was too hard (' + vn.toFixed(1) + ' m/s down into the ground). Land on the downslope of the jump, not on the flat, and STAND so your legs soak it up.', diff < -8 ? 'over' : diff > 20 ? 'back' : 'side');
   if (diff > 35) return fall('Looped out', 'The front end was way up when you landed (' + Math.round(diff) + '°): the bike looped out. Keep a STEADY throttle on the jump face; don\'t twist it wide open in the air.', 'back');
   if (diff < -30) return fall('Nose dive', 'The front wheel hit first (nose ' + Math.round(-diff) + '° down): a nose dive. Don\'t chop the throttle or brake on the jump face. Keep it steady all the way up.', 'over');
