@@ -247,7 +247,9 @@ You now have a 3 m post made of three stacked blocks: 1.25 m at the bottom, 0.5 
 
 1. Choose **Select → All** (Shortcut: A).
 2. Choose **Mesh → Symmetrize**. The right half of the H appears.
-3. Open the **Adjust Last Operation** panel: click its ▸ arrow at the bottom-left of the 3D Viewport, or choose **Edit → Adjust Last Operation** (Shortcut: F9). **Direction** should read **-X to +X**. If it doesn't, pick it from the list.
+3. Open the **Adjust Last Operation** panel: click its ▸ arrow at the bottom-left of the 3D Viewport, or choose **Edit → Adjust Last Operation** (Shortcut: F9). **Direction** should read **-X to +X** (it starts that way). If it doesn't, pick it from the list.
+
+![The Symmetrize settings: Direction -X to +X, Threshold 0.0001 m](../../assets/blender5.3/shots/adjust-symmetrize.png)
 
 ![The Edit menu with Adjust Last Operation (F9) highlighted](../../assets/blender5.3/shots/edit-menu.png)
 
