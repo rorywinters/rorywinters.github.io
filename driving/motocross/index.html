@@ -61,6 +61,9 @@
   #hudSide { display: flex; flex-direction: column; gap: 4px; min-width: 104px; }
   #hudSide > div { background: rgba(14,18,24,.82); border-radius: 8px; padding: 4px 8px; font-size: 12px; font-weight: 700; text-align: center; }
   #spd b { display: block; font-size: 30px; line-height: 1; color: #fff; } #spd { color: #a9b6c6; }
+  #hudSide #lim { background: #ffd400; color: #111; border: 3px solid #111; border-radius: 6px; text-align: center; font-weight: 900; padding: 1px 4px; line-height: 1.05; }
+  #lim[hidden] { display: none; } #hudSide #lim b { display: block; font-size: 24px; color: inherit; } #hudSide #lim small { display: block; font-size: 10px; }
+  #hudSide #lim.over { background: #dc2626; color: #fff; animation: limFlash .5s infinite alternate; } @keyframes limFlash { to { background: #7f1d1d; } }
   #body.stand { background: #16a34a; color: #fff; } #body { color: #ffd84a; }
   #eng.off { background: #7a1d16; color: #ffd0c8; }
   #bars { display: flex; gap: 4px; justify-content: center; }
@@ -208,6 +211,7 @@
   <canvas id="leanCv" width="500" height="280"></canvas>
   <div id="hudSide">
     <div id="spd"><b id="spdN">0</b>km/h</div>
+    <div id="lim" hidden title="Speed limit for this part of the track (the yellow signs)"><small>MAX</small><b id="limN">0</b><small id="limW"></small></div>
     <div id="body" title="Body position (E)">SITTING</div>
     <div id="eng" class="off">ENGINE OFF</div>
     <div id="bars" title="Throttle, front brake, rear brake"><i id="thrBar"><span></span></i><i id="fbBar"><span></span></i><i id="rbBar"><span></span></i></div>
@@ -286,8 +290,8 @@
 <script src="/assets/tilt.js?v=2"></script>
 <script src="/assets/phonedrive.js?v=5"></script>
 <script src="/assets/haptics.js?v=1"></script>
-<script>window.RR_BUILD = 'mx-20261202-10';</script>
-<script type="module" src="mx.js?v=10"></script>
+<script>window.RR_BUILD = 'mx-20261202-11';</script>
+<script type="module" src="mx.js?v=11"></script>
 <script src="buildcheck.js?v=1"></script>
 <script src="/assets/tester.js?v=4"></script>
 <script src="/assets/newversion.js" defer></script>

@@ -117,6 +117,8 @@ export function makeDirtBike(THREE, opts = {}) {
     const lev = box(0.17, 0.01, 0.02, sx * 0.3, 0.0, 0.05, MAT.silver, barG); lev.rotation.y = sx * 0.3;
   }
   box(0.025, 0.025, 0.025, 0.2, 0.04, 0.01, M(0xd11f1f), barG);            // kill switch (left bar)
+  // mx-11: grip markers, so the rider's hands stay on the grips when the bars turn
+  const gripMk = [0.4, -0.4].map(x => { const o = new THREE.Object3D(); o.position.set(x, 0.02, -0.02); barG.add(o); return o; });
   anchor('throttle', -0.42, 0.02, -0.02, barG); anchor('frontBrake', -0.3, 0.0, 0.07, barG);
   anchor('clutch', 0.3, 0.0, 0.07, barG); anchor('kill', 0.2, 0.05, 0.01, barG); anchor('bars', 0.12, 0.06, 0, barG);
   anchor('tyres', 0, -RF + 0.05, 0.3, frontW);
@@ -131,15 +133,21 @@ export function makeDirtBike(THREE, opts = {}) {
   box(0.22, 0.02, 0.14, 0, 0.1, 0.12, MAT.purple, R.helmet).rotation.x = -0.25;   // peak (visor)
   box(0.2, 0.06, 0.04, 0, 0.01, 0.135, MAT.goggle, R.helmet);                      // goggles
   const limb = (r, m) => { const o = new THREE.Mesh(new THREE.CylinderGeometry(r, r * 0.9, 1, 8), m); rider.add(o); return o; };
-  R.parts = { uaL: limb(0.05, MAT.jersey), uaR: limb(0.05, MAT.jersey), faL: limb(0.045, MAT.jersey2), faR: limb(0.045, MAT.jersey2),
+  R.parts = { uaL: limb(0.05, MAT.jersey), uaR: limb(0.05, MAT.jersey), faL: limb(0.05, MAT.jersey), faR: limb(0.05, MAT.jersey),   // mx-11: full sleeves to the gloves, like a real MX jersey
     thL: limb(0.075, MAT.pants), thR: limb(0.075, MAT.pants), shL: limb(0.06, MAT.boot), shR: limb(0.06, MAT.boot) };
-  R.handL = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 6), MAT.glove); rider.add(R.handL);
+  R.handL = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.07, 0.1), MAT.glove); rider.add(R.handL);   // mx-11: gloves wrapped round the grip
   R.handR = R.handL.clone(); rider.add(R.handR);
+  // mx-11: elbows and shoulders (round joints so the arm reads as upper arm + forearm), white cuff stripe at the wrist
+  const joint = (r, m) => { const o = new THREE.Mesh(new THREE.SphereGeometry(r, 10, 8), m); rider.add(o); return o; };
+  R.elbL = joint(0.055, MAT.jersey); R.elbR = joint(0.055, MAT.jersey); R.shL = joint(0.065, MAT.jersey); R.shR = joint(0.065, MAT.jersey);
+  R.cuffL = new THREE.Mesh(new THREE.CylinderGeometry(0.053, 0.053, 0.05, 10), MAT.jersey2); rider.add(R.cuffL); R.cuffR = R.cuffL.clone(); rider.add(R.cuffR);
+  const tmpQ = new THREE.Quaternion(), tmpQ2 = new THREE.Quaternion();
   const UP = new THREE.Vector3(0, 1, 0), tmpA = new THREE.Vector3(), tmpB = new THREE.Vector3();
   const place = (o, a, b) => { tmpA.copy(a); tmpB.copy(b); o.position.copy(tmpA).add(tmpB).multiplyScalar(0.5); const L = tmpA.distanceTo(tmpB); o.scale.set(1, L, 1); o.quaternion.setFromUnitVectors(UP, tmpB.sub(tmpA).normalize()); };
   const v3 = (x, y, z) => new THREE.Vector3(x, y, z);
   // grips in roll space (approximately; ignores the small steering angle)
   const gripL = v3(0.4, 1.33, 0.36), gripR = v3(-0.4, 1.33, 0.36);
+  function gripsFollowBars() { roll.updateMatrixWorld(true); for (const [i, g] of [[0, gripL], [1, gripR]]) { gripMk[i].getWorldPosition(g); roll.worldToLocal(g); } }
   let standNow = 0;
   function pose(st) {          // st 0 = sitting, 1 = standing (blend)
     const hip = v3(0, 1.08 + 0.32 * st, -0.24 + 0.17 * st);
@@ -151,7 +159,9 @@ export function makeDirtBike(THREE, opts = {}) {
       const S = sh.clone().add(v3(sx * 0.2, -0.04, 0)), G = sx > 0 ? gripL : gripR;
       const E = S.clone().lerp(G, 0.5).add(v3(sx * 0.14, -0.06 + 0.05 * st, -0.08));
       place(R.parts[sx > 0 ? 'uaL' : 'uaR'], S, E); place(R.parts[sx > 0 ? 'faL' : 'faR'], E, G);
-      (sx > 0 ? R.handL : R.handR).position.copy(G);
+      const hd = sx > 0 ? R.handL : R.handR; hd.position.copy(G); hd.quaternion.copy(steer.getWorldQuaternion(tmpQ)).premultiply(roll.getWorldQuaternion(tmpQ2).invert());
+      (sx > 0 ? R.elbL : R.elbR).position.copy(E); (sx > 0 ? R.shL : R.shR).position.copy(S);
+      const cf = sx > 0 ? R.cuffL : R.cuffR; place(cf, E.clone().lerp(G, 0.82), E.clone().lerp(G, 0.92)); cf.scale.y = 1;
       const Hp = hip.clone().add(v3(sx * 0.12, -0.05, 0)), F = v3(sx * 0.19, 0.5, -0.06);
       const K = Hp.clone().lerp(F, 0.5).add(v3(sx * 0.1, 0.02, 0.22 - 0.08 * st));
       place(R.parts[sx > 0 ? 'thL' : 'thR'], Hp, K); place(R.parts[sx > 0 ? 'shL' : 'shR'], K, F);
@@ -169,9 +179,12 @@ export function makeDirtBike(THREE, opts = {}) {
       front.spin.rotation.x = dist / RF; rear.spin.rotation.x = dist / RR;
       const tgt = o.stand ? 1 : 0;
       standNow += Math.max(-0.08, Math.min(0.08, tgt - standNow));
-      pose(standNow);
+      gripsFollowBars(); pose(standNow);
       rider.rotation.z = (o.riderLean || 0);
-      rider.visible = o.showRider !== false;
+      // mx-11: in the rider's-eye view, hide the body but keep the forearms and gloves on the grips (like looking down at your own arms)
+      const full = o.showRider !== false; rider.visible = true;
+      for (const c of rider.children) c.visible = full;
+      for (const c of [R.parts.faL, R.parts.faR, R.handL, R.handR, R.cuffL, R.cuffR]) c.visible = true;
     },
   };
 }

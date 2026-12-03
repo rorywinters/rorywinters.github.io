@@ -21,7 +21,7 @@
 // ==========================================================
 import * as THREE from 'three';
 import { buildDirtTrack } from './dirt-track.js?v=2';
-import { makeDirtBike } from './bike.js?v=1';
+import { makeDirtBike } from './bike.js?v=3';
 
 const $ = (id) => document.getElementById(id);
 const Q = new URLSearchParams(location.search);
@@ -366,6 +366,60 @@ const WEAVE = { z: 85, cones: [46, 58, 70, 82, 94], finish: 106, A: 1.8 };
 const CIRC = { x: 70, z: 100, r: 10 };
 const feat = (kind, name) => T.features.find(f => f.kind === kind && (!name || f.name === name));
 const BERM1 = feat('berm', 'Berm 1'), FLAT1 = feat('flat', 'Flat turn 1'), WHOOPS = feat('whoops'), TABLE = feat('tabletop'), ROLLERS = feat('rollers'), GATE = feat('gate');
+
+// ---------- mx-11 SPEED LIMIT SIGNS (Rory): a yellow MAX sign before every turn, the bumps and the jump, so riders get in the
+// habit of reading the posted speed, like driving in town. The HUD shows the limit for the next part of the track and turns
+// red when you are over it. The jump limit is 30 for a short jump, 45 in the lessons where you clear the tabletop.
+const LIMIT_OF = (f) => f.kind === 'berm' ? 35 : f.kind === 'flat' ? 25 : f.kind === 'rollers' ? 30 : f.kind === 'whoops' ? 30 : f.kind === 'tabletop' ? (L.id === 'clear' || L.id === 'lap' ? 45 : 30) : 0;
+const SIGN_WORD = { berm: 'BERM', flat: 'TURN', rollers: 'ROLLERS', whoops: 'WHOOPS', tabletop: 'JUMP' };
+const SIGN_BEFORE = 14, SIGN_ZONE = 12;   // metres: sign stands 14 m before the part; the limit counts from 12 m before it to its end
+const SPEED_SIGNS = T.features.filter(f => SIGN_WORD[f.kind]).map(f => {
+  const cv = document.createElement('canvas'); cv.width = 128; cv.height = 160;
+  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
+  const g = new THREE.Group();
+  const post = new THREE.Mesh(new THREE.BoxGeometry(0.08, 1.6, 0.08), new THREE.MeshLambertMaterial({ color: 0x8a8f96 })); post.position.y = 0.8; g.add(post);
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 1.0), new THREE.MeshBasicMaterial({ map: tex })); face.position.set(0, 1.95, 0.05); g.add(face);
+  const back = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 1.0), new THREE.MeshLambertMaterial({ color: 0x9aa0a8 })); back.position.set(0, 1.95, 0.04); back.rotation.y = Math.PI; g.add(back);
+  const sv = f.s0 - SIGN_BEFORE, a = T.sample(sv - 1), b = T.sample(sv + 1), c = T.sample(sv);
+  let dx = b.x - a.x, dz = b.z - a.z; const n = Math.hypot(dx, dz) || 1; dx /= n; dz /= n;
+  const side = 5.4;                                       // to the rider's right (Canadian roads), just off the track edge
+  g.position.set(c.x - dz * side, T.heightAt(c.x - dz * side, c.z + dx * side), c.z + dx * side);
+  g.rotation.y = Math.atan2(-dx, -dz);                    // face the rider coming toward it
+  scene.add(g);
+  return { f, cv, tex, g, shown: -1 };
+});
+function paintSign(o, lim) {
+  const x = o.cv.getContext('2d'), W = 128, H = 160;
+  x.fillStyle = '#111'; x.fillRect(0, 0, W, H);
+  x.fillStyle = '#ffd400'; x.fillRect(5, 5, W - 10, H - 10);
+  x.fillStyle = '#111'; x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.font = '900 26px Arial'; x.fillText('MAX', W / 2, 26);
+  x.font = '900 66px Arial'; x.fillText(String(lim), W / 2, 80);
+  x.font = '800 18px Arial'; x.fillText('km/h', W / 2, 118);
+  x.font = '900 17px Arial'; x.fillText(SIGN_WORD[o.f.kind], W / 2, 142);
+  o.tex.needsUpdate = true; o.shown = lim;
+}
+function nextLimit() {
+  // the part of the track you are in (or about to enter); else the next sign ahead
+  const L2 = T.length; let best = null, bestD = 1e9;
+  for (const o of SPEED_SIGNS) {
+    let r = P.s - o.f.s0; if (r < -L2 / 2) r += L2; if (r > L2 / 2) r -= L2;   // metres past the start of this part (negative = before it)
+    if (r >= -SIGN_ZONE && r <= o.f.s1 - o.f.s0) return { o, lim: LIMIT_OF(o.f), zone: true };
+    const d = -r;
+    if (d > 0 && d < bestD) { bestD = d; best = o; }
+  }
+  return best && bestD < 60 ? { o: best, lim: LIMIT_OF(best.f), zone: false } : null;
+}
+function speedSignsTick() {
+  for (const o of SPEED_SIGNS) { const lim = LIMIT_OF(o.f); if (lim !== o.shown) paintSign(o, lim); }
+  const el = $('lim'); if (!el) return;
+  const nl = Math.abs(P.d) < 6 && !P.fallen ? nextLimit() : null;
+  el.hidden = !nl; if (!nl) return;
+  const kmh = Math.round(P.v * 3.6), over = nl.zone && kmh > nl.lim + 2;
+  $('limN').textContent = nl.lim; $('limW').textContent = nl.zone ? SIGN_WORD[nl.o.f.kind] : 'NEXT: ' + SIGN_WORD[nl.o.f.kind];
+  el.classList.toggle('over', over);
+  if (over && !P.warn) P.warn = 'OVER THE LIMIT: ' + nl.lim + ' km/h';
+}
 function addCone(x, z, c) { const m = T.makeCone(c); m.position.set(x, T.heightAt(x, z), z); lessonG.add(m); return m; }
 function chalkLine(pts, color = 0xffffff, w = 0.18, dashed = false) {
   // a flat strip on the ground through the points
@@ -1180,7 +1234,7 @@ function drawGauge() {
   lg.fillText((P.surf === 'berm' ? 'BERM: bank ' + Math.round(Math.abs(P.bank || 0) / DEG) + '° · ' : '') + 'grip limit ' + Math.round(limHere / DEG) + '°', cx, cy - 34);
 }
 function hud(dt) {
-  drawGauge();
+  drawGauge(); speedSignsTick();
   $('spdN').textContent = Math.round(P.v * 3.6);
   const b = $('body'); b.textContent = P.stand ? 'STANDING' : 'SITTING'; b.classList.toggle('stand', P.stand);
   const e = $('eng'); e.textContent = P.engine ? 'ENGINE ON' : P.kill === 'off' ? 'KILL: OFF' : 'ENGINE OFF'; e.classList.toggle('off', !P.engine);
