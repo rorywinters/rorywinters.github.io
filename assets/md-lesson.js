@@ -221,12 +221,12 @@
     var partNums = [];
     parts.forEach(function (p, n) { if (/^(Part|Bonus|Extra)\b/i.test(p.title)) partNums.push(n); });
     if (brief) {
-      var bIn = '<p>If you already know ' + esc(meta.program || 'the software') + ', follow the chart and you can finish from it alone. Click any box to jump to its full steps; the Back to the brief button brings you back here.</p>' +
+      var bIn = '<p>If you already know ' + esc(meta.program || 'the software') + ', follow the chart and you can finish from it alone. Click any box to jump to its full steps; the Back to the flow chart button brings you back here.</p>' +
         renderBrief(brief, partNums.map(function (n) { return colours[n]; })) +
         '<p class="key">Each colour is one part. Codes like 2B mean Part 2, section B. Underlined words are links.</p>';
-      // foldintro also folds the Lesson brief behind its own bar (Rory, Dec 3, 2026).
-      html += foldIntro ? '<section class="brief"><details class="fold"><summary>Lesson brief</summary><div class="foldbody">' + bIn + '</div></details></section>'
-        : '<section class="brief"><h2>Lesson brief</h2>' + bIn + '</section>';
+      // "Lesson Flow Chart" (was Lesson brief, renamed by Rory Dec 3, 2026). foldintro also folds it behind its own bar (Rory, Dec 3, 2026).
+      html += foldIntro ? '<section class="brief"><details class="fold"><summary>Lesson Flow Chart</summary><div class="foldbody">' + bIn + '</div></details></section>'
+        : '<section class="brief"><h2>Lesson Flow Chart</h2>' + bIn + '</section>';
     }
     html += '<div class="controls"><button type="button" id="openAll">Open all parts</button><button type="button" id="closeAll">Close all parts</button><button type="button" id="clearTicks">Clear my ticks</button></div>';
     var pIndex = 0;
@@ -253,7 +253,7 @@
       b.style.cssText = 'display:inline-block;margin:2px 0 2px 6px;padding:1px 8px;border-radius:8px;background:#b45309;color:#fff;text-decoration:none;font-size:.85em;font-weight:700;white-space:nowrap';
       a.parentNode.insertBefore(b, a.nextSibling);
     });
-    var s = document.createElement('script'); s.src = base + 'assets/lesson.js?v=20261203g'; document.body.appendChild(s);
+    var s = document.createElement('script'); s.src = base + 'assets/lesson.js?v=20261203j'; document.body.appendChild(s);
     document.body.setAttribute('data-program', meta.program || '');
     var le = document.createElement('script'); le.src = base + 'assets/lesson-end.js?v=20261201d'; document.body.appendChild(le);
   }).catch(function () { root.innerHTML = '<p>Sorry, this lesson could not be loaded.</p>'; });

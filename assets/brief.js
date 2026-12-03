@@ -72,7 +72,7 @@
   var backBtn = document.createElement('button');
   backBtn.type = 'button';
   backBtn.className = 'backbrief';
-  backBtn.textContent = '↑ Back to the brief';
+  backBtn.textContent = '↑ Back to the flow chart';
   document.body.appendChild(backBtn);
   var cameFrom = null;
   // Codes look like 2B, 1.1, 2.1–2.2 (first number used), 10, or B (bonus).
