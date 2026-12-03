@@ -1,5 +1,12 @@
 [
   {
+    "id": "sumo-su1-dec3",
+    "date": "Dec 3",
+    "title": "New: Sumo Ready robot sumo simulator (draft)",
+    "url": "/robotics/sumo/",
+    "note": "Build 20261203-su1. Black ring with white edge, start lines, your blue wedge vs the computer's red wedge. 10 levels, first to 2 wins a match and unlocks the next level. Two-stick (like the RC car) or tank transmitter, W/S/A/D keys, phone sticks, game controller. Views: arena (side), chase, top. Difficulty tuned with test drivers: Levels 1-7 fairly easy, 8-10 hard. Check it feels fair on your phone."
+  },
+  {
     "id": "b53-rigging2-piranha-dec3",
     "date": "Dec 3",
     "title": "Blender 5.3 Rigging 2: A Swimming Piranha (new)",
