@@ -37,7 +37,7 @@ Part 1 · The old way (read only)
 Part 2 · The new way
 2 · 5.3 | 2 steps · light sits at the top of the outliner with its normal name
 Extra · Finished early? (optional)
-Your order | Outliner funnel → Alphabetical · back to Custom
+Your order | Outliner filter chevron ⌄ → Alphabetical · back to Custom
 ```
 
 ## Part 1 · The old way (read only)
@@ -63,7 +63,7 @@ Your order | Outliner funnel → Alphabetical · back to Custom
 
 ## Extra · Finished early?
 
-Optional. Click the **Filter** button (a funnel shape) at the top-right of the Outliner and switch sorting to **Alphabetical**. The list snaps to A to Z. Switch it back to **Custom** and your order returns.
+Optional. Click the **Filter** button (a small down chevron ⌄ just right of the Outliner's search box) and switch sorting to **Alphabetical**. The list snaps to A to Z. Switch it back to **Custom** and your order returns.
 
 ## Troubleshooting
 
