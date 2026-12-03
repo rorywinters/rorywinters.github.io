@@ -303,7 +303,8 @@ function physStep(dt, inp) {
   if (P.surf === 'out' && !P.fallen) return fall('Hit the fence', 'You rode into the fence around the track. Look where you want to go, and slow down sooner.');
   // ---- body position over bumps: STAND on the pegs (legs soak up the hits). Sitting = bounced around.
   const bumpy = feat && (feat.kind === 'whoops' || feat.kind === 'rollers');
-  if (bumpy && !P.stand && kmh > 12) P.bounce += dt * (kmh - 12) / 14 * (feat.kind === 'whoops' ? 1.25 : 0.6);
+  // mx-18 (Rory): rolling over the bumps slowly while sitting is fine. Only from about 22 km/h does sitting start to bounce you around.
+  if (bumpy && !P.stand && kmh > 22) P.bounce += dt * (kmh - 22) / 14 * (feat.kind === 'whoops' ? 1.25 : 0.6);
   else P.bounce = Math.max(0, P.bounce - dt * 0.8);
   if (P.bounce > 1.6) return fall('Bounced off', 'Sitting down over the ' + (feat ? feat.kind : 'bumps') + ' bounced you off the bike. STAND on the foot pegs ({STAND}) before the bumps, knees bent, and let the bike move under you.', P.pitch > 2 * DEG ? 'back' : 'over');
   hapticsRumble(bumpy && P.v > 3 && !P.fallen);
