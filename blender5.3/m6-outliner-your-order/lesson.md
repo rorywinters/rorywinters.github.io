@@ -6,7 +6,7 @@ blurb: In 5.2 the Outliner was always A to Z, so people renamed objects 01_, 02_
 A quick before-and-after. You read how it was done in Blender 5.2, then do it the new 5.3 way. These steps are for Blender 5.3.
 
 - **Learning objective:** We are learning a faster way to keep the Outliner in a useful order in Blender 5.3.
-- **Prior knowledge:** [Lesson 0 · Make an H Two Different Ways](../s01-sidebar-search-outliner/) (the Outliner, renaming).
+- **Prior knowledge:** [Interface Lesson 0 · Make an H Two Different Ways](../s01-sidebar-search-outliner/) (the Outliner, renaming).
 - **File you need:** none
 - **Time:** about 5 minutes
 

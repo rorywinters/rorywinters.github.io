@@ -7,10 +7,14 @@
       .sort(function (a, b) { return a.programs[prog] - b.programs[prog]; });
     if (!list.length) { box.innerHTML = '<p class="empty">No lessons here yet. New lessons will appear on this page.</p>'; return; }
     var colour = box.getAttribute('data-colour') || '#2f6fdb';
+    // data-groupnums="yes": each group numbers its own lessons from 0 (Rory, Dec 3, 2026: "Rigging L0", "H as the Interface L0").
+    var groupNums = box.getAttribute('data-groupnums') === 'yes', gnum = {};
+    if (groupNums) { var seen = {}; list.forEach(function (l) { var c = (l.categories && l.categories[prog]) || 'Other'; seen[c] = (seen[c] === undefined ? 0 : seen[c] + 1); gnum[l.path] = seen[c]; }); }
+    function num(l) { return groupNums ? gnum[l.path] : l.programs[prog]; }
     function card(l) {
       var also = Object.keys(l.programs).filter(function (p) { return p !== prog; });
       return '<a class="card" style="--c:' + colour + '" href="../' + l.path + '">' +
-        '<span class="num">Lesson ' + l.programs[prog] + (l.status === 'approved' ? ' <em class="status ok">✓ Approved</em>' : ' <em class="status wait">◷ Waiting for approval</em>') + '</span><b>' + l.title + '</b><span>' + (l.blurb || '') +
+        '<span class="num">Lesson ' + num(l) + (l.status === 'approved' ? ' <em class="status ok">✓ Approved</em>' : ' <em class="status wait">◷ Waiting for approval</em>') + '</span><b>' + l.title + '</b><span>' + (l.blurb || '') +
         (also.length ? ' <i>Also in ' + also.join(', ') + '.</i>' : '') + (l.video ? ' ▶ Video' : '') + '</span></a>';
     }
     var key = '<p class="statuskey"><em class="status ok">✓ Approved</em> tried in class, bugs worked through · <em class="status wait">◷ Waiting for approval</em> not tried in class yet</p>';
@@ -24,7 +28,7 @@
       order = order.filter(function (o) { return groups[o.name]; });
       var cols = ['var(--p1)', 'var(--p2)', 'var(--p3)', 'var(--p5)', 'var(--p7)', 'var(--p6)', 'var(--p4)', '#5b6475'];
       function slug(c) { return 'cat-' + c.toLowerCase().replace(/[^a-z0-9]+/g, '-'); }
-      function range(g) { var a = g[0].programs[prog], z = g[g.length - 1].programs[prog]; return a === z ? 'Lesson ' + a : 'Lessons ' + a + '–' + z; }
+      function range(g) { var a = num(g[0]), z = num(g[g.length - 1]); return a === z ? 'Lesson ' + a : 'Lessons ' + a + '–' + z; }
       function show() {
         var h = location.hash.slice(1), hit = null;
         order.forEach(function (o, i) { if (slug(o.name) === h) hit = i; });
@@ -46,7 +50,7 @@
     box.innerHTML = key + '<div class="cards">' + list.map(function (l) {
       var also = Object.keys(l.programs).filter(function (p) { return p !== prog; });
       return '<a class="card" style="--c:' + (box.getAttribute('data-colour') || '#2f6fdb') + '" href="../' + l.path + '">' +
-        '<span class="num">Lesson ' + l.programs[prog] + (l.status === 'approved' ? ' <em class="status ok">✓ Approved</em>' : ' <em class="status wait">◷ Waiting for approval</em>') + '</span><b>' + l.title + '</b><span>' + (l.blurb || '') +
+        '<span class="num">Lesson ' + num(l) + (l.status === 'approved' ? ' <em class="status ok">✓ Approved</em>' : ' <em class="status wait">◷ Waiting for approval</em>') + '</span><b>' + l.title + '</b><span>' + (l.blurb || '') +
         (also.length ? ' <i>Also in ' + also.join(', ') + '.</i>' : '') + (l.video ? ' ▶ Video' : '') + '</span></a>';
     }).join('') + '</div>';
   }).catch(function () { box.innerHTML = '<p class="empty">Could not load the lesson list.</p>'; });

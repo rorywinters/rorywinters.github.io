@@ -180,10 +180,19 @@
         if (l.status) meta.status = l.status;
       }
     });
-    document.title = (meta.lesson !== undefined ? meta.program + ' Lesson ' + meta.lesson + ' · ' : '') + meta.title + ' · Winters Innovative Solutions';
+    // Programs whose groups number their own lessons from 0 (Rory, Dec 3, 2026).
+    var GROUPNUMS = ['Blender 5.3'];
+    if (GROUPNUMS.indexOf(meta.program) >= 0) all.forEach(function (l) {
+      if (here.slice(-l.path.length) !== l.path || !l.categories || !l.categories[meta.program]) return;
+      var cat = l.categories[meta.program];
+      var sib = all.filter(function (o) { return o.programs && o.programs[meta.program] !== undefined && o.categories && o.categories[meta.program] === cat; })
+        .sort(function (a, b) { return a.programs[meta.program] - b.programs[meta.program]; });
+      meta.lesson = String(sib.indexOf(l)); meta.group = cat;
+    });
+    document.title = (meta.lesson !== undefined ? meta.program + (meta.group ? ' ' + meta.group : '') + ' Lesson ' + meta.lesson + ' · ' : '') + meta.title + ' · Winters Innovative Solutions';
     var folder = (meta.program || '').toLowerCase().replace(/\s+/g, '').replace('unrealengine', 'unreal').replace('construct3', 'construct3');
     var html = '<header><div class="crumb"><a href="' + base + '">Lessons</a> › <a href="' + base + folder + '/">' + esc(meta.program || '') + '</a></div>' +
-      '<div class="lessonnum">' + esc(meta.program || '') + ' · Lesson ' + esc(meta.lesson || '') + ' ' + statusBadge(meta.status) + '</div><h1>' + inline(meta.title || '') + '</h1>' +
+      '<div class="lessonnum">' + esc(meta.program || '') + (meta.group ? ' · ' + esc(meta.group) : '') + ' · Lesson ' + esc(meta.lesson || '') + ' ' + statusBadge(meta.status) + '</div><h1>' + inline(meta.title || '') + '</h1>' +
       (meta.blurb ? '<p class="sub">' + inline(meta.blurb) + '</p>' : '') + '</header>';
     if (meta.simulator) html += '<p class="simlink"><a href="' + meta.simulator + '">Simulator</a></p>';
     var noMoto = /^(no|false|car only)$/i.test(String(meta.moto || '').trim());
