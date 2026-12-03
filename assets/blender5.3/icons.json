@@ -1,5 +1,14 @@
 [
  {
+  "file": "icon-blender-menu.png",
+  "name": "Blender menu",
+  "what": "Splash Screen, About Blender, System",
+  "where": "Top bar, far left (the Blender logo, left of File)",
+  "menu": "Blender menu → Splash Screen",
+  "version": "Blender 5.3",
+  "from": "shots/blender-menu.png"
+ },
+ {
   "file": "icon-editor-3d-viewport.png",
   "name": "3D Viewport editor",
   "what": "Switches what this area shows (the editor type)",

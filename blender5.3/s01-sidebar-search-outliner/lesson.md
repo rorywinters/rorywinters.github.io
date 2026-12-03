@@ -52,7 +52,7 @@ This lesson has no amber or red settings.
 | Thing | Where on the screen |
 | --- | --- |
 | **Splash screen** | The picture box when Blender starts. **Blender menu → Splash Screen** opens it again. |
-| **Blender menu** | The Blender logo at the far left of the top bar, left of **File** |
+| **Blender menu** ![Blender menu icon: the white Blender logo](../../assets/blender5.3/icon-blender-menu.png) | The Blender logo at the far left of the top bar, left of **File** |
 | **Help** menu | Top bar, after **Window**. Items with a globe ![Globe with a mouse arrow: opens a web page](../../assets/blender5.3/icon-online-manual.png) open a web page (Manual, Release Notes). |
 | **3D Viewport** ![3D Viewport icon: a grey sphere with axis lines](../../assets/blender5.3/icon-editor-3d-viewport.png) | The big area in the middle. Its icon sits at its top-left corner. |
 | **Navigation buttons** | Top-right of the 3D Viewport: a ball with coloured X, Y, Z dots, then the magnifying glass ![Zoom button: a magnifying glass](../../assets/blender5.3/icon-nav-zoom.png) and the hand ![Move button: a white hand](../../assets/blender5.3/icon-nav-pan.png) under it |
@@ -115,7 +115,7 @@ Thicker H | Edit Mode · Select → All · Dimensions Y 1
 
 ## Part 1 · Start Blender
 
-1. Open Blender. A picture box (the splash screen) appears in the middle. If it doesn't, choose **Blender menu → Splash Screen** (the Blender logo at the far left of the top bar).
+1. Open Blender. A picture box (the splash screen) appears in the middle. If it doesn't, choose **Blender menu ![Blender menu icon: the white Blender logo](../../assets/blender5.3/icon-blender-menu.png) → Splash Screen** (the Blender logo at the far left of the top bar).
 2. Check the version number in the splash's corner starts with **5.3**. If not, ask your teacher which Blender to open.
 3. On the left of the splash, under **New File**, click **General**. The splash closes and the starting scene opens.
 
