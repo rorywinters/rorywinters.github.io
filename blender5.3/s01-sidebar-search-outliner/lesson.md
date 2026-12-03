@@ -58,7 +58,7 @@ This lesson has no amber or red settings.
 | **Navigation buttons** | Top-right of the 3D Viewport: the ball of coloured dots ![Navigation gizmo: a ball of coloured dots, red X, green Y, blue Z](../../assets/blender5.3/icon-nav-gizmo.png) (red X, green Y, blue Z), then the magnifying glass ![Zoom button: a magnifying glass](../../assets/blender5.3/icon-nav-zoom.png) and the hand ![Move button: a white hand](../../assets/blender5.3/icon-nav-pan.png) under it |
 | **Outliner** ![Outliner icon: a list with a tree of lines](../../assets/blender5.3/icon-editor-outliner.png) | Top-right of the window. Rows show ![Mesh object icon: an orange triangle](../../assets/blender5.3/icon-object-mesh.png) meshes, ![Camera object icon: an orange camera](../../assets/blender5.3/icon-object-camera.png) cameras and ![Light object icon: an orange light bulb](../../assets/blender5.3/icon-object-light.png) lights. |
 | **Sidebar** (N panel) | Right edge of the 3D Viewport. **View → Sidebar** (Shortcut: N) |
-| **Item** tab | Top tab on the right edge of the Sidebar |
+| **Item** tab ![Item tab: the word Item written sideways on a dark tab](../../assets/blender5.3/icon-sidebar-item-tab.png) | Top tab on the right edge of the Sidebar |
 | **Mode** menu | 3D Viewport header, far left: ![Object Mode icon: an orange cube corner](../../assets/blender5.3/icon-object-mode.png) **Object Mode**. Pick ![Edit Mode icon: a cube with dots on its corners](../../assets/blender5.3/icon-mode-edit.png) **Edit Mode** from it. |
 | **Face select** button | 3D Viewport header, just right of the Mode menu: the third of three small buttons (a square with a filled face) |
 | **Adjust Last Operation** panel | Bottom-left corner of the 3D Viewport, after a tool runs. Click its ▸ arrow to open it. |
@@ -146,7 +146,9 @@ Turning the view only changes how you look at the scene. Nothing in the scene mo
 
 1. Click the cube. It gets an orange outline, and **Cube** lights up in the Outliner.
 2. With the mouse over the 3D Viewport, choose **View → Sidebar** (Shortcut: N). A panel opens on the right edge of the viewport, with tabs down its side.
-3. Click the **Item** tab. You see **Location**, **Rotation**, **Scale** and **Dimensions** for the cube.
+3. Click the **Item** tab ![Item tab: the word Item written sideways on a dark tab](../../assets/blender5.3/icon-sidebar-item-tab.png). You see **Location**, **Rotation**, **Scale** and **Dimensions** for the cube.
+
+![The Sidebar Item tab for the starting cube: Location 0, Rotation 0, Scale 1 and Dimensions 2 m](../../assets/blender5.3/shots/sidebar-item-object-mode.png)
 
 ### 3B · Type its size and position
 
@@ -203,7 +205,7 @@ The Outliner ![Outliner icon: a list with a tree of lines](../../assets/blender5
 
 ### 6B · Size it
 
-1. If the Sidebar is closed, choose **View → Sidebar** (Shortcut: N) and click the **Item** tab.
+1. If the Sidebar is closed, choose **View → Sidebar** (Shortcut: N) and click the **Item** tab ![Item tab: the word Item written sideways on a dark tab](../../assets/blender5.3/icon-sidebar-item-tab.png).
 2. In Edit Mode the Item tab shows **Dimensions** for what you have selected. Set **X**, **Y** and **Z** to `0.5`. The cube shrinks to a small block.
 
 ### 6C · Place it

@@ -1411,5 +1411,14 @@
   "menu": "(Shortcut: X or Delete)",
   "version": "Blender 5.3",
   "from": "shots/vse-strip-menu-ripple-delete.png"
+ },
+ {
+  "file": "icon-sidebar-item-tab.png",
+  "name": "Sidebar Item tab",
+  "what": "Shows the selected object's Location, Rotation, Scale and Dimensions",
+  "where": "Right edge of the Sidebar, top tab",
+  "menu": "View → Sidebar, then click Item (Shortcut: N)",
+  "version": "Blender 5.3",
+  "from": "shots/sidebar-item-object-mode.png"
  }
 ]
