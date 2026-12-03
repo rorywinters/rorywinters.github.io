@@ -190,7 +190,17 @@
       if (/^## /.test(l)) { cur = { title: l.slice(3), lines: [] }; parts.push(cur); i++; continue; }
       (cur ? cur.lines : intro).push(l); i++;
     }
-    if (intro.join('').trim()) html += '<section class="intro">' + blocks(intro) + '</section>';
+    // foldintro: yes in the front matter folds every ### item on the first page behind a click-to-open button (Rory, Dec 3, 2026).
+    if (intro.join('').trim() && /^(yes|true)$/i.test(String(meta.foldintro || '').trim())) {
+      var lead = [], folds = [], fcur = null;
+      intro.forEach(function (l) {
+        if (/^### /.test(l)) { fcur = { title: l.slice(4), lines: [] }; folds.push(fcur); }
+        else (fcur ? fcur.lines : lead).push(l);
+      });
+      html += '<section class="intro">' + blocks(lead) + folds.map(function (fo) {
+        return '<details class="fold"><summary>' + inline(fo.title) + '</summary><div class="foldbody">' + blocks(fo.lines) + '</div></details>';
+      }).join('') + '</section>';
+    } else if (intro.join('').trim()) html += '<section class="intro">' + blocks(intro) + '</section>';
     var colours = parts.map(function (p, n) { return 'var(--p' + (n % 7 + 1) + ')'; });
     var partNums = [];
     parts.forEach(function (p, n) { if (/^(Part|Bonus|Extra)\b/i.test(p.title)) partNums.push(n); });

@@ -1,9 +1,14 @@
 ---
 title: Find Anything: Sidebar Search and Outliner Sorting
 program: Blender 5.3
+foldintro: yes
 blurb: Build a letter H from three cubes using two time-savers new in Blender 5.3. Search the Sidebar for the setting you need, and drag the parts into your own order in the Outliner. About 15 minutes.
 ---
 Blender 5.3 adds two small features you will use every day. You search the Sidebar for a setting instead of hunting through tabs, and you drag objects into any order you like in the Outliner. You use both to build a letter **H** out of three cubes. These steps are for Blender 5.3.
+
+**The Blender 5.3 series:** 0 Find Anything: Sidebar Search and Outliner Sorting (this lesson) · [1 One Cube into an H: Extrude and Symmetrize](../s22-one-cube-h/) · [2 The New Quad Sphere](../s02-quad-sphere/) · [3 Exact Sizes in Edit Mode and Snapping to Origins](../s03-edit-dimensions-snap-origin/) · [4 Round Windows with Built-in Loop Tools](../s04-round-window-looptools/) · [5 Sticky Notes for Your Nodes: the Comment Node](../s11-comment-node-notes/) · [6 Glow with Scene Effects: Bloom and Vignette](../s05-bloom-vignette-effects/) · [7 A Film Look: Grain, Chromatic Aberration and Effect Order](../s06-film-look-effect-order/) · [8 Make Your Own Scene Effect](../s20-make-your-own-scene-effect/) · [9 Ripple Editing in the Video Sequencer](../s07-ripple-editing/) · [10 Grease Pencil: Fix Lines Without Leaving Draw Mode](../s15-grease-pencil-edit-while-drawing/) · [11 Grease Pencil: The Carver Cookie Cutter](../s16-grease-pencil-carver/) · [12 Grease Pencil: Fill Many Spaces and Gradient Colours](../s17-grease-pencil-multi-fill-gradient/) · [13 Clay Renders with Ray-Traced Shadows in Solid Mode](../s12-clay-shadows-solid-mode/) · [14 A Sunset with the Sky Texture Sun](../s13-sunset-sky-sun-disc/) · [15 Real-Time Cycles with the DLSS Denoiser](../s14-realtime-cycles-dlss/) · [16 Fisheye and 360° Shots in EEVEE](../s08-eevee-fisheye-360/) · [17 A Rainbow Prism with Glass Dispersion](../s09-glass-dispersion-rainbow/) · [18 Frosted, Streaky Glass with Anisotropy](../s18-frosted-streaky-glass/) · [19 Cartoon Shading with Material Lighting Nodes](../s10-toon-shading-light-nodes/) · [20 Copy Animation from One Object to Another](../s19-copy-world-space-animation/) · [21 Fix a Flipping Spin by Converting Rotation Modes](../s21-convert-rotation-modes/)
+
+### About this lesson
 
 - **Learning objective:** We are learning to find settings quickly and keep the Outliner in our own order.
 - **Prior knowledge:** [Animating a Cube](../../blender/lesson-00-animating-a-cube/) (moving around Blender, the Sidebar, the Outliner)
@@ -25,7 +30,8 @@ Blender 5.3 adds two small features you will use every day. You search the Sideb
 | **Dimensions** | The real size of an object in metres: X is width, Y is depth, Z is height. |
 | **Custom sorting** | The Outliner keeps objects in the order you drag them, not A to Z. |
 
-**The Blender 5.3 series:** 0 Find Anything: Sidebar Search and Outliner Sorting (this lesson) · [1 One Cube into an H: Extrude and Symmetrize](../s22-one-cube-h/) · [2 The New Quad Sphere](../s02-quad-sphere/) · [3 Exact Sizes in Edit Mode and Snapping to Origins](../s03-edit-dimensions-snap-origin/) · [4 Round Windows with Built-in Loop Tools](../s04-round-window-looptools/) · [5 Sticky Notes for Your Nodes: the Comment Node](../s11-comment-node-notes/) · [6 Glow with Scene Effects: Bloom and Vignette](../s05-bloom-vignette-effects/) · [7 A Film Look: Grain, Chromatic Aberration and Effect Order](../s06-film-look-effect-order/) · [8 Make Your Own Scene Effect](../s20-make-your-own-scene-effect/) · [9 Ripple Editing in the Video Sequencer](../s07-ripple-editing/) · [10 Grease Pencil: Fix Lines Without Leaving Draw Mode](../s15-grease-pencil-edit-while-drawing/) · [11 Grease Pencil: The Carver Cookie Cutter](../s16-grease-pencil-carver/) · [12 Grease Pencil: Fill Many Spaces and Gradient Colours](../s17-grease-pencil-multi-fill-gradient/) · [13 Clay Renders with Ray-Traced Shadows in Solid Mode](../s12-clay-shadows-solid-mode/) · [14 A Sunset with the Sky Texture Sun](../s13-sunset-sky-sun-disc/) · [15 Real-Time Cycles with the DLSS Denoiser](../s14-realtime-cycles-dlss/) · [16 Fisheye and 360° Shots in EEVEE](../s08-eevee-fisheye-360/) · [17 A Rainbow Prism with Glass Dispersion](../s09-glass-dispersion-rainbow/) · [18 Frosted, Streaky Glass with Anisotropy](../s18-frosted-streaky-glass/) · [19 Cartoon Shading with Material Lighting Nodes](../s10-toon-shading-light-nodes/) · [20 Copy Animation from One Object to Another](../s19-copy-world-space-animation/) · [21 Fix a Flipping Spin by Converting Rotation Modes](../s21-convert-rotation-modes/)
+
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |
