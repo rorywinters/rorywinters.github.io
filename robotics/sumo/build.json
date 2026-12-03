@@ -1,1 +1,1 @@
-{"build": "20261203-su3", "note": "Sumo Ready su3: zoom (+/- buttons, mouse wheel, pinch); a robot that falls off lands on the gym floor instead of sinking into it."}
+{"build": "20261203-su4", "note": "Sumo Ready su4: your robot starts nearest you, sideways; facing left/right is random for round 1, then alternates."}

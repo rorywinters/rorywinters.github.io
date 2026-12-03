@@ -55,7 +55,7 @@ const M = (c, o = {}) => new THREE.MeshLambertMaterial(Object.assign({ color: c 
   const ring = new THREE.Mesh(new THREE.CylinderGeometry(R, R, H_RING, 128), M(0xf2f2f2)); ring.position.y = H_RING / 2; scene.add(ring);
   const top = new THREE.Mesh(new THREE.CircleGeometry(R - EDGE, 128), M(0x111111)); top.rotation.x = -Math.PI / 2; top.position.y = H_RING + 0.005; scene.add(top);
   // the two start lines (brown), side by side across the middle, like a real robot sumo ring
-  for (const s of [-1, 1]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.2, 2.0), M(0x8a4b22)); m.rotation.x = -Math.PI / 2; m.position.set(s * 1.0, H_RING + 0.01, 0); scene.add(m); }
+  for (const s of [-1, 1]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(2.0, 0.2), M(0x8a4b22)); m.rotation.x = -Math.PI / 2; m.position.set(0, H_RING + 0.01, s * 1.0); scene.add(m); }
 }
 
 // ---------- the wedge robots (the same design as the Blender lesson: wedge body, two wheels at the back) ----------
@@ -86,15 +86,19 @@ function cpuSkill(lv) {
 const G = { level: 1, you: 0, cpu: 0, state: 'menu', t: 0, roundT: 0, cd: 0, msgT: 0, paused: false, skill: cpuSkill(1), aiSeen: null, aiT: 0, aiWand: 0, aiSide: 1, aiDodge: 0, winner: null };
 
 function placeBots() {
-  // su2 (Rory, Dec 3 2026), mini sumo start: each robot sits behind its start line, side by side, facing opposite ways
-  Object.assign(YOU, { x: -START, z: 0, h: Math.PI / 2, vx: 0, vz: 0, w: 0, out: false, fall: 0, y: H_RING, tilt: 0, lift: 0, grip: 1, th: 0, turn: 0 });
-  Object.assign(CPU, { x: START, z: 0, h: -Math.PI / 2, vx: 0, vz: 0, w: 0, out: false, fall: 0, y: H_RING, tilt: 0, lift: 0, grip: 1, th: 0, turn: 0 });
+  // su4 (Rory, Dec 3 2026): your robot sits right in front of you (nearest the arena camera), sideways, facing left or right;
+  // the computer's robot is behind its own start line facing the other way. Round 1 is random, then it alternates
+  // (left, right, left or right, left, right). A drawn round keeps the same facing.
+  const n = G.you + G.cpu, dir = (n % 2 ? -1 : 1) * (G.firstDir || 1);   // +1 = your robot faces right on screen
+  G.dir = dir;
+  Object.assign(YOU, { x: 0, z: START, h: dir > 0 ? 0 : Math.PI, vx: 0, vz: 0, w: 0, out: false, fall: 0, y: H_RING, tilt: 0, lift: 0, grip: 1, th: 0, turn: 0 });
+  Object.assign(CPU, { x: 0, z: -START, h: dir > 0 ? Math.PI : 0, vx: 0, vz: 0, w: 0, out: false, fall: 0, y: H_RING, tilt: 0, lift: 0, grip: 1, th: 0, turn: 0 });
   G.aiSeen = { x: YOU.x, z: YOU.z, h: YOU.h }; G.aiT = 0; G.aiErr = 0; G.aiStuck = 0; G.aiBack = 0; G.aiSide = Math.random() < 0.5 ? -1 : 1; G.aiDodge = 0;
 }
 
 // ---------- match flow ----------
 function startMatch(lv) {
-  G.level = clamp(lv, 1, 10); G.skill = cpuSkill(G.level); G.you = 0; G.cpu = 0;
+  G.level = clamp(lv, 1, 10); G.skill = cpuSkill(G.level); G.you = 0; G.cpu = 0; G.firstDir = Math.random() < 0.5 ? -1 : 1;
   CPU.power = G.skill.power; CPU.tyres = G.skill.tyres;
   ['menu', 'done'].forEach(id => $(id).hidden = true);
   startRound(); hud();
@@ -159,7 +163,8 @@ function cpuThink(dt) {
   const opF = [Math.cos(o.h), Math.sin(o.h)];
   const opFacesMe = (-dx * opF[0] - dz * opF[1]) / dist;   // 1 = your wedge points straight at it
   // FLANK (level 5+): when your wedge faces it, aim beside you to hit your side instead of nose to nose
-  if (S.flank && opFacesMe > 0.6 && dist > 2.6) { const lx = -opF[1], lz = opF[0]; tx += lx * G.aiSide * 2.4; tz += lz * G.aiSide * 2.4; }
+  // (su4: only from farther away, and less of an offset as it closes in, so it commits instead of circling)
+  if (S.flank && opFacesMe > 0.6 && dist > 3.5) { const lx = -opF[1], lz = opF[0], off = Math.min(2.4, (dist - 3.5) * 0.9); tx += lx * G.aiSide * off; tz += lz * G.aiSide * off; }
   let want = Math.atan2(tz - me.z, tx - me.x) + G.aiErr + Math.sin(G.aiWand) * S.wander;
   // FACE (level 6+): close and you're charging: turn to meet you wedge to wedge (don't show its side)
   if (S.face && dist < 4.2 && opFacesMe > 0.75) want = Math.atan2(dz, dx);
@@ -176,7 +181,9 @@ function cpuThink(dt) {
   if (G.aiStuck > 1.0 - 0.5 * S.t) want = Math.atan2(dz, dx) + G.aiSide * 30 * DEG;
   const err = wrapA(want - me.h);
   me.turn = clamp(err * 2.5, -1, 1) * S.turn;
-  me.th = Math.cos(err) > 0.55 || dist < 2.4 ? 1 : Math.cos(err) > 0 ? 0.4 : 0;   // in contact: always keep pushing
+  // su4: line up first, then charge. Pointed well off: slow down and spin on the spot (no circling round each other).
+  const ae = Math.abs(err), lim = (40 - 15 * S.t) * DEG;
+  me.th = ae < lim ? 1 : ae < 70 * DEG ? 0.35 : dist < 2.4 && ae < 90 * DEG ? 0.6 : 0.05;
 }
 
 // ---------- inputs: keyboard, touch, controller ----------
@@ -340,7 +347,7 @@ function step(dt) {
   if (G.paused) return;
   if (G.state === 'count') {
     const before = Math.ceil(G.cd); G.cd -= dt; const now = Math.ceil(G.cd);
-    if (G.cd > 0.6) { if (now !== before || $('big').hidden) { big(String(now - 1 || 'GO'), 'Round ' + (G.you + G.cpu + 1) + ' · first to 2'); beep(now - 1 ? 520 : 1040, 0, 0.18, 0.08, 'square'); } }
+    if (G.cd > 0.6) { if (now !== before || $('big').hidden) { big(String(now - 1 || 'GO'), 'Round ' + (G.you + G.cpu + 1) + ' · you face ' + (G.dir > 0 ? 'RIGHT ▶' : '◀ LEFT')); beep(now - 1 ? 520 : 1040, 0, 0.18, 0.08, 'square'); } }
     if (G.cd <= 0.6) { G.state = 'fight'; big('GO!'); beep(1040, 0, 0.3, 0.08, 'square'); G.t = 0; }
     YOU.th = YOU.turn = CPU.th = CPU.turn = 0; return;
   }
