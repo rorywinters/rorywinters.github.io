@@ -12,7 +12,8 @@
 //   V = cockpit / chase view, Z / C = look left / right, X = wiper (fun), P = pause,
 //   M = mistakes, H = controls help, Esc = settings.
 //  f7 (Dec 3, 2026): Xbox controller fixes (throttle no longer sits at full; right stick = throttle; LB/RB rudder;
-//   checklist and steps name the controller; CONTROLS help; TRY AGAIN / START OVER after a crash).
+//   checklist and steps name the controller; CONTROLS help; TRY AGAIN / START OVER after a crash),
+//  f8 (Dec 3, 2026): VOCAB button (G): gauge name tags, tap a gauge for its meaning, 10-question gauge test.
 //  LESSONS (?mission=): taxi, takeoff, turns, circuit, landing, crosswind, stall, xc.
 //  Mistakes cost 1 point (like Road Ready): Practice shows a tip right away, Test shows
 //  the list at the end. Air rules (Transport Canada): see RULES below.
@@ -663,9 +664,10 @@ addEventListener('keydown', (e) => {
   startAudio();
   const c = e.code;
   if (['ArrowUp', 'ArrowDown', 'Space'].includes(c)) e.preventDefault();
-  if (c === 'Escape') { if (!$('ctlCard').hidden) closeControls(); else if (!$('setPanel').hidden) closeSettings(); else if (!$('mlistCard').hidden) $('mlistCard').hidden = true; else openSettings(); return; }
+  if (c === 'Escape') { if (VOC.test) testClose(); else if (!$('ctlCard').hidden) closeControls(); else if (!$('setPanel').hidden) closeSettings(); else if (!$('mlistCard').hidden) $('mlistCard').hidden = true; else openSettings(); return; }
   if (!$('startCard').hidden) { if (c === 'Enter') { e.preventDefault(); $('goBtn').click(); } return; }
   if (!$('crashCard').hidden && c === 'Enter') { e.preventDefault(); tryAgain(); return; }
+  if (c === 'KeyG' && !e.repeat) { vocSet(!VOC.on); return; }
   if (c === 'KeyH' && !e.repeat) { if ($('ctlCard').hidden) openControls(); else closeControls(); return; }
   if (e.repeat && !['KeyQ', 'KeyE', 'Numpad8', 'Numpad2', 'Numpad4', 'Numpad6'].includes(c)) { keys.add(c); return; }
   keys.add(c);
@@ -1022,7 +1024,7 @@ function resize() {
 addEventListener('resize', resize);
 function drawPanel() {
   const o = plane.out, d = pcv.dpr || 1, Wd = pcv.width / d, H = pcv.height / d;
-  const g = pg; g.setTransform(d, 0, 0, d, 0, 0);
+  const g = pg; g.setTransform(d, 0, 0, d, 0, 0); VOC.hits = [];
   g.fillStyle = viewMode === 'cockpit' ? '#24272b' : 'rgba(30,33,37,.9)'; g.fillRect(0, 0, Wd, H);
   g.fillStyle = '#1a1c1f'; g.fillRect(0, 0, Wd, 4);
   // Cessna 172 'six-pack' (Rory: "check whether the instrument layout looks like a Cessna's"):
@@ -1035,34 +1037,42 @@ function drawPanel() {
     const xs = [x0, x0 + gap, x0 + gap * 2];
     asi(xs[0], cy1, R, o.kias); attitude(xs[1], cy1, R, o.pitch, o.bank); altimeter(xs[2], cy1, R, o.altFt);
     turnCo(xs[0], cy2, R, o); heading(xs[1], cy2, R, o.hdg); vsi(xs[2], cy2, R, o.vsFpm);
+    ['asi', 'att', 'alt', 'tc', 'hdg', 'vsi'].forEach((k, i) => vHit(k, xs[i % 3], i < 3 ? cy1 : cy2, R));
     const lbl = [fmt(o.kias) + ' kt', fmt(o.pitch * 57.3) + '° / ' + fmt(Math.abs(o.bank * 57.3)) + '°', fmt(o.altFt) + ' ft', Math.abs(o.ball) < 0.25 ? 'ball centred' : o.ball > 0 ? 'ball → right' : 'ball ← left', String(Math.round(o.hdg) % 360).padStart(3, '0') + '°', (o.vsFpm > 0 ? '+' : '') + fmt(Math.round(o.vsFpm / 10) * 10) + ' fpm'];
     g.textAlign = 'center'; g.font = `800 ${Math.round(clamp(R * 0.24, 10, 17))}px system-ui`;
     lbl.forEach((t, i) => { g.fillStyle = i === 0 && o.stallWarn ? '#ff5a4a' : '#ffffff'; g.fillText(t, xs[i % 3], (i < 3 ? cy1 : cy2) + R * 1.3); });
     // engine column: tachometer (top), oil temp / pressure (bottom)
     const xt = xs[2] + gap;
-    tach(xt, cy1, R, o.rpm || 0);
+    tach(xt, cy1, R, o.rpm || 0); vHit('tach', xt, cy1, R);
     g.fillStyle = '#ffffff'; g.textAlign = 'center'; g.font = `800 ${Math.round(clamp(R * 0.24, 10, 17))}px system-ui`; g.fillText(fmt(Math.round((o.rpm || 0) / 10) * 10) + ' RPM', xt, cy1 + R * 1.3);
-    engineMini(xt - R, cy2 - R * 0.9, R * 2, R * 2.1, o);
+    engineMini(xt - R, cy2 - R * 0.9, R * 2, R * 2.1, o); vHitR('eng', xt - R, cy2 - R * 0.9, R * 2, R * 2.1);
     // throttle and mixture in the centre
     const smW = Math.min(R * 5, Wd - xt - R * 4.4), xsm = Wd - smW - 10;
     const lw = Math.max(70, R * 2.1), xc = Math.max(xt + R * 1.3, (xt + R * 1.2 + xsm) / 2 - lw / 2);
-    levers(xc, 10, lw, H - 20);
-    smalls(xsm, 8, smW, H - 14, o, true);
+    levers(xc, 10, lw, H - 20); vHitR('thr', xc, 10, lw / 2, H - 20); vHitR('mix', xc + lw / 2, 10, lw / 2, H - 20);
+    smalls(xsm, 8, smW, H - 14, o, true); smallHits(xsm, 8, smW, H - 14, false);
   } else if (Rf >= 40) {
     const gap = Rf * 2.28, x0 = Math.max(Rf * 1.25, (Wd - (gap * 6 + Rf * 3.4)) / 2 + Rf), cy = H * 0.45;
     const xs = [0, 1, 2, 3, 4, 5].map(i => x0 + i * gap);
     asi(xs[0], cy, Rf, o.kias); attitude(xs[1], cy, Rf, o.pitch, o.bank); altimeter(xs[2], cy, Rf, o.altFt);
     turnCo(xs[3], cy, Rf, o); heading(xs[4], cy, Rf, o.hdg); vsi(xs[5], cy, Rf, o.vsFpm);
+    ['asi', 'att', 'alt', 'tc', 'hdg', 'vsi'].forEach((k, i) => vHit(k, xs[i], cy, Rf));
     const lbl = [[fmt(o.kias) + ' kt', 'AIRSPEED'], [fmt(o.pitch * 57.3) + '° / ' + fmt(Math.abs(o.bank * 57.3)) + '°', 'PITCH / BANK'], [fmt(o.altFt) + ' ft', 'ALTITUDE'], ['ball ' + (Math.abs(o.ball) < 0.25 ? 'centred' : o.ball > 0 ? '→ right' : '← left'), 'TURN / SLIP'], [String(Math.round(o.hdg) % 360).padStart(3, '0') + '°', 'HEADING'], [(o.vsFpm > 0 ? '+' : '') + fmt(Math.round(o.vsFpm / 10) * 10) + ' fpm', 'CLIMB / DESCENT']];
     xs.forEach((x, i) => { g.fillStyle = '#ffffff'; g.font = `800 ${Math.round(Rf * 0.2)}px system-ui`; g.textAlign = 'center'; g.fillText(lbl[i][0], x, cy + Rf * 1.28); g.fillStyle = '#9aa6b4'; g.font = `700 ${Math.round(Rf * 0.13)}px system-ui`; g.fillText(lbl[i][1], x, cy + Rf * 1.47); });
-    smalls(xs[5] + Rf * 1.35, 8, Wd - (xs[5] + Rf * 1.35) - 6, H - 14, o);
+    smalls(xs[5] + Rf * 1.35, 8, Wd - (xs[5] + Rf * 1.35) - 6, H - 14, o); smallHits(xs[5] + Rf * 1.35, 8, Wd - (xs[5] + Rf * 1.35) - 6, H - 14, true);
   } else {
     // compact panel (phones): attitude + numbers
-    const R2 = H * 0.42; attitude(R2 + 8, H / 2, R2, o.pitch, o.bank);
+    const R2 = H * 0.42; attitude(R2 + 8, H / 2, R2, o.pitch, o.bank); vHit('att', R2 + 8, H / 2, R2);
     const items = [['SPEED', fmt(o.kias) + ' kt'], ['ALT', fmt(o.altFt) + ' ft'], ['V/S', fmt(Math.round(o.vsFpm / 10) * 10)], ['HDG', String(Math.round(o.hdg) % 360).padStart(3, '0') + '°'], ['RPM', fmt(o.rpm)], ['FLAPS', fmt(o.flaps) + '°'], ['TRIM', trimTxt()], ['BALL', Math.abs(o.ball) < 0.25 ? 'mid' : o.ball > 0 ? '→' : '←']];
     const x0 = R2 * 2 + 18, cw = (Wd - x0) / 4, rh = H / 2;
+    const IK = { SPEED: 'asi', ALT: 'alt', 'V/S': 'vsi', HDG: 'hdg', RPM: 'tach', FLAPS: 'flaps', TRIM: 'trim', BALL: 'tc' };
+    items.forEach(([k], i) => vHitR(IK[k], x0 + (i % 4) * cw - 2, (i / 4 | 0) * rh + 2, cw - 4, rh - 4));
     items.forEach(([k, v], i) => { const x = x0 + (i % 4) * cw, y = (i / 4 | 0) * rh; g.fillStyle = '#9aa6b4'; g.font = '700 10px system-ui'; g.textAlign = 'left'; g.fillText(k, x, y + 14); g.fillStyle = k === 'SPEED' && o.stallWarn ? '#ff5a4a' : '#fff'; g.font = `800 ${Math.round(Math.min(20, cw / 4.6))}px system-ui`; g.fillText(v, x, y + 34); });
   }
+}
+function smallHits(x, y, w, h, rpmRow) {     // VOCAB: the rows of the small instruments on the right
+  if (w < 60) return; const rh = h / 5;
+  if (rpmRow) vHitR('thr', x, y, w, rh); vHitR('flaps', x, y + rh, w, rh); vHitR('trim', x, y + 2 * rh, w, rh); vHitR('wind', x, y + 3 * rh, w, rh);
 }
 const trimTxt = () => ctl.trim >= TO_TRIM[0] && ctl.trim <= TO_TRIM[1] ? 'T/O' : (ctl.trim > 0 ? '▲' : ctl.trim < 0 ? '▼' : '') + Math.round(Math.abs(ctl.trim) * 100);
 function bezel(x, y, r) { const g = pg; g.fillStyle = '#0b0c0e'; g.beginPath(); g.arc(x, y, r * 1.08, 0, 7); g.fill(); g.fillStyle = '#16181b'; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
@@ -1168,6 +1178,133 @@ function levers(x, y, w, h) {       // throttle (light knob, easy to see on the 
   lv(x + w * 0.25, ctl.thr, '#e8e8e8', 'THROTTLE'); lv(x + w * 0.75, ctl.engine || S.crank > 0 ? 1 : 0, '#d0242c', 'MIXTURE');
 }
 
+// ---------- VOCAB: gauge names, what they mean, and a 10-question gauge test (f7) ----------
+// Rory: "for the flight simulator, have reading all the different gauges so that when I'm looking at them, they know
+// what they mean. Let's do a vocabulary button so that everything's labeled when you press it, and then press it again
+// to shut it off. And for the flight simulator, a vocabulary test."
+// VOCAB button (or G): a yellow name tag on every gauge and control; tap a gauge to see what it means and its parts.
+// TAKE THE GAUGE TEST: pauses the sim, 10 multiple-choice questions above the panel (the gauge asked about gets a
+// thick yellow ring), right / wrong with the reason, score X / 10 and the missed ones. It never costs points.
+const VOC = { on: false, hits: [], ring: null, test: null };
+const GAUGE = {
+  asi: { name: 'AIRSPEED INDICATOR', tag: 'AIRSPEED\nINDICATOR', what: 'How fast the plane moves through the AIR, in knots (kt).', parts: 'White arc (40 to 85 kt) = the speeds where you may use the flaps. Green arc (48 to 127 kt) = normal flying. Yellow arc (127 to 163 kt) = caution: only in smooth air. Red line (163 kt) = never go faster.' },
+  att: { name: 'ATTITUDE INDICATOR', tag: 'ATTITUDE\nINDICATOR', what: 'Also called the artificial horizon. It shows the nose up or down (pitch) and the wings tipped (bank) compared with the horizon.', parts: 'Blue = sky, brown = ground. The orange wings in the middle are YOUR plane. The marks round the top are bank angles: 10, 20, 30, 45 and 60 degrees.' },
+  alt: { name: 'ALTIMETER', tag: 'ALTIMETER', what: 'How high you are, in feet. Here it shows feet above the airport.', parts: 'Long needle = hundreds of feet. Short needle = thousands of feet. Long needle on 5 and the short one between 1 and 2 = 1500 ft.' },
+  tc: { name: 'TURN COORDINATOR', tag: 'TURN\nCOORDINATOR', what: 'How fast you are turning, and if the turn is balanced (coordinated).', parts: 'Little plane wing on the L or R mark = a standard-rate turn: a full circle in 2 minutes. The black BALL should stay in the middle: ball to the right = press right rudder ("step on the ball").' },
+  hdg: { name: 'HEADING INDICATOR', tag: 'HEADING\nINDICATOR', what: 'Which way the nose points (the heading), like a compass.', parts: 'N = 360, E = 090, S = 180, W = 270. The numbers are tens of degrees: 3 = 030, 33 = 330. The light-blue arrow shows where the wind blows.' },
+  vsi: { name: 'VERTICAL SPEED INDICATOR', tag: 'VERTICAL SPEED\nINDICATOR', what: 'How fast you are climbing or going down, in feet per minute.', parts: 'The numbers are hundreds of feet per minute. Needle above 0 = climbing; needle on 5 below 0 = going down 500 ft every minute.' },
+  tach: { name: 'TACHOMETER', tag: 'TACHOMETER', what: 'How fast the engine turns, in RPM (turns every minute).', parts: 'The numbers are hundreds: 23 = 2300 RPM. Green arc (2100 to 2700) = normal. Red line = the most the engine may turn.' },
+  eng: { name: 'ENGINE GAUGES', tag: 'ENGINE\nGAUGES', what: 'Small gauges that show the engine is healthy and how much fuel you have.', parts: 'OIL TEMP = how hot the oil is. OIL PRESS = oil pressure (no pressure = stop the engine). FUEL L and FUEL R = fuel in the left and right wing tanks.' },
+  thr: { name: 'THROTTLE', tag: 'THROTTLE', what: 'Engine power. Push it in for more power, pull it out for less.', parts: 'Keys ↑ / ↓ (game controller: right stick up / down, or RT / LT). All the way out = idle.' },
+  mix: { name: 'MIXTURE', tag: 'MIXTURE', what: 'The red knob: how much fuel mixes with the air going into the engine.', parts: 'In (rich) for take-off and landing. Pulled ALL the way out = no fuel: the engine stops. That is how a pilot shuts the engine off.' },
+  flaps: { name: 'FLAPS', tag: 'FLAPS', what: 'Panels on the back of the wing that come down so you can fly slower and land steeper.', parts: '0°, 10°, 20° or 30°. Use them only when the airspeed needle is in the WHITE arc.' },
+  trim: { name: 'TRIM', tag: 'TRIM', what: 'Takes the pressure off the stick, so the nose stays where you set it without holding the stick.', parts: 'T/O (the green band) = the take-off setting. ▲ = nose up, ▼ = nose down.' },
+  wind: { name: 'WIND', tag: 'WIND', what: 'Which way the wind comes FROM and how strong it is, in knots.', parts: '"From 270 at 10 kt" = the wind blows from the west at 10 knots. Pilots take off and land INTO the wind.' },
+};
+function vHit(k, x, y, r) { VOC.hits.push({ k, x: x - r, y: y - r, w: r * 2, h: r * 2, cx: x, cy: y, r, c: true }); }
+function vHitR(k, x, y, w, h) { VOC.hits.push({ k, x, y, w, h, cx: x + w / 2, cy: y + h / 2, r: Math.max(w, h) / 2 }); }
+function vocDraw() {        // after drawPanel: the name tags (VOCAB on) and the test ring
+  const g = pg;
+  if (VOC.on && !VOC.test) for (const h of VOC.hits) {
+    const lines = GAUGE[h.k].tag.split('\n'), fs = Math.round(clamp(h.r * 0.2, 9, 14));
+    g.font = `900 ${fs}px system-ui`; const tw = Math.max(...lines.map(l => g.measureText(l).width)) + 8, th = lines.length * (fs + 2) + 4;
+    const round = h.c, ty = round ? h.cy - h.r * 0.62 - th / 2 : h.y + 1 + (h.k === 'mix' ? th + 3 : 0), tx = clamp(round || h.k === 'thr' || h.k === 'mix' || h.k === 'eng' ? h.cx - tw / 2 : h.x + h.w * 0.45, 1, pcv.width / (pcv.dpr || 1) - tw - 1);
+    g.fillStyle = 'rgba(255,216,74,.95)'; g.beginPath(); g.roundRect ? g.roundRect(tx, ty, tw, th, 4) : g.rect(tx, ty, tw, th); g.fill();
+    g.strokeStyle = '#000'; g.lineWidth = 1; g.stroke();
+    g.fillStyle = '#111'; g.textAlign = 'center'; g.textBaseline = 'top'; lines.forEach((l, i) => g.fillText(l, tx + tw / 2, ty + 3 + i * (fs + 2))); g.textBaseline = 'alphabetic';
+  }
+  const rk = VOC.ring || (VOC.sel && VOC.on ? VOC.sel : null);
+  if (rk) { const h = VOC.hits.find(x => x.k === rk); if (h) { g.strokeStyle = '#ffd84a'; g.lineWidth = 6; g.beginPath(); if (h.c) g.arc(h.cx, h.cy, h.r * 1.12, 0, 7); else g.rect(h.x - 4, h.y - 3, h.w + 8, h.h + 6); g.stroke(); } }
+}
+function vocSet(on) {
+  VOC.on = on; VOC.sel = null; const b = $('vocBtn'); if (b) { b.textContent = on ? 'VOCAB: ON' : 'VOCAB: OFF'; b.classList.toggle('on', on); }
+  $('vocBox').hidden = !on; $('vocInfo').innerHTML = '';
+  if (on) say('VOCAB: tap any gauge to see what it means. Press VOCAB (G) again to hide the names.', 3);
+}
+function vocInfo(k) {
+  const G = GAUGE[k]; VOC.sel = k;
+  $('vocInfo').innerHTML = `<b>${G.name}</b><br>${G.what}<br><span style="color:#cfe0f4">${padify(G.parts)}</span>`;
+}
+function vocTap(e) {
+  if (!VOC.on || VOC.test) return;
+  const r = pcv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+  let best = null, bd = 1e9;
+  for (const h of VOC.hits) { if (x < h.x - 6 || x > h.x + h.w + 6 || y < h.y - 6 || y > h.y + h.h + 6) continue; const d = Math.hypot(x - h.cx, y - h.cy); if (d < bd) { bd = d; best = h; } }
+  if (best) vocInfo(best.k);
+}
+// ---- the gauge test ----
+const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const PARTQ = [
+  { k: 'asi', q: 'On the AIRSPEED INDICATOR, what does the RED LINE mean?', a: 'Never go faster than this speed (163 kt)', w: ['The stall speed', 'The best speed for landing', 'The speed for take-off'], why: 'The red line (163 kt) is the never-exceed speed.' },
+  { k: 'asi', q: 'On the AIRSPEED INDICATOR, what does the GREEN arc mean?', a: 'Normal flying speeds (48 to 127 kt)', w: ['Speeds where you may use the flaps', 'Caution: smooth air only', 'Never go this fast'], why: 'Green arc = the normal operating range, 48 to 127 kt.' },
+  { k: 'asi', q: 'On the AIRSPEED INDICATOR, what does the WHITE arc mean?', a: 'Speeds where you may use the flaps (40 to 85 kt)', w: ['Normal flying speeds', 'Caution: smooth air only', 'Speeds on the ground'], why: 'White arc = the flap range, 40 to 85 kt.' },
+  { k: 'asi', q: 'On the AIRSPEED INDICATOR, what does the YELLOW arc mean?', a: 'Caution: fly this fast only in smooth air', w: ['Normal flying speeds', 'Speeds where you may use the flaps', 'The engine is too hot'], why: 'Yellow arc (127 to 163 kt) = caution range: smooth air only.' },
+  { k: 'tc', q: 'The BALL in the turn coordinator is to the RIGHT. What do you do?', a: 'Press the RIGHT rudder ("step on the ball")', w: ['Press the LEFT rudder', 'Pull back on the stick', 'Add power'], why: '"Step on the ball": ball to the right = right rudder until it is back in the middle.' },
+  { k: 'hdg', q: 'The HEADING INDICATOR shows 27 at the top. Which way are you flying?', a: 'West (270°)', w: ['North-east (027°)', 'South (180°)', 'East (090°)'], why: 'The numbers are tens of degrees: 27 = 270° = west.' },
+  { k: 'vsi', q: 'The VERTICAL SPEED needle points to 5 BELOW the 0. What is the plane doing?', a: 'Going down 500 feet every minute', w: ['Climbing 500 feet every minute', 'Flying at 500 feet', 'Flying at 5 knots'], why: 'The numbers are hundreds of feet per minute; below 0 = going down.' },
+  { k: 'alt', q: 'On the ALTIMETER the long needle is on 5 and the short needle is between 1 and 2. How high are you?', a: '1500 feet', w: ['150 feet', '5100 feet', '15 000 feet'], why: 'Short needle = thousands (1), long needle = hundreds (5): 1500 ft.' },
+  { k: 'tach', q: 'The TACHOMETER needle points to 23. What is the engine doing?', a: 'Turning 2300 times a minute (2300 RPM)', w: ['Turning 23 times a minute', 'Using 23 litres of fuel', 'Flying at 23 knots'], why: 'The tachometer numbers are hundreds: 23 = 2300 RPM.' },
+  { k: 'mix', q: 'What happens when you pull the red MIXTURE knob all the way out?', a: 'The engine stops (no fuel)', w: ['The engine gets more power', 'The flaps come down', 'The landing light turns on'], why: 'Mixture all the way out = no fuel to the engine: that is how a pilot shuts it off.' },
+  { k: 'att', q: 'On the ATTITUDE INDICATOR, what does the BLUE part show?', a: 'The sky', w: ['Water below you', 'The ground', 'The cloud layer'], why: 'Blue = sky, brown = ground.' },
+  { k: 'asi', q: 'What do KNOTS measure on the airspeed indicator?', a: 'Speed', w: ['Height', 'Engine turns', 'Fuel'], why: 'A knot is a speed: one nautical mile per hour (about 1.85 km/h).' },
+  { k: 'wind', q: 'The WIND reads "from 270 at 10 kt". Where does the wind come from?', a: 'From the west', w: ['From the east', 'Toward the west', 'From the north'], why: 'Wind is always given as the direction it comes FROM: 270 = west.' },
+  { k: 'flaps', q: 'When may you put the FLAPS down?', a: 'Only when the airspeed is in the WHITE arc', w: ['Any time', 'Only above 127 kt', 'Only on the ground'], why: 'Flaps are for slow flight: only in the white arc (40 to 85 kt).' },
+  { k: 'trim', q: 'The TRIM pointer is in the green T/O band. What does that mean?', a: 'It is set for take-off', w: ['The engine is too hot', 'The flaps are up', 'You are going too fast'], why: 'T/O = take-off: the trim setting for the take-off run and climb.' },
+];
+const SHOWQ = [
+  ['how fast the plane moves through the air', 'asi'], ['the nose up or down and the wings tipped, against the horizon', 'att'], ['how high the plane is', 'alt'],
+  ['which way the nose points (like a compass)', 'hdg'], ['how fast you climb or go down', 'vsi'], ['how fast the engine turns', 'tach'], ['if your turn is balanced (the ball)', 'tc'],
+];
+function testMake() {
+  const have = [...new Set(VOC.hits.map(h => h.k))], names = Object.keys(GAUGE);
+  const pickNames = (k) => shuffle([GAUGE[k].name, ...shuffle(names.filter(x => x !== k)).slice(0, 3).map(x => GAUGE[x].name)]);
+  const qs = [];
+  for (const k of shuffle(have.slice()).slice(0, 4)) qs.push({ k, q: 'What is this called? (circled in yellow)', a: GAUGE[k].name, ch: pickNames(k), why: GAUGE[k].name + ': ' + GAUGE[k].what });
+  for (const [t, k] of shuffle(SHOWQ.slice()).slice(0, 2)) qs.push({ k: null, show: k, q: `Which instrument shows ${t}?`, a: GAUGE[k].name, ch: pickNames(k), why: GAUGE[k].name + ': ' + GAUGE[k].what });
+  for (const p of shuffle(PARTQ.slice()).slice(0, 10 - qs.length)) qs.push({ k: p.k, q: p.q, a: p.a, ch: shuffle([p.a, ...p.w]), why: p.why });
+  return shuffle(qs);
+}
+function testStart() {
+  VOC.test = { qs: testMake(), i: 0, right: 0, missed: [], wasPaused: S.paused };
+  S.paused = true; $('vocBox').hidden = true; $('testCard').hidden = false; testShow();
+}
+function testShow() {
+  const T = VOC.test, Q = T.qs[T.i];
+  VOC.ring = Q.k && VOC.hits.some(h => h.k === Q.k) ? Q.k : null;
+  $('testHead').textContent = `Gauge test · question ${T.i + 1} of ${T.qs.length} · score ${T.right}`;
+  $('testQ').textContent = Q.q; $('testWhy').innerHTML = ''; $('testNext').hidden = true;
+  const box = $('testBtns'); box.innerHTML = '';
+  Q.ch.forEach((c) => { const b = document.createElement('button'); b.textContent = c; b.onclick = () => testAnswer(c, b); box.appendChild(b); });
+  const f = box.querySelector('button'); if (f) f.focus({ preventScroll: true });
+}
+function testAnswer(c, btn) {
+  const T = VOC.test, Q = T.qs[T.i]; if ($('testNext').hidden === false) return;
+  const ok = c === Q.a; if (ok) T.right++; else T.missed.push(Q);
+  for (const b of $('testBtns').querySelectorAll('button')) { b.disabled = true; if (b.textContent === Q.a) b.classList.add('right'); }
+  if (!ok) btn.classList.add('wrong');
+  if (Q.show && VOC.hits.some(h => h.k === Q.show)) VOC.ring = Q.show;   // show where that instrument is
+  $('testWhy').innerHTML = `<b style="color:${ok ? '#4dff66' : '#ff8a7a'}">${ok ? 'Right!' : 'Not quite.'}</b> ${padify(Q.why)}`;
+  $('testHead').textContent = `Gauge test · question ${T.i + 1} of ${T.qs.length} · score ${T.right}`;
+  const n = $('testNext'); n.hidden = false; n.textContent = T.i + 1 < T.qs.length ? 'NEXT ▶' : 'SEE MY SCORE'; n.focus({ preventScroll: true });
+}
+function testNext() {
+  const T = VOC.test; T.i++;
+  if (T.i < T.qs.length) return testShow();
+  VOC.ring = null;
+  $('testHead').textContent = 'Gauge test · done';
+  $('testQ').innerHTML = `Your score: <b style="font-size:22px;color:${T.right >= 8 ? '#4dff66' : T.right >= 6 ? '#ffd84a' : '#ff8a7a'}">${T.right} / ${T.qs.length}</b>`;
+  $('testBtns').innerHTML = ''; $('testNext').hidden = true;
+  $('testWhy').innerHTML = T.missed.length ? '<b>Look at these again:</b><ol style="margin:4px 0 0 18px;padding:0">' + T.missed.map(q => `<li>${q.q.replace(' (circled in yellow)', '')} <b>${q.a}</b></li>`).join('') + '</ol>' : 'All right. Well done!';
+  const box = $('testBtns');
+  const again = document.createElement('button'); again.className = 'go'; again.textContent = 'TRY AGAIN'; again.onclick = () => testStart(); box.appendChild(again);
+  const close = document.createElement('button'); close.textContent = 'CLOSE'; close.onclick = () => testClose(); box.appendChild(close);
+  again.focus({ preventScroll: true });
+}
+function testClose() {
+  if (!VOC.test) return; const T = VOC.test; VOC.test = null; VOC.ring = null;
+  $('testCard').hidden = true; S.paused = !!T.wasPaused; $('vocBox').hidden = !VOC.on;
+}
+
 // ---------- settings panel, lesson menu, start card ----------
 const KEYS = [
   ['W', 'Push the stick forward: nose DOWN'], ['S', 'Pull the stick back: nose UP'],
@@ -1178,7 +1315,7 @@ const KEYS = [
   ['F / R', 'Flaps down / up one step (0°, 10°, 20°, 30°)'], ['Q / E', 'Trim: nose down / nose up'], ['Num 8 / Num 2', 'Trim (number pad): nose down / nose up'], ['Num 4 / Num 6', 'Rudder trim left / right (stops a slow yaw hands-off)'], ['Num 5', 'Trim back to the middle (pitch and rudder)'],
   ['K', 'SEATBELT and shoulder harness (before the engine starts!)'], ['L', 'Landing light'], ['Enter', 'Start the engine'],
   ['V', 'Cockpit view / chase view'], ['Z / C', 'Look left / right (or drag on the view; double-click to look ahead)'],
-  ['X', 'Windscreen wiper (just for fun: a real Cessna has none)'], ['P', 'Pause'], ['M', 'Mistakes list'], ['H', 'CONTROLS help (keys and game controller)'], ['Esc', 'Settings'],
+  ['X', 'Windscreen wiper (just for fun: a real Cessna has none)'], ['P', 'Pause'], ['M', 'Mistakes list'], ['G', 'VOCAB: names on every gauge (tap one to see what it means) and the gauge test'], ['H', 'CONTROLS help (keys and game controller)'], ['Esc', 'Settings'],
 ];
 function keysHTML() { return '<table>' + KEYS.map(([k, v]) => `<tr><td>${k.split(/(\s\/\s|,\s|\+)/).map(p => /^(\s\/\s|,\s|\+)$/.test(p) ? p : `<kbd>${p}</kbd>`).join('')}</td><td>${v}</td></tr>`).join('') + '</table>'; }
 function openSettings() { $('setPanel').hidden = false; $('setBtn').classList.add('on'); S.wasPaused = S.paused; S.paused = true; }
@@ -1220,6 +1357,9 @@ function setupUI() {
   $('ctlSet').onclick = () => { closeControls(); openSettings(); }; $('ctlMist').onclick = () => { closeControls(); openList(); };
   $('ctlKeys').innerHTML = keysHTML().replace(/^<table>|<\/table>$/g, '');
   $('padRecentre').onclick = () => padRecentre();
+  $('vocBtn').onclick = () => { vocSet(!VOC.on); $('vocBtn').blur(); }; $('vocTestBtn').onclick = () => testStart(); $('vocClose').onclick = () => vocSet(false);
+  $('testNext').onclick = () => testNext(); $('testQuit').onclick = () => testClose();
+  pcv.addEventListener('pointerdown', vocTap);
   $('checkGo').onclick = () => startEngine(); $('checkHide').onclick = () => { $('checkCard').hidden = true; };
   $('beltLamp').onclick = toggleBelt; $('lightLamp').onclick = toggleLight; $('engLamp').onclick = () => (S.started ? startEngine() : showChecklist());
   $('wiperLamp').onclick = () => { S.wiper = !S.wiper; updLamps(); };
@@ -1282,7 +1422,7 @@ function render(dt) {
   $('stallLamp').classList.toggle('on', !!plane.out.stallWarn);
   if (touch.on && touch.knob) touch.knob.style.bottom = `calc(${ctl.thr * 100}% - ${ctl.thr * 26}px)`;
   renderer.render(scene, camera);
-  drawPanel();
+  drawPanel(); vocDraw();
   soundTick();
 }
 function frame(now) {
@@ -1301,7 +1441,7 @@ window.SKY = {
   advance(sec, fn) { const old = S.auto, p = S.paused; S.paused = false; S.auto = fn || null; const n = Math.round(sec * 60); for (let i = 0; i < n; i++) simStep(1 / 60); S.auto = old; S.paused = p; return this.state(); },
   advanceKeys(sec) { const p = S.paused; S.paused = false; const n = Math.round(sec * 60); for (let i = 0; i < n; i++) simStep(1 / 60); S.paused = p; return this.state(); },
   hold: (on) => { S.paused = !!on; },
-  aiStart: () => aiStart(), hideCards: () => { for (const id of ['checkCard', 'qCard', 'doneCard', 'crashCard', 'startCard', 'ctlCard']) $(id).hidden = true; },
+  aiStart: () => aiStart(), VOC, vocSet, testStart, testClose, hideCards: () => { for (const id of ['checkCard', 'qCard', 'doneCard', 'crashCard', 'startCard', 'ctlCard']) $(id).hidden = true; },
   render: () => render(1 / 60),
   state: () => { const o = plane.out; return { t: +simT.toFixed(2), kias: +fmt(o.kias, 1), altFt: +fmt(o.altFt, 0), aglFt: +fmt(o.aglFt, 0), hdg: +fmt(o.hdg, 1), bank: +fmt(o.bank * 57.3, 1), pitch: +fmt(o.pitch * 57.3, 1), slip: +fmt(o.ball, 2), beta: +fmt(o.beta * 57.3, 1), alpha: +fmt(o.alpha * 57.3, 1), vs: +fmt(o.vsFpm, 0), onGround: !!o.onGround, stallWarn: !!o.stallWarn, stalled: !!o.stalled, x: +fmt(plane.pos.x, 1), z: +fmt(plane.pos.z, 1), rpm: +fmt(o.rpm, 0), step: MS.step, done: MS.done, crashed: plane.crashed || null, mistakes: MISTAKES.map(m => m.title) }; },
 };

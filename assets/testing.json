@@ -1,5 +1,12 @@
 [
   {
+    "id": "sky-f8-vocab-dec3",
+    "date": "Dec 3",
+    "title": "Sky Ready f8: VOCAB button and 10-question gauge test",
+    "url": "/flight/?mission=turns",
+    "note": "Build 20261203-f8. VOCAB button in the top bar (or G) puts a yellow name tag on every gauge and control (airspeed, attitude, altimeter, turn coordinator, heading, vertical speed, tachometer, engine gauges, throttle, mixture, flaps, trim, wind); press it again to hide them. While it's on, click or tap a gauge to see what it means and its parts. TAKE THE GAUGE TEST: pauses the sim, 10 multiple-choice questions above the panel with the gauge circled in yellow, right/wrong with the reason, score out of 10 and the missed ones, TRY AGAIN / CLOSE. Works with the controller too (D-pad picks, A answers). It never costs points."
+  },
+  {
     "id": "rr-pad-dec3",
     "date": "Dec 3",
     "title": "Road Ready car (build 46) and motorcycle (moto 43): game controller",

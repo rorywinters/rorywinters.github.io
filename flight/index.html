@@ -124,6 +124,20 @@
   #setPanel .tiltPanel button { background: #3a3f46; } #setPanel .tiltPanel button.on, #vibBtn.on { background: #2c6cb5; }
   body #tiltIndFl { left: calc(min(21vw, 170px) / 2 - 21px); top: auto; bottom: calc(min(21vw, 170px) + 46px); }
   #rotate { display: none; }
+  /* f7 VOCAB box and the gauge test card: both sit ABOVE the instrument panel so the gauges stay in view */
+  #vocBox { position: fixed; left: 8px; bottom: calc(var(--panelH, 30vh) + 8px); z-index: 7; width: min(420px, calc(100vw - 16px)); max-height: calc(100vh - var(--panelH, 30vh) - 60px); overflow-y: auto;
+    background: rgba(23,32,43,.95); border: 2px solid #ffd84a; border-radius: 10px; padding: 7px 10px; font-size: 13px; line-height: 1.4; }
+  #vocBox[hidden], #testCard[hidden] { display: none; }
+  #vocBox .row, #testCard .row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  #vocBox .go, #testCard .go { background: #16a34a; }
+  #vocInfo:empty { display: none; } #vocInfo { margin-top: 4px; }
+  #testCard { position: fixed; left: 0; right: 0; top: 44px; bottom: calc(var(--panelH, 30vh) + 6px); z-index: 31; display: flex; align-items: flex-end; justify-content: center; padding: 0 10px; pointer-events: none; }
+  #testCard .tbox { pointer-events: auto; background: rgba(23,32,43,.97); border: 2px solid #ffd84a; border-radius: 12px; padding: 8px 14px; width: min(760px, 100%); max-height: 100%; overflow-y: auto; font-size: 14px; line-height: 1.4; }
+  #testCard .th { color: #ffd84a; font-weight: 800; } #testCard p { margin: 5px 0; }
+  #testBtns button { background: #2f3a48; text-align: left; } #testBtns button.right { background: #16a34a; } #testBtns button.wrong { background: #b42318; } #testBtns button:disabled { opacity: 1; cursor: default; }
+  #testCard button:focus { outline: 3px solid #ffd84a; outline-offset: 2px; }
+  body.touch #vocBox { z-index: 9; left: 25%; bottom: auto; top: 92px; width: min(380px, 50vw); font-size: 12px; padding: 4px 8px; max-height: calc(100vh - var(--panelH, 30vh) - 150px); }
+  @media (max-height: 520px) { #testCard .tbox { font-size: 12.5px; padding: 5px 10px; } #testCard .row { margin-top: 3px; } #testBtns button { padding: 5px 8px; } }
   @media (max-width: 900px) { .ctlTxt { display: none; } }
   #padPic { width: 100%; max-width: 640px; display: block; margin: 0 auto; }
   #padPic .pk { font: 800 16px system-ui, sans-serif; fill: #fff; text-anchor: middle; }
@@ -144,6 +158,7 @@
   <select id="lessonSel" title="Lesson"></select>
   <button id="tiltBtn" title="Tilt the phone to fly (tap to turn on, then CALIBRATE)">TILT</button>
   <button id="viewBtn" title="Cockpit or chase view (V)">VIEW</button>
+  <button id="vocBtn" title="Vocabulary: the name of every gauge (G). Tap a gauge to see what it means.">VOCAB: OFF</button>
   <button id="ctlBtn" title="Controls help: keys and game controller (H, or the Menu button on a controller)">?<span class="ctlTxt"> CONTROLS</span></button>
   <button id="setBtn" title="Settings (Esc)">⚙ SETTINGS</button>
   <button id="mistBtn" title="Mistakes (M)">MISTAKES (0)</button>
@@ -163,6 +178,12 @@
   <button id="wiperLamp" title="Wiper (X) — just for fun" hidden>WIPER (X)</button>
 </div>
 <div id="panel"><canvas id="panelCv"></canvas></div>
+<div id="vocBox" hidden><div class="vh"><b>VOCAB</b> · Tap any gauge to see what it means.</div><div id="vocInfo"></div>
+  <div class="row"><button class="go" id="vocTestBtn">TAKE THE GAUGE TEST</button><button id="vocClose">HIDE NAMES</button></div></div>
+<div id="testCard" hidden><div class="tbox">
+  <div id="testHead" class="th">Gauge test</div><p id="testQ"></p><div class="row" id="testBtns"></div><p id="testWhy"></p>
+  <div class="row"><button class="go" id="testNext" hidden>NEXT ▶</button><button id="testQuit">QUIT THE TEST</button></div>
+</div></div>
 
 <div id="touch">
   <div id="stick"><div class="lbl">STICK</div><div id="stickKnob"></div></div>
@@ -286,8 +307,8 @@
 
 <script src="/assets/tilt.js?v=1"></script>
 <script src="/assets/haptics.js?v=1"></script>
-<script type="module" src="sim.js?v=7"></script>
-<script>window.RR_BUILD = window.SKY_BUILD = '20261203-f7';</script>
+<script type="module" src="sim.js?v=8"></script>
+<script>window.RR_BUILD = window.SKY_BUILD = '20261203-f8';</script>
 <script src="buildcheck.js?v=1"></script>
 <script src="/assets/tester.js?v=4"></script>
 <script src="/assets/newversion.js" defer></script>
