@@ -128,6 +128,8 @@ The Outliner ![Outliner icon: a list with a tree of lines](../../assets/blender5
 
 The navigation buttons sit at the top-right of the 3D Viewport.
 
+![The navigation buttons under the ball, top to bottom: zoom (magnifying glass), move (hand), camera view (camera) and perspective (grid)](../../assets/blender5.3/shots/navigation-buttons.png)
+
 1. **Turn the view:** press and hold on the ball of coloured dots ![Navigation gizmo: a ball of coloured dots, red X, green Y, blue Z](../../assets/blender5.3/icon-nav-gizmo.png) (red X, green Y, blue Z), and drag. The scene turns around the cube. (Shortcut: hold the middle mouse button and drag)
 2. **Zoom:** press and hold on the **magnifying glass** ![Zoom button: a magnifying glass](../../assets/blender5.3/icon-nav-zoom.png) and drag up and down. The cube gets bigger and smaller. (Shortcut: roll the mouse wheel)
 3. **Move sideways:** press and hold on the **hand** ![Move button: a white hand](../../assets/blender5.3/icon-nav-pan.png) and drag. The whole view slides. (Shortcut: hold Shift and the middle mouse button and drag)
