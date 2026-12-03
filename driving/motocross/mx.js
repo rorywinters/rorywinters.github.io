@@ -1328,7 +1328,10 @@ function startAudio() {
   try {
     const c = new (window.AudioContext || window.webkitAudioContext)(); AU.ctx = c;
     const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 900; AU.lp = lp;
-    AU.eng = c.createGain(); AU.eng.gain.value = 0; lp.connect(AU.eng); AU.eng.connect(c.destination);
+    AU.eng = c.createGain(); AU.eng.gain.value = 0;
+    // mx-24: a pulse (amplitude wobble) at the firing rate: deep for the four-stroke thump, slight for a two-stroke
+    AU.am = c.createGain(); AU.am.gain.value = 0.6; lp.connect(AU.am); AU.am.connect(AU.eng); AU.eng.connect(c.destination);
+    AU.lfo = c.createOscillator(); AU.lfo.type = 'square'; AU.lfoG = c.createGain(); AU.lfoG.gain.value = 0.3; AU.lfo.connect(AU.lfoG); AU.lfoG.connect(AU.am.gain); AU.lfo.start();
     AU.o1 = c.createOscillator(); AU.o1.type = 'sawtooth'; AU.o2 = c.createOscillator(); AU.o2.type = 'square';
     AU.o1.connect(lp); const g2 = c.createGain(); g2.gain.value = 0.45; AU.o2.connect(g2); g2.connect(lp); AU.o1.start(); AU.o2.start();
     const len = c.sampleRate * 1, buf = c.createBuffer(1, len, c.sampleRate), d = buf.getChannelData(0); for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1; AU.noise = buf;
@@ -1337,7 +1340,7 @@ function startAudio() {
 function audioStop(close) {
   const c = AU.ctx; if (!c) return;
   try { AU.eng.gain.value = 0; } catch (e) { }
-  if (close) { try { AU.o1.stop(); AU.o2.stop(); } catch (e) { } try { c.close(); } catch (e) { } AU.ctx = null; AU.closed = true; }
+  if (close) { try { AU.o1.stop(); AU.o2.stop(); AU.lfo.stop(); } catch (e) { } try { c.close(); } catch (e) { } AU.ctx = null; AU.closed = true; }
   else if (c.state === 'running') c.suspend().catch(() => { });
 }
 function audioResume() { if (AU.ctx && !document.hidden && AU.ctx.state === 'suspended') AU.ctx.resume().catch(() => { }); }
@@ -1352,13 +1355,24 @@ function audioTick() {
   const kmh = P.v * 3.6, bands = [0, 16, 30, 44, 58, 90];
   let g = 1; while (g < 5 && kmh > bands[g]) g++;
   const frac = clamp((kmh - bands[g - 1]) / (bands[g] - bands[g - 1]), 0, 1);
-  let rpm = kmh < 3 ? 1700 + P.gas * 7000 : 3200 + frac * 8000;
-  if (P.air) rpm = 3500 + P.gas * 9000;
+  // mx-24 (Rory): each bike sounds like its engine. 85 and 125 = TWO-STROKES (fire every turn of the crank, rev very high:
+  // a buzzy, nasal "ring-ding-ding"). 250 and 450 = FOUR-STROKE singles (fire every second turn: a lower, deeper thump;
+  // the 450 is the deepest). ES = engine sound settings: rev scale, the two tones (x firing rate), filter, pulse depth, volume.
+  const ES = { '85': { rs: 1.3, two: true, m1: 1, m2: 2, lp0: 1500, lpG: 3200, am: 0.08, vol: 0.85 },
+    '125': { rs: 1.18, two: true, m1: 1, m2: 2, lp0: 1250, lpG: 2800, am: 0.1, vol: 0.95 },
+    '250': { rs: 1.08, two: false, m1: 1, m2: 0.5, lp0: 650, lpG: 1700, am: 0.38, vol: 1 },
+    '450': { rs: 0.9, two: false, m1: 1, m2: 0.5, lp0: 480, lpG: 1300, am: 0.5, vol: 1.15 } }[SET.bike] || null;
+  const E = ES || { rs: 1, two: false, m1: 1, m2: 0.5, lp0: 500, lpG: 1400, am: 0.3, vol: 1 };
+  let rpm = (kmh < 3 ? 1700 + P.gas * 7000 : 3200 + frac * 8000) * E.rs;
+  if (P.air) rpm = (3500 + P.gas * 9000) * E.rs;
+  if ((P.slip || 0) > 0.3) rpm *= 1 + P.slip * 0.15;                              // wheelspin in a slide: revs flare
   AU.rpm = (AU.rpm || 1700) + (rpm - (AU.rpm || 1700)) * 0.15;
-  const f = AU.rpm / 60, t = c.currentTime;
-  AU.o1.frequency.setTargetAtTime(f * 0.5, t, 0.03); AU.o2.frequency.setTargetAtTime(f * 0.25, t, 0.03);
-  AU.lp.frequency.setTargetAtTime(500 + P.gas * 1400, t, 0.05);
-  AU.eng.gain.setTargetAtTime(on ? 0.05 + P.gas * 0.07 : 0, t, 0.05);
+  const fire = AU.rpm / 60 / (E.two ? 1 : 2), t = c.currentTime;                  // power pulses per second
+  AU.o1.type = E.two ? 'sawtooth' : 'sawtooth'; AU.o2.type = E.two ? 'sawtooth' : 'square';
+  AU.o1.frequency.setTargetAtTime(fire * E.m1, t, 0.03); AU.o2.frequency.setTargetAtTime(fire * E.m2, t, 0.03);
+  AU.lfo.frequency.setTargetAtTime(fire, t, 0.03); AU.lfoG.gain.setTargetAtTime(E.am, t, 0.05); AU.am.gain.setTargetAtTime(1 - E.am, t, 0.05);
+  AU.lp.frequency.setTargetAtTime(E.lp0 + P.gas * E.lpG, t, 0.05);
+  AU.eng.gain.setTargetAtTime(on ? (0.05 + P.gas * 0.07) * E.vol : 0, t, 0.05);
 }
 function sound(kind, amt = 1) {
   const c = AU.ctx; if (!c || c.state !== 'running' || SET.sound !== 'on') return;
