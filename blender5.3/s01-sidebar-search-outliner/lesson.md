@@ -6,7 +6,7 @@ blurb: Your first Blender lesson. Learn to look around, select, type exact sizes
 ---
 This is your first Blender lesson, so it starts from the very beginning. You build a letter **H** twice. The first time you stack three cubes and learn the basic moves: looking around, selecting, typing sizes, adding shapes, naming and saving. The second time you make the whole H from **one** cube by pulling its faces out. These steps are for Blender 5.3.
 
-@figure+ ../../assets/blender5.3/shots/finished-h.png What you will make: a letter H, 2.5 m wide and 3 m tall, standing on the grid.
+@figure+ ../../assets/blender5.3/shots/finished-h.png What you will make: a letter H, 2.5 m wide and 3 m tall, standing on the grid. This picture is the camera view: the dotted box is what the camera sees.
 
 **The Blender 5.3 series:** 0 Make an H Two Different Ways (this lesson) · [1 The New Quad Sphere](../s02-quad-sphere/) · [2 Exact Sizes in Edit Mode and Snapping to Origins](../s03-edit-dimensions-snap-origin/) · [3 Round Windows with Built-in Loop Tools](../s04-round-window-looptools/) · [4 Sticky Notes for Your Nodes: the Comment Node](../s11-comment-node-notes/) · [5 Glow with Scene Effects: Bloom and Vignette](../s05-bloom-vignette-effects/) · [6 A Film Look: Grain, Chromatic Aberration and Effect Order](../s06-film-look-effect-order/) · [7 Make Your Own Scene Effect](../s20-make-your-own-scene-effect/) · [8 Ripple Editing in the Video Sequencer](../s07-ripple-editing/) · [9 Grease Pencil: Fix Lines Without Leaving Draw Mode](../s15-grease-pencil-edit-while-drawing/) · [10 Grease Pencil: The Carver Cookie Cutter](../s16-grease-pencil-carver/) · [11 Grease Pencil: Fill Many Spaces and Gradient Colours](../s17-grease-pencil-multi-fill-gradient/) · [12 Clay Renders with Ray-Traced Shadows in Solid Mode](../s12-clay-shadows-solid-mode/) · [13 A Sunset with the Sky Texture Sun](../s13-sunset-sky-sun-disc/) · [14 Real-Time Cycles with the DLSS Denoiser](../s14-realtime-cycles-dlss/) · [15 Fisheye and 360° Shots in EEVEE](../s08-eevee-fisheye-360/) · [16 A Rainbow Prism with Glass Dispersion](../s09-glass-dispersion-rainbow/) · [17 Frosted, Streaky Glass with Anisotropy](../s18-frosted-streaky-glass/) · [18 Cartoon Shading with Material Lighting Nodes](../s10-toon-shading-light-nodes/) · [19 Copy Animation from One Object to Another](../s19-copy-world-space-animation/) · [20 Fix a Flipping Spin by Converting Rotation Modes](../s21-convert-rotation-modes/)
 
@@ -112,7 +112,7 @@ Part 9 · Mirror and save
 9A · Mirror | Select → All · Mesh → Symmetrize | -X to +X
 9B · Check and save | Dimensions 2.5 · 0.5 · 3 · Object Mode | File → Save As · H one cube
 Extra · Finished early? (optional)
-Thicker H | Edit Mode · Select → All · Dimensions Y 1
+Camera view · thicker H | View → Cameras → Active Camera · Edit Mode · Dimensions Y 1
 ```
 
 ## Part 1 · Start Blender
@@ -324,7 +324,9 @@ You now have a 3 m post made of three stacked blocks: 1.25 m at the bottom, 0.5 
 
 ## Extra · Finished early?
 
-Optional. Open the Mode menu and choose **Edit Mode** ![Edit Mode icon: a cube with dots on its corners](../../assets/blender5.3/svg/icon-mode-edit.svg) (Shortcut: Tab), choose **Select → All** (Shortcut: A) and set **Dimensions Y** to `1`. The whole H gets twice as thick in one step.
+Optional. Look through the camera: choose **View → Cameras → Active Camera** ![Camera view button: a small movie camera](../../assets/blender5.3/icon-nav-camera-view.png) (Shortcut: Numpad 0). A dotted box shows what the camera sees, like the picture at the start of the lesson. Choose it again to go back.
+
+Also optional. Open the Mode menu and choose **Edit Mode** ![Edit Mode icon: a cube with dots on its corners](../../assets/blender5.3/svg/icon-mode-edit.svg) (Shortcut: Tab), choose **Select → All** (Shortcut: A) and set **Dimensions Y** to `1`. The whole H gets twice as thick in one step.
 
 ## Troubleshooting
 
