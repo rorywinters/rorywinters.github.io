@@ -184,6 +184,11 @@ function cpuThink(dt) {
   // su4: line up first, then charge. Pointed well off: slow down and spin on the spot (no circling round each other).
   const ae = Math.abs(err), lim = (40 - 15 * S.t) * DEG;
   me.th = ae < lim ? 1 : ae < 70 * DEG ? 0.35 : dist < 2.4 && ae < 90 * DEG ? 0.6 : 0.05;
+  // su6: smart levels (6+) know that ramming nose to nose gets them lifted: when you're facing it and close, it eases in
+  // (and stops dead if you're charging, so you ride up onto its wedge)
+  const meFacesOp = (dx * fwd[0] + dz * fwd[1]) / dist, opSpeed = Math.max(0, -((op.vx * dx + op.vz * dz) / dist));
+  if (S.face && opFacesMe > 0.75 && meFacesOp > 0.75 && dist < 4.5) me.th = opSpeed > 1.5 ? 0.1 : Math.min(me.th, dist < 2.8 ? 0.08 : 0.45);   // the last bit at a crawl, so it doesn't climb your wedge
+  if (op.lift > 0.25 && meFacesOp > 0.5) me.th = 1;   // you're up on its wedge: now push hard
 }
 
 // ---------- inputs: keyboard, touch, controller ----------
@@ -315,10 +320,16 @@ function collide(dt) {
   // the wedge rule: a front that meets a side or back gets under it
   if (aFront > C40 && bFront <= C40) B.lift = Math.min(1, B.lift + dt * 6);
   else if (bFront > C40 && aFront <= C40) A.lift = Math.min(1, A.lift + dt * 6);
-  else if (aFront > C40 && bFront > C40) {                              // nose to nose: the straighter, stronger one gets slightly under
-    // nose to nose: the one pointed more squarely (and still driving) slips a little under the other
-    const ea = aFront * (YOU.th > 0.3 ? 1 : 0.8), eb = bFront * (CPU.th > 0.3 ? 1 : 0.8);
-    if (ea > eb + 0.08) B.lift = Math.min(0.2, B.lift + dt * 2); else if (eb > ea + 0.08) A.lift = Math.min(0.2, A.lift + dt * 2);
+  else if (aFront > C40 && bFront > C40) {
+    // su6 (Rory, Dec 3 2026): nose to nose, the robot that comes in harder rides UP onto the other one's wedge (its front
+    // lifts, its wheels lose grip) and the one that turned to face it and waited gets underneath. Once it's up, it stays up.
+    const sa = A.vx * nx + A.vz * nz, sb = -(B.vx * nx + B.vz * nz);   // how fast each one is driving into the other
+    if (sa > sb + 0.6 && B.lift < 0.3) A.lift = Math.min(0.85, A.lift + dt * 4 * (sa - sb));        // the one underneath can't be lifted
+    else if (sb > sa + 0.6 && A.lift < 0.3) B.lift = Math.min(0.85, B.lift + dt * 4 * (sb - sa));
+    else if (A.lift < 0.05 && B.lift < 0.05) {                               // same speed: the one pointed more squarely gets a little under
+      const ea = aFront * (YOU.th > 0.3 ? 1 : 0.8), eb = bFront * (CPU.th > 0.3 ? 1 : 0.8);
+      if (ea > eb + 0.08) B.lift = Math.min(0.2, B.lift + dt * 2); else if (eb > ea + 0.08) A.lift = Math.min(0.2, A.lift + dt * 2);
+    }
   } else { A.lift = Math.max(0, A.lift - dt * 3); B.lift = Math.max(0, B.lift - dt * 3); }
   A.grip = 1 - (1 - LIFT) * A.lift; B.grip = 1 - (1 - LIFT) * B.lift;
 }
@@ -367,8 +378,8 @@ function poseBots() {
     const m = b.mesh; m.root.position.set(b.x, b.y, b.z); m.root.rotation.set(0, -b.h, 0);
     // lifted = front of the robot tips up a little (the other wedge is under it); falling = tips over the edge
     const r = Math.hypot(b.x, b.z) || 1, outA = Math.atan2(b.z, b.x) - b.h;
-    m.body.rotation.set(b.out ? -Math.sin(outA) * b.tilt : 0, 0, b.out ? -Math.cos(outA) * b.tilt : b.lift * 0.12);
-    m.body.position.y = b.lift * 0.12;
+    m.body.rotation.set(b.out ? -Math.sin(outA) * b.tilt : 0, 0, b.out ? -Math.cos(outA) * b.tilt : b.lift * 0.3);   // su6: nose up on the other wedge
+    m.body.position.y = b.lift * 0.15;
     m.wheels[0].rotation.z = -b.wr; m.wheels[1].rotation.z = -b.wl;
   }
 }
