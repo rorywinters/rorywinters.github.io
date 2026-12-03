@@ -282,7 +282,10 @@ Z | 0.25 m
 ## Part 7 · Grow the left post
 
 1. Click the **Face select** button ![Face select button: a square outline with a filled white face](../../assets/blender5.3/svg/icon-select-face.svg) in the header (Shortcut: 3). It is the third of the three small buttons beside the Mode menu. Now clicks pick whole faces.
-2. Click the **top face** of the block. Only that face turns orange.
+2. Click the **top face** of the block. Only that face lights up.
+
+![The small block with only its top face selected](../../assets/blender5.3/shots/way2-top-face-selected.png)
+
 3. Choose **Mesh → Extrude → Extrude Faces** (Shortcut: E). The face follows your mouse up and down. Type `1` and press **Enter**. The block grows 1 m taller.
 4. The new top face is still selected. Choose **Mesh → Extrude → Extrude Faces** (Shortcut: E) again, type `0.5`, press **Enter**.
 5. Do it once more: **Mesh → Extrude → Extrude Faces** (Shortcut: E), type `1.25`, press **Enter**.
