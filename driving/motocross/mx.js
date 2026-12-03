@@ -20,8 +20,8 @@
 //  Test hook: window.MX (start, advance, auto, state, press, release, vocab ...).
 // ==========================================================
 import * as THREE from 'three';
-import { buildDirtTrack } from './dirt-track.js?v=4';
-import { makeDirtBike } from './bike.js?v=5';
+import { buildDirtTrack } from './dirt-track.js?v=5';
+import { makeDirtBike } from './bike.js?v=6';
 
 const $ = (id) => document.getElementById(id);
 const Q = new URLSearchParams(location.search);
@@ -54,7 +54,7 @@ export const TUNE = {
   BLEND_LOW: 6, BLEND_HIGH: 18,                       // km/h: handlebars below, lean above
   YAW_TAU: 0.04,
   PHONE_TURN_GAIN: 3, PHONE_GAS_GAIN: 3.6,           // mx-7: phone turn-to-steer and tilt-forward throttle (were 1 and 1.2)
-  POW: 7.0, VMAX: 21,                                 // mx-13 (Rory): punchier throttle (was POW 5.6)
+  POW: 8.4, VMAX: 21,                                 // mx-13 (Rory): punchier throttle (was POW 5.6)
                                   // m/s^2 at full throttle (low speed), top speed m/s (about 75 km/h)
   ROLL: 0.35, DRAG: 0.0035, ENGINE_BRAKE: 0.7,
   FRONT: 6.2, REAR: 3.0,                              // m/s^2 with each brake fully on
@@ -75,7 +75,7 @@ scene.fog = new THREE.Fog(0xc4d8ea, 140, 460);
 scene.add(new THREE.HemisphereLight(0xeaf3ff, 0x6b5a40, 1.5));
 const sun = new THREE.DirectionalLight(0xffffff, 1.5); sun.position.set(-0.5, 1, 0.35); scene.add(sun);
 const camera = new THREE.PerspectiveCamera(62, 1, 0.08, 1500);
-const TRACK = Q.get('track') === 'jumps' ? 'jumps' : 'main';      // mx-15: ?track=jumps loads the 10-tabletop jump line
+const TRACK = ['jumps', 'oval'].includes(Q.get('track')) ? Q.get('track') : 'main';   // mx-16: ?track=oval = the flat track      // mx-15: ?track=jumps loads the 10-tabletop jump line
 const T = buildDirtTrack(THREE, { layout: TRACK });
 scene.add(T.group);
 const BIKE = makeDirtBike(THREE, { number: '17' });
@@ -202,11 +202,26 @@ function physStep(dt, inp) {
       P.overT += dt; P.warn = 'SLIDING!';
       if (P.overT > 0.75) return fall('Too much lean', 'Too much lean (' + Math.round(Math.abs(P.lean) / DEG) + '°) for the grip on ' + SURF_NAME[surf] + '. The tyres slid out: a low-side. Go slower into the turn, so you need less lean' + (surf === 'loose' || surf === 'grass' ? ', and stay on the packed dirt.' : '.'));
     } else { P.overT = Math.max(0, P.overT - dt); if (v > 2 && P.grip > TUNE.WARN_AT) P.warn = 'NEAR THE GRIP LIMIT'; }
-    // ---- too much throttle while leaned on a flat (not banked) surface: the rear wheel spins and slides
-    if (v > 4 && surf !== 'berm' && Math.abs(rel) > 20 * DEG && gas > 0.82) {
-      P.slideT += dt; P.warn = 'REAR WHEEL SLIDING!';
-      if (P.slideT > 0.9) return fall('Too much throttle in a turn', 'Too much throttle while leaned over on a flat turn: the back tyre spun and slid out. In flat turns, sit down and roll the throttle on gently ({GAS}, not {FULL}).');
-    } else P.slideT = Math.max(0, P.slideT - dt * 2);
+    // ---- mx-16 (Rory): POWER SLIDE. Leaned over with the throttle on, the back tyre has to give both sideways grip and drive.
+    // Past its grip it breaks loose: the back end steps out, the bike turns tighter into the corner and throws a lot of dirt.
+    // Bigger engines break loose sooner (a 450 does it easily, an 85 hardly ever). Berms hold the tyre, so less slide there.
+    // A little slide is how fast riders turn; too much for too long on a flat turn and it slides right out from under you.
+    {
+      const drive = gas * TUNE.POW * Math.max(0, 1 - v / TUNE.VMAX) / G;         // drive force as a share of the bike's weight
+      const leanUse = Math.min(1, lat / (P.mu || 0.8));                          // how much of the grip the lean is using
+      const need = Math.hypot(drive * 2, leanUse) * (surf === 'berm' ? 0.85 : 1);
+      const slipT = v > 4 && Math.abs(rel) > 8 * DEG ? clamp((need - 0.7) / 0.5, 0, 1) : 0;
+      P.slip = toward(P.slip || 0, slipT, (slipT > (P.slip || 0) ? 4 : 2.5) * dt);
+      if (P.slip > 0.05) {
+        const dir = Math.sign(rel);
+        P.h -= dir * P.slip * 0.9 * dt;                                           // the tail swings out: tighter turn
+        P.slideAng = toward(P.slideAng || 0, -dir * P.slip * 28 * DEG, 3 * dt);   // the bike points into the turn (drawn)
+        P.v = Math.max(0, P.v - P.slip * 1.2 * dt);                               // a slide scrubs a little speed
+        if (P.slip > 0.35 && (!P.warn || P.warn === 'NEAR THE GRIP LIMIT')) P.warn = 'BACK END STEPPING OUT';
+      } else P.slideAng = toward(P.slideAng || 0, 0, 2 * dt);
+      if (P.slip > 0.95 && surf !== 'berm') { P.slideT += dt; P.warn = 'REAR WHEEL SLIDING OUT! Ease the throttle'; } else P.slideT = Math.max(0, P.slideT - dt * 2);
+      if (P.slideT > 1.2) return fall('Too much throttle in a turn', 'Too much throttle while leaned over on a flat turn: the back tyre spun and slid right out. A little slide is fine, but in flat turns sit down and roll the throttle on gently ({GAS}, not {FULL}).');
+    }
     // ---- mx-15 (Rory): JAM the front brake alone at speed, going straight: the weight pitches forward, the back wheel lifts
     // (a stoppie) and, held on, you go over the handlebars. Squeeze it on, and use both brakes.
     if (inp.front > 0.9 && inp.rear < 0.3 && Math.abs(rel) < 12 * DEG && v > 3 && (P.frontGrabKmh || kmh > 30)) {
@@ -404,7 +419,8 @@ const BERM1 = feat('berm', 'Berm 1'), FLAT1 = feat('flat', 'Flat turn 1'), WHOOP
 
 // ---------- mx-13 BIKE SIZE (Rory): real motocross classes. Smaller engine = gentler pull and lower top speed.
 // 85 cc = junior / kids' class, 125 cc = two-stroke youth / beginner, 250 cc = the default (the speeds on the signs were set on it), 450 cc = open class.
-const BIKES = { '85': { name: '85 cc (junior)', POW: 4.6, VMAX: 17.5 }, '125': { name: '125 cc', POW: 5.8, VMAX: 19.5 }, '250': { name: '250 cc', POW: 7.0, VMAX: 21 }, '450': { name: '450 cc', POW: 8.6, VMAX: 23 } };
+// mx-16 (Rory): all bikes punchier again (were 4.6 / 5.8 / 7.0 / 8.6) so you can 'give her the beans' out of a corner
+const BIKES = { '85': { name: '85 cc (junior)', POW: 5.6, VMAX: 17.5 }, '125': { name: '125 cc', POW: 7.0, VMAX: 19.5 }, '250': { name: '250 cc', POW: 8.4, VMAX: 21 }, '450': { name: '450 cc', POW: 10.2, VMAX: 23 } };
 function applyBike() { const b = BIKES[SET.bike] || BIKES['250']; TUNE.POW = b.POW; TUNE.VMAX = b.VMAX; for (const id of ['sBike', 'sBike2']) { const e = $(id); if (e && e.value !== SET.bike) e.value = SET.bike; } }
 // ---------- mx-11 SPEED LIMIT SIGNS (Rory): a yellow MAX sign before every turn, the bumps and the jump, so riders get in the
 // habit of reading the posted speed, like driving in town. The HUD shows the limit for the next part of the track and turns
@@ -414,7 +430,7 @@ const DOUBLE_OF = (f) => f.kind === 'whoops' ? 35 : f.kind === 'rollers' ? 55 : 
 const LIMIT_OF = (f) => f.kind === 'berm' ? 35 : f.kind === 'flat' ? 25 : f.kind === 'rollers' ? 57 : f.kind === 'whoops' ? 45 : f.kind === 'tabletop' ? (L.id === 'clear' || L.id === 'lap' || L.id === 'line' ? 45 : 30) : 0;
 const SIGN_WORD = { berm: 'BERM', flat: 'TURN', rollers: 'ROLLERS', whoops: 'WHOOPS', tabletop: 'JUMP' };
 const SIGN_BEFORE = 14, SIGN_ZONE = 12;   // metres: sign stands 14 m before the part; the limit counts from 12 m before it to its end
-const SPEED_SIGNS = T.features.filter(f => SIGN_WORD[f.kind]).map(f => {
+const SPEED_SIGNS = T.features.filter(f => SIGN_WORD[f.kind] && TRACK !== 'oval').map(f => {
   const cv = document.createElement('canvas'); cv.width = 128; cv.height = 160;
   const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
   const g = new THREE.Group();
@@ -736,6 +752,19 @@ const LESSONS = [
     },
     result() { const r = L.f.res || []; return 'Cleared ' + r.filter(x => x.zone === 'down').length + ' of 10 tabletops. Lip speeds: ' + (r.length ? r.map(x => x.kmh + (x.zone === 'down' ? '✓' : '')).join(', ') + ' km/h.' : 'none'); },
     plan() { return trackPlan(GATE.s1 + 4, T.features.filter(f => f.kind === 'tabletop').pop().s1 + 25); },
+  },
+  { id: 'oval', n: 11, track: 'oval', name: 'Flat track: slide the turns', short: 'A flat dirt oval: back end out, throttle out',
+    info: 'A flat dirt oval with no berms: the way flat-track racers ride. Into each turn: brake while straight, SIT, lean in and put your inside foot out. Roll on the throttle while leaned and the back tyre breaks loose: the back end steps out and the bike turns tighter. Hold the slide with the throttle, then give it the beans out of the turn as the bike stands up. Too much throttle for too long and it slides right out. Ride 3 laps. Bigger bikes (250, 450) slide much more easily than an 85.',
+    setup() { spawnTrack(GATE.s1 + 4); L.f.laps = 0; L.f.lapT = 0; L.f.times = []; L.f.slideT = 0; L.f.best = 0; L.f.start = L.lastS; },
+    goal() { return '<b>Flat track:</b> lap ' + Math.min(3, L.f.laps + 1) + ' of 3 · ' + fmtT(L.f.lapT) + (L.f.times.length ? ' · last ' + fmtT(L.f.times[L.f.times.length - 1]) : '') + '<small>Slide time this lap: ' + L.f.slideT.toFixed(1) + ' s · longest slide ' + L.f.best.toFixed(1) + ' s. Sit, foot out, throttle on while leaned; full throttle as you straighten up.</small>'; },
+    tick(dt) {
+      offTrack(); L.f.lapT += FIX;
+      if ((P.slip || 0) > 0.3) { L.f.slideT += FIX; L.f.cur = (L.f.cur || 0) + FIX; L.f.best = Math.max(L.f.best, L.f.cur); } else L.f.cur = 0;
+      if (progress() >= (L.f.laps + 1) * T.length) { L.f.times.push(L.f.lapT); L.f.laps++; say('Lap ' + L.f.laps + ': ' + fmtT(L.f.lapT), 1.8); L.f.lapT = 0; L.f.slideT = 0; }
+      return L.f.laps >= 3;
+    },
+    result() { const t = L.f.times; return t.length ? 'Lap times: ' + t.map(fmtT).join(', ') + '. Best ' + fmtT(Math.min(...t)) + '. Longest slide: ' + L.f.best.toFixed(1) + ' s.' : ''; },
+    plan() { return trackPlan(GATE.s1 + 4, GATE.s1 + 4 + T.length * 3); },
   },
   { id: 'free', n: 0, name: 'Free ride on the track', short: 'No goals: practise anything',
     info: 'Ride the whole track as long as you like. Laps are timed from the gate.',
@@ -1405,7 +1434,7 @@ function dustFrame(dt) {
   const surfK = P.surf === 'grass' ? 0.25 : P.surf === 'pad' ? 0.35 : P.surf === 'out' ? 0 : 1;
   const rx = P.x - Math.sin(P.h) * WB / 2, rz = P.z - Math.cos(P.h) * WB / 2, ry = T.heightAt(rx, rz);
   if (!P.air && !P.fallen && P.v > 1.5 && surfK) {
-    const spin = (P.slideT > 0.05 ? 3 : 0) + (P.skid === 'rear' || P.rearLockT > 0 ? 2.5 : 0);
+    const spin = (P.slip || 0) * 5 + (P.skid === 'rear' || P.rearLockT > 0 ? 2.5 : 0);   // mx-16: power slides roost a lot of dirt
     DUST.acc += dt * surfK * (P.v * 0.9 + P.gas * 10 + spin * 10);
     const back = -1.2;                                         // kicked out behind the wheel
     while (DUST.acc > 1) { DUST.acc -= 1; dustPuff(rx, ry, rz, 1, 1.2 + spin * 0.4, 0.5 + spin * 0.2, 0.55 + P.v * 0.02 + spin * 0.15); const d = DUST.pool[(DUST.i - 1) % DUST.pool.length]; d.vx += Math.sin(P.h) * back; d.vz += Math.cos(P.h) * back; }
@@ -1424,7 +1453,7 @@ function dustFrame(dt) {
 function bikeFrame(dt) {
   dustFrame(dt);
   const FF = P.fallen, fp = FF && FF.pt ? FF.pt : 0, arm = fp < 0 ? WB / 2 : -WB / 2, lift = Math.abs(Math.sin(fp)) * WB / 2, fwd = arm * (1 - Math.cos(fp));
-  BIKE.set({ x: P.x + Math.sin(P.h) * fwd, y: P.y + lift, z: P.z + Math.cos(P.h) * fwd, h: P.h + (P.rearYaw || 0), pitch: P.pitch + fp, thrown: FF && FF.kind !== 'side' ? { t: FF.throw || 0, dir: FF.kind === 'over' ? 1 : -1 } : null, lean: P.lean + (P.fallen ? 0 : 0), bar: clamp(P.bar, -0.6, 0.6), v: P.v, dt, stand: P.stand && !P.fallen, riderLean: P.stand ? -P.lean * 0.15 : 0, showRider: !(SET.cam === 'rider' && !VOC.on) });
+  BIKE.set({ x: P.x + Math.sin(P.h) * fwd, y: P.y + lift, z: P.z + Math.cos(P.h) * fwd, h: P.h + (P.rearYaw || 0) + (P.fallen ? 0 : (P.slideAng || 0)), pitch: P.pitch + fp, thrown: FF && FF.kind !== 'side' ? { t: FF.throw || 0, dir: FF.kind === 'over' ? 1 : -1 } : null, lean: P.lean + (P.fallen ? 0 : 0), bar: clamp(P.bar, -0.6, 0.6), v: P.v, dt, stand: P.stand && !P.fallen, footOut: P.fallen || P.air ? 0 : -Math.sign(P.lean) * clamp(Math.max((P.slip || 0) * 2, !P.stand && Math.abs(P.lean) > 14 * DEG && P.v < 12 ? 0.8 : 0), 0, 1), riderLean: P.stand ? -P.lean * 0.15 : 0, showRider: !(SET.cam === 'rider' && !VOC.on) });
   const gH = T.heightAt(P.x, P.z);
   shadowG.position.set(P.x, gH + 0.03, P.z); shadowG.rotation.y = P.h;
   const hgt = Math.max(0, P.y - gH); shadow.material.opacity = clamp(0.38 - hgt * 0.08, 0.1, 0.38); shadow.scale.set(0.9 + hgt * 0.1, 2.2 + hgt * 0.1, 1);

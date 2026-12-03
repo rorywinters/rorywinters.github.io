@@ -36,7 +36,15 @@ export function buildDirtTrack(THREE, opts = {}) {
   // mx-15 (Rory): a second layout, the JUMP LINE: a long straight with 10 tabletops in a row (the same size as the one on the
   // main track, so speeds carry over), a berm, a plain return straight and another berm back to the gate.
   const JT = { up: 5, top: 6, down: 10, H: 1.6 }, JSTEP = 48, JFIRST = 45;
-  const SEGS = JUMPLINE ? [
+  const OVAL = opts.layout === 'oval';
+  // mx-16 (Rory): FLAT TRACK, a flat dirt oval (no berms, no jumps) for practising power slides: lean, inside foot out,
+  // back end out, then throttle on hard out of the turn. Left turns, like real flat-track racing.
+  const SEGS = OVAL ? [
+    { len: 90, name: 'Front straight', feats: [{ kind: 'gate', at: 10, len: 1, name: 'Start gate' }] },
+    { turn: -180, R: 22, name: 'Turn 1' },
+    { len: 90, name: 'Back straight' },
+    { turn: -180, R: 22, name: 'Turn 2' },
+  ] : JUMPLINE ? [
     { len: JFIRST + 9 * JSTEP + 21 + 40, name: 'Jump line', feats: [{ kind: 'gate', at: 10, len: 1, name: 'Start gate' }].concat(Array.from({ length: 10 }, (_, i) => Object.assign({ kind: 'tabletop', at: JFIRST + i * JSTEP, name: 'Tabletop ' + (i + 1), idx: i }, JT))) },
     { turn: 180, R: 16, berm: true, name: 'Berm 1' },
     { len: JFIRST + 9 * JSTEP + 21 + 40, name: 'Return straight' },
@@ -148,7 +156,7 @@ export function buildDirtTrack(THREE, opts = {}) {
   // ---------- surfaces ----------
   let PAD = { x0: 30, x1: 110, z0: 52, z1: 118 };
   let FENCE = { x0: -48, x1: 128, z0: -28, z1: 134 };
-  if (JUMPLINE) {
+  if (JUMPLINE || OVAL) {
     const mnx = Math.min(...X), mxx = Math.max(...X), mnz = Math.min(...Z), mxz = Math.max(...Z), cz = (mnz + mxz) / 2;
     FENCE = { x0: mnx - 28, x1: mxx + 28, z0: mnz - 28, z1: mxz + 28 };
     PAD = { x0: 40, x1: 120, z0: cz - 6, z1: cz + 6 };           // a strip inside the oval (not used by the jump line)

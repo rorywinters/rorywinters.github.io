@@ -148,7 +148,7 @@ export function makeDirtBike(THREE, opts = {}) {
   // grips in roll space (approximately; ignores the small steering angle)
   const gripL = v3(0.4, 1.33, 0.36), gripR = v3(-0.4, 1.33, 0.36);
   function gripsFollowBars() { roll.updateMatrixWorld(true); for (const [i, g] of [[0, gripL], [1, gripR]]) { gripMk[i].getWorldPosition(g); roll.worldToLocal(g); } }
-  let standNow = 0;
+  let standNow = 0, footNow = 0;   // footNow: -1..1, the inside foot put out in a turn (mx-16; + = left foot)
   function pose(st) {          // st 0 = sitting, 1 = standing (blend)
     const hip = v3(0, 1.08 + 0.32 * st, -0.24 + 0.17 * st);
     const lean = 0.35 + 0.15 * st;                        // forward lean of the torso
@@ -163,6 +163,8 @@ export function makeDirtBike(THREE, opts = {}) {
       (sx > 0 ? R.elbL : R.elbR).position.copy(E); (sx > 0 ? R.shL : R.shR).position.copy(S);
       const cf = sx > 0 ? R.cuffL : R.cuffR; place(cf, E.clone().lerp(G, 0.82), E.clone().lerp(G, 0.92)); cf.scale.y = 1;
       const Hp = hip.clone().add(v3(sx * 0.12, -0.05, 0)), F = v3(sx * 0.19, 0.5, -0.06);
+      const out = Math.max(0, footNow * sx);                                // this side's foot is the one put out
+      if (out > 0) F.lerp(v3(sx * 0.62, 0.16, 0.42), out);                   // leg out to the side and forward, boot near the ground
       const K = Hp.clone().lerp(F, 0.5).add(v3(sx * 0.1, 0.02, 0.22 - 0.08 * st));
       place(R.parts[sx > 0 ? 'thL' : 'thR'], Hp, K); place(R.parts[sx > 0 ? 'shL' : 'shR'], K, F);
     }
@@ -179,6 +181,7 @@ export function makeDirtBike(THREE, opts = {}) {
       front.spin.rotation.x = dist / RF; rear.spin.rotation.x = dist / RR;
       const tgt = o.stand ? 1 : 0;
       standNow += Math.max(-0.08, Math.min(0.08, tgt - standNow));
+      footNow += Math.max(-0.12, Math.min(0.12, (o.footOut || 0) * (o.stand ? 0 : 1) - footNow));
       gripsFollowBars(); pose(standNow);
       rider.rotation.z = (o.riderLean || 0);
       // mx-14: thrown off in a crash. dir 1 = over the bars (forward), -1 = off the back.
