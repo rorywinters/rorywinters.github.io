@@ -422,7 +422,7 @@ const BERM1 = feat('berm', 'Berm 1'), FLAT1 = feat('flat', 'Flat turn 1'), WHOOP
 // 85 cc = junior / kids' class, 125 cc = two-stroke youth / beginner, 250 cc = the default (the speeds on the signs were set on it), 450 cc = open class.
 // mx-16 (Rory): all bikes punchier again (were 4.6 / 5.8 / 7.0 / 8.6) so you can 'give her the beans' out of a corner
 const BIKES = { '85': { name: '85 cc (junior)', POW: 5.6, VMAX: 17.5 }, '125': { name: '125 cc', POW: 7.0, VMAX: 19.5 }, '250': { name: '250 cc', POW: 8.4, VMAX: 21 }, '450': { name: '450 cc', POW: 10.2, VMAX: 23 } };
-function applyBike() { const b = BIKES[SET.bike] || BIKES['250']; TUNE.POW = b.POW; TUNE.VMAX = b.VMAX; for (const id of ['sBike', 'sBike2']) { const e = $(id); if (e && e.value !== SET.bike) e.value = SET.bike; } }
+function applyBike() { const b = BIKES[SET.bike] || BIKES['250']; TUNE.POW = b.POW; TUNE.VMAX = b.VMAX; for (const id of ['sBike', 'sBike2', 'sBike3']) { const e = $(id); if (e && e.value !== SET.bike) e.value = SET.bike; } }
 // ---------- mx-11 SPEED LIMIT SIGNS (Rory): a yellow MAX sign before every turn, the bumps and the jump, so riders get in the
 // habit of reading the posted speed, like driving in town. The HUD shows the limit for the next part of the track and turns
 // red when you are over it. The jump limit is 30 for a short jump, 45 in the lessons where you clear the tabletop.
@@ -1564,7 +1564,7 @@ function setupMenus() {
   $('vocabBtn').onclick = () => setVocab(!VOC.on);
   const bindSel = (id, key, after) => { const e = $(id); e.value = SET[key]; e.onchange = () => { SET[key] = e.value; saveSet(); paintMode(); if (after) after(); e.blur(); }; };
   bindSel('sDiff', 'diff'); bindSel('sMode', 'mode'); bindSel('sCam', 'cam', () => { camSnap = true; }); bindSel('sSound', 'sound', () => { if (SET.sound !== 'on') audioStop(false); else startAudio(); });
-  bindSel('sBike', 'bike', applyBike); bindSel('sBike2', 'bike', applyBike); applyBike();
+  bindSel('sBike', 'bike', applyBike); bindSel('sBike2', 'bike', applyBike); bindSel('sBike3', 'bike', () => { applyBike(); say('Bike: ' + (BIKES[SET.bike] || BIKES['250']).name, 1.5); }); applyBike();
   bindSel('sTouch', 'touch', () => { setupTouchClass(); cmDirty(); }); bindSel('sPad', 'pad', () => cmDirty()); bindSel('sKeys', 'keys', () => cmDirty());
   $('keysBtn').onclick = () => toggleKeys();
   paintMode();
