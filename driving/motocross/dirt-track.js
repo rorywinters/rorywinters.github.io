@@ -35,7 +35,7 @@ export function buildDirtTrack(THREE, opts = {}) {
   const SEGS = [
     { len: 100, name: 'Start straight', feats: [{ kind: 'gate', at: 10, len: 1, name: 'Start gate' }] },
     { turn: 180, R: 16, berm: true, name: 'Berm 1' },
-    { len: 70, name: 'Back straight', feats: [{ kind: 'rollers', at: 16, n: 3, L: 11, A: 0.75, name: 'Rollers' }] },
+    { len: 70, name: 'Back straight', feats: [{ kind: 'rollers', at: 22, n: 3, L: 9, A: 1.0, name: 'Rollers' /* mx-13: taller and closer (doubles at about 55 km/h), a longer run-up out of Berm 1 */ }] },
     { turn: -90, R: 14, name: 'Flat turn 1' },
     { len: 50, name: 'Whoops straight', feats: [{ kind: 'whoops', at: 12, n: 9, L: 3.3, A: 0.42, name: 'Whoops' }] },
     { turn: 180, R: 15, berm: true, name: 'Berm 2' },

@@ -20,7 +20,7 @@
 //  Test hook: window.MX (start, advance, auto, state, press, release, vocab ...).
 // ==========================================================
 import * as THREE from 'three';
-import { buildDirtTrack } from './dirt-track.js?v=2';
+import { buildDirtTrack } from './dirt-track.js?v=3';
 import { makeDirtBike } from './bike.js?v=3';
 
 const $ = (id) => document.getElementById(id);
@@ -32,7 +32,7 @@ const toward = (x, t, r) => (Math.abs(t - x) <= r ? t : x + Math.sign(t - x) * r
 const fmtT = (t) => { const m = Math.floor(t / 60), s = t - m * 60; return m + ':' + (s < 10 ? '0' : '') + s.toFixed(1); };
 
 // ---------- settings (saved in this browser; ?mode=test etc. override) ----------
-const SET = Object.assign({ diff: 'learner', mode: 'practice', cam: 'chase', sound: 'on', touch: 'auto', pad: 'auto', keys: 'on' },
+const SET = Object.assign({ bike: '250', diff: 'learner', mode: 'practice', cam: 'chase', sound: 'on', touch: 'auto', pad: 'auto', keys: 'on' },
   (() => { try { return JSON.parse(localStorage.getItem('mx-settings') || '{}'); } catch (e) { return {}; } })());
 for (const k of Object.keys(SET)) if (Q.get(k)) SET[k] = Q.get(k);
 if (SET.pad === 'standard') SET.pad = 'auto';                          // mx-1 setting names
@@ -54,7 +54,8 @@ export const TUNE = {
   BLEND_LOW: 6, BLEND_HIGH: 18,                       // km/h: handlebars below, lean above
   YAW_TAU: 0.04,
   PHONE_TURN_GAIN: 3, PHONE_GAS_GAIN: 3.6,           // mx-7: phone turn-to-steer and tilt-forward throttle (were 1 and 1.2)
-  POW: 5.6, VMAX: 21,                                 // m/s^2 at full throttle (low speed), top speed m/s (about 75 km/h)
+  POW: 7.0, VMAX: 21,                                 // mx-13 (Rory): punchier throttle (was POW 5.6)
+                                  // m/s^2 at full throttle (low speed), top speed m/s (about 75 km/h)
   ROLL: 0.35, DRAG: 0.0035, ENGINE_BRAKE: 0.7,
   FRONT: 6.2, REAR: 3.0,                              // m/s^2 with each brake fully on
   KEY_GAS: 0.65,                                      // W alone = a steady throttle; Shift + W = full
@@ -119,7 +120,7 @@ function readInputs(dt) {
   let steer = ((k('KeyD') || k('ArrowRight')) ? 1 : 0) - ((k('KeyA') || k('ArrowLeft')) ? 1 : 0);
   const shift = k('ShiftLeft') || k('ShiftRight');
   const keyGasT = (k('KeyW') || k('ArrowUp')) ? (shift ? 1 : TUNE.KEY_GAS) : 0;
-  P.gasK = toward(P.gasK || 0, keyGasT, (keyGasT > (P.gasK || 0) ? 2.2 : 6) * dt);     // keys roll the throttle on smoothly
+  P.gasK = toward(P.gasK || 0, keyGasT, (keyGasT > (P.gasK || 0) ? 5 : 6) * dt)   /* mx-13: throttle snaps on faster (was 2.2) */;     // keys roll the throttle on smoothly
   let gas = P.gasK;
   const both = k('KeyS') || k('ArrowDown');
   let front = Math.max(both ? 0.75 : 0, k('KeyF') ? 1 : 0), rear = Math.max(both ? 1 : 0, k('KeyV') || k('Space') ? 1 : 0);   // mx-12 (Rory): Space = rear (back) brake
@@ -245,7 +246,10 @@ function physStep(dt, inp) {
   if (!P.air) {
     // take off when the ground drops away faster than gravity can pull the bike down (the lip of a jump, the top of a bump)
     const gA = T.heightAt(P.x + fx2 * P.v * dt, P.z + fz2 * P.v * dt), gvy = (gA - gH) / dt, vyB = P.vy - G * dt;
-    if (P.v > 3 && vyB > gvy + 0.6) { P.air = true; P.airT = 0; P.y = gH; P.vy = vyB; P.maxY = P.y; takeoff(inp); }
+    // mx-13: smooth bumps (rollers, whoops) curve away gently, so the one-step test above never fires on them. Add up how far the
+    // ground has fallen away below a free-flying bike over the last few steps; past 3 cm the wheels are off the ground.
+    P.sep = vyB > gvy ? (P.sep || 0) + (vyB - gvy) * dt : 0;
+    if (P.v > 3 && (vyB > gvy + 0.6 || P.sep > 0.03)) { P.sep = 0; P.air = true; P.airT = 0; P.y = gH; P.vy = vyB; P.maxY = P.y; takeoff(inp); }
     else { P.vy = (gH - P.y) / dt; P.y = gH; P.pitch = groundPitch(P.x, P.z, P.h); }
   } else {
     P.vy -= G * dt; P.y += P.vy * dt; P.maxY = Math.max(P.maxY, P.y);
@@ -367,10 +371,16 @@ const CIRC = { x: 70, z: 100, r: 10 };
 const feat = (kind, name) => T.features.find(f => f.kind === kind && (!name || f.name === name));
 const BERM1 = feat('berm', 'Berm 1'), FLAT1 = feat('flat', 'Flat turn 1'), WHOOPS = feat('whoops'), TABLE = feat('tabletop'), ROLLERS = feat('rollers'), GATE = feat('gate');
 
+// ---------- mx-13 BIKE SIZE (Rory): real motocross classes. Smaller engine = gentler pull and lower top speed.
+// 85 cc = junior / kids' class, 125 cc = two-stroke youth / beginner, 250 cc = the default (the speeds on the signs were set on it), 450 cc = open class.
+const BIKES = { '85': { name: '85 cc (junior)', POW: 4.6, VMAX: 17.5 }, '125': { name: '125 cc', POW: 5.8, VMAX: 19.5 }, '250': { name: '250 cc', POW: 7.0, VMAX: 21 }, '450': { name: '450 cc', POW: 8.6, VMAX: 23 } };
+function applyBike() { const b = BIKES[SET.bike] || BIKES['250']; TUNE.POW = b.POW; TUNE.VMAX = b.VMAX; for (const id of ['sBike', 'sBike2']) { const e = $(id); if (e && e.value !== SET.bike) e.value = SET.bike; } }
 // ---------- mx-11 SPEED LIMIT SIGNS (Rory): a yellow MAX sign before every turn, the bumps and the jump, so riders get in the
 // habit of reading the posted speed, like driving in town. The HUD shows the limit for the next part of the track and turns
 // red when you are over it. The jump limit is 30 for a short jump, 45 in the lessons where you clear the tabletop.
-const LIMIT_OF = (f) => f.kind === 'berm' ? 35 : f.kind === 'flat' ? 25 : f.kind === 'rollers' ? 30 : f.kind === 'whoops' ? 30 : f.kind === 'tabletop' ? (L.id === 'clear' || L.id === 'lap' ? 45 : 30) : 0;
+// mx-13: the bumps show two speeds, measured in the sim standing on the pegs: DOUBLE = take one, skip one, land on the next; MAX = faster lands too hard / too far.
+const DOUBLE_OF = (f) => f.kind === 'whoops' ? 35 : f.kind === 'rollers' ? 55 : 0;
+const LIMIT_OF = (f) => f.kind === 'berm' ? 35 : f.kind === 'flat' ? 25 : f.kind === 'rollers' ? 57 : f.kind === 'whoops' ? 45 : f.kind === 'tabletop' ? (L.id === 'clear' || L.id === 'lap' ? 45 : 30) : 0;
 const SIGN_WORD = { berm: 'BERM', flat: 'TURN', rollers: 'ROLLERS', whoops: 'WHOOPS', tabletop: 'JUMP' };
 const SIGN_BEFORE = 14, SIGN_ZONE = 12;   // metres: sign stands 14 m before the part; the limit counts from 12 m before it to its end
 const SPEED_SIGNS = T.features.filter(f => SIGN_WORD[f.kind]).map(f => {
@@ -393,9 +403,16 @@ function paintSign(o, lim) {
   x.fillStyle = '#111'; x.fillRect(0, 0, W, H);
   x.fillStyle = '#ffd400'; x.fillRect(5, 5, W - 10, H - 10);
   x.fillStyle = '#111'; x.textAlign = 'center'; x.textBaseline = 'middle';
-  x.font = '900 26px Arial'; x.fillText('MAX', W / 2, 26);
-  x.font = '900 66px Arial'; x.fillText(String(lim), W / 2, 80);
-  x.font = '800 18px Arial'; x.fillText('km/h', W / 2, 118);
+  const dbl = DOUBLE_OF(o.f);
+  if (dbl) {
+    x.font = '900 18px Arial'; x.fillText('DOUBLE', W / 2, 20); x.font = '900 40px Arial'; x.fillText(String(dbl), W / 2, 52);
+    x.fillRect(14, 74, W - 28, 3);
+    x.font = '900 18px Arial'; x.fillText('MAX', W / 2, 92); x.font = '900 32px Arial'; x.fillText(String(lim), W / 2, 120);
+  } else {
+    x.font = '900 26px Arial'; x.fillText('MAX', W / 2, 26);
+    x.font = '900 66px Arial'; x.fillText(String(lim), W / 2, 80);
+    x.font = '800 18px Arial'; x.fillText('km/h', W / 2, 118);
+  }
   x.font = '900 17px Arial'; x.fillText(SIGN_WORD[o.f.kind], W / 2, 142);
   o.tex.needsUpdate = true; o.shown = lim;
 }
@@ -416,7 +433,8 @@ function speedSignsTick() {
   const nl = Math.abs(P.d) < 6 && !P.fallen ? nextLimit() : null;
   el.hidden = !nl; if (!nl) return;
   const kmh = Math.round(P.v * 3.6), over = nl.zone && kmh > nl.lim + 2;
-  $('limN').textContent = nl.lim; $('limW').textContent = nl.zone ? SIGN_WORD[nl.o.f.kind] : 'NEXT: ' + SIGN_WORD[nl.o.f.kind];
+  const dbl = DOUBLE_OF(nl.o.f);
+  $('limN').textContent = nl.lim; $('limW').textContent = (dbl ? 'DOUBLE ' + dbl + ' · ' : '') + (nl.zone ? SIGN_WORD[nl.o.f.kind] : 'NEXT: ' + SIGN_WORD[nl.o.f.kind]);
   el.classList.toggle('over', over);
   if (over && !P.warn) P.warn = 'OVER THE LIMIT: ' + nl.lim + ' km/h';
 }
@@ -435,6 +453,26 @@ function chalkLine(pts, color = 0xffffff, w = 0.18, dashed = false) {
   const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide, transparent: true, opacity: 0.9 })); lessonG.add(m); return m;
 }
 function trackLine(sv, color, w = 0.3) { const p = T.sample(sv), rx = -Math.cos(p.h), rz = Math.sin(p.h), pts = []; for (let d = -3.6; d <= 3.61; d += 0.4) pts.push([p.x + rx * d, p.z + rz * d]); return chalkLine(pts, color, w); }
+// mx-13 (Rory): the tabletop lessons are 10 jumps in a row, so there is time to practise. After each jump the bike goes back
+// to the run-up out of Berm 2 and the next jump starts. The result lists every jump.
+const JUMP_REPS = 10;
+function repTag() { return L.f.reps ? '<span style="color:#ffd84a">Jump ' + Math.min(JUMP_REPS, L.f.reps.length + 1) + ' of ' + JUMP_REPS + ' · </span>' : ''; }
+function jumpRepDone() {
+  if (!L.f.reps) return true;
+  const zone = L.id === 'clear' ? (L.f.zone || (L.f.jumped ? tableZone() : 'none')) : (L.f.land ? (Math.abs(L.f.land.diff) <= 12 ? 'level' : 'off') : 'none');
+  L.f.reps.push({ kmh: Math.round(L.stats.lipKmh || 0), zone });
+  if (L.f.reps.length >= JUMP_REPS) return true;
+  const st = P.stand;
+  spawnTrack(feat('berm', 'Berm 2').s1 + 3); P.stand = st;
+  L.f.jumped = false; L.f.land = null; L.f.zone = null; L.stats.lipKmh = 0;
+  say('Jump ' + (L.f.reps.length + 1) + ' of ' + JUMP_REPS + (L.id === 'clear' ? ' · last one: ' + ({ down: 'CLEARED', top: 'short (on the top)', flat: 'overshot', none: 'no jump' })[zone] + ' at ' + L.f.reps[L.f.reps.length - 1].kmh + ' km/h' : ''), 2.2);
+  return false;
+}
+function repSummary() {
+  const r = L.f.reps; if (!r || !r.length) return '';
+  if (L.id === 'clear') { const c = r.filter(x => x.zone === 'down').length; return 'Cleared ' + c + ' of ' + r.length + ' jumps. Lip speeds: ' + r.map(x => x.kmh + (x.zone === 'down' ? '✓' : '')).join(', ') + ' km/h.'; }
+  const lv = r.filter(x => x.zone === 'level').length; return 'Level landings: ' + lv + ' of ' + r.length + '. Lip speeds: ' + r.map(x => x.kmh).join(', ') + ' km/h.';
+}
 function spawnTrack(sv, opt) { const p = T.sample(sv); resetBike(p.x, p.z, p.h, Object.assign({ engine: true }, opt)); L.prog = 0; L.lastS = P.s; }
 function progress() { let ds = P.s - L.lastS; if (ds > T.length / 2) ds -= T.length; if (ds < -T.length / 2) ds += T.length; if (Math.abs(ds) < 15) L.prog += ds; L.lastS = P.s; return L.prog; }
 function offTrack() {
@@ -579,8 +617,8 @@ const LESSONS = [
   },
   { id: 'jump', n: 7, name: 'Small jumps: steady throttle', short: 'Stand, steady throttle, land level',
     info: 'The tabletop jump has a flat top, so a short jump lands safely on the top. STAND up, ride up the face with a STEADY throttle ({GAS}, about 30 km/h), don\'t chop the throttle or brake on the face, and land with both wheels together. (Clearing the whole top comes next, in Lesson 8.)',
-    setup() { spawnTrack(feat('berm', 'Berm 2').s1 + 3); L.f.finish = TABLE.s1 + 12 - L.lastS; trackLine(TABLE.s0 - 6, 0xffd84a, 0.15); trackLine(TABLE.s1 + 12, 0xffffff); L.f.jumped = false; L.f.land = null; },
-    goal() { return '<b>Tabletop:</b> stand up before the yellow line, steady throttle up the face, land level' + (L.f.land ? ' · landing: ' + (Math.abs(L.f.land.diff) <= 12 ? 'level' : L.f.land.diff > 0 ? 'nose high' : 'nose low') : '') + '<small>{GAS} = steady throttle. {FULL} in the air lifts the front; the rear brake ({REAR}) in the air drops it.</small>'; },
+    setup() { spawnTrack(feat('berm', 'Berm 2').s1 + 3); L.f.finish = TABLE.s1 + 12 - L.lastS; trackLine(TABLE.s0 - 6, 0xffd84a, 0.15); trackLine(TABLE.s1 + 12, 0xffffff); L.f.jumped = false; L.f.land = null; L.f.reps = []; },
+    goal() { return repTag() + '<b>Tabletop:</b> stand up before the yellow line, steady throttle up the face, land level' + (L.f.land ? ' · landing: ' + (Math.abs(L.f.land.diff) <= 12 ? 'level' : L.f.land.diff > 0 ? 'nose high' : 'nose low') : '') + '<small>{GAS} = steady throttle. {FULL} in the air lifts the front; the rear brake ({REAR}) in the air drops it.</small>'; },
     onTakeoff(lip) {
       if (!(lip.s > TABLE.s0 - 1 && lip.s < TABLE.s0 + TABLE.up + 2)) return;
       L.f.jumped = true; L.stats.lipKmh = lip.kmh;
@@ -593,15 +631,15 @@ const LESSONS = [
       offTrack();
       const pg = progress();
       if (P.s > TABLE.s0 - 1 && P.s < TABLE.s0 + 1 && !P.stand) P.warn = 'STAND UP! ({STAND})';
-      return pg >= L.f.finish && !P.air;
+      return pg >= L.f.finish && !P.air && jumpRepDone();
     },
-    result() { return (L.stats.lipKmh ? 'Speed on the lip: ' + Math.round(L.stats.lipKmh) + ' km/h. ' : '') + (L.f.land ? 'Landing: ' + (Math.abs(L.f.land.diff) <= 12 ? 'level (' : 'off by ') + Math.round(L.f.land.diff) + '°' + (Math.abs(L.f.land.diff) <= 12 ? ')' : '') + ', ' + L.f.land.airT.toFixed(2) + ' s in the air.' : ''); },
+    result() { return repSummary() || (L.stats.lipKmh ? 'Speed on the lip: ' + Math.round(L.stats.lipKmh) + ' km/h. ' : '') + (L.f.land ? 'Landing: ' + (Math.abs(L.f.land.diff) <= 12 ? 'level (' : 'off by ') + Math.round(L.f.land.diff) + '°' + (Math.abs(L.f.land.diff) <= 12 ? ')' : '') + ', ' + L.f.land.airT.toFixed(2) + ' s in the air.' : ''); },
     plan() { return trackPlan(feat('berm', 'Berm 2').s1 + 3, TABLE.s1 + 25); },
   },
   { id: 'clear', n: 8, name: 'Clear the tabletop', short: 'More speed: fly over the top, land on the downslope',
     info: 'Real motocross riders clear the whole tabletop: they jump off the face, fly over the flat top and land on the downslope on the far side. STAND up, then carry more speed up the face with a STEADY throttle: about 35 to 45 km/h on the lip. Too slow and you land on the top (safe, but try again faster). Too fast and you overshoot onto the flat ground (a hard landing).',
-    setup() { spawnTrack(feat('berm', 'Berm 2').s1 + 3); L.f.finish = TABLE.s1 + 12 - L.lastS; trackLine(TABLE.s0 - 6, 0xffd84a, 0.15); trackLine(TABLE.s0 + TABLE.up + TABLE.top, 0x4dff66, 0.15); trackLine(TABLE.s1 + 12, 0xffffff); L.f.jumped = false; L.f.land = null; L.f.zone = null; },
-    goal() { return '<b>Clear it:</b> stand, steady throttle, about 35 to 45 km/h on the lip, land past the green line' + (L.f.zone ? ' · landed: <b>' + (L.f.zone === 'down' ? 'on the downslope, CLEARED!' : L.f.zone === 'top' ? 'on the top (more speed)' : 'past the downslope (less speed)') + '</b>' : ' · now <b>' + Math.round(P.v * 3.6) + ' km/h</b>') + '<small>The green line is the end of the flat top. Build your speed out of Berm 2, then hold the throttle steady up the face ({GAS}).</small>'; },
+    setup() { spawnTrack(feat('berm', 'Berm 2').s1 + 3); L.f.finish = TABLE.s1 + 12 - L.lastS; trackLine(TABLE.s0 - 6, 0xffd84a, 0.15); trackLine(TABLE.s0 + TABLE.up + TABLE.top, 0x4dff66, 0.15); trackLine(TABLE.s1 + 12, 0xffffff); L.f.jumped = false; L.f.land = null; L.f.zone = null; L.f.reps = []; },
+    goal() { return repTag() + '<b>Clear it:</b> stand, steady throttle, about 35 to 45 km/h on the lip, land past the green line' + (L.f.zone ? ' · landed: <b>' + (L.f.zone === 'down' ? 'on the downslope, CLEARED!' : L.f.zone === 'top' ? 'on the top (more speed)' : 'past the downslope (less speed)') + '</b>' : ' · now <b>' + Math.round(P.v * 3.6) + ' km/h</b>') + '<small>The green line is the end of the flat top. Build your speed out of Berm 2, then hold the throttle steady up the face ({GAS}).</small>'; },
     onTakeoff(lip) {
       if (!(lip.s > TABLE.s0 - 1 && lip.s < TABLE.s0 + TABLE.up + 2)) return;
       L.f.jumped = true; L.stats.lipKmh = lip.kmh;
@@ -620,9 +658,9 @@ const LESSONS = [
       offTrack();
       const pg = progress();
       if (P.s > TABLE.s0 - 1 && P.s < TABLE.s0 + 1 && !P.stand) P.warn = 'STAND UP! ({STAND})';
-      return pg >= L.f.finish && !P.air;
+      return pg >= L.f.finish && !P.air && jumpRepDone();
     },
-    result() { return (L.stats.lipKmh ? 'Speed on the lip: ' + Math.round(L.stats.lipKmh) + ' km/h. ' : '') + (L.f.zone === 'down' ? 'You cleared the tabletop!' : L.f.zone === 'top' ? 'Landed on the top: try more speed.' : L.f.zone === 'flat' ? 'Overshot: try a little less speed.' : ''); },
+    result() { return repSummary() || (L.stats.lipKmh ? 'Speed on the lip: ' + Math.round(L.stats.lipKmh) + ' km/h. ' : '') + (L.f.zone === 'down' ? 'You cleared the tabletop!' : L.f.zone === 'top' ? 'Landed on the top: try more speed.' : L.f.zone === 'flat' ? 'Overshot: try a little less speed.' : ''); },
     plan() { return trackPlan(feat('berm', 'Berm 2').s1 + 3, TABLE.s1 + 25); },
   },
   { id: 'lap', n: 9, name: 'Timed lap of the full track', short: 'Gate drop, one full lap',
@@ -1350,6 +1388,7 @@ function setupMenus() {
   $('vocabBtn').onclick = () => setVocab(!VOC.on);
   const bindSel = (id, key, after) => { const e = $(id); e.value = SET[key]; e.onchange = () => { SET[key] = e.value; saveSet(); paintMode(); if (after) after(); e.blur(); }; };
   bindSel('sDiff', 'diff'); bindSel('sMode', 'mode'); bindSel('sCam', 'cam', () => { camSnap = true; }); bindSel('sSound', 'sound', () => { if (SET.sound !== 'on') audioStop(false); else startAudio(); });
+  bindSel('sBike', 'bike', applyBike); bindSel('sBike2', 'bike', applyBike); applyBike();
   bindSel('sTouch', 'touch', () => { setupTouchClass(); cmDirty(); }); bindSel('sPad', 'pad', () => cmDirty()); bindSel('sKeys', 'keys', () => cmDirty());
   $('keysBtn').onclick = () => toggleKeys();
   paintMode();
