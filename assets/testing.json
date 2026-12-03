@@ -1,5 +1,12 @@
 [
   {
+    "id": "rc-car-rc1-dec3",
+    "date": "Dec 3",
+    "title": "New: RC Ready FPV RC car simulator (draft, waiting for approval)",
+    "url": "/driving/rc-car/",
+    "note": "Build 20261203-rc1. You see from a tiny camera on the front of a 1/10 RC car (VIEW switches to a chase camera). Pick PISTOL-GRIP (wheel + trigger) or TWO-STICK (left stick go, right stick steer) on the start card or with T. The on-screen transmitter moves live; ST TRIM, TH TRIM and the D/R knob can be clicked. Reverse works like a real RC speed control: push to stop, back to neutral, push again. VOCAB labels every part. Lessons: 0 controls tour + quiz, 1 stop on a line, 2 slalom, 3 reverse and three-point turn, 4 figure 8, 5 trim a car that pulls, 6 timed obstacle course, 7 dirt plot (rollers, berms, tabletop jump), 8 free drive. Keyboard, phone (trigger + wheel or two sticks) and game controller. Card on the Driving page shows on tester devices only."
+  },
+  {
     "id": "sky-f7-dec3",
     "date": "Dec 3",
     "title": "Sky Ready f7: Xbox controller fixes, CONTROLS help, Try again after a crash",

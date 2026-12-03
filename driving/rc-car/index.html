@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- RC READY - FIRST-PERSON (FPV) RC CAR SIMULATOR - rc1 (build 20261203-rc1)
+     Rory (Nov 30 2026): "Can you make a first POV RC car simulator? It'll help the children learn how to use the
+     controls for the car." No road rules or signals. BOTH transmitter styles with a switch: PISTOL-GRIP (wheel +
+     trigger) and TWO-STICK (left stick throttle, right stick steering). Steering trim, throttle trim, dual rate and
+     battery on the transmitter, a VOCAB button, a practice parking lot with cones and a small dirt plot (rollers,
+     berms, a tabletop jump). Keyboard, phone touch and a USB / Bluetooth game controller. Test hook: window.RC
+     Built the same way as the other Driving sims (three.js from /assets/three, nothing loaded from other sim folders). -->
+<link rel="icon" href="/favicon.ico?v=3d" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png?v=3d">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png?v=3d">
+<link rel="manifest" href="/site.webmanifest">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>RC Ready: FPV RC Car Simulator (draft) · Winters Innovative Solutions</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #1a1c20; color: #eee;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; user-select: none; -webkit-user-select: none; }
+  #view { position: fixed; inset: 0; }
+  #view canvas { display: block; width: 100%; height: 100%; }
+  button { font: inherit; font-weight: 700; border: 0; border-radius: 8px; color: #fff; background: #4b4f55; padding: 8px 10px; cursor: pointer; touch-action: manipulation; }
+  button.on { background: #2c6cb5; }
+  kbd { font: 700 10px system-ui, sans-serif; background: rgba(255,255,255,.18); border-radius: 3px; padding: 0 4px; margin-left: 3px; }
+  body.touch kbd, body.touch .keys { display: none !important; }
+  [hidden] { display: none !important; }
+
+  /* top bar (nav.js puts Home / Back at its front because it has class "top") */
+  .top { position: fixed; top: 6px; left: 8px; right: 200px; display: flex; gap: 5px; align-items: center; flex-wrap: nowrap; white-space: nowrap; z-index: 5; pointer-events: none; overflow: hidden; }
+  .top > * { pointer-events: auto; }
+  .top .siteNav a { background: rgba(40,44,50,.85); color: #dce8f6; border-color: #4a5563; min-height: 30px; padding: 5px 8px; font-size: 13px; }
+  .top .title { font-weight: 900; letter-spacing: 1px; color: #3df0ff; text-shadow: 0 1px 3px #000; }
+  .top .title small { color: #ffd84a; font-size: 11px; margin-left: 4px; }
+  .top button { font-size: 13px; padding: 6px 8px; background: rgba(40,44,50,.88); }
+  .top button.on { background: #0e7490; }
+  @media (max-width: 1250px) { .top .title { display: none; } }
+  @media (max-width: 1000px) { .top { right: 110px; } #mistBtn { display: none; } #ptsChip { cursor: pointer; font-size: 12px; padding: 5px 7px; } .top .title { display: none; } .top kbd, .top .lbl2 { display: none; } .top button { padding: 5px 6px; font-size: 12px; } .top .siteNav a { font-size: 11px; padding: 4px 6px; } }
+  #score { position: fixed; top: 6px; right: 8px; z-index: 5; display: flex; gap: 6px; align-items: center; }
+  #ptsChip, #timer { font-weight: 800; font-size: 14px; background: rgba(20,22,26,.85); padding: 6px 10px; border-radius: 8px; }
+  #ptsChip.neg { color: #ff6b5e; } #timer { color: #ffd84a; }
+  #mistBtn { font-size: 13px; padding: 6px 9px; background: rgba(110,40,30,.9); }
+  body.testMode #ptsChip, body.testMode #mistBtn { display: none; }
+  #testBadge { position: fixed; top: 44px; right: 8px; z-index: 5; background: #7c2d12; color: #fff; font-weight: 900; padding: 3px 9px; border-radius: 6px; font-size: 12px; }
+
+  /* goal box */
+  #goal { position: fixed; top: 44px; left: 50%; transform: translateX(-50%); z-index: 4; width: min(540px, calc(100% - 300px)); min-width: 290px;
+    background: rgba(14,24,40,.86); border: 2px solid #2a4f80; border-radius: 10px; padding: 6px 10px; pointer-events: none; }
+  #goalStep { font-size: 11px; font-weight: 800; letter-spacing: 1px; color: #4dff66; }
+  #goalText { font-size: 15px; font-weight: 800; line-height: 1.25; }
+  #goalHint { font-size: 12px; color: #c4d3e6; line-height: 1.3; margin-top: 2px; }
+  #msg { position: fixed; top: 34%; left: 50%; transform: translateX(-50%); background: rgba(20,60,110,.92); padding: 8px 16px; border-radius: 10px; font-weight: 800;
+    z-index: 6; text-align: center; max-width: min(560px, 92vw); pointer-events: none; font-size: 16px; }
+  #minus { position: fixed; left: 50%; top: 46%; transform: translateX(-50%); z-index: 6; color: #ff5a5a; font-size: 34px; font-weight: 900; text-shadow: 0 2px 6px #000; pointer-events: none; }
+  #tipBox { position: fixed; right: 12px; top: 84px; z-index: 6; width: min(320px, 36vw); background: rgba(60,30,20,.94); border: 2px solid #e3a33a; color: #ffe2b0;
+    border-radius: 10px; padding: 7px 10px; font-size: 13px; line-height: 1.35; pointer-events: none; }
+  #tipBox b { display: block; color: #ffb36b; }
+
+  /* FPV goggles look: vignette, a little video static, the OSD (on-screen display) */
+  #fpv { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
+  #fpv::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.55) 100%); }
+  #fpv::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(0,0,0,.07) 0 1px, transparent 1px 3px); }
+  #noise { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .07; image-rendering: pixelated; }
+  #osd { position: fixed; left: 14px; top: 92px; z-index: 3; font: 800 15px/1.5 ui-monospace, Consolas, monospace; color: #eafff0; text-shadow: 0 0 3px #000, 0 1px 2px #000; pointer-events: none; }
+  #osd .rec { color: #ff3b3b; } #osd .low { color: #ffb020; } #osd .rv { color: #ffd84a; }
+  #osdSpd { position: fixed; right: 18px; top: 50%; transform: translateY(-50%); z-index: 3; font: 900 26px/1 ui-monospace, Consolas, monospace; color: #eafff0; text-shadow: 0 0 4px #000; pointer-events: none; text-align: right; }
+  #osdSpd small { display: block; font-size: 12px; }
+  #cross { position: fixed; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; z-index: 2; pointer-events: none; opacity: .5;
+    background: linear-gradient(#eafff0,#eafff0) center/2px 100% no-repeat, linear-gradient(#eafff0,#eafff0) center/100% 2px no-repeat; }
+  body.chase #fpv, body.chase #cross { display: none; }
+
+  /* the TRANSMITTER picture: moves live with the inputs (and its trim buttons can be clicked / tapped) */
+  #tx { position: fixed; left: 50%; bottom: 8px; transform: translateX(-50%); width: 330px; height: 210px; z-index: 4; }
+  #tx svg { width: 100%; height: 100%; overflow: visible; }
+  #tx .tb { cursor: pointer; }
+  #tx .tb:active rect { fill: #ffd84a; }
+  #txName { position: absolute; left: 0; right: 0; top: -16px; text-align: center; font-size: 11px; font-weight: 900; letter-spacing: 1px; color: #9fe8ff; text-shadow: 0 1px 2px #000; pointer-events: none; }
+  /* touch controls (phones): left and right, the transmitter picture sits between them */
+  #controls { position: fixed; left: 0; right: 0; bottom: 0; height: 170px; z-index: 4; pointer-events: none; display: none; }
+  body.touch #controls { display: block; }
+  #controls > * { pointer-events: auto; touch-action: none; }
+  .pad { position: absolute; bottom: 10px; width: 150px; height: 150px; border-radius: 16px; background: rgba(30,34,40,.55); border: 2px solid rgba(255,255,255,.25); }
+  .pad .lbl { position: absolute; left: 0; right: 0; text-align: center; font-size: 11px; font-weight: 900; color: #cfe; pointer-events: none; }
+  .pad .knob { position: absolute; width: 56px; height: 56px; margin: -28px 0 0 -28px; left: 50%; top: 50%; border-radius: 50%; background: radial-gradient(#9aa4b2, #3a414b); border: 2px solid #ddd; pointer-events: none; }
+  #pTrig { left: 14px; width: 96px; } #pWheel { right: 14px; border-radius: 50%; }
+  #sL { left: 14px; } #sR { right: 14px; }
+  body.twostick #pTrig, body.twostick #pWheel, body.pistol #sL, body.pistol #sR { display: none; }
+  body.touch #tx { width: 230px; height: 146px; }
+  @media (max-height: 520px) {
+    .pad { width: 120px; height: 120px; bottom: 6px; } #pTrig { width: 80px; }
+    body.touch #tx { width: 200px; height: 127px; bottom: 4px; } #tx { width: 260px; height: 165px; }
+    #goal { top: 40px; padding: 4px 8px; width: min(440px, calc(100% - 300px)); min-width: 240px; } #goalText { font-size: 13px; } #goalHint { font-size: 11px; }
+    #osd { top: 40px; font-size: 12px; } #osdSpd { font-size: 20px; } #tipBox { top: 76px; font-size: 12px; }
+  }
+
+  /* settings panel */
+  #setPanel { position: fixed; top: 44px; left: 8px; z-index: 25; width: min(460px, calc(100vw - 16px)); max-height: calc(100vh - 52px); max-height: calc(100dvh - 52px);
+    overflow-y: auto; background: rgba(24,27,32,.98); border: 2px solid #3a4b63; border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; gap: 7px; font-size: 13px; }
+  #setPanel .row { display: flex; flex-wrap: wrap; gap: 6px; }
+  #setPanel button { font-size: 13px; padding: 7px 10px; background: #3a3f46; }
+  #setPanel button.on { background: #0e7490; }
+  #setPanel .help { font-size: 12px; line-height: 1.5; color: #cfd8e3; border-top: 1px solid #3a4b63; padding-top: 6px; }
+  #setPanel .help b { color: #fff; }
+  #setPanel h4 { margin: 4px 0 0; font-size: 13px; color: #ffd84a; }
+  #padTest { font-size: 11px; line-height: 1.45; color: #cfd8e3; background: #1d2530; border-radius: 8px; padding: 6px 8px; }
+
+  /* cards */
+  .over { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 30; padding: 10px; background: rgba(0,0,0,.45); }
+  .card { background: #2b2e33; border-radius: 12px; padding: 14px 18px; width: min(580px, 100%); max-height: calc(100vh - 20px); max-height: calc(100dvh - 20px); overflow-y: auto; box-shadow: 0 4px 24px rgba(0,0,0,.6); }
+  .card h2 { margin: 2px 0 8px; font-size: 22px; color: #3df0ff; }
+  .card p { line-height: 1.4; margin: 6px 0; }
+  .card .btns { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 10px; }
+  .card .btns button { font-size: 16px; padding: 9px 18px; background: #1a9a3a; }
+  .card .btns button.alt { background: #3a3f46; }
+  .txPick { display: flex; gap: 8px; margin: 8px 0; } .txPick button { flex: 1; font-size: 14px; padding: 8px; background: #3a3f46; } .txPick button.on { background: #0e7490; }
+  .txPick button small { display: block; font-weight: 500; font-size: 11px; opacity: .9; }
+  #menu .item { display: block; width: 100%; text-align: left; margin: 5px 0; font-size: 15px; padding: 8px 12px; background: #353a42; }
+  #menu .item span { display: block; font-weight: 400; font-size: 12px; color: #ccc; }
+  #menu .item.done b::after { content: '  ✔'; color: #4dff66; }
+  #menu .item:hover, #menu .item:focus { background: #3e5878; }
+  .mlist { list-style: none; margin: 8px 0; padding: 0; text-align: left; max-height: 40vh; overflow-y: auto; font-size: 13px; }
+  .mlist li { padding: 5px 0; border-top: 1px solid #444; } .mlist li:first-child { border-top: 0; }
+  .mlist .mt { color: #9fb8d8; margin-right: 6px; } .mlist .mw { display: block; color: #cfd8e3; font-size: 12px; }
+  .mlist li.none { color: #9fe0a8; }
+  #done .card { border: 3px solid #4dff66; }
+  #doneVerdict { font-size: 22px; font-weight: 900; } #doneVerdict.pass { color: #4dff66; } #doneVerdict.fail { color: #ff4a3d; }
+  #quizOpts button { display: block; width: 100%; margin: 6px 0; text-align: left; background: #353a42; font-size: 15px; }
+  #quizOpts button.bad { background: #7f1d1d; } #quizOpts button.good { background: #15803d; }
+
+  /* vocab labels */
+  #vocabLayer { position: fixed; inset: 0; z-index: 7; pointer-events: none; }
+  .vl { position: absolute; transform: translate(-50%, -100%); background: rgba(255,214,0,.96); color: #111; font-weight: 900; font-size: 12px; padding: 2px 6px; border-radius: 5px;
+    white-space: nowrap; box-shadow: 0 1px 4px rgba(0,0,0,.6); pointer-events: auto; cursor: pointer; }
+  .vl.osd { background: rgba(140,255,160,.96); }
+  #gloss { position: fixed; left: 50%; transform: translateX(-50%); top: 44px; max-height: calc(100% - 300px); width: min(520px, calc(100% - 360px)); z-index: 6; overflow-y: auto; background: rgba(20,22,26,.93); border: 2px solid #ffd600;
+    border-radius: 10px; padding: 6px 9px; font-size: 12px; line-height: 1.35; }
+  #gloss h3 { margin: 2px 0 4px; font-size: 14px; color: #ffd600; } #gloss p { margin: 3px 0; } #gloss b { color: #fff; }
+  body.vocabOn #goal, body.vocabOn #tipBox { visibility: hidden; }
+  @media (max-height: 520px) { #gloss { top: 40px; max-height: calc(100% - 190px); font-size: 11px; width: min(400px, calc(100% - 300px)); } .vl { font-size: 10px; padding: 1px 4px; } .card { padding: 10px 14px; } }
+  /* portrait phones */
+  #rotate { display: none; }
+  @media (orientation: portrait) and (max-width: 700px) and (pointer: coarse) {
+    #rotate { display: flex; position: fixed; inset: 0; z-index: 60; align-items: center; justify-content: center; padding: 24px; background: #111827; text-align: center; }
+    #rotate h2 { color: #3df0ff; }
+  }
+  body #rrNewBuild { top: 46px; bottom: auto; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "../../assets/three/three.module.min.js" } }
+</script>
+</head>
+<body class="pistol">
+<div id="view"></div>
+<div id="fpv"><canvas id="noise" width="160" height="90"></canvas></div>
+<div id="cross"></div>
+<div id="vocabLayer" hidden></div>
+
+<div id="top" class="top">
+  <span class="title">RC READY <small>DRAFT</small></span>
+  <button id="lessonBtn" title="Pick a lesson">LESSON</button>
+  <button id="viewBtn" title="Camera: FPV (on the car) or chase (V)">VIEW: FPV<kbd>V</kbd></button>
+  <button id="txBtn" title="Transmitter style: pistol-grip or two-stick (T)">TX: PISTOL<kbd>T</kbd></button>
+  <button id="vocabBtn" title="Show or hide the names of the transmitter parts and the screen (G)">VOCAB<kbd>G</kbd></button>
+  <button id="resetBtn" title="Put the car back on its wheels (R)">&#8634;<span class="lbl2"> RESET CAR</span><kbd>R</kbd></button>
+  <button id="setBtn" title="Settings, keys and help (Esc)">&#9881;<span class="lbl2"> SETTINGS</span></button>
+</div>
+<div id="score"><span id="timer" hidden>2:00</span><span id="ptsChip">Points: 0</span><button id="mistBtn">MISTAKES (0)</button></div>
+<div id="testBadge" hidden>TEST</div>
+
+<div id="goal"><div id="goalStep">LESSON</div><div id="goalText">Pick a lesson</div><div id="goalHint"></div></div>
+<div id="osd"><span class="rec" id="osdRec">● REC</span> <span id="osdTime">00:00</span><br><span id="osdBat">CAR 8.4V</span><br><span id="osdTx">TX ▮▮▮▮</span><br><span id="osdEsc" class="rv"></span></div>
+<div id="osdSpd"><span id="osdKmh">0</span><small>km/h</small></div>
+<div id="msg" hidden></div>
+<div id="minus" hidden>&minus;1</div>
+<div id="tipBox" hidden></div>
+<div id="gloss" hidden></div>
+
+<div id="tx"><div id="txName">PISTOL-GRIP TRANSMITTER</div><svg id="txSvg" viewBox="0 0 330 210"></svg></div>
+
+<div id="controls">
+  <div class="pad" id="pTrig" title="Trigger: slide up = pull (go), slide down = push (brake, then reverse)"><span class="lbl" style="top:4px">PULL<br>GO</span><span class="lbl" style="bottom:4px">PUSH<br>BRAKE / REV</span><div class="knob"></div></div>
+  <div class="pad" id="pWheel" title="Wheel: drag around to steer"><span class="lbl" style="top:40%">WHEEL<br>drag to turn</span><div class="knob" id="wheelDot" style="width:30px;height:30px;margin:-15px 0 0 -15px;top:12%"></div></div>
+  <div class="pad" id="sL" title="Left stick: up = go, down = brake, then reverse"><span class="lbl" style="top:4px">THROTTLE</span><span class="lbl" style="bottom:4px">LEFT STICK</span><div class="knob"></div></div>
+  <div class="pad" id="sR" title="Right stick: left / right = steering"><span class="lbl" style="top:4px">STEERING</span><span class="lbl" style="bottom:4px">RIGHT STICK</span><div class="knob"></div></div>
+</div>
+
+<div id="setPanel" hidden>
+  <div class="row">
+    <button id="modeBtn" title="PRACTICE: a -1 and a tip show for each mistake. TEST: nothing shows until the finish card.">MODE: PRACTICE</button>
+    <button id="soundBtn">SOUND: ON</button>
+    <button id="pauseBtn">PAUSE<kbd>P</kbd></button>
+    <button id="touchBtn" title="Show the on-screen controls (for phones and tablets)">SCREEN CONTROLS: AUTO</button>
+  </div>
+  <h4>Transmitter style</h4>
+  <div class="txPick"><button data-tx="pistol">PISTOL-GRIP<small>wheel + trigger</small></button><button data-tx="twostick">TWO-STICK<small>left stick go, right stick steer</small></button></div>
+  <h4>Transmitter settings</h4>
+  <div class="row"><button id="drDown">D/R &minus;</button><button id="drUp">D/R +</button><button id="trimZero">TRIMS TO 0</button></div>
+  <h4>FPV camera</h4>
+  <div class="row" id="latRow"><button data-lat="0">NO DELAY</button><button data-lat="60">60 ms</button><button data-lat="120">120 ms</button><button data-lat="200">200 ms</button></div>
+  <div class="help" style="border-top:0;padding-top:0">Real FPV video arrives a tiny bit late (the delay). More delay = harder to drive. Start with NO DELAY.</div>
+  <h4>Game controller (USB or Bluetooth)</h4>
+  <div id="padTest">No controller found. Plug one in (or turn on Bluetooth) and press any button.</div>
+  <div class="help" style="border-top:0;padding-top:0">Left stick or right stick = steer · RT = throttle (go) · LT = brake, then reverse · or push the left stick up / down for throttle (like a two-stick transmitter) · LB / RB = steering trim · D-pad up / down = throttle trim · D-pad left / right = dual rate · X = transmitter style · Y = view · Back = vocab · Start = pause · A = start / answer</div>
+  <div class="help keys"><b>Keys:</b> W / &uarr; throttle (go) · S / &darr; brake, then reverse · A D / &larr; &rarr; steer · [ ] steering trim · ; ' throttle trim · - = dual rate · T transmitter style · V view · G vocab · R reset the car · P pause · M mistakes · Esc settings</div>
+  <div class="help"><b>Two transmitter styles.</b> <b>Pistol-grip:</b> turn the wheel to steer. Pull the trigger to go; push it to brake. <b>Two-stick:</b> the left stick goes up for go and down for brake. The right stick goes left and right to steer. Both have the same trims, dual rate and battery.</div>
+  <div class="help"><b>Reverse (like a real RC speed control):</b> push to brake until the car stops. Let go back to the middle (neutral), then push again: now it backs up.</div>
+  <div class="help"><b>Trim</b> fixes a car that pulls to one side (steering trim) or creeps when you let go (throttle trim). <b>Dual rate (D/R)</b> sets how far the front wheels turn at full steering: lower = gentler. <b>Battery:</b> the car slows down as it runs low; each lesson starts with a full pack.</div>
+  <div class="help">This is a simplified simulator for learning the controls. The car and transmitter are made-up designs, not any real brand. Learn more about FPV (first-person view): <a href="https://en.wikipedia.org/wiki/First-person_view_(radio_control)" target="_blank" rel="noopener" style="color:#9cc9ff">First-person view (radio control), Wikipedia</a></div>
+  <div class="row"><a href="/" style="padding:6px 12px;border-radius:8px;background:#2c3440;color:#fff;text-decoration:none;font-weight:700">&#8962; Home</a><a href="../" style="padding:6px 12px;border-radius:8px;background:#2c3440;color:#fff;text-decoration:none;font-weight:700">&larr; Operating Vehicles</a></div>
+  <div style="font-size:11px;color:#8a97a8">Build <span id="buildShow"></span></div>
+</div>
+
+<div class="over" id="menu" hidden><div class="card">
+  <h2>RC Ready: FPV RC car lessons</h2>
+  <p style="font-size:13px;margin-top:0">Easy to hard. New? Start with Lesson 0. You see what a tiny camera on the front of the car sees (FPV = first-person view). Each mistake costs 1 point and you keep going.</p>
+  <div class="txPick"><button data-tx="pistol">PISTOL-GRIP<small>wheel + trigger</small></button><button data-tx="twostick">TWO-STICK<small>left stick go, right stick steer</small></button></div>
+  <div id="menuList"></div>
+  <div class="btns"><button id="menuClose" class="alt">CLOSE</button></div>
+</div></div>
+<div class="over" id="start" hidden><div class="card">
+  <h2 id="startTitle"></h2><p id="startText"></p>
+  <p style="font-size:13px;margin-bottom:0"><b>Transmitter:</b></p>
+  <div class="txPick"><button data-tx="pistol">PISTOL-GRIP<small>wheel + trigger</small></button><button data-tx="twostick">TWO-STICK<small>left stick go, right stick steer</small></button></div>
+  <p id="startGoals" style="font-size:13px;color:#cfd8e3"></p>
+  <p style="font-size:12px;color:#9fb8d8" class="keys">Keys: W go · S brake / reverse · A / D steer · [ ] steering trim · ; ' throttle trim · - = dual rate · T transmitter · V view · G vocab · R reset car</p>
+  <div class="btns"><button id="goBtn">START <kbd>Enter</kbd></button><button id="startMenu" class="alt">ALL LESSONS</button></div>
+</div></div>
+<div class="over" id="quiz" hidden><div class="card">
+  <h2 id="quizTitle">Quick quiz</h2><p id="quizQ"></p><div id="quizOpts"></div>
+</div></div>
+<div class="over" id="done" hidden><div class="card">
+  <h2 id="doneTitle">Lesson complete!</h2><p id="doneVerdict" hidden></p><p id="doneText"></p><ol class="mlist" id="doneList"></ol>
+  <div class="btns"><button id="doneNext">NEXT LESSON</button><button id="doneAgain" class="alt">AGAIN</button><button id="doneMenu" class="alt">ALL LESSONS</button></div>
+</div></div>
+<div class="over" id="mlist" hidden><div class="card">
+  <h2>Mistakes</h2><ol class="mlist" id="mlistOl"></ol>
+  <div class="btns"><button id="mlistRestart" class="alt">RESTART LESSON</button><button id="mlistClose">CLOSE</button></div>
+</div></div>
+<div class="over" id="pauseCard" hidden><div class="card" style="text-align:center"><h2>Paused</h2><p>Press P (or Start on a controller) to keep going.</p><div class="btns"><button id="unpause">KEEP GOING</button></div></div></div>
+<div id="rotate"><div><h2>Turn your phone sideways</h2><p>The transmitter needs both thumbs: one on each side of the screen.</p><p style="font-size:13px;color:#9fb8d8">Not turning? Check that rotation lock is off.</p></div></div>
+
+<script src="/assets/haptics.js?v=1"></script>
+<script>window.RR_BUILD = '20261203-rc1';</script>
+<script type="module" src="sim.js?v=rc1"></script>
+<script src="buildcheck.js?v=1"></script>
+<script src="/assets/tester.js?v=4"></script>
+<script src="/assets/simshare.js?v=1" defer></script>
+<script src="/assets/nav.js?v=2" defer></script>
+</body>
+</html>
