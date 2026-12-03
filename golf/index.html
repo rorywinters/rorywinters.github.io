@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- GOLF - SIMULATOR PAGE - V1 (script #3, build golf-1, DRAFT, Dec 3 2026)
+     Rory: "I had an idea about a golf simulator ... start with the simulator, and then we'll see what works
+     and if you can pick that course out or not."
+     Files: courses.js (hole layouts as data), golf.js (game: golfer, swing meter, ball flight, rules, scorecard).
+     Test hook: window.GOLF -->
+<link rel="icon" href="/favicon.ico?v=3d" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png?v=3d">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png?v=3d">
+<link rel="manifest" href="/site.webmanifest">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="robots" content="noindex">
+<title>Golf (draft) · Winters Innovative Solutions</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #10241a; color: #eee; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; user-select: none; -webkit-user-select: none; }
+  #view { position: fixed; inset: 0; touch-action: none; }
+  #view canvas { display: block; width: 100%; height: 100%; }
+  button { font: inherit; font-weight: 700; border: 0; border-radius: 8px; color: #fff; background: #4b4f55; padding: 8px 10px; cursor: pointer; touch-action: manipulation; }
+  button:disabled { opacity: .5; }
+  kbd { display: inline-block; min-width: 1.5em; padding: 0 5px; border: 1px solid #8894a3; border-bottom-width: 2px; border-radius: 4px; background: #2a3038; font: 700 12px/1.5 system-ui, sans-serif; color: #fff; text-align: center; }
+  small { font-weight: 500; }
+  .top { position: fixed; top: 6px; left: 8px; right: 8px; display: flex; gap: 6px; align-items: center; flex-wrap: nowrap; white-space: nowrap; z-index: 5; pointer-events: none; }
+  .top > * { pointer-events: auto; }
+  .top .siteNav a { background: rgba(20,40,28,.85); color: #dcf6e4; border-color: #4a6353; min-height: 30px; padding: 5px 8px; font-size: 13px; }
+  .top .title { font-weight: 800; letter-spacing: 1px; text-shadow: 0 1px 3px #000; }
+  .top .title small { color: #ffd84a; font-size: 11px; margin-left: 4px; font-weight: 800; }
+  .top button { font-size: 13px; padding: 6px 9px; background: rgba(20,50,34,.9); color: #fff; border-radius: 8px; }
+  #holeChip { font-weight: 800; font-size: 13px; background: rgba(10,20,14,.85); border-radius: 8px; padding: 6px 9px; }
+  @media (max-width: 1150px) { .top .title { display: none; } }
+  @media (max-width: 900px) { .top button { font-size: 11px; padding: 5px 6px; } .top .siteNav a { font-size: 11px; padding: 4px 6px; } #holeChip { font-size: 11px; padding: 5px 6px; } .top .lg { display: none; } }
+
+  /* tips (rules and words) */
+  #tip { position: fixed; top: 46px; left: 8px; width: min(340px, 42vw); background: rgba(10,50,30,.95); border: 2px solid #4ade80; border-radius: 10px; padding: 7px 30px 8px 10px; font-size: 13px; line-height: 1.35; z-index: 6; }
+  #tip .tt { color: #bbf7d0; font-size: 14px; font-weight: 800; margin-bottom: 2px; } #tip[hidden] { display: none; }
+  #tip .x { position: absolute; right: 4px; top: 4px; padding: 2px 7px; background: #14532d; font-size: 13px; }
+  #shotMsg { position: fixed; left: 50%; top: 50px; transform: translateX(-50%); background: rgba(10,20,14,.9); border: 2px solid #4ade80; border-radius: 8px; padding: 5px 14px; font-size: 15px; font-weight: 800; z-index: 4; text-align: center; max-width: min(560px, 60vw); }
+  #shotMsg.bad { border-color: #f87171; background: rgba(80,16,16,.92); } #shotMsg[hidden] { display: none; }
+  #msg { position: fixed; left: 50%; top: 40%; transform: translateX(-50%); background: rgba(10,20,14,.85); border-radius: 8px; padding: 6px 14px; font-size: 16px; font-weight: 800; z-index: 4; pointer-events: none; }
+  #msg[hidden] { display: none; }
+
+  /* info panel (bottom left) */
+  #info { position: fixed; left: 8px; bottom: 8px; width: 230px; background: rgba(10,20,14,.86); border-radius: 10px; padding: 6px 10px; font-size: 13px; z-index: 4; line-height: 1.3; }
+  #info .lbl { font-size: 10px; font-weight: 800; color: #9fb8a8; letter-spacing: .5px; margin-top: 3px; }
+  #info .val { font-size: 17px; font-weight: 800; }
+  #info .val small { font-size: 12px; color: #c7d6cc; }
+  #iHole { font-size: 12px; color: #ffd84a; font-weight: 700; }
+  #windRow { display: flex; align-items: center; gap: 8px; }
+  #windArrow { width: 34px; height: 34px; transition: transform .2s; flex: none; }
+  .lie-fairway, .lie-tee { color: #86efac; } .lie-rough { color: #bef264; } .lie-sand { color: #fde68a; } .lie-green, .lie-fringe { color: #6ee7b7; }
+
+  /* club + meter (bottom centre) */
+  #center { position: fixed; left: 50%; bottom: 8px; transform: translateX(-50%); width: 420px; z-index: 4; }
+  #clubRow { display: flex; align-items: stretch; gap: 6px; background: rgba(10,20,14,.86); border-radius: 10px; padding: 5px; margin-bottom: 5px; }
+  #clubRow button { width: 44px; font-size: 18px; background: #1f5135; }
+  #clubMid { flex: 1; text-align: center; }
+  #clubName { font-size: 17px; font-weight: 800; }
+  #clubInfo { font-size: 12px; color: #c7d6cc; } #clubInfo .warn { color: #fdba74; }
+  #meterCv { width: 100%; height: 56px; display: block; }
+  #puttBox { display: none; background: rgba(10,20,14,.86); border-radius: 10px; padding: 6px 10px; font-size: 12px; font-weight: 700; }
+  #puttBox input { width: 100%; height: 30px; accent-color: #ffd84a; }
+  body.putting #meterCv { display: none; } body.putting #puttBox { display: block; }
+
+  /* swing button + map (bottom right) */
+  #swingWrap { position: fixed; right: 8px; bottom: 8px; display: flex; gap: 6px; z-index: 6; align-items: stretch; }
+  #swingBtn { width: 180px; height: 74px; font-size: 22px; font-weight: 900; background: #16a34a; border: 3px solid #bbf7d0; border-radius: 14px; box-shadow: 0 3px 10px rgba(0,0,0,.5); }
+  #swingBtn:active { background: #ca8a04; }
+  .aimB { display: none; width: 58px; font-size: 13px; background: rgba(20,50,34,.9); border: 2px solid #4ade80; }
+  .aimB.held { background: #15803d; }
+  body.touch .aimB { display: block; }
+  #mapCv { position: fixed; right: 8px; bottom: 92px; width: 180px; height: 250px; border-radius: 10px; border: 2px solid #4ade80; z-index: 4; cursor: pointer; background: #b8a560; }
+
+  /* cards */
+  .card { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(4,10,6,.72); z-index: 30; padding: 10px; }
+  .card[hidden] { display: none; }
+  .card .box { background: #12271b; border: 2px solid #4ade80; border-radius: 14px; padding: 14px 18px; width: min(860px, 100%); max-height: calc(100vh - 20px); max-height: calc(100dvh - 20px); overflow-y: auto; font-size: 14px; line-height: 1.45; }
+  .card h2 { margin: 0 0 6px; color: #ffd84a; } .card h3 { margin: 10px 0 4px; color: #86efac; font-size: 15px; }
+  .card .row { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; }
+  .card .row button { background: #1f5135; } .card .row button.on { background: #15803d; outline: 2px solid #ffd84a; }
+  .card .go { background: #16a34a !important; font-size: 17px; padding: 10px 22px; }
+  .card table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  .card td { padding: 3px 6px; border-top: 1px solid #284a35; vertical-align: top; }
+  .card .draft { background: #3b2f0c; border: 1px solid #ffd84a; color: #ffe9a8; border-radius: 8px; padding: 5px 9px; font-size: 12px; }
+  .cardWrap { overflow-x: auto; margin: 6px 0; }
+  table.sc { width: auto; min-width: 100%; text-align: center; }
+  table.sc td { border: 1px solid #355c45; padding: 3px 7px; } table.sc td:first-child { text-align: left; font-weight: 700; color: #9fb8a8; }
+  table.sc tr:nth-child(4) td { font-weight: 800; font-size: 15px; }
+  table.sc td.under { color: #4ade80; } table.sc td.over { color: #f87171; }
+  #courseBtns { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 6px; }
+  #courseBtns button { text-align: left; line-height: 1.2; background: #1f5135; } #courseBtns button.on { background: #15803d; outline: 2px solid #ffd84a; }
+  #courseBtns button small { display: block; font-weight: 500; font-size: 11px; color: #cfe3d6; margin-top: 3px; }
+  #mapCard .box { width: auto; max-width: calc(100vw - 20px); padding: 8px 10px; }
+  #mapTitle { font-size: 13px; margin-bottom: 4px; } #bigMap { display: block; border-radius: 8px; cursor: crosshair; max-width: 100%; }
+  .shortcut { color: #fde68a; font-size: 12px; }
+
+  #rotate { display: none; }
+  @media (orientation: portrait) and (pointer: coarse) { #rotate { display: flex; position: fixed; inset: 0; z-index: 50; background: #10241a; align-items: center; justify-content: center; text-align: center; font-size: 20px; font-weight: 800; padding: 20px; } }
+
+  /* phone landscape and small screens */
+  @media (max-height: 520px), (max-width: 760px) {
+    #info { width: 172px; font-size: 11px; padding: 4px 8px; } #info .val { font-size: 14px; } #info .lbl { font-size: 9px; margin-top: 1px; }
+    #windArrow { width: 26px; height: 26px; } #iHole { font-size: 10px; }
+    #center { width: min(320px, calc(100vw - 420px)); min-width: 240px; left: 188px; transform: none; }
+    #clubName { font-size: 14px; } #clubInfo { font-size: 10px; } #clubRow { padding: 3px; margin-bottom: 3px; } #clubRow button { width: 46px; }
+    #meterCv { height: 46px; }
+    #swingBtn { width: 112px; height: 84px; font-size: 18px; }
+    #mapCv { top: 44px; bottom: auto; width: 96px; height: 134px; }
+    #tip { top: 42px; font-size: 11.5px; width: min(300px, 40vw); }
+    #shotMsg { top: 44px; left: calc(40vw + 22px); transform: none; font-size: 12px; max-width: calc(60vw - 140px); }
+    .card .box { padding: 10px 12px; font-size: 13px; }
+  }
+</style>
+<script type="importmap">
+{ "imports": { "three": "../assets/three/three.module.min.js" } }
+</script>
+</head>
+<body>
+<div id="view"></div>
+<div class="top" id="top">
+  <span class="title">GOLF<small>DRAFT</small></span>
+  <button id="menuBtn" title="Pick a course">COURSES</button>
+  <span id="holeChip"></span>
+  <button id="mapBtn" title="Map of the whole hole (M)">MAP</button>
+  <button id="flyBtn" title="Fly over the hole (F)">FLYOVER</button>
+  <button id="cardBtn" title="Scorecard (C)">SCORE<span class="lg">CARD</span></button>
+  <button id="tipsBtn" title="Golf words and rules">RULES<span class="lg"> &amp; WORDS</span></button>
+  <button id="restartBtn" title="Start this hole again">RESTART<span class="lg"> HOLE</span></button>
+</div>
+<div id="tip" hidden></div>
+<div id="shotMsg" hidden></div>
+<div id="msg" hidden></div>
+
+<div id="info">
+  <div id="iHole"></div>
+  <div class="lbl" id="iPinL">TO THE PIN</div><div class="val" id="iPin"></div>
+  <div class="lbl">LIE (where the ball sits)</div><div class="val" id="iLie"></div>
+  <div class="lbl">WIND (arrow: up = toward your aim)</div>
+  <div id="windRow"><svg id="windArrow" viewBox="-20 -20 40 40"><circle r="18" fill="rgba(255,255,255,.12)" stroke="#9fb8a8"/><path d="M0 -15 L8 -2 L3 -2 L3 14 L-3 14 L-3 -2 L-8 -2 Z" fill="#7dd3fc"/></svg><div class="val" id="iWind"></div></div>
+</div>
+
+<div id="center">
+  <div id="clubRow"><button id="clubMinus" title="Longer club (Q)">◀</button><div id="clubMid"><div id="clubName"></div><div id="clubInfo"></div></div><button id="clubPlus" title="Shorter club (E)">▶</button></div>
+  <canvas id="meterCv" width="420" height="56"></canvas>
+  <div id="puttBox">PUTT POWER (how far on a flat green)<input id="puttRange" type="range" min="20" max="1000" value="400"></div>
+</div>
+
+<canvas id="mapCv" width="180" height="250" title="Hole map: tap for a big map"></canvas>
+<div id="swingWrap"><button class="aimB" id="aimL">◀<br>AIM</button><button class="aimB" id="aimR">▶<br>AIM</button><button id="swingBtn">SWING</button></div>
+<div id="rotate">Turn your phone sideways (landscape) to play golf.</div>
+
+<div class="card" id="startCard"><div class="box">
+  <h2>⛳ Golf</h2>
+  <p class="draft">DRAFT for testing. The holes are made-up Manitoba parkland holes. A real course may come later.</p>
+  <h3>Pick a course</h3>
+  <div id="courseBtns"></div>
+  <h3>Flyover at the start of each hole</h3>
+  <div class="row"><button data-fly="on" class="on">On</button><button data-fly="off">Off</button></div>
+  <h3>How to play</h3>
+  <table>
+    <tr><td>Aim</td><td>Drag left or right on the course. On a phone you can also hold the <b>◀ AIM</b> / <b>AIM ▶</b> buttons. <span class="shortcut">Shortcut: <kbd>A</kbd> <kbd>D</kbd> or <kbd>←</kbd> <kbd>→</kbd> (hold Shift for fine aim)</span></td></tr>
+    <tr><td>Club</td><td>Press <b>◀</b> / <b>▶</b> beside the club name. A club is picked for you; change it if you like. <span class="shortcut">Shortcut: <kbd>Q</kbd> <kbd>E</kbd></span></td></tr>
+    <tr><td>Swing</td><td>Press <b>SWING</b> three times: <b>1</b> start, <b>2</b> set the power (100% = full swing), <b>3</b> when the marker comes back to the white line (accuracy). <span class="shortcut">Shortcut: <kbd>Space</kbd></span></td></tr>
+    <tr><td>Putt</td><td>On the green you get the putter. Set the power slider (the yellow ring shows how far the ball would roll on a flat green), aim, and press <b>PUTT</b>. The arrows on the green point downhill. <span class="shortcut">Shortcut: <kbd>W</kbd> <kbd>S</kbd> power, <kbd>Space</kbd> putt</span></td></tr>
+    <tr><td>Map</td><td>Press <b>MAP</b> (or the little map) to see the whole hole. Tap the big map to aim at that spot. <span class="shortcut">Shortcut: <kbd>M</kbd></span></td></tr>
+    <tr><td>Scorecard</td><td>Press <b>SCORECARD</b>. <span class="shortcut">Shortcut: <kbd>C</kbd></span></td></tr>
+  </table>
+  <h3>Clubs (typical distances in the air)</h3>
+  <table id="clubTable"></table>
+  <div class="row" style="margin-top:10px"><button class="go" id="goBtn">PLAY</button></div>
+</div></div>
+<div class="card" id="holeCard" hidden><div class="box" id="holeBox"></div></div>
+<div class="card" id="finalCard" hidden><div class="box" id="finalBox"></div></div>
+<div class="card" id="scoreCard" hidden><div class="box" id="scoreBox"></div></div>
+<div class="card" id="mapCard" hidden><div class="box"><div id="mapTitle"></div><canvas id="bigMap" width="600" height="400"></canvas><div class="row"><button class="go" id="mapClose">CLOSE MAP</button></div></div></div>
+
+<script>window.RR_BUILD = 'golf-20261203-1';</script>
+<script type="module" src="golf.js?v=1"></script>
+<script src="buildcheck.js?v=1"></script>
+<script src="/assets/tester.js?v=4"></script>
+<script src="/assets/newversion.js" defer></script>
+<script src="/assets/nav.js?v=2" defer></script>
+<script src="/assets/simshare.js?v=1" defer></script>
+</body>
+</html>
