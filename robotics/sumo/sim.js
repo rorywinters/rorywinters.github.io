@@ -24,7 +24,7 @@ function saveSet() { try { localStorage.setItem(SKEY, JSON.stringify(SET)); } ca
 
 // ---------- sizes ----------
 const R = 7.7, EDGE = 0.55, H_RING = 0.5;          // ring radius, white edge width, ring height
-const VMAX = 6.0, WMAX = 150 * DEG, ACC = 16, LATG = 26, WACC = 12;   // su7 (Rory: "wheels aren't very grippy"): more grip for both robots   // speed m/s, turn, drive force, side grip, turn response
+const VMAX = 6.0, WMAX = 330 * DEG, ACC = 16, LATG = 26, WACC = 12;   // su7 (Rory: "wheels aren't very grippy"): more grip for both robots   // speed m/s, turn, drive force, side grip, turn response
 const RLEN = 2.0, RWID = 1.8, CR = 0.9, COFF = 0.1;   // robot size; collision = two circles of radius CR at ±COFF
 const START = 2.0;   // su2: robots sit right behind their start line (lines are one robot length apart, like mini sumo)
 const LIFT = 0.35;                                   // grip left when another wedge is under you
@@ -180,7 +180,7 @@ function cpuThink(dt) {
   if (S.flank && dist < 2.3 && opFacesMe > 0.7 && speed < 1) G.aiStuck = Math.min(3, (G.aiStuck || 0) + dt); else G.aiStuck = Math.max(0, (G.aiStuck || 0) - dt);
   if (G.aiStuck > 1.0 - 0.5 * S.t) want = Math.atan2(dz, dx) + G.aiSide * 30 * DEG;
   const err = wrapA(want - me.h);
-  me.turn = clamp(err * 2.5, -1, 1) * S.turn;
+  me.turn = clamp(err * 4, -1, 1) * S.turn * 0.78;   // its normal turning stays under spin-attack speed
   // su4: line up first, then charge. Pointed well off: slow down and spin on the spot (no circling round each other).
   const ae = Math.abs(err), lim = (40 - 15 * S.t) * DEG;
   me.th = ae < lim ? 1 : ae < 70 * DEG ? 0.35 : dist < 2.4 && ae < 90 * DEG ? 0.6 : 0.05;
@@ -266,7 +266,8 @@ const I = { a: 0, b: 0 }; let OVR = null;
 function readInputs(dt) {
   const k = (c) => keys.has(c);
   const kg = ((k('KeyW') || k('ArrowUp')) ? 1 : 0) - ((k('KeyS') || k('ArrowDown')) ? 1 : 0);
-  const kt = ((k('KeyD') || k('ArrowRight')) ? 1 : 0) - ((k('KeyA') || k('ArrowLeft')) ? 1 : 0);
+  // su8: A / D turn at a normal speed; hold Shift for the full fast spin
+  const kt = (((k('KeyD') || k('ArrowRight')) ? 1 : 0) - ((k('KeyA') || k('ArrowLeft')) ? 1 : 0)) * (k('ShiftLeft') || k('ShiftRight') ? 1 : 0.75);
   let a, b, kb = !!(kg || kt);
   if (isTank()) { a = clamp(kg + kt, -1, 1); b = clamp(kg - kt, -1, 1); }   // keys still mean go / spin in tank mode
   else { a = kg; b = kt; }
@@ -294,8 +295,10 @@ function drive(b, dt) {
   const Fl = clamp(-vl * 10, -LATG * g, LATG * g);   // (side grip uses the same tyres)
   b.vx += (Ff * c - Fl * s) * dt; b.vz += (Ff * s + Fl * c) * dt;
   // turning (spins on the spot, like the Unreal robot); a lifted robot can hardly turn
-  const wWant = b.turn * WMAX * Math.min(1, 0.5 + 0.5 * p);
-  b.w += clamp(wWant - b.w, -WACC * g * dt * 3, WACC * g * dt * 3);
+  // su8 (Rory: "robots can spin really fast"): full stick spins about 330 degrees a second; a curve keeps small stick moves gentle
+  const tc = Math.sign(b.turn) * (0.35 * Math.abs(b.turn) + 0.65 * Math.abs(b.turn) ** 3);
+  const wWant = tc * WMAX * Math.min(1, 0.5 + 0.5 * p);
+  b.w += clamp(wWant - b.w, -WACC * g * dt * 4, WACC * g * dt * 4);
   b.h = wrapA(b.h + b.w * dt);
   b.x += b.vx * dt; b.z += b.vz * dt;
   b.wl += (vf + b.w * 0.8) * dt / 0.36; b.wr += (vf - b.w * 0.8) * dt / 0.36;
@@ -304,41 +307,79 @@ function drive(b, dt) {
   const whWant = b.lift > 0.3 ? 0 : Math.max(0, b.th - 0.82) / 0.18 * Math.max(0, 1 - vf / (VMAX * 0.7)) * 0.16;
   b.wh = (b.wh || 0) + clamp(whWant - (b.wh || 0), -dt * 1.2, dt * 0.9);
 }
+// su8 (Rory, Dec 3 2026): "the robots kind of go into each other ... make them act more solid" and "once you get under the
+// robot you should be able to maintain that". Robots are now solid rectangles (their real 2.0 m x 1.8 m footprint), pushed
+// fully apart every step, and a wedge that gets under stays under while its nose stays on the other robot.
+function corners(b) {
+  const c = Math.cos(b.h), s = Math.sin(b.h), hl = RLEN / 2, hw = RWID / 2;
+  return [[hl, hw], [hl, -hw], [-hl, -hw], [-hl, hw]].map(([f, l]) => [b.x + c * f - s * l, b.z + s * f + c * l]);
+}
+function sat(A, B) {   // separating-axis test for two rectangles: returns { n (unit, A -> B), pen } or null
+  const ca = corners(A), cb = corners(B);
+  const axes = [[Math.cos(A.h), Math.sin(A.h)], [-Math.sin(A.h), Math.cos(A.h)], [Math.cos(B.h), Math.sin(B.h)], [-Math.sin(B.h), Math.cos(B.h)]];
+  let best = null;
+  for (const ax of axes) {
+    let a0 = 1e9, a1 = -1e9, b0 = 1e9, b1 = -1e9;
+    for (const p of ca) { const d = p[0] * ax[0] + p[1] * ax[1]; a0 = Math.min(a0, d); a1 = Math.max(a1, d); }
+    for (const p of cb) { const d = p[0] * ax[0] + p[1] * ax[1]; b0 = Math.min(b0, d); b1 = Math.max(b1, d); }
+    const o = Math.min(a1, b1) - Math.max(a0, b0); if (o <= 0) return null;
+    if (!best || o < best.pen) { let n = ax; if ((B.x - A.x) * n[0] + (B.z - A.z) * n[1] < 0) n = [-n[0], -n[1]]; best = { n, pen: o }; }
+  }
+  return best;
+}
+const SPIN_FLIP = 3.6;   // rad/s (about 200 degrees a second): a spinning wedge this fast that catches the other robot flips it up
 function collide(dt) {
   YOU.grip = 1; CPU.grip = 1;
   if (YOU.out || CPU.out) return;
-  const A = YOU, B = CPU; let hit = false, nx = 0, nz = 0;
-  for (const p of circles(A)) for (const q of circles(B)) {
-    const dx = q[0] - p[0], dz = q[1] - p[1], d = Math.hypot(dx, dz);
-    if (d < CR * 2 && d > 1e-4) {
-      hit = true; const n = [dx / d, dz / d], pen = CR * 2 - d; nx += n[0]; nz += n[1];
-      A.x -= n[0] * pen / 2; A.z -= n[1] * pen / 2; B.x += n[0] * pen / 2; B.z += n[1] * pen / 2;
-      const vr = (B.vx - A.vx) * n[0] + (B.vz - A.vz) * n[1];
-      if (vr < 0) { const j = -1.1 * vr / 2; A.vx -= j * n[0]; A.vz -= j * n[1]; B.vx += j * n[0]; B.vz += j * n[1]; if (-vr > 2.5) bump(-vr); }
-    }
+  const A = YOU, B = CPU; let hit = null;
+  for (let it = 0; it < 4; it++) {                                        // push apart completely (a few passes)
+    const c = sat(A, B); if (!c) break; hit = c;
+    const n = c.n, pen = c.pen + 0.002;
+    A.x -= n[0] * pen / 2; A.z -= n[1] * pen / 2; B.x += n[0] * pen / 2; B.z += n[1] * pen / 2;
   }
-  if (!hit) { A.lift = Math.max(0, A.lift - dt * 3); B.lift = Math.max(0, B.lift - dt * 3); return; }
-  const nl = Math.hypot(nx, nz); nx /= nl; nz /= nl;                     // from you toward the computer
+  const now = performance.now();
+  if (!hit) {
+    // apart: the lift lingers a moment (small bumps don't drop a robot off your wedge), then settles
+    for (const b of [A, B]) if (now - (b.liftT || 0) > 350) b.lift = Math.max(0, b.lift - dt * 2.5);
+    A.grip = 1 - (1 - LIFT) * A.lift; B.grip = 1 - (1 - LIFT) * B.lift; return;
+  }
+  const nx = hit.n[0], nz = hit.n[1];                                     // from you toward the computer
+  const vr = (B.vx - A.vx) * nx + (B.vz - A.vz) * nz;
+  if (vr < 0) { const j = -1.05 * vr / 2; A.vx -= j * nx; A.vz -= j * nz; B.vx += j * nx; B.vz += j * nz; if (-vr > 2.5) bump(-vr); }
   const aFront = Math.cos(A.h) * nx + Math.sin(A.h) * nz;                // 1 = your wedge points right at it
   const bFront = -(Math.cos(B.h) * nx + Math.sin(B.h) * nz);
-  const C40 = Math.cos(40 * DEG);
+  const C40 = Math.cos(40 * DEG), C65 = Math.cos(65 * DEG);
+  const up = (r, k, max = 1) => { r.lift = Math.min(max, r.lift + dt * k); r.liftT = now; r.liftBy = r === A ? B : A; };
+  const hold = (r) => { r.liftT = now; };                                // stays up: no settling while the wedge is still on it
+  // SPIN (su8): a robot spinning fast whose wedge catches the other one flicks it up
+  if (Math.abs(A.w) > SPIN_FLIP && B.lift < 0.5 && aFront > 0) { up(B, 40, 0.9); spinHit(B, A); }
+  else if (Math.abs(B.w) > SPIN_FLIP && A.lift < 0.5 && bFront > 0) { up(A, 40, 0.9); spinHit(A, B); }
+  // already under: keep it while the lifter's nose stays on it (within 65 degrees)
+  if (B.lift > 0.2 && B.liftBy === A && aFront > C65) hold(B);
+  else if (A.lift > 0.2 && A.liftBy === B && bFront > C65) hold(A);
   // the wedge rule: a front that meets a side or back gets under it
-  if (aFront > C40 && bFront <= C40) B.lift = Math.min(1, B.lift + dt * 6);
-  else if (bFront > C40 && aFront <= C40) A.lift = Math.min(1, A.lift + dt * 6);
+  if (aFront > C40 && bFront <= C40 && A.lift < 0.3) up(B, 6);
+  else if (bFront > C40 && aFront <= C40 && B.lift < 0.3) up(A, 6);
   else if (aFront > C40 && bFront > C40) {
-    // su6 (Rory, Dec 3 2026): nose to nose, the robot that comes in harder rides UP onto the other one's wedge (its front
-    // lifts, its wheels lose grip) and the one that turned to face it and waited gets underneath. Once it's up, it stays up.
-    const sa = A.vx * nx + A.vz * nz, sb = -(B.vx * nx + B.vz * nz);   // how fast each one is driving into the other
-    // su7: it only happens to a robot charging into one that is waiting (stopped or barely moving), or one with its nose up
-    // (catwalk). Two robots both charging: neither is the "waiting" one, so nobody rides up from speed alone.
-    if (B.lift < 0.3 && ((sa > 1.8 && sb < 0.7) || A.wh > 0.06)) A.lift = Math.min(0.85, A.lift + dt * 4 * Math.max(1, sa - sb));
-    else if (A.lift < 0.3 && ((sb > 1.8 && sa < 0.7) || B.wh > 0.06)) B.lift = Math.min(0.85, B.lift + dt * 4 * Math.max(1, sb - sa));
-    else if (A.lift < 0.05 && B.lift < 0.05) {                               // same speed: the one pointed more squarely gets a little under
+    // su6/su7: nose to nose, a robot charging into one that is waiting (or with its nose up, catwalk) rides up onto its wedge
+    const sa = A.vx * nx + A.vz * nz + Math.max(0, -vr) * 0, sb = -(B.vx * nx + B.vz * nz);
+    if (B.lift < 0.3 && ((sa > 1.8 && sb < 0.7) || A.wh > 0.06)) up(A, 4 * Math.max(1, sa - sb), 0.85);
+    else if (A.lift < 0.3 && ((sb > 1.8 && sa < 0.7) || B.wh > 0.06)) up(B, 4 * Math.max(1, sb - sa), 0.85);
+    else if (A.lift < 0.05 && B.lift < 0.05) {
       const ea = aFront * (YOU.th > 0.3 ? 1 : 0.8), eb = bFront * (CPU.th > 0.3 ? 1 : 0.8);
-      if (ea > eb + 0.08) B.lift = Math.min(0.2, B.lift + dt * 2); else if (eb > ea + 0.08) A.lift = Math.min(0.2, A.lift + dt * 2);
+      if (ea > eb + 0.08) up(B, 2, 0.2); else if (eb > ea + 0.08) up(A, 2, 0.2);
     }
-  } else { A.lift = Math.max(0, A.lift - dt * 3); B.lift = Math.max(0, B.lift - dt * 3); }
+  }
+  for (const b of [A, B]) if (now - (b.liftT || 0) > 350) b.lift = Math.max(0, b.lift - dt * 2.5);
   A.grip = 1 - (1 - LIFT) * A.lift; B.grip = 1 - (1 - LIFT) * B.lift;
+}
+let lastSpinHit = 0;
+function spinHit(victim, spinner) {   // the flicked robot gets knocked sideways a little too
+  const n = performance.now(); if (n - lastSpinHit < 400) return; lastSpinHit = n;
+  const dx = victim.x - spinner.x, dz = victim.z - spinner.z, d = Math.hypot(dx, dz) || 1, sgn = Math.sign(spinner.w);
+  const tx = -dz / d * sgn, tz = dx / d * sgn;                            // the way the spinning wedge is sweeping
+  victim.vx += (dx / d * 1.2 + tx * 1.8); victim.vz += (dz / d * 1.2 + tz * 1.8);
+  beep(180, 0, 0.12, 0.08, 'square'); hap('bump');
 }
 function checkOut() {
   for (const b of BOTS) {
@@ -528,6 +569,7 @@ const SUMO = window.SUMO = {
   skipCount: () => { G.cd = 0.61; },
   place: (o) => { for (const k of ['you', 'cpu']) if (o[k]) Object.assign(k === 'you' ? YOU : CPU, o[k]); },
   skill: (lv) => cpuSkill(lv),
+  gap: () => { const c = sat(YOU, CPU); return c ? -c.pen : 1; },
   raw: () => ({ CPU: Object.assign({}, CPU, { mesh: 0 }), G: Object.assign({}, G) }),
   render: () => { poseBots(); updateCamera(1); renderer.render(scene, camera); },
   state: () => ({ level: G.level, state: G.state, you: G.you, cpu: G.cpu, roundT: G.roundT,
