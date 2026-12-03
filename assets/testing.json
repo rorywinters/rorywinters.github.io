@@ -1,5 +1,12 @@
 [
   {
+    "id": "farm-loader-bl1-dec3",
+    "date": "Dec 3",
+    "title": "New: Bale Ready farm loader (bale grapple) simulator (draft, waiting for approval)",
+    "url": "/driving/farm-loader/",
+    "note": "Build 20261203-bl1. A made-up utility tractor with a front-end loader and a bale grapple (tines + top clamp) on a Manitoba yard and hay field: stack area, hay wagon, cattle pen with a feeder ring, power line, a hill and a ditch. Loader JOYSTICK on screen (forward lower, back raise, left curl, right dump, CLAMP button). Shuttle F/R, seatbelt, park brake, cab or chase view, VOCAB labels. Safety mistakes cost a point (no belt, bale carried high, turning fast loaded, lifting unclamped, loader up near the power line, person near the loader, across a slope, parking with the loader up); it can roll over, with a why card. Lessons: 0 controls tour + quiz, 1 driving, 2 joystick targets, 3 spear and clamp, 4 carry low to a spot, 5 stack two high, 6 load the hay wagon, 7 feed the cattle, 8 timed job with a farm hand walking, free drive. Keys: B belt, Space park, R shuttle, W/S, A/D, I/K raise/lower, J/L curl/dump, C clamp. Phone: steer pad, throttle slider, drag the joystick. Controller: left stick steer, RT/LT, right stick = loader, A clamp, B shuttle, X belt. Card on the Driving page shows on tester devices only."
+  },
+  {
     "id": "sky-f8-vocab-dec3",
     "date": "Dec 3",
     "title": "Sky Ready f8: VOCAB button and 10-question gauge test",

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- BALE READY - FARM LOADER (BALE GRAPPLE) SIMULATOR - bl1 (build 20261203-bl1)
+     Rory (Nov 30 2026): "Make a loader tractor with the grapple fork for picking up bales on the farm."
+     A utility tractor (made-up design, no brand) with a front-end loader and a bale grapple (tines + top clamp),
+     a loader JOYSTICK shown on screen, a Manitoba farm yard and hay field (stack area, hay wagon, cattle pen with a
+     feeder ring, a hill, a ditch, a power line). Safety mistakes cost a point; it can roll over. 9 lessons + free drive.
+     Keyboard, phone (steering pad, throttle slider, on-screen joystick) and a USB / Bluetooth game controller.
+     Built the same way as the other Driving sims (three.js from /assets/three). Test hook: window.LOADER -->
+<link rel="icon" href="/favicon.ico?v=3d" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png?v=3d">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png?v=3d">
+<link rel="manifest" href="/site.webmanifest">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Bale Ready: Farm Loader Simulator (draft)</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #1a1c20; color: #eee;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; user-select: none; -webkit-user-select: none; }
+  #view { position: fixed; inset: 0; }
+  #view canvas { display: block; width: 100%; height: 100%; }
+  button { font: inherit; font-weight: 700; border: 0; border-radius: 8px; color: #fff; background: #4b4f55; padding: 8px 10px; cursor: pointer; touch-action: manipulation; }
+  button.on { background: #2c6cb5; }
+  kbd { font: 700 10px system-ui, sans-serif; background: rgba(255,255,255,.18); border-radius: 3px; padding: 0 4px; margin-left: 3px; }
+  body.touch kbd, body.touch .keys { display: none !important; }
+  [hidden] { display: none !important; }
+
+  .top { position: fixed; top: 6px; left: 8px; right: 200px; display: flex; gap: 5px; align-items: center; flex-wrap: nowrap; white-space: nowrap; z-index: 5; pointer-events: none; overflow: hidden; }
+  .top > * { pointer-events: auto; }
+  .top .siteNav a { background: rgba(40,44,50,.85); color: #dce8f6; border-color: #4a5563; min-height: 30px; padding: 5px 8px; font-size: 13px; }
+  .top .title { font-weight: 900; letter-spacing: 1px; color: #ffd84a; text-shadow: 0 1px 3px #000; }
+  .top .title small { color: #9fe8ff; font-size: 11px; margin-left: 4px; }
+  .top button { font-size: 13px; padding: 6px 8px; background: rgba(40,44,50,.88); }
+  .top button.on { background: #15803d; }
+  #homeBtn { display: inline-block; text-decoration: none; color: #fff; font-weight: 800; font-size: 13px; padding: 6px 9px; border-radius: 8px; background: #1d4ed8; }
+  @media (max-width: 1250px) { .top .title { display: none; } }
+  @media (max-width: 1000px) { .top { right: 110px; } #mistBtn { display: none; } #ptsChip { cursor: pointer; font-size: 12px; padding: 5px 7px; } .top kbd, .top .lbl2 { display: none; } .top button, #homeBtn { padding: 5px 6px; font-size: 12px; } .top .siteNav a { font-size: 11px; padding: 4px 6px; } }
+  #score { position: fixed; top: 6px; right: 8px; z-index: 5; display: flex; gap: 6px; align-items: center; }
+  #ptsChip, #timer { font-weight: 800; font-size: 14px; background: rgba(20,22,26,.85); padding: 6px 10px; border-radius: 8px; }
+  #ptsChip.neg { color: #ff6b5e; } #timer { color: #ffd84a; }
+  #mistBtn { font-size: 13px; padding: 6px 9px; background: rgba(110,40,30,.9); }
+  body.testMode #ptsChip, body.testMode #mistBtn { display: none; }
+
+  #goal { position: fixed; top: 44px; left: 50%; transform: translateX(-50%); z-index: 4; width: min(560px, calc(100% - 300px)); min-width: 290px;
+    background: rgba(14,24,40,.86); border: 2px solid #2a4f80; border-radius: 10px; padding: 6px 10px; pointer-events: none; }
+  #goalStep { font-size: 11px; font-weight: 800; letter-spacing: 1px; color: #4dff66; }
+  #goalText { font-size: 15px; font-weight: 800; line-height: 1.25; }
+  #goalHint { font-size: 12px; color: #c4d3e6; line-height: 1.3; margin-top: 2px; }
+  #msg { position: fixed; top: 34%; left: 50%; transform: translateX(-50%); background: rgba(20,60,110,.92); padding: 8px 16px; border-radius: 10px; font-weight: 800;
+    z-index: 6; text-align: center; max-width: min(560px, 92vw); pointer-events: none; font-size: 16px; }
+  #minus { position: fixed; left: 50%; top: 46%; transform: translateX(-50%); z-index: 6; color: #ff5a5a; font-size: 34px; font-weight: 900; text-shadow: 0 2px 6px #000; pointer-events: none; }
+  #tipBox { position: fixed; right: 12px; top: 84px; z-index: 6; width: min(320px, 36vw); background: rgba(60,30,20,.94); border: 2px solid #e3a33a; color: #ffe2b0;
+    border-radius: 10px; padding: 7px 10px; font-size: 13px; line-height: 1.35; pointer-events: none; }
+  #tipBox b { display: block; color: #ffb36b; }
+
+  /* dash: speed, shuttle, belt, park brake, loader height / angle, clamp, stability */
+  #dash { position: fixed; left: 10px; bottom: 10px; z-index: 4; background: rgba(16,20,26,.86); border: 2px solid #3a4b63; border-radius: 10px; padding: 6px 9px;
+    font: 800 13px/1.45 system-ui, sans-serif; min-width: 190px; pointer-events: none; }
+  #dash .big { font-size: 22px; } #dash .row { display: flex; justify-content: space-between; gap: 10px; }
+  #dash .ok { color: #4dff66; } #dash .warn { color: #ffb020; } #dash .bad { color: #ff5a4a; } #dash .dim { color: #8a97a8; }
+  #dash .tgt { color: #ffd84a; font-size: 11px; }
+  #stab { height: 8px; border-radius: 4px; background: #2b3440; overflow: hidden; margin-top: 3px; } #stabFill { height: 100%; width: 0; background: #4dff66; }
+  #warnBox { position: fixed; left: 50%; top: 58%; transform: translateX(-50%); z-index: 6; background: rgba(150,20,20,.92); border: 2px solid #fff; border-radius: 10px; padding: 6px 14px; font-weight: 900; pointer-events: none; animation: wb .5s steps(1) infinite; }
+  @keyframes wb { 50% { background: rgba(240,140,0,.92); } }
+
+  /* the loader JOYSTICK: moves live; on phones you drag it */
+  #joyWrap { position: fixed; right: 12px; bottom: 10px; z-index: 4; width: 170px; text-align: center; }
+  #joy { position: relative; width: 150px; height: 150px; margin: 0 auto; border-radius: 50%; background: rgba(30,34,40,.75); border: 2px solid rgba(255,255,255,.35); touch-action: none; }
+  #joy .ax { position: absolute; font: 900 10px/1 system-ui, sans-serif; color: #dfe9f5; text-shadow: 0 1px 2px #000; pointer-events: none; }
+  #joyKnob { position: absolute; left: 50%; top: 50%; width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffe27a, #b8860b); border: 2px solid #222; pointer-events: none; }
+  #joyKnob::after { content: 'C'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 900 12px system-ui; color: #222; }
+  #joyName { font: 900 11px system-ui; letter-spacing: 1px; color: #ffd84a; text-shadow: 0 1px 2px #000; margin-bottom: 3px; }
+  #joyBtns { display: flex; gap: 5px; justify-content: center; margin-top: 5px; }
+  #joyBtns button { font-size: 12px; padding: 6px 8px; background: rgba(40,44,50,.92); }
+  #clampBtn.on { background: #b45309; }
+  /* touch: steering pad on the left, shuttle / belt / park buttons */
+  #tcl { display: none; }
+  body.touch #tcl { display: block; }
+  #steerPad { position: fixed; left: 10px; bottom: 10px; width: 210px; height: 92px; z-index: 5; border-radius: 46px; background: rgba(30,34,40,.6); border: 2px solid rgba(255,255,255,.3); touch-action: none; }
+  #steerPad .lbl { position: absolute; left: 0; right: 0; top: 3px; text-align: center; font: 900 11px system-ui; color: #cfe; pointer-events: none; }
+  #steerKnob { position: absolute; left: 50%; top: 60%; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%; background: radial-gradient(#9aa4b2, #3a414b); border: 2px solid #ddd; pointer-events: none; }
+  #tBtns { position: fixed; left: 10px; bottom: 110px; z-index: 5; display: flex; gap: 5px; }
+  #tBtns button { font-size: 12px; padding: 7px 9px; background: rgba(40,44,50,.9); }
+  body.touch #dash { left: auto; right: 190px; bottom: 10px; font-size: 11px; min-width: 150px; padding: 4px 7px; } body.touch #dash .big { font-size: 16px; }
+  body.touch #joyWrap { right: 84px; } body.touch.pdL #joyWrap { right: 10px; }
+  body.touch #pdTurnBtn, body.touch #pdZero { left: 230px !important; }
+  @media (max-height: 520px) {
+    #joy { width: 118px; height: 118px; } #joyKnob { width: 44px; height: 44px; margin: -22px 0 0 -22px; } #joyWrap { width: 132px; }
+    #goal { top: 40px; padding: 4px 8px; width: min(440px, calc(100% - 300px)); min-width: 240px; } #goalText { font-size: 13px; } #goalHint { font-size: 11px; }
+    #tipBox { top: 76px; font-size: 12px; } #dash { font-size: 11px; } #dash .big { font-size: 16px; }
+    #steerPad { width: 180px; height: 76px; } #steerKnob { width: 46px; height: 46px; margin: -23px 0 0 -23px; } #tBtns { bottom: 92px; }
+    body.touch #dash { right: 150px; } body.touch #joyWrap { right: 72px; } body.touch #joyBtns button { padding: 5px 6px; font-size: 11px; }
+  }
+  @media (max-width: 900px) { body.touch #dash { display: none; } #miniDash { display: block !important; } }
+  #miniDash { display: none; position: fixed; left: 50%; transform: translateX(-50%); bottom: 8px; max-width: calc(100% - 440px); text-align: center; z-index: 4; font: 800 12px/1.3 system-ui; background: rgba(16,20,26,.8); border-radius: 8px; padding: 3px 7px; pointer-events: none; }
+
+  #setPanel { position: fixed; top: 44px; left: 8px; z-index: 25; width: min(470px, calc(100vw - 16px)); max-height: calc(100vh - 52px); max-height: calc(100dvh - 52px);
+    overflow-y: auto; background: rgba(24,27,32,.98); border: 2px solid #3a4b63; border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; gap: 7px; font-size: 13px; }
+  #setPanel .row { display: flex; flex-wrap: wrap; gap: 6px; }
+  #setPanel button { font-size: 13px; padding: 7px 10px; background: #3a3f46; }
+  #setPanel button.on { background: #15803d; }
+  #setPanel .help { font-size: 12px; line-height: 1.5; color: #cfd8e3; border-top: 1px solid #3a4b63; padding-top: 6px; }
+  #setPanel .help b { color: #fff; } #setPanel a { color: #9cc9ff; }
+  #setPanel h4 { margin: 4px 0 0; font-size: 13px; color: #ffd84a; }
+  #padTest { font-size: 11px; line-height: 1.45; color: #cfd8e3; background: #1d2530; border-radius: 8px; padding: 6px 8px; }
+
+  .over { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 30; padding: 10px; background: rgba(0,0,0,.45); }
+  .card { background: #2b2e33; border-radius: 12px; padding: 14px 18px; width: min(580px, 100%); max-height: calc(100vh - 20px); max-height: calc(100dvh - 20px); overflow-y: auto; box-shadow: 0 4px 24px rgba(0,0,0,.6); }
+  .card h2 { margin: 2px 0 8px; font-size: 22px; color: #ffd84a; }
+  .card p { line-height: 1.4; margin: 6px 0; }
+  .card .btns { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 10px; }
+  .card .btns button { font-size: 16px; padding: 9px 18px; background: #1a9a3a; }
+  .card .btns button.alt { background: #3a3f46; }
+  #menu .item { display: block; width: 100%; text-align: left; margin: 5px 0; font-size: 15px; padding: 8px 12px; background: #353a42; }
+  #menu .item span { display: block; font-weight: 400; font-size: 12px; color: #ccc; }
+  #menu .item.done b::after { content: '  ✔'; color: #4dff66; }
+  #menu .item:hover, #menu .item:focus { background: #3e5878; }
+  .mlist { list-style: none; margin: 8px 0; padding: 0; text-align: left; max-height: 40vh; overflow-y: auto; font-size: 13px; }
+  .mlist li { padding: 5px 0; border-top: 1px solid #444; } .mlist li:first-child { border-top: 0; }
+  .mlist .mt { color: #9fb8d8; margin-right: 6px; } .mlist .mw { display: block; color: #cfd8e3; font-size: 12px; }
+  .mlist li.none { color: #9fe0a8; }
+  #done .card { border: 3px solid #4dff66; } #rollCard .card { border: 3px solid #ff5a4a; }
+  #doneVerdict { font-size: 22px; font-weight: 900; } #doneVerdict.pass { color: #4dff66; } #doneVerdict.fail { color: #ff4a3d; }
+  #quizOpts button { display: block; width: 100%; margin: 6px 0; text-align: left; background: #353a42; font-size: 15px; }
+  #quizOpts button.bad { background: #7f1d1d; } #quizOpts button.good { background: #15803d; }
+
+  #vocabLayer { position: fixed; inset: 0; z-index: 7; pointer-events: none; }
+  .vl { position: absolute; transform: translate(-50%, -100%); background: rgba(255,214,0,.96); color: #111; font-weight: 900; font-size: 12px; padding: 2px 6px; border-radius: 5px;
+    white-space: nowrap; box-shadow: 0 1px 4px rgba(0,0,0,.6); pointer-events: auto; cursor: pointer; }
+  .vl::after { content: ''; position: absolute; left: 50%; bottom: -6px; margin-left: -1px; width: 2px; height: 6px; background: #ffd600; }
+  #gloss { position: fixed; left: 50%; transform: translateX(-50%); top: 44px; width: min(520px, calc(100% - 360px)); min-width: 260px; z-index: 8; background: rgba(20,22,26,.93); border: 2px solid #ffd600;
+    border-radius: 10px; padding: 6px 9px; font-size: 13px; line-height: 1.35; }
+  #gloss b { color: #ffd600; }
+  body.vocabOn #goal, body.vocabOn #tipBox, body.vocabOn #dash, body.vocabOn #miniDash { visibility: hidden; }
+  @media (max-height: 520px) { .vl { font-size: 10px; padding: 1px 4px; } .card { padding: 10px 14px; } #gloss { top: 40px; font-size: 11px; } }
+  #rotate { display: none; }
+  @media (orientation: portrait) and (max-width: 700px) and (pointer: coarse) {
+    #rotate { display: flex; position: fixed; inset: 0; z-index: 60; align-items: center; justify-content: center; padding: 24px; background: #111827; text-align: center; }
+    #rotate h2 { color: #ffd84a; }
+  }
+  body #rrNewBuild { top: 46px; bottom: auto; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "../../assets/three/three.module.min.js" } }
+</script>
+</head>
+<body>
+<div id="view"></div>
+<div id="vocabLayer" hidden></div>
+
+<div id="top" class="top">
+  <span class="title">BALE READY <small>DRAFT</small></span>
+  <button id="lessonBtn" title="Pick a lesson">LESSON</button>
+  <button id="viewBtn" title="Camera: cab or chase (V)">VIEW: CAB<kbd>V</kbd></button>
+  <button id="vocabBtn" title="Show or hide the names of the tractor and loader parts (G)">VOCAB<kbd>G</kbd></button>
+  <button id="keysBtn" title="Show or hide the key guide">KEYS</button>
+  <button id="resetBtn" title="Put the tractor back on its wheels (Backspace)">&#8634;<span class="lbl2"> RESET</span><kbd>&#9003;</kbd></button>
+  <button id="setBtn" title="Settings, keys, help and safety sources (Esc)">&#9881;<span class="lbl2"> SETTINGS</span></button>
+</div>
+<div id="score"><span id="timer" hidden>4:00</span><span id="ptsChip">Points: 0</span><button id="mistBtn">MISTAKES (0)</button></div>
+
+<div id="goal"><div id="goalStep">LESSON</div><div id="goalText">Pick a lesson</div><div id="goalHint"></div></div>
+<div id="msg" hidden></div>
+<div id="minus" hidden>&minus;1</div>
+<div id="tipBox" hidden></div>
+<div id="warnBox" hidden>TIPPY! SLOW DOWN, LOAD LOW</div>
+<div id="gloss" hidden>Tap a yellow label to read what the part does.</div>
+<div id="miniDash"></div>
+
+<div id="dash">
+  <div class="row"><span><span class="big" id="dSpd">0</span> km/h</span><span class="big" id="dShut">N</span></div>
+  <div class="row"><span id="dBelt" class="bad">BELT OFF</span><span id="dPark" class="warn">PARK BRAKE</span></div>
+  <div class="row"><span>Tines</span><span id="dH">0.0 m</span></div>
+  <div class="row"><span>Angle</span><span id="dA">0°</span></div>
+  <div class="row"><span>Clamp</span><span id="dC" class="dim">OPEN</span></div>
+  <div class="tgt" id="dTgt"></div>
+  <div class="row" style="font-size:11px"><span>Stability</span><span id="dStab" class="ok">OK</span></div><div id="stab"><div id="stabFill"></div></div>
+</div>
+
+<div id="joyWrap">
+  <div id="joyName">LOADER JOYSTICK</div>
+  <div id="joy" title="Loader joystick. Forward = LOWER, back = RAISE, left = CURL back, right = DUMP">
+    <span class="ax" style="top:6px;left:0;right:0">&#9650; LOWER</span><span class="ax" style="bottom:6px;left:0;right:0">&#9660; RAISE</span>
+    <span class="ax" style="left:5px;top:46%">&#9664;<br>CURL</span><span class="ax" style="right:5px;top:46%">&#9654;<br>DUMP</span>
+    <div id="joyKnob"></div>
+  </div>
+  <div id="joyBtns"><button id="clampBtn" title="Open / close the top clamp (C)">CLAMP<kbd>C</kbd></button></div>
+</div>
+
+<div id="tcl">
+  <div id="tBtns"><button id="tShut">SHUTTLE F/R</button><button id="tBelt">BELT</button><button id="tPark">PARK</button></div>
+  <div id="steerPad"><span class="lbl">STEER: slide left / right</span><div id="steerKnob"></div></div>
+</div>
+
+<div id="setPanel" hidden>
+  <div class="row">
+    <button id="modeBtn" title="PRACTICE: a -1 and a tip show for each mistake. TEST: nothing shows until the finish card.">MODE: PRACTICE</button>
+    <button id="soundBtn">SOUND: ON</button>
+    <button id="pauseBtn">PAUSE<kbd>P</kbd></button>
+    <button id="touchBtn" title="Show the on-screen controls (for phones and tablets)">SCREEN CONTROLS: AUTO</button>
+  </div>
+  <h4>Phone</h4>
+  <div id="pdBox"></div>
+  <h4>Game controller (USB or Bluetooth)</h4>
+  <div id="padTest">No controller found. Plug one in (or turn on Bluetooth) and press any button.</div>
+  <div class="help" style="border-top:0;padding-top:0">Left stick = steer · RT = throttle · LT = brake · RIGHT STICK = loader joystick (up = lower, down = raise, left = curl, right = dump) · A = clamp · B = shuttle F / R · X = seatbelt · Y = view · LB / RB = look left / right · D-pad down = park brake · D-pad up = horn · Back = vocab · Start = pause (and START / answer 1 on the cards)</div>
+  <div class="help keys"><b>Keys:</b> W throttle · S brake · A D steer · R shuttle forward / reverse · Space park brake · B seatbelt · I raise the loader · K lower · J curl back · L dump · C clamp · H horn · &larr; &rarr; look left / right · V view · G vocab · Backspace reset · P pause · M mistakes · Esc settings</div>
+  <div class="help"><b>The loader joystick</b> (right hand in a real tractor): push it FORWARD to lower the loader, pull it BACK to raise it, LEFT to curl the attachment back, RIGHT to dump it forward. The button on top opens and closes the grapple's top clamp.</div>
+  <div class="help"><b>Safety rules in this simulator</b> (simplified from Canadian farm safety guidance, not a full course): wear the seatbelt (the ROPS only protects you if you stay in the seat) · carry bales LOW (about knee height) and go slow · never turn fast with a load · clamp the bale before you lift it · keep the loader down near power lines · stop when a person is near the loader · don't drive across a steep slope with a load up · lower the loader to the ground before you park.</div>
+  <div class="help">Sources: <a href="https://casa-acsa.ca/" target="_blank" rel="noopener">Canadian Agricultural Safety Association (CASA)</a> · <a href="https://www.manitobacooperator.ca/?p=55876" target="_blank" rel="noopener">Manitoba Co-operator: safe large bale handling</a> · <a href="https://wsps.ca/resource-hub/i/1317292/1" target="_blank" rel="noopener">WSPS (Ontario): large bale equipment safety</a> · <a href="https://ohioline.osu.edu/factsheet/aex-59127" target="_blank" rel="noopener">Ohio State: round bale handling</a></div>
+  <div class="help">The tractor and loader are a made-up design, not any real brand. Weights and speeds are rough. This is a simplified simulator for learning the controls and the safety habits.</div>
+  <div class="row"><a href="/" style="padding:6px 12px;border-radius:8px;background:#2c3440;color:#fff;text-decoration:none;font-weight:700">&#8962; Home</a><a href="../" style="padding:6px 12px;border-radius:8px;background:#2c3440;color:#fff;text-decoration:none;font-weight:700">&larr; Operating Vehicles</a></div>
+  <div style="font-size:11px;color:#8a97a8">Build <span id="buildShow"></span></div>
+</div>
+
+<div class="over" id="menu" hidden><div class="card">
+  <h2>Bale Ready: farm loader lessons</h2>
+  <p style="font-size:13px;margin-top:0">A tractor with a front-end loader and a bale grapple. Easy to hard: start with Lesson 0. Each mistake costs 1 point and you keep going.</p>
+  <div id="menuList"></div>
+  <div class="btns"><button id="menuClose" class="alt">CLOSE</button></div>
+</div></div>
+<div class="over" id="start" hidden><div class="card">
+  <h2 id="startTitle"></h2><p id="startText"></p>
+  <p id="startGoals" style="font-size:13px;color:#cfd8e3"></p>
+  <p style="font-size:12px;color:#9fb8d8" class="keys">Keys: B seatbelt · R shuttle · W go · S brake · A / D steer · I / K raise / lower · J / L curl / dump · C clamp · Space park brake · V view · G vocab</p>
+  <div class="btns"><button id="goBtn">START <kbd>Enter</kbd></button><button id="startMenu" class="alt">ALL LESSONS</button></div>
+</div></div>
+<div class="over" id="quiz" hidden><div class="card">
+  <h2 id="quizTitle">Quick quiz</h2><p id="quizQ"></p><div id="quizOpts"></div>
+</div></div>
+<div class="over" id="done" hidden><div class="card">
+  <h2 id="doneTitle">Lesson complete!</h2><p id="doneVerdict" hidden></p><p id="doneText"></p><ol class="mlist" id="doneList"></ol>
+  <div class="btns"><button id="doneNext">NEXT LESSON</button><button id="doneAgain" class="alt">AGAIN</button><button id="doneMenu" class="alt">ALL LESSONS</button></div>
+</div></div>
+<div class="over" id="rollCard" hidden><div class="card">
+  <h2>The tractor rolled over</h2><p id="rollWhy"></p>
+  <p style="font-size:13px;color:#cfd8e3">Real tractors have a ROPS (rollover protective structure: the strong frame over the seat). It only protects you if you are wearing the <b>seatbelt</b>: then you stay inside the frame. Keep loads low, go slow on turns and slopes, and add ballast (weight) on the back.</p>
+  <div class="btns"><button id="rollReset">RESET THE TRACTOR</button></div>
+</div></div>
+<div class="over" id="mlist" hidden><div class="card">
+  <h2>Mistakes</h2><ol class="mlist" id="mlistOl"></ol>
+  <div class="btns"><button id="mlistRestart" class="alt">RESTART LESSON</button><button id="mlistClose">CLOSE</button></div>
+</div></div>
+<div class="over" id="pauseCard" hidden><div class="card" style="text-align:center"><h2>Paused</h2><p>Press P (or Start on a controller) to keep going.</p><div class="btns"><button id="unpause">KEEP GOING</button></div></div></div>
+<div id="rotate"><div><h2>Turn your phone sideways</h2><p>Steering on the left, the loader joystick on the right: both thumbs.</p><p style="font-size:13px;color:#9fb8d8">Not turning? Check that rotation lock is off.</p></div></div>
+
+<script src="/assets/tilt.js?v=2"></script>
+<script src="/assets/phonedrive.js?v=6"></script>
+<script src="/assets/haptics.js?v=1"></script>
+<script>window.RR_BUILD = '20261203-bl1';</script>
+<script type="module" src="sim.js?v=bl1"></script>
+<script src="buildcheck.js?v=1"></script>
+<script src="/assets/tester.js?v=4"></script>
+<script src="/assets/simshare.js?v=1" defer></script>
+<script src="/assets/nav.js?v=2" defer></script>
+</body>
+</html>

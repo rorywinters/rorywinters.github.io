@@ -1,0 +1,1062 @@
+// ==========================================================
+//  BALE READY - FARM LOADER (BALE GRAPPLE) SIMULATOR - bl1 (build 20261203-bl1)
+//  Rory (Nov 30 2026): "Make a loader tractor with the grapple fork for picking up bales on the farm."
+//  Spec from that chat: an original utility tractor with a front-end loader and a bale grapple (tines + hydraulic
+//  top clamp), F / N / R shuttle, a loader JOYSTICK shown on screen (forward = lower, back = raise, left = curl,
+//  right = dump, a button for the clamp), rollovers with a short explanation, cab view + chase view, a Manitoba farm
+//  yard and hay field (stack area, hay wagon, cattle pen with a feeder ring and gate, shed, power line, a hill and a
+//  ditch), safety mistakes (-1 each), 9 lessons easy to hard + free drive, VOCAB, keyboard / phone / game controller.
+//  Coordinates: metres. x = east, z = south, y = up. Heading h: forward = (cos h, sin h). three.js rotation.y = -h.
+//  Tractor local frame: origin at the middle of the REAR axle on the ground, +x forward, +z = the right side.
+//  Simplified on purpose: bales are round (1.5 m across, about 600 kg), bales push out of the way instead of
+//  being solid, no engine RPM / gears (the shuttle is F / N / R with a throttle), only side rollovers.
+//  Test hook: window.LOADER (see the end of this file).
+// ==========================================================
+import * as THREE from 'three';
+
+const $ = (id) => document.getElementById(id);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const DEG = Math.PI / 180;
+const BUILD = window.RR_BUILD || 'bl';
+const QS = new URLSearchParams(location.search);
+
+// ---------- settings (saved) ----------
+const SKEY = 'baleReadySet';
+const SET = Object.assign({ sound: 'on', mode: 'practice', touch: 'auto', keys: 'on' }, (() => { try { return JSON.parse(localStorage.getItem(SKEY) || '{}'); } catch (e) { return {}; } })());
+function saveSet() { try { localStorage.setItem(SKEY, JSON.stringify(SET)); } catch (e) { } }
+const testMode = () => SET.mode === 'test';
+
+// ---------- the tractor ----------
+const WB = 2.4, DMAX = 38 * DEG, VMAX = 18 / 3.6, VREV = 9 / 3.6, ACC = 1.8, BRAKE = 4.5;
+const TOWER = [1.0, 2.15], BOOM = 2.9;          // loader boom pivot (local x, y) and length to the attachment pin
+const A_MIN = -44 * DEG, A_MAX = 33 * DEG;      // boom angle range
+const C_MIN = -55, C_MAX = 40;                  // attachment angle (deg): - = dumped forward, + = curled back
+const TINE = 1.25, BR = 0.75, BL = 1.2;         // tine length, bale radius, bale length
+const M_TR = 3600, M_BALE = 600, HCG_TR = 1.0, KSTAB = 0.65;
+const WIRE_Y = 5.0, WIRE_X = 36;                // the power line runs north-south at x = 36, wires sag to 5.0 m
+
+// ---------- renderer / scene ----------
+const view = $('view');
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+view.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xa9cdeb);
+scene.fog = new THREE.Fog(0xa9cdeb, 90, 260);
+const camera = new THREE.PerspectiveCamera(70, 1, 0.05, 600);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x6a5a3a, 1.6));
+const sun = new THREE.DirectionalLight(0xffffff, 1.4); sun.position.set(-40, 80, 30); scene.add(sun);
+function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+addEventListener('resize', resize); resize();
+
+const matCache = {};
+const mat = (c) => matCache[c] || (matCache[c] = new THREE.MeshLambertMaterial({ color: c }));
+function box(w, h, d, c, x = 0, y = 0, z = 0, parent = scene) { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat(c)); m.position.set(x, y, z); parent.add(m); return m; }
+function cyl(r, len, c, parent, seg = 16) { const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, seg), mat(c)); parent.add(m); return m; }
+const BATCH = {};
+function sbox(x0, y0, z0, x1, y1, z1, c) { (BATCH[c] = BATCH[c] || []).push([x0, y0, z0, x1, y1, z1]); }
+function flushBatch() {
+  const g = new THREE.BoxGeometry(1, 1, 1), m4 = new THREE.Matrix4();
+  for (const c in BATCH) {
+    const L = BATCH[c], im = new THREE.InstancedMesh(g, mat(+c), L.length);
+    L.forEach((b, i) => { m4.makeScale(b[3] - b[0], b[4] - b[1], b[5] - b[2]).setPosition((b[0] + b[3]) / 2, (b[1] + b[4]) / 2, (b[2] + b[5]) / 2); im.setMatrixAt(i, m4); });
+    scene.add(im);
+  }
+}
+
+// ---------- the ground: yard, field, a hill and a ditch ----------
+const YARD = { x0: -34, x1: 30, z0: -40, z1: 12 };
+const FIELD = { x0: 40, x1: 160, z0: -60, z1: 52 };
+const HILL = { x: 100, z: 30, s: 11, h: 4.2 };
+const DITCH = { z0: 56, z1: 63, d: 1.1 };
+const inRect = (r, x, z) => x > r.x0 && x < r.x1 && z > r.z0 && z < r.z1;
+function ground(x, z) {
+  const dx = x - HILL.x, dz = z - HILL.z;
+  let h = HILL.h * Math.exp(-(dx * dx + dz * dz) / (2 * HILL.s * HILL.s));
+  if (z > DITCH.z0 && z < DITCH.z1 && x > 30) h -= DITCH.d * 0.5 * (1 - Math.cos(2 * Math.PI * (z - DITCH.z0) / (DITCH.z1 - DITCH.z0)));
+  return h;
+}
+{
+  const x0 = -80, x1 = 190, z0 = -90, z1 = 100, nx = 135, nz = 95;
+  const geo = new THREE.PlaneGeometry(x1 - x0, z1 - z0, nx, nz); geo.rotateX(-Math.PI / 2); geo.translate((x0 + x1) / 2, 0, (z0 + z1) / 2);
+  const p = geo.attributes.position, col = new Float32Array(p.count * 3), c = new THREE.Color();
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i), z = p.getZ(i); p.setY(i, ground(x, z));
+    const n = Math.sin(x * 1.7 + z * 0.9) * 0.02 + Math.sin(x * 0.31 - z * 0.53) * 0.02;
+    if (inRect(YARD, x, z)) c.setHex(0x8f8577).offsetHSL(0, 0, n);
+    else if (inRect(FIELD, x, z)) c.setHex(0xc9a65a).offsetHSL(0, 0, n + (Math.floor(z / 2) % 2 ? 0.03 : -0.02));
+    else if (z > DITCH.z0 && z < DITCH.z1 && x > 30) c.setHex(0x5f7d3a);
+    else c.setHex(0x6f9442).offsetHSL(0, 0, n);
+    col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b;
+  }
+  geo.setAttribute('color', new THREE.BufferAttribute(col, 3)); geo.computeVertexNormals();
+  scene.add(new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ vertexColors: true })));
+  // gravel road south of the field, beyond the ditch
+  sbox(-80, -0.02, 64, 190, 0.03, 70, 0x9a8f80);
+}
+
+// ---------- solid things: walls (tractor stops, -1 if you hit them) ----------
+const OBST = [];
+function wall(x0, z0, x1, z1, thing, c, h) { OBST.push({ x0, x1, z0, z1, thing }); if (c != null) sbox(x0, 0, z0, x1, h, z1, c); }
+// machine shed (north of the yard) and a grain bin
+wall(-30, -58, 0, -44, 'THE SHED', 0x8b2c22, 6); sbox(-30.2, 6, -58.2, 0.2, 6.4, -43.8, 0x9ca3af); sbox(-22, 0, -44.1, -10, 4.6, -43.95, 0x3b3f45);
+{ const b = new THREE.Mesh(new THREE.CylinderGeometry(4, 4, 8, 20), mat(0xb8bcc2)); b.position.set(18, 4, -50); scene.add(b); const r = new THREE.Mesh(new THREE.ConeGeometry(4.2, 2.5, 20), mat(0xb8bcc2)); r.position.set(18, 9.2, -50); scene.add(r); OBST.push({ x0: 14, x1: 22, z0: -54, z1: -46, thing: 'THE GRAIN BIN' }); }
+// house far west and shelterbelt trees
+sbox(-75, 0, -30, -60, 5, -18, 0xe7e1d0); sbox(-76, 5, -31, -59, 7, -17, 0x4b5563);
+for (let k = 0; k < 30; k++) { const x = -70 + k * 9, z = -78 + (k % 2) * 3; sbox(x - 0.3, 0, z - 0.3, x + 0.3, 3, z + 0.3, 0x5b3d22); const t = new THREE.Mesh(new THREE.SphereGeometry(3.2, 8, 6), mat(0x2f6b2a)); t.position.set(x, 5.5, z); scene.add(t); }
+
+// cattle pen (south-west of the yard), gate gap on its north side at x -22..-17
+const PEN = { x0: -36, x1: -8, z0: 18, z1: 42 }, GATE = [-22.5, -16.5], FEEDER = { x: -22, z: 31, r: 1.35, h: 1.15 };
+{ const F = 0x7a5a3a, t = 0.15, h = 1.5;
+  wall(PEN.x0, PEN.z0, GATE[0], PEN.z0 + t, 'THE PEN FENCE', F, h); wall(GATE[1], PEN.z0, PEN.x1, PEN.z0 + t, 'THE PEN FENCE', F, h);
+  wall(PEN.x0, PEN.z1 - t, PEN.x1, PEN.z1, 'THE PEN FENCE', F, h); wall(PEN.x0, PEN.z0, PEN.x0 + t, PEN.z1, 'THE PEN FENCE', F, h); wall(PEN.x1 - t, PEN.z0, PEN.x1, PEN.z1, 'THE PEN FENCE', F, h);
+  // the open gate swung back along the fence
+  sbox(GATE[1], 0.2, PEN.z0 + 0.2, GATE[1] + 0.08, 1.3, PEN.z0 + 5.5, 0x9ca3af);
+  // feeder ring
+  const ring = new THREE.Group(); ring.position.set(FEEDER.x, 0, FEEDER.z); scene.add(ring);
+  for (const y of [0.35, 1.1]) { const t1 = new THREE.Mesh(new THREE.TorusGeometry(FEEDER.r, 0.05, 6, 28), mat(0x9b1c1c)); t1.rotation.x = Math.PI / 2; t1.position.y = y; ring.add(t1); }
+  for (let a = 0; a < 360; a += 20) { const b = box(0.05, 0.8, 0.05, 0x9b1c1c, Math.cos(a * DEG) * FEEDER.r, 0.75, Math.sin(a * DEG) * FEEDER.r, ring); b.rotation.z = 0.3; }
+  // cows
+  for (const [x, z, a] of [[-30, 26, 0.4], [-14, 36, 2], [-28, 38, 1.2], [-13, 24, 3.6]]) {
+    const cow = new THREE.Group(); cow.position.set(x, 0, z); cow.rotation.y = a; scene.add(cow);
+    box(1.9, 0.9, 0.8, 0x3a2a1e, 0, 1.0, 0, cow); box(0.6, 0.5, 0.45, 0x3a2a1e, 1.15, 1.25, 0, cow); box(0.3, 0.25, 0.4, 0xf1e9dc, 1.45, 1.18, 0, cow);
+    for (const lx of [-0.7, 0.7]) for (const lz of [-0.28, 0.28]) box(0.15, 0.6, 0.15, 0x2a1e15, lx, 0.3, lz, cow);
+    OBST.push({ x0: x - 1.2, x1: x + 1.2, z0: z - 1.2, z1: z + 1.2, thing: 'A COW' });
+  }
+}
+// hay wagon (flat deck), north-west yard, long side east-west
+const WAGON = { x0: -24, x1: -16, z0: -24.4, z1: -21.6, y: 1.05 };
+{ sbox(WAGON.x0, WAGON.y - 0.12, WAGON.z0, WAGON.x1, WAGON.y, WAGON.z1, 0x8a6a45); sbox(WAGON.x0, 0.55, WAGON.z0 + 0.3, WAGON.x1, WAGON.y - 0.12, WAGON.z1 - 0.3, 0x2f3338);
+  sbox(WAGON.x1, 0.5, -23.1, WAGON.x1 + 2.5, 0.65, -22.9, 0x2f3338);
+  for (const x of [-22.5, -17.5]) for (const z of [WAGON.z0 - 0.05, WAGON.z1 - 0.25]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 0.3, 14), mat(0x151515)); w.rotation.x = Math.PI / 2; w.position.set(x, 0.45, z + 0.15); scene.add(w); }
+  // the deck itself is solid for the tractor below deck height (bales can sit on it)
+  OBST.push({ x0: WAGON.x0, x1: WAGON.x1 + 2.5, z0: WAGON.z0, z1: WAGON.z1, thing: 'THE HAY WAGON', low: WAGON.y }); }
+// stack area: painted box in the north-east of the yard
+const STACK = { x: 18, z: -26 };
+{ for (const [a, b, c, d] of [[15.6, -28.2, 20.4, -28], [15.6, -24, 20.4, -23.8], [15.6, -28.2, 15.8, -23.8], [20.2, -28.2, 20.4, -23.8]]) sbox(a, 0, b, c, 0.03, d, 0xffd400); }
+// power line: poles along x = 36, wires at 5.4 m (and a sign)
+{ for (let z = -80; z <= 100; z += 30) { sbox(WIRE_X - 0.15, 0, z - 0.15, WIRE_X + 0.15, 6.2, z + 0.15, 0x6b4f33); sbox(WIRE_X - 1.2, 5.4, z - 0.08, WIRE_X + 1.2, 5.55, z + 0.08, 0x6b4f33); OBST.push({ x0: WIRE_X - 0.2, x1: WIRE_X + 0.2, z0: z - 0.2, z1: z + 0.2, thing: 'A POWER POLE' }); }
+  for (const dz of [-0.9, 0.9]) {
+    const pts = []; for (let z = -80; z <= 100; z += 2) { const u = ((z + 80) % 30) / 30; pts.push(new THREE.Vector3(WIRE_X + dz, WIRE_Y + 0.4 - 0.4 * Math.sin(Math.PI * u), z)); }
+    scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0x111111 })));
+  }
+  const sg = new THREE.Group(); sg.position.set(WIRE_X - 0.4, 0, -6); scene.add(sg);
+  box(0.08, 1.6, 0.08, 0x555555, 0, 0.8, 0, sg); const s = box(0.05, 0.7, 1.0, 0xfacc15, 0, 1.75, 0, sg);
+  const cv = document.createElement('canvas'); cv.width = 128; cv.height = 90; const cx = cv.getContext('2d'); cx.fillStyle = '#facc15'; cx.fillRect(0, 0, 128, 90); cx.fillStyle = '#111'; cx.font = 'bold 20px sans-serif'; cx.textAlign = 'center';
+  cx.fillText('DANGER', 64, 26); cx.fillText('POWER', 64, 52); cx.fillText('LINE', 64, 78);
+  s.material = new THREE.MeshLambertMaterial({ map: new THREE.CanvasTexture(cv) }); s.material.map.colorSpace = THREE.SRGBColorSpace; }
+// gravel lane from the yard east to the field (just a colour strip)
+sbox(30, -0.01, -6, 42, 0.02, 4, 0x8f8577);
+
+// ---------- bales ----------
+const baleSide = (() => { const cv = document.createElement('canvas'); cv.width = 64; cv.height = 64; const c = cv.getContext('2d'); c.fillStyle = '#d6b45c'; c.fillRect(0, 0, 64, 64);
+  for (let i = 0; i < 400; i++) { c.fillStyle = Math.random() < 0.5 ? '#c49c45' : '#e5c977'; c.fillRect(Math.random() * 64, Math.random() * 64, 1, 4 + Math.random() * 6); }
+  c.fillStyle = 'rgba(240,240,240,.7)'; for (const x of [10, 26, 42, 58]) c.fillRect(x, 0, 2, 64); const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+const baleEnd = (() => { const cv = document.createElement('canvas'); cv.width = 128; cv.height = 128; const c = cv.getContext('2d'); c.fillStyle = '#cfa852'; c.fillRect(0, 0, 128, 128);
+  c.strokeStyle = '#a8833a'; c.lineWidth = 2; c.beginPath(); for (let a = 0; a < 40 * Math.PI; a += 0.1) { const r = a * 0.47; c.lineTo(64 + Math.cos(a) * r, 64 + Math.sin(a) * r); } c.stroke(); const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+const baleMats = [new THREE.MeshLambertMaterial({ map: baleSide }), new THREE.MeshLambertMaterial({ map: baleEnd }), new THREE.MeshLambertMaterial({ map: baleEnd })];
+const baleGeo = new THREE.CylinderGeometry(BR, BR, BL, 24); baleGeo.rotateX(Math.PI / 2);   // axis along local z
+const BALES = [];
+const BALEG = new THREE.Group(); scene.add(BALEG);
+// state: 'ground' (y = centre height), 'held' (on the tines), or 'rolling'
+function addBale(x, z, appH = 0, y = null) {   // appH = the heading you drive to spear it (its axis is across that)
+  const m = new THREE.Mesh(baleGeo, baleMats); BALEG.add(m);
+  const b = { x, z, a: appH, appH, y: y ?? ground(x, z) + BR, st: 'ground', m, vx: 0, vz: 0, where: 'ground', id: BALES.length };
+  BALES.push(b); placeBale(b); return b;
+}
+function placeBale(b) { b.m.position.set(b.x, b.y, b.z); if (b.st !== 'held') b.m.rotation.set(0, -b.a, 0); }
+
+// ---------- the tractor mesh ----------
+const TR = {};
+function buildTractor() {
+  const root = new THREE.Group(); scene.add(root); TR.root = root;
+  const GRN = 0x2f7d32, DK = 0x1d1f22, YEL = 0xf2c230, GLASS = 0x9fc3d8;
+  box(2.9, 0.6, 0.72, GRN, 1.55, 1.25, 0, root);                  // hood / engine (narrow, so you can see the tines beside it)
+  box(0.12, 0.5, 0.68, 0x333333, 3.0, 1.22, 0, root);              // grille
+  box(1.5, 0.35, 1.3, GRN, -0.1, 0.95, 0, root);                   // body under the cab
+  box(0.35, 0.6, 1.1, DK, -1.05, 0.95, 0, root); TR.ballast = box(0.35, 0.5, 1.0, 0x6b7280, -1.25, 0.7, 0, root);   // 3-point hitch frame + ballast weight
+  box(0.5, 0.06, 0.06, DK, -1.3, 0.55, 0.35, root); box(0.5, 0.06, 0.06, DK, -1.3, 0.55, -0.35, root);
+  TR.pto = cyl(0.04, 0.25, 0x888888, root, 8); TR.pto.rotation.z = Math.PI / 2; TR.pto.position.set(-1.25, 0.6, 0);
+  box(1.2, 0.08, 1.7, GRN, 0, 1.12, 0, root);                      // floor / platform
+  box(0.5, 0.45, 0.5, DK, -0.25, 1.4, 0, root); box(0.12, 0.6, 0.5, DK, -0.48, 1.75, 0, root);   // seat
+  // ROPS (4-post cab frame) + roof, glass suggested by thin panes
+  for (const [x, z] of [[0.55, 0.75], [0.55, -0.75], [-0.75, 0.8], [-0.75, -0.8]]) box(0.08, 2.1, 0.08, DK, x, 2.15, z, root);
+  box(1.5, 0.1, 1.75, YEL, -0.1, 3.22, 0, root); TR.rops = TR.root.children[TR.root.children.length - 1];
+  const gm = new THREE.MeshLambertMaterial({ color: GLASS, transparent: true, opacity: 0.12 });
+  for (const z of [0.8, -0.8]) { const p = new THREE.Mesh(new THREE.BoxGeometry(1.25, 1.5, 0.02), gm); p.position.set(-0.1, 2.05, z); root.add(p); }
+  box(0.08, 0.08, 0.3, DK, 0.55, 2.6, 0.83, root);                 // mirror arm
+  // dash, steering wheel, shuttle lever, joystick
+  box(0.25, 0.35, 0.6, DK, 0.45, 1.55, 0, root);
+  TR.wheel = new THREE.Group(); TR.wheel.position.set(0.25, 1.9, 0); TR.wheel.rotation.z = 0.5; root.add(TR.wheel);
+  const sw = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.025, 6, 20), mat(DK)); sw.rotation.y = Math.PI / 2; TR.wheel.add(sw);
+  TR.shuttle = new THREE.Group(); TR.shuttle.position.set(0.3, 1.75, -0.32); root.add(TR.shuttle); box(0.02, 0.2, 0.02, DK, 0, 0.1, 0, TR.shuttle); box(0.05, 0.05, 0.05, 0xd92d2d, 0, 0.21, 0, TR.shuttle);
+  TR.joy = new THREE.Group(); TR.joy.position.set(-0.05, 1.55, 0.45); root.add(TR.joy); box(0.02, 0.22, 0.02, DK, 0, 0.11, 0, TR.joy); box(0.06, 0.08, 0.05, YEL, 0, 0.24, 0, TR.joy);
+  box(0.25, 0.25, 0.2, DK, -0.05, 1.42, 0.45, root);
+  // wheels
+  TR.wheels = [];
+  for (const [x, z, r, w, front] of [[0, 0.95, 0.85, 0.45, 0], [0, -0.95, 0.85, 0.45, 0], [WB, 0.85, 0.52, 0.3, 1], [WB, -0.85, 0.52, 0.3, 1]]) {
+    const piv = new THREE.Group(); piv.position.set(x, r, z); root.add(piv);
+    const t = new THREE.Mesh(new THREE.CylinderGeometry(r, r, w, 20), mat(0x141414)); t.rotation.x = Math.PI / 2; piv.add(t);
+    const hub = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.55, r * 0.55, w + 0.02, 12), mat(YEL)); hub.rotation.x = Math.PI / 2; piv.add(hub);
+    for (let k = 0; k < 6; k++) { const lug = box(0.08, w + 0.03, 0.18, 0x202020, Math.cos(k * 60 * DEG) * r * 0.97, 0, Math.sin(k * 60 * DEG) * r * 0.97, t); lug.rotation.y = -k * 60 * DEG; }
+    TR.wheels.push({ piv, t, front, r });
+  }
+  box(0.6, 0.06, 0.6, GRN, 0, 1.75, 0.95, root); box(0.6, 0.06, 0.6, GRN, 0, 1.75, -0.95, root);   // rear fenders
+  // loader towers (mounts) on each side
+  for (const z of [0.62, -0.62]) box(0.25, 1.2, 0.12, GRN, TOWER[0], 1.6, z, root);
+  // boom arms (two, joined by a cross tube) pivot at the tower
+  TR.boom = new THREE.Group(); TR.boom.position.set(TOWER[0], TOWER[1], 0); root.add(TR.boom);
+  for (const z of [0.62, -0.62]) box(BOOM, 0.16, 0.12, GRN, BOOM / 2, 0, z, TR.boom);
+  box(0.12, 0.12, 1.36, GRN, BOOM * 0.55, 0, 0, TR.boom);
+  // lift cylinders: from the tower foot to the boom (drawn as boxes re-aimed each frame)
+  TR.cyl = [0.7, -0.7].map(z => box(1, 0.08, 0.08, 0xc0c4c8, 0, 0, z, root));
+  // the bale grapple (quick-attach plate + frame + 4 tines + top clamp) hangs on the pin
+  TR.att = new THREE.Group(); TR.boom.add(TR.att); TR.att.position.set(BOOM, 0, 0);
+  box(0.12, 0.35, 1.4, DK, 0.05, 0.12, 0, TR.att);                // quick-attach plate
+  TR.qa = TR.att.children[TR.att.children.length - 1];
+  box(0.08, 1.15, 1.5, YEL, 0.12, 0.55, 0, TR.att);                // back frame
+  for (const z of [-0.55, -0.2, 0.2, 0.55]) { const t = box(TINE, 0.06, 0.06, 0x9ca3af, 0.12 + TINE / 2, -0.03, z, TR.att); }
+  TR.tineMid = new THREE.Object3D(); TR.tineMid.position.set(0.12 + TINE, 0, 0.55); TR.att.add(TR.tineMid);
+  TR.clamp = new THREE.Group(); TR.clamp.position.set(0.12, 1.12, 0); TR.att.add(TR.clamp);
+  for (const z of [-0.5, 0.5]) { box(1.25, 0.08, 0.08, YEL, 0.62, 0, z, TR.clamp); box(0.08, 0.35, 0.08, YEL, 1.22, -0.17, z, TR.clamp); }
+  box(0.08, 0.08, 1.08, YEL, 1.22, -0.33, 0, TR.clamp);
+  TR.clampCyl = box(0.07, 0.5, 0.07, 0xc0c4c8, 0.3, 0.9, 0.0, TR.att);
+  TR.cab = new THREE.Object3D(); TR.cab.position.set(-0.1, 2.7, 0); root.add(TR.cab);
+}
+buildTractor();
+
+// ---------- worker (farm hand) ----------
+const WK = { on: false, x: 0, z: 0, path: [], k: 0, g: new THREE.Group(), wait: 0, hit: 0 };
+{ const g = WK.g; scene.add(g); g.visible = false;
+  box(0.4, 0.75, 0.25, 0x1e3a8a, 0, 0.4, 0, g); box(0.45, 0.65, 0.3, 0xf97316, 0, 1.1, 0, g); const hd = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 8), mat(0xe0b48f)); hd.position.y = 1.6; g.add(hd);
+  box(0.36, 0.1, 0.36, 0x9b1c1c, 0, 1.75, 0, g); }
+
+// ---------- lesson markers ----------
+const LESSONG = new THREE.Group(); scene.add(LESSONG);
+function paint(x0, z0, x1, z1, c = 0xffd400) { const m = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, 0.03, z1 - z0), mat(c)); m.position.set((x0 + x1) / 2, ground((x0 + x1) / 2, (z0 + z1) / 2) + 0.02, (z0 + z1) / 2); LESSONG.add(m); }
+function markBox(cx, cz, w, d, c = 0x3dff5a) { const t = 0.15; paint(cx - w / 2, cz - d / 2, cx + w / 2, cz - d / 2 + t, c); paint(cx - w / 2, cz + d / 2 - t, cx + w / 2, cz + d / 2, c); paint(cx - w / 2, cz - d / 2, cx - w / 2 + t, cz + d / 2, c); paint(cx + w / 2 - t, cz - d / 2, cx + w / 2, cz + d / 2, c); }
+const coneGeo = new THREE.ConeGeometry(0.2, 0.6, 12); coneGeo.translate(0, 0.3, 0);
+const CONES = [];
+function cone(x, z) { const m = new THREE.Mesh(coneGeo, mat(0xff6a13)); m.position.set(x, ground(x, z), z); LESSONG.add(m); CONES.push({ x, z, m, hit: false }); }
+const ringG = new THREE.Group(); scene.add(ringG); ringG.visible = false;
+const ringTorus = new THREE.Mesh(new THREE.TorusGeometry(1, 0.07, 6, 40), new THREE.MeshBasicMaterial({ color: 0x3dff5a })); ringTorus.rotation.x = Math.PI / 2; ringTorus.position.y = 0.06; ringG.add(ringTorus);
+const ringPole = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 4, 6), new THREE.MeshBasicMaterial({ color: 0x3dff5a })); ringPole.position.y = 2; ringG.add(ringPole);
+const ringFlag = new THREE.Mesh(new THREE.ConeGeometry(0.3, 0.6, 8), new THREE.MeshBasicMaterial({ color: 0xffe14d })); ringFlag.rotation.x = Math.PI; ringG.add(ringFlag);
+function showRing(r) {
+  ringG.visible = !!r; if (!r) return;
+  ringG.position.set(r[0], ground(r[0], r[1]), r[1]); ringTorus.scale.set(r[2], r[2], 1);
+  ringTorus.material.color.setHex(r[3] ? 0x3dff5a : 0x3df0ff); ringPole.material.color.copy(ringTorus.material.color);
+  ringFlag.position.y = 4.4 + Math.sin(now * 4) * 0.2;
+}
+
+// ---------- tractor state ----------
+const T = { x: 0, z: 0, h: 0, v: 0, steer: 0, shut: 0, belt: false, park: true, boom: A_MIN, curl: 0, clamp: false, clampPos: 0,
+  pitch: 0, roll: 0, y: 0, tipped: false, tipT: 0, tipSide: 1, risk: 0, aLat: 0, look: 0, horn: 0, bale: null, wobble: 0 };
+let now = 0, paused = false, OVR = null;
+const I = { thr: 0, brk: 0, st: 0, lift: 0, crl: 0 };   // combined inputs: thr 0..1, brk 0..1, st -1..1 (+ right), lift -1..1 (+ raise), crl -1..1 (+ curl back)
+
+// loader geometry in tractor-local (x forward, y up), for the current boom / curl
+function loaderPose(boom = T.boom, curl = T.curl) {
+  const px = TOWER[0] + BOOM * Math.cos(boom), py = TOWER[1] + BOOM * Math.sin(boom);
+  const c = curl * DEG, dx = Math.cos(c), dy = Math.sin(c);
+  const tx = px + 0.12 * dx + TINE * dx, ty = py + 0.12 * dy + TINE * dy;
+  // where a held bale's centre sits: on the tines, against the frame
+  const bx = px + (0.2 + BR) * dx - BR * dy, by = py + (0.2 + BR) * dy + (BR + 0.03) * dx;
+  return { px, py, tx, ty, bx, by, low: Math.min(py - 0.06, ty - 0.06) };
+}
+function toWorld(lx, lz) { const c = Math.cos(T.h), s = Math.sin(T.h); return [T.x + lx * c - lz * s, T.z + lx * s + lz * c]; }
+function toLocal(x, z) { const dx = x - T.x, dz = z - T.z, c = Math.cos(T.h), s = Math.sin(T.h); return [dx * c + dz * s, -dx * s + dz * c]; }
+const tineH = () => Math.max(0, loaderPose().low + T.y);                   // height of the lowest tine above the ground (shown on the dash)
+const baleBottom = () => T.bale ? T.bale.y - BR - ground(T.bale.x, T.bale.z) : 0;
+const loaded = () => !!T.bale;
+const stopped = () => Math.abs(T.v) < 0.12;
+
+// ---------- mistakes / score (same as the other Driving sims) ----------
+const MISTAKES = [], lastM = {};
+function mistake(title, why, gap = 4) {
+  if (L.done || !L.on || L.def.free) return false;
+  if (now - (lastM[title] ?? -1e9) < gap) return false;
+  lastM[title] = now;
+  MISTAKES.push({ t: now - L.t0, title, why });
+  showScore();
+  if (!testMode()) { $('minus').hidden = false; minusT = 1.1; tip(title, why); beep(880, 0, 0.12, 0.03); }
+  hap('mistake');
+  return true;
+}
+function showScore() { const n = MISTAKES.length; $('ptsChip').textContent = 'Points: ' + (n ? '−' + n : '0'); $('ptsChip').classList.toggle('neg', n > 0); $('mistBtn').textContent = 'MISTAKES (' + n + ')'; document.body.classList.toggle('testMode', testMode()); }
+let minusT = 0, tipT = 0, msgT = 0;
+function tip(title, why) { const b = $('tipBox'); b.innerHTML = '<b></b><span></span>'; b.firstChild.textContent = title; b.lastChild.textContent = why; b.hidden = false; tipT = 6; }
+function msg(t, s = 2.2) { const m = $('msg'); m.textContent = t; m.hidden = false; msgT = s; }
+const mmss = (t) => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
+function fillList(el) {
+  el.innerHTML = '';
+  if (!MISTAKES.length) { const li = document.createElement('li'); li.className = 'none'; li.textContent = 'No mistakes. Well done!'; el.appendChild(li); return; }
+  MISTAKES.forEach((m, k) => { const li = document.createElement('li'); const a = document.createElement('span'); a.className = 'mt'; a.textContent = (k + 1) + '. ' + mmss(m.t); const b = document.createElement('b'); b.textContent = m.title; const w = document.createElement('span'); w.className = 'mw'; w.textContent = m.why; li.append(a, b, w); el.appendChild(li); });
+}
+
+// ---------- bale handling ----------
+// Spearing: tines low and level, the bale straight ahead, drive in -> the bale is on the tines.
+// Clamp it before lifting. To let go: open the clamp and back away (or dump it forward).
+function tryPick() {
+  if (T.bale || T.tipped || T.v < 0.05) return;
+  const P = loaderPose();
+  for (const b of BALES) {
+    if (b.st !== 'ground') continue;
+    const [lx, lz] = toLocal(b.x, b.z);
+    if (Math.abs(lz) > 0.75 || lx < P.px) continue;
+    const near = lx - BR - (P.px + 0.15);           // gap between the frame and the bale's curved side
+    if (near > 0.35 || near < -0.6) continue;
+    const by = b.y - ground(b.x, b.z), ph = P.py + T.y - ground(b.x, b.z);
+    if (Math.abs(lz) > 0.55 || Math.abs(T.curl) > 22 || ph < 0.05 || ph > by + 0.35) { if (T.v > 0.2) nudgeTip(b, Math.abs(lz) > 0.55 ? 'side' : Math.abs(T.curl) > 22 ? 'angle' : 'high'); continue; }
+    T.bale = b; b.st = 'held'; b.where = 'held'; tickSound(); hap('tap');
+    return;
+  }
+}
+let nudgeT = -9;
+function nudgeTip(b, why) {
+  if (now - nudgeT < 3) return; nudgeT = now;
+  msg(why === 'side' ? 'Line up with the MIDDLE of the bale' : why === 'angle' ? 'Make the tines LEVEL (angle near 0°) to spear the bale' : 'Lower the tines to the ground to spear the bale', 2.2);
+}
+function release(reason) {
+  const b = T.bale; if (!b) return;
+  T.bale = null; b.st = 'ground';
+  const drop = baleBottom0(b);
+  // what is it sitting on?
+  let base = ground(b.x, b.z), where = 'ground';
+  if (inRect({ x0: WAGON.x0 - 0.3, x1: WAGON.x1 + 0.3, z0: WAGON.z0 - 0.4, z1: WAGON.z1 + 0.4 }, b.x, b.z) && b.y - BR > WAGON.y - 0.35) { base = WAGON.y; where = 'wagon'; }
+  for (const o of BALES) if (o !== b && o.st === 'ground' && Math.hypot(o.x - b.x, o.z - b.z) < 0.9 && b.y - BR > o.y + BR - 0.35 && o.y + BR > base) { base = o.y + BR; where = 'stack'; b.x = o.x * 0.6 + b.x * 0.4; b.z = o.z * 0.6 + b.z * 0.4; }
+  if (Math.hypot(b.x - FEEDER.x, b.z - FEEDER.z) < FEEDER.r - 0.3) where = 'feeder';
+  const fall = b.y - BR - base;
+  b.y = base + BR; b.where = where;
+  b.a = T.h;
+  if (fall > 0.6 && where === 'ground') { b.st = 'rolling'; const k = Math.min(3, fall) * 0.9; b.vx = Math.cos(T.h) * k; b.vz = Math.sin(T.h) * k; }
+  if (fall > 0.6 && where !== 'feeder' && reason !== 'fell') mistake('DROPPED THE BALE', 'Set bales down gently: lower the loader until the bale is on the ground (or the stack / wagon), THEN open the clamp and back away. A dropped bale can roll.');
+  placeBale(b); thudSound();
+  if (reason === 'fell') msg('The bale fell off the tines!', 2.5);
+}
+function baleBottom0(b) { return b.y - BR - ground(b.x, b.z); }
+function bales(dt) {
+  const P = loaderPose();
+  if (T.bale) {
+    const b = T.bale; positionHeld();
+    b.m.position.set(b.x, b.y, b.z); b.m.rotation.set(0, -T.h, 0); b.m.rotation.order = 'YZX'; b.m.rotation.z = T.pitch;
+    // let go: clamp open and backing away, or dumped far forward
+    const bb = baleBottom();
+    if (!T.clamp && (T.v < -0.15 || T.curl < -28)) { if (bb < 0.35 || (b.where !== 'feeder' && overSupport(b) && bb < supportGap(b) + 0.4) || T.curl < -28 || Math.hypot(b.x - FEEDER.x, b.z - FEEDER.z) < FEEDER.r - 0.3) release('let go'); }
+    // not clamped, lifted high: it can slide off when tilted forward or jolted
+    else if (!T.clamp && bb > 1.2 && (T.curl < 4 || Math.abs(T.aLat) > 2.5)) { T.wobble += dt; if (T.wobble > 0.6) { T.wobble = 0; release('fell'); } }
+    else T.wobble = 0;
+  }
+  for (const b of BALES) {
+    if (b.st !== 'rolling') continue;
+    b.x += b.vx * dt; b.z += b.vz * dt; const sp = Math.hypot(b.vx, b.vz), d = Math.max(0, sp - 1.2 * dt);
+    if (sp > 0) { b.vx *= d / sp; b.vz *= d / sp; } b.y = ground(b.x, b.z) + BR;
+    b.m.position.set(b.x, b.y, b.z); b.m.rotation.set(0, -b.a, 0);
+    if (d <= 0.01) b.st = 'ground';
+  }
+}
+function overSupport(b) {
+  if (inRect({ x0: WAGON.x0 - 0.3, x1: WAGON.x1 + 0.3, z0: WAGON.z0 - 0.4, z1: WAGON.z1 + 0.4 }, b.x, b.z)) return true;
+  return BALES.some(o => o !== b && o.st === 'ground' && Math.hypot(o.x - b.x, o.z - b.z) < 0.9);
+}
+function supportGap(b) {
+  if (inRect({ x0: WAGON.x0 - 0.3, x1: WAGON.x1 + 0.3, z0: WAGON.z0 - 0.4, z1: WAGON.z1 + 0.4 }, b.x, b.z)) return WAGON.y;
+  let g = 0; for (const o of BALES) if (o !== b && o.st === 'ground' && Math.hypot(o.x - b.x, o.z - b.z) < 0.9) g = Math.max(g, o.y + BR - ground(b.x, b.z)); return g;
+}
+
+// ---------- lessons ----------
+const L = { n: 0, on: false, done: false, step: 0, t0: 0, steps: [], def: null, timer: 0, flags: {}, ri: 0, reset: null, hold: 0 };
+const at = (x, z, r) => Math.hypot(T.x - x, T.z - z) < r;
+const baleIn = (b, x, z, r) => b && b.st === 'ground' && Math.hypot(b.x - x, b.z - z) < r;
+const ready = () => ({ t: 'Fasten your SEATBELT (B or the BELT button), take off the PARK BRAKE (Space) and put the SHUTTLE in FORWARD (R)', hint: 'The ROPS (the frame over your seat) only protects you in a rollover if the belt keeps you inside it.', check: () => T.belt && !T.park && T.shut === 1 });
+const park = (where = '') => ({ t: 'Park: LOWER the loader to the ground (K), stop, and set the PARK BRAKE (Space)' + where, hint: 'Never leave a tractor with the loader up: it can drop, and someone could walk under it.', check: () => tineH() < 0.25 && stopped() && T.park });
+const S_spear = (b, nm = 'the bale') => [
+  { t: 'Drive up to ' + nm + ': LOWER the tines to the ground (K) and make them LEVEL (angle near 0°)', hint: 'Tines about 0.1 m and Angle 0° on the dash. Line up with the middle of the bale and drive straight at it, slowly.', ring: () => { const [x, z] = baleApproach(b); return [x, z, 1.6]; }, check: () => tineH() < 0.3 && Math.abs(T.curl) < 8 && Math.hypot(T.x - baleApproach(b)[0], T.z - baleApproach(b)[1]) < 2.5 },
+  { t: 'Drive SLOWLY forward so the tines go all the way into ' + nm, hint: 'Creep in. When the bale touches the frame, stop. Can\'t see the tines over the hood? Press V for the chase view.', check: () => T.bale === b },
+  { t: 'CLAMP it: close the top clamp (C or the CLAMP button)', hint: 'The clamp holds the bale on the tines so it can\'t roll off and back down the loader arms onto you.', check: () => T.bale === b && T.clamp && T.clampPos > 0.95 },
+  { t: 'Lift it a LITTLE (I) to about knee height (0.3 to 0.8 m) and CURL it back a bit (J)', hint: 'Low and curled back = stable. Tines 0.3 to 0.8 m, angle 5° or more.', check: () => T.bale === b && T.clamp && tineH() > 0.25 && tineH() < 0.9 && T.curl >= 5 },
+];
+const S_setDown = (where, check, hint) => [
+  { t: 'Set it down ' + where + ': LOWER it until the bale sits there, then OPEN the clamp (C) and BACK away', hint: hint || 'Stop first. Let the bale rest, open the clamp, shuttle to reverse (R) and back out slowly.', check },
+];
+function baleApproach(b) { const d = 4.5, h = b.appH ?? 0; return [b.x - Math.cos(h) * d, b.z - Math.sin(h) * d]; }
+const LESSONS = [
+  { title: 'Controls tour', start: [0, 0, 0],
+    blurb: 'Sit in the tractor. Seatbelt, steering, the shuttle (forward / reverse), the loader joystick (raise, lower, curl, dump), the clamp, the names of the parts, the camera. Then a 3-question quiz.',
+    steps: () => [
+      { t: 'Fasten your SEATBELT (B, or the BELT button)', hint: 'Every time you get on. The dash shows BELT ON in green.', check: () => T.belt },
+      { t: 'Turn the steering all the way LEFT, then all the way RIGHT (A / D)', hint: 'Watch the front wheels (press V for the chase camera if you like).', check: () => { if (T.steer < -0.8 * DMAX) L.flags.sl = 1; if (T.steer > 0.8 * DMAX) L.flags.sr = 1; return L.flags.sl && L.flags.sr; } },
+      { t: 'SHUTTLE lever: put it in FORWARD (R), then REVERSE (R again)', hint: 'The shuttle picks the direction: F forward, R reverse, N neutral. The big letter on the dash shows it.', check: () => { if (T.shut === 1) L.flags.f = 1; return L.flags.f && T.shut === -1; } },
+      { t: 'Loader JOYSTICK: pull it BACK to RAISE the loader (I) until the tines are over 2.5 m', hint: 'The joystick picture (bottom right) moves with you. In a real tractor it is by your right hand.', check: () => tineH() > 2.5 },
+      { t: 'Push the joystick FORWARD to LOWER it (K) all the way to the ground', hint: 'Tines under 0.2 m on the dash.', check: () => tineH() < 0.2 },
+      { t: 'Joystick LEFT = CURL back (J) past 20°, then RIGHT = DUMP (L) past −30°', hint: 'Curl back holds a load. Dump tips it forward.', check: () => { if (T.curl > 20) L.flags.c = 1; return L.flags.c && T.curl < -30; } },
+      { t: 'Make the tines LEVEL again (angle between −5° and 5°)', hint: 'Small taps of J and L.', check: () => Math.abs(T.curl) <= 5 },
+      { t: 'CLOSE the top clamp (C), then OPEN it again', hint: 'The clamp is the hinged arm on top of the grapple. It squeezes the bale onto the tines.', check: () => { if (T.clamp && T.clampPos > 0.95) L.flags.cl = 1; return L.flags.cl && !T.clamp && T.clampPos < 0.05; } },
+      { t: 'Press VOCAB (G) to see the name of every part. Tap a name to read what it does. Press VOCAB again to hide', hint: 'Loader boom, grapple tines, top clamp, ROPS, ballast, 3-point hitch, PTO...', check: () => { if (VOC.on) L.flags.vo = 1; return L.flags.vo && !VOC.on; } },
+      { t: 'Press VIEW (V) for the chase camera, then VIEW again to go back to the cab', hint: '', check: () => { if (viewMode === 'chase') L.flags.ch = 1; return L.flags.ch && viewMode === 'cab'; } },
+      { t: 'Quick quiz: 3 questions', hint: '', onEnter: () => openQuiz(), check: () => L.flags.quiz },
+    ] },
+  { title: 'Driving the tractor', start: [-20, 0, 0],
+    blurb: 'Forward, reverse and turns around cones in the yard, with the loader low. Stop in the box, back into a spot, then park properly.',
+    setup: () => { for (const x of [-12, -4, 4]) cone(x, 0); markBox(15.2, 0, 6, 4); markBox(-20, -12, 4.5, 6.5, 0xffffff); },
+    steps: () => [ready(),
+      { t: 'Weave around the cones: through each BLUE ring', hint: 'W to go, S to brake, A / D to steer. Go slow: tractors steer from the front, so the back cuts the corner.', rings: [[-12, -3.2, 1.6], [-4, 3.2, 1.6], [4, -3.2, 1.6]] },
+      { t: 'Stop with the tractor in the GREEN box', hint: 'Brake gently (S).', ring: [14, 0, 1.6, 1] },
+      { t: 'Turn around and drive back to the blue ring by the white box', hint: 'A wide U-turn. Keep the speed down in the turn.', ring: [-10, -6, 2.2] },
+      { t: 'REVERSE into the white box: stop, shuttle to R, back in slowly', hint: 'Press the left / right arrows to look beside you, or V for the chase camera. Steering backwards: the back goes the way you steer.', check: () => Math.abs(T.x + 20 + 1.2 * Math.cos(T.h)) < 1.6 && Math.abs(T.z + 1.2 * Math.sin(T.h) + 12) < 2.6 && stopped() && Math.abs(Math.sin(T.h)) > 0.85 },
+      park(),
+    ] },
+  { title: 'Loader joystick practice', start: [0, 0, 0],
+    blurb: 'Parked, belt on: move the loader to five target positions (tine height and angle). Hold each one for a second. Smooth, small joystick moves!',
+    setup: () => { T.park = true; T.belt = true; },
+    steps: () => [[1.0, 0, 'knee height, LEVEL'], [2.5, 20, 'up high, CURLED back'], [0.4, -15, 'low, DUMPED a little'], [2.6, -30, 'up high, DUMPED (like over a wagon)'], [0.1, 0, 'on the ground, LEVEL (how you park)']].map(([h, a, w]) => (
+      { t: 'Move the loader to ' + h.toFixed(1) + ' m and ' + a + '°: ' + w, hint: 'I / K = raise / lower, J / L = curl / dump. Get within 0.2 m and 5°, then hold still for 1 second.', tgt: [h, a],
+        check: () => { const ok = Math.abs(tineH() - h) < 0.2 && Math.abs(T.curl - a) < 5; L.hold = ok ? L.hold + 1 / 60 : 0; return L.hold > 1; } })) },
+  { title: 'Spear and clamp a round bale', start: [-6, 0, 0],
+    blurb: 'One round bale in the yard. Tines low and level, drive in, clamp it, lift a little and curl back, back up with it. Then set it back down and back away.',
+    setup: () => { addBale(6, 0, 0); },
+    steps: () => { const b = BALES[0]; return [ready(), ...S_spear(b),
+      { t: 'Shuttle to REVERSE (R) and back up 4 metres with it, slowly', hint: 'Keep it low. Look behind with the arrow keys.', check: () => T.bale === b && T.x < -2 },
+      { t: 'Set it down: LOWER the bale to the ground (K), OPEN the clamp (C) and BACK away', hint: 'Bale on the ground first, then open the clamp, then reverse.', check: () => b.st === 'ground' && !T.bale && Math.hypot(T.x - b.x, T.z - b.z) > 6 },
+      park()]; } },
+  { title: 'Carry it low and set it in a spot', start: [44, 0, 0],
+    blurb: 'Pick up a bale in the field, carry it LOW back into the yard (under the power line!) and set it down in the green box.',
+    setup: () => { addBale(54, 0, 0); markBox(14, -8, 3.5, 3.5); },
+    steps: () => { const b = BALES[0]; return [ready(), ...S_spear(b),
+      { t: 'Carry it LOW (under 1 m) to the blue ring in the yard. Slow down for turns', hint: 'Low and slow: a raised bale makes the tractor tippy and you can\'t see. Keep the loader DOWN under the power line.', ring: [20, -8, 2.5], cond: () => T.bale === b },
+      ...S_setDown('in the GREEN box', () => baleIn(b, 14, -8, 1.6) && !T.bale && Math.hypot(T.x - b.x, T.z - b.z) > 5.5), park()]; } },
+  { title: 'Stack bales two high', start: [4, -10, -Math.PI / 2],
+    blurb: 'One bale is already in the stack area. Bring the other bale and set it ON TOP. Raise it only when you are stopped close to the stack.',
+    setup: () => { addBale(STACK.x, STACK.z, 0); addBale(4, -16, -Math.PI / 2); },
+    steps: () => { const b = BALES[1]; return [ready(), ...S_spear(b, 'the bale'),
+      { t: 'Carry it LOW to the blue ring by the stack', hint: 'Low until you get there.', ring: [STACK.x - 5.2, STACK.z, 1.8], cond: () => T.bale === b },
+      { t: 'Stopped: RAISE the bale until the BOTTOM of it is above the top of the stacked bale (tines over 1.6 m)', hint: 'Lift only when stopped and close. Check above you for wires.', check: () => T.bale === b && tineH() > 1.6 && stopped() },
+      ...S_setDown('ON TOP of the other bale (creep forward until it is right over it first)', () => b.st === 'ground' && b.where === 'stack' && !T.bale && Math.hypot(T.x - b.x, T.z - b.z) > 5.2, 'Lower it a little until it rests on the bottom bale, open the clamp, then back straight out.'),
+      park(' (loader DOWN first)')]; } },
+  { title: 'Load bales onto the hay wagon', start: [12, -10, Math.PI],
+    blurb: 'Two bales go onto the hay wagon\'s flat deck (about 1 m up). Carry each one low, line up with the deck from the side, lift, set it on, back away.',
+    setup: () => { addBale(-4, -13.5, Math.PI); addBale(-4, -18.5, Math.PI); },
+    steps: () => { const [a, c] = BALES; const onDeck = (b) => b.st === 'ground' && b.where === 'wagon' && !T.bale;
+      return [ready(), ...S_spear(a, 'the first bale'),
+        { t: 'Carry it low to the blue ring beside the wagon, then turn to face the deck', hint: 'The deck is about 1 m high. Come at it from the south side, square.', ring: [-21.5, -16, 2.2], cond: () => T.bale === a },
+        { t: 'Stopped: raise the bale above the deck (tines over 1.2 m), creep in, lower it onto the deck, open the clamp, back away', hint: 'Bale over the deck, lower until it sits, clamp open, reverse.', check: () => onDeck(a) && Math.hypot(T.x - a.x, T.z - a.z) > 5.2 },
+        ...S_spear(c, 'the second bale'),
+        { t: 'Put the second bale on the deck too, beside the first one', hint: 'Leave room: the deck holds two bales side by side along its length.', check: () => onDeck(c) && Math.hypot(T.x - c.x, T.z - c.z) > 5.2 },
+        park()]; } },
+  { title: 'Feed the cattle', start: [-8, 6, Math.PI / 2],
+    blurb: 'Take a bale through the pen gate and set it into the feeder ring (lift it over the ring\'s rail, about 1.15 m). Mind the cows. Then back out the gate.',
+    setup: () => { addBale(-12, 10, Math.PI); },
+    steps: () => { const b = BALES[0]; return [ready(), ...S_spear(b),
+      { t: 'Carry it LOW through the open GATE into the pen (blue ring)', hint: 'The gate is in the middle of the north fence. Slow and straight through it.', ring: [-20.5, 22.5, 3.0], cond: () => T.bale === b },
+      { t: 'Stop near the feeder, raise the bale over the rail (tines over 1.3 m), creep in and drop it INTO the ring', hint: 'Bale over the middle of the ring, open the clamp, back away. (Farmers often cut the net wrap off first: not in this sim.)', check: () => b.st === 'ground' && b.where === 'feeder' && !T.bale && Math.hypot(T.x - b.x, T.z - b.z) > 5 },
+      { t: 'Lower the loader and back out through the gate to the blue ring', hint: 'Loader down before you travel.', ring: [-19.5, 12, 2.2], cond: () => tineH() < 0.6 },
+      park()]; } },
+  { title: 'Timed job: field to wagon', start: [26, 0, 0], timer: 420,
+    blurb: 'Seven minutes. Bring two bales from the field, under the power line, to the hay wagon. A farm hand is walking in the yard: stop when they are near the loader. Every safety habit counts.',
+    setup: () => { addBale(56, -6, 0); addBale(60, 8, 0); WK.on = true; WK.path = [[-6, -2], [10, -12], [10, 4], [-12, 4], [-12, -14]]; WK.x = -6; WK.z = -2; WK.k = 0; },
+    steps: () => { const [a, c] = BALES; const onDeck = (b) => b.st === 'ground' && b.where === 'wagon' && !T.bale;
+      return [ready(), { t: 'Put BOTH field bales on the hay wagon deck', hint: 'Spear (low, level), clamp, carry low, raise only when stopped at the wagon, set it on, back away.', count: true, check: () => onDeck(a) && onDeck(c) && Math.hypot(T.x - c.x, T.z - c.z) > 4.5 && Math.hypot(T.x - a.x, T.z - a.z) > 4.5 },
+        { ...park(), count: true }]; } },
+  { title: 'Free drive', start: [0, 0, 0], free: true,
+    blurb: 'No goals and no points. Bales in the field and the yard: stack them, load the wagon, feed the cows, try the hill (carefully).',
+    setup: () => { for (let k = 0; k < 6; k++) addBale(52 + (k % 3) * 12, -16 + Math.floor(k / 3) * 22, 0); addBale(STACK.x, STACK.z, 0); addBale(-12, 10, Math.PI); },
+    steps: () => [{ t: 'Free drive: go anywhere', hint: 'The field is east, past the power line. The pen and the wagon are west.', check: () => false }] },
+];
+
+function resetTractor(x, z, h) {
+  if (T.bale) { const b = T.bale; T.bale = null; b.st = 'ground'; b.y = ground(b.x, b.z) + BR; placeBale(b); }
+  Object.assign(T, { x, z, h, v: 0, steer: 0, pitch: 0, roll: 0, tipped: false, tipT: 0, risk: 0, aLat: 0, boom: A_MIN, curl: 0, clamp: false, clampPos: 0, wobble: 0 });
+  T.boom = boomForHeight(0.1); T.y = ground(x, z); camSnap = true;
+}
+function boomForHeight(hgt) { let lo = A_MIN, hi = A_MAX; for (let k = 0; k < 30; k++) { const m = (lo + hi) / 2; if (loaderPose(m, 0).low < hgt) lo = m; else hi = m; } return lo; }
+function startLesson(n) {
+  const d = LESSONS[n]; if (!d) return;
+  while (LESSONG.children.length) LESSONG.remove(LESSONG.children[0]); CONES.length = 0;
+  for (const b of BALES) BALEG.remove(b.m); BALES.length = 0; T.bale = null;
+  WK.on = false; WK.g.visible = false;
+  Object.assign(L, { n, def: d, on: true, done: false, step: 0, t0: now, flags: {}, ri: 0, timer: d.timer || 0, hold: 0 });
+  MISTAKES.length = 0; for (const k in lastM) delete lastM[k]; showScore();
+  $('tipBox').hidden = true; $('minus').hidden = true; $('msg').hidden = true; tipT = minusT = msgT = 0; $('rollCard').hidden = true;
+  resetTractor(...d.start); T.belt = false; T.park = true; T.shut = 0;
+  L.reset = d.start.slice();
+  if (d.setup) d.setup();
+  L.steps = d.steps();
+  $('timer').hidden = !d.timer;
+  ['menu', 'start', 'done', 'mlist', 'quiz'].forEach(id => $(id).hidden = true);
+  if (VOC.on) toggleVocab();
+  setView('cab');
+  enterStep();
+  try { history.replaceState(null, '', location.pathname + '?lesson=' + n); } catch (e) { }
+}
+const txt = (v) => typeof v === 'function' ? v() : (v || '');
+function enterStep() { const s = L.steps[L.step]; L.ri = 0; L.hold = 0; if (s && s.onEnter) s.onEnter(); updGoal(); }
+function updGoal() {
+  const s = L.steps[L.step]; if (!s) return;
+  $('goalStep').textContent = L.def.free ? 'FREE DRIVE' : 'LESSON ' + L.n + ' · STEP ' + (L.step + 1) + ' OF ' + L.steps.length;
+  $('goalText').textContent = txt(s.t) + (s.rings ? '  (' + L.ri + ' of ' + s.rings.length + ')' : '');
+  $('goalHint').textContent = txt(s.hint);
+  $('dTgt').textContent = s.tgt ? 'TARGET ' + s.tgt[0].toFixed(1) + ' m · ' + s.tgt[1] + '°' : '';
+}
+function curRing() { const s = L.steps[L.step]; if (!s) return null; if (s.rings) return s.rings[L.ri] || null; return typeof s.ring === 'function' ? s.ring() : s.ring || null; }
+function lessonTick(dt) {
+  if (!L.on || L.done) return;
+  const s = L.steps[L.step]; if (!s) return;
+  if (L.timer && s.count) { L.timer -= dt; $('timer').textContent = mmss(Math.max(0, L.timer)); if (L.timer <= 0) { finish(true); return; } }
+  let done = false;
+  if (s.rings) {
+    const r = s.rings[L.ri];
+    if (r && at(r[0], r[1], r[2])) { L.ri++; tickSound(); L.reset = [T.x, T.z, T.h]; updGoal(); }
+    done = L.ri >= s.rings.length;
+  } else if (s.ring && !s.check) {
+    const r = curRing(); done = at(r[0], r[1], r[2]) && (!r[3] || stopped()) && (!s.cond || s.cond());
+  } else done = !!s.check();
+  if (done) {
+    L.step++; tickSound(); L.reset = [T.x, T.z, T.h];
+    if (L.step >= L.steps.length) { finish(false); return; }
+    enterStep();
+  }
+}
+function finish(timeUp) {
+  L.done = true; showRing(null);
+  const n = MISTAKES.length;
+  $('doneTitle').textContent = timeUp ? 'Time is up!' : 'Lesson ' + L.n + ' complete!';
+  const v = $('doneVerdict');
+  if (testMode()) { const pass = !timeUp && n <= 3; v.hidden = false; v.className = pass ? 'pass' : 'fail'; v.textContent = pass ? 'PASS' : 'NOT YET'; } else v.hidden = true;
+  let t = 'Time ' + mmss(now - L.t0) + ' · Points: ' + (n ? '−' + n : '0') + '.';
+  if (!n) t += ' A clean run: no mistakes!';
+  if (testMode()) t += ' PASS = 3 mistakes or fewer.';
+  $('doneText').textContent = t; fillList($('doneList'));
+  $('doneNext').hidden = L.n >= LESSONS.length - 1;
+  $('done').hidden = false;
+  if (!timeUp) { try { const d = JSON.parse(localStorage.getItem('baleReadyDone') || '{}'); d[L.n] = 1; localStorage.setItem('baleReadyDone', JSON.stringify(d)); } catch (e) { } }
+}
+
+// ---------- safety rules (each one -1) ----------
+function safety(dt) {
+  if (!L.on || L.done || L.def.free || T.tipped) return;
+  const sp = Math.abs(T.v), th = tineH();
+  if (sp > 0.5 && !T.belt) mistake('NO SEATBELT', 'Buckle up before you move. In a rollover the ROPS frame only protects you if the seatbelt keeps you inside it.');
+  const nearDrop = at(STACK.x, STACK.z, 7.5) || Math.hypot(T.x - (WAGON.x0 + WAGON.x1) / 2, T.z - (WAGON.z0 + WAGON.z1) / 2) < 8 || at(FEEDER.x, FEEDER.z, 6.5);
+  if (loaded() && sp > 0.8 && th > 1.0 && !nearDrop) mistake('BALE CARRIED HIGH', 'Carry bales LOW (about knee height) when you travel. High loads make the tractor tippy and block your view. Raise only when stopped at the stack or wagon.');
+  if (!loaded() && sp > 1.5 && th > 2.2) mistake('TRAVELLED WITH THE LOADER UP', 'Lower the loader before you drive anywhere: it is tippier and you can\'t see well.');
+  if (loaded() && T.risk > 0.62) mistake('TURNED TOO FAST WITH A LOAD', 'Slow right down before you turn with a bale. The load pushes the tractor toward a rollover.');
+  if (loaded() && T.liftedOpen) mistake('LIFTED WITHOUT CLAMPING', 'Close the clamp BEFORE you lift. An unclamped bale can roll back down the loader arms onto the cab.');
+  // side slope (across the hill or into the ditch) with a load up
+  if (loaded() && th > 0.9 && Math.abs(T.roll) > 7 * DEG) mistake('ACROSS A SLOPE WITH A LOAD UP', 'On a slope, keep the load low and drive straight up or down it, not across. Sideways on a hill is how tractors roll.');
+  // power line: raising near it, touching it
+  const dW = Math.abs(loaderTipX() - WIRE_X);
+  if (dW < 5 && th > 1.6) mistake('LOADER UP NEAR THE POWER LINE', 'Keep the loader DOWN near overhead power lines. Look up before you raise it. Stay well away: power can jump to the loader.');
+  if (dW < 1.4 && topOfLoad() > WIRE_Y - 0.1) {
+    if (mistake('TOUCHED THE POWER LINE', 'If you ever touch a power line: STAY IN THE CAB, call 911 and the power company, and back away only if you can. If you must get out (fire), JUMP clear with both feet together and shuffle away.', 8)) { sparks(); msg('⚡ The loader hit the power line! Stay in the cab.', 4); }
+  }
+  // people near the loader
+  if (WK.on && Math.hypot(WK.x - T.x, WK.z - T.z) < 7 && (sp > 0.4 || th > 1.2)) mistake('PERSON NEAR THE LOADER', 'Stop and wait when someone is near the tractor or under the loader. Only move on when they are well clear.');
+}
+function loaderTipX() { const P = loaderPose(); return toWorld(P.px, 0)[0]; }
+function topOfLoad() { const P = loaderPose(); let top = P.py + T.y + 1.2 * Math.cos(T.curl * DEG); if (T.bale) top = Math.max(top, T.bale.y + BR); return top; }
+let sparkT = 0; function sparks() { sparkT = 1.2; beep(120, 0, 0.5, 0.15, 'sawtooth'); hap('crash'); }
+
+// ---------- quiz (lesson 0) ----------
+let quizQ = [], quizK = 0;
+function openQuiz() {
+  quizQ = [
+    ['You push the loader joystick FORWARD. What happens?', ['The loader goes DOWN', 'The loader goes UP', 'The tractor drives forward'], 0],
+    ['How high should you carry a bale when you drive?', ['As high as it goes, so you can see under it', 'LOW, about knee height', 'It doesn\'t matter'], 1],
+    ['Why wear the seatbelt in a tractor with a ROPS?', ['It is the law in cars only', 'It keeps you inside the protective frame if the tractor rolls', 'So the tractor starts'], 1],
+  ];
+  quizK = 0; showQ(); $('quiz').hidden = false;
+}
+function showQ() {
+  const q = quizQ[quizK]; $('quizTitle').textContent = 'Quick quiz: question ' + (quizK + 1) + ' of ' + quizQ.length; $('quizQ').textContent = q[0];
+  const bx = $('quizOpts'); bx.innerHTML = '';
+  q[1].forEach((o, i) => { const b = document.createElement('button'); b.textContent = (i + 1) + '. ' + o; b.onclick = () => answer(i); bx.appendChild(b); });
+}
+function answer(i) {
+  const q = quizQ[quizK], b = $('quizOpts').children[i]; if (!b) return;
+  if (i !== q[2]) { b.classList.add('bad'); msg('Not quite. Try again!', 1.5); return; }
+  b.classList.add('good'); tickSound();
+  setTimeout(() => { quizK++; if (quizK >= quizQ.length) { $('quiz').hidden = true; L.flags.quiz = 1; } else showQ(); }, 450);
+}
+
+// ---------- cards ----------
+function openMenu() {
+  const bx = $('menuList'); bx.innerHTML = '';
+  let done = {}; try { done = JSON.parse(localStorage.getItem('baleReadyDone') || '{}'); } catch (e) { }
+  LESSONS.forEach((d, i) => { const b = document.createElement('button'); b.className = 'item' + (done[i] ? ' done' : ''); b.innerHTML = '<b></b><span></span>'; b.firstChild.textContent = (d.free ? '' : i + ' · ') + d.title; b.lastChild.textContent = d.blurb; b.onclick = () => openStart(i); bx.appendChild(b); });
+  $('menu').hidden = false;
+}
+let pendingLesson = 0;
+function openStart(n) {
+  pendingLesson = n; const d = LESSONS[n];
+  $('menu').hidden = true; $('done').hidden = true; $('startTitle').textContent = (d.free ? '' : 'Lesson ' + n + ': ') + d.title; $('startText').textContent = d.blurb;
+  $('startGoals').textContent = d.free ? 'No points in free drive.' : (testMode() ? 'TEST mode: mistakes show on the finish card. PASS = 3 mistakes or fewer. ' : 'PRACTICE mode: each mistake shows a −1 and a tip. ') + 'Each mistake costs 1 point and you keep going.' + (d.timer ? ' You have ' + mmss(d.timer) + '.' : '');
+  $('start').hidden = false;
+}
+$('goBtn').onclick = () => { startAudio(); startLesson(pendingLesson); };
+$('startMenu').onclick = () => { $('start').hidden = true; openMenu(); };
+$('lessonBtn').onclick = () => openMenu();
+$('menuClose').onclick = () => { $('menu').hidden = true; if (!L.on) openStart(0); };
+$('doneNext').onclick = () => openStart(Math.min(LESSONS.length - 1, L.n + 1));
+$('doneAgain').onclick = () => startLesson(L.n);
+$('doneMenu').onclick = () => { $('done').hidden = true; openMenu(); };
+$('mistBtn').onclick = () => { fillList($('mlistOl')); $('mlist').hidden = false; };
+$('ptsChip').onclick = () => $('mistBtn').click();
+$('mlistClose').onclick = () => { $('mlist').hidden = true; };
+$('mlistRestart').onclick = () => startLesson(L.on ? L.n : 0);
+$('unpause').onclick = () => togglePause(false);
+$('resetBtn').onclick = () => tractorReset();
+$('rollReset').onclick = () => tractorReset();
+function tractorReset() { if (!L.on) return; const r = L.reset || L.def.start; resetTractor(r[0], r[1], r[2]); $('rollCard').hidden = true; msg('Tractor reset', 1.4); }
+
+// ---------- controls that toggle ----------
+function setShuttle(d) {
+  if (T.tipped) return;
+  if (d === undefined) d = T.shut === 1 ? -1 : 1;
+  if (d !== T.shut && Math.abs(T.v) > 0.6) { msg('Slow down to a stop before you shuttle', 1.6); return; }
+  T.shut = d; clickSound(); hap('tap');
+}
+function toggleClamp() { T.clamp = !T.clamp; clickSound(); hydSound(); }
+function toggleBelt() { T.belt = !T.belt; clickSound(); msg(T.belt ? 'Seatbelt ON' : 'Seatbelt OFF', 1); }
+function togglePark() { T.park = !T.park; if (T.park) { T.shut = 0; if (tineH() > 0.6 && L.on && !L.def.free && L.n !== 2) mistake('PARKED WITH THE LOADER UP', 'Lower the loader to the ground BEFORE you set the park brake and leave the seat. A raised loader can drop on someone.'); } clickSound(); msg(T.park ? 'Park brake ON (shuttle in neutral)' : 'Park brake OFF', 1.2); }
+
+// ---------- inputs: keyboard ----------
+const keys = new Set();
+addEventListener('keydown', (e) => {
+  if (e.target && /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+  startAudio();
+  const c = e.code;
+  if (!$('start').hidden && (c === 'Enter' || c === 'Space')) { e.preventDefault(); $('goBtn').click(); return; }
+  if (!$('quiz').hidden && /^Digit[123]$/.test(c)) { answer(+c.slice(5) - 1); return; }
+  if (!$('rollCard').hidden && (c === 'Enter' || c === 'Space' || c === 'Backspace')) { e.preventDefault(); tractorReset(); return; }
+  if (/^(Arrow|Space|Backspace)/.test(c)) e.preventDefault();
+  if (keys.has(c)) return; keys.add(c);
+  keyAction(c);
+});
+addEventListener('keyup', (e) => keys.delete(e.code));
+addEventListener('blur', () => keys.clear());
+function keyAction(c) {
+  if (c === 'Escape') { toggleSettings(); return; }
+  if (c === 'KeyP') { togglePause(); return; }
+  if (c === 'KeyM') { $('mistBtn').click(); return; }
+  if (paused) return;
+  if (c === 'KeyV') cycleView();
+  else if (c === 'KeyG') toggleVocab();
+  else if (c === 'KeyR') setShuttle();
+  else if (c === 'KeyC') toggleClamp();
+  else if (c === 'KeyB') toggleBelt();
+  else if (c === 'Space') togglePark();
+  else if (c === 'Backspace') tractorReset();
+  else if (c === 'KeyH') { T.horn = 0.5; hornSound(); }
+}
+function togglePause(v) { paused = v === undefined ? !paused : v; $('pauseCard').hidden = !paused; $('pauseBtn').classList.toggle('on', paused); if (paused) audioQuiet(); }
+
+// ---------- inputs: touch (phones) ----------
+const TOUCH = { st: null, jx: null, jy: null };
+function drag(el, fn, done) {
+  let on = false;
+  el.addEventListener('pointerdown', (e) => { e.preventDefault(); startAudio(); try { el.setPointerCapture(e.pointerId); } catch (er) { } on = true; fn(e); });
+  el.addEventListener('pointermove', (e) => { if (on) fn(e); });
+  const up = () => { on = false; done(); }; el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up); el.addEventListener('lostpointercapture', up);
+}
+drag($('steerPad'), (e) => { const r = $('steerPad').getBoundingClientRect(); TOUCH.st = clamp((e.clientX - (r.left + r.width / 2)) / (r.width / 2 - 30), -1, 1); }, () => { TOUCH.st = null; });
+drag($('joy'), (e) => { const r = $('joy').getBoundingClientRect(), R = r.width / 2 - 22; TOUCH.jx = clamp((e.clientX - (r.left + r.width / 2)) / R, -1, 1); TOUCH.jy = clamp((e.clientY - (r.top + r.height / 2)) / R, -1, 1); }, () => { TOUCH.jx = TOUCH.jy = null; });
+$('clampBtn').onclick = () => toggleClamp();
+$('tShut').onclick = () => setShuttle(); $('tBelt').onclick = () => toggleBelt(); $('tPark').onclick = () => togglePark();
+function touchOn() { return SET.touch === 'on' || (SET.touch === 'auto' && (matchMedia('(pointer: coarse)').matches || QS.get('touch') === '1')); }
+function paintTouchSet() { document.body.classList.toggle('touch', touchOn()); $('touchBtn').textContent = 'SCREEN CONTROLS: ' + SET.touch.toUpperCase(); }
+$('touchBtn').onclick = () => { SET.touch = SET.touch === 'auto' ? 'on' : SET.touch === 'on' ? 'off' : 'auto'; saveSet(); paintTouchSet(); };
+// phones: the site's throttle slider (up = forward, down = reverse) and TURN TO STEER from /assets/phonedrive.js
+const PD = window.PhoneDrive || null;
+if (PD) { try { PD.init({ mode: 'twoway' }); PD.buildSettings($('pdBox')); } catch (e) { } }
+
+// ---------- game controller (USB or Bluetooth) ----------
+// The browser Gamepad API, auto-detected (same approach as Sky Ready): 'standard' layout (Xbox / PlayStation / most others).
+const HAP = window.Haptics || null;
+function hap(n) { try { if (HAP && HAP.enabled()) HAP.play(n); } catch (e) { } }
+const PAD = { on: false, prev: [], active: false, st: 0, thr: 0, brk: 0, jx: 0, jy: 0, look: 0 };
+const DZ = (v, z = 0.15) => Math.abs(v) < z ? 0 : (v - Math.sign(v) * z) / (1 - z);
+function padName(id) { return /xbox|xinput/i.test(id) ? 'Xbox controller' : /054c|dualshock|dualsense|playstation|wireless controller/i.test(id) ? 'PlayStation controller' : (id.replace(/\(.*?\)/g, '').trim() || 'Game controller'); }
+function getPad() { const ps = navigator.getGamepads ? navigator.getGamepads() : []; for (const g of ps || []) if (g && g.connected) return g; return null; }
+addEventListener('gamepadconnected', (e) => { msg('Controller connected: ' + padName(e.gamepad.id), 3); });
+addEventListener('gamepaddisconnected', () => { PAD.active = false; msg('Controller disconnected. Keyboard and screen controls are back.', 3); });
+function padPoll() {
+  const gp = getPad(); PAD.on = !!gp;
+  if (!gp) { PAD.active = false; return; }
+  const ax = gp.axes || [], b = gp.buttons || [];
+  const val = (i) => b[i] ? (typeof b[i] === 'object' ? (b[i].value || (b[i].pressed ? 1 : 0)) : b[i]) : 0;
+  const down = (i) => val(i) > 0.5;
+  const edge = (i, fn) => { if (down(i) && !PAD.prev[i]) fn(); };
+  PAD.st = DZ(ax[0] || 0); PAD.jx = DZ(ax[2] || 0); PAD.jy = DZ(ax[3] || 0);
+  PAD.thr = val(7) > 0.05 ? val(7) : 0; PAD.brk = val(6) > 0.05 ? val(6) : 0;
+  PAD.look = (down(5) ? 1 : 0) - (down(4) ? 1 : 0);
+  if (!$('start').hidden) { edge(0, () => $('goBtn').click()); edge(9, () => $('goBtn').click()); }
+  else if (!$('quiz').hidden) { edge(0, () => answer(0)); edge(1, () => answer(1)); edge(2, () => answer(2)); }
+  else if (!$('rollCard').hidden) { edge(0, () => tractorReset()); }
+  else if (!$('done').hidden) { edge(0, () => $('doneNext').hidden ? $('doneAgain').click() : $('doneNext').click()); }
+  else {
+    edge(0, () => keyAction('KeyC')); edge(1, () => keyAction('KeyR')); edge(2, () => keyAction('KeyB')); edge(3, () => keyAction('KeyV'));
+    edge(8, () => keyAction('KeyG')); edge(9, () => keyAction('KeyP')); edge(13, () => keyAction('Space')); edge(12, () => keyAction('KeyH'));
+  }
+  if (PAD.st || PAD.jx || PAD.jy || PAD.thr || PAD.brk || b.some(x => x && x.pressed)) PAD.active = true;
+  PAD.prev = b.map((x, i) => down(i));
+  if (!$('setPanel').hidden) {
+    const bt = b.map((x, i) => x && x.pressed ? i : null).filter(x => x !== null);
+    $('padTest').innerHTML = '<b></b><br>Steer <b>' + PAD.st.toFixed(2) + '</b> · throttle <b>' + Math.round(PAD.thr * 100) + '%</b> · brake <b>' + Math.round(PAD.brk * 100) + '%</b> · loader stick <b>' + PAD.jx.toFixed(2) + ', ' + PAD.jy.toFixed(2) + '</b><br>Buttons pressed: <b>' + (bt.length ? bt.join(', ') : 'none') + '</b><br><small>' + ax.map((v, i) => 'axis ' + i + ': ' + (+v).toFixed(2)).join(' · ') + '</small>';
+    $('padTest').firstChild.textContent = padName(gp.id) + (gp.mapping === 'standard' ? ' · standard layout' : ' · not a standard layout (buttons may differ)');
+  }
+}
+
+// combine keyboard, touch, the phone slider and the controller
+function readInputs(dt) {
+  const k = (c) => keys.has(c);
+  let thr = k('KeyW') ? 1 : 0, brk = k('KeyS') ? 1 : 0, st = (k('KeyD') ? 1 : 0) - (k('KeyA') ? 1 : 0);
+  let jx = (k('KeyL') ? 1 : 0) - (k('KeyJ') ? 1 : 0), jy = (k('KeyK') ? -1 : 0) + (k('KeyI') ? 1 : 0);   // jx + = dump, jy + = raise
+  const kbSt = !!st;
+  if (TOUCH.st !== null) st = TOUCH.st;
+  if (TOUCH.jx !== null) { jx = TOUCH.jx; jy = TOUCH.jy; }
+  if (PD) { const ps = PD.steer && PD.steer(); if (ps !== null && ps !== undefined && TOUCH.st === null) st = ps;
+    if (PD.sliderOn && PD.sliderOn()) { const sl = PD.throttle(); if (sl.v) { const want = Math.sign(sl.v), m = Math.abs(sl.v);
+      if (T.shut !== want) { if (stopped() && !T.park) T.shut = want; else brk = Math.max(brk, m); }
+      if (T.shut === want) thr = Math.max(thr, m); } } }
+  if (PAD.active) { if (PAD.st) st = PAD.st; if (PAD.thr) thr = PAD.thr; if (PAD.brk) brk = PAD.brk; if (PAD.jx || PAD.jy) { jx = PAD.jx; jy = PAD.jy; } }
+  if (OVR) { if (OVR.thr !== undefined) thr = OVR.thr; if (OVR.brk !== undefined) brk = OVR.brk; if (OVR.st !== undefined) st = OVR.st; if (OVR.jx !== undefined) jx = OVR.jx; if (OVR.jy !== undefined) jy = OVR.jy; }
+  I.thr = thr; I.brk = brk; I.lift = jy; I.crl = -jx;   // left on the stick (jx < 0) = curl back
+  I.st += clamp(st - I.st, -(kbSt ? 2.2 : 10) * dt, (kbSt ? 2.2 : 10) * dt);
+  const lk = (k('ArrowRight') ? 1 : 0) - (k('ArrowLeft') ? 1 : 0) || (PAD.active ? PAD.look : 0);
+  T.look += clamp(lk * 75 * DEG - T.look, -3 * dt, 3 * dt);
+  I.jx = jx; I.jy = jy;
+}
+
+// ---------- physics ----------
+function step(dt) {
+  if (paused) return;
+  now += dt;
+  readInputs(dt);
+  if (T.tipped) { T.tipT += dt; T.v = 0; T.roll += (T.tipSide * 88 * DEG - T.roll) * Math.min(1, dt * 3); if (T.tipT > 1.3 && $('rollCard').hidden && L.on) $('rollCard').hidden = false; return; }
+  // loader hydraulics (slower with a bale on)
+  const rate = loaded() ? 0.8 : 1;
+  const b0 = T.boom, c0 = T.curl;
+  T.boom = clamp(T.boom + I.lift * 17 * DEG * rate * dt, A_MIN, A_MAX);
+  T.curl = clamp(T.curl + I.crl * 45 * rate * dt, C_MIN, C_MAX);
+  if (loaderPose().low < 0.03 && loaderPose().low < loaderPose(b0, c0).low) { T.boom = b0; T.curl = c0; }
+  if (T.bale) { positionHeld(); if (baleBlocked() && !T.wasBlocked) { T.boom = b0; T.curl = c0; positionHeld(); } }
+  T.clampPos = clamp(T.clampPos + (T.clamp ? 1 : -1) * dt * 1.6, 0, 1);
+  if (T.bale && !T.clamp && T.boom > b0 + 1e-6 && baleBottom() > 0.35) T.liftedOpen = true; else T.liftedOpen = false;
+  T.hyd = Math.abs(T.boom - b0) + Math.abs(T.curl - c0) * DEG > 1e-5;
+  // drive
+  const dir = T.shut;
+  let a = 0;
+  if (T.park) a = -Math.sign(T.v) * Math.min(Math.abs(T.v) / dt, 8);
+  else {
+    if (dir && I.thr > 0) a += dir * ACC * I.thr;
+    else if (!dir && I.thr > 0.2 && !L.flags.nmsg) { L.flags.nmsg = 1; msg('The shuttle is in NEUTRAL: press R for forward', 2); }
+    const vmax = dir < 0 ? VREV : VMAX * (inRect(FIELD, T.x, T.z) || inRect(YARD, T.x, T.z) ? 1 : 0.8);
+    if (dir && Math.abs(T.v) > vmax) a = -Math.sign(T.v) * 2;
+    const drag = 0.25 + 0.08 * Math.abs(T.v);
+    a -= Math.sign(T.v) * Math.min(Math.abs(T.v) / dt, drag + BRAKE * I.brk + (I.thr === 0 ? 0.4 : 0));
+    // slope pulls you down hill
+    const gx = (ground(T.x + Math.cos(T.h), T.z + Math.sin(T.h)) - ground(T.x - Math.cos(T.h), T.z - Math.sin(T.h))) / 2;
+    a -= 9.8 * gx * 0.6;
+  }
+  T.v += a * dt;
+  if (T.park && Math.abs(T.v) < 0.02) T.v = 0;
+  if (!dir && Math.abs(T.v) < 0.05 && !T.park) T.v *= 0.9;
+  // steering: slower wheel at speed
+  const want = I.st * DMAX * (1 - 0.35 * clamp(Math.abs(T.v) / VMAX, 0, 1));
+  T.steer += clamp(want - T.steer, -1.6 * dt, 1.6 * dt);
+  const curv = Math.tan(T.steer) / WB;
+  const ox = T.x, oz = T.z, oh = T.h;
+  T.h += T.v * curv * dt;
+  T.x += Math.cos(T.h) * T.v * dt; T.z += Math.sin(T.h) * T.v * dt;
+  if (collide()) { T.x = ox; T.z = oz; T.h = oh; }
+  // terrain pose: pitch and roll from four ground samples
+  const c = Math.cos(T.h), s = Math.sin(T.h);
+  const gF = ground(T.x + c * WB, T.z + s * WB), gR = ground(T.x, T.z);
+  const gL = ground(T.x + c * 1.2 + s * 0.9, T.z + s * 1.2 - c * 0.9), gRt = ground(T.x + c * 1.2 - s * 0.9, T.z + s * 1.2 + c * 0.9);
+  T.y = gR; T.pitch = Math.atan2(gF - gR, WB); T.roll = Math.atan2(gL - gRt, 1.8);
+  // stability: sideways push (turning + side slope) against the centre of gravity height
+  T.aLat = T.v * T.v * curv;
+  const hb = T.bale ? T.bale.y - T.y : 0;
+  const hcg = T.bale ? (M_TR * HCG_TR + M_BALE * hb) / (M_TR + M_BALE) : HCG_TR;
+  const push = -T.aLat + 9.8 * Math.sin(T.roll);   // sideways push toward the right side (+) in g-units * g
+  T.risk = Math.abs(push) * hcg / (9.8 * KSTAB) * (T.bale ? 1 + 0.15 * Math.max(0, hb - 1) : 1);
+  if (T.risk > 1 && !T.tipped) rollover(Math.sign(push) || 1);
+  // the bale on the tines, the worker, cones, bales in the way
+  tryPick(); bales(dt);
+  if (T.bale) { if (baleBlocked() && !T.wasBlocked) { T.x = ox; T.z = oz; T.h = oh; T.v = 0; positionHeld(); msg(baleBlocked.why, 1.6); } T.wasBlocked = !!baleBlocked(); } else T.wasBlocked = false;
+  worker(dt); pushBales();
+  safety(dt); lessonTick(dt);
+}
+function rollover(sd) {
+  setView('chase');
+  T.tipped = true; T.tipT = 0; T.tipSide = sd || 1; bumpSound(); hap('crash');
+  const hi = T.bale && baleBottom() > 1, sl = Math.abs(T.roll) > 8 * DEG;
+  $('rollWhy').textContent = (hi ? 'The bale was up high: that raises the centre of gravity, so it takes much less to tip over. ' : '') +
+    (sl ? 'The tractor was sideways on a slope. ' : '') + (Math.abs(T.v) > 2 ? 'Turning that fast pushed the tractor sideways (like you sliding in a car seat on a sharp corner). ' : '') +
+    'Slow down, keep the load low, and drive straight up and down slopes.';
+  if (T.bale) release('fell');
+  mistake('ROLLOVER', 'Rollovers are the number one cause of farm deaths in Canada. Load low, go slow on turns and slopes, wear the seatbelt.', 1);
+}
+// tractor footprint as circles (local x along the body)
+function bodyCircles() { const c = Math.cos(T.h), s = Math.sin(T.h); return [[-0.9, 1.0], [0.3, 1.0], [1.5, 0.9], [2.6, 0.5]].map(([x, r]) => [T.x + c * x, T.z + s * x, r]); }
+function collide() {
+  for (const [cx, cz, r] of bodyCircles()) for (const o of OBST) {
+    const nx = clamp(cx, o.x0, o.x1), nz = clamp(cz, o.z0, o.z1);
+    if (Math.hypot(cx - nx, cz - nz) < r) {
+      if (Math.abs(T.v) > 0.6) { mistake('HIT ' + o.thing, 'Slow down near things and watch where the loader and the back of the tractor swing.'); bumpSound(); }
+      T.v = 0; return true;
+    }
+  }
+  for (const k of CONES) if (!k.hit && bodyCircles().some(([cx, cz]) => Math.hypot(cx - k.x, cz - k.z) < 1.2)) { k.hit = true; k.m.rotation.z = 1.4; mistake('HIT A CONE', 'Turn sooner and slower. The back wheels cut inside the front wheels.'); }
+  // the loader frame against the wagon deck edge when the tines are below the deck
+  const P = loaderPose(); const [fx, fz] = toWorld(P.px + 0.2, 0);
+  if (inRect({ x0: WAGON.x0, x1: WAGON.x1, z0: WAGON.z0, z1: WAGON.z1 }, fx, fz) && P.low + T.y < WAGON.y - 0.05 && T.v > 0) { T.v = 0; msg('Raise the bale over the deck first', 1.5); return true; }
+  return false;
+}
+function pushBales() {
+  for (const b of BALES) {
+    if (b.st === 'held' || b.where === 'stack' || b.where === 'wagon') continue;
+    for (const [cx, cz, r] of bodyCircles()) { const dx = b.x - cx, dz = b.z - cz, d = Math.hypot(dx, dz), m = r + BR; if (d < m && d > 0.01) { b.x += dx / d * (m - d); b.z += dz / d * (m - d); b.y = ground(b.x, b.z) + BR; placeBale(b); } }
+  }
+}
+// a held bale can't go through the wagon deck, the top of a bale, or the feeder rail: raise it first
+function positionHeld() { const b = T.bale; if (!b) return; const P = loaderPose(), [wx, wz] = toWorld(P.bx, 0); b.x = wx; b.z = wz; b.y = P.by + T.y; }
+function baleBlocked() {
+  const b = T.bale; if (!b) return false; const bot = baleBottom();
+  const d = Math.hypot(b.x - FEEDER.x, b.z - FEEDER.z);
+  if (Math.abs(d - FEEDER.r) < BR && bot < FEEDER.h) { baleBlocked.why = 'Lift the bale over the feeder rail (about 1.15 m)'; return true; }
+  if (overSupport(b) && bot < supportGap(b) - 0.05) { baleBlocked.why = 'Raise the bale above it first'; return true; }
+  return false;
+}
+function worker(dt) {
+  if (!WK.on) return; WK.g.visible = true;
+  const tgt = WK.path[WK.k], dx = tgt[0] - WK.x, dz = tgt[1] - WK.z, d = Math.hypot(dx, dz);
+  const close = Math.hypot(WK.x - T.x, WK.z - T.z);
+  if (close < 4) { const ax = WK.x - T.x, az = WK.z - T.z; WK.x += ax / close * 1.4 * dt; WK.z += az / close * 1.4 * dt; WK.g.rotation.y = -Math.atan2(az, ax) + Math.PI / 2; }   // the tractor is right there: they step back
+  else if (d < 0.3) WK.k = (WK.k + 1) % WK.path.length; else { WK.x += dx / d * 1.1 * dt; WK.z += dz / d * 1.1 * dt; WK.g.rotation.y = -Math.atan2(dz, dx) + Math.PI / 2; }
+  WK.g.position.set(WK.x, ground(WK.x, WK.z), WK.z);
+  if (close < 2.2 && Math.abs(T.v) > 0.3) { T.v = 0; mistake('NEARLY HIT THE FARM HAND', 'Always know where people are. Stop and let them get well clear before you move.'); }
+}
+
+// ---------- pose the meshes ----------
+function updateTractor(dt) {
+  const R = TR.root;
+  R.position.set(T.x, T.y + (T.tipped ? Math.sin(Math.abs(T.roll)) * 0.9 : 0), T.z); R.rotation.set(T.roll, -T.h, T.pitch, 'YZX');
+  TR.boom.rotation.z = T.boom;
+  TR.att.rotation.z = T.curl * DEG - T.boom;
+  TR.clamp.rotation.z = (1 - T.clampPos) * 0.6 - 0.05;
+  const P = loaderPose();
+  TR.cyl.forEach((m) => { const ax = 0.6, ay = 1.0, bx = TOWER[0] + 1.1 * Math.cos(T.boom), by = TOWER[1] + 1.1 * Math.sin(T.boom); const L2 = Math.hypot(bx - ax, by - ay); m.scale.x = L2; m.position.set((ax + bx) / 2, (ay + by) / 2, m.position.z); m.rotation.z = Math.atan2(by - ay, bx - ax); });
+  for (const w of TR.wheels) { if (w.front) w.piv.rotation.y = -T.steer; w.t.rotation.y -= T.v * dt / w.r; }
+  TR.wheel.rotation.x = T.steer * 4;
+  TR.shuttle.rotation.z = -T.shut * 0.35;
+  TR.joy.rotation.set(I.jx * 0.35, 0, -I.jy * 0.35);
+  // joystick picture on screen
+  const k = $('joyKnob'); k.style.left = 'calc(50% + ' + (I.jx * 34).toFixed(1) + '%)'; k.style.top = 'calc(50% + ' + (I.jy * 34).toFixed(1) + '%)';
+  $('steerKnob').style.left = 'calc(50% + ' + (I.st * 38).toFixed(1) + '%)';
+}
+
+// ---------- camera: cab or chase ----------
+let viewMode = 'cab', camSnap = true, vocabView = false;
+const camPos = new THREE.Vector3(), camLook = new THREE.Vector3();
+function setView(v) { viewMode = v; $('viewBtn').innerHTML = 'VIEW: ' + (v === 'cab' ? 'CAB' : 'CHASE') + '<kbd>V</kbd>'; camSnap = true; }
+function cycleView() { setView(viewMode === 'cab' ? 'chase' : 'cab'); }
+function updateCamera(dt) {
+  const c = Math.cos(T.h), s = Math.sin(T.h);
+  if (vocabView) {
+    const [x, z] = toWorld(1.3, 0); camera.position.set(x - s * 9 + c * 3, T.y + 4.2, z + c * 9 + s * 3); camera.lookAt(x, T.y + 1.6, z); return;
+  }
+  if (viewMode === 'cab') {
+    TR.root.updateMatrixWorld(); const p = new THREE.Vector3(); TR.cab.getWorldPosition(p);
+    camera.position.copy(p);
+    const a = T.h + T.look, P = loaderPose();
+    const down = 0.14 - (P.py > 2.6 ? 0.1 : 0);
+    camera.lookAt(p.x + Math.cos(a) * 10, p.y - down * 10 + Math.sin(T.pitch) * 10, p.z + Math.sin(a) * 10);
+    return;
+  }
+  const a = T.h + T.look * 1.5;
+  const want = new THREE.Vector3(T.x - Math.cos(a) * 11, T.y + 5.5, T.z - Math.sin(a) * 11);
+  const look = new THREE.Vector3(T.x + c * 3, T.y + 1.6, T.z + s * 3);
+  if (camSnap) { camPos.copy(want); camLook.copy(look); camSnap = false; } else { camPos.lerp(want, Math.min(1, dt * 4)); camLook.lerp(look, Math.min(1, dt * 6)); }
+  camera.position.copy(camPos); camera.lookAt(camLook);
+}
+
+// ---------- dash and messages ----------
+let uiT = 0;
+function updateUI(dt) {
+  if (minusT > 0 && (minusT -= dt) <= 0) $('minus').hidden = true;
+  if (tipT > 0 && (tipT -= dt) <= 0) $('tipBox').hidden = true;
+  if (msgT > 0 && (msgT -= dt) <= 0) $('msg').hidden = true;
+  if (sparkT > 0) { sparkT -= dt; scene.background.setHex(Math.random() < 0.5 ? 0xffffff : 0xa9cdeb); if (sparkT <= 0) scene.background.setHex(0xa9cdeb); }
+  showRing(L.on && !L.done ? curRing() : null);
+  $('warnBox').hidden = !(T.risk > 0.75 && !T.tipped);
+  if ((uiT += dt) < 0.08) return; uiT = 0;
+  const kmh = Math.abs(T.v) * 3.6, th = tineH();
+  $('dSpd').textContent = kmh.toFixed(0);
+  $('dShut').textContent = T.shut === 1 ? 'F' : T.shut === -1 ? 'R' : 'N'; $('dShut').className = 'big ' + (T.shut === -1 ? 'warn' : T.shut === 1 ? 'ok' : 'dim');
+  $('dBelt').textContent = T.belt ? 'BELT ON' : 'BELT OFF'; $('dBelt').className = T.belt ? 'ok' : 'bad';
+  $('dPark').textContent = T.park ? 'PARK BRAKE' : 'park off'; $('dPark').className = T.park ? 'warn' : 'dim';
+  const s = L.steps[L.step], tg = s && s.tgt;
+  $('dH').textContent = th.toFixed(1) + ' m'; $('dH').className = tg ? (Math.abs(th - tg[0]) < 0.2 ? 'ok' : 'warn') : '';
+  $('dA').textContent = Math.round(T.curl) + '°' + (T.curl > 3 ? ' back' : T.curl < -3 ? ' dump' : ' level'); $('dA').className = tg ? (Math.abs(T.curl - tg[1]) < 5 ? 'ok' : 'warn') : '';
+  $('dC').textContent = T.clamp ? 'CLOSED' : 'OPEN'; $('dC').className = T.clamp ? 'ok' : 'dim';
+  $('clampBtn').classList.toggle('on', T.clamp);
+  const r = clamp(T.risk, 0, 1);
+  $('stabFill').style.width = (r * 100).toFixed(0) + '%'; $('stabFill').style.background = r > 0.75 ? '#ff5a4a' : r > 0.5 ? '#ffb020' : '#4dff66';
+  $('dStab').textContent = r > 0.75 ? 'DANGER' : r > 0.5 ? 'CAREFUL' : 'OK'; $('dStab').className = r > 0.75 ? 'bad' : r > 0.5 ? 'warn' : 'ok';
+  $('miniDash').textContent = kmh.toFixed(0) + ' km/h · ' + $('dShut').textContent + ' · ' + (T.belt ? 'belt ✓' : 'BELT ✗') + ' · tines ' + th.toFixed(1) + ' m ' + Math.round(T.curl) + '° · clamp ' + (T.clamp ? '✓' : 'open') + (T.park ? ' · PARK' : '');
+  $('tBelt').classList.toggle('on', T.belt); $('tPark').classList.toggle('on', T.park); $('tShut').textContent = 'SHUTTLE ' + $('dShut').textContent;
+  if (VOC.on) placeVocab();
+}
+
+// ---------- VOCAB: names of the parts ----------
+const VOC = { on: false, els: [] };
+const VOCAB = [
+  ['Loader boom', 'The two long arms that lift the attachment up and down.', () => TR.boom, [1.6, 0.25, 0.62]],
+  ['Hydraulic cylinders', 'Oil under pressure pushes these rods out to lift the boom, tilt the attachment and close the clamp.', () => TR.cyl[0], [0, 0.1, 0]],
+  ['Bale grapple (attachment)', 'The tool on the front of the loader for round bales: tines + top clamp. Swaps with a bucket or pallet forks.', () => TR.att, [0.15, 1.2, -0.75]],
+  ['Grapple tines', 'The long steel spears that slide under / into the bale.', () => TR.tineMid, [0, 0, 0]],
+  ['Top clamp', 'Closes down on top of the bale so it can\'t roll off or back down the arms.', () => TR.clamp, [1.2, 0.1, 0.5]],
+  ['Quick-attach', 'The plate that lets you change attachments quickly. Make sure its pins are locked!', () => TR.qa, [0, -0.1, -0.7]],
+  ['ROPS', 'Roll-Over Protective Structure: the strong frame over the seat. With the seatbelt on, it keeps you alive in a rollover.', () => TR.rops, [0, 0.1, 0]],
+  ['Counterweight / ballast', 'Weight on the back that balances the loader and the bale so the back wheels stay down.', () => TR.ballast, [0, 0.3, 0]],
+  ['3-point hitch', 'The three arms on the back that lift and carry implements (a mower, a bale spear).', () => TR.ballast, [0.1, -0.4, 0.5]],
+  ['PTO', 'Power Take-Off: a spinning shaft that powers implements. Never go near it while it turns.', () => TR.pto, [-0.1, 0, 0]],
+  ['Shuttle lever', 'Picks the direction: F forward, N neutral, R reverse. Stop before you shuttle.', () => TR.shuttle, [0, 0.25, 0]],
+  ['Joystick (in the cab)', 'Runs the loader: forward lower, back raise, left curl, right dump. A button closes the clamp.', () => TR.joy, [0, 0.3, 0]],
+];
+function buildVocab() {
+  const lay = $('vocabLayer'); lay.innerHTML = ''; VOC.els = [];
+  for (const [name, what, obj, off] of VOCAB) {
+    const d = document.createElement('div'); d.className = 'vl'; d.textContent = name;
+    d.onclick = () => { $('gloss').innerHTML = '<b></b> <span></span>'; $('gloss').firstChild.textContent = name + ':'; $('gloss').lastChild.textContent = what; };
+    lay.appendChild(d); VOC.els.push([d, obj, off]);
+  }
+  const j = document.createElement('div'); j.className = 'vl'; j.textContent = 'Loader joystick (screen)';
+  j.onclick = () => { $('gloss').textContent = 'The picture of the loader joystick: it moves when you use I, K, J, L, the right stick, or drag it on a phone.'; };
+  const r = $('joy').getBoundingClientRect(); j.style.left = (r.left + r.width / 2) + 'px'; j.style.top = (r.top - 4) + 'px'; lay.appendChild(j);
+  placeVocab();
+}
+const vtmp = new THREE.Vector3();
+function placeVocab() {
+  TR.root.updateMatrixWorld(); camera.updateMatrixWorld();
+  for (const [d, obj, off] of VOC.els) {
+    vtmp.set(off[0], off[1], off[2]); obj().localToWorld(vtmp); vtmp.project(camera);
+    d._x = (vtmp.x + 1) / 2 * innerWidth; d._y = (1 - vtmp.y) / 2 * innerHeight; d.hidden = vtmp.z > 1;
+  }
+  // keep labels from sitting on top of each other: push a label up until it is clear of the ones already placed
+  const placed = [];
+  for (const [d] of [...VOC.els].sort((a, b) => b[0]._y - a[0]._y)) {
+    const w = d.offsetWidth || 120, h = (d.offsetHeight || 18) + 2; let y = d._y;
+    for (let k = 0; k < 12 && placed.some(r => Math.abs(r.x - d._x) < (r.w + w) / 2 && Math.abs(r.y - y) < h); k++) y -= h;
+    placed.push({ x: d._x, y, w }); d.style.left = d._x.toFixed(0) + 'px'; d.style.top = y.toFixed(0) + 'px';
+  }
+}
+function toggleVocab() {
+  VOC.on = !VOC.on; vocabView = VOC.on; $('vocabBtn').classList.toggle('on', VOC.on); $('vocabLayer').hidden = !VOC.on; $('gloss').hidden = !VOC.on;
+  document.body.classList.toggle('vocabOn', VOC.on); camSnap = true;
+  if (VOC.on) { $('gloss').textContent = 'Tap a yellow label to read what the part does. Press VOCAB again to go back.'; updateCamera(0); buildVocab(); }
+}
+$('vocabBtn').onclick = () => toggleVocab();
+$('viewBtn').onclick = () => cycleView();
+addEventListener('resize', () => { if (VOC.on) buildVocab(); });
+$('keysBtn').onclick = () => { $('setPanel').hidden = false; $('setBtn').classList.add('on'); const k = document.querySelector('#setPanel .keys'); if (k) k.scrollIntoView({ block: 'center' }); };
+
+// ---------- sound (with the hush when the page is hidden) ----------
+const AU = { ctx: null };
+function startAudio() {
+  if (AU.ctx && AU.ctx.state === 'suspended') audioResume();
+  if (AU.ctx || SET.sound !== 'on' || document.hidden) return;
+  try {
+    const c = new (window.AudioContext || window.webkitAudioContext)(); AU.ctx = c;
+    const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 500;
+    AU.eng = c.createGain(); AU.eng.gain.value = 0; lp.connect(AU.eng); AU.eng.connect(c.destination);
+    AU.o1 = c.createOscillator(); AU.o1.type = 'sawtooth'; AU.o1.frequency.value = 38; AU.o1.connect(lp); AU.o1.start();   // diesel rumble
+    AU.hg = c.createGain(); AU.hg.gain.value = 0; AU.hg.connect(c.destination);
+    AU.o2 = c.createOscillator(); AU.o2.type = 'triangle'; AU.o2.frequency.value = 190; AU.o2.connect(AU.hg); AU.o2.start();  // hydraulic whine
+  } catch (e) { AU.ctx = null; }
+}
+function audioQuiet() { if (!AU.ctx) return; try { AU.eng.gain.value = 0; AU.hg.gain.value = 0; } catch (e) { } }
+function audioStop(close) {
+  const c = AU.ctx; if (!c) return; audioQuiet();
+  if (close) { try { AU.o1.stop(); AU.o2.stop(); } catch (e) { } try { c.close(); } catch (e) { } AU.ctx = null; }
+  else if (c.state === 'running') c.suspend().catch(() => { });
+}
+function audioResume() { if (AU.ctx && !document.hidden && AU.ctx.state === 'suspended') AU.ctx.resume().catch(() => { }); }
+document.addEventListener('visibilitychange', () => { if (document.hidden) audioStop(false); else audioResume(); });
+addEventListener('pagehide', () => audioStop(true));
+addEventListener('beforeunload', () => audioStop(true));
+document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('a[href]')) audioStop(true); });
+function soundTick() {
+  if (!AU.ctx || document.hidden || AU.ctx.state !== 'running') return;
+  const run = L.on && !L.done && !paused && SET.sound === 'on' && !T.tipped, t = AU.ctx.currentTime;
+  AU.eng.gain.setTargetAtTime(run ? 0.05 + 0.05 * I.thr : 0, t, 0.1);
+  AU.o1.frequency.setTargetAtTime(34 + 30 * I.thr + 4 * Math.abs(T.v), t, 0.2);
+  AU.hg.gain.setTargetAtTime(run && T.hyd ? 0.015 : 0, t, 0.05);
+}
+function beep(f, t0, dur, vol = 0.05, type = 'square') {
+  const a = AU.ctx; if (!a || SET.sound !== 'on' || document.hidden) return;
+  const o = a.createOscillator(), g = a.createGain(); o.type = type; o.frequency.value = f; g.gain.value = vol; o.connect(g); g.connect(a.destination); o.start(a.currentTime + t0); o.stop(a.currentTime + t0 + dur);
+}
+const clickSound = () => beep(1600, 0, 0.02, 0.03);
+const tickSound = () => { beep(660, 0, 0.08, 0.04, 'sine'); beep(990, 0.09, 0.1, 0.04, 'sine'); };
+const bumpSound = () => beep(70, 0, 0.3, 0.15, 'sawtooth');
+const thudSound = () => beep(55, 0, 0.2, 0.15, 'sine');
+const hydSound = () => beep(240, 0, 0.25, 0.02, 'triangle');
+const hornSound = () => { beep(330, 0, 0.45, 0.06, 'square'); beep(415, 0, 0.45, 0.04, 'square'); };
+
+// ---------- settings panel ----------
+function toggleSettings() { const p = $('setPanel'); p.hidden = !p.hidden; $('setBtn').classList.toggle('on', !p.hidden); }
+$('setBtn').onclick = (e) => { e.stopPropagation(); toggleSettings(); };
+$('keysBtn').addEventListener('click', (e) => e.stopPropagation());
+document.addEventListener('pointerdown', (e) => { const p = $('setPanel'); if (!p.hidden && !p.contains(e.target) && !e.target.closest('#setBtn') && !e.target.closest('#keysBtn')) { p.hidden = true; $('setBtn').classList.remove('on'); } });
+function paintSet() {
+  $('modeBtn').textContent = 'MODE: ' + (testMode() ? 'TEST' : 'PRACTICE'); $('modeBtn').classList.toggle('on', testMode());
+  $('soundBtn').textContent = 'SOUND: ' + (SET.sound === 'on' ? 'ON' : 'OFF');
+}
+$('modeBtn').onclick = () => { SET.mode = testMode() ? 'practice' : 'test'; saveSet(); paintSet(); showScore(); msg('Mode: ' + SET.mode.toUpperCase() + '. Restart the lesson for a fresh score.', 2.5); };
+$('soundBtn').onclick = () => { SET.sound = SET.sound === 'on' ? 'off' : 'on'; saveSet(); paintSet(); if (SET.sound === 'on') startAudio(); else audioQuiet(); };
+$('pauseBtn').onclick = () => togglePause();
+$('buildShow').textContent = BUILD;
+
+// ---------- main loop ----------
+let last = performance.now(), acc = 0;
+function frame(t) {
+  requestAnimationFrame(frame);
+  const dt = Math.min(0.05, (t - last) / 1000); last = t;
+  padPoll();
+  if (!LOADER.manual) { acc += dt; while (acc >= 1 / 60) { step(1 / 60); acc -= 1 / 60; } }
+  updateTractor(dt); updateCamera(dt); updateUI(dt); soundTick();
+  renderer.render(scene, camera);
+}
+
+const LOADER = window.LOADER = {
+  manual: false,
+  lesson: (n) => { startLesson(n); return LOADER.state(); },
+  input: (o) => { OVR = o; },
+  step: (n = 1, dt = 1 / 60) => { for (let i = 0; i < n; i++) step(dt); updateTractor(dt); return LOADER.state(); },
+  key: (c) => keyAction(c),
+  teleport: (x, z, h) => { const b = T.bale; Object.assign(T, { x, z, h: h ?? T.h, v: 0 }); if (b) bales(0); camSnap = true; },
+  set: (o) => Object.assign(T, o),
+  setLoader: (h, curl) => { T.curl = curl; T.boom = boomForHeight(h); },
+  answer: (i) => answer(i),
+  pose: () => loaderPose(),
+  state: () => ({ x: T.x, z: T.z, h: T.h, v: T.v, steer: T.steer, shut: T.shut, belt: T.belt, park: T.park, tine: tineH(), curl: T.curl, clamp: T.clamp, clampPos: T.clampPos,
+    bale: T.bale ? T.bale.id : null, risk: T.risk, roll: T.roll, tipped: T.tipped, lesson: L.n, on: L.on, step: L.step, steps: L.steps.length, ri: L.ri,
+    stepText: L.steps[L.step] ? txt(L.steps[L.step].t) : '', done: L.done, mistakes: MISTAKES.map(m => m.title), view: viewMode, vocab: VOC.on, pad: PAD.on, padActive: PAD.active,
+    touch: document.body.classList.contains('touch'), quiz: !$('quiz').hidden, rollCard: !$('rollCard').hidden, joy: [I.jx, I.jy], now }),
+  bales: () => BALES.map(b => ({ id: b.id, x: b.x, z: b.z, y: b.y, st: b.st, where: b.where, appH: b.appH })),
+  pickInfo: () => { const P = loaderPose(); return BALES.map(b => { const [lx, lz] = toLocal(b.x, b.z); return { id: b.id, st: b.st, lx, lz, near: lx - BR - (P.px + 0.15), by: b.y - ground(b.x, b.z), ph: P.py + T.y - ground(b.x, b.z) }; }); },
+  timer: (t) => { L.timer = t; },
+  ring: () => curRing(),
+  ground: (x, z) => ground(x, z),
+  worker: () => WK.on ? [WK.x, WK.z] : null,
+  lessons: LESSONS.length - 1,
+};
+
+flushBatch();
+paintSet(); paintTouchSet(); showScore();
+resetTractor(0, 0, 0); updateTractor(0);
+const qn = QS.get('lesson') === null ? -1 : +QS.get('lesson');
+if (qn >= 0 && qn < LESSONS.length) openStart(qn); else openMenu();
+requestAnimationFrame(frame);
