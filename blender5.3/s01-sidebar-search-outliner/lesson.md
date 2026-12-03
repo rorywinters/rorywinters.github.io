@@ -331,6 +331,7 @@ Optional. Open the Mode menu and choose **Edit Mode** ![Edit Mode icon: a cube w
 | I can't see my objects any more | **View → Frame All** (Shortcut: Home). |
 | No Sidebar | Mouse over the 3D Viewport, then **View → Sidebar** (Shortcut: N). |
 | A post sinks halfway into the grid | Set its **Location Z** to `1.5`. |
+| A post stands in the middle of the grid, or the crossbar sits on top of a post | Click that post and check **Location X**: `-1` for the Left Post, `1` for the Right Post. |
 | The crossbar doesn't reach the posts | Posts at **X** `-1` and `1`, crossbar **Dimensions X** `1.5`. |
 | I changed the wrong object | **Edit → Undo** ![Undo icon: a curved arrow pointing back](../../assets/blender5.3/svg/icon-edit-undo.svg) (Shortcut: Ctrl+Z), click the right object, try again. |
 | No Dimensions in the Item tab in Edit Mode | Check you are in Blender 5.3 (**Blender menu → Splash Screen**, the Blender logo at the far left of the top bar). |
