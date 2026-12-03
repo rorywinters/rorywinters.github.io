@@ -1,5 +1,12 @@
 [
   {
+    "id": "rr-pad-dec3",
+    "date": "Dec 3",
+    "title": "Road Ready car (build 46) and motorcycle (moto 43): game controller",
+    "url": "/driving/road-ready/",
+    "note": "Plug in or pair the Xbox controller and press a button. Car: left stick steers, RT gas, LT brake, B brake, LB/RB signals, A seatbelt, X headlights, Y rear-view mirror, D-pad up/down gears (hold LT to leave Park), D-pad left/right look (2 quick = shoulder check), right stick looks, press left stick = clutch, right stick = wipers, View = mistakes, Menu = SETTINGS (button list + live test there). The key letters on the screen buttons turn into green controller buttons. Motorcycle (/driving/road-ready-moto/): left stick leans, RT throttle, LT brakes, Y kickstand, A helmet, B+LT stopped = push back. Triggers are ignored until first pressed, so connecting never presses the gas."
+  },
+  {
     "id": "rc-car-rc1-dec3",
     "date": "Dec 3",
     "title": "New: RC Ready FPV RC car simulator (draft, waiting for approval)",

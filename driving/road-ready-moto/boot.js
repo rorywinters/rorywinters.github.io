@@ -13,6 +13,7 @@
 //   moto/rules.js    helmet, headlight, lane position, head checks, signals, no lane splitting,
 //                    following distance, braking in a curve, gravel corners, railway tracks
 //   moto/drills.js   practice-lot cone drills: slow ride, figure 8, swerve, quick stop
+//  moto build 43 (Dec 3 2026): ../road-ready/gamepad.js = game controller (left stick lean, RT throttle, LT brakes)
 // ==========================================================
 window.RR_VEHICLE = { kind: 'moto', mirrors: 'two', manualSignals: true };   // sim.js reads this when it loads
 const MAIN = '../road-ready/';
@@ -38,6 +39,7 @@ async function boot() {
   // build 36: Road Ready's tilt + vibration (build 35): shared modules and the Road Ready glue (SETTINGS > TILT TO DRIVE)
   await addScript('/assets/tilt.js?v=2'); await addScript('/assets/haptics.js?v=1'); await addScript('/assets/phonedrive.js?v=5');   // build pd: THROTTLE SLIDER + TURN TO STEER + 0
   await addScript(MAIN + (src(/^tiltdrive\.js/) || 'tiltdrive.js?v=1'));
+  await addScript(MAIN + (src(/^gamepad\.js/) || 'gamepad.js?v=1'));        // moto build 43: game controller (USB or Bluetooth), same file as the car
   const phys = await import('./moto/physics.js?v=6');
   await import('./moto/view.js?v=3');
   await import('./moto/rules.js?v=3');
