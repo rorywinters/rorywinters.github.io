@@ -7,7 +7,7 @@ Blender 5.3 adds two small features you will use every day. You search the Sideb
 
 - **Learning objective:** We are learning to find settings quickly and keep the Outliner in our own order.
 - **Prior knowledge:** [Animating a Cube](../../blender/lesson-00-animating-a-cube/) (moving around Blender, the Sidebar, the Outliner)
-- **File you need:** none. Start with the default cube scene.
+- **File you need:** none. Start a new General file.
 - **Time:** about 10 minutes
 
 ### Success criteria
@@ -24,7 +24,7 @@ Blender 5.3 adds two small features you will use every day. You search the Sideb
 | **Search filter** | A box that hides everything except what matches the words you type. |
 | **Custom sorting** | The Outliner keeps objects in the order you drag them, not A to Z. |
 
-**The Blender 5.3 series:** 6 Find Anything: Sidebar Search and Outliner Sorting (this lesson) · [7 The New Quad Sphere](../s02-quad-sphere/) · [8 Exact Sizes in Edit Mode and Snapping to Origins](../s03-edit-dimensions-snap-origin/) · [9 Round Windows with Built-in Loop Tools](../s04-round-window-looptools/) · [10 Sticky Notes for Your Nodes: the Comment Node](../s11-comment-node-notes/) · [11 Glow with Scene Effects: Bloom and Vignette](../s05-bloom-vignette-effects/) · [12 A Film Look: Grain, Chromatic Aberration and Effect Order](../s06-film-look-effect-order/) · [13 Make Your Own Scene Effect](../s20-make-your-own-scene-effect/) · [14 Ripple Editing in the Video Sequencer](../s07-ripple-editing/) · [15 Grease Pencil: Fix Lines Without Leaving Draw Mode](../s15-grease-pencil-edit-while-drawing/) · [16 Grease Pencil: The Carver Cookie Cutter](../s16-grease-pencil-carver/) · [17 Grease Pencil: Fill Many Spaces and Gradient Colours](../s17-grease-pencil-multi-fill-gradient/) · [18 Clay Renders with Ray-Traced Shadows in Solid Mode](../s12-clay-shadows-solid-mode/) · [19 A Sunset with the Sky Texture Sun](../s13-sunset-sky-sun-disc/) · [20 Real-Time Cycles with the DLSS Denoiser](../s14-realtime-cycles-dlss/) · [21 Fisheye and 360° Shots in EEVEE](../s08-eevee-fisheye-360/) · [22 A Rainbow Prism with Glass Dispersion](../s09-glass-dispersion-rainbow/) · [23 Frosted, Streaky Glass with Anisotropy](../s18-frosted-streaky-glass/) · [24 Cartoon Shading with Material Lighting Nodes](../s10-toon-shading-light-nodes/) · [25 Copy Animation from One Object to Another](../s19-copy-world-space-animation/) · [26 Fix a Flipping Spin by Converting Rotation Modes](../s21-convert-rotation-modes/)
+**The Blender 5.3 series:** 0 Find Anything: Sidebar Search and Outliner Sorting (this lesson) · [1 The New Quad Sphere](../s02-quad-sphere/) · [2 Exact Sizes in Edit Mode and Snapping to Origins](../s03-edit-dimensions-snap-origin/) · [3 Round Windows with Built-in Loop Tools](../s04-round-window-looptools/) · [4 Sticky Notes for Your Nodes: the Comment Node](../s11-comment-node-notes/) · [5 Glow with Scene Effects: Bloom and Vignette](../s05-bloom-vignette-effects/) · [6 A Film Look: Grain, Chromatic Aberration and Effect Order](../s06-film-look-effect-order/) · [7 Make Your Own Scene Effect](../s20-make-your-own-scene-effect/) · [8 Ripple Editing in the Video Sequencer](../s07-ripple-editing/) · [9 Grease Pencil: Fix Lines Without Leaving Draw Mode](../s15-grease-pencil-edit-while-drawing/) · [10 Grease Pencil: The Carver Cookie Cutter](../s16-grease-pencil-carver/) · [11 Grease Pencil: Fill Many Spaces and Gradient Colours](../s17-grease-pencil-multi-fill-gradient/) · [12 Clay Renders with Ray-Traced Shadows in Solid Mode](../s12-clay-shadows-solid-mode/) · [13 A Sunset with the Sky Texture Sun](../s13-sunset-sky-sun-disc/) · [14 Real-Time Cycles with the DLSS Denoiser](../s14-realtime-cycles-dlss/) · [15 Fisheye and 360° Shots in EEVEE](../s08-eevee-fisheye-360/) · [16 A Rainbow Prism with Glass Dispersion](../s09-glass-dispersion-rainbow/) · [17 Frosted, Streaky Glass with Anisotropy](../s18-frosted-streaky-glass/) · [18 Cartoon Shading with Material Lighting Nodes](../s10-toon-shading-light-nodes/) · [19 Copy Animation from One Object to Another](../s19-copy-world-space-animation/) · [20 Fix a Flipping Spin by Converting Rotation Modes](../s21-convert-rotation-modes/)
 
 | Colour | Meaning |
 | --- | --- |
@@ -45,7 +45,7 @@ This lesson has no amber or red settings.
 
 ```brief
 Part 1 · Check your version
-1 · Version | Help → Splash Screen | Version number reads 5.3
+1 · Version | Help → Splash Screen | Version number reads 5.3 · New File → General
 Part 2 · Search the Sidebar
 2A · Open | View → Sidebar · Item tab
 2B · Search | Right-click a Sidebar tab → Search (Ctrl+F) | type scale · clear (Alt+F)
@@ -61,9 +61,10 @@ Search other sidebars | Shader Editor sidebar · Ctrl+F · type roughness
 
 1. Open Blender. Choose **Help → Splash Screen**. The splash picture shows the version number in its corner.
 2. Check it starts with **5.3**. If it says 5.2 or lower, these steps won't match: ask your teacher which Blender to open.
-3. Click anywhere outside the splash to close it.
+3. On the left of the splash, under **New File**, click **General**. The splash closes and a fresh scene opens with a Camera, a Cube and a Light.
 
 - [ ] The splash screen shows version 5.3
+- [ ] A new General scene is open: the Outliner lists Camera, Cube and Light
 
 ## Part 2 · Search the Sidebar
 
