@@ -97,12 +97,13 @@
   });
   backBtn.addEventListener('click', function () {
     var el = cameFrom || flow;
+    var fd = el.closest && el.closest('details'); if (fd) fd.open = true;
     el.scrollIntoView({ behavior: 'smooth', block: 'center' });
     flash(el);
     backBtn.classList.remove('show');
   });
   // Hide the button once you have scrolled back up to the brief yourself.
-  var head = document.querySelector('.brief h2') || flow;
+  var head = document.querySelector('.brief h2, .brief summary') || flow;
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (ents) {
       ents.forEach(function (en) { if (en.isIntersecting) backBtn.classList.remove('show'); });
