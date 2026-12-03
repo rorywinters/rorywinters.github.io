@@ -39,7 +39,24 @@ export function buildDirtTrack(THREE, opts = {}) {
   const OVAL = opts.layout === 'oval';
   // mx-16 (Rory): FLAT TRACK, a flat dirt oval (no berms, no jumps) for practising power slides: lean, inside foot out,
   // back end out, then throttle on hard out of the turn. Left turns, like real flat-track racing.
-  const SEGS = OVAL ? [
+  // mx-19 (Rory): practice lines, one skill each, about 10 times the track's section: a long whoops line (90 whoops),
+  // a long rollers line (30 rollers) and a berm oval (two big banked turns), each with a plain return straight.
+  const WLINE = opts.layout === 'whoops', RLINE = opts.layout === 'rollers', BOVAL = opts.layout === 'berms';
+  const ALT = JUMPLINE || OVAL || WLINE || RLINE || BOVAL;
+  const lineSegs = (feat, len) => [
+    { len, name: 'Practice line', feats: [{ kind: 'gate', at: 10, len: 1, name: 'Start gate' }, feat] },
+    { turn: 180, R: 16, berm: true, name: 'Berm 1' },
+    { len, name: 'Return straight' },
+    { turn: 180, R: 16, berm: true, name: 'Berm 2' },
+  ];
+  const SEGS = WLINE ? lineSegs({ kind: 'whoops', at: 45, n: 90, L: 3.3, A: 0.42, name: 'Whoops' }, 45 + 90 * 3.3 + 40)
+    : RLINE ? lineSegs({ kind: 'rollers', at: 45, n: 30, L: 9, A: 1.0, name: 'Rollers' }, 45 + 30 * 9 + 50)
+    : BOVAL ? [
+      { len: 80, name: 'Front straight', feats: [{ kind: 'gate', at: 10, len: 1, name: 'Start gate' }] },
+      { turn: -180, R: 16, berm: true, name: 'Berm 1' },
+      { len: 80, name: 'Back straight' },
+      { turn: -180, R: 16, berm: true, name: 'Berm 2' },
+    ] : OVAL ? [
     { len: 90, name: 'Front straight', feats: [{ kind: 'gate', at: 10, len: 1, name: 'Start gate' }] },
     { turn: -180, R: 22, name: 'Turn 1' },
     { len: 90, name: 'Back straight' },
@@ -156,12 +173,12 @@ export function buildDirtTrack(THREE, opts = {}) {
   // ---------- surfaces ----------
   let PAD = { x0: 30, x1: 110, z0: 52, z1: 118 };
   let FENCE = { x0: -48, x1: 128, z0: -28, z1: 134 };
-  if (JUMPLINE || OVAL) {
+  if (ALT) {
     const mnx = Math.min(...X), mxx = Math.max(...X), mnz = Math.min(...Z), mxz = Math.max(...Z), cz = (mnz + mxz) / 2;
     FENCE = { x0: mnx - 28, x1: mxx + 28, z0: mnz - 28, z1: mxz + 28 };
     PAD = { x0: 40, x1: 120, z0: cz - 6, z1: cz + 6 };           // a strip inside the oval (not used by the jump line)
   }
-  const inPad = (px, pz) => px >= PAD.x0 && px <= PAD.x1 && pz >= PAD.z0 && pz <= PAD.z1;
+  const inPad = (px, pz) => !ALT && px >= PAD.x0 && px <= PAD.x1 && pz >= PAD.z0 && pz <= PAD.z1;
   function heightM(px, pz) {
     const p = projectM(px, pz);
     if (p.dist > RIB + 1 || Math.abs(p.d) > RIB) return 0;
@@ -231,7 +248,7 @@ export function buildDirtTrack(THREE, opts = {}) {
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(600, 600), new THREE.MeshLambertMaterial({ map: grassTex }));
   ground.rotation.x = -Math.PI / 2; ground.position.set(40, -0.03, 50); group.add(ground);
   const pad = new THREE.Mesh(new THREE.PlaneGeometry(PAD.x1 - PAD.x0, PAD.z1 - PAD.z0), new THREE.MeshLambertMaterial({ map: padTex }));
-  pad.rotation.x = -Math.PI / 2; pad.position.set((PAD.x0 + PAD.x1) / 2, 0.004, (PAD.z0 + PAD.z1) / 2); pad.name = 'pitPad'; group.add(pad);
+  pad.rotation.x = -Math.PI / 2; pad.position.set((PAD.x0 + PAD.x1) / 2, 0.004, (PAD.z0 + PAD.z1) / 2); pad.name = 'pitPad'; if (!ALT) group.add(pad);   // mx-19: the pit pad (cones lessons) is only on the main track
   // ---------- hay bales on the outside of the turns, and the fence ----------
   const colliders = [];
   const baleGeo = new THREE.BoxGeometry(1.2, 0.6, 0.6), baleMat = new THREE.MeshLambertMaterial({ color: 0xd8c06a });
@@ -270,7 +287,7 @@ export function buildDirtTrack(THREE, opts = {}) {
   const tyreIM = new THREE.InstancedMesh(new THREE.TorusGeometry(0.32, 0.12, 6, 12), new THREE.MeshLambertMaterial({ color: 0x222222 }), 200);
   let nt = 0;
   const tyreLine = (ax, az, bx, bz) => { const L = Math.hypot(bx - ax, bz - az), n = Math.floor(L / 3); for (let i = 0; i <= n && nt < 200; i++) { Q.setFromAxisAngle(new THREE.Vector3(1, 0, 0), Math.PI / 2); M4.compose(V3.set(ax + (bx - ax) * i / n, 0.08, az + (bz - az) * i / n), Q, S1); tyreIM.setMatrixAt(nt++, M4); } };
-  tyreLine(PAD.x0, PAD.z0, PAD.x1, PAD.z0); tyreLine(PAD.x1, PAD.z0, PAD.x1, PAD.z1); tyreLine(PAD.x1, PAD.z1, PAD.x0, PAD.z1); tyreLine(PAD.x0, PAD.z1, PAD.x0, PAD.z0);
+  if (!ALT) { tyreLine(PAD.x0, PAD.z0, PAD.x1, PAD.z0); tyreLine(PAD.x1, PAD.z0, PAD.x1, PAD.z1); tyreLine(PAD.x1, PAD.z1, PAD.x0, PAD.z1); tyreLine(PAD.x0, PAD.z1, PAD.x0, PAD.z0); }
   tyreIM.count = nt; group.add(tyreIM);
   // trees outside the fence
   const treeN = 70, trunkIM = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.18, 0.25, 2.2, 6), new THREE.MeshLambertMaterial({ color: 0x5b4330 }), treeN);

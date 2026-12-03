@@ -20,7 +20,7 @@
 //  Test hook: window.MX (start, advance, auto, state, press, release, vocab ...).
 // ==========================================================
 import * as THREE from 'three';
-import { buildDirtTrack } from './dirt-track.js?v=6';
+import { buildDirtTrack } from './dirt-track.js?v=7';
 import { makeDirtBike } from './bike.js?v=6';
 
 const $ = (id) => document.getElementById(id);
@@ -75,7 +75,7 @@ scene.fog = new THREE.Fog(0xc4d8ea, 140, 460);
 scene.add(new THREE.HemisphereLight(0xeaf3ff, 0x6b5a40, 1.5));
 const sun = new THREE.DirectionalLight(0xffffff, 1.5); sun.position.set(-0.5, 1, 0.35); scene.add(sun);
 const camera = new THREE.PerspectiveCamera(62, 1, 0.08, 1500);
-const TRACK = ['jumps', 'oval'].includes(Q.get('track')) ? Q.get('track') : 'main';   // mx-16: ?track=oval = the flat track      // mx-15: ?track=jumps loads the 10-tabletop jump line
+const TRACK = ['jumps', 'oval', 'whoops', 'rollers', 'berms'].includes(Q.get('track')) ? Q.get('track') : 'main';   // mx-16: ?track=oval = the flat track      // mx-15: ?track=jumps loads the 10-tabletop jump line
 const T = buildDirtTrack(THREE, { layout: TRACK });
 scene.add(T.group);
 const BIKE = makeDirtBike(THREE, { number: '17' });
@@ -765,6 +765,50 @@ const LESSONS = [
       return L.f.laps >= 3;
     },
     result() { const t = L.f.times; return t.length ? 'Lap times: ' + t.map(fmtT).join(', ') + '. Best ' + fmtT(Math.min(...t)) + '. Longest slide: ' + L.f.best.toFixed(1) + ' s.' : ''; },
+    plan() { return trackPlan(GATE.s1 + 4, GATE.s1 + 4 + T.length * 3); },
+  },
+  // ---- mx-19 (Rory): practice lines, one skill each, about 10 times as long as on the track
+  { id: 'whoopline', n: 12, track: 'whoops', name: 'Whoops line: 90 whoops', short: 'A long straight of whoops: stand, find your rhythm',
+    info: 'A long straight with 90 whoops in a row (10 times the track\'s whoops section). STAND on the pegs before the first one and keep a steady throttle. Slow, you roll over every bump. Faster, you start skipping: at about 35 km/h you DOUBLE them (take one, skip one, land on the next). Try different speeds and feel the rhythm change.',
+    setup() { const f = T.features.find(q => q.kind === 'whoops'); L.f.ft = f; spawnTrack(GATE.s1 + 4); L.f.end = f.s1 + 15; L.f.finish = L.f.end - L.lastS; trackLine(f.s0 - 4, 0xffd84a, 0.15); trackLine(L.f.end, 0xffffff); L.stats = { n: 0, up: 0, maxB: 0, vs: 0, jumps: 0, dbl: 0 }; L.f.take = null; },
+    goal() { const st = L.stats; return '<b>Whoops line:</b> ' + (P.stand ? 'STANDING' : 'stand up (<kbd>{STAND}</kbd>)') + ' · ' + Math.round(P.v * 3.6) + ' km/h · doubles so far: <b>' + st.dbl + '</b><small>About 35 km/h doubles them. Steady throttle, eyes ahead.</small>'; },
+    onTakeoff() { L.f.take = P.s; },
+    onLand() { if (L.f.take !== null && P.s > L.f.ft.s0 && P.s < L.f.ft.s1 + 4) { L.stats.jumps++; if (P.s - L.f.take > L.f.ft.L * 1.6) L.stats.dbl++; } L.f.take = null; },
+    tick() {
+      offTrack(); const f = L.f.ft;
+      if (P.s > f.s0 && P.s < f.s1) { L.stats.n++; if (P.stand) L.stats.up++; L.stats.maxB = Math.max(L.stats.maxB, P.bounce); L.stats.vs += P.v * 3.6; }
+      if (P.s > f.s0 - 4 && P.s < f.s0 && !P.stand) P.warn = 'STAND UP! ({STAND})';
+      return progress() >= L.f.finish && !P.air;
+    },
+    result() { const st = L.stats; return st.n ? 'Standing ' + Math.round(100 * st.up / st.n) + '% of the way · average ' + Math.round(st.vs / st.n) + ' km/h · ' + st.dbl + ' doubles · biggest bounce ' + Math.round(st.maxB * 90) + '%.' : ''; },
+    plan() { return trackPlan(GATE.s1 + 4, T.features.find(q => q.kind === 'whoops').s1 + 25); },
+  },
+  { id: 'rollerline', n: 13, track: 'rollers', name: 'Rollers line: 30 rollers', short: 'A long straight of big rollers: roll them, then double them',
+    info: 'A long straight with 30 big rollers in a row. STAND up. Slower, you roll up and over each one. Faster, the bike lifts off the top of each roller. At about 55 km/h you can DOUBLE them: take off one, fly over the next and land on the back of the one after. Over about 57 km/h you land too hard.',
+    setup() { const f = T.features.find(q => q.kind === 'rollers'); L.f.ft = f; spawnTrack(GATE.s1 + 4); L.f.end = f.s1 + 15; L.f.finish = L.f.end - L.lastS; trackLine(f.s0 - 4, 0xffd84a, 0.15); trackLine(L.f.end, 0xffffff); L.stats = { n: 0, up: 0, vs: 0, jumps: 0, dbl: 0 }; L.f.take = null; },
+    goal() { return '<b>Rollers line:</b> ' + (P.stand ? 'STANDING' : 'stand up (<kbd>{STAND}</kbd>)') + ' · ' + Math.round(P.v * 3.6) + ' km/h · jumps <b>' + L.stats.jumps + '</b> · doubles <b>' + L.stats.dbl + '</b><small>About 55 km/h doubles them; over 57 lands too hard.</small>'; },
+    onTakeoff() { L.f.take = P.s; },
+    onLand() { if (L.f.take !== null && P.s > L.f.ft.s0 && P.s < L.f.ft.s1 + 6) { L.stats.jumps++; if (P.s - L.f.take > L.f.ft.L * 1.5) L.stats.dbl++; } L.f.take = null; },
+    tick() {
+      offTrack(); const f = L.f.ft;
+      if (P.s > f.s0 && P.s < f.s1) { L.stats.n++; if (P.stand) L.stats.up++; L.stats.vs += P.v * 3.6; }
+      if (P.s > f.s0 - 4 && P.s < f.s0 && !P.stand) P.warn = 'STAND UP! ({STAND})';
+      return progress() >= L.f.finish && !P.air;
+    },
+    result() { const st = L.stats; return st.n ? 'Standing ' + Math.round(100 * st.up / st.n) + '% · average ' + Math.round(st.vs / st.n) + ' km/h · ' + st.jumps + ' jumps, ' + st.dbl + ' doubles.' : ''; },
+    plan() { return trackPlan(GATE.s1 + 4, T.features.find(q => q.kind === 'rollers').s1 + 25); },
+  },
+  { id: 'bermoval', n: 14, track: 'berms', name: 'Berm oval: carry your speed', short: 'Two big berms, 3 laps: keep your speed up',
+    info: 'An oval with two big berms (banked turns). Brake before each berm, lean in, and let the bank hold you: you can carry much more speed than on a flat turn. Try to keep your speed up all the way around. 3 timed laps.',
+    setup() { spawnTrack(GATE.s1 + 4); L.f.laps = 0; L.f.lapT = 0; L.f.times = []; L.f.minB = 99; },
+    goal() { return '<b>Berm oval:</b> lap ' + Math.min(3, L.f.laps + 1) + ' of 3 · ' + fmtT(L.f.lapT) + (L.f.times.length ? ' · last ' + fmtT(L.f.times[L.f.times.length - 1]) : '') + '<small>Slowest speed in a berm this lap: ' + (L.f.minB < 99 ? Math.round(L.f.minB) + ' km/h' : '-') + '. Brake before, lean in, steady throttle.</small>'; },
+    tick() {
+      offTrack(); L.f.lapT += FIX;
+      if (P.surf === 'berm') L.f.minB = Math.min(L.f.minB, P.v * 3.6);
+      if (progress() >= (L.f.laps + 1) * T.length) { L.f.times.push(L.f.lapT); L.f.laps++; say('Lap ' + L.f.laps + ': ' + fmtT(L.f.lapT), 1.8); L.f.lapT = 0; L.f.minB = 99; }
+      return L.f.laps >= 3;
+    },
+    result() { const t = L.f.times; return t.length ? 'Lap times: ' + t.map(fmtT).join(', ') + '. Best ' + fmtT(Math.min(...t)) + '.' : ''; },
     plan() { return trackPlan(GATE.s1 + 4, GATE.s1 + 4 + T.length * 3); },
   },
   { id: 'free', n: 0, name: 'Free ride on the track', short: 'No goals: practise anything',
