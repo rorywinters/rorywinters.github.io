@@ -986,7 +986,7 @@ $('leaveBtn').onclick = () => leaveTruck();
 
 // ---------- tilt steering (phones) ----------
 const TILT = window.Tilt || null, HAP = window.Haptics || null, PD = window.PhoneDrive || null;
-if (PD) { PD.init({ mode: 'twoway' }); PD.buildSettings($('pdBox')); }
+if (PD) { PD.init({ mode: 'twoway', turnSwap: true }); PD.buildSettings($('pdBox')); }
 function tiltOn() { try { return !!(TILT && TILT.read().on); } catch (e) { return false; } }
 function hap(n) { try { if (HAP && HAP.enabled()) HAP.play(n); } catch (e) { } }
 (function setupTilt() {

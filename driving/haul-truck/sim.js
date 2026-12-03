@@ -924,7 +924,7 @@ const TILT = { ext: null, lib: window.Tilt || null };
 const HAP = window.Haptics || null;
 // h3 (Rory, Dec 2 2026): /assets/phonedrive.js gives phones the THROTTLE SLIDER (left edge), TURN TO STEER and the 0 button
 const PD = window.PhoneDrive || null;
-if (PD) { PD.init({ mode: 'twoway' }); PD.buildSettings($('pdBox')); }
+if (PD) { PD.init({ mode: 'twoway', turnSwap: true }); PD.buildSettings($('pdBox')); }
 function readTilt() {
   if (TILT.ext) return TILT.ext;
   const T = TILT.lib; if (!T || !T.read) return null;

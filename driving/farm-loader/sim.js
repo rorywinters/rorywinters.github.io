@@ -667,7 +667,7 @@ function paintTouchSet() { document.body.classList.toggle('touch', touchOn()); $
 $('touchBtn').onclick = () => { SET.touch = SET.touch === 'auto' ? 'on' : SET.touch === 'on' ? 'off' : 'auto'; saveSet(); paintTouchSet(); };
 // phones: the site's throttle slider (up = forward, down = reverse) and TURN TO STEER from /assets/phonedrive.js
 const PD = window.PhoneDrive || null;
-if (PD) { try { PD.init({ mode: 'twoway' }); PD.buildSettings($('pdBox')); } catch (e) { } }
+if (PD) { try { PD.init({ mode: 'twoway', turnSwap: true }); PD.buildSettings($('pdBox')); } catch (e) { } }
 
 // ---------- game controller (USB or Bluetooth) ----------
 // The browser Gamepad API, auto-detected (same approach as Sky Ready): 'standard' layout (Xbox / PlayStation / most others).

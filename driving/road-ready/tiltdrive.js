@@ -86,7 +86,7 @@
       paint();
     }
     var PD = window.PhoneDrive;
-    if (PD) { PD.init({ mode: 'twoway', fwdLabel: '▲ GAS', revLabel: 'BRAKE ▼', knob: ['GAS', 'BRAKE', 'COAST'], brake: true }); PD.buildSettings(box); }
+    if (PD) { PD.init({ mode: 'twoway', fwdLabel: '▲ GAS', revLabel: 'BRAKE ▼', knob: ['GAS', 'BRAKE', 'COAST'], brake: true, turnSwap: true }); PD.buildSettings(box); }
     var help = panel.querySelector('.help');
     panel.insertBefore(box, help || null);
     if (showTilt) T.mountIndicator(document.body, { id: 'tiltInd', label: function (o) {
