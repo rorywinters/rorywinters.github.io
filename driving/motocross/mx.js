@@ -20,7 +20,7 @@
 //  Test hook: window.MX (start, advance, auto, state, press, release, vocab ...).
 // ==========================================================
 import * as THREE from 'three';
-import { buildDirtTrack } from './dirt-track.js?v=5';
+import { buildDirtTrack } from './dirt-track.js?v=6';
 import { makeDirtBike } from './bike.js?v=6';
 
 const $ = (id) => document.getElementById(id);
@@ -427,7 +427,7 @@ function applyBike() { const b = BIKES[SET.bike] || BIKES['250']; TUNE.POW = b.P
 // red when you are over it. The jump limit is 30 for a short jump, 45 in the lessons where you clear the tabletop.
 // mx-13: the bumps show two speeds, measured in the sim standing on the pegs: DOUBLE = take one, skip one, land on the next; MAX = faster lands too hard / too far.
 const DOUBLE_OF = (f) => f.kind === 'whoops' ? 35 : f.kind === 'rollers' ? 55 : 0;
-const LIMIT_OF = (f) => f.kind === 'berm' ? 35 : f.kind === 'flat' ? 25 : f.kind === 'rollers' ? 57 : f.kind === 'whoops' ? 45 : f.kind === 'tabletop' ? (L.id === 'clear' || L.id === 'lap' || L.id === 'line' ? 45 : 30) : 0;
+const LIMIT_OF = (f) => f.kind === 'berm' ? 35 : f.kind === 'flat' ? 25 : f.kind === 'rollers' ? 57 : f.kind === 'whoops' ? 45 : f.kind === 'tabletop' ? (L.id === 'clear' || L.id === 'lap' || L.id === 'line' ? 52 : 35) : 0;
 const SIGN_WORD = { berm: 'BERM', flat: 'TURN', rollers: 'ROLLERS', whoops: 'WHOOPS', tabletop: 'JUMP' };
 const SIGN_BEFORE = 14, SIGN_ZONE = 12;   // metres: sign stands 14 m before the part; the limit counts from 12 m before it to its end
 const SPEED_SIGNS = T.features.filter(f => SIGN_WORD[f.kind] && TRACK !== 'oval').map(f => {
@@ -663,7 +663,7 @@ const LESSONS = [
     plan() { return trackPlan(FLAT1.s1 + 1, WHOOPS.s1 + 20); },
   },
   { id: 'jump', n: 7, name: 'Small jumps: steady throttle', short: 'Stand, steady throttle, land level',
-    info: 'The tabletop jump has a flat top, so a short jump lands safely on the top. STAND up, ride up the face with a STEADY throttle ({GAS}, about 30 km/h), don\'t chop the throttle or brake on the face, and land with both wheels together. (Clearing the whole top comes next, in Lesson 8.)',
+    info: 'The tabletop jump has a flat top, so a short jump lands safely on the top. STAND up, ride up the face with a STEADY throttle ({GAS}, about 30 to 35 km/h), don\'t chop the throttle or brake on the face, and land with both wheels together. (Clearing the whole top comes next, in Lesson 8.)',
     setup() { spawnTrack(feat('berm', 'Berm 2').s1 + 3); L.f.finish = TABLE.s1 + 12 - L.lastS; trackLine(TABLE.s0 - 6, 0xffd84a, 0.15); trackLine(TABLE.s1 + 12, 0xffffff); L.f.jumped = false; L.f.land = null; L.f.reps = []; },
     goal() { return repTag() + '<b>Tabletop:</b> stand up before the yellow line, steady throttle up the face, land level' + (L.f.land ? ' · landing: ' + (Math.abs(L.f.land.diff) <= 12 ? 'level' : L.f.land.diff > 0 ? 'nose high' : 'nose low') : '') + '<small>{GAS} = steady throttle. {FULL} in the air lifts the front; the rear brake ({REAR}) in the air drops it.</small>'; },
     onTakeoff(lip) {
@@ -684,9 +684,9 @@ const LESSONS = [
     plan() { return trackPlan(feat('berm', 'Berm 2').s1 + 3, TABLE.s1 + 25); },
   },
   { id: 'clear', n: 8, name: 'Clear the tabletop', short: 'More speed: fly over the top, land on the downslope',
-    info: 'Real motocross riders clear the whole tabletop: they jump off the face, fly over the flat top and land on the downslope on the far side. STAND up, then carry more speed up the face with a STEADY throttle: about 35 to 45 km/h on the lip. Too slow and you land on the top (safe, but try again faster). Too fast and you overshoot onto the flat ground (a hard landing).',
+    info: 'Real motocross riders clear the whole tabletop: they jump off the face, fly over the flat top and land on the downslope on the far side. STAND up, then carry more speed up the face with a STEADY throttle: about 42 to 52 km/h on the lip. Too slow and you land on the top (safe, but try again faster). Too fast and you overshoot onto the flat ground (a hard landing).',
     setup() { spawnTrack(feat('berm', 'Berm 2').s1 + 3); L.f.finish = TABLE.s1 + 12 - L.lastS; trackLine(TABLE.s0 - 6, 0xffd84a, 0.15); trackLine(TABLE.s0 + TABLE.up + TABLE.top, 0x4dff66, 0.15); trackLine(TABLE.s1 + 12, 0xffffff); L.f.jumped = false; L.f.land = null; L.f.zone = null; L.f.reps = []; },
-    goal() { return repTag() + '<b>Clear it:</b> stand, steady throttle, about 35 to 45 km/h on the lip, land past the green line' + (L.f.zone ? ' · landed: <b>' + (L.f.zone === 'down' ? 'on the downslope, CLEARED!' : L.f.zone === 'top' ? 'on the top (more speed)' : 'past the downslope (less speed)') + '</b>' : ' · now <b>' + Math.round(P.v * 3.6) + ' km/h</b>') + '<small>The green line is the end of the flat top. Build your speed out of Berm 2, then hold the throttle steady up the face ({GAS}).</small>'; },
+    goal() { return repTag() + '<b>Clear it:</b> stand, steady throttle, about 42 to 52 km/h on the lip, land past the green line' + (L.f.zone ? ' · landed: <b>' + (L.f.zone === 'down' ? 'on the downslope, CLEARED!' : L.f.zone === 'top' ? 'on the top (more speed)' : 'past the downslope (less speed)') + '</b>' : ' · now <b>' + Math.round(P.v * 3.6) + ' km/h</b>') + '<small>The green line is the end of the flat top. Build your speed out of Berm 2, then hold the throttle steady up the face ({GAS}).</small>'; },
     onTakeoff(lip) {
       if (!(lip.s > TABLE.s0 - 1 && lip.s < TABLE.s0 + TABLE.up + 2)) return;
       L.f.jumped = true; L.stats.lipKmh = lip.kmh;
@@ -698,8 +698,8 @@ const LESSONS = [
       if (!L.f.jumped || L.f.land) return;
       L.f.land = l; L.f.zone = tableZone();
       if (L.f.zone === 'down') say('CLEARED IT! Landed on the downslope', 2.2);
-      else if (L.f.zone === 'top') mistake('Landed on the top', 'You came up short and landed on the flat top (' + Math.round(L.stats.lipKmh || 0) + ' km/h on the lip). Carry more speed out of the berm: about 35 to 45 km/h on the lip.');
-      else mistake('Overshot the downslope', 'Too fast (' + Math.round(L.stats.lipKmh || 0) + ' km/h on the lip): you flew past the downslope and landed on the flat. Aim for about 35 to 45 km/h.');
+      else if (L.f.zone === 'top') mistake('Landed on the top', 'You came up short and landed on the flat top (' + Math.round(L.stats.lipKmh || 0) + ' km/h on the lip). Carry more speed out of the berm: about 42 to 52 km/h on the lip.');
+      else mistake('Overshot the downslope', 'Too fast (' + Math.round(L.stats.lipKmh || 0) + ' km/h on the lip): you flew past the downslope and landed on the flat. Aim for about 42 to 52 km/h.');
     },
     tick() {
       offTrack();
@@ -728,11 +728,11 @@ const LESSONS = [
     plan() { return trackPlan(GATE.s0 - 2.2, GATE.s0 + T.length + 30); },
   },
   { id: 'line', n: 10, track: 'jumps', name: 'Tabletop line: 10 in a row', short: 'A straight with 10 tabletops: judge your speed',
-    info: 'A long straight with 10 tabletops in a row, each the same size as the one on the track. STAND, then try to clear every one: about 35 to 45 km/h on each lip, landing on the downslope. There is room between the jumps to fix your speed, so watch the speed box and learn what the right speed feels like.',
+    info: 'A long straight with 10 tabletops in a row, each the same size as the one on the track. STAND, then try to clear every one: about 42 to 52 km/h on each lip, landing on the downslope. There is room between the jumps to fix your speed, so watch the speed box and learn what the right speed feels like.',
     setup() { const TB = T.features.filter(f => f.kind === 'tabletop'); L.f.tb = TB; spawnTrack(GATE.s1 + 4); L.f.res = []; L.f.cur = -1;
       const end = TB[TB.length - 1].s1 + 15; L.f.finish = end - L.lastS; trackLine(end, 0xffffff); for (const f of TB) trackLine(f.s0 + f.up + f.top, 0x4dff66, 0.15); },
     goal() { const n = L.f.res.length, c = L.f.res.filter(r => r && r.zone === 'down').length, last = L.f.res[n - 1];
-      return '<b>Jump line:</b> ' + Math.min(10, n + 1) + ' of 10 · cleared <b>' + c + '</b>' + (last ? ' · last: ' + ({ down: 'CLEARED', top: 'short', flat: 'overshot' })[last.zone] + ' at ' + last.kmh + ' km/h' : '') + '<small>Stand, steady throttle, about 35 to 45 km/h on each lip, land past the green line.</small>'; },
+      return '<b>Jump line:</b> ' + Math.min(10, n + 1) + ' of 10 · cleared <b>' + c + '</b>' + (last ? ' · last: ' + ({ down: 'CLEARED', top: 'short', flat: 'overshot' })[last.zone] + ' at ' + last.kmh + ' km/h' : '') + '<small>Stand, steady throttle, about 42 to 52 km/h on each lip, land past the green line.</small>'; },
     onTakeoff(lip) {
       const f = L.f.tb.find(q => lip.s > q.s0 - 1 && lip.s < q.s0 + q.up + 2); if (!f) return;
       L.f.cur = f; L.f.lipKmh = Math.round(lip.kmh);

@@ -35,7 +35,7 @@ export function buildDirtTrack(THREE, opts = {}) {
   const JUMPLINE = opts.layout === 'jumps';
   // mx-15 (Rory): a second layout, the JUMP LINE: a long straight with 10 tabletops in a row (the same size as the one on the
   // main track, so speeds carry over), a berm, a plain return straight and another berm back to the gate.
-  const JT = { up: 5, top: 6, down: 10, H: 1.6 }, JSTEP = 48, JFIRST = 45;
+  const JT = { up: 6, top: 10, down: 12, H: 2.0 }, JSTEP = 60, JFIRST = 50, JLEN = 28;   // mx-17: bigger tabletops
   const OVAL = opts.layout === 'oval';
   // mx-16 (Rory): FLAT TRACK, a flat dirt oval (no berms, no jumps) for practising power slides: lean, inside foot out,
   // back end out, then throttle on hard out of the turn. Left turns, like real flat-track racing.
@@ -45,9 +45,9 @@ export function buildDirtTrack(THREE, opts = {}) {
     { len: 90, name: 'Back straight' },
     { turn: -180, R: 22, name: 'Turn 2' },
   ] : JUMPLINE ? [
-    { len: JFIRST + 9 * JSTEP + 21 + 40, name: 'Jump line', feats: [{ kind: 'gate', at: 10, len: 1, name: 'Start gate' }].concat(Array.from({ length: 10 }, (_, i) => Object.assign({ kind: 'tabletop', at: JFIRST + i * JSTEP, name: 'Tabletop ' + (i + 1), idx: i }, JT))) },
+    { len: JFIRST + 9 * JSTEP + JLEN + 40, name: 'Jump line', feats: [{ kind: 'gate', at: 10, len: 1, name: 'Start gate' }].concat(Array.from({ length: 10 }, (_, i) => Object.assign({ kind: 'tabletop', at: JFIRST + i * JSTEP, name: 'Tabletop ' + (i + 1), idx: i }, JT))) },
     { turn: 180, R: 16, berm: true, name: 'Berm 1' },
-    { len: JFIRST + 9 * JSTEP + 21 + 40, name: 'Return straight' },
+    { len: JFIRST + 9 * JSTEP + JLEN + 40, name: 'Return straight' },
     { turn: 180, R: 16, berm: true, name: 'Berm 2' },
   ] : [
     { len: 100, name: 'Start straight', feats: [{ kind: 'gate', at: 10, len: 1, name: 'Start gate' }] },
@@ -56,7 +56,7 @@ export function buildDirtTrack(THREE, opts = {}) {
     { turn: -90, R: 14, name: 'Flat turn 1' },
     { len: 50, name: 'Whoops straight', feats: [{ kind: 'whoops', at: 12, n: 9, L: 3.3, A: 0.42, name: 'Whoops' }] },
     { turn: 180, R: 15, berm: true, name: 'Berm 2' },
-    { len: 82, name: 'Jump straight', feats: [{ kind: 'tabletop', at: 32, up: 5, top: 6, down: 10, H: 1.6, name: 'Tabletop jump' }  /* mx-9: longer run-up, steeper face, shorter top: about 30 km/h lands on top, about 35-45 km/h clears it */] },
+    { len: 82, name: 'Jump straight', feats: [{ kind: 'tabletop', at: 26, up: 6, top: 10, down: 12, H: 2.0, name: 'Tabletop jump' }  /* mx-17 (Rory): bigger, like a real track: 10 m top, 2 m high */  /* mx-9: longer run-up, steeper face, shorter top: about 30 km/h lands on top, about 35-45 km/h clears it */] },
     { turn: 90, R: 14, name: 'Flat turn 2' },
   ];
   const X = [], Z = [], HD = [];
