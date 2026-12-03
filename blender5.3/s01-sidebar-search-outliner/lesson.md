@@ -61,7 +61,7 @@ This lesson has no amber or red settings.
 | **Item** tab ![Item tab, turned flat here so you can read it. On screen the word Item runs down the tab.](../../assets/blender5.3/icon-sidebar-item-tab-flat.png) | Top tab on the right edge of the Sidebar. On screen the word **Item** runs down the tab. |
 | **Mode** menu | 3D Viewport header, far left: ![Object Mode icon: an orange cube corner](../../assets/blender5.3/svg/icon-object-mode.svg) **Object Mode**. Pick ![Edit Mode icon: a cube with dots on its corners](../../assets/blender5.3/svg/icon-mode-edit.svg) **Edit Mode** from it. |
 | **Face select** button ![Face select button: a square outline with a filled white face](../../assets/blender5.3/svg/icon-select-face.svg) | Edit Mode header, just right of the Mode menu: the third of three small buttons (![Vertex select button](../../assets/blender5.3/svg/icon-select-vertex.svg) vertex, ![Edge select button](../../assets/blender5.3/svg/icon-select-edge.svg) edge, ![Face select button: a square outline with a filled white face](../../assets/blender5.3/svg/icon-select-face.svg) face) |
-| **Adjust Last Operation** panel | Bottom-left corner of the 3D Viewport, after a tool runs. Click its ▸ arrow to open it. |
+| **Adjust Last Operation** panel | Bottom-left corner of the 3D Viewport, after a tool runs. Click its ▸ arrow to open it, or **Edit → Adjust Last Operation** (Shortcut: F9). |
 
 ### Way 1: the H parts
 
@@ -245,7 +245,7 @@ You now have a 3 m post made of three stacked blocks: 1.25 m at the bottom, 0.5 
 
 1. Choose **Select → All** (Shortcut: A).
 2. Choose **Mesh → Symmetrize**. The right half of the H appears.
-3. Open the **Adjust Last Operation** panel at the bottom-left. **Direction** should read **-X to +X**. If it doesn't, pick it from the list.
+3. Open the **Adjust Last Operation** panel: click its ▸ arrow at the bottom-left of the 3D Viewport, or choose **Edit → Adjust Last Operation** (Shortcut: F9). **Direction** should read **-X to +X**. If it doesn't, pick it from the list.
 
 ### 9B · Check and save
 
