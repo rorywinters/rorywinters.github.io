@@ -522,6 +522,7 @@ function meterTick(dt) {
   else if (S.phase === 'acc') { S.meter -= dt * METER_SPEED * 1.15; if (S.meter <= -0.15) { S.meter = -0.15; S.acc = -0.15; takeShot({ club: S.club, aim: S.aim, power: S.power, acc: 0.15 }); } }
 }
 function takeShot(o) {
+  camView.pan.set(0, 0, 0);   // putting course: the view comes back to the ball for each putt
   const opt = { ...o, x: S.ball.x, y: S.ball.y, lie: S.lie };
   if (opt.power == null) opt.power = 1;
   if (opt.acc == null) opt.acc = 0;
@@ -647,6 +648,8 @@ function pathAt(pts, f) {
 
 // ---------- camera ----------
 let camSnap = true; const camPos = new THREE.Vector3(), camLook = new THREE.Vector3();
+const camView = { zoom: 1, pan: new THREE.Vector3() };     // putting course: pinch zoom + drag to look around
+function resetView() { camView.zoom = 1; camView.pan.set(0, 0, 0); }
 function updateCamera(dt) {
   const h = S.hole; if (!h) return;
   let pos, look;
@@ -670,8 +673,12 @@ function updateCamera(dt) {
     look = W(S.ball.x + d[0] * ahead, S.ball.y + d[1] * ahead, 0);
     if (putt) look.y = 0;
   }
+  if (S.course && S.course.mode === 'putt' && S.phase !== 'flyover') {
+    if (S.phase === 'aim') { pos.add(camView.pan); look.add(camView.pan); }
+    pos = look.clone().add(pos.clone().sub(look).multiplyScalar(camView.zoom)); if (pos.y < 0.4) pos.y = 0.4;
+  }
   if (camSnap) { camPos.copy(pos); camLook.copy(look); camSnap = false; }
-  const k = 1 - Math.exp(-dt * (S.phase === 'flyover' ? 20 : 5));
+  const k = 1 - Math.exp(-dt * (S.phase === 'flyover' ? 20 : (S.phase === 'aim' && touches.size) ? 25 : 5));
   camPos.lerp(pos, k); camLook.lerp(look, k);
   camera.position.copy(camPos); camera.lookAt(camLook);
 }
@@ -797,10 +804,43 @@ function changeClub(d) {
   updateAimVisuals(); updateHud(); drawMap();
 }
 // drag to aim (mouse or finger on the 3D view)
+// Putting course (golf-2, Rory: "the controls block a lot of the view"): two fingers pinch to zoom,
+// one finger (or mouse) drags to look around, mouse wheel zooms. Aim there with the AIM buttons / A D,
+// power with the slider / W S. Double-tap the green puts the view back.
 let drag = null;
 const view = $('view');
-view.addEventListener('pointerdown', e => { if (S.phase === 'aim') { drag = { x: e.clientX, y: e.clientY, aim: S.aim, putt: S.putt }; view.setPointerCapture(e.pointerId); } });
+const isPuttCourse = () => S.course && S.course.mode === 'putt' && S.phase !== 'flyover';
+const touches = new Map(); let pinch = null, lastTap = 0;
+function panBy(dx, dy) {        // move the ground with the finger
+  const fwd = new THREE.Vector3(); camera.getWorldDirection(fwd); fwd.y = 0; fwd.normalize();
+  const right = new THREE.Vector3(fwd.z * -1, 0, fwd.x);     // right of the view direction
+  const k = camPos.distanceTo(camLook) * 1.6 / innerHeight;
+  camView.pan.addScaledVector(right, -dx * k).addScaledVector(fwd, dy * k);
+  const m = 25; camView.pan.x = clamp(camView.pan.x, -m, m); camView.pan.z = clamp(camView.pan.z, -m, m);
+}
+function zoomBy(f) { camView.zoom = clamp(camView.zoom * f, 0.35, 3); }
+view.addEventListener('pointerdown', e => {
+  if (isPuttCourse()) {
+    touches.set(e.pointerId, { x: e.clientX, y: e.clientY }); view.setPointerCapture(e.pointerId);
+    if (touches.size === 2) { const [a, b] = [...touches.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), zoom: camView.zoom, mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2 }; }
+    else { const now = performance.now(); if (now - lastTap < 300) resetView(); lastTap = now; }
+    return;
+  }
+  if (S.phase === 'aim') { drag = { x: e.clientX, y: e.clientY, aim: S.aim, putt: S.putt }; view.setPointerCapture(e.pointerId); }
+});
+view.addEventListener('wheel', e => { if (!isPuttCourse()) return; e.preventDefault(); zoomBy(Math.exp(e.deltaY * 0.0015)); }, { passive: false });
+const endTouch = e => { touches.delete(e.pointerId); if (touches.size < 2) pinch = null; };
+view.addEventListener('pointerup', endTouch); view.addEventListener('pointercancel', endTouch);
 view.addEventListener('pointermove', e => {
+  if (touches.has(e.pointerId)) {
+    const t = touches.get(e.pointerId), dx = e.clientX - t.x, dy = e.clientY - t.y; t.x = e.clientX; t.y = e.clientY;
+    if (pinch && touches.size >= 2) {
+      const [a, b] = [...touches.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (d > 10) camView.zoom = clamp(pinch.zoom * pinch.d / d, 0.35, 3);
+      const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2; panBy(mx - pinch.mx, my - pinch.my); pinch.mx = mx; pinch.my = my;
+    } else if (touches.size === 1) panBy(dx, dy);
+    return;
+  }
   if (!drag) return;
   const dx = e.clientX - drag.x; S.aim = drag.aim + dx * (S.club === PUTTER ? 0.0015 : 0.003);
   if (S.club === PUTTER) { S.putt = clamp(drag.putt - (e.clientY - drag.y) * 0.0015, 0.02, 1); $('puttRange').value = Math.round(S.putt * 1000); }
