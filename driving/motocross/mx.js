@@ -11,7 +11,7 @@
 //  lean at speed (tan(lean) = v^2 / (g r)), counter-steer, eased steering, friction circle,
 //  low-side falls. Tuned for dirt, plus berms (bank), jumps (air, pitch, landings), whoops.
 //  No traffic rules or signals.
-//  CONTROLS: W / Up = throttle (Shift = full), A D / Left Right = lean, S / Down / Space = both brakes,
+//  CONTROLS: W / Up = throttle (Shift = full), A D / Left Right = lean, S / Down = both brakes, Space / V = rear brake,
 //   F = front brake, V = rear brake, hold 8 / 7 = stand (E = toggle), K = kill switch, Enter = start engine,
 //   C = view, B = VOCAB, R = pick the bike up, P = pause, M = mistakes, Esc = settings.
 //  Phones: LEAN pad, THROTTLE lever (springs back), brakes, STAND, KILL, START, RESET; TILT.
@@ -121,8 +121,8 @@ function readInputs(dt) {
   const keyGasT = (k('KeyW') || k('ArrowUp')) ? (shift ? 1 : TUNE.KEY_GAS) : 0;
   P.gasK = toward(P.gasK || 0, keyGasT, (keyGasT > (P.gasK || 0) ? 2.2 : 6) * dt);     // keys roll the throttle on smoothly
   let gas = P.gasK;
-  const both = k('KeyS') || k('ArrowDown') || k('Space');
-  let front = Math.max(both ? 0.75 : 0, k('KeyF') ? 1 : 0), rear = Math.max(both ? 1 : 0, k('KeyV') ? 1 : 0);
+  const both = k('KeyS') || k('ArrowDown');
+  let front = Math.max(both ? 0.75 : 0, k('KeyF') ? 1 : 0), rear = Math.max(both ? 1 : 0, k('KeyV') || k('Space') ? 1 : 0);   // mx-12 (Rory): Space = rear (back) brake
   let usingPad = false;
   if (touch.lean !== null) { steer = touch.lean; usingPad = true; }
   gas = Math.max(gas, touch.thr);
@@ -938,7 +938,7 @@ function cmPaint(root, on) { if (!root) return; for (const el of root.querySelec
 // KEY GUIDE rows: [action id, what it does, keyboard, controller part, phone button]
 const ACT = {
   lean: ['Lean', 'A / D or ← / →', 'ls', 'LEAN pad'], gas: ['Throttle', 'W or ↑ (Shift = full)', 'rt', 'THROTTLE'], brake: ['Both brakes', 'S or ↓', null, 'both BRAKES'],
-  front: ['Front brake', 'F', 'lt', 'FRONT BRAKE'], rear: ['Rear brake', 'V', 'lb', 'REAR BRAKE'], stand: ['Stand (hold) · E = stand / sit', 'hold 8 or 7', 'x', 'tap STAND'],
+  front: ['Front brake', 'F', 'lt', 'FRONT BRAKE'], rear: ['Rear brake', 'Space or V', 'lb', 'REAR BRAKE'], stand: ['Stand (hold) · E = stand / sit', 'hold 8 or 7', 'x', 'tap STAND'],
   start: ['Start engine', 'Enter', 'a', 'START'], kill: ['Kill switch', 'K', 'up', 'KILL'], pickup: ['Pick bike up', 'R', 'down', 'PICK UP'],
   view: ['Camera view', 'C', 'y', 'VIEW'],
 };
@@ -995,7 +995,7 @@ function KT(s) {
   const tok = d === 'pad' ? { STAND: 'hold ' + N.x, SIT: 'let go of ' + N.x, LEAN: N.ls, GAS: N.rt, FULL: N.rt + ' all the way', BRAKE: N.lt + ' + ' + N.lb, FRONT: N.lt, REAR: N.lb, START: N.a, KILL: N.up }
     : d === 'joy' ? { STAND: 'hold button 2', SIT: 'let go of button 2', LEAN: 'the stick', GAS: 'stick forward', FULL: 'stick all the way forward', BRAKE: 'stick back', FRONT: 'stick back', REAR: 'stick back', START: 'button 1', KILL: 'K' }
     : d === 'phone' ? { STAND: 'tap STAND', SIT: 'tap STAND again', LEAN: 'the LEAN pad', GAS: 'THROTTLE', FULL: 'THROTTLE to the top', BRAKE: 'both BRAKE buttons', FRONT: 'FRONT BRAKE', REAR: 'REAR BRAKE', START: 'START', KILL: 'KILL' }
-    : { STAND: 'hold 8', SIT: 'let go of 8', LEAN: 'A / D', GAS: 'W', FULL: 'Shift + W', BRAKE: 'S', FRONT: 'F', REAR: 'V', START: 'Enter', KILL: 'K' };
+    : { STAND: 'hold 8', SIT: 'let go of 8', LEAN: 'A / D', GAS: 'W', FULL: 'Shift + W', BRAKE: 'S', FRONT: 'F', REAR: 'Space', START: 'Enter', KILL: 'K' };
   return s.replace(/\{([A-Z]+)\}/g, (m, k) => tok[k] !== undefined ? tok[k] : m);
 }
 
