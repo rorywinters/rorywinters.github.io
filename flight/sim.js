@@ -10,7 +10,9 @@
 //   Up / Down arrows = throttle, SPACE = brakes (and idle), F / R = flaps down / up,
 //   Q / E or Num 8 / Num 2 = trim nose down / up, Num 4 / 6 = rudder trim, Num 5 = trim to middle, K = seatbelt, L = landing light, Enter = start engine,
 //   V = cockpit / chase view, Z / C = look left / right, X = wiper (fun), P = pause,
-//   M = mistakes, Esc = settings.
+//   M = mistakes, H = controls help, Esc = settings.
+//  f7 (Dec 3, 2026): Xbox controller fixes (throttle no longer sits at full; right stick = throttle; LB/RB rudder;
+//   checklist and steps name the controller; CONTROLS help; TRY AGAIN / START OVER after a crash).
 //  LESSONS (?mission=): taxi, takeoff, turns, circuit, landing, crosswind, stall, xc.
 //  Mistakes cost 1 point (like Road Ready): Practice shows a tip right away, Test shows
 //  the list at the end. Air rules (Transport Canada): see RULES below.
@@ -29,7 +31,7 @@ const fmt = (v, n = 0) => (Number.isFinite(v) ? v.toFixed(n) : '--');
 const RW = W.RWY;
 
 // ---------- settings (saved in this browser; ?wind=x10 etc. override) ----------
-const SET = Object.assign({ diff: 'learner', mode: 'practice', wind: 'calm', xside: 'right', cloud: 'none', vis: 'clear', rain: 'off', wiper: 'off', skin: 'cessna', sound: 'on', touch: 'auto', autotrim: 'on', pad: 'auto', padinv: 'normal', padrud: 'auto', padthr: 'auto' },
+const SET = Object.assign({ diff: 'learner', mode: 'practice', wind: 'calm', xside: 'right', cloud: 'none', vis: 'clear', rain: 'off', wiper: 'off', skin: 'cessna', sound: 'on', touch: 'auto', autotrim: 'on', pad: 'auto', padinv: 'normal', padrud: 'auto', padthr: 'auto', padlook: 'auto' },
   (() => { try { return JSON.parse(localStorage.getItem('sky-settings') || '{}'); } catch (e) { return {}; } })());
 for (const k of Object.keys(SET)) if (Q.get(k)) SET[k] = Q.get(k);
 const saveSet = () => { try { localStorage.setItem('sky-settings', JSON.stringify(SET)); } catch (e) { } };
@@ -128,10 +130,10 @@ function mistake(title, why) {
 function where() { const o = plane.out; return o.onGround ? `on the ground, ${fmt(o.gs)} kt` : `${fmt(o.aglFt, 0)} ft, ${fmt(o.kias)} kt`; }
 function updPoints() { $('ptsChip').textContent = 'Points: ' + (MISTAKES.length ? '−' + MISTAKES.length : '0'); $('ptsChip').classList.toggle('bad', MISTAKES.length > 0); $('mistBtn').textContent = `MISTAKES (${MISTAKES.length})`; }
 let tipT = 0;
-function showTip(title, why) { $('tip').innerHTML = `<b>${title}</b>${why}`; $('tip').hidden = false; tipT = 7; }
+function showTip(title, why) { $('tip').innerHTML = `<b>${title}</b>${padify(why)}`; $('tip').hidden = false; tipT = 7; }
 function flashMinus() { const m = $('minus'); m.style.opacity = 1; setTimeout(() => { m.style.opacity = 0; }, 900); }
 let msgT = 0;
-function say(text, sec = 3) { $('msg').textContent = text; $('msg').hidden = false; msgT = sec; }
+function say(text, sec = 3) { $('msg').textContent = padify(text); $('msg').hidden = false; msgT = sec; }
 let radioT = 0;
 function radio(text, sec = 9) { $('radio').innerHTML = '<b>RADIO (on-screen only):</b> ' + text; $('radio').hidden = false; radioT = sec; }
 function fillList(el) {
@@ -281,11 +283,28 @@ function ask(title, text, choices, cb) {
   for (const [lbl, v] of choices) { const x = document.createElement('button'); x.textContent = lbl; x.onclick = () => { $('qCard').hidden = true; S.paused = false; cb(v); }; b.appendChild(x); }
   $('qCard').hidden = false; S.paused = true;
 }
+// f7: with a game controller connected, the steps, tips and messages name the controller instead of keys
+const PADWORDS = [
+  ['<kbd>A</kbd>+<kbd>S</kbd>', '<kbd>left stick ◀</kbd> + a little <kbd>▼</kbd>'], ['<kbd>D</kbd>+<kbd>S</kbd>', '<kbd>left stick ▶</kbd> + a little <kbd>▼</kbd>'],
+  ['A+S / D+S', 'the left stick ◀ / ▶ with a little ▼'], ['<kbd>A</kbd>/<kbd>D</kbd>', '<kbd>LB</kbd>/<kbd>RB</kbd>'],
+  ['<kbd>S</kbd>/<kbd>W</kbd>', '<kbd>left stick ▼▲</kbd>'], ['<kbd>W</kbd>/<kbd>S</kbd>', '<kbd>left stick ▲▼</kbd>'],
+  ['<kbd>E</kbd>/<kbd>Q</kbd>', '<kbd>D-pad ▼▲</kbd>'], ['<kbd>Q</kbd>/<kbd>E</kbd>', '<kbd>D-pad ▲▼</kbd>'],
+  ['<kbd>↑</kbd>/<kbd>↓</kbd>', '<kbd>right stick ▲▼</kbd> or <kbd>RT</kbd>/<kbd>LT</kbd>'],
+  ['hold <kbd>↓</kbd>', 'hold <kbd>LT</kbd> or <kbd>right stick ▼</kbd>'], ['Hold <kbd>↑</kbd>', 'Hold <kbd>RT</kbd> or <kbd>right stick ▲</kbd>'],
+  ['<kbd>↑</kbd>', '<kbd>RT</kbd> or <kbd>right stick ▲</kbd>'], ['<kbd>↓</kbd>', '<kbd>LT</kbd> or <kbd>right stick ▼</kbd>'],
+  ['<kbd>W</kbd>', '<kbd>left stick ▲</kbd>'], ['<kbd>S</kbd>', '<kbd>left stick ▼</kbd>'], ['<kbd>A</kbd>', '<kbd>LB</kbd>'], ['<kbd>D</kbd>', '<kbd>RB</kbd>'],
+  ['<kbd>F</kbd> twice', '<kbd>X</kbd> twice'], ['<kbd>F</kbd>', '<kbd>X</kbd>'],
+  ['A or D alone', 'LB or RB'], ['Shift+A/D', 'the left stick ◀ ▶'], ['let go of A', 'ease the left stick back toward the middle'],
+  ['(↓)', '(LT or right stick ▼)'], ['(↑)', '(RT or right stick ▲)'], ['(D)', '(RB)'], ['(A)', '(LB)'], ['(S)', '(left stick ▼)'], ['(W)', '(left stick ▲)'],
+  ['(L)', '(press in the left stick)'], ['(K)', '(press in the right stick)'], ['SPACE', 'B'], ['(P)', '(Menu)'],
+];
+function padify(t) { if (!padOn() || !t) return t; for (const [a, b] of PADWORDS) t = t.split(a).join(b); return t; }
+function showGoal() { if (MS.goalRaw) $('goal').innerHTML = padify(MS.goalRaw); }
 function enterStep(i) {
   MS.step = i; MS.stepT = 0;
   const st = MS.steps[i]; if (!st) return;
-  $('goal').innerHTML = `<b>${LES[lesson].n ? 'Lesson ' + LES[lesson].n + ' · ' : ''}Step ${i + 1} of ${MS.steps.length}</b> — ${st.goal}`;
-  $('goal').hidden = false;
+  MS.goalRaw = `<b>${LES[lesson].n ? 'Lesson ' + LES[lesson].n + ' · ' : ''}Step ${i + 1} of ${MS.steps.length}</b> — ${st.goal}`;
+  showGoal(); $('goal').hidden = false;
   if (st.enter) st.enter();
 }
 function lessonTick(dt) {
@@ -348,6 +367,28 @@ function crashed(why) {
   $('crashCard').hidden = false; crashSound();
 }
 
+// f7 (Rory: "it just goes back to pre-flight checklist" after a crash): TRY AGAIN puts the plane back at the
+// start of this lesson with the checklist done and the engine running. START OVER = the full checklist.
+function tryAgain() {
+  startLesson(lesson); buildGuide();
+  if (!S.started) {
+    Object.assign(S, { belt: true, light: true, started: true, crank: 0 }); MS.flags.fuel = true;
+    for (const x of ['W', 'S', 'A', 'D', 'AW']) MS.flags['c' + x] = true;
+    Object.assign(ctl, { engine: true, thr: 0, flaps: 0, trim: 0.42 });
+    $('checkCard').hidden = true; startAudio(); updLamps();
+  }
+  S.paused = false; say('Try again: engine running, checklist done.', 3);
+}
+// ---------- controls help (f7) ----------
+function openControls() { if (!$('ctlCard').hidden) return; S.ctlWasPaused = S.paused; S.paused = true; $('ctlCard').hidden = false; $('ctlBtn').classList.add('on'); $('ctlCard').querySelector('.box').scrollTop = 0; const b = $('ctlClose'); if (b) b.focus({ preventScroll: true }); }
+function closeControls() { if ($('ctlCard').hidden) return; $('ctlCard').hidden = true; $('ctlBtn').classList.remove('on'); S.paused = !!S.ctlWasPaused; }
+function padLabels() {      // button texts that name a key
+  const P = padOn();
+  $('checkGo').textContent = P ? 'CLEAR PROP! — START ENGINE (A when the list is done)' : 'CLEAR PROP! — START ENGINE (Enter)';
+  $('crashTry').textContent = P ? 'TRY AGAIN (A)' : 'TRY AGAIN (Enter)'; $('crashReset').textContent = P ? 'START OVER (X)' : 'START OVER';
+  $('ctlPadNote').textContent = P ? 'Controller connected: ' + padName(PAD.id) + '.' : 'No controller connected. Plug one in (or pair it by Bluetooth) and press any button on it.';
+}
+
 // ---------- starting a lesson ----------
 function startLesson(id) {
   lesson = id; setWind();
@@ -392,13 +433,13 @@ function startLesson(id) {
 
 // ---------- pre-flight checklist ----------
 const CHECK = [
-  { k: 'belt', t: 'SEATBELT and shoulder harness — FASTENED', s: 'Press K or the SEATBELT button. The red light goes out.', ok: () => S.belt, act: () => toggleBelt() },
-  { k: 'fuel', t: 'FUEL — quantity checked, selector on BOTH', s: 'Press Check: both tanks full (53 US gal).', ok: () => MS.flags.fuel, act: () => { MS.flags.fuel = true; } },
-  { k: 'ctl', t: 'FLIGHT CONTROLS — free and correct', s: 'Press W, S, A, D and A+W. Watch the surfaces move on the chase view.', ok: () => ['W', 'S', 'A', 'D', 'AW'].every(x => MS.flags['c' + x]) },
-  { k: 'flaps', t: 'FLAPS — set for take-off (0° or 10°)', s: 'F = flaps down, R = up.', ok: () => ctl.flaps <= 1 },
-  { k: 'trim', t: 'TRIM — set for TAKE-OFF', s: 'E (nose up) until the trim pointer is in the green T/O band.', ok: () => ctl.trim >= TO_TRIM[0] && ctl.trim <= TO_TRIM[1], act: () => { ctl.trim = 0.42; } },
-  { k: 'light', t: 'LANDING LIGHT — on', s: 'L key. So other pilots can see you.', ok: () => S.light, act: () => toggleLight() },
-  { k: 'thr', t: 'THROTTLE — idle, area clear: shout "CLEAR PROP!"', s: 'Throttle all the way back (↓).', ok: () => ctl.thr < 0.05 },
+  { k: 'belt', t: 'SEATBELT and shoulder harness — FASTENED', s: 'Press K or the SEATBELT button. The red light goes out.', sp: 'Press <b>A</b> (or press in the right stick). The red light goes out.', ok: () => S.belt, act: () => toggleBelt() },
+  { k: 'fuel', t: 'FUEL — quantity checked, selector on BOTH', s: 'Press Check: both tanks full (53 US gal).', sp: 'Press <b>A</b> to check: both tanks full (53 US gal).', ok: () => MS.flags.fuel, act: () => { MS.flags.fuel = true; } },
+  { k: 'ctl', t: 'FLIGHT CONTROLS — free and correct', s: 'Press W, S, A, D and A+W. Watch the surfaces move on the chase view.', sp: '<b>Move the left stick</b> up, down, left, right and up-left. Watch the ailerons and elevator move (VIEW button = chase view).', ok: () => ['W', 'S', 'A', 'D', 'AW'].every(x => MS.flags['c' + x]) },
+  { k: 'flaps', t: 'FLAPS — set for take-off (0° or 10°)', s: 'F = flaps down, R = up.', sp: '<b>X</b> = flaps down, <b>Y</b> = flaps up.', ok: () => ctl.flaps <= 1 },
+  { k: 'trim', t: 'TRIM — set for TAKE-OFF', s: 'E (nose up) until the trim pointer is in the green T/O band.', sp: 'Press <b>A</b> to set it (or D-pad ▼, nose up, until the trim pointer is in the green T/O band).', ok: () => ctl.trim >= TO_TRIM[0] && ctl.trim <= TO_TRIM[1], act: () => { ctl.trim = 0.42; } },
+  { k: 'light', t: 'LANDING LIGHT — on', s: 'L key. So other pilots can see you.', sp: 'Press <b>A</b> (or press in the left stick). So other pilots can see you.', ok: () => S.light, act: () => toggleLight() },
+  { k: 'thr', t: 'THROTTLE — idle, area clear: shout "CLEAR PROP!"', s: 'Throttle all the way back (↓).', sp: '<b>Right stick down</b> (or LT) until the throttle is all the way back.', ok: () => ctl.thr < 0.05 },
 ];
 function showChecklist() {
   if (S.started) return;
@@ -408,7 +449,8 @@ function renderChecklist() {
   const ul = $('checkList'); ul.innerHTML = '';
   for (const c of CHECK) {
     const li = document.createElement('li'); li.className = c.ok() ? 'done' : '';
-    li.innerHTML = `<span class="tick">${c.ok() ? '✓' : ''}</span><span class="what">${c.t}<small>${c.s}</small>${c.k === 'ctl' ? '<span id="ctlTest">' + ['W', 'S', 'A', 'D', 'AW'].map(x => `<span class="${MS.flags['c' + x] ? 'ok' : ''}">${x === 'AW' ? 'A+W' : x}</span>`).join('') + '</span>' : ''}</span>`;
+    const P = padOn(), PL = { W: 'stick ▲', S: 'stick ▼', A: 'stick ◀', D: 'stick ▶', AW: 'stick ◤' };
+    li.innerHTML = `<span class="tick">${c.ok() ? '✓' : ''}</span><span class="what">${c.t}<small>${P && c.sp ? c.sp : c.s}</small>${c.k === 'ctl' ? '<span id="ctlTest">' + ['W', 'S', 'A', 'D', 'AW'].map(x => `<span class="${MS.flags['c' + x] ? 'ok' : ''}">${P ? PL[x] : x === 'AW' ? 'A+W' : x}</span>`).join('') + '</span>' : ''}</span>`;
     if (c.act && !c.ok()) { const b = document.createElement('button'); b.textContent = c.k === 'fuel' ? 'Check' : c.k === 'trim' ? 'Set' : 'Do it'; b.onclick = () => { c.act(); renderChecklist(); }; li.appendChild(b); }
     ul.appendChild(li);
   }
@@ -424,8 +466,8 @@ function startEngine() {
 function toggleBelt() { S.belt = !S.belt; updLamps(); say(S.belt ? 'Seatbelt and shoulder harness fastened.' : 'Seatbelt OFF.'); if (!$('checkCard').hidden) renderChecklist(); }
 function toggleLight() { S.light = !S.light; updLamps(); if (!$('checkCard').hidden) renderChecklist(); }
 function updLamps() {
-  $('beltLamp').className = S.belt ? 'ok' : 'red'; $('beltLamp').textContent = S.belt ? 'SEATBELT ✓' : 'SEATBELT (K)';
-  $('lightLamp').className = S.light ? 'ok' : ''; $('lightLamp').textContent = S.light ? 'LANDING LIGHT ON' : 'LANDING LIGHT (L)';
+  $('beltLamp').className = S.belt ? 'ok' : 'red'; $('beltLamp').textContent = S.belt ? 'SEATBELT ✓' : padOn() ? 'SEATBELT (A)' : 'SEATBELT (K)';
+  $('lightLamp').className = S.light ? 'ok' : ''; $('lightLamp').textContent = S.light ? 'LANDING LIGHT ON' : padOn() ? 'LANDING LIGHT (A)' : 'LANDING LIGHT (L)';
   $('engLamp').hidden = ctl.engine && S.crank <= 0;
   $('wiperLamp').hidden = !(SET.wiper === 'on'); $('wiperLamp').className = S.wiper ? 'ok' : '';
 }
@@ -621,8 +663,10 @@ addEventListener('keydown', (e) => {
   startAudio();
   const c = e.code;
   if (['ArrowUp', 'ArrowDown', 'Space'].includes(c)) e.preventDefault();
-  if (c === 'Escape') { if (!$('setPanel').hidden) closeSettings(); else if (!$('mlistCard').hidden) $('mlistCard').hidden = true; else openSettings(); return; }
+  if (c === 'Escape') { if (!$('ctlCard').hidden) closeControls(); else if (!$('setPanel').hidden) closeSettings(); else if (!$('mlistCard').hidden) $('mlistCard').hidden = true; else openSettings(); return; }
   if (!$('startCard').hidden) { if (c === 'Enter') { e.preventDefault(); $('goBtn').click(); } return; }
+  if (!$('crashCard').hidden && c === 'Enter') { e.preventDefault(); tryAgain(); return; }
+  if (c === 'KeyH' && !e.repeat) { if ($('ctlCard').hidden) openControls(); else closeControls(); return; }
   if (e.repeat && !['KeyQ', 'KeyE', 'Numpad8', 'Numpad2', 'Numpad4', 'Numpad6'].includes(c)) { keys.add(c); return; }
   keys.add(c);
   keyAction(c, e.shiftKey);
@@ -662,64 +706,163 @@ function checkCtl() {
 // + "a settings thing so you can configure it for what type of control, but it would probably self-recognize".
 // Uses the browser Gamepad API (Chrome / Edge / Firefox on computers, Chrome on Android, Safari on iPhone).
 // Type: auto-detected. Xbox / PlayStation / most others report the 'standard' layout; a flight stick
-// (joystick or yoke) does not. SETTINGS > Controller can force the type, flip the pitch and pick the stick's axes.
-// Standard layout:  left stick = stick (roll + pitch)   triggers = rudder (LT left, RT right)
-//   right stick up / down = throttle, left / right = look     B = brakes
-//   A = start engine (also START on the first card)   X = landing light   Y = view
-//   LB / RB = trim nose down / nose up   D-pad up / down = flaps up / down   D-pad left = seatbelt
-//   Back / Select = mistakes   Start / Options = pause
+// (joystick or yoke) does not. SETTINGS > Controller can force the type, flip the pitch and pick axes.
+// f7 (Rory tested a wireless Xbox controller: the throttle sat at FULL with nothing pressed):
+//   * every axis and trigger is calibrated: the value it shows when first seen is its RESTING value
+//     (many Bluetooth pads report a trigger as 0, -1 or 1 until it is first pressed), and an input is
+//     IGNORED until it has really moved away from that rest (more than 0.3). Then dead zones apply.
+//   * not-standard pads: axes that rest near -1 / +1 are triggers, not sticks; an axis that sits perfectly
+//     still away from its rest for 2 s becomes the new rest (heals a stuck axis). SETTINGS > RE-CENTRE.
+//   * plugging in a controller never moves the throttle: it only changes when you push the stick / trigger.
+// Standard (Xbox) layout, f7 (one clear scheme, Rory's plan):
+//   left stick = yoke (pitch and roll)        right stick up / down = throttle (stays where you leave it)
+//   right stick left / right = look           RT / LT = more / less throttle (same as the right stick)
+//   LB / RB = rudder left / right             B = brakes (hold)
+//   A = start engine / tick the next checklist item / OK on a card / TRY AGAIN after a crash
+//   X / Y = flaps down / up                   D-pad up / down = trim nose down / up, left / right = rudder trim
+//   View (two squares) = cockpit / chase view Menu (three lines) = pause + CONTROLS help
+//   press the left stick = landing light      press the right stick = seatbelt
 // Flight stick: X axis = roll, Y axis = pitch, twist = rudder, slider = throttle, trigger = brakes,
 //   buttons 2-6 = start engine, flaps down, flaps up, view, landing light (Settings shows each one live).
-const PAD = { on: false, id: '', kind: '', prev: [], tE: 0, tA: 0, tR: 0, thr: null, brake: 0, look: 0, trimT: 0, active: false };
-const DZ = (v, z = 0.12) => Math.abs(v) < z ? 0 : (v - Math.sign(v) * z) / (1 - z);
+const PAD = { on: false, id: '', kind: '', prev: [], tE: 0, tA: 0, tR: 0, thr: null, thrAbs: null, brake: 0, look: 0, trimT: 0, active: false, used: false };
+const CAL = { key: '', ax: [], bt: [] };
+const DZ = (v, z = 0.15) => Math.abs(v) < z ? 0 : (v - Math.sign(v) * z) / (1 - z);
 function padKind(gp) {
   if (SET.pad === 'standard' || SET.pad === 'stick') return SET.pad;
   if (gp.mapping === 'standard') return 'standard';
   return /stick|joy|yoke|flight|hotas|extreme 3d|t\.16000|x52|x56|saitek|thrustmaster/i.test(gp.id) ? 'stick' : 'standard';
 }
-function padName(id) { const n = id.replace(/\(.*?\)/g, '').replace(/\s+/g, ' ').trim(); return /xbox|xinput/i.test(id) ? 'Xbox controller' : /054c|dualshock|dualsense|playstation|wireless controller/i.test(id) ? 'PlayStation controller' : (n || 'Game controller'); }
+function padName(id) { const n = id.replace(/\(.*?\)/g, '').replace(/\s+/g, ' ').trim(); return /xbox|xinput|045e/i.test(id) ? 'Xbox controller' : /054c|dualshock|dualsense|playstation/i.test(id) ? 'PlayStation controller' : (n || 'Game controller'); }
 function getPad() { const ps = navigator.getGamepads ? navigator.getGamepads() : []; for (const g of ps) if (g && g.connected) return g; return null; }
-addEventListener('gamepadconnected', (e) => { PAD.on = true; PAD.id = e.gamepad.id; say('Controller connected: ' + padName(e.gamepad.id) + (padKind(e.gamepad) === 'stick' ? ' (flight stick)' : ''), 3); });
-addEventListener('gamepaddisconnected', () => { PAD.on = !!getPad(); PAD.active = false; say('Controller disconnected. Keyboard and screen controls are back.', 3); });
-function padPoll(dt) {        // called every frame (even when paused), so Start can un-pause
-  const gp = getPad(); PAD.on = !!gp; if (!gp) { PAD.active = false; return; }
-  PAD.id = gp.id; const kind = PAD.kind = padKind(gp), ax = gp.axes || [], b = gp.buttons || [];
-  const val = (i) => b[i] ? (typeof b[i] === 'object' ? (b[i].value || (b[i].pressed ? 1 : 0)) : b[i]) : 0;
-  const down = (i) => val(i) > 0.5;
+const padOn = () => PAD.on && SET.pad !== 'off';
+let padWas = false;
+function padChanged() {      // the controller came or went: change the words on screen (checklist, goal, buttons)
+  if (padOn() === padWas) return; padWas = padOn();
+  document.body.classList.toggle('pad', padWas);
+  if (!$('checkCard').hidden) renderChecklist();
+  showGoal(); updLamps(); padLabels();
+}
+addEventListener('gamepadconnected', (e) => { PAD.on = true; PAD.id = e.gamepad.id; CAL.key = ''; say('Controller connected: ' + padName(e.gamepad.id) + (padKind(e.gamepad) === 'stick' ? ' (flight stick)' : '') + '. Menu button = CONTROLS help.', 4); padChanged(); });
+addEventListener('gamepaddisconnected', () => { PAD.on = !!getPad(); PAD.active = false; CAL.key = ''; say('Controller disconnected. Keyboard and screen controls are back.', 3); padChanged(); });
+// calibration: rest value of every axis and button, and whether it has really been moved yet
+function padCal(gp, dt) {
+  const ax = gp.axes || [], b = gp.buttons || [], key = gp.index + '|' + gp.id + '|' + ax.length + '|' + b.length;
+  if (CAL.key !== key) { CAL.key = key; CAL.ax = []; CAL.bt = []; }
+  const nonStd = gp.mapping !== 'standard';
+  ax.forEach((v, i) => {
+    v = +v || 0;
+    let c = CAL.ax[i]; if (!c) c = CAL.ax[i] = { rest: v, moved: false, last: v, still: 0 };
+    c.still = Math.abs(v - c.last) < 0.01 ? c.still + dt : 0; c.last = v;
+    if (!c.moved) { if (Math.abs(v - c.rest) > 0.3) c.moved = true; else c.rest = v; }
+    else if (nonStd && c.still > 1.5 && Math.abs(v - c.rest) > 0.3 && Math.abs(v) > 0.9) { c.rest = v; c.moved = false; c.pinned = true; }   // stuck at one end for 1.5 s: a trigger resting there
+    if (c.pinned && Math.abs(v) < 0.15) { c.rest = v; c.pinned = false; }        // it came back to the middle: it was a stick held all the way over
+  });
+  b.forEach((x, i) => {
+    const v = x ? (typeof x === 'object' ? (+x.value || (x.pressed ? 1 : 0)) : +x) : 0;
+    let c = CAL.bt[i]; if (!c) c = CAL.bt[i] = { rest: v, moved: false };
+    if (!c.moved) { if (Math.abs(v - c.rest) > 0.2) c.moved = true; else c.rest = v; }
+  });
+}
+function padRecentre() { CAL.key = ''; say('Controller re-centred: let go of every stick and trigger.', 3); }
+// an axis value around its rest, 0 until it has been moved
+function axV(i, dz = 0.15) {
+  const c = CAL.ax[i], gp = getPad(); if (!c || !gp || i < 0 || i >= gp.axes.length || !c.moved) return 0;
+  if (Math.abs(c.rest) > 0.5) return 0;                          // rests at one end: a trigger, not a stick
+  return DZ(clamp(gp.axes[i] - c.rest, -1, 1), dz);
+}
+// a trigger (0..1), 0 until it has been pressed for the first time
+function btV(i) {
+  const c = CAL.bt[i], gp = getPad(); if (!c || !gp || !gp.buttons[i] || !c.moved) return 0;
+  const x = gp.buttons[i], v = typeof x === 'object' ? (+x.value || (x.pressed ? 1 : 0)) : +x;
+  return v < 0.1 ? 0 : (v - 0.1) / 0.9;
+}
+// not-standard gamepads: which axes are the sticks (rest near 0) and which are triggers (rest near -1 / +1)
+function padAxes() {
+  const sticks = [], trig = [];
+  CAL.ax.forEach((c, i) => { if (Math.abs(c.rest) > 1.05) return; if (Math.abs(c.rest) > 0.5) trig.push(i); else sticks.push(i); });
+  const rx = SET.padlook !== 'auto' ? +SET.padlook : (sticks[2] ?? -1), ry = SET.padthr !== 'auto' ? +SET.padthr : (sticks[3] ?? -1);
+  return { lx: sticks[0] ?? 0, ly: sticks[1] ?? 1, rx, ry, lt: trig[0] ?? -1, rt: trig[1] ?? -1 };
+}
+function trigAx(i) {   // a not-standard trigger axis that rests at one end: 0..1 away from its rest
+  const c = CAL.ax[i], gp = getPad(); if (i < 0 || !c || !gp || !c.moved) return 0;
+  const v = Math.abs(gp.axes[i] - c.rest) / 2; return v < 0.06 ? 0 : clamp((v - 0.06) / 0.94, 0, 1);
+}
+function padPoll(dt) {        // called every frame (even when paused), so Menu can un-pause
+  const gp = getPad(); PAD.on = !!gp; padChanged(); if (!gp || SET.pad === 'off') { PAD.active = false; return; }
+  padCal(gp, dt);
+  PAD.id = gp.id; const kind = PAD.kind = padKind(gp), b = gp.buttons || [];
+  const down = (i) => { const c = CAL.bt[i]; if (!c || !c.moved || !b[i]) return false; const x = b[i]; return typeof x === 'object' ? (!!x.pressed || x.value > 0.5) : x > 0.5; };
   const inv = SET.padinv === 'inverted' ? -1 : 1;
-  const edge = (i, fn) => { const d = down(i); if (d && !PAD.prev[i]) fn(); };
+  const edge = (i, fn) => { if (down(i) && !PAD.prev[i]) fn(); };
   const act = (code) => keyAction(code, false);
-  const card = !$('startCard').hidden;
+  const card = visibleCard();
   if (kind === 'standard') {
-    PAD.tA = DZ(ax[0] || 0); PAD.tE = inv * DZ(ax[1] || 0);          // stick back (down on the thumbstick) = nose up
-    const lt = val(6), rt = val(7); PAD.tR = rt - lt;
-    const ry = DZ(ax[3] || 0); PAD.thr = ry ? -ry : null;               // push the right stick up = more power
-    PAD.look = DZ(ax[2] || 0, 0.3); PAD.brake = down(1) ? 1 : 0;
-    if (card) { edge(0, () => $('goBtn').click()); edge(9, () => $('goBtn').click()); }
+    let lx = 0, ly = 0, rx = 0, ry = 0, lt = 0, rt = 0;
+    if (gp.mapping === 'standard') { lx = axV(0); ly = axV(1); rx = axV(2, 0.3); ry = axV(3, 0.25); lt = btV(6); rt = btV(7); }
+    else { const m = padAxes(); lx = axV(m.lx); ly = axV(m.ly); rx = axV(m.rx, 0.3); ry = axV(m.ry, 0.25); lt = trigAx(m.lt); rt = trigAx(m.rt); }
+    PAD.tA = lx; PAD.tE = inv * ly;                                   // stick back (down on the thumbstick) = nose up
+    PAD.tR = (down(5) ? 1 : 0) - (down(4) ? 1 : 0);                   // LB / RB = rudder
+    const t = -ry + rt - lt; PAD.thr = Math.abs(t) > 0.01 ? clamp(t, -1, 1) : null;   // relative: push up / RT = more power, holds where you leave it
+    PAD.look = rx; PAD.brake = down(1) ? 1 : 0;
+    if (card) padCard(card, edge, down);
     else {
-      edge(0, () => act('Enter')); edge(2, () => act('KeyL')); edge(3, () => act('KeyV'));
-      edge(12, () => act('KeyR')); edge(13, () => act('KeyF')); edge(14, () => act('KeyK'));
-      edge(8, () => act('KeyM')); edge(9, () => act('KeyP'));
-      if (down(4) || down(5)) { PAD.trimT -= dt; if (PAD.trimT <= 0) { act(down(4) ? 'KeyQ' : 'KeyE'); PAD.trimT = 0.12; } } else PAD.trimT = 0;
+      edge(0, () => { if (!S.started) showChecklist(); else if (!ctl.engine && S.crank <= 0) startEngine(); });
+      edge(2, () => act('KeyF')); edge(3, () => act('KeyR')); edge(8, () => act('KeyV'));
+      edge(9, () => openControls()); edge(10, () => act('KeyL')); edge(11, () => act('KeyK'));
+      const tr = (down(12) ? 1 : 0) - (down(13) ? 1 : 0), rd = (down(15) ? 1 : 0) - (down(14) ? 1 : 0);
+      if (tr || rd) { PAD.trimT -= dt; if (PAD.trimT <= 0) { if (tr) act(tr > 0 ? 'KeyQ' : 'KeyE'); if (rd) act(rd > 0 ? 'Numpad6' : 'Numpad4'); PAD.trimT = 0.15; } } else PAD.trimT = 0;
     }
-    PAD.active = !!(PAD.tA || PAD.tE || PAD.tR || PAD.thr !== null || b.some(x => x && x.pressed));
+    PAD.active = !!(PAD.tA || PAD.tE || PAD.tR || PAD.thr !== null || PAD.look || b.some((x, i) => down(i)));
   } else {
-    const ri = SET.padrud === 'auto' ? (ax.length > 5 ? 5 : 2) : +SET.padrud, ti = SET.padthr === 'auto' ? (ax.length > 6 ? 6 : 3) : +SET.padthr;
-    PAD.tA = DZ(ax[0] || 0, 0.06); PAD.tE = inv * DZ(ax[1] || 0, 0.06); PAD.tR = ri >= 0 && ri < ax.length ? DZ(ax[ri] || 0, 0.15) : 0;
-    PAD.thr = ti >= 0 && ti < ax.length ? clamp((1 - (ax[ti] || 0)) / 2, 0, 1) : null;   // slider forward = full power
-    PAD.look = 0; PAD.brake = down(0) ? 1 : 0;
-    if (card) edge(1, () => $('goBtn').click());
+    const ri = SET.padrud === 'auto' ? (gp.axes.length > 5 ? 5 : 2) : +SET.padrud, ti = SET.padthr === 'auto' ? (gp.axes.length > 6 ? 6 : 3) : +SET.padthr;
+    PAD.tA = axV(0, 0.06); PAD.tE = inv * axV(1, 0.06); PAD.tR = axV(ri, 0.15);
+    const tc = CAL.ax[ti];
+    PAD.thrAbs = tc && tc.moved && ti < gp.axes.length ? clamp((1 - (gp.axes[ti] || 0)) / 2, 0, 1) : null;   // slider forward = full power, only once it has been moved
+    PAD.thr = null; PAD.look = 0; PAD.brake = down(0) ? 1 : 0;
+    if (card) padCard(card, edge, down, 1);
     else { edge(1, () => act('Enter')); edge(2, () => act('KeyF')); edge(3, () => act('KeyR')); edge(4, () => act('KeyV')); edge(5, () => act('KeyL')); }
-    PAD.active = true;
+    PAD.active = !!(PAD.tA || PAD.tE || PAD.tR || PAD.thrAbs !== null || PAD.brake);
   }
+  if (PAD.active) PAD.used = true;
+  if (!$('checkCard').hidden && card === 'checkCard') padCheckCtl();
   PAD.prev = b.map((x, i) => down(i));
   if (!$('setPanel').hidden) padTestView(gp);
 }
+// which card (box over the view) is open, if any
+const CARDS = ['startCard', 'ctlCard', 'testCard', 'crashCard', 'doneCard', 'qCard', 'mlistCard', 'checkCard'];
+function visibleCard() { if (!$('setPanel').hidden) return 'setPanel'; for (const id of CARDS) { const el = $(id); if (el && !el.hidden) return id; } return ''; }
+// on a card: D-pad / left stick moves between its buttons, A presses, Menu / B closes
+function padCard(card, edge, down, aBtn = 0) {
+  if (card === 'setPanel') { edge(9, () => closeSettings()); edge(1, () => closeSettings()); return; }
+  const box = $(card), btns = [...box.querySelectorAll('button')].filter(x => x.offsetParent !== null && !x.disabled);
+  const focusI = btns.indexOf(document.activeElement);
+  const move = (d) => { if (!btns.length) return; const i = focusI < 0 ? 0 : (focusI + d + btns.length) % btns.length; btns[i].focus(); };
+  edge(12, () => move(-1)); edge(14, () => move(-1)); edge(13, () => move(1)); edge(15, () => move(1));
+  if (card === 'startCard') { edge(aBtn, () => $('goBtn').click()); edge(9, () => $('goBtn').click()); return; }
+  if (card === 'checkCard') { edge(aBtn, () => padCheckA()); edge(9, () => openControls()); return; }
+  if (card === 'crashCard') { edge(aBtn, () => $('crashTry').click()); edge(2, () => $('crashReset').click()); return; }
+  if (card === 'ctlCard') { edge(aBtn, () => closeControls()); edge(9, () => closeControls()); edge(1, () => closeControls()); return; }
+  edge(aBtn, () => { const f = focusI >= 0 ? btns[focusI] : (box.querySelector('button.go') || btns[0]); if (f) f.click(); });
+}
+// checklist with the controller: A ticks the next item it can do; when the list is done, A starts the engine
+function padCheckA() {
+  const next = CHECK.find(c => !c.ok() && c.act) || CHECK.find(c => !c.ok());
+  if (!next) { startEngine(); return; }
+  if (next.act) { next.act(); renderChecklist(); say('✓ ' + next.t.split(' — ')[0], 1.5); return; }
+  say(next.sp || next.s, 4);
+}
+function padCheckCtl() {        // "move the left stick": tick each direction as it is moved
+  const f = MS.flags, a = PAD.tA, e = PAD.tE; let ch = false;
+  const set = (k) => { if (!f[k]) { f[k] = true; ch = true; } };
+  if (e < -0.5) set('cW'); if (e > 0.5) set('cS'); if (a < -0.5) set('cA'); if (a > 0.5) set('cD'); if (a < -0.35 && e < -0.35) set('cAW');
+  if (ch) renderChecklist();
+}
 function padTestView(gp) {
   const el = $('padTest'); if (!el) return;
-  const ax = (gp.axes || []).map((v, i) => `<span>axis ${i}: <b>${(+v).toFixed(2)}</b></span>`).join(' ');
+  const ax = (gp.axes || []).map((v, i) => { const c = CAL.ax[i] || {}; return `<span>axis ${i}: <b>${(+v).toFixed(2)}</b>${c.moved ? '' : ' <i>(not moved yet)</i>'}</span>`; }).join(' · ');
   const bt = (gp.buttons || []).map((x, i) => x && x.pressed ? i : null).filter(x => x !== null);
-  el.innerHTML = `<b>${padName(gp.id)}</b> · ${PAD.kind === 'stick' ? 'flight stick' : 'standard layout (Xbox / PlayStation)'}${gp.mapping === 'standard' ? '' : ' · not a standard layout'}<br>Stick: roll <b>${PAD.tA.toFixed(2)}</b>, pitch <b>${PAD.tE.toFixed(2)}</b>, rudder <b>${PAD.tR.toFixed(2)}</b>, throttle <b>${PAD.thr === null ? '--' : Math.round(PAD.thr * 100) + '%'}</b><br>Buttons pressed: <b>${bt.length ? bt.join(', ') : 'none'}</b><br><small>${ax}</small>`;
+  const thr = PAD.kind === 'stick' ? (PAD.thrAbs === null ? 'waiting for the slider to move' : Math.round(PAD.thrAbs * 100) + '%') : (PAD.thr === null ? 'not touched' : (PAD.thr > 0 ? 'adding power' : 'taking power off'));
+  el.innerHTML = `<b>${padName(gp.id)}</b> · ${PAD.kind === 'stick' ? 'flight stick' : 'gamepad (Xbox / PlayStation)'}${gp.mapping === 'standard' ? ' · standard layout' : ' · not a standard layout'}<br>Yoke: roll <b>${PAD.tA.toFixed(2)}</b>, pitch <b>${PAD.tE.toFixed(2)}</b> · rudder <b>${PAD.tR.toFixed(2)}</b> · throttle control: <b>${thr}</b> · plane's throttle <b>${Math.round(ctl.thr * 100)}%</b><br>Buttons pressed: <b>${bt.length ? bt.join(', ') : 'none'}</b><br><small>${ax}</small>`;
 }
 function readControls(dt) {
   const k = (x) => keys.has(x);
@@ -742,7 +885,8 @@ function readControls(dt) {
   ctl.elev = ramp(ctl.elev, tE, kb); ctl.ail = ramp(ctl.ail, tA, kb); ctl.rud = ramp(ctl.rud, tR, touch.rudL || touch.rudR ? 6 : kb);
   if (k('ArrowUp')) ctl.thr = clamp(ctl.thr + 0.5 * dt, 0, 1);
   if (k('ArrowDown')) ctl.thr = clamp(ctl.thr - 0.5 * dt, 0, 1);
-  if (PAD.active && PAD.thr !== null) ctl.thr = PAD.kind === 'stick' ? PAD.thr : clamp(ctl.thr + 0.6 * PAD.thr * dt, 0, 1);
+  if (PAD.active && PAD.kind === 'stick' && PAD.thrAbs !== null) ctl.thr = PAD.thrAbs;
+  else if (PAD.active && PAD.thr !== null) ctl.thr = clamp(ctl.thr + 0.6 * PAD.thr * dt, 0, 1);   // f7: relative, holds where you leave it
   ctl.brake = k('Space') || touch.brake || PAD.brake ? 1 : 0;
   if (S.park) { if (ctl.engine && ctl.thr > 0.12) { S.park = false; say('Parking brake off.'); } else ctl.brake = 1; }
   look.key = (k('KeyZ') ? -1 : 0) + (k('KeyC') ? 1 : 0) + touch.look + (PAD.active ? PAD.look : 0);
@@ -1034,14 +1178,14 @@ const KEYS = [
   ['F / R', 'Flaps down / up one step (0°, 10°, 20°, 30°)'], ['Q / E', 'Trim: nose down / nose up'], ['Num 8 / Num 2', 'Trim (number pad): nose down / nose up'], ['Num 4 / Num 6', 'Rudder trim left / right (stops a slow yaw hands-off)'], ['Num 5', 'Trim back to the middle (pitch and rudder)'],
   ['K', 'SEATBELT and shoulder harness (before the engine starts!)'], ['L', 'Landing light'], ['Enter', 'Start the engine'],
   ['V', 'Cockpit view / chase view'], ['Z / C', 'Look left / right (or drag on the view; double-click to look ahead)'],
-  ['X', 'Windscreen wiper (just for fun: a real Cessna has none)'], ['P', 'Pause'], ['M', 'Mistakes list'], ['Esc', 'Settings'],
+  ['X', 'Windscreen wiper (just for fun: a real Cessna has none)'], ['P', 'Pause'], ['M', 'Mistakes list'], ['H', 'CONTROLS help (keys and game controller)'], ['Esc', 'Settings'],
 ];
 function keysHTML() { return '<table>' + KEYS.map(([k, v]) => `<tr><td>${k.split(/(\s\/\s|,\s|\+)/).map(p => /^(\s\/\s|,\s|\+)$/.test(p) ? p : `<kbd>${p}</kbd>`).join('')}</td><td>${v}</td></tr>`).join('') + '</table>'; }
 function openSettings() { $('setPanel').hidden = false; $('setBtn').classList.add('on'); S.wasPaused = S.paused; S.paused = true; }
 function closeSettings() { $('setPanel').hidden = true; $('setBtn').classList.remove('on'); S.paused = !!S.wasPaused; }
 function openList() { fillList($('mlistOl')); $('mlistSum').textContent = `${MISTAKES.length} mistake${MISTAKES.length === 1 ? '' : 's'} so far · Points: ${MISTAKES.length ? '−' + MISTAKES.length : 0}`; $('mlistCard').hidden = false; }
 function setupUI() {
-  for (const [id, k] of [['sDiff', 'diff'], ['sMode', 'mode'], ['sWind', 'wind'], ['sXside', 'xside'], ['sCloud', 'cloud'], ['sVis', 'vis'], ['sRain', 'rain'], ['sWiper', 'wiper'], ['sSkin', 'skin'], ['sSound', 'sound'], ['sTouch', 'touch'], ['sAutoTrim', 'autotrim'], ['sPad', 'pad'], ['sPadInv', 'padinv'], ['sPadRud', 'padrud'], ['sPadThr', 'padthr']]) {
+  for (const [id, k] of [['sPadLook', 'padlook'], ['sDiff', 'diff'], ['sMode', 'mode'], ['sWind', 'wind'], ['sXside', 'xside'], ['sCloud', 'cloud'], ['sVis', 'vis'], ['sRain', 'rain'], ['sWiper', 'wiper'], ['sSkin', 'skin'], ['sSound', 'sound'], ['sTouch', 'touch'], ['sAutoTrim', 'autotrim'], ['sPad', 'pad'], ['sPadInv', 'padinv'], ['sPadRud', 'padrud'], ['sPadThr', 'padthr']]) {
     const el = $(id); el.value = SET[k];
     el.onchange = () => {
       SET[k] = el.value; saveSet();
@@ -1070,7 +1214,12 @@ function setupUI() {
   $('againBtn').onclick = () => startLesson(lesson);
   $('nextBtn').onclick = () => { const i = LESSONS.findIndex(l => l.id === lesson); startLesson(LESSONS[i + 1].id); buildGuide(); };
   $('freeBtn').onclick = () => { $('doneCard').hidden = true; lesson = 'free'; MS.steps = buildSteps('free'); MS.done = false; enterStep(0); $('lessonSel').value = 'free'; };
-  $('crashReset').onclick = () => startLesson(lesson);
+  $('crashReset').onclick = () => { startLesson(lesson); buildGuide(); };          // START OVER: the full pre-flight checklist
+  $('crashTry').onclick = () => tryAgain();                                        // TRY AGAIN: back to the start, engine running
+  $('ctlBtn').onclick = () => ($('ctlCard').hidden ? openControls() : closeControls()); $('ctlClose').onclick = () => closeControls();
+  $('ctlSet').onclick = () => { closeControls(); openSettings(); }; $('ctlMist').onclick = () => { closeControls(); openList(); };
+  $('ctlKeys').innerHTML = keysHTML().replace(/^<table>|<\/table>$/g, '');
+  $('padRecentre').onclick = () => padRecentre();
   $('checkGo').onclick = () => startEngine(); $('checkHide').onclick = () => { $('checkCard').hidden = true; };
   $('beltLamp').onclick = toggleBelt; $('lightLamp').onclick = toggleLight; $('engLamp').onclick = () => (S.started ? startEngine() : showChecklist());
   $('wiperLamp').onclick = () => { S.wiper = !S.wiper; updLamps(); };
@@ -1147,18 +1296,19 @@ window.SKY = {
   plane, ctl, S, MS, MISTAKES, keys, WIND, SET, W, AC, look, ai,
   start: (id, opts = {}) => { Object.assign(SET, opts); setWind(); applyWeather(); setSkin(); $('startCard').hidden = true; startLesson(id); buildGuide(); },
   tiltInput: (v) => { TILT.ext = v ? { roll: clamp(+v.roll || 0, -1, 1), pitch: clamp(+v.pitch || 0, -1, 1) } : null; },
+  PAD, CAL, padOn, tryAgain, openControls, closeControls, padify,
   press, keyAction, startEngine, toggleBelt, toggleLight, toggleView, setView: (v) => { if (viewMode !== v) toggleView(); }, checkCtl, renderChecklist,
   advance(sec, fn) { const old = S.auto, p = S.paused; S.paused = false; S.auto = fn || null; const n = Math.round(sec * 60); for (let i = 0; i < n; i++) simStep(1 / 60); S.auto = old; S.paused = p; return this.state(); },
   advanceKeys(sec) { const p = S.paused; S.paused = false; const n = Math.round(sec * 60); for (let i = 0; i < n; i++) simStep(1 / 60); S.paused = p; return this.state(); },
   hold: (on) => { S.paused = !!on; },
-  aiStart: () => aiStart(), hideCards: () => { for (const id of ['checkCard', 'qCard', 'doneCard', 'crashCard', 'startCard']) $(id).hidden = true; },
+  aiStart: () => aiStart(), hideCards: () => { for (const id of ['checkCard', 'qCard', 'doneCard', 'crashCard', 'startCard', 'ctlCard']) $(id).hidden = true; },
   render: () => render(1 / 60),
   state: () => { const o = plane.out; return { t: +simT.toFixed(2), kias: +fmt(o.kias, 1), altFt: +fmt(o.altFt, 0), aglFt: +fmt(o.aglFt, 0), hdg: +fmt(o.hdg, 1), bank: +fmt(o.bank * 57.3, 1), pitch: +fmt(o.pitch * 57.3, 1), slip: +fmt(o.ball, 2), beta: +fmt(o.beta * 57.3, 1), alpha: +fmt(o.alpha * 57.3, 1), vs: +fmt(o.vsFpm, 0), onGround: !!o.onGround, stallWarn: !!o.stallWarn, stalled: !!o.stalled, x: +fmt(plane.pos.x, 1), z: +fmt(plane.pos.z, 1), rpm: +fmt(o.rpm, 0), step: MS.step, done: MS.done, crashed: plane.crashed || null, mistakes: MISTAKES.map(m => m.title) }; },
 };
 
 // ---------- go ----------
 setupUI(); setupTouch(); setupTilt(); setupVibration(); setSkin(); setWind(); applyWeather(); resize();
-startLesson(lesson); buildGuide();
+startLesson(lesson); buildGuide(); padLabels();
 $('startCard').hidden = Q.get('skipstart') === '1';
 if (!$('startCard').hidden) { $('goal').hidden = true; $('checkCard').hidden = true; }
 requestAnimationFrame(frame);

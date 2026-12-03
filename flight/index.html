@@ -30,7 +30,7 @@
   .top button.on { background: #2c6cb5; }
   #ptsChip { font-weight: 800; font-size: 13px; background: rgba(20,24,30,.85); border-radius: 8px; padding: 5px 9px; }
   #ptsChip.bad { color: #ff8a7a; }
-  @media (max-width: 1100px) { .top .title { display: none; } }
+  @media (max-width: 1500px) { .top .title { display: none; } }
   @media (max-width: 760px) { .top button, .top select { font-size: 11px; padding: 5px 6px; } .top .siteNav a { font-size: 11px; padding: 4px 6px; } }
   /* goal and tips */
   #goal { position: fixed; top: 46px; left: 50%; transform: translateX(-50%); width: min(640px, calc(100vw - 24px)); background: rgba(14,32,58,.9); border: 2px solid #3d79c4;
@@ -124,6 +124,11 @@
   #setPanel .tiltPanel button { background: #3a3f46; } #setPanel .tiltPanel button.on, #vibBtn.on { background: #2c6cb5; }
   body #tiltIndFl { left: calc(min(21vw, 170px) / 2 - 21px); top: auto; bottom: calc(min(21vw, 170px) + 46px); }
   #rotate { display: none; }
+  @media (max-width: 900px) { .ctlTxt { display: none; } }
+  #padPic { width: 100%; max-width: 640px; display: block; margin: 0 auto; }
+  #padPic .pk { font: 800 16px system-ui, sans-serif; fill: #fff; text-anchor: middle; }
+  #padPic .pl text { font: 600 19px system-ui, sans-serif; fill: #e6eef8; }
+  .card button:focus-visible, .card button:focus { outline: 3px solid #ffd84a; outline-offset: 2px; }
   @media (orientation: portrait) { body.touch #rotate { display: flex; position: fixed; inset: 0; z-index: 40; background: #0d1520; align-items: center; justify-content: center; text-align: center; font-size: 20px; padding: 20px; } }
 </style>
 <script type="importmap">
@@ -139,6 +144,7 @@
   <select id="lessonSel" title="Lesson"></select>
   <button id="tiltBtn" title="Tilt the phone to fly (tap to turn on, then CALIBRATE)">TILT</button>
   <button id="viewBtn" title="Cockpit or chase view (V)">VIEW</button>
+  <button id="ctlBtn" title="Controls help: keys and game controller (H, or the Menu button on a controller)">?<span class="ctlTxt"> CONTROLS</span></button>
   <button id="setBtn" title="Settings (Esc)">⚙ SETTINGS</button>
   <button id="mistBtn" title="Mistakes (M)">MISTAKES (0)</button>
   <button id="resetBtn" title="Restart this lesson">RESTART</button>
@@ -200,7 +206,46 @@
   <h2 style="color:#ff6b5e">CRASH</h2>
   <p id="crashWhy"></p>
   <p id="crashTip" style="color:#cfe0f4"></p>
-  <div class="row"><button class="go" id="crashReset">RESET</button></div>
+  <div class="row"><button class="go" id="crashTry" title="Back to the start of this lesson, checklist done, engine running">TRY AGAIN (Enter)</button><button id="crashReset" title="Back to the start with the full pre-flight checklist">START OVER</button></div>
+  <p style="font-size:12px;color:#a8b7c9;margin:4px 0 0">TRY AGAIN = back to the start of this lesson with the engine running. START OVER = the full pre-flight checklist.</p>
+</div></div>
+
+<div class="card" id="ctlCard" hidden><div class="box">
+  <h2>Controls</h2>
+  <p id="ctlPadNote" style="margin:0 0 6px;color:#cfe0f4"></p>
+  <h3>Xbox-style game controller</h3>
+  <svg id="padPic" viewBox="0 0 980 330" role="img" aria-label="Xbox controller layout">
+    <g transform="translate(225,0)">
+    <path d="M190 95 Q320 70 450 95 Q520 105 545 170 Q575 260 520 268 Q480 272 445 215 L195 215 Q160 272 120 268 Q65 260 95 170 Q120 105 190 95 Z" fill="#2a3340" stroke="#8aa2c0" stroke-width="3"/>
+    <rect x="160" y="62" width="80" height="22" rx="9" fill="#3c4757" stroke="#8aa2c0"/><text x="200" y="78" class="pk">LB</text>
+    <rect x="400" y="62" width="80" height="22" rx="9" fill="#3c4757" stroke="#8aa2c0"/><text x="440" y="78" class="pk">RB</text>
+    <rect x="165" y="30" width="70" height="26" rx="8" fill="#3c4757" stroke="#8aa2c0"/><text x="200" y="48" class="pk">LT</text>
+    <rect x="405" y="30" width="70" height="26" rx="8" fill="#3c4757" stroke="#8aa2c0"/><text x="440" y="48" class="pk">RT</text>
+    <circle cx="190" cy="145" r="28" fill="#1b222b" stroke="#ffd84a" stroke-width="3"/><text x="190" y="150" class="pk">L</text>
+    <circle cx="390" cy="200" r="24" fill="#1b222b" stroke="#7dd3fc" stroke-width="3"/><text x="390" y="205" class="pk">R</text>
+    <g fill="#3c4757" stroke="#8aa2c0"><rect x="238" y="185" width="18" height="50" rx="3"/><rect x="222" y="201" width="50" height="18" rx="3"/></g>
+    <rect x="290" y="132" width="20" height="16" rx="5" fill="#3c4757" stroke="#8aa2c0"/><text x="300" y="144" class="pk" style="font-size:10px">⧉</text>
+    <rect x="330" y="132" width="20" height="16" rx="5" fill="#3c4757" stroke="#8aa2c0"/><text x="340" y="144" class="pk" style="font-size:10px">≡</text>
+    <circle cx="450" cy="170" r="13" fill="#16a34a"/><text x="450" y="175" class="pk">A</text>
+    <circle cx="476" cy="145" r="13" fill="#dc2626"/><text x="476" y="150" class="pk">B</text>
+    <circle cx="424" cy="145" r="13" fill="#2563eb"/><text x="424" y="150" class="pk">X</text>
+    <circle cx="450" cy="120" r="13" fill="#ca8a04"/><text x="450" y="125" class="pk">Y</text>
+    </g>
+    <g class="pl">
+      <text x="6" y="48">LT = less power</text><text x="6" y="78">LB = rudder left</text>
+      <text x="6" y="140" fill="#ffd84a">LEFT STICK = yoke</text><text x="6" y="158">(pitch and roll)</text><text x="6" y="176">press it = landing light</text>
+      <text x="6" y="212">D-pad ▲▼ = trim</text><text x="6" y="230">D-pad ◀▶ = rudder trim</text>
+      <text x="974" y="48" text-anchor="end">RT = more power</text><text x="974" y="78" text-anchor="end">RB = rudder right</text>
+      <text x="974" y="125" text-anchor="end">Y = flaps up</text><text x="974" y="150" text-anchor="end">B = brakes</text><text x="974" y="175" text-anchor="end">A = start / OK</text>
+      <text x="974" y="200" text-anchor="end">X = flaps down</text>
+      <text x="490" y="298" text-anchor="middle"><tspan fill="#7dd3fc">RIGHT STICK ▲▼ = throttle (stays put)</tspan> · ◀▶ = look · press it = seatbelt</text>
+      <text x="490" y="324" text-anchor="middle">⧉ View = camera · ≡ Menu = pause and this help</text>
+    </g>
+  </svg>
+  <p style="font-size:12px;color:#a8b7c9;margin:2px 0">Pre-flight checklist: press <b>A</b> to tick the next item, move the left stick to check the controls, then <b>A</b> to start the engine. On any box: D-pad picks a button, <b>A</b> presses it. Flight stick: stick = roll and pitch, twist = rudder, slider = throttle, trigger = brakes. Phone: STICK, RUDDER, THROTTLE on screen (or TILT).</p>
+  <h3>Keyboard</h3>
+  <table id="ctlKeys"></table>
+  <div class="row"><button class="go" id="ctlClose">BACK TO FLYING (A)</button><button id="ctlSet">⚙ SETTINGS</button><button id="ctlMist">MISTAKES</button></div>
 </div></div>
 
 <div class="card" id="mlistCard" hidden><div class="box mlist">
@@ -225,12 +270,14 @@
   <div id="tiltSet" class="tiltSet"><b>Tilt to fly (phones)</b><div id="tiltBox"></div></div>
   <div><button id="vibBtn" type="button">VIBRATION</button></div>
   <div class="tiltSet"><b>Game controller (USB or Bluetooth)</b>
-  <label>Type <select id="sPad"><option value="auto">Auto (recognise it)</option><option value="standard">Xbox / PlayStation / gamepad</option><option value="stick">Flight stick or yoke</option></select></label>
+  <label>Type <select id="sPad"><option value="auto">Auto (recognise it)</option><option value="standard">Xbox / PlayStation / gamepad</option><option value="stick">Flight stick or yoke</option><option value="off">Off (ignore controllers)</option></select></label>
   <label>Pitch <select id="sPadInv"><option value="normal">Normal (pull back = nose up)</option><option value="inverted">Inverted</option></select></label>
   <label>Flight stick rudder <select id="sPadRud"><option value="auto">Auto (twist)</option><option value="-1">None</option><option value="0">axis 0</option><option value="1">axis 1</option><option value="2">axis 2</option><option value="3">axis 3</option><option value="4">axis 4</option><option value="5">axis 5</option><option value="6">axis 6</option><option value="7">axis 7</option></select></label>
-  <label>Flight stick throttle <select id="sPadThr"><option value="auto">Auto (slider)</option><option value="-1">None (use the arrow keys)</option><option value="0">axis 0</option><option value="1">axis 1</option><option value="2">axis 2</option><option value="3">axis 3</option><option value="4">axis 4</option><option value="5">axis 5</option><option value="6">axis 6</option><option value="7">axis 7</option></select></label>
+  <label>Throttle axis (flight stick slider, or a not-standard pad's right stick up / down) <select id="sPadThr"><option value="auto">Auto (slider)</option><option value="-1">None (use the arrow keys)</option><option value="0">axis 0</option><option value="1">axis 1</option><option value="2">axis 2</option><option value="3">axis 3</option><option value="4">axis 4</option><option value="5">axis 5</option><option value="6">axis 6</option><option value="7">axis 7</option></select></label>
+  <label>Look axis (a not-standard pad's right stick left / right) <select id="sPadLook"><option value="auto">Auto</option><option value="-1">None</option><option value="0">axis 0</option><option value="1">axis 1</option><option value="2">axis 2</option><option value="3">axis 3</option><option value="4">axis 4</option><option value="5">axis 5</option><option value="6">axis 6</option><option value="7">axis 7</option></select></label>
+  <div><button id="padRecentre" type="button" title="Let go of every stick and trigger, then press">RE-CENTRE THE CONTROLLER</button> <small>(let go of the sticks and triggers first)</small></div>
   <div id="padTest" style="font-size:12px;line-height:1.5;background:rgba(0,0,0,.3);border-radius:8px;padding:6px 8px">No controller yet. Plug it in (or pair it by Bluetooth), then press any button on it. Move the sticks and press buttons here to test them.</div>
-  <div style="font-size:12px;color:#cfe0f4"><b>Xbox / PlayStation:</b> left stick = stick · LT / RT = rudder · right stick up / down = throttle, left / right = look · B = brakes · A = start engine · X = landing light · Y = view · LB / RB = trim nose down / up · D-pad up / down = flaps up / down · D-pad left = seatbelt · Start = pause · Back = mistakes.<br><b>Flight stick:</b> stick = roll and pitch · twist = rudder · slider = throttle · trigger = brakes · buttons 2 to 6 = start engine, flaps down, flaps up, view, landing light.</div>
+  <div style="font-size:12px;color:#cfe0f4"><b>Xbox / PlayStation:</b> left stick = yoke (pitch and roll) · right stick up / down = throttle (stays where you leave it), left / right = look · RT / LT = more / less power · LB / RB = rudder · B = brakes · A = start engine, tick the next checklist item, OK, try again · X / Y = flaps down / up · D-pad up / down = trim nose down / up, left / right = rudder trim · View = camera · Menu = pause and CONTROLS help · press the left stick = landing light, the right stick = seatbelt. A stick or trigger is ignored until you first move it, so connecting a controller never changes the throttle.<br><b>Flight stick:</b> stick = roll and pitch · twist = rudder · slider = throttle · trigger = brakes · buttons 2 to 6 = start engine, flaps down, flaps up, view, landing light.</div>
   </div>
   <label>Controls on screen <select id="sTouch"><option value="auto">Auto (phones and tablets)</option><option value="on">Always</option><option value="off">Never</option></select></label>
   <div class="fun">The flying car is just for fun. There are no rules for flying cars, so it follows the air rules too.</div>
@@ -239,8 +286,8 @@
 
 <script src="/assets/tilt.js?v=1"></script>
 <script src="/assets/haptics.js?v=1"></script>
-<script type="module" src="sim.js?v=6"></script>
-<script>window.RR_BUILD = window.SKY_BUILD = '20261130-f6';</script>
+<script type="module" src="sim.js?v=7"></script>
+<script>window.RR_BUILD = window.SKY_BUILD = '20261203-f7';</script>
 <script src="buildcheck.js?v=1"></script>
 <script src="/assets/tester.js?v=4"></script>
 <script src="/assets/newversion.js" defer></script>

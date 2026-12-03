@@ -1,5 +1,12 @@
 [
   {
+    "id": "sky-f7-dec3",
+    "date": "Dec 3",
+    "title": "Sky Ready f7: Xbox controller fixes, CONTROLS help, Try again after a crash",
+    "url": "/flight/?mission=takeoff",
+    "note": "Build 20261203-f7. Throttle no longer sits at full: every stick and trigger is ignored until you first move it, with dead zones. Right stick up/down (or RT/LT) = throttle and it stays where you leave it; right stick left/right = look; LB/RB = rudder; A = tick the next checklist item / start engine / OK; B = brakes; X/Y = flaps; D-pad = trim; View = camera; Menu = pause + CONTROLS help. With a controller connected the checklist and lesson steps say 'move the left stick', 'press A' etc. New ? CONTROLS button (or H). After a crash: TRY AGAIN (A) = back on the runway, engine running; START OVER (X) = full checklist. If the throttle still moves on its own: Settings > Game controller shows every axis; tell Claude which one moves."
+  },
+  {
     "id": "b53-icon-sheet-dec3",
     "date": "Dec 3",
     "title": "Blender 5.3 icon sheet (154 icons from your screenshots)",
