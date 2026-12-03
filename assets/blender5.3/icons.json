@@ -2574,5 +2574,21 @@
    25,
    25
   ]
+ },
+ {
+  "file": "icon-sidebar-item-tab-flat.png",
+  "name": "Sidebar Item tab (turned flat to read)",
+  "what": "Shows the selected object's Location, Rotation, Scale and Dimensions",
+  "where": "Right edge of the Sidebar, top tab",
+  "menu": "View → Sidebar, then click Item (Shortcut: N)",
+  "version": "Blender 5.3",
+  "from": "shots/sidebar-item-object-mode.png",
+  "shot": "shots/sidebar-item-object-mode.png",
+  "box": [
+   308,
+   4,
+   24,
+   52
+  ]
  }
 ]
