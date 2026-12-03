@@ -1,4 +1,4 @@
-// LESSON SITE - PHONE DRIVE CONTROLS - V5  (script #1, Dec 2 2026; V5: TURN TO STEER DIRECTION per vehicle. V4: slider on the RIGHT by default, SLIDER SIDE setting. V3: tilt forward / back flipped, TILT GAS setting)
+// LESSON SITE - PHONE DRIVE CONTROLS - V6  (script #1, Dec 2 2026; V6: flashing ZERO arrow hint. V5: TURN TO STEER DIRECTION per vehicle. V4: slider on the RIGHT by default, SLIDER SIDE setting. V3: tilt forward / back flipped, TILT GAS setting)
 // =====================================================================================
 // Rory (Dec 2 2026): "a throttle running up the side of the phone screen", "rotate the phone to turn left and
 // right", and "I really like the 0 button for calibrating the phone position". Used by every vehicle in Driving.
@@ -63,6 +63,14 @@
     'border-radius:12px;padding:10px 14px;font:700 14px/1.4 system-ui,sans-serif;text-align:center}' +
     '#pdNote button{margin-top:8px;font:800 14px system-ui,sans-serif;padding:7px 16px;border:0;border-radius:8px;background:#1a9a3a;color:#fff}' +
     '.pdSet{display:flex;flex-wrap:wrap;gap:6px}' +
+    '#pdHint{position:fixed;z-index:8;display:none;align-items:center;gap:6px;pointer-events:none;transform:translateY(-50%);max-width:min(300px,calc(100vw - 150px))}' +
+    '#pdHint.show{display:flex}' +
+    '#pdHint .ar{font:900 40px/1 system-ui,sans-serif;color:#ffd84a;text-shadow:0 0 8px #000,0 0 3px #000;animation:pdBlink .7s steps(1) infinite,pdNudge .7s ease-in-out infinite alternate}' +
+    '#pdHint .tx{background:rgba(14,24,40,.94);border:2px solid #ffd84a;color:#fff;border-radius:10px;padding:6px 10px;font:800 13px/1.3 system-ui,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.6)}' +
+    '#pdHint .tx b{color:#5ee36b}' +
+    '@keyframes pdBlink{50%{opacity:.15}}@keyframes pdNudge{from{margin-left:0}to{margin-left:-10px}}' +
+    '#pdZero.pdPulse{animation:pdRing .7s ease-in-out infinite alternate}@keyframes pdRing{from{box-shadow:0 0 0 0 #ffd84a}to{box-shadow:0 0 0 8px rgba(255,216,74,.35)}}' +
+    'body.vocabOn #pdHint{display:none!important}@media (orientation:portrait) and (max-width:700px){#pdHint{display:none!important}}' +
     '@media (max-height:520px){#pdSlider{width:56px;bottom:6px;height:calc(100vh - 84px);height:calc(100dvh - 84px)}#pdSlider .knob{height:28px;margin-top:-14px}' +
     '#pdTurnBtn,#pdZero{left:70px}#pdZero{width:44px;height:44px;font-size:20px}#pdTurnBtn{font-size:10px;padding:4px 6px}body.pdR #pdTurnBtn,body.pdR #pdZero{left:8px}}' +
     'body.vocabOn #pdSlider,body.vocabOn #pdTurnBtn,body.vocabOn #pdZero{display:none!important}' +
@@ -121,12 +129,30 @@
     var z = document.createElement('button'); z.type = 'button'; z.id = 'pdZero'; z.textContent = '0';
     z.title = 'Zero: the way you are holding the phone right now becomes straight';
     document.body.appendChild(z); els.zero = z;
+    var h = document.createElement('div'); h.id = 'pdHint';
+    h.innerHTML = '<span class="ar">◀</span><span class="tx">Hold your phone in a <b>comfortable position</b>, then tap <b>0</b> to zero it.</span>';
+    document.body.appendChild(h); els.hint = h;
     tb.addEventListener('click', function () { toggleTurn(); tb.blur(); });
-    z.addEventListener('click', function () { zero(); lockLandscape(); z.blur(); });
+    z.addEventListener('click', function () { zero(); lockLandscape(); hideHint(); z.blur(); });
+    window.addEventListener('resize', placeHint); window.addEventListener('orientationchange', function () { setTimeout(placeHint, 300); });
     var Tl = T();
-    if (Tl) { Tl.on('enabled', function () { paintTurn(); }); Tl.on('disabled', function () { pendingZero = false; paintTurn(); }); Tl.on('settings', function () { paintTurn(); }); }
+    if (Tl) { Tl.on('enabled', function () { paintTurn(); }); Tl.on('disabled', function () { pendingZero = false; hideHint(); paintTurn(); }); Tl.on('settings', function () { paintTurn(); }); }
     else tb.hidden = true;
     st.built = true; applySlider(); paint(); paintTurn();
+    if (turnOn()) showHint();               // turn-to-steer was already on from last time: still ask them to zero
+  }
+  // V6 (Rory, Dec 2 2026): "a flashing arrow that says hold your phone in a comfortable position and then tap that to zero".
+  // Shows whenever turn-to-steer comes on; goes away when 0 is tapped or turn-to-steer goes off.
+  var hintTimer = null;
+  function showHint() { if (!els.hint) return; els.hint.classList.add('show'); if (els.zero) els.zero.classList.add('pdPulse'); placeHint();
+    if (!hintTimer) hintTimer = setInterval(placeHint, 400); }
+  function hideHint() { if (!els.hint) return; els.hint.classList.remove('show'); if (els.zero) els.zero.classList.remove('pdPulse');
+    if (hintTimer) { clearInterval(hintTimer); hintTimer = null; } }
+  function placeHint() {
+    var h = els.hint, z = els.zero; if (!h || !z || !h.classList.contains('show')) return;
+    var r = z.getBoundingClientRect();
+    if (!r.width) { h.style.visibility = 'hidden'; return; }
+    h.style.visibility = ''; h.style.left = (r.right + 6) + 'px'; h.style.top = (r.top + r.height / 2) + 'px';
   }
   function applySlider() {
     var show = st.built && S.slider === 'on';
@@ -144,15 +170,15 @@
   var pendingZero = false;
   function toggleTurn() {
     var Tl = T(); if (!Tl) return;
-    if (turnOn() || pendingZero) { Tl.disable('off'); pendingZero = false; unlock(); paintTurn(); return; }
+    if (turnOn() || pendingZero) { Tl.disable('off'); pendingZero = false; hideHint(); unlock(); paintTurn(); return; }
     lockLandscape();                        // inside the tap, so Android allows full screen
     pendingZero = true;
     var once = function () { Tl.off('enabled', once); if (pendingZero) { pendingZero = false; zero(); } paintTurn(); };
     Tl.on('enabled', once);
     Tl.enable().then(function (ok) {
       if (!ok) { Tl.off('enabled', once); pendingZero = false; note('Turn to steer needs the phone\'s motion sensor. ' + (iPhone() ? 'iPhone: tap Allow when it asks (close the page and open it again to be asked again).' : 'This device has no motion sensor, or it was turned off.')); paintTurn(); return; }
-      note('Hold the phone sideways like a steering wheel, then turn it to steer.<br>Tap <b>0</b> any time to make the way you\'re holding it "straight".' +
-        (iPhone() ? '<br><br><b>iPhone:</b> turn on <b>Rotation Lock</b> (swipe down from the top-right corner) so the screen doesn\'t flip while you steer.' : ''));
+      showHint();
+      if (iPhone()) note('<b>iPhone:</b> turn on <b>Rotation Lock</b> (swipe down from the top-right corner) so the screen doesn\'t flip while you steer.');
     });
   }
   function zero() { var Tl = T(); if (Tl && turnOn()) { Tl.calibrate(); hap('tap'); flash(); } }

@@ -178,6 +178,16 @@
   body.pdR #tbtns { right: 80px; }
   body.pdR.pdSlider #pdTurnBtn, body.pdR.pdSlider #pdZero { top: auto; } body.pdR.pdSlider #pdTurnBtn { left: 10px; bottom: 112px; } body.pdR.pdSlider #pdZero { left: 170px; bottom: 106px; }
   @media (max-height: 520px) { body.pdR #tbtns { right: 70px; } body.pdR.pdSlider #pdTurnBtn { left: 10px; bottom: 108px; } body.pdR.pdSlider #pdZero { left: 172px; bottom: 102px; } }
+  /* mx-25 (Rory, Dec 2 2026): STAND moves up to mid-screen on the RIGHT, for the dominant thumb. A matching big, see-through
+     REAR BRAKE sits mid-screen on the LEFT (hold it). Both stay out of the button grid. */
+  #touch #standT, #touch #rbT { position: fixed; top: 45%; transform: translateY(-50%); width: 140px; min-height: 84px; font-size: 15px; z-index: 8; }
+  #touch #standT { right: 88px; }
+  #touch #rbT { left: 10px; background: rgba(40,46,64,.2); border-color: rgba(217,119,6,.6); }
+  #touch #rbT.held { background: rgba(180,83,9,.45); border-color: rgba(251,191,36,.85); }
+  body.pdR #touch #standT { right: 80px; } body.pdL #touch #standT { right: 12px; } body.pdL #touch #rbT { left: 84px; }
+  body.touch:not(.pdSlider) #pdTurnBtn, body.touch:not(.pdSlider) #pdZero { top: auto; } body.touch:not(.pdSlider) #pdTurnBtn { left: 10px; bottom: 112px; } body.touch:not(.pdSlider) #pdZero { left: 170px; bottom: 106px; }
+  @media (max-height: 520px) { #touch #standT, #touch #rbT { width: 124px; min-height: 76px; font-size: 14px; top: 44%; }
+    #touch #standT { right: 80px; } body.pdR #touch #standT { right: 70px; } body.pdL #touch #rbT { left: 72px; } }
 </style>
 <script type="importmap">
 { "imports": { "three": "../../assets/three/three.module.min.js" } }
@@ -291,9 +301,9 @@
 </div>
 
 <script src="/assets/tilt.js?v=2"></script>
-<script src="/assets/phonedrive.js?v=5"></script>
+<script src="/assets/phonedrive.js?v=6"></script>
 <script src="/assets/haptics.js?v=1"></script>
-<script>window.RR_BUILD = 'mx-20261202-24';</script>
+<script>window.RR_BUILD = 'mx-20261202-25';</script>
 <script type="module" src="mx.js?v=24"></script>
 <script src="buildcheck.js?v=1"></script>
 <script src="/assets/tester.js?v=4"></script>
