@@ -24,7 +24,7 @@ function saveSet() { try { localStorage.setItem(SKEY, JSON.stringify(SET)); } ca
 
 // ---------- sizes ----------
 const R = 7.7, EDGE = 0.55, H_RING = 0.5;          // ring radius, white edge width, ring height
-const VMAX = 6.0, WMAX = 150 * DEG, ACC = 13, LATG = 16, WACC = 9;   // speed m/s, turn, drive force, side grip, turn response
+const VMAX = 6.0, WMAX = 150 * DEG, ACC = 16, LATG = 26, WACC = 12;   // su7 (Rory: "wheels aren't very grippy"): more grip for both robots   // speed m/s, turn, drive force, side grip, turn response
 const RLEN = 2.0, RWID = 1.8, CR = 0.9, COFF = 0.1;   // robot size; collision = two circles of radius CR at ±COFF
 const START = 2.0;   // su2: robots sit right behind their start line (lines are one robot length apart, like mini sumo)
 const LIFT = 0.35;                                   // grip left when another wedge is under you
@@ -81,7 +81,7 @@ const BOTS = [YOU, CPU];
 // t = 0 at level 1, 1 at level 10. power = its motor strength compared with yours.
 function cpuSkill(lv) {
   const t = (lv - 1) / 9;
-  return { t, tyres: 0.85 + 0.27 * t, power: 0.8 + 0.3 * t, turn: 0.55 + 0.45 * t, react: 0.55 - 0.47 * t, aimErr: 22 * (1 - t) * DEG, edge: t >= 0.1, flank: t >= 0.3, face: t >= 0.45, dodge: t >= 0.65, wander: 0.4 * (1 - t) };
+  return { t, tyres: 0.8 + 0.32 * t, power: 0.7 + 0.4 * t, turn: 0.5 + 0.5 * t, react: 0.65 - 0.57 * t, aimErr: 28 * (1 - t) * DEG, edge: t >= 0.1, flank: t >= 0.3, face: t >= 0.45, dodge: t >= 0.65, wander: 0.4 * (1 - t) };
 }
 const G = { level: 1, you: 0, cpu: 0, state: 'menu', t: 0, roundT: 0, cd: 0, msgT: 0, paused: false, skill: cpuSkill(1), aiSeen: null, aiT: 0, aiWand: 0, aiSide: 1, aiDodge: 0, winner: null };
 
@@ -91,8 +91,8 @@ function placeBots() {
   // (left, right, left or right, left, right). A drawn round keeps the same facing.
   const n = G.you + G.cpu, dir = (n % 2 ? -1 : 1) * (G.firstDir || 1);   // +1 = your robot faces right on screen
   G.dir = dir;
-  Object.assign(YOU, { x: 0, z: START, h: dir > 0 ? 0 : Math.PI, vx: 0, vz: 0, w: 0, out: false, fall: 0, y: H_RING, tilt: 0, lift: 0, grip: 1, th: 0, turn: 0 });
-  Object.assign(CPU, { x: 0, z: -START, h: dir > 0 ? Math.PI : 0, vx: 0, vz: 0, w: 0, out: false, fall: 0, y: H_RING, tilt: 0, lift: 0, grip: 1, th: 0, turn: 0 });
+  Object.assign(YOU, { wh: 0, x: 0, z: START, h: dir > 0 ? 0 : Math.PI, vx: 0, vz: 0, w: 0, out: false, fall: 0, y: H_RING, tilt: 0, lift: 0, grip: 1, th: 0, turn: 0 });
+  Object.assign(CPU, { wh: 0, x: 0, z: -START, h: dir > 0 ? Math.PI : 0, vx: 0, vz: 0, w: 0, out: false, fall: 0, y: H_RING, tilt: 0, lift: 0, grip: 1, th: 0, turn: 0 });
   G.aiSeen = { x: YOU.x, z: YOU.z, h: YOU.h }; G.aiT = 0; G.aiErr = 0; G.aiStuck = 0; G.aiBack = 0; G.aiSide = Math.random() < 0.5 ? -1 : 1; G.aiDodge = 0;
 }
 
@@ -188,7 +188,8 @@ function cpuThink(dt) {
   // (and stops dead if you're charging, so you ride up onto its wedge)
   const meFacesOp = (dx * fwd[0] + dz * fwd[1]) / dist, opSpeed = Math.max(0, -((op.vx * dx + op.vz * dz) / dist));
   if (S.face && opFacesMe > 0.75 && meFacesOp > 0.75 && dist < 4.5) me.th = opSpeed > 1.5 ? 0.1 : Math.min(me.th, dist < 2.8 ? 0.08 : 0.45);   // the last bit at a crawl, so it doesn't climb your wedge
-  if (op.lift > 0.25 && meFacesOp > 0.5) me.th = 1;   // you're up on its wedge: now push hard
+  if (S.face) me.th = Math.min(me.th, 0.8);            // smart levels keep the stick at 80%: no catwalk
+  if (op.lift > 0.25 && meFacesOp > 0.5) me.th = S.face ? 0.8 : 1;   // you're up on its wedge: now push hard
 }
 
 // ---------- inputs: keyboard, touch, controller ----------
@@ -298,6 +299,10 @@ function drive(b, dt) {
   b.h = wrapA(b.h + b.w * dt);
   b.x += b.vx * dt; b.z += b.vz * dt;
   b.wl += (vf + b.w * 0.8) * dt / 0.36; b.wr += (vf - b.w * 0.8) * dt / 0.36;
+  // su7 CATWALK (Rory): punch full throttle from slow and the nose pops up (wheels are at the back). Up to about 9 degrees.
+  // Ease the stick to about 80% to keep the wedge down. A robot with its nose up rides up onto the other wedge.
+  const whWant = b.lift > 0.3 ? 0 : Math.max(0, b.th - 0.82) / 0.18 * Math.max(0, 1 - vf / (VMAX * 0.7)) * 0.16;
+  b.wh = (b.wh || 0) + clamp(whWant - (b.wh || 0), -dt * 1.2, dt * 0.9);
 }
 function collide(dt) {
   YOU.grip = 1; CPU.grip = 1;
@@ -324,8 +329,10 @@ function collide(dt) {
     // su6 (Rory, Dec 3 2026): nose to nose, the robot that comes in harder rides UP onto the other one's wedge (its front
     // lifts, its wheels lose grip) and the one that turned to face it and waited gets underneath. Once it's up, it stays up.
     const sa = A.vx * nx + A.vz * nz, sb = -(B.vx * nx + B.vz * nz);   // how fast each one is driving into the other
-    if (sa > sb + 0.6 && B.lift < 0.3) A.lift = Math.min(0.85, A.lift + dt * 4 * (sa - sb));        // the one underneath can't be lifted
-    else if (sb > sa + 0.6 && A.lift < 0.3) B.lift = Math.min(0.85, B.lift + dt * 4 * (sb - sa));
+    // su7: it only happens to a robot charging into one that is waiting (stopped or barely moving), or one with its nose up
+    // (catwalk). Two robots both charging: neither is the "waiting" one, so nobody rides up from speed alone.
+    if (B.lift < 0.3 && ((sa > 1.8 && sb < 0.7) || A.wh > 0.06)) A.lift = Math.min(0.85, A.lift + dt * 4 * Math.max(1, sa - sb));
+    else if (A.lift < 0.3 && ((sb > 1.8 && sa < 0.7) || B.wh > 0.06)) B.lift = Math.min(0.85, B.lift + dt * 4 * Math.max(1, sb - sa));
     else if (A.lift < 0.05 && B.lift < 0.05) {                               // same speed: the one pointed more squarely gets a little under
       const ea = aFront * (YOU.th > 0.3 ? 1 : 0.8), eb = bFront * (CPU.th > 0.3 ? 1 : 0.8);
       if (ea > eb + 0.08) B.lift = Math.min(0.2, B.lift + dt * 2); else if (eb > ea + 0.08) A.lift = Math.min(0.2, A.lift + dt * 2);
@@ -378,8 +385,8 @@ function poseBots() {
     const m = b.mesh; m.root.position.set(b.x, b.y, b.z); m.root.rotation.set(0, -b.h, 0);
     // lifted = front of the robot tips up a little (the other wedge is under it); falling = tips over the edge
     const r = Math.hypot(b.x, b.z) || 1, outA = Math.atan2(b.z, b.x) - b.h;
-    m.body.rotation.set(b.out ? -Math.sin(outA) * b.tilt : 0, 0, b.out ? -Math.cos(outA) * b.tilt : b.lift * 0.3);   // su6: nose up on the other wedge
-    m.body.position.y = b.lift * 0.15;
+    m.body.rotation.set(b.out ? -Math.sin(outA) * b.tilt : 0, 0, b.out ? -Math.cos(outA) * b.tilt : b.lift * 0.3 + (b.wh || 0));   // su6 nose up on the other wedge; su7 catwalk
+    m.body.position.y = b.lift * 0.15 + (b.wh || 0) * 0.45;
     m.wheels[0].rotation.z = -b.wr; m.wheels[1].rotation.z = -b.wl;
   }
 }
