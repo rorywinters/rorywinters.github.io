@@ -1,5 +1,12 @@
 [
   {
+    "id": "b53-rigging2-piranha-dec3",
+    "date": "Dec 3",
+    "title": "Blender 5.3 Rigging 2: A Swimming Piranha (new)",
+    "url": "/blender5.3/r02-piranha-swim/",
+    "note": "New piranha.obj made for this lesson (one closed mesh, no rig). Untested in Blender: check the import lands nose to -Y with the top fin up, the five bones bind with Automatic Weights, and Rotation Z swings the fish sideways."
+  },
+  {
     "id": "blender53-rigging-dec3",
     "date": "Dec 3",
     "title": "Blender 5.3: Snowman (L1) and two rigging lessons (candle flame, tube man)",

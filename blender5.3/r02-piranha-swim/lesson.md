@@ -1,0 +1,215 @@
+---
+title: A Swimming Piranha
+program: Blender 5.3
+foldintro: yes
+blurb: Import a ready-made low-poly piranha, give it a backbone of five bones from nose to tail, then keyframe a side-to-side wave that travels down its body so it swims in a loop. About 40 minutes.
+---
+A fish swims by sending a wave down its body: the head barely moves, and each part further back swings a little more, ending in a big flick of the tail. In this lesson you rig a piranha with a backbone of five bones and keyframe that wave. It builds on the tube man's bone chain, with the chain lying flat instead of standing up. These steps are for Blender 5.3.
+
+**The Blender 5.3 series:** [Interface 0 · Make an H Two Different Ways](../s01-sidebar-search-outliner/) · [Interface 1 · Create a Snowman: the Move, Scale and Transform Tools](../b01-snowman/) · [Rigging 0 · A Swaying Candle Flame](../r00-candle-flame/) · [Rigging 1 · An Inflatable Tube Man](../r01-tube-man/) · Rigging 2 · A Swimming Piranha (this lesson) · [Interface and Modelling 0 · The New Quad Sphere](../s02-quad-sphere/) · [Interface and Modelling 1 · Exact Sizes in Edit Mode and Snapping to Origins](../s03-edit-dimensions-snap-origin/) · [Interface and Modelling 2 · Round Windows with Built-in Loop Tools](../s04-round-window-looptools/) · [Interface and Modelling 3 · Sticky Notes for Your Nodes: the Comment Node](../s11-comment-node-notes/) · [Effects and Editing 0 · Glow with Scene Effects: Bloom and Vignette](../s05-bloom-vignette-effects/) · [Effects and Editing 1 · A Film Look: Grain, Chromatic Aberration and Effect Order](../s06-film-look-effect-order/) · [Effects and Editing 2 · Make Your Own Scene Effect](../s20-make-your-own-scene-effect/) · [Effects and Editing 3 · Ripple Editing in the Video Sequencer](../s07-ripple-editing/) · [Grease Pencil Drawing 0 · Grease Pencil: Fix Lines Without Leaving Draw Mode](../s15-grease-pencil-edit-while-drawing/) · [Grease Pencil Drawing 1 · Grease Pencil: The Carver Cookie Cutter](../s16-grease-pencil-carver/) · [Grease Pencil Drawing 2 · Grease Pencil: Fill Many Spaces and Gradient Colours](../s17-grease-pencil-multi-fill-gradient/) · [Cameras, Light and Shading 0 · Clay Renders with Ray-Traced Shadows in Solid Mode](../s12-clay-shadows-solid-mode/) · [Cameras, Light and Shading 1 · A Sunset with the Sky Texture Sun](../s13-sunset-sky-sun-disc/) · [Cameras, Light and Shading 2 · Real-Time Cycles with the DLSS Denoiser](../s14-realtime-cycles-dlss/) · [Cameras, Light and Shading 3 · Fisheye and 360° Shots in EEVEE](../s08-eevee-fisheye-360/) · [Cameras, Light and Shading 4 · A Rainbow Prism with Glass Dispersion](../s09-glass-dispersion-rainbow/) · [Cameras, Light and Shading 5 · Frosted, Streaky Glass with Anisotropy](../s18-frosted-streaky-glass/) · [Cameras, Light and Shading 6 · Cartoon Shading with Material Lighting Nodes](../s10-toon-shading-light-nodes/) · [Animation 0 · Copy Animation from One Object to Another](../s19-copy-world-space-animation/) · [Animation 1 · Fix a Flipping Spin by Converting Rotation Modes](../s21-convert-rotation-modes/)
+
+![The piranha you will rig: a deep grey body with a top fin, a bottom fin and a forked tail](piranha-preview.png)
+
+### About this lesson
+
+- **Learning objective:** We are learning to rig a model along its length and animate a travelling wave so it looks like it is swimming.
+- **Prior knowledge:** [Rigging Lesson 1 · An Inflatable Tube Man](../r01-tube-man/) (bone chains, Extrude, parent With Automatic Weights, Pose Mode keyframes)
+- **File you need:** [piranha.obj](piranha.obj), a plain low-poly piranha with no bones. Click it to download. It is free to use (CC0).
+- **Time:** about 40 minutes
+
+### Success criteria
+
+- I can import a model with **File → Import**.
+- I can lay a chain of bones along a model from head to tail.
+- I can keyframe a wave that gets bigger towards the tail and loops smoothly.
+
+### Key vocabulary
+
+| Word | Meaning |
+| --- | --- |
+| **Import** | Bring a model made somewhere else into your Blender file. |
+| **OBJ** | A common 3D model file type (.obj) that almost every 3D program can open. |
+| **Spine** | A chain of bones running along the length of a model, like a backbone. |
+| **Travelling wave** | A bend that moves along the body from front to back, a little later in each bone. |
+| **Amplitude** | How far something swings. The tail has the biggest amplitude. |
+
+### Colour key
+
+| Colour | Meaning |
+| --- | --- |
+| Green | Safe to change. No real effect on speed. |
+| Amber | Raises the load a little. Fine at the values given. |
+| Red | Use with caution. Big effect on speed or memory. |
+
+This lesson has no amber or red settings.
+
+### Where things are
+
+| Thing | Where on the screen |
+| --- | --- |
+| **File → Import** | Top menu bar, far left |
+| **Mode** menu | 3D Viewport header, far left: ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) Object, ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg) Edit, ![Pose Mode icon: a little figure](../../assets/blender5.3/svg/icon-mode-pose.svg) Pose |
+| **Item** tab | Sidebar on the right of the 3D Viewport (**View → Sidebar**, Shortcut: N) |
+| **Armature data** tab ![Armature data tab](../../assets/blender5.3/svg/icon-tab-armature-data.svg) | Properties editor, when the armature is selected |
+| **Timeline** | Along the bottom, with ![Play icon](../../assets/blender5.3/svg/icon-play.svg) Play |
+
+### The piranha and its bones
+
+| Part | Where | Size |
+| --- | --- | --- |
+| Piranha (imported) | Nose at Y −1, tail tip at Y 1, centred on Z 0 | 2 m long |
+| Bone 1 (head) | Head 0 · −1 · 0, Tail 0 · −0.6 · 0 | 0.4 m |
+| Bones 2 to 5 | Each extruded 0.4 m along Y | 0.4 m each, ending at Y 1 |
+
+### The swim
+
+Every value is **Rotation Z**. Bone 1 is the head, bone 5 is the tail.
+
+| Frame | Bone 1 | Bone 2 | Bone 3 | Bone 4 | Bone 5 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 0° | -3° | -7° | 0° | 19° |
+| 7 | 2° | 2° | -4° | -14° | -11° |
+| 13 | 0° | 3° | 7° | 0° | -19° |
+| 19 | -2° | -2° | 4° | 14° | 11° |
+| 25 | 0° | -3° | -7° | 0° | 19° |
+
+**Quick notes:** the piranha lies along the Y axis, nose towards the front view. Five 0.4 m bones run through the middle of it from nose to tail. Each bone swings a little later and a little further than the one in front of it, so the bend travels backwards. Frame 25 matches frame 1, so with **End** at 24 the swim loops.
+
+```brief
+Part 1 · The piranha
+1A · New file | Blender menu → Splash Screen → General · delete Cube
+1B · Import | File → Import → Wavefront (.obj) · piranha.obj
+Part 2 · The spine
+2A · First bone | Add → Armature · In Front · Edit Mode · Head 0 · −1 · 0 · Tail 0 · −0.6 · 0
+2B · Chain | Select the tail · Armature → Extrude Y 0.4 ×4
+Part 3 · Bind
+3 · Parent | Piranha, then Shift-click armature · Object → Parent → With Automatic Weights
+Part 4 · Swim
+4A · Poses | Pose Mode · Rotation Z from the swim table · Pose → Animation → Insert Keyframe
+4B · Loop | End 24 · Play
+Extra · Finished early? (optional)
+Eyes, colour, compare | Eye spheres · Parent → Bone · red belly · open a ready-rigged piranha
+```
+
+## Part 1 · Bring in the piranha
+
+### 1A · Start a new file
+
+1. Double-click the **Blender 5.3** shortcut ![Blender 5.3 desktop shortcut](../../assets/blender5.3/icon-desktop-shortcut.png). On the splash screen, under **New File**, click **General**.
+2. Click the cube and choose **Object → Delete** ![Delete icon](../../assets/blender5.3/icon-delete-x.png). (Shortcut: X)
+
+### 1B · Import the piranha
+
+1. Download [piranha.obj](piranha.obj) and save it in your folder.
+2. Choose **File → Import → Wavefront (.obj)**.
+3. Find **piranha.obj**, click it, and click **Import Wavefront OBJ**. Leave the settings as they are.
+4. A grey piranha appears in the middle of the grid. Its nose points to the front (−Y) and its forked tail to the back.
+5. Choose **View → Viewpoint → Right** (Shortcut: Numpad 3) to see the whole fish side-on, with its top fin up.
+
+> **Pick the right one:** If the fish is standing on its nose or lying on its back, undo with **Edit → Undo** (Shortcut: Ctrl+Z) and import again with the settings left at their defaults (**Forward −Z**, **Up Y**).
+
+- [ ] A grey piranha lies along the Y axis, top fin up, tail at the back
+- [ ] The Outliner shows one object called Piranha
+
+## Part 2 · Build the spine
+
+### 2A · The first bone
+
+1. Choose **Add → Armature** ![Armature icon](../../assets/blender5.3/svg/icon-add-armature.svg). (Shortcut: Shift+A) One bone stands straight up from the middle of the fish.
+2. In the **Armature data** tab ![Armature data tab](../../assets/blender5.3/svg/icon-tab-armature-data.svg), open **Viewport Display** and tick **In Front**, so you can see the bone through the fish.
+3. Choose **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg). (Shortcut: Tab) Choose **Select → All** (Shortcut: A) so the whole bone is selected.
+4. In the Item tab ![Item tab](../../assets/blender5.3/icon-sidebar-item-tab-flat.png), set **Head** and **Tail**. The bone now lies flat inside the fish's head, pointing towards the tail.
+
+```panel
+Head:
+X | 0 m
+Y | -1 m
+Z | 0 m
+```
+
+```panel
+Tail:
+X | 0 m
+Y | -0.6 m
+Z | 0 m
+```
+
+- [ ] One short bone lies flat inside the head, pointing back
+
+### 2B · The rest of the spine
+
+1. Click the bone's **tail** (the small ball at the back end). Only the ball lights up.
+2. Choose **Armature → Extrude** (Shortcut: E), press **Y**, type `0.4`, press **Enter**. A second bone grows towards the tail.
+3. Do this **four times** in all. Five bones now run end to end through the fish, the last one ending at the tip of the tail.
+4. Go back to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg). (Shortcut: Tab)
+
+> **Pick the right one:** Type `0.4`, not `-0.4`. The bones must grow towards the tail (+Y). If a bone grows out of the nose, undo and try again.
+
+- [ ] Five bones run from the nose to the tail tip, through the middle of the fish
+
+## Part 3 · Bind the piranha
+
+1. Click **Piranha** in the Outliner, then hold **Shift** and click **Armature**.
+2. Choose **Object → Parent → With Automatic Weights**. (Shortcut: Ctrl+P) Piranha moves under Armature in the Outliner.
+
+> **What changed:** Piranha moved under Armature in the Outliner. Each slice of the fish now follows the bone nearest to it.
+
+- [ ] In the Outliner, Piranha is tucked under Armature
+
+## Part 4 · Make it swim
+
+### 4A · Keyframe the swim
+
+1. Click the **Armature** and choose **Pose Mode** ![Pose Mode icon](../../assets/blender5.3/svg/icon-mode-pose.svg). (Shortcut: Ctrl+Tab)
+2. Choose **View → Viewpoint → Top** (Shortcut: Numpad 7). Looking down on the fish makes the side-to-side swing easy to see.
+3. Choose **Select → All** (Shortcut: A). In the Item tab, hold **Alt** and change Rotation **Mode** to **XYZ Euler**, so every bone uses X, Y, Z.
+4. For each row of **the swim** table:
+   - Type the frame number in the Timeline.
+   - Click **bone 1** (the head) and set **Rotation Z**. Then click bone 2 and set its Rotation Z, and so on to bone 5 (the tail).
+   - Choose **Select → All** (Shortcut: A), then **Pose → Animation → Insert Keyframe** (Shortcut: I). Diamonds appear in the Timeline.
+
+```panel
+Frame 1:
+Bone 1 Z | 0°
+Bone 2 Z | -3°
+Bone 3 Z | -7°
+Bone 4 Z | 0°
+Bone 5 Z | 19°
+```
+
+The other frames are in **the swim** table on the first page (Lesson details).
+
+> **Pick the right one:** Seen from the top, the body should curve sideways like an S. If it bends up and down instead, you're using the wrong box: undo, and check you typed into **Rotation Z**.
+
+- [ ] Five sets of diamonds in the Timeline at frames 1, 7, 13, 19 and 25
+
+### 4B · Loop and play
+
+1. In the Timeline, set **End** to `24`.
+2. Click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg). (Shortcut: Space) The head nods gently, and a wave runs down the body to a big flick of the tail, over and over.
+3. Save with **File → Save As** (Shortcut: Shift+Ctrl+S) as `piranha_yourname`.
+
+- [ ] The piranha swims in a loop without a jump
+- [ ] The file is saved
+
+## Extra · Finished early?
+
+Optional.
+
+- **Eyes:** add two small UV Spheres (Dimensions `0.1` each way) at X `0.12` and `-0.12`, Y `-0.75`, Z `0.08`. Click an eye, Shift-click the Armature, go to **Pose Mode**, click **bone 1**, then choose **Object → Parent → Bone**. Do the other eye the same way. The eyes now ride along with the head.
+- **Colour:** give the Piranha a silver-grey material (Material tab → **New**). For a real piranha look, go into **Edit Mode**, select the faces along the belly, add a second material slot with **+**, make it orange-red, and click **Assign**.
+- **Compare with a ready-made rig:** the free [Quaternius animated animals pack on OpenGameArt](https://opengameart.org/node/78596) (CC0) includes a rigged, animated piranha. Open it and compare its bones with yours.
+
+## Troubleshooting
+
+| Problem | Fix |
+| --- | --- |
+| File → Import doesn't list Wavefront (.obj) | Look again under **File → Import**: it's in the list as **Wavefront (.obj)**. |
+| The fish is standing up or upside down | Undo and import again with the default settings (**Forward −Z**, **Up Y**). |
+| The bones grow out of the nose | You typed `-0.4`. Undo and extrude with `0.4`. |
+| The first bone still stands up | Select the whole bone (**Select → All** in Edit Mode) before typing Head and Tail. |
+| Parent → With Automatic Weights is missing | Click Piranha first, then Shift-click the Armature. |
+| The fish bends up and down, not sideways | Use **Rotation Z**, not X. |
+| The swim jumps at the end | **End** must be `24`, one less than the last keyframe (25). |
+
+Blender interface icons: © Blender Foundation and contributors, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
