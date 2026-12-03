@@ -1,0 +1,2 @@
+Blender UI icons (SVG) from the Blender source, release/datafiles/icons_svg.
+Icon set by Andrzej Ambroz and the Blender developers, licensed CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/

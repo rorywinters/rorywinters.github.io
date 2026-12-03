@@ -114,9 +114,10 @@ figure.fig{margin:12px 0}
 figure.fig img{max-width:100%;border:1px solid var(--line);border-radius:8px;display:block}
 figure.fig figcaption{font-size:14px;color:var(--quiet);margin-top:4px}
 img.icon{height:1.6em;width:auto;vertical-align:middle;margin:0 .25em;border-radius:3px}
-/* Hovering over an icon in a lesson doubles its size (Rory, Dec 3, 2026). */
+/* Hovering over an icon in a lesson makes it 4x bigger (Rory, Dec 3, 2026). SVG icons stay sharp at any size. */
+img.icon[src$=".svg"]{background:#3d3d3d;padding:.12em;border-radius:4px;box-sizing:content-box}
 img.icon{position:relative;transition:transform .15s ease;transform-origin:center}
-img.icon:hover{transform:scale(2);z-index:5;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+img.icon:hover{transform:scale(4);z-index:5;box-shadow:0 2px 8px rgba(0,0,0,.35)}
 figure.fig video{max-width:100%;border:1px solid var(--line);border-radius:8px;display:block;background:#000}
 .catnav{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}.catnav a{padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:#fff;text-decoration:none;color:var(--ink);font-size:14px}.catnav a span{color:var(--quiet);font-size:12px}
 h2.cat{font-size:20px;margin:26px 0 8px;padding-bottom:4px;border-bottom:2px solid var(--line);scroll-margin-top:12px}
