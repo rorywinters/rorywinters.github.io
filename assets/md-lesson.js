@@ -62,7 +62,14 @@
   function blocks(lines) {
     // Render a run of body lines (inside a part or the intro) to HTML.
     var out = '', i = 0, para = [];
-    function flush() { if (para.length) { out += '<p>' + inline(para.join(' ')) + '</p>'; para = []; } }
+    function flush() {
+      if (!para.length) return;
+      var t = para.join(' '), ser = t.match(/^\*\*(The [^*]*series):\*\*\s*([\s\S]*)$/i);
+      // Series list of every lesson: folded away, click to open (Rory, Dec 3, 2026).
+      if (ser) out += '<details class="series"><summary>Show all lessons in ' + esc(ser[1].replace(/^The /, 'the ')) + '</summary><p>' + inline(ser[2]) + '</p></details>';
+      else out += '<p>' + inline(t) + '</p>';
+      para = [];
+    }
     while (i < lines.length) {
       var l = lines[i];
       if (!l.trim()) { flush(); i++; continue; }
