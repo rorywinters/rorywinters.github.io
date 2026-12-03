@@ -1420,5 +1420,32 @@
   "menu": "View → Sidebar, then click Item (Shortcut: N)",
   "version": "Blender 5.3",
   "from": "shots/sidebar-item-object-mode.png"
+ },
+ {
+  "file": "icon-select-vertex.png",
+  "name": "Vertex select",
+  "what": "Clicks pick points (corners)",
+  "where": "Edit Mode header, first of the three select buttons",
+  "menu": "(Shortcut: 1)",
+  "version": "Blender 5.3",
+  "from": "shots/select-mode-buttons.png"
+ },
+ {
+  "file": "icon-select-edge.png",
+  "name": "Edge select",
+  "what": "Clicks pick edges (lines)",
+  "where": "Edit Mode header, second of the three select buttons",
+  "menu": "(Shortcut: 2)",
+  "version": "Blender 5.3",
+  "from": "shots/select-mode-buttons.png"
+ },
+ {
+  "file": "icon-select-face.png",
+  "name": "Face select",
+  "what": "Clicks pick whole faces",
+  "where": "Edit Mode header, third of the three select buttons",
+  "menu": "(Shortcut: 3)",
+  "version": "Blender 5.3",
+  "from": "shots/select-mode-buttons.png"
  }
 ]

@@ -60,7 +60,7 @@ This lesson has no amber or red settings.
 | **Sidebar** (N panel) | Right edge of the 3D Viewport. **View → Sidebar** (Shortcut: N) |
 | **Item** tab ![Item tab: the word Item written sideways on a dark tab](../../assets/blender5.3/icon-sidebar-item-tab.png) | Top tab on the right edge of the Sidebar |
 | **Mode** menu | 3D Viewport header, far left: ![Object Mode icon: an orange cube corner](../../assets/blender5.3/icon-object-mode.png) **Object Mode**. Pick ![Edit Mode icon: a cube with dots on its corners](../../assets/blender5.3/icon-mode-edit.png) **Edit Mode** from it. |
-| **Face select** button | 3D Viewport header, just right of the Mode menu: the third of three small buttons (a square with a filled face) |
+| **Face select** button ![Face select button: a square outline with a filled white face](../../assets/blender5.3/icon-select-face.png) | Edit Mode header, just right of the Mode menu: the third of three small buttons (![Vertex select button](../../assets/blender5.3/icon-select-vertex.png) vertex, ![Edge select button](../../assets/blender5.3/icon-select-edge.png) edge, ![Face select button: a square outline with a filled white face](../../assets/blender5.3/icon-select-face.png) face) |
 | **Adjust Last Operation** panel | Bottom-left corner of the 3D Viewport, after a tool runs. Click its ▸ arrow to open it. |
 
 ### Way 1: the H parts
@@ -218,7 +218,7 @@ The Outliner ![Outliner icon: a list with a tree of lines](../../assets/blender5
 
 ## Part 7 · Grow the left post
 
-1. Click the **Face select** button in the header (Shortcut: 3). Now clicks pick whole faces.
+1. Click the **Face select** button ![Face select button: a square outline with a filled white face](../../assets/blender5.3/icon-select-face.png) in the header (Shortcut: 3). It is the third of the three small buttons beside the Mode menu. Now clicks pick whole faces.
 2. Click the **top face** of the block. Only that face turns orange.
 3. Choose **Mesh → Extrude → Extrude Faces** (Shortcut: E). The face follows your mouse up and down. Type `1` and press **Enter**. The block grows 1 m taller.
 4. The new top face is still selected. Choose **Mesh → Extrude → Extrude Faces** (Shortcut: E) again, type `0.5`, press **Enter**.
