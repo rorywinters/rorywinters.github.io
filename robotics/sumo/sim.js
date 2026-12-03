@@ -196,7 +196,7 @@ addEventListener('keydown', (e) => {
   if (e.ctrlKey || e.metaKey) {
     if (c === 'Equal' || c === 'NumpadAdd') { e.preventDefault(); setZoom(ZOOM / 1.2); return; }
     if (c === 'Minus' || c === 'NumpadSubtract') { e.preventDefault(); setZoom(ZOOM * 1.2); return; }
-    if (c === 'Digit0' || c === 'Numpad0') { e.preventDefault(); setZoom(1); return; }
+    if (c === 'Digit0' || c === 'Numpad0') { e.preventDefault(); setZoom(1); resetPan(); return; }
     return;
   }
   if (/^(Arrow|Space)/.test(c)) e.preventDefault();
@@ -381,18 +381,33 @@ $('viewBtn').onclick = () => cycleView();
 // Zoomed in, the camera also follows the robots more closely.
 let ZOOM = clamp(+SET.zoom || 1, 0.35, 1.5);
 function setZoom(z) { ZOOM = clamp(z, 0.35, 1.5); SET.zoom = +ZOOM.toFixed(2); saveSet(); $('zoomTxt').textContent = Math.round(100 / ZOOM) + '%'; }
-$('zoomIn').onclick = () => setZoom(ZOOM / 1.2); $('zoomOut').onclick = () => setZoom(ZOOM * 1.2);
+$('zoomIn').onclick = () => setZoom(ZOOM / 1.2); $('zoomOut').onclick = () => setZoom(ZOOM * 1.2); $('panHome').onclick = () => { resetPan(); setZoom(1); };
 addEventListener('wheel', (e) => { if (!e.ctrlKey && e.target !== renderer.domElement) return; e.preventDefault(); setZoom(ZOOM * (e.deltaY > 0 ? 1.1 : 1 / 1.1)); }, { passive: false });
-{ const pts = new Map(); let d0 = 0, z0 = 1;
+// su5 (Rory, Dec 3 2026): one finger (or the mouse) drags the view around; two fingers pinch to zoom; double-tap = centre again.
+const PAN = { x: 0, z: 0 };
+function resetPan() { PAN.x = 0; PAN.z = 0; }
+{ const pts = new Map(); let d0 = 0, z0 = 1, lastTap = 0;
   const el = renderer.domElement; el.style.touchAction = 'none';
   const dist = () => { const a = [...pts.values()]; return Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]); };
-  el.addEventListener('pointerdown', (e) => { pts.set(e.pointerId, [e.clientX, e.clientY]); if (pts.size === 2) { d0 = dist(); z0 = ZOOM; } });
-  el.addEventListener('pointermove', (e) => { if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, [e.clientX, e.clientY]); if (pts.size === 2 && d0 > 20) setZoom(z0 * d0 / dist()); });
-  const up = (e) => pts.delete(e.pointerId); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up); }
+  el.addEventListener('pointerdown', (e) => {
+    pts.set(e.pointerId, [e.clientX, e.clientY]); try { el.setPointerCapture(e.pointerId); } catch (er) { }
+    if (pts.size === 2) { d0 = dist(); z0 = ZOOM; }
+    if (pts.size === 1) { const n = performance.now(); if (n - lastTap < 320) { resetPan(); msg('View centred', 1); } lastTap = n; }
+  });
+  el.addEventListener('pointermove', (e) => {
+    const old = pts.get(e.pointerId); if (!old) return; const now = [e.clientX, e.clientY]; pts.set(e.pointerId, now);
+    if (pts.size === 2 && d0 > 20) { setZoom(z0 * d0 / dist()); return; }
+    if (pts.size === 1 && viewMode !== 'chase') {
+      const wpp = 2 * camPos.distanceTo(camLook) * Math.tan(camera.fov * DEG / 2) / innerHeight;   // world metres per screen pixel
+      PAN.x = clamp(PAN.x - (now[0] - old[0]) * wpp, -12, 12); PAN.z = clamp(PAN.z - (now[1] - old[1]) * wpp * (viewMode === 'top' ? 1 : 1.5), -12, 12);
+    }
+  });
+  const up = (e) => { pts.delete(e.pointerId); if (pts.size < 2) d0 = 0; }; el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+  el.addEventListener('dblclick', () => { resetPan(); msg('View centred', 1); }); }
 function updateCamera(dt) {
   let p, l;
   const follow = clamp((1.15 - ZOOM) / 0.8, 0.3, 1);                 // zoomed in = follow the robots more
-  const mx = (YOU.x + CPU.x) / 2 * follow, mz = (YOU.z + CPU.z) / 2 * follow;
+  const mx = (YOU.x + CPU.x) / 2 * follow + PAN.x, mz = (YOU.z + CPU.z) / 2 * follow + PAN.z;
   if (viewMode === 'chase' && !YOU.out) {
     const c = Math.cos(YOU.h), s = Math.sin(YOU.h);
     p = new THREE.Vector3(YOU.x - c * 5.5 * ZOOM, 0.8 + 3.4 * ZOOM, YOU.z - s * 5.5 * ZOOM); l = new THREE.Vector3(YOU.x + c * 3, H_RING, YOU.z + s * 3);
@@ -403,7 +418,7 @@ function updateCamera(dt) {
     p = l.clone().add(new THREE.Vector3(0, 10, 15.8).multiplyScalar(ZOOM)); camera.fov = 50;
   }
   camera.updateProjectionMatrix();
-  const k = camSnap ? 1 : 1 - Math.exp(-4 * dt); camPos.lerp(p, k); camLook.lerp(l, k);
+  const k = camSnap ? 1 : 1 - Math.exp(-(PAN.drag ? 12 : 4) * dt); camPos.lerp(p, k); camLook.lerp(l, k);
   camera.position.copy(camPos); camera.lookAt(camLook); camSnap = false;
 }
 
