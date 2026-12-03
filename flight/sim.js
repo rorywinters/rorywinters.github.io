@@ -911,7 +911,11 @@ function readTilt() {
   try { const r = T.read() || {}; if (!r.on) return null; return { roll: clamp(+(r.roll ?? r.steer) || 0, -1, 1), pitch: clamp(+(r.pitch ?? r.fwd) || 0, -1, 1) }; } catch (e) { return null; }
 }
 function tiltOn() { return !!(TILT.lib && TILT.lib.read && TILT.lib.read().on); }
-function updTiltBtn() { const b = $('tiltBtn'); if (!b) return; const on = tiltOn(); b.textContent = on ? 'TILT: ON' : 'TILT: OFF'; b.classList.toggle('on', on); }
+function updTiltBtn() { const on = tiltOn(); document.body.classList.toggle('tiltOn', on); if (!on) zeroHint(false); const b = $('tiltBtn'); if (!b) return; b.textContent = on ? 'TILT: ON' : 'TILT: OFF'; b.classList.toggle('on', on); }
+// 0 (zero) button (Rory, Dec 3 2026: "there didn't seem to be a 0 button"): same as the Driving sims. Shows while tilt is on;
+// tapping it makes the way the phone is held right now level (Tilt.calibrate). Flashes with a hint arrow until tapped.
+function zeroHint(on) { const z = $('flZero'), h = $('flZeroHint'); if (z) z.classList.toggle('pulse', on); if (h) h.classList.toggle('show', on); }
+function zeroTilt() { const T = TILT.lib; if (!T || !tiltOn()) return; T.calibrate(); zeroHint(false); try { if (HAP && HAP.enabled()) HAP.play('tap'); } catch (e) {} say('Zeroed: the way you are holding the phone is now level.', 2.5); }
 function setupTilt() {
   const T = TILT.lib; if (!T) { $('tiltBtn').hidden = true; $('tiltSet').hidden = true; return; }
   T.buildPanel($('tiltBox'), { title: 'TILT TO FLY', help: 'Tilt forward = nose down, tilt back = nose up, tilt left / right = roll and turn. Throttle: the lever on the right.' });
@@ -921,10 +925,11 @@ function setupTilt() {
   $('tiltBtn').onclick = (e) => {
     e.stopPropagation();
     const open = () => { openSettings(); $('tiltSet').scrollIntoView({ block: 'start' }); };
-    if (!tiltOn()) T.enable().then((ok) => { updTiltBtn(); if (!ok) say('Tilt is not available here (no tilt sensor, or permission refused). Use the STICK pad.', 4); else say('Tilt is ON. Hold the phone the way you like and tap CALIBRATE.', 4); open(); });
+    if (!tiltOn()) T.enable().then((ok) => { updTiltBtn(); if (!ok) { say('Tilt is not available here (no tilt sensor, or permission refused). Use the STICK pad.', 4); open(); } else zeroHint(true); });
     else open();
   };
-  updTiltBtn();
+  const z = $('flZero'); if (z) z.onclick = (e) => { e.stopPropagation(); zeroTilt(); z.blur(); };
+  updTiltBtn(); if (tiltOn()) zeroHint(true);
 }
 function setupVibration() {
   const b = $('vibBtn'); if (!b) return;

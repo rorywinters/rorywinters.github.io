@@ -120,6 +120,12 @@
     #tip { top: 40px; font-size: 11px; max-width: 30vw; }
   }
   #tiltBtn { display: none; } body.touch #tiltBtn { display: inline-block; }
+  /* 0 (zero) button, Dec 3 2026: same green round button as the Driving sims; shows while tilt is on */
+  #flZero { position: fixed; z-index: 7; left: calc(min(21vw, 170px) / 2 + 34px); bottom: calc(min(21vw, 170px) + 52px); width: 52px; height: 52px; border-radius: 50%; border: 2px solid #fff; background: #15803d; color: #fff; font: 900 24px system-ui, sans-serif; display: none; cursor: pointer; touch-action: manipulation; box-shadow: 0 2px 8px rgba(0,0,0,.5); }
+  body.tiltOn #flZero { display: block; } #flZero:active { background: #ffd84a; color: #111; }
+  #flZero.pulse { animation: flZp 0.8s ease-in-out infinite; } @keyframes flZp { 50% { box-shadow: 0 0 0 10px rgba(255,216,74,.55); } }
+  #flZeroHint { position: fixed; z-index: 7; left: calc(min(21vw, 170px) / 2 + 92px); bottom: calc(min(21vw, 170px) + 56px); max-width: 230px; display: none; align-items: center; gap: 6px; background: rgba(20,24,30,.92); color: #fff; border: 2px solid #ffd84a; border-radius: 10px; padding: 6px 10px; font: 600 13px/1.25 system-ui, sans-serif; pointer-events: none; }
+  #flZeroHint.show { display: flex; } #flZeroHint .ar { color: #ffd84a; font-size: 20px; animation: flZa 0.8s ease-in-out infinite; } @keyframes flZa { 50% { transform: translateX(-6px); opacity: .4; } }
   .tiltSet { border-top: 1px solid #3a4b63; padding-top: 6px; display: flex; flex-direction: column; gap: 6px; }
   #setPanel .tiltPanel button { background: #3a3f46; } #setPanel .tiltPanel button.on, #vibBtn.on { background: #2c6cb5; }
   body #tiltIndFl { left: calc(min(21vw, 170px) / 2 - 21px); top: auto; bottom: calc(min(21vw, 170px) + 46px); }
@@ -165,6 +171,8 @@
   <button id="resetBtn" title="Restart this lesson">RESTART</button>
   <span id="ptsChip">Points: 0</span>
 </div>
+<button id="flZero" type="button" title="Zero: the way you are holding the phone right now becomes level">0</button>
+<div id="flZeroHint"><span class="ar">◀</span><span>Hold your phone in a <b>comfortable position</b>, then tap <b>0</b> to zero it.</span></div>
 <div id="goal" hidden></div>
 <div id="tip" hidden></div>
 <div id="minus">−1</div>
@@ -307,7 +315,7 @@
 
 <script src="/assets/tilt.js?v=1"></script>
 <script src="/assets/haptics.js?v=1"></script>
-<script type="module" src="sim.js?v=8"></script>
+<script type="module" src="sim.js?v=9"></script>
 <script>window.RR_BUILD = window.SKY_BUILD = '20261203-f8';</script>
 <script src="buildcheck.js?v=1"></script>
 <script src="/assets/tester.js?v=4"></script>
