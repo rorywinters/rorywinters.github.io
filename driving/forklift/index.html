@@ -97,6 +97,8 @@
   #hyd .lift { background: rgba(30,60,100,.92); }
   #hyd .tilt { background: rgba(70,50,20,.92); }
   #hyd .ss { height: 30px; font-size: 11px; background: rgba(50,50,60,.92); }
+  /* fl6: with a mouse, the LIFT / TILT buttons sit a little higher so the real levers in the cab (blue, yellow, green knobs) can be grabbed */
+  @media (pointer: fine) and (min-height: 521px) { #hyd { bottom: 100px; } }
   #brakeBtn { position: absolute; right: 104px; bottom: 10px; width: 84px; height: 84px; background: #8c1e1e; font-size: 16px; }
   #brakeBtn.on { background: #e33; }
   #gasBtn { position: absolute; right: 12px; bottom: 10px; width: 84px; height: 130px; background: rgba(30,32,36,.92); border: 2px solid #555; border-radius: 10px; overflow: hidden; touch-action: none; }
@@ -210,7 +212,12 @@
   #aids { position: fixed; right: 8px; z-index: 4; display: flex; gap: 4px; width: 214px; }
   #aids button { flex: 1; font-size: 11px; padding: 6px 3px; background: rgba(40,44,50,.9); white-space: nowrap; }
   #aids button.on { background: #15803d; } #aids button.auto { background: #2c6cb5; }
-  #beLabel { position: fixed; left: calc(50% - 165px - 12px - 210px); bottom: 12px; width: 210px; height: 204px; z-index: 3; border: 3px solid #4dd0ff; border-radius: 8px; pointer-events: none; }
+  #beLabel { position: fixed; left: calc(50% - 165px - 12px - 210px); bottom: 12px; width: 210px; height: 204px; z-index: 3; border: 3px solid #4dd0ff; border-radius: 8px; cursor: pointer; }
+  #beBar { position: absolute; left: 0; right: 0; bottom: 0; height: 30px; display: flex; align-items: center; justify-content: space-between; gap: 4px; padding: 0 3px; background: rgba(10,20,30,.85); }
+  #beBar button { width: 40px; height: 24px; padding: 0; font-size: 18px; font-weight: 900; line-height: 22px; background: #4dd0ff; color: #111; border-radius: 5px; }
+  #beBar b { color: #4dd0ff; font-size: 11px; }
+  body.birdBig #beLabel { left: calc(50% - 240px) !important; bottom: 12px !important; width: 480px !important; height: min(62vh, 500px) !important; z-index: 5; }
+  @media (max-height: 520px) { body.birdBig #beLabel { left: calc(50% - 150px) !important; bottom: 6px !important; width: 300px !important; height: calc(100vh - 60px) !important; } }
   #beLabel span { position: absolute; left: 0; right: 0; top: 0; height: 18px; background: #4dd0ff; color: #111; font-size: 10px; font-weight: 900; text-align: center; line-height: 18px; white-space: nowrap; overflow: hidden; }
   @media (max-width: 1150px) { #beLabel { left: 236px; bottom: 178px; width: 180px; height: 170px; } }
   @media (max-height: 520px) { #dash { width: 176px; } #aids { width: 176px; } #aids button { font-size: 9px; padding: 4px 2px; } #aids kbd { display: none; }
@@ -294,7 +301,7 @@
 <div id="tipBox" hidden></div>
 <div id="gloss" hidden></div>
 <div id="fcLabel" hidden><span>FORK CAMERA: line the fork tips up with the two dark pockets</span></div>
-<div id="beLabel" hidden><span>BIRD'S-EYE (forks point up)</span></div>
+<div id="beLabel" hidden title="Tap to make it bigger / smaller"><span>BIRD'S-EYE (forks point up) · tap = bigger</span><div id="beBar"><button id="beIn" title="Zoom in (+)">+</button><b id="beZoom">MEDIUM</b><button id="beOut" title="Zoom out (−)">−</button></div></div>
 <div id="keyGuide" hidden><div class="kgh">KEYS FOR THIS LESSON <small id="kgDev"></small></div><div id="kgRows"></div></div>
 
 <div id="controls">
@@ -335,7 +342,7 @@
   <h4>Game controller (USB or Bluetooth)</h4>
   <div id="padTest">No controller found. Plug one in (or turn on Bluetooth) and press any button.</div>
   <div class="help" style="border-top:0;padding-top:0">Left stick = steer · RT = accelerator · LT = brake · right stick up / down = lift / lower · right stick left / right = tilt back / forward · A = horn · B = direction (forward / reverse) · X = look behind · Y = view · LB / RB = side-shift · press the left stick = look left · press the right stick = look right · D-pad up = seatbelt · D-pad down = park brake · D-pad left = neutral · D-pad right = leave truck · Back = vocab · Start = pause</div>
-  <div class="help keys"><b>Keys:</b> W accelerator (walking speed; Shift + W = faster) · S or Space brake · A / D steer · F forward · N neutral · R reverse (press again to go back to forward) · &uarr; / &darr; lift / lower · Q tilt back · E tilt forward · Z / C side-shift · H horn · K seatbelt · X park brake · L leave the truck · V view · B look behind · , (comma) look left · . (period) look right (tap = glance, tap twice = turn right round) · T fork laser · Y fork camera (auto / on / off) · U bird's-eye view · G vocab · P pause · M mistakes list · Esc settings</div>
+  <div class="help keys"><b>Keys:</b> W accelerator (walking speed; Shift + W = faster) · S or Space brake · A / D steer · F forward · N neutral · R reverse (press again to go back to forward) · &uarr; / &darr; lift / lower · Q tilt back · E tilt forward · Z / C side-shift · H horn · K seatbelt · X park brake · L leave the truck · V view · B look behind · &larr; / &rarr; (or , and .) look left / right (tap = glance, tap twice = turn right round) · T fork laser · Y fork camera (auto / on / off) · U bird's-eye view (off / on / BIG) · + / &minus; bird's-eye zoom (or tap the picture to make it big) · <b>Mouse:</b> grab the blue (lift), yellow (tilt) or green (side-shift) lever knob in the cab and drag it · G vocab · P pause · M mistakes list · Esc settings</div>
   <div class="help"><b>Helpers (like real trucks):</b> the <b style="color:#4dff66">green fork laser</b> puts a line on whatever is straight in front of the forks, at fork height, and the dash says how far it is from the fork tips. If the line is on the orange beam, the forks are too low: raise them until the line is above it. The <b>fork camera</b> sits on the carriage between the forks. The <b>bird's-eye view</b> is a picture from above, like the 360 camera in a car. The <b>fork height gauge</b> on the dash has a <b style="color:#4ade80">green band</b> for the first beam (160 cm) and a <b style="color:#60a5fa">blue band</b> for the second (320 cm): the rack beams have the same colour tags. When the yellow pointer is in the band, the pallet clears that beam.</div>
   <div class="help"><b>Rear-wheel steering:</b> a forklift steers with its BACK wheels. When you turn, the back of the truck (the heavy counterweight) swings OUT, the opposite way to a car. It turns very tight, so before you turn, check that nobody and nothing is beside the back of the truck.</div>
   <div class="help"><b>The rules this simulator checks (each mistake costs 1 point):</b> seatbelt on before you move · travel with the forks low (about 10 to 15 cm) · tilt the mast back when you carry a load · walking speed or less (8 km/h, 5 km/h in the trailer and rack areas) · sound the horn at blind corners (yellow STOP · HORN boxes) · look behind when you reverse · don't hit racking, people, pallets, walls or cones · raise and lower a load only when the truck is stopped · forks all the way into the pallet · never over the capacity plate · leave the truck with the forks on the floor, the lever in NEUTRAL and the parking brake on.</div>
@@ -399,8 +406,8 @@
 <script src="/assets/tilt.js?v=2"></script>
 <script src="/assets/phonedrive.js?v=5"></script>
 <script src="/assets/haptics.js?v=1"></script>
-<script>window.RR_BUILD = '20261202-fl5';</script>
-<script type="module" src="sim.js?v=fl5"></script>
+<script>window.RR_BUILD = '20261202-fl6';</script>
+<script type="module" src="sim.js?v=fl6"></script>
 <script src="buildcheck.js?v=1"></script>
 <script src="/assets/tester.js?v=4"></script>
 </body>

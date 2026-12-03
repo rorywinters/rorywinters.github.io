@@ -344,7 +344,7 @@ const TR = {};
   const knob = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.06, 8), mat(0xd32f2f)); knob.position.set(0.13, 0.03, 0.11); swr.add(knob);
   // levers (right hand): lift, tilt, side-shift; direction lever (left of the column)
   TR.levers = [];
-  ['lift', 'tilt', 'ss'].forEach((n, i) => { const l = new THREE.Group(); l.position.set(-0.3, 1.18, 0.33 + i * 0.07); body.add(l); box(0.02, 0.22, 0.02, BK, 0, 0.11, 0, l); const k = new THREE.Mesh(new THREE.SphereGeometry(0.03, 8, 6), mat([0x2563eb, 0xf59e0b, 0x16a34a][i])); k.position.y = 0.23; l.add(k); TR.levers.push(l); });
+  ['lift', 'tilt', 'ss'].forEach((n, i) => { const l = new THREE.Group(); l.position.set(-0.3, 1.18, 0.33 + i * 0.07); body.add(l); box(0.02, 0.22, 0.02, BK, 0, 0.11, 0, l); const k = new THREE.Mesh(new THREE.SphereGeometry(0.03, 8, 6), mat([0x2563eb, 0xf59e0b, 0x16a34a][i])); k.position.y = 0.23; l.add(k); TR.levers.push(l); const hit = new THREE.Mesh(new THREE.SphereGeometry(0.075, 8, 6), new THREE.MeshBasicMaterial({ visible: false })); hit.position.y = 0.2; hit.userData.lever = i; l.add(hit); });
   const dl = new THREE.Group(); dl.position.set(-0.25, 1.4, -0.1); body.add(dl); box(0.15, 0.02, 0.02, BK, -0.03, 0, -0.06, dl); TR.dirLever = dl;
   // overhead guard
   for (const [x, z] of [[0.12, -0.46], [0.12, 0.46], [-1.38, -0.46], [-1.38, 0.46]]) box(0.07, 1.22, 0.07, BK, x, 1.65, z, body);
@@ -365,7 +365,7 @@ const TR = {};
   const inner = new THREE.Group(); mast.add(inner); TR.inner = inner;
   for (const z of [-0.3, 0.3]) box(0.08, 2.2, 0.07, 0x3a3e45, 0.06, 0.8, z, inner);
   box(0.08, 0.08, 0.66, 0x3a3e45, 0.06, 1.88, 0, inner);
-  box(0.06, 2.0, 0.12, 0x7a828c, -0.02, 0.8, 0, inner);       // lift cylinder
+  for (const z of [-0.34, 0.34]) box(0.05, 2.0, 0.05, 0x7a828c, -0.06, 0.8, z, inner);   // fl6: twin lift cylinders behind the rails (wide-view mast): nothing in the middle of your view
   // carriage: fork face at local x 0.17 from the mast pivot (= truck x 0.62)
   const car = new THREE.Group(); mast.add(car); TR.car = car;
   box(0.06, 0.42, 0.98, 0x33373d, 0, 0.21, 0, car);
@@ -892,11 +892,13 @@ function keyAction(c) {
   if (c === 'KeyP') { togglePause(); return; }
   if (c === 'KeyM') { $('mistBtn').click(); return; }
   if (paused) return;
-  if (c === 'Comma') lookSide(-1);
-  else if (c === 'Period') lookSide(1);
+  if (c === 'Comma' || c === 'ArrowLeft') lookSide(-1);
+  else if (c === 'Period' || c === 'ArrowRight') lookSide(1);
   else if (c === 'KeyT') toggleLaser();
   else if (c === 'KeyY') cycleFcam();
   else if (c === 'KeyU') toggleBird();
+  else if (c === 'Equal' || c === 'NumpadAdd') birdZoom(-1);
+  else if (c === 'Minus' || c === 'NumpadSubtract') birdZoom(1);
   else if (c === 'KeyK') toggleBelt();
   else if (c === 'KeyX') togglePB();
   else if (c === 'KeyF') setDir(1);
@@ -927,17 +929,22 @@ function lookSide(d) {
 }
 function sideAngle() {
   const t = performance.now() / 1000;
-  if (SIDE.d && (keys.has(SIDE.d < 0 ? 'Comma' : 'Period') || (PAD.held && PAD.held[SIDE.d]))) SIDE.until = Math.max(SIDE.until, t + 0.25);
+  if (SIDE.d && ((SIDE.d < 0 ? keys.has('Comma') || keys.has('ArrowLeft') : keys.has('Period') || keys.has('ArrowRight')) || (PAD.held && PAD.held[SIDE.d]))) SIDE.until = Math.max(SIDE.until, t + 0.25);
   if (!SIDE.d || t > SIDE.until) { SIDE.d = 0; return 0; }
   return -SIDE.d * (SIDE.full ? 125 : 75) * DEG;     // a = h - lookAng: right (+z side) is h + 90 degrees
 }
 function toggleLaser() { kgFlash('laser'); SET.laser = SET.laser === 'on' ? 'off' : 'on'; saveSet(); paintAids(); msg('Fork laser ' + (SET.laser === 'on' ? 'ON' : 'OFF'), 1.2); }
 function cycleFcam() { kgFlash('cam'); SET.fcam = SET.fcam === 'auto' ? 'on' : SET.fcam === 'on' ? 'off' : 'auto'; saveSet(); paintAids(); msg('Fork camera: ' + SET.fcam.toUpperCase() + (SET.fcam === 'auto' ? ' (shows when a pallet is close)' : ''), 1.6); }
-function toggleBird() { kgFlash('bird'); SET.bird = SET.bird === 'on' ? 'off' : 'on'; saveSet(); paintAids(); }
+function toggleBird() { kgFlash('bird'); SET.bird = SET.bird === 'off' ? 'on' : SET.bird === 'on' ? 'big' : 'off'; saveSet(); paintAids(); msg("Bird's-eye: " + (SET.bird === 'on' ? 'ON' : SET.bird === 'big' ? 'BIG' : 'OFF'), 1.2); }
+// fl6: bird's-eye zoom (Close / Medium / Wide): tap the picture, or + / - keys
+const BZ = [2.6, 3.6, 4.6, 6.5], BZN = ['CLOSE', 'MEDIUM', 'WIDE', 'WIDER'];
+function birdZoom(d) { SET.bz = clamp((SET.bz ?? 1) + d, 0, BZ.length - 1); saveSet(); paintAids(); msg("Bird's-eye zoom: " + BZN[SET.bz], 1.0); }
 function paintAids() {
   $('laserBtn').classList.toggle('on', SET.laser === 'on');
   const f = $('fcamBtn'); f.innerHTML = 'CAM: ' + SET.fcam.toUpperCase() + '<kbd>Y</kbd>'; f.classList.toggle('on', SET.fcam === 'on'); f.classList.toggle('auto', SET.fcam === 'auto');
-  $('birdBtn').classList.toggle('on', SET.bird === 'on'); document.body.classList.toggle('birdOn', SET.bird === 'on');
+  $('birdBtn').classList.toggle('on', SET.bird !== 'off'); document.body.classList.toggle('birdOn', SET.bird !== 'off'); document.body.classList.toggle('birdBig', SET.bird === 'big');
+  $('birdBtn').innerHTML = "BIRD'S-EYE" + (SET.bird === 'big' ? ' BIG' : '') + '<kbd>U</kbd>';
+  $('beZoom').textContent = BZN[SET.bz ?? 1];
 }
 function hornPress() { kgFlash('horn'); T.hornT = now; }
 function togglePause(v) { paused = v === undefined ? !paused : v; $('pauseCard').hidden = !paused; $('pauseBtn').classList.toggle('on', paused); if (paused) audioQuiet(); }
@@ -972,6 +979,8 @@ $('lookRBtn').onclick = () => lookSide(1);
 $('laserBtn').onclick = () => toggleLaser();
 $('fcamBtn').onclick = () => cycleFcam();
 $('birdBtn').onclick = () => toggleBird();
+$('beIn').onclick = (e) => { e.stopPropagation(); birdZoom(-1); }; $('beOut').onclick = (e) => { e.stopPropagation(); birdZoom(1); };
+$('beLabel').onclick = () => { SET.bird = SET.bird === 'big' ? 'on' : 'big'; saveSet(); paintAids(); };
 $('vocabBtn').onclick = () => toggleVocab();
 $('leaveBtn').onclick = () => leaveTruck();
 
@@ -1205,6 +1214,25 @@ function rules(dt) {
   }
 }
 
+// ---------- fl6: grab the levers with the mouse (or a finger) ----------
+// Blue = LIFT (drag down/toward you = forks up, drag up = forks down), yellow = TILT (drag down = tilt back, up = tilt forward),
+// green = SIDE-SHIFT (drag left / right). Let go and the lever springs back to the middle, like the real one.
+{
+  const rc = new THREE.Raycaster(), ndc = new THREE.Vector2(), el = renderer.domElement, NAMES = ['LIFT lever', 'TILT lever', 'SIDE-SHIFT lever'];
+  let grab = null;
+  const pick = (e) => { ndc.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); rc.setFromCamera(ndc, camera);
+    const hs = rc.intersectObjects(TR.levers, true).filter(h => h.object.userData.lever !== undefined); return hs.length ? hs[0].object.userData.lever : -1; };
+  const apply = (e) => { if (!grab) return; const dx = (e.clientX - grab.x) / 60, dy = (e.clientY - grab.y) / 60;
+    const v = clamp(grab.i === 2 ? dx : dy, -1, 1), z = Math.abs(v) < 0.15 ? 0 : v;
+    if (grab.i === 0) TOUCH.lift = z; else if (grab.i === 1) TOUCH.tilt = z; else TOUCH.ss = z; };
+  const let_go = () => { if (!grab) return; if (grab.i === 0) TOUCH.lift = 0; else if (grab.i === 1) TOUCH.tilt = 0; else TOUCH.ss = 0; grab = null; el.style.cursor = ''; };
+  el.addEventListener('pointerdown', (e) => { if (viewMode !== 'seat' || VOC.on || paused) return; const i = pick(e); if (i < 0) return;
+    e.preventDefault(); startAudio(); el.setPointerCapture(e.pointerId); grab = { i, x: e.clientX, y: e.clientY }; el.style.cursor = 'grabbing';
+    kgFlash(['lift', 'tilt', 'ss'][i]); msg(NAMES[i] + (i === 2 ? ': drag left / right' : ': drag down = pull back, up = push forward'), 1.4); });
+  el.addEventListener('pointermove', (e) => { if (grab) { apply(e); return; } if (e.pointerType === 'mouse' && viewMode === 'seat') el.style.cursor = pick(e) >= 0 ? 'grab' : ''; });
+  el.addEventListener('pointerup', let_go); el.addEventListener('pointercancel', let_go); el.addEventListener('lostpointercapture', let_go);
+}
+
 // ---------- camera views ----------
 const VIEWS = ['seat', 'chase', 'overhead'];
 let viewMode = 'seat', lookAng = 0, lookUp = 0;
@@ -1307,8 +1335,8 @@ const KG = {
   belt: ['K', 'Seatbelt', 'D-pad ↑', 'SEATBELT'], pb: ['X', 'Park brake', 'D-pad ↓', 'BRAKE (top)'], fwd: ['F', 'Forward', 'B', 'F'], neu: ['N', 'Neutral', 'D-pad ←', 'N'],
   rev: ['R', 'Reverse', 'B', 'R'], gas: ['W', 'Accelerator', 'RT', 'GAS'], brake: ['S', 'Brake', 'LT', 'BRAKE'], steer: ['A / D', 'Steer', 'Left stick', 'Wheel'],
   lift: ['↑ / ↓', 'Lift / lower', 'Right stick ↑↓', 'LIFT / LOWER'], tilt: ['Q / E', 'Tilt back / fwd', 'Right stick ←→', 'TILT'], ss: ['Z / C', 'Side-shift', 'LB / RB', 'SHIFT'],
-  horn: ['H', 'Horn', 'A', 'HORN'], look: ['B', 'Look behind', 'X', 'LOOK'], side: [', / .', 'Look left / right', 'Stick click', '◀ ▶'],
-  laser: ['T', 'Fork laser', '', 'LASER'], cam: ['Y', 'Fork camera', '', 'CAM'], bird: ['U', "Bird's-eye", '', "BIRD'S-EYE"], view: ['V', 'View', 'Y', 'VIEW'], vocab: ['G', 'Vocab labels', 'Back', 'VOCAB'], leave: ['L', 'Leave truck', 'D-pad →', 'LEAVE'],
+  horn: ['H', 'Horn', 'A', 'HORN'], look: ['B', 'Look behind', 'X', 'LOOK'], side: ['← / →', 'Look left / right', 'Stick click', '◀ ▶'],
+  laser: ['T', 'Fork laser', '', 'LASER'], cam: ['Y', 'Fork camera', '', 'CAM'], bird: ['U  + / −', "Bird's-eye (big, zoom)", '', "BIRD'S-EYE"], view: ['V', 'View', 'Y', 'VIEW'], vocab: ['G', 'Vocab labels', 'Back', 'VOCAB'], leave: ['L', 'Leave truck', 'D-pad →', 'LEAVE'],
 };
 const KG_SETS = [
   ['belt', 'pb', 'fwd', 'rev', 'neu', 'gas', 'brake', 'steer', 'lift', 'tilt', 'look', 'leave'],
@@ -1550,14 +1578,14 @@ function updateLaser() {
 // ---------- fl3: BIRD'S-EYE inset (looking straight down, forks pointing up the picture) ----------
 const bcam = new THREE.OrthographicCamera(-5, 5, 5, -5, 0.1, 12);
 function birdCam() {
-  const show = SET.bird === 'on' && L.on && !L.done && !VOC.on && !T.tipped;
+  const show = SET.bird !== 'off' && L.on && !L.done && !VOC.on && !T.tipped;
   $('beLabel').hidden = !show; if (!show) return;
   const el = $('beLabel').getBoundingClientRect(), H = innerHeight;
-  const w = Math.round(el.width - 6), h = Math.round(el.height - 24), x = Math.round(el.left + 3), y = Math.round(H - el.bottom + 3);
+  const w = Math.round(el.width - 6), h = Math.round(el.height - 24 - 30), x = Math.round(el.left + 3), y = Math.round(H - el.bottom + 3);
   if (w < 20 || h < 20) return;
-  const [cx, cz] = toWorld(T, 0.2, 0), half = 4.6, asp = w / h;
+  const [cx, cz] = toWorld(T, 0.2, 0), half = BZ[SET.bz ?? 1], asp = w / h;
   bcam.left = -half * asp; bcam.right = half * asp; bcam.top = half; bcam.bottom = -half; bcam.updateProjectionMatrix();
-  bcam.position.set(cx, 7.4, cz); bcam.up.set(Math.cos(T.h), 0, Math.sin(T.h)); bcam.lookAt(cx, 0, cz);
+  bcam.position.set(cx, 9, cz); bcam.up.set(Math.cos(T.h), 0, Math.sin(T.h)); bcam.lookAt(cx, 0, cz);
   renderer.setScissorTest(true); renderer.setScissor(x, y, w, h); renderer.setViewport(x, y, w, h);
   renderer.render(scene, bcam);
   renderer.setScissorTest(false); renderer.setViewport(0, 0, innerWidth, innerHeight);
@@ -1608,6 +1636,8 @@ function forkCam() {
 // FORK.state() returns the truck, the lesson step and the mistakes. FORK.key('KeyK') presses a key action.
 const FORK = window.FORK = {
   manual: false,
+  levers: () => TR.levers.map(l => { const v = l.localToWorld(new THREE.Vector3(0, 0.2, 0)).project(camera); const x = (v.x + 1) / 2 * innerWidth, y = (1 - v.y) / 2 * innerHeight; const el = document.elementFromPoint(x, y); return [Math.round(x), Math.round(y), el && el.tagName, el && el.id]; }),
+  touch: () => ({ ...TOUCH }),
   lesson: (n) => { startAudio(); startLesson(n); return FORK.state(); },
   input: (o) => { OVR = o; },
   step: (n = 1, dt = 1 / 60) => { for (let i = 0; i < n; i++) step(dt); updateTruck(dt); return FORK.state(); },
