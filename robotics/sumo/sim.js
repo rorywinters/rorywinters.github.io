@@ -185,6 +185,13 @@ const isTank = () => SET.tx === 'tank';
 addEventListener('keydown', (e) => {
   if (e.target && /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
   startAudio(); const c = e.code;
+  // su3 (Rory): on a computer, Ctrl + / Ctrl − zoom the view (instead of the whole page); Ctrl 0 = back to normal
+  if (e.ctrlKey || e.metaKey) {
+    if (c === 'Equal' || c === 'NumpadAdd') { e.preventDefault(); setZoom(ZOOM / 1.2); return; }
+    if (c === 'Minus' || c === 'NumpadSubtract') { e.preventDefault(); setZoom(ZOOM * 1.2); return; }
+    if (c === 'Digit0' || c === 'Numpad0') { e.preventDefault(); setZoom(1); return; }
+    return;
+  }
   if (/^(Arrow|Space)/.test(c)) e.preventDefault();
   if (c === 'Enter' && !$('done').hidden) { (!$('doneNext').hidden ? $('doneNext') : $('doneAgain')).click(); return; }
   if (keys.has(c)) return; keys.add(c); keyAction(c);
@@ -317,11 +324,17 @@ function checkOut() {
     }
   }
 }
+// su3 (Rory, Dec 3 2026): a robot that falls off used to sink into the gym floor. Now it slides clear of the ring,
+// tips over the edge as it drops, and lands flat on the floor beside the ring.
 function fallStep(b, dt) {
   if (!b.out) return;
-  b.fall += dt; const r = Math.hypot(b.x, b.z) || 1;
-  b.x += b.vx * dt * 0.6 + (b.x / r) * dt * 1.2; b.z += b.vz * dt * 0.6 + (b.z / r) * dt * 1.2;
-  b.y = Math.max(0, H_RING - 4.9 * b.fall * b.fall); b.tilt = Math.min(1.3, b.fall * 3);
+  b.fall += dt; const r = Math.hypot(b.x, b.z) || 1, ux = b.x / r, uz = b.z / r;
+  if (r < R + 1.3) { const push = Math.max(1.5, (b.vx * ux + b.vz * uz)) * dt; b.x += ux * push; b.z += uz * push; }   // off the edge, clear of the ring's side
+  b.x += (b.vx - ux * (b.vx * ux + b.vz * uz)) * dt * 0.5; b.z += (b.vz - uz * (b.vx * ux + b.vz * uz)) * dt * 0.5;  // a little sideways slide
+  const drop = H_RING - 4.9 * b.fall * b.fall;
+  if (drop > 0) { b.y = drop; b.tilt = Math.min(0.7, b.fall * 3); }                              // tipping as it goes over
+  else { b.y = 0; b.tilt = Math.max(0, b.tilt - dt * 4); }                                     // landed: settles flat
+  b.y += Math.abs(Math.sin(b.tilt)) * 0.9;                                                      // tipped robots ride on their corner, not through the floor
 }
 function step(dt) {
   if (G.paused) return;
@@ -357,17 +370,30 @@ const camPos = new THREE.Vector3(), camLook = new THREE.Vector3();
 function setView(v) { viewMode = v; SET.view = v; saveSet(); camSnap = true; $('viewBtn').innerHTML = 'VIEW: ' + v.toUpperCase() + '<kbd>V</kbd>'; }
 function cycleView() { setView(viewMode === 'arena' ? 'chase' : viewMode === 'chase' ? 'top' : 'arena'); }
 $('viewBtn').onclick = () => cycleView();
+// su3: ZOOM (Rory: "is there a zoom function so I can be closer to the action?"). ＋ / − buttons, mouse wheel, two-finger pinch.
+// Zoomed in, the camera also follows the robots more closely.
+let ZOOM = clamp(+SET.zoom || 1, 0.35, 1.5);
+function setZoom(z) { ZOOM = clamp(z, 0.35, 1.5); SET.zoom = +ZOOM.toFixed(2); saveSet(); $('zoomTxt').textContent = Math.round(100 / ZOOM) + '%'; }
+$('zoomIn').onclick = () => setZoom(ZOOM / 1.2); $('zoomOut').onclick = () => setZoom(ZOOM * 1.2);
+addEventListener('wheel', (e) => { if (!e.ctrlKey && e.target !== renderer.domElement) return; e.preventDefault(); setZoom(ZOOM * (e.deltaY > 0 ? 1.1 : 1 / 1.1)); }, { passive: false });
+{ const pts = new Map(); let d0 = 0, z0 = 1;
+  const el = renderer.domElement; el.style.touchAction = 'none';
+  const dist = () => { const a = [...pts.values()]; return Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]); };
+  el.addEventListener('pointerdown', (e) => { pts.set(e.pointerId, [e.clientX, e.clientY]); if (pts.size === 2) { d0 = dist(); z0 = ZOOM; } });
+  el.addEventListener('pointermove', (e) => { if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, [e.clientX, e.clientY]); if (pts.size === 2 && d0 > 20) setZoom(z0 * d0 / dist()); });
+  const up = (e) => pts.delete(e.pointerId); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up); }
 function updateCamera(dt) {
   let p, l;
+  const follow = clamp((1.15 - ZOOM) / 0.8, 0.3, 1);                 // zoomed in = follow the robots more
+  const mx = (YOU.x + CPU.x) / 2 * follow, mz = (YOU.z + CPU.z) / 2 * follow;
   if (viewMode === 'chase' && !YOU.out) {
     const c = Math.cos(YOU.h), s = Math.sin(YOU.h);
-    p = new THREE.Vector3(YOU.x - c * 5.5, 4.2, YOU.z - s * 5.5); l = new THREE.Vector3(YOU.x + c * 3, H_RING, YOU.z + s * 3);
+    p = new THREE.Vector3(YOU.x - c * 5.5 * ZOOM, 0.8 + 3.4 * ZOOM, YOU.z - s * 5.5 * ZOOM); l = new THREE.Vector3(YOU.x + c * 3, H_RING, YOU.z + s * 3);
     camera.fov = 60;
-  } else if (viewMode === 'top') { p = new THREE.Vector3(0, 21, 0.01); l = new THREE.Vector3(0, 0, 0); camera.fov = 52; }
-  else {   // arena: from behind your start side, high, looking at the middle (follows the action a little)
-    // from the side, like watching a match from the stands: you on the left, the computer on the right, wedges seen side-on
-    const mx = (YOU.x + CPU.x) / 2 * 0.3, mz = (YOU.z + CPU.z) / 2 * 0.3;
-    p = new THREE.Vector3(mx * 0.5, 10, 15 + mz * 0.3); l = new THREE.Vector3(mx, 0, mz - 0.8); camera.fov = 50;
+  } else if (viewMode === 'top') { p = new THREE.Vector3(mx, 21 * ZOOM, mz + 0.01); l = new THREE.Vector3(mx, 0, mz); camera.fov = 52; }
+  else {   // arena: from the side, like watching from the stands: you on the left, the computer on the right, wedges seen side-on
+    l = new THREE.Vector3(mx, 0, mz - 0.8 * ZOOM);
+    p = l.clone().add(new THREE.Vector3(0, 10, 15.8).multiplyScalar(ZOOM)); camera.fov = 50;
   }
   camera.updateProjectionMatrix();
   const k = camSnap ? 1 : 1 - Math.exp(-4 * dt); camPos.lerp(p, k); camLook.lerp(l, k);
@@ -469,7 +495,7 @@ const SUMO = window.SUMO = {
     bot: { x: +CPU.x.toFixed(2), z: +CPU.z.toFixed(2), h: +(CPU.h / DEG).toFixed(0), out: CPU.out, lift: +CPU.lift.toFixed(2) }, best: SET.best }),
 };
 
-setTx(SET.tx); setView(viewMode); paintSet(); paintTouchSet(); placeBots(); hud();
+setTx(SET.tx); setView(viewMode); setZoom(ZOOM); paintSet(); paintTouchSet(); placeBots(); hud();
 const ql = +QS.get('level');
 if (ql >= 1 && ql <= 10) startMatch(ql); else openMenu();
 requestAnimationFrame(frame);
