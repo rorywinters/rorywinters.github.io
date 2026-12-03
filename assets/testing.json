@@ -1,5 +1,12 @@
 [
   {
+    "id": "golf-1-dec3",
+    "date": "Dec 3",
+    "title": "New: Golf simulator (draft)",
+    "url": "/golf/",
+    "note": "Build golf-20261203-1. Third-person golfer, 3-click swing meter (SWING button or Space), 8 clubs with yards and metres, wind, fairway/rough/sand/green lies, trees, water (1-stroke penalty, drop behind where it crossed) and out of bounds (stroke and distance), putting with a power slider and slope arrows, scorecard, first-time rules tips. Courses: 3-hole Aspen Creek practice course (prairie parkland, pond, creek, dogleg par 5), 'Inspired by Bel Acres' front nine (real par and yards, made-up layout), driving range, putting green. Phone: landscape, AIM buttons or drag to aim."
+  },
+  {
     "id": "boat-bt1-dec3",
     "date": "Dec 3",
     "title": "New: Boat Ready boat simulator (7 lessons, draft)",
