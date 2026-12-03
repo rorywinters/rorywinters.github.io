@@ -212,9 +212,10 @@
         if (/^### /.test(l)) { fcur = { title: l.slice(4), lines: [] }; folds.push(fcur); }
         else (fcur ? fcur.lines : lead).push(l);
       });
-      html += '<section class="intro">' + blocks(lead) + folds.map(function (fo) {
+      // The whole first page sits in one "Lesson details" bar, like the Lesson brief (Rory, Dec 3, 2026).
+      html += '<section class="intro"><details class="fold lessondetails"><summary>Lesson details</summary><div class="foldbody">' + blocks(lead) + folds.map(function (fo) {
         return '<details class="fold"><summary>' + inline(fo.title) + '</summary><div class="foldbody">' + blocks(fo.lines) + '</div></details>';
-      }).join('') + '</section>';
+      }).join('') + '</div></details></section>';
     } else if (intro.join('').trim()) html += '<section class="intro">' + blocks(intro) + '</section>';
     var colours = parts.map(function (p, n) { return 'var(--p' + (n % 7 + 1) + ')'; });
     var partNums = [];
