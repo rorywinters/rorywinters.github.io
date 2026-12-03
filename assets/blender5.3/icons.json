@@ -2590,5 +2590,85 @@
    24,
    52
   ]
+ },
+ {
+  "file": "icon-edit-undo.png",
+  "name": "Undo",
+  "what": "Takes back the last thing you did",
+  "where": "Edit menu, top",
+  "menu": "Edit → Undo (Shortcut: Ctrl+Z)",
+  "version": "Blender 5.3",
+  "from": "shots/edit-menu.png",
+  "shot": "shots/edit-menu.png",
+  "box": [
+   13,
+   35,
+   22,
+   20
+  ]
+ },
+ {
+  "file": "icon-edit-redo.png",
+  "name": "Redo",
+  "what": "Puts back what Undo took away",
+  "where": "Edit menu, second",
+  "menu": "Edit → Redo (Shortcut: Shift+Ctrl+Z)",
+  "version": "Blender 5.3",
+  "from": "shots/edit-menu.png",
+  "shot": "shots/edit-menu.png",
+  "box": [
+   13,
+   58,
+   22,
+   22
+  ]
+ },
+ {
+  "file": "icon-menu-search.png",
+  "name": "Menu Search",
+  "what": "Find any menu item by typing its name",
+  "where": "Edit menu",
+  "menu": "Edit → Menu Search (Shortcut: F3)",
+  "version": "Blender 5.3",
+  "from": "shots/edit-menu.png",
+  "shot": "shots/edit-menu.png",
+  "box": [
+   12,
+   198,
+   24,
+   24
+  ]
+ },
+ {
+  "file": "icon-lock-object-modes.png",
+  "name": "Lock Object Modes",
+  "what": "Stops clicks selecting other objects while in Edit Mode",
+  "where": "Edit menu",
+  "menu": "Edit → Lock Object Modes",
+  "version": "Blender 5.3",
+  "from": "shots/edit-menu.png",
+  "shot": "shots/edit-menu.png",
+  "box": [
+   14,
+   290,
+   20,
+   21
+  ]
+ },
+ {
+  "file": "icon-preferences.png",
+  "name": "Preferences",
+  "what": "Blender settings",
+  "where": "Edit menu, bottom",
+  "menu": "Edit → Preferences (Shortcut: Ctrl+,)",
+  "version": "Blender 5.3",
+  "from": "shots/edit-menu.png",
+  "shot": "shots/edit-menu.png",
+  "box": [
+   13,
+   321,
+   23,
+   24
+  ]
  }
 ]

@@ -96,7 +96,7 @@ Part 4 · Right Post and Crossbar
 4A · Right Post | Add → Mesh → Cube | Dim 0.5 · 0.5 · 3 · Loc 1 · 0 · 1.5
 4B · Crossbar | Add → Mesh → Cube | Dim 1.5 · 0.5 · 0.5 · Loc 0 · 0 · 1.5
 Part 5 · Name and save
-5A · Names | Double-click in Outliner | Left Post · Right Post · Crossbar
+5A · Names | Click in Outliner · Edit → Rename Active Item | Left Post · Right Post · Crossbar
 5B · Save | File → Save As | H three cubes
 Part 6 · Way 2: one cube
 6A · Edit | File → New → General · Mode → Edit Mode · Select → All
@@ -183,8 +183,10 @@ Use the Way 1 table above.
 
 The Outliner ![Outliner icon: a list with a tree of lines](../../assets/blender5.3/svg/icon-editor-outliner.svg) now lists Camera, Cube, Cube.001, Cube.002 and Light, each cube with the ![Mesh object icon: an orange triangle](../../assets/blender5.3/svg/icon-object-mesh.svg) mesh icon. Click a name and the matching part lights up orange in the viewport.
 
-1. Double-click **Cube** in the Outliner (Shortcut: F2 with the mouse over the Outliner), type `Left Post` and press **Enter**.
-2. Rename **Cube.001** to `Right Post` and **Cube.002** to `Crossbar`.
+1. Click **Cube** in the Outliner. Then choose **Edit → Rename Active Item** (Shortcut: F2). A box with the name appears. Type `Left Post` and press **Enter**.
+2. Do the same for **Cube.001** (`Right Post`) and **Cube.002** (`Crossbar`).
+
+You can also double-click a name in the Outliner to rename it.
 
 ### 5B · Save your file
 
@@ -247,6 +249,8 @@ You now have a 3 m post made of three stacked blocks: 1.25 m at the bottom, 0.5 
 2. Choose **Mesh → Symmetrize**. The right half of the H appears.
 3. Open the **Adjust Last Operation** panel: click its ▸ arrow at the bottom-left of the 3D Viewport, or choose **Edit → Adjust Last Operation** (Shortcut: F9). **Direction** should read **-X to +X**. If it doesn't, pick it from the list.
 
+![The Edit menu with Adjust Last Operation (F9) highlighted](../../assets/blender5.3/shots/edit-menu.png)
+
 ### 9B · Check and save
 
 1. With everything still selected, look at **Dimensions** in the Item tab. It should read **2.5**, **0.5**, **3**: the same size as your three-cube H, made from one object.
@@ -269,9 +273,9 @@ Optional. Open the Mode menu and choose **Edit Mode** ![Edit Mode icon: a cube w
 | No Sidebar | Mouse over the 3D Viewport, then **View → Sidebar** (Shortcut: N). |
 | A post sinks halfway into the grid | Set its **Location Z** to `1.5`. |
 | The crossbar doesn't reach the posts | Posts at **X** `-1` and `1`, crossbar **Dimensions X** `1.5`. |
-| I changed the wrong object | **Edit → Undo** (Shortcut: Ctrl+Z), click the right object, try again. |
+| I changed the wrong object | **Edit → Undo** ![Undo icon: a curved arrow pointing back](../../assets/blender5.3/svg/icon-edit-undo.svg) (Shortcut: Ctrl+Z), click the right object, try again. |
 | No Dimensions in the Item tab in Edit Mode | Check you are in Blender 5.3 (**Blender menu → Splash Screen**, the Blender logo at the far left of the top bar). |
-| The extrude went sideways or the wrong way | **Edit → Undo** (Shortcut: Ctrl+Z), click the face again, then extrude. |
+| The extrude went sideways or the wrong way | **Edit → Undo** ![Undo icon: a curved arrow pointing back](../../assets/blender5.3/svg/icon-edit-undo.svg) (Shortcut: Ctrl+Z), click the face again, then extrude. |
 | Two faces got selected | Click once on empty space to clear, then click just the one face. |
 | Symmetrize made the H lopsided or did nothing | Check **Direction** is **-X to +X** and the crossbar ended at X 0 (Part 8 distance `0.75`). |
 | The H floats or sinks | In Part 6C the Median **Z** must be `0.25`. |
