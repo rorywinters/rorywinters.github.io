@@ -1,0 +1,1388 @@
+[
+ {
+  "file": "icon-editor-3d-viewport.png",
+  "name": "3D Viewport editor",
+  "what": "Switches what this area shows (the editor type)",
+  "where": "Top left corner of the 3D Viewport",
+  "menu": "Click the icon, pick an editor",
+  "version": "Blender 5.3",
+  "from": "shots/3dviewport-sidebar-tabs.png"
+ },
+ {
+  "file": "icon-object-mode.png",
+  "name": "Object Mode",
+  "what": "Shows the current mode; click to change it",
+  "where": "3D Viewport header, top left",
+  "menu": "Mode drop-down (Shortcut: Ctrl Tab)",
+  "version": "Blender 5.3",
+  "from": "shots/3dviewport-sidebar-tabs.png"
+ },
+ {
+  "file": "icon-orientation-global.png",
+  "name": "Transform Orientation",
+  "what": "Which way the move, rotate and scale arrows point",
+  "where": "3D Viewport header, middle",
+  "menu": "Global drop-down",
+  "version": "Blender 5.3",
+  "from": "shots/3dviewport-sidebar-tabs.png"
+ },
+ {
+  "file": "icon-pivot-point.png",
+  "name": "Pivot Point",
+  "what": "The point things rotate and scale around",
+  "where": "3D Viewport header, middle",
+  "menu": "Pivot drop-down (Shortcut: .)",
+  "version": "Blender 5.3",
+  "from": "shots/3dviewport-sidebar-tabs.png"
+ },
+ {
+  "file": "icon-snap-magnet.png",
+  "name": "Snap",
+  "what": "Turns snapping on or off",
+  "where": "3D Viewport header, middle",
+  "menu": "Magnet button (Shortcut: Shift Tab)",
+  "version": "Blender 5.3",
+  "from": "shots/3dviewport-sidebar-tabs.png"
+ },
+ {
+  "file": "icon-snap-increment.png",
+  "name": "Snap Target drop-down",
+  "what": "Chooses what things snap to",
+  "where": "Just right of the magnet",
+  "menu": "Click the chevron beside it",
+  "version": "Blender 5.3",
+  "from": "shots/3dviewport-sidebar-tabs.png"
+ },
+ {
+  "file": "icon-proportional-editing.png",
+  "name": "Proportional Editing",
+  "what": "Moves nearby points along with the selected ones",
+  "where": "3D Viewport header, right of snapping",
+  "menu": "Circle-dot button (Shortcut: O)",
+  "version": "Blender 5.3",
+  "from": "shots/3dviewport-sidebar-tabs.png"
+ },
+ {
+  "file": "icon-viewport-visibility.png",
+  "name": "Selectability and Visibility",
+  "what": "Which kinds of objects can be seen or picked",
+  "where": "3D Viewport header, right side",
+  "menu": "Eye-arrow drop-down",
+  "version": "Blender 5.3",
+  "from": "shots/3dviewport-sidebar-tabs.png"
+ },
+ {
+  "file": "icon-gizmos.png",
+  "name": "Show Gizmos",
+  "what": "Shows the navigation and tool gizmos",
+  "where": "3D Viewport header, right side",
+  "menu": "Gizmo button",
+  "version": "Blender 5.3",
+  "from": "shots/3dviewport-sidebar-tabs.png"
+ },
+ {
+  "file": "icon-overlays.png",
+  "name": "Show Overlays",
+  "what": "Shows the grid, outlines and other helpers",
+  "where": "3D Viewport header, right side",
+  "menu": "Overlays button (Shortcut: Shift Alt Z)",
+  "version": "Blender 5.3",
+  "from": "shots/3dviewport-sidebar-tabs.png"
+ },
+ {
+  "file": "icon-xray.png",
+  "name": "Toggle X-Ray",
+  "what": "Lets you see and select through objects",
+  "where": "3D Viewport header, left of the shading buttons",
+  "menu": "X-ray button (Shortcut: Alt Z)",
+  "version": "Blender 5.3",
+  "from": "shots/3dviewport-sidebar-tabs.png"
+ },
+ {
+  "file": "icon-shading-wireframe.png",
+  "name": "Wireframe shading",
+  "what": "Shows only edges",
+  "where": "3D Viewport header, far right",
+  "menu": "View shading buttons (Shortcut: Z)",
+  "version": "Blender 5.3",
+  "from": "shots/3dviewport-sidebar-tabs.png"
+ },
+ {
+  "file": "icon-shading-solid.png",
+  "name": "Solid shading",
+  "what": "Plain grey model view",
+  "where": "3D Viewport header, far right",
+  "menu": "View shading buttons (Shortcut: Z)",
+  "version": "Blender 5.3",
+  "from": "shots/3dviewport-sidebar-tabs.png"
+ },
+ {
+  "file": "icon-shading-material-preview.png",
+  "name": "Material Preview shading",
+  "what": "Shows materials and textures",
+  "where": "3D Viewport header, far right",
+  "menu": "View shading buttons (Shortcut: Z)",
+  "version": "Blender 5.3",
+  "from": "shots/3dviewport-sidebar-tabs.png"
+ },
+ {
+  "file": "icon-shading-rendered.png",
+  "name": "Rendered shading",
+  "what": "Shows the scene as the render engine sees it",
+  "where": "3D Viewport header, far right",
+  "menu": "View shading buttons (Shortcut: Z)",
+  "version": "Blender 5.3",
+  "from": "shots/3dviewport-sidebar-tabs.png"
+ },
+ {
+  "file": "icon-nav-zoom.png",
+  "name": "Zoom",
+  "what": "Drag to zoom the view",
+  "where": "Right side of the 3D Viewport, under the axis gizmo",
+  "menu": "Drag the magnifier (Shortcut: scroll wheel)",
+  "version": "Blender 5.3",
+  "from": "shots/3dviewport-sidebar-tabs.png"
+ },
+ {
+  "file": "icon-nav-pan.png",
+  "name": "Pan",
+  "what": "Drag to slide the view",
+  "where": "Right side of the 3D Viewport",
+  "menu": "Drag the hand (Shortcut: Shift + middle mouse)",
+  "version": "Blender 5.3",
+  "from": "shots/3dviewport-sidebar-tabs.png"
+ },
+ {
+  "file": "icon-nav-camera-view.png",
+  "name": "Camera view",
+  "what": "Looks through the active camera",
+  "where": "Right side of the 3D Viewport",
+  "menu": "View → Cameras → Active Camera (Shortcut: Numpad 0)",
+  "version": "Blender 5.3",
+  "from": "shots/3dviewport-sidebar-tabs.png"
+ },
+ {
+  "file": "icon-nav-perspective-ortho.png",
+  "name": "Perspective / Orthographic",
+  "what": "Switches between perspective and flat views",
+  "where": "Right side of the 3D Viewport",
+  "menu": "View → Perspective/Orthographic (Shortcut: Numpad 5)",
+  "version": "Blender 5.3",
+  "from": "shots/3dviewport-sidebar-tabs.png"
+ },
+ {
+  "file": "icon-tool-select-box.png",
+  "name": "Select Box tool",
+  "what": "Drag a box to select",
+  "where": "3D Viewport toolbar, top",
+  "menu": "Toolbar (Shortcut: W cycles select tools)",
+  "version": "Blender 5.3",
+  "from": "shots/3dviewport-sidebar-tabs.png"
+ },
+ {
+  "file": "icon-select-mode-new.png",
+  "name": "Select mode: New",
+  "what": "A new selection replaces the old one",
+  "where": "Tool settings bar, top left",
+  "menu": "Click the first mode button",
+  "version": "Blender 5.3",
+  "from": "shots/3dviewport-sidebar-tabs.png"
+ },
+ {
+  "file": "icon-select-mode-extend.png",
+  "name": "Select mode: Extend",
+  "what": "Adds to what is already selected",
+  "where": "Tool settings bar, top left",
+  "menu": "Second mode button",
+  "version": "Blender 5.3",
+  "from": "shots/3dviewport-sidebar-tabs.png"
+ },
+ {
+  "file": "icon-select-mode-subtract.png",
+  "name": "Select mode: Subtract",
+  "what": "Removes from the selection",
+  "where": "Tool settings bar, top left",
+  "menu": "Third mode button",
+  "version": "Blender 5.3",
+  "from": "shots/3dviewport-sidebar-tabs.png"
+ },
+ {
+  "file": "icon-select-mode-invert.png",
+  "name": "Select mode: Invert",
+  "what": "Flips what is selected inside the box",
+  "where": "Tool settings bar, top left",
+  "menu": "Fourth mode button",
+  "version": "Blender 5.3",
+  "from": "shots/3dviewport-sidebar-tabs.png"
+ },
+ {
+  "file": "icon-select-mode-intersect.png",
+  "name": "Select mode: Intersect",
+  "what": "Keeps only what is in both",
+  "where": "Tool settings bar, top left",
+  "menu": "Fifth mode button",
+  "version": "Blender 5.3",
+  "from": "shots/3dviewport-sidebar-tabs.png"
+ },
+ {
+  "file": "icon-editor-outliner.png",
+  "name": "Outliner editor",
+  "what": "Lists everything in the scene",
+  "where": "Top right of the window",
+  "menu": "Editor type drop-down",
+  "version": "Blender 5.3",
+  "from": "shots/3dviewport-sidebar-tabs.png"
+ },
+ {
+  "file": "icon-outliner-display-mode.png",
+  "name": "Display Mode",
+  "what": "Changes what the Outliner lists",
+  "where": "Outliner header",
+  "menu": "Display mode drop-down",
+  "version": "Blender 5.3",
+  "from": "shots/3dviewport-sidebar-tabs.png"
+ },
+ {
+  "file": "icon-outliner-filter-chevron.png",
+  "name": "Outliner filter (chevron)",
+  "what": "Opens sorting, restriction toggles and filters. In 5.3 it is a chevron, not a funnel",
+  "where": "Outliner header, right of the search box",
+  "menu": "Click the chevron ⌄",
+  "version": "Blender 5.3",
+  "from": "shots/3dviewport-sidebar-tabs.png"
+ },
+ {
+  "file": "icon-new-collection.png",
+  "name": "New Collection",
+  "what": "Adds a new collection",
+  "where": "Outliner header, far right",
+  "menu": "Right-click in Outliner → New Collection",
+  "version": "Blender 5.3",
+  "from": "shots/3dviewport-sidebar-tabs.png"
+ },
+ {
+  "file": "icon-scene-collection.png",
+  "name": "Scene Collection",
+  "what": "The top collection that holds everything",
+  "where": "Outliner, first row",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/3dviewport-sidebar-tabs.png"
+ },
+ {
+  "file": "icon-collection.png",
+  "name": "Collection",
+  "what": "A folder for objects",
+  "where": "Outliner rows",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/3dviewport-sidebar-tabs.png"
+ },
+ {
+  "file": "icon-object-camera.png",
+  "name": "Camera object",
+  "what": "A camera in the scene",
+  "where": "Outliner rows",
+  "menu": "Add → Camera",
+  "version": "Blender 5.3",
+  "from": "shots/3dviewport-sidebar-tabs.png"
+ },
+ {
+  "file": "icon-object-mesh.png",
+  "name": "Mesh object",
+  "what": "A mesh object such as the Cube",
+  "where": "Outliner rows",
+  "menu": "Add → Mesh",
+  "version": "Blender 5.3",
+  "from": "shots/3dviewport-sidebar-tabs.png"
+ },
+ {
+  "file": "icon-object-light.png",
+  "name": "Light object",
+  "what": "A light in the scene",
+  "where": "Outliner rows",
+  "menu": "Add → Light",
+  "version": "Blender 5.3",
+  "from": "shots/3dviewport-sidebar-tabs.png"
+ },
+ {
+  "file": "icon-data-camera.png",
+  "name": "Camera data",
+  "what": "The camera's settings (lens, clipping)",
+  "where": "Outliner, green icon beside the camera",
+  "menu": "Properties → Object Data tab",
+  "version": "Blender 5.3",
+  "from": "shots/3dviewport-sidebar-tabs.png"
+ },
+ {
+  "file": "icon-data-mesh.png",
+  "name": "Mesh data",
+  "what": "The mesh's points, edges and faces",
+  "where": "Outliner, green icon beside the Cube",
+  "menu": "Properties → Data tab",
+  "version": "Blender 5.3",
+  "from": "shots/3dviewport-sidebar-tabs.png"
+ },
+ {
+  "file": "icon-data-light.png",
+  "name": "Light data",
+  "what": "The light's settings (power, colour)",
+  "where": "Outliner, green icon beside the light",
+  "menu": "Properties → Data tab",
+  "version": "Blender 5.3",
+  "from": "shots/3dviewport-sidebar-tabs.png"
+ },
+ {
+  "file": "icon-exclude-checkbox.png",
+  "name": "Exclude from View Layer",
+  "what": "Untick to leave a collection out of the scene",
+  "where": "Outliner, left of the eye",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/3dviewport-sidebar-tabs.png"
+ },
+ {
+  "file": "icon-hide-in-viewport.png",
+  "name": "Hide in Viewport (eye)",
+  "what": "Hides or shows the object in the viewport",
+  "where": "Outliner, right side of each row",
+  "menu": "Object → Show/Hide (Shortcut: H)",
+  "version": "Blender 5.3",
+  "from": "shots/3dviewport-sidebar-tabs.png"
+ },
+ {
+  "file": "icon-disable-in-renders.png",
+  "name": "Disable in Renders (camera)",
+  "what": "Leaves the object out of renders",
+  "where": "Outliner, far right of each row",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/3dviewport-sidebar-tabs.png"
+ },
+ {
+  "file": "icon-restrict-selectable.png",
+  "name": "Disable Selection (arrow)",
+  "what": "Shows a column to stop objects being clicked",
+  "where": "Outliner chevron popover → Restriction Toggles",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/outliner-chevron-popover-sort.png"
+ },
+ {
+  "file": "icon-restrict-disable-viewport.png",
+  "name": "Disable in Viewports (monitor)",
+  "what": "Shows a column to switch objects off in all viewports",
+  "where": "Outliner chevron popover → Restriction Toggles",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/outliner-chevron-popover-sort.png"
+ },
+ {
+  "file": "icon-restrict-holdout.png",
+  "name": "Holdout",
+  "what": "Shows the holdout column (cuts a hole in renders)",
+  "where": "Outliner chevron popover → Restriction Toggles",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/outliner-chevron-popover-sort.png"
+ },
+ {
+  "file": "icon-restrict-indirect-only.png",
+  "name": "Indirect Only",
+  "what": "Shows the indirect-only column",
+  "where": "Outliner chevron popover → Restriction Toggles",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/outliner-chevron-popover-sort.png"
+ },
+ {
+  "file": "icon-filter-all-view-layers.png",
+  "name": "All View Layers",
+  "what": "Lists every view layer",
+  "where": "Outliner chevron popover → Filter",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/outliner-chevron-popover-sort.png"
+ },
+ {
+  "file": "icon-filter-empties.png",
+  "name": "Empty",
+  "what": "An empty object (no mesh)",
+  "where": "Outliner chevron popover → Filter",
+  "menu": "Add → Empty",
+  "version": "Blender 5.3",
+  "from": "shots/outliner-chevron-popover-sort.png"
+ },
+ {
+  "file": "icon-mode-edit.png",
+  "name": "Edit Mode",
+  "what": "Edit points, edges and faces",
+  "where": "Mode drop-down, top left of the 3D Viewport",
+  "menu": "Mode drop-down → Edit Mode (Shortcut: Tab)",
+  "version": "Blender 5.3",
+  "from": "shots/mode-dropdown.png"
+ },
+ {
+  "file": "icon-mode-sculpt.png",
+  "name": "Sculpt Mode",
+  "what": "Shape the mesh like clay",
+  "where": "Mode drop-down",
+  "menu": "Mode drop-down → Sculpt Mode",
+  "version": "Blender 5.3",
+  "from": "shots/mode-dropdown.png"
+ },
+ {
+  "file": "icon-mode-vertex-paint.png",
+  "name": "Vertex Paint",
+  "what": "Paint colour onto points",
+  "where": "Mode drop-down",
+  "menu": "Mode drop-down → Vertex Paint",
+  "version": "Blender 5.3",
+  "from": "shots/mode-dropdown.png"
+ },
+ {
+  "file": "icon-mode-weight-paint.png",
+  "name": "Weight Paint",
+  "what": "Paint bone weights",
+  "where": "Mode drop-down",
+  "menu": "Mode drop-down → Weight Paint",
+  "version": "Blender 5.3",
+  "from": "shots/mode-dropdown.png"
+ },
+ {
+  "file": "icon-mode-texture-paint.png",
+  "name": "Texture Paint",
+  "what": "Paint on an image texture",
+  "where": "Mode drop-down",
+  "menu": "Mode drop-down → Texture Paint",
+  "version": "Blender 5.3",
+  "from": "shots/mode-dropdown.png"
+ },
+ {
+  "file": "icon-add-mesh.png",
+  "name": "Mesh",
+  "what": "Add a mesh shape",
+  "where": "3D Viewport header → Add",
+  "menu": "Add → Mesh (Shortcut: Shift A)",
+  "version": "Blender 5.3",
+  "from": "shots/add-mesh-quad-sphere.png"
+ },
+ {
+  "file": "icon-add-curve.png",
+  "name": "Curve",
+  "what": "Add a curve",
+  "where": "3D Viewport header → Add",
+  "menu": "Add → Curve",
+  "version": "Blender 5.3",
+  "from": "shots/add-mesh-quad-sphere.png"
+ },
+ {
+  "file": "icon-add-surface.png",
+  "name": "Surface",
+  "what": "Add a NURBS surface",
+  "where": "3D Viewport header → Add",
+  "menu": "Add → Surface",
+  "version": "Blender 5.3",
+  "from": "shots/add-mesh-quad-sphere.png"
+ },
+ {
+  "file": "icon-add-metaball.png",
+  "name": "Metaball",
+  "what": "Add a blobby metaball",
+  "where": "3D Viewport header → Add",
+  "menu": "Add → Metaball",
+  "version": "Blender 5.3",
+  "from": "shots/add-mesh-quad-sphere.png"
+ },
+ {
+  "file": "icon-add-text.png",
+  "name": "Text",
+  "what": "Add 3D text",
+  "where": "3D Viewport header → Add",
+  "menu": "Add → Text",
+  "version": "Blender 5.3",
+  "from": "shots/add-mesh-quad-sphere.png"
+ },
+ {
+  "file": "icon-add-point-cloud.png",
+  "name": "Point Cloud",
+  "what": "Add a point cloud",
+  "where": "3D Viewport header → Add",
+  "menu": "Add → Point Cloud",
+  "version": "Blender 5.3",
+  "from": "shots/add-mesh-quad-sphere.png"
+ },
+ {
+  "file": "icon-add-volume.png",
+  "name": "Volume",
+  "what": "Add a volume (smoke or fog)",
+  "where": "3D Viewport header → Add",
+  "menu": "Add → Volume",
+  "version": "Blender 5.3",
+  "from": "shots/add-mesh-quad-sphere.png"
+ },
+ {
+  "file": "icon-add-grease-pencil.png",
+  "name": "Grease Pencil",
+  "what": "Add a 2D drawing object",
+  "where": "3D Viewport header → Add",
+  "menu": "Add → Grease Pencil",
+  "version": "Blender 5.3",
+  "from": "shots/add-mesh-quad-sphere.png"
+ },
+ {
+  "file": "icon-add-armature.png",
+  "name": "Armature",
+  "what": "Add bones for rigging",
+  "where": "3D Viewport header → Add",
+  "menu": "Add → Armature",
+  "version": "Blender 5.3",
+  "from": "shots/add-mesh-quad-sphere.png"
+ },
+ {
+  "file": "icon-add-lattice.png",
+  "name": "Lattice",
+  "what": "Add a cage that bends objects",
+  "where": "3D Viewport header → Add",
+  "menu": "Add → Lattice",
+  "version": "Blender 5.3",
+  "from": "shots/add-mesh-quad-sphere.png"
+ },
+ {
+  "file": "icon-add-image.png",
+  "name": "Image",
+  "what": "Add a picture to the scene",
+  "where": "3D Viewport header → Add",
+  "menu": "Add → Image",
+  "version": "Blender 5.3",
+  "from": "shots/add-mesh-quad-sphere.png"
+ },
+ {
+  "file": "icon-add-light-probe.png",
+  "name": "Light Probe",
+  "what": "Add a probe that captures light for EEVEE",
+  "where": "3D Viewport header → Add",
+  "menu": "Add → Light Probe",
+  "version": "Blender 5.3",
+  "from": "shots/add-mesh-quad-sphere.png"
+ },
+ {
+  "file": "icon-add-speaker.png",
+  "name": "Speaker",
+  "what": "Add a sound source",
+  "where": "3D Viewport header → Add",
+  "menu": "Add → Speaker",
+  "version": "Blender 5.3",
+  "from": "shots/add-mesh-quad-sphere.png"
+ },
+ {
+  "file": "icon-add-force-field.png",
+  "name": "Force Field",
+  "what": "Add wind, a vortex or other forces",
+  "where": "3D Viewport header → Add",
+  "menu": "Add → Force Field",
+  "version": "Blender 5.3",
+  "from": "shots/add-mesh-quad-sphere.png"
+ },
+ {
+  "file": "icon-add-collection-instance.png",
+  "name": "Collection Instance",
+  "what": "Add a copy of a whole collection",
+  "where": "3D Viewport header → Add",
+  "menu": "Add → Collection Instance",
+  "version": "Blender 5.3",
+  "from": "shots/add-mesh-quad-sphere.png"
+ },
+ {
+  "file": "icon-mesh-plane.png",
+  "name": "Plane",
+  "what": "A flat square",
+  "where": "Add → Mesh",
+  "menu": "Add → Mesh → Plane",
+  "version": "Blender 5.3",
+  "from": "shots/add-mesh-quad-sphere.png"
+ },
+ {
+  "file": "icon-mesh-cube.png",
+  "name": "Cube",
+  "what": "A cube",
+  "where": "Add → Mesh",
+  "menu": "Add → Mesh → Cube",
+  "version": "Blender 5.3",
+  "from": "shots/add-mesh-quad-sphere.png"
+ },
+ {
+  "file": "icon-mesh-circle.png",
+  "name": "Circle",
+  "what": "A ring of points",
+  "where": "Add → Mesh",
+  "menu": "Add → Mesh → Circle",
+  "version": "Blender 5.3",
+  "from": "shots/add-mesh-quad-sphere.png"
+ },
+ {
+  "file": "icon-mesh-quad-sphere.png",
+  "name": "Quad Sphere",
+  "what": "New in 5.3: a sphere made of even square faces",
+  "where": "Add → Mesh",
+  "menu": "Add → Mesh → Quad Sphere",
+  "version": "Blender 5.3",
+  "from": "shots/add-mesh-quad-sphere.png"
+ },
+ {
+  "file": "icon-mesh-uv-sphere.png",
+  "name": "UV Sphere",
+  "what": "A globe-style sphere",
+  "where": "Add → Mesh",
+  "menu": "Add → Mesh → UV Sphere",
+  "version": "Blender 5.3",
+  "from": "shots/add-mesh-quad-sphere.png"
+ },
+ {
+  "file": "icon-mesh-ico-sphere.png",
+  "name": "Ico Sphere",
+  "what": "A sphere of triangles",
+  "where": "Add → Mesh",
+  "menu": "Add → Mesh → Ico Sphere",
+  "version": "Blender 5.3",
+  "from": "shots/add-mesh-quad-sphere.png"
+ },
+ {
+  "file": "icon-mesh-cylinder.png",
+  "name": "Cylinder",
+  "what": "A cylinder",
+  "where": "Add → Mesh",
+  "menu": "Add → Mesh → Cylinder",
+  "version": "Blender 5.3",
+  "from": "shots/add-mesh-quad-sphere.png"
+ },
+ {
+  "file": "icon-mesh-cone.png",
+  "name": "Cone",
+  "what": "A cone",
+  "where": "Add → Mesh",
+  "menu": "Add → Mesh → Cone",
+  "version": "Blender 5.3",
+  "from": "shots/add-mesh-quad-sphere.png"
+ },
+ {
+  "file": "icon-mesh-torus.png",
+  "name": "Torus",
+  "what": "A doughnut shape",
+  "where": "Add → Mesh",
+  "menu": "Add → Mesh → Torus",
+  "version": "Blender 5.3",
+  "from": "shots/add-mesh-quad-sphere.png"
+ },
+ {
+  "file": "icon-mesh-grid.png",
+  "name": "Grid",
+  "what": "A flat grid of squares",
+  "where": "Add → Mesh",
+  "menu": "Add → Mesh → Grid",
+  "version": "Blender 5.3",
+  "from": "shots/add-mesh-quad-sphere.png"
+ },
+ {
+  "file": "icon-mesh-monkey.png",
+  "name": "Monkey",
+  "what": "Suzanne the monkey head",
+  "where": "Add → Mesh",
+  "menu": "Add → Mesh → Monkey",
+  "version": "Blender 5.3",
+  "from": "shots/add-mesh-quad-sphere.png"
+ },
+ {
+  "file": "icon-tab-tool.png",
+  "name": "Tool tab",
+  "what": "Settings for the active tool",
+  "where": "Properties editor, icon column on the left",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/properties-visible-tabs.png"
+ },
+ {
+  "file": "icon-tab-render.png",
+  "name": "Render tab",
+  "what": "Render engine and quality",
+  "where": "Properties editor, icon column",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/properties-visible-tabs.png"
+ },
+ {
+  "file": "icon-tab-output.png",
+  "name": "Output tab",
+  "what": "Size, frame range and file type",
+  "where": "Properties editor, icon column",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/properties-visible-tabs.png"
+ },
+ {
+  "file": "icon-tab-scene.png",
+  "name": "Scene tab",
+  "what": "Scene camera, units and gravity",
+  "where": "Properties editor, icon column",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/properties-visible-tabs.png"
+ },
+ {
+  "file": "icon-tab-view-layer.png",
+  "name": "View Layer tab",
+  "what": "Passes and layer settings",
+  "where": "Properties editor, icon column",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/properties-visible-tabs.png"
+ },
+ {
+  "file": "icon-tab-compositor-effects.png",
+  "name": "Compositor & Effects tab",
+  "what": "New in 5.3: Add Scene Effect (Bloom, Vignette and more)",
+  "where": "Properties editor, icon column, after View Layer",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/properties-visible-tabs.png"
+ },
+ {
+  "file": "icon-tab-world.png",
+  "name": "World tab",
+  "what": "Background colour and sky",
+  "where": "Properties editor, icon column",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/properties-visible-tabs.png"
+ },
+ {
+  "file": "icon-tab-collection.png",
+  "name": "Collection tab",
+  "what": "Settings for the active collection",
+  "where": "Properties editor, icon column",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/properties-visible-tabs.png"
+ },
+ {
+  "file": "icon-tab-object.png",
+  "name": "Object tab",
+  "what": "Location, rotation, scale and visibility",
+  "where": "Properties editor, icon column",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/properties-visible-tabs.png"
+ },
+ {
+  "file": "icon-tab-modifiers.png",
+  "name": "Modifiers tab",
+  "what": "Add and order modifiers",
+  "where": "Properties editor, icon column",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/properties-visible-tabs.png"
+ },
+ {
+  "file": "icon-tab-effects.png",
+  "name": "Effects tab",
+  "what": "Visual effects for Grease Pencil objects",
+  "where": "Properties editor, icon column",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/properties-visible-tabs.png"
+ },
+ {
+  "file": "icon-tab-particles.png",
+  "name": "Particles tab",
+  "what": "Particle systems (hair, sparks)",
+  "where": "Properties editor, icon column",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/properties-visible-tabs.png"
+ },
+ {
+  "file": "icon-tab-physics.png",
+  "name": "Physics tab",
+  "what": "Cloth, rigid body, fluid and more",
+  "where": "Properties editor, icon column",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/properties-visible-tabs.png"
+ },
+ {
+  "file": "icon-tab-constraints.png",
+  "name": "Object Constraints tab",
+  "what": "Constraints such as Track To",
+  "where": "Properties editor, icon column",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/properties-visible-tabs.png"
+ },
+ {
+  "file": "icon-tab-data.png",
+  "name": "Data tab",
+  "what": "The object's own data (mesh, camera, light)",
+  "where": "Properties editor, icon column",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/properties-visible-tabs.png"
+ },
+ {
+  "file": "icon-tab-bone.png",
+  "name": "Bone tab",
+  "what": "Settings for the active bone",
+  "where": "Properties editor, icon column",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/properties-visible-tabs.png"
+ },
+ {
+  "file": "icon-tab-bone-constraints.png",
+  "name": "Bone Constraints tab",
+  "what": "Constraints on bones",
+  "where": "Properties editor, icon column",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/properties-visible-tabs.png"
+ },
+ {
+  "file": "icon-tab-material.png",
+  "name": "Material tab",
+  "what": "Materials and colours",
+  "where": "Properties editor, icon column",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/properties-visible-tabs.png"
+ },
+ {
+  "file": "icon-tab-texture.png",
+  "name": "Texture tab",
+  "what": "Textures for brushes and modifiers",
+  "where": "Properties editor, icon column",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/properties-visible-tabs.png"
+ },
+ {
+  "file": "icon-tab-strip.png",
+  "name": "Strip tab",
+  "what": "Settings for a Video Sequencer strip",
+  "where": "Properties editor, icon column (Video Editing)",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/properties-visible-tabs.png"
+ },
+ {
+  "file": "icon-tab-strip-modifiers.png",
+  "name": "Strip Modifiers tab",
+  "what": "Colour fixes on a strip",
+  "where": "Properties editor, icon column (Video Editing)",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/properties-visible-tabs.png"
+ },
+ {
+  "file": "icon-snap-to-increment.png",
+  "name": "Snap to Increment",
+  "what": "Moves in fixed steps",
+  "where": "Magnet chevron → Snap Target",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/snap-target-origin.png"
+ },
+ {
+  "file": "icon-snap-to-grid.png",
+  "name": "Snap to Grid",
+  "what": "Snaps to the grid lines",
+  "where": "Magnet chevron → Snap Target",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/snap-target-origin.png"
+ },
+ {
+  "file": "icon-snap-to-origin.png",
+  "name": "Snap to Origin",
+  "what": "New in 5.3: snaps to another object's origin",
+  "where": "Magnet chevron → Snap Target",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/snap-target-origin.png"
+ },
+ {
+  "file": "icon-snap-to-vertex.png",
+  "name": "Snap to Vertex",
+  "what": "Snaps to points",
+  "where": "Magnet chevron → Snap Target",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/snap-target-origin.png"
+ },
+ {
+  "file": "icon-snap-to-edge.png",
+  "name": "Snap to Edge",
+  "what": "Snaps to edges",
+  "where": "Magnet chevron → Snap Target",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/snap-target-origin.png"
+ },
+ {
+  "file": "icon-snap-to-face.png",
+  "name": "Snap to Face",
+  "what": "Snaps onto faces",
+  "where": "Magnet chevron → Snap Target",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/snap-target-origin.png"
+ },
+ {
+  "file": "icon-snap-to-volume.png",
+  "name": "Snap to Volume",
+  "what": "Snaps inside an object",
+  "where": "Magnet chevron → Snap Target",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/snap-target-origin.png"
+ },
+ {
+  "file": "icon-snap-to-edge-center.png",
+  "name": "Snap to Edge Center",
+  "what": "Snaps to the middle of edges",
+  "where": "Magnet chevron → Snap Target",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/snap-target-origin.png"
+ },
+ {
+  "file": "icon-snap-to-edge-perpendicular.png",
+  "name": "Snap to Edge Perpendicular",
+  "what": "Snaps square to an edge",
+  "where": "Magnet chevron → Snap Target",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/snap-target-origin.png"
+ },
+ {
+  "file": "icon-snap-to-face-center.png",
+  "name": "Snap to Face Center",
+  "what": "Snaps to the middle of faces",
+  "where": "Magnet chevron → Snap Target",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/snap-target-origin.png"
+ },
+ {
+  "file": "icon-snap-face-project.png",
+  "name": "Face Project",
+  "what": "Projects points onto faces",
+  "where": "Magnet chevron → Snap Target for Individual Elements",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/snap-target-origin.png"
+ },
+ {
+  "file": "icon-snap-face-nearest.png",
+  "name": "Face Nearest",
+  "what": "Moves points to the nearest face",
+  "where": "Magnet chevron → Snap Target for Individual Elements",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/snap-target-origin.png"
+ },
+ {
+  "file": "icon-snap-include-active.png",
+  "name": "Include Active",
+  "what": "Snap to the active object",
+  "where": "Magnet chevron → Target Selection",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/snap-target-origin.png"
+ },
+ {
+  "file": "icon-snap-include-edited.png",
+  "name": "Include Edited",
+  "what": "Snap to objects in Edit Mode",
+  "where": "Magnet chevron → Target Selection",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/snap-target-origin.png"
+ },
+ {
+  "file": "icon-snap-include-non-edited.png",
+  "name": "Include Non-Edited",
+  "what": "Snap to other objects",
+  "where": "Magnet chevron → Target Selection",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/snap-target-origin.png"
+ },
+ {
+  "file": "icon-snap-exclude-non-selectable.png",
+  "name": "Exclude Non-Selectable",
+  "what": "Skip objects that can't be selected",
+  "where": "Magnet chevron → Target Selection",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/snap-target-origin.png"
+ },
+ {
+  "file": "icon-editor-sequencer.png",
+  "name": "Sequencer",
+  "what": "The Video Sequencer view type",
+  "where": "Video Editing workspace, lower area header",
+  "menu": "View type drop-down",
+  "version": "Blender 5.3",
+  "from": "shots/vse-blade-tool-workspace.png"
+ },
+ {
+  "file": "icon-vse-tool-select-box.png",
+  "name": "Select Box (sequencer)",
+  "what": "Drag a box around strips",
+  "where": "Sequencer toolbar, left edge",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/vse-blade-tool-workspace.png"
+ },
+ {
+  "file": "icon-vse-tool-blade.png",
+  "name": "Blade tool",
+  "what": "Click a strip to cut it",
+  "where": "Sequencer toolbar, left edge (View → Toolbar if hidden)",
+  "menu": "Strip → Split (Shortcut: K)",
+  "version": "Blender 5.3",
+  "from": "shots/vse-blade-tool-workspace.png"
+ },
+ {
+  "file": "icon-vse-tool-slip.png",
+  "name": "Slip tool",
+  "what": "Slides a clip's content inside its strip",
+  "where": "Sequencer toolbar, left edge",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/vse-blade-tool-workspace.png"
+ },
+ {
+  "file": "icon-tool-cursor.png",
+  "name": "Cursor tool",
+  "what": "Places the 3D cursor or 2D cursor",
+  "where": "Toolbar",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/vse-blade-tool-workspace.png"
+ },
+ {
+  "file": "icon-tool-move.png",
+  "name": "Move tool",
+  "what": "Drag to move",
+  "where": "Toolbar",
+  "menu": "(Shortcut: G)",
+  "version": "Blender 5.3",
+  "from": "shots/vse-blade-tool-workspace.png"
+ },
+ {
+  "file": "icon-tool-rotate.png",
+  "name": "Rotate tool",
+  "what": "Drag to turn",
+  "where": "Toolbar",
+  "menu": "(Shortcut: R)",
+  "version": "Blender 5.3",
+  "from": "shots/vse-blade-tool-workspace.png"
+ },
+ {
+  "file": "icon-tool-scale.png",
+  "name": "Scale tool",
+  "what": "Drag to resize",
+  "where": "Toolbar",
+  "menu": "(Shortcut: S)",
+  "version": "Blender 5.3",
+  "from": "shots/vse-blade-tool-workspace.png"
+ },
+ {
+  "file": "icon-tool-transform.png",
+  "name": "Transform tool",
+  "what": "Move, rotate and scale in one tool",
+  "where": "Toolbar",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/vse-blade-tool-workspace.png"
+ },
+ {
+  "file": "icon-tool-sample.png",
+  "name": "Sample tool",
+  "what": "Reads a colour from the picture",
+  "where": "Preview toolbar",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/vse-blade-tool-workspace.png"
+ },
+ {
+  "file": "icon-tool-annotate.png",
+  "name": "Annotate tool",
+  "what": "Draw notes on the screen",
+  "where": "Toolbar",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/vse-blade-tool-workspace.png"
+ },
+ {
+  "file": "icon-file-back.png",
+  "name": "Back",
+  "what": "Previous folder",
+  "where": "File Browser header",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/vse-blade-tool-workspace.png"
+ },
+ {
+  "file": "icon-file-forward.png",
+  "name": "Forward",
+  "what": "Next folder",
+  "where": "File Browser header",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/vse-blade-tool-workspace.png"
+ },
+ {
+  "file": "icon-file-parent.png",
+  "name": "Parent folder",
+  "what": "Up one folder",
+  "where": "File Browser header",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/vse-blade-tool-workspace.png"
+ },
+ {
+  "file": "icon-file-refresh.png",
+  "name": "Refresh",
+  "what": "Reloads the folder list",
+  "where": "File Browser header",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/vse-blade-tool-workspace.png"
+ },
+ {
+  "file": "icon-file-new-folder.png",
+  "name": "Create New Directory",
+  "what": "Makes a new folder",
+  "where": "File Browser header",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/vse-blade-tool-workspace.png"
+ },
+ {
+  "file": "icon-file-filter-funnel.png",
+  "name": "File filter (funnel)",
+  "what": "Show only certain file types",
+  "where": "File Browser, right of the view buttons",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/vse-blade-tool-workspace.png"
+ },
+ {
+  "file": "icon-vse-pin.png",
+  "name": "Pin",
+  "what": "Keeps the Properties editor on this item",
+  "where": "Properties editor, top right",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/vse-blade-tool-workspace.png"
+ },
+ {
+  "file": "icon-search.png",
+  "name": "Search",
+  "what": "Search a menu, list or panel",
+  "where": "Search boxes and menus",
+  "menu": "(Shortcut: Ctrl F in the Sidebar)",
+  "version": "Blender 5.3",
+  "from": "shots/sidebar-tab-right-click-search.png"
+ },
+ {
+  "file": "icon-quick-favorites.png",
+  "name": "Add to Quick Favorites",
+  "what": "Puts a menu item in your Quick Favorites menu",
+  "where": "Right-click any menu item",
+  "menu": "(Shortcut: Q opens Quick Favorites)",
+  "version": "Blender 5.3",
+  "from": "shots/view-menu-right-click.png"
+ },
+ {
+  "file": "icon-assign-shortcut.png",
+  "name": "Assign Shortcut",
+  "what": "Gives a menu item your own key",
+  "where": "Right-click any menu item",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/view-menu-right-click.png"
+ },
+ {
+  "file": "icon-render-viewport-preview.png",
+  "name": "Render Viewport Preview",
+  "what": "Saves a picture of the viewport",
+  "where": "3D Viewport header → View",
+  "menu": "View → Render Viewport Preview",
+  "version": "Blender 5.3",
+  "from": "shots/view-menu-full.png"
+ },
+ {
+  "file": "icon-render-playblast.png",
+  "name": "Render Playblast",
+  "what": "New in 5.3: a quick animation from the viewport",
+  "where": "3D Viewport header → View",
+  "menu": "View → Render Playblast",
+  "version": "Blender 5.3",
+  "from": "shots/view-menu-full.png"
+ },
+ {
+  "file": "icon-download-assets.png",
+  "name": "Download Assets",
+  "what": "Downloads an online asset. Our lessons don't use these",
+  "where": "Right-click a globe item",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/globe-effect-download-assets.png"
+ },
+ {
+  "file": "icon-online-asset-globe.png",
+  "name": "Online asset (globe)",
+  "what": "Marks an asset that has to be downloaded. Our lessons don't use these",
+  "where": "Add Scene Effect list",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/add-scene-effect-list-1.png"
+ },
+ {
+  "file": "icon-online-manual.png",
+  "name": "Online Manual",
+  "what": "Opens the Blender manual page",
+  "where": "Right-click a menu item",
+  "menu": "(Shortcut: F1)",
+  "version": "Blender 5.3",
+  "from": "shots/globe-effect-download-assets.png"
+ },
+ {
+  "file": "icon-scene-effect.png",
+  "name": "Scene Effect",
+  "what": "New in 5.3: an empty effect you build with nodes",
+  "where": "Compositor & Effects tab → Add Scene Effect",
+  "menu": "Add Scene Effect → Scene Effect",
+  "version": "Blender 5.3",
+  "from": "shots/add-scene-effect-list-1.png"
+ },
+ {
+  "file": "icon-show-in-viewport-monitor.png",
+  "name": "Show in Viewport",
+  "what": "Shows the effect in the viewport",
+  "where": "Scene Effect panel header",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/scene-effect-new.png"
+ },
+ {
+  "file": "icon-show-in-render-camera.png",
+  "name": "Show in Render",
+  "what": "Uses the effect in the render",
+  "where": "Scene Effect panel header",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/scene-effect-new.png"
+ },
+ {
+  "file": "icon-node-group-browse.png",
+  "name": "Browse node group",
+  "what": "Pick an existing node group",
+  "where": "Scene Effect panel",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/scene-effect-new.png"
+ },
+ {
+  "file": "icon-material-slot.png",
+  "name": "Material slot",
+  "what": "A material on the object",
+  "where": "Material tab, slot list",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/material-principled-panels.png"
+ },
+ {
+  "file": "icon-browse-material.png",
+  "name": "Browse Material",
+  "what": "Pick an existing material",
+  "where": "Material tab",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/material-principled-panels.png"
+ },
+ {
+  "file": "icon-fake-user.png",
+  "name": "Fake User (shield)",
+  "what": "Keeps the material even when nothing uses it",
+  "where": "Material tab",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/material-principled-panels.png"
+ },
+ {
+  "file": "icon-duplicate-data.png",
+  "name": "New copy",
+  "what": "Makes a separate copy of the material",
+  "where": "Material tab",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/material-principled-panels.png"
+ },
+ {
+  "file": "icon-unlink-x.png",
+  "name": "Unlink",
+  "what": "Removes the material from this slot",
+  "where": "Material tab",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/material-principled-panels.png"
+ },
+ {
+  "file": "icon-strip-copy.png",
+  "name": "Copy",
+  "what": "Copies the selected items",
+  "where": "Strip menu (and other menus)",
+  "menu": "(Shortcut: Ctrl C)",
+  "version": "Blender 5.3",
+  "from": "shots/vse-strip-menu-ripple-delete.png"
+ },
+ {
+  "file": "icon-strip-paste.png",
+  "name": "Paste",
+  "what": "Pastes copied items",
+  "where": "Strip menu (and other menus)",
+  "menu": "(Shortcut: Ctrl V)",
+  "version": "Blender 5.3",
+  "from": "shots/vse-strip-menu-ripple-delete.png"
+ },
+ {
+  "file": "icon-duplicate.png",
+  "name": "Duplicate",
+  "what": "Makes a copy you can move",
+  "where": "Strip menu, Object menu, Mesh menu",
+  "menu": "(Shortcut: Shift D)",
+  "version": "Blender 5.3",
+  "from": "shots/vse-strip-menu-ripple-delete.png"
+ },
+ {
+  "file": "icon-connect-strips.png",
+  "name": "Connect Strips",
+  "what": "Links strips so they move together",
+  "where": "Strip menu",
+  "menu": "Strip → Connect Strips (Shortcut: Ctrl Alt C)",
+  "version": "Blender 5.3",
+  "from": "shots/vse-strip-menu-ripple-delete.png"
+ },
+ {
+  "file": "icon-delete-x.png",
+  "name": "Delete",
+  "what": "Deletes the selected items",
+  "where": "Strip menu and other menus",
+  "menu": "(Shortcut: X or Delete)",
+  "version": "Blender 5.3",
+  "from": "shots/vse-strip-menu-ripple-delete.png"
+ }
+]

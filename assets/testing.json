@@ -1,5 +1,12 @@
 [
   {
+    "id": "b53-icon-sheet-dec3",
+    "date": "Dec 3",
+    "title": "Blender 5.3 icon sheet (154 icons from your screenshots)",
+    "url": "/blender5.3/icons/",
+    "note": "Every icon cut from the Dec 2 screenshots, sharpened to 4x size. Check that the pictures look clear and the names are right. Linked from the top of the Blender 5.3 page."
+  },
+  {
     "id": "motocross-mx31-dec3",
     "date": "Dec 3",
     "title": "Motocross mx-31: TV / clean screen mode for casting to a TV",
