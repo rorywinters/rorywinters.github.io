@@ -166,7 +166,7 @@ function physStep(dt, inp) {
   const s = P.steerK;
   const v = P.v, kmh = v * 3.6;
   const surf = T.surfaceAt(P.x, P.z);
-  P.surf = surf; P.mu = GRIP[surf] || 0.6;
+  P.surf = surf; P.mu = ((surf === 'grass' || surf === 'loose') && !isRace()) ? 0.9 : (GRIP[surf] || 0.6);   // mx-27: grass / loose dirt ride well outside the race
   const feat = Math.abs(P.d) < 5 ? T.featureAt(P.s) : null;
   P.feat = feat;
   const fx = Math.sin(P.h), fz = Math.cos(P.h);
@@ -532,10 +532,21 @@ function repSummary() {
 }
 function spawnTrack(sv, opt) { const p = T.sample(sv); resetBike(p.x, p.z, p.h, Object.assign({ engine: true }, opt)); L.prog = 0; L.lastS = P.s; }
 function progress() { let ds = P.s - L.lastS; if (ds > T.length / 2) ds -= T.length; if (ds < -T.length / 2) ds += T.length; if (Math.abs(ds) < 15) L.prog += ds; L.lastS = P.s; return L.prog; }
+// mx-27 (Rory, Dec 2 2026): "be more forgiving of being on the grass unless you're in a formal racing situation".
+// Only the gate-drop timed lap (Lesson 9) is a race: there, leaving the track still costs a point and grass is slippery.
+// Everywhere else (Rory: "you should be able to drive pretty well everywhere unless it's like going over a chain"): ride anywhere
+// inside the fence: no point lost, no reminder nagging, grass and loose dirt grip almost like the track, and you are only put back
+// if you get really lost (60 m away). The fence still stops you.
+const isRace = () => L.id === 'lap';
+let grassTipT = -99;
 function offTrack() {
   if (P.surf === 'pad') return;
-  if (Math.abs(P.d) > 5.6 && P.surf !== 'berm') mistake('Left the track', 'Stay on the packed dirt between the edges. Slow down before turns so you can make them.');
-  if (P.dist > 12 && !P.fallen) { putBack(); say('Back on the track', 1.5); }
+  const off = Math.abs(P.d) > 5.6 && P.surf !== 'berm';
+  if (off) {
+    if (isRace()) mistake('Left the track', 'Stay on the packed dirt between the edges. Slow down before turns so you can make them.');
+    else if (L.t - grassTipT > 30) { grassTipT = L.t; say('Riding off the track: that is fine here', 1.6); }
+  }
+  if (P.dist > (isRace() ? 12 : 60) && !P.fallen) { putBack(); say('Back on the track', 1.5); }
 }
 const isTrackLesson = (id) => ['berm', 'flat', 'whoops', 'jump', 'lap', 'free'].includes(id);
 
