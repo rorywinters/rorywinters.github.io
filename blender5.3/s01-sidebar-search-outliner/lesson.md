@@ -53,13 +53,13 @@ This lesson has no amber or red settings.
 | --- | --- |
 | **Splash screen** | The picture box when Blender starts. **Blender menu → Splash Screen** opens it again. |
 | **Blender menu** | The Blender logo at the far left of the top bar, left of **File** |
-| **Help** menu | Top bar, after **Window**. Items with a globe ![Globe with a mouse arrow: opens a website](../../assets/blender/icon-online-link.png) open a web page (Manual, Release Notes). |
-| **3D Viewport** | The big area in the middle |
-| **Navigation buttons** | Top-right of the 3D Viewport: a ball with coloured X, Y, Z dots, then a magnifying glass and a hand under it |
-| **Outliner** | Top-right of the window |
+| **Help** menu | Top bar, after **Window**. Items with a globe ![Globe with a mouse arrow: opens a web page](../../assets/blender5.3/icon-online-manual.png) open a web page (Manual, Release Notes). |
+| **3D Viewport** ![3D Viewport icon: a grey sphere with axis lines](../../assets/blender5.3/icon-editor-3d-viewport.png) | The big area in the middle. Its icon sits at its top-left corner. |
+| **Navigation buttons** | Top-right of the 3D Viewport: a ball with coloured X, Y, Z dots, then the magnifying glass ![Zoom button: a magnifying glass](../../assets/blender5.3/icon-nav-zoom.png) and the hand ![Move button: a white hand](../../assets/blender5.3/icon-nav-pan.png) under it |
+| **Outliner** ![Outliner icon: a list with a tree of lines](../../assets/blender5.3/icon-editor-outliner.png) | Top-right of the window. Rows show ![Mesh object icon: an orange triangle](../../assets/blender5.3/icon-object-mesh.png) meshes, ![Camera object icon: an orange camera](../../assets/blender5.3/icon-object-camera.png) cameras and ![Light object icon: an orange light bulb](../../assets/blender5.3/icon-object-light.png) lights. |
 | **Sidebar** (N panel) | Right edge of the 3D Viewport. **View → Sidebar** (Shortcut: N) |
 | **Item** tab | Top tab on the right edge of the Sidebar |
-| **Mode** menu | 3D Viewport header, far left (says **Object Mode**) |
+| **Mode** menu | 3D Viewport header, far left: ![Object Mode icon: an orange cube corner](../../assets/blender5.3/icon-object-mode.png) **Object Mode**. Pick ![Edit Mode icon: a cube with dots on its corners](../../assets/blender5.3/icon-mode-edit.png) **Edit Mode** from it. |
 | **Face select** button | 3D Viewport header, just right of the Mode menu: the third of three small buttons (a square with a filled face) |
 | **Adjust Last Operation** panel | Bottom-left corner of the 3D Viewport, after a tool runs. Click its ▸ arrow to open it. |
 
@@ -119,7 +119,7 @@ Thicker H | Edit Mode · Select → All · Dimensions Y 1
 2. Check the version number in the splash's corner starts with **5.3**. If not, ask your teacher which Blender to open.
 3. On the left of the splash, under **New File**, click **General**. The splash closes and the starting scene opens.
 
-The Outliner (top-right) lists three objects: **Camera**, **Cube** and **Light**. The grey cube in the middle is what you start with.
+The Outliner ![Outliner icon: a list with a tree of lines](../../assets/blender5.3/icon-editor-outliner.png) (top-right) lists three objects: ![Camera object icon: an orange camera](../../assets/blender5.3/icon-object-camera.png) **Camera**, ![Mesh object icon: an orange triangle](../../assets/blender5.3/icon-object-mesh.png) **Cube** and ![Light object icon: an orange light bulb](../../assets/blender5.3/icon-object-light.png) **Light**. The grey cube in the middle is what you start with.
 
 - [ ] The splash showed version 5.3
 - [ ] The Outliner lists Camera, Cube and Light
@@ -129,8 +129,8 @@ The Outliner (top-right) lists three objects: **Camera**, **Cube** and **Light**
 The navigation buttons sit at the top-right of the 3D Viewport.
 
 1. **Turn the view:** press and hold on the ball with the coloured X, Y and Z dots, and drag. The scene turns around the cube. (Shortcut: hold the middle mouse button and drag)
-2. **Zoom:** press and hold on the **magnifying glass** and drag up and down. The cube gets bigger and smaller. (Shortcut: roll the mouse wheel)
-3. **Move sideways:** press and hold on the **hand** and drag. The whole view slides. (Shortcut: hold Shift and the middle mouse button and drag)
+2. **Zoom:** press and hold on the **magnifying glass** ![Zoom button: a magnifying glass](../../assets/blender5.3/icon-nav-zoom.png) and drag up and down. The cube gets bigger and smaller. (Shortcut: roll the mouse wheel)
+3. **Move sideways:** press and hold on the **hand** ![Move button: a white hand](../../assets/blender5.3/icon-nav-pan.png) and drag. The whole view slides. (Shortcut: hold Shift and the middle mouse button and drag)
 4. If you get lost, choose **View → Frame All** (Shortcut: Home). The view jumps back to show everything.
 
 Turning the view only changes how you look at the scene. Nothing in the scene moves.
@@ -162,12 +162,12 @@ Use the Way 1 table above.
 
 ### 4A · Right Post
 
-1. Choose **Add → Mesh → Cube** (Shortcut: Shift+A). A new cube appears in the middle of the grid, already selected.
+1. Choose **Add → Mesh ![Mesh icon: a triangle of dots](../../assets/blender5.3/icon-add-mesh.png) → Cube ![Cube icon: a grey cube](../../assets/blender5.3/icon-mesh-cube.png)** (Shortcut: Shift+A). A new cube appears in the middle of the grid, already selected.
 2. In the Item tab, set **Dimensions** to `0.5`, `0.5`, `3` and **Location** to `1`, `0`, `1.5`. A second post stands on the right.
 
 ### 4B · Crossbar
 
-1. Choose **Add → Mesh → Cube** (Shortcut: Shift+A) again.
+1. Choose **Add → Mesh ![Mesh icon: a triangle of dots](../../assets/blender5.3/icon-add-mesh.png) → Cube ![Cube icon: a grey cube](../../assets/blender5.3/icon-mesh-cube.png)** (Shortcut: Shift+A) again.
 2. Set **Dimensions** to `1.5`, `0.5`, `0.5` and **Location** to `0`, `0`, `1.5`. The bar fills the gap between the posts, halfway up.
 
 - [ ] The three parts make a letter H, standing on the grid
@@ -177,7 +177,7 @@ Use the Way 1 table above.
 
 ### 5A · Name the parts
 
-The Outliner now lists Camera, Cube, Cube.001, Cube.002 and Light. Click a name and the matching part lights up orange in the viewport.
+The Outliner ![Outliner icon: a list with a tree of lines](../../assets/blender5.3/icon-editor-outliner.png) now lists Camera, Cube, Cube.001, Cube.002 and Light, each cube with the ![Mesh object icon: an orange triangle](../../assets/blender5.3/icon-object-mesh.png) mesh icon. Click a name and the matching part lights up orange in the viewport.
 
 1. Double-click **Cube** in the Outliner (Shortcut: F2 with the mouse over the Outliner), type `Left Post` and press **Enter**.
 2. Rename **Cube.001** to `Right Post` and **Cube.002** to `Crossbar`.
@@ -196,7 +196,7 @@ The Outliner now lists Camera, Cube, Cube.001, Cube.002 and Light. Click a name 
 
 1. Choose **File → New → General** (Shortcut: Ctrl+N). A fresh scene opens with one cube.
 2. Click the cube to select it.
-3. Open the **Mode** menu at the far left of the 3D Viewport header and choose **Edit Mode** (Shortcut: Tab). The cube shows its corner points and edges.
+3. Open the **Mode** menu ![Object Mode icon: an orange cube corner](../../assets/blender5.3/icon-object-mode.png) at the far left of the 3D Viewport header and choose **Edit Mode** ![Edit Mode icon: a cube with dots on its corners](../../assets/blender5.3/icon-mode-edit.png) (Shortcut: Tab). The cube shows its corner points and edges.
 4. Choose **Select → All** (Shortcut: A). The whole cube turns orange.
 
 ### 6B · Size it
@@ -244,7 +244,7 @@ You now have a 3 m post made of three stacked blocks: 1.25 m at the bottom, 0.5 
 ### 9B · Check and save
 
 1. With everything still selected, look at **Dimensions** in the Item tab. It should read **2.5**, **0.5**, **3**: the same size as your three-cube H, made from one object.
-2. Go back to **Object Mode** with the **Mode** menu (Shortcut: Tab).
+2. Go back to **Object Mode** ![Object Mode icon: an orange cube corner](../../assets/blender5.3/icon-object-mode.png) with the **Mode** menu (Shortcut: Tab).
 3. Choose **File → Save As** (Shortcut: Shift+Ctrl+S) and save it as `H one cube` in your folder.
 
 - [ ] A full letter H stands on the grid
@@ -253,7 +253,7 @@ You now have a 3 m post made of three stacked blocks: 1.25 m at the bottom, 0.5 
 
 ## Extra · Finished early?
 
-Optional. Open the Mode menu and choose **Edit Mode** (Shortcut: Tab), choose **Select → All** (Shortcut: A) and set **Dimensions Y** to `1`. The whole H gets twice as thick in one step.
+Optional. Open the Mode menu and choose **Edit Mode** ![Edit Mode icon: a cube with dots on its corners](../../assets/blender5.3/icon-mode-edit.png) (Shortcut: Tab), choose **Select → All** (Shortcut: A) and set **Dimensions Y** to `1`. The whole H gets twice as thick in one step.
 
 ## Troubleshooting
 
