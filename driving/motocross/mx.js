@@ -20,7 +20,7 @@
 //  Test hook: window.MX (start, advance, auto, state, press, release, vocab ...).
 // ==========================================================
 import * as THREE from 'three';
-import { buildDirtTrack } from './dirt-track.js?v=7';
+import { buildDirtTrack } from './dirt-track.js?v=8';
 import { makeDirtBike } from './bike.js?v=6';
 
 const $ = (id) => document.getElementById(id);
@@ -32,7 +32,7 @@ const toward = (x, t, r) => (Math.abs(t - x) <= r ? t : x + Math.sign(t - x) * r
 const fmtT = (t) => { const m = Math.floor(t / 60), s = t - m * 60; return m + ':' + (s < 10 ? '0' : '') + s.toFixed(1); };
 
 // ---------- settings (saved in this browser; ?mode=test etc. override) ----------
-const SET = Object.assign({ bike: '250', diff: 'learner', mode: 'practice', cam: 'chase', sound: 'on', touch: 'auto', pad: 'auto', keys: 'on' },
+const SET = Object.assign({ ovalDir: 'left', bike: '250', diff: 'learner', mode: 'practice', cam: 'chase', sound: 'on', touch: 'auto', pad: 'auto', keys: 'on' },
   (() => { try { return JSON.parse(localStorage.getItem('mx-settings') || '{}'); } catch (e) { return {}; } })());
 for (const k of Object.keys(SET)) if (Q.get(k)) SET[k] = Q.get(k);
 if (SET.pad === 'standard') SET.pad = 'auto';                          // mx-1 setting names
@@ -76,7 +76,7 @@ scene.add(new THREE.HemisphereLight(0xeaf3ff, 0x6b5a40, 1.5));
 const sun = new THREE.DirectionalLight(0xffffff, 1.5); sun.position.set(-0.5, 1, 0.35); scene.add(sun);
 const camera = new THREE.PerspectiveCamera(62, 1, 0.08, 1500);
 const TRACK = ['jumps', 'oval', 'whoops', 'rollers', 'berms'].includes(Q.get('track')) ? Q.get('track') : 'main';   // mx-16: ?track=oval = the flat track      // mx-15: ?track=jumps loads the 10-tabletop jump line
-const T = buildDirtTrack(THREE, { layout: TRACK });
+const T = buildDirtTrack(THREE, { layout: TRACK, dir: SET.ovalDir === 'right' ? 'right' : 'left' });
 scene.add(T.group);
 const BIKE = makeDirtBike(THREE, { number: '17' });
 scene.add(BIKE.root);
@@ -1567,6 +1567,10 @@ function setupMenus() {
   bindSel('sBike', 'bike', applyBike); bindSel('sBike2', 'bike', applyBike); bindSel('sBike3', 'bike', () => { applyBike(); say('Bike: ' + (BIKES[SET.bike] || BIKES['250']).name, 1.5); }); applyBike();
   bindSel('sTouch', 'touch', () => { setupTouchClass(); cmDirty(); }); bindSel('sPad', 'pad', () => cmDirty()); bindSel('sKeys', 'keys', () => cmDirty());
   $('keysBtn').onclick = () => toggleKeys();
+  // mx-21: LEFT / RIGHT turns on the two ovals (flat track, berm oval). The track is rebuilt, so the page reloads into the same lesson.
+  { const b = $('dirBtn'), oval = TRACK === 'oval' || TRACK === 'berms'; b.hidden = !oval;
+    b.textContent = 'TURNS: ' + (SET.ovalDir === 'right' ? 'RIGHT ↻' : 'LEFT ↺');
+    b.onclick = () => { SET.ovalDir = SET.ovalDir === 'right' ? 'left' : 'right'; saveSet(); const u = new URLSearchParams(location.search); u.set('lesson', L.id || (TRACK === 'oval' ? 'oval' : 'bermoval')); u.set('track', TRACK); u.set('go', '1'); location.search = u.toString(); }; }
   paintMode();
   const ql = Q.get('lesson');
   const want = ql && (LESSONS.find(l => String(l.n) === ql || l.id === ql));

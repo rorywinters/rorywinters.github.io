@@ -42,6 +42,7 @@ export function buildDirtTrack(THREE, opts = {}) {
   // mx-19 (Rory): practice lines, one skill each, about 10 times the track's section: a long whoops line (90 whoops),
   // a long rollers line (30 rollers) and a berm oval (two big banked turns), each with a plain return straight.
   const WLINE = opts.layout === 'whoops', RLINE = opts.layout === 'rollers', BOVAL = opts.layout === 'berms';
+  const TURN = opts.dir === 'right' ? 1 : -1;      // mx-21 (Rory): the ovals can run left (default) or right turns
   const ALT = JUMPLINE || OVAL || WLINE || RLINE || BOVAL;
   const lineSegs = (feat, len) => [
     { len, name: 'Practice line', feats: [{ kind: 'gate', at: 10, len: 1, name: 'Start gate' }, feat] },
@@ -53,14 +54,14 @@ export function buildDirtTrack(THREE, opts = {}) {
     : RLINE ? lineSegs({ kind: 'rollers', at: 45, n: 30, L: 9, A: 1.0, name: 'Rollers' }, 45 + 30 * 9 + 50)
     : BOVAL ? [
       { len: 80, name: 'Front straight', feats: [{ kind: 'gate', at: 10, len: 1, name: 'Start gate' }] },
-      { turn: -180, R: 16, berm: true, name: 'Berm 1' },
+      { turn: TURN * 180, R: 16, berm: true, name: 'Berm 1' },
       { len: 80, name: 'Back straight' },
-      { turn: -180, R: 16, berm: true, name: 'Berm 2' },
+      { turn: TURN * 180, R: 16, berm: true, name: 'Berm 2' },
     ] : OVAL ? [
     { len: 90, name: 'Front straight', feats: [{ kind: 'gate', at: 10, len: 1, name: 'Start gate' }] },
-    { turn: -180, R: 22, name: 'Turn 1' },
+    { turn: TURN * 180, R: 22, name: 'Turn 1' },
     { len: 90, name: 'Back straight' },
-    { turn: -180, R: 22, name: 'Turn 2' },
+    { turn: TURN * 180, R: 22, name: 'Turn 2' },
   ] : JUMPLINE ? [
     { len: JFIRST + 9 * JSTEP + JLEN + 40, name: 'Jump line', feats: [{ kind: 'gate', at: 10, len: 1, name: 'Start gate' }].concat(Array.from({ length: 10 }, (_, i) => Object.assign({ kind: 'tabletop', at: JFIRST + i * JSTEP, name: 'Tabletop ' + (i + 1), idx: i }, JT))) },
     { turn: 180, R: 16, berm: true, name: 'Berm 1' },
