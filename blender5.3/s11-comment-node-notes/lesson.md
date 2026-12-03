@@ -6,7 +6,7 @@ blurb: Leave notes inside a material's node tree with Blender 5.3's new Comment 
 Node trees get confusing fast. Blender 5.3 adds a **Comment** node: a note you put right inside the node tree to explain what each part does. It even understands simple formatting for headings, bold and links. These steps are for Blender 5.3.
 
 - **Learning objective:** We are learning to document a node tree so other people (and future us) understand it.
-- **Prior knowledge:** [Sidebar Search and Outliner Sorting](../s01-sidebar-search-outliner/) (Blender 5.3 open, the Sidebar)
+- **Prior knowledge:** [Lesson 0 · Make an H Two Different Ways](../s01-sidebar-search-outliner/) (Blender 5.3 open, the Sidebar)
 - **File you need:** none. Start a new General file.
 - **Time:** about 10 minutes
 

@@ -6,7 +6,7 @@ blurb: Add Blender 5.3's new Quad Sphere and compare it with the UV Sphere. See 
 Blender 5.3 adds a **Quad Sphere**: a ball made only of four-sided faces. You put one beside a UV Sphere, look at their wireframes, and smooth both to see why modellers wanted it. These steps are for Blender 5.3.
 
 - **Learning objective:** We are learning to choose the right sphere by looking at its faces.
-- **Prior knowledge:** [Sidebar Search and Outliner Sorting](../s01-sidebar-search-outliner/) (Blender 5.3 open, the Sidebar)
+- **Prior knowledge:** [Lesson 0 · Make an H Two Different Ways](../s01-sidebar-search-outliner/) (Blender 5.3 open, the Sidebar)
 - **File you need:** none. Start a new General file.
 - **Time:** about 10 minutes
 

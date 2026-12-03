@@ -6,7 +6,7 @@ blurb: In 5.2 the Outliner was always A to Z, so people renamed objects 01_, 02_
 A quick before-and-after. You read how it was done in Blender 5.2, then do it the new 5.3 way. These steps are for Blender 5.3.
 
 - **Learning objective:** We are learning a faster way to keep the Outliner in a useful order in Blender 5.3.
-- **Prior knowledge:** none needed. The full lesson is [Find Anything: Sidebar Search and Outliner Sorting](../s01-sidebar-search-outliner/).
+- **Prior knowledge:** [Lesson 0 · Make an H Two Different Ways](../s01-sidebar-search-outliner/) (the Outliner, renaming).
 - **File you need:** none
 - **Time:** about 5 minutes
 
@@ -37,7 +37,7 @@ Part 1 · The old way (read only)
 Part 2 · The new way
 2 · 5.3 | 2 steps · light sits at the top of the outliner with its normal name
 Extra · Finished early? (optional)
-Full lesson | Find Anything: Sidebar Search and Outliner Sorting
+Your order | Outliner funnel → Alphabetical · back to Custom
 ```
 
 ## Part 1 · The old way (read only)
@@ -63,7 +63,7 @@ Full lesson | Find Anything: Sidebar Search and Outliner Sorting
 
 ## Extra · Finished early?
 
-Optional. Do the full lesson: [Find Anything: Sidebar Search and Outliner Sorting](../s01-sidebar-search-outliner/).
+Optional. Click the **Filter** button (a funnel shape) at the top-right of the Outliner and switch sorting to **Alphabetical**. The list snaps to A to Z. Switch it back to **Custom** and your order returns.
 
 ## Troubleshooting
 
