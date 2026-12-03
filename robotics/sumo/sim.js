@@ -26,7 +26,7 @@ function saveSet() { try { localStorage.setItem(SKEY, JSON.stringify(SET)); } ca
 const R = 7.7, EDGE = 0.55, H_RING = 0.5;          // ring radius, white edge width, ring height
 const VMAX = 6.0, WMAX = 150 * DEG, ACC = 13, LATG = 16, WACC = 9;   // speed m/s, turn, drive force, side grip, turn response
 const RLEN = 2.0, RWID = 1.8, CR = 0.9, COFF = 0.1;   // robot size; collision = two circles of radius CR at ±COFF
-const START = 2.6;                                   // robots start this far from the centre, behind the start lines
+const START = 2.0;   // su2: robots sit right behind their start line (lines are one robot length apart, like mini sumo)
 const LIFT = 0.35;                                   // grip left when another wedge is under you
 
 // ---------- renderer / scene ----------
@@ -55,7 +55,7 @@ const M = (c, o = {}) => new THREE.MeshLambertMaterial(Object.assign({ color: c 
   const ring = new THREE.Mesh(new THREE.CylinderGeometry(R, R, H_RING, 128), M(0xf2f2f2)); ring.position.y = H_RING / 2; scene.add(ring);
   const top = new THREE.Mesh(new THREE.CircleGeometry(R - EDGE, 128), M(0x111111)); top.rotation.x = -Math.PI / 2; top.position.y = H_RING + 0.005; scene.add(top);
   // the two start lines (brown), side by side across the middle, like a real robot sumo ring
-  for (const s of [-1, 1]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.35, 2.0), M(0x8a4b22)); m.rotation.x = -Math.PI / 2; m.position.set(s * 1.0, H_RING + 0.01, 0); scene.add(m); }
+  for (const s of [-1, 1]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.2, 2.0), M(0x8a4b22)); m.rotation.x = -Math.PI / 2; m.position.set(s * 1.0, H_RING + 0.01, 0); scene.add(m); }
 }
 
 // ---------- the wedge robots (the same design as the Blender lesson: wedge body, two wheels at the back) ----------
@@ -86,9 +86,9 @@ function cpuSkill(lv) {
 const G = { level: 1, you: 0, cpu: 0, state: 'menu', t: 0, roundT: 0, cd: 0, msgT: 0, paused: false, skill: cpuSkill(1), aiSeen: null, aiT: 0, aiWand: 0, aiSide: 1, aiDodge: 0, winner: null };
 
 function placeBots() {
-  // you start on the left start line facing right, the computer on the right facing left (like a real match)
-  Object.assign(YOU, { x: -START, z: 0, h: 0, vx: 0, vz: 0, w: 0, out: false, fall: 0, y: H_RING, tilt: 0, lift: 0, grip: 1, th: 0, turn: 0 });
-  Object.assign(CPU, { x: START, z: 0, h: Math.PI, vx: 0, vz: 0, w: 0, out: false, fall: 0, y: H_RING, tilt: 0, lift: 0, grip: 1, th: 0, turn: 0 });
+  // su2 (Rory, Dec 3 2026), mini sumo start: each robot sits behind its start line, side by side, facing opposite ways
+  Object.assign(YOU, { x: -START, z: 0, h: Math.PI / 2, vx: 0, vz: 0, w: 0, out: false, fall: 0, y: H_RING, tilt: 0, lift: 0, grip: 1, th: 0, turn: 0 });
+  Object.assign(CPU, { x: START, z: 0, h: -Math.PI / 2, vx: 0, vz: 0, w: 0, out: false, fall: 0, y: H_RING, tilt: 0, lift: 0, grip: 1, th: 0, turn: 0 });
   G.aiSeen = { x: YOU.x, z: YOU.z, h: YOU.h }; G.aiT = 0; G.aiErr = 0; G.aiStuck = 0; G.aiBack = 0; G.aiSide = Math.random() < 0.5 ? -1 : 1; G.aiDodge = 0;
 }
 
@@ -201,12 +201,19 @@ function togglePause(v) { G.paused = v === undefined ? !G.paused : v; $('pauseCa
 $('pauseBtn').onclick = () => togglePause(); $('unpause').onclick = () => togglePause(false);
 
 const TOUCH = { l: null, r: null };
+// su2 (Rory, Dec 3 2026): "make my control sticks return to center if I don't touch them". Each stick follows its own finger,
+// wherever it moves, and springs back to the centre the moment that finger lifts, even off the stick or off the screen.
+const SPRINGS = [];
 function spring(el, fn, done) {
-  let on = false;
-  el.addEventListener('pointerdown', (e) => { e.preventDefault(); startAudio(); try { el.setPointerCapture(e.pointerId); } catch (er) { } on = true; fn(e); });
-  el.addEventListener('pointermove', (e) => { if (on) fn(e); });
-  const up = () => { on = false; done(); }; el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up); el.addEventListener('lostpointercapture', up);
+  const sp = { id: null, release() { if (sp.id === null) return; sp.id = null; done(); } }; SPRINGS.push(sp);
+  el.addEventListener('pointerdown', (e) => { e.preventDefault(); startAudio(); try { el.setPointerCapture(e.pointerId); } catch (er) { } sp.id = e.pointerId; fn(e); });
+  addEventListener('pointermove', (e) => { if (e.pointerId === sp.id) fn(e); });
+  const up = (e) => { if (e.pointerId === sp.id) sp.release(); };
+  addEventListener('pointerup', up); addEventListener('pointercancel', up); el.addEventListener('lostpointercapture', up);
 }
+addEventListener('touchend', (e) => { if (!e.touches.length) SPRINGS.forEach(sp => sp.release()); });   // last finger off: everything back to centre
+addEventListener('blur', () => SPRINGS.forEach(sp => sp.release()));
+document.addEventListener('visibilitychange', () => { if (document.hidden) SPRINGS.forEach(sp => sp.release()); });
 const vAxis = (el, e) => { const r = el.getBoundingClientRect(); return clamp(((r.top + r.height / 2) - e.clientY) / (r.height / 2 - 20), -1, 1); };
 const hAxis = (el, e) => { const r = el.getBoundingClientRect(); return clamp((e.clientX - (r.left + r.width / 2)) / (r.width / 2 - 20), -1, 1); };
 spring($('sL'), (e) => { TOUCH.l = vAxis($('sL'), e); }, () => { TOUCH.l = null; });

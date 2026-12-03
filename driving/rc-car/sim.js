@@ -541,12 +541,19 @@ function togglePause(v) { paused = v === undefined ? !paused : v; $('pauseCard')
 
 // ---------- inputs: touch (phones) ----------
 const TOUCH = { th: null, st: null };
+// rc3 (Rory, Dec 3 2026): sticks must spring back to centre when you let go. Each one follows its own finger and lets go the
+// moment that finger lifts, even off the control or off the screen.
+const SPRINGS = [];
 function spring(el, fn, done) {
-  let on = false;
-  el.addEventListener('pointerdown', (e) => { e.preventDefault(); startAudio(); try { el.setPointerCapture(e.pointerId); } catch (er) { } on = true; fn(e, true); });
-  el.addEventListener('pointermove', (e) => { if (on) fn(e, false); });
-  const up = () => { on = false; done(); }; el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up); el.addEventListener('lostpointercapture', up);
+  const sp = { id: null, release() { if (sp.id === null) return; sp.id = null; done(); } }; SPRINGS.push(sp);
+  el.addEventListener('pointerdown', (e) => { e.preventDefault(); startAudio(); try { el.setPointerCapture(e.pointerId); } catch (er) { } sp.id = e.pointerId; fn(e, true); });
+  addEventListener('pointermove', (e) => { if (e.pointerId === sp.id) fn(e, false); });
+  const up = (e) => { if (e.pointerId === sp.id) sp.release(); };
+  addEventListener('pointerup', up); addEventListener('pointercancel', up); el.addEventListener('lostpointercapture', up);
 }
+addEventListener('touchend', (e) => { if (!e.touches.length) SPRINGS.forEach(sp => sp.release()); });
+addEventListener('blur', () => SPRINGS.forEach(sp => sp.release()));
+document.addEventListener('visibilitychange', () => { if (document.hidden) SPRINGS.forEach(sp => sp.release()); });
 const knob = (el) => el.querySelector('.knob');
 const vAxis = (el, e) => { const r = el.getBoundingClientRect(); return clamp(((r.top + r.height / 2) - e.clientY) / (r.height / 2 - 20), -1, 1); };
 const hAxis = (el, e) => { const r = el.getBoundingClientRect(); return clamp((e.clientX - (r.left + r.width / 2)) / (r.width / 2 - 20), -1, 1); };
