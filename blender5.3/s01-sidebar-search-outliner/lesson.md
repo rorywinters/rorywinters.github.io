@@ -51,7 +51,9 @@ This lesson has no amber or red settings.
 
 | Thing | Where on the screen |
 | --- | --- |
-| **Splash screen** | The picture box when Blender starts. **Help → Splash Screen** opens it again. |
+| **Splash screen** | The picture box when Blender starts. **Blender menu → Splash Screen** opens it again. |
+| **Blender menu** | The Blender logo at the far left of the top bar, left of **File** |
+| **Help** menu | Top bar, after **Window**. Items with a globe ![Globe with a mouse arrow: opens a website](../../assets/blender/icon-online-link.png) open a web page (Manual, Release Notes). |
 | **3D Viewport** | The big area in the middle |
 | **Navigation buttons** | Top-right of the 3D Viewport: a ball with coloured X, Y, Z dots, then a magnifying glass and a hand under it |
 | **Outliner** | Top-right of the window |
@@ -113,7 +115,7 @@ Thicker H | Edit Mode · Select → All · Dimensions Y 1
 
 ## Part 1 · Start Blender
 
-1. Open Blender. A picture box (the splash screen) appears in the middle. If it doesn't, choose **Help → Splash Screen**.
+1. Open Blender. A picture box (the splash screen) appears in the middle. If it doesn't, choose **Blender menu → Splash Screen** (the Blender logo at the far left of the top bar).
 2. Check the version number in the splash's corner starts with **5.3**. If not, ask your teacher which Blender to open.
 3. On the left of the splash, under **New File**, click **General**. The splash closes and the starting scene opens.
 
@@ -262,7 +264,7 @@ Optional. Open the Mode menu and choose **Edit Mode** (Shortcut: Tab), choose **
 | A post sinks halfway into the grid | Set its **Location Z** to `1.5`. |
 | The crossbar doesn't reach the posts | Posts at **X** `-1` and `1`, crossbar **Dimensions X** `1.5`. |
 | I changed the wrong object | **Edit → Undo** (Shortcut: Ctrl+Z), click the right object, try again. |
-| No Dimensions in the Item tab in Edit Mode | Check you are in Blender 5.3 (**Help → Splash Screen**). |
+| No Dimensions in the Item tab in Edit Mode | Check you are in Blender 5.3 (**Blender menu → Splash Screen**, the Blender logo at the far left of the top bar). |
 | The extrude went sideways or the wrong way | **Edit → Undo** (Shortcut: Ctrl+Z), click the face again, then extrude. |
 | Two faces got selected | Click once on empty space to clear, then click just the one face. |
 | Symmetrize made the H lopsided or did nothing | Check **Direction** is **-X to +X** and the crossbar ended at X 0 (Part 8 distance `0.75`). |

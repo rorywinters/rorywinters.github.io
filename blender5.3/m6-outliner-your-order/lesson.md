@@ -69,5 +69,5 @@ Optional. Click the **Filter** button (a small down chevron ⌄ just right of th
 
 | Problem | Fix |
 | --- | --- |
-| The new option isn't there | Check **Help → Splash Screen** says 5.3. |
+| The new option isn't there | Check **Blender menu → Splash Screen** (the Blender logo at the far left of the top bar) says 5.3. |
 | Something else changed | Choose **Edit → Undo** and try the step again. |

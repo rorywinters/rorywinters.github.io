@@ -71,5 +71,5 @@ Optional. Do the full lesson: [Glow with Scene Effects: Bloom and Vignette](../s
 
 | Problem | Fix |
 | --- | --- |
-| The new option isn't there | Check **Help → Splash Screen** says 5.3. |
+| The new option isn't there | Check **Blender menu → Splash Screen** (the Blender logo at the far left of the top bar) says 5.3. |
 | Something else changed | Choose **Edit → Undo** and try the step again. |

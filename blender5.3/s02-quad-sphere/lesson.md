@@ -111,7 +111,7 @@ Optional. Add another Quad Sphere and, in **Adjust Last Operation**, try a low a
 
 | Problem | Fix |
 | --- | --- |
-| No Quad Sphere in Add → Mesh | Check you are in Blender 5.3 (Help → Splash Screen). |
+| No Quad Sphere in Add → Mesh | Check you are in Blender 5.3 (**Blender menu → Splash Screen**, the Blender logo at the far left of the top bar). |
 | Adjust Last Operation disappeared | It only stays until you do something else. Undo and add the sphere again. |
 | The modifier went on the wrong sphere | Click the right sphere first; the modifier goes on the active (lighter outlined) one. |
 | The laptop slows down | Levels is too high. Keep it at 2. |
