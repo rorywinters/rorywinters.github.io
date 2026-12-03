@@ -13,9 +13,10 @@ export function makeDirtBike(THREE, opts = {}) {
   const NUM = opts.number || '17';
   const M = (c, o = {}) => new THREE.MeshLambertMaterial(Object.assign({ color: c }, o));
   const MAT = {
-    white: M(0xf4f4f2), purple: M(0x6d28d9), yellow: M(0xffd23a), black: M(0x1b1b1d), tyre: M(0x232323), rim: M(0x2b2f36),
+    white: M(0xf4f4f2), purple: M(opts.color || 0x6d28d9),   // mx-29: opts.color / opts.jersey colour other riders' bikes (race with friends)
+    yellow: M(0xffd23a), black: M(0x1b1b1d), tyre: M(0x232323), rim: M(0x2b2f36),
     silver: M(0xb9c0c8), gold: M(0xd4a017), seat: M(0x26272b), pipe: M(0x9da3aa), spring: M(0xe0b000),
-    jersey: M(0x0f8b8d), jersey2: M(0xf4f4f2), pants: M(0x34383f), boot: M(0xe9e9e9), glove: M(0x1d1d1f), helmet: M(0xf4f4f2), goggle: M(0x2a3a4a),
+    jersey: M(opts.jersey || 0x0f8b8d), jersey2: M(0xf4f4f2), pants: M(0x34383f), boot: M(0xe9e9e9), glove: M(0x1d1d1f), helmet: M(0xf4f4f2), goggle: M(0x2a3a4a),
   };
   const root = new THREE.Group(), yaw = new THREE.Group(), pitch = new THREE.Group(), roll = new THREE.Group();
   root.add(yaw); yaw.add(pitch); pitch.add(roll);

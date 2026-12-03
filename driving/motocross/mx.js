@@ -21,7 +21,7 @@
 // ==========================================================
 import * as THREE from 'three';
 import { buildDirtTrack } from './dirt-track.js?v=9';
-import { makeDirtBike } from './bike.js?v=8';
+import { makeDirtBike } from './bike.js?v=9';
 
 const $ = (id) => document.getElementById(id);
 const Q = new URLSearchParams(location.search);
@@ -555,7 +555,7 @@ function progress() { let ds = P.s - L.lastS; if (ds > T.length / 2) ds -= T.len
 // Everywhere else (Rory: "you should be able to drive pretty well everywhere unless it's like going over a chain"): ride anywhere
 // inside the fence: no point lost, no reminder nagging, grass and loose dirt grip almost like the track, and you are only put back
 // if you get really lost (60 m away). The fence still stops you.
-const isRace = () => L.id === 'lap';
+const isRace = () => L.id === 'lap' || L.id === 'race';
 let grassTipT = -99;
 function offTrack() {
   if (P.surf === 'pad') return;
@@ -566,7 +566,7 @@ function offTrack() {
   }
   if (P.dist > (isRace() ? 12 : 60) && !P.fallen) { putBack(); say('Back on the track', 1.5); }
 }
-const isTrackLesson = (id) => ['berm', 'flat', 'whoops', 'jump', 'lap', 'free'].includes(id);
+const isTrackLesson = (id) => ['berm', 'flat', 'whoops', 'jump', 'lap', 'free', 'race'].includes(id);
 
 const LESSONS = [
   { id: 'ride', n: 1, name: 'Start up and ride straight', short: 'Kill switch, START, ride, stop on the line',
@@ -856,6 +856,36 @@ const LESSONS = [
     tick(dt) { L.f.lapT += dt; offTrack(); if (lapTick()) { say('Lap: ' + fmtT(L.f.lap) + (L.f.best ? ' · NEW BEST!' : ''), 3); lapSetup(); L.f.lapT = 0; } return false; },
     result() { return ''; },
     plan() { return trackPlan(GATE.s0 + 3, GATE.s0 + 3 + T.length * 3); },
+  },
+  // mx-29 (Rory, Dec 2 2026): RACE WITH FRIENDS (race.js does the pairing). Up to 4 riders side by side behind the gate,
+  // a shared READY / 3 / 2 / 1 / GO, then 1 to 3 laps. Hidden from the lesson lists; started by race.js.
+  { id: 'race', hidden: true, name: 'Race with friends', short: 'Up to 4 riders, gate drop',
+    info: 'A race with friends. Wait behind the gate for the countdown, then ride the laps. Leaving the track costs a point, like the timed lap.',
+    setup() { const R = window.MXR || {}; spawnTrack(GATE.s0 - 2.2, { hold: true }); const off = [-3, -1, 1, 3][R.slot || 0] || 0;
+      P.x += -Math.cos(P.h) * off; P.z += Math.sin(P.h) * off; P.y = T.heightAt(P.x, P.z); camSnap = true;
+      T.gate.set(0); L.f.lap = null; L.f.laps = 0; L.f.go = false; L.f.total = 0; L.f.lapT = 0; lapSetup(); },
+    goal() { const R = window.MXR || {}; return !L.f.go ? (R.goAt ? '<b>Get ready!</b> Throttle ready, sit for the start.' : '<b>Race with friends:</b> waiting for the host to start the race') :
+      '<b>Lap ' + Math.min((L.f.laps || 0) + 1, R.laps || 1) + ' of ' + (R.laps || 1) + '</b> · ' + fmtT(L.f.total || 0) + (R.place ? ' · ' + R.place() : ''); },
+    tick(dt) {
+      const R = window.MXR || {};
+      if (!L.f.go) {
+        if (!R.goAt) { $('count').hidden = true; return false; }
+        const left = (R.goAt - performance.now()) / 1000; $('count').hidden = false;
+        $('count').textContent = left > 3 ? 'READY' : left > 0 ? Math.ceil(left) : 'GO!';
+        if (left <= 0) { L.f.go = true; P.hold = false; L.f.drop = 0; L.f.lapT = 0; L.f.total = 0; sound('gate', 1); setTimeout(() => { $('count').hidden = true; }, 700); }
+        return false;
+      }
+      if (L.f.drop !== undefined && L.f.drop < 1) { L.f.drop = Math.min(1, L.f.drop + dt * 4); T.gate.set(L.f.drop); }
+      L.f.lapT += dt; L.f.total += dt; offTrack();
+      if (lapTick()) {
+        L.f.laps++;
+        if (L.f.laps >= (R.laps || 1)) { if (R.onFinish) R.onFinish(L.f.total); return true; }
+        say('Lap ' + L.f.laps + ' of ' + (R.laps || 1) + ': ' + fmtT(L.f.lapT), 2.5); lapSetup(); L.f.lapT = 0;
+      }
+      return false;
+    },
+    result() { const R = window.MXR || {}; return 'Your race time: <b>' + fmtT(L.f.total || 0) + '</b>' + (R.resultHTML ? R.resultHTML() : ''); },
+    plan() { return trackPlan(GATE.s0 - 2.2, GATE.s0 + T.length * 3); },
   },
 ];
 function weaveZ(x) { return x < 40 ? WEAVE.z + WEAVE.A * smooth(x, 32, 40) : WEAVE.z - WEAVE.A * Math.cos(Math.PI * (x - WEAVE.cones[0]) / 12); }
@@ -1575,12 +1605,14 @@ function simStep(dt) {
   physStep(dt, inp);
   if (L.def && !P.fallen) { if (L.def.tick(dt)) finishLesson(); }
 }
+const FRAME_HOOKS = [];
 let last = performance.now(), accT = 0;
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
   padPoll();
   if (!S.paused && !anyCard()) { accT += dt; while (accT >= FIX) { simStep(FIX); accT -= FIX; } } else accT = 0;
   bikeFrame(dt); cameraFrame(dt); hud(dt); kgTick(); audioTick();
+  for (const f of FRAME_HOOKS) { try { f(dt); } catch (e) { console.warn(e); } }      // mx-29: race.js draws the other riders here
   renderer.render(scene, camera);
   vocabFrame();
   requestAnimationFrame(frame);
@@ -1593,12 +1625,13 @@ function openSettings() { $('setPanel').hidden = false; }
 function toggleSettings() { $('setPanel').hidden = !$('setPanel').hidden; }
 function setupMenus() {
   const sel = $('lessonSel');
-  for (const l of LESSONS) { const o = document.createElement('option'); o.value = l.id; o.textContent = (l.n ? l.n + '. ' : '') + l.name; sel.appendChild(o); }
+  for (const l of LESSONS) { if (l.hidden) continue; const o = document.createElement('option'); o.value = l.id; o.textContent = (l.n ? l.n + '. ' : '') + l.name; sel.appendChild(o); }
   sel.onchange = () => { pick = sel.value; startLesson(sel.value); sel.blur(); };
   let pick = LESSONS[0].id;
   const btns = $('lessonBtns');
   const paintPick = () => { for (const b of btns.children) b.classList.toggle('on', b.dataset.id === pick); const l = LESSONS.find(q => q.id === pick); $('lessonInfo').innerHTML = '<b>' + (l.n ? 'Lesson ' + l.n + ': ' : '') + l.name + '.</b> ' + KT(l.info); };
   for (const l of LESSONS) {
+    if (l.hidden) continue;
     const b = document.createElement('button'); b.dataset.id = l.id; b.innerHTML = (l.n ? l.n + '. ' : '') + l.name + '<small>' + l.short + '</small>';
     b.onclick = () => { pick = l.id; paintPick(); }; btns.appendChild(b);
   }
@@ -1650,6 +1683,8 @@ requestAnimationFrame(frame);
 // ==========================================================
 window.MX = {
   version: 'mx-2', TUNE, P, T, L, LESSONS: LESSONS.map(l => l.id),
+  // mx-29: for race.js (race with friends)
+  THREE, scene, makeDirtBike, TRACK, FRAME_HOOKS, fmtT, say, startLesson, sim: { G, DEG, BIKES, getSet: () => SET },
   start(id, opt = {}) { if (opt.mode) SET.mode = opt.mode; if (opt.diff) SET.diff = opt.diff; startLesson(id); return this.state(); },
   auto(on = true) { AUTO.on = on; AUTO.plan = null; AUTO.out = null; return on; },
   script(o) { if (o === null) { SCRIPT.on = false; return; } Object.assign(SCRIPT, { steer: 0, gas: 0, front: 0, rear: 0 }, o, { on: true }); },
