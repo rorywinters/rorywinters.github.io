@@ -21,7 +21,7 @@
 // ==========================================================
 import * as THREE from 'three';
 import { buildDirtTrack } from './dirt-track.js?v=3';
-import { makeDirtBike } from './bike.js?v=3';
+import { makeDirtBike } from './bike.js?v=5';
 
 const $ = (id) => document.getElementById(id);
 const Q = new URLSearchParams(location.search);
@@ -206,6 +206,17 @@ function physStep(dt, inp) {
       P.slideT += dt; P.warn = 'REAR WHEEL SLIDING!';
       if (P.slideT > 0.9) return fall('Too much throttle in a turn', 'Too much throttle while leaned over on a flat turn: the back tyre spun and slid out. In flat turns, sit down and roll the throttle on gently ({GAS}, not {FULL}).');
     } else P.slideT = Math.max(0, P.slideT - dt * 2);
+    // ---- mx-14 (Rory): stomp the BACK brake alone and the rear wheel locks and skids. Leaned over or steering, the back end
+    // steps out sideways; hold it locked in a turn and the bike slides out from under you (a low-side).
+    if (v > 4 && inp.rear > 0.8 && inp.front < 0.3) {
+      P.rearLockT = (P.rearLockT || 0) + dt; P.skid = 'rear';
+      if (!P.warn || P.warn === 'NEAR THE GRIP LIMIT') P.warn = 'BACK WHEEL LOCKED: SKIDDING';
+      const turnIn = Math.abs(rel) / DEG + Math.abs(s) * 12;                        // how hard you are leaned / steering
+      const sideKick = Math.sign(rel || s || 1) * Math.min(0.9, 0.12 + turnIn / 40) * Math.min(1, v / 8);
+      P.h += sideKick * dt;                                                           // the tail swings out: the bike yaws
+      P.rearYaw = toward(P.rearYaw || 0, sideKick * 0.5, 2 * dt);
+      if (Math.abs(rel) > 18 * DEG && P.rearLockT > 0.7) return fall('Locked the back brake in a turn', 'You stomped on the back brake while leaned over: the back wheel locked, skidded sideways and the bike slid out. Brake while the bike is straight up, and squeeze the brakes, don\'t stomp.');
+    } else { P.rearLockT = 0; P.rearYaw = toward(P.rearYaw || 0, 0, 3 * dt); }
     // ---- steering: handlebars at walking speed, lean at speed (Road Ready moto/physics.js)
     const a = smooth(kmh, TUNE.BLEND_LOW, TUNE.BLEND_HIGH);
     const barMax = Math.min(TUNE.MAX_BAR * DEG, Math.atan(TUNE.LOW_SPEED_G * G * WB / Math.max(0.01, v * v)));
@@ -260,7 +271,7 @@ function physStep(dt, inp) {
   for (const c of T.colliders) {
     const dx = P.x - c.x, dz = P.z - c.z, rr = c.r + 0.45;
     if (dx * dx + dz * dz < rr * rr) {
-      if (P.v > 6.5) return fall('Ran into the hay bales', 'You ran wide into the hay bales: too fast for the turn. Slow down BEFORE the turn (brake while the bike is straight up), then lean.');
+      if (P.v > 6.5) return fall('Ran into the hay bales', 'You ran wide into the hay bales: too fast for the turn. Slow down BEFORE the turn (brake while the bike is straight up), then lean.', 'over');
       const dd = Math.sqrt(dx * dx + dz * dz) || 1; P.x = c.x + dx / dd * rr; P.z = c.z + dz / dd * rr; P.v = Math.min(P.v, 1); break;
     }
   }
@@ -269,7 +280,7 @@ function physStep(dt, inp) {
   const bumpy = feat && (feat.kind === 'whoops' || feat.kind === 'rollers');
   if (bumpy && !P.stand && kmh > 12) P.bounce += dt * (kmh - 12) / 14 * (feat.kind === 'whoops' ? 1.25 : 0.6);
   else P.bounce = Math.max(0, P.bounce - dt * 0.8);
-  if (P.bounce > 1.6) return fall('Bounced off', 'Sitting down over the ' + (feat ? feat.kind : 'bumps') + ' bounced you off the bike. STAND on the foot pegs ({STAND}) before the bumps, knees bent, and let the bike move under you.');
+  if (P.bounce > 1.6) return fall('Bounced off', 'Sitting down over the ' + (feat ? feat.kind : 'bumps') + ' bounced you off the bike. STAND on the foot pegs ({STAND}) before the bumps, knees bent, and let the bike move under you.', P.pitch > 2 * DEG ? 'back' : 'over');
   hapticsRumble(bumpy && P.v > 3 && !P.fallen);
   // ---- remember a safe spot (to pick the bike up after a fall)
   if (!P.air && Math.abs(P.lean) < 20 * DEG && (P.surf === 'track' || P.surf === 'pad' || P.surf === 'berm') && simT - (SAFE[SAFE.length - 1] || { t: -9 }).t > 0.5) {
@@ -294,9 +305,9 @@ function land(gH) {
   if (airT < 0.28 && drop < 0.45) return;                           // a little skip over a bump
   P.landed = { diff, vn, airT, drop, t: simT };
   if (Math.abs(P.lean) > 26 * DEG) return fall('Landed leaning', 'You landed with the bike leaned over. In the air, keep the bike straight up and the bars straight.');
-  if (vn > (P.stand ? 9 : 7.5)) return fall('Landed too hard', 'That landing was too hard (' + vn.toFixed(1) + ' m/s down into the ground). Land on the downslope of the jump, not on the flat, and STAND so your legs soak it up.');
-  if (diff > 35) return fall('Looped out', 'The front end was way up when you landed (' + Math.round(diff) + '°): the bike looped out. Keep a STEADY throttle on the jump face; don\'t twist it wide open in the air.');
-  if (diff < -30) return fall('Nose dive', 'The front wheel hit first (nose ' + Math.round(-diff) + '° down): a nose dive. Don\'t chop the throttle or brake on the jump face. Keep it steady all the way up.');
+  if (vn > (P.stand ? 9 : 7.5)) return fall('Landed too hard', 'That landing was too hard (' + vn.toFixed(1) + ' m/s down into the ground). Land on the downslope of the jump, not on the flat, and STAND so your legs soak it up.', diff < -8 ? 'over' : diff > 20 ? 'back' : 'side');
+  if (diff > 35) return fall('Looped out', 'The front end was way up when you landed (' + Math.round(diff) + '°): the bike looped out. Keep a STEADY throttle on the jump face; don\'t twist it wide open in the air.', 'back');
+  if (diff < -30) return fall('Nose dive', 'The front wheel hit first (nose ' + Math.round(-diff) + '° down): a nose dive. Don\'t chop the throttle or brake on the jump face. Keep it steady all the way up.', 'over');
   sound('thud', clamp(vn / 6, 0.2, 1)); haptic('bump');
   P.v *= Math.max(0.6, Math.cos(diff * DEG)) * (vn > 3.5 ? 0.92 : 1);
   if (Math.abs(diff) > 12) mistake(diff > 0 ? 'Landed nose high' : 'Landed nose low', 'Land with both wheels together, the bike level with the landing. ' + (diff > 0 ? 'Too much throttle in the air lifts the front.' : 'Chopping the throttle or braking on the face drops the front.'));
@@ -304,9 +315,11 @@ function land(gH) {
   if (!P.stand && vn > 2.2) mistake('Sitting on a landing', 'Stand on the foot pegs for jumps ({STAND}). Your knees and ankles soak up the landing; sitting slams the seat into you.');
   if (L.def && L.def.onLand) L.def.onLand(P.landed);
 }
-function fall(title, why) {
+// mx-14 (Rory): not every crash tips over sideways. kind 'side' = low-side (left or right, whichever way you lean),
+// 'over' = over the handlebars (nose dive, hard landing nose-first, hay bales head-on), 'back' = looped out backwards.
+function fall(title, why, kind) {
   if (P.fallen) return;
-  P.fallen = { t: 0, side: Math.sign(P.lean) || 1, title, why };
+  P.fallen = { t: 0, side: Math.sign(P.lean) || (Math.random() < 0.5 ? -1 : 1), kind: kind || 'side', title, why, pt: 0, throw: 0 };
   P.warn = '';
   FALLS.push({ t: L.t, title, why: KT(why) });
   mistake('FALL: ' + title, why, true);
@@ -314,7 +327,14 @@ function fall(title, why) {
 }
 function fallStep(dt) {
   const F = P.fallen; F.t += dt;
-  P.lean = toward(P.lean, F.side * 80 * DEG, 170 * DEG * dt);
+  if (F.kind === 'side') P.lean = toward(P.lean, F.side * 80 * DEG, 170 * DEG * dt);
+  else {
+    // the bike tips end over end about the wheel on the ground, the rider is thrown, then the bike flops onto its side
+    const want = F.kind === 'over' ? -72 * DEG : 80 * DEG;
+    if (F.t < 0.7) F.pt = toward(F.pt, want, (F.kind === 'over' ? 240 : 180) * DEG * dt);
+    else { F.pt = toward(F.pt, 0, 130 * DEG * dt); P.lean = toward(P.lean, F.side * 80 * DEG, 140 * DEG * dt); }
+    F.throw = Math.min(1, F.t / 0.75);
+  }
   P.v = Math.max(0, P.v - 7 * dt); P.gas = 0;
   if (P.air) { P.vy -= G * dt; P.y += P.vy * dt; const gH = T.heightAt(P.x, P.z); if (P.y <= gH) { P.y = gH; P.air = false; } }
   else P.y = T.heightAt(P.x, P.z);
@@ -1322,7 +1342,8 @@ function cameraFrame(dt) {
   camSnap = false;
 }
 function bikeFrame(dt) {
-  BIKE.set({ x: P.x, y: P.y, z: P.z, h: P.h, pitch: P.pitch, lean: P.lean + (P.fallen ? 0 : 0), bar: clamp(P.bar, -0.6, 0.6), v: P.v, dt, stand: P.stand && !P.fallen, riderLean: P.stand ? -P.lean * 0.15 : 0, showRider: !(SET.cam === 'rider' && !VOC.on) });
+  const FF = P.fallen, fp = FF && FF.pt ? FF.pt : 0, arm = fp < 0 ? WB / 2 : -WB / 2, lift = Math.abs(Math.sin(fp)) * WB / 2, fwd = arm * (1 - Math.cos(fp));
+  BIKE.set({ x: P.x + Math.sin(P.h) * fwd, y: P.y + lift, z: P.z + Math.cos(P.h) * fwd, h: P.h + (P.rearYaw || 0), pitch: P.pitch + fp, thrown: FF && FF.kind !== 'side' ? { t: FF.throw || 0, dir: FF.kind === 'over' ? 1 : -1 } : null, lean: P.lean + (P.fallen ? 0 : 0), bar: clamp(P.bar, -0.6, 0.6), v: P.v, dt, stand: P.stand && !P.fallen, riderLean: P.stand ? -P.lean * 0.15 : 0, showRider: !(SET.cam === 'rider' && !VOC.on) });
   const gH = T.heightAt(P.x, P.z);
   shadowG.position.set(P.x, gH + 0.03, P.z); shadowG.rotation.y = P.h;
   const hgt = Math.max(0, P.y - gH); shadow.material.opacity = clamp(0.38 - hgt * 0.08, 0.1, 0.38); shadow.scale.set(0.9 + hgt * 0.1, 2.2 + hgt * 0.1, 1);
@@ -1432,7 +1453,7 @@ window.MX = {
   release(code) { keys.delete(code); },
   vocab(on) { setVocab(on); return VOC.on; },
   labels() { return [...VOC.els.entries()].filter(([, e]) => e.style.display !== 'none').map(([k]) => k); },
-  fall(why) { fall('Test', why || 'forced by the test hook'); },
+  fall(why, kind) { fall('Test', why || 'forced by the test hook', kind); },
   tilt(o) { TILT.ext = o; },
   pad: PAD, padPoll, AUTO, SET, KT,
   keyGuide() { const g = $('keyGuide'); return { shown: !g.hidden, rows: [...$('kgRows').children].map(e => e.textContent), hit: [...$('kgRows').querySelectorAll('.hit')].map(e => e.dataset.k), padHit: [...$('kgPad').querySelectorAll('.cs.hit')].map(e => e.dataset.c) }; },

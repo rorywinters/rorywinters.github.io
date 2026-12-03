@@ -181,6 +181,11 @@ export function makeDirtBike(THREE, opts = {}) {
       standNow += Math.max(-0.08, Math.min(0.08, tgt - standNow));
       gripsFollowBars(); pose(standNow);
       rider.rotation.z = (o.riderLean || 0);
+      // mx-14: thrown off in a crash. dir 1 = over the bars (forward), -1 = off the back.
+      if (o.thrown) {      // the rider flies free of the bike, so undo the bike's pitch for him (he doesn't cartwheel with it)
+        const t = o.thrown.t, d = o.thrown.dir, p = o.pitch || 0, y = Math.sin(t * Math.PI) * 0.5 - t * 0.75, z = d * t * 1.9;
+        rider.position.set(0, y * Math.cos(p) - z * Math.sin(p), y * Math.sin(p) + z * Math.cos(p)); rider.rotation.x = p + d * t * 1.7; }
+      else { rider.position.set(0, 0, 0); rider.rotation.x = 0; }
       // mx-11: in the rider's-eye view, hide the body but keep the forearms and gloves on the grips (like looking down at your own arms)
       const full = o.showRider !== false; rider.visible = true;
       for (const c of rider.children) c.visible = full;
