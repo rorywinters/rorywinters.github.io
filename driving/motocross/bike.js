@@ -150,12 +150,14 @@ export function makeDirtBike(THREE, opts = {}) {
   const gripL = v3(0.4, 1.33, 0.36), gripR = v3(-0.4, 1.33, 0.36);
   function gripsFollowBars() { roll.updateMatrixWorld(true); for (const [i, g] of [[0, gripL], [1, gripR]]) { gripMk[i].getWorldPosition(g); roll.worldToLocal(g); } }
   let standNow = 0, footNow = 0;   // footNow: -1..1, the inside foot put out in a turn (mx-16; + = left foot)
+  const JL = {};                // mx-30: the joints of the current pose (rider space), for the ragdoll
   function pose(st) {          // st 0 = sitting, 1 = standing (blend)
     const hip = v3(0, 1.08 + 0.32 * st, -0.24 + 0.17 * st);
     const lean = 0.35 + 0.15 * st;                        // forward lean of the torso
     const sh = hip.clone().add(v3(0, Math.cos(lean) * 0.48, Math.sin(lean) * 0.48));
     R.torso.position.copy(hip).add(sh).multiplyScalar(0.5); R.torso.rotation.set(lean, 0, 0);
     R.helmet.position.copy(sh).add(v3(0, 0.17, 0.08));
+    JL.pelvis = hip.clone(); JL.neck = sh.clone(); JL.head = R.helmet.position.clone();
     for (const sx of [-1, 1]) {
       const S = sh.clone().add(v3(sx * 0.2, -0.04, 0)), G = sx > 0 ? gripL : gripR;
       const E = S.clone().lerp(G, 0.5).add(v3(sx * 0.14, -0.06 + 0.05 * st, -0.08));
@@ -168,12 +170,15 @@ export function makeDirtBike(THREE, opts = {}) {
       if (out > 0) F.lerp(v3(sx * 0.62, 0.16, 0.42), out);                   // leg out to the side and forward, boot near the ground
       const K = Hp.clone().lerp(F, 0.5).add(v3(sx * 0.1, 0.02, 0.22 - 0.08 * st));
       place(R.parts[sx > 0 ? 'thL' : 'thR'], Hp, K); place(R.parts[sx > 0 ? 'shL' : 'shR'], K, F);
+      const sfx = sx > 0 ? 'L' : 'R'; JL['sh' + sfx] = S.clone(); JL['el' + sfx] = E.clone(); JL['ha' + sfx] = G.clone(); JL['hip' + sfx] = Hp.clone(); JL['kn' + sfx] = K.clone(); JL['ft' + sfx] = F.clone();
     }
   }
   pose(0);
   let dist = 0;
   return {
-    root, yaw, pitch, roll, steer, rider, anchors, front, rear,
+    root, yaw, pitch, roll, steer, rider, anchors, front, rear, MAT,
+    // mx-30: world positions of the rider's joints right now (the ragdoll starts from these)
+    joints() { root.updateMatrixWorld(true); const out = {}; for (const k in JL) out[k] = rider.localToWorld(JL[k].clone()); return out; },
     set(o) {
       // o: { x, y, z, h, pitch, lean, bar, v, dt, stand (0/1), riderLean (extra body lean) }
       root.position.set(o.x, o.y, o.z); yaw.rotation.y = o.h; pitch.rotation.x = -(o.pitch || 0); roll.rotation.z = o.lean || 0;
@@ -202,7 +207,7 @@ export function makeDirtBike(THREE, opts = {}) {
         rider.matrixAutoUpdate = false; rider.matrix.multiplyMatrices(PR, M); rider.matrixWorldNeedsUpdate = true;
       } else { rider.matrixAutoUpdate = true; rider.position.set(0, 0, 0); rider.rotation.x = 0; }
       // mx-11: in the rider's-eye view, hide the body but keep the forearms and gloves on the grips (like looking down at your own arms)
-      const full = o.showRider !== false; rider.visible = true;
+      const full = o.showRider !== false; rider.visible = !o.hideRider;   // mx-30: hidden while the ragdoll is off the bike
       for (const c of rider.children) c.visible = full;
       for (const c of [R.parts.faL, R.parts.faR, R.handL, R.handR, R.cuffL, R.cuffR]) c.visible = true;
     },

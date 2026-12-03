@@ -21,7 +21,8 @@
 // ==========================================================
 import * as THREE from 'three';
 import { buildDirtTrack } from './dirt-track.js?v=9';
-import { makeDirtBike } from './bike.js?v=9';
+import { makeDirtBike } from './bike.js?v=10';
+import { makeRagdoll } from './ragdoll.js?v=1';
 
 const $ = (id) => document.getElementById(id);
 const Q = new URLSearchParams(location.search);
@@ -80,6 +81,7 @@ const T = buildDirtTrack(THREE, { layout: TRACK, dir: SET.ovalDir === 'right' ? 
 scene.add(T.group);
 const BIKE = makeDirtBike(THREE, { number: '17' });
 scene.add(BIKE.root);
+const RAG = makeRagdoll(THREE, scene, BIKE.MAT);      // mx-30 (Rory): ragdoll crashes instead of a stiff tumble
 const shadowG = new THREE.Group(); scene.add(shadowG);
 const shadow = new THREE.Mesh(new THREE.CircleGeometry(0.5, 20), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.35, depthWrite: false }));
 shadow.rotation.x = -Math.PI / 2; shadow.scale.set(0.9, 2.2, 1); shadowG.add(shadow);
@@ -393,7 +395,7 @@ function fallStep(dt) {
   if (P.air) { P.vy -= G * dt; P.y += P.vy * dt; const gH = T.heightAt(P.x, P.z); if (P.y <= gH) { P.y = gH; P.air = false; } }
   else P.y = T.heightAt(P.x, P.z);
   P.x += Math.sin(P.h) * P.v * dt; P.z += Math.cos(P.h) * P.v * dt;
-  if (F.t > 1.5) { P.fallen = null; putBack(); showTip('FALL: ' + F.title, F.why + ' (The bike was picked up for you.)', true); }
+  if (F.t > 2.4) { P.fallen = null; putBack(); showTip('FALL: ' + F.title, F.why + ' (The bike was picked up for you.)', true); }
 }
 function putBack() {
   const sp = SAFE[0] || { x: P.x, z: P.z, h: P.h };
@@ -1584,8 +1586,15 @@ function dustFrame(dt) {
 }
 function bikeFrame(dt) {
   dustFrame(dt);
+  // mx-30: in a crash the rider comes off as a RAGDOLL (ragdoll.js) that keeps the bike's speed, is thrown, and flops to a stop
+  if (P.fallen && !P.fallen.rag) {
+    P.fallen.rag = true;
+    RAG.start(BIKE.joints(), new THREE.Vector3(Math.sin(P.h) * P.v, P.air ? P.vy : 0, Math.cos(P.h) * P.v), P.fallen.kind, P.fallen.side);
+  }
+  if (!P.fallen && RAG.active) RAG.stop();
+  if (RAG.active) RAG.step(dt, T.heightAt);
   const FF = P.fallen, fp = FF && FF.pt ? FF.pt : (P.air ? 0 : (P.wh || 0)), arm = fp < 0 ? WB / 2 : -WB / 2, lift = Math.abs(Math.sin(fp)) * WB / 2, fwd = arm * (1 - Math.cos(fp));
-  BIKE.set({ x: P.x + Math.sin(P.h) * fwd, y: P.y + lift, z: P.z + Math.cos(P.h) * fwd, h: P.h + (P.rearYaw || 0) + (P.fallen ? 0 : (P.slideAng || 0)), pitch: P.pitch + fp, thrown: FF ? { t: FF.throw || 0, dir: FF.kind === 'over' ? 1 : FF.kind === 'back' ? -1 : 0, side: FF.side } : null, lean: P.lean + (P.fallen ? 0 : 0), bar: clamp(P.bar, -0.6, 0.6), v: P.v, dt, stand: P.stand && !P.fallen, footOut: P.fallen || P.air ? 0 : -Math.sign(P.lean) * clamp(Math.max((P.slip || 0) * 2, !P.stand && Math.abs(P.lean) > 14 * DEG && P.v < 12 ? 0.8 : 0), 0, 1), riderLean: P.stand ? -P.lean * 0.15 : 0, showRider: !(SET.cam === 'rider' && !VOC.on) });
+  BIKE.set({ x: P.x + Math.sin(P.h) * fwd, y: P.y + lift, z: P.z + Math.cos(P.h) * fwd, h: P.h + (P.rearYaw || 0) + (P.fallen ? 0 : (P.slideAng || 0)), pitch: P.pitch + fp, thrown: null, hideRider: RAG.active, lean: P.lean + (P.fallen ? 0 : 0), bar: clamp(P.bar, -0.6, 0.6), v: P.v, dt, stand: P.stand && !P.fallen, footOut: P.fallen || P.air ? 0 : -Math.sign(P.lean) * clamp(Math.max((P.slip || 0) * 2, !P.stand && Math.abs(P.lean) > 14 * DEG && P.v < 12 ? 0.8 : 0), 0, 1), riderLean: P.stand ? -P.lean * 0.15 : 0, showRider: !(SET.cam === 'rider' && !VOC.on) });
   const gH = T.heightAt(P.x, P.z);
   shadowG.position.set(P.x, gH + 0.03, P.z); shadowG.rotation.y = P.h;
   const hgt = Math.max(0, P.y - gH); shadow.material.opacity = clamp(0.38 - hgt * 0.08, 0.1, 0.38); shadow.scale.set(0.9 + hgt * 0.1, 2.2 + hgt * 0.1, 1);
