@@ -153,6 +153,15 @@
   "from": "shots/3dviewport-sidebar-tabs.png"
  },
  {
+  "file": "icon-nav-gizmo.png",
+  "name": "Navigation gizmo (axis ball)",
+  "what": "Drag it to turn the view; click a coloured dot to look straight along that axis",
+  "where": "Top right of the 3D Viewport",
+  "menu": "Drag the ball (Shortcut: hold the middle mouse button and drag)",
+  "version": "Blender 5.3",
+  "from": "shots/navigation-gizmo.png"
+ },
+ {
   "file": "icon-nav-zoom.png",
   "name": "Zoom",
   "what": "Drag to zoom the view",

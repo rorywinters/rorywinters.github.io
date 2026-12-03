@@ -55,7 +55,7 @@ This lesson has no amber or red settings.
 | **Blender menu** ![Blender menu icon: the white Blender logo](../../assets/blender5.3/icon-blender-menu.png) | The Blender logo at the far left of the top bar, left of **File** |
 | **Help** menu | Top bar, after **Window**. Items with a globe ![Globe with a mouse arrow: opens a web page](../../assets/blender5.3/icon-online-manual.png) open a web page (Manual, Release Notes). |
 | **3D Viewport** ![3D Viewport icon: a grey sphere with axis lines](../../assets/blender5.3/icon-editor-3d-viewport.png) | The big area in the middle. Its icon sits at its top-left corner. |
-| **Navigation buttons** | Top-right of the 3D Viewport: a ball with coloured X, Y, Z dots, then the magnifying glass ![Zoom button: a magnifying glass](../../assets/blender5.3/icon-nav-zoom.png) and the hand ![Move button: a white hand](../../assets/blender5.3/icon-nav-pan.png) under it |
+| **Navigation buttons** | Top-right of the 3D Viewport: the ball of coloured dots ![Navigation gizmo: a ball of coloured dots, red X, green Y, blue Z](../../assets/blender5.3/icon-nav-gizmo.png) (red X, green Y, blue Z), then the magnifying glass ![Zoom button: a magnifying glass](../../assets/blender5.3/icon-nav-zoom.png) and the hand ![Move button: a white hand](../../assets/blender5.3/icon-nav-pan.png) under it |
 | **Outliner** ![Outliner icon: a list with a tree of lines](../../assets/blender5.3/icon-editor-outliner.png) | Top-right of the window. Rows show ![Mesh object icon: an orange triangle](../../assets/blender5.3/icon-object-mesh.png) meshes, ![Camera object icon: an orange camera](../../assets/blender5.3/icon-object-camera.png) cameras and ![Light object icon: an orange light bulb](../../assets/blender5.3/icon-object-light.png) lights. |
 | **Sidebar** (N panel) | Right edge of the 3D Viewport. **View → Sidebar** (Shortcut: N) |
 | **Item** tab | Top tab on the right edge of the Sidebar |
@@ -128,7 +128,7 @@ The Outliner ![Outliner icon: a list with a tree of lines](../../assets/blender5
 
 The navigation buttons sit at the top-right of the 3D Viewport.
 
-1. **Turn the view:** press and hold on the ball with the coloured X, Y and Z dots, and drag. The scene turns around the cube. (Shortcut: hold the middle mouse button and drag)
+1. **Turn the view:** press and hold on the ball of coloured dots ![Navigation gizmo: a ball of coloured dots, red X, green Y, blue Z](../../assets/blender5.3/icon-nav-gizmo.png) (red X, green Y, blue Z), and drag. The scene turns around the cube. (Shortcut: hold the middle mouse button and drag)
 2. **Zoom:** press and hold on the **magnifying glass** ![Zoom button: a magnifying glass](../../assets/blender5.3/icon-nav-zoom.png) and drag up and down. The cube gets bigger and smaller. (Shortcut: roll the mouse wheel)
 3. **Move sideways:** press and hold on the **hand** ![Move button: a white hand](../../assets/blender5.3/icon-nav-pan.png) and drag. The whole view slides. (Shortcut: hold Shift and the middle mouse button and drag)
 4. If you get lost, choose **View → Frame All** (Shortcut: Home). The view jumps back to show everything.
