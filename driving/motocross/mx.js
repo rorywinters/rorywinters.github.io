@@ -32,7 +32,7 @@ const toward = (x, t, r) => (Math.abs(t - x) <= r ? t : x + Math.sign(t - x) * r
 const fmtT = (t) => { const m = Math.floor(t / 60), s = t - m * 60; return m + ':' + (s < 10 ? '0' : '') + s.toFixed(1); };
 
 // ---------- settings (saved in this browser; ?mode=test etc. override) ----------
-const SET = Object.assign({ ovalDir: 'left', bike: '250', diff: 'learner', mode: 'practice', cam: 'chase', sound: 'on', touch: 'auto', pad: 'auto', keys: 'on' },
+const SET = Object.assign({ ovalDir: 'left', bike: '250', diff: 'learner', mode: 'practice', cam: 'chase', zoom: 'normal', sound: 'on', touch: 'auto', pad: 'auto', keys: 'on' },
   (() => { try { return JSON.parse(localStorage.getItem('mx-settings') || '{}'); } catch (e) { return {}; } })());
 for (const k of Object.keys(SET)) if (Q.get(k)) SET[k] = Q.get(k);
 if (SET.pad === 'standard') SET.pad = 'auto';                          // mx-1 setting names
@@ -97,7 +97,7 @@ const P = {};
 function resetBike(x, z, h, opt = {}) {
   Object.assign(P, {
     x, z, h, y: T.heightAt(x, z), v: opt.v || 0, vy: 0, air: false, airT: 0, maxY: 0, lean: 0, bar: 0, barLow: 0, steerK: 0, steerKV: 0,
-    pitch: 0, pitchCtl: 0, gas: 0, gasK: 0, front: 0, rear: 0, stand: false, engine: !!opt.engine, kill: opt.kill || 'run',
+    pitch: 0, pitchCtl: 0, wh: 0, whV: 0, gas: 0, gasK: 0, front: 0, rear: 0, stand: false, engine: !!opt.engine, kill: opt.kill || 'run',
     fallen: null, yawRate: 0, counter: 0, bounce: 0, slideT: 0, overT: 0, warn: '', s: 0, d: 0, surf: 'pad', mu: 0.8, bank: 0, lip: null,
     skid: '', hold: !!opt.hold, landed: null, grip: 0,
   });
@@ -193,11 +193,28 @@ function physStep(dt, inp) {
     if (nv < 0) nv = 0;
     if (nv < 0.05 && (inp.front + inp.rear > 0.1 || gas < 0.03)) nv = 0;
     P.v = nv;
+    // ---- mx-28 (Rory, Dec 2 2026): WHEELIE / CATWALK. "If you give it too much, I want the front end to come up and possibly go over."
+    // The bike pivots on the back wheel. Throttle (drive) lifts the front; gravity pulls it down until the BALANCE POINT (about 50°),
+    // past which it keeps going over. Feather the throttle to hold it (a catwalk); the REAR BRAKE pulls the front down.
+    // Sitting back makes it come up easier than standing (weight forward). Past 80° you loop out (fall over backwards).
+    {
+      const aD = P.engine ? gas * TUNE.POW * Math.max(0, 1 - v / TUNE.VMAX) * (v < 3 ? 0.75 + v / 12 : 1) : 0;
+      // only the top of the throttle lifts the front (W alone = steady throttle never wheelies; Shift + W / full slider can)
+      const lift = aD * clamp((gas - 0.75) / 0.25, 0, 1) * 1.35 * clamp(1 - kmh / 75, 0.2, 1);   // higher gears (faster) lift less
+      const b0 = (P.stand ? 56 : 62) * DEG, phi = b0 + P.wh * (90 * DEG - b0) / (55 * DEG);   // balance point about 55°
+      let tq = 0.5 * (lift * Math.sin(phi) - G * Math.cos(phi)) - 2.2 * P.whV - inp.rear * TUNE.REAR * 1.2 * Math.sin(phi) - (gas < 0.03 && P.engine ? 0.5 : 0);
+      if (P.wh <= 0 && tq <= 0) { P.wh = 0; P.whV = 0; }
+      else {
+        P.whV += tq * dt; P.wh += P.whV * dt;
+        if (P.wh < 0) { P.wh = 0; P.whV = 0; }
+        if (P.wh > 80 * DEG) { const w = P.wh; fall('Looped out', 'Too much throttle: the front came up past the balance point and the bike went over backwards. To hold a wheelie (a catwalk), ease off the throttle as the front rises, and tap the REAR brake ({REAR}) to bring the front down.', 'back'); if (P.fallen) P.fallen.pt = w; P.wh = 0; P.whV = 0; return; }
+      }
+    }
     // ---- grip limit: too much lean = low-side
     const standFlat = P.stand && feat && feat.kind === 'flat' && Math.abs(P.lean) > 18 * DEG;
     const muEff = P.mu * (standFlat ? 0.92 : 1);
     P.grip = lat / muEff;
-    P.warn = '';
+    P.warn = P.wh > 50 * DEG ? 'TOO HIGH! Ease off or tap the REAR brake' : P.wh > 6 * DEG ? 'WHEELIE!' : '';
     if (v > 2 && lat > muEff) {
       P.overT += dt; P.warn = 'SLIDING!';
       if (P.overT > 1.2) return fall('Too much lean', 'Too much lean (' + Math.round(Math.abs(P.lean) / DEG) + '°) for the grip on ' + SURF_NAME[surf] + '. The tyres slid out: a low-side. Go slower into the turn, so you need less lean' + (surf === 'loose' || surf === 'grass' ? ', and stay on the packed dirt.' : '.'));
@@ -273,6 +290,7 @@ function physStep(dt, inp) {
     if (P.v < 0.05) P.lean = toward(P.lean, 0, 20 * DEG * dt);
   } else {
     // ---- in the air: no steering; the bike keeps its heading. Throttle lifts the front, the rear brake drops it.
+    if (P.wh) { P.pitch += P.wh; P.wh = 0; P.whV = 0; }      // mx-28: a wheelie off a lip becomes nose-up in the air
     P.v = Math.max(0, P.v - TUNE.DRAG * P.v * P.v * dt);
     P.lean = toward(P.lean, s * 8 * DEG, 25 * DEG * dt);
     P.bar = toward(P.bar, 0, 1 * dt); P.counter = 0; P.yawRate = 0; P.warn = '';
@@ -986,7 +1004,7 @@ function standTick() {
   else if (!h && STH.prev && P.stand) { P.stand = false; haptic('tap'); }
   STH.prev = h;
 }
-function toggleView() { SET.cam = SET.cam === 'chase' ? 'rider' : 'chase'; saveSet(); $('sCam').value = SET.cam; camSnap = true; }
+function toggleView() { SET.cam = SET.cam === 'chase' ? 'rider' : 'chase'; saveSet(); $('sCam').value = SET.cam; if ($('sCam2')) $('sCam2').value = SET.cam; camSnap = true; say(SET.cam === 'rider' ? 'Rider view (helmet)' : 'Chase view', 1.2); }
 function togglePause() { S.paused = !S.paused; say(S.paused ? 'PAUSED (P)' : 'Go!', S.paused ? 1e9 : 1); }
 function openList() { $('mlistSum').textContent = MISTAKES.length ? `${MISTAKES.length} mistake${MISTAKES.length === 1 ? '' : 's'} so far.` : 'No mistakes so far.'; fillList($('mlistOl')); $('mlistCard').hidden = false; }
 function anyCard() { return !$('startCard').hidden || !$('doneCard').hidden || !$('mlistCard').hidden; }
@@ -1466,6 +1484,7 @@ function hud(dt) {
 let camSnap = true;
 const camPos = new THREE.Vector3(), camLook = new THREE.Vector3();
 let camH = 0;
+const ZOOM = { close: 0.7, normal: 1, far: 1.4, vfar: 1.9 };          // mx-28 (Rory): "set how far I'm zooming in" (chase view)
 function cameraFrame(dt) {
   const fx = Math.sin(P.h), fz = Math.cos(P.h);
   const k = camSnap ? 1 : 1 - Math.exp(-dt / 0.25);
@@ -1484,7 +1503,7 @@ function cameraFrame(dt) {
     const up = BIKE.roll.localToWorld(new THREE.Vector3(0, 1, 0)).sub(BIKE.roll.localToWorld(new THREE.Vector3(0, 0, 0)));
     camera.position.copy(eye); camera.up.set(0, 1, 0).lerp(up, 0.5).normalize(); camera.lookAt(look);
   } else {
-    const back = 5.4, up = 2.2;
+    const z = ZOOM[SET.zoom] || 1, back = 5.4 * z, up = 2.2 * (0.55 + 0.45 * z);   // mx-28 (Rory): ZOOM setting
     const gy = Math.max(P.y, T.heightAt(P.x - cx * back, P.z - cz * back));
     const tp = new THREE.Vector3(P.x - cx * back, gy + up, P.z - cz * back);
     camPos.lerp(tp, k); camera.position.copy(camPos);
@@ -1535,7 +1554,7 @@ function dustFrame(dt) {
 }
 function bikeFrame(dt) {
   dustFrame(dt);
-  const FF = P.fallen, fp = FF && FF.pt ? FF.pt : 0, arm = fp < 0 ? WB / 2 : -WB / 2, lift = Math.abs(Math.sin(fp)) * WB / 2, fwd = arm * (1 - Math.cos(fp));
+  const FF = P.fallen, fp = FF && FF.pt ? FF.pt : (P.air ? 0 : (P.wh || 0)), arm = fp < 0 ? WB / 2 : -WB / 2, lift = Math.abs(Math.sin(fp)) * WB / 2, fwd = arm * (1 - Math.cos(fp));
   BIKE.set({ x: P.x + Math.sin(P.h) * fwd, y: P.y + lift, z: P.z + Math.cos(P.h) * fwd, h: P.h + (P.rearYaw || 0) + (P.fallen ? 0 : (P.slideAng || 0)), pitch: P.pitch + fp, thrown: FF ? { t: FF.throw || 0, dir: FF.kind === 'over' ? 1 : FF.kind === 'back' ? -1 : 0, side: FF.side } : null, lean: P.lean + (P.fallen ? 0 : 0), bar: clamp(P.bar, -0.6, 0.6), v: P.v, dt, stand: P.stand && !P.fallen, footOut: P.fallen || P.air ? 0 : -Math.sign(P.lean) * clamp(Math.max((P.slip || 0) * 2, !P.stand && Math.abs(P.lean) > 14 * DEG && P.v < 12 ? 0.8 : 0), 0, 1), riderLean: P.stand ? -P.lean * 0.15 : 0, showRider: !(SET.cam === 'rider' && !VOC.on) });
   const gH = T.heightAt(P.x, P.z);
   shadowG.position.set(P.x, gH + 0.03, P.z); shadowG.rotation.y = P.h;
@@ -1601,7 +1620,7 @@ function setupMenus() {
   $('viewBtn').onclick = () => toggleView();
   $('vocabBtn').onclick = () => setVocab(!VOC.on);
   const bindSel = (id, key, after) => { const e = $(id); e.value = SET[key]; e.onchange = () => { SET[key] = e.value; saveSet(); paintMode(); if (after) after(); e.blur(); }; };
-  bindSel('sDiff', 'diff'); bindSel('sMode', 'mode'); bindSel('sCam', 'cam', () => { camSnap = true; }); bindSel('sSound', 'sound', () => { if (SET.sound !== 'on') audioStop(false); else startAudio(); });
+  bindSel('sDiff', 'diff'); bindSel('sMode', 'mode'); bindSel('sCam', 'cam', () => { camSnap = true; for (const id of ['sCam2']) { const e = $(id); if (e) e.value = SET.cam; } }); bindSel('sCam2', 'cam', () => { camSnap = true; $('sCam').value = SET.cam; }); bindSel('sZoom', 'zoom', () => { camSnap = true; $('sZoom2').value = SET.zoom; }); bindSel('sZoom2', 'zoom', () => { camSnap = true; $('sZoom').value = SET.zoom; }); bindSel('sSound', 'sound', () => { if (SET.sound !== 'on') audioStop(false); else startAudio(); });
   bindSel('sBike', 'bike', applyBike); bindSel('sBike2', 'bike', applyBike); bindSel('sBike3', 'bike', () => { applyBike(); say('Bike: ' + (BIKES[SET.bike] || BIKES['250']).name, 1.5); }); applyBike();
   bindSel('sTouch', 'touch', () => { setupTouchClass(); cmDirty(); }); bindSel('sPad', 'pad', () => cmDirty()); bindSel('sKeys', 'keys', () => cmDirty());
   $('keysBtn').onclick = () => toggleKeys();
