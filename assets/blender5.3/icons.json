@@ -6,7 +6,14 @@
   "where": "Windows desktop",
   "menu": "Double-click it",
   "version": "Blender 5.3",
-  "from": "shots/desktop-shortcut.png"
+  "from": "shots/desktop-shortcut.png",
+  "shot": "shots/desktop-shortcut.png",
+  "box": [
+   0,
+   0,
+   77,
+   65
+  ]
  },
  {
   "file": "icon-blender-menu.png",
@@ -15,7 +22,14 @@
   "where": "Top bar, far left (the Blender logo, left of File)",
   "menu": "Blender menu → Splash Screen",
   "version": "Blender 5.3",
-  "from": "shots/blender-menu.png"
+  "from": "shots/blender-menu.png",
+  "shot": "shots/blender-menu.png",
+  "box": [
+   1,
+   1,
+   26,
+   24
+  ]
  },
  {
   "file": "icon-editor-3d-viewport.png",
@@ -24,7 +38,14 @@
   "where": "Top left corner of the 3D Viewport",
   "menu": "Click the icon, pick an editor",
   "version": "Blender 5.3",
-  "from": "shots/3dviewport-sidebar-tabs.png"
+  "from": "shots/3dviewport-sidebar-tabs.png",
+  "shot": "shots/3dviewport-sidebar-tabs.png",
+  "box": [
+   15,
+   66,
+   27,
+   24
+  ]
  },
  {
   "file": "icon-object-mode.png",
@@ -33,7 +54,14 @@
   "where": "3D Viewport header, top left",
   "menu": "Mode drop-down (Shortcut: Ctrl Tab)",
   "version": "Blender 5.3",
-  "from": "shots/3dviewport-sidebar-tabs.png"
+  "from": "shots/3dviewport-sidebar-tabs.png",
+  "shot": "shots/3dviewport-sidebar-tabs.png",
+  "box": [
+   62,
+   66,
+   24,
+   24
+  ]
  },
  {
   "file": "icon-orientation-global.png",
@@ -42,7 +70,14 @@
   "where": "3D Viewport header, middle",
   "menu": "Global drop-down",
   "version": "Blender 5.3",
-  "from": "shots/3dviewport-sidebar-tabs.png"
+  "from": "shots/3dviewport-sidebar-tabs.png",
+  "shot": "shots/3dviewport-sidebar-tabs.png",
+  "box": [
+   636,
+   66,
+   24,
+   24
+  ]
  },
  {
   "file": "icon-pivot-point.png",
@@ -51,7 +86,14 @@
   "where": "3D Viewport header, middle",
   "menu": "Pivot drop-down (Shortcut: .)",
   "version": "Blender 5.3",
-  "from": "shots/3dviewport-sidebar-tabs.png"
+  "from": "shots/3dviewport-sidebar-tabs.png",
+  "shot": "shots/3dviewport-sidebar-tabs.png",
+  "box": [
+   739,
+   66,
+   33,
+   24
+  ]
  },
  {
   "file": "icon-snap-magnet.png",
@@ -60,7 +102,14 @@
   "where": "3D Viewport header, middle",
   "menu": "Magnet button (Shortcut: Shift Tab)",
   "version": "Blender 5.3",
-  "from": "shots/3dviewport-sidebar-tabs.png"
+  "from": "shots/3dviewport-sidebar-tabs.png",
+  "shot": "shots/3dviewport-sidebar-tabs.png",
+  "box": [
+   780,
+   64,
+   28,
+   26
+  ]
  },
  {
   "file": "icon-snap-increment.png",
@@ -69,7 +118,14 @@
   "where": "Just right of the magnet",
   "menu": "Click the chevron beside it",
   "version": "Blender 5.3",
-  "from": "shots/3dviewport-sidebar-tabs.png"
+  "from": "shots/3dviewport-sidebar-tabs.png",
+  "shot": "shots/3dviewport-sidebar-tabs.png",
+  "box": [
+   808,
+   66,
+   23,
+   23
+  ]
  },
  {
   "file": "icon-proportional-editing.png",
@@ -78,7 +134,14 @@
   "where": "3D Viewport header, right of snapping",
   "menu": "Circle-dot button (Shortcut: O)",
   "version": "Blender 5.3",
-  "from": "shots/3dviewport-sidebar-tabs.png"
+  "from": "shots/3dviewport-sidebar-tabs.png",
+  "shot": "shots/3dviewport-sidebar-tabs.png",
+  "box": [
+   852,
+   64,
+   28,
+   26
+  ]
  },
  {
   "file": "icon-viewport-visibility.png",
@@ -87,7 +150,14 @@
   "where": "3D Viewport header, right side",
   "menu": "Eye-arrow drop-down",
   "version": "Blender 5.3",
-  "from": "shots/3dviewport-sidebar-tabs.png"
+  "from": "shots/3dviewport-sidebar-tabs.png",
+  "shot": "shots/3dviewport-sidebar-tabs.png",
+  "box": [
+   1255,
+   66,
+   29,
+   24
+  ]
  },
  {
   "file": "icon-gizmos.png",
@@ -96,7 +166,14 @@
   "where": "3D Viewport header, right side",
   "menu": "Gizmo button",
   "version": "Blender 5.3",
-  "from": "shots/3dviewport-sidebar-tabs.png"
+  "from": "shots/3dviewport-sidebar-tabs.png",
+  "shot": "shots/3dviewport-sidebar-tabs.png",
+  "box": [
+   1302,
+   64,
+   26,
+   26
+  ]
  },
  {
   "file": "icon-overlays.png",
@@ -105,7 +182,14 @@
   "where": "3D Viewport header, right side",
   "menu": "Overlays button (Shortcut: Shift Alt Z)",
   "version": "Blender 5.3",
-  "from": "shots/3dviewport-sidebar-tabs.png"
+  "from": "shots/3dviewport-sidebar-tabs.png",
+  "shot": "shots/3dviewport-sidebar-tabs.png",
+  "box": [
+   1357,
+   64,
+   27,
+   26
+  ]
  },
  {
   "file": "icon-xray.png",
@@ -114,7 +198,14 @@
   "where": "3D Viewport header, left of the shading buttons",
   "menu": "X-ray button (Shortcut: Alt Z)",
   "version": "Blender 5.3",
-  "from": "shots/3dviewport-sidebar-tabs.png"
+  "from": "shots/3dviewport-sidebar-tabs.png",
+  "shot": "shots/3dviewport-sidebar-tabs.png",
+  "box": [
+   1412,
+   64,
+   26,
+   26
+  ]
  },
  {
   "file": "icon-shading-wireframe.png",
@@ -123,7 +214,14 @@
   "where": "3D Viewport header, far right",
   "menu": "View shading buttons (Shortcut: Z)",
   "version": "Blender 5.3",
-  "from": "shots/3dviewport-sidebar-tabs.png"
+  "from": "shots/3dviewport-sidebar-tabs.png",
+  "shot": "shots/3dviewport-sidebar-tabs.png",
+  "box": [
+   1444,
+   64,
+   24,
+   26
+  ]
  },
  {
   "file": "icon-shading-solid.png",
@@ -132,7 +230,14 @@
   "where": "3D Viewport header, far right",
   "menu": "View shading buttons (Shortcut: Z)",
   "version": "Blender 5.3",
-  "from": "shots/3dviewport-sidebar-tabs.png"
+  "from": "shots/3dviewport-sidebar-tabs.png",
+  "shot": "shots/3dviewport-sidebar-tabs.png",
+  "box": [
+   1468,
+   64,
+   24,
+   26
+  ]
  },
  {
   "file": "icon-shading-material-preview.png",
@@ -141,7 +246,14 @@
   "where": "3D Viewport header, far right",
   "menu": "View shading buttons (Shortcut: Z)",
   "version": "Blender 5.3",
-  "from": "shots/3dviewport-sidebar-tabs.png"
+  "from": "shots/3dviewport-sidebar-tabs.png",
+  "shot": "shots/3dviewport-sidebar-tabs.png",
+  "box": [
+   1492,
+   64,
+   24,
+   26
+  ]
  },
  {
   "file": "icon-shading-rendered.png",
@@ -150,7 +262,14 @@
   "where": "3D Viewport header, far right",
   "menu": "View shading buttons (Shortcut: Z)",
   "version": "Blender 5.3",
-  "from": "shots/3dviewport-sidebar-tabs.png"
+  "from": "shots/3dviewport-sidebar-tabs.png",
+  "shot": "shots/3dviewport-sidebar-tabs.png",
+  "box": [
+   1516,
+   64,
+   24,
+   26
+  ]
  },
  {
   "file": "icon-nav-gizmo.png",
@@ -159,7 +278,14 @@
   "where": "Top right of the 3D Viewport",
   "menu": "Drag the ball (Shortcut: hold the middle mouse button and drag)",
   "version": "Blender 5.3",
-  "from": "shots/navigation-gizmo.png"
+  "from": "shots/navigation-gizmo.png",
+  "shot": "shots/3dviewport-sidebar-tabs.png",
+  "box": [
+   1095,
+   122,
+   121,
+   120
+  ]
  },
  {
   "file": "icon-nav-zoom.png",
@@ -168,7 +294,14 @@
   "where": "Right side of the 3D Viewport, under the axis gizmo",
   "menu": "Drag the magnifier (Shortcut: scroll wheel)",
   "version": "Blender 5.3",
-  "from": "shots/3dviewport-sidebar-tabs.png"
+  "from": "shots/3dviewport-sidebar-tabs.png",
+  "shot": "shots/3dviewport-sidebar-tabs.png",
+  "box": [
+   1185,
+   246,
+   27,
+   30
+  ]
  },
  {
   "file": "icon-nav-pan.png",
@@ -177,7 +310,14 @@
   "where": "Right side of the 3D Viewport",
   "menu": "Drag the hand (Shortcut: Shift + middle mouse)",
   "version": "Blender 5.3",
-  "from": "shots/3dviewport-sidebar-tabs.png"
+  "from": "shots/3dviewport-sidebar-tabs.png",
+  "shot": "shots/3dviewport-sidebar-tabs.png",
+  "box": [
+   1185,
+   286,
+   27,
+   27
+  ]
  },
  {
   "file": "icon-nav-camera-view.png",
@@ -186,7 +326,14 @@
   "where": "Right side of the 3D Viewport",
   "menu": "View → Cameras → Active Camera (Shortcut: Numpad 0)",
   "version": "Blender 5.3",
-  "from": "shots/3dviewport-sidebar-tabs.png"
+  "from": "shots/3dviewport-sidebar-tabs.png",
+  "shot": "shots/3dviewport-sidebar-tabs.png",
+  "box": [
+   1185,
+   324,
+   27,
+   27
+  ]
  },
  {
   "file": "icon-nav-perspective-ortho.png",
@@ -195,7 +342,14 @@
   "where": "Right side of the 3D Viewport",
   "menu": "View → Perspective/Orthographic (Shortcut: Numpad 5)",
   "version": "Blender 5.3",
-  "from": "shots/3dviewport-sidebar-tabs.png"
+  "from": "shots/3dviewport-sidebar-tabs.png",
+  "shot": "shots/3dviewport-sidebar-tabs.png",
+  "box": [
+   1185,
+   363,
+   27,
+   23
+  ]
  },
  {
   "file": "icon-tool-select-box.png",
@@ -204,7 +358,14 @@
   "where": "3D Viewport toolbar, top",
   "menu": "Toolbar (Shortcut: W cycles select tools)",
   "version": "Blender 5.3",
-  "from": "shots/3dviewport-sidebar-tabs.png"
+  "from": "shots/3dviewport-sidebar-tabs.png",
+  "shot": "shots/3dviewport-sidebar-tabs.png",
+  "box": [
+   18,
+   96,
+   30,
+   28
+  ]
  },
  {
   "file": "icon-select-mode-new.png",
@@ -213,7 +374,14 @@
   "where": "Tool settings bar, top left",
   "menu": "Click the first mode button",
   "version": "Blender 5.3",
-  "from": "shots/3dviewport-sidebar-tabs.png"
+  "from": "shots/3dviewport-sidebar-tabs.png",
+  "shot": "shots/3dviewport-sidebar-tabs.png",
+  "box": [
+   56,
+   98,
+   24,
+   24
+  ]
  },
  {
   "file": "icon-select-mode-extend.png",
@@ -222,7 +390,14 @@
   "where": "Tool settings bar, top left",
   "menu": "Second mode button",
   "version": "Blender 5.3",
-  "from": "shots/3dviewport-sidebar-tabs.png"
+  "from": "shots/3dviewport-sidebar-tabs.png",
+  "shot": "shots/3dviewport-sidebar-tabs.png",
+  "box": [
+   80,
+   98,
+   24,
+   24
+  ]
  },
  {
   "file": "icon-select-mode-subtract.png",
@@ -231,7 +406,14 @@
   "where": "Tool settings bar, top left",
   "menu": "Third mode button",
   "version": "Blender 5.3",
-  "from": "shots/3dviewport-sidebar-tabs.png"
+  "from": "shots/3dviewport-sidebar-tabs.png",
+  "shot": "shots/3dviewport-sidebar-tabs.png",
+  "box": [
+   104,
+   98,
+   24,
+   24
+  ]
  },
  {
   "file": "icon-select-mode-invert.png",
@@ -240,7 +422,14 @@
   "where": "Tool settings bar, top left",
   "menu": "Fourth mode button",
   "version": "Blender 5.3",
-  "from": "shots/3dviewport-sidebar-tabs.png"
+  "from": "shots/3dviewport-sidebar-tabs.png",
+  "shot": "shots/3dviewport-sidebar-tabs.png",
+  "box": [
+   128,
+   98,
+   24,
+   24
+  ]
  },
  {
   "file": "icon-select-mode-intersect.png",
@@ -249,7 +438,14 @@
   "where": "Tool settings bar, top left",
   "menu": "Fifth mode button",
   "version": "Blender 5.3",
-  "from": "shots/3dviewport-sidebar-tabs.png"
+  "from": "shots/3dviewport-sidebar-tabs.png",
+  "shot": "shots/3dviewport-sidebar-tabs.png",
+  "box": [
+   152,
+   98,
+   26,
+   24
+  ]
  },
  {
   "file": "icon-editor-outliner.png",
@@ -258,7 +454,14 @@
   "where": "Top right of the window",
   "menu": "Editor type drop-down",
   "version": "Blender 5.3",
-  "from": "shots/3dviewport-sidebar-tabs.png"
+  "from": "shots/3dviewport-sidebar-tabs.png",
+  "shot": "shots/3dviewport-sidebar-tabs.png",
+  "box": [
+   1592,
+   64,
+   40,
+   26
+  ]
  },
  {
   "file": "icon-outliner-display-mode.png",
@@ -267,7 +470,14 @@
   "where": "Outliner header",
   "menu": "Display mode drop-down",
   "version": "Blender 5.3",
-  "from": "shots/3dviewport-sidebar-tabs.png"
+  "from": "shots/3dviewport-sidebar-tabs.png",
+  "shot": "shots/3dviewport-sidebar-tabs.png",
+  "box": [
+   1638,
+   64,
+   40,
+   26
+  ]
  },
  {
   "file": "icon-outliner-filter-chevron.png",
@@ -276,7 +486,14 @@
   "where": "Outliner header, right of the search box",
   "menu": "Click the chevron ⌄",
   "version": "Blender 5.3",
-  "from": "shots/3dviewport-sidebar-tabs.png"
+  "from": "shots/3dviewport-sidebar-tabs.png",
+  "shot": "shots/3dviewport-sidebar-tabs.png",
+  "box": [
+   1860,
+   64,
+   28,
+   26
+  ]
  },
  {
   "file": "icon-new-collection.png",
@@ -285,7 +502,14 @@
   "where": "Outliner header, far right",
   "menu": "Right-click in Outliner → New Collection",
   "version": "Blender 5.3",
-  "from": "shots/3dviewport-sidebar-tabs.png"
+  "from": "shots/3dviewport-sidebar-tabs.png",
+  "shot": "shots/3dviewport-sidebar-tabs.png",
+  "box": [
+   1890,
+   64,
+   26,
+   26
+  ]
  },
  {
   "file": "icon-scene-collection.png",
@@ -294,7 +518,14 @@
   "where": "Outliner, first row",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/3dviewport-sidebar-tabs.png"
+  "from": "shots/3dviewport-sidebar-tabs.png",
+  "shot": "shots/3dviewport-sidebar-tabs.png",
+  "box": [
+   1605,
+   96,
+   23,
+   22
+  ]
  },
  {
   "file": "icon-collection.png",
@@ -303,7 +534,14 @@
   "where": "Outliner rows",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/3dviewport-sidebar-tabs.png"
+  "from": "shots/3dviewport-sidebar-tabs.png",
+  "shot": "shots/3dviewport-sidebar-tabs.png",
+  "box": [
+   1628,
+   121,
+   26,
+   24
+  ]
  },
  {
   "file": "icon-object-camera.png",
@@ -312,7 +550,14 @@
   "where": "Outliner rows",
   "menu": "Add → Camera",
   "version": "Blender 5.3",
-  "from": "shots/3dviewport-sidebar-tabs.png"
+  "from": "shots/3dviewport-sidebar-tabs.png",
+  "shot": "shots/3dviewport-sidebar-tabs.png",
+  "box": [
+   1654,
+   146,
+   25,
+   24
+  ]
  },
  {
   "file": "icon-object-mesh.png",
@@ -321,7 +566,14 @@
   "where": "Outliner rows",
   "menu": "Add → Mesh",
   "version": "Blender 5.3",
-  "from": "shots/3dviewport-sidebar-tabs.png"
+  "from": "shots/3dviewport-sidebar-tabs.png",
+  "shot": "shots/3dviewport-sidebar-tabs.png",
+  "box": [
+   1653,
+   171,
+   26,
+   24
+  ]
  },
  {
   "file": "icon-object-light.png",
@@ -330,7 +582,14 @@
   "where": "Outliner rows",
   "menu": "Add → Light",
   "version": "Blender 5.3",
-  "from": "shots/3dviewport-sidebar-tabs.png"
+  "from": "shots/3dviewport-sidebar-tabs.png",
+  "shot": "shots/3dviewport-sidebar-tabs.png",
+  "box": [
+   1656,
+   196,
+   22,
+   24
+  ]
  },
  {
   "file": "icon-data-camera.png",
@@ -339,7 +598,14 @@
   "where": "Outliner, green icon beside the camera",
   "menu": "Properties → Object Data tab",
   "version": "Blender 5.3",
-  "from": "shots/3dviewport-sidebar-tabs.png"
+  "from": "shots/3dviewport-sidebar-tabs.png",
+  "shot": "shots/3dviewport-sidebar-tabs.png",
+  "box": [
+   1758,
+   145,
+   31,
+   26
+  ]
  },
  {
   "file": "icon-data-mesh.png",
@@ -348,7 +614,14 @@
   "where": "Outliner, green icon beside the Cube",
   "menu": "Properties → Data tab",
   "version": "Blender 5.3",
-  "from": "shots/3dviewport-sidebar-tabs.png"
+  "from": "shots/3dviewport-sidebar-tabs.png",
+  "shot": "shots/3dviewport-sidebar-tabs.png",
+  "box": [
+   1744,
+   170,
+   24,
+   24
+  ]
  },
  {
   "file": "icon-data-light.png",
@@ -357,7 +630,14 @@
   "where": "Outliner, green icon beside the light",
   "menu": "Properties → Data tab",
   "version": "Blender 5.3",
-  "from": "shots/3dviewport-sidebar-tabs.png"
+  "from": "shots/3dviewport-sidebar-tabs.png",
+  "shot": "shots/3dviewport-sidebar-tabs.png",
+  "box": [
+   1743,
+   195,
+   23,
+   24
+  ]
  },
  {
   "file": "icon-exclude-checkbox.png",
@@ -366,7 +646,14 @@
   "where": "Outliner, left of the eye",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/3dviewport-sidebar-tabs.png"
+  "from": "shots/3dviewport-sidebar-tabs.png",
+  "shot": "shots/3dviewport-sidebar-tabs.png",
+  "box": [
+   1834,
+   123,
+   19,
+   19
+  ]
  },
  {
   "file": "icon-hide-in-viewport.png",
@@ -375,7 +662,14 @@
   "where": "Outliner, right side of each row",
   "menu": "Object → Show/Hide (Shortcut: H)",
   "version": "Blender 5.3",
-  "from": "shots/3dviewport-sidebar-tabs.png"
+  "from": "shots/3dviewport-sidebar-tabs.png",
+  "shot": "shots/3dviewport-sidebar-tabs.png",
+  "box": [
+   1857,
+   124,
+   23,
+   18
+  ]
  },
  {
   "file": "icon-disable-in-renders.png",
@@ -384,7 +678,14 @@
   "where": "Outliner, far right of each row",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/3dviewport-sidebar-tabs.png"
+  "from": "shots/3dviewport-sidebar-tabs.png",
+  "shot": "shots/3dviewport-sidebar-tabs.png",
+  "box": [
+   1882,
+   122,
+   23,
+   21
+  ]
  },
  {
   "file": "icon-restrict-selectable.png",
@@ -393,7 +694,14 @@
   "where": "Outliner chevron popover → Restriction Toggles",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/outliner-chevron-popover-sort.png"
+  "from": "shots/outliner-chevron-popover-sort.png",
+  "shot": "shots/outliner-chevron-popover-sort.png",
+  "box": [
+   139,
+   140,
+   24,
+   26
+  ]
  },
  {
   "file": "icon-restrict-disable-viewport.png",
@@ -402,7 +710,14 @@
   "where": "Outliner chevron popover → Restriction Toggles",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/outliner-chevron-popover-sort.png"
+  "from": "shots/outliner-chevron-popover-sort.png",
+  "shot": "shots/outliner-chevron-popover-sort.png",
+  "box": [
+   191,
+   140,
+   20,
+   26
+  ]
  },
  {
   "file": "icon-restrict-holdout.png",
@@ -411,7 +726,14 @@
   "where": "Outliner chevron popover → Restriction Toggles",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/outliner-chevron-popover-sort.png"
+  "from": "shots/outliner-chevron-popover-sort.png",
+  "shot": "shots/outliner-chevron-popover-sort.png",
+  "box": [
+   239,
+   140,
+   20,
+   24
+  ]
  },
  {
   "file": "icon-restrict-indirect-only.png",
@@ -420,7 +742,14 @@
   "where": "Outliner chevron popover → Restriction Toggles",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/outliner-chevron-popover-sort.png"
+  "from": "shots/outliner-chevron-popover-sort.png",
+  "shot": "shots/outliner-chevron-popover-sort.png",
+  "box": [
+   263,
+   140,
+   20,
+   26
+  ]
  },
  {
   "file": "icon-filter-all-view-layers.png",
@@ -429,7 +758,14 @@
   "where": "Outliner chevron popover → Filter",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/outliner-chevron-popover-sort.png"
+  "from": "shots/outliner-chevron-popover-sort.png",
+  "shot": "shots/outliner-chevron-popover-sort.png",
+  "box": [
+   114,
+   523,
+   24,
+   23
+  ]
  },
  {
   "file": "icon-filter-empties.png",
@@ -438,7 +774,14 @@
   "where": "Outliner chevron popover → Filter",
   "menu": "Add → Empty",
   "version": "Blender 5.3",
-  "from": "shots/outliner-chevron-popover-sort.png"
+  "from": "shots/outliner-chevron-popover-sort.png",
+  "shot": "shots/outliner-chevron-popover-sort.png",
+  "box": [
+   114,
+   698,
+   24,
+   23
+  ]
  },
  {
   "file": "icon-mode-edit.png",
@@ -447,7 +790,14 @@
   "where": "Mode drop-down, top left of the 3D Viewport",
   "menu": "Mode drop-down → Edit Mode (Shortcut: Tab)",
   "version": "Blender 5.3",
-  "from": "shots/mode-dropdown.png"
+  "from": "shots/mode-dropdown.png",
+  "shot": "shots/mode-dropdown.png",
+  "box": [
+   17,
+   65,
+   23,
+   23
+  ]
  },
  {
   "file": "icon-mode-sculpt.png",
@@ -456,7 +806,14 @@
   "where": "Mode drop-down",
   "menu": "Mode drop-down → Sculpt Mode",
   "version": "Blender 5.3",
-  "from": "shots/mode-dropdown.png"
+  "from": "shots/mode-dropdown.png",
+  "shot": "shots/mode-dropdown.png",
+  "box": [
+   17,
+   92,
+   23,
+   24
+  ]
  },
  {
   "file": "icon-mode-vertex-paint.png",
@@ -465,7 +822,14 @@
   "where": "Mode drop-down",
   "menu": "Mode drop-down → Vertex Paint",
   "version": "Blender 5.3",
-  "from": "shots/mode-dropdown.png"
+  "from": "shots/mode-dropdown.png",
+  "shot": "shots/mode-dropdown.png",
+  "box": [
+   17,
+   119,
+   23,
+   24
+  ]
  },
  {
   "file": "icon-mode-weight-paint.png",
@@ -474,7 +838,14 @@
   "where": "Mode drop-down",
   "menu": "Mode drop-down → Weight Paint",
   "version": "Blender 5.3",
-  "from": "shots/mode-dropdown.png"
+  "from": "shots/mode-dropdown.png",
+  "shot": "shots/mode-dropdown.png",
+  "box": [
+   17,
+   146,
+   23,
+   24
+  ]
  },
  {
   "file": "icon-mode-texture-paint.png",
@@ -483,7 +854,14 @@
   "where": "Mode drop-down",
   "menu": "Mode drop-down → Texture Paint",
   "version": "Blender 5.3",
-  "from": "shots/mode-dropdown.png"
+  "from": "shots/mode-dropdown.png",
+  "shot": "shots/mode-dropdown.png",
+  "box": [
+   17,
+   173,
+   23,
+   24
+  ]
  },
  {
   "file": "icon-add-mesh.png",
@@ -492,7 +870,14 @@
   "where": "3D Viewport header → Add",
   "menu": "Add → Mesh (Shortcut: Shift A)",
   "version": "Blender 5.3",
-  "from": "shots/add-mesh-quad-sphere.png"
+  "from": "shots/add-mesh-quad-sphere.png",
+  "shot": "shots/add-mesh-quad-sphere.png",
+  "box": [
+   12,
+   33,
+   30,
+   26
+  ]
  },
  {
   "file": "icon-add-curve.png",
@@ -501,7 +886,14 @@
   "where": "3D Viewport header → Add",
   "menu": "Add → Curve",
   "version": "Blender 5.3",
-  "from": "shots/add-mesh-quad-sphere.png"
+  "from": "shots/add-mesh-quad-sphere.png",
+  "shot": "shots/add-mesh-quad-sphere.png",
+  "box": [
+   16,
+   60,
+   24,
+   24
+  ]
  },
  {
   "file": "icon-add-surface.png",
@@ -510,7 +902,14 @@
   "where": "3D Viewport header → Add",
   "menu": "Add → Surface",
   "version": "Blender 5.3",
-  "from": "shots/add-mesh-quad-sphere.png"
+  "from": "shots/add-mesh-quad-sphere.png",
+  "shot": "shots/add-mesh-quad-sphere.png",
+  "box": [
+   16,
+   85,
+   24,
+   24
+  ]
  },
  {
   "file": "icon-add-metaball.png",
@@ -519,7 +918,14 @@
   "where": "3D Viewport header → Add",
   "menu": "Add → Metaball",
   "version": "Blender 5.3",
-  "from": "shots/add-mesh-quad-sphere.png"
+  "from": "shots/add-mesh-quad-sphere.png",
+  "shot": "shots/add-mesh-quad-sphere.png",
+  "box": [
+   16,
+   110,
+   24,
+   24
+  ]
  },
  {
   "file": "icon-add-text.png",
@@ -528,7 +934,14 @@
   "where": "3D Viewport header → Add",
   "menu": "Add → Text",
   "version": "Blender 5.3",
-  "from": "shots/add-mesh-quad-sphere.png"
+  "from": "shots/add-mesh-quad-sphere.png",
+  "shot": "shots/add-mesh-quad-sphere.png",
+  "box": [
+   17,
+   135,
+   23,
+   24
+  ]
  },
  {
   "file": "icon-add-point-cloud.png",
@@ -537,7 +950,14 @@
   "where": "3D Viewport header → Add",
   "menu": "Add → Point Cloud",
   "version": "Blender 5.3",
-  "from": "shots/add-mesh-quad-sphere.png"
+  "from": "shots/add-mesh-quad-sphere.png",
+  "shot": "shots/add-mesh-quad-sphere.png",
+  "box": [
+   16,
+   160,
+   24,
+   24
+  ]
  },
  {
   "file": "icon-add-volume.png",
@@ -546,7 +966,14 @@
   "where": "3D Viewport header → Add",
   "menu": "Add → Volume",
   "version": "Blender 5.3",
-  "from": "shots/add-mesh-quad-sphere.png"
+  "from": "shots/add-mesh-quad-sphere.png",
+  "shot": "shots/add-mesh-quad-sphere.png",
+  "box": [
+   16,
+   185,
+   24,
+   24
+  ]
  },
  {
   "file": "icon-add-grease-pencil.png",
@@ -555,7 +982,14 @@
   "where": "3D Viewport header → Add",
   "menu": "Add → Grease Pencil",
   "version": "Blender 5.3",
-  "from": "shots/add-mesh-quad-sphere.png"
+  "from": "shots/add-mesh-quad-sphere.png",
+  "shot": "shots/add-mesh-quad-sphere.png",
+  "box": [
+   16,
+   210,
+   24,
+   24
+  ]
  },
  {
   "file": "icon-add-armature.png",
@@ -564,7 +998,14 @@
   "where": "3D Viewport header → Add",
   "menu": "Add → Armature",
   "version": "Blender 5.3",
-  "from": "shots/add-mesh-quad-sphere.png"
+  "from": "shots/add-mesh-quad-sphere.png",
+  "shot": "shots/add-mesh-quad-sphere.png",
+  "box": [
+   16,
+   243,
+   24,
+   24
+  ]
  },
  {
   "file": "icon-add-lattice.png",
@@ -573,7 +1014,14 @@
   "where": "3D Viewport header → Add",
   "menu": "Add → Lattice",
   "version": "Blender 5.3",
-  "from": "shots/add-mesh-quad-sphere.png"
+  "from": "shots/add-mesh-quad-sphere.png",
+  "shot": "shots/add-mesh-quad-sphere.png",
+  "box": [
+   16,
+   268,
+   24,
+   23
+  ]
  },
  {
   "file": "icon-add-image.png",
@@ -582,7 +1030,14 @@
   "where": "3D Viewport header → Add",
   "menu": "Add → Image",
   "version": "Blender 5.3",
-  "from": "shots/add-mesh-quad-sphere.png"
+  "from": "shots/add-mesh-quad-sphere.png",
+  "shot": "shots/add-mesh-quad-sphere.png",
+  "box": [
+   16,
+   326,
+   24,
+   24
+  ]
  },
  {
   "file": "icon-add-light-probe.png",
@@ -591,7 +1046,14 @@
   "where": "3D Viewport header → Add",
   "menu": "Add → Light Probe",
   "version": "Blender 5.3",
-  "from": "shots/add-mesh-quad-sphere.png"
+  "from": "shots/add-mesh-quad-sphere.png",
+  "shot": "shots/add-mesh-quad-sphere.png",
+  "box": [
+   16,
+   384,
+   24,
+   24
+  ]
  },
  {
   "file": "icon-add-speaker.png",
@@ -600,7 +1062,14 @@
   "where": "3D Viewport header → Add",
   "menu": "Add → Speaker",
   "version": "Blender 5.3",
-  "from": "shots/add-mesh-quad-sphere.png"
+  "from": "shots/add-mesh-quad-sphere.png",
+  "shot": "shots/add-mesh-quad-sphere.png",
+  "box": [
+   16,
+   450,
+   24,
+   24
+  ]
  },
  {
   "file": "icon-add-force-field.png",
@@ -609,7 +1078,14 @@
   "where": "3D Viewport header → Add",
   "menu": "Add → Force Field",
   "version": "Blender 5.3",
-  "from": "shots/add-mesh-quad-sphere.png"
+  "from": "shots/add-mesh-quad-sphere.png",
+  "shot": "shots/add-mesh-quad-sphere.png",
+  "box": [
+   16,
+   483,
+   24,
+   24
+  ]
  },
  {
   "file": "icon-add-collection-instance.png",
@@ -618,7 +1094,14 @@
   "where": "3D Viewport header → Add",
   "menu": "Add → Collection Instance",
   "version": "Blender 5.3",
-  "from": "shots/add-mesh-quad-sphere.png"
+  "from": "shots/add-mesh-quad-sphere.png",
+  "shot": "shots/add-mesh-quad-sphere.png",
+  "box": [
+   16,
+   516,
+   24,
+   23
+  ]
  },
  {
   "file": "icon-mesh-plane.png",
@@ -627,7 +1110,14 @@
   "where": "Add → Mesh",
   "menu": "Add → Mesh → Plane",
   "version": "Blender 5.3",
-  "from": "shots/add-mesh-quad-sphere.png"
+  "from": "shots/add-mesh-quad-sphere.png",
+  "shot": "shots/add-mesh-quad-sphere.png",
+  "box": [
+   226,
+   67,
+   24,
+   24
+  ]
  },
  {
   "file": "icon-mesh-cube.png",
@@ -636,7 +1126,14 @@
   "where": "Add → Mesh",
   "menu": "Add → Mesh → Cube",
   "version": "Blender 5.3",
-  "from": "shots/add-mesh-quad-sphere.png"
+  "from": "shots/add-mesh-quad-sphere.png",
+  "shot": "shots/add-mesh-quad-sphere.png",
+  "box": [
+   226,
+   92,
+   24,
+   24
+  ]
  },
  {
   "file": "icon-mesh-circle.png",
@@ -645,7 +1142,14 @@
   "where": "Add → Mesh",
   "menu": "Add → Mesh → Circle",
   "version": "Blender 5.3",
-  "from": "shots/add-mesh-quad-sphere.png"
+  "from": "shots/add-mesh-quad-sphere.png",
+  "shot": "shots/add-mesh-quad-sphere.png",
+  "box": [
+   226,
+   117,
+   24,
+   24
+  ]
  },
  {
   "file": "icon-mesh-quad-sphere.png",
@@ -654,7 +1158,14 @@
   "where": "Add → Mesh",
   "menu": "Add → Mesh → Quad Sphere",
   "version": "Blender 5.3",
-  "from": "shots/add-mesh-quad-sphere.png"
+  "from": "shots/add-mesh-quad-sphere.png",
+  "shot": "shots/add-mesh-quad-sphere.png",
+  "box": [
+   226,
+   142,
+   24,
+   24
+  ]
  },
  {
   "file": "icon-mesh-uv-sphere.png",
@@ -663,7 +1174,14 @@
   "where": "Add → Mesh",
   "menu": "Add → Mesh → UV Sphere",
   "version": "Blender 5.3",
-  "from": "shots/add-mesh-quad-sphere.png"
+  "from": "shots/add-mesh-quad-sphere.png",
+  "shot": "shots/add-mesh-quad-sphere.png",
+  "box": [
+   226,
+   167,
+   24,
+   24
+  ]
  },
  {
   "file": "icon-mesh-ico-sphere.png",
@@ -672,7 +1190,14 @@
   "where": "Add → Mesh",
   "menu": "Add → Mesh → Ico Sphere",
   "version": "Blender 5.3",
-  "from": "shots/add-mesh-quad-sphere.png"
+  "from": "shots/add-mesh-quad-sphere.png",
+  "shot": "shots/add-mesh-quad-sphere.png",
+  "box": [
+   226,
+   192,
+   24,
+   24
+  ]
  },
  {
   "file": "icon-mesh-cylinder.png",
@@ -681,7 +1206,14 @@
   "where": "Add → Mesh",
   "menu": "Add → Mesh → Cylinder",
   "version": "Blender 5.3",
-  "from": "shots/add-mesh-quad-sphere.png"
+  "from": "shots/add-mesh-quad-sphere.png",
+  "shot": "shots/add-mesh-quad-sphere.png",
+  "box": [
+   227,
+   217,
+   22,
+   24
+  ]
  },
  {
   "file": "icon-mesh-cone.png",
@@ -690,7 +1222,14 @@
   "where": "Add → Mesh",
   "menu": "Add → Mesh → Cone",
   "version": "Blender 5.3",
-  "from": "shots/add-mesh-quad-sphere.png"
+  "from": "shots/add-mesh-quad-sphere.png",
+  "shot": "shots/add-mesh-quad-sphere.png",
+  "box": [
+   226,
+   242,
+   24,
+   24
+  ]
  },
  {
   "file": "icon-mesh-torus.png",
@@ -699,7 +1238,14 @@
   "where": "Add → Mesh",
   "menu": "Add → Mesh → Torus",
   "version": "Blender 5.3",
-  "from": "shots/add-mesh-quad-sphere.png"
+  "from": "shots/add-mesh-quad-sphere.png",
+  "shot": "shots/add-mesh-quad-sphere.png",
+  "box": [
+   225,
+   268,
+   27,
+   22
+  ]
  },
  {
   "file": "icon-mesh-grid.png",
@@ -708,7 +1254,14 @@
   "where": "Add → Mesh",
   "menu": "Add → Mesh → Grid",
   "version": "Blender 5.3",
-  "from": "shots/add-mesh-quad-sphere.png"
+  "from": "shots/add-mesh-quad-sphere.png",
+  "shot": "shots/add-mesh-quad-sphere.png",
+  "box": [
+   226,
+   300,
+   24,
+   24
+  ]
  },
  {
   "file": "icon-mesh-monkey.png",
@@ -717,7 +1270,14 @@
   "where": "Add → Mesh",
   "menu": "Add → Mesh → Monkey",
   "version": "Blender 5.3",
-  "from": "shots/add-mesh-quad-sphere.png"
+  "from": "shots/add-mesh-quad-sphere.png",
+  "shot": "shots/add-mesh-quad-sphere.png",
+  "box": [
+   225,
+   325,
+   27,
+   24
+  ]
  },
  {
   "file": "icon-tab-tool.png",
@@ -726,7 +1286,14 @@
   "where": "Properties editor, icon column on the left",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/properties-visible-tabs.png"
+  "from": "shots/properties-visible-tabs.png",
+  "shot": "shots/properties-visible-tabs.png",
+  "box": [
+   10,
+   37,
+   24,
+   23
+  ]
  },
  {
   "file": "icon-tab-render.png",
@@ -735,7 +1302,14 @@
   "where": "Properties editor, icon column",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/properties-visible-tabs.png"
+  "from": "shots/properties-visible-tabs.png",
+  "shot": "shots/properties-visible-tabs.png",
+  "box": [
+   10,
+   62,
+   24,
+   23
+  ]
  },
  {
   "file": "icon-tab-output.png",
@@ -744,7 +1318,14 @@
   "where": "Properties editor, icon column",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/properties-visible-tabs.png"
+  "from": "shots/properties-visible-tabs.png",
+  "shot": "shots/properties-visible-tabs.png",
+  "box": [
+   10,
+   87,
+   24,
+   23
+  ]
  },
  {
   "file": "icon-tab-scene.png",
@@ -753,7 +1334,14 @@
   "where": "Properties editor, icon column",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/properties-visible-tabs.png"
+  "from": "shots/properties-visible-tabs.png",
+  "shot": "shots/properties-visible-tabs.png",
+  "box": [
+   10,
+   112,
+   24,
+   23
+  ]
  },
  {
   "file": "icon-tab-view-layer.png",
@@ -762,7 +1350,14 @@
   "where": "Properties editor, icon column",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/properties-visible-tabs.png"
+  "from": "shots/properties-visible-tabs.png",
+  "shot": "shots/properties-visible-tabs.png",
+  "box": [
+   10,
+   137,
+   24,
+   23
+  ]
  },
  {
   "file": "icon-tab-compositor-effects.png",
@@ -771,7 +1366,14 @@
   "where": "Properties editor, icon column, after View Layer",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/properties-visible-tabs.png"
+  "from": "shots/properties-visible-tabs.png",
+  "shot": "shots/properties-visible-tabs.png",
+  "box": [
+   10,
+   162,
+   24,
+   23
+  ]
  },
  {
   "file": "icon-tab-world.png",
@@ -780,7 +1382,14 @@
   "where": "Properties editor, icon column",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/properties-visible-tabs.png"
+  "from": "shots/properties-visible-tabs.png",
+  "shot": "shots/properties-visible-tabs.png",
+  "box": [
+   10,
+   187,
+   24,
+   23
+  ]
  },
  {
   "file": "icon-tab-collection.png",
@@ -789,7 +1398,14 @@
   "where": "Properties editor, icon column",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/properties-visible-tabs.png"
+  "from": "shots/properties-visible-tabs.png",
+  "shot": "shots/properties-visible-tabs.png",
+  "box": [
+   10,
+   212,
+   24,
+   23
+  ]
  },
  {
   "file": "icon-tab-object.png",
@@ -798,7 +1414,14 @@
   "where": "Properties editor, icon column",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/properties-visible-tabs.png"
+  "from": "shots/properties-visible-tabs.png",
+  "shot": "shots/properties-visible-tabs.png",
+  "box": [
+   10,
+   237,
+   24,
+   23
+  ]
  },
  {
   "file": "icon-tab-modifiers.png",
@@ -807,7 +1430,14 @@
   "where": "Properties editor, icon column",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/properties-visible-tabs.png"
+  "from": "shots/properties-visible-tabs.png",
+  "shot": "shots/properties-visible-tabs.png",
+  "box": [
+   10,
+   262,
+   24,
+   23
+  ]
  },
  {
   "file": "icon-tab-effects.png",
@@ -816,7 +1446,14 @@
   "where": "Properties editor, icon column",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/properties-visible-tabs.png"
+  "from": "shots/properties-visible-tabs.png",
+  "shot": "shots/properties-visible-tabs.png",
+  "box": [
+   10,
+   287,
+   24,
+   23
+  ]
  },
  {
   "file": "icon-tab-particles.png",
@@ -825,7 +1462,14 @@
   "where": "Properties editor, icon column",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/properties-visible-tabs.png"
+  "from": "shots/properties-visible-tabs.png",
+  "shot": "shots/properties-visible-tabs.png",
+  "box": [
+   10,
+   312,
+   24,
+   23
+  ]
  },
  {
   "file": "icon-tab-physics.png",
@@ -834,7 +1478,14 @@
   "where": "Properties editor, icon column",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/properties-visible-tabs.png"
+  "from": "shots/properties-visible-tabs.png",
+  "shot": "shots/properties-visible-tabs.png",
+  "box": [
+   10,
+   337,
+   24,
+   23
+  ]
  },
  {
   "file": "icon-tab-constraints.png",
@@ -843,7 +1494,14 @@
   "where": "Properties editor, icon column",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/properties-visible-tabs.png"
+  "from": "shots/properties-visible-tabs.png",
+  "shot": "shots/properties-visible-tabs.png",
+  "box": [
+   10,
+   362,
+   24,
+   23
+  ]
  },
  {
   "file": "icon-tab-data.png",
@@ -852,7 +1510,14 @@
   "where": "Properties editor, icon column",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/properties-visible-tabs.png"
+  "from": "shots/properties-visible-tabs.png",
+  "shot": "shots/properties-visible-tabs.png",
+  "box": [
+   10,
+   387,
+   24,
+   23
+  ]
  },
  {
   "file": "icon-tab-bone.png",
@@ -861,7 +1526,14 @@
   "where": "Properties editor, icon column",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/properties-visible-tabs.png"
+  "from": "shots/properties-visible-tabs.png",
+  "shot": "shots/properties-visible-tabs.png",
+  "box": [
+   10,
+   412,
+   24,
+   23
+  ]
  },
  {
   "file": "icon-tab-bone-constraints.png",
@@ -870,7 +1542,14 @@
   "where": "Properties editor, icon column",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/properties-visible-tabs.png"
+  "from": "shots/properties-visible-tabs.png",
+  "shot": "shots/properties-visible-tabs.png",
+  "box": [
+   10,
+   437,
+   24,
+   23
+  ]
  },
  {
   "file": "icon-tab-material.png",
@@ -879,7 +1558,14 @@
   "where": "Properties editor, icon column",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/properties-visible-tabs.png"
+  "from": "shots/properties-visible-tabs.png",
+  "shot": "shots/properties-visible-tabs.png",
+  "box": [
+   10,
+   462,
+   24,
+   23
+  ]
  },
  {
   "file": "icon-tab-texture.png",
@@ -888,7 +1574,14 @@
   "where": "Properties editor, icon column",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/properties-visible-tabs.png"
+  "from": "shots/properties-visible-tabs.png",
+  "shot": "shots/properties-visible-tabs.png",
+  "box": [
+   10,
+   487,
+   24,
+   23
+  ]
  },
  {
   "file": "icon-tab-strip.png",
@@ -897,7 +1590,14 @@
   "where": "Properties editor, icon column (Video Editing)",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/properties-visible-tabs.png"
+  "from": "shots/properties-visible-tabs.png",
+  "shot": "shots/properties-visible-tabs.png",
+  "box": [
+   10,
+   514,
+   24,
+   19
+  ]
  },
  {
   "file": "icon-tab-strip-modifiers.png",
@@ -906,7 +1606,14 @@
   "where": "Properties editor, icon column (Video Editing)",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/properties-visible-tabs.png"
+  "from": "shots/properties-visible-tabs.png",
+  "shot": "shots/properties-visible-tabs.png",
+  "box": [
+   10,
+   538,
+   24,
+   22
+  ]
  },
  {
   "file": "icon-snap-to-increment.png",
@@ -915,7 +1622,14 @@
   "where": "Magnet chevron → Snap Target",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/snap-target-origin.png"
+  "from": "shots/snap-target-origin.png",
+  "shot": "shots/snap-target-origin.png",
+  "box": [
+   14,
+   100,
+   26,
+   26
+  ]
  },
  {
   "file": "icon-snap-to-grid.png",
@@ -924,7 +1638,14 @@
   "where": "Magnet chevron → Snap Target",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/snap-target-origin.png"
+  "from": "shots/snap-target-origin.png",
+  "shot": "shots/snap-target-origin.png",
+  "box": [
+   14,
+   125,
+   26,
+   26
+  ]
  },
  {
   "file": "icon-snap-to-origin.png",
@@ -933,7 +1654,14 @@
   "where": "Magnet chevron → Snap Target",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/snap-target-origin.png"
+  "from": "shots/snap-target-origin.png",
+  "shot": "shots/snap-target-origin.png",
+  "box": [
+   14,
+   150,
+   26,
+   26
+  ]
  },
  {
   "file": "icon-snap-to-vertex.png",
@@ -942,7 +1670,14 @@
   "where": "Magnet chevron → Snap Target",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/snap-target-origin.png"
+  "from": "shots/snap-target-origin.png",
+  "shot": "shots/snap-target-origin.png",
+  "box": [
+   14,
+   175,
+   26,
+   26
+  ]
  },
  {
   "file": "icon-snap-to-edge.png",
@@ -951,7 +1686,14 @@
   "where": "Magnet chevron → Snap Target",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/snap-target-origin.png"
+  "from": "shots/snap-target-origin.png",
+  "shot": "shots/snap-target-origin.png",
+  "box": [
+   14,
+   200,
+   26,
+   26
+  ]
  },
  {
   "file": "icon-snap-to-face.png",
@@ -960,7 +1702,14 @@
   "where": "Magnet chevron → Snap Target",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/snap-target-origin.png"
+  "from": "shots/snap-target-origin.png",
+  "shot": "shots/snap-target-origin.png",
+  "box": [
+   14,
+   225,
+   26,
+   26
+  ]
  },
  {
   "file": "icon-snap-to-volume.png",
@@ -969,7 +1718,14 @@
   "where": "Magnet chevron → Snap Target",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/snap-target-origin.png"
+  "from": "shots/snap-target-origin.png",
+  "shot": "shots/snap-target-origin.png",
+  "box": [
+   14,
+   250,
+   26,
+   26
+  ]
  },
  {
   "file": "icon-snap-to-edge-center.png",
@@ -978,7 +1734,14 @@
   "where": "Magnet chevron → Snap Target",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/snap-target-origin.png"
+  "from": "shots/snap-target-origin.png",
+  "shot": "shots/snap-target-origin.png",
+  "box": [
+   14,
+   275,
+   26,
+   26
+  ]
  },
  {
   "file": "icon-snap-to-edge-perpendicular.png",
@@ -987,7 +1750,14 @@
   "where": "Magnet chevron → Snap Target",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/snap-target-origin.png"
+  "from": "shots/snap-target-origin.png",
+  "shot": "shots/snap-target-origin.png",
+  "box": [
+   14,
+   300,
+   26,
+   26
+  ]
  },
  {
   "file": "icon-snap-to-face-center.png",
@@ -996,7 +1766,14 @@
   "where": "Magnet chevron → Snap Target",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/snap-target-origin.png"
+  "from": "shots/snap-target-origin.png",
+  "shot": "shots/snap-target-origin.png",
+  "box": [
+   14,
+   325,
+   26,
+   26
+  ]
  },
  {
   "file": "icon-snap-face-project.png",
@@ -1005,7 +1782,14 @@
   "where": "Magnet chevron → Snap Target for Individual Elements",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/snap-target-origin.png"
+  "from": "shots/snap-target-origin.png",
+  "shot": "shots/snap-target-origin.png",
+  "box": [
+   14,
+   379,
+   26,
+   26
+  ]
  },
  {
   "file": "icon-snap-face-nearest.png",
@@ -1014,7 +1798,14 @@
   "where": "Magnet chevron → Snap Target for Individual Elements",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/snap-target-origin.png"
+  "from": "shots/snap-target-origin.png",
+  "shot": "shots/snap-target-origin.png",
+  "box": [
+   14,
+   404,
+   26,
+   26
+  ]
  },
  {
   "file": "icon-snap-include-active.png",
@@ -1023,7 +1814,14 @@
   "where": "Magnet chevron → Target Selection",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/snap-target-origin.png"
+  "from": "shots/snap-target-origin.png",
+  "shot": "shots/snap-target-origin.png",
+  "box": [
+   14,
+   565,
+   26,
+   26
+  ]
  },
  {
   "file": "icon-snap-include-edited.png",
@@ -1032,7 +1830,14 @@
   "where": "Magnet chevron → Target Selection",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/snap-target-origin.png"
+  "from": "shots/snap-target-origin.png",
+  "shot": "shots/snap-target-origin.png",
+  "box": [
+   14,
+   590,
+   26,
+   26
+  ]
  },
  {
   "file": "icon-snap-include-non-edited.png",
@@ -1041,7 +1846,14 @@
   "where": "Magnet chevron → Target Selection",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/snap-target-origin.png"
+  "from": "shots/snap-target-origin.png",
+  "shot": "shots/snap-target-origin.png",
+  "box": [
+   14,
+   615,
+   26,
+   26
+  ]
  },
  {
   "file": "icon-snap-exclude-non-selectable.png",
@@ -1050,7 +1862,14 @@
   "where": "Magnet chevron → Target Selection",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/snap-target-origin.png"
+  "from": "shots/snap-target-origin.png",
+  "shot": "shots/snap-target-origin.png",
+  "box": [
+   14,
+   640,
+   26,
+   26
+  ]
  },
  {
   "file": "icon-editor-sequencer.png",
@@ -1059,7 +1878,14 @@
   "where": "Video Editing workspace, lower area header",
   "menu": "View type drop-down",
   "version": "Blender 5.3",
-  "from": "shots/vse-blade-tool-workspace.png"
+  "from": "shots/vse-blade-tool-workspace.png",
+  "shot": "shots/vse-blade-tool-workspace.png",
+  "box": [
+   60,
+   572,
+   24,
+   24
+  ]
  },
  {
   "file": "icon-vse-tool-select-box.png",
@@ -1068,7 +1894,14 @@
   "where": "Sequencer toolbar, left edge",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/vse-blade-tool-workspace.png"
+  "from": "shots/vse-blade-tool-workspace.png",
+  "shot": "shots/vse-blade-tool-workspace.png",
+  "box": [
+   19,
+   613,
+   37,
+   37
+  ]
  },
  {
   "file": "icon-vse-tool-blade.png",
@@ -1077,7 +1910,14 @@
   "where": "Sequencer toolbar, left edge (View → Toolbar if hidden)",
   "menu": "Strip → Split (Shortcut: K)",
   "version": "Blender 5.3",
-  "from": "shots/vse-blade-tool-workspace.png"
+  "from": "shots/vse-blade-tool-workspace.png",
+  "shot": "shots/vse-blade-tool-workspace.png",
+  "box": [
+   12,
+   656,
+   48,
+   40
+  ]
  },
  {
   "file": "icon-vse-tool-slip.png",
@@ -1086,7 +1926,14 @@
   "where": "Sequencer toolbar, left edge",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/vse-blade-tool-workspace.png"
+  "from": "shots/vse-blade-tool-workspace.png",
+  "shot": "shots/vse-blade-tool-workspace.png",
+  "box": [
+   16,
+   698,
+   40,
+   40
+  ]
  },
  {
   "file": "icon-tool-cursor.png",
@@ -1095,7 +1942,14 @@
   "where": "Toolbar",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/vse-blade-tool-workspace.png"
+  "from": "shots/vse-blade-tool-workspace.png",
+  "shot": "shots/vse-blade-tool-workspace.png",
+  "box": [
+   402,
+   147,
+   36,
+   36
+  ]
  },
  {
   "file": "icon-tool-move.png",
@@ -1104,7 +1958,14 @@
   "where": "Toolbar",
   "menu": "(Shortcut: G)",
   "version": "Blender 5.3",
-  "from": "shots/vse-blade-tool-workspace.png"
+  "from": "shots/vse-blade-tool-workspace.png",
+  "shot": "shots/vse-blade-tool-workspace.png",
+  "box": [
+   398,
+   193,
+   44,
+   39
+  ]
  },
  {
   "file": "icon-tool-rotate.png",
@@ -1113,7 +1974,14 @@
   "where": "Toolbar",
   "menu": "(Shortcut: R)",
   "version": "Blender 5.3",
-  "from": "shots/vse-blade-tool-workspace.png"
+  "from": "shots/vse-blade-tool-workspace.png",
+  "shot": "shots/vse-blade-tool-workspace.png",
+  "box": [
+   402,
+   242,
+   36,
+   30
+  ]
  },
  {
   "file": "icon-tool-scale.png",
@@ -1122,7 +1990,14 @@
   "where": "Toolbar",
   "menu": "(Shortcut: S)",
   "version": "Blender 5.3",
-  "from": "shots/vse-blade-tool-workspace.png"
+  "from": "shots/vse-blade-tool-workspace.png",
+  "shot": "shots/vse-blade-tool-workspace.png",
+  "box": [
+   398,
+   286,
+   44,
+   36
+  ]
  },
  {
   "file": "icon-tool-transform.png",
@@ -1131,7 +2006,14 @@
   "where": "Toolbar",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/vse-blade-tool-workspace.png"
+  "from": "shots/vse-blade-tool-workspace.png",
+  "shot": "shots/vse-blade-tool-workspace.png",
+  "box": [
+   398,
+   326,
+   44,
+   39
+  ]
  },
  {
   "file": "icon-tool-sample.png",
@@ -1140,7 +2022,14 @@
   "where": "Preview toolbar",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/vse-blade-tool-workspace.png"
+  "from": "shots/vse-blade-tool-workspace.png",
+  "shot": "shots/vse-blade-tool-workspace.png",
+  "box": [
+   398,
+   370,
+   44,
+   38
+  ]
  },
  {
   "file": "icon-tool-annotate.png",
@@ -1149,7 +2038,14 @@
   "where": "Toolbar",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/vse-blade-tool-workspace.png"
+  "from": "shots/vse-blade-tool-workspace.png",
+  "shot": "shots/vse-blade-tool-workspace.png",
+  "box": [
+   398,
+   419,
+   44,
+   39
+  ]
  },
  {
   "file": "icon-file-back.png",
@@ -1158,7 +2054,14 @@
   "where": "File Browser header",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/vse-blade-tool-workspace.png"
+  "from": "shots/vse-blade-tool-workspace.png",
+  "shot": "shots/vse-blade-tool-workspace.png",
+  "box": [
+   12,
+   109,
+   26,
+   23
+  ]
  },
  {
   "file": "icon-file-forward.png",
@@ -1167,7 +2070,14 @@
   "where": "File Browser header",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/vse-blade-tool-workspace.png"
+  "from": "shots/vse-blade-tool-workspace.png",
+  "shot": "shots/vse-blade-tool-workspace.png",
+  "box": [
+   47,
+   109,
+   22,
+   15
+  ]
  },
  {
   "file": "icon-file-parent.png",
@@ -1176,7 +2086,14 @@
   "where": "File Browser header",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/vse-blade-tool-workspace.png"
+  "from": "shots/vse-blade-tool-workspace.png",
+  "shot": "shots/vse-blade-tool-workspace.png",
+  "box": [
+   80,
+   106,
+   21,
+   22
+  ]
  },
  {
   "file": "icon-file-refresh.png",
@@ -1185,7 +2102,14 @@
   "where": "File Browser header",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/vse-blade-tool-workspace.png"
+  "from": "shots/vse-blade-tool-workspace.png",
+  "shot": "shots/vse-blade-tool-workspace.png",
+  "box": [
+   111,
+   105,
+   27,
+   27
+  ]
  },
  {
   "file": "icon-file-new-folder.png",
@@ -1194,7 +2118,14 @@
   "where": "File Browser header",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/vse-blade-tool-workspace.png"
+  "from": "shots/vse-blade-tool-workspace.png",
+  "shot": "shots/vse-blade-tool-workspace.png",
+  "box": [
+   150,
+   102,
+   34,
+   30
+  ]
  },
  {
   "file": "icon-file-filter-funnel.png",
@@ -1203,7 +2134,14 @@
   "where": "File Browser, right of the view buttons",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/vse-blade-tool-workspace.png"
+  "from": "shots/vse-blade-tool-workspace.png",
+  "shot": "shots/vse-blade-tool-workspace.png",
+  "box": [
+   306,
+   138,
+   34,
+   28
+  ]
  },
  {
   "file": "icon-vse-pin.png",
@@ -1212,7 +2150,14 @@
   "where": "Properties editor, top right",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/vse-blade-tool-workspace.png"
+  "from": "shots/vse-blade-tool-workspace.png",
+  "shot": "shots/vse-blade-tool-workspace.png",
+  "box": [
+   1882,
+   102,
+   24,
+   24
+  ]
  },
  {
   "file": "icon-search.png",
@@ -1221,7 +2166,14 @@
   "where": "Search boxes and menus",
   "menu": "(Shortcut: Ctrl F in the Sidebar)",
   "version": "Blender 5.3",
-  "from": "shots/sidebar-tab-right-click-search.png"
+  "from": "shots/sidebar-tab-right-click-search.png",
+  "shot": "shots/sidebar-tab-right-click-search.png",
+  "box": [
+   22,
+   48,
+   30,
+   28
+  ]
  },
  {
   "file": "icon-quick-favorites.png",
@@ -1230,7 +2182,14 @@
   "where": "Right-click any menu item",
   "menu": "(Shortcut: Q opens Quick Favorites)",
   "version": "Blender 5.3",
-  "from": "shots/view-menu-right-click.png"
+  "from": "shots/view-menu-right-click.png",
+  "shot": "shots/view-menu-right-click.png",
+  "box": [
+   2,
+   32,
+   28,
+   26
+  ]
  },
  {
   "file": "icon-assign-shortcut.png",
@@ -1239,7 +2198,14 @@
   "where": "Right-click any menu item",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/view-menu-right-click.png"
+  "from": "shots/view-menu-right-click.png",
+  "shot": "shots/view-menu-right-click.png",
+  "box": [
+   7,
+   67,
+   23,
+   24
+  ]
  },
  {
   "file": "icon-render-viewport-preview.png",
@@ -1248,7 +2214,14 @@
   "where": "3D Viewport header → View",
   "menu": "View → Render Viewport Preview",
   "version": "Blender 5.3",
-  "from": "shots/view-menu-full.png"
+  "from": "shots/view-menu-full.png",
+  "shot": "shots/view-menu-full.png",
+  "box": [
+   214,
+   539,
+   24,
+   25
+  ]
  },
  {
   "file": "icon-render-playblast.png",
@@ -1257,7 +2230,14 @@
   "where": "3D Viewport header → View",
   "menu": "View → Render Playblast",
   "version": "Blender 5.3",
-  "from": "shots/view-menu-full.png"
+  "from": "shots/view-menu-full.png",
+  "shot": "shots/view-menu-full.png",
+  "box": [
+   213,
+   564,
+   26,
+   25
+  ]
  },
  {
   "file": "icon-download-assets.png",
@@ -1266,7 +2246,14 @@
   "where": "Right-click a globe item",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/globe-effect-download-assets.png"
+  "from": "shots/globe-effect-download-assets.png",
+  "shot": "shots/globe-effect-download-assets.png",
+  "box": [
+   8,
+   98,
+   24,
+   24
+  ]
  },
  {
   "file": "icon-online-asset-globe.png",
@@ -1275,7 +2262,14 @@
   "where": "Add Scene Effect list",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/add-scene-effect-list-1.png"
+  "from": "shots/add-scene-effect-list-1.png",
+  "shot": "shots/add-scene-effect-list-1.png",
+  "box": [
+   174,
+   147,
+   24,
+   23
+  ]
  },
  {
   "file": "icon-online-manual.png",
@@ -1284,7 +2278,14 @@
   "where": "Right-click a menu item",
   "menu": "(Shortcut: F1)",
   "version": "Blender 5.3",
-  "from": "shots/globe-effect-download-assets.png"
+  "from": "shots/globe-effect-download-assets.png",
+  "shot": "shots/globe-effect-download-assets.png",
+  "box": [
+   7,
+   188,
+   25,
+   26
+  ]
  },
  {
   "file": "icon-scene-effect.png",
@@ -1293,7 +2294,14 @@
   "where": "Compositor & Effects tab → Add Scene Effect",
   "menu": "Add Scene Effect → Scene Effect",
   "version": "Blender 5.3",
-  "from": "shots/add-scene-effect-list-1.png"
+  "from": "shots/add-scene-effect-list-1.png",
+  "shot": "shots/add-scene-effect-list-1.png",
+  "box": [
+   138,
+   47,
+   24,
+   24
+  ]
  },
  {
   "file": "icon-show-in-viewport-monitor.png",
@@ -1302,7 +2310,14 @@
   "where": "Scene Effect panel header",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/scene-effect-new.png"
+  "from": "shots/scene-effect-new.png",
+  "shot": "shots/scene-effect-new.png",
+  "box": [
+   240,
+   52,
+   24,
+   26
+  ]
  },
  {
   "file": "icon-show-in-render-camera.png",
@@ -1311,7 +2326,14 @@
   "where": "Scene Effect panel header",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/scene-effect-new.png"
+  "from": "shots/scene-effect-new.png",
+  "shot": "shots/outliner-chevron-popover-sort.png",
+  "box": [
+   215,
+   141,
+   24,
+   26
+  ]
  },
  {
   "file": "icon-node-group-browse.png",
@@ -1320,7 +2342,14 @@
   "where": "Scene Effect panel",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/scene-effect-new.png"
+  "from": "shots/scene-effect-new.png",
+  "shot": "shots/scene-effect-new.png",
+  "box": [
+   12,
+   90,
+   40,
+   26
+  ]
  },
  {
   "file": "icon-material-slot.png",
@@ -1329,7 +2358,14 @@
   "where": "Material tab, slot list",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/material-principled-panels.png"
+  "from": "shots/material-principled-panels.png",
+  "shot": "shots/material-principled-panels.png",
+  "box": [
+   22,
+   56,
+   26,
+   26
+  ]
  },
  {
   "file": "icon-browse-material.png",
@@ -1338,7 +2374,14 @@
   "where": "Material tab",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/material-principled-panels.png"
+  "from": "shots/material-principled-panels.png",
+  "shot": "shots/material-principled-panels.png",
+  "box": [
+   11,
+   157,
+   37,
+   24
+  ]
  },
  {
   "file": "icon-fake-user.png",
@@ -1347,7 +2390,14 @@
   "where": "Material tab",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/material-principled-panels.png"
+  "from": "shots/material-principled-panels.png",
+  "shot": "shots/material-principled-panels.png",
+  "box": [
+   166,
+   154,
+   26,
+   28
+  ]
  },
  {
   "file": "icon-duplicate-data.png",
@@ -1356,7 +2406,14 @@
   "where": "Material tab",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/material-principled-panels.png"
+  "from": "shots/material-principled-panels.png",
+  "shot": "shots/material-principled-panels.png",
+  "box": [
+   192,
+   154,
+   26,
+   28
+  ]
  },
  {
   "file": "icon-unlink-x.png",
@@ -1365,7 +2422,14 @@
   "where": "Material tab",
   "menu": "",
   "version": "Blender 5.3",
-  "from": "shots/material-principled-panels.png"
+  "from": "shots/material-principled-panels.png",
+  "shot": "shots/material-principled-panels.png",
+  "box": [
+   218,
+   154,
+   26,
+   28
+  ]
  },
  {
   "file": "icon-strip-copy.png",
@@ -1374,7 +2438,14 @@
   "where": "Strip menu (and other menus)",
   "menu": "(Shortcut: Ctrl C)",
   "version": "Blender 5.3",
-  "from": "shots/vse-strip-menu-ripple-delete.png"
+  "from": "shots/vse-strip-menu-ripple-delete.png",
+  "shot": "shots/vse-strip-menu-ripple-delete.png",
+  "box": [
+   12,
+   123,
+   24,
+   24
+  ]
  },
  {
   "file": "icon-strip-paste.png",
@@ -1383,7 +2454,14 @@
   "where": "Strip menu (and other menus)",
   "menu": "(Shortcut: Ctrl V)",
   "version": "Blender 5.3",
-  "from": "shots/vse-strip-menu-ripple-delete.png"
+  "from": "shots/vse-strip-menu-ripple-delete.png",
+  "shot": "shots/vse-strip-menu-ripple-delete.png",
+  "box": [
+   12,
+   148,
+   24,
+   24
+  ]
  },
  {
   "file": "icon-duplicate.png",
@@ -1392,7 +2470,14 @@
   "where": "Strip menu, Object menu, Mesh menu",
   "menu": "(Shortcut: Shift D)",
   "version": "Blender 5.3",
-  "from": "shots/vse-strip-menu-ripple-delete.png"
+  "from": "shots/vse-strip-menu-ripple-delete.png",
+  "shot": "shots/vse-strip-menu-ripple-delete.png",
+  "box": [
+   12,
+   181,
+   24,
+   24
+  ]
  },
  {
   "file": "icon-connect-strips.png",
@@ -1401,7 +2486,14 @@
   "where": "Strip menu",
   "menu": "Strip → Connect Strips (Shortcut: Ctrl Alt C)",
   "version": "Blender 5.3",
-  "from": "shots/vse-strip-menu-ripple-delete.png"
+  "from": "shots/vse-strip-menu-ripple-delete.png",
+  "shot": "shots/vse-strip-menu-ripple-delete.png",
+  "box": [
+   12,
+   305,
+   24,
+   24
+  ]
  },
  {
   "file": "icon-delete-x.png",
@@ -1410,7 +2502,14 @@
   "where": "Strip menu and other menus",
   "menu": "(Shortcut: X or Delete)",
   "version": "Blender 5.3",
-  "from": "shots/vse-strip-menu-ripple-delete.png"
+  "from": "shots/vse-strip-menu-ripple-delete.png",
+  "shot": "shots/vse-strip-menu-ripple-delete.png",
+  "box": [
+   40,
+   242,
+   17,
+   17
+  ]
  },
  {
   "file": "icon-sidebar-item-tab.png",
@@ -1419,7 +2518,14 @@
   "where": "Right edge of the Sidebar, top tab",
   "menu": "View → Sidebar, then click Item (Shortcut: N)",
   "version": "Blender 5.3",
-  "from": "shots/sidebar-item-object-mode.png"
+  "from": "shots/sidebar-item-object-mode.png",
+  "shot": "shots/sidebar-item-object-mode.png",
+  "box": [
+   308,
+   4,
+   24,
+   52
+  ]
  },
  {
   "file": "icon-select-vertex.png",
@@ -1428,7 +2534,14 @@
   "where": "Edit Mode header, first of the three select buttons",
   "menu": "(Shortcut: 1)",
   "version": "Blender 5.3",
-  "from": "shots/select-mode-buttons.png"
+  "from": "shots/select-mode-buttons.png",
+  "shot": "shots/select-mode-buttons.png",
+  "box": [
+   6,
+   4,
+   24,
+   25
+  ]
  },
  {
   "file": "icon-select-edge.png",
@@ -1437,7 +2550,14 @@
   "where": "Edit Mode header, second of the three select buttons",
   "menu": "(Shortcut: 2)",
   "version": "Blender 5.3",
-  "from": "shots/select-mode-buttons.png"
+  "from": "shots/select-mode-buttons.png",
+  "shot": "shots/select-mode-buttons.png",
+  "box": [
+   30,
+   4,
+   25,
+   25
+  ]
  },
  {
   "file": "icon-select-face.png",
@@ -1446,6 +2566,13 @@
   "where": "Edit Mode header, third of the three select buttons",
   "menu": "(Shortcut: 3)",
   "version": "Blender 5.3",
-  "from": "shots/select-mode-buttons.png"
+  "from": "shots/select-mode-buttons.png",
+  "shot": "shots/select-mode-buttons.png",
+  "box": [
+   55,
+   4,
+   25,
+   25
+  ]
  }
 ]

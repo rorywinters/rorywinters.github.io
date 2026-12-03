@@ -102,6 +102,10 @@
   var st = document.createElement('script');
   st.src = (document.currentScript && document.currentScript.src || '').replace(/lesson\.js(\?.*)?$/, 'shots-toggle.js$1');
   if (st.src) document.body.appendChild(st);
+  // Click an icon to see where it is on the screen: icon-locate.js.
+  var il = document.createElement('script');
+  il.src = (document.currentScript && document.currentScript.src || '').replace(/lesson\.js(\?.*)?$/, 'icon-locate.js$1');
+  if (il.src) document.body.appendChild(il);
 })();
 
 // tester mode panel (only on devices switched on with ?tester=on)
