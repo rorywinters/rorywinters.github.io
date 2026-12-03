@@ -13,7 +13,10 @@
     '.sharebox .row{display:flex;gap:8px;flex-wrap:wrap}' +
     '.sharebox .row a,.sharebox .row button{font:inherit;font-size:14px;padding:6px 12px;border-radius:8px;border:1px solid #bbb;background:#fff;color:#222;cursor:pointer;text-decoration:none}' +
     '.sharebox .ok{color:#1e7a34;font-weight:700}' +
-    '.sharebox p{margin:4px 0}';
+    '.sharebox p{margin:4px 0}' +
+    // On the top row with Home / Back / Lessons, pushed to the right (Rory, Dec 3, 2026).
+    '.crumb.hasshare{display:flex;align-items:center;flex-wrap:wrap;column-gap:4px;row-gap:6px}' +
+    '.crumb.hasshare .sharebtn{margin:0 0 0 auto;font-size:13px;padding:5px 10px}';
   document.head.appendChild(css);
   var btn = document.createElement('button');
   btn.type = 'button'; btn.className = 'sharebtn';
@@ -36,8 +39,14 @@
   btn.addEventListener('click', function () { box.classList.add('show'); copy(); });
   box.querySelector('.copyagain').addEventListener('click', copy);
   input.addEventListener('focus', function () { input.select(); });
-  var header = document.querySelector('header');
-  header.appendChild(btn); header.appendChild(box);
+  var header = document.querySelector('header'), crumb = header.querySelector('.crumb');
+  if (crumb) {
+    // Text pieces of the crumb ("Lessons › Blender 5.3") are kept together so the row spaces nicely.
+    var wrap = document.createElement('span'); wrap.className = 'crumbtext';
+    Array.prototype.slice.call(crumb.childNodes).forEach(function (n) { if (!(n.classList && n.classList.contains('siteNav'))) wrap.appendChild(n); });
+    crumb.appendChild(wrap); crumb.classList.add('hasshare'); crumb.appendChild(btn);
+    crumb.parentNode.insertBefore(box, crumb.nextSibling);
+  } else { header.appendChild(btn); header.appendChild(box); }
 })();
 
 // Lesson brief: click anywhere on a box (bubble) to jump to its section,
