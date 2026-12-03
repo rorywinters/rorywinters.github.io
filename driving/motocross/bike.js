@@ -184,11 +184,22 @@ export function makeDirtBike(THREE, opts = {}) {
       footNow += Math.max(-0.12, Math.min(0.12, (o.footOut || 0) * (o.stand ? 0 : 1) - footNow));
       gripsFollowBars(); pose(standNow);
       rider.rotation.z = (o.riderLean || 0);
-      // mx-14: thrown off in a crash. dir 1 = over the bars (forward), -1 = off the back.
-      if (o.thrown) {      // the rider flies free of the bike, so undo the bike's pitch for him (he doesn't cartwheel with it)
-        const t = o.thrown.t, d = o.thrown.dir, p = o.pitch || 0, y = Math.sin(t * Math.PI) * 0.5 - t * 0.75, z = d * t * 1.9;
-        rider.position.set(0, y * Math.cos(p) - z * Math.sin(p), y * Math.sin(p) + z * Math.cos(p)); rider.rotation.x = p + d * t * 1.7; }
-      else { rider.position.set(0, 0, 0); rider.rotation.x = 0; }
+      // mx-14 / mx-22 (Rory): thrown off in a crash, then he tumbles along the ground and ends up lying on it (never under it).
+      // dir 1 = over the bars (forward), -1 = off the back, 0 = sideways (side +1 = to the right). The rider is placed in
+      // the bike's heading frame, so the bike's own pitch and lean are undone for him.
+      if (o.thrown) {
+        const t = o.thrown.t, d = o.thrown.dir, sd = o.thrown.side || 1;
+        const turn = (2 * Math.PI + Math.PI / 2) * Math.min(1, t * 1.15);        // one full tumble, then flat on the ground
+        const qR = new THREE.Quaternion().setFromAxisAngle(d ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 0, 1), d ? d * turn : sd * turn);
+        const th = turn % Math.PI, half = 0.95 * Math.abs(Math.cos(th)) + 0.48 * Math.abs(Math.sin(th));   // half his height, straight down, at this angle
+        const yc = 1.2 + (half + 0.35 * Math.sin(Math.min(1, t) * Math.PI) - 1.2) * Math.min(1, t * 3);
+        const cx = d ? 0 : -sd * t * 1.5, cz = d ? d * t * 2.4 : t * 0.8;
+        const C = new THREE.Vector3(0, 1.2, -0.05);
+        const M = new THREE.Matrix4().makeTranslation(cx, yc, cz).multiply(new THREE.Matrix4().makeRotationFromQuaternion(qR)).multiply(new THREE.Matrix4().makeTranslation(-C.x, -C.y, -C.z));
+        pitch.updateMatrix(); roll.updateMatrix();
+        const PR = new THREE.Matrix4().multiplyMatrices(pitch.matrix, roll.matrix).invert();
+        rider.matrixAutoUpdate = false; rider.matrix.multiplyMatrices(PR, M); rider.matrixWorldNeedsUpdate = true;
+      } else { rider.matrixAutoUpdate = true; rider.position.set(0, 0, 0); rider.rotation.x = 0; }
       // mx-11: in the rider's-eye view, hide the body but keep the forearms and gloves on the grips (like looking down at your own arms)
       const full = o.showRider !== false; rider.visible = true;
       for (const c of rider.children) c.visible = full;

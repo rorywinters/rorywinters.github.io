@@ -195,7 +195,7 @@ export function buildDirtTrack(THREE, opts = {}) {
     if (Math.abs(p.d) <= HALF + 0.3) return 'track';
     return 'loose';
   }
-  const GRIP = { track: 0.8, berm: 0.85, pad: 0.8, loose: 0.55, grass: 0.5, out: 0.5 };
+  const GRIP = { track: 0.9, berm: 0.95, pad: 0.85, loose: 0.6, grass: 0.5, out: 0.5 };   // mx-22 (Rory): more grip, so you can lean further and hold a slide (was track 0.8, berm 0.85, pad 0.8, loose 0.55)
   // ---------- canvas textures ----------
   function canvasTex(w, hgt, draw, repeat) {
     const c = document.createElement('canvas'); c.width = w; c.height = hgt; const g = c.getContext('2d'); draw(g, w, hgt);

@@ -20,8 +20,8 @@
 //  Test hook: window.MX (start, advance, auto, state, press, release, vocab ...).
 // ==========================================================
 import * as THREE from 'three';
-import { buildDirtTrack } from './dirt-track.js?v=8';
-import { makeDirtBike } from './bike.js?v=6';
+import { buildDirtTrack } from './dirt-track.js?v=9';
+import { makeDirtBike } from './bike.js?v=8';
 
 const $ = (id) => document.getElementById(id);
 const Q = new URLSearchParams(location.search);
@@ -48,7 +48,7 @@ export const TUNE = {
   // mx-7 (Rory, Dec 2 2026): about 3x more responsive (was STEER_W 4.2, BACK 4.8, RATE 2.2, BAR_RATE 90, LEAN_RATE 50, LEAN_TAU 0.14, YAW_TAU 0.12)
   STEER_W: 12.6, STEER_W_BACK: 14.4, STEER_RATE: 6.6, // how fast A / D (and the pad / tilt / stick) build up and let go
   MAX_BAR: 30, BAR_RATE: 270, LOW_SPEED_G: 0.5,        // handlebars at walking speed
-  LEAN_LEARNER: 35, LEAN_RIDER: 46,                   // degrees at full input (Learner stays just inside the grip of hard dirt)
+  LEAN_LEARNER: 40, LEAN_RIDER: 50,   // mx-22: was 35 / 46                   // degrees at full input (Learner stays just inside the grip of hard dirt)
   LEAN_RATE: 150, LEAN_TAU: 0.047,                     // degrees per second, seconds
   COUNTER_MAX: 4,                                     // degrees: the counter-steer flick of the bars
   BLEND_LOW: 6, BLEND_HIGH: 18,                       // km/h: handlebars below, lean above
@@ -200,7 +200,7 @@ function physStep(dt, inp) {
     P.warn = '';
     if (v > 2 && lat > muEff) {
       P.overT += dt; P.warn = 'SLIDING!';
-      if (P.overT > 0.75) return fall('Too much lean', 'Too much lean (' + Math.round(Math.abs(P.lean) / DEG) + '°) for the grip on ' + SURF_NAME[surf] + '. The tyres slid out: a low-side. Go slower into the turn, so you need less lean' + (surf === 'loose' || surf === 'grass' ? ', and stay on the packed dirt.' : '.'));
+      if (P.overT > 1.2) return fall('Too much lean', 'Too much lean (' + Math.round(Math.abs(P.lean) / DEG) + '°) for the grip on ' + SURF_NAME[surf] + '. The tyres slid out: a low-side. Go slower into the turn, so you need less lean' + (surf === 'loose' || surf === 'grass' ? ', and stay on the packed dirt.' : '.'));
     } else { P.overT = Math.max(0, P.overT - dt); if (v > 2 && P.grip > TUNE.WARN_AT) P.warn = 'NEAR THE GRIP LIMIT'; }
     // ---- mx-16 (Rory): POWER SLIDE. Leaned over with the throttle on, the back tyre has to give both sideways grip and drive.
     // Past its grip it breaks loose: the back end steps out, the bike turns tighter into the corner and throws a lot of dirt.
@@ -210,17 +210,26 @@ function physStep(dt, inp) {
       const drive = gas * TUNE.POW * Math.max(0, 1 - v / TUNE.VMAX) / G;         // drive force as a share of the bike's weight
       const leanUse = Math.min(1, lat / (P.mu || 0.8));                          // how much of the grip the lean is using
       const need = Math.hypot(drive * 2, leanUse) * (surf === 'berm' ? 0.85 : 1);
-      const slipT = v > 4 && Math.abs(rel) > 8 * DEG ? clamp((need - 0.7) / 0.5, 0, 1) : 0;
+      let slipT = v > 4 && Math.abs(rel) > 8 * DEG ? clamp((need - 0.8) / 0.5, 0, 1) : 0;   // mx-22: breaks loose a bit later (was 0.7)
+      // mx-22 (Rory): DONUTS. Slow, bars turned, lots of throttle: the back wheel spins and swings round the front wheel.
+      const donut = v > 0.8 && kmh < (P.donut ? 22 : 18) && Math.abs(P.bar) > 10 * DEG && Math.abs(s) > 0.85 && gas > 0.55;   // full lock + throttle, starting slow   // start it slow (under 12 km/h)
+      if (donut) slipT = Math.max(slipT, clamp((gas * TUNE.POW / 10.2 - 0.25) * 1.6, 0, 1));
+      P.donut = donut;
       P.slip = toward(P.slip || 0, slipT, (slipT > (P.slip || 0) ? 4 : 2.5) * dt);
       if (P.slip > 0.05) {
-        const dir = Math.sign(rel);
-        P.h -= dir * P.slip * 0.9 * dt;                                           // the tail swings out: tighter turn
+        const dir = P.donut ? Math.sign(P.bar) : Math.sign(rel);
+        P.h -= dir * P.slip * (P.donut ? 2.6 : 0.9) * dt;   // donuts spin fast round the front wheel                                           // the tail swings out: tighter turn
         P.slideAng = toward(P.slideAng || 0, -dir * P.slip * 28 * DEG, 3 * dt);   // the bike points into the turn (drawn)
-        P.v = Math.max(0, P.v - P.slip * 1.2 * dt);                               // a slide scrubs a little speed
-        if (P.slip > 0.35 && (!P.warn || P.warn === 'NEAR THE GRIP LIMIT')) P.warn = 'BACK END STEPPING OUT';
+        if (P.donut) P.v = toward(P.v, 3.5, 16 * dt);   // in a donut the power goes into wheelspin, not speed
+        else {
+          // mx-22 (Rory): a sliding back end works like a brake. The tyre pushes partly sideways, so less drive goes forward,
+          // and the sideways scrub eats speed (more the faster you go).
+          P.v = Math.max(0, P.v - P.slip * (0.5 + 0.08 * P.v + 0.4 * gas * TUNE.POW * Math.max(0, 1 - P.v / TUNE.VMAX)) * dt);
+        }   // a donut stays slow and tight                               // a slide scrubs a little speed
+        if (P.slip > 0.35 && (!P.warn || P.warn === 'NEAR THE GRIP LIMIT')) P.warn = P.donut ? 'DONUT!' : 'BACK END STEPPING OUT';
       } else P.slideAng = toward(P.slideAng || 0, 0, 2 * dt);
-      if (P.slip > 0.95 && surf !== 'berm') { P.slideT += dt; P.warn = 'REAR WHEEL SLIDING OUT! Ease the throttle'; } else P.slideT = Math.max(0, P.slideT - dt * 2);
-      if (P.slideT > 1.2) return fall('Too much throttle in a turn', 'Too much throttle while leaned over on a flat turn: the back tyre spun and slid right out. A little slide is fine, but in flat turns sit down and roll the throttle on gently ({GAS}, not {FULL}).');
+      if (P.slip > 0.95 && surf !== 'berm' && !P.donut && Math.abs(rel) > 30 * DEG) { P.slideT += dt;   /* mx-22: only a full slide while leaned right over takes you down */ P.warn = 'REAR WHEEL SLIDING OUT! Ease the throttle'; } else P.slideT = Math.max(0, P.slideT - dt * 2);
+      if (P.slideT > 1.6) return fall('Too much throttle in a turn', 'Too much throttle while leaned over on a flat turn: the back tyre spun and slid right out. A little slide is fine, but in flat turns sit down and roll the throttle on gently ({GAS}, not {FULL}).');
     }
     // ---- mx-15 (Rory): JAM the front brake alone at speed, going straight: the weight pitches forward, the back wheel lifts
     // (a stoppie) and, held on, you go over the handlebars. Squeeze it on, and use both brakes.
@@ -354,13 +363,13 @@ function fall(title, why, kind) {
 }
 function fallStep(dt) {
   const F = P.fallen; F.t += dt;
+  F.throw = Math.min(1, F.t / 1.1);
   if (F.kind === 'side') P.lean = toward(P.lean, F.side * 80 * DEG, 170 * DEG * dt);
   else {
     // the bike tips end over end about the wheel on the ground, the rider is thrown, then the bike flops onto its side
     const want = F.kind === 'over' ? -72 * DEG : 80 * DEG;
     if (F.t < 0.7) F.pt = toward(F.pt, want, (F.kind === 'over' ? 240 : 180) * DEG * dt);
     else { F.pt = toward(F.pt, 0, 130 * DEG * dt); P.lean = toward(P.lean, F.side * 80 * DEG, 140 * DEG * dt); }
-    F.throw = Math.min(1, F.t / 0.75);
   }
   P.v = Math.max(0, P.v - 7 * dt); P.gas = 0;
   if (P.air) { P.vy -= G * dt; P.y += P.vy * dt; const gH = T.heightAt(P.x, P.z); if (P.y <= gH) { P.y = gH; P.air = false; } }
@@ -1498,7 +1507,7 @@ function dustFrame(dt) {
 function bikeFrame(dt) {
   dustFrame(dt);
   const FF = P.fallen, fp = FF && FF.pt ? FF.pt : 0, arm = fp < 0 ? WB / 2 : -WB / 2, lift = Math.abs(Math.sin(fp)) * WB / 2, fwd = arm * (1 - Math.cos(fp));
-  BIKE.set({ x: P.x + Math.sin(P.h) * fwd, y: P.y + lift, z: P.z + Math.cos(P.h) * fwd, h: P.h + (P.rearYaw || 0) + (P.fallen ? 0 : (P.slideAng || 0)), pitch: P.pitch + fp, thrown: FF && FF.kind !== 'side' ? { t: FF.throw || 0, dir: FF.kind === 'over' ? 1 : -1 } : null, lean: P.lean + (P.fallen ? 0 : 0), bar: clamp(P.bar, -0.6, 0.6), v: P.v, dt, stand: P.stand && !P.fallen, footOut: P.fallen || P.air ? 0 : -Math.sign(P.lean) * clamp(Math.max((P.slip || 0) * 2, !P.stand && Math.abs(P.lean) > 14 * DEG && P.v < 12 ? 0.8 : 0), 0, 1), riderLean: P.stand ? -P.lean * 0.15 : 0, showRider: !(SET.cam === 'rider' && !VOC.on) });
+  BIKE.set({ x: P.x + Math.sin(P.h) * fwd, y: P.y + lift, z: P.z + Math.cos(P.h) * fwd, h: P.h + (P.rearYaw || 0) + (P.fallen ? 0 : (P.slideAng || 0)), pitch: P.pitch + fp, thrown: FF ? { t: FF.throw || 0, dir: FF.kind === 'over' ? 1 : FF.kind === 'back' ? -1 : 0, side: FF.side } : null, lean: P.lean + (P.fallen ? 0 : 0), bar: clamp(P.bar, -0.6, 0.6), v: P.v, dt, stand: P.stand && !P.fallen, footOut: P.fallen || P.air ? 0 : -Math.sign(P.lean) * clamp(Math.max((P.slip || 0) * 2, !P.stand && Math.abs(P.lean) > 14 * DEG && P.v < 12 ? 0.8 : 0), 0, 1), riderLean: P.stand ? -P.lean * 0.15 : 0, showRider: !(SET.cam === 'rider' && !VOC.on) });
   const gH = T.heightAt(P.x, P.z);
   shadowG.position.set(P.x, gH + 0.03, P.z); shadowG.rotation.y = P.h;
   const hgt = Math.max(0, P.y - gH); shadow.material.opacity = clamp(0.38 - hgt * 0.08, 0.1, 0.38); shadow.scale.set(0.9 + hgt * 0.1, 2.2 + hgt * 0.1, 1);
@@ -1613,6 +1622,7 @@ window.MX = {
   vocab(on) { setVocab(on); return VOC.on; },
   labels() { return [...VOC.els.entries()].filter(([, e]) => e.style.display !== 'none').map(([k]) => k); },
   fall(why, kind) { fall('Test', why || 'forced by the test hook', kind); },
+  riderLow() { BIKE.root.updateMatrixWorld(true); const bx = new THREE.Box3().setFromObject(BIKE.rider); return +(bx.min.y - T.heightAt(P.x, P.z)).toFixed(2); },
   tilt(o) { TILT.ext = o; },
   pad: PAD, padPoll, AUTO, SET, KT,
   keyGuide() { const g = $('keyGuide'); return { shown: !g.hidden, rows: [...$('kgRows').children].map(e => e.textContent), hit: [...$('kgRows').querySelectorAll('.hit')].map(e => e.dataset.k), padHit: [...$('kgPad').querySelectorAll('.cs.hit')].map(e => e.dataset.c) }; },
