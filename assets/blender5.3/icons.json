@@ -1,5 +1,14 @@
 [
  {
+  "file": "icon-desktop-shortcut.png",
+  "name": "Blender 5.3 desktop shortcut",
+  "what": "Starts Blender 5.3",
+  "where": "Windows desktop",
+  "menu": "Double-click it",
+  "version": "Blender 5.3",
+  "from": "shots/desktop-shortcut.png"
+ },
+ {
   "file": "icon-blender-menu.png",
   "name": "Blender menu",
   "what": "Splash Screen, About Blender, System",

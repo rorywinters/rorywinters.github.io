@@ -115,7 +115,7 @@ Thicker H | Edit Mode · Select → All · Dimensions Y 1
 
 ## Part 1 · Start Blender
 
-1. Open Blender. A picture box (the splash screen) appears in the middle. If it doesn't, choose **Blender menu ![Blender menu icon: the white Blender logo](../../assets/blender5.3/icon-blender-menu.png) → Splash Screen** (the Blender logo at the far left of the top bar).
+1. Double-click the **Blender 5.3** shortcut ![Blender 5.3 desktop shortcut: orange Blender logo labelled Blender 5.3](../../assets/blender5.3/icon-desktop-shortcut.png) on the desktop. Blender opens and a picture box (the splash screen) appears in the middle. If it doesn't, choose **Blender menu ![Blender menu icon: the white Blender logo](../../assets/blender5.3/icon-blender-menu.png) → Splash Screen** (the Blender logo at the far left of the top bar).
 2. Check the version number in the splash's corner starts with **5.3**. If not, ask your teacher which Blender to open.
 3. On the left of the splash, under **New File**, click **General**. The splash closes and the starting scene opens.
 
