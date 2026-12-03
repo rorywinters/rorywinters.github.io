@@ -16,7 +16,9 @@
     '.sharebox p{margin:4px 0}' +
     // On the top row with Home / Back / Lessons, pushed to the right (Rory, Dec 3, 2026).
     '.crumb.hasshare{display:flex;align-items:center;flex-wrap:wrap;column-gap:4px;row-gap:6px}' +
-    '.crumb.hasshare .sharebtn{margin:0 0 0 auto;font-size:13px;padding:5px 10px}';
+    '.crumb.hasshare .sharebtn{margin:0 0 0 auto;font-size:13px;padding:5px 10px}' +
+    '.iconsheetbtn{font-size:13px;padding:5px 10px;border-radius:8px;border:1px solid #c9a227;background:#fff7d6;color:#5c4700;text-decoration:none;white-space:nowrap}' +
+    '.iconsheetbtn:hover{background:#ffefb0}';
   document.head.appendChild(css);
   var btn = document.createElement('button');
   btn.type = 'button'; btn.className = 'sharebtn';
@@ -46,6 +48,17 @@
     Array.prototype.slice.call(crumb.childNodes).forEach(function (n) { if (!(n.classList && n.classList.contains('siteNav'))) wrap.appendChild(n); });
     crumb.appendChild(wrap); crumb.classList.add('hasshare'); crumb.appendChild(btn);
     crumb.parentNode.insertBefore(box, crumb.nextSibling);
+    // Icon sheet button beside it, when this program has an icon sheet (/<section>/icons/).
+    var seg = location.pathname.split('/')[1];
+    if (seg && location.pathname.indexOf('/' + seg + '/icons/') !== 0) {
+      fetch('/' + seg + '/icons/', { method: 'HEAD', cache: 'no-cache' }).then(function (r) {
+        if (!r.ok || crumb.querySelector('.iconsheetbtn')) return;
+        var ib = document.createElement('a'); ib.className = 'iconsheetbtn'; ib.href = '/' + seg + '/icons/';
+        ib.target = '_blank'; ib.rel = 'noreferrer'; ib.textContent = '🔎 Icon sheet';
+        ib.title = 'Look up any button or tool (opens in a new tab)';
+        crumb.insertBefore(ib, btn); btn.style.marginLeft = '6px'; ib.style.marginLeft = 'auto';
+      }).catch(function () {});
+    }
   } else { header.appendChild(btn); header.appendChild(box); }
 })();
 
