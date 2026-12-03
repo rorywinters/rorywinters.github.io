@@ -243,7 +243,27 @@ export function buildDirtTrack(THREE, opts = {}) {
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); geo.setIndex(idx);
   geo.computeVertexNormals();
-  const ribbon = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ map: dirtTex, side: THREE.DoubleSide }));
+  // mx-32 (Rory, Dec 3 2026): "hard to tell the difference between the bumps and the tabletops ... it all blends together,
+  // especially on a phone". Shade the dirt by its slope ALONG the track, the way the rider sees it: faces that climb toward
+  // you (jump faces, the front of each whoop) are lighter, faces that drop away (landings, backs of bumps) are darker,
+  // and flat raised tops (tabletop decks) get a lighter, packed colour. Works whichever way the sun is.
+  {
+    const col = new Float32Array((N + 1) * LAT * 3);
+    for (let i = 0; i <= N; i++) {
+      const sv = sAt(i % N);
+      for (let j = 0; j < LAT; j++) {
+        const d = -RIB + j * 0.5, k = i * LAT + j;
+        const h0 = heightTD(sv, d), slope = (heightTD(sv + 0.4, d) - heightTD(sv - 0.4, d)) / 0.8;   // + = climbing in the riding direction
+        const side = (heightTD(sv, d + 0.4) - heightTD(sv, d - 0.4)) / 0.8;                          // berms: across the track
+        const onTrack = Math.abs(d) < 3.8 ? 1 : 0.45;
+        let b = 1 + onTrack * (Math.max(-0.5, Math.min(0.6, slope * (slope > 0 ? 2 : 2.6))) + Math.min(0.3, h0 * 0.55) - 0.08)   /* tops lighter, troughs darker */ - Math.min(0.12, Math.abs(side) * 0.15);
+        const deck = h0 > 0.8 && Math.abs(slope) < 0.08 ? 0.16 * onTrack : 0;                          // tabletop deck: packed, lighter
+        col[k * 3] = b + deck * 1.1; col[k * 3 + 1] = b + deck; col[k * 3 + 2] = b + deck * 0.75;
+      }
+    }
+    geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  }
+  const ribbon = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ map: dirtTex, side: THREE.DoubleSide, vertexColors: true }));
   ribbon.name = 'trackSurface'; group.add(ribbon);
   // ground and pit pad
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(600, 600), new THREE.MeshLambertMaterial({ map: grassTex }));

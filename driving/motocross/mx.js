@@ -20,7 +20,7 @@
 //  Test hook: window.MX (start, advance, auto, state, press, release, vocab ...).
 // ==========================================================
 import * as THREE from 'three';
-import { buildDirtTrack } from './dirt-track.js?v=9';
+import { buildDirtTrack } from './dirt-track.js?v=10';
 import { makeDirtBike } from './bike.js?v=10';
 import { makeRagdoll } from './ragdoll.js?v=1';
 
@@ -73,8 +73,8 @@ view.appendChild(renderer.domElement);
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0xa9cbe8);
 scene.fog = new THREE.Fog(0xc4d8ea, 140, 460);
-scene.add(new THREE.HemisphereLight(0xeaf3ff, 0x6b5a40, 1.5));
-const sun = new THREE.DirectionalLight(0xffffff, 1.5); sun.position.set(-0.5, 1, 0.35); scene.add(sun);
+scene.add(new THREE.HemisphereLight(0xeaf3ff, 0x6b5a40, 1.3));   // mx-32: a little less flat fill, a little more sun = more shape on the bumps
+const sun = new THREE.DirectionalLight(0xffffff, 1.75); sun.position.set(-0.5, 1, 0.35); scene.add(sun);
 const camera = new THREE.PerspectiveCamera(62, 1, 0.08, 1500);
 const TRACK = ['jumps', 'oval', 'whoops', 'rollers', 'berms'].includes(Q.get('track')) ? Q.get('track') : 'main';   // mx-16: ?track=oval = the flat track      // mx-15: ?track=jumps loads the 10-tabletop jump line
 const T = buildDirtTrack(THREE, { layout: TRACK, dir: SET.ovalDir === 'right' ? 'right' : 'left' });
@@ -217,7 +217,9 @@ function physStep(dt, inp) {
     const muEff = P.mu * (standFlat ? 0.92 : 1);
     P.grip = lat / muEff;
     P.warn = P.wh > 50 * DEG ? 'TOO HIGH! Ease off or tap the REAR brake' : P.wh > 6 * DEG ? 'WHEELIE!' : '';
-    if (v > 2 && lat > muEff) {
+    const safeSlow = P.donut || (P.donutGrace > 0) || kmh < 20;   // mx-32: slow tight circles and donuts don't take you down
+    if (v > 2 && lat > muEff && safeSlow) { P.overT = 0; P.warn = P.donut ? 'DONUT!' : 'SLIDING (slow, you\'ll hold it)'; }
+    else if (v > 2 && lat > muEff) {
       P.overT += dt; P.warn = 'SLIDING!';
       if (P.overT > 1.2) return fall('Too much lean', 'Too much lean (' + Math.round(Math.abs(P.lean) / DEG) + '°) for the grip on ' + SURF_NAME[surf] + '. The tyres slid out: a low-side. Go slower into the turn, so you need less lean' + (surf === 'loose' || surf === 'grass' ? ', and stay on the packed dirt.' : '.'));
     } else { P.overT = Math.max(0, P.overT - dt); if (v > 2 && P.grip > TUNE.WARN_AT) P.warn = 'NEAR THE GRIP LIMIT'; }
@@ -234,6 +236,9 @@ function physStep(dt, inp) {
       const donut = v > 0.8 && kmh < (P.donut ? 22 : 18) && Math.abs(P.bar) > 10 * DEG && Math.abs(s) > 0.85 && gas > 0.55;   // full lock + throttle, starting slow   // start it slow (under 12 km/h)
       if (donut) slipT = Math.max(slipT, clamp((gas * TUNE.POW / 10.2 - 0.25) * 1.6, 0, 1));
       P.donut = donut;
+      // mx-32 (Rory, Dec 3 2026): "donuts are about the safest thing to do on a dirt bike". No falls during a donut,
+      // or for 1.5 s after it, or at walking-to-jogging speeds (under 20 km/h) on the flat.
+      P.donutGrace = donut ? 1.5 : Math.max(0, (P.donutGrace || 0) - dt);
       P.slip = toward(P.slip || 0, slipT, (slipT > (P.slip || 0) ? 4 : 2.5) * dt);
       if (P.slip > 0.05) {
         const dir = P.donut ? Math.sign(P.bar) : Math.sign(rel);
@@ -247,7 +252,7 @@ function physStep(dt, inp) {
         }   // a donut stays slow and tight                               // a slide scrubs a little speed
         if (P.slip > 0.35 && (!P.warn || P.warn === 'NEAR THE GRIP LIMIT')) P.warn = P.donut ? 'DONUT!' : 'BACK END STEPPING OUT';
       } else P.slideAng = toward(P.slideAng || 0, 0, 2 * dt);
-      if (P.slip > 0.95 && surf !== 'berm' && !P.donut && Math.abs(rel) > 30 * DEG) { P.slideT += dt;   /* mx-22: only a full slide while leaned right over takes you down */ P.warn = 'REAR WHEEL SLIDING OUT! Ease the throttle'; } else P.slideT = Math.max(0, P.slideT - dt * 2);
+      if (P.slip > 0.95 && surf !== 'berm' && !P.donut && !(P.donutGrace > 0) && kmh > 20 && Math.abs(rel) > 30 * DEG) { P.slideT += dt;   /* mx-22: only a full slide while leaned right over takes you down */ P.warn = 'REAR WHEEL SLIDING OUT! Ease the throttle'; } else P.slideT = Math.max(0, P.slideT - dt * 2);
       if (P.slideT > 1.6) return fall('Too much throttle in a turn', 'Too much throttle while leaned over on a flat turn: the back tyre spun and slid right out. A little slide is fine, but in flat turns sit down and roll the throttle on gently ({GAS}, not {FULL}).');
     }
     // ---- mx-15 (Rory): JAM the front brake alone at speed, going straight: the weight pitches forward, the back wheel lifts
