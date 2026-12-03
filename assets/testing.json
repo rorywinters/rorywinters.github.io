@@ -1,5 +1,12 @@
 [
   {
+    "id": "motocross-mx31-dec3",
+    "date": "Dec 3",
+    "title": "Motocross mx-31: TV / clean screen mode for casting to a TV",
+    "url": "/driving/motocross/",
+    "note": "New TV button in the top bar (or T key). On-screen controls and the top bar go almost see-through, light up while your thumb is on the screen, and fade out 2.5 s after you let go, so the TV mostly shows the track. It also goes full screen in landscape. Then use Smart View (swipe down on the Samsung) to mirror the phone to the TV. The setting is remembered."
+  },
+  {
     "id": "golf-1-dec3",
     "date": "Dec 3",
     "title": "New: Golf simulator (draft)",
