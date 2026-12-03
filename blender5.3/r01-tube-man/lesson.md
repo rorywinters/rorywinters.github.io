@@ -1,0 +1,277 @@
+---
+title: Rigging 1: An Inflatable Tube Man
+program: Blender 5.3
+foldintro: yes
+blurb: Build the wacky waving tube man that dances outside stores having a big sale. Make a tall tube with arms, rig it with a bone chain up the body and bones out to each hand, then keyframe it flopping and flailing in a loop. About 50 minutes.
+---
+You've seen them outside car lots and stores having a big sale: a tall tube full of air, arms flailing, bending and flopping in every direction. In this lesson you build one and rig it. It uses the same idea as the candle flame (a chain of bones bends a mesh), with a longer chain and two arms that branch off. These steps are for Blender 5.3.
+
+**The Blender 5.3 series:** [0 Make an H Two Different Ways](../s01-sidebar-search-outliner/) · [1 Create a Snowman: the Move, Scale and Transform Tools](../b01-snowman/) · [2 Rigging 0: A Swaying Candle Flame](../r00-candle-flame/) · 3 Rigging 1: An Inflatable Tube Man (this lesson) · [4 The New Quad Sphere](../s02-quad-sphere/) · [5 Exact Sizes in Edit Mode and Snapping to Origins](../s03-edit-dimensions-snap-origin/) · [6 Round Windows with Built-in Loop Tools](../s04-round-window-looptools/) · [7 Sticky Notes for Your Nodes: the Comment Node](../s11-comment-node-notes/) · [8 Glow with Scene Effects: Bloom and Vignette](../s05-bloom-vignette-effects/) · [9 A Film Look: Grain, Chromatic Aberration and Effect Order](../s06-film-look-effect-order/) · [10 Make Your Own Scene Effect](../s20-make-your-own-scene-effect/) · [11 Ripple Editing in the Video Sequencer](../s07-ripple-editing/) · [12 Grease Pencil: Fix Lines Without Leaving Draw Mode](../s15-grease-pencil-edit-while-drawing/) · [13 Grease Pencil: The Carver Cookie Cutter](../s16-grease-pencil-carver/) · [14 Grease Pencil: Fill Many Spaces and Gradient Colours](../s17-grease-pencil-multi-fill-gradient/) · [15 Clay Renders with Ray-Traced Shadows in Solid Mode](../s12-clay-shadows-solid-mode/) · [16 A Sunset with the Sky Texture Sun](../s13-sunset-sky-sun-disc/) · [17 Real-Time Cycles with the DLSS Denoiser](../s14-realtime-cycles-dlss/) · [18 Fisheye and 360° Shots in EEVEE](../s08-eevee-fisheye-360/) · [19 A Rainbow Prism with Glass Dispersion](../s09-glass-dispersion-rainbow/) · [20 Frosted, Streaky Glass with Anisotropy](../s18-frosted-streaky-glass/) · [21 Cartoon Shading with Material Lighting Nodes](../s10-toon-shading-light-nodes/) · [22 Copy Animation from One Object to Another](../s19-copy-world-space-animation/) · [23 Fix a Flipping Spin by Converting Rotation Modes](../s21-convert-rotation-modes/)
+
+### About this lesson
+
+- **Learning objective:** We are learning to rig a model with a long bone chain and branches, and to animate a loose, floppy motion.
+- **Prior knowledge:** [Rigging 0 · A Swaying Candle Flame](../r00-candle-flame/) (armature, extrude bones, parent With Automatic Weights, Pose Mode, keyframes)
+- **File you need:** none. You start a new General file.
+- **Time:** about 50 minutes
+
+### Success criteria
+
+- I can make a tube with enough rings to bend, and join the body and arms into one object.
+- I can build a rig with a body chain and an arm chain on each side.
+- I can keyframe a looping, floppy dance.
+
+### Key vocabulary
+
+| Word | Meaning |
+| --- | --- |
+| **Loop cut** | A new ring of edges around a tube. More rings let it bend smoothly. |
+| **Join** | Turn several objects into one object. |
+| **Branch** | Bones that grow out sideways from a bone in the chain, like arms from a body. |
+| **Pose** | One position of all the bones. |
+| **Loop** | An animation whose last frame matches its first, so it can repeat forever. |
+
+### Colour key
+
+| Colour | Meaning |
+| --- | --- |
+| Green | Safe to change. No real effect on speed. |
+| Amber | Raises the load a little. Fine at the values given. |
+| Red | Use with caution. Big effect on speed or memory. |
+
+This lesson has no amber or red settings.
+
+### Where things are
+
+| Thing | Where on the screen |
+| --- | --- |
+| **Mode** menu | 3D Viewport header, far left: ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) Object, ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg) Edit, ![Pose Mode icon: a little figure](../../assets/blender5.3/svg/icon-mode-pose.svg) Pose |
+| **Loop Cut** tool | Toolbar on the left, in Edit Mode: the cube with a ring around its middle |
+| **Adjust Last Operation** panel | Bottom-left of the 3D Viewport after a tool runs. Also **Edit → Adjust Last Operation** (Shortcut: F9) |
+| **Armature data** tab ![Armature data tab](../../assets/blender5.3/svg/icon-tab-armature-data.svg) | Properties editor, when the armature is selected |
+| **Timeline** | Along the bottom, with ![Play icon](../../assets/blender5.3/svg/icon-play.svg) Play |
+
+### The tube man parts
+
+| Part | Dimensions X · Y · Z | Location X · Y · Z | Rotation Y |
+| --- | --- | --- | --- |
+| Body (Cylinder) | 0.6 · 0.6 · 5 | 0 · 0 · 2.5 | 0° |
+| Arms (Cylinder) | 0.25 · 0.25 · 3 | 0 · 0 · 4 | 90° |
+| Armature | body: 5 bones × 1 m; each arm: 2 bones × 0.75 m | 0 · 0 · 0 | |
+
+### The dance
+
+| Frame | Body bones Rotation Y | Body bones Rotation X | Left arm Rotation Y | Right arm Rotation Y |
+| --- | --- | --- | --- | --- |
+| 1 | 0° | 0° | 0° | 0° |
+| 8 | 12° | 4° | -40° | 20° |
+| 16 | -10° | -6° | 30° | -40° |
+| 24 | 6° | 8° | -20° | 35° |
+| 32 | 0° | 0° | 0° | 0° |
+
+**Quick notes:** the body is a 5 m tube standing on the grid, with 9 rings so it can bend. The arms are one long tube lying across it 4 m up. Five 1 m bones fill the body; each arm gets two 0.75 m bones from the middle out to the hand. Frame 32 matches frame 1, so the dance loops.
+
+```brief
+Part 1 · Body and arms
+1A · New file | Blender menu → Splash Screen → General · delete Cube
+1B · Body | Add → Mesh → Cylinder · Dim 0.6 · 0.6 · 5 · Loc Z 2.5
+1C · Rings | Edit Mode · Loop Cut tool · Number of Cuts 9
+1D · Arms | Cylinder · Dim 0.25 · 0.25 · 3 · Loc Z 4 · Rot Y 90° · Number of Cuts 7
+1E · One object | Select both · Object → Join · Shade Smooth
+Part 2 · The rig
+2A · Body chain | Add → Armature · Edit Mode · Tail Z 1 · Armature → Extrude Z 1 ×4
+2B · Arms | Select bone 4's tail · Extrude X 0.75 ×2 · then X -0.75 ×2
+Part 3 · Bind
+3 · Parent | Tube man, then Shift-click armature · Object → Parent → With Automatic Weights
+Part 4 · Dance
+4A · Poses | Pose Mode · rotations from the dance table · Pose → Animation → Insert Keyframe
+4B · Loop | End 31 · Play
+Extra · Finished early? (optional)
+Face and colour | Two eye spheres · Parent → Bone · bright material
+```
+
+## Part 1 · Build the body and arms
+
+### 1A · Start a new file
+
+1. Double-click the **Blender 5.3** shortcut ![Blender 5.3 desktop shortcut](../../assets/blender5.3/icon-desktop-shortcut.png). On the splash screen, under **New File**, click **General**.
+2. Click the cube and choose **Object → Delete** ![Delete icon](../../assets/blender5.3/icon-delete-x.png). (Shortcut: X)
+
+### 1B · The body
+
+1. Choose **Add → Mesh** ![Mesh icon](../../assets/blender5.3/svg/icon-add-mesh.svg) **→ Cylinder** ![Cylinder icon](../../assets/blender5.3/svg/icon-mesh-cylinder.svg). (Shortcut: Shift+A)
+2. In the Item tab ![Item tab](../../assets/blender5.3/icon-sidebar-item-tab-flat.png) (**View → Sidebar**, Shortcut: N), set **Location** and **Dimensions**. A tall tube stands on the grid.
+
+```panel
+Location:
+X | 0 m
+Y | 0 m
+Z | 2.5 m
+```
+
+```panel
+Dimensions:
+X | 0.6 m
+Y | 0.6 m
+Z | 5 m
+```
+
+### 1C · Give the body rings so it can bend
+
+A plain cylinder has no rings up its sides, so it can't bend. Loop cuts add rings.
+
+1. Open the **Mode** menu and choose **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg). (Shortcut: Tab)
+2. Click the **Loop Cut** tool in the toolbar (the cube with a ring around its middle). (Shortcut: Ctrl+R)
+3. Hover over one of the tall side edges of the tube. A yellow ring shows around the tube. Click. A new ring appears.
+4. Open the **Adjust Last Operation** panel at the bottom-left (or **Edit → Adjust Last Operation**, Shortcut: F9) and set **Number of Cuts** to `9`. Nine rings now run up the tube, evenly spaced.
+
+```panel
+Loop Cut and Slide:
+Number of Cuts | 9
+```
+
+5. Go back to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg). (Shortcut: Tab)
+
+- [ ] The tube has 9 rings up its sides
+
+### 1D · The arms
+
+1. Choose **Add → Mesh → Cylinder** ![Cylinder icon](../../assets/blender5.3/svg/icon-mesh-cylinder.svg) again.
+2. Set **Location**, **Rotation** and **Dimensions**. A thin tube lies across the body near the top, like outstretched arms.
+
+```panel
+Location:
+X | 0 m
+Y | 0 m
+Z | 4 m
+```
+
+```panel
+Rotation:
+X | 0°
+Y | 90°
+Z | 0°
+```
+
+```panel
+Dimensions:
+X | 0.25 m
+Y | 0.25 m
+Z | 3 m
+```
+
+3. Give the arms rings the same way as the body: **Edit Mode**, **Loop Cut** tool, click a long edge, then **Number of Cuts** `7`. Back to **Object Mode**.
+
+> **Pick the right one:** Dimensions here are the tube's own size, so **Z** is its length even though it lies sideways.
+
+- [ ] A thin ringed tube crosses the body near the top, sticking out 1.5 m each side
+
+### 1E · Make it one object
+
+1. Click the arms, then hold **Shift** and click the body.
+2. Choose **Object → Join**. (Shortcut: Ctrl+J) The Outliner now shows one Cylinder.
+3. Choose **Object → Shade Smooth**. The tube man looks soft and puffy.
+4. Rename it with **Edit → Rename Active Item** (Shortcut: F2): `Tube Man`.
+
+- [ ] One object called Tube Man, body and arms together
+
+## Part 2 · Build the rig
+
+### 2A · The body chain
+
+1. Choose **Add → Armature** ![Armature icon](../../assets/blender5.3/svg/icon-add-armature.svg). (Shortcut: Shift+A) One bone appears at the bottom of the body.
+2. In the **Armature data** tab ![Armature data tab](../../assets/blender5.3/svg/icon-tab-armature-data.svg), open **Viewport Display** and tick **In Front**.
+3. Choose **Edit Mode** (Shortcut: Tab). Click the bone's **tail** (the small ball at the top) and set **Tail**:
+
+```panel
+Tail:
+X | 0 m
+Y | 0 m
+Z | 1 m
+```
+
+4. Choose **Armature → Extrude** (Shortcut: E), press **Z**, type `1`, press **Enter**. Do this **four times** in all. Five bones now stand up the body, from the ground to the top.
+
+- [ ] Five 1 m bones stand end to end inside the body
+
+### 2B · The arm bones
+
+The arms cross the body 4 m up, right at the joint between bones 4 and 5. Branch the arm bones from that joint so they run through the middle of the arms.
+
+1. Click the **tail of bone 4** (the joint 4 m up). It lights up.
+2. Choose **Armature → Extrude** (Shortcut: E), press **X**, type `0.75`, press **Enter**. An arm bone points to the right.
+3. Extrude again: **Armature → Extrude**, **X**, `0.75`, **Enter**. The right arm has two bones reaching the hand.
+4. Click the **tail of bone 4** again. Extrude with **X** and `-0.75` twice. The left arm has two bones.
+5. Go back to **Object Mode** (Shortcut: Tab).
+
+> **Pick the right one:** Click the joint at 4 m, not the top of the body. If the arm bones start at the very top, the shoulders will bend in the wrong place.
+
+- [ ] Two bones go out each side from the joint 4 m up, inside the arms
+
+## Part 3 · Bind the tube man
+
+1. Click **Tube Man** in the Outliner, then hold **Shift** and click **Armature**.
+2. Choose **Object → Parent → With Automatic Weights**. (Shortcut: Ctrl+P) Tube Man moves under Armature in the Outliner.
+
+> **What changed:** Tube Man moved under Armature in the Outliner. Each ring of the tube now follows the bone nearest to it.
+
+- [ ] In the Outliner, Tube Man is tucked under Armature
+
+## Part 4 · Make it dance
+
+### 4A · Keyframe the poses
+
+1. Click the **Armature** and choose **Pose Mode** ![Pose Mode icon](../../assets/blender5.3/svg/icon-mode-pose.svg). (Shortcut: Ctrl+Tab)
+2. Choose **Select → All** (Shortcut: A). In the Item tab, hold **Alt** and change Rotation **Mode** to **XYZ Euler**, so every bone uses X, Y, Z.
+3. For each row of **the dance** table:
+   - Type the frame number in the Timeline.
+   - Select the **five body bones** (click the bottom one, Shift-click the others), set **Rotation Y** and **Rotation X** with **Alt+Enter**.
+   - Select the **two left arm bones**, set **Rotation Y** with **Alt+Enter**. Then the **two right arm bones**.
+   - Choose **Select → All** (Shortcut: A), then **Pose → Animation → Insert Keyframe** (Shortcut: I). Diamonds appear in the Timeline.
+
+```panel
+Frame 8 (body):
+Rotation X | 4°
+Rotation Y | 12°
+```
+
+```panel
+Frame 8 (arms):
+Left Y | -40°
+Right Y | 20°
+```
+
+The other frames are in **the dance** table on the first page (Lesson details).
+
+- [ ] Five sets of diamonds in the Timeline at frames 1, 8, 16, 24 and 32
+
+### 4B · Loop and play
+
+1. In the Timeline, set **End** to `31`.
+2. Click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg). (Shortcut: Space) The tube man flops one way, bends back, and flails his arms, over and over.
+3. Save with **File → Save As** (Shortcut: Shift+Ctrl+S) as `tubeman_yourname`.
+
+- [ ] He dances in a loop without a jump
+- [ ] The file is saved
+
+## Extra · Finished early?
+
+Optional.
+
+- **Face:** add two small UV Spheres for eyes near the top. Click an eye, Shift-click the Armature, go to **Pose Mode**, click the top body bone, then choose **Object → Parent → Bone**. The eyes now ride along with the head.
+- **Colour:** give Tube Man a bright material (Material tab → **New**, Base Color red or yellow).
+- **More flop:** add frames in between with bigger angles. A real tube man is wild.
+
+## Troubleshooting
+
+| Problem | Fix |
+| --- | --- |
+| The tube bends like a stiff stick | It needs rings: Edit Mode, Loop Cut, **Number of Cuts** `9`. |
+| The arms don't bend | They need rings too (Number of Cuts `7`), and their own bones. |
+| An arm moves with the wrong side | The left arm bones are the ones at X −0.75 and −1.5. Check which bones you selected. |
+| The shoulders bend in a strange place | The arm bones must start at the joint 4 m up (tail of bone 4). |
+| Parent → With Automatic Weights is missing | Click Tube Man first, then Shift-click the Armature. |
+| Only one bone moved | Use **Alt+Enter** after typing a rotation. |
+| The dance jumps at the end | **End** must be `31`, one less than the last keyframe (32). |
+
+Blender interface icons: © Blender Foundation and contributors, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).

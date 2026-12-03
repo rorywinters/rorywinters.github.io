@@ -1,5 +1,12 @@
 [
   {
+    "id": "blender53-rigging-dec3",
+    "date": "Dec 3",
+    "title": "Blender 5.3: Snowman (L1) and two rigging lessons (candle flame, tube man)",
+    "url": "/blender5.3/#cat-rigging",
+    "note": "Snowman rebuilt from 5.2 for 5.3. Rigging 0 candle flame and Rigging 1 inflatable tube man are new and written without 5.3 screenshots: check the menu names in the yes/no list in chat."
+  },
+  {
     "id": "farm-loader-bl1-dec3",
     "date": "Dec 3",
     "title": "New: Bale Ready farm loader (bale grapple) simulator (draft, waiting for approval)",

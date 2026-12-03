@@ -1,0 +1,265 @@
+---
+title: Rigging 0: A Swaying Candle Flame
+program: Blender 5.3
+foldintro: yes
+blurb: Your first rig. Put a chain of three bones inside a candle flame, let Blender bind the flame to them, then bend the bones and keyframe a gentle sway that loops. About 35 minutes.
+---
+A **rig** is a skeleton of **bones** inside a model. You move the bones, and the model bends with them. In this lesson you build the simplest rig there is: three bones in a row inside a candle flame. Then you animate the flame swaying. These steps are for Blender 5.3.
+
+**The Blender 5.3 series:** [0 Make an H Two Different Ways](../s01-sidebar-search-outliner/) · [1 Create a Snowman: the Move, Scale and Transform Tools](../b01-snowman/) · 2 Rigging 0: A Swaying Candle Flame (this lesson) · [3 Rigging 1: An Inflatable Tube Man](../r01-tube-man/) · [4 The New Quad Sphere](../s02-quad-sphere/) · [5 Exact Sizes in Edit Mode and Snapping to Origins](../s03-edit-dimensions-snap-origin/) · [6 Round Windows with Built-in Loop Tools](../s04-round-window-looptools/) · [7 Sticky Notes for Your Nodes: the Comment Node](../s11-comment-node-notes/) · [8 Glow with Scene Effects: Bloom and Vignette](../s05-bloom-vignette-effects/) · [9 A Film Look: Grain, Chromatic Aberration and Effect Order](../s06-film-look-effect-order/) · [10 Make Your Own Scene Effect](../s20-make-your-own-scene-effect/) · [11 Ripple Editing in the Video Sequencer](../s07-ripple-editing/) · [12 Grease Pencil: Fix Lines Without Leaving Draw Mode](../s15-grease-pencil-edit-while-drawing/) · [13 Grease Pencil: The Carver Cookie Cutter](../s16-grease-pencil-carver/) · [14 Grease Pencil: Fill Many Spaces and Gradient Colours](../s17-grease-pencil-multi-fill-gradient/) · [15 Clay Renders with Ray-Traced Shadows in Solid Mode](../s12-clay-shadows-solid-mode/) · [16 A Sunset with the Sky Texture Sun](../s13-sunset-sky-sun-disc/) · [17 Real-Time Cycles with the DLSS Denoiser](../s14-realtime-cycles-dlss/) · [18 Fisheye and 360° Shots in EEVEE](../s08-eevee-fisheye-360/) · [19 A Rainbow Prism with Glass Dispersion](../s09-glass-dispersion-rainbow/) · [20 Frosted, Streaky Glass with Anisotropy](../s18-frosted-streaky-glass/) · [21 Cartoon Shading with Material Lighting Nodes](../s10-toon-shading-light-nodes/) · [22 Copy Animation from One Object to Another](../s19-copy-world-space-animation/) · [23 Fix a Flipping Spin by Converting Rotation Modes](../s21-convert-rotation-modes/)
+
+### About this lesson
+
+- **Learning objective:** We are learning to build a bone chain, bind a mesh to it and pose it to make an animation.
+- **Prior knowledge:** [Lesson 0 · Make an H Two Different Ways](../s01-sidebar-search-outliner/) (Edit Mode, typing values, extrude) and [Lesson 1 · Create a Snowman](../b01-snowman/) (adding shapes, the tools, Front view)
+- **File you need:** none. You start a new General file.
+- **Time:** about 35 minutes
+
+### Success criteria
+
+- I can add an armature and extrude a chain of bones of exact lengths.
+- I can bind a mesh to an armature so the bones bend it.
+- I can bend bones in Pose Mode and keyframe them into a looping animation.
+
+### Key vocabulary
+
+| Word | Meaning |
+| --- | --- |
+| **Armature** | The rig object. It holds the bones. |
+| **Bone** | One piece of the skeleton. It has a **head** (the fat end) and a **tail** (the thin end). |
+| **Chain** | Bones joined end to end, each one starting where the last one ends. |
+| **Parent** | The object that leads. When the armature is the flame's parent, the flame follows the bones. |
+| **Automatic Weights** | Blender works out how much each bone bends each part of the mesh. |
+| **Pose Mode** | The mode where you bend the bones to make poses. |
+| **Keyframe** | A saved pose at one frame. Blender fills in the frames between keyframes. |
+
+### Colour key
+
+| Colour | Meaning |
+| --- | --- |
+| Green | Safe to change. No real effect on speed. |
+| Amber | Raises the load a little. Fine at the values given. |
+| Red | Use with caution. Big effect on speed or memory. |
+
+This lesson has no amber or red settings.
+
+### Where things are
+
+| Thing | Where on the screen |
+| --- | --- |
+| **Mode** menu | 3D Viewport header, far left: ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) **Object Mode**, ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg) **Edit Mode**, ![Pose Mode icon: a little figure](../../assets/blender5.3/svg/icon-mode-pose.svg) **Pose Mode** |
+| **Sidebar → Item** tab ![Item tab](../../assets/blender5.3/icon-sidebar-item-tab-flat.png) | Right edge of the 3D Viewport. **View → Sidebar** (Shortcut: N) |
+| **Properties** editor | Bottom-right of the window. Its tabs run down its left edge. |
+| **Armature data** tab ![Armature data tab: a little running figure](../../assets/blender5.3/svg/icon-tab-armature-data.svg) | Properties editor, when the armature is selected |
+| **Timeline** | Along the bottom of the window, with the frame numbers and ![Play icon](../../assets/blender5.3/svg/icon-play.svg) Play |
+
+### The candle parts
+
+| Part | Dimensions X · Y · Z | Location X · Y · Z |
+| --- | --- | --- |
+| Candle (Cylinder) | 0.6 · 0.6 · 2 | 0 · 0 · 1 |
+| Flame (UV Sphere) | 0.3 · 0.3 · 0.6 | 0 · 0 · 2.35 |
+| Armature | 3 bones, each 0.2 tall | 0 · 0 · 2.05 |
+
+### The sway
+
+| Frame | Each bone's Rotation Y |
+| --- | --- |
+| 1 | 0° |
+| 12 | 8° |
+| 24 | -6° |
+| 36 | 0° |
+
+**Quick notes:** the flame sits on top of the 2 m candle, from 2.05 m to 2.65 m. The three bones fill it from bottom to top (0.2 + 0.2 + 0.2 = 0.6). Every bone bends the same amount, so the flame curves smoothly. Frame 36 matches frame 1, so the sway loops.
+
+```brief
+Part 1 · Candle and flame
+1A · New file | Blender menu → Splash Screen → General · delete Cube
+1B · Candle | Add → Mesh → Cylinder | Dim 0.6 · 0.6 · 2 · Loc Z 1
+1C · Flame | Add → Mesh → UV Sphere | Dim 0.3 · 0.3 · 0.6 · Loc Z 2.35 · Object → Shade Smooth
+Part 2 · The bone chain
+2A · Armature | Add → Armature · Loc Z 2.05 · In Front
+2B · First bone | Edit Mode · Tail Z 0.2
+2C · Chain | Armature → Extrude · Z · 0.2 · twice
+Part 3 · Bind the flame
+3 · Parent | Flame, then Shift-click armature · Object → Parent → With Automatic Weights
+Part 4 · Bend it
+4 · Pose | Pose Mode · Select → All · Rotation mode XYZ Euler · Y 8° (Alt+Enter)
+Part 5 · Animate the sway
+5A · Keys | Frame 1 · 12 · 24 · 36 · Pose → Animation → Insert Keyframe
+5B · Loop | End 35 · Play
+Extra · Finished early? (optional)
+Glow | Material: orange, Emission Strength 5
+```
+
+## Part 1 · Make the candle and the flame
+
+### 1A · Start a new file
+
+1. Double-click the **Blender 5.3** shortcut ![Blender 5.3 desktop shortcut](../../assets/blender5.3/icon-desktop-shortcut.png). On the splash screen, under **New File**, click **General**.
+2. Click the cube and choose **Object → Delete** ![Delete icon](../../assets/blender5.3/icon-delete-x.png). (Shortcut: X)
+
+### 1B · The candle
+
+1. Choose **Add → Mesh** ![Mesh icon](../../assets/blender5.3/svg/icon-add-mesh.svg) **→ Cylinder** ![Cylinder icon](../../assets/blender5.3/svg/icon-mesh-cylinder.svg). (Shortcut: Shift+A)
+2. Open **View → Sidebar** (Shortcut: N), click the **Item** tab ![Item tab](../../assets/blender5.3/icon-sidebar-item-tab-flat.png) and set **Location** and **Dimensions**. A tall candle stands on the grid.
+
+```panel
+Location:
+X | 0 m
+Y | 0 m
+Z | 1 m
+```
+
+```panel
+Dimensions:
+X | 0.6 m
+Y | 0.6 m
+Z | 2 m
+```
+
+### 1C · The flame
+
+1. Choose **Add → Mesh → UV Sphere** ![UV Sphere icon](../../assets/blender5.3/svg/icon-mesh-uv-sphere.svg). (Shortcut: Shift+A)
+2. Set **Location** and **Dimensions**. A small oval flame sits on top of the candle.
+
+```panel
+Location:
+X | 0 m
+Y | 0 m
+Z | 2.35 m
+```
+
+```panel
+Dimensions:
+X | 0.3 m
+Y | 0.3 m
+Z | 0.6 m
+```
+
+3. Choose **Object → Shade Smooth**. The flame's flat faces turn smooth.
+4. Name them: click each in the Outliner and choose **Edit → Rename Active Item** (Shortcut: F2): `Candle` and `Flame`.
+
+- [ ] A candle with an oval flame sitting just above its top
+- [ ] The Outliner lists Candle and Flame
+
+## Part 2 · Build the bone chain
+
+### 2A · Add the armature
+
+1. Choose **Add → Armature** ![Armature icon: a little running figure](../../assets/blender5.3/svg/icon-add-armature.svg). (Shortcut: Shift+A) One bone appears at the middle of the grid, hidden inside the candle.
+2. Set its **Location**. The bone jumps up to the bottom of the flame.
+
+```panel
+Location:
+X | 0 m
+Y | 0 m
+Z | 2.05 m
+```
+
+3. In the **Properties** editor, click the **Armature data** tab ![Armature data tab](../../assets/blender5.3/svg/icon-tab-armature-data.svg). Open **Viewport Display** and tick **In Front**. The bone now shows through the flame.
+
+The bone is 1 m tall, much taller than the flame. You fix that next.
+
+### 2B · Make the first bone short
+
+1. With the armature selected, open the **Mode** menu and choose **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg). (Shortcut: Tab)
+2. Click the bone's thin top end, its **tail** (the small ball at the top). It lights up.
+3. In the Item tab, under **Tail**, set the values. The bone shrinks to 0.2 m.
+
+```panel
+Tail:
+X | 0 m
+Y | 0 m
+Z | 0.2 m
+```
+
+The Tail values are measured from the armature's Location, so `0.2` means 0.2 m above the bottom of the flame.
+
+### 2C · Extrude two more bones
+
+1. With the tail still selected, choose **Armature → Extrude**. (Shortcut: E) A new bone grows out of the tail and follows the mouse.
+2. Press **Z** so it only goes straight up, type `0.2` and press **Enter**. A second bone stands on the first.
+3. Do it once more: **Armature → Extrude** (Shortcut: E), **Z**, `0.2`, **Enter**. Three bones now reach the top of the flame.
+4. Go back to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) with the Mode menu (Shortcut: Tab).
+
+- [ ] Three short bones stand inside the flame, end to end, from bottom to top
+- [ ] The bones show through the flame (In Front)
+
+## Part 3 · Bind the flame to the bones
+
+1. Click the **Flame** in the Outliner. Then hold **Shift** and click the **Armature** in the Outliner. The armature is now the last one selected (the **active** one), which matters for the next step.
+2. Choose **Object → Parent → With Automatic Weights**. (Shortcut: Ctrl+P) Nothing seems to move, but in the Outliner the Flame now sits under the Armature.
+
+> **What changed:** the Flame moved under the Armature in the Outliner. Blender also gave each part of the flame a weight for each bone, so the bones can bend it.
+
+- [ ] In the Outliner, Flame is tucked under Armature
+
+## Part 4 · Bend the flame
+
+1. Click the **Armature**. Open the **Mode** menu and choose **Pose Mode** ![Pose Mode icon](../../assets/blender5.3/svg/icon-mode-pose.svg). (Shortcut: Ctrl+Tab) The bones turn blue-grey.
+2. Choose **Select → All**. (Shortcut: A) All three bones light up.
+3. In the Item tab, find **Rotation**. Next to it, change the **Mode** box from **Quaternion (WXYZ)** to **XYZ Euler**. Do this for all three bones: hold **Alt** while you pick it. The box now shows X, Y and Z.
+4. Double-click the **Y** box, type `8`, and press **Alt+Enter** (not just Enter). Every selected bone turns 8°, and the flame curves to the side like it is blowing in a draft.
+
+> **Pick the right one:** **Alt+Enter** sets the value on every selected bone. Plain **Enter** only sets the last one you clicked.
+
+- [ ] The flame bends smoothly to one side
+- [ ] All three bones lean, not just one
+
+## Part 5 · Animate the sway
+
+### 5A · Keyframe four poses
+
+Use the sway table. For each row:
+
+1. In the **Timeline**, click the frame number box and type the frame (start with `1`).
+2. With all three bones selected, set **Rotation Y** with **Alt+Enter**.
+3. Choose **Pose → Animation → Insert Keyframe**. (Shortcut: I) Small diamonds appear in the Timeline at that frame.
+
+```panel
+Frame 1:
+Rotation Y | 0°
+```
+
+```panel
+Frame 12:
+Rotation Y | 8°
+```
+
+```panel
+Frame 24:
+Rotation Y | -6°
+```
+
+```panel
+Frame 36:
+Rotation Y | 0°
+```
+
+### 5B · Loop and play
+
+1. In the Timeline, set **End** to `35`. Frame 36 is the same as frame 1, so stopping at 35 makes the loop smooth.
+2. Click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg) in the Timeline. (Shortcut: Space) The flame sways one way, then the other, over and over.
+3. Click it again to stop. Save with **File → Save As** (Shortcut: Shift+Ctrl+S) as `candle_yourname`.
+
+- [ ] The flame sways and loops without a jump
+- [ ] The file is saved
+
+## Extra · Finished early?
+
+Optional. Make the flame glow. Click the Flame, open the **Material** tab in the Properties editor and click **New**. Set **Base Color** to orange, then under **Emission** set **Color** to orange and **Strength** to `5`. See it with the **Rendered** shading button, top-right of the 3D Viewport.
+
+## Troubleshooting
+
+| Problem | Fix |
+| --- | --- |
+| I can't see the bones | Armature data tab → **Viewport Display** → tick **In Front**. |
+| The bone went sideways when I extruded | Press **Z** right after **Armature → Extrude**, before you type `0.2`. |
+| Parent → With Automatic Weights isn't there | Click the Flame first, then Shift-click the Armature, so the armature is last. |
+| The candle bends too | Only the Flame should be parented. In the Outliner, the Candle must not be under the Armature. |
+| Only one bone moved | Use **Alt+Enter**, not Enter, after typing the rotation. |
+| The Rotation box has four numbers (W X Y Z) | Change its Mode to **XYZ Euler**. |
+| The sway jumps at the end | Set **End** to `35`, one less than the last keyframe. |
+
+Blender interface icons: © Blender Foundation and contributors, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
