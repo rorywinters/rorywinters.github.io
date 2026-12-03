@@ -20,7 +20,7 @@
 //  Test hook: window.MX (start, advance, auto, state, press, release, vocab ...).
 // ==========================================================
 import * as THREE from 'three';
-import { buildDirtTrack } from './dirt-track.js?v=3';
+import { buildDirtTrack } from './dirt-track.js?v=4';
 import { makeDirtBike } from './bike.js?v=5';
 
 const $ = (id) => document.getElementById(id);
@@ -75,7 +75,8 @@ scene.fog = new THREE.Fog(0xc4d8ea, 140, 460);
 scene.add(new THREE.HemisphereLight(0xeaf3ff, 0x6b5a40, 1.5));
 const sun = new THREE.DirectionalLight(0xffffff, 1.5); sun.position.set(-0.5, 1, 0.35); scene.add(sun);
 const camera = new THREE.PerspectiveCamera(62, 1, 0.08, 1500);
-const T = buildDirtTrack(THREE);
+const TRACK = Q.get('track') === 'jumps' ? 'jumps' : 'main';      // mx-15: ?track=jumps loads the 10-tabletop jump line
+const T = buildDirtTrack(THREE, { layout: TRACK });
 scene.add(T.group);
 const BIKE = makeDirtBike(THREE, { number: '17' });
 scene.add(BIKE.root);
@@ -206,6 +207,15 @@ function physStep(dt, inp) {
       P.slideT += dt; P.warn = 'REAR WHEEL SLIDING!';
       if (P.slideT > 0.9) return fall('Too much throttle in a turn', 'Too much throttle while leaned over on a flat turn: the back tyre spun and slid out. In flat turns, sit down and roll the throttle on gently ({GAS}, not {FULL}).');
     } else P.slideT = Math.max(0, P.slideT - dt * 2);
+    // ---- mx-15 (Rory): JAM the front brake alone at speed, going straight: the weight pitches forward, the back wheel lifts
+    // (a stoppie) and, held on, you go over the handlebars. Squeeze it on, and use both brakes.
+    if (inp.front > 0.9 && inp.rear < 0.3 && Math.abs(rel) < 12 * DEG && v > 3 && (P.frontGrabKmh || kmh > 30)) {
+      if (!P.frontGrabKmh) { P.frontGrabKmh = kmh; P.frontJamT = 0; }
+      P.frontJamT += dt;
+      P.warn = 'BACK WHEEL LIFTING! Ease off the front brake';
+      if (P.frontJamT > 0.25 + Math.max(0, 50 - P.frontGrabKmh) / 40) return fall('Over the bars: jammed the front brake', 'You grabbed the front brake hard on its own at ' + Math.round(P.frontGrabKmh) + ' km/h. All the weight pitched forward, the back wheel came up and you went over the handlebars. Squeeze the brakes on smoothly, and use BOTH ({BRAKE}).', 'over');
+    } else { P.frontGrabKmh = 0; P.frontJamT = 0; }
+    P.frontPrev = inp.front;
     // ---- mx-14 (Rory): stomp the BACK brake alone and the rear wheel locks and skids. Leaned over or steering, the back end
     // steps out sideways; hold it locked in a turn and the bike slides out from under you (a low-side).
     if (v > 4 && inp.rear > 0.8 && inp.front < 0.3) {
@@ -213,8 +223,8 @@ function physStep(dt, inp) {
       if (!P.warn || P.warn === 'NEAR THE GRIP LIMIT') P.warn = 'BACK WHEEL LOCKED: SKIDDING';
       const turnIn = Math.abs(rel) / DEG + Math.abs(s) * 12;                        // how hard you are leaned / steering
       const sideKick = Math.sign(rel || s || 1) * Math.min(0.9, 0.12 + turnIn / 40) * Math.min(1, v / 8);
-      P.h += sideKick * dt;                                                           // the tail swings out: the bike yaws
-      P.rearYaw = toward(P.rearYaw || 0, sideKick * 0.5, 2 * dt);
+      P.h -= sideKick * dt;      // the tail swings out and the bike turns further INTO the lean (mx-15 fix: was turning the wrong way; h goes down for a right turn)
+      P.rearYaw = toward(P.rearYaw || 0, -sideKick * 0.5, 2 * dt);
       if (Math.abs(rel) > 18 * DEG && P.rearLockT > 0.7) return fall('Locked the back brake in a turn', 'You stomped on the back brake while leaned over: the back wheel locked, skidded sideways and the bike slid out. Brake while the bike is straight up, and squeeze the brakes, don\'t stomp.');
     } else { P.rearLockT = 0; P.rearYaw = toward(P.rearYaw || 0, 0, 3 * dt); }
     // ---- steering: handlebars at walking speed, lean at speed (Road Ready moto/physics.js)
@@ -302,6 +312,7 @@ function land(gH) {
   const vn = P.v * Math.sin(slope) - P.vy * Math.cos(slope);      // speed into the ground
   const airT = P.airT, drop = P.maxY - gH;
   P.air = false; P.y = gH; P.vy = P.v * Math.tan(slope); P.pitch = slope; P.pitchCtl = 0;
+  if (P.airT > 0.2 && typeof dustPuff === 'function') dustPuff(P.x, gH, P.z, Math.min(16, 4 + Math.round(vn * 2)), 2.2, 0.8, 0.8);   // mx-15: landing dust
   if (airT < 0.28 && drop < 0.45) return;                           // a little skip over a bump
   P.landed = { diff, vn, airT, drop, t: simT };
   if (Math.abs(P.lean) > 26 * DEG) return fall('Landed leaning', 'You landed with the bike leaned over. In the air, keep the bike straight up and the bars straight.');
@@ -400,7 +411,7 @@ function applyBike() { const b = BIKES[SET.bike] || BIKES['250']; TUNE.POW = b.P
 // red when you are over it. The jump limit is 30 for a short jump, 45 in the lessons where you clear the tabletop.
 // mx-13: the bumps show two speeds, measured in the sim standing on the pegs: DOUBLE = take one, skip one, land on the next; MAX = faster lands too hard / too far.
 const DOUBLE_OF = (f) => f.kind === 'whoops' ? 35 : f.kind === 'rollers' ? 55 : 0;
-const LIMIT_OF = (f) => f.kind === 'berm' ? 35 : f.kind === 'flat' ? 25 : f.kind === 'rollers' ? 57 : f.kind === 'whoops' ? 45 : f.kind === 'tabletop' ? (L.id === 'clear' || L.id === 'lap' ? 45 : 30) : 0;
+const LIMIT_OF = (f) => f.kind === 'berm' ? 35 : f.kind === 'flat' ? 25 : f.kind === 'rollers' ? 57 : f.kind === 'whoops' ? 45 : f.kind === 'tabletop' ? (L.id === 'clear' || L.id === 'lap' || L.id === 'line' ? 45 : 30) : 0;
 const SIGN_WORD = { berm: 'BERM', flat: 'TURN', rollers: 'ROLLERS', whoops: 'WHOOPS', tabletop: 'JUMP' };
 const SIGN_BEFORE = 14, SIGN_ZONE = 12;   // metres: sign stands 14 m before the part; the limit counts from 12 m before it to its end
 const SPEED_SIGNS = T.features.filter(f => SIGN_WORD[f.kind]).map(f => {
@@ -700,6 +711,32 @@ const LESSONS = [
     result() { return L.f.lap ? 'Lap time: <b>' + fmtT(L.f.lap) + '</b>' + (L.f.best ? ' · NEW BEST LAP!' : bestLap() ? ' · best ' + fmtT(bestLap()) : '') : ''; },
     plan() { return trackPlan(GATE.s0 - 2.2, GATE.s0 + T.length + 30); },
   },
+  { id: 'line', n: 10, track: 'jumps', name: 'Tabletop line: 10 in a row', short: 'A straight with 10 tabletops: judge your speed',
+    info: 'A long straight with 10 tabletops in a row, each the same size as the one on the track. STAND, then try to clear every one: about 35 to 45 km/h on each lip, landing on the downslope. There is room between the jumps to fix your speed, so watch the speed box and learn what the right speed feels like.',
+    setup() { const TB = T.features.filter(f => f.kind === 'tabletop'); L.f.tb = TB; spawnTrack(GATE.s1 + 4); L.f.res = []; L.f.cur = -1;
+      const end = TB[TB.length - 1].s1 + 15; L.f.finish = end - L.lastS; trackLine(end, 0xffffff); for (const f of TB) trackLine(f.s0 + f.up + f.top, 0x4dff66, 0.15); },
+    goal() { const n = L.f.res.length, c = L.f.res.filter(r => r && r.zone === 'down').length, last = L.f.res[n - 1];
+      return '<b>Jump line:</b> ' + Math.min(10, n + 1) + ' of 10 · cleared <b>' + c + '</b>' + (last ? ' · last: ' + ({ down: 'CLEARED', top: 'short', flat: 'overshot' })[last.zone] + ' at ' + last.kmh + ' km/h' : '') + '<small>Stand, steady throttle, about 35 to 45 km/h on each lip, land past the green line.</small>'; },
+    onTakeoff(lip) {
+      const f = L.f.tb.find(q => lip.s > q.s0 - 1 && lip.s < q.s0 + q.up + 2); if (!f) return;
+      L.f.cur = f; L.f.lipKmh = Math.round(lip.kmh);
+      if (lip.brake) mistake('Braked on the jump face', 'Never brake on the face of a jump: it pitches the front down. Set your speed before the face.');
+      if (!P.stand) mistake('Sitting on a jump', 'Stand on the foot pegs ({STAND}) before the jump face.');
+    },
+    onLand(l) {
+      const f = L.f.cur; if (!f || f === -1) return; L.f.cur = -1;
+      const r = P.s - f.s0, zone = r < f.up + f.top ? 'top' : r < f.up + f.top + f.down ? 'down' : 'flat';
+      L.f.res.push({ kmh: L.f.lipKmh, zone });
+      say(zone === 'down' ? 'CLEARED! (' + L.f.lipKmh + ' km/h)' : zone === 'top' ? 'Short: landed on the top (' + L.f.lipKmh + ' km/h): a bit faster' : 'Overshot (' + L.f.lipKmh + ' km/h): a bit slower', 1.6);
+    },
+    tick() {
+      offTrack();
+      for (const f of L.f.tb) if (P.s > f.s0 - 3 && P.s < f.s0 + 1 && !P.stand) P.warn = 'STAND UP! ({STAND})';
+      return progress() >= L.f.finish && !P.air;
+    },
+    result() { const r = L.f.res || []; return 'Cleared ' + r.filter(x => x.zone === 'down').length + ' of 10 tabletops. Lip speeds: ' + (r.length ? r.map(x => x.kmh + (x.zone === 'down' ? '✓' : '')).join(', ') + ' km/h.' : 'none'); },
+    plan() { return trackPlan(GATE.s1 + 4, T.features.filter(f => f.kind === 'tabletop').pop().s1 + 25); },
+  },
   { id: 'free', n: 0, name: 'Free ride on the track', short: 'No goals: practise anything',
     info: 'Ride the whole track as long as you like. Laps are timed from the gate.',
     setup() { spawnTrack(GATE.s0 + 3); T.gate.set(1); lapSetup(); L.f.lapT = 0; },
@@ -734,6 +771,10 @@ function lapTick() {
 
 function startLesson(id) {
   const def = LESSONS.find(l => l.id === id) || LESSONS[0];
+  if ((def.track || 'main') !== TRACK) {           // mx-15: this lesson rides the other track: reload the page with it
+    const u = new URLSearchParams(location.search); u.set('lesson', def.id); u.set('go', '1'); if (def.track) u.set('track', def.track); else u.delete('track');
+    location.search = u.toString(); return;
+  }
   while (lessonG.children.length) lessonG.remove(lessonG.children[0]);
   Object.assign(L, { id: def.id, def, t: 0, step: 0, done: false, f: {}, stats: {}, prog: 0 });
   MISTAKES.length = 0; FALLS.length = 0; for (const k in lastM) delete lastM[k]; updPoints();
@@ -1341,7 +1382,47 @@ function cameraFrame(dt) {
   if (P.bounce > 0.2 && !VOC.on) { camera.position.y += (Math.random() - 0.5) * P.bounce * 0.06; }
   camSnap = false;
 }
+// ---------- mx-15 DUST (Rory): puffs of dirt kicked up by the back tyre. More with speed and throttle, a big cloud when the
+// rear wheel spins or skids, a burst on every landing and on a crash. Grass and the hard pad make less.
+const DUST = { pool: [], i: 0, acc: 0 };
+{
+  const cv = document.createElement('canvas'); cv.width = cv.height = 64; const g = cv.getContext('2d');
+  const gr = g.createRadialGradient(32, 32, 2, 32, 32, 30); gr.addColorStop(0, 'rgba(176,146,104,1)'); gr.addColorStop(0.55, 'rgba(160,132,96,0.55)'); gr.addColorStop(1, 'rgba(150,124,90,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
+  const tex = new THREE.CanvasTexture(cv);
+  for (let i = 0; i < 140; i++) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, opacity: 0 })); sp.visible = false; scene.add(sp); DUST.pool.push({ sp, life: 0, max: 1, vx: 0, vy: 0, vz: 0, s0: 0.4 }); }
+}
+function dustPuff(x, y, z, n, spread, up, size) {
+  for (let k = 0; k < n; k++) {
+    const d = DUST.pool[DUST.i++ % DUST.pool.length];
+    d.sp.position.set(x + (Math.random() - 0.5) * 0.4, y + 0.15, z + (Math.random() - 0.5) * 0.4);
+    d.vx = (Math.random() - 0.5) * spread; d.vz = (Math.random() - 0.5) * spread; d.vy = up * (0.5 + Math.random() * 0.7);
+    d.life = 0; d.max = 0.9 + Math.random() * 0.9; d.s0 = size * (0.7 + Math.random() * 0.6); d.sp.visible = true;
+  }
+}
+function dustFrame(dt) {
+  if (!dt) return;
+  const surfK = P.surf === 'grass' ? 0.25 : P.surf === 'pad' ? 0.35 : P.surf === 'out' ? 0 : 1;
+  const rx = P.x - Math.sin(P.h) * WB / 2, rz = P.z - Math.cos(P.h) * WB / 2, ry = T.heightAt(rx, rz);
+  if (!P.air && !P.fallen && P.v > 1.5 && surfK) {
+    const spin = (P.slideT > 0.05 ? 3 : 0) + (P.skid === 'rear' || P.rearLockT > 0 ? 2.5 : 0);
+    DUST.acc += dt * surfK * (P.v * 0.9 + P.gas * 10 + spin * 10);
+    const back = -1.2;                                         // kicked out behind the wheel
+    while (DUST.acc > 1) { DUST.acc -= 1; dustPuff(rx, ry, rz, 1, 1.2 + spin * 0.4, 0.5 + spin * 0.2, 0.55 + P.v * 0.02 + spin * 0.15); const d = DUST.pool[(DUST.i - 1) % DUST.pool.length]; d.vx += Math.sin(P.h) * back; d.vz += Math.cos(P.h) * back; }
+  }
+  if (P.fallen && !P.fallen.dusted) { P.fallen.dusted = true; dustPuff(P.x, T.heightAt(P.x, P.z), P.z, 18, 3, 1.2, 1.1); }
+  for (const d of DUST.pool) {
+    if (!d.sp.visible) continue;
+    d.life += dt; const t = d.life / d.max;
+    if (t >= 1) { d.sp.visible = false; continue; }
+    d.sp.position.x += d.vx * dt; d.sp.position.y += d.vy * dt; d.sp.position.z += d.vz * dt;
+    d.vx *= 1 - 1.5 * dt; d.vz *= 1 - 1.5 * dt; d.vy *= 1 - 1.2 * dt;
+    const sz = d.s0 * (1 + t * 2.2); d.sp.scale.set(sz, sz, 1);
+    d.sp.material.opacity = 0.55 * (1 - t) * Math.min(1, t * 6);
+  }
+}
 function bikeFrame(dt) {
+  dustFrame(dt);
   const FF = P.fallen, fp = FF && FF.pt ? FF.pt : 0, arm = fp < 0 ? WB / 2 : -WB / 2, lift = Math.abs(Math.sin(fp)) * WB / 2, fwd = arm * (1 - Math.cos(fp));
   BIKE.set({ x: P.x + Math.sin(P.h) * fwd, y: P.y + lift, z: P.z + Math.cos(P.h) * fwd, h: P.h + (P.rearYaw || 0), pitch: P.pitch + fp, thrown: FF && FF.kind !== 'side' ? { t: FF.throw || 0, dir: FF.kind === 'over' ? 1 : -1 } : null, lean: P.lean + (P.fallen ? 0 : 0), bar: clamp(P.bar, -0.6, 0.6), v: P.v, dt, stand: P.stand && !P.fallen, riderLean: P.stand ? -P.lean * 0.15 : 0, showRider: !(SET.cam === 'rider' && !VOC.on) });
   const gH = T.heightAt(P.x, P.z);

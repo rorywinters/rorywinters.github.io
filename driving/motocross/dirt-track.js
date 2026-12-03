@@ -32,7 +32,16 @@ export function buildDirtTrack(THREE, opts = {}) {
   const DS = 0.5;                                     // centre-line sample spacing
   // ---------- the layout (a turtle path that closes on itself) ----------
   // start (-10, 0) heading +x. turn > 0 = right, < 0 = left.
-  const SEGS = [
+  const JUMPLINE = opts.layout === 'jumps';
+  // mx-15 (Rory): a second layout, the JUMP LINE: a long straight with 10 tabletops in a row (the same size as the one on the
+  // main track, so speeds carry over), a berm, a plain return straight and another berm back to the gate.
+  const JT = { up: 5, top: 6, down: 10, H: 1.6 }, JSTEP = 48, JFIRST = 45;
+  const SEGS = JUMPLINE ? [
+    { len: JFIRST + 9 * JSTEP + 21 + 40, name: 'Jump line', feats: [{ kind: 'gate', at: 10, len: 1, name: 'Start gate' }].concat(Array.from({ length: 10 }, (_, i) => Object.assign({ kind: 'tabletop', at: JFIRST + i * JSTEP, name: 'Tabletop ' + (i + 1), idx: i }, JT))) },
+    { turn: 180, R: 16, berm: true, name: 'Berm 1' },
+    { len: JFIRST + 9 * JSTEP + 21 + 40, name: 'Return straight' },
+    { turn: 180, R: 16, berm: true, name: 'Berm 2' },
+  ] : [
     { len: 100, name: 'Start straight', feats: [{ kind: 'gate', at: 10, len: 1, name: 'Start gate' }] },
     { turn: 180, R: 16, berm: true, name: 'Berm 1' },
     { len: 70, name: 'Back straight', feats: [{ kind: 'rollers', at: 22, n: 3, L: 9, A: 1.0, name: 'Rollers' /* mx-13: taller and closer (doubles at about 55 km/h), a longer run-up out of Berm 1 */ }] },
@@ -137,8 +146,13 @@ export function buildDirtTrack(THREE, opts = {}) {
     return Math.max(hgt, berm);
   }
   // ---------- surfaces ----------
-  const PAD = { x0: 30, x1: 110, z0: 52, z1: 118 };
-  const FENCE = { x0: -48, x1: 128, z0: -28, z1: 134 };
+  let PAD = { x0: 30, x1: 110, z0: 52, z1: 118 };
+  let FENCE = { x0: -48, x1: 128, z0: -28, z1: 134 };
+  if (JUMPLINE) {
+    const mnx = Math.min(...X), mxx = Math.max(...X), mnz = Math.min(...Z), mxz = Math.max(...Z), cz = (mnz + mxz) / 2;
+    FENCE = { x0: mnx - 28, x1: mxx + 28, z0: mnz - 28, z1: mxz + 28 };
+    PAD = { x0: 40, x1: 120, z0: cz - 6, z1: cz + 6 };           // a strip inside the oval (not used by the jump line)
+  }
   const inPad = (px, pz) => px >= PAD.x0 && px <= PAD.x1 && pz >= PAD.z0 && pz <= PAD.z1;
   function heightM(px, pz) {
     const p = projectM(px, pz);
