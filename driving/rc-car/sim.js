@@ -253,7 +253,7 @@ const LESSONS = [
       { t: 'Turn the DUAL RATE down to 50% or less (click the D/R knob, or the - key)', hint: 'Dual rate is how far the front wheels turn at full steering. 100% = all the way.', check: () => SET.dr <= 50 },
       { t: 'Steer all the way and look at the front wheels (VIEW = chase). Then put D/R back to 100% (= key or the knob)', hint: 'At 50% the wheels turn only half as far: gentler, wider turns.', check: () => SET.dr === 100 },
       { t: 'Press VOCAB (G) to see the name of every part. Tap a name to read what it does. Press VOCAB again to hide', hint: 'The yellow labels are the transmitter. The green labels are the FPV screen (OSD).', check: () => { if (VOC.on) L.flags.vo = 1; return L.flags.vo && !VOC.on; } },
-      { t: 'Press VIEW (V) for the chase camera, then VIEW again to go back to FPV', hint: 'FPV = first-person view: what the tiny camera on the front of the car sees.', check: () => { if (viewMode === 'chase') L.flags.ch = 1; return L.flags.ch && viewMode === 'fpv'; } },
+      { t: 'Press VIEW (V) to try the chase camera and the DRIVER STAND, then VIEW again to go back to FPV', hint: 'FPV = first-person view: what the tiny camera on the front of the car sees. DRIVER STAND = where RC racers stand to watch their car: when the car drives toward you, left and right are swapped.', check: () => { if (viewMode === 'chase') L.flags.ch = 1; return L.flags.ch && viewMode === 'fpv'; } },
       { t: 'Quick quiz: 3 questions', hint: '', onEnter: () => openQuiz(), check: () => L.flags.quiz },
     ] },
   { title: 'Throttle control: stop on a line', start: [6, 20, 0],
@@ -731,9 +731,23 @@ function updateCar(dt) {
 
 // ---------- camera: FPV (on the car, with optional video delay) or chase ----------
 let viewMode = 'fpv', camSnap = true;
-const camPos = new THREE.Vector3(), camQ = new THREE.Quaternion(), camBuf = [];
-function setView(v) { viewMode = v; $('viewBtn').innerHTML = 'VIEW: ' + (v === 'fpv' ? 'FPV' : 'CHASE') + '<kbd>V</kbd>'; document.body.classList.toggle('chase', v === 'chase'); camSnap = true; CAR.body.visible = true; }
-function cycleView() { setView(viewMode === 'fpv' ? 'chase' : 'fpv'); }
+const camLook = new THREE.Vector3(), camPos = new THREE.Vector3(), camQ = new THREE.Quaternion(), camBuf = [];
+// rc2 (Rory, Dec 3 2026): "like you're in a high position, you can see the whole track ... realistic to the RC situation where the
+// drivers are kind of sitting together and they have to control it while watching their machine go around". STAND view: you stand
+// on a raised driver's stand beside the area and your eyes follow the car. Left / right are swapped when it drives toward you.
+const STANDS = [{ x: -4.5, z: 20, y: 4.1, alongZ: true }, { x: 94, z: 1, y: 4.1, alongZ: false }];   // west of the parking lot, south of the dirt track
+for (const st of STANDS) {
+  const B = (a0, y0, b0, a1, y1, b1, c) => st.alongZ ? sbox(st.x + b0, y0, st.z + a0, st.x + b1, y1, st.z + a1, c) : sbox(st.x + a0, y0, st.z + b0, st.x + a1, y1, st.z + b1, c);
+  const front = st.alongZ ? 1 : 1;   // the rail faces the driving area (+x for the lot stand, +z for the track stand)
+  B(-3, 2.45, -1, 3, 2.6, 1, 0x9a8a6a);                                                        // the deck
+  for (const [da, db] of [[-2.9, -0.9], [2.9, -0.9], [-2.9, 0.9], [2.9, 0.9]]) B(da - 0.08, 0, db - 0.08, da + 0.08, 2.45, db + 0.08, 0x6b6b6b);
+  B(-3, 3.5, 0.95 * front, 3, 3.58, 1.03 * front, 0x6b6b6b);                                    // front rail
+  for (let k = 0; k < 3; k++) B(-2.6, 0.2 + k * 0.8, -1.2 - (2 - k) * 0.4, -1.8, 0.3 + k * 0.8, -0.9 - (2 - k) * 0.4, 0x9a8a6a);   // steps at the back
+}
+function standFor() { let best = STANDS[0], bd = 1e9; for (const st of STANDS) { const d = Math.hypot(T.x - st.x, T.z - st.z); if (d < bd) { bd = d; best = st; } } return best; }
+const VIEWNAME = { fpv: 'FPV', chase: 'CHASE', stand: 'DRIVER STAND' };
+function setView(v) { viewMode = v; $('viewBtn').innerHTML = 'VIEW: ' + VIEWNAME[v] + '<kbd>V</kbd>'; document.body.classList.toggle('chase', v !== 'fpv'); camSnap = true; CAR.body.visible = true; }
+function cycleView() { setView(viewMode === 'fpv' ? 'chase' : viewMode === 'chase' ? 'stand' : 'fpv'); }
 $('viewBtn').onclick = () => cycleView();
 const tmpM = new THREE.PerspectiveCamera();
 function updateCamera(dt) {
@@ -749,6 +763,12 @@ function updateCamera(dt) {
     camera.position.copy(use.p); camera.quaternion.copy(use.q);
     // a tiny bit of vibration from the road surface
     const sh = surface(T.x, T.z) === 'asphalt' ? 0.0006 : 0.0025; camera.position.y += (Math.random() - 0.5) * sh * Math.min(1, Math.abs(T.v) / 3);
+  } else if (viewMode === 'stand') {
+    camBuf.length = 0;
+    const st = standFor(), d = Math.hypot(T.x - st.x, T.z - st.z, T.y - st.y);
+    camera.fov = clamp(2 * Math.atan(9 / Math.max(1, d)) / DEG, 28, 62); camera.updateProjectionMatrix();   // eyes "lean in" a little when it's far away
+    if (camSnap) camLook.set(T.x, T.y, T.z); else camLook.lerp(new THREE.Vector3(T.x, T.y + 0.05, T.z), 1 - Math.exp(-6 * dt));
+    camera.position.set(st.x + (st.alongZ ? 0.75 : 0), st.y, st.z + (st.alongZ ? 0 : 0.75)); camera.lookAt(camLook);   // leaning on the front rail
   } else {
     camera.fov = 70; camera.updateProjectionMatrix(); camBuf.length = 0;
     const F = new THREE.Vector3(Math.cos(T.h), 0, Math.sin(T.h));
