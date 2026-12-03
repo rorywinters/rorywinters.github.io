@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- BOAT READY - SMALL PLEASURE BOAT SIMULATOR - V1 (build bt-1, DRAFT, Dec 3 2026)
+     Rory: "a good way to study for the boating license test would be to drive a boat simulator on a lake and all the
+     different scenarios ... start with a small pleasure boat ... steering wheel ... a lake and a simple dock ...
+     around some islands, have some water hazards ... take a look at Dogtooth Lake in Ontario."
+     Files: lake.js (the lake, islands, shoals, buoys, dock), boat.js (boat, physics, rules, lessons, HUD).
+     Rules follow Transport Canada's Safe Boating Guide (TP 511E). Test hook: window.BT -->
+<link rel="icon" href="/favicon.ico?v=3d" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png?v=3d">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png?v=3d">
+<link rel="manifest" href="/site.webmanifest">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="robots" content="noindex">
+<title>Boat Ready (draft) · Winters Innovative Solutions</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0d1a24; color: #eee; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; user-select: none; -webkit-user-select: none; }
+  #view { position: fixed; inset: 0; touch-action: none; }
+  #view canvas { display: block; width: 100%; height: 100%; }
+  button { font: inherit; font-weight: 700; border: 0; border-radius: 8px; color: #fff; background: #4b4f55; padding: 8px 10px; cursor: pointer; touch-action: manipulation; }
+  kbd { display: inline-block; min-width: 1.5em; padding: 0 5px; border: 1px solid #8894a3; border-bottom-width: 2px; border-radius: 4px; background: #2a3038; font: 700 12px/1.5 system-ui, sans-serif; color: #fff; text-align: center; }
+  .top { position: fixed; top: 6px; left: 8px; right: 8px; display: flex; gap: 6px; align-items: center; flex-wrap: nowrap; white-space: nowrap; z-index: 5; pointer-events: none; }
+  .top > * { pointer-events: auto; }
+  .top .siteNav a { background: rgba(40,44,50,.85); color: #dce8f6; border-color: #4a5563; min-height: 30px; padding: 5px 8px; font-size: 13px; }
+  .top .title { font-weight: 800; letter-spacing: 1px; text-shadow: 0 1px 3px #000; }
+  .top .title small { color: #ffd84a; font-size: 11px; margin-left: 4px; }
+  .top button, .top select { font-size: 13px; padding: 6px 9px; background: rgba(30,44,60,.9); color: #fff; border: 0; border-radius: 8px; font-weight: 700; }
+  .top button.on { background: #0369a1; }
+  #lessonSel { max-width: 230px; }
+  #ptsChip { font-weight: 800; font-size: 13px; background: rgba(20,24,30,.85); border-radius: 8px; padding: 5px 9px; }
+  #ptsChip.bad { color: #ff8a7a; }
+  @media (max-width: 1150px) { .top .title { display: none; } }
+  @media (max-width: 1000px) { .top .lg { display: none; } #lessonSel { max-width: 150px; } }
+  @media (max-width: 900px) { .top button, .top select { font-size: 11px; padding: 5px 6px; } .top .siteNav a { font-size: 11px; padding: 4px 6px; } #ptsChip { font-size: 11px; padding: 4px 6px; } }
+  #goal { position: fixed; top: 46px; left: 50%; transform: translateX(-50%); width: min(620px, calc(100vw - 24px)); background: rgba(8,47,73,.92); border: 2px solid #38bdf8; border-radius: 10px; padding: 6px 12px; font-size: 14px; line-height: 1.35; z-index: 4; text-align: center; }
+  #goal b { color: #ffd84a; } #goal[hidden] { display: none; }
+  #tip { position: fixed; top: 46px; right: 10px; max-width: min(330px, 40vw); background: rgba(70,20,14,.94); border: 2px solid #ff7a5a; border-radius: 10px; padding: 7px 10px; font-size: 13px; z-index: 6; }
+  #tip .tt { color: #ffb39e; font-size: 14px; font-weight: 800; } #tip[hidden] { display: none; } #tip b { color: #fff; }
+  #tip.good { background: rgba(10,50,70,.95); border-color: #38bdf8; } #tip.good .tt { color: #9be3ff; }
+  #tip img { float: left; width: 40px; height: 60px; margin: 0 8px 4px 0; border-radius: 4px; border: 1px solid #fff; }
+  #minus { position: fixed; top: 38%; left: 50%; transform: translateX(-50%); font: 900 44px system-ui; color: #ff4a3d; text-shadow: 0 2px 8px #000; z-index: 6; pointer-events: none; opacity: 0; transition: opacity .3s; }
+  #msg { position: fixed; left: 50%; top: 30%; transform: translateX(-50%); background: rgba(20,24,30,.9); border-radius: 8px; padding: 6px 14px; font-size: 16px; font-weight: 800; z-index: 4; text-align: center; max-width: 80vw; }
+  #msg[hidden] { display: none; }
+  /* dash */
+  #dash { position: fixed; left: 50%; bottom: 8px; transform: translateX(-50%); display: flex; align-items: stretch; gap: 6px; z-index: 4; pointer-events: none; }
+  #dash > div { background: rgba(12,18,26,.86); border-radius: 10px; padding: 4px 8px; font-size: 11px; font-weight: 700; text-align: center; color: #a9b6c6; display: flex; flex-direction: column; justify-content: center; }
+  #spd b { display: block; font-size: 30px; line-height: 1; color: #fff; }
+  #lim { background: #fff !important; color: #111 !important; border: 4px solid #f26b12; border-radius: 50% !important; width: 66px; height: 66px; padding: 0 !important; line-height: 1; }
+  #lim b { font-size: 22px; } #lim small { font-size: 8px; display: block; } #lim[hidden] { display: none !important; }
+  #lim.over { animation: limF .5s infinite alternate; } @keyframes limF { to { background: #fecaca !important; } }
+  #lev { width: 54px; position: relative; }
+  #levTrack { position: relative; height: 54px; width: 14px; margin: 2px auto; border-radius: 7px; background: linear-gradient(#16a34a 0 44%, #555 44% 56%, #c2410c 56%); }
+  #levKnob { position: absolute; left: -5px; width: 24px; height: 18px; border-radius: 6px; background: #eee; border: 2px solid #111; }
+  #gearN { font-size: 18px; font-weight: 900; } .gF { color: #4ade80; } .gN { color: #fff; } .gR { color: #fb923c; }
+  #wheelI { display: block; width: 44px; height: 44px; margin: 0 auto; }
+  #dep.bad { background: #b91c1c !important; color: #fff !important; animation: limF .5s infinite alternate; }
+  #dep b, #hdgBox b { font-size: 18px; color: #fff; display: block; }
+  #eng.off { color: #fca5a5; }
+  #chips { display: flex; flex-direction: column; gap: 3px; background: none !important; padding: 0 !important; }
+  #chips span { background: rgba(12,18,26,.86); border-radius: 7px; padding: 3px 7px; } #chips span.bad { background: #7f1d1d; color: #fff; }
+  #mapCv { position: fixed; right: 8px; bottom: 8px; width: 200px; height: 150px; border-radius: 10px; border: 2px solid #38bdf8; z-index: 4; cursor: pointer; }
+  #dockChip { position: fixed; left: 50%; bottom: 100px; transform: translateX(-50%); background: #14532d; border: 2px solid #4ade80; border-radius: 8px; padding: 4px 10px; font-weight: 800; z-index: 4; }
+  #dockChip[hidden] { display: none; }
+  /* vocab */
+  #vocab { position: fixed; inset: 0; pointer-events: none; z-index: 3; }
+  #vocab .lab { position: absolute; transform: translate(-50%, -50%); background: rgba(255,216,74,.95); color: #111; font-size: 12px; font-weight: 800; padding: 3px 7px; border-radius: 7px; white-space: nowrap; box-shadow: 0 2px 6px rgba(0,0,0,.5); }
+  #vocab .lab small { font-weight: 600; } #vocab[hidden] { display: none; }
+  /* cards */
+  .card { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(5,8,14,.72); z-index: 30; padding: 10px; }
+  .card[hidden] { display: none; }
+  .card .box { background: #14202c; border: 2px solid #38bdf8; border-radius: 14px; padding: 14px 18px; width: min(820px, 100%); max-height: calc(100vh - 20px); max-height: calc(100dvh - 20px); overflow-y: auto; font-size: 14px; line-height: 1.45; }
+  .card h2 { margin: 0 0 6px; color: #ffd84a; } .card h3 { margin: 10px 0 4px; color: #7dd3fc; font-size: 15px; }
+  .card .row { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+  .card .row button { background: #24384c; } .card .row button.on { background: #0369a1; outline: 2px solid #ffd84a; }
+  .card .go { background: #16a34a !important; font-size: 17px; padding: 10px 22px; }
+  .card table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  .card td { padding: 3px 6px; border-top: 1px solid #2d3e50; vertical-align: top; }
+  .card td:first-child { white-space: nowrap; }
+  .card a { color: #7dd3fc; }
+  .card .draft { background: #3b2f0c; border: 1px solid #ffd84a; color: #ffe9a8; border-radius: 8px; padding: 5px 9px; font-size: 12px; }
+  #lessonBtns { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 6px; }
+  #lessonBtns button { text-align: left; line-height: 1.2; background: #24384c; } #lessonBtns button.on { background: #0369a1; outline: 2px solid #ffd84a; }
+  #lessonBtns button small { display: block; font-weight: 500; font-size: 11px; color: #c9d6e3; margin-top: 2px; }
+  .ck { display: block; width: 100%; text-align: left; margin: 5px 0; background: #24384c; padding: 8px 10px 8px 40px; position: relative; }
+  .ck span { position: absolute; left: 10px; top: 6px; font-size: 22px; } .ck small { display: block; font-weight: 500; color: #c9d6e3; }
+  .ck.on { background: #14532d; }
+  .mlist ol, #mistBox ol { margin: 4px 0 0 18px; padding: 0; } .mlist li, #mistBox li { margin: 3px 0; } .mlist li small, #mistBox li small { display: block; color: #b8c3d0; }
+  /* touch */
+  #touch { display: none; } body.touch #touch { display: block; }
+  #steerPad { position: fixed; left: 10px; bottom: 10px; width: min(30vw, 250px); height: 74px; border-radius: 14px; background: rgba(20,40,60,.6); border: 2px solid #38bdf8; z-index: 8; touch-action: none; }
+  #steerKnob { position: absolute; top: 8px; bottom: 8px; width: 54px; left: calc(50% - 27px); border-radius: 10px; background: #cde9fa; box-shadow: 0 2px 8px #000; pointer-events: none; }
+  #steerPad .lbl { position: absolute; top: -18px; width: 100%; text-align: center; font-size: 11px; font-weight: 800; color: #e0f2fe; text-shadow: 0 1px 2px #000; }
+  #steerPad .mid { position: absolute; left: 50%; top: 6px; bottom: 6px; width: 2px; background: rgba(255,255,255,.35); }
+  #tbtns { position: fixed; right: 84px; bottom: 170px; display: grid; grid-template-columns: repeat(2, 72px); gap: 6px; z-index: 8; }
+  #touch button { font-size: 12px; padding: 8px 4px; background: rgba(20,40,60,.86); border: 2px solid #38bdf8; touch-action: none; }
+  #touch button.held { background: #0369a1; } #touch #startT.stop { background: rgba(185,28,28,.85); border-color: #fca5a5; }
+  body.touch #dash { left: calc(min(30vw, 250px) + 24px); transform: none; bottom: 6px; }
+  body.touch #mapCv { width: 150px; height: 112px; right: 84px; bottom: 6px; }
+  body.touch #dash > div { padding: 2px 5px; } body.touch #spd b { font-size: 22px; }
+  body.touch #lim { width: 52px; height: 52px; } body.touch #lim b { font-size: 17px; }
+  #rotate { display: none; }
+  @media (orientation: portrait) and (pointer: coarse) { #rotate { display: flex; position: fixed; inset: 0; z-index: 50; background: #0d1a24; align-items: center; justify-content: center; text-align: center; font-size: 20px; font-weight: 800; padding: 20px; } }
+  @media (max-height: 520px) {
+    #goal { font-size: 11.5px; padding: 3px 8px; top: 40px; width: min(480px, calc(100vw - 300px)); }
+    #tip { top: 40px; font-size: 11px; max-width: 30vw; }
+    #dash > div { font-size: 9px; } #levTrack { height: 40px; } #wheelI { width: 32px; height: 32px; }
+    #tbtns { bottom: 128px; grid-template-columns: repeat(2, 62px); gap: 4px; } #touch button { padding: 6px 3px; font-size: 11px; }
+    #dep b, #hdgBox b { font-size: 14px; }
+  }
+</style>
+<script type="importmap">
+{ "imports": { "three": "../../assets/three/three.module.min.js" } }
+</script>
+</head>
+<body>
+<div id="view"></div>
+<div id="vocab" hidden></div>
+<div class="top" id="top">
+  <span class="title">BOAT READY<small>DRAFT</small></span>
+  <button id="menuBtn" title="All lessons">LESSONS</button>
+  <select id="lessonSel" title="Lesson"></select>
+  <button id="viewBtn" title="Chase or helm (driver's seat) view (C)">VIEW: CHASE</button>
+  <button id="vocabBtn" title="Label the parts of the boat (B)">VOCAB</button>
+  <button id="mistBtn" title="Mistakes (M)">✗<span class="lg"> MISTAKES</span> (0)</button>
+  <button id="resetBtn" title="Restart this lesson">RESTART</button>
+  <span id="ptsChip">Points: 0</span>
+</div>
+<div id="goal" hidden></div>
+<div id="tip" hidden></div>
+<div id="minus">−1</div>
+<div id="msg" hidden></div>
+<div id="dockChip" hidden></div>
+<div id="dash">
+  <div id="spd"><b id="spdN">0</b>km/h</div>
+  <div id="lim" hidden><small>MAX</small><b id="limN">10</b><small id="limW"></small></div>
+  <div id="lev" title="Throttle / shift lever: F forward, N neutral, R reverse"><div id="levTrack"><div id="levKnob"></div></div><span id="gearN" class="gN">N</span></div>
+  <div title="Steering wheel"><svg id="wheelI" viewBox="-22 -22 44 44"><circle r="18" fill="none" stroke="#e5e7eb" stroke-width="4"/><line x1="-18" y1="0" x2="18" y2="0" stroke="#e5e7eb" stroke-width="3"/><line x1="0" y1="0" x2="0" y2="18" stroke="#e5e7eb" stroke-width="3"/><circle r="4" fill="#e5e7eb"/><circle cy="-18" r="3.5" fill="#f59e0b"/></svg>WHEEL</div>
+  <div id="hdgBox">HEADING<b id="hdg">0° N</b></div>
+  <div id="dep" title="Depth sounder: water under the boat">DEPTH<b><span id="depN">0</span> m</b></div>
+  <div id="chips"><span id="eng" class="off">ENGINE OFF</span><span id="pfdChip">PFDs ON</span><span id="lanChip">LANYARD ✓</span></div>
+</div>
+<canvas id="mapCv" width="400" height="300" title="Chartplotter: tap for the whole lake"></canvas>
+
+<div id="touch">
+  <div id="steerPad"><div class="lbl">◀ STEER ▶</div><div class="mid"></div><div id="steerKnob"></div></div>
+  <div id="tbtns"><button id="startT">START</button><button id="neutT">NEUTRAL</button><button id="hornT">HORN</button><button id="lookL">◀ LOOK</button><button id="lookR">LOOK ▶</button></div>
+</div>
+<div id="rotate">Turn your phone sideways (landscape) to drive the boat.</div>
+
+<div class="card" id="startCard"><div class="box">
+  <h2>⛵ Boat Ready: Dogtooth Lake</h2>
+  <p class="draft">DRAFT for testing. A study companion for the Pleasure Craft Operator Card (PCOC). The rules come from Transport Canada's <a href="https://tc.canada.ca/sites/default/files/2026-05/boating_guide_2026_en_acc.pdf" target="_blank" rel="noopener">Safe Boating Guide (TP 511E)</a>. The lake is in the style of Dogtooth Lake near Kenora, not an exact map.</p>
+  <p>You drive a 5 m runabout: 4 seats, a steering wheel and an outboard motor. Each mistake is −1 point and the lesson keeps going.</p>
+  <h3>Pick a lesson</h3>
+  <div id="lessonBtns"></div>
+  <h3>View</h3>
+  <div class="row"><button data-view="chase">Chase (behind the boat)</button><button data-view="helm">Helm (driver's seat)</button></div>
+  <h3>Zoom (chase view)</h3>
+  <div class="row"><button data-zoom="close">Close</button><button data-zoom="normal">Normal</button><button data-zoom="far">Far</button><button data-zoom="vfar">Very far</button></div>
+  <h3>Controls</h3>
+  <table>
+    <tr><td><kbd>W</kbd> / <kbd>S</kbd></td><td>Throttle / shift lever forward / back. It stays where you leave it and clicks into <b>neutral</b> on the way through. Below neutral is reverse.</td></tr>
+    <tr><td><kbd>N</kbd> or <kbd>Space</kbd></td><td>Neutral right away</td></tr>
+    <tr><td><kbd>A</kbd> / <kbd>D</kbd></td><td>Steering wheel left / right (comes back to centre when you let go)</td></tr>
+    <tr><td><kbd>K</kbd></td><td>Start / stop the engine (lever must be in neutral, kill switch lanyard clipped on)</td></tr>
+    <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Look left / right (tap twice for a full look back over that shoulder). <kbd>↓</kbd> looks behind, <kbd>↑</kbd> looks ahead.</td></tr>
+    <tr><td><kbd>H</kbd></td><td>Horn (hold for a long blast)</td></tr>
+    <tr><td><kbd>C</kbd> · <kbd>B</kbd> · <kbd>M</kbd></td><td>View · boat vocabulary labels · mistakes list</td></tr>
+    <tr><td>Phone</td><td>Throttle slider on the right edge (up = forward, down = reverse, let go = neutral). Steer with the pad on the left, or turn on TURN TO STEER and turn the phone.</td></tr>
+    <tr><td>Controller</td><td>Left stick steers, right trigger forward, left trigger reverse, A starts the engine, B horn, Y view</td></tr>
+  </table>
+  <div class="row" style="margin-top:10px"><button class="go" id="goBtn">START LESSON</button></div>
+</div></div>
+<div class="card" id="checkCard" hidden><div class="box" id="checkBox"></div></div>
+<div class="card" id="doneCard" hidden><div class="box" id="doneBox"></div></div>
+<div class="card" id="mistCard" hidden><div class="box" id="mistBox"></div></div>
+
+<script src="/assets/tilt.js?v=2"></script>
+<script src="/assets/phonedrive.js?v=6"></script>
+<script src="/assets/haptics.js?v=1"></script>
+<script>window.RR_BUILD = 'bt-20261203-1';</script>
+<script type="module" src="boat.js?v=1"></script>
+<script src="buildcheck.js?v=1"></script>
+<script src="/assets/tester.js?v=4"></script>
+<script src="/assets/newversion.js" defer></script>
+<script src="/assets/nav.js?v=2" defer></script>
+<script src="/assets/simshare.js?v=1" defer></script>
+</body>
+</html>
