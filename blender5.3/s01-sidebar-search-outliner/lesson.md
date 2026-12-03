@@ -101,7 +101,7 @@ Part 5 · Name and save
 Part 6 · Way 2: one cube
 6A · Edit | File → New → General · Mode → Edit Mode · Select → All
 6B · Size | Item tab Dimensions | 0.5 · 0.5 · 0.5
-6C · Place | Item tab Median (Global) | X -1 · Y 0 · Z 0.25
+6C · Place | Item tab: Global · Median | X -1 · Y 0 · Z 0.25
 Part 7 · Grow the left post
 7 · Extrude up | Face select · top face · Mesh → Extrude → Extrude Faces | 1 · 0.5 · 1.25
 Part 8 · Grow the crossbar
@@ -206,12 +206,14 @@ The Outliner ![Outliner icon: a list with a tree of lines](../../assets/blender5
 ### 6B · Size it
 
 1. If the Sidebar is closed, choose **View → Sidebar** (Shortcut: N) and click the **Item** tab ![Item tab, turned flat here so you can read it. On screen the word Item runs down the tab.](../../assets/blender5.3/icon-sidebar-item-tab-flat.png).
-2. In Edit Mode the Item tab shows **Dimensions** for what you have selected. Set **X**, **Y** and **Z** to `0.5`. The cube shrinks to a small block.
+2. In Edit Mode the Item tab shows **Median** and **Dimensions** for what you have selected. Set the **Dimensions** **X**, **Y** and **Z** to `0.5`. The cube shrinks to a small block.
+
+![The Sidebar Item tab in Edit Mode: Median, then Dimensions, then the Global and Local buttons under them](../../assets/blender5.3/shots/sidebar-item-edit-mode.png)
 
 ### 6C · Place it
 
-1. In the Item tab, find **Median**. Make sure **Global** is chosen above the boxes.
-2. Set **X** = `-1`, **Y** = `0`, **Z** = `0.25`. The block moves left and sits on the grid.
+1. Under **Dimensions**, click **Global**. It starts on **Local**; now **Global** turns blue.
+2. In **Median** (at the top of the Item tab), set **X** = `-1`, **Y** = `0`, **Z** = `0.25`. The block moves left and sits on the grid.
 
 - [ ] A small block sits on the grid, left of centre
 - [ ] The Item tab shows Dimensions 0.5, 0.5, 0.5
