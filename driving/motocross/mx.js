@@ -883,8 +883,8 @@ function cmPaint(root, on) { if (!root) return; for (const el of root.querySelec
 
 // KEY GUIDE rows: [action id, what it does, keyboard, controller part, phone button]
 const ACT = {
-  lean: ['Lean', 'A / D', 'ls', 'LEAN pad'], gas: ['Throttle', 'W (Shift+W full)', 'rt', 'THROTTLE'], brake: ['Both brakes', 'S', null, 'both BRAKES'],
-  front: ['Front brake', 'F', 'lt', 'FRONT BRAKE'], rear: ['Rear brake', 'V', 'lb', 'REAR BRAKE'], stand: ['Stand (hold)', 'hold 8 or 7', 'x', 'tap STAND'],
+  lean: ['Lean', 'A / D or ← / →', 'ls', 'LEAN pad'], gas: ['Throttle', 'W or ↑ (Shift = full)', 'rt', 'THROTTLE'], brake: ['Both brakes', 'S or ↓', null, 'both BRAKES'],
+  front: ['Front brake', 'F', 'lt', 'FRONT BRAKE'], rear: ['Rear brake', 'V', 'lb', 'REAR BRAKE'], stand: ['Stand (hold) · E = stand / sit', 'hold 8 or 7', 'x', 'tap STAND'],
   start: ['Start engine', 'Enter', 'a', 'START'], kill: ['Kill switch', 'K', 'up', 'KILL'], pickup: ['Pick bike up', 'R', 'down', 'PICK UP'],
   view: ['Camera view', 'C', 'y', 'VIEW'],
 };
@@ -892,7 +892,7 @@ const KG_ALL = ['lean', 'gas', 'front', 'rear', 'stand', 'start', 'kill', 'picku
 const kgT = {};
 function kgFlash(id) { kgT[id] = performance.now(); }
 function kgDev() { return PAD.on && PAD.kind === 'standard' ? 'pad' : touch.on ? 'phone' : 'key'; }
-function kgSet() { return KG_ALL; }
+function kgSet() { return kgDev() === 'key' ? ['lean', 'gas', 'brake', 'front', 'rear', 'stand', 'start', 'kill', 'pickup', 'view'] : KG_ALL; }
 let kgKey = '';
 function kgTick() {
   const dev = kgDev(), keysOn = SET.keys !== 'off';
@@ -912,7 +912,7 @@ function kgTick() {
   if (!$('startCard').hidden && !$('padMap').hidden) cmPaint($('padMap'), live);
   if (!$('setPanel').hidden) cmPaint($('padMapSet'), live);
   // the small corner card while riding
-  const show = keysOn && !anyCard() && L.def && !L.done && !VOC.on && dev === 'pad';
+  const show = keysOn && !anyCard() && L.def && !L.done && !VOC.on && (dev === 'pad' || dev === 'key');   // mx-9: keyboard riders get the key card too (Rory couldn't find STAND)
   $('keyGuide').hidden = !show; document.body.classList.toggle('kgOn', show);
   if (!show) return;
   const set = kgSet(), N = PADN[padStyle()];
