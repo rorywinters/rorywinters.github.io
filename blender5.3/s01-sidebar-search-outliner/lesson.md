@@ -152,10 +152,25 @@ Turning the view only changes how you look at the scene. Nothing in the scene mo
 
 ### 3B · Type its size and position
 
-To change a box, double-click it, type the number and press **Enter**.
+To change a box, double-click it, type the number and press **Enter**. The boxes below are laid out like the panel; click a value to copy it.
 
-1. In **Dimensions**, set **X** = `0.5`, **Y** = `0.5`, **Z** = `3`. The cube becomes a tall, thin post. Half of it sinks below the grid.
-2. In **Location**, set **X** = `-1`, **Y** = `0`, **Z** = `1.5`. The post moves left and stands on the grid.
+1. Set **Dimensions**. The cube becomes a tall, thin post. Half of it sinks below the grid.
+
+```panel
+Dimensions:
+X | 0.5 m
+Y | 0.5 m
+Z | 3 m
+```
+
+2. Set **Location**. The post moves left and stands on the grid.
+
+```panel
+Location:
+X | -1 m
+Y | 0 m
+Z | 1.5 m
+```
 
 - [ ] A tall post stands on the grid, left of centre
 - [ ] Its Dimensions read 0.5, 0.5, 3
@@ -167,12 +182,40 @@ Use the Way 1 table above.
 ### 4A · Right Post
 
 1. Choose **Add → Mesh ![Mesh icon: a triangle of dots](../../assets/blender5.3/svg/icon-add-mesh.svg) → Cube ![Cube icon: a grey cube](../../assets/blender5.3/svg/icon-mesh-cube.svg)** (Shortcut: Shift+A). A new cube appears in the middle of the grid, already selected.
-2. In the Item tab, set **Dimensions** to `0.5`, `0.5`, `3` and **Location** to `1`, `0`, `1.5`. A second post stands on the right.
+2. In the Item tab, set **Location** and **Dimensions**. A second post stands on the right.
+
+```panel
+Location:
+X | 1 m
+Y | 0 m
+Z | 1.5 m
+```
+
+```panel
+Dimensions:
+X | 0.5 m
+Y | 0.5 m
+Z | 3 m
+```
 
 ### 4B · Crossbar
 
 1. Choose **Add → Mesh ![Mesh icon: a triangle of dots](../../assets/blender5.3/svg/icon-add-mesh.svg) → Cube ![Cube icon: a grey cube](../../assets/blender5.3/svg/icon-mesh-cube.svg)** (Shortcut: Shift+A) again.
-2. Set **Dimensions** to `1.5`, `0.5`, `0.5` and **Location** to `0`, `0`, `1.5`. The bar fills the gap between the posts, halfway up.
+2. Set **Location** and **Dimensions**. The bar fills the gap between the posts, halfway up.
+
+```panel
+Location:
+X | 0 m
+Y | 0 m
+Z | 1.5 m
+```
+
+```panel
+Dimensions:
+X | 1.5 m
+Y | 0.5 m
+Z | 0.5 m
+```
 
 - [ ] The three parts make a letter H, standing on the grid
 - [ ] The crossbar touches both posts with no gap
@@ -208,14 +251,28 @@ You can also double-click a name in the Outliner to rename it.
 ### 6B · Size it
 
 1. If the Sidebar is closed, choose **View → Sidebar** (Shortcut: N) and click the **Item** tab ![Item tab, turned flat here so you can read it. On screen the word Item runs down the tab.](../../assets/blender5.3/icon-sidebar-item-tab-flat.png).
-2. In Edit Mode the Item tab shows **Median** and **Dimensions** for what you have selected. Set the **Dimensions** **X**, **Y** and **Z** to `0.5`. The cube shrinks to a small block.
+2. In Edit Mode the Item tab shows **Median** and **Dimensions** for what you have selected. Set **Dimensions**. The cube shrinks to a small block.
+
+```panel
+Dimensions:
+X | 0.5 m
+Y | 0.5 m
+Z | 0.5 m
+```
 
 ![The Sidebar Item tab in Edit Mode: Median, then Dimensions, then the Global and Local buttons under them](../../assets/blender5.3/shots/sidebar-item-edit-mode.png)
 
 ### 6C · Place it
 
 1. Under **Dimensions**, click **Global**. It starts on **Local**; now **Global** turns blue.
-2. In **Median** (at the top of the Item tab), set **X** = `-1`, **Y** = `0`, **Z** = `0.25`. The block moves left and sits on the grid.
+2. In **Median** (at the top of the Item tab), type these values. The block moves left and sits on the grid.
+
+```panel
+Median:
+X | -1 m
+Y | 0 m
+Z | 0.25 m
+```
 
 - [ ] A small block sits on the grid, left of centre
 - [ ] The Item tab shows Dimensions 0.5, 0.5, 0.5

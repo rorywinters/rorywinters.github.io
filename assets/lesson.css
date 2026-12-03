@@ -141,3 +141,13 @@ pre.hascopy{position:relative;padding-top:40px;tab-size:4}
 .copybtn{position:absolute;top:6px;right:6px;font:inherit;font-size:13px;font-weight:600;padding:4px 12px;min-height:30px;border-radius:6px;border:1px solid #2f6fdb;background:#fff;color:#2f6fdb;cursor:pointer}
 .copybtn:hover{background:#2f6fdb;color:#fff}
 .copybtn.copied{border-color:#2a8a2a;color:#2a8a2a;background:#fff}
+
+/* ```panel blocks: values laid out like the program's own panel (Rory, Dec 3, 2026). */
+.bpanel{display:inline-block;background:#2b2b2b;border-radius:8px;padding:8px 10px;margin:8px 0;min-width:230px;font:13px system-ui,sans-serif;color:#e6e6e6}
+.bpanel .bgrp+.bgrp{margin-top:8px}
+.bpanel .bt{color:#c8c8c8;margin:0 0 4px}
+.bpanel .brow{display:flex;justify-content:space-between;align-items:center;background:#545454;padding:4px 10px;margin:1px 0;gap:24px}
+.bpanel .bgrp .brow:nth-child(2){border-radius:5px 5px 0 0}.bpanel .bgrp .brow:last-child{border-radius:0 0 5px 5px}
+.bpanel .bk{color:#e6e6e6}
+.bpanel .bv{font-variant-numeric:tabular-nums;cursor:copy}
+.bpanel .bv.copied::after{content:" ✓ copied";color:#8fd18f}

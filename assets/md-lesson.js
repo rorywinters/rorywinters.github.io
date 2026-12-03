@@ -73,6 +73,20 @@
     while (i < lines.length) {
       var l = lines[i];
       if (!l.trim()) { flush(); i++; continue; }
+      // ```panel: values laid out like the program's own panel, X over Y over Z, value on the right (Rory, Dec 3, 2026).
+      if (/^```panel/.test(l)) {
+        flush(); i++; var grp = '', html = '';
+        while (i < lines.length && !/^```/.test(lines[i])) {
+          var pl = lines[i].trim(); i++;
+          if (!pl) continue;
+          var kv = pl.split('|');
+          if (kv.length < 2) { if (grp) html += grp + '</div>'; grp = '<div class="bgrp"><div class="bt">' + inline(pl) + '</div>'; continue; }
+          var val = kv[1].trim(), m = val.match(/^(-?[\d.]+)\s*(.*)$/);
+          grp += '<div class="brow"><span class="bk">' + inline(kv[0].trim()) + '</span><span class="bv"' + (m ? ' data-copy="' + esc(m[1]) + '" title="Click to copy ' + esc(m[1]) + '"' : '') + '>' + (m ? esc(m[1]) + (m[2] ? ' ' + esc(m[2]) : '') : inline(val)) + '</span></div>';
+        }
+        if (grp) html += grp + '</div>';
+        out += '<div class="bpanel">' + html + '</div>'; i++; continue;
+      }
       if (/^```/.test(l)) {
         flush(); var code = [], lang = l.replace(/^```/, '').trim().replace(/[^\w-]/g, ''); i++;
         while (i < lines.length && !/^```/.test(lines[i])) { code.push(esc(lines[i])); i++; }
@@ -222,6 +236,14 @@
     });
     html += '<footer>Winters Innovative Solutions · <a href="https://www.youtube.com/@winters.innovative.solutions" target="_blank" rel="noreferrer">YouTube channel</a></footer>';
     root.innerHTML = html;
+    Array.prototype.forEach.call(root.querySelectorAll('.bv[data-copy]'), function (v) {
+      v.addEventListener('click', function () {
+        var t = v.getAttribute('data-copy');
+        function done() { v.classList.add('copied'); clearTimeout(v._t); v._t = setTimeout(function () { v.classList.remove('copied'); }, 1200); }
+        if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(done, done);
+        else { var ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} ta.remove(); done(); }
+      });
+    });
     // MOTO-ALL: every link in the lesson text that opens the car simulator gets a small motorcycle link right after it
     if (!noMoto) Array.prototype.forEach.call(root.querySelectorAll('.intro a[href], .part a[href], .brief a[href]'), function (a) {
       var mh = motoHref(a.getAttribute('href'));
