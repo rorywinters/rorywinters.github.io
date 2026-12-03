@@ -79,12 +79,12 @@ This lesson has no amber or red settings.
 
 | Step | Face to click | Extrude distance |
 | --- | --- | --- |
-| Post 1 | top face | 1 |
+| Post 1 | top face | 0.75 |
 | Post 2 | top face | 0.5 |
 | Post 3 | top face | 1.25 |
 | Crossbar | right face of the middle block | 0.75 |
 
-**Quick notes:** start with a 0.5 m block at X -1, Z 0.25. The three post extrudes stack it to 3 m tall, leaving a 0.5 m middle block for the crossbar. The crossbar stops at X 0, the middle of the H, so Symmetrize can copy it.
+**Quick notes:** start with a 0.5 m block at X -1, Z 0.25. The block (0.5) plus the three post extrudes (0.75 + 0.5 + 1.25) stack it to 3 m tall, with a 0.5 m middle block halfway up for the crossbar. The crossbar stops at X 0, the middle of the H, so Symmetrize can copy it.
 
 ```brief
 Part 1 · Start Blender
@@ -105,7 +105,7 @@ Part 6 · Way 2: one cube
 6B · Size | Item tab Dimensions | 0.5 · 0.5 · 0.5
 6C · Place | Item tab: Global · Median | X -1 · Y 0 · Z 0.25
 Part 7 · Grow the left post
-7 · Extrude up | Face select · top face · Mesh → Extrude → Extrude Faces | 1 · 0.5 · 1.25
+7 · Extrude up | Face select · top face · Mesh → Extrude → Extrude Faces | 0.75 · 0.5 · 1.25
 Part 8 · Grow the crossbar
 8 · Extrude right | right face of middle block · Extrude Faces | 0.75
 Part 9 · Mirror and save
@@ -286,7 +286,7 @@ Z | 0.25 m
 
 ![The small block with only its top face selected](../../assets/blender5.3/shots/way2-top-face-selected.png)
 
-3. Choose **Mesh → Extrude → Extrude Faces** (Shortcut: E). The face follows your mouse up and down. Type `1` and press **Enter**. The block grows 1 m taller.
+3. Choose **Mesh → Extrude → Extrude Faces** (Shortcut: E). The face follows your mouse up and down. Type `0.75` and press **Enter**. The block grows to 1.25 m tall.
 4. The new top face is still selected. Choose **Mesh → Extrude → Extrude Faces** (Shortcut: E) again, type `0.5`, press **Enter**.
 5. Do it once more: **Mesh → Extrude → Extrude Faces** (Shortcut: E), type `1.25`, press **Enter**.
 
@@ -345,6 +345,7 @@ Also optional. Open the Mode menu and choose **Edit Mode** ![Edit Mode icon: a c
 | The extrude went sideways or the wrong way | **Edit → Undo** ![Undo icon: a curved arrow pointing back](../../assets/blender5.3/svg/icon-edit-undo.svg) (Shortcut: Ctrl+Z), click the face again, then extrude. |
 | Two faces got selected | Click once on empty space to clear, then click just the one face. |
 | Symmetrize made the H lopsided or did nothing | Check **Direction** is **-X to +X** and the crossbar ended at X 0 (Part 8 distance `0.75`). |
+| The post is 3.25 m tall (Dimensions Z 3.25) and the crossbar sits too high | The first extrude in Part 7 must be `0.75`, not `1`. |
 | The H floats or sinks | In Part 6C the Median **Z** must be `0.25`. |
 | Blender asked to save when I chose File → New | Click **Save** if you didn't save in Part 5, otherwise **Don't Save**. |
 
