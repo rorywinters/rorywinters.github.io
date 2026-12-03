@@ -1,5 +1,5 @@
 // ==========================================================
-//  BOAT READY - SMALL PLEASURE BOAT SIMULATOR - V2  (script #3, build bt-2, Dec 3 2026: tilt steering swapped, tilt to accelerate)
+//  BOAT READY - SMALL PLEASURE BOAT SIMULATOR - V3  (script #4, build bt-3, Dec 3 2026: faster boat, 40-50 m hills and cliffs, taller islands, rippled water)
 //  Rory: "start with a small pleasure boat, 2 seats or 4 seats, steering wheel, and the controls should be fairly
 //  basic ... a lake and a simple dock ... go out around some islands, have some water hazards."
 //  Study companion for the Pleasure Craft Operator Card (Transport Canada Safe Boating Guide, TP 511E).
@@ -9,7 +9,7 @@
 //  Test hook: window.BT
 // ==========================================================
 import * as THREE from 'three';
-import { buildLake, buoyFace, DOCK, SHOALS } from './lake.js';
+import { buildLake, buoyFace, DOCK, SHOALS } from './lake.js?v=3';
 
 const $ = id => document.getElementById(id);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -494,7 +494,7 @@ function step(dt) {
   const gear = Math.abs(P.lever) < 0.12 ? 0 : Math.sign(P.lever);
   const p = gear ? (Math.abs(P.lever) - 0.12) / 0.88 : 0;
   let thrust = 0;
-  if (P.engine && gear > 0) thrust = 0.3 + 2.7 * Math.pow(p, 1.3);     // idle in gear is about 6 km/h
+  if (P.engine && gear > 0) thrust = 0.3 + 3.9 * Math.pow(p, 1.15);    // bt-3 (Rory: "a little slow"): top speed about 64 km/h, gets on plane quicker. Idle in gear is still about 6 km/h
   if (P.engine && gear < 0) thrust = -(0.3 + 0.8 * p);
   // ----- drag (with the "hump" before the boat gets up on plane) -----
   const u = P.u, au = Math.abs(u);

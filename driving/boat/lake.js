@@ -43,14 +43,14 @@ function blob(R, cx, cz, r, n) {
 }
 
 export const ISLAND_SPECS = [
-  { name: 'Big Island', x: -600, z: -300, r: 170, h: 5 }, { name: 'Gull Rock', x: -140, z: -170, r: 80, h: 3 },
-  { name: 'Pine Island', x: 210, z: -420, r: 110, h: 4 }, { name: 'Long Island', x: 450, z: 90, r: 190, h: 6 },
-  { name: 'Bear Island', x: -400, z: 360, r: 130, h: 4 }, { name: 'Loon Island', x: 700, z: -270, r: 65, h: 3 },
-  { name: 'Birch Island', x: 0, z: 440, r: 75, h: 3 }, { name: 'Cedar Island', x: -860, z: 0, r: 95, h: 4 },
-  { name: 'Kilvert Island', x: 1760, z: -60, r: 75, h: 3 },
-  { name: 'Twin Pines', x: 250, z: 270, r: 42, h: 3 }, { name: 'Echo Island', x: 90, z: 1010, r: 55, h: 3 },
-  { name: 'Otter Islet', x: -930, z: 370, r: 45, h: 2 }, { name: 'Moss Islet', x: 560, z: -770, r: 38, h: 2 },
-  { name: 'Hump Islet', x: 1880, z: 120, r: 35, h: 2 }
+  { name: 'Big Island', x: -600, z: -300, r: 170, h: 16 }, { name: 'Gull Rock', x: -140, z: -170, r: 80, h: 8 },
+  { name: 'Pine Island', x: 210, z: -420, r: 110, h: 12 }, { name: 'Long Island', x: 450, z: 90, r: 190, h: 18 },
+  { name: 'Bear Island', x: -400, z: 360, r: 130, h: 13 }, { name: 'Loon Island', x: 700, z: -270, r: 65, h: 8 },
+  { name: 'Birch Island', x: 0, z: 440, r: 75, h: 9 }, { name: 'Cedar Island', x: -860, z: 0, r: 95, h: 12 },
+  { name: 'Kilvert Island', x: 1760, z: -60, r: 75, h: 10 },
+  { name: 'Twin Pines', x: 250, z: 270, r: 42, h: 7 }, { name: 'Echo Island', x: 90, z: 1010, r: 55, h: 9 },
+  { name: 'Otter Islet', x: -930, z: 370, r: 45, h: 5 }, { name: 'Moss Islet', x: 560, z: -770, r: 38, h: 5 },
+  { name: 'Hump Islet', x: 1880, z: 120, r: 35, h: 4 }
 ];
 // shoals: rocky humps just under the surface. Every one has a white HAZARD buoy with an orange diamond.
 export const SHOALS = [
@@ -143,7 +143,7 @@ export function buildLake(scene) {
   const islands = ISLAND_SPECS.map(s => ({ ...s, poly: blob(R, s.x, s.z, s.r, 22) }));
   const buoys = buildBuoys();
 
-  const rockMat = new THREE.MeshLambertMaterial({ color: 0x8a8580 });
+  const rockMat = new THREE.MeshLambertMaterial({ color: 0x9a948c, emissive: 0x2a2826 });   // bt-3: lighter granite so the shady side of tall islands isn't black
   const topMat = new THREE.MeshLambertMaterial({ color: 0x4c7a3a });
   function extrude(polys, depth, holes) {
     const sh = new THREE.Shape(polys.map(p => new THREE.Vector2(p[0], -p[1])));
@@ -154,10 +154,64 @@ export function buildLake(scene) {
   }
   const outer = [[-4000, -4000], [4500, -4000], [4500, 4500], [-4000, 4500]];
   scene.add(extrude(outer, 4.2, [lake.slice().reverse()]));
-  islands.forEach(is => scene.add(extrude(is.poly, is.h, null)));
+  // bt-3 (Rory, Dec 3 2026): "the islands got to come out of the water more" -> taller granite islands,
+  // and the bigger ones get a second, higher rocky crown in the middle.
+  islands.forEach(is => {
+    scene.add(extrude(is.poly, is.h + 1.2, null));
+    if (is.r >= 80) { is.crown = is.poly.map(q => [is.x + (q[0] - is.x) * 0.55, is.z + (q[1] - is.z) * 0.55]); is.ch = Math.round(is.h * 0.6); scene.add(extrude(is.crown, is.h + is.ch + 1.2, null)); }
+  });
+  const islandTop = (is, x, z) => is.h + (is.crown && inPoly(is.crown, x, z) ? is.ch : 0);
+
+  // bt-3 (Rory, Dec 3 2026): "the elevation probably goes up about 40 to 50 metres, depending on the cliffs" ->
+  // the land behind the shore climbs to 40-50 m. Some stretches are granite cliffs, others slope up gently.
+  // The landing (dock, ramp, beach) stays low. A 30 m shore ledge at 3 m keeps the waterline exactly where it was.
+  function lakeDist(x, z) { let d = 1e9; for (let k = 0; k < lake.length; k++) d = Math.min(d, segDist(x, z, lake[k], lake[(k + 1) % lake.length])); return d; }
+  function hillParams(x, z) {
+    const n1 = 0.5 + 0.25 * Math.sin(x * 0.0021 + 1.3) + 0.25 * Math.sin(z * 0.0027 + x * 0.0009);
+    const n2 = 0.5 + 0.3 * Math.sin(x * 0.0017 - z * 0.0011 + 2.1) + 0.2 * Math.sin(z * 0.0041 + 0.4);
+    let H = 38 + 14 * n1, run = 18 + 190 * Math.max(0, Math.min(1, n2 * 1.25 - 0.15));   // small run = cliff
+    const dl = Math.hypot(x + 300, z + 930);
+    if (dl < 260) { const k = Math.max(0, (dl - 120) / 140); H = 12 + (H - 12) * k; run = Math.max(run, 140 - 60 * k); }   // the landing: low and gentle
+    return { H, run };
+  }
+  const smooth = t => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
+  function landH(x, z) {
+    if (inPoly(lake, x, z)) return -4;
+    const d = lakeDist(x, z); if (d < 30) return 3;
+    const { H, run } = hillParams(x, z);
+    return 3 + (H - 3) * smooth((d - 30) / run) + 1.5 * Math.sin(x * 0.05) * Math.sin(z * 0.043) * Math.min(1, (d - 30) / 40);
+  }
+  (function hills() {
+    const X0 = -1800, X1 = 2600, Z0 = -1500, Z1 = 1800, STEP = 20;
+    const nx = Math.round((X1 - X0) / STEP), nz = Math.round((Z1 - Z0) / STEP);
+    const g = new THREE.PlaneGeometry(X1 - X0, Z1 - Z0, nx, nz); g.rotateX(-Math.PI / 2);
+    const pos = g.attributes.position, col = new Float32Array(pos.count * 3);
+    const green = new THREE.Color(0x4c7a3a), dark = new THREE.Color(0x3a5f2e), rock = new THREE.Color(0x8a8580), c = new THREE.Color();
+    for (let i = 0; i < pos.count; i++) {
+      const x = pos.getX(i) + (X0 + X1) / 2, z = pos.getZ(i) + (Z0 + Z1) / 2;
+      let y = -4, steep = 0;
+      if (!inPoly(lake, x, z)) {
+        const d = lakeDist(x, z);
+        if (d >= 30) { const hp = hillParams(x, z); y = landH(x, z); const t = (d - 30) / hp.run; if (t < 1.1) steep = Math.min(1, (hp.H / hp.run) / 0.9); }
+        else y = -4;   // under the 3 m shore ledge
+      }
+      pos.setY(i, y + 0.01);
+      c.copy(y > 30 ? dark : green).lerp(rock, steep); col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b;
+    }
+    g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.computeVertexNormals();
+    const m = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ vertexColors: true }));
+    m.position.set((X0 + X1) / 2, 0, (Z0 + Z1) / 2); scene.add(m);
+  })();
 
   // water
-  const water = new THREE.Mesh(new THREE.PlaneGeometry(9000, 9000), new THREE.MeshPhongMaterial({ color: 0x2b6a86, shininess: 80, specular: 0x557788 }));
+  // bt-3: ripples on the water so you can see it slide past (a flat colour made every speed feel slow)
+  const rip = canvasTex(256, 256, (g, w, h) => {
+    g.fillStyle = '#2b6a86'; g.fillRect(0, 0, w, h); const r2 = rng(77);
+    for (let i = 0; i < 260; i++) { const x = r2() * w, y = r2() * h, L = 6 + r2() * 18; g.strokeStyle = r2() < 0.5 ? 'rgba(170,215,235,0.35)' : 'rgba(10,40,60,0.35)'; g.lineWidth = 1 + r2() * 1.5;
+      g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + L / 2, y - 2, x + L, y); g.stroke(); if (x + L > w) { g.beginPath(); g.moveTo(x - w, y); g.quadraticCurveTo(x - w + L / 2, y - 2, x - w + L, y); g.stroke(); } }
+  });
+  rip.wrapS = rip.wrapT = THREE.RepeatWrapping; rip.repeat.set(9000 / 14, 9000 / 14);
+  const water = new THREE.Mesh(new THREE.PlaneGeometry(9000, 9000), new THREE.MeshPhongMaterial({ map: rip, shininess: 80, specular: 0x557788 }));
   water.rotation.x = -Math.PI / 2; scene.add(water);
 
   // shoals: light patch under the surface + a few rocks breaking the water
@@ -175,14 +229,15 @@ export function buildLake(scene) {
   // trees (pines) on the shore and the islands
   const inLand = (x, z) => !inPoly(lake, x, z) || islands.some(is => inPoly(is.poly, x, z));
   const pts = [];
-  for (let i = 0; i < 9000 && pts.length < 2600; i++) {
-    const x = -1500 + R() * 3800, z = -1200 + R() * 2700;
+  for (let i = 0; i < 14000 && pts.length < 4200; i++) {
+    const x = -1700 + R() * 4200, z = -1400 + R() * 3100;
     if (!inLand(x, z)) continue;
     const isl = islands.find(is => inPoly(is.poly, x, z));
     let d = 1e9; const P = isl ? isl.poly : lake;
     for (let k = 0; k < P.length; k++) d = Math.min(d, segDist(x, z, P[k], P[(k + 1) % P.length]));
-    if (d < 7 || (!isl && d > 260)) continue;
-    pts.push([x, z, isl ? isl.h : 3]);
+    if (d < 7 || (!isl && d > 900)) continue;
+    if (!isl && d > 30) { const hp = hillParams(x, z); if (hp.H / hp.run > 0.9 && d < 30 + hp.run) continue; }   // no pines on the cliff faces
+    pts.push([x, z, isl ? islandTop(isl, x, z) : landH(x, z)]);
   }
   const coneG = new THREE.ConeGeometry(3.2, 13, 6); coneG.translate(0, 9, 0);
   const trunkG = new THREE.CylinderGeometry(0.4, 0.5, 3, 5); trunkG.translate(0, 1.5, 0);
