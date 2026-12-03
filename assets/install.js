@@ -1,3 +1,4 @@
+// V3 (Dec 2, 2026): computers get "Install on this computer" and steps for replacing an old icon.
 // "Add to your phone" button for the lesson site home page.
 (function () {
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
@@ -34,7 +35,9 @@
     } else if (isAndroid) {
       note.innerHTML = 'Tap the <b>⋮</b> menu (top right), then <b>Add to Home screen</b>, then <b>Install</b> (or <b>Add</b>).';
     } else {
-      note.innerHTML = 'Click the install icon at the right end of the address bar, or the <b>⋮</b> menu › <b>Cast, save and share</b> › <b>Install page as app</b>.';
+      note.innerHTML = 'Click the install icon at the right end of the address bar, or the <b>⋮</b> menu › <b>Cast, save and share</b> › <b>Install page as app</b>.<br>' +
+        '<b>Already have an older ' + APP + ' icon on this computer?</b> Chrome shows <b>Open in app</b> instead of Install. ' +
+        'To get the new icon: open the app, click its <b>⋮</b> menu (top right) › <b>Uninstall</b>, then reload this page and click this button again.';
     }
   });
 
@@ -43,6 +46,7 @@
   if (!isIOS) setTimeout(() => { if (!promptEvent && box.hidden) { note.textContent = 'Tap for the steps.'; box.hidden = false; } }, 1500);
 
   // Apple doesn't let a web page add itself to the home screen, so iPhones and iPads get a clear 3-step guide instead.
+  if (!isIOS && !isAndroid) btn.textContent = '💻 Install on this computer';
   if (isIOS) {
     btn.textContent = /iPad/.test(ua) || !/iPhone|iPod/.test(ua) ? '📱 Add to your iPad' : '📱 Add to your iPhone';
     note.textContent = 'Tap for the 3 quick steps.';
