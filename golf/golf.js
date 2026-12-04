@@ -51,7 +51,7 @@ const SURF = {
 const TIPS = {
   par: ['Par', 'Par is the number of strokes a good golfer is expected to need for a hole. Par 3 = one shot to the green and two putts. Par 4 = two shots and two putts. Par 5 = three shots and two putts.'],
   tee: ['Tee box and honour', 'Start each hole between the two tee markers. The player with the best score on the last hole goes first. That is called having the <b>honour</b>.'],
-  meter: ['The swing meter', 'Press SWING once to start, again to set the <b>power</b>, and again when the marker comes back to the white line for <b>accuracy</b>. Stop early and the ball curves left (hook). Stop late and it curves right (slice).'],
+  meter: ['The swing meter', 'Press SWING <b>3 times</b>: once to start, again to set the <b>power</b> (stop at the ½ mark for a half swing, ¾ for a three-quarter swing), and again when the marker comes back to the white line for <b>accuracy</b>. Press only once and it overswings and slices. Stop early and the ball curves left (hook). Stop late and it curves right (slice).'],
   wind: ['Wind', 'Wind pushes the ball while it is in the air. Into the wind the ball goes shorter, with the wind it goes farther. A crosswind pushes it sideways, so aim into the wind.'],
   fairway: ['Fairway', 'The short grass between the tee and the green. Shots from the fairway are the easiest to hit.'],
   rough: ['Rough', 'The longer grass beside the fairway. The ball does not go as far from the rough and it is harder to control.'],
@@ -514,14 +514,14 @@ function press() {
   if (S.phase === 'flyover') { endFlyover(); return; }
   if (S.phase === 'holed') { nextHole(); return; }
   if (S.club === PUTTER) { if (S.phase === 'aim') takeShot({ club: PUTTER, aim: S.aim, dist: S.putt * 30 }); return; }
-  if (S.phase === 'aim') { S.phase = 'power'; S.meter = 0; S.meterT = 0; }
+  if (S.phase === 'aim') { S.phase = 'power'; S.meter = 0; S.meterT = 0; S.autoPow = false; S.autoAcc = false; }
   else if (S.phase === 'power') { S.power = S.meter; S.phase = 'acc'; }
   else if (S.phase === 'acc') { S.acc = S.meter; takeShot({ club: S.club, aim: S.aim, power: S.power, acc: -S.acc }); }
   updateHud();
 }
 function meterTick(dt) {
-  if (S.phase === 'power') { S.meter += dt * METER_SPEED; if (S.meter >= 1.12) { S.meter = 1.12; S.power = 1.12; S.phase = 'acc'; } }
-  else if (S.phase === 'acc') { S.meter -= dt * METER_SPEED * 0.8; /* golf-3: slower on the way back to the white line */ if (S.meter <= -0.15) { S.meter = -0.15; S.acc = -0.15; takeShot({ club: S.club, aim: S.aim, power: S.power, acc: 0.15 }); } }
+  if (S.phase === 'power') { S.meter += dt * METER_SPEED; if (S.meter >= 1.12) { S.meter = 1.12; S.power = 1.12; S.phase = 'acc'; S.autoPow = true; } }
+  else if (S.phase === 'acc') { S.meter -= dt * METER_SPEED * 0.8; /* golf-3: slower on the way back to the white line */ if (S.meter <= -0.15) { S.meter = -0.15; S.acc = -0.15; S.autoAcc = true; takeShot({ club: S.club, aim: S.aim, power: S.power, acc: 0.15 }); } }
 }
 function takeShot(o) {
   camView.pan.set(0, 0, 0);   // putting course: the view comes back to the ball for each putt
@@ -538,6 +538,12 @@ function takeShot(o) {
   updateHud();
   return sim.result;
 }
+// golf-4 (Rory, Dec 3 2026: "when I press swing it basically does everything ... I'm always slicing"): if SWING is pressed only
+// once, the meter runs into the red (overswing) and comes back past the white line on its own = a big slice. Say so.
+function swingHelp() {
+  if (S.autoAcc) return S.autoPow ? ' · You pressed SWING only once: it overswung into the red and came back late = SLICE. Press 3 times: start, power, then on the white line.' : ' · You did not press the 3rd time, so it came back late = SLICE. Press again when the marker reaches the white line.';
+  return '';
+}
 function finishShot() {
   const { sim, opt } = S.shot; const r = sim.result; const h = S.hole;
   const last = sim.samples[sim.samples.length - 1];
@@ -546,13 +552,14 @@ function finishShot() {
   const rangeMode = S.course.mode === 'range';
   if (opt.club !== PUTTER) {
     const e = S.shot.curve; const sh = Math.abs(e) < 0.025 ? 'Straight' : e < 0 ? (e < -0.08 ? 'Hook (curved hard left)' : 'Draw (curved a little left)') : (e > 0.08 ? 'Slice (curved hard right)' : 'Fade (curved a little right)');
-    msg = `${sh} · carry ${fmtDplain(sim.carry)}`;
+    msg = `${sh} · carry ${fmtDplain(sim.carry)}` + swingHelp();
   }
   S.lastShot = { carry: sim.carry, total: sim.total, club: CLUBS[opt.club].name, type: r.type };
   if (r.hitTree) tip('tree');
   if (rangeMode) {
     S.rangeShots++;
     msg = `${CLUBS[opt.club].name}: carry ${fmtDplain(sim.carry)}, total ${fmtDplain(sim.total)}`;
+    msg += swingHelp();
     S.ball = { x: h.tee[0], y: h.tee[1] }; S.lie = 'tee'; S.strokes = 0;
     if (!S.instant) setTimeout(() => { if (S.phase === 'rangewait') { S.phase = 'aim'; setupAddress(); drawMap(); } }, 1600);
     S.phase = S.instant ? 'aim' : 'rangewait'; flash(msg); if (S.instant) setupAddress(); updateHud(); drawMap(); return r;
@@ -722,10 +729,13 @@ function drawMeter() {
   g.fillStyle = '#dc2626'; g.fillRect(X(1), 18, X(1.12) - X(1), hh - 36);
   if (S.phase === 'acc' || S.phase === 'swing' || S.phase === 'flight') { g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(X(0), 18, X(S.power) - X(0), hh - 36); g.fillStyle = '#fff'; g.fillRect(X(S.power) - 2, 10, 4, hh - 20); }
   g.fillStyle = '#fff'; g.fillRect(X(0) - 2, 8, 4, hh - 16);  // accuracy line
+  // golf-4: half and three-quarter swing marks (press the 2nd time there for a half or 3/4 swing)
+  g.fillStyle = 'rgba(255,255,255,.75)'; g.font = '700 10px system-ui';
+  for (const [v, t] of [[0.5, '½'], [0.75, '¾']]) { g.fillRect(X(v) - 1, 16, 2, hh - 32); g.fillText(t, X(v) - 3, hh - 4); }
   g.font = '700 11px system-ui'; g.fillStyle = '#cbd5e1'; g.fillText('100%', X(1) - 14, 14);
   if (['power', 'acc'].includes(S.phase)) { g.fillStyle = '#ffd84a'; g.beginPath(); g.moveTo(X(S.meter), hh - 6); g.lineTo(X(S.meter) - 7, hh - 18); g.lineTo(X(S.meter) + 7, hh - 18); g.fill(); g.fillRect(X(S.meter) - 1.5, 12, 3, hh - 24); }
   g.fillStyle = '#e2e8f0'; g.font = '800 12px system-ui';
-  g.fillText(S.phase === 'power' ? 'POWER: press again' : S.phase === 'acc' ? 'BACK TO THE WHITE LINE: press again' : 'Press SWING to start', x0 + 2, 14);
+  g.fillText(S.phase === 'power' ? 'POWER: press again (at ½ for a half swing)' : S.phase === 'acc' ? 'BACK TO THE WHITE LINE: press again' : 'Press SWING to start', x0 + 2, 14);
 }
 let flashT = 0;
 function flash(text, bad) { const m = $('shotMsg'); m.textContent = text; m.className = bad ? 'bad' : ''; m.hidden = false; flashT = 4.5; }
