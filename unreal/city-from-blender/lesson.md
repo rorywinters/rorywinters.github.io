@@ -62,7 +62,7 @@ Part 1 · Check and clean the city (Blender)
 Part 2 · Export the FBX (Blender)
 2 · FBX | Select → All · File → Export → FBX (.fbx) | Object Types: Mesh · Path Mode: Copy + Embed · Apply Scalings: FBX Units Scale | cityJB.fbx
 Part 3 · Import into Unreal
-3A · Project | Third Person project from Lesson 0 | or Games → Third Person · Blueprint
+3A · Project | Games → Third Person · Blueprint | Name CityRun · Create · Play to test
 3B · Import | Content Drawer → + Add → New Folder City | Import → cityJB.fbx · Import All
 Part 4 · Make it solid
 4 · Collision | Double-click the city mesh | Collision Complexity: Use Complex Collision As Simple · Save
@@ -147,14 +147,23 @@ Everything else stays at its default. The bold values are the ones you change.
 
 ## Part 3 · Import into Unreal
 
-### 3A · Open a Third Person project
+### 3A · Make a new Third Person project
 
-Use the **Third Person** project you made in [Lesson 0](../third-person-basics/). The Third Person template already has a character that runs with **W A S D**, jumps with **Space** and turns the camera with the mouse.
+| New Project | Value |
+| --- | --- |
+| Category | **Games** |
+| Template | **Third Person** |
+| Project type | **Blueprint** (not C++) |
+| Project Name | `CityRun` |
 
-1. Open the **Epic Games Launcher** and launch Unreal.
-2. Open your Third Person project from Lesson 0. If you can't find it, make a new one: **Games → Third Person**, **Blueprint**, then **Create**.
+The **Third Person** template comes with a character that already runs with **W A S D**, jumps with **Space** and turns the camera with the mouse, so you don't have to build one. It's the same template as [Lesson 0](../third-person-basics/).
 
-- [ ] The editor is open on the grey Third Person level
+1. Double-click the **Epic Games Launcher** icon on the desktop and click **Launch** on your Unreal Engine version. The Project Browser opens.
+2. Click **Games**, then **Third Person**. A short description appears on the right.
+3. Check **Blueprint** is selected. Choose where to save it, type `CityRun` as the **Project Name**, and click **Create**. The first time takes a few minutes.
+4. When the editor opens, click **Play** (green ▶, Shortcut: Alt+P) and run around for a moment, so you know the character works. Press **Esc** to stop.
+
+- [ ] The CityRun project is open on the grey Third Person level, and the character runs
 
 ### 3B · Import the FBX
 
