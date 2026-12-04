@@ -210,6 +210,8 @@ Short version: **DLSS while you work, OpenImageDenoise for the final picture.**
 
 ## Part 4 · Keep it for every new file
 
+**Do this in a fresh General file, not in a project.** Save Startup File saves everything that's open (objects, scene and layout) as the start of every new file. If your project is open, every new file will start with your project in it.
+
 1. Choose **File → Defaults → Save Startup File**. A box asks **Overwrite Startup File**. Click **Overwrite**. A note at the bottom of the window says the startup file is saved.
 
 ![The File menu open at Defaults, with Save Startup File: Make the current file the default startup file](../../assets/blender5.3/shots/file-defaults-save-startup.png)
@@ -253,3 +255,4 @@ To go back, do the same steps and choose the hybrid mode (**MSHybrid** or **Opti
 | Device has no GPU Compute choice | Part 2 isn't done on this laptop. Go back to Part 2. |
 | Render looks blotchy | Fine for tests. For a final render, raise **Sampling → Render → Max Samples**. |
 | Each new file is back to EEVEE | Part 4 wasn't saved. Do Part 4 again. |
+| Every new file opens with an old project in it | The startup file was saved with that project open. Close Blender. In File Explorer, type `%APPDATA%\\Blender Foundation\\Blender\\5.3\\config` in the address bar and delete **startup.blend** (not userpref.blend). Open Blender, then do Part 3 and Part 4 again in a fresh General file. |
