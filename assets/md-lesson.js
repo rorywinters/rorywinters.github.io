@@ -196,9 +196,6 @@
     var html = '<header><div class="crumb"><a href="' + base + '">Lessons</a> › <a href="' + base + folder + '/">' + esc(meta.program || '') + '</a></div>' +
       '<div class="lessonnum">' + esc(meta.program || '') + (meta.group ? ' · ' + esc(meta.group) : '') + ' · Lesson ' + esc(meta.lesson || '') + ' ' + statusBadge(meta.status) + '</div><h1>' + inline(meta.title || '') + '</h1>' +
       (meta.blurb ? '<p class="sub">' + inline(meta.blurb) + '</p>' : '') + '</header>';
-    // Navigate cheat sheets (Script 5, assets/cheatsheet.js): two buttons at the top of every Unreal lesson (Rory, Dec 4, 2026).
-    var isUnreal = /^unreal/i.test(meta.program || '');
-    if (isUnreal) html += '<div class="cheatrow" data-kinds="editor,game"></div>';
     if (meta.simulator) html += '<p class="simlink"><a href="' + meta.simulator + '">Simulator</a></p>';
     var noMoto = /^(no|false|car only)$/i.test(String(meta.moto || '').trim());
     var motoSim = noMoto ? null : motoHref(meta.simulator);      // MOTO-ALL: the same course on the motorcycle, under the car button
@@ -248,15 +245,7 @@
     parts.forEach(function (p, n) {
       var isPart = /^(Part|Bonus|Extra)\b/i.test(p.title);
       var id = isPart ? 'part' + (++pIndex) : 'sec' + n;
-      // ...and again at the start of each Unreal part where the student is about to need them.
-      var cheat = '';
-      if (isUnreal && isPart && !/\(Blender\)/i.test(p.title)) {
-        var pt = p.lines.join('\n'), kinds = [];
-        if (/viewport|outliner|playerstart|into the level|move tool|rotate tool|scale tool|look around|landscape mode/i.test(pt)) kinds.push('editor');
-        if (/\*\*play\*\*|alt\+p|press play|click play|game view|w a s d|wasd/i.test(pt)) kinds.push('game');
-        if (kinds.length) cheat = '<div class="cheatrow" data-kinds="' + kinds.join(',') + '"></div>';
-      }
-      html += '<details class="part" id="' + id + '" name="parts" style="--c:' + colours[n] + '"><summary><h2>' + inline(p.title) + '</h2><span class="done"></span></summary><div class="body">' + cheat + blocks(p.lines) + '</div></details>';
+      html += '<details class="part" id="' + id + '" name="parts" style="--c:' + colours[n] + '"><summary><h2>' + inline(p.title) + '</h2><span class="done"></span></summary><div class="body">' + blocks(p.lines) + '</div></details>';
     });
     html += '<footer>Winters Innovative Solutions · <a href="https://www.youtube.com/@winters.innovative.solutions" target="_blank" rel="noreferrer">YouTube channel</a></footer>';
     root.innerHTML = html;
@@ -279,7 +268,8 @@
     var s = document.createElement('script'); s.src = base + 'assets/lesson.js?v=20261203j'; document.body.appendChild(s);
     document.body.setAttribute('data-program', meta.program || '');
     var le = document.createElement('script'); le.src = base + 'assets/lesson-end.js?v=20261201d'; document.body.appendChild(le);
-    if (isUnreal) { var cs = document.createElement('script'); cs.src = base + 'assets/cheatsheet.js?v=20261204a'; document.body.appendChild(cs); }
+    // Navigate cheat sheets for every program that has one (Script 5, assets/cheatsheet.js decides where the buttons go).
+    var cs = document.createElement('script'); cs.src = base + 'assets/cheatsheet.js?v=20261204b'; document.body.appendChild(cs);
   }).catch(function () { root.innerHTML = '<p>Sorry, this lesson could not be loaded.</p>'; });
 })();
 
