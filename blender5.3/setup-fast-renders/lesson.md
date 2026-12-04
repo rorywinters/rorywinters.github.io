@@ -210,9 +210,11 @@ Short version: **DLSS while you work, OpenImageDenoise for the final picture.**
 
 ## Part 4 · Keep it for every new file
 
-1. Choose **File → Defaults → Save Startup File**. Click to confirm. A note at the bottom of the window says the startup file is saved.
+1. Choose **File → Defaults → Save Startup File**. A box asks **Overwrite Startup File**. Click **Overwrite**. A note at the bottom of the window says the startup file is saved.
 
 ![The File menu open at Defaults, with Save Startup File: Make the current file the default startup file](../../assets/blender5.3/shots/file-defaults-save-startup.png)
+
+![The Overwrite Startup File box: Blender will start next time as it is now. Click Overwrite](../../assets/blender5.3/shots/overwrite-startup-file.png)
 
 2. Check it: choose **File → New → General**, then click **Don't Save**. Open the **Render** tab ![Render tab](../../assets/blender5.3/icon-tab-render.png). It already says Cycles and GPU Compute.
 
