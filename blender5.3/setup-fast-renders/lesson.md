@@ -71,6 +71,8 @@ Part 3 · This file's render settings
 3A · Engine | Render tab → Render Engine Cycles · Device GPU Compute
 3B · Render denoise | Sampling → Render → Denoise ticked · OpenImageDenoise · Use GPU
 3C · Viewport denoise | Sampling → Viewport → Denoise ticked · DLSS
+Good to know · Which denoiser
+Info | DLSS while you work · OpenImageDenoise for the final render
 Part 4 · Keep it for every new file
 4 · Startup | File → Defaults → Save Startup File
 Part 5 · Test it
@@ -178,6 +180,26 @@ There's a second **Denoise** higher up, under **Sampling → Viewport**. It clea
 - [ ] Render Engine says Cycles and Device says GPU Compute
 - [ ] Render Denoise: OpenImageDenoise, with Use GPU ticked
 - [ ] Viewport Denoise: ticked, DLSS
+
+## Good to know · Which denoiser, and when?
+
+Short version: **DLSS while you work, OpenImageDenoise for the final picture.**
+
+| Denoiser | Speed on the RTX card | Picture quality | Best for |
+| --- | --- | --- | --- |
+| **DLSS** | Fastest by far. It also draws the view smaller and upscales it. | Good while moving. Fine detail can look a bit soft or smeary. | **Viewport only:** orbiting and moving around in Rendered view |
+| **OptiX** | Very fast | Good, but can look blotchy or waxy at low samples | Viewport when you're holding still, and quick test renders |
+| **OpenImageDenoise** (Use GPU ticked) | Fast. A second or two slower than OptiX on a final frame. | Best. Keeps textures and edges cleanest. | **Final renders** you hand in |
+| **Automatic** | Depends | Depends | Lets Blender choose, usually OpenImageDenoise. Fine, but you won't know which one you got. |
+
+| Situation | Use |
+| --- | --- |
+| Building a scene in Rendered view, orbiting a lot | **DLSS** (Viewport Denoise). The view stays smooth. |
+| Checking materials and lighting up close, holding still | **OptiX** or **OpenImageDenoise** in the viewport. Both are sharper than DLSS. |
+| Final still image | **OpenImageDenoise**, Use GPU ticked (Render Denoise) |
+| Animation | **OpenImageDenoise**, with more samples (128 to 256, not very low). Low-sample animations can flicker between frames with any denoiser. More samples fixes it better than switching denoisers. |
+
+**Quick notes:** DLSS only shows in the Viewport list. On these cards OptiX and OpenImageDenoise are close in speed for a final render, so sharpness wins: that's why this lesson uses OpenImageDenoise there.
 
 ## Part 4 · Keep it for every new file
 
