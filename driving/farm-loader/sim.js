@@ -1,5 +1,5 @@
 // ==========================================================
-//  BALE READY - FARM LOADER (BALE GRAPPLE) SIMULATOR - bl1 (build 20261203-bl1)  ·  bl5 Dec 4 2026: START STEPS key notes on laptops (pointing at the dash), arrows again on every new lesson
+//  BALE READY - FARM LOADER (BALE GRAPPLE) SIMULATOR - bl1 (build 20261203-bl1)  ·  bl6 Dec 4 2026: joystick snaps to straight raise/lower or curl/dump so lifting doesn't change the grapple angle  ·  bl5 Dec 4 2026: START STEPS key notes on laptops (pointing at the dash), arrows again on every new lesson
 //  Rory (Nov 30 2026): "Make a loader tractor with the grapple fork for picking up bales on the farm."
 //  Spec from that chat: an original utility tractor with a front-end loader and a bale grapple (tines + hydraulic
 //  top clamp), F / N / R shuttle, a loader JOYSTICK shown on screen (forward = lower, back = raise, left = curl,
@@ -854,6 +854,13 @@ function readInputs(dt) {
       if (T.shut !== want) { if (stopped() && !T.park) T.shut = want; else brk = Math.max(brk, m); }
       if (T.shut === want) thr = Math.max(thr, m); } } }
   if (PAD.active) { if (PAD.st) st = PAD.st; if (PAD.thr) thr = PAD.thr; if (PAD.brk) brk = PAD.brk; if (PAD.jx || PAD.jy) { jx = PAD.jx; jy = PAD.jy; } }
+  // bl6 (Rory, Dec 4 2026: "when you lift up the loader, it changes the angle of the bucket. And I don't think farm loaders do that"):
+  // the grapple is self-levelling (its angle doesn't change as the arms go up), but a thumb pushing the on-screen / controller stick
+  // up or down drifts a little sideways and curled it. Now the stick snaps to straight raise/lower or straight curl/dump unless
+  // the push is clearly diagonal, with a small dead spot in the middle.
+  { const ax = Math.abs(jx), ay = Math.abs(jy);
+    if (ax < 0.12) jx = 0; if (ay < 0.12) jy = 0;
+    if (jx && jy && (jx % 1 || jy % 1)) { if (ax < ay * 0.55) jx = 0; else if (ay < ax * 0.55) jy = 0; } }   // keyboard (whole numbers) is left alone
   if (OVR) { if (OVR.thr !== undefined) thr = OVR.thr; if (OVR.brk !== undefined) brk = OVR.brk; if (OVR.st !== undefined) st = OVR.st; if (OVR.jx !== undefined) jx = OVR.jx; if (OVR.jy !== undefined) jy = OVR.jy; }
   I.thr = thr; I.brk = brk; I.lift = jy; I.crl = -jx;   // left on the stick (jx < 0) = curl back
   I.st += clamp(st - I.st, -(kbSt ? 2.2 : 10) * dt, (kbSt ? 2.2 : 10) * dt);
