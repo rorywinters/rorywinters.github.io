@@ -2670,5 +2670,37 @@
    23,
    24
   ]
+ },
+ {
+  "file": "icon-tab-armature-data.png",
+  "name": "Armature data tab",
+  "what": "Armature settings: Viewport Display (In Front), Motion Paths, Inverse Kinematics",
+  "where": "Properties editor, left edge tabs (shows when an armature is selected)",
+  "menu": "Properties editor → Armature data tab",
+  "version": "Blender 5.3",
+  "from": "shots/armature-data-tab-panels.png",
+  "shot": "shots/armature-data-tab-panels.png",
+  "box": [
+   4,
+   102,
+   36,
+   138
+  ]
+ },
+ {
+  "file": "icon-in-front-ticked.png",
+  "name": "In Front",
+  "what": "Shows the bones through the mesh",
+  "where": "Armature data tab → Viewport Display → Show",
+  "menu": "Properties → Armature data → Viewport Display → In Front",
+  "version": "Blender 5.3",
+  "from": "shots/armature-viewport-display-in-front.png",
+  "shot": "shots/armature-viewport-display-in-front.png",
+  "box": [
+   104,
+   155,
+   175,
+   178
+  ]
  }
 ]
