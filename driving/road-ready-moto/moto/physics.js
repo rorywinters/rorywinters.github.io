@@ -1,5 +1,9 @@
 // ==========================================================
 //  ROAD READY MOTORCYCLE - PHYSICS - M1 (moto build 1)
+//  V7 (Dec 4 2026, moto build 44): quicker, more nimble steering and lean (see TUNE). Rory: "Looking at the
+//  street bike, first of all, it doesn't handle very nimbly." About 2 to 2.5x quicker than build 43, still
+//  smoother than the dirt bike (motocross mx-7 is about 3x), less lean than the dirt bike, stands itself up.
+//  Phones: PHONE_TURN_GAIN, full lean with less turn of the phone.
 //  Rory: "at slower speeds it's turning the handlebars, but at higher speeds
 //  it's more of a lean than turning the wheel."
 //  sim.js calls RR_VEHICLE.step(P, dt, input) instead of the car physics.
@@ -32,27 +36,29 @@ const DEG = Math.PI / 180;
 //  straight to full in 0.4 s (that was the jerky part).
 // ==========================================================
 export const TUNE = {
-  STEER_W: 3.0,          // how fast the A / D keys (and the LEAN pad / tilt) build up: about 1.3 s to full (build 37: 4.2, about 1 s)
-  STEER_W_BACK: 3.9,     // how fast the steering returns to centre when you let go: about 1 s (build 37: 5.0, about 0.8 s)
-  STEER_RATE: 1.1,       // fastest change of the steering input (full = 1) per second (build 37: 1.4)
-  MAX_BAR: 26,           // degrees: most the handlebars turn at walking speed (was 35)
-  BAR_RATE: 50,          // degrees per second the handlebars can turn (was 140)
-  LOW_SPEED_G: 0.45,     // handlebar turns between walking speed and 25 km/h never ask for more than this much sideways g (less lean; was 0.75)
-  MAX_LEAN: 26,          // degrees: most lean at full input at speed (was 40)
-  LEAN_RATE: 24,         // degrees per second the bike can roll into / out of a lean (was 55)
-  LEAN_TAU: 0.18,        // seconds: the lean eases toward what you ask for, then the bike stands itself up smoothly when you let go
-  COUNTER_MAX: 3,        // degrees: biggest counter-steer flick of the bars (was 6)
+  // V7 / moto-44 (Rory, Dec 4 2026: "it doesn't handle very nimbly"): quicker. Build 43 values are in each line's (was ...).
+  STEER_W: 7.5,          // (was 3.0) how fast the A / D keys (and the LEAN pad / tilt) build up: about 0.5 s to full (build 43: about 1.3 s)
+  STEER_W_BACK: 9.0,     // (was 3.9) how fast the steering returns to centre when you let go: about 1 s (build 37: 5.0, about 0.8 s)
+  STEER_RATE: 3.2,       // (was 1.1) fastest change of the steering input (full = 1) per second (build 37: 1.4)
+  MAX_BAR: 30,           // (was 26) degrees: most the handlebars turn at walking speed (was 35)
+  BAR_RATE: 130,         // (was 50) degrees per second the handlebars can turn (was 140)
+  LOW_SPEED_G: 0.55,     // (was 0.45) handlebar turns between walking speed and 25 km/h never ask for more than this much sideways g (less lean; was 0.75)
+  MAX_LEAN: 28,          // (was 26; the dirt bike leans 40-50; 28 still holds on dry gravel) degrees: most lean at full input at speed (was 40)
+  LEAN_RATE: 65,         // (was 24) degrees per second the bike can roll into / out of a lean (was 55)
+  LEAN_TAU: 0.08,        // (was 0.18) seconds: the lean eases toward what you ask for, then the bike stands itself up smoothly when you let go
+  COUNTER_MAX: 4,        // (was 3) degrees: biggest counter-steer flick of the bars (was 6)
   WOBBLE: 1.5,           // degrees: balance wobble below 5 km/h (was 4)
-  CAM_ROLL_TAU: 0.4,     // seconds: rider-view camera roll lags the lean this much (0 = locked to the bike; build 37: 0.25)
+  CAM_ROLL_TAU: 0.3,     // (was 0.4) seconds: rider-view camera roll lags the lean this much (0 = locked to the bike; build 37: 0.25)
   CAM_ROLL_K: 0.38,      // how much of the lean the view rolls (0 = level horizon, 1 = full; was 0.55, build 37: 0.45)
-  BLEND_LOW: 10, BLEND_HIGH: 28,   // km/h: handlebars below BLEND_LOW, lean above BLEND_HIGH, a gentle mix between (build 37: 12 and 25)
-  YAW_TAU: 0.15,         // seconds: the turn rate eases toward the new value, so going from bars to lean never jolts
+  BLEND_LOW: 8, BLEND_HIGH: 24,    // (was 10 / 28) km/h: handlebars below BLEND_LOW, lean above BLEND_HIGH, a gentle mix between (build 37: 12 and 25)
+  YAW_TAU: 0.07,         // (was 0.15) seconds: the turn rate eases toward the new value, so going from bars to lean never jolts
   VIEW_PITCH: 0.09,      // radians the rider view looks down (was 0.05): a bit more of the bars, the front fender and the tyre
   PUSH_KMH: 1.6,         // km/h: pushing the bike backwards with your feet (S + Space, or PUSH BACK)
   HEAD_GLANCE_S: 0.35,   // seconds: one LOOK tap (mirror glance) held this long, then back by itself: about 0.5 s in all (build 37: 0.8)
   HEAD_CHECK_S: 0.6,     // seconds: two quick taps (shoulder check) held this long, then back by itself: about 0.8 s in all (build 37: 1.2)
   HEAD_TURN: 9,          // extra head-turn speed (1/s) on top of the car's 6: the head gets there in about 0.15 s
   HEAD_DOUBLE_S: 0.6,    // seconds: a second tap this soon after the first (even if the head is already back) = shoulder check
+  PHONE_TURN_GAIN: 1.8,  // V7: phones (turn to steer): full lean with about half as much turn of the phone (1 = as before)
 };
 export const PHYS = {
   WB, MAX_LEAN: TUNE.MAX_LEAN * DEG, LEAN_RATE: TUNE.LEAN_RATE * DEG, MAX_BAR: TUNE.MAX_BAR * DEG, BAR_RATE: TUNE.BAR_RATE * DEG,
@@ -126,7 +132,7 @@ export function step(P, dt, inp) {
   const T = P.padDown ? null : (inp.tilt && inp.tilt.on ? inp.tilt : V.tiltInput ? V.tiltInput() : null);   // phones: TILT (Tilt.read() via tiltdrive.js when .on, or ui.js's fallback)
   P.tiltGas = Math.max(T ? Math.max(0, T.fwd) : 0, inp.sGas || 0); P.tiltBrake = Math.max(T ? Math.min(1, Math.max(0, -T.fwd) * 1.15) : 0, inp.sBrake || 0);   // build pd: + the phone THROTTLE SLIDER (up = throttle, down = both brakes)   // forward = throttle, back = both brakes (front 70 % of it)
   // build 37: keys, LEAN pad and tilt all ease toward what you ask for (TUNE.STEER_*), no steps
-  const steerT = T && !keyS ? Math.max(-1, Math.min(1, T.steer)) : (P.leanIn !== null && P.leanIn !== undefined) ? P.leanIn : keyS;
+  const steerT = T && !keyS ? Math.max(-1, Math.min(1, T.steer * (TUNE.PHONE_TURN_GAIN || 1))) : (P.leanIn !== null && P.leanIn !== undefined) ? P.leanIn : keyS;
   ease(P, 'steerK', steerT, dt);
   const s = Math.max(-1, Math.min(1, P.steerK));
   // build 38 (Rory): PUSH BACK. No reverse gear on a motorcycle: stopped, the rider paddles it backwards with both feet

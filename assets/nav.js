@@ -38,6 +38,7 @@
 .siteNav a:hover{background:#dde8f3}
 .siteNavStrip{padding:6px 12px;background:#fff;border-bottom:1px solid #dde3ea}
 .siteNav a.gc{background:#e6f4ea;border-color:#9fd3aa;color:#14632b}
+@media (max-width:1000px){.top .siteNav a.gc{display:none}}   /* Dec 4 2026: simulator top bars on phones are too full; the teacher's Classroom link stays on laptops */
 .gcBox{position:fixed;z-index:9500;max-width:min(560px,calc(100vw - 20px));background:#f6fbf7;border:1px solid #9fd3aa;border-radius:10px;padding:10px 12px;box-shadow:0 8px 28px rgba(0,0,0,.25);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1b2a35}
 .gcBox input{width:100%;box-sizing:border-box;font:inherit;padding:6px 8px;border:1px solid #bbb;border-radius:6px;margin:6px 0;background:#fff}
 .gcBox .row{display:flex;gap:8px;flex-wrap:wrap}.gcBox .row a,.gcBox .row button{font:inherit;padding:6px 12px;border-radius:8px;border:1px solid #bbb;background:#fff;color:#222;cursor:pointer;text-decoration:none}

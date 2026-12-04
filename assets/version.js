@@ -1,7 +1,7 @@
 // Site version badge (Rory, Dec 4, 2026): a small "v###" at the top right of every page,
 // so he can tell which version of the site he is looking at.
 // BUMP SITE_VERSION BY 1 ON EVERY PUSH (see CLAUDE.md rule 12).
-window.SITE_VERSION = 99;
+window.SITE_VERSION = 100;
 window.SITE_VERSION_DATE = 'Dec 4, 2026';
 (function () {
   if (window.__siteVersionBadge) return; window.__siteVersionBadge = true;
@@ -15,7 +15,7 @@ window.SITE_VERSION_DATE = 'Dec 4, 2026';
     document.body.appendChild(b);
     // Dec 4, 2026 (Rory: "the version number and one of the buttons conflicts in the top right, so you're going to have to
     // shuffle things over a little bit"): a full-screen top bar that runs under the badge is nudged left to make room.
-    roomCheck(); setTimeout(roomCheck, 800); setTimeout(roomCheck, 2500); setInterval(roomCheck, 4000);
+    roomCheck(); setTimeout(roomCheck, 800); setTimeout(roomCheck, 1500); setTimeout(roomCheck, 2500); setInterval(roomCheck, 4000);
     window.addEventListener('resize', function () { setTimeout(roomCheck, 100); });
   }
   function fixedBox(el) {          // nearest fixed / sticky box holding this element (not a full-screen layer like the 3D view)
@@ -32,7 +32,12 @@ window.SITE_VERSION_DATE = 'Dec 4, 2026';
       (document.elementsFromPoint ? document.elementsFromPoint(x, y) : []).forEach(function (el) {
         if (el === b || !el.closest('a,button,select,input,span,b,label,[id]')) return;
         var box = fixedBox(el); if (!box || done.indexOf(box) >= 0 || box.contains(b)) return;
-        done.push(box); if (box.dataset.vroom) return; box.dataset.vroom = '1';
+        done.push(box);
+        if (box.dataset.vroom) {      // already made room once and something is STILL under the badge (the bar is wider than the screen):
+          b.style.top = Math.round(box.getBoundingClientRect().bottom + 2) + 'px';   // Dec 4 2026 (boat on Rory's phone): drop the badge just under the bar
+          return;
+        }
+        box.dataset.vroom = '1'; setTimeout(roomCheck, 60);   // look again right away: if it still doesn't fit, the badge drops under the bar
         var need = Math.ceil(innerWidth - r.left + 6), br = box.getBoundingClientRect();
         if (innerWidth - br.right >= need) return;
         var cs = getComputedStyle(box);
