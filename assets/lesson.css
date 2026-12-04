@@ -113,6 +113,7 @@
 figure.fig{margin:12px 0}
 figure.fig img{max-width:100%;border:1px solid var(--line);border-radius:8px;display:block}
 figure.fig figcaption{font-size:14px;color:var(--quiet);margin-top:4px}
+details.shot p.cap{font-size:14px;color:var(--quiet);margin:4px 0 0}
 img.icon{height:1.6em;width:auto;vertical-align:middle;margin:0 .25em;border-radius:3px}
 /* Hovering over an icon in a lesson makes it 4x bigger (Rory, Dec 3, 2026). SVG icons stay sharp at any size. */
 img.icon[src$=".svg"]{background:#3d3d3d;padding:.12em;border-radius:4px;box-sizing:content-box}

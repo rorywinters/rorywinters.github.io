@@ -37,6 +37,10 @@ for p in sorted(glob.glob('*/index.html') + glob.glob('*/*/index.html')):
         problems.append(p + ': hand-built lesson whose Lesson details are not folded')
     if '<section class="brief">' in h and '<summary>Lesson Flow Chart</summary>' not in h and 'md-lesson.js' not in h:
         problems.append(p + ': hand-built lesson whose Lesson Flow Chart is not folded')
+    # Screenshots start collapsed behind a Show screenshot button (Rory, Dec 4, 2026).
+    for m in (re.finditer(r'(<summary>Show screenshot</summary>)?<img [^>]*style="display:block', h) if 'class="part"' in h else []):
+        if not m.group(1):
+            problems.append(p + ': hand-built lesson has a screenshot showing open (wrap it in details class="shot")'); break
 
 if problems:
     print('Lesson format problems:')

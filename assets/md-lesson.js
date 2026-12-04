@@ -127,6 +127,8 @@
       // @figure+ marks a picture that always shows (a "what you'll make" picture), even with Screenshots Off
       var fig = l.match(/^@figure(\+?)\s+(\S+)(?:\s+(.*))?$/);
       if (fig) { var keepPic = fig[1] === '+'; fig = [fig[0], fig[2], fig[3]]; }
+      // Screenshots start collapsed behind a Show screenshot button (Rory, Dec 4, 2026). Only @figure+ pictures, videos and drawn art (img/ folders) still show open.
+      if (fig && !keepPic && !/\.(mp4|webm)$/i.test(fig[1]) && !isArt(fig[1])) { flush(); out += '<details class="shot"><summary>Show screenshot</summary><img src="' + fig[1] + '" alt="' + esc(fig[2] || '') + '" loading="lazy">' + (fig[2] ? '<p class="cap">' + inline(fig[2]) + '</p>' : '') + '</details>'; i++; continue; }
       if (fig) { flush(); var isVid = /\.(mp4|webm)$/i.test(fig[1]); out += '<figure class="fig' + (isVid || isArt(fig[1]) ? '' : (keepPic ? ' keepshot' : ' lshot')) + '">' + (isVid ? '<video src="' + fig[1] + '" controls muted loop playsinline preload="metadata"></video>' : '<img src="' + fig[1] + '" alt="' + esc(fig[2] || '') + '" loading="lazy">') + (fig[2] ? '<figcaption>' + inline(fig[2]) + '</figcaption>' : '') + '</figure>'; i++; continue; }
       var vid = l.match(/^@video\s+(\S+)(?:\s+(.*))?$/);
       if (vid) { flush(); out += '<details class="shot"><summary>▶ ' + esc(vid[2] || 'Show video') + '</summary><div class="video"><iframe src="' + ytEmbed(vid[1]) + '" allowfullscreen loading="lazy"></iframe></div></details>'; i++; continue; }
