@@ -141,6 +141,8 @@ Everything else stays at its default. The bold values are the ones you change.
 
 ![Object Types after one click on Mesh: only Mesh is blue, so the camera and lights are left out.](../../assets/blender5.3/shots/fbx-object-types-mesh-only.png)
 
+![The finished FBX export settings: Path Mode Copy with Embed Textures blue, only Mesh highlighted, Apply Scalings FBX Units Scale, and cityJB.fbx in the name box](../../assets/blender5.3/shots/fbx-export-settings-final.png)
+
 - [ ] There's a cityJB.fbx file in your folder
 
 ## Part 3 · Import into Unreal
