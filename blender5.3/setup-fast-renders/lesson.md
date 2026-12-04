@@ -178,6 +178,9 @@ There's a second **Denoise** higher up, under **Sampling → Viewport**. It clea
 ## Part 4 · Keep it for every new file
 
 1. Choose **File → Defaults → Save Startup File**. Click to confirm. A note at the bottom of the window says the startup file is saved.
+
+![The File menu open at Defaults, with Save Startup File: Make the current file the default startup file](../../assets/blender5.3/shots/file-defaults-save-startup.png)
+
 2. Check it: choose **File → New → General**, then click **Don't Save**. Open the **Render** tab ![Render tab](../../assets/blender5.3/icon-tab-render.png). It already says Cycles and GPU Compute.
 
 - [ ] A new General file already says Cycles and GPU Compute
