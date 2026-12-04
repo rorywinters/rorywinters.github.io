@@ -1,5 +1,15 @@
 // ==========================================================
-//  BOAT READY - SMALL PLEASURE BOAT SIMULATOR - V4  (script #6, build bt-4, Dec 3 2026: lake traffic and the rules of the road for it)
+//  BOAT READY - SMALL PLEASURE BOAT SIMULATOR - V5  (script #6, build bt-5, Dec 4 2026: phone controls, labels, PRACTICE / TEST)
+//  V5 Rory (Dec 4 2026, phone sideways, Lesson 7): "there's a whole bunch of markers that are all jumbled together"
+//  -> VOCAB labels are pushed apart every frame, with leader lines (labels.js). "the controls for the boat don't
+//  respond fast enough. They should be way more responsive. You can still have a dead spot where the phone is kind
+//  of vertical and stopping" -> turn-to-steer reads the phone straight (no 0.12 s smoothing), small dead zones,
+//  full turn at 25 deg (setting), quicker wheel and quicker turning. "A lot of the controls are not necessary if
+//  you're using a phone to control it" -> once the phone is zeroed, the STEER pad, 0, WHEEL, TURN TO STEER and the
+//  FWD / N / REV slider hide (re-zero and the phone settings are under the gear button). "put little arrows over
+//  things that I'm supposed to be aware of with a little label ... a training thing where things are more kind of
+//  labeled ... when you're ready to do your test, you could have the labels hidden" -> PRACTICE mode labels buoys,
+//  the yellow marker, the dock and other boats on the water (LABELS button); TEST mode hides labels and VOCAB.
 //  V4 Rory: "you got to put more stuff in the water. There's got to be people swimming. You got to have people
 //  canoeing, kayaking, other boats coming and going ... take points off if you're ... I think you're supposed to
 //  pass to the right of another boat coming on, and I think you have to slow down when there's canoes."
@@ -17,6 +27,7 @@
 import * as THREE from 'three';
 import { buildLake, buoyFace, DOCK, SHOALS, KEEP_OUT } from './lake.js?v=3';
 import { createTraffic } from './traffic.js?v=1';
+import { makeLabelLayer } from './labels.js?v=1';
 
 const $ = id => document.getElementById(id);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -125,7 +136,8 @@ const U = boat.userData;
 const crumbs = [];
 
 // ---------- settings ----------
-const SET = (() => { let s = {}; try { s = JSON.parse(localStorage.getItem('btSet') || '{}') || {}; } catch (e) {} return { view: s.view === 'helm' ? 'helm' : 'chase', zoom: ['close', 'normal', 'far', 'vfar'].includes(s.zoom) ? s.zoom : 'normal' }; })();
+const SET = (() => { let s = {}; try { s = JSON.parse(localStorage.getItem('btSet') || '{}') || {}; } catch (e) {} return { view: s.view === 'helm' ? 'helm' : 'chase', zoom: ['close', 'normal', 'far', 'vfar'].includes(s.zoom) ? s.zoom : 'normal',
+  mode: s.mode === 'test' ? 'test' : 'practice', labels: s.labels !== false, steerFull: [18, 25, 35, 45].includes(s.steerFull) ? s.steerFull : 25 }; })();   // bt-5: PRACTICE / TEST, LABELS, phone full turn
 function saveSet() { try { localStorage.setItem('btSet', JSON.stringify(SET)); } catch (e) {} }
 const ZOOM = { close: [8, 3.2], normal: [12, 4.4], far: [19, 6.5], vfar: [32, 11] };
 
@@ -144,7 +156,7 @@ addEventListener('keydown', e => {
   if (k === 'ArrowUp') { lookTarget = 0; lookT = 0; }
   if (k === 'ArrowDown') { lookTarget = Math.PI; lookT = 1.6; }
   if (k === 'k' || k === 'Enter') toggleEngine();
-  if (k === 'n' || k === ' ') { P.lever = 0; leverHold = 0.4; }
+  if (k === 'n' || k === ' ') goNeutral();
   if (k === 'h') horn(true);
   if (k === 'c') toggleView();
   if (k === 'b') toggleVocab();
@@ -153,6 +165,10 @@ addEventListener('keydown', e => {
 });
 addEventListener('keyup', e => { const k = e.key.length === 1 ? e.key.toLowerCase() : e.key; keys[k] = false; if (k === 'h') horn(false); });
 let leverHold = 0;
+function goNeutral() {   // bt-5: with the phone driving the throttle, NEUTRAL holds until the phone is back at level
+  P.lever = 0; leverHold = 0.4;
+  if (tiltOn()) { PH.nLock = true; say('NEUTRAL: bring the phone back to level to drive again', 2); }
+}
 // touch steering pad
 const T = { steer: 0, held: false };
 (function () {
@@ -170,6 +186,44 @@ try { if (window.PhoneDrive) PhoneDrive.init({ mode: 'twoway', fwdLabel: '▲ FW
 // Dec 4 2026 (Rory): flashing yellow START STEPS arrows (/assets/startsteps.js, loaded by phonedrive.js): 0 first, then these in order.
 (window.StartStepsQ = window.StartStepsQ || []).push({ steps: [
   { id: 'start', el: '#startT', need: () => !P.engine, text: 'Tap <b>START</b> to start the engine.' }] });
+// ---------- bt-5: the phone as the controller ----------
+// Rory (Dec 4 2026): "the controls for the boat don't respond fast enough. They should be way more responsive.
+// You can still have a dead spot where the phone is kind of vertical and stopping."
+// Reads the phone's angle straight from the sensor (Tilt's own 0.12 s smoothing made it feel slow), with only a
+// very light 0.03 s filter, a 3 deg dead zone for steering and a 5 deg dead zone for the throttle around the zeroed position.
+const PH = { zeroed: false, r: 0, p: 0, init: false, nLock: false, flip: null, flipT: 0, neutral: null };
+const STEER_DZ = 3, THR_DZ = 5, THR_FWD_FULL = 13, THR_REV_FULL = 16;   // degrees past the dead zone for full throttle
+function tiltOn() { try { return !!(window.Tilt && Tilt.read().on); } catch (e) { return false; } }
+function phoneLive() { return tiltOn() && PH.zeroed; }          // the phone is the controller: extra buttons hide
+try {
+  if (window.Tilt) {
+    Tilt.on('enabled', () => { PH.zeroed = false; PH.neutral = null; PH.init = false; });   // same as phonedrive.js: zero again after turning it on
+    Tilt.on('disabled', () => { PH.zeroed = false; PH.init = false; });
+    Tilt.on('settings', () => { PH.neutral = null; PH.init = false; });
+  }
+} catch (e) {}
+document.addEventListener('click', e => { if (e.target && e.target.closest && e.target.closest('#pdZero')) PH.zeroed = true; }, true);
+function wrapD(d) { while (d > 180) d -= 360; while (d < -180) d += 360; return d; }
+function phoneFlip() {          // TURN TO STEER DIRECTION (saved by phonedrive.js for this page; the boat starts SWAPPED)
+  const now = performance.now(); if (PH.flip !== null && now - PH.flipT < 1000) return PH.flip;
+  PH.flipT = now; let f;
+  try { const s = JSON.parse(localStorage.getItem('lsPhoneDrive') || '{}'); f = s.flip && s.flip[location.pathname.replace(/index\.html$/, '')]; } catch (e) {}
+  PH.flip = f === undefined ? true : !!f; return PH.flip;
+}
+function phoneInput(dt) {       // -> null, or { steer -1..1, thr -1..1 } from the phone
+  let o; try { o = window.Tilt && Tilt.read(); } catch (e) { return null; }
+  if (!o || !o.on) return null;
+  if (!PH.neutral) { const st = Tilt.settings(); PH.neutral = st.calib || { pitch: ((Tilt.POSES || {})[st.pose] || { pitch: 45 }).pitch, roll: 0 }; }
+  const n = PH.neutral, r = wrapD(o.raw.roll - n.roll), p = wrapD(n.pitch - o.raw.pitch);
+  if (!PH.init) { PH.r = r; PH.p = p; PH.init = true; }
+  const k = Math.min(1, dt / 0.03); PH.r += (r - PH.r) * k; PH.p += (p - PH.p) * k;
+  const m = Math.abs(PH.r);
+  const steer = m <= STEER_DZ ? 0 : (phoneFlip() ? -1 : 1) * Math.sign(PH.r) * Math.min(1, (m - STEER_DZ) / Math.max(5, SET.steerFull - STEER_DZ));
+  const pp = PH.p * (window.__tiltFwdSign === -1 ? -1 : 1), mp = Math.abs(pp);   // TILT GAS direction setting (phonedrive.js)
+  const thr = mp <= THR_DZ ? 0 : Math.sign(pp) * Math.min(1, (mp - THR_DZ) / (pp > 0 ? THR_FWD_FULL : THR_REV_FULL));
+  if (PH.nLock && thr === 0) PH.nLock = false;          // NEUTRAL button: stays in neutral until the phone is back at level
+  return { steer, thr: PH.nLock ? 0 : thr };
+}
 function pad() { const gp = navigator.getGamepads ? [...navigator.getGamepads()].find(g => g && g.connected) : null; return gp || null; }
 let gpPrev = {};
 
@@ -318,7 +372,7 @@ function startLesson(i) {
 function stepBegin() {
   const st = stepDef(); L.stepT = 0; P.revDist = 0; P.turnAcc = 0;
   if (!st) return finish();
-  $('goal').innerHTML = `<b>Lesson ${L.def.n} · step ${L.step + 1} of ${L.def.steps.length}</b> ${st.text}`; $('goal').hidden = false;
+  $('goal').innerHTML = `<b>${SET.mode === 'test' ? 'TEST · ' : ''}Lesson ${L.def.n} · step ${L.step + 1} of ${L.def.steps.length}</b> ${st.text}`; $('goal').hidden = false;
   if (st.t === 'check') openChecklist();
   if (st.t === 'enc') { removeEnc(); L.enc = { kind: st.kind, armed: false, done: false }; }
   if (st.t === 'dock') { marker.visible = true; marker.position.set(DOCK.slipX, 0, DOCK.slipZ); }
@@ -463,13 +517,13 @@ function hullPts() {
 }
 function inDock(x, z) { return x > DOCK.x - DOCK.w / 2 && x < DOCK.x + DOCK.w / 2 && z > DOCK.z0 - 1 && z < DOCK.z1; }
 function crash() { P.crash = 1.6; P.u = 0; P.v = 0; P.r = 0; P.lever = 0; beep(90, 0.5); }
-const TILT_GAS_GAIN = 2.2, TILT_REV_GAIN = 1.4;   // bt-2: full forward at about 18 deg of tilt, reverse a bit gentler
 function step(dt) {
   // ----- controls -----
   let steerIn = 0, thrAbs = null;
   if (keys.a) steerIn -= 1; if (keys.d) steerIn += 1;
   if (T.held) steerIn = T.steer;
-  try { const s = window.PhoneDrive && PhoneDrive.steer(); if (s !== null && s !== undefined && !T.held) steerIn = s; } catch (e) {}
+  const ph = phoneInput(dt);   // bt-5: straight from the sensor (was PhoneDrive.steer(), smoothed)
+  if (ph && !T.held) steerIn = ph.steer;
   const gp = pad();
   if (gp) {
     const sx = gp.axes[0] || 0; if (Math.abs(sx) > 0.12) steerIn = sx;
@@ -483,13 +537,7 @@ function step(dt) {
   // bt-2 (Rory, Dec 3 2026): "can you have tilt to accelerate?" -> like the dirt bike: with turn-to-steer on,
   // tilt the phone forward = forward throttle, tilt back = slow down, then reverse. Level (after the 0 button) = neutral.
   // The throttle slider still wins while your thumb is on it.
-  try {
-    const tl = window.Tilt && Tilt.read();
-    if (tl && tl.on && thrAbs === null) {
-      const f = clamp((tl.fwd || 0) * (tl.fwd > 0 ? TILT_GAS_GAIN : TILT_REV_GAIN), -1, 1);
-      thrAbs = Math.abs(f) < 0.05 ? 0 : Math.sign(f) * (0.12 + Math.abs(f) * 0.88);
-    }
-  } catch (e) {}
+  if (ph && thrAbs === null) thrAbs = ph.thr === 0 ? 0 : Math.sign(ph.thr) * (0.12 + Math.abs(ph.thr) * 0.88);   // bt-5: dead zone = neutral
   try { const th = window.PhoneDrive && PhoneDrive.throttle(); if (th && th.held) thrAbs = Math.abs(th.v) < 0.05 ? 0 : Math.sign(th.v) * (0.12 + Math.abs(th.v) * 0.88); } catch (e) {}
   // phone slider and controller triggers spring back to neutral when you let go
   if (thrAbs !== null) { P.lever = thrAbs; step.abs = true; } else if (step.abs) { step.abs = false; P.lever = 0; }
@@ -503,7 +551,8 @@ function step(dt) {
   }
   // the wheel turns while you hold it and comes back to centre when you let go
   const wTarget = steerIn;
-  P.wheel += clamp(wTarget - P.wheel, -2.4 * dt, 2.4 * dt);
+  const wRate = ph && !T.held ? 9 : 2.4;   // bt-5: the phone turns the wheel almost at once (keys still ease it over)
+  P.wheel += clamp(wTarget - P.wheel, -wRate * dt, wRate * dt);
   const delta = P.wheel * 0.52;   // outboard angle, up to 30 degrees
 
   if (P.crash > 0) { P.crash -= dt; if (P.crash <= 0) recover(); return; }
@@ -523,7 +572,7 @@ function step(dt) {
   if (!P.engine || gear === 0) { if (Math.abs(P.u) < 0.05) P.u = 0; }
   // ----- turning: the outboard pushes the stern sideways -----
   const rT = P.u * Math.sin(delta) / 12.5 + thrust * Math.sin(delta) * 0.35;
-  P.r += (rT - P.r) * Math.min(1, dt / 0.45);
+  P.r += (rT - P.r) * Math.min(1, dt / 0.28);   // bt-5: turns answer quicker (was 0.45 s)
   P.v += (-0.12 * P.u * P.r - P.v * 2.2) * dt;
   P.h = wrapA(P.h + P.r * dt);
   const f = fwd(P.h), r = right(P.h);
@@ -593,7 +642,8 @@ const BUOY_INFO = {
   keepout: ['Keep-out buoy', 'White with an <b>orange diamond and a cross</b>. Boats must stay out of the area (a dam, a swimming area).'],
   swim: ['Swimming area buoys', 'Small white buoys mark where people swim. Boats stay out.']
 };
-function buoyTip(b) { const i = BUOY_INFO[b.type]; if (!i) return; tip(i[0], i[1], true, buoyFace(b.type, b.num || (b.type === 'control' ? 10 : 0), 64, 96).toDataURL()); }
+function buoyTip(b) { const i = BUOY_INFO[b.type]; if (!i || SET.mode === 'test') return;   // bt-5: no study tips in a test
+  tip(i[0], i[1], true, buoyFace(b.type, b.num || (b.type === 'control' ? 10 : 0), 64, 96).toDataURL()); }
 
 // ---------- lesson step checks ----------
 function lessonStep(dt) {
@@ -712,15 +762,117 @@ const VOCAB = [
   ['Gunwale', 'top edge, say "gunnel"', 1.0, 0.86, 1.3], ['Hull', '', -0.9, -0.05, 0.9], ['Throttle / shift lever', 'F · N · R', 0.86, 1.15, -0.86]
 ];
 let vocabOn = false;
-function toggleVocab() { vocabOn = !vocabOn; $('vocab').hidden = !vocabOn; $('vocabBtn').classList.toggle('on', vocabOn); }
-(function () { $('vocab').innerHTML = VOCAB.map((v, i) => `<div class="lab" id="vl${i}">${v[0]}${v[1] ? ` <small>${v[1]}</small>` : ''}</div>`).join(''); })();
+function toggleVocab(force) {
+  vocabOn = typeof force === 'boolean' ? force : !vocabOn;
+  if (SET.mode === 'test') vocabOn = false;                     // bt-5: no VOCAB in a test
+  $('vocab').hidden = !vocabOn; $('vocabBtn').classList.toggle('on', vocabOn);
+  document.body.classList.toggle('vocabOn', vocabOn);           // phonedrive.js / startsteps.js step aside; the goal and tip boxes hide on a phone
+  if (!vocabOn) vocabLayer.clear();
+}
+// bt-5 (Rory: "a whole bunch of markers that are all jumbled together"): the labels are pushed apart every frame
+// and joined to their part of the boat with a line and a little arrow.
+const vocabLayer = makeLabelLayer($('vocab'), { color: '#ffd84a', cls: 'lab' });
+const _v3 = new THREE.Vector3();
+function toScreen(x, y, z) {    // world point -> CSS px, or null when it is behind the camera / far off screen
+  _v3.set(x, y, z).project(camera);
+  if (_v3.z > 1 || _v3.z < -1) return null;
+  const sx = (_v3.x + 1) / 2 * innerWidth, sy = (1 - _v3.y) / 2 * innerHeight;
+  if (sx < -40 || sx > innerWidth + 40 || sy < -40 || sy > innerHeight + 40) return null;
+  return [sx, sy];
+}
+// screen boxes the labels must keep off (buttons, dash, map, goal / tip boxes), measured 4 times a second
+let obsCache = [], obsT = 0;
+const OBS = ['#top > *', '#goal', '#tip', '#dash > *', '#mapCv', '#tbtns', '#steerPad', '#pdSlider', '#pdZero', '#pdTurnBtn', '#ssHint', '#site-version', '#msg', '#dockChip', '#rrNewBuild', '#pdNote'];
+function obstacles() {
+  const now = performance.now(); if (now - obsT < 250) return obsCache; obsT = now;
+  obsCache = [];
+  document.querySelectorAll(OBS.join(',')).forEach(el => {
+    if (el.hidden) return; const cs = getComputedStyle(el); if (cs.display === 'none' || cs.visibility === 'hidden') return;
+    const r = el.getBoundingClientRect(); if (r.width < 2 || r.height < 2) return;
+    obsCache.push({ l: r.left, t: r.top, r: r.right, b: r.bottom });
+  });
+  return obsCache;
+}
 function updVocab() {
   if (!vocabOn) return; boat.updateMatrixWorld();
+  const c = new THREE.Vector3(0, 0.8, 0.2).applyMatrix4(boat.matrixWorld), cs = toScreen(c.x, c.y, c.z) || [innerWidth / 2, innerHeight / 2];
+  const items = [];
   VOCAB.forEach((v, i) => {
-    const p = new THREE.Vector3(v[2], v[3], v[4]).applyMatrix4(boat.matrixWorld).project(camera), el = $('vl' + i);
-    if (p.z > 1) { el.style.display = 'none'; return; } el.style.display = '';
-    el.style.left = ((p.x + 1) / 2 * innerWidth) + 'px'; el.style.top = ((1 - p.y) / 2 * innerHeight) + 'px';
+    const p = new THREE.Vector3(v[2], v[3], v[4]).applyMatrix4(boat.matrixWorld), q = toScreen(p.x, p.y, p.z); if (!q) return;
+    let dx = q[0] - cs[0], dy = q[1] - cs[1], d = Math.hypot(dx, dy);
+    if (d < 4) { dx = 0; dy = -1; d = 1; }
+    const out = 60;   // start each label out from the middle of the boat, then let them push apart
+    items.push({ id: 'v' + i, html: `${v[0]}${v[1] ? ` <small>${v[1]}</small>` : ''}`, ax: q[0], ay: q[1], dx: dx / d * out, dy: dy / d * out * 0.8, pri: 10 - i * 0.1, alpha: 1 });
   });
+  vocabLayer.update(items, obstacles());
+}
+
+// ---------- bt-5: labels on the water (PRACTICE mode) ----------
+// Rory: "put little arrows over things that I'm supposed to be aware of with a little label. So I don't know what a
+// white buoy is, and I don't know what that big yellow thing is in the middle ... when you're ready to do your test,
+// you could have the labels hidden."  The white buoys at the landing are CONTROL buoys (white, orange circle, 10 =
+// 10 km/h no-wake limit); the small white ones are the swimming area. The big yellow thing is the lesson's marker.
+const fieldLayer = makeLabelLayer($('flabels'), { color: '#9be3ff', cls: 'fl' });
+const BUOY_LABEL = {
+  control: b => ['Control buoy', `white + orange circle: ${b.num || 10} km/h limit`],
+  swim: () => ['Swimming area', 'small white buoys: boats stay out'],
+  hazard: () => ['Hazard buoy', 'rocks under the water: stay clear'],
+  keepout: b => ['Keep-out buoy', Math.hypot(b.x + 370, b.z + 870) < 60 ? 'swimmers: boats stay out' : 'dam ahead: boats stay out'],
+  red: () => ['Red buoy', 'going in to Kilvert: keep it on your RIGHT'],
+  green: () => ['Green buoy', 'going in to Kilvert: keep it on your LEFT']
+};
+const VESSEL_LABEL = {
+  power: o => o.meet ? ['Boat coming at you', 'head-on: both turn RIGHT'] : ['Powerboat', 'keep a lookout; keep right'],
+  sail: () => ['Sailboat', 'power gives way to sail'],
+  canoe: () => ['Canoe', '10 km/h within 30 m'],
+  kayak: () => ['Kayak', '10 km/h within 30 m'],
+  swim: () => ['Swimmers', '10 km/h within 30 m; keep away'],
+  headon: () => ['Boat coming at you', 'head-on: both turn RIGHT'],
+  cross: () => ['Boat on your right', 'it has right of way: give way'],
+  overtake: () => ['Slower boat', 'pass with lots of room'],
+  aicanoe: () => ['Canoe', 'slow right down, give room']
+};
+function labelsWanted() { return SET.mode !== 'test' && SET.labels && !vocabOn; }
+const fade = (d, near, far) => d <= near ? 1 : d >= far ? 0 : 1 - (d - near) / (far - near);
+function updField() {
+  if (!labelsWanted()) { fieldLayer.clear(); return; }
+  const items = [], add = (id, t, x, y, z, d, near, far, pri) => {
+    const a = fade(d, near, far); if (a <= 0.04) return;
+    const q = toScreen(x, y, z); if (!q) return;
+    items.push({ id, html: `${t[0]}<small>${t[1]}</small>`, ax: q[0], ay: q[1], dx: 0, dy: -46, pri: pri - d / 1000, alpha: a, d });
+  };
+  const dist = (x, z) => Math.hypot(x - P.x, z - P.z);
+  // the yellow marker (the lesson's next stop): always labelled while it is ahead of you
+  if (marker.visible) {
+    const st = stepDef(), d = dist(marker.position.x, marker.position.z);
+    if (d > 10) add('mk', st && st.t === 'dock' ? ['Yellow marker', 'dock here, on the green bumper'] : ['Yellow marker', 'your next stop: drive to it'], marker.position.x, 2.2, marker.position.z, d, 3000, 3001, 9);
+  }
+  // the dock
+  { const dx = DOCK.x, dz = (DOCK.z0 + DOCK.z1) / 2, d = dist(dx, dz), st = stepDef();
+    if (!(st && st.t === 'dock')) add('dock', ['Dock', 'come in at idle; no wake'], dx, 1.2, dz, d, 120, 260, 6); }
+  // the nearest buoy of each kind (the swimming area gets one label for the whole line)
+  const best = {};
+  W.buoys.forEach(b => { const d = dist(b.x, b.z); if (!best[b.type] || d < best[b.type].d) best[b.type] = { b, d }; });
+  for (const t in best) {
+    const { b, d } = best[t], f = BUOY_LABEL[t]; if (!f) continue;
+    add('b' + t, f(b), b.x, t === 'swim' ? 0.7 : 2.0, b.z, d, 150, 330, t === 'hazard' || t === 'keepout' ? 8 : 7);
+  }
+  // a second hazard buoy when two are close
+  const hz = W.buoys.filter(b => b.type === 'hazard' && b !== (best.hazard && best.hazard.b)).map(b => ({ b, d: dist(b.x, b.z) })).sort((a, c) => a.d - c.d)[0];
+  if (hz) add('bhazard2', BUOY_LABEL.hazard(), hz.b.x, 2.0, hz.b.z, hz.d, 120, 250, 7.5);
+  // other boats, paddlers and swimmers: the nearest few (one label for the swimmers)
+  const ves = [];
+  TR.V.forEach((o, i) => { if (!o.active || (o.mesh && !o.mesh.visible)) return; ves.push({ id: o.kind === 'swim' ? 'vswim' : 'vv' + i, k: o.kind, o, x: o.x, z: o.z, d: dist(o.x, o.z) }); });
+  ai.forEach((a, i) => ves.push({ id: 'ai' + i, k: a.kind === 'canoe' ? 'aicanoe' : a.kind, o: a, x: a.x, z: a.z, d: dist(a.x, a.z) }));
+  ves.sort((a, c) => a.d - c.d);
+  const seen = {}; let n = 0;
+  for (const v of ves) {
+    if (seen[v.id] || n >= 4) continue; seen[v.id] = 1; n++;
+    const f = VESSEL_LABEL[v.k]; if (!f) continue;
+    add(v.id, f(v.o), v.x, v.k === 'swim' ? 0.6 : 1.6, v.z, v.d, 160, 380, v.k === 'swim' ? 8.5 : 8);
+  }
+  items.sort((a, c) => c.pri - a.pri);
+  fieldLayer.update(items.slice(0, 9), obstacles());
 }
 
 // ---------- draw the boat ----------
@@ -737,18 +889,42 @@ function placeBoat(dt) {
   if (P.engine && U.motor.children[2]) U.motor.children[2].rotation.y += dt * (5 + Math.abs(P.lever) * 40);
 }
 
+// ---------- bt-5: which buttons show ----------
+// Rory: "Once you decide that you're on your phone and you can steer it that way, then you should get rid of all
+// the things that are not necessary."  body.btPhone = turn-to-steer is on AND the phone has been zeroed: the CSS in
+// index.html hides the STEER pad, 0, TURN TO STEER, WHEEL and the FWD / N / REV slider (tilt drives the throttle).
+// STOP ENGINE, NEUTRAL, HORN and LOOK stay. Re-zero and turning it off are under the gear button (settings).
+let bsPrev = '';
+function bodyState() {
+  const live = phoneLive(), k = (live ? 1 : 0) + SET.mode + (SET.labels ? 1 : 0);
+  if (k === bsPrev) return; bsPrev = k;
+  const b = document.body;
+  b.classList.toggle('btPhone', live); b.classList.toggle('btTest', SET.mode === 'test');
+  $('labelsBtn').classList.toggle('on', SET.labels); $('labelsBtn').hidden = SET.mode === 'test';
+  $('vocabBtn').hidden = SET.mode === 'test';
+  paintSettings(); obsT = 0;
+}
+
 // ---------- main loop ----------
 let last = performance.now();
 function loop(now) {
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
   if (L.running) { for (let i = 0; i < 2; i++) step(dt / 2); rules(dt); lessonStep(dt); }
-  updAI(dt); TR.update(dt, P); updFoam(dt); placeBoat(dt); updCam(dt); hud(); updVocab();
+  updAI(dt); TR.update(dt, P); updFoam(dt); placeBoat(dt); updCam(dt); hud(); updVocab(); updField(); bodyState();
   renderer.render(scene, camera);
   requestAnimationFrame(loop);
 }
 
 // ---------- start card, top bar ----------
+function paintSettings() {
+  const on = tiltOn();
+  $('tsBtn').textContent = 'TURN TO STEER: ' + (on ? 'ON' : 'OFF'); $('tsBtn').classList.toggle('on', on);
+  $('rezBtn').disabled = !on;
+  $('sfBtn').textContent = 'PHONE STEERING: FULL TURN AT ' + SET.steerFull + '°' + (SET.steerFull === 25 ? ' (normal)' : SET.steerFull < 25 ? ' (quick)' : ' (gentle)');
+  $('setNote').textContent = on ? (PH.zeroed ? 'The phone is the controller. Tilt forward to go, back to slow and reverse, turn it to steer. Level = neutral.' : 'Hold the phone comfortably and tap RE-ZERO.') : 'Turn to steer is off: use the STEER pad and the throttle slider.';
+}
 function syncSel() {
+  document.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('on', b.dataset.mode === SET.mode));
   document.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('on', b.dataset.view === SET.view));
   document.querySelectorAll('[data-zoom]').forEach(b => b.classList.toggle('on', b.dataset.zoom === SET.zoom));
   $('viewBtn').innerHTML = '<span class="lg">VIEW: </span>' + (SET.view === 'helm' ? 'HELM' : 'CHASE');   // bt-4: shorter on a phone
@@ -766,13 +942,25 @@ function syncSel() {
   document.querySelectorAll('[data-zoom]').forEach(b => b.onclick = () => { SET.zoom = b.dataset.zoom; saveSet(); syncSel(); });
   syncSel();
   $('goBtn').onclick = () => { audio(); startLesson(pick); };
-  $('viewBtn').onclick = toggleView; $('vocabBtn').onclick = toggleVocab; $('mistBtn').onclick = showMistakes;
+  $('viewBtn').onclick = toggleView; $('vocabBtn').onclick = () => toggleVocab(); $('mistBtn').onclick = showMistakes;
+  // bt-5: PRACTICE / TEST, LABELS, settings (gear)
+  document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { SET.mode = b.dataset.mode; saveSet(); if (SET.mode === 'test') toggleVocab(false); syncSel(); bsPrev = ''; });
+  $('labelsBtn').onclick = () => { SET.labels = !SET.labels; saveSet(); bsPrev = ''; $('labelsBtn').blur(); };
+  $('setBtn').onclick = () => { paintSettings(); $('setCard').hidden = false; };
+  $('setClose').onclick = () => { $('setCard').hidden = true; };
+  $('rezBtn').onclick = () => {
+    if (!tiltOn()) { $('setNote').textContent = 'Turn on TURN TO STEER first.'; return; }
+    $('setCard').hidden = true; const z = $('pdZero'); if (z) z.click(); PH.zeroed = true; say('Zeroed: this is straight and stopped', 1.5);
+  };
+  $('tsBtn').onclick = () => { const t = $('pdTurnBtn'); if (t) t.click(); setTimeout(paintSettings, 300); setTimeout(paintSettings, 1800); };
+  $('sfBtn').onclick = () => { const a = [18, 25, 35, 45]; SET.steerFull = a[(a.indexOf(SET.steerFull) + 1) % a.length]; saveSet(); paintSettings(); };
+  try { if (window.PhoneDrive && document.body.classList.contains('touch')) PhoneDrive.buildSettings($('pdSetBox')); } catch (e) {}
   $('resetBtn').onclick = () => startLesson(L.idx);
   const showRules = () => { $('rulesCard').hidden = false; }; $('rulesBtn').onclick = showRules; $('rulesBtn2').onclick = showRules;
   $('rulesClose').onclick = () => { $('rulesCard').hidden = true; };
   $('menuBtn').onclick = () => { $('startCard').hidden = false; };
   $('hornT') && ['pointerdown', 'pointerup', 'pointercancel', 'pointerleave'].forEach(ev => $('hornT').addEventListener(ev, () => horn(ev === 'pointerdown')));
-  $('neutT') && ($('neutT').onclick = () => { P.lever = 0; leverHold = 0.4; });
+  $('neutT') && ($('neutT').onclick = goNeutral);
   $('lookL') && ($('lookL').onclick = () => { lookTarget = -1.1; lookT = 1.4; });
   $('lookR') && ($('lookR').onclick = () => { lookTarget = 1.1; lookT = 1.4; });
   // show the boat at the dock behind the start card
@@ -782,4 +970,4 @@ function syncSel() {
 requestAnimationFrame(loop);
 
 // ---------- test hook ----------
-window.BT = { P, L, W, LESSONS, SHOALS, startLesson, step: dt => { step(dt); rules(dt); lessonStep(dt); updAI(dt); TR.update(dt, P); }, traffic: TR, render: () => { placeBoat(0.016); updCam(0.5); hud(); renderer.render(scene, camera); }, mistakes, toggleEngine, ai, nextStep, keys };
+window.BT = { P, L, W, PH, SET, vocabLayer, fieldLayer, phoneInput, LESSONS, SHOALS, startLesson, step: dt => { step(dt); rules(dt); lessonStep(dt); updAI(dt); TR.update(dt, P); }, traffic: TR, render: () => { placeBoat(0.016); updCam(0.5); hud(); renderer.render(scene, camera); }, mistakes, toggleEngine, ai, nextStep, keys };
