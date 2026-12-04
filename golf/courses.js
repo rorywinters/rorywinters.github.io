@@ -169,6 +169,62 @@ const belAcres = {
   ]
 };
 
+// ---------- BREEZY BEND (from the club's hole guides Rory sent, Dec 3 2026) ----------
+// Facts only: par, white-tee yardage, which way each hole bends, and where the bunkers, water and trees are
+// (fromTee in yards, side x in yards: - = left, + = right). The shapes are drawn simply here, not traced.
+function guideHole(o) {
+  const r = rng(o.seed), len = o.yards, par = o.par;
+  const bendAt = o.bendAt || len * 0.55, turn = o.bend || 0;
+  const cx = y => (y <= bendAt ? 0 : turn * Math.min(1, (y - bendAt) / Math.max(40, len - bendAt)));
+  const gy = len - 5, gx = cx(gy) + (o.greenX || 0);
+  const width = o.width || (par === 3 ? 24 : 36);
+  const line = []; const y0 = par === 3 ? Math.max(20, len - 45) : 30;
+  for (let y = y0; y <= gy - 25; y += 30) line.push([cx(y), y]);
+  line.push([cx(gy - 22), gy - 22]);
+  const fairways = line.length > 1 ? [ribbon(line, width)] : [];
+  const green = { c: [gx, gy], rx: o.grx || 14, ry: o.gry || 16, rot: o.grot || 0, slope: [(r() - 0.5) * 0.024, -0.004 - r() * 0.012] };
+  const pin = [gx + (r() - 0.5) * 8, gy + (r() - 0.5) * 8];
+  const bunkers = (o.bunkers || []).map(([y, x, rx, ry]) => ({ c: [cx(y) + x, y], rx: rx || 8, ry: ry || 6, rot: (r() - 0.5) * 30 }));
+  const GB = { L: [-1, 0], R: [1, 0], FL: [-0.7, -0.8], FR: [0.7, -0.8], B: [0, 1] };
+  for (const k of o.greenBunkers || []) { const [sx, sy] = GB[k]; bunkers.push({ c: [gx + sx * (green.rx + 5), gy + sy * (green.ry + 4)], rx: 5, ry: 7, rot: sx * 20 }); }
+  const water = (o.water || []).map(([y, x, rx, ry]) => ({ c: [cx(y) + x, y], rx, ry, rot: 10 }));
+  const side = (sg, off) => { const pts = []; for (let y = 10; y <= gy + 20; y += 30) pts.push([cx(y) + sg * (width / 2 + off), y]); return pts; };
+  const tl = o.trees || 'both', trees = [];
+  if (tl !== 'R') trees.push(...treeLine(side(-1, 18), 9, 6, 'mix', o.seed + 1), ...treeLine(side(-1, 30), 12, 8, 'mix', o.seed + 3));
+  if (tl !== 'L') trees.push(...treeLine(side(1, 18), tl === 'both' ? 9 : 22, 6, 'mix', o.seed + 2), ...treeLine(side(1, 30), 14, 8, 'mix', o.seed + 4));
+  trees.push(...bluff(gx, gy + 32, 30, 7, 10, 'mix', o.seed + 5));
+  const minX = Math.min(0, turn) - width / 2 - 55, maxX = Math.max(0, turn) + width / 2 + 55;
+  return { name: 'Hole ' + o.no, par, yards: len, tee: [0, 0], pin, fairways, green, bunkers, water, trees,
+    bounds: [[minX, -20], [maxX, -20], [maxX, gy + 50], [minX, gy + 50]], aim: turn && par > 3 ? [[0, bendAt]] : [],
+    note: `Par ${par}, ${len} yards (white tees). ${o.note}` };
+}
+const breezyBend = {
+  id: 'breezy8',
+  name: 'Inspired by Breezy Bend (front nine)',
+  short: 'Inspired by Breezy Bend: front 9 (not an exact map)',
+  about: 'Par, white-tee yardage, bends, bunkers and water from the Breezy Bend hole guides. White tees, par 36. Shapes drawn simply here: not an exact map.',
+  holes: [
+    guideHole({ no: 1, par: 4, yards: 354, seed: 201, trees: 'both', greenBunkers: ['FL', 'FR'],
+      note: 'Straight. Thick trees all down the left; open on the right. Two bunkers guard the front of the green.' }),
+    guideHole({ no: 2, par: 5, yards: 506, seed: 202, bend: -10, bendAt: 380, bunkers: [[254, -24, 9, 6], [436, -20, 7, 5]], water: [[224, 34, 12, 20]], greenBunkers: ['R'],
+      note: 'Long and narrow, drifting left at the end. Pond on the right in the drive zone, bunkers on the left at about 250 and 435 yards.' }),
+    guideHole({ no: 3, par: 4, yards: 331, seed: 203, greenX: -4, bunkers: [[206, -20, 7, 5], [231, 20, 9, 6]], greenBunkers: ['R', 'FR'],
+      note: 'Straight. A bunker left at about 205 yards and one right at about 230. Two bunkers on the right of the green.' }),
+    guideHole({ no: 4, par: 5, yards: 494, seed: 204, bend: -12, bendAt: 330, trees: 'both', bunkers: [[244, 22, 9, 6], [416, -8, 10, 5]], greenBunkers: ['FL'],
+      note: 'Long, gently curving left. Bunker right at about 245 yards, a cross bunker about 80 yards short of the green, and one front left of the green.' }),
+    guideHole({ no: 5, par: 3, yards: 158, seed: 205, trees: 'R', grx: 15, gry: 20, greenBunkers: ['L'],
+      note: 'Par 3 to a big green with a bunker on its left. Trees down the right.' }),
+    guideHole({ no: 6, par: 4, yards: 327, seed: 206, bend: 18, bendAt: 220, bunkers: [[207, -20, 8, 6], [177, 16, 10, 6]], greenBunkers: ['R'],
+      note: 'Bends right near the green. Bunkers both sides of the fairway at about 175 to 210 yards; one right of the green.' }),
+    guideHole({ no: 7, par: 3, yards: 114, seed: 207, water: [[70, -22, 16, 20]], greenBunkers: ['R'],
+      note: 'Short par 3 over the corner of a pond on the left. Bunker right of the green.' }),
+    guideHole({ no: 8, par: 4, yards: 394, seed: 208, bend: -10, bendAt: 260, width: 30, greenBunkers: ['R'],
+      note: 'Narrow and tree-lined, easing left at the end. Bunker right of the green. (Par 5 from the red tees.)' }),
+    guideHole({ no: 9, par: 4, yards: 329, seed: 209, width: 30, greenBunkers: ['FL', 'FR'],
+      note: 'Straight finishing hole. Scattered trees and long grass left and right; two bunkers either side of the front of the green.' })
+  ]
+};
+
 // ---------- DRIVING RANGE ----------
 const range = {
   id: 'range', mode: 'range', name: 'Driving Range', short: 'Driving Range',
@@ -198,4 +254,4 @@ const putting = {
   }]
 };
 
-export const COURSES = [practice, belAcres, range, putting];
+export const COURSES = [practice, belAcres, breezyBend, range, putting];
