@@ -160,6 +160,9 @@ Your laptop may already be set up this way. If OptiX is already highlighted and 
 ### 3B · Denoise the final render
 
 1. Under **Sampling → Render**, find **Denoise**. Its box is usually ticked already. If not, tick it.
+
+![Sampling → Render: Noise Threshold, Max Samples, Min Samples, Time Limit, then Denoise (ticked, closed)](../../assets/blender5.3/shots/render-sampling-render-denoise-closed.png)
+
 2. Click the **>** arrow beside **Denoise** (the one under **Render**, not the one under Viewport) to open it. Its settings show.
 3. Set **Denoiser** to **OpenImageDenoise**. It gives the cleanest final picture.
 4. Make sure **Use GPU** is ticked, so it runs on the RTX card and stays fast.
