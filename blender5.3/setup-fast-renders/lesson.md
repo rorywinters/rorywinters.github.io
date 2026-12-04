@@ -73,6 +73,8 @@ Part 4 · Keep it for every new file
 4 · Startup | File → Defaults → Save Startup File
 Part 5 · Test it
 5 · Render | Render → Render Image · Task Manager → GPU busy
+Part 6 · Laptops only (optional)
+6 · Discrete | MSI Center → Features → GPU Switch → Discrete Graphics Mode · restart
 ```
 
 ## Part 1 · Tell Windows to run Blender on the RTX card
@@ -162,6 +164,22 @@ Your laptop may already be set up this way. If OptiX is already highlighted and 
 
 - [ ] The default cube rendered in a few seconds
 - [ ] Task Manager showed the NVIDIA GPU working
+
+## Part 6 · Laptops only: Discrete Graphics Mode (optional)
+
+Skip this on the desktops: they have no Intel graphics on the screen to switch away from.
+
+In normal (hybrid) mode, the RTX card draws each frame and passes it to the Intel chip to show on the screen. **Discrete Graphics Mode** lets the RTX card drive the screen itself. Cycles renders at the same speed either way, but orbiting the view, Rendered view, EEVEE and Unreal run about 5 to 15% smoother. The laptop must restart, so save your work first.
+
+1. Click the Windows **Start** button ![Windows Start button](../../assets/windows/icon-start.png), type `MSI Center` and open it. The MSI Center window opens.
+2. Click **Features**, then **GPU Switch**. The graphics mode choices show.
+3. Choose **Discrete Graphics Mode**. MSI Center asks to restart.
+4. Click to restart. When the laptop comes back, the screen is run by the RTX card.
+
+To go back, do the same steps and choose the hybrid mode (**MSHybrid** or **Optimus**).
+
+- [ ] MSI Center shows Discrete Graphics Mode selected
+- [ ] After the restart, Blender still opens and renders
 
 ## Troubleshooting
 
