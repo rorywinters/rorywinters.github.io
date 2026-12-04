@@ -85,7 +85,11 @@ Close Blender first if it is open.
    ![Inside the Blender 5.3 folder: pick blender (Application, about 124 MB), not blender-launcher](../../assets/windows/shots/add-app-blender-exe.png)
    ![Blender added to the Graphics list, with its path to Blender 5.3 blender.exe](../../assets/windows/shots/graphics-blender-added.png)
 
-5. Click **Blender** in the list (or the **⌄** arrow at its right end) to open its settings. Set **GPU preference** to **High performance**. The NVIDIA card's name shows under it.
+5. Click **Blender** in the list (or the **⌄** arrow at its right end). Its settings open under it.
+
+   ![Blender's settings opened: GPU preference says Let Windows decide](../../assets/windows/shots/graphics-blender-gpu-preference.png)
+
+   Click the **GPU preference** box (it says **Let Windows decide**) and choose **High performance**. The NVIDIA card's name shows in the box. Leave the other settings as they are.
 6. Windows says you'll need to restart the app to see your changes. Blender is already closed, so this is done.
 
 - [ ] Blender is in the Graphics list
