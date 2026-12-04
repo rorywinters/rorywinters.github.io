@@ -1279,7 +1279,7 @@ if (PD) { PD.init({ mode: 'oneway', fwdLabel: '▲ GAS', turnSwap: true }); PD.b
 // mx-37 (Rory, Dec 4 2026): flashing yellow START STEPS arrows (/assets/startsteps.js): 0 (zero the phone), KILL to RUN,
 // then START. Each one goes away when it's done; once the engine is running they stop until the kill switch / engine is off again.
 (window.StartStepsQ = window.StartStepsQ || []).push({ blocked: () => anyCard() || !!S.paused || !L.def || L.done, steps: [
-  { id: 'kill', el: '#killT', need: () => P.kill !== 'run', text: 'Flip the <b>KILL</b> switch to <b>RUN</b>. (OFF = the engine can\'t run.)' },
+  { id: 'kill', el: '#killT', need: () => P.kill !== 'run', text: 'Flip the <b>KILL</b> switch to <b>RUN</b> (on). Then you can start the bike.' },
   { id: 'start', el: '#startT', need: () => !P.engine, text: 'Tap <b>START</b> to start the engine.' }] });
 function readTilt() {
   if (TILT.ext) return TILT.ext;

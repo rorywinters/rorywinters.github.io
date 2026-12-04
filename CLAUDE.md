@@ -15,6 +15,7 @@ Rory's lessons are now split into TWO sites / phone apps. Both are GitHub Pages 
 4. Each app has its own install button and QR code. Sisler: `/site.webmanifest`, icon `assets/icons/icon-3d-*` (red 3D GAME cube), QR `assets/qr-site.png`. WIS: its own repo's manifest, WIS logo, its own QR.
 5. `rorywinters.github.io/wis/` only forwards to the WIS site. Don't put content there.
 6. The Home button (`assets/nav.js`) goes to `/`, or back to the WIS site when the visitor came from there. Section pages don't need changes for this.
+   **Two kinds of Home (Rory, Dec 4, 2026):** on simulator and tool pages (`/driving/`, `/flight/`, `/golf/`, `/measurement/`, `/robotics/sumo/`, `/nomad/simulator/`) every Home link goes to the Simulators list on the WIS page (`https://winters-innovative-solutions.github.io/#simulators`), set in `assets/sitehome.js`. Lesson pages still go to `/`. A new simulator folder must be added to the SIM list in sitehome.js.
 7. Lesson counts on both home pages come from this repo's `lessons.json` (the WIS page fetches it from here), so keep `lessons.json` up to date as before.
 
 ## Lesson writing rule (Dec 1, 2026)

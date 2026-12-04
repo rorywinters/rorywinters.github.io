@@ -1,7 +1,7 @@
 // Site version badge (Rory, Dec 4, 2026): a small "v###" at the top right of every page,
 // so he can tell which version of the site he is looking at.
 // BUMP SITE_VERSION BY 1 ON EVERY PUSH (see CLAUDE.md rule 12).
-window.SITE_VERSION = 98;
+window.SITE_VERSION = 99;
 window.SITE_VERSION_DATE = 'Dec 4, 2026';
 (function () {
   if (window.__siteVersionBadge) return; window.__siteVersionBadge = true;
@@ -13,6 +13,33 @@ window.SITE_VERSION_DATE = 'Dec 4, 2026';
     b.setAttribute('style', 'position:fixed;top:4px;right:6px;z-index:2147483000;font:13px/1.2 system-ui,sans-serif;' +
       'color:#777;background:rgba(255,255,255,.75);padding:1px 5px;border-radius:4px;pointer-events:none;');
     document.body.appendChild(b);
+    // Dec 4, 2026 (Rory: "the version number and one of the buttons conflicts in the top right, so you're going to have to
+    // shuffle things over a little bit"): a full-screen top bar that runs under the badge is nudged left to make room.
+    roomCheck(); setTimeout(roomCheck, 800); setTimeout(roomCheck, 2500); setInterval(roomCheck, 4000);
+    window.addEventListener('resize', function () { setTimeout(roomCheck, 100); });
+  }
+  function fixedBox(el) {          // nearest fixed / sticky box holding this element (not a full-screen layer like the 3D view)
+    for (var e = el; e && e !== document.body && e !== document.documentElement; e = e.parentElement) {
+      var p = getComputedStyle(e).position;
+      if (p === 'fixed' || p === 'sticky') return e.getBoundingClientRect().height < innerHeight * 0.3 ? e : null;
+    }
+    return null;
+  }
+  function roomCheck() {
+    var b = document.getElementById('site-version'); if (!b) return;
+    var r = b.getBoundingClientRect(), y = r.top + r.height / 2, done = [];
+    [r.left + 1, r.left + r.width / 2, r.right - 1].forEach(function (x) {
+      (document.elementsFromPoint ? document.elementsFromPoint(x, y) : []).forEach(function (el) {
+        if (el === b || !el.closest('a,button,select,input,span,b,label,[id]')) return;
+        var box = fixedBox(el); if (!box || done.indexOf(box) >= 0 || box.contains(b)) return;
+        done.push(box); if (box.dataset.vroom) return; box.dataset.vroom = '1';
+        var need = Math.ceil(innerWidth - r.left + 6), br = box.getBoundingClientRect();
+        if (innerWidth - br.right >= need) return;
+        var cs = getComputedStyle(box);
+        if (br.width > innerWidth * 0.5) box.style.paddingRight = (parseFloat(cs.paddingRight) + need - (innerWidth - br.right)) + 'px';   // a bar across the top
+        else box.style.right = (parseFloat(cs.right) || 0) + need - (innerWidth - br.right) + 'px';                                        // a small box in the corner
+      });
+    });
   }
   if (document.body) draw(); else document.addEventListener('DOMContentLoaded', draw);
 })();

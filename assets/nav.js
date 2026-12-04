@@ -24,7 +24,7 @@
   // Dec 4, 2026: small v### site version badge, top right of every page (assets/version.js)
   if (!window.__siteVersionBadge) { const vs = document.createElement('script'); vs.src = '/assets/version.js?t=' + Date.now(); document.head.append(vs); }   // ?t= so the number is never a cached one
   // Dec 3, 2026: when the visit started on the WIS site, every link to this site's home page goes back to WIS (assets/sitehome.js)
-  if (!window.__siteHome) { const sh = document.createElement('script'); sh.src = '/assets/sitehome.js?v=2'; document.head.append(sh); }
+  if (!window.__siteHome) { const sh = document.createElement('script'); sh.src = '/assets/sitehome.js?v=3'; document.head.append(sh); }
   const path = location.pathname.replace(/index\.html$/, '');
   if (/\/driving\/road-ready(-multi)?\/$/.test(path)) return;
   const HOME = path === '/' || path === '/wis/';   // home pages (Sisler and WIS): no Home / Back, but cards still get the Classroom link button

@@ -34,11 +34,15 @@
   #ptsChip.bad { color: #ff8a7a; }
   #lapChip { font-weight: 800; font-size: 13px; background: rgba(20,24,30,.85); border-radius: 8px; padding: 5px 9px; color: #9fe8a8; }
   #lapChip[hidden] { display: none; }
-  @media (max-width: 1150px) { .top .title { display: none; } }
-  @media (max-width: 1000px) { .top .lg { display: none; } .top .siteNav a.gc { display: none; } }
+  /* mx-39 (Rory, Dec 4 2026: "the version number and one of the buttons conflicts in the top right"): the bar was ~1620 px wide,
+     so the last buttons ran under the v### badge and off the screen. It now drops the extras sooner and gets compact sooner. */
+  #lessonSel { max-width: 210px; text-overflow: ellipsis; }
+  @media (max-width: 1850px) { .top .title { display: none; } }
+  @media (max-width: 1650px) { .top .lg { display: none; } .top .siteNav a.gc { display: none; } }
   body.vocabOn #goal { display: none; }
   @media (max-height: 520px) { body.vocabOn #hud, body.vocabOn #tbtns, body.vocabOn #msg { display: none; } }
-  @media (max-width: 900px) { .top button, .top select { font-size: 11px; padding: 5px 6px; } .top .siteNav a { font-size: 11px; padding: 4px 6px; } #ptsChip, #lapChip { font-size: 11px; padding: 4px 6px; } }
+  @media (max-width: 1000px) { #lessonSel { max-width: 120px; } }
+  @media (max-width: 1300px) { .top button, .top select { font-size: 11px; padding: 5px 6px; } .top .siteNav a { font-size: 11px; padding: 4px 6px; } #ptsChip, #lapChip { font-size: 11px; padding: 4px 6px; } }
   /* goal, tips, messages */
   #goal { position: fixed; top: 46px; left: 50%; transform: translateX(-50%); width: min(620px, calc(100vw - 24px)); background: rgba(40,22,70,.9); border: 2px solid #8b5cf6;
     border-radius: 10px; padding: 6px 12px; font-size: 14px; line-height: 1.35; z-index: 4; text-align: center; }
@@ -313,10 +317,10 @@
 </div>
 
 <script src="/assets/tilt.js?v=2"></script>
-<script src="/assets/phonedrive.js?v=8"></script>
+<script src="/assets/phonedrive.js?v=9"></script>
 <script src="/assets/haptics.js?v=1"></script>
-<script>window.RR_BUILD = 'mx-20261204-38';</script>
-<script type="module" src="mx.js?v=38"></script>
+<script>window.RR_BUILD = 'mx-20261204-39';</script>
+<script type="module" src="mx.js?v=39"></script>
 <script type="module" src="race.js?v=1"></script>
 <script src="tvclean.js?v=1"></script>
 <script src="buildcheck.js?v=1"></script>

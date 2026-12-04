@@ -1,4 +1,4 @@
-// LESSON SITE - START STEPS - V2  (script #2, Dec 4 2026; V2: buttons low on the screen get the note ABOVE them (▼), so it doesn't cover the speed box in the middle)
+// LESSON SITE - START STEPS - V3  (script #2, Dec 4 2026; V3: the arrow stays lined up with its button when the note is pushed in from a screen edge; V2: buttons low on the screen get the note ABOVE them (▼), so it doesn't cover the speed box in the middle)
 // =====================================================================================
 // Rory (Dec 4 2026, motocross): "There's no yellow arrow pointing to the 0 button with a note telling the person to
 // calibrate their phone. It's obvious to me, but not to somebody that's not me. As soon as they touch that, it goes
@@ -110,6 +110,15 @@
     }
     x = Math.max(6, Math.min(W - hw - 6, x)); y = Math.max(40, Math.min(H - hh - 6, y));
     h.style.left = x + 'px'; h.style.top = y + 'px';
+    // V3 (Rory, Dec 4 2026: "the kill switch is highlighted, but the arrow is pointing to the start button"):
+    // when the note is pushed in from a screen edge, slide the ARROW back so it stays right over / beside its button
+    var ah = els.ar.offsetWidth, av = els.ar.offsetHeight, dx = 0, dy = 0;
+    if (h.classList.contains('down') || h.classList.contains('up')) {
+      dx = (r.left + r.width / 2) - (x + hw / 2); dx = Math.max(-(hw - ah) / 2, Math.min((hw - ah) / 2, dx));
+    } else {
+      dy = (r.top + r.height / 2) - (y + hh / 2); dy = Math.max(-(hh - av) / 2, Math.min((hh - av) / 2, dy));
+    }
+    els.ar.style.transform = (dx || dy) ? 'translate(' + Math.round(dx) + 'px,' + Math.round(dy) + 'px)' : '';
   }
 
   function addCfg(cfg) {

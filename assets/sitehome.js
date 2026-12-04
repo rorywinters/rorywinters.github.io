@@ -1,5 +1,5 @@
 // ==========================================================
-//  SITE HOME LINKS - V2 (Dec 3, 2026) - also loads the GoatCounter visit counter
+//  SITE HOME LINKS - V3 (Dec 4, 2026: simulator pages' Home goes to the Simulators list) - V2 (Dec 3, 2026) - also loads the GoatCounter visit counter
 //  Rory: "I'll start off in my GitHub and then all of a sudden be in the
 //  school GitHub."
 //  If this visit started on the Winters Innovative Solutions site, every
@@ -27,6 +27,12 @@
     if (document.referrer && new URL(document.referrer).origin === new URL(WIS).origin) sessionStorage.setItem('siteHome', WIS);
     home = sessionStorage.getItem('siteHome');
   } catch (x) { }
+  // V3 (Rory, Dec 4 2026: "the home button goes to the 3D game thing... make 2 versions of the home buttons so that one
+  // goes to the simulator page and one goes to the 3D games"): two kinds of Home.
+  //   Simulators and tools (Driving vehicles, Sky Ready, golf, robot sumo, Nomad CNC, Measurement Lab) -> the Simulators list
+  //   Everything else (lessons) -> the 3D Game Design home page, as before
+  const SIM = /^\/(driving|flight|golf|measurement|robotics\/sumo|nomad\/simulator)(\/|$)/.test(location.pathname);
+  if (SIM) home = WIS + '#simulators';
   if (!home) return;
   const isSchoolHome = (a) => {
     try { const u = new URL(a.getAttribute('href'), location.href); return u.origin === location.origin && (u.pathname === '/' || u.pathname === '/index.html'); }
