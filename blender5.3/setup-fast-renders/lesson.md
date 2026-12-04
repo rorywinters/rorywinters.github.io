@@ -169,6 +169,8 @@ Your laptop may already be set up this way. If OptiX is already highlighted and 
 
 ![Render Denoise: OpenImageDenoise, Passes Albedo and Normal, Prefilter Accurate, Quality High, and Use GPU still unticked. Tick Use GPU](../../assets/blender5.3/shots/render-denoise-oidn-use-gpu-off.png)
 
+![Done: OpenImageDenoise with Use GPU ticked](../../assets/blender5.3/shots/render-denoise-oidn-use-gpu-on.png)
+
 ### 3C · Denoise the viewport
 
 There's a second **Denoise** higher up, under **Sampling → Viewport**. It cleans the picture in Rendered view while you work. It has a **Start Sample** setting, which is how you can tell it apart.
