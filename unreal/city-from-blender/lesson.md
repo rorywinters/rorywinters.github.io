@@ -58,7 +58,7 @@ This lesson's amber setting: **Use Complex Collision As Simple** (Part 4). It's 
 ```brief
 Part 1 · Check and clean the city (Blender)
 1A · Size | Open city_jb.blend (opens in Edit Mode) · Mode → Object Mode · click city | Sidebar → Item → Dimensions | about 141 × 435 × 78 m
-1B · Stray pieces | Edit Mode · click a face · Select → Select Linked → Linked | Mesh → Delete → Vertices · back to Object Mode
+1B · Stray pieces | Keep the meteor · Edit Mode · click a face · Select → Select Linked → Linked | Mesh → Delete → Vertices · back to Object Mode
 Part 2 · Export the FBX (Blender)
 2 · FBX | Select → All · File → Export → FBX (.fbx) | Object Types: Mesh · Path Mode: Copy + Embed · Apply Scalings: FBX All | city.fbx
 Part 3 · Import into Unreal
@@ -94,6 +94,8 @@ Unreal's running character is about 1.8 m tall, so the model needs to be a real-
 
 Around the edges of the city there are a few loose shapes that aren't buildings: crumpled pieces, a spiky ball, a small box and some tiny dots. Unreal would import them as solid lumps, so take them out now.
 
+**Keep the meteor.** The long shape up in the sky, streaking toward the city, is a meteor J.B. made on purpose. Leave it in. Only delete the lumps on the ground around the city's edges.
+
 1. With the city selected, switch to **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg) using the **Mode** menu at the top-left of the viewport (Shortcut: Tab). The city turns into lines and dots.
 2. Click **Select → None** (Shortcut: Alt+A) so nothing is orange.
 3. Click once on a stray piece. A dot, line or face on it turns orange.
@@ -107,7 +109,7 @@ Around the edges of the city there are a few loose shapes that aren't buildings:
 
 If a stray piece is its own object (clicking it in Object Mode outlines only that piece), just click it and use **Object → Delete** instead.
 
-- [ ] Only the city is left in the viewport, and it's saved as city_clean.blend
+- [ ] Only the city and the meteor are left, and it's saved as city_clean.blend
 
 ## Part 2 · Export the FBX (Blender)
 
