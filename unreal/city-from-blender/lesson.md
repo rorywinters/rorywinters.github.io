@@ -20,8 +20,8 @@ You take a whole city made in Blender, bring it into Unreal Engine and run aroun
 - I can check a model's size in Blender, find pieces that aren't joined to it, and rename it.
 - I can export a model from Blender as an FBX file.
 - I can import an FBX into an Unreal project.
-- I can make a model solid with complex collision.
-- I can place the model in a level, run around it, and explain why the loose pieces move with the city.
+- I can place the model in a level and see what goes wrong with only the rough import collision.
+- I can make a model solid with complex collision, run around it, and explain why the loose pieces move with the city.
 
 ### Key vocabulary
 
@@ -42,7 +42,7 @@ You take a whole city made in Blender, bring it into Unreal Engine and run aroun
 | Amber | Raises the load a little. Fine at the values given. |
 | Red | Use with caution. Big effect on speed or memory. |
 
-This lesson's amber setting: **Use Complex Collision As Simple** (Part 4). It's fine for one city, but a level full of detailed models with complex collision can slow the game down. There are no red settings.
+This lesson's amber setting: **Use Complex Collision As Simple** (Part 5). It's fine for one city, but a level full of detailed models with complex collision can slow the game down. There are no red settings.
 
 ### Where things are
 
@@ -64,15 +64,17 @@ Part 2 · Export the FBX (Blender)
 Part 3 · Import into Unreal
 3A · Project | Home → New Project · Games → Third Person · Blueprint | Name CityRunJB · Create · Play to test
 3B · Import | Content Drawer → + Add → New Folder CityJB | Import → cityJB.fbx · Preset Assets · Import
-Part 4 · Make it solid
-4 · Collision | Double-click the city mesh | Collision Complexity: Use Complex Collision As Simple · Save
-Part 5 · Place it and run
-5A · Place | Drag city into level | Location 0 · 0 · 0 · move the grey blocks away
-5B · Start | PlayerStart over a street · Z 200 | Play · click in the game view · W A S D · Space
+Part 4 · Place it and try it
+4A · Place | Drag city into level | Location 0 · 0 · 0 · move the grey blocks away
+4B · Start | PlayerStart over a street · Z 200
+4C · Try it | Play · click in the game view | Rough collision: watch what goes wrong · Esc
+Part 5 · Make it solid and run again
+5A · Collision | Double-click the city mesh | Collision Complexity: Use Complex Collision As Simple · Save
+5B · Run again | Play · W A S D · Space | streets and walls work now
 5C · Loose pieces | Run to one · bump and jump | Esc · click a rock: whole city selected · meteors hang still
 Extra · Finished early?
-Extra · Bigger city | Scale 2 · 2 · 2 | wider streets
-Extra · Clean city | Delete lumps in Blender · keep meteor | Export again · Reimport
+E1 · Bigger city | Scale 2 · 2 · 2 | wider streets
+E2 · Clean city | Delete lumps in Blender · keep meteor | Export again · Reimport
 ```
 
 ## Part 1 · Check and clean the city (Blender)
@@ -178,7 +180,7 @@ The **Third Person** template comes with a character that already runs with **W 
 | Static Meshes → Build → Build Nanite | ticked (as it opens). Nanite lets Unreal draw detailed models quickly. |
 | Everything else | leave as it opens. If anything looks different from the table, click **Use Pipeline Defaults** (top right) to put it all back. |
 
-Unreal's **Import Content** window has lots of settings on tabs (General, Meshes, Static Meshes, Materials, Textures, and **All** ![All tab: highlighted blue](../../assets/unreal/icon-import-tab-all.png), which is picked when it opens and shows every setting). For this city the settings it opens with are right, so you only check the top and click the blue **Import** ![Blue Import button](../../assets/unreal/icon-import-content-import.png). Part 4 makes the city solid.
+Unreal's **Import Content** window has lots of settings on tabs (General, Meshes, Static Meshes, Materials, Textures, and **All** ![All tab: highlighted blue](../../assets/unreal/icon-import-tab-all.png), which is picked when it opens and shows every setting). For this city the settings it opens with are right, so you only check the top and click the blue **Import** ![Blue Import button](../../assets/unreal/icon-import-content-import.png). Part 5 makes the city solid.
 
 1. Click **Content Drawer** ![Content Drawer button: a folder with a magnifying glass and the words Content Drawer](../../assets/unreal/icon-content-drawer.png) at the bottom-left.
 2. Click **+ Add** ![+ Add button: a green plus sign](../../assets/unreal/icon-cd-add.png) **→ New Folder** ![New Folder icon: a folder with a plus](../../assets/unreal/icon-add-new-folder.png) and name it `CityJB`. It appears beside Characters, Input, LevelPrototyping and ThirdPerson.
@@ -195,27 +197,9 @@ Unreal's **Import Content** window has lots of settings on tabs (General, Meshes
 
 - [ ] The CityJB folder shows the city mesh
 
-## Part 4 · Make it solid
+## Part 4 · Place it and try it
 
-| Details: Collision | Value |
-| --- | --- |
-| Collision Complexity | **Use Complex Collision As Simple** (amber) |
-
-**Why this part matters:** when Unreal imports a model with no collision of its own, it makes a rough one (the **Fallback Collision Type** in the import window, **18DOP Simplified**). That's a simple shape wrapped around the whole mesh, like shrink-wrap around a box. For one big city mesh, it means the character could end up standing on an invisible lid over the rooftops, or bumping into nothing in the streets. **Use Complex Collision As Simple** throws that rough shape away and uses the city's real walls and streets instead.
-
-![The Collision settings in the Import Content window: Import Collisions ticked, Fallback Collision Type 18DOP Simplified](../../assets/unreal/shots/import-collision-settings.png)
-
-1. In the **CityJB** folder, double-click the city mesh. The Static Mesh Editor opens in its own window, showing the city.
-2. In its **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel (right side), find **Collision** and set **Collision Complexity** to **Use Complex Collision As Simple**. Tip: type `complexity` in the Details search box.
-3. Click **Save** at the top-left of the window, then close the window.
-
-If the import made several meshes (one per building), select them all in the Content Drawer, right-click, and choose **Asset Actions → Edit Selection in Property Matrix**. Set **Collision Complexity** there once for all of them, then **Save All**.
-
-- [ ] Collision Complexity reads Use Complex Collision As Simple
-
-## Part 5 · Place it and run
-
-### 5A · Place the city
+### 4A · Place the city
 
 | Transform | X | Y | Z |
 | --- | --- | --- | --- |
@@ -229,7 +213,7 @@ If the import made several meshes (one per building), select them all in the Con
 
 - [ ] The city sits in the middle of the level
 
-### 5B · Put the player on a street
+### 4B · Put the player on a street
 
 | PlayerStart Transform | X | Y | Z |
 | --- | --- | --- | --- |
@@ -239,7 +223,44 @@ Unreal measures in centimetres, so 200 means 2 m above the ground.
 
 1. In the **Outliner** ![Outliner icon: three lines like a list](../../assets/unreal/icon-outliner-tab.png), click **PlayerStart** ![PlayerStart icon](../../assets/unreal/icon-outliner-player-start.png). It's selected in the viewport too.
 2. Use the **Move** ![Move tool: four blue arrows](../../assets/unreal/icon-vp-move.png) tool to drag it over an open street, then set **Location Z** to `200` in the **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel.
-3. Click **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png) (green ▶, Shortcut: Alt+P), then **click once inside the game view** so it listens to your keys. Run with **W A S D**, jump with **Space**, and turn with the mouse. Press **Esc** to stop (or click **Stop** ![Stop button: a grey square](../../assets/unreal/icon-pie-stop.png)).
+
+- [ ] PlayerStart sits over an open street, 2 m up
+
+### 4C · Try it before it's solid
+
+Right now the city only has the rough collision Unreal made when it imported: one simple shape wrapped around the whole mesh, rocks and satellite included (the **Fallback Collision Type**, **18DOP Simplified**). Play and see what that does.
+
+1. Click **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png) (green ▶, Shortcut: Alt+P), then **click once inside the game view** so it listens to your keys.
+2. Run around with **W A S D** and jump with **Space**. Watch what the character does. It might stand on an invisible lid above the rooftops, get pushed out to the edge, or slide into a building as if the walls weren't there.
+3. Press **Esc** to stop (or click **Stop** ![Stop button: a grey square](../../assets/unreal/icon-pie-stop.png)).
+
+![The Collision settings in the Import Content window: Import Collisions ticked, Fallback Collision Type 18DOP Simplified](../../assets/unreal/shots/import-collision-settings.png)
+
+- [ ] I played the city and saw the character not fit the streets and walls properly
+
+## Part 5 · Make it solid and run again
+
+### 5A · Make it solid
+
+| Details: Collision | Value |
+| --- | --- |
+| Collision Complexity | **Use Complex Collision As Simple** (amber) |
+
+**What this fixes:** the rough shape you played on in 4C is like shrink-wrap around the whole city. **Use Complex Collision As Simple** throws it away and uses the city's real walls and streets instead.
+
+1. In the **CityJB** folder, double-click the city mesh. The Static Mesh Editor opens in its own window, showing the city.
+2. In its **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel (right side), find **Collision** and set **Collision Complexity** to **Use Complex Collision As Simple**. Tip: type `complexity` in the Details search box.
+3. Click **Save** at the top-left of the window, then close the window.
+
+If the import made several meshes (one per building), select them all in the Content Drawer, right-click, and choose **Asset Actions → Edit Selection in Property Matrix**. Set **Collision Complexity** there once for all of them, then **Save All**.
+
+- [ ] Collision Complexity reads Use Complex Collision As Simple
+
+### 5B · Run again
+
+1. Click **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png) (green ▶, Shortcut: Alt+P), then **click once inside the game view** so it listens to your keys. Run with **W A S D**, jump with **Space**, and turn with the mouse.
+2. Compare it with 4C: now the character runs down the streets and stops at the walls.
+3. Press **Esc** to stop (or click **Stop** ![Stop button: a grey square](../../assets/unreal/icon-pie-stop.png)).
 4. Click **Save All** ![Save All icon: a stack of floppy disks](../../assets/unreal/icon-file-save-all.png).
 
 The streets are narrow in places. If you get stuck, jump onto a low rooftop and run across the roofs.
@@ -267,8 +288,8 @@ Optional, either or both:
 | --- | --- |
 | The city is huge or tiny in Unreal | In Blender, check Dimensions (1A) and Apply All Transforms (Part 2), then export again and import it into the CityJB folder again, replacing the old mesh. |
 | The city is lying on its side | Click it in the level and set **Rotation X (Roll)** to 90 or −90. |
-| The character walks on an invisible lid over the city, or bumps into nothing | That's the rough import collision. Do Part 4 and click **Save**. |
-| The character falls through the street | Part 4 wasn't saved. Open the mesh again, set Collision Complexity, and click **Save**. |
+| The character walks on an invisible lid over the city, or bumps into nothing | That's the rough import collision from 4C. Do 5A and click **Save**. |
+| The character falls through the street | 5A wasn't saved. Open the mesh again, set Collision Complexity, and click **Save**. |
 | The character walks through buildings | Same fix as above. |
 | W A S D does nothing | Click once inside the game view after pressing Play. Until you do, your keys go to the editor, not the game. |
 | No character when you press Play | The project was made from **First Person**, not **Third Person**. Make a new project (3A) and pick **Third Person**. |

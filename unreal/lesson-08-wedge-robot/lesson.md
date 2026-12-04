@@ -498,7 +498,7 @@ Open the Robot Blueprint and select **FloatingPawnMovement**. Search **plane** i
 | **Mass (kg)** | Ticked, **5.0** |
 
 1. Click the cube from 7A to select it.
-2. In Details (**All** tab), set **Mobility** to **Movable**.
+2. In Details (**All** ![All tab: highlighted blue](../../assets/unreal/icon-import-tab-all.png) tab), set **Mobility** to **Movable**.
 3. Search **simulate** and tick **Simulate Physics** (amber). Physics objects fall, so it drops to the floor when you play.
 4. Search **mass**, tick **Mass (kg)** (green) and change **100** to **5**.
 5. Test one cube first, then press **Ctrl + D** to duplicate it. Copies keep the same settings. Every physics cube adds a little load (amber), so a dozen is plenty.
