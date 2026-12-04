@@ -2681,10 +2681,10 @@
   "from": "shots/armature-data-tab-panels.png",
   "shot": "shots/armature-data-tab-panels.png",
   "box": [
-   4,
-   102,
-   36,
-   138
+   8,
+   109,
+   28,
+   28
   ]
  },
  {
@@ -2699,8 +2699,8 @@
   "box": [
    104,
    155,
-   175,
-   178
+   72,
+   23
   ]
  }
 ]
