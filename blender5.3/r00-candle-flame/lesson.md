@@ -78,7 +78,7 @@ Part 1 · Candle and flame
 1B · Candle | Add → Mesh → Cylinder | Dim 0.6 · 0.6 · 2 · Loc Z 1 · Object → Shade Auto Smooth
 1C · Flame | Add → Mesh → UV Sphere | Dim 0.3 · 0.3 · 0.6 · Loc Z 2.35 · Object → Shade Smooth
 Part 2 · The bone chain
-2A · Armature | Add → Armature · In Front · Loc Z 2.05
+2A · Armature | Add → Armature · In Front · Loc Z 2.05 · View → Frame Selected
 2B · First bone | Edit Mode · Tail Z 0.2
 2C · Chain | Armature → Extrude · Z · 0.2 · twice
 Part 3 · Bind the flame
@@ -164,6 +164,12 @@ X | 0 m
 Y | 0 m
 Z | 2.05 m
 ```
+
+4. Get a closer look at the flame. Choose **View → Frame Selected** (Shortcut: Numpad .). The view zooms in on the bone and flame.
+   - To zoom in or out more, drag up or down on the **Zoom** button ![Zoom button: a magnifying glass](../../assets/blender5.3/icon-nav-zoom.png) at the right of the 3D Viewport (Shortcut: mouse wheel).
+   - To slide the view, drag on the **Pan** button ![Pan button: a hand](../../assets/blender5.3/icon-nav-pan.png) just under it (Shortcut: Shift + middle mouse drag).
+
+**Check:** the bone's bottom sits at the bottom of the flame. If it's down at the bottom of the candle, you were in Edit Mode: open the **Mode** menu, choose **Object Mode** (Shortcut: Tab) and set **Location Z** to `2.05` again.
 
 The bone is 1 m tall, much taller than the flame. You fix that next.
 
