@@ -1,5 +1,12 @@
 [
   {
+    "id": "drone-dr1-dec4",
+    "date": "Dec 4",
+    "title": "New: Drone Ready gym drone simulator (draft)",
+    "url": "/driving/drone/",
+    "note": "Build dr-1. School gym (basketball, volleyball and badminton lines, bleachers, hoops at both ends, scoreboard, doors). Views FPV / line of sight / chase (C). Phone tilt + throttle slider, or on-screen two sticks (CTRL button), keyboard, Xbox controller (Mode 2). ARM first. 9 lessons + free fly, best times saved. Check on your phone: does tilt forward fly forward, is turning the phone = yaw right for you, and does an Xbox controller feel right?"
+  },
+  {
     "id": "ue-city-dec4",
     "date": "Dec 4",
     "title": "New: Unreal Getting Started 2, Run Around a Blender City",

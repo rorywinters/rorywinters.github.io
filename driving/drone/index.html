@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- DRONE READY - V1 (build dr-1) - GYM DRONE SIMULATOR (draft)
+     Rory (Dec 4 2026): "Make a drone simulator for flying in a gymnasium. So we're going to have bleachers, and we're going
+     to have hoops that the drones fly through, and then there's going to be a first-person setting where you're looking like
+     you're on the drone ... kind of like the RC car where you're away from the drone and you're just kind of watching from
+     another vantage point. And then there's a chaser one where you're following the drone ... controlled through your phone
+     controls ... two joysticks like you would have with the robot one ... Kind of like an Xbox control."
+     Later the same day: indoors (gym) first; outdoor flying and Canadian drone rules come later (the gym is its own file).
+     Files: drone.js (the simulator), world-gym.js (the gym), lessons-gym.js (the lessons). Test hook: window.DR -->
+<link rel="icon" href="/favicon.ico?v=3d" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png?v=3d">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png?v=3d">
+<link rel="manifest" href="/site.webmanifest">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Drone Ready: Gym Drone Simulator (draft) · Winters Innovative Solutions</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #1a1c20; color: #eee;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; user-select: none; -webkit-user-select: none; }
+  #view { position: fixed; inset: 0; }
+  #view canvas { display: block; width: 100%; height: 100%; }
+  button { font: inherit; font-weight: 700; border: 0; border-radius: 8px; color: #fff; background: #4b4f55; padding: 8px 10px; cursor: pointer; touch-action: manipulation; }
+  button.on { background: #2c6cb5; } button:disabled { opacity: .45; }
+  kbd { font: 700 10px system-ui, sans-serif; background: rgba(255,255,255,.18); border-radius: 3px; padding: 0 4px; margin-left: 3px; }
+  body.touch kbd, body.touch .keys { display: none !important; }
+  [hidden] { display: none !important; }
+
+  /* top bar (nav.js puts Home / Back at its front because it has class "top") */
+  .top { position: fixed; top: 6px; left: 8px; right: 190px; display: flex; gap: 5px; align-items: center; flex-wrap: nowrap; white-space: nowrap; z-index: 9; pointer-events: none; overflow: hidden; }
+  .top > * { pointer-events: auto; }
+  .top .siteNav a { background: rgba(40,44,50,.85); color: #dce8f6; border-color: #4a5563; min-height: 30px; padding: 5px 8px; font-size: 13px; }
+  .top .title { font-weight: 900; letter-spacing: 1px; color: #3df0ff; text-shadow: 0 1px 3px #000; }
+  .top .title small { color: #ffd84a; font-size: 11px; margin-left: 4px; }
+  .top button { font-size: 13px; padding: 6px 8px; background: rgba(40,44,50,.88); }
+  .top button.on { background: #0e7490; }
+  #ctlBtn { display: none; } body.touch #ctlBtn { display: inline-block; background: rgba(14,116,144,.9); }
+  @media (max-width: 1560px) { .top .title { display: none; } }
+  @media (max-width: 1000px) { .top { right: 110px; } #mistBtn { display: none; } #ptsChip { cursor: pointer; font-size: 12px; padding: 5px 7px; } .top kbd, .top .lbl2 { display: none; } .top button { padding: 5px 6px; font-size: 12px; } .top .siteNav a { font-size: 11px; padding: 4px 6px; } }
+  #score { position: fixed; top: 6px; right: 46px; z-index: 9; display: flex; gap: 6px; align-items: center; }
+  #ptsChip, #timer { font-weight: 800; font-size: 14px; background: rgba(20,22,26,.85); padding: 6px 10px; border-radius: 8px; }
+  #ptsChip.neg { color: #ff6b5e; } #timer { color: #ffd84a; }
+  #mistBtn { font-size: 13px; padding: 6px 9px; background: rgba(110,40,30,.9); }
+  body.testMode #ptsChip, body.testMode #mistBtn { display: none; }
+  #testBadge { position: fixed; top: 44px; right: 8px; z-index: 5; background: #7c2d12; color: #fff; font-weight: 900; padding: 3px 9px; border-radius: 6px; font-size: 12px; }
+
+  /* goal box */
+  #goal { position: fixed; top: 44px; left: 50%; transform: translateX(-50%); z-index: 4; width: min(540px, calc(100% - 300px)); min-width: 290px;
+    background: rgba(14,24,40,.86); border: 2px solid #2a4f80; border-radius: 10px; padding: 6px 10px; pointer-events: none; }
+  #goalStep { font-size: 11px; font-weight: 800; letter-spacing: 1px; color: #4dff66; }
+  #goalText { font-size: 15px; font-weight: 800; line-height: 1.25; }
+  #goalHint { font-size: 12px; color: #c4d3e6; line-height: 1.3; margin-top: 2px; }
+  #msg { position: fixed; top: 34%; left: 50%; transform: translateX(-50%); background: rgba(20,60,110,.92); padding: 8px 16px; border-radius: 10px; font-weight: 800;
+    z-index: 6; text-align: center; max-width: min(560px, 92vw); pointer-events: none; font-size: 16px; }
+  #minus { position: fixed; left: 50%; top: 46%; transform: translateX(-50%); z-index: 6; color: #ff5a5a; font-size: 34px; font-weight: 900; text-shadow: 0 2px 6px #000; pointer-events: none; }
+  #tipBox { position: fixed; right: 12px; top: 84px; z-index: 6; width: min(320px, 36vw); background: rgba(60,30,20,.94); border: 2px solid #e3a33a; color: #ffe2b0;
+    border-radius: 10px; padding: 7px 10px; font-size: 13px; line-height: 1.35; pointer-events: none; }
+  #tipBox b { display: block; color: #ffb36b; }
+  #tgtArrow { position: fixed; z-index: 3; width: 0; height: 0; border-top: 16px solid transparent; border-bottom: 16px solid transparent; border-left: 30px solid #ffd84a; filter: drop-shadow(0 0 3px #000); pointer-events: none; }
+
+  /* OSD (on-screen display): always shown, styled like FPV goggles */
+  #osd { position: fixed; left: 12px; top: 92px; z-index: 3; font: 800 14px/1.5 ui-monospace, Consolas, monospace; color: #eafff0; text-shadow: 0 0 3px #000, 0 1px 2px #000; pointer-events: none; }
+  #osd span { display: block; width: max-content; } #osd .low { color: #ffb020; } #osd .arm { color: #ff5a3d; } #osd .dis { color: #9fe8ff; }
+  #fpv { position: fixed; inset: 0; z-index: 1; pointer-events: none; display: none; }
+  #fpv::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 58%, rgba(0,0,0,.5) 100%); }
+  #fpv::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(0,0,0,.06) 0 1px, transparent 1px 3px); }
+  #cross { position: fixed; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; z-index: 2; pointer-events: none; opacity: .6; display: none;
+    background: linear-gradient(#eafff0,#eafff0) center/2px 100% no-repeat, linear-gradient(#eafff0,#eafff0) center/100% 2px no-repeat; }
+  #horizon { position: fixed; left: 50%; top: 50%; width: 46vw; height: 0; border-top: 2px dashed rgba(234,255,240,.75); z-index: 2; pointer-events: none; display: none; }
+  #horizon::before, #horizon::after { content: ''; position: absolute; top: -8px; width: 2px; height: 14px; background: rgba(234,255,240,.75); }
+  #horizon::before { left: 0; } #horizon::after { right: 0; }
+  body.fpvView #fpv, body.fpvView #cross, body.fpvView #horizon { display: block; }
+
+  /* the stick-position display (Mode 2): students see what each stick is doing */
+  #sticks { position: fixed; left: 50%; bottom: 8px; transform: translateX(-50%); z-index: 4; display: flex; gap: 8px; align-items: flex-end; pointer-events: none;
+    background: rgba(14,20,30,.72); border: 1px solid #3a4b63; border-radius: 12px; padding: 5px 8px 3px; }
+  #sticks .gim { text-align: center; } #sticks svg { width: 74px; height: 74px; display: block; margin: 0 auto; }
+  #sticks .gl { font: 800 10px system-ui, sans-serif; color: #cfe; display: block; white-space: nowrap; }
+  #thrWrap svg { width: 12px; height: 74px; } #stModeTxt { position: absolute; top: -15px; left: 0; right: 0; text-align: center; font: 900 10px system-ui; color: #9fe8ff; letter-spacing: 1px; }
+  body.sticksOn #sticks { display: none; }
+  /* on-screen two sticks (phones / tablets, or SCREEN STICKS on a laptop) */
+  .pad { position: fixed; bottom: 10px; width: 150px; height: 150px; border-radius: 18px; background: rgba(30,34,40,.5); border: 2px solid rgba(255,255,255,.28); z-index: 6; touch-action: none; display: none; }
+  .pad .lbl { position: absolute; left: 0; right: 0; text-align: center; font-size: 10px; font-weight: 900; color: #cfe; pointer-events: none; }
+  .pad .knob { position: absolute; width: 54px; height: 54px; margin: -27px 0 0 -27px; left: 50%; top: 50%; border-radius: 50%; background: radial-gradient(#9aa4b2, #3a414b); border: 2px solid #ddd; pointer-events: none; }
+  .pad .cx { position: absolute; left: 50%; top: 12px; bottom: 12px; width: 1px; background: rgba(255,255,255,.25); } .pad .cy { position: absolute; top: 50%; left: 12px; right: 12px; height: 1px; background: rgba(255,255,255,.25); }
+  #stL { left: 14px; } #stR { right: 14px; }
+  body.sticksOn .pad { display: block; }
+  body.sticksOn #pdSlider, body.sticksOn #pdTurnBtn, body.sticksOn #pdZero { display: none !important; }
+  /* ARM button */
+  #armBtn { position: fixed; left: 12px; bottom: 12px; z-index: 7; width: 84px; height: 56px; border-radius: 14px; font-size: 16px; font-weight: 900; background: #15803d; border: 2px solid #86efac; }
+  #armBtn.armed { background: #b91c1c; border-color: #fca5a5; }
+  body.sticksOn #armBtn { bottom: 172px; left: 14px; }
+  body.pdL #armBtn { left: 84px; }
+  /* phones: once it's flying, hide what isn't needed (they come back when it lands) */
+  body.touch.drFlying #armBtn, body.touch.drFlying #pdTurnBtn, body.touch.drFlying #pdZero { display: none !important; }
+  body.touch.drZeroed #pdTurnBtn, body.touch.drZeroed #pdZero, body.touch.pdZeroed #pdTurnBtn, body.touch.pdZeroed #pdZero { display: none !important; }
+  /* key guide (laptops) */
+  #keyGuide { position: fixed; right: 10px; bottom: 10px; z-index: 4; background: rgba(14,20,30,.78); border: 1px solid #3a4b63; border-radius: 10px; padding: 5px 9px; font-size: 12px; line-height: 1.5; color: #dbe6f3; }
+  #keyGuide b { color: #ffd84a; } #keyGuide kbd { font-size: 11px; margin: 0 1px; }
+  body.touch #keyGuide, body.sticksOn #keyGuide { display: none; }
+  @media (max-height: 520px) {
+    .pad { width: 124px; height: 124px; bottom: 6px; } body.sticksOn #armBtn { bottom: 140px; }
+    #goal { top: 40px; padding: 4px 8px; width: min(440px, calc(100% - 300px)); min-width: 240px; } #goalText { font-size: 13px; } #goalHint { font-size: 11px; }
+    #osd { top: 40px; font-size: 11px; line-height: 1.35; } #tipBox { top: 76px; font-size: 12px; }
+    #sticks svg { width: 56px; height: 56px; } #thrWrap svg { height: 56px; } #sticks { padding: 3px 6px 2px; } #armBtn { width: 72px; height: 48px; font-size: 14px; }
+  }
+
+  /* settings panel */
+  #setPanel { position: fixed; top: 44px; left: 8px; z-index: 25; width: min(480px, calc(100vw - 16px)); max-height: calc(100vh - 52px); max-height: calc(100dvh - 52px);
+    overflow-y: auto; background: rgba(24,27,32,.98); border: 2px solid #3a4b63; border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; gap: 7px; font-size: 13px; }
+  #setPanel .row { display: flex; flex-wrap: wrap; gap: 6px; }
+  #setPanel button { font-size: 13px; padding: 7px 10px; background: #3a3f46; }
+  #setPanel button.on { background: #0e7490; }
+  #setPanel .help { font-size: 12px; line-height: 1.5; color: #cfd8e3; border-top: 1px solid #3a4b63; padding-top: 6px; }
+  #setPanel .help b { color: #fff; } #setPanel a { color: #9cc9ff; }
+  #setPanel h4 { margin: 4px 0 0; font-size: 13px; color: #ffd84a; }
+  #padTest { font-size: 11px; line-height: 1.45; color: #cfd8e3; background: #1d2530; border-radius: 8px; padding: 6px 8px; }
+
+  /* cards */
+  .over { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 30; padding: 10px; background: rgba(0,0,0,.45); }
+  .card { background: #2b2e33; border-radius: 12px; padding: 14px 18px; width: min(600px, 100%); max-height: calc(100vh - 20px); max-height: calc(100dvh - 20px); overflow-y: auto; box-shadow: 0 4px 24px rgba(0,0,0,.6); }
+  .card h2 { margin: 2px 0 8px; font-size: 22px; color: #3df0ff; }
+  .card p { line-height: 1.4; margin: 6px 0; }
+  .card .btns { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 10px; }
+  .card .btns button { font-size: 16px; padding: 9px 18px; background: #1a9a3a; }
+  .card .btns button.alt { background: #3a3f46; }
+  .pick { display: flex; gap: 8px; margin: 8px 0; } .pick button { flex: 1; font-size: 14px; padding: 8px; background: #3a3f46; } .pick button.on { background: #0e7490; }
+  .pick button small { display: block; font-weight: 500; font-size: 11px; opacity: .9; }
+  body:not(.touch) .touchOnly { display: none !important; }
+  #menu .item { display: block; width: 100%; text-align: left; margin: 5px 0; font-size: 15px; padding: 8px 12px; background: #353a42; }
+  #menu .item span { display: block; font-weight: 400; font-size: 12px; color: #ccc; }
+  #menu .item em { float: right; font-style: normal; font-size: 12px; color: #ffd84a; }
+  #menu .item.done b::after { content: '  ✔'; color: #4dff66; }
+  #menu .item:hover, #menu .item:focus { background: #3e5878; }
+  .mlist { list-style: none; margin: 8px 0; padding: 0; text-align: left; max-height: 40vh; overflow-y: auto; font-size: 13px; }
+  .mlist li { padding: 5px 0; border-top: 1px solid #444; } .mlist li:first-child { border-top: 0; }
+  .mlist .mt { color: #9fb8d8; margin-right: 6px; } .mlist .mw { display: block; color: #cfd8e3; font-size: 12px; }
+  .mlist li.none { color: #9fe0a8; }
+  #done .card { border: 3px solid #4dff66; }
+  #doneVerdict { font-size: 22px; font-weight: 900; } #doneVerdict.pass { color: #4dff66; } #doneVerdict.fail { color: #ff4a3d; }
+
+  /* VOCAB labels (placed by drone.js so they never overlap) */
+  #vocab { position: fixed; inset: 0; pointer-events: none; z-index: 5; }
+  #vocab svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #vocab .lab { position: absolute; transform: translate(-50%, -50%); background: rgba(255,216,74,.96); color: #111; font-size: 12px; font-weight: 800; padding: 2px 7px; border-radius: 7px; white-space: nowrap; box-shadow: 0 2px 6px rgba(0,0,0,.5); }
+  #vocab .lab small { font-weight: 600; } #vocab .lab.gym { background: rgba(167,139,250,.96); } #vocab .lab.osd { background: rgba(140,255,160,.96); }
+  body.vocabOn #goal, body.vocabOn #tipBox, body.vocabOn #tgtArrow { visibility: hidden; }
+  @media (max-height: 520px) { #vocab .lab { font-size: 10px; padding: 1px 5px; } .card { padding: 10px 14px; } }
+  /* portrait phones */
+  #rotate { display: none; }
+  @media (orientation: portrait) and (max-width: 700px) and (pointer: coarse) {
+    #rotate { display: flex; position: fixed; inset: 0; z-index: 60; align-items: center; justify-content: center; padding: 24px; background: #111827; text-align: center; }
+    #rotate h2 { color: #3df0ff; }
+  }
+  body #rrNewBuild { top: 46px; bottom: auto; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "../../assets/three/three.module.min.js" } }
+</script>
+</head>
+<body>
+<div id="view"></div>
+<div id="fpv"></div>
+<div id="cross"></div>
+<div id="horizon"></div>
+<div id="vocab" hidden><svg id="vocabSvg"></svg></div>
+<div id="tgtArrow" hidden></div>
+
+<div id="top" class="top">
+  <span class="title">DRONE READY <small>DRAFT</small></span>
+  <button id="lessonBtn" title="Pick a lesson">LESSON</button>
+  <button id="viewBtn" title="Camera: FPV (on the drone), line of sight (standing in the gym) or chase (C)">VIEW: LINE OF SIGHT<kbd>C</kbd></button>
+  <button id="fmBtn" title="Flight mode: ALT HOLD, ANGLE (self-levelling) or ACRO (experts) (F)">FLIGHT: ANGLE<kbd>F</kbd></button>
+  <button id="ctlBtn" title="Phone controls: tilt the phone, or two on-screen sticks">CTRL: PHONE</button>
+  <button id="vocabBtn" title="Show or hide the names of the drone's parts and the gym (G)">VOCAB<kbd>G</kbd></button>
+  <button id="resetBtn" title="Put the drone back on the start pad (R)">&#8634;<span class="lbl2"> RESET</span><kbd>R</kbd></button>
+  <button id="setBtn" title="Settings, keys and help (Esc)">&#9881;<span class="lbl2"> SETTINGS</span></button>
+</div>
+<div id="score"><span id="timer" hidden>3:00</span><span id="ptsChip">Points: 0</span><button id="mistBtn">MISTAKES (0)</button></div>
+<div id="testBadge" hidden>TEST</div>
+
+<div id="goal"><div id="goalStep">LESSON</div><div id="goalText">Pick a lesson</div><div id="goalHint"></div></div>
+<div id="osd"><span id="osdArm" class="dis">DISARMED</span><span id="osdMode">ANGLE</span><span id="osdBat">BAT 16.8V</span><span id="osdAlt">ALT 0.0 m</span><span id="osdSpd">SPD 0 km/h</span><span id="osdTime">0:00</span></div>
+<div id="msg" hidden></div>
+<div id="minus" hidden>&minus;1</div>
+<div id="tipBox" hidden></div>
+
+<div id="sticks">
+  <div id="stModeTxt">MODE 2</div>
+  <div class="gim" id="stickL"><svg viewBox="-35 -35 70 70"><rect x="-33" y="-33" width="66" height="66" rx="9" fill="#1f2630" stroke="#5b6b80"/><line x1="0" y1="-30" x2="0" y2="30" stroke="#3a4450"/><line x1="-30" y1="0" x2="30" y2="0" stroke="#3a4450"/><text x="-31" y="-24" font-size="7" fill="#9fe8ff" font-weight="900">▲UP</text><circle id="dotL" r="7" fill="#ffd84a" stroke="#111" stroke-width="2"/></svg><span class="gl" id="lblL">THROTTLE ↕  YAW ↔</span></div>
+  <div class="gim" id="thrWrap"><svg viewBox="0 -32 10 64"><rect x="0" y="-30" width="10" height="60" fill="#1f2630" stroke="#5b6b80"/><rect id="thrBar" x="1" y="30" width="8" height="0" fill="#5ee36b"/></svg><span class="gl">PWR</span></div>
+  <div class="gim" id="stickR"><svg viewBox="-35 -35 70 70"><rect x="-33" y="-33" width="66" height="66" rx="9" fill="#1f2630" stroke="#5b6b80"/><line x1="0" y1="-30" x2="0" y2="30" stroke="#3a4450"/><line x1="-30" y1="0" x2="30" y2="0" stroke="#3a4450"/><text x="-31" y="-24" font-size="7" fill="#9fe8ff" font-weight="900">▲FWD</text><circle id="dotR" r="7" fill="#ffd84a" stroke="#111" stroke-width="2"/></svg><span class="gl" id="lblR">PITCH ↕  ROLL ↔</span></div>
+</div>
+<div class="pad" id="stL" title="Left stick: up / down = throttle, left / right = yaw (turn)"><span class="cx"></span><span class="cy"></span><span class="lbl" style="top:3px">THROTTLE ▲▼</span><span class="lbl" style="bottom:3px">◀ YAW ▶</span><div class="knob"></div></div>
+<div class="pad" id="stR" title="Right stick: up / down = pitch (forward / back), left / right = roll (sideways)"><span class="cx"></span><span class="cy"></span><span class="lbl" style="top:3px">FORWARD ▲ / BACK ▼</span><span class="lbl" style="bottom:3px">◀ ROLL ▶</span><div class="knob"></div></div>
+<button id="armBtn" title="ARM switches the motors on (props spin). DISARM switches them off. (Space)">ARM</button>
+<div id="keyGuide" class="keys"><b>KEYS (Mode 2)</b><br><kbd>W</kbd><kbd>S</kbd> throttle up / down · <kbd>A</kbd><kbd>D</kbd> yaw (turn)<br><kbd>↑</kbd><kbd>↓</kbd> forward / back · <kbd>←</kbd><kbd>→</kbd> sideways (roll)<br><kbd>Space</kbd> ARM · <kbd>C</kbd> view · <kbd>F</kbd> flight mode · <kbd>G</kbd> vocab<br><kbd>R</kbd> reset · <kbd>P</kbd> pause · <kbd>Shift</kbd> = more · <kbd>Esc</kbd> settings</div>
+
+<div id="setPanel" hidden>
+  <div class="row">
+    <button id="modeBtn" title="PRACTICE: a -1 and a tip show for each mistake. TEST: nothing shows until the finish card.">MODE: PRACTICE</button>
+    <button id="soundBtn">SOUND: ON</button>
+    <button id="pauseBtn">PAUSE<kbd>P</kbd></button>
+    <button id="vibBtn">VIBRATION</button>
+  </div>
+  <h4>Controls</h4>
+  <div class="pick"><button data-ctl="phone" class="touchOnly">PHONE<small>tilt + throttle slider</small></button><button data-ctl="sticks">TWO STICKS<small>on the screen, Mode 2</small></button></div>
+  <div class="row"><button id="ctlBtn2">CTRL</button></div>
+  <h4>Flight mode</h4>
+  <div class="pick"><button data-fm="althold">ALT HOLD<small>holds its height</small></button><button data-fm="angle">ANGLE<small>self-levelling (default)</small></button><button data-fm="acro">ACRO<small>experts: no levelling</small></button></div>
+  <h4>Speed (how far it leans)</h4>
+  <div class="pick"><button data-sp="beginner">BEGINNER<small>20°, brakes for you</small></button><button data-sp="normal">NORMAL<small>30°</small></button><button data-sp="sport">SPORT<small>45°</small></button></div>
+  <h4>Throttle stick</h4>
+  <div class="pick"><button data-thr="spring">SPRING<small>middle = hover (easy)</small></button><button data-thr="real">REAL<small>bottom = idle, it stays put</small></button></div>
+  <h4>Stick mode</h4>
+  <div class="pick"><button data-sm="2">MODE 2<small>left: throttle + yaw (North America)</small></button><button data-sm="1">MODE 1<small>left: pitch + yaw</small></button></div>
+  <h4>FPV camera tilt</h4>
+  <div class="row"><button data-ut="0">0°</button><button data-ut="15">15°</button><button data-ut="30">30°</button></div>
+  <div class="help" style="border-top:0;padding-top:0">Racing drones tilt the camera UP, because they lean forward to fly. More tilt = you must lean more to go straight.</div>
+  <h4 class="touchOnly">Phone: turning the phone does</h4>
+  <div class="pick touchOnly"><button data-pt="yaw">YAW<small>turn the nose (like a wheel)</small></button><button data-pt="roll">ROLL<small>slide sideways</small></button></div>
+  <div class="row touchOnly"><button id="zeroAgain" title="The way you hold the phone right now becomes level">ZERO PHONE AGAIN (0)</button></div>
+  <div id="pdBox" class="touchOnly"></div>
+  <h4>Game controller (Xbox, PlayStation, USB or Bluetooth)</h4>
+  <div class="row"><button data-pad="auto">CONTROLLER: AUTO</button><button data-pad="off">CONTROLLER: OFF</button></div>
+  <div id="padTest">No controller found. Plug one in (or turn on Bluetooth) and press any button.</div>
+  <div class="help" style="border-top:0;padding-top:0">Left stick = throttle (up / down) + yaw (left / right) · right stick = pitch (forward / back) + roll (sideways) · A = ARM / DISARM · B = reset · X = flight mode · Y = view · Back = vocab · Start = pause</div>
+  <div class="help keys"><b>Keys:</b> W / S throttle · A / D yaw · arrow keys pitch and roll · Shift = more · Space (or E) = ARM / DISARM · C view · F flight mode · G vocab · R reset · P pause · M mistakes · Esc settings</div>
+  <div class="help"><b>The four controls.</b> <b>Throttle</b> = up and down (how hard the props push). <b>Yaw</b> = turn the nose left or right on the spot. <b>Pitch</b> = lean forward or back to fly forward or back. <b>Roll</b> = lean left or right to slide sideways. <b>Mode 2</b> (used in Canada and the USA) puts throttle and yaw on the left stick.</div>
+  <div class="help"><b>Which way is the front?</b> ORANGE props and WHITE lights = front. BLACK props and RED lights = back. When the drone flies toward you, its left and right are swapped from yours.</div>
+  <div class="help">This is a simplified simulator for learning the controls; the drone is a made-up design. Learn more: <a href="https://en.wikipedia.org/wiki/Quadcopter" target="_blank" rel="noopener">Quadcopter (Wikipedia)</a> · <a href="https://en.wikipedia.org/wiki/First-person_view_(radio_control)" target="_blank" rel="noopener">First-person view (Wikipedia)</a></div>
+  <div class="row"><a href="/" style="padding:6px 12px;border-radius:8px;background:#2c3440;color:#fff;text-decoration:none;font-weight:700">&#8962; Home</a><a href="../" style="padding:6px 12px;border-radius:8px;background:#2c3440;color:#fff;text-decoration:none;font-weight:700">&larr; Operating Vehicles</a></div>
+  <div style="font-size:11px;color:#8a97a8">Build <span id="buildShow"></span></div>
+</div>
+
+<div class="over" id="menu" hidden><div class="card">
+  <h2>Drone Ready: gym lessons</h2>
+  <p style="font-size:13px;margin-top:0">Easy to hard. New? Start with Lesson 1. ORANGE props = the front of the drone. Each mistake costs 1 point and you keep going. Your best time is saved for each lesson.</p>
+  <div id="menuList"></div>
+  <div class="btns"><button id="menuClose" class="alt">CLOSE</button></div>
+</div></div>
+<div class="over" id="start" hidden><div class="card">
+  <h2 id="startTitle"></h2><p id="startText"></p>
+  <div class="pick touchOnly"><button data-ctl="phone">PHONE<small>tilt + throttle slider</small></button><button data-ctl="sticks">TWO STICKS<small>Mode 2, like a drone controller</small></button></div>
+  <p id="startGoals" style="font-size:13px;color:#cfd8e3"></p>
+  <p style="font-size:12px;color:#9fb8d8" class="keys">Keys: W / S throttle · A / D yaw · arrows forward, back, sideways · Space ARM · C view · F flight mode · G vocab · R reset. A game controller works too.</p>
+  <div class="btns"><button id="goBtn">START <kbd>Enter</kbd></button><button id="startMenu" class="alt">ALL LESSONS</button></div>
+</div></div>
+<div class="over" id="done" hidden><div class="card">
+  <h2 id="doneTitle">Lesson complete!</h2><p id="doneVerdict" hidden></p><p id="doneText"></p><ol class="mlist" id="doneList"></ol>
+  <div class="btns"><button id="doneNext">NEXT LESSON</button><button id="doneAgain" class="alt">AGAIN</button><button id="doneMenu" class="alt">ALL LESSONS</button></div>
+</div></div>
+<div class="over" id="mlist" hidden><div class="card">
+  <h2>Mistakes</h2><ol class="mlist" id="mlistOl"></ol>
+  <div class="btns"><button id="mlistRestart" class="alt">RESTART LESSON</button><button id="mlistClose">CLOSE</button></div>
+</div></div>
+<div class="over" id="pauseCard" hidden><div class="card" style="text-align:center"><h2>Paused</h2><p>Press P (or Start on a controller) to keep going.</p><div class="btns"><button id="unpause">KEEP GOING</button></div></div></div>
+<div id="rotate"><div><h2>Turn your phone sideways</h2><p>Drone controls need both thumbs: one on each side of the screen.</p><p style="font-size:13px;color:#9fb8d8">Not turning? Check that rotation lock is off.</p></div></div>
+
+<script src="/assets/tilt.js?v=2"></script>
+<script src="/assets/phonedrive.js?v=10"></script>
+<script src="/assets/haptics.js?v=1"></script>
+<script>window.RR_BUILD = 'dr-1';</script>
+<script type="module" src="drone.js?v=1"></script>
+<script src="buildcheck.js?v=1"></script>
+<script src="/assets/tester.js?v=4"></script>
+<script src="/assets/newversion.js" defer></script>
+<script src="/assets/nav.js?v=2" defer></script>
+<script src="/assets/simshare.js?v=1" defer></script>
+</body>
+</html>
