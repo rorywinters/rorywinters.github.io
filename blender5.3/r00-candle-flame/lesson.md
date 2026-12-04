@@ -151,7 +151,7 @@ Z | 0.6 m
 ### 2A · Add the armature
 
 1. Choose **Add → Armature** ![Armature icon: a little running figure](../../assets/blender5.3/svg/icon-add-armature.svg). (Shortcut: Shift+A) **Armature** appears in the Outliner. The bone itself is at the middle of the grid, hidden inside the candle, so you can't see it yet.
-2. In the **Properties** editor, click the **Armature data** tab ![Armature data tab](../../assets/blender5.3/svg/icon-tab-armature-data.svg). Click the **>** arrow beside **Viewport Display** to open it, then tick **In Front**. The bone now shows through the candle.
+2. In the **Properties** editor, click the **Armature data** tab ![Armature data tab](../../assets/blender5.3/svg/icon-tab-armature-data.svg). Click the **>** arrow beside **Viewport Display** to open it, then tick **In Front** ![In Front ticked](../../assets/blender5.3/icon-in-front-ticked.png). The bone now shows through the candle.
 
 ![The Armature data tab (running figure, highlighted on the left) with its panels closed: Motion Paths, Viewport Display, Inverse Kinematics, Selection Sets, Animation, Custom Properties](../../assets/blender5.3/shots/armature-data-tab-panels.png)
 
