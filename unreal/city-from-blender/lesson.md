@@ -182,6 +182,7 @@ The **Third Person** template comes with a character that already runs with **W 
 | Import Content window | Value |
 | --- | --- |
 | Pipeline Stack Preset | **Assets** (as it opens) |
+| Static Meshes → Combine Static Meshes | Do Not Combine Static Meshes (as it opens) |
 | Everything else | leave as it opens |
 
 Unreal's **Import Content** window has lots of settings on tabs (General, Meshes, Static Meshes, Materials, Textures, and **All** ![All tab: highlighted blue](../../assets/unreal/icon-import-tab-all.png), which is picked when it opens and shows every setting). For this city the settings it opens with are right, so you only check the top and click **Import** ![Import button: an arrow going into a tray](../../assets/unreal/icon-cd-import.png). Part 4 makes the city solid.
@@ -190,13 +191,15 @@ Unreal's **Import Content** window has lots of settings on tabs (General, Meshes
 2. Click **+ Add** ![+ Add button: a green plus sign](../../assets/unreal/icon-cd-add.png) **→ New Folder** ![New Folder icon: a folder with a plus](../../assets/unreal/icon-add-new-folder.png) and name it `CityJB`. It appears beside Characters, Input, LevelPrototyping and ThirdPerson.
 3. Double-click the **CityJB** folder to open it. It says **0 items** at the bottom.
 4. Click **Import** ![Import button: an arrow going into a tray](../../assets/unreal/icon-cd-import.png), choose `cityJB.fbx`, and click **Open**. The **Import Content** window opens.
-5. Check **Import Source** shows your `cityJB.fbx` and **Pipeline Stack Preset** says **Assets**. Click the blue **Import** ![Import button: an arrow going into a tray](../../assets/unreal/icon-cd-import.png) button ![Blue Import button](../../assets/unreal/icon-import-content-import.png) at the bottom right (not **Preview...** beside it).
+5. Check **Import Source** shows your `cityJB.fbx` and **Pipeline Stack Preset** says **Assets**. To find any one setting, type its name in the **Search** box: for example `combine` shows **Combine Static Meshes**, which should read **Do Not Combine Static Meshes**. That keeps separate Blender objects as separate meshes. J.B.'s city is one object, so it comes in as one mesh either way. Click the blue **Import** ![Import button: an arrow going into a tray](../../assets/unreal/icon-cd-import.png) button ![Blue Import button](../../assets/unreal/icon-import-content-import.png) at the bottom right (not **Preview...** beside it).
 6. Wait for the progress bar at the bottom-right to finish. The CityJB folder fills with the city mesh.
 7. Click **Save All** ![Save All icon: a stack of floppy disks](../../assets/unreal/icon-cd-save-all.png) at the top of the Content Drawer (**File → Save All** ![Save All icon: a stack of floppy disks](../../assets/unreal/icon-file-save-all.png), Shortcut: Ctrl+Shift+S).
 
 ![The Content Drawer with the new CityJB folder beside Characters, Input, LevelPrototyping and ThirdPerson](../../assets/unreal/shots/content-drawer-cityjb-folder.png)
 
 ![The CityJB folder open and empty: 0 items](../../assets/unreal/shots/content-drawer-cityjb-empty.png)
+
+![Searching combine in the Import Content window: Static Meshes, Combine Static Meshes, Do Not Combine Static Meshes](../../assets/unreal/shots/import-search-combine.png)
 
 ![The Import Content window: Import Source cityJB.fbx, Pipeline Stack Preset Assets, and the blue Import button at the bottom right](../../assets/unreal/shots/import-content-window.png)
 
