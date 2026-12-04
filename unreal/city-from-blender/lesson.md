@@ -123,7 +123,7 @@ Everything else stays at its default.
 
 1. In **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg), click **Select → All** (Shortcut: A). Everything gets an orange outline.
 2. Click **Object → Apply → All Transforms** (Shortcut: Ctrl+A).
-   **What changed:** in the **Item** tab, **Rotation** reads 0° and **Scale** reads 1.000. J.B.'s city already reads that, so nothing moves here, but on your own models this is the step that makes Unreal get the real size and direction.
+   **What changed:** on J.B.'s city, nothing. His city already reads **Rotation** 0° and **Scale** 1.000 in the **Item** tab. Do it anyway: it's a good habit before every export. If you had rotated or scaled a model and not applied it, this step is what makes Unreal get the real size and direction. Check the **Item** tab after: Rotation 0° and Scale 1.000 means it's ready.
 3. Click **File → Export → FBX (.fbx)**. The export window opens.
 4. On the right, set the options from the table. For **Object Types**, click so only **Mesh** is highlighted (not Camera, Lamp, Empty or Other).
 5. Name the file `city.fbx`, save it somewhere you can find it (your Documents folder is fine), and click **Export FBX**.
