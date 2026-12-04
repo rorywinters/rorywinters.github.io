@@ -1,0 +1,140 @@
+---
+title: Set Up Blender for Fast Renders
+program: Blender 5.3
+foldintro: yes
+blurb: Make Cycles render on the laptop's NVIDIA RTX graphics card instead of the slow processor. Do this once on your laptop before your first render. About 10 minutes.
+---
+Your Room 56 laptop has two graphics chips: a small Intel one for everyday work, and a powerful **NVIDIA GeForce RTX** card for games and 3D. Out of the box, Blender's **Cycles** renderer uses the laptop's processor (CPU), which is slow. These settings make it use the RTX card instead, so renders that took minutes take seconds. These steps are for Blender 5.3 on the Room 56 MSI laptops.
+
+### About this lesson
+
+- **Learning objective:** We are learning to set Blender up so Cycles renders on the graphics card.
+- **Prior knowledge:** none. Do this before your first Cycles render.
+- **File you need:** none. You start a new General file.
+- **Time:** about 10 minutes
+
+### Success criteria
+
+- I can tell Windows to run Blender on the NVIDIA card.
+- I can switch Cycles to the RTX card with OptiX in Preferences.
+- I can set a file to render with GPU Compute and the OptiX denoiser.
+
+### Key vocabulary
+
+| Word | Meaning |
+| --- | --- |
+| **CPU** | The laptop's main processor. It can render, but slowly. |
+| **GPU** | The graphics card. It renders much faster. |
+| **Cycles** | Blender's realistic renderer. It traces light rays, so it is slow without a GPU. |
+| **OptiX** | NVIDIA's way of letting Blender use an RTX card. It uses the card's ray tracing hardware, so it is the fastest choice. |
+| **Denoise** | Cleans the grainy speckles out of a render, so you need fewer samples. |
+| **Startup file** | The file Blender opens every time you choose General. Settings saved in it are there in every new file. |
+
+### Where things are
+
+| Thing | Where on the screen |
+| --- | --- |
+| **Preferences** ![Preferences icon](../../assets/blender5.3/icon-preferences.png) | Top bar: **Edit → Preferences** |
+| **Properties** editor | Bottom-right of the window. Its tabs run down its left edge. |
+| **Render** tab ![Render tab: the back of a camera](../../assets/blender5.3/icon-tab-render.png) | Properties editor, near the top of the tabs |
+| **Windows Settings** | Windows **Start** button → **Settings** (the gear) |
+
+### The settings
+
+| Where | Setting | Value |
+| --- | --- | --- |
+| Windows → Graphics | blender.exe | **High performance** (NVIDIA) |
+| Preferences → System | Cycles Render Devices | **OptiX**, RTX card ticked, everything else unticked |
+| Render tab | Render Engine | **Cycles** |
+| Render tab | Device | **GPU Compute** |
+| Render tab → Sampling → Render | Denoise · Denoiser | ticked · **OptiX** |
+
+**Quick notes:** Parts 1 and 2 are done once per laptop. Part 3 is saved in the file, so Part 4 saves it into the startup file to make every new file start that way.
+
+```brief
+Part 1 · Windows: run Blender on the RTX card
+1 · Graphics | Start → Settings → System → Display → Graphics · blender.exe → High performance
+Part 2 · Blender Preferences
+2A · Open | Edit → Preferences → System
+2B · OptiX | Cycles Render Devices → OptiX · tick RTX · untick the rest
+Part 3 · This file's render settings
+3A · Engine | Render tab → Render Engine Cycles · Device GPU Compute
+3B · Denoise | Sampling → Render → Denoise ticked · Denoiser OptiX
+Part 4 · Keep it for every new file
+4 · Startup | File → Defaults → Save Startup File
+Part 5 · Test it
+5 · Render | Render → Render Image · Task Manager → GPU busy
+```
+
+## Part 1 · Tell Windows to run Blender on the RTX card
+
+Close Blender first if it is open.
+
+1. Click the Windows **Start** button and choose **Settings** (the gear). The Settings window opens.
+2. Click **System**, then **Display**, then scroll down and click **Graphics**. A list of apps appears.
+3. Find **Blender** in the list and click it. (If it isn't there, click **Browse**, go to the Blender 5.3 folder in **Program Files**, and pick **blender.exe**.) Blender's options open under it.
+4. Set it to **High performance**. The NVIDIA card's name shows beside it.
+
+- [ ] Blender is in the Graphics list
+- [ ] It says High performance, with the NVIDIA card's name
+
+## Part 2 · Switch Cycles to the RTX card
+
+### 2A · Open Preferences
+
+1. Double-click the **Blender 5.3** shortcut ![Blender 5.3 desktop shortcut](../../assets/blender5.3/icon-desktop-shortcut.png). On the splash screen, under **New File**, click **General**.
+2. Choose **Edit → Preferences** ![Preferences icon](../../assets/blender5.3/icon-preferences.png). The Preferences window opens.
+3. Click **System** in the list on the left. The system settings show on the right.
+
+### 2B · Pick OptiX
+
+1. Near the top, under **Cycles Render Devices**, click **OptiX**. A list of devices appears under it.
+2. Tick the **NVIDIA GeForce RTX** card.
+3. If anything else is ticked (the CPU, or Intel graphics), untick it. Only the RTX card is ticked now.
+4. Blender saves Preferences by itself. To be sure, click the **☰** menu at the bottom left of the Preferences window: if **Auto-Save Preferences** has a tick, you're done; if not, choose **Save Preferences**.
+5. Close the Preferences window.
+
+- [ ] OptiX is highlighted under Cycles Render Devices
+- [ ] Only the NVIDIA GeForce RTX card is ticked
+
+## Part 3 · Set this file to render on the GPU
+
+### 3A · Render engine and device
+
+1. In the **Properties** editor, click the **Render** tab ![Render tab: the back of a camera](../../assets/blender5.3/icon-tab-render.png). The render settings show.
+2. Set **Render Engine** to **Cycles**. New settings appear under it, including **Device**.
+3. Set **Device** to **GPU Compute**.
+
+### 3B · Denoise
+
+1. Click the **>** arrow beside **Sampling** to open it, then open **Render** inside it.
+2. Make sure **Denoise** is ticked. Its settings open under it.
+3. Set **Denoiser** to **OptiX**.
+
+- [ ] Render Engine says Cycles and Device says GPU Compute
+- [ ] Denoise is ticked and the Denoiser is OptiX
+
+## Part 4 · Keep it for every new file
+
+1. Choose **File → Defaults → Save Startup File**. Click to confirm. A note at the bottom of the window says the startup file is saved.
+2. Check it: choose **File → New → General**, then click **Don't Save**. Open the **Render** tab ![Render tab](../../assets/blender5.3/icon-tab-render.png). It already says Cycles and GPU Compute.
+
+- [ ] A new General file already says Cycles and GPU Compute
+
+## Part 5 · Test it
+
+1. Choose **Render → Render Image** (Shortcut: F12). A render window opens and the picture fills in.
+2. While it renders, right-click the Windows taskbar and choose **Task Manager**. Click **Performance**. The **NVIDIA GeForce RTX** GPU graph jumps up while the render runs.
+3. Close Task Manager and the render window.
+
+- [ ] The default cube rendered in a few seconds
+- [ ] Task Manager showed the NVIDIA GPU working
+
+## Troubleshooting
+
+| Problem | Fix |
+| --- | --- |
+| No OptiX button, or no RTX card in the list | The NVIDIA driver may be missing or out of date. Tell your teacher. Use **CUDA** for now if it lists the card. |
+| Device has no GPU Compute choice | Part 2 isn't done on this laptop. Go back to Part 2. |
+| Render looks blotchy | Fine for tests. For a final render, raise **Sampling → Render → Max Samples**. |
+| Each new file is back to EEVEE | Part 4 wasn't saved. Do Part 4 again. |
