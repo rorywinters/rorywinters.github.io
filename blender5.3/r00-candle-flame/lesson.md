@@ -78,7 +78,7 @@ Part 1 · Candle and flame
 1B · Candle | Add → Mesh → Cylinder | Dim 0.6 · 0.6 · 2 · Loc Z 1 · Object → Shade Auto Smooth
 1C · Flame | Add → Mesh → UV Sphere | Dim 0.3 · 0.3 · 0.6 · Loc Z 2.35 · Object → Shade Smooth
 Part 2 · The bone chain
-2A · Armature | Add → Armature · Loc Z 2.05 · In Front
+2A · Armature | Add → Armature · In Front · Loc Z 2.05
 2B · First bone | Edit Mode · Tail Z 0.2
 2C · Chain | Armature → Extrude · Z · 0.2 · twice
 Part 3 · Bind the flame
@@ -150,8 +150,9 @@ Z | 0.6 m
 
 ### 2A · Add the armature
 
-1. Choose **Add → Armature** ![Armature icon: a little running figure](../../assets/blender5.3/svg/icon-add-armature.svg). (Shortcut: Shift+A) One bone appears at the middle of the grid, hidden inside the candle.
-2. Set its **Location**. The bone jumps up to the bottom of the flame.
+1. Choose **Add → Armature** ![Armature icon: a little running figure](../../assets/blender5.3/svg/icon-add-armature.svg). (Shortcut: Shift+A) **Armature** appears in the Outliner. The bone itself is at the middle of the grid, hidden inside the candle, so you can't see it yet.
+2. In the **Properties** editor, click the **Armature data** tab ![Armature data tab](../../assets/blender5.3/svg/icon-tab-armature-data.svg). Open **Viewport Display** and tick **In Front**. The bone now shows through the candle.
+3. Set its **Location**. You can watch the bone jump up to the bottom of the flame.
 
 ```panel
 Location:
@@ -159,8 +160,6 @@ X | 0 m
 Y | 0 m
 Z | 2.05 m
 ```
-
-3. In the **Properties** editor, click the **Armature data** tab ![Armature data tab](../../assets/blender5.3/svg/icon-tab-armature-data.svg). Open **Viewport Display** and tick **In Front**. The bone now shows through the flame.
 
 The bone is 1 m tall, much taller than the flame. You fix that next.
 
