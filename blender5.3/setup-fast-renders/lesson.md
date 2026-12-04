@@ -37,7 +37,7 @@ Your Room 56 laptop has two graphics chips: a small Intel one for everyday work,
 | **Preferences** ![Preferences icon](../../assets/blender5.3/icon-preferences.png) | Top bar: **Edit → Preferences** |
 | **Properties** editor | Bottom-right of the window. Its tabs run down its left edge. |
 | **Render** tab ![Render tab: the back of a camera](../../assets/blender5.3/icon-tab-render.png) | Properties editor, near the top of the tabs |
-| **Windows Settings** | Windows **Start** button ![Windows Start button](../../assets/windows/icon-start.png) → **Settings** (the gear) |
+| **Windows Settings** | Windows **Start** button ![Windows Start button](../../assets/windows/icon-start.png) → **Settings** ![Windows Settings gear](../../assets/windows/icon-settings.png) |
 
 ### The settings
 
@@ -70,7 +70,7 @@ Part 5 · Test it
 
 Close Blender first if it is open.
 
-1. Click the Windows **Start** button ![Windows Start button: four blue squares](../../assets/windows/icon-start.png) and choose **Settings** (the gear). The Settings window opens.
+1. Click the Windows **Start** button ![Windows Start button: four blue squares](../../assets/windows/icon-start.png) and choose **Settings** ![Windows Settings: a grey gear](../../assets/windows/icon-settings.png). The Settings window opens.
 2. Click **System**, then **Display**, then scroll down and click **Graphics**. A list of apps appears.
 3. Find **Blender** in the list and click it. (If it isn't there, click **Browse**, go to the Blender 5.3 folder in **Program Files**, and pick **blender.exe**.) Blender's options open under it.
 4. Set it to **High performance**. The NVIDIA card's name shows beside it.
