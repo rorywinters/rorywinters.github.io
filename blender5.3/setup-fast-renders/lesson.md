@@ -83,7 +83,9 @@ Close Blender first if it is open.
    **Pick Blender 5.3.** The laptops also have Blender 5.1 and 5.2, and each version has its own blender.exe. If you still use 5.2 for other lessons, add its blender.exe the same way.
 
    ![Inside the Blender 5.3 folder: pick blender (Application, about 124 MB), not blender-launcher](../../assets/windows/shots/add-app-blender-exe.png)
-5. Click **Blender** in the list to open its settings. Set **GPU preference** to **High performance**. The NVIDIA card's name shows under it.
+   ![Blender added to the Graphics list, with its path to Blender 5.3 blender.exe](../../assets/windows/shots/graphics-blender-added.png)
+
+5. Click **Blender** in the list (or the **⌄** arrow at its right end) to open its settings. Set **GPU preference** to **High performance**. The NVIDIA card's name shows under it.
 6. Windows says you'll need to restart the app to see your changes. Blender is already closed, so this is done.
 
 - [ ] Blender is in the Graphics list
