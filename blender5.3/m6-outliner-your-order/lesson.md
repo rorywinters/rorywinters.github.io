@@ -1,9 +1,14 @@
 ---
 title: Now Easier: Put the Outliner in Your Own Order
 program: Blender 5.3
+foldintro: yes
 blurb: In 5.2 the Outliner was always A to Z, so people renamed objects 01_, 02_ to order them. In 5.3 you just drag. Five minutes.
 ---
 A quick before-and-after. You read how it was done in Blender 5.2, then do it the new 5.3 way. These steps are for Blender 5.3.
+
+**Now Easier mini lessons:** 0 Put the Outliner in Your Own Order (this lesson) · [1 Type an Exact Size in Edit Mode](../m5-exact-sizes-edit-mode/) · [2 Loop Tools Are Built In](../m2-loop-tools-built-in/) · [3 Bloom in One Click](../m1-bloom-one-click/) · [4 Fix a Drawn Line Without Changing Modes](../m4-grease-pencil-select-in-draw/) · [5 Delete a Clip Without Leaving a Gap](../m3-ripple-delete/)
+
+### About this lesson
 
 - **Learning objective:** We are learning a faster way to keep the Outliner in a useful order in Blender 5.3.
 - **Prior knowledge:** [Interface Lesson 0 · Make an H Two Different Ways](../s01-sidebar-search-outliner/) (the Outliner, renaming).
@@ -21,7 +26,7 @@ A quick before-and-after. You read how it was done in Blender 5.2, then do it th
 | --- | --- |
 | **Workflow** | The steps you follow to get something done. Fewer steps means a faster workflow. |
 
-**Now Easier mini lessons:** 0 Put the Outliner in Your Own Order (this lesson) · [1 Type an Exact Size in Edit Mode](../m5-exact-sizes-edit-mode/) · [2 Loop Tools Are Built In](../m2-loop-tools-built-in/) · [3 Bloom in One Click](../m1-bloom-one-click/) · [4 Fix a Drawn Line Without Changing Modes](../m4-grease-pencil-select-in-draw/) · [5 Delete a Clip Without Leaving a Gap](../m3-ripple-delete/)
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

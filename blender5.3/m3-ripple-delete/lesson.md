@@ -1,9 +1,14 @@
 ---
 title: Now Easier: Delete a Clip Without Leaving a Gap
 program: Blender 5.3
+foldintro: yes
 blurb: In 5.2, deleting a clip from the middle left a gap you closed by hand. In 5.3, Ripple Delete closes it for you. Five minutes.
 ---
 A quick before-and-after. You read how it was done in Blender 5.2, then do it the new 5.3 way. These steps are for Blender 5.3.
+
+**Now Easier mini lessons:** [0 Put the Outliner in Your Own Order](../m6-outliner-your-order/) · [1 Type an Exact Size in Edit Mode](../m5-exact-sizes-edit-mode/) · [2 Loop Tools Are Built In](../m2-loop-tools-built-in/) · [3 Bloom in One Click](../m1-bloom-one-click/) · [4 Fix a Drawn Line Without Changing Modes](../m4-grease-pencil-select-in-draw/) · 5 Delete a Clip Without Leaving a Gap (this lesson)
+
+### About this lesson
 
 - **Learning objective:** We are learning a faster way to cut a clip out of a timeline in Blender 5.3.
 - **Prior knowledge:** none needed. The full lesson is [Ripple Editing in the Video Sequencer](../s07-ripple-editing/).
@@ -21,7 +26,7 @@ A quick before-and-after. You read how it was done in Blender 5.2, then do it th
 | --- | --- |
 | **Workflow** | The steps you follow to get something done. Fewer steps means a faster workflow. |
 
-**Now Easier mini lessons:** [0 Put the Outliner in Your Own Order](../m6-outliner-your-order/) · [1 Type an Exact Size in Edit Mode](../m5-exact-sizes-edit-mode/) · [2 Loop Tools Are Built In](../m2-loop-tools-built-in/) · [3 Bloom in One Click](../m1-bloom-one-click/) · [4 Fix a Drawn Line Without Changing Modes](../m4-grease-pencil-select-in-draw/) · 5 Delete a Clip Without Leaving a Gap (this lesson)
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

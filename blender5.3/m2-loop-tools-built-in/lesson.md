@@ -1,9 +1,14 @@
 ---
 title: Now Easier: Loop Tools Are Built In
 program: Blender 5.3
+foldintro: yes
 blurb: In 5.2, To Circle and its friends came from an add-on you had to download and switch on. In 5.3 they're part of Blender. Five minutes.
 ---
 A quick before-and-after. You read how it was done in Blender 5.2, then do it the new 5.3 way. These steps are for Blender 5.3.
+
+**Now Easier mini lessons:** [0 Put the Outliner in Your Own Order](../m6-outliner-your-order/) · [1 Type an Exact Size in Edit Mode](../m5-exact-sizes-edit-mode/) · 2 Loop Tools Are Built In (this lesson) · [3 Bloom in One Click](../m1-bloom-one-click/) · [4 Fix a Drawn Line Without Changing Modes](../m4-grease-pencil-select-in-draw/) · [5 Delete a Clip Without Leaving a Gap](../m3-ripple-delete/)
+
+### About this lesson
 
 - **Learning objective:** We are learning a faster way to round off an edge loop in Blender 5.3.
 - **Prior knowledge:** none needed. The full lesson is [Round Windows with Built-in Loop Tools](../s04-round-window-looptools/).
@@ -21,7 +26,7 @@ A quick before-and-after. You read how it was done in Blender 5.2, then do it th
 | --- | --- |
 | **Workflow** | The steps you follow to get something done. Fewer steps means a faster workflow. |
 
-**Now Easier mini lessons:** [0 Put the Outliner in Your Own Order](../m6-outliner-your-order/) · [1 Type an Exact Size in Edit Mode](../m5-exact-sizes-edit-mode/) · 2 Loop Tools Are Built In (this lesson) · [3 Bloom in One Click](../m1-bloom-one-click/) · [4 Fix a Drawn Line Without Changing Modes](../m4-grease-pencil-select-in-draw/) · [5 Delete a Clip Without Leaving a Gap](../m3-ripple-delete/)
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

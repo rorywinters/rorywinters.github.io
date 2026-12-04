@@ -1,9 +1,14 @@
 ---
 title: Now Easier: Fix a Drawn Line Without Changing Modes
 program: Blender 5.3
+foldintro: yes
 blurb: In 5.2, moving one Grease Pencil line meant switching to Edit Mode and back. In 5.3 you select it right in Draw Mode. Five minutes.
 ---
 A quick before-and-after. You read how it was done in Blender 5.2, then do it the new 5.3 way. These steps are for Blender 5.3.
+
+**Now Easier mini lessons:** [0 Put the Outliner in Your Own Order](../m6-outliner-your-order/) · [1 Type an Exact Size in Edit Mode](../m5-exact-sizes-edit-mode/) · [2 Loop Tools Are Built In](../m2-loop-tools-built-in/) · [3 Bloom in One Click](../m1-bloom-one-click/) · 4 Fix a Drawn Line Without Changing Modes (this lesson) · [5 Delete a Clip Without Leaving a Gap](../m3-ripple-delete/)
+
+### About this lesson
 
 - **Learning objective:** We are learning a faster way to move a line you drew in Blender 5.3.
 - **Prior knowledge:** none needed. The full lesson is [Grease Pencil: Fix Lines Without Leaving Draw Mode](../s15-grease-pencil-edit-while-drawing/).
@@ -21,7 +26,7 @@ A quick before-and-after. You read how it was done in Blender 5.2, then do it th
 | --- | --- |
 | **Workflow** | The steps you follow to get something done. Fewer steps means a faster workflow. |
 
-**Now Easier mini lessons:** [0 Put the Outliner in Your Own Order](../m6-outliner-your-order/) · [1 Type an Exact Size in Edit Mode](../m5-exact-sizes-edit-mode/) · [2 Loop Tools Are Built In](../m2-loop-tools-built-in/) · [3 Bloom in One Click](../m1-bloom-one-click/) · 4 Fix a Drawn Line Without Changing Modes (this lesson) · [5 Delete a Clip Without Leaving a Gap](../m3-ripple-delete/)
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

@@ -1,9 +1,14 @@
 ---
 title: Now Easier: Bloom in One Click
 program: Blender 5.3
+foldintro: yes
 blurb: In 5.2, glow needed the Compositing workspace and a Glare node. In 5.3 it's one click in the Compositor tab. Five minutes.
 ---
 A quick before-and-after. You read how it was done in Blender 5.2, then do it the new 5.3 way. These steps are for Blender 5.3.
+
+**Now Easier mini lessons:** [0 Put the Outliner in Your Own Order](../m6-outliner-your-order/) · [1 Type an Exact Size in Edit Mode](../m5-exact-sizes-edit-mode/) · [2 Loop Tools Are Built In](../m2-loop-tools-built-in/) · 3 Bloom in One Click (this lesson) · [4 Fix a Drawn Line Without Changing Modes](../m4-grease-pencil-select-in-draw/) · [5 Delete a Clip Without Leaving a Gap](../m3-ripple-delete/)
+
+### About this lesson
 
 - **Learning objective:** We are learning a faster way to make a glow in Blender 5.3.
 - **Prior knowledge:** none needed. The full lesson is [Glow with Scene Effects: Bloom and Vignette](../s05-bloom-vignette-effects/).
@@ -21,7 +26,7 @@ A quick before-and-after. You read how it was done in Blender 5.2, then do it th
 | --- | --- |
 | **Workflow** | The steps you follow to get something done. Fewer steps means a faster workflow. |
 
-**Now Easier mini lessons:** [0 Put the Outliner in Your Own Order](../m6-outliner-your-order/) · [1 Type an Exact Size in Edit Mode](../m5-exact-sizes-edit-mode/) · [2 Loop Tools Are Built In](../m2-loop-tools-built-in/) · 3 Bloom in One Click (this lesson) · [4 Fix a Drawn Line Without Changing Modes](../m4-grease-pencil-select-in-draw/) · [5 Delete a Clip Without Leaving a Gap](../m3-ripple-delete/)
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |
