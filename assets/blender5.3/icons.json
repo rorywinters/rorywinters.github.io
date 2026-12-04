@@ -2718,5 +2718,20 @@
    28,
    28
   ]
+ },
+ {
+  "file": "icon-fbx-embed-textures.png",
+  "name": "Embed Textures (FBX export)",
+  "what": "Packs the model's textures inside the FBX file",
+  "where": "FBX export window, right side, beside Path Mode (only works when Path Mode is Copy)",
+  "menu": "File → Export → FBX (.fbx) → Path Mode: Copy → click the box",
+  "version": "Blender 5.3",
+  "shot": "shots/fbx-path-mode-copy-embed-on.png",
+  "box": [
+   325,
+   34,
+   353,
+   61
+  ]
  }
 ]

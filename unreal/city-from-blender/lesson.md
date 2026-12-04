@@ -114,7 +114,7 @@ Around the city there are lots of shapes that aren't touching it: rocks floating
 
 | FBX export (right side) | Setting | Value |
 | --- | --- | --- |
-|  | Path Mode | **Copy**, then click the box icon beside it so it turns blue (**Embed Textures**) |
+|  | Path Mode | **Copy**, then click the box icon beside it so it turns blue ![Embed Textures button: a blue box icon](../../assets/blender5.3/icon-fbx-embed-textures.png) (**Embed Textures**) |
 |  | Batch Mode | Off |
 | **Include** | Limit to | all three unticked |
 |  | Object Types | **Mesh** only highlighted |
@@ -132,7 +132,7 @@ Everything else stays at its default. The bold values are the ones you change.
    **What changed:** on J.B.'s city, nothing. His city already reads **Rotation** 0° and **Scale** 1.000 in the **Item** tab. Do it anyway: it's a good habit before every export. If you had rotated or scaled a model and not applied it, this step is what makes Unreal get the real size and direction. Check the **Item** tab after: Rotation 0° and Scale 1.000 means it's ready.
 3. Click **File → Export → FBX (.fbx)**. The export window opens.
 4. On the right, set the options from the table, top to bottom:
-   - **Path Mode:** choose **Copy**. The small box icon beside it wakes up. Click it so it turns blue. That packs the textures inside the FBX.
+   - **Path Mode:** choose **Copy**. The small box icon beside it wakes up. Click it so it turns blue ![Embed Textures button: a blue box icon](../../assets/blender5.3/icon-fbx-embed-textures.png). That's **Embed Textures**: it packs the textures inside the FBX. (The blue icon beside **Batch Mode** is a different setting. Leave it as it is.)
    - **Object Types:** all six start highlighted in blue. Click **Mesh** once. Now only Mesh is blue, so the camera and lights stay behind.
    - **Apply Scalings:** choose **FBX Units Scale**. This is the setting Unreal expects for metres.
 5. In the name box at the bottom, type `cityJB.fbx`, save it somewhere you can find it (your Documents folder is fine), and click **Export FBX**.
