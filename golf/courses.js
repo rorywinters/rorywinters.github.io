@@ -202,6 +202,10 @@ const breezyBend = {
   id: 'breezy8',
   name: 'Inspired by Breezy Bend (front nine)',
   short: 'Inspired by Breezy Bend: front 9 (not an exact map)',
+  // golf-13: where each tee is (yards: x = east, y = north of the hole 1 tee) and which way the hole points (degrees, 0 = north).
+  // The course is a long north-south strip with the clubhouse at the north end (Roblin Blvd), so the holes run north and south
+  // side by side. The exact order of the corridors is a best guess until Rory confirms it.
+  route: [[0, 0, 180], [60, -370, 180], [120, -880, 0], [180, -560, 180], [120, -1070, 270], [-60, -1050, 0], [-120, -720, 0], [-120, -590, 0], [-180, -190, 0]],
   about: 'Par, white-tee yardage, bends, bunkers and water from the Breezy Bend hole guides. White tees, par 36. Shapes drawn simply here: not an exact map.',
   holes: [
     guideHole({ no: 1, par: 4, yards: 354, seed: 201, trees: 'both', greenBunkers: ['FL', 'FR'],

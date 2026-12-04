@@ -8,7 +8,7 @@
 //  Test hook: window.GOLF
 // ==========================================================
 import * as THREE from 'three';
-import { COURSES } from './courses.js?v=2';
+import { COURSES } from './courses.js?v=3';
 
 const $ = id => document.getElementById(id);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -478,6 +478,7 @@ function courseLayout(ci) {
   const c = COURSES[ci]; if (c.mode) return null;
   if (c._layout) return c._layout;
   const holes = c.holes.map(holeToMetres), n = holes.length; let P = [0, 0]; const out = [];
+  if (c.route) return (c._layout = holes.map((h, i) => ({ P: [c.route[i][0] * YD, c.route[i][1] * YD], th: c.route[i][2] * Math.PI / 180, h })));   // golf-13: a real routing
   for (let i = 0; i < n; i++) {
     const th = (i / n) * Math.PI * 2 * (n >= 3 ? 1 : 0.5) + (c.layoutTurn || 0);
     out.push({ P: [...P], th, h: holes[i] });
