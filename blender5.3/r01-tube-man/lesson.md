@@ -48,7 +48,7 @@ This lesson has no amber or red settings.
 | **Mode** menu | 3D Viewport header, far left: ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) Object, ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg) Edit, ![Pose Mode icon: a little figure](../../assets/blender5.3/svg/icon-mode-pose.svg) Pose |
 | **Loop Cut** tool | Toolbar on the left, in Edit Mode: the cube with a ring around its middle |
 | **Adjust Last Operation** panel | Bottom-left of the 3D Viewport after a tool runs. Also **Edit → Adjust Last Operation** (Shortcut: F9) |
-| **Armature data** tab ![Armature data tab](../../assets/blender5.3/svg/icon-tab-armature-data.svg) | Properties editor, when the armature is selected |
+| **Armature data** tab ![Armature data tab](../../assets/blender5.3/icon-tab-armature-data.png) | Properties editor, when the armature is selected |
 | **Timeline** | Along the bottom, with ![Play icon](../../assets/blender5.3/svg/icon-play.svg) Play |
 
 ### The tube man parts
@@ -180,7 +180,7 @@ Z | 3 m
 ### 2A · The body chain
 
 1. Choose **Add → Armature** ![Armature icon](../../assets/blender5.3/svg/icon-add-armature.svg). (Shortcut: Shift+A) One bone appears at the bottom of the body.
-2. In the **Armature data** tab ![Armature data tab](../../assets/blender5.3/svg/icon-tab-armature-data.svg), open **Viewport Display** and tick **In Front**.
+2. In the **Armature data** tab ![Armature data tab](../../assets/blender5.3/icon-tab-armature-data.png), open **Viewport Display** and tick **In Front**.
 3. Choose **Edit Mode** (Shortcut: Tab). Click the bone's **tail** (the small ball at the top) and set **Tail**:
 
 ```panel

@@ -50,7 +50,7 @@ This lesson has no amber or red settings.
 | **Mode** menu | 3D Viewport header, far left: ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) **Object Mode**, ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg) **Edit Mode**, ![Pose Mode icon: a little figure](../../assets/blender5.3/svg/icon-mode-pose.svg) **Pose Mode** |
 | **Sidebar → Item** tab ![Item tab](../../assets/blender5.3/icon-sidebar-item-tab-flat.png) | Right edge of the 3D Viewport. **View → Sidebar** (Shortcut: N) |
 | **Properties** editor | Bottom-right of the window. Its tabs run down its left edge. |
-| **Armature data** tab ![Armature data tab: a little running figure](../../assets/blender5.3/svg/icon-tab-armature-data.svg) | Properties editor, when the armature is selected |
+| **Armature data** tab ![Armature data tab: a little running figure](../../assets/blender5.3/icon-tab-armature-data.png) | Properties editor, when the armature is selected |
 | **Timeline** | Along the bottom of the window, with the frame numbers and ![Play icon](../../assets/blender5.3/svg/icon-play.svg) Play |
 
 ### The candle parts
@@ -151,7 +151,7 @@ Z | 0.6 m
 ### 2A · Add the armature
 
 1. Choose **Add → Armature** ![Armature icon: a little running figure](../../assets/blender5.3/svg/icon-add-armature.svg). (Shortcut: Shift+A) **Armature** appears in the Outliner. The bone itself is at the middle of the grid, hidden inside the candle, so you can't see it yet.
-2. In the **Properties** editor, click the **Armature data** tab ![Armature data tab](../../assets/blender5.3/svg/icon-tab-armature-data.svg). Click the **>** arrow beside **Viewport Display** to open it, then tick **In Front** ![In Front ticked](../../assets/blender5.3/icon-in-front-ticked.png). The bone now shows through the candle.
+2. In the **Properties** editor, click the **Armature data** tab ![Armature data tab](../../assets/blender5.3/icon-tab-armature-data.png). Click the **>** arrow beside **Viewport Display** to open it, then tick **In Front** ![In Front ticked](../../assets/blender5.3/icon-in-front-ticked.png). The bone now shows through the candle.
 
 ![The Armature data tab (running figure, highlighted on the left) with its panels closed: Motion Paths, Viewport Display, Inverse Kinematics, Selection Sets, Animation, Custom Properties](../../assets/blender5.3/shots/armature-data-tab-panels.png)
 

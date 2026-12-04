@@ -50,7 +50,7 @@ This lesson has no amber or red settings.
 | **File → Import** | Top menu bar, far left |
 | **Mode** menu | 3D Viewport header, far left: ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) Object, ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg) Edit, ![Pose Mode icon: a little figure](../../assets/blender5.3/svg/icon-mode-pose.svg) Pose |
 | **Item** tab | Sidebar on the right of the 3D Viewport (**View → Sidebar**, Shortcut: N) |
-| **Armature data** tab ![Armature data tab](../../assets/blender5.3/svg/icon-tab-armature-data.svg) | Properties editor, when the armature is selected |
+| **Armature data** tab ![Armature data tab](../../assets/blender5.3/icon-tab-armature-data.png) | Properties editor, when the armature is selected |
 | **Timeline** | Along the bottom, with ![Play icon](../../assets/blender5.3/svg/icon-play.svg) Play |
 
 ### The piranha and its bones
@@ -116,7 +116,7 @@ Eyes, colour, compare | Eye spheres · Parent → Bone · red belly · open a re
 ### 2A · The first bone
 
 1. Choose **Add → Armature** ![Armature icon](../../assets/blender5.3/svg/icon-add-armature.svg). (Shortcut: Shift+A) One bone stands straight up from the middle of the fish.
-2. In the **Armature data** tab ![Armature data tab](../../assets/blender5.3/svg/icon-tab-armature-data.svg), open **Viewport Display** and tick **In Front**, so you can see the bone through the fish.
+2. In the **Armature data** tab ![Armature data tab](../../assets/blender5.3/icon-tab-armature-data.png), open **Viewport Display** and tick **In Front**, so you can see the bone through the fish.
 3. Choose **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg). (Shortcut: Tab) Choose **Select → All** (Shortcut: A) so the whole bone is selected.
 4. In the Item tab ![Item tab](../../assets/blender5.3/icon-sidebar-item-tab-flat.png), set **Head** and **Tail**. The bone now lies flat inside the fish's head, pointing towards the tail.
 
