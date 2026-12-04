@@ -1,5 +1,7 @@
 // ==========================================================
-//  ROAD READY MOTORCYCLE - BOOT - M1 (moto build 1, DRAFT for Rory to try)
+//  ROAD READY MOTORCYCLE - BOOT - V9 (moto build 45, Dec 4 2026; M1 = moto build 1)
+//  V9: /assets/phonedrive.js?v=10; moto/ui.js v6 (phone clean-up, shorter mirrors, LOOK pad + swipe, KILL / START,
+//  start-step arrows) and moto/physics.js v7 (engine, quicker steering). Rory: "it doesn't handle very nimbly".
 //  Like the multiplayer page, this page has no copy of the simulator. It loads
 //  the car page ../road-ready/index.html (styles, top bar, SETTINGS, mirrors,
 //  controls, cards, SCENARIO menu) and turns the controls into a motorcycle's
@@ -33,14 +35,14 @@ async function boot() {
   }
   const V = window.RR_VEHICLE;
   const src = (re) => { const s = scripts.find(q => q.getAttribute('src') && re.test(q.getAttribute('src'))); return s ? s.getAttribute('src') : null; };
-  const ui = await import('./moto/ui.js?v=5');
+  const ui = await import('./moto/ui.js?v=6');
   ui.adapt();
   for (const s of scripts) if (!s.src && !s.type && !/RR_BUILD/.test(s.textContent)) { const n = document.createElement('script'); n.textContent = s.textContent; document.body.append(n); }
   // build 36: Road Ready's tilt + vibration (build 35): shared modules and the Road Ready glue (SETTINGS > TILT TO DRIVE)
-  await addScript('/assets/tilt.js?v=2'); await addScript('/assets/haptics.js?v=1'); await addScript('/assets/phonedrive.js?v=9');   // build pd: THROTTLE SLIDER + TURN TO STEER + 0
+  await addScript('/assets/tilt.js?v=2'); await addScript('/assets/haptics.js?v=1'); await addScript('/assets/phonedrive.js?v=10');   // build pd: THROTTLE SLIDER + TURN TO STEER + 0
   await addScript(MAIN + (src(/^tiltdrive\.js/) || 'tiltdrive.js?v=1'));
   await addScript(MAIN + (src(/^gamepad\.js/) || 'gamepad.js?v=1'));        // moto build 43: game controller (USB or Bluetooth), same file as the car
-  const phys = await import('./moto/physics.js?v=6');
+  const phys = await import('./moto/physics.js?v=7');
   await import('./moto/view.js?v=3');
   await import('./moto/rules.js?v=3');
   await import('./moto/drills.js?v=3');

@@ -1,5 +1,11 @@
 // ==========================================================
-//  ROAD READY MOTORCYCLE - PHYSICS - M1 (moto build 1)
+//  ROAD READY MOTORCYCLE - PHYSICS - V8 (moto build 45, Dec 4 2026)
+//  V8 (moto build 45): the engine. Every lesson starts with the bike SHUT DOWN (kill switch OFF, engine off):
+//  Rory: "the yellow arrow ... point to what needs to be pressed in the order that it needs to be pressed for the
+//  simulators to start." No throttle until the kill switch is on RUN and START is pressed (moto/ui.js).
+//  A game controller rider gets the engine started for them on the first throttle (no START button on the pad).
+//  Lean / steering quicker again (STEER_W, STEER_RATE, LEAN_RATE, LEAN_TAU): at 30-60 km/h the turn builds to 63 % in
+//  about 0.35 s (build 43: 0.95 s, V7: 0.40 s), close to the dirt bike's 3x; it stands itself up in about 0.6 s.
 //  V7 (Dec 4 2026, moto build 44): quicker, more nimble steering and lean (see TUNE). Rory: "Looking at the
 //  street bike, first of all, it doesn't handle very nimbly." About 2 to 2.5x quicker than build 43, still
 //  smoother than the dirt bike (motocross mx-7 is about 3x), less lean than the dirt bike, stands itself up.
@@ -37,15 +43,15 @@ const DEG = Math.PI / 180;
 // ==========================================================
 export const TUNE = {
   // V7 / moto-44 (Rory, Dec 4 2026: "it doesn't handle very nimbly"): quicker. Build 43 values are in each line's (was ...).
-  STEER_W: 7.5,          // (was 3.0) how fast the A / D keys (and the LEAN pad / tilt) build up: about 0.5 s to full (build 43: about 1.3 s)
+  STEER_W: 10,           // V8: 10 (V7: 7.5; was 3.0) how fast the A / D keys (and the LEAN pad / tilt) build up: about 0.5 s to full (build 43: about 1.3 s)
   STEER_W_BACK: 9.0,     // (was 3.9) how fast the steering returns to centre when you let go: about 1 s (build 37: 5.0, about 0.8 s)
-  STEER_RATE: 3.2,       // (was 1.1) fastest change of the steering input (full = 1) per second (build 37: 1.4)
+  STEER_RATE: 4.5,       // V8: 4.5 (V7: 3.2; was 1.1) fastest change of the steering input (full = 1) per second (build 37: 1.4)
   MAX_BAR: 30,           // (was 26) degrees: most the handlebars turn at walking speed (was 35)
   BAR_RATE: 130,         // (was 50) degrees per second the handlebars can turn (was 140)
   LOW_SPEED_G: 0.55,     // (was 0.45) handlebar turns between walking speed and 25 km/h never ask for more than this much sideways g (less lean; was 0.75)
   MAX_LEAN: 28,          // (was 26; the dirt bike leans 40-50; 28 still holds on dry gravel) degrees: most lean at full input at speed (was 40)
-  LEAN_RATE: 65,         // (was 24) degrees per second the bike can roll into / out of a lean (was 55)
-  LEAN_TAU: 0.08,        // (was 0.18) seconds: the lean eases toward what you ask for, then the bike stands itself up smoothly when you let go
+  LEAN_RATE: 95,         // V8: 95 (V7: 65; was 24) degrees per second the bike can roll into / out of a lean (was 55)
+  LEAN_TAU: 0.07,        // V8: 0.07 (V7: 0.08; was 0.18) seconds: the lean eases toward what you ask for, then the bike stands itself up smoothly when you let go
   COUNTER_MAX: 4,        // (was 3) degrees: biggest counter-steer flick of the bars (was 6)
   WOBBLE: 1.5,           // degrees: balance wobble below 5 km/h (was 4)
   CAM_ROLL_TAU: 0.3,     // (was 0.4) seconds: rider-view camera roll lags the lean this much (0 = locked to the bike; build 37: 0.25)
@@ -96,6 +102,9 @@ export function gripAt(P) {
   if (sim && sim.rain) { mu *= PHYS.MU_WET; surf = surf === 'gravel' ? 'wet gravel' : 'wet pavement'; }
   return { mu, surf };
 }
+
+// V8: a game controller is plugged in (gamepad.js): it has no START button, so the first throttle starts the engine
+function padConnected() { try { return [...(navigator.getGamepads ? navigator.getGamepads() : [])].some(g => g && g.connected); } catch (e) { return false; } }
 
 function fall(P, title, why) {
   if (P.fallen) return;
@@ -155,12 +164,17 @@ export function step(P, dt, inp) {
   const clutch = !!(P.clutch || inp.clutch);
   const man = P.trans === 'manual';
   const v = Math.max(0, P.v), kmh = v * 3.6;
+  // ---- V8: the engine has to be running (kill switch RUN + START, moto/ui.js) before the throttle does anything
+  if (!P.engine && gas > 0.05) {
+    if (padConnected()) { P.kill = 'run'; P.engine = true; if (sim) sim.msg('Engine started (game controller)', 1.5); }
+    else if (sim && sim.now - (P.engWarnT ?? -99) > 4) { P.engWarnT = sim.now; sim.msg(P.kill !== 'run' ? 'The engine is off: flip the KILL switch to RUN (I), then START (O)' : 'The engine is off: press START (O)', 2.5); }
+  }
   // ---- engine and gears
   let drive = 0, creep = 0;
   if (man) {
     if (P.stalled && clutch) { P.stalled = false; sim && sim.msg('Engine running', 1.2); }
     const g = P.gear;
-    if (g !== 'N' && !P.stalled && !clutch) {
+    if (g !== 'N' && !P.stalled && !clutch && P.engine) {     // V8: no stall with the engine off
       drive = gas * PHYS.POW[g] * Math.max(0, 1 - v / PHYS.TOP[g]);
       if (g === '1') creep = 1.8;                                       // first gear idles along at about 6 km/h
       if (v < PHYS.MIN[g] && gas < 0.25 && g !== '1') stall(P);
@@ -176,8 +190,9 @@ export function step(P, dt, inp) {
       if (gas < 0.02 && v > 1) drive -= 0.35 + v * 0.02;              // a little engine braking
     }
   }
+  if (!P.engine) { drive = 0; creep = 0; }     // V8: engine off = no drive, no idle creep, no engine braking
   // throttle hold (SETTINGS > SPEED HOLD, like the car): let go above 15 km/h and the bike keeps that speed until you brake
-  const gasOn = gas > 0.02, inGear = man ? (P.gear !== 'N' && !clutch && !P.stalled) : P.gear !== 'N';
+  const gasOn = gas > 0.02, inGear = !!P.engine && (man ? (P.gear !== 'N' && !clutch && !P.stalled) : P.gear !== 'N');   // V8: no speed hold with the engine off
   if (!inp.holdOn || front + rear > 0 || !inGear) { P.hold = 0; P.wasGas = gasOn; }
   else if (gasOn) { P.hold = 0; P.wasGas = true; }
   else if (P.wasGas) { P.wasGas = false; if (v > 4.2) P.hold = v; }
@@ -253,7 +268,8 @@ export function step(P, dt, inp) {
 
 export function onReset(P) {
   Object.assign(P, { lean: 0, bar: 0, barLow: 0, steerK: 0, steerKV: 0, leanIn: null, fallen: null, footDown: true, wob: 0, rBrake: false, fKey: false, rKey: false, fIn: 0, rIn: 0,
-    skid: '', counter: 0, yawRate: 0, radius: Infinity, autoG: 1, decel: 0, stand: false });   // MOTO-ALL: stand = kickstand down
+    skid: '', counter: 0, yawRate: 0, radius: Infinity, autoG: 1, decel: 0, stand: false,   // MOTO-ALL: stand = kickstand down
+    engine: false, kill: 'off', engWarnT: -99 });   // V8: every lesson starts with the bike shut down (kill switch OFF, engine off)
   if (!P.trans || P.trans === 'auto') { P.trans = 'auto'; P.gear = 'D'; } else P.gear = 'N';
   P.belt = false;       // the helmet goes on first (K)
 }

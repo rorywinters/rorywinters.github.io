@@ -1,5 +1,15 @@
 // ==========================================================
-//  ROAD READY MOTORCYCLE - CONTROLS AND SCREEN - M1 (moto build 1)
+//  ROAD READY MOTORCYCLE - CONTROLS AND SCREEN - V6 (moto build 45, Dec 4 2026)
+//  V6 (Rory, Dec 4 2026, on his phone):
+//   * "Once you decide that you're on your phone and you can steer it that way, then you should get rid of all the
+//     things that are not necessary": once turn-to-steer is on and zeroed, the THROTTLE (slider and lever), the 0 button,
+//     TURN TO STEER and the LEAN pad are hidden (body.motoPhone), engine on or off. SETTINGS > RE-ZERO PHONE stays.
+//   * "The mirrors are a little bit too tall": shorter mirrors (same width, both sides the same).
+//   * "there's no way to shoulder check ... a finger motion on the screen ... a little thing on the left-hand side":
+//     phones get a bigger LOOK pad on the left (◀ LOOK / LOOK ▶) and a finger swipe left / right on the open road.
+//     1 tap or swipe = quick glance, 2 = shoulder check, and the head comes back by itself.
+//   * START STEPS arrows (/assets/startsteps.js): 0, HELMET, KILL switch to RUN, START, HEADLIGHT, in that order.
+//     Every lesson starts with the bike shut down (moto/physics.js V8); the phone zero is kept between lessons.
 //  boot.js copies the car page's top bar, SETTINGS, mirrors, controls and cards,
 //  then adapt() turns them into a motorcycle's (before sim.js loads, so sim.js
 //  wires the new buttons with data-a the same way):
@@ -13,14 +23,37 @@
 // ==========================================================
 const V = window.RR_VEHICLE;
 const $ = (id) => document.getElementById(id);
+function coarse() { try { return matchMedia('(pointer: coarse)').matches || /[?&]pd=1\b/.test(location.search); } catch (e) { return false; } }   // V6: phone / tablet
 
 const CSS = `
   /* moto: two mirrors on stalks from the bar ends (build 38: rectangular, so the picture fills the frame; view.js places them on the stalks); no rear-view mirror */
   #mirrorRear { display: none !important; }
   #mirrorLeft, #mirrorRight { border: 6px solid #17181a !important; border-radius: 7px !important; }
-  #mirrorLeft.ahead, #mirrorRight.ahead { top: 38% !important; width: 15vw !important; height: 9vw !important; max-width: 210px !important; max-height: 126px !important; }
+  /* V6 (Rory: "The mirrors are a little bit too tall"): about 2/3 the height they were (9vw / 8.5vw), same width */
+  #mirrorLeft.ahead, #mirrorRight.ahead { top: 40% !important; width: 15vw !important; height: 6vw !important; max-width: 210px !important; max-height: 84px !important; }
   #mirrorLeft.ahead { left: 2% !important; } #mirrorRight.ahead { right: 2% !important; }
-  @media (max-height: 520px) { #mirrorLeft.ahead, #mirrorRight.ahead { top: 17% !important; height: 8.5vw !important; } }
+  @media (max-height: 520px) { #mirrorLeft.ahead, #mirrorRight.ahead { top: 19% !important; height: 5.6vw !important; } }
+  /* V6: the engine: KILL switch (OFF / RUN) and START, on the right grip side */
+  #motoEng { position: absolute; left: calc(var(--cx) + 250px); bottom: 136px; display: flex; gap: 6px; z-index: 3; }
+  #motoEng button { width: 66px; height: 48px; padding: 2px; font-size: 12px; line-height: 1.1; background: rgba(40,44,50,.9); }
+  #killBtn { background: rgba(150,25,25,.92) !important; } #killBtn.on { background: rgba(21,128,61,.92) !important; }
+  #startBtn.on { background: rgba(21,128,61,.92) !important; }
+  @media (max-width: 1000px) { #motoEng { left: calc(var(--cx) + 112px); bottom: 74px; } #motoEng button { width: 54px; height: 44px; font-size: 10px; } }
+  /* V6 phones (sideways): a bigger LOOK pad on the left: ◀ LOOK / LOOK ▶ (AHEAD isn't needed: the head comes back by itself) */
+  @media (pointer: coarse) and (orientation: landscape) {
+    #leftPad { grid-template-columns: 1fr 1fr !important; width: 156px !important; gap: 5px !important; bottom: 8px !important; }
+    #leftPad #lookC { display: none !important; }
+    #leftPad #lookL, #leftPad #lookR { height: 58px; font-size: 14px !important; font-weight: 900; padding: 2px !important; background: rgba(44,108,181,.85); }
+    #leftPad #lookL.on, #leftPad #lookR.on { background: #ffd84a; color: #111; }
+    #leftPad #clutchBtn { grid-column: span 2 !important; }
+    #lookHelp { display: block !important; }
+    #pushBtn, #standBtn { left: calc(var(--cx) - 262px) !important; }
+    #sigStalk { left: calc(var(--cx) - 196px) !important; }     /* clear of KICKSTAND */
+  }
+  #lookHelp { display: none; grid-column: 1 / -1; order: -1; font: 800 10px/1.2 system-ui, sans-serif; color: #e8eef6; text-shadow: 0 1px 2px #000; text-align: center; pointer-events: none; }
+  /* V6: phone steering on and zeroed: hide what isn't needed (stays hidden with the engine off too, and between lessons) */
+  body.motoPhone #pdSlider, body.motoPhone #gas, body.motoPhone #pdZero, body.motoPhone #pdTurnBtn, body.motoPhone #leanPad { display: none !important; }
+  body.motoPhone.motoMove.motoRun #motoEng { display: none !important; }
   #wiperStalk, #wheelWrap, #cruiseBtn, #classBtn, #classBox, .motoHide { display: none !important; }
   /* LEAN pad: the handlebars, centred under the view */
   #leanPad { position: absolute; left: var(--cx); bottom: 86px; width: 300px; height: 74px; transform: translateX(-50%); touch-action: none; cursor: ew-resize;
@@ -91,7 +124,7 @@ export function adapt() {
     const help = panel.querySelector('.help');
     if (help) help.innerHTML = '<b>Points:</b> each mistake costs 1 point and you keep riding (MISTAKES shows the list). At &minus;100 the ride starts over.<br>' +
       '<b>Steering:</b> below about 20 km/h you turn the handlebars; above it you <b>lean</b>. To lean right, the bike first steers a little left (counter-steering): the handlebars on the screen show it.<br>' +
-      '<span class="keys"><b>Keys:</b> A / D lean (or turn the bars when slow) &middot; W throttle &middot; S or Space both brakes &middot; hold S + Space push the bike back (no reverse) &middot; F front brake &middot; V rear brake &middot; C clutch &middot; 1&ndash;5 and N gears (hold C), Page Up / Down &middot; &larr; &rarr; LOOK: a tap = mirror glance, two quick taps = head check (the head comes back by itself) &middot; &uarr; look ahead &middot; &darr; look behind &middot; Z / X mirrors &middot; Q / E signals (they switch off after a turn; tap again to cancel after a lane change) &middot; K helmet &middot; H headlight &middot; B high / low beam &middot; Y wipe the visor &middot; T chase cam</span>';
+      '<span class="keys"><b>Keys:</b> A / D lean (or turn the bars when slow) &middot; W throttle &middot; S or Space both brakes &middot; hold S + Space push the bike back (no reverse) &middot; F front brake &middot; V rear brake &middot; C clutch &middot; 1&ndash;5 and N gears (hold C), Page Up / Down &middot; &larr; &rarr; LOOK: a tap = mirror glance, two quick taps = head check (the head comes back by itself) &middot; &uarr; look ahead &middot; &darr; look behind &middot; Z / X mirrors &middot; Q / E signals (they switch off after a turn; tap again to cancel after a lane change) &middot; K helmet &middot; I kill switch (RUN / OFF) &middot; O START &middot; H headlight &middot; B high / low beam &middot; Y wipe the visor &middot; T chase cam</span>';
   }
   // mirrors: tap Z / X; no rear-view mirror
   const mr = $('mirrorRear'); if (mr) mr.title = '';
@@ -111,6 +144,16 @@ export function adapt() {
   }
   if (controls) { const pb = document.createElement('button'); pb.id = 'pushBtn'; pb.type = 'button'; pb.innerHTML = 'PUSH<br>BACK <kbd>S+Spc</kbd>'; pb.title = 'No reverse on a motorcycle: hold to push (paddle) the bike backwards with your feet at walking pace. Keys: hold S and Space together. The bars still steer.'; controls.append(pb);
     const kb = document.createElement('button'); kb.id = 'standBtn'; kb.type = 'button'; kb.innerHTML = 'KICKSTAND <kbd>P</kbd>'; kb.title = 'No Park on a motorcycle: stopped, shift to N and put the kickstand down (key P) = parked. Tap again (or select a gear) to put it up.'; controls.append(kb); }   // MOTO-ALL
+  // V6: the engine: KILL switch and START (right grip). Every lesson starts with them OFF.
+  if (controls) { const eg = document.createElement('div'); eg.id = 'motoEng';
+    eg.innerHTML = '<button type="button" id="killBtn" title="Kill switch (right grip): RUN lets the engine start and run, OFF stops it (key I)">KILL:<br>OFF <kbd>I</kbd></button>' +
+      '<button type="button" id="startBtn" title="Start button (right grip): starts the engine when the kill switch is on RUN (key O)">START <kbd>O</kbd></button>';
+    controls.append(eg); }
+  const lL = $('lookL'), lR = $('lookR'), lp = $('leftPad');
+  if (lp && coarse()) {      // V6 phones: arrows on the LOOK buttons, and a one-line how-to above them
+    if (lL) lL.innerHTML = '&#9664; LOOK'; if (lR) lR.innerHTML = 'LOOK &#9654;';
+    const h = document.createElement('div'); h.id = 'lookHelp'; h.innerHTML = '1 tap = glance &middot; 2 taps = shoulder check<br>or swipe the road &#8592; &#8594;'; lp.prepend(h);
+  }
   const push = document.createElement('div'); push.id = 'motoPush'; push.hidden = true; push.textContent = '⇩ Pushing back'; document.body.append(push);
   const foot = document.createElement('div'); foot.id = 'motoFoot'; foot.hidden = true; foot.textContent = 'FOOT DOWN'; document.body.append(foot);
   const cl = $('clutchBtn'); if (cl) cl.title = 'Clutch (hold, or C): pull it to shift gears and to stop without stalling';
@@ -124,13 +167,13 @@ export function adapt() {
   const sig = $('sigStalk'); if (sig) { sig.title = 'Turn signal (left grip): top = right, bottom = left. It switches off by itself after a turn; after a lane change, tap again to cancel (Q / E)'; const sm = sig.querySelector('small'); if (sm) sm.textContent = 'SIGNAL'; }
   // goal card and SCENARIO menu
   const goal = $('goal'); const small = goal && goal.querySelector('small');
-  if (small) small.innerHTML = 'HELMET (K) and HEADLIGHT (H) before you ride. Tap a mirror to check it (Z left, X right). LOOK LEFT / LOOK RIGHT once for that mirror, twice for a head check: do one before every turn.<br>' +
+  if (small) small.innerHTML = 'Start-up: HELMET (K), KILL switch to RUN (I), START (O), HEADLIGHT (H). The yellow arrows show the order. Tap a mirror to check it (Z left, X right). LOOK LEFT / LOOK RIGHT once for that mirror, twice for a head check: do one before every turn.<br>' +
     'Slide THROTTLE up to go, hold FRONT and REAR BRAKE to stop. Drag the LEAN pad (or A / D): slow = handlebars, faster = lean.<br>Each mistake costs 1 point and you keep riding.';
   const scen = $('scen');
   if (scen) {
     scen.querySelectorAll('[data-a="SCEN2"], [data-a="SCEN_CHAL"], [data-pl="park"], .plRow, .plLinks').forEach(b => b.remove());
     const t = (sel, html) => { const b = scen.querySelector(sel); if (b) b.innerHTML = html; };
-    t('[data-a="SCEN_CURB"]', '<b>1 &middot; Pull away from the curb, then intersections</b><span>Parked at the curb, engine running. Helmet, headlight, mirror, head check over your left shoulder, signal, then a safe gap. Then 8 intersections and back to the start.</span>');
+    t('[data-a="SCEN_CURB"]', '<b>1 &middot; Pull away from the curb, then intersections</b><span>Parked at the curb, engine off. Helmet, kill switch, START, headlight, mirror, head check over your left shoulder, signal, then a safe gap. Then 8 intersections and back to the start.</span>');
     t('[data-a="SCEN1"]', '<b>2 &middot; Ride out of a parking lot, then intersections</b><span>Ride out of a stall, stop before the sidewalk, look both ways, merge into traffic, then 8 intersections: four-way stops (gravel on some corners), a traffic light and roundabouts.</span>');
     t('[data-a="SCEN3"]', '<b>3 &middot; Intersections only</b><span>Start on the street. Head check before every turn, cancel your signal after it, ride in the left part of your lane. There is a railway crossing on the north street.</span>');
     t('[data-a="SCEN4"]', '<b>4 &middot; Country road: hills, a railway crossing, gravel</b><span>80 km/h highway over hills, a railway track that crosses at an angle, then a 60 km/h gravel road: less grip, so less lean and gentler brakes.</span>');
@@ -189,10 +232,12 @@ export function wire() {
     const c = e.code;
     if (c === 'KeyS' || c === 'Space') { pushKeys[c] = true; P.pushBack = !!(pushKeys.KeyS && pushKeys.Space) || pushHeld; }   // build 38: S + Space = push back (sim.js still sees the brakes)
     if (c === 'KeyF' || c === 'KeyV') { e.preventDefault(); e.stopPropagation(); sim.start(); if (c === 'KeyF') P.fKey = true; else P.rKey = true; return; }
-    if (e.repeat) { if (c === 'KeyT' && $('gaBtn') && !$('gaBtn').hidden) return; if (['KeyY', 'KeyT', 'Digit5', 'Numpad5', 'KeyM', 'KeyJ'].includes(c)) e.stopPropagation(); return; }
+    if (e.repeat) { if (c === 'KeyT' && $('gaBtn') && !$('gaBtn').hidden) return; if (['KeyY', 'KeyT', 'Digit5', 'Numpad5', 'KeyM', 'KeyJ', 'KeyI', 'KeyO'].includes(c)) e.stopPropagation(); return; }
     if (c === 'KeyY') { e.stopPropagation(); sim.act('VISOR'); }
     else if (c === 'KeyT') { const ga = $('gaBtn'); if (ga && !ga.hidden) return; e.stopPropagation(); sim.act('CHASE'); }   // MOTO-ALL: at a parking-garage gate T = TAKE TICKET / PAY (as in the car)
     else if (c === 'Digit5' || c === 'Numpad5') { e.stopPropagation(); sim.start(); V.shift('5'); }
+    else if (c === 'KeyI') { e.stopPropagation(); act('KILL'); }        // V6: kill switch
+    else if (c === 'KeyO') { e.stopPropagation(); act('START'); }       // V6: START
   };
   const up = (e) => { if (e.code === 'KeyF') P.fKey = false; if (e.code === 'KeyV') P.rKey = false; if (e.code === 'KeyS' || e.code === 'Space') { pushKeys[e.code] = false; P.pushBack = pushHeld; } };
   window.addEventListener('keydown', down, true); window.addEventListener('keyup', up, true);
@@ -203,6 +248,11 @@ export function wire() {
     pb.addEventListener('pointerdown', e => { sim.start(); pb.setPointerCapture(e.pointerId); pushHeld = true; P.pushBack = true; });
     const pbUp = () => { pushHeld = false; P.pushBack = !!(pushKeys.KeyS && pushKeys.Space); }; pb.addEventListener('pointerup', pbUp); pb.addEventListener('pointercancel', pbUp);
   }
+  // V6: KILL switch and START buttons
+  const kbt = $('killBtn'), sbt = $('startBtn');
+  if (kbt) kbt.addEventListener('click', () => { act('KILL'); kbt.blur(); });
+  if (sbt) sbt.addEventListener('click', () => { act('START'); sbt.blur(); });
+  wirePhone(sim, P);
   const kbw = $('standBtn'); if (kbw) kbw.addEventListener('click', () => { sim.start(); V.shift('P'); kbw.blur(); });   // MOTO-ALL: kickstand
   // REAR BRAKE button (hold)
   const rb = $('rearBtn');
@@ -248,6 +298,47 @@ export function wire() {
   // motorcycle cone drills button
   document.querySelectorAll('[data-moto-drill]').forEach(b => b.addEventListener('click', () => { $('scen').hidden = true; sim.startPracticeLot('drive'); b.blur(); }));
 }
+// ---------- V6 phones: hide what isn't needed once the phone steers, swipe to look, RE-ZERO, START STEPS ----------
+let zeroedOnce = false;          // the student tapped 0 (kept for every lesson on this page; only the first lesson asks)
+function phoneSteering() { const PD = window.PhoneDrive; return !!(coarse() && PD && PD.turnOn && PD.turnOn() && zeroedOnce); }
+function wirePhone(sim, P) {
+  // the 0 button (phonedrive.js) zeroes the phone; turning turn-to-steer off and on again asks for 0 again (like phonedrive.js)
+  document.addEventListener('click', (e) => { if (e.target && e.target.id === 'pdZero') zeroedOnce = true; }, true);
+  if (window.Tilt && window.Tilt.on) window.Tilt.on('enabled', () => { zeroedOnce = false; });
+  // SETTINGS > RE-ZERO PHONE (the 0 button is hidden once you ride with the phone)
+  const box = $('tiltBox') || $('setPanel');
+  if (box && coarse() && window.PhoneDrive) {
+    const b = document.createElement('button'); b.type = 'button'; b.id = 'motoReZero'; b.textContent = 'RE-ZERO PHONE (0)';
+    b.title = 'Hold the phone the way you like to ride, then tap: that becomes straight up / no throttle';
+    b.addEventListener('click', () => { const PD = window.PhoneDrive; if (PD.turnOn()) { PD.zero(); zeroedOnce = true; sim.msg('Phone zeroed: the way you hold it now is straight up', 2); } else sim.msg('Turn on TURN TO STEER first', 2); b.blur(); });
+    const row = box.querySelector('.pdSet'); (row || box).append(b);
+  }
+  // swipe left / right on the open road (the 3D view) = LOOK that way. Rory: "You could have a finger motion on the screen".
+  // Only a touch that STARTS on the road picture counts, so the buttons, pads and slider never see it.
+  const view = $('view'); let sw = null;
+  if (view) {
+    view.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') return; sw = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(), done: false }; });
+    view.addEventListener('pointermove', (e) => {
+      if (!sw || sw.id !== e.pointerId || sw.done) return;
+      const dx = e.clientX - sw.x, dy = e.clientY - sw.y;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > 1.4 * Math.abs(dy) && performance.now() - sw.t < 700) { sw.done = true; sim.act(dx < 0 ? 'LOOKL' : 'LOOKR'); }
+    });
+    const end = (e) => { if (sw && sw.id === e.pointerId) sw = null; };
+    view.addEventListener('pointerup', end); view.addEventListener('pointercancel', end);
+    view.style.touchAction = 'none';
+  }
+  // START STEPS (yellow arrows): 0 (phonedrive.js), HELMET, KILL to RUN, START, HEADLIGHT
+  const steps = [];
+  const q = window.StartStepsQ, have = (id) => (window.StartSteps && window.StartSteps.state ? window.StartSteps.state().steps.includes(id) :
+    Array.isArray(q) && q.some(c => (c.steps || []).some(st => st.id === id)));
+  if (!have('belt')) steps.push({ id: 'belt', el: '#beltBtn', need: () => !P.belt, text: 'Put your <b>HELMET</b> on and fasten it first.', key: 'Press <kbd>K</kbd>: put your <b>HELMET</b> on.' });
+  steps.push({ id: 'motoKill', el: '#killBtn', need: () => P.kill !== 'run', text: 'Flip the <b>KILL</b> switch to <b>RUN</b>.', key: 'Press <kbd>I</kbd>: <b>KILL</b> switch to <b>RUN</b>.' },
+    { id: 'motoStart', el: '#startBtn', need: () => !P.engine, text: 'Tap <b>START</b> to start the engine.', key: 'Press <kbd>O</kbd> to <b>START</b> the engine.' },
+    { id: 'motoLights', el: '#lightsBtn', need: () => !P.lights, text: 'Turn on your <b>HEADLIGHT</b>. A motorcycle’s headlight is on whenever you ride.', key: 'Press <kbd>H</kbd>: <b>HEADLIGHT</b> on (always on when you ride).' });
+  const shown = (id) => { const e = $(id); return !!(e && !e.hidden && getComputedStyle(e).display !== 'none'); };
+  (window.StartStepsQ = window.StartStepsQ || []).push({ steps, blocked: () => shown('rrOv') || shown('scen') || shown('mlist') || shown('done') || !!P.done || !!P.failed });
+}
+
 function updTiltBtn() { const b = $('tiltBtn'); if (b) { b.textContent = 'TILT CONTROL: ' + (tilt ? 'ON' : 'OFF'); b.classList.toggle('on', tilt); } }
 
 // ---------- build 37 (Rory): the head comes back to the front ON ITS OWN after a look ----------
@@ -273,6 +364,20 @@ function motoWords(t) {
 // ---------- controls sim.js would treat as a car's ----------
 export function act(a) {
   const sim = V.sim, P = sim.P;
+  // V6: KILL switch (OFF / RUN) and START. The engine only starts with the kill switch on RUN; OFF stops it.
+  if (a === 'KILL') {
+    sim.start(); P.kill = P.kill === 'run' ? 'off' : 'run';
+    if (P.kill === 'off' && P.engine) { P.engine = false; if (window.StartSteps) window.StartSteps.rearm(); }
+    sim.msg(P.kill === 'run' ? 'Kill switch: RUN. Now press START.' : 'Kill switch: OFF (engine stopped)', 1.5); return true;
+  }
+  if (a === 'START') {
+    sim.start();
+    if (P.engine) { sim.msg('The engine is already running', 1.2); return true; }
+    if (P.kill !== 'run') { sim.beep(140, 0, 0.25, 0.12, 'sawtooth'); sim.msg('Flip the KILL switch to RUN first (I)', 2); return true; }
+    if (P.trans === 'manual' && P.gear !== 'N' && !(P.clutch || sim.keyClutch)) { sim.msg('Shift to N, or hold the clutch (C), to start in gear', 2); return true; }
+    P.engine = true; P.stalled = false; sim.beep(60, 0, 0.5, 0.15, 'sawtooth'); if (V.haptic) V.haptic('slide');
+    sim.msg('Engine running', 1.2); return true;
+  }
   if (a === 'BELT') { sim.start(); P.belt = !P.belt; sim.msg(P.belt ? 'Helmet on and fastened' : 'Helmet off', 1.2); return true; }
   if (a === 'WIPER' || a === 'HOOD') return true;
   if (a === 'MIR_rear') { sim.msg('No rear-view mirror on a motorcycle: use both side mirrors (Z / X) and head checks', 2.5); return true; }
@@ -307,6 +412,10 @@ export function hud() {
   const sim = V.sim, P = sim.P, DEG = Math.PI / 180;
   $('gearShow').textContent = P.stalled ? 'STALL' : P.stand ? 'N + STAND' : P.trans === 'manual' ? P.gear : P.gear === 'N' ? 'N' : 'D' + (P.autoG || 1);
   const kbs = $('standBtn'); if (kbs) kbs.classList.toggle('on', !!P.stand);   // MOTO-ALL
+  // V6: engine buttons and the phone classes
+  const kb = $('killBtn'); if (kb) { const run = P.kill === 'run'; if (kb.classList.contains('on') !== run || !kb.dataset.p) { kb.dataset.p = 1; kb.classList.toggle('on', run); kb.innerHTML = 'KILL:<br>' + (run ? 'RUN' : 'OFF') + ' <kbd>I</kbd>'; } }
+  const sb = $('startBtn'); if (sb) sb.classList.toggle('on', !!P.engine);
+  const bd = document.body; bd.classList.toggle('motoPhone', phoneSteering()); bd.classList.toggle('motoRun', !!P.engine); bd.classList.toggle('motoMove', Math.abs(P.v || 0) > 1.5);
   const man = P.trans === 'manual';
   document.querySelectorAll('#shifter [data-mg]').forEach(b => { const g = b.dataset.mg; b.hidden = man ? g === 'D' : !(g === 'D' || g === 'N'); b.classList.toggle('on', g === P.gear); });
   const sh = $('shiftHint'); if (sh) sh.hidden = !man;
