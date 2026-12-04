@@ -83,27 +83,30 @@ Close Blender first if it is open.
 
 1. Click the Windows **Start** button ![Windows Start button: four blue squares](../../assets/windows/icon-start.png) and choose **Settings** ![Windows Settings: a grey gear](../../assets/windows/icon-settings.png). The Settings window opens.
 2. Click **System** ![Windows System icon: a blue screen](../../assets/windows/icon-system.png), then **Display** ![Windows Display icon: a laptop outline](../../assets/windows/icon-display.png), then scroll down and click **Graphics** ![Windows Graphics icon: a graphics card](../../assets/windows/icon-graphics.png). A list of apps appears.
-3. Under **Custom settings for applications**, type `blender` in **Search this list**. If **Blender** shows up, skip to step 5.
+3. Under **Custom settings for applications**, type `blender` in **Search this list**. If **Blender** shows up, skip to step 7.
 
 ![The Windows Graphics page: Search this list, and the Add desktop app button](../../assets/windows/shots/graphics-page-add-app.png)
 
-4. If it isn't there, click **Add desktop app** ![Add desktop app button](../../assets/windows/icon-add-desktop-app.png). A file window opens. Go to **This PC → Windows (C:) → Program Files → Blender Foundation → Blender 5.3**, click **blender** (the big Application, about 124 MB, not **blender-launcher**) and click **Add**. Blender appears in the list.
+4. If it isn't there, click **Add desktop app** ![Add desktop app button](../../assets/windows/icon-add-desktop-app.png). A file window opens. Go to **This PC → Windows (C:) → Program Files → Blender Foundation**. Three folders show.
 
-   ![Inside Blender Foundation: folders for Blender 5.1, 5.2 and 5.3. Open Blender 5.3](../../assets/windows/shots/add-app-blender-versions.png)
+![Inside Blender Foundation: folders for Blender 5.1, 5.2 and 5.3. Open Blender 5.3](../../assets/windows/shots/add-app-blender-versions.png)
 
-   **Pick Blender 5.3.** The laptops also have Blender 5.1 and 5.2, and each version has its own blender.exe. If you still use 5.2 for other lessons, add its blender.exe the same way.
+5. Open **Blender 5.3**. (The laptops also have 5.1 and 5.2, and each has its own blender. If you still use 5.2 for other lessons, add it the same way later.)
+6. Click **blender**, the big Application (about 124 MB), not **blender-launcher**. Click **Add**. Blender appears in the list.
 
-   ![Inside the Blender 5.3 folder: pick blender (Application, about 124 MB), not blender-launcher](../../assets/windows/shots/add-app-blender-exe.png)
-   ![Blender added to the Graphics list, with its path to Blender 5.3 blender.exe](../../assets/windows/shots/graphics-blender-added.png)
+![Inside the Blender 5.3 folder: blender (Application, about 124 MB) selected, not blender-launcher](../../assets/windows/shots/add-app-blender-exe.png)
 
-5. Click **Blender** in the list (or the **⌄** arrow at its right end). Its settings open under it.
+![Blender added to the Graphics list, with its path to Blender 5.3 blender.exe](../../assets/windows/shots/graphics-blender-added.png)
 
-   ![Blender's settings opened: GPU preference says Let Windows decide](../../assets/windows/shots/graphics-blender-gpu-preference.png)
+7. Click **Blender** in the list (or the **⌄** arrow at its right end). Its settings open under it, and **GPU preference** says **Let Windows decide**.
 
-   Click the **GPU preference** box (it says **Let Windows decide**) and choose **High Performance (NVIDIA GeForce RTX …)**. Don't pick **Power Saving (Intel Graphics)**: that's the small, slow chip. The NVIDIA card's name now shows in the box. Leave the other settings as they are.
+![Blender's settings opened: GPU preference says Let Windows decide](../../assets/windows/shots/graphics-blender-gpu-preference.png)
 
-   ![The GPU preference choices: Let Windows decide, Power Saving (Intel Graphics), and High Performance (NVIDIA GeForce RTX)](../../assets/windows/shots/graphics-gpu-preference-choices.png)
-6. Windows says you'll need to restart the app to see your changes. Blender is already closed, so this is done.
+8. Click the **GPU preference** box and choose **High Performance (NVIDIA GeForce RTX …)**. Don't pick **Power Saving (Intel Graphics)**: that's the small, slow chip. The NVIDIA card's name now shows in the box. Leave the other settings as they are.
+
+![The GPU preference choices: Let Windows decide, Power Saving (Intel Graphics), and High Performance (NVIDIA GeForce RTX)](../../assets/windows/shots/graphics-gpu-preference-choices.png)
+
+9. Windows says you'll need to restart the app to see your changes. Blender is already closed, so this is done.
 
 - [ ] Blender is in the Graphics list
 - [ ] It says High performance, with the NVIDIA card's name
@@ -124,7 +127,7 @@ Your laptop may already be set up this way. If OptiX is already highlighted and 
 2. Tick the **NVIDIA GeForce RTX** card (**5070 Ti** on a laptop, **5060 Ti** on a desktop).
 3. If anything else is ticked (the CPU, such as **Intel Core Ultra 7**, or Intel graphics), untick it. Only the RTX card is ticked now.
 
-   ![Preferences → System: Cycles Render Devices set to OptiX, NVIDIA GeForce RTX 5060 Ti ticked, Intel Core Ultra 7 265 unticked](../../assets/blender5.3/shots/preferences-system-cycles-optix.png)
+![Preferences → System: Cycles Render Devices set to OptiX, NVIDIA GeForce RTX 5060 Ti ticked, Intel Core Ultra 7 265 unticked](../../assets/blender5.3/shots/preferences-system-cycles-optix.png)
 
 4. Blender saves Preferences by itself. To be sure, click the **☰** menu at the bottom left of the Preferences window: if **Auto-Save Preferences** has a tick, you're done; if not, choose **Save Preferences**.
 5. Close the Preferences window.

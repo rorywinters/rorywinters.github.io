@@ -267,3 +267,31 @@
     var le = document.createElement('script'); le.src = base + 'assets/lesson-end.js?v=20261201d'; document.body.appendChild(le);
   }).catch(function () { root.innerHTML = '<p>Sorry, this lesson could not be loaded.</p>'; });
 })();
+
+// Click a screenshot to see it full screen (Rory, Dec 4, 2026). Click again, or press Esc, to close.
+(function () {
+  if (window.__shotZoom) return; window.__shotZoom = true;
+  var css = document.createElement('style');
+  css.textContent = 'details.shot img, figure.fig img { cursor: zoom-in; }' +
+    '.shotzoom { position: fixed; inset: 0; z-index: 2147482000; background: rgba(10,12,16,.92); display: flex; align-items: center; justify-content: center; cursor: zoom-out; padding: 2vh 2vw; box-sizing: border-box; }' +
+    '.shotzoom img { max-width: 96vw; max-height: 96vh; width: auto; height: auto; object-fit: contain; border-radius: 6px; box-shadow: 0 8px 40px rgba(0,0,0,.6); background: #fff; }' +
+    '.shotzoom img.small { min-width: min(90vw, 1200px); }' +
+    '.shotzoom span { position: fixed; top: 10px; right: 14px; color: #fff; font: 600 15px system-ui, sans-serif; background: rgba(0,0,0,.5); padding: 6px 12px; border-radius: 8px; }';
+  document.head.appendChild(css);
+  function close() { var z = document.querySelector('.shotzoom'); if (z) z.remove(); document.removeEventListener('keydown', onKey); }
+  function onKey(e) { if (e.key === 'Escape') close(); }
+  document.addEventListener('click', function (e) {
+    var im = e.target.closest && e.target.closest('details.shot img, figure.fig img');
+    if (!im) return;
+    e.preventDefault();
+    var z = document.createElement('div'); z.className = 'shotzoom';
+    var big = document.createElement('img'); big.src = im.currentSrc || im.src; big.alt = im.alt || '';
+    // Small screenshots are blown up to fill most of the screen, so the details are easy to see.
+    if (im.naturalWidth && im.naturalWidth < window.innerWidth * 0.6) big.className = 'small';
+    z.appendChild(big);
+    var t = document.createElement('span'); t.textContent = 'Close ✕ (click or Esc)'; z.appendChild(t);
+    z.addEventListener('click', close);
+    document.addEventListener('keydown', onKey);
+    document.body.appendChild(z);
+  });
+})();
