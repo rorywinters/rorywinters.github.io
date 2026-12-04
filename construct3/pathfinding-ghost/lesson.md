@@ -57,7 +57,7 @@ The ghost's **Max speed** and the **every 1 second** (Parts 3 and 4) are amber. 
 
 ### Where things are
 
-Same places as in [Lesson 14](../tilemap-maze/): **Layout 1** and **Event sheet 1** tabs along the top of the middle area, **Properties Bar** on the left, **Project Bar** top-right, **Behaviors** link in the Properties Bar, **Preview** ![Preview button](../../assets/construct3/icon-preview.png) on the main toolbar.
+Same places as in [Lesson 14](../tilemap-maze/): **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) and **Event sheet 1** tabs along the top of the middle area, **Properties Bar** on the left, **Project Bar** top-right, **Behaviors** link in the Properties Bar, **Preview** ![Preview button](../../assets/construct3/icon-preview.png) on the main toolbar.
 
 ```brief
 Part 1 · Open your maze
@@ -135,7 +135,7 @@ Pathfinding works in two steps: **ask** for a route, then **go** when it's ready
 | --- | --- |
 | System → **Every X seconds** → **1** | Ghost → **Find path** → X `Rover.X`, Y `Rover.Y` |
 
-1. Click the **Event sheet 1** tab. **Add event** → **System** → **Every X seconds** (in the **Time** group). Type **1** in **Interval (seconds)** and click **Done**. The event reads **Every 1.0 seconds**.
+1. Click the **Event sheet 1** tab. **Add event** → **System** ![System icon: a blue gear](../../assets/construct3/icon-system.png) → **Every X seconds** (in the **Time** group). Type **1** in **Interval (seconds)** and click **Done**. The event reads **Every 1.0 seconds**.
 2. **Add action** → **Ghost** → **Find path** (Pathfinding group). Type `Rover.X` in **X** and `Rover.Y` in **Y**. Click **Done**.
 
 ### 4B · Go when the route is ready
@@ -161,7 +161,7 @@ Pathfinding works in two steps: **ask** for a route, then **go** when it's ready
 | Rover → **On collision with another object** → Ghost | System → **Restart layout** |
 
 1. **Add event** → **Rover** → **On collision with another object** → **Ghost** → **Done**.
-2. **Add action** → **System** → **Restart layout**.
+2. **Add action** → **System** ![System icon: a blue gear](../../assets/construct3/icon-system.png) → **Restart layout**.
 3. **Preview** ![Preview button](../../assets/construct3/icon-preview.png). Let the ghost catch you. The maze starts again with the rover top-left and the ghost top-right. Then try to reach the coin before it catches you.
 
 - [ ] **Rover On collision with Ghost → Restart layout**

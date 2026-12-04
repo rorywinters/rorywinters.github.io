@@ -52,7 +52,7 @@ A quick game that needs only one finger. The bird uses the **Bullet** ![Bullet i
 
 ### Where things are
 
-Same places as in [Lesson 17](../space-ship-fires/#part1): **Layout 1** and **Event sheet 1** tabs along the top of the middle area, **Properties Bar** on the left, **Project Bar** top-right (project name for Sampling), **Layers Bar** bottom-right, **Preview** ![Preview button](../../assets/construct3/icon-preview.png) on the main toolbar, the **device toolbar** (F12, then Ctrl + Shift + M in the preview window) as in [Lesson 10.5](../play-on-phone/#part2).
+Same places as in [Lesson 17](../space-ship-fires/#part1): **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) and **Event sheet 1** tabs along the top of the middle area, **Properties Bar** on the left, **Project Bar** top-right (project name for Sampling), **Layers Bar** bottom-right, **Preview** ![Preview button](../../assets/construct3/icon-preview.png) on the main toolbar, the **device toolbar** (F12, then Ctrl + Shift + M in the preview window) as in [Lesson 10.5](../play-on-phone/#part2).
 
 ```brief
 Part 1 · Start the project
@@ -82,7 +82,7 @@ Harder | Pipe Bullet Speed 160 · Every 1.6 seconds
 | Project Sampling | Nearest |
 
 1. Go to [editor.construct.net](https://editor.construct.net/), log in if you can, and click **New project**: Name **Flappy**, Viewport **640** × **360**, **Create**.
-2. **Layout 1** → **Size 640, 360**. **Layer 0** → Transparent off, Background color **135, 206, 235**. Project name → **Sampling Nearest**. These are the same steps as [Lesson 17, Part 1](../space-ship-fires/#part1).
+2. **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) → **Size 640, 360**. **Layer 0** → Transparent off, Background color **135, 206, 235**. Project name → **Sampling Nearest**. These are the same steps as [Lesson 17, Part 1](../space-ship-fires/#part1).
 
 - [ ] A sky-blue 640 × 360 project called Flappy, Sampling Nearest
 
@@ -168,7 +168,7 @@ Quick notes: 32 × 400 stretches the 16 × 16 piece 25 times taller; the stripes
 Quick notes: GapY is the middle of the gap. Each pipe is 400 tall, so its middle is 270 away: 200 (half the pipe) + 70 (half of the 140 gap). 180° is straight left.
 
 1. On Event sheet 1, add the global variables **GapY** and **Score** (Number, 0). On Layout 1, insert the **ScoreText** Text with the values in the first table.
-2. **Add event** → **System** → **Every X seconds** → **2**.
+2. **Add event** → **System** ![System icon: a blue gear](../../assets/construct3/icon-system.png) → **Every X seconds** → **2**.
 3. Add the seven actions from the second table, in order.
 4. **Preview** ![Preview button](../../assets/construct3/icon-preview.png). Every 2 seconds a top pipe and a bottom pipe slide in from the right with a gap between them, each pair at a different height. The number at the top counts the pairs. Flap through the gaps.
 

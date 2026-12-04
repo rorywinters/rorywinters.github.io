@@ -124,7 +124,7 @@ Win sound | Win's sheet: On start of layout → Audio Play coin, Volume 0
 
 ### 3B · The Audio object
 
-1. Click the **Layout 1** tab. Double-click the layout → **Audio** → **Insert**. Nothing appears on the layout. **Audio** now shows under **Object types**.
+1. Click the **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) tab. Double-click the layout → **Audio** → **Insert**. Nothing appears on the layout. **Audio** now shows under **Object types**.
 
 - [ ] The Sounds folder lists jump, coin and hurt
 - [ ] **Audio** is under Object types

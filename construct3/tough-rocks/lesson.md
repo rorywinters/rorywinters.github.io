@@ -45,7 +45,7 @@ The rock's **Health 3** and the ship's **Lives 3** are amber. Moving the effects
 
 ### Where things are
 
-Same places as in [Lesson 19](../explosions/): **Layout 1** and **Event sheet 1** tabs along the top of the middle area, **Properties Bar** on the left, **Project Bar** top-right, **Behaviors** link and **Instance variables** link in the Properties Bar, **Preview** ![Preview button](../../assets/construct3/icon-preview.png) on the main toolbar.
+Same places as in [Lesson 19](../explosions/): **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) and **Event sheet 1** tabs along the top of the middle area, **Properties Bar** on the left, **Project Bar** top-right, **Behaviors** link and **Instance variables** link in the Properties Bar, **Preview** ![Preview button](../../assets/construct3/icon-preview.png) on the main toolbar.
 
 ```brief
 Part 1 · Open your game
@@ -160,7 +160,7 @@ Quick notes: the same six actions you just deleted, now in an event that only pi
 | | System → Set value → Lives, 3 |
 | | System → Restart layout |
 
-1. **Add event** → **System** → **Compare variable** → **Lives**, **≤**, **0**. Add the three actions, as in [Lesson 7, Part 5](../three-lives/#part5).
+1. **Add event** → **System** ![System icon: a blue gear](../../assets/construct3/icon-system.png) → **Compare variable** → **Lives**, **≤**, **0**. Add the three actions, as in [Lesson 7, Part 5](../three-lives/#part5).
 2. **Preview** ![Preview button](../../assets/construct3/icon-preview.png). Let three rocks hit the ship. Each crash bursts and takes a life; the third restarts with **Score: 0** and **Lives: 3**.
 
 - [ ] **Lives: 3** shows at the top-right in white

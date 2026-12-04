@@ -86,7 +86,7 @@ Lives too | WinText: … & " coins with " & Lives & " lives left"
 ## Part 1 · Open your platformer
 
 1. Go to [editor.construct.net](https://editor.construct.net/) (log in first if you used a cloud save).
-2. **Menu → Project → Open**, pick your scrolling game from Lesson 8. It opens on the **Layout 1** tab.
+2. **Menu → Project → Open**, pick your scrolling game from Lesson 8. It opens on the **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) tab.
 3. **Preview** ![Preview button](../../assets/construct3/icon-preview.png): the camera follows and the counters stay put. Close the preview tab.
 
 - [ ] Your scrolling platformer is open on the Layout 1 tab
@@ -174,7 +174,7 @@ Both: **Horizontal alignment Center**, so the words sit in the middle of the scr
 Quick notes: the spaces inside the quotes keep the words apart · Score still holds the coins from Layout 1.
 
 1. Click the **Event sheet 2** tab (or double-click **Event sheet 2** in the Project Bar). It's empty.
-2. **Add event** → **System** → **On start of layout** ![Trigger: green arrow](../../assets/construct3/icon-trigger.png) (in the **Start & end** group) → it's added straight away.
+2. **Add event** → **System** ![System icon: a blue gear](../../assets/construct3/icon-system.png) → **On start of layout** ![Trigger: green arrow](../../assets/construct3/icon-trigger.png) (in the **Start & end** group) → it's added straight away.
 3. **Add action** → **WinText** → **Set text**. Type `"You collected " & Score & " coins"` and click **Done**.
 4. Click the **Win** tab and click **Preview** ![Preview button](../../assets/construct3/icon-preview.png). The Win screen opens on its own and reads **You collected 0 coins** (you didn't play Layout 1 this time, so Score is 0). Close the preview tab.
 
@@ -188,10 +188,10 @@ Quick notes: the spaces inside the quotes keep the words apart · Score still ho
 | New | Player → **On collision with another object** → Flag | System → **Go to layout** → **Win** |
 
 1. Click the **Event sheet 1** tab. **Add event** → **Player** → **On collision with another object** → **Flag** → **Done**.
-2. **Add action** → **System** → **Go to layout** (in the **Layout** group). Pick **Win** and click **Done**.
-3. Click the **Layout 1** tab, then **Preview** ![Preview button](../../assets/construct3/icon-preview.png). Play the level and touch the flag. The Win screen appears: **You win!** and **You collected 7 coins** (or however many you got).
+2. **Add action** → **System** ![System icon: a blue gear](../../assets/construct3/icon-system.png) → **Go to layout** (in the **Layout** group). Pick **Win** and click **Done**.
+3. Click the **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) tab, then **Preview** ![Preview button](../../assets/construct3/icon-preview.png). Play the level and touch the flag. The Win screen appears: **You win!** and **You collected 7 coins** (or however many you got).
 
-> **Pick the right one:** Preview from the **Layout 1** tab to play the level. Preview always starts on the layout whose tab is open.
+> **Pick the right one:** Preview from the **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) tab to play the level. Preview always starts on the layout whose tab is open.
 
 - [ ] Event sheet 1 has **Player On collision with Flag** → Go to layout Win
 - [ ] In Preview, touching the flag opens the Win screen with your coin count
@@ -217,7 +217,7 @@ Optional. Show the lives left too.
 | --- | --- |
 | The flag shows two flags side by side | Use **From Sheet** with Columns 2 (2A). |
 | The flag is frozen on the screen while the level scrolls | It's on HUD. Right-click it → **Move to layer → Layer 0**. |
-| Preview starts on the Win screen | The Win tab was open. Click **Layout 1**'s tab, then Preview. |
+| Preview starts on the Win screen | The Win tab was open. Click **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png)'s tab, then Preview. |
 | The Win screen says nothing under **You win!** | Win's **Event sheet** isn't Event sheet 2, or the On start of layout event is on Event sheet 1 (3B, Part 4). |
 | It always says **0 coins** after a win | You previewed from the Win tab. Preview from Layout 1 and play. |
 | Touching the flag does nothing | The event names the wrong object, or starts with Flag. Make it from **Player** (Part 5). |

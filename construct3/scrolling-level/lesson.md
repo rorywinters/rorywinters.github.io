@@ -49,7 +49,7 @@ The **platform positions** (Part 5) are amber. The **HUD layer** (Part 4) is red
 
 | Thing | Where on the screen |
 | --- | --- |
-| **Layout 1** and **Event sheet 1** tabs | Along the top of the middle area |
+| **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) and **Event sheet 1** tabs | Along the top of the middle area |
 | **Properties Bar** | Left side panel |
 | **Project Bar** (Layouts, Object types) | Top-right panel |
 | **Layers Bar** | Bottom-right panel. Lists **Layer 0** now. |
@@ -80,7 +80,7 @@ No running off the left | Player → Add Bound to layout
 ## Part 1 · Open your platformer
 
 1. Go to [editor.construct.net](https://editor.construct.net/) (log in first if you used a cloud save).
-2. **Menu → Project → Open**, pick your lives game from Lesson 7. It opens on the **Layout 1** tab.
+2. **Menu → Project → Open**, pick your lives game from Lesson 7. It opens on the **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) tab.
 3. **Preview** ![Preview button](../../assets/construct3/icon-preview.png): coins, slime and lives all work. Close the preview tab.
 
 - [ ] Your lives platformer is open
@@ -94,7 +94,7 @@ No running off the left | Player → Add Bound to layout
 
 Quick notes: 3840 is 3 × 1280. The height stays 720, so the level is three screens wide and one screen tall. The viewport stays 1280 × 720.
 
-1. In the **Project Bar** (top-right panel), open **Layouts** and click **Layout 1**. The Properties Bar (left side panel) shows the layout's settings.
+1. In the **Project Bar** (top-right panel), open **Layouts** and click **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png). The Properties Bar (left side panel) shows the layout's settings.
 2. Find **Size** and click its **▶** arrow. Type **3840** in **Width** and leave **Height** at **720**. Press **Enter**. The layout's white area stretches far to the right of the dotted rectangle (the dotted rectangle is still one screen).
 3. Hold **Ctrl** and scroll the mouse wheel down over the layout to zoom out until you see the whole long layout. Your platforms are all on the left third.
 
@@ -103,7 +103,7 @@ Quick notes: 3840 is 3 × 1280. The height stays 720, so the level is three scre
 
 ## Part 3 · The camera follows
 
-1. On the **Layout 1** tab, click the **player**. Check the top of the Properties Bar says **Player**.
+1. On the **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) tab, click the **player**. Check the top of the Properties Bar says **Player**.
 2. Click the blue **Behaviors** link → **Add new behavior**. Find **Scroll To** (in the **General** group, or type **Scroll** in the **Search** box). Click it, then **Add**. **Player behaviors** now lists Scroll To. Close the window.
 3. **Preview** ![Preview button](../../assets/construct3/icon-preview.png). Run to the right past the top ground. The view slides along with the player, and you can see the empty sky to the right. Run back left: the view stops at the left edge of the layout. The empty sky is expected: Part 5 fills it with platforms.
 
@@ -135,7 +135,7 @@ Quick notes: the HUD layer must be **above** Layer 0 in the Layers Bar, so the c
 
 ### 4B · Move the counters onto it
 
-1. On the **Layout 1** tab, right-click **Coins: 0** (the CoinText) and choose **Move to layer → HUD**. Nothing seems to move. That's expected: it's in the same spot, now on HUD.
+1. On the **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) tab, right-click **Coins: 0** (the CoinText) and choose **Move to layer → HUD**. Nothing seems to move. That's expected: it's in the same spot, now on HUD.
 2. Do the same for **Lives: 3** (LivesText): right-click it → **Move to layer → HUD**.
 3. Do the same for the **heart**: right-click it → **Move to layer → HUD**.
 4. Check: click **CoinText**. In the Properties Bar, **Layer** reads **HUD**. Do the same for LivesText and the heart.
@@ -225,7 +225,7 @@ Optional. Stop the player running off the left edge of the layout.
 
 | Problem | Fix |
 | --- | --- |
-| The layout didn't get wider | You changed the Size of an object, not of Layout 1. Click **Layout 1** in the Project Bar first (Part 2). |
+| The layout didn't get wider | You changed the Size of an object, not of Layout 1. Click **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) in the Project Bar first (Part 2). |
 | The camera doesn't move | Scroll To is on the wrong object, or missing. Check **Player behaviors** (Part 3). |
 | The counters still scroll away | They're still on Layer 0, or HUD's Parallax isn't 0, 0 (Part 4). |
 | The whole game is hidden behind a colour | HUD's **Transparent** is unticked. Tick it (4A). |

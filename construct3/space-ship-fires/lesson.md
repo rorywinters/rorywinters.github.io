@@ -55,7 +55,7 @@ The laser **speed** and **every 0.3 seconds** (Parts 3 and 4) are amber. The las
 
 | Thing | Where on the screen |
 | --- | --- |
-| **Layout 1** and **Event sheet 1** tabs | Along the top of the middle area |
+| **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) and **Event sheet 1** tabs | Along the top of the middle area |
 | **Properties Bar** | Left side panel |
 | **Project Bar** | Top-right panel (project name at the top for Sampling) |
 | **Layers Bar** | Bottom-right panel |
@@ -90,7 +90,7 @@ Double shot | Same event: Laser Set X Ship.X - 10 | Spawn Laser again · angle o
 Quick notes: the same set-up as the Maze in [Lesson 14, Part 1](../tilemap-maze/#part1), with a dark blue background.
 
 1. Go to [editor.construct.net](https://editor.construct.net/) and log in if you have an account. Click **New project**, name it **Space**, Viewport size **640** and **360**, **Create**.
-2. In the **Project Bar** (top-right panel), click **Layout 1** and set **Size** to **640, 360** in the **Properties Bar** (left side panel).
+2. In the **Project Bar** (top-right panel), click **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) and set **Size** to **640, 360** in the **Properties Bar** (left side panel).
 3. In the **Layers Bar** (bottom-right panel), click **Layer 0**: untick **Transparent**, set **Background color** to **16, 16, 40**. The layout turns dark blue.
 4. Click the project name (**Space**) at the top of the Project Bar and set **Sampling** to **Nearest**.
 
@@ -139,7 +139,7 @@ Quick notes: the same idea as the Pong paddle ([Pong, step 7B](../../pong/#part7
 
 Quick notes: **Set angle** unticked keeps the laser upright; Part 4 sends it up the screen. Each laser is spawned by the ship, so the one you insert here is only a **pattern**. Construct copies new objects from one placed on a layout, so this pattern stays in the project, parked just outside the layout where the player never sees it. When the game starts, Destroy outside layout removes it.
 
-1. On the **Layout 1** tab, double-click → **Sprite** → Name **Laser** → **Insert** → click the layout. **Load an image from a file** → **laser.png**. Close the editor. Type **Size 8, 16**.
+1. On the **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) tab, double-click → **Sprite** → Name **Laser** → **Insert** → click the layout. **Load an image from a file** → **laser.png**. Close the editor. Type **Size 8, 16**.
 2. **Behaviors** → **Add new behavior** → **Bullet** ![Bullet icon](../../assets/construct3/icon-bullet.png) (Movements) → **Add**. Then **Add new behavior** again → **Destroy outside layout** (in the **Attributes** group) → **Add**. Close the window. **Laser behaviors** lists both.
 3. Under **Bullet** ![Bullet icon](../../assets/construct3/icon-bullet.png) in the Properties Bar, type **400** in **Speed** and untick **Set angle**.
 4. With the laser still selected, type **Position -100, -100**. It jumps off the top-left corner of the layout. (Hold **Ctrl** and scroll the mouse wheel down to zoom out if you want to see it waiting there.)
@@ -158,7 +158,7 @@ Quick notes: **Set angle** unticked keeps the laser upright; Part 4 sends it up 
 
 Quick notes: 270° is straight up in Construct (0° is right, 90° is down). After Spawn, the next action works on the new laser only.
 
-1. **Add event** → **System** → **Every X seconds** → **0.3** → **Done**.
+1. **Add event** → **System** ![System icon: a blue gear](../../assets/construct3/icon-system.png) → **Every X seconds** → **0.3** → **Done**.
 2. **Add action** → **Ship** → **Spawn another object** (in the **Misc** group). Pick **Laser** in **Object**, type **0** in **Layer** and **0** in **Image point**. Click **Done**.
 3. **Add action** → **Laser** → **Set angle of motion** (Bullet group) → **270** → **Done**.
 4. **Preview** ![Preview button](../../assets/construct3/icon-preview.png). Lasers stream up from the ship's middle, about three a second, and vanish off the top. Move the ship: the lasers come from wherever it is.

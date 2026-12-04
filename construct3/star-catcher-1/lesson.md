@@ -56,7 +56,7 @@ The timings (**0.8**, **2** and **5** seconds) and **FallSpeed** numbers are amb
 
 ### Where things are
 
-Same places as in [Lesson 17](../space-ship-fires/#part1): **Layout 1** and **Event sheet 1** tabs along the top of the middle area, **Properties Bar** on the left, **Project Bar** top-right, **Layers Bar** bottom-right, **Behaviors** and **Instance variables** links in the Properties Bar, **Preview** ![Preview button](../../assets/construct3/icon-preview.png), the **device toolbar** (F12, then Ctrl + Shift + M in the preview window) as in [Lesson 10.5](../play-on-phone/#part2).
+Same places as in [Lesson 17](../space-ship-fires/#part1): **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) and **Event sheet 1** tabs along the top of the middle area, **Properties Bar** on the left, **Project Bar** top-right, **Layers Bar** bottom-right, **Behaviors** and **Instance variables** links in the Properties Bar, **Preview** ![Preview button](../../assets/construct3/icon-preview.png), the **device toolbar** (F12, then Ctrl + Shift + M in the preview window) as in [Lesson 10.5](../play-on-phone/#part2).
 
 ```brief
 Part 1 · Start the project
@@ -89,7 +89,7 @@ More stars later | Every 0.8 → Every 0.6 · Bombs every 1.5
 | Project Sampling | Nearest |
 
 1. Go to [editor.construct.net](https://editor.construct.net/) and click **New project**: Name **Catcher**, Viewport **360** wide and **640** tall, **Create**. The dotted rectangle is tall and thin, like an upright phone.
-2. **Layout 1** Size **360, 640**; **Layer 0** Transparent off, colour **20, 24, 60**; project **Sampling Nearest**, as in [Lesson 17, Part 1](../space-ship-fires/#part1).
+2. **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) Size **360, 640**; **Layer 0** Transparent off, colour **20, 24, 60**; project **Sampling Nearest**, as in [Lesson 17, Part 1](../space-ship-fires/#part1).
 
 - [ ] A tall, dark-blue 360 × 640 project called Catcher, Sampling Nearest
 

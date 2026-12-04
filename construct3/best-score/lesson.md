@@ -105,7 +105,7 @@ Local Storage doesn't answer straight away, so this is done in two steps: **ask*
 | New | System → **On start of layout** ![Trigger: green arrow](../../assets/construct3/icon-trigger.png) | LocalStorage → **Get item** → Key `"best"` |
 
 1. Double-click **Title sheet** under **Event sheets** in the Project Bar.
-2. **Add event** → **System** → **On start of layout** ![Trigger: green arrow](../../assets/construct3/icon-trigger.png).
+2. **Add event** → **System** ![System icon: a blue gear](../../assets/construct3/icon-system.png) → **On start of layout** ![Trigger: green arrow](../../assets/construct3/icon-trigger.png).
 3. **Add action** → **LocalStorage** → **Get item**. In **Key**, type `"best"` (with the quotes). Click **Done**.
 
 - [ ] Title sheet has **On start of layout → LocalStorage Get item "best"**

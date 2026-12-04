@@ -7,7 +7,7 @@
 import glob, re, sys
 
 problems = []
-for p in sorted(glob.glob('*/*/lesson.md')):
+for p in sorted((glob.glob('*/*/lesson.md') + glob.glob('*/lesson.md'))):
     s = open(p, encoding='utf-8').read()
     fm = s.split('\n---\n', 1)[0]
     body = s[len(fm):]

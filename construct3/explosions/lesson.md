@@ -54,7 +54,7 @@ The Particles **Rate 30** (Part 2) is amber: hundreds of particles at once can s
 
 ### Where things are
 
-Same places as in [Lesson 18](../falling-rocks/): **Layout 1** and **Event sheet 1** tabs along the top of the middle area, **Properties Bar** on the left, **Project Bar** top-right, **Behaviors** link in the Properties Bar, **Preview** ![Preview button](../../assets/construct3/icon-preview.png) on the main toolbar.
+Same places as in [Lesson 18](../falling-rocks/): **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) and **Event sheet 1** tabs along the top of the middle area, **Properties Bar** on the left, **Project Bar** top-right, **Behaviors** link in the Properties Bar, **Preview** ![Preview button](../../assets/construct3/icon-preview.png) on the main toolbar.
 
 ```brief
 Part 1 · Open your game

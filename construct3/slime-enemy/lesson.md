@@ -55,7 +55,7 @@ No coins game yet? Do [Lesson 5](../collect-coins/) first. This lesson needs its
 
 ### Where things are
 
-Same places as in [Lesson 5](../collect-coins/): **Layout 1** and **Event sheet 1** tabs along the top of the middle area, **Properties Bar** on the left, **Project Bar** (Object types) top-right, the **Animations Editor** frames panel bottom middle, **Preview** ![Preview button](../../assets/construct3/icon-preview.png) on the main toolbar. The **Behaviors** link is in the Properties Bar, **Behaviors** group.
+Same places as in [Lesson 5](../collect-coins/): **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) and **Event sheet 1** tabs along the top of the middle area, **Properties Bar** on the left, **Project Bar** (Object types) top-right, the **Animations Editor** frames panel bottom middle, **Preview** ![Preview button](../../assets/construct3/icon-preview.png) on the main toolbar. The **Behaviors** link is in the Properties Bar, **Behaviors** group.
 
 ```brief
 Part 1 · Open your platformer
@@ -76,7 +76,7 @@ Second slime | Drag Slime from Object types · 480, 487 | Same Sine, so it patro
 ## Part 1 · Open your platformer
 
 1. Go to [editor.construct.net](https://editor.construct.net/) (log in first if you used a cloud save).
-2. **Menu → Project → Open** and pick your coins game from Lesson 5. It opens on the **Layout 1** tab.
+2. **Menu → Project → Open** and pick your coins game from Lesson 5. It opens on the **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) tab.
 3. **Preview** ![Preview button](../../assets/construct3/icon-preview.png): the coins spin and count up. Close the preview tab.
 
 - [ ] Your coins platformer is open
@@ -96,7 +96,7 @@ Second slime | Drag Slime from Object types · 480, 487 | Same Sine, so it patro
 
 Quick notes: the same steps as the Coin in [Lesson 5, step 2A](../collect-coins/#part2), with Columns 2 and Speed 3.
 
-1. On the **Layout 1** tab (middle of the screen), double-click an empty part of the layout. Click **Sprite**, type **Slime** in **Name**, click **Insert**, then click on the layout. The **Animations Editor** opens.
+1. On the **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) tab (middle of the screen), double-click an empty part of the layout. Click **Sprite**, type **Slime** in **Name**, click **Insert**, then click on the layout. The **Animations Editor** opens.
 2. Right-click an empty white spot in the **Animation 1 Frames** panel (bottom middle) → **Import Frames** → **From Sheet**. Pick **slime.png**.
 3. Type **2** in **Columns**. Check **Rows 1**, **Width 16**, **Height 16**. Click **Add all frames** ![Add all frames button: a 3 by 3 grid](../../assets/construct3/icon-add-all-frames.png). Two slimes appear along the bottom, numbered 0 and 1.
 4. Click **Import frames**. The panel reads **(3)**. Right-click the empty **frame 0** → **Delete**. It reads **(2)**.
@@ -150,8 +150,8 @@ In words: *when the player touches the slime, set the score back to 0 and start 
 | | System → **Restart layout** |
 
 1. Click the **Event sheet 1** tab. Click **Add event** (bottom of the sheet). Double-click **Player**, then **On collision with another object**. Pick **Slime** in **Object** and click **Done**. The event reads **Player On collision with Slime**.
-2. Click **Add action** on that event. Double-click **System**, then **Set value** (in the **Global & local variables** group). Pick **Score**, type **0** in **Value**, and click **Done**.
-3. Click **Add action** again. Double-click **System**, then **Restart layout** (in the **Layout** group). It has no settings, so it's added straight away. The event now has two actions.
+2. Click **Add action** on that event. Double-click **System** ![System icon: a blue gear](../../assets/construct3/icon-system.png), then **Set value** (in the **Global & local variables** group). Pick **Score**, type **0** in **Value**, and click **Done**.
+3. Click **Add action** again. Double-click **System** ![System icon: a blue gear](../../assets/construct3/icon-system.png), then **Restart layout** (in the **Layout** group). It has no settings, so it's added straight away. The event now has two actions.
 4. **Preview** ![Preview button](../../assets/construct3/icon-preview.png). Collect a coin or two, then run into the slime. Everything jumps back to the start: the player at the left, all four coins back, and **Coins: 0**.
 
 > **Test tip:** climb to the top ground and walk into the slime.

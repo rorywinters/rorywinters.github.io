@@ -52,7 +52,7 @@ The rock **Speed 120** and **every 1 second** (Parts 2 and 3) are amber. **Y 0**
 
 ### Where things are
 
-Same places as in [Lesson 17](../space-ship-fires/): **Layout 1** and **Event sheet 1** tabs along the top of the middle area, **Properties Bar** on the left, **Project Bar** top-right, **Behaviors** link in the Properties Bar, **Preview** ![Preview button](../../assets/construct3/icon-preview.png) on the main toolbar.
+Same places as in [Lesson 17](../space-ship-fires/): **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) and **Event sheet 1** tabs along the top of the middle area, **Properties Bar** on the left, **Project Bar** top-right, **Behaviors** link in the Properties Bar, **Preview** ![Preview button](../../assets/construct3/icon-preview.png) on the main toolbar.
 
 ```brief
 Part 1 · Open your game
@@ -111,8 +111,8 @@ Quick notes: the same set-up as the laser in [Lesson 17, Part 3](../space-ship-f
 
 Quick notes: 90° is straight down. Y 0 puts the new rock half above the top edge, so it slides into view.
 
-1. Click the **Event sheet 1** tab. **Add event** → **System** → **Every X seconds** → **1** → **Done**.
-2. **Add action** → **System** → **Create object** (in the **General** group). Object **Rock**, Layer **0**, X `random(16, 624)`, Y **0**. **Done**.
+1. Click the **Event sheet 1** tab. **Add event** → **System** ![System icon: a blue gear](../../assets/construct3/icon-system.png) → **Every X seconds** → **1** → **Done**.
+2. **Add action** → **System** ![System icon: a blue gear](../../assets/construct3/icon-system.png) → **Create object** (in the **General** group). Object **Rock**, Layer **0**, X `random(16, 624)`, Y **0**. **Done**.
 3. **Add action** → **Rock** → **Set angle of motion** → **90** → **Done**.
 4. **Preview** ![Preview button](../../assets/construct3/icon-preview.png). A rock appears somewhere along the top every second and falls past the ship. Each one starts in a different place. Lasers go straight through them for now.
 
@@ -129,7 +129,7 @@ Quick notes: 90° is straight down. Y 0 puts the new rock half above the top edg
 | Text **ScoreText** | Position 10, 6 · Size 200, 30 · Text `Score: 0` · font size 18 · Color white |
 
 1. On **Event sheet 1**, right-click an empty spot → **Add global variable** → **Score**, Number, **0** → **OK**.
-2. On **Layout 1**, insert a **Text** named **ScoreText**. Type its Position, Size, Text and font size from the table. Click **Color** and choose **white**, so it shows on the dark background.
+2. On **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png), insert a **Text** named **ScoreText**. Type its Position, Size, Text and font size from the table. Click **Color** and choose **white**, so it shows on the dark background.
 
 ### 4B · Laser hits rock
 
@@ -155,7 +155,7 @@ Quick notes: 90° is straight down. Y 0 puts the new rock half above the top edg
 | | System → **Restart layout** |
 
 1. **Add event** → **Ship** → **On collision with another object** → **Rock** → **Done**.
-2. **Add action** → **System** → **Set value** → **Score**, **0**. **Add action** → **System** → **Restart layout**.
+2. **Add action** → **System** ![System icon: a blue gear](../../assets/construct3/icon-system.png) → **Set value** → **Score**, **0**. **Add action** → **System** ![System icon: a blue gear](../../assets/construct3/icon-system.png) → **Restart layout**.
 3. **Preview** ![Preview button](../../assets/construct3/icon-preview.png). Let a rock hit the ship. The game starts again with **Score: 0**.
 
 - [ ] **Ship On collision with Rock → Set value Score 0 → Restart layout**

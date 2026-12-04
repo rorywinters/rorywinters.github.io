@@ -31,7 +31,7 @@ def body_lines(text):
         if l.startswith('```'): code = not code; yield i, l, False; continue
         yield i, l, not code and not l.startswith('#')
 
-lessons = sorted(glob.glob('*/*/lesson.md'))
+lessons = sorted((glob.glob('*/*/lesson.md') + glob.glob('*/lesson.md')))
 learned = collections.defaultdict(lambda: collections.defaultdict(collections.Counter))
 for p in lessons:
     text = open(p, encoding='utf-8').read()
@@ -73,6 +73,8 @@ for p in lessons:
             icon = pick(part_folder, m.group(1).strip(), l)
             if not icon: return m.group(0)
             added[0] += 1
+            # icons are learned from lessons at different folder depths: rebuild the path for this lesson
+            icon = re.sub(r'\]\((?:\.\./)+assets/', '](' + '../' * p.count('/') + 'assets/', icon)
             return m.group(0) + ' ' + icon
         lines[i] = BOLD.sub(sub, l)
     if added[0]:

@@ -49,7 +49,7 @@ Missing a picture from Piskel? Use these examples. Click a file name to download
 
 | Thing | Where on the screen |
 | --- | --- |
-| **Layout 1** and **Event sheet 1** tabs | Along the top of the middle area |
+| **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) and **Event sheet 1** tabs | Along the top of the middle area |
 | **Properties Bar** | Left side panel. Shows the settings of whatever you clicked. |
 | **Project Bar** (**Object types**) | Top-right panel |
 | **Behaviors** link | Properties Bar, **Behaviors** group, beside **Add / edit** |
@@ -82,7 +82,7 @@ Faster ride | block Sine Period 2
 You don't start from scratch. You open the platformer you already built and saved.
 
 1. Go to [editor.construct.net](https://editor.construct.net/). If you used a cloud save, log in first.
-2. Choose **Menu → Project → Open**, then pick where your project is: your cloud save, or the .c3p file you downloaded (check your Downloads folder). Your platformer opens on the **Layout 1** tab (middle of the screen), with the player, the ground, the log and the block.
+2. Choose **Menu → Project → Open**, then pick where your project is: your cloud save, or the .c3p file you downloaded (check your Downloads folder). Your platformer opens on the **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) tab (middle of the screen), with the player, the ground, the log and the block.
 3. Look in the **Project Bar** (top-right panel) under **Object types**. You should see **Player**, **ground**, **log** and **block**.
 4. Click **Preview** ![Preview button: a black play triangle](../../assets/construct3/icon-preview.png) (the play button at the top). The player still runs, jumps and lands. Close the preview tab.
 
@@ -107,7 +107,7 @@ Right now every platform is **Solid**: the player bumps its head on the undersid
 
 Quick notes: one platform gets **either** Solid **or** Jump-thru, never both. Behaviours belong to the object type, so every log changes at once.
 
-1. On the **Layout 1** tab, click the **log** once. The Properties Bar (left side panel) shows the log's settings. Check the top of the Properties Bar says **log**, not ground or block.
+1. On the **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) tab, click the **log** once. The Properties Bar (left side panel) shows the log's settings. Check the top of the Properties Bar says **log**, not ground or block.
 2. In the Properties Bar, scroll down to the **Behaviors** group and click the blue **Behaviors** link beside **Add / edit**. A window opens. Its title must read **log behaviors**, and it lists **Solid**.
 
 @figure ../../assets/construct3/properties-behaviors.png The Properties Bar's Behaviors group. The blue Behaviors link beside Add / edit opens the behaviours window.
@@ -174,7 +174,7 @@ Leave the other Sine settings as they are.
 
 Quick notes: the block slides 40 pixels each way from where you placed it (700), so from X 660 to X 740 and back, once every 4 seconds. That keeps both jumps, from the log and onto the top ground, short enough to make.
 
-1. On the **Layout 1** tab, click the **block** once. Check the top of the Properties Bar says **block**.
+1. On the **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) tab, click the **block** once. Check the top of the Properties Bar says **block**.
 2. Click the blue **Behaviors** link (Properties Bar, Behaviors group). The window title must read **block behaviors**, and it lists **Solid**. Leave Solid there.
 3. Click **Add new behavior**. In the **Movements** group, click **Sine** ![Sine behaviour icon: an orange wavy line](../../assets/construct3/icon-sine.png), the wavy line at the bottom beside **Rotate**. Under the list, the description starts with **Sine:**. Click **Add**.
 
@@ -221,7 +221,7 @@ Optional. Try one or both, then Save again.
 | --- | --- | --- |
 | New | Keyboard ![Keyboard icon: a blue keyboard](../../assets/construct3/icon-keyboard.png) → Key is down → Down arrow | Player → Platform → Fall through |
 
-1. **Drop down through a log:** on the **Event sheet 1** tab, click **Add event** at the bottom of the sheet → **Keyboard** ![Keyboard icon: a blue keyboard](../../assets/construct3/icon-keyboard.png) → **Key is down**. Click the key box, press the **Down arrow**, and click **Done**. Then click the grey **Add action** on that row → **Player** → **Fall through** (in the **Platform** ![Platform behaviour icon: an orange running figure](../../assets/construct3/icon-platform-behavior.png) group) → **Done**. Preview, stand on a log and press the Down arrow: the player drops through it. On the ground or the block nothing happens, because they're Solid.
+1. **Drop down through a log:** on the **Event sheet 1** tab, click **Add event** at the bottom of the sheet → **Keyboard** ![Keyboard icon: a blue keyboard](../../assets/construct3/icon-keyboard.png) → **Key is down** ![Keyboard icon: a blue keyboard](../../assets/construct3/icon-keyboard.png). Click the key box, press the **Down arrow**, and click **Done**. Then click the grey **Add action** on that row → **Player** → **Fall through** (in the **Platform** ![Platform behaviour icon: an orange running figure](../../assets/construct3/icon-platform-behavior.png) group) → **Done**. Preview, stand on a log and press the Down arrow: the player drops through it. On the ground or the block nothing happens, because they're Solid.
    - No **Keyboard** ![Keyboard icon: a blue keyboard](../../assets/construct3/icon-keyboard.png) in the Add condition list? Your game came from Lesson 1. Insert it first: double-click an empty part of the layout, click **Keyboard** ![Keyboard icon: a blue keyboard](../../assets/construct3/icon-keyboard.png), click **Insert**, as in [Lesson 2, Part 3A](../face-the-way-you-run/).
 2. **Faster ride:** click the block and change its Sine **Period** from 4 to **2**. Preview. The block slides twice as fast, so the timing is harder.
 

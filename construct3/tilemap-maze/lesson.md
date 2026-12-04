@@ -59,7 +59,7 @@ This is a new game. You paint a maze with a **Tilemap**, an object that draws a 
 
 | Thing | Where on the screen |
 | --- | --- |
-| **Layout 1** and **Event sheet 1** tabs | Along the top of the middle area |
+| **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) and **Event sheet 1** tabs | Along the top of the middle area |
 | **Properties Bar** | Left side panel |
 | **Project Bar** | Top-right panel. Click the project's name at the top for project settings (Sampling). |
 | **Layers Bar** | Bottom-right panel |
@@ -101,7 +101,7 @@ Quick notes: half the width and height of the platformer. Tiles can't be stretch
 
 1. Go to [editor.construct.net](https://editor.construct.net/) and log in if you have an account.
 2. Click **New project**. Type **Maze** in **Name**, and **640** and **360** in **Viewport size**. Click **Create**. An empty layout opens with a dotted rectangle.
-3. In the **Project Bar** (top-right panel), click **Layout 1**. In the **Properties Bar** (left side panel), open **Size** with its **▶** arrow and type **640** and **360**. The layout edge lines up with the dotted rectangle.
+3. In the **Project Bar** (top-right panel), click **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png). In the **Properties Bar** (left side panel), open **Size** with its **▶** arrow and type **640** and **360**. The layout edge lines up with the dotted rectangle.
 
 ### 1B · Floor colour and sharp pixels
 

@@ -95,7 +95,7 @@ Bigger jump | JumpButton Size 160 × 160 · Position 1160, 600
 
 Quick notes: the HUD has Parallax 0, so these numbers are spots on the screen: bottom-left for ◀ ▶ (thumb on the left), bottom-right for ▲ (thumb on the right).
 
-1. Click the **Layout 1** tab. In the **Layers Bar** (bottom-right panel), click **HUD**. It's highlighted, so new objects land on it.
+1. Click the **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) tab. In the **Layers Bar** (bottom-right panel), click **HUD**. It's highlighted, so new objects land on it.
 2. Double-click the layout → **Sprite** → Name **LeftButton** → **Insert** → click the layout. In the Animations Editor, click **Load an image from a file** (folder icon) and choose **button-left.png**. Close the editor. Type **Position 100, 620** and **Size 128, 128**. A ◀ button sits at the bottom left.
 3. Double-click the layout → **Sprite** → Name **RightButton** → **Insert** → click the layout → folder icon → **button-right.png**. Close the editor. Type **Position 260, 620** and **Size 128, 128**. A ▶ button sits beside it.
 4. Double-click the layout → **Sprite** → Name **JumpButton** → **Insert** → click the layout → folder icon → **button-jump.png**. Close the editor. Type **Position 1180, 620** and **Size 128, 128**. A ▲ button sits at the bottom right.

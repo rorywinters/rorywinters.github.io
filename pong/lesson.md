@@ -1,0 +1,434 @@
+---
+title: Pong in Construct 3
+program: Construct 3
+blurb: Draw the sprites in Piskel, build the game in Construct 3, and play it on your phone.
+---
+A one-player Pong game: you control the left paddle and the computer controls the right one. The ball bounces off the walls and paddles, speeds up a little with every hit, and the score goes up when someone misses.
+
+### About this lesson
+
+- **Learning objective:** We are learning to build a complete game with movement, collisions, scoring and touch controls.
+- **Prior knowledge:** [Construct 3 Lesson 0: Jump and Fall](../construct3/platformer/) (layouts, behaviours, events) and [Piskel Lesson 0: Three Platforms](../piskel/lesson-00-three-platforms/) (drawing and saving PNGs in Piskel)
+
+### Success criteria
+
+- I can draw and save simple sprites in Piskel.
+- I can start a Construct 3 project and set up its layout.
+- I can place paddles, a ball, walls and score text.
+- I can make the ball move on its own and the paddle move with the arrow keys.
+- I can make the computer paddle follow the ball.
+- I can make the ball bounce off paddles, speed up and change the score.
+- I can play my game on my phone.
+
+### Key vocabulary
+
+| Word | Meaning |
+| --- | --- |
+| **Bullet** | A behaviour that moves an object forward on its own, like the ball. |
+| **8 Direction** | A behaviour that moves an object with the arrow keys. |
+| **Collision** | When two objects touch. An event can react to it, like bouncing the ball. |
+| **Global variable** | A number the whole game remembers, like each player's score. |
+| **Text object** | An object that shows words or numbers on screen. |
+| **Remote Preview** | Plays the game on another device, like your phone, from a link or QR code. |
+
+### Tools and notes
+
+| Tool | What it is for | Link |
+| --- | --- | --- |
+| **Piskel** | Drawing the paddle and ball sprites | [piskelapp.com](https://www.piskelapp.com/) |
+| **Construct 3** | Building the game | [editor.construct.net](https://editor.construct.net/) |
+
+- Both tools run in the browser. Nothing needs installing.
+- The finished game uses 7 events and 1 layer. The free version of Construct 3 allows 50 events when you are logged in, so there is plenty of room.
+- Time: about two class periods. Parts 1 to 4 in the first, Parts 5 to 7 in the second.
+- Click a part to open it. Opening one part closes the others. Tick every checkpoint box before you move on; your ticks are remembered on this computer.
+
+```brief
+Part 1 · Draw the sprites in Piskel
+1A · Paddle | [piskelapp.com](https://www.piskelapp.com/) → Create Sprite | Resize 8 × 32, aspect ratio off | Fill white · Export → PNG: paddle.png
+1B · Ball | New sprite, Resize 8 × 8 | Fill white · optional: erase 4 corners | Export → PNG: ball.png
+Part 2 · Start the Construct 3 project
+2A · New project | [editor.construct.net](https://editor.construct.net/) | Name Pong · Viewport 1280 × 720
+2B · Layout size | Layout 1 → Size 1280 × 720
+2C · Background | Layer 0: Transparent off | Background color black | Keep Initially visible on
+Part 3 · Add the objects
+3A · PaddleLeft | Sprite, paddle.png | Position 40, 360 · Size 16 × 96
+3B · PaddleRight | New Sprite, paddle.png | Position 1240, 360 · 16 × 96 | Not a copy of PaddleLeft
+3C · Ball | Sprite, ball.png | Position 640, 360 · 16 × 16 | Angle 20°
+3D · Wall × 2 | Sprite, paddle.png, 1280 × 16 | Top 640, 8 · Bottom 640, 712 | Drag Wall in for the 2nd one
+3E · Score text | TextLeft 520, 30 · TextRight 660, 30 | 100 × 60 · text 0 · size 36 | White · align Center
+3F · Sharp pixels | Project Pong → Sampling Nearest
+Part 4 · Make things move
+4A · Ball: Bullet | Speed 400 · Set angle off | Bounce off solids on | Preview: flies off screen
+4B · Wall: Solid | Solid on Wall only | Not on the paddles | Preview: bounces off walls
+4C · Left paddle | 8 Direction · Max speed 400 | Accel 2000 · Decel 2000 | Up & down · Default controls on
+Part 5 · The computer paddle
+5A · Right paddle | 8 Direction · Max speed 250 | Up & down · Accel/Decel 2000 | Default controls off
+5B · Event 1 | PaddleRight Compare Y | Greater than Ball. Y + 10 | → Simulate control Up
+5B · Event 2 | PaddleRight Compare Y | Less than Ball. Y - 10 | → Simulate control Down
+Part 6 · Bouncing, speed-up and scoring
+6A · Global variables | ScoreLeft, ScoreRight | Number · Initial value 0
+6B · Events 3–4 | Ball On collision → paddle | → Bounce off object (paddle) | → Set speed Ball. Bullet. Speed + 25
+6C · Events 5–6 | Ball X < 0 → ScoreRight + 1 | Ball X > 1280 → ScoreLeft + 1 | Set text · 640, 360 · speed 400 | Set angle of motion 20 / 160
+Part 7 · Play it on a phone
+7A · Touch object | Insert Touch | Use mouse input on
+7B · Event 7 | Touch Is in touch | → PaddleLeft Set Y | clamp(Touch. Y, 64, 656)
+7C · Remote Preview | Preview ▾ → Remote preview | Scan the QR code on a phone | Save your work
+```
+
+## Part 1 · Draw the sprites in Piskel
+
+You need two images: a white paddle and a white ball. The walls will reuse the paddle image, so there is no third drawing.
+
+### 1A · Paddle
+
+| Panel | Field | Value |
+| --- | --- | --- |
+| **Resize** | Width | 8 |
+|  | Height | 32 |
+|  | Maintain aspect ratio | Off |
+| **Save** | Title | paddle |
+
+All other settings stay at their defaults.
+
+1. Go to [piskelapp.com](https://www.piskelapp.com/) and click **Create Sprite**. A blank 32 × 32 grid appears.
+2. On the right side, click the **Resize** button ![Piskel Resize button: a square with an arrow](../assets/piskel/icon-resize.png) (the square with arrows). Untick **Maintain aspect ratio**, type **8** for **Width** and **32** for **Height**, then click **Resize**. The grid turns into a tall, thin strip.
+3. On the left, click the top colour square and choose **white** (#ffffff).
+4. Pick the **Paint bucket** tool and click inside the grid. The whole strip turns white.
+5. Click the **Save** button ![Piskel Save button: a floppy disk](../assets/piskel/icon-save.png) on the right and type **paddle** in the **Title** box. The name at the top of the screen changes to paddle.
+6. Click the **Export** button on the right, open the **PNG** tab, and click **Download**. A file called **paddle.png** appears in your Downloads folder. If it is called New Piskel.png, rename it **paddle.png**.
+
+### 1B · Ball
+
+| Panel | Field | Value |
+| --- | --- | --- |
+| **Resize** | Width | 8 |
+|  | Height | 8 |
+| **Save** | Title | ball |
+
+1. Reload [piskelapp.com](https://www.piskelapp.com/) and click **Create Sprite** again.
+2. Click **Resize** ![Piskel Resize button: a square with an arrow](../assets/piskel/icon-resize.png), type **8** and **8**, and click **Resize**. The grid becomes a small square.
+3. Choose **white** and fill the square with the **Paint bucket**.
+4. Optional: pick the **Eraser** and click each of the four corner pixels. The square now looks rounder.
+5. Set the **Title** to **ball** in the **Save** panel.
+6. **Export → PNG → Download**. Check that **ball.png** is in your Downloads folder.
+
+- [ ] paddle.png is in Downloads and opens as a thin white strip
+- [ ] ball.png is in Downloads and opens as a small white square (or rounded square)
+
+## Part 2 · Start the Construct 3 project
+
+The game area is 1280 × 720, landscape, with a black background.
+
+### 2A · New project
+
+| New project | Value |
+| --- | --- |
+| Name | Pong |
+| Viewport size | 1280 × 720 |
+
+1. Go to [editor.construct.net](https://editor.construct.net/). If you have an account, log in first. Logged in, the free version allows 50 events.
+2. Click **New project**.
+3. Type **Pong** in **Name**, and **1280** and **720** in **Viewport size**. Click **Create**.
+4. An empty layout opens with a dotted rectangle on it. The dotted rectangle is what the player will see.
+
+> Already working as a Guest and want to log in? Save first with **Menu → Project → Save as → Download a copy**, log in, then open the file again with **Menu → Project → Open**. Nothing is lost.
+
+### 2B · Layout size
+
+| Layout properties | X | Y |
+| --- | --- | --- |
+| **Size** | 1280 | 720 |
+
+1. In the **Project Bar** on the right, click **Layout 1** ![Layout icon: a green window](../assets/construct3/icon-layout.png) under **Layouts**.
+2. In the **Properties Bar** on the left, set **Size** to **1280** and **720**. The edge of the layout now lines up with the dotted rectangle.
+
+> **Looks small?** The editor shows the layout zoomed out to fit (the zoom percentage is at the bottom of the layout view). Hold **Ctrl** and scroll to zoom. This only changes the view, not the game.
+
+### 2C · Black background
+
+| Layer properties | Value |
+| --- | --- |
+| Initially visible | On (leave it) |
+| Transparent | Off |
+| Background color | Black |
+
+1. Open the **Layers Bar** (a tab beside the Project Bar) and click **Layer 0**.
+2. In the **Properties Bar**, untick **Transparent** if it is ticked (leave **Initially visible** ticked, or the whole layer disappears), then click **Background color** and choose **black**. The layout turns black.
+
+- [ ] The project is called Pong
+- [ ] The layout edge and the dotted rectangle line up
+- [ ] The layout is black
+
+## Part 3 · Add the objects
+
+Every object is placed by typing its numbers into the **Properties Bar**, not by dragging. If something gets nudged by accident, press **Ctrl+Z** or type its numbers back in.
+
+| Object | Image | Position X | Position Y | Size W | Size H | Angle |
+| --- | --- | --- | --- | --- | --- | --- |
+| **PaddleLeft** | paddle.png | 40 | 360 | 16 | 96 | 0° |
+| **PaddleRight** | paddle.png | 1240 | 360 | 16 | 96 | 0° |
+| **Ball** | ball.png | 640 | 360 | 16 | 16 | 20° |
+| **Wall** (top) | paddle.png | 640 | 8 | 1280 | 16 | 0° |
+| **Wall** (bottom) | paddle.png | 640 | 712 | 1280 | 16 | 0° |
+
+### 3A · Left paddle
+
+1. On the **Layout 1** tab (middle of the screen), double-click anywhere inside the black area (or right-click it and choose **Insert new object**). The **Create new object** window opens.
+2. Click **Sprite**, type **PaddleLeft** in **Name**, and click **Insert**.
+3. Click on the layout. The **Animations Editor** opens.
+4. In the editor's toolbar, click **Load an image from a file** (the folder icon) and choose **paddle.png**. The bottom bar shows **Size: 8x32** and the frame at the bottom shows the white strip. It is hard to see in the middle because it is white on a light checkerboard.
+5. Close the Animations Editor with the **X** in its top-right corner. The small paddle is now on the layout.
+6. In the **Properties Bar**, type the **Position** and **Size** from the table. The paddle jumps to the left side and gets taller.
+
+### 3B · Right paddle
+
+1. Repeat 3A with the name **PaddleRight** and **paddle.png**.
+2. Type its **Position** and **Size**. It sits on the right side.
+
+> **Pick the right one:** make PaddleRight a **new** Sprite, not a copy of PaddleLeft. A copy is the same object, and in Part 5 the two paddles need different events.
+
+### 3C · Ball
+
+1. Insert a new **Sprite** called **Ball** and load **ball.png**.
+2. Type its **Position**, **Size** and **Angle** from the table. The ball sits in the centre. Its angle is the direction it will fly at the start.
+
+### 3D · Walls
+
+1. Insert a new **Sprite** called **Wall** and load **paddle.png**.
+2. Type the **top** wall's Position and Size. A thin white line runs across the top.
+3. In the **Project Bar**, find **Wall** under **Object types** and drag it onto the layout. A second wall appears.
+4. Type the **bottom** wall's Position and Size. Now there is a line across the bottom too.
+
+> **Pick the right one:** both walls must be the **same** object type. In the Project Bar there should be only one Wall. This way one behaviour in Part 4 covers both.
+
+### 3E · Score text
+
+| Object | Position X | Position Y | Size W | Size H | Text | Font size | Color | Horizontal alignment |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **TextLeft** | 520 | 30 | 100 | 60 | 0 | 36 | White | Center |
+| **TextRight** | 660 | 30 | 100 | 60 | 0 | 36 | White | Center |
+
+1. Double-click the layout, choose **Text**, name it **TextLeft**, click **Insert**, then click on the layout.
+2. Type the values from the table into the **Properties Bar**. A white 0 appears left of centre near the top.
+3. Repeat with a new **Text** object called **TextRight**. A second 0 appears right of centre.
+
+### 3F · Sharp pixels
+
+| Project properties | Value |
+| --- | --- |
+| Sampling | Nearest |
+
+1. Zoom in on the ball (hold **Ctrl** and scroll). Its edges look soft and blurry, because the 8-pixel image is stretched to 16.
+2. In the **Project Bar** (top-right panel), click the project name **Pong** at the top. The project's settings show in the **Properties Bar** (left side panel). In the **Display** group, **Sampling** starts at **Trilinear**: Click **Trilinear** and choose **Nearest** from the list. It now reads:
+
+![Construct 3 project properties, Display group: Viewport size 1280 x 720, Viewport fit Auto, Fullscreen mode Letterbox scale, Orientations Landscape, and Sampling set to Trilinear](../../assets/construct3/project-display-sampling.png)
+
+![Construct 3 project properties, Display group, with Sampling now set to Nearest](../../assets/construct3/project-display-sampling-nearest.png)
+
+3. The ball's edges turn sharp and blocky, like the drawing in Piskel.
+
+- [ ] Two paddles, one on each side, the same height
+- [ ] A ball in the centre
+- [ ] A white wall along the top and the bottom, and only one Wall in the Project Bar
+- [ ] Two white 0s near the top
+- [ ] The ball's edges look sharp when zoomed in
+
+## Part 4 · Make things move
+
+Behaviours are ready-made movement. You add one to an object, set a few values, and press **Preview** ![Preview button: a black play triangle](../assets/construct3/icon-preview.png) to watch it work.
+
+**How to add a behaviour (used in every step below):** click the object on the layout, find **Behaviors** in the **Properties Bar**, and click the **Behaviors** link. In the window that opens, click **Add new behavior**, pick the behaviour, and click **Add**. Close the window. The behaviour's settings now show in the Properties Bar.
+
+### 4A · Ball: Bullet
+
+| Bullet | Value |
+| --- | --- |
+| Speed | 400 |
+| Acceleration | 0 |
+| Gravity | 0 |
+| Bounce off solids | On |
+| Set angle | Off |
+
+1. Add the **Bullet** ![Bullet behaviour icon: an orange bullet](../assets/construct3/icon-bullet.png) behaviour to **Ball** (it is under **Movements**).
+2. Type the values from the table.
+3. Click **Preview** ![Preview button: a black play triangle](../assets/construct3/icon-preview.png) (the play button at the top). (Shortcut: F5)
+4. The ball flies down and to the right, straight through the bottom wall and off the screen. Nothing stops it yet. Close the preview tab.
+
+### 4B · Walls: Solid
+
+1. Click either wall and add the **Solid** behaviour (it is under **Attributes**). Both walls get it, because they are the same object.
+2. Click **Preview** ![Preview button: a black play triangle](../assets/construct3/icon-preview.png) again. The ball now bounces off the top and bottom walls. It still goes straight through the paddles. That gets fixed in Part 6.
+
+> **Pick the right one:** do **not** give the paddles Solid. In Part 6 an event makes the ball bounce off them and speed up at the same time.
+
+### 4C · Left paddle: 8 Direction
+
+| 8 Direction | Value |
+| --- | --- |
+| Max speed | 400 |
+| Acceleration | 2000 |
+| Deceleration | 2000 |
+| Directions | Up & down |
+| Set angle | Off |
+| Default controls | On |
+
+1. Add the **8 Direction** ![8 Direction behaviour icon: an orange dot with arrows all around](../assets/construct3/icon-8-direction.png) behaviour to **PaddleLeft** (under **Movements**) and type the values from the table.
+2. Click **Preview** ![Preview button: a black play triangle](../assets/construct3/icon-preview.png). The **Up** and **Down** arrow keys move the left paddle. It stops at the walls, because the walls are Solid.
+
+> **Pick the right one:** if the paddle also slides left and right, **Directions** is still on **8 directions**. Change it to **Up & down**.
+
+- [ ] In Preview the ball moves on its own and bounces off the top and bottom walls
+- [ ] The ball passes through the paddles (this is expected for now)
+- [ ] The arrow keys move the left paddle up and down only, and it stops at the walls
+
+## Part 5 · The computer paddle
+
+The right paddle chases the ball, but its top speed is lower than the ball's, so it can be beaten.
+
+### 5A · Right paddle: 8 Direction
+
+| 8 Direction | Value |
+| --- | --- |
+| Max speed | 250 |
+| Acceleration | 2000 |
+| Deceleration | 2000 |
+| Directions | Up & down |
+| Set angle | Off |
+| Default controls | **Off** |
+
+1. Add **8 Direction** ![8 Direction behaviour icon: an orange dot with arrows all around](../assets/construct3/icon-8-direction.png) to **PaddleRight** and type the values from the table.
+
+> **What changed:** nothing moves yet in Preview. Check that **8 Direction** is listed under **PaddleRight → Behaviors** in the Properties Bar. **Default controls** is off so the arrow keys don't move this paddle. The events in 5B do.
+
+### 5B · Events: follow the ball
+
+| Event | Condition (left side) | Action (right side) |
+| --- | --- | --- |
+| 1 | **PaddleRight** → Compare Y → **Greater than** → **Ball. Y + 10** | **PaddleRight** → 8 Direction → Simulate control → **Up** |
+| 2 | **PaddleRight** → Compare Y → **Less than** → **Ball. Y - 10** | **PaddleRight** → 8 Direction → Simulate control → **Down** |
+
+In words: if the paddle is below the ball, move up. If it is above the ball, move down. The 10 gives it a small dead zone so it doesn't shake.
+
+Each event is one row with two halves: the **condition** on the left says *when*, and the **action** on the right says *what happens*.
+
+1. Click the **Event sheet 1** tab at the top.
+2. Click **Add event**. Double-click **PaddleRight**, then double-click **Compare Y**.
+3. Set **Comparison** to **Greater than**, type **Ball. Y + 10** in **Y co-ordinate**, and click **Done**. The condition appears on the left of the event.
+4. On the same event row, find the faint grey **Add action** text in the middle of the row. It looks greyed out, but it works. (Not **Add event** underneath.) Click it. Double-click **PaddleRight**; the window title should say **Add 'PaddleRight' action**. Double-click **Simulate control** in the **8Direction** group. Choose **Up** and click **Done**. The action appears on the right.
+5. Add **event 2** as a new row: click **Add event** at the bottom of the sheet, below event 1. (Not the grey **Add action** under event 1's action, which would add a second action to event 1, and not **Add...**.) Then do it the same way, with **Less than**, **Ball. Y - 10** and **Down**.
+6. Click **Preview** ![Preview button: a black play triangle](../assets/construct3/icon-preview.png). The right paddle now follows the ball up and down.
+
+> **Events remaining box:** after your first event, a blue box may appear saying how many events you have left. It has no close button. **Do not click Purchase a plan.** Click the **Add event** link on the event sheet and the box goes away. You can keep working as normal.
+>
+> ![The events remaining box, with only a Purchase a plan link and no close button](shots/remaining.png)
+
+> **Pick the right one:** if the window title says **Add 'PaddleRight' condition**, you are in the conditions list. Simulate control is an action: click **Cancel** and use the grey **Add action** instead. Use **Simulate control** from the **8Direction** group, not **Set Y**, which teleports the paddle so it can't be beaten. In the Y field, type **Ball. Y** with a capital B and a dot.
+
+- [ ] The event sheet shows events 1 and 2, each with a condition on the left and an action on the right
+- [ ] In Preview the right paddle follows the ball, a little slower than the ball moves
+- [ ] The arrow keys still move only the left paddle
+
+## Part 6 · Bouncing, speed-up and scoring
+
+The ball bounces off each paddle and gets a little faster every hit. When it leaves the screen, the other side scores and the ball is served again from the centre.
+
+### 6A · Global variables
+
+| Global variable | Type | Initial value |
+| --- | --- | --- |
+| **ScoreLeft** | Number | 0 |
+| **ScoreRight** | Number | 0 |
+
+1. Right-click an empty part of the event sheet and choose **Add global variable**.
+2. Type **ScoreLeft**, keep **Type** on **Number** and **Initial value** on **0**, and click **OK**. A line **Global number ScoreLeft = 0** appears at the top of the sheet.
+3. Add **ScoreRight** the same way.
+
+### 6B · Bounce and speed up
+
+| Event | Condition | Actions |
+| --- | --- | --- |
+| 3 | **Ball** → On collision with another object → **PaddleLeft** | **Ball** → Bullet → Bounce off object → **PaddleLeft** · **Ball** → Bullet → Set speed → **Ball. Bullet. Speed + 25** |
+| 4 | **Ball** → On collision with another object → **PaddleRight** | **Ball** → Bullet → Bounce off object → **PaddleRight** · **Ball** → Bullet → Set speed → **Ball. Bullet. Speed + 25** |
+
+1. **Add event** → **Ball** → **On collision with another object**. Pick **PaddleLeft** and click **Done**.
+2. **Add action** → **Ball** → **Bounce off object** (Bullet group) → **PaddleLeft** → **Done**.
+3. **Add action** again → **Ball** → **Set speed** (Bullet group). Type **Ball. Bullet. Speed + 25** and click **Done**. The event now has two actions.
+4. Make **event 4** the same way with **PaddleRight**.
+5. Click **Preview** ![Preview button: a black play triangle](../assets/construct3/icon-preview.png). The ball bounces off both paddles, and each rally gets faster.
+
+Check your event sheet. Events 3 and 4 both start with **Ball** on the left.
+
+![Event sheet with events 1 to 4: the computer paddle events and the two Ball collision events](shots/events.png)
+
+> **Pick the right one:** there are two Set speed actions. Use the one in the **Bullet** group. **Bounce off object** is also in the Bullet group, under Ball, not under the paddles. Both collision conditions must start with **Ball**. "PaddleRight → On collision with PaddleRight" never happens, so the ball goes straight through.
+
+> **Test tip:** the ball starts out heading right. To check the left paddle first, set the ball's **Angle** to **160°** on the Layout 1 tab, preview, then set it back to **20°**.
+
+### 6C · Scoring and serving
+
+| Event | Condition | Actions |
+| --- | --- | --- |
+| 5 | **Ball** → Compare X → **Less than** → **0** | **System** ![System icon: a blue gear](../assets/construct3/icon-system.png) → Add to → **ScoreRight**, **1** · **TextRight** → Set text → **ScoreRight** · **Ball** → Set position → **640**, **360** · **Ball** → Bullet → Set speed → **400** · **Ball** → Bullet → Set angle of motion → **20** |
+| 6 | **Ball** → Compare X → **Greater than** → **1280** | **System** ![System icon: a blue gear](../assets/construct3/icon-system.png) → Add to → **ScoreLeft**, **1** · **TextLeft** → Set text → **ScoreLeft** · **Ball** → Set position → **640**, **360** · **Ball** → Bullet → Set speed → **400** · **Ball** → Bullet → Set angle of motion → **160** |
+
+In words: if the ball goes off the left edge, the computer scores. If it goes off the right edge, you score. Either way the ball goes back to the centre at its starting speed.
+
+1. **Add event** → **Ball** → **Compare X**. Choose **Less than**, type **0**, click **Done**.
+2. Add the five actions in the order shown, using the grey **Add action** each time.
+3. Make **event 6** the same way with **Greater than**, **1280**, **ScoreLeft**, **TextLeft** and angle **160**.
+4. Click **Preview** ![Preview button: a black play triangle](../assets/construct3/icon-preview.png). Miss the ball on purpose: the right score goes to 1 and the ball serves again. Then get one past the computer: the left score goes to 1.
+
+> **Pick the right one:** **Set angle of motion** (Bullet group) changes the direction the ball travels. The plain **Set angle** rotates the picture and the ball keeps going the same way.
+
+- [ ] Two global variables at the top of the event sheet
+- [ ] The event sheet has events 1 to 6
+- [ ] The ball bounces off both paddles and speeds up during a rally
+- [ ] Missing the ball raises the other side's score, and the ball serves again from the centre
+
+## Part 7 · Play it on a phone
+
+One more event lets a finger drag the left paddle. Then Remote Preview opens the game on a phone.
+
+### 7A · Touch object
+
+| Touch | Value |
+| --- | --- |
+| Use mouse input | On |
+
+1. Go back to the **Layout 1** tab (middle of the screen). Double-click the layout, choose **Touch**, and click **Insert**.
+2. Click **Touch** under **Object types** in the Project Bar and turn **Use mouse input** on.
+
+> **What changed:** nothing appears on the layout, because Touch is not a picture. Check that **Touch** is now listed under **Object types**. Use mouse input lets you test touch with the mouse on the school computer.
+
+### 7B · Event: drag the paddle
+
+| Event | Condition | Action |
+| --- | --- | --- |
+| 7 | **Touch** → Is in touch | **PaddleLeft** → Set Y → **clamp(Touch. Y, 64, 656)** |
+
+In words: while a finger is on the screen, the paddle moves to the finger's height. **clamp** keeps it between the walls (48 for half the paddle + 16 for the wall).
+
+1. On **Event sheet 1**, **Add event** → **Touch** → **Is in touch** → **Done**.
+2. Grey **Add action** → **PaddleLeft** → **Set Y**. Type **clamp(Touch. Y, 64, 656)** and click **Done**.
+3. Click **Preview** ![Preview button: a black play triangle](../assets/construct3/icon-preview.png). Hold the left mouse button and move the mouse up and down. The paddle follows it and stops at the walls. The arrow keys still work too.
+
+> **Pick the right one:** use **Is in touch**, not **On touch start**. On touch start happens once, so the paddle would jump one time and then stop following.
+
+### 7C · Remote Preview on a phone
+
+1. Click the small arrow beside the **Preview** ![Preview button: a black play triangle](../assets/construct3/icon-preview.png) button and choose **Remote preview**. A window shows a link and a QR code.
+2. Scan the QR code with your phone's camera and open the link. The game opens in the phone's browser.
+3. Turn the phone sideways and drag the left paddle with your finger.
+4. The game stays on the phone only while Remote Preview is open on the computer. Close it when you are done.
+
+### Save your work
+
+- **Logged in:** the first time, **Menu → Project → Save as → Cloud save** and pick where to keep it (for example Google Drive). After that, the **Save** button ![Save button: a disk](../assets/construct3/icon-save.png) (just right of Menu) saves to the same place. (Shortcut: Ctrl+S)
+- **Guest:** **Menu → Project → Save as → Download a copy** before you close the tab.
+- **To hand in:** **Menu → Project → Save as → Download a copy** and upload the.c3p file to [**Google Classroom**](https://classroom.google.com/) (classroom.google.com).
+
+- [ ] Touch is listed under Object types
+- [ ] The event sheet has events 1 to 7
+- [ ] In Preview, holding the mouse button and moving up and down drags the left paddle, and it stops at the walls
+- [ ] The game runs on your phone through Remote Preview, and your finger moves the paddle

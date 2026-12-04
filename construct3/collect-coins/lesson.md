@@ -59,11 +59,11 @@ The **coin positions** (Part 2B) are amber. The **event** in Part 4 is red: it's
 
 | Thing | Where on the screen |
 | --- | --- |
-| **Layout 1** and **Event sheet 1** tabs | Along the top of the middle area |
+| **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) and **Event sheet 1** tabs | Along the top of the middle area |
 | **Properties Bar** | Left side panel. Shows the settings of whatever you clicked. |
 | **Project Bar** (**Object types**) | Top-right panel |
 | **Animation 1 Frames** panel | Animations Editor, bottom middle, blue title bar |
-| **Animations** list and **Animation Properties** | Animations Editor, right side |
+| **Animations** ![Animations group icon: a green film strip](../../assets/construct3/icon-animations.png) list and **Animation Properties** | Animations Editor, right side |
 | **Add event** | Bottom of the event sheet |
 | **Preview** ![Preview button: a black play triangle](../../assets/construct3/icon-preview.png) | Main toolbar, top of the window (Shortcut: F5) |
 | **Save** ![Save button: a disk](../../assets/construct3/icon-save.png) | Main toolbar, just right of **Menu** (Shortcut: Ctrl+S) |
@@ -90,7 +90,7 @@ High coin | 5th coin 960, 190 over the high log
 ## Part 1 · Open your platformer
 
 1. Go to [editor.construct.net](https://editor.construct.net/). If you used a cloud save, log in first.
-2. Choose **Menu → Project → Open** and pick your platformer from Lesson 3 (cloud save, or the .c3p file in your Downloads folder). It opens on the **Layout 1** tab (middle of the screen).
+2. Choose **Menu → Project → Open** and pick your platformer from Lesson 3 (cloud save, or the .c3p file in your Downloads folder). It opens on the **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) tab (middle of the screen).
 3. Click **Preview** ![Preview button: a black play triangle](../../assets/construct3/icon-preview.png). The player runs, jumps and lands as before. Close the preview tab.
 
 - [ ] Your platformer is open on the Layout 1 tab
@@ -113,7 +113,7 @@ The coin is one sprite with 4 frames. You import it the same way as the Jumping 
 
 Quick notes: Sprite named **Coin** · From Sheet, not From Files · delete the empty frame 0 so the panel reads (4) · Speed 8 + Loop makes it spin with no events.
 
-1. On the **Layout 1** tab (middle of the screen), double-click an empty part of the layout. The **Create new object type** window opens.
+1. On the **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) tab (middle of the screen), double-click an empty part of the layout. The **Create new object type** window opens.
 2. Click **Sprite** (under **General**), type **Coin** in **Name** at the bottom, and click **Insert**. Click on the layout. The **Animations Editor** opens with one blank frame.
 
 @figure ../../assets/construct3/create-new-object-sprite.png The Create new object type window: Sprite under General, with the Name box at the bottom.
@@ -122,7 +122,7 @@ Quick notes: Sprite named **Coin** · From Sheet, not From Files · delete the e
 4. In the From Sheet window, type **4** in **Columns**. Check **Rows 1**, **Width 16**, **Height 16**. Click **Add all frames** ![Add all frames button: a 3 by 3 grid of small squares](../../assets/construct3/icon-add-all-frames.png) (the grid button at the left end of the bar). Four coins appear along the bottom, numbered **0 to 3**.
 5. Click **Import frames** (bottom-right, beside Cancel). The panel reads **Animation 1 Frames (5)**: the empty frame 0, then your 4 coins.
 6. Right-click the empty **frame 0** and choose **Delete**. The panel reads **(4)**.
-7. In the **Animations** list (top-right of the editor), click **Animation 1**. In **Animation Properties** under it, type **8** in **Speed** and tick **Loop** (two rows below Speed).
+7. In the **Animations** ![Animations group icon: a green film strip](../../assets/construct3/icon-animations.png) list (top-right of the editor), click **Animation 1**. In **Animation Properties** under it, type **8** in **Speed** and tick **Loop** (two rows below Speed).
 8. Click **Preview animation** ![Preview animation button: a play triangle in a circle](../../assets/construct3/icon-preview-animation.png). A small window plays the coin spinning. Close it with its X, then close the Animations Editor with the **X** in its top-right corner. A small coin sits on the layout.
 
 @figure ../../assets/construct3/animation-properties-speed8-loop.png Animation Properties with Speed 8 and Loop ticked (this picture is from the alien; yours says the same).
@@ -176,7 +176,7 @@ The game needs to remember how many coins you have. A **global variable** holds 
 | Font size | 36 |
 | Color | leave it black |
 
-1. Click the **Layout 1** tab. Double-click an empty part of the layout, choose **Text** (under **General**), type **CoinText** in **Name**, click **Insert**, then click on the layout. A text box appears.
+1. Click the **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) tab. Double-click an empty part of the layout, choose **Text** (under **General**), type **CoinText** in **Name**, click **Insert**, then click on the layout. A text box appears.
 2. In the Properties Bar, type **Position 30, 20** and **Size 300, 60**.
 3. Find **Text** in the Properties Bar and type `Coins: 0`. Just under it, below **Font**, find the font size box (it may be called **Size**, with **pt** after the number). It's not the Size with the ▶ arrow you used in step 2. Type **36**. **Coins: 0** grows in the top-left corner of the layout.
 4. Click **Preview** ![Preview button](../../assets/construct3/icon-preview.png). **Coins: 0** sits in the top-left corner, in black.
@@ -199,7 +199,7 @@ Quick notes: the condition starts with **Player** · Destroy removes only the co
 1. Click the **Event sheet 1** tab. Click **Add event** at the bottom of the sheet. The **Add condition** window opens.
 2. Double-click **Player**. Find **On collision with another object** (it has a green trigger arrow ![Trigger: green arrow](../../assets/construct3/icon-trigger.png)) and double-click it. Click the **Object** box, pick **Coin**, and click **Done**. A new event appears: **Player On collision with Coin**.
 3. On that event, click **Add action**. Double-click **Coin**, then double-click **Destroy**. The action **Coin: Destroy** appears on the right.
-4. Click **Add action** on the same event again. Double-click **System**, then **Add to** (in the **Global & local variables** group). Pick **Score** in **Variable**, type **1** in **Value**, and click **Done**. **Add 1 to Score** appears under Destroy.
+4. Click **Add action** on the same event again. Double-click **System** ![System icon: a blue gear](../../assets/construct3/icon-system.png), then **Add to** (in the **Global & local variables** group). Pick **Score** in **Variable**, type **1** in **Value**, and click **Done**. **Add 1 to Score** appears under Destroy.
 5. Click **Add action** once more. Double-click **CoinText**, then **Set text**. In **Text**, type `"Coins: " & Score` and click **Done**. The event now has three actions.
 6. Click **Preview** ![Preview button](../../assets/construct3/icon-preview.png). Run into each coin. It disappears, and the counter goes up: **Coins: 1**, **2**, **3**, **4**.
 

@@ -88,7 +88,7 @@ Tap to play | Text TAP TO PLAY under the button · Flash 0.5, 0.5, 600
 
 1. Go to [editor.construct.net](https://editor.construct.net/) (log in first if you used a cloud save).
 2. **Menu → Project → Open**, pick your You Win game from Lesson 9.
-3. Click the **Layout 1** tab and **Preview** ![Preview button](../../assets/construct3/icon-preview.png): touching the flag still opens the Win screen. Close the preview tab.
+3. Click the **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) tab and **Preview** ![Preview button](../../assets/construct3/icon-preview.png): touching the flag still opens the Win screen. Close the preview tab.
 
 - [ ] Your You Win platformer is open
 - [ ] Preview from Layout 1 still reaches the Win screen
@@ -158,8 +158,8 @@ Quick notes: Reset global variables puts Score back to 0 and Lives back to 3 bef
 
 1. Double-click **Title sheet** under **Event sheets** in the Project Bar. Its tab opens, empty.
 2. **Add event** → **Touch** → **On tap object** → pick **PlayButton** → **Done**.
-3. **Add action** → **System** → **Reset global variables** (Global & local variables group). It has no settings.
-4. **Add action** → **System** → **Go to layout** → **Layout 1** → **Done**.
+3. **Add action** → **System** ![System icon: a blue gear](../../assets/construct3/icon-system.png) → **Reset global variables** (Global & local variables group). It has no settings.
+4. **Add action** → **System** ![System icon: a blue gear](../../assets/construct3/icon-system.png) → **Go to layout** → **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) → **Done**.
 5. Click the **Title** tab and **Preview** ![Preview button](../../assets/construct3/icon-preview.png). Click the Play button. The level starts with **Coins: 0** and **Lives: 3**.
 
 > **Pick the right one:** use **On tap object**, not **Is touching object**. Is touching is true every moment the button is held, which is right for the arrow buttons in Lesson 11 but not for a button you press once.
@@ -192,7 +192,7 @@ The **Lives ≤ 0** event from [Lesson 7, Part 5](../three-lives/#part5) restart
 
 1. Click the **Event sheet 1** tab and find the **Lives ≤ 0** event.
 2. Click its **Restart layout** action and press **Delete**. It disappears. Do the same for both **Set value** actions. The event has no actions left.
-3. **Add action** on it → **System** → **Go to layout** → **GameOver** → **Done**.
+3. **Add action** on it → **System** ![System icon: a blue gear](../../assets/construct3/icon-system.png) → **Go to layout** → **GameOver** → **Done**.
 4. Click the **Title** tab, **Preview** ![Preview button](../../assets/construct3/icon-preview.png), click Play, and let the slime take all 3 lives. The **GAME OVER** screen appears. Its button does nothing yet.
 
 - [ ] The Project Bar lists **GameOver** and **GameOver sheet**
@@ -208,7 +208,7 @@ Both end screens get a button back to the title.
 | GameOver sheet | Touch → **On tap object** → PlayButton | System → **Go to layout** → Title |
 | Event sheet 2 (Win) | Touch → **On tap object** → PlayButton | System → **Go to layout** → Title |
 
-1. Double-click **GameOver sheet** under Event sheets. **Add event** → **Touch** → **On tap object** → **PlayButton** → **Done**. **Add action** → **System** → **Go to layout** → **Title** → **Done**.
+1. Double-click **GameOver sheet** under Event sheets. **Add event** → **Touch** → **On tap object** → **PlayButton** → **Done**. **Add action** → **System** ![System icon: a blue gear](../../assets/construct3/icon-system.png) → **Go to layout** → **Title** → **Done**.
 2. Click the **Win** tab. Drag **PlayButton** from Object types onto it. Type **Position 640, 560** and **Size 128, 128**. It sits under the coins line; tapping it takes you back to the title.
 3. Open **Event sheet 2** (Win's sheet). Make the same event: **Touch → On tap object → PlayButton**, action **System → Go to layout → Title**.
 4. Click the **Title** tab and **Preview** ![Preview button](../../assets/construct3/icon-preview.png). Play, lose, tap the button on GAME OVER: you're back on the title. Play again and reach the flag, tap the button on the Win screen: back on the title. The loop works.

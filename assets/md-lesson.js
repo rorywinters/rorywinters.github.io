@@ -204,7 +204,7 @@
     // demo: link to a playable finished game (big button); demolink: the same as a small line.
     if (meta.demo) html += '<a class="demoplay" href="' + meta.demo + '" style="display:flex;align-items:center;gap:14px;margin:12px 0 16px;padding:12px 16px;border-radius:12px;background:#7a4fd6;color:#fff;text-decoration:none;box-shadow:0 3px 0 #5232a0;flex-wrap:wrap">' +
       (meta.demothumb ? '<img src="' + meta.demothumb + '" alt="" style="width:128px;max-width:40%;border-radius:8px;border:2px solid rgba(255,255,255,.6);image-rendering:pixelated">' : '') +
-      '<span style="flex:1 1 200px"><b style="display:block;font-size:22px;letter-spacing:.02em">▶ Play the finished game</b><span style="font-size:15px;opacity:.95">Try the game you will build, on a laptop or a phone. It is a demo made with plain JavaScript; your version is made in Construct 3.</span></span></a>';
+      '<span style="flex:1 1 200px"><b style="display:block;font-size:22px;letter-spacing:.02em">▶ Play the finished game</b><span style="font-size:15px;opacity:.95">' + (meta.demotext ? inline(meta.demotext) : 'Try the game you will build, on a laptop or a phone. It is a demo made with plain JavaScript; your version is made in Construct 3.') + '</span></span></a>';
     if (meta.demolink) html += '<p class="demolink" style="margin:8px 0 14px"><a href="' + meta.demolink + '" style="display:inline-block;padding:6px 12px;border-radius:8px;background:#7a4fd6;color:#fff;text-decoration:none;font-size:14px">▶ Play the finished game</a> <span style="color:#5b6475;font-size:14px">the game these lessons build</span></p>';
 
     // Split: intro (before first ## or ```brief), brief, parts.
@@ -235,7 +235,7 @@
     if (brief) {
       var bIn = '<p>If you already know ' + esc(meta.program || 'the software') + ', follow the chart and you can finish from it alone. Click any box to jump to its full steps; the Back to the flow chart button brings you back here.</p>' +
         renderBrief(brief, partNums.map(function (n) { return colours[n]; })) +
-        '<p class="key">Each colour is one part. Codes like 2B mean Part 2, section B. Underlined words are links.</p>';
+        '<p class="key">Each colour is one part. Codes like 2B mean Part 2, section B. Underlined words are links.' + (meta.briefkey ? ' ' + inline(meta.briefkey) : '') + '</p>';
       // "Lesson Flow Chart" (was Lesson brief, renamed by Rory Dec 3, 2026). foldintro also folds it behind its own bar (Rory, Dec 3, 2026).
       html += foldIntro ? '<section class="brief"><details class="fold"><summary>Lesson Flow Chart</summary><div class="foldbody">' + bIn + '</div></details></section>'
         : '<section class="brief"><h2>Lesson Flow Chart</h2>' + bIn + '</section>';

@@ -56,7 +56,7 @@ The ball's **Density 5** and the **Impulse 4** (Parts 4 and 5) are amber: tune t
 
 ### Where things are
 
-Same places as in [Lesson 21](../tap-to-fly/): **Layout 1** and **Event sheet 1** tabs along the top of the middle area, **Properties Bar** on the left, **Project Bar** top-right, **Behaviors** link in the Properties Bar, **Preview** ![Preview button](../../assets/construct3/icon-preview.png) on the main toolbar, the **device toolbar** (F12, then Ctrl + Shift + M in the preview window) as in [Lesson 10.5](../play-on-phone/#part2).
+Same places as in [Lesson 21](../tap-to-fly/): **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) and **Event sheet 1** tabs along the top of the middle area, **Properties Bar** on the left, **Project Bar** top-right, **Behaviors** link in the Properties Bar, **Preview** ![Preview button](../../assets/construct3/icon-preview.png) on the main toolbar, the **device toolbar** (F12, then Ctrl + Shift + M in the preview window) as in [Lesson 10.5](../play-on-phone/#part2).
 
 ```brief
 Part 1 · Start the project
@@ -85,7 +85,7 @@ Start again | Keyboard R → Restart layout
 | Project Sampling | Nearest |
 
 1. Go to [editor.construct.net](https://editor.construct.net/) and click **New project**: Name **Tower**, Viewport **640** × **360**, **Create**.
-2. Set **Layout 1** Size, **Layer 0** colour and **Sampling** as in [Lesson 21, Part 1](../tap-to-fly/#part1). The layout turns sky blue.
+2. Set **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) Size, **Layer 0** colour and **Sampling** as in [Lesson 21, Part 1](../tap-to-fly/#part1). The layout turns sky blue.
 
 - [ ] A sky-blue 640 × 360 project called Tower, Sampling Nearest
 
@@ -181,7 +181,7 @@ Quick notes: each tap puts the ball back at the launch spot, stops it, then kick
 Optional. A key to build the tower again on the laptop.
 
 1. Insert **Keyboard** ![Keyboard icon: a blue keyboard](../../assets/construct3/icon-keyboard.png) (double-click the layout → **Keyboard** ![Keyboard icon: a blue keyboard](../../assets/construct3/icon-keyboard.png) → **Insert**).
-2. **Add event** → **Keyboard** ![Keyboard icon: a blue keyboard](../../assets/construct3/icon-keyboard.png) → **On key pressed** → press **R** → **Done**. **Add action** → **System** → **Restart layout**.
+2. **Add event** → **Keyboard** ![Keyboard icon: a blue keyboard](../../assets/construct3/icon-keyboard.png) → **On key pressed** ![Trigger icon: a green arrow](../../assets/construct3/icon-trigger.png) → press **R** → **Done**. **Add action** → **System** ![System icon: a blue gear](../../assets/construct3/icon-system.png) → **Restart layout**.
 3. Preview, knock the tower down, press **R**: it stands again.
 
 ## Troubleshooting

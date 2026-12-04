@@ -198,7 +198,7 @@ After the edge, the coin turns back through the narrow shape. Frame 4 is the sam
 2. Click **Duplicate** ![Duplicate icon: two overlapping pages](../../assets/piskel/icon-duplicate.png) (bottom-right corner). A copy of the narrow coin appears right under frame 2 as the new **frame 3**, and the edge-on coin moves down to **frame 4**.
 3. Hold the mouse over the copy (frame 3). Press on its **move handle** ![Move handle: a four-way arrow](../../assets/piskel/icon-move-frame.png) (bottom-left corner) and drag it down below the edge-on coin. Let go. The order is now: **front, narrow, edge, narrow**.
 
-> **Pick the right one:** drag the frame with the **move handle** ![Move handle: a four-way arrow](../../assets/piskel/icon-move-frame.png) (four-way arrow on the frame), not the **Move tool** (open hand in the tools). The Move tool slides the pixels around the canvas instead of moving the frame.
+> **Pick the right one:** drag the frame with the **move handle** ![Move handle: a four-way arrow](../../assets/piskel/icon-move-frame.png) (four-way arrow on the frame), not the **Move tool** ![Move tool icon: a white open hand](../../assets/piskel/icon-move.png) (open hand in the tools). The Move tool slides the pixels around the canvas instead of moving the frame.
 
 ### 4B · Watch it spin
 
