@@ -14,7 +14,11 @@ const $ = id => document.getElementById(id);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const YD = 0.9144;                    // metres in a yard
 const G = 9.81;
-const CUP_R = 0.054;                  // cup radius (m), 108 mm hole
+const CUP_R = 0.15;                   // golf-7 (Rory: "the hole that it goes in is quite small"): the ball is drawn about 3x real size,
+                                      // so the cup is drawn (and catches the ball) at the same scale: a real cup is 2.5 balls across. Real cup: 0.054 m.
+const CUP_CATCH = 0.1;               // the ball's centre must get this close to drop (drawn cup edge minus about the ball's radius)
+const BALL_VR = 0.07;                 // drawn ball radius (real 0.0214), was 0.09
+const BALL_Y = BALL_VR + 0.035;       // golf-7 (Rory: "the ball rides a third of the way into the grass"): sit on top of the grass layers
 const BALL_R = 0.0214;
 const toYd = m => m / YD;
 const fmtD = m => `${Math.round(toYd(m))} yd <small>(${Math.round(m)} m)</small>`;
@@ -245,7 +249,7 @@ function simulate(opt) {
         const ex = nx - x, ey = ny - y, L2 = ex * ex + ey * ey || 1e-9;
         const tt = clamp(((pin[0] - x) * ex + (pin[1] - y) * ey) / L2, 0, 1);
         const cd = Math.hypot(x + ex * tt - pin[0], y + ey * tt - pin[1]);
-        if (cd < CUP_R && sp < 1.6 * (1 - 0.55 * (cd / CUP_R) ** 2)) {
+        if (cd < CUP_CATCH && sp < 1.6 * (1 - 0.55 * (cd / CUP_CATCH) ** 2)) {   /* golf-7: Rory finds putting easy, so the catch stays tighter than the drawn cup */
           samples.push([pin[0], pin[1], -0.05]);
           Object.assign(result, { type: 'holed', x: pin[0], y: pin[1], lie: 'green' });
           return { samples, landIdx, result, carry, total: Math.hypot(pin[0] - start.x, pin[1] - start.y) };
@@ -392,7 +396,7 @@ function buildHole() {
 function shrink(pts, f) { let cx = 0, cy = 0; pts.forEach(p => { cx += p[0]; cy += p[1]; }); cx /= pts.length; cy /= pts.length; return pts.map(p => [cx + (p[0] - cx) * f, cy + (p[1] - cy) * f]); }
 
 // ball, shadow, trace
-const ballMesh = new THREE.Mesh(new THREE.SphereGeometry(0.09, 14, 10), new THREE.MeshLambertMaterial({ color: 0xffffff, emissive: 0x555555 }));
+const ballMesh = new THREE.Mesh(new THREE.SphereGeometry(BALL_VR, 14, 10), new THREE.MeshLambertMaterial({ color: 0xffffff, emissive: 0x555555 }));
 const ballShadow = new THREE.Mesh(new THREE.CircleGeometry(0.12, 16), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.35 }));
 ballShadow.rotation.x = -Math.PI / 2;
 const TRACE_MAX = 3000;
@@ -483,7 +487,7 @@ function setupAddress() {
   updateHud();
 }
 function placeBall(h = 0) {
-  ballMesh.position.copy(W(S.ball.x, S.ball.y, BALL_R * 4 + h)); ballShadow.position.copy(W(S.ball.x, S.ball.y, 0.045));
+  ballMesh.position.copy(W(S.ball.x, S.ball.y, BALL_Y + h)); ballShadow.position.copy(W(S.ball.x, S.ball.y, 0.045));
   const perp = [Math.cos(S.aim), -Math.sin(S.aim)];
   const gx = S.ball.x - perp[0] * 0.78, gy = S.ball.y - perp[1] * 0.78;
   golfer.position.copy(W(gx, gy, 0)); golfer.rotation.y = Math.atan2(perp[0], -perp[1]);
@@ -950,8 +954,8 @@ function frame(now) {
       if (arms.rotation.z < (S.shot.opt.club === PUTTER ? 0.35 : 2.2)) arms.rotation.z += dt * 8;
       const sm = S.shot.sim.samples; S.playT += dt * (keys.ShiftLeft ? 3 : 1);
       const i = Math.min(sm.length - 1, Math.floor(S.playT * 60)); const [x, y, hh] = sm[i];
-      ballMesh.position.copy(W(x, y, BALL_R * 4 + hh)); ballShadow.position.copy(W(x, y, 0.045));
-      setTrace(sm.slice(0, i + 1).filter((_, k) => k % 3 === 0).map(s => W(s[0], s[1], BALL_R * 4 + s[2])));
+      ballMesh.position.copy(W(x, y, BALL_Y + hh)); ballShadow.position.copy(W(x, y, 0.045));
+      setTrace(sm.slice(0, i + 1).filter((_, k) => k % 3 === 0).map(s => W(s[0], s[1], BALL_Y + s[2])));
       if (i >= sm.length - 1) { S.phase = 'rest'; S.restT = 0; }
       if (i % 10 === 0) drawMap();
     }
