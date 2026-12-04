@@ -51,7 +51,7 @@ You look at the push-in from Lesson 1 as a curve and learn to control how it spe
 | **Editor Type** button | The first button at the left end of the Timeline's header (a clock icon with a small arrow). It switches the Timeline to another editor. |
 | **Graph Editor** | Takes the Timeline's place at the bottom of the window once you pick it with the Editor Type button. |
 | **Object Properties** ![Object Properties icon](../../assets/blender5.3/icon-tab-object.png) | Properties editor (bottom-right), the orange square icon |
-| **Outliner**, **N panel**, **Output Properties** ![Output Properties icon: a printer](../../assets/blender/icon-output-properties.png) | Same places as in Lesson 1 |
+| **Outliner** ![Outliner icon](../../assets/blender5.3/icon-editor-outliner.png), **N panel**, **Output Properties** ![Output Properties icon: a printer](../../assets/blender/icon-output-properties.png) | Same places as in Lesson 1 |
 
 If the Graph Editor is too short to see, drag its top edge up.
 
@@ -82,7 +82,7 @@ Half orbit | Frame 240 Rot Z 180° · Bezier
 
 ### 1B · Open the Graph Editor
 
-1. Click **Camera** in the **Outliner** (fold up **Furniture** with its **▾** arrow if you need to).
+1. Click **Camera** in the **Outliner** ![Outliner icon](../../assets/blender5.3/icon-editor-outliner.png) (fold up **Furniture** with its **▾** arrow if you need to).
 2. In the **Timeline** at the bottom, click the **Editor Type** button at the far left of its header and choose **Graph Editor**. The Timeline is replaced by a grid with coloured lines.
 3. Drag the top edge of the Graph Editor up so it's about a third of the screen tall.
 4. Move the mouse over the Graph Editor and choose **View → Frame All** from its own menu. (Shortcut: Home) The lines zoom to fill the editor.

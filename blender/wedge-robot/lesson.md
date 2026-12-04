@@ -29,7 +29,7 @@ The **Boolean** modifier (Part 3) is amber: it is slow to update on detailed obj
 | **Vertex / Edge / Face Select** | The three small square buttons beside the Mode menu (Shortcut: 1, 2, 3) |
 | **Sidebar** (N panel), **Item** tab | Right edge of the 3D Viewport. **View → Sidebar** (Shortcut: N) |
 | **Navigation gizmo** ![Navigation gizmo: a ball of coloured dots, red X, green Y, blue Z](../../assets/blender5.3/icon-nav-gizmo.png) | Top-right of the 3D Viewport. Click **X**, **Y** or **Z** to look along that axis. |
-| **Outliner** | Top-right of the window. The **eye** icon hides an object; double-click a name to rename. |
+| **Outliner** ![Outliner icon](../../assets/blender5.3/icon-editor-outliner.png) | Top-right of the window. The **eye** icon hides an object; double-click a name to rename. |
 | **Modifier Properties** | Properties editor (bottom-right), the blue wrench icon |
 | **Material Properties** ![Material Properties icon](../../assets/blender5.3/icon-tab-material.png) | Properties editor, the red sphere icon |
 
@@ -130,7 +130,7 @@ You use a cylinder to cut round wheel wells into the wedge. It also becomes the 
 
 [▶ Watch this part (3:10)](https://youtu.be/30wfJMyzoKw?t=190)
 
-1. Click the cylinder in the wedge. Choose **Object → Rename Active Item**, type **Wheel** and press **Enter**. (Shortcut: F2) The name changes in the **Outliner**.
+1. Click the cylinder in the wedge. Choose **Object → Rename Active Item**, type **Wheel** and press **Enter**. (Shortcut: F2) The name changes in the **Outliner** ![Outliner icon](../../assets/blender5.3/icon-editor-outliner.png).
 2. Click the wedge and rename it **Wedge**.
 
 ### 3B · Mirror the wheel to the other side
@@ -159,7 +159,7 @@ You use a cylinder to cut round wheel wells into the wedge. It also becomes the 
 
 1. Click **Wedge**. Click **Add Modifier → Generate → Boolean**.
 2. Check **Difference** is chosen, then click the **Object** box and choose **Wheel**.
-3. In the **Outliner**, click the **eye** beside **Wheel** to hide it. You see two round holes cut into the wedge: the wheel wells.
+3. In the **Outliner** ![Outliner icon](../../assets/blender5.3/icon-editor-outliner.png), click the **eye** beside **Wheel** to hide it. You see two round holes cut into the wedge: the wheel wells.
 4. With **Wedge** still selected, click the **▾** on the Boolean modifier and choose **Apply**. The holes stay, and the modifier is gone.
 5. Click the eye again to show **Wheel**.
 
@@ -209,7 +209,7 @@ The second wheel is only a reflection until you apply the Mirror.
 2. Click **Wheel** and switch to **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg). Choose **Select → None**. (Shortcut: Alt+A)
 3. Hover over one wheel and press **L**. Only that wheel turns orange.
 4. Choose **Mesh → Separate → Selection**. (Shortcut: P → Selection)
-5. Switch to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg). The **Outliner** now lists two wheel objects.
+5. Switch to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg). The **Outliner** ![Outliner icon](../../assets/blender5.3/icon-editor-outliner.png) now lists two wheel objects.
 6. Rename them **Right Wheel** and **Left Wheel** (F2). Show **Wedge** and **Axle** again.
 
 > **Pick the right one:** **Selection** separates only the orange part. **By Loose Parts** would split every separate piece at once, which also works here. [Separate the Wheels](../lesson-11-separate-the-wheels/) shows both, plus how to give each wheel its own origin so it can spin.

@@ -31,7 +31,7 @@ This is the first lesson in Blender. The real goal is learning to **move around*
 | **Navigation gizmo** ![Navigation gizmo: a ball of coloured dots, red X, green Y, blue Z](../../assets/blender5.3/icon-nav-gizmo.png) (red X, green Y, blue Z circles) | Top-right corner of the 3D Viewport |
 | **Sidebar** (N panel) | Right edge of the 3D Viewport. Open it with **View → Sidebar**. (Shortcut: N) |
 | **Adjust Last Operation** panel | Bottom-left corner of the 3D Viewport, right after you add or change something |
-| **Outliner** | Top-right of the window. Lists every object. |
+| **Outliner** ![Outliner icon](../../assets/blender5.3/icon-editor-outliner.png) | Top-right of the window. Lists every object. |
 | **Properties editor** | Bottom-right of the window, under the Outliner |
 | **Status bar** | The very bottom line of the window. Shows the keys you are pressing. |
 

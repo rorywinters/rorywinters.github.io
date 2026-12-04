@@ -68,7 +68,7 @@ The robot is 2 m wide, so the ring is 15.4 m across, 0.5 m tall, with a 0.5 m wh
 Everything else stays at its default.
 
 1. Make a new Blender file. Delete the default cube.
-2. **Add → Mesh → Cylinder** (Shortcut: Shift + A).
+2. **Add → Mesh → Cylinder** ![Cylinder icon](../../assets/blender5.3/svg/icon-mesh-cylinder.svg) (Shortcut: Shift + A).
 3. Open the operator panel in the bottom-left corner. Set **Vertices** (amber) to **128**, **Radius** to **7.7 m** and **Depth** to **0.5 m**. 128 keeps the edge round. Use **64** if your computer is slow.
 4. Open the **N** panel, **Item** tab, and check **Location** is **0, 0, 0**.
 5. Save as **SumoRing.blend** in your WedgeRobot folder.
@@ -92,10 +92,10 @@ Everything else stays at its default.
 
 1. In the **Material** tab, click **New**. Name it **RingWhite** and set **Base Color** hex to **FFFFFF** (click any code here to copy it, then paste with **Ctrl+V**).
 2. Click **+** for an empty slot, then **New**. Name it **RingBlack**. Set **Base Color** hex to **000000** and **Roughness** to **0.8**.
-3. Choose **Edit Mode**, then **Face Select**. Click the **top face**. (Shortcut: Tab, then 3)
+3. Choose **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg), then **Face Select**. Click the **top face**. (Shortcut: Tab, then 3)
 4. **Face → Inset Faces** (Shortcut: I). In the operator panel set **Thickness** to **0.5 m**. This makes the white edge.
 5. With only the middle face selected, pick **RingBlack** in the slot list and click **Assign**. The middle of the top turns black.
-6. Go back to **Object Mode**. (Shortcut: Tab)
+6. Go back to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg). (Shortcut: Tab)
 
 > **Pick the right one:** **Inset Faces**, not **Extrude Faces** (pulls the face up) or **Bevel** (rounds the edge).
 

@@ -34,7 +34,7 @@ This is your first Blender lesson, so it starts from the very beginning. You bui
 | **Sidebar** | A panel on the right edge of the 3D Viewport. Its **Item** tab shows an object's position and size. |
 | **Location** | Where an object sits, in metres. X is left/right, Y is front/back, Z is up/down. |
 | **Dimensions** | How big an object is, in metres: X is width, Y is depth, Z is height. |
-| **Outliner** | The list of every object in the scene, at the top-right. |
+| **Outliner** ![Outliner icon](../../assets/blender5.3/icon-editor-outliner.png) | The list of every object in the scene, at the top-right. |
 | **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg) | The mode where you change an object's points, edges and faces instead of the whole object. |
 | **Extrude** | Pull a face outward so new shape grows behind it, like squeezing toothpaste. |
 | **Symmetrize** | Copies one side of a shape onto the other side, so both halves match. |

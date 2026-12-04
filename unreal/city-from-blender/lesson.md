@@ -99,9 +99,13 @@ Unreal's running character is about 1.8 m tall, so the model needs to be a real-
 
 Around the city there are lots of shapes that aren't touching it: rocks floating in the sky, a meteor shower streaking toward the city, a satellite far off to one side, and a few small pieces on and under the ground. J.B. made the meteors on purpose. **Don't delete anything.** You'll take them all into Unreal and see what it does with them.
 
-1. In **Object Mode**, zoom out (roll the mouse wheel) until you can see the rocks, the meteors and the satellite.
+1. In **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg), zoom out (roll the mouse wheel) until you can see the rocks, the meteors and the satellite.
 2. Click one of the rocks. The whole city lights up orange with it, because the rock is part of the **Cube** object, just not touching the buildings.
-3. In the **Outliner** ![Outliner icon: three lines like a list](../../assets/unreal/icon-outliner-tab.png), double-click the name **Cube** (the orange object, not the green mesh under it), type `City` and press **Enter**. The name changes in the Outliner. Unreal will use this name for the mesh.
+3. In the **Outliner** ![Outliner icon](../../assets/blender5.3/icon-editor-outliner.png) (top-right), double-click the name **Cube** beside the orange triangle ![Object icon: an orange triangle](../../assets/blender5.3/icon-object-mesh.png) (the object), not the green one ![Mesh data icon: a green triangle outline](../../assets/blender5.3/icon-data-mesh.png) under it (the mesh data). Type `City` and press **Enter**. The orange row now reads **City**; the green mesh data under it can stay called Cube. Unreal will use this name for the mesh.
+
+![The Cube row in the Outliner: a blue highlight, an orange triangle icon and the name Cube](../../assets/blender5.3/shots/outliner-object-row-cube.png)
+
+![After renaming: the orange object row reads City, with the green Cube mesh data under it](../../assets/blender5.3/shots/outliner-object-row-city.png)
 4. **File → Save As** and name it `city_yourname.blend`.
 
 - [ ] The Outliner shows the object named City, and I've found the rocks, meteors and satellite
@@ -117,7 +121,7 @@ Around the city there are lots of shapes that aren't touching it: rocks floating
 
 Everything else stays at its default.
 
-1. In **Object Mode**, click **Select → All** (Shortcut: A). Everything gets an orange outline.
+1. In **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg), click **Select → All** (Shortcut: A). Everything gets an orange outline.
 2. Click **Object → Apply → All Transforms** (Shortcut: Ctrl+A).
    **What changed:** in the **Item** tab, **Rotation** reads 0° and **Scale** reads 1.000. J.B.'s city already reads that, so nothing moves here, but on your own models this is the step that makes Unreal get the real size and direction.
 3. Click **File → Export → FBX (.fbx)**. The export window opens.

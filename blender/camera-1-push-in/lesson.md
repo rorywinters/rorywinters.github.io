@@ -50,7 +50,7 @@ You set up a camera, then animate it gliding slowly toward the scene. This is a 
 | Thing | Where on the screen |
 | --- | --- |
 | **3D Viewport** ![3D Viewport icon: a grey sphere with axis lines](../../assets/blender5.3/svg/icon-editor-3d-viewport.svg) | The big middle panel, where you see the room. |
-| **Outliner** | Top-right of the window. Click an object's name to select it. |
+| **Outliner** ![Outliner icon](../../assets/blender5.3/icon-editor-outliner.png) | Top-right of the window. Click an object's name to select it. |
 | **Sidebar** (N panel), **Item** tab | Right edge of the 3D Viewport. **View → Sidebar** (Shortcut: N) |
 | **Properties editor** | Bottom-right, under the Outliner. A column of icons down its left side. |
 | **Object Data Properties** ![Object Data Properties icon for a camera: a green movie camera](../../assets/blender/icon-camera-data.png) (for a camera) | Properties editor, the green movie-camera icon |
@@ -94,7 +94,7 @@ Saving your own copy keeps the example file clean for the next lesson.
 
 ### 1B · Look through the camera
 
-1. Look at the **Outliner** (top-right). It lists every object in folders called collections: **Room**, **Furniture**, **Lights** and **Camera**. The Camera collection is at the bottom, so click the **▾** arrow beside **Furniture** to fold that long list up.
+1. Look at the **Outliner** ![Outliner icon](../../assets/blender5.3/icon-editor-outliner.png) (top-right). It lists every object in folders called collections: **Room**, **Furniture**, **Lights** and **Camera**. The Camera collection is at the bottom, so click the **▾** arrow beside **Furniture** to fold that long list up.
 
 @figure ../../assets/blender/outliner-furniture-folded.png The Outliner after folding Furniture (the 23 means 23 objects are tucked inside). Now Lights and Camera show at the bottom. The camera's row has an orange camera icon (the object) and a green camera icon (its camera settings, the same icon as Object Data Properties).
 

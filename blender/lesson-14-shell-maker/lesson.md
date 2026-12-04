@@ -80,7 +80,7 @@ By the end of this part you have an empty node tree with four sliders on the mod
 1. Start a new **General** file. Keep the default **Cube**.
 2. Select the cube. Choose **View → Sidebar** and pick the **Item** tab. (Shortcut: N)
 3. Check the values match the table. Type them in if they don't.
-4. Rename the cube **Shell**: double-click its name in the **Outliner** (top-right panel) and type the new name. (Shortcut: F2)
+4. Rename the cube **Shell**: double-click its name in the **Outliner** ![Outliner icon](../../assets/blender5.3/icon-editor-outliner.png) (top-right panel) and type the new name. (Shortcut: F2)
 
 The cube's own shape is replaced, so it doesn't matter what it looks like.
 

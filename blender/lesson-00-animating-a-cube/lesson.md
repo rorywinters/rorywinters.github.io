@@ -26,7 +26,7 @@ Do [Create a Snowman](../snowman/) first if you have never moved around in Blend
 | Thing | Where on the screen |
 | --- | --- |
 | **Sidebar** (N panel), **Item** tab | Right edge of the 3D Viewport. **View → Sidebar** (Shortcut: N) |
-| **Outliner** | Top-right of the window. Click an object's name to select it. |
+| **Outliner** ![Outliner icon](../../assets/blender5.3/icon-editor-outliner.png) | Top-right of the window. Click an object's name to select it. |
 | **Properties editor** | Bottom-right, under the Outliner. A column of icons down its left side. |
 | **Output Properties** ![Output Properties icon: a printer](../../assets/blender/icon-output-properties.png) | Properties editor, the printer icon |
 | **Object Constraint Properties** | Properties editor, the icon of two linked squares with a bone, near the bottom |
@@ -81,7 +81,7 @@ Part 9 · Render version 2
 
 1. Choose **File → New → General**. You start with a cube, a camera and a light.
 2. Choose **File → Save As** and name it `cube_roll_yourname.blend`. The name appears at the top of the window.
-3. Click **Camera** in the **Outliner** (top-right).
+3. Click **Camera** in the **Outliner** ![Outliner icon](../../assets/blender5.3/icon-editor-outliner.png) (top-right).
 4. Choose **View → Sidebar** and click the **Item** tab. (Shortcut: N, with the mouse over the 3D Viewport)
 5. Type the values from the table. The camera jumps in front of the cube and points straight at it.
 6. Choose **View → Cameras → Active Camera** ![Camera view button: a small movie camera](../../assets/blender5.3/icon-nav-camera-view.png). You see what the camera sees: the cube, dead centre. (Shortcut: Numpad 0)

@@ -101,7 +101,7 @@ Rotation stays at 0. Scale updates on its own when you type Dimensions.
 1. Click the starting cube and choose **Object → Delete** ![Delete icon](../../assets/blender5.3/icon-delete-x.png). (Shortcut: X)
 2. Choose **Add → Mesh → Cube** ![Cube icon](../../assets/blender5.3/svg/icon-mesh-cube.svg). (Shortcut: Shift+A)
 3. Choose **View → Sidebar**, click the **Item** tab, and type the **Location** and **Dimensions** from the table. The cube moves and stretches into the block as you type. (Shortcut: N)
-4. Double-click the name in the **Outliner** and rename it (Road, Sidewalk, Wall, Door).
+4. Double-click the name in the **Outliner** ![Outliner icon](../../assets/blender5.3/icon-editor-outliner.png) and rename it (Road, Sidewalk, Wall, Door).
 5. Choose **Object → Apply → Scale**. (Shortcut: Ctrl+A → Scale)
 6. Repeat for each block, following the work order.
 

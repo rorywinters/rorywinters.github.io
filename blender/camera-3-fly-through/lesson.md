@@ -50,7 +50,7 @@ This is the "walk through my room" shot. Instead of keyframing the camera's posi
 | **Mode** menu (Object Mode / Edit Mode) | Top-left corner of the 3D Viewport header. (Shortcut: Tab switches between them) |
 | **Object Data Properties** for a path | Properties editor, the green curve icon. Only shows while the path is selected. |
 | **Object Constraint Properties** | Properties editor, the icon of two linked squares with a bone, near the bottom |
-| **Outliner**, **N panel**, **Output Properties** ![Output Properties icon: a printer](../../assets/blender/icon-output-properties.png) | Same places as in Lesson 1 |
+| **Outliner** ![Outliner icon](../../assets/blender5.3/icon-editor-outliner.png), **N panel**, **Output Properties** ![Output Properties icon: a printer](../../assets/blender/icon-output-properties.png) | Same places as in Lesson 1 |
 
 ```brief
 Part 1 · Draw the path

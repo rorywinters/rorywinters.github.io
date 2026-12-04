@@ -52,7 +52,7 @@ This lesson's amber and red settings:
 | **Object Data Properties** for a camera | Properties editor, the green movie-camera icon. Only shows while a camera is selected. |
 | **Marker** menu | In the Timeline's header, between **View** and **Playback** |
 | **Viewport Shading** buttons | Top-right of the 3D Viewport header. The fourth sphere is **Rendered** ![Rendered icon](../../assets/blender5.3/icon-shading-rendered.png). |
-| **Render Properties** ![Render Properties icon: a camera back](../../assets/blender/icon-render-properties.png), **Output Properties** ![Output Properties icon: a printer](../../assets/blender/icon-output-properties.png), **N panel**, **Outliner** | Same places as in Lesson 1 |
+| **Render Properties** ![Render Properties icon: a camera back](../../assets/blender/icon-render-properties.png), **Output Properties** ![Output Properties icon: a printer](../../assets/blender/icon-output-properties.png), **N panel**, **Outliner** ![Outliner icon](../../assets/blender5.3/icon-editor-outliner.png) | Same places as in Lesson 1 |
 
 ```brief
 Part 1 · Depth of field

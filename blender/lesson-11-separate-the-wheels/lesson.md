@@ -53,7 +53,7 @@ Skip this part if you already have wheels that share one origin, such as on your
 2. Choose **Mesh → Separate → By Loose Parts**. (Shortcut: P → By Loose Parts)
 3. Return to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg). (Shortcut: Tab)
 
-In the **Outliner** there are now two objects, for example **Cylinder** ![Cylinder icon](../../assets/blender5.3/svg/icon-mesh-cylinder.svg) and **Cylinder.001**. Click one wheel: only that wheel highlights.
+In the **Outliner** ![Outliner icon](../../assets/blender5.3/icon-editor-outliner.png) there are now two objects, for example **Cylinder** ![Cylinder icon](../../assets/blender5.3/svg/icon-mesh-cylinder.svg) and **Cylinder.001**. Click one wheel: only that wheel highlights.
 
 ### 2B · Give each wheel its own origin
 

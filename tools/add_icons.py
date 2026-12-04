@@ -64,10 +64,13 @@ total = 0
 for p in lessons:
     folder = p.split('/')[0]
     text = open(p, encoding='utf-8').read(); lines = text.split('\n'); added = [0]
+    part_folder = folder
     for i, l, ok in body_lines(text):
+        # A part whose heading says "(Blender)" inside another program's lesson uses the Blender icons.
+        if l.startswith('## '): part_folder = 'blender5.3' if '(Blender)' in l else folder
         if not ok: continue
         def sub(m):
-            icon = pick(folder, m.group(1).strip(), l)
+            icon = pick(part_folder, m.group(1).strip(), l)
             if not icon: return m.group(0)
             added[0] += 1
             return m.group(0) + ' ' + icon

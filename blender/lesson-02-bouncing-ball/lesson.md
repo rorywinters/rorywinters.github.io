@@ -83,7 +83,7 @@ Scale updates on its own when you type Dimensions.
 1. Choose **Add → Mesh → Cube** ![Cube icon](../../assets/blender5.3/svg/icon-mesh-cube.svg).
 2. Choose **View → Sidebar** and click the **Item** tab. (Shortcut: N)
 3. Type the values from the table. The cube becomes a long thin bar whose top sits exactly at Z 0, the floor line.
-4. In the **Outliner**, double-click **Cube** and rename it **Floor**.
+4. In the **Outliner** ![Outliner icon](../../assets/blender5.3/icon-editor-outliner.png), double-click **Cube** and rename it **Floor**.
 
 ### 1C · Camera
 

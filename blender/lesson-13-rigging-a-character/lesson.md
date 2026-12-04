@@ -15,7 +15,7 @@ Save often (Ctrl+S). Undo mistakes with **Edit → Undo** ![Undo icon: a curved 
 
 | Where things are in Blender | Location on screen |
 | --- | --- |
-| **Outliner** | Top-right panel (list of objects) |
+| **Outliner** ![Outliner icon](../../assets/blender5.3/icon-editor-outliner.png) | Top-right panel (list of objects) |
 | **Properties editor** | Bottom-right panel (column of tab icons) |
 | **N panel** (Item, Tool tabs) | Right edge of the 3D viewport (View → Sidebar) |
 | **Mode menu** (Object, Edit, Pose Mode) | Top-left of the 3D viewport header |
@@ -50,7 +50,7 @@ Part 5 · Right leg
 ### 1A · Get the character
 
 1. Download a character from [mixamo.com](https://www.mixamo.com/) as FBX, and import it with **File → Import → FBX**.
-2. In **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg), click the Mixamo armature (the skeleton) in the **Outliner** and choose **Object → Delete** ![Delete icon](../../assets/blender5.3/icon-delete-x.png). Keep the character mesh. (Shortcut: X → Delete)
+2. In **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg), click the Mixamo armature (the skeleton) in the **Outliner** ![Outliner icon](../../assets/blender5.3/icon-editor-outliner.png) and choose **Object → Delete** ![Delete icon](../../assets/blender5.3/icon-delete-x.png). Keep the character mesh. (Shortcut: X → Delete)
 
 The orange stick bones disappear and only the character is left.
 

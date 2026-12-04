@@ -57,7 +57,7 @@ This lesson's amber and red settings:
 | **Viewport Shading** buttons | Top-right of the 3D Viewport header: four small spheres. The fourth one is **Rendered** ![Rendered icon](../../assets/blender5.3/icon-shading-rendered.png). |
 | **World Properties** | Properties editor, the red globe icon |
 | **Object Data Properties** for a light | Properties editor, the green light-bulb icon. Only shows while a light is selected. |
-| **Render Properties** ![Render Properties icon: a camera back](../../assets/blender/icon-render-properties.png), **Output Properties** ![Output Properties icon: a printer](../../assets/blender/icon-output-properties.png), **N panel**, **Outliner** | Same places as in Lesson 1 |
+| **Render Properties** ![Render Properties icon: a camera back](../../assets/blender/icon-render-properties.png), **Output Properties** ![Output Properties icon: a printer](../../assets/blender/icon-output-properties.png), **N panel**, **Outliner** ![Outliner icon](../../assets/blender5.3/icon-editor-outliner.png) | Same places as in Lesson 1 |
 
 ```brief
 Part 1 · Find the dark spots
