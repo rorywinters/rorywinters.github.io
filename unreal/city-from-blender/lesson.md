@@ -17,11 +17,11 @@ You take a whole city made in Blender, bring it into Unreal Engine and run aroun
 
 ### Success criteria
 
-- I can check a model's size in Blender and delete stray pieces.
+- I can check a model's size in Blender and find pieces that aren't joined to it.
 - I can export a model from Blender as an FBX file.
 - I can import an FBX into an Unreal project.
 - I can make a model solid with complex collision.
-- I can place the model in a level and run around it with the Third Person character.
+- I can place the model in a level, run around it, and tell whether Unreal kept the loose pieces separate.
 
 ### Key vocabulary
 
@@ -58,7 +58,7 @@ This lesson's amber setting: **Use Complex Collision As Simple** (Part 4). It's 
 ```brief
 Part 1 · Check and clean the city (Blender)
 1A · Size | Open city_jb.blend (opens in Edit Mode) · Mode → Object Mode · click city | Sidebar → Item → Dimensions | about 141 × 435 × 78 m
-1B · Stray pieces | Keep the meteor · Edit Mode · click a face · Select → Select Linked → Linked | Mesh → Delete → Vertices · back to Object Mode
+1B · Loose pieces | Find them and the meteor · don't delete | Click one: only it outlined, or the whole city?
 Part 2 · Export the FBX (Blender)
 2 · FBX | Select → All · File → Export → FBX (.fbx) | Object Types: Mesh · Path Mode: Copy + Embed · Apply Scalings: FBX All | city.fbx
 Part 3 · Import into Unreal
@@ -69,8 +69,10 @@ Part 4 · Make it solid
 Part 5 · Place it and run
 5A · Place | Drag city into level | Location 0 · 0 · 0 · move the grey blocks away
 5B · Start | PlayerStart over a street · Z 200 | Play · W A S D · Space
+5C · Loose pieces | Run to one · bump and jump | Esc · click it: own mesh or part of the city? · meteor hangs still
 Extra · Finished early?
 Extra · Bigger city | Scale 2 · 2 · 2 | wider streets
+Extra · Clean city | Delete lumps in Blender · keep meteor | Export again · Reimport
 ```
 
 ## Part 1 · Check and clean the city (Blender)
@@ -90,26 +92,17 @@ Unreal's running character is about 1.8 m tall, so the model needs to be a real-
 
 - [ ] In Object Mode, the Item tab shows the city's Dimensions in metres
 
-### 1B · Delete the stray pieces
+### 1B · Find the loose pieces
 
-Around the edges of the city there are a few loose shapes that aren't buildings: crumpled pieces, a spiky ball, a small box and some tiny dots. Unreal would import them as solid lumps, so take them out now.
+Around the edges of the city there are a few shapes that aren't joined to it: crumpled pieces, a spiky ball, a small box, some tiny dots, and a meteor up in the sky streaking toward the city (J.B. made the meteor on purpose). **Don't delete anything.** You'll take them all into Unreal and see what it does with them.
 
-**Keep the meteor.** The long shape up in the sky, streaking toward the city, is a meteor J.B. made on purpose. Leave it in. Only delete the lumps on the ground around the city's edges.
+1. In **Object Mode**, orbit around the city and find the loose pieces. Count them.
+2. Click one loose piece. Watch what gets the orange outline:
+   - **only that piece:** it's its own object.
+   - **the whole city:** it's part of the city object, just not touching it.
+3. Click the meteor and check the same thing.
 
-1. With the city selected, switch to **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg) using the **Mode** menu at the top-left of the viewport (Shortcut: Tab). The city turns into lines and dots.
-2. Click **Select → None** (Shortcut: Alt+A) so nothing is orange.
-3. Click once on a stray piece. A dot, line or face on it turns orange.
-4. Click **Select → Select Linked → Linked** (Shortcut: Ctrl+L). The whole stray piece turns orange, but the city doesn't.
-5. Click **Mesh → Delete → Vertices** (Shortcut: X). The piece disappears.
-6. Repeat steps 3 to 5 for each stray piece. Use **Edit → Undo** ![Undo icon: a curved arrow pointing back](../../assets/blender5.3/svg/icon-edit-undo.svg) (Shortcut: Ctrl+Z) if a building disappears by mistake.
-7. Switch back to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) with the **Mode** menu.
-8. **File → Save As** and name it `city_clean.blend`.
-
-> **Pick the right one:** if step 4 turns the whole city orange, the stray piece is joined to the city. Undo, and leave that piece in. It won't stop the lesson working.
-
-If a stray piece is its own object (clicking it in Object Mode outlines only that piece), just click it and use **Object → Delete** instead.
-
-- [ ] Only the city and the meteor are left, and it's saved as city_clean.blend
+- [ ] I found the loose pieces and the meteor, and I know if they're their own objects or part of the city
 
 ## Part 2 · Export the FBX (Blender)
 
@@ -209,9 +202,22 @@ The streets are narrow in places. If you get stuck, jump onto a low rooftop and 
 
 - [ ] The character runs on the streets and stops at the walls
 
+### 5C · Visit the loose pieces
+
+1. While playing, run to one of the loose pieces you found in 1B. Bump into it and try jumping on it. With complex collision it's solid, even though it isn't touching the city.
+2. Press **Esc** to stop playing, then click the loose piece in the viewport. Watch the yellow outline:
+   - **only that piece:** Unreal made it its own Static Mesh, because it was its own object in Blender.
+   - **the whole city:** it came in as part of the city mesh, because it was part of the city object in Blender. You can't move it on its own in Unreal.
+3. Find the meteor. It hangs still in the sky, because a model from Blender doesn't move in Unreal until you animate it or give it a Blueprint.
+
+- [ ] I bumped into a loose piece and know whether Unreal kept it separate or joined to the city
+
 ## Extra · Finished early?
 
-Optional: make the streets wider. Click the city in the level and set **Scale** to **2.0, 2.0, 2.0** in the **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel. The whole city doubles in size, so the alleys are twice as wide. Move **PlayerStart** ![PlayerStart icon](../../assets/unreal/icon-outliner-player-start.png) back over a street and play again.
+Optional, either or both:
+
+- **Wider streets:** Click the city in the level and set **Scale** to **2.0, 2.0, 2.0** in the **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel. The whole city doubles in size, so the alleys are twice as wide. Move **PlayerStart** ![PlayerStart icon](../../assets/unreal/icon-outliner-player-start.png) back over a street and play again.
+- **A clean city:** in Blender, switch to **Edit Mode**, click a loose piece, choose **Select → Select Linked → Linked** (Shortcut: Ctrl+L) and then **Mesh → Delete → Vertices** (Shortcut: X). If a lump is its own object, click it in **Object Mode** and use **Object → Delete** instead. Delete the lumps but keep the meteor, export `city.fbx` again, and in Unreal right-click the city mesh and choose **Reimport**. Play and check the lumps are gone.
 
 ## Troubleshooting
 
