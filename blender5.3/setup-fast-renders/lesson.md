@@ -129,7 +129,7 @@ Your laptop may already be set up this way. If OptiX is already highlighted and 
 
 ![Preferences → System: Cycles Render Devices set to OptiX, NVIDIA GeForce RTX 5060 Ti ticked, Intel Core Ultra 7 265 unticked](../../assets/blender5.3/shots/preferences-system-cycles-optix.png)
 
-4. Blender saves Preferences by itself. To be sure, click the **☰** menu at the bottom left of the Preferences window: if **Auto-Save Preferences** has a tick, you're done; if not, choose **Save Preferences**.
+4. Blender saves Preferences by itself. To be sure, click the **Save & Load** menu ![Save & Load menu: three lines](../../assets/blender5.3/icon-preferences-save-load.png) at the bottom left of the Preferences window (it shows **Save & Load** when you hover over it): if **Auto-Save Preferences** has a tick, you're done; if not, choose **Save Preferences**.
 5. Close the Preferences window.
 
 - [ ] OptiX is highlighted under Cycles Render Devices
