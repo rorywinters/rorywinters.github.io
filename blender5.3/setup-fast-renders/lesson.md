@@ -4,7 +4,16 @@ program: Blender 5.3
 foldintro: yes
 blurb: Make Cycles render on the laptop's NVIDIA RTX graphics card instead of the slow processor. Do this once on your laptop before your first render. About 10 minutes.
 ---
-Your Room 56 laptop has two graphics chips: a small Intel one for everyday work, and a powerful **NVIDIA GeForce RTX** card for games and 3D. Out of the box, Blender's **Cycles** renderer uses the laptop's processor (CPU), which is slow. These settings make it use the RTX card instead, so renders that took minutes take seconds. These steps are for Blender 5.3 on the Room 56 MSI laptops.
+Your Room 56 laptop has two graphics chips: a small Intel one for everyday work, and a powerful **NVIDIA GeForce RTX** card for games and 3D. Out of the box, Blender's **Cycles** renderer uses the laptop's processor (CPU), which is slow. These settings make it use the RTX card instead, so renders that took minutes take seconds. These steps are for Blender 5.3 on the Room 56 computers.
+
+| Computer | Graphics card | Processor (CPU) |
+| --- | --- | --- |
+| MSI laptops | **NVIDIA GeForce RTX 5070 Ti** | Intel Core Ultra (HX) |
+| The 3 desktops | **NVIDIA GeForce RTX 5060 Ti** | Intel Core Ultra 7 265 |
+
+**Laptops:** keep yours plugged into its big power adapter. On battery the graphics card slows right down.
+
+**Your own account:** these settings are saved for whoever is logged in. Do this lesson while logged in as you.
 
 ### About this lesson
 
@@ -110,7 +119,7 @@ Close Blender first if it is open.
 Your laptop may already be set up this way. If OptiX is already highlighted and only the RTX card is ticked, just check it and move on to step 4.
 
 1. Near the top, under **Cycles Render Devices**, click **OptiX**. A list of devices appears under it.
-2. Tick the **NVIDIA GeForce RTX** card.
+2. Tick the **NVIDIA GeForce RTX** card (**5070 Ti** on a laptop, **5060 Ti** on a desktop).
 3. If anything else is ticked (the CPU, such as **Intel Core Ultra 7**, or Intel graphics), untick it. Only the RTX card is ticked now.
 
    ![Preferences → System: Cycles Render Devices set to OptiX, NVIDIA GeForce RTX 5060 Ti ticked, Intel Core Ultra 7 265 unticked](../../assets/blender5.3/shots/preferences-system-cycles-optix.png)
