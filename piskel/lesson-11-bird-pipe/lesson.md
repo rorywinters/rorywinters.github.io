@@ -42,7 +42,7 @@ The **wing rows** (Parts 2 and 3) are amber. The bird **facing right** and the p
 
 ### Where things are
 
-Same places as in [Piskel Lesson 3](../lesson-03-spinning-coin/): tools far left, **Frames** column left of the canvas (hover for **Duplicate** ![Duplicate icon](../../assets/piskel/icon-duplicate.png)), **Preview** top-right, **Resize**, **Settings**, **Save** and **Export** icons down the far right edge, yellow **mouse position** bottom-right. Row and column numbers **count from 0**.
+Same places as in [Piskel Lesson 3](../lesson-03-spinning-coin/): tools far left, **Frames** column left of the canvas (hover for **Duplicate** ![Duplicate icon](../../assets/piskel/icon-duplicate.png)), **Preview** top-right, **Resize** ![Resize icon](../../assets/piskel/icon-resize.png), **Settings** ![Settings icon: a gear](../../assets/piskel/icon-settings.png), **Save** ![Save icon: a floppy disk](../../assets/piskel/icon-save.png) and **Export** ![Export icon](../../assets/piskel/icon-export.png) icons down the far right edge, yellow **mouse position** bottom-right. Row and column numbers **count from 0**.
 
 ```brief
 Part 1 · Set up Piskel
@@ -63,7 +63,7 @@ Blink | Bird frame 2: Pen #F5C518 on (9,6) (11,6) (9,7) (11,7)
 ## Part 1 · Set up Piskel
 
 1. Go to [piskelapp.com](https://www.piskelapp.com/) and click **Create Sprite**.
-2. **Resize** ![Resize icon](../../assets/piskel/icon-resize.png): **16** and **16**, click **Resize**, close the panel.
+2. **Resize** ![Resize icon](../../assets/piskel/icon-resize.png): **16** and **16**, click **Resize** ![Resize icon](../../assets/piskel/icon-resize.png), close the panel.
 3. **Settings** ![Settings icon: a gear](../../assets/piskel/icon-settings.png): **Misc** → third **Background** square; **Grid** → **Enable grid**, thinnest, every pixel, **Pink**. Close the panel.
 
 - [ ] A 16 × 16 canvas with pink grid lines on a plain grey background
@@ -72,11 +72,11 @@ Blink | Bird frame 2: Pen #F5C518 on (9,6) (11,6) (9,7) (11,7)
 
 | Part of the bird | Swatch | Colour code | Quick notes |
 | --- | --- | --- | --- |
-| Outline and pupil | 1 | **#1E1E28** | **Pen**, copy the outline grid |
+| Outline and pupil | 1 | **#1E1E28** | **Pen** ![Pen tool icon: a pencil](../../assets/piskel/icon-pen.png), copy the outline grid |
 | Body | 2 | **#F5C518** | **(fill)** Bucket, inside (fills the eye area too) |
-| Eye white | 3 | **#FFFFFF** | **Pen**, 7 pixels |
-| Beak | 4 | **#F07828** | **Stroke** + Shift, row 9, cols 11–14 |
-| Wing | 5 | **#FFF0A0** | **Stroke** + Shift, frame 1: row 6 cols 2–5, row 7 cols 3–5 |
+| Eye white | 3 | **#FFFFFF** | **Pen** ![Pen tool icon: a pencil](../../assets/piskel/icon-pen.png), 7 pixels |
+| Beak | 4 | **#F07828** | **Stroke** ![Stroke tool icon](../../assets/piskel/icon-stroke.png) + Shift, row 9, cols 11–14 |
+| Wing | 5 | **#FFF0A0** | **Stroke** ![Stroke tool icon](../../assets/piskel/icon-stroke.png) + Shift, frame 1: row 6 cols 2–5, row 7 cols 3–5 |
 
 > **Optional palette:** make a **Bird** palette with these 5 codes the way you did in [Piskel Lesson 0, 1C](../lesson-00-three-platforms/).
 
@@ -100,9 +100,9 @@ Blink | Bird frame 2: Pen #F5C518 on (9,6) (11,6) (9,7) (11,7)
 | Wing (up) | **#FFF0A0** | row 6, columns 2 to 5 · row 7, columns 3 to 5 |
 
 1. **Paint bucket** ![Paint bucket icon](../../assets/piskel/icon-bucket.png), **#F5C518**: click inside the body (for example **5, 9**). The bird turns yellow, including round the pupil. The beak stays empty: it has its own outline.
-2. **Pen**, **#FFFFFF**: click the 7 eye pixels. A white eye surrounds the dark pupil.
+2. **Pen** ![Pen tool icon: a pencil](../../assets/piskel/icon-pen.png), **#FFFFFF**: click the 7 eye pixels. A white eye surrounds the dark pupil.
 3. **Stroke tool** ![Stroke tool icon](../../assets/piskel/icon-stroke.png) + Shift, **#F07828**: **row 9** from column 11 to column 14. An orange beak.
-4. **Stroke** + Shift, **#FFF0A0**: **row 6** from column 2 to column 5, then **row 7** from column 3 to column 5. A pale wing sits up on the bird's back.
+4. **Stroke** ![Stroke tool icon](../../assets/piskel/icon-stroke.png) + Shift, **#FFF0A0**: **row 6** from column 2 to column 5, then **row 7** from column 3 to column 5. A pale wing sits up on the bird's back.
 
 - [ ] Frame 1 matches the picture
 - [ ] Eye and beak on the right, wing up on the left
@@ -119,8 +119,8 @@ Blink | Bird frame 2: Pen #F5C518 on (9,6) (11,6) (9,7) (11,7)
 | | **#FFF0A0** | 10 | 2 to 5 |
 
 1. Hold the mouse over **frame 1** and click **Duplicate** ![Duplicate icon](../../assets/piskel/icon-duplicate.png). Click **frame 2** (yellow outline).
-2. **Stroke** + Shift, **#F5C518**: draw over row 6 (columns 2–5) and row 7 (columns 3–5). The up wing disappears into the body.
-3. **Stroke** + Shift, **#FFF0A0**: draw row 9 (columns 3–5) and row 10 (columns 2–5). The wing is now down.
+2. **Stroke** ![Stroke tool icon](../../assets/piskel/icon-stroke.png) + Shift, **#F5C518**: draw over row 6 (columns 2–5) and row 7 (columns 3–5). The up wing disappears into the body.
+3. **Stroke** ![Stroke tool icon](../../assets/piskel/icon-stroke.png) + Shift, **#FFF0A0**: draw row 9 (columns 3–5) and row 10 (columns 2–5). The wing is now down.
 4. Set the **Preview** speed (top-right) to about **6 FPS**. The bird flaps.
 
 - [ ] Frame 2 matches the picture, wing down on rows 9 and 10
@@ -142,15 +142,15 @@ Blink | Bird frame 2: Pen #F5C518 on (9,6) (11,6) (9,7) (11,7)
 | Part of the pipe | Swatch | Colour code | Quick notes |
 | --- | --- | --- | --- |
 | Pipe | 1 | **#3CB43C** | **(fill)** Bucket, the empty canvas |
-| Edges | 2 | **#1E3A1E** | **Stroke** + Shift down, cols 0 and 15, rows 0–15 |
-| Shine | 3 | **#8CE68C** | **Stroke** + Shift down, cols 2 and 3 |
-| Shadow | 4 | **#1F7A1F** | **Stroke** + Shift down, cols 12 and 13 |
+| Edges | 2 | **#1E3A1E** | **Stroke** ![Stroke tool icon](../../assets/piskel/icon-stroke.png) + Shift down, cols 0 and 15, rows 0–15 |
+| Shine | 3 | **#8CE68C** | **Stroke** ![Stroke tool icon](../../assets/piskel/icon-stroke.png) + Shift down, cols 2 and 3 |
+| Shadow | 4 | **#1F7A1F** | **Stroke** ![Stroke tool icon](../../assets/piskel/icon-stroke.png) + Shift down, cols 12 and 13 |
 
-1. Go to [piskelapp.com](https://www.piskelapp.com/) again (click the link) and click **Create Sprite**. If the browser asks **Leave site?**, click **Leave**. **Resize** to **16 × 16**.
-2. **Paint bucket**, **#3CB43C**: click the empty canvas. It all turns green.
-3. **Stroke** + Shift, **#1E3A1E**: draw **column 0** from row 0 to row 15, then **column 15** the same.
-4. **Stroke** + Shift, **#8CE68C**: **columns 2 and 3**, top to bottom. **Stroke** + Shift, **#1F7A1F**: **columns 12 and 13**, top to bottom. The pipe looks round: light on the left, shadow on the right.
-5. **Save**: Title **pipe**, **Save as .piskel**. **Export** → **PNG** → **Download**. Rename it **pipe.png** (16 × 16).
+1. Go to [piskelapp.com](https://www.piskelapp.com/) again (click the link) and click **Create Sprite**. If the browser asks **Leave site?**, click **Leave**. **Resize** ![Resize icon](../../assets/piskel/icon-resize.png) to **16 × 16**.
+2. **Paint bucket** ![Paint bucket icon](../../assets/piskel/icon-bucket.png), **#3CB43C**: click the empty canvas. It all turns green.
+3. **Stroke** ![Stroke tool icon](../../assets/piskel/icon-stroke.png) + Shift, **#1E3A1E**: draw **column 0** from row 0 to row 15, then **column 15** the same.
+4. **Stroke** ![Stroke tool icon](../../assets/piskel/icon-stroke.png) + Shift, **#8CE68C**: **columns 2 and 3**, top to bottom. **Stroke** ![Stroke tool icon](../../assets/piskel/icon-stroke.png) + Shift, **#1F7A1F**: **columns 12 and 13**, top to bottom. The pipe looks round: light on the left, shadow on the right.
+5. **Save** ![Save icon: a floppy disk](../../assets/piskel/icon-save.png): Title **pipe**, **Save as .piskel**. **Export** ![Export icon](../../assets/piskel/icon-export.png) → **PNG** → **Download**. Rename it **pipe.png** (16 × 16).
 6. **Hand in:** upload **bird.piskel**, **bird.png**, **pipe.piskel** and **pipe.png** to [Google Classroom](https://classroom.google.com/) (classroom.google.com).
 7. **Next:** [Construct 3 Lesson 21: Tap to Fly](../../construct3/tap-to-fly/) in [Construct 3](https://editor.construct.net/) (editor.construct.net).
 
@@ -162,7 +162,7 @@ Blink | Bird frame 2: Pen #F5C518 on (9,6) (11,6) (9,7) (11,7)
 
 Optional. A blink on the downstroke. Do it before Part 4 (or export again after).
 
-1. Click **frame 2**. **Pen**, **#F5C518**: click (9, 6), (11, 6), (9, 7) and (11, 7). The eye half closes.
+1. Click **frame 2**. **Pen** ![Pen tool icon: a pencil](../../assets/piskel/icon-pen.png), **#F5C518**: click (9, 6), (11, 6), (9, 7) and (11, 7). The eye half closes.
 2. Preview: the bird blinks every time its wing goes down.
 
 ## Troubleshooting

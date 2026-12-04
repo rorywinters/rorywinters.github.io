@@ -70,7 +70,7 @@ Offset | Move the rocket's keys 10 frames later in the Timeline
 1. Choose **File → New → General** and delete the cube. Add a **Quad Sphere**.
 2. In the Timeline, set **End** to `40`.
 3. For each row: go to the frame, type the X and Z values in the Sidebar Item tab, hover the **Location** fields and press **I**. The fields turn yellow.
-4. Press **Play**. The ball bounces from left to right.
+4. Press **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg). The ball bounces from left to right.
 
 - [ ] The ball bounces across the scene over 40 frames
 
@@ -83,9 +83,9 @@ Offset | Move the rocket's keys 10 frames later in the Timeline
 
 ## Part 3 · Paste onto a rocket
 
-1. Choose **Add → Mesh → Cone** and set **Location Y** to `3` so it starts somewhere else. It's your rocket.
+1. Choose **Add → Mesh → Cone** ![Cone icon](../../assets/blender5.3/svg/icon-mesh-cone.svg) and set **Location Y** to `3` so it starts somewhere else. It's your rocket.
 2. With the cone selected, click the world-space **Paste** button in the Animation tab.
-3. Press **Play**. The rocket now bounces along exactly the ball's path, frame by frame.
+3. Press **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg). The rocket now bounces along exactly the ball's path, frame by frame.
 4. Save as `copy_anim.blend`.
 
 - [ ] The rocket follows the same bouncing path as the ball

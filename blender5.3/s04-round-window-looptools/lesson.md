@@ -73,7 +73,7 @@ Arch | Select top half of a loop · Curve Edge Loops Between Selected
 | Y | `0.2` m |
 | Z | `2` m |
 
-1. Choose **File → New → General**. Click the cube, switch to **Edit Mode** and choose **Select → All**.
+1. Choose **File → New → General**. Click the cube, switch to **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg) and choose **Select → All**.
 2. In the Sidebar **Item** tab, type the Dimensions from the table (new in 5.3, from the Edit Mode sizes lesson). The cube becomes a thin wall.
 
 ### 1B · Inset the front face

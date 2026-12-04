@@ -67,7 +67,7 @@ Part 5 · Music and export
 |  | Resolution Y | 1080 px |
 |  | Frame Rate | **the same as your clips** (phone video is often 30 fps) |
 
-1. In the **Properties** editor, open **Output Properties** (printer icon) and set the values.
+1. In the **Properties** editor, open **Output Properties** ![Output Properties icon: a printer](../../assets/blender/icon-output-properties.png) (printer icon) and set the values.
 
 Set the frame rate before you start cutting. Changing it later throws off the timing of your edit, and the strips are drawn shorter or longer than the clips.
 
@@ -90,7 +90,7 @@ The video and sound strips from one file stay linked, so they select and move to
 1. Choose **View → Frame All** to fit every strip in view. Do this whenever you lose sight of your strips. (Shortcut: Home)
 2. Scroll the mouse wheel to zoom in and out on the timeline.
 3. Click or drag in the numbered ruler at the top of the Sequencer to move the playhead. The **Preview** area shows the frame under the playhead.
-4. Click **Play** in the Timeline controls. Click **Pause** to stop. (Shortcut: Space)
+4. Click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg) in the Timeline controls. Click **Pause** to stop. (Shortcut: Space)
 5. Press the **Left** or **Right Arrow** to step one frame at a time.
 
 - [ ] All your clips sit in a row on the Sequencer, each with a sound strip under it
@@ -122,9 +122,9 @@ A gap on the timeline plays as black, so close any gap you didn't put there on p
 
 1. Click the strip after the gap and drag it left until it touches the strip before. To move it with the keyboard instead, choose **Strip → Transform → Move**. (Shortcut: G)
 2. Drag left or right to change its time. Drag up or down to change its channel.
-3. Click **Play** and watch the edit from the start.
+3. Click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg) and watch the edit from the start.
 
-(Shortcut for closing a gap: put the playhead just before it and press Backspace.) Undo any mistake with **Edit → Undo**. (Shortcut: Ctrl+Z)
+(Shortcut for closing a gap: put the playhead just before it and press Backspace.) Undo any mistake with **Edit → Undo** ![Undo icon: a curved arrow pointing back](../../assets/blender5.3/svg/icon-edit-undo.svg). (Shortcut: Ctrl+Z)
 
 - [ ] The unwanted parts are gone
 - [ ] The video plays from start to finish with no black gaps
@@ -157,7 +157,7 @@ Fades also work on sound strips, which you use for the music in Part 5.
 | Strip length |  | about 3 seconds |
 
 1. Move the playhead to where the title should appear.
-2. Choose **Add → Text** and drop the strip on a channel above your video. The words "Text" appear in the Preview.
+2. Choose **Add → Text** ![Text icon](../../assets/blender5.3/icon-add-text.png) and drop the strip on a channel above your video. The words "Text" appear in the Preview.
 3. In the **Properties** editor, open the **Strip** tab.
 4. Type your title in the text box. The Preview updates.
 5. Choose the **Main Title** preset in the header of the **Effect Strip** panel. The text grows and moves to the middle.
@@ -195,7 +195,7 @@ To silence a strip, choose **Strip → Mute** (Shortcut: H). The strip turns gre
 | **Output → Post Processing** | Sequencer | on |
 
 1. Move the playhead to the last frame of your video and note the frame number.
-2. Open **Output Properties** and type that number into **End**.
+2. Open **Output Properties** ![Output Properties icon: a printer](../../assets/blender/icon-output-properties.png) and type that number into **End**.
 3. Click the folder icon, choose a folder and file name, and click **Accept**.
 4. Change **Media Type** from **Image** to **Video**. The **Encoding** panel appears.
 

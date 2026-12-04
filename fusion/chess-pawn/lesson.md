@@ -150,7 +150,7 @@ Fusion can't use a PNG picture as sketch lines: it needs an SVG. Leave Fusion op
 1. In a web browser, search for **chess pieces outline**. Pick a picture marked **royalty-free**.
 2. Open the **Snipping Tool** (Start menu, type **Snipping Tool**). Its small window opens.
 3. Click **New**. The screen goes grey. Drag a box around the pieces you want. Let go of the mouse. The snip opens in the Snipping Tool window.
-4. Click **Save as** (the floppy disk button, or **…** → **Save as**). Click **Desktop** on the left, name it `chess pieces`, check **Save as type** says **PNG**, and click **Save**.
+4. Click **Save as** (the floppy disk button, or **…** → **Save as**). Click **Desktop** on the left, name it `chess pieces`, check **Save as type** says **PNG**, and click **Save** ![Save icon: a grey floppy disk](../../assets/fusion/icon-save.png).
 
 ### 2B · Convert the PNG to SVG
 
@@ -165,7 +165,7 @@ Fusion can't use a PNG picture as sketch lines: it needs an SVG. Leave Fusion op
 
 [▶ Watch (2:16)](https://youtu.be/1ucWcDm7xb8?t=136)
 
-1. Click **Download**. If the browser asks where to save it, click **Desktop** and check the name ends in **.svg**, then click **Save**. If it saves straight to **Downloads**, open the downloads list (top-right of the browser), click the **folder** button (**Show in folder**), right-click the file → **Copy**, and paste it on the **Desktop**.
+1. Click **Download**. If the browser asks where to save it, click **Desktop** and check the name ends in **.svg**, then click **Save** ![Save icon: a grey floppy disk](../../assets/fusion/icon-save.png). If it saves straight to **Downloads**, open the downloads list (top-right of the browser), click the **folder** button (**Show in folder**), right-click the file → **Copy**, and paste it on the **Desktop**.
 2. You now have two **chess pieces** files on the Desktop: the PNG and the SVG. Windows may call the SVG **Microsoft Edge HTML Document**: that is normal.
 
 - [ ] **chess pieces.png** is on my Desktop
@@ -272,7 +272,7 @@ The box has done its job: it set the size.
 [▶ Watch (5:45)](https://youtu.be/1ucWcDm7xb8?t=345)
 
 1. Look at the bottom of the pawn. If you are going to 3D print it, the bottom must be flat. If it is rounded, the line or the box was off: see Troubleshooting.
-2. Click **Save** ![Save icon: a grey floppy disk](../../assets/fusion/icon-save.png) (top-left bar). Choose your class folder, name it `chess pawn yourname` and click **Save**. The tab name changes.
+2. Click **Save** ![Save icon: a grey floppy disk](../../assets/fusion/icon-save.png) (top-left bar). Choose your class folder, name it `chess pawn yourname` and click **Save** ![Save icon: a grey floppy disk](../../assets/fusion/icon-save.png). The tab name changes.
 
 - [ ] A solid pawn sits on the screen, not hollow inside
 - [ ] The bottom of the pawn is flat

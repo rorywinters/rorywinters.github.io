@@ -43,7 +43,7 @@ Frosted glass blurs what's behind it evenly. Real ribbed or brushed glass blurs 
 
 | Thing | Where on the screen |
 | --- | --- |
-| **Material Properties** | Properties editor, the red ball icon |
+| **Material Properties** ![Material Properties icon](../../assets/blender5.3/icon-tab-material.png) | Properties editor, the red ball icon |
 | **Principled BSDF → Specular** section | Inside Material Properties; click the arrow to open it. Anisotropic is there. |
 
 ```brief
@@ -84,7 +84,7 @@ Shower door | Anisotropic 1 · Roughness 0.4
 | Samples | `128` (amber) |
 
 1. Give the panel a new material and set the values from the first table.
-2. Set Render Properties from the second table, and switch to **Rendered** shading.
+2. Set Render Properties from the second table, and switch to **Rendered** ![Rendered icon](../../assets/blender5.3/icon-shading-rendered.png) shading.
 3. The balls show through the panel as soft round blurs.
 
 - [ ] The balls look evenly blurred through frosted glass

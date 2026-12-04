@@ -126,7 +126,7 @@ func _process(delta):
 | --- | --- |
 | `speed` | `300`, then `600`, then `150` |
 
-1. Click **Run Project** (▶, top-right; Shortcut: F5). Click inside the game window and hold the arrow keys. The logo slides around. Try two keys at once to go on a diagonal.
+1. Click **Run Project** ![Run Project button: a play triangle](../../assets/godot/icon-run-project.png) (▶, top-right; Shortcut: F5). Click inside the game window and hold the arrow keys. The logo slides around. Try two keys at once to go on a diagonal.
 2. Close the game window. Change `300` to `600`, save (**File → Save**) and run again. It moves twice as fast.
 3. Try `150`. It moves at half the speed.
 

@@ -110,7 +110,7 @@ The Setup tells Fusion what the stock is, where zero is, and which way is up. If
 @figure stock-no-additional.png Stock Offset Mode set to No additional stock. Stock Dimensions now read 101.6 (behind the list) × 76.2 × 25.4 mm: exactly the 4 × 3 × 1 in block.
 
 > **Why this matters:** the work zero you picked is the centre of the **stock** top. With 1 mm of extra stock, zero would float 1 mm above the real block and the groove would come out 1 mm too shallow.
-8. Click the **Post Process** tab. Set **Program Name/Number** to **1001** and **Program Comment** to **Groove Block**. Leave **WCS Offset** at **0**.
+8. Click the **Post Process** ![Post Process icon: G1 G2 in blue](../../assets/fusion/icon-post-process.png) tab. Set **Program Name/Number** to **1001** and **Program Comment** to **Groove Block**. Leave **WCS Offset** at **0**.
 9. Click **OK**. **Setup1** appears in the Browser.
 
 **Quick notes:** Zero = top of the stock in Z, centre of the block in X and Y, the same spot as the design origin. Every Z move in the program is negative, into the metal. The groove bottom is Z −0.0625.
@@ -127,7 +127,7 @@ The Setup tells Fusion what the stock is, where zero is, and which way is up. If
 | Coolant | Disabled |
 | Tool number | 1 |
 
-1. Under **MANAGE** on the toolbar, click **Tool Library** ![Tool Library icon: three cutting tools side by side](../../assets/fusion/icon-tool-library.png) (the first button). The **Tool Library** window opens.
+1. Under **MANAGE** on the toolbar, click **Tool Library** ![Tool Library icon: three cutting tools side by side](../../assets/fusion/icon-tool-library.png) (the first button). The **Tool Library** ![Tool Library icon: three cutting tools side by side](../../assets/fusion/icon-tool-library.png) window opens.
 2. On the left, under **My Libraries**, click **Local**. Click the **+** (New tool) button at the top and choose **Flat end mill**.
 3. On the **Cutter** tab, enter the numbers from your end mill's package. Typical values for a 1/4 in 2-flute: **Number of flutes 2**, **Diameter 0.25**, **Shaft diameter 0.25**, **Flute length 0.75**, **Overall length 2.5**, **Body length 1**. Set **Unit** to **inches** if it isn't already.
 4. On the **Post processor** tab, set **Number** to **1**. Carbide Motion uses this number when it asks you to load the tool.
@@ -154,7 +154,7 @@ The Setup tells Fusion what the stock is, where zero is, and which way is up. If
 | Multiple Depths (amber) | On, Maximum Roughing Stepdown 0.01 in (7 levels) |
 | Ramp | Profile ramp, 2° |
 
-1. Under **2D** on the toolbar, click **2D Pocket** ![2D Pocket icon: a grey square with a blue swirl sunk into it](../../assets/fusion/icon-2d-pocket.png) (the second button). The **2D Pocket** box opens on its **Tool** tab.
+1. Under **2D** on the toolbar, click **2D Pocket** ![2D Pocket icon: a grey square with a blue swirl sunk into it](../../assets/fusion/icon-2d-pocket.png) (the second button). The **2D Pocket** ![2D Pocket icon: a grey square with a blue swirl sunk into it](../../assets/fusion/icon-2d-pocket.png) box opens on its **Tool** tab.
 2. Click **Select** beside **Tool**. Pick **1/4 2FL aluminum** and click **Select**. The feeds and speeds fill in from the tool.
 3. Click the **Geometry** tab. Click the **floor of the groove**, the flat ring at the bottom. The whole ring turns blue. Fusion knows to stay between the outer wall and the island.
 4. Click the **Heights** tab. Leave **Top Height** at **Stock top**. Check **Bottom Height** says **Selected contour(s)** with **Offset 0**.
@@ -166,7 +166,7 @@ The Setup tells Fusion what the stock is, where zero is, and which way is up. If
 
 ### 2B · Simulate
 
-1. In the Browser, click **Setup1**. Under **ACTIONS** on the toolbar, click **Simulate** ![Simulate icon: an end mill over a small blue machine](../../assets/fusion/icon-simulate.png) (the first button). The **Simulate** box opens and the stock turns solid.
+1. In the Browser, click **Setup1**. Under **ACTIONS** on the toolbar, click **Simulate** ![Simulate icon: an end mill over a small blue machine](../../assets/fusion/icon-simulate.png) (the first button). The **Simulate** ![Simulate icon: an end mill over a small blue machine](../../assets/fusion/icon-simulate.png) box opens and the stock turns solid.
 2. Press **Play** along the bottom. Watch the cutter ramp in and clear the groove in seven levels, two laps each.
 3. Check that the groove is cut and nothing else is touched. Red marks on the bottom timeline mean a collision or a cut in the wrong place: stop and fix the Setup or the pocket selection.
 4. Note the **Machining time** in the Simulate box (about 11 to 14 minutes is expected). Click **Close**.
@@ -179,7 +179,7 @@ The Setup tells Fusion what the stock is, where zero is, and which way is up. If
 | Program name | 1001 |
 | Units | Inches |
 
-1. With **Setup1** selected, click **Post Process** ![Post Process icon: G1 G2 in blue](../../assets/fusion/icon-post-process.png) (the **G1 G2** button under **ACTIONS**). The **Post Process** window opens.
+1. With **Setup1** selected, click **Post Process** ![Post Process icon: G1 G2 in blue](../../assets/fusion/icon-post-process.png) (the **G1 G2** button under **ACTIONS**). The **Post Process** ![Post Process icon: G1 G2 in blue](../../assets/fusion/icon-post-process.png) window opens.
 2. Click the post processor list, search for **Carbide 3D** and choose **Carbide 3D (Grbl)** from the **Fusion Library** ([Carbide 3D: Fusion 360](https://docs.carbide3d.com/software-faq/fusion360/)). Tick its star to keep it in your favourites.
 3. Check **Program name** is **1001** and **Units** are **Inches**. Choose an **Output folder** you can reach from the Nomad's computer (USB stick or shared drive).
 4. Click **Post**. A **1001.nc** file is saved and usually opens in a text window.

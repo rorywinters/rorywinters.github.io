@@ -118,8 +118,8 @@ Quick notes: one burst of 30 sparks, 8 pixels each (the 4 × 4 spark doubled), f
 Quick notes: the +1 drifts up slowly, stays for 0.2 seconds, fades out over 0.6 seconds and removes itself.
 
 1. Insert a **Text** named **PlusText**. Type `+1` in **Text**, **Size 40, 20**, font size **14**, **Color** white.
-2. **Behaviors** → add **Bullet**, then **Fade** (General group). Close the window.
-3. Under **Bullet**: **Speed 40**, untick **Set angle**. Under **Fade**: **Fade in time 0**, **Wait time 0.2**, **Fade out time 0.6**, **Destroy** on (after fade-out).
+2. **Behaviors** → add **Bullet** ![Bullet icon](../../assets/construct3/icon-bullet.png), then **Fade** (General group). Close the window.
+3. Under **Bullet** ![Bullet icon](../../assets/construct3/icon-bullet.png): **Speed 40**, untick **Set angle**. Under **Fade**: **Fade in time 0**, **Wait time 0.2**, **Fade out time 0.6**, **Destroy** on (after fade-out).
 4. Type **Position -100, -100** for PlusText. It waits outside the layout as the pattern, and fades away on its own at the start.
 
 - [ ] Object types lists **PlusText** with Bullet and Fade
@@ -144,7 +144,7 @@ You add three actions to the **Laser On collision with Rock** event from [Lesson
 3. **Add action** → **Rock** → **Spawn another object** → **PlusText**, Layer **0**, Image point **0** → **Done**.
 4. **Add action** → **PlusText** → **Set angle of motion** → **270** → **Done**.
 5. Drag the three new actions, one at a time, up so they sit between **Laser → Destroy** and **Rock → Destroy**, in the order of the table. Each one shows a line where it will drop.
-6. **Preview**. Shoot a rock. Sparks burst out in a ring and fade, and a white **+1** floats up and fades away.
+6. **Preview** ![Preview button](../../assets/construct3/icon-preview.png). Shoot a rock. Sparks burst out in a ring and fade, and a white **+1** floats up and fades away.
 
 > **Pick the right one:** spawn from the **Rock**, not the Laser or the Ship, so the burst appears where the rock was.
 

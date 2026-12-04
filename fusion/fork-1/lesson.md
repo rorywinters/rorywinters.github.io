@@ -98,7 +98,7 @@ You need two pictures: one looking down on the fork (**top view**) and one looki
 5. Drag a box around the top view of the fork only. Let go. The snip opens in the Snipping Tool window.
 6. Click **Save as** (the floppy disk button, or **…** → **Save as**). The **Save As** box opens.
 7. Make a folder for the pictures: click **New folder** along the top of the box, type `fork images` and press **Enter**. Double-click the folder to go inside it.
-8. Name the file `top view`. Check **Save as type** says **PNG**. Click **Save**.
+8. Name the file `top view`. Check **Save as type** says **PNG**. Click **Save** ![Save icon: a grey floppy disk](../../assets/fusion/icon-save.png).
 
 ### 1B · Save the side view
 
@@ -106,7 +106,7 @@ You need two pictures: one looking down on the fork (**top view**) and one looki
 
 1. Find a picture of a fork from the **side** (you see the bend of the fork, not the tines). Click it so it opens bigger, in its preview.
 2. Right-click the picture and choose **Save image as**. The **Save As** box opens.
-3. Go into your **fork images** folder. Name it `fork side` and click **Save**.
+3. Go into your **fork images** folder. Name it `fork side` and click **Save** ![Save icon: a grey floppy disk](../../assets/fusion/icon-save.png).
 
 **Quick notes:** Either way works for a picture: snip it (1A) or right-click → Save image as (1B). The video shows one way for each picture. If the side picture has things in the background, snip just the fork instead.
 
@@ -198,7 +198,7 @@ A **canvas** sits behind your sketches like tracing paper. (If you could find a 
 
 1. In the **Browser**, a new **Canvases** folder has appeared. Click its **▶** arrow. Your picture is listed as **top view**.
 2. Right-click **top view**. The menu has **Edit Canvas** (to change the angle, size or place again) and **Calibrate** (to set an exact size by clicking two points). You use **Calibrate** in [Making a Fork 2](../fork-2/). Press **Esc** to close the menu.
-3. Click **Save** ![Save icon: a grey floppy disk](../../assets/fusion/icon-save.png) (top-left bar). Choose your class folder, name the design `fork yourname` and click **Save**. The tab name changes.
+3. Click **Save** ![Save icon: a grey floppy disk](../../assets/fusion/icon-save.png) (top-left bar). Choose your class folder, name the design `fork yourname` and click **Save** ![Save icon: a grey floppy disk](../../assets/fusion/icon-save.png). The tab name changes.
 
 **Quick notes:** In the video, Rory shows Calibrate at 5:47 by typing 20, then undoes it. You calibrate properly at the start of Making a Fork 2.
 

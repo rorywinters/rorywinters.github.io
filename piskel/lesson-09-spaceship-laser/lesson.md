@@ -42,7 +42,7 @@ The **4 × 8 laser canvas** (Part 4) is amber. The ship **pointing up** is red: 
 
 ### Where things are
 
-Same places as in [Piskel Lesson 3](../lesson-03-spinning-coin/): tools far left, **Preview** top-right, **Resize**, **Settings**, **Save** and **Export** icons down the far right edge, yellow **mouse position** bottom-right. Row and column numbers **count from 0**.
+Same places as in [Piskel Lesson 3](../lesson-03-spinning-coin/): tools far left, **Preview** top-right, **Resize** ![Resize icon](../../assets/piskel/icon-resize.png), **Settings** ![Settings icon: a gear](../../assets/piskel/icon-settings.png), **Save** ![Save icon: a floppy disk](../../assets/piskel/icon-save.png) and **Export** ![Export icon](../../assets/piskel/icon-export.png) icons down the far right edge, yellow **mouse position** bottom-right. Row and column numbers **count from 0**.
 
 ```brief
 Part 1 · Set up Piskel
@@ -63,7 +63,7 @@ Flicker | After Part 3: Duplicate · frame 2 Pen #FFFFFF (7,14) (8,14) | ship-fl
 ## Part 1 · Set up Piskel
 
 1. Go to [piskelapp.com](https://www.piskelapp.com/) and click **Create Sprite**.
-2. **Resize** ![Resize icon](../../assets/piskel/icon-resize.png): **16** and **16**, click **Resize**, close the panel.
+2. **Resize** ![Resize icon](../../assets/piskel/icon-resize.png): **16** and **16**, click **Resize** ![Resize icon](../../assets/piskel/icon-resize.png), close the panel.
 3. **Settings** ![Settings icon: a gear](../../assets/piskel/icon-settings.png): **Misc** → third **Background** square; **Grid** → **Enable grid**, thinnest, every pixel, **Pink**. Close the panel.
 
 - [ ] A 16 × 16 canvas with pink grid lines on a plain grey background
@@ -74,11 +74,11 @@ Flicker | After Part 3: Duplicate · frame 2 Pen #FFFFFF (7,14) (8,14) | ship-fl
 
 | Part of the ship | Swatch | Colour code | Quick notes |
 | --- | --- | --- | --- |
-| Outline | 1 | **#1E1E28** | **Pen**, copy the outline grid |
+| Outline | 1 | **#1E1E28** | **Pen** ![Pen tool icon: a pencil](../../assets/piskel/icon-pen.png), copy the outline grid |
 | Hull | 2 | **#C8D2E6** | **(fill)** Bucket, the whole inside (wing tips too) |
-| Cockpit | 3 | **#3CC8F0** | **Stroke** + Shift, cols 7 and 8, rows 4–6 |
-| Wing tips | 4 | **#E8283C** | **Pen**, 8 pixels each side, rows 9–12 |
-| Flame | 5 | **#F0B428** | **Stroke** + Shift, row 14, cols 6–9 |
+| Cockpit | 3 | **#3CC8F0** | **Stroke** ![Stroke tool icon](../../assets/piskel/icon-stroke.png) + Shift, cols 7 and 8, rows 4–6 |
+| Wing tips | 4 | **#E8283C** | **Pen** ![Pen tool icon: a pencil](../../assets/piskel/icon-pen.png), 8 pixels each side, rows 9–12 |
+| Flame | 5 | **#F0B428** | **Stroke** ![Stroke tool icon](../../assets/piskel/icon-stroke.png) + Shift, row 14, cols 6–9 |
 
 > **Optional palette:** make a **Ship** palette with these 5 codes the way you did in [Piskel Lesson 0, 1C](../lesson-00-three-platforms/).
 
@@ -102,8 +102,8 @@ Flicker | After Part 3: Duplicate · frame 2 Pen #FFFFFF (7,14) (8,14) | ship-fl
 
 1. **Paint bucket** ![Paint bucket icon](../../assets/piskel/icon-bucket.png), **#C8D2E6**: click inside the body (for example **7, 9**). The whole ship turns pale grey-blue, wings and all.
 2. **Stroke tool** ![Stroke tool icon](../../assets/piskel/icon-stroke.png) + Shift, **#3CC8F0**: draw **column 7** from row 4 to row 6, then **column 8** from row 4 to row 6. A cyan cockpit appears near the nose.
-3. **Pen**, **#E8283C**: click the 16 wing tip pixels from the table. Both wing tips turn red.
-4. **Stroke** + Shift, **#F0B428**: draw **row 14** from column 6 to column 9. A yellow flame glows under the ship.
+3. **Pen** ![Pen tool icon: a pencil](../../assets/piskel/icon-pen.png), **#E8283C**: click the 16 wing tip pixels from the table. Both wing tips turn red.
+4. **Stroke** ![Stroke tool icon](../../assets/piskel/icon-stroke.png) + Shift, **#F0B428**: draw **row 14** from column 6 to column 9. A yellow flame glows under the ship.
 
 > **What changed:** you filled the whole hull with one click, then drew the cockpit, wing tips and flame on top. The Pen and Stroke paint over any colour, so the order is safe.
 
@@ -129,22 +129,22 @@ Flicker | After Part 3: Duplicate · frame 2 Pen #FFFFFF (7,14) (8,14) | ship-fl
 
 | Part of the laser | Swatch | Colour code | Quick notes |
 | --- | --- | --- | --- |
-| Core | 1 | **#FFFFFF** | **Stroke** + Shift, cols 1 and 2, rows 0–7 |
-| Glow | 2 | **#3CF05A** | **Stroke** + Shift, cols 0 and 3, rows 1–6 |
+| Core | 1 | **#FFFFFF** | **Stroke** ![Stroke tool icon](../../assets/piskel/icon-stroke.png) + Shift, cols 1 and 2, rows 0–7 |
+| Glow | 2 | **#3CF05A** | **Stroke** ![Stroke tool icon](../../assets/piskel/icon-stroke.png) + Shift, cols 0 and 3, rows 1–6 |
 
 1. Go to [piskelapp.com](https://www.piskelapp.com/) again (click the link) and click **Create Sprite**. If the browser asks **Leave site?**, click **Leave**: the ship is saved.
-2. Click **Resize**. Untick **Maintain aspect ratio**, type **4** in **Width** and **8** in **Height**, then click **Resize**. The canvas becomes a thin upright strip. Close the panel.
+2. Click **Resize** ![Resize icon](../../assets/piskel/icon-resize.png). Untick **Maintain aspect ratio**, type **4** in **Width** and **8** in **Height**, then click **Resize** ![Resize icon](../../assets/piskel/icon-resize.png). The canvas becomes a thin upright strip. Close the panel.
 3. Zoom in with the mouse wheel until the strip fills the middle of the screen.
-4. **Stroke** + Shift, **#FFFFFF**: draw **column 1** from row 0 to row 7, then **column 2** from row 0 to row 7. A white bar runs top to bottom.
-5. **Stroke** + Shift, **#3CF05A**: draw **column 0** from row 1 to row 6, then **column 3** from row 1 to row 6. Green glow sits on both sides, leaving the four corners empty.
+4. **Stroke** ![Stroke tool icon](../../assets/piskel/icon-stroke.png) + Shift, **#FFFFFF**: draw **column 1** from row 0 to row 7, then **column 2** from row 0 to row 7. A white bar runs top to bottom.
+5. **Stroke** ![Stroke tool icon](../../assets/piskel/icon-stroke.png) + Shift, **#3CF05A**: draw **column 0** from row 1 to row 6, then **column 3** from row 1 to row 6. Green glow sits on both sides, leaving the four corners empty.
 
 - [ ] The canvas is 4 × 8
 - [ ] The laser matches the picture: white core, green sides, empty corners
 
 ## Part 5 · Save and export the laser
 
-1. **Save**: Title **laser**, **Save as .piskel**.
-2. **Export** → **PNG**: **Columns 1**, **Rows 1**, **Download**. Rename it **laser.png** (4 × 8).
+1. **Save** ![Save icon: a floppy disk](../../assets/piskel/icon-save.png): Title **laser**, **Save as .piskel**.
+2. **Export** ![Export icon](../../assets/piskel/icon-export.png) → **PNG**: **Columns 1**, **Rows 1**, **Download**. Rename it **laser.png** (4 × 8).
 3. **Hand in:** upload **ship.piskel**, **ship.png**, **laser.piskel** and **laser.png** to [Google Classroom](https://classroom.google.com/) (classroom.google.com).
 4. **Next:** [Construct 3 Lesson 17: Space Shooter 1: A Ship That Fires](../../construct3/space-ship-fires/) in [Construct 3](https://editor.construct.net/) (editor.construct.net).
 
@@ -157,9 +157,9 @@ Flicker | After Part 3: Duplicate · frame 2 Pen #FFFFFF (7,14) (8,14) | ship-fl
 
 Optional. A flickering flame. Do it right after Part 3 (ship.png is already saved), before you start the laser.
 
-1. Hold the mouse over frame 1 and click **Duplicate**. Click **frame 2**.
-2. **Pen**, **#FFFFFF**: click (7, 14) and (8, 14). The middle of the flame turns white-hot.
-3. Preview at **8 FPS**: the flame flickers. **Export** → **PNG** with **Columns 2**, **Rows 1** (32 × 16) and name it **ship-flicker.png**.
+1. Hold the mouse over frame 1 and click **Duplicate** ![Duplicate icon](../../assets/piskel/icon-duplicate.png). Click **frame 2**.
+2. **Pen** ![Pen tool icon: a pencil](../../assets/piskel/icon-pen.png), **#FFFFFF**: click (7, 14) and (8, 14). The middle of the flame turns white-hot.
+3. Preview at **8 FPS**: the flame flickers. **Export** ![Export icon](../../assets/piskel/icon-export.png) → **PNG** with **Columns 2**, **Rows 1** (32 × 16) and name it **ship-flicker.png**.
 
 ## Troubleshooting
 

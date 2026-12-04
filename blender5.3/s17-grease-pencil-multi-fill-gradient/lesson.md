@@ -71,7 +71,7 @@ Radial | Gradient type Radial · fill the arch
 | Stroke | unticked |
 | Fill | ticked, **#3A6FE0** |
 
-1. In **Material Properties**, click **+** and **New** to add a second material. Untick **Stroke**, tick **Fill** and set its colour from the table.
+1. In **Material Properties** ![Material Properties icon](../../assets/blender5.3/icon-tab-material.png), click **+** and **New** to add a second material. Untick **Stroke**, tick **Fill** and set its colour from the table.
 2. Click the **Fill** tool (paint bucket) in the toolbar.
 3. Instead of clicking, drag the mouse across all the spaces in the top row. When you let go, every space the path crossed fills blue, as one shape with no gaps.
 

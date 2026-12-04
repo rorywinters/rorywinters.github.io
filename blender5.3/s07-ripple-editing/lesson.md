@@ -72,7 +72,7 @@ Overlap mode | Header Overlap Mode → Shuffle · then Overwrite · drag a strip
 1. Choose **File → New → Video Editing**. The Video Editing workspace opens.
 2. Choose **Add → Color**. A colour strip appears at the playhead. In the strip's **Strip** sidebar (right side), set its start and length so it runs from frame 1 to 48, and set its colour.
 3. Add two more colour strips and set them from the table, so the three sit end to end on channel 1.
-4. Play with the **Play** button. The preview shows red, then green, then blue, each for 2 seconds.
+4. Play with the **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg) button. The preview shows red, then green, then blue, each for 2 seconds.
 
 - [ ] Red, green and blue strips sit end to end, frames 1–144
 
@@ -90,7 +90,7 @@ Plain **Delete** would leave a 2-second black gap where the green was. Ripple De
 
 ### 3A · Get all three back
 
-1. Choose **Edit → Undo** until the green strip is back where it was.
+1. Choose **Edit → Undo** ![Undo icon: a curved arrow pointing back](../../assets/blender5.3/svg/icon-edit-undo.svg) until the green strip is back where it was.
 
 ### 3B · Cut out frames 60–80
 

@@ -100,7 +100,7 @@ Quick notes: the HUD has Parallax 0, so these numbers are spots on the screen: b
 3. Double-click the layout → **Sprite** → Name **RightButton** → **Insert** → click the layout → folder icon → **button-right.png**. Close the editor. Type **Position 260, 620** and **Size 128, 128**. A ▶ button sits beside it.
 4. Double-click the layout → **Sprite** → Name **JumpButton** → **Insert** → click the layout → folder icon → **button-jump.png**. Close the editor. Type **Position 1180, 620** and **Size 128, 128**. A ▲ button sits at the bottom right.
 5. Click each button and check that **Layer** in the Properties Bar reads **HUD**. While it's selected, find **Opacity** and type **60**. The button turns partly see-through.
-6. **Preview** from the Title tab and play. The three buttons stay at the bottom of the screen while the level scrolls. They cover part of the first ground, which is expected on a phone game; being see-through, they don't hide it. They don't do anything yet.
+6. **Preview** ![Preview button](../../assets/construct3/icon-preview.png) from the Title tab and play. The three buttons stay at the bottom of the screen while the level scrolls. They cover part of the first ground, which is expected on a phone game; being see-through, they don't hide it. They don't do anything yet.
 
 > **Pick the right one:** make **new** sprites named LeftButton, RightButton and JumpButton. Don't drag **PlayButton** from Object types for ▶: the Play button's tap event is on other sheets, and the game needs to tell the three buttons apart.
 
@@ -120,12 +120,12 @@ The keyboard events from [Lesson 2](../face-the-way-you-run/) turn the player wh
 | | | Player → **Set mirrored** → Not mirrored |
 
 1. Click the **Event sheet 1** tab. **Add event** → **Touch** → **Is touching object** → pick **LeftButton** → **Done**.
-2. **Add action** → **Player** → **Simulate control** (in the **Platform** group). Pick **Left** in **Control** and click **Done**.
+2. **Add action** → **Player** → **Simulate control** (in the **Platform** ![Platform behaviour icon: an orange running figure](../../assets/construct3/icon-platform-behavior.png) group). Pick **Left** in **Control** and click **Done**.
 3. **Add action** → **Player** → **Set mirrored** (Appearance group) → State **Mirrored** → **Done**.
 4. **Add event** → **Touch** → **Is touching object** → pick **RightButton** → **Done**.
 5. **Add action** → **Player** → **Simulate control** → **Right** → **Done**.
 6. **Add action** → **Player** → **Set mirrored** → State **Not mirrored** → **Done**.
-7. Click the **Title** tab and **Preview**. Click Play, then **hold** the mouse button down on ▶. The player runs right and faces right. Let go: it slows to a stop. Hold ◀: it runs left and faces left.
+7. Click the **Title** tab and **Preview** ![Preview button](../../assets/construct3/icon-preview.png). Click Play, then **hold** the mouse button down on ▶. The player runs right and faces right. Let go: it slows to a stop. Hold ◀: it runs left and faces left.
 
 - [ ] Event sheet 1 has the two **Is touching object** events
 - [ ] In Preview, holding ◀ or ▶ runs the player that way and turns it
@@ -140,7 +140,7 @@ A jump should happen once per tap, so this event uses the trigger **On touched o
 
 1. **Add event** → **Touch** → **On touched object** (green trigger arrow) → pick **JumpButton** → **Done**.
 2. **Add action** → **Player** → **Simulate control** → **Jump** → **Done**.
-3. **Preview** from the Title tab. Click ▲: the player jumps once. With the mouse you can only press one button at a time; on a phone you can hold ▶ and tap ▲ together.
+3. **Preview** ![Preview button](../../assets/construct3/icon-preview.png) from the Title tab. Click ▲: the player jumps once. With the mouse you can only press one button at a time; on a phone you can hold ▶ and tap ▲ together.
 
 > **Pick the right one:** use **On touched object** for ▲, not Is touching object. Is touching would keep jumping every time the player lands while you hold the button.
 

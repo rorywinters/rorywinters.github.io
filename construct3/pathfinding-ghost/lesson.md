@@ -35,7 +35,7 @@ A chaser that moves in a straight line gets stuck on the first wall. The **Pathf
 | **Obstacles** | What the path must go around. Here, every object with **Solid**: the Walls tilemap. |
 | **Cell size** | Pathfinding cuts the layout into squares this big to plan the route. 16 matches the tiles. |
 | **Find path** | An action that asks for a route to a spot. The answer comes a moment later. |
-| **On path found** | A trigger that runs when the route is ready. |
+| **On path found** ![Trigger: green arrow](../../assets/construct3/icon-trigger.png) | A trigger that runs when the route is ready. |
 | **Move along path** | An action that starts the object moving along the route it found. |
 | **Every X seconds** | A System condition that is true once every so many seconds, like a timer that repeats. |
 
@@ -120,7 +120,7 @@ Quick notes: 60 is a bit slower than the rover's 100, so you can escape. Rotate 
 
 1. Click the **ghost**. **Behaviors** → **Add new behavior** → **Pathfinding** (Movements group, or search **Path**) → **Add**. Close the window.
 2. In the Properties Bar under **Pathfinding**, type **60** in **Max speed** and **16** in **Cell size**. Set **Rotate object** to **No**, and check **Obstacles** reads **Solids**.
-3. **Preview**. The ghost floats in place. It doesn't move until an event tells it where to go.
+3. **Preview** ![Preview button](../../assets/construct3/icon-preview.png). The ghost floats in place. It doesn't move until an event tells it where to go.
 
 - [ ] Ghost behaviors lists **Pathfinding**
 - [ ] Max speed 60, Cell size 16, Rotate object No, Obstacles Solids
@@ -144,11 +144,11 @@ Pathfinding works in two steps: **ask** for a route, then **go** when it's ready
 | --- | --- |
 | Ghost → **On path found** ![Trigger: green arrow](../../assets/construct3/icon-trigger.png) | Ghost → **Move along path** |
 
-1. **Add event** → **Ghost** → **On path found** (Pathfinding group, green trigger arrow).
+1. **Add event** → **Ghost** → **On path found** ![Trigger: green arrow](../../assets/construct3/icon-trigger.png) (Pathfinding group, green trigger arrow).
 2. **Add action** → **Ghost** → **Move along path**.
-3. **Preview**. After about a second the ghost sets off, goes round the ends of the brick walls, and follows the rover wherever it drives.
+3. **Preview** ![Preview button](../../assets/construct3/icon-preview.png). After about a second the ghost sets off, goes round the ends of the brick walls, and follows the rover wherever it drives.
 
-> **What changed:** **Find path** only plans the route; nothing moves until **On path found** runs **Move along path**. Every second the ghost plans again from where it is to where the rover is now.
+> **What changed:** **Find path** only plans the route; nothing moves until **On path found** ![Trigger: green arrow](../../assets/construct3/icon-trigger.png) runs **Move along path**. Every second the ghost plans again from where it is to where the rover is now.
 
 - [ ] **Every 1.0 seconds → Ghost Find path to Rover.X, Rover.Y**
 - [ ] **Ghost On path found → Move along path**
@@ -162,7 +162,7 @@ Pathfinding works in two steps: **ask** for a route, then **go** when it's ready
 
 1. **Add event** → **Rover** → **On collision with another object** → **Ghost** → **Done**.
 2. **Add action** → **System** → **Restart layout**.
-3. **Preview**. Let the ghost catch you. The maze starts again with the rover top-left and the ghost top-right. Then try to reach the coin before it catches you.
+3. **Preview** ![Preview button](../../assets/construct3/icon-preview.png). Let the ghost catch you. The maze starts again with the rover top-left and the ghost top-right. Then try to reach the coin before it catches you.
 
 - [ ] **Rover On collision with Ghost → Restart layout**
 - [ ] In Preview, getting caught restarts the maze

@@ -87,8 +87,8 @@ You start with an empty 16 × 16 canvas with a grid on it, so every pixel is eas
 | Height | 16 px |
 
 1. Go to [piskelapp.com](https://www.piskelapp.com/) and click **Create Sprite**. The editor opens with a blank canvas in the middle.
-2. Click the **Resize** icon ![Resize icon: a square with an arrow to the top-right corner](../../assets/piskel/icon-resize.png) (top of the strip on the far right edge). A panel slides out showing **Width** and **Height**, both **32**.
-3. Type **16** in Width and **16** in Height, then click the **Resize** button in that panel. The canvas becomes a smaller square. Click the Resize icon again to close the panel.
+2. Click the **Resize** ![Resize icon](../../assets/piskel/icon-resize.png) icon ![Resize icon: a square with an arrow to the top-right corner](../../assets/piskel/icon-resize.png) (top of the strip on the far right edge). A panel slides out showing **Width** and **Height**, both **32**.
+3. Type **16** in Width and **16** in Height, then click the **Resize** ![Resize icon](../../assets/piskel/icon-resize.png) button in that panel. The canvas becomes a smaller square. Click the Resize icon again to close the panel.
 
 ### 1B · Grid and background
 
@@ -102,7 +102,7 @@ Set these up the same way as in [Piskel Lesson 2, step 1B](../lesson-02-side-vie
 | Grid spacing | first square (every pixel) |
 | Grid color | **Pink** (bottom row, fourth square) |
 
-1. Click the **Settings** icon ![Settings icon: a gear](../../assets/piskel/icon-settings.png) (the gear, far right edge). The panel opens on the **Misc** tab. Beside **Background**, click the **third** square. The checkerboard behind the canvas turns plain light grey.
+1. Click the **Settings** ![Settings icon: a gear](../../assets/piskel/icon-settings.png) icon ![Settings icon: a gear](../../assets/piskel/icon-settings.png) (the gear, far right edge). The panel opens on the **Misc** tab. Beside **Background**, click the **third** square. The checkerboard behind the canvas turns plain light grey.
 2. Click the **Grid** tab. Tick **Enable grid**, then pick the first **Grid size** square, the first **Grid spacing** square and the **Pink** colour. Pink lines appear between every pixel.
 3. Click the gear again to close the panel.
 
@@ -121,9 +121,9 @@ The coin is a circle with a dark gold outline, a gold middle and a pale stripe o
 
 | Part of the coin | Swatch | Colour code | Quick notes |
 | --- | --- | --- | --- |
-| Outline | 1 | **#7A4A0A** | **Pen**, copy the outline grid · same in every frame |
+| Outline | 1 | **#7A4A0A** | **Pen** ![Pen tool icon: a pencil](../../assets/piskel/icon-pen.png), copy the outline grid · same in every frame |
 | Gold | 2 | **#F5C518** | **(fill)** Bucket, inside the outline |
-| Shine | 3 | **#FFF6B0** | **Stroke** + Shift, one column, rows 5–8 (frame 1: col 4) |
+| Shine | 3 | **#FFF6B0** | **Stroke** ![Stroke tool icon](../../assets/piskel/icon-stroke.png) + Shift, one column, rows 5–8 (frame 1: col 4) |
 
 > **Optional palette:** made a palette before? Make a **Coin** palette with these 3 codes the way you did in [Piskel Lesson 0, 1C](../lesson-00-three-platforms/), and click the swatch (number in the Swatch column) instead of pasting.
 
@@ -149,7 +149,7 @@ The coin is a circle with a dark gold outline, a gold middle and a pale stripe o
 3. Hold **Shift** and drag down **column 4** from **row 5** to **row 8**. Let go. A short pale stripe appears on the left of the coin.
 4. If the gold spills outside the ring, press **Ctrl+Z**, find the gap in the outline and close it with the Pen.
 
-> **Pick the right one:** use the **Paint bucket tool**, not **Paint all pixels of the same color**. The second one recolours every matching pixel in the whole picture.
+> **Pick the right one:** use the **Paint bucket tool** ![Paint bucket icon: a tipping paint can](../../assets/piskel/icon-bucket.png), not **Paint all pixels of the same color**. The second one recolours every matching pixel in the whole picture.
 
 > **Keep the line straight:** with Shift held, keep the mouse close to column 4 and watch the yellow column number stay at 4.
 
@@ -177,9 +177,9 @@ A coin that turns looks narrower, then shows only its edge. You draw each of the
 @figure img/coin-grid-3.png Coin · frame 3 · 16 × 16 · counts from 0, like Piskel
 
 1. Click **Add new frame** again. A blank frame 3 appears.
-2. **Pen**, **#7A4A0A**: draw a thin box. **Row 2** and **row 13**, columns 6 to 9. **Column 6** and **column 9**, rows 3 to 12. (Stroke + Shift is quicker for the long sides.)
-3. **Paint bucket**, **#F5C518**: click inside the box. Columns 7 and 8 turn gold.
-4. **Stroke** + Shift, **#FFF6B0**: column **7**, rows **5 to 8**.
+2. **Pen** ![Pen tool icon: a pencil](../../assets/piskel/icon-pen.png), **#7A4A0A**: draw a thin box. **Row 2** and **row 13**, columns 6 to 9. **Column 6** and **column 9**, rows 3 to 12. (Stroke + Shift is quicker for the long sides.)
+3. **Paint bucket** ![Paint bucket icon](../../assets/piskel/icon-bucket.png), **#F5C518**: click inside the box. Columns 7 and 8 turn gold.
+4. **Stroke** ![Stroke tool icon](../../assets/piskel/icon-stroke.png) + Shift, **#FFF6B0**: column **7**, rows **5 to 8**.
 
 - [ ] The Frames column shows 3 frames
 - [ ] Frame 2 is a narrower coin (columns 3 to 12) with its shine on column 5
@@ -198,7 +198,7 @@ After the edge, the coin turns back through the narrow shape. Frame 4 is the sam
 2. Click **Duplicate** ![Duplicate icon: two overlapping pages](../../assets/piskel/icon-duplicate.png) (bottom-right corner). A copy of the narrow coin appears right under frame 2 as the new **frame 3**, and the edge-on coin moves down to **frame 4**.
 3. Hold the mouse over the copy (frame 3). Press on its **move handle** ![Move handle: a four-way arrow](../../assets/piskel/icon-move-frame.png) (bottom-left corner) and drag it down below the edge-on coin. Let go. The order is now: **front, narrow, edge, narrow**.
 
-> **Pick the right one:** drag the frame with the **move handle** (four-way arrow on the frame), not the **Move tool** (open hand in the tools). The Move tool slides the pixels around the canvas instead of moving the frame.
+> **Pick the right one:** drag the frame with the **move handle** ![Move handle: a four-way arrow](../../assets/piskel/icon-move-frame.png) (four-way arrow on the frame), not the **Move tool** (open hand in the tools). The Move tool slides the pixels around the canvas instead of moving the frame.
 
 ### 4B · Watch it spin
 
@@ -217,7 +217,7 @@ You make two files: **coin.piskel** to keep editing later, and **coin.png**, a s
 
 ### 5A · Save your work
 
-1. Click the **Save** icon ![Save icon: a floppy disk](../../assets/piskel/icon-save.png) (far right edge). A panel slides out.
+1. Click the **Save** ![Save icon: a floppy disk](../../assets/piskel/icon-save.png) icon ![Save icon: a floppy disk](../../assets/piskel/icon-save.png) (far right edge). A panel slides out.
 2. Type **coin** in **Title**.
 3. Under **Save offline as file**, click the yellow **Save as .piskel** button. **coin.piskel** downloads (check your Downloads folder).
 
@@ -229,7 +229,7 @@ You make two files: **coin.piskel** to keep editing later, and **coin.png**, a s
 | Columns | 4 |
 | Rows | 1 |
 
-1. Click the **Export** icon ![Export icon: a framed picture](../../assets/piskel/icon-export.png) (far right edge, under Save). Click the **PNG** tab.
+1. Click the **Export** ![Export icon](../../assets/piskel/icon-export.png) icon ![Export icon: a framed picture](../../assets/piskel/icon-export.png) (far right edge, under Save). Click the **PNG** tab.
 2. Set **Columns** to **4** and **Rows** to **1**.
 3. Under **Spritesheet file export**, click **Download**. A PNG downloads. Rename it **coin.png** if it has another name. Open it: 4 coins in a row, 64 pixels wide and 16 tall.
 4. **Hand in:** upload **coin.piskel** and **coin.png** to [Google Classroom](https://classroom.google.com/) (classroom.google.com).
@@ -245,7 +245,7 @@ You make two files: **coin.piskel** to keep editing later, and **coin.png**, a s
 
 Optional. A sparkle that blinks once per spin.
 
-1. Click **frame 1**. **Pen**, **#FFFFFF**: click **column 11, row 4**. A white pixel appears on the top-right of the coin.
+1. Click **frame 1**. **Pen** ![Pen tool icon: a pencil](../../assets/piskel/icon-pen.png), **#FFFFFF**: click **column 11, row 4**. A white pixel appears on the top-right of the coin.
 2. Watch the Preview. The sparkle flashes each time the coin faces front. Save and export again (Part 5).
 
 ## Troubleshooting

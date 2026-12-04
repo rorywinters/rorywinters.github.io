@@ -67,7 +67,7 @@ Settings | Adjust Last Operation · Subdivisions 2 vs 5
 ### 1A · Start clean
 
 1. Choose **File → New → General**. A new scene with a cube opens.
-2. Click the cube and choose **Object → Delete**. The cube disappears.
+2. Click the cube and choose **Object → Delete** ![Delete icon](../../assets/blender5.3/icon-delete-x.png). The cube disappears.
 
 ### 1B · Add a Quad Sphere
 
@@ -81,7 +81,7 @@ Settings | Adjust Last Operation · Subdivisions 2 vs 5
 
 ### 1C · Add a UV Sphere beside it
 
-1. Choose **Add → Mesh → UV Sphere**. Type `1.5` in **Location X**. It moves right.
+1. Choose **Add → Mesh → UV Sphere** ![UV Sphere icon](../../assets/blender5.3/svg/icon-mesh-uv-sphere.svg). Type `1.5` in **Location X**. It moves right.
 
 - [ ] A Quad Sphere on the left and a UV Sphere on the right
 

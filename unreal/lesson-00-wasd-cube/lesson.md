@@ -137,7 +137,7 @@ DefaultPawn already has its own built-in **Mesh Component**. Don't change it: sw
 | **Auto Possess Player** | Player 0 |
 
 1. Click **Rob1 (Self)**, click **+ Add** ![+ Add button: a green plus sign](../../assets/unreal/icon-cd-add.png), type **float** and add **Floating Pawn Movement**.
-2. Click **Class Defaults** in the toolbar. In the **Details** search box, type **poss**. Change **Auto Possess Player** from **Disabled** to **Player 0**.
+2. Click **Class Defaults** in the toolbar. In the **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) search box, type **poss**. Change **Auto Possess Player** from **Disabled** to **Player 0**.
 3. Click **Compile**, then **Save**. Compile shows a green tick. Close the Blueprint tab.
 
 > **Pick the right one:** **Floating Pawn Movement**, not **Character Movement** (only works on a Character) or **Projectile Movement** (flies off on its own).

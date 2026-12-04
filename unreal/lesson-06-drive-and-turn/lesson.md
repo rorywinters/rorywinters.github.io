@@ -15,7 +15,7 @@ Work through the parts in order. Click **Compile** after every step in the Event
 
 | Where things are in Unreal | Location on screen |
 | --- | --- |
-| **Content Drawer** | Bottom-left corner button |
+| **Content Drawer** ![Content Drawer button: a folder with a magnifying glass and the words Content Drawer](../../assets/unreal/icon-content-drawer.png) | Bottom-left corner button |
 | **Components** panel (in a Blueprint) | Top-left of the Blueprint editor |
 | **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel | Right side of the window |
 | **Event Graph** tab (in a Blueprint) | Middle of the Blueprint editor |
@@ -80,7 +80,7 @@ Part 5 · Place and test
 | --- | --- | --- | --- |
 | **Rotation** | 0.0° (Roll) | **0.0°** (Pitch) | 0.0° (Yaw) |
 
-1. Open the **Content Drawer** (bottom-left corner) and click the **Content** folder. Don't use the Engine folder.
+1. Open the **Content Drawer** ![Content Drawer button: a folder with a magnifying glass and the words Content Drawer](../../assets/unreal/icon-content-drawer.png) (bottom-left corner) and click the **Content** folder. Don't use the Engine folder.
 2. Click **+ Add → Blueprint Class** ![Blueprint Class icon: white boxes joined by lines, blue underline](../../assets/unreal/icon-add-blueprint-class.png). In the window that opens, click **Pawn** (not DefaultPawn this time).
 3. Name the Blueprint **BP_Robot** and double-click it to open it.
 4. In the **Components** panel (top-left), click **+ Add** ![+ Add button: a green plus sign](../../assets/unreal/icon-cd-add.png), type **Cube**, and click it. This is your robot's body.
@@ -112,7 +112,7 @@ The robot needs permission to turn when you press A or D.
 
 ## Part 3 · Make the input files
 
-These files live in the **Content Drawer**, not inside BP_Robot. An **Input Action** is a control (like "move"), and the **Input Mapping Context** links keys to those controls.
+These files live in the **Content Drawer** ![Content Drawer button: a folder with a magnifying glass and the words Content Drawer](../../assets/unreal/icon-content-drawer.png), not inside BP_Robot. An **Input Action** is a control (like "move"), and the **Input Mapping Context** links keys to those controls.
 
 ### 3A · The folder and the two actions
 
@@ -123,7 +123,7 @@ These files live in the **Content Drawer**, not inside BP_Robot. An **Input Acti
 | **IA_Move** | Axis1D (float) |
 | **IA_Turn** | Axis1D (float) |
 
-1. In the **Content Drawer**, inside Content, right-click an empty spot, choose **New Folder** ![New Folder icon: a folder with a plus](../../assets/unreal/icon-add-new-folder.png), and name it **Input**. Double-click it to go inside.
+1. In the **Content Drawer** ![Content Drawer button: a folder with a magnifying glass and the words Content Drawer](../../assets/unreal/icon-content-drawer.png), inside Content, right-click an empty spot, choose **New Folder** ![New Folder icon: a folder with a plus](../../assets/unreal/icon-add-new-folder.png), and name it **Input**. Double-click it to go inside.
 2. Right-click an empty spot, hover over **Input**, and choose **Input Action**. Name it **IA_Move**.
 3. Double-click **IA_Move**, set **Value Type** to **Axis1D (float)**, then save and close it.
 4. Make a second one called **IA_Turn** the same way. (Shortcut: right-click IA_Move → Duplicate, and rename the copy.)

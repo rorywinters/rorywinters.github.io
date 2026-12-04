@@ -67,7 +67,7 @@ Glass | Add the prism from the dispersion lesson · watch DLSS on glass
 | Sampling → Viewport → Denoise | off (for now) |
 
 1. Open your scene. In **Render Properties**, set the values from the table.
-2. Click the **Rendered** shading button. Orbit the view with the middle mouse button: the picture breaks into grainy noise each time you move, then slowly clears.
+2. Click the **Rendered** ![Rendered icon](../../assets/blender5.3/icon-shading-rendered.png) shading button. Orbit the view with the middle mouse button: the picture breaks into grainy noise each time you move, then slowly clears.
 
 - [ ] In Rendered view, moving the view makes the picture grainy
 

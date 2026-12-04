@@ -166,7 +166,7 @@ The top picture lies on the **XY** plane. The side picture goes on the plane at 
 
 Optional.
 
-- **Line up the ends exactly:** from the **Home** view, right-click **fork side** → **Edit Canvas**. Change **X Distance** in steps of `0.1` mm until the side view's tine tips sit right above the top view's tine tips. Click **OK**.
+- **Line up the ends exactly:** from the **Home** ![Home icon: a small white house](../../assets/fusion/icon-home.png) view, right-click **fork side** → **Edit Canvas**. Change **X Distance** in steps of `0.1` mm until the side view's tine tips sit right above the top view's tine tips. Click **OK**.
 
 ## Troubleshooting
 

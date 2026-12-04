@@ -51,7 +51,7 @@ This lesson has no red settings. The **400 mm** box sizes (2B) and the **40 mm**
 | --- | --- |
 | **Save** ![Save icon: a grey floppy disk](../../assets/fusion/icon-save.png) | Fusion: top-left bar, just right of the File menu |
 | **Browser** | Fusion: left side, under the toolbar. Document Settings, Origin, Bodies, Sketches, Construction |
-| **SOLID** tab | Fusion: toolbar along the top, DESIGN workspace. CREATE ▾ has **Create Form** and **Extrude** ![Extrude icon: a blue box with an arrow pointing up](../../assets/fusion/icon-extrude.png). MODIFY ▾ has **Fillet** and **Appearance**. CONSTRUCT ▾ has **Offset Plane** |
+| **SOLID** tab | Fusion: toolbar along the top, DESIGN workspace. CREATE ▾ has **Create Form** and **Extrude** ![Extrude icon: a blue box with an arrow pointing up](../../assets/fusion/icon-extrude.png). MODIFY ▾ has **Fillet** ![Fillet icon: a blue curved corner](../../assets/fusion/icon-fillet.png) and **Appearance**. CONSTRUCT ▾ has **Offset Plane** |
 | **FORM** tab | Fusion: toolbar, opens on its own after Create Form. Purple buttons. **Box** is the purple cube, 2nd button in CREATE. **FINISH FORM** is the green tick at the right end |
 | **Create Sketch** ![Create Sketch icon: a dashed sketch outline with a green plus](../../assets/fusion/icon-create-sketch.png) | Fusion: toolbar, left end of the SOLID tab |
 | **SKETCH** tab | Fusion: toolbar, opens on its own while you sketch. CREATE ▾ → Rectangle → 2-Point Rectangle ![Rectangle icon: a grey rectangle with two blue corner dots](../../assets/fusion/icon-rectangle.png) (shortcut R) · Sketch Dimension ![Sketch Dimension icon: a blue dimension line with arrows](../../assets/fusion/icon-sketch-dimension.png) (shortcut D) |
@@ -221,7 +221,7 @@ The bottom of a cushion is flat so it sits on the chair. You make a plane beside
 | Radius | 25 mm (just a little curve) |
 
 1. Press **Esc** once so no tool is running.
-2. On the **SOLID** tab, open **MODIFY ▾** and choose **Fillet** (shortcut **F**). The **FILLET** box opens on the right.
+2. On the **SOLID** tab, open **MODIFY ▾** and choose **Fillet** ![Fillet icon: a blue curved corner](../../assets/fusion/icon-fillet.png) (shortcut **F**). The **FILLET** box opens on the right.
 3. Orbit so you can see the bottom. Click the sharp edge around the flat face. It turns blue and an arrow appears.
 4. Type `25` in the radius box and press **Enter**. The edge curves. Click **OK**. The bottom edge is now soft, like a real cushion.
 
@@ -229,8 +229,8 @@ The bottom of a cushion is flat so it sits on the chair. You make a plane beside
 
 [▶ Watch (4:49)](https://youtu.be/auOQymH7-Rk?t=289)
 
-1. Click **Save** ![Save icon: a grey floppy disk](../../assets/fusion/icon-save.png) (top-left bar). The **Save** box opens.
-2. Check the **Location** is your class project (the one your teacher gave you). Name the design `cushion yourname` and click **Save**. The tab name changes from Untitled.
+1. Click **Save** ![Save icon: a grey floppy disk](../../assets/fusion/icon-save.png) (top-left bar). The **Save** ![Save icon: a grey floppy disk](../../assets/fusion/icon-save.png) box opens.
+2. Check the **Location** is your class project (the one your teacher gave you). Name the design `cushion yourname` and click **Save** ![Save icon: a grey floppy disk](../../assets/fusion/icon-save.png). The tab name changes from Untitled.
 
 - [ ] The bottom edge is rounded (25 mm), not sharp
 - [ ] The tab shows my design's name, not Untitled
@@ -275,7 +275,7 @@ The chair will have many parts. Making each one a component with a clear name ke
 Optional.
 
 - **Try leather:** open **Appearance** again, open **Fabric → Leather** and drag **Leather - Weathered** onto the cushion. Which looks better on a formal chair? Put the one you like back before you save.
-- **A softer edge:** on the **Timeline** (along the bottom), double-click the **Fillet**. Change **25** to `40` and click **OK**. Compare it with 25 mm, then choose one.
+- **A softer edge:** on the **Timeline** (along the bottom), double-click the **Fillet** ![Fillet icon: a blue curved corner](../../assets/fusion/icon-fillet.png). Change **25** to `40` and click **OK**. Compare it with 25 mm, then choose one.
 
 ## Troubleshooting
 
@@ -285,7 +285,7 @@ Optional.
 | You can't find Box | Box is on the purple **FORM** tab. Go to SOLID → CREATE ▾ → **Create Form** first (2A). |
 | Extrude, Fillet or Offset Plane is greyed out or missing | You are still in the FORM tab. Click **FINISH FORM** (2C). |
 | You can't click the XZ plane | Click **XZ** in the Browser's **Origin** folder instead of on the canvas. |
-| The sketch went onto the cushion, not the plane | Undo, click **Create Sketch** again and click **Plane1** (or click Plane1 in the Browser's Construction folder). |
+| The sketch went onto the cushion, not the plane | Undo, click **Create Sketch** ![Create Sketch icon: a dashed sketch outline with a green plus](../../assets/fusion/icon-create-sketch.png) again and click **Plane1** (or click Plane1 in the Browser's Construction folder). |
 | The extrude makes a new block instead of cutting | Set **Operation** to **Cut**, and make sure it points towards the cushion (use `-600` if needed). |
 | Too much or too little was cut off | Double-click the sketch on the Timeline and change the dimension to 40 mm. |
 | The fillet fails | Pick only the one edge around the flat bottom, or try a smaller radius such as 20. |

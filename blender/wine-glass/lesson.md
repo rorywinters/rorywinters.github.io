@@ -30,7 +30,7 @@ Do [Create a Snowman](../snowman/) and [Make a Fancy Column](../fancy-column/) f
 | **Vertex / Edge / Face Select** buttons | The three small square buttons beside the Mode menu (Shortcut: 1, 2, 3) |
 | **Shading buttons** (Wireframe, Solid, Material Preview, Rendered) | Four circles at the top-right of the 3D Viewport |
 | **Toggle X-Ray** button | Just left of the shading circles (Shortcut: Alt+Z) |
-| **Navigation gizmo** | Top-right of the 3D Viewport. Click a coloured dot to look along that axis. |
+| **Navigation gizmo** ![Navigation gizmo: a ball of coloured dots, red X, green Y, blue Z](../../assets/blender5.3/icon-nav-gizmo.png) | Top-right of the 3D Viewport. Click a coloured dot to look along that axis. |
 | **Modifier Properties** | Properties editor (bottom-right), the blue wrench icon |
 | **Adjust Last Operation** panel | Bottom-left of the 3D Viewport, right after an action |
 
@@ -92,8 +92,8 @@ The video shows the mouse buttons and keys at the bottom of the screen as you go
 [▶ Watch (1:02)](https://youtu.be/lYjcspdTIkM?t=62)
 
 1. Choose **File → New → General**. A cube sits in the middle.
-2. Click the cube. Choose **Object → Delete**. It's gone. (Shortcut: X)
-3. Choose **Add → Mesh → Cube** to bring it back.
+2. Click the cube. Choose **Object → Delete** ![Delete icon](../../assets/blender5.3/icon-delete-x.png). It's gone. (Shortcut: X)
+3. Choose **Add → Mesh → Cube** ![Cube icon](../../assets/blender5.3/svg/icon-mesh-cube.svg) to bring it back.
 4. Drag the right edge of the **Toolbar** (left side) until the tool names show.
 5. Find the blue **wrench** icon in the **Properties editor** (bottom-right). That's **Modifier Properties**, which you use in Part 5.
 6. Choose **File → Save As** and name it `wine_glass_yourname.blend`.
@@ -114,8 +114,8 @@ The video shows the mouse buttons and keys at the bottom of the screen as you go
 
 [▶ Watch (3:52)](https://youtu.be/lYjcspdTIkM?t=232)
 
-1. Click the cube. Change the **Mode menu** from **Object Mode** to **Edit Mode**. The cube shows its points and lines. (Shortcut: Tab)
-2. **Object Mode** works on whole objects. **Edit Mode** changes the shape of one object.
+1. Click the cube. Change the **Mode menu** from **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) to **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg). The cube shows its points and lines. (Shortcut: Tab)
+2. **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) works on whole objects. **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg) changes the shape of one object.
 
 - [ ] I'm in Edit Mode and can see the cube's points
 
@@ -136,7 +136,7 @@ You start drawing from a single point, so you turn all 8 corners into one.
 
 [▶ Watch (5:59)](https://youtu.be/lYjcspdTIkM?t=359)
 
-1. Choose **Edit → Undo** so the cube is back.
+1. Choose **Edit → Undo** ![Undo icon: a curved arrow pointing back](../../assets/blender5.3/svg/icon-edit-undo.svg) so the cube is back.
 2. Choose **Select → None**, then drag a box over the cube with X-Ray **off**. Spin around: the back points are not orange.
 3. Choose **Mesh → Merge → At Center**. You get a strange line, not a dot, because the back points were left out.
 4. Undo, choose **Select → All**, and merge **At Center** again.
@@ -152,7 +152,7 @@ You draw only the **right half** of the glass, from the bottom middle out to the
 [▶ Watch this part (6:53)](https://youtu.be/lYjcspdTIkM?t=413)
 
 1. Choose **View → Viewpoint → Front**. Now **X** (red) is left-right and **Z** (blue) is up-down. (Shortcut: the **`** key → Front, or Numpad 1)
-2. Click the dots on the **Navigation gizmo** to see other views, then go back to Front.
+2. Click the dots on the **Navigation gizmo** ![Navigation gizmo: a ball of coloured dots, red X, green Y, blue Z](../../assets/blender5.3/icon-nav-gizmo.png) to see other views, then go back to Front.
 
 ### 4B · The foot
 
@@ -227,9 +227,9 @@ If the outline doesn't have enough points, curves look jagged. You add points, t
 
 [▶ Watch this part (14:41)](https://youtu.be/lYjcspdTIkM?t=881)
 
-1. Stay in **Edit Mode**. Click the **Loop Cut** tool. (Shortcut: Ctrl+R)
+1. Stay in **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg). Click the **Loop Cut** tool. (Shortcut: Ctrl+R)
 2. Click on a line of the outline. A new point appears on it. Click again for another.
-3. Click the **Select Box** tool to get back to normal selecting.
+3. Click the **Select Box** ![Select Box tool](../../assets/blender5.3/icon-tool-select-box.png) tool to get back to normal selecting.
 
 ### 6B · Move points
 
@@ -240,7 +240,7 @@ If the outline doesn't have enough points, curves look jagged. You add points, t
 3. To fatten the stem, click a stem point, press **G** and move it out.
 4. Spin around to check the glass from the side and top (**`** → Top / Front).
 
-> **Pick the right one:** Hold down on the **Select Box** tool to see **Tweak**, **Select Box**, **Select Circle** and **Select Lasso**. Use **Select Box**. If clicking suddenly behaves strangely, check you didn't switch to another one.
+> **Pick the right one:** Hold down on the **Select Box** ![Select Box tool](../../assets/blender5.3/icon-tool-select-box.png) tool to see **Tweak**, **Select Box** ![Select Box tool](../../assets/blender5.3/icon-tool-select-box.png), **Select Circle** and **Select Lasso**. Use **Select Box** ![Select Box tool](../../assets/blender5.3/icon-tool-select-box.png). If clicking suddenly behaves strangely, check you didn't switch to another one.
 
 - [ ] The rim and bowl look smoother than before
 
@@ -250,9 +250,9 @@ If the outline doesn't have enough points, curves look jagged. You add points, t
 
 [▶ Watch this part (18:36)](https://youtu.be/lYjcspdTIkM?t=1116)
 
-1. Change to **Object Mode**. (The **Apply** choice does nothing in Edit Mode.)
+1. Change to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg). (The **Apply** choice does nothing in Edit Mode.)
 2. On the Screw modifier, click the small **▾** arrow and choose **Apply**. The modifier disappears from the list but the glass stays.
-3. Switch to **Edit Mode**. Now the whole glass is covered in points and lines: it's real geometry.
+3. Switch to **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg). Now the whole glass is covered in points and lines: it's real geometry.
 
 **What changed:** the modifier panel is empty, and Edit Mode shows lines all the way around the glass instead of one outline.
 
@@ -314,7 +314,7 @@ Anything that touches a face or hand should have no sharp edges. A **bevel** rou
 | Levels Viewport (red) | 1 while working |
 | Render (red) | 2 |
 
-1. Change to **Object Mode** and click the glass so it's selected.
+1. Change to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) and click the glass so it's selected.
 2. Click **Add Modifier → Generate → Subdivision Surface**. The glass gets smoother.
 3. Set the values. Don't raise **Levels Viewport** above 2: the glass already has lots of points and Blender will slow down.
 4. Optional: click **▾ → Apply**. If you do, make any more shape changes **before** this, because there are now far too many points to edit by hand.
@@ -325,9 +325,9 @@ Anything that touches a face or hand should have no sharp edges. A **bevel** rou
 
 [▶ Watch (28:37)](https://youtu.be/lYjcspdTIkM?t=1717)
 
-1. Click the **Shading** tab at the top of the window (or use **Material Properties**, the red sphere icon).
+1. Click the **Shading** tab at the top of the window (or use **Material Properties** ![Material Properties icon](../../assets/blender5.3/icon-tab-material.png), the red sphere icon).
 2. Click **New**. Click the **Base Color** box and pick a colour. Drag the brightness bar up or down for lighter or darker.
-3. Use **Rendered** shading (fourth circle) to see it properly.
+3. Use **Rendered** ![Rendered icon](../../assets/blender5.3/icon-shading-rendered.png) shading (fourth circle) to see it properly.
 
 Want real see-through glass? Look up the **Transmission** setting on the Principled BSDF; it's beyond this lesson.
 
@@ -336,7 +336,7 @@ Want real see-through glass? Look up the **Transmission** setting on the Princip
 [▶ Watch (29:35)](https://youtu.be/lYjcspdTIkM?t=1775)
 
 1. Choose **Render → Render Image** to see what the camera sees. (Shortcut: F12) Close the window.
-2. To aim the camera: choose **View → Cameras → Active Camera** (Numpad 0). Open the **Sidebar** (N), click the **View** tab, and tick **Lock Camera to View**. Now zoom and spin until the glass fills the frame.
+2. To aim the camera: choose **View → Cameras → Active Camera** ![Camera view button: a small movie camera](../../assets/blender5.3/icon-nav-camera-view.png) (Numpad 0). Open the **Sidebar** (N), click the **View** tab, and tick **Lock Camera to View**. Now zoom and spin until the glass fills the frame.
 3. Untick **Lock Camera to View** so you don't move the camera by mistake.
 4. Press **F12** again. The glass is bigger in the render. Choose **Image → Save As** to save it.
 5. Click the **Layout** tab to go back.

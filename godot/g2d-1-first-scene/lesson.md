@@ -50,7 +50,7 @@ This lesson has no amber or red settings.
 | Thing | Where on the screen |
 | --- | --- |
 | **Project Manager** | The first window when Godot opens. It lists your projects. |
-| **Main screen buttons**: **2D**, **3D**, **Script**, **Game**, **AssetLib** | Top middle of the editor |
+| **Main screen buttons**: **2D** ![2D button](../../assets/godot/icon-main-2d.png), **3D**, **Script**, **Game**, **AssetLib** | Top middle of the editor |
 | **Viewport** | The big middle area where you see and arrange the scene |
 | **Scene** dock | Top-left. It shows the scene tree. |
 | **FileSystem** dock | Bottom-left. It shows the project's files. |
@@ -115,7 +115,7 @@ More logos | Ctrl+D duplicate × 3 | Modulate colours · Rotation 45°
 
 1. Click **2D** ![2D button](../../assets/godot/icon-main-2d.png) in the main screen buttons (top middle). The viewport shows a flat grid.
 2. Find the **Scene** dock (top-left), the **FileSystem** dock (bottom-left) and the **Inspector** (right side).
-3. In the FileSystem dock, find **icon.svg**. It's the Godot logo, and every new project has it.
+3. In the FileSystem dock, find **icon.svg** ![icon.svg in the FileSystem dock, under res://](../../assets/godot/icon-file-icon-svg.png). It's the Godot logo, and every new project has it.
 
 @figure ../../assets/godot/filesystem-icon-svg.png The FileSystem dock (bottom-left): res:// is your project folder, and icon.svg is inside it.
 
@@ -214,15 +214,15 @@ Optional. A row of coloured logos.
 | **Rotation** (Transform) | `45` ° on one of them |
 
 1. Right-click **Sprite2D** and choose **Duplicate** ![Duplicate in the right-click menu](../../assets/godot/menu-item-duplicate.png). **Shortcut: Ctrl+D** Do it three times. Three copies appear in the Scene dock.
-2. Move each one, open **Visibility → Modulate** in the Inspector, and pick a colour. Run it with **Run Project** (▶, top-right).
+2. Move each one, open **Visibility → Modulate** in the Inspector, and pick a colour. Run it with **Run Project** ![Run Project button: a play triangle](../../assets/godot/icon-run-project.png) (▶, top-right).
 
 ## Troubleshooting
 
 | Problem | Fix |
 | --- | --- |
-| The viewport shows 3D, not a flat grid | Click **2D** in the main screen buttons. |
-| Texture box won't take the picture | Drag **icon.svg** right onto the box that says **<empty>**. |
+| The viewport shows 3D, not a flat grid | Click **2D** ![2D button](../../assets/godot/icon-main-2d.png) in the main screen buttons. |
+| Texture box won't take the picture | Drag **icon.svg** ![icon.svg in the FileSystem dock, under res://](../../assets/godot/icon-file-icon-svg.png) right onto the box that says **<empty>**. |
 | The logo isn't in the game window | Check **Position** is 576, 324. Anything outside the purple-blue rectangle is off screen. |
-| "The selected path is not empty" when creating MyFirst2D | You already have it (it syncs through OneDrive). Cancel, then **Import** it from Documents. |
+| "The selected path is not empty" when creating MyFirst2D | You already have it (it syncs through OneDrive). Cancel, then **Import** ![Import button: a folder and the word Import](../../assets/godot/icon-pm-import.png) it from Documents. |
 | Run asks for a main scene every time | Click **Select Current**. Godot remembers it after that. |
 | Docks are in odd places | **Editor → Editor Layout → Default**. |

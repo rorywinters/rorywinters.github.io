@@ -30,7 +30,7 @@ A **rig** is a skeleton of **bones** inside a model. You move the bones, and the
 | **Chain** | Bones joined end to end, each one starting where the last one ends. |
 | **Parent** | The object that leads. When the armature is the flame's parent, the flame follows the bones. |
 | **Automatic Weights** | Blender works out how much each bone bends each part of the mesh. |
-| **Pose Mode** | The mode where you bend the bones to make poses. |
+| **Pose Mode** ![Pose Mode icon](../../assets/blender5.3/svg/icon-mode-pose.svg) | The mode where you bend the bones to make poses. |
 | **Keyframe** | A saved pose at one frame. Blender fills in the frames between keyframes. |
 
 ### Colour key
@@ -47,7 +47,7 @@ This lesson has no amber or red settings.
 
 | Thing | Where on the screen |
 | --- | --- |
-| **Mode** menu | 3D Viewport header, far left: ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) **Object Mode**, ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg) **Edit Mode**, ![Pose Mode icon: a little figure](../../assets/blender5.3/svg/icon-mode-pose.svg) **Pose Mode** |
+| **Mode** menu | 3D Viewport header, far left: ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg), ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg) **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg), ![Pose Mode icon: a little figure](../../assets/blender5.3/svg/icon-mode-pose.svg) **Pose Mode** ![Pose Mode icon](../../assets/blender5.3/svg/icon-mode-pose.svg) |
 | **Sidebar → Item** tab ![Item tab](../../assets/blender5.3/icon-sidebar-item-tab-flat.png) | Right edge of the 3D Viewport. **View → Sidebar** (Shortcut: N) |
 | **Properties** editor | Bottom-right of the window. Its tabs run down its left edge. |
 | **Armature data** tab ![Armature data tab: a little running figure](../../assets/blender5.3/icon-tab-armature-data.png) | Properties editor, when the armature is selected |
@@ -169,7 +169,7 @@ Z | 2.05 m
    - To zoom in or out more, drag up or down on the **Zoom** button ![Zoom button: a magnifying glass](../../assets/blender5.3/icon-nav-zoom.png) at the right of the 3D Viewport (Shortcut: mouse wheel).
    - To slide the view, drag on the **Pan** button ![Pan button: a hand](../../assets/blender5.3/icon-nav-pan.png) just under it (Shortcut: Shift + middle mouse drag).
 
-**Check:** the bone's bottom sits at the bottom of the flame. If it's down at the bottom of the candle, you were in Edit Mode: open the **Mode** menu, choose **Object Mode** (Shortcut: Tab) and set **Location Z** to `2.05` again.
+**Check:** the bone's bottom sits at the bottom of the flame. If it's down at the bottom of the candle, you were in Edit Mode: open the **Mode** menu, choose **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) (Shortcut: Tab) and set **Location Z** to `2.05` again.
 
 The bone is 1 m tall, much taller than the flame. You fix that next.
 
@@ -260,13 +260,13 @@ Rotation Y | 0°
 
 ## Extra · Finished early?
 
-Optional. Make the flame glow. Click the Flame, open the **Material** tab in the Properties editor and click **New**. Set **Base Color** to orange, then under **Emission** set **Color** to orange and **Strength** to `5`. See it with the **Rendered** shading button, top-right of the 3D Viewport.
+Optional. Make the flame glow. Click the Flame, open the **Material** tab in the Properties editor and click **New**. Set **Base Color** to orange, then under **Emission** set **Color** to orange and **Strength** to `5`. See it with the **Rendered** ![Rendered icon](../../assets/blender5.3/icon-shading-rendered.png) shading button, top-right of the 3D Viewport.
 
 ## Troubleshooting
 
 | Problem | Fix |
 | --- | --- |
-| I can't see the bones | Armature data tab → **Viewport Display** → tick **In Front**. |
+| I can't see the bones | Armature data tab → **Viewport Display** → tick **In Front** ![In Front ticked](../../assets/blender5.3/icon-in-front-ticked.png). |
 | The bone went sideways when I extruded | Press **Z** right after **Armature → Extrude**, before you type `0.2`. |
 | Parent → With Automatic Weights isn't there | Click the Flame first, then Shift-click the Armature, so the armature is last. |
 | The candle bends too | Only the Flame should be parented. In the Outliner, the Candle must not be under the Armature. |

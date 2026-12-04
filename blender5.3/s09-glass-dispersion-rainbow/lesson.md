@@ -47,7 +47,7 @@ Real glass bends each colour of light a different amount, so a prism splits whit
 | --- | --- |
 | **Render Properties** ![Render Properties icon: a camera back](../../assets/blender/icon-render-properties.png) | Properties editor, near the top |
 | **World Properties** | Properties editor, the red globe icon |
-| **Material Properties** | Properties editor, the red ball icon |
+| **Material Properties** ![Material Properties icon](../../assets/blender5.3/icon-tab-material.png) | Properties editor, the red ball icon |
 | **Object Data Properties** for a light | Properties editor, the green light bulb, with the light selected |
 
 ```brief
@@ -74,7 +74,7 @@ Abbe | Abbe 10 vs 40 · DLSS denoiser in the viewport on NVIDIA laptops
 | Floor (Plane) | Scale `6`, `6`, `6` |
 | Wall (Plane) | Location X `0`, Y `4`, Z `3` · Rotation X `90`° · Scale `6` |
 
-1. Choose **File → New → General**. Delete the cube with **Object → Delete**.
+1. Choose **File → New → General**. Delete the cube with **Object → Delete** ![Delete icon](../../assets/blender5.3/icon-delete-x.png).
 2. Choose **Add → Mesh → Plane** and type the floor values in the Sidebar Item tab.
 3. Add a second plane and type the wall values. It stands up behind the floor.
 
@@ -87,7 +87,7 @@ Abbe | Abbe 10 vs 40 · DLSS denoiser in the viewport on NVIDIA laptops
 | Depth | `1.2` m |
 | Location Z | `0.6` m |
 
-1. Choose **Add → Mesh → Cylinder** and type the values in **Adjust Last Operation**. With only 3 sides, the cylinder becomes a triangular prism standing on the floor.
+1. Choose **Add → Mesh → Cylinder** ![Cylinder icon](../../assets/blender5.3/svg/icon-mesh-cylinder.svg) and type the values in **Adjust Last Operation**. With only 3 sides, the cylinder becomes a triangular prism standing on the floor.
 
 ### 1C · Clear glass
 
@@ -98,7 +98,7 @@ Abbe | Abbe 10 vs 40 · DLSS denoiser in the viewport on NVIDIA laptops
 | IOR | `1.5` |
 | Transmission → Weight | `1` |
 
-1. With the prism selected, open **Material Properties** and click **New**.
+1. With the prism selected, open **Material Properties** ![Material Properties icon](../../assets/blender5.3/icon-tab-material.png) and click **New**.
 2. Set the values from the table. **Weight** is inside the **Transmission** section; click its arrow to open it.
 
 - [ ] A triangular prism stands on a floor in front of a wall, with a glass material
@@ -108,7 +108,7 @@ Abbe | Abbe 10 vs 40 · DLSS denoiser in the viewport on NVIDIA laptops
 ### 2A · Make it dark
 
 1. Open **World Properties** and set **Color** to **#000000** (black).
-2. Click the **Light** in the Outliner and choose **Object → Delete**. The room has no light now.
+2. Click the **Light** in the Outliner and choose **Object → Delete** ![Delete icon](../../assets/blender5.3/icon-delete-x.png). The room has no light now.
 
 ### 2B · One narrow spotlight
 

@@ -28,7 +28,7 @@ You make a soup can with a label that wraps around cleanly, with no stretching. 
 | Thing | Where on the screen |
 | --- | --- |
 | **Adjust Last Operation** panel | Bottom-left of the 3D Viewport, right after you add something |
-| **Material Properties** | Properties editor (bottom-right), the red sphere icon |
+| **Material Properties** ![Material Properties icon](../../assets/blender5.3/icon-tab-material.png) | Properties editor (bottom-right), the red sphere icon |
 | **UV Editing** tab | Top of the window, in the row of workspace tabs |
 | **UV Editor** | Left half of the UV Editing workspace. Shows the flat (unwrapped) faces over the picture. |
 | **Vertex / Edge / Face Select** buttons | Top-left of the 3D Viewport (Edit Mode). (Shortcut: 1, 2, 3) |
@@ -72,8 +72,8 @@ Part 6 · Your own label
 
 Everything else stays at its defaults.
 
-1. Choose **File → New → General**. Click the cube and choose **Object → Delete**. (Shortcut: X)
-2. Choose **Add → Mesh → Cylinder**. A cylinder appears.
+1. Choose **File → New → General**. Click the cube and choose **Object → Delete** ![Delete icon](../../assets/blender5.3/icon-delete-x.png). (Shortcut: X)
+2. Choose **Add → Mesh → Cylinder** ![Cylinder icon](../../assets/blender5.3/svg/icon-mesh-cylinder.svg). A cylinder appears.
 3. Click the **Add Cylinder** panel in the bottom-left corner to open it, and type the values from the table. The cylinder gets taller and smoother as you type.
 4. Choose **File → Save As** and name it `soup_can_yourname.blend`.
 
@@ -88,7 +88,7 @@ Everything else stays at its defaults.
 |  | Metallic | 1 |
 |  | Roughness | 0.3 |
 
-1. Open **Material Properties** (red sphere icon) and click **New**. Double-click the name and type **Tin**.
+1. Open **Material Properties** ![Material Properties icon](../../assets/blender5.3/icon-tab-material.png) (red sphere icon) and click **New**. Double-click the name and type **Tin**.
 2. Click **Base Color** and pick a grey. Type **1** in **Metallic** and **0.3** in **Roughness**.
 3. Click **Material Preview** (third shading circle, top-right of the viewport). The can looks like shiny metal. (Shortcut: Z → Material Preview)
 
@@ -106,7 +106,7 @@ Everything else stays at its defaults.
 | Base Color | Image Texture → your label picture |
 
 1. Click the **UV Editing** tab at the top of the window. On the left is the **UV Editor**; on the right is the can in Edit Mode.
-2. In **Material Properties**, click **+** beside the material list to add a second slot. Click **New** and name it **Label**.
+2. In **Material Properties** ![Material Properties icon](../../assets/blender5.3/icon-tab-material.png), click **+** beside the material list to add a second slot. Click **New** and name it **Label**.
 3. Click the small **yellow dot** beside **Base Color** and choose **Image Texture**. Click **Open** and find your label in the **can** folder.
 4. In the **UV Editor**, pick the label from the image list at the top so you can see it behind the flat faces.
 
@@ -209,15 +209,15 @@ The UV Editor shows the side of the can unrolled flat, as a long strip on top of
 
 [▶ Watch this part (11:15)](https://youtu.be/za8ghj8zJOY?t=675)
 
-1. Switch to **Object Mode**. Right-click the can and choose **Shade Smooth**. The flat strips on the side disappear.
+1. Switch to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg). Right-click the can and choose **Shade Smooth**. The flat strips on the side disappear.
 2. Choose **Render → Render Image** to see it. (Shortcut: F12)
-3. To aim the camera: **View → Cameras → Active Camera**, then in the **Sidebar** (N) **View** tab tick **Lock Camera to View**. Turn and zoom until the label faces you. Untick it.
+3. To aim the camera: **View → Cameras → Active Camera** ![Camera view button: a small movie camera](../../assets/blender5.3/icon-nav-camera-view.png), then in the **Sidebar** (N) **View** tab tick **Lock Camera to View**. Turn and zoom until the label faces you. Untick it.
 
 ### 5B · Quick lights
 
 [▶ Watch (11:47)](https://youtu.be/za8ghj8zJOY?t=707)
 
-1. Click the **Light** and choose **Object → Duplicate Objects**. Move it to the dark side and click. (Shortcut: Shift+D) Each copy has the default power of 1000 W.
+1. Click the **Light** and choose **Object → Duplicate Objects** ![Duplicate icon](../../assets/blender5.3/svg/icon-duplicate.svg). Move it to the dark side and click. (Shortcut: Shift+D) Each copy has the default power of 1000 W.
 2. Press **F12** again. The can is brighter.
 
 - [ ] My render shows the can with the label facing the camera, lit on both sides

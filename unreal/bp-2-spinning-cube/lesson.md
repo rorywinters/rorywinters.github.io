@@ -26,8 +26,8 @@ You make your own **Blueprint Class** ![Blueprint Class icon: white boxes joined
 
 | Word | Meaning |
 | --- | --- |
-| **Actor** | Anything that can be placed in a level: a cube, a light, a character. |
-| **Blueprint Class** | Your own type of Actor, saved in the Content Drawer. You can place it in the level many times. |
+| **Actor** ![Actor icon: a grey ball on a stand](../../assets/unreal/icon-place-actor.png) | Anything that can be placed in a level: a cube, a light, a character. |
+| **Blueprint Class** ![Blueprint Class icon: white boxes joined by lines, blue underline](../../assets/unreal/icon-add-blueprint-class.png) | Your own type of Actor, saved in the Content Drawer. You can place it in the level many times. |
 | **Component** | A part inside a Blueprint Class, like a cube, a light or a camera. |
 | **Event Tick** | A red event node that fires every frame, many times a second, for as long as the game runs. |
 | **Rotation** | How far something is turned, in degrees, around X (Roll), Y (Pitch) and Z (Yaw). |
@@ -79,14 +79,14 @@ Tumble | Delta Rotation X 1.0 · Z 2.0 | Spins and rolls
 | **Name** | `BP_Spinner` |
 
 1. Open your Third Person project. Click **Content Drawer** ![Content Drawer button: a folder with a magnifying glass and the words Content Drawer](../../assets/unreal/icon-content-drawer.png) (bottom-left corner). Your project's folders open along the bottom.
-@figure ../../assets/unreal/content-drawer-add-menu.png The Content Drawer's **+ Add** menu. **Blueprint Class** (blue underline) is in the **Create** group, second from the top.
+@figure ../../assets/unreal/content-drawer-add-menu.png The Content Drawer's **+ Add** ![+ Add button: a green plus sign](../../assets/unreal/icon-cd-add.png) menu. **Blueprint Class** ![Blueprint Class icon: white boxes joined by lines, blue underline](../../assets/unreal/icon-add-blueprint-class.png) (blue underline) is in the **Create** group, second from the top.
 
 2. Click **+ Add** ![+ Add button: a green plus sign](../../assets/unreal/icon-cd-add.png) (top-left of the Content Drawer) and choose **Blueprint Class** ![Blueprint Class icon: white boxes joined by lines, blue underline](../../assets/unreal/icon-add-blueprint-class.png). The **Pick Parent Class** window opens.
 3. Under **Common Classes**, click **Actor** ![Actor icon: a grey ball on a stand](../../assets/unreal/icon-place-actor.png). The window closes and a new Blueprint appears in the Content Drawer with its name ready to type.
 4. Type `BP_Spinner` and press **Enter**. People start Blueprint names with **BP_** so they're easy to spot.
 5. Double-click **BP_Spinner**. The Blueprint window opens in a new tab.
 
-> **Pick the right one:** **Actor**, not **Pawn** or **Character**. A Pawn or Character is something a player controls. Your spinner just sits in the level and spins.
+> **Pick the right one:** **Actor** ![Actor icon: a grey ball on a stand](../../assets/unreal/icon-place-actor.png), not **Pawn** or **Character**. A Pawn or Character is something a player controls. Your spinner just sits in the level and spins.
 
 - [ ] **BP_Spinner** is in the Content Drawer
 - [ ] The BP_Spinner Blueprint window is open

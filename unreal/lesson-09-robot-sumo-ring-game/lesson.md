@@ -169,7 +169,7 @@ Everything else stays at its default.
 1. Drag **BP_SharpTurnRobot** onto the ring.
 2. Set **Location** X to **0** and Y to **-300**. Press **End** to drop it onto the ring, then add **5** to **Z**.
 3. Set **Rotation Z** to **180** (side-on, like a real sumo start).
-4. In **Details**, search **possess** and set **Auto Possess Player** to **Player 0**.
+4. In **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png), search **possess** and set **Auto Possess Player** to **Player 0**.
 5. **Ctrl + S**, then **Play** to test.
 
 - [ ] On Play, the robot starts side-on on the ring and you can drive it
@@ -288,7 +288,7 @@ Everything else stays at its default.
 5. Search **phys material** and set **Phys Material Override** to **PM_Bouncy**.
 6. Compile, Save.
 
-> **Pick the right one:** the **Sphere** from **Engine → BasicShapes**, not a Sphere from another folder. Some have no collision, so the ball floats and never falls. Blueprint Class → **Actor**, not **Pawn**: the ball isn't driven by a player.
+> **Pick the right one:** the **Sphere** from **Engine → BasicShapes**, not a Sphere from another folder. Some have no collision, so the ball floats and never falls. Blueprint Class → **Actor** ![Actor icon: a grey ball on a stand](../../assets/unreal/icon-place-actor.png), not **Pawn**: the ball isn't driven by a player.
 
 - [ ] BP_BouncyBall shows a sphere with Simulate Physics ticked and PM_Bouncy set
 

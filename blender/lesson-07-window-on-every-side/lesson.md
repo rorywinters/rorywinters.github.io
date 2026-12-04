@@ -32,7 +32,7 @@ You put the picture on first, so you can see what the UVs do to it in Part 2.
 ### 1A · Material
 
 1. Start a new **General** file and click the cube.
-2. On the far right, click the bottom tab icon in the **Properties** editor, the red-and-white sphere. This is **Material Properties**.
+2. On the far right, click the bottom tab icon in the **Properties** editor, the red-and-white sphere. This is **Material Properties** ![Material Properties icon](../../assets/blender5.3/icon-tab-material.png).
 3. If you see a **New** button, click it. A material called **Material** appears.
 
 ### 1B · The image
@@ -60,7 +60,7 @@ Look at each side. The window may be cut off or stretched on some faces, because
 
 ### 2A · Select the whole cube
 
-1. Click the **UV Editing** tab at the top of Blender. The **UV Editor** opens on the left and the 3D viewport on the right, in **Edit Mode**.
+1. Click the **UV Editing** tab at the top of Blender. The **UV Editor** opens on the left and the 3D viewport on the right, in **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg).
 2. Hover over the 3D viewport and choose **Select → All**. The whole cube turns orange. In the UV Editor you see a cross shape: the cube's six faces laid flat. (Shortcut: A)
 
 ### 2B · Reset

@@ -33,7 +33,7 @@ In Lesson 0 you typed exact numbers. This time you also use Blender's **tools**:
 | **Transform tool** | Move, rotate and scale handles all at once. |
 | **Axis** | A direction: X (red) is left/right, Y (green) is front/back, Z (blue) is up/down. |
 | **Duplicate** | Make a copy of the selected object. |
-| **UV Sphere** | A ball made of rings, like the lines on a globe. |
+| **UV Sphere** ![UV Sphere icon](../../assets/blender5.3/svg/icon-mesh-uv-sphere.svg) | A ball made of rings, like the lines on a globe. |
 
 ### Colour key
 
@@ -111,7 +111,7 @@ Part 9 · Finish and save
 1. Find the **Toolbar** on the left edge of the 3D Viewport.
 2. Move your mouse to the toolbar's right edge until the pointer turns into a double arrow, then drag right. The tool names appear beside the icons: **Select Box** ![Select Box tool](../../assets/blender5.3/icon-tool-select-box.png), **Cursor** ![Cursor tool](../../assets/blender5.3/icon-tool-cursor.png), **Move** ![Move tool](../../assets/blender5.3/icon-tool-move.png), **Rotate** ![Rotate tool](../../assets/blender5.3/icon-tool-rotate.png), **Scale** ![Scale tool](../../assets/blender5.3/icon-tool-scale.png), **Transform** ![Transform tool](../../assets/blender5.3/icon-tool-transform.png)…
 
-> **Pick the right one:** The **Cursor** (the red-and-white ring in the middle) is not the mouse pointer. It marks where new objects appear. If you click with the **Cursor** tool ![Cursor tool](../../assets/blender5.3/icon-tool-cursor.png) by mistake, the ring jumps. Choose **Object → Snap → Cursor to World Origin** to put it back in the middle. (Shortcut: Shift+C)
+> **Pick the right one:** The **Cursor** ![Cursor tool](../../assets/blender5.3/icon-tool-cursor.png) (the red-and-white ring in the middle) is not the mouse pointer. It marks where new objects appear. If you click with the **Cursor** ![Cursor tool](../../assets/blender5.3/icon-tool-cursor.png) tool ![Cursor tool](../../assets/blender5.3/icon-tool-cursor.png) by mistake, the ring jumps. Choose **Object → Snap → Cursor to World Origin** to put it back in the middle. (Shortcut: Shift+C)
 
 - [ ] The toolbar shows the tool names, not just icons
 
@@ -123,7 +123,7 @@ Part 9 · Finish and save
 
 The colours always mean the same thing in Blender, like on the navigation ball ![Navigation gizmo](../../assets/blender5.3/icon-nav-gizmo.png): **red = X** (left and right), **green = Y** (toward you and away), **blue = Z** (up and down).
 
-1. Click the cube, then click the **Move** tool ![Move tool](../../assets/blender5.3/icon-tool-move.png) in the toolbar. Red, green and blue arrows appear on the cube.
+1. Click the cube, then click the **Move** ![Move tool](../../assets/blender5.3/icon-tool-move.png) tool ![Move tool](../../assets/blender5.3/icon-tool-move.png) in the toolbar. Red, green and blue arrows appear on the cube.
 2. Drag the **green** arrow. The cube slides only along Y.
 3. Drag one of the small coloured **squares** between two arrows. The cube moves in two directions at once, but not the third.
 4. Hover over a tool in the toolbar and wait. A tip shows its name and shortcut.
@@ -135,7 +135,7 @@ The colours always mean the same thing in Blender, like on the navigation ball !
 [▶ Watch (1:55)](https://youtu.be/pK8io3T77UA?t=115)
 
 1. Choose **Edit → Undo** ![Undo icon: a curved arrow pointing back](../../assets/blender5.3/svg/icon-edit-undo.svg) a few times. The cube goes back to where it started. (Shortcut: Ctrl+Z)
-2. Choose **Edit → Redo** ![Redo icon: a curved arrow pointing forward](../../assets/blender5.3/svg/icon-edit-redo.svg) to bring a step back, then **Edit → Undo** again. (Shortcut: Shift+Ctrl+Z)
+2. Choose **Edit → Redo** ![Redo icon: a curved arrow pointing forward](../../assets/blender5.3/svg/icon-edit-redo.svg) to bring a step back, then **Edit → Undo** ![Undo icon: a curved arrow pointing back](../../assets/blender5.3/svg/icon-edit-undo.svg) again. (Shortcut: Shift+Ctrl+Z)
 3. Look at the **Status bar** at the very bottom of the window. It shows the keys you press.
 
 - [ ] The cube is back in the middle of the grid
@@ -152,8 +152,8 @@ The colours always mean the same thing in Blender, like on the navigation ball !
 Everything else stays at its defaults.
 
 1. Choose **Edit → Preferences** ![Preferences icon: a gear](../../assets/blender5.3/svg/icon-preferences.svg). A Preferences window opens. (Shortcut: Ctrl+,)
-2. Click **System** in the list on the left. Under **Memory & Limits**, set **Undo Steps** to `100`. You can now undo further back.
-3. Click **Interface**. Under **Display**, set **Resolution Scale** to `1.25` if the text is hard to read. All the text and buttons get bigger straight away.
+2. Click **System** ![Windows System icon: a blue screen](../../assets/windows/icon-system.png) in the list on the left. Under **Memory & Limits**, set **Undo Steps** to `100`. You can now undo further back.
+3. Click **Interface**. Under **Display** ![Windows Display icon: a laptop outline](../../assets/windows/icon-display.png), set **Resolution Scale** to `1.25` if the text is hard to read. All the text and buttons get bigger straight away.
 4. Close the Preferences window. Blender saves these settings on its own.
 
 - [ ] The buttons and text are a size I can read easily
@@ -176,7 +176,7 @@ Everything else stays at its defaults.
 
 [▶ Watch (4:48)](https://youtu.be/pK8io3T77UA?t=288)
 
-1. Click the sphere, then click the **Scale** tool ![Scale tool](../../assets/blender5.3/icon-tool-scale.png). A white circle and red, green and blue handles appear.
+1. Click the sphere, then click the **Scale** ![Scale tool](../../assets/blender5.3/icon-tool-scale.png) tool ![Scale tool](../../assets/blender5.3/icon-tool-scale.png). A white circle and red, green and blue handles appear.
 2. Drag the **white circle**. The whole sphere grows or shrinks.
 3. Drag the **green** handle. The sphere stretches into an egg along Y. Try the **red** (X) and **blue** (Z) handles too.
 4. Look in the bottom-left corner for the small **Resize** panel (the **Adjust Last Operation** panel). Click its ▸ arrow to open it. It shows exactly how much you scaled.
@@ -193,7 +193,7 @@ This one is a keyboard skill, so there is no menu step.
 1. Move your mouse well away from the sphere.
 2. Press **S** and move the mouse. The sphere scales. Left-click to keep it.
 3. Press **S** again and then **right-click** (or **Esc**). Nothing changes: right-click cancels.
-4. Choose **Edit → Undo** back to the normal size. (Shortcut: Ctrl+Z)
+4. Choose **Edit → Undo** ![Undo icon: a curved arrow pointing back](../../assets/blender5.3/svg/icon-edit-undo.svg) back to the normal size. (Shortcut: Ctrl+Z)
 
 Starting with your mouse **far** from the object makes scaling slower and easier to control.
 
@@ -325,7 +325,7 @@ Y | 0°
 Z | 0°
 ```
 
-3. Try the **Transform** tool ![Transform tool](../../assets/blender5.3/icon-tool-transform.png) in the toolbar. It has arrows (move), rings (rotate) and small boxes (scale) all at once. Hold **Ctrl** while you drag a ring to turn it in 5° steps. Then **Edit → Undo** (Shortcut: Ctrl+Z) to put the nose back.
+3. Try the **Transform** ![Transform tool](../../assets/blender5.3/icon-tool-transform.png) tool ![Transform tool](../../assets/blender5.3/icon-tool-transform.png) in the toolbar. It has arrows (move), rings (rotate) and small boxes (scale) all at once. Hold **Ctrl** while you drag a ring to turn it in 5° steps. Then **Edit → Undo** ![Undo icon: a curved arrow pointing back](../../assets/blender5.3/svg/icon-edit-undo.svg) (Shortcut: Ctrl+Z) to put the nose back.
 
 - [ ] The nose points toward me in Front view
 
@@ -334,7 +334,7 @@ Z | 0°
 [▶ Watch this part (11:39)](https://youtu.be/pK8io3T77UA?t=699)
 
 1. Check the nose from the front, the side and the top: **View → Viewpoint → Front**, then **Right**, then **Top**. (Shortcut: Numpad 1, 3, 7)
-2. From each view, use the **Move** tool's ![Move tool](../../assets/blender5.3/icon-tool-move.png) arrows to nudge the nose until it sits in the middle of the face.
+2. From each view, use the **Move** ![Move tool](../../assets/blender5.3/icon-tool-move.png) tool's ![Move tool](../../assets/blender5.3/icon-tool-move.png) arrows to nudge the nose until it sits in the middle of the face.
 3. To slide the view sideways, drag the **hand** ![Move view button: a hand](../../assets/blender5.3/svg/icon-nav-pan.svg) under the navigation ball. (Shortcut: hold Shift and the middle mouse button and drag)
 
 - [ ] The nose is centred on the face from the front, right and top
@@ -364,7 +364,7 @@ Save: choose **File → Save As** (Shortcut: Shift+Ctrl+S) and name it `snowman_
 | I can't see my snowman | **View → Frame All** (Shortcut: Home). |
 | The ball is an egg | Check all three **Scale** values match. |
 | The nose points up, not forward | Set **Rotation X** to `90`. |
-| I changed the wrong object | **Edit → Undo** (Shortcut: Ctrl+Z), click the right object, try again. |
+| I changed the wrong object | **Edit → Undo** ![Undo icon: a curved arrow pointing back](../../assets/blender5.3/svg/icon-edit-undo.svg) (Shortcut: Ctrl+Z), click the right object, try again. |
 
 ## Video chapters
 

@@ -42,7 +42,7 @@ The **32 × 32** size is amber. The order of **Flip**, **Flip again** and **Rota
 
 ### Where things are
 
-Same places as in [Piskel Lesson 3](../lesson-03-spinning-coin/): tools far left, **Preview** top-right, **Resize**, **Settings**, **Save** and **Export** icons down the far right edge, yellow **mouse position** bottom-right. The **Transform** panel is on the right side, under **Layers**. Row and column numbers **count from 0**, like the yellow counter.
+Same places as in [Piskel Lesson 3](../lesson-03-spinning-coin/): tools far left, **Preview** top-right, **Resize** ![Resize icon](../../assets/piskel/icon-resize.png), **Settings** ![Settings icon: a gear](../../assets/piskel/icon-settings.png), **Save** ![Save icon: a floppy disk](../../assets/piskel/icon-save.png) and **Export** ![Export icon](../../assets/piskel/icon-export.png) icons down the far right edge, yellow **mouse position** bottom-right. The **Transform** panel is on the right side, under **Layers**. Row and column numbers **count from 0**, like the yellow counter.
 
 ```brief
 Part 1 · Set up Piskel
@@ -82,8 +82,8 @@ Play button | Right button + Pen #FFFFFF border ring inside the outline
 
 | Part of the button | Swatch | Colour code | Quick notes |
 | --- | --- | --- | --- |
-| Outline | 1 | **#1E1E28** | **Stroke** + Shift, 4 sides · **Pen** 4 corner pixels |
-| Arrow | 2 | **#FFFFFF** | **Stroke** + Shift, 3 sides · **(fill)** Bucket inside the arrow |
+| Outline | 1 | **#1E1E28** | **Stroke** ![Stroke tool icon](../../assets/piskel/icon-stroke.png) + Shift, 4 sides · **Pen** ![Pen tool icon: a pencil](../../assets/piskel/icon-pen.png) 4 corner pixels |
+| Arrow | 2 | **#FFFFFF** | **Stroke** ![Stroke tool icon](../../assets/piskel/icon-stroke.png) + Shift, 3 sides · **(fill)** Bucket inside the arrow |
 | Button | 3 | **#3C78D2** | **(fill)** Bucket, around the arrow |
 
 > **Optional palette:** make a **Buttons** palette with these 3 codes the way you did in [Piskel Lesson 0, 1C](../lesson-00-three-platforms/).
@@ -110,7 +110,7 @@ Play button | Right button + Pen #FFFFFF border ring inside the outline
 | Top slant (45°) | 12, 8 | 19, 15 |
 | Bottom slant (45°) | 19, 16 | 12, 23 |
 
-1. **Stroke tool**, colour **#FFFFFF**. Hold **Shift** and drag **column 12** from row 8 down to row 23. A white line appears.
+1. **Stroke tool** ![Stroke tool icon](../../assets/piskel/icon-stroke.png), colour **#FFFFFF**. Hold **Shift** and drag **column 12** from row 8 down to row 23. A white line appears.
 2. Still holding **Shift**, drag from **12, 8** to **19, 15**. With Shift held, Stroke snaps to 45°, so the line steps one pixel right for every pixel down.
 3. Drag from **19, 16** to **12, 23** the same way. The three lines make a white triangle pointing right.
 4. **Paint bucket** ![Paint bucket icon](../../assets/piskel/icon-bucket.png), **#FFFFFF**: click inside the triangle, for example at **14, 15**. The arrow turns solid white.
@@ -119,7 +119,7 @@ Play button | Right button + Pen #FFFFFF border ring inside the outline
 
 ### 2C · Fill the button
 
-1. **Paint bucket**, **#3C78D2**: click anywhere between the arrow and the outline, for example at **5, 15**. The button turns blue around the white arrow.
+1. **Paint bucket** ![Paint bucket icon](../../assets/piskel/icon-bucket.png), **#3C78D2**: click anywhere between the arrow and the outline, for example at **5, 15**. The button turns blue around the white arrow.
 2. If blue pours outside the outline or into the arrow, press **Ctrl+Z** and look for a gap in that line.
 
 - [ ] The button matches the picture: dark rounded outline, blue inside
@@ -139,7 +139,7 @@ The Transform panel's **Flip horizontally** mirrors the frame left to right, the
 @figure ../../assets/piskel/flip-horizontally-tooltip.png Flip horizontally, the first button in the Transform panel. Click it with no keys held.
 
 1. Find the **Transform** panel (right side, under **Layers**). Click **Flip horizontally** ![Flip horizontally tooltip](../../assets/piskel/flip-horizontally-tooltip.png), with no keys held. The arrow now points left.
-2. **Export** → **PNG** → **Download**. Rename the file **button-left.png**.
+2. **Export** ![Export icon](../../assets/piskel/icon-export.png) → **PNG** → **Download**. Rename the file **button-left.png**.
 
 @figure img/button-left-grid.png Left button · 32 × 32 · counts from 0, like Piskel
 
@@ -159,7 +159,7 @@ The jump button points **up**. A right-pointing arrow turned a quarter turn coun
 @figure ../../assets/piskel/rotate-tooltip.png Counter-clockwise rotation, the circular arrow next to Flip. Click it with no keys held.
 
 1. In the Transform panel, click **Counter-clockwise rotation** ![Counter-clockwise rotation tooltip](../../assets/piskel/rotate-tooltip.png) (the circular arrow), **once**, with no keys held. The arrow now points **up**.
-2. **Export** → **PNG** → **Download**. Rename the file **button-jump.png**.
+2. **Export** ![Export icon](../../assets/piskel/icon-export.png) → **PNG** → **Download**. Rename the file **button-jump.png**.
 3. **Save** ![Save icon: a floppy disk](../../assets/piskel/icon-save.png): Title **buttons**, click **Save as .piskel**. **buttons.piskel** downloads.
 4. **Hand in:** upload **button-right.png**, **button-left.png**, **button-jump.png** and **buttons.piskel** to [Google Classroom](https://classroom.google.com/) (classroom.google.com).
 5. **Next:** the right button becomes the Play button in [Construct 3 Lesson 10: Title Screen and Game Over](../../construct3/title-game-over/), and all three are the phone controls in [Lesson 11: Touch Buttons](../../construct3/touch-buttons/), in [Construct 3](https://editor.construct.net/) (editor.construct.net).
@@ -177,8 +177,8 @@ The jump button points **up**. A right-pointing arrow turned a quarter turn coun
 Optional. A Play button that looks different from the right arrow.
 
 1. Press **Ctrl+Z** until the arrow points right again (or flip and rotate back).
-2. **Stroke** + Shift, **#FFFFFF**: draw a thin ring just inside the outline: row 3 and row 28 from column 5 to column 26, column 3 and column 28 from row 5 to row 26.
-3. **Export** as **button-play.png**. You can use it instead of button-right.png for the Play button in Lesson 10.
+2. **Stroke** ![Stroke tool icon](../../assets/piskel/icon-stroke.png) + Shift, **#FFFFFF**: draw a thin ring just inside the outline: row 3 and row 28 from column 5 to column 26, column 3 and column 28 from row 5 to row 26.
+3. **Export** ![Export icon](../../assets/piskel/icon-export.png) as **button-play.png**. You can use it instead of button-right.png for the Play button in Lesson 10.
 
 ## Troubleshooting
 

@@ -44,7 +44,7 @@ In Blender 5.3 you can add finishing effects like a glow or dark corners straigh
 
 | Thing | Where on the screen |
 | --- | --- |
-| **Material Properties** | Properties editor, the red ball icon |
+| **Material Properties** ![Material Properties icon](../../assets/blender5.3/icon-tab-material.png) | Properties editor, the red ball icon |
 | **Render Properties** ![Render Properties icon: a camera back](../../assets/blender/icon-render-properties.png) | Properties editor, near the top |
 | **Compositor** tab | Properties editor, new in 5.3: hover the icons to find the one called Compositor |
 | **Viewport Shading** buttons | 3D Viewport header, top-right: four circles. The last one is Rendered. |
@@ -67,7 +67,7 @@ Bloom size | Open the Bloom effect's settings · make the glow wider
 
 ### 1A · A floor
 
-1. Choose **File → New → General**. Click the cube and choose **Object → Delete**.
+1. Choose **File → New → General**. Click the cube and choose **Object → Delete** ![Delete icon](../../assets/blender5.3/icon-delete-x.png).
 2. Choose **Add → Mesh → Plane**. In the Sidebar **Item** tab, type `5` in all three **Scale** boxes. A big floor appears.
 
 ### 1B · Three balls
@@ -88,7 +88,7 @@ Bloom size | Open the Bloom effect's settings · make the glow wider
 | Color | **#FF3B3B**, **#3BC4FF**, **#FFD23B** (one each) |
 | Strength | `10` (amber) |
 
-1. Click the first ball. Open **Material Properties** and click **New**.
+1. Click the first ball. Open **Material Properties** ![Material Properties icon](../../assets/blender5.3/icon-tab-material.png) and click **New**.
 2. Click the **Surface** box (it says Principled BSDF) and choose **Emission**.
 3. Set **Color** to the first code and **Strength** to `10`.
 4. Repeat for the other two balls with the other colours.
@@ -98,7 +98,7 @@ Bloom size | Open the Bloom effect's settings · make the glow wider
 ## Part 2 · Add Bloom
 
 1. Open **Render Properties** and check **Render Engine** says **EEVEE**.
-2. Click the **Rendered** viewport shading button (the last of the four circles, top-right). The balls glow brightly, but with hard edges.
+2. Click the **Rendered** ![Rendered icon](../../assets/blender5.3/icon-shading-rendered.png) viewport shading button (the last of the four circles, top-right). The balls glow brightly, but with hard edges.
 3. In the Properties editor, open the new **Compositor** tab. Click **Add Effect** and choose **Bloom**. Bloom appears in the effects list.
 4. Look at the viewport. A soft glow spreads around each ball and onto the floor.
 
@@ -132,6 +132,6 @@ Optional. Click the Bloom effect in the list and look for its settings. Make the
 | --- | --- |
 | No Compositor tab | Check Blender 5.3. Hover each Properties icon to read its name. |
 | The balls are white, not coloured | The Emission colour is still white. Set **Color** in Material Properties. |
-| No glow in the viewport | Use **Rendered** shading, and set Viewport Shading ▾ → Compositor → Always. |
+| No glow in the viewport | Use **Rendered** ![Rendered icon](../../assets/blender5.3/icon-shading-rendered.png) shading, and set Viewport Shading ▾ → Compositor → Always. |
 | The whole picture is white | Strength is too high. Go back to 10. |
 | The render has no glow but the viewport does | Check the effect's eye icon is on in the Compositor tab list. |

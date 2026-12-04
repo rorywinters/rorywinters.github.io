@@ -28,10 +28,10 @@ The **Boolean** modifier (Part 3) is amber: it is slow to update on detailed obj
 | **Mode menu** | Top-left of the 3D Viewport (Object Mode / Edit Mode). (Shortcut: Tab) |
 | **Vertex / Edge / Face Select** | The three small square buttons beside the Mode menu (Shortcut: 1, 2, 3) |
 | **Sidebar** (N panel), **Item** tab | Right edge of the 3D Viewport. **View → Sidebar** (Shortcut: N) |
-| **Navigation gizmo** | Top-right of the 3D Viewport. Click **X**, **Y** or **Z** to look along that axis. |
+| **Navigation gizmo** ![Navigation gizmo: a ball of coloured dots, red X, green Y, blue Z](../../assets/blender5.3/icon-nav-gizmo.png) | Top-right of the 3D Viewport. Click **X**, **Y** or **Z** to look along that axis. |
 | **Outliner** | Top-right of the window. The **eye** icon hides an object; double-click a name to rename. |
 | **Modifier Properties** | Properties editor (bottom-right), the blue wrench icon |
-| **Material Properties** | Properties editor, the red sphere icon |
+| **Material Properties** ![Material Properties icon](../../assets/blender5.3/icon-tab-material.png) | Properties editor, the red sphere icon |
 
 ```brief
 Part 1 · The wedge
@@ -69,7 +69,7 @@ B · Animate | I = keyframe · G forward · I | [▶ 12:23](https://youtu.be/30w
 [▶ Watch this part (0:00)](https://youtu.be/30wfJMyzoKw?t=0)
 
 1. Choose **File → New → General**. Choose **File → Save As** and name it `wedge_robot_yourname.blend`.
-2. Click the cube and switch to **Edit Mode**. (Shortcut: Tab)
+2. Click the cube and switch to **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg). (Shortcut: Tab)
 3. Click **Face Select**. (Shortcut: 3) Click the **top face**. It turns orange.
 4. Choose **Mesh → Transform → Move**, press **Z** and move down until the block is about half as tall. Click. (Shortcut: G, Z)
 
@@ -100,11 +100,11 @@ You use a cylinder to cut round wheel wells into the wedge. It also becomes the 
 |  | Y | 0° |
 |  | Z | 90° |
 
-1. Switch to **Object Mode**. (Shortcut: Tab)
-2. Choose **Add → Mesh → Cylinder**.
+1. Switch to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg). (Shortcut: Tab)
+2. Choose **Add → Mesh → Cylinder** ![Cylinder icon](../../assets/blender5.3/svg/icon-mesh-cylinder.svg).
 3. Choose **Object → Transform → Move**, move the cylinder away from the wedge and click. (Shortcut: G)
 4. Open the **Sidebar**, **Item** tab, and type the **Rotation** values. The cylinder turns so it rolls like a wheel along the wedge's side. (Shortcut: N)
-5. Click **X** on the **Navigation gizmo** to look from the side and check.
+5. Click **X** on the **Navigation gizmo** ![Navigation gizmo: a ball of coloured dots, red X, green Y, blue Z](../../assets/blender5.3/icon-nav-gizmo.png) to look from the side and check.
 
 ### 2B · Place it on the side
 
@@ -119,7 +119,7 @@ You use a cylinder to cut round wheel wells into the wedge. It also becomes the 
 
 [▶ Watch (2:38)](https://youtu.be/30wfJMyzoKw?t=158)
 
-1. Choose **Object → Duplicate Objects**, press **X**, move it to the side and click. (Shortcut: Shift+D, X) Leave it there for now: it becomes the axle in Part 4.
+1. Choose **Object → Duplicate Objects** ![Duplicate icon](../../assets/blender5.3/svg/icon-duplicate.svg), press **X**, move it to the side and click. (Shortcut: Shift+D, X) Leave it there for now: it becomes the axle in Part 4.
 
 - [ ] One cylinder sticks through one side of the wedge near the back
 - [ ] A spare cylinder waits beside the robot
@@ -196,7 +196,7 @@ You use a cylinder to cut round wheel wells into the wedge. It also becomes the 
 
 The second wheel is only a reflection until you apply the Mirror.
 
-1. Switch to **Object Mode** and click **Wheel**.
+1. Switch to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) and click **Wheel**.
 2. On the **Mirror** modifier, click **▾ → Apply**.
 
 **What changed:** the Mirror modifier is gone from the list, but both wheels are still there. In Edit Mode you can now click points on the second wheel too.
@@ -206,10 +206,10 @@ The second wheel is only a reflection until you apply the Mirror.
 [▶ Watch (6:40)](https://youtu.be/30wfJMyzoKw?t=400)
 
 1. Hide **Wedge** and **Axle** with their eye icons, so only the wheels show.
-2. Click **Wheel** and switch to **Edit Mode**. Choose **Select → None**. (Shortcut: Alt+A)
+2. Click **Wheel** and switch to **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg). Choose **Select → None**. (Shortcut: Alt+A)
 3. Hover over one wheel and press **L**. Only that wheel turns orange.
 4. Choose **Mesh → Separate → Selection**. (Shortcut: P → Selection)
-5. Switch to **Object Mode**. The **Outliner** now lists two wheel objects.
+5. Switch to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg). The **Outliner** now lists two wheel objects.
 6. Rename them **Right Wheel** and **Left Wheel** (F2). Show **Wedge** and **Axle** again.
 
 > **Pick the right one:** **Selection** separates only the orange part. **By Loose Parts** would split every separate piece at once, which also works here. [Separate the Wheels](../lesson-11-separate-the-wheels/) shows both, plus how to give each wheel its own origin so it can spin.
@@ -227,7 +227,7 @@ The second wheel is only a reflection until you apply the Mirror.
 | Wheel Black | almost black | 0 | both wheels |
 
 1. Click **Material Preview** (third shading circle) so you can see colours. (Shortcut: Z → Material Preview)
-2. Click **Wedge**. In **Material Properties**, click **New**, name it **Wedge Color** and pick a dark green **Base Color**.
+2. Click **Wedge**. In **Material Properties** ![Material Properties icon](../../assets/blender5.3/icon-tab-material.png), click **New**, name it **Wedge Color** and pick a dark green **Base Color**.
 3. Click **Axle**, click **New**, name it **Axle Color**, pick a copper colour and set **Metallic** to **1**.
 4. Click **Right Wheel**, click **New**, name it **Wheel Black**. Click the Base Color box and drag the brightness bar almost to the bottom.
 5. Click **Left Wheel**. Click the **sphere** button beside **New** (Browse Material) and choose **Wheel Black**. You don't need a new one.
@@ -240,7 +240,7 @@ The second wheel is only a reflection until you apply the Mirror.
 
 [▶ Watch this part (9:11)](https://youtu.be/30wfJMyzoKw?t=551)
 
-1. In **Object Mode**, click the wedge, then hold **Shift** and click the axle and both wheels.
+1. In **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg), click the wedge, then hold **Shift** and click the axle and both wheels.
 2. Choose **Object → Join**. They become one object. (Shortcut: Ctrl+J)
 3. Rename it, for example **Green Wedge Robot** with your number (F2).
 
@@ -250,7 +250,7 @@ The second wheel is only a reflection until you apply the Mirror.
 
 Unreal treats **+X** (the red arrow) as forward.
 
-1. Click **Z** on the **Navigation gizmo** to look from above.
+1. Click **Z** on the **Navigation gizmo** ![Navigation gizmo: a ball of coloured dots, red X, green Y, blue Z](../../assets/blender5.3/icon-nav-gizmo.png) to look from above.
 2. In the Sidebar, change **Rotation Z** until the thin front edge of the wedge points the same way as the red X arrow (try **90** or **−90**).
 3. Move the robot so the middle between its wheels sits on the red and green lines: that's the point it will spin around in Unreal.
 4. Choose **Object → Apply → All Transforms**.
@@ -287,7 +287,7 @@ Unreal treats **+X** (the red arrow) as forward.
 
 1. Move the robot back (G Y or G X). Hover over the Sidebar's **Location** fields and press **I**. They turn yellow.
 2. Move the playhead in the **Timeline** to a later frame. Move the robot forward and press **I** again.
-3. Click **Play**. The robot drives forward. See [Animating a Cube](../lesson-00-animating-a-cube/) for more.
+3. Click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg). The robot drives forward. See [Animating a Cube](../lesson-00-animating-a-cube/) for more.
 
 ## Video chapters
 

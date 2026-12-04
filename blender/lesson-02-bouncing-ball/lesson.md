@@ -62,7 +62,7 @@ You build a thin floor and point an orthographic camera straight at it, so every
 ### 1A · Start a new file
 
 1. Choose **File → New → General**.
-2. Click the **Cube**, then choose **Object → Delete**. The cube disappears. (Shortcut: X, Delete)
+2. Click the **Cube**, then choose **Object → Delete** ![Delete icon](../../assets/blender5.3/icon-delete-x.png). The cube disappears. (Shortcut: X, Delete)
 
 Leave the **Camera** and **Light**.
 
@@ -80,7 +80,7 @@ Leave the **Camera** and **Light**.
 
 Scale updates on its own when you type Dimensions.
 
-1. Choose **Add → Mesh → Cube**.
+1. Choose **Add → Mesh → Cube** ![Cube icon](../../assets/blender5.3/svg/icon-mesh-cube.svg).
 2. Choose **View → Sidebar** and click the **Item** tab. (Shortcut: N)
 3. Type the values from the table. The cube becomes a long thin bar whose top sits exactly at Z 0, the floor line.
 4. In the **Outliner**, double-click **Cube** and rename it **Floor**.
@@ -103,7 +103,7 @@ Scale updates on its own when you type Dimensions.
 
 1. Click **Camera** in the Outliner and type the Location and Rotation values.
 2. Open **Object Data Properties** (green camera icon) and set the **Lens** values.
-3. Choose **View → Cameras → Active Camera**. The view jumps to the camera, with the floor bar across the bottom. (Shortcut: Numpad 0)
+3. Choose **View → Cameras → Active Camera** ![Camera view button: a small movie camera](../../assets/blender5.3/icon-nav-camera-view.png). The view jumps to the camera, with the floor bar across the bottom. (Shortcut: Numpad 0)
 
 Orthographic means no perspective. Nothing shrinks with distance, which is what makes the scene look 2D.
 
@@ -115,9 +115,9 @@ Orthographic means no perspective. Nothing shrinks with distance, which is what 
 | **Render → Lighting** |  | **Flat** |
 | **Render → Color** |  | **Object** |
 
-1. Open **Render Properties** (camera-back icon) and set the values.
-2. Click the fourth shading button, **Rendered**, at the top right of the viewport. The floor becomes a flat shape with no shading.
-3. Select **Floor**, open **Object Properties** (orange square) → **Viewport Display**, and set **Color** to a dark grey. The floor turns grey.
+1. Open **Render Properties** ![Render Properties icon: a camera back](../../assets/blender/icon-render-properties.png) (camera-back icon) and set the values.
+2. Click the fourth shading button, **Rendered** ![Rendered icon](../../assets/blender5.3/icon-shading-rendered.png), at the top right of the viewport. The floor becomes a flat shape with no shading.
+3. Select **Floor**, open **Object Properties** ![Object Properties icon](../../assets/blender5.3/icon-tab-object.png) (orange square) → **Viewport Display**, and set **Color** to a dark grey. The floor turns grey.
 
 Workbench renders almost instantly, so you can play and render without waiting.
 
@@ -177,7 +177,7 @@ The orange dot jumps to the bottom of the ball, and **Location Z** in the N pane
 |  | End | 23 |
 |  | Step | 1 |
 
-1. Open **Output Properties** (printer icon) and set the values. The Timeline now runs 1 to 23.
+1. Open **Output Properties** ![Output Properties icon: a printer](../../assets/blender/icon-output-properties.png) (printer icon) and set the values. The Timeline now runs 1 to 23.
 
 One bounce is 23 frames. Frame 24 matches frame 1, so ending at 23 stops the loop showing the top position twice.
 
@@ -198,7 +198,7 @@ For each row:
 
 Frame 24 is past the end of the range. You can still type it in the box.
 
-Click **Play**. The ball moves, but it slows down as it reaches the floor, like landing on a cushion. You fix that next.
+Click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg). The ball moves, but it slows down as it reaches the floor, like landing on a cushion. You fix that next.
 
 ### 3C · Make it hit hard
 
@@ -209,7 +209,7 @@ Click **Play**. The ball moves, but it slows down as it reaches the floor, like 
 5. Click the key at frame 12, then Shift+click the key at frame 13.
 6. Choose **Key → Handle Type → Vector**. (Shortcut: V → Vector)
 
-The bottom of the curve turns into sharp corners. Click **Play**: the ball now speeds up all the way into the floor and snaps back up, while still slowing gently at the top.
+The bottom of the curve turns into sharp corners. Click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg): the ball now speeds up all the way into the floor and snaps back up, while still slowing gently at the top.
 
 7. Switch the editor back to **Timeline**.
 
@@ -244,7 +244,7 @@ Option 3 builds on Option 2. Option 1 is separate. If you move up from Option 1,
 
 Scale Y stays 1. For each row, type the frame, type Scale X and Z, then right-click **Scale** and choose **Insert Keyframes**. (Shortcut: hover and press I)
 
-Click **Play**. The ball squashes down onto the floor, because its origin is at the bottom.
+Click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg). The ball squashes down onto the floor, because its origin is at the bottom.
 
 ### 4B · Option 2 · Make the shape keys
 
@@ -252,7 +252,7 @@ Click **Play**. The ball squashes down onto the floor, because its origin is at 
 2. In **Shape Keys**, click **+**. **Basis** appears: the round shape.
 3. Click **+** again. **Key 1** appears. Double-click it and rename it **Squash**. Leave it highlighted.
 
-> **Pick the right one:** Shape Keys are in **Object Data Properties** (green triangle), not **Object Properties** (orange square). If you see Transform and Relations, you're in the wrong tab.
+> **Pick the right one:** Shape Keys are in **Object Data Properties** (green triangle), not **Object Properties** ![Object Properties icon](../../assets/blender5.3/icon-tab-object.png) (orange square). If you see Transform and Relations, you're in the wrong tab.
 
 ### 4C · Option 2 · Squash it and flatten the bottom
 
@@ -261,9 +261,9 @@ Click **Play**. The ball squashes down onto the floor, because its origin is at 
 | 3D Cursor | All vertices | 1.2 | 0.8 |
 | 3D Cursor | Bottom 7 vertices | 1.15 | 0 |
 
-1. Choose **Edit Mode** (Shortcut: Tab). In the header, set **Transform Pivot Point** to **3D Cursor**. The icon changes to the cursor symbol.
+1. Choose **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg) (Shortcut: Tab). In the header, set **Transform Pivot Point** to **3D Cursor**. The icon changes to the cursor symbol.
 2. For each row, select the vertices (**Select → All**, or **Select → None** then drag a box around the lowest 7 dots). Choose **Mesh → Transform → Scale**, press **X**, type the value, press **Enter**. Do the same with **Z**. (Shortcut: S, X, value, Enter)
-3. Set **Transform Pivot Point** back to **Median Point** and return to **Object Mode**. The ball looks round again, because Squash's **Value** is 0.
+3. Set **Transform Pivot Point** back to **Median Point** and return to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg). The ball looks round again, because Squash's **Value** is 0.
 4. Drag the **Value** slider from **0** to **1** and watch the ball squash flat onto the floor. Set it back to **0**.
 
 ### 4D · Option 2 · Key the squash
@@ -304,7 +304,7 @@ For each row, type the frame, type the **Value** next to Squash, then right-clic
 
 Key these the same way as 4D. The Squash keys stay as they are.
 
-Click **Play**. The ball stretches as it nears the floor, squashes flat when it hits, and stretches again as it leaves.
+Click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg). The ball stretches as it nears the floor, squashes flat when it hits, and stretches again as it leaves.
 
 Whichever option you pick, the keys at frames 1 and 24 make the loop in Part 5 work.
 
@@ -325,7 +325,7 @@ Whichever option you pick, the keys at frames 1 and 24 make the loop in Part 5 w
 3. Choose **Channel → Extrapolation Mode → Make Cyclic (F-Modifier)**. The curves now repeat past frame 24 as a row of waves. (Shortcut: Shift+E)
 4. Switch back to **Timeline** and set **End** to **92** in Output Properties.
 
-Click **Play**. The ball bounces four times. Each bounce is 23 frames, so 4 × 23 = 92.
+Click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg). The ball bounces four times. Each bounce is 23 frames, so 4 × 23 = 92.
 
 > **Pick the right one:** use **Make Cyclic (F-Modifier)**, not **Linear Extrapolation**. Linear Extrapolation makes the ball fly off the top of the screen.
 
@@ -371,7 +371,7 @@ You bring the rendered ball video into Blender's Video Sequencer, add bounce sou
 
 1. Choose **File → New → Video Editing**. The screen changes to a preview window and a Sequencer timeline.
 2. Save the file in the same folder as your ball video.
-3. Set the values in **Output Properties**.
+3. Set the values in **Output Properties** ![Output Properties icon: a printer](../../assets/blender/icon-output-properties.png).
 
 The editing file's Frame Rate must match the video. If it doesn't, Blender draws the video strip shorter or longer on the timeline.
 

@@ -95,8 +95,8 @@ Wobbly rocks | Rock Set angle of motion random(80, 100)
 Quick notes: the same set-up as the laser in [Lesson 17, Part 3](../space-ship-fires/#part3), slower, and parked outside the layout as a pattern so only created rocks appear.
 
 1. Double-click the layout → **Sprite** → Name **Rock** → **Insert** → click the layout → **Load an image from a file** → **rock.png**. Close the editor. Type **Size 32, 32**.
-2. **Behaviors** → add **Bullet**, then **Destroy outside layout**. Close the window.
-3. Under **Bullet**, type **120** in **Speed** and untick **Set angle**.
+2. **Behaviors** → add **Bullet** ![Bullet icon](../../assets/construct3/icon-bullet.png), then **Destroy outside layout**. Close the window.
+3. Under **Bullet** ![Bullet icon](../../assets/construct3/icon-bullet.png), type **120** in **Speed** and untick **Set angle**.
 4. Type **Position -100, -100**. The rock jumps off the top-left corner of the layout, where it waits as the pattern.
 
 - [ ] Object types lists **Rock** with Bullet (Speed 120, Set angle unticked) and Destroy outside layout
@@ -114,7 +114,7 @@ Quick notes: 90° is straight down. Y 0 puts the new rock half above the top edg
 1. Click the **Event sheet 1** tab. **Add event** → **System** → **Every X seconds** → **1** → **Done**.
 2. **Add action** → **System** → **Create object** (in the **General** group). Object **Rock**, Layer **0**, X `random(16, 624)`, Y **0**. **Done**.
 3. **Add action** → **Rock** → **Set angle of motion** → **90** → **Done**.
-4. **Preview**. A rock appears somewhere along the top every second and falls past the ship. Each one starts in a different place. Lasers go straight through them for now.
+4. **Preview** ![Preview button](../../assets/construct3/icon-preview.png). A rock appears somewhere along the top every second and falls past the ship. Each one starts in a different place. Lasers go straight through them for now.
 
 - [ ] **Every 1.0 seconds → Create object Rock at random(16, 624), 0 → Set angle of motion 90**
 - [ ] In Preview, rocks fall from random places along the top
@@ -142,7 +142,7 @@ Quick notes: 90° is straight down. Y 0 puts the new rock half above the top edg
 
 1. **Add event** → **Laser** → **On collision with another object** → **Rock** → **Done**.
 2. Add the four actions from the table, in order.
-3. **Preview**. Shoot the rocks: both the laser and the rock vanish and **Score** goes up.
+3. **Preview** ![Preview button](../../assets/construct3/icon-preview.png). Shoot the rocks: both the laser and the rock vanish and **Score** goes up.
 
 - [ ] **Score: 0** shows in white at the top-left
 - [ ] In Preview, a laser that hits a rock removes both and adds 1
@@ -156,7 +156,7 @@ Quick notes: 90° is straight down. Y 0 puts the new rock half above the top edg
 
 1. **Add event** → **Ship** → **On collision with another object** → **Rock** → **Done**.
 2. **Add action** → **System** → **Set value** → **Score**, **0**. **Add action** → **System** → **Restart layout**.
-3. **Preview**. Let a rock hit the ship. The game starts again with **Score: 0**.
+3. **Preview** ![Preview button](../../assets/construct3/icon-preview.png). Let a rock hit the ship. The game starts again with **Score: 0**.
 
 - [ ] **Ship On collision with Rock → Set value Score 0 → Restart layout**
 - [ ] In Preview, a rock hitting the ship restarts the game

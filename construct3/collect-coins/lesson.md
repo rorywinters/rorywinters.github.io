@@ -144,7 +144,7 @@ Quick notes: Size is the Piskel size × 2 (16 × 16 shows at 32 × 32). Coins 2 
 2. In the **Project Bar** (top-right panel), drag **Coin** from **Object types** onto the layout. A second coin appears. Type **Position 480, 470** and **Size 32, 32**. It floats just above the log.
 3. Drag **Coin** from Object types again. Type **Position 700, 390** and **Size 32, 32**. It floats above the block.
 4. Drag **Coin** from Object types one more time. Type **Position 1040, 310** and **Size 32, 32**. It sits on the right of the top ground.
-5. Click **Preview**. All four coins spin. The player runs straight through them for now.
+5. Click **Preview** ![Preview button](../../assets/construct3/icon-preview.png). All four coins spin. The player runs straight through them for now.
 
 > **Pick the right one:** drag **Coin** from Object types, not coin.png from Downloads. coin.png makes a new object called **coin2**, and the event in Part 4 won't collect it.
 
@@ -179,7 +179,7 @@ The game needs to remember how many coins you have. A **global variable** holds 
 1. Click the **Layout 1** tab. Double-click an empty part of the layout, choose **Text** (under **General**), type **CoinText** in **Name**, click **Insert**, then click on the layout. A text box appears.
 2. In the Properties Bar, type **Position 30, 20** and **Size 300, 60**.
 3. Find **Text** in the Properties Bar and type `Coins: 0`. Just under it, below **Font**, find the font size box (it may be called **Size**, with **pt** after the number). It's not the Size with the ▶ arrow you used in step 2. Type **36**. **Coins: 0** grows in the top-left corner of the layout.
-4. Click **Preview**. **Coins: 0** sits in the top-left corner, in black.
+4. Click **Preview** ![Preview button](../../assets/construct3/icon-preview.png). **Coins: 0** sits in the top-left corner, in black.
 
 - [ ] Event sheet 1 shows **Global number Score = 0** at the top
 - [ ] **Coins: 0** shows in black in the top-left corner in Preview
@@ -201,7 +201,7 @@ Quick notes: the condition starts with **Player** · Destroy removes only the co
 3. On that event, click **Add action**. Double-click **Coin**, then double-click **Destroy**. The action **Coin: Destroy** appears on the right.
 4. Click **Add action** on the same event again. Double-click **System**, then **Add to** (in the **Global & local variables** group). Pick **Score** in **Variable**, type **1** in **Value**, and click **Done**. **Add 1 to Score** appears under Destroy.
 5. Click **Add action** once more. Double-click **CoinText**, then **Set text**. In **Text**, type `"Coins: " & Score` and click **Done**. The event now has three actions.
-6. Click **Preview**. Run into each coin. It disappears, and the counter goes up: **Coins: 1**, **2**, **3**, **4**.
+6. Click **Preview** ![Preview button](../../assets/construct3/icon-preview.png). Run into each coin. It disappears, and the counter goes up: **Coins: 1**, **2**, **3**, **4**.
 
 > **Pick the right one:** the condition must start with **Player**. **Coin → On collision with Coin** never happens, so no coin is collected.
 
@@ -214,7 +214,7 @@ Quick notes: the condition starts with **Player** · Destroy removes only the co
 ## Part 5 · Save as a new game
 
 1. Choose **Menu → Project → Save as** and give it a new name, for example `Platformer coins yourname`.
-   - **Logged in:** choose **Cloud save**. After that, the **Save** button ![Save button: a disk](../../assets/construct3/icon-save.png) saves to the same place. (Shortcut: Ctrl+S)
+   - **Logged in:** choose **Cloud save**. After that, the **Save** ![Save button: a disk](../../assets/construct3/icon-save.png) button ![Save button: a disk](../../assets/construct3/icon-save.png) saves to the same place. (Shortcut: Ctrl+S)
    - **Guest:** choose **Download a copy** before you close the tab.
 2. **To hand in:** **Menu → Project → Save as → Download a copy** and upload the .c3p file to [Google Classroom](https://classroom.google.com/).
 

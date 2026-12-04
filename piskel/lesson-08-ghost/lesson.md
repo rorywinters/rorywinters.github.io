@@ -11,7 +11,7 @@ You draw a ghost that looks straight at you, then make its second frame by **dup
 ### About this lesson
 
 - **Learning objective:** We are learning to animate by changing only a few pixels of a copied frame.
-- **Prior knowledge:** [Piskel Lesson 7: Maze Tiles and Rover](../lesson-07-maze-tiles-rover/) (outline from a grid, Paint bucket, export). From [Piskel Lesson 3](../lesson-03-spinning-coin/#part4): **Duplicate** a frame.
+- **Prior knowledge:** [Piskel Lesson 7: Maze Tiles and Rover](../lesson-07-maze-tiles-rover/) (outline from a grid, Paint bucket, export). From [Piskel Lesson 3](../lesson-03-spinning-coin/#part4): **Duplicate** ![Duplicate icon](../../assets/piskel/icon-duplicate.png) a frame.
 - **File you need:** none. You start with a new sprite.
 - **Time:** about half a class period.
 
@@ -40,7 +40,7 @@ The **8 changed pixels** (Part 3) are amber. **Export Columns 2 · Rows 1** (Par
 
 ### Where things are
 
-Same places as in [Piskel Lesson 3](../lesson-03-spinning-coin/): tools far left, **Frames** column left of the canvas (hover a frame for **Duplicate** ![Duplicate icon](../../assets/piskel/icon-duplicate.png)), **Preview** top-right, **Resize**, **Settings**, **Save** and **Export** icons down the far right edge, yellow **mouse position** bottom-right. Row and column numbers **count from 0**.
+Same places as in [Piskel Lesson 3](../lesson-03-spinning-coin/): tools far left, **Frames** column left of the canvas (hover a frame for **Duplicate** ![Duplicate icon](../../assets/piskel/icon-duplicate.png)), **Preview** top-right, **Resize** ![Resize icon](../../assets/piskel/icon-resize.png), **Settings** ![Settings icon: a gear](../../assets/piskel/icon-settings.png), **Save** ![Save icon: a floppy disk](../../assets/piskel/icon-save.png) and **Export** ![Export icon](../../assets/piskel/icon-export.png) icons down the far right edge, yellow **mouse position** bottom-right. Row and column numbers **count from 0**.
 
 ```brief
 Part 1 · Set up Piskel
@@ -59,7 +59,7 @@ Look left | Frame 1 eyes: Pen #F0F0FF on (6,5) (6,6) (10,5) (10,6) · #1E1E28 on
 ## Part 1 · Set up Piskel
 
 1. Go to [piskelapp.com](https://www.piskelapp.com/) and click **Create Sprite**.
-2. **Resize** ![Resize icon](../../assets/piskel/icon-resize.png): **16** and **16**, click **Resize**, close the panel.
+2. **Resize** ![Resize icon](../../assets/piskel/icon-resize.png): **16** and **16**, click **Resize** ![Resize icon](../../assets/piskel/icon-resize.png), close the panel.
 3. **Settings** ![Settings icon: a gear](../../assets/piskel/icon-settings.png): **Misc** → third **Background** square; **Grid** → **Enable grid**, thinnest, every pixel, **Pink**. Close the panel.
 
 - [ ] A 16 × 16 canvas with pink grid lines on a plain grey background
@@ -70,9 +70,9 @@ Look left | Frame 1 eyes: Pen #F0F0FF on (6,5) (6,6) (10,5) (10,6) · #1E1E28 on
 
 | Part of the ghost | Swatch | Colour code | Quick notes |
 | --- | --- | --- | --- |
-| Outline | 1 | **#5A5A8C** | **Pen**, copy the outline grid |
+| Outline | 1 | **#5A5A8C** | **Pen** ![Pen tool icon: a pencil](../../assets/piskel/icon-pen.png), copy the outline grid |
 | Ghost | 2 | **#F0F0FF** | **(fill)** Bucket, inside |
-| Eyes | 3 | **#1E1E28** | **Pen**, two 2 × 2 squares, rows 5–6 |
+| Eyes | 3 | **#1E1E28** | **Pen** ![Pen tool icon: a pencil](../../assets/piskel/icon-pen.png), two 2 × 2 squares, rows 5–6 |
 
 > **Optional palette:** make a **Ghost** palette with these 3 codes the way you did in [Piskel Lesson 0, 1C](../lesson-00-three-platforms/).
 
@@ -88,7 +88,7 @@ Look left | Frame 1 eyes: Pen #F0F0FF on (6,5) (6,6) (10,5) (10,6) · #1E1E28 on
 @figure img/ghost-grid-1.png Ghost · frame 1 · 16 × 16 · counts from 0, like Piskel
 
 1. **Paint bucket** ![Paint bucket icon](../../assets/piskel/icon-bucket.png), **#F0F0FF**: click inside. The ghost turns white, down into the three bumps at the bottom.
-2. **Pen**, **#1E1E28**: the left eye is columns **5 and 6**, rows **5 and 6** (4 pixels). The right eye is columns **9 and 10**, rows **5 and 6**.
+2. **Pen** ![Pen tool icon: a pencil](../../assets/piskel/icon-pen.png), **#1E1E28**: the left eye is columns **5 and 6**, rows **5 and 6** (4 pixels). The right eye is columns **9 and 10**, rows **5 and 6**.
 
 - [ ] Frame 1 matches the picture
 - [ ] Both eyes are 2 × 2 and the same distance from the middle
@@ -106,8 +106,8 @@ Look left | Frame 1 eyes: Pen #F0F0FF on (6,5) (6,6) (10,5) (10,6) · #1E1E28 on
 Quick notes: on row 13 the two inside dips move one step outwards (from columns 5 and 10 to 4 and 11), and row 14's short lines shift to match. Everything else stays the same.
 
 1. In the Frames column, hold the mouse over **frame 1** and click **Duplicate** ![Duplicate icon](../../assets/piskel/icon-duplicate.png) (bottom-right corner). Frame 2 appears, an exact copy. Click **frame 2** so it's selected (yellow outline).
-2. **Pen**, **#5A5A8C**: click (4, 13), (11, 13), (5, 14) and (10, 14).
-3. **Pen**, **#F0F0FF**: click (5, 13) and (10, 13). The old dips turn white.
+2. **Pen** ![Pen tool icon: a pencil](../../assets/piskel/icon-pen.png), **#5A5A8C**: click (4, 13), (11, 13), (5, 14) and (10, 14).
+3. **Pen** ![Pen tool icon: a pencil](../../assets/piskel/icon-pen.png), **#F0F0FF**: click (5, 13) and (10, 13). The old dips turn white.
 4. **Right-click** (4, 14) and (11, 14) with the Pen. They turn see-through.
 5. Set the **Preview** speed (top-right) to about **3 FPS**. The ghost's bottom ripples.
 
@@ -133,8 +133,8 @@ Quick notes: on row 13 the two inside dips move one step outwards (from columns 
 
 Optional. Make the ghost look to the left in frame 1 only, so it glances around as it floats.
 
-1. Click **frame 1**. **Pen**, **#F0F0FF**: click (6, 5), (6, 6), (10, 5) and (10, 6).
-2. **Pen**, **#1E1E28**: click (4, 5), (4, 6), (8, 5) and (8, 6). Both eyes moved one step left.
+1. Click **frame 1**. **Pen** ![Pen tool icon: a pencil](../../assets/piskel/icon-pen.png), **#F0F0FF**: click (6, 5), (6, 6), (10, 5) and (10, 6).
+2. **Pen** ![Pen tool icon: a pencil](../../assets/piskel/icon-pen.png), **#1E1E28**: click (4, 5), (4, 6), (8, 5) and (8, 6). Both eyes moved one step left.
 3. Save and export again.
 
 ## Troubleshooting
@@ -143,5 +143,5 @@ Optional. Make the ghost look to the left in frame 1 only, so it glances around 
 | --- | --- |
 | White fills the whole canvas | A gap in the outline, often in the wavy bottom. Ctrl+Z and close it (2A). |
 | Both frames look the same | The changes went on frame 1. Click frame 2 and make them there (Part 3). |
-| Frame 2 is blank | You used Add new frame. Delete it and use **Duplicate** on frame 1. |
+| Frame 2 is blank | You used Add new frame. Delete it and use **Duplicate** ![Duplicate icon](../../assets/piskel/icon-duplicate.png) on frame 1. |
 | The PNG is one ghost | Export with Columns 2 (Part 4). |

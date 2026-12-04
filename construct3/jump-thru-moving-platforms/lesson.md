@@ -27,7 +27,7 @@ You start from the platformer you already saved. You change the log so the playe
 | Word | Meaning |
 | --- | --- |
 | **Jump-thru** | A behaviour that makes a platform solid only from above. The player passes up through it from below and stands on top. |
-| **Sine** | A behaviour that moves an object back and forth smoothly, over and over, with no events. |
+| **Sine** ![Sine behaviour icon: an orange wavy line](../../assets/construct3/icon-sine.png) | A behaviour that moves an object back and forth smoothly, over and over, with no events. |
 | **Magnitude** | How far Sine moves the object each way from where you placed it, in pixels. |
 | **Period** | How many seconds one full trip there and back takes. A smaller number is faster. |
 
@@ -156,7 +156,7 @@ Quick notes: X 160 puts every log right above the starting ground, where the pla
 
 [▶ Watch this part (3:43)](https://youtu.be/NK9VvvWP_Zs?t=223)
 
-The **Sine** behaviour slides the block left and right on its own, forever, with no events. The block keeps its **Solid**, so the player can stand on it, and the **Platform** behaviour carries the player along while it moves.
+The **Sine** ![Sine behaviour icon: an orange wavy line](../../assets/construct3/icon-sine.png) behaviour slides the block left and right on its own, forever, with no events. The block keeps its **Solid**, so the player can stand on it, and the **Platform** ![Platform behaviour icon: an orange running figure](../../assets/construct3/icon-platform-behavior.png) behaviour carries the player along while it moves.
 
 ### 3A · Add Sine to the block
 
@@ -180,8 +180,8 @@ Quick notes: the block slides 40 pixels each way from where you placed it (700),
 
 @figure ../../assets/construct3/add-behavior-platform.png The Add behavior window's Movements group. Sine is the wavy line on the bottom row, beside Rotate. (Platform is highlighted here from Lesson 1; you click Sine.)
 
-4. The **block behaviors** window now lists **Solid** and **Sine**. Close it with its **X**.
-5. In the Properties Bar, find the new **Sine** settings under **Behaviors**. Check **Movement** is **Horizontal** and **Wave** is **Sine**. Type **4** in **Period** and **40** in **Magnitude**, pressing **Enter** after each.
+4. The **block behaviors** window now lists **Solid** and **Sine** ![Sine behaviour icon: an orange wavy line](../../assets/construct3/icon-sine.png). Close it with its **X**.
+5. In the Properties Bar, find the new **Sine** ![Sine behaviour icon: an orange wavy line](../../assets/construct3/icon-sine.png) settings under **Behaviors**. Check **Movement** is **Horizontal** and **Wave** is **Sine** ![Sine behaviour icon: an orange wavy line](../../assets/construct3/icon-sine.png). Type **4** in **Period** and **40** in **Magnitude**, pressing **Enter** after each.
 
 > **Pick the right one:** Sine goes on the **block**, not the player. On the player it would shove the character left and right on its own.
 
@@ -206,7 +206,7 @@ Quick notes: the block slides 40 pixels each way from where you placed it (700),
 Use **Save as**, not Save, so your earlier game stays as it was and this becomes a new game.
 
 1. Choose **Menu → Project → Save as** and give it a new name, for example `Platformer jump-thru yourname`.
-   - **Logged in:** choose **Cloud save**. After that, the **Save** button ![Save button: a disk](../../assets/construct3/icon-save.png) (just right of Menu) saves to the same place. (Shortcut: Ctrl+S)
+   - **Logged in:** choose **Cloud save**. After that, the **Save** ![Save button: a disk](../../assets/construct3/icon-save.png) button ![Save button: a disk](../../assets/construct3/icon-save.png) (just right of Menu) saves to the same place. (Shortcut: Ctrl+S)
    - **Guest:** choose **Download a copy** before you close the tab.
 2. **To hand in:** **Menu → Project → Save as → Download a copy** and upload the .c3p file to [Google Classroom](https://classroom.google.com/).
 
@@ -222,7 +222,7 @@ Optional. Try one or both, then Save again.
 | New | Keyboard ![Keyboard icon: a blue keyboard](../../assets/construct3/icon-keyboard.png) → Key is down → Down arrow | Player → Platform → Fall through |
 
 1. **Drop down through a log:** on the **Event sheet 1** tab, click **Add event** at the bottom of the sheet → **Keyboard** ![Keyboard icon: a blue keyboard](../../assets/construct3/icon-keyboard.png) → **Key is down**. Click the key box, press the **Down arrow**, and click **Done**. Then click the grey **Add action** on that row → **Player** → **Fall through** (in the **Platform** ![Platform behaviour icon: an orange running figure](../../assets/construct3/icon-platform-behavior.png) group) → **Done**. Preview, stand on a log and press the Down arrow: the player drops through it. On the ground or the block nothing happens, because they're Solid.
-   - No **Keyboard** in the Add condition list? Your game came from Lesson 1. Insert it first: double-click an empty part of the layout, click **Keyboard** ![Keyboard icon: a blue keyboard](../../assets/construct3/icon-keyboard.png), click **Insert**, as in [Lesson 2, Part 3A](../face-the-way-you-run/).
+   - No **Keyboard** ![Keyboard icon: a blue keyboard](../../assets/construct3/icon-keyboard.png) in the Add condition list? Your game came from Lesson 1. Insert it first: double-click an empty part of the layout, click **Keyboard** ![Keyboard icon: a blue keyboard](../../assets/construct3/icon-keyboard.png), click **Insert**, as in [Lesson 2, Part 3A](../face-the-way-you-run/).
 2. **Faster ride:** click the block and change its Sine **Period** from 4 to **2**. Preview. The block slides twice as fast, so the timing is harder.
 
 ## Troubleshooting

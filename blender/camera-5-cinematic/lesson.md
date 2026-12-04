@@ -51,8 +51,8 @@ This lesson's amber and red settings:
 | --- | --- |
 | **Object Data Properties** for a camera | Properties editor, the green movie-camera icon. Only shows while a camera is selected. |
 | **Marker** menu | In the Timeline's header, between **View** and **Playback** |
-| **Viewport Shading** buttons | Top-right of the 3D Viewport header. The fourth sphere is **Rendered**. |
-| **Render Properties**, **Output Properties**, **N panel**, **Outliner** | Same places as in Lesson 1 |
+| **Viewport Shading** buttons | Top-right of the 3D Viewport header. The fourth sphere is **Rendered** ![Rendered icon](../../assets/blender5.3/icon-shading-rendered.png). |
+| **Render Properties** ![Render Properties icon: a camera back](../../assets/blender/icon-render-properties.png), **Output Properties** ![Output Properties icon: a printer](../../assets/blender/icon-output-properties.png), **N panel**, **Outliner** | Same places as in Lesson 1 |
 
 ```brief
 Part 1 · Depth of field
@@ -91,11 +91,11 @@ Your room | Same five lessons on your own scene | Push-in · orbit · path · li
 2. Open its **Object Data Properties** (green movie-camera icon) and tick **Depth of Field**. Open the panel with its **▶** arrow.
 3. Click the **Focus Object** box and choose **Globe**.
 4. Open **Aperture** with its **▶** arrow and set **F-Stop** to **1.4**.
-5. Look through the camera (Numpad 0) and switch the viewport to **Rendered** shading. Scrub to frame **80**. The globe is sharp; the bed and the back wall are soft and blurry.
+5. Look through the camera (Numpad 0) and switch the viewport to **Rendered** ![Rendered icon](../../assets/blender5.3/icon-shading-rendered.png) shading. Scrub to frame **80**. The globe is sharp; the bed and the back wall are soft and blurry.
 
 Because the focus is locked to the globe, it stays sharp even as the camera walks around it.
 
-> **Pick the right one:** if nothing blurs, you're in Solid shading. Depth of field only shows in **Rendered** shading and in the final video.
+> **Pick the right one:** if nothing blurs, you're in Solid shading. Depth of field only shows in **Rendered** ![Rendered icon](../../assets/blender5.3/icon-shading-rendered.png) shading and in the final video.
 
 - [ ] In Rendered shading, the globe is sharp and the back wall is blurred
 
@@ -148,7 +148,7 @@ A marker on the Timeline can carry a camera. When the playhead passes a marker, 
 
 ### 3C · Check the cut
 
-1. Look through the camera (**View → Cameras → Active Camera**) and click **Play**.
+1. Look through the camera (**View → Cameras → Active Camera** ![Camera view button: a small movie camera](../../assets/blender5.3/icon-nav-camera-view.png)) and click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg).
 2. The fly-through runs until frame 149, then the view jumps to the desk close-up and holds there until 240.
 
 The fly-through camera keeps moving after the cut; you just don't see it. In a room tour, cut when the path camera is turning away from something interesting.
@@ -164,7 +164,7 @@ The fly-through camera keeps moving after the cut; you just don't see it. In a r
 | --- | --- | --- |
 | **Motion Blur** (amber) | ticked | on |
 
-1. Open **Render Properties** and tick **Motion Blur**. Nothing changes in the viewport; you see it in the video, as a slight smear on the furniture while the camera turns.
+1. Open **Render Properties** ![Render Properties icon: a camera back](../../assets/blender/icon-render-properties.png) and tick **Motion Blur**. Nothing changes in the viewport; you see it in the video, as a slight smear on the furniture while the camera turns.
 
 ### 4B · Test render
 
@@ -208,7 +208,7 @@ Measure your own scene first: click an object and read its Location in the N pan
 
 | Problem | Fix |
 | --- | --- |
-| Nothing blurs | Depth of field only shows in **Rendered** shading and in the render. Also check **Depth of Field** is ticked on the camera you're looking through. |
+| Nothing blurs | Depth of field only shows in **Rendered** ![Rendered icon](../../assets/blender5.3/icon-shading-rendered.png) shading and in the render. Also check **Depth of Field** is ticked on the camera you're looking through. |
 | Everything is blurry, even the globe | **Focus Object** is empty. Set it to **Globe**. |
 | The blur is too strong | Raise **F-Stop** to **2.8** or **4**. |
 | The view never cuts to the desk | The second marker isn't bound. Select the marker at 150, select **Desk Camera**, and **Bind Camera to Markers** again. |

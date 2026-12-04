@@ -105,7 +105,7 @@ Quick notes: 3840 is 3 × 1280. The height stays 720, so the level is three scre
 
 1. On the **Layout 1** tab, click the **player**. Check the top of the Properties Bar says **Player**.
 2. Click the blue **Behaviors** link → **Add new behavior**. Find **Scroll To** (in the **General** group, or type **Scroll** in the **Search** box). Click it, then **Add**. **Player behaviors** now lists Scroll To. Close the window.
-3. **Preview**. Run to the right past the top ground. The view slides along with the player, and you can see the empty sky to the right. Run back left: the view stops at the left edge of the layout. The empty sky is expected: Part 5 fills it with platforms.
+3. **Preview** ![Preview button](../../assets/construct3/icon-preview.png). Run to the right past the top ground. The view slides along with the player, and you can see the empty sky to the right. Run back left: the view stops at the left edge of the layout. The empty sky is expected: Part 5 fills it with platforms.
 
 > **What changed:** Scroll To has no settings to type. It keeps the player in the middle of the screen, except near the ends of the layout, where the camera stops so you never see past the edge.
 
@@ -139,7 +139,7 @@ Quick notes: the HUD layer must be **above** Layer 0 in the Layers Bar, so the c
 2. Do the same for **Lives: 3** (LivesText): right-click it → **Move to layer → HUD**.
 3. Do the same for the **heart**: right-click it → **Move to layer → HUD**.
 4. Check: click **CoinText**. In the Properties Bar, **Layer** reads **HUD**. Do the same for LivesText and the heart.
-5. **Preview**. Run right. The level scrolls, and the counters stay in the top-left corner the whole time.
+5. **Preview** ![Preview button](../../assets/construct3/icon-preview.png). Run right. The level scrolls, and the counters stay in the top-left corner the whole time.
 
 > **Pick the right one:** move **only** the three counters. If the player or a platform ends up on HUD, it will stay frozen on the screen while everything else scrolls.
 
@@ -166,11 +166,11 @@ Click **Layer 0** in the Layers Bar first, so the new objects land on the game l
 | 9 | block | 3340, 480 | 64, 64 |
 | 10 | ground | 3560, 400 | 256, 64 |
 
-Quick notes: every step up is 80 or less and every gap is 124 or less, so each jump can be made. The blocks share the Lesson 3 Sine (behaviours belong to the object type), so they slide too: give each one **Period 4** and **Magnitude 40** under **Sine** in the Properties Bar. The logs are Jump-thru.
+Quick notes: every step up is 80 or less and every gap is 124 or less, so each jump can be made. The blocks share the Lesson 3 Sine (behaviours belong to the object type), so they slide too: give each one **Period 4** and **Magnitude 40** under **Sine** ![Sine behaviour icon: an orange wavy line](../../assets/construct3/icon-sine.png) in the Properties Bar. The logs are Jump-thru.
 
 1. Click **Layer 0** in the **Layers Bar**. It's highlighted.
 2. Drag the **scroll bar** along the bottom of the layout view to the right, until you see the empty area right of the top ground.
-3. Drag **block** from **Object types** (Project Bar) onto the layout. Type **Position 1200, 420** and **Size 64, 64**. Under **Sine** in the Properties Bar, type **Period 4** and **Magnitude 40**. The block appears just right of the top ground, a little lower.
+3. Drag **block** from **Object types** (Project Bar) onto the layout. Type **Position 1200, 420** and **Size 64, 64**. Under **Sine** ![Sine behaviour icon: an orange wavy line](../../assets/construct3/icon-sine.png) in the Properties Bar, type **Period 4** and **Magnitude 40**. The block appears just right of the top ground, a little lower.
 4. Drag **ground** from Object types. Type **Position 1440, 500**, **Size 256, 64**.
 5. Drag **log** from Object types. Type **Position 1720, 440**, **Size 192, 64**.
 6. Drag **ground**. Type **Position 2000, 520**, **Size 256, 64**.
@@ -180,7 +180,7 @@ Quick notes: every step up is 80 or less and every gap is 124 or less, so each j
 10. Drag **ground**. Type **Position 3100, 560**, **Size 256, 64**.
 11. Drag **block**. Type **Position 3340, 480**, **Size 64, 64**, Sine **Period 4**, **Magnitude 40**.
 12. Drag **ground**. Type **Position 3560, 400**, **Size 256, 64**. This is the last platform, near the right end of the layout.
-13. **Preview** and run the whole level, left to right.
+13. **Preview** ![Preview button](../../assets/construct3/icon-preview.png) and run the whole level, left to right.
 
 > **Pick the right one:** drag the platforms from **Object types**, never the PNGs from Downloads (that makes ground2, log2, block2, which aren't Solid or Jump-thru).
 
@@ -199,8 +199,8 @@ Quick notes: every step up is 80 or less and every gap is 124 or less, so each j
 Quick notes: each coin is 32 above its platform's top, at the height of the player's body. The slime's bottom sits on platform 7 and its patrol (2640 to 2800) stays on it.
 
 1. Drag **Coin** from Object types six times, typing each Position from the table and **Size 32, 32**. Six coins spin over the new platforms.
-2. Drag **Slime** from Object types. Type **Position 2720, 407**, **Size 48, 48**, and under **Sine** type **Period 3** and **Magnitude 80**.
-3. **Preview**. Run the whole level, collecting coins. The second slime patrols platform 7 and takes a life like the first.
+2. Drag **Slime** from Object types. Type **Position 2720, 407**, **Size 48, 48**, and under **Sine** ![Sine behaviour icon: an orange wavy line](../../assets/construct3/icon-sine.png) type **Period 3** and **Magnitude 80**.
+3. **Preview** ![Preview button](../../assets/construct3/icon-preview.png). Run the whole level, collecting coins. The second slime patrols platform 7 and takes a life like the first.
 
 - [ ] 10 new platforms reach from the top ground to near the right end
 - [ ] 6 new coins and a second slime are on Layer 0

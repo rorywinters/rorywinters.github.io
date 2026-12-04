@@ -160,7 +160,7 @@ Y | 0.25 m
 Z | 3 m
 ```
 
-3. Give the arms rings the same way as the body: **Edit Mode**, **Loop Cut** tool, click a long edge, then **Number of Cuts** `7`. Back to **Object Mode**.
+3. Give the arms rings the same way as the body: **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg), **Loop Cut** tool, click a long edge, then **Number of Cuts** `7`. Back to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg).
 
 > **Pick the right one:** Dimensions here are the tube's own size, so **Z** is its length even though it lies sideways.
 
@@ -180,8 +180,8 @@ Z | 3 m
 ### 2A · The body chain
 
 1. Choose **Add → Armature** ![Armature icon](../../assets/blender5.3/svg/icon-add-armature.svg). (Shortcut: Shift+A) One bone appears at the bottom of the body.
-2. In the **Armature data** tab ![Armature data tab](../../assets/blender5.3/icon-tab-armature-data.png), open **Viewport Display** and tick **In Front**.
-3. Choose **Edit Mode** (Shortcut: Tab). Click the bone's **tail** (the small ball at the top) and set **Tail**:
+2. In the **Armature data** tab ![Armature data tab](../../assets/blender5.3/icon-tab-armature-data.png), open **Viewport Display** and tick **In Front** ![In Front ticked](../../assets/blender5.3/icon-in-front-ticked.png).
+3. Choose **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg) (Shortcut: Tab). Click the bone's **tail** (the small ball at the top) and set **Tail**:
 
 ```panel
 Tail:
@@ -202,7 +202,7 @@ The arms cross the body 4 m up, right at the joint between bones 4 and 5. Branch
 2. Choose **Armature → Extrude** (Shortcut: E), press **X**, type `0.75`, press **Enter**. An arm bone points to the right.
 3. Extrude again: **Armature → Extrude**, **X**, `0.75`, **Enter**. The right arm has two bones reaching the hand.
 4. Click the **tail of bone 4** again. Extrude with **X** and `-0.75` twice. The left arm has two bones.
-5. Go back to **Object Mode** (Shortcut: Tab).
+5. Go back to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) (Shortcut: Tab).
 
 > **Pick the right one:** Click the joint at 4 m, not the top of the body. If the arm bones start at the very top, the shoulders will bend in the wrong place.
 
@@ -258,7 +258,7 @@ The other frames are in **the dance** table on the first page (Lesson details).
 
 Optional.
 
-- **Face:** add two small UV Spheres for eyes near the top. Click an eye, Shift-click the Armature, go to **Pose Mode**, click the top body bone, then choose **Object → Parent → Bone**. The eyes now ride along with the head.
+- **Face:** add two small UV Spheres for eyes near the top. Click an eye, Shift-click the Armature, go to **Pose Mode** ![Pose Mode icon](../../assets/blender5.3/svg/icon-mode-pose.svg), click the top body bone, then choose **Object → Parent → Bone**. The eyes now ride along with the head.
 - **Colour:** give Tube Man a bright material (Material tab → **New**, Base Color red or yellow).
 - **More flop:** add frames in between with bigger angles. A real tube man is wild.
 

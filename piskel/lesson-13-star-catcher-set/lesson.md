@@ -42,7 +42,7 @@ The **32 × 16 basket** (Part 1) is amber. Nothing in this lesson is red.
 
 ### Where things are
 
-Same places as in [Piskel Lesson 3](../lesson-03-spinning-coin/): tools far left, **Preview** top-right, **Resize**, **Settings**, **Save** and **Export** icons down the far right edge, yellow **mouse position** bottom-right. Row and column numbers **count from 0**.
+Same places as in [Piskel Lesson 3](../lesson-03-spinning-coin/): tools far left, **Preview** top-right, **Resize** ![Resize icon](../../assets/piskel/icon-resize.png), **Settings** ![Settings icon: a gear](../../assets/piskel/icon-settings.png), **Save** ![Save icon: a floppy disk](../../assets/piskel/icon-save.png) and **Export** ![Export icon](../../assets/piskel/icon-export.png) icons down the far right edge, yellow **mouse position** bottom-right. Row and column numbers **count from 0**.
 
 ```brief
 Part 1 · Set up Piskel
@@ -68,7 +68,7 @@ Star shine | In Part 3 before saving · Pen #FFF6B0 (7,4) (7,5) (6,7)
 | Width × Height | 32 × 16 |
 
 1. Go to [piskelapp.com](https://www.piskelapp.com/) and click **Create Sprite**.
-2. **Resize** ![Resize icon](../../assets/piskel/icon-resize.png): untick **Maintain aspect ratio**, type **32** and **16**, click **Resize**. The canvas is twice as wide as it is tall. Close the panel.
+2. **Resize** ![Resize icon](../../assets/piskel/icon-resize.png): untick **Maintain aspect ratio**, type **32** and **16**, click **Resize** ![Resize icon](../../assets/piskel/icon-resize.png). The canvas is twice as wide as it is tall. Close the panel.
 3. **Settings** ![Settings icon: a gear](../../assets/piskel/icon-settings.png): **Misc** → third **Background** square; **Grid** → **Enable grid**, thinnest, every pixel, **Pink**. Close the panel.
 
 - [ ] A 32 × 16 canvas with pink grid lines on a plain grey background
@@ -77,9 +77,9 @@ Star shine | In Part 3 before saving · Pen #FFF6B0 (7,4) (7,5) (6,7)
 
 | Part of the basket | Swatch | Colour code | Quick notes |
 | --- | --- | --- | --- |
-| Outline | 1 | **#4A2C12** | **Pen**, copy the outline grid |
+| Outline | 1 | **#4A2C12** | **Pen** ![Pen tool icon: a pencil](../../assets/piskel/icon-pen.png), copy the outline grid |
 | Wicker | 2 | **#C88A48** | **(fill)** Bucket, rim then body (2 clicks) |
-| Weave | 3 | **#8B5A2B** | **Stroke** + Shift, 4 down and 1 across |
+| Weave | 3 | **#8B5A2B** | **Stroke** ![Stroke tool icon](../../assets/piskel/icon-stroke.png) + Shift, 4 down and 1 across |
 
 > **Optional palette:** make a **Catcher** palette with all the codes in this lesson the way you did in [Piskel Lesson 0, 1C](../lesson-00-three-platforms/).
 
@@ -109,13 +109,13 @@ Star shine | In Part 3 before saving · Pen #FFF6B0 (7,4) (7,5) (6,7)
 
 | Part of the star | Colour code | Quick notes |
 | --- | --- | --- |
-| Outline | **#7A4A0A** | **Pen**, copy the outline grid |
+| Outline | **#7A4A0A** | **Pen** ![Pen tool icon: a pencil](../../assets/piskel/icon-pen.png), copy the outline grid |
 | Star | **#F5C518** | **(fill)** Bucket, one click inside |
 
-1. Go to [piskelapp.com](https://www.piskelapp.com/) again (click the link) and click **Create Sprite**. If the browser asks **Leave site?**, click **Leave**. **Resize** to **16 × 16**.
-2. **Pen**, **#7A4A0A**: copy the outline. The top point is **row 2** (columns 7 and 8). The arms run out to the edges on **row 6** (columns 0 to 5 and 10 to 15). The two legs end on **row 15** (columns 1 to 3 and 12 to 14). It's a mirror image: column 3 pairs with 12.
-3. **Paint bucket**, **#F5C518**: click inside the middle (**7, 8**). The whole star turns gold, out to the tips of both legs.
-4. **Save**: Title **star**, **Save as .piskel**. **Export** → **PNG** → **Download**. Rename it **star.png** (16 × 16).
+1. Go to [piskelapp.com](https://www.piskelapp.com/) again (click the link) and click **Create Sprite**. If the browser asks **Leave site?**, click **Leave**. **Resize** ![Resize icon](../../assets/piskel/icon-resize.png) to **16 × 16**.
+2. **Pen** ![Pen tool icon: a pencil](../../assets/piskel/icon-pen.png), **#7A4A0A**: copy the outline. The top point is **row 2** (columns 7 and 8). The arms run out to the edges on **row 6** (columns 0 to 5 and 10 to 15). The two legs end on **row 15** (columns 1 to 3 and 12 to 14). It's a mirror image: column 3 pairs with 12.
+3. **Paint bucket** ![Paint bucket icon](../../assets/piskel/icon-bucket.png), **#F5C518**: click inside the middle (**7, 8**). The whole star turns gold, out to the tips of both legs.
+4. **Save** ![Save icon: a floppy disk](../../assets/piskel/icon-save.png): Title **star**, **Save as .piskel**. **Export** ![Export icon](../../assets/piskel/icon-export.png) → **PNG** → **Download**. Rename it **star.png** (16 × 16).
 
 @figure img/star-grid.png Star · 16 × 16 · counts from 0, like Piskel
 
@@ -128,18 +128,18 @@ Star shine | In Part 3 before saving · Pen #FFF6B0 (7,4) (7,5) (6,7)
 
 | Part of the bomb | Colour code | Quick notes |
 | --- | --- | --- |
-| Outline | **#1E1E28** | **Pen**, copy the outline grid (cap on row 3) |
+| Outline | **#1E1E28** | **Pen** ![Pen tool icon: a pencil](../../assets/piskel/icon-pen.png), copy the outline grid (cap on row 3) |
 | Bomb | **#50506A** | **(fill)** Bucket, inside |
-| Shine | **#A0A0BE** | **Stroke** + Shift, col 4, rows 7–10 |
-| Fuse | **#C88A48** | **Pen**, (10, 1) · (9, 2) |
-| Spark | **#F0B428** | **Pen**, (11, 0) · (11, 1) · (12, 1) |
+| Shine | **#A0A0BE** | **Stroke** ![Stroke tool icon](../../assets/piskel/icon-stroke.png) + Shift, col 4, rows 7–10 |
+| Fuse | **#C88A48** | **Pen** ![Pen tool icon: a pencil](../../assets/piskel/icon-pen.png), (10, 1) · (9, 2) |
+| Spark | **#F0B428** | **Pen** ![Pen tool icon: a pencil](../../assets/piskel/icon-pen.png), (11, 0) · (11, 1) · (12, 1) |
 
-1. Go to [piskelapp.com](https://www.piskelapp.com/) again and click **Create Sprite** (click **Leave** if asked). **Resize** to **16 × 16**.
-2. **Pen**, **#1E1E28**: copy the outline: a round body from **row 4** to **row 15**, and a small cap on **row 3** (columns 6 to 9).
-3. **Paint bucket**, **#50506A**: click inside (**7, 9**). The bomb turns dark grey, clearly lighter than its outline.
-4. **Stroke** + Shift, **#A0A0BE**: **column 4**, rows 7 to 10. A shine on the left.
-5. **Pen**, **#C88A48**: (10, 1) and (9, 2), the fuse. **Pen**, **#F0B428**: (11, 0), (11, 1) and (12, 1), the spark.
-6. **Save**: Title **bomb**, **Save as .piskel**. **Export** → **PNG** → **Download**. Rename it **bomb.png** (16 × 16).
+1. Go to [piskelapp.com](https://www.piskelapp.com/) again and click **Create Sprite** (click **Leave** if asked). **Resize** ![Resize icon](../../assets/piskel/icon-resize.png) to **16 × 16**.
+2. **Pen** ![Pen tool icon: a pencil](../../assets/piskel/icon-pen.png), **#1E1E28**: copy the outline: a round body from **row 4** to **row 15**, and a small cap on **row 3** (columns 6 to 9).
+3. **Paint bucket** ![Paint bucket icon](../../assets/piskel/icon-bucket.png), **#50506A**: click inside (**7, 9**). The bomb turns dark grey, clearly lighter than its outline.
+4. **Stroke** ![Stroke tool icon](../../assets/piskel/icon-stroke.png) + Shift, **#A0A0BE**: **column 4**, rows 7 to 10. A shine on the left.
+5. **Pen** ![Pen tool icon: a pencil](../../assets/piskel/icon-pen.png), **#C88A48**: (10, 1) and (9, 2), the fuse. **Pen** ![Pen tool icon: a pencil](../../assets/piskel/icon-pen.png), **#F0B428**: (11, 0), (11, 1) and (12, 1), the spark.
+6. **Save** ![Save icon: a floppy disk](../../assets/piskel/icon-save.png): Title **bomb**, **Save as .piskel**. **Export** ![Export icon](../../assets/piskel/icon-export.png) → **PNG** → **Download**. Rename it **bomb.png** (16 × 16).
 
 @figure img/bomb-grid.png Bomb · 16 × 16 · counts from 0, like Piskel
 
@@ -159,7 +159,7 @@ Star shine | In Part 3 before saving · Pen #FFF6B0 (7,4) (7,5) (6,7)
 
 Optional. Give the star a shine. Do this in Part 3, after the bucket and before you save and export.
 
-1. **Pen**, **#FFF6B0**: click (7, 4), (7, 5) and (6, 7). A pale glint appears on the upper left of the star.
+1. **Pen** ![Pen tool icon: a pencil](../../assets/piskel/icon-pen.png), **#FFF6B0**: click (7, 4), (7, 5) and (6, 7). A pale glint appears on the upper left of the star.
 2. Carry on with Part 3, step 4.
 
 ## Troubleshooting

@@ -117,7 +117,7 @@ Fusion can't use a PNG picture for engraving: it needs lines. In this part you g
 [▶ Watch (0:50)](https://youtu.be/1fuxBlkcKwc?t=50)
 
 1. In the Snipping Tool window, click **Save as** (the floppy disk button, or **…** → **Save as**). The **Save As** box opens.
-2. Click **Desktop** on the left. Name the file **polar bear** (or your picture's name). Check **Save as type** says **PNG**. Click **Save**.
+2. Click **Desktop** on the left. Name the file **polar bear** (or your picture's name). Check **Save as type** says **PNG**. Click **Save** ![Save icon: a grey floppy disk](../../assets/fusion/icon-save.png).
 
 ### 1C · Convert the PNG to SVG
 
@@ -185,7 +185,7 @@ Fusion can't use a PNG picture for engraving: it needs lines. In this part you g
 1. Click **Finish Sketch** ![Finish Sketch icon: a green circle with a white tick](../../assets/fusion/icon-finish-sketch.png), the green tick at the right end of the **SKETCH** tab. The toolbar goes back to **SOLID**.
 2. Click **Home** ![Home icon: a small white house](../../assets/fusion/icon-home.png) (beside the ViewCube, top-right) so you can see the rectangle at an angle.
 3. Open **CREATE ▾** and choose **Extrude** ![Extrude icon: a blue box with an arrow pointing up](../../assets/fusion/icon-extrude.png). Click inside the rectangle. It turns blue.
-4. In the **Extrude** box (right side), type **0.75** for **Distance**. The block rises. Click **OK**. A 5.75 × 7 × 0.75 in block sits on the grid.
+4. In the **Extrude** ![Extrude icon: a blue box with an arrow pointing up](../../assets/fusion/icon-extrude.png) box (right side), type **0.75** for **Distance**. The block rises. Click **OK**. A 5.75 × 7 × 0.75 in block sits on the grid.
 
 ### 2D · Insert the SVG on the top face
 
@@ -215,7 +215,7 @@ Fusion can't use a PNG picture for engraving: it needs lines. In this part you g
 [▶ Watch (5:44)](https://youtu.be/1fuxBlkcKwc?t=344)
 
 1. If the toolbar is still on the **SKETCH** tab, click **Finish Sketch** ![Finish Sketch icon: a green circle with a white tick](../../assets/fusion/icon-finish-sketch.png).
-2. Click **Save** ![Save icon: a grey floppy disk](../../assets/fusion/icon-save.png) (top-left bar). Choose your class folder, name the design **polar bear yourname** and click **Save**. The tab name changes.
+2. Click **Save** ![Save icon: a grey floppy disk](../../assets/fusion/icon-save.png) (top-left bar). Choose your class folder, name the design **polar bear yourname** and click **Save** ![Save icon: a grey floppy disk](../../assets/fusion/icon-save.png). The tab name changes.
 
 - [ ] A 5.75 × 7 × 0.75 in block sits on the grid, centred on the origin
 - [ ] The bear's lines sit on the top face, the right way up and inside the edges
@@ -297,14 +297,14 @@ Fusion can't use a PNG picture for engraving: it needs lines. In this part you g
 
 1. Click the **Heights** tab (the third tab). It shows the heights the tool travels at: **Retract** (how high it lifts between cuts), **Feed** (where it slows down to cut), **Top** and **Bottom**.
 2. Set **Top Height** to **Stock top**.
-3. Set **Bottom Height** to **Stock top** and type **−2 mm** in its **Offset** box. Fusion changes it to inches. This is the deepest the bit can go.
+3. Set **Bottom Height** to **Stock top** and type **−2 mm** in its **Offset** ![Offset icon: two blue U shapes, one inside the other](../../assets/fusion/icon-offset.png) box. Fusion changes it to inches. This is the deepest the bit can go.
 4. Click **OK**. Fusion calculates and lines appear on the bear. **Engrave1** appears under Setup1 in the Browser.
 
 ### 4C · Simulate
 
 [▶ Watch (10:47)](https://youtu.be/1fuxBlkcKwc?t=647)
 
-1. Click **Setup1** in the Browser. Under **ACTIONS**, click **Simulate** ![Simulate icon: an end mill over a small blue machine](../../assets/fusion/icon-simulate.png). The **Simulate** box opens.
+1. Click **Setup1** in the Browser. Under **ACTIONS**, click **Simulate** ![Simulate icon: an end mill over a small blue machine](../../assets/fusion/icon-simulate.png). The **Simulate** ![Simulate icon: an end mill over a small blue machine](../../assets/fusion/icon-simulate.png) box opens.
 2. Make sure **Stock** is ticked, so you see the wood being cut.
 3. Press **Play** along the bottom. The bit cuts along the lines you picked. Zoom in to look.
 4. Click **Close** to leave the simulation.

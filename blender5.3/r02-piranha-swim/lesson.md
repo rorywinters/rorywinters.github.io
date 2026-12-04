@@ -106,7 +106,7 @@ Eyes, colour, compare | Eye spheres · Parent → Bone · red belly · open a re
 4. A grey piranha appears in the middle of the grid. Its nose points to the front (−Y) and its forked tail to the back.
 5. Choose **View → Viewpoint → Right** (Shortcut: Numpad 3) to see the whole fish side-on, with its top fin up.
 
-> **Pick the right one:** If the fish is standing on its nose or lying on its back, undo with **Edit → Undo** (Shortcut: Ctrl+Z) and import again with the settings left at their defaults (**Forward −Z**, **Up Y**).
+> **Pick the right one:** If the fish is standing on its nose or lying on its back, undo with **Edit → Undo** ![Undo icon: a curved arrow pointing back](../../assets/blender5.3/svg/icon-edit-undo.svg) (Shortcut: Ctrl+Z) and import again with the settings left at their defaults (**Forward −Z**, **Up Y**).
 
 - [ ] A grey piranha lies along the Y axis, top fin up, tail at the back
 - [ ] The Outliner shows one object called Piranha
@@ -116,7 +116,7 @@ Eyes, colour, compare | Eye spheres · Parent → Bone · red belly · open a re
 ### 2A · The first bone
 
 1. Choose **Add → Armature** ![Armature icon](../../assets/blender5.3/svg/icon-add-armature.svg). (Shortcut: Shift+A) One bone stands straight up from the middle of the fish.
-2. In the **Armature data** tab ![Armature data tab](../../assets/blender5.3/icon-tab-armature-data.png), open **Viewport Display** and tick **In Front**, so you can see the bone through the fish.
+2. In the **Armature data** tab ![Armature data tab](../../assets/blender5.3/icon-tab-armature-data.png), open **Viewport Display** and tick **In Front** ![In Front ticked](../../assets/blender5.3/icon-in-front-ticked.png), so you can see the bone through the fish.
 3. Choose **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg). (Shortcut: Tab) Choose **Select → All** (Shortcut: A) so the whole bone is selected.
 4. In the Item tab ![Item tab](../../assets/blender5.3/icon-sidebar-item-tab-flat.png), set **Head** and **Tail**. The bone now lies flat inside the fish's head, pointing towards the tail.
 
@@ -196,8 +196,8 @@ The other frames are in **the swim** table on the first page (Lesson details).
 
 Optional.
 
-- **Eyes:** add two small UV Spheres (Dimensions `0.1` each way) at X `0.12` and `-0.12`, Y `-0.75`, Z `0.08`. Click an eye, Shift-click the Armature, go to **Pose Mode**, click **bone 1**, then choose **Object → Parent → Bone**. Do the other eye the same way. The eyes now ride along with the head.
-- **Colour:** give the Piranha a silver-grey material (Material tab → **New**). For a real piranha look, go into **Edit Mode**, select the faces along the belly, add a second material slot with **+**, make it orange-red, and click **Assign**.
+- **Eyes:** add two small UV Spheres (Dimensions `0.1` each way) at X `0.12` and `-0.12`, Y `-0.75`, Z `0.08`. Click an eye, Shift-click the Armature, go to **Pose Mode** ![Pose Mode icon](../../assets/blender5.3/svg/icon-mode-pose.svg), click **bone 1**, then choose **Object → Parent → Bone**. Do the other eye the same way. The eyes now ride along with the head.
+- **Colour:** give the Piranha a silver-grey material (Material tab → **New**). For a real piranha look, go into **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg), select the faces along the belly, add a second material slot with **+**, make it orange-red, and click **Assign**.
 - **Compare with a ready-made rig:** the free [Quaternius animated animals pack on OpenGameArt](https://opengameart.org/node/78596) (CC0) includes a rigged, animated piranha. Open it and compare its bones with yours.
 
 ## Troubleshooting

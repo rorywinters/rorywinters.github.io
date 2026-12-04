@@ -31,7 +31,7 @@ You practise setting zero and running the Groove Block on a pretend Nomad in you
 | **Jog** | Move the machine by hand, a little at a time. |
 | **Step size** | How far one key press moves the machine: 0.001, 0.01, 0.1 or 1 in. |
 | **Work zero** | The point on the block the program measures from. Here: the top centre of the block. |
-| **Home** | Where the machine starts and finishes: the back right corner, with the end mill near the top. It moves a few thousandths every **RESET**, like a block clamped a little differently, so big steps alone never land exactly on the cross. |
+| **Home** ![Home icon: a small white house](../../assets/fusion/icon-home.png) | Where the machine starts and finishes: the back right corner, with the end mill near the top. It moves a few thousandths every **RESET**, like a block clamped a little differently, so big steps alone never land exactly on the cross. |
 | **Paper method** | Lowering the cutter until it pinches a strip of paper so it won't slide, to find the top of the block. In the simulator the paper turns **yellow** when you're 1 or 2 taps (0.001 in) too high and **green** at the right height. |
 | **Certificate** | A page with your name, the date, your score and a code. You only get it for a clean run. |
 | **Hints** | The yellow **HINTS** button tells you what to do for the step you're on. The hint shows for 5 seconds. Each different hint costs 1 point off your certificate (the button shows **−1**). Seeing the same hint again is free. |
@@ -224,7 +224,7 @@ Whole job | PROGRAM 1 → RUN → TOOL → MEASURE → RUN · then 2, 3, 4 | Fac
 1. Click **SCORE** to see your three scores and total. Click **Close**.
 2. After a clean run, the **CERTIFICATE** button turns gold. Click it, type your first and last name and click **Make my certificate**.
 3. The certificate shows your name, the date, your total out of 30, the three scores and a code like **NOMAD-261128-100907-XXXX-XXXX**. The six digits after the date are the three scores: hints **10**, accuracy **09**, taps **07**.
-4. Click **Save as PDF / Print**. In the print window, set **Destination** to **Save as PDF** and click **Save**. (Or take a screenshot.)
+4. Click **Save as PDF / Print**. In the print window, set **Destination** to **Save as PDF** and click **Save** ![Save icon: a grey floppy disk](../../assets/fusion/icon-save.png). (Or take a screenshot.)
 5. Hand the PDF or screenshot in where your teacher asks, for example the Google Classroom assignment.
 
 To prove you know the machine, aim for **30 / 30**: no hints, zero right on the cross, and close to the fewest taps. To try again, click **RESET**: it starts the hints and taps again at 0 and moves home a little.

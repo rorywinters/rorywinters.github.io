@@ -5,7 +5,7 @@ foldintro: yes
 demolink: ../demos/platformer/
 blurb: Put a wobbling slime on the top ground that slides back and forth on its own. If the player touches it, the level starts over. About one class period.
 ---
-Your platformer gets its first enemy: the slime from Piskel. It wobbles, patrols the top ground with the **Sine** behaviour you already know, and one event starts the level over when the player runs into it. These steps are for Construct 3 in the browser ([editor.construct.net](https://editor.construct.net/)).
+Your platformer gets its first enemy: the slime from Piskel. It wobbles, patrols the top ground with the **Sine** ![Sine behaviour icon: an orange wavy line](../../assets/construct3/icon-sine.png) behaviour you already know, and one event starts the level over when the player runs into it. These steps are for Construct 3 in the browser ([editor.construct.net](https://editor.construct.net/)).
 
 @figure ../../piskel/lesson-04-slime-enemy/img/slime.gif The slime you bring in. In the game it wobbles and slides.
 
@@ -113,14 +113,14 @@ Quick notes: the same steps as the Coin in [Lesson 5, step 2A](../collect-coins/
 Quick notes: 48 is the Piskel size × 3. Y 327 puts the slime's flat bottom on top of the top ground (the ground's top edge is at Y 348).
 
 1. Click the slime on the layout. In the **Properties Bar** (left side panel), type **Position 960, 327** and **Size 48, 48** (open them with the **▶** arrows if needed). The slime sits on the middle of the top ground.
-2. **Preview**. The slime wobbles in place. The player walks straight through it for now.
+2. **Preview** ![Preview button](../../assets/construct3/icon-preview.png). The slime wobbles in place. The player walks straight through it for now.
 
 - [ ] Object types lists **Slime**
 - [ ] The slime sits on the top ground and wobbles in Preview
 
 ## Part 3 · Patrol with Sine
 
-You used **Sine** on the block in [Lesson 3, step 3A](../jump-thru-moving-platforms/#part3). The slime gets the same behaviour, so it slides left and right on its own.
+You used **Sine** ![Sine behaviour icon: an orange wavy line](../../assets/construct3/icon-sine.png) on the block in [Lesson 3, step 3A](../jump-thru-moving-platforms/#part3). The slime gets the same behaviour, so it slides left and right on its own.
 
 | Slime → Sine | Value |
 | --- | --- |
@@ -134,10 +134,10 @@ Quick notes: the slime slides 80 pixels each way from 960 (from 880 to 1040) onc
 1. Click the **slime** on the layout. Check the top of the Properties Bar says **Slime**.
 2. Click the blue **Behaviors** link (Properties Bar, **Behaviors** group). The window title reads **Slime behaviors**. Click **Add new behavior**.
 3. In the **Movements** group, click **Sine** ![Sine behaviour icon: an orange wavy line](../../assets/construct3/icon-sine.png) and click **Add**. Close the window with its **X**.
-4. In the Properties Bar, under the new **Sine** settings, check **Movement Horizontal** and **Wave Sine**. Type **3** in **Period** and **80** in **Magnitude**, pressing **Enter** after each.
-5. **Preview**. The slime slides left and right across the top ground, slowing at each end.
+4. In the Properties Bar, under the new **Sine** ![Sine behaviour icon: an orange wavy line](../../assets/construct3/icon-sine.png) settings, check **Movement Horizontal** and **Wave Sine**. Type **3** in **Period** and **80** in **Magnitude**, pressing **Enter** after each.
+5. **Preview** ![Preview button](../../assets/construct3/icon-preview.png). The slime slides left and right across the top ground, slowing at each end.
 
-- [ ] Slime behaviors lists **Sine**
+- [ ] Slime behaviors lists **Sine** ![Sine behaviour icon: an orange wavy line](../../assets/construct3/icon-sine.png)
 - [ ] In Preview the slime patrols the top ground and never slides off it
 
 ## Part 4 · Touch it and start over
@@ -152,7 +152,7 @@ In words: *when the player touches the slime, set the score back to 0 and start 
 1. Click the **Event sheet 1** tab. Click **Add event** (bottom of the sheet). Double-click **Player**, then **On collision with another object**. Pick **Slime** in **Object** and click **Done**. The event reads **Player On collision with Slime**.
 2. Click **Add action** on that event. Double-click **System**, then **Set value** (in the **Global & local variables** group). Pick **Score**, type **0** in **Value**, and click **Done**.
 3. Click **Add action** again. Double-click **System**, then **Restart layout** (in the **Layout** group). It has no settings, so it's added straight away. The event now has two actions.
-4. **Preview**. Collect a coin or two, then run into the slime. Everything jumps back to the start: the player at the left, all four coins back, and **Coins: 0**.
+4. **Preview** ![Preview button](../../assets/construct3/icon-preview.png). Collect a coin or two, then run into the slime. Everything jumps back to the start: the player at the left, all four coins back, and **Coins: 0**.
 
 > **Test tip:** climb to the top ground and walk into the slime.
 
@@ -178,7 +178,7 @@ Optional. A second slime on the first log.
 | Size | 48, 48 |
 
 1. Drag **Slime** from **Object types** onto the layout. Type **Position 480, 487** and **Size 48, 48**. It sits on the log.
-2. It already has **Sine**, because behaviours belong to the object type. Click the new slime and, in the Properties Bar under **Sine**, type **Period 3** and **Magnitude 40**, so it stays over the log.
+2. It already has **Sine** ![Sine behaviour icon: an orange wavy line](../../assets/construct3/icon-sine.png), because behaviours belong to the object type. Click the new slime and, in the Properties Bar under **Sine** ![Sine behaviour icon: an orange wavy line](../../assets/construct3/icon-sine.png), type **Period 3** and **Magnitude 40**, so it stays over the log.
 3. Preview. You now have to jump over a slime to reach the block. Touching either slime restarts the level, because the event names the **Slime** object type.
 
 ## Troubleshooting

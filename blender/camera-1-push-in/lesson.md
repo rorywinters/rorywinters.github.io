@@ -49,7 +49,7 @@ You set up a camera, then animate it gliding slowly toward the scene. This is a 
 
 | Thing | Where on the screen |
 | --- | --- |
-| **3D Viewport** | The big middle panel, where you see the room. |
+| **3D Viewport** ![3D Viewport icon: a grey sphere with axis lines](../../assets/blender5.3/svg/icon-editor-3d-viewport.svg) | The big middle panel, where you see the room. |
 | **Outliner** | Top-right of the window. Click an object's name to select it. |
 | **Sidebar** (N panel), **Item** tab | Right edge of the 3D Viewport. **View → Sidebar** (Shortcut: N) |
 | **Properties editor** | Bottom-right, under the Outliner. A column of icons down its left side. |
@@ -99,8 +99,8 @@ Saving your own copy keeps the example file clean for the next lesson.
 @figure ../../assets/blender/outliner-furniture-folded.png The Outliner after folding Furniture (the 23 means 23 objects are tucked inside). Now Lights and Camera show at the bottom. The camera's row has an orange camera icon (the object) and a green camera icon (its camera settings, the same icon as Object Data Properties).
 
 2. Click the word **Camera** in the Camera collection. Its row highlights in the Outliner.
-3. The camera may be off the edge of the **3D Viewport** (the big middle panel). Put the mouse over the viewport and scroll the mouse wheel to zoom out until you see the camera on the right side, outlined in orange.
-4. Choose **View → Cameras → Active Camera**. (Shortcut: Numpad 0, with the mouse over the viewport)
+3. The camera may be off the edge of the **3D Viewport** ![3D Viewport icon: a grey sphere with axis lines](../../assets/blender5.3/svg/icon-editor-3d-viewport.svg) (the big middle panel). Put the mouse over the viewport and scroll the mouse wheel to zoom out until you see the camera on the right side, outlined in orange.
+4. Choose **View → Cameras → Active Camera** ![Camera view button: a small movie camera](../../assets/blender5.3/icon-nav-camera-view.png). (Shortcut: Numpad 0, with the mouse over the viewport)
 
 The viewport now shows what the camera sees, inside a frame with a darker border. Everything outside the border won't be in the video.
 
@@ -108,7 +108,7 @@ The viewport now shows what the camera sees, inside a frame with a darker border
 
 @figure ../../assets/blender/scene-properties-camera.png Scene Properties: the Camera box shows which camera Blender films through.
 
-To get out of camera view, move around with the middle mouse button as usual. **View → Cameras → Active Camera** brings you back.
+To get out of camera view, move around with the middle mouse button as usual. **View → Cameras → Active Camera** ![Camera view button: a small movie camera](../../assets/blender5.3/icon-nav-camera-view.png) brings you back.
 
 - [ ] You see the scene inside the camera frame, with a dark border around it
 
@@ -222,7 +222,7 @@ Rotation stays 85°, 0°, 0° the whole time. Only **Location Y** changes.
 
 @figure ../../assets/blender/timeline-key-frame120.png The second keyframe diamond, on frame 120.
 
-4. Stay in camera view and click **Play**. (Shortcut: Spacebar) Blender jumps back to frame 1 and the camera glides toward the scene, over and over. Click **Pause**.
+4. Stay in camera view and click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg). (Shortcut: Spacebar) Blender jumps back to frame 1 and the camera glides toward the scene, over and over. Click **Pause**.
 
 Watch the start and end: the camera eases in slowly and eases out slowly instead of starting and stopping with a jerk. Blender does that on its own. In Lesson 2 you'll learn to control it.
 
@@ -312,7 +312,7 @@ Play each one and compare it with your v1 video.
 | --- | --- |
 | The render shows a different view than you set up | Blender is filming through another camera. In **Scene Properties → Scene**, set **Camera** to **Camera** (1B). |
 | You moved the view and the camera didn't follow | That's normal. Moving around the viewport doesn't move the camera. Type values in the N panel instead. |
-| The camera moved, but another object moved too | You keyframed the wrong object. **Edit → Undo**, click **Camera** in the Outliner, and key again. |
+| The camera moved, but another object moved too | You keyframed the wrong object. **Edit → Undo** ![Undo icon: a curved arrow pointing back](../../assets/blender5.3/svg/icon-edit-undo.svg), click **Camera** in the Outliner, and key again. |
 | A field stays orange after pressing I | Your mouse wasn't over the fields. Hover on the Location fields and press I again. |
 | The camera jumps instead of gliding | One of the keyframes is missing. Check for two diamonds, at 1 and 120. |
 | The video is black | The camera is inside an object or facing away. Go to frame 1 and check the camera view. |

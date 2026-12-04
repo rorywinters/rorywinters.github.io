@@ -38,7 +38,7 @@ In Spell Book 1 the whole word faded up at once. Now you build a **glow line** f
 | Amber | Raises the load a little. Fine at the values given. |
 | Red | Use with caution. Big effect on speed or memory. |
 
-This lesson's amber settings: **Rendered** shading and **Bloom** (both from Spell Book 1). There are no red settings.
+This lesson's amber settings: **Rendered** ![Rendered icon](../../assets/blender5.3/icon-shading-rendered.png) shading and **Bloom** (both from Spell Book 1). There are no red settings.
 
 ### Where things are
 
@@ -47,7 +47,7 @@ This lesson's amber settings: **Rendered** shading and **Bloom** (both from Spel
 | **Shading** workspace tab | Tabs along the top of the window: Layout, Modeling, … **Shading** |
 | **Shader Editor** | Bottom half of the Shading workspace. Its **Add** menu is in its own header |
 | **Material Properties** ![Material Properties icon](../../assets/blender5.3/icon-tab-material.png) | Properties editor, the red checkered ball |
-| **Rendered** shading ![Rendered icon](../../assets/blender5.3/icon-shading-rendered.png) | Top-right of the 3D Viewport, the last of the four circles |
+| **Rendered** ![Rendered icon](../../assets/blender5.3/icon-shading-rendered.png) shading ![Rendered icon](../../assets/blender5.3/icon-shading-rendered.png) | Top-right of the 3D Viewport, the last of the four circles |
 | **Timeline** ![Play icon](../../assets/blender5.3/svg/icon-play.svg) | Layout workspace, bottom of the screen |
 | Everything else | Same places as in [Spell Book 1](../s23-spell-book-open-glow/) |
 
@@ -180,7 +180,7 @@ Why −0.1 and 1.1, not 0 and 1? The soft edge is 0.1 wide. Starting a little be
 ### 3B · Watch it
 
 1. Click the **Layout** tab to go back. Switch the viewport to **Rendered** ![Rendered icon](../../assets/blender5.3/icon-shading-rendered.png). Bloom is still on from Spell Book 1.
-2. Click **Play**. The cover opens, then a soft blue glow sweeps across **Ignis Lux** from left to right, lighting one letter after another.
+2. Click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg). The cover opens, then a soft blue glow sweeps across **Ignis Lux** from left to right, lighting one letter after another.
 
 - [ ] Two yellow diamonds for the Subtract value, at frames 40 and 100
 - [ ] On Play, the letters light up left to right, not all at once
@@ -207,7 +207,7 @@ Why −0.1 and 1.1, not 0 and 1? The soft edge is 0.1 wide. Starting a little be
 
 1. Go to frame `40`. Set **Power** to `0` W. Right-click **Power** → **Insert Keyframe**.
 2. Go to frame `100`. Set **Power** to `300` W and insert a keyframe again. The page turns blue.
-3. Click **Play**. As the words light up, blue light grows across the pages and the open cover.
+3. Click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg). As the words light up, blue light grows across the pages and the open cover.
 4. Choose **File → Save**.
 
 - [ ] The page and cover pick up blue light as the words appear

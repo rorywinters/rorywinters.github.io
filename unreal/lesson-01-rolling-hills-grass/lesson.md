@@ -14,7 +14,7 @@ You sculpt a landscape of rolling hills and cover it with 3D grass that appears 
 | Where things are in Unreal | Location on screen |
 | --- | --- |
 | **Selection Mode ▾** drop-down: **Selection** ![Selection icon: a grey box with a mouse pointer](../../assets/unreal/icon-selection-mode.png) and **Landscape** ![Landscape icon: two grey mountain peaks](../../assets/unreal/icon-landscape-mode.png) | Main toolbar, top left (it shows the name of the mode you are in) |
-| **Landscape** tool tabs (Manage, Sculpt) and brush settings | Left side panel, once Landscape mode is on |
+| **Landscape** ![Landscape icon: two grey mountain peaks](../../assets/unreal/icon-landscape-mode.png) tool tabs (Manage, Sculpt) and brush settings | Left side panel, once Landscape mode is on |
 | **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel | Right side of the window |
 | **Outliner** ![Outliner icon: three lines like a list](../../assets/unreal/icon-outliner-tab.png) | Top-right panel |
 | **Content Drawer** ![Content Drawer button: a folder with a magnifying glass and the words Content Drawer](../../assets/unreal/icon-content-drawer.png) | Bottom-left corner button |

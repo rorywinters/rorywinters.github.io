@@ -45,7 +45,7 @@ A maze game is built from **tiles**: small squares that repeat side by side with
 
 ### Where things are
 
-Same places as in [Piskel Lesson 3](../lesson-03-spinning-coin/): tools far left, **Frames** column and **Add new frame** left of the canvas, **Preview** top-right, **Resize**, **Settings**, **Save** and **Export** icons down the far right edge, yellow **mouse position** bottom-right. Row and column numbers **count from 0**, like the yellow counter.
+Same places as in [Piskel Lesson 3](../lesson-03-spinning-coin/): tools far left, **Frames** column and **Add new frame** left of the canvas, **Preview** top-right, **Resize** ![Resize icon](../../assets/piskel/icon-resize.png), **Settings** ![Settings icon: a gear](../../assets/piskel/icon-settings.png), **Save** ![Save icon: a floppy disk](../../assets/piskel/icon-save.png) and **Export** ![Export icon](../../assets/piskel/icon-export.png) icons down the far right edge, yellow **mouse position** bottom-right. Row and column numbers **count from 0**, like the yellow counter.
 
 ```brief
 Part 1 · Set up Piskel
@@ -75,7 +75,7 @@ Third tile | Add frame 3: Bucket #8A8A96 stone · Columns 3
 | Settings → Grid | Enable grid · thinnest · every pixel · Pink |
 
 1. Go to [piskelapp.com](https://www.piskelapp.com/) and click **Create Sprite**.
-2. **Resize** ![Resize icon](../../assets/piskel/icon-resize.png): **16** and **16**, click **Resize**, close the panel.
+2. **Resize** ![Resize icon](../../assets/piskel/icon-resize.png): **16** and **16**, click **Resize** ![Resize icon](../../assets/piskel/icon-resize.png), close the panel.
 3. **Settings** ![Settings icon: a gear](../../assets/piskel/icon-settings.png): **Misc** → third **Background** square; **Grid** → **Enable grid**, thinnest, every pixel, **Pink**. Close the panel.
 
 - [ ] A 16 × 16 canvas with pink grid lines on a plain grey background
@@ -85,10 +85,10 @@ Third tile | Add frame 3: Bucket #8A8A96 stone · Columns 3
 | Part of the tile | Swatch | Colour code | Quick notes |
 | --- | --- | --- | --- |
 | Bricks | 1 | **#B4583C** | **(fill)** Bucket, the whole empty canvas |
-| Mortar | 2 | **#E8D8B8** | **Stroke** + Shift: 4 full rows, then 8 short joints |
+| Mortar | 2 | **#E8D8B8** | **Stroke** ![Stroke tool icon](../../assets/piskel/icon-stroke.png) + Shift: 4 full rows, then 8 short joints |
 | Bush | 3 | **#3C9A3C** | **(fill)** Bucket, frame 2 |
-| Dark leaf | 4 | **#1F5A1F** | **Pen**, 16 pixels, frame 2 |
-| Light leaf | 5 | **#9CE068** | **Pen**, 8 pixels, frame 2 |
+| Dark leaf | 4 | **#1F5A1F** | **Pen** ![Pen tool icon: a pencil](../../assets/piskel/icon-pen.png), 16 pixels, frame 2 |
+| Light leaf | 5 | **#9CE068** | **Pen** ![Pen tool icon: a pencil](../../assets/piskel/icon-pen.png), 8 pixels, frame 2 |
 
 > **Optional palette:** make a **Tiles** palette with these 5 codes the way you did in [Piskel Lesson 0, 1C](../lesson-00-three-platforms/).
 
@@ -132,9 +132,9 @@ Third tile | Add frame 3: Bucket #8A8A96 stone · Columns 3
 Quick notes: every leaf is the same shape: dark at (x, y) and one down-right of it, light just right of the first dark pixel.
 
 1. Click **Add new frame**. A blank frame 2 appears.
-2. **Paint bucket**, **#3C9A3C**: click the canvas. It all turns green.
+2. **Paint bucket** ![Paint bucket icon](../../assets/piskel/icon-bucket.png), **#3C9A3C**: click the canvas. It all turns green.
 3. **Pen** ![Pen tool icon: a pencil](../../assets/piskel/icon-pen.png), **#1F5A1F**: click the 16 dark leaf pixels from the table.
-4. **Pen**, **#9CE068**: click the 8 light leaf pixels. Each leaf is a little dark slash with a light tip.
+4. **Pen** ![Pen tool icon: a pencil](../../assets/piskel/icon-pen.png), **#9CE068**: click the 8 light leaf pixels. Each leaf is a little dark slash with a light tip.
 
 - [ ] Frame 2 matches the bush picture
 - [ ] There are 8 leaves, each with 2 dark pixels and 1 light pixel
@@ -158,7 +158,7 @@ The rover is seen from above: two grey treads, a blue body, and a yellow headlig
 ### 5A · A new sprite
 
 1. Go to [piskelapp.com](https://www.piskelapp.com/) again (click the link) and click **Create Sprite**. If the browser asks **Leave site?**, click **Leave**: the tiles are saved.
-2. **Resize** to **16 × 16** and check the pink grid is on.
+2. **Resize** ![Resize icon](../../assets/piskel/icon-resize.png) to **16 × 16** and check the pink grid is on.
 
 ### 5B · Draw the rover
 
@@ -166,15 +166,15 @@ The rover is seen from above: two grey treads, a blue body, and a yellow headlig
 
 | Part of the rover | Swatch | Colour code | Quick notes |
 | --- | --- | --- | --- |
-| Outline | 1 | **#1E1E28** | **Pen**, copy the outline grid |
+| Outline | 1 | **#1E1E28** | **Pen** ![Pen tool icon: a pencil](../../assets/piskel/icon-pen.png), copy the outline grid |
 | Treads | 2 | **#6E6E82** | **(fill)** Bucket, top tread and bottom tread (2 clicks) |
 | Body | 3 | **#3C78D2** | **(fill)** Bucket, the middle |
-| Headlight | 4 | **#F0C828** | **Stroke** + Shift, col 11 rows 5–10 · col 12 rows 6–9 |
+| Headlight | 4 | **#F0C828** | **Stroke** ![Stroke tool icon](../../assets/piskel/icon-stroke.png) + Shift, col 11 rows 5–10 · col 12 rows 6–9 |
 
-1. **Pen**, **#1E1E28**: copy the outline. Two long thin boxes for the treads (rows 2–4 and rows 11–13) and the body between them, whose front bulges out to **column 13** on rows 6 to 9.
-2. **Paint bucket**, **#6E6E82**: click inside the top tread (row 3), then inside the bottom tread (row 12).
-3. **Paint bucket**, **#3C78D2**: click inside the body (for example **6, 7**). The whole middle turns blue, right up to the front.
-4. **Stroke tool** + Shift, **#F0C828**: draw **column 11** from row 5 to row 10, then **column 12** from row 6 to row 9. The front of the body turns yellow: the headlight.
+1. **Pen** ![Pen tool icon: a pencil](../../assets/piskel/icon-pen.png), **#1E1E28**: copy the outline. Two long thin boxes for the treads (rows 2–4 and rows 11–13) and the body between them, whose front bulges out to **column 13** on rows 6 to 9.
+2. **Paint bucket** ![Paint bucket icon](../../assets/piskel/icon-bucket.png), **#6E6E82**: click inside the top tread (row 3), then inside the bottom tread (row 12).
+3. **Paint bucket** ![Paint bucket icon](../../assets/piskel/icon-bucket.png), **#3C78D2**: click inside the body (for example **6, 7**). The whole middle turns blue, right up to the front.
+4. **Stroke tool** ![Stroke tool icon](../../assets/piskel/icon-stroke.png) + Shift, **#F0C828**: draw **column 11** from row 5 to row 10, then **column 12** from row 6 to row 9. The front of the body turns yellow: the headlight.
 
 @figure img/rover-grid.png Rover · 16 × 16 · counts from 0, like Piskel
 
@@ -185,8 +185,8 @@ The rover is seen from above: two grey treads, a blue body, and a yellow headlig
 
 ## Part 6 · Save and export the rover
 
-1. **Save**: Title **rover**, **Save as .piskel**.
-2. **Export** → **PNG**: **Columns 1**, **Rows 1**, **Download**. Rename it **rover.png** (16 × 16).
+1. **Save** ![Save icon: a floppy disk](../../assets/piskel/icon-save.png): Title **rover**, **Save as .piskel**.
+2. **Export** ![Export icon](../../assets/piskel/icon-export.png) → **PNG**: **Columns 1**, **Rows 1**, **Download**. Rename it **rover.png** (16 × 16).
 3. **Hand in:** upload **maze-tiles.piskel**, **maze-tiles.png**, **rover.piskel** and **rover.png** to [Google Classroom](https://classroom.google.com/) (classroom.google.com).
 4. **Next:** build the maze in [Construct 3 Lesson 14: A Maze Made of Tiles](../../construct3/tilemap-maze/) in [Construct 3](https://editor.construct.net/) (editor.construct.net).
 
@@ -199,7 +199,7 @@ The rover is seen from above: two grey treads, a blue body, and a yellow headlig
 
 Optional. A third tile: plain grey stone. Do it before Part 5, while the tiles are open (or redo Parts 1–4 later).
 
-1. After Part 3, click **Add new frame**. **Paint bucket**, **#8A8A96**: the whole frame turns grey. **Pen**, **#5A5A6E**: click (4, 5), (5, 6), (11, 10) and (12, 11) for two small cracks.
+1. After Part 3, click **Add new frame**. **Paint bucket** ![Paint bucket icon](../../assets/piskel/icon-bucket.png), **#8A8A96**: the whole frame turns grey. **Pen** ![Pen tool icon: a pencil](../../assets/piskel/icon-pen.png), **#5A5A6E**: click (4, 5), (5, 6), (11, 10) and (12, 11) for two small cracks.
 2. In Part 4, export with **Columns 3** instead (48 × 16). In Construct 3 it becomes tile 2.
 
 ## Troubleshooting

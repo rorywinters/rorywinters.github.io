@@ -119,7 +119,7 @@ Close Blender first if it is open.
 
 1. Double-click the **Blender 5.3** shortcut ![Blender 5.3 desktop shortcut](../../assets/blender5.3/icon-desktop-shortcut.png). On the splash screen, under **New File**, click **General**.
 2. Choose **Edit → Preferences** ![Preferences icon](../../assets/blender5.3/icon-preferences.png). The Preferences window opens.
-3. Click **System** in the list on the left. The system settings show on the right.
+3. Click **System** ![Windows System icon: a blue screen](../../assets/windows/icon-system.png) in the list on the left. The system settings show on the right.
 
 ### 2B · Pick OptiX
 

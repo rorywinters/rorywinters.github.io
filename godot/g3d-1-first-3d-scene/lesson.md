@@ -51,7 +51,7 @@ You build your first **3D** scene: a floor, a red box, a sun, a sky and a camera
 | **3D** main screen button | Top middle, beside 2D |
 | **Sun** and **globe** buttons, and the **⋮** menu beside them | 3D viewport toolbar, along the top of the viewport |
 | **Transform** tools: Move (W), Rotate (E), Scale (R) | 3D viewport toolbar, top-left |
-| **Scene**, **FileSystem**, **Inspector**, **Run Current Scene** (F6) | Same places as in the 2D lessons |
+| **Scene**, **FileSystem**, **Inspector**, **Run Current Scene** ![Run Current Scene button: a clapper board with a play triangle](../../assets/godot/icon-run-current-scene.png) (F6) | Same places as in the 2D lessons |
 
 ```brief
 Part 1 · New 3D scene
@@ -135,7 +135,7 @@ The viewport has a **preview** sun and sky, but they don't show up in the game. 
 
 1. Click **World**, add a child **Camera3D**, and type the Position and Rotation from the table. A purple camera shape points at the box.
 2. Tick **Preview** at the top-left of the viewport (it appears when the camera is selected) to look through the camera. Untick it again.
-3. Choose **Scene → Save Scene** (Shortcut: Ctrl+S), then click **Run Current Scene** (▶ with a clapper board, top-right; Shortcut: F6). A game window shows the red box on the floor, lit by the sun, with a sky behind.
+3. Choose **Scene → Save Scene** (Shortcut: Ctrl+S), then click **Run Current Scene** ![Run Current Scene button: a clapper board with a play triangle](../../assets/godot/icon-run-current-scene.png) (▶ with a clapper board, top-right; Shortcut: F6). A game window shows the red box on the floor, lit by the sun, with a sky behind.
 
 - [ ] On F6, the game shows a lit red box on a floor with a sky
 

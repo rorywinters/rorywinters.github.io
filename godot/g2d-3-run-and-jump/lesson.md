@@ -70,7 +70,7 @@ Ledge | Copy the Floor · 300 × 40 at 300 · 420 | JUMP_VELOCITY −600
 @figure ../../assets/godot/menu-scene-save.png The Scene menu: New Scene is at the top, Save Scene further down.
 
 1. Open **MyFirst2D**. Choose **Scene → New Scene** (Shortcut: Ctrl+N). A new empty tab opens.
-2. In the **Scene** dock, click **2D Scene**. Rename **Node2D** to `Level`.
+2. In the **Scene** dock, click **2D Scene** ![2D Scene button: a blue circle and the words 2D Scene](../../assets/godot/icon-root-2d-scene.png). Rename **Node2D** to `Level`.
 3. Choose **Scene → Save Scene** (Shortcut: Ctrl+S) and save it as `level.tscn`.
 
 - [ ] A **level.tscn** tab is open with **Level** as the root
@@ -110,7 +110,7 @@ Ledge | Copy the Floor · 300 × 40 at 300 · 420 | JUMP_VELOCITY −600
 | **CollisionShape2D** (under Player) | Shape | New **RectangleShape2D**, Size `128` × `128` |
 
 1. Click **Level** and add a child **CharacterBody2D**. Rename it `Player` and set its **Position** to `576`, `300`.
-2. With **Player** selected, add a child **Sprite2D** and drag **icon.svg** onto its **Texture**.
+2. With **Player** selected, add a child **Sprite2D** and drag **icon.svg** ![icon.svg in the FileSystem dock, under res://](../../assets/godot/icon-file-icon-svg.png) onto its **Texture**.
 3. Select **Player** again and add a child **CollisionShape2D** with a **New RectangleShape2D**, **Size** `128` × `128`. The blue box fits around the logo.
 
 > **Pick the right one:** **CharacterBody2D**, not **RigidBody2D** (pushed around by physics, not by your keys) or **CharacterBody3D**.

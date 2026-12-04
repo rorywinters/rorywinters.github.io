@@ -69,7 +69,7 @@ The flag is a flat rectangle with enough faces for the cloth to ripple.
 
 Other fields stay at their defaults.
 
-1. Start a new **General** file. Click the default cube and choose **Object → Delete**. (Shortcut: X)
+1. Start a new **General** file. Click the default cube and choose **Object → Delete** ![Delete icon](../../assets/blender5.3/icon-delete-x.png). (Shortcut: X)
 2. Choose **Add → Mesh → Plane**. (Shortcut: Shift+A)
 3. Choose **View → Sidebar** and click the **Item** tab. (Shortcut: N)
 4. Under **Scale**, type **2** in the **X** box and press **Enter**. The plane becomes a 2:1 rectangle, the shape of the Canadian flag. Scaling along X keeps the flag wide and the texture right-side up later. (Shortcut: S, X, 2, Enter)
@@ -83,7 +83,7 @@ Other fields stay at their defaults.
 
 More cuts give finer ripples but a slower simulation.
 
-1. Choose **Edit Mode** and **Select → All**. (Shortcut: Tab, A)
+1. Choose **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg) and **Select → All**. (Shortcut: Tab, A)
 2. Choose **Edge → Subdivide**. In the **Subdivide** panel in the bottom-left corner, set **Number of Cuts** to **40**. The plane fills with a fine grid.
 
 **Alternative:** choose **Add → Mesh → Grid** instead of a plane, and set **X Subdivisions** to **80** and **Y Subdivisions** to **40** in the bottom-left panel (both amber). A grid keeps the faces square. Both methods keep the UV map filling the whole image, which matters in Part 5.
@@ -94,7 +94,7 @@ More cuts give finer ripples but a slower simulation.
 
 A real flag clips to the rope at its top and bottom corners. A vertex group tells Blender which vertices stay fixed.
 
-1. Stay in **Edit Mode** and click **Vertex Select** in the header. (Shortcut: 1)
+1. Stay in **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg) and click **Vertex Select** in the header. (Shortcut: 1)
 2. Choose **View → Viewpoint → Top**, then **Select → None**. (Shortcut: Numpad 7, then Alt+A)
 3. Click the **top-left corner** vertex, then **Shift**-click the two vertices just below it.
 4. **Shift**-click the **bottom-left corner** vertex and the two just above it.
@@ -120,7 +120,7 @@ The flag must be upright so it hangs instead of falling flat like a hammock.
 | --- | --- | --- |
 | **Rotation** | X | 90° |
 
-1. Return to **Object Mode**. (Shortcut: Tab)
+1. Return to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg). (Shortcut: Tab)
 2. In the N panel, **Item** tab, type **90** in **Rotation X** and press **Enter**. (Shortcut: R, X, 90, Enter)
 3. Choose **View → Viewpoint → Front** and check the flag is wide and upright. (Shortcut: Numpad 1)
 
@@ -132,7 +132,7 @@ The flag must be upright so it hangs instead of falling flat like a hammock.
 
 1. Open **Physics Properties** (blue circle with an orbit) and click **Cloth**.
 2. Open **Shape** and set **Pin Group** to **Pin**.
-3. Go to frame **1** and click **Play**. (Shortcut: Space)
+3. Go to frame **1** and click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg). (Shortcut: Space)
 
 With no wind, the flag hangs straight down from its two left corners. Click **Pause**, then return to frame 1.
 
@@ -168,7 +168,7 @@ A Wind force field pushes the cloth along the direction of its yellow arrow.
 
 1. With the wind selected, set **Strength** and **Noise Amount** in **Physics Properties**.
 2. Click the flag and set its three **Cloth** values. A light flag lifts with a gentle wind; a heavy flag needs so much wind that it looks stiff.
-3. Go to frame **1** and click **Play**.
+3. Go to frame **1** and click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg).
 
 The flag streams out to the side and ripples. If it blows back toward the pole, set the wind's **Rotation Y** to **−90**. If it barely moves, raise the strength a little; if it whips wildly, lower it. Change one setting at a time, return to frame 1, and play again to compare.
 
@@ -227,7 +227,7 @@ Other fields stay at their defaults. Modifier stack order, top to bottom: **Clot
 3. Choose **Add Modifier → Generate → Solidify** and set **Thickness** to **0.01 m**. Hide it in the viewport with its monitor icon while you adjust the motion.
 4. Check the order. From top to bottom the stack must read **Cloth**, **Subdivision Surface**, **Solidify**. Never click **Apply** on any of them.
 5. On the flag's **Principled BSDF**, set **Roughness** to **0.8**. Open **Sheen** and set **Weight** to **0.3**. The flag looks like fabric instead of plastic.
-6. **Flagpole:** choose **Add → Mesh → Cylinder**. Scale it thin and tall and place it just left of the pinned corners. Give it a grey material with **Metallic** about **0.8**.
+6. **Flagpole:** choose **Add → Mesh → Cylinder** ![Cylinder icon](../../assets/blender5.3/svg/icon-mesh-cylinder.svg). Scale it thin and tall and place it just left of the pinned corners. Give it a grey material with **Metallic** about **0.8**.
 7. **Rope (optional):** a thin cylinder beside the pole, lined up with the two flag corners. It is decoration only, not part of the simulation.
 
 - [ ] The flag looks smooth and soft, with a grey pole beside it
@@ -247,9 +247,9 @@ The Remembrance Day image goes on a large plane behind the flag, using an Emissi
 |  | Scale X | 1.78 |
 | **Backdrop → Object Properties → Visibility** | Shadow | unticked |
 
-1. Open **Output Properties** (printer icon) and set the resolution. This matches the backdrop's 16:9 shape.
+1. Open **Output Properties** ![Output Properties icon: a printer](../../assets/blender/icon-output-properties.png) (printer icon) and set the resolution. This matches the backdrop's 16:9 shape.
 2. Choose **Add → Mesh → Plane**. In the N panel, set **Rotation X** to **90°** to stand it up, and **Scale X** to **1.78** to make it 16:9.
-3. Choose **View → Cameras → Active Camera**. Move the plane behind the flag and scale it up until it fills the camera frame. (Shortcut: Numpad 0)
+3. Choose **View → Cameras → Active Camera** ![Camera view button: a small movie camera](../../assets/blender5.3/icon-nav-camera-view.png). Move the plane behind the flag and scale it up until it fills the camera frame. (Shortcut: Numpad 0)
 4. With the **backdrop plane** selected, go to the **Shading** tab and click **New**.
 5. Drag `remembrance_background.png` into the node editor.
 6. Delete this material's **Principled BSDF** (only on the backdrop, never the flag). Choose **Add → Shader → Emission**.

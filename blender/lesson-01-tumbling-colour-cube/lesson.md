@@ -84,7 +84,7 @@ B · Three materials | Edit Mode · Face Select · X-ray | Assign pairs of oppos
 | **Output → Format** | Frame Rate | 24 fps |
 
 1. Type **1** and **120** in the Timeline's **Start** and **End**.
-2. In **Output Properties** (printer icon), check **Frame Rate** is **24 fps**.
+2. In **Output Properties** ![Output Properties icon: a printer](../../assets/blender/icon-output-properties.png) (printer icon), check **Frame Rate** is **24 fps**.
 
 - [ ] The camera reads Location 0, −14, 0 and Rotation 90, 0, 0
 - [ ] The cube reads 0, 0, 0 / 0, 0, 0 / 1, 1, 1
@@ -101,7 +101,7 @@ B · Three materials | Edit Mode · Face Select · X-ray | Assign pairs of oppos
 2. Type **−3** in **Location X**, then right-click a Location field and choose **Insert Keyframes**. The fields turn yellow and a diamond appears in the Timeline. (Shortcut: I, mouse over the fields)
 3. Type **120** in the current-frame box at the right of the Timeline.
 4. Type **3** in **Location X**. The field turns orange. Right-click and **Insert Keyframes** again.
-5. Click **Play** in the Timeline. The cube slides left to right. (Shortcut: Spacebar)
+5. Click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg) in the Timeline. The cube slides left to right. (Shortcut: Spacebar)
 
 > **Pick the right one:** if an "Insert Keyframes" menu with All Channels and Only Selected Channels pops up, your mouse was over the Timeline. Press Esc, move onto the fields, and try again.
 
@@ -127,7 +127,7 @@ Three Rotation keyframes make the cube tumble on X, Y and Z at different speeds,
 1. Go to frame **1**. Check Rotation is 0, 0, 0, then right-click a Rotation field and **Insert Keyframes**.
 2. Go to frame **60**. Type the frame 60 values, then **Insert Keyframes**.
 3. Go to frame **120**. Type the frame 120 values, then **Insert Keyframes**.
-4. Click **Play**. The cube tumbles as it slides across.
+4. Click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg). The cube tumbles as it slides across.
 
 The end values are whole turns (360° and 720°), so the cube finishes facing the way it started.
 
@@ -147,7 +147,7 @@ The end values are whole turns (360° and 720°), so the cube finishes facing th
 1. Go to frame **1**, check Scale is 1, 1, 1, and **Insert Keyframes** on Scale.
 2. Go to frame **60**. Click in Scale X, drag down over Y and Z, type **1.5**, press **Enter**, and **Insert Keyframes**.
 3. Go to frame **120**, set Scale back to **1**, and **Insert Keyframes**.
-4. Click **Play**. The cube moves, tumbles, grows and shrinks.
+4. Click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg). The cube moves, tumbles, grows and shrinks.
 
 **Extension: constant speed.** Hover over the Timeline, choose **Select → All** (Shortcut: A), then **Key → Interpolation Mode → Linear** (Shortcut: T). The cube now moves at a steady speed instead of easing in and out.
 
@@ -178,7 +178,7 @@ An area light with a **Track To** constraint stays pointed at the cube as it mov
 
 1. With the area light selected, open **Object Constraint Properties** (the icon just below the blue spanner).
 2. Click **Add Object Constraint → Track To** and set **Target** to **Cube**. A dashed line now joins the light to the cube.
-3. Click **Play**. The light turns to follow the cube. (Shortcut for steps 1–2: click the light, Shift+click the cube, Ctrl+T → Track To Constraint)
+3. Click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg). The light turns to follow the cube. (Shortcut for steps 1–2: click the light, Shift+click the cube, Ctrl+T → Track To Constraint)
 
 ### 5C · Adjust the lighting
 
@@ -191,9 +191,9 @@ An area light with a **Track To** constraint stays pointed at the cube as it mov
 
 ## Part 6 · Check the shot through the camera
 
-1. Choose **View → Cameras → Active Camera**. (Shortcut: Numpad 0)
-2. Click the **Rendered** shading button (top right of the viewport). (Shortcut: Z → Rendered)
-3. Click **Play** and watch all 120 frames, especially frames 1 and 120 (the edges) and around frame 60 (largest).
+1. Choose **View → Cameras → Active Camera** ![Camera view button: a small movie camera](../../assets/blender5.3/icon-nav-camera-view.png). (Shortcut: Numpad 0)
+2. Click the **Rendered** ![Rendered icon](../../assets/blender5.3/icon-shading-rendered.png) shading button (top right of the viewport). (Shortcut: Z → Rendered)
+3. Click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg) and watch all 120 frames, especially frames 1 and 120 (the edges) and around frame 60 (largest).
 4. If the cube touches the edge, select the **Camera** and make **Location Y** more negative, such as −16. Don't change the cube's values to fix framing.
 
 - [ ] The cube stays inside the camera frame for all 120 frames
@@ -250,18 +250,18 @@ Do this after your movement works and is rendered. Colours don't change any keyf
 
 ### B1 · Make three materials
 
-1. Select the Cube and open **Material Properties** (red sphere icon). If it has no material, click **New**.
+1. Select the Cube and open **Material Properties** ![Material Properties icon](../../assets/blender5.3/icon-tab-material.png) (red sphere icon). If it has no material, click **New**.
 2. Click **+** beside the material list to add a slot, then **New** to fill it. Repeat until there are three materials.
 3. Click each material and change its **Base Color** so all three differ. Double-click a name to rename it, for example "Red".
 
 ### B2 · Assign each colour to a pair of faces
 
-1. Choose **Edit Mode** from the mode menu at the top left. (Shortcut: Tab)
+1. Choose **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg) from the mode menu at the top left. (Shortcut: Tab)
 2. Click the **Face select** button in the header. (Shortcut: 3 on the top row)
 3. Click the **Toggle X-Ray** button at the top right so you can click faces on the back. (Shortcut: Alt+Z)
 4. Click the **left** face, then Shift+click the **right** face. In the material list click the second colour, then **Assign**.
 5. Click the **top** face, Shift+click the **bottom** face, click the third colour, then **Assign**.
-6. Turn X-Ray off and go back to **Object Mode**. Switch to **Material Preview** shading to see the colours.
+6. Turn X-Ray off and go back to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg). Switch to **Material Preview** shading to see the colours.
 
 Every face starts with the first material, so the front and back already have Colour 1.
 

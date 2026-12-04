@@ -40,7 +40,7 @@ You make a chess knight. Its base is round, so you **revolve** it like the pawn 
 | Amber | Changes the shape. Fine at the values given. |
 | Red | Use with caution. A wrong value makes the feature fail. |
 
-The head's extrude **Distance** in 3A and 3C is amber: too much and the head hangs off the base. The **Fillet** radius in 4A is amber too: too big and Fusion can't make it. Nothing in this lesson is red.
+The head's extrude **Distance** in 3A and 3C is amber: too much and the head hangs off the base. The **Fillet** ![Fillet icon: a blue curved corner](../../assets/fusion/icon-fillet.png) radius in 4A is amber too: too big and Fusion can't make it. Nothing in this lesson is red.
 
 ### Where things are
 
@@ -211,7 +211,7 @@ Orbit ![Orbit icon: a curved arrow around a blue dot](../../assets/fusion/icon-o
 | Distance (amber) | 4 mm (the head is now 8 mm thick) |
 | Direction, Operation | Symmetric, Join (as before) |
 
-1. On the **Timeline** (bottom of the screen), right-click the **Extrude** icon (the last one) and choose **Edit Feature**. The **Edit Feature** box opens on the right.
+1. On the **Timeline** (bottom of the screen), right-click the **Extrude** ![Extrude icon: a blue box with an arrow pointing up](../../assets/fusion/icon-extrude.png) icon (the last one) and choose **Edit Feature**. The **Edit Feature** box opens on the right.
 2. Click any head pieces that aren't blue so every part of the head is picked. Leave the two small corners from 3B unpicked. If you click one by mistake, click it again.
 3. Change **Distance** to **4**. The head is thicker now, but nothing hangs off the edge of the base. Click **OK**.
 
@@ -233,11 +233,11 @@ Orbit ![Orbit icon: a curved arrow around a blue dot](../../assets/fusion/icon-o
 | Edges | The long curved edges along the back of the neck (3 in the video), one side at a time |
 | Radius (amber) | 2 mm (3 mm fails in the video) |
 
-1. Open **MODIFY ▾** and choose **Fillet** ![Fillet icon: a blue curved corner](../../assets/fusion/icon-fillet.png). The **Fillet** box opens on the right.
+1. Open **MODIFY ▾** and choose **Fillet** ![Fillet icon: a blue curved corner](../../assets/fusion/icon-fillet.png). The **Fillet** ![Fillet icon: a blue curved corner](../../assets/fusion/icon-fillet.png) box opens on the right.
 2. Click the curved edges along the back of the head on the side facing you. Each one turns blue.
 3. Type **3** in the radius box. If Fusion shows an error or the preview disappears, it can't fit a fillet that big: type **2** instead. The edges round off.
 4. Click the **+** in the Fillet box to start a second set, orbit ![Orbit icon: a curved arrow around a blue dot](../../assets/fusion/icon-orbit.png) to the other side, click the same edges there and type **2**. Click **OK**. Both sides of the neck are rounded.
-5. Click **Save** ![Save icon: a grey floppy disk](../../assets/fusion/icon-save.png) (top-left bar). Name it **knight yourname** and click **Save**. The tab name changes.
+5. Click **Save** ![Save icon: a grey floppy disk](../../assets/fusion/icon-save.png) (top-left bar). Name it **knight yourname** and click **Save** ![Save icon: a grey floppy disk](../../assets/fusion/icon-save.png). The tab name changes.
 
 **Quick notes:** Fillets on SVG shapes sometimes work and sometimes don't. If one won't work at 2 mm, try a smaller value or leave that edge square: it is only for looks.
 

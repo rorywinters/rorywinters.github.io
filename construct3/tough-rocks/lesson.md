@@ -104,7 +104,7 @@ The **Laser On collision with Rock** event breaks the rock straight away. Now it
 2. Click each of these actions and press **Delete**: Spawn Sparks, Spawn PlusText, PlusText Set angle of motion, Rock Destroy, Add 1 to Score, ScoreText Set text. Only **Laser → Destroy** is left. (You make them again in Part 4.)
 3. **Add action** → **Rock** → **Subtract from** (in the **Instance variables** group) → Instance variable **Health**, Value **1** → **Done**.
 4. **Add action** → **Rock** → **Flash** → On time **0.05**, Off time **0.05**, Duration **0.3** → **Done**.
-5. **Preview**. Shoot a rock: it blinks but keeps falling. Rocks no longer break; Part 4 fixes that.
+5. **Preview** ![Preview button](../../assets/construct3/icon-preview.png). Shoot a rock: it blinks but keeps falling. Rocks no longer break; Part 4 fixes that.
 
 > **What changed:** **Rock** here means only the rock this laser hit: the collision **picked** it. The other rocks on screen keep their own Health.
 
@@ -126,7 +126,7 @@ Quick notes: the same six actions you just deleted, now in an event that only pi
 
 1. **Add event** → **Rock** → **Compare instance variable** → Instance variable **Health**, Comparison **≤**, Value **0** → **Done**. The event reads **Rock Health ≤ 0**.
 2. Add the six actions from the table, in order, as in [Lesson 19, Part 4](../explosions/#part4) and [Lesson 18, step 4B](../falling-rocks/#part4).
-3. **Preview**. Each rock takes three hits: blink, blink, then it bursts into sparks with a +1. Two rocks on screen keep separate counts.
+3. **Preview** ![Preview button](../../assets/construct3/icon-preview.png). Each rock takes three hits: blink, blink, then it bursts into sparks with a +1. Two rocks on screen keep separate counts.
 
 - [ ] **Rock Health ≤ 0** has the 6 actions
 - [ ] In Preview each rock breaks on its third hit
@@ -161,7 +161,7 @@ Quick notes: the same six actions you just deleted, now in an event that only pi
 | | System → Restart layout |
 
 1. **Add event** → **System** → **Compare variable** → **Lives**, **≤**, **0**. Add the three actions, as in [Lesson 7, Part 5](../three-lives/#part5).
-2. **Preview**. Let three rocks hit the ship. Each crash bursts and takes a life; the third restarts with **Score: 0** and **Lives: 3**.
+2. **Preview** ![Preview button](../../assets/construct3/icon-preview.png). Let three rocks hit the ship. Each crash bursts and takes a life; the third restarts with **Score: 0** and **Lives: 3**.
 
 - [ ] **Lives: 3** shows at the top-right in white
 - [ ] A crash takes one life, removes that rock and bursts sparks

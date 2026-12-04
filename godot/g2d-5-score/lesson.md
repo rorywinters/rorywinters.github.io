@@ -46,7 +46,7 @@ This lesson has no amber or red settings.
 | Thing | Where on the screen |
 | --- | --- |
 | **Theme Overrides** (in the Inspector, for a Label) | Near the bottom of the Inspector. Click it to open it. |
-| **Scene**, **Inspector**, **Attach Script**, **Run Current Scene** (F6) | Same places as in [Lesson 4](../g2d-4-coins/) |
+| **Scene**, **Inspector**, **Attach Script**, **Run Current Scene** ![Run Current Scene button: a clapper board with a play triangle](../../assets/godot/icon-run-current-scene.png) (F6) | Same places as in [Lesson 4](../g2d-4-coins/) |
 
 ```brief
 Part 1 · The score label
@@ -119,7 +119,7 @@ func _on_body_entered(body: Node2D) -> void:
 ```
 
 2. Save. Because all three coins are copies of coin.tscn, they all get the new line.
-3. Click the **level.tscn** tab and click **Run Current Scene** (▶ with a clapper board, top-right; Shortcut: F6). Collect the coins. The label counts **Coins: 1**, **Coins: 2**, then says **You win!**
+3. Click the **level.tscn** tab and click **Run Current Scene** ![Run Current Scene button: a clapper board with a play triangle](../../assets/godot/icon-run-current-scene.png) (▶ with a clapper board, top-right; Shortcut: F6). Collect the coins. The label counts **Coins: 1**, **Coins: 2**, then says **You win!**
 
 - [ ] The counter goes up by 1 for each coin
 - [ ] After the third coin, the label says **You win!**

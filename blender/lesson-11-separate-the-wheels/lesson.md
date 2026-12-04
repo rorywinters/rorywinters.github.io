@@ -37,11 +37,11 @@ Skip this part if you already have wheels that share one origin, such as on your
 | --- | --- |
 | Move X | 3 m |
 
-1. Start a new **General** file. Click the cube and choose **Object → Delete**. (Shortcut: X)
-2. Choose **Add → Mesh → Cylinder** and type the values in the operator panel. A wheel stands on its edge.
-3. Choose **Edit Mode** and **Select → All**. (Shortcut: Tab, A)
+1. Start a new **General** file. Click the cube and choose **Object → Delete** ![Delete icon](../../assets/blender5.3/icon-delete-x.png). (Shortcut: X)
+2. Choose **Add → Mesh → Cylinder** ![Cylinder icon](../../assets/blender5.3/svg/icon-mesh-cylinder.svg) and type the values in the operator panel. A wheel stands on its edge.
+3. Choose **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg) and **Select → All**. (Shortcut: Tab, A)
 4. Choose **Mesh → Duplicate**, press **X**, type **3** and press **Enter**. A second wheel appears beside the first. (Shortcut: Shift+D, X, 3, Enter)
-5. Return to **Object Mode** and click either wheel. Both wheels highlight, and there is only **one** orange origin dot, on the first wheel.
+5. Return to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) and click either wheel. Both wheels highlight, and there is only **one** orange origin dot, on the first wheel.
 
 - [ ] Two wheels side by side, highlighting together, with one origin dot
 
@@ -49,11 +49,11 @@ Skip this part if you already have wheels that share one origin, such as on your
 
 ### 2A · Split by loose parts
 
-1. With the wheels selected, choose **Edit Mode**. (Shortcut: Tab)
+1. With the wheels selected, choose **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg). (Shortcut: Tab)
 2. Choose **Mesh → Separate → By Loose Parts**. (Shortcut: P → By Loose Parts)
-3. Return to **Object Mode**. (Shortcut: Tab)
+3. Return to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg). (Shortcut: Tab)
 
-In the **Outliner** there are now two objects, for example **Cylinder** and **Cylinder.001**. Click one wheel: only that wheel highlights.
+In the **Outliner** there are now two objects, for example **Cylinder** ![Cylinder icon](../../assets/blender5.3/svg/icon-mesh-cylinder.svg) and **Cylinder.001**. Click one wheel: only that wheel highlights.
 
 ### 2B · Give each wheel its own origin
 
@@ -71,11 +71,11 @@ The second wheel gets its own orange dot in its centre. Each wheel now rotates a
 
 Use this method when you only want to pull out one part, such as one wheel from a robot body.
 
-1. Select the object and choose **Edit Mode**. (Shortcut: Tab)
+1. Select the object and choose **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg). (Shortcut: Tab)
 2. Choose **Select → None**. (Shortcut: Alt+A)
 3. Hover over one wheel and choose **Select → Select Linked → Linked**, or just press **L** over it. The whole wheel turns orange, and nothing else. (Shortcut: L)
 4. Choose **Mesh → Separate → Selection**. (Shortcut: P → Selection)
-5. Return to **Object Mode**, select the new wheel, and choose **Object → Set Origin → Origin to Geometry**.
+5. Return to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg), select the new wheel, and choose **Object → Set Origin → Origin to Geometry**.
 
 That wheel is now its own object with its own origin dot. The rest stays as it was.
 

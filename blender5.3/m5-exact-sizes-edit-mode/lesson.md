@@ -61,7 +61,7 @@ Full lesson | Exact Sizes in Edit Mode and Snapping to Origins
 
 ## Part 2 · The new way
 
-1. **File → New → General**, click the cube, **Edit Mode**, then click only the top face (face select).
+1. **File → New → General**, click the cube, **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg), then click only the top face (face select).
 2. In the Sidebar **Item** tab, type `0.5` in **Dimensions X** and **Y**. The top shrinks to exactly 0.5 m, making a pyramid-like block.
 
 - [ ] The cube's top face is exactly 0.5 m wide
@@ -75,4 +75,4 @@ Optional. Do the full lesson: [Exact Sizes in Edit Mode and Snapping to Origins]
 | Problem | Fix |
 | --- | --- |
 | The new option isn't there | Check **Blender menu → Splash Screen** (the Blender logo at the far left of the top bar) says 5.3. |
-| Something else changed | Choose **Edit → Undo** and try the step again. |
+| Something else changed | Choose **Edit → Undo** ![Undo icon: a curved arrow pointing back](../../assets/blender5.3/svg/icon-edit-undo.svg) and try the step again. |

@@ -12,7 +12,7 @@ Variables forget everything when the game closes. **Local Storage** saves a valu
 ### About this lesson
 
 - **Learning objective:** We are learning to save a value so a game remembers it after it's closed.
-- **Prior knowledge:** [Construct 3 Lesson 12: Sound Effects](../sound-effects/) (your platformer with sound). From [Lesson 10](../title-game-over/): the Title layout, **Title sheet** and **On start of layout**.
+- **Prior knowledge:** [Construct 3 Lesson 12: Sound Effects](../sound-effects/) (your platformer with sound). From [Lesson 10](../title-game-over/): the Title layout, **Title sheet** and **On start of layout** ![Trigger: green arrow](../../assets/construct3/icon-trigger.png).
 - **File you need:** your sound platformer from Lesson 12.
 - **Time:** about one class period.
 
@@ -102,10 +102,10 @@ Local Storage doesn't answer straight away, so this is done in two steps: **ask*
 
 | Title sheet | Condition | Action |
 | --- | --- | --- |
-| New | System → **On start of layout** | LocalStorage → **Get item** → Key `"best"` |
+| New | System → **On start of layout** ![Trigger: green arrow](../../assets/construct3/icon-trigger.png) | LocalStorage → **Get item** → Key `"best"` |
 
 1. Double-click **Title sheet** under **Event sheets** in the Project Bar.
-2. **Add event** → **System** → **On start of layout**.
+2. **Add event** → **System** → **On start of layout** ![Trigger: green arrow](../../assets/construct3/icon-trigger.png).
 3. **Add action** → **LocalStorage** → **Get item**. In **Key**, type `"best"` (with the quotes). Click **Done**.
 
 - [ ] Title sheet has **On start of layout → LocalStorage Get item "best"**
@@ -138,7 +138,7 @@ When the title opens after a game, **Score** still holds that game's coins (it's
 
 ### 4C · Test it
 
-1. Click the **Title** tab and **Preview**. The title shows **Best: 0** (nothing saved yet, so 4B saved 0).
+1. Click the **Title** tab and **Preview** ![Preview button](../../assets/construct3/icon-preview.png). The title shows **Best: 0** (nothing saved yet, so 4B saved 0).
 2. Click Play, collect 3 coins, then lose all your lives and tap the button on GAME OVER. The title shows **Best: 3**.
 3. Play again and collect only 1 coin before losing. Back on the title it still shows **Best: 3**, because 3 is bigger than 1.
 4. **Close the preview tab**, then Preview again from the Title tab. It still shows **Best: 3**. The browser remembered it.

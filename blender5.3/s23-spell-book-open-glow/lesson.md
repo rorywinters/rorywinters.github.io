@@ -39,7 +39,7 @@ You build a closed spell book from three flat boxes, animate the cover swinging 
 | Amber | Raises the load a little. Fine at the values given. |
 | Red | Use with caution. Big effect on speed or memory. |
 
-This lesson's amber settings: **Rendered** shading and **Bloom**. There are no red settings.
+This lesson's amber settings: **Rendered** ![Rendered icon](../../assets/blender5.3/icon-shading-rendered.png) shading and **Bloom**. There are no red settings.
 
 ### Where things are
 
@@ -89,11 +89,11 @@ The book lies flat with its spine along the left edge, at X = 0. Each piece keep
 |  | Z | `0.1` m |
 
 1. Choose **File → New → General**. Click the cube.
-2. In the **Mode** menu ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg), choose **Edit Mode**. (Shortcut: Tab) The cube's points show.
+2. In the **Mode** menu ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg), choose **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg). (Shortcut: Tab) The cube's points show.
 3. Choose **Select → All**. (Shortcut: A) The whole cube turns orange.
 4. Choose **View → Sidebar** and click the **Item** tab ![Sidebar Item tab](../../assets/blender5.3/icon-sidebar-item-tab-flat.png). Type the **Dimensions** from the table. The cube flattens into a thin board.
 5. Type **Median X** `1.5` and **Median Z** `0.05`. The board slides right and sits on the floor, but the orange origin dot stays where it was, on the board's left edge.
-6. In the **Mode** menu ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg), choose **Object Mode**.
+6. In the **Mode** menu ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg), choose **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg).
 7. In the Outliner (top-right), double-click **Cube** and type `BackCover`.
 
 > **Pick the right one:** In Edit Mode, the Item tab shows **Median** (the middle of what you selected), not **Location**. Moving the Median moves the shape but leaves the origin behind. That's what you want here.
@@ -114,8 +114,8 @@ The book lies flat with its spine along the left edge, at X = 0. Each piece keep
 |  | Z | `0.4` m |
 
 1. Choose **Add → Mesh → Cube** ![Cube icon](../../assets/blender5.3/svg/icon-mesh-cube.svg). A new cube appears at the origin, half sunk into the back cover.
-2. Choose **Edit Mode**, then **Select → All**, and type the values from the table. A thick block of pages sits on the back cover, a little smaller so the cover sticks out around it.
-3. Choose **Object Mode** and rename it `Pages`.
+2. Choose **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg), then **Select → All**, and type the values from the table. A thick block of pages sits on the back cover, a little smaller so the cover sticks out around it.
+3. Choose **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) and rename it `Pages`.
 
 - [ ] A thick block of pages sits on top of the back cover
 - [ ] The cover sticks out a little on three sides
@@ -135,9 +135,9 @@ The book lies flat with its spine along the left edge, at X = 0. Each piece keep
 |  | Y | `4` m |
 |  | Z | `0.1` m |
 
-1. Choose **Add → Mesh → Cube**. In **Object Mode**, type **Location Z** `0.55`. The cube and its origin rise to the top of the pages.
-2. Choose **Edit Mode**, then **Select → All**. Type the **Dimensions** from the second table, then **Median X** `1.5`. Leave Median Y and Z as they are. The cover slides right and lies on the pages.
-3. Choose **Object Mode** and rename it `Cover`.
+1. Choose **Add → Mesh → Cube** ![Cube icon](../../assets/blender5.3/svg/icon-mesh-cube.svg). In **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg), type **Location Z** `0.55`. The cube and its origin rise to the top of the pages.
+2. Choose **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg), then **Select → All**. Type the **Dimensions** from the second table, then **Median X** `1.5`. Leave Median Y and Z as they are. The cover slides right and lies on the pages.
+3. Choose **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) and rename it `Cover`.
 4. Look at the cover's orange dot. It sits on the top-left edge, right on the spine. This is the hinge.
 
 - [ ] The book looks closed: a cover on top, pages, and a back cover
@@ -203,9 +203,9 @@ Why −190 and not 180? At −180 the cover would lie flat in mid-air at the hei
 
 1. Go to frame `40`, so the book is open.
 2. Choose **Add → Text** ![Text icon](../../assets/blender5.3/icon-add-text.png). The word **Text** appears lying flat at the origin, partly hidden under the book.
-3. Choose **Edit Mode**. A cursor line appears at the end of the word.
+3. Choose **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg). A cursor line appears at the end of the word.
 4. Press **Backspace** four times to delete **Text**, then type `Ignis Lux` (Latin for "fire light"). The new words appear as you type.
-5. Choose **Object Mode** and rename it `Spell`.
+5. Choose **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) and rename it `Spell`.
 
 ### 3B · Put it on the page
 
@@ -241,9 +241,9 @@ Why −190 and not 180? At −180 the cover would lie flat in mid-air at the hei
 
 ### 4C · See the glow
 
-1. Click the **Rendered** shading button ![Rendered icon](../../assets/blender5.3/icon-shading-rendered.png) (the last circle). The words are bright, but with sharp edges.
+1. Click the **Rendered** ![Rendered icon](../../assets/blender5.3/icon-shading-rendered.png) shading button ![Rendered icon](../../assets/blender5.3/icon-shading-rendered.png) (the last circle). The words are bright, but with sharp edges.
 2. Open the **Compositor** tab ![Compositor tab icon](../../assets/blender5.3/icon-tab-compositor-effects.png), click **Add Effect** and choose **Bloom**, as in the [Bloom lesson](../s05-bloom-vignette-effects/). A soft blue glow spreads around the letters and onto the page.
-3. Click **Play**. The cover opens, then the words slowly light up and glow.
+3. Click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg). The cover opens, then the words slowly light up and glow.
 4. Save (**File → Save**).
 
 > If the viewport shows no glow, open the **Viewport Shading** ▾ popover and set **Compositor** to **Always**.
@@ -266,4 +266,4 @@ Optional. Open **World Properties** and set **Color** to **#050508**. The room g
 | The words are under the book | Location Z is `0.51`. Check you typed it in Object Mode. |
 | Backspace deleted the whole object | You were in Object Mode. Undo, switch to Edit Mode first, then Backspace. |
 | The words glow from frame 1 | The frame 40 key is missing. Go to frame 40, set Strength `0` and insert a keyframe. |
-| No glow at all | Use **Rendered** shading, check Bloom is in the Compositor tab, and set Viewport Shading ▾ → Compositor → Always. |
+| No glow at all | Use **Rendered** ![Rendered icon](../../assets/blender5.3/icon-shading-rendered.png) shading, check Bloom is in the Compositor tab, and set Viewport Shading ▾ → Compositor → Always. |

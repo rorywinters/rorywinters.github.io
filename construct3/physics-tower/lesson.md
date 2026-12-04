@@ -103,7 +103,7 @@ Quick notes: the ground's top edge is at Y 328; the rest hangs below the screen.
 1. Insert a **Sprite** named **Ground** → **Load an image from a file** → **ground.png**. Close the editor. Type **Position 320, 408** and **Size 640, 160**. Big grass and dirt fill the bottom of the screen.
 2. **Behaviors** → **Add new behavior** → **Physics** (Movements group) → **Add**. Close the window.
 3. Under **Physics**, tick **Immovable**.
-4. **Preview**. The ground stays put.
+4. **Preview** ![Preview button](../../assets/construct3/icon-preview.png). The ground stays put.
 
 - [ ] Ground has **Physics** with **Immovable** ticked
 - [ ] The ground fills the bottom of the screen in Preview
@@ -122,7 +122,7 @@ Quick notes: two columns of four, touching. Each crate is 32 tall, so each row i
 1. Insert a **Sprite** named **Crate** → **Load an image from a file** → **crate.png**. Close the editor. Type **Position 464, 312** and **Size 32, 32**.
 2. **Behaviors** → add **Physics**. Leave **Immovable** unticked.
 3. Drag **Crate** from **Object types** seven more times, typing each Position from the table and **Size 32, 32**. A tower of eight crates stands on the right.
-4. **Preview**. The tower stands still (it may settle a tiny bit as the crates touch).
+4. **Preview** ![Preview button](../../assets/construct3/icon-preview.png). The tower stands still (it may settle a tiny bit as the crates touch).
 
 - [ ] 8 crates stand in two columns of four on the ground
 - [ ] In Preview the tower doesn't fall over by itself
@@ -139,7 +139,7 @@ Quick notes: two columns of four, touching. Each crate is 32 tall, so each row i
 
 1. Insert a **Sprite** named **Ball** → **Load an image from a file** → **ball.png**. Close the editor. Type **Position 100, 300** and **Size 16, 16**.
 2. **Behaviors** → add **Physics**. Under **Physics**, type **5** in **Density** and set **Collision mask** to **Circle**.
-3. **Preview**. The ball drops onto the ground on the left and settles.
+3. **Preview** ![Preview button](../../assets/construct3/icon-preview.png). The ball drops onto the ground on the left and settles.
 
 - [ ] Ball has Physics with Density 5 and Collision mask Circle
 - [ ] In Preview the ball drops onto the ground
@@ -155,15 +155,15 @@ Quick notes: two columns of four, touching. Each crate is 32 tall, so each row i
 Quick notes: each tap puts the ball back at the launch spot, stops it, then kicks it towards your finger. Tap above the tower to lob it; tap at the tower to throw it straight.
 
 1. Insert **Touch** and turn **Use mouse input** on.
-2. **Event sheet 1** → **Add event** → **Touch** → **On any touch start**.
+2. **Event sheet 1** → **Add event** → **Touch** → **On any touch start** ![Trigger: green arrow](../../assets/construct3/icon-trigger.png).
 3. **Add action** → **Ball** → **Set position** → X **100**, Y **300**.
 4. **Add action** → **Ball** → **Set velocity** (Physics group) → X **0**, Y **0**.
 5. **Add action** → **Ball** → **Apply impulse toward position** (Physics group) → Impulse **4**, X `Touch.X`, Y `Touch.Y`, Image point **0**.
-6. **Preview**. Click just above the top of the tower. The ball flies in an arc and the crates tumble.
+6. **Preview** ![Preview button](../../assets/construct3/icon-preview.png). Click just above the top of the tower. The ball flies in an arc and the crates tumble.
 
 > **Test tip:** if the ball barely moves, change Impulse to **8**; if it shoots off the screen, try **2**. Physics numbers aren't pixels, so one round of testing is normal.
 
-- [ ] Event sheet 1 has **On any touch start** with the 3 actions
+- [ ] Event sheet 1 has **On any touch start** ![Trigger: green arrow](../../assets/construct3/icon-trigger.png) with the 3 actions
 - [ ] In Preview, clicking launches the ball towards the click and knocks crates over
 
 ## Part 6 · Save and play on a phone
@@ -180,8 +180,8 @@ Quick notes: each tap puts the ball back at the launch spot, stops it, then kick
 
 Optional. A key to build the tower again on the laptop.
 
-1. Insert **Keyboard** (double-click the layout → **Keyboard** → **Insert**).
-2. **Add event** → **Keyboard** → **On key pressed** → press **R** → **Done**. **Add action** → **System** → **Restart layout**.
+1. Insert **Keyboard** ![Keyboard icon: a blue keyboard](../../assets/construct3/icon-keyboard.png) (double-click the layout → **Keyboard** ![Keyboard icon: a blue keyboard](../../assets/construct3/icon-keyboard.png) → **Insert**).
+2. **Add event** → **Keyboard** ![Keyboard icon: a blue keyboard](../../assets/construct3/icon-keyboard.png) → **On key pressed** → press **R** → **Done**. **Add action** → **System** → **Restart layout**.
 3. Preview, knock the tower down, press **R**: it stands again.
 
 ## Troubleshooting

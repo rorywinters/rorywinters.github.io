@@ -38,10 +38,10 @@ You model a 4 × 3 × 1 in block with a rounded-rectangle groove on top. This is
 | --- | --- |
 | **Sketch** | A flat 2D drawing on a plane or face that 3D features are built from. |
 | **Center Rectangle** | A rectangle drawn out from its middle point. |
-| **Fillet** | A rounded corner of a set radius. |
-| **Offset** | A copy of a shape a set distance inside or outside it. |
+| **Fillet** ![Fillet icon: a blue curved corner](../../assets/fusion/icon-fillet.png) | A rounded corner of a set radius. |
+| **Offset** ![Offset icon: two blue U shapes, one inside the other](../../assets/fusion/icon-offset.png) | A copy of a shape a set distance inside or outside it. |
 | **Profile** | A closed area of a sketch that can be extruded. |
-| **Extrude** | Pull a profile up into a solid, or push it down to cut. |
+| **Extrude** ![Extrude icon: a blue box with an arrow pointing up](../../assets/fusion/icon-extrude.png) | Pull a profile up into a solid, or push it down to cut. |
 | **Timeline** | The row of features along the bottom, in the order they were made. |
 
 ### Colour key
@@ -64,7 +64,7 @@ This lesson has no amber or red settings: nothing here can harm a machine. The s
 | **Extrude** ![Extrude icon: a blue box with an arrow pointing up](../../assets/fusion/icon-extrude.png) | Fusion: SOLID tab, CREATE ▾ menu (Shortcut: E) |
 | **SKETCH** tab | Fusion: toolbar, opens on its own while you sketch. CREATE ▾ (![Center Rectangle icon: a grey rectangle with a blue dot in the middle](../../assets/fusion/icon-center-rectangle.png)), MODIFY (![Fillet icon: a blue curved corner](../../assets/fusion/icon-fillet.png) ![Offset icon: two blue U shapes, one inside the other](../../assets/fusion/icon-offset.png)) |
 | **Finish Sketch** ![Finish Sketch icon: a green circle with a white tick](../../assets/fusion/icon-finish-sketch.png) | Fusion: green tick at the right end of the SKETCH tab |
-| **Sketch Palette** | Fusion: right side, shows while you sketch. Its **Finish Sketch** button at the bottom ![Finish Sketch button at the bottom of the Sketch Palette, under the 3D Sketch box](../../assets/fusion/finish-sketch-palette.png) does the same job as the green tick |
+| **Sketch Palette** | Fusion: right side, shows while you sketch. Its **Finish Sketch** ![Finish Sketch icon: a green circle with a white tick](../../assets/fusion/icon-finish-sketch.png) button at the bottom ![Finish Sketch button at the bottom of the Sketch Palette, under the 3D Sketch box](../../assets/fusion/finish-sketch-palette.png) does the same job as the green tick |
 | **Browser** | Fusion: left side, under the toolbar. Document Settings, bodies, sketches, Setups |
 | **ViewCube** and **Home** ![Home icon: a small white house](../../assets/fusion/icon-home.png) | Fusion: top-right corner of the canvas. The Home button shows only when the mouse is near the ViewCube |
 | **Navigation bar**: Orbit ![Orbit icon: a curved arrow around a blue dot](../../assets/fusion/icon-orbit.png) · Look At ![Look At icon: a blue screen with a camera top](../../assets/fusion/icon-look-at.png) · Pan ![Pan icon: an open hand](../../assets/fusion/icon-pan.png) · Zoom ![Zoom icon: a magnifying glass with plus and minus](../../assets/fusion/icon-zoom.png) · Fit ![Fit icon: a magnifying glass in a dashed box](../../assets/fusion/icon-fit.png) | Fusion: bottom centre of the canvas, just above the Timeline |
@@ -106,7 +106,7 @@ Chamfer | MODIFY ▾ → Chamfer · top outer edges 0.03 in | Then Suppress it o
 
 @figure browser-document-settings.png Document Settings open in the Browser. This one still says mm, g: if yours does too, see Troubleshooting.
 
-7. Click **Save** ![Save icon: a grey floppy disk](../../assets/fusion/icon-save.png) (top-left bar, just right of the File menu). Name the design **Groove Block** and click **Save**. The tab name changes to **Groove Block**.
+7. Click **Save** ![Save icon: a grey floppy disk](../../assets/fusion/icon-save.png) (top-left bar, just right of the File menu). Name the design **Groove Block** and click **Save** ![Save icon: a grey floppy disk](../../assets/fusion/icon-save.png). The tab name changes to **Groove Block**.
 
 ### 1B · Sketch the block
 
@@ -155,7 +155,7 @@ Chamfer | MODIFY ▾ → Chamfer · top outer edges 0.03 in | Then Suppress it o
 
 @figure ../../assets/fusion/viewcube.png The ViewCube, top-right of the canvas, with the Home button (the little house) above its top-left corner. Hover there to make the house appear.
 
-2. On the **SOLID** tab, open the **CREATE ▾** menu and choose **Extrude** ![Extrude icon: a blue box with an arrow pointing up](../../assets/fusion/icon-extrude.png). (Shortcut: E) The **Extrude** box opens on the right.
+2. On the **SOLID** tab, open the **CREATE ▾** menu and choose **Extrude** ![Extrude icon: a blue box with an arrow pointing up](../../assets/fusion/icon-extrude.png). (Shortcut: E) The **Extrude** ![Extrude icon: a blue box with an arrow pointing up](../../assets/fusion/icon-extrude.png) box opens on the right.
 
 @figure solid-create-menu.png The CREATE menu on the SOLID tab. Extrude is the fifth item, with the shortcut E beside it.
 3. Click inside the rectangle. It turns blue and an arrow appears.
@@ -229,4 +229,4 @@ Optional, and not part of the cut in the next lessons.
 | The rectangle came out the wrong size | The mouse moved while you typed. Press **Ctrl + Z** and draw it again with your hand off the mouse. |
 | The numbers went into the wrong boxes | Only the **highlighted** box takes your typing. Use **Tab** to move to the other box before you type. |
 | The groove is cut in the island instead of the ring | Double-click the second Extrude on the Timeline, clear the profile with the **×**, and click only the ring. |
-| The block is off screen | Click **Fit** on the navigation bar. |
+| The block is off screen | Click **Fit** ![Fit icon: a magnifying glass in a dashed box](../../assets/fusion/icon-fit.png) on the navigation bar. |

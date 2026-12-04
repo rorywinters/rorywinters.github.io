@@ -31,7 +31,7 @@ The free edition of Construct 3 has no Remote preview, but it can **export a gam
 | --- | --- |
 | **Device toolbar** | A Chrome tool that shows a web page at a phone's size and turns mouse clicks into finger touches. Also called device mode. |
 | **DevTools** | Chrome's built-in developer tools. **F12** opens and closes them. |
-| **Export** | Turning your project into finished game files that run without Construct. |
+| **Export** ![Export icon](../../assets/piskel/icon-export.png) | Turning your project into finished game files that run without Construct. |
 | **Web (HTML5)** | The free export type. It makes a zip of files that play in any web browser, on a laptop or a phone. |
 | **Zip file** | One file that holds many files packed together. |
 | **Host** | A website that stores the game files and gives them a link, so a phone can open them. |
@@ -123,7 +123,7 @@ Exporting makes the finished game as a zip file. The free edition can do this ([
 
 1. Back in the Construct 3 editor, click **Menu → Project → Export**. A window lists the places a game can go. Several have a lock or say they need a paid plan; that's expected.
 2. Click **Web (HTML5)**, then **Next**. A window of export options opens.
-3. Leave every option as it is and click **Next** (or **Export**). A progress bar fills while Construct builds the game.
+3. Leave every option as it is and click **Next** (or **Export** ![Export icon](../../assets/piskel/icon-export.png)). A progress bar fills while Construct builds the game.
 4. When it finishes, a window shows an **export report**. Click **Download**. A zip file lands in your **Downloads** folder, named after your project.
 5. **Don't unzip it.** Upload the zip, as it is, to the **Phone test** assignment in [Google Classroom](https://classroom.google.com/). Your teacher puts it on the class page and posts the link.
 
@@ -150,7 +150,7 @@ Your teacher puts the class's games on one page and posts its link (and a QR cod
 
 Optional. See your game on an upright phone.
 
-1. **Preview** from the Title tab, then **F12** and **Ctrl + Shift + M**.
+1. **Preview** ![Preview button](../../assets/construct3/icon-preview.png) from the Title tab, then **F12** and **Ctrl + Shift + M**.
 2. **Dimensions → iPhone SE**, and click **Rotate** until the phone stands upright. Press **F5**.
 3. The sideways game shrinks to a strip with empty space above and below. That's why the Star Catcher game (Lesson 23) is built upright from the start.
 

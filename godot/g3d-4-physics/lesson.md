@@ -43,7 +43,7 @@ The **number of crates** is amber: each one adds physics work. 10 to 20 is fine;
 
 ### Where things are
 
-Same places as in [Lesson 3](../g3d-3-walk-jump/): **Scene** dock, **FileSystem**, **Inspector**, **Run Current Scene** (F6).
+Same places as in [Lesson 3](../g3d-3-walk-jump/): **Scene** dock, **FileSystem**, **Inspector**, **Run Current Scene** ![Run Current Scene button: a clapper board with a play triangle](../../assets/godot/icon-run-current-scene.png) (F6).
 
 ```brief
 Part 1 · The crate scene
@@ -84,7 +84,7 @@ Heavy ball | Mass 10 | Knocks the tower further
 
 1. Open **level3d.tscn**. Drag **crate.tscn** from the FileSystem into the viewport six times.
 2. Set each crate's **Position** from the table. They make a small pyramid in front of the player.
-3. Click **Run Current Scene** (▶ with a clapper board, top-right; Shortcut: F6). The crates settle onto each other. Walk into them with your player: the player bumps them but can't push them far, because a CharacterBody3D isn't moved by physics.
+3. Click **Run Current Scene** ![Run Current Scene button: a clapper board with a play triangle](../../assets/godot/icon-run-current-scene.png) (▶ with a clapper board, top-right; Shortcut: F6). The crates settle onto each other. Walk into them with your player: the player bumps them but can't push them far, because a CharacterBody3D isn't moved by physics.
 
 - [ ] Six crates in a pyramid that stays standing on F6
 
@@ -102,7 +102,7 @@ Heavy ball | Mass 10 | Knocks the tower further
 2. Give it a child **MeshInstance3D** with a blue **SphereMesh** and a child **CollisionShape3D** with a **SphereShape3D**.
 3. Click **Ball**. In the Inspector, open **Linear** and set **Velocity z** to `-12`. That's 12 m per second, straight at the tower.
 4. Click **Physics Material Override → <empty> → New PhysicsMaterial**. Click it and set **Bounce** to `0.8`.
-5. Click **Run Current Scene** (top-right; Shortcut: F6). The ball flies into the tower and knocks the crates flying, then bounces around.
+5. Click **Run Current Scene** ![Run Current Scene button: a clapper board with a play triangle](../../assets/godot/icon-run-current-scene.png) (top-right; Shortcut: F6). The ball flies into the tower and knocks the crates flying, then bounces around.
 
 - [ ] On F6, the ball flies into the tower and knocks it down
 

@@ -69,7 +69,7 @@ Part 5 · Play and hand in
 
 You add the character on the **Fab website**, then the **Epic Games Launcher** copies it into your project. This works on every school computer.
 
-1. In Unreal, click **File → Save All**. You can leave Unreal open.
+1. In Unreal, click **File → Save All** ![Save All icon: a stack of floppy disks](../../assets/unreal/icon-file-save-all.png). You can leave Unreal open.
 2. In your browser, open [Adventure Character on Fab](https://www.fab.com/listings/deecb264-3b8e-47f1-b4a1-563865f5cd88). Click **Sign in** (top right) if asked, with your Epic Games account.
 3. Check the right side of the page matches this table:
 
@@ -129,7 +129,7 @@ The player is a Blueprint called **BP_ThirdPersonCharacter**. It already has the
 ## Part 5 · Play and hand in
 
 1. Click **Play**. Walk with **W A S D**, jump with **Space**. Press **Esc** to stop.
-2. Choose **File → Save All**.
+2. Choose **File → Save All** ![Save All icon: a stack of floppy disks](../../assets/unreal/icon-file-save-all.png).
 3. Record it: click **Play**, then press **Windows + Alt + R**. Walk and jump for 15 seconds, then press **Windows + Alt + R** again. (Backup: Free Cam 8, or [Recording Gameplay](../lesson-05-record-gameplay/).)
 4. In Google Classroom, open the assignment, choose **Add → File**, pick the clip from **Videos → Captures**, and click **Hand in**.
 

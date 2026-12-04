@@ -29,9 +29,9 @@ This lesson has no amber or red settings.
 | --- | --- |
 | **Shading** tab | Top of the window, in the row of workspace tabs (Layout, Modeling, … Shading) |
 | **Shader Editor** (node area) | Bottom half of the Shading workspace |
-| **3D Viewport** | Top half of the Shading workspace |
+| **3D Viewport** ![3D Viewport icon: a grey sphere with axis lines](../../assets/blender5.3/svg/icon-editor-3d-viewport.svg) | Top half of the Shading workspace |
 | **Sidebar** (N panel) | Right edge of the 3D Viewport. **View → Sidebar** (Shortcut: N) |
-| **Material Properties** | Properties editor (bottom-right), the red sphere icon |
+| **Material Properties** ![Material Properties icon](../../assets/blender5.3/icon-tab-material.png) | Properties editor (bottom-right), the red sphere icon |
 | **Face Select** button | Top-left of the 3D Viewport, third of the three small square buttons (Edit Mode only) |
 
 In the node area: roll the mouse wheel to zoom, hold the wheel and drag to slide around.
@@ -132,7 +132,7 @@ Connect **Color** → Principled BSDF **Base Color**.
 
 1. Drag the line between the viewport and the node area down to make the viewport bigger.
 2. If the cube looks plain grey, click **Material Preview** (third shading circle, top-right of the viewport). (Shortcut: Z → Material Preview)
-3. Hover over the viewport and switch to **Edit Mode**. Click **Face Select**. (Shortcut: Tab, then 3)
+3. Hover over the viewport and switch to **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg). Click **Face Select**. (Shortcut: Tab, then 3)
 4. Choose **Select → All**. (Shortcut: A)
 5. Choose **Mesh → Transform → Scale**, type **3** and press **Enter**. The cube grows three times bigger, but the **windows stay the same size**: there are more of them now. (Shortcut: S, 3, Enter)
 6. Press **S**, then **Z**, type **2** and press **Enter**. The building gets twice as tall with more floors of windows.
@@ -149,7 +149,7 @@ Connect **Color** → Principled BSDF **Base Color**.
 | Y | 6 m |
 | Z | 12 m |
 
-1. Switch to **Object Mode**. (Shortcut: Tab)
+1. Switch to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg). (Shortcut: Tab)
 2. Open the **Sidebar** and look at **Dimensions** on the **Item** tab. They should match the table.
 
 ### 3C · Line up the windows
@@ -172,8 +172,8 @@ Connect **Color** → Principled BSDF **Base Color**.
 | Name | Roof |
 | Base Color | grey |
 
-1. Click the building, switch to **Edit Mode**, and click the **top face**. It turns orange.
-2. Open **Material Properties** (red sphere icon). Click **+** beside the material list to add a slot, then click **New**. Double-click the name and type **Roof**.
+1. Click the building, switch to **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg), and click the **top face**. It turns orange.
+2. Open **Material Properties** ![Material Properties icon](../../assets/blender5.3/icon-tab-material.png) (red sphere icon). Click **+** beside the material list to add a slot, then click **New**. Double-click the name and type **Roof**.
 3. Click the **Base Color** box and drag the brightness bar down to a grey you like. Click away.
 4. Click **Assign**. The top of the building turns grey.
 
@@ -196,7 +196,7 @@ This is optional, but it makes the roof look more real.
 
 [▶ Watch this part (5:38)](https://youtu.be/bkRdBT-urf8?t=338)
 
-1. In **Edit Mode**, spin the view and click one **side face** of the building.
+1. In **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg), spin the view and click one **side face** of the building.
 2. Press **E**, type **6** and press **Enter**. A new 6 m block of apartments grows out of that side, with windows already on it.
 3. Do it again if you want a longer building.
 
@@ -206,7 +206,7 @@ This is optional, but it makes the roof look more real.
 
 1. Choose **Select → All**, then **Mesh → Duplicate**. Press **Y** so it only moves along Y, move it and click. (Shortcut: A, Shift+D, Y)
 
-The video tries this for the first time. Doing it in **Object Mode** with **Object → Duplicate Objects** makes a separate building you can move on its own.
+The video tries this for the first time. Doing it in **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) with **Object → Duplicate Objects** ![Duplicate icon](../../assets/blender5.3/svg/icon-duplicate.svg) makes a separate building you can move on its own.
 
 - [ ] I have a longer building or a second building
 
@@ -216,15 +216,15 @@ The video tries this for the first time. Doing it in **Object Mode** with **Obje
 
 [▶ Watch this part (6:45)](https://youtu.be/bkRdBT-urf8?t=405)
 
-1. Switch to **Object Mode**. Click the **Light**.
-2. Choose **Object → Duplicate Objects** and move the copy down and to a side that looks dark. Click. (Shortcut: Shift+D)
+1. Switch to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg). Click the **Light**.
+2. Choose **Object → Duplicate Objects** ![Duplicate icon](../../assets/blender5.3/svg/icon-duplicate.svg) and move the copy down and to a side that looks dark. Click. (Shortcut: Shift+D)
 3. Duplicate again and move it to the other side.
 
 ### 6B · Frame and render
 
 [▶ Watch (7:06)](https://youtu.be/bkRdBT-urf8?t=426)
 
-1. Choose **View → Cameras → Active Camera**. (Shortcut: Numpad 0)
+1. Choose **View → Cameras → Active Camera** ![Camera view button: a small movie camera](../../assets/blender5.3/icon-nav-camera-view.png). (Shortcut: Numpad 0)
 2. In the **Sidebar**, click the **View** tab and tick **Lock Camera to View**. Zoom out and spin until the building fills the frame. Untick it.
 3. Choose **Render → Render Image**. (Shortcut: F12) Choose **Image → Save As** in the render window.
 

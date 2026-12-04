@@ -111,7 +111,7 @@ Quick notes: the same finger control as the ship in [Lesson 17, step 2B](../spac
 1. Insert a **Sprite** named **Basket** → **Load an image from a file** → **basket.png**. Type its Position and Size. Add the **Flash** behaviour (you'll use it in Part 5).
 2. Insert **Touch** and turn **Use mouse input** on.
 3. Make the event from the table on **Event sheet 1**.
-4. **Preview**. Hold the mouse and move it: the basket slides along the bottom and stops at the edges.
+4. **Preview** ![Preview button](../../assets/construct3/icon-preview.png). Hold the mouse and move it: the basket slides along the bottom and stops at the edges.
 
 - [ ] The basket sits at the bottom and follows the mouse while it's held
 
@@ -124,7 +124,7 @@ Quick notes: the same finger control as the ship in [Lesson 17, step 2B](../spac
 
 Quick notes: the same pattern idea as the laser and rock in [Lesson 17, Part 3](../space-ship-fires/#part3) and [Lesson 18, Part 2](../falling-rocks/#part2).
 
-1. Insert a **Sprite** named **Star** → **star.png**. Size **32, 32**. Add **Bullet** (Speed 150, untick Set angle) and **Destroy outside layout**. Type **Position -100, -100**.
+1. Insert a **Sprite** named **Star** → **star.png**. Size **32, 32**. Add **Bullet** ![Bullet icon](../../assets/construct3/icon-bullet.png) (Speed 150, untick Set angle) and **Destroy outside layout**. Type **Position -100, -100**.
 2. Insert a **Sprite** named **Bomb** → **bomb.png** and set it up exactly the same way, ending at **Position -100, -100**.
 
 - [ ] Star and Bomb are under Object types, both parked at -100, -100
@@ -144,7 +144,7 @@ Quick notes: **FallSpeed** is a global variable (Number, **150**) so Part 6 can 
 
 1. Add a global variable **FallSpeed**, Number, **150**.
 2. Make the two events from the table, as in [Lesson 18, Part 3](../falling-rocks/#part3).
-3. **Preview**. Stars and the odd bomb fall from random places. They pass through the basket for now.
+3. **Preview** ![Preview button](../../assets/construct3/icon-preview.png). Stars and the odd bomb fall from random places. They pass through the basket for now.
 
 - [ ] Stars fall about every 0.8 seconds and bombs every 2 seconds, from random places
 
@@ -177,7 +177,7 @@ Quick notes: **FallSpeed** is a global variable (Number, **150**) so Part 6 can 
 | System → Compare variable → Lives **≤** 0 | Set value Score 0 · Set value Lives 3 · Set value FallSpeed 150 · Restart layout |
 
 1. Make the event from the table, as in [Lesson 7, Part 5](../three-lives/#part5). FallSpeed goes back to 150 too, so the next game starts slow.
-2. **Preview**. Catch stars: Score goes up. Catch a bomb: Lives goes down and the basket blinks. Catch three bombs: the game starts over.
+2. **Preview** ![Preview button](../../assets/construct3/icon-preview.png). Catch stars: Score goes up. Catch a bomb: Lives goes down and the basket blinks. Catch three bombs: the game starts over.
 
 - [ ] Catching a star adds 1; catching a bomb takes a life and the basket blinks
 - [ ] After 3 bombs the game restarts with Score 0 and Lives 3
@@ -189,7 +189,7 @@ Quick notes: **FallSpeed** is a global variable (Number, **150**) so Part 6 can 
 | System → **Every X seconds** → 5 | System → **Add to** → FallSpeed, 15 |
 
 1. Make the event from the table.
-2. **Preview** and play for a minute. Every 5 seconds new stars and bombs fall a little faster: 150, 165, 180… After a minute they're nearly twice as fast.
+2. **Preview** ![Preview button](../../assets/construct3/icon-preview.png) and play for a minute. Every 5 seconds new stars and bombs fall a little faster: 150, 165, 180… After a minute they're nearly twice as fast.
 
 - [ ] After a minute, things fall clearly faster than at the start
 

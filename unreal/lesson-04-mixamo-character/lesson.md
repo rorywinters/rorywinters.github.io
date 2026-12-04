@@ -71,7 +71,7 @@ Give your character its own folder so its files stay together.
 3. Inside that folder, make one more folder called **Anims**. You use it in Part 3.
 4. Open the **YourCharacter** folder (not Anims) and drag your .fbx file into it.
 5. In the import window, check it's importing a **Skeletal Mesh** and leave **Skeleton** empty.
-6. Click **Import**. Ignore warnings about smoothing groups.
+6. Click **Import** ![Import button: an arrow going into a tray](../../assets/unreal/icon-cd-import.png). Ignore warnings about smoothing groups.
 7. Click **Save All** ![Save All button: a floppy disk](../../assets/unreal/icon-cd-save-all.png).
 
 You now see several new items: a **Skeletal Mesh** (your character, its thumbnail shows the whole body in a T-pose), a **Skeleton**, a **Physics Asset**, and materials and textures.

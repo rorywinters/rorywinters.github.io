@@ -11,7 +11,7 @@ You build a skeleton (an **armature**), attach it to your character, and add **I
 
 **You need:** a character from [Mixamo](https://www.mixamo.com/) (free Adobe account). You only need the character, not an animation.
 
-Save often (Ctrl+S). Undo mistakes with **Edit → Undo** (Ctrl+Z).
+Save often (Ctrl+S). Undo mistakes with **Edit → Undo** ![Undo icon: a curved arrow pointing back](../../assets/blender5.3/svg/icon-edit-undo.svg) (Ctrl+Z).
 
 | Where things are in Blender | Location on screen |
 | --- | --- |
@@ -50,7 +50,7 @@ Part 5 · Right leg
 ### 1A · Get the character
 
 1. Download a character from [mixamo.com](https://www.mixamo.com/) as FBX, and import it with **File → Import → FBX**.
-2. In **Object Mode**, click the Mixamo armature (the skeleton) in the **Outliner** and choose **Object → Delete**. Keep the character mesh. (Shortcut: X → Delete)
+2. In **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg), click the Mixamo armature (the skeleton) in the **Outliner** and choose **Object → Delete** ![Delete icon](../../assets/blender5.3/icon-delete-x.png). Keep the character mesh. (Shortcut: X → Delete)
 
 The orange stick bones disappear and only the character is left.
 
@@ -72,12 +72,12 @@ The orange stick bones disappear and only the character is left.
 
 | Properties → Armature (stick figure tab) → Viewport Display | Value |
 | --- | --- |
-| **In Front** | ticked |
+| **In Front** ![In Front ticked](../../assets/blender5.3/icon-in-front-ticked.png) | ticked |
 
 1. Choose **Object → Snap → Cursor to World Origin**. The 3D cursor jumps to the centre of the grid. (Shortcut: Shift+C)
 2. Choose **Add → Armature → Single Bone**. One bone appears at the cursor.
-3. In the **Properties editor**, open the **Armature** tab (stick figure) → **Viewport Display** and tick **In Front**. Now you can see the bone through the character.
-4. Choose **Edit Mode**. Move and resize the bone so it sits at the base of the spine (the hips). (Shortcut: Tab, then G and S)
+3. In the **Properties editor**, open the **Armature** tab (stick figure) → **Viewport Display** and tick **In Front** ![In Front ticked](../../assets/blender5.3/icon-in-front-ticked.png). Now you can see the bone through the character.
+4. Choose **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg). Move and resize the bone so it sits at the base of the spine (the hips). (Shortcut: Tab, then G and S)
 
 - [ ] The character faces you in Front view
 - [ ] N panel Scale reads 1.000 on the character
@@ -129,7 +129,7 @@ Extruded bones are already connected to the bone they came from. Bones that star
 
 ### 3A · Parent with Automatic Weights
 
-1. Return to **Object Mode**. (Shortcut: Tab)
+1. Return to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg). (Shortcut: Tab)
 2. Click the character, then **Shift**-click the armature. The armature must be selected last.
 3. Choose **Object → Parent → With Automatic Weights**. (Shortcut: Ctrl+P)
 
@@ -137,7 +137,7 @@ In the Outliner, the character now sits under the armature.
 
 ### 3B · Test it
 
-1. Click the armature and choose **Pose Mode** from the mode menu.
+1. Click the armature and choose **Pose Mode** ![Pose Mode icon](../../assets/blender5.3/svg/icon-mode-pose.svg) from the mode menu.
 2. Click a bone and choose **Pose → Transform → Rotate**. The character's body bends with it. (Shortcut: R)
 3. To reset, choose **Select → All**, then **Pose → Clear Transform → All**. (Shortcut: A, then Alt+G, Alt+R, Alt+S)
 
@@ -150,7 +150,7 @@ In the Outliner, the character now sits under the armature.
 
 ### 4A · Make the IK target
 
-1. Choose **Edit Mode** and untick **X-Axis Mirror** (N panel → Tool → Options).
+1. Choose **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg) and untick **X-Axis Mirror** (N panel → Tool → Options).
 2. Click the circle at the **ankle end** of **LowerLeg.L** (the end nearest the foot).
 3. Choose **Armature → Extrude**, press **Y**, and move the mouse **backward** (away from the way the character faces). Click. (Shortcut: E, Y)
 4. Choose **Armature → Parent → Clear → Clear Parent**. The dotted line to the leg disappears. (Shortcut: Alt+P → Clear Parent)
@@ -164,7 +164,7 @@ In the Outliner, the character now sits under the armature.
 | **Bone** | IK-target.L |
 | **Chain Length** | 2 |
 
-1. Choose **Pose Mode** and click **LowerLeg.L**.
+1. Choose **Pose Mode** ![Pose Mode icon](../../assets/blender5.3/svg/icon-mode-pose.svg) and click **LowerLeg.L**.
 2. In **Bone Constraint Properties** (bone with a link icon), choose **Add Bone Constraint → Inverse Kinematics**.
 3. Type the values from the table. **Chain Length 2** means the lower leg and the thigh.
 
@@ -178,10 +178,10 @@ In the Outliner, the character now sits under the armature.
 | **Bone** | IK-pole.L |
 | **Pole Angle** | −90° (change until the knee points forward) |
 
-1. Choose **Edit Mode** and click the **knee joint** (where UpperLeg meets LowerLeg).
+1. Choose **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg) and click the **knee joint** (where UpperLeg meets LowerLeg).
 2. Choose **Armature → Extrude**, press **Y**, and move it **in front of the knee**, the way the character faces. Click. (Shortcut: E, Y)
 3. Choose **Armature → Parent → Clear → Clear Parent** and name it **IK-pole.L**.
-4. In **Pose Mode**, on the IK constraint of **LowerLeg.L**, set **Pole Target** and **Bone** from the table.
+4. In **Pose Mode** ![Pose Mode icon](../../assets/blender5.3/svg/icon-mode-pose.svg), on the IK constraint of **LowerLeg.L**, set **Pole Target** and **Bone** from the table.
 5. Change **Pole Angle** until the knee bends the right way.
 
 **If the leg bends weirdly:** in Front view the leg should be straight, and from the side the knee should have a slight bend.
@@ -194,10 +194,10 @@ In the Outliner, the character now sits under the armature.
 | **Bone** | LowerLeg.L |
 | **Head/Tail** | 1 |
 
-1. In **Edit Mode**, click **Foot.L** and choose **Armature → Parent → Clear → Clear Parent**.
+1. In **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg), click **Foot.L** and choose **Armature → Parent → Clear → Clear Parent**.
 2. Click **Foot.L**, **Shift**-click **IK-target.L**, and choose **Armature → Parent → Make → Keep Offset**.
 3. Click **IK-pole.L**, **Shift**-click **IK-target.L**, and choose **Parent → Make → Keep Offset**. Now the pole moves with the foot.
-4. In **Pose Mode**, click **Foot.L** and choose **Add Bone Constraint → Copy Location**. Type the values from the table.
+4. In **Pose Mode** ![Pose Mode icon](../../assets/blender5.3/svg/icon-mode-pose.svg), click **Foot.L** and choose **Add Bone Constraint → Copy Location**. Type the values from the table.
 
 Step 4 hasn't been tested on every character yet. If the foot jumps away from the ankle, delete the Copy Location constraint.
 
@@ -207,9 +207,9 @@ Step 4 hasn't been tested on every character yet. If the foot jumps away from th
 
 ## Part 5 · Copy to the right leg
 
-1. In **Edit Mode**, select the left leg bones and the IK bones (**IK-target.L**, **IK-pole.L**).
+1. In **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg), select the left leg bones and the IK bones (**IK-target.L**, **IK-pole.L**).
 2. Choose **Armature → Symmetrize**. **IK-target.R** and **IK-pole.R** appear on the right.
-3. In **Pose Mode**, move each IK target. (Shortcut: G)
+3. In **Pose Mode** ![Pose Mode icon](../../assets/blender5.3/svg/icon-mode-pose.svg), move each IK target. (Shortcut: G)
 4. Click **LowerLeg.R** and check its IK constraint points at **IK-target.R** and **IK-pole.R**, in case anything didn't copy.
 
 - [ ] Both legs bend at the knee when you move their IK targets

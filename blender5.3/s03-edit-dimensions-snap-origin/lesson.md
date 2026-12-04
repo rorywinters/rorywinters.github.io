@@ -25,7 +25,7 @@ Before 5.3 you could only see an object's size, not the size of the part you had
 
 | Word | Meaning |
 | --- | --- |
-| **Edit Mode** | The mode for changing an object's points, edges and faces. |
+| **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg) | The mode for changing an object's points, edges and faces. |
 | **Dimensions** | The width, depth and height of something, in metres. |
 | **Origin** | The small orange dot each object has. It is the object's own centre point. |
 | **Snapping** | Making things jump exactly onto a target while you move them. |
@@ -44,7 +44,7 @@ This lesson has no amber or red settings.
 
 | Thing | Where on the screen |
 | --- | --- |
-| **Mode** menu | 3D Viewport header, far left (says **Object Mode**) |
+| **Mode** menu | 3D Viewport header, far left (says **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg)) |
 | **Sidebar → Item** tab | Right edge of the 3D Viewport. **View → Sidebar** |
 | **Snap** button and popover | 3D Viewport header, middle: the magnet, and the ▾ beside it |
 
@@ -66,7 +66,7 @@ Four legs | Duplicate the post · snap each top to a corner vertex
 ### 1A · Select everything in Edit Mode
 
 1. Choose **File → New → General**. Click the cube.
-2. In the **Mode** menu (top-left), choose **Edit Mode**. The cube's points show.
+2. In the **Mode** menu (top-left), choose **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg). The cube's points show.
 3. Choose **Select → All**. (Shortcut: A) The whole cube turns orange.
 
 ### 1B · Type the size
@@ -80,7 +80,7 @@ Four legs | Duplicate the post · snap each top to a corner vertex
 1. Choose **View → Sidebar** and click the **Item** tab. In Edit Mode it now shows **Dimensions** for what you have selected. With everything selected it reads 2 m × 2 m × 2 m.
 2. Click only the top face, and read Dimensions again: Z is 0, because a flat face has no height.
 3. Choose **Select → All** again. Type the three values from the table. The cube flattens into a 2 m by 1 m tabletop.
-4. Switch the **Mode** menu back to **Object Mode**.
+4. Switch the **Mode** menu back to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg).
 
 - [ ] Object Mode's Item tab shows the tabletop as 2 × 1 × 0.1 m
 
@@ -92,7 +92,7 @@ Four legs | Duplicate the post · snap each top to a corner vertex
 | Depth | `1` m |
 | Location X | `3` m |
 
-1. Choose **Add → Mesh → Cylinder**. Open **Adjust Last Operation** and type the values from the table. A thin post appears to the right of the table.
+1. Choose **Add → Mesh → Cylinder** ![Cylinder icon](../../assets/blender5.3/svg/icon-mesh-cylinder.svg). Open **Adjust Last Operation** and type the values from the table. A thin post appears to the right of the table.
 
 - [ ] A thin 1 m post stands to the right of the tabletop
 
@@ -110,10 +110,10 @@ Four legs | Duplicate the post · snap each top to a corner vertex
 
 ### 3B · Snap the post's top to the table's origin
 
-1. Click the post. Switch to **Edit Mode** and choose **Select → None**.
+1. Click the post. Switch to **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg) and choose **Select → None**.
 2. Click one point on the top ring of the post, then choose **Select → Select Loops → Edge Loops**, or Shift-click around the top ring until the whole top circle is orange.
 3. Choose **Mesh → Transform → Move** and slide the mouse toward the tabletop's orange origin dot. When the mouse gets close, the top ring jumps onto it. Click to drop it.
-4. Go back to **Object Mode**. The post now stretches from the floor up into the middle of the table.
+4. Go back to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg). The post now stretches from the floor up into the middle of the table.
 
 - [ ] The magnet is on and the origin option is ticked
 - [ ] The post's top meets the middle of the tabletop exactly

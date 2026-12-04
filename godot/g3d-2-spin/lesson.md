@@ -45,7 +45,7 @@ This lesson has no amber or red settings.
 | Thing | Where on the screen |
 | --- | --- |
 | **Script Variables** | Top of the **Inspector** when a node with an @export variable is selected |
-| **Scene**, **Inspector**, **Attach Script**, **Run Current Scene** (F6) | Same places as in [Lesson 1](../g3d-1-first-3d-scene/) |
+| **Scene**, **Inspector**, **Attach Script**, **Run Current Scene** ![Run Current Scene button: a clapper board with a play triangle](../../assets/godot/icon-run-current-scene.png) (F6) | Same places as in [Lesson 1](../g3d-1-first-3d-scene/) |
 
 ```brief
 Part 1 · Spin it
@@ -70,7 +70,7 @@ func _process(delta):
 	rotate_y(2 * delta)
 ```
 
-3. Click **Run Current Scene** (▶ with a clapper board, top-right; Shortcut: F6). The box spins on the spot, about a third of a turn every second.
+3. Click **Run Current Scene** ![Run Current Scene button: a clapper board with a play triangle](../../assets/godot/icon-run-current-scene.png) (▶ with a clapper board, top-right; Shortcut: F6). The box spins on the spot, about a third of a turn every second.
 
 - [ ] On F6, the red box spins around its up-and-down axis
 
@@ -101,7 +101,7 @@ func _process(delta):
 
 1. Right-click **Box** and choose **Duplicate** ![Duplicate in the right-click menu](../../assets/godot/menu-item-duplicate.png) (Shortcut: Ctrl+D). Do it twice. **Box2** and **Box3** appear. They're all in the same spot.
 2. Set each one's **Position x** and **Spin Speed** from the table.
-3. Click **Run Current Scene** (top-right; Shortcut: F6). One spins slowly, one at normal speed, and one fast the other way.
+3. Click **Run Current Scene** ![Run Current Scene button: a clapper board with a play triangle](../../assets/godot/icon-run-current-scene.png) (top-right; Shortcut: F6). One spins slowly, one at normal speed, and one fast the other way.
 
 - [ ] Three boxes side by side
 - [ ] On F6, they spin at three different speeds, one backwards

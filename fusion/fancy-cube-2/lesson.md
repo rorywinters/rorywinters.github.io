@@ -5,7 +5,7 @@ foldintro: yes
 video: https://youtu.be/RtrP8KDC5bE
 blurb: Finish the Fancy Cube with 1 mm fillets and 0.5 mm chamfers, save a new version, use the Timeline to change the first sketch, then draw a new cube with Sketch Dimension until it turns fully constrained (black). About one class period.
 ---
-You round and bevel the edges of the Fancy Cube from Fancy Cube 1, save a new version of it, and go back in time on the Timeline to change it. Then you start a new design and learn to size a sketch with **Sketch Dimension**, the way most Fusion models are drawn. These steps are for the current version of Autodesk Fusion on Windows 11 (the video calls it Fusion 360, its old name). Every part has a ▶ link that jumps the video to that step.
+You round and bevel the edges of the Fancy Cube from Fancy Cube 1, save a new version of it, and go back in time on the Timeline to change it. Then you start a new design and learn to size a sketch with **Sketch Dimension** ![Sketch Dimension icon: a blue dimension line with arrows](../../assets/fusion/icon-sketch-dimension.png), the way most Fusion models are drawn. These steps are for the current version of Autodesk Fusion on Windows 11 (the video calls it Fusion 360, its old name). Every part has a ▶ link that jumps the video to that step.
 
 **The Fancy Cube series:** [1 Your first Fusion model](../fancy-cube-1/) · 2 Fillets, chamfers and dimensions (this lesson)
 
@@ -31,12 +31,12 @@ The video starts (0:00 to 0:58) by saving the cube into a new project. You did t
 
 | Word | Meaning |
 | --- | --- |
-| **Fillet** (on a body) | A rounded edge of a set radius. |
+| **Fillet** ![Fillet icon: a blue curved corner](../../assets/fusion/icon-fillet.png) (on a body) | A rounded edge of a set radius. |
 | **Chamfer** | A flat, angled cut along an edge instead of a sharp corner. Machinists use it to "break" sharp edges. |
 | **Selection set** | A group of edges in one Fillet or Chamfer, with its own size. **+** starts a new set. |
 | **Version** | Each save keeps a numbered copy (v1, v2…) you can go back to. |
 | **Data Panel** | The list of your projects and designs in the Fusion cloud. |
-| **Sketch Dimension** | A size you add to a sketch line, or between a line and a point. It locks that size. |
+| **Sketch Dimension** ![Sketch Dimension icon: a blue dimension line with arrows](../../assets/fusion/icon-sketch-dimension.png) | A size you add to a sketch line, or between a line and a point. It locks that size. |
 | **Fully constrained** | Every size and place in a sketch is locked. The lines turn black. |
 | **Edit Feature** | Open a step on the Timeline again to change its values. |
 
@@ -55,7 +55,7 @@ The edit of the first sketch in 4B is amber: changing an early step changes ever
 | Thing | Where on the screen |
 | --- | --- |
 | Toolbar, Browser, Timeline, ViewCube, navigation bar | Same places as in [Fancy Cube 1](../fancy-cube-1/) |
-| **MODIFY ▾** menu (SOLID tab) | Toolbar, just right of CREATE ▾. Has **Fillet** (Shortcut: F) and **Chamfer** |
+| **MODIFY ▾** menu (SOLID tab) | Toolbar, just right of CREATE ▾. Has **Fillet** ![Fillet icon: a blue curved corner](../../assets/fusion/icon-fillet.png) (Shortcut: F) and **Chamfer** |
 | **Show Data Panel** | Top-left corner of the window: the button made of nine small squares, left of the File menu |
 | **Save** ![Save icon: a grey floppy disk](../../assets/fusion/icon-save.png) | Top-left bar, just right of the File menu |
 | **New design (+)** | Right end of the design tabs along the top |
@@ -102,7 +102,7 @@ Chamfer the new cube | MODIFY → Chamfer · top 4 edges 2 mm | Save
 | Radius | 1 mm (2 mm is a bit too much) |
 
 1. Open Fusion. If **Fancy Cube** isn't open, click **Show Data Panel** (the nine squares, top-left corner), click your **Fusion Lessons** project and double-click **Fancy Cube**. It opens in a tab.
-2. On the **SOLID** tab, open **MODIFY ▾** and choose **Fillet** (Shortcut: F). The **Fillet** box opens on the right. **Edges** is waiting. (The right-click menu in the canvas has Fillet too.)
+2. On the **SOLID** tab, open **MODIFY ▾** and choose **Fillet** ![Fillet icon: a blue curved corner](../../assets/fusion/icon-fillet.png) (Shortcut: F). The **Fillet** ![Fillet icon: a blue curved corner](../../assets/fusion/icon-fillet.png) box opens on the right. **Edges** is waiting. (The right-click menu in the canvas has Fillet too.)
 3. Click the 4 edges around the top face, one after the other. Each turns blue, and a small box on the canvas shows how many edges are picked.
 4. Hand off the mouse. Type **1** and press **Tab** (or type it in the Fillet box). The preview shows the top edges rounded. Don't click OK yet.
 
@@ -117,7 +117,7 @@ Chamfer the new cube | MODIFY → Chamfer · top 4 edges 2 mm | Save
 | Edges | The other 8 edges of the cube: 4 upright corners and 4 around the bottom |
 | Radius | 1 mm |
 
-1. In the **Fillet** box, click the **+** beside the edge list. A second line (set 2) is added and is waiting for edges.
+1. In the **Fillet** ![Fillet icon: a blue curved corner](../../assets/fusion/icon-fillet.png) box, click the **+** beside the edge list. A second line (set 2) is added and is waiting for edges.
 2. Click the 4 upright corner edges. To reach the ones at the back, **Orbit** ![Orbit icon: a curved arrow around a blue dot](../../assets/fusion/icon-orbit.png), then press **Esc** once to stop orbiting (the Fillet box stays open).
 3. Orbit under the cube and click the 4 bottom edges. Set 2 should say **8** edges.
 4. Type **1** for set 2's radius. The Fillet box now shows two sets, 4 edges and 8 edges, both 1 mm. (They may show a different number of decimal places. That's fine.)
@@ -223,7 +223,7 @@ Fusion saves to the cloud, so it can take a few seconds. Each save is kept as a 
 
 [▶ Watch this part (5:23)](https://youtu.be/RtrP8KDC5bE?t=323)
 
-In Fancy Cube 1 you typed sizes while drawing. Here you draw first, by eye, and add the sizes afterwards with **Sketch Dimension**. Fusion shows how much of a sketch is still free to move: free lines are **blue**, locked lines are **black**.
+In Fancy Cube 1 you typed sizes while drawing. Here you draw first, by eye, and add the sizes afterwards with **Sketch Dimension** ![Sketch Dimension icon: a blue dimension line with arrows](../../assets/fusion/icon-sketch-dimension.png). Fusion shows how much of a sketch is still free to move: free lines are **blue**, locked lines are **black**.
 
 ### 5A · A new design and a rectangle of any size
 
@@ -284,7 +284,7 @@ In Fancy Cube 1 you typed sizes while drawing. Here you draw first, by eye, and 
 | --- | --- |
 | Distance | 30 mm |
 
-1. You can't add a Sketch Dimension to a body. To change an extrude, go to the **Timeline**: right-click the **Extrude** icon and choose **Edit Feature**. The Extrude box opens again with its old values.
+1. You can't add a Sketch Dimension to a body. To change an extrude, go to the **Timeline**: right-click the **Extrude** ![Extrude icon: a blue box with an arrow pointing up](../../assets/fusion/icon-extrude.png) icon and choose **Edit Feature**. The Extrude box opens again with its old values.
 2. Type **30** for **Distance**. Click **OK**. The box becomes a 30 mm cube, built as a new body.
 
 ### 6C · Save the new design
@@ -294,7 +294,7 @@ In Fancy Cube 1 you typed sizes while drawing. Here you draw first, by eye, and 
 The video ends without saving this design. Save it so you keep it.
 
 1. Click **Save** ![Save icon: a grey floppy disk](../../assets/fusion/icon-save.png). Check **Location** says **Fusion Lessons** (click the **▾** beside it to pick it, as in [Fancy Cube 1, Part 8](../fancy-cube-1/#part8)).
-2. Type `Fancy Cube 2` in **Name** and click **Save**. The tab now says **Fancy Cube 2**.
+2. Type `Fancy Cube 2` in **Name** and click **Save** ![Save icon: a grey floppy disk](../../assets/fusion/icon-save.png). The tab now says **Fancy Cube 2**.
 
 - [ ] A 30 mm cube, from a black (fully constrained) sketch
 - [ ] It is saved as **Fancy Cube 2** in Fusion Lessons

@@ -105,7 +105,7 @@ Your own twist | Bonus star · new sprite · or your own difficulty numbers
 
 1. Click the project's name in the Project Bar and set **First layout** to **Title**.
 2. On **Title sheet**, make the event from the table, as in [Lesson 10, step 3B](../title-game-over/#part3). Reset global variables puts Score, Lives **and FallSpeed** back to their starting values.
-3. Click the **Title** tab and **Preview**. Click the button: the game starts.
+3. Click the **Title** tab and **Preview** ![Preview button](../../assets/construct3/icon-preview.png). Click the button: the game starts.
 
 - [ ] The project's First layout is **Title**
 - [ ] Previewing the Title tab and clicking the button starts a fresh game
@@ -143,7 +143,7 @@ Your own twist | Bonus star · new sprite · or your own difficulty numbers
 Quick notes: events 2 and 3 are the same as [Lesson 13, Part 4](../best-score/#part4), with their own key, `"catcherBest"`, so the platformer's best score doesn't mix in; here they run on the Game Over screen, straight after the game, while Score still holds this game's points.
 
 1. Make the four events from the table on **GameOver sheet**.
-2. Click the **Title** tab and **Preview**. Play and lose. **GAME OVER** shows **Score: 9** and **Best: 9** (your numbers). Tap the button: back to the title. Play again with a lower score: Best stays at the higher number.
+2. Click the **Title** tab and **Preview** ![Preview button](../../assets/construct3/icon-preview.png). Play and lose. **GAME OVER** shows **Score: 9** and **Best: 9** (your numbers). Tap the button: back to the title. Play again with a lower score: Best stays at the higher number.
 
 - [ ] Losing all lives shows GAME OVER with your score and best score
 - [ ] The best score stays when a later game scores lower, and after closing the preview
@@ -159,7 +159,7 @@ Quick notes: events 2 and 3 are the same as [Lesson 13, Part 4](../best-score/#p
 1. Right-click **Sounds** in the Project Bar → **Import sounds** → **coin.wav** and **hurt.wav** → **Import**, as in [Lesson 12, step 3A](../sound-effects/#part3).
 2. Insert the **Audio** object.
 3. Add the two actions from the table. If there's a **Stereo pan** box, leave it at **0**.
-4. **Preview** from the Title tab. Your first click on Play lets the browser play sound. Catching a star dings; catching a bomb crunches.
+4. **Preview** ![Preview button](../../assets/construct3/icon-preview.png) from the Title tab. Your first click on Play lets the browser play sound. Catching a star dings; catching a bomb crunches.
 
 - [ ] Catching a star and a bomb each play their sound
 

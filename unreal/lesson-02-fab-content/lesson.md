@@ -5,7 +5,7 @@ foldintro: yes
 lesson: 2
 blurb: Add free models and asset packs from Fab, Epic's asset store, to a Third Person project, place them at a sensible size, and make sure the character bumps into them.
 ---
-By the end you'll have free models from **Fab** placed in your Third Person level, sized correctly and blocking the player like real objects.
+By the end you'll have free models from **Fab** ![Fab button: a small Fab logo](../../assets/unreal/icon-cd-fab.png) placed in your Third Person level, sized correctly and blocking the player like real objects.
 
 [Fab](https://www.fab.com/) is Epic Games' asset store. It replaced the old Unreal Marketplace, Quixel Megascans and the Sketchfab store. Unreal 5.8 has Fab built into the editor, so most of the time you don't need a web browser.
 
@@ -59,7 +59,7 @@ Try new assets in a practice project first. Fab assets can be large, and a broke
 3. Click **Create** and wait for the editor to finish loading. The first launch can take a few minutes.
 4. Open the **Content Drawer** ![Content Drawer button: a folder with a magnifying glass and the words Content Drawer](../../assets/unreal/icon-content-drawer.png) (bottom-left corner button). You'll find your assets here later. (Shortcut: Ctrl+Space)
 
-Already have a project you want to use? That's fine, but choose **File → Save All** first.
+Already have a project you want to use? That's fine, but choose **File → Save All** ![Save All icon: a stack of floppy disks](../../assets/unreal/icon-file-save-all.png) first.
 
 - [ ] Your FabTest project is open with the Third Person character in the level
 
@@ -69,7 +69,7 @@ Getting an asset is **two separate steps**: **Add to My Library** (it now belong
 
 ### 2A · Open Fab inside Unreal
 
-1. Open the **Window** menu (menu bar, top left) and choose **Fab**, under **Get Content**. Or click the **Fab** ![Fab button: a small Fab logo](../../assets/unreal/icon-cd-fab.png) button beside **+ Add** ![+ Add button: a green plus sign](../../assets/unreal/icon-cd-add.png) in the Content Drawer.
+1. Open the **Window** menu (menu bar, top left) and choose **Fab** ![Fab button: a small Fab logo](../../assets/unreal/icon-cd-fab.png), under **Get Content**. Or click the **Fab** ![Fab button: a small Fab logo](../../assets/unreal/icon-cd-fab.png) button beside **+ Add** ![+ Add button: a green plus sign](../../assets/unreal/icon-cd-add.png) in the Content Drawer.
 2. Sign in with your Epic Games account if it asks.
 3. Fab opens on the **Discover** page. It only shows products that work in Unreal.
 
@@ -95,7 +95,7 @@ Getting an asset is **two separate steps**: **Add to My Library** (it now belong
 3. If it asks for a quality level (common with Megascans rocks and plants), choose **Medium**.
 4. If Unreal says the pack doesn't match your engine version, choose the closest version in the drop-down and click **Add to Project** again.
 5. Wait for the download bar to finish. Don't close Unreal while it downloads.
-6. Open the **Content Drawer** ![Content Drawer button: a folder with a magnifying glass and the words Content Drawer](../../assets/unreal/icon-content-drawer.png). A new folder appears, usually named **Fab** or after the pack. Open it and find the **Static Mesh** (the 3D model icon), often in a **Meshes** folder.
+6. Open the **Content Drawer** ![Content Drawer button: a folder with a magnifying glass and the words Content Drawer](../../assets/unreal/icon-content-drawer.png). A new folder appears, usually named **Fab** ![Fab button: a small Fab logo](../../assets/unreal/icon-cd-fab.png) or after the pack. Open it and find the **Static Mesh** (the 3D model icon), often in a **Meshes** folder.
 
 > **Pick the right one:** if Fab asks you to pick an **export target** or a **file format** (FBX, GLB, OBJ) instead of offering Add to Project, that product isn't Unreal-ready. Choose a different asset, or use Part 5.
 
@@ -150,7 +150,7 @@ Use this only when a free asset has no **Add to Project** button and only offers
 3. Find the downloaded .zip in your Downloads folder. Right-click it and choose **Extract All**.
 4. In Unreal's Content Drawer, right-click → **New Folder** ![New Folder icon: a folder with a plus](../../assets/unreal/icon-add-new-folder.png) and name it **ImportedAssets**.
 5. Open that folder, then drag the .fbx or .glb file from Windows into it.
-6. An import window appears. Leave the defaults and click **Import**. A Static Mesh, plus Material and Texture files, appear. Go back to Part 3 to place and test it.
+6. An import window appears. Leave the defaults and click **Import** ![Import button: an arrow going into a tray](../../assets/unreal/icon-cd-import.png). A Static Mesh, plus Material and Texture files, appear. Go back to Part 3 to place and test it.
 
 If the model imports grey, the textures were in a separate folder in the zip. Drag those image files (.png / .jpg) into the same Unreal folder too.
 
@@ -158,7 +158,7 @@ If the model imports grey, the textures were in a separate folder in the zip. Dr
 
 ## Part 6 · Save and give credit
 
-1. Choose **File → Save All**. (Shortcut: Ctrl+Shift+S)
+1. Choose **File → Save All** ![Save All icon: a stack of floppy disks](../../assets/unreal/icon-file-save-all.png). (Shortcut: Ctrl+Shift+S)
 2. Close and reopen the project. Check your objects are still in the level.
 3. Fill in a credits table in your project notes. Free doesn't mean "no rules": some assets (marked **CC BY**) require you to credit the creator.
 

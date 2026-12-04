@@ -66,7 +66,7 @@ Part 5 · Render the video
 | **Output → Frame Range** | Frame Start | 1 |
 |  | End | 250 |
 
-1. Open **Output Properties** (printer icon on the right).
+1. Open **Output Properties** ![Output Properties icon: a printer](../../assets/blender/icon-output-properties.png) (printer icon on the right).
 2. Check the values in the table. A new file is already 250 frames long, so you may not need to change anything.
 3. If **End** is not 250, or your teacher gave a different length, double-click it, type the number and press **Enter**. The **End** box at the right of the Timeline changes to match.
 
@@ -124,7 +124,7 @@ Watch your animation before you render it. Fixing things now is much faster than
 ### 3A · Play it
 
 1. Click the **Jump to Endpoint** button (the double arrow at the left of the play buttons) to go to frame 1. (Shortcut: Shift+Left Arrow)
-2. Click **Play**. The cube moves, turns and grows. Click **Pause** to stop. (Shortcut: Space)
+2. Click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg). The cube moves, turns and grows. Click **Pause** to stop. (Shortcut: Space)
 
 ### 3B · Fix keyframes
 
@@ -146,8 +146,8 @@ The render only shows what the camera sees, so check that the cube stays in view
 
 ### 4A · Look through the camera
 
-1. Choose **View → Cameras → Active Camera**. The view jumps to the camera and a frame appears around the shot. (Shortcut: Numpad 0)
-2. Click **Play**. If the cube leaves the frame at any point, the camera needs to move.
+1. Choose **View → Cameras → Active Camera** ![Camera view button: a small movie camera](../../assets/blender5.3/icon-nav-camera-view.png). The view jumps to the camera and a frame appears around the shot. (Shortcut: Numpad 0)
+2. Click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg). If the cube leaves the frame at any point, the camera needs to move.
 
 ### 4B · Frame the shot
 
@@ -162,7 +162,7 @@ The render only shows what the camera sees, so check that the cube stays in view
 | **Light** | Power | 1000 W (raise to about 2000 W if the scene is too dark) |
 
 1. Click the **Light** in the Outliner and open **Object Data Properties** (green light-bulb icon).
-2. Click the fourth shading button, **Rendered**, at the top right of the viewport, to see roughly what the render will look like. (Shortcut: Z → Rendered)
+2. Click the fourth shading button, **Rendered** ![Rendered icon](../../assets/blender5.3/icon-shading-rendered.png), at the top right of the viewport, to see roughly what the render will look like. (Shortcut: Z → Rendered)
 3. If the scene is too dark, raise **Power**. The scene brightens as you type.
 
 - [ ] In camera view, the cube stays in the frame for all 250 frames
@@ -178,7 +178,7 @@ Rendering turns each of your 250 frames into a picture and joins them into one M
 | --- | --- | --- |
 | **Render** | Render Engine | **EEVEE** |
 
-1. Open **Render Properties** (camera-back icon) and set **Render Engine**. EEVEE is much faster than Cycles and looks good for this project.
+1. Open **Render Properties** ![Render Properties icon: a camera back](../../assets/blender/icon-render-properties.png) (camera-back icon) and set **Render Engine**. EEVEE is much faster than Cycles and looks good for this project.
 
 ### 5B · Size and length
 
@@ -190,7 +190,7 @@ Rendering turns each of your 250 frames into a picture and joins them into one M
 | **Output → Frame Range** | Frame Start | 1 |
 |  | End | 250 |
 
-1. Open **Output Properties** and set the **%** box. 50% renders a smaller video much faster.
+1. Open **Output Properties** ![Output Properties icon: a printer](../../assets/blender/icon-output-properties.png) and set the **%** box. 50% renders a smaller video much faster.
 
 ### 5C · Where the video is saved
 

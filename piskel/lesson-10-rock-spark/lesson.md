@@ -41,7 +41,7 @@ The **4 × 4 spark** (Part 4) is amber. Nothing in this lesson is red.
 
 ### Where things are
 
-Same places as in [Piskel Lesson 3](../lesson-03-spinning-coin/): tools far left, **Preview** top-right, **Resize**, **Settings**, **Save** and **Export** icons down the far right edge, yellow **mouse position** bottom-right. Row and column numbers **count from 0**.
+Same places as in [Piskel Lesson 3](../lesson-03-spinning-coin/): tools far left, **Preview** top-right, **Resize** ![Resize icon](../../assets/piskel/icon-resize.png), **Settings** ![Settings icon: a gear](../../assets/piskel/icon-settings.png), **Save** ![Save icon: a floppy disk](../../assets/piskel/icon-save.png) and **Export** ![Export icon](../../assets/piskel/icon-export.png) icons down the far right edge, yellow **mouse position** bottom-right. Row and column numbers **count from 0**.
 
 ```brief
 Part 1 · Set up Piskel
@@ -60,7 +60,7 @@ Second rock | Rock frame 2: Transform → Flip horizontally · rock-2.png
 ## Part 1 · Set up Piskel
 
 1. Go to [piskelapp.com](https://www.piskelapp.com/) and click **Create Sprite**.
-2. **Resize** ![Resize icon](../../assets/piskel/icon-resize.png): **16** and **16**, click **Resize**, close the panel.
+2. **Resize** ![Resize icon](../../assets/piskel/icon-resize.png): **16** and **16**, click **Resize** ![Resize icon](../../assets/piskel/icon-resize.png), close the panel.
 3. **Settings** ![Settings icon: a gear](../../assets/piskel/icon-settings.png): **Misc** → third **Background** square; **Grid** → **Enable grid**, thinnest, every pixel, **Pink**. Close the panel.
 
 - [ ] A 16 × 16 canvas with pink grid lines on a plain grey background
@@ -69,10 +69,10 @@ Second rock | Rock frame 2: Transform → Flip horizontally · rock-2.png
 
 | Part of the rock | Swatch | Colour code | Quick notes |
 | --- | --- | --- | --- |
-| Outline | 1 | **#3A2E28** | **Pen**, copy the outline grid |
+| Outline | 1 | **#3A2E28** | **Pen** ![Pen tool icon: a pencil](../../assets/piskel/icon-pen.png), copy the outline grid |
 | Rock | 2 | **#8A7A6A** | **(fill)** Bucket, inside |
-| Light edge | 3 | **#C8BCA8** | **Pen**, 6 pixels, top-left |
-| Craters | 4 | **#5A4C44** | **Pen**, 14 pixels, three craters |
+| Light edge | 3 | **#C8BCA8** | **Pen** ![Pen tool icon: a pencil](../../assets/piskel/icon-pen.png), 6 pixels, top-left |
+| Craters | 4 | **#5A4C44** | **Pen** ![Pen tool icon: a pencil](../../assets/piskel/icon-pen.png), 14 pixels, three craters |
 
 > **Optional palette:** make a **Rock** palette with these 4 codes the way you did in [Piskel Lesson 0, 1C](../lesson-00-three-platforms/).
 
@@ -97,8 +97,8 @@ Second rock | Rock frame 2: Transform → Flip horizontally · rock-2.png
 | Low crater | **#5A4C44** | 5, 10 · 6, 10 · 5, 11 · 6, 11 |
 
 1. **Paint bucket** ![Paint bucket icon](../../assets/piskel/icon-bucket.png), **#8A7A6A**: click inside (for example **8, 8**). The rock turns grey-brown.
-2. **Pen**, **#C8BCA8**: click the 6 light edge pixels. A pale rim appears just inside the top-left outline, where the light hits.
-3. **Pen**, **#5A4C44**: click the 14 crater pixels. Three dark dents appear.
+2. **Pen** ![Pen tool icon: a pencil](../../assets/piskel/icon-pen.png), **#C8BCA8**: click the 6 light edge pixels. A pale rim appears just inside the top-left outline, where the light hits.
+3. **Pen** ![Pen tool icon: a pencil](../../assets/piskel/icon-pen.png), **#5A4C44**: click the 14 crater pixels. Three dark dents appear.
 
 - [ ] The rock matches the picture
 - [ ] The light edge is on the top-left and there are three craters
@@ -120,9 +120,9 @@ Second rock | Rock frame 2: Transform → Flip horizontally · rock-2.png
 | Hot centre | 2 | **#FFFFFF** | 1, 1 · 2, 1 · 1, 2 · 2, 2 |
 
 1. Go to [piskelapp.com](https://www.piskelapp.com/) again (click the link) and click **Create Sprite**. If the browser asks **Leave site?**, click **Leave**.
-2. **Resize**: **4** and **4** (it's square, so Maintain aspect ratio can stay on), **Resize**. Zoom in until it fills the middle.
-3. **Pen**, **#F0B428**: click the 8 glow pixels. **Pen**, **#FFFFFF**: click the 4 centre pixels. The four corners stay empty, so it looks round.
-4. **Save**: Title **spark**, **Save as .piskel**. **Export** → **PNG** → **Download**. Rename it **spark.png** (4 × 4).
+2. **Resize** ![Resize icon](../../assets/piskel/icon-resize.png): **4** and **4** (it's square, so Maintain aspect ratio can stay on), **Resize** ![Resize icon](../../assets/piskel/icon-resize.png). Zoom in until it fills the middle.
+3. **Pen** ![Pen tool icon: a pencil](../../assets/piskel/icon-pen.png), **#F0B428**: click the 8 glow pixels. **Pen** ![Pen tool icon: a pencil](../../assets/piskel/icon-pen.png), **#FFFFFF**: click the 4 centre pixels. The four corners stay empty, so it looks round.
+4. **Save** ![Save icon: a floppy disk](../../assets/piskel/icon-save.png): Title **spark**, **Save as .piskel**. **Export** ![Export icon](../../assets/piskel/icon-export.png) → **PNG** → **Download**. Rename it **spark.png** (4 × 4).
 5. **Hand in:** upload **rock.piskel**, **rock.png**, **spark.piskel** and **spark.png** to [Google Classroom](https://classroom.google.com/) (classroom.google.com).
 6. **Next:** the rock falls in [Construct 3 Lesson 18: Falling Rocks](../../construct3/falling-rocks/) and the spark explodes in [Lesson 19: Explosions](../../construct3/explosions/), in [Construct 3](https://editor.construct.net/) (editor.construct.net).
 
@@ -133,9 +133,9 @@ Second rock | Rock frame 2: Transform → Flip horizontally · rock-2.png
 
 Optional. A second rock shape for variety, made in seconds. Do it right after Part 3.
 
-1. Hold the mouse over the rock's frame and click **Duplicate**. Click **frame 2**.
+1. Hold the mouse over the rock's frame and click **Duplicate** ![Duplicate icon](../../assets/piskel/icon-duplicate.png). Click **frame 2**.
 2. In the **Transform** panel, click **Flip horizontally** (no keys held). Frame 2's bumps and craters are now on the other side (the light edge too; that's fine in space).
-3. **Export** with **Columns 2** and name it **rock-2.png**.
+3. **Export** ![Export icon](../../assets/piskel/icon-export.png) with **Columns 2** and name it **rock-2.png**.
 
 ## Troubleshooting
 

@@ -48,7 +48,7 @@ This lesson has no amber or red settings.
 | --- | --- |
 | **Node** tab (Signals) | Right side, beside the **Inspector** tab at the top of that panel |
 | **Output** panel | Bottom of the editor. Click **Output** on the bottom bar if it's closed. |
-| **Scene**, **FileSystem**, **Inspector**, **Run Current Scene** (F6) | Same places as in [Lesson 3](../g2d-3-run-and-jump/) |
+| **Scene**, **FileSystem**, **Inspector**, **Run Current Scene** ![Run Current Scene button: a clapper board with a play triangle](../../assets/godot/icon-run-current-scene.png) (F6) | Same places as in [Lesson 3](../g2d-3-run-and-jump/) |
 
 ```brief
 Part 1 · The coin scene
@@ -74,7 +74,7 @@ Coin trail | 8 coins up the ledge | Ctrl+D copies
 | CircleShape2D | Radius | `25` |
 
 1. Choose **Scene → New Scene**. In the **Scene** dock, click **Other Node**, find **Area2D** and click **Create**. Rename it `Coin`.
-2. Add a child **Sprite2D** to Coin, drag **icon.svg** onto its **Texture**, and set **Scale** to `0.4`, `0.4`. The logo shrinks to coin size.
+2. Add a child **Sprite2D** to Coin, drag **icon.svg** ![icon.svg in the FileSystem dock, under res://](../../assets/godot/icon-file-icon-svg.png) onto its **Texture**, and set **Scale** to `0.4`, `0.4`. The logo shrinks to coin size.
 3. Open **Visibility → Modulate**, and paste **#FFD400** into the hex box. The logo turns yellow.
 4. Select **Coin** and add a child **CollisionShape2D** with a **New CircleShape2D**. Click it and set **Radius** to `25`. A blue circle fits over the small logo.
 5. Choose **Scene → Save Scene** (Shortcut: Ctrl+S) and save as `coin.tscn`.
@@ -127,7 +127,7 @@ func _on_body_entered(body: Node2D) -> void:
 
 1. Click the **level.tscn** tab. Drag **coin.tscn** from the FileSystem into the viewport three times. Each one shows as **Coin**, **Coin2** and **Coin3**, with a clapper-board icon that means it's an instance of a scene.
 2. Set each coin's **Position** from the table, so they float just above the floor where the player can run into them.
-3. Click **Run Current Scene** (▶ with a clapper board, top-right; Shortcut: F6). Run into each coin. It disappears, and **Coin collected!** appears in the **Output** panel each time.
+3. Click **Run Current Scene** ![Run Current Scene button: a clapper board with a play triangle](../../assets/godot/icon-run-current-scene.png) (▶ with a clapper board, top-right; Shortcut: F6). Run into each coin. It disappears, and **Coin collected!** appears in the **Output** panel each time.
 
 - [ ] Three coins float above the floor
 - [ ] Touching a coin makes it disappear and prints **Coin collected!** in Output

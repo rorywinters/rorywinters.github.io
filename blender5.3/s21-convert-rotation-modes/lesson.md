@@ -78,7 +78,7 @@ Back | Convert back to XYZ Euler · compare the numbers
 
 1. Set the Timeline **End** to `60`. On frame 1, hover the **Rotation** fields and press **I**. They turn yellow.
 2. Go to frame 60, type the values from the table, and press **I** over Rotation again.
-3. Press **Play**. The blade spins around twice while tipping up.
+3. Press **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg). The blade spins around twice while tipping up.
 
 - [ ] The blade spins twice and tips up over 60 frames
 
@@ -92,7 +92,7 @@ Back | Convert back to XYZ Euler · compare the numbers
 
 1. Choose **Object → Animation → Convert Rotation Mode** (or use the new dropdown beside the mode box) and pick **Quaternion**.
 2. The Rotation fields change to four numbers (W, X, Y, Z), and they're still yellow: the keys were converted.
-3. Press **Play**. The blade still moves. Watch closely: a quaternion always turns the shortest way, so a 720° spin between just two keys can play differently. That's why you check after converting.
+3. Press **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg). The blade still moves. Watch closely: a quaternion always turns the shortest way, so a 720° spin between just two keys can play differently. That's why you check after converting.
 4. Save as `propeller.blend`.
 
 Before 5.3, changing the mode box only changed future keys and left the old animation broken. The convert tool rewrites every key.

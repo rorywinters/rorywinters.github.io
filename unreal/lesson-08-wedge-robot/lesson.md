@@ -25,7 +25,7 @@ Before you start, have **Robot.fbx** from the Blender build ready, with the fron
 
 **How each step is laid out**
 
-1. A **settings table** first, laid out like the Unreal **Details** panel (or the Blender **N** panel), so you can see the finished values at a glance.
+1. A **settings table** first, laid out like the Unreal **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel (or the Blender **N** panel), so you can see the finished values at a glance.
 2. For Blueprint steps, a **node diagram** and **node tables** come before the written steps.
 3. Then the numbered steps. Shortcuts are in brackets after the panel method.
 4. **Pick the right one** notes follow any node that has look-alikes in the search list.
@@ -118,13 +118,13 @@ Make your folders first, then import, so the robot lands in the right place.
 1. In the **Content Browser**, right-click the **Content** folder → **New Folder** ![New Folder icon: a folder with a plus](../../assets/unreal/icon-add-new-folder.png). Name it with your **first name**.
 2. Inside it, make a folder called **Robot** and open it.
 
-**Import**
+**Import** ![Import button: an arrow going into a tray](../../assets/unreal/icon-cd-import.png)
 
 | FBX Import Options | Value |
 | --- | --- |
 | **All settings** | Defaults |
 
-1. Drag **Robot.fbx** from File Explorer into the **Robot** folder. Click **Import** and keep the defaults.
+1. Drag **Robot.fbx** from File Explorer into the **Robot** folder. Click **Import** ![Import button: an arrow going into a tray](../../assets/unreal/icon-cd-import.png) and keep the defaults.
 2. You get one static mesh (the robot) plus **RobotColor**, **WheelColor** and **AxleColor**.
 
 **Imported into the wrong folder?** Select the mesh and all its materials, drag them onto the Robot folder and choose **Move Here**. Then right-click the old folder → **Update Redirector References**. Never move Unreal files in File Explorer. It breaks the links between the mesh and its materials.
@@ -216,7 +216,7 @@ Everything else stays at its default.
 1. Find the **My Blueprint** panel, under Components on the left. (Missing? **Window → My Blueprint**.)
 2. On the **Variables** line, click **+**. Name it **TurnSpeed** and set the type to **Float**.
 3. Click **Compile**. You can't set a value until you compile.
-4. With TurnSpeed selected, look at the bottom of the **Details** panel. Under **Default Value**, type **150** (green) in the Turn Speed box.
+4. With TurnSpeed selected, look at the bottom of the **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel. Under **Default Value**, type **150** (green) in the Turn Speed box.
 
 150 means the robot turns 150 degrees every second while A or D is held. Higher means sharper turns. TurnSpeed is the only variable the driving part needs.
 
@@ -404,7 +404,7 @@ The A row matches the D row, plus a second Multiply that turns the number negati
 1. Compile and Save, then go back to the level tab.
 2. Drag **BP_SharpTurnRobot** from the Content Browser into the level.
 3. With it selected, press **End** to drop it to the floor, then add **5** to **Location Z**.
-4. In **Details**, search **possess** and set **Auto Possess Player** to **Player 0**. Without this, Play gives you Unreal's floating camera instead of the robot's, and WASD moves that camera.
+4. In **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png), search **possess** and set **Auto Possess Player** to **Player 0**. Without this, Play gives you Unreal's floating camera instead of the robot's, and WASD moves that camera.
 
 Test with **Play**: D should spin the robot right and A left.
 
@@ -455,7 +455,7 @@ Everything else stays at its default.
 
 1. Drag **BP_SharpTurnRobot** from the Content Browser into the level.
 2. **Don't eyeball the height.** With the robot selected, press **End** to drop it onto the floor, then add **5** to **Location Z**. Floating movement has no gravity, so it stays there, and the small gap stops it snagging on the floor.
-3. In the **Details** tab (not World Settings), search **possess** and set **Auto Possess Player** to **Player 0**.
+3. In the **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) tab (not World Settings), search **possess** and set **Auto Possess Player** to **Player 0**.
 4. **Ctrl + S** to save the level.
 
 A selected object turns orange-yellow in the viewport. Press **Esc** to deselect.

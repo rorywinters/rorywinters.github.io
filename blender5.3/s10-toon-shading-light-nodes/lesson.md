@@ -71,7 +71,7 @@ Rim | Light Info Color × Ramp · coloured bands per light
 
 ### 1A · A model to shade
 
-1. Choose **File → New → General**. Delete the cube with **Object → Delete**.
+1. Choose **File → New → General**. Delete the cube with **Object → Delete** ![Delete icon](../../assets/blender5.3/icon-delete-x.png).
 2. Choose **Add → Mesh → Monkey**. Choose **Object → Shade Smooth**, then add a **Subdivision Surface** modifier at Levels `2` (the Quad Sphere lesson).
 
 ### 1B · An empty material
@@ -134,14 +134,14 @@ Rim | Light Info Color × Ramp · coloured bands per light
 | Diffuse Color | **#E8414F** |
 
 1. Make connection 5. Set **Diffuse Color** on Light Accumulation to **#E8414F**.
-2. Switch the 3D Viewport to **Rendered** shading. The monkey is red with hard, flat bands of light and shadow, like a cartoon.
+2. Switch the 3D Viewport to **Rendered** ![Rendered icon](../../assets/blender5.3/icon-shading-rendered.png) shading. The monkey is red with hard, flat bands of light and shadow, like a cartoon.
 
 - [ ] Five connections are made and the monkey shows flat cartoon bands
 
 ## Part 3 · Test it
 
 1. Click the **Light** and move it around the monkey with the Move tool. The light and shadow bands slide across the face, following the light.
-2. Choose **Add → Light → Point** and place it on the other side. Light Accumulation runs the same chain for the second light and adds both, so you get bands from both sides.
+2. Choose **Add → Light → Point** ![Light icon](../../assets/blender5.3/svg/icon-object-light.svg) and place it on the other side. Light Accumulation runs the same chain for the second light and adds both, so you get bands from both sides.
 
 - [ ] Moving the light moves the bands
 - [ ] A second light adds its own bands
@@ -157,5 +157,5 @@ Optional. **Add → Search** `light info`. Multiply its **Color** by the Color R
 | The monkey is black | Check connection 5 into **Diffuse Light**, and that there is a light in the scene. |
 | Smooth shading, not bands | Color Ramp **Interpolation** must be **Constant**. |
 | Can't find the nodes | Check Blender 5.3 and use **Add → Search**. |
-| Nothing changes in the viewport | Use **Rendered** shading with **EEVEE**. Cycles ignores these nodes. |
+| Nothing changes in the viewport | Use **Rendered** ![Rendered icon](../../assets/blender5.3/icon-shading-rendered.png) shading with **EEVEE**. Cycles ignores these nodes. |
 | No shadow bands | Check connection 4 from Shadow Raycast, and that the light has shadows on. |

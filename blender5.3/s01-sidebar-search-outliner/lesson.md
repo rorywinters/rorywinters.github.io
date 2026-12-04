@@ -28,14 +28,14 @@ This is your first Blender lesson, so it starts from the very beginning. You bui
 
 | Word | Meaning |
 | --- | --- |
-| **3D Viewport** | The big middle area where you see and build your scene. |
+| **3D Viewport** ![3D Viewport icon: a grey sphere with axis lines](../../assets/blender5.3/svg/icon-editor-3d-viewport.svg) | The big middle area where you see and build your scene. |
 | **Object** | One thing in the scene, like a cube, the camera or the light. |
 | **Select** | Click an object to choose it. It gets an orange outline. |
 | **Sidebar** | A panel on the right edge of the 3D Viewport. Its **Item** tab shows an object's position and size. |
 | **Location** | Where an object sits, in metres. X is left/right, Y is front/back, Z is up/down. |
 | **Dimensions** | How big an object is, in metres: X is width, Y is depth, Z is height. |
 | **Outliner** | The list of every object in the scene, at the top-right. |
-| **Edit Mode** | The mode where you change an object's points, edges and faces instead of the whole object. |
+| **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg) | The mode where you change an object's points, edges and faces instead of the whole object. |
 | **Extrude** | Pull a face outward so new shape grows behind it, like squeezing toothpaste. |
 | **Symmetrize** | Copies one side of a shape onto the other side, so both halves match. |
 
@@ -61,7 +61,7 @@ This lesson has no amber or red settings.
 | **Outliner** ![Outliner icon: a list with a tree of lines](../../assets/blender5.3/svg/icon-editor-outliner.svg) | Top-right of the window. Rows show ![Mesh object icon: an orange triangle](../../assets/blender5.3/svg/icon-object-mesh.svg) meshes, ![Camera object icon: an orange camera](../../assets/blender5.3/svg/icon-object-camera.svg) cameras and ![Light object icon: an orange light bulb](../../assets/blender5.3/svg/icon-object-light.svg) lights. |
 | **Sidebar** (N panel) | Right edge of the 3D Viewport. **View → Sidebar** (Shortcut: N) |
 | **Item** tab ![Item tab, turned flat here so you can read it. On screen the word Item runs down the tab.](../../assets/blender5.3/icon-sidebar-item-tab-flat.png) | Top tab on the right edge of the Sidebar. On screen the word **Item** runs down the tab. |
-| **Mode** menu | 3D Viewport header, far left: ![Object Mode icon: an orange cube corner](../../assets/blender5.3/svg/icon-object-mode.svg) **Object Mode**. Pick ![Edit Mode icon: a cube with dots on its corners](../../assets/blender5.3/svg/icon-mode-edit.svg) **Edit Mode** from it. |
+| **Mode** menu | 3D Viewport header, far left: ![Object Mode icon: an orange cube corner](../../assets/blender5.3/svg/icon-object-mode.svg) **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg). Pick ![Edit Mode icon: a cube with dots on its corners](../../assets/blender5.3/svg/icon-mode-edit.svg) **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg) from it. |
 | **Face select** button ![Face select button: a square outline with a filled white face](../../assets/blender5.3/svg/icon-select-face.svg) | Edit Mode header, just right of the Mode menu: the third of three small buttons (![Vertex select button](../../assets/blender5.3/svg/icon-select-vertex.svg) vertex, ![Edge select button](../../assets/blender5.3/svg/icon-select-edge.svg) edge, ![Face select button: a square outline with a filled white face](../../assets/blender5.3/svg/icon-select-face.svg) face) |
 | **Adjust Last Operation** panel | Bottom-left corner of the 3D Viewport, after a tool runs. Click its ▸ arrow to open it, or **Edit → Adjust Last Operation** (Shortcut: F9). |
 

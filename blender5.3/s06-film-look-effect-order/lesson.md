@@ -58,7 +58,7 @@ Your own look | Stack of 3 of your choice · save my_look.png
 
 ## Part 1 · Add two more effects
 
-1. Open your Bloom lesson file. Check **Rendered** shading is on.
+1. Open your Bloom lesson file. Check **Rendered** ![Rendered icon](../../assets/blender5.3/icon-shading-rendered.png) shading is on.
 2. In the **Compositor** tab, click **Add Effect → Film Grain**. Fine speckles appear over the picture.
 3. Click **Add Effect → Chromatic Aberration**. Coloured fringes appear near the edges of the balls.
 4. The list now has four effects: **Bloom**, **Vignette**, **Film Grain**, **Chromatic Aberration**.

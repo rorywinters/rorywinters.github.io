@@ -44,7 +44,7 @@ This lesson has no amber or red settings.
 | Thing | Where on the screen |
 | --- | --- |
 | **Toolbar** | Left edge of the 3D Viewport. Carver is new in Draw Mode. |
-| **Material Properties** | Properties editor, the red ball icon. Grease Pencil materials have **Stroke** and **Fill** sections. |
+| **Material Properties** ![Material Properties icon](../../assets/blender5.3/icon-tab-material.png) | Properties editor, the red ball icon. Grease Pencil materials have **Stroke** and **Fill** sections. |
 
 ```brief
 Part 1 · A slice of cheese
@@ -68,7 +68,7 @@ Donut | Big circle with fill · carve the middle
 | Fill | ticked |
 | Fill → Base Color | **#FFD24D** |
 
-1. Choose **File → New → 2D Animation**. Open **Material Properties** and click the material at the top of the list.
+1. Choose **File → New → 2D Animation**. Open **Material Properties** ![Material Properties icon](../../assets/blender5.3/icon-tab-material.png) and click the material at the top of the list.
 2. Set the values from the table. Tick **Fill** so closed shapes get coloured inside.
 
 ### 1B · Draw it

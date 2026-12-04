@@ -31,7 +31,7 @@ You make a chess castle (also called a rook). The body is made the same way as t
 | **Offset Plane** | A new flat plane that floats a set distance away from a face or another plane. You can sketch on it. |
 | **Project** | Copy the edges of a body into your sketch as lines, so you can draw around them. |
 | **Trim** | The scissors tool. Click part of a line and it is cut away up to where it meets another line. |
-| **Sketch Dimension** | A measurement you put on a sketch, like a ruler. Shortcut D. |
+| **Sketch Dimension** ![Sketch Dimension icon: a blue dimension line with arrows](../../assets/fusion/icon-sketch-dimension.png) | A measurement you put on a sketch, like a ruler. Shortcut D. |
 | **Cut** | An extrude that takes material away from a body instead of adding it. |
 | **Edit Feature** | Open a step you already did from the Timeline and change it. Everything after it updates. |
 
@@ -201,7 +201,7 @@ The SVG outline has two lines, an outer and an inner one, so the left half is sp
 1. Press **Esc** to make sure no tool is running.
 2. On the **SOLID** tab, open **CONSTRUCT ▾**. There are lots of choices: click the top one, **Offset Plane**. The **Offset Plane** box opens.
 3. Click the flat **top face** of the castle (the ring around the round top). An orange plane appears on it with an arrow.
-4. Type `5` for **Distance** and press **Enter**. The plane floats 5 mm above the castle. Look at it from the side (click **FRONT** on the ViewCube, then **Home**) to see the gap. Click **OK** if the box is still open.
+4. Type `5` for **Distance** and press **Enter**. The plane floats 5 mm above the castle. Look at it from the side (click **FRONT** on the ViewCube, then **Home** ![Home icon: a small white house](../../assets/fusion/icon-home.png)) to see the gap. Click **OK** if the box is still open.
 
 ### 3B · Sketch on the plane and project the castle
 

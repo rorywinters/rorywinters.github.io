@@ -63,8 +63,8 @@ Part 4 · Round and check
 
 These numbers give a true tetrahedron with four equal faces.
 
-1. Click the default cube and choose **Object → Delete**. (Shortcut: X)
-2. Choose **Add → Mesh → Cone**. (Shortcut: Shift+A)
+1. Click the default cube and choose **Object → Delete** ![Delete icon](../../assets/blender5.3/icon-delete-x.png). (Shortcut: X)
+2. Choose **Add → Mesh → Cone** ![Cone icon](../../assets/blender5.3/svg/icon-mesh-cone.svg). (Shortcut: Shift+A)
 3. Click **Add Cone** in the bottom-left corner and type the values. The cone becomes a three-sided pyramid as you type.
 
 Don't bevel it yet. The Bevel modifier goes on last, after the UV map.
@@ -92,7 +92,7 @@ This is good practice rather than necessary. It helps when you rotate the die or
 
 Three seams, one up each side edge to the tip, let the d4 unfold into exactly the shape of the image.
 
-1. Click the **UV Editing** tab at the top of the screen. The UV Editor is on the left, and the 3D viewport on the right is in **Edit Mode**.
+1. Click the **UV Editing** tab at the top of the screen. The UV Editor is on the left, and the 3D viewport on the right is in **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg).
 2. In the 3D viewport, click **Edge Select** in the header. (Shortcut: 2)
 3. Click one of the three edges that run from the tip down to a bottom corner. **Shift**-click the other two. Leave the three bottom edges unselected.
 4. Choose **Edge → Mark Seam**. The three edges turn red.
@@ -153,7 +153,7 @@ You only need the guide image for this part. The material uses its own copy of t
 
 | If you render in EEVEE | Field | Value |
 | --- | --- | --- |
-| **Render Properties** | Raytracing (amber) | ticked |
+| **Render Properties** ![Render Properties icon: a camera back](../../assets/blender/icon-render-properties.png) | Raytracing (amber) | ticked |
 | **Material → Settings → Surface** | Raytraced Transmission | ticked |
 |  | Thickness | Sphere |
 
@@ -215,7 +215,7 @@ The resin stays at 0.9 transmission everywhere except under the numbers, where i
 
 Add the bevel last, as a modifier, so the UV map stays clean.
 
-1. Return to **Object Mode** with the d4 selected. (Shortcut: Tab)
+1. Return to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) with the d4 selected. (Shortcut: Tab)
 2. Open **Modifier Properties** (blue wrench) and choose **Add Modifier → Generate → Bevel**. The sharp edges round off.
 3. Type the values from the table.
 4. Right-click the d4 and choose **Shade Smooth**. The rounded edges go smooth.

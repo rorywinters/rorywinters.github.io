@@ -70,7 +70,7 @@ Everyone adds a ring in the wrong place sometimes. Here is how to fix it.
 
 1. Add one extra ring on purpose in the middle.
 2. At the top left of the viewport, click the **Edge Select** button (the middle of the three small square buttons).
-3. Click the **Select Box** tool in the toolbar, then click one edge of the extra ring. Only the front edge turns orange.
+3. Click the **Select Box** ![Select Box tool](../../assets/blender5.3/icon-tool-select-box.png) tool in the toolbar, then click one edge of the extra ring. Only the front edge turns orange.
 4. In the top menu click **Select → Select Loops → Edge Loops**. Now the whole ring turns orange.
 5. Right-click on the column and choose **Dissolve Edges**. The ring disappears.
 6. If you want it back, use the **Loop Cut** tool again.
@@ -96,7 +96,7 @@ If your toolbar only shows small icons, you can make it show the names too.
 [▶ Watch this part (2:57)](https://youtu.be/lxKNAoFo2Wk?t=177)
 
 1. Select a whole ring using **Select → Select Loops → Edge Loops**, like in Part 3. The ring turns orange all the way around.
-2. Click the **Scale** tool. Coloured handles appear on the ring.
+2. Click the **Scale** ![Scale tool](../../assets/blender5.3/icon-tool-scale.png) tool. Coloured handles appear on the ring.
 3. Drag the **blue** handle part toward the centre. The ring pulls in and the column gets thinner there.
 
 - [ ] One section of the column is skinnier than the rest
@@ -106,7 +106,7 @@ If your toolbar only shows small icons, you can make it show the names too.
 [▶ Watch this part (3:16)](https://youtu.be/lxKNAoFo2Wk?t=196)
 
 1. Use the **Loop Cut** tool to add a new ring near the bottom. Right after you add it, it is already selected (orange).
-2. Click the **Move** tool. Red, green and blue arrows appear.
+2. Click the **Move** ![Move tool](../../assets/blender5.3/icon-tool-move.png) tool. Red, green and blue arrows appear.
 3. Drag the **blue** arrow. The ring slides only up or down.
 4. To move a different ring, click one of its edges, then use **Select → Select Loops → Edge Loops** so the whole ring is selected before you move it.
 
@@ -120,7 +120,7 @@ If your toolbar only shows small icons, you can make it show the names too.
 2. Hold **Shift** and click an edge of a second ring. Both edges turn orange.
 3. Click **Select → Select Loops → Edge Loops**. Both rings are now selected all the way around.
 4. To check, hold the **middle mouse button** and drag to spin your view. Both rings should be orange on every side.
-5. Click the **Scale** tool and drag the blue handle part in. Both rings squeeze together.
+5. Click the **Scale** ![Scale tool](../../assets/blender5.3/icon-tool-scale.png) tool and drag the blue handle part in. Both rings squeeze together.
 
 - [ ] Two rings are orange all the way around
 - [ ] Scaling changed both rings at the same time

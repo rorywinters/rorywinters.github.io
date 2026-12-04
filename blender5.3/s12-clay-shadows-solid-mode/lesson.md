@@ -43,7 +43,7 @@ This lesson has no amber or red settings.
 
 | Thing | Where on the screen |
 | --- | --- |
-| **Preferences** | **Edit → Preferences**, then **Viewport** on the left |
+| **Preferences** ![Preferences icon](../../assets/blender5.3/icon-preferences.png) | **Edit → Preferences**, then **Viewport** on the left |
 | **Viewport Shading** popover | 3D Viewport header, top-right: the ▾ beside the four shading circles |
 | **Render Properties** ![Render Properties icon: a camera back](../../assets/blender/icon-render-properties.png) | Properties editor, near the top |
 
@@ -80,7 +80,7 @@ Matcap | Lighting MatCap · pick a clay ball · render clay_matcap.png
 | Cone | X `-2`, Z `1` |
 
 1. Choose **File → New → General** and delete the cube.
-2. Add each object from the table with **Add → Mesh** and type its values in the Sidebar Item tab.
+2. Add each object from the table with **Add → Mesh** ![Mesh icon](../../assets/blender5.3/svg/icon-add-mesh.svg) and type its values in the Sidebar Item tab.
 
 ### 2B · Shadows in Solid mode
 

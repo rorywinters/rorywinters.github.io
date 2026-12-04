@@ -50,8 +50,8 @@ You look at the push-in from Lesson 1 as a curve and learn to control how it spe
 | --- | --- |
 | **Editor Type** button | The first button at the left end of the Timeline's header (a clock icon with a small arrow). It switches the Timeline to another editor. |
 | **Graph Editor** | Takes the Timeline's place at the bottom of the window once you pick it with the Editor Type button. |
-| **Object Properties** | Properties editor (bottom-right), the orange square icon |
-| **Outliner**, **N panel**, **Output Properties** | Same places as in Lesson 1 |
+| **Object Properties** ![Object Properties icon](../../assets/blender5.3/icon-tab-object.png) | Properties editor (bottom-right), the orange square icon |
+| **Outliner**, **N panel**, **Output Properties** ![Output Properties icon: a printer](../../assets/blender/icon-output-properties.png) | Same places as in Lesson 1 |
 
 If the Graph Editor is too short to see, drag its top edge up.
 
@@ -131,7 +131,7 @@ The yellow and green Location boxes in the N panel turn grey again, and the S-cu
 2. In the Outliner, double-click its name (**Empty**), type **Orbit Pivot** and press **Enter**.
 3. In the N panel, type the Location values from the table. The cross rises into the middle of the globe.
 
-> **Pick the right one:** choose **Empty → Plain Axes**, not **Add → Mesh**. A mesh would show up in your video; an Empty never does.
+> **Pick the right one:** choose **Empty → Plain Axes**, not **Add → Mesh** ![Mesh icon](../../assets/blender5.3/svg/icon-add-mesh.svg). A mesh would show up in your video; an Empty never does.
 
 ### 2C · Attach the camera
 
@@ -146,10 +146,10 @@ The yellow and green Location boxes in the N panel turn grey again, and the S-cu
 |  | Z | 0° |
 
 1. Click **Camera** in the Outliner.
-2. Open **Object Properties** (the orange square icon in the Properties editor) and open the **Relations** panel with its **▶** arrow.
+2. Open **Object Properties** ![Object Properties icon](../../assets/blender5.3/icon-tab-object.png) (the orange square icon in the Properties editor) and open the **Relations** panel with its **▶** arrow.
 3. Click the **Parent** box and choose **Orbit Pivot**. A dashed line now joins the camera to the pivot, and in the Outliner the camera moves inside Orbit Pivot.
 4. In the N panel, type the camera's Location and Rotation from the table.
-5. Look through the camera (**View → Cameras → Active Camera**). The globe sits in the middle of the frame with the room behind it.
+5. Look through the camera (**View → Cameras → Active Camera** ![Camera view button: a small movie camera](../../assets/blender5.3/icon-nav-camera-view.png)). The globe sits in the middle of the frame with the room behind it.
 
 These numbers are now measured **from the pivot**, not from the middle of the floor. Y −3 means 3 m in front of the globe, and Z 1.2 means 1.2 m above it. A 3 m circle keeps the camera inside the walls all the way around.
 
@@ -165,13 +165,13 @@ These numbers are now measured **from the pivot**, not from the middle of the fl
 3. Go to frame **1**. Hover over the **Rotation** boxes in the N panel and press **I**. They turn yellow.
 4. Go to frame **240**. Type **360** in **Rotation Z**. The box turns orange.
 5. Hover over the Rotation boxes and press **I**. They turn yellow.
-6. Click **Play**. The camera swings all the way around the globe, but it creeps at the start and end.
+6. Click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg). The camera swings all the way around the globe, but it creeps at the start and end.
 
 ### 2E · Make it steady
 
 1. Switch the Timeline to the **Graph Editor** again (**Editor Type → Graph Editor**). With **Orbit Pivot** selected you see its Z Rotation as an S-curve.
 2. Choose **Select → All**, then **Key → Interpolation Mode → Linear**. The S-curve becomes a straight line.
-3. Click **Play**. The camera circles at one steady speed and loops smoothly from frame 240 back to frame 1.
+3. Click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg). The camera circles at one steady speed and loops smoothly from frame 240 back to frame 1.
 4. Switch back to the **Timeline** (**Editor Type → Timeline**).
 
 > **Looks small?** If the camera passes through a wall or the bookshelf, the circle is too big. Change the camera's **Location Y** closer to 0, for example **−2.8** (2C), and play again.
@@ -185,7 +185,7 @@ Use the same settings as [Lesson 1, Part 4](../camera-1-push-in/#part4). Only th
 
 | Where | Field | Value |
 | --- | --- | --- |
-| **Render Properties** | Render Engine | EEVEE |
+| **Render Properties** ![Render Properties icon: a camera back](../../assets/blender/icon-render-properties.png) | Render Engine | EEVEE |
 | **Output → Format** | % (amber) | 50% for tests, 100% for the final |
 | **Output → Frame Range** | End | 240 |
 | **Output → Output** | Media Type | Video |

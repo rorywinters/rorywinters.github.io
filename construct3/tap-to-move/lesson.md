@@ -28,7 +28,7 @@ Arrow keys don't work on a phone, and on-screen buttons fill a small screen. In 
 
 | Word | Meaning |
 | --- | --- |
-| **On any touch start** | A Touch trigger that runs the moment a finger touches anywhere on the screen. |
+| **On any touch start** ![Trigger: green arrow](../../assets/construct3/icon-trigger.png) | A Touch trigger that runs the moment a finger touches anywhere on the screen. |
 | **Touch.X / Touch.Y** | Where on the layout the finger touched. |
 | **Tap to move** | A way to play where you touch a spot and the character goes there by itself. |
 
@@ -76,8 +76,8 @@ Turn faster | Rover Pathfinding Rotate speed 720
 
 ### 2A · Remove 8 Direction
 
-1. Click the **rover**. Click the blue **Behaviors** link. The window reads **Rover behaviors** and lists **8 Direction**.
-2. Right-click **8 Direction** and choose **Delete**, the same way you removed Solid from the log in [Lesson 3, step 2A](../jump-thru-moving-platforms/#part2). The list is empty.
+1. Click the **rover**. Click the blue **Behaviors** link. The window reads **Rover behaviors** and lists **8 Direction** ![8 Direction icon](../../assets/construct3/icon-8-direction.png).
+2. Right-click **8 Direction** ![8 Direction icon](../../assets/construct3/icon-8-direction.png) and choose **Delete**, the same way you removed Solid from the log in [Lesson 3, step 2A](../jump-thru-moving-platforms/#part2). The list is empty.
 
 ### 2B · Add Pathfinding
 
@@ -92,7 +92,7 @@ Quick notes: the same settings as the ghost, except the rover is faster and **do
 
 1. Still in **Rover behaviors**, click **Add new behavior** → **Pathfinding** → **Add**. Close the window.
 2. Under **Pathfinding** in the Properties Bar, type **100** in **Max speed** and **16** in **Cell size**, set **Rotate object** to **Yes**, and check **Obstacles** reads **Solids**.
-3. **Preview**. The arrow keys no longer move the rover. That's expected: Part 3 adds the tap.
+3. **Preview** ![Preview button](../../assets/construct3/icon-preview.png). The arrow keys no longer move the rover. That's expected: Part 3 adds the tap.
 
 - [ ] Rover behaviors lists **Pathfinding** and not 8 Direction
 - [ ] The arrow keys don't move the rover any more
@@ -111,10 +111,10 @@ Quick notes: the same settings as the ghost, except the rover is faster and **do
 | Touch → **On any touch start** ![Trigger: green arrow](../../assets/construct3/icon-trigger.png) | Rover → **Find path** → X `Touch.X`, Y `Touch.Y` |
 | Rover → **On path found** ![Trigger: green arrow](../../assets/construct3/icon-trigger.png) | Rover → **Move along path** |
 
-1. Click the **Event sheet 1** tab. **Add event** → **Touch** → **On any touch start**.
+1. Click the **Event sheet 1** tab. **Add event** → **Touch** → **On any touch start** ![Trigger: green arrow](../../assets/construct3/icon-trigger.png).
 2. **Add action** → **Rover** → **Find path**. X: `Touch.X`. Y: `Touch.Y`. **Done**.
-3. **Add event** → **Rover** → **On path found**. **Add action** → **Rover** → **Move along path**.
-4. **Preview**. Click a spot on the floor. The rover turns and drives there, going round the walls. Click near the coin to win; keep clicking to stay away from the ghost.
+3. **Add event** → **Rover** → **On path found** ![Trigger: green arrow](../../assets/construct3/icon-trigger.png). **Add action** → **Rover** → **Move along path**.
+4. **Preview** ![Preview button](../../assets/construct3/icon-preview.png). Click a spot on the floor. The rover turns and drives there, going round the walls. Click near the coin to win; keep clicking to stay away from the ghost.
 
 > **Pick the right one:** use **Rover → On path found** for this event, not the ghost's. Each object has its own On path found.
 

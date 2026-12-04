@@ -145,7 +145,7 @@ In this part you write the **.h** file once, with everything the whole lesson ne
 2. Type **StaticMeshActor** in the search box, click it, then **Next**.
 3. Type **MoveCube** in **Name**. Exactly that. Click **Create Class**.
 
-> **Pick the right one:** **StaticMeshActor** from **All Classes**, not **Actor** from Common Classes. When it is right, the next screen's heading reads **Name Your New Static Mesh Actor**.
+> **Pick the right one:** **StaticMeshActor** from **All Classes**, not **Actor** ![Actor icon: a grey ball on a stand](../../assets/unreal/icon-place-actor.png) from Common Classes. When it is right, the next screen's heading reads **Name Your New Static Mesh Actor**.
 
 **What changed:** Visual Studio opens **MoveCube.h** and **MoveCube.cpp**. If a **File Modification Detected** box appears, click **Reload All**.
 
@@ -256,7 +256,7 @@ Your first program is **line 20**: one line that jumps the cube 5 m left. Visual
 | **Transform**             | Location    | 0.0, 0.0, 50.0 |
 
 1. In the Content Browser, open **C++ Classes → CubeMove**. Drag **MoveCube** into the viewport and let go over the floor. **MoveCube** appears in the **Outliner** ![Outliner icon: three lines like a list](../../assets/unreal/icon-outliner-tab.png), but you can't see anything yet: it has no shape.
-2. In **Details**, find **Static Mesh**, click its dropdown and type **Cube**. Pick **Cube**. A white cube appears.
+2. In **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png), find **Static Mesh**, click its dropdown and type **Cube**. Pick **Cube**. A white cube appears.
 
 > **Can't find Cube?** In that dropdown, click the gear (**View Options**) and tick **Show Engine Content**. Pick the one named exactly **Cube**, not **Shape_Cube** or **1M_Cube**.
 >
@@ -443,7 +443,7 @@ Save, **Compile**, **Simulate**. The cube slides left for 5 seconds and stops. *
 | Distance           | 800.0 |
 | Speed              | 200.0 |
 
-1. With Simulate **stopped**, click the cube. In **Details**, find **Movement**: **Distance 500**, **Speed 100**. These show because of UPROPERTY(EditAnywhere) in the .h file.
+1. With Simulate **stopped**, click the cube. In **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png), find **Movement**: **Distance 500**, **Speed 100**. These show because of UPROPERTY(EditAnywhere) in the .h file.
 2. Type the values from the table. Both are green: safe to change.
 3. **Simulate**. The cube goes 8 m in 4 seconds and stops at **Y = -800**.
 

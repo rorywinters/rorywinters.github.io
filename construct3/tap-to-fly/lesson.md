@@ -6,14 +6,14 @@ demo: ../demos/tap-to-fly/
 demothumb: ../demos/tap-to-fly/thumb.png
 blurb: A one-touch phone game. Gravity pulls the bird down; every tap flaps it up. Pairs of pipes with a gap at a random height slide in from the right. Squeeze through as many as you can. About one class period.
 ---
-A quick game that needs only one finger. The bird uses the **Bullet** behaviour with **Gravity**, so it falls on its own; each tap sends it upward. Every 2 seconds, two pipes are created with a gap between them at a random height and slide to the left. Hit a pipe or the ground and it starts again. These steps are for Construct 3 in the browser ([editor.construct.net](https://editor.construct.net/)).
+A quick game that needs only one finger. The bird uses the **Bullet** ![Bullet icon](../../assets/construct3/icon-bullet.png) behaviour with **Gravity**, so it falls on its own; each tap sends it upward. Every 2 seconds, two pipes are created with a gap between them at a random height and slide to the left. Hit a pipe or the ground and it starts again. These steps are for Construct 3 in the browser ([editor.construct.net](https://editor.construct.net/)).
 
 @figure ../../piskel/lesson-11-bird-pipe/img/bird.gif The bird you bring in. It flaps all the time in the game.
 
 ### About this lesson
 
 - **Learning objective:** We are learning to use gravity and a single tap to control a character.
-- **Prior knowledge:** [Construct 3 Lesson 20: Space Shooter 4](../tough-rocks/). From [Lesson 18](../falling-rocks/): **Create object** with **random()**, Bullet, Destroy outside layout. From [Lesson 16](../tap-to-move/#part3): **On any touch start**.
+- **Prior knowledge:** [Construct 3 Lesson 20: Space Shooter 4](../tough-rocks/). From [Lesson 18](../falling-rocks/): **Create object** with **random()**, Bullet, Destroy outside layout. From [Lesson 16](../tap-to-move/#part3): **On any touch start** ![Trigger: green arrow](../../assets/construct3/icon-trigger.png).
 - **Files you need:** **bird.png** and **pipe.png** from [Piskel Lesson 11: Bird and Pipe](../../piskel/lesson-11-bird-pipe/).
 - **Time:** about one class period.
 
@@ -97,7 +97,7 @@ Harder | Pipe Bullet Speed 160 · Every 1.6 seconds
 | Position | 160, 180 |
 | Size | 32, 32 |
 
-1. Insert a **Sprite** named **Bird**. In the Animations Editor, **Import Frames → From Sheet** → **bird.png**, Columns **2**, 16 × 16, **Add all frames**, **Import frames**. Delete the empty frame 0. **Animation 1**: Speed **6**, Loop on. Close the editor.
+1. Insert a **Sprite** named **Bird**. In the Animations Editor, **Import Frames → From Sheet** → **bird.png**, Columns **2**, 16 × 16, **Add all frames** ![Add all frames button](../../assets/construct3/icon-add-all-frames.png), **Import frames**. Delete the empty frame 0. **Animation 1**: Speed **6**, Loop on. Close the editor.
 2. Type **Position 160, 180** and **Size 32, 32**. The bird flaps on the left, halfway up.
 
 ### 2B · Gravity
@@ -108,9 +108,9 @@ Harder | Pipe Bullet Speed 160 · Every 1.6 seconds
 | Gravity | 900 |
 | Set angle | unticked |
 
-1. **Behaviors** → **Add new behavior** → **Bullet** → **Add**. Close the window.
-2. Under **Bullet**, type **0** in **Speed** and **900** in **Gravity**, and untick **Set angle**.
-3. **Preview**. The bird drops off the bottom of the screen, faster and faster.
+1. **Behaviors** → **Add new behavior** → **Bullet** ![Bullet icon](../../assets/construct3/icon-bullet.png) → **Add**. Close the window.
+2. Under **Bullet** ![Bullet icon](../../assets/construct3/icon-bullet.png), type **0** in **Speed** and **900** in **Gravity**, and untick **Set angle**.
+3. **Preview** ![Preview button](../../assets/construct3/icon-preview.png). The bird drops off the bottom of the screen, faster and faster.
 
 ### 2C · Flap on a tap
 
@@ -120,13 +120,13 @@ Harder | Pipe Bullet Speed 160 · Every 1.6 seconds
 | | Bird → **Set speed** (Bullet) → 300 |
 
 1. Insert **Touch** and turn **Use mouse input** on.
-2. **Event sheet 1** → **Add event** → **Touch** → **On any touch start**.
+2. **Event sheet 1** → **Add event** → **Touch** → **On any touch start** ![Trigger: green arrow](../../assets/construct3/icon-trigger.png).
 3. **Add action** → **Bird** → **Set angle of motion** (Bullet) → **270**. **Add action** → **Bird** → **Set speed** (Bullet group) → **300**.
-4. **Preview**. Click again and again: each click throws the bird upward, and gravity pulls it back down. Find the rhythm that keeps it in the middle.
+4. **Preview** ![Preview button](../../assets/construct3/icon-preview.png). Click again and again: each click throws the bird upward, and gravity pulls it back down. Find the rhythm that keeps it in the middle.
 
-> **Pick the right one:** there are two **Set speed** actions for Bird; use the one in the **Bullet** group, as in [Pong, step 6B](../../pong/#part6).
+> **Pick the right one:** there are two **Set speed** actions for Bird; use the one in the **Bullet** ![Bullet icon](../../assets/construct3/icon-bullet.png) group, as in [Pong, step 6B](../../pong/#part6).
 
-- [ ] Bird behaviors lists **Bullet** with Speed 0, Gravity 900, Set angle unticked
+- [ ] Bird behaviors lists **Bullet** ![Bullet icon](../../assets/construct3/icon-bullet.png) with Speed 0, Gravity 900, Set angle unticked
 - [ ] In Preview, each click flaps the bird up and it falls in between
 
 ## Part 3 · Pipes
@@ -144,7 +144,7 @@ Harder | Pipe Bullet Speed 160 · Every 1.6 seconds
 Quick notes: 32 × 400 stretches the 16 × 16 piece 25 times taller; the stripes go straight down, so it still looks right.
 
 1. Insert a **Sprite** named **Pipe** → **Load an image from a file** → **pipe.png**. Close the editor. Type **Size 32, 400**.
-2. **Behaviors**: add **Bullet** (Speed **120**, untick **Set angle**) and **Destroy outside layout**.
+2. **Behaviors**: add **Bullet** ![Bullet icon](../../assets/construct3/icon-bullet.png) (Speed **120**, untick **Set angle**) and **Destroy outside layout**.
 3. Type **Position -100, -100**. The pipe moves outside the layout as the pattern, as in [Lesson 17, Part 3](../space-ship-fires/#part3).
 
 ### 3B · A pair every 2 seconds
@@ -170,7 +170,7 @@ Quick notes: GapY is the middle of the gap. Each pipe is 400 tall, so its middle
 1. On Event sheet 1, add the global variables **GapY** and **Score** (Number, 0). On Layout 1, insert the **ScoreText** Text with the values in the first table.
 2. **Add event** → **System** → **Every X seconds** → **2**.
 3. Add the seven actions from the second table, in order.
-4. **Preview**. Every 2 seconds a top pipe and a bottom pipe slide in from the right with a gap between them, each pair at a different height. The number at the top counts the pairs. Flap through the gaps.
+4. **Preview** ![Preview button](../../assets/construct3/icon-preview.png). Every 2 seconds a top pipe and a bottom pipe slide in from the right with a gap between them, each pair at a different height. The number at the top counts the pairs. Flap through the gaps.
 
 - [ ] Every 2 seconds a pair of pipes slides in with a gap at a random height
 - [ ] The score at the top goes up with each pair
@@ -184,7 +184,7 @@ Quick notes: GapY is the middle of the gap. Each pipe is 400 tall, so its middle
 
 1. **Add event** → **Bird** → **On collision with another object** → **Pipe**. Add **System → Set value → Score, 0** and **System → Restart layout**.
 2. **Add event** → **Bird** → **Compare Y** → **>** (Greater than) → **370**, as in [Lesson 1, Part 4](../platformer-outside-assets/#part4). Add the same two actions.
-3. **Preview**. Hit a pipe, or stop clicking and fall: the game starts again at 0.
+3. **Preview** ![Preview button](../../assets/construct3/icon-preview.png). Hit a pipe, or stop clicking and fall: the game starts again at 0.
 
 - [ ] Hitting a pipe restarts the game
 - [ ] Falling below the screen restarts the game

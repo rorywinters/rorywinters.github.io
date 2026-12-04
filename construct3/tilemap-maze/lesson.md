@@ -6,7 +6,7 @@ demo: ../demos/maze/
 demothumb: ../demos/maze/thumb.png
 blurb: Start a new top-down game. Paint a maze with a Tilemap and your Piskel tiles, make the walls solid, and drive the rover through it with the arrow keys to the coin at the end. About one class period.
 ---
-This is a new game. You paint a maze with a **Tilemap**, an object that draws a whole grid of tiles from one small tileset picture. The walls get the **Solid** behaviour, the rover gets **8 Direction** set to four directions, and one event says **You escaped!** when the rover reaches the coin. These steps are for Construct 3 in the browser ([editor.construct.net](https://editor.construct.net/)).
+This is a new game. You paint a maze with a **Tilemap**, an object that draws a whole grid of tiles from one small tileset picture. The walls get the **Solid** behaviour, the rover gets **8 Direction** ![8 Direction icon](../../assets/construct3/icon-8-direction.png) set to four directions, and one event says **You escaped!** when the rover reaches the coin. These steps are for Construct 3 in the browser ([editor.construct.net](https://editor.construct.net/)).
 
 @figure maze-plan.png The maze you'll paint: bush border, brick walls, the rover top-left and the coin bottom-right.
 
@@ -15,7 +15,7 @@ This is a new game. You paint a maze with a **Tilemap**, an object that draws a 
 ### About this lesson
 
 - **Learning objective:** We are learning to build a level from tiles and to drive a top-down character through it.
-- **Prior knowledge:** [Construct 3 Lesson 13: Save the Best Score](../best-score/) (you finished the platformer). From [Pong](../../pong/): **8 Direction** and **Load an image from a file**. From [Lesson 1](../platformer-outside-assets/#part2): **Sampling Nearest**.
+- **Prior knowledge:** [Construct 3 Lesson 13: Save the Best Score](../best-score/) (you finished the platformer). From [Pong](../../pong/): **8 Direction** ![8 Direction icon](../../assets/construct3/icon-8-direction.png) and **Load an image from a file**. From [Lesson 1](../platformer-outside-assets/#part2): **Sampling Nearest**.
 - **Files you need:** **maze-tiles.png** and **rover.png** from [Piskel Lesson 7: Maze Tiles and Rover](../../piskel/lesson-07-maze-tiles-rover/), and **coin.png** from [Piskel Lesson 3](../../piskel/lesson-03-spinning-coin/).
 - **Time:** about one class period.
 
@@ -208,10 +208,10 @@ Quick notes: 40, 40 is the middle of tile (2, 2). Set angle turns the rover to f
 1. Double-click an empty floor spot → **Sprite** → Name **Rover** → **Insert** → click the layout. In the Animations Editor, click **Load an image from a file** (folder icon) → **rover.png**. Close the editor.
 2. Type **Position 40, 40** and **Size 16, 16**. The rover sits in the top-left corridor.
 3. **Behaviors** → **Add new behavior** → **8 Direction** ![8 Direction icon](../../assets/construct3/icon-8-direction.png) (Movements group) → **Add**. Close the window.
-4. In the Properties Bar under **8 Direction**, type **100** in **Max speed**, set **Directions** to **4 directions**, and **Set angle** to **90-degree intervals**.
-5. **Preview**. Drive with the arrow keys. The rover turns to face each way it drives, stops at the bricks and bushes, and can't go diagonally.
+4. In the Properties Bar under **8 Direction** ![8 Direction icon](../../assets/construct3/icon-8-direction.png), type **100** in **Max speed**, set **Directions** to **4 directions**, and **Set angle** to **90-degree intervals**.
+5. **Preview** ![Preview button](../../assets/construct3/icon-preview.png). Drive with the arrow keys. The rover turns to face each way it drives, stops at the bricks and bushes, and can't go diagonally.
 
-- [ ] Rover behaviors lists **8 Direction** with Max speed 100 and 4 directions
+- [ ] Rover behaviors lists **8 Direction** ![8 Direction icon](../../assets/construct3/icon-8-direction.png) with Max speed 100 and 4 directions
 - [ ] In Preview the rover drives with the arrow keys, faces the way it moves and can't go through walls
 
 ## Part 5 · The goal
@@ -237,7 +237,7 @@ Quick notes: 40, 40 is the middle of tile (2, 2). Set angle turns the rover to f
 1. Click the **Event sheet 1** tab. **Add event** → **Rover** → **On collision with another object** → **Coin** → **Done**.
 2. **Add action** → **Coin** → **Destroy**.
 3. **Add action** → **WinText** → **Set text** → `"You escaped!"` → **Done**.
-4. **Preview**. Drive the zig-zag to the coin. It vanishes and **You escaped!** appears in the middle.
+4. **Preview** ![Preview button](../../assets/construct3/icon-preview.png). Drive the zig-zag to the coin. It vanishes and **You escaped!** appears in the middle.
 
 - [ ] Event sheet 1 has **Rover On collision with Coin** with 2 actions
 - [ ] In Preview, reaching the coin shows **You escaped!**

@@ -55,7 +55,7 @@ Part 9 · Export to Unreal
 | X, Y and Z together | 3 |
 
 1. Start a new **General** file and click the default cube.
-2. Click the **UV Editing** tab at the top of Blender. The **UV Editor** opens on the left and the 3D viewport on the right. Check the 3D viewport says **Edit Mode** at the top left. If it doesn't, choose **Edit Mode** from the mode menu. (Shortcut: Tab)
+2. Click the **UV Editing** tab at the top of Blender. The **UV Editor** opens on the left and the 3D viewport on the right. Check the 3D viewport says **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg) at the top left. If it doesn't, choose **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg) from the mode menu. (Shortcut: Tab)
 3. Hover over the 3D viewport and choose **Select → All**. (Shortcut: A)
 4. Choose **Mesh → Transform → Scale**, type **3** and press **Enter**. The cube grows to 3 times its size in every direction. (Shortcut: S, 3, Enter)
 
@@ -91,7 +91,7 @@ Each side is now a 3 × 3 grid of squares.
 | Name | Walls |
 | Base Color | **Image Texture** → `apartment_window_tile.png` |
 
-1. Open **Material Properties** (red-and-white sphere at the bottom of the tab icons).
+1. Open **Material Properties** ![Material Properties icon](../../assets/blender5.3/icon-tab-material.png) (red-and-white sphere at the bottom of the tab icons).
 2. Click **New** and rename the material **Walls**.
 3. Under **Surface**, click the small yellow dot to the left of **Base Color** and choose **Image Texture**.
 4. Click **Open** and choose `apartment_window_tile.png`.
@@ -125,7 +125,7 @@ Reset can turn the picture a different way on some faces.
 2. Click a face with a sideways window, then hold **Shift** and click any others turned the same way.
 3. In the UV Editor, turn off the two-arrow **Sync Selection** icon at the top left. Now only the faces you picked show there.
 4. Hover over the UV Editor, choose **Select → All**, then **UV → Transform → Rotate**, type **90** and press **Enter**. The windows turn upright. (Shortcut: A, then R, 90, Enter)
-5. If the window is now upside down, choose **Edit → Undo**, then rotate by **−90** instead. (Shortcut: Ctrl+Z)
+5. If the window is now upside down, choose **Edit → Undo** ![Undo icon: a curved arrow pointing back](../../assets/blender5.3/svg/icon-edit-undo.svg), then rotate by **−90** instead. (Shortcut: Ctrl+Z)
 
 While you are still rotating, a right-click cancels it. After you press **Enter**, use **Undo** instead.
 
@@ -138,7 +138,7 @@ While you are still rotating, a right-click cancels it. After you press **Enter*
 Each new tile gets its own material slot. The steps are the same each time:
 
 1. In **Face Select**, click the squares from the table. Hold **Shift** to add to the selection.
-2. In **Material Properties**, click **+** beside the material list, then **New**, and rename it.
+2. In **Material Properties** ![Material Properties icon](../../assets/blender5.3/icon-tab-material.png), click **+** beside the material list, then **New**, and rename it.
 3. Click **Assign**. The squares turn plain white or grey.
 4. Click the yellow dot beside **Base Color**, choose **Image Texture**, click **Open**, and choose the image. The tile appears on those squares.
 
@@ -218,7 +218,7 @@ You export the building as an FBX file so the mesh, materials and textures come 
 | File name | `apartment_building.fbx` |
 
 1. Save your `.blend` file. (Shortcut: Ctrl+S)
-2. Return to **Object Mode** and click the building to select it. (Shortcut: Tab)
+2. Return to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) and click the building to select it. (Shortcut: Tab)
 3. Choose **Object → Apply → All Transforms**. (Shortcut: Ctrl+A → All Transforms)
 4. Choose **File → Export → FBX (.fbx)** and set the options from the table.
 5. Type the file name and click **Export FBX**.

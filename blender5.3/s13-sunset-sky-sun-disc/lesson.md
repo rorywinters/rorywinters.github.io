@@ -62,7 +62,7 @@ Night | Elevation −5° · add a Point light as a lamp
 ## Part 1 · A sky
 
 1. Open your clay scene (or any scene with a floor and shapes). Open **Render Properties** and set **Render Engine** to **EEVEE**.
-2. Click the **Light** in the Outliner and choose **Object → Delete**. The sun in the sky will light the scene instead.
+2. Click the **Light** in the Outliner and choose **Object → Delete** ![Delete icon](../../assets/blender5.3/icon-delete-x.png). The sun in the sky will light the scene instead.
 3. Open **World Properties**. Under **Surface**, click the round button beside **Color** and choose **Sky Texture**.
 4. Make sure **Sun Disc** is ticked.
 
@@ -74,7 +74,7 @@ Night | Elevation −5° · add a Point light as a lamp
 | --- | --- |
 | Sun Elevation | `60`° |
 
-1. Click the **Rendered** viewport shading button. The background is a blue sky, and the scene is lit.
+1. Click the **Rendered** ![Rendered icon](../../assets/blender5.3/icon-shading-rendered.png) viewport shading button. The background is a blue sky, and the scene is lit.
 2. Set **Sun Elevation** to `60`. The sun is high: shadows are short and the light is white.
 
 - [ ] Rendered view shows a blue sky and short shadows

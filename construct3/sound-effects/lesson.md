@@ -32,7 +32,7 @@ Games feel alive when they make noise. You make three retro sound effects at **s
 | **Sound effect** | A short sound that plays when something happens, like a coin pickup. |
 | **WAV** | A sound file type. sfxr.me saves WAV files, and Construct 3 converts them when you import. |
 | **Audio object** | The object that plays sounds. Like Keyboard and Touch, it isn't a picture. |
-| **On jump** | A Platform trigger that runs at the moment the player jumps, whether from a key or a button. |
+| **On jump** ![Trigger: green arrow](../../assets/construct3/icon-trigger.png) | A Platform trigger that runs at the moment the player jumps, whether from a key or a button. |
 | **Volume (dB)** | How loud a sound plays. **0** is its normal loudness; negative numbers like **-10** are quieter. |
 
 ### Asset library
@@ -53,7 +53,7 @@ Example sounds, if you can't use sfxr.me. **Right-click** a file name and choose
 | Amber | Changes how the game plays or how loud it is. Use the value given first. |
 | Red | Uses part of the free-edition event limit, or breaks the game if it's wrong. |
 
-The **Volume** values (Part 4) are amber. The **On jump** event (Part 4) is red: it's one more of your free events (15 in all).
+The **Volume** values (Part 4) are amber. The **On jump** ![Trigger: green arrow](../../assets/construct3/icon-trigger.png) event (Part 4) is red: it's one more of your free events (15 in all).
 
 ### Where things are
 
@@ -146,7 +146,7 @@ Win sound | Win's sheet: On start of layout → Audio Play coin, Volume 0
 | --- | --- | --- | --- |
 | New | Player → **On jump** ![Trigger: green arrow](../../assets/construct3/icon-trigger.png) (Platform) | Audio → **Play** → jump | -10 |
 
-1. **Add event** → **Player** → **On jump** (in the **Platform** group; it has a green trigger arrow) → it's added straight away.
+1. **Add event** → **Player** → **On jump** ![Trigger: green arrow](../../assets/construct3/icon-trigger.png) (in the **Platform** ![Platform behaviour icon: an orange running figure](../../assets/construct3/icon-platform-behavior.png) group; it has a green trigger arrow) → it's added straight away.
 2. **Add action** → **Audio** → **Play** → **jump**, not looping, Volume **-10**, Tag empty → **Done**.
 
 > **What changed:** On jump runs for every jump, from the Up arrow key and from the ▲ button, so one event covers both. The jump plays often, so -10 makes it quieter than the coin.
@@ -155,7 +155,7 @@ Win sound | Win's sheet: On start of layout → Audio Play coin, Volume 0
 
 1. Find the hit event from Lesson 7: **Player is overlapping Slime** with **✗ Player is flashing**.
 2. **Add action** on it → **Audio** → **Play** → **hurt**, not looping, Volume **0**, Tag empty → **Done**. The hit event now has 4 actions.
-3. Click the **Title** tab and **Preview**. Click Play. Jump: bleep. Grab a coin: ding. Touch a slime: crunch.
+3. Click the **Title** tab and **Preview** ![Preview button](../../assets/construct3/icon-preview.png). Click Play. Jump: bleep. Grab a coin: ding. Touch a slime: crunch.
 
 > **Test tip:** browsers stay silent until you click or tap the page once. Your first click on **Play** does that, so the sounds work from then on.
 
@@ -175,7 +175,7 @@ Win sound | Win's sheet: On start of layout → Audio Play coin, Volume 0
 
 Optional. A sound when you win.
 
-1. Open **Event sheet 2** (the Win layout's sheet). On the **On start of layout** event, **Add action** → **Audio** → **Play** → **coin**, not looping, Volume **0**.
+1. Open **Event sheet 2** (the Win layout's sheet). On the **On start of layout** ![Trigger: green arrow](../../assets/construct3/icon-trigger.png) event, **Add action** → **Audio** → **Play** → **coin**, not looping, Volume **0**.
 2. Want a different win sound? Make one at [sfxr.me](https://sfxr.me/) with **Powerup**, save it as **win.wav**, import it into **Sounds**, and pick **win** instead.
 
 ## Troubleshooting
@@ -184,7 +184,7 @@ Optional. A sound when you win.
 | --- | --- |
 | No sound at all | Click the game once first (browsers block sound until then). Check the laptop's volume and your headphones. |
 | One sound is missing | Its **Play** action is missing or picks the wrong file. Check 4A–4C. |
-| The jump sound plays twice | There are two **On jump** events. Delete one. |
+| The jump sound plays twice | There are two **On jump** ![Trigger: green arrow](../../assets/construct3/icon-trigger.png) events. Delete one. |
 | The sound plays late | It's in the **Music** folder. Right-click it in Music → **Delete**, then import it into **Sounds** (3A). |
 | **Audio** isn't in the Add action list | Insert the Audio object first (3B). |
 | A sound is far too loud | Type a negative Volume, like **-10** (4B). |

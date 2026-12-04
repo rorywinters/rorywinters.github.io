@@ -75,4 +75,4 @@ Optional. Do the full lesson: [Ripple Editing in the Video Sequencer](../s07-rip
 | Problem | Fix |
 | --- | --- |
 | The new option isn't there | Check **Blender menu → Splash Screen** (the Blender logo at the far left of the top bar) says 5.3. |
-| Something else changed | Choose **Edit → Undo** and try the step again. |
+| Something else changed | Choose **Edit → Undo** ![Undo icon: a curved arrow pointing back](../../assets/blender5.3/svg/icon-edit-undo.svg) and try the step again. |

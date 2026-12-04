@@ -43,7 +43,7 @@ The **pole on columns 2 and 3** (Parts 4 and 5) is amber: it must be in the same
 
 ### Where things are
 
-Same places as in [Piskel Lesson 3](../lesson-03-spinning-coin/): tools far left, **Frames** column and **Add new frame** left of the canvas, **Preview** top-right, **Resize**, **Settings**, **Save** and **Export** icons down the far right edge, yellow **mouse position** bottom-right. Row and column numbers **count from 0**, like the yellow counter.
+Same places as in [Piskel Lesson 3](../lesson-03-spinning-coin/): tools far left, **Frames** column and **Add new frame** left of the canvas, **Preview** top-right, **Resize** ![Resize icon](../../assets/piskel/icon-resize.png), **Settings** ![Settings icon: a gear](../../assets/piskel/icon-settings.png), **Save** ![Save icon: a floppy disk](../../assets/piskel/icon-save.png) and **Export** ![Export icon](../../assets/piskel/icon-export.png) icons down the far right edge, yellow **mouse position** bottom-right. Row and column numbers **count from 0**, like the yellow counter.
 
 ```brief
 Part 1 · Set up Piskel
@@ -74,7 +74,7 @@ Broken heart | Right after Part 3 · Pen #5A0A14 | col 7 rows 6, 8, 10 · col 8 
 | Settings → Grid | Enable grid · thinnest · every pixel · Pink |
 
 1. Go to [piskelapp.com](https://www.piskelapp.com/) and click **Create Sprite**.
-2. **Resize** ![Resize icon](../../assets/piskel/icon-resize.png): **16** and **16**, click **Resize**, close the panel.
+2. **Resize** ![Resize icon](../../assets/piskel/icon-resize.png): **16** and **16**, click **Resize** ![Resize icon](../../assets/piskel/icon-resize.png), close the panel.
 3. **Settings** ![Settings icon: a gear](../../assets/piskel/icon-settings.png): **Misc** → third **Background** square; **Grid** → **Enable grid**, thinnest, every pixel, **Pink**. Close the panel. Pink lines show between every pixel.
 
 - [ ] A 16 × 16 canvas with pink grid lines on a plain grey background
@@ -85,9 +85,9 @@ Broken heart | Right after Part 3 · Pen #5A0A14 | col 7 rows 6, 8, 10 · col 8 
 
 | Part of the heart | Swatch | Colour code | Quick notes |
 | --- | --- | --- | --- |
-| Outline | 1 | **#5A0A14** | **Pen**, copy the outline grid |
+| Outline | 1 | **#5A0A14** | **Pen** ![Pen tool icon: a pencil](../../assets/piskel/icon-pen.png), copy the outline grid |
 | Red | 2 | **#E8283C** | **(fill)** Bucket, inside the outline |
-| Shine | 3 | **#FFB0B8** | **Pen**, 3 pixels: (2, 4) (3, 4) (2, 5) |
+| Shine | 3 | **#FFB0B8** | **Pen** ![Pen tool icon: a pencil](../../assets/piskel/icon-pen.png), 3 pixels: (2, 4) (3, 4) (2, 5) |
 
 > **Optional palette:** made a palette before? Make a **Heart** palette with these 3 codes the way you did in [Piskel Lesson 0, 1C](../lesson-00-three-platforms/), and click the swatch instead of pasting.
 
@@ -105,7 +105,7 @@ Click a colour code to copy it, click the code box in Piskel's colour chooser (t
 @figure img/heart-grid.png Heart · 16 × 16 · counts from 0, like Piskel
 
 1. **Paint bucket** ![Paint bucket icon](../../assets/piskel/icon-bucket.png), **#E8283C**: click inside the heart. Both bumps and the point turn red in one click.
-2. **Pen**, **#FFB0B8**: click **column 2, row 4**, **column 3, row 4** and **column 2, row 5**. A small pink shine appears on the top-left bump.
+2. **Pen** ![Pen tool icon: a pencil](../../assets/piskel/icon-pen.png), **#FFB0B8**: click **column 2, row 4**, **column 3, row 4** and **column 2, row 5**. A small pink shine appears on the top-left bump.
 
 - [ ] The heart matches the picture
 - [ ] One bucket click filled both bumps red
@@ -130,9 +130,9 @@ The flag is a new sprite, so you start a fresh canvas. The heart is safe in your
 
 | Part of the flag | Swatch | Colour code | Quick notes |
 | --- | --- | --- | --- |
-| Pole | 1 | **#8A8A96** | **Stroke** + Shift, cols 2 and 3, rows 2–15 |
-| Knob | 2 | **#F0B428** | **Pen**, cols 2–3, rows 0–1 (4 pixels) |
-| Flag outline | 3 | **#1E1E28** | **Pen**, copy the grid |
+| Pole | 1 | **#8A8A96** | **Stroke** ![Stroke tool icon](../../assets/piskel/icon-stroke.png) + Shift, cols 2 and 3, rows 2–15 |
+| Knob | 2 | **#F0B428** | **Pen** ![Pen tool icon: a pencil](../../assets/piskel/icon-pen.png), cols 2–3, rows 0–1 (4 pixels) |
+| Flag outline | 3 | **#1E1E28** | **Pen** ![Pen tool icon: a pencil](../../assets/piskel/icon-pen.png), copy the grid |
 | Flag | 4 | **#E8283C** | **(fill)** Bucket, inside the flag |
 
 > **Optional palette:** make a **Flag** palette with these 4 codes the same way as the Heart palette.
@@ -140,19 +140,19 @@ The flag is a new sprite, so you start a fresh canvas. The heart is safe in your
 ### 4A · A new sprite
 
 1. Go to [piskelapp.com](https://www.piskelapp.com/) again (click the link) and click **Create Sprite**. If the browser asks **Leave site?**, click **Leave**: the heart is already saved in Downloads. A blank canvas opens.
-2. **Resize** to **16 × 16**. Check the pink grid is still on (Piskel remembers your Settings in this browser). If it isn't, set it up again as in Part 1.
+2. **Resize** ![Resize icon](../../assets/piskel/icon-resize.png) to **16 × 16**. Check the pink grid is still on (Piskel remembers your Settings in this browser). If it isn't, set it up again as in Part 1.
 
 ### 4B · Pole and knob
 
 @figure img/flag-grid-1.png Flag · frame 1 · 16 × 16 · counts from 0, like Piskel
 
 1. **Stroke tool** ![Stroke tool icon](../../assets/piskel/icon-stroke.png), colour **#8A8A96**. Hold **Shift** and drag down **column 2** from **row 2** to **row 15**. Do the same on **column 3**. A grey pole 2 pixels wide stands on the left.
-2. **Pen**, colour **#F0B428**: click the 4 knob pixels, **columns 2 and 3** on **rows 0 and 1**. A yellow knob sits on top of the pole.
+2. **Pen** ![Pen tool icon: a pencil](../../assets/piskel/icon-pen.png), colour **#F0B428**: click the 4 knob pixels, **columns 2 and 3** on **rows 0 and 1**. A yellow knob sits on top of the pole.
 
 ### 4C · The flag
 
-1. **Pen**, colour **#1E1E28**: copy the flag's outline from the picture. The top edge steps down in the middle: **row 2** for columns 4 to 7, **row 3** for columns 8 to 11, **row 2** again for columns 12 to 14. The right side is **column 14**, rows 2 to 9. The bottom edge does the same: **row 9** for columns 4 to 7, **row 10** for columns 8 to 11, **row 9** for columns 12 to 14.
-2. **Paint bucket**, **#E8283C**: click inside the flag. It fills red right up to the pole.
+1. **Pen** ![Pen tool icon: a pencil](../../assets/piskel/icon-pen.png), colour **#1E1E28**: copy the flag's outline from the picture. The top edge steps down in the middle: **row 2** for columns 4 to 7, **row 3** for columns 8 to 11, **row 2** again for columns 12 to 14. The right side is **column 14**, rows 2 to 9. The bottom edge does the same: **row 9** for columns 4 to 7, **row 10** for columns 8 to 11, **row 9** for columns 12 to 14.
+2. **Paint bucket** ![Paint bucket icon](../../assets/piskel/icon-bucket.png), **#E8283C**: click inside the flag. It fills red right up to the pole.
 
 > **Pick the right one:** draw the pole **before** the bucket. The flag has no outline on the pole side, so without the pole the red pours out to the left.
 
@@ -166,9 +166,9 @@ In frame 2 the middle of the flag goes **up** instead of down. The pole and knob
 @figure img/flag-grid-2.png Flag · frame 2 · 16 × 16 · counts from 0, like Piskel
 
 1. Click **Add new frame** (under the frame in the Frames column). A blank frame 2 appears.
-2. Draw the pole and knob again exactly as in 4B: **Stroke** + Shift **#8A8A96** on columns 2 and 3, rows 2 to 15; **Pen** **#F0B428** on columns 2 and 3, rows 0 and 1.
-3. **Pen**, **#1E1E28**: the top edge is now **row 3** for columns 4 to 7, **row 2** for columns 8 to 11, **row 3** for columns 12 to 14. The right side is **column 14**, rows 3 to 10. The bottom edge is **row 10** for columns 4 to 7, **row 9** for columns 8 to 11, **row 10** for columns 12 to 14.
-4. **Paint bucket**, **#E8283C**: click inside the flag.
+2. Draw the pole and knob again exactly as in 4B: **Stroke** ![Stroke tool icon](../../assets/piskel/icon-stroke.png) + Shift **#8A8A96** on columns 2 and 3, rows 2 to 15; **Pen** ![Pen tool icon: a pencil](../../assets/piskel/icon-pen.png) **#F0B428** on columns 2 and 3, rows 0 and 1.
+3. **Pen** ![Pen tool icon: a pencil](../../assets/piskel/icon-pen.png), **#1E1E28**: the top edge is now **row 3** for columns 4 to 7, **row 2** for columns 8 to 11, **row 3** for columns 12 to 14. The right side is **column 14**, rows 3 to 10. The bottom edge is **row 10** for columns 4 to 7, **row 9** for columns 8 to 11, **row 10** for columns 12 to 14.
+4. **Paint bucket** ![Paint bucket icon](../../assets/piskel/icon-bucket.png), **#E8283C**: click inside the flag.
 5. Set the **Preview** speed slider (top-right) to about **3 FPS**. The flag waves; the pole stays still.
 
 - [ ] The Frames column shows 2 frames
@@ -184,8 +184,8 @@ In frame 2 the middle of the flag goes **up** instead of down. The pole and knob
 | Columns | 2 |
 | Rows | 1 |
 
-1. **Save**: Title **flag**, **Save as .piskel**. **flag.piskel** downloads.
-2. **Export** → **PNG**: **Columns 2**, **Rows 1**, then **Download** under **Spritesheet file export**. Rename it **flag.png** if needed. It shows both flags side by side, 32 × 16.
+1. **Save** ![Save icon: a floppy disk](../../assets/piskel/icon-save.png): Title **flag**, **Save as .piskel**. **flag.piskel** downloads.
+2. **Export** ![Export icon](../../assets/piskel/icon-export.png) → **PNG**: **Columns 2**, **Rows 1**, then **Download** under **Spritesheet file export**. Rename it **flag.png** if needed. It shows both flags side by side, 32 × 16.
 3. **Hand in:** upload **heart.piskel**, **heart.png**, **flag.piskel** and **flag.png** to [Google Classroom](https://classroom.google.com/) (classroom.google.com).
 4. **Next:** the heart goes into [Construct 3 Lesson 7: Three Lives and a Flash](../../construct3/three-lives/) and the flag into [Lesson 9: Reach the Flag](../../construct3/flag-you-win/), in [Construct 3](https://editor.construct.net/) (editor.construct.net).
 
@@ -197,8 +197,8 @@ In frame 2 the middle of the flag goes **up** instead of down. The pole and knob
 
 Optional. A broken heart for when you lose a life. Do this straight after Part 3, **before** you start the flag in Part 4, while the heart is still on the canvas.
 
-1. **Pen**, **#5A0A14**: draw a crack down the middle: **column 7** on rows 6, 8 and 10, and **column 8** on rows 7, 9 and 11.
-2. **Save** with the Title **heart-broken** (**Save as .piskel**) and export it as **heart-broken.png** (Columns 1, Rows 1). Your first heart.png is already safe in Downloads.
+1. **Pen** ![Pen tool icon: a pencil](../../assets/piskel/icon-pen.png), **#5A0A14**: draw a crack down the middle: **column 7** on rows 6, 8 and 10, and **column 8** on rows 7, 9 and 11.
+2. **Save** ![Save icon: a floppy disk](../../assets/piskel/icon-save.png) with the Title **heart-broken** (**Save as .piskel**) and export it as **heart-broken.png** (Columns 1, Rows 1). Your first heart.png is already safe in Downloads.
 
 ## Troubleshooting
 

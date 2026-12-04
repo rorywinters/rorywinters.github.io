@@ -5,7 +5,7 @@ foldintro: yes
 video: https://youtu.be/xR1Yp8w400A
 blurb: Your first time in Unreal: make a Third Person game, learn to move the view, select, move, rotate and scale objects, then play the level and change it so you can jump higher.
 ---
-This is the first lesson in Unreal Engine. You make a **Third Person** game project, learn to move around the level and change objects with the **Select**, **Move**, **Rotate** and **Scale** tools, then play the game and change the level so your character can climb higher. Every part has a ▶ link that jumps the video to that step.
+This is the first lesson in Unreal Engine. You make a **Third Person** game project, learn to move around the level and change objects with the **Select**, **Move**, **Rotate** and **Scale** ![Scale tool: a square with a small filled corner](../../assets/unreal/icon-vp-scale.png) tools, then play the game and change the level so your character can climb higher. Every part has a ▶ link that jumps the video to that step.
 
 ### Where things are
 
@@ -133,8 +133,8 @@ The four keys sit side by side on the keyboard (Q is beside Tab), which is why t
 
 [▶ Watch this part (4:16)](https://youtu.be/xR1Yp8w400A?t=256)
 
-1. Click **Perspective** ![Perspective drop-down: a movie camera](../../assets/unreal/icon-vp-perspective.png) (top-left of the viewport) and choose **Right**. You see the level flat from the side. Change it back to **Perspective**.
-2. Click **Lit** ![Lit drop-down: a shaded ball](../../assets/unreal/icon-vp-lit.png) and try **Unlit** and **Wireframe**. Go back to **Lit**.
+1. Click **Perspective** ![Perspective drop-down: a movie camera](../../assets/unreal/icon-vp-perspective.png) (top-left of the viewport) and choose **Right**. You see the level flat from the side. Change it back to **Perspective** ![Perspective drop-down: a movie camera](../../assets/unreal/icon-vp-perspective.png).
+2. Click **Lit** ![Lit drop-down: a shaded ball](../../assets/unreal/icon-vp-lit.png) and try **Unlit** and **Wireframe**. Go back to **Lit** ![Lit drop-down: a shaded ball](../../assets/unreal/icon-vp-lit.png).
 3. Click **Show** to tick or untick what's drawn in the viewport.
 4. Click the four-squares button (top-right of the viewport) to see four views at once. Click it again to go back to one.
 
@@ -148,7 +148,7 @@ The four keys sit side by side on the keyboard (Q is beside Tab), which is why t
 2. Drag the line between the Outliner and the **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel up or down to give one more room.
 3. Click **Content Drawer** ![Content Drawer button: a folder with a magnifying glass and the words Content Drawer](../../assets/unreal/icon-content-drawer.png) (bottom-left). It holds every file in your project, in folders. Be careful here: don't move or delete files you don't recognise. Click back in the viewport to close it.
 
-Later lessons bring in things from Blender and from **Fab**, Epic's free asset store (see [Bringing Fab Content into Unreal](../lesson-02-fab-content/)).
+Later lessons bring in things from Blender and from **Fab** ![Fab button: a small Fab logo](../../assets/unreal/icon-cd-fab.png), Epic's free asset store (see [Bringing Fab Content into Unreal](../lesson-02-fab-content/)).
 
 ## Part 6 · Play
 

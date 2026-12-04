@@ -33,7 +33,7 @@ You make your first model in Autodesk Fusion: a 30 mm cube with something differ
 | **Origin** | The point where the X, Y and Z axes cross, with its three flat planes (XY, XZ, YZ). |
 | **Plane** | A flat surface that a sketch sits on. |
 | **Center Rectangle** | A rectangle drawn out from its middle point. |
-| **Extrude** | Pull a flat sketch out into 3D, or push it in to cut. |
+| **Extrude** ![Extrude icon: a blue box with an arrow pointing up](../../assets/fusion/icon-extrude.png) | Pull a flat sketch out into 3D, or push it in to cut. |
 | **Join / Cut / New Body** | What an extrude does: add to the body, take away from it, or make a separate body. |
 | **Polygon** | A shape with straight sides, all the same length (3 sides is a triangle). |
 | **Slot** | A long shape with rounded ends, like a pill. |
@@ -112,7 +112,7 @@ Taper | Edit the 5C Extrude · Taper Angle 20° | Then −20° · see it flare
 
 [▶ Watch this part (0:00)](https://youtu.be/6BbrTWL7S4A?t=0)
 
-Fusion works in two steps. First you draw a flat **sketch** (like a drawing on paper). Then you turn the sketch into a 3D **body** with a tool such as **Extrude**. Almost everything in this lesson repeats those two steps.
+Fusion works in two steps. First you draw a flat **sketch** (like a drawing on paper). Then you turn the sketch into a 3D **body** with a tool such as **Extrude** ![Extrude icon: a blue box with an arrow pointing up](../../assets/fusion/icon-extrude.png). Almost everything in this lesson repeats those two steps.
 
 ### 1A · Open Fusion and look around
 
@@ -185,7 +185,7 @@ Fusion works in two steps. First you draw a flat **sketch** (like a drawing on p
 | Operation | New Body |
 
 1. Move the mouse to the **ViewCube** (top-right corner). A small **Home** ![Home icon: a small white house](../../assets/fusion/icon-home.png) button appears above its top-left corner. Click it. The view turns to an angle, so the square looks like a tile on the floor.
-2. On the **SOLID** tab, open **CREATE ▾** and choose **Extrude** ![Extrude icon: a blue box with an arrow pointing up](../../assets/fusion/icon-extrude.png) (Shortcut: E). The **Extrude** box opens on the right side of the canvas. You can drag it by its title to move it out of the way.
+2. On the **SOLID** tab, open **CREATE ▾** and choose **Extrude** ![Extrude icon: a blue box with an arrow pointing up](../../assets/fusion/icon-extrude.png) (Shortcut: E). The **Extrude** ![Extrude icon: a blue box with an arrow pointing up](../../assets/fusion/icon-extrude.png) box opens on the right side of the canvas. You can drag it by its title to move it out of the way.
 3. Click inside the square. It turns blue and an arrow appears on it.
 4. Take your hand off the mouse. Type **30** and press **Enter** (the number goes into **Distance**). The square grows up into a 30 mm tall cube.
 5. Check **Operation** says **New Body**, then click **OK**. **Bodies → Body1** appears in the Browser, and an Extrude icon joins the Timeline.
@@ -471,10 +471,10 @@ The video forgets to save and does it at the start of the next video. Save now s
 | Project | New project **Fusion Lessons** (or the project your teacher tells you) |
 | Name | `Fancy Cube` |
 
-1. Click **Save** ![Save icon: a grey floppy disk](../../assets/fusion/icon-save.png) (top-left bar). The **Save** box opens with a **Name** box and a **Location**.
+1. Click **Save** ![Save icon: a grey floppy disk](../../assets/fusion/icon-save.png) (top-left bar). The **Save** ![Save icon: a grey floppy disk](../../assets/fusion/icon-save.png) box opens with a **Name** box and a **Location**.
 2. Click the small **▾** arrow beside **Location**. The box grows to show your projects.
 3. Click **New Project** (bottom-left of the box). Type `Fusion Lessons` and press **Enter**. The new project opens.
-4. Type `Fancy Cube` in **Name**. Click **Save**. The tab along the top changes from **Untitled** to **Fancy Cube**.
+4. Type `Fancy Cube` in **Name**. Click **Save** ![Save icon: a grey floppy disk](../../assets/fusion/icon-save.png). The tab along the top changes from **Untitled** to **Fancy Cube**.
 
 - [ ] The tab at the top says **Fancy Cube**
 - [ ] It is saved in my **Fusion Lessons** project
@@ -493,7 +493,7 @@ Optional.
 | The square came out the wrong size | The mouse moved while you typed. Press **Ctrl + Z** and draw it again with your hand off the mouse. |
 | A number went into the wrong box | Only the blue box takes your typing. Press **Tab** to move to the other box first. |
 | A tool keeps going after you finish | Press **Esc**. |
-| You can't find the cube | Click **Home** by the ViewCube, or **Fit** ![Fit icon: a magnifying glass in a dashed box](../../assets/fusion/icon-fit.png) on the navigation bar. |
+| You can't find the cube | Click **Home** ![Home icon: a small white house](../../assets/fusion/icon-home.png) by the ViewCube, or **Fit** ![Fit icon: a magnifying glass in a dashed box](../../assets/fusion/icon-fit.png) on the navigation bar. |
 | The triangle is not where you expected | It is on the face you clicked. Orbit round to find it. |
 | A second body (Body2) appeared in the Browser | That extrude was **New Body**. Right-click it on the Timeline → **Edit Feature**, set **Operation** to **Join**, click **OK**. |
 | The extrude went the wrong way | Put a minus in front of the Distance, or take it away. |

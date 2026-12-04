@@ -123,7 +123,7 @@ The lives go under the coin counter: a heart picture and the words **Lives: 3**.
 
 1. Double-click an empty part of the layout, choose **Text**, type **LivesText** in **Name**, click **Insert**, click on the layout.
 2. Type **Position 70, 86** and **Size 300, 60**. Type `Lives: 3` in **Text**, and **36** in the font size box under **Font**, the same as CoinText in [Lesson 5, step 3B](../collect-coins/#part3).
-3. **Preview**. **Lives: 3** sits to the right of the heart, under **Coins: 0**.
+3. **Preview** ![Preview button](../../assets/construct3/icon-preview.png). **Lives: 3** sits to the right of the heart, under **Coins: 0**.
 
 - [ ] Event sheet 1 shows **Global number Lives = 3**
 - [ ] The heart and **Lives: 3** show under the coin counter in Preview
@@ -133,9 +133,9 @@ The lives go under the coin counter: a heart picture and the words **Lives: 3**.
 **Flash** makes the player blink. On its own it does nothing; an action in Part 4 starts the blinking.
 
 1. On the **Layout 1** tab, click the **player**. Check the top of the Properties Bar says **Player**.
-2. Click the blue **Behaviors** link (Properties Bar, **Behaviors** group). The window reads **Player behaviors** and lists **Platform** (and any others you added). Click **Add new behavior**.
+2. Click the blue **Behaviors** link (Properties Bar, **Behaviors** group). The window reads **Player behaviors** and lists **Platform** ![Platform behaviour icon: an orange running figure](../../assets/construct3/icon-platform-behavior.png) (and any others you added). Click **Add new behavior**.
 3. Find **Flash** (in the **General** group, or type **Flash** in the **Search** box at the top-right). Click it, then **Add**. **Player behaviors** now also lists **Flash**. Close the window with its **X**.
-4. **Preview**. Nothing changes yet. That's expected.
+4. **Preview** ![Preview button](../../assets/construct3/icon-preview.png). Nothing changes yet. That's expected.
 
 - [ ] Player behaviors lists **Flash**
 
@@ -164,7 +164,7 @@ Quick notes: Is overlapping, not On collision · invert Is flashing · the Flash
 4. Click **Add action** on this event. **System** → **Subtract from** (Global & local variables). Pick **Lives**, type **1**, **Done**.
 5. **Add action** → **LivesText** → **Set text**. Type `"Lives: " & Lives` and click **Done**.
 6. **Add action** → **Player** → **Flash** (in the **Flash** group). Type **0.1** in **On time**, **0.1** in **Off time** and **2** in **Duration**. Click **Done**. The event now has 2 conditions and 3 actions.
-7. **Preview**. Walk into the slime. The counter drops to **Lives: 2** and the player blinks for 2 seconds. Stay in the slime: after the blinking stops, you lose another life.
+7. **Preview** ![Preview button](../../assets/construct3/icon-preview.png). Walk into the slime. The counter drops to **Lives: 2** and the player blinks for 2 seconds. Stay in the slime: after the blinking stops, you lose another life.
 
 > **Pick the right one:** use **Is overlapping another object**, not **On collision with another object**. On collision happens only at the first moment of touching, so a player still standing in the slime after the blinking ends would never be hurt again.
 
@@ -188,7 +188,7 @@ When Lives reaches 0, everything goes back to the start: Score to 0, Lives to 3,
 2. **Add action** → **System** → **Set value**: **Score**, **0**, **Done**.
 3. **Add action** → **System** → **Set value**: **Lives**, **3**, **Done**.
 4. **Add action** → **System** → **Restart layout**. The event has 3 actions.
-5. **Preview**. Collect a coin, then let the slime hit you 3 times. On the third hit the level restarts with **Coins: 0** and **Lives: 3**.
+5. **Preview** ![Preview button](../../assets/construct3/icon-preview.png). Collect a coin, then let the slime hit you 3 times. On the third hit the level restarts with **Coins: 0** and **Lives: 3**.
 
 - [ ] The new event reads **Lives ≤ 0** with 3 actions
 - [ ] In Preview, the third hit restarts the level with Coins: 0 and Lives: 3

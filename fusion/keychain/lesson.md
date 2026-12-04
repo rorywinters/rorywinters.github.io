@@ -265,7 +265,7 @@ Area A is hidden under the body, so you hide the body to click it.
 
 [▶ Watch (11:04)](https://youtu.be/97-jkNmUyOs?t=664)
 
-1. Click **Save** ![Save icon: a grey floppy disk](../../assets/fusion/icon-save.png) (top-left bar). Name it **single link yourname** and click **Save**. The tab name changes.
+1. Click **Save** ![Save icon: a grey floppy disk](../../assets/fusion/icon-save.png) (top-left bar). Name it **single link yourname** and click **Save** ![Save icon: a grey floppy disk](../../assets/fusion/icon-save.png). The tab name changes.
 
 ### 3B · Make the link a component
 

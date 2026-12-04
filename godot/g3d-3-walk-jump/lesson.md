@@ -43,7 +43,7 @@ This lesson has no amber or red settings.
 
 ### Where things are
 
-Same places as in [Lesson 1](../g3d-1-first-3d-scene/): **Scene** dock (top-left), **Inspector** (right), the **⋮** menu in the 3D viewport toolbar, **Run Current Scene** (F6, top-right).
+Same places as in [Lesson 1](../g3d-1-first-3d-scene/): **Scene** dock (top-left), **Inspector** (right), the **⋮** menu in the 3D viewport toolbar, **Run Current Scene** ![Run Current Scene button: a clapper board with a play triangle](../../assets/godot/icon-run-current-scene.png) (F6, top-right).
 
 ```brief
 Part 1 · A new level
@@ -108,7 +108,7 @@ Higher jump | JUMP_VELOCITY 7.0 | Platforms to climb
 
 1. Click **Player**, click **Attach Script**, choose **Template → CharacterBody3D: Basic Movement**, name it `player3d.gd`, and click **Create**. Godot writes the movement script.
 2. Click **Player** again and add a child **Camera3D**. Type the values from the table. The camera sits behind and above the player, looking down at it.
-3. Choose **Scene → Save Scene** (Shortcut: Ctrl+S), then click **Run Current Scene** (▶ with a clapper board, top-right; Shortcut: F6). Walk with the **arrow keys** and jump with **Space**. Walk up the ramp. The camera follows because it's a child of Player.
+3. Choose **Scene → Save Scene** (Shortcut: Ctrl+S), then click **Run Current Scene** ![Run Current Scene button: a clapper board with a play triangle](../../assets/godot/icon-run-current-scene.png) (▶ with a clapper board, top-right; Shortcut: F6). Walk with the **arrow keys** and jump with **Space**. Walk up the ramp. The camera follows because it's a child of Player.
 
 | Part of the script | What it does |
 | --- | --- |

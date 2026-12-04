@@ -39,7 +39,7 @@ In Spell Book 2 the writing and the light each had their own keyframes, so chang
 | Amber | Raises the load a little. Fine at the values given. |
 | Red | Use with caution. Big effect on speed or memory. |
 
-This lesson's amber settings: **Rendered** shading and **Bloom** (from Spell Book 1). There are no red settings.
+This lesson's amber settings: **Rendered** ![Rendered icon](../../assets/blender5.3/icon-shading-rendered.png) shading and **Bloom** (from Spell Book 1). There are no red settings.
 
 ### Where things are
 
@@ -194,8 +194,8 @@ The rune circle is a hexagon with a six-point star inside, made from three thin 
 
 ### 4B · The star
 
-1. Add another **Torus** and type the **Triangle 1** column. A thin triangle sits inside the hexagon, its corners touching three of the hexagon's corners.
-2. Add a third **Torus** and type the **Triangle 2** column. The upside-down triangle completes a six-point star. Blender may remember your last numbers, so check every box.
+1. Add another **Torus** ![Torus icon](../../assets/blender5.3/svg/icon-mesh-torus.svg) and type the **Triangle 1** column. A thin triangle sits inside the hexagon, its corners touching three of the hexagon's corners.
+2. Add a third **Torus** ![Torus icon](../../assets/blender5.3/svg/icon-mesh-torus.svg) and type the **Triangle 2** column. The upside-down triangle completes a six-point star. Blender may remember your last numbers, so check every box.
 
 ### 4C · Join and colour
 
@@ -231,7 +231,7 @@ Also set **Location X** to `1.45` once (no key needed). A dash means no key on t
 2. Go to frame `100`. Type the frame 100 row. The rune circle shrinks to a dot on the page. Right-click **Location** → **Insert Keyframes**, then do the same for **Rotation**, **Scale**, and **Strength** in Material Properties.
 3. Go to frame `130`. Type Scale `0.6` in all three boxes and Strength `15`. Insert a keyframe on **Scale** and on **Strength**. The circle now covers most of the page, glowing.
 4. Go to frame `220`. Type Location Z `1.8` and Rotation Z `360`. Insert a keyframe on **Location** and on **Rotation**.
-5. Click **Play**. After the writing lights up, a tiny spark grows into a glowing rune circle that rises off the page and turns once.
+5. Click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg). After the writing lights up, a tiny spark grows into a glowing rune circle that rises off the page and turns once.
 
 - [ ] The circle appears at frame 100, is full size by 130, and rises and spins until 220
 
@@ -253,7 +253,7 @@ Also set **Location X** to `1.45` once (no key needed). A dash means no key on t
 
 1. Choose **View → Sidebar** (Shortcut: N) and click the **Modifiers** tab on the right.
 2. Click **Add Modifier** and choose **Noise**. Type the values from the table. The flat part of the curve now wiggles up and down.
-3. Switch the editor back with **Editor Type → Timeline**, go to **Rendered** and click **Play**. The rune circle flickers as it rises, while the writing stays steady.
+3. Switch the editor back with **Editor Type → Timeline**, go to **Rendered** ![Rendered icon](../../assets/blender5.3/icon-shading-rendered.png) and click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg). The rune circle flickers as it rises, while the writing stays steady.
 4. Choose **File → Save**.
 
 > **Pick the right one:** Add the Noise to the **Strength** channel, not to **magic**. Noise on magic would shake the writing and the light too.

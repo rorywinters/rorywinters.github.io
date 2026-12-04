@@ -6,7 +6,7 @@ demo: ../demos/space-shooter/
 demothumb: ../demos/space-shooter/thumb.png
 blurb: Start a new phone game. Your spaceship slides along the bottom of the screen under your finger (or mouse) and fires a laser up the screen every 0.3 seconds by itself. About one class period.
 ---
-The first of four space shooter lessons. You start a new 640 × 360 game, put your ship at the bottom, and make it follow your finger left and right. The ship **spawns** a laser every 0.3 seconds; each laser flies up with the **Bullet** behaviour and is removed by **Destroy outside layout** once it leaves the screen. These steps are for Construct 3 in the browser ([editor.construct.net](https://editor.construct.net/)).
+The first of four space shooter lessons. You start a new 640 × 360 game, put your ship at the bottom, and make it follow your finger left and right. The ship **spawns** a laser every 0.3 seconds; each laser flies up with the **Bullet** ![Bullet icon](../../assets/construct3/icon-bullet.png) behaviour and is removed by **Destroy outside layout** once it leaves the screen. These steps are for Construct 3 in the browser ([editor.construct.net](https://editor.construct.net/)).
 
 @figure ../../piskel/lesson-09-spaceship-laser/img/ship-big.png The ship you bring in.
 
@@ -15,7 +15,7 @@ The first of four space shooter lessons. You start a new 640 × 360 game, put yo
 ### About this lesson
 
 - **Learning objective:** We are learning to make an object create other objects while the game runs, and to clean them up when they leave the screen.
-- **Prior knowledge:** [Construct 3 Lesson 16: Tap to Move](../tap-to-move/) (Touch with Use mouse input). From [Lesson 10.5](../play-on-phone/): the **device toolbar**. From [Lesson 15](../pathfinding-ghost/#part4): **Every X seconds**. From [Pong](../../pong/): **Bullet**, **Set angle of motion** and dragging a paddle with `clamp(Touch.Y, …)`.
+- **Prior knowledge:** [Construct 3 Lesson 16: Tap to Move](../tap-to-move/) (Touch with Use mouse input). From [Lesson 10.5](../play-on-phone/): the **device toolbar**. From [Lesson 15](../pathfinding-ghost/#part4): **Every X seconds**. From [Pong](../../pong/): **Bullet** ![Bullet icon](../../assets/construct3/icon-bullet.png), **Set angle of motion** and dragging a paddle with `clamp(Touch.Y, …)`.
 - **Files you need:** **ship.png** and **laser.png** from [Piskel Lesson 9: Spaceship and Laser](../../piskel/lesson-09-spaceship-laser/).
 - **Time:** about one class period.
 
@@ -121,7 +121,7 @@ Quick notes: the same idea as the Pong paddle ([Pong, step 7B](../../pong/#part7
 1. Double-click the layout → **Touch** → **Insert**. Click **Touch** under Object types and turn **Use mouse input** on.
 2. Click the **Event sheet 1** tab. **Add event** → **Touch** → **Is in touch** → **Done**.
 3. **Add action** → **Ship** → **Set X**. Type `clamp(Touch.X, 16, 624)` and click **Done**.
-4. **Preview**. Hold the mouse button down and move left and right. The ship slides along the bottom under the mouse and stops at the edges.
+4. **Preview** ![Preview button](../../assets/construct3/icon-preview.png). Hold the mouse button down and move left and right. The ship slides along the bottom under the mouse and stops at the edges.
 
 - [ ] Object types lists Ship and Touch (Use mouse input on)
 - [ ] In Preview, holding the mouse and moving it slides the ship along the bottom
@@ -141,7 +141,7 @@ Quick notes: **Set angle** unticked keeps the laser upright; Part 4 sends it up 
 
 1. On the **Layout 1** tab, double-click → **Sprite** → Name **Laser** → **Insert** → click the layout. **Load an image from a file** → **laser.png**. Close the editor. Type **Size 8, 16**.
 2. **Behaviors** → **Add new behavior** → **Bullet** ![Bullet icon](../../assets/construct3/icon-bullet.png) (Movements) → **Add**. Then **Add new behavior** again → **Destroy outside layout** (in the **Attributes** group) → **Add**. Close the window. **Laser behaviors** lists both.
-3. Under **Bullet** in the Properties Bar, type **400** in **Speed** and untick **Set angle**.
+3. Under **Bullet** ![Bullet icon](../../assets/construct3/icon-bullet.png) in the Properties Bar, type **400** in **Speed** and untick **Set angle**.
 4. With the laser still selected, type **Position -100, -100**. It jumps off the top-left corner of the layout. (Hold **Ctrl** and scroll the mouse wheel down to zoom out if you want to see it waiting there.)
 
 > **Pick the right one:** park the pattern laser, don't delete it. Deleting it can leave Construct with no laser to copy, and deleting it from **Object types** removes Laser from the whole project.
@@ -161,7 +161,7 @@ Quick notes: 270° is straight up in Construct (0° is right, 90° is down). Aft
 1. **Add event** → **System** → **Every X seconds** → **0.3** → **Done**.
 2. **Add action** → **Ship** → **Spawn another object** (in the **Misc** group). Pick **Laser** in **Object**, type **0** in **Layer** and **0** in **Image point**. Click **Done**.
 3. **Add action** → **Laser** → **Set angle of motion** (Bullet group) → **270** → **Done**.
-4. **Preview**. Lasers stream up from the ship's middle, about three a second, and vanish off the top. Move the ship: the lasers come from wherever it is.
+4. **Preview** ![Preview button](../../assets/construct3/icon-preview.png). Lasers stream up from the ship's middle, about three a second, and vanish off the top. Move the ship: the lasers come from wherever it is.
 
 > **What changed:** each laser is removed by **Destroy outside layout** once it's completely past the top. Without it, thousands of lost lasers would pile up above the screen and slow the game down.
 

@@ -98,8 +98,8 @@ Part 6 · Render
 
 Rotation stays at 0. Scale updates on its own when you type Dimensions.
 
-1. Click the starting cube and choose **Object → Delete**. (Shortcut: X)
-2. Choose **Add → Mesh → Cube**. (Shortcut: Shift+A)
+1. Click the starting cube and choose **Object → Delete** ![Delete icon](../../assets/blender5.3/icon-delete-x.png). (Shortcut: X)
+2. Choose **Add → Mesh → Cube** ![Cube icon](../../assets/blender5.3/svg/icon-mesh-cube.svg). (Shortcut: Shift+A)
 3. Choose **View → Sidebar**, click the **Item** tab, and type the **Location** and **Dimensions** from the table. The cube moves and stretches into the block as you type. (Shortcut: N)
 4. Double-click the name in the **Outliner** and rename it (Road, Sidewalk, Wall, Door).
 5. Choose **Object → Apply → Scale**. (Shortcut: Ctrl+A → Scale)
@@ -121,10 +121,10 @@ Rotation stays at 0. Scale updates on its own when you type Dimensions.
 | **Metallic** | **1.0** |
 | **Roughness** | **0.3** |
 
-1. Choose **Add → Mesh → UV Sphere**.
+1. Choose **Add → Mesh → UV Sphere** ![UV Sphere icon](../../assets/blender5.3/svg/icon-mesh-uv-sphere.svg).
 2. In the N panel, type the Location and Dimensions from the table. A small ball sits just in front of the door, near its right edge, at handle height.
 3. Rename it **Doorknob** in the Outliner, then choose **Object → Apply → Scale**.
-4. In **Material Properties**, click **New** and set **Metallic** and **Roughness**. In Material Preview, the ball turns shiny metal and reflects the scene.
+4. In **Material Properties** ![Material Properties icon](../../assets/blender5.3/icon-tab-material.png), click **New** and set **Metallic** and **Roughness**. In Material Preview, the ball turns shiny metal and reflects the scene.
 
 - [ ] Each block sits in place: road in front, sidewalk on top of its edge, wall behind, door on the wall
 - [ ] Every block's N panel Scale reads 1, 1, 1
@@ -187,11 +187,11 @@ Look at the **Wall** and **Road** in Material Preview. The texture is pulled lon
 | **Clip to Bounds** | Unticked (default) |
 | **Scale to Bounds** | Unticked (default) |
 
-1. Select the block and choose **Edit Mode** from the mode menu. (Shortcut: Tab)
+1. Select the block and choose **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg) from the mode menu. (Shortcut: Tab)
 2. Choose **Select → All**. (Shortcut: A)
 3. Choose **UV → Cube Projection**. The stretched texture snaps into a repeating pattern at its real size. (Shortcut: U → Cube Projection)
 4. Open the operator panel (bottom-left) and set **Cube Size** to **2 m**. A bigger Cube Size makes the pattern bigger.
-5. Return to **Object Mode**. Do this for every block.
+5. Return to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg). Do this for every block.
 
 > **Pick the right one:** **Cube Projection**, not **Smart UV Project** or **Unwrap**. Those fit each face's picture to the face again, so the stretch comes back. Cube Projection only works properly because you applied **Scale** in Part 1. If a block still looks stretched, check its N panel Scale reads 1, 1, 1.
 
@@ -202,7 +202,7 @@ Look at the **Wall** and **Road** in Material Preview. The texture is pulled lon
 | Select all UVs, then Scale | **2** | Pattern half the size |
 | Select all UVs, then Scale | **0.5** | Pattern twice the size |
 
-1. Click the **UV Editing** tab. In the 3D view, choose **Edit Mode** and **Select → All**.
+1. Click the **UV Editing** tab. In the 3D view, choose **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg) and **Select → All**.
 2. Hover over the UV editor on the left, choose **Select → All**, then **UV → Transform → Scale**, type **2** and press **Enter**. (Shortcut: A, then S, 2, Enter)
 
 The UV squares grow in the editor on the left, and the tiles on the block shrink to half size. Bigger UVs mean smaller tiles.
@@ -251,7 +251,7 @@ The shading on the block deepens a little. Blender is only using it as a bump so
 | --- | --- |
 | **Displacement** | **Displacement and Bump** |
 
-1. In **Material Properties** (red ball), open **Settings** and set **Displacement** to **Displacement and Bump**.
+1. In **Material Properties** ![Material Properties icon](../../assets/blender5.3/icon-tab-material.png) (red ball), open **Settings** and set **Displacement** to **Displacement and Bump**.
 2. Look along the top edge of the Sidewalk: the tiles now stick up past the outline. That's real depth.
 3. Too lumpy or crooked? Lower **Scale** toward **0.02**. Too flat? Raise it toward **0.05**. Watch the edge as you change it.
 
@@ -259,7 +259,7 @@ The shading on the block deepens a little. Blender is only using it as a bump so
 
 ## Part 5 · Light it like a studio
 
-Material Preview uses Blender's own built-in lighting, so a render can look different. Switch the viewport to **Rendered** first, so every lighting change shows up live.
+Material Preview uses Blender's own built-in lighting, so a render can look different. Switch the viewport to **Rendered** ![Rendered icon](../../assets/blender5.3/icon-shading-rendered.png) first, so every lighting change shows up live.
 
 | World Properties → Surface | Value |
 | --- | --- |
@@ -274,10 +274,10 @@ Material Preview uses Blender's own built-in lighting, so a render can look diff
 | --- | --- |
 | **Strength** | **3–5** |
 
-1. Click the fourth shading button, **Rendered**. The scene goes dark or flat: it's now lit only by your own lights and World. (Shortcut: Z → Rendered)
+1. Click the fourth shading button, **Rendered** ![Rendered icon](../../assets/blender5.3/icon-shading-rendered.png). The scene goes dark or flat: it's now lit only by your own lights and World. (Shortcut: Z → Rendered)
 2. Open [polyhaven.com/hdris/studio](https://polyhaven.com/hdris/studio) and download one HDRI at **2K**. It's a single .exr or .hdr file, so there's nothing to unzip.
 3. In **World Properties** (red globe), click the yellow dot beside **Color** → **Environment Texture** → **Open**, and pick the file. The blocks light up evenly, and the studio photo appears behind them.
-4. In **Render Properties**, open **Film** and tick **Transparent**. The studio photo behind the blocks disappears, but the light it gives stays.
+4. In **Render Properties** ![Render Properties icon: a camera back](../../assets/blender/icon-render-properties.png), open **Film** and tick **Transparent**. The studio photo behind the blocks disappears, but the light it gives stays.
 5. For crisper texture detail, choose **Add → Light → Sun**. Set **Strength** to **3–5**, then drag its **yellow dot** so it skims low across the wall. The bumps and grooves cast small shadows and pop out.
 
 > **Pick the right one:** a **Sun** uses Strength **3–5**, not hundreds of watts like Point and Area lights. At 800 it washes everything out white. Load the HDRI through **World Properties**, not by dragging it into a block's node area, or it becomes a picture on the block.
@@ -296,7 +296,7 @@ Material Preview uses Blender's own built-in lighting, so a render can look diff
 | **File Format** | **PNG** |
 | **Color** | **RGBA** |
 
-1. In **Render Properties**, check **Render Engine** reads **EEVEE**. It is fast, and it shows the displacement well here.
+1. In **Render Properties** ![Render Properties icon: a camera back](../../assets/blender/icon-render-properties.png), check **Render Engine** reads **EEVEE**. It is fast, and it shows the displacement well here.
 2. Choose **Render → Render Image**. A render window opens. The grey-and-white checkerboard background means see-through. (Shortcut: F12)
 3. In the render window, choose **Image → Save As**. Set **File Format** to **PNG** and **Color** to **RGBA**, then save.
 

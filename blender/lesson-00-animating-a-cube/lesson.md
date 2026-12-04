@@ -28,10 +28,10 @@ Do [Create a Snowman](../snowman/) first if you have never moved around in Blend
 | **Sidebar** (N panel), **Item** tab | Right edge of the 3D Viewport. **View → Sidebar** (Shortcut: N) |
 | **Outliner** | Top-right of the window. Click an object's name to select it. |
 | **Properties editor** | Bottom-right, under the Outliner. A column of icons down its left side. |
-| **Output Properties** | Properties editor, the printer icon |
+| **Output Properties** ![Output Properties icon: a printer](../../assets/blender/icon-output-properties.png) | Properties editor, the printer icon |
 | **Object Constraint Properties** | Properties editor, the icon of two linked squares with a bone, near the bottom |
 | **Object Data Properties** (for a light) | Properties editor, the green light-bulb icon |
-| **Material Properties** | Properties editor, the red sphere icon at the bottom |
+| **Material Properties** ![Material Properties icon](../../assets/blender5.3/icon-tab-material.png) | Properties editor, the red sphere icon at the bottom |
 | **Timeline** | Bottom of the window, with Play buttons, the blue playhead and **Start** / **End** boxes |
 
 If the Timeline is only a thin strip, drag its top edge up.
@@ -84,7 +84,7 @@ Part 9 · Render version 2
 3. Click **Camera** in the **Outliner** (top-right).
 4. Choose **View → Sidebar** and click the **Item** tab. (Shortcut: N, with the mouse over the 3D Viewport)
 5. Type the values from the table. The camera jumps in front of the cube and points straight at it.
-6. Choose **View → Cameras → Active Camera**. You see what the camera sees: the cube, dead centre. (Shortcut: Numpad 0)
+6. Choose **View → Cameras → Active Camera** ![Camera view button: a small movie camera](../../assets/blender5.3/icon-nav-camera-view.png). You see what the camera sees: the cube, dead centre. (Shortcut: Numpad 0)
 
 - [ ] Looking through the camera, the cube is in the middle of the frame
 
@@ -100,7 +100,7 @@ Part 9 · Render version 2
 
 1. Drag the top edge of the **Timeline** up so you can see it. The blue playhead shows the frame you are on.
 2. Click in **End** and type **120**, then press **Enter**. The Timeline ruler now ends at 120. (**Frame End** in Output Properties changes to match.)
-3. Open **Output Properties** (printer icon). Under **Format**, check that **Frame Rate** is **24 fps**.
+3. Open **Output Properties** ![Output Properties icon: a printer](../../assets/blender/icon-output-properties.png) (printer icon). Under **Format**, check that **Frame Rate** is **24 fps**.
 
 At 24 frames per second, 120 frames is 5 seconds.
 
@@ -121,7 +121,7 @@ Blender saves a folder of separate pictures by default: 24 of them for every sec
 | **Encoding → Video** | Video Codec | H.264 |
 |  | Output Quality (amber) | Medium Quality |
 
-1. In **Output Properties**, find the **Output** section.
+1. In **Output Properties** ![Output Properties icon: a printer](../../assets/blender/icon-output-properties.png), find the **Output** section.
 2. Change **Media Type** to **Video**. An **Encoding** section appears underneath.
 3. Change **Container** to **MPEG-4**. Leave the rest at the values in the table.
 
@@ -153,14 +153,14 @@ The **v1** means version 1. Blender replaces a video that has the same name, so 
 | 1 | −3 m | 0 m | 0 m |
 | 120 | 3 m | 0 m | 0 m |
 
-1. Click **Cube** in the Outliner. Check the Outliner: **Cube** must be highlighted, not Camera. (If you typed into the camera by mistake, use **Edit → Undo**.)
+1. Click **Cube** in the Outliner. Check the Outliner: **Cube** must be highlighted, not Camera. (If you typed into the camera by mistake, use **Edit → Undo** ![Undo icon: a curved arrow pointing back](../../assets/blender5.3/svg/icon-edit-undo.svg).)
 2. Check the playhead is on frame **1**.
 3. Type **−3** in **Location X** and press **Enter**. The cube moves left.
 4. Hover the mouse over the **Location** fields and press **I**. The three fields turn **yellow** and a diamond appears in the Timeline. (Or right-click a field → **Insert Keyframes**.)
 5. Drag the playhead to frame **120** (or type 120 in the current-frame box at the right of the Timeline).
 6. Type **3** in **Location X**. The field turns **orange**: changed, but not keyed yet.
 7. Hover over the Location fields and press **I**. They turn yellow.
-8. Drag the playhead back to 1 and click **Play**. The cube slides from left to right. Click **Pause**. (Shortcut: Spacebar)
+8. Drag the playhead back to 1 and click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg). The cube slides from left to right. Click **Pause**. (Shortcut: Spacebar)
 
 > **Pick the right one:** If pressing **I** opens a menu instead of turning the fields yellow, your mouse is over the Timeline or the viewport. Press Esc, move the mouse onto the **Location** fields and press I again.
 
@@ -215,7 +215,7 @@ To change all three Scale fields at once, click in **X**, drag straight down ove
 2. Go to frame **120**. Set them to **0.5** and press **I**.
 3. Go to frame **1**. Set them to **0.5** and press **I**.
 4. Play it. The cube starts small, grows big in the middle and shrinks again.
-5. Choose **View → Viewpoint → Top** and play again. The cube stays on its line. It only looks like it comes closer because it grows. Go back with **View → Cameras → Active Camera**.
+5. Choose **View → Viewpoint → Top** and play again. The cube stays on its line. It only looks like it comes closer because it grows. Go back with **View → Cameras → Active Camera** ![Camera view button: a small movie camera](../../assets/blender5.3/icon-nav-camera-view.png).
 
 - [ ] On Play, the cube slides, tumbles, grows and shrinks
 
@@ -270,7 +270,7 @@ Notice one side of the cube is dark. You fix that next.
 
 1. Click the **area light** in the Outliner (not the round Light that was already there).
 2. Open **Object Data Properties** (green light-bulb icon). **Power** is low.
-3. Choose **Rendered** shading (the fourth circle at the top-right of the viewport). (Shortcut: Z → Rendered)
+3. Choose **Rendered** ![Rendered icon](../../assets/blender5.3/icon-shading-rendered.png) shading (the fourth circle at the top-right of the viewport). (Shortcut: Z → Rendered)
 4. Drag **Power** up until the dark side of the cube is lit the way you like.
 
 - [ ] The area light points at the cube on every frame
@@ -286,12 +286,12 @@ Notice one side of the cube is dark. You fix that next.
 | Red | red | two opposite faces |
 | Green | green | two opposite faces |
 
-1. Click **Cube**, open **Material Properties** (red sphere icon) and click **New**. Double-click the name and type **Blue**. Set **Base Color** to blue. The whole cube turns blue.
-2. Switch to **Edit Mode** and click **Face Select** (the right one of the three small square buttons, top-left of the viewport). (Shortcut: Tab, then 3)
+1. Click **Cube**, open **Material Properties** ![Material Properties icon](../../assets/blender5.3/icon-tab-material.png) (red sphere icon) and click **New**. Double-click the name and type **Blue**. Set **Base Color** to blue. The whole cube turns blue.
+2. Switch to **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg) and click **Face Select** (the right one of the three small square buttons, top-left of the viewport). (Shortcut: Tab, then 3)
 3. Click a face. Click the **+** beside the material list to add a slot, click **New**, and name it **Red**. Set its **Base Color** to red.
 4. Click **Assign**. That face turns red. Click the opposite face, keep **Red** selected in the list, and click **Assign**.
 5. Add one more slot the same way called **Green**. Click a third face, click **Assign**, then the face opposite it, and **Assign**.
-6. Switch back to **Object Mode**, look through the camera and play.
+6. Switch back to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg), look through the camera and play.
 
 > **Pick the right one:** **Assign** puts the selected material on the selected faces. **Select** only highlights faces that already have that material.
 
@@ -301,7 +301,7 @@ Notice one side of the cube is dark. You fix that next.
 
 [▶ Watch this part (16:50)](https://youtu.be/H3Sce83Wu-4?t=1010)
 
-1. In **Output Properties**, change the end of the path from `cube_roll_v1` to `cube_roll_v2` and press **Enter**.
+1. In **Output Properties** ![Output Properties icon: a printer](../../assets/blender/icon-output-properties.png), change the end of the path from `cube_roll_v1` to `cube_roll_v2` and press **Enter**.
 2. Choose **Render → Render Animation**. (Shortcut: Ctrl+F12) You can open your folder while it works.
 3. Play `cube_roll_v2`. Compare it with v1: it has the colours and the extra light.
 

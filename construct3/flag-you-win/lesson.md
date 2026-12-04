@@ -33,7 +33,7 @@ Your level needs an ending. You put the waving flag from Piskel on the last plat
 | --- | --- |
 | **Go to layout** | A System action that stops this layout and starts another one. |
 | **Event sheet** | The list of events for a layout. Each layout uses one event sheet, set in the layout's properties. |
-| **On start of layout** | A System trigger that runs once, as soon as a layout begins. |
+| **On start of layout** ![Trigger: green arrow](../../assets/construct3/icon-trigger.png) | A System trigger that runs once, as soon as a layout begins. |
 
 ### Asset library
 
@@ -121,7 +121,7 @@ Lives too | WinText: … & " coins with " & Lives & " lives left"
 Quick notes: 64 is the Piskel size × 4. The pole's bottom touches the top of platform 10 (Y 368).
 
 1. Click the flag. Type **Position 3640, 336** and **Size 64, 64**. The flag stands on the right side of the last platform.
-2. **Preview** and run to the end of the level. The flag waves there. Touching it does nothing yet.
+2. **Preview** ![Preview button](../../assets/construct3/icon-preview.png) and run to the end of the level. The flag waves there. Touching it does nothing yet.
 
 - [ ] Object types lists **Flag**
 - [ ] The flag waves on the last platform in Preview
@@ -174,11 +174,11 @@ Both: **Horizontal alignment Center**, so the words sit in the middle of the scr
 Quick notes: the spaces inside the quotes keep the words apart · Score still holds the coins from Layout 1.
 
 1. Click the **Event sheet 2** tab (or double-click **Event sheet 2** in the Project Bar). It's empty.
-2. **Add event** → **System** → **On start of layout** (in the **Start & end** group) → it's added straight away.
+2. **Add event** → **System** → **On start of layout** ![Trigger: green arrow](../../assets/construct3/icon-trigger.png) (in the **Start & end** group) → it's added straight away.
 3. **Add action** → **WinText** → **Set text**. Type `"You collected " & Score & " coins"` and click **Done**.
-4. Click the **Win** tab and click **Preview**. The Win screen opens on its own and reads **You collected 0 coins** (you didn't play Layout 1 this time, so Score is 0). Close the preview tab.
+4. Click the **Win** tab and click **Preview** ![Preview button](../../assets/construct3/icon-preview.png). The Win screen opens on its own and reads **You collected 0 coins** (you didn't play Layout 1 this time, so Score is 0). Close the preview tab.
 
-- [ ] Event sheet 2 has **On start of layout** → WinText Set text
+- [ ] Event sheet 2 has **On start of layout** ![Trigger: green arrow](../../assets/construct3/icon-trigger.png) → WinText Set text
 - [ ] Previewing the Win tab shows **You collected 0 coins**
 
 ## Part 5 · Touch the flag
@@ -189,7 +189,7 @@ Quick notes: the spaces inside the quotes keep the words apart · Score still ho
 
 1. Click the **Event sheet 1** tab. **Add event** → **Player** → **On collision with another object** → **Flag** → **Done**.
 2. **Add action** → **System** → **Go to layout** (in the **Layout** group). Pick **Win** and click **Done**.
-3. Click the **Layout 1** tab, then **Preview**. Play the level and touch the flag. The Win screen appears: **You win!** and **You collected 7 coins** (or however many you got).
+3. Click the **Layout 1** tab, then **Preview** ![Preview button](../../assets/construct3/icon-preview.png). Play the level and touch the flag. The Win screen appears: **You win!** and **You collected 7 coins** (or however many you got).
 
 > **Pick the right one:** Preview from the **Layout 1** tab to play the level. Preview always starts on the layout whose tab is open.
 

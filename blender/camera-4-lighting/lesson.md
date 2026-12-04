@@ -54,10 +54,10 @@ This lesson's amber and red settings:
 
 | Thing | Where on the screen |
 | --- | --- |
-| **Viewport Shading** buttons | Top-right of the 3D Viewport header: four small spheres. The fourth one is **Rendered**. |
+| **Viewport Shading** buttons | Top-right of the 3D Viewport header: four small spheres. The fourth one is **Rendered** ![Rendered icon](../../assets/blender5.3/icon-shading-rendered.png). |
 | **World Properties** | Properties editor, the red globe icon |
 | **Object Data Properties** for a light | Properties editor, the green light-bulb icon. Only shows while a light is selected. |
-| **Render Properties**, **Output Properties**, **N panel**, **Outliner** | Same places as in Lesson 1 |
+| **Render Properties** ![Render Properties icon: a camera back](../../assets/blender/icon-render-properties.png), **Output Properties** ![Output Properties icon: a printer](../../assets/blender/icon-output-properties.png), **N panel**, **Outliner** | Same places as in Lesson 1 |
 
 ```brief
 Part 1 · Find the dark spots
@@ -90,8 +90,8 @@ Warm lamp | Desk Lamp Light Power 40 → 100 W | Colour stays warm
 | Is anything nearly black? |  |  |  |  |
 | Can you see the walls clearly? |  |  |  |  |
 
-1. Look through the camera: **View → Cameras → Active Camera**. (Shortcut: Numpad 0)
-2. Click the fourth sphere in the **Viewport Shading** buttons (top-right of the viewport) to switch to **Rendered**. The room now shows the real lights: a pool of light under the ceiling light and dark edges.
+1. Look through the camera: **View → Cameras → Active Camera** ![Camera view button: a small movie camera](../../assets/blender5.3/icon-nav-camera-view.png). (Shortcut: Numpad 0)
+2. Click the fourth sphere in the **Viewport Shading** buttons (top-right of the viewport) to switch to **Rendered** ![Rendered icon](../../assets/blender5.3/icon-shading-rendered.png). The room now shows the real lights: a pool of light under the ceiling light and dark edges.
 3. In the Timeline, type **1** in the current frame box. Look at the room.
 4. Do the same at frames **80**, **160** and **240**. Watch the front-left corner by the plant, the front of the furniture and the walls.
 
@@ -168,7 +168,7 @@ A big area light acts like a window: soft light with gentle shadows. Small light
 | **Object Data Properties** | Type | Point |
 |  | Power | 80 W |
 
-1. Choose **Add → Light → Point** and rename it **Corner Light**.
+1. Choose **Add → Light → Point** ![Light icon](../../assets/blender5.3/svg/icon-object-light.svg) and rename it **Corner Light**.
 2. Type its Location from the table. It sits above and in front of the plant.
 3. Set **Power** to **80 W**. The plant and the front-left corner brighten.
 
@@ -183,7 +183,7 @@ A big area light acts like a window: soft light with gentle shadows. Small light
 | --- | --- | --- |
 | **Raytracing** (amber) | ticked | on |
 
-1. Open **Render Properties** and tick **Raytracing**. Light now bounces off the floor and walls, and the globe picks up reflections.
+1. Open **Render Properties** ![Render Properties icon: a camera back](../../assets/blender/icon-render-properties.png) and tick **Raytracing**. Light now bounces off the floor and walls, and the globe picks up reflections.
 2. Scrub to frames **1**, **80**, **160** and **240** again and compare with your notes from Part 1. Every frame should show the whole room clearly, with no black corners.
 3. If one spot is still dark, raise **Fill Light** or **Corner Light** power in steps of 50 W. If the room looks washed out, lower the World **Strength** to 0.5.
 
