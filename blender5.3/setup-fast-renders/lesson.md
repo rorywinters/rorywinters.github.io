@@ -107,6 +107,8 @@ Close Blender first if it is open.
 
 ### 2B · Pick OptiX
 
+Your laptop may already be set up this way. If OptiX is already highlighted and only the RTX card is ticked, just check it and move on to step 4.
+
 1. Near the top, under **Cycles Render Devices**, click **OptiX**. A list of devices appears under it.
 2. Tick the **NVIDIA GeForce RTX** card.
 3. If anything else is ticked (the CPU, such as **Intel Core Ultra 7**, or Intel graphics), untick it. Only the RTX card is ticked now.
