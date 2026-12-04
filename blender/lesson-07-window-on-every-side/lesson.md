@@ -1,11 +1,13 @@
 ---
 title: A Window Texture on Every Side of a Cube
 program: Blender
-foldintro: no
+foldintro: yes
 lesson: 7
 blurb: A short first look at UVs: put one window picture on every side of a cube with no nodes, then reset the UVs so each side shows the whole window.
 ---
 You wrap a cube with a picture so one full window shows on each side. There are no nodes in this lesson. It's the first step for [Texturing a 3×3×3 Apartment Cube](../lesson-08-apartment-cube/).
+
+### About this lesson
 
 **You need:** `apartment_window_tile.png`, shared by your teacher in Google Classroom.
 

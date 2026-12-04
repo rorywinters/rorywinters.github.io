@@ -1,11 +1,13 @@
 ---
 title: Rigging a Character
 program: Blender
-foldintro: no
+foldintro: yes
 lesson: 13
 blurb: Build a skeleton (armature) for a Mixamo character, attach it with automatic weights, and add IK controls so the legs bend at the knee when you move the foot.
 ---
 You build a skeleton (an **armature**), attach it to your character, and add **IK** controls so the legs move naturally. IK (Inverse Kinematics) means you move the foot and the leg follows, like a real leg.
+
+### About this lesson
 
 **You need:** a character from [Mixamo](https://www.mixamo.com/) (free Adobe account). You only need the character, not an animation.
 

@@ -1,7 +1,7 @@
 ---
 title: Make a Fancy Column
 program: Blender
-foldintro: no
+foldintro: yes
 lesson: 5
 video: https://youtu.be/lxKNAoFo2Wk
 blurb: Turn a cube into a tall column, then shape it with loop cuts, scaling, moving and extruding.

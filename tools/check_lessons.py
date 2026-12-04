@@ -1,15 +1,13 @@
 #!/usr/bin/env python3
 # Script 1 - Lesson format check (Rory, Dec 4, 2026).
 # Run from the repo folder before every push:  python3 tools/check_lessons.py
-# Checks every lesson.md (except Blender 5.2, which is kept as it was) for the
+# Checks every lesson.md for the
 # first-page format: Lesson details and Lesson Flow Chart folded, each first-page
 # item under its own ### heading. Lists any lesson that breaks the rules.
 import glob, re, sys
 
 problems = []
 for p in sorted(glob.glob('*/*/lesson.md')):
-    if p.startswith('blender/'):
-        continue  # Blender 5.2 stays as it is (CLAUDE.md rule 11)
     s = open(p, encoding='utf-8').read()
     fm = s.split('\n---\n', 1)[0]
     body = s[len(fm):]

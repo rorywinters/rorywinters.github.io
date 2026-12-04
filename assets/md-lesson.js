@@ -214,7 +214,7 @@
       (cur ? cur.lines : intro).push(l); i++;
     }
     // Every lesson's first page folds: Lesson details (each ### item its own bar) and Lesson Flow Chart start closed (Rory, Dec 3, 2026).
-    // Now the default for every lesson.md (Rory, Dec 4, 2026), so no lesson can miss it. Only "foldintro: no" turns it off (Blender 5.2, kept as it was).
+    // Now the default for every lesson.md (Rory, Dec 4, 2026), so no lesson can miss it. Only "foldintro: no" turns it off.
     var foldIntro = !/^(no|false)$/i.test(String(meta.foldintro || '').trim());
     if (intro.join('').trim() && foldIntro) {
       var lead = [], folds = [], fcur = null;

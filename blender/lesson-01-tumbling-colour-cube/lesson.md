@@ -1,11 +1,13 @@
 ---
 title: Tumbling Colour Cube Animation and MP4 Export
 program: Blender
-foldintro: no
+foldintro: yes
 lesson: 1
 blurb: A cube tumbles across the screen on all three axes with a light that follows it, then renders to one MP4.
 ---
 You will make a 5-second video (120 frames at 24 fps). A cube tumbles across the screen from left to right, spinning on all three axes, growing and shrinking, with a light that follows it. As a bonus you can colour the cube with three colours on opposite faces.
+
+### About this lesson
 
 This lesson builds on [Animating a Cube](../lesson-00-animating-a-cube/). If you haven't keyframed in Blender before, do that one first.
 

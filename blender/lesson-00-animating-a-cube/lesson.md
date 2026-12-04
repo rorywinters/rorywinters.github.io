@@ -1,13 +1,17 @@
 ---
 title: Animating a Cube: Move, Rotate, Scale and Export to MP4
 program: Blender
-foldintro: no
+foldintro: yes
 video: https://youtu.be/H3Sce83Wu-4
 blurb: Keyframe a cube that slides across the screen, tumbles on all three axes and grows and shrinks, light it with a light that follows it, colour it, and render one MP4 video.
 ---
 You make your first animation: a 5-second video (120 frames at 24 fps). The cube slides across the screen, tumbles on all three axes and grows and shrinks. Then you add a light that follows it, give it three colours and render it as one MP4 video file. These steps are for Blender 5.2. Every part has a ▶ link that jumps the video to that step.
 
+### About this lesson
+
 Do [Create a Snowman](../snowman/) first if you have never moved around in Blender.
+
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

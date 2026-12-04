@@ -30,5 +30,5 @@ Rory's lessons are now split into TWO sites / phone apps. Both are GitHub Pages 
 
 ## Lesson first-page format is automatic (Dec 4, 2026)
 
-13. Every `lesson.md` now opens with **Lesson details** and **Lesson Flow Chart** folded closed by default (`assets/md-lesson.js`); no front-matter line is needed. Only `foldintro: no` turns it off, and that is used only on the Blender 5.2 lessons (`blender/`), which stay as they were. Put each first-page item under its own `###` heading (About this lesson, Success criteria, Key vocabulary, Colour key, Where things are), with the opening paragraph and series list above them.
+13. Every `lesson.md` now opens with **Lesson details** and **Lesson Flow Chart** folded closed by default (`assets/md-lesson.js`); no front-matter line is needed. Only `foldintro: no` turns it off, and no lesson uses it: Rory approved the folded format for Blender 5.2 too (Dec 4, 2026), as a format-only change with the same lessons, names and wording. Put each first-page item under its own `###` heading (About this lesson, Success criteria, Key vocabulary, Colour key, Where things are), with the opening paragraph and series list above them.
 14. **Before every push, run `python3 tools/check_lessons.py`** from the repo folder. It lists any lesson that breaks the first-page format. Fix everything it lists before pushing.

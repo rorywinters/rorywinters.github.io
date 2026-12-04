@@ -1,17 +1,21 @@
 ---
 title: 2D Bouncing Ball with a Squashed Bottom
 program: Blender
-foldintro: no
+foldintro: yes
 lesson: 2
 blurb: A flat red ball drops, squashes flat on the floor, pops round and loops, then gets sound effects and an explosion.
 ---
 A flat red circle drops onto a floor line, squashes wide with a flat bottom when it hits, pops round as it leaves, and loops forever. The camera looks straight at it, so it reads as 2D animation. One bounce takes 23 frames at 24 fps (about one second).
+
+### About this lesson
 
 You will use three ideas that work in any animation program:
 
 - **Keyframes** on Location to move the ball up and down
 - **The Graph Editor** to make the ball hit the floor hard instead of floating
 - **A squash** when it hits, using one of three options: super simple, intermediate or good
+
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

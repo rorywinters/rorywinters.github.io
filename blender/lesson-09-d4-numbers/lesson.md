@@ -1,11 +1,13 @@
 ---
 title: Making the d4 (4-Sided Die) with UV-Mapped Numbers
 program: Blender
-foldintro: no
+foldintro: yes
 lesson: 9
 blurb: Build a d4 from a cone, unwrap it onto a printed number layout, give it a glossy red resin finish with solid white numbers, and round the edges.
 ---
 You build the d4 from a cone, map its numbers on from one image, and give it a glossy red resin finish. The 12 numbers are printed on one flat image instead of being modelled. The image is the d4 unfolded: one big triangle split into four smaller triangles, one per face. You unwrap the d4 so its faces land on those four triangles, and the material reads the numbers from the image.
+
+### About this lesson
 
 **How a d4 is numbered**
 
@@ -19,6 +21,8 @@ On this d4, the tip is 4 and the three bottom corners are 1, 2 and 3.
 
 - `d4_numbers.png`: white numbers on a see-through background. This one goes in the material.
 - `d4_numbers_guide.png`: the same layout with red face outlines. Use it only in the UV Editor to line things up.
+
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

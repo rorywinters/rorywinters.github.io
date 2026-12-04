@@ -1,10 +1,14 @@
 ---
 title: Camera Moves 2: Smooth Moves and an Orbit
 program: Blender
-foldintro: no
+foldintro: yes
 blurb: Lesson 2 of 5. See your camera move as a curve in the Graph Editor, switch between eased and steady motion, then make the camera circle the globe using an Empty as a pivot. About 10 minutes.
 ---
 You look at the push-in from Lesson 1 as a curve and learn to control how it speeds up and slows down. Then you build the most popular showcase move: an **orbit**, where the camera circles around the middle of the room. These steps are for Blender 5.2.
+
+**The camera series:** [1 Push-in](../camera-1-push-in/) · 2 Smooth moves and orbits (this lesson) · [3 Fly-through on a path](../camera-3-fly-through/) · [4 Lighting for a moving camera](../camera-4-lighting/) · [5 Cinematic polish](../camera-5-cinematic/)
+
+### About this lesson
 
 - **Learning objective:** We are learning to control how a camera speeds up and slows down, and to make it circle a point.
 - **Prior knowledge:** [Camera Moves 1: Your First Camera Push-In](../camera-1-push-in/) and your `camera1_yourname.blend` file from it
@@ -30,7 +34,7 @@ You look at the push-in from Lesson 1 as a curve and learn to control how it spe
 | **Parent** | When object A is the parent of object B, B follows everything A does. |
 | **Orbit** | A camera move that circles around a subject while always looking at it. |
 
-**The camera series:** [1 Push-in](../camera-1-push-in/) · 2 Smooth moves and orbits (this lesson) · [3 Fly-through on a path](../camera-3-fly-through/) · [4 Lighting for a moving camera](../camera-4-lighting/) · [5 Cinematic polish](../camera-5-cinematic/)
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

@@ -1,11 +1,13 @@
 ---
 title: Shell Maker: Raup's Three Numbers in Geometry Nodes
 program: Blender
-foldintro: no
+foldintro: yes
 lesson: 14
 blurb: Build one Geometry Nodes setup that grows a nautilus, an ammonite, a snail, a tower snail or a clam, by changing only three numbers.
 ---
 You build one Geometry Nodes setup in Blender 5.2 that can grow a nautilus, an ammonite, a snail, a tower snail or a clam. Only three numbers change.
+
+### About this lesson
 
 In 1966 the paleontologist David Raup showed that most coiled shells are a tube that spirals around an axis and gets wider as it grows. He described every shell with three numbers:
 
@@ -17,6 +19,15 @@ In 1966 the paleontologist David Raup showed that most coiled shells are a tube 
 
 You also add a fourth input, **Turns**. It isn't one of Raup's numbers. It only sets how long the shell has been growing.
 
+| Where things are in Blender | Location on screen |
+| --- | --- |
+| **Geometry Nodes** workspace tab | Top of the window |
+| **Node editor** | Bottom half of the Geometry Nodes workspace |
+| **N panel** (Group tab in the node editor, Item tab in the 3D view) | Right edge of that editor (View → Sidebar) |
+| **Modifier sliders** (W, D, T, Turns) | Properties editor, wrench tab (right side) |
+
+### Colour key
+
 | Colour | Meaning |
 | --- | --- |
 | Green | Safe to change. No real effect on speed. |
@@ -24,13 +35,6 @@ You also add a fourth input, **Turns**. It isn't one of Raup's numbers. It only 
 | Red | Use with caution. Big effect on speed or memory. |
 
 There are no red settings. The two amber settings are **Count** on Resample Curve and **Resolution** on Curve Circle. Together they set how many points the shell has.
-
-| Where things are in Blender | Location on screen |
-| --- | --- |
-| **Geometry Nodes** workspace tab | Top of the window |
-| **Node editor** | Bottom half of the Geometry Nodes workspace |
-| **N panel** (Group tab in the node editor, Item tab in the 3D view) | Right edge of that editor (View → Sidebar) |
-| **Modifier sliders** (W, D, T, Turns) | Properties editor, wrench tab (right side) |
 
 ```brief
 Part 1 · Object and inputs

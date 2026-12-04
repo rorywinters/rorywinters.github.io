@@ -1,10 +1,14 @@
 ---
 title: Camera Moves 3: Fly-Through on a Path
 program: Blender
-foldintro: no
+foldintro: yes
 blurb: Lesson 3 of 5. Draw a path that walks in through the open front of the room and curves around the table, then make the camera ride the path while it keeps looking at the globe. About 10 minutes.
 ---
 This is the "walk through my room" shot. Instead of keyframing the camera's position, you draw a **path** and let the camera ride along it like a train on a track. A second rule keeps the camera pointed at the globe the whole way. These steps are for Blender 5.2.
+
+**The camera series:** [1 Push-in](../camera-1-push-in/) · [2 Smooth moves and orbits](../camera-2-smooth-orbit/) · 3 Fly-through on a path (this lesson) · [4 Lighting for a moving camera](../camera-4-lighting/) · [5 Cinematic polish](../camera-5-cinematic/)
+
+### About this lesson
 
 - **Learning objective:** We are learning to move a camera along a path while it aims at a subject.
 - **Prior knowledge:** [Camera Moves 2: Smooth Moves and an Orbit](../camera-2-smooth-orbit/) (Graph Editor, Linear and Bezier)
@@ -29,7 +33,7 @@ This is the "walk through my room" shot. Instead of keyframing the camera's posi
 | **Follow Path** | A constraint that makes an object travel along a path. |
 | **Track To** | A constraint that makes an object always point at a target. |
 
-**The camera series:** [1 Push-in](../camera-1-push-in/) · [2 Smooth moves and orbits](../camera-2-smooth-orbit/) · 3 Fly-through on a path (this lesson) · [4 Lighting for a moving camera](../camera-4-lighting/) · [5 Cinematic polish](../camera-5-cinematic/)
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

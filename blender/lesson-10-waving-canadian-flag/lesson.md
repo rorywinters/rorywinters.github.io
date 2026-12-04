@@ -1,17 +1,21 @@
 ---
 title: Waving Canadian Flag
 program: Blender
-foldintro: no
+foldintro: yes
 lesson: 10
 blurb: Build a Canadian flag that waves in the wind with cloth physics, texture it, and set it in front of a Remembrance Day backdrop. About one class period.
 ---
 You build a Canadian flag that waves in the wind using Blender's cloth simulation, then texture it and set it in front of a Remembrance Day backdrop.
+
+### About this lesson
 
 - **Files you need** (shared by your teacher in Google Classroom): `canada_flag.png` (the flag texture, 4096 × 2048) and `remembrance_background.png` (the backdrop, 3840 × 2160)
 - **Skills:** subdividing a mesh, vertex groups, cloth physics, force fields, image textures, the Mapping node, modifiers, emission materials and rendering
 - **Time:** about one class period
 
 Save your file often (Ctrl+S). Simulations can be slow, and Undo is your friend (Ctrl+Z).
+
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

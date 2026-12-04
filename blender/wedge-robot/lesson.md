@@ -1,13 +1,17 @@
 ---
 title: Model a Wedge Sumo Robot
 program: Blender
-foldintro: no
+foldintro: yes
 video: https://youtu.be/30wfJMyzoKw
 blurb: Build a wedge-shaped sumo robot from a cube and two cylinders: Merge at Last for the wedge, Mirror and Boolean for the wheel wells, separate wheels, colours, then export an FBX ready for Unreal.
 ---
 You build a simple wedge-shaped sumo robot from basic shapes. You make the wedge with **Merge at Last**, cut wheel wells with the **Mirror** and **Boolean** modifiers, separate the two wheels, colour everything and export it as an **FBX** for Unreal. These steps are for Blender 5.2. Every part has a ▶ link that jumps the video to that step.
 
+### About this lesson
+
 Next, the robot drives in Unreal in [Sharp Turn Wedge Robot: Drive and Push](../../unreal/lesson-08-wedge-robot/). To make each wheel spin on its own axle, see [Separate the Wheels](../lesson-11-separate-the-wheels/).
+
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

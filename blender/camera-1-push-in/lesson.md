@@ -1,12 +1,16 @@
 ---
 title: Camera Moves 1: Your First Camera Push-In
 program: Blender
-foldintro: no
+foldintro: yes
 blurb: The first of five camera lessons. Aim a camera at a scene, keyframe a slow push-in toward it, and render a 5-second MP4 with EEVEE. About 10 minutes.
 ---
 You set up a camera, then animate it gliding slowly toward the scene. This is a **push-in**, the most common camera move in film, and it's the first step toward a walk-through video of your own room or scene. These steps are for Blender 5.2.
 
 @figure finished-pushin.mp4 What you'll make: the finished 5-second push-in. Press play.
+
+**The camera series:** 1 Push-in (this lesson) · [2 Smooth moves and orbits](../camera-2-smooth-orbit/) · [3 Fly-through on a path](../camera-3-fly-through/) · [4 Lighting for a moving camera](../camera-4-lighting/) · [5 Cinematic polish](../camera-5-cinematic/)
+
+### About this lesson
 
 - **Learning objective:** We are learning to animate a camera so it moves smoothly toward a scene.
 - **Prior knowledge:** [Animating a Cube](../lesson-00-animating-a-cube/) (keyframes with the **I** key, the Timeline, rendering an MP4)
@@ -31,7 +35,7 @@ You set up a camera, then animate it gliding slowly toward the scene. This is a 
 | **Ease in / ease out** | Starting slowly and slowing down at the end, instead of starting and stopping with a jerk. |
 | **Render engine** | The part of Blender that turns the scene into pictures. EEVEE is fast; Cycles is slower and more realistic. |
 
-**The camera series:** 1 Push-in (this lesson) · [2 Smooth moves and orbits](../camera-2-smooth-orbit/) · [3 Fly-through on a path](../camera-3-fly-through/) · [4 Lighting for a moving camera](../camera-4-lighting/) · [5 Cinematic polish](../camera-5-cinematic/)
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

@@ -1,13 +1,17 @@
 ---
 title: Create a Wine Glass with the Screw Modifier
 program: Blender
-foldintro: no
+foldintro: yes
 video: https://youtu.be/lYjcspdTIkM
 blurb: Draw half the outline of a glass as a line of points, spin it into 3D with the Screw modifier, then round its edges with bevels, smooth it and give it a colour.
 ---
 You make a wine glass the way you would draw one: as a **2D outline** of one side. The **Screw modifier** spins that outline around the middle to make the 3D glass. Then you round the edges with **bevels**, smooth it, colour it and render it. The same method works for bottles, vases, cups and anything else round. These steps are for Blender 5.2. Every part has a ▶ link that jumps the video to that step.
 
+### About this lesson
+
 Do [Create a Snowman](../snowman/) and [Make a Fancy Column](../fancy-column/) first.
+
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

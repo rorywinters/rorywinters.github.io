@@ -1,12 +1,16 @@
 ---
 title: Camera Moves 4: Lighting for a Moving Camera
 program: Blender
-foldintro: no
+foldintro: yes
 blurb: Lesson 4 of 5. Check the lighting from every part of your fly-through, then fix the dark spots with a free Poly Haven HDRI, a big soft fill light and a corner light. About 10 minutes.
 ---
 A still picture only has to look good from one spot. A moving camera sees the room from many spots, so a corner that looked fine at the start can be dark by the end. In this lesson you check the lighting along the whole fly-through and fix it. These steps are for Blender 5.2.
 
 The lights belong to the room, not the camera. When the camera moves, it sees the same lights from new angles. Lights never show up in the video themselves, only the light they give, so you can put them wherever they help.
+
+**The camera series:** [1 Push-in](../camera-1-push-in/) · [2 Smooth moves and orbits](../camera-2-smooth-orbit/) · [3 Fly-through on a path](../camera-3-fly-through/) · 4 Lighting for a moving camera (this lesson) · [5 Cinematic polish](../camera-5-cinematic/)
+
+### About this lesson
 
 - **Learning objective:** We are learning to light a scene so it looks good from every point on a camera move.
 - **Prior knowledge:** [Camera Moves 3: Fly-Through on a Path](../camera-3-fly-through/) and your `camera3_yourname.blend` file from it
@@ -32,7 +36,7 @@ The lights belong to the room, not the camera. When the camera moves, it sees th
 | **Area light** | A flat panel of light. Bigger panels give softer shadows. |
 | **Point light** | A light that shines in every direction from one spot, like a bare bulb. |
 
-**The camera series:** [1 Push-in](../camera-1-push-in/) · [2 Smooth moves and orbits](../camera-2-smooth-orbit/) · [3 Fly-through on a path](../camera-3-fly-through/) · 4 Lighting for a moving camera (this lesson) · [5 Cinematic polish](../camera-5-cinematic/)
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

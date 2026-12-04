@@ -1,15 +1,19 @@
 ---
 title: UV Map a Soup Can
 program: Blender
-foldintro: no
+foldintro: yes
 video: https://youtu.be/za8ghj8zJOY
 blurb: Make a tomato soup can from a cylinder: tin ends, a wraparound label lined up in the UV Editor, sunken lids and raised metal rims with inset, extrude and bevel.
 ---
 You make a soup can with a label that wraps around cleanly, with no stretching. You unwrap the side of a cylinder flat in the **UV Editor**, line it up with the label picture, then add sunken lids and raised metal rims. The same method works for bottles, jars and cups. These steps are for Blender 5.2. Every part has a ▶ link that jumps the video to that step.
 
+### About this lesson
+
 **You need:** the label picture, [**winters_tomato_soup_label.png**](winters_tomato_soup_label.png). Click the link, then right-click the picture and choose **Save image as**. Put it in a folder called **can** where you can find it. Save your Blender file often.
 
 ![The soup can label: Winters' Tomato Soup Company, red and green](winters_tomato_soup_label.png)
+
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

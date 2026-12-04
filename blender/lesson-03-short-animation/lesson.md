@@ -1,11 +1,13 @@
 ---
 title: Short Animation Assignment
 program: Blender
-foldintro: no
+foldintro: yes
 lesson: 3
 blurb: Animate the default cube for 250 frames so it moves, rotates and changes size, then render and hand in an MP4.
 ---
 You will animate the default cube for 250 frames (about 10 seconds), then render it as an MP4 video. The cube must move, rotate and change size at least once each.
+
+### About this lesson
 
 **What you hand in on Google Classroom**
 
@@ -13,6 +15,8 @@ You will animate the default cube for 250 frames (about 10 seconds), then render
 - Your rendered video: `lastname_animation.mp4`
 
 Save early and often. If Blender crashes before you save, your work is lost.
+
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

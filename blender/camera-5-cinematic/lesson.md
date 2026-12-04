@@ -1,10 +1,14 @@
 ---
 title: Camera Moves 5: Cinematic Polish
 program: Blender
-foldintro: no
+foldintro: yes
 blurb: Lesson 5 of 5. Blur the background with depth of field, add a second camera for a close-up of the desk, cut between the cameras with Timeline markers, and render the finished room tour. About 10 minutes.
 ---
 Your fly-through already moves well and is lit well. Three film tricks make it look finished: **depth of field** (a soft, blurry background), a **cut** to a second camera for a close-up, and **motion blur**. Then you render the final version at full size. These steps are for Blender 5.2.
+
+**The camera series:** [1 Push-in](../camera-1-push-in/) · [2 Smooth moves and orbits](../camera-2-smooth-orbit/) · [3 Fly-through on a path](../camera-3-fly-through/) · [4 Lighting for a moving camera](../camera-4-lighting/) · 5 Cinematic polish (this lesson)
+
+### About this lesson
 
 - **Learning objective:** We are learning to use depth of field, camera cuts and motion blur to make a camera move look like film.
 - **Prior knowledge:** [Camera Moves 4: Lighting for a Moving Camera](../camera-4-lighting/) and your `camera4_yourname.blend` file from it
@@ -28,7 +32,7 @@ Your fly-through already moves well and is lit well. Three film tricks make it l
 | **Marker** | A small flag on the Timeline at one frame. A camera can be bound to it. |
 | **Motion blur** | The smear on fast-moving things, like in a real video. It makes motion look smooth. |
 
-**The camera series:** [1 Push-in](../camera-1-push-in/) · [2 Smooth moves and orbits](../camera-2-smooth-orbit/) · [3 Fly-through on a path](../camera-3-fly-through/) · [4 Lighting for a moving camera](../camera-4-lighting/) · 5 Cinematic polish (this lesson)
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

@@ -1,11 +1,13 @@
 ---
 title: Textures from Poly Haven: a Street Corner Made of Cubes
 program: Blender
-foldintro: no
+foldintro: yes
 lesson: 5
 blurb: Build a road, sidewalk, brick wall and door from stretched cubes, then give each one a free Poly Haven texture with real bumps and depth.
 ---
 You build a tiny street corner from four stretched cubes (road, sidewalk, wall and door), then give each block one free [Poly Haven](https://polyhaven.com/textures) texture. Each block has one material, so there are no material slots to juggle.
+
+### About this lesson
 
 **Work order: one block at a time.** Build one block, texture it, then move on. Repeating the same loop four times is the point.
 
@@ -24,6 +26,8 @@ Then light the scene (Part 5) and render (Part 6) once, at the end.
 | **Sidewalk** | [Concrete Slab Wall](https://polyhaven.com/a/concrete_slab_wall) | diff, nor_gl, rough, disp |
 | **Wall** | [Red Brick](https://polyhaven.com/a/red_brick) | diff, nor_gl, rough, disp |
 | **Door** | [Rough Pine Door](https://polyhaven.com/a/rough_pine_door) | diff, nor_gl, rough |
+
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

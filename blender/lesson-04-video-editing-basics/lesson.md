@@ -1,11 +1,13 @@
 ---
 title: Video Editing Basics in Blender 5.2
 program: Blender
-foldintro: no
+foldintro: yes
 lesson: 4
 blurb: Cut several clips into one short video in Blender's Video Sequencer, add a title, transitions and music, and export an MP4.
 ---
 By the end, you will have cut several clips into one short video, added a title and music, and exported an MP4.
+
+### About this lesson
 
 **Before you start:** you need two or three short video clips and one music file. Put them all in one project folder before you open Blender. Free music is on [Pixabay music](https://pixabay.com/music/).
 
@@ -16,6 +18,8 @@ By the end, you will have cut several clips into one short video, added a title 
 | Channel | A numbered row. Higher channels appear in front of lower ones |
 | Playhead | The vertical line that marks the current frame |
 | Handle | The left or right edge of a strip, used for trimming |
+
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |
