@@ -63,7 +63,7 @@ Part 2 · Export the FBX (Blender)
 2 · FBX | Select → All · File → Export → FBX (.fbx) | Object Types: Mesh · Path Mode: Copy + Embed · Apply Scalings: FBX Units Scale | cityJB.fbx
 Part 3 · Import into Unreal
 3A · Project | Home → New Project · Games → Third Person · Blueprint | Name CityRunJB · Create · Play to test
-3B · Import | Content Drawer → + Add → New Folder City | Import → cityJB.fbx · Import All
+3B · Import | Content Drawer → + Add → New Folder CityJB | Import → cityJB.fbx · Preset Assets · Import
 Part 4 · Make it solid
 4 · Collision | Double-click the city mesh | Collision Complexity: Use Complex Collision As Simple · Save
 Part 5 · Place it and run
@@ -179,21 +179,28 @@ The **Third Person** template comes with a character that already runs with **W 
 
 ### 3B · Import the FBX
 
-| Import options | Value |
+| Import Content window | Value |
 | --- | --- |
-| Combine (Static) Meshes | **off** |
-| Generate Missing Collision | **on** |
-| Import Materials | **on** |
-| Import Textures | **on** |
+| Pipeline Stack Preset | **Assets** (as it opens) |
+| Everything else | leave as it opens |
+
+Unreal's **Import Content** window has lots of settings on tabs (General, Meshes, Static Meshes, Materials, Textures, All). For this city the settings it opens with are right, so you only check the top and click **Import** ![Import button: an arrow going into a tray](../../assets/unreal/icon-cd-import.png). Part 4 makes the city solid.
 
 1. Click **Content Drawer** ![Content Drawer button: a folder with a magnifying glass and the words Content Drawer](../../assets/unreal/icon-content-drawer.png) at the bottom-left.
-2. Click **+ Add** ![+ Add button: a green plus sign](../../assets/unreal/icon-cd-add.png) **→ New Folder** ![New Folder icon: a folder with a plus](../../assets/unreal/icon-add-new-folder.png), name it `City`, and double-click to open it.
-3. Click **Import** ![Import button: an arrow going into a tray](../../assets/unreal/icon-cd-import.png), choose `cityJB.fbx`, and click **Open**. The import options window opens.
-4. Set the options from the table, then click **Import All** (or **Import** ![Import button: an arrow going into a tray](../../assets/unreal/icon-cd-import.png)).
-5. Wait for the progress bar at the bottom-right to finish. The City folder fills with the city mesh, plus its materials and textures if it has any.
-6. Click **Save All** ![Save All icon: a stack of floppy disks](../../assets/unreal/icon-file-save-all.png) (**File → Save All** ![Save All icon: a stack of floppy disks](../../assets/unreal/icon-file-save-all.png), Shortcut: Ctrl+Shift+S).
+2. Click **+ Add** ![+ Add button: a green plus sign](../../assets/unreal/icon-cd-add.png) **→ New Folder** ![New Folder icon: a folder with a plus](../../assets/unreal/icon-add-new-folder.png) and name it `CityJB`. It appears beside Characters, Input, LevelPrototyping and ThirdPerson.
+3. Double-click the **CityJB** folder to open it. It says **0 items** at the bottom.
+4. Click **Import** ![Import button: an arrow going into a tray](../../assets/unreal/icon-cd-import.png), choose `cityJB.fbx`, and click **Open**. The **Import Content** window opens.
+5. Check **Import Source** shows your `cityJB.fbx` and **Pipeline Stack Preset** says **Assets**. Click the blue **Import** ![Import button: an arrow going into a tray](../../assets/unreal/icon-cd-import.png) button ![Blue Import button](../../assets/unreal/icon-import-content-import.png) at the bottom right (not **Preview...** beside it).
+6. Wait for the progress bar at the bottom-right to finish. The CityJB folder fills with the city mesh.
+7. Click **Save All** ![Save All icon: a stack of floppy disks](../../assets/unreal/icon-cd-save-all.png) at the top of the Content Drawer (**File → Save All** ![Save All icon: a stack of floppy disks](../../assets/unreal/icon-file-save-all.png), Shortcut: Ctrl+Shift+S).
 
-- [ ] The City folder shows the city mesh
+![The Content Drawer with the new CityJB folder beside Characters, Input, LevelPrototyping and ThirdPerson](../../assets/unreal/shots/content-drawer-cityjb-folder.png)
+
+![The CityJB folder open and empty: 0 items](../../assets/unreal/shots/content-drawer-cityjb-empty.png)
+
+![The Import Content window: Import Source cityJB.fbx, Pipeline Stack Preset Assets, and the blue Import button at the bottom right](../../assets/unreal/shots/import-content-window.png)
+
+- [ ] The CityJB folder shows the city mesh
 
 ## Part 4 · Make it solid
 
@@ -203,7 +210,7 @@ The **Third Person** template comes with a character that already runs with **W 
 
 Without this, the character would walk right through the buildings, or fall through the streets.
 
-1. In the **City** folder, double-click the city mesh. The Static Mesh Editor opens in its own window, showing the city.
+1. In the **CityJB** folder, double-click the city mesh. The Static Mesh Editor opens in its own window, showing the city.
 2. In its **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel (right side), find **Collision** and set **Collision Complexity** to **Use Complex Collision As Simple**. Tip: type `complexity` in the Details search box.
 3. Click **Save** at the top-left of the window, then close the window.
 
@@ -263,7 +270,7 @@ Optional, either or both:
 
 | Problem | Fix |
 | --- | --- |
-| The city is huge or tiny in Unreal | In Blender, check Dimensions (1A) and Apply All Transforms (Part 2), then export again. Re-import and choose **Yes** to replace the old mesh. |
+| The city is huge or tiny in Unreal | In Blender, check Dimensions (1A) and Apply All Transforms (Part 2), then export again and import it into the CityJB folder again, replacing the old mesh. |
 | The city is lying on its side | Click it in the level and set **Rotation X (Roll)** to 90 or −90. |
 | The character falls through the street | Part 4 wasn't saved. Open the mesh again, set Collision Complexity, and click **Save**. |
 | The character walks through buildings | Same fix as above. |
