@@ -57,7 +57,7 @@ This lesson's amber setting: **Use Complex Collision As Simple** (Part 4). It's 
 
 ```brief
 Part 1 · Check and clean the city (Blender)
-1A · Size | Open city_jb.blend · Sidebar → Item → Dimensions | about 141 × 435 × 78 m
+1A · Size | Open city_jb.blend (opens in Edit Mode) · Mode → Object Mode · click city | Sidebar → Item → Dimensions | about 141 × 435 × 78 m
 1B · Stray pieces | Edit Mode · click a face · Select → Select Linked → Linked | Mesh → Delete → Vertices · back to Object Mode
 Part 2 · Export the FBX (Blender)
 2 · FBX | Select → All · File → Export → FBX (.fbx) | Object Types: Mesh · Path Mode: Copy + Embed · Apply Scalings: FBX All | city.fbx
@@ -83,11 +83,12 @@ Extra · Bigger city | Scale 2 · 2 · 2 | wider streets
 
 Unreal's running character is about 1.8 m tall, so the model needs to be a real-world size. A city 1000 times too big or too small will feel wrong.
 
-1. Click [**city_jb.blend**](city_jb.blend) to download it, then open it in **Blender 5.3** (**File → Open**). The grey city appears in the viewport.
-2. Click the city. It gets an orange outline.
-3. Open the **Sidebar** with **View → Sidebar** (Shortcut: N) and click the **Item** tab ![Sidebar Item tab](../../assets/blender5.3/icon-sidebar-item-tab-flat.png). Look at **Dimensions**. It should be about the sizes in the table. The tallest towers are about 78 m, roughly a 25-storey building.
+1. Click [**city_jb.blend**](city_jb.blend) to download it, then open it in **Blender 5.3** (**File → Open**). The city opens in **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg) with nothing selected: you see its lines and dots, and nothing is orange.
+2. Switch to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) using the **Mode** menu at the top-left of the viewport (Shortcut: Tab). The city turns solid grey.
+3. Click the city. It gets an orange outline.
+4. Open the **Sidebar** with **View → Sidebar** (Shortcut: N) and click the **Item** tab ![Sidebar Item tab](../../assets/blender5.3/icon-sidebar-item-tab-flat.png). Look at **Dimensions**. It should be about the sizes in the table. The tallest towers are about 78 m, roughly a 25-storey building.
 
-- [ ] The Item tab shows the city's Dimensions in metres
+- [ ] In Object Mode, the Item tab shows the city's Dimensions in metres
 
 ### 1B · Delete the stray pieces
 
