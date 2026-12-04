@@ -28,6 +28,14 @@ for p in sorted(glob.glob('*/*/lesson.md')):
         elif seen_heading and block.startswith('**') and ' · ' in block and '(this lesson)' in block:
             problems.append(p + ': series list sits inside a ### section (move it above About this lesson)')
 
+# Hand-built HTML lessons (no lesson.md): the first page must be folded by hand.
+for p in sorted(glob.glob('*/index.html') + glob.glob('*/*/index.html')):
+    h = open(p, encoding='utf-8').read()
+    if '<section class="intro">' in h and 'lessondetails' not in h:
+        problems.append(p + ': hand-built lesson whose Lesson details are not folded')
+    if '<section class="brief">' in h and '<summary>Lesson Flow Chart</summary>' not in h and 'md-lesson.js' not in h:
+        problems.append(p + ': hand-built lesson whose Lesson Flow Chart is not folded')
+
 if problems:
     print('Lesson format problems:')
     print('\n'.join('  - ' + x for x in problems))
