@@ -1,9 +1,14 @@
 ---
 title: Godot 3D 4: Falling Crates
 program: Godot
+foldintro: yes
 blurb: Make a crate scene from a RigidBody3D so gravity drops it, stack copies into a tower, and knock it over with a bouncy ball given a starting speed and a PhysicsMaterial. About 30 minutes.
 ---
 You make crates that fall and tumble with real physics, stack them into a tower, and knock it down with a bouncy ball. No code in this one. These steps are for Godot 4.6.
+
+**Godot 3D series:** [1 Your first 3D scene](../g3d-1-first-3d-scene/) · [2 Spinning boxes](../g3d-2-spin/) · [3 Walk and jump in 3D](../g3d-3-walk-jump/) · 4 Falling crates (this lesson) · [5 Collect and win](../g3d-5-collect-win/)
+
+### About this lesson
 
 - **Learning objective:** We are learning to let the physics engine move objects with gravity, mass and bounce.
 - **Prior knowledge:** [Godot 3D 3: Walk and Jump in 3D](../g3d-3-walk-jump/) (level3d.tscn, CSG floor with Use Collision, collision shapes)
@@ -26,7 +31,7 @@ You make crates that fall and tumble with real physics, stack them into a tower,
 | **PhysicsMaterial** | Sets how bouncy and slippery a body is. |
 | **Bounce** | 0 means no bounce, 1 means it bounces back as high as it fell. |
 
-**Godot 3D series:** [1 Your first 3D scene](../g3d-1-first-3d-scene/) · [2 Spinning boxes](../g3d-2-spin/) · [3 Walk and jump in 3D](../g3d-3-walk-jump/) · 4 Falling crates (this lesson) · [5 Collect and win](../g3d-5-collect-win/)
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

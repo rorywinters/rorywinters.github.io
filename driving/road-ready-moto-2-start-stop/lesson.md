@@ -1,6 +1,7 @@
 ---
 title: Road Ready Motorcycle 2: Starting and stopping
 program: Driving
+foldintro: yes
 simulator: ../road-ready-moto/?course=practice
 status: Waiting for approval
 blurb: Switch to the manual gearbox, pull away with the clutch, shift 1-N-2-3, and do a quick stop with both brakes in the practice lot. About 20 minutes.
@@ -9,12 +10,14 @@ You switch the motorcycle to its 5-speed manual gearbox, pull away smoothly with
 
 > **Draft, waiting for approval.** The motorcycle simulator is a test build.
 
+**Motorcycle lessons:** [1 · Controls and balance](../road-ready-moto-1-controls/) · 2 · Starting and stopping (this lesson) · [3 · Turning and counter-steering](../road-ready-moto-3-turning/) · [4 · Intersections](../road-ready-moto-4-intersections/) · [5 · Lane position and head checks](../road-ready-moto-5-lane-position/) · [6 · Country road and gravel](../road-ready-moto-6-country/)
+
+### About this lesson
+
 - **Learning objective:** We are learning to start, shift and stop a motorcycle smoothly, using both brakes.
 - **Prior knowledge:** [Motorcycle 1 · Controls and balance](../road-ready-moto-1-controls/) (helmet, throttle, both brakes, the LEAN pad, foot down).
 - **What you need:** a phone or a computer with a web browser. A keyboard makes the clutch easier (**C**).
 - **Time:** about 20 minutes
-
-**Motorcycle lessons:** [1 · Controls and balance](../road-ready-moto-1-controls/) · 2 · Starting and stopping (this lesson) · [3 · Turning and counter-steering](../road-ready-moto-3-turning/) · [4 · Intersections](../road-ready-moto-4-intersections/) · [5 · Lane position and head checks](../road-ready-moto-5-lane-position/) · [6 · Country road and gravel](../road-ready-moto-6-country/)
 
 ### Success criteria
 

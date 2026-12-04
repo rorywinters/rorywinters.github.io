@@ -27,3 +27,8 @@ Rory's lessons are now split into TWO sites / phone apps. Both are GitHub Pages 
 ## Version badge (Dec 4, 2026)
 
 12. Every page shows a small **v###** at the top right (`assets/version.js`, loaded by `assets/nav.js`; pages without nav.js load `/assets/version.js` directly). **On every push, add 1 to `SITE_VERSION` in `assets/version.js` and set `SITE_VERSION_DATE`**, and tell Rory the new number. Any new hand-built page that doesn't load nav.js must add `<script src="/assets/version.js" defer></script>` before `</body>`.
+
+## Lesson first-page format is automatic (Dec 4, 2026)
+
+13. Every `lesson.md` now opens with **Lesson details** and **Lesson Flow Chart** folded closed by default (`assets/md-lesson.js`); no front-matter line is needed. Only `foldintro: no` turns it off, and that is used only on the Blender 5.2 lessons (`blender/`), which stay as they were. Put each first-page item under its own `###` heading (About this lesson, Success criteria, Key vocabulary, Colour key, Where things are), with the opening paragraph and series list above them.
+14. **Before every push, run `python3 tools/check_lessons.py`** from the repo folder. It lists any lesson that breaks the first-page format. Fix everything it lists before pushing.

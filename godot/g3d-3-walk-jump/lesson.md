@@ -1,9 +1,14 @@
 ---
 title: Godot 3D 3: Walk and Jump in 3D
 program: Godot
+foldintro: yes
 blurb: Build a 3D player from a CharacterBody3D with a capsule, give it Godot's Basic Movement script and a camera that follows behind, and walk and jump around a solid CSG floor. About 35 minutes.
 ---
 You make a 3D player that walks with the arrow keys and jumps with **Space**, with a camera that rides along behind it. These steps are for Godot 4.6.
+
+**Godot 3D series:** [1 Your first 3D scene](../g3d-1-first-3d-scene/) · [2 Spinning boxes](../g3d-2-spin/) · 3 Walk and jump in 3D (this lesson) · [4 Falling crates](../g3d-4-physics/) · [5 Collect and win](../g3d-5-collect-win/)
+
+### About this lesson
 
 - **Learning objective:** We are learning to build a 3D player with a physics body, collision and a following camera.
 - **Prior knowledge:** [Godot 3D 2: Spinning Boxes](../g3d-2-spin/) and [Godot 2D 3: Run and Jump](../g2d-3-run-and-jump/) (the same Basic Movement idea, in 2D)
@@ -26,7 +31,7 @@ You make a 3D player that walks with the arrow keys and jumps with **Space**, wi
 | **CapsuleMesh** | A pill-shaped mesh, a common stand-in for a person. |
 | **Child camera** | A camera placed under the player node, so it moves wherever the player goes. |
 
-**Godot 3D series:** [1 Your first 3D scene](../g3d-1-first-3d-scene/) · [2 Spinning boxes](../g3d-2-spin/) · 3 Walk and jump in 3D (this lesson) · [4 Falling crates](../g3d-4-physics/) · [5 Collect and win](../g3d-5-collect-win/)
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

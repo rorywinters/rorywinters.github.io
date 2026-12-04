@@ -1,17 +1,20 @@
 ---
 title: Groove Block Practice: The Nomad Simulator
 program: Nomad
+foldintro: yes
 simulator: ../simulator/
 blurb: Practise the whole Groove Block setup on a pretend Nomad in your web browser before touching the real machine. Jog with the keyboard or the jog panel, line a red laser cross up with the pencil cross, jog from home to the block, set zero by pinching paper, then press RUN and watch the groove cut. A clean run earns a certificate to hand in, scored out of 30: hints, accuracy on the cross, and fewest jog taps. About 30 minutes.
 ---
 You practise setting zero and running the Groove Block on a pretend Nomad in your web browser. You can't break a real end mill here, so it's a safe place to make mistakes. It runs on any phone, computer or Chromebook with nothing to download: no Nomad, no Carbide Motion, no Blender.
 
+**The Groove Block series:** [1 Make the object](../../fusion/lesson-00-groove-block/) · [2 Toolpath and post](../../fusion/lesson-01-groove-block-toolpath/) · Practice on the simulator (this lesson) · [3 Set up the Nomad and run the part](../lesson-00-groove-block-run/)
+
+### About this lesson
+
 - **Learning objective:** We are learning the steps for setting work zero and running a CNC program, by practising them on a simulator.
 - **Prior knowledge:** Using a mouse and the arrow keys. Doing [Groove Block 2: Toolpath and Post](../../fusion/lesson-01-groove-block-toolpath/) first helps, but you don't need it.
 - **What you need:** a phone or a computer with a web browser (Chrome, Edge, Firefox or Safari). Press the big green **Simulator** button at the top of this page.
 - **Time:** about 30 minutes
-
-**The Groove Block series:** [1 Make the object](../../fusion/lesson-00-groove-block/) · [2 Toolpath and post](../../fusion/lesson-01-groove-block-toolpath/) · Practice on the simulator (this lesson) · [3 Set up the Nomad and run the part](../lesson-00-groove-block-run/)
 
 ### Success criteria
 
@@ -39,6 +42,8 @@ You practise setting zero and running the Groove Block on a pretend Nomad in you
 | **Tool setter** | The small round pad at the front right of the bed. **MEASURE** touches the tool on it so the machine knows how long the tool is (the real Nomad's is called a BitSetter). |
 | **Tool change** | Swapping the cutter. A new tool is a different length, so it must be **MEASURED** before you **RUN**. Your zero stays good. |
 | **Program** | The cutting job. 1 Facing, 2 Contour (the Groove Block groove), 3 Spring pass (a clean-up pass at full depth), 4 Chamfer. Each one needs its own tool. Facing can be run again if the top is uneven: each run goes another 0.010 in deeper. |
+
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

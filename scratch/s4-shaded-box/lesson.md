@@ -1,9 +1,14 @@
 ---
 title: Draw a Shaded 3D Box
 program: Scratch
+foldintro: yes
 blurb: Draw a wooden crate that looks 3D from three flat shapes, using light, medium and dark colours the way a light from above shades a real box. The same idea as faces and lighting in Blender. About 30 minutes.
 ---
 A computer screen is flat, so every 3D game is really a trick of the eye. You draw a crate from three flat shapes: a light top, a medium front and a dark side. That shading is enough to make it look solid. Blender and Unreal do the same thing, working out how bright each face is from where the light is. These steps are for Scratch 3 at [scratch.mit.edu](https://scratch.mit.edu).
+
+**The Scratch series:** [0 Meet Scratch](../s1-meet-scratch/) · [1 Smooth moves](../s2-forever-and-if/) · [2 Walk animation](../s3-walk-animation/) · 3 Draw a shaded box (this lesson) · [4 Far away looks small](../s5-far-looks-small/) · [5 Who's in front?](../s6-who-is-in-front/) · [6 The road comes to you](../s7-road-comes-to-you/) · [7 Dodge the barrels](../s8-dodge-the-barrels/) · [8 Score and speed](../s9-score-and-speed/) · [9 Title screen and game over](../s10-title-and-game-over/)
+
+### About this lesson
 
 - **Learning objective:** We are learning to make a flat drawing look 3D with faces and shading.
 - **Prior knowledge:** [Walk Animation](../s3-walk-animation/) (costumes)
@@ -26,7 +31,7 @@ A computer screen is flat, so every 3D game is really a trick of the eye. You dr
 | **Reshape tool** | Lets you drag the corner points of a shape to change it. |
 | **Costume centre** | The point a sprite turns and grows around. It should be in the middle of the drawing. |
 
-**The Scratch series:** [0 Meet Scratch](../s1-meet-scratch/) · [1 Smooth moves](../s2-forever-and-if/) · [2 Walk animation](../s3-walk-animation/) · 3 Draw a shaded box (this lesson) · [4 Far away looks small](../s5-far-looks-small/) · [5 Who's in front?](../s6-who-is-in-front/) · [6 The road comes to you](../s7-road-comes-to-you/) · [7 Dodge the barrels](../s8-dodge-the-barrels/) · [8 Score and speed](../s9-score-and-speed/) · [9 Title screen and game over](../s10-title-and-game-over/)
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

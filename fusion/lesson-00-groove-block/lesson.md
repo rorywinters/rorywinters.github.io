@@ -1,15 +1,18 @@
 ---
 title: Groove Block 1: Make the Object
 program: Fusion
+foldintro: yes
 blurb: Model a 4 × 3 × 1 in block centred on the origin, then cut a 1/2 in wide, 1/16 in deep rounded groove around a 2 × 1 in island. First of three Groove Block lessons. About one class period.
 ---
 You model a 4 × 3 × 1 in block with a rounded-rectangle groove on top. This is the part you will program in the next lesson and cut on the Nomad 3 after that. These steps are for the current version of Autodesk Fusion.
 
+**The Groove Block series:** 1 Make the object (this lesson) · [2 Toolpath and post](../lesson-01-groove-block-toolpath/) · [Practice on the simulator](../../nomad/groove-block-simulator/) · [3 Set up the Nomad and run the part](../../nomad/lesson-00-groove-block-run/)
+
+### About this lesson
+
 - **Learning objective:** We are learning to model a part from exact sizes with sketches, fillets, offsets and extrudes.
 - **Prior knowledge:** Basic Fusion navigation (orbit, pan and zoom). This is the first Fusion lesson.
 - **Time:** about one class period
-
-**The Groove Block series:** 1 Make the object (this lesson) · [2 Toolpath and post](../lesson-01-groove-block-toolpath/) · [Practice on the simulator](../../nomad/groove-block-simulator/) · [3 Set up the Nomad and run the part](../../nomad/lesson-00-groove-block-run/)
 
 ### The part
 
@@ -40,6 +43,8 @@ You model a 4 × 3 × 1 in block with a rounded-rectangle groove on top. This is
 | **Profile** | A closed area of a sketch that can be extruded. |
 | **Extrude** | Pull a profile up into a solid, or push it down to cut. |
 | **Timeline** | The row of features along the bottom, in the order they were made. |
+
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

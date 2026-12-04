@@ -1,10 +1,13 @@
 ---
 title: Road Ready: Roundabouts
 program: Driving
+foldintro: yes
 simulator: ../road-ready/?course=stops
 blurb: Drive a pretend car through two roundabouts in your web browser. Slow to 30 km/h, look left, yield to cars already going round, go counter-clockwise, keep moving inside, signal right before your exit and watch the crosswalks. Four passes: a 3rd exit, a full circle, a 2nd exit and a 1st exit. About 15 minutes.
 ---
 You drive the pretend car through the two roundabouts in town, four times, taking a different exit each time. It runs on any phone, computer or Chromebook in a web browser, with nothing to download. A mistake costs a point and you keep driving, so it's a safe place to learn what each rule feels like.
+
+### About this lesson
 
 - **Learning objective:** We are learning to drive through a single-lane roundabout: slow down, yield, go counter-clockwise and signal our exit.
 - **Prior knowledge:** [Road Ready: Four-Way Stops](../road-ready-four-way-stops/) (shifting into drive, steering, the LOOK buttons, signalling, stopping at the line). Reading the [roundabouts page of the MPI Driver's Handbook](https://apps.mpi.mb.ca/comms/drivershandbook/roundabouts.html) first helps.

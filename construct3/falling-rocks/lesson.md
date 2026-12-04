@@ -1,6 +1,7 @@
 ---
 title: Space Shooter 2: Falling Rocks
 program: Construct 3
+foldintro: yes
 demolink: ../demos/space-shooter/
 blurb: Rocks appear at random places along the top every second and fall towards your ship. Lasers break them for points; a rock that hits the ship starts the game over. About one class period.
 ---
@@ -8,12 +9,14 @@ Your ship can fire, so now it needs something to shoot. Every second a **System 
 
 @figure ../../piskel/lesson-10-rock-spark/img/rock-big.png The rock you bring in.
 
+**Space Shooter series:** [17 A Ship That Fires](../space-ship-fires/) · 18 Falling Rocks (this lesson) · [19 Explosions](../explosions/) · [20 Tough Rocks](../tough-rocks/)
+
+### About this lesson
+
 - **Learning objective:** We are learning to create objects at random places while the game runs.
 - **Prior knowledge:** [Construct 3 Lesson 17: Space Shooter 1](../space-ship-fires/) (your Space project, Spawn another object, Destroy outside layout). From [Lesson 5](../collect-coins/#part3): a Score variable and Text. From [Lesson 6](../slime-enemy/#part4): Set value and Restart layout.
 - **File you need:** your Space game from Lesson 17, and **rock.png** from [Piskel Lesson 10: Space Rock and Spark](../../piskel/lesson-10-rock-spark/).
 - **Time:** about one class period.
-
-**Space Shooter series:** [17 A Ship That Fires](../space-ship-fires/) · 18 Falling Rocks (this lesson) · [19 Explosions](../explosions/) · [20 Tough Rocks](../tough-rocks/)
 
 ### Success criteria
 
@@ -36,6 +39,8 @@ Your ship can fire, so now it needs something to shoot. Every second a **System 
 | Picture | File | What it is | From |
 | --- | --- | --- | --- |
 | ![Rock](../../piskel/lesson-10-rock-spark/img/rock.png) | [rock.png](../../piskel/lesson-10-rock-spark/img/rock.png) | Space rock (16 × 16) | [Piskel Lesson 10](../../piskel/lesson-10-rock-spark/) |
+
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

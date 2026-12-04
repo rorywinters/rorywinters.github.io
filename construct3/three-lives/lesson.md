@@ -1,6 +1,7 @@
 ---
 title: Three Lives and a Flash
 program: Construct 3
+foldintro: yes
 demolink: ../demos/platformer/
 blurb: Give the player 3 lives shown with a heart. Touching the slime costs a life and makes the player flash, and while it flashes it can't be hurt. Out of lives, the level starts over. About one class period.
 ---
@@ -8,12 +9,14 @@ Right now one touch of the slime sends you back to the start. In this lesson the
 
 @figure ../../piskel/lesson-05-heart-and-flag/img/heart-big.png The heart you bring in, shown 6 times bigger.
 
+**Platformer series:** [0 Jump and Fall](../platformer/) · [1 Outside Assets](../platformer-outside-assets/) · [2 Face the Way You Run](../face-the-way-you-run/) · [3 Jump-thru](../jump-thru-moving-platforms/) · [5 Coins](../collect-coins/) · [6 Slime](../slime-enemy/) · 7 Lives (this lesson) · [8 Scrolling](../scrolling-level/) · [9 You Win](../flag-you-win/) · [10 Title and Game Over](../title-game-over/) · [11 Touch Buttons](../touch-buttons/) · [12 Sound](../sound-effects/) · [13 Best Score](../best-score/)
+
+### About this lesson
+
 - **Learning objective:** We are learning to give the player lives, and to use a behaviour and an upside-down (inverted) condition so the player can't be hurt twice at once.
 - **Prior knowledge:** [Construct 3 Lesson 6: A Slime Enemy](../slime-enemy/) (the slime event, Set value, Restart layout)
 - **File you need:** your slime platformer from Lesson 6, and **heart.png** from [Piskel Lesson 5: Heart and Goal Flag](../../piskel/lesson-05-heart-and-flag/) (16 × 16).
 - **Time:** about one class period.
-
-**Platformer series:** [0 Jump and Fall](../platformer/) · [1 Outside Assets](../platformer-outside-assets/) · [2 Face the Way You Run](../face-the-way-you-run/) · [3 Jump-thru](../jump-thru-moving-platforms/) · [5 Coins](../collect-coins/) · [6 Slime](../slime-enemy/) · 7 Lives (this lesson) · [8 Scrolling](../scrolling-level/) · [9 You Win](../flag-you-win/) · [10 Title and Game Over](../title-game-over/) · [11 Touch Buttons](../touch-buttons/) · [12 Sound](../sound-effects/) · [13 Best Score](../best-score/)
 
 ### Success criteria
 
@@ -42,6 +45,8 @@ Right now one touch of the slime sends you back to the start. In this lesson the
 | ![The example slime](../../piskel/lesson-04-slime-enemy/img/slime.png) | [slime.png](../../piskel/lesson-04-slime-enemy/img/slime.png) | Slime, 2 frames (32 × 16) | [Piskel Lesson 4: Slime Enemy](../../piskel/lesson-04-slime-enemy/) |
 
 No slime game yet? Do [Lesson 6](../slime-enemy/) first.
+
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

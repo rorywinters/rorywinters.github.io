@@ -1,6 +1,7 @@
 ---
 title: Textures from Poly Haven: a Street Corner Made of Cubes
 program: Blender
+foldintro: no
 lesson: 5
 blurb: Build a road, sidewalk, brick wall and door from stretched cubes, then give each one a free Poly Haven texture with real bumps and depth.
 ---

@@ -1,17 +1,20 @@
 ---
 title: Chess Castle: Revolve, Then Cut the Top
 program: Fusion
+foldintro: yes
 video: https://youtu.be/IGghbvwaQxw
 blurb: Revolve the castle (rook) from the same chess SVG in a 30 × 60 mm box, then build its notched top: an offset plane, a projected outline, a circular pattern of 10 lines and two Cut extrudes you edit in the Timeline. Second chess piece lesson. About one class period.
 ---
 You make a chess castle (also called a rook). The body is made the same way as the pawn: an SVG outline revolved around a centre line. The new part is the top: you sketch a pattern of pie slices above the castle and cut notches and a hollow middle down into it. Then you change your mind about the depth and fix it in the **Timeline**. These steps are for the current version of Autodesk Fusion on Windows 11 (the video calls it Fusion 360, its old name). Every part has a ▶ link that jumps the video to that step.
 
+**The chess piece series:** [1 Pawn](../chess-pawn/) · 2 Castle (this lesson) · [3 Knight](../chess-knight/)
+
+### About this lesson
+
 - **Learning objective:** We are learning to sketch on an offset plane, project a body's edges into a sketch, and change a feature after it is made.
 - **Prior knowledge:** [Chess Pawn](../chess-pawn/) (you bring making the SVG, Insert SVG, fitting it in a box, and Revolve). Circular Pattern comes from [Fancy Cube 1](../fancy-cube-1/).
 - **File you need:** **chess pieces.svg**, the SVG you made in [Chess Pawn](../chess-pawn/) Part 2.
 - **Time:** about one class period
-
-**The chess piece series:** [1 Pawn](../chess-pawn/) · 2 Castle (this lesson) · [3 Knight](../chess-knight/)
 
 ### Success criteria
 
@@ -31,6 +34,8 @@ You make a chess castle (also called a rook). The body is made the same way as t
 | **Sketch Dimension** | A measurement you put on a sketch, like a ruler. Shortcut D. |
 | **Cut** | An extrude that takes material away from a body instead of adding it. |
 | **Edit Feature** | Open a step you already did from the Timeline and change it. Everything after it updates. |
+
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

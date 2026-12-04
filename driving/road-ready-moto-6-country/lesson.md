@@ -1,6 +1,7 @@
 ---
 title: Road Ready Motorcycle 6: Country road and gravel
 program: Driving
+foldintro: yes
 simulator: ../road-ready-moto/?course=country
 status: Waiting for approval
 blurb: Ride the country road: lean through the curves at 80 km/h, cross a slanted railway track at 45 degrees or more, then slow down for the gravel road where there is much less grip. About 20 minutes.
@@ -9,12 +10,14 @@ You ride the Road Ready country road: an 80 km/h highway over hills, a railway t
 
 > **Draft, waiting for approval.** The motorcycle simulator is a test build.
 
+**Motorcycle lessons:** [1 · Controls and balance](../road-ready-moto-1-controls/) · [2 · Starting and stopping](../road-ready-moto-2-start-stop/) · [3 · Turning and counter-steering](../road-ready-moto-3-turning/) · [4 · Intersections](../road-ready-moto-4-intersections/) · [5 · Lane position and head checks](../road-ready-moto-5-lane-position/) · 6 · Country road and gravel (this lesson)
+
+### About this lesson
+
 - **Learning objective:** We are learning to ride a country road safely on a motorcycle: braking before curves, crossing railway tracks, and riding on gravel.
 - **Prior knowledge:** [Motorcycle 5 · Lane position and head checks](../road-ready-moto-5-lane-position/) (dominant position, four-second gap). The car lesson [Country road](../road-ready-country/) explains the hills, the tractor and the deer.
 - **What you need:** a phone or a computer with a web browser.
 - **Time:** about 20 minutes
-
-**Motorcycle lessons:** [1 · Controls and balance](../road-ready-moto-1-controls/) · [2 · Starting and stopping](../road-ready-moto-2-start-stop/) · [3 · Turning and counter-steering](../road-ready-moto-3-turning/) · [4 · Intersections](../road-ready-moto-4-intersections/) · [5 · Lane position and head checks](../road-ready-moto-5-lane-position/) · 6 · Country road and gravel (this lesson)
 
 ### Success criteria
 

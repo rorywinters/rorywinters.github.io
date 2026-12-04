@@ -1,17 +1,20 @@
 ---
 title: Road Ready: Leaving a Parking Lot 1 · Pull Forward Out
 program: Driving
+foldintro: yes
 simulator: ../road-ready/?course=lot
 blurb: Start backed into a parking spot at a hardware store. Look along the aisle, pull forward out, drive slowly to the exit, stop before the sidewalk, look both ways, signal, wait for a safe gap and merge into traffic. About 15 minutes.
 ---
 You start in a parked car, backed into a spot in front of a hardware store. You pull forward out of the spot, drive to the exit, and merge into traffic on the street, the way the Manitoba rules say to. It runs on any phone, computer or Chromebook in a web browser, with nothing to download.
 
+**Leaving a parking lot:** 1 Pull forward out (this lesson) · [2 Back out](../road-ready-parking-lot-back-out/)
+
+### About this lesson
+
 - **Learning objective:** We are learning to leave a parking lot safely: look before moving, stop before the sidewalk, yield to people walking and traffic, signal, and merge into a safe gap.
 - **Prior knowledge:** None. [Road Ready: Four-Way Stops](../road-ready-four-way-stops/) teaches the same controls, so doing it first helps (gas, brake, steering, gears, looking left and right).
 - **What you need:** a phone or a computer with a web browser. On a phone, turn it sideways. Press the big green **Simulator** button at the top of this page.
 - **Time:** about 15 minutes
-
-**Leaving a parking lot:** 1 Pull forward out (this lesson) · [2 Back out](../road-ready-parking-lot-back-out/)
 
 ### Success criteria
 

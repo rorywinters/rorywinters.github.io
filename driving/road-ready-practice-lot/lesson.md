@@ -1,10 +1,13 @@
 ---
 title: Road Ready: Practice lot pylon drills
 program: Driving
+foldintro: yes
 simulator: ../road-ready/?course=practice
 blurb: Your first real drive, in a huge empty lot with no cars and nobody walking. Keep the car in a lane of pylons, weave through a slalom, drive a figure 8 and stop with your bumper right at a white line. Limit 20 km/h. About 15 minutes.
 ---
 You drive the pretend car in a huge empty practice lot: no other cars, nobody walking, just pylons. Four short drills teach you to steer, keep to a lane and stop exactly where you want. It runs on any phone, computer or Chromebook in a web browser, with nothing to download. A mistake costs 1 point and you keep driving.
+
+### About this lesson
 
 - **Learning objective:** We are learning to control the car at low speed: steer smoothly, keep it in a lane, and stop on a line.
 - **Prior knowledge:** [Road Ready: How to Use the Simulator](../road-ready-guide/) (gas, brake, steering, gears and how points work).

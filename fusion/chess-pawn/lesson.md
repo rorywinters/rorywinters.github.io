@@ -1,17 +1,20 @@
 ---
 title: Chess Pawn: Revolve an SVG Outline
 program: Fusion
+foldintro: yes
 video: https://youtu.be/1ucWcDm7xb8
 blurb: Turn an outline picture of a chess pawn into an SVG, fit it inside a 25 × 50 mm box in Fusion, draw an axis line down its middle and Revolve half of it into a solid pawn. Give it a shiny metal look. First of the chess piece lessons. About one class period.
 ---
 You make a 3D chess pawn from a flat picture. You turn an outline picture into an SVG, fit it in a 25 × 50 mm box in Fusion, and spin half of it around a centre line with **Revolve**, the way a lathe turns wood. Then you give it a shiny metal look. These steps are for the current version of Autodesk Fusion on Windows 11 (the video calls it Fusion 360, its old name). Every part has a ▶ link that jumps the video to that step.
 
+**The chess piece series:** 1 Pawn (this lesson) · [2 Castle](../chess-castle/) · [3 Knight](../chess-knight/)
+
+### About this lesson
+
 - **Learning objective:** We are learning to make a round 3D part by revolving half of its outline around an axis.
 - **Prior knowledge:** [Fancy Cube 2](../fancy-cube-2/) (you bring sketching on a plane, Center Rectangle, typing sizes with Tab, Finish Sketch and Save). Making an SVG is also in [Engrave a Picture](../engrave-svg/).
 - **File you need:** a black-on-white outline picture of chess pieces. You make it in Part 2.
 - **Time:** about one class period
-
-**The chess piece series:** 1 Pawn (this lesson) · [2 Castle](../chess-castle/) · [3 Knight](../chess-knight/)
 
 ### Success criteria
 
@@ -33,6 +36,8 @@ You make a 3D chess pawn from a flat picture. You turn an outline picture into a
 | **Window selection** | Dragging a box to select. Left to right picks only what is fully inside; right to left also picks anything the box touches. |
 | **Appearance** | The colour and material look of a body (metal, plastic, wood). It doesn't change the shape. |
 | **Render** | A workspace that draws a realistic, shiny picture of your model. |
+
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

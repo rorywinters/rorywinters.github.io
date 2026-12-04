@@ -1,6 +1,7 @@
 ---
 title: Texturing a 3×3×3 Apartment Cube
 program: Blender
+foldintro: no
 lesson: 8
 blurb: Cut a cube into a 3 × 3 grid on every side and turn it into a small apartment building with windows, a roofline, a door and a drain pipe, then export it to Unreal.
 ---

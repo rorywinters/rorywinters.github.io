@@ -1,9 +1,14 @@
 ---
 title: Blueprint Basics 3: A Spin Speed Variable
 program: Unreal Engine
+foldintro: yes
 blurb: Give your spinning cube a Spin Speed variable, wire it into the rotation, and make it editable so three cubes in the level can spin at three different speeds. About 20 minutes.
 ---
 You give **BP_Spinner** a **variable** called **SpinSpeed**. Then you place three spinners in the level and give each one its own speed, without opening the Blueprint again. These steps are for Unreal Engine 5.8.
+
+**Blueprint Basics:** [1 Hello, World](../bp-1-hello-world/) · [2 Spinning cube](../bp-2-spinning-cube/) · 3 Spin speed variable (this lesson) · [4 Press a key](../bp-4-press-a-key/) · [5 Collect the coins](../bp-5-collect-coins/)
+
+### About this lesson
 
 - **Learning objective:** We are learning to store a number in a variable and change it for each copy of a Blueprint.
 - **Prior knowledge:** [Blueprint Basics 2: A Spinning Cube](../bp-2-spinning-cube/) (BP_Spinner, Event Tick and Add Actor Local Rotation)
@@ -28,7 +33,7 @@ You give **BP_Spinner** a **variable** called **SpinSpeed**. Then you place thre
 | **Instance** | One copy of your Blueprint placed in the level. |
 | **Instance Editable** | Lets you change a variable on each instance in the Details panel. |
 
-**Blueprint Basics:** [1 Hello, World](../bp-1-hello-world/) · [2 Spinning cube](../bp-2-spinning-cube/) · 3 Spin speed variable (this lesson) · [4 Press a key](../bp-4-press-a-key/) · [5 Collect the coins](../bp-5-collect-coins/)
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

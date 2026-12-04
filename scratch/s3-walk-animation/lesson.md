@@ -1,9 +1,14 @@
 ---
 title: Walk Animation
 program: Scratch
+foldintro: yes
 blurb: Make the cat face the way it walks and flip between its two costumes so its legs move, the same frame-by-frame idea used for characters in Blender and Unreal. About 25 minutes.
 ---
 Your cat glides, but it slides like a statue and always faces right. Now it turns to face the way it walks and moves its legs by switching **costumes**, the same frame-by-frame idea behind every animated game character. These steps are for Scratch 3 at [scratch.mit.edu](https://scratch.mit.edu).
+
+**The Scratch series:** [0 Meet Scratch](../s1-meet-scratch/) · [1 Smooth moves](../s2-forever-and-if/) · 2 Walk animation (this lesson) · [3 Draw a shaded box](../s4-shaded-box/) · [4 Far away looks small](../s5-far-looks-small/) · [5 Who's in front?](../s6-who-is-in-front/) · [6 The road comes to you](../s7-road-comes-to-you/) · [7 Dodge the barrels](../s8-dodge-the-barrels/) · [8 Score and speed](../s9-score-and-speed/) · [9 Title screen and game over](../s10-title-and-game-over/)
+
+### About this lesson
 
 - **Learning objective:** We are learning to animate a sprite by switching costumes while it moves.
 - **Prior knowledge:** [Smooth Moves](../s2-forever-and-if/) (the forever loop and if blocks)
@@ -26,7 +31,7 @@ Your cat glides, but it slides like a statue and always faces right. Now it turn
 | **Rotation style** | How a sprite turns. **left-right** flips it to face left or right without going upside down. |
 | **or** | A condition that is true when either side is true. |
 
-**The Scratch series:** [0 Meet Scratch](../s1-meet-scratch/) · [1 Smooth moves](../s2-forever-and-if/) · 2 Walk animation (this lesson) · [3 Draw a shaded box](../s4-shaded-box/) · [4 Far away looks small](../s5-far-looks-small/) · [5 Who's in front?](../s6-who-is-in-front/) · [6 The road comes to you](../s7-road-comes-to-you/) · [7 Dodge the barrels](../s8-dodge-the-barrels/) · [8 Score and speed](../s9-score-and-speed/) · [9 Title screen and game over](../s10-title-and-game-over/)
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

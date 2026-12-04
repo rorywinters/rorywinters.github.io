@@ -1,9 +1,14 @@
 ---
 title: Godot 2D 5: Keep Score
 program: Godot
+foldintro: yes
 blurb: Add an on-screen Coins counter with a Label node, a score variable and an add_point function on the level, then have each coin call it. Show "You win!" when all three are collected. About 25 minutes.
 ---
 You put a **Coins: 0** counter on the screen. Each coin adds 1 when you collect it, and when all three are gone the counter says **You win!** These steps are for Godot 4.6.
+
+**Godot 2D series:** [1 Your first scene](../g2d-1-first-scene/) · [2 Move with the arrow keys](../g2d-2-arrow-keys/) · [3 Run and jump](../g2d-3-run-and-jump/) · [4 Collect the coins](../g2d-4-coins/) · 5 Keep score (this lesson)
+
+### About this lesson
 
 - **Learning objective:** We are learning to keep a score in a variable and show it on screen.
 - **Prior knowledge:** [Godot 2D 4: Collect the Coins](../g2d-4-coins/) (coin.tscn, signals, `queue_free()`)
@@ -26,7 +31,7 @@ You put a **Coins: 0** counter on the screen. Each coin adds 1 when you collect 
 | **get_tree().current_scene** | The scene that's running right now: here, the Level. |
 | **if** | Runs the lines under it only when something is true. |
 
-**Godot 2D series:** [1 Your first scene](../g2d-1-first-scene/) · [2 Move with the arrow keys](../g2d-2-arrow-keys/) · [3 Run and jump](../g2d-3-run-and-jump/) · [4 Collect the coins](../g2d-4-coins/) · 5 Keep score (this lesson)
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

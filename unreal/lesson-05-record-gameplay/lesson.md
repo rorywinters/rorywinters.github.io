@@ -1,6 +1,7 @@
 ---
 title: Record Gameplay and Export to MP4
 program: Unreal Engine
+foldintro: yes
 video: https://youtu.be/7SwtJIer1yU
 blurb: Record yourself playing with Take Recorder, then render the take to a clean MP4 with Movie Render Queue. No screen recorder needed, and it stays smooth even on a slow computer.
 ---
@@ -8,12 +9,16 @@ You record yourself playing your game with **Take Recorder**, then turn the reco
 
 **You need:** any project you can play, such as your [Third Person](../third-person-basics/) project.
 
+### Where things are
+
 | Where things are in Unreal | Location on screen |
 | --- | --- |
 | **Edit** and **Window** menus | Menu bar, top left |
 | **Content Drawer** ![Content Drawer button: a folder with a magnifying glass and the words Content Drawer](../../assets/unreal/icon-content-drawer.png) | Bottom-left corner button |
 | **Play** (green ▶) | Main toolbar, top middle |
 | **Take Recorder** and **Movie Render Queue** | Open as their own tabs (**Window → Cinematics**) |
+
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

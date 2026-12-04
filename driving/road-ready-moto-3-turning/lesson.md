@@ -1,6 +1,7 @@
 ---
 title: Road Ready Motorcycle 3: Turning and counter-steering
 program: Driving
+foldintro: yes
 simulator: ../road-ready-moto/?course=practice
 status: Waiting for approval
 blurb: Ride a slow figure 8 with the handlebars, then swerve round a wall of cones at 30 km/h by counter-steering. About 20 minutes.
@@ -9,12 +10,14 @@ A motorcycle steers two ways. At walking speed you turn the handlebars. Above ab
 
 > **Draft, waiting for approval.** The motorcycle simulator is a test build.
 
+**Motorcycle lessons:** [1 · Controls and balance](../road-ready-moto-1-controls/) · [2 · Starting and stopping](../road-ready-moto-2-start-stop/) · 3 · Turning and counter-steering (this lesson) · [4 · Intersections](../road-ready-moto-4-intersections/) · [5 · Lane position and head checks](../road-ready-moto-5-lane-position/) · [6 · Country road and gravel](../road-ready-moto-6-country/)
+
+### About this lesson
+
 - **Learning objective:** We are learning to turn a motorcycle with the handlebars at low speed and by leaning (counter-steering) at higher speed.
 - **Prior knowledge:** [Motorcycle 2 · Starting and stopping](../road-ready-moto-2-start-stop/) (pulling away, gears, both brakes).
 - **What you need:** a phone or a computer with a web browser.
 - **Time:** about 20 minutes
-
-**Motorcycle lessons:** [1 · Controls and balance](../road-ready-moto-1-controls/) · [2 · Starting and stopping](../road-ready-moto-2-start-stop/) · 3 · Turning and counter-steering (this lesson) · [4 · Intersections](../road-ready-moto-4-intersections/) · [5 · Lane position and head checks](../road-ready-moto-5-lane-position/) · [6 · Country road and gravel](../road-ready-moto-6-country/)
 
 ### Success criteria
 

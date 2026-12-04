@@ -1,17 +1,20 @@
 ---
 title: Fancy Cube 2: Fillets, Chamfers and Dimensions
 program: Fusion
+foldintro: yes
 video: https://youtu.be/RtrP8KDC5bE
 blurb: Finish the Fancy Cube with 1 mm fillets and 0.5 mm chamfers, save a new version, use the Timeline to change the first sketch, then draw a new cube with Sketch Dimension until it turns fully constrained (black). About one class period.
 ---
 You round and bevel the edges of the Fancy Cube from Fancy Cube 1, save a new version of it, and go back in time on the Timeline to change it. Then you start a new design and learn to size a sketch with **Sketch Dimension**, the way most Fusion models are drawn. These steps are for the current version of Autodesk Fusion on Windows 11 (the video calls it Fusion 360, its old name). Every part has a ▶ link that jumps the video to that step.
 
+**The Fancy Cube series:** [1 Your first Fusion model](../fancy-cube-1/) · 2 Fillets, chamfers and dimensions (this lesson)
+
+### About this lesson
+
 - **Learning objective:** We are learning to round and bevel edges, edit a design from its Timeline, and fully dimension a sketch.
 - **Prior knowledge:** [Fancy Cube 1: Your First Fusion Model](../fancy-cube-1/) (you bring the saved **Fancy Cube**, Create Sketch, Center Rectangle, Extrude, Esc and Home).
 - **File you need:** your **Fancy Cube** design from Fancy Cube 1, in your **Fusion Lessons** project.
 - **Time:** about one class period
-
-**The Fancy Cube series:** [1 Your first Fusion model](../fancy-cube-1/) · 2 Fillets, chamfers and dimensions (this lesson)
 
 The video starts (0:00 to 0:58) by saving the cube into a new project. You did that in [Fancy Cube 1, Part 8](../fancy-cube-1/#part8), so this lesson starts at the fillets.
 
@@ -36,6 +39,8 @@ The video starts (0:00 to 0:58) by saving the cube into a new project. You did t
 | **Sketch Dimension** | A size you add to a sketch line, or between a line and a point. It locks that size. |
 | **Fully constrained** | Every size and place in a sketch is locked. The lines turn black. |
 | **Edit Feature** | Open a step on the Timeline again to change its values. |
+
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

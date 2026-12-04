@@ -1,9 +1,14 @@
 ---
 title: Unity C# 4: A Follow Camera
 program: Unity
+foldintro: yes
 blurb: Write a FollowCamera script that keeps the Main Camera behind and above the player in LateUpdate, using a public Transform target you fill by dragging in the Inspector. About 20 minutes.
 ---
 You make the camera follow your player around, so you never walk off the screen. These steps are for Unity 6 (6000.0.30f1) with Visual Studio.
+
+**C# series:** [Move a cube](../lesson-00-move-cube/) · [1 A spinner script](../u-05-spinner/) · [2 Move with the keys](../u-06-keyboard/) · [3 A player that jumps](../u-07-player-jump/) · 4 Follow camera (this lesson) · [5 Collect the coins](../u-09-coins/) · [6 Score on screen](../u-10-score-ui/)
+
+### About this lesson
 
 - **Learning objective:** We are learning to link two GameObjects with a public variable and move one to follow the other.
 - **Prior knowledge:** [Unity C# 3: A Player That Jumps](../u-07-player-jump/) (the Player with its script)
@@ -25,7 +30,7 @@ You make the camera follow your player around, so you never walk off the screen.
 | **LateUpdate()** | Runs every frame after all the Update methods, so the player has already moved. |
 | **LookAt** | Turns a GameObject to face another one. |
 
-**C# series:** [Move a cube](../lesson-00-move-cube/) · [1 A spinner script](../u-05-spinner/) · [2 Move with the keys](../u-06-keyboard/) · [3 A player that jumps](../u-07-player-jump/) · 4 Follow camera (this lesson) · [5 Collect the coins](../u-09-coins/) · [6 Score on screen](../u-10-score-ui/)
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

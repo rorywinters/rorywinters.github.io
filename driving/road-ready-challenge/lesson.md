@@ -1,10 +1,13 @@
 ---
 title: Road Ready Challenge
 program: Driving
+foldintro: yes
 simulator: ../road-ready/?course=challenge
 blurb: The final lesson. Pick 5, 10, 15 or 20 minutes and drive one long challenge made of the skills from every lesson: pulling out, four-way stops, traffic lights, a roundabout, the school zone, narrow streets, the country road and parking. The finish card shows your mistakes in each skill. About 10 to 30 minutes.
 ---
 This is the final lesson. You pick how long to drive (5, 10, 15 or 20 minutes) and Road Ready strings skill segments together into one challenge: pulling out, four-way stops, the traffic lights, a roundabout, the school zone, narrow streets, the country road and parking. A longer challenge uses more of them. At the end you see your mistakes in each skill, so you and your teacher know what to practise. It runs on any phone, computer or Chromebook in a web browser, with nothing to download.
+
+### About this lesson
 
 - **Learning objective:** We are learning to use all our driving skills together in one longer drive, and to find the skills we still need to practise.
 - **Prior knowledge:** [Road Ready: Parallel parking on the street](../road-ready-parallel/) (the lesson just before) and every lesson before it. Each segment is one of those lessons.

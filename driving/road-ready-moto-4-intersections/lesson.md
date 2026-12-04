@@ -1,6 +1,7 @@
 ---
 title: Road Ready Motorcycle 4: Intersections
 program: Driving
+foldintro: yes
 simulator: ../road-ready-moto/?course=stops
 status: Waiting for approval
 blurb: Ride through the town's four-way stops, lights and roundabouts with a head check before every turn, and cancel your signal yourself after each one. Watch for gravel on the corners. About 20 minutes.
@@ -9,12 +10,14 @@ You ride through the Road Ready town: four-way stops, a traffic light and rounda
 
 > **Draft, waiting for approval.** The motorcycle simulator is a test build.
 
+**Motorcycle lessons:** [1 · Controls and balance](../road-ready-moto-1-controls/) · [2 · Starting and stopping](../road-ready-moto-2-start-stop/) · [3 · Turning and counter-steering](../road-ready-moto-3-turning/) · 4 · Intersections (this lesson) · [5 · Lane position and head checks](../road-ready-moto-5-lane-position/) · [6 · Country road and gravel](../road-ready-moto-6-country/)
+
+### About this lesson
+
 - **Learning objective:** We are learning to ride through intersections safely on a motorcycle: head checks, cancelling signals and watching for gravel.
 - **Prior knowledge:** [Motorcycle 3 · Turning and counter-steering](../road-ready-moto-3-turning/) (bars at low speed, lean at higher speed). The rules at four-way stops are the same as in the car: [Four-way stops](../road-ready-four-way-stops/).
 - **What you need:** a phone or a computer with a web browser.
 - **Time:** about 20 minutes
-
-**Motorcycle lessons:** [1 · Controls and balance](../road-ready-moto-1-controls/) · [2 · Starting and stopping](../road-ready-moto-2-start-stop/) · [3 · Turning and counter-steering](../road-ready-moto-3-turning/) · 4 · Intersections (this lesson) · [5 · Lane position and head checks](../road-ready-moto-5-lane-position/) · [6 · Country road and gravel](../road-ready-moto-6-country/)
 
 ### Success criteria
 

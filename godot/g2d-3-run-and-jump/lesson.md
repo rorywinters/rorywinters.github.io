@@ -1,9 +1,14 @@
 ---
 title: Godot 2D 3: Run and Jump
 program: Godot
+foldintro: yes
 blurb: Build a platformer player that runs, jumps and lands on a floor, using a CharacterBody2D, collision shapes, a StaticBody2D floor and Godot's ready-made Basic Movement script. About 35 minutes.
 ---
 You build a player that runs left and right, jumps with **Space**, falls with gravity and lands on a floor. Godot writes the movement script for you, and you read what each part does. These steps are for Godot 4.6.
+
+**Godot 2D series:** [1 Your first scene](../g2d-1-first-scene/) · [2 Move with the arrow keys](../g2d-2-arrow-keys/) · 3 Run and jump (this lesson) · [4 Collect the coins](../g2d-4-coins/) · [5 Keep score](../g2d-5-score/)
+
+### About this lesson
 
 - **Learning objective:** We are learning to use physics bodies and collision shapes so a player can stand, run and jump.
 - **Prior knowledge:** [Godot 2D 2: Move with the Arrow Keys](../g2d-2-arrow-keys/) (attaching a script, `_process`, `Input`, `speed`)
@@ -28,7 +33,7 @@ You build a player that runs left and right, jumps with **Space**, falls with gr
 | **Velocity** | Speed and direction together. `velocity.y` negative means moving up. |
 | **_physics_process(delta)** | Like `_process`, but runs in step with physics. Movement code goes here. |
 
-**Godot 2D series:** [1 Your first scene](../g2d-1-first-scene/) · [2 Move with the arrow keys](../g2d-2-arrow-keys/) · 3 Run and jump (this lesson) · [4 Collect the coins](../g2d-4-coins/) · [5 Keep score](../g2d-5-score/)
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

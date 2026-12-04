@@ -1,17 +1,20 @@
 ---
 title: Save the Best Score
 program: Construct 3
+foldintro: yes
 demolink: ../demos/platformer/
 blurb: Show a Best score on the title screen that is kept by the browser with Local Storage, so it's still there after you close the game and come back tomorrow. About one class period.
 ---
 Variables forget everything when the game closes. **Local Storage** saves a value in the browser, like a tiny file, so it's still there next time. In this lesson the title screen checks the saved best score each time it opens, keeps whichever is bigger, the saved best or the score you just got, and shows **Best: 12**. These steps are for Construct 3 in the browser ([editor.construct.net](https://editor.construct.net/)).
 
+**Platformer series:** [0 Jump and Fall](../platformer/) · [1 Outside Assets](../platformer-outside-assets/) · [2 Face the Way You Run](../face-the-way-you-run/) · [3 Jump-thru](../jump-thru-moving-platforms/) · [5 Coins](../collect-coins/) · [6 Slime](../slime-enemy/) · [7 Lives](../three-lives/) · [8 Scrolling](../scrolling-level/) · [9 You Win](../flag-you-win/) · [10 Title and Game Over](../title-game-over/) · [11 Touch Buttons](../touch-buttons/) · [12 Sound](../sound-effects/) · 13 Best Score (this lesson)
+
+### About this lesson
+
 - **Learning objective:** We are learning to save a value so a game remembers it after it's closed.
 - **Prior knowledge:** [Construct 3 Lesson 12: Sound Effects](../sound-effects/) (your platformer with sound). From [Lesson 10](../title-game-over/): the Title layout, **Title sheet** and **On start of layout**.
 - **File you need:** your sound platformer from Lesson 12.
 - **Time:** about one class period.
-
-**Platformer series:** [0 Jump and Fall](../platformer/) · [1 Outside Assets](../platformer-outside-assets/) · [2 Face the Way You Run](../face-the-way-you-run/) · [3 Jump-thru](../jump-thru-moving-platforms/) · [5 Coins](../collect-coins/) · [6 Slime](../slime-enemy/) · [7 Lives](../three-lives/) · [8 Scrolling](../scrolling-level/) · [9 You Win](../flag-you-win/) · [10 Title and Game Over](../title-game-over/) · [11 Touch Buttons](../touch-buttons/) · [12 Sound](../sound-effects/) · 13 Best Score (this lesson)
 
 ### Success criteria
 
@@ -31,6 +34,8 @@ Variables forget everything when the game closes. **Local Storage** saves a valu
 | **On item get / On item missing** | Triggers that run when the answer comes back: the value was found, or nothing is saved under that key yet. |
 | **ItemValue** | The value that came back from Get item. |
 | **max()** | Gives the bigger of two numbers: `max(12, 7)` is 12. |
+
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

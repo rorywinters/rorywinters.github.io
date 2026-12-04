@@ -1,6 +1,7 @@
 ---
 title: Create a Snowman: Moving Around in Blender
 program: Blender
+foldintro: no
 video: https://youtu.be/pK8io3T77UA
 blurb: Your first Blender lesson. Learn to zoom, spin and pan the view, add, delete, move and scale objects, then stack spheres into a snowman with a carrot nose.
 ---

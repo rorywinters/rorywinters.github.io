@@ -1,6 +1,7 @@
 ---
 title: Camera Moves 1: Your First Camera Push-In
 program: Blender
+foldintro: no
 blurb: The first of five camera lessons. Aim a camera at a scene, keyframe a slow push-in toward it, and render a 5-second MP4 with EEVEE. About 10 minutes.
 ---
 You set up a camera, then animate it gliding slowly toward the scene. This is a **push-in**, the most common camera move in film, and it's the first step toward a walk-through video of your own room or scene. These steps are for Blender 5.2.

@@ -1,6 +1,7 @@
 ---
 title: Space Shooter 1: A Ship That Fires
 program: Construct 3
+foldintro: yes
 demo: ../demos/space-shooter/
 demothumb: ../demos/space-shooter/thumb.png
 blurb: Start a new phone game. Your spaceship slides along the bottom of the screen under your finger (or mouse) and fires a laser up the screen every 0.3 seconds by itself. About one class period.
@@ -9,12 +10,14 @@ The first of four space shooter lessons. You start a new 640 × 360 game, put yo
 
 @figure ../../piskel/lesson-09-spaceship-laser/img/ship-big.png The ship you bring in.
 
+**Space Shooter series:** 17 A Ship That Fires (this lesson) · [18 Falling Rocks](../falling-rocks/) · [19 Explosions](../explosions/) · [20 Tough Rocks](../tough-rocks/)
+
+### About this lesson
+
 - **Learning objective:** We are learning to make an object create other objects while the game runs, and to clean them up when they leave the screen.
 - **Prior knowledge:** [Construct 3 Lesson 16: Tap to Move](../tap-to-move/) (Touch with Use mouse input). From [Lesson 10.5](../play-on-phone/): the **device toolbar**. From [Lesson 15](../pathfinding-ghost/#part4): **Every X seconds**. From [Pong](../../pong/): **Bullet**, **Set angle of motion** and dragging a paddle with `clamp(Touch.Y, …)`.
 - **Files you need:** **ship.png** and **laser.png** from [Piskel Lesson 9: Spaceship and Laser](../../piskel/lesson-09-spaceship-laser/).
 - **Time:** about one class period.
-
-**Space Shooter series:** 17 A Ship That Fires (this lesson) · [18 Falling Rocks](../falling-rocks/) · [19 Explosions](../explosions/) · [20 Tough Rocks](../tough-rocks/)
 
 ### Success criteria
 
@@ -37,6 +40,8 @@ The first of four space shooter lessons. You start a new 640 × 360 game, put yo
 | --- | --- | --- | --- |
 | ![Ship](../../piskel/lesson-09-spaceship-laser/img/ship.png) | [ship.png](../../piskel/lesson-09-spaceship-laser/img/ship.png) | Spaceship, points up (16 × 16) | [Piskel Lesson 9](../../piskel/lesson-09-spaceship-laser/) |
 | ![Laser](../../piskel/lesson-09-spaceship-laser/img/laser.png) | [laser.png](../../piskel/lesson-09-spaceship-laser/img/laser.png) | Laser bolt (4 × 8) | [Piskel Lesson 9](../../piskel/lesson-09-spaceship-laser/) |
+
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

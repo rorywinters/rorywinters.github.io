@@ -1,6 +1,7 @@
 ---
 title: Making the d4 (4-Sided Die) with UV-Mapped Numbers
 program: Blender
+foldintro: no
 lesson: 9
 blurb: Build a d4 from a cone, unwrap it onto a printed number layout, give it a glossy red resin finish with solid white numbers, and round the edges.
 ---

@@ -1,9 +1,14 @@
 ---
 title: Meet Scratch and Move the Cat
 program: Scratch
+foldintro: yes
 blurb: Your first time in Scratch. Find your way around the editor, snap blocks together, move the cat with the arrow keys, and save your project. About 25 minutes.
 ---
 You open Scratch, learn where everything is, and make the cat move around the stage with the arrow keys. This is the first step toward the fake-3D driving game you'll build by Lesson 9. These steps are for Scratch 3 in a web browser at [scratch.mit.edu](https://scratch.mit.edu).
+
+**The Scratch series:** 0 Meet Scratch (this lesson) · [1 Smooth moves](../s2-forever-and-if/) · [2 Walk animation](../s3-walk-animation/) · [3 Draw a shaded box](../s4-shaded-box/) · [4 Far away looks small](../s5-far-looks-small/) · [5 Who's in front?](../s6-who-is-in-front/) · [6 The road comes to you](../s7-road-comes-to-you/) · [7 Dodge the barrels](../s8-dodge-the-barrels/) · [8 Score and speed](../s9-score-and-speed/) · [9 Title screen and game over](../s10-title-and-game-over/)
+
+### About this lesson
 
 - **Learning objective:** We are learning to find our way around Scratch and make a sprite move with code blocks.
 - **Prior knowledge:** none. This is the first Scratch lesson.
@@ -28,7 +33,7 @@ You open Scratch, learn where everything is, and make the cat move around the st
 | **Event** | Something that starts a script, like clicking the green flag or pressing a key. |
 | **x and y** | Where a sprite is on the stage. x is left–right, y is up–down. In 3D games there is a third one, z, for near–far. |
 
-**The Scratch series:** 0 Meet Scratch (this lesson) · [1 Smooth moves](../s2-forever-and-if/) · [2 Walk animation](../s3-walk-animation/) · [3 Draw a shaded box](../s4-shaded-box/) · [4 Far away looks small](../s5-far-looks-small/) · [5 Who's in front?](../s6-who-is-in-front/) · [6 The road comes to you](../s7-road-comes-to-you/) · [7 Dodge the barrels](../s8-dodge-the-barrels/) · [8 Score and speed](../s9-score-and-speed/) · [9 Title screen and game over](../s10-title-and-game-over/)
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

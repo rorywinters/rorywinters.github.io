@@ -1,17 +1,20 @@
 ---
 title: A Bigger Level That Scrolls
 program: Construct 3
+foldintro: yes
 demolink: ../demos/platformer/
 blurb: Make the level three screens long, let the camera follow the player with Scroll To, and put the coin and lives counters on a HUD layer so they stay on the screen. About one class period.
 ---
 Your level is one screen wide. In this lesson you make it **three screens** long, add more platforms, coins and a second slime, and give the player the **Scroll To** behaviour so the camera follows. The counters move to a new **HUD** layer that doesn't scroll, so they stay in the corner. These steps are for Construct 3 in the browser ([editor.construct.net](https://editor.construct.net/)).
 
+**Platformer series:** [0 Jump and Fall](../platformer/) · [1 Outside Assets](../platformer-outside-assets/) · [2 Face the Way You Run](../face-the-way-you-run/) · [3 Jump-thru](../jump-thru-moving-platforms/) · [5 Coins](../collect-coins/) · [6 Slime](../slime-enemy/) · [7 Lives](../three-lives/) · 8 Scrolling (this lesson) · [9 You Win](../flag-you-win/) · [10 Title and Game Over](../title-game-over/) · [11 Touch Buttons](../touch-buttons/) · [12 Sound](../sound-effects/) · [13 Best Score](../best-score/)
+
+### About this lesson
+
 - **Learning objective:** We are learning to make a level bigger than the screen, with a camera that follows the player and a HUD that stays still.
 - **Prior knowledge:** [Construct 3 Lesson 7: Three Lives and a Flash](../three-lives/) (your lives game). From [Lesson 1](../platformer-outside-assets/): Layout size and Layer 0 settings.
 - **File you need:** your lives platformer from Lesson 7. No new pictures.
 - **Time:** about one class period.
-
-**Platformer series:** [0 Jump and Fall](../platformer/) · [1 Outside Assets](../platformer-outside-assets/) · [2 Face the Way You Run](../face-the-way-you-run/) · [3 Jump-thru](../jump-thru-moving-platforms/) · [5 Coins](../collect-coins/) · [6 Slime](../slime-enemy/) · [7 Lives](../three-lives/) · 8 Scrolling (this lesson) · [9 You Win](../flag-you-win/) · [10 Title and Game Over](../title-game-over/) · [11 Touch Buttons](../touch-buttons/) · [12 Sound](../sound-effects/) · [13 Best Score](../best-score/)
 
 ### Success criteria
 
@@ -31,6 +34,8 @@ Your level is one screen wide. In this lesson you make it **three screens** long
 | **Layer** | A see-through sheet that objects sit on. Layers stack on top of each other. |
 | **HUD** | Heads-up display: the score, lives and buttons that stay on the screen while the game scrolls. |
 | **Parallax** | How much a layer moves when the camera scrolls. **100** moves with the level; **0** never moves. |
+
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

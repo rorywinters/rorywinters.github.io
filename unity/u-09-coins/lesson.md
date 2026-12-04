@@ -1,9 +1,14 @@
 ---
 title: Unity C# 5: Collect the Coins
 program: Unity
+foldintro: yes
 blurb: Make a spinning gold coin with a trigger collider, write a Coin script whose OnTriggerEnter checks for the Player tag and destroys the coin, then make it a prefab and place several. About 30 minutes.
 ---
 You make gold coins that spin, and disappear when the player walks through them. These steps are for Unity 6 (6000.0.30f1) with Visual Studio.
+
+**C# series:** [Move a cube](../lesson-00-move-cube/) · [1 A spinner script](../u-05-spinner/) · [2 Move with the keys](../u-06-keyboard/) · [3 A player that jumps](../u-07-player-jump/) · [4 Follow camera](../u-08-follow-camera/) · 5 Collect the coins (this lesson) · [6 Score on screen](../u-10-score-ui/)
+
+### About this lesson
 
 - **Learning objective:** We are learning to use triggers and tags so code runs when the player touches something.
 - **Prior knowledge:** [Unity C# 4: A Follow Camera](../u-08-follow-camera/) (the Player with its Player tag). You also reuse the [Spinner](../u-05-spinner/) script and [prefabs](../u-04-physics-prefabs/).
@@ -26,7 +31,7 @@ You make gold coins that spin, and disappear when the player walks through them.
 | **Destroy(gameObject)** | Removes this GameObject from the game. |
 | **Debug.Log** | Writes a message in the Console. |
 
-**C# series:** [Move a cube](../lesson-00-move-cube/) · [1 A spinner script](../u-05-spinner/) · [2 Move with the keys](../u-06-keyboard/) · [3 A player that jumps](../u-07-player-jump/) · [4 Follow camera](../u-08-follow-camera/) · 5 Collect the coins (this lesson) · [6 Score on screen](../u-10-score-ui/)
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

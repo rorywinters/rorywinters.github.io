@@ -1,6 +1,7 @@
 ---
 title: Camera Moves 2: Smooth Moves and an Orbit
 program: Blender
+foldintro: no
 blurb: Lesson 2 of 5. See your camera move as a curve in the Graph Editor, switch between eased and steady motion, then make the camera circle the globe using an Empty as a pivot. About 10 minutes.
 ---
 You look at the push-in from Lesson 1 as a curve and learn to control how it speeds up and slows down. Then you build the most popular showcase move: an **orbit**, where the camera circles around the middle of the room. These steps are for Blender 5.2.

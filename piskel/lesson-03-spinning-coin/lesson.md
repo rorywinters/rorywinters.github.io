@@ -1,11 +1,14 @@
 ---
 title: Spinning Coin
 program: Piskel
+foldintro: yes
 blurb: Draw a 16 × 16 gold coin, then three more frames that make it look like it spins. Export a 4-frame sprite sheet for your Construct 3 platformer. About one class period.
 ---
 You draw a gold coin seen from the front, then the same coin turned partway and turned edge-on, so it looks like it spins when the frames play. These steps are for Piskel in the browser ([piskelapp.com](https://www.piskelapp.com/)).
 
 @figure img/coin.gif What you'll make: the coin spinning through its 4 frames.
+
+### About this lesson
 
 - **Learning objective:** We are learning to make a looping animation by drawing the in-between frames of a turning object.
 - **Prior knowledge:** [Piskel Lesson 2: Side-View Runner](../lesson-02-side-view-runner/) (grid setup, Pen, Stroke, Paint bucket, Duplicate, sprite sheet export)
@@ -27,6 +30,8 @@ You draw a gold coin seen from the front, then the same coin turned partway and 
 | **In-between frame** | A drawing between two key poses. Here, the narrow coin between the front and the edge. |
 | **Loop** | An animation that goes back to frame 1 after the last frame and plays forever. |
 | **FPS** | Frames per second: how many frames play each second. More FPS is a faster spin. |
+
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

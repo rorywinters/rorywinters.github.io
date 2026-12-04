@@ -1,17 +1,20 @@
 ---
 title: Making a Fork 3: Trace the Fork Outline
 program: Fusion
+foldintro: yes
 video: https://youtu.be/RHXsE4j1lH4
 blurb: Fine-tune the top view canvas with Edit Canvas, then trace the fork's outline with lines, a 3-point arc and control point splines, trim the ends and adjust the curve. Third of the Making a Fork lessons. About one class period.
 ---
 You straighten the top view picture so the fork sits on the red axis, then trace its outline in a sketch with straight lines, an arc and **control point splines**. The closed outline is what you extrude into a solid fork in the next lessons. These steps are for the current version of Autodesk Fusion on Windows 11. The video was recorded in 2023; the buttons are in the same places. Every part has a ▶ link that jumps the video to that step.
 
+**Making a Fork series:** [Making a Fork 1: Pictures and the Top View Canvas](../fork-1/) · [Making a Fork 2: Side View and Calibrate](../fork-2/) · Making a Fork 3: Trace the Fork Outline (this lesson). The series continues in Rory's videos [Making a Fork Part 4](https://youtu.be/gDxviuPl9S4) and [Part 5](https://youtu.be/wHf47qFA658).
+
+### About this lesson
+
 - **Learning objective:** We are learning to trace curved shapes from a reference picture with control point splines.
 - **Prior knowledge:** [Making a Fork 2: Side View and Calibrate](../fork-2/) (you bring your **fork yourname** design with both canvases calibrated to 19 mm). The Line tool comes from [Groove Block 1: Make the Object](../lesson-00-groove-block/).
 - **File you need:** your **fork yourname** design from Making a Fork 2.
 - **Time:** about one class period
-
-**Making a Fork series:** [Making a Fork 1: Pictures and the Top View Canvas](../fork-1/) · [Making a Fork 2: Side View and Calibrate](../fork-2/) · Making a Fork 3: Trace the Fork Outline (this lesson). The series continues in Rory's videos [Making a Fork Part 4](https://youtu.be/gDxviuPl9S4) and [Part 5](https://youtu.be/wHf47qFA658).
 
 ### Success criteria
 
@@ -29,6 +32,8 @@ You straighten the top view picture so the fork sits on the red axis, then trace
 | **3-point arc** | Part of a circle drawn by clicking a start, an end and a third point that sets how much it bulges. |
 | **Trim** | The scissors tool. Click a piece of a line or curve that sticks out past where it crosses another one, and it is cut away. |
 | **Closed profile** | An outline with no gaps. Fusion shades it, and only a closed profile can be extruded. |
+
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

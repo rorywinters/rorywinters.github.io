@@ -1,17 +1,20 @@
 ---
 title: Formal Chair 1: The Cushion
 program: Fusion
+foldintro: yes
 video: https://youtu.be/auOQymH7-Rk
 blurb: Start the formal chair series by making a soft 400 × 400 mm seat cushion: a Form box, a flat bottom cut with an offset plane and sketch, a 25 mm fillet, then a named component with a fabric appearance. About one class period.
 ---
 You make the seat cushion for a formal chair: a soft, rounded 400 × 400 mm cushion with a flat bottom, a rounded bottom edge and a fabric look. This is the first part of the chair; later lessons add the legs, base, dowels, the 10° back and the fancy woodwork on top. These steps are for the current version of Autodesk Fusion on Windows 11. Every part has a ▶ link that jumps the video to that step.
 
+**The Formal Chair series:** 1 The cushion (this lesson) · Parts 2 to 7 (legs, base, dowels, back and top woodwork) follow the video series and are coming to the site.
+
+### About this lesson
+
 - **Learning objective:** We are learning to make a soft, rounded shape with the Form tools and trim it with a sketch on an offset plane.
 - **Prior knowledge:** [Fancy Cube 1: Your First Fusion Model](../fancy-cube-1/) (you bring sketching on a plane, rectangles, Sketch Dimension and Extrude). Fillets come from [Groove Block 1: Make the Object](../lesson-00-groove-block/).
 - **File you need:** none. You start a new design.
 - **Time:** about one class period
-
-**The Formal Chair series:** 1 The cushion (this lesson) · Parts 2 to 7 (legs, base, dowels, back and top woodwork) follow the video series and are coming to the site.
 
 ### Success criteria
 
@@ -31,6 +34,8 @@ You make the seat cushion for a formal chair: a soft, rounded 400 × 400 mm cush
 | **Offset Plane** | A new flat plane made a set distance away from another plane, so you can sketch somewhere new. |
 | **Component** | A named part of a design. A chair is many components (cushion, legs, back) put together. |
 | **Appearance** | How a body looks on screen (fabric, leather, wood, plastic). It does not change its size or shape. |
+
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

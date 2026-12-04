@@ -1,6 +1,7 @@
 ---
 title: Swap the Third Person Character for a Fab Character
 program: Unreal Engine
+foldintro: yes
 lesson: 3
 blurb: Keep the Third Person player that already walks and jumps, and give it a new body from Fab. Then make it bigger or smaller. No code, about one class.
 ---
@@ -9,6 +10,8 @@ The grey mannequin already walks with **W A S D** and jumps with **Space**. You 
 **Time:** about 1 class. **You need:** Unreal Engine 5.8 and an Epic Games account. No code, no input settings.
 
 **The class character:** [Adventure Character](https://www.fab.com/listings/deecb264-3b8e-47f1-b4a1-563865f5cd88) by Bugrimov Maksim. It's free, rated Not Mature, one piece (clothes already on), and built on the same skeleton as the grey mannequin, so the walk and jump just work.
+
+### Where things are
 
 | Use these names exactly | Name |
 | --- | --- |
@@ -21,6 +24,8 @@ The grey mannequin already walks with **W A S D** and jumps with **Space**. You 
 | **Components** panel (in a Blueprint) | Top-left of the Blueprint editor |
 | **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel | Right side of the window |
 | **Play** (green ▶) | Main toolbar, top middle |
+
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

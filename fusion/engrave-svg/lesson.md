@@ -1,10 +1,13 @@
 ---
 title: Engrave a Picture: SVG to Engrave Toolpath
 program: Fusion
+foldintro: yes
 video: https://youtu.be/1fuxBlkcKwc
 blurb: Turn an outline picture into an SVG, put it on top of a 7 × 5.75 × 3/4 in block, and program an Engrave toolpath with a sharp 45° V-bit. Simulate it and hand in a screenshot. About one class period.
 ---
 You turn an outline picture (a polar bear in the video) into an SVG file, put it on top of a wooden block in Fusion, and program an **Engrave** toolpath that a V-shaped bit follows. You simulate the cut and hand in a screenshot. These steps are for the current version of Autodesk Fusion on Windows 11. Every part has a ▶ link that jumps the video to that step.
+
+### About this lesson
 
 - **Learning objective:** We are learning to turn a picture into vector lines and program an engraving toolpath from them.
 - **Prior knowledge:** [Groove Block 2: Toolpath and Post](../lesson-01-groove-block-toolpath/) (you bring making a Setup, picking a tool and running Simulate). Sketching, Center Rectangle and Extrude come from [Groove Block 1: Make the Object](../lesson-00-groove-block/).
@@ -30,6 +33,8 @@ You turn an outline picture (a polar bear in the video) into an SVG file, put it
 | **Engrave** | A toolpath where a V-shaped bit follows the middle of the lines. Wider spaces between lines make it go deeper. |
 | **V-bit** (engraving tool) | A cutter with a pointed, cone-shaped tip. The 45° in its name is the angle of the cone. |
 | **Tip diameter** | The width of the flat at the very point of a V-bit. Smaller means sharper. |
+
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

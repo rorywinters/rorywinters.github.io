@@ -1,6 +1,7 @@
 ---
 title: Waving Canadian Flag
 program: Blender
+foldintro: no
 lesson: 10
 blurb: Build a Canadian flag that waves in the wind with cloth physics, texture it, and set it in front of a Remembrance Day backdrop. About one class period.
 ---

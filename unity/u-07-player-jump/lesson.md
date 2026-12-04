@@ -1,9 +1,14 @@
 ---
 title: Unity C# 3: A Player That Jumps
 program: Unity
+foldintro: yes
 blurb: Build a capsule player with a Rigidbody, move it with W A S D by setting its linearVelocity, and jump with Space using AddForce, only when it's touching the ground. About 30 minutes.
 ---
 You build a **Player** that walks with **W A S D**, jumps with **Space**, and bumps into the table instead of driving through it, because it uses physics. These steps are for Unity 6 (6000.0.30f1) with Visual Studio.
+
+**C# series:** [Move a cube](../lesson-00-move-cube/) · [1 A spinner script](../u-05-spinner/) · [2 Move with the keys](../u-06-keyboard/) · 3 A player that jumps (this lesson) · [4 Follow camera](../u-08-follow-camera/) · [5 Collect the coins](../u-09-coins/) · [6 Score on screen](../u-10-score-ui/)
+
+### About this lesson
 
 - **Learning objective:** We are learning to move a physics object with code and to make it jump only when it's on the ground.
 - **Prior knowledge:** [Unity C# 2: Move with the Keys](../u-06-keyboard/) (Keyboard.current, if statements, Vector3)
@@ -28,7 +33,7 @@ You build a **Player** that walks with **W A S D**, jumps with **Space**, and bu
 | **OnCollisionEnter** | Unity runs this when the object bumps into something. |
 | **Freeze Rotation** | Stops the physics engine from tipping the object over. |
 
-**C# series:** [Move a cube](../lesson-00-move-cube/) · [1 A spinner script](../u-05-spinner/) · [2 Move with the keys](../u-06-keyboard/) · 3 A player that jumps (this lesson) · [4 Follow camera](../u-08-follow-camera/) · [5 Collect the coins](../u-09-coins/) · [6 Score on screen](../u-10-score-ui/)
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

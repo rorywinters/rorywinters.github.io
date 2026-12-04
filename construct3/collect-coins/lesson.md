@@ -1,6 +1,7 @@
 ---
 title: Collect Coins and Keep Score
 program: Construct 3
+foldintro: yes
 demo: ../demos/platformer/
 demothumb: ../demos/platformer/thumb.png
 blurb: Add four spinning coins to your platformer. When the player touches one, it disappears and the score at the top of the screen goes up. About one class period.
@@ -9,12 +10,14 @@ You open your platformer, bring in the spinning coin from Piskel, and place four
 
 @figure ../../piskel/lesson-03-spinning-coin/img/coin.gif The coin you bring in. In the game it spins on its own.
 
+**Platformer series:** [0 Jump and Fall](../platformer/) · [1 Outside Assets](../platformer-outside-assets/) · [2 Face the Way You Run](../face-the-way-you-run/) · [3 Jump-thru](../jump-thru-moving-platforms/) · 5 Coins (this lesson) · [6 Slime](../slime-enemy/) · [7 Lives](../three-lives/) · [8 Scrolling](../scrolling-level/) · [9 You Win](../flag-you-win/) · [10 Title and Game Over](../title-game-over/) · [11 Touch Buttons](../touch-buttons/) · [12 Sound](../sound-effects/) · [13 Best Score](../best-score/)
+
+### About this lesson
+
 - **Learning objective:** We are learning to make objects that the player collects, and to show a score that changes as the game runs.
 - **Prior knowledge:** [Construct 3 Lesson 4: Pong](../../pong/) (global variables, Text objects, collision events) and your platformer from [Lesson 3: Jump Up Through and Ride](../jump-thru-moving-platforms/) (opening a saved project, Save as).
 - **File you need:** your saved platformer, and **coin.png** from [Piskel Lesson 3: Spinning Coin](../../piskel/lesson-03-spinning-coin/) (4 frames in a row, 64 × 16). No coin yet? Use the example in the Asset library below.
 - **Time:** about one class period.
-
-**Platformer series:** [0 Jump and Fall](../platformer/) · [1 Outside Assets](../platformer-outside-assets/) · [2 Face the Way You Run](../face-the-way-you-run/) · [3 Jump-thru](../jump-thru-moving-platforms/) · 5 Coins (this lesson) · [6 Slime](../slime-enemy/) · [7 Lives](../three-lives/) · [8 Scrolling](../scrolling-level/) · [9 You Win](../flag-you-win/) · [10 Title and Game Over](../title-game-over/) · [11 Touch Buttons](../touch-buttons/) · [12 Sound](../sound-effects/) · [13 Best Score](../best-score/)
 
 ### Success criteria
 
@@ -41,6 +44,8 @@ Missing a picture from Piskel? Use these examples. Click a file name to download
 | ![The example coin sprite sheet](../../piskel/lesson-03-spinning-coin/img/coin.png) | [coin.png](../../piskel/lesson-03-spinning-coin/img/coin.png) | Spinning coin, 4 frames (64 × 16) | [Piskel Lesson 3: Spinning Coin](../../piskel/lesson-03-spinning-coin/) |
 
 **No saved platformer?** Download [platformer-starter.c3p](../jump-thru-moving-platforms/platformer-starter.c3p) (the finished Lesson 2 game) and open it in Part 1. All four coins in this lesson can be reached in it.
+
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

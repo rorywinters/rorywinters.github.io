@@ -1,17 +1,20 @@
 ---
 title: Chess Knight: Revolve the Base, Extrude the Head
 program: Fusion
+foldintro: yes
 video: https://youtu.be/6gisZdQTG3Y
 blurb: Trace the knight from the chess pieces SVG, revolve its round base, extrude its flat horse head both ways from the middle, tidy the overhang in the sketch and round the edges with fillets. Third chess piece lesson. About one class period.
 ---
 You make a chess knight. Its base is round, so you **revolve** it like the pawn and the castle, but the horse head is flat, so you **extrude** it out both ways from the middle. These steps are for the current version of Autodesk Fusion on Windows 11. Every part has a ▶ link that jumps the video to that step.
 
+**The chess pieces series:** [Chess Pawn](../chess-pawn/) · [Chess Castle](../chess-castle/) · Chess Knight (this lesson)
+
+### About this lesson
+
 - **Learning objective:** We are learning to build one part from two features: a revolve for the round base and a symmetric extrude for the flat head.
 - **Prior knowledge:** [Chess Castle](../chess-castle/) (you bring the 30 × 60 mm box, Insert SVG and Revolve). The chess pieces SVG comes from [Chess Pawn](../chess-pawn/).
 - **File you need:** the chess pieces SVG you made in [Chess Pawn](../chess-pawn/) (on your Desktop, or wherever you saved it).
 - **Time:** about one class period
-
-**The chess pieces series:** [Chess Pawn](../chess-pawn/) · [Chess Castle](../chess-castle/) · Chess Knight (this lesson)
 
 ### Success criteria
 
@@ -28,6 +31,8 @@ You make a chess knight. Its base is round, so you **revolve** it like the pawn 
 | **Overhang** | A bit of the head that sticks out past the base, where nothing holds it up. |
 | **Edit Feature** | Opening a finished feature from the Timeline again to change its profiles or values. |
 | **Break** | A sketch tool that cuts a line into pieces where other lines cross it, without deleting anything. |
+
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

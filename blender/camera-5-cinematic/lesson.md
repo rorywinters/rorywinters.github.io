@@ -1,6 +1,7 @@
 ---
 title: Camera Moves 5: Cinematic Polish
 program: Blender
+foldintro: no
 blurb: Lesson 5 of 5. Blur the background with depth of field, add a second camera for a close-up of the desk, cut between the cameras with Timeline markers, and render the finished room tour. About 10 minutes.
 ---
 Your fly-through already moves well and is lit well. Three film tricks make it look finished: **depth of field** (a soft, blurry background), a **cut** to a second camera for a close-up, and **motion blur**. Then you render the final version at full size. These steps are for Blender 5.2.

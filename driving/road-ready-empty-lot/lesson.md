@@ -1,17 +1,20 @@
 ---
 title: Road Ready: Pulling out of an empty parking lot
 program: Driving
+foldintro: yes
 simulator: ../road-ready/?course=lot
 blurb: An empty hardware-store parking lot: no parked cars, nobody walking, no traffic. Shift into drive, pull out of the stall, drive slowly along the aisle, stop before the sidewalk, look both ways, signal, turn right and stop at the first stop sign. About 15 minutes.
 ---
 You start in a parked car in an **empty** parking lot in front of a hardware store: no other parked cars, nobody walking and no traffic on the street. With nothing else to watch, you can practise the basics: getting the car moving gently, steering out of the stall, driving slowly to the exit, stopping before the sidewalk, and turning onto the street. The drive ends when you stop at the first stop sign. It runs on any phone, computer or Chromebook in a web browser, with nothing to download.
 
+**Parking lots:** 2 Empty parking lot (this lesson) · [3 Pull forward out of a busy lot](../road-ready-parking-lot/) · [4 Back out of a busy lot](../road-ready-parking-lot-back-out/)
+
+### About this lesson
+
 - **Learning objective:** We are learning to control the car at low speed and to follow the exit routine for a parking lot: stop before the sidewalk, look both ways, signal, then turn.
 - **Prior knowledge:** [Road Ready: Pulling away from the curb](../road-ready-curb/) (shifting into drive with the brake held, gas, brake, steering, signalling, looking left and right).
 - **What you need:** a phone or a computer with a web browser. On a phone, turn it sideways. Press the big green **Simulator** button at the top of this page.
 - **Time:** about 15 minutes
-
-**Parking lots:** 2 Empty parking lot (this lesson) · [3 Pull forward out of a busy lot](../road-ready-parking-lot/) · [4 Back out of a busy lot](../road-ready-parking-lot-back-out/)
 
 ### Success criteria
 

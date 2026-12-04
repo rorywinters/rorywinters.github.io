@@ -1,17 +1,20 @@
 ---
 title: Tap to Move
 program: Construct 3
+foldintro: yes
 demolink: ../demos/maze/
 blurb: Make the maze playable on a phone. Swap the rover's arrow-key movement for Pathfinding, so you tap a spot and it drives there by itself, then play it on a phone. About one class period.
 ---
 Arrow keys don't work on a phone, and on-screen buttons fill a small screen. In a maze, there's a neater way: **tap where you want to go** and the rover finds its own route, the same way the ghost does. You take the 8 Direction behaviour off the rover, give it **Pathfinding**, and add one event for the tap. These steps are for Construct 3 in the browser ([editor.construct.net](https://editor.construct.net/)).
 
+**Maze series:** [14 Tile Maze](../tilemap-maze/) · [15 Ghost](../pathfinding-ghost/) · 16 Tap to Move (this lesson)
+
+### About this lesson
+
 - **Learning objective:** We are learning to control a character by tapping where it should go.
 - **Prior knowledge:** [Construct 3 Lesson 15: A Ghost That Finds You](../pathfinding-ghost/) (Pathfinding: Find path, On path found, Move along path). From [Lesson 10](../title-game-over/#part3): **Touch** with **Use mouse input**. From [Lesson 10.5](../play-on-phone/): the **device toolbar** and the **Web (HTML5)** export.
 - **File you need:** your ghost maze from Lesson 15. No new pictures.
 - **Time:** about one class period.
-
-**Maze series:** [14 Tile Maze](../tilemap-maze/) · [15 Ghost](../pathfinding-ghost/) · 16 Tap to Move (this lesson)
 
 ### Success criteria
 
@@ -28,6 +31,8 @@ Arrow keys don't work on a phone, and on-screen buttons fill a small screen. In 
 | **On any touch start** | A Touch trigger that runs the moment a finger touches anywhere on the screen. |
 | **Touch.X / Touch.Y** | Where on the layout the finger touched. |
 | **Tap to move** | A way to play where you touch a spot and the character goes there by itself. |
+
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

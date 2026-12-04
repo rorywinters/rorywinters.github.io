@@ -1,16 +1,19 @@
 ---
 title: Fancy Cube 1: Your First Fusion Model
 program: Fusion
+foldintro: yes
 video: https://youtu.be/6BbrTWL7S4A
 blurb: Your first Fusion model. Sketch and extrude a 30 mm cube, then decorate every face: a hole through the top, a triangle with a slot, a circular pattern, a rectangular pattern of dimples and your name. Save it in a project. About one class period.
 ---
 You make your first model in Autodesk Fusion: a 30 mm cube with something different on every face. On the way you meet the Fusion screen, sketches, extrudes, patterns and text, and you save your work in the cloud. These steps are for the current version of Autodesk Fusion on Windows 11 (the video calls it Fusion 360, its old name). Every part has a ▶ link that jumps the video to that step.
 
+**The Fancy Cube series:** 1 Your first Fusion model (this lesson) · [2 Fillets, chamfers and dimensions](../fancy-cube-2/)
+
+### About this lesson
+
 - **Learning objective:** We are learning to draw a sketch on a face and turn it into 3D with Extrude.
 - **Prior knowledge:** None. This is the first Fusion lesson. You only need to be able to log in to the lab computer.
 - **Time:** about one class period
-
-**The Fancy Cube series:** 1 Your first Fusion model (this lesson) · [2 Fillets, chamfers and dimensions](../fancy-cube-2/)
 
 ### Success criteria
 
@@ -38,6 +41,8 @@ You make your first model in Autodesk Fusion: a 30 mm cube with something differ
 | **ViewCube** | The cube in the top-right corner that turns your view. |
 | **Timeline** | The row of icons along the bottom: every step you did, in order. |
 | **Project** | A folder in the Fusion cloud that holds your designs. |
+
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

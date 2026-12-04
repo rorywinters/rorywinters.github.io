@@ -1,6 +1,7 @@
 ---
 title: Robot Sharp Turns: Drive and Turn with Enhanced Input
 program: Unreal Engine
+foldintro: yes
 video: https://youtu.be/EeumtTpH4H8
 blurb: Build a cube robot you drive like a tank, using Unreal's Enhanced Input system: Input Actions, an Input Mapping Context and a small Event Graph.
 ---
@@ -9,6 +10,8 @@ By the end, your robot is a cube you drive like a tank: **W** goes forward, **S*
 Work through the parts in order. Click **Compile** after every step in the Event Graph: if something breaks, you'll know which step did it. Every part has a ▶ link that jumps the video to that step.
 
 **Sharing a project?** Make a folder inside Content with your name on it, and put everything you make in that folder, so nobody overwrites anyone else's files.
+
+### Where things are
 
 | Where things are in Unreal | Location on screen |
 | --- | --- |

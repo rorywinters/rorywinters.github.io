@@ -1,6 +1,7 @@
 ---
 title: A Slime Enemy
 program: Construct 3
+foldintro: yes
 demolink: ../demos/platformer/
 blurb: Put a wobbling slime on the top ground that slides back and forth on its own. If the player touches it, the level starts over. About one class period.
 ---
@@ -8,12 +9,14 @@ Your platformer gets its first enemy: the slime from Piskel. It wobbles, patrols
 
 @figure ../../piskel/lesson-04-slime-enemy/img/slime.gif The slime you bring in. In the game it wobbles and slides.
 
+**Platformer series:** [0 Jump and Fall](../platformer/) · [1 Outside Assets](../platformer-outside-assets/) · [2 Face the Way You Run](../face-the-way-you-run/) · [3 Jump-thru](../jump-thru-moving-platforms/) · [5 Coins](../collect-coins/) · 6 Slime (this lesson) · [7 Lives](../three-lives/) · [8 Scrolling](../scrolling-level/) · [9 You Win](../flag-you-win/) · [10 Title and Game Over](../title-game-over/) · [11 Touch Buttons](../touch-buttons/) · [12 Sound](../sound-effects/) · [13 Best Score](../best-score/)
+
+### About this lesson
+
 - **Learning objective:** We are learning to add an enemy that moves on its own and makes the player start again.
 - **Prior knowledge:** [Construct 3 Lesson 5: Collect Coins and Keep Score](../collect-coins/) (importing a sprite sheet, the Score variable, an On collision event)
 - **File you need:** your coins platformer from Lesson 5, and **slime.png** from [Piskel Lesson 4: Slime Enemy](../../piskel/lesson-04-slime-enemy/) (2 frames, 32 × 16).
 - **Time:** about one class period.
-
-**Platformer series:** [0 Jump and Fall](../platformer/) · [1 Outside Assets](../platformer-outside-assets/) · [2 Face the Way You Run](../face-the-way-you-run/) · [3 Jump-thru](../jump-thru-moving-platforms/) · [5 Coins](../collect-coins/) · 6 Slime (this lesson) · [7 Lives](../three-lives/) · [8 Scrolling](../scrolling-level/) · [9 You Win](../flag-you-win/) · [10 Title and Game Over](../title-game-over/) · [11 Touch Buttons](../touch-buttons/) · [12 Sound](../sound-effects/) · [13 Best Score](../best-score/)
 
 ### Success criteria
 
@@ -39,6 +42,8 @@ Your platformer gets its first enemy: the slime from Piskel. It wobbles, patrols
 | ![The example coin sprite sheet](../../piskel/lesson-03-spinning-coin/img/coin.png) | [coin.png](../../piskel/lesson-03-spinning-coin/img/coin.png) | Spinning coin, 4 frames (64 × 16) | [Piskel Lesson 3: Spinning Coin](../../piskel/lesson-03-spinning-coin/) |
 
 No coins game yet? Do [Lesson 5](../collect-coins/) first. This lesson needs its **Score** variable.
+
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

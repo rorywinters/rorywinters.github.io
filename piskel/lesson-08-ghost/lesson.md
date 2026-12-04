@@ -1,11 +1,14 @@
 ---
 title: Ghost
 program: Piskel
+foldintro: yes
 blurb: Draw a friendly white ghost with dark eyes, then copy the frame and change 8 pixels along its wavy bottom so it floats. Export a 2-frame sheet for the maze chaser. About half a class.
 ---
 You draw a ghost that looks straight at you, then make its second frame by **duplicating** the first and changing only the wavy bottom edge. When the frames play, the bottom ripples as if it's floating. These steps are for Piskel in the browser ([piskelapp.com](https://www.piskelapp.com/)).
 
 @figure img/ghost.gif What you'll make: the ghost's bottom edge rippling between 2 frames.
+
+### About this lesson
 
 - **Learning objective:** We are learning to animate by changing only a few pixels of a copied frame.
 - **Prior knowledge:** [Piskel Lesson 7: Maze Tiles and Rover](../lesson-07-maze-tiles-rover/) (outline from a grid, Paint bucket, export). From [Piskel Lesson 3](../lesson-03-spinning-coin/#part4): **Duplicate** a frame.
@@ -24,6 +27,8 @@ You draw a ghost that looks straight at you, then make its second frame by **dup
 | Word | Meaning |
 | --- | --- |
 | **Ripple** | A small wave that moves along an edge. Here the dips in the ghost's bottom shift sideways. |
+
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

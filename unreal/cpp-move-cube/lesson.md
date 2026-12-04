@@ -1,9 +1,12 @@
 ---
 title: Move a Cube 5 m Left with C++
 program: Unreal Engine
+foldintro: yes
 lesson: 9
 blurb: Your first C++ in Unreal: one line that makes a cube jump, then a timer that makes it hop, then a smooth 5 m slide at 1 m per second. Same lesson as the Unity C# version, so you can compare the two.
 ---
+
+
 ```brief
 Part 1 · Make the project and the floor
 1A · C++ project | Games → Blank · C++ | Starter Content and Raytracing off | C:\Unreal Projects · CubeMove

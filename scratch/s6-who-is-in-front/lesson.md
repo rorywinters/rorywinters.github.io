@@ -1,9 +1,14 @@
 ---
 title: Who's in Front?
 program: Scratch
+foldintro: yes
 blurb: Make the cat walk behind the crate when it's farther away and in front when it's closer, by comparing y positions and changing layers. Then fade far things into the haze. This is depth sorting, which 3D engines do automatically. About 25 minutes.
 ---
 Walk your cat up past the crate and something looks wrong: it's always drawn on top, even when it should be behind. You fix it by checking who is farther away and changing the drawing order. 3D engines do this for every pixel with a **depth buffer**; in Scratch you do it with one if block. These steps are for Scratch 3 at [scratch.mit.edu](https://scratch.mit.edu).
+
+**The Scratch series:** [0 Meet Scratch](../s1-meet-scratch/) · [1 Smooth moves](../s2-forever-and-if/) · [2 Walk animation](../s3-walk-animation/) · [3 Draw a shaded box](../s4-shaded-box/) · [4 Far away looks small](../s5-far-looks-small/) · 5 Who's in front? (this lesson) · [6 The road comes to you](../s7-road-comes-to-you/) · [7 Dodge the barrels](../s8-dodge-the-barrels/) · [8 Score and speed](../s9-score-and-speed/) · [9 Title screen and game over](../s10-title-and-game-over/)
+
+### About this lesson
 
 - **Learning objective:** We are learning to sort sprites by depth so nearer things are drawn in front.
 - **Prior knowledge:** [Far Away Looks Small](../s5-far-looks-small/) (the size formula, y as depth)
@@ -25,7 +30,7 @@ Walk your cat up past the crate and something looks wrong: it's always drawn on 
 | **Depth buffer** | How 3D engines sort: they remember how far away every pixel is and keep the nearest. |
 | **Sensing "of" block** | Reads a value, like y position, from a different sprite. |
 
-**The Scratch series:** [0 Meet Scratch](../s1-meet-scratch/) · [1 Smooth moves](../s2-forever-and-if/) · [2 Walk animation](../s3-walk-animation/) · [3 Draw a shaded box](../s4-shaded-box/) · [4 Far away looks small](../s5-far-looks-small/) · 5 Who's in front? (this lesson) · [6 The road comes to you](../s7-road-comes-to-you/) · [7 Dodge the barrels](../s8-dodge-the-barrels/) · [8 Score and speed](../s9-score-and-speed/) · [9 Title screen and game over](../s10-title-and-game-over/)
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

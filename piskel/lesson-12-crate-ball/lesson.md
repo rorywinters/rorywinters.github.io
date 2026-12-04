@@ -1,11 +1,14 @@
 ---
 title: Crate and Ball
 program: Piskel
+foldintro: yes
 blurb: Draw a wooden crate with the Rectangle tool and a small red ball for a physics game where you knock down a tower. About half a class.
 ---
 Two quick sprites for the physics game: a 16 × 16 wooden crate built mostly with the **Rectangle** tool, and an 8 × 8 red ball with a shine. These steps are for Piskel in the browser ([piskelapp.com](https://www.piskelapp.com/)).
 
 @figure img/crate-big.png The finished crate, shown 6 times bigger.
+
+### About this lesson
 
 - **Learning objective:** We are learning to draw neat boxes quickly with the Rectangle tool.
 - **Prior knowledge:** [Piskel Lesson 11: Bird and Pipe](../lesson-11-bird-pipe/) (fill then Stroke details, export). From [Piskel Lesson 0: Three Platforms](../lesson-00-three-platforms/): the **Rectangle** tool.
@@ -25,6 +28,8 @@ Two quick sprites for the physics game: a 16 × 16 wooden crate built mostly wit
 | --- | --- |
 | **Inner box** | The second, darker square inside the crate's edge that makes it look strong. |
 | **Plank** | One board of the crate, shown by a line across. |
+
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

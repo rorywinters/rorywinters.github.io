@@ -1,10 +1,13 @@
 ---
 title: Sharp Turn Wedge Robot: Drive and Push
 program: Unreal Engine
+foldintro: yes
 lesson: 8
 blurb: Bring the wedge robot from Blender into Unreal and program it in Blueprint so it drives like a tank, spins on the spot and pushes physics cubes.
 ---
 You bring the wedge robot from Blender into Unreal Engine and program it in Blueprint so it drives like a tank, spins on the spot, pushes cubes, and finally plays a sumo ring game that ends with a **YOU LOSE!** banner.
+
+### Where things are
 
 | Key | What the robot does |
 | --- | --- |
@@ -28,6 +31,8 @@ Before you start, have **Robot.fbx** from the Blender build ready, with the fron
 4. **Pick the right one** notes follow any node that has look-alikes in the search list.
 
 **Colour key: how hard a setting works your computer**
+
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

@@ -1,6 +1,7 @@
 ---
 title: Touch Buttons: Play It on Your Phone
 program: Construct 3
+foldintro: yes
 demolink: ../demos/platformer/
 blurb: Put left, right and jump buttons on the HUD layer, make them drive the player with Simulate control, and play your platformer on a phone. About one class period.
 ---
@@ -8,13 +9,15 @@ A phone has no arrow keys. In this lesson you put three buttons on the screen: �
 
 @figure ../../piskel/lesson-06-touch-buttons/img/button-jump-big.png The jump button. The left and right buttons are the same picture flipped.
 
+**Platformer series:** [0 Jump and Fall](../platformer/) · [1 Outside Assets](../platformer-outside-assets/) · [2 Face the Way You Run](../face-the-way-you-run/) · [3 Jump-thru](../jump-thru-moving-platforms/) · [5 Coins](../collect-coins/) · [6 Slime](../slime-enemy/) · [7 Lives](../three-lives/) · [8 Scrolling](../scrolling-level/) · [9 You Win](../flag-you-win/) · [10 Title and Game Over](../title-game-over/) · 11 Touch Buttons (this lesson) · [12 Sound](../sound-effects/) · [13 Best Score](../best-score/)
+
+### About this lesson
+
 - **Learning objective:** We are learning to control a player with on-screen buttons so the game can be played on a phone.
 - **Prior knowledge:** [Construct 3 Lesson 10: Title Screen and Game Over](../title-game-over/) (Touch with Use mouse input, On tap object). From [Lesson 8](../scrolling-level/#part4): the **HUD** layer. From [Lesson 10.5: Play Your Game on a Phone](../play-on-phone/): the **device toolbar** and the **Web (HTML5)** export.
 - **File you need:** your menus platformer from Lesson 10, and **button-left.png**, **button-right.png** and **button-jump.png** from [Piskel Lesson 6: Touch Buttons](../../piskel/lesson-06-touch-buttons/) (32 × 32 each).
 - **Also:** a phone is helpful for Part 5, but not required.
 - **Time:** about one class period.
-
-**Platformer series:** [0 Jump and Fall](../platformer/) · [1 Outside Assets](../platformer-outside-assets/) · [2 Face the Way You Run](../face-the-way-you-run/) · [3 Jump-thru](../jump-thru-moving-platforms/) · [5 Coins](../collect-coins/) · [6 Slime](../slime-enemy/) · [7 Lives](../three-lives/) · [8 Scrolling](../scrolling-level/) · [9 You Win](../flag-you-win/) · [10 Title and Game Over](../title-game-over/) · 11 Touch Buttons (this lesson) · [12 Sound](../sound-effects/) · [13 Best Score](../best-score/)
 
 ### Success criteria
 
@@ -41,6 +44,8 @@ A phone has no arrow keys. In this lesson you put three buttons on the screen: �
 | ![Left button](../../piskel/lesson-06-touch-buttons/img/button-left.png) | [button-left.png](../../piskel/lesson-06-touch-buttons/img/button-left.png) | Left button, 32 × 32 | [Piskel Lesson 6: Touch Buttons](../../piskel/lesson-06-touch-buttons/) |
 | ![Right button](../../piskel/lesson-06-touch-buttons/img/button-right.png) | [button-right.png](../../piskel/lesson-06-touch-buttons/img/button-right.png) | Right button, 32 × 32 | [Piskel Lesson 6: Touch Buttons](../../piskel/lesson-06-touch-buttons/) |
 | ![Jump button](../../piskel/lesson-06-touch-buttons/img/button-jump.png) | [button-jump.png](../../piskel/lesson-06-touch-buttons/img/button-jump.png) | Jump button, 32 × 32 | [Piskel Lesson 6: Touch Buttons](../../piskel/lesson-06-touch-buttons/) |
+
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

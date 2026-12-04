@@ -1,9 +1,14 @@
 ---
 title: Unity C# 6: Score on Screen
 program: Unity
+foldintro: yes
 blurb: Add a TextMeshPro score text on a Canvas, write a ScoreKeeper with an AddPoint method, have each coin call it, and show "You win!" when all five are collected. About 30 minutes.
 ---
 You put a **Coins: 0** counter on the screen. Each coin adds 1, and when all five are collected it says **You win!** These steps are for Unity 6 (6000.0.30f1) with Visual Studio.
+
+**C# series:** [Move a cube](../lesson-00-move-cube/) · [1 A spinner script](../u-05-spinner/) · [2 Move with the keys](../u-06-keyboard/) · [3 A player that jumps](../u-07-player-jump/) · [4 Follow camera](../u-08-follow-camera/) · [5 Collect the coins](../u-09-coins/) · 6 Score on screen (this lesson)
+
+### About this lesson
 
 - **Learning objective:** We are learning to show a score on screen and have one script call a method on another.
 - **Prior knowledge:** [Unity C# 5: Collect the Coins](../u-09-coins/) (Coin prefab, OnTriggerEnter)
@@ -26,7 +31,7 @@ You put a **Coins: 0** counter on the screen. Each coin adds 1, and when all fiv
 | **Method** | A function that belongs to a script, like `AddPoint()`. |
 | **FindFirstObjectByType** | Finds the first script of a type in the scene, so another script can call it. |
 
-**C# series:** [Move a cube](../lesson-00-move-cube/) · [1 A spinner script](../u-05-spinner/) · [2 Move with the keys](../u-06-keyboard/) · [3 A player that jumps](../u-07-player-jump/) · [4 Follow camera](../u-08-follow-camera/) · [5 Collect the coins](../u-09-coins/) · 6 Score on screen (this lesson)
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

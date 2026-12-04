@@ -1,6 +1,7 @@
 ---
 title: Texture a Building Without UV Mapping
 program: Blender
+foldintro: no
 video: https://youtu.be/bkRdBT-urf8
 blurb: Turn the default cube into an apartment building with a repeating window picture, using Box projection and Object coordinates so the windows never stretch. No unwrapping needed.
 ---

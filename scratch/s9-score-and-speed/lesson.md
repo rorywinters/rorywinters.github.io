@@ -1,9 +1,14 @@
 ---
 title: Score and Speed
 program: Scratch
+foldintro: yes
 blurb: Add a Score that goes up for every barrel you dodge and a Speed that slowly climbs, so the road, stripes and barrels all get faster the longer you survive. About 30 minutes.
 ---
 A game needs a goal and a challenge that grows. You add a **Score** for every barrel you get past, and a **Speed** that creeps up every second, so the whole road rushes faster the longer you last. One variable controls the speed of everything, the same way a game designer tunes difficulty in Unreal or Godot. These steps are for Scratch 3 at [scratch.mit.edu](https://scratch.mit.edu).
+
+**The Scratch series:** [0 Meet Scratch](../s1-meet-scratch/) · [1 Smooth moves](../s2-forever-and-if/) · [2 Walk animation](../s3-walk-animation/) · [3 Draw a shaded box](../s4-shaded-box/) · [4 Far away looks small](../s5-far-looks-small/) · [5 Who's in front?](../s6-who-is-in-front/) · [6 The road comes to you](../s7-road-comes-to-you/) · [7 Dodge the barrels](../s8-dodge-the-barrels/) · 8 Score and speed (this lesson) · [9 Title screen and game over](../s10-title-and-game-over/)
+
+### About this lesson
 
 - **Learning objective:** We are learning to use shared variables to keep score and raise the difficulty over time.
 - **Prior knowledge:** [Dodge the Barrels](../s8-dodge-the-barrels/) (variables, clones in lanes)
@@ -25,7 +30,7 @@ A game needs a goal and a challenge that grows. You add a **Score** for every ba
 | **Difficulty curve** | How a game gets harder over time. |
 | **Multiply** | Times (×). Scratch uses **\*** for multiply. |
 
-**The Scratch series:** [0 Meet Scratch](../s1-meet-scratch/) · [1 Smooth moves](../s2-forever-and-if/) · [2 Walk animation](../s3-walk-animation/) · [3 Draw a shaded box](../s4-shaded-box/) · [4 Far away looks small](../s5-far-looks-small/) · [5 Who's in front?](../s6-who-is-in-front/) · [6 The road comes to you](../s7-road-comes-to-you/) · [7 Dodge the barrels](../s8-dodge-the-barrels/) · 8 Score and speed (this lesson) · [9 Title screen and game over](../s10-title-and-game-over/)
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

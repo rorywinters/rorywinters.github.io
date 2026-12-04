@@ -1,11 +1,14 @@
 ---
 title: Star Catcher Set
 program: Piskel
+foldintro: yes
 blurb: Draw the three pictures for the Star Catcher capstone game: a wide woven basket, a gold star to catch and a round bomb to dodge. About one class period.
 ---
 Three small sprites for your final game: a 32 × 16 basket with a woven pattern, a 16 × 16 gold star and a 16 × 16 bomb with a lit fuse. Each is its own canvas and its own PNG. These steps are for Piskel in the browser ([piskelapp.com](https://www.piskelapp.com/)).
 
 @figure img/basket-big.png The basket, shown 6 times bigger.
+
+### About this lesson
 
 - **Learning objective:** We are learning to draw a matching set of game pictures, using every Piskel skill so far.
 - **Prior knowledge:** [Piskel Lesson 12: Crate and Ball](../lesson-12-crate-ball/) (Rectangle, fill then details). From [Piskel Lesson 9](../lesson-09-spaceship-laser/#part4): a canvas that isn't square.
@@ -26,6 +29,8 @@ Three small sprites for your final game: a 32 × 16 basket with a woven pattern,
 | --- | --- |
 | **Asset set** | A group of pictures drawn to go together in one game: same outline style, same size of pixels. |
 | **Readable** | Easy to recognise at a glance, even small and moving fast. The star and bomb must look nothing alike. |
+
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

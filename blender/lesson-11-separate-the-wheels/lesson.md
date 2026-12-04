@@ -1,6 +1,7 @@
 ---
 title: Separate the Wheels
 program: Blender
+foldintro: no
 lesson: 11
 blurb: Two wheels built as one object share one origin dot, so they can't spin on their own axles. Split them into separate objects and give each its own origin.
 ---

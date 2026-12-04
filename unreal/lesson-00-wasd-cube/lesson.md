@@ -1,10 +1,13 @@
 ---
 title: Move a Cube with WASD
 program: Unreal Engine
+foldintro: yes
 video: https://youtu.be/chxhmYiQ0H0
 blurb: A cube with a follow camera that drives around the level with W, A, S and D, using the built-in DefaultPawn. No Event Graph wiring.
 ---
 You make a cube that drives around the level with **W**, **A**, **S** and **D**, with a camera that follows it. It uses Unreal's built-in **DefaultPawn**, so there are no Input Actions, Mapping Contexts or Event Graph wiring. Follow the steps exactly: in the video it took about 12 tries, and one small change can stop it working. Every part has a ▶ link that jumps the video to that step.
+
+### Where things are
 
 | Where things are in Unreal | Location on screen |
 | --- | --- |

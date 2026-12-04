@@ -1,9 +1,14 @@
 ---
 title: Blueprint Basics 2: A Spinning Cube
 program: Unreal Engine
+foldintro: yes
 blurb: Make your own Blueprint Class: an Actor with a cube inside it that spins all by itself, using Event Tick and Add Actor Local Rotation. Place it in the level and walk up to it. About 20 minutes.
 ---
 You make your own **Blueprint Class** ![Blueprint Class icon: white boxes joined by lines, blue underline](../../assets/unreal/icon-add-blueprint-class.png), a cube that spins on the spot. You can drop it into the level as many times as you like. These steps are for Unreal Engine 5.8.
+
+**Blueprint Basics:** [1 Hello, World](../bp-1-hello-world/) · 2 Spinning cube (this lesson) · [3 Spin speed variable](../bp-3-spin-speed-variable/) · [4 Press a key](../bp-4-press-a-key/) · [5 Collect the coins](../bp-5-collect-coins/)
+
+### About this lesson
 
 - **Learning objective:** We are learning to make our own Blueprint object and give it code that runs every frame.
 - **Prior knowledge:** [Blueprint Basics 1: Hello, World](../bp-1-hello-world/) (the Event Graph, dragging from a white arrow to add a node, Compile and Save)
@@ -28,7 +33,7 @@ You make your own **Blueprint Class** ![Blueprint Class icon: white boxes joined
 | **Rotation** | How far something is turned, in degrees, around X (Roll), Y (Pitch) and Z (Yaw). |
 | **Yaw** | Turning around the up-and-down Z axis, like a spinning top. |
 
-**Blueprint Basics:** [1 Hello, World](../bp-1-hello-world/) · 2 Spinning cube (this lesson) · [3 Spin speed variable](../bp-3-spin-speed-variable/) · [4 Press a key](../bp-4-press-a-key/) · [5 Collect the coins](../bp-5-collect-coins/)
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

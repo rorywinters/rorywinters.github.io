@@ -1,10 +1,13 @@
 ---
 title: Road Ready: Pulling away from the curb
 program: Driving
+foldintro: yes
 simulator: ../road-ready/?course=curb
 blurb: Start parked at the curb on a quiet street, engine running. Buckle up, check your mirror, signal left, shoulder check, wait for a safe gap, pull out without touching the car ahead, then follow the GPS through town and back to where you started. About 15 minutes.
 ---
 You start in a car parked at the right-hand curb of a quiet street, with the engine running and a parked car just ahead of you and just behind you. You get ready, pull out into traffic the way the Manitoba rules say to, stop at the stop sign at the end of the block, then follow the GPS through the town and back to where you started. It runs on any phone, computer or Chromebook in a web browser, with nothing to download.
+
+### About this lesson
 
 - **Learning objective:** We are learning to pull away from the curb safely: seatbelt, mirrors, signal, shoulder check, a safe gap, a smooth pull-out, and a proper stop.
 - **Prior knowledge:** [Road Ready: Practice lot pylon drills](../road-ready-practice-lot/) (steering and stopping on a line) and [Road Ready: How to Use the Simulator](../road-ready-guide/) (gas, brake, steering, gears, the LOOK buttons, mirrors, signals, and how points work).

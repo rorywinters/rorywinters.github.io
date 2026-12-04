@@ -1,6 +1,7 @@
 ---
 title: A Ghost That Finds You
 program: Construct 3
+foldintro: yes
 demolink: ../demos/maze/
 blurb: Add a ghost to your maze that works out its own way around the walls to chase the rover, using the Pathfinding behaviour and a System event that repeats every second. One to two class periods.
 ---
@@ -8,12 +9,14 @@ A chaser that moves in a straight line gets stuck on the first wall. The **Pathf
 
 @figure ../../piskel/lesson-08-ghost/img/ghost.gif The ghost you bring in. In the game it floats after the rover.
 
+**Maze series:** [14 Tile Maze](../tilemap-maze/) · 15 Ghost (this lesson) · [16 Tap to Move](../tap-to-move/)
+
+### About this lesson
+
 - **Learning objective:** We are learning to make an enemy that finds its own way to the player around obstacles.
 - **Prior knowledge:** [Construct 3 Lesson 14: A Maze Made of Tiles](../tilemap-maze/) (your Maze project: the Solid tilemap and the rover). From [Lesson 6](../slime-enemy/#part4): **Restart layout**.
 - **File you need:** your Maze project from Lesson 14, and **ghost.png** from [Piskel Lesson 8: Ghost](../../piskel/lesson-08-ghost/) (2 frames, 32 × 16).
 - **Time:** one to two class periods. Parts 1–3 in the first, Parts 4–6 in the second if needed.
-
-**Maze series:** [14 Tile Maze](../tilemap-maze/) · 15 Ghost (this lesson) · [16 Tap to Move](../tap-to-move/)
 
 ### Success criteria
 
@@ -41,6 +44,8 @@ A chaser that moves in a straight line gets stuck on the first wall. The **Pathf
 | Picture | File | What it is | From |
 | --- | --- | --- | --- |
 | ![Ghost](../../piskel/lesson-08-ghost/img/ghost.png) | [ghost.png](../../piskel/lesson-08-ghost/img/ghost.png) | Ghost, 2 frames (32 × 16) | [Piskel Lesson 8: Ghost](../../piskel/lesson-08-ghost/) |
+
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

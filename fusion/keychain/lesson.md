@@ -1,10 +1,15 @@
 ---
 title: Print in Place Keychain
 program: Fusion
+foldintro: yes
 video: https://youtu.be/97-jkNmUyOs
 blurb: Sketch one chain link from exact sizes (12.5 mm centre to centre), extrude its body, tongue, slot and peg with symmetric extrudes, then copy it with Paste New so two links hook together with an air gap and print as a moving chain. About one class period.
 ---
 You make one link of a chain that prints **in place**: the links come off the 3D printer already hooked together and able to swing. Then you copy the link so two (or more) links lock together. These steps are for the current version of Autodesk Fusion on Windows 11. All sizes are in millimetres. Every part has a ▶ link that jumps the video to that step.
+
+@figure+ link-sketch.svg The link sketch from the video. A and C become the 8 mm body, D and E the thin tongue, A gets the slot cut, B becomes the peg, and F stays a hole.
+
+### About this lesson
 
 - **Learning objective:** We are learning to design moving parts with an air gap, so they print already put together.
 - **Prior knowledge:** [Chess Knight](../chess-knight/) (you bring the Symmetric extrude and editing a sketch). Sketching lines, circles and dimensions come from [Groove Block 1: Make the Object](../lesson-00-groove-block/).
@@ -32,6 +37,8 @@ You make one link of a chain that prints **in place**: the links come off the 3D
 | **Paste New** | Paste a copy of a component as a separate new component. |
 | **Opacity** | How see-through a part is. 100% is solid. |
 
+### Colour key
+
 | Colour | Meaning |
 | --- | --- |
 | Green | Safe to change. Only changes how it looks. |
@@ -43,8 +50,6 @@ The **tongue** (1.45 mm in 2B) and **slot** (1.55 mm in 2C) thicknesses are red:
 ### The link sketch
 
 Keep this drawing open while you sketch. The letters are the areas (profiles) you click in Part 2.
-
-@figure+ link-sketch.svg The link sketch from the video. A and C become the 8 mm body, D and E the thin tongue, A gets the slot cut, B becomes the peg, and F stays a hole.
 
 | Area | What it becomes | Extrude (Symmetric) |
 | --- | --- | --- |

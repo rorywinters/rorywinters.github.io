@@ -1,11 +1,14 @@
 ---
 title: Spaceship and Laser
 program: Piskel
+foldintro: yes
 blurb: Draw a 16 × 16 spaceship pointing up, with a cockpit, red wing tips and a flame, then a tiny 4 × 8 green laser bolt. Two PNGs for the Construct 3 space shooter. About one class period.
 ---
 You draw a spaceship seen from above, pointing up the screen, then a separate tiny laser bolt it will fire. These steps are for Piskel in the browser ([piskelapp.com](https://www.piskelapp.com/)).
 
 @figure img/ship-big.png The finished ship, shown 6 times bigger.
+
+### About this lesson
 
 - **Learning objective:** We are learning to draw a symmetrical vehicle, and a very small sprite on a canvas that isn't square.
 - **Prior knowledge:** [Piskel Lesson 8: Ghost](../lesson-08-ghost/) (outline from a grid, Paint bucket, Pen details, export). From [Pong, step 1A](../../pong/#part1): Resize with **Maintain aspect ratio** off.
@@ -26,6 +29,8 @@ You draw a spaceship seen from above, pointing up the screen, then a separate ti
 | --- | --- |
 | **Aspect ratio** | The shape of the canvas: width compared with height. Untick **Maintain aspect ratio** to make a 4 × 8 strip. |
 | **Projectile** | Something a game object fires, like a laser bolt. |
+
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

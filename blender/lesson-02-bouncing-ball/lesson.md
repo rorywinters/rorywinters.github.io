@@ -1,6 +1,7 @@
 ---
 title: 2D Bouncing Ball with a Squashed Bottom
 program: Blender
+foldintro: no
 lesson: 2
 blurb: A flat red ball drops, squashes flat on the floor, pops round and loops, then gets sound effects and an explosion.
 ---

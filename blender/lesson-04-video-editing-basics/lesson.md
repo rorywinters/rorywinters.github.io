@@ -1,6 +1,7 @@
 ---
 title: Video Editing Basics in Blender 5.2
 program: Blender
+foldintro: no
 lesson: 4
 blurb: Cut several clips into one short video in Blender's Video Sequencer, add a title, transitions and music, and export an MP4.
 ---

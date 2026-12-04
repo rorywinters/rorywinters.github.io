@@ -1,9 +1,14 @@
 ---
 title: Unity Basics 3: Materials and Colour
 program: Unity
+foldintro: yes
 blurb: Make URP Lit materials in the Project window, set their Base Map colour, Metallic and Smoothness, drag them onto your table and floor, and add a coloured Point Light. About 25 minutes.
 ---
 You make **materials** to colour your table and floor, try a shiny metal, and add a coloured lamp. These steps are for Unity 6 (6000.0.30f1).
+
+**Unity Basics:** [1 The editor tour](../u-01-editor-tour/) · [2 GameObjects and Transform](../u-02-gameobjects/) · 3 Materials and colour (this lesson) · [4 Physics and prefabs](../u-04-physics-prefabs/)
+
+### About this lesson
 
 - **Learning objective:** We are learning to make materials and lights to change how a scene looks.
 - **Prior knowledge:** [Unity Basics 2: GameObjects and Transform](../u-02-gameobjects/) (the table and floor)
@@ -27,7 +32,7 @@ You make **materials** to colour your table and floor, try a shiny metal, and ad
 | **Smoothness** | 0 is rough and dull; 1 is smooth and shiny. |
 | **Point Light** | A light that shines in every direction from one spot, like a light bulb. |
 
-**Unity Basics:** [1 The editor tour](../u-01-editor-tour/) · [2 GameObjects and Transform](../u-02-gameobjects/) · 3 Materials and colour (this lesson) · [4 Physics and prefabs](../u-04-physics-prefabs/)
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

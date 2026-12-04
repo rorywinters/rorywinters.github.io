@@ -1,9 +1,14 @@
 ---
 title: Godot 3D 1: Your First 3D Scene
 program: Godot
+foldintro: yes
 blurb: Build a 3D scene in Godot: a floor and a coloured box from MeshInstance3D nodes, a sun and sky so it's lit in the game, and a camera to see it through. Move around the 3D view and run it. About 30 minutes.
 ---
 You build your first **3D** scene: a floor, a red box, a sun, a sky and a camera, then run it. These steps are for Godot 4.6.
+
+**Godot 3D series:** 1 Your first 3D scene (this lesson) · [2 Spinning boxes](../g3d-2-spin/) · [3 Walk and jump in 3D](../g3d-3-walk-jump/) · [4 Falling crates](../g3d-4-physics/) · [5 Collect and win](../g3d-5-collect-win/)
+
+### About this lesson
 
 - **Learning objective:** We are learning to build, light and view a simple 3D scene in Godot.
 - **Prior knowledge:** [Godot 2D 5: Keep Score](../g2d-5-score/) (nodes, the Scene dock, the Inspector, running a scene). 3D uses the same ideas with one more axis.
@@ -29,7 +34,7 @@ You build your first **3D** scene: a floor, a red box, a sun, a sky and a camera
 | **Camera3D** | The game sees the scene through this. |
 | **Metre** | In 3D, Godot measures in metres. A new box is 1 m on each side. |
 
-**Godot 3D series:** 1 Your first 3D scene (this lesson) · [2 Spinning boxes](../g3d-2-spin/) · [3 Walk and jump in 3D](../g3d-3-walk-jump/) · [4 Falling crates](../g3d-4-physics/) · [5 Collect and win](../g3d-5-collect-win/)
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

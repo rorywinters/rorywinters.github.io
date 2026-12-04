@@ -1,10 +1,15 @@
 ---
 title: Godot 2D 1: Your First Scene
 program: Godot
+foldintro: yes
 status: approved
 blurb: Your first time in Godot. Make a project, find your way around the editor, put a picture in a 2D scene, move, turn and scale it, then run it. About 30 minutes.
 ---
 You make your first Godot project and a 2D scene with the Godot logo in it, then run it as a game window. These steps are for Godot 4.6. The standard and .NET versions both work.
+
+**Godot 2D series:** 1 Your first scene (this lesson) · [2 Move with the arrow keys](../g2d-2-arrow-keys/) · [3 Run and jump](../g2d-3-run-and-jump/) · [4 Collect the coins](../g2d-4-coins/) · [5 Keep score](../g2d-5-score/)
+
+### About this lesson
 
 - **Learning objective:** We are learning to find our way around the Godot editor and build a simple 2D scene.
 - **Prior knowledge:** none. This is the first Godot lesson.
@@ -30,7 +35,7 @@ You make your first Godot project and a 2D scene with the Godot logo in it, then
 | **Inspector** | The panel that shows the settings of the selected node. |
 | **Texture** | The picture a Sprite2D shows. |
 
-**Godot 2D series:** 1 Your first scene (this lesson) · [2 Move with the arrow keys](../g2d-2-arrow-keys/) · [3 Run and jump](../g2d-3-run-and-jump/) · [4 Collect the coins](../g2d-4-coins/) · [5 Keep score](../g2d-5-score/)
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

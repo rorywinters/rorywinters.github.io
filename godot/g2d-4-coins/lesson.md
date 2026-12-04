@@ -1,9 +1,14 @@
 ---
 title: Godot 2D 4: Collect the Coins
 program: Godot
+foldintro: yes
 blurb: Make a coin scene from an Area2D, connect its body_entered signal so it disappears when the player touches it, then place several copies in the level. About 30 minutes.
 ---
 You make a **coin** as its own scene, so you can drop in as many as you like. When the player touches one, it prints a message and disappears. These steps are for Godot 4.6.
+
+**Godot 2D series:** [1 Your first scene](../g2d-1-first-scene/) · [2 Move with the arrow keys](../g2d-2-arrow-keys/) · [3 Run and jump](../g2d-3-run-and-jump/) · 4 Collect the coins (this lesson) · [5 Keep score](../g2d-5-score/)
+
+### About this lesson
 
 - **Learning objective:** We are learning to make a reusable scene and to use a signal so something happens when the player touches it.
 - **Prior knowledge:** [Godot 2D 3: Run and Jump](../g2d-3-run-and-jump/) (level.tscn with a floor and a Player that runs and jumps)
@@ -27,7 +32,7 @@ You make a **coin** as its own scene, so you can drop in as many as you like. Wh
 | **queue_free()** | Removes the node from the game. |
 | **print()** | Writes a message in the **Output** panel. |
 
-**Godot 2D series:** [1 Your first scene](../g2d-1-first-scene/) · [2 Move with the arrow keys](../g2d-2-arrow-keys/) · [3 Run and jump](../g2d-3-run-and-jump/) · 4 Collect the coins (this lesson) · [5 Keep score](../g2d-5-score/)
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

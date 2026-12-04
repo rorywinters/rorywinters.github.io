@@ -1,6 +1,7 @@
 ---
 title: Star Catcher 1: The Game
 program: Construct 3
+foldintro: yes
 demo: ../demos/star-catcher/
 demothumb: ../demos/star-catcher/thumb.png
 blurb: The capstone game, played with the phone held upright. Slide a basket to catch falling stars and dodge bombs; everything falls a little faster every 5 seconds. Every step uses a skill you already know. About one to two class periods.
@@ -9,12 +10,14 @@ Your final project puts the whole course together. **Star Catcher** is played wi
 
 @figure ../../piskel/lesson-13-star-catcher-set/img/star-big.png Catch the stars, dodge the bombs.
 
+**Star Catcher series:** 23 The Game (this lesson) · [24 Polish and Share](../star-catcher-2/)
+
+### About this lesson
+
 - **Learning objective:** We are learning to plan and build a complete game by combining skills from earlier lessons.
 - **Prior knowledge:** [Construct 3 Lesson 22: Knock Down the Tower](../physics-tower/), and the whole Space Shooter series ([Lessons 17 to 20](../space-ship-fires/)), which this game reuses most.
 - **Files you need:** **basket.png**, **star.png** and **bomb.png** from [Piskel Lesson 13: Star Catcher Set](../../piskel/lesson-13-star-catcher-set/).
 - **Time:** one to two class periods.
-
-**Star Catcher series:** 23 The Game (this lesson) · [24 Polish and Share](../star-catcher-2/)
 
 ### Success criteria
 
@@ -32,6 +35,8 @@ Your final project puts the whole course together. **Star Catcher** is played wi
 | --- | --- |
 | **Portrait** | A screen that is taller than it is wide, the way you usually hold a phone. |
 | **Difficulty curve** | How a game gets harder as you play, so it stays interesting. |
+
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

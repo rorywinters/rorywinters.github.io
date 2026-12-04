@@ -1,17 +1,20 @@
 ---
 title: Making a Fork 2: Side View and Calibrate
 program: Fusion
+foldintro: yes
 video: https://youtu.be/d3mm8LQ2XYM
 blurb: Calibrate the fork's top view canvas to 19 mm, then bring in the side view on the XZ plane, turn and flip it, set its opacity and calibrate it to match. Second of the Making a Fork lessons. About half a class period.
 ---
 You give the top view picture an exact size with **Calibrate**, then add the side view picture on the plane at a right angle to it, so you have both views of the fork lined up for tracing. These steps are for the current version of Autodesk Fusion on Windows 11. The video was recorded in 2023; the buttons are in the same places. Every part has a ▶ link that jumps the video to that step.
 
+**Making a Fork series:** [Making a Fork 1: Pictures and the Top View Canvas](../fork-1/) · Making a Fork 2: Side View and Calibrate (this lesson) · [Making a Fork 3: Trace the Fork Outline](../fork-3/)
+
+### About this lesson
+
 - **Learning objective:** We are learning to set a canvas to a real size and line up two views of one object on planes at right angles.
 - **Prior knowledge:** [Making a Fork 1: Pictures and the Top View Canvas](../fork-1/) (you bring your **fork yourname** design with the 20 × 6 mm box and the **top view** canvas, and the **fork side** picture in your **fork images** folder).
 - **File you need:** your **fork yourname** design and **fork side** picture from Making a Fork 1.
 - **Time:** about half a class period
-
-**Making a Fork series:** [Making a Fork 1: Pictures and the Top View Canvas](../fork-1/) · Making a Fork 2: Side View and Calibrate (this lesson) · [Making a Fork 3: Trace the Fork Outline](../fork-3/)
 
 ### Success criteria
 
@@ -27,6 +30,8 @@ You give the top view picture an exact size with **Calibrate**, then add the sid
 | **Opacity** | How solid a picture looks. 100% is fully solid; lower numbers let you see through it. |
 | **Flip** | Mirror a picture, like seeing it in a mirror. Horizontal Flip swaps left and right; Vertical Flip swaps top and bottom. |
 | **XZ plane** | The origin plane at a right angle to the XY plane, sharing the red X axis with it. |
+
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

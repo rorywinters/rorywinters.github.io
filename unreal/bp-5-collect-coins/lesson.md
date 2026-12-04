@@ -1,9 +1,14 @@
 ---
 title: Blueprint Basics 5: Collect the Coins
 program: Unreal Engine
+foldintro: yes
 blurb: Build a spinning coin Blueprint that your character collects by walking through it: a message pops up and the coin disappears. Uses an overlap collision preset, Event ActorBeginOverlap and Destroy Actor. About 25 minutes.
 ---
 You make a spinning coin. When your character walks into it, **Coin collected!** pops up and the coin disappears. Place a few and collect them all. These steps are for Unreal Engine 5.8.
+
+**Blueprint Basics:** [1 Hello, World](../bp-1-hello-world/) · [2 Spinning cube](../bp-2-spinning-cube/) · [3 Spin speed variable](../bp-3-spin-speed-variable/) · [4 Press a key](../bp-4-press-a-key/) · 5 Collect the coins (this lesson)
+
+### About this lesson
 
 - **Learning objective:** We are learning to make something happen when the player touches an object.
 - **Prior knowledge:** [Blueprint Basics 4: Press a Key](../bp-4-press-a-key/) (wiring events to nodes). You also reuse Print String from [Lesson 1](../bp-1-hello-world/) and the spin from [Lesson 2](../bp-2-spinning-cube/).
@@ -27,7 +32,7 @@ You make a spinning coin. When your character walks into it, **Coin collected!**
 | **Event ActorBeginOverlap** | A red event node that fires the moment something starts overlapping this actor. |
 | **Destroy Actor** | Removes an actor from the game while it's playing. It comes back the next time you press Play. |
 
-**Blueprint Basics:** [1 Hello, World](../bp-1-hello-world/) · [2 Spinning cube](../bp-2-spinning-cube/) · [3 Spin speed variable](../bp-3-spin-speed-variable/) · [4 Press a key](../bp-4-press-a-key/) · 5 Collect the coins (this lesson)
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

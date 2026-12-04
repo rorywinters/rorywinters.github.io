@@ -1,10 +1,13 @@
 ---
 title: Road Ready: Traffic lights
 program: Driving
+foldintro: yes
 simulator: ../road-ready/?course=stops
 blurb: Drive through the traffic lights three times in your web browser: straight through on green, amber and red, a right turn on red after a full stop, and a left turn on green that waits for oncoming cars and people walking. About 20 minutes.
 ---
 You drive a pretend car through the traffic lights in the middle of town three times: once straight through, once turning right on a red light, and once turning left on a green light. It runs on any phone, computer or Chromebook in a web browser, with nothing to download. A mistake costs 1 point and you keep driving, so it's a safe place to learn what each rule feels like.
+
+### About this lesson
 
 - **Learning objective:** We are learning what green, amber and red lights mean, and how to turn right on red and left on green safely, by driving them in a simulator.
 - **Prior knowledge:** [Road Ready: Four-Way Stops](../road-ready-four-way-stops/) (starting the car, gears, gas, brake, steering, signals, looking left and right).

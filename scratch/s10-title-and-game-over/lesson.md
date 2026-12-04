@@ -1,9 +1,14 @@
 ---
 title: Title Screen and Game Over
 program: Scratch
+foldintro: yes
 blurb: Finish Barrel Run with a title screen, a start message that sets off the game, and a game-over screen that shows your score. Then see how every Scratch trick you used maps onto real 3D engines. About 35 minutes.
 ---
 You turn Barrel Run into a finished game: a title screen that waits for the space bar, a **broadcast** message that starts everything at once, and a game-over screen with your score. Then you look back at every fake-3D trick from this series and see what Unreal and Godot do for you in real 3D. These steps are for Scratch 3 at [scratch.mit.edu](https://scratch.mit.edu).
+
+**The Scratch series:** [0 Meet Scratch](../s1-meet-scratch/) · [1 Smooth moves](../s2-forever-and-if/) · [2 Walk animation](../s3-walk-animation/) · [3 Draw a shaded box](../s4-shaded-box/) · [4 Far away looks small](../s5-far-looks-small/) · [5 Who's in front?](../s6-who-is-in-front/) · [6 The road comes to you](../s7-road-comes-to-you/) · [7 Dodge the barrels](../s8-dodge-the-barrels/) · [8 Score and speed](../s9-score-and-speed/) · 9 Title screen and game over (this lesson)
+
+### About this lesson
 
 - **Learning objective:** We are learning to control a game's screens with backdrops and broadcast messages.
 - **Prior knowledge:** [Score and Speed](../s9-score-and-speed/) (shared variables, the full Barrel Run game)
@@ -26,7 +31,7 @@ You turn Barrel Run into a finished game: a title screen that waits for the spac
 | **wait until** | Pauses a script until its condition is true. |
 | **Signal / event** | Godot's and Unreal's names for a broadcast. |
 
-**The Scratch series:** [0 Meet Scratch](../s1-meet-scratch/) · [1 Smooth moves](../s2-forever-and-if/) · [2 Walk animation](../s3-walk-animation/) · [3 Draw a shaded box](../s4-shaded-box/) · [4 Far away looks small](../s5-far-looks-small/) · [5 Who's in front?](../s6-who-is-in-front/) · [6 The road comes to you](../s7-road-comes-to-you/) · [7 Dodge the barrels](../s8-dodge-the-barrels/) · [8 Score and speed](../s9-score-and-speed/) · 9 Title screen and game over (this lesson)
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

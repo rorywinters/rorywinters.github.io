@@ -1,9 +1,14 @@
 ---
 title: Unity Basics 2: GameObjects and Transform
 program: Unity
+foldintro: yes
 blurb: Build a table from cubes on a floor plane, using the Move, Rotate and Scale tools and by typing Position, Rotation and Scale in the Inspector, then group it under one parent GameObject. About 30 minutes.
 ---
 You build a simple table from five cubes on a floor, by typing exact sizes and positions, then group it so it moves as one piece. These steps are for Unity 6 (6000.0.30f1).
+
+**Unity Basics:** [1 The editor tour](../u-01-editor-tour/) · 2 GameObjects and Transform (this lesson) · [3 Materials and colour](../u-03-materials/) · [4 Physics and prefabs](../u-04-physics-prefabs/)
+
+### About this lesson
 
 - **Learning objective:** We are learning to place, size and group GameObjects with the Transform.
 - **Prior knowledge:** [Unity Basics 1: The Editor Tour](../u-01-editor-tour/) (the six windows, moving around the Scene view)
@@ -27,7 +32,7 @@ You build a simple table from five cubes on a floor, by typing exact sizes and p
 | **Parent / child** | A child GameObject is dragged onto a parent. When the parent moves, its children move with it. |
 | **Empty** | A GameObject with only a Transform, often used as a parent to group things. |
 
-**Unity Basics:** [1 The editor tour](../u-01-editor-tour/) · 2 GameObjects and Transform (this lesson) · [3 Materials and colour](../u-03-materials/) · [4 Physics and prefabs](../u-04-physics-prefabs/)
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

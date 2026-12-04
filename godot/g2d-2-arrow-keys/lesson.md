@@ -1,10 +1,15 @@
 ---
 title: Godot 2D 2: Move with the Arrow Keys
 program: Godot
+foldintro: yes
 status: approved
 blurb: Your first GDScript. Attach a script to the logo and make it move around the screen with the arrow keys, using _process, Input.get_vector and a speed variable. About 25 minutes.
 ---
 You write your first **GDScript**, Godot's own coding language. Your logo from Lesson 1 slides around the screen with the arrow keys. These steps are for Godot 4.6.
+
+**Godot 2D series:** [1 Your first scene](../g2d-1-first-scene/) · 2 Move with the arrow keys (this lesson) · [3 Run and jump](../g2d-3-run-and-jump/) · [4 Collect the coins](../g2d-4-coins/) · [5 Keep score](../g2d-5-score/)
+
+### About this lesson
 
 - **Learning objective:** We are learning to write a script that reads the keyboard and moves a node every frame.
 - **Prior knowledge:** [Godot 2D 1: Your First Scene](../g2d-1-first-scene/) (the MyFirst2D project, main.tscn with a Sprite2D, Position, running the project)
@@ -28,7 +33,7 @@ You write your first **GDScript**, Godot's own coding language. Your logo from L
 | **Variable** | A named value, like `speed`, made with `var`. |
 | **Indent** | The space at the start of a line (one **Tab**). It shows which lines belong inside a function. |
 
-**Godot 2D series:** [1 Your first scene](../g2d-1-first-scene/) · 2 Move with the arrow keys (this lesson) · [3 Run and jump](../g2d-3-run-and-jump/) · [4 Collect the coins](../g2d-4-coins/) · [5 Keep score](../g2d-5-score/)
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

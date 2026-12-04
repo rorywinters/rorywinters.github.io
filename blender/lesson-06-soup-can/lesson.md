@@ -1,6 +1,7 @@
 ---
 title: UV Map a Soup Can
 program: Blender
+foldintro: no
 video: https://youtu.be/za8ghj8zJOY
 blurb: Make a tomato soup can from a cylinder: tin ends, a wraparound label lined up in the UV Editor, sunken lids and raised metal rims with inset, extrude and bevel.
 ---

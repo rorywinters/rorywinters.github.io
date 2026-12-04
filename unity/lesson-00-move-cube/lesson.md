@@ -1,9 +1,12 @@
 ---
 title: Move a Cube 5 m Left with C#
 program: Unity
+foldintro: yes
 lesson: 0
 blurb: Your first C# program in Unity: one line that makes a cube jump, a loop that makes it hop, then a smooth 5 m slide at 1 m per second. Same lesson as the Unreal C++ version, so you can compare the two.
 ---
+
+
 ```brief
 Part 1 · Make the project, floor and cube
 1A · Project | Unity Hub → New project | 6000.0.30f1 · Universal 3D | CubeMoveUnity

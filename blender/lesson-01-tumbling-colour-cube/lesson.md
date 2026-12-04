@@ -1,6 +1,7 @@
 ---
 title: Tumbling Colour Cube Animation and MP4 Export
 program: Blender
+foldintro: no
 lesson: 1
 blurb: A cube tumbles across the screen on all three axes with a light that follows it, then renders to one MP4.
 ---

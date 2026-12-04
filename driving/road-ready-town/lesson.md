@@ -1,10 +1,13 @@
 ---
 title: Road Ready: Intersections, the whole town
 program: Driving
+foldintro: yes
 simulator: ../road-ready/?course=stops
 blurb: Put the intersection skills together in one drive. Start on the street and follow the GPS through 8 intersections: four-way stops, the traffic lights, one or two roundabouts and the school zone, then back to where you started. About 20 minutes.
 ---
 You put the intersection skills from the last three lessons together in one drive. You start on a street in town, and the GPS takes you through 8 intersections (four-way stops, the traffic lights and one or two roundabouts), past the school, and back to where you started. It runs on any phone, computer or Chromebook in a web browser, with nothing to download. A mistake costs 1 point and you keep driving.
+
+### About this lesson
 
 - **Learning objective:** We are learning to change from one kind of intersection to the next in one drive, reading the signs and the GPS as we go.
 - **Prior knowledge:** [Road Ready: Roundabouts](../road-ready-roundabouts/) (yield, counter-clockwise, signal your exit). Also [Road Ready: Four-way stops](../road-ready-four-way-stops/) and [Road Ready: Traffic lights](../road-ready-traffic-lights/).

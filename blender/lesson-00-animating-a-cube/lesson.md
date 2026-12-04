@@ -1,6 +1,7 @@
 ---
 title: Animating a Cube: Move, Rotate, Scale and Export to MP4
 program: Blender
+foldintro: no
 video: https://youtu.be/H3Sce83Wu-4
 blurb: Keyframe a cube that slides across the screen, tumbles on all three axes and grows and shrinks, light it with a light that follows it, colour it, and render one MP4 video.
 ---

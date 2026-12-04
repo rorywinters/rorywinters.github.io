@@ -1,17 +1,20 @@
 ---
 title: Star Catcher 2: Polish and Share
 program: Construct 3
+foldintro: yes
 demolink: ../demos/star-catcher/
 blurb: Finish the capstone like a real game. Add a title screen with a Play button, a Game Over screen that shows your score and saved best, and sounds for catching stars and bombs. Then test it on a phone and hand it in. About one to two class periods.
 ---
 A game feels finished when it has a beginning and an end. In this last lesson Star Catcher gets a **Title** screen, a **Game Over** screen with your score and your best score kept by **Local Storage**, and sounds. Like Lesson 23, everything here is a skill you've already used; each part links back to where. These steps are for Construct 3 in the browser ([editor.construct.net](https://editor.construct.net/)).
 
+**Star Catcher series:** [23 The Game](../star-catcher-1/) · 24 Polish and Share (this lesson)
+
+### About this lesson
+
 - **Learning objective:** We are learning to polish a game with menus, a saved best score and sound, then test it on the device it's made for.
 - **Prior knowledge:** [Construct 3 Lesson 23: Star Catcher 1](../star-catcher-1/) (your Catcher game). From the platformer: [Lesson 10](../title-game-over/) (title and game over), [Lesson 12](../sound-effects/) (sounds) and [Lesson 13](../best-score/) (Local Storage).
 - **Files you need:** your Catcher game from Lesson 23; **button-right.png** from [Piskel Lesson 6: Touch Buttons](../../piskel/lesson-06-touch-buttons/); **coin.wav** and **hurt.wav** from [Lesson 12](../sound-effects/) (your own from sfxr.me, or the examples there).
 - **Time:** one to two class periods.
-
-**Star Catcher series:** [23 The Game](../star-catcher-1/) · 24 Polish and Share (this lesson)
 
 ### Success criteria
 
@@ -28,6 +31,8 @@ A game feels finished when it has a beginning and an end. In this last lesson St
 | --- | --- |
 | **Polish** | The finishing touches (menus, sound, feedback) that make a game feel complete. |
 | **Playtest** | Watching someone else play your game to find what's confusing, too hard or too easy. |
+
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

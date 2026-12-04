@@ -1,9 +1,14 @@
 ---
 title: Smooth Moves with Forever and If
 program: Scratch
+foldintro: yes
 blurb: Swap the jerky key scripts for one smooth game loop with forever and if blocks, the way real games check the keys every frame, and keep the cat on the stage. About 25 minutes.
 ---
 In Lesson 0 the cat jerked and paused when you held a key down. Now you build one **game loop** that checks the keys over and over, so the cat glides smoothly, and you stop it from walking off the edge. Every game engine, Unreal and Godot included, runs a loop like this. These steps are for Scratch 3 at [scratch.mit.edu](https://scratch.mit.edu).
+
+**The Scratch series:** [0 Meet Scratch](../s1-meet-scratch/) · 1 Smooth moves (this lesson) · [2 Walk animation](../s3-walk-animation/) · [3 Draw a shaded box](../s4-shaded-box/) · [4 Far away looks small](../s5-far-looks-small/) · [5 Who's in front?](../s6-who-is-in-front/) · [6 The road comes to you](../s7-road-comes-to-you/) · [7 Dodge the barrels](../s8-dodge-the-barrels/) · [8 Score and speed](../s9-score-and-speed/) · [9 Title screen and game over](../s10-title-and-game-over/)
+
+### About this lesson
 
 - **Learning objective:** We are learning to use a forever loop and if blocks to check the keys every frame.
 - **Prior knowledge:** [Meet Scratch](../s1-meet-scratch/) (blocks, x and y, saving a project)
@@ -25,7 +30,7 @@ In Lesson 0 the cat jerked and paused when you held a key down. Now you build on
 | **Condition** | A yes/no question, like "is the right arrow pressed?". It has pointed ends. |
 | **if … then** | Runs the blocks inside it only when its condition is true. |
 
-**The Scratch series:** [0 Meet Scratch](../s1-meet-scratch/) · 1 Smooth moves (this lesson) · [2 Walk animation](../s3-walk-animation/) · [3 Draw a shaded box](../s4-shaded-box/) · [4 Far away looks small](../s5-far-looks-small/) · [5 Who's in front?](../s6-who-is-in-front/) · [6 The road comes to you](../s7-road-comes-to-you/) · [7 Dodge the barrels](../s8-dodge-the-barrels/) · [8 Score and speed](../s9-score-and-speed/) · [9 Title screen and game over](../s10-title-and-game-over/)
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

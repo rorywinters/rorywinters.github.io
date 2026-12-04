@@ -1,6 +1,7 @@
 ---
 title: Reach the Flag: You Win!
 program: Construct 3
+foldintro: yes
 demolink: ../demos/platformer/
 blurb: Put a waving flag at the end of your scrolling level. Touching it opens a new You win! screen that shows how many coins you collected. About one class period.
 ---
@@ -8,12 +9,14 @@ Your level needs an ending. You put the waving flag from Piskel on the last plat
 
 @figure ../../piskel/lesson-05-heart-and-flag/img/flag.gif The flag you bring in. In the game it waves on its own.
 
+**Platformer series:** [0 Jump and Fall](../platformer/) · [1 Outside Assets](../platformer-outside-assets/) · [2 Face the Way You Run](../face-the-way-you-run/) · [3 Jump-thru](../jump-thru-moving-platforms/) · [5 Coins](../collect-coins/) · [6 Slime](../slime-enemy/) · [7 Lives](../three-lives/) · [8 Scrolling](../scrolling-level/) · 9 You Win (this lesson) · [10 Title and Game Over](../title-game-over/) · [11 Touch Buttons](../touch-buttons/) · [12 Sound](../sound-effects/) · [13 Best Score](../best-score/)
+
+### About this lesson
+
 - **Learning objective:** We are learning to move the game from one layout to another and run an event when a layout starts.
 - **Prior knowledge:** [Construct 3 Lesson 8: A Bigger Level That Scrolls](../scrolling-level/) (your 3-screen level). From [Lesson 1](../platformer-outside-assets/#part1): Layout size and Layer 0 background colour.
 - **File you need:** your scrolling platformer from Lesson 8, and **flag.png** from [Piskel Lesson 5: Heart and Goal Flag](../../piskel/lesson-05-heart-and-flag/) (2 frames, 32 × 16).
 - **Time:** about one class period.
-
-**Platformer series:** [0 Jump and Fall](../platformer/) · [1 Outside Assets](../platformer-outside-assets/) · [2 Face the Way You Run](../face-the-way-you-run/) · [3 Jump-thru](../jump-thru-moving-platforms/) · [5 Coins](../collect-coins/) · [6 Slime](../slime-enemy/) · [7 Lives](../three-lives/) · [8 Scrolling](../scrolling-level/) · 9 You Win (this lesson) · [10 Title and Game Over](../title-game-over/) · [11 Touch Buttons](../touch-buttons/) · [12 Sound](../sound-effects/) · [13 Best Score](../best-score/)
 
 ### Success criteria
 
@@ -39,6 +42,8 @@ Your level needs an ending. You put the waving flag from Piskel on the last plat
 | ![The example flag sprite sheet](../../piskel/lesson-05-heart-and-flag/img/flag.png) | [flag.png](../../piskel/lesson-05-heart-and-flag/img/flag.png) | Waving flag, 2 frames (32 × 16) | [Piskel Lesson 5: Heart and Goal Flag](../../piskel/lesson-05-heart-and-flag/) |
 
 No scrolling level yet? Do [Lesson 8](../scrolling-level/) first; the flag goes on its last platform.
+
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

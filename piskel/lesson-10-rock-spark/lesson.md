@@ -1,11 +1,14 @@
 ---
 title: Space Rock and Spark
 program: Piskel
+foldintro: yes
 blurb: Draw a lumpy 16 × 16 space rock with a light edge and dark craters, then a tiny 4 × 4 spark for explosions. Two PNGs for the Construct 3 space shooter. About half a class.
 ---
 You draw a space rock that isn't perfectly round, so it looks like real rock, with light on its top-left edge and dark craters. Then a tiny glowing spark that Construct 3 will scatter when a rock breaks. These steps are for Piskel in the browser ([piskelapp.com](https://www.piskelapp.com/)).
 
 @figure img/rock-big.png The finished rock, shown 6 times bigger.
+
+### About this lesson
 
 - **Learning objective:** We are learning to show light and shadow on a lumpy shape with a few pixels.
 - **Prior knowledge:** [Piskel Lesson 9: Spaceship and Laser](../lesson-09-spaceship-laser/) (fill first, details on top; a canvas that isn't 16 × 16)
@@ -25,6 +28,8 @@ You draw a space rock that isn't perfectly round, so it looks like real rock, wi
 | --- | --- |
 | **Highlight** | Lighter pixels on the side the light comes from (top-left here). |
 | **Crater** | A dent in the rock, drawn with darker pixels. |
+
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

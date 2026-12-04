@@ -1,9 +1,14 @@
 ---
 title: Far Away Looks Small
 program: Scratch
+foldintro: yes
 blurb: Paint a sky-and-grass backdrop with a horizon, then make the cat shrink as it walks up toward the horizon and grow as it comes back, using one size formula. This is perspective, the trick 3D cameras do for you. About 30 minutes.
 ---
 Things far away look smaller. You paint a horizon, then make the cat shrink as it walks "away" (up the screen) and grow as it walks toward you. One small formula turns a flat stage into a world with depth. In Godot and Unreal the camera does this by itself; here you build it. These steps are for Scratch 3 at [scratch.mit.edu](https://scratch.mit.edu).
+
+**The Scratch series:** [0 Meet Scratch](../s1-meet-scratch/) · [1 Smooth moves](../s2-forever-and-if/) · [2 Walk animation](../s3-walk-animation/) · [3 Draw a shaded box](../s4-shaded-box/) · 4 Far away looks small (this lesson) · [5 Who's in front?](../s6-who-is-in-front/) · [6 The road comes to you](../s7-road-comes-to-you/) · [7 Dodge the barrels](../s8-dodge-the-barrels/) · [8 Score and speed](../s9-score-and-speed/) · [9 Title screen and game over](../s10-title-and-game-over/)
+
+### About this lesson
 
 - **Learning objective:** We are learning to fake depth by changing a sprite's size with its y position.
 - **Prior knowledge:** [Draw a Shaded 3D Box](../s4-shaded-box/) (the depth-world project, the paint editor)
@@ -27,7 +32,7 @@ Things far away look smaller. You paint a horizon, then make the cat shrink as i
 | **Depth (z)** | How near or far something is. Real 3D has an x, a y and a z; here the y position stands in for z. |
 | **Formula** | A rule that works out a number, like size = 80 − y ÷ 3. |
 
-**The Scratch series:** [0 Meet Scratch](../s1-meet-scratch/) · [1 Smooth moves](../s2-forever-and-if/) · [2 Walk animation](../s3-walk-animation/) · [3 Draw a shaded box](../s4-shaded-box/) · 4 Far away looks small (this lesson) · [5 Who's in front?](../s6-who-is-in-front/) · [6 The road comes to you](../s7-road-comes-to-you/) · [7 Dodge the barrels](../s8-dodge-the-barrels/) · [8 Score and speed](../s9-score-and-speed/) · [9 Title screen and game over](../s10-title-and-game-over/)
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

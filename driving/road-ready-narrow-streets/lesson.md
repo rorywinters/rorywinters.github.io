@@ -1,10 +1,13 @@
 ---
 title: Road Ready: Narrow residential streets
 program: Driving
+foldintro: yes
 simulator: ../road-ready/?course=narrow
 blurb: An older Winnipeg neighbourhood with cars parked along the streets, so often only one car fits. Decide who waits when you meet an oncoming car, wait in a gap, keep 1 m from parked cars, and watch for children, open doors and cyclists. About 15 minutes.
 ---
 You drive through an older neighbourhood where cars are parked along one side or both sides of the street, so in many places only one car fits. You learn who waits when you meet an oncoming car, where to wait, and what to watch for beside parked cars. It runs on any phone, computer or Chromebook in a web browser, with nothing to download. A mistake costs 1 point and you keep driving.
+
+### About this lesson
 
 - **Learning objective:** We are learning to share a narrow street: decide who yields when only one car fits, wait in a safe gap, and keep space from parked cars.
 - **Prior knowledge:** [Road Ready: Intersections, the whole town](../road-ready-town/) (stop signs, signals, speed limits and following the GPS for a whole drive).

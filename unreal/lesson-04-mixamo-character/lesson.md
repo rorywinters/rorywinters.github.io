@@ -1,6 +1,7 @@
 ---
 title: Mixamo Character to Unreal Game
 program: Unreal Engine
+foldintro: yes
 lesson: 4
 blurb: Download a Mixamo character, import it into a Third Person project, retarget the walk and jump animations to it, and play as your own character.
 ---
@@ -9,6 +10,8 @@ By the end, your **Mixamo** character is the player in your Unreal game, walking
 **You need:** an Unreal project made from the **Third Person** template, and a free Adobe account to sign in to [mixamo.com](https://www.mixamo.com/).
 
 In these steps, **YourCharacter** stands for your character's name. Use your own name for folders and files so you don't overwrite anyone else's work.
+
+### Where things are
 
 | Where things are in Unreal | Location on screen |
 | --- | --- |

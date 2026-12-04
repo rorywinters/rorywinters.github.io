@@ -1,16 +1,19 @@
 ---
 title: Groove Block 2: Toolpath and Post
 program: Fusion
+foldintro: yes
 blurb: Set up stock and a top-centre work zero, make a 1/4 in end mill, program a 2D Pocket for the groove, simulate it, and post 1001.nc with the Carbide 3D post. Second of three Groove Block lessons. About one class period.
 ---
 You turn the Groove Block model into a CNC program. Fusion's Manufacture workspace works out the cutter's path, checks it in a simulation, and writes the G-code file the Nomad 3 runs in the next lesson. These steps are for the current version of Autodesk Fusion.
+
+**The Groove Block series:** [1 Make the object](../lesson-00-groove-block/) · 2 Toolpath and post (this lesson) · [Practice on the simulator](../../nomad/groove-block-simulator/) · [3 Set up the Nomad and run the part](../../nomad/lesson-00-groove-block-run/)
+
+### About this lesson
 
 - **Learning objective:** We are learning to turn a 3D model into a safe CNC program.
 - **Prior knowledge:** [Groove Block 1: Make the Object](../lesson-00-groove-block/) (you bring the finished Groove Block design)
 - **File you need:** your **Groove Block** design from the last lesson, open in Fusion
 - **Time:** about one class period
-
-**The Groove Block series:** [1 Make the object](../lesson-00-groove-block/) · 2 Toolpath and post (this lesson) · [Practice on the simulator](../../nomad/groove-block-simulator/) · [3 Set up the Nomad and run the part](../../nomad/lesson-00-groove-block-run/)
 
 ### Success criteria
 
@@ -32,6 +35,8 @@ You turn the Groove Block model into a CNC program. Fusion's Manufacture workspa
 | **Chip load** | How thick a chip each flute takes on every turn. |
 | **Stepdown** | How deep the cutter goes on each level. |
 | **Stepover** | How far the cutter moves sideways between laps. |
+
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

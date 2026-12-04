@@ -1,17 +1,20 @@
 ---
 title: Road Ready: Leaving a Parking Lot 2 · Back Out
 program: Driving
+foldintro: yes
 simulator: ../road-ready/?course=lotback
 blurb: Start parked nose-in at a hardware store. Check the rear-view mirror, do a shoulder check, back out slowly while looking back, then drive to the exit, stop before the sidewalk, look both ways, signal and merge into traffic. About 15 minutes.
 ---
 This time you start parked nose-in, facing the store, so you have to back out of the spot. Backing up is where most parking lot crashes happen, because you can't see much behind you. You check the mirror, look over your shoulder, back out slowly while still looking back, then leave the lot the same way as in Lesson 1.
 
+**Leaving a parking lot:** [1 Pull forward out](../road-ready-parking-lot/) · 2 Back out (this lesson)
+
+### About this lesson
+
 - **Learning objective:** We are learning to back out of a parking spot safely: mirror check, shoulder check, looking back the whole time and backing up slowly.
 - **Prior knowledge:** [Leaving a Parking Lot 1 · Pull Forward Out](../road-ready-parking-lot/) (shifting with the brake held, the 20 km/h lot limit, stopping before the sidewalk, looking both ways, signalling and merging).
 - **What you need:** a phone or a computer with a web browser. On a phone, turn it sideways. Press the big green **Simulator** button at the top of this page.
 - **Time:** about 15 minutes
-
-**Leaving a parking lot:** [1 Pull forward out](../road-ready-parking-lot/) · 2 Back out (this lesson)
 
 ### Success criteria
 

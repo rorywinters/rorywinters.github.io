@@ -1,18 +1,21 @@
 ---
 title: Sound Effects
 program: Construct 3
+foldintro: yes
 demolink: ../demos/platformer/
 blurb: Make retro jump, coin and hurt sounds in your browser at sfxr.me, bring them into Construct 3, and play each one at the right moment with the Audio object. About one class period.
 ---
 Games feel alive when they make noise. You make three retro sound effects at **sfxr.me**, import them into your platformer, and add an **Audio** object. Then one new event and two new actions play a jump sound, a coin sound and a hurt sound. These steps are for Construct 3 in the browser ([editor.construct.net](https://editor.construct.net/)).
+
+**Platformer series:** [0 Jump and Fall](../platformer/) · [1 Outside Assets](../platformer-outside-assets/) · [2 Face the Way You Run](../face-the-way-you-run/) · [3 Jump-thru](../jump-thru-moving-platforms/) · [5 Coins](../collect-coins/) · [6 Slime](../slime-enemy/) · [7 Lives](../three-lives/) · [8 Scrolling](../scrolling-level/) · [9 You Win](../flag-you-win/) · [10 Title and Game Over](../title-game-over/) · [11 Touch Buttons](../touch-buttons/) · 12 Sound (this lesson) · [13 Best Score](../best-score/)
+
+### About this lesson
 
 - **Learning objective:** We are learning to add sound effects that play when things happen in a game.
 - **Prior knowledge:** [Construct 3 Lesson 11: Touch Buttons](../touch-buttons/) (your touch platformer). The coin event is from [Lesson 5](../collect-coins/#part4) and the hit event from [Lesson 7](../three-lives/#part4).
 - **File you need:** your touch platformer from Lesson 11. The three sounds you make in Part 2 (or the examples below).
 - **Also:** headphones or speakers.
 - **Time:** about one class period.
-
-**Platformer series:** [0 Jump and Fall](../platformer/) · [1 Outside Assets](../platformer-outside-assets/) · [2 Face the Way You Run](../face-the-way-you-run/) · [3 Jump-thru](../jump-thru-moving-platforms/) · [5 Coins](../collect-coins/) · [6 Slime](../slime-enemy/) · [7 Lives](../three-lives/) · [8 Scrolling](../scrolling-level/) · [9 You Win](../flag-you-win/) · [10 Title and Game Over](../title-game-over/) · [11 Touch Buttons](../touch-buttons/) · 12 Sound (this lesson) · [13 Best Score](../best-score/)
 
 ### Success criteria
 
@@ -41,6 +44,8 @@ Example sounds, if you can't use sfxr.me. **Right-click** a file name and choose
 | [jump.wav](jump.wav) | A rising bleep for jumping |
 | [coin.wav](coin.wav) | A two-note ding for coins |
 | [hurt.wav](hurt.wav) | A falling crunch for getting hit |
+
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

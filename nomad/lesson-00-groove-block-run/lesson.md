@@ -1,16 +1,19 @@
 ---
 title: Groove Block 3: Set Up the Nomad and Run the Part
 program: Nomad
+foldintro: yes
 blurb: Tape down the aluminum block, install and measure a 1/4 in end mill, find the centre with a pencil cross, set zero with the paper method and the keyboard, then run 1001.nc and finish the part. Third of three Groove Block lessons. About one class period.
 ---
 You cut the Groove Block on the Carbide 3D Nomad 3, using the 1001.nc file from the last lesson. These steps are for the Nomad 3 with Carbide Motion.
+
+**The Groove Block series:** [1 Make the object](../../fusion/lesson-00-groove-block/) · [2 Toolpath and post](../../fusion/lesson-01-groove-block-toolpath/) · [Practice on the simulator](../groove-block-simulator/) · 3 Set up the Nomad and run the part (this lesson)
+
+### About this lesson
 
 - **Learning objective:** We are learning to set up a CNC mill safely and run a program on real metal.
 - **Prior knowledge:** [Groove Block 2: Toolpath and Post](../../fusion/lesson-01-groove-block-toolpath/) (you bring the posted 1001.nc file). Practising first on [the Nomad simulator](../groove-block-simulator/) in your browser helps.
 - **What you need:** the **1001.nc** file. One aluminum block cut to 4 × 3 × 1 in (6061 is easiest to machine). One 1/4 in 2-flute flat carbide end mill made for aluminum. A **1/4 in ER-11 collet**: the Nomad 3 only ships with the 1/8 in one ([Nomad 3 specs](https://shop.carbide3d.com/products/nomad-3)). Double-sided tape that comes with the Nomad 3. A ruler and a fine marker or sharp pencil. A strip of plain printer paper. Safety glasses.
 - **Time:** about one class period
-
-**The Groove Block series:** [1 Make the object](../../fusion/lesson-00-groove-block/) · [2 Toolpath and post](../../fusion/lesson-01-groove-block-toolpath/) · [Practice on the simulator](../groove-block-simulator/) · 3 Set up the Nomad and run the part (this lesson)
 
 ### Success criteria
 
@@ -28,6 +31,8 @@ You cut the Groove Block on the Carbide 3D Nomad 3, using the 1001.nc file from 
 | **Jog** | Move the machine by hand, a little at a time, with the keyboard. |
 | **Paper method** | Lowering the cutter until it just drags a strip of paper, to find the top of the stock. |
 | **Interlock** | The door switch that stops the spindle when the door opens. |
+
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

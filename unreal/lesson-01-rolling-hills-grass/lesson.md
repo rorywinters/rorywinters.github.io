@@ -1,12 +1,15 @@
 ---
 title: Rolling Hills Grass Scene
 program: Unreal Engine
+foldintro: yes
 lesson: 1
 blurb: Sculpt a landscape of rolling hills in Unreal, model a clump of grass in Blender, and let Unreal spread thousands of grass clumps over the hills automatically.
 ---
 You sculpt a landscape of rolling hills and cover it with 3D grass that appears automatically. You model the grass yourself in Blender, so you don't need any downloaded content.
 
 **You need:** Unreal Engine 5, Blender, and your own project folder. Work through the parts in order and save (Ctrl+S) at the end of each part.
+
+### Where things are
 
 | Where things are in Unreal | Location on screen |
 | --- | --- |
@@ -17,6 +20,8 @@ You sculpt a landscape of rolling hills and cover it with 3D grass that appears 
 | **Content Drawer** ![Content Drawer button: a folder with a magnifying glass and the words Content Drawer](../../assets/unreal/icon-content-drawer.png) | Bottom-left corner button |
 | **Play** (green ▶) | Main toolbar, top middle |
 | **Camera Speed** ![Camera Speed button: a small movie camera with a number, such as 8.4](../../assets/unreal/icon-camera-speed.png) | Top-right corner of the viewport. If the side panels are too wide it's hidden: drag them narrower. |
+
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

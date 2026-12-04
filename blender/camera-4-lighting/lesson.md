@@ -1,6 +1,7 @@
 ---
 title: Camera Moves 4: Lighting for a Moving Camera
 program: Blender
+foldintro: no
 blurb: Lesson 4 of 5. Check the lighting from every part of your fly-through, then fix the dark spots with a free Poly Haven HDRI, a big soft fill light and a corner light. About 10 minutes.
 ---
 A still picture only has to look good from one spot. A moving camera sees the room from many spots, so a corner that looked fine at the start can be dark by the end. In this lesson you check the lighting along the whole fly-through and fix it. These steps are for Blender 5.2.

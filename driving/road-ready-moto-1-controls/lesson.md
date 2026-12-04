@@ -1,6 +1,7 @@
 ---
 title: Road Ready Motorcycle 1: Controls and balance
 program: Driving
+foldintro: yes
 simulator: ../road-ready-moto/?course=practice
 status: Waiting for approval
 blurb: Put your helmet on, find the motorcycle controls, and ride slowly between the cones in the practice lot without putting a foot down. About 15 minutes.
@@ -9,12 +10,14 @@ You ride a motorcycle in the Road Ready practice lot: no cars, no people, just c
 
 > **Draft, waiting for approval.** The motorcycle simulator is a test build. Every step below needs Rory's check (see the list at the bottom of the review).
 
+**Motorcycle lessons:** 1 · Controls and balance (this lesson) · [2 · Starting and stopping](../road-ready-moto-2-start-stop/) · [3 · Turning and counter-steering](../road-ready-moto-3-turning/) · [4 · Intersections](../road-ready-moto-4-intersections/) · [5 · Lane position and head checks](../road-ready-moto-5-lane-position/) · [6 · Country road and gravel](../road-ready-moto-6-country/)
+
+### About this lesson
+
 - **Learning objective:** We are learning to use a motorcycle's controls and keep it balanced at walking speed.
 - **Prior knowledge:** [Road Ready: How to Use the Simulator](../road-ready-guide/) (LOOK buttons, mirrors, signals, points and the SCENARIO menu work the same on the motorcycle).
 - **What you need:** a phone or a computer with a web browser. On a phone, turn it sideways.
 - **Time:** about 15 minutes
-
-**Motorcycle lessons:** 1 · Controls and balance (this lesson) · [2 · Starting and stopping](../road-ready-moto-2-start-stop/) · [3 · Turning and counter-steering](../road-ready-moto-3-turning/) · [4 · Intersections](../road-ready-moto-4-intersections/) · [5 · Lane position and head checks](../road-ready-moto-5-lane-position/) · [6 · Country road and gravel](../road-ready-moto-6-country/)
 
 ### Success criteria
 

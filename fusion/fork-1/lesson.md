@@ -1,17 +1,20 @@
 ---
 title: Making a Fork 1: Pictures and the Top View Canvas
 program: Fusion
+foldintro: yes
 video: https://youtu.be/Da-bZ-Qj6mU
 blurb: Snip a top and a side picture of a fork, sketch a 20 × 6 mm guide box, and bring the top view into Fusion as a canvas you can trace. First of the Making a Fork lessons. About half a class period.
 ---
 You find pictures of a fork from the top and from the side, save them, and bring the top view into Fusion as a **canvas**: a picture that sits on a plane so you can trace over it later. These steps are for the current version of Autodesk Fusion on Windows 11. The video was recorded in 2023; the buttons are in the same places. Every part has a ▶ link that jumps the video to that step.
 
+**Making a Fork series:** Making a Fork 1: Pictures and the Top View Canvas (this lesson) · [Making a Fork 2: Side View and Calibrate](../fork-2/) · [Making a Fork 3: Trace the Fork Outline](../fork-3/)
+
+### About this lesson
+
 - **Learning objective:** We are learning to bring a reference picture into Fusion as a canvas and line it up with a sized sketch.
 - **Prior knowledge:** [Engrave a Picture: SVG to Engrave Toolpath](../engrave-svg/) (you bring the Snipping Tool, Center Rectangle and the **INSERT ▾** menu).
 - **File you need:** two pictures of a fork that you find yourself: one from the top, one from the side. Use royalty-free pictures.
 - **Time:** about half a class period
-
-**Making a Fork series:** Making a Fork 1: Pictures and the Top View Canvas (this lesson) · [Making a Fork 2: Side View and Calibrate](../fork-2/) · [Making a Fork 3: Trace the Fork Outline](../fork-3/)
 
 ### Success criteria
 
@@ -28,6 +31,8 @@ You find pictures of a fork from the top and from the side, save them, and bring
 | **Top view / side view** | A picture of an object looking straight down on it, or straight at its side. Two views together show its full shape. |
 | **Canvas** | A picture placed on a plane or flat face in Fusion, so you can sketch over it. |
 | **Snip delay** | A Snipping Tool setting that waits a few seconds before snipping, so you can open a menu first. |
+
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

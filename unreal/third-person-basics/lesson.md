@@ -1,10 +1,15 @@
 ---
 title: Third Person Game Setup and Basic Editor Controls
 program: Unreal Engine
+foldintro: yes
 video: https://youtu.be/xR1Yp8w400A
 blurb: Your first time in Unreal: make a Third Person game, learn to move the view, select, move, rotate and scale objects, then play the level and change it so you can jump higher.
 ---
 This is the first lesson in Unreal Engine. You make a **Third Person** game project, learn to move around the level and change objects with the **Select**, **Move**, **Rotate** and **Scale** tools, then play the game and change the level so your character can climb higher. Every part has a ▶ link that jumps the video to that step.
+
+### Where things are
+
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

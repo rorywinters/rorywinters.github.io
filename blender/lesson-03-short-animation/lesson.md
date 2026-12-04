@@ -1,6 +1,7 @@
 ---
 title: Short Animation Assignment
 program: Blender
+foldintro: no
 lesson: 3
 blurb: Animate the default cube for 250 frames so it moves, rotates and changes size, then render and hand in an MP4.
 ---

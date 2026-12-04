@@ -1,11 +1,14 @@
 ---
 title: Bird and Pipe
 program: Piskel
+foldintro: yes
 blurb: Draw a round yellow bird facing right with its wing up, copy it and move the wing down so it flaps, then a striped green pipe piece that can be stretched tall. About one class period.
 ---
 You draw a chubby bird seen from the side, facing right, then make the flap by copying the frame and re-colouring four short lines. Then a 16 × 16 green pipe made only of up-and-down stripes, so Construct 3 can stretch it as tall as you like without it looking stretched. These steps are for Piskel in the browser ([piskelapp.com](https://www.piskelapp.com/)).
 
 @figure img/bird.gif What you'll make: the bird flapping between its 2 frames.
+
+### About this lesson
 
 - **Learning objective:** We are learning to animate by re-colouring part of a copied frame, and to draw a picture that stretches cleanly.
 - **Prior knowledge:** [Piskel Lesson 10: Space Rock and Spark](../lesson-10-rock-spark/) (outline from a grid, fill, Pen details). From [Piskel Lesson 8](../lesson-08-ghost/#part3): changing a duplicated frame.
@@ -26,6 +29,8 @@ You draw a chubby bird seen from the side, facing right, then make the flap by c
 | --- | --- |
 | **Flap cycle** | The wing going up and down, over and over. Two frames are enough for a cartoon flap. |
 | **Stretch** | Making a sprite taller or wider in the game. A picture made of straight up-and-down stripes looks the same when stretched tall. |
+
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

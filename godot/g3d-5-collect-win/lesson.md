@@ -1,9 +1,14 @@
 ---
 title: Godot 3D 5: Collect and Win
 program: Godot
+foldintro: yes
 blurb: Put the 2D ideas into 3D: spinning gold coins made from an Area3D, a body_entered signal, a score Label on the screen, and a You win! message when they're all collected. About 35 minutes.
 ---
 You add spinning gold coins to your 3D level. Walk into them to collect them, watch the counter go up, and win when they're all gone. It's Lessons 4 and 5 from the 2D series, in 3D. These steps are for Godot 4.6.
+
+**Godot 3D series:** [1 Your first 3D scene](../g3d-1-first-3d-scene/) · [2 Spinning boxes](../g3d-2-spin/) · [3 Walk and jump in 3D](../g3d-3-walk-jump/) · [4 Falling crates](../g3d-4-physics/) · 5 Collect and win (this lesson)
+
+### About this lesson
 
 - **Learning objective:** We are learning to combine scenes, signals, variables and on-screen text into a small finished game.
 - **Prior knowledge:** [Godot 3D 4: Falling Crates](../g3d-4-physics/) (level3d.tscn with a player). You also reuse [Collect the coins](../g2d-4-coins/) and [Keep score](../g2d-5-score/) from 2D.
@@ -24,7 +29,7 @@ You add spinning gold coins to your 3D level. Walk into them to collect them, wa
 | **CylinderMesh** | A tube-shaped mesh. Flattened, it makes a coin. |
 | **Metallic** | A material setting that makes a surface look like metal. |
 
-**Godot 3D series:** [1 Your first 3D scene](../g3d-1-first-3d-scene/) · [2 Spinning boxes](../g3d-2-spin/) · [3 Walk and jump in 3D](../g3d-3-walk-jump/) · [4 Falling crates](../g3d-4-physics/) · 5 Collect and win (this lesson)
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

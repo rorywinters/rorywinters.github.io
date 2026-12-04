@@ -1,9 +1,14 @@
 ---
 title: Unity C# 2: Move with the Keys
 program: Unity
+foldintro: yes
 blurb: Read the arrow keys with Unity 6's Input System (Keyboard.current) and slide a cube around the floor with transform.Translate, using if statements and a public speed. About 25 minutes.
 ---
 You write a script that slides a cube around the floor with the **arrow keys**. These steps are for Unity 6 (6000.0.30f1) with Visual Studio.
+
+**C# series:** [Move a cube](../lesson-00-move-cube/) · [1 A spinner script](../u-05-spinner/) · 2 Move with the keys (this lesson) · [3 A player that jumps](../u-07-player-jump/) · [4 Follow camera](../u-08-follow-camera/) · [5 Collect the coins](../u-09-coins/) · [6 Score on screen](../u-10-score-ui/)
+
+### About this lesson
 
 - **Learning objective:** We are learning to read the keyboard in C# and use if statements to move an object.
 - **Prior knowledge:** [Unity C# 1: A Spinner Script](../u-05-spinner/) (making a script, public variables, `Update`, `Time.deltaTime`)
@@ -27,7 +32,7 @@ You write a script that slides a cube around the floor with the **arrow keys**. 
 | **Vector3** | Three numbers together: x, y and z. Used for positions and directions. |
 | **transform.Translate** | Moves the GameObject by an amount. |
 
-**C# series:** [Move a cube](../lesson-00-move-cube/) · [1 A spinner script](../u-05-spinner/) · 2 Move with the keys (this lesson) · [3 A player that jumps](../u-07-player-jump/) · [4 Follow camera](../u-08-follow-camera/) · [5 Collect the coins](../u-09-coins/) · [6 Score on screen](../u-10-score-ui/)
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

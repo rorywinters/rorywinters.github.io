@@ -1,6 +1,7 @@
 ---
 title: Model a Wedge Sumo Robot
 program: Blender
+foldintro: no
 video: https://youtu.be/30wfJMyzoKw
 blurb: Build a wedge-shaped sumo robot from a cube and two cylinders: Merge at Last for the wedge, Mirror and Boolean for the wheel wells, separate wheels, colours, then export an FBX ready for Unreal.
 ---

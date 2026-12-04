@@ -1,6 +1,7 @@
 ---
 title: A Window Texture on Every Side of a Cube
 program: Blender
+foldintro: no
 lesson: 7
 blurb: A short first look at UVs: put one window picture on every side of a cube with no nodes, then reset the UVs so each side shows the whole window.
 ---

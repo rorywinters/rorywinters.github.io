@@ -1,9 +1,14 @@
 ---
 title: Unity Basics 1: The Editor Tour
 program: Unity
+foldintro: yes
 blurb: Your first time in Unity. Make a Universal 3D project in Unity Hub, learn the Scene, Game, Hierarchy, Inspector, Project and Console windows, fly around the Scene view and press Play. About 30 minutes.
 ---
 You make your first Unity project and learn where everything is, then fly around the sample scene and press **Play**. These steps are for Unity 6 (6000.0.30f1), the version on the school laptops.
+
+**Unity Basics:** 1 The editor tour (this lesson) · [2 GameObjects and Transform](../u-02-gameobjects/) · [3 Materials and colour](../u-03-materials/) · [4 Physics and prefabs](../u-04-physics-prefabs/)
+
+### About this lesson
 
 - **Learning objective:** We are learning to find our way around the Unity editor and move around a 3D scene.
 - **Prior knowledge:** none. This is the first Unity lesson.
@@ -29,7 +34,7 @@ You make your first Unity project and learn where everything is, then fly around
 | **Inspector** | Shows the settings (components) of the selected GameObject. |
 | **Play mode** | Running the game inside the editor to test it. |
 
-**Unity Basics:** 1 The editor tour (this lesson) · [2 GameObjects and Transform](../u-02-gameobjects/) · [3 Materials and colour](../u-03-materials/) · [4 Physics and prefabs](../u-04-physics-prefabs/)
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

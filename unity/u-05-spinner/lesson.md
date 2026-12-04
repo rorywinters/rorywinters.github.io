@@ -1,9 +1,14 @@
 ---
 title: Unity C# 1: A Spinner Script
 program: Unity
+foldintro: yes
 blurb: Write a short C# script in Visual Studio that spins any object, with a public speed variable you can change in the Inspector, and use Time.deltaTime so it spins at the same speed on every computer. About 25 minutes.
 ---
 You write a **Spinner** script in Visual Studio, put it on the metal ball and a new cube, and give each its own speed in the **Inspector**. These steps are for Unity 6 (6000.0.30f1) with Visual Studio.
+
+**C# series:** [Move a cube](../lesson-00-move-cube/) · 1 A spinner script (this lesson) · [2 Move with the keys](../u-06-keyboard/) · [3 A player that jumps](../u-07-player-jump/) · [4 Follow camera](../u-08-follow-camera/) · [5 Collect the coins](../u-09-coins/) · [6 Score on screen](../u-10-score-ui/)
+
+### About this lesson
 
 - **Learning objective:** We are learning to write a script with a public variable and make something move smoothly every frame.
 - **Prior knowledge:** [Move a Cube 5 m Left with C#](../lesson-00-move-cube/) (making a MonoBehaviour script, opening it in Visual Studio, `Start` and `Update`)
@@ -26,7 +31,7 @@ You write a **Spinner** script in Visual Studio, put it on the metal ball and a 
 | **Time.deltaTime** | The seconds since the last frame. Multiplying by it turns "per frame" into "per second". |
 | **transform.Rotate** | Turns the GameObject by an angle, in degrees. |
 
-**C# series:** [Move a cube](../lesson-00-move-cube/) · 1 A spinner script (this lesson) · [2 Move with the keys](../u-06-keyboard/) · [3 A player that jumps](../u-07-player-jump/) · [4 Follow camera](../u-08-follow-camera/) · [5 Collect the coins](../u-09-coins/) · [6 Score on screen](../u-10-score-ui/)
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

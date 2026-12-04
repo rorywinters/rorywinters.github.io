@@ -1,9 +1,14 @@
 ---
 title: Blueprint Basics 4: Press a Key
 program: Unreal Engine
+foldintro: yes
 blurb: Make a spinner hop up when you press F and drop back down when you let go. Uses a key event, an actor reference in the Level Blueprint, and Add Actor World Offset. About 20 minutes.
 ---
 You make one of your spinners hop up 1 metre while you hold the **F** key, and drop back down when you let go. These steps are for Unreal Engine 5.8.
+
+**Blueprint Basics:** [1 Hello, World](../bp-1-hello-world/) · [2 Spinning cube](../bp-2-spinning-cube/) · [3 Spin speed variable](../bp-3-spin-speed-variable/) · 4 Press a key (this lesson) · [5 Collect the coins](../bp-5-collect-coins/)
+
+### About this lesson
 
 - **Learning objective:** We are learning to make the game respond when the player presses and releases a key.
 - **Prior knowledge:** [Blueprint Basics 3: A Spin Speed Variable](../bp-3-spin-speed-variable/) (spinners placed in the level, wiring pins). You also use the Level Blueprint from [Lesson 1](../bp-1-hello-world/).
@@ -26,7 +31,7 @@ You make one of your spinners hop up 1 metre while you hold the **F** key, and d
 | **Pressed / Released** | The two white pins on a key event. Pressed fires when the key goes down; Released fires when it comes back up. |
 | **Offset** | A move from where something is now, like "100 up", instead of to a fixed spot. |
 
-**Blueprint Basics:** [1 Hello, World](../bp-1-hello-world/) · [2 Spinning cube](../bp-2-spinning-cube/) · [3 Spin speed variable](../bp-3-spin-speed-variable/) · 4 Press a key (this lesson) · [5 Collect the coins](../bp-5-collect-coins/)
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

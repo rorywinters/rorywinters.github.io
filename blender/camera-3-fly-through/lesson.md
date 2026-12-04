@@ -1,6 +1,7 @@
 ---
 title: Camera Moves 3: Fly-Through on a Path
 program: Blender
+foldintro: no
 blurb: Lesson 3 of 5. Draw a path that walks in through the open front of the room and curves around the table, then make the camera ride the path while it keeps looking at the globe. About 10 minutes.
 ---
 This is the "walk through my room" shot. Instead of keyframing the camera's position, you draw a **path** and let the camera ride along it like a train on a track. A second rule keeps the camera pointed at the globe the whole way. These steps are for Blender 5.2.

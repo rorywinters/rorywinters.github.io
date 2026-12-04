@@ -1,6 +1,7 @@
 ---
 title: Shell Maker: Raup's Three Numbers in Geometry Nodes
 program: Blender
+foldintro: no
 lesson: 14
 blurb: Build one Geometry Nodes setup that grows a nautilus, an ammonite, a snail, a tower snail or a clam, by changing only three numbers.
 ---

@@ -1,11 +1,14 @@
 ---
 title: Touch Buttons
 program: Piskel
+foldintro: yes
 blurb: Draw one round-cornered blue button with a white arrow, then flip and rotate it to get three buttons (right, left and jump) for playing your game on a phone. About half a class.
 ---
 You draw one 32 × 32 button with an arrow pointing right. Then, instead of drawing two more, you **flip** it to point left and **rotate** it to point up, exporting each one. These steps are for Piskel in the browser ([piskelapp.com](https://www.piskelapp.com/)).
 
 @figure img/button-right-big.png The right button, shown 6 times bigger. The left and jump buttons are the same button flipped and rotated.
+
+### About this lesson
 
 - **Learning objective:** We are learning to save time by turning one drawing into several with Flip and Rotate.
 - **Prior knowledge:** [Piskel Lesson 5: Heart and Goal Flag](../lesson-05-heart-and-flag/) (outline from a grid, Stroke + Shift, Paint bucket, Export PNG). From [Piskel Lesson 2](../lesson-02-side-view-runner/#part3): the Transform panel's **Flip horizontally**.
@@ -26,6 +29,8 @@ You draw one 32 × 32 button with an arrow pointing right. Then, instead of draw
 | --- | --- |
 | **Rotate** | Turn the whole picture a quarter turn. Counter-clockwise turns it the opposite way to a clock's hands. |
 | **45°** | A line that goes one pixel across for every pixel down, like the arrow's slanted sides. |
+
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

@@ -1,17 +1,20 @@
 ---
 title: Space Shooter 4: Tough Rocks
 program: Construct 3
+foldintro: yes
 demolink: ../demos/space-shooter/
 blurb: Give every rock its own Health with an instance variable, so each one takes 3 hits and flashes when it's hit. Then give the ship 3 lives so a crash isn't the end. About one class period.
 ---
 One hit is too easy. In this lesson every rock gets its own **Health**, an **instance variable**: a number that each rock keeps for itself. A laser takes 1 off the rock it hits and makes it flash; only when that rock's Health reaches 0 does it break, with the sparks and +1 from Lesson 19. Then the ship gets 3 lives, the same way the platformer did. These steps are for Construct 3 in the browser ([editor.construct.net](https://editor.construct.net/)).
 
+**Space Shooter series:** [17 A Ship That Fires](../space-ship-fires/) · [18 Falling Rocks](../falling-rocks/) · [19 Explosions](../explosions/) · 20 Tough Rocks (this lesson)
+
+### About this lesson
+
 - **Learning objective:** We are learning to give each copy of an object its own number to track, like health.
 - **Prior knowledge:** [Construct 3 Lesson 19: Explosions](../explosions/) (your Space game with sparks and +1). From [Lesson 7](../three-lives/): **Flash**, a **Lives** variable and **Compare variable**.
 - **File you need:** your Space game from Lesson 19. No new pictures.
 - **Time:** about one class period.
-
-**Space Shooter series:** [17 A Ship That Fires](../space-ship-fires/) · [18 Falling Rocks](../falling-rocks/) · [19 Explosions](../explosions/) · 20 Tough Rocks (this lesson)
 
 ### Success criteria
 
@@ -29,6 +32,8 @@ One hit is too easy. In this lesson every rock gets its own **Health**, an **ins
 | **Instance variable** | A number (or text) that every copy of an object has its own version of. Each rock has its own Health. |
 | **Compare instance variable** | A condition that checks an instance variable, and picks only the copies that match, like "rocks with Health ≤ 0". |
 | **Picking** | Which copies of an object an event works on. A condition picks them; the actions then only change those. |
+
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

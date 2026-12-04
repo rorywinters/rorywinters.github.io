@@ -1,9 +1,14 @@
 ---
 title: Blueprint Basics 1: Hello, World
 program: Unreal Engine
+foldintro: yes
 blurb: Your first Blueprint code. Open the Level Blueprint, wire Event BeginPlay to a Print String node, and make "Hello, World!" appear on screen when you press Play. About 15 minutes.
 ---
 You write your first Blueprint code. When you press **Play**, the words **Hello, World!** appear in the top-left corner of the game. These steps are for Unreal Engine 5.8.
+
+**Blueprint Basics:** 1 Hello, World (this lesson) · [2 Spinning cube](../bp-2-spinning-cube/) · [3 Spin speed variable](../bp-3-spin-speed-variable/) · [4 Press a key](../bp-4-press-a-key/) · [5 Collect the coins](../bp-5-collect-coins/)
+
+### About this lesson
 
 - **Learning objective:** We are learning to make something happen in a game by wiring two nodes together in a Blueprint.
 - **Prior knowledge:** [Third Person Game Setup and Basic Editor Controls](../third-person-basics/) (your Third Person project, moving the view, pressing Play)
@@ -29,7 +34,7 @@ You write your first Blueprint code. When you press **Play**, the words **Hello,
 | **Execution wire** | The white wire. It sets the order: the code runs along it from left to right. |
 | **Compile** | Checks your Blueprint and gets it ready to run. A green tick means it worked. |
 
-**Blueprint Basics:** 1 Hello, World (this lesson) · [2 Spinning cube](../bp-2-spinning-cube/) · [3 Spin speed variable](../bp-3-spin-speed-variable/) · [4 Press a key](../bp-4-press-a-key/) · [5 Collect the coins](../bp-5-collect-coins/)
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

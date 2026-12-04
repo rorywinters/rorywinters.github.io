@@ -1,6 +1,7 @@
 ---
 title: Title Screen and Game Over
 program: Construct 3
+foldintro: yes
 demolink: ../demos/platformer/
 blurb: Add a title screen with a Play button that works with a tap or a click, a Game Over screen for when the lives run out, and a button on the Win screen, so the game loops like a real one. About one class period.
 ---
@@ -8,12 +9,14 @@ Your game starts straight in the level and restarts when the lives run out. In t
 
 @figure ../../piskel/lesson-06-touch-buttons/img/button-right-big.png The right button from Piskel becomes the Play button.
 
+**Platformer series:** [0 Jump and Fall](../platformer/) · [1 Outside Assets](../platformer-outside-assets/) · [2 Face the Way You Run](../face-the-way-you-run/) · [3 Jump-thru](../jump-thru-moving-platforms/) · [5 Coins](../collect-coins/) · [6 Slime](../slime-enemy/) · [7 Lives](../three-lives/) · [8 Scrolling](../scrolling-level/) · [9 You Win](../flag-you-win/) · 10 Title and Game Over (this lesson) · [11 Touch Buttons](../touch-buttons/) · [12 Sound](../sound-effects/) · [13 Best Score](../best-score/)
+
+### About this lesson
+
 - **Learning objective:** We are learning to join layouts into a game loop with buttons that work with a tap or a click.
 - **Prior knowledge:** [Construct 3 Lesson 9: Reach the Flag: You Win!](../flag-you-win/) (adding a layout with its own event sheet, Go to layout, On start of layout). From [Pong, step 7A](../../pong/#part7): inserting **Touch**.
 - **File you need:** your You Win platformer from Lesson 9, and **button-right.png** from [Piskel Lesson 6: Touch Buttons](../../piskel/lesson-06-touch-buttons/) (32 × 32).
 - **Time:** about one class period.
-
-**Platformer series:** [0 Jump and Fall](../platformer/) · [1 Outside Assets](../platformer-outside-assets/) · [2 Face the Way You Run](../face-the-way-you-run/) · [3 Jump-thru](../jump-thru-moving-platforms/) · [5 Coins](../collect-coins/) · [6 Slime](../slime-enemy/) · [7 Lives](../three-lives/) · [8 Scrolling](../scrolling-level/) · [9 You Win](../flag-you-win/) · 10 Title and Game Over (this lesson) · [11 Touch Buttons](../touch-buttons/) · [12 Sound](../sound-effects/) · [13 Best Score](../best-score/)
 
 ### Success criteria
 
@@ -39,6 +42,8 @@ Your game starts straight in the level and restarts when the lives run out. In t
 | Picture | File | What it is | From |
 | --- | --- | --- | --- |
 | ![The example right button](../../piskel/lesson-06-touch-buttons/img/button-right.png) | [button-right.png](../../piskel/lesson-06-touch-buttons/img/button-right.png) | Right-arrow button, 32 × 32 | [Piskel Lesson 6: Touch Buttons](../../piskel/lesson-06-touch-buttons/) |
+
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

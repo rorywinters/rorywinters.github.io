@@ -1,6 +1,7 @@
 ---
 title: Road Ready: Parallel parking on the street
 program: Driving
+foldintro: yes
 simulator: ../road-ready/?course=parallel&level=learner
 moto: car only
 blurb: Real streets with real parked cars and traffic. Find a legal space that fits, parallel park within 30 cm of the curb, park on the left of a one-way street, park on a hill with the wheels turned the right way and the parking brake on, then pull out into traffic. About 25 minutes.
@@ -8,6 +9,8 @@ blurb: Real streets with real parked cars and traffic. Find a legal space that f
 You parallel park on real streets: parked cars of different sizes, spaces that are too short, places where you may not park, and traffic going by. You park on the right, on the left of a one-way street and on a hill, then pull back out into traffic. It runs on any phone, computer or Chromebook in a web browser, with nothing to download. A mistake costs 1 point and you keep driving.
 
 > **Car only.** This course has no motorcycle version yet. A rider parks at the curb by backing in at an angle (rear wheel to the curb), not by parallel parking, and this course only checks a car's parallel park. All the other Road Ready courses can be ridden on the motorcycle too.
+
+### About this lesson
 
 - **Learning objective:** We are learning to choose a legal parking space, parallel park in it safely, park on a hill, and pull out into traffic.
 - **Prior knowledge:** [Road Ready: Parking skills in the practice lot](../road-ready-parking-skills/) (drill d, parallel parking between cone cars).

@@ -1,11 +1,14 @@
 ---
 title: Maze Tiles and Rover
 program: Piskel
+foldintro: yes
 blurb: Draw two 16 × 16 tiles that repeat seamlessly (a brick wall and a bush) for a Construct 3 tilemap, then a little top-down rover that faces right. About one class period.
 ---
 A maze game is built from **tiles**: small squares that repeat side by side with no seams. You draw a brick tile and a bush tile as two frames of one sprite sheet, then a separate rover seen from above, driving to the right. These steps are for Piskel in the browser ([piskelapp.com](https://www.piskelapp.com/)).
 
 @figure img/maze-tiles-big.png The two tiles, shown 6 times bigger: brick (frame 1) and bush (frame 2).
+
+### About this lesson
 
 - **Learning objective:** We are learning to draw tiles that join up without seams, and a top-down character.
 - **Prior knowledge:** [Piskel Lesson 6: Touch Buttons](../lesson-06-touch-buttons/) (Stroke + Shift, Paint bucket, Export PNG). From [Piskel Lesson 3](../lesson-03-spinning-coin/): Add new frame and a 4-frame sheet.
@@ -29,6 +32,8 @@ A maze game is built from **tiles**: small squares that repeat side by side with
 | **Tileset** | One picture holding all the tiles side by side. Construct 3's Tilemap cuts it into squares. |
 | **Seamless** | When tiles sit side by side you can't see where one ends and the next begins. |
 | **Top-down** | Seeing a character from above, as in a maze or racing game. |
+
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

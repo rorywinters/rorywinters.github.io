@@ -1,6 +1,7 @@
 ---
 title: Bringing Fab Content into Unreal
 program: Unreal Engine
+foldintro: yes
 lesson: 2
 blurb: Add free models and asset packs from Fab, Epic's asset store, to a Third Person project, place them at a sensible size, and make sure the character bumps into them.
 ---
@@ -11,6 +12,8 @@ By the end you'll have free models from **Fab** placed in your Third Person leve
 **You need:** your Epic Games account (the one the Epic Games Launcher uses), Unreal Engine 5.8, and about 30 minutes.
 
 **Free only.** Never enter a credit card. If something asks for payment, close it and pick a different asset.
+
+### Where things are
 
 | Where things are in Unreal | Location on screen |
 | --- | --- |

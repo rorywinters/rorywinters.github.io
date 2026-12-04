@@ -1,6 +1,7 @@
 ---
 title: Tap to Fly
 program: Construct 3
+foldintro: yes
 demo: ../demos/tap-to-fly/
 demothumb: ../demos/tap-to-fly/thumb.png
 blurb: A one-touch phone game. Gravity pulls the bird down; every tap flaps it up. Pairs of pipes with a gap at a random height slide in from the right. Squeeze through as many as you can. About one class period.
@@ -8,6 +9,8 @@ blurb: A one-touch phone game. Gravity pulls the bird down; every tap flaps it u
 A quick game that needs only one finger. The bird uses the **Bullet** behaviour with **Gravity**, so it falls on its own; each tap sends it upward. Every 2 seconds, two pipes are created with a gap between them at a random height and slide to the left. Hit a pipe or the ground and it starts again. These steps are for Construct 3 in the browser ([editor.construct.net](https://editor.construct.net/)).
 
 @figure ../../piskel/lesson-11-bird-pipe/img/bird.gif The bird you bring in. It flaps all the time in the game.
+
+### About this lesson
 
 - **Learning objective:** We are learning to use gravity and a single tap to control a character.
 - **Prior knowledge:** [Construct 3 Lesson 20: Space Shooter 4](../tough-rocks/). From [Lesson 18](../falling-rocks/): **Create object** with **random()**, Bullet, Destroy outside layout. From [Lesson 16](../tap-to-move/#part3): **On any touch start**.
@@ -36,6 +39,8 @@ A quick game that needs only one finger. The bird uses the **Bullet** behaviour 
 | --- | --- | --- | --- |
 | ![Bird](../../piskel/lesson-11-bird-pipe/img/bird.png) | [bird.png](../../piskel/lesson-11-bird-pipe/img/bird.png) | Bird, 2 frames (32 × 16) | [Piskel Lesson 11](../../piskel/lesson-11-bird-pipe/) |
 | ![Pipe](../../piskel/lesson-11-bird-pipe/img/pipe.png) | [pipe.png](../../piskel/lesson-11-bird-pipe/img/pipe.png) | Pipe piece (16 × 16) | [Piskel Lesson 11](../../piskel/lesson-11-bird-pipe/) |
+
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

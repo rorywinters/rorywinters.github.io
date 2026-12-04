@@ -1,9 +1,14 @@
 ---
 title: The Road Comes to You
 program: Scratch
+foldintro: yes
 blurb: Start a fake-3D driving game. Paint a road that narrows to the horizon, then use clones to send white stripes rushing toward you, speeding up and growing as they get closer. About 35 minutes.
 ---
 You start the driving game you'll finish in Lesson 9. Old arcade racers didn't move the car forward; they moved the road toward the player. You paint a road that narrows to the horizon, then make white stripes that start tiny far away and grow and speed up as they come at you. These steps are for Scratch 3 at [scratch.mit.edu](https://scratch.mit.edu).
+
+**The Scratch series:** [0 Meet Scratch](../s1-meet-scratch/) · [1 Smooth moves](../s2-forever-and-if/) · [2 Walk animation](../s3-walk-animation/) · [3 Draw a shaded box](../s4-shaded-box/) · [4 Far away looks small](../s5-far-looks-small/) · [5 Who's in front?](../s6-who-is-in-front/) · 6 The road comes to you (this lesson) · [7 Dodge the barrels](../s8-dodge-the-barrels/) · [8 Score and speed](../s9-score-and-speed/) · [9 Title screen and game over](../s10-title-and-game-over/)
+
+### About this lesson
 
 - **Learning objective:** We are learning to use clones and a perspective formula to make a road that moves toward the player.
 - **Prior knowledge:** [Who's in Front?](../s6-who-is-in-front/) (y as depth, the size formula, painting backdrops)
@@ -26,7 +31,7 @@ You start the driving game you'll finish in Lesson 9. Old arcade racers didn't m
 | **repeat until** | A loop that keeps going until its condition becomes true. |
 | **Vanishing point** | The spot on the horizon where the edges of the road meet. |
 
-**The Scratch series:** [0 Meet Scratch](../s1-meet-scratch/) · [1 Smooth moves](../s2-forever-and-if/) · [2 Walk animation](../s3-walk-animation/) · [3 Draw a shaded box](../s4-shaded-box/) · [4 Far away looks small](../s5-far-looks-small/) · [5 Who's in front?](../s6-who-is-in-front/) · 6 The road comes to you (this lesson) · [7 Dodge the barrels](../s8-dodge-the-barrels/) · [8 Score and speed](../s9-score-and-speed/) · [9 Title screen and game over](../s10-title-and-game-over/)
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

@@ -1,9 +1,14 @@
 ---
 title: Godot 3D 2: Spinning Boxes
 program: Godot
+foldintro: yes
 blurb: Make the red box spin with a three-line script, then add an @export variable so each copy can spin at its own speed, set right in the Inspector. About 20 minutes.
 ---
 You make your red box spin, then make the speed a setting in the **Inspector**, so three boxes can spin at three different speeds. These steps are for Godot 4.6.
+
+**Godot 3D series:** [1 Your first 3D scene](../g3d-1-first-3d-scene/) · 2 Spinning boxes (this lesson) · [3 Walk and jump in 3D](../g3d-3-walk-jump/) · [4 Falling crates](../g3d-4-physics/) · [5 Collect and win](../g3d-5-collect-win/)
+
+### About this lesson
 
 - **Learning objective:** We are learning to rotate a 3D node in code and to show a script variable in the Inspector.
 - **Prior knowledge:** [Godot 3D 1: Your First 3D Scene](../g3d-1-first-3d-scene/) (world.tscn with a floor, a red Box, a sun, a sky and a camera)
@@ -25,7 +30,7 @@ You make your red box spin, then make the speed a setting in the **Inspector**, 
 | **@export** | Put in front of a `var`, it shows the variable in the Inspector so you can change it there. |
 | **Duplicate** | Makes a copy of a node, its script and settings included (Shortcut: Ctrl+D). |
 
-**Godot 3D series:** [1 Your first 3D scene](../g3d-1-first-3d-scene/) · 2 Spinning boxes (this lesson) · [3 Walk and jump in 3D](../g3d-3-walk-jump/) · [4 Falling crates](../g3d-4-physics/) · [5 Collect and win](../g3d-5-collect-win/)
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

@@ -1,11 +1,14 @@
 ---
 title: Heart and Goal Flag
 program: Piskel
+foldintro: yes
 blurb: Draw two small pictures for your platformer: a red heart for the lives counter and a 2-frame waving flag for the end of the level. About one class period.
 ---
 You make two separate 16 × 16 sprites: a shiny red heart (one frame) and a red flag on a grey pole that waves when its two frames play. These steps are for Piskel in the browser ([piskelapp.com](https://www.piskelapp.com/)).
 
 @figure img/flag.gif The flag waving between its 2 frames. The heart is a single picture.
+
+### About this lesson
 
 - **Learning objective:** We are learning to make small game pictures (icons) and a simple 2-frame wave.
 - **Prior knowledge:** [Piskel Lesson 4: Slime Enemy](../lesson-04-slime-enemy/) (16 × 16 canvas, outline from a grid, Paint bucket, Add new frame, sprite sheet export)
@@ -27,6 +30,8 @@ You make two separate 16 × 16 sprites: a shiny red heart (one frame) and a red 
 | --- | --- |
 | **Icon** | A small picture that stands for something, like a heart for lives. |
 | **Wave** | Moving the edges of the flag up and down between frames so it looks like it flaps. |
+
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

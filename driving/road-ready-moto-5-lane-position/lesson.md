@@ -1,6 +1,7 @@
 ---
 title: Road Ready Motorcycle 5: Lane position and head checks
 program: Driving
+foldintro: yes
 simulator: ../road-ready-moto/?course=curb
 status: Waiting for approval
 blurb: Pull away from the curb with a head check, ride in the dominant (left) part of your lane, keep a four-second gap and never ride between cars. About 20 minutes.
@@ -9,12 +10,14 @@ On a motorcycle you choose where in your lane to ride. You pull away from the cu
 
 > **Draft, waiting for approval.** The motorcycle simulator is a test build.
 
+**Motorcycle lessons:** [1 · Controls and balance](../road-ready-moto-1-controls/) · [2 · Starting and stopping](../road-ready-moto-2-start-stop/) · [3 · Turning and counter-steering](../road-ready-moto-3-turning/) · [4 · Intersections](../road-ready-moto-4-intersections/) · 5 · Lane position and head checks (this lesson) · [6 · Country road and gravel](../road-ready-moto-6-country/)
+
+### About this lesson
+
 - **Learning objective:** We are learning to choose a safe lane position, keep a safe gap, and check our blind spots on a motorcycle.
 - **Prior knowledge:** [Motorcycle 4 · Intersections](../road-ready-moto-4-intersections/) (head checks before turns, cancelling signals).
 - **What you need:** a phone or a computer with a web browser.
 - **Time:** about 20 minutes
-
-**Motorcycle lessons:** [1 · Controls and balance](../road-ready-moto-1-controls/) · [2 · Starting and stopping](../road-ready-moto-2-start-stop/) · [3 · Turning and counter-steering](../road-ready-moto-3-turning/) · [4 · Intersections](../road-ready-moto-4-intersections/) · 5 · Lane position and head checks (this lesson) · [6 · Country road and gravel](../road-ready-moto-6-country/)
 
 ### Success criteria
 

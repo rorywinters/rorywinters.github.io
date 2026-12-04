@@ -1,6 +1,7 @@
 ---
 title: A Maze Made of Tiles
 program: Construct 3
+foldintro: yes
 demo: ../demos/maze/
 demothumb: ../demos/maze/thumb.png
 blurb: Start a new top-down game. Paint a maze with a Tilemap and your Piskel tiles, make the walls solid, and drive the rover through it with the arrow keys to the coin at the end. About one class period.
@@ -9,12 +10,14 @@ This is a new game. You paint a maze with a **Tilemap**, an object that draws a 
 
 @figure maze-plan.png The maze you'll paint: bush border, brick walls, the rover top-left and the coin bottom-right.
 
+**Maze series:** 14 Tile Maze (this lesson) · [15 Ghost](../pathfinding-ghost/) · [16 Tap to Move](../tap-to-move/)
+
+### About this lesson
+
 - **Learning objective:** We are learning to build a level from tiles and to drive a top-down character through it.
 - **Prior knowledge:** [Construct 3 Lesson 13: Save the Best Score](../best-score/) (you finished the platformer). From [Pong](../../pong/): **8 Direction** and **Load an image from a file**. From [Lesson 1](../platformer-outside-assets/#part2): **Sampling Nearest**.
 - **Files you need:** **maze-tiles.png** and **rover.png** from [Piskel Lesson 7: Maze Tiles and Rover](../../piskel/lesson-07-maze-tiles-rover/), and **coin.png** from [Piskel Lesson 3](../../piskel/lesson-03-spinning-coin/).
 - **Time:** about one class period.
-
-**Maze series:** 14 Tile Maze (this lesson) · [15 Ghost](../pathfinding-ghost/) · [16 Tap to Move](../tap-to-move/)
 
 ### Success criteria
 
@@ -41,6 +44,8 @@ This is a new game. You paint a maze with a **Tilemap**, an object that draws a 
 | ![Maze tiles](../../piskel/lesson-07-maze-tiles-rover/img/maze-tiles.png) | [maze-tiles.png](../../piskel/lesson-07-maze-tiles-rover/img/maze-tiles.png) | Tileset: brick, bush (32 × 16) | [Piskel Lesson 7](../../piskel/lesson-07-maze-tiles-rover/) |
 | ![Rover](../../piskel/lesson-07-maze-tiles-rover/img/rover.png) | [rover.png](../../piskel/lesson-07-maze-tiles-rover/img/rover.png) | Top-down rover, faces right (16 × 16) | [Piskel Lesson 7](../../piskel/lesson-07-maze-tiles-rover/) |
 | ![Coin](../../piskel/lesson-03-spinning-coin/img/coin.png) | [coin.png](../../piskel/lesson-03-spinning-coin/img/coin.png) | Spinning coin, 4 frames (64 × 16) | [Piskel Lesson 3](../../piskel/lesson-03-spinning-coin/) |
+
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

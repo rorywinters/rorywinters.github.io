@@ -1,10 +1,13 @@
 ---
 title: Road Ready: The country road
 program: Driving
+foldintro: yes
 simulator: ../road-ready/?course=country
 blurb: Drive 2 km outside town: an 80 km/h highway over rolling hills, then the pavement ends and a 60 km/h gravel road takes you to a farm. Follow a slow tractor, pass only where it's legal, keep off the shoulder and watch the ditches for deer. About 15 minutes.
 ---
 You leave town and drive a 2 km country road to a farm: first an 80 km/h paved highway over rolling hills and curves, then a 60 km/h gravel road. A slow tractor, oncoming trucks, deer and maybe a cow share the road with you. It runs on any phone, computer or Chromebook in a web browser, with nothing to download. A mistake costs 1 point and you keep driving.
+
+### About this lesson
 
 - **Learning objective:** We are learning to drive safely on a rural road: choose a safe speed, pass only where it is legal, keep the car on the road, and watch for farm machines and animals.
 - **Prior knowledge:** [Road Ready: Narrow residential streets](../road-ready-narrow-streets/) (keeping right with no centre line, sharing the road with oncoming cars). The whole-town drive in [Road Ready: Intersections, the whole town](../road-ready-town/) helps too.

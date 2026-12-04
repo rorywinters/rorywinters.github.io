@@ -1,9 +1,14 @@
 ---
 title: Dodge the Barrels
 program: Scratch
+foldintro: yes
 blurb: Draw a car seen from behind and steer it with the arrow keys, then spawn orange barrels in three lanes that spread apart as they come toward you. Hit one and the game stops. About 40 minutes.
 ---
 Now the road needs a driver and something to dodge. You draw a car from behind, steer it left and right, and send barrels down three lanes. The lanes start together at the horizon and spread apart as they come closer, just like the edges of the road. These steps are for Scratch 3 at [scratch.mit.edu](https://scratch.mit.edu).
+
+**The Scratch series:** [0 Meet Scratch](../s1-meet-scratch/) · [1 Smooth moves](../s2-forever-and-if/) · [2 Walk animation](../s3-walk-animation/) · [3 Draw a shaded box](../s4-shaded-box/) · [4 Far away looks small](../s5-far-looks-small/) · [5 Who's in front?](../s6-who-is-in-front/) · [6 The road comes to you](../s7-road-comes-to-you/) · 7 Dodge the barrels (this lesson) · [8 Score and speed](../s9-score-and-speed/) · [9 Title screen and game over](../s10-title-and-game-over/)
+
+### About this lesson
 
 - **Learning objective:** We are learning to place clones in lanes with perspective and detect when they hit the player.
 - **Prior knowledge:** [The Road Comes to You](../s7-road-comes-to-you/) (clones, the perspective formula)
@@ -27,7 +32,7 @@ Now the road needs a driver and something to dodge. You draw a car from behind, 
 | **Collision** | Two objects touching. Games check for it every frame. |
 | **pick random** | Gives a different number each time, between the two you type. |
 
-**The Scratch series:** [0 Meet Scratch](../s1-meet-scratch/) · [1 Smooth moves](../s2-forever-and-if/) · [2 Walk animation](../s3-walk-animation/) · [3 Draw a shaded box](../s4-shaded-box/) · [4 Far away looks small](../s5-far-looks-small/) · [5 Who's in front?](../s6-who-is-in-front/) · [6 The road comes to you](../s7-road-comes-to-you/) · 7 Dodge the barrels (this lesson) · [8 Score and speed](../s9-score-and-speed/) · [9 Title screen and game over](../s10-title-and-game-over/)
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

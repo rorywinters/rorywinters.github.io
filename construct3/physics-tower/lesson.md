@@ -1,6 +1,7 @@
 ---
 title: Knock Down the Tower
 program: Construct 3
+foldintro: yes
 demo: ../demos/physics-tower/
 demothumb: ../demos/physics-tower/thumb.png
 blurb: Build a tower of crates that obeys real-world physics, then tap anywhere to launch a ball at it and watch the crates tumble. A one-event phone game. About one class period.
@@ -8,6 +9,8 @@ blurb: Build a tower of crates that obeys real-world physics, then tap anywhere 
 The **Physics** behaviour makes objects fall, stack, bounce and topple like real things. You build a tower of eight crates on the ground, and each tap launches a ball from the left towards the spot you tapped, with an **impulse**: a sudden push. These steps are for Construct 3 in the browser ([editor.construct.net](https://editor.construct.net/)).
 
 @figure ../../piskel/lesson-12-crate-ball/img/crate-big.png The crate you stack into a tower.
+
+### About this lesson
 
 - **Learning objective:** We are learning to use physics so objects move, stack and fall like real things.
 - **Prior knowledge:** [Construct 3 Lesson 21: Tap to Fly](../tap-to-fly/) (a new 640 × 360 project, On any touch start, Touch.X and Touch.Y).
@@ -40,6 +43,8 @@ The **Physics** behaviour makes objects fall, stack, bounce and topple like real
 | ![Crate](../../piskel/lesson-12-crate-ball/img/crate.png) | [crate.png](../../piskel/lesson-12-crate-ball/img/crate.png) | Crate (16 × 16) | [Piskel Lesson 12](../../piskel/lesson-12-crate-ball/) |
 | ![Ball](../../piskel/lesson-12-crate-ball/img/ball.png) | [ball.png](../../piskel/lesson-12-crate-ball/img/ball.png) | Ball (8 × 8) | [Piskel Lesson 12](../../piskel/lesson-12-crate-ball/) |
 | ![Ground](../../piskel/lesson-00-three-platforms/img/ground.png) | [ground.png](../../piskel/lesson-00-three-platforms/img/ground.png) | Ground (64 × 16) | [Piskel Lesson 0](../../piskel/lesson-00-three-platforms/) |
+
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

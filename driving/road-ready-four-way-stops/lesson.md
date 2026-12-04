@@ -1,10 +1,13 @@
 ---
 title: Road Ready: Four-Way Stops
 program: Driving
+foldintro: yes
 simulator: ../road-ready/?course=stops
 blurb: Drive a pretend car through a neighbourhood of four-way stops in your web browser. Shift into drive, follow the GPS, stop at the line, look both ways, take your turn, signal, watch for people walking and slow down in the school zone. Break a rule and the alarm goes off. About 20 minutes.
 ---
 You drive a pretend car through a neighbourhood with eight four-way stops in a row. It runs on any phone, computer or Chromebook in a web browser, with nothing to download. Breaking a rule here only costs you a RESET, so it's a safe place to learn what each rule feels like.
+
+### About this lesson
 
 - **Learning objective:** We are learning the rules for four-way stops, school zones and people in crosswalks, by driving them in a simulator.
 - **Prior knowledge:** None. Reading the [four-way stop page of the MPI Driver's Handbook](https://apps.mpi.mb.ca/comms/drivershandbook/four-way-signs.html) first helps.

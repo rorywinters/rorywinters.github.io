@@ -1,11 +1,14 @@
 ---
 title: Slime Enemy
 program: Piskel
+foldintro: yes
 blurb: Draw a green slime with big eyes, then a squashed second frame so it wobbles. Export a 2-frame sprite sheet for the enemy in your Construct 3 platformer. About half a class.
 ---
 You draw a small green slime that looks at you, then a flatter, wider copy of it, so it squishes up and down when the two frames play. These steps are for Piskel in the browser ([piskelapp.com](https://www.piskelapp.com/)).
 
 @figure img/slime.gif What you'll make: the slime wobbling between its 2 frames.
+
+### About this lesson
 
 - **Learning objective:** We are learning to draw a squash pose so a character looks soft and alive.
 - **Prior knowledge:** [Piskel Lesson 3: Spinning Coin](../lesson-03-spinning-coin/) (16 × 16 canvas, outline from a grid, Paint bucket, Add new frame, sprite sheet export)
@@ -25,6 +28,8 @@ You draw a small green slime that looks at you, then a flatter, wider copy of it
 | --- | --- |
 | **Squash** | Making a shape flatter and wider, as if it's being pressed down. It makes things look soft. |
 | **Baseline** | The bottom row a character stands on. It stays the same in every frame so the character doesn't hop. |
+
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

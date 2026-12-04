@@ -1,9 +1,12 @@
 ---
 title: Set Up Carbide Motion for the Nomad 3
 program: Nomad
+foldintro: yes
 blurb: Install Carbide Motion, run the Machine Setup Wizard for the Nomad 3, then connect and home the machine for the first time. Do this once on each computer before any Nomad job. About 20 minutes.
 ---
 You set up a computer to run the Carbide 3D Nomad 3: install Carbide Motion, tell it you have a Nomad 3, then connect and home the machine. You only do this once on each computer. These steps are for **Carbide Motion build 667** on Windows.
+
+### About this lesson
 
 - **Learning objective:** We are learning to set up the control software for a CNC mill so the computer and the machine can talk to each other.
 - **Prior knowledge:** none. This is the first Nomad lesson.
@@ -26,6 +29,8 @@ You set up a computer to run the Carbide 3D Nomad 3: install Carbide Motion, tel
 | **Configuration** | The saved settings that tell Carbide Motion which machine it is talking to. |
 | **Connect to Cutter** | The button that opens the USB link between Carbide Motion and the machine. |
 | **Homing** | The machine moves until it touches its limit switches, so it knows exactly where it is. On the Nomad 3, home is the back right corner. |
+
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

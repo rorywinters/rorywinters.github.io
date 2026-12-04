@@ -1,10 +1,13 @@
 ---
 title: Road Ready: How to Use the Simulator
 program: Driving
+foldintro: yes
 simulator: ../road-ready/
 blurb: Start here. Open Road Ready on a laptop or a phone, learn every control (gas, brake, steering, gears, looking, mirrors, signals, lights, wipers), the buttons along the top, and how points and the mistakes list work. Ends with a short guide for teachers. About 15 minutes.
 ---
 Road Ready is a driving simulator that runs in a web browser on a laptop, phone or Chromebook, with nothing to download. This page shows you how to open it, what every control does and how your drive is scored, so the driving lessons can be all about the rules of the road. The last part is a short guide for teachers.
+
+### About this lesson
 
 - **Learning objective:** We are learning to use the Road Ready controls, so we can practise the rules of the road safely.
 - **Prior knowledge:** None. This is the first Road Ready page.

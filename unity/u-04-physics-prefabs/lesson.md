@@ -1,9 +1,14 @@
 ---
 title: Unity Basics 4: Physics and Prefabs
 program: Unity
+foldintro: yes
 blurb: Add a Rigidbody so gravity drops a ball down a ramp, make it bouncy with a Physics Material, then turn it into a prefab and drop many copies. No code yet. About 30 minutes.
 ---
 You make a ball fall, roll down a ramp and bounce, using Unity's physics with no code. Then you save it as a **prefab** and fill the scene with copies. These steps are for Unity 6 (6000.0.30f1).
+
+**Unity Basics:** [1 The editor tour](../u-01-editor-tour/) · [2 GameObjects and Transform](../u-02-gameobjects/) · [3 Materials and colour](../u-03-materials/) · 4 Physics and prefabs (this lesson)
+
+### About this lesson
 
 - **Learning objective:** We are learning to use Rigidbody physics and to make reusable prefabs.
 - **Prior knowledge:** [Unity Basics 3: Materials and Colour](../u-03-materials/) (making and applying materials)
@@ -27,7 +32,7 @@ You make a ball fall, roll down a ramp and bounce, using Unity's physics with no
 | **Physics Material** | Sets how bouncy and slippery a collider is. |
 | **Prefab** | A saved GameObject you can place many times. Changing the prefab changes every copy. |
 
-**Unity Basics:** [1 The editor tour](../u-01-editor-tour/) · [2 GameObjects and Transform](../u-02-gameobjects/) · [3 Materials and colour](../u-03-materials/) · 4 Physics and prefabs (this lesson)
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |

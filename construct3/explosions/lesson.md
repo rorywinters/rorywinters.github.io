@@ -1,6 +1,7 @@
 ---
 title: Space Shooter 3: Explosions
 program: Construct 3
+foldintro: yes
 demolink: ../demos/space-shooter/
 blurb: When a laser breaks a rock, a burst of sparks flies out with a Particles object and a small "+1" floats up and fades away with the Fade behaviour. About one class period.
 ---
@@ -8,12 +9,14 @@ Breaking a rock should feel good. You add a **Particles** object that throws out
 
 @figure ../../piskel/lesson-10-rock-spark/img/spark-big.png The spark you bring in. Particles scatters dozens of copies of it.
 
+**Space Shooter series:** [17 A Ship That Fires](../space-ship-fires/) · [18 Falling Rocks](../falling-rocks/) · 19 Explosions (this lesson) · [20 Tough Rocks](../tough-rocks/)
+
+### About this lesson
+
 - **Learning objective:** We are learning to add visual effects that show the player something happened.
 - **Prior knowledge:** [Construct 3 Lesson 18: Falling Rocks](../falling-rocks/) (your Space game, the laser-hits-rock event, Spawn another object, parking a pattern object outside the layout).
 - **File you need:** your Space game from Lesson 18, and **spark.png** from [Piskel Lesson 10: Space Rock and Spark](../../piskel/lesson-10-rock-spark/) (4 × 4).
 - **Time:** about one class period.
-
-**Space Shooter series:** [17 A Ship That Fires](../space-ship-fires/) · [18 Falling Rocks](../falling-rocks/) · 19 Explosions (this lesson) · [20 Tough Rocks](../tough-rocks/)
 
 ### Success criteria
 
@@ -38,6 +41,8 @@ Breaking a rock should feel good. You add a **Particles** object that throws out
 | Picture | File | What it is | From |
 | --- | --- | --- | --- |
 | ![Spark](../../piskel/lesson-10-rock-spark/img/spark.png) | [spark.png](../../piskel/lesson-10-rock-spark/img/spark.png) | Spark (4 × 4) | [Piskel Lesson 10](../../piskel/lesson-10-rock-spark/) |
+
+### Colour key
 
 | Colour | Meaning |
 | --- | --- |
