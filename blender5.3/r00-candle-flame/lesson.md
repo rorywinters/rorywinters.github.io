@@ -154,6 +154,8 @@ Z | 0.6 m
 2. In the **Properties** editor, click the **Armature data** tab ![Armature data tab](../../assets/blender5.3/svg/icon-tab-armature-data.svg). Click the **>** arrow beside **Viewport Display** to open it, then tick **In Front**. The bone now shows through the candle.
 
 ![The Armature data tab (running figure, highlighted on the left) with its panels closed: Motion Paths, Viewport Display, Inverse Kinematics, Selection Sets, Animation, Custom Properties](../../assets/blender5.3/shots/armature-data-tab-panels.png)
+
+![Viewport Display opened: under Show are Names, Shapes, Bone Colors and In Front. Tick In Front](../../assets/blender5.3/shots/armature-viewport-display-in-front.png)
 3. Set its **Location**. You can watch the bone jump up to the bottom of the flame.
 
 ```panel
