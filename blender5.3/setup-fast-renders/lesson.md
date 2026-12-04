@@ -109,7 +109,10 @@ Close Blender first if it is open.
 
 1. Near the top, under **Cycles Render Devices**, click **OptiX**. A list of devices appears under it.
 2. Tick the **NVIDIA GeForce RTX** card.
-3. If anything else is ticked (the CPU, or Intel graphics), untick it. Only the RTX card is ticked now.
+3. If anything else is ticked (the CPU, such as **Intel Core Ultra 7**, or Intel graphics), untick it. Only the RTX card is ticked now.
+
+   ![Preferences → System: Cycles Render Devices set to OptiX, NVIDIA GeForce RTX 5060 Ti ticked, Intel Core Ultra 7 265 unticked](../../assets/blender5.3/shots/preferences-system-cycles-optix.png)
+
 4. Blender saves Preferences by itself. To be sure, click the **☰** menu at the bottom left of the Preferences window: if **Auto-Save Preferences** has a tick, you're done; if not, choose **Save Preferences**.
 5. Close the Preferences window.
 
