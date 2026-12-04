@@ -17,7 +17,7 @@ const G = 9.81;
 const CUP_R = 0.15;                   // golf-7 (Rory: "the hole that it goes in is quite small"): the ball is drawn about 3x real size,
                                       // so the cup is drawn (and catches the ball) at the same scale: a real cup is 2.5 balls across. Real cup: 0.054 m.
 const CUP_CATCH = 0.1;               // the ball's centre must get this close to drop (drawn cup edge minus about the ball's radius)
-const BALL_VR = 0.07;                 // drawn ball radius (real 0.0214), was 0.09
+const BALL_VR = 0.053;                // drawn ball radius (real 0.0214). golf-11 (Rory): about 3/4 of the old 0.07 so the club head shows
 const BALL_Y = BALL_VR + 0.035;       // golf-7 (Rory: "the ball rides a third of the way into the grass"): sit on top of the grass layers
 const BALL_R = 0.0214;
 const toYd = m => m / YD;
@@ -184,9 +184,9 @@ function simulate(opt) {
     const a0 = Math.abs(opt.acc), aEff = Math.sign(opt.acc) * Math.max(0, a0 - 0.03) * (0.45 + 0.55 * Math.min(1, a0 / 0.15));
     let e = aEff * sf.errF; if (p > 1) e *= 1 + (p - 1) * 6;
     const hf = club.apex / 28;
-    const carryM = club.carry * YD * p * lieF * (1 + 0.018 * along * hf);
+    const carryM = club.carry * YD * p * lieF * (1 + 0.03 * along * hf);   // golf-11: wind counts more (was 0.018)
     const T = club.T * (0.55 + 0.45 * p), H = club.apex * (0.35 + 0.65 * p) * (lie === 'rough' ? 0.85 : 1);
-    const drift = cross * T * 0.33 * hf;
+    const drift = cross * T * 0.6 * hf;   // golf-11: was 0.33
     const k = 0.9, norm = 1 - Math.exp(-k);
     const N = Math.max(2, Math.round(T / dt));
     for (let i = 0; i <= N; i++) {
@@ -404,7 +404,7 @@ function shrink(pts, f) { let cx = 0, cy = 0; pts.forEach(p => { cx += p[0]; cy 
 
 // ball, shadow, trace
 const ballMesh = new THREE.Mesh(new THREE.SphereGeometry(BALL_VR, 14, 10), new THREE.MeshLambertMaterial({ color: 0xffffff, emissive: 0x555555 }));
-const ballShadow = new THREE.Mesh(new THREE.CircleGeometry(0.12, 16), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.35 }));
+const ballShadow = new THREE.Mesh(new THREE.CircleGeometry(BALL_VR * 0.85, 16), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.18 }));   // golf-11: the big dark shadow made the ball look sunk in a hole
 ballShadow.rotation.x = -Math.PI / 2;
 const TRACE_MAX = 3000;
 const traceGeo = new THREE.BufferGeometry(); traceGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(TRACE_MAX * 3), 3)); traceGeo.setDrawRange(0, 0);
@@ -432,8 +432,42 @@ const golfer = new THREE.Group(); const arms = new THREE.Group(); let clubHead;
   const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 1.0, 5), new THREE.MeshLambertMaterial({ color: 0xd1d5db }));
   const clubG = new THREE.Group(); clubG.position.set(0, -0.6, 0.25); clubG.rotation.x = -0.35; arms.add(clubG);
   shaft.scale.y = 0.85; shaft.position.y = -0.425; clubG.add(shaft);
-  clubHead = box(0.12, 0.05, 0.06, new THREE.MeshLambertMaterial({ color: 0x1f2937 }), 0.03, -0.86, 0); clubG.add(clubHead);
+  clubG.position.set(0, -0.6, 0.25); clubG.rotation.x = 0; clubG.remove(shaft);
 })();
+
+// golf-11 (Rory: "the putter is not looking like a putter at all, and it goes into the grass"): a real head for each club, its
+// face tilted back by the club's LOFT, the sole resting on the grass just behind the ball (target side = golfer's left = +x).
+const LOFT = { D: 10.5, '3W': 15, '5i': 26, '7i': 34, '9i': 42, PW: 46, SW: 56, P: 3 };
+let builtClub = -1;
+function buildClub() {
+  if (builtClub === S.club) return; builtClub = S.club;
+  const clubG = arms.children.find(c => c.isGroup); while (clubG.children.length) clubG.remove(clubG.children[0]);
+  const c = CLUBS[S.club], id = c.id, steel = new THREE.MeshLambertMaterial({ color: 0xd1d5db }), dark = new THREE.MeshLambertMaterial({ color: 0x1f2937 }), grip = new THREE.MeshLambertMaterial({ color: 0x111111 });
+  const wood = id === 'D' || id === '3W', putter = id === 'P';
+  const HS = (id === 'D' || id === '3W') ? 1.35 : 1.9;   // heads drawn about 2x like the ball, so they show beside it
+  const hh = wood ? (id === 'D' ? 0.06 : 0.045) : putter ? 0.028 : 0.05;             // head height
+  const ground = 0.03;                                                                // grass top (golfer feet at 0)
+  const headC = new THREE.Vector3(-(BALL_VR + (wood ? 0.06 : 0.025) * HS), ground + hh * HS / 2, 0.78);   // in golfer space, behind the ball
+  const neck = headC.clone().add(new THREE.Vector3(0, hh * 0.4 * HS, -(wood ? 0.05 : 0.035) * HS));      // shaft meets the heel side
+  const hands = new THREE.Vector3(0, 0.78, 0.47), toLocal = v => v.clone().sub(hands);         // clubG sits at the hands
+  const n = toLocal(neck), len = n.length();
+  const sh = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.012, len, 6), steel); sh.position.copy(n.clone().multiplyScalar(0.5));
+  sh.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), n.clone().normalize()); clubG.add(sh);
+  const gr = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.22, 6), grip); gr.position.copy(n.clone().normalize().multiplyScalar(0.1)); gr.quaternion.copy(sh.quaternion); clubG.add(gr);
+  const head = new THREE.Group(); head.position.copy(toLocal(headC));
+  if (wood) {                    // driver / fairway wood: a big round head, flat-ish face toward the target
+    const m = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 10), dark); m.scale.set(id === 'D' ? 0.055 : 0.045, hh / 2, id === 'D' ? 0.06 : 0.05); head.add(m);
+    const face = new THREE.Mesh(new THREE.BoxGeometry(0.006, hh * 0.8, id === 'D' ? 0.09 : 0.075), steel); face.position.x = (id === 'D' ? 0.052 : 0.042); head.add(face);
+  } else if (putter) {           // putter: a flat blade, square to the target
+    const b = new THREE.Mesh(new THREE.BoxGeometry(0.025, hh, 0.11), steel); head.add(b);
+    const line = new THREE.Mesh(new THREE.BoxGeometry(0.004, 0.002, 0.03), new THREE.MeshBasicMaterial({ color: 0xffffff })); line.position.set(0, hh / 2 + 0.001, 0.012); head.add(line);
+  } else {                       // irons and wedges: a thin blade, bigger toe for the wedges
+    const b = new THREE.Mesh(new THREE.BoxGeometry(0.018, hh, 0.085), steel); head.add(b);
+    const toe = new THREE.Mesh(new THREE.BoxGeometry(0.018, hh * 0.35, 0.03), steel); toe.position.set(0, hh * 0.55, 0.028); head.add(toe);
+  }
+  head.scale.setScalar(HS); head.rotation.z = (LOFT[id] || 0) * Math.PI / 180;   // loft: the face (toward +x) tilts back and up
+  clubG.add(head); clubHead = head;
+}
 
 // ---------- hole start ----------
 // golf-10 (Rory, Dec 3 2026: "have all the different fairways on the map ... and the wind should change depending on where you are
@@ -453,7 +487,7 @@ function courseLayout(ci) {
   return (c._layout = out);
 }
 function toCourse(L, x, y) { const c = Math.cos(L.th), s = Math.sin(L.th); return [L.P[0] + x * c + y * s, L.P[1] - x * s + y * c]; }
-function courseWind(ci) { let s = (ci * 131 + 17) >>> 0; const r = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); return { speed: 1 + r() * 4.5, dir: r() * Math.PI * 2 }; }
+function courseWind(ci) { let s = (ci * 131 + 17 + (S.round || 0) * 7919) >>> 0; const r = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); return { speed: 2 + r() * 7, dir: r() * Math.PI * 2 }; }   // golf-11: 7 to 32 km/h (was 4 to 20), new wind each round
 const COMPASS = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'];
 const compassName = a => COMPASS[Math.round((((a % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI)) / (Math.PI / 4)) % 8];
 function windFor(ci, hi) {
@@ -461,7 +495,7 @@ function windFor(ci, hi) {
   if (L && L[hi]) { const w = courseWind(ci); return { speed: w.speed, dir: w.dir - L[hi].th, compass: w.dir }; }   // the course wind seen from this hole
   let s = (ci * 97 + hi * 31 + 7) >>> 0; const r = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); return { speed: r() * 5.5, dir: r() * Math.PI * 2 }; }
 function startCourse(idx) {
-  S.courseIdx = idx; S.course = COURSES[idx]; S.scores = []; S.rangeShots = 0; S.puttMade = 0; S.puttTries = 0;
+  S.round = (S.round || 0) + 1; S.courseIdx = idx; S.course = COURSES[idx]; S.scores = []; S.rangeShots = 0; S.puttMade = 0; S.puttTries = 0;
   $('startCard').hidden = true; $('finalCard').hidden = true; startHole(0, !S.instant);
 }
 function startHole(i, fly) {
@@ -476,7 +510,7 @@ function startHole(i, fly) {
   if (S.course.mode === 'range') tip('range');
   else if (S.course.mode !== 'putt') { tip('par'); tip('tee'); if (i === 1) tip('etiquette'); }
   if (S.course.mode !== 'putt') tip('meter');
-  if (S.wind.speed > 2) tip('wind');
+  newGust(); if (S.wind.speed > 2) tip('wind');
   drawMap(); updateHud();
 }
 function newPuttSpot() {
@@ -521,7 +555,7 @@ function placeBall(h = 0) {
   const perp = [Math.cos(S.aim), -Math.sin(S.aim)];
   const gx = S.ball.x - perp[0] * 0.78, gy = S.ball.y - perp[1] * 0.78;
   golfer.position.copy(W(gx, gy, 0)); golfer.rotation.y = Math.atan2(perp[0], -perp[1]);
-  arms.rotation.z = 0; golfer.visible = true;
+  arms.rotation.z = 0; golfer.visible = true; buildClub();
 }
 function updateAimVisuals() {
   while (aimLine.children.length) aimLine.remove(aimLine.children[0]);
@@ -581,6 +615,7 @@ function meterTick(dt) {
 function takeShot(o) {
   camView.pan.set(0, 0, 0);   // putting course: the view comes back to the ball for each putt
   const opt = { ...o, x: S.ball.x, y: S.ball.y, lie: S.lie };
+  if (!opt.wind && S.wind.speed > 0) opt.wind = { speed: S.wind.speed * (S.gust || 1), dir: S.wind.dir };   // golf-11: GUSTS
   if (opt.power == null) opt.power = 1;
   if (opt.acc == null) opt.acc = 0;
   const sim = simulate(opt);
@@ -598,7 +633,9 @@ function takeShot(o) {
 function swingHelp() {
   return '';   // golf-4: one press now gives your SWING SIZE and a nearly straight shot, so nothing to explain
 }
+function newGust() { S.gust = S.course && S.course.mode === 'putt' ? 1 : 0.6 + Math.random() * 0.8; }   // 60% to 140% of the steady wind
 function finishShot() {
+  newGust();
   const { sim, opt } = S.shot; const r = sim.result; const h = S.hole;
   const last = sim.samples[sim.samples.length - 1];
   S.traces.push(sim.samples.filter((_, i) => i % 6 === 0 || i === sim.samples.length - 1).map(s => [s[0], s[1]]));
@@ -748,6 +785,7 @@ function updateCamera(dt) {
 
 // ---------- HUD ----------
 function updateHud() {
+  buildClub();
   const h = S.hole; if (!h) return;
   const toPin = Math.hypot(h.pin[0] - S.ball.x, h.pin[1] - S.ball.y);
   const mode = S.course.mode;
@@ -757,8 +795,8 @@ function updateHud() {
   $('iHole').innerHTML = mode ? S.course.name : `Hole ${S.holeIdx + 1}${/^Hole \d+$/.test(h.name) ? '' : ': ' + h.name} · ${holeYards(h.src)} yd <small>(${Math.round(holeYards(h.src) * YD)} m)</small>`;
   $('iPinL').textContent = mode === 'range' ? 'LAST SHOT' : 'TO THE PIN';
   $('iLie').textContent = SURF[S.lie] ? SURF[S.lie].name : S.lie; $('iLie').className = 'lie-' + S.lie;
-  const ws = S.wind.speed * 3.6;
-  $('iWind').innerHTML = ws < 1 ? 'Calm' : `${Math.round(ws)} km/h <small>(${Math.round(ws * 0.621)} mph)</small>` + (S.wind.compass != null ? `<br><small>from the ${compassName(S.wind.compass + Math.PI)}</small>` : '');
+  const ws = S.wind.speed * 3.6 * (S.gust || 1);
+  $('iWind').innerHTML = ws < 1 ? 'Calm' : `${Math.round(ws)} km/h <small>(${Math.round(ws * 0.621)} mph)${(S.gust || 1) > 1.15 ? ' GUSTING' : (S.gust || 1) < 0.85 ? ' easing' : ''}</small>` + (S.wind.compass != null ? `<br><small>from the ${compassName(S.wind.compass + Math.PI)}</small>` : '');
   // wind arrow relative to the aim (up on screen = toward where you aim)
   $('windArrow').style.transform = `rotate(${(S.wind.dir - S.aim) * 180 / Math.PI}deg)`;
   $('windArrow').style.opacity = ws < 1 ? 0.2 : 1;
