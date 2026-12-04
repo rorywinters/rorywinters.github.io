@@ -719,7 +719,7 @@ function updateHud() {
   $('windArrow').style.transform = `rotate(${(S.wind.dir - S.aim) * 180 / Math.PI}deg)`;
   $('windArrow').style.opacity = ws < 1 ? 0.2 : 1;
   const c = CLUBS[S.club];
-  $('clubName').textContent = c.name;
+  $('clubName').textContent = c.name; $('clubBtnName').textContent = c.name;
   if (S.club === PUTTER) $('clubInfo').innerHTML = `Putt length on a flat green: <b>${fmtShort(S.putt * 30)}</b>`;
   else { let lf = (SURF[S.lie] || SURF.rough).carryF; if (S.lie === 'sand' && c.id === 'SW') lf = 0.85; if (c.id === 'D' && S.lie !== 'tee') lf *= 0.88;
     $('clubInfo').innerHTML = `Carry ${fmtD(c.carry * YD * lf)} · launch ${c.launch}°${lf < 1 ? ` <span class="warn">(${S.lie === 'sand' ? 'sand' : S.lie === 'rough' ? 'rough' : 'off the deck'}: shorter)</span>` : ''}`; }
@@ -873,6 +873,8 @@ view.addEventListener('pointerup', () => { drag = null; drawMap(); });
 view.addEventListener('pointercancel', () => { drag = null; });
 $('swingBtn').addEventListener('pointerdown', e => { e.preventDefault(); press(); });
 for (const ev of ['pointerup', 'pointercancel', 'pointerleave']) $('swingBtn').addEventListener(ev, release);
+$('clubBtn').onclick = () => { $('clubPanel').hidden = !$('clubPanel').hidden; };
+$('clubSelect').onclick = () => { $('clubPanel').hidden = true; };
 $('clubMinus').onclick = () => changeClub(-1); $('clubPlus').onclick = () => changeClub(1);
 $('sizeRange').addEventListener('input', () => { S.size = $('sizeRange').value / 100; $('sizeVal').textContent = sizeName(S.size); });
 $('puttRange').addEventListener('input', () => { S.putt = $('puttRange').value / 1000; updateAimVisuals(); updateHud(); });

@@ -29,8 +29,12 @@
   .top .title { font-weight: 800; letter-spacing: 1px; text-shadow: 0 1px 3px #000; }
   .top .title small { color: #ffd84a; font-size: 11px; margin-left: 4px; font-weight: 800; }
   .top button { font-size: 13px; padding: 6px 9px; background: rgba(20,50,34,.9); color: #fff; border-radius: 8px; }
+  #clubBtn { background: #b91c1c !important; border: 2px solid #fecaca !important; }
+  #clubPanel { position: fixed; top: 48px; left: 50%; transform: translateX(-50%); width: min(420px, 92vw); z-index: 7; background: rgba(10,20,14,.94); border: 2px solid #b91c1c; border-radius: 12px; padding: 8px; }
+  #clubPanel[hidden] { display: none; }
+  #clubSelect { display: block; width: 100%; margin-top: 6px; padding: 10px; font-size: 17px; font-weight: 900; background: #b91c1c; border: 2px solid #fecaca; }
   #holeChip { font-weight: 800; font-size: 13px; background: rgba(10,20,14,.85); border-radius: 8px; padding: 6px 9px; }
-  @media (max-width: 1150px) { .top .title { display: none; } }
+  @media (max-width: 1350px) { .top .title { display: none; } }
   /* golf-3 (Rory: the far-right button is cut off by the Samsung's buttons): smaller top row on phones,
      Classroom link as an icon only, and everything kept clear of the phone's own buttons (safe area) */
   .top { left: max(8px, env(safe-area-inset-left)); right: max(8px, env(safe-area-inset-right)); }
@@ -130,6 +134,7 @@
 <div class="top" id="top">
   <span class="title">GOLF<small>DRAFT</small></span>
   <button id="menuBtn" title="Pick a course">COURSES</button>
+  <button id="clubBtn" title="Pick a club (Q / E)">CLUB: <span id="clubBtnName">7 iron</span> ▾</button>
   <span id="holeChip"></span>
   <button id="mapBtn" title="Map of the whole hole (M)">MAP</button>
   <button id="flyBtn" title="Fly over the hole (F)">FLYOVER</button>
@@ -149,10 +154,15 @@
   <div id="windRow"><svg id="windArrow" viewBox="-20 -20 40 40"><circle r="18" fill="rgba(255,255,255,.12)" stroke="#9fb8a8"/><path d="M0 -15 L8 -2 L3 -2 L3 14 L-3 14 L-3 -2 L-8 -2 Z" fill="#7dd3fc"/></svg><div class="val" id="iWind"></div></div>
 </div>
 
-<div id="center">
+<!-- golf-6 (Rory, Dec 3 2026): the club picker sat on the golfer's feet. Now it opens from the red CLUB button at the top
+     and closes with SELECT. Swing size lives in it too, so only the swing meter stays at the bottom. -->
+<div id="clubPanel" hidden>
   <div id="clubRow"><button id="clubMinus" title="Longer club (Q)">◀</button><div id="clubMid"><div id="clubName"></div><div id="clubInfo"></div></div><button id="clubPlus" title="Shorter club (E)">▶</button></div>
+  <div id="sizeBox">SWING SIZE for a quick tap: <span id="sizeVal">Full (100%)</span><input id="sizeRange" type="range" min="25" max="100" step="5" value="100"></div>
+  <button id="clubSelect">SELECT</button>
+</div>
+<div id="center">
   <canvas id="meterCv" width="420" height="56"></canvas>
-  <div id="sizeBox">SWING SIZE: <span id="sizeVal">Full (100%)</span><input id="sizeRange" type="range" min="25" max="100" step="5" value="100"></div>
   <div id="puttBox">PUTT POWER (how far on a flat green)<input id="puttRange" type="range" min="20" max="1000" value="400"></div>
 </div>
 
@@ -186,8 +196,8 @@
 <div class="card" id="scoreCard" hidden><div class="box" id="scoreBox"></div></div>
 <div class="card" id="mapCard" hidden><div class="box"><div id="mapTitle"></div><canvas id="bigMap" width="600" height="400"></canvas><div class="row"><button class="go" id="mapClose">CLOSE MAP</button></div></div></div>
 
-<script>window.RR_BUILD = 'golf-20261203-5';</script>
-<script type="module" src="golf.js?v=5"></script>
+<script>window.RR_BUILD = 'golf-20261203-6';</script>
+<script type="module" src="golf.js?v=6"></script>
 <script src="buildcheck.js?v=1"></script>
 <script src="/assets/tester.js?v=4"></script>
 <script src="/assets/newversion.js" defer></script>
