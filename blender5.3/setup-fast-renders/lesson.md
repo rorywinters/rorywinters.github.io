@@ -132,6 +132,8 @@ Your laptop may already be set up this way. If OptiX is already highlighted and 
 4. Blender saves Preferences by itself. To be sure, click the small **☰** button ![The three-line button](../../assets/blender5.3/icon-preferences-save-load.png) in the very bottom left corner of the Preferences window, under the list. (Not the **Save & Load** item in the list: that's a different page.) A short menu opens: if **Auto-Save Preferences** has a tick, you're done; if not, choose **Save Preferences**.
 
 ![The Preferences window: the small three-line button is in the very bottom left corner, under the list](../../assets/blender5.3/shots/preferences-save-load-page.png)
+
+![The menu that opens: Auto-Save Preferences ticked, then Save Preferences, Revert to Saved Preferences and Load Factory Preferences](../../assets/blender5.3/shots/preferences-menu-auto-save.png)
 5. Close the Preferences window.
 
 - [ ] OptiX is highlighted under Cycles Render Devices
