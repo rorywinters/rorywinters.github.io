@@ -634,9 +634,26 @@ function takeShot(o) {
 function swingHelp() {
   return '';   // golf-4: one press now gives your SWING SIZE and a nearly straight shot, so nothing to explain
 }
-function newGust() { S.gust = S.course && S.course.mode === 'putt' ? 1 : 0.6 + Math.random() * 0.8; }   // 60% to 140% of the steady wind
+function newGust() { S.gust = S.gustTo = S.course && S.course.mode === 'putt' ? 1 : 0.8 + Math.random() * 0.3; S.gustT = 2; }
+// golf-16 (Rory: "could you put a flag that we can see whether it's gusting or not?"): the wind now rises and falls while you
+// aim (60% to 140% of the steady wind, a new gust every 2 to 6 s), the shot takes the wind at the moment you swing, and a
+// flag in the wind box (and the flag on the green) streams out and flaps hard in a gust, droops when it eases.
+function gustTick(dt) {
+  if (!S.course || S.course.mode === 'putt' || !S.wind.speed) { S.gust = 1; return; }
+  S.gustT = (S.gustT || 0) - dt;
+  if (S.gustT <= 0) { const r = Math.random(); S.gustTo = r < 0.3 ? 1.15 + Math.random() * 0.25 : r < 0.55 ? 0.6 + Math.random() * 0.25 : 0.85 + Math.random() * 0.3; S.gustT = 2 + Math.random() * 4; }
+  S.gust = (S.gust || 1) + ((S.gustTo || 1) - (S.gust || 1)) * Math.min(1, dt * 1.5);
+}
+function drawGustFlag() {
+  const el = $('gustFlag'); if (!el) return; const ws = S.wind.speed * 3.6 * (S.gust || 1), g = S.gust || 1, t = performance.now() / 1000;
+  const k = Math.min(1, ws / 30), droop = (1 - k) * 22, flap = Math.sin(t * (4 + 10 * k * g)) * (2 + 6 * k * Math.max(0, g - 0.9));
+  const L = 10 + 16 * k, y0 = 4 + droop * 0.3, gusting = g > 1.15;
+  el.querySelector('path').setAttribute('d', `M3 ${3} Q ${3 + L * 0.5} ${y0 + flap} ${3 + L} ${y0 + droop * 0.6 + flap * 0.6} L ${3 + L} ${y0 + 9 + droop * 0.6 + flap * 0.6} Q ${3 + L * 0.5} ${y0 + 9 + flap} 3 12 Z`);
+  el.querySelector('path').setAttribute('fill', gusting ? '#f97316' : g < 0.85 ? '#cbd5e1' : '#facc15');
+  el.querySelector('text').textContent = gusting ? 'GUST' : g < 0.85 ? 'easing' : 'steady';
+  el.querySelector('text').setAttribute('fill', gusting ? '#fdba74' : '#e2e8f0');
+}
 function finishShot() {
-  newGust();
   const { sim, opt } = S.shot; const r = sim.result; const h = S.hole;
   const last = sim.samples[sim.samples.length - 1];
   S.traces.push(sim.samples.filter((_, i) => i % 6 === 0 || i === sim.samples.length - 1).map(s => [s[0], s[1]]));
@@ -1064,7 +1081,7 @@ function frame(now) {
     if (S.club === PUTTER && S.phase === 'aim' && (keys.KeyW || keys.KeyS || keys.ArrowUp || keys.ArrowDown)) {
       S.putt = clamp(S.putt + ((keys.KeyW || keys.ArrowUp) ? 1 : -1) * dt * 0.12, 0.02, 1); $('puttRange').value = Math.round(S.putt * 1000); updateAimVisuals(); updateHud();
     }
-    meterTick(dt);
+    meterTick(dt); gustTick(dt); drawGustFlag();
     if (S.phase === 'swing') {
       S.swingT += dt; const putt = S.shot.opt.club === PUTTER; const back = putt ? 0.45 : 0.55, down = putt ? 0.35 : 0.22;
       const maxBack = putt ? -0.35 * clamp(S.shot.opt.dist / 10, 0.3, 1.5) : -2.3 * clamp(S.shot.opt.power, 0.3, 1);
@@ -1093,7 +1110,7 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 frame.n = 0;
-function cloth() { if (flag) { const c = flag.children[1]; c.rotation.y = -S.wind.dir + Math.PI / 2 + Math.sin(performance.now() / 300) * 0.15; flag.visible = S.course.mode !== 'range'; } }
+function cloth() { if (flag) { const c = flag.children[1]; const g = S.gust || 1; c.rotation.y = -S.wind.dir + Math.PI / 2 + Math.sin(performance.now() / (300 / g)) * 0.15 * g; c.scale.x = 0.75 + 0.25 * Math.min(1.3, g); flag.visible = S.course.mode !== 'range'; } }
 requestAnimationFrame(frame);
 showMenu();
 
