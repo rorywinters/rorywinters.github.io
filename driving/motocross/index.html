@@ -188,6 +188,12 @@
   body.touch:not(.pdSlider) #pdTurnBtn, body.touch:not(.pdSlider) #pdZero { top: auto; } body.touch:not(.pdSlider) #pdTurnBtn { left: 10px; bottom: 112px; } body.touch:not(.pdSlider) #pdZero { left: 170px; bottom: 106px; }
   @media (max-height: 520px) { #touch #standT, #touch #rbT { width: 124px; min-height: 76px; font-size: 14px; top: 44%; }
     #touch #standT { right: 80px; } body.pdR #touch #standT { right: 70px; } body.pdL #touch #rbT { left: 72px; } }
+  /* mx-38: on phones the Test new build badge moved up out of the way (it covered REAR BRAKE) */
+  body.touch #rrNewBuild { top: 46px !important; font-size: 12px !important; }
+  /* mx-38: phone, once riding: hide what isn't needed (see hud() in mx.js) */
+  body.touch.mxRun #killT, body.touch.mxRun #pdTurnBtn, body.touch.mxRun.pdTurn #leanPad { display: none !important; }
+  body.touch.mxRun.mxMove #startT, body.touch.mxMove #pdZero { display: none !important; }
+  body.touch:not(.mxFall) #resetT { display: none !important; }
   #touch #startT.stop { background: rgba(185,28,28,.85); border-color: #fca5a5; }   /* mx-26: START becomes STOP */
 </style>
 <script type="importmap">
@@ -307,10 +313,10 @@
 </div>
 
 <script src="/assets/tilt.js?v=2"></script>
-<script src="/assets/phonedrive.js?v=7"></script>
+<script src="/assets/phonedrive.js?v=8"></script>
 <script src="/assets/haptics.js?v=1"></script>
-<script>window.RR_BUILD = 'mx-20261204-37';</script>
-<script type="module" src="mx.js?v=37"></script>
+<script>window.RR_BUILD = 'mx-20261204-38';</script>
+<script type="module" src="mx.js?v=38"></script>
 <script type="module" src="race.js?v=1"></script>
 <script src="tvclean.js?v=1"></script>
 <script src="buildcheck.js?v=1"></script>

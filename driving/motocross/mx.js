@@ -1,5 +1,5 @@
 // ==========================================================
-//  MOTOCROSS PRACTICE - V2 (build mx-2, DRAFT)  ·  mx-37 Dec 4 2026: start-step arrows, lessons 1-6 three times as long
+//  MOTOCROSS PRACTICE - V2 (build mx-2, DRAFT)  ·  mx-37/38 Dec 4 2026: start-step arrows, lessons 1-6 three times as long, phone: tilt steering by default, extra buttons hide while riding
 //  mx-2: controller map on screen (Settings > Controller: Auto / Xbox / PlayStation / Generic; KEYS button),
 //   hold-to-stand (hold Numpad 8 or top-row 7, controller X, phone STAND; let go = sit; E = backup toggle).
 //  Rory: "a dirt plot that's just kind of like a motocross track. Then you could have a
@@ -596,9 +596,9 @@ const LESSONS = [
       chalkLine([[PAD_LANE.line + 1.5, PAD_LANE.z - 2], [PAD_LANE.line + 1.5, PAD_LANE.z + 2]], 0xffd84a, 0.08);
     },
     goal() {
-      if (P.kill !== 'run') return '<b>Step 1:</b> flip the KILL SWITCH to RUN (<kbd>{KILL}</kbd>)<small>The kill switch is the red button on the left handlebar. OFF = the engine can\'t run.</small>';
-      if (!P.engine) return '<b>Step 2:</b> press START (<kbd>{START}</kbd>)';
-      return trainTag('Run') + '<b>Step 3:</b> ride straight down the lane (<kbd>{GAS}</kbd>) and STOP with the front wheel on the white line (<kbd>{BRAKE}</kbd>)<small>Front wheel to the line: ' + Math.max(0, PAD_LANE.line - frontX()).toFixed(1) + ' m · stop between the yellow lines</small>';
+      if (P.kill !== 'run') return '<b>Kill switch:</b> flip it to RUN (<kbd>{KILL}</kbd>)<small>The kill switch is the red button on the left handlebar. OFF = the engine can\'t run.</small>';
+      if (!P.engine) return '<b>Start:</b> press START (<kbd>{START}</kbd>)';
+      return trainTag('Run') + '<b>Ride:</b> straight down the lane (<kbd>{GAS}</kbd>) and STOP with the front wheel on the white line (<kbd>{BRAKE}</kbd>)<small>Front wheel to the line: ' + Math.max(0, PAD_LANE.line - frontX()).toFixed(1) + ' m · stop between the yellow lines</small>';
     },
     tick() {
       if (Math.abs(P.z - PAD_LANE.z) > 2.3) mistake('Left the lane', 'Ride straight: look far ahead at the end of the lane, not at your front wheel.');
@@ -1532,6 +1532,10 @@ function hud(dt) {
   const st = $('standT'); if (st) { st.classList.toggle('on', P.stand); st.textContent = P.stand ? 'STANDING (tap to sit)' : 'TAP: STAND'; }
   const sb = $('startT'); if (sb) { sb.textContent = P.engine ? 'STOP' : 'START'; sb.classList.toggle('stop', !!P.engine); }
   const kt = $('killT'); if (kt) kt.textContent = 'KILL: ' + (P.kill === 'run' ? 'RUN' : 'OFF');
+  // mx-38 (Rory, Dec 4 2026): "get rid of all the other controls that aren't going to be needed once the person starts
+  // driving". Phone only: with the engine running, KILL, TURN TO STEER and the LEAN pad (if turn-to-steer is on) hide;
+  // START / STOP and 0 hide while moving; PICK UP shows only after a fall. They all come back when the bike stops / engine is off.
+  { const b = document.body; b.classList.toggle('mxRun', !!P.engine); b.classList.toggle('mxMove', P.v > 1.5); b.classList.toggle('mxFall', !!P.fallen); }
   if (tipT > 0) { tipT -= dt; if (tipT <= 0) $('tip').hidden = true; }
   if (msgT > 0) { msgT -= dt; if (msgT <= 0) $('msg').hidden = true; }
 }

@@ -1,4 +1,4 @@
-// LESSON SITE - START STEPS - V1  (script #2, Dec 4 2026)
+// LESSON SITE - START STEPS - V2  (script #2, Dec 4 2026; V2: buttons low on the screen get the note ABOVE them (▼), so it doesn't cover the speed box in the middle)
 // =====================================================================================
 // Rory (Dec 4 2026, motocross): "There's no yellow arrow pointing to the 0 button with a note telling the person to
 // calibrate their phone. It's obvious to me, but not to somebody that's not me. As soon as they touch that, it goes
@@ -31,7 +31,7 @@
 
   var CSS =
     '#ssHint{position:fixed;z-index:28;display:none;align-items:center;gap:6px;pointer-events:none;max-width:min(320px,calc(100vw - 20px))}' +
-    '#ssHint.show{display:flex}#ssHint.down{flex-direction:column}#ssHint.right{flex-direction:row-reverse}' +
+    '#ssHint.show{display:flex}#ssHint.down{flex-direction:column}#ssHint.up{flex-direction:column-reverse}#ssHint.right{flex-direction:row-reverse}' +
     '#ssHint .ar{font:900 40px/1 system-ui,sans-serif;color:#ffd84a;text-shadow:0 0 8px #000,0 0 3px #000;animation:ssBlink .7s steps(1) infinite}' +
     '#ssHint .tx{background:rgba(14,24,40,.95);border:2px solid #ffd84a;color:#fff;border-radius:10px;padding:6px 10px;font:800 13px/1.3 system-ui,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.6)}' +
     '#ssHint .tx b{color:#5ee36b}#ssHint .tx small{display:block;color:#ffd84a;font-size:11px;font-weight:800;margin-bottom:2px}' +
@@ -93,12 +93,16 @@
     if (els.target !== el) { if (els.target) els.target.classList.remove('ssPulse'); el.classList.add('ssPulse'); els.target = el; }
     h.classList.add('show');
     var r = el.getBoundingClientRect(), W = innerWidth, H = innerHeight;
-    h.classList.remove('down', 'right'); h.style.transform = '';
+    h.classList.remove('down', 'right', 'up'); h.style.transform = '';
     var hw = h.offsetWidth, hh = h.offsetHeight, x, y;
     if (r.top < H * 0.22) {                         // button in the top bar: arrow under it, pointing up
       h.classList.add('down'); els.ar.textContent = '▲';
       hw = h.offsetWidth; hh = h.offsetHeight;
       x = r.left + r.width / 2 - hw / 2; y = r.bottom + 4;
+    } else if (r.top > H * 0.45) {                  // low on the screen (phone buttons): note above it, arrow pointing down
+      h.classList.add('up'); els.ar.textContent = '▼';
+      hw = h.offsetWidth; hh = h.offsetHeight;
+      x = r.left + r.width / 2 - hw / 2; y = r.top - 4 - hh;
     } else if (r.left + r.width / 2 < W / 2) {       // left half: arrow to the right of it, pointing left
       els.ar.textContent = '◀'; x = r.right + 6; y = r.top + r.height / 2 - hh / 2;
     } else {                                        // right half: arrow to the left of it, pointing right

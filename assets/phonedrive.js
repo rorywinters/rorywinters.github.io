@@ -1,4 +1,4 @@
-// LESSON SITE - PHONE DRIVE CONTROLS - V7  (script #1, Dec 4 2026; V7: the 0 arrow is now step 1 of /assets/startsteps.js (loaded here), shows whenever turn-to-steer is on and not yet zeroed, incl. when tilt turns itself back on. V6: flashing ZERO arrow hint. V5: TURN TO STEER DIRECTION per vehicle. V4: slider on the RIGHT by default, SLIDER SIDE setting. V3: tilt forward / back flipped, TILT GAS setting)
+// LESSON SITE - PHONE DRIVE CONTROLS - V8  (script #1, Dec 4 2026; V8: on a sideways phone, TURN TO STEER comes on by itself at the first tap (unless the student turned it OFF), so the 0 arrow is step 1; the old ZERO hint is gone (START STEPS only). V7: the 0 arrow is now step 1 of /assets/startsteps.js (loaded here), shows whenever turn-to-steer is on and not yet zeroed, incl. when tilt turns itself back on. V6: flashing ZERO arrow hint. V5: TURN TO STEER DIRECTION per vehicle. V4: slider on the RIGHT by default, SLIDER SIDE setting. V3: tilt forward / back flipped, TILT GAS setting)
 // =====================================================================================
 // Rory (Dec 2 2026): "a throttle running up the side of the phone screen", "rotate the phone to turn left and
 // right", and "I really like the 0 button for calibrating the phone position". Used by every vehicle in Driving.
@@ -26,9 +26,9 @@
   'use strict';
   if (window.PhoneDrive) return;
   var KEY = 'lsPhoneDrive';
-  var S = (function () { var s = {}; try { s = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {} return { slider: s.slider !== 'off' ? 'on' : 'off', lock: [30, 45, 60, 90].indexOf(s.lock) >= 0 ? s.lock : 45, fwd: s.fwd === 'std' ? 'std' : 'flip', side: s.side === 'left' ? 'left' : 'right', flip: s.flip && typeof s.flip === 'object' ? s.flip : {} }; })();
+  var S = (function () { var s = {}; try { s = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {} return { slider: s.slider !== 'off' ? 'on' : 'off', lock: [30, 45, 60, 90].indexOf(s.lock) >= 0 ? s.lock : 45, fwd: s.fwd === 'std' ? 'std' : 'flip', side: s.side === 'left' ? 'left' : 'right', autoTurn: s.autoTurn !== false, flip: s.flip && typeof s.flip === 'object' ? s.flip : {} }; })();
   // V7 (Rory, Dec 4 2026): load the shared START STEPS arrows (0 first, then each vehicle's own steps)
-  if (!window.StartSteps && !document.getElementById('ssScript')) { try { var ss = document.createElement('script'); ss.id = 'ssScript'; ss.src = '/assets/startsteps.js?v=1'; (document.head || document.documentElement).appendChild(ss); } catch (e) {} }
+  if (!window.StartSteps && !document.getElementById('ssScript')) { try { var ss = document.createElement('script'); ss.id = 'ssScript'; ss.src = '/assets/startsteps.js?v=2'; (document.head || document.documentElement).appendChild(ss); } catch (e) {} }
   var zeroed = false;                // V7: set only when the student taps 0 (not by the automatic zero when turn-to-steer comes on)
   function needsZero() { return st.built && !!els.zero && turnOn() && !zeroed; }
   function regZero() {
@@ -149,13 +149,24 @@
     if (!regZero()) { var tries = 0, iv = setInterval(function () { if (regZero() || ++tries > 40) clearInterval(iv); }, 250); }
     if (Tl) { Tl.on('enabled', function () { zeroed = false; paintTurn(); }); Tl.on('disabled', function () { pendingZero = false; hideHint(); paintTurn(); }); Tl.on('settings', function () { paintTurn(); }); }
     else tb.hidden = true;
+    // V8 (Rory, Dec 4 2026): "if you're in phone mode, the default should be using the phone as a control mechanism,
+    // and the first thing would be to calibrate it". The first tap on a sideways phone turns TURN TO STEER on
+    // (a tap is needed: phones only allow the motion sensor / full screen from a tap). Turning it OFF is remembered.
+    var autoTap = function (e) {
+      if (!S.autoTurn || turnOn() || pendingZero) return done();
+      if (window.innerWidth < window.innerHeight) return;              // still upright: wait for a tap once it's sideways
+      if (e && e.target && e.target.id === 'pdTurnBtn') return done();  // they're pressing the button themselves
+      done(); toggleTurn();
+    };
+    var done = function () { document.removeEventListener('click', autoTap, true); document.removeEventListener('touchend', autoTap, true); };
+    document.addEventListener('click', autoTap, true); document.addEventListener('touchend', autoTap, true);
     st.built = true; applySlider(); paint(); paintTurn();
     if (turnOn()) showHint();               // turn-to-steer was already on from last time: still ask them to zero
   }
   // V6 (Rory, Dec 2 2026): "a flashing arrow that says hold your phone in a comfortable position and then tap that to zero".
   // Shows whenever turn-to-steer comes on; goes away when 0 is tapped or turn-to-steer goes off.
   var hintTimer = null;
-  function showHint() { if (!els.hint || window.StartSteps) return; /* V7: START STEPS draws the arrow instead */ els.hint.classList.add('show'); if (els.zero) els.zero.classList.add('pdPulse'); placeHint();
+  function showHint() { return; /* V8: START STEPS draws the arrow instead */ els.hint.classList.add('show'); if (els.zero) els.zero.classList.add('pdPulse'); placeHint();
     if (!hintTimer) hintTimer = setInterval(placeHint, 400); }
   function hideHint() { if (!els.hint) return; els.hint.classList.remove('show'); if (els.zero) els.zero.classList.remove('pdPulse');
     if (hintTimer) { clearInterval(hintTimer); hintTimer = null; } }
@@ -181,7 +192,8 @@
   var pendingZero = false;
   function toggleTurn() {
     var Tl = T(); if (!Tl) return;
-    if (turnOn() || pendingZero) { Tl.disable('off'); pendingZero = false; hideHint(); unlock(); paintTurn(); return; }
+    if (turnOn() || pendingZero) { S.autoTurn = false; save(); Tl.disable('off'); pendingZero = false; hideHint(); unlock(); paintTurn(); return; }
+    S.autoTurn = true; save();
     lockLandscape();                        // inside the tap, so Android allows full screen
     pendingZero = true;
     var once = function () { Tl.off('enabled', once); if (pendingZero) { pendingZero = false; zero(); } paintTurn(); };
