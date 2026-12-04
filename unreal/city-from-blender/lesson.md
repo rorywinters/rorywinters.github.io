@@ -53,7 +53,7 @@ This lesson's amber setting: **Use Complex Collision As Simple** (Part 4). It's 
 | Unreal **Content Drawer** ![Content Drawer button: a folder with a magnifying glass and the words Content Drawer](../../assets/unreal/icon-content-drawer.png) | Bottom-left corner button |
 | Unreal **Outliner** ![Outliner icon: three lines like a list](../../assets/unreal/icon-outliner-tab.png) | Top-right panel (list of everything in the level) |
 | Unreal **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel | Right side, under the Outliner. If it's missing: **Window → Details**. |
-| Unreal **Play** (green ▶) | Main toolbar, top middle |
+| Unreal **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png) and **Stop** ![Stop button: a grey square](../../assets/unreal/icon-pie-stop.png) | Main toolbar, top middle |
 
 ```brief
 Part 1 · Check and clean the city (Blender)
@@ -167,7 +167,7 @@ The **Third Person** template comes with a character that already runs with **W 
 2. Click the blue **New Project** button ![New Project button: blue, with a plus in a circle](../../assets/unreal/icon-pb-new-project.png) near the top-left. (Not **My Projects** ![My Projects button: grey, with a folder](../../assets/unreal/icon-pb-my-projects.png), which opens projects you already have.) The list of templates appears.
 3. Click **Games**, then **Third Person**. A short description appears on the right.
 4. On the right, under **Project Defaults**, check **BLUEPRINT** is highlighted and **Variant** says **None**. Type `CityRunJB` as the **Project Name** at the bottom right, and click **Create**. The first time takes a few minutes.
-5. When the editor opens, click **Play** (green ▶, Shortcut: Alt+P). Then **click once inside the game view** so it listens to your keys and mouse. The mouse pointer disappears. Run around for a moment with **W A S D**, so you know the character works. Press **Esc** to stop.
+5. When the editor opens, click **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png) (green ▶, Shortcut: Alt+P). Then **click once inside the game view** so it listens to your keys and mouse. The mouse pointer disappears. Run around for a moment with **W A S D**, so you know the character works. Press **Esc** to stop (or click **Stop** ![Stop button: a grey square](../../assets/unreal/icon-pie-stop.png)).
 
 > **Pick the right one:** **First Person** sits right beside **Third Person**, and it's easy to click by mistake. First Person puts the camera inside the character's head, so you never see the character, just the level. Third Person's picture shows a grey mannequin from behind on a green floor, and its name turns blue when it's picked. If you made a First Person project by mistake, close Unreal and make a new one.
 
@@ -237,7 +237,7 @@ Unreal measures in centimetres, so 200 means 2 m above the ground.
 
 1. In the **Outliner** ![Outliner icon: three lines like a list](../../assets/unreal/icon-outliner-tab.png), click **PlayerStart** ![PlayerStart icon](../../assets/unreal/icon-outliner-player-start.png). It's selected in the viewport too.
 2. Use the **Move** ![Move tool: four blue arrows](../../assets/unreal/icon-vp-move.png) tool to drag it over an open street, then set **Location Z** to `200` in the **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel.
-3. Click **Play** (green ▶, Shortcut: Alt+P), then **click once inside the game view** so it listens to your keys. Run with **W A S D**, jump with **Space**, and turn with the mouse. Press **Esc** to stop.
+3. Click **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png) (green ▶, Shortcut: Alt+P), then **click once inside the game view** so it listens to your keys. Run with **W A S D**, jump with **Space**, and turn with the mouse. Press **Esc** to stop (or click **Stop** ![Stop button: a grey square](../../assets/unreal/icon-pie-stop.png)).
 4. Click **Save All** ![Save All icon: a stack of floppy disks](../../assets/unreal/icon-file-save-all.png).
 
 The streets are narrow in places. If you get stuck, jump onto a low rooftop and run across the roofs.

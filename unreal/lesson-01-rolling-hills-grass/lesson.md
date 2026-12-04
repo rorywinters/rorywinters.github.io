@@ -18,7 +18,7 @@ You sculpt a landscape of rolling hills and cover it with 3D grass that appears 
 | **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel | Right side of the window |
 | **Outliner** ![Outliner icon: three lines like a list](../../assets/unreal/icon-outliner-tab.png) | Top-right panel |
 | **Content Drawer** ![Content Drawer button: a folder with a magnifying glass and the words Content Drawer](../../assets/unreal/icon-content-drawer.png) | Bottom-left corner button |
-| **Play** (green ▶) | Main toolbar, top middle |
+| **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png) (green ▶) | Main toolbar, top middle |
 | **Camera Speed** ![Camera Speed button: a small movie camera with a number, such as 8.4](../../assets/unreal/icon-camera-speed.png) | Top-right corner of the viewport. If the side panels are too wide it's hidden: drag them narrower. |
 
 ### Colour key
@@ -246,7 +246,7 @@ A **Landscape Grass Type** tells Unreal which mesh to use. The landscape materia
 
 1. Find **PlayerStart** ![PlayerStart icon](../../assets/unreal/icon-outliner-player-start.png) in the **Outliner** ![Outliner icon: three lines like a list](../../assets/unreal/icon-outliner-tab.png) (top-right panel) and click it.
 2. Move it above a hill, then press **End** to drop it onto the ground.
-3. Click **Play** (green ▶, top middle).
+3. Click **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png) (green ▶, top middle).
 4. Walk over the hills with **W**, **A**, **S** and **D**. Press **Esc** to stop.
 5. Adjust the scene if needed, then save. (Shortcut: Ctrl+S)
 

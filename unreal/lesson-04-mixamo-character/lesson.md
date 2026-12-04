@@ -19,7 +19,7 @@ In these steps, **YourCharacter** stands for your character's name. Use your own
 | **Components** panel (in a Blueprint) | Top-left of the Blueprint editor |
 | **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel | Right side of the window |
 | **Outliner** ![Outliner icon: three lines like a list](../../assets/unreal/icon-outliner-tab.png) | Top-right panel |
-| **Play** (green ▶) | Main toolbar, top middle |
+| **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png) (green ▶) | Main toolbar, top middle |
 
 This lesson has no heavy settings.
 
@@ -151,7 +151,7 @@ Always change the Mesh, never the Capsule Component.
 1. Go back to the level tab. Check there's a **Player Start** ![Player Start icon: a flag and a game controller](../../assets/unreal/icon-outliner-player-start.png) in the **Outliner** ![Outliner icon: three lines like a list](../../assets/unreal/icon-outliner-tab.png) (top-right panel); that's where your character appears.
 2. Press **Ctrl+S**. If the level has never been saved, a **Save Level As** window opens.
 3. In that window, make a folder called **Maps** inside **Content**, open it, and name the level something like **L_YourCharacterTest**. Click **Save**.
-4. Click **Play** (green ▶, top middle). Press **Esc** to stop.
+4. Click **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png) (green ▶, top middle). Press **Esc** to stop.
 
 - [ ] Your character stands in an idle pose, not a T-pose
 - [ ] The feet touch the ground

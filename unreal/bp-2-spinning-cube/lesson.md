@@ -52,7 +52,7 @@ This lesson has no amber or red settings. **Event Tick** runs every frame, but o
 | **Viewport** and **Event Graph** tabs (in a Blueprint) | Along the top of the middle area of the Blueprint window |
 | **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel | Right side of the window (in the level and in a Blueprint) |
 | **Compile** and **Save** | Blueprint window toolbar, top-left |
-| **Play** (green ▶) | Main toolbar, middle |
+| **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png) (green ▶) | Main toolbar, middle |
 
 If a panel goes missing, open it again from the **Window** menu.
 
@@ -146,7 +146,7 @@ Every frame, the cube turns 2° more around Z. At 60 frames a second, that's 120
 @figure ../../assets/unreal/details-panel.png The Details panel for an actor in the level. In **Transform**, each row has three boxes: **X** (red edge), **Y** (green edge) and **Z** (blue edge). Location Z is the blue box on the Location row.
 
 3. In the **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel (right side), set **Location Z** (the blue-edged box on the **Location** row) to `100.0`. The cube sits up off the floor. It doesn't spin yet, because the code only runs when you Play.
-4. Click **Play** (green ▶). Walk up to the cube with **W**, **A**, **S** and **D**. It spins like a top.
+4. Click **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png) (green ▶). Walk up to the cube with **W**, **A**, **S** and **D**. It spins like a top.
 5. Press **Esc**. Save everything: **File → Save All** ![Save All icon: a stack of floppy disks](../../assets/unreal/icon-file-save-all.png) (Shortcut: Ctrl+Shift+S).
 
 - [ ] BP_Spinner is in the level, above the floor
@@ -161,7 +161,7 @@ Optional. Make it tumble as well as spin.
 | **Delta Rotation** | **1.0** (Roll) | 0.0 (Pitch) | 2.0 (Yaw) |
 
 1. Open **BP_Spinner**, click the **Event Graph** tab, and set **Delta Rotation X** to `1.0`.
-2. **Compile**, **Save** and **Play**. The cube rolls over while it spins. Set X back to `0.0` before Lesson 3.
+2. **Compile**, **Save** and **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png). The cube rolls over while it spins. Set X back to `0.0` before Lesson 3.
 
 ## Troubleshooting
 

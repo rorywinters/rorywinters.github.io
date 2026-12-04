@@ -406,7 +406,7 @@ The A row matches the D row, plus a second Multiply that turns the number negati
 3. With it selected, press **End** to drop it to the floor, then add **5** to **Location Z**.
 4. In **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png), search **possess** and set **Auto Possess Player** to **Player 0**. Without this, Play gives you Unreal's floating camera instead of the robot's, and WASD moves that camera.
 
-Test with **Play**: D should spin the robot right and A left.
+Test with **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png): D should spin the robot right and A left.
 
 ## Part 6 · Game Mode and level
 
@@ -475,7 +475,7 @@ Add shapes to the level and make the robot shove them, driving forward or backwa
 | **Place** | A little in front of the robot |
 
 1. On the main toolbar, click the **Quick Add** button (the cube with a +), then **Shapes → Cube**. Move it a little in front of the robot.
-2. Press **Play** and drive into the cube. The robot stops dead at the cube, and the cube doesn't move.
+2. Press **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png) and drive into the cube. The robot stops dead at the cube, and the cube doesn't move.
 
 ★ **If your robot goes through the floor:**
 
@@ -596,7 +596,7 @@ When it's done, a Branch sits between the hit event and Add Impulse, and only ob
 
 ## Part 8 · Test, tune and troubleshoot
 
-Press **Play**, click inside the game window, and drive with **W**, **A**, **S** and **D**. Press **Esc** to stop.
+Press **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png), click inside the game window, and drive with **W**, **A**, **S** and **D**. Press **Esc** to stop.
 
 **Tuning**
 

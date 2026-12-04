@@ -278,9 +278,9 @@ Look at the cube from the front so that **left on your screen is left for the cu
 
 ### 3C · Switch Play to Simulate (once)
 
-1. Click the **⋮** beside the green **Play** button and choose **Simulate**. The big button changes to the Simulate icon.
+1. Click the **⋮** beside the green **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png) button and choose **Simulate**. The big button changes to the Simulate icon.
 
-**Why:** **Play** puts you inside the game as a player, and your camera view is lost. **Simulate** runs the game but keeps your camera where you set it. If you ever see a player view with an **eject** button (⏏) beside Stop, you pressed Play: press **Esc** and use Simulate.
+**Why:** **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png) puts you inside the game as a player, and your camera view is lost. **Simulate** runs the game but keeps your camera where you set it. If you ever see a player view with an **eject** button (⏏) beside Stop, you pressed Play: press **Esc** and use Simulate.
 
 - [ ] A white cube sits on the floor, in the Outliner as **MoveCube** (3A)
 - [ ] Details: Location **0, 0, 50**, Mobility **Movable** (3A)
@@ -291,7 +291,7 @@ Look at the cube from the front so that **left on your screen is left for the cu
 
 From here on, you only change the **.cpp** file, and Unreal stays open. Each time:
 
-1. **Stop** Simulate if it is running.
+1. **Stop** ![Stop button: a grey square](../../assets/unreal/icon-pie-stop.png) Simulate if it is running.
 2. Change the code in Visual Studio and save (**Ctrl + S**).
 3. In Unreal, click **Compile** at the bottom right of the editor (**Ctrl + Alt + F11**). A message reads **Live coding succeeded**.
 4. **Simulate** (**Alt + S**).
@@ -306,7 +306,7 @@ This is already in your code, on **line 20**:
 
 1. **Simulate**. The cube jumps 5 m to the left instantly.
 2. Click **MoveCube** in the Outliner: **Location Y** reads **-500**.
-3. **Stop** (**Esc**). The cube goes back to the start.
+3. **Stop** ![Stop button: a grey square](../../assets/unreal/icon-pie-stop.png) (**Esc**). The cube goes back to the start.
 
 The jump is instant because the line runs once, when the game starts. BeginPlay is Unreal's version of Unity's Start() and Arduino's setup().
 

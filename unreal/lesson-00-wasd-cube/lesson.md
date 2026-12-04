@@ -14,7 +14,7 @@ You make a cube that drives around the level with **W**, **A**, **S** and **D**,
 | **Content Drawer** ![Content Drawer button: a folder with a magnifying glass and the words Content Drawer](../../assets/unreal/icon-content-drawer.png) | Bottom-left corner button (opens the asset browser along the bottom) |
 | **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel | Right side of the window. If it's missing: **Window → Details**. |
 | **Outliner** ![Outliner icon: three lines like a list](../../assets/unreal/icon-outliner-tab.png) | Top-right panel (list of everything in the level) |
-| **Play** (green ▶) | Main toolbar, top middle |
+| **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png) (green ▶) | Main toolbar, top middle |
 | **Components** panel (in a Blueprint) | Top-left of the Blueprint editor |
 | **+ Add** ![+ Add button: a green plus sign](../../assets/unreal/icon-cd-add.png) (in a Blueprint) | Top of the Components panel |
 | **Compile**, **Save**, **Class Defaults** | Blueprint editor toolbar, along the top |
@@ -154,11 +154,11 @@ DefaultPawn already has its own built-in **Mesh Component**. Don't change it: sw
 
 1. Drag **Rob1** from the **Content Drawer** ![Content Drawer button: a folder with a magnifying glass and the words Content Drawer](../../assets/unreal/icon-content-drawer.png) into the level. It sinks into the floor.
 2. In the **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel, set **Location Z** to about **50** (or drag the blue arrow up) so it sits above the floor.
-3. Click **Play** (green ▶). Click inside the game view and drive with **W**, **A**, **S** and **D**.
+3. Click **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png) (green ▶). Click inside the game view and drive with **W**, **A**, **S** and **D**.
 4. Press **Esc** to stop playing.
 5. Record a short clip of it working and hand it in (see [Recording Gameplay](../lesson-05-record-gameplay/)).
 
-> **Pick the right one:** the green triangle is **Play**, not **Simulate**. Simulate doesn't take WASD.
+> **Pick the right one:** the green triangle is **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png), not **Simulate**. Simulate doesn't take WASD.
 
 - [ ] On Play, the camera looks down at the cube from behind
 - [ ] W, A, S and D move the cube around

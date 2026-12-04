@@ -4,7 +4,7 @@ program: Unreal Engine
 foldintro: yes
 blurb: Your first Blueprint code. Open the Level Blueprint, wire Event BeginPlay to a Print String node, and make "Hello, World!" appear on screen when you press Play. About 15 minutes.
 ---
-You write your first Blueprint code. When you press **Play**, the words **Hello, World!** appear in the top-left corner of the game. These steps are for Unreal Engine 5.8.
+You write your first Blueprint code. When you press **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png), the words **Hello, World!** appear in the top-left corner of the game. These steps are for Unreal Engine 5.8.
 
 **Blueprint Basics:** 1 Hello, World (this lesson) · [2 Spinning cube](../bp-2-spinning-cube/) · [3 Spin speed variable](../bp-3-spin-speed-variable/) · [4 Press a key](../bp-4-press-a-key/) · [5 Collect the coins](../bp-5-collect-coins/)
 
@@ -50,7 +50,7 @@ This lesson has no amber or red settings.
 | --- | --- |
 | **Main toolbar** | Along the top of the window, under the menu bar (**File**, **Edit**, **Window**…) |
 | **Blueprints** button (a small flow-chart icon) | Main toolbar, left side, just right of the **Selection Mode ▾** drop-down ![Selection Mode icon: a grey box with a mouse pointer](../../assets/unreal/icon-selection-mode.png) and the **Add** button |
-| **Play** (green ▶) | Main toolbar, middle |
+| **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png) (green ▶) | Main toolbar, middle |
 | **Editor tabs** | Very top of the window. One tab is your level (its map name), the other is the Level Blueprint once it's open |
 | **Event Graph** | The big grid in the middle of the Blueprint window |
 | **Compile** and **Save** | Blueprint window toolbar, top-left |
@@ -121,7 +121,7 @@ Second message | Print String after the first | My name is … · Duration 5.0
 ### 3A · Play
 
 1. Click your level's tab at the very top of the window to go back to the level.
-2. Click **Play** (green ▶, main toolbar). The game starts.
+2. Click **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png) (green ▶, main toolbar). The game starts.
 3. Look at the top-left corner. **Hello, World!** shows in light blue for about 2 seconds, then disappears.
 4. Press **Esc** to stop playing.
 
@@ -144,7 +144,7 @@ Second message | Print String after the first | My name is … · Duration 5.0
 4. Click in the **Hex sRGB** box, select what's there, type `FFD400` and press **Enter**. The new colour square turns yellow. Click **OK**. The swatch on the node is yellow now.
 5. Click in the **Duration** box, type `5.0` and press **Enter**. Duration is how many seconds the message stays.
 6. Click **Compile**, then **Save**.
-7. Go back to the level tab and click **Play**. The message is yellow and stays for 5 seconds. Press **Esc**.
+7. Go back to the level tab and click **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png). The message is yellow and stays for 5 seconds. Press **Esc**.
 8. Save everything: **File → Save All** ![Save All icon: a stack of floppy disks](../../assets/unreal/icon-file-save-all.png) (Shortcut: Ctrl+Shift+S).
 
 - [ ] On Play, **Hello, World!** shows in yellow in the top-left corner
@@ -161,7 +161,7 @@ Optional. Add a second message after the first.
 
 1. Drag from the white arrow on the **right** of your first Print String and let go on an empty spot. Type `print string` and click **Print String**.
 2. Type your message in its **In String** box. Open its **▾** and set **Duration** to `5.0`.
-3. **Compile**, **Save** and **Play**. Both lines show. The newest one is on top.
+3. **Compile**, **Save** and **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png). Both lines show. The newest one is on top.
 
 ## Troubleshooting
 

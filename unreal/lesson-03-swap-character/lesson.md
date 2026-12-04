@@ -23,7 +23,7 @@ The grey mannequin already walks with **W A S D** and jumps with **Space**. You 
 | **Content Drawer** ![Content Drawer button: a folder with a magnifying glass and the words Content Drawer](../../assets/unreal/icon-content-drawer.png) | Button at the bottom-left corner |
 | **Components** panel (in a Blueprint) | Top-left of the Blueprint editor |
 | **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel | Right side of the window |
-| **Play** (green ▶) | Main toolbar, top middle |
+| **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png) (green ▶) | Main toolbar, top middle |
 
 ### Colour key
 
@@ -59,7 +59,7 @@ Part 5 · Play and hand in
 |  | Project Name | CharacterSwap |
 
 1. Open Unreal Editor 5.8. Click **Games → Third Person** and set the values from the table. Click **Create**.
-2. Click **Play** (green ▶, top middle). You walk around as the grey mannequin. Press **Esc**.
+2. Click **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png) (green ▶, top middle). You walk around as the grey mannequin. Press **Esc**.
 3. Choose **File → Save Current Level As**, type **CharacterLevel**, and click **Save**.
 
 - [ ] The grey mannequin walks and jumps on Play
@@ -118,7 +118,7 @@ The player is a Blueprint called **BP_ThirdPersonCharacter**. It already has the
 
 1. With **Mesh (CharacterMesh0)** still selected, find **Scale** near the top of the **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel (under **Transform**).
 2. Click the small **lock** icon beside Scale so the three boxes change together. Type **2** in the first box and press **Enter**. All three boxes read 2, and the character in the viewport doubles in size.
-3. Click **Compile**, then **Save**. Click **Play** and run around as a giant.
+3. Click **Compile**, then **Save**. Click **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png) and run around as a giant.
 4. Try **0.5** for a tiny character. Pick the size you like best for your hand-in.
 
 > **What changed:** only the look. The player still bumps into things at normal size, so a giant's head can go through low ceilings. That's fine for this lesson.
@@ -128,9 +128,9 @@ The player is a Blueprint called **BP_ThirdPersonCharacter**. It already has the
 
 ## Part 5 · Play and hand in
 
-1. Click **Play**. Walk with **W A S D**, jump with **Space**. Press **Esc** to stop.
+1. Click **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png). Walk with **W A S D**, jump with **Space**. Press **Esc** to stop.
 2. Choose **File → Save All** ![Save All icon: a stack of floppy disks](../../assets/unreal/icon-file-save-all.png).
-3. Record it: click **Play**, then press **Windows + Alt + R**. Walk and jump for 15 seconds, then press **Windows + Alt + R** again. (Backup: Free Cam 8, or [Recording Gameplay](../lesson-05-record-gameplay/).)
+3. Record it: click **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png), then press **Windows + Alt + R**. Walk and jump for 15 seconds, then press **Windows + Alt + R** again. (Backup: Free Cam 8, or [Recording Gameplay](../lesson-05-record-gameplay/).)
 4. In Google Classroom, open the assignment, choose **Add → File**, pick the clip from **Videos → Captures**, and click **Hand in**.
 
 - [ ] On Play, you are your character and it walks and jumps

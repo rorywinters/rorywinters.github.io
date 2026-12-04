@@ -20,7 +20,7 @@ Work through the parts in order. Click **Compile** after every step in the Event
 | **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel | Right side of the window |
 | **Event Graph** tab (in a Blueprint) | Middle of the Blueprint editor |
 | **Compile**, **Save**, **Class Defaults** | Blueprint editor toolbar, top |
-| **Play** (green ▶) | Main toolbar, top middle |
+| **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png) (green ▶) | Main toolbar, top middle |
 
 This lesson has no heavy settings.
 
@@ -223,7 +223,7 @@ Open BP_Robot and click the **Event Graph** tab. You see three faded nodes. Keep
 1. Drag **BP_Robot** from the Content Drawer into the level. Type the **Location** values so it sits in the middle, above the floor. To find it in the viewport, click it in the Outliner and press **F**.
 2. With the robot selected, search the **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel (right side) for **auto possess** and set **Auto Possess Player** to **Player 0**. This makes you control this robot when you press Play.
 3. If an older robot in the level is also set to Player 0, delete it or set it back to **Disabled**.
-4. Click **Play** (green ▶), then click inside the game view. W and S drive, and A and D turn. Press **Esc** to stop.
+4. Click **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png) (green ▶), then click inside the game view. W and S drive, and A and D turn. Press **Esc** to stop.
 5. If A turns the same way as D, see the fix at [14:16 in the video](https://youtu.be/EeumtTpH4H8?t=856): open **IMC_Robot**, open the **A** key with its ▶ arrow, and make sure its modifier is **Negate**, not None. Save and try again.
 6. Record a short clip of your robot driving and hand it in (see [Record Gameplay](../lesson-05-record-gameplay/)).
 

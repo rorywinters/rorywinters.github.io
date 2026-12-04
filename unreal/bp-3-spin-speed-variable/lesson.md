@@ -49,7 +49,7 @@ This lesson has no amber or red settings.
 | --- | --- |
 | **My Blueprint** panel (in a Blueprint) | Bottom-left of the Blueprint window, under Components. It has a **Variables** section with a **+** button. |
 | **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel | Right side of the window. In a Blueprint, it shows the settings of whatever you last clicked. |
-| **Content Drawer** ![Content Drawer button: a folder with a magnifying glass and the words Content Drawer](../../assets/unreal/icon-content-drawer.png), **Event Graph**, **Compile**, **Save**, **Play** | Same places as in [Lesson 2](../bp-2-spinning-cube/) |
+| **Content Drawer** ![Content Drawer button: a folder with a magnifying glass and the words Content Drawer](../../assets/unreal/icon-content-drawer.png), **Event Graph**, **Compile**, **Save**, **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png) | Same places as in [Lesson 2](../bp-2-spinning-cube/) |
 
 ```brief
 Part 1 · Make the variable
@@ -125,7 +125,7 @@ Giant | 4th spinner · Scale 3 · 3 · 3 | Spin Speed 0.5
 2. Drag **BP_Spinner** from the Content Drawer into the level two more times, a few steps apart. Set each one's **Location Z** to `100.0`. You now have three spinners.
 3. Click the first spinner. In the **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel (right side), find the **Default** section. It shows **Spin Speed** at **2.0**. Change it to `1.0`.
 4. Click the second spinner and set its **Spin Speed** to `5.0`. Click the third and set it to `-3.0`.
-5. Click **Play**. Walk around them. One turns slowly, one fast, and one turns the other way.
+5. Click **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png). Walk around them. One turns slowly, one fast, and one turns the other way.
 6. Press **Esc**. Save everything: **File → Save All** ![Save All icon: a stack of floppy disks](../../assets/unreal/icon-file-save-all.png) (Shortcut: Ctrl+Shift+S).
 
 - [ ] Three spinners are in the level

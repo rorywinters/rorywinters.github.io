@@ -15,7 +15,7 @@ You record yourself playing your game with **Take Recorder**, then turn the reco
 | --- | --- |
 | **Edit** and **Window** menus | Menu bar, top left |
 | **Content Drawer** ![Content Drawer button: a folder with a magnifying glass and the words Content Drawer](../../assets/unreal/icon-content-drawer.png) | Bottom-left corner button |
-| **Play** (green ▶) | Main toolbar, top middle |
+| **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png) (green ▶) | Main toolbar, top middle |
 | **Take Recorder** and **Movie Render Queue** | Open as their own tabs (**Window → Cinematics**) |
 
 ### Colour key
@@ -61,7 +61,7 @@ Part 4 · Render to MP4
 
 1. Choose **Window → Cinematics → Take Recorder**. The Take Recorder tab opens.
 2. Click **+ Source** and choose **Player**. Player appears in the Sources list and the red **Record** button wakes up.
-3. Click **Play** (green ▶). Before clicking into the game, click the red **Record** button. It counts down 3, 2, 1. Have your hands ready so there's no gap at the start.
+3. Click **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png) (green ▶). Before clicking into the game, click the red **Record** button. It counts down 3, 2, 1. Have your hands ready so there's no gap at the start.
 4. Click into the game and play: run, jump, move the camera.
 5. Press **Esc**. That stops playing **and** the recording.
 

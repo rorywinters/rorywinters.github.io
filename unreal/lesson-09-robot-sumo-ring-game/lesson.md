@@ -168,7 +168,7 @@ Everything else stays at its default.
 2. Set **Location** X to **0** and Y to **-300**. Press **End** to drop it onto the ring, then add **5** to **Z**.
 3. Set **Rotation Z** to **180** (side-on, like a real sumo start).
 4. In **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png), search **possess** and set **Auto Possess Player** to **Player 0**.
-5. **Ctrl + S**, then **Play** to test.
+5. **Ctrl + S**, then **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png) to test.
 
 - [ ] On Play, the robot starts side-on on the ring and you can drive it
 

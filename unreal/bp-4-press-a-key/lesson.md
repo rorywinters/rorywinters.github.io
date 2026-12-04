@@ -47,7 +47,7 @@ This lesson has no amber or red settings.
 | --- | --- |
 | **Outliner** ![Outliner icon: three lines like a list](../../assets/unreal/icon-outliner-tab.png) | Top-right panel. It lists everything in the level. If it's missing: **Window → Outliner**. |
 | **Blueprints** button | Main toolbar, left side, as in [Lesson 1](../bp-1-hello-world/) |
-| **Event Graph**, **Compile**, **Save**, **Play** | Same places as in [Lesson 1](../bp-1-hello-world/) |
+| **Event Graph**, **Compile**, **Save**, **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png) | Same places as in [Lesson 1](../bp-1-hello-world/) |
 
 ```brief
 Part 1 · Point to a spinner
@@ -117,7 +117,7 @@ Leave **Sweep** and **Teleport** unticked.
 2. Drag from the **Released** arrow on the F node to the white arrow on this second node.
 3. Set its **Delta Location Z** to `-100.0`.
 4. Click **Compile**, then **Save**.
-5. Click your level's tab. Click **Play**, then click inside the game view.
+5. Click your level's tab. Click **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png), then click inside the game view.
 6. Hold **F**. The spinner jumps up 1 metre and keeps spinning. Let go: it drops back down. Press **Esc**.
 7. Save everything: **File → Save All** ![Save All icon: a stack of floppy disks](../../assets/unreal/icon-file-save-all.png) (Shortcut: Ctrl+Shift+S).
 

@@ -155,7 +155,7 @@ The order matters: the message prints first, then the coin removes itself.
 
 1. Click your level's tab. Drag **BP_Coin** from the Content Drawer into the level three times, a few steps apart, along a path your character can walk.
 2. Set each coin's **Location Z** to `100.0`, about waist height on the character.
-3. Click **Play**. Walk into the first coin. **Coin collected!** shows top-left and the coin disappears. Collect the other two.
+3. Click **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png). Walk into the first coin. **Coin collected!** shows top-left and the coin disappears. Collect the other two.
 4. Press **Esc**. All the coins are back, because Destroy Actor only removes them while the game is playing.
 5. Save everything: **File → Save All** ![Save All icon: a stack of floppy disks](../../assets/unreal/icon-file-save-all.png) (Shortcut: Ctrl+Shift+S).
 
@@ -174,7 +174,7 @@ Optional. A trail of yellow messages.
 
 1. In the level, click a coin. Choose the **Move** ![Move tool: four blue arrows](../../assets/unreal/icon-vp-move.png) tool ![Move tool: four blue arrows](../../assets/unreal/icon-vp-move.png) (Shortcut: W).
 2. Hold **Alt** and drag one of the arrows. A copy of the coin comes with it. Repeat until you have 10 coins in a line.
-3. In BP_Coin, open Print String's **▾** and set the colour and duration above. **Compile**, **Save** and **Play**.
+3. In BP_Coin, open Print String's **▾** and set the colour and duration above. **Compile**, **Save** and **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png).
 
 ## Troubleshooting
 

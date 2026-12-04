@@ -28,7 +28,7 @@ This lesson has no amber or red settings.
 | **Outliner** ![Outliner icon: three lines like a list](../../assets/unreal/icon-outliner-tab.png) | Top-right panel (list of everything in the level) |
 | **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel | Right side, under the Outliner. If it's missing: **Window → Details**. |
 | **Content Drawer** ![Content Drawer button: a folder with a magnifying glass and the words Content Drawer](../../assets/unreal/icon-content-drawer.png) | Bottom-left corner button |
-| **Play** (green ▶) | Main toolbar, top middle |
+| **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png) (green ▶) | Main toolbar, top middle |
 
 ```brief
 Part 1 · Make the project
@@ -161,7 +161,7 @@ Later lessons bring in things from Blender and from **Fab** ![Fab button: a smal
 | **Space** | Jump |
 | **Esc** | Stop playing |
 
-1. Click the green **Play** triangle in the main toolbar. (Shortcut: Alt+P)
+1. Click the green **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png) triangle ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png) in the main toolbar. (Shortcut: Alt+P)
 2. **Click once inside the game view** so it listens to your keys and mouse. The mouse pointer disappears.
 3. Run around and jump. Try to climb onto the blocks: some are too high to jump onto.
 4. Press **Esc** to stop.
@@ -175,7 +175,7 @@ Later lessons bring in things from Blender and from **Fab** ![Fab button: a smal
 1. Click a block next to one you can't reach. (You could push it down into the floor with the blue arrow too.)
 2. Press **R** for **Scale** ![Scale tool: a square with a small filled corner](../../assets/unreal/icon-vp-scale.png). Drag the blue handle down to make it lower, so it works as a step.
 3. Do this for one or two more blocks, building steps up to a high place.
-4. Click **Play** and climb your steps.
+4. Click **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png) and climb your steps.
 
 - [ ] I changed blocks so I can climb somewhere I couldn't reach before
 

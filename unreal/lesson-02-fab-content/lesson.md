@@ -20,7 +20,7 @@ By the end you'll have free models from **Fab** ![Fab button: a small Fab logo](
 | **Window** menu (Fab is under Get Content) | Menu bar, top left |
 | **Content Drawer** ![Content Drawer button: a folder with a magnifying glass and the words Content Drawer](../../assets/unreal/icon-content-drawer.png) (and its **Fab** ![Fab button: a small Fab logo](../../assets/unreal/icon-cd-fab.png) button beside + Add) | Bottom-left corner button |
 | **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel | Right side of the window |
-| **Play** (green ▶) | Main toolbar, top middle |
+| **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png) (green ▶) | Main toolbar, top middle |
 | **Shader compile** counter | Bottom-right corner |
 
 This lesson has no heavy settings, but **quality level** matters: always choose **Medium**. High and Raw are much larger downloads.
@@ -115,7 +115,7 @@ Getting an asset is **two separate steps**: **Add to My Library** (it now belong
 2. With it selected, use the **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel (right side) to set **Location**, **Rotation** and **Scale**. Open each with its **▶** arrow if it shows as one line. (Shortcut: W move, E rotate, R scale)
 3. Press **End** to drop it onto the floor.
 4. Place a few more objects near the player start.
-5. Click **Play** (green ▶, top middle) and walk up to each one. Check the four things in the table. Press **Esc** to stop. Make changes only when Play is stopped.
+5. Click **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png) (green ▶, top middle) and walk up to each one. Check the four things in the table. Press **Esc** to stop. Make changes only when Play is stopped.
 
 - [ ] Your objects sit on the floor at a sensible size
 - [ ] Textures show, not grey or checkered
@@ -127,7 +127,7 @@ If your character walks through an object, that mesh needs collision.
 1. In the level, select the object. In the **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel (right side), double-click its static mesh. The **Static Mesh Editor** opens.
 2. Open the **Collision** menu (top of the Static Mesh Editor) and choose **Add Box Simplified Collision**. A green box outline appears around the mesh.
 3. Click **Save** in the Static Mesh Editor, then close it.
-4. Click **Play** and test again.
+4. Click **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png) and test again.
 
 A box works well for crates and walls. For an arch or another shape the character must walk through, a box blocks the opening, so ask for help or use a separate mesh.
 
