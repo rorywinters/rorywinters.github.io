@@ -51,7 +51,7 @@ const SURF = {
 const TIPS = {
   par: ['Par', 'Par is the number of strokes a good golfer is expected to need for a hole. Par 3 = one shot to the green and two putts. Par 4 = two shots and two putts. Par 5 = three shots and two putts.'],
   tee: ['Tee box and honour', 'Start each hole between the two tee markers. The player with the best score on the last hole goes first. That is called having the <b>honour</b>.'],
-  meter: ['The swing meter', 'Press SWING <b>3 times</b>: once to start, again to set the <b>power</b> (stop at the ½ mark for a half swing, ¾ for a three-quarter swing), and again when the marker comes back to the white line for <b>accuracy</b>. Press only once and it overswings and slices. Stop early and the ball curves left (hook). Stop late and it curves right (slice).'],
+  meter: ['The swing meter', '<b>Hold SWING down</b>: the power climbs while you hold. Let go at the ½ mark for a half swing, ¾ for three-quarters, the 100% line for a full swing. (A quick tap instead swings at the <b>SWING SIZE</b> slider.) For more control, press again to set the power yourself, and a 3rd time when the marker comes back to the white line: early = hook (left), late = slice (right). Stop early and the ball curves left (hook). Stop late and it curves right (slice).'],
   wind: ['Wind', 'Wind pushes the ball while it is in the air. Into the wind the ball goes shorter, with the wind it goes farther. A crosswind pushes it sideways, so aim into the wind.'],
   fairway: ['Fairway', 'The short grass between the tee and the green. Shots from the fairway are the easiest to hit.'],
   rough: ['Rough', 'The longer grass beside the fairway. The ball does not go as far from the rough and it is harder to control.'],
@@ -509,19 +509,30 @@ function updateAimVisuals() {
 
 // ---------- swing ----------
 const METER_SPEED = 0.95;   // meter units per second
+// golf-4 (Rory, Dec 3 2026: "no matter what I do, it goes 100% or over"): SWING SIZE slider. The power meter stops on its own
+// at the swing size you picked (half swing = 50%), so one press of SWING gives that swing. Press again earlier for less.
+// If you don't press the 3rd time, the shot goes about straight (a little random) instead of a big slice.
+S.size = 1;
+const sizeName = v => v >= 1 ? 'Full (100%)' : v >= 0.75 ? 'Three-quarter (' + Math.round(v * 100) + '%)' : v >= 0.5 ? 'Half (' + Math.round(v * 100) + '%)' : 'Chip (' + Math.round(v * 100) + '%)';
 function press() {
   if (!$('tip').hidden && S.phase === 'aim') closeTip();
   if (S.phase === 'flyover') { endFlyover(); return; }
   if (S.phase === 'holed') { nextHole(); return; }
   if (S.club === PUTTER) { if (S.phase === 'aim') takeShot({ club: PUTTER, aim: S.aim, dist: S.putt * 30 }); return; }
-  if (S.phase === 'aim') { S.phase = 'power'; S.meter = 0; S.meterT = 0; S.autoPow = false; S.autoAcc = false; }
+  if (S.phase === 'aim') { S.phase = 'power'; S.meter = 0; S.meterT = 0; S.autoPow = false; S.autoAcc = false; S.holdT0 = performance.now(); }
   else if (S.phase === 'power') { S.power = S.meter; S.phase = 'acc'; }
   else if (S.phase === 'acc') { S.acc = S.meter; takeShot({ club: S.club, aim: S.aim, power: S.power, acc: -S.acc }); }
   updateHud();
 }
+// golf-4 (Rory: "if you're pressing down on the swing button ... a light press then it would be different"): HOLD to swing.
+// Hold SWING (or Space / A) and the power climbs; let go to set it. A quick tap still works the old way (stops at SWING SIZE).
+function release() {
+  if (S.phase === 'power' && S.holdT0 && performance.now() - S.holdT0 > 180) { S.power = S.meter; S.phase = 'acc'; updateHud(); }
+  S.holdT0 = 0;
+}
 function meterTick(dt) {
-  if (S.phase === 'power') { S.meter += dt * METER_SPEED; if (S.meter >= 1.12) { S.meter = 1.12; S.power = 1.12; S.phase = 'acc'; S.autoPow = true; } }
-  else if (S.phase === 'acc') { S.meter -= dt * METER_SPEED * 0.8; /* golf-3: slower on the way back to the white line */ if (S.meter <= -0.15) { S.meter = -0.15; S.acc = -0.15; S.autoAcc = true; takeShot({ club: S.club, aim: S.aim, power: S.power, acc: 0.15 }); } }
+  if (S.phase === 'power') { S.meter += dt * METER_SPEED; if (S.meter >= S.size) { S.meter = S.size; S.power = S.size; S.phase = 'acc'; S.autoPow = true; } }
+  else if (S.phase === 'acc') { S.meter -= dt * METER_SPEED * 0.8; /* golf-3: slower on the way back to the white line */ if (S.meter <= 0) { S.meter = 0; S.autoAcc = true; const a = (Math.random() - 0.5) * 0.08; S.acc = a; takeShot({ club: S.club, aim: S.aim, power: S.power, acc: a }); } }
 }
 function takeShot(o) {
   camView.pan.set(0, 0, 0);   // putting course: the view comes back to the ball for each putt
@@ -541,8 +552,7 @@ function takeShot(o) {
 // golf-4 (Rory, Dec 3 2026: "when I press swing it basically does everything ... I'm always slicing"): if SWING is pressed only
 // once, the meter runs into the red (overswing) and comes back past the white line on its own = a big slice. Say so.
 function swingHelp() {
-  if (S.autoAcc) return S.autoPow ? ' · You pressed SWING only once: it overswung into the red and came back late = SLICE. Press 3 times: start, power, then on the white line.' : ' · You did not press the 3rd time, so it came back late = SLICE. Press again when the marker reaches the white line.';
-  return '';
+  return '';   // golf-4: one press now gives your SWING SIZE and a nearly straight shot, so nothing to explain
 }
 function finishShot() {
   const { sim, opt } = S.shot; const r = sim.result; const h = S.hole;
@@ -731,11 +741,12 @@ function drawMeter() {
   g.fillStyle = '#fff'; g.fillRect(X(0) - 2, 8, 4, hh - 16);  // accuracy line
   // golf-4: half and three-quarter swing marks (press the 2nd time there for a half or 3/4 swing)
   g.fillStyle = 'rgba(255,255,255,.75)'; g.font = '700 10px system-ui';
+  if (S.size < 1) { g.fillStyle = '#4ade80'; g.fillRect(X(S.size) - 2, 8, 4, hh - 16); g.fillStyle = 'rgba(255,255,255,.75)'; }
   for (const [v, t] of [[0.5, '½'], [0.75, '¾']]) { g.fillRect(X(v) - 1, 16, 2, hh - 32); g.fillText(t, X(v) - 3, hh - 4); }
   g.font = '700 11px system-ui'; g.fillStyle = '#cbd5e1'; g.fillText('100%', X(1) - 14, 14);
   if (['power', 'acc'].includes(S.phase)) { g.fillStyle = '#ffd84a'; g.beginPath(); g.moveTo(X(S.meter), hh - 6); g.lineTo(X(S.meter) - 7, hh - 18); g.lineTo(X(S.meter) + 7, hh - 18); g.fill(); g.fillRect(X(S.meter) - 1.5, 12, 3, hh - 24); }
   g.fillStyle = '#e2e8f0'; g.font = '800 12px system-ui';
-  g.fillText(S.phase === 'power' ? 'POWER: press again (at ½ for a half swing)' : S.phase === 'acc' ? 'BACK TO THE WHITE LINE: press again' : 'Press SWING to start', x0 + 2, 14);
+  g.fillText(S.phase === 'power' ? 'HOLD SWING: let go to set the power' : S.phase === 'acc' ? 'BACK TO THE WHITE LINE: press again' : 'Press SWING to start', x0 + 2, 14);
 }
 let flashT = 0;
 function flash(text, bad) { const m = $('shotMsg'); m.textContent = text; m.className = bad ? 'bad' : ''; m.hidden = false; flashT = 4.5; }
@@ -806,7 +817,7 @@ addEventListener('keydown', e => {
   if (e.code === 'KeyF' && S.phase === 'aim') startFlyover();
   if (e.code === 'Escape') { $('mapCard').hidden = true; $('scoreCard').hidden = true; }
 });
-addEventListener('keyup', e => { keys[e.code] = false; });
+addEventListener('keyup', e => { keys[e.code] = false; if (e.code === 'Space' || e.code === 'Enter') release(); });
 function changeClub(d) {
   if (S.phase !== 'aim') return;
   let c = S.club + d;
@@ -861,11 +872,28 @@ view.addEventListener('pointermove', e => {
 view.addEventListener('pointerup', () => { drag = null; drawMap(); });
 view.addEventListener('pointercancel', () => { drag = null; });
 $('swingBtn').addEventListener('pointerdown', e => { e.preventDefault(); press(); });
+for (const ev of ['pointerup', 'pointercancel', 'pointerleave']) $('swingBtn').addEventListener(ev, release);
 $('clubMinus').onclick = () => changeClub(-1); $('clubPlus').onclick = () => changeClub(1);
+$('sizeRange').addEventListener('input', () => { S.size = $('sizeRange').value / 100; $('sizeVal').textContent = sizeName(S.size); });
 $('puttRange').addEventListener('input', () => { S.putt = $('puttRange').value / 1000; updateAimVisuals(); updateHud(); });
 const hold = (id, d) => { const b = $(id); let t = null; const st = e => { e.preventDefault(); b.classList.add('held'); t = d; holdAim = d; }; const en = () => { b.classList.remove('held'); holdAim = 0; };
   b.addEventListener('pointerdown', st); b.addEventListener('pointerup', en); b.addEventListener('pointerleave', en); b.addEventListener('pointercancel', en); };
 let holdAim = 0; hold('aimL', -1); hold('aimR', 1);
+// golf-4: Xbox / game controller. A = SWING (same 3 presses), LB / RB = club, left stick or d-pad = aim,
+// d-pad up / down = swing size.
+let padAim = 0, padPrev = [];
+function padPoll() {
+  const gp = [...(navigator.getGamepads ? navigator.getGamepads() : [])].find(g => g && g.connected); if (!gp) { padAim = 0; return; }
+  const b = gp.buttons.map(x => x && x.pressed), ax = gp.axes || [];
+  const edge = i => b[i] && !padPrev[i];
+  if (edge(0)) { if (!$('startCard').hidden) $('goBtn').click(); else press(); }
+  if (!b[0] && padPrev[0]) release();
+  if (edge(4)) changeClub(-1); if (edge(5)) changeClub(1);
+  if (edge(13) || edge(12)) { S.size = clamp(Math.round((S.size + (edge(12) ? 0.25 : -0.25)) * 4) / 4, 0.25, 1); $('sizeRange').value = Math.round(S.size * 100); $('sizeVal').textContent = sizeName(S.size); }
+  const x = Math.abs(ax[0] || 0) > 0.2 ? ax[0] : 0;
+  padAim = x || (b[15] ? 1 : b[14] ? -1 : 0);
+  padPrev = b;
+}
 $('mapCv').onclick = openMap; $('mapBtn').onclick = openMap; $('mapClose').onclick = () => { $('mapCard').hidden = true; };
 $('flyBtn').onclick = () => { if (S.phase === 'aim') startFlyover(); };
 $('cardBtn').onclick = toggleCard;
@@ -901,8 +929,9 @@ let lastT = performance.now();
 function frame(now) {
   const dt = Math.min(0.05, (now - lastT) / 1000); lastT = now;
   if (S.hole) {
-    if (holdAim || keys.KeyA || keys.KeyD || keys.ArrowLeft || keys.ArrowRight) {
-      if (S.phase === 'aim') { const d = holdAim || ((keys.KeyD || keys.ArrowRight) ? 1 : 0) - ((keys.KeyA || keys.ArrowLeft) ? 1 : 0); S.aim += d * dt * (keys.ShiftLeft || keys.ShiftRight ? 0.05 : S.club === PUTTER ? 0.18 : 0.35); updateAimVisuals(); placeBall(); updateHud(); }
+    padPoll();
+    if (padAim || holdAim || keys.KeyA || keys.KeyD || keys.ArrowLeft || keys.ArrowRight) {
+      if (S.phase === 'aim') { const d = holdAim || padAim || ((keys.KeyD || keys.ArrowRight) ? 1 : 0) - ((keys.KeyA || keys.ArrowLeft) ? 1 : 0); S.aim += d * dt * (keys.ShiftLeft || keys.ShiftRight ? 0.05 : S.club === PUTTER ? 0.18 : 0.35); updateAimVisuals(); placeBall(); updateHud(); }
     }
     if (S.club === PUTTER && S.phase === 'aim' && (keys.KeyW || keys.KeyS || keys.ArrowUp || keys.ArrowDown)) {
       S.putt = clamp(S.putt + ((keys.KeyW || keys.ArrowUp) ? 1 : -1) * dt * 0.12, 0.02, 1); $('puttRange').value = Math.round(S.putt * 1000); updateAimVisuals(); updateHud();

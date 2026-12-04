@@ -69,6 +69,8 @@
   #puttBox { display: none; background: rgba(10,20,14,.86); border-radius: 10px; padding: 6px 10px; font-size: 12px; font-weight: 700; }
   #puttBox input { width: 100%; height: 30px; accent-color: #ffd84a; }
   body.putting #meterCv { display: none; } body.putting #puttBox { display: block; }
+  #sizeBox { background: rgba(10,20,14,.86); border-radius: 10px; padding: 6px 10px; font-size: 12px; font-weight: 700; }
+  #sizeBox input { width: 100%; height: 30px; accent-color: #4ade80; } body.putting #sizeBox { display: none; }
 
   /* swing button + map (bottom right) */
   #swingWrap { position: fixed; right: 8px; bottom: 8px; display: flex; gap: 6px; z-index: 6; align-items: stretch; }
@@ -150,6 +152,7 @@
 <div id="center">
   <div id="clubRow"><button id="clubMinus" title="Longer club (Q)">◀</button><div id="clubMid"><div id="clubName"></div><div id="clubInfo"></div></div><button id="clubPlus" title="Shorter club (E)">▶</button></div>
   <canvas id="meterCv" width="420" height="56"></canvas>
+  <div id="sizeBox">SWING SIZE: <span id="sizeVal">Full (100%)</span><input id="sizeRange" type="range" min="25" max="100" step="5" value="100"></div>
   <div id="puttBox">PUTT POWER (how far on a flat green)<input id="puttRange" type="range" min="20" max="1000" value="400"></div>
 </div>
 
@@ -183,8 +186,8 @@
 <div class="card" id="scoreCard" hidden><div class="box" id="scoreBox"></div></div>
 <div class="card" id="mapCard" hidden><div class="box"><div id="mapTitle"></div><canvas id="bigMap" width="600" height="400"></canvas><div class="row"><button class="go" id="mapClose">CLOSE MAP</button></div></div></div>
 
-<script>window.RR_BUILD = 'golf-20261203-4';</script>
-<script type="module" src="golf.js?v=4"></script>
+<script>window.RR_BUILD = 'golf-20261203-5';</script>
+<script type="module" src="golf.js?v=5"></script>
 <script src="buildcheck.js?v=1"></script>
 <script src="/assets/tester.js?v=4"></script>
 <script src="/assets/newversion.js" defer></script>
