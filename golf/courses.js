@@ -200,13 +200,14 @@ function guideHole(o) {
 }
 const breezyBend = {
   id: 'breezy8',
-  name: 'Inspired by Breezy Bend (front nine)',
-  short: 'Inspired by Breezy Bend: front 9 (not an exact map)',
+  name: 'Inspired by Breezy Bend (holes 1 to 12)',
+  short: 'Inspired by Breezy Bend: holes 1 to 12 (not an exact map)',
   // golf-13: where each tee is (yards: x = east, y = north of the hole 1 tee) and which way the hole points (degrees, 0 = north).
   // The course is a long north-south strip with the clubhouse at the north end (Roblin Blvd), so the holes run north and south
   // side by side. The exact order of the corridors is a best guess until Rory confirms it.
-  route: [[0, 0, 180], [60, -370, 180], [120, -880, 0], [180, -560, 180], [120, -1070, 270], [-60, -1050, 0], [-120, -720, 0], [-120, -590, 0], [-180, -190, 0]],
-  about: 'Par, white-tee yardage, bends, bunkers and water from the Breezy Bend hole guides. White tees, par 36. Shapes drawn simply here: not an exact map.',
+  route: [[0, 0, 180], [60, -370, 180], [120, -880, 0], [180, -560, 180], [120, -1070, 270], [-60, -1050, 0], [-120, -720, 0], [-120, -590, 0], [-180, -190, 0],
+          [-240, 130, 180], [-300, -230, 180], [-360, -730, 0]],
+  about: 'Par, white-tee yardage, bends, bunkers and water from the Breezy Bend hole guides. White tees. Holes 13 to 18 to come. Shapes drawn simply here: not an exact map.',
   holes: [
     guideHole({ no: 1, par: 4, yards: 354, seed: 201, trees: 'both', greenBunkers: ['FL', 'FR'],
       note: 'Straight. Thick trees all down the left; open on the right. Two bunkers guard the front of the green.' }),
@@ -225,7 +226,13 @@ const breezyBend = {
     guideHole({ no: 8, par: 4, yards: 394, seed: 208, bend: -10, bendAt: 260, width: 30, greenBunkers: ['R'],
       note: 'Narrow and tree-lined, easing left at the end. Bunker right of the green. (Par 5 from the red tees.)' }),
     guideHole({ no: 9, par: 4, yards: 329, seed: 209, width: 30, greenBunkers: ['FL', 'FR'],
-      note: 'Straight finishing hole. Scattered trees and long grass left and right; two bunkers either side of the front of the green.' })
+      note: 'Straight finishing hole. Scattered trees and long grass left and right; two bunkers either side of the front of the green.' }),
+    guideHole({ no: 10, par: 4, yards: 348, seed: 210, bend: 14, bendAt: 230, bunkers: [[228, 16, 5, 4]], greenBunkers: ['L', 'R'],
+      note: 'Swings right toward the green. Wide open grass on the left off the tee, a small bunker right at about 230 yards, bunkers both sides of the green.' }),
+    guideHole({ no: 11, par: 5, yards: 488, seed: 211, bend: 4, width: 30, bunkers: [[413, -16, 5, 4]], greenBunkers: ['FR'],
+      note: 'Long, narrow and lined with trees on both sides. A bunker left about 75 yards short of the green and one front right of it.' }),
+    guideHole({ no: 12, par: 4, yards: 385, seed: 212, bend: -12, bendAt: 290, water: [[372, -30, 14, 14], [285, 24, 6, 10]], greenBunkers: ['R'],
+      note: 'Straight, then the green tucks left behind a pond. A small pond on the right about 100 yards short of the green, and a bunker right of the green.' })
   ]
 };
 
