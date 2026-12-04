@@ -17,11 +17,11 @@ You take a whole city made in Blender, bring it into Unreal Engine and run aroun
 
 ### Success criteria
 
-- I can check a model's size in Blender and find pieces that aren't joined to it.
+- I can check a model's size in Blender, find pieces that aren't joined to it, and rename it.
 - I can export a model from Blender as an FBX file.
 - I can import an FBX into an Unreal project.
 - I can make a model solid with complex collision.
-- I can place the model in a level, run around it, and tell whether Unreal kept the loose pieces separate.
+- I can place the model in a level, run around it, and explain why the loose pieces move with the city.
 
 ### Key vocabulary
 
@@ -57,8 +57,8 @@ This lesson's amber setting: **Use Complex Collision As Simple** (Part 4). It's 
 
 ```brief
 Part 1 · Check and clean the city (Blender)
-1A · Size | Open city_jb.blend (opens in Edit Mode) · Mode → Object Mode · click city | Sidebar → Item → Dimensions | about 141 × 435 × 78 m
-1B · Loose pieces | Find them and the meteor · don't delete | Click one: only it outlined, or the whole city?
+1A · Size | Open city_jb.blend (opens in Edit Mode) · Mode → Object Mode · click a building | Sidebar → Item → Dimensions about 141 × 435 × 78 m (includes the loose pieces)
+1B · Loose pieces | Rocks · meteors · satellite · don't delete | Outliner: rename Cube → City · Save As
 Part 2 · Export the FBX (Blender)
 2 · FBX | Select → All · File → Export → FBX (.fbx) | Object Types: Mesh · Path Mode: Copy + Embed · Apply Scalings: FBX All | city.fbx
 Part 3 · Import into Unreal
@@ -69,7 +69,7 @@ Part 4 · Make it solid
 Part 5 · Place it and run
 5A · Place | Drag city into level | Location 0 · 0 · 0 · move the grey blocks away
 5B · Start | PlayerStart over a street · Z 200 | Play · W A S D · Space
-5C · Loose pieces | Run to one · bump and jump | Esc · click it: own mesh or part of the city? · meteor hangs still
+5C · Loose pieces | Run to one · bump and jump | Esc · click a rock: whole city selected · meteors hang still
 Extra · Finished early?
 Extra · Bigger city | Scale 2 · 2 · 2 | wider streets
 Extra · Clean city | Delete lumps in Blender · keep meteor | Export again · Reimport
@@ -87,22 +87,24 @@ Unreal's running character is about 1.8 m tall, so the model needs to be a real-
 
 1. Click [**city_jb.blend**](city_jb.blend) to download it, then open it in **Blender 5.3** (**File → Open**). The city opens in **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg) with nothing selected: you see its lines and dots, and nothing is orange.
 2. Switch to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) using the **Mode** menu at the top-left of the viewport (Shortcut: Tab). The city turns solid grey.
-3. Click the city. It gets an orange outline.
-4. Open the **Sidebar** with **View → Sidebar** (Shortcut: N) and click the **Item** tab ![Sidebar Item tab](../../assets/blender5.3/icon-sidebar-item-tab-flat.png). Look at **Dimensions**. It should be about the sizes in the table. The tallest towers are about 78 m, roughly a 25-storey building.
+3. Click a building. The whole city gets an orange outline, and so do the rocks, the meteors and the satellite floating around it. They're all one object.
+4. Look in the **Outliner** ![Outliner icon](../../assets/blender5.3/icon-editor-outliner.png) (top-right). The highlighted object is called **Cube**: J.B. started from the default cube and built the whole city out of it.
+5. Open the **Sidebar** with **View → Sidebar** (Shortcut: N) and click the **Item** tab ![Sidebar Item tab](../../assets/blender5.3/icon-sidebar-item-tab-flat.png). Look at **Dimensions**.
 
-- [ ] In Object Mode, the Item tab shows the city's Dimensions in metres
+**Why the numbers look big:** Dimensions measures a box around everything in the object, not just the buildings. The far-off rocks and the satellite stretch that box, so the city itself is smaller than the numbers say. The buildings are still a good real-world size for a 1.8 m character.
 
-### 1B · Find the loose pieces
+- [ ] In Object Mode, the Item tab shows the Dimensions, and I know the loose pieces make them bigger
 
-Around the edges of the city there are a few shapes that aren't joined to it: crumpled pieces, a spiky ball, a small box, some tiny dots, and a meteor up in the sky streaking toward the city (J.B. made the meteor on purpose). **Don't delete anything.** You'll take them all into Unreal and see what it does with them.
+### 1B · Find the loose pieces and rename the city
 
-1. In **Object Mode**, orbit around the city and find the loose pieces. Count them.
-2. Click one loose piece. Watch what gets the orange outline:
-   - **only that piece:** it's its own object.
-   - **the whole city:** it's part of the city object, just not touching it.
-3. Click the meteor and check the same thing.
+Around the city there are lots of shapes that aren't touching it: rocks floating in the sky, a meteor shower streaking toward the city, a satellite far off to one side, and a few small pieces on and under the ground. J.B. made the meteors on purpose. **Don't delete anything.** You'll take them all into Unreal and see what it does with them.
 
-- [ ] I found the loose pieces and the meteor, and I know if they're their own objects or part of the city
+1. In **Object Mode**, zoom out (roll the mouse wheel) until you can see the rocks, the meteors and the satellite.
+2. Click one of the rocks. The whole city lights up orange with it, because the rock is part of the **Cube** object, just not touching the buildings.
+3. In the **Outliner** ![Outliner icon: three lines like a list](../../assets/unreal/icon-outliner-tab.png), double-click the name **Cube** (the orange object, not the green mesh under it), type `City` and press **Enter**. The name changes in the Outliner. Unreal will use this name for the mesh.
+4. **File → Save As** and name it `city_yourname.blend`.
+
+- [ ] The Outliner shows the object named City, and I've found the rocks, meteors and satellite
 
 ## Part 2 · Export the FBX (Blender)
 
@@ -117,7 +119,7 @@ Everything else stays at its default.
 
 1. In **Object Mode**, click **Select → All** (Shortcut: A). Everything gets an orange outline.
 2. Click **Object → Apply → All Transforms** (Shortcut: Ctrl+A).
-   **What changed:** in the **Item** tab, **Rotation** reads 0° and **Scale** reads 1.000. That way Unreal gets the real size and direction.
+   **What changed:** in the **Item** tab, **Rotation** reads 0° and **Scale** reads 1.000. J.B.'s city already reads that, so nothing moves here, but on your own models this is the step that makes Unreal get the real size and direction.
 3. Click **File → Export → FBX (.fbx)**. The export window opens.
 4. On the right, set the options from the table. For **Object Types**, click so only **Mesh** is highlighted (not Camera, Lamp, Empty or Other).
 5. Name the file `city.fbx`, save it somewhere you can find it (your Documents folder is fine), and click **Export FBX**.
@@ -204,20 +206,18 @@ The streets are narrow in places. If you get stuck, jump onto a low rooftop and 
 
 ### 5C · Visit the loose pieces
 
-1. While playing, run to one of the loose pieces you found in 1B. Bump into it and try jumping on it. With complex collision it's solid, even though it isn't touching the city.
-2. Press **Esc** to stop playing, then click the loose piece in the viewport. Watch the yellow outline:
-   - **only that piece:** Unreal made it its own Static Mesh, because it was its own object in Blender.
-   - **the whole city:** it came in as part of the city mesh, because it was part of the city object in Blender. You can't move it on its own in Unreal.
-3. Find the meteor. It hangs still in the sky, because a model from Blender doesn't move in Unreal until you animate it or give it a Blueprint.
+1. While playing, run to one of the loose pieces near the ground. Bump into it and try jumping on it. With complex collision it's solid, even though it isn't touching the city.
+2. Press **Esc** to stop playing, then click a floating rock in the viewport. The whole city gets the yellow outline, because the rock came in as part of the **City** mesh, the same as in Blender. You can't move one rock on its own in Unreal.
+3. Find the meteors and the satellite. They hang still in the sky, because a model from Blender doesn't move in Unreal until you animate it or give it a Blueprint. The pieces below the ground are under the city floor, where the player can't reach them.
 
-- [ ] I bumped into a loose piece and know whether Unreal kept it separate or joined to the city
+- [ ] I bumped into a loose piece, and clicking a rock selects the whole city
 
 ## Extra · Finished early?
 
 Optional, either or both:
 
 - **Wider streets:** Click the city in the level and set **Scale** to **2.0, 2.0, 2.0** in the **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel. The whole city doubles in size, so the alleys are twice as wide. Move **PlayerStart** ![PlayerStart icon](../../assets/unreal/icon-outliner-player-start.png) back over a street and play again.
-- **A clean city:** in Blender, switch to **Edit Mode**, click a loose piece, choose **Select → Select Linked → Linked** (Shortcut: Ctrl+L) and then **Mesh → Delete → Vertices** (Shortcut: X). If a lump is its own object, click it in **Object Mode** and use **Object → Delete** instead. Delete the lumps but keep the meteor, export `city.fbx` again, and in Unreal right-click the city mesh and choose **Reimport**. Play and check the lumps are gone.
+- **A clean city:** in Blender, switch to **Edit Mode**, click a loose piece, choose **Select → Select Linked → Linked** (Shortcut: Ctrl+L) and then **Mesh → Delete → Vertices** (Shortcut: X). Delete the rocks and lumps but keep the meteors, export `city.fbx` again, and in Unreal right-click the city mesh and choose **Reimport**. Play and check the lumps are gone.
 
 ## Troubleshooting
 
