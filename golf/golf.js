@@ -55,7 +55,7 @@ const SURF = {
 const TIPS = {
   par: ['Par', 'Par is the number of strokes a good golfer is expected to need for a hole. Par 3 = one shot to the green and two putts. Par 4 = two shots and two putts. Par 5 = three shots and two putts.'],
   tee: ['Tee box and honour', 'Start each hole between the two tee markers. The player with the best score on the last hole goes first. That is called having the <b>honour</b>.'],
-  meter: ['The swing meter', '<b>Hold SWING down</b>: the power climbs while you hold. Let go at the ½ mark for a half swing, ¾ for three-quarters, the 100% line for a full swing. Keep holding into the <b>red</b> for an overswing (up to 112%): more distance, but the ball curves more. (A quick tap instead swings at the <b>SWING SIZE</b> slider.) For more control, press again to set the power yourself, and a 3rd time when the marker comes back to the white line: early = hook (left), late = slice (right). Stop early and the ball curves left (hook). Stop late and it curves right (slice).'],
+  meter: ['The swing meter', '<b>Hold SWING down</b>: the power climbs while you hold. Let go at the ½ mark for a half swing, ¾ for three-quarters, the 100% line for a full swing. Keep holding into the <b>red</b> for an overswing (up to 125%): more distance, but the ball curves more. (A quick tap instead swings at the <b>SWING SIZE</b> slider.) For more control, press again to set the power yourself, and a 3rd time when the marker comes back to the white line: early = hook (left), late = slice (right). Stop early and the ball curves left (hook). Stop late and it curves right (slice).'],
   wind: ['Wind', 'Wind pushes the ball while it is in the air. Into the wind the ball goes shorter, with the wind it goes farther. A crosswind pushes it sideways, so aim into the wind.'],
   fairway: ['Fairway', 'The short grass between the tee and the green. Shots from the fairway are the easiest to hit.'],
   rough: ['Rough', 'The longer grass beside the fairway. The ball does not go as far from the rough and it is harder to control.'],
@@ -179,7 +179,7 @@ function simulate(opt) {
   if (opt.club !== PUTTER) {
     const sf = SURF[lie] || SURF.rough;
     let lieF = sf.carryF; if (lie === 'sand' && club.id === 'SW') lieF = 0.85; if (club.id === 'D' && lie !== 'tee') lieF *= 0.88;
-    const p = clamp(opt.power, 0.05, 1.12);
+    const p = clamp(opt.power, 0.05, 1.25);
     // golf-3 (Rory: "I am consistently slicing"): a small dead-on zone around the white line, and small misses curve much less
     const a0 = Math.abs(opt.acc), aEff = Math.sign(opt.acc) * Math.max(0, a0 - 0.03) * (0.45 + 0.55 * Math.min(1, a0 / 0.15));
     let e = aEff * sf.errF; if (p > 1) e *= 1 + (p - 1) * 6;
@@ -611,8 +611,8 @@ function release() {
 function meterTick(dt) {
   if (S.phase === 'power' && S.club === PUTTER) { S.meter += dt * PUTT_SPEED; if (S.meter >= 1) { S.meter = 1; puttGo(); } return; }
   // golf-12 (Rory, Dec 4 2026: "it doesn't let me go past 100%"): while SWING is HELD the meter keeps climbing into the red
-  // overswing zone, up to 112% (more distance, more curve). A quick tap still stops at the SWING SIZE line.
-  if (S.phase === 'power') { const cap = S.holdT0 ? 1.12 : S.size; S.meter += dt * METER_SPEED; if (S.meter >= cap) { S.meter = cap; S.power = cap; S.phase = 'acc'; S.autoPow = true; } }
+  // overswing zone, up to 125% (more distance, more curve). A quick tap still stops at the SWING SIZE line.
+  if (S.phase === 'power') { const cap = S.holdT0 ? 1.25 : S.size; S.meter += dt * METER_SPEED; if (S.meter >= cap) { S.meter = cap; S.power = cap; S.phase = 'acc'; S.autoPow = true; } }
   else if (S.phase === 'acc') { S.meter -= dt * METER_SPEED * 0.8; /* golf-3: slower on the way back to the white line */ if (S.meter <= 0) { S.meter = 0; S.autoAcc = true; const a = (Math.random() - 0.5) * 0.08; S.acc = a; takeShot({ club: S.club, aim: S.aim, power: S.power, acc: a }); } }
 }
 function takeShot(o) {
@@ -834,12 +834,12 @@ function drawMeter() {
   g.clearRect(0, 0, w, hh);
   if (S.club === PUTTER && S.level !== 'golfer') return;
   const P = S.club === PUTTER;
-  const x0 = 40, x1 = w - 30; const X = v => x0 + (v + 0.15) / (1.12 + 0.15) * (x1 - x0);
+  const x0 = 40, x1 = w - 30; const X = v => x0 + (v + 0.15) / (1.25 + 0.15) * (x1 - x0);
   g.fillStyle = 'rgba(10,16,24,.85)'; g.beginPath(); g.roundRect(4, 4, w - 8, hh - 8, 10); g.fill();
   const grd = g.createLinearGradient(X(0), 0, X(1), 0); grd.addColorStop(0, '#16a34a'); grd.addColorStop(0.7, '#facc15'); grd.addColorStop(1, '#f97316');
-  g.fillStyle = '#222'; g.fillRect(X(-0.15), 16, X(1.12) - X(-0.15), hh - 32);
+  g.fillStyle = '#222'; g.fillRect(X(-0.15), 16, X(1.25) - X(-0.15), hh - 32);
   g.fillStyle = grd; g.fillRect(X(0), 18, X(1) - X(0), hh - 36);
-  g.fillStyle = '#dc2626'; g.fillRect(X(1), 18, X(1.12) - X(1), hh - 36);
+  g.fillStyle = '#dc2626'; g.fillRect(X(1), 18, X(1.25) - X(1), hh - 36);
   if (S.phase === 'acc' || S.phase === 'swing' || S.phase === 'flight') { g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(X(0), 18, X(S.power) - X(0), hh - 36); g.fillStyle = '#fff'; g.fillRect(X(S.power) - 2, 10, 4, hh - 20); }
   g.fillStyle = '#fff'; g.fillRect(X(0) - 2, 8, 4, hh - 16);  // accuracy line
   // golf-4: half and three-quarter swing marks (press the 2nd time there for a half or 3/4 swing)
