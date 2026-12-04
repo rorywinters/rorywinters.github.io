@@ -145,12 +145,14 @@ Your laptop may already be set up this way. If OptiX is already highlighted and 
 
 1. In the **Properties** editor, click the **Render** tab ![Render tab: the back of a camera](../../assets/blender5.3/icon-tab-render.png). The render settings show.
 2. Set **Render Engine** to **Cycles**. New settings appear under it, including **Device**.
-3. Set **Device** to **GPU Compute**.
+3. **Device** probably says **CPU**. Change it to **GPU Compute**.
+
+![The Render tab with Render Engine Cycles and Device still on CPU. Change Device to GPU Compute](../../assets/blender5.3/shots/render-tab-cycles-cpu.png)
 
 ### 3B · Denoise
 
-1. Click the **>** arrow beside **Sampling** to open it, then open **Render** inside it.
-2. Make sure **Denoise** is ticked. Its settings open under it.
+1. Under **Sampling → Render**, find **Denoise**. Its box is usually ticked already. If not, tick it.
+2. Click the **>** arrow beside **Denoise** (the one under **Render**, not the one under Viewport) to open it. Its settings show.
 3. Set **Denoiser** to **OptiX**.
 
 - [ ] Render Engine says Cycles and Device says GPU Compute
