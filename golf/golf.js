@@ -504,7 +504,7 @@ function updateAimVisuals() {
   while (aimLine.children.length) aimLine.remove(aimLine.children[0]);
   const dir = [Math.sin(S.aim), Math.cos(S.aim)];
   let len;
-  if (S.club === PUTTER) len = S.putt * 30; else {
+  if (S.club === PUTTER) len = S.level === 'golfer' ? 1.5 : S.putt * 30; else {
     const c = CLUBS[S.club]; let lf = (SURF[S.lie] || SURF.rough).carryF; if (S.lie === 'sand' && c.id === 'SW') lf = 0.85; if (c.id === 'D' && S.lie !== 'tee') lf *= 0.88;
     len = c.carry * YD * lf;
   }
@@ -513,7 +513,7 @@ function updateAimVisuals() {
   for (let i = 1; i <= n; i++) { const d = len * i / n; const m = new THREE.Mesh(geo, mat); m.position.copy(W(S.ball.x + dir[0] * d, S.ball.y + dir[1] * d, 0.08)); aimLine.add(m); }
   const ex = S.ball.x + dir[0] * len, ey = S.ball.y + dir[1] * len;
   landRing.visible = S.club !== PUTTER; landRing.position.copy(W(ex, ey, 0.06));
-  puttDot.visible = S.club === PUTTER; puttDot.position.copy(W(ex, ey, 0.05));
+  puttDot.visible = S.club === PUTTER && S.level !== 'golfer'; puttDot.position.copy(W(ex, ey, 0.05));
   aimLine.visible = true;
   S.aimEnd = [ex, ey];
 }
@@ -529,7 +529,13 @@ function press() {
   if (!$('tip').hidden && S.phase === 'aim') closeTip();
   if (S.phase === 'flyover') { endFlyover(); return; }
   if (S.phase === 'holed') { nextHole(); return; }
-  if (S.club === PUTTER) { if (S.phase === 'aim') takeShot({ club: PUTTER, aim: S.aim, dist: S.putt * 30 }); return; }
+  if (S.club === PUTTER && S.level !== 'golfer') { if (S.phase === 'aim') takeShot({ club: PUTTER, aim: S.aim, dist: S.putt * 30 }); return; }
+  // golf-9 (Rory: "have the swing chart stay for putts at harder levels"): GOLFER level putts with the hold meter, no yellow stop ring.
+  if (S.club === PUTTER) {
+    if (S.phase === 'aim') { S.phase = 'power'; S.meter = 0; S.holdT0 = performance.now(); }
+    else if (S.phase === 'power') puttGo();
+    updateHud(); return;
+  }
   if (S.phase === 'aim') { S.phase = 'power'; S.meter = 0; S.meterT = 0; S.autoPow = false; S.autoAcc = false; S.holdT0 = performance.now(); }
   else if (S.phase === 'power') { S.power = S.meter; S.phase = 'acc'; }
   else if (S.phase === 'acc') { S.acc = S.meter; takeShot({ club: S.club, aim: S.aim, power: S.power, acc: -S.acc }); }
@@ -537,11 +543,15 @@ function press() {
 }
 // golf-4 (Rory: "if you're pressing down on the swing button ... a light press then it would be different"): HOLD to swing.
 // Hold SWING (or Space / A) and the power climbs; let go to set it. A quick tap still works the old way (stops at SWING SIZE).
+const PUTT_MAX = 15, PUTT_SPEED = 0.42;   // golf-9: full putt meter = 15 m on a flat green; slower meter so putts can be judged
+function puttGo() { S.holdT0 = 0; takeShot({ club: PUTTER, aim: S.aim, dist: Math.max(0.05, S.meter) * PUTT_MAX }); }
 function release() {
+  if (S.club === PUTTER && S.phase === 'power') { if (S.holdT0 && performance.now() - S.holdT0 > 180) puttGo(); return; }
   if (S.phase === 'power' && S.holdT0 && performance.now() - S.holdT0 > 180) { S.power = S.meter; S.phase = 'acc'; updateHud(); }
   S.holdT0 = 0;
 }
 function meterTick(dt) {
+  if (S.phase === 'power' && S.club === PUTTER) { S.meter += dt * PUTT_SPEED; if (S.meter >= 1) { S.meter = 1; puttGo(); } return; }
   if (S.phase === 'power') { S.meter += dt * METER_SPEED; if (S.meter >= S.size) { S.meter = S.size; S.power = S.size; S.phase = 'acc'; S.autoPow = true; } }
   else if (S.phase === 'acc') { S.meter -= dt * METER_SPEED * 0.8; /* golf-3: slower on the way back to the white line */ if (S.meter <= 0) { S.meter = 0; S.autoAcc = true; const a = (Math.random() - 0.5) * 0.08; S.acc = a; takeShot({ club: S.club, aim: S.aim, power: S.power, acc: a }); } }
 }
@@ -731,17 +741,18 @@ function updateHud() {
   $('windArrow').style.opacity = ws < 1 ? 0.2 : 1;
   const c = CLUBS[S.club];
   $('clubName').textContent = c.name; $('clubBtnName').textContent = c.name;
-  if (S.club === PUTTER) $('clubInfo').innerHTML = `Putt length on a flat green: <b>${fmtShort(S.putt * 30)}</b>`;
+  if (S.club === PUTTER) $('clubInfo').innerHTML = S.level === 'golfer' ? 'Hold PUTT, let go to set the distance' : `Putt length on a flat green: <b>${fmtShort(S.putt * 30)}</b>`;
   else { let lf = (SURF[S.lie] || SURF.rough).carryF; if (S.lie === 'sand' && c.id === 'SW') lf = 0.85; if (c.id === 'D' && S.lie !== 'tee') lf *= 0.88;
     $('clubInfo').innerHTML = `Carry ${fmtD(c.carry * YD * lf)} · launch ${c.launch}°${lf < 1 ? ` <span class="warn">(${S.lie === 'sand' ? 'sand' : S.lie === 'rough' ? 'rough' : 'off the deck'}: shorter)</span>` : ''}`; }
-  document.body.classList.toggle('putting', S.club === PUTTER);
+  document.body.classList.toggle('putting', S.club === PUTTER && S.level !== 'golfer');
   $('swingBtn').textContent = S.phase === 'holed' ? 'NEXT HOLE' : S.phase === 'flyover' ? 'SKIP' : S.club === PUTTER ? 'PUTT' : S.phase === 'power' ? 'SET POWER' : S.phase === 'acc' ? 'SET AIM' : 'SWING';
   $('swingBtn').disabled = !(['aim', 'power', 'acc', 'flyover', 'holed'].includes(S.phase));
 }
 function drawMeter() {
   const cv = $('meterCv'), g = cv.getContext('2d'); const w = cv.width, hh = cv.height;
   g.clearRect(0, 0, w, hh);
-  if (S.club === PUTTER) return;
+  if (S.club === PUTTER && S.level !== 'golfer') return;
+  const P = S.club === PUTTER;
   const x0 = 40, x1 = w - 30; const X = v => x0 + (v + 0.15) / (1.12 + 0.15) * (x1 - x0);
   g.fillStyle = 'rgba(10,16,24,.85)'; g.beginPath(); g.roundRect(4, 4, w - 8, hh - 8, 10); g.fill();
   const grd = g.createLinearGradient(X(0), 0, X(1), 0); grd.addColorStop(0, '#16a34a'); grd.addColorStop(0.7, '#facc15'); grd.addColorStop(1, '#f97316');
@@ -754,10 +765,10 @@ function drawMeter() {
   g.fillStyle = 'rgba(255,255,255,.75)'; g.font = '700 10px system-ui';
   if (S.size < 1) { g.fillStyle = '#4ade80'; g.fillRect(X(S.size) - 2, 8, 4, hh - 16); g.fillStyle = 'rgba(255,255,255,.75)'; }
   for (const [v, t] of [[0.5, '½'], [0.75, '¾']]) { g.fillRect(X(v) - 1, 16, 2, hh - 32); g.fillText(t, X(v) - 3, hh - 4); }
-  g.font = '700 11px system-ui'; g.fillStyle = '#cbd5e1'; g.fillText('100%', X(1) - 14, 14);
+  g.font = '700 11px system-ui'; g.fillStyle = '#cbd5e1'; g.fillText(P ? '15 m' : '100%', X(1) - 14, 14);
   if (['power', 'acc'].includes(S.phase)) { g.fillStyle = '#ffd84a'; g.beginPath(); g.moveTo(X(S.meter), hh - 6); g.lineTo(X(S.meter) - 7, hh - 18); g.lineTo(X(S.meter) + 7, hh - 18); g.fill(); g.fillRect(X(S.meter) - 1.5, 12, 3, hh - 24); }
   g.fillStyle = '#e2e8f0'; g.font = '800 12px system-ui';
-  g.fillText(S.phase === 'power' ? 'HOLD SWING: let go to set the power' : S.phase === 'acc' ? 'BACK TO THE WHITE LINE: press again' : 'Press SWING to start', x0 + 2, 14);
+  g.fillText(P ? (S.phase === 'power' ? 'HOLD PUTT: let go to set the distance' : 'Hold PUTT, let go to set the distance') : S.phase === 'power' ? 'HOLD SWING: let go to set the power' : S.phase === 'acc' ? 'BACK TO THE WHITE LINE: press again' : 'Press SWING to start', x0 + 2, 14);
 }
 let flashT = 0;
 function flash(text, bad) { const m = $('shotMsg'); m.textContent = text; m.className = bad ? 'bad' : ''; m.hidden = false; flashT = 4.5; }
@@ -931,6 +942,8 @@ function showMenu() {
   $('courseBtns').querySelectorAll('button').forEach(b => b.onclick = () => { S.courseIdx = +b.dataset.c; showMenu(); });
   $('startCard').hidden = false;
 }
+S.level = 'learner';
+document.querySelectorAll('[data-level]').forEach(b => b.onclick = () => { S.level = b.dataset.level; document.querySelectorAll('[data-level]').forEach(x => x.classList.toggle('on', x === b)); });
 document.querySelectorAll('[data-fly]').forEach(b => b.onclick = () => { S.flyover = b.dataset.fly === 'on'; document.querySelectorAll('[data-fly]').forEach(x => x.classList.toggle('on', x === b)); });
 $('goBtn').onclick = () => startCourse(S.courseIdx);
 const clubRows = CLUBS.slice(0, PUTTER).map(c => `<tr><td>${c.name}</td><td>${c.carry} yd</td><td>${Math.round(c.carry * YD)} m</td><td>${c.launch}°</td></tr>`).join('');
@@ -991,6 +1004,7 @@ window.GOLF = {
     scores: S.scores.map(s => ({ ...s })), total: totalStrokes(), vsPar: totalVsPar(), wind: { ...S.wind }, lastShot: S.lastShot }),
   start: (id, opts = {}) => { S.instant = !!opts.instant; S.flyover = !opts.instant && S.flyover; tipsSeen = opts.keepTips ? tipsSeen : tipsSeen; startCourse(Math.max(0, COURSES.findIndex(c => c.id === id))); return GOLF.state(); },
   setInstant: v => { S.instant = !!v; },
+  setLevel: v => { S.level = v; updateAimVisuals(); updateHud(); },
   setWind: (speedMs, dirDeg) => { S.wind = { speed: speedMs, dir: dirDeg * Math.PI / 180 }; updateHud(); },
   setClub: c => { S.club = typeof c === 'number' ? c : CLUBS.findIndex(x => x.id === c || x.name === c); updateAimVisuals(); updateHud(); },
   setAim: deg => { S.aim = deg * Math.PI / 180; updateAimVisuals(); placeBall(); updateHud(); },

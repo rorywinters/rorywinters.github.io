@@ -177,12 +177,14 @@
   <div id="courseBtns"></div>
   <h3>Flyover at the start of each hole</h3>
   <div class="row"><button data-fly="on" class="on">On</button><button data-fly="off">Off</button></div>
+  <h3>Level</h3>
+  <div class="row"><button data-level="learner" class="on">Learner</button><button data-level="golfer">Golfer (putts use the meter, no yellow ring)</button></div>
   <h3>How to play</h3>
   <table>
     <tr><td>Aim</td><td>Drag left or right on the course. On a phone you can also hold the <b>◀ AIM</b> / <b>AIM ▶</b> buttons. <span class="shortcut">Shortcut: <kbd>A</kbd> <kbd>D</kbd> or <kbd>←</kbd> <kbd>→</kbd> (hold Shift for fine aim)</span></td></tr>
     <tr><td>Club</td><td>Press <b>◀</b> / <b>▶</b> beside the club name. A club is picked for you; change it if you like. <span class="shortcut">Shortcut: <kbd>Q</kbd> <kbd>E</kbd></span></td></tr>
-    <tr><td>Swing</td><td>Press <b>SWING</b> three times: <b>1</b> start, <b>2</b> set the power (100% = full swing), <b>3</b> when the marker comes back to the white line (accuracy). <span class="shortcut">Shortcut: <kbd>Space</kbd></span></td></tr>
-    <tr><td>Putt</td><td>On the green you get the putter. Set the power slider (the yellow ring shows how far the ball would roll on a flat green), aim, and press <b>PUTT</b>. The arrows on the green point downhill. <span class="shortcut">Shortcut: <kbd>W</kbd> <kbd>S</kbd> power, <kbd>Space</kbd> putt</span></td></tr>
+    <tr><td>Swing</td><td><b>Hold SWING</b>: the power climbs while you hold. Let go at ½, ¾ or 100%. Press again as the marker comes back to the white line to shape the shot (early = hook, late = slice), or leave it for a straight shot. <span class="shortcut">Shortcut: <kbd>Space</kbd></span></td></tr>
+    <tr><td>Putt</td><td>On the green you get the putter. <b>Learner:</b> set the power slider (the yellow ring shows how far the ball would roll on a flat green), aim, and press <b>PUTT</b>. <b>Golfer:</b> hold PUTT and let go to set the distance (no yellow ring). The arrows on the green point downhill. <span class="shortcut">Shortcut: <kbd>W</kbd> <kbd>S</kbd> power, <kbd>Space</kbd> putt</span></td></tr>
     <tr><td>Putting course view</td><td>Pinch with two fingers to zoom in and out. Drag with one finger to look around the green. Double-tap to put the view back. (Aim with the <b>◀ AIM</b> / <b>AIM ▶</b> buttons and set power with the slider here.) <span class="shortcut">Shortcut: mouse wheel to zoom, drag with the mouse to look around</span></td></tr>
     <tr><td>Map</td><td>Press <b>MAP</b> (or the little map) to see the whole hole. Tap the big map to aim at that spot. <span class="shortcut">Shortcut: <kbd>M</kbd></span></td></tr>
     <tr><td>Scorecard</td><td>Press <b>SCORECARD</b>. <span class="shortcut">Shortcut: <kbd>C</kbd></span></td></tr>
@@ -196,12 +198,14 @@
 <div class="card" id="scoreCard" hidden><div class="box" id="scoreBox"></div></div>
 <div class="card" id="mapCard" hidden><div class="box"><div id="mapTitle"></div><canvas id="bigMap" width="600" height="400"></canvas><div class="row"><button class="go" id="mapClose">CLOSE MAP</button></div></div></div>
 
-<script>window.RR_BUILD = 'golf-20261203-8';</script>
-<script type="module" src="golf.js?v=8"></script>
+<script>window.RR_BUILD = 'golf-20261203-9';</script>
+<script type="module" src="golf.js?v=9"></script>
 <script src="buildcheck.js?v=1"></script>
 <script src="/assets/tester.js?v=4"></script>
 <script src="/assets/newversion.js" defer></script>
 <script src="/assets/nav.js?v=2" defer></script>
 <script src="/assets/simshare.js?v=1" defer></script>
+<div id="buildTag" style="position:fixed;top:46px;right:10px;z-index:5;font:700 11px system-ui;color:#e2e8f0;background:rgba(10,20,14,.7);padding:3px 7px;border-radius:6px;pointer-events:none"></div>
+<script>document.getElementById('buildTag').textContent = 'Build ' + (window.RR_BUILD || '').split('-').pop();</script>
 </body>
 </html>
