@@ -137,6 +137,8 @@ Everything else stays at its default. The bold values are the ones you change.
    - **Apply Scalings:** choose **FBX Units Scale**. This is the setting Unreal expects for metres.
 5. In the name box at the bottom, type `city_JB.fbx`, save it somewhere you can find it (your Documents folder is fine), and click **Export FBX**.
 
+@figure ../../assets/blender5.3/shots/fbx-object-types-mesh-only.png Object Types after one click on Mesh: only Mesh is blue, so the camera and lights are left out.
+
 - [ ] There's a city_JB.fbx file in your folder
 
 ## Part 3 · Import into Unreal
