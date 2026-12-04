@@ -55,7 +55,7 @@ export const TUNE = {
   BLEND_LOW: 6, BLEND_HIGH: 18,                       // km/h: handlebars below, lean above
   YAW_TAU: 0.04,
   PHONE_TURN_GAIN: 3, PHONE_GAS_GAIN: 3.6,           // mx-7: phone turn-to-steer and tilt-forward throttle (were 1 and 1.2)
-  POW: 8.4, VMAX: 21,                                 // mx-13 (Rory): punchier throttle (was POW 5.6)
+  POW: 8.4, VMAX: 21, LAUNCH: 0.75,                                 // mx-13 (Rory): punchier throttle (was POW 5.6)
                                   // m/s^2 at full throttle (low speed), top speed m/s (about 75 km/h)
   ROLL: 0.35, DRAG: 0.0035, ENGINE_BRAKE: 0.7,
   FRONT: 6.2, REAR: 3.0,                              // m/s^2 with each brake fully on
@@ -179,7 +179,7 @@ function physStep(dt, inp) {
     // ---- engine, rolling, slope, brakes (friction circle)
     let acc = 0;
     if (P.engine) {
-      acc += gas * TUNE.POW * Math.max(0, 1 - v / TUNE.VMAX) * (v < 3 ? 0.75 + v / 12 : 1);
+      acc += gas * TUNE.POW * Math.max(0, 1 - v / TUNE.VMAX) * (v < 3 ? TUNE.LAUNCH + v * (1 - TUNE.LAUNCH) / 3 : 1);
       if (gas < 0.03 && v > 1) acc -= TUNE.ENGINE_BRAKE * (0.5 + v / 20);
     }
     if (v > 0.05) acc -= TUNE.ROLL + TUNE.DRAG * v * v;
@@ -202,7 +202,7 @@ function physStep(dt, inp) {
     // past which it keeps going over. Feather the throttle to hold it (a catwalk); the REAR BRAKE pulls the front down.
     // Sitting back makes it come up easier than standing (weight forward). Past 80° you loop out (fall over backwards).
     {
-      const aD = P.engine ? gas * TUNE.POW * Math.max(0, 1 - v / TUNE.VMAX) * (v < 3 ? 0.75 + v / 12 : 1) : 0;
+      const aD = P.engine ? gas * TUNE.POW * Math.max(0, 1 - v / TUNE.VMAX) * (v < 3 ? TUNE.LAUNCH + v * (1 - TUNE.LAUNCH) / 3 : 1) : 0;
       // only the top of the throttle lifts the front (W alone = steady throttle never wheelies; Shift + W / full slider can)
       // mx-33: pulling back on the bars (left stick back) lets the front come up from less throttle, and lifts harder
       const bk = inp.back || 0, gTop = 0.75 - 0.35 * bk;
@@ -460,8 +460,8 @@ const BERM1 = feat('berm', 'Berm 1'), FLAT1 = feat('flat', 'Flat turn 1'), WHOOP
 // ---------- mx-13 BIKE SIZE (Rory): real motocross classes. Smaller engine = gentler pull and lower top speed.
 // 85 cc = junior / kids' class, 125 cc = two-stroke youth / beginner, 250 cc = the default (the speeds on the signs were set on it), 450 cc = open class.
 // mx-16 (Rory): all bikes punchier again (were 4.6 / 5.8 / 7.0 / 8.6) so you can 'give her the beans' out of a corner
-const BIKES = { '85': { name: '85 cc (junior)', POW: 5.6, VMAX: 17.5 }, '125': { name: '125 cc', POW: 7.0, VMAX: 19.5 }, '250': { name: '250 cc', POW: 8.4, VMAX: 21 }, '450': { name: '450 cc', POW: 10.2, VMAX: 23 } };
-function applyBike() { const b = BIKES[SET.bike] || BIKES['250']; TUNE.POW = b.POW; TUNE.VMAX = b.VMAX; for (const id of ['sBike', 'sBike2', 'sBike3']) { const e = $(id); if (e && e.value !== SET.bike) e.value = SET.bike; } }
+const BIKES = { '85': { name: '85 cc (junior)', POW: 5.6, VMAX: 17.5 }, '125': { name: '125 cc', POW: 7.0, VMAX: 19.5 }, '250': { name: '250 cc', POW: 8.4, VMAX: 21 }, '450': { name: '450 cc', POW: 13.5, VMAX: 25, LAUNCH: 0.95 } };   // mx-34 (Rory, Dec 3 2026): the 450 'wasn't very zippy' (was POW 10.2, VMAX 23, soft launch)
+function applyBike() { const b = BIKES[SET.bike] || BIKES['250']; TUNE.POW = b.POW; TUNE.VMAX = b.VMAX; TUNE.LAUNCH = b.LAUNCH || 0.75; for (const id of ['sBike', 'sBike2', 'sBike3']) { const e = $(id); if (e && e.value !== SET.bike) e.value = SET.bike; } }
 // ---------- mx-11 SPEED LIMIT SIGNS (Rory): a yellow MAX sign before every turn, the bumps and the jump, so riders get in the
 // habit of reading the posted speed, like driving in town. The HUD shows the limit for the next part of the track and turns
 // red when you are over it. The jump limit is 30 for a short jump, 45 in the lessons where you clear the tabletop.
@@ -1435,7 +1435,7 @@ function audioTick() {
   const ES = { '85': { rs: 1.3, two: true, m1: 1, m2: 2, lp0: 1500, lpG: 3200, am: 0.08, vol: 0.85 },
     '125': { rs: 1.18, two: true, m1: 1, m2: 2, lp0: 1250, lpG: 2800, am: 0.1, vol: 0.95 },
     '250': { rs: 1.08, two: false, m1: 1, m2: 0.5, lp0: 650, lpG: 1700, am: 0.38, vol: 1 },
-    '450': { rs: 0.9, two: false, m1: 1, m2: 0.5, lp0: 480, lpG: 1300, am: 0.5, vol: 1.15 } }[SET.bike] || null;
+    '450': { rs: 1.0, two: false, m1: 1, m2: 0.5, lp0: 480, lpG: 1300, am: 0.5, vol: 1.15 } }[SET.bike] || null;
   const E = ES || { rs: 1, two: false, m1: 1, m2: 0.5, lp0: 500, lpG: 1400, am: 0.3, vol: 1 };
   let rpm = (kmh < 3 ? 1700 + P.gas * 7000 : 3200 + frac * 8000) * E.rs;
   if (P.air) rpm = (3500 + P.gas * 9000) * E.rs;
