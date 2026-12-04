@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png?v=3d">
 <link rel="manifest" href="/site.webmanifest">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Golf (draft) · Winters Innovative Solutions</title>
 <style>
@@ -31,7 +31,13 @@
   .top button { font-size: 13px; padding: 6px 9px; background: rgba(20,50,34,.9); color: #fff; border-radius: 8px; }
   #holeChip { font-weight: 800; font-size: 13px; background: rgba(10,20,14,.85); border-radius: 8px; padding: 6px 9px; }
   @media (max-width: 1150px) { .top .title { display: none; } }
-  @media (max-width: 900px) { .top button { font-size: 11px; padding: 5px 6px; } .top .siteNav a { font-size: 11px; padding: 4px 6px; } #holeChip { font-size: 11px; padding: 5px 6px; } .top .lg { display: none; } }
+  /* golf-3 (Rory: the far-right button is cut off by the Samsung's buttons): smaller top row on phones,
+     Classroom link as an icon only, and everything kept clear of the phone's own buttons (safe area) */
+  .top { left: max(8px, env(safe-area-inset-left)); right: max(8px, env(safe-area-inset-right)); }
+  #swingWrap, #mapCv { right: max(8px, env(safe-area-inset-right)); }
+  #swingWrap { bottom: max(8px, env(safe-area-inset-bottom)); }
+  @media (max-width: 1100px) { .top { gap: 4px; } .top .siteNav { margin-right: 2px; gap: 4px; } .top .siteNav a.gc { font-size: 0; } .top .siteNav a.gc::before { content: '🔗'; font-size: 13px; } }
+  @media (max-width: 1100px) { .top button { font-size: 11px; padding: 5px 6px; } .top .siteNav a:not(.gc) { font-size: 11px; padding: 4px 6px; } .top .siteNav a.gc { padding: 4px 6px; } #holeChip { font-size: 11px; padding: 5px 6px; } .top .lg { display: none; } }
 
   /* tips (rules and words) */
   #tip { position: fixed; top: 46px; left: 8px; width: min(340px, 42vw); background: rgba(10,50,30,.95); border: 2px solid #4ade80; border-radius: 10px; padding: 7px 30px 8px 10px; font-size: 13px; line-height: 1.35; z-index: 6; }
@@ -177,8 +183,8 @@
 <div class="card" id="scoreCard" hidden><div class="box" id="scoreBox"></div></div>
 <div class="card" id="mapCard" hidden><div class="box"><div id="mapTitle"></div><canvas id="bigMap" width="600" height="400"></canvas><div class="row"><button class="go" id="mapClose">CLOSE MAP</button></div></div></div>
 
-<script>window.RR_BUILD = 'golf-20261203-2';</script>
-<script type="module" src="golf.js?v=2"></script>
+<script>window.RR_BUILD = 'golf-20261203-3';</script>
+<script type="module" src="golf.js?v=3"></script>
 <script src="buildcheck.js?v=1"></script>
 <script src="/assets/tester.js?v=4"></script>
 <script src="/assets/newversion.js" defer></script>

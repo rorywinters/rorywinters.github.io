@@ -176,7 +176,9 @@ function simulate(opt) {
     const sf = SURF[lie] || SURF.rough;
     let lieF = sf.carryF; if (lie === 'sand' && club.id === 'SW') lieF = 0.85; if (club.id === 'D' && lie !== 'tee') lieF *= 0.88;
     const p = clamp(opt.power, 0.05, 1.12);
-    let e = opt.acc * sf.errF; if (p > 1) e *= 1 + (p - 1) * 6;
+    // golf-3 (Rory: "I am consistently slicing"): a small dead-on zone around the white line, and small misses curve much less
+    const a0 = Math.abs(opt.acc), aEff = Math.sign(opt.acc) * Math.max(0, a0 - 0.03) * (0.45 + 0.55 * Math.min(1, a0 / 0.15));
+    let e = aEff * sf.errF; if (p > 1) e *= 1 + (p - 1) * 6;
     const hf = club.apex / 28;
     const carryM = club.carry * YD * p * lieF * (1 + 0.018 * along * hf);
     const T = club.T * (0.55 + 0.45 * p), H = club.apex * (0.35 + 0.65 * p) * (lie === 'rough' ? 0.85 : 1);
@@ -328,8 +330,8 @@ function buildHole() {
   for (const b of h.bunkers) { holeGroup.add(flatMesh(shapePts(b).map(p => p), 0xd9c690, 0.03)); holeGroup.add(flatMesh(shrink(shapePts(b), 0.85), 0xeadcaa, 0.034)); }
   for (const w of h.water) { holeGroup.add(flatMesh(shapePts(w), 0x2d6aa3, 0.035)); stakesAlong(shapePts(w), 0xf4c20d, 9, holeGroup); }
   // tee box and markers
-  const t = h.tee; holeGroup.add(flatMesh([[t[0] - 6, t[1] - 5], [t[0] + 6, t[1] - 5], [t[0] + 6, t[1] + 6], [t[0] - 6, t[1] + 6]], 0x7cc552, 0.016));
-  for (const sx of [-3, 3]) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 8), new THREE.MeshLambertMaterial({ color: 0x2563eb })); m.position.copy(W(t[0] + sx, t[1] + 1, 0.1)); holeGroup.add(m); }
+  const t = h.tee; if (S.course.mode !== 'putt') { holeGroup.add(flatMesh([[t[0] - 6, t[1] - 5], [t[0] + 6, t[1] - 5], [t[0] + 6, t[1] + 6], [t[0] - 6, t[1] + 6]], 0x7cc552, 0.016));
+  for (const sx of [-3, 3]) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 8), new THREE.MeshLambertMaterial({ color: 0x2563eb })); m.position.copy(W(t[0] + sx, t[1] + 1, 0.1)); holeGroup.add(m); } }   // golf-3: no tee box or blue tee markers on the putting course
   // out of bounds: white stakes
   if (S.course.mode !== 'putt') stakesAlong(h.bounds, 0xffffff, 14, holeGroup);
   // trees (instanced)
@@ -361,7 +363,7 @@ function buildHole() {
   // flag and cup
   flag = new THREE.Group();
   const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 2.3, 6), new THREE.MeshLambertMaterial({ color: 0xffffff })); pole.position.y = 1.15;
-  const cloth = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 0.4), new THREE.MeshLambertMaterial({ color: 0xdc2626, side: THREE.DoubleSide })); cloth.position.set(0.3, 2.05, 0);
+  const cloth = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 0.4).translate(0.3, 0, 0), new THREE.MeshLambertMaterial({ color: 0xdc2626, side: THREE.DoubleSide })); cloth.position.set(0, 2.05, 0);   // golf-3: hinged at the pole so it turns around the pole and streams downwind
   flag.add(pole, cloth); flag.position.copy(W(h.pin[0], h.pin[1], 0)); holeGroup.add(flag);
   cupRing = new THREE.Mesh(new THREE.CircleGeometry(CUP_R, 20), new THREE.MeshBasicMaterial({ color: 0x111111 })); cupRing.rotation.x = -Math.PI / 2; cupRing.position.copy(W(h.pin[0], h.pin[1], 0.03)); holeGroup.add(cupRing);
   const cupBig = new THREE.Mesh(new THREE.RingGeometry(CUP_R * 1.02, CUP_R * 2.2, 24), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.35 })); cupBig.rotation.x = -Math.PI / 2; cupBig.position.copy(W(h.pin[0], h.pin[1], 0.029)); holeGroup.add(cupBig);
@@ -519,7 +521,7 @@ function press() {
 }
 function meterTick(dt) {
   if (S.phase === 'power') { S.meter += dt * METER_SPEED; if (S.meter >= 1.12) { S.meter = 1.12; S.power = 1.12; S.phase = 'acc'; } }
-  else if (S.phase === 'acc') { S.meter -= dt * METER_SPEED * 1.15; if (S.meter <= -0.15) { S.meter = -0.15; S.acc = -0.15; takeShot({ club: S.club, aim: S.aim, power: S.power, acc: 0.15 }); } }
+  else if (S.phase === 'acc') { S.meter -= dt * METER_SPEED * 0.8; /* golf-3: slower on the way back to the white line */ if (S.meter <= -0.15) { S.meter = -0.15; S.acc = -0.15; takeShot({ club: S.club, aim: S.aim, power: S.power, acc: 0.15 }); } }
 }
 function takeShot(o) {
   camView.pan.set(0, 0, 0);   // putting course: the view comes back to the ball for each putt
