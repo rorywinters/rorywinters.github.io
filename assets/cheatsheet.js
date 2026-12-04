@@ -4,7 +4,7 @@
 // uses the Blender sheet even inside another program's lesson (Blender parts in Unreal lessons).
 // To add a program (Unity, Godot...), add its sheets to SHEETS and a line to PROGRAMS. Every lesson updates.
 (function () {
-  var U = '/assets/unreal/', B = '/assets/blender5.3/';
+  var U = '/assets/unreal/', B = '/assets/blender5.3/', G = '/assets/godot/', F = '/assets/fusion/', C = '/assets/construct3/', P = '/assets/piskel/';
   function ic(dir, f, alt) { return '<img class="icon" src="' + dir + f + '" alt="' + alt + '">'; }
 
   var SHEETS = {
@@ -64,25 +64,163 @@
         ['Play the animation', 'The <b>Play</b> button in the Timeline at the bottom (Shortcut: Spacebar)'],
         ['Undo a mistake', '<b>Edit → Undo</b> (Shortcut: Ctrl+Z)']
       ]
+    },
+    'unity-editor': {
+      label: '🧭 Unity: Not in Play Mode',
+      title: 'Moving around the Scene view in Unity',
+      intro: 'Use these in the <b>Scene</b> view, when you are building and not playing. Move the mouse over the Scene view first.',
+      rows: [
+        ['Look around', 'Hold the <b>right</b> mouse button and move the mouse'],
+        ['Fly through the scene', 'Hold the <b>right</b> mouse button, then press <b>W A S D</b>. <b>E</b> goes up, <b>Q</b> goes down. Hold <b>Shift</b> to go faster.'],
+        ['Circle around (orbit)', 'Hold <b>Alt</b> and drag with the left mouse button'],
+        ['Slide the view (pan)', 'Hold the mouse wheel down and drag'],
+        ['Zoom in and out', 'Roll the mouse wheel'],
+        ['Find an object', 'Double-click it in the <b>Hierarchy</b> (left). Or click it and press <b>F</b> with the mouse over the Scene view.'],
+        ['Look from the top, front or side', 'Click an arrow on the <b>Scene gizmo</b> (top right of the Scene view). Click its centre cube to switch perspective and flat.'],
+        ['Hand, Move, Rotate, Scale', 'The tool buttons (Shortcut: <b>Q W E R</b>)'],
+        ['Undo a mistake', '<b>Edit → Undo</b> (Shortcut: Ctrl+Z)']
+      ]
+    },
+    'unity-game': {
+      label: '🎮 Unity: Play Mode',
+      title: 'Playing your scene in Unity',
+      intro: 'Use these after you press Play.',
+      rows: [
+        ['Start and stop playing', 'The <b>Play</b> button at the top middle (Shortcut: Ctrl+P). Click it again to stop.'],
+        ['Pause', 'The <b>Pause</b> button beside Play (Shortcut: Ctrl+Shift+P)'],
+        ['Make the game listen to you', 'Click once inside the <b>Game</b> view'],
+        ['Controls', 'Use the keys your lesson gives (often <b>W A S D</b> or the arrow keys)'],
+        ['Careful: changes in Play Mode', 'Anything you change while playing is <b>undone when you stop</b>. Stop first, then make changes.']
+      ]
+    },
+    'godot-editor': {
+      label: '🧭 Godot: Not Running',
+      title: 'Moving around the editor in Godot',
+      intro: 'Use these in the 2D or 3D view at the top middle, when you are building and not running the game.',
+      rows: [
+        ['Switch between 2D and 3D', 'The <b>2D</b> ' + ic(G, 'icon-main-2d.png', '2D button') + ' and <b>3D</b> ' + ic(G, 'icon-main-3d.png', '3D button') + ' buttons at the top middle'],
+        ['3D: look and fly', 'Hold the <b>right</b> mouse button and move the mouse, then press <b>W A S D</b> to fly. <b>E</b> up, <b>Q</b> down.'],
+        ['3D: circle around (orbit)', 'Hold the mouse wheel down and drag'],
+        ['Slide the view (pan)', '3D: hold <b>Shift</b> and the mouse wheel, then drag. 2D: hold the mouse wheel down and drag.'],
+        ['Zoom in and out', 'Roll the mouse wheel'],
+        ['Find a node', 'Click it in the <b>Scene</b> dock (top left), move the mouse over the view and press <b>F</b>'],
+        ['Select, Move, Rotate, Scale', 'Select ' + ic(G, 'icon-tool-select.png', 'Select tool') + ' · Move ' + ic(G, 'icon-tool-move.png', 'Move tool') + ' · Rotate ' + ic(G, 'icon-tool-rotate.png', 'Rotate tool') + ' · Scale ' + ic(G, 'icon-tool-scale.png', 'Scale tool') + ' (Shortcut: Q W E R)'],
+        ['Undo a mistake', '<b>Edit → Undo</b> (Shortcut: Ctrl+Z)']
+      ]
+    },
+    'godot-game': {
+      label: '🎮 Godot: Running the Game',
+      title: 'Running your game in Godot',
+      intro: 'Use these after you run the game.',
+      rows: [
+        ['Run the whole game', '<b>Run Project</b> ' + ic(G, 'icon-run-project.png', 'Run Project button') + ' at the top right (Shortcut: F5)'],
+        ['Run just this scene', '<b>Run Current Scene</b> ' + ic(G, 'icon-run-current-scene.png', 'Run Current Scene button') + ' (Shortcut: F6)'],
+        ['Make the game listen to you', 'Click once inside the game window'],
+        ['Controls', 'Use the keys your lesson gives (often the arrow keys or <b>W A S D</b>)'],
+        ['Stop', '<b>Stop</b> ' + ic(G, 'icon-stop.png', 'Stop button') + ' (Shortcut: F8), or close the game window']
+      ]
+    },
+    'scratch': {
+      label: '🧭 Scratch: Navigate',
+      title: 'Getting around Scratch',
+      intro: 'Scratch has three areas: the blocks on the left, the code area in the middle, and the Stage (where the game plays) on the right.',
+      rows: [
+        ['Start the game', 'Click the <b>green flag</b> above the Stage'],
+        ['Stop the game', 'Click the <b>red stop sign</b> beside the green flag'],
+        ['Work on a sprite', 'Click it in the <b>Sprite pane</b> under the Stage. Its code shows in the middle.'],
+        ['Add a block', 'Drag it from the left into the code area and snap it under another block'],
+        ['Delete a block', 'Drag it back to the block list on the left. Or right-click it and choose <b>Delete Block</b>.'],
+        ['Copy blocks', 'Right-click the top block and choose <b>Duplicate</b>'],
+        ['Tidy the code area', 'Right-click an empty spot in the code area and choose <b>Clean up Blocks</b>'],
+        ['Zoom the code', 'The <b>+</b>, <b>=</b> and <b>−</b> buttons at the bottom right of the code area'],
+        ['Bigger Stage', 'The <b>full screen</b> button at the top right of the Stage. Press <b>Esc</b> to come back.'],
+        ['Undo', 'Right-click an empty spot in the code area and choose <b>Undo</b>']
+      ]
+    },
+    'construct3': {
+      label: '🧭 Construct 3: Navigate',
+      title: 'Getting around Construct 3',
+      intro: 'Construct 3 runs in the browser. The Layout tab is where you place things; the Event Sheet tab is where the game rules go.',
+      rows: [
+        ['Layout or Event Sheet', 'The tabs above the middle area: <b>Layout 1</b> ' + ic(C, 'icon-layout.png', 'Layout icon') + ' and <b>Event Sheet 1</b> ' + ic(C, 'icon-event-sheet.png', 'Event Sheet icon')],
+        ['Zoom the layout', 'Hold <b>Ctrl</b> and roll the mouse wheel'],
+        ['Scroll the layout', 'Roll the mouse wheel to go up and down. Hold the mouse wheel down and drag to move any way.'],
+        ['Find an object', 'Click it in the <b>Project Bar</b> (top right) to see its properties in the <b>Properties Bar</b> (left)'],
+        ['Play the game', '<b>Preview</b> ' + ic(C, 'icon-preview.png', 'Preview button') + ' at the top (Shortcut: F5). The game opens in a new window.'],
+        ['Make the game listen to you', 'Click once inside the preview window'],
+        ['Stop the game', 'Close the preview window'],
+        ['Save', '<b>Save</b> ' + ic(C, 'icon-save.png', 'Save button') + ' (Shortcut: Ctrl+S)'],
+        ['Undo a mistake', 'Ctrl+Z']
+      ]
+    },
+    'piskel': {
+      label: '🧭 Piskel: Navigate',
+      title: 'Getting around Piskel',
+      intro: 'Tools on the far left, frames beside them, the canvas in the middle, and the Preview with its tools on the right.',
+      rows: [
+        ['Draw one pixel', '<b>Pen</b> ' + ic(P, 'icon-pen.png', 'Pen tool') + ', then click. Right-click with the Pen erases.'],
+        ['Fill an area', '<b>Paint bucket</b> ' + ic(P, 'icon-bucket.png', 'Paint bucket tool')],
+        ['Zoom the canvas', 'Roll the mouse wheel over the canvas'],
+        ['Find a pixel', 'The yellow numbers at the bottom right show the <b>column:row</b> under the mouse, counting from 0'],
+        ['Add or copy a frame', '<b>Add new frame</b> under the frames, or <b>Duplicate</b> ' + ic(P, 'icon-duplicate.png', 'Duplicate icon') + ' on a frame'],
+        ['Watch the animation', 'The <b>Preview</b> window at the top right. Its slider sets the speed (FPS).'],
+        ['Grid on and off', 'Move the mouse to the top of the Preview, then click the <b>#</b> button'],
+        ['Save and export', '<b>Save</b> ' + ic(P, 'icon-save.png', 'Save icon') + ' and <b>Export</b> ' + ic(P, 'icon-export.png', 'Export icon') + ' on the far right edge'],
+        ['Undo a mistake', 'Ctrl+Z']
+      ]
+    },
+    'fusion': {
+      label: '🧭 Fusion: Navigate',
+      title: 'Moving around in Fusion',
+      intro: 'The navigation bar at the bottom middle of the canvas has a button for each move. Move the mouse over the canvas first.',
+      rows: [
+        ['Turn the model around (orbit)', 'Hold <b>Shift</b> and the mouse wheel, then drag. Or click <b>Orbit</b> ' + ic(F, 'icon-orbit.png', 'Orbit button') + ' and drag.'],
+        ['Slide the view (pan)', 'Hold the mouse wheel down and drag. Or <b>Pan</b> ' + ic(F, 'icon-pan.png', 'Pan button') + '.'],
+        ['Zoom in and out', 'Roll the mouse wheel. Or <b>Zoom</b> ' + ic(F, 'icon-zoom.png', 'Zoom button') + '.'],
+        ['See the whole model', '<b>Fit</b> ' + ic(F, 'icon-fit.png', 'Fit button') + ' (Shortcut: F6)'],
+        ['Look straight at a face or sketch', '<b>Look At</b> ' + ic(F, 'icon-look-at.png', 'Look At button') + ', then click the face'],
+        ['Top, front or side view', 'Click a face of the <b>ViewCube</b> (top right)'],
+        ['Lost? Back to the start', 'The little house <b>Home</b> ' + ic(F, 'icon-home.png', 'Home icon') + ' by the ViewCube (it shows when the mouse is near)'],
+        ['Undo a mistake', 'Ctrl+Z, or step back in the Timeline at the bottom']
+      ]
     }
   };
 
-  // Which sheets each program uses: at the top of every lesson, and per part when the part's words match.
+  // Each program: how to spot it (lesson program, or its name in a part title), its sheets at the top,
+  // and which words in a part mean the student is about to need each sheet. Every lesson gets a sheet
+  // for every program it uses (Rory, Dec 4, 2026).
+  var ANY = /./;
   var PROGRAMS = [
-    { match: /^unreal/i, top: ['unreal-editor', 'unreal-game'], parts: [
+    { name: /unreal/i, top: ['unreal-editor', 'unreal-game'], parts: [
       ['unreal-editor', /viewport|outliner|playerstart|into the level|move tool|rotate tool|scale tool|look around|landscape mode/i],
       ['unreal-game', /\bplay\b|alt\+p|game view|w a s d|wasd/i]] },
-    { match: /^blender/i, top: ['blender'], parts: [
-      ['blender', /viewport|orbit|zoom|look around|frame selected|camera view|active camera|numpad|sidebar|edit mode|object mode|move tool|rotate tool|scale tool|\bselect\b/i]] }
+    { name: /blender/i, top: ['blender'], parts: [
+      ['blender', /viewport|orbit|zoom|look around|frame selected|camera view|active camera|numpad|sidebar|edit mode|object mode|move tool|rotate tool|scale tool|\bselect\b/i]] },
+    { name: /unity/i, top: ['unity-editor', 'unity-game'], parts: [
+      ['unity-editor', /scene view|hierarchy|inspector|move tool|rotate tool|scale tool|look around/i],
+      ['unity-game', /\bplay\b|ctrl\+p|game view/i]] },
+    { name: /godot/i, top: ['godot-editor', 'godot-game'], parts: [
+      ['godot-editor', /viewport|scene dock|\b2d\b|\b3d\b|move tool|rotate tool|scale tool|look around|inspector/i],
+      ['godot-game', /run project|run current scene|\bf5\b|\bf6\b|\bplay\b/i]] },
+    { name: /scratch/i, top: ['scratch'], parts: [['scratch', ANY]] },
+    { name: /construct/i, top: ['construct3'], parts: [['construct3', /layout|event sheet|preview|project bar|properties bar/i]] },
+    { name: /piskel/i, top: ['piskel'], parts: [['piskel', ANY]] },
+    { name: /fusion/i, top: ['fusion'], parts: [['fusion', /sketch|extrude|orbit|viewcube|canvas|look at|model|setup|toolpath/i]] }
   ];
-  var BLENDER_PART = [['blender', /./]];   // a "(Blender)" part inside another program's lesson always gets the Blender sheet
+  function progFor(text) { return PROGRAMS.filter(function (p) { return p.name.test(text); })[0]; }
 
   var css = document.createElement('style');
   css.textContent =
     '.cheatrow{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}' +
     '.cheatrow button{cursor:pointer;border:1px solid #23446e;background:#e9f0fa;color:#23446e;border-radius:8px;padding:6px 12px;font:inherit;font-size:14px;font-weight:600}' +
-    '.cheatrow button.bl{border-color:#b85a00;background:#fff1e3;color:#8a4300}' +
-    '.cheatrow button:hover{background:#23446e;color:#fff}.cheatrow button.bl:hover{background:#b85a00;color:#fff}' +
+    '.cheatrow button:hover{filter:brightness(.92)}' +
+    '.cs-blender{border-color:#b85a00!important;background:#fff1e3!important;color:#8a4300!important}' +
+    '.cs-unity{border-color:#333!important;background:#eee!important;color:#222!important}' +
+    '.cs-godot{border-color:#3d78a8!important;background:#e6f1fa!important;color:#245078!important}' +
+    '.cs-scratch{border-color:#d9861a!important;background:#fff4dc!important;color:#8a5200!important}' +
+    '.cs-construct3{border-color:#2f8a3b!important;background:#e8f6ea!important;color:#1f5e28!important}' +
+    '.cs-piskel{border-color:#7a4fd6!important;background:#f1ebfc!important;color:#4d2c96!important}' +
+    '.cs-fusion{border-color:#c25b12!important;background:#fdeee3!important;color:#87400c!important}' +
     '.cheatbg{position:fixed;inset:0;background:rgba(10,20,40,.55);z-index:9999;display:flex;align-items:flex-start;justify-content:center;padding:4vh 12px;overflow:auto}' +
     '.cheatbox{background:#fff;color:#1d2433;border-radius:12px;max-width:760px;width:100%;padding:18px 20px 20px;box-shadow:0 10px 40px rgba(0,0,0,.35)}' +
     '.cheatbox h2{margin:0 0 6px;font-size:22px}.cheatbox p{margin:0 0 12px;color:#4a5468}' +
@@ -109,28 +247,29 @@
     var r = document.createElement('div'); r.className = 'cheatrow';
     kinds.forEach(function (k) {
       var b = document.createElement('button'); b.type = 'button'; b.textContent = SHEETS[k].label;
-      if (/^blender/.test(k)) b.className = 'bl';
+      b.className = 'cs-' + k.split('-')[0];
       b.addEventListener('click', function () { open(k); }); r.appendChild(b);
     });
     return r;
   }
   function uniq(a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }); }
 
-  var prog = document.body.getAttribute('data-program') || '';
-  var cfg = PROGRAMS.filter(function (p) { return p.match.test(prog); })[0];
-  var anyBlenderPart = false;
+  var lessonProg = progFor(document.body.getAttribute('data-program') || '');
+  var used = lessonProg ? [lessonProg] : [];
   Array.prototype.forEach.call(document.querySelectorAll('details.part'), function (d) {
     var h = d.querySelector('summary h2'), title = h ? h.textContent : '';
     if (!/^(Part|Bonus|Extra)\b/i.test(title)) return;   // not Troubleshooting
-    var isB = /\(Blender\)/i.test(title); if (isB) anyBlenderPart = true;
-    var rules = isB ? BLENDER_PART : (cfg ? cfg.parts : []);
+    // A part that names another program in its title, e.g. "(Blender)" or "Draw the sprites in Piskel", uses that program's sheets.
+    var p = progFor(title.replace(/^(Part|Bonus|Extra)[^·]*·/i, '')) || lessonProg; if (!p) return;
+    if (used.indexOf(p) < 0) used.push(p);
     var body = d.querySelector('.body'); if (!body) return;
     var text = body.textContent;
-    var kinds = uniq(rules.filter(function (r) { return r[1].test(text); }).map(function (r) { return r[0]; }));
+    // a part in a different program from the lesson always gets that program's sheets, since switching is the hard bit
+    var kinds = p !== lessonProg ? p.top.slice() : uniq(p.parts.filter(function (r) { return r[1].test(text); }).map(function (r) { return r[0]; }));
     if (kinds.length) body.insertBefore(row(kinds), body.firstChild);
   });
-  // Top of the lesson: the program's own sheets, plus Blender's if the lesson has Blender parts.
-  var top = cfg ? cfg.top.slice() : []; if (anyBlenderPart && top.indexOf('blender') < 0) top.unshift('blender');
+  // Top of the lesson: a sheet for every program the lesson uses.
+  var top = []; used.forEach(function (p) { top = top.concat(p.top); }); top = uniq(top);
   var header = document.querySelector('#lesson header, .wrap header');
   if (top.length && header) header.parentNode.insertBefore(row(top), header.nextSibling);
 })();

@@ -269,7 +269,7 @@
     document.body.setAttribute('data-program', meta.program || '');
     var le = document.createElement('script'); le.src = base + 'assets/lesson-end.js?v=20261201d'; document.body.appendChild(le);
     // Navigate cheat sheets for every program that has one (Script 5, assets/cheatsheet.js decides where the buttons go).
-    var cs = document.createElement('script'); cs.src = base + 'assets/cheatsheet.js?v=20261204b'; document.body.appendChild(cs);
+    var cs = document.createElement('script'); cs.src = base + 'assets/cheatsheet.js?v=20261204c'; document.body.appendChild(cs);
   }).catch(function () { root.innerHTML = '<p>Sorry, this lesson could not be loaded.</p>'; });
 })();
 
