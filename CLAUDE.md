@@ -23,3 +23,7 @@ Rory's lessons are now split into TWO sites / phone apps. Both are GitHub Pages 
 9. Every lesson ends with **⌂ Home** and **Next Lesson →** buttons (`assets/lesson-end.js`). lesson.md pages get them automatically; a new hand-built HTML lesson must add `<script src="/assets/lesson-end.js?v=20261201d" defer></script>` before `</body>`. Next Lesson follows the program's numbering in `lessons.json`, so keep that list right.
 10. **Stock install only, no add-ons or extensions** (Rory, Dec 1, 2026): every lesson must run on the stock program as installed (Blender lessons on stock Blender 5.3 or 5.2). Never ask students to install or switch on an add-on, extension, asset library or theme.
 11. **Blender 5.2 stays as it is** (Rory, Dec 3, 2026): don't rename, renumber, regroup, move or remove the Blender 5.2 lessons (folder `blender/`). Students use it until about February or March 2027. To bring a 5.2 lesson into 5.3, make a new copy under `blender5.3/` and rewrite it there (as with the Snowman); leave the 5.2 original untouched.
+
+## Version badge (Dec 4, 2026)
+
+12. Every page shows a small **v###** at the top right (`assets/version.js`, loaded by `assets/nav.js`; pages without nav.js load `/assets/version.js` directly). **On every push, add 1 to `SITE_VERSION` in `assets/version.js` and set `SITE_VERSION_DATE`**, and tell Rory the new number. Any new hand-built page that doesn't load nav.js must add `<script src="/assets/version.js" defer></script>` before `</body>`.

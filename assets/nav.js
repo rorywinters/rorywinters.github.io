@@ -21,6 +21,8 @@
 // ==========================================================
 (function () {
   if (window.__siteNav) return; window.__siteNav = true;
+  // Dec 4, 2026: small v### site version badge, top right of every page (assets/version.js)
+  if (!window.__siteVersionBadge) { const vs = document.createElement('script'); vs.src = '/assets/version.js'; document.head.append(vs); }
   // Dec 3, 2026: when the visit started on the WIS site, every link to this site's home page goes back to WIS (assets/sitehome.js)
   if (!window.__siteHome) { const sh = document.createElement('script'); sh.src = '/assets/sitehome.js?v=2'; document.head.append(sh); }
   const path = location.pathname.replace(/index\.html$/, '');
