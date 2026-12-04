@@ -1,5 +1,7 @@
 // ==========================================================
 //  ROAD READY - PROGRAM 7 (browser driving simulator, Three.js)
+//  build 47 (Dec 4 2026): the car's START STEPS arrows (seatbelt, then brake + shift out of Park) live here now, so the
+//  multiplayer page gets them too (tiltdrive.js keeps only the motorcycle's helmet step).
 //  build feel (build 33, Rory after trying the country road): small A / D corrections at highway speed with a
 //  gentle road-crown + wind drift; STICKY GAS (the speed hold bleeds off slowly, a brake tap slows then holds);
 //  D / 4th gear can now reach highway speed; loose, under-damped GRAVEL handling with side-slip, a gravel road that
@@ -3289,7 +3291,7 @@ function shift(g) {
   if (P.trans === 'manual') {
     if (!(P.clutch || keyClutch) || wrongWay) { beep(140, 0, 0.3, 0.12, 'sawtooth'); msg('GRIND!', 1.5); return; }
   } else if (wrongWay) { msg('Stop before shifting into ' + g, 2); return; }
-  else if (P.gear === 'P' && !(P.brake || keyBrake || (P.tilt && P.tilt.fwd < -0.1))) { msg('Hold the brake to shift out of Park', 2.5); return; }   // P4 (build tilt: tilt back = holding the brake)
+  else if (P.gear === 'P' && !(P.brake || keyBrake || (P.tilt && P.tilt.fwd < -0.1) || pdBraking())) { msg('Hold the brake to shift out of Park', 2.5); return; }   // P4 (build tilt: tilt back = holding the brake)
   P.gear = g;
 }
 function shiftStep(k) {
@@ -4652,6 +4654,21 @@ if ((new URLSearchParams(location.search).get('course') || '').toLowerCase() ===
 if ((new URLSearchParams(location.search).get('course') || '').toLowerCase() === 'oneway') startOneWay();   // build oneway: ?course=oneway
 if ((new URLSearchParams(location.search).get('course') || '').toLowerCase() === 'challenge') CH.open();   // build challenge: ?course=challenge
 { const u = new URLSearchParams(location.search); if ((u.get('course') || '').toLowerCase() === 'parallel') startParallel((u.get('level') || '').toLowerCase(), (u.get('round') || '').toLowerCase()); }   // PARA: ?course=parallel[&level=learner|standard|roadtest][&round=big|tight|left|uphill|downhill]
+// build 47 (Rory, Dec 4 2026): "even in the car simulators, if you're supposed to put your seatbelt on, have the flashing
+// arrow go through the sequence of events that have to happen before you can start doing something."
+// Yellow START STEPS arrows (/assets/startsteps.js): 0 (phone), SEATBELT, then hold the brake and shift out of Park
+// (manual: hold the clutch and pick 1st). Every new drive / course starts this way (resetPlayer: belt off, in Park).
+// The motorcycle (road-ready-moto) keeps its own steps: these are for the car only.
+if (!VEH) (window.StartStepsQ = window.StartStepsQ || []).push({ blocked: () => overlayOpen() || !!(MPH && MPH.lobby) || P.done || P.failed, steps: [
+  { id: 'belt', el: '#beltBtn', need: () => !P.belt, text: 'Buckle your <b>SEATBELT</b> first.', key: 'Press <kbd>K</kbd> to buckle your <b>SEATBELT</b>.' },
+  { id: 'gear', at: 'left', el: () => document.querySelector('#shifter [data-g="' + rrFirstGear() + '"]'),
+    need: () => P.trans === 'manual' ? P.gear === 'N' : P.gear === 'P',
+    text: () => P.trans === 'manual' ? 'Hold the <b>CLUTCH</b>, then tap <b>' + rrFirstGear() + '</b>' + (rrFirstGear() === 'R' ? ' (reverse).' : ' (first gear).')
+      : 'Hold the <b>BRAKE</b>, then tap <b>' + rrFirstGear() + '</b>' + (rrFirstGear() === 'R' ? ' (reverse) to back out.' : ' (drive).'),
+    key: () => P.trans === 'manual' ? 'Hold <kbd>C</kbd> (clutch) and press <kbd>' + rrFirstGear() + '</kbd>' + (rrFirstGear() === 'R' ? ' (reverse).' : ' (first gear).')
+      : 'Hold <kbd>S</kbd> (brake) and press <kbd>' + (rrFirstGear() === 'R' ? 'R' : 'G') + '</kbd>: shift into ' + (rrFirstGear() === 'R' ? 'reverse.' : 'drive.') }] });
+function pdBraking() { try { const t = window.PhoneDrive && PhoneDrive.sliderOn() && PhoneDrive.throttle(); return !!(t && t.held && t.v < -0.05); } catch (e) { return false; } }   // build 47: phone slider held on BRAKE counts before the drive has started
+function rrFirstGear() { return SCENARIO === 'lotback' ? 'R' : P.trans === 'manual' ? '1' : 'D'; }
 window.ROAD = { gapTooSmall, lotCar, get WALK() { return WALK; }, PARKED, LOT, B, checkMirror, shift, get keyClutch() { return keyClutch; }, set keyClutch(v) { keyClutch = v; }, P, get AI() { return AI; }, get PEDS() { return PEDS; }, NODES, act, buildPath, blockReason, LINE, CAR_HALF, start: () => start(),
   SIG, RB, SIG_NODE, RB_NODE, lightFor, sigPhase, rbBlocked, ringVehicles, spawnCar, removeCar, pedBlocks, spawnPed, oncomingFor, redRightBlocked, pathPos, legAng, angOf, wrap2,
   get now() { return now; }, get SCENARIO() { return SCENARIO; }, get STOPS_TO_FINISH() { return planTotal(); }, testFail: (t, w) => fail(t, w), get HOME() { return { x: homeX(), z: B, a: HOME_A, b: HOME_B }; }, makePlan, onRoad, reset,

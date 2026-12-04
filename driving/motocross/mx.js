@@ -1,5 +1,5 @@
 // ==========================================================
-//  MOTOCROSS PRACTICE - V2 (build mx-2, DRAFT)  ·  mx-37/38 Dec 4 2026: start-step arrows, lessons 1-6 three times as long, phone: tilt steering by default, extra buttons hide while riding
+//  MOTOCROSS PRACTICE - V2 (build mx-2, DRAFT)  ·  mx-40 Dec 4 2026: every new lesson starts with the bike shut down (quick startup with the arrows, the 0 and settings kept), laptops get key notes  ·  mx-37/38 Dec 4 2026: start-step arrows, lessons 1-6 three times as long, phone: tilt steering by default, extra buttons hide while riding
 //  mx-2: controller map on screen (Settings > Controller: Auto / Xbox / PlayStation / Generic; KEYS button),
 //   hold-to-stand (hold Numpad 8 or top-row 7, controller X, phone STAND; let go = sit; E = backup toggle).
 //  Rory: "a dirt plot that's just kind of like a motocross track. Then you could have a
@@ -33,7 +33,7 @@ const toward = (x, t, r) => (Math.abs(t - x) <= r ? t : x + Math.sign(t - x) * r
 const fmtT = (t) => { const m = Math.floor(t / 60), s = t - m * 60; return m + ':' + (s < 10 ? '0' : '') + s.toFixed(1); };
 
 // ---------- settings (saved in this browser; ?mode=test etc. override) ----------
-const SET = Object.assign({ ovalDir: 'left', bike: '250', diff: 'learner', mode: 'practice', cam: 'chase', zoom: 'normal', sound: 'on', touch: 'auto', pad: 'auto', keys: 'on' },
+const SET = Object.assign({ ovalDir: 'left', bike: '250', diff: 'learner', mode: 'practice', cam: 'chase', zoom: 'normal', sound: 'on', touch: 'auto', pad: 'auto', keys: 'on', gauge: 'off' },
   (() => { try { return JSON.parse(localStorage.getItem('mx-settings') || '{}'); } catch (e) { return {}; } })());
 for (const k of Object.keys(SET)) if (Q.get(k)) SET[k] = Q.get(k);
 if (SET.pad === 'standard') SET.pad = 'auto';                          // mx-1 setting names
@@ -421,7 +421,7 @@ function putBack() {
 // ==========================================================
 const MISTAKES = [], FALLS = [], lastM = {};
 function mistake(title, why, always) {
-  if (L.done) return false;
+  if (L.done || P.ekill) return false;          // mx-40: nothing counts while an emergency KILL brings the bike to a stop
   const t = L.t;
   if (lastM[title] !== undefined && t - lastM[title] < 6) return false;
   lastM[title] = t;
@@ -622,7 +622,7 @@ const LESSONS = [
       if (learner()) { const pts = []; for (let x = 32; x <= WEAVE.finish; x += 0.5) pts.push([x, weaveZ(x)]); chalkLine(pts, 0x9bd1ff, 0.12, true); }
       L.stats.maxLean = 0;
     },
-    goal() { const n = L.f.cones.filter(c => c.done).length; return trainTag('Pass') + '<b>Weave:</b> first cone on your RIGHT, then LEFT, RIGHT ... (' + n + ' of 5)<small>Gentle leans, under 25°. Watch the lean gauge. The blue dashes show a good line (Learner).</small>'; },
+    goal() { const n = L.f.cones.filter(c => c.done).length; return trainTag('Pass') + '<b>Weave:</b> first cone on your RIGHT, then LEFT, RIGHT ... (' + n + ' of 5)<small>Gentle leans, under 25°.' + (gaugeOn() ? ' Watch the lean gauge.' : '') + ' The blue dashes show a good line (Learner).</small>'; },
     tick() {
       L.stats.maxLean = Math.max(L.stats.maxLean, Math.abs(P.lean) / DEG);
       if (Math.abs(P.lean) > 28 * DEG) mistake('Too much lean for a weave', 'A cone weave needs only small, gentle leans. Start each lean a little earlier and use less.');
@@ -689,7 +689,7 @@ const LESSONS = [
   { id: 'flat', n: 5, name: 'Flat turns: lean, less throttle', short: 'Slow first, sit, gentle throttle',
     info: 'Flat turn 1 has no bank. Slow down BEFORE it (to about 20 to 25 km/h), SIT down, lean, and roll the throttle on gently. Too much throttle while leaned over makes the back wheel slide out. You ride it 3 times.',
     setup() { spawnTrack(ROLLERS.s1 + 1); L.f.finish = FLAT1.s1 + 12 - (ROLLERS.s1 + 1); L.f.entry = null; trackLine(FLAT1.s1 + 12, 0xffffff); trackLine(FLAT1.s0 - 2, 0xffd84a, 0.15); },
-    goal() { return trainTag('Pass') + '<b>Flat turn:</b> slow to about 20 to 25 km/h before the yellow line, sit, lean, gentle throttle' + (L.f.entry !== null ? ' · entry speed <b>' + Math.round(L.f.entry) + ' km/h</b>' : '') + '<small>Watch the gauge: no bank here, so the grip limit is lower than in a berm.</small>'; },
+    goal() { return trainTag('Pass') + '<b>Flat turn:</b> slow to about 20 to 25 km/h before the yellow line, sit, lean, gentle throttle' + (L.f.entry !== null ? ' · entry speed <b>' + Math.round(L.f.entry) + ' km/h</b>' : '') + '<small>' + (gaugeOn() ? 'Watch the gauge: no' : 'No') + ' bank here, so the grip limit is lower than in a berm.</small>'; },
     tick() {
       offTrack();
       const pg = progress();
@@ -946,6 +946,14 @@ function startLesson(id) {
   T.gate.set(def.id === 'lap' ? 0 : 1);
   $('count').hidden = true;
   def.setup();
+  // mx-40 (Rory, Dec 4 2026): "When I change my lesson, weird things happen with the settings... It's probably best to just
+  // go through a quick startup. It's only 3 buttons." Every lesson starts with the engine off and the kill switch OFF;
+  // the lesson waits (clock and gate countdown held) until the engine runs. Settings and the phone's 0 are kept.
+  // The FIRST lesson (it teaches the startup) starts from scratch, 0 included. The race keeps the host's countdown.
+  if (def.id !== 'ride' && def.id !== 'race') { P.engine = false; P.kill = 'off'; L.wait = true; } else L.wait = false;
+  if (def.id === 'race') { P.engine = false; P.kill = 'off'; }
+  if (def.id === 'ride' && PD && PD.resetZero) PD.resetZero();
+  if (window.StartSteps) window.StartSteps.rearm();
   P.gasK = 0;
   AUTO.plan = null;
   $('lessonSel').value = def.id;
@@ -994,7 +1002,7 @@ function trackPlan(s0, s1) {
 }
 function autoStep() {
   if (!AUTO.on || !L.def) return;
-  if (L.def.id === 'ride') { if (P.kill !== 'run') toggleKill(); else if (!P.engine) startEngine(); }
+  if (L.def.id === 'ride' || L.def.id === 'race' || L.wait) { if (P.kill !== 'run') toggleKill(); else if (!P.engine) startEngine(); }
   if (!AUTO.plan) { AUTO.plan = L.def.plan(); AUTO.i = 0; }
   const pl = AUTO.plan, pts = pl.pts;
   // nearest point ahead
@@ -1037,7 +1045,20 @@ function autoStep() {
 //  ACTIONS
 // ==========================================================
 const S = { paused: false };
-function toggleKill() { P.kill = P.kill === 'run' ? 'off' : 'run'; if (P.kill === 'off' && P.engine) { P.engine = false; say('Kill switch OFF: engine stopped', 1.6); } else say('Kill switch: ' + (P.kill === 'run' ? 'RUN' : 'OFF'), 1.3); haptic('tap'); }
+// mx-40 (Rory, Dec 4 2026): "Maybe a kill switch in case things are going horribly wrong and you want to kill the game and
+// shut the bike off." KILL while the engine runs (phone KILL button, K, controller kill) = emergency stop: engine off at
+// once and the bike brakes itself gently to a stop (no mistakes, no points lost). Then the arrows: KILL to RUN, START.
+function toggleKill() {
+  P.kill = P.kill === 'run' ? 'off' : 'run';
+  if (P.kill === 'off' && P.engine) { P.engine = false; P.ekill = P.v > 0.4; say(P.ekill ? 'KILL: engine off. Braking to a stop.' : 'Kill switch OFF: engine stopped', 1.8); }
+  else say('Kill switch: ' + (P.kill === 'run' ? 'RUN' : 'OFF'), 1.3);
+  haptic('tap');
+}
+function ekillInp(inp) {                     // mx-40: after an emergency KILL, gentle braking until stopped (the rider can still steer)
+  if (!P.ekill) return inp;
+  if (P.v < 0.3 || P.fallen || P.engine) { P.ekill = false; return inp; }
+  inp.gas = 0; inp.front = Math.max(inp.front, 0.35); inp.rear = Math.max(inp.rear, 0.35); return inp;
+}
 function startEngine() {
   startAudio();
   if (P.engine) return say('The engine is already running', 1.2);
@@ -1278,9 +1299,12 @@ const PD = window.PhoneDrive || null;
 if (PD) { PD.init({ mode: 'oneway', fwdLabel: '▲ GAS', turnSwap: true }); PD.buildSettings($('pdBox')); }
 // mx-37 (Rory, Dec 4 2026): flashing yellow START STEPS arrows (/assets/startsteps.js): 0 (zero the phone), KILL to RUN,
 // then START. Each one goes away when it's done; once the engine is running they stop until the kill switch / engine is off again.
+// mx-40 (Rory, Dec 4 2026): on a laptop (no phone buttons) the note names the key instead.
 (window.StartStepsQ = window.StartStepsQ || []).push({ blocked: () => anyCard() || !!S.paused || !L.def || L.done, steps: [
-  { id: 'kill', el: '#killT', need: () => P.kill !== 'run', text: 'Flip the <b>KILL</b> switch to <b>RUN</b> (on). Then you can start the bike.' },
-  { id: 'start', el: '#startT', need: () => !P.engine, text: 'Tap <b>START</b> to start the engine.' }] });
+  { id: 'kill', el: '#killT', need: () => P.kill !== 'run', text: 'Flip the <b>KILL</b> switch to <b>RUN</b> (on). Then you can start the bike.',
+    key: () => KT('Press <kbd>{KILL}</kbd>: flip the <b>KILL</b> switch to <b>RUN</b>.'), keyEl: '#eng' },
+  { id: 'start', el: '#startT', need: () => !P.engine, text: 'Tap <b>START</b> to start the engine.',
+    key: () => KT('Press <kbd>{START}</kbd> to <b>START</b> the engine.'), keyEl: '#eng' }] });
 function readTilt() {
   if (TILT.ext) return TILT.ext;
   const Tl = TILT.lib; if (!Tl || !Tl.read) return null;
@@ -1485,7 +1509,13 @@ function beep() {
 //  HUD: lean gauge (with the grip limit for the surface and bank under you), speed, body, engine
 // ==========================================================
 const lcv = $('leanCv'), lg = lcv.getContext('2d');
+// mx-40 (Rory, Dec 4 2026): "I don't know if we need that lean thing that's in the middle centre at the bottom... try
+// turning that off. You don't have to throw it away". Settings > LEAN GAUGE: OFF (default) / ON. Lesson 3 (hold a steady
+// lean, "needle steady") still shows it, because that lesson is about the needle.
+function gaugeOn() { return SET.gauge === 'on' || L.id === 'circle'; }
 function drawGauge() {
+  document.body.classList.toggle('mxGauge', gaugeOn());
+  if (!gaugeOn()) return;
   const W = 500, H = 280, cx = 250, cy = 250, R = 205;
   lg.clearRect(0, 0, W, H);
   lg.fillStyle = 'rgba(14,18,24,.82)'; lg.beginPath(); lg.arc(cx, cy, R + 30, Math.PI, 0); lg.lineTo(cx + R + 30, cy + 26); lg.lineTo(cx - R - 30, cy + 26); lg.closePath(); lg.fill();
@@ -1527,11 +1557,11 @@ function hud(dt) {
   $('thrBar').firstChild.style.height = Math.round(P.gas * 100) + '%'; $('fbBar').firstChild.style.height = Math.round(P.front * 100) + '%'; $('rbBar').firstChild.style.height = Math.round(P.rear * 100) + '%';
   const cs = $('cs'); cs.classList.toggle('on', !!P.counter); if (P.counter) cs.textContent = 'COUNTER-STEER: push the ' + (P.counter < 0 ? 'RIGHT' : 'LEFT') + ' grip to lean ' + (P.counter < 0 ? 'right' : 'left');
   const w = $('warn'); w.textContent = KT(P.warn || ''); w.classList.toggle('on', !!P.warn && !P.fallen);
-  if (L.def && !L.done) $('goal').innerHTML = KT(L.def.goal());
+  if (L.def && !L.done) $('goal').innerHTML = KT(L.wait ? '<b>Start the bike:</b> kill switch to RUN (<kbd>{KILL}</kbd>), then START (<kbd>{START}</kbd>)<small>Then: ' + L.def.short + '</small>' : L.def.goal());
   if (L.id === 'lap' || L.id === 'free') $('lapChip').textContent = 'Lap ' + fmtT(L.f.lapT || 0);
   const st = $('standT'); if (st) { st.classList.toggle('on', P.stand); st.textContent = P.stand ? 'STANDING (tap to sit)' : 'TAP: STAND'; }
   const sb = $('startT'); if (sb) { sb.textContent = P.engine ? 'STOP' : 'START'; sb.classList.toggle('stop', !!P.engine); }
-  const kt = $('killT'); if (kt) kt.textContent = 'KILL: ' + (P.kill === 'run' ? 'RUN' : 'OFF');
+  const kt = $('killT'); if (kt) kt.textContent = P.engine ? 'KILL' : 'KILL: ' + (P.kill === 'run' ? 'RUN' : 'OFF');   // mx-40: a small red emergency KILL while running
   // mx-38 (Rory, Dec 4 2026): "get rid of all the other controls that aren't going to be needed once the person starts
   // driving". Phone only: with the engine running, KILL, TURN TO STEER and the LEAN pad (if turn-to-steer is on) hide;
   // START / STOP and 0 hide while moving; PICK UP shows only after a fall. They all come back when the bike stops / engine is off.
@@ -1636,11 +1666,15 @@ function bikeFrame(dt) {
 const FIX = 1 / 120;
 function simStep(dt) {
   simT += dt;
-  if (L.done) { standTick(); const inp = readInputs(dt); physStep(dt, inp); return; }
+  if (L.done) { standTick(); const inp = ekillInp(readInputs(dt)); physStep(dt, inp); return; }
+  if (L.wait) {                               // mx-40: hold the lesson until the bike is started
+    if (P.engine) L.wait = false;
+    else { autoStep(); standTick(); physStep(dt, ekillInp(readInputs(dt))); return; }
+  }
   L.t += dt;
   autoStep();
   standTick();
-  const inp = readInputs(dt);
+  const inp = ekillInp(readInputs(dt));
   physStep(dt, inp);
   if (L.def && !P.fallen) { if (L.def.tick(dt)) finishLesson(); }
 }
@@ -1714,6 +1748,9 @@ resetBike(PAD_LANE.x0, PAD_LANE.z, 90 * DEG, { engine: false, kill: 'off' });
 L.def = LESSONS[0]; L.id = 'ride'; L.def.setup();
 const boot = setupMenus();
 setupTouch(); setupTilt(); setupVibration();
+{ const gb = $('gaugeBtn');                // mx-40: Settings > LEAN GAUGE
+  if (gb) { const pg = () => { gb.textContent = 'LEAN GAUGE: ' + (SET.gauge === 'on' ? 'ON' : 'OFF'); gb.classList.toggle('on', SET.gauge === 'on'); };
+    gb.onclick = () => { SET.gauge = SET.gauge === 'on' ? 'off' : 'on'; saveSet(); pg(); }; pg(); } }
 if (boot.want && Q.get('go') === '1') startLesson(boot.want.id);
 requestAnimationFrame(frame);
 

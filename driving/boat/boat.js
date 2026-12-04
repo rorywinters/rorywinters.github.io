@@ -1,5 +1,5 @@
 // ==========================================================
-//  BOAT READY - SMALL PLEASURE BOAT SIMULATOR - V5  (script #6, build bt-5, Dec 4 2026: phone controls, labels, PRACTICE / TEST)
+//  BOAT READY - SMALL PLEASURE BOAT SIMULATOR - V6  (script #6, build bt-6 Dec 4 2026: every lesson starts with the engine off, arrows for the checklist and START, laptops get a key note; build bt-5, Dec 4 2026: phone controls, labels, PRACTICE / TEST)
 //  V5 Rory (Dec 4 2026, phone sideways, Lesson 7): "there's a whole bunch of markers that are all jumbled together"
 //  -> VOCAB labels are pushed apart every frame, with leader lines (labels.js). "the controls for the boat don't
 //  respond fast enough. They should be way more responsive. You can still have a dead spot where the phone is kind
@@ -184,8 +184,15 @@ if (matchMedia('(pointer: coarse)').matches || /[?&]pd=1\b/.test(location.search
 // bt-2 (Rory, Dec 3 2026): "turns the wrong way when you tilt the phone" -> starts SWAPPED, same as the dirt bike
 try { if (window.PhoneDrive) PhoneDrive.init({ mode: 'twoway', fwdLabel: '▲ FWD', revLabel: 'REV ▼', knob: ['FWD', 'REV', 'N'], turnSwap: true }); } catch (e) {}
 // Dec 4 2026 (Rory): flashing yellow START STEPS arrows (/assets/startsteps.js, loaded by phonedrive.js): 0 first, then these in order.
+// bt-6 (Rory, Dec 4 2026: "a little yellow arrow will point to what needs to be pressed in the order that it needs to be
+// pressed for the simulators to start"): Lesson 1 also walks through the pre-departure checklist (arrow inside the card),
+// and every lesson now starts with the engine off (quick START with the arrow; the 0 and settings are kept).
 (window.StartStepsQ = window.StartStepsQ || []).push({ steps: [
-  { id: 'start', el: '#startT', need: () => !P.engine, text: 'Tap <b>START</b> to start the engine.' }] });
+  { id: 'ck', over: true, el: () => document.querySelector('#checkBox .ck:not(.on)'), need: () => !!(L.def && L.def.start.fresh && !checklistDone()),
+    text: 'Tap each item on the <b>pre-departure check</b> when it\'s done.' },
+  { id: 'ckdone', over: true, el: '#ckDone', need: () => !$('checkCard').hidden && checklistDone(), text: 'All checked. Tap <b>DONE</b>.' },
+  { id: 'start', el: '#startT', need: () => !P.engine, text: 'Lever in neutral, then tap <b>START</b> to start the engine.',
+    key: 'Press <kbd>K</kbd> to <b>START</b> the engine (lever in neutral).', keyEl: '#eng' }] });
 // ---------- bt-5: the phone as the controller ----------
 // Rory (Dec 4 2026): "the controls for the boat don't respond fast enough. They should be way more responsive.
 // You can still have a dead spot where the phone is kind of vertical and stopping."
@@ -361,18 +368,21 @@ function stepDef() { return L.def && L.def.steps[L.step]; }
 function startLesson(i) {
   L.idx = i; L.def = LESSONS[i]; L.step = 0; L.t = 0; L.stepT = 0; L.done = false; L.running = true; L.buoySeen = {}; L.enc && removeEnc(); L.enc = null;
   const s = L.def.start;
-  Object.assign(P, { x: s.x, z: s.z, h: s.h, u: 0, v: 0, r: 0, lever: 0, wheel: 0, engine: !!s.engine, crash: 0, dist: 0, revDist: 0, turnAcc: 0, lastH: s.h });
+  // bt-6: every lesson starts with the engine off (start steps arrows); the lesson waits until it runs (L.wait)
+  Object.assign(P, { x: s.x, z: s.z, h: s.h, u: 0, v: 0, r: 0, lever: 0, wheel: 0, engine: false, crash: 0, dist: 0, revDist: 0, turnAcc: 0, lastH: s.h });
   P.lanyard = !s.fresh; P.pfd = !s.fresh; P.check = {}; if (!s.fresh) CHECK.forEach(c => P.check[c.id] = true);
   L.wind = s.wind || 0; crumbs.length = 0; TR.reset(); points = 0; mistakes.length = 0; for (const k in cool) delete cool[k];
   $('ptsChip').textContent = 'Points: 0'; $('ptsChip').classList.remove('bad'); $('mistBtn').innerHTML = '✗<span class="lg"> MISTAKES</span> (0)';
   $('lessonSel').value = String(i); $('startCard').hidden = true; $('doneCard').hidden = true; $('tip').hidden = true;
+  L.wait = !!s.engine;
   updateCrew(); stepBegin();
+  if (window.StartSteps) window.StartSteps.rearm();
   try { history.replaceState(null, '', location.pathname + '?lesson=' + (i + 1)); } catch (e) {}
 }
 function stepBegin() {
   const st = stepDef(); L.stepT = 0; P.revDist = 0; P.turnAcc = 0;
   if (!st) return finish();
-  $('goal').innerHTML = `<b>${SET.mode === 'test' ? 'TEST · ' : ''}Lesson ${L.def.n} · step ${L.step + 1} of ${L.def.steps.length}</b> ${st.text}`; $('goal').hidden = false;
+  $('goal').innerHTML = `<b>${SET.mode === 'test' ? 'TEST · ' : ''}Lesson ${L.def.n} · step ${L.step + 1} of ${L.def.steps.length}</b> ${L.wait ? '<b>START</b> the engine first (lever in neutral). Then: ' : ''}${st.text}`; $('goal').hidden = false;
   if (st.t === 'check') openChecklist();
   if (st.t === 'enc') { removeEnc(); L.enc = { kind: st.kind, armed: false, done: false }; }
   if (st.t === 'dock') { marker.visible = true; marker.position.set(DOCK.slipX, 0, DOCK.slipZ); }
@@ -648,6 +658,7 @@ function buoyTip(b) { const i = BUOY_INFO[b.type]; if (!i || SET.mode === 'test'
 // ---------- lesson step checks ----------
 function lessonStep(dt) {
   if (!L.running) return;
+  if (L.wait) { if (!P.engine) return; L.wait = false; stepBegin(); }    // bt-6: the lesson (and its clock) waits for START
   L.t += dt; L.stepT += dt;
   const st = stepDef(); if (!st) return;
   const d = st.x !== undefined ? Math.hypot(P.x - st.x, P.z - st.z) : 0;

@@ -1,5 +1,5 @@
 // ==========================================================
-//  BALE READY - FARM LOADER (BALE GRAPPLE) SIMULATOR - bl1 (build 20261203-bl1)
+//  BALE READY - FARM LOADER (BALE GRAPPLE) SIMULATOR - bl1 (build 20261203-bl1)  ·  bl5 Dec 4 2026: START STEPS key notes on laptops (pointing at the dash), arrows again on every new lesson
 //  Rory (Nov 30 2026): "Make a loader tractor with the grapple fork for picking up bales on the farm."
 //  Spec from that chat: an original utility tractor with a front-end loader and a bale grapple (tines + hydraulic
 //  top clamp), F / N / R shuttle, a loader JOYSTICK shown on screen (forward = lower, back = raise, left = curl,
@@ -608,6 +608,7 @@ function startLesson(n) {
   if (VOC.on) toggleVocab();
   setView('cab');
   enterStep();
+  if (window.StartSteps) window.StartSteps.rearm();   // bl5 (Dec 4 2026): each lesson starts shut down (belt off, park brake on): arrows again
   try { history.replaceState(null, '', location.pathname + '?lesson=' + n); } catch (e) { }
 }
 const txt = (v) => typeof v === 'function' ? v() : (v || '');
@@ -800,8 +801,8 @@ const PD = window.PhoneDrive || null;
 if (PD) { try { PD.init({ mode: 'twoway', turnSwap: true }); PD.buildSettings($('pdBox')); } catch (e) { } }
 // Dec 4 2026 (Rory): flashing yellow START STEPS arrows (/assets/startsteps.js, loaded by phonedrive.js): 0 first, then these in order.
 (window.StartStepsQ = window.StartStepsQ || []).push({ steps: [
-  { id: 'belt', el: '#tBelt', need: () => !T.belt, text: 'Put your <b>BELT</b> on first.' },
-  { id: 'park', el: '#tPark', need: () => T.park, text: 'Tap <b>PARK</b> to release the park brake.' }] });
+  { id: 'belt', el: '#tBelt', need: () => !T.belt, text: 'Put your <b>BELT</b> on first.', key: 'Press <kbd>B</kbd> to put your <b>SEATBELT</b> on.', keyEl: '#dBelt' },
+  { id: 'park', el: '#tPark', need: () => T.park, text: 'Tap <b>PARK</b> to release the park brake.', key: 'Press <kbd>Space</kbd> to release the <b>PARK BRAKE</b>.', keyEl: '#dPark' }] });
 
 // ---------- game controller (USB or Bluetooth) ----------
 // The browser Gamepad API, auto-detected (same approach as Sky Ready): 'standard' layout (Xbox / PlayStation / most others).

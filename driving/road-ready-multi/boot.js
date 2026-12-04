@@ -1,5 +1,7 @@
 // ==========================================================
-//  ROAD READY MULTIPLAYER - BOOT - B1 (multi build 2)
+//  ROAD READY MULTIPLAYER - BOOT - B2 (Dec 4 2026: loads /assets/startsteps.js so the car's yellow START STEPS arrows
+//  (seatbelt, brake + shift out of Park, registered by sim.js) show here too; Rory: "make it a script, that a little
+//  yellow arrow will point to what needs to be pressed in the order that it needs to be pressed")  (B1: multi build 2)
 //  Rory: "as good as the main sim, and it stays in step from now on".
 //  So this page has no copy of the simulator. It loads the single-player page
 //  ../road-ready/index.html, takes its styles and its controls (top bar,
@@ -39,6 +41,7 @@ async function boot() {
   for (const s of scripts) if (!s.src && !s.type && !/RR_BUILD/.test(s.textContent)) { const n = document.createElement('script'); n.textContent = s.textContent; document.body.append(n); }
   // 4. the simulator (same file and version as the single-player page), then multiplayer
   const src = (re) => { const s = scripts.find(q => q.getAttribute('src') && re.test(q.getAttribute('src'))); return s ? s.getAttribute('src') : null; };
+  addScript('/assets/startsteps.js?v=4');                         // B2: START STEPS arrows (hidden while the lobby is open)
   await import(MAIN + (src(/^sim\.js/) || 'sim.js'));
   await import('./mpsim.js?v=2');
   await import('./multi.js?v=2');

@@ -1,4 +1,4 @@
-// LESSON SITE - PHONE DRIVE CONTROLS - V8  (script #1, Dec 4 2026; V8: on a sideways phone, TURN TO STEER comes on by itself at the first tap (unless the student turned it OFF), so the 0 arrow is step 1; the old ZERO hint is gone (START STEPS only). V7: the 0 arrow is now step 1 of /assets/startsteps.js (loaded here), shows whenever turn-to-steer is on and not yet zeroed, incl. when tilt turns itself back on. V6: flashing ZERO arrow hint. V5: TURN TO STEER DIRECTION per vehicle. V4: slider on the RIGHT by default, SLIDER SIDE setting. V3: tilt forward / back flipped, TILT GAS setting)
+// LESSON SITE - PHONE DRIVE CONTROLS - V9  (script #1, Dec 4 2026; V9: the 0 (zero) is kept when the student changes lessons, even when the page reloads, and is only asked for again when TURN TO STEER is switched on fresh, the phone goes from sideways to upright (or back), or a simulator starts its first lesson (PhoneDrive.resetZero()); body class pdZeroed. V8: on a sideways phone, TURN TO STEER comes on by itself at the first tap (unless the student turned it OFF), so the 0 arrow is step 1; the old ZERO hint is gone (START STEPS only). V7: the 0 arrow is now step 1 of /assets/startsteps.js (loaded here), shows whenever turn-to-steer is on and not yet zeroed, incl. when tilt turns itself back on. V6: flashing ZERO arrow hint. V5: TURN TO STEER DIRECTION per vehicle. V4: slider on the RIGHT by default, SLIDER SIDE setting. V3: tilt forward / back flipped, TILT GAS setting)
 // =====================================================================================
 // Rory (Dec 2 2026): "a throttle running up the side of the phone screen", "rotate the phone to turn left and
 // right", and "I really like the 0 button for calibrating the phone position". Used by every vehicle in Driving.
@@ -28,8 +28,24 @@
   var KEY = 'lsPhoneDrive';
   var S = (function () { var s = {}; try { s = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {} return { slider: s.slider !== 'off' ? 'on' : 'off', lock: [30, 45, 60, 90].indexOf(s.lock) >= 0 ? s.lock : 45, fwd: s.fwd === 'std' ? 'std' : 'flip', side: s.side === 'left' ? 'left' : 'right', autoTurn: s.autoTurn !== false, flip: s.flip && typeof s.flip === 'object' ? s.flip : {} }; })();
   // V7 (Rory, Dec 4 2026): load the shared START STEPS arrows (0 first, then each vehicle's own steps)
-  if (!window.StartSteps && !document.getElementById('ssScript')) { try { var ss = document.createElement('script'); ss.id = 'ssScript'; ss.src = '/assets/startsteps.js?v=3'; (document.head || document.documentElement).appendChild(ss); } catch (e) {} }
+  if (!window.StartSteps && !document.getElementById('ssScript')) { try { var ss = document.createElement('script'); ss.id = 'ssScript'; ss.src = '/assets/startsteps.js?v=4'; (document.head || document.documentElement).appendChild(ss); } catch (e) {} }
   var zeroed = false;                // V7: set only when the student taps 0 (not by the automatic zero when turn-to-steer comes on)
+  // V9 (Rory, Dec 4 2026, changing lessons: "keep the phone calibration and the student's settings... only ask for 0 again
+  // if phone steering is turned on fresh or the phone orientation changed a lot"). The zero is remembered for this tab
+  // (sessionStorage), with which way the phone was held (sideways / upright), so a lesson that reloads the page keeps it.
+  var ZKEY = 'lsPdZeroed';
+  function orient() { return window.innerWidth >= window.innerHeight ? 'land' : 'port'; }
+  function setZeroed(v) {
+    zeroed = !!v;
+    try { if (zeroed) sessionStorage.setItem(ZKEY, orient()); else sessionStorage.removeItem(ZKEY); } catch (e) {}
+    if (document.body) document.body.classList.toggle('pdZeroed', zeroed && turnOn());
+  }
+  function savedZero() { try { return sessionStorage.getItem(ZKEY) === orient(); } catch (e) { return false; } }
+  var lastOrient = null;
+  function orientCheck() {             // sideways <-> upright is a big change: the old zero no longer fits
+    var o = orient(); if (lastOrient && o !== lastOrient && zeroed) setZeroed(false);
+    lastOrient = o; if (window.StartSteps) window.StartSteps.tick();
+  }
   function needsZero() { return st.built && !!els.zero && turnOn() && !zeroed; }
   function regZero() {
     if (!window.StartSteps) return false;
@@ -143,11 +159,15 @@
     h.innerHTML = '<span class="ar">◀</span><span class="tx">Hold your phone in a <b>comfortable position</b>, then tap <b>0</b> to zero it.</span>';
     document.body.appendChild(h); els.hint = h;
     tb.addEventListener('click', function () { toggleTurn(); tb.blur(); });
-    z.addEventListener('click', function () { zeroed = true; zero(); lockLandscape(); hideHint(); z.blur(); if (window.StartSteps) window.StartSteps.tick(); });
+    z.addEventListener('click', function () { setZeroed(true); zero(); lockLandscape(); hideHint(); z.blur(); if (window.StartSteps) window.StartSteps.tick(); });
     window.addEventListener('resize', placeHint); window.addEventListener('orientationchange', function () { setTimeout(placeHint, 300); });
     var Tl = T();
     if (!regZero()) { var tries = 0, iv = setInterval(function () { if (regZero() || ++tries > 40) clearInterval(iv); }, 250); }
-    if (Tl) { Tl.on('enabled', function () { zeroed = false; paintTurn(); }); Tl.on('disabled', function () { pendingZero = false; hideHint(); paintTurn(); }); Tl.on('settings', function () { paintTurn(); }); }
+    lastOrient = orient();
+    window.addEventListener('resize', function () { setTimeout(orientCheck, 250); });
+    // V9: turned on fresh (the TURN TO STEER button) = zero again; turned back on by itself after a lesson reloaded the
+    // page = keep the zero if it was made in this tab, holding the phone the same way
+    if (Tl) { Tl.on('enabled', function () { setZeroed(!pendingZero && savedZero()); paintTurn(); }); Tl.on('disabled', function () { pendingZero = false; hideHint(); setZeroed(false); paintTurn(); }); Tl.on('settings', function () { paintTurn(); }); }
     else tb.hidden = true;
     // V8 (Rory, Dec 4 2026): "if you're in phone mode, the default should be using the phone as a control mechanism,
     // and the first thing would be to calibrate it". The first tap on a sideways phone turns TURN TO STEER on
@@ -187,6 +207,7 @@
   function paintTurn() {
     var on = turnOn(), Tl = T();
     document.body.classList.toggle('pdTurn', on);
+    document.body.classList.toggle('pdZeroed', on && zeroed);    // V9: sims hide their other turning controls once this is on
     if (els.turn) { els.turn.classList.toggle('on', on); els.turn.innerHTML = on ? 'TURN TO<br>STEER: ON' : 'TURN TO<br>STEER'; }
   }
   var pendingZero = false;
@@ -265,6 +286,9 @@
     throttle: function () { return { held: st.held && S.slider === 'on', v: S.slider === 'on' ? st.v : 0 }; },
     steer: steer, sliderOn: function () { return st.built && S.slider === 'on'; }, turnOn: turnOn,
     buildSettings: buildSettings, zero: zero,
+    // V9: a simulator's FIRST lesson (the one that teaches the startup) starts from scratch, 0 included
+    resetZero: function () { setZeroed(false); paintTurn(); if (window.StartSteps) window.StartSteps.tick(); },
+    zeroed: function () { return zeroed && turnOn(); },
     _set: function (raw, held) { st.held = !!held; setRaw(raw); }      // tests
   };
 })();

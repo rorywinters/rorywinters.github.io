@@ -1,4 +1,4 @@
-// ROAD READY - TILT TO DRIVE + VIBRATION (build tilt; build pd: phone THROTTLE SLIDER + TURN TO STEER + 0, Dec 2 2026)
+// ROAD READY - TILT TO DRIVE + VIBRATION (build 47, Dec 4 2026: the car's start steps moved to sim.js; build tilt; build pd: phone THROTTLE SLIDER + TURN TO STEER + 0, Dec 2 2026)
 // Glue between sim.js and the shared site modules /assets/tilt.js and /assets/haptics.js.
 // sim.js calls (lines marked 'build tilt'):
 //   RR_TILT.step(P, dt, { gravel, auto, moto })  every sim step -> { on, wheel, gas 0..1, brake 0..1 }
@@ -88,7 +88,8 @@
     var PD = window.PhoneDrive;
     if (PD) { PD.init({ mode: 'twoway', fwdLabel: '▲ GAS', revLabel: 'BRAKE ▼', knob: ['GAS', 'BRAKE', 'COAST'], brake: true, turnSwap: true }); PD.buildSettings(box); }
     // Dec 4 2026 (Rory): flashing yellow START STEPS arrows (/assets/startsteps.js): 0 first, then the seatbelt / helmet.
-    (window.StartStepsQ = window.StartStepsQ || []).push({ steps: [
+    // build 47: the CAR's steps (seatbelt, brake + shift) moved into sim.js; only the motorcycle registers here (unchanged).
+    if (window.RR_VEHICLE && window.RR_VEHICLE.kind === 'moto') (window.StartStepsQ = window.StartStepsQ || []).push({ steps: [
       { id: 'belt', el: '#beltBtn', need: function () { var R = window.ROAD; return !!(R && R.P && !R.P.belt); },
         text: function () { return window.RR_VEHICLE && window.RR_VEHICLE.kind === 'moto' ? 'Put your <b>HELMET</b> on and fasten it first.' : 'Buckle your <b>SEATBELT</b> first.'; } }] });
     var help = panel.querySelector('.help');

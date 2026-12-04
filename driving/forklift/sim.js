@@ -1,5 +1,5 @@
 // ==========================================================
-//  LIFT READY - FORKLIFT SIMULATOR - F1 (build fl-1)
+//  LIFT READY - FORKLIFT SIMULATOR - F1 (build fl-1)  ·  fl-9 Dec 4 2026: START STEPS key notes on laptops, arrows again on every new lesson
 //  Rory: "Put a forklift. You do a forklift, and it steers. Might be a little weird."
 //  The big idea for students: REAR-WHEEL STEERING. The front (drive) wheels stay straight and the
 //  BACK wheels steer, so the back of the truck (the counterweight) swings OUT, the opposite way to a car.
@@ -729,6 +729,7 @@ function startLesson(n) {
   if (VOC.on) toggleVocab();
   setView('seat'); T.look = false;
   enterStep();
+  if (window.StartSteps) window.StartSteps.rearm();   // fl-9 (Dec 4 2026): each lesson starts shut down (belt off, park brake on): arrows again
   try { history.replaceState(null, '', location.pathname + '?lesson=' + n + (testMode() ? '&mode=test' : '')); } catch (e) { }
 }
 function enterStep() { const s = L.steps[L.step]; if (s && s.onEnter) s.onEnter(); updGoal(); }
@@ -989,8 +990,8 @@ const TILT = window.Tilt || null, HAP = window.Haptics || null, PD = window.Phon
 if (PD) { PD.init({ mode: 'twoway', turnSwap: true }); PD.buildSettings($('pdBox')); }
 // Dec 4 2026 (Rory): flashing yellow START STEPS arrows (/assets/startsteps.js, loaded by phonedrive.js): 0 first, then these in order.
 (window.StartStepsQ = window.StartStepsQ || []).push({ steps: [
-  { id: 'belt', el: '#beltBtn', need: () => !T.belt, text: 'Buckle your <b>SEATBELT</b> first.' },
-  { id: 'pb', el: '#pbBtn', need: () => T.pb, text: 'Release the <b>PARK BRAKE</b> to drive.' }] });
+  { id: 'belt', el: '#beltBtn', need: () => !T.belt, text: 'Buckle your <b>SEATBELT</b> first.', key: 'Press <kbd>K</kbd> to buckle your <b>SEATBELT</b>.' },
+  { id: 'pb', el: '#pbBtn', need: () => T.pb, text: 'Release the <b>PARK BRAKE</b> to drive.', key: 'Press <kbd>X</kbd> to release the <b>PARK BRAKE</b>.' }] });
 function tiltOn() { try { return !!(TILT && TILT.read().on); } catch (e) { return false; } }
 function hap(n) { try { if (HAP && HAP.enabled()) HAP.play(n); } catch (e) { } }
 (function setupTilt() {

@@ -1,5 +1,5 @@
 // ==========================================================
-//  HAUL TRUCK - OPEN-PIT MINE SIMULATOR - V1 (build haul-1)
+//  HAUL TRUCK - OPEN-PIT MINE SIMULATOR - V1 (build haul-1)  ·  h5 Dec 4 2026: START STEPS arrows (climb in, horn, start), every lesson starts with the engine off
 //  Rory: "You could make a mining truck that goes into a pit mine, and it's enormous."
 //  An ultra-class haul truck (original design): 15 m long, 9.5 m wide, tires 4 m tall, cab 7 m up,
 //  about 260 t empty and 400 t of rock in the body.
@@ -740,6 +740,7 @@ function quiz(list) {
 let stepEnterT = 0;
 function lessonTick(dt) {
   if (!lesson || S.done || S.crashed) return;
+  if (S.wait) { if (!S.engine) return; S.wait = false; if (S.timerOn) S.startT = S.t; showGoal(); }   // h5
   if (lesson.tick) lesson.tick(dt);
   const st = lesson.steps[S.step];
   if (!st) return;
@@ -754,7 +755,7 @@ function lessonTick(dt) {
 function showGoal() {
   const st = lesson.steps[S.step]; if (!st) return;
   const g = typeof st.goal === 'function' ? st.goal() : st.goal;
-  $('goal').innerHTML = `<small>Lesson ${lesson.id} · step ${S.step + 1} of ${lesson.steps.length}</small>${g}`; $('goal').hidden = false;
+  $('goal').innerHTML = `<small>Lesson ${lesson.id} · step ${S.step + 1} of ${lesson.steps.length}</small>${S.wait ? '<b>Start the engine first</b> (<b>Enter</b> or <b>START ENGINE</b>). Then: ' : ''}${g}`; $('goal').hidden = false;
 }
 function finish() {
   S.done = true; $('goal').hidden = true; ring.visible = ringPole.visible = false;
@@ -777,6 +778,10 @@ function startLesson(n) {
   S.horn = { down: false, presses: [], last: null };
   Object.assign(SH, { state: 'idle', t: 0, pass: 0, swing: 0, wait: 0 });
   lesson.setup();
+  // h5 (Rory, Dec 4 2026): each new lesson starts with the truck shut down (in the cab, engine off): a quick START with the
+  // arrows; the lesson (and its timer) waits until the engine runs. Settings and the phone's 0 are kept.
+  S.wait = !!S.engine; if (S.wait) S.engine = false;
+  if (window.StartSteps) window.StartSteps.rearm();
   if (lesson.blind) S.camDisp = false;
   for (const id of ['doneCard', 'crashCard', 'qCard', 'mlistCard']) $(id).hidden = true;
   $('brakeNow').hidden = true; $('tip').hidden = true;
@@ -925,6 +930,15 @@ const HAP = window.Haptics || null;
 // h3 (Rory, Dec 2 2026): /assets/phonedrive.js gives phones the THROTTLE SLIDER (left edge), TURN TO STEER and the 0 button
 const PD = window.PhoneDrive || null;
 if (PD) { PD.init({ mode: 'twoway', turnSwap: true }); PD.buildSettings($('pdBox')); }
+// h5 (Rory, Dec 4 2026): "a little yellow arrow will point to what needs to be pressed in the order that it needs to be
+// pressed for the simulators to start" (/assets/startsteps.js): 0 (phone), CLIMB IN, HORN (Lesson 2's rule), START ENGINE.
+// Hidden during a walk-around that isn't finished yet, and in Lesson 1 (walk-around only, no startup).
+(window.StartStepsQ = window.StartStepsQ || []).push({
+  blocked: () => !lesson || lesson.id === 1 || S.done || S.crashed || S.paused || (!S.inCab && lesson.walkRequired && !S.walkDone), steps: [
+  { id: 'climb', el: '#actBtn', need: () => !S.inCab, text: 'Tap <b>CLIMB IN</b> to climb the stairway to the cab.', key: 'Press <kbd>Enter</kbd> to <b>CLIMB IN</b>.' },
+  { id: 'horn', el: '#tHorn', need: () => !!(lesson && lesson.engineCheck) && !S.engine && !lastHorn(hc().fwd, 20),
+    text: () => 'Sound the <b>HORN</b> ' + (hc().fwd === 1 ? 'once' : hc().fwd + ' times') + ' before you start.', key: () => 'Press <kbd>H</kbd> ' + (hc().fwd === 1 ? 'once' : hc().fwd + ' times') + ': <b>HORN</b> before you start.' },
+  { id: 'start', el: '#actBtn', need: () => !S.engine, text: 'Tap <b>START ENGINE</b>.', key: 'Press <kbd>Enter</kbd> to <b>START</b> the engine.' }] });
 function readTilt() {
   if (TILT.ext) return TILT.ext;
   const T = TILT.lib; if (!T || !T.read) return null;

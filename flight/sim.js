@@ -1,5 +1,5 @@
 // ==========================================================
-//  SKY READY - FLIGHT SIMULATOR - DRAFT 1 (build flight)
+//  SKY READY - FLIGHT SIMULATOR - DRAFT 1 (build flight)  ·  f9 Dec 4 2026: START STEPS arrows through the pre-flight checklist and START ENGINE (lessons on the ground)
 //  Rory: "A plane simulator - a single-person Cessna. Take off from runways and
 //  land, deal with crosswind, yaw, pull back and forward on the stick."
 //  CONTROLS (Rory's scheme):
@@ -442,6 +442,16 @@ const CHECK = [
   { k: 'light', t: 'LANDING LIGHT — on', s: 'L key. So other pilots can see you.', sp: 'Press <b>A</b> (or press in the left stick). So other pilots can see you.', ok: () => S.light, act: () => toggleLight() },
   { k: 'thr', t: 'THROTTLE — idle, area clear: shout "CLEAR PROP!"', s: 'Throttle all the way back (↓).', sp: '<b>Right stick down</b> (or LT) until the throttle is all the way back.', ok: () => ctl.thr < 0.05 },
 ];
+// f9 (Rory, Dec 4 2026): "if you're supposed to put your seatbelt on, have the flashing arrow go through the sequence of
+// events that have to happen before you can start doing something" (/assets/startsteps.js). Lessons on the ground:
+// each pre-flight checklist item in order (arrow inside the card), then CLEAR PROP! — START ENGINE. Lessons that start
+// in the air have no startup. If the list is hidden, laptops get a note naming the key.
+(window.StartStepsQ = window.StartStepsQ || []).push({ blocked: () => !!S.paused || plane.crashed || MS.done, steps: CHECK.map(c => ({
+  id: 'ck_' + c.k, over: true, need: () => !S.started && !c.ok(),
+  el: () => { const li = document.querySelector('#checkList li[data-k="' + c.k + '"]'); return li ? (li.querySelector('button') || li) : null; },
+  text: () => { const li = document.querySelector('#checkList li[data-k="' + c.k + '"]'), b = li && li.querySelector('button');
+    return '<b>' + c.t.split(' — ')[0] + '</b>: ' + (b && !padOn() ? 'tap <b>' + b.textContent + '</b>.' : (padOn() && c.sp ? c.sp : c.s)); }, key: () => '<b>' + c.t.split(' — ')[0] + '</b>: ' + (padOn() && c.sp ? c.sp : c.s) })).concat([
+  { id: 'go', over: true, el: '#checkGo', need: () => !S.started, text: 'Checklist done. Shout <b>CLEAR PROP!</b> and tap <b>START ENGINE</b>.', key: () => padOn() ? 'Press <b>A</b> to start the engine.' : 'Press <kbd>Enter</kbd> to start the engine.' }]) });
 function showChecklist() {
   if (S.started) return;
   $('checkCard').hidden = false; renderChecklist();
@@ -449,7 +459,7 @@ function showChecklist() {
 function renderChecklist() {
   const ul = $('checkList'); ul.innerHTML = '';
   for (const c of CHECK) {
-    const li = document.createElement('li'); li.className = c.ok() ? 'done' : '';
+    const li = document.createElement('li'); li.className = c.ok() ? 'done' : ''; li.dataset.k = c.k;   // f9: START STEPS finds each item
     const P = padOn(), PL = { W: 'stick ▲', S: 'stick ▼', A: 'stick ◀', D: 'stick ▶', AW: 'stick ◤' };
     li.innerHTML = `<span class="tick">${c.ok() ? '✓' : ''}</span><span class="what">${c.t}<small>${P && c.sp ? c.sp : c.s}</small>${c.k === 'ctl' ? '<span id="ctlTest">' + ['W', 'S', 'A', 'D', 'AW'].map(x => `<span class="${MS.flags['c' + x] ? 'ok' : ''}">${P ? PL[x] : x === 'AW' ? 'A+W' : x}</span>`).join('') + '</span>' : ''}</span>`;
     if (c.act && !c.ok()) { const b = document.createElement('button'); b.textContent = c.k === 'fuel' ? 'Check' : c.k === 'trim' ? 'Set' : 'Do it'; b.onclick = () => { c.act(); renderChecklist(); }; li.appendChild(b); }

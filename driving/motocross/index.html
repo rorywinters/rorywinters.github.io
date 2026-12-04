@@ -61,7 +61,7 @@
   #count[hidden] { display: none; }
   /* HUD: lean gauge, speed, body position, counter-steer */
   #hud { position: fixed; left: 50%; bottom: 8px; transform: translateX(-50%); display: flex; align-items: flex-end; gap: 8px; z-index: 4; pointer-events: none; }
-  #leanCv { width: 250px; height: 140px; display: block; }
+  #leanCv { width: 250px; height: 140px; display: none; } body.mxGauge #leanCv { display: block; }   /* mx-40: lean gauge OFF by default (Settings > LEAN GAUGE) */
   #hudSide { display: flex; flex-direction: column; gap: 4px; min-width: 104px; }
   #hudSide > div { background: rgba(14,18,24,.82); border-radius: 8px; padding: 4px 8px; font-size: 12px; font-weight: 700; text-align: center; }
   #spd b { display: block; font-size: 30px; line-height: 1; color: #fff; } #spd { color: #a9b6c6; }
@@ -195,8 +195,17 @@
   /* mx-38: on phones the Test new build badge moved up out of the way (it covered REAR BRAKE) */
   body.touch #rrNewBuild { top: 46px !important; font-size: 12px !important; }
   /* mx-38: phone, once riding: hide what isn't needed (see hud() in mx.js) */
-  body.touch.mxRun #killT, body.touch.mxRun #pdTurnBtn, body.touch.mxRun.pdTurn #leanPad { display: none !important; }
+  body.touch.mxRun #pdTurnBtn, body.touch.mxRun.pdTurn #leanPad { display: none !important; }
+  /* mx-40 (Rory, Dec 4 2026: "a kill switch in case things are going horribly wrong"): while the engine runs, KILL stays
+     on screen as a small red button at the top left, away from the throttle and the brakes. One tap = engine off and a
+     gentle stop. */
+  body.touch.mxRun #killT { position: fixed; left: 10px; top: 52px; width: 64px; height: 34px; min-height: 0; padding: 0; font-size: 13px; font-weight: 900;
+    background: rgba(185,28,28,.92); border: 2px solid #fca5a5; color: #fff; z-index: 9; }
   body.touch.mxRun.mxMove #startT, body.touch.mxMove #pdZero { display: none !important; }
+  /* mx-40 (Rory, Dec 4 2026: "When I change my lesson... I'm presented with basically the turning controls, which I'm probably
+     never going to use on a phone"): once phone steering is on and zeroed, TURN TO STEER and the LEAN pad stay hidden
+     whether the engine runs or not. They come back only if phone steering is switched off (Settings). */
+  body.touch.pdTurn.pdZeroed #pdTurnBtn, body.touch.pdTurn.pdZeroed #leanPad { display: none !important; }
   body.touch:not(.mxFall) #resetT { display: none !important; }
   #touch #startT.stop { background: rgba(185,28,28,.85); border-color: #fca5a5; }   /* mx-26: START becomes STOP */
 </style>
@@ -305,7 +314,7 @@
   <label>Sound <select id="sSound"><option value="on">On</option><option value="off">Off</option></select></label>
   <label>Controls on screen <select id="sTouch"><option value="auto">Auto (phones and tablets)</option><option value="on">Always</option><option value="off">Never</option></select></label>
   <div id="tiltSet" class="sect"><b>Tilt to ride (phones)</b><div id="tiltBox"></div><div id="pdBox"></div></div>
-  <div><button id="vibBtn" type="button">VIBRATION</button></div>
+  <div><button id="vibBtn" type="button">VIBRATION</button> <button id="gaugeBtn" type="button" title="The lean gauge at the bottom of the screen (Lesson 3 always shows it)">LEAN GAUGE: OFF</button></div>
   <div class="sect"><b>Game controller (USB or Bluetooth)</b>
   <label>Controller <select id="sPad"><option value="auto">Auto (recognise it)</option><option value="xbox">Xbox</option><option value="ps">PlayStation</option><option value="generic">Generic gamepad</option><option value="joystick">Other joystick (axis 0 = lean, axis 1 = throttle / brake)</option></select></label>
   <label>Controller map / key guide <select id="sKeys"><option value="on">On (corner card)</option><option value="off">Off</option></select></label>
@@ -317,10 +326,10 @@
 </div>
 
 <script src="/assets/tilt.js?v=2"></script>
-<script src="/assets/phonedrive.js?v=9"></script>
+<script src="/assets/phonedrive.js?v=10"></script>
 <script src="/assets/haptics.js?v=1"></script>
-<script>window.RR_BUILD = 'mx-20261204-39';</script>
-<script type="module" src="mx.js?v=39"></script>
+<script>window.RR_BUILD = 'mx-20261204-40';</script>
+<script type="module" src="mx.js?v=40"></script>
 <script type="module" src="race.js?v=1"></script>
 <script src="tvclean.js?v=1"></script>
 <script src="buildcheck.js?v=1"></script>

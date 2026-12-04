@@ -1,4 +1,4 @@
-// LESSON SITE - START STEPS - V3  (script #2, Dec 4 2026; V3: the arrow stays lined up with its button when the note is pushed in from a screen edge; V2: buttons low on the screen get the note ABOVE them (▼), so it doesn't cover the speed box in the middle)
+// LESSON SITE - START STEPS - V4  (script #2, Dec 4 2026; V4: a step may name its KEY (laptops: shown when its button isn't on screen), a step may point into a card (over: true), the steps work on any simulator page (load this file directly if the page has no phonedrive.js); V3: the arrow stays lined up with its button when the note is pushed in from a screen edge; V2: buttons low on the screen get the note ABOVE them (▼), so it doesn't cover the speed box in the middle)
 // =====================================================================================
 // Rory (Dec 4 2026, motocross): "There's no yellow arrow pointing to the 0 button with a note telling the person to
 // calibrate their phone. It's obvious to me, but not to somebody that's not me. As soon as they touch that, it goes
@@ -14,6 +14,17 @@
 //      { id: 'start', el: '#startT', text: 'Tap <b>START</b> to start the engine.',     need: () => !P.engine } ],
 //      blocked: () => false });     // optional: true while a menu / card of yours is open
 //
+// V4 (Rory, Dec 4 2026): "I think the yellow arrow is a good thing for anything that needs to be done before you start
+// seeing something happening... make it a script, that a little yellow arrow will point to what needs to be pressed in
+// the order that it needs to be pressed for the simulators to start."  Every simulator registers its steps here.
+// Extra step fields (all optional, older steps work as before):
+//   key:  'Press <b>K</b>: kill switch to <b>RUN</b>.'  (text or function) shown as a note at the top of the screen
+//         when the step's button isn't on screen and the device has a mouse / keyboard (laptops). No arrow.
+//   keyEl: '#eng'  (optional) something always on screen on a laptop (a dash light...) for the key note's arrow to point at.
+//   at: 'left' | 'right'  put the note beside the button (for a column of buttons like a gear shifter)
+//   over: true   the button sits inside one of the sim's own cards (e.g. a checklist card): don't hide behind cards.
+// Pages without /assets/phonedrive.js load it directly:  <script src="/assets/startsteps.js?v=4"></script>
+//
 // Rules:
 //  - Steps run in order (the "0" step is always first). The arrow points at the FIRST step still needed.
 //  - If that step's button isn't on screen (laptop with no phone buttons, portrait phone...), no arrow shows.
@@ -27,14 +38,16 @@
   if (window.StartSteps) return;
   var zeroStep = null, simSteps = [], blockers = [], live = false, zeroInRun = false, timer = null, els = null, shownId = null;
   var OVERLAYS = ['.over', '.card', '#startMenu', '#menu', '#doneMenu', '#pauseCard', '#setPanel', '#rotate', '#pdNote', '#startCard',
-    '#rulesCard', '#checkCard', '#doneCard', '#mistCard', '#mlistCard', '#qCard', '#crashCard', '#rollCard'];
+    '#rulesCard', '#checkCard', '#doneCard', '#mistCard', '#mlistCard', '#qCard', '#crashCard', '#rollCard',
+    '#rrOv', '#scen', '#mlist', '#fail', '#done'];   // V4: Road Ready's route overview and cards
 
   var CSS =
     '#ssHint{position:fixed;z-index:28;display:none;align-items:center;gap:6px;pointer-events:none;max-width:min(320px,calc(100vw - 20px))}' +
     '#ssHint.show{display:flex}#ssHint.down{flex-direction:column}#ssHint.up{flex-direction:column-reverse}#ssHint.right{flex-direction:row-reverse}' +
     '#ssHint .ar{font:900 40px/1 system-ui,sans-serif;color:#ffd84a;text-shadow:0 0 8px #000,0 0 3px #000;animation:ssBlink .7s steps(1) infinite}' +
     '#ssHint .tx{background:rgba(14,24,40,.95);border:2px solid #ffd84a;color:#fff;border-radius:10px;padding:6px 10px;font:800 13px/1.3 system-ui,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.6)}' +
-    '#ssHint .tx b{color:#5ee36b}#ssHint .tx small{display:block;color:#ffd84a;font-size:11px;font-weight:800;margin-bottom:2px}' +
+    '#ssHint.key{left:50%!important;top:26%!important;transform:translateX(-50%)}#ssHint.key .ar{font-size:26px}#ssHint.over{z-index:200}' +
+    '#ssHint .tx b{color:#5ee36b}#ssHint .tx kbd{display:inline-block;min-width:18px;padding:0 5px;border:1px solid #ffd84a;border-radius:4px;background:#22314a;color:#ffd84a;font:800 12px/1.5 system-ui,sans-serif;text-align:center}#ssHint .tx small{display:block;color:#ffd84a;font-size:11px;font-weight:800;margin-bottom:2px}' +
     '@keyframes ssBlink{50%{opacity:.15}}' +
     '.ssPulse{animation:ssRing .7s ease-in-out infinite alternate!important}@keyframes ssRing{from{box-shadow:0 0 0 0 #ffd84a}to{box-shadow:0 0 0 8px rgba(255,216,74,.45)}}' +
     'body.vocabOn #ssHint{display:none!important}';
@@ -54,8 +67,9 @@
     var cs = getComputedStyle(el); if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity === 0) return false;
     var r = el.getBoundingClientRect(); return r.width > 2 && r.height > 2 && r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth;
   }
-  function blocked() {
+  function blocked(st) {
     for (var i = 0; i < blockers.length; i++) { try { if (blockers[i]()) return true; } catch (e) {} }
+    if (st && st.over) return false;              // V4: this step's button is inside a card
     for (var j = 0; j < OVERLAYS.length; j++) {
       var list = document.querySelectorAll(OVERLAYS[j]);
       for (var k = 0; k < list.length; k++) if (visible(list[k])) return true;
@@ -63,7 +77,14 @@
     return false;
   }
   function need(st) { try { return !!st.need(); } catch (e) { return false; } }
-  function target(st) { var e = typeof st.el === 'function' ? st.el() : document.querySelector(st.el); return e || null; }
+  function target(st) { if (!st.el) return null; var e = typeof st.el === 'function' ? st.el() : document.querySelector(st.el); return e || null; }
+  var brought = {};
+  function bring(st, el) {                  // V4: a button inside a card that is scrolled out of sight: scroll it in, once per step
+    if (!st.over || !el || brought[st.id] === el) return;
+    var r = el.getBoundingClientRect(); if (r.width < 2 || (r.top >= 0 && r.bottom <= innerHeight)) return;
+    brought[st.id] = el; try { el.scrollIntoView({ block: 'nearest' }); } catch (e) {}
+  }
+  function keyOK() { try { return matchMedia('(any-pointer: fine)').matches || !matchMedia('(pointer: coarse)').matches; } catch (e) { return true; } }
 
   function tick() {
     if (!els) return;
@@ -77,25 +98,51 @@
     // number the step among all the steps in this run (done ones included) so students see their progress
     var all = (zeroStep && zeroInRun ? [zeroStep] : []).concat(simSteps); idx = all.indexOf(cur);
     var el = target(cur);
-    if (blocked() || !visible(el)) return hide();
+    if (blocked(cur)) {                     // V4: a card is open: a later step that points INTO the card can still show
+      for (var j = 0; j < list.length; j++) {
+        var o = list[j]; if (!o.over || !need(o)) continue;
+        var oe = target(o); bring(o, oe); if (!blocked(o) && visible(oe)) return show(o, oe, all.indexOf(o) + 1, all.length);
+      }
+      return hide();
+    }
+    bring(cur, el);
+    if (!visible(el)) {                     // V4: laptop, button not on screen: name the key
+      if (!cur.key || !keyOK()) return hide();
+      var ke = cur.keyEl ? target({ el: cur.keyEl }) : null;
+      return visible(ke) ? show(cur, ke, idx + 1, all.length, true) : showKey(cur, idx + 1, all.length);
+    }
     show(cur, el, idx + 1, all.length);
   }
   function hide() {
     if (!els) return; els.hint.classList.remove('show');
     if (els.target) { els.target.classList.remove('ssPulse'); els.target = null; } shownId = null;
   }
-  function show(st, el, k, total) {
-    var h = els.hint;
-    if (shownId !== st.id) {
-      els.tx.innerHTML = (total > 1 ? '<small>Step ' + k + ' of ' + total + '</small>' : '') + (typeof st.text === 'function' ? st.text() : st.text);
-      shownId = st.id;
+  function txt(v) { return typeof v === 'function' ? v() : v; }
+  function showKey(st, k, total) {          // V4: no button to point at: a note at the top naming the key
+    var h = els.hint, id = st.id + '#key';
+    if (els.target) { els.target.classList.remove('ssPulse'); els.target = null; }
+    if (shownId !== id) { els.tx.innerHTML = (total > 1 ? '<small>Step ' + k + ' of ' + total + '</small>' : '') + txt(st.key); shownId = id; }
+    h.classList.remove('down', 'right', 'up'); h.classList.add('key', 'show'); h.classList.toggle('over', !!st.over);
+    els.ar.textContent = '⌨'; els.ar.style.transform = ''; h.style.left = ''; h.style.top = '';
+  }
+  function show(st, el, k, total, keyMode) {
+    var h = els.hint, id = st.id + (keyMode ? '#keyEl' : '');
+    h.classList.remove('key'); h.classList.toggle('over', !!st.over);
+    if (shownId !== id) {
+      els.tx.innerHTML = (total > 1 ? '<small>Step ' + k + ' of ' + total + '</small>' : '') + txt(keyMode ? st.key : st.text);
+      shownId = id;
     }
     if (els.target !== el) { if (els.target) els.target.classList.remove('ssPulse'); el.classList.add('ssPulse'); els.target = el; }
     h.classList.add('show');
     var r = el.getBoundingClientRect(), W = innerWidth, H = innerHeight;
     h.classList.remove('down', 'right', 'up'); h.style.transform = '';
     var hw = h.offsetWidth, hh = h.offsetHeight, x, y;
-    if (r.top < H * 0.22) {                         // button in the top bar: arrow under it, pointing up
+    var at = st.at || '';                           // V4: a step can choose: at: 'left' (note to the left, ▶) or 'right' (◀)
+    if (at === 'left') {
+      h.classList.add('right'); els.ar.textContent = '▶'; hw = h.offsetWidth; x = r.left - 6 - hw; y = r.top + r.height / 2 - hh / 2;
+    } else if (at === 'right') {
+      els.ar.textContent = '◀'; x = r.right + 6; y = r.top + r.height / 2 - hh / 2;
+    } else if (r.top < H * 0.22) {                         // button in the top bar: arrow under it, pointing up
       h.classList.add('down'); els.ar.textContent = '▲';
       hw = h.offsetWidth; hh = h.offsetHeight;
       x = r.left + r.width / 2 - hw / 2; y = r.bottom + 4;
@@ -130,11 +177,14 @@
   function ready() { if (document.body) build(); else document.addEventListener('DOMContentLoaded', build); }
 
   window.StartSteps = {
-    version: 1,
+    version: 4,
     setZero: function (st) { zeroStep = st; st.id = st.id || 'zero'; ready(); },
     add: addCfg,
     rearm: function () { live = false; tick(); },
     state: function () { return { live: live, shown: shownId, steps: simSteps.map(function (s) { return s.id; }) }; },
+    // V4 for tests: where the arrow / note is now ({ id, key, x, y, target } or null)
+    where: function () { if (!els || !els.hint.classList.contains('show')) return null; var r = els.hint.getBoundingClientRect(), a = els.ar.getBoundingClientRect();
+      return { id: shownId, key: els.hint.classList.contains('key'), x: a.left + a.width / 2, y: a.top + a.height / 2, box: [r.left, r.top, r.right, r.bottom], target: els.target ? (els.target.id || els.target.textContent.trim().slice(0, 30)) : null }; },
     tick: tick
   };
   var q = window.StartStepsQ || [];
