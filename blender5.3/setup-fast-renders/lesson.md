@@ -26,7 +26,7 @@ Your Room 56 laptop has two graphics chips: a small Intel one for everyday work,
 
 - I can tell Windows to run Blender on the NVIDIA card.
 - I can switch Cycles to the RTX card with OptiX in Preferences.
-- I can set a file to render with GPU Compute and the OptiX denoiser.
+- I can set a file to render with GPU Compute and denoise on the RTX card.
 
 ### Key vocabulary
 
@@ -56,7 +56,8 @@ Your Room 56 laptop has two graphics chips: a small Intel one for everyday work,
 | Preferences → System | Cycles Render Devices | **OptiX**, RTX card ticked, everything else unticked |
 | Render tab | Render Engine | **Cycles** |
 | Render tab | Device | **GPU Compute** |
-| Render tab → Sampling → Render | Denoise · Denoiser | ticked · **OptiX** |
+| Render tab → Sampling → Render | Denoise · Denoiser · Use GPU | ticked · **OpenImageDenoise** · ticked |
+| Render tab → Sampling → Viewport | Denoise · Denoiser | ticked · **DLSS** |
 
 **Quick notes:** Parts 1 and 2 are done once per laptop. Part 3 is saved in the file, so Part 4 saves it into the startup file to make every new file start that way.
 
@@ -68,7 +69,8 @@ Part 2 · Blender Preferences
 2B · OptiX | Cycles Render Devices → OptiX · tick RTX · untick the rest
 Part 3 · This file's render settings
 3A · Engine | Render tab → Render Engine Cycles · Device GPU Compute
-3B · Denoise | Sampling → Render → Denoise ticked · Denoiser OptiX
+3B · Render denoise | Sampling → Render → Denoise ticked · OpenImageDenoise · Use GPU
+3C · Viewport denoise | Sampling → Viewport → Denoise ticked · DLSS
 Part 4 · Keep it for every new file
 4 · Startup | File → Defaults → Save Startup File
 Part 5 · Test it
@@ -153,14 +155,25 @@ Your laptop may already be set up this way. If OptiX is already highlighted and 
 
 ![Done: Render Engine Cycles, Device GPU Compute](../../assets/blender5.3/shots/render-cycles-gpu-compute.png)
 
-### 3B · Denoise
+### 3B · Denoise the final render
 
 1. Under **Sampling → Render**, find **Denoise**. Its box is usually ticked already. If not, tick it.
 2. Click the **>** arrow beside **Denoise** (the one under **Render**, not the one under Viewport) to open it. Its settings show.
-3. Set **Denoiser** to **OptiX**.
+3. Set **Denoiser** to **OpenImageDenoise**. It gives the cleanest final picture.
+4. Make sure **Use GPU** is ticked, so it runs on the RTX card and stays fast.
+
+### 3C · Denoise the viewport
+
+There's a second **Denoise** higher up, under **Sampling → Viewport**. It cleans the picture in Rendered view while you work. It has a **Start Sample** setting, which is how you can tell it apart.
+
+1. Tick **Denoise** under **Viewport**, then click its **>** arrow. Its settings show.
+2. Set **Denoiser** to **DLSS**. NVIDIA's DLSS cleans the moving view almost instantly on the RTX card. ([Real-Time Cycles with the DLSS Denoiser](../s14-realtime-cycles-dlss/) shows it in a race.)
+
+![The Viewport Denoiser list: Automatic, OptiX, OpenImageDenoise and DLSS. Pick DLSS here](../../assets/blender5.3/shots/viewport-denoiser-choices.png)
 
 - [ ] Render Engine says Cycles and Device says GPU Compute
-- [ ] Denoise is ticked and the Denoiser is OptiX
+- [ ] Render Denoise: OpenImageDenoise, with Use GPU ticked
+- [ ] Viewport Denoise: ticked, DLSS
 
 ## Part 4 · Keep it for every new file
 
