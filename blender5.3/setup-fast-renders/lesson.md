@@ -89,7 +89,9 @@ Close Blender first if it is open.
 
    ![Blender's settings opened: GPU preference says Let Windows decide](../../assets/windows/shots/graphics-blender-gpu-preference.png)
 
-   Click the **GPU preference** box (it says **Let Windows decide**) and choose **High performance**. The NVIDIA card's name shows in the box. Leave the other settings as they are.
+   Click the **GPU preference** box (it says **Let Windows decide**) and choose **High Performance (NVIDIA GeForce RTX …)**. Don't pick **Power Saving (Intel Graphics)**: that's the small, slow chip. The NVIDIA card's name now shows in the box. Leave the other settings as they are.
+
+   ![The GPU preference choices: Let Windows decide, Power Saving (Intel Graphics), and High Performance (NVIDIA GeForce RTX)](../../assets/windows/shots/graphics-gpu-preference-choices.png)
 6. Windows says you'll need to restart the app to see your changes. Blender is already closed, so this is done.
 
 - [ ] Blender is in the Graphics list
