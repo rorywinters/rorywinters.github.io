@@ -60,10 +60,10 @@ Part 1 · Check and clean the city (Blender)
 1A · Size | Open city_jb.blend (opens in Edit Mode) · Mode → Object Mode · click a building | Sidebar → Item → Dimensions about 141 × 435 × 78 m (includes the loose pieces)
 1B · Loose pieces | Rocks · meteors · satellite · don't delete | Outliner: rename Cube → City · Save As
 Part 2 · Export the FBX (Blender)
-2 · FBX | Select → All · File → Export → FBX (.fbx) | Object Types: Mesh · Path Mode: Copy + Embed · Apply Scalings: FBX All | city.fbx
+2 · FBX | Select → All · File → Export → FBX (.fbx) | Object Types: Mesh · Path Mode: Copy + Embed · Apply Scalings: FBX Units Scale | city_JB.fbx
 Part 3 · Import into Unreal
 3A · Project | Third Person project from Lesson 0 | or Games → Third Person · Blueprint
-3B · Import | Content Drawer → + Add → New Folder City | Import → city.fbx · Import All
+3B · Import | Content Drawer → + Add → New Folder City | Import → city_JB.fbx · Import All
 Part 4 · Make it solid
 4 · Collision | Double-click the city mesh | Collision Complexity: Use Complex Collision As Simple · Save
 Part 5 · Place it and run
@@ -112,23 +112,32 @@ Around the city there are lots of shapes that aren't touching it: rocks floating
 
 ## Part 2 · Export the FBX (Blender)
 
-| FBX export | Setting | Value |
+| FBX export (right side) | Setting | Value |
 | --- | --- | --- |
-| **Include** | Limit to | all unticked |
-|  | Object Types | **Mesh** only |
-| **Transform** | Apply Scalings | **FBX All** |
-| **Path Mode** | Path Mode | **Copy**, with the **Embed Textures** box (beside it) on |
+|  | Path Mode | **Copy**, then click the box icon beside it so it turns blue (**Embed Textures**) |
+|  | Batch Mode | Off |
+| **Include** | Limit to | all three unticked |
+|  | Object Types | **Mesh** only highlighted |
+| **Transform** | Scale | 1.00 |
+|  | Apply Scalings | **FBX Units Scale** |
+|  | Forward / Up | -Z Forward / Y Up |
+|  | Apply Unit | ticked |
 
-Everything else stays at its default.
+Everything else stays at its default. The bold values are the ones you change.
+
+@figure ../../assets/blender5.3/shots/fbx-export-panel.png The FBX export window in Blender 5.3 before any changes: Path Mode Auto, all six Object Types highlighted, Apply Scalings All Local. Change the three bold settings from the table.
 
 1. In **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg), click **Select → All** (Shortcut: A). Everything gets an orange outline.
 2. Click **Object → Apply → All Transforms** (Shortcut: Ctrl+A).
    **What changed:** on J.B.'s city, nothing. His city already reads **Rotation** 0° and **Scale** 1.000 in the **Item** tab. Do it anyway: it's a good habit before every export. If you had rotated or scaled a model and not applied it, this step is what makes Unreal get the real size and direction. Check the **Item** tab after: Rotation 0° and Scale 1.000 means it's ready.
 3. Click **File → Export → FBX (.fbx)**. The export window opens.
-4. On the right, set the options from the table. For **Object Types**, click so only **Mesh** is highlighted (not Camera, Lamp, Empty or Other).
-5. Name the file `city.fbx`, save it somewhere you can find it (your Documents folder is fine), and click **Export FBX**.
+4. On the right, set the options from the table, top to bottom:
+   - **Path Mode:** choose **Copy**. The small box icon beside it wakes up. Click it so it turns blue. That packs the textures inside the FBX.
+   - **Object Types:** all six start highlighted in blue. Click **Mesh** once. Now only Mesh is blue, so the camera and lights stay behind.
+   - **Apply Scalings:** choose **FBX Units Scale**. This is the setting Unreal expects for metres.
+5. In the name box at the bottom, type `city_JB.fbx`, save it somewhere you can find it (your Documents folder is fine), and click **Export FBX**.
 
-- [ ] There's a city.fbx file in your folder
+- [ ] There's a city_JB.fbx file in your folder
 
 ## Part 3 · Import into Unreal
 
@@ -152,7 +161,7 @@ Use the **Third Person** project you made in [Lesson 0](../third-person-basics/)
 
 1. Click **Content Drawer** ![Content Drawer button: a folder with a magnifying glass and the words Content Drawer](../../assets/unreal/icon-content-drawer.png) at the bottom-left.
 2. Click **+ Add** ![+ Add button: a green plus sign](../../assets/unreal/icon-cd-add.png) **→ New Folder** ![New Folder icon: a folder with a plus](../../assets/unreal/icon-add-new-folder.png), name it `City`, and double-click to open it.
-3. Click **Import** ![Import button: an arrow going into a tray](../../assets/unreal/icon-cd-import.png), choose `city.fbx`, and click **Open**. The import options window opens.
+3. Click **Import** ![Import button: an arrow going into a tray](../../assets/unreal/icon-cd-import.png), choose `city_JB.fbx`, and click **Open**. The import options window opens.
 4. Set the options from the table, then click **Import All** (or **Import** ![Import button: an arrow going into a tray](../../assets/unreal/icon-cd-import.png)).
 5. Wait for the progress bar at the bottom-right to finish. The City folder fills with the city mesh, plus its materials and textures if it has any.
 6. Click **Save All** ![Save All icon: a stack of floppy disks](../../assets/unreal/icon-file-save-all.png) (**File → Save All** ![Save All icon: a stack of floppy disks](../../assets/unreal/icon-file-save-all.png), Shortcut: Ctrl+Shift+S).
@@ -221,7 +230,7 @@ The streets are narrow in places. If you get stuck, jump onto a low rooftop and 
 Optional, either or both:
 
 - **Wider streets:** Click the city in the level and set **Scale** to **2.0, 2.0, 2.0** in the **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel. The whole city doubles in size, so the alleys are twice as wide. Move **PlayerStart** ![PlayerStart icon](../../assets/unreal/icon-outliner-player-start.png) back over a street and play again.
-- **A clean city:** in Blender, switch to **Edit Mode**, click a loose piece, choose **Select → Select Linked → Linked** (Shortcut: Ctrl+L) and then **Mesh → Delete → Vertices** (Shortcut: X). Delete the rocks and lumps but keep the meteors, export `city.fbx` again, and in Unreal right-click the city mesh and choose **Reimport**. Play and check the lumps are gone.
+- **A clean city:** in Blender, switch to **Edit Mode**, click a loose piece, choose **Select → Select Linked → Linked** (Shortcut: Ctrl+L) and then **Mesh → Delete → Vertices** (Shortcut: X). Delete the rocks and lumps but keep the meteors, export `city_JB.fbx` again, and in Unreal right-click the city mesh and choose **Reimport**. Play and check the lumps are gone.
 
 ## Troubleshooting
 
