@@ -2705,18 +2705,18 @@
  },
  {
   "file": "icon-preferences-save-load.png",
-  "name": "Save & Load menu",
+  "name": "Preferences ☰ button",
   "what": "Auto-Save Preferences, Save Preferences, Revert, Load Factory Preferences",
-  "where": "Preferences window, bottom left corner",
-  "menu": "Edit → Preferences → Save & Load menu (☰)",
+  "where": "Preferences window, very bottom left corner, under the list (not the Save & Load item in the list)",
+  "menu": "Edit → Preferences → ☰ (bottom left)",
   "version": "Blender 5.3",
-  "from": "shots/preferences-save-load-menu.png",
-  "shot": "shots/preferences-save-load-menu.png",
+  "from": "shots/preferences-save-load-page.png",
+  "shot": "shots/preferences-save-load-page.png",
   "box": [
-   10,
-   88,
-   26,
-   26
+   4,
+   618,
+   28,
+   28
   ]
  }
 ]
