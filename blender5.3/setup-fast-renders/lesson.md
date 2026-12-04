@@ -171,6 +171,10 @@ There's a second **Denoise** higher up, under **Sampling → Viewport**. It clea
 
 ![The Viewport Denoiser list: Automatic, OptiX, OpenImageDenoise and DLSS. Pick DLSS here](../../assets/blender5.3/shots/viewport-denoiser-choices.png)
 
+3. An **Upscale Mode** setting appears under it. Leave it on **Balanced**. (DLSS draws the view a bit smaller and sharpens it back up. If the view looks soft, try **Quality**.)
+
+![Viewport Denoise set: Denoiser DLSS, Upscale Mode Balanced](../../assets/blender5.3/shots/viewport-denoise-dlss.png)
+
 - [ ] Render Engine says Cycles and Device says GPU Compute
 - [ ] Render Denoise: OpenImageDenoise, with Use GPU ticked
 - [ ] Viewport Denoise: ticked, DLSS
