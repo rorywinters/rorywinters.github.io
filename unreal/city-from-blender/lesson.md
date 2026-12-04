@@ -20,7 +20,7 @@ You take a whole city made in Blender, bring it into Unreal Engine and run aroun
 - I can check a model's size in Blender, find pieces that aren't joined to it, and rename it.
 - I can export a model from Blender as an FBX file.
 - I can import an FBX into an Unreal project.
-- I can place the model in a level and see what goes wrong with only the rough import collision.
+- I can place the model in a level and find the invisible wall the rough import collision makes.
 - I can make a model solid with complex collision, run around it, and explain why the loose pieces move with the city.
 
 ### Key vocabulary
@@ -67,7 +67,7 @@ Part 3 · Import into Unreal
 Part 4 · Place it and try it
 4A · Place | Drag city into level | Location 0 · 0 · 0 · move the grey blocks away
 4B · Start | PlayerStart over a street · Z 200
-4C · Try it | Play · click in the game view | Rough collision: watch what goes wrong · Esc
+4C · Try it | Play · click in the game view | Run to the city: invisible wall · Esc
 Part 5 · Make it solid and run again
 5A · Collision | Double-click the city mesh | Collision Complexity: Use Complex Collision As Simple · Save
 5B · Run again | Play · W A S D · Space | streets and walls work now
@@ -231,12 +231,12 @@ Unreal measures in centimetres, so 200 means 2 m above the ground.
 Right now the city only has the rough collision Unreal made when it imported: one simple shape wrapped around the whole mesh, rocks and satellite included (the **Fallback Collision Type**, **18DOP Simplified**). Play and see what that does.
 
 1. Click **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png) (green ▶, Shortcut: Alt+P), then **click once inside the game view** so it listens to your keys.
-2. Run around with **W A S D** and jump with **Space**. Watch what the character does. It might stand on an invisible lid above the rooftops, get pushed out to the edge, or slide into a building as if the walls weren't there.
+2. Run toward the city with **W A S D**. Before you reach the buildings, you hit an **invisible wall**. That's the rough shrink-wrap shape around the whole city: the character can't get inside it, so it can't reach the streets. Try jumping with **Space** along it.
 3. Press **Esc** to stop (or click **Stop** ![Stop button: a grey square](../../assets/unreal/icon-pie-stop.png)).
 
 ![The Collision settings in the Import Content window: Import Collisions ticked, Fallback Collision Type 18DOP Simplified](../../assets/unreal/shots/import-collision-settings.png)
 
-- [ ] I played the city and saw the character not fit the streets and walls properly
+- [ ] I ran into the invisible wall around the city
 
 ## Part 5 · Make it solid and run again
 
@@ -259,7 +259,7 @@ If the import made several meshes (one per building), select them all in the Con
 ### 5B · Run again
 
 1. Click **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png) (green ▶, Shortcut: Alt+P), then **click once inside the game view** so it listens to your keys. Run with **W A S D**, jump with **Space**, and turn with the mouse.
-2. Compare it with 4C: now the character runs down the streets and stops at the walls.
+2. Compare it with 4C: the invisible wall is gone. The character runs into the streets and stops at the real walls.
 3. Press **Esc** to stop (or click **Stop** ![Stop button: a grey square](../../assets/unreal/icon-pie-stop.png)).
 4. Click **Save All** ![Save All icon: a stack of floppy disks](../../assets/unreal/icon-file-save-all.png).
 
@@ -288,7 +288,7 @@ Optional, either or both:
 | --- | --- |
 | The city is huge or tiny in Unreal | In Blender, check Dimensions (1A) and Apply All Transforms (Part 2), then export again and import it into the CityJB folder again, replacing the old mesh. |
 | The city is lying on its side | Click it in the level and set **Rotation X (Roll)** to 90 or −90. |
-| The character walks on an invisible lid over the city, or bumps into nothing | That's the rough import collision from 4C. Do 5A and click **Save**. |
+| An invisible wall stops the character before the city | That's the rough import collision from 4C. Do 5A and click **Save**. |
 | The character falls through the street | 5A wasn't saved. Open the mesh again, set Collision Complexity, and click **Save**. |
 | The character walks through buildings | Same fix as above. |
 | W A S D does nothing | Click once inside the game view after pressing Play. Until you do, your keys go to the editor, not the game. |
