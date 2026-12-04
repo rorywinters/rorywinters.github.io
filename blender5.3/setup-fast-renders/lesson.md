@@ -165,7 +165,9 @@ Your laptop may already be set up this way. If OptiX is already highlighted and 
 
 2. Click the **>** arrow beside **Denoise** (the one under **Render**, not the one under Viewport) to open it. Its settings show.
 3. Set **Denoiser** to **OpenImageDenoise**. It gives the cleanest final picture.
-4. Make sure **Use GPU** is ticked, so it runs on the RTX card and stays fast.
+4. **Use GPU** starts **unticked**. Tick it, so the denoiser runs on the RTX card and stays fast. Leave **Passes**, **Prefilter** and **Quality** as they are.
+
+![Render Denoise: OpenImageDenoise, Passes Albedo and Normal, Prefilter Accurate, Quality High, and Use GPU still unticked. Tick Use GPU](../../assets/blender5.3/shots/render-denoise-oidn-use-gpu-off.png)
 
 ### 3C · Denoise the viewport
 
