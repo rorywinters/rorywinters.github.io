@@ -1,5 +1,6 @@
 // ==========================================================
-//  BALE READY - FARM LOADER (BALE GRAPPLE) SIMULATOR - bl1 (build 20261203-bl1)  ·  bl6 Dec 4 2026: joystick snaps to straight raise/lower or curl/dump so lifting doesn't change the grapple angle  ·  bl5 Dec 4 2026: START STEPS key notes on laptops (pointing at the dash), arrows again on every new lesson
+//  BALE READY - FARM LOADER (BALE GRAPPLE) SIMULATOR - bl7 (build 20261204-bl7)  ·  bl7 Dec 4 2026: the loader can't get stuck (only moves that cut deeper are stopped; a 45° push still does the free half), messages say which way to move, big GRAPPLE ANGLE gauge, top clamp re-measured so it reaches the top of a 4x5 bale, pickup lesson explains "tines flat, in low under the round side"
+//  (first build bl1 20261203)  ·  bl6 Dec 4 2026: joystick snaps to straight raise/lower or curl/dump so lifting doesn't change the grapple angle  ·  bl5 Dec 4 2026: START STEPS key notes on laptops (pointing at the dash), arrows again on every new lesson
 //  Rory (Nov 30 2026): "Make a loader tractor with the grapple fork for picking up bales on the farm."
 //  Spec from that chat: an original utility tractor with a front-end loader and a bale grapple (tines + hydraulic
 //  top clamp), F / N / R shuttle, a loader JOYSTICK shown on screen (forward = lower, back = raise, left = curl,
@@ -42,7 +43,11 @@ const C_MIN = -55, C_MAX = 40;                  // attachment angle (deg): - = d
 const TINE = 1.25, BR = 0.75, BL = 1.2;         // tine length, bale radius, bale length
 // top clamp (bl2): hinge on the top of the LOW grapple frame (attachment frame: x out along the tines, y up), the arched
 // arm as points (riser, top, finger bent down at the front), open / fully shut angles (rad), tube radius. HELD_C = a typical spot of a bale on the tines (for tests).
-const CL_P = [0.14, 0.62], CL_PTS = [[0, 0], [0.4, 1.1], [1.35, 1.05], [1.3, 0.55]], CL_OPEN = 0.45, CL_SHUT = -0.55, CL_R = 0.045;
+// bl7 (Rory: "Did you measure the bucket and the grapple fork on the bale?"): measured against the 1.5 m bale. The old hinge sat
+// 4 cm INSIDE the back of a bale pushed against the frame, and the riser swung forward into the bale, so the clamp stopped
+// high in the air and never reached the top. Now the hinge is on the back of the frame, the riser leans back, and the
+// finger always lands on the top-front of a 4x5 bale (anywhere from 0.6 m to all the way onto the tines), with 0.45 m to spare when open.
+const CL_P = [0.03, 0.64], CL_PTS = [[0, 0], [-0.05, 0.8], [0.85, 1.08], [1.45, 0.62]], CL_OPEN = 0.55, CL_SHUT = -0.5, CL_R = 0.045;
 const HELD_C = [0.2 + BR, BR + 0.015];
 const M_TR = 3600, M_BALE = 600, HCG_TR = 1.0, KSTAB = 0.65;
 const WIRE_Y = 5.0, WIRE_X = 36;                // the power line runs north-south at x = 36, wires sag to 5.0 m
@@ -246,7 +251,7 @@ function buildTractor() {
   for (const z of [-0.72, 0.72]) box(0.09, CL_P[1] + 0.02, 0.09, YEL, 0.12, CL_P[1] / 2, z, TR.att);   // side posts
   box(0.08, 0.08, 1.52, YEL, 0.12, CL_P[1], 0, TR.att);            // top tube (the clamp hinges on it)
   for (const z of [-0.36, 0, 0.36]) box(0.05, CL_P[1] - 0.06, 0.04, YEL, 0.12, CL_P[1] / 2, z, TR.att);   // thin uprights (open gaps)
-  for (const z of [-0.5, 0.5]) box(0.16, 0.16, 0.06, YEL, 0.14, CL_P[1], z, TR.att);   // hinge brackets
+  for (const z of [-0.5, 0.5]) box(0.16, 0.16, 0.06, YEL, CL_P[0] + 0.05, CL_P[1], z, TR.att);   // hinge brackets (bl7: on the back of the frame)
   for (const z of [-0.55, -0.2, 0.2, 0.55]) { const t = box(TINE, 0.06, 0.06, 0x9ca3af, 0.12 + TINE / 2, -0.03, z, TR.att); t.userData.tine = 1; }
   TR.tineMid = new THREE.Object3D(); TR.tineMid.position.set(0.12 + TINE, 0, 0.55); TR.att.add(TR.tineMid);
   // top clamp: two arched arms hinged low on the frame, reaching up and over the bale, joined by cross tubes
@@ -360,10 +365,36 @@ function pick(b) {
   tickSound(); hap('tap');
 }
 let nudgeT = -9;
+// bl7: every "blocked" message says exactly which way to move (keys for laptops, the stick for phones / controllers)
+const CURL_BACK = 'Curl BACK a little (J, or the joystick ◀ CURL)', CURL_DOWN = 'Tip the tines DOWN a little (L, or the joystick ▶ DUMP)';
 function tineWhy(b) {
+  if (Math.abs(T.curl) > 22) angNagT = now;   // bl7: the GRAPPLE ANGLE gauge pulses with this message
   const P = loaderPose(), ti = tineInfo(b, P), g = ground(b.x, b.z), ph = P.py + T.y - g, by = b.y - g;
-  return Math.abs(ti.lz) > 0.55 ? 'Line up with the MIDDLE of the bale' : Math.abs(Math.sin(ti.rel)) > Math.sin(20 * DEG) ? 'Drive STRAIGHT at the bale (square to it)'
-    : Math.abs(T.curl) > 22 ? 'Make the tines LEVEL (angle near 0°) to spear the bale' : ph > by + 0.35 ? 'Lower the tines to the ground to spear the bale' : 'The tines are against the bale';
+  return Math.abs(ti.lz) > 0.55 ? 'Not lined up: BACK UP (shuttle R), then steer ' + (ti.lz > 0 ? 'RIGHT ▶' : 'LEFT ◀') + ' to the MIDDLE of the bale'
+    : Math.abs(Math.sin(ti.rel)) > Math.sin(20 * DEG) ? 'Not square: BACK UP (shuttle R) and drive STRAIGHT at the bale'
+    : T.curl > 22 ? 'Tines tilted UP ' + Math.round(T.curl) + '°: ' + CURL_DOWN + ' until the angle is near 0°'
+    : T.curl < -22 ? 'Tines tilted DOWN ' + Math.round(-T.curl) + '°: ' + CURL_BACK + ' until the angle is near 0°'
+    : ph > by + 0.35 ? 'Tines too high: LOWER them (K, or the joystick ▲ LOWER) to the ground, or back up (R) first' : 'The tines are against the bale: BACK UP a little (shuttle R)';
+}
+// bl7: push a loose ground bale straight ahead (away from the tractor) just far enough that the grapple no longer cuts into it
+function nudgeBale(b, lim, ins0 = null) {   // ins0: keep the tines from going deeper than this into it (partly-in tines)
+  if (b.st !== 'ground' || b.where !== 'ground' || b === T.bale) return false;
+  if (ins0 !== null) { if (tineInfo(b).ins <= ins0 + 1e-6) return true; const x0 = b.x, z0 = b.z, c = Math.cos(T.h), s = Math.sin(T.h);
+    for (let d = 0.01; d <= 0.12 + 1e-9; d += 0.01) { b.x = x0 + c * d; b.z = z0 + s * d; b.y = ground(b.x, b.z) + BR; if (tineInfo(b).ins <= ins0 + 1e-6) { placeBale(b); return true; } }
+    b.x = x0; b.z = z0; b.y = ground(x0, z0) + BR; return false; }
+  const x0 = b.x, z0 = b.z, c = Math.cos(T.h), s = Math.sin(T.h), ca = T.clampAng;
+  for (let d = 0.01; d <= 0.12 + 1e-9; d += 0.01) {
+    b.x = x0 + c * d; b.z = z0 + s * d; b.y = ground(b.x, b.z) + BR;
+    for (let k = 0; k < 24 && attPen(T.clampAng, true) > PEN_OK && T.clampAng < CL_OPEN; k++) T.clampAng = Math.min(CL_OPEN, T.clampAng + 0.03);   // a closed clamp gives too
+    if (attPen() <= lim) { placeBale(b); return true; }
+    T.clampAng = ca;
+  }
+  b.x = x0; b.z = z0; b.y = ground(x0, z0) + BR; return false;
+}
+// how far the grapple is from a good spearing pose for this bale (0 = level enough and low enough)
+function spearBad(b, boom = T.boom, curl = T.curl) {
+  const P = loaderPose(boom, curl), g = ground(b.x, b.z), ph = P.py + T.y - g, by = b.y - g;
+  return Math.max(0, Math.abs(curl) - 22) / 10 + Math.max(0, ph - (by + 0.35));
 }
 function release(reason) {
   const b = T.bale; if (!b) return;
@@ -443,7 +474,7 @@ function spearOK(b, lz, P) {
   return Math.abs(lz) <= 0.55 && Math.abs(Math.sin(rel)) <= Math.sin(20 * DEG) && Math.abs(T.curl) <= 22 && ph <= by + 0.35;
 }
 // deepest overlap of the grapple (frame, tines, clamp at angle th) with any bale. attPen.why = the part that touched.
-function attPen(th = T.clampAng, onlyClamp = false) {
+function attPen(th = T.clampAng, onlyClamp = false, tinesOK = null) {   // tinesOK = a bale whose tines are let in (bl7)
   const P = loaderPose(), c = T.curl * DEG, dx = Math.cos(c), dy = Math.sin(c);
   let pen = -1; attPen.why = ''; attPen.b = null;
   const cs = clampSegs(th);
@@ -458,7 +489,7 @@ function attPen(th = T.clampAng, onlyClamp = false) {
     const parts = [[cs, 0.54, CL_R, 'clamp']];
     if (!onlyClamp) {
       parts.push([FRAME_SEGS, 0.78, 0.06, 'frame']);
-      if (b !== T.freeBale && !spearOK(b, lz, P)) parts.push([TINE_SEGS, 0.58, 0.03, 'tines']);
+      if (b !== T.freeBale && b !== tinesOK && !spearOK(b, lz, P)) parts.push([TINE_SEGS, 0.58, 0.03, 'tines']);
     }
     for (const [segs, hw, r, nm] of parts) {
       if (Math.abs(lz) >= hz + hw) continue;
@@ -479,9 +510,17 @@ function freeBaleTick() {
 }
 const PEN_OK = 0.004;   // a few mm of overlap is allowed (rounding)
 let attMsgT = -9;
-function attBlockedMsg(why) {
+function attBlockedMsg(why, dBoom = 0, dCurl = 0) {
   if (now - attMsgT < 2.5) return; attMsgT = now;
-  msg(why === 'clamp' ? 'The top clamp is against the bale: OPEN the clamp (C) first' : why === 'tines' ? (attPen.b ? tineWhy(attPen.b) : 'The tines are against the bale') : why === 'clampHeld' ? 'The clamp is tight on the bale' : why === 'deeper' ? 'Drive the tines all the way INTO the bale first' : 'The grapple is against the bale', 1.8);
+  const tb = attPen.b;
+  msg(why === 'clamp' ? 'The top clamp is against the bale: OPEN the clamp (C / CLAMP button), or back up (shuttle R)'
+    : why === 'tines' ? (tb ? tineWhy(tb) : 'The tines are against the bale: BACK UP a little (shuttle R)')
+    : why === 'clampHeld' ? 'The clamp is tight on the bale'
+    : why === 'deeper' ? 'Tines only ' + (Math.floor(Math.max(0, T.spearIns) * 100) / 100).toFixed(2) + ' m in (need ' + SPEAR_IN.toFixed(1) + ' m): drive SLOWLY forward until the bale touches the frame, THEN lift (or back out: shuttle R)'
+    : why === 'ground' ? (dCurl < 0 ? 'The tine tips are on the ground: ' + CURL_BACK + ' or RAISE (I, or the joystick ▼ RAISE) first' : dCurl > 0 ? 'The back of the grapple is on the ground: RAISE the loader a little (I, or the joystick ▼ RAISE)' : 'The tines are on the ground. RAISE (I, or the joystick ▼ RAISE) to lift them')
+    : tb && !T.bale && tb.st === 'ground' && spearBad(tb) > 0 ? tineWhy(tb)
+    : T.spearB && T.spearIns >= SPEAR_IN ? 'The bale is all the way onto the tines: STOP and close the CLAMP (C / CLAMP button)'
+    : 'The grapple frame is against the bale: BACK UP a little (shuttle R)' + (dBoom < 0 ? ' or RAISE (I, or the joystick ▼ RAISE)' : ''), 2.4);
 }
 
 // ---------- lessons ----------
@@ -491,9 +530,9 @@ const baleIn = (b, x, z, r) => b && b.st === 'ground' && Math.hypot(b.x - x, b.z
 const ready = () => ({ t: 'Fasten your SEATBELT (B or the BELT button), take off the PARK BRAKE (Space) and put the SHUTTLE in FORWARD (R)', hint: 'The ROPS (the frame over your seat) only protects you in a rollover if the belt keeps you inside it.', check: () => T.belt && !T.park && T.shut === 1 });
 const park = (where = '') => ({ t: 'Park: LOWER the loader to the ground (K), stop, and set the PARK BRAKE (Space)' + where, hint: 'Never leave a tractor with the loader up: it can drop, and someone could walk under it.', check: () => tineH() < 0.25 && stopped() && T.park });
 const S_spear = (b, nm = 'the bale') => [
-  { t: 'Drive up to ' + nm + ': LOWER the tines to the ground (K) and make them LEVEL (angle near 0°)', hint: 'Tines about 0.1 m and Angle 0° on the dash. Line up with the middle of the bale and drive straight at it, slowly.', ring: () => { const [x, z] = baleApproach(b); return [x, z, 1.6]; }, check: () => tineH() < 0.3 && Math.abs(T.curl) < 8 && Math.hypot(T.x - baleApproach(b)[0], T.z - baleApproach(b)[1]) < 2.5 },
-  { t: 'Drive SLOWLY forward so the tines go all the way into ' + nm, hint: 'Creep in until the bale touches the frame, then stop. Watch the BALE distance readout, the spotter, or press V for the side view.', check: () => T.bale === b || (T.spearB === b && T.spearIns >= SPEAR_IN + 0.15) },
-  { t: 'CLAMP it: close the top clamp (C or the CLAMP button)', hint: 'The clamp holds the bale on the tines so it can\'t roll off and back down the loader arms onto you.', check: () => T.bale === b && T.clamp && T.clampPos > 0.95 },
+  { t: 'Drive up to ' + nm + ': LOWER the tines to the ground (K) and make them LEVEL (angle near 0°)', hint: 'Tines about 0.1 m, and the GRAPPLE ANGLE picture (left side) green at 0°. Come at the ROUND side of the bale, lined up with its middle, and drive straight at it, slowly.', level: true, ring: () => { const [x, z] = baleApproach(b); return [x, z, 1.6]; }, check: () => tineH() < 0.3 && Math.abs(T.curl) < 8 && Math.hypot(T.x - baleApproach(b)[0], T.z - baleApproach(b)[1]) < 2.5 },
+  { t: 'Drive SLOWLY forward so the tines slide in LOW, under the bottom of ' + nm + ', until it touches the frame', hint: 'The tines go UNDER the bale (into its bottom), not into its middle. Creep in until the bale touches the frame, then stop. Watch the BALE distance readout, the spotter, or press V for the side view.', check: () => T.bale === b || (T.spearB === b && T.spearIns >= SPEAR_IN + 0.15) },
+  { t: 'CLAMP it: close the top clamp (C or the CLAMP button)', hint: 'The clamp comes down on the top-front of the bale and holds it on the tines, so it can\'t roll off and back down the loader arms onto you.', check: () => T.bale === b && T.clamp && T.clampPos > 0.95 },
   { t: 'Lift it a LITTLE (I) to about knee height (0.3 to 0.8 m) and CURL it back a bit (J)', hint: 'Low and curled back = stable. Tines 0.3 to 0.8 m, angle 5° or more.', check: () => T.bale === b && T.clamp && tineH() > 0.25 && tineH() < 0.9 && T.curl >= 5 },
 ];
 const S_setDown = (where, check, hint) => [
@@ -510,7 +549,7 @@ const LESSONS = [
       { t: 'Loader JOYSTICK: pull it BACK to RAISE the loader (I) until the tines are over 2.5 m', hint: 'The joystick picture (bottom right) moves with you. In a real tractor it is by your right hand.', check: () => tineH() > 2.5 },
       { t: 'Push the joystick FORWARD to LOWER it (K) all the way to the ground', hint: 'Tines under 0.2 m on the dash.', check: () => tineH() < 0.2 },
       { t: 'Joystick LEFT = CURL back (J) past 20°, then RIGHT = DUMP (L) past −30°', hint: 'Curl back holds a load. Dump tips it forward.', check: () => { if (T.curl > 20) L.flags.c = 1; return L.flags.c && T.curl < -30; } },
-      { t: 'Make the tines LEVEL again (angle between −5° and 5°)', hint: 'Small taps of J and L.', check: () => Math.abs(T.curl) <= 5 },
+      { t: 'Make the tines LEVEL again (angle between −5° and 5°)', hint: 'Small taps of J and L. Watch the GRAPPLE ANGLE picture (left side): it turns green when the tines are level.', level: true, check: () => Math.abs(T.curl) <= 5 },
       { t: 'CLOSE the top clamp (C), then OPEN it again', hint: 'The clamp is the hinged arm on top of the grapple. It squeezes the bale onto the tines.', check: () => { if (T.clamp && T.clampPos > 0.95) L.flags.cl = 1; return L.flags.cl && !T.clamp && T.clampPos < 0.05; } },
       { t: 'Press VOCAB (G) to see the name of every part. Tap a name to read what it does. Press VOCAB again to hide', hint: 'Loader boom, grapple tines, top clamp, ROPS, ballast, 3-point hitch, PTO...', check: () => { if (VOC.on) L.flags.vo = 1; return L.flags.vo && !VOC.on; } },
       { t: 'Press VIEW (V) for the chase camera, then VIEW again to go back to the cab', hint: 'Tip: scroll the mouse wheel (phone: pinch) to zoom, and drag an empty part of the screen to move the view. Double-tap or RESET VIEW puts it back.', check: () => { if (viewMode === 'chase') L.flags.ch = 1; return L.flags.ch && viewMode === 'cab'; } },
@@ -533,7 +572,8 @@ const LESSONS = [
       { t: 'Move the loader to ' + h.toFixed(1) + ' m and ' + a + '°: ' + w, hint: 'I / K = raise / lower, J / L = curl / dump. Get within 0.2 m and 5°, then hold still for 1 second.', tgt: [h, a],
         check: () => { const ok = Math.abs(tineH() - h) < 0.2 && Math.abs(T.curl - a) < 5; L.hold = ok ? L.hold + 1 / 60 : 0; return L.hold > 1; } })) },
   { title: 'Spear and clamp a round bale', start: [-6, 0, 0],
-    blurb: 'One round bale in the yard. Tines low and level, drive in, clamp it, lift a little and curl back, back up with it. Then set it back down and back away.',
+    // bl7 (Rory: "is the intent that I'm going to go under with the tines, or am I going to stick it into the bale?"): say how it is done
+    blurb: 'How a bale grapple picks up a round bale: come at the ROUND side (the curved side, not the flat end), tines FLAT on the ground and lined up with the middle. Drive the tines in LOW, under the bottom of the bale, until the bale touches the frame. Close the top clamp on it, lift a little and curl back. Then back up, set it down and back away. (This grapple is sized for standard 4x5 round bales: 1.2 m wide, 1.5 m across.)',
     setup: () => { addBale(6, 0, 0); },
     steps: () => { const b = BALES[0]; return [ready(), ...S_spear(b),
       { t: 'Shuttle to REVERSE (R) and back up 4 metres with it, slowly', hint: 'Keep it low. Look behind with the arrow keys.', check: () => T.bale === b && T.x < -2 },
@@ -800,9 +840,10 @@ $('touchBtn').onclick = () => { SET.touch = SET.touch === 'auto' ? 'on' : SET.to
 const PD = window.PhoneDrive || null;
 if (PD) { try { PD.init({ mode: 'twoway', turnSwap: true }); PD.buildSettings($('pdBox')); } catch (e) { } }
 // Dec 4 2026 (Rory): flashing yellow START STEPS arrows (/assets/startsteps.js, loaded by phonedrive.js): 0 first, then these in order.
+// bl7: not the park brake in Lesson 2 (the joystick practice is done PARKED on purpose)
 (window.StartStepsQ = window.StartStepsQ || []).push({ steps: [
   { id: 'belt', el: '#tBelt', need: () => !T.belt, text: 'Put your <b>BELT</b> on first.', key: 'Press <kbd>B</kbd> to put your <b>SEATBELT</b> on.', keyEl: '#dBelt' },
-  { id: 'park', el: '#tPark', need: () => T.park, text: 'Tap <b>PARK</b> to release the park brake.', key: 'Press <kbd>Space</kbd> to release the <b>PARK BRAKE</b>.', keyEl: '#dPark' }] });
+  { id: 'park', el: '#tPark', need: () => T.park && L.n !== 2, text: 'Tap <b>PARK</b> to release the park brake.', key: 'Press <kbd>Space</kbd> to release the <b>PARK BRAKE</b>.', keyEl: '#dPark' }] });
 
 // ---------- game controller (USB or Bluetooth) ----------
 // The browser Gamepad API, auto-detected (same approach as Sky Ready): 'standard' layout (Xbox / PlayStation / most others).
@@ -881,17 +922,43 @@ function step(dt) {
   const b0 = T.boom, c0 = T.curl;
   freeBaleTick(); spearScan();
   const pen0 = attPen(), bb0 = T.bale ? baleBottom() : 0;
-  T.boom = clamp(T.boom + I.lift * 17 * DEG * rate * dt, A_MIN, A_MAX);
-  T.curl = clamp(T.curl + I.crl * 45 * rate * dt, C_MIN, C_MAX);
-  if (loaderPose().low < 0.03 && loaderPose().low < loaderPose(b0, c0).low) { T.boom = b0; T.curl = c0; }
-  // bl2: lifting / curling back with the tines IN a bale takes the bale with it (only once they are far enough in)
-  if (!T.bale && T.spearB && (T.boom > b0 + 1e-7 || T.curl > c0 + 1e-7)) {
-    if (T.spearIns >= SPEAR_IN) { const nb = T.boom, nc = T.curl; T.boom = b0; T.curl = c0; pick(T.spearB); T.boom = nb; T.curl = nc; }
-    else { T.boom = b0; T.curl = c0; attBlockedMsg('deeper'); }
-  }
-  if (T.bale) { positionHeld(); if ((baleBlocked() && !T.wasBlocked) || (baleBottom() < -0.01 && baleBottom() < bb0)) { T.boom = b0; T.curl = c0; positionHeld(); } }   // bl2: + the bale can't go into the ground
-  // bl2: the grapple can't be lowered / curled / lifted INTO a bale (moving out of one is always fine)
-  if (T.boom !== b0 || T.curl !== c0) { const p1 = attPen(); if (p1 > PEN_OK && p1 > pen0 + 1e-4) { const w = attPen.why; T.boom = b0; T.curl = c0; if (T.bale) positionHeld(); attBlockedMsg(w); } }
+  // bl7 (Rory, Dec 4 2026: "I got in a situation where it wouldn't move one way or the other. It said that I should tilt the
+  // level of the bucket."): raise / lower and curl / dump are now checked ONE AT A TIME (a 45° push that is blocked one way
+  // still does the other), and a move is only stopped if it cuts DEEPER into a bale or the ground. Moves out are always fine.
+  const tryLoader = (nb, nc) => {
+    const ob = T.boom, oc = T.curl; T.boom = nb; T.curl = nc;
+    const undo = (why) => { T.boom = ob; T.curl = oc; if (T.bale) positionHeld(); if (why) attBlockedMsg(why, nb - ob, nc - oc); return false; };
+    // the ground: only moves that go further into it are stopped
+    if (loaderPose().low < 0.03 && loaderPose().low < loaderPose(ob, oc).low - 1e-6) return undo(T.bale || nc === oc ? null : 'ground');
+    // bl2: lifting / curling back with the tines IN a bale takes the bale with it (only once they are far enough in)
+    if (!T.bale && T.spearB && (nb > ob + 1e-7 || nc > oc + 1e-7)) {
+      if (T.spearIns >= SPEAR_IN) { T.boom = ob; T.curl = oc; pick(T.spearB); T.boom = nb; T.curl = nc; }
+      // bl7: only partly in: the loader still moves (never stuck); a loose bale just rolls a little ahead of the tines
+      else { const sb = T.spearB, i0 = T.spearIns; if (!nudgeBale(sb, null, i0)) return undo('deeper'); attBlockedMsg('deeper'); }
+    }
+    if (T.bale) { positionHeld();
+      if (baleBlocked() && !T.wasBlocked) { const w = baleBlocked.why; undo(null); if (nb > ob + 1e-7 && now - attMsgT > 2.5) { attMsgT = now; msg(w + ': BACK UP a little (shuttle R), raise it, then creep in', 2.4); } return false; }
+      if (baleBottom() < -0.01 && baleBottom() < bb0) return undo(null); }   // bl2: + the bale can't go into the ground
+    // bl2: the grapple can't be lowered / curled / lifted INTO a bale (moving out of one is always fine)
+    let p1 = attPen();
+    if (p1 > PEN_OK && p1 > pen0 + 1e-6) {
+      let w = attPen.why; const wb = attPen.b;
+      // bl7: a closed top clamp touching a bale that is NOT on the tines gets pushed open a little (its hydraulics give)
+      // instead of locking the whole loader. It closes again by itself once it is clear.
+      if (w === 'clamp' && !T.bale) { for (let k = 0; k < 24 && attPen(T.clampAng, true) > PEN_OK && T.clampAng < CL_OPEN; k++) T.clampAng = Math.min(CL_OPEN, T.clampAng + 0.03); p1 = attPen(); w = attPen.why; }
+      // bl7: tines in a bale at a bad angle / too high: a move that brings them toward LEVEL and LOW is always allowed
+      if (p1 > PEN_OK && p1 > pen0 + 1e-6 && w === 'tines' && attPen.b && spearBad(attPen.b, nb, nc) < spearBad(attPen.b, ob, oc) - 1e-6) { p1 = attPen(T.clampAng, false, attPen.b); w = attPen.why; }
+      // bl7: a bale sitting loose on the ground just gets nudged (rolls a few cm) when the tines / frame lift or curl
+      // against its side, instead of locking the loader. Bales on the stack, the wagon or in the feeder stay put.
+      if (p1 > PEN_OK && p1 > pen0 + 1e-6 && attPen.b && nudgeBale(attPen.b, Math.max(pen0, PEN_OK) + 1e-6)) { p1 = attPen(); w = attPen.why; }
+      if (p1 > PEN_OK && p1 > pen0 + 1e-6) return undo(w || 'frame');
+    }
+    return true;
+  };
+  const nb = clamp(T.boom + I.lift * 17 * DEG * rate * dt, A_MIN, A_MAX), nc = clamp(T.curl + I.crl * 45 * rate * dt, C_MIN, C_MAX);
+  // a 45° push: try both together; if that is blocked, try each one alone (so the free one still moves)
+  if (nb !== b0 && nc !== c0) { if (!tryLoader(nb, nc)) { tryLoader(nb, c0); tryLoader(T.boom, nc); } }
+  else if (nb !== b0 || nc !== c0) tryLoader(nb, nc);
   // bl2: the top clamp swings on its hinge and STOPS where it touches a bale (contact stop), instead of passing through
   { const a0 = T.clampAng, want = T.clamp ? CL_SHUT : CL_OPEN, sp = 2.1 * dt;
     let a1 = a0 + clamp(want - a0, -sp, sp);
@@ -937,8 +1004,10 @@ function step(dt) {
   T.x += Math.cos(T.h) * T.v * dt; T.z += Math.sin(T.h) * T.v * dt;
   if (collide()) { T.x = ox; T.z = oz; T.h = oh; }
   // bl2: driving the grapple into a bale (except the tines spearing it the right way) stops the tractor
-  else { const p1 = attPen(); if (p1 > PEN_OK) { const w = attPen.why, xn = T.x, zn = T.z, hn = T.h; T.x = ox; T.z = oz; T.h = oh; const p0 = attPen();
-    if (p1 > p0 + 1e-4) { if (Math.abs(T.v) > 1.2) bumpSound(); T.v = 0; attBlockedMsg(w); } else { T.x = xn; T.z = zn; T.h = hn; } } }
+  else { const p1 = attPen(); if (p1 > PEN_OK) { const w = attPen.why, wb = attPen.b, xn = T.x, zn = T.z, hn = T.h; T.x = ox; T.z = oz; T.h = oh; const p0 = attPen();
+    // bl7: backing AWAY from a bale (the grapple pin gets farther from its middle) is always allowed, even at a bad angle
+    const away = wb && T.v < 0 && (() => { const P = loaderPose(), d = () => { const [lx, lz] = toLocal(wb.x, wb.z); return Math.hypot(lx - P.px, lz); }, d0 = d(); T.x = xn; T.z = zn; T.h = hn; const d1 = d(); T.x = ox; T.z = oz; T.h = oh; return d1 > d0 + 1e-5; })();
+    if (p1 > p0 + 1e-6 && !away) { if (Math.abs(T.v) > 1.2) bumpSound(); T.v = 0; attBlockedMsg(w); } else { T.x = xn; T.z = zn; T.h = hn; } } }
   // terrain pose: pitch and roll from four ground samples
   const c = Math.cos(T.h), s = Math.sin(T.h);
   const gF = ground(T.x + c * WB, T.z + s * WB), gR = ground(T.x, T.z);
@@ -1160,7 +1229,7 @@ const WALK_RMIN = 4.2, WALK_RMAX = 16;
 const WALK = { on: false, a: 0.35, r: 7, pitch: 0, checks: [], prevView: 'cab', auto: 0 };
 const WALK_CHECKS = [
   { a: 0, name: 'Front: grille, headlights, front weights', fact: 'The front weights (iron "suitcase" weights) help the front tires grip and steer. With a loader, the heavy job of balancing a bale is done by the ballast on the BACK.' },
-  { a: 0.75, name: 'Bale grapple: tines and top clamp', fact: 'The 4 steel tines slide into the bale and the top clamp squeezes down on it, so the bale can\'t roll back down the loader arms onto the cab.' },
+  { a: 0.75, name: 'Bale grapple: tines and top clamp', fact: 'Sized for 4x5 round bales (1.2 m wide, 1.5 m across). The 4 flat steel tines slide in LOW under the round side of the bale, and the top clamp comes down on the top-front of it, so the bale can\'t roll back down the loader arms onto the cab.' },
   { a: 1.55, name: 'Loader arms and hydraulic cylinders', fact: 'Oil pushed at very high pressure (about 200 times the air pressure in a car tire) moves the cylinders. Never check for a leak with your hand: a pinhole jet of oil can go through skin.' },
   { a: 2.35, name: 'Cab, ROPS and seatbelt', fact: 'The ROPS (Roll-Over Protective Structure) is the strong frame around the seat. It only protects you if the seatbelt keeps you inside it.' },
   { a: Math.PI, name: 'Back: ballast, 3-point hitch, PTO', fact: 'The PTO shaft can spin 540 times a minute. It can grab a sleeve or a drawstring in a split second: stay away while it turns.' },
@@ -1238,7 +1307,7 @@ function updateUI(dt) {
   $('miniDash').textContent = kmh.toFixed(0) + ' km/h · ' + $('dShut').textContent + ' · ' + (T.belt ? 'belt ✓' : 'BELT ✗') + ' · tines ' + th.toFixed(1) + ' m ' + Math.round(T.curl) + '° · clamp ' + (T.clamp ? '✓' : 'open') + (T.park ? ' · PARK' : '');
   $('tBelt').classList.toggle('on', T.belt); $('tPark').classList.toggle('on', T.park); $('tShut').textContent = 'SHUTTLE ' + $('dShut').textContent;
   if (VOC.on || WALK.on) placeVocab();
-  readoutTick();
+  readoutTick(); angTick();
 }
 
 // ---------- VOCAB: names of the parts ----------
@@ -1246,9 +1315,9 @@ const VOC = { on: false, els: [] };
 const VOCAB = [
   ['Loader boom', 'The two long arms that lift the attachment up and down.', () => TR.boom, [1.6, 0.25, 0.62]],
   ['Hydraulic cylinders', 'Oil under pressure pushes these rods out to lift the boom, tilt the attachment and close the clamp.', () => TR.cyl[0], [0, 0.1, 0]],
-  ['Bale grapple (attachment)', 'The tool on the front of the loader for round bales: tines + top clamp. Swaps with a bucket or pallet forks.', () => TR.att, [0.15, 0.62, -0.75]],
-  ['Grapple tines', 'The long steel spears that slide under / into the bale.', () => TR.tineMid, [0, 0, 0]],
-  ['Top clamp', 'Closes down on top of the bale so it can\'t roll off or back down the arms.', () => TR.clamp, [1.0, 1.1, 0.5]],
+  ['Bale grapple (attachment)', 'The tool on the front of the loader for round bales: tines + top clamp. Farmers buy (or build) one to fit their bales: this one is sized for standard 4x5 round bales (1.2 m wide, 1.5 m across): 1.5 m wide, 1.25 m tines. It picks a bale up from its ROUND side. Swaps with a bucket or pallet forks.', () => TR.att, [0.15, 0.62, -0.75]],
+  ['Grapple tines', 'The long steel tines. Keep them FLAT and LOW: they slide in under the bottom of the bale\'s round side, not into its middle.', () => TR.tineMid, [0, 0, 0]],
+  ['Top clamp', 'Closes down on the top-front of the bale so it can\'t roll off or back down the arms. Close it BEFORE you lift.', () => TR.clamp, [0.85, 1.08, 0.5]],
   ['Quick-attach', 'The plate that lets you change attachments quickly. Make sure its pins are locked!', () => TR.qa, [0, -0.1, -0.7]],
   ['ROPS', 'Roll-Over Protective Structure: the strong frame over the seat. With the seatbelt on, it keeps you alive in a rollover.', () => TR.rops, [0, 0.1, 0]],
   ['Counterweight / ballast', 'Weight on the back that balances the loader and the bale so the back wheels stay down.', () => TR.ballast, [0, 0.3, 0]],
@@ -1400,6 +1469,60 @@ function readoutTick() {
   else set('brH', 'Height: ' + Math.abs(n.tineAbove).toFixed(1) + ' m ' + (n.tineAbove < 0 ? 'below' : 'above') + ' centre ✓', 'ok');
   const sd = Math.abs(n.lz);
   set('brS', 'Side: ' + (sd < 0.05 ? 'centred' : (n.lz > 0 ? '▶ ' : '◀ ') + sd.toFixed(1) + ' m') + (n.squareOK ? '' : ' · turn square') + (sd <= 0.2 && n.squareOK ? ' ✓' : ''), sd <= 0.2 && n.squareOK ? 'ok' : sd <= 0.55 && n.squareOK ? 'warn' : 'bad');
+}
+
+// ---------- bl7: GRAPPLE ANGLE gauge (Rory, Dec 4 2026: "It's really hard to see the percent level on the bucket") ----------
+// A side-view picture of the grapple that tilts with the real angle (tractor on the left, tines pointing right), a dashed
+// LEVEL line, the angle in big digits, green within 5° of level, yellow to 15°, red past that. It pulses when the step
+// asks for level tines, when you come up to a bale with the tines tilted, or right after a "make it level" message.
+let angNagT = -9, angKey = '';
+function angTick() {
+  const box = $('angGauge'), show = L.on && !L.done && !WALK.on && !VOC.on;
+  box.hidden = !show; if (!show) return;
+  const s = L.steps[L.step], a = T.curl, aa = Math.abs(a), tg = s && s.tgt ? s.tgt[1] : (s && s.level ? 0 : null);
+  const off = tg === null ? aa : Math.abs(a - tg), cls = off <= 5 ? 'g' : off <= 15 ? 'y' : 'r';
+  const n = !T.bale && nearBale();
+  const want = (s && s.level) || tg !== null || now - angNagT < 4 || (n && n.tipGap < 3);
+  const pulse = want && off > 5;
+  box.className = cls + (pulse ? ' pulse' : '');
+  const key = Math.round(a * 2) + '|' + cls + '|' + tg + '|' + box.clientWidth + 'x' + box.clientHeight;
+  if (key === angKey) return; angKey = key;
+  const cv = $('angCv'), dpr = Math.min(2, window.devicePixelRatio || 1), W = box.clientWidth, H = box.clientHeight;
+  if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+  const c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H);
+  const col = cls === 'g' ? '#4dff66' : cls === 'y' ? '#ffc23a' : '#ff6b5e', small = H < 100;
+  c.fillStyle = '#9fb8d8'; c.font = '900 ' + (small ? 9 : 11) + 'px system-ui, sans-serif'; c.textBaseline = 'top'; c.fillText('GRAPPLE ANGLE', 7, 5);
+  // the picture (left half): pin at (px, py), tines point right; + angle = curled back = tips UP
+  const px = W * 0.1, py = H * 0.6, Lt = W * 0.32, r = -a * DEG;
+  c.setLineDash([4, 3]); c.strokeStyle = 'rgba(255,255,255,.6)'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(4, py); c.lineTo(px + Lt * 1.15, py); c.stroke(); c.setLineDash([]);
+  c.fillStyle = 'rgba(255,255,255,.6)'; c.font = '800 ' + (small ? 8 : 9) + 'px system-ui, sans-serif'; c.fillText('level', px + Lt * 0.55, py + 3);
+  if (tg !== null && tg !== 0) { const rt = -tg * DEG; c.setLineDash([3, 3]); c.strokeStyle = '#ffd84a'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(px, py); c.lineTo(px + Math.cos(rt) * Lt * 1.1, py + Math.sin(rt) * Lt * 1.1); c.stroke(); c.setLineDash([]); }
+  c.save(); c.translate(px, py); c.rotate(r); c.lineCap = 'round'; c.lineJoin = 'round';
+  c.strokeStyle = '#f2c230'; c.lineWidth = small ? 3 : 4; c.beginPath(); c.moveTo(0, 2); c.lineTo(0, -Lt * 0.4); c.stroke();                 // back frame
+  c.lineWidth = 2; c.beginPath(); c.moveTo(0, -Lt * 0.4); c.lineTo(-1, -Lt * 0.72); c.lineTo(Lt * 0.45, -Lt * 0.82); c.lineTo(Lt * 0.72, -Lt * 0.52); c.stroke();   // top clamp
+  c.strokeStyle = col; c.lineWidth = small ? 4 : 5; c.beginPath(); c.moveTo(0, 0); c.lineTo(Lt, 0); c.stroke();                            // tines
+  c.restore();
+  // the numbers (right half)
+  const txt = (a > 0.5 ? '+' : a < -0.5 ? '−' : '') + Math.round(aa) + '°', R = W - 7;
+  c.fillStyle = col; c.font = '900 ' + (small ? 24 : 34) + 'px system-ui, sans-serif'; c.textAlign = 'right'; c.textBaseline = 'alphabetic';
+  c.fillText(txt, R, small ? 42 : 56);
+  c.font = '900 ' + (small ? 10 : 12) + 'px system-ui, sans-serif';
+  c.fillText(aa <= 5 ? 'LEVEL ✓' : a > 0 ? 'TIPS UP' : 'TIPS DOWN', R, small ? 56 : 72);
+  c.font = '800 ' + (small ? 9 : 11) + 'px system-ui, sans-serif';
+  if (tg !== null) { c.fillStyle = '#ffd84a'; c.fillText(tg === 0 ? 'want 0°' : 'target ' + tg + '°', R, small ? 70 : 88); }
+  if (aa > 5 && (tg === null || tg === 0)) { c.fillStyle = '#e6eef8'; c.fillText(a > 0 ? 'DUMP ▶ (L)' : '◀ CURL (J)', R, H - 6); }
+  c.textAlign = 'left';
+}
+// a thin LEVEL guide line beside the outer tines in the 3D view while you come up to a bale (green when they match it)
+const LVL = (() => { const m = new THREE.LineBasicMaterial({ color: 0x4dff66, depthTest: false, transparent: true, opacity: 0.9 });
+  const g = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0, -0.55), new THREE.Vector3(1, 0, -0.55), new THREE.Vector3(0, 0, 0.55), new THREE.Vector3(1, 0, 0.55)]);
+  const l = new THREE.LineSegments(g, m); l.renderOrder = 6; l.visible = false; TR.root.add(l); return l; })();
+function levelLineTick() {
+  const n = !T.bale && L.on && !WALK.on && !VOC.on && nearBale(); LVL.visible = !!(n && n.tipGap < 4);
+  if (!LVL.visible) return;
+  const P = loaderPose(), c = T.curl * DEG, x0 = P.px + 0.12 * Math.cos(c), y0 = P.py + 0.12 * Math.sin(c) - 0.03;
+  LVL.position.set(x0, y0, 0); LVL.scale.set(TINE + 0.5, 1, 1);
+  LVL.material.color.setHex(Math.abs(T.curl) <= 5 ? 0x4dff66 : Math.abs(T.curl) <= 15 ? 0xffc23a : 0xff6b5e);
 }
 
 // ---------- see-through grapple (AUTO = when you are close to a bale) ----------
@@ -1555,7 +1678,7 @@ function frame(t) {
   const dt = Math.min(0.05, (t - last) / 1000); last = t;
   padPoll();
   if (!LOADER.manual) { acc += dt; while (acc >= 1 / 60) { step(1 / 60); acc -= 1 / 60; } }
-  updateTractor(dt); seeTick(); spotterAnim(dt); updateCamera(dt); updateUI(dt); soundTick(); sunTick();
+  updateTractor(dt); seeTick(); levelLineTick(); spotterAnim(dt); updateCamera(dt); updateUI(dt); soundTick(); sunTick();
   renderer.render(scene, camera);
   birdInset();
 }
@@ -1593,6 +1716,9 @@ const LOADER = window.LOADER = {
   ground: (x, z) => ground(x, z),
   worker: () => WK.on ? [WK.x, WK.z] : null,
   lessons: LESSONS.length - 1,
+  // bl7 test hooks: save / restore the whole tractor + bales (to try each joystick move from the same spot)
+  snap: () => ({ T: { ...T }, B: BALES.map(b => ({ x: b.x, z: b.z, y: b.y, a: b.a, st: b.st, where: b.where })), now }),
+  restore: (s) => { now = s.now; attMsgT = -9; Object.assign(T, s.T); s.B.forEach((o, i) => { const b = BALES[i]; if (!b) return; Object.assign(b, o); if (b.st !== 'held') placeBale(b); }); if (T.bale) positionHeld(); },
 };
 
 flushBatch();

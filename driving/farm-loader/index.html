@@ -10,7 +10,9 @@
      Built the same way as the other Driving sims (three.js from /assets/three). Test hook: window.LOADER
      V2 / bl2 (Dec 3 2026) - Rory: "The grapple goes right through, and there's a piece of unnecessary metal right blocking
      the view of the bale. So you should at least make that kind of a grid" + "You can also make that one zoom".
-     Clamp stops on the bale, grid back frame, camera zoom / drag / RESET VIEW (see sim.js). -->
+     Clamp stops on the bale, grid back frame, camera zoom / drag / RESET VIEW (see sim.js).
+     bl7 (Dec 4 2026) - Rory: "It's really hard to see the percent level on the bucket" -> big GRAPPLE ANGLE gauge (#angGauge);
+     loader can't get stuck; clamp re-measured for 4x5 bales; pickup steps explained. -->
 <link rel="icon" href="/favicon.ico?v=3d" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png?v=3d">
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png?v=3d">
@@ -52,6 +54,23 @@
   }
   @media (max-width: 1000px) and (min-height: 521px) { #beLabel { left: 8px; bottom: 190px; width: 180px; height: 170px; } }
   body.vocabOn #beLabel, body.vocabOn #baleRead, body.walking #beLabel, body.walking #baleRead { display: none !important; }
+  /* bl7 (Rory, Dec 4 2026: "It's really hard to see the percent level on the bucket"): a big grapple-angle gauge, a side-view
+     picture of the grapple that tilts with the real angle, a level line, large digits, green / yellow / red. It pulses when
+     a step asks for level tines. Left side, above the dash (laptop) or between the bale readout and the steering (phone). */
+  #angGauge { position: fixed; left: 10px; bottom: 182px; z-index: 4; width: 190px; height: 112px; pointer-events: none; border-radius: 10px;
+    background: rgba(16,20,26,.86); border: 2px solid #3a4b63; overflow: hidden; }
+  #angGauge canvas { display: block; width: 100%; height: 100%; }
+  #angGauge.g { border-color: #2fbf4a; } #angGauge.y { border-color: #e0a020; } #angGauge.r { border-color: #e0483a; }
+  #angGauge.pulse { animation: agPulse .8s ease-in-out infinite; }
+  @keyframes agPulse { 0%,100% { box-shadow: 0 0 0 0 rgba(255,216,74,0); transform: scale(1); } 50% { box-shadow: 0 0 0 5px rgba(255,216,74,.85); transform: scale(1.05); } }
+  body.touch #angGauge { bottom: 150px; }
+  @media (max-width: 1000px) and (min-height: 521px) { body.birdOn #angGauge { left: 196px; } }
+  @media (max-height: 520px) {
+    #angGauge, body.touch #angGauge { left: 8px; bottom: auto; top: 92px; width: 132px; height: 88px; transform-origin: left top; }
+    body.birdOn #angGauge { left: 212px; top: auto; bottom: 8px; } body.pdL #angGauge, body.birdOn.pdL #angGauge { left: 80px; top: 92px; bottom: auto; }
+    body.touch #dash { right: 214px; }
+  }
+  body.vocabOn #angGauge, body.walking #angGauge { display: none !important; }
   #view canvas { display: block; width: 100%; height: 100%; }
   button { font: inherit; font-weight: 700; border: 0; border-radius: 8px; color: #fff; background: #4b4f55; padding: 8px 10px; cursor: pointer; touch-action: manipulation; }
   button.on { background: #2c6cb5; }
@@ -209,6 +228,7 @@
 <div id="warnBox" hidden>TIPPY! SLOW DOWN, LOAD LOW</div>
 <div id="gloss" hidden>Tap a yellow label to read what the part does.</div>
 <div id="miniDash"></div>
+<div id="angGauge" hidden title="Grapple angle: 0° = tines level (flat). Green = within 5° of level."><canvas id="angCv"></canvas></div>
 
 <div id="dash">
   <div class="row"><span><span class="big" id="dSpd">0</span> km/h</span><span class="big" id="dShut">N</span></div>
@@ -256,6 +276,8 @@
   <div class="help" style="border-top:0;padding-top:0">Left stick = steer · RT = throttle · LT = brake · RIGHT STICK = loader joystick (up = lower, down = raise, left = curl, right = dump) · A = clamp · B = shuttle F / R · X = seatbelt · Y = view · LB / RB = look left / right · D-pad down = park brake · D-pad up = horn · Back = vocab · Start = pause (and START / answer 1 on the cards)</div>
   <div class="help keys"><b>Keys:</b> W throttle · S brake · A D steer · R shuttle forward / reverse · Space park brake · B seatbelt · I raise the loader · K lower · J curl back · L dump · C clamp · H horn · &larr; &rarr; look left / right · V view (cab / chase / side / bird's-eye) · X other side · + / − zoom · 0 reset view · U bird's-eye picture · T see-through grapple · Y walk-around · G vocab · Backspace reset · P pause · M mistakes · Esc settings</div>
   <div class="help"><b>Camera:</b> press VIEW to go through CAB, CHASE, SIDE (beside the loader, level with the tines: best for judging the gap to the bale; OTHER SIDE swaps left / right) and BIRD'S-EYE (straight down). To zoom in or out, scroll the mouse wheel (phone: pinch with two fingers). To move the view, drag on an empty part of the screen (phone: one finger): in CAB view you look around, in the other views you move around the tractor. Each view remembers its zoom. To put it back, press RESET VIEW (top right) or double-click / double-tap the screen. BIRD'S-EYE (top bar) also shows a small picture from above, like the forklift. <b>WALK-AROUND</b> (top bar, or on the lesson's start card) pauses the drive so you can walk round the tractor on foot and read the names of the parts. <span class="keys"><b>Shortcut:</b> V view, X other side, + / − zoom, 0 reset view, U bird's-eye picture, Y walk-around</span></div>
+  <div class="help"><b>How to pick up a round bale</b> (with this bale grapple): come at the bale's <b>round side</b> (the curved side, not the flat end), square to it and lined up with its middle. Lower the tines <b>flat on the ground</b> (GRAPPLE ANGLE green, 0°). Drive in slowly so the tines slide in <b>low, under the bottom of the bale</b> until it touches the frame. Close the <b>top clamp</b>, lift a little (knee height) and curl back. Farmers get a grapple that fits their bales: this one is sized for standard <b>4x5 round bales</b> (1.2 m wide, 1.5 m across): 1.5 m wide with 1.25 m tines.</div>
+  <div class="help"><b>Grapple angle</b> (left side): a side-view picture of the grapple that tilts with it. 0° = tines level. Green = within 5° of level, yellow = a bit off, red = far off. It pulses when a step needs the tines level.</div>
   <div class="help"><b>The loader joystick</b> (right hand in a real tractor): push it FORWARD to lower the loader, pull it BACK to raise it, LEFT to curl the attachment back, RIGHT to dump it forward. The button on top opens and closes the grapple's top clamp.</div>
   <div class="help"><b>Safety rules in this simulator</b> (simplified from Canadian farm safety guidance, not a full course): wear the seatbelt (the ROPS only protects you if you stay in the seat) · carry bales LOW (about knee height) and go slow · never turn fast with a load · clamp the bale before you lift it · keep the loader down near power lines · stop when a person is near the loader · don't drive across a steep slope with a load up · lower the loader to the ground before you park.</div>
   <div class="help">Sources: <a href="https://casa-acsa.ca/" target="_blank" rel="noopener">Canadian Agricultural Safety Association (CASA)</a> · <a href="https://www.manitobacooperator.ca/?p=55876" target="_blank" rel="noopener">Manitoba Co-operator: safe large bale handling</a> · <a href="https://wsps.ca/resource-hub/i/1317292/1" target="_blank" rel="noopener">WSPS (Ontario): large bale equipment safety</a> · <a href="https://ohioline.osu.edu/factsheet/aex-59127" target="_blank" rel="noopener">Ohio State: round bale handling</a></div>
@@ -266,7 +288,7 @@
 
 <div class="over" id="menu" hidden><div class="card">
   <h2>Bale Ready: farm loader lessons</h2>
-  <p style="font-size:13px;margin-top:0">A tractor with a front-end loader and a bale grapple. Easy to hard: start with Lesson 0. Each mistake costs 1 point and you keep going.</p>
+  <p style="font-size:13px;margin-top:0">A tractor with a front-end loader and a bale grapple sized for 4x5 round bales: flat tines go in low under the bale's round side, then a top clamp holds it. Easy to hard: start with Lesson 0. Each mistake costs 1 point and you keep going.</p>
   <div id="menuList"></div>
   <div class="btns"><button id="menuClose" class="alt">CLOSE</button></div>
 </div></div>
@@ -298,8 +320,8 @@
 <script src="/assets/tilt.js?v=2"></script>
 <script src="/assets/phonedrive.js?v=10"></script>
 <script src="/assets/haptics.js?v=1"></script>
-<script>window.RR_BUILD = '20261204-bl6';</script>
-<script type="module" src="sim.js?v=bl6"></script>
+<script>window.RR_BUILD = '20261204-bl7';</script>
+<script type="module" src="sim.js?v=bl7"></script>
 <script src="buildcheck.js?v=1"></script>
 <script src="/assets/tester.js?v=4"></script>
 <script src="/assets/simshare.js?v=1" defer></script>

@@ -1,1 +1,1 @@
-{"build": "20261204-bl6", "note": "Bale Ready bl6: the loader joystick snaps to straight raise/lower or curl/dump, so lifting the arms no longer changes the grapple angle by accident."}
+{"build": "20261204-bl7", "note": "Bale Ready bl7: the loader can no longer get stuck against a bale (you can always back out, level the tines or lift away), the messages say exactly which way to move, a big GRAPPLE ANGLE picture shows the tine angle in colour, the top clamp now reaches the top of a 4x5 round bale, and the pickup lesson explains how the grapple is used."}
