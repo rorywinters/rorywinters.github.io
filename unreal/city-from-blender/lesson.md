@@ -169,6 +169,8 @@ The **Third Person** template comes with a character that already runs with **W 
 4. On the right, under **Project Defaults**, check **BLUEPRINT** is highlighted and **Variant** says **None**. Type `CityRunJB` as the **Project Name** at the bottom right, and click **Create**. The first time takes a few minutes.
 5. When the editor opens, click **Play** (green ▶, Shortcut: Alt+P) and run around for a moment, so you know the character works. Press **Esc** to stop.
 
+> **Pick the right one:** **First Person** sits right beside **Third Person**, and it's easy to click by mistake. First Person puts the camera inside the character's head, so you never see the character, just the level. Third Person's picture shows a grey mannequin from behind on a green floor, and its name turns blue when it's picked. If you made a First Person project by mistake, close Unreal and make a new one.
+
 ![The New Project window: Games, Third Person highlighted, BLUEPRINT, Variant None, and CityRunJB as the Project Name](../../assets/unreal/shots/new-project-third-person.png)
 
 ![The Unreal start window on Home: the blue New Project button at the top, My Projects under it](../../assets/unreal/shots/project-browser-home.png)
@@ -265,6 +267,7 @@ Optional, either or both:
 | The city is lying on its side | Click it in the level and set **Rotation X (Roll)** to 90 or −90. |
 | The character falls through the street | Part 4 wasn't saved. Open the mesh again, set Collision Complexity, and click **Save**. |
 | The character walks through buildings | Same fix as above. |
+| No character when you press Play | The project was made from **First Person**, not **Third Person**. Make a new project (3A) and pick **Third Person**. |
 | The character starts inside a building | Move **PlayerStart** ![PlayerStart icon](../../assets/unreal/icon-outliner-player-start.png) over an open street and keep **Z** at 200. |
 | The city is all grey | That's how this city was made. Models with plain colours or image textures in Blender bring them along. |
 | Play is slow or jerky | Close other programs. The amber collision setting is fine for one city, but don't add many copies. |
