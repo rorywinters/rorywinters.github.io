@@ -1,4 +1,4 @@
-// LESSON SITE - PHONE DRIVE CONTROLS - V6  (script #1, Dec 2 2026; V6: flashing ZERO arrow hint. V5: TURN TO STEER DIRECTION per vehicle. V4: slider on the RIGHT by default, SLIDER SIDE setting. V3: tilt forward / back flipped, TILT GAS setting)
+// LESSON SITE - PHONE DRIVE CONTROLS - V7  (script #1, Dec 4 2026; V7: the 0 arrow is now step 1 of /assets/startsteps.js (loaded here), shows whenever turn-to-steer is on and not yet zeroed, incl. when tilt turns itself back on. V6: flashing ZERO arrow hint. V5: TURN TO STEER DIRECTION per vehicle. V4: slider on the RIGHT by default, SLIDER SIDE setting. V3: tilt forward / back flipped, TILT GAS setting)
 // =====================================================================================
 // Rory (Dec 2 2026): "a throttle running up the side of the phone screen", "rotate the phone to turn left and
 // right", and "I really like the 0 button for calibrating the phone position". Used by every vehicle in Driving.
@@ -27,6 +27,16 @@
   if (window.PhoneDrive) return;
   var KEY = 'lsPhoneDrive';
   var S = (function () { var s = {}; try { s = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {} return { slider: s.slider !== 'off' ? 'on' : 'off', lock: [30, 45, 60, 90].indexOf(s.lock) >= 0 ? s.lock : 45, fwd: s.fwd === 'std' ? 'std' : 'flip', side: s.side === 'left' ? 'left' : 'right', flip: s.flip && typeof s.flip === 'object' ? s.flip : {} }; })();
+  // V7 (Rory, Dec 4 2026): load the shared START STEPS arrows (0 first, then each vehicle's own steps)
+  if (!window.StartSteps && !document.getElementById('ssScript')) { try { var ss = document.createElement('script'); ss.id = 'ssScript'; ss.src = '/assets/startsteps.js?v=1'; (document.head || document.documentElement).appendChild(ss); } catch (e) {} }
+  var zeroed = false;                // V7: set only when the student taps 0 (not by the automatic zero when turn-to-steer comes on)
+  function needsZero() { return st.built && !!els.zero && turnOn() && !zeroed; }
+  function regZero() {
+    if (!window.StartSteps) return false;
+    window.StartSteps.setZero({ id: 'zero', el: '#pdZero', need: needsZero,
+      text: 'Hold your phone in a <b>comfortable position</b>, then tap <b>0</b> to zero (calibrate) it.' });
+    return true;
+  }
   var PAGE = location.pathname.replace(/index\.html$/, '');   // V5: TURN direction is saved per vehicle page
   // V3 (Rory, Dec 2 2026, dirt bike): "with the phone, intuitively, you lean forward to go faster and pull back to go slower.
   // I think it's opposite." So forward / back tilt is flipped by default on every vehicle (setting: TILT FORWARD).
@@ -133,10 +143,11 @@
     h.innerHTML = '<span class="ar">◀</span><span class="tx">Hold your phone in a <b>comfortable position</b>, then tap <b>0</b> to zero it.</span>';
     document.body.appendChild(h); els.hint = h;
     tb.addEventListener('click', function () { toggleTurn(); tb.blur(); });
-    z.addEventListener('click', function () { zero(); lockLandscape(); hideHint(); z.blur(); });
+    z.addEventListener('click', function () { zeroed = true; zero(); lockLandscape(); hideHint(); z.blur(); if (window.StartSteps) window.StartSteps.tick(); });
     window.addEventListener('resize', placeHint); window.addEventListener('orientationchange', function () { setTimeout(placeHint, 300); });
     var Tl = T();
-    if (Tl) { Tl.on('enabled', function () { paintTurn(); }); Tl.on('disabled', function () { pendingZero = false; hideHint(); paintTurn(); }); Tl.on('settings', function () { paintTurn(); }); }
+    if (!regZero()) { var tries = 0, iv = setInterval(function () { if (regZero() || ++tries > 40) clearInterval(iv); }, 250); }
+    if (Tl) { Tl.on('enabled', function () { zeroed = false; paintTurn(); }); Tl.on('disabled', function () { pendingZero = false; hideHint(); paintTurn(); }); Tl.on('settings', function () { paintTurn(); }); }
     else tb.hidden = true;
     st.built = true; applySlider(); paint(); paintTurn();
     if (turnOn()) showHint();               // turn-to-steer was already on from last time: still ask them to zero
@@ -144,7 +155,7 @@
   // V6 (Rory, Dec 2 2026): "a flashing arrow that says hold your phone in a comfortable position and then tap that to zero".
   // Shows whenever turn-to-steer comes on; goes away when 0 is tapped or turn-to-steer goes off.
   var hintTimer = null;
-  function showHint() { if (!els.hint) return; els.hint.classList.add('show'); if (els.zero) els.zero.classList.add('pdPulse'); placeHint();
+  function showHint() { if (!els.hint || window.StartSteps) return; /* V7: START STEPS draws the arrow instead */ els.hint.classList.add('show'); if (els.zero) els.zero.classList.add('pdPulse'); placeHint();
     if (!hintTimer) hintTimer = setInterval(placeHint, 400); }
   function hideHint() { if (!els.hint) return; els.hint.classList.remove('show'); if (els.zero) els.zero.classList.remove('pdPulse');
     if (hintTimer) { clearInterval(hintTimer); hintTimer = null; } }

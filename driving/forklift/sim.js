@@ -987,6 +987,10 @@ $('leaveBtn').onclick = () => leaveTruck();
 // ---------- tilt steering (phones) ----------
 const TILT = window.Tilt || null, HAP = window.Haptics || null, PD = window.PhoneDrive || null;
 if (PD) { PD.init({ mode: 'twoway', turnSwap: true }); PD.buildSettings($('pdBox')); }
+// Dec 4 2026 (Rory): flashing yellow START STEPS arrows (/assets/startsteps.js, loaded by phonedrive.js): 0 first, then these in order.
+(window.StartStepsQ = window.StartStepsQ || []).push({ steps: [
+  { id: 'belt', el: '#beltBtn', need: () => !T.belt, text: 'Buckle your <b>SEATBELT</b> first.' },
+  { id: 'pb', el: '#pbBtn', need: () => T.pb, text: 'Release the <b>PARK BRAKE</b> to drive.' }] });
 function tiltOn() { try { return !!(TILT && TILT.read().on); } catch (e) { return false; } }
 function hap(n) { try { if (HAP && HAP.enabled()) HAP.play(n); } catch (e) { } }
 (function setupTilt() {

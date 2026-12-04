@@ -167,6 +167,9 @@ const T = { steer: 0, held: false };
 if (matchMedia('(pointer: coarse)').matches || /[?&]pd=1\b/.test(location.search)) document.body.classList.add('touch');
 // bt-2 (Rory, Dec 3 2026): "turns the wrong way when you tilt the phone" -> starts SWAPPED, same as the dirt bike
 try { if (window.PhoneDrive) PhoneDrive.init({ mode: 'twoway', fwdLabel: '▲ FWD', revLabel: 'REV ▼', knob: ['FWD', 'REV', 'N'], turnSwap: true }); } catch (e) {}
+// Dec 4 2026 (Rory): flashing yellow START STEPS arrows (/assets/startsteps.js, loaded by phonedrive.js): 0 first, then these in order.
+(window.StartStepsQ = window.StartStepsQ || []).push({ steps: [
+  { id: 'start', el: '#startT', need: () => !P.engine, text: 'Tap <b>START</b> to start the engine.' }] });
 function pad() { const gp = navigator.getGamepads ? [...navigator.getGamepads()].find(g => g && g.connected) : null; return gp || null; }
 let gpPrev = {};
 

@@ -87,6 +87,10 @@
     }
     var PD = window.PhoneDrive;
     if (PD) { PD.init({ mode: 'twoway', fwdLabel: '▲ GAS', revLabel: 'BRAKE ▼', knob: ['GAS', 'BRAKE', 'COAST'], brake: true, turnSwap: true }); PD.buildSettings(box); }
+    // Dec 4 2026 (Rory): flashing yellow START STEPS arrows (/assets/startsteps.js): 0 first, then the seatbelt / helmet.
+    (window.StartStepsQ = window.StartStepsQ || []).push({ steps: [
+      { id: 'belt', el: '#beltBtn', need: function () { var R = window.ROAD; return !!(R && R.P && !R.P.belt); },
+        text: function () { return window.RR_VEHICLE && window.RR_VEHICLE.kind === 'moto' ? 'Put your <b>HELMET</b> on and fasten it first.' : 'Buckle your <b>SEATBELT</b> first.'; } }] });
     var help = panel.querySelector('.help');
     panel.insertBefore(box, help || null);
     if (showTilt) T.mountIndicator(document.body, { id: 'tiltInd', label: function (o) {

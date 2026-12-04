@@ -1,5 +1,5 @@
 // ==========================================================
-//  MOTOCROSS PRACTICE - V2 (build mx-2, DRAFT)
+//  MOTOCROSS PRACTICE - V2 (build mx-2, DRAFT)  ·  mx-37 Dec 4 2026: start-step arrows, lessons 1-6 three times as long
 //  mx-2: controller map on screen (Settings > Controller: Auto / Xbox / PlayStation / Generic; KEYS button),
 //   hold-to-stand (hold Numpad 8 or top-row 7, controller X, phone STAND; let go = sit; E = backup toggle).
 //  Rory: "a dirt plot that's just kind of like a motocross track. Then you could have a
@@ -543,6 +543,11 @@ function trackLine(sv, color, w = 0.3) { const p = T.sample(sv), rx = -Math.cos(
 // mx-13 (Rory): the tabletop lessons are 10 jumps in a row, so there is time to practise. After each jump the bike goes back
 // to the run-up out of Berm 2 and the next jump starts. The result lists every jump.
 const JUMP_REPS = 10;
+// mx-37 (Rory, Dec 4 2026): "make each of the training things about triple the length ... so you get more of a feel of
+// the bike before you have to do the course". Lessons 1 to 6 now go 3 times (circle: 6 laps). Jumps were already 10.
+const TRAIN_REPS = 3;
+function trainTag(w) { return '<span style="color:#ffd84a">' + w + ' ' + Math.min(TRAIN_REPS, L.f.rep || 1) + ' of ' + TRAIN_REPS + ' · </span>'; }
+function trainNext(w, respawn) { L.f.rep = L.f.rep || 1; if (L.f.rep >= TRAIN_REPS) return true; L.f.rep++; respawn(); AUTO.plan = null; say(w + ' ' + L.f.rep + ' of ' + TRAIN_REPS, 2); return false; }
 function repTag() { return L.f.reps ? '<span style="color:#ffd84a">Jump ' + Math.min(JUMP_REPS, L.f.reps.length + 1) + ' of ' + JUMP_REPS + ' · </span>' : ''; }
 function jumpRepDone() {
   if (!L.f.reps) return true;
@@ -582,7 +587,7 @@ const isTrackLesson = (id) => ['berm', 'flat', 'whoops', 'jump', 'lap', 'free', 
 
 const LESSONS = [
   { id: 'ride', n: 1, name: 'Start up and ride straight', short: 'Kill switch, START, ride, stop on the line',
-    info: 'Flip the kill switch to RUN ({KILL}), press START ({START}), ride straight down the cone lane and stop with your front wheel on the white line. Brake smoothly with BOTH brakes ({BRAKE}).',
+    info: 'Flip the kill switch to RUN ({KILL}), press START ({START}), ride straight down the cone lane and stop with your front wheel on the white line. Brake smoothly with BOTH brakes ({BRAKE}). You do the run 3 times: after each stop the bike goes back to the start, engine running.',
     setup() {
       resetBike(PAD_LANE.x0, PAD_LANE.z, 90 * DEG, { engine: false, kill: 'off' });
       for (let x = 40; x <= 96; x += 6) { addCone(x, PAD_LANE.z - 2.2); addCone(x, PAD_LANE.z + 2.2); }
@@ -593,23 +598,23 @@ const LESSONS = [
     goal() {
       if (P.kill !== 'run') return '<b>Step 1:</b> flip the KILL SWITCH to RUN (<kbd>{KILL}</kbd>)<small>The kill switch is the red button on the left handlebar. OFF = the engine can\'t run.</small>';
       if (!P.engine) return '<b>Step 2:</b> press START (<kbd>{START}</kbd>)';
-      return '<b>Step 3:</b> ride straight down the lane (<kbd>{GAS}</kbd>) and STOP with the front wheel on the white line (<kbd>{BRAKE}</kbd>)<small>Front wheel to the line: ' + Math.max(0, PAD_LANE.line - frontX()).toFixed(1) + ' m · stop between the yellow lines</small>';
+      return trainTag('Run') + '<b>Step 3:</b> ride straight down the lane (<kbd>{GAS}</kbd>) and STOP with the front wheel on the white line (<kbd>{BRAKE}</kbd>)<small>Front wheel to the line: ' + Math.max(0, PAD_LANE.line - frontX()).toFixed(1) + ' m · stop between the yellow lines</small>';
     },
     tick() {
       if (Math.abs(P.z - PAD_LANE.z) > 2.3) mistake('Left the lane', 'Ride straight: look far ahead at the end of the lane, not at your front wheel.');
-      if (P.engine && P.v < 0.03 && frontX() > PAD_LANE.line - 4 && L.t > 1) {
+      if (P.engine && P.v < 0.03 && frontX() > PAD_LANE.line - 4 && L.t - (L.f.t0 || 0) > 1) {
         const off = frontX() - PAD_LANE.line;
-        L.stats.stop = off;
+        L.stats.stop = off; (L.stats.stops = L.stats.stops || []).push(off);
         if (off > 1.5) mistake('Stopped past the line', 'You stopped ' + off.toFixed(1) + ' m past the line. Start braking sooner and squeeze the brakes smoothly.');
         else if (off < -1.5) mistake('Stopped short of the line', 'You stopped ' + (-off).toFixed(1) + ' m before the line. Roll a little closer before you brake.');
-        return true;
+        return trainNext('Run', () => { resetBike(PAD_LANE.x0, PAD_LANE.z, 90 * DEG, { engine: true, kill: 'run' }); L.f.t0 = L.t; });
       }
     },
-    result() { return L.stats.stop !== undefined ? 'Stopped ' + Math.abs(L.stats.stop).toFixed(1) + ' m ' + (L.stats.stop > 0 ? 'past' : 'before') + ' the line.' : ''; },
+    result() { const a = L.stats.stops || []; return a.length ? 'Stops: ' + a.map(o => Math.abs(o).toFixed(1) + ' m ' + (o > 0 ? 'past' : 'before')).join(', ') + ' the line.' : ''; },
     plan() { return { pts: [[PAD_LANE.x0, PAD_LANE.z], [PAD_LANE.line + 20, PAD_LANE.z]], speed: () => Math.min(22 / 3.6, Math.sqrt(Math.max(0, 2 * 2.6 * (PAD_LANE.line + 0.2 - frontX())))), stopAtEnd: true }; },
   },
   { id: 'weave', n: 2, name: 'Gentle lean: weave through cones', short: 'Small, smooth leans left and right',
-    info: 'Weave through the 5 cones: pass the first cone on your RIGHT side, the next on your LEFT, and so on. Ride about 15 to 20 km/h. Keep the leans gentle (under 25°): lean the bike, don\'t yank the bars.',
+    info: 'Weave through the 5 cones: pass the first cone on your RIGHT side, the next on your LEFT, and so on. Ride about 15 to 20 km/h. Keep the leans gentle (under 25°): lean the bike, don\'t yank the bars. You ride the weave 3 times.',
     setup() {
       resetBike(30, WEAVE.z, 90 * DEG, { engine: true });
       L.f.cones = WEAVE.cones.map(x => ({ x, m: addCone(x, WEAVE.z), done: false }));
@@ -617,7 +622,7 @@ const LESSONS = [
       if (learner()) { const pts = []; for (let x = 32; x <= WEAVE.finish; x += 0.5) pts.push([x, weaveZ(x)]); chalkLine(pts, 0x9bd1ff, 0.12, true); }
       L.stats.maxLean = 0;
     },
-    goal() { const n = L.f.cones.filter(c => c.done).length; return '<b>Weave:</b> first cone on your RIGHT, then LEFT, RIGHT ... (' + n + ' of 5)<small>Gentle leans, under 25°. Watch the lean gauge. The blue dashes show a good line (Learner).</small>'; },
+    goal() { const n = L.f.cones.filter(c => c.done).length; return trainTag('Pass') + '<b>Weave:</b> first cone on your RIGHT, then LEFT, RIGHT ... (' + n + ' of 5)<small>Gentle leans, under 25°. Watch the lean gauge. The blue dashes show a good line (Learner).</small>'; },
     tick() {
       L.stats.maxLean = Math.max(L.stats.maxLean, Math.abs(P.lean) / DEG);
       if (Math.abs(P.lean) > 28 * DEG) mistake('Too much lean for a weave', 'A cone weave needs only small, gentle leans. Start each lean a little earlier and use less.');
@@ -629,20 +634,21 @@ const LESSONS = [
         else if (side !== wantRight) mistake('Missed a cone', 'Cone ' + (i + 1) + ' should be on your ' + (wantRight ? 'RIGHT' : 'LEFT') + '. Plan the next lean early.');
       });
       if (Math.abs(P.z - WEAVE.z) > 6) mistake('Off the course', 'Stay close to the line of cones.');
-      return P.x > WEAVE.finish;
+      if (P.x <= WEAVE.finish) return false;
+      return trainNext('Weave pass', () => { resetBike(30, WEAVE.z, 90 * DEG, { engine: true }); L.f.cones.forEach(c => { c.done = false; c.m.rotation.z = 0; }); });
     },
     result() { return 'Most lean: ' + Math.round(L.stats.maxLean) + '°' + (L.stats.maxLean <= 25 ? ' (nice and gentle)' : ''); },
     plan() { const pts = []; for (let x = 30; x <= WEAVE.finish + 15; x += 1) pts.push([x, WEAVE.z + (weaveZ(x) - WEAVE.z) * 1.25]); return { pts, speed: () => 15 / 3.6, tight: true }; },
   },
-  { id: 'circle', n: 3, name: 'Lean angle: hold a steady lean', short: 'Two laps of a circle, needle steady',
-    info: 'Ride 2 laps around the chalk circle (10 m radius) at about 20 km/h. Find the lean that keeps you on the circle (about 15° to 25°), then HOLD it steady: the needle on the lean gauge should hardly move.',
+  { id: 'circle', n: 3, name: 'Lean angle: hold a steady lean', short: 'Six laps of a circle, needle steady',
+    info: 'Ride 6 laps around the chalk circle (10 m radius) at about 20 km/h. Find the lean that keeps you on the circle (about 15° to 25°), then HOLD it steady: the needle on the lean gauge should hardly move.',
     setup() {
       resetBike(CIRC.x - 14, CIRC.z - CIRC.r, 90 * DEG, { engine: true });
       const pts = []; for (let a = 0; a <= 360; a += 3) pts.push([CIRC.x + Math.sin(a * DEG) * CIRC.r, CIRC.z - Math.cos(a * DEG) * CIRC.r]); chalkLine(pts, 0xffffff, 0.25);
       for (let a = 0; a < 360; a += 30) addCone(CIRC.x + Math.sin(a * DEG) * (CIRC.r - 2.6), CIRC.z - Math.cos(a * DEG) * (CIRC.r - 2.6));
       L.f.turned = 0; L.f.prevH = P.h; L.stats.samples = [];
     },
-    goal() { return '<b>Circle:</b> ' + Math.min(2, Math.abs(L.f.turned) / (2 * Math.PI)).toFixed(1) + ' of 2 laps · hold a steady lean (about 15° to 25°)<small>Ride onto the circle, lean, then hold the throttle and the lean steady. The blue marks on the gauge show 15° to 25°.</small>'; },
+    goal() { return '<b>Circle:</b> ' + Math.min(6, Math.abs(L.f.turned) / (2 * Math.PI)).toFixed(1) + ' of 6 laps · hold a steady lean (about 15° to 25°)<small>Ride onto the circle, lean, then hold the throttle and the lean steady. The blue marks on the gauge show 15° to 25°.</small>'; },
     tick(dt) {
       const r = Math.hypot(P.x - CIRC.x, P.z - CIRC.z);
       let dh = P.h - L.f.prevH; dh = ((dh + Math.PI * 3) % (Math.PI * 2)) - Math.PI; L.f.prevH = P.h;
@@ -654,7 +660,7 @@ const LESSONS = [
         if (onRing && P.v > 3) L.stats.samples.push(Math.abs(P.lean) / DEG);
       }
       void dt;
-      if (Math.abs(L.f.turned) >= 4 * Math.PI) {
+      if (Math.abs(L.f.turned) >= 12 * Math.PI) {
         const sm = L.stats.samples, n = sm.length || 1, mean = sm.reduce((a, b) => a + b, 0) / n, sd = Math.sqrt(sm.reduce((a, b) => a + (b - mean) * (b - mean), 0) / n);
         L.stats.mean = mean; L.stats.sd = sd;
         if (sd > 6) mistake('Lean was not steady', 'Your lean moved about ±' + sd.toFixed(1) + '°. Hold the throttle steady and make tiny, smooth changes.');
@@ -662,26 +668,28 @@ const LESSONS = [
       }
     },
     result() { return L.stats.mean !== undefined ? 'Average lean ' + L.stats.mean.toFixed(0) + '°, steadiness ±' + L.stats.sd.toFixed(1) + '° (under ±6° is steady).' : ''; },
-    plan() { const pts = [[CIRC.x - 14, CIRC.z - CIRC.r]]; for (let a = 0; a <= 1500; a += 4) pts.push([CIRC.x + Math.sin(a * DEG) * CIRC.r, CIRC.z - Math.cos(a * DEG) * CIRC.r]); return { pts, speed: () => 20 / 3.6, tight: true }; },
+    plan() { const pts = [[CIRC.x - 14, CIRC.z - CIRC.r]]; for (let a = 0; a <= 2400; a += 4) pts.push([CIRC.x + Math.sin(a * DEG) * CIRC.r, CIRC.z - Math.cos(a * DEG) * CIRC.r]); return { pts, speed: () => 20 / 3.6, tight: true }; },
   },
   { id: 'berm', n: 4, name: 'Berms: carry speed', short: 'Lean into the bank, keep your speed',
-    info: 'Ride down the start straight and through Berm 1 (a banked turn). Brake BEFORE the berm, then lean into the bank with a steady throttle. The dirt wall holds your tyres, so you can keep your speed: stay above 20 km/h all the way around.',
+    info: 'Ride down the start straight and through Berm 1 (a banked turn). Brake BEFORE the berm, then lean into the bank with a steady throttle. The dirt wall holds your tyres, so you can keep your speed: stay above 20 km/h all the way around. You ride it 3 times.',
     setup() { spawnTrack(55); L.f.minV = 99; L.f.finish = BERM1.s1 + 14 - 55; trackLine(BERM1.s1 + 14, 0xffffff); },
-    goal() { return '<b>Berm 1:</b> brake before it, then lean in and keep your speed above ' + bermMin() + ' km/h' + (L.f.inBerm ? ' · in the berm: <b>' + Math.round(P.v * 3.6) + ' km/h</b>' : '') + '<small>Ride the outside half of the berm: it is steeper there, so it holds you better.</small>'; },
+    goal() { return trainTag('Pass') + '<b>Berm 1:</b> brake before it, then lean in and keep your speed above ' + bermMin() + ' km/h' + (L.f.inBerm ? ' · in the berm: <b>' + Math.round(P.v * 3.6) + ' km/h</b>' : '') + '<small>Ride the outside half of the berm: it is steeper there, so it holds you better.</small>'; },
     tick() {
       offTrack();
       const pg = progress(), inB = P.s > BERM1.s0 + 4 && P.s < BERM1.s1 - 4;
       if (inB) { L.f.inBerm = true; L.f.minV = Math.min(L.f.minV, P.v * 3.6); if (P.front > 0.3 && Math.abs(P.lean) > 15 * DEG) mistake('Braking in the berm', 'Do your braking before the berm, while the bike is straight up. In the berm, lean and use a steady throttle.'); }
       else L.f.inBerm = false;
-      if (pg >= L.f.finish) { if (L.f.minV < bermMin()) mistake('Lost speed in the berm', 'Your slowest speed in the berm was ' + Math.round(L.f.minV) + ' km/h. Trust the bank: lean in and keep a steady throttle.'); return true; }
+      if (pg >= L.f.finish) { if (L.f.minV < bermMin()) mistake('Lost speed in the berm', 'Your slowest speed in the berm was ' + Math.round(L.f.minV) + ' km/h. Trust the bank: lean in and keep a steady throttle.');
+        (L.stats.mins = L.stats.mins || []).push(Math.round(L.f.minV));
+        return trainNext('Berm pass', () => { spawnTrack(55); L.f.minV = 99; L.f.inBerm = false; }); }
     },
-    result() { return L.f.minV < 99 ? 'Slowest speed in the berm: ' + Math.round(L.f.minV) + ' km/h (goal: ' + bermMin() + '+).' : ''; },
+    result() { const a = L.stats.mins || []; return a.length ? 'Slowest speed in the berm: ' + a.join(', ') + ' km/h (goal: ' + bermMin() + '+).' : ''; },
     plan() { return trackPlan(55, BERM1.s1 + 30); },
   },
   { id: 'flat', n: 5, name: 'Flat turns: lean, less throttle', short: 'Slow first, sit, gentle throttle',
-    info: 'Flat turn 1 has no bank. Slow down BEFORE it (to about 20 to 25 km/h), SIT down, lean, and roll the throttle on gently. Too much throttle while leaned over makes the back wheel slide out.',
+    info: 'Flat turn 1 has no bank. Slow down BEFORE it (to about 20 to 25 km/h), SIT down, lean, and roll the throttle on gently. Too much throttle while leaned over makes the back wheel slide out. You ride it 3 times.',
     setup() { spawnTrack(ROLLERS.s1 + 1); L.f.finish = FLAT1.s1 + 12 - (ROLLERS.s1 + 1); L.f.entry = null; trackLine(FLAT1.s1 + 12, 0xffffff); trackLine(FLAT1.s0 - 2, 0xffd84a, 0.15); },
-    goal() { return '<b>Flat turn:</b> slow to about 20 to 25 km/h before the yellow line, sit, lean, gentle throttle' + (L.f.entry !== null ? ' · entry speed <b>' + Math.round(L.f.entry) + ' km/h</b>' : '') + '<small>Watch the gauge: no bank here, so the grip limit is lower than in a berm.</small>'; },
+    goal() { return trainTag('Pass') + '<b>Flat turn:</b> slow to about 20 to 25 km/h before the yellow line, sit, lean, gentle throttle' + (L.f.entry !== null ? ' · entry speed <b>' + Math.round(L.f.entry) + ' km/h</b>' : '') + '<small>Watch the gauge: no bank here, so the grip limit is lower than in a berm.</small>'; },
     tick() {
       offTrack();
       const pg = progress();
@@ -693,22 +701,25 @@ const LESSONS = [
         if (P.stand && Math.abs(P.lean) > 15 * DEG) mistake('Standing in a flat turn', 'SIT down in flat turns ({SIT}). Your weight on the seat pushes the tyres into the dirt for more grip.');
         if (P.gas > 0.82 && Math.abs(P.lean) > 18 * DEG) mistake('Too much throttle while leaned', 'Roll the throttle on gently in a flat turn ({GAS}, not {FULL}). Add more as the bike stands up at the exit.');
       }
-      return pg >= L.f.finish;
+      if (pg < L.f.finish) return false;
+      if (L.f.entry !== null) (L.stats.entries = L.stats.entries || []).push(Math.round(L.f.entry));
+      return trainNext('Flat turn pass', () => { spawnTrack(ROLLERS.s1 + 1); L.f.entry = null; });
     },
-    result() { return L.f.entry !== null ? 'Entry speed: ' + Math.round(L.f.entry) + ' km/h (goal: ' + flatMax() + ' or less).' : ''; },
+    result() { const a = L.stats.entries || []; if (a.length) return 'Entry speeds: ' + a.join(', ') + ' km/h (goal: ' + flatMax() + ' or less).'; return L.f.entry !== null ? 'Entry speed: ' + Math.round(L.f.entry) + ' km/h (goal: ' + flatMax() + ' or less).' : ''; },
     plan() { return trackPlan(ROLLERS.s1 + 1, FLAT1.s1 + 25); },
   },
   { id: 'whoops', n: 6, name: 'Bumps and whoops: stand up', short: 'Stand on the pegs, steady throttle',
-    info: 'The whoops are a row of small bumps. STAND on the foot pegs ({STAND}) BEFORE them, knees bent, eyes ahead, and keep a steady throttle (about 20 to 30 km/h). Sitting down over bumps bounces you off.',
+    info: 'The whoops are a row of small bumps. STAND on the foot pegs ({STAND}) BEFORE them, knees bent, eyes ahead, and keep a steady throttle (about 20 to 30 km/h). Sitting down over bumps bounces you off. You ride them 3 times.',
     setup() { spawnTrack(FLAT1.s1 + 1); L.f.finish = WHOOPS.s1 + 6 - (FLAT1.s1 + 1); trackLine(WHOOPS.s0 - 4, 0xffd84a, 0.15); trackLine(WHOOPS.s1 + 6, 0xffffff); L.f.entered = false; },
-    goal() { return '<b>Whoops:</b> ' + (P.stand ? 'you are STANDING, good. Steady throttle.' : 'STAND up (<kbd>{STAND}</kbd>) before the yellow line') + '<small>Body: ' + (P.stand ? 'standing on the foot pegs' : 'sitting') + ' · bounce meter ' + Math.round(P.bounce * 90) + '%</small>'; },
+    goal() { return trainTag('Pass') + '<b>Whoops:</b> ' + (P.stand ? 'you are STANDING, good. Steady throttle.' : 'STAND up (<kbd>{STAND}</kbd>) before the yellow line') + '<small>Body: ' + (P.stand ? 'standing on the foot pegs' : 'sitting') + ' · bounce meter ' + Math.round(P.bounce * 90) + '%</small>'; },
     tick() {
       offTrack();
       const pg = progress();
       if (!L.f.entered && P.s > WHOOPS.s0 && P.s < WHOOPS.s1) { L.f.entered = true; if (!P.stand) mistake('Sitting at the whoops', 'Stand up BEFORE the bumps start ({STAND}): on the pegs, knees bent, elbows up.'); }
       if (P.bounce > 0.4) P.warn = 'STAND UP! ({STAND})';
       if (P.s > WHOOPS.s0 && P.s < WHOOPS.s1) { L.stats.n = (L.stats.n || 0) + 1; if (P.stand) L.stats.up = (L.stats.up || 0) + 1; L.stats.maxB = Math.max(L.stats.maxB || 0, P.bounce); }
-      return pg >= L.f.finish;
+      if (pg < L.f.finish || P.air) return false;
+      return trainNext('Whoops pass', () => { const st = P.stand; spawnTrack(FLAT1.s1 + 1); P.stand = st; L.f.entered = false; });
     },
     result() { return L.stats.n ? 'Standing for ' + Math.round(100 * (L.stats.up || 0) / L.stats.n) + '% of the whoops. Biggest bounce: ' + Math.round((L.stats.maxB || 0) * 90) + '%.' : ''; },
     plan() { return trackPlan(FLAT1.s1 + 1, WHOOPS.s1 + 20); },
@@ -1265,6 +1276,11 @@ const HAP = window.Haptics || null;
 const PD = window.PhoneDrive || null;
 // mx-6: Rory found the turn-to-steer lean backwards on the bike, so it starts SWAPPED (Settings > TURN TO STEER DIRECTION)
 if (PD) { PD.init({ mode: 'oneway', fwdLabel: '▲ GAS', turnSwap: true }); PD.buildSettings($('pdBox')); }
+// mx-37 (Rory, Dec 4 2026): flashing yellow START STEPS arrows (/assets/startsteps.js): 0 (zero the phone), KILL to RUN,
+// then START. Each one goes away when it's done; once the engine is running they stop until the kill switch / engine is off again.
+(window.StartStepsQ = window.StartStepsQ || []).push({ blocked: () => anyCard() || !!S.paused || !L.def || L.done, steps: [
+  { id: 'kill', el: '#killT', need: () => P.kill !== 'run', text: 'Flip the <b>KILL</b> switch to <b>RUN</b>. (OFF = the engine can\'t run.)' },
+  { id: 'start', el: '#startT', need: () => !P.engine, text: 'Tap <b>START</b> to start the engine.' }] });
 function readTilt() {
   if (TILT.ext) return TILT.ext;
   const Tl = TILT.lib; if (!Tl || !Tl.read) return null;

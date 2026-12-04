@@ -798,6 +798,10 @@ $('touchBtn').onclick = () => { SET.touch = SET.touch === 'auto' ? 'on' : SET.to
 // phones: the site's throttle slider (up = forward, down = reverse) and TURN TO STEER from /assets/phonedrive.js
 const PD = window.PhoneDrive || null;
 if (PD) { try { PD.init({ mode: 'twoway', turnSwap: true }); PD.buildSettings($('pdBox')); } catch (e) { } }
+// Dec 4 2026 (Rory): flashing yellow START STEPS arrows (/assets/startsteps.js, loaded by phonedrive.js): 0 first, then these in order.
+(window.StartStepsQ = window.StartStepsQ || []).push({ steps: [
+  { id: 'belt', el: '#tBelt', need: () => !T.belt, text: 'Put your <b>BELT</b> on first.' },
+  { id: 'park', el: '#tPark', need: () => T.park, text: 'Tap <b>PARK</b> to release the park brake.' }] });
 
 // ---------- game controller (USB or Bluetooth) ----------
 // The browser Gamepad API, auto-detected (same approach as Sky Ready): 'standard' layout (Xbox / PlayStation / most others).
