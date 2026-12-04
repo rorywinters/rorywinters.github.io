@@ -8,7 +8,7 @@
 //  Test hook: window.GOLF
 // ==========================================================
 import * as THREE from 'three';
-import { COURSES } from './courses.js?v=4';
+import { COURSES } from './courses.js?v=5';
 
 const $ = id => document.getElementById(id);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
