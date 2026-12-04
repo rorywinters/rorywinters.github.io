@@ -55,7 +55,7 @@ const SURF = {
 const TIPS = {
   par: ['Par', 'Par is the number of strokes a good golfer is expected to need for a hole. Par 3 = one shot to the green and two putts. Par 4 = two shots and two putts. Par 5 = three shots and two putts.'],
   tee: ['Tee box and honour', 'Start each hole between the two tee markers. The player with the best score on the last hole goes first. That is called having the <b>honour</b>.'],
-  meter: ['The swing meter', '<b>Hold SWING down</b>: the power climbs while you hold. Let go at the ½ mark for a half swing, ¾ for three-quarters, the 100% line for a full swing. (A quick tap instead swings at the <b>SWING SIZE</b> slider.) For more control, press again to set the power yourself, and a 3rd time when the marker comes back to the white line: early = hook (left), late = slice (right). Stop early and the ball curves left (hook). Stop late and it curves right (slice).'],
+  meter: ['The swing meter', '<b>Hold SWING down</b>: the power climbs while you hold. Let go at the ½ mark for a half swing, ¾ for three-quarters, the 100% line for a full swing. Keep holding into the <b>red</b> for an overswing (up to 112%): more distance, but the ball curves more. (A quick tap instead swings at the <b>SWING SIZE</b> slider.) For more control, press again to set the power yourself, and a 3rd time when the marker comes back to the white line: early = hook (left), late = slice (right). Stop early and the ball curves left (hook). Stop late and it curves right (slice).'],
   wind: ['Wind', 'Wind pushes the ball while it is in the air. Into the wind the ball goes shorter, with the wind it goes farther. A crosswind pushes it sideways, so aim into the wind.'],
   fairway: ['Fairway', 'The short grass between the tee and the green. Shots from the fairway are the easiest to hit.'],
   rough: ['Rough', 'The longer grass beside the fairway. The ball does not go as far from the rough and it is harder to control.'],
@@ -610,7 +610,9 @@ function release() {
 }
 function meterTick(dt) {
   if (S.phase === 'power' && S.club === PUTTER) { S.meter += dt * PUTT_SPEED; if (S.meter >= 1) { S.meter = 1; puttGo(); } return; }
-  if (S.phase === 'power') { S.meter += dt * METER_SPEED; if (S.meter >= S.size) { S.meter = S.size; S.power = S.size; S.phase = 'acc'; S.autoPow = true; } }
+  // golf-12 (Rory, Dec 4 2026: "it doesn't let me go past 100%"): while SWING is HELD the meter keeps climbing into the red
+  // overswing zone, up to 112% (more distance, more curve). A quick tap still stops at the SWING SIZE line.
+  if (S.phase === 'power') { const cap = S.holdT0 ? 1.12 : S.size; S.meter += dt * METER_SPEED; if (S.meter >= cap) { S.meter = cap; S.power = cap; S.phase = 'acc'; S.autoPow = true; } }
   else if (S.phase === 'acc') { S.meter -= dt * METER_SPEED * 0.8; /* golf-3: slower on the way back to the white line */ if (S.meter <= 0) { S.meter = 0; S.autoAcc = true; const a = (Math.random() - 0.5) * 0.08; S.acc = a; takeShot({ club: S.club, aim: S.aim, power: S.power, acc: a }); } }
 }
 function takeShot(o) {
