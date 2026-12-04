@@ -64,7 +64,7 @@ Part 8 · Assignment
 
 1. Double-click the **Epic Games Launcher** icon on the desktop. It can take a while to open.
 2. Click **Launch** on your Unreal Engine version. Ask your teacher if the launcher doesn't show it.
-3. In the Project Browser, click **Games**, then **Third Person**. A short description appears on the right.
+3. The Unreal start window opens on **Home**. Click the blue **New Project** button ![New Project button: blue, with a plus in a circle](../../assets/unreal/icon-pb-new-project.png) near the top-left, then click **Games**, then **Third Person**. A short description appears on the right.
 4. Check **Blueprint** is selected. Choose where to save it, type a name, and click **Create**. The first time takes a few minutes.
 
 - [ ] The editor is open on a grey level with a character in the middle

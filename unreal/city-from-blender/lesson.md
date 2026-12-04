@@ -62,7 +62,7 @@ Part 1 · Check and clean the city (Blender)
 Part 2 · Export the FBX (Blender)
 2 · FBX | Select → All · File → Export → FBX (.fbx) | Object Types: Mesh · Path Mode: Copy + Embed · Apply Scalings: FBX Units Scale | cityJB.fbx
 Part 3 · Import into Unreal
-3A · Project | Games → Third Person · Blueprint | Name CityRunJB · Create · Play to test
+3A · Project | Home → New Project · Games → Third Person · Blueprint | Name CityRunJB · Create · Play to test
 3B · Import | Content Drawer → + Add → New Folder City | Import → cityJB.fbx · Import All
 Part 4 · Make it solid
 4 · Collision | Double-click the city mesh | Collision Complexity: Use Complex Collision As Simple · Save
@@ -158,10 +158,13 @@ Everything else stays at its default. The bold values are the ones you change.
 
 The **Third Person** template comes with a character that already runs with **W A S D**, jumps with **Space** and turns the camera with the mouse, so you don't have to build one. It's the same template as [Lesson 0](../third-person-basics/).
 
-1. Double-click the **Epic Games Launcher** icon on the desktop and click **Launch** on your Unreal Engine version. The Project Browser opens.
-2. Click **Games**, then **Third Person**. A short description appears on the right.
-3. Check **Blueprint** is selected. Choose where to save it, type `CityRunJB` as the **Project Name**, and click **Create**. The first time takes a few minutes.
-4. When the editor opens, click **Play** (green ▶, Shortcut: Alt+P) and run around for a moment, so you know the character works. Press **Esc** to stop.
+1. Double-click the **Epic Games Launcher** icon on the desktop and click **Launch** on your Unreal Engine version. The Unreal start window opens on **Home**.
+2. Click the blue **New Project** button ![New Project button: blue, with a plus in a circle](../../assets/unreal/icon-pb-new-project.png) near the top-left. (Not **My Projects** ![My Projects button: grey, with a folder](../../assets/unreal/icon-pb-my-projects.png), which opens projects you already have.) The list of templates appears.
+3. Click **Games**, then **Third Person**. A short description appears on the right.
+4. Check **Blueprint** is selected. Choose where to save it, type `CityRunJB` as the **Project Name**, and click **Create**. The first time takes a few minutes.
+5. When the editor opens, click **Play** (green ▶, Shortcut: Alt+P) and run around for a moment, so you know the character works. Press **Esc** to stop.
+
+![The Unreal start window on Home: the blue New Project button at the top, My Projects under it](../../assets/unreal/shots/project-browser-home.png)
 
 - [ ] The CityRunJB project is open on the grey Third Person level, and the character runs
 

@@ -91,7 +91,7 @@ Start from the **Blank** template. It is clean, and Part 6 sets up the robot's o
 
 Everything else stays at its default.
 
-1. Open Unreal Engine. In the Project Browser, click **Games**, then **Blank**.
+1. Open Unreal Engine. On the **Home** screen, click the blue **New Project** button ![New Project button: blue, with a plus in a circle](../../assets/unreal/icon-pb-new-project.png), then click **Games**, then **Blank**.
 2. Under **Project Defaults**, choose **Blueprint** (not C++).
 3. Set **Target Platform** to **Desktop** and **Quality Preset** (amber) to **Maximum**. On slower computers, use **Scalable**.
 4. Leave **Starter Content** (green) off. Turn it on only if you want ready-made floor materials for your arena.
