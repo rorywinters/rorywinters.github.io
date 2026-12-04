@@ -151,18 +151,25 @@ Everything else stays at its default. The bold values are the ones you change.
 
 | New Project | Value |
 | --- | --- |
-| Category | **Games** |
-| Template | **Third Person** |
-| Project type | **Blueprint** (not C++) |
-| Project Name | `CityRunJB` |
+| Category (left) | **Games** |
+| Template (middle) | **Third Person** |
+| **Project Defaults** (right) | **BLUEPRINT** (not C++) |
+| Target Platform | Desktop |
+| Quality Preset | Maximum |
+| Variant | **None** |
+| Project Name (bottom right) | `CityRunJB` |
+
+Leave Project Location as it is unless your teacher gives you a different folder.
 
 The **Third Person** template comes with a character that already runs with **W A S D**, jumps with **Space** and turns the camera with the mouse, so you don't have to build one. It's the same template as [Lesson 0](../third-person-basics/).
 
 1. Double-click the **Epic Games Launcher** icon on the desktop and click **Launch** on your Unreal Engine version. The Unreal start window opens on **Home**.
 2. Click the blue **New Project** button ![New Project button: blue, with a plus in a circle](../../assets/unreal/icon-pb-new-project.png) near the top-left. (Not **My Projects** ![My Projects button: grey, with a folder](../../assets/unreal/icon-pb-my-projects.png), which opens projects you already have.) The list of templates appears.
 3. Click **Games**, then **Third Person**. A short description appears on the right.
-4. Check **Blueprint** is selected. Choose where to save it, type `CityRunJB` as the **Project Name**, and click **Create**. The first time takes a few minutes.
+4. On the right, under **Project Defaults**, check **BLUEPRINT** is highlighted and **Variant** says **None**. Type `CityRunJB` as the **Project Name** at the bottom right, and click **Create**. The first time takes a few minutes.
 5. When the editor opens, click **Play** (green ▶, Shortcut: Alt+P) and run around for a moment, so you know the character works. Press **Esc** to stop.
+
+![The New Project window: Games, Third Person highlighted, BLUEPRINT, Variant None, and CityRunJB as the Project Name](../../assets/unreal/shots/new-project-third-person.png)
 
 ![The Unreal start window on Home: the blue New Project button at the top, My Projects under it](../../assets/unreal/shots/project-browser-home.png)
 
