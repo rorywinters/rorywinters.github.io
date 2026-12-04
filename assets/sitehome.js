@@ -1,5 +1,5 @@
 // ==========================================================
-//  SITE HOME LINKS - V1 (Dec 3, 2026)
+//  SITE HOME LINKS - V2 (Dec 3, 2026) - also loads the GoatCounter visit counter
 //  Rory: "I'll start off in my GitHub and then all of a sudden be in the
 //  school GitHub."
 //  If this visit started on the Winters Innovative Solutions site, every
@@ -12,6 +12,15 @@
 // ==========================================================
 (function () {
   if (window.__siteHome) return; window.__siteHome = true;
+  // VISIT COUNTER (Dec 3, 2026): GoatCounter account "winters" counts both sites in one dashboard.
+  // No cookies and no personal info. Each page is recorded with its site in front, e.g. rorywinters.github.io/golf/
+  if (!window.__gcLoaded && location.hostname.endsWith('github.io')) {
+    window.__gcLoaded = true;
+    window.goatcounter = { path: function (p) { return location.host + p; } };
+    const gc = document.createElement('script'); gc.async = true;
+    gc.dataset.goatcounter = 'https://winters.goatcounter.com/count';
+    gc.src = 'https://gc.zgo.at/count.js'; document.head.append(gc);
+  }
   const WIS = 'https://winters-innovative-solutions.github.io/';
   let home = null;
   try {

@@ -22,7 +22,7 @@
 (function () {
   if (window.__siteNav) return; window.__siteNav = true;
   // Dec 3, 2026: when the visit started on the WIS site, every link to this site's home page goes back to WIS (assets/sitehome.js)
-  if (!window.__siteHome) { const sh = document.createElement('script'); sh.src = '/assets/sitehome.js?v=1'; document.head.append(sh); }
+  if (!window.__siteHome) { const sh = document.createElement('script'); sh.src = '/assets/sitehome.js?v=2'; document.head.append(sh); }
   const path = location.pathname.replace(/index\.html$/, '');
   if (/\/driving\/road-ready(-multi)?\/$/.test(path)) return;
   const HOME = path === '/' || path === '/wis/';   // home pages (Sisler and WIS): no Home / Back, but cards still get the Classroom link button
