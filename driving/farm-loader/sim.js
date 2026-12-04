@@ -11,6 +11,14 @@
 //  Simplified on purpose: bales are round (1.5 m across, about 600 kg), bales push out of the way instead of
 //  being solid, no engine RPM / gears (the shuttle is F / N / R with a throttle), only side rollovers.
 //  Test hook: window.LOADER (see the end of this file).
+//  V2 / bl2 (Dec 3 2026) - Rory: "The grapple goes right through, and there's a piece of unnecessary metal right
+//  blocking the view of the bale. So you should at least make that kind of a grid instead of a solid piece of metal,
+//  because most loaders aren't like that anyways." + "You can also make that one zoom, so you can zoom in and change
+//  your position to give it a better view."
+//  -> the top clamp stops on the bale's surface (contact stop), the frame / tines / clamp can't pass through bales on
+//     the ground, stacked or on the wagon (spearing still works), the solid back plate is now an open grid, and the
+//     camera zooms (wheel / pinch / + -) and moves (drag: look around in the cab, circle the tractor in chase view),
+//     double-tap / RESET VIEW / 0 puts it back.
 // ==========================================================
 import * as THREE from 'three';
 
@@ -22,7 +30,7 @@ const QS = new URLSearchParams(location.search);
 
 // ---------- settings (saved) ----------
 const SKEY = 'baleReadySet';
-const SET = Object.assign({ sound: 'on', mode: 'practice', touch: 'auto', keys: 'on' }, (() => { try { return JSON.parse(localStorage.getItem(SKEY) || '{}'); } catch (e) { return {}; } })());
+const SET = Object.assign({ sound: 'on', mode: 'practice', touch: 'auto', keys: 'on', see: 'auto', spotter: 'on', dist: 'on', bird: 'off', bz: 1 }, (() => { try { return JSON.parse(localStorage.getItem(SKEY) || '{}'); } catch (e) { return {}; } })());
 function saveSet() { try { localStorage.setItem(SKEY, JSON.stringify(SET)); } catch (e) { } }
 const testMode = () => SET.mode === 'test';
 
@@ -32,6 +40,10 @@ const TOWER = [1.0, 2.15], BOOM = 2.9;          // loader boom pivot (local x, y
 const A_MIN = -44 * DEG, A_MAX = 33 * DEG;      // boom angle range
 const C_MIN = -55, C_MAX = 40;                  // attachment angle (deg): - = dumped forward, + = curled back
 const TINE = 1.25, BR = 0.75, BL = 1.2;         // tine length, bale radius, bale length
+// top clamp (bl2): hinge on the top of the LOW grapple frame (attachment frame: x out along the tines, y up), the arched
+// arm as points (riser, top, finger bent down at the front), open / fully shut angles (rad), tube radius. HELD_C = a typical spot of a bale on the tines (for tests).
+const CL_P = [0.14, 0.62], CL_PTS = [[0, 0], [0.4, 1.1], [1.35, 1.05], [1.3, 0.55]], CL_OPEN = 0.45, CL_SHUT = -0.55, CL_R = 0.045;
+const HELD_C = [0.2 + BR, BR + 0.015];
 const M_TR = 3600, M_BALE = 600, HCG_TR = 1.0, KSTAB = 0.65;
 const WIRE_Y = 5.0, WIRE_X = 36;                // the power line runs north-south at x = 36, wires sag to 5.0 m
 
@@ -44,13 +56,14 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color(0xa9cdeb);
 scene.fog = new THREE.Fog(0xa9cdeb, 90, 260);
 const camera = new THREE.PerspectiveCamera(70, 1, 0.05, 600);
-scene.add(new THREE.HemisphereLight(0xffffff, 0x6a5a3a, 1.6));
-const sun = new THREE.DirectionalLight(0xffffff, 1.4); sun.position.set(-40, 80, 30); scene.add(sun);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x6a5a3a, 1.35));
+const sun = new THREE.DirectionalLight(0xffffff, 1.7); sun.position.set(-4, 50, 3); scene.add(sun);   // bl2: nearly straight overhead (moves with the tractor: sunTick)
 function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
 addEventListener('resize', resize); resize();
 
 const matCache = {};
 const mat = (c) => matCache[c] || (matCache[c] = new THREE.MeshLambertMaterial({ color: c }));
+function bar(parent, p, q, z, t, c) { const L = Math.hypot(q[0] - p[0], q[1] - p[1]); const m = box(L + t * 0.5, t, t, c, (p[0] + q[0]) / 2, (p[1] + q[1]) / 2, z, parent); m.rotation.z = Math.atan2(q[1] - p[1], q[0] - p[0]); return m; }
 function box(w, h, d, c, x = 0, y = 0, z = 0, parent = scene) { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat(c)); m.position.set(x, y, z); parent.add(m); return m; }
 function cyl(r, len, c, parent, seg = 16) { const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, seg), mat(c)); parent.add(m); return m; }
 const BATCH = {};
@@ -60,7 +73,7 @@ function flushBatch() {
   for (const c in BATCH) {
     const L = BATCH[c], im = new THREE.InstancedMesh(g, mat(+c), L.length);
     L.forEach((b, i) => { m4.makeScale(b[3] - b[0], b[4] - b[1], b[5] - b[2]).setPosition((b[0] + b[3]) / 2, (b[1] + b[4]) / 2, (b[2] + b[5]) / 2); im.setMatrixAt(i, m4); });
-    scene.add(im);
+    im.castShadow = im.receiveShadow = true; scene.add(im);
   }
 }
 
@@ -160,7 +173,7 @@ const BALES = [];
 const BALEG = new THREE.Group(); scene.add(BALEG);
 // state: 'ground' (y = centre height), 'held' (on the tines), or 'rolling'
 function addBale(x, z, appH = 0, y = null) {   // appH = the heading you drive to spear it (its axis is across that)
-  const m = new THREE.Mesh(baleGeo, baleMats); BALEG.add(m);
+  const m = new THREE.Mesh(baleGeo, baleMats); m.castShadow = m.receiveShadow = true; BALEG.add(m);
   const b = { x, z, a: appH, appH, y: y ?? ground(x, z) + BR, st: 'ground', m, vx: 0, vz: 0, where: 'ground', id: BALES.length };
   BALES.push(b); placeBale(b); return b;
 }
@@ -172,7 +185,20 @@ function buildTractor() {
   const root = new THREE.Group(); scene.add(root); TR.root = root;
   const GRN = 0x2f7d32, DK = 0x1d1f22, YEL = 0xf2c230, GLASS = 0x9fc3d8;
   box(2.9, 0.6, 0.72, GRN, 1.55, 1.25, 0, root);                  // hood / engine (narrow, so you can see the tines beside it)
-  box(0.12, 0.5, 0.68, 0x333333, 3.0, 1.22, 0, root);              // grille
+  TR.grille = box(0.12, 0.5, 0.68, 0x333333, 3.0, 1.22, 0, root);  // grille
+  // bl2: more detail on the front (the walk-around looks at it up close)
+  for (let k = 0; k < 5; k++) box(0.02, 0.04, 0.6, 0x666a70, 3.065, 1.04 + k * 0.09, 0, root);   // grille bars
+  box(2.9, 0.06, 0.76, 0x256b29, 1.55, 1.57, 0, root);             // hood top trim
+  for (const z of [-0.37, 0.37]) for (let k = 0; k < 4; k++) box(0.25, 0.03, 0.02, 0x1d1f22, 2.2 + k * 0.18, 1.3, z, root);   // side vents
+  const lampM = new THREE.MeshLambertMaterial({ color: 0xfff6d0, emissive: 0x9c8f55 });
+  TR.lights = [];
+  for (const z of [-0.26, 0.26]) { box(0.06, 0.14, 0.18, 0x1d1f22, 3.06, 1.43, z, root); const l = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.1, 0.14), lampM); l.position.set(3.1, 1.43, z); root.add(l); TR.lights.push(l); }
+  box(0.2, 0.3, 0.5, 0x1d1f22, 2.78, 0.8, 0, root);               // weight bracket (tucked under the grille, clear of the loader)
+  TR.fw = new THREE.Group(); TR.fw.position.set(2.96, 0.79, 0); root.add(TR.fw);   // front "suitcase" weights
+  for (let k = 0; k < 6; k++) { box(0.16, 0.3, 0.11, 0x4b5057, 0, 0, -0.33 + k * 0.132, TR.fw); box(0.05, 0.06, 0.06, 0x2a2d31, 0.05, 0.18, -0.33 + k * 0.132, TR.fw); }
+  TR.axle = box(0.16, 0.14, 1.46, 0x1d1f22, WB, 0.52, 0, root);    // front axle beam
+  box(0.3, 0.2, 0.22, 0x1d1f22, WB, 0.66, 0, root);                // its pivot pin housing
+  box(1.0, 0.12, 0.3, 0x1d1f22, WB - 0.4, 0.78, 0, root);          // frame rail to the axle
   box(1.5, 0.35, 1.3, GRN, -0.1, 0.95, 0, root);                   // body under the cab
   box(0.35, 0.6, 1.1, DK, -1.05, 0.95, 0, root); TR.ballast = box(0.35, 0.5, 1.0, 0x6b7280, -1.25, 0.7, 0, root);   // 3-point hitch frame + ballast weight
   box(0.5, 0.06, 0.06, DK, -1.3, 0.55, 0.35, root); box(0.5, 0.06, 0.06, DK, -1.3, 0.55, -0.35, root);
@@ -214,13 +240,22 @@ function buildTractor() {
   TR.att = new THREE.Group(); TR.boom.add(TR.att); TR.att.position.set(BOOM, 0, 0);
   box(0.12, 0.35, 1.4, DK, 0.05, 0.12, 0, TR.att);                // quick-attach plate
   TR.qa = TR.att.children[TR.att.children.length - 1];
-  box(0.08, 1.15, 1.5, YEL, 0.12, 0.55, 0, TR.att);                // back frame
-  for (const z of [-0.55, -0.2, 0.2, 0.55]) { const t = box(TINE, 0.06, 0.06, 0x9ca3af, 0.12 + TINE / 2, -0.03, z, TR.att); }
+  // back frame (bl2): LOW and OPEN like a farm bale grapple - about the bottom third of a bale, a grid of tubes and
+  // flat bars you can see over and through (it was one tall solid plate that hid the bale from the cab)
+  box(0.12, 0.12, 1.52, YEL, 0.12, 0.02, 0, TR.att);               // bottom beam (holds the tines)
+  for (const z of [-0.72, 0.72]) box(0.09, CL_P[1] + 0.02, 0.09, YEL, 0.12, CL_P[1] / 2, z, TR.att);   // side posts
+  box(0.08, 0.08, 1.52, YEL, 0.12, CL_P[1], 0, TR.att);            // top tube (the clamp hinges on it)
+  for (const z of [-0.36, 0, 0.36]) box(0.05, CL_P[1] - 0.06, 0.04, YEL, 0.12, CL_P[1] / 2, z, TR.att);   // thin uprights (open gaps)
+  for (const z of [-0.5, 0.5]) box(0.16, 0.16, 0.06, YEL, 0.14, CL_P[1], z, TR.att);   // hinge brackets
+  for (const z of [-0.55, -0.2, 0.2, 0.55]) { const t = box(TINE, 0.06, 0.06, 0x9ca3af, 0.12 + TINE / 2, -0.03, z, TR.att); t.userData.tine = 1; }
   TR.tineMid = new THREE.Object3D(); TR.tineMid.position.set(0.12 + TINE, 0, 0.55); TR.att.add(TR.tineMid);
-  TR.clamp = new THREE.Group(); TR.clamp.position.set(0.12, 1.12, 0); TR.att.add(TR.clamp);
-  for (const z of [-0.5, 0.5]) { box(1.25, 0.08, 0.08, YEL, 0.62, 0, z, TR.clamp); box(0.08, 0.35, 0.08, YEL, 1.22, -0.17, z, TR.clamp); }
-  box(0.08, 0.08, 1.08, YEL, 1.22, -0.33, 0, TR.clamp);
-  TR.clampCyl = box(0.07, 0.5, 0.07, 0xc0c4c8, 0.3, 0.9, 0.0, TR.att);
+  // top clamp: two arched arms hinged low on the frame, reaching up and over the bale, joined by cross tubes
+  TR.clamp = new THREE.Group(); TR.clamp.position.set(CL_P[0], CL_P[1], 0); TR.att.add(TR.clamp);
+  for (const z of [-0.5, 0.5]) for (let k = 0; k + 1 < CL_PTS.length; k++) bar(TR.clamp, CL_PTS[k], CL_PTS[k + 1], z, 0.08, YEL);
+  box(0.08, 0.08, 1.08, YEL, CL_PTS[3][0], CL_PTS[3][1], 0, TR.clamp);   // front cross tube (touches the bale)
+  box(0.07, 0.07, 1.08, YEL, CL_PTS[2][0], CL_PTS[2][1], 0, TR.clamp);
+  box(0.07, 0.07, 1.08, YEL, CL_PTS[1][0], CL_PTS[1][1], 0, TR.clamp);
+  TR.clampCyl = box(1, 0.07, 0.07, 0xc0c4c8, 0, 0, 0, TR.att);      // re-aimed every frame (updateTractor)
   TR.cab = new THREE.Object3D(); TR.cab.position.set(-0.1, 2.7, 0); root.add(TR.cab);
 }
 buildTractor();
@@ -250,7 +285,7 @@ function showRing(r) {
 }
 
 // ---------- tractor state ----------
-const T = { x: 0, z: 0, h: 0, v: 0, steer: 0, shut: 0, belt: false, park: true, boom: A_MIN, curl: 0, clamp: false, clampPos: 0,
+const T = { x: 0, z: 0, h: 0, v: 0, steer: 0, shut: 0, belt: false, park: true, boom: A_MIN, curl: 0, clamp: false, clampPos: 0, clampAng: CL_OPEN, clampStop: false, freeBale: null,
   pitch: 0, roll: 0, y: 0, tipped: false, tipT: 0, tipSide: 1, risk: 0, aLat: 0, look: 0, horn: 0, bale: null, wobble: 0 };
 let now = 0, paused = false, OVR = null;
 const I = { thr: 0, brk: 0, st: 0, lift: 0, crl: 0 };   // combined inputs: thr 0..1, brk 0..1, st -1..1 (+ right), lift -1..1 (+ raise), crl -1..1 (+ curl back)
@@ -295,31 +330,44 @@ function fillList(el) {
 }
 
 // ---------- bale handling ----------
-// Spearing: tines low and level, the bale straight ahead, drive in -> the bale is on the tines.
-// Clamp it before lifting. To let go: open the clamp and back away (or dump it forward).
-function tryPick() {
-  if (T.bale || T.tipped || T.v < 0.05) return;
+// bl2 (no more "magic" jump): drive the tines INTO the bale (low, level, lined up, square to it). The bale does not
+// move. It only comes with you when the tines are well in (0.6 m or more) AND you close the clamp on it or lift / curl
+// the loader. It stays exactly where it was on the tines (its spot on the tines is remembered: T.hc, T.hz, T.ha).
+// To let go: open the clamp and back away (or dump it forward).
+const SPEAR_IN = 0.6;            // how far the tine tips must be into the bale before it can be lifted
+// where a bale is in the attachment's own frame (u along the tines, v up), its side offset, angle, and tine depth
+function tineInfo(b, P = loaderPose()) {
+  const c = T.curl * DEG, dx = Math.cos(c), dy = Math.sin(c), [lx, lz] = toLocal(b.x, b.z);
+  const rx = lx - P.px, ry = b.y - T.y - P.py, u = rx * dx + ry * dy, v = -rx * dy + ry * dx;
+  const hv = v + 0.03, ins = Math.abs(hv) < BR ? (0.12 + TINE) - (u - Math.sqrt(BR * BR - hv * hv)) : -9;
+  let rel = b.a - T.h; rel = Math.atan2(Math.sin(rel), Math.cos(rel));
+  return { u, v, lx, lz, rel, ins, gap: u - BR - 0.18 };   // gap = from the grapple frame to the back of the bale
+}
+// the bale the tines are in right now (if any) -> T.spearB, T.spearIns
+function spearScan() {
+  T.spearB = null; T.spearIns = 0; if (T.bale) return;
   const P = loaderPose();
   for (const b of BALES) {
     if (b.st !== 'ground') continue;
-    const [lx, lz] = toLocal(b.x, b.z);
-    if (Math.abs(lz) > 0.75 || lx < P.px) continue;
-    const near = lx - BR - (P.px + 0.15);           // gap between the frame and the bale's curved side
-    if (near > 0.35 || near < -0.6) continue;
-    const by = b.y - ground(b.x, b.z), ph = P.py + T.y - ground(b.x, b.z);
-    if (Math.abs(lz) > 0.55 || Math.abs(T.curl) > 22 || ph < 0.05 || ph > by + 0.35) { if (T.v > 0.2) nudgeTip(b, Math.abs(lz) > 0.55 ? 'side' : Math.abs(T.curl) > 22 ? 'angle' : 'high'); continue; }
-    T.bale = b; b.st = 'held'; b.where = 'held'; tickSound(); hap('tap');
-    return;
+    const ti = tineInfo(b, P);
+    if (ti.ins > 0.03 && spearOK(b, ti.lz, P) && ti.ins > T.spearIns) { T.spearB = b; T.spearIns = ti.ins; }
   }
 }
+function pick(b) {
+  const ti = tineInfo(b);
+  T.bale = b; b.st = 'held'; b.where = 'held'; T.hc = [ti.u, ti.v]; T.hz = ti.lz; T.ha = ti.rel;
+  if (T.freeBale === b) T.freeBale = null; T.spearB = null;
+  tickSound(); hap('tap');
+}
 let nudgeT = -9;
-function nudgeTip(b, why) {
-  if (now - nudgeT < 3) return; nudgeT = now;
-  msg(why === 'side' ? 'Line up with the MIDDLE of the bale' : why === 'angle' ? 'Make the tines LEVEL (angle near 0°) to spear the bale' : 'Lower the tines to the ground to spear the bale', 2.2);
+function tineWhy(b) {
+  const P = loaderPose(), ti = tineInfo(b, P), g = ground(b.x, b.z), ph = P.py + T.y - g, by = b.y - g;
+  return Math.abs(ti.lz) > 0.55 ? 'Line up with the MIDDLE of the bale' : Math.abs(Math.sin(ti.rel)) > Math.sin(20 * DEG) ? 'Drive STRAIGHT at the bale (square to it)'
+    : Math.abs(T.curl) > 22 ? 'Make the tines LEVEL (angle near 0°) to spear the bale' : ph > by + 0.35 ? 'Lower the tines to the ground to spear the bale' : 'The tines are against the bale';
 }
 function release(reason) {
   const b = T.bale; if (!b) return;
-  T.bale = null; b.st = 'ground';
+  T.bale = null; b.st = 'ground'; T.freeBale = b;   // the tines may still be under / in it: let them slide out
   const drop = baleBottom0(b);
   // what is it sitting on?
   let base = ground(b.x, b.z), where = 'ground';
@@ -328,7 +376,7 @@ function release(reason) {
   if (Math.hypot(b.x - FEEDER.x, b.z - FEEDER.z) < FEEDER.r - 0.3) where = 'feeder';
   const fall = b.y - BR - base;
   b.y = base + BR; b.where = where;
-  b.a = T.h;
+  b.a = T.h + (T.ha || 0);
   if (fall > 0.6 && where === 'ground') { b.st = 'rolling'; const k = Math.min(3, fall) * 0.9; b.vx = Math.cos(T.h) * k; b.vz = Math.sin(T.h) * k; }
   if (fall > 0.6 && where !== 'feeder' && reason !== 'fell') mistake('DROPPED THE BALE', 'Set bales down gently: lower the loader until the bale is on the ground (or the stack / wagon), THEN open the clamp and back away. A dropped bale can roll.');
   placeBale(b); thudSound();
@@ -339,7 +387,7 @@ function bales(dt) {
   const P = loaderPose();
   if (T.bale) {
     const b = T.bale; positionHeld();
-    b.m.position.set(b.x, b.y, b.z); b.m.rotation.set(0, -T.h, 0); b.m.rotation.order = 'YZX'; b.m.rotation.z = T.pitch;
+    b.m.position.set(b.x, b.y, b.z); b.m.rotation.set(0, -(T.h + T.ha), 0); b.m.rotation.order = 'YZX'; b.m.rotation.z = T.pitch;
     // let go: clamp open and backing away, or dumped far forward
     const bb = baleBottom();
     if (!T.clamp && (T.v < -0.15 || T.curl < -28)) { if (bb < 0.35 || (b.where !== 'feeder' && overSupport(b) && bb < supportGap(b) + 0.4) || T.curl < -28 || Math.hypot(b.x - FEEDER.x, b.z - FEEDER.z) < FEEDER.r - 0.3) release('let go'); }
@@ -364,6 +412,78 @@ function supportGap(b) {
   let g = 0; for (const o of BALES) if (o !== b && o.st === 'ground' && Math.hypot(o.x - b.x, o.z - b.z) < 0.9) g = Math.max(g, o.y + BR - ground(b.x, b.z)); return g;
 }
 
+// ---------- bl2: the grapple is solid against bales ----------
+// Side view of the attachment (its own frame: u out along the tines, v up) as line segments with a tube radius.
+// A bale is a circle (radius BR) in that view; it overlaps a part when it also overlaps it sideways.
+function segDist(px, py, ax, ay, bx, by) {
+  const ex = bx - ax, ey = by - ay, l2 = ex * ex + ey * ey;
+  const t = l2 ? clamp(((px - ax) * ex + (py - ay) * ey) / l2, 0, 1) : 0;
+  return Math.hypot(px - ax - ex * t, py - ay - ey * t);
+}
+function clampSegs(th) {
+  const c = Math.cos(th), s = Math.sin(th), [x0, y0] = CL_P;
+  const q = CL_PTS.map(([x, y]) => [x0 + x * c - y * s, y0 + x * s + y * c]);
+  const out = []; for (let k = 0; k + 1 < q.length; k++) out.push([q[k][0], q[k][1], q[k + 1][0], q[k + 1][1]]); return out;
+}
+const FRAME_SEGS = [[0.12, -0.02, 0.12, CL_P[1] + 0.04], [0.05, -0.05, 0.05, 0.3]];
+const TINE_SEGS = [[0.12, -0.03, 0.12 + TINE, -0.03]];
+// how far the clamp tubes cut into a circle at (u, v) in the attachment frame (> 0 = overlapping)
+function clampCut(th, u, v) { let d = 1e9; for (const s of clampSegs(th)) d = Math.min(d, segDist(u, v, ...s)); return BR + CL_R - d; }
+// the clamp angle where it just touches a bale at (u, v) on the tines
+function clampTouch(u = HELD_C[0], v = HELD_C[1]) {
+  let lo = CL_SHUT, hi = CL_OPEN;                     // hi = clear of the bale, lo = (maybe) in it
+  if (clampCut(lo, u, v) <= 0) return lo;
+  for (let k = 0; k < 30; k++) { const m = (lo + hi) / 2; if (clampCut(m, u, v) > 0) lo = m; else hi = m; }
+  return hi;
+}
+// would the tines be spearing this bale the right way? (low, level, lined up, square to it)
+function spearOK(b, lz, P) {
+  const g = ground(b.x, b.z), ph = P.py + T.y - g, by = b.y - g;
+  const rel = b.a - T.h;
+  return Math.abs(lz) <= 0.55 && Math.abs(Math.sin(rel)) <= Math.sin(20 * DEG) && Math.abs(T.curl) <= 22 && ph <= by + 0.35;
+}
+// deepest overlap of the grapple (frame, tines, clamp at angle th) with any bale. attPen.why = the part that touched.
+function attPen(th = T.clampAng, onlyClamp = false) {
+  const P = loaderPose(), c = T.curl * DEG, dx = Math.cos(c), dy = Math.sin(c);
+  let pen = -1; attPen.why = ''; attPen.b = null;
+  const cs = clampSegs(th);
+  if (T.bale) { let d = 1e9; for (const s of cs) d = Math.min(d, segDist(T.hc[0], T.hc[1], ...s)); const p = BR + CL_R - d; if (p > pen) { pen = p; attPen.why = 'clampHeld'; attPen.b = T.bale; } }
+  for (const b of BALES) {
+    if (b.st === 'held') continue;
+    const [lx, lz] = toLocal(b.x, b.z);
+    if (lx < P.px - 2.5 || lx > P.px + 4.5) continue;
+    const rx = lx - P.px, ry = b.y - T.y - P.py;
+    const u = rx * dx + ry * dy, v = -rx * dy + ry * dx;
+    const rel = b.a - T.h, hz = Math.abs(Math.cos(rel)) * BL / 2 + Math.abs(Math.sin(rel)) * BR;
+    const parts = [[cs, 0.54, CL_R, 'clamp']];
+    if (!onlyClamp) {
+      parts.push([FRAME_SEGS, 0.78, 0.06, 'frame']);
+      if (b !== T.freeBale && !spearOK(b, lz, P)) parts.push([TINE_SEGS, 0.58, 0.03, 'tines']);
+    }
+    for (const [segs, hw, r, nm] of parts) {
+      if (Math.abs(lz) >= hz + hw) continue;
+      let d = 1e9; for (const s of segs) d = Math.min(d, segDist(u, v, ...s));
+      const p = BR + r - d; if (p > pen) { pen = p; attPen.why = nm; attPen.b = b; }
+    }
+  }
+  return pen;
+}
+// tines that were left under / in a bale you just let go of: once they are clear, that bale is solid again
+function freeBaleTick() {
+  const b = T.freeBale; if (!b) return;
+  if (b.st === 'held' || !BALES.includes(b)) { T.freeBale = null; return; }
+  const P = loaderPose(), c = T.curl * DEG, dx = Math.cos(c), dy = Math.sin(c), [lx, lz] = toLocal(b.x, b.z);
+  const rx = lx - P.px, ry = b.y - T.y - P.py, u = rx * dx + ry * dy, v = -rx * dy + ry * dx;
+  const rel = b.a - T.h, hz = Math.abs(Math.cos(rel)) * BL / 2 + Math.abs(Math.sin(rel)) * BR;
+  if (Math.abs(lz) >= hz + 0.58 || BR + 0.03 - segDist(u, v, ...TINE_SEGS[0]) < -0.02) T.freeBale = null;
+}
+const PEN_OK = 0.004;   // a few mm of overlap is allowed (rounding)
+let attMsgT = -9;
+function attBlockedMsg(why) {
+  if (now - attMsgT < 2.5) return; attMsgT = now;
+  msg(why === 'clamp' ? 'The top clamp is against the bale: OPEN the clamp (C) first' : why === 'tines' ? (attPen.b ? tineWhy(attPen.b) : 'The tines are against the bale') : why === 'clampHeld' ? 'The clamp is tight on the bale' : why === 'deeper' ? 'Drive the tines all the way INTO the bale first' : 'The grapple is against the bale', 1.8);
+}
+
 // ---------- lessons ----------
 const L = { n: 0, on: false, done: false, step: 0, t0: 0, steps: [], def: null, timer: 0, flags: {}, ri: 0, reset: null, hold: 0 };
 const at = (x, z, r) => Math.hypot(T.x - x, T.z - z) < r;
@@ -372,7 +492,7 @@ const ready = () => ({ t: 'Fasten your SEATBELT (B or the BELT button), take off
 const park = (where = '') => ({ t: 'Park: LOWER the loader to the ground (K), stop, and set the PARK BRAKE (Space)' + where, hint: 'Never leave a tractor with the loader up: it can drop, and someone could walk under it.', check: () => tineH() < 0.25 && stopped() && T.park });
 const S_spear = (b, nm = 'the bale') => [
   { t: 'Drive up to ' + nm + ': LOWER the tines to the ground (K) and make them LEVEL (angle near 0°)', hint: 'Tines about 0.1 m and Angle 0° on the dash. Line up with the middle of the bale and drive straight at it, slowly.', ring: () => { const [x, z] = baleApproach(b); return [x, z, 1.6]; }, check: () => tineH() < 0.3 && Math.abs(T.curl) < 8 && Math.hypot(T.x - baleApproach(b)[0], T.z - baleApproach(b)[1]) < 2.5 },
-  { t: 'Drive SLOWLY forward so the tines go all the way into ' + nm, hint: 'Creep in. When the bale touches the frame, stop. Can\'t see the tines over the hood? Press V for the chase view.', check: () => T.bale === b },
+  { t: 'Drive SLOWLY forward so the tines go all the way into ' + nm, hint: 'Creep in until the bale touches the frame, then stop. Watch the BALE distance readout, the spotter, or press V for the side view.', check: () => T.bale === b || (T.spearB === b && T.spearIns >= SPEAR_IN + 0.15) },
   { t: 'CLAMP it: close the top clamp (C or the CLAMP button)', hint: 'The clamp holds the bale on the tines so it can\'t roll off and back down the loader arms onto you.', check: () => T.bale === b && T.clamp && T.clampPos > 0.95 },
   { t: 'Lift it a LITTLE (I) to about knee height (0.3 to 0.8 m) and CURL it back a bit (J)', hint: 'Low and curled back = stable. Tines 0.3 to 0.8 m, angle 5° or more.', check: () => T.bale === b && T.clamp && tineH() > 0.25 && tineH() < 0.9 && T.curl >= 5 },
 ];
@@ -393,7 +513,7 @@ const LESSONS = [
       { t: 'Make the tines LEVEL again (angle between −5° and 5°)', hint: 'Small taps of J and L.', check: () => Math.abs(T.curl) <= 5 },
       { t: 'CLOSE the top clamp (C), then OPEN it again', hint: 'The clamp is the hinged arm on top of the grapple. It squeezes the bale onto the tines.', check: () => { if (T.clamp && T.clampPos > 0.95) L.flags.cl = 1; return L.flags.cl && !T.clamp && T.clampPos < 0.05; } },
       { t: 'Press VOCAB (G) to see the name of every part. Tap a name to read what it does. Press VOCAB again to hide', hint: 'Loader boom, grapple tines, top clamp, ROPS, ballast, 3-point hitch, PTO...', check: () => { if (VOC.on) L.flags.vo = 1; return L.flags.vo && !VOC.on; } },
-      { t: 'Press VIEW (V) for the chase camera, then VIEW again to go back to the cab', hint: '', check: () => { if (viewMode === 'chase') L.flags.ch = 1; return L.flags.ch && viewMode === 'cab'; } },
+      { t: 'Press VIEW (V) for the chase camera, then VIEW again to go back to the cab', hint: 'Tip: scroll the mouse wheel (phone: pinch) to zoom, and drag an empty part of the screen to move the view. Double-tap or RESET VIEW puts it back.', check: () => { if (viewMode === 'chase') L.flags.ch = 1; return L.flags.ch && viewMode === 'cab'; } },
       { t: 'Quick quiz: 3 questions', hint: '', onEnter: () => openQuiz(), check: () => L.flags.quiz },
     ] },
   { title: 'Driving the tractor', start: [-20, 0, 0],
@@ -465,7 +585,7 @@ const LESSONS = [
 
 function resetTractor(x, z, h) {
   if (T.bale) { const b = T.bale; T.bale = null; b.st = 'ground'; b.y = ground(b.x, b.z) + BR; placeBale(b); }
-  Object.assign(T, { x, z, h, v: 0, steer: 0, pitch: 0, roll: 0, tipped: false, tipT: 0, risk: 0, aLat: 0, boom: A_MIN, curl: 0, clamp: false, clampPos: 0, wobble: 0 });
+  Object.assign(T, { x, z, h, v: 0, steer: 0, pitch: 0, roll: 0, tipped: false, tipT: 0, risk: 0, aLat: 0, boom: A_MIN, curl: 0, clamp: false, clampPos: 0, clampAng: CL_OPEN, clampStop: false, freeBale: null, wobble: 0 });
   T.boom = boomForHeight(0.1); T.y = ground(x, z); camSnap = true;
 }
 function boomForHeight(hgt) { let lo = A_MIN, hi = A_MAX; for (let k = 0; k < 30; k++) { const m = (lo + hi) / 2; if (loaderPose(m, 0).low < hgt) lo = m; else hi = m; } return lo; }
@@ -480,6 +600,8 @@ function startLesson(n) {
   resetTractor(...d.start); T.belt = false; T.park = true; T.shut = 0;
   L.reset = d.start.slice();
   if (d.setup) d.setup();
+  for (const o of LESSONG.children) o.receiveShadow = true;
+  spotterReset(); if (WALK.on) walkStop();
   L.steps = d.steps();
   $('timer').hidden = !d.timer;
   ['menu', 'start', 'done', 'mlist', 'quiz'].forEach(id => $(id).hidden = true);
@@ -553,7 +675,7 @@ function safety(dt) {
   if (WK.on && Math.hypot(WK.x - T.x, WK.z - T.z) < 7 && (sp > 0.4 || th > 1.2)) mistake('PERSON NEAR THE LOADER', 'Stop and wait when someone is near the tractor or under the loader. Only move on when they are well clear.');
 }
 function loaderTipX() { const P = loaderPose(); return toWorld(P.px, 0)[0]; }
-function topOfLoad() { const P = loaderPose(); let top = P.py + T.y + 1.2 * Math.cos(T.curl * DEG); if (T.bale) top = Math.max(top, T.bale.y + BR); return top; }
+function topOfLoad() { const P = loaderPose(); let top = P.py + T.y + 1.8 * Math.cos(T.curl * DEG); if (T.bale) top = Math.max(top, T.bale.y + BR); return top; }
 let sparkT = 0; function sparks() { sparkT = 1.2; beep(120, 0, 0.5, 0.15, 'sawtooth'); hap('crash'); }
 
 // ---------- quiz (lesson 0) ----------
@@ -635,11 +757,16 @@ addEventListener('keydown', (e) => {
 addEventListener('keyup', (e) => keys.delete(e.code));
 addEventListener('blur', () => keys.clear());
 function keyAction(c) {
-  if (c === 'Escape') { toggleSettings(); return; }
+  if (c === 'Escape') { if (WALK.on) { walkStop(); return; } toggleSettings(); return; }
   if (c === 'KeyP') { togglePause(); return; }
   if (c === 'KeyM') { $('mistBtn').click(); return; }
   if (paused) return;
+  if (WALK.on) { if (c === 'KeyY' || c === 'Enter') walkStop(); else if (c === 'Equal' || c === 'NumpadAdd') camZoom(1.2); else if (c === 'Minus' || c === 'NumpadSubtract') camZoom(1 / 1.2); return; }
   if (c === 'KeyV') cycleView();
+  else if (c === 'KeyY') walkStart();
+  else if (c === 'KeyX') swapSide();
+  else if (c === 'KeyU') toggleBird();
+  else if (c === 'KeyT') cycleSee();
   else if (c === 'KeyG') toggleVocab();
   else if (c === 'KeyR') setShuttle();
   else if (c === 'KeyC') toggleClamp();
@@ -647,6 +774,9 @@ function keyAction(c) {
   else if (c === 'Space') togglePark();
   else if (c === 'Backspace') tractorReset();
   else if (c === 'KeyH') { T.horn = 0.5; hornSound(); }
+  else if (c === 'Equal' || c === 'NumpadAdd') camZoom(1.25);
+  else if (c === 'Minus' || c === 'NumpadSubtract') camZoom(1 / 1.25);
+  else if (c === 'Digit0' || c === 'Numpad0') camReset();
 }
 function togglePause(v) { paused = v === undefined ? !paused : v; $('pauseCard').hidden = !paused; $('pauseBtn').classList.toggle('on', paused); if (paused) audioQuiet(); }
 
@@ -730,17 +860,42 @@ function readInputs(dt) {
 // ---------- physics ----------
 function step(dt) {
   if (paused) return;
+  if (WALK.on) { walkTick(dt); return; }   // bl2: the walk-around pauses the drive
   now += dt;
   readInputs(dt);
   if (T.tipped) { T.tipT += dt; T.v = 0; T.roll += (T.tipSide * 88 * DEG - T.roll) * Math.min(1, dt * 3); if (T.tipT > 1.3 && $('rollCard').hidden && L.on) $('rollCard').hidden = false; return; }
   // loader hydraulics (slower with a bale on)
   const rate = loaded() ? 0.8 : 1;
   const b0 = T.boom, c0 = T.curl;
+  freeBaleTick(); spearScan();
+  const pen0 = attPen(), bb0 = T.bale ? baleBottom() : 0;
   T.boom = clamp(T.boom + I.lift * 17 * DEG * rate * dt, A_MIN, A_MAX);
   T.curl = clamp(T.curl + I.crl * 45 * rate * dt, C_MIN, C_MAX);
   if (loaderPose().low < 0.03 && loaderPose().low < loaderPose(b0, c0).low) { T.boom = b0; T.curl = c0; }
-  if (T.bale) { positionHeld(); if (baleBlocked() && !T.wasBlocked) { T.boom = b0; T.curl = c0; positionHeld(); } }
-  T.clampPos = clamp(T.clampPos + (T.clamp ? 1 : -1) * dt * 1.6, 0, 1);
+  // bl2: lifting / curling back with the tines IN a bale takes the bale with it (only once they are far enough in)
+  if (!T.bale && T.spearB && (T.boom > b0 + 1e-7 || T.curl > c0 + 1e-7)) {
+    if (T.spearIns >= SPEAR_IN) { const nb = T.boom, nc = T.curl; T.boom = b0; T.curl = c0; pick(T.spearB); T.boom = nb; T.curl = nc; }
+    else { T.boom = b0; T.curl = c0; attBlockedMsg('deeper'); }
+  }
+  if (T.bale) { positionHeld(); if ((baleBlocked() && !T.wasBlocked) || (baleBottom() < -0.01 && baleBottom() < bb0)) { T.boom = b0; T.curl = c0; positionHeld(); } }   // bl2: + the bale can't go into the ground
+  // bl2: the grapple can't be lowered / curled / lifted INTO a bale (moving out of one is always fine)
+  if (T.boom !== b0 || T.curl !== c0) { const p1 = attPen(); if (p1 > PEN_OK && p1 > pen0 + 1e-4) { const w = attPen.why; T.boom = b0; T.curl = c0; if (T.bale) positionHeld(); attBlockedMsg(w); } }
+  // bl2: the top clamp swings on its hinge and STOPS where it touches a bale (contact stop), instead of passing through
+  { const a0 = T.clampAng, want = T.clamp ? CL_SHUT : CL_OPEN, sp = 2.1 * dt;
+    let a1 = a0 + clamp(want - a0, -sp, sp);
+    T.clampStop = false;
+    if (a1 < a0) {
+      const q0 = Math.max(attPen(a0, true), PEN_OK);
+      if (attPen(a1, true) > q0) {
+        let ok = a0, bad = a1; for (let k = 0; k < 14; k++) { const m = (ok + bad) / 2; if (attPen(m, true) > q0) bad = m; else ok = m; }
+        a1 = ok; T.clampStop = true;
+      }
+    }
+    T.clampAng = a1;
+    // bl2: the clamp closing down on a bale that is well onto the tines -> now you have it
+    if (T.clampStop && !T.bale && T.spearB) { attPen(a1 - 0.02, true); if (attPen.b === T.spearB) { if (T.spearIns >= SPEAR_IN) pick(T.spearB); else attBlockedMsg('deeper'); } }
+    T.clampPos = T.clamp && (T.clampStop || a1 <= CL_SHUT + 1e-6) ? 1 : clamp((CL_OPEN - a1) / (CL_OPEN - CL_SHUT), 0, 0.99);
+  }
   if (T.bale && !T.clamp && T.boom > b0 + 1e-6 && baleBottom() > 0.35) T.liftedOpen = true; else T.liftedOpen = false;
   T.hyd = Math.abs(T.boom - b0) + Math.abs(T.curl - c0) * DEG > 1e-5;
   // drive
@@ -769,6 +924,9 @@ function step(dt) {
   T.h += T.v * curv * dt;
   T.x += Math.cos(T.h) * T.v * dt; T.z += Math.sin(T.h) * T.v * dt;
   if (collide()) { T.x = ox; T.z = oz; T.h = oh; }
+  // bl2: driving the grapple into a bale (except the tines spearing it the right way) stops the tractor
+  else { const p1 = attPen(); if (p1 > PEN_OK) { const w = attPen.why, xn = T.x, zn = T.z, hn = T.h; T.x = ox; T.z = oz; T.h = oh; const p0 = attPen();
+    if (p1 > p0 + 1e-4) { if (Math.abs(T.v) > 1.2) bumpSound(); T.v = 0; attBlockedMsg(w); } else { T.x = xn; T.z = zn; T.h = hn; } } }
   // terrain pose: pitch and roll from four ground samples
   const c = Math.cos(T.h), s = Math.sin(T.h);
   const gF = ground(T.x + c * WB, T.z + s * WB), gR = ground(T.x, T.z);
@@ -782,9 +940,9 @@ function step(dt) {
   T.risk = Math.abs(push) * hcg / (9.8 * KSTAB) * (T.bale ? 1 + 0.15 * Math.max(0, hb - 1) : 1);
   if (T.risk > 1 && !T.tipped) rollover(Math.sign(push) || 1);
   // the bale on the tines, the worker, cones, bales in the way
-  tryPick(); bales(dt);
+  spearScan(); bales(dt);
   if (T.bale) { if (baleBlocked() && !T.wasBlocked) { T.x = ox; T.z = oz; T.h = oh; T.v = 0; positionHeld(); msg(baleBlocked.why, 1.6); } T.wasBlocked = !!baleBlocked(); } else T.wasBlocked = false;
-  worker(dt); pushBales();
+  worker(dt); pushBales(); spotterStep(dt);
   safety(dt); lessonTick(dt);
 }
 function rollover(sd) {
@@ -820,7 +978,10 @@ function pushBales() {
   }
 }
 // a held bale can't go through the wagon deck, the top of a bale, or the feeder rail: raise it first
-function positionHeld() { const b = T.bale; if (!b) return; const P = loaderPose(), [wx, wz] = toWorld(P.bx, 0); b.x = wx; b.z = wz; b.y = P.by + T.y; }
+function positionHeld() {
+  const b = T.bale; if (!b) return; const P = loaderPose(), c = T.curl * DEG, dx = Math.cos(c), dy = Math.sin(c), [u, v] = T.hc;
+  const [wx, wz] = toWorld(P.px + u * dx - v * dy, T.hz); b.x = wx; b.z = wz; b.y = T.y + P.py + u * dy + v * dx;
+}
 function baleBlocked() {
   const b = T.bale; if (!b) return false; const bot = baleBottom();
   const d = Math.hypot(b.x - FEEDER.x, b.z - FEEDER.z);
@@ -844,7 +1005,11 @@ function updateTractor(dt) {
   R.position.set(T.x, T.y + (T.tipped ? Math.sin(Math.abs(T.roll)) * 0.9 : 0), T.z); R.rotation.set(T.roll, -T.h, T.pitch, 'YZX');
   TR.boom.rotation.z = T.boom;
   TR.att.rotation.z = T.curl * DEG - T.boom;
-  TR.clamp.rotation.z = (1 - T.clampPos) * 0.6 - 0.05;
+  TR.clamp.rotation.z = T.clampAng;
+  { // clamp cylinder: from a lug low on the back of the frame to the clamp's rear cross tube
+    const c = Math.cos(T.clampAng), s = Math.sin(T.clampAng), mx = CL_PTS[1][0] * 0.55, my = CL_PTS[1][1] * 0.55;
+    const ax = -0.12, ay = 0.1, bx = CL_P[0] + mx * c - my * s, by = CL_P[1] + mx * s + my * c;
+    TR.clampCyl.scale.x = Math.hypot(bx - ax, by - ay); TR.clampCyl.position.set((ax + bx) / 2, (ay + by) / 2, 0.3); TR.clampCyl.rotation.z = Math.atan2(by - ay, bx - ax); }
   const P = loaderPose();
   TR.cyl.forEach((m) => { const ax = 0.6, ay = 1.0, bx = TOWER[0] + 1.1 * Math.cos(T.boom), by = TOWER[1] + 1.1 * Math.sin(T.boom); const L2 = Math.hypot(bx - ax, by - ay); m.scale.x = L2; m.position.set((ax + bx) / 2, (ay + by) / 2, m.position.z); m.rotation.z = Math.atan2(by - ay, bx - ax); });
   for (const w of TR.wheels) { if (w.front) w.piv.rotation.y = -T.steer; w.t.rotation.y -= T.v * dt / w.r; }
@@ -859,27 +1024,181 @@ function updateTractor(dt) {
 // ---------- camera: cab or chase ----------
 let viewMode = 'cab', camSnap = true, vocabView = false;
 const camPos = new THREE.Vector3(), camLook = new THREE.Vector3();
-function setView(v) { viewMode = v; $('viewBtn').innerHTML = 'VIEW: ' + (v === 'cab' ? 'CAB' : 'CHASE') + '<kbd>V</kbd>'; camSnap = true; }
-function cycleView() { setView(viewMode === 'cab' ? 'chase' : 'cab'); }
+// bl2: four views - CAB, CHASE, SIDE (level with the loader, looking across at the tines and the bale) and BIRD'S-EYE
+const VIEWS = ['cab', 'chase', 'side', 'bird'], VIEWN = { cab: 'CAB', chase: 'CHASE', side: 'SIDE', bird: '<span class="long">BIRD\'S-EYE</span><span class="short">BIRD</span>' };
+function setView(v) {
+  viewMode = v; $('viewBtn').innerHTML = 'VIEW: ' + VIEWN[v] + '<kbd>V</kbd>'; camSnap = true;
+  document.body.classList.toggle('sideView', v === 'side'); camTouched();
+}
+function cycleView() { setView(VIEWS[(VIEWS.indexOf(viewMode) + 1) % VIEWS.length]); }
 function updateCamera(dt) {
   const c = Math.cos(T.h), s = Math.sin(T.h);
+  camera.up.set(0, 1, 0);
+  if (WALK.on) { walkCamera(); return; }
   if (vocabView) {
-    const [x, z] = toWorld(1.3, 0); camera.position.set(x - s * 9 + c * 3, T.y + 4.2, z + c * 9 + s * 3); camera.lookAt(x, T.y + 1.6, z); return;
+    setFov(70); const [x, z] = toWorld(1.3, 0); camera.position.set(x - s * 9 + c * 3, T.y + 4.2, z + c * 9 + s * 3); camera.lookAt(x, T.y + 1.6, z); return;
   }
+  setFov(viewMode === 'cab' ? 70 / CAMU.cab.zoom : 70);
+  camera.up.set(0, 1, 0);
   if (viewMode === 'cab') {
     TR.root.updateMatrixWorld(); const p = new THREE.Vector3(); TR.cab.getWorldPosition(p);
     camera.position.copy(p);
-    const a = T.h + T.look, P = loaderPose();
+    const a = T.h + T.look + CAMU.cab.yaw, P = loaderPose();
     const down = 0.14 - (P.py > 2.6 ? 0.1 : 0);
-    camera.lookAt(p.x + Math.cos(a) * 10, p.y - down * 10 + Math.sin(T.pitch) * 10, p.z + Math.sin(a) * 10);
+    const el = Math.atan(-down + Math.sin(T.pitch)) + CAMU.cab.pitch, ce = Math.cos(el);
+    camera.lookAt(p.x + Math.cos(a) * ce * 10, p.y + Math.sin(el) * 10, p.z + Math.sin(a) * ce * 10);
     return;
   }
-  const a = T.h + T.look * 1.5;
-  const want = new THREE.Vector3(T.x - Math.cos(a) * 11, T.y + 5.5, T.z - Math.sin(a) * 11);
-  const look = new THREE.Vector3(T.x + c * 3, T.y + 1.6, T.z + s * 3);
-  if (camSnap) { camPos.copy(want); camLook.copy(look); camSnap = false; } else { camPos.lerp(want, Math.min(1, dt * 4)); camLook.lerp(look, Math.min(1, dt * 6)); }
+  const P = loaderPose(), look = new THREE.Vector3(), want = new THREE.Vector3();
+  if (viewMode === 'bird') {
+    // straight down from above, the front of the tractor at the top of the screen
+    const B = CAMU.bird, [x, z] = toWorld(P.px - 0.3, 0);
+    look.set(x, T.y, z); want.set(x, T.y + B.dist, z);
+    const a = T.h + B.yaw; camera.up.set(Math.cos(a), 0, Math.sin(a));
+  } else {
+    let a, el, d;
+    if (viewMode === 'side') {
+      // beside the loader, level with it, looking across at the tines and the bale
+      const S = CAMU.side, [x, z] = toWorld(P.px + 0.8, 0);
+      look.set(x, T.y + clamp(Math.max(P.py, P.ty) + 0.5, 0.8, 4), z);
+      a = T.h + S.side * Math.PI / 2 + Math.PI + S.yaw; el = S.elev; d = S.dist;   // a = the way the camera looks
+    } else {
+      // chase: circle a point just in front of the tractor
+      const CH = CAMU.chase; a = T.h + T.look * 1.5 + CH.yaw; el = CH.elev; d = CH.dist;
+      look.set(T.x + c * 3, T.y + 1.6, T.z + s * 3);
+    }
+    const place = (dd) => { const hz = dd * Math.cos(el); want.set(look.x - Math.cos(a) * hz, look.y + dd * Math.sin(el), look.z - Math.sin(a) * hz); };
+    place(d);
+    // never inside the tractor or the loader: move back along the same line until the camera is clear
+    for (let k = 0; k < 300 && camInsideTractor(want); k++) { d += 0.1; place(d); }
+  }
+  want.y = Math.max(want.y, ground(want.x, want.z) + 0.5);   // never under the ground
+  if (camSnap || camSnapUser || viewMode !== 'chase') { camPos.copy(want); camLook.copy(look); camSnap = false; camSnapUser = false; } else { camPos.lerp(want, Math.min(1, dt * 4)); camLook.lerp(look, Math.min(1, dt * 6)); }
   camera.position.copy(camPos); camera.lookAt(camLook);
 }
+function camInsideTractor(p) {
+  const [lx, lz] = toLocal(p.x, p.z), ly = p.y - T.y, P = loaderPose();
+  if (lx > -1.8 && lx < 3.5 && Math.abs(lz) < 1.3 && ly < 3.5) return true;                       // body, cab, wheels, front weights
+  if (lx >= 3.5 && lx < P.px + 1.7 && Math.abs(lz) < 1.0 && ly < Math.max(P.py, P.ty) + 2.0) return true;   // loader + grapple (+ bale)
+  return false;
+}
+function setFov(f) { if (Math.abs(camera.fov - f) > 1e-3) { camera.fov = f; camera.updateProjectionMatrix(); } }
+
+// ---------- bl2: camera zoom and move (wheel / pinch / drag / double-tap), remembered per view ----------
+const CAM0 = { cab: { yaw: 0, pitch: 0, zoom: 1 }, chase: { yaw: 0, elev: Math.atan2(3.2, 8.5), dist: Math.hypot(3.2, 8.5) },
+  side: { yaw: 0, elev: 6 * DEG, dist: 6.5, side: -1 }, bird: { yaw: 0, dist: 13 } };
+const CAMU = { cab: { ...CAM0.cab }, chase: { ...CAM0.chase }, side: { ...CAM0.side }, bird: { ...CAM0.bird }, t: -9 };
+try { const sv = JSON.parse(localStorage.getItem('baleReadyCam') || '{}'); for (const k in CAM0) if (sv[k]) for (const f in CAM0[k]) if (typeof sv[k][f] === 'number' && isFinite(sv[k][f])) CAMU[k][f] = sv[k][f]; } catch (e) { }
+let camSnapUser = false, camSaveT = 0;
+function camChanged(v) { const a = CAMU[v], b = CAM0[v]; return Object.keys(b).some(f => f !== 'side' && Math.abs(a[f] - b[f]) > 1e-3); }
+function camTouched() {
+  CAMU.t = now; const el = $('camReset'); if (el) el.hidden = !(camChanged(viewMode)) || WALK.on;
+  clearTimeout(camSaveT); camSaveT = setTimeout(() => { try { const o = {}; for (const k in CAM0) o[k] = CAMU[k]; localStorage.setItem('baleReadyCam', JSON.stringify(o)); } catch (e) { } }, 400);
+}
+function camZoom(f) {   // f > 1 = zoom in (closer)
+  if (WALK.on) { WALK.r = clamp(WALK.r / f, WALK_RMIN, WALK_RMAX); return; }
+  const v = viewMode;
+  if (v === 'cab') CAMU.cab.zoom = clamp(CAMU.cab.zoom * f, 1, 3.5);
+  else if (v === 'chase') CAMU.chase.dist = clamp(CAMU.chase.dist / f, 3.5, 30);
+  else if (v === 'side') CAMU.side.dist = clamp(CAMU.side.dist / f, 2.5, 25);
+  else CAMU.bird.dist = clamp(CAMU.bird.dist / f, 5, 45);
+  camSnapUser = true; camTouched();
+}
+function camMove(dx, dy) {   // screen pixels dragged
+  if (WALK.on) { WALK.a += dx * 0.006; WALK.pitch = clamp(WALK.pitch - dy * 0.004, -0.5, 0.8); return; }
+  const v = viewMode;
+  if (v === 'cab') { const k = 0.0045 / CAMU.cab.zoom; CAMU.cab.yaw = clamp(CAMU.cab.yaw - dx * k, -150 * DEG, 150 * DEG); CAMU.cab.pitch = clamp(CAMU.cab.pitch + dy * k, -50 * DEG, 50 * DEG); }
+  else if (v === 'chase') { CAMU.chase.yaw -= dx * 0.006; CAMU.chase.elev = clamp(CAMU.chase.elev + dy * 0.005, 2 * DEG, 80 * DEG); }
+  else if (v === 'side') { CAMU.side.yaw = clamp(CAMU.side.yaw - dx * 0.005, -70 * DEG, 70 * DEG); CAMU.side.elev = clamp(CAMU.side.elev + dy * 0.004, -5 * DEG, 70 * DEG); }
+  else CAMU.bird.yaw -= dx * 0.006;
+  camSnapUser = true; camTouched();
+}
+function swapSide() { CAMU.side.side = -CAMU.side.side; if (viewMode !== 'side') setView('side'); camSnapUser = true; camTouched(); msg('Side view: ' + (CAMU.side.side < 0 ? 'LEFT' : 'RIGHT') + ' side', 1.2); }
+function camReset() { const sd = CAMU.side.side; CAMU[viewMode] = { ...CAM0[viewMode] }; CAMU.side.side = sd; camSnap = true; camTouched(); msg('View reset', 1); }
+{
+  const el = $('view'), ptr = new Map(); let pinch0 = 0, lastTap = { t: 0, x: 0, y: 0 }, moved = 0;
+  const pd = () => { const [a, b] = [...ptr.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
+  el.addEventListener('pointerdown', (e) => {
+    if (VOC.on && !WALK.on) return;
+    e.preventDefault(); startAudio(); try { el.setPointerCapture(e.pointerId); } catch (er) { }
+    ptr.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (ptr.size === 2) pinch0 = pd();
+    if (ptr.size === 1) {
+      const t = performance.now();
+      if (t - lastTap.t < 380 && Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 40 && !WALK.on) { camReset(); lastTap.t = 0; }
+      else lastTap = { t, x: e.clientX, y: e.clientY };
+      moved = 0;
+    } else lastTap.t = 0;
+  });
+  el.addEventListener('pointermove', (e) => {
+    const p = ptr.get(e.pointerId); if (!p) return;
+    const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
+    if (ptr.size >= 2) { const d = pd(); if (pinch0 > 10 && d > 10) camZoom(d / pinch0); pinch0 = d; }
+    else { moved += Math.abs(dx) + Math.abs(dy); if (moved > 30) lastTap.t = 0; camMove(dx, dy); }
+  });
+  const up = (e) => { ptr.delete(e.pointerId); if (ptr.size < 2) pinch0 = 0; };
+  el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up); el.addEventListener('lostpointercapture', up);
+  el.addEventListener('wheel', (e) => { e.preventDefault(); const dy = e.deltaMode === 1 ? e.deltaY * 30 : e.deltaY; camZoom(Math.exp(-clamp(dy, -200, 200) * 0.0015)); }, { passive: false });
+  $('camReset').onclick = () => camReset();
+  $('sideSwap').onclick = () => swapSide();
+}
+
+// ---------- bl2: WALK-AROUND (same idea as the haul truck): you on the ground at 1.7 m, walking round the tractor ----------
+const WALK_RMIN = 4.2, WALK_RMAX = 16;
+const WALK = { on: false, a: 0.35, r: 7, pitch: 0, checks: [], prevView: 'cab', auto: 0 };
+const WALK_CHECKS = [
+  { a: 0, name: 'Front: grille, headlights, front weights', fact: 'The front weights (iron "suitcase" weights) help the front tires grip and steer. With a loader, the heavy job of balancing a bale is done by the ballast on the BACK.' },
+  { a: 0.75, name: 'Bale grapple: tines and top clamp', fact: 'The 4 steel tines slide into the bale and the top clamp squeezes down on it, so the bale can\'t roll back down the loader arms onto the cab.' },
+  { a: 1.55, name: 'Loader arms and hydraulic cylinders', fact: 'Oil pushed at very high pressure (about 200 times the air pressure in a car tire) moves the cylinders. Never check for a leak with your hand: a pinhole jet of oil can go through skin.' },
+  { a: 2.35, name: 'Cab, ROPS and seatbelt', fact: 'The ROPS (Roll-Over Protective Structure) is the strong frame around the seat. It only protects you if the seatbelt keeps you inside it.' },
+  { a: Math.PI, name: 'Back: ballast, 3-point hitch, PTO', fact: 'The PTO shaft can spin 540 times a minute. It can grab a sleeve or a drawstring in a split second: stay away while it turns.' },
+  { a: 4.0, name: 'Big rear tires', fact: 'The rear tires are about 1.7 m tall, taller than most Grade 10 students. They push the tractor; the small front tires steer.' },
+  { a: 5.3, name: 'Front axle and front tires', fact: 'The front axle swings on a pin in the middle, so all four tires stay on the ground on bumpy fields.' },
+];
+const angWrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+function walkStart() {
+  if (WALK.on) return; if (!L.on) return;
+  WALK.on = true; WALK.prevView = viewMode; WALK.pitch = 0; WALK.r = clamp(WALK.r, WALK_RMIN, WALK_RMAX);
+  document.body.classList.add('walking'); $('walkBar').hidden = false; $('walkBtn').classList.add('on');
+  if (VOC.on) toggleVocab();
+  $('vocabLayer').hidden = false; buildVocab(); walkInfo(); camTouched(); audioQuiet();
+  $('gloss').hidden = false; $('gloss').textContent = 'Walk around the tractor. Tap a yellow label to read what the part does.';
+}
+function walkStop() {
+  if (!WALK.on) return; WALK.on = false;
+  document.body.classList.remove('walking'); $('walkBar').hidden = true; $('walkBtn').classList.remove('on');
+  $('vocabLayer').hidden = !VOC.on; $('gloss').hidden = !VOC.on; setView(WALK.prevView);
+}
+function walkInfo() { $('walkCount').textContent = WALK.checks.length + ' of ' + WALK_CHECKS.length + ' parts checked'; }
+function walkTick(dt) {
+  if (!WALK.on) return;
+  const k = (c) => keys.has(c);
+  let turn = (k('KeyA') || k('ArrowLeft') ? 1 : 0) - (k('KeyD') || k('ArrowRight') ? 1 : 0) - (TOUCH.st || 0) + WALK.auto;
+  WALK.a = (WALK.a + turn * 0.6 * dt + Math.PI * 2) % (Math.PI * 2);
+  const io = (k('KeyW') || k('ArrowUp') ? -1 : 0) + (k('KeyS') || k('ArrowDown') ? 1 : 0);
+  WALK.r = clamp(WALK.r + io * 4 * dt, WALK_RMIN, WALK_RMAX);
+  for (let i = 0; i < WALK_CHECKS.length; i++) {
+    if (WALK.checks.includes(i)) continue;
+    if (Math.abs(angWrap(WALK.a - WALK_CHECKS[i].a)) < 0.3 && WALK.r < 11) {
+      WALK.checks.push(i); const c = WALK_CHECKS[i];
+      tip('✔ ' + c.name + ' (' + WALK.checks.length + ' of ' + WALK_CHECKS.length + ')', c.fact); tipT = 9; tickSound(); walkInfo();
+      if (WALK.checks.length >= WALK_CHECKS.length) msg('Walk-around done! Press DONE to get back to driving.', 3.5);
+    }
+  }
+}
+function walkCamera() {
+  setFov(70); camera.up.set(0, 1, 0);
+  const cx = 1.6, want = new THREE.Vector3();
+  let r = WALK.r;
+  const place = (rr) => { const [x, z] = toWorld(cx + Math.cos(WALK.a) * rr * 1.15, -Math.sin(WALK.a) * rr); want.set(x, ground(x, z) + 1.7, z); };
+  place(r); for (let k = 0; k < 200 && camInsideTractor(want); k++) { r += 0.1; place(r); }
+  camera.position.copy(want);
+  const [tx, tz] = toWorld(cx, 0);
+  camera.lookAt(tx, T.y + 1.3 + WALK.pitch * r * 0.6, tz);
+}
+$('walkBtn').onclick = () => WALK.on ? walkStop() : walkStart();
+$('walkDone').onclick = () => walkStop();
+$('startWalk').onclick = () => { startAudio(); startLesson(pendingLesson); walkStart(); };
 
 // ---------- dash and messages ----------
 let uiT = 0;
@@ -906,7 +1225,8 @@ function updateUI(dt) {
   $('dStab').textContent = r > 0.75 ? 'DANGER' : r > 0.5 ? 'CAREFUL' : 'OK'; $('dStab').className = r > 0.75 ? 'bad' : r > 0.5 ? 'warn' : 'ok';
   $('miniDash').textContent = kmh.toFixed(0) + ' km/h · ' + $('dShut').textContent + ' · ' + (T.belt ? 'belt ✓' : 'BELT ✗') + ' · tines ' + th.toFixed(1) + ' m ' + Math.round(T.curl) + '° · clamp ' + (T.clamp ? '✓' : 'open') + (T.park ? ' · PARK' : '');
   $('tBelt').classList.toggle('on', T.belt); $('tPark').classList.toggle('on', T.park); $('tShut').textContent = 'SHUTTLE ' + $('dShut').textContent;
-  if (VOC.on) placeVocab();
+  if (VOC.on || WALK.on) placeVocab();
+  readoutTick();
 }
 
 // ---------- VOCAB: names of the parts ----------
@@ -914,15 +1234,21 @@ const VOC = { on: false, els: [] };
 const VOCAB = [
   ['Loader boom', 'The two long arms that lift the attachment up and down.', () => TR.boom, [1.6, 0.25, 0.62]],
   ['Hydraulic cylinders', 'Oil under pressure pushes these rods out to lift the boom, tilt the attachment and close the clamp.', () => TR.cyl[0], [0, 0.1, 0]],
-  ['Bale grapple (attachment)', 'The tool on the front of the loader for round bales: tines + top clamp. Swaps with a bucket or pallet forks.', () => TR.att, [0.15, 1.2, -0.75]],
+  ['Bale grapple (attachment)', 'The tool on the front of the loader for round bales: tines + top clamp. Swaps with a bucket or pallet forks.', () => TR.att, [0.15, 0.62, -0.75]],
   ['Grapple tines', 'The long steel spears that slide under / into the bale.', () => TR.tineMid, [0, 0, 0]],
-  ['Top clamp', 'Closes down on top of the bale so it can\'t roll off or back down the arms.', () => TR.clamp, [1.2, 0.1, 0.5]],
+  ['Top clamp', 'Closes down on top of the bale so it can\'t roll off or back down the arms.', () => TR.clamp, [1.0, 1.1, 0.5]],
   ['Quick-attach', 'The plate that lets you change attachments quickly. Make sure its pins are locked!', () => TR.qa, [0, -0.1, -0.7]],
   ['ROPS', 'Roll-Over Protective Structure: the strong frame over the seat. With the seatbelt on, it keeps you alive in a rollover.', () => TR.rops, [0, 0.1, 0]],
   ['Counterweight / ballast', 'Weight on the back that balances the loader and the bale so the back wheels stay down.', () => TR.ballast, [0, 0.3, 0]],
   ['3-point hitch', 'The three arms on the back that lift and carry implements (a mower, a bale spear).', () => TR.ballast, [0.1, -0.4, 0.5]],
   ['PTO', 'Power Take-Off: a spinning shaft that powers implements. Never go near it while it turns.', () => TR.pto, [-0.1, 0, 0]],
   ['Shuttle lever', 'Picks the direction: F forward, N neutral, R reverse. Stop before you shuttle.', () => TR.shuttle, [0, 0.25, 0]],
+  ['Cab', 'Where the driver sits: seat, steering wheel, shuttle lever, loader joystick. Glass all round so you can see the loader.', () => TR.cab, [0, 0.2, 0]],
+  ['Hood (engine)', 'The diesel engine is under here. It also drives the hydraulic pump that moves the loader.', () => TR.root, [1.6, 1.62, 0]],
+  ['Grille and headlights', 'Air for the radiator comes in through the grille. Headlights for early mornings and late evenings at harvest.', () => TR.grille, [0.06, 0.32, 0]],
+  ['Front weights', 'Iron "suitcase" weights. They keep the front tires gripping so the tractor steers.', () => TR.fw, [0.1, 0.2, 0]],
+  ['Front axle', 'Swings on a pin in the middle so all four tires stay on bumpy ground. The front tires steer.', () => TR.axle, [0, -0.05, -0.75]],
+  ['Rear tire', 'The big tires that push the tractor. Bar treads (lugs) grip soft ground.', () => TR.wheels[0].piv, [0, 0.9, 0.25]],
   ['Joystick (in the cab)', 'Runs the loader: forward lower, back raise, left curl, right dump. A button closes the clamp.', () => TR.joy, [0, 0.3, 0]],
 ];
 function buildVocab() {
@@ -932,6 +1258,7 @@ function buildVocab() {
     d.onclick = () => { $('gloss').innerHTML = '<b></b> <span></span>'; $('gloss').firstChild.textContent = name + ':'; $('gloss').lastChild.textContent = what; };
     lay.appendChild(d); VOC.els.push([d, obj, off]);
   }
+  if (WALK.on) { placeVocab(); return; }
   const j = document.createElement('div'); j.className = 'vl'; j.textContent = 'Loader joystick (screen)';
   j.onclick = () => { $('gloss').textContent = 'The picture of the loader joystick: it moves when you use I, K, J, L, the right stick, or drag it on a phone.'; };
   const r = $('joy').getBoundingClientRect(); j.style.left = (r.left + r.width / 2) + 'px'; j.style.top = (r.top - 4) + 'px'; lay.appendChild(j);
@@ -941,8 +1268,11 @@ const vtmp = new THREE.Vector3();
 function placeVocab() {
   TR.root.updateMatrixWorld(); camera.updateMatrixWorld();
   for (const [d, obj, off] of VOC.els) {
-    vtmp.set(off[0], off[1], off[2]); obj().localToWorld(vtmp); vtmp.project(camera);
-    d._x = (vtmp.x + 1) / 2 * innerWidth; d._y = (1 - vtmp.y) / 2 * innerHeight; d.hidden = vtmp.z > 1;
+    vtmp.set(off[0], off[1], off[2]); obj().localToWorld(vtmp);
+    // bl2 walk-around: only the parts on the side you are looking at (not the ones hidden behind the tractor)
+    const far = WALK.on && vtmp.distanceTo(camera.position) > Math.hypot(...toWorld(1.6, 0).map((v, i) => v - (i ? camera.position.z : camera.position.x))) + 0.6;
+    vtmp.project(camera);
+    d._x = (vtmp.x + 1) / 2 * innerWidth; d._y = (1 - vtmp.y) / 2 * innerHeight; d.hidden = vtmp.z > 1 || far;
   }
   // keep labels from sitting on top of each other: push a label up until it is clear of the ones already placed
   const placed = [];
@@ -1019,6 +1349,193 @@ $('soundBtn').onclick = () => { SET.sound = SET.sound === 'on' ? 'off' : 'on'; s
 $('pauseBtn').onclick = () => togglePause();
 $('buildShow').textContent = BUILD;
 
+// ==========================================================
+//  bl2 DRIVING AIDS: bale distance readout, see-through grapple, spotter, bird's-eye inset, overhead sun + shadows
+// ==========================================================
+// the bale you are heading for: the closest one in front of the grapple (null when you are carrying one)
+function nearBale() {
+  if (T.bale) return null;
+  const P = loaderPose(); let best = null, bs = 1e9;
+  for (const b of BALES) {
+    if (b.st === 'held') continue;
+    const ti = tineInfo(b, P);
+    if (ti.u < 0.3 || ti.u > 30 || Math.abs(ti.lz) > 4) continue;
+    const score = ti.gap + Math.abs(ti.lz) * 3;
+    if (score < bs) { bs = score; best = { b, ti }; }
+  }
+  if (!best) return null;
+  const { b, ti } = best, g = ground(b.x, b.z), ph = P.py + T.y - g, by = b.y - g;
+  const tipGap = ti.ins > -9 ? -ti.ins : ti.u - BR - (0.12 + TINE);
+  return { id: b.id, gap: Math.max(0, ti.gap), tipGap, ins: Math.max(0, ti.ins), lz: ti.lz, rel: ti.rel, tineAbove: ph - 0.03 - by, highOK: ph <= by + 0.35, levelOK: Math.abs(T.curl) <= 22, squareOK: Math.abs(Math.sin(ti.rel)) <= Math.sin(20 * DEG) };
+}
+
+// ---------- the BALE distance readout (stands in for the two-eyed depth sense a real driver has) ----------
+function readoutTick() {
+  const show = SET.dist === 'on' && L.on && !L.done && !WALK.on && !VOC.on;
+  const box = $('baleRead'); box.hidden = !show; if (!show) return;
+  const set = (id, t, cls) => { const e = $(id); e.textContent = t; e.className = cls; };
+  if (T.bale) {
+    set('brD', 'Bale ON ' + (T.clamp && T.clampPos > 0.95 ? '· clamped ✓' : '· NOT clamped'), T.clamp && T.clampPos > 0.95 ? 'ok' : 'warn');
+    set('brH', 'Bottom ' + Math.max(0, baleBottom()).toFixed(1) + ' m up', baleBottom() < 1 ? 'ok' : 'warn'); set('brS', '', ''); return;
+  }
+  const n = nearBale();
+  if (!n) { set('brD', 'Bale: none ahead', 'dim'); set('brH', '', ''); set('brS', '', ''); return; }
+  const full = n.ins >= SPEAR_IN + 0.15;
+  if (n.tipGap > 0) set('brD', 'Bale: ' + n.tipGap.toFixed(1) + ' m', n.tipGap < 1 ? 'warn' : '');
+  else set('brD', 'Tines in: ' + n.ins.toFixed(1) + ' m' + (full ? ' ✓' : ''), full ? 'ok' : 'warn');
+  if (!n.levelOK) set('brH', 'Height: tilt LEVEL (' + Math.round(T.curl) + '°)', 'bad');
+  else if (!n.highOK) set('brH', 'Height: ▼ lower ' + Math.max(0.1, n.tineAbove + 0.03 - 0.32).toFixed(1) + ' m', 'bad');
+  else set('brH', 'Height: ' + Math.abs(n.tineAbove).toFixed(1) + ' m ' + (n.tineAbove < 0 ? 'below' : 'above') + ' centre ✓', 'ok');
+  const sd = Math.abs(n.lz);
+  set('brS', 'Side: ' + (sd < 0.05 ? 'centred' : (n.lz > 0 ? '▶ ' : '◀ ') + sd.toFixed(1) + ' m') + (n.squareOK ? '' : ' · turn square') + (sd <= 0.2 && n.squareOK ? ' ✓' : ''), sd <= 0.2 && n.squareOK ? 'ok' : sd <= 0.55 && n.squareOK ? 'warn' : 'bad');
+}
+
+// ---------- see-through grapple (AUTO = when you are close to a bale) ----------
+const SEE = { mats: [], on: false };
+{ const cache = new Map();
+  TR.att.traverse(o => { if (!o.isMesh) return; let m = cache.get(o.material); if (!m) { m = o.material.clone(); m.transparent = true; cache.set(o.material, m); SEE.mats.push(m); } o.material = m; }); }
+function cycleSee() { SET.see = SET.see === 'auto' ? 'on' : SET.see === 'on' ? 'off' : 'auto'; saveSet(); paintAids(); msg('See-through grapple: ' + SET.see.toUpperCase() + (SET.see === 'auto' ? ' (when you are close to a bale)' : ''), 1.6); }
+function seeTick() {
+  let on = SET.see === 'on';
+  if (SET.see === 'auto') { const n = nearBale(); on = !!(T.bale || T.spearB || (n && n.tipGap < 2.5)); }
+  if (on === SEE.on) return; SEE.on = on;
+  for (const m of SEE.mats) { m.opacity = on ? 0.42 : 1; m.depthWrite = !on; m.needsUpdate = true; }
+}
+
+// ---------- the SPOTTER: a farm hand beside the bale giving hand signals (for young drivers) ----------
+const SP = { g: new THREE.Group(), x: 0, z: 0, tx: 0, tz: 0, face: 0, sig: 'idle', arms: [], t: 0, label: null, lblTxt: '', tgt: null, on: false };
+{ const g = SP.g; scene.add(g); g.visible = false;
+  box(0.16, 0.8, 0.16, 0x23395d, 0, 0.4, -0.12, g); box(0.16, 0.8, 0.16, 0x23395d, 0, 0.4, 0.12, g);          // legs (jeans)
+  box(0.3, 0.62, 0.46, 0x2b6cb0, 0, 1.12, 0, g); box(0.31, 0.4, 0.47, 0xc6f432, 0, 1.18, 0, g);               // shirt + hi-vis vest
+  const hd = new THREE.Mesh(new THREE.SphereGeometry(0.14, 10, 8), mat(0xd9a77f)); hd.position.y = 1.6; g.add(hd);
+  box(0.3, 0.07, 0.3, 0x7c2d12, 0.02, 1.72, 0, g); box(0.14, 0.03, 0.28, 0x7c2d12, 0.16, 1.69, 0, g);     // cap
+  for (const z of [-0.29, 0.29]) {                                                                         // arms on shoulder pivots
+    const sh = new THREE.Group(); sh.position.set(0, 1.4, z); sh.rotation.order = 'YZX'; g.add(sh);
+    box(0.11, 0.62, 0.11, 0x2b6cb0, 0, -0.31, 0, sh); box(0.1, 0.14, 0.12, 0xd9a77f, 0, -0.68, 0, sh);      // sleeve + hand
+    SP.arms.push(sh);
+  }
+  const cv = document.createElement('canvas'); cv.width = 256; cv.height = 64; SP.cv = cv;
+  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
+  SP.label = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: false, transparent: true })); SP.label.scale.set(1.6, 0.4, 1); SP.label.position.y = 2.25; SP.label.renderOrder = 5; g.add(SP.label);
+}
+function spLabel(t, col) {
+  if (t === SP.lblTxt) return; SP.lblTxt = t;
+  const c = SP.cv.getContext('2d'); c.clearRect(0, 0, 256, 64); if (!t) { SP.label.material.map.needsUpdate = true; return; }
+  c.fillStyle = 'rgba(15,20,28,.85)'; c.beginPath(); c.roundRect ? c.roundRect(4, 6, 248, 52, 12) : c.rect(4, 6, 248, 52); c.fill();
+  c.fillStyle = col; c.font = '900 30px system-ui, Arial, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(t, 128, 33);
+  SP.label.material.map.needsUpdate = true;
+}
+// where to stand for a bale: beside it, off the approach line, a little past its middle
+function spotFor(b) {
+  for (const sd of [1, -1]) {   // the driver's right side first (the SIDE view starts on the left, so they don't block it)
+    const h = b.appH ?? 0, x = b.x - Math.sin(h) * sd * 3.0 + Math.cos(h) * 0.6, z = b.z + Math.cos(h) * sd * 3.0 + Math.sin(h) * 0.6;
+    if (!OBST.some(o => x > o.x0 - 0.6 && x < o.x1 + 0.6 && z > o.z0 - 0.6 && z < o.z1 + 0.6) && !BALES.some(o => o !== b && Math.hypot(o.x - x, o.z - z) < 1.6)) return [x, z];
+  }
+  return [b.x - Math.sin(b.appH ?? 0) * 3, b.z + Math.cos(b.appH ?? 0) * 3];
+}
+function spotterReset() {
+  SP.on = false; SP.g.visible = false; SP.tgt = null;
+  if (SET.spotter !== 'on' || !BALES.length) return;
+  const b = BALES.find(o => o.where === 'ground' && o.st === 'ground') || BALES[0]; [SP.x, SP.z] = spotFor(b); SP.tx = SP.x; SP.tz = SP.z; SP.tgt = b; SP.on = true;
+}
+function spotterStep(dt) {
+  if (!SP.on) return;
+  // the bale we are guiding to
+  const n = nearBale(), tb = n ? BALES[n.id] : null;
+  if (tb && tb !== SP.tgt && n.gap < 14) { SP.tgt = tb; [SP.tx, SP.tz] = spotFor(tb); }
+  // too close to the tractor? step away from it
+  let close = 1e9, cx = 0, cz = 0;
+  const P = loaderPose(), [fx, fz] = toWorld(P.px + 0.8, 0);
+  for (const [x, z, r] of [...bodyCircles(), [fx, fz, 0.9]]) { const d = Math.hypot(SP.x - x, SP.z - z) - r; if (d < close) { close = d; cx = x; cz = z; } }
+  if (close < 1.6) { const d = Math.hypot(SP.x - cx, SP.z - cz) || 1; SP.x += (SP.x - cx) / d * 1.8 * dt; SP.z += (SP.z - cz) / d * 1.8 * dt; SP.tx = SP.x; SP.tz = SP.z; SP.walk = true; }
+  else { const dx = SP.tx - SP.x, dz = SP.tz - SP.z, d = Math.hypot(dx, dz); SP.walk = d > 0.15; if (SP.walk) { SP.x += dx / d * Math.min(d, 1.5 * dt); SP.z += dz / d * Math.min(d, 1.5 * dt); } }
+  if (close < 0.7 && Math.abs(T.v) > 0.2) mistake('TOO CLOSE TO THE SPOTTER', 'The spotter is there to help you: never drive at them. Stop, and let them step well clear before you move.');
+  // the hand signal, from the real distance between the tines and the bale
+  let sig = 'idle', txt = '';
+  if (T.bale) { sig = 'idle'; txt = ''; }
+  else if (n && tb === SP.tgt && n.gap < 14) {
+    const lined = Math.abs(n.lz) <= 0.55 && n.squareOK && n.levelOK && n.highOK;
+    if (n.ins >= SPEAR_IN + 0.15 || n.gap < 0.1) { sig = 'stop'; txt = 'STOP ✋'; }
+    else if (n.tipGap < 0.4 && !lined) { sig = 'stop'; txt = 'STOP: line up'; }
+    else if (n.gap < 3) { sig = 'apart'; txt = n.gap.toFixed(1) + ' m to go'; }
+    else { sig = 'come'; txt = 'COME AHEAD'; }
+  } else if (tb && tb === SP.tgt && T.v < -0.05) { sig = 'idle'; }
+  // went past the bale (it is beside or behind the grapple): back up
+  if (SP.tgt && !T.bale && SP.tgt.st === 'ground') { const ti = tineInfo(SP.tgt); if (ti.u < 0.3 && ti.u > -3 && Math.abs(ti.lz) < 2.5) { sig = 'back'; txt = 'BACK UP'; } }
+  SP.sig = sig; SP.txt = txt; SP.gap = n ? n.gap : 0;
+}
+function spotterAnim(dt) {
+  SP.g.visible = SP.on && !VOC.on; if (!SP.g.visible) return;
+  SP.t += dt;
+  SP.g.position.set(SP.x, ground(SP.x, SP.z), SP.z);
+  // face the tractor's grapple
+  const [fx, fz] = toWorld(loaderPose().px + 0.5, 0), want = -Math.atan2(fz - SP.z, fx - SP.x);
+  SP.g.rotation.y += angWrap(want - SP.g.rotation.y) * Math.min(1, dt * 6);
+  const [R, Lf] = [SP.arms[1], SP.arms[0]], w = Math.sin(SP.t * 7);
+  const set = (a, x, y, z) => { a.rotation.x += (x - a.rotation.x) * Math.min(1, dt * 12); a.rotation.y += (y - a.rotation.y) * Math.min(1, dt * 12); a.rotation.z += (z - a.rotation.z) * Math.min(1, dt * 12); };
+  if (SP.sig === 'come') { set(R, 0, 0, 1.9 + 0.6 * w); set(Lf, 0, 0, 1.9 + 0.6 * w); }                     // both arms waving toward themself
+  else if (SP.sig === 'apart') {                                                                         // hands apart = the distance left
+    const gap = clamp(SP.gap, 0.15, 3) / 3 * 1.5 + 0.05, sn = clamp((gap / 2 - 0.29) / 0.7, -0.4, 1), yy = Math.asin(sn);
+    set(R, 0, -yy, Math.PI / 2); set(Lf, 0, yy, Math.PI / 2);
+  }
+  else if (SP.sig === 'stop') { set(R, 2.75, 0, 0); set(Lf, -2.75, 0, 0); }                              // arms crossed over the head
+  else if (SP.sig === 'back') { set(R, 0, 0, 1.45 + 0.25 * w); set(Lf, 0, 0, 1.45 + 0.25 * w); }          // palms out, pushing away
+  else { set(R, 0.08, 0, 0); set(Lf, -0.08, 0, 0); }
+  spLabel(SP.txt || '', SP.sig === 'stop' || SP.sig === 'back' ? '#ff6b5e' : SP.sig === 'apart' ? '#ffd84a' : '#4dff66');
+}
+
+// ---------- BIRD'S-EYE inset (same as the forklift: U = off / on / BIG, + / - on the picture) ----------
+const bcam = new THREE.OrthographicCamera(-5, 5, 5, -5, 0.1, 40);
+const BZ = [2.6, 3.6, 4.6, 6.5], BZN = ['CLOSE', 'MEDIUM', 'WIDE', 'WIDER'];
+function toggleBird() { SET.bird = SET.bird === 'off' ? 'on' : SET.bird === 'on' ? 'big' : 'off'; saveSet(); paintAids(); msg("Bird's-eye: " + (SET.bird === 'on' ? 'ON' : SET.bird === 'big' ? 'BIG' : 'OFF'), 1.2); }
+function birdZoom(d) { SET.bz = clamp((SET.bz ?? 1) + d, 0, BZ.length - 1); saveSet(); paintAids(); msg("Bird's-eye zoom: " + BZN[SET.bz], 1.0); }
+function paintAids() {
+  $('birdBtn').classList.toggle('on', SET.bird !== 'off'); document.body.classList.toggle('birdOn', SET.bird !== 'off'); document.body.classList.toggle('birdBig', SET.bird === 'big');
+  $('birdBtn').innerHTML = '<span class="long">BIRD\'S-EYE</span><span class="short">BIRD</span>' + (SET.bird === 'big' ? ' BIG' : '') + '<kbd>U</kbd>';
+  $('beZoom').textContent = BZN[SET.bz ?? 1];
+  $('seeBtn').textContent = 'SEE-THROUGH GRAPPLE: ' + SET.see.toUpperCase(); $('seeBtn').classList.toggle('on', SET.see !== 'off');
+  $('spotBtn').textContent = 'SPOTTER: ' + SET.spotter.toUpperCase(); $('spotBtn').classList.toggle('on', SET.spotter === 'on');
+  $('distBtn').textContent = 'BALE DISTANCE: ' + SET.dist.toUpperCase(); $('distBtn').classList.toggle('on', SET.dist === 'on');
+}
+function birdInset() {
+  const show = SET.bird !== 'off' && L.on && !L.done && !VOC.on && !WALK.on && !T.tipped && viewMode !== 'bird';
+  $('beLabel').hidden = !show; if (!show) return;
+  const el = $('beLabel').getBoundingClientRect(), H = innerHeight;
+  const w = Math.round(el.width - 6), h = Math.round(el.height - 24 - 30), x = Math.round(el.left + 3), y = Math.round(H - el.bottom + 33);
+  if (w < 20 || h < 20) return;
+  const [cx, cz] = toWorld(loaderPose().px - 0.2, 0), half = BZ[SET.bz ?? 1], asp = w / h;
+  bcam.left = -half * asp; bcam.right = half * asp; bcam.top = half; bcam.bottom = -half; bcam.updateProjectionMatrix();
+  bcam.position.set(cx, T.y + 14, cz); bcam.up.set(Math.cos(T.h), 0, Math.sin(T.h)); bcam.lookAt(cx, 0, cz);
+  renderer.setScissorTest(true); renderer.setScissor(x, y, w, h); renderer.setViewport(x, y, w, h);
+  renderer.render(scene, bcam);
+  renderer.setScissorTest(false); renderer.setViewport(0, 0, innerWidth, innerHeight);
+}
+$('birdBtn').onclick = () => toggleBird();
+$('beIn').onclick = (e) => { e.stopPropagation(); birdZoom(-1); }; $('beOut').onclick = (e) => { e.stopPropagation(); birdZoom(1); };
+$('beLabel').onclick = () => { SET.bird = SET.bird === 'big' ? 'on' : 'big'; saveSet(); paintAids(); };
+$('seeBtn').onclick = () => cycleSee();
+$('spotBtn').onclick = () => { SET.spotter = SET.spotter === 'on' ? 'off' : 'on'; saveSet(); paintAids(); if (SET.spotter === 'on') spotterReset(); else { SP.on = false; SP.g.visible = false; } };
+$('distBtn').onclick = () => { SET.dist = SET.dist === 'on' ? 'off' : 'on'; saveSet(); paintAids(); };
+
+// ---------- the sun nearly straight overhead, with shadows that follow the tractor ----------
+{
+  const phone = matchMedia('(pointer: coarse)').matches || Math.min(screen.width, screen.height) < 600;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
+  sun.castShadow = true; sun.shadow.mapSize.set(phone ? 1024 : 2048, phone ? 1024 : 2048);
+  const sc = sun.shadow.camera; sc.left = -16; sc.right = 16; sc.top = 16; sc.bottom = -16; sc.near = 1; sc.far = 80; sc.updateProjectionMatrix();
+  sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.03;
+  scene.add(sun.target);
+  scene.traverse(o => { if (o.isMesh || o.isInstancedMesh) { o.receiveShadow = true; } });
+  TR.root.traverse(o => { if (o.isMesh) o.castShadow = true; });
+  SP.g.traverse(o => { if (o.isMesh) o.castShadow = true; }); SP.label.castShadow = false;
+  WK.g.traverse(o => { if (o.isMesh) o.castShadow = true; });
+}
+function sunTick() {
+  // a few degrees off straight down so the sides of things still get some light; snapped to the shadow-map grid so edges don't crawl
+  const [x, z] = toWorld(1.6, 0), step = 32 / sun.shadow.mapSize.x, sx = Math.round(x / step) * step, sz = Math.round(z / step) * step;
+  sun.position.set(sx - 4, 50, sz + 3); sun.target.position.set(sx, 0, sz); sun.target.updateMatrixWorld();
+}
+
 // ---------- main loop ----------
 let last = performance.now(), acc = 0;
 function frame(t) {
@@ -1026,8 +1543,9 @@ function frame(t) {
   const dt = Math.min(0.05, (t - last) / 1000); last = t;
   padPoll();
   if (!LOADER.manual) { acc += dt; while (acc >= 1 / 60) { step(1 / 60); acc -= 1 / 60; } }
-  updateTractor(dt); updateCamera(dt); updateUI(dt); soundTick();
+  updateTractor(dt); seeTick(); spotterAnim(dt); updateCamera(dt); updateUI(dt); soundTick(); sunTick();
   renderer.render(scene, camera);
+  birdInset();
 }
 
 const LOADER = window.LOADER = {
@@ -1041,11 +1559,22 @@ const LOADER = window.LOADER = {
   setLoader: (h, curl) => { T.curl = curl; T.boom = boomForHeight(h); },
   answer: (i) => answer(i),
   pose: () => loaderPose(),
+  // bl2 test hooks: grapple-vs-bale overlap (> 0 = cutting in, metres), clamp gap to the bale on the tines, camera
+  grapple: () => { const pen = attPen(), why = attPen.why, b = T.bale || T.spearB || null, ti = b && !T.bale ? tineInfo(b) : null, hc = T.bale ? T.hc : ti ? [ti.u, ti.v] : HELD_C;
+    return { pen, why, clampAng: T.clampAng, clampTouch: clampTouch(hc[0], hc[1]), clampStop: T.clampStop, clampGap: -clampCut(T.clampAng, hc[0], hc[1]),
+      spearB: T.spearB ? T.spearB.id : null, spearIns: T.spearIns, freeBale: T.freeBale ? T.freeBale.id : null, hc: T.bale ? T.hc : null, near: nearBale() }; },
+  tineInfo: (id) => tineInfo(BALES[id]),
+  aids: () => ({ see: SEE.on, seeSet: SET.see, spotter: { on: SP.on, sig: SP.sig, txt: SP.txt, x: SP.x, z: SP.z, vis: SP.g.visible }, read: ['brD', 'brH', 'brS'].map(i => $(i).textContent), readShown: !$('baleRead').hidden,
+    bird: SET.bird, birdShown: !$('beLabel').hidden, walk: { on: WALK.on, a: WALK.a, r: WALK.r, checks: WALK.checks.length }, shadows: renderer.shadowMap.enabled, shadowMap: sun.shadow.mapSize.x, shadowReady: !!sun.shadow.map, sunPos: sun.position.toArray(), sunTarget: sun.target.position.toArray(), casters: (() => { let n = 0; scene.traverse(o => { if (o.castShadow) n++; }); return n; })() }),
+  walk: (on = true) => on ? walkStart() : walkStop(), walkSet: (a, r) => { if (a !== undefined) WALK.a = a; if (r !== undefined) WALK.r = r; },
+  cam: () => ({ view: viewMode, fov: camera.fov, pos: camera.position.toArray(), cab: { ...CAMU.cab }, chase: { ...CAMU.chase }, inside: camInsideTractor(camera.position), groundGap: camera.position.y - ground(camera.position.x, camera.position.z) }),
+  camZoom: (f) => camZoom(f), camMove: (dx, dy) => camMove(dx, dy), camReset: () => camReset(), setView: (v) => setView(v),
   state: () => ({ x: T.x, z: T.z, h: T.h, v: T.v, steer: T.steer, shut: T.shut, belt: T.belt, park: T.park, tine: tineH(), curl: T.curl, clamp: T.clamp, clampPos: T.clampPos,
     bale: T.bale ? T.bale.id : null, risk: T.risk, roll: T.roll, tipped: T.tipped, lesson: L.n, on: L.on, step: L.step, steps: L.steps.length, ri: L.ri,
     stepText: L.steps[L.step] ? txt(L.steps[L.step].t) : '', done: L.done, mistakes: MISTAKES.map(m => m.title), view: viewMode, vocab: VOC.on, pad: PAD.on, padActive: PAD.active,
     touch: document.body.classList.contains('touch'), quiz: !$('quiz').hidden, rollCard: !$('rollCard').hidden, joy: [I.jx, I.jy], now }),
   bales: () => BALES.map(b => ({ id: b.id, x: b.x, z: b.z, y: b.y, st: b.st, where: b.where, appH: b.appH })),
+  addBale: (x, z, h = 0, y = null) => addBale(x, z, h, y).id,
   pickInfo: () => { const P = loaderPose(); return BALES.map(b => { const [lx, lz] = toLocal(b.x, b.z); return { id: b.id, st: b.st, lx, lz, near: lx - BR - (P.px + 0.15), by: b.y - ground(b.x, b.z), ph: P.py + T.y - ground(b.x, b.z) }; }); },
   timer: (t) => { L.timer = t; },
   ring: () => curRing(),
@@ -1055,7 +1584,7 @@ const LOADER = window.LOADER = {
 };
 
 flushBatch();
-paintSet(); paintTouchSet(); showScore();
+paintSet(); paintTouchSet(); paintAids(); showScore();
 resetTractor(0, 0, 0); updateTractor(0);
 const qn = QS.get('lesson') === null ? -1 : +QS.get('lesson');
 if (qn >= 0 && qn < LESSONS.length) openStart(qn); else openMenu();

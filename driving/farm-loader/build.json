@@ -1,1 +1,1 @@
-{"build": "20261203-bl1", "note": "Bale Ready bl1: first draft of the farm loader (bale grapple) simulator."}
+{"build": "20261203-bl2", "note": "Bale Ready bl2: the top clamp stops on the bale (no more going through it), the grapple can't pass through bales, the solid back plate is now an open grid so you can see the bale, and the camera zooms (wheel / pinch) and moves (drag) with RESET VIEW."}

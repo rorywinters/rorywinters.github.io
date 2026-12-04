@@ -7,7 +7,10 @@
      a loader JOYSTICK shown on screen, a Manitoba farm yard and hay field (stack area, hay wagon, cattle pen with a
      feeder ring, a hill, a ditch, a power line). Safety mistakes cost a point; it can roll over. 9 lessons + free drive.
      Keyboard, phone (steering pad, throttle slider, on-screen joystick) and a USB / Bluetooth game controller.
-     Built the same way as the other Driving sims (three.js from /assets/three). Test hook: window.LOADER -->
+     Built the same way as the other Driving sims (three.js from /assets/three). Test hook: window.LOADER
+     V2 / bl2 (Dec 3 2026) - Rory: "The grapple goes right through, and there's a piece of unnecessary metal right blocking
+     the view of the bale. So you should at least make that kind of a grid" + "You can also make that one zoom".
+     Clamp stops on the bale, grid back frame, camera zoom / drag / RESET VIEW (see sim.js). -->
 <link rel="icon" href="/favicon.ico?v=3d" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png?v=3d">
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png?v=3d">
@@ -19,7 +22,36 @@
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; height: 100%; overflow: hidden; background: #1a1c20; color: #eee;
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; user-select: none; -webkit-user-select: none; }
-  #view { position: fixed; inset: 0; }
+  #view { position: fixed; inset: 0; touch-action: none; }
+  /* bl2: camera buttons, bale distance readout, bird's-eye inset, walk-around */
+  #camBtns { position: fixed; top: 44px; right: 8px; z-index: 5; display: flex; gap: 5px; }
+  #camBtns button { font-size: 12px; padding: 6px 9px; background: rgba(40,44,50,.9); border: 1px solid rgba(255,255,255,.35); }
+  #sideSwap { display: none; } body.sideView #sideSwap { display: inline-block; } body.walking #camBtns { display: none; }
+  #baleRead { position: fixed; top: 44px; left: 8px; z-index: 4; pointer-events: none; background: rgba(16,20,26,.84); border: 2px solid #3a4b63; border-radius: 9px; padding: 4px 8px;
+    font: 800 13px/1.35 system-ui, sans-serif; min-width: 150px; }
+  #baleRead .ok { color: #4dff66; } #baleRead .warn { color: #ffb020; } #baleRead .bad { color: #ff6b5e; } #baleRead .dim { color: #8a97a8; }
+  #baleRead div:empty { display: none; }
+  #beLabel { position: fixed; left: 214px; bottom: 12px; width: 210px; height: 204px; z-index: 3; border: 3px solid #4dd0ff; border-radius: 8px; cursor: pointer; }
+  #beBar { position: absolute; left: 0; right: 0; bottom: 0; height: 30px; display: flex; align-items: center; justify-content: space-between; gap: 4px; padding: 0 3px; background: rgba(10,20,30,.85); }
+  #beBar button { width: 40px; height: 24px; padding: 0; font-size: 18px; font-weight: 900; line-height: 22px; background: #4dd0ff; color: #111; border-radius: 5px; }
+  #beBar b { color: #4dd0ff; font-size: 11px; }
+  #beLabel span { position: absolute; left: 0; right: 0; top: 0; height: 18px; background: #4dd0ff; color: #111; font-size: 10px; font-weight: 900; text-align: center; line-height: 18px; white-space: nowrap; overflow: hidden; }
+  body.birdBig #beLabel { left: calc(50% - 240px); bottom: 12px; width: 480px; height: min(62vh, 500px); z-index: 5; }
+  #walkBar { position: fixed; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 9; display: flex; gap: 8px; align-items: center; background: rgba(14,24,40,.9); border: 2px solid #ffd600; border-radius: 10px; padding: 6px 10px; max-width: calc(100vw - 16px); }
+  #walkBar .wt { font-size: 12px; line-height: 1.3; color: #dfe9f5; } #walkBar .wt b { color: #ffd600; }
+  #walkDone { background: #15803d; font-size: 15px; white-space: nowrap; }
+  body.walking #goal, body.walking #dash, body.walking #miniDash, body.walking #joyWrap, body.walking #tBtns, body.walking #pdSlider, body.walking #pdTurnBtn, body.walking #pdZero, body.walking #warnBox { display: none !important; }
+  body.walking #steerPad .lbl::after { content: ' (walk)'; }
+  body.walking #tipBox { top: auto; bottom: 70px; }
+  @media (max-height: 520px) {
+    #camBtns { top: 40px; } #camBtns button { padding: 5px 7px; font-size: 11px; }
+    #baleRead { top: 40px; font-size: 10px; padding: 2px 6px; min-width: 0; max-width: 160px; line-height: 1.2; }
+    #beLabel { left: 8px; bottom: auto; top: 88px; width: 160px; height: 142px; } body.pdL #beLabel { left: auto; right: 8px; top: 74px; }
+    body.birdBig #beLabel { left: calc(50% - 150px); right: auto; top: auto; bottom: 6px; width: 300px; height: calc(100vh - 60px); }
+    #walkBar { padding: 4px 8px; } #walkBar .wt { font-size: 11px; } #walkDone { font-size: 13px; padding: 6px 9px; }
+  }
+  @media (max-width: 1000px) and (min-height: 521px) { #beLabel { left: 8px; bottom: 190px; width: 180px; height: 170px; } }
+  body.vocabOn #beLabel, body.vocabOn #baleRead, body.walking #beLabel, body.walking #baleRead { display: none !important; }
   #view canvas { display: block; width: 100%; height: 100%; }
   button { font: inherit; font-weight: 700; border: 0; border-radius: 8px; color: #fff; background: #4b4f55; padding: 8px 10px; cursor: pointer; touch-action: manipulation; }
   button.on { background: #2c6cb5; }
@@ -35,7 +67,10 @@
   .top button { font-size: 13px; padding: 6px 8px; background: rgba(40,44,50,.88); }
   .top button.on { background: #15803d; }
   #homeBtn { display: inline-block; text-decoration: none; color: #fff; font-weight: 800; font-size: 13px; padding: 6px 9px; border-radius: 8px; background: #1d4ed8; }
-  @media (max-width: 1250px) { .top .title { display: none; } }
+  @media (max-width: 1750px) { .top .title { display: none; } }
+  .top .short { display: none; } body.touch #keysBtn { display: none; }
+  @media (max-width: 1450px) { .top kbd { display: none; } }
+  @media (max-width: 1000px) { .top .short { display: inline; } .top .long { display: none; } }
   @media (max-width: 1000px) { .top { right: 110px; } #mistBtn { display: none; } #ptsChip { cursor: pointer; font-size: 12px; padding: 5px 7px; } .top kbd, .top .lbl2 { display: none; } .top button, #homeBtn { padding: 5px 6px; font-size: 12px; } .top .siteNav a { font-size: 11px; padding: 4px 6px; } }
   #score { position: fixed; top: 6px; right: 8px; z-index: 5; display: flex; gap: 6px; align-items: center; }
   #ptsChip, #timer { font-weight: 800; font-size: 14px; background: rgba(20,22,26,.85); padding: 6px 10px; border-radius: 8px; }
@@ -154,7 +189,9 @@
   <span class="title">BALE READY <small>DRAFT</small></span>
   <button id="lessonBtn" title="Pick a lesson">LESSON</button>
   <button id="viewBtn" title="Camera: cab or chase (V)">VIEW: CAB<kbd>V</kbd></button>
+  <button id="birdBtn" title="Bird's-eye view: a picture from above the loader, like a 360 camera (U)"><span class="long">BIRD'S-EYE</span><span class="short">BIRD</span><kbd>U</kbd></button>
   <button id="vocabBtn" title="Show or hide the names of the tractor and loader parts (G)">VOCAB<kbd>G</kbd></button>
+  <button id="walkBtn" title="Walk around the tractor and see every part (Y). The drive pauses.">WALK<span class="long">-AROUND</span><kbd>Y</kbd></button>
   <button id="keysBtn" title="Show or hide the key guide">KEYS</button>
   <button id="resetBtn" title="Put the tractor back on its wheels (Backspace)">&#8634;<span class="lbl2"> RESET</span><kbd>&#9003;</kbd></button>
   <button id="setBtn" title="Settings, keys, help and safety sources (Esc)">&#9881;<span class="lbl2"> SETTINGS</span></button>
@@ -162,6 +199,10 @@
 <div id="score"><span id="timer" hidden>4:00</span><span id="ptsChip">Points: 0</span><button id="mistBtn">MISTAKES (0)</button></div>
 
 <div id="goal"><div id="goalStep">LESSON</div><div id="goalText">Pick a lesson</div><div id="goalHint"></div></div>
+<div id="camBtns"><button id="sideSwap" title="Look from the other side (X)">&#8644; OTHER SIDE<kbd>X</kbd></button><button id="camReset" hidden title="Put the camera back to normal (0, or double-tap the screen)">&#8634; RESET VIEW<kbd>0</kbd></button></div>
+<div id="baleRead" hidden title="Bale distance: stands in for the two-eyed depth sense a real driver has"><div id="brD"></div><div id="brH"></div><div id="brS"></div></div>
+<div id="beLabel" hidden title="Tap to make it bigger / smaller"><span>BIRD'S-EYE (front points up) · tap = bigger</span><div id="beBar"><button id="beIn" title="Zoom in">+</button><b id="beZoom">MEDIUM</b><button id="beOut" title="Zoom out">&minus;</button></div></div>
+<div id="walkBar" hidden><div class="wt"><b>WALK-AROUND</b> · <span id="walkCount"></span><br>Drag the screen (or the WALK pad) to walk round · pinch / wheel = closer or farther<span class="keys"> · <b>Shortcut:</b> A / D walk, W / S closer / farther</span></div><button id="walkDone">&#10003; DONE: back to driving</button></div>
 <div id="msg" hidden></div>
 <div id="minus" hidden>&minus;1</div>
 <div id="tipBox" hidden></div>
@@ -201,12 +242,20 @@
     <button id="pauseBtn">PAUSE<kbd>P</kbd></button>
     <button id="touchBtn" title="Show the on-screen controls (for phones and tablets)">SCREEN CONTROLS: AUTO</button>
   </div>
+  <h4>Driving aids</h4>
+  <div class="row">
+    <button id="distBtn" title="Bale distance, height and side readout (top left)">BALE DISTANCE: ON</button>
+    <button id="spotBtn" title="A farm hand beside the bale who gives hand signals">SPOTTER: ON</button>
+    <button id="seeBtn" title="Make the grapple see-through: AUTO = when you are close to a bale (T)">SEE-THROUGH GRAPPLE: AUTO</button>
+  </div>
+  <div class="help"><b>Bale distance</b> (top left): how far the tine tips are from the bale, then how far they are in; the tine height (they should be low, under the bale's middle) and side-to-side line-up. Green = good. It stands in for the two-eyed depth sense a real driver has (a screen only gives you one eye). <b>Spotter</b> (an option for young drivers): a farm hand beside the bale gives hand signals: waving = come ahead, hands apart = how far to go, arms crossed over the head = STOP, palms pushing = back up. Never drive toward the spotter. <b>See-through grapple:</b> makes the grapple partly see-through so you can see the tines in the bale.<span class="keys"> <b>Shortcut:</b> T see-through, U bird's-eye.</span></div>
   <h4>Phone</h4>
   <div id="pdBox"></div>
   <h4>Game controller (USB or Bluetooth)</h4>
   <div id="padTest">No controller found. Plug one in (or turn on Bluetooth) and press any button.</div>
   <div class="help" style="border-top:0;padding-top:0">Left stick = steer · RT = throttle · LT = brake · RIGHT STICK = loader joystick (up = lower, down = raise, left = curl, right = dump) · A = clamp · B = shuttle F / R · X = seatbelt · Y = view · LB / RB = look left / right · D-pad down = park brake · D-pad up = horn · Back = vocab · Start = pause (and START / answer 1 on the cards)</div>
-  <div class="help keys"><b>Keys:</b> W throttle · S brake · A D steer · R shuttle forward / reverse · Space park brake · B seatbelt · I raise the loader · K lower · J curl back · L dump · C clamp · H horn · &larr; &rarr; look left / right · V view · G vocab · Backspace reset · P pause · M mistakes · Esc settings</div>
+  <div class="help keys"><b>Keys:</b> W throttle · S brake · A D steer · R shuttle forward / reverse · Space park brake · B seatbelt · I raise the loader · K lower · J curl back · L dump · C clamp · H horn · &larr; &rarr; look left / right · V view (cab / chase / side / bird's-eye) · X other side · + / − zoom · 0 reset view · U bird's-eye picture · T see-through grapple · Y walk-around · G vocab · Backspace reset · P pause · M mistakes · Esc settings</div>
+  <div class="help"><b>Camera:</b> press VIEW to go through CAB, CHASE, SIDE (beside the loader, level with the tines: best for judging the gap to the bale; OTHER SIDE swaps left / right) and BIRD'S-EYE (straight down). To zoom in or out, scroll the mouse wheel (phone: pinch with two fingers). To move the view, drag on an empty part of the screen (phone: one finger): in CAB view you look around, in the other views you move around the tractor. Each view remembers its zoom. To put it back, press RESET VIEW (top right) or double-click / double-tap the screen. BIRD'S-EYE (top bar) also shows a small picture from above, like the forklift. <b>WALK-AROUND</b> (top bar, or on the lesson's start card) pauses the drive so you can walk round the tractor on foot and read the names of the parts. <span class="keys"><b>Shortcut:</b> V view, X other side, + / − zoom, 0 reset view, U bird's-eye picture, Y walk-around</span></div>
   <div class="help"><b>The loader joystick</b> (right hand in a real tractor): push it FORWARD to lower the loader, pull it BACK to raise it, LEFT to curl the attachment back, RIGHT to dump it forward. The button on top opens and closes the grapple's top clamp.</div>
   <div class="help"><b>Safety rules in this simulator</b> (simplified from Canadian farm safety guidance, not a full course): wear the seatbelt (the ROPS only protects you if you stay in the seat) · carry bales LOW (about knee height) and go slow · never turn fast with a load · clamp the bale before you lift it · keep the loader down near power lines · stop when a person is near the loader · don't drive across a steep slope with a load up · lower the loader to the ground before you park.</div>
   <div class="help">Sources: <a href="https://casa-acsa.ca/" target="_blank" rel="noopener">Canadian Agricultural Safety Association (CASA)</a> · <a href="https://www.manitobacooperator.ca/?p=55876" target="_blank" rel="noopener">Manitoba Co-operator: safe large bale handling</a> · <a href="https://wsps.ca/resource-hub/i/1317292/1" target="_blank" rel="noopener">WSPS (Ontario): large bale equipment safety</a> · <a href="https://ohioline.osu.edu/factsheet/aex-59127" target="_blank" rel="noopener">Ohio State: round bale handling</a></div>
@@ -224,8 +273,8 @@
 <div class="over" id="start" hidden><div class="card">
   <h2 id="startTitle"></h2><p id="startText"></p>
   <p id="startGoals" style="font-size:13px;color:#cfd8e3"></p>
-  <p style="font-size:12px;color:#9fb8d8" class="keys">Keys: B seatbelt · R shuttle · W go · S brake · A / D steer · I / K raise / lower · J / L curl / dump · C clamp · Space park brake · V view · G vocab</p>
-  <div class="btns"><button id="goBtn">START <kbd>Enter</kbd></button><button id="startMenu" class="alt">ALL LESSONS</button></div>
+  <p style="font-size:12px;color:#9fb8d8" class="keys">Keys: B seatbelt · R shuttle · W go · S brake · A / D steer · I / K raise / lower · J / L curl / dump · C clamp · Space park brake · V view · G vocab · mouse wheel zoom · drag the screen to move the view</p>
+  <div class="btns"><button id="goBtn">START <kbd>Enter</kbd></button><button id="startWalk" class="alt" title="Walk round the tractor first and see what every part looks like">WALK AROUND THE TRACTOR</button><button id="startMenu" class="alt">ALL LESSONS</button></div>
 </div></div>
 <div class="over" id="quiz" hidden><div class="card">
   <h2 id="quizTitle">Quick quiz</h2><p id="quizQ"></p><div id="quizOpts"></div>
@@ -249,8 +298,8 @@
 <script src="/assets/tilt.js?v=2"></script>
 <script src="/assets/phonedrive.js?v=6"></script>
 <script src="/assets/haptics.js?v=1"></script>
-<script>window.RR_BUILD = '20261203-bl1';</script>
-<script type="module" src="sim.js?v=bl2"></script>
+<script>window.RR_BUILD = '20261203-bl2';</script>
+<script type="module" src="sim.js?v=bl3"></script>
 <script src="buildcheck.js?v=1"></script>
 <script src="/assets/tester.js?v=4"></script>
 <script src="/assets/simshare.js?v=1" defer></script>
