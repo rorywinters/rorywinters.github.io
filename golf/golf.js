@@ -436,7 +436,30 @@ const golfer = new THREE.Group(); const arms = new THREE.Group(); let clubHead;
 })();
 
 // ---------- hole start ----------
-function windFor(ci, hi) { let s = (ci * 97 + hi * 31 + 7) >>> 0; const r = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); return { speed: r() * 5.5, dir: r() * Math.PI * 2 }; }
+// golf-10 (Rory, Dec 3 2026: "have all the different fairways on the map ... and the wind should change depending on where you are
+// and which of the fairways"): each course gets a ROUTING. Hole i points along compass heading th (0 = north, clockwise) and starts
+// at tee position P in course metres (x = east, y = north). The holes go round in a loop, each tee a short walk from the last green.
+// ONE wind blows over the whole course; each hole sees it turned by its own heading, so a hole that heads the other way plays into it.
+function courseLayout(ci) {
+  const c = COURSES[ci]; if (c.mode) return null;
+  if (c._layout) return c._layout;
+  const holes = c.holes.map(holeToMetres), n = holes.length; let P = [0, 0]; const out = [];
+  for (let i = 0; i < n; i++) {
+    const th = (i / n) * Math.PI * 2 * (n >= 3 ? 1 : 0.5) + (c.layoutTurn || 0);
+    out.push({ P: [...P], th, h: holes[i] });
+    const g = toCourse({ P, th }, holes[i].pin[0] + 18, holes[i].pin[1] + 12);   // walk to the next tee: just past and right of the green
+    P = g;
+  }
+  return (c._layout = out);
+}
+function toCourse(L, x, y) { const c = Math.cos(L.th), s = Math.sin(L.th); return [L.P[0] + x * c + y * s, L.P[1] - x * s + y * c]; }
+function courseWind(ci) { let s = (ci * 131 + 17) >>> 0; const r = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); return { speed: 1 + r() * 4.5, dir: r() * Math.PI * 2 }; }
+const COMPASS = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'];
+const compassName = a => COMPASS[Math.round((((a % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI)) / (Math.PI / 4)) % 8];
+function windFor(ci, hi) {
+  const L = courseLayout(ci);
+  if (L && L[hi]) { const w = courseWind(ci); return { speed: w.speed, dir: w.dir - L[hi].th, compass: w.dir }; }   // the course wind seen from this hole
+  let s = (ci * 97 + hi * 31 + 7) >>> 0; const r = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); return { speed: r() * 5.5, dir: r() * Math.PI * 2 }; }
 function startCourse(idx) {
   S.courseIdx = idx; S.course = COURSES[idx]; S.scores = []; S.rangeShots = 0; S.puttMade = 0; S.puttTries = 0;
   $('startCard').hidden = true; $('finalCard').hidden = true; startHole(0, !S.instant);
@@ -735,7 +758,7 @@ function updateHud() {
   $('iPinL').textContent = mode === 'range' ? 'LAST SHOT' : 'TO THE PIN';
   $('iLie').textContent = SURF[S.lie] ? SURF[S.lie].name : S.lie; $('iLie').className = 'lie-' + S.lie;
   const ws = S.wind.speed * 3.6;
-  $('iWind').innerHTML = ws < 1 ? 'Calm' : `${Math.round(ws)} km/h <small>(${Math.round(ws * 0.621)} mph)</small>`;
+  $('iWind').innerHTML = ws < 1 ? 'Calm' : `${Math.round(ws)} km/h <small>(${Math.round(ws * 0.621)} mph)</small>` + (S.wind.compass != null ? `<br><small>from the ${compassName(S.wind.compass + Math.PI)}</small>` : '');
   // wind arrow relative to the aim (up on screen = toward where you aim)
   $('windArrow').style.transform = `rotate(${(S.wind.dir - S.aim) * 180 / Math.PI}deg)`;
   $('windArrow').style.opacity = ws < 1 ? 0.2 : 1;
@@ -808,16 +831,55 @@ function drawHoleMap(cv) {
   { const [x, y] = f(bp[0], bp[1]); g.fillStyle = '#fff'; g.strokeStyle = '#111'; g.lineWidth = 1.5; g.beginPath(); g.arc(x, y, 4, 0, 7); g.fill(); g.stroke(); }
   return T;
 }
-function drawMap() { if (S.hole) { drawHoleMap($('mapCv')); if (!$('mapCard').hidden) drawHoleMap($('bigMap')); } }
+// golf-10: the WHOLE COURSE on one map: every hole in its place, numbers on the tees, this hole bright, a north arrow and the wind
+function drawCourseMap(cv) {
+  const L = courseLayout(S.courseIdx); if (!L) return drawHoleMap(cv);
+  const g = cv.getContext('2d'); const all = [];
+  for (const l of L) for (const p of l.h.bounds) all.push(toCourse(l, p[0], p[1]));
+  const xs = all.map(p => p[0]), ys = all.map(p => p[1]), minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys), pad = 24;
+  const sc = Math.min((cv.width - pad * 2) / (maxX - minX), (cv.height - pad * 2) / (maxY - minY));
+  const ox = (cv.width - (maxX - minX) * sc) / 2, oy = (cv.height - (maxY - minY) * sc) / 2;
+  const F = q => [ox + (q[0] - minX) * sc, cv.height - oy - (q[1] - minY) * sc];
+  g.fillStyle = '#b8a560'; g.fillRect(0, 0, cv.width, cv.height);
+  const poly = (l, pts, col) => { g.fillStyle = col; g.beginPath(); pts.forEach((p, i) => { const [x, y] = F(toCourse(l, p[0], p[1])); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.closePath(); g.fill(); };
+  for (const l of L) poly(l, l.h.bounds, '#4f8a37');
+  L.forEach((l, i) => {
+    const cur = i === S.holeIdx; g.globalAlpha = cur ? 1 : 0.75;
+    l.h.fairways.forEach(p => poly(l, p, cur ? '#8fd85f' : '#79c04f'));
+    poly(l, ellipsePts(l.h.green), '#b6f08a'); l.h.water.forEach(w => poly(l, shapePts(w), '#2d6aa3')); l.h.bunkers.forEach(b => poly(l, shapePts(b), '#eadcaa'));
+    g.globalAlpha = 1;
+    for (const t of l.h.trees) { const [x, y] = F(toCourse(l, t.x, t.y)); g.fillStyle = t.kind === 'aspen' ? '#7fae3f' : '#2f5a22'; g.beginPath(); g.arc(x, y, Math.max(1, t.r * sc), 0, 7); g.fill(); }
+  });
+  // walking path between holes, then tee numbers and flags
+  g.strokeStyle = 'rgba(255,255,255,.5)'; g.lineWidth = 1.5; g.setLineDash([3, 4]);
+  for (let i = 0; i + 1 < L.length; i++) { const a = F(toCourse(L[i], L[i].h.pin[0], L[i].h.pin[1])), b = F(L[i + 1].P); g.beginPath(); g.moveTo(...a); g.lineTo(...b); g.stroke(); }
+  g.setLineDash([]);
+  L.forEach((l, i) => {
+    const cur = i === S.holeIdx, [tx, ty] = F(l.P), [px, py] = F(toCourse(l, l.h.pin[0], l.h.pin[1]));
+    if (cur) { g.strokeStyle = '#ffd84a'; g.lineWidth = 3; g.beginPath(); g.moveTo(tx, ty); g.lineTo(px, py); g.stroke(); }
+    g.fillStyle = '#fff'; g.beginPath(); g.moveTo(px, py); g.lineTo(px, py - 12); g.stroke(); g.fillStyle = '#dc2626'; g.fillRect(px, py - 12, 7, 5);
+    g.fillStyle = cur ? '#ffd84a' : '#1e3a8a'; g.beginPath(); g.arc(tx, ty, 10, 0, 7); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 2; g.stroke();
+    g.fillStyle = cur ? '#111' : '#fff'; g.font = '800 11px system-ui'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(i + 1), tx, ty + 0.5);
+  });
+  { const l = L[S.holeIdx], [x, y] = F(toCourse(l, S.ball.x, S.ball.y)); g.fillStyle = '#fff'; g.strokeStyle = '#111'; g.lineWidth = 1.5; g.beginPath(); g.arc(x, y, 4.5, 0, 7); g.fill(); g.stroke(); }
+  // north arrow + course wind
+  g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+  const nx = cv.width - 30, ny = 34; g.fillStyle = '#fff'; g.beginPath(); g.moveTo(nx, ny - 16); g.lineTo(nx - 7, ny + 4); g.lineTo(nx + 7, ny + 4); g.fill(); g.font = '800 13px system-ui'; g.fillText('N', nx - 4, ny + 18);
+  const w = courseWind(S.courseIdx), wx = 40, wy = 40;
+  g.fillStyle = 'rgba(10,20,14,.8)'; g.fillRect(8, 8, 150, 64); g.fillStyle = '#7dd3fc'; g.save(); g.translate(wx, wy); g.rotate(w.dir); g.beginPath(); g.moveTo(0, -16); g.lineTo(8, -2); g.lineTo(3, -2); g.lineTo(3, 14); g.lineTo(-3, 14); g.lineTo(-3, -2); g.lineTo(-8, -2); g.fill(); g.restore();
+  g.fillStyle = '#fff'; g.font = '800 12px system-ui'; g.fillText('WIND', 64, 30); g.font = '600 11px system-ui'; g.fillText(Math.round(w.speed * 3.6) + ' km/h from the', 64, 46); g.fillText(compassName(w.dir + Math.PI), 64, 60);
+}
+function drawMap() { if (S.hole) { drawHoleMap($('mapCv')); if (!$('mapCard').hidden) (S.mapAll ? drawCourseMap : drawHoleMap)($('bigMap')); } }
 function openMap() {
   const cv = $('bigMap'); const box = $('mapCard').querySelector('.box');
   $('mapCard').hidden = false;
   const w = Math.min(innerWidth - 40, 900), hh = innerHeight - 130; cv.width = w; cv.height = Math.max(200, hh);
   $('mapTitle').innerHTML = S.course.mode ? S.course.name : `Hole ${S.holeIdx + 1}: ${S.hole.name} · par ${S.hole.par} · ${S.hole.note}`;
-  drawHoleMap(cv);
+  $('mapAll').hidden = !courseLayout(S.courseIdx); $('mapAll').textContent = S.mapAll ? 'THIS HOLE' : 'WHOLE COURSE';
+  (S.mapAll && courseLayout(S.courseIdx) ? drawCourseMap : drawHoleMap)(cv);
 }
 $('bigMap').addEventListener('click', e => {
-  if (!['aim'].includes(S.phase)) return;
+  if (!['aim'].includes(S.phase) || S.mapAll) return;
   const cv = $('bigMap'); const r = cv.getBoundingClientRect(); const T = mapXform(cv, S.hole);
   const [x, y] = T.inv((e.clientX - r.left) * cv.width / r.width, (e.clientY - r.top) * cv.height / r.height);
   S.aim = Math.atan2(x - S.ball.x, y - S.ball.y);
@@ -918,6 +980,7 @@ function padPoll() {
   padAim = x || (b[15] ? 1 : b[14] ? -1 : 0);
   padPrev = b;
 }
+$('mapAll').onclick = () => { S.mapAll = !S.mapAll; openMap(); };
 $('mapCv').onclick = openMap; $('mapBtn').onclick = openMap; $('mapClose').onclick = () => { $('mapCard').hidden = true; };
 $('flyBtn').onclick = () => { if (S.phase === 'aim') startFlyover(); };
 $('cardBtn').onclick = toggleCard;
