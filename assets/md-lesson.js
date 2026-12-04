@@ -142,7 +142,12 @@
     while (i < lines.length) {
       var l = lines[i], m = l.match(/^(\s*)(\d+\.|-)\s+(.*)$/);
       if (!m) {
-        if (l.trim() && l.match(/^\s*/)[0].length > indent) { html = html.replace(/<\/li>$/, '') + ' ' + inline(l.trim()) + '</li>'; i++; continue; }
+        if (l.trim() && l.match(/^\s*/)[0].length > indent) {
+          // A screenshot indented under a step sits right inside that step, as a small button (Rory, Dec 4, 2026).
+          var sim = l.trim().match(/^!\[([^\]]*)\]\(([^)]+)\)$/) || l.trim().match(/^@figure\s+(\S+)\s*(.*)$/);
+          if (sim) { var ssrc = /^!/.test(l.trim()) ? sim[2] : sim[1], salt = /^!/.test(l.trim()) ? sim[1] : sim[2];
+            html = html.replace(/<\/li>$/, '') + '<details class="shot"><summary>Show screenshot</summary><img src="' + ssrc + '" alt="' + esc(salt) + '" loading="lazy">' + (/^@/.test(l.trim()) && salt ? '<p class="cap">' + inline(salt) + '</p>' : '') + '</details></li>'; i++; continue; }
+          html = html.replace(/<\/li>$/, '') + ' ' + inline(l.trim()) + '</li>'; i++; continue; }
         break;
       }
       var ind = m[1].length;

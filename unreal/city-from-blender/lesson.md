@@ -102,10 +102,8 @@ Around the city there are lots of shapes that aren't touching it: rocks floating
 1. In **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg), zoom out (roll the mouse wheel) until you can see the rocks, the meteors and the satellite.
 2. Click one of the rocks. The whole city lights up orange with it, because the rock is part of the **Cube** object, just not touching the buildings.
 3. In the **Outliner** ![Outliner icon](../../assets/blender5.3/icon-editor-outliner.png) (top-right), double-click the name **Cube** beside the orange triangle ![Object icon: an orange triangle](../../assets/blender5.3/icon-object-mesh.png) (the object), not the green one ![Mesh data icon: a green triangle outline](../../assets/blender5.3/icon-data-mesh.png) under it (the mesh data). Type `City` and press **Enter**. The orange row now reads **City**; the green mesh data under it can stay called Cube. Unreal will use this name for the mesh.
-
-![The Cube row in the Outliner: a blue highlight, an orange triangle icon and the name Cube](../../assets/blender5.3/shots/outliner-object-row-cube.png)
-
-![After renaming: the orange object row reads City, with the green Cube mesh data under it](../../assets/blender5.3/shots/outliner-object-row-city.png)
+   ![The Cube row in the Outliner: a blue highlight, an orange triangle icon and the name Cube](../../assets/blender5.3/shots/outliner-object-row-cube.png)
+   ![After renaming: the orange object row reads City, with the green Cube mesh data under it](../../assets/blender5.3/shots/outliner-object-row-city.png)
 4. **File → Save As** and name it `CityJB.blend`, so it keeps J.B.'s initials. It is still his city.
 
 - [ ] The Outliner shows the object named City, and I've found the rocks, meteors and satellite
@@ -125,23 +123,19 @@ Around the city there are lots of shapes that aren't touching it: rocks floating
 
 Everything else stays at its default. The bold values are the ones you change.
 
-![The FBX export window in Blender 5.3 before any changes: Path Mode Auto, all six Object Types highlighted, Apply Scalings All Local. Change the three bold settings from the table.](../../assets/blender5.3/shots/fbx-export-panel.png)
-
 1. In **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg), click **Select → All** (Shortcut: A). Everything gets an orange outline.
 2. Click **Object → Apply → All Transforms** (Shortcut: Ctrl+A).
    **What changed:** on J.B.'s city, nothing. His city already reads **Rotation** 0° and **Scale** 1.000 in the **Item** tab. Do it anyway: it's a good habit before every export. If you had rotated or scaled a model and not applied it, this step is what makes Unreal get the real size and direction. Check the **Item** tab after: Rotation 0° and Scale 1.000 means it's ready.
 3. Click **File → Export → FBX (.fbx)**. The export window opens.
+   ![The FBX export window in Blender 5.3 before any changes: Path Mode Auto, all six Object Types highlighted, Apply Scalings All Local. Change the three bold settings from the table.](../../assets/blender5.3/shots/fbx-export-panel.png)
 4. On the right, set the options from the table, top to bottom:
    - **Path Mode:** choose **Copy**. The small box icon beside it wakes up. Click it so it turns blue ![Embed Textures button: a blue box icon](../../assets/blender5.3/icon-fbx-embed-textures.png). That's **Embed Textures**: it packs the textures inside the FBX. (The blue icon beside **Batch Mode** is a different setting. Leave it as it is.)
    - **Object Types:** all six start highlighted in blue. Click **Mesh** once. Now only Mesh is blue, so the camera and lights stay behind.
    - **Apply Scalings:** choose **FBX Units Scale**. This is the setting Unreal expects for metres.
+   ![Path Mode Copy with the Embed Textures box turned blue](../../assets/blender5.3/shots/fbx-path-mode-copy-embed-on.png)
+   ![Object Types after one click on Mesh: only Mesh is blue, so the camera and lights are left out.](../../assets/blender5.3/shots/fbx-object-types-mesh-only.png)
 5. In the name box at the bottom, type `cityJB.fbx`, save it somewhere you can find it (your Documents folder is fine), and click **Export FBX**.
-
-![Path Mode Copy with the Embed Textures box turned blue](../../assets/blender5.3/shots/fbx-path-mode-copy-embed-on.png)
-
-![Object Types after one click on Mesh: only Mesh is blue, so the camera and lights are left out.](../../assets/blender5.3/shots/fbx-object-types-mesh-only.png)
-
-![The finished FBX export settings: Path Mode Copy with Embed Textures blue, only Mesh highlighted, Apply Scalings FBX Units Scale, and cityJB.fbx in the name box](../../assets/blender5.3/shots/fbx-export-settings-final.png)
+   ![The finished FBX export settings: Path Mode Copy with Embed Textures blue, only Mesh highlighted, Apply Scalings FBX Units Scale, and cityJB.fbx in the name box](../../assets/blender5.3/shots/fbx-export-settings-final.png)
 
 - [ ] There's a cityJB.fbx file in your folder
 
@@ -165,15 +159,13 @@ The **Third Person** template comes with a character that already runs with **W 
 
 1. Double-click the **Epic Games Launcher** icon on the desktop and click **Launch** on your Unreal Engine version. The Unreal start window opens on **Home**.
 2. Click the blue **New Project** button ![New Project button: blue, with a plus in a circle](../../assets/unreal/icon-pb-new-project.png) near the top-left. (Not **My Projects** ![My Projects button: grey, with a folder](../../assets/unreal/icon-pb-my-projects.png), which opens projects you already have.) The list of templates appears.
+   ![The Unreal start window on Home: the blue New Project button at the top, My Projects under it](../../assets/unreal/shots/project-browser-home.png)
 3. Click **Games**, then **Third Person**. A short description appears on the right.
 4. On the right, under **Project Defaults**, check **BLUEPRINT** is highlighted and **Variant** says **None**. Type `CityRunJB` as the **Project Name** at the bottom right, and click **Create**. The first time takes a few minutes.
+   ![The New Project window: Games, Third Person highlighted, BLUEPRINT, Variant None, and CityRunJB as the Project Name](../../assets/unreal/shots/new-project-third-person.png)
 5. When the editor opens, click **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png) (green ▶, Shortcut: Alt+P). Then **click once inside the game view** so it listens to your keys and mouse. The mouse pointer disappears. Run around for a moment with **W A S D**, so you know the character works. Press **Esc** to stop (or click **Stop** ![Stop button: a grey square](../../assets/unreal/icon-pie-stop.png)).
 
 > **Pick the right one:** **First Person** sits right beside **Third Person**, and it's easy to click by mistake. First Person puts the camera inside the character's head, so you never see the character, just the level. Third Person's picture shows a grey mannequin from behind on a green floor, and its name turns blue when it's picked. If you made a First Person project by mistake, close Unreal and make a new one.
-
-![The New Project window: Games, Third Person highlighted, BLUEPRINT, Variant None, and CityRunJB as the Project Name](../../assets/unreal/shots/new-project-third-person.png)
-
-![The Unreal start window on Home: the blue New Project button at the top, My Projects under it](../../assets/unreal/shots/project-browser-home.png)
 
 - [ ] The CityRunJB project is open on the grey Third Person level, and the character runs
 
@@ -186,25 +178,20 @@ The **Third Person** template comes with a character that already runs with **W 
 | Static Meshes → Build → Build Nanite | ticked (as it opens). Nanite lets Unreal draw detailed models quickly. |
 | Everything else | leave as it opens |
 
-Unreal's **Import Content** window has lots of settings on tabs (General, Meshes, Static Meshes, Materials, Textures, and **All** ![All tab: highlighted blue](../../assets/unreal/icon-import-tab-all.png), which is picked when it opens and shows every setting). For this city the settings it opens with are right, so you only check the top and click **Import** ![Import button: an arrow going into a tray](../../assets/unreal/icon-cd-import.png). Part 4 makes the city solid.
+Unreal's **Import Content** window has lots of settings on tabs (General, Meshes, Static Meshes, Materials, Textures, and **All** ![All tab: highlighted blue](../../assets/unreal/icon-import-tab-all.png), which is picked when it opens and shows every setting). For this city the settings it opens with are right, so you only check the top and click the blue **Import** ![Blue Import button](../../assets/unreal/icon-import-content-import.png). Part 4 makes the city solid.
 
 1. Click **Content Drawer** ![Content Drawer button: a folder with a magnifying glass and the words Content Drawer](../../assets/unreal/icon-content-drawer.png) at the bottom-left.
 2. Click **+ Add** ![+ Add button: a green plus sign](../../assets/unreal/icon-cd-add.png) **→ New Folder** ![New Folder icon: a folder with a plus](../../assets/unreal/icon-add-new-folder.png) and name it `CityJB`. It appears beside Characters, Input, LevelPrototyping and ThirdPerson.
+   ![The Content Drawer with the new CityJB folder beside Characters, Input, LevelPrototyping and ThirdPerson](../../assets/unreal/shots/content-drawer-cityjb-folder.png)
 3. Double-click the **CityJB** folder to open it. It says **0 items** at the bottom.
+   ![The CityJB folder open and empty: 0 items](../../assets/unreal/shots/content-drawer-cityjb-empty.png)
 4. Click **Import** ![Import button: an arrow going into a tray](../../assets/unreal/icon-cd-import.png), choose `cityJB.fbx`, and click **Open**. The **Import Content** window opens.
-5. Check **Import Source** shows your `cityJB.fbx` and **Pipeline Stack Preset** says **Assets**. To find any one setting, type its name in the **Search** box: for example `combine` shows **Combine Static Meshes**, which should read **Do Not Combine Static Meshes**. That keeps separate Blender objects as separate meshes. J.B.'s city is one object, so it comes in as one mesh either way. Click the blue **Import** ![Import button: an arrow going into a tray](../../assets/unreal/icon-cd-import.png) button ![Blue Import button](../../assets/unreal/icon-import-content-import.png) at the bottom right (not **Preview...** beside it).
+5. Check **Import Source** shows your `cityJB.fbx` and **Pipeline Stack Preset** says **Assets**. To find any one setting, type its name in the **Search** box: for example `combine` shows **Combine Static Meshes**, which should read **Do Not Combine Static Meshes**. That keeps separate Blender objects as separate meshes. J.B.'s city is one object, so it comes in as one mesh either way. Click the blue **Import** button ![Blue Import button](../../assets/unreal/icon-import-content-import.png) at the bottom right (not **Preview...** beside it).
+   ![The Import Content window: Import Source cityJB.fbx, Pipeline Stack Preset Assets, and the blue Import button at the bottom right](../../assets/unreal/shots/import-content-window.png)
+   ![Searching combine in the Import Content window: Static Meshes, Combine Static Meshes, Do Not Combine Static Meshes](../../assets/unreal/shots/import-search-combine.png)
+   ![The Static Meshes tab of the Import Content window: Import Static Meshes ticked, Combine Static Meshes set to Do Not Combine, LOD Group None, and closed Collision and Build sections](../../assets/unreal/shots/import-static-meshes-tab.png)
 6. Wait for the progress bar at the bottom-right to finish. The CityJB folder fills with the city mesh.
 7. Click **Save All** ![Save All icon: a stack of floppy disks](../../assets/unreal/icon-cd-save-all.png) at the top of the Content Drawer (**File → Save All** ![Save All icon: a stack of floppy disks](../../assets/unreal/icon-file-save-all.png), Shortcut: Ctrl+Shift+S).
-
-![The Content Drawer with the new CityJB folder beside Characters, Input, LevelPrototyping and ThirdPerson](../../assets/unreal/shots/content-drawer-cityjb-folder.png)
-
-![The CityJB folder open and empty: 0 items](../../assets/unreal/shots/content-drawer-cityjb-empty.png)
-
-![Searching combine in the Import Content window: Static Meshes, Combine Static Meshes, Do Not Combine Static Meshes](../../assets/unreal/shots/import-search-combine.png)
-
-![The Static Meshes tab of the Import Content window: Import Static Meshes ticked, Combine Static Meshes set to Do Not Combine, LOD Group None, and closed Collision and Build sections](../../assets/unreal/shots/import-static-meshes-tab.png)
-
-![The Import Content window: Import Source cityJB.fbx, Pipeline Stack Preset Assets, and the blue Import button at the bottom right](../../assets/unreal/shots/import-content-window.png)
 
 - [ ] The CityJB folder shows the city mesh
 
