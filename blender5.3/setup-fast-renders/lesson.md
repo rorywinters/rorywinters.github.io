@@ -149,6 +149,8 @@ Your laptop may already be set up this way. If OptiX is already highlighted and 
 
 ![The Render tab with Render Engine Cycles and Device still on CPU. Change Device to GPU Compute](../../assets/blender5.3/shots/render-tab-cycles-cpu.png)
 
+![The Device list open: CPU and GPU Compute. Pick GPU Compute](../../assets/blender5.3/shots/render-device-choices.png)
+
 ### 3B · Denoise
 
 1. Under **Sampling → Render**, find **Denoise**. Its box is usually ticked already. If not, tick it.
