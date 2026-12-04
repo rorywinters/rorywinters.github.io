@@ -68,7 +68,7 @@ Part 4 · Make it solid
 4 · Collision | Double-click the city mesh | Collision Complexity: Use Complex Collision As Simple · Save
 Part 5 · Place it and run
 5A · Place | Drag city into level | Location 0 · 0 · 0 · move the grey blocks away
-5B · Start | PlayerStart over a street · Z 200 | Play · W A S D · Space
+5B · Start | PlayerStart over a street · Z 200 | Play · click in the game view · W A S D · Space
 5C · Loose pieces | Run to one · bump and jump | Esc · click a rock: whole city selected · meteors hang still
 Extra · Finished early?
 Extra · Bigger city | Scale 2 · 2 · 2 | wider streets
@@ -167,7 +167,7 @@ The **Third Person** template comes with a character that already runs with **W 
 2. Click the blue **New Project** button ![New Project button: blue, with a plus in a circle](../../assets/unreal/icon-pb-new-project.png) near the top-left. (Not **My Projects** ![My Projects button: grey, with a folder](../../assets/unreal/icon-pb-my-projects.png), which opens projects you already have.) The list of templates appears.
 3. Click **Games**, then **Third Person**. A short description appears on the right.
 4. On the right, under **Project Defaults**, check **BLUEPRINT** is highlighted and **Variant** says **None**. Type `CityRunJB` as the **Project Name** at the bottom right, and click **Create**. The first time takes a few minutes.
-5. When the editor opens, click **Play** (green ▶, Shortcut: Alt+P) and run around for a moment, so you know the character works. Press **Esc** to stop.
+5. When the editor opens, click **Play** (green ▶, Shortcut: Alt+P). Then **click once inside the game view** so it listens to your keys and mouse. The mouse pointer disappears. Run around for a moment with **W A S D**, so you know the character works. Press **Esc** to stop.
 
 > **Pick the right one:** **First Person** sits right beside **Third Person**, and it's easy to click by mistake. First Person puts the camera inside the character's head, so you never see the character, just the level. Third Person's picture shows a grey mannequin from behind on a green floor, and its name turns blue when it's picked. If you made a First Person project by mistake, close Unreal and make a new one.
 
@@ -237,7 +237,7 @@ Unreal measures in centimetres, so 200 means 2 m above the ground.
 
 1. In the **Outliner** ![Outliner icon: three lines like a list](../../assets/unreal/icon-outliner-tab.png), click **PlayerStart** ![PlayerStart icon](../../assets/unreal/icon-outliner-player-start.png). It's selected in the viewport too.
 2. Use the **Move** ![Move tool: four blue arrows](../../assets/unreal/icon-vp-move.png) tool to drag it over an open street, then set **Location Z** to `200` in the **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel.
-3. Click **Play** (green ▶, Shortcut: Alt+P). Run with **W A S D**, jump with **Space**, and turn with the mouse. Press **Esc** to stop.
+3. Click **Play** (green ▶, Shortcut: Alt+P), then **click once inside the game view** so it listens to your keys. Run with **W A S D**, jump with **Space**, and turn with the mouse. Press **Esc** to stop.
 4. Click **Save All** ![Save All icon: a stack of floppy disks](../../assets/unreal/icon-file-save-all.png).
 
 The streets are narrow in places. If you get stuck, jump onto a low rooftop and run across the roofs.
@@ -267,6 +267,7 @@ Optional, either or both:
 | The city is lying on its side | Click it in the level and set **Rotation X (Roll)** to 90 or −90. |
 | The character falls through the street | Part 4 wasn't saved. Open the mesh again, set Collision Complexity, and click **Save**. |
 | The character walks through buildings | Same fix as above. |
+| W A S D does nothing | Click once inside the game view after pressing Play. Until you do, your keys go to the editor, not the game. |
 | No character when you press Play | The project was made from **First Person**, not **Third Person**. Make a new project (3A) and pick **Third Person**. |
 | The character starts inside a building | Move **PlayerStart** ![PlayerStart icon](../../assets/unreal/icon-outliner-player-start.png) over an open street and keep **Z** at 200. |
 | The city is all grey | That's how this city was made. Models with plain colours or image textures in Blender bring them along. |

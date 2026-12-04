@@ -162,8 +162,9 @@ Later lessons bring in things from Blender and from **Fab** ![Fab button: a smal
 | **Esc** | Stop playing |
 
 1. Click the green **Play** triangle in the main toolbar. (Shortcut: Alt+P)
-2. Run around and jump. Try to climb onto the blocks: some are too high to jump onto.
-3. Press **Esc** to stop.
+2. **Click once inside the game view** so it listens to your keys and mouse. The mouse pointer disappears.
+3. Run around and jump. Try to climb onto the blocks: some are too high to jump onto.
+4. Press **Esc** to stop.
 
 - [ ] I can run and jump around the level
 
