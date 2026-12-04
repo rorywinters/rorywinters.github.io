@@ -213,7 +213,9 @@ Unreal's **Import Content** window has lots of settings on tabs (General, Meshes
 | --- | --- |
 | Collision Complexity | **Use Complex Collision As Simple** (amber) |
 
-Without this, the character would walk right through the buildings, or fall through the streets.
+**Why this part matters:** when Unreal imports a model with no collision of its own, it makes a rough one (the **Fallback Collision Type** in the import window, **18DOP Simplified**). That's a simple shape wrapped around the whole mesh, like shrink-wrap around a box. For one big city mesh, it means the character could end up standing on an invisible lid over the rooftops, or bumping into nothing in the streets. **Use Complex Collision As Simple** throws that rough shape away and uses the city's real walls and streets instead.
+
+![The Collision settings in the Import Content window: Import Collisions ticked, Fallback Collision Type 18DOP Simplified](../../assets/unreal/shots/import-collision-settings.png)
 
 1. In the **CityJB** folder, double-click the city mesh. The Static Mesh Editor opens in its own window, showing the city.
 2. In its **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel (right side), find **Collision** and set **Collision Complexity** to **Use Complex Collision As Simple**. Tip: type `complexity` in the Details search box.
@@ -277,6 +279,7 @@ Optional, either or both:
 | --- | --- |
 | The city is huge or tiny in Unreal | In Blender, check Dimensions (1A) and Apply All Transforms (Part 2), then export again and import it into the CityJB folder again, replacing the old mesh. |
 | The city is lying on its side | Click it in the level and set **Rotation X (Roll)** to 90 or −90. |
+| The character walks on an invisible lid over the city, or bumps into nothing | That's the rough import collision. Do Part 4 and click **Save**. |
 | The character falls through the street | Part 4 wasn't saved. Open the mesh again, set Collision Complexity, and click **Save**. |
 | The character walks through buildings | Same fix as above. |
 | W A S D does nothing | Click once inside the game view after pressing Play. Until you do, your keys go to the editor, not the game. |
