@@ -184,7 +184,7 @@ The **Third Person** template comes with a character that already runs with **W 
 | Pipeline Stack Preset | **Assets** (as it opens) |
 | Everything else | leave as it opens |
 
-Unreal's **Import Content** window has lots of settings on tabs (General, Meshes, Static Meshes, Materials, Textures, All). For this city the settings it opens with are right, so you only check the top and click **Import** ![Import button: an arrow going into a tray](../../assets/unreal/icon-cd-import.png). Part 4 makes the city solid.
+Unreal's **Import Content** window has lots of settings on tabs (General, Meshes, Static Meshes, Materials, Textures, and **All** ![All tab: highlighted blue](../../assets/unreal/icon-import-tab-all.png), which is picked when it opens and shows every setting). For this city the settings it opens with are right, so you only check the top and click **Import** ![Import button: an arrow going into a tray](../../assets/unreal/icon-cd-import.png). Part 4 makes the city solid.
 
 1. Click **Content Drawer** ![Content Drawer button: a folder with a magnifying glass and the words Content Drawer](../../assets/unreal/icon-content-drawer.png) at the bottom-left.
 2. Click **+ Add** ![+ Add button: a green plus sign](../../assets/unreal/icon-cd-add.png) **→ New Folder** ![New Folder icon: a folder with a plus](../../assets/unreal/icon-add-new-folder.png) and name it `CityJB`. It appears beside Characters, Input, LevelPrototyping and ThirdPerson.
