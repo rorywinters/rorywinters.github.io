@@ -1,5 +1,11 @@
 // ==========================================================
-//  BOAT READY - SMALL PLEASURE BOAT SIMULATOR - V3  (script #4, build bt-3, Dec 3 2026: faster boat, 40-50 m hills and cliffs, taller islands, rippled water)
+//  BOAT READY - SMALL PLEASURE BOAT SIMULATOR - V4  (script #6, build bt-4, Dec 3 2026: lake traffic and the rules of the road for it)
+//  V4 Rory: "you got to put more stuff in the water. There's got to be people swimming. You got to have people
+//  canoeing, kayaking, other boats coming and going ... take points off if you're ... I think you're supposed to
+//  pass to the right of another boat coming on, and I think you have to slow down when there's canoes."
+//  -> traffic.js (swimmers, canoes, kayaks, powerboats, a sailboat, a head-on boat in Lessons 3 and 7). Serious
+//  mistakes now cost more than 1 point (swimmers -3, head-on wrong side -2, not giving way -2). RULES button + card.
+//  V3 (bt-3): faster boat, 40-50 m hills and cliffs, taller islands, rippled water
 //  Rory: "start with a small pleasure boat, 2 seats or 4 seats, steering wheel, and the controls should be fairly
 //  basic ... a lake and a simple dock ... go out around some islands, have some water hazards."
 //  Study companion for the Pleasure Craft Operator Card (Transport Canada Safe Boating Guide, TP 511E).
@@ -9,7 +15,8 @@
 //  Test hook: window.BT
 // ==========================================================
 import * as THREE from 'three';
-import { buildLake, buoyFace, DOCK, SHOALS } from './lake.js?v=3';
+import { buildLake, buoyFace, DOCK, SHOALS, KEEP_OUT } from './lake.js?v=3';
+import { createTraffic } from './traffic.js?v=1';
 
 const $ = id => document.getElementById(id);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -142,6 +149,7 @@ addEventListener('keydown', e => {
   if (k === 'c') toggleView();
   if (k === 'b') toggleVocab();
   if (k === 'm') showMistakes();
+  if (k === 'r') $('rulesCard').hidden = !$('rulesCard').hidden;
 });
 addEventListener('keyup', e => { const k = e.key.length === 1 ? e.key.toLowerCase() : e.key; keys[k] = false; if (k === 'h') horn(false); });
 let leverHold = 0;
@@ -186,15 +194,15 @@ function tip(title, body, good, img) {
   const t = $('tip'); t.className = good ? 'good' : ''; t.innerHTML = (img ? `<img src="${img}" alt="">` : '') + `<div class="tt">${title}</div>${body}`; t.hidden = false;
   clearTimeout(tip.t); tip.t = setTimeout(() => t.hidden = true, 9000);
 }
-function mistake(key, title, body, cd) {
-  const now = L.t;
+function mistake(key, title, body, cd, pts) {
+  const now = L.t; pts = pts || 1;
   if (cool[key] && now < cool[key]) return false;
   cool[key] = now + (cd || 8);
-  points -= 1; mistakes.push({ title, body, lesson: L.def ? L.def.n : 0 });
+  points -= pts; mistakes.push({ title: title + (pts > 1 ? ` (−${pts})` : ''), body, lesson: L.def ? L.def.n : 0 });
   $('ptsChip').textContent = 'Points: ' + points; $('ptsChip').classList.add('bad');
   $('mistBtn').innerHTML = `✗<span class="lg"> MISTAKES</span> (${mistakes.length})`;
-  const m = $('minus'); m.style.opacity = 1; setTimeout(() => m.style.opacity = 0, 900);
-  tip('−1 · ' + title, body); beep(220, 0.25);
+  const m = $('minus'); m.textContent = '−' + pts; m.style.opacity = 1; setTimeout(() => m.style.opacity = 0, pts > 1 ? 1500 : 900);
+  tip('−' + pts + ' · ' + title, body); beep(220, 0.25);
   return true;
 }
 function showMistakes() {
@@ -298,7 +306,7 @@ function startLesson(i) {
   const s = L.def.start;
   Object.assign(P, { x: s.x, z: s.z, h: s.h, u: 0, v: 0, r: 0, lever: 0, wheel: 0, engine: !!s.engine, crash: 0, dist: 0, revDist: 0, turnAcc: 0, lastH: s.h });
   P.lanyard = !s.fresh; P.pfd = !s.fresh; P.check = {}; if (!s.fresh) CHECK.forEach(c => P.check[c.id] = true);
-  L.wind = s.wind || 0; crumbs.length = 0; points = 0; mistakes.length = 0; for (const k in cool) delete cool[k];
+  L.wind = s.wind || 0; crumbs.length = 0; TR.reset(); points = 0; mistakes.length = 0; for (const k in cool) delete cool[k];
   $('ptsChip').textContent = 'Points: 0'; $('ptsChip').classList.remove('bad'); $('mistBtn').innerHTML = '✗<span class="lg"> MISTAKES</span> (0)';
   $('lessonSel').value = String(i); $('startCard').hidden = true; $('doneCard').hidden = true; $('tip').hidden = true;
   updateCrew(); stepBegin();
@@ -438,6 +446,13 @@ function updAI(dt) {
   });
 }
 
+// ---------- lake traffic (bt-4) ----------
+const TR = createTraffic(scene, W, {
+  makeBoat, mistake: (...a) => mistake(...a), tip, crash: () => crash(),
+  running: () => L.running, lessonIdx: () => L.idx, inEnc: () => { const st = stepDef(); return !!(st && st.t === 'enc'); },
+  marker: () => marker.visible ? { x: marker.position.x, z: marker.position.z } : null
+});
+
 // ---------- physics ----------
 function hullPts() {
   const f = fwd(P.h), r = right(P.h);
@@ -551,7 +566,8 @@ function rules(dt) {
   const sd = W.shoreDist(P.x, P.z); L.shore = sd;
   if (!z && sd < 30 && kmh > 12) { R.shoreT += dt; if (R.shoreT > 1.5 && mistake('shore30', 'Too fast near shore', 'In Ontario, the limit is 10 km/h within 30 m of shore (Manitoba too, on most waters).', 10)) R.shoreT = 0; } else R.shoreT = 0;
   const ko = W.keepOutAt(P.x, P.z);
-  if (ko && !R.koIn) mistake('ko', ko.swim ? 'Boat in the swimming area' : 'Entered a keep-out area', ko.swim ? 'White buoys mark a swimming area. Boats stay out.' : 'A white buoy with an orange diamond and a cross means boats keep out (here: a dam).', 6);
+  if (ko && !R.koIn) mistake('ko', ko.swim ? 'Boat in the swimming area' : 'Entered a keep-out area', ko.swim ? 'White buoys mark a swimming area. <b>Boats stay out</b>, always. People are swimming in there.' : 'A white buoy with an orange diamond and a cross means boats keep out (here: a dam).', 6, ko.swim ? 3 : 1);
+  TR.judge(dt, P);   // bt-4: lake traffic rules (traffic.js)
   R.koIn = !!ko;
   // channel buoys: pass between each green and red pair
   if (prevX !== null) GATE_X.forEach(gx => {
@@ -617,7 +633,7 @@ function updFoam(dt) {
 
 // ---------- camera ----------
 let camPos = new THREE.Vector3(), camInit = false;
-function toggleView() { SET.view = SET.view === 'helm' ? 'chase' : 'helm'; saveSet(); $('viewBtn').textContent = SET.view === 'helm' ? 'VIEW: HELM' : 'VIEW: CHASE'; syncSel(); }
+function toggleView() { SET.view = SET.view === 'helm' ? 'chase' : 'helm'; saveSet(); $('viewBtn').innerHTML = '<span class="lg">VIEW: </span>' + (SET.view === 'helm' ? 'HELM' : 'CHASE'); syncSel(); }   // bt-4: shorter on a phone
 function updCam(dt) {
   // head turns: a tap looks, it comes back on its own
   if (lookT > 0) { lookT -= dt; if (lookT <= 0) lookTarget = 0; }
@@ -660,14 +676,19 @@ function drawMap() {
   mg.fillStyle = '#c69c6d'; mg.fillRect(X(DOCK.x) - 1.5, Y(DOCK.z0), 3, Math.max(2, (DOCK.z1 - DOCK.z0) * k));
   if (marker.visible) { mg.strokeStyle = '#ffd400'; mg.lineWidth = 2; mg.beginPath(); mg.arc(X(marker.position.x), Y(marker.position.z), 6, 0, 7); mg.stroke(); }
   ai.forEach(a => { mg.fillStyle = '#fbbf24'; mg.beginPath(); mg.arc(X(a.x), Y(a.z), 3, 0, 7); mg.fill(); });
+  // bt-4 traffic: boats yellow, sailboat white, canoes and kayaks orange, swimmers pink
+  const sw = KEEP_OUT[0]; mg.strokeStyle = '#fff'; mg.lineWidth = 1; mg.strokeRect(X(sw.x0), Y(sw.z0), (sw.x1 - sw.x0) * k, (sw.z1 - sw.z0) * k);
+  TR.V.forEach(o => { if (!o.active) return; const big = o.kind === 'power' || o.kind === 'sail';
+    mg.fillStyle = { power: '#fbbf24', sail: '#ffffff', canoe: '#fb923c', kayak: '#fb923c', swim: '#f472b6' }[o.kind];
+    mg.beginPath(); mg.arc(X(o.x), Y(o.z), big ? 3 : 2.2, 0, 7); mg.fill(); });
   mg.save(); mg.translate(X(P.x), Y(P.z)); mg.rotate(P.h); mg.fillStyle = '#fff'; mg.strokeStyle = '#111'; mg.beginPath(); mg.moveTo(0, -8); mg.lineTo(5, 6); mg.lineTo(-5, 6); mg.closePath(); mg.fill(); mg.stroke(); mg.restore();
   mg.fillStyle = '#fff'; mg.font = '700 11px system-ui'; mg.fillText('N ▲', 6, 14); mg.fillText(mapFull ? 'whole lake (tap)' : '700 m (tap)', 6, h - 6);
 }
 const DIRS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
 function hud() {
   const kmh = Math.abs(P.u) * KMH; $('spdN').textContent = Math.round(kmh);
-  const z = W.zoneAt(P.x, P.z), near = !z && L.shore < 30;
-  $('lim').hidden = !(z || near); $('limN').textContent = 10; $('limW').textContent = z ? (z.name.startsWith('Landing') ? 'NO WAKE' : 'CHANNEL') : 'SHORE 30 m';
+  const z = W.zoneAt(P.x, P.z), tn = TR.near(), near = !z && (L.shore < 30 || !!tn);
+  $('lim').hidden = !(z || near); $('limN').textContent = 10; $('limW').textContent = z ? (z.name.startsWith('Landing') ? 'NO WAKE' : 'CHANNEL') : tn || 'SHORE 30 m';
   $('lim').classList.toggle('over', (z || near) && kmh > 12);
   const gear = Math.abs(P.lever) < 0.12 ? 'N' : P.lever > 0 ? 'F' : 'R';
   $('gearN').textContent = gear; $('gearN').className = 'g' + gear;
@@ -718,7 +739,7 @@ let last = performance.now();
 function loop(now) {
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
   if (L.running) { for (let i = 0; i < 2; i++) step(dt / 2); rules(dt); lessonStep(dt); }
-  updAI(dt); updFoam(dt); placeBoat(dt); updCam(dt); hud(); updVocab();
+  updAI(dt); TR.update(dt, P); updFoam(dt); placeBoat(dt); updCam(dt); hud(); updVocab();
   renderer.render(scene, camera);
   requestAnimationFrame(loop);
 }
@@ -727,7 +748,7 @@ function loop(now) {
 function syncSel() {
   document.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('on', b.dataset.view === SET.view));
   document.querySelectorAll('[data-zoom]').forEach(b => b.classList.toggle('on', b.dataset.zoom === SET.zoom));
-  $('viewBtn').textContent = SET.view === 'helm' ? 'VIEW: HELM' : 'VIEW: CHASE';
+  $('viewBtn').innerHTML = '<span class="lg">VIEW: </span>' + (SET.view === 'helm' ? 'HELM' : 'CHASE');   // bt-4: shorter on a phone
 }
 (function () {
   $('lessonSel').innerHTML = LESSONS.map((l, i) => `<option value="${i}">${l.n}. ${l.title}</option>`).join('');
@@ -744,6 +765,8 @@ function syncSel() {
   $('goBtn').onclick = () => { audio(); startLesson(pick); };
   $('viewBtn').onclick = toggleView; $('vocabBtn').onclick = toggleVocab; $('mistBtn').onclick = showMistakes;
   $('resetBtn').onclick = () => startLesson(L.idx);
+  const showRules = () => { $('rulesCard').hidden = false; }; $('rulesBtn').onclick = showRules; $('rulesBtn2').onclick = showRules;
+  $('rulesClose').onclick = () => { $('rulesCard').hidden = true; };
   $('menuBtn').onclick = () => { $('startCard').hidden = false; };
   $('hornT') && ['pointerdown', 'pointerup', 'pointercancel', 'pointerleave'].forEach(ev => $('hornT').addEventListener(ev, () => horn(ev === 'pointerdown')));
   $('neutT') && ($('neutT').onclick = () => { P.lever = 0; leverHold = 0.4; });
@@ -756,4 +779,4 @@ function syncSel() {
 requestAnimationFrame(loop);
 
 // ---------- test hook ----------
-window.BT = { P, L, W, LESSONS, SHOALS, startLesson, step: dt => { step(dt); rules(dt); lessonStep(dt); updAI(dt); }, render: () => { placeBoat(0.016); updCam(0.5); hud(); renderer.render(scene, camera); }, mistakes, toggleEngine, ai, nextStep, keys };
+window.BT = { P, L, W, LESSONS, SHOALS, startLesson, step: dt => { step(dt); rules(dt); lessonStep(dt); updAI(dt); TR.update(dt, P); }, traffic: TR, render: () => { placeBoat(0.016); updCam(0.5); hud(); renderer.render(scene, camera); }, mistakes, toggleEngine, ai, nextStep, keys };

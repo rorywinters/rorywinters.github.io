@@ -1,11 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- BOAT READY - SMALL PLEASURE BOAT SIMULATOR - V3 (build bt-3, DRAFT, Dec 3 2026: faster boat, hills and cliffs, taller islands)
+<!-- BOAT READY - SMALL PLEASURE BOAT SIMULATOR - V4 (build bt-4, DRAFT, Dec 3 2026: lake traffic + rules of the road)
+     V4 Rory: "you got to put more stuff in the water. There's got to be people swimming. You got to have people canoeing,
+     kayaking, other boats coming and going ... take points off if you're ... I think you're supposed to pass to the right
+     of another boat coming on, and I think you have to slow down when there's canoes." -> traffic.js, RULES card.
+     V3 (bt-3): faster boat, hills and cliffs, taller islands
      Rory: "a good way to study for the boating license test would be to drive a boat simulator on a lake and all the
      different scenarios ... start with a small pleasure boat ... steering wheel ... a lake and a simple dock ...
      around some islands, have some water hazards ... take a look at Dogtooth Lake in Ontario."
-     Files: lake.js (the lake, islands, shoals, buoys, dock), boat.js (boat, physics, rules, lessons, HUD).
+     Files: lake.js (the lake, islands, shoals, buoys, dock), boat.js (boat, physics, rules, lessons, HUD),
+     traffic.js (swimmers, canoes, kayaks, other boats, and the right-of-way rules for them).
      Rules follow Transport Canada's Safe Boating Guide (TP 511E). Test hook: window.BT -->
 <link rel="icon" href="/favicon.ico?v=3d" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png?v=3d">
@@ -34,6 +39,8 @@
   #ptsChip.bad { color: #ff8a7a; }
   @media (max-width: 1150px) { .top .title { display: none; } }
   @media (max-width: 1000px) { .top .lg { display: none; } #lessonSel { max-width: 150px; } }
+  .top .sm { display: none; }
+  @media (max-width: 1000px) { .top .sm { display: inline; } .top { gap: 4px; } #lessonSel { max-width: 92px; } .top button, .top select { font-size: 12px; padding: 6px 7px; } .top .siteNav a { font-size: 12px; padding: 5px 6px; } }   /* bt-4: the whole top bar fits a phone in landscape, clear of its right-edge buttons */
   @media (max-width: 900px) { .top button, .top select { font-size: 11px; padding: 5px 6px; } .top .siteNav a { font-size: 11px; padding: 4px 6px; } #ptsChip { font-size: 11px; padding: 4px 6px; } }
   #goal { position: fixed; top: 46px; left: 50%; transform: translateX(-50%); width: min(620px, calc(100vw - 24px)); background: rgba(8,47,73,.92); border: 2px solid #38bdf8; border-radius: 10px; padding: 6px 12px; font-size: 14px; line-height: 1.35; z-index: 4; text-align: center; }
   #goal b { color: #ffd84a; } #goal[hidden] { display: none; }
@@ -122,10 +129,11 @@
   <span class="title">BOAT READY<small>DRAFT</small></span>
   <button id="menuBtn" title="All lessons">LESSONS</button>
   <select id="lessonSel" title="Lesson"></select>
-  <button id="viewBtn" title="Chase or helm (driver's seat) view (C)">VIEW: CHASE</button>
+  <button id="viewBtn" title="Chase or helm (driver's seat) view (C)"><span class="lg">VIEW: </span>CHASE</button>
   <button id="vocabBtn" title="Label the parts of the boat (B)">VOCAB</button>
   <button id="mistBtn" title="Mistakes (M)">✗<span class="lg"> MISTAKES</span> (0)</button>
-  <button id="resetBtn" title="Restart this lesson">RESTART</button>
+  <button id="rulesBtn" title="Rules on the water (R)">RULES</button>
+  <button id="resetBtn" title="Restart this lesson"><span class="lg">RESTART</span><span class="sm">↺</span></button>
   <span id="ptsChip">Points: 0</span>
 </div>
 <div id="goal" hidden></div>
@@ -153,7 +161,8 @@
 <div class="card" id="startCard"><div class="box">
   <h2>⛵ Boat Ready: Dogtooth Lake</h2>
   <p class="draft">DRAFT for testing. A study companion for the Pleasure Craft Operator Card (PCOC). The rules come from Transport Canada's <a href="https://tc.canada.ca/sites/default/files/2026-05/boating_guide_2026_en_acc.pdf" target="_blank" rel="noopener">Safe Boating Guide (TP 511E)</a>. The lake is in the style of Dogtooth Lake near Kenora, not an exact map.</p>
-  <p>You drive a 5 m runabout: 4 seats, a steering wheel and an outboard motor. Each mistake is −1 point and the lesson keeps going.</p>
+  <p>You drive a 5 m runabout: 4 seats, a steering wheel and an outboard motor. You share the lake with swimmers, canoes, kayaks, a sailboat and other boats. Most mistakes are −1 point; serious ones cost more (swimmers −3, wrong side head-on −2, not giving way −2). The lesson keeps going.</p>
+  <div class="row"><button id="rulesBtn2">READ THE RULES ON THE WATER</button></div>
   <h3>Pick a lesson</h3>
   <div id="lessonBtns"></div>
   <h3>View</h3>
@@ -168,11 +177,29 @@
     <tr><td><kbd>K</kbd></td><td>Start / stop the engine (lever must be in neutral, kill switch lanyard clipped on)</td></tr>
     <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Look left / right (tap twice for a full look back over that shoulder). <kbd>↓</kbd> looks behind, <kbd>↑</kbd> looks ahead.</td></tr>
     <tr><td><kbd>H</kbd></td><td>Horn (hold for a long blast)</td></tr>
-    <tr><td><kbd>C</kbd> · <kbd>B</kbd> · <kbd>M</kbd></td><td>View · boat vocabulary labels · mistakes list</td></tr>
+    <tr><td><kbd>C</kbd> · <kbd>B</kbd> · <kbd>M</kbd> · <kbd>R</kbd></td><td>View · boat vocabulary labels · mistakes list · rules on the water</td></tr>
     <tr><td>Phone</td><td>Throttle slider on the right edge (up = forward, down = reverse, let go = neutral). Steer with the pad on the left, or turn on TURN TO STEER and turn the phone.</td></tr>
     <tr><td>Controller</td><td>Left stick steers, right trigger forward, left trigger reverse, A starts the engine, B horn, Y view</td></tr>
   </table>
   <div class="row" style="margin-top:10px"><button class="go" id="goBtn">START LESSON</button></div>
+</div></div>
+<div class="card" id="rulesCard" hidden><div class="box">
+  <h2>Rules on the water</h2>
+  <p>These come from Transport Canada's <a href="https://tc.canada.ca/en/marine-transportation/marine-safety/safe-boating-guide" target="_blank" rel="noopener">Safe Boating Guide</a> (the Collision Regulations and the Small Vessel Regulations). The game takes points off when you break one; the lesson keeps going.</p>
+  <table>
+    <tr><td><b>Head-on</b> · −2</td><td>A boat coming straight at you: <b>both boats turn right (starboard)</b> and pass <b>port to port</b> (left side to left side). Passing on the wrong side is −2. Passing closer than 12 m is −1, so turn right early and clearly.</td></tr>
+    <tr><td><b>Crossing</b> · −2</td><td>A boat coming from your <b>right (starboard)</b> has the right of way. <b>Give way</b>: slow down or turn right and pass <b>behind</b> it. Crossing in front of it is −2. A boat crossing from your left must give way to you: hold your course, but be ready to slow down.</td></tr>
+    <tr><td><b>Overtaking</b> · −1</td><td>The boat passing <b>keeps clear</b> of the boat being passed. Passing closer than 10 m is −1.</td></tr>
+    <tr><td><b>Sailboats</b> · −1</td><td><b>Power gives way to sail.</b> Never cross a sailboat's bow, and stay more than 15 m away.</td></tr>
+    <tr><td><b>Canoes and kayaks</b> · −1</td><td>Paddlers can't get out of your way quickly, and your wake can tip them. <b>10 km/h within 30 m</b> of a canoe or kayak (−1), and never closer than 8 m (−1). You are responsible for your wake.</td></tr>
+    <tr><td><b>Swimmers</b> · −3</td><td><b>10 km/h within 30 m</b> of swimmers (−1). Closer than 12 m to a swimmer is −3. Hitting anyone in the water is −3.</td></tr>
+    <tr><td><b>Swimming area</b> · −3</td><td>Small white buoys mark a swimming area. <b>Boats stay out</b> (−3).</td></tr>
+    <tr><td><b>Near shore and docks</b> · −1</td><td><b>10 km/h within 30 m of shore</b> (Ontario and Manitoba, and other provinces, on most waters), and no wake at the landing (−1).</td></tr>
+    <tr><td><b>Collisions</b> · −2</td><td>Keep a proper lookout. Hitting another boat is −2.</td></tr>
+    <tr><td><b>Buoys</b> · −1</td><td>Red, right, returning (going upstream, red on your right). Stay clear of hazard (orange diamond) and keep-out (diamond with a cross) buoys.</td></tr>
+  </table>
+  <p>On the chartplotter: <span style="color:#fbbf24">●</span> powerboats · <span style="color:#fff">●</span> sailboat · <span style="color:#fb923c">●</span> canoes and kayaks · <span style="color:#f472b6">●</span> swimmers.</p>
+  <div class="row"><button class="go" id="rulesClose">BACK TO THE BOAT</button></div>
 </div></div>
 <div class="card" id="checkCard" hidden><div class="box" id="checkBox"></div></div>
 <div class="card" id="doneCard" hidden><div class="box" id="doneBox"></div></div>
@@ -181,8 +208,8 @@
 <script src="/assets/tilt.js?v=2"></script>
 <script src="/assets/phonedrive.js?v=6"></script>
 <script src="/assets/haptics.js?v=1"></script>
-<script>window.RR_BUILD = 'bt-20261203-3';</script>
-<script type="module" src="boat.js?v=3"></script>
+<script>window.RR_BUILD = 'bt-20261203-4';</script>
+<script type="module" src="boat.js?v=4"></script>
 <script src="buildcheck.js?v=1"></script>
 <script src="/assets/tester.js?v=4"></script>
 <script src="/assets/newversion.js" defer></script>
