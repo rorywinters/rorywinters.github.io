@@ -183,6 +183,7 @@ The **Third Person** template comes with a character that already runs with **W 
 | --- | --- |
 | Pipeline Stack Preset | **Assets** (as it opens) |
 | Static Meshes → Combine Static Meshes | Do Not Combine Static Meshes (as it opens) |
+| Static Meshes → Build → Build Nanite | ticked (as it opens). Nanite lets Unreal draw detailed models quickly. |
 | Everything else | leave as it opens |
 
 Unreal's **Import Content** window has lots of settings on tabs (General, Meshes, Static Meshes, Materials, Textures, and **All** ![All tab: highlighted blue](../../assets/unreal/icon-import-tab-all.png), which is picked when it opens and shows every setting). For this city the settings it opens with are right, so you only check the top and click **Import** ![Import button: an arrow going into a tray](../../assets/unreal/icon-cd-import.png). Part 4 makes the city solid.
