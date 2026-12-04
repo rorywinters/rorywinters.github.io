@@ -48,7 +48,7 @@ This lesson has no amber or red settings.
 | --- | --- |
 | **Content Drawer** ![Content Drawer button: a folder with a magnifying glass and the words Content Drawer](../../assets/unreal/icon-content-drawer.png), **Components** panel, **+ Add** ![+ Add button: a green plus sign](../../assets/unreal/icon-cd-add.png), **Viewport** and **Event Graph** tabs | Same places as in [Lesson 2](../bp-2-spinning-cube/) |
 | **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel → **Collision** section | Right side of the Blueprint window, with the cylinder selected. Scroll down, or type `collision` in the Details search box at its top. |
-| **Move** tool ![Move tool: four blue arrows](../../assets/unreal/icon-vp-move.png) | Viewport toolbar, top-left of the level viewport (Shortcut: W) |
+| **Move** ![Move tool: four blue arrows](../../assets/unreal/icon-vp-move.png) tool ![Move tool: four blue arrows](../../assets/unreal/icon-vp-move.png) | Viewport toolbar, top-left of the level viewport (Shortcut: W) |
 
 ```brief
 Part 1 · Build the coin
@@ -172,7 +172,7 @@ Optional. A trail of yellow messages.
 | Print String → **Text Color** (open its ▾) | `FFD400` (Hex sRGB, as in [Lesson 1](../bp-1-hello-world/#part3)) |
 | Print String → **Duration** | `1.0` |
 
-1. In the level, click a coin. Choose the **Move** tool ![Move tool: four blue arrows](../../assets/unreal/icon-vp-move.png) (Shortcut: W).
+1. In the level, click a coin. Choose the **Move** ![Move tool: four blue arrows](../../assets/unreal/icon-vp-move.png) tool ![Move tool: four blue arrows](../../assets/unreal/icon-vp-move.png) (Shortcut: W).
 2. Hold **Alt** and drag one of the arrows. A copy of the coin comes with it. Repeat until you have 10 coins in a line.
 3. In BP_Coin, open Print String's **▾** and set the colour and duration above. **Compile**, **Save** and **Play**.
 

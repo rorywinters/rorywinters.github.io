@@ -7,8 +7,6 @@ blurb: Model a sumo ring in Blender, bring it into Unreal, and turn the wedge ro
 ---
 This lesson continues the **Sharp Turn Wedge Robot** ([Sharp Turn Wedge Robot](../lesson-08-wedge-robot/)). Use the same project, folder and robot. Parts 9 to 11 are in **Blender**; Parts 12 to 19 are in **Unreal**. The part numbers carry on from the wedge robot lesson so they match the video.
 
-### Where things are
-
 ### Colour key
 
 | Colour | Meaning |

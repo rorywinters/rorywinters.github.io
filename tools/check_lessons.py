@@ -21,6 +21,8 @@ for p in sorted(glob.glob('*/*/lesson.md')):
         problems.append(p + ': Learning objective bullets are not under ### About this lesson')
     if '| Colour | Meaning |' in intro and '### Colour key' not in intro:
         problems.append(p + ': Colour table is not under ### Colour key')
+    for m in re.finditer(r'^### ([^\n]+)\n\s*\n(?=### |\Z)', intro, re.M):
+        problems.append(p + ': empty section "' + m.group(1) + '" on the first page')
     seen_heading = False
     for block in re.split(r'\n\s*\n', intro.strip()):
         if block.startswith('### '):

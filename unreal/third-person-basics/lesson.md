@@ -5,9 +5,7 @@ foldintro: yes
 video: https://youtu.be/xR1Yp8w400A
 blurb: Your first time in Unreal: make a Third Person game, learn to move the view, select, move, rotate and scale objects, then play the level and change it so you can jump higher.
 ---
-This is the first lesson in Unreal Engine. You make a **Third Person** game project, learn to move around the level and change objects with the **Select**, **Move**, **Rotate** and **Scale** ![Scale tool: a square with a small filled corner](../../assets/unreal/icon-vp-scale.png) tools, then play the game and change the level so your character can climb higher. Every part has a ▶ link that jumps the video to that step.
-
-### Where things are
+This is the first lesson in Unreal Engine. You make a **Third Person** game project, learn to move around the level and change objects with the **Select**, **Move** ![Move tool: four blue arrows](../../assets/unreal/icon-vp-move.png), **Rotate** and **Scale** ![Scale tool: a square with a small filled corner](../../assets/unreal/icon-vp-scale.png) tools, then play the game and change the level so your character can climb higher. Every part has a ▶ link that jumps the video to that step.
 
 ### Colour key
 
@@ -18,6 +16,8 @@ This is the first lesson in Unreal Engine. You make a **Third Person** game proj
 | Red | Use with caution. Big effect on speed or memory. |
 
 This lesson has no amber or red settings.
+
+### Where things are
 
 | Where things are in Unreal | Location on screen |
 | --- | --- |

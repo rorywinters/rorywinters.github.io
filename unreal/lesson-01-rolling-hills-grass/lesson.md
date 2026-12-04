@@ -244,7 +244,7 @@ A **Landscape Grass Type** tells Unreal which mesh to use. The landscape materia
 
 ## Part 5 · Test your scene
 
-1. Find **PlayerStart** in the **Outliner** ![Outliner icon: three lines like a list](../../assets/unreal/icon-outliner-tab.png) (top-right panel) and click it.
+1. Find **PlayerStart** ![PlayerStart icon](../../assets/unreal/icon-outliner-player-start.png) in the **Outliner** ![Outliner icon: three lines like a list](../../assets/unreal/icon-outliner-tab.png) (top-right panel) and click it.
 2. Move it above a hill, then press **End** to drop it onto the ground.
 3. Click **Play** (green ▶, top middle).
 4. Walk over the hills with **W**, **A**, **S** and **D**. Press **Esc** to stop.

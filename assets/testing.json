@@ -1,5 +1,12 @@
 [
   {
+    "id": "ue-city-dec4",
+    "date": "Dec 4",
+    "title": "New: Unreal Getting Started 2, Run Around a Blender City",
+    "url": "/unreal/city-from-blender/",
+    "note": "J.B.'s city: clean up in Blender, export FBX, import, Use Complex Collision As Simple, PlayerStart, Play. Untested steps: FBX export options names, Unreal import window option names, Select Linked menu path."
+  },
+  {
     "id": "sumo-su1-dec3",
     "date": "Dec 3",
     "title": "New: Sumo Ready robot sumo simulator (draft)",
@@ -144,19 +151,19 @@
     "date": "Dec 1",
     "title": "New Scratch section: 10 lessons + outside Scratch Team videos",
     "url": "/scratch/",
-    "note": "Scratch card is first on the home page. Groups: Getting Started (0–2), Thinking in 3D (3–5), Barrel Run: a Fake-3D Game (6–9). Written without screenshots: please test the paint editor steps in Lessons 3 and 4 (Paint button, Convert to Bitmap, Reshape corners, colour sliders). Outside videos box at the bottom of the Scratch page has 10 Scratch Team tutorials."
+    "note": "Scratch card is first on the home page. Groups: Getting Started (0\u20132), Thinking in 3D (3\u20135), Barrel Run: a Fake-3D Game (6\u20139). Written without screenshots: please test the paint editor steps in Lessons 3 and 4 (Paint button, Convert to Bitmap, Reshape corners, colour sliders). Outside videos box at the bottom of the Scratch page has 10 Scratch Team tutorials."
   },
   {
     "id": "lesson-end-buttons-dec1",
     "date": "Dec 1",
     "title": "Home + Next Lesson buttons at the end of every lesson",
     "url": "/godot/g2d-1-first-scene/",
-    "note": "Every lesson now ends with ⌂ Home and a blue Next Lesson button (next number in the same program, from lessons.json). The last lesson in a series shows 'All <program> lessons' instead. Also on the 7 hand-built HTML lessons (Pong, Construct 3 platformers, Piskel)."
+    "note": "Every lesson now ends with \u2302 Home and a blue Next Lesson button (next number in the same program, from lessons.json). The last lesson in a series shows 'All <program> lessons' instead. Also on the 7 hand-built HTML lessons (Pong, Construct 3 platformers, Piskel)."
   },
   {
     "id": "godot-import-note-dec1",
     "date": "Dec 1",
-    "title": "Godot 1: 'folder not empty' → Import note, with your screenshots",
+    "title": "Godot 1: 'folder not empty' \u2192 Import note, with your screenshots",
     "url": "/godot/g2d-1-first-scene/#part1",
     "note": "Part 1: Create and Import buttons shown as icons; a note for when MyFirst2D already exists (OneDrive sync): Cancel, then Import project.godot; never OK on the 'folder is not empty' box. Your two warning screenshots added, plus a Troubleshooting row. Lesson 2 Part 1 now shows your script editor screenshot at the checkpoint."
   },
@@ -165,7 +172,7 @@
     "date": "Dec 1",
     "title": "Rolling Hills Part 3: Face Select + Select All, bold Shortcut keys",
     "url": "/unreal/lesson-01-rolling-hills-grass/#part3",
-    "note": "New step before rotating: Face Select, then Select → All (Shortcut: 3, then A), with a note that a transform does nothing when nothing is selected. An 'Already know Blender?' note at the top of Part 3, and every shortcut is now a bold Shortcut line (R X 90 · S X 0.02 · S Z 0.18 · G Z 0.18). Steps renumbered 1–10."
+    "note": "New step before rotating: Face Select, then Select \u2192 All (Shortcut: 3, then A), with a note that a transform does nothing when nothing is selected. An 'Already know Blender?' note at the top of Part 3, and every shortcut is now a bold Shortcut line (R X 90 \u00b7 S X 0.02 \u00b7 S Z 0.18 \u00b7 G Z 0.18). Steps renumbered 1\u201310."
   },
   {
     "id": "unreal-camera-speed-dec1",
@@ -186,28 +193,28 @@
     "date": "Dec 1",
     "title": "NEW: Godot section (10 lessons) + 10 Unity intro lessons",
     "url": "/godot/",
-    "note": "Godot 4.6, GDScript: 2D Games 0–4 (first scene, arrow keys, run and jump, coins, score) and 3D Games 5–9 (first 3D scene, spin, walk and jump, falling crates, collect and win). Unity 6000.0.30f1: Unity Basics 0–3 (editor, GameObjects, materials, physics/prefabs), C# Scripting 4–10 (your Move a Cube is now 4, then spinner, keys, jump, follow camera, coins, score) in Visual Studio. Godot card added to the home page."
+    "note": "Godot 4.6, GDScript: 2D Games 0\u20134 (first scene, arrow keys, run and jump, coins, score) and 3D Games 5\u20139 (first 3D scene, spin, walk and jump, falling crates, collect and win). Unity 6000.0.30f1: Unity Basics 0\u20133 (editor, GameObjects, materials, physics/prefabs), C# Scripting 4\u201310 (your Move a Cube is now 4, then spinner, keys, jump, follow camera, coins, score) in Visual Studio. Godot card added to the home page."
   },
   {
     "id": "unreal-blueprint-basics-1-5",
     "date": "Dec 1",
-    "title": "NEW: Unreal Blueprint Basics 1–5 (Lessons 6–10)",
+    "title": "NEW: Unreal Blueprint Basics 1\u20135 (Lessons 6\u201310)",
     "url": "/unreal/bp-1-hello-world/",
-    "note": "Five very basic Blueprint lessons in the Third Person project: 1 Hello, World (Level Blueprint, Print String) · 2 Spinning cube (Actor Blueprint, Event Tick) · 3 Spin Speed variable (Instance Editable) · 4 Press F to hop (key event, reference, offset) · 5 Collect the coins (overlap, Destroy Actor). Old Lessons 6–10 are now 11–15."
+    "note": "Five very basic Blueprint lessons in the Third Person project: 1 Hello, World (Level Blueprint, Print String) \u00b7 2 Spinning cube (Actor Blueprint, Event Tick) \u00b7 3 Spin Speed variable (Instance Editable) \u00b7 4 Press F to hop (key event, reference, offset) \u00b7 5 Collect the coins (overlap, Destroy Actor). Old Lessons 6\u201310 are now 11\u201315."
   },
   {
     "id": "unreal-hills-selection-mode",
     "date": "Dec 1",
     "title": "Rolling Hills: Selection Mode menu names + your screenshot",
     "url": "/unreal/lesson-01-rolling-hills-grass/#part2",
-    "note": "Step 2A now says Selection Mode ▾ → Landscape (Shift+2) with your menu screenshot; 4C goes back with Landscape Mode ▾ → Selection (Shift+1)."
+    "note": "Step 2A now says Selection Mode \u25be \u2192 Landscape (Shift+2) with your menu screenshot; 4C goes back with Landscape Mode \u25be \u2192 Selection (Shift+1)."
   },
   {
     "id": "mlab-area-volume-v15",
     "date": "Dec 1",
     "title": "Math: Distance / Area / Volume + Surface area of cubes and boxes (V15)",
     "url": "/measurement/area-volume/?level=10p&shape=surface",
-    "note": "Math section (Level 10) now has three cards: Distance, Area, Volume. New Area shape: Surface area. The box is drawn beside its net (6 faces unfolded, matching pairs share a colour, with a size key). Box: front + back, top + bottom, left + right, then add. Cube: one face × 6. Convert first or convert after (÷ 6.4516)."
+    "note": "Math section (Level 10) now has three cards: Distance, Area, Volume. New Area shape: Surface area. The box is drawn beside its net (6 faces unfolded, matching pairs share a colour, with a size key). Box: front + back, top + bottom, left + right, then add. Cube: one face \u00d7 6. Convert first or convert after (\u00f7 6.4516)."
   },
   {
     "id": "forklift-fl2",
@@ -240,14 +247,14 @@
   {
     "id": "sky-f6",
     "date": "Nov 30",
-    "title": "Sky Ready f6 — game controller (USB or Bluetooth)",
+    "title": "Sky Ready f6 \u2014 game controller (USB or Bluetooth)",
     "url": "/flight/?mission=takeoff",
     "note": "Press any controller button once. Left stick = stick, LT/RT = rudder, right stick up/down = throttle, A start engine, B brakes, X light, Y view, LB/RB trim, D-pad flaps. Settings > Game controller shows a live test."
   },
   {
     "id": "math-clock-v1",
     "date": "Nov 30",
-    "title": "NEW: Math Lab Clock (Levels 1–8)",
+    "title": "NEW: Math Lab Clock (Levels 1\u20138)",
     "url": "/math/clock/",
     "note": "Starts at Grade 2: o'clock, half past, quarter past/to, five minutes, to the minute, set the clock (drag hands), elapsed time, 24-hour. Check: dragging hands on the phone, hints when the hands are mixed up."
   },
@@ -261,14 +268,14 @@
   {
     "id": "sky-f4",
     "date": "Nov 30",
-    "title": "Sky Ready f4 — levels off hands-off, Cessna six-pack, sound stops",
+    "title": "Sky Ready f4 \u2014 levels off hands-off, Cessna six-pack, sound stops",
     "url": "/flight/?mission=takeoff",
     "note": "Bring power back to ~2300 RPM and let go: Learner auto-trim levels the plane (switch in Settings). Pitch bobbing damped. Six-pack panel (airspeed, attitude, altimeter / turn, heading, VSI). Sound stops when the page is hidden or closed."
   },
   {
     "id": "rr-citylights-v1",
     "date": "Nov 30",
-    "title": "NEW: Road Ready build 42 — City complex traffic lights",
+    "title": "NEW: Road Ready build 42 \u2014 City complex traffic lights",
     "url": "/driving/road-ready/?course=citylights",
     "note": "6 intersections: Manitoba flashing green, protected-only lefts, double left, green right arrow with red ball, NO RIGHT ON RED, NO LEFT TURN, flashing red and amber. Learner asks a question before each light (keys 1/2/3). Check: flashing green end, countdown, dual-left lanes; red arrow and flashing red = automatic Road test FAIL?"
   },
@@ -289,163 +296,163 @@
   {
     "id": "rr-b41-dash",
     "date": "Nov 30",
-    "title": "Road Ready build 41 — head checks, signals, speedometer, 3-line GPS",
+    "title": "Road Ready build 41 \u2014 head checks, signals, speedometer, 3-line GPS",
     "url": "/driving/road-ready/",
     "note": "1 tap = glance, 2 taps = shoulder check, head returns on its own (stays back in R). Signal cancels after a turn; tap either side to turn it off. Speed above the wheel; right panel = limit, lamps, GPS with Then / After that."
   },
   {
     "id": "moto-39",
     "date": "Nov 30",
-    "title": "Motorcycle moto-39 — mirrors on the bars, push back, smoother",
+    "title": "Motorcycle moto-39 \u2014 mirrors on the bars, push back, smoother",
     "url": "/driving/road-ready-moto/",
-    "note": "Square mirrors on stalks from the bar ends. Hold S+Space (or PUSH BACK) to walk the bike backwards. GPS box: now/Then/After that + speed limit; speed, gear and lamps moved to the cluster. Smoother steering, signal cancels ~1 s after a turn, head checks ~0.5–0.8 s."
+    "note": "Square mirrors on stalks from the bar ends. Hold S+Space (or PUSH BACK) to walk the bike backwards. GPS box: now/Then/After that + speed limit; speed, gear and lamps moved to the cluster. Smoother steering, signal cancels ~1 s after a turn, head checks ~0.5\u20130.8 s."
   },
   {
     "id": "rr-cloverleaf-v1",
     "date": "Nov 30",
-    "title": "NEW: Road Ready build 40 — Cloverleaf interchange",
+    "title": "NEW: Road Ready build 40 \u2014 Cloverleaf interchange",
     "url": "/driving/road-ready/?course=cloverleaf",
     "note": "Merge onto Freeway A, then a loop ramp (40 km/h, with a weave) and an outer ramp in random order, finish gantry. Freeways joined as a big figure 8 so you can go round again. Check: weave rule (entering cars yield to exiting), loop tolerance +10 Learner / +5 otherwise."
   },
   {
     "id": "rr-highway-v1",
     "date": "Nov 30",
-    "title": "NEW: Road Ready build 38 — Multi-lane highway",
+    "title": "NEW: Road Ready build 38 \u2014 Multi-lane highway",
     "url": "/driving/road-ready/?course=highway",
     "note": "Start on the on-ramp, merge, pass a slow truck, move over for a stopped car, lane drop, Exit 14. 100 km/h, 3 lanes each way. Check: 2 s gap (3 s rain), 60 km/h move-over, passing on the right counted, 80 km/h 'too slow' in the left lane."
   },
   {
     "id": "rr-parallel-levels",
     "date": "Nov 30",
-    "title": "Parallel parking Levels 1–4 (build 38)",
+    "title": "Parallel parking Levels 1\u20134 (build 38)",
     "url": "/driving/road-ready/?course=parallel&plevel=1",
-    "note": "Level 1: quiet street, no cars moving, no people, painted box 1.8× car length with cones, one parked car to line up beside. Level 2 normal space, Level 3 gaps + light traffic, Level 4 full course."
+    "note": "Level 1: quiet street, no cars moving, no people, painted box 1.8\u00d7 car length with cones, one parked car to line up beside. Level 2 normal space, Level 3 gaps + light traffic, Level 4 full course."
   },
   {
     "id": "moto-37",
     "date": "Nov 30",
-    "title": "Motorcycle moto-37 — smoother steering, signals cancel, head checks return",
+    "title": "Motorcycle moto-37 \u2014 smoother steering, signals cancel, head checks return",
     "url": "/driving/road-ready-moto/",
-    "note": "Steering builds up and returns gradually, less lean, bike stands up on its own. Signal turns off after a 60°+ turn. One tap = glance, two taps = shoulder check; head comes back by itself. Cone drills: 3-line GPS. Tuning numbers: TUNE block at top of moto/physics.js. Front tyre still hidden under the tank — needs a camera change (your call)."
+    "note": "Steering builds up and returns gradually, less lean, bike stands up on its own. Signal turns off after a 60\u00b0+ turn. One tap = glance, two taps = shoulder check; head comes back by itself. Cone drills: 3-line GPS. Tuning numbers: TUNE block at top of moto/physics.js. Front tyre still hidden under the tank \u2014 needs a camera change (your call)."
   },
   {
     "id": "rr-garage-v1",
     "date": "Nov 30",
-    "title": "NEW: Road Ready build 37 — Parking garage",
+    "title": "NEW: Road Ready build 37 \u2014 Parking garage",
     "url": "/driving/road-ready/?course=garage",
     "note": "Take a ticket (T or button), up the ramps (keep right, 10 km/h), park on the GPS level, back out, down, pay. Check: headlights inside are only a tip; mirrors are decorative."
   },
   {
     "id": "mlab-area-volume-v14",
     "date": "Nov 30",
-    "title": "Area & volume V14 — no single cube on top",
+    "title": "Area & volume V14 \u2014 no single cube on top",
     "url": "/measurement/area-volume/",
     "note": "Level 10++ Combined: pieces on top are boxes (all sides different). Cubes only come in pairs (stereo with two speakers, two dice on a gift box), at most one per round, in about 60% of rounds."
   },
   {
     "id": "rr-moto-m1",
     "date": "Nov 30",
-    "title": "DRAFT: Road Ready Motorcycle (M1) — try it",
+    "title": "DRAFT: Road Ready Motorcycle (M1) \u2014 try it",
     "url": "/driving/road-ready-moto/",
-    "note": "Handlebars below ~20 km/h, lean + counter-steer above (watch the LEAN pad line). HELMET (K), F front / V rear brake, S both, C clutch + 1-N-2-3-4-5 (SETTINGS: AUTOMATIC or MANUAL), two mirrors, no rear-view, VISOR (Y) in rain, CHASE CAM (T). Try the cone drills (SCENARIO 5), the town, the country road (railway at 40°, gravel). Lesson drafts: /driving/road-ready-moto-1-controls/ to -6-country/."
+    "note": "Handlebars below ~20 km/h, lean + counter-steer above (watch the LEAN pad line). HELMET (K), F front / V rear brake, S both, C clutch + 1-N-2-3-4-5 (SETTINGS: AUTOMATIC or MANUAL), two mirrors, no rear-view, VISOR (Y) in rain, CHASE CAM (T). Try the cone drills (SCENARIO 5), the town, the country road (railway at 40\u00b0, gravel). Lesson drafts: /driving/road-ready-moto-1-controls/ to -6-country/."
   },
   {
     "id": "rr-tilt-v1",
     "date": "Nov 30",
-    "title": "NEW: Road Ready build 35 — Tilt to drive + vibration (phones)",
+    "title": "NEW: Road Ready build 35 \u2014 Tilt to drive + vibration (phones)",
     "url": "/driving/road-ready/",
-    "note": "On your Samsung, sideways: SETTINGS > TILT TO DRIVE: ON. Try each neutral pose (Flat, Upright, Tilted 45°) and CALIBRATE. Tilt forward = gas, back = brake, left/right = steer; the ring on the left, under the mirror, shows what the phone reads. VIBRATION: buzz on a mistake, bump on the curb, rumble on the country-road gravel; SIGNAL TICK is optional."
+    "note": "On your Samsung, sideways: SETTINGS > TILT TO DRIVE: ON. Try each neutral pose (Flat, Upright, Tilted 45\u00b0) and CALIBRATE. Tilt forward = gas, back = brake, left/right = steer; the ring on the left, under the mirror, shows what the phone reads. VIBRATION: buzz on a mistake, bump on the curb, rumble on the country-road gravel; SIGNAL TICK is optional."
   },
   {
     "id": "sky-ready-v1",
     "date": "Nov 30",
-    "title": "NEW (draft): Sky Ready — flight simulator (Cessna-style trainer)",
+    "title": "NEW (draft): Sky Ready \u2014 flight simulator (Cessna-style trainer)",
     "url": "/flight/?mission=takeoff",
     "note": "Fly over the Road Ready town and country road from Sky Ready Field. Keys: W/S pitch, A or D alone = rudder, A+W/D+W/A+S/D+S = roll and turn, arrows = throttle, F/R flaps, Q/E trim, K seatbelt. 6 lessons + 2 bonus (lesson list: /flight/lessons/). Settings: wind incl. crosswind 5-15 kt, clouds, fog, rain, wiper (fun), flying car (fun). Phones: tilt to fly once tilt.js is live, STICK pad until then. Check: does it feel like a Cessna? Is Learner forgiving enough?"
   },
   {
     "id": "rr-narrow-v1",
     "date": "Nov 30",
-    "title": "NEW: Road Ready build 30 — Narrow residential streets",
+    "title": "NEW: Road Ready build 30 \u2014 Narrow residential streets",
     "url": "/driving/road-ready/?course=narrow",
-    "note": "Cars parked on one or both sides; meet oncoming cars where only one fits. Whose side is blocked waits in a gap; both blocked = first one in goes; one rude driver per drive. Learner shows hints on the GPS. Check the yield rules, 1 m from parked cars, playground zone hours 7:00–21:00."
+    "note": "Cars parked on one or both sides; meet oncoming cars where only one fits. Whose side is blocked waits in a gap; both blocked = first one in goes; one rude driver per drive. Learner shows hints on the GPS. Check the yield rules, 1 m from parked cars, playground zone hours 7:00\u201321:00."
   },
   {
     "id": "rr-parallel-v1",
     "date": "Nov 30",
-    "title": "NEW: Road Ready build 29 — Parallel parking on the street",
+    "title": "NEW: Road Ready build 29 \u2014 Parallel parking on the street",
     "url": "/driving/road-ready/?course=parallel",
-    "note": "4 random rounds then pull out: big space, tight space, left side on one-way Elm St, uphill/downhill (wheel direction + parking brake: L key or P-BRAKE). Learner has guide marks and TOP VIEW (T). Try ?course=parallel&level=roadtest too. Check: hydrant 3 m, crosswalk 3 m, corner 9 m, bus stop 18 m, curb ≤30 cm good / ≤45 OK; is a 10% hill too steep?"
+    "note": "4 random rounds then pull out: big space, tight space, left side on one-way Elm St, uphill/downhill (wheel direction + parking brake: L key or P-BRAKE). Learner has guide marks and TOP VIEW (T). Try ?course=parallel&level=roadtest too. Check: hydrant 3 m, crosswalk 3 m, corner 9 m, bus stop 18 m, curb \u226430 cm good / \u226445 OK; is a 10% hill too steep?"
   },
   {
     "id": "mlab-cash-register-v1",
     "date": "Nov 30",
-    "title": "NEW: Math Lab — Cash register (V1)",
+    "title": "NEW: Math Lab \u2014 Cash register (V1)",
     "url": "/math/cash-register/",
-    "note": "Make change from the drawer with the fewest pieces. Levels 1–6: whole dollars → 5¢ rounding → Manitoba GST+PST → low drawer, count it back, refunds. Card terminal (tap limit $200) from Level 4. Teach mode: pick items and the bill. Play money: check the loonie/toonie aren't too real."
+    "note": "Make change from the drawer with the fewest pieces. Levels 1\u20136: whole dollars \u2192 5\u00a2 rounding \u2192 Manitoba GST+PST \u2192 low drawer, count it back, refunds. Card terminal (tap limit $200) from Level 4. Teach mode: pick items and the bill. Play money: check the loonie/toonie aren't too real."
   },
   {
     "id": "rr-build15-mirrors",
     "date": "Nov 30",
     "title": "Road Ready build 15: side mirror no longer blocks shoulder checks",
     "url": "/driving/road-ready/",
-    "note": "Try ↓ (shoulder check), and LOOK LEFT / LOOK RIGHT twice. The mirror should only come to the middle on the first LOOK (mirror glance). Same fix in the 2-player version."
+    "note": "Try \u2193 (shoulder check), and LOOK LEFT / LOOK RIGHT twice. The mirror should only come to the middle on the first LOOK (mirror glance). Same fix in the 2-player version."
   },
   {
     "id": "mlab-area-volume-v1",
     "date": "Nov 30",
-    "title": "NEW: Measurement Lab — Math section + Area & volume conversions (V1)",
+    "title": "NEW: Measurement Lab \u2014 Math section + Area & volume conversions (V1)",
     "url": "/measurement/area-volume/",
     "note": "Levels 10 (lengths), 10+ (area), 10++ (volume), whole cm under 10. Method: Convert first / Convert after / Both. Math section with level buttons is at the bottom of the Measurement page (/measurement/#math)."
   },
   {
     "id": "rr-lesson-curb",
     "date": "Nov 30",
-    "title": "NEW lesson (unlisted): Road Ready 1 — Pulling away from the curb",
+    "title": "NEW lesson (unlisted): Road Ready 1 \u2014 Pulling away from the curb",
     "url": "/driving/road-ready-curb/",
     "note": "Most steps need the next build (curb start, seatbelt, scored shoulder check) and are flagged."
   },
   {
     "id": "rr-lesson-empty-lot",
     "date": "Nov 30",
-    "title": "NEW lesson (unlisted): Road Ready 2 — Pulling out of an empty parking lot",
+    "title": "NEW lesson (unlisted): Road Ready 2 \u2014 Pulling out of an empty parking lot",
     "url": "/driving/road-ready-empty-lot/",
-    "note": "Includes the Ctrl +/− tip. Link to Lesson 1 (curb) works once that lesson is up."
+    "note": "Includes the Ctrl +/\u2212 tip. Link to Lesson 1 (curb) works once that lesson is up."
   },
   {
     "id": "rr-lesson-lights",
     "date": "Nov 30",
-    "title": "NEW lesson (unlisted): Road Ready — Traffic lights",
+    "title": "NEW lesson (unlisted): Road Ready \u2014 Traffic lights",
     "url": "/driving/road-ready-traffic-lights/",
     "note": "3 passes: straight (green/amber/red), right on red, left on green. Course-menu steps flagged for the next build."
   },
   {
     "id": "rr-lesson-rb",
     "date": "Nov 30",
-    "title": "NEW lesson (unlisted): Road Ready — Roundabouts",
+    "title": "NEW lesson (unlisted): Road Ready \u2014 Roundabouts",
     "url": "/driving/road-ready-roundabouts/",
     "note": "Check the signalling wording and the 'don't stop inside' / 'missed your exit, go round again' lines (not stated in the MPI handbook)."
   },
   {
     "id": "rr-lesson-lot-back",
     "date": "Nov 30",
-    "title": "NEW lesson (unlisted): Road Ready — Backing out of a parking spot",
+    "title": "NEW lesson (unlisted): Road Ready \u2014 Backing out of a parking spot",
     "url": "/driving/road-ready-parking-lot-back-out/",
     "note": "Mirror + shoulder check, keep looking back, stop before the sidewalk."
   },
   {
     "id": "rr-lesson-lot-fwd",
     "date": "Nov 30",
-    "title": "NEW lesson (unlisted): Road Ready — Pulling forward out of a parking spot",
+    "title": "NEW lesson (unlisted): Road Ready \u2014 Pulling forward out of a parking spot",
     "url": "/driving/road-ready-parking-lot/",
     "note": "Steps needing the next build are flagged."
   },
   {
     "id": "rr-guide",
     "date": "Nov 30",
-    "title": "NEW lesson (not listed yet): Road Ready — How to use the simulator",
+    "title": "NEW lesson (not listed yet): Road Ready \u2014 How to use the simulator",
     "url": "/driving/road-ready-guide/",
-    "note": "Controls, top bar, scoring, teacher section. New-build features marked 'coming in the next build'. Not on the Driving page yet — say if it should be listed first (before Four-way stops)."
+    "note": "Controls, top bar, scoring, teacher section. New-build features marked 'coming in the next build'. Not on the Driving page yet \u2014 say if it should be listed first (before Four-way stops)."
   },
   {
     "id": "vocab-group-c",
@@ -478,7 +485,7 @@
   {
     "id": "sewing-wrap-whole",
     "date": "Nov 30",
-    "title": "Sewing tape: Wrap the tape step · every tool opens new questions on the whole view",
+    "title": "Sewing tape: Wrap the tape step \u00b7 every tool opens new questions on the whole view",
     "url": "/measurement/sewing-tape/",
     "note": "Sewing tape: the tape starts lying beside the object; Wrap the tape (far left) puts it around; Check waits until wrapped. Views: Whole picture | Measurement (green). Review draws a red 'your answer' line on the close-up. All tools: each new question opens on the whole view."
   },
@@ -522,7 +529,7 @@
     "date": "Nov 29",
     "title": "Digital scale: 'forgot to tare' questions + kitchen oz tolerance by size",
     "url": "/measurement/digital-scale/",
-    "note": "Level 7 has 2 sticky-note subtraction questions. Level 10 oz tolerance: ±0.2 under 4 oz, ±0.5 for 4–16 oz, ±1 oz over 1 lb. Please test holding Pour on your phone."
+    "note": "Level 7 has 2 sticky-note subtraction questions. Level 10 oz tolerance: \u00b10.2 under 4 oz, \u00b10.5 for 4\u201316 oz, \u00b11 oz over 1 lb. Please test holding Pour on your phone."
   },
   {
     "id": "digital-scale-v1",
@@ -536,7 +543,7 @@
     "date": "Nov 28",
     "title": "Combination square: Teach mode + 3 test levels",
     "url": "/measurement/combination-square/?mode=teach",
-    "note": "Teach: 8 topics step by step (parts, slide and lock, depth gauge, marking a line, 90° check, 45° mitre check, level and plumb, reading inch and metric blades). Test: Level 7 metric (1 mm then 0.5 mm), Level 10 inch to 1/16 (fraction boxes), Level 10+ slide the head to a distance, lock, check, plus 'is this corner square / 45°?'."
+    "note": "Teach: 8 topics step by step (parts, slide and lock, depth gauge, marking a line, 90\u00b0 check, 45\u00b0 mitre check, level and plumb, reading inch and metric blades). Test: Level 7 metric (1 mm then 0.5 mm), Level 10 inch to 1/16 (fraction boxes), Level 10+ slide the head to a distance, lock, check, plus 'is this corner square / 45\u00b0?'."
   },
   {
     "id": "mic-v2",
@@ -550,7 +557,7 @@
     "date": "Nov 28",
     "title": "Speed square: Teach lesson + Level 10 angles / Level 10+ roof pitch",
     "url": "/measurement/speed-square/?mode=teach",
-    "note": "17-step Teach lesson (parts, square and 45° lines, angles, roof pitch, HIP-VAL, scribing). Test: Level 10 angles, Level 10+ roof pitch. Drag or turn the square; yellow Reset."
+    "note": "17-step Teach lesson (parts, square and 45\u00b0 lines, angles, roof pitch, HIP-VAL, scribing). Test: Level 10 angles, Level 10+ roof pitch. Drag or turn the square; yellow Reset."
   },
   {
     "id": "rr-p6",
@@ -564,7 +571,7 @@
     "date": "Nov 28",
     "title": "Analog multimeter: read the needle (Teach and Test)",
     "url": "/measurement/multimeter/?mode=teach",
-    "note": "Level 9 DC volts, Level 10 volts + milliamps, Level 10+ ohms (backwards scale × range). Teach mode steps, Part names, drag the needle, Parallax button, Reset."
+    "note": "Level 9 DC volts, Level 10 volts + milliamps, Level 10+ ohms (backwards scale \u00d7 range). Teach mode steps, Part names, drag the needle, Parallax button, Reset."
   },
   {
     "id": "c3-demos",
@@ -578,7 +585,7 @@
     "date": "Nov 28",
     "title": "Syringe: needle-free tip, fewer whole numbers",
     "url": "/measurement/syringe/?level=9",
-    "note": "Blunt oral/lab dosing tip (no needle). Levels 9 and 10 read mostly on the small lines; at most 1–2 whole numbers per 10."
+    "note": "Blunt oral/lab dosing tip (no needle). Levels 9 and 10 read mostly on the small lines; at most 1\u20132 whole numbers per 10."
   },
   {
     "id": "tbb-v4",
@@ -606,7 +613,7 @@
     "date": "Nov 28",
     "title": "Spring scale: every division covered, 27 named objects",
     "url": "/measurement/spring-scale/",
-    "note": "Each set of 10 hits every part of the scale; 6 scale sizes at Levels 8–9; big named objects on strings; new Object close-up view."
+    "note": "Each set of 10 hits every part of the scale; 6 scale sizes at Levels 8\u20139; big named objects on strings; new Object close-up view."
   },
   {
     "id": "c3-phone-free",
@@ -620,7 +627,7 @@
     "date": "Nov 28",
     "title": "31 new Construct 3 + Piskel lessons (Grade 9 games)",
     "url": "/construct3/",
-    "note": "Construct 3 Lessons 5–24 and Piskel Lessons 3–13, now in group cards on both program pages. 89 yes/no checks for steps not yet tried, listed by lesson and step number (sent with this batch). First check: does Remote preview show a QR code on a school login (phone lessons depend on it)?"
+    "note": "Construct 3 Lessons 5\u201324 and Piskel Lessons 3\u201313, now in group cards on both program pages. 89 yes/no checks for steps not yet tried, listed by lesson and step number (sent with this batch). First check: does Remote preview show a QR code on a school login (phone lessons depend on it)?"
   },
   {
     "id": "cup-v2",
@@ -632,15 +639,15 @@
   {
     "id": "mlab-levels",
     "date": "Nov 28",
-    "title": "Measurement Lab: level = grade, ± at Level 10, hint choice on certificates, Shops and trades",
+    "title": "Measurement Lab: level = grade, \u00b1 at Level 10, hint choice on certificates, Shops and trades",
     "url": "/measurement/#trades",
-    "note": "Levels now match the Manitoba grade (Level 7 … 10, 10+, 10++); old ?level= links still work. ± uncertainty on Graduated cylinder Level 10 and Thermometer Levels 10 and 10++. Certificate has an 'Include rounds where I used hints' tick box. New Shops and trades buttons on the Measurement page. Teacher table under 'For teachers'."
+    "note": "Levels now match the Manitoba grade (Level 7 \u2026 10, 10+, 10++); old ?level= links still work. \u00b1 uncertainty on Graduated cylinder Level 10 and Thermometer Levels 10 and 10++. Certificate has an 'Include rounds where I used hints' tick box. New Shops and trades buttons on the Measurement page. Teacher table under 'For teachers'."
   },
   {
     "id": "rr-p5",
     "date": "Nov 28",
     "title": "Road Ready P5: parking lot start",
     "url": "/driving/road-ready/",
-    "note": "Back out (tap the rear-view mirror or M, shoulder check ↓), stop before the sidewalk, look both ways, signal, merge. Side mirrors always showing, new A-pillars, SPEED HOLD button."
+    "note": "Back out (tap the rear-view mirror or M, shoulder check \u2193), stop before the sidewalk, look both ways, signal, merge. Side mirrors always showing, new A-pillars, SPEED HOLD button."
   }
 ]
