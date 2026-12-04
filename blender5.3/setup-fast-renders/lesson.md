@@ -53,7 +53,7 @@ Your Room 56 laptop has two graphics chips: a small Intel one for everyday work,
 
 ```brief
 Part 1 · Windows: run Blender on the RTX card
-1 · Graphics | Start → Settings → System → Display → Graphics · blender.exe → High performance
+1 · Graphics | Start → Settings → System → Display → Graphics · Add desktop app → blender.exe · GPU preference → High performance
 Part 2 · Blender Preferences
 2A · Open | Edit → Preferences → System
 2B · OptiX | Cycles Render Devices → OptiX · tick RTX · untick the rest
@@ -72,8 +72,13 @@ Close Blender first if it is open.
 
 1. Click the Windows **Start** button ![Windows Start button: four blue squares](../../assets/windows/icon-start.png) and choose **Settings** ![Windows Settings: a grey gear](../../assets/windows/icon-settings.png). The Settings window opens.
 2. Click **System** ![Windows System icon: a blue screen](../../assets/windows/icon-system.png), then **Display** ![Windows Display icon: a laptop outline](../../assets/windows/icon-display.png), then scroll down and click **Graphics** ![Windows Graphics icon: a graphics card](../../assets/windows/icon-graphics.png). A list of apps appears.
-3. Find **Blender** in the list and click it. (If it isn't there, click **Browse**, go to the Blender 5.3 folder in **Program Files**, and pick **blender.exe**.) Blender's options open under it.
-4. Set it to **High performance**. The NVIDIA card's name shows beside it.
+3. Under **Custom settings for applications**, type `blender` in **Search this list**. If **Blender** shows up, skip to step 5.
+
+![The Windows Graphics page: Search this list, and the Add desktop app button](../../assets/windows/shots/graphics-page-add-app.png)
+
+4. If it isn't there, click **Add desktop app** ![Add desktop app button](../../assets/windows/icon-add-desktop-app.png). A file window opens. Go to **This PC → Local Disk (C:) → Program Files → Blender Foundation → Blender 5.3**, click **blender.exe** and click **Add**. Blender appears in the list.
+5. Click **Blender** in the list to open its settings. Set **GPU preference** to **High performance**. The NVIDIA card's name shows under it.
+6. Windows says you'll need to restart the app to see your changes. Blender is already closed, so this is done.
 
 - [ ] Blender is in the Graphics list
 - [ ] It says High performance, with the NVIDIA card's name
