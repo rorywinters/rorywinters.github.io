@@ -15,7 +15,7 @@
 //   F = front brake, V = rear brake, hold 8 / 7 = stand (E = toggle), K = kill switch, Enter = start engine,
 //   C = view, B = VOCAB, R = pick the bike up, P = pause, M = mistakes, Esc = settings.
 //  Phones: LEAN pad, THROTTLE lever (springs back), brakes, STAND, KILL, START, RESET; TILT.
-//  Game controller (USB or Bluetooth): Gamepad API, auto-detected (see padPoll).
+//  Game controller (USB or Bluetooth): Gamepad API, auto-detected (see padPoll). Left stick BACK = pull on the bars (mx-33).
 //  LESSONS (?lesson=1..8 or ?lesson=free, ?mode=test, ?diff=rider).
 //  Test hook: window.MX (start, advance, auto, state, press, release, vocab ...).
 // ==========================================================
@@ -140,9 +140,11 @@ function readInputs(dt) {
     if (PAD.lean) steer = PAD.lean;
     gas = Math.max(gas, PAD.thr); front = Math.max(front, PAD.front); rear = Math.max(rear, PAD.rear);
   }
-  if (SCRIPT.on) ({ steer, gas, front, rear } = SCRIPT);
-  if (AUTO.on && AUTO.out) ({ steer, gas, front, rear } = AUTO.out);
-  return { steer: clamp(steer, -1, 1), gas: clamp(gas, 0, 1), front: clamp(front, 0, 1), rear: clamp(rear, 0, 1) };
+  // mx-33 (Rory, Dec 3 2026): pull the left stick BACK = pull on the bars / weight back: the front comes up more easily
+  let back = PAD.active ? (PAD.back || 0) : 0;
+  if (SCRIPT.on) { ({ steer, gas, front, rear } = SCRIPT); back = SCRIPT.back || 0; }
+  if (AUTO.on && AUTO.out) { ({ steer, gas, front, rear } = AUTO.out); back = 0; }
+  return { steer: clamp(steer, -1, 1), gas: clamp(gas, 0, 1), front: clamp(front, 0, 1), rear: clamp(rear, 0, 1), back: clamp(back, 0, 1) };
 }
 // critically damped ease (moto/physics.js, build 37): smooth, no overshoot
 function ease(key, target, dt) {
@@ -202,8 +204,10 @@ function physStep(dt, inp) {
     {
       const aD = P.engine ? gas * TUNE.POW * Math.max(0, 1 - v / TUNE.VMAX) * (v < 3 ? 0.75 + v / 12 : 1) : 0;
       // only the top of the throttle lifts the front (W alone = steady throttle never wheelies; Shift + W / full slider can)
-      const lift = aD * clamp((gas - 0.75) / 0.25, 0, 1) * 1.35 * clamp(1 - kmh / 75, 0.2, 1);   // higher gears (faster) lift less
-      const b0 = (P.stand ? 56 : 62) * DEG, phi = b0 + P.wh * (90 * DEG - b0) / (55 * DEG);   // balance point about 55°
+      // mx-33: pulling back on the bars (left stick back) lets the front come up from less throttle, and lifts harder
+      const bk = inp.back || 0, gTop = 0.75 - 0.35 * bk;
+      const lift = aD * clamp((gas - gTop) / (1 - gTop), 0, 1) * 1.35 * (1 + 0.6 * bk) * clamp(1 - kmh / 75, 0.2, 1);   // higher gears (faster) lift less
+      const b0 = ((P.stand ? 56 : 62) - 5 * bk) * DEG, phi = b0 + P.wh * (90 * DEG - b0) / (55 * DEG);   // balance point about 55°
       let tq = 0.5 * (lift * Math.sin(phi) - G * Math.cos(phi)) - 2.2 * P.whV - inp.rear * TUNE.REAR * 1.2 * Math.sin(phi) - (gas < 0.03 && P.engine ? 0.5 : 0);
       if (P.wh <= 0 && tq <= 0) { P.wh = 0; P.whV = 0; }
       else {
@@ -304,6 +308,7 @@ function physStep(dt, inp) {
     const gam = Math.atan2(P.vy, Math.max(1, P.v));
     let rate = (gam - P.pitch) / 0.9 + P.pitchCtl;
     if (gas > 0.92) rate += 0.55;
+    rate += 0.7 * (inp.back || 0);                            // mx-33: pull back on the bars in the air = nose up
     if (inp.rear > 0.3) rate -= 1.0;
     P.pitch += rate * dt;
     P.airT += dt;
@@ -1075,7 +1080,7 @@ addEventListener('blur', () => keys.clear());
 //   Start = pause · Back = mistakes.   Other (generic joystick): axis 0 = lean, axis 1 forward = throttle,
 //   back = both brakes, button 0 = start, 1 = stand, 2 = view.
 // ==========================================================
-const PAD = { on: false, id: '', kind: '', prev: [], lean: 0, thr: 0, front: 0, rear: 0, active: false };
+const PAD = { on: false, id: '', kind: '', prev: [], lean: 0, back: 0, thr: 0, front: 0, rear: 0, active: false };
 const DZ = (v, z = 0.12) => Math.abs(v) < z ? 0 : (v - Math.sign(v) * z) / (1 - z);
 function padKind(gp) { if (SET.pad === 'joystick') return 'generic'; if (SET.pad !== 'auto') return 'standard'; return gp.mapping === 'standard' ? 'standard' : 'generic'; }
 function padName(id) { const n = id.replace(/\(.*?\)/g, '').replace(/\s+/g, ' ').trim(); return /xbox|xinput/i.test(id) ? 'Xbox controller' : /054c|dualshock|dualsense|playstation|wireless controller/i.test(id) ? 'PlayStation controller' : (n || 'Game controller'); }
@@ -1092,14 +1097,14 @@ function padPoll() {
   const edge = (i, fn) => { if (down(i) && !PAD.prev[i]) fn(); };
   const card = !$('startCard').hidden || !$('doneCard').hidden;
   if (kind === 'standard') {
-    PAD.lean = DZ(ax[0] || 0); PAD.thr = val(7); PAD.front = val(6); PAD.rear = Math.max(down(4) ? 1 : 0, down(1) ? 1 : 0);
+    PAD.lean = DZ(ax[0] || 0); PAD.back = Math.max(0, DZ(ax[1] || 0, 0.15)); PAD.thr = val(7); PAD.front = val(6); PAD.rear = Math.max(down(4) ? 1 : 0, down(1) ? 1 : 0);
     if (card) { edge(0, () => keyAction('Enter')); edge(9, () => keyAction('Enter')); }
     else {
       edge(0, () => startEngine()); edge(3, () => toggleView()); edge(5, () => setVocab(!VOC.on));
       edge(12, () => toggleKill()); edge(13, () => keyAction('KeyR')); edge(8, () => openList()); edge(9, () => togglePause());
     }
     PAD.standHeld = !card && down(2);                                 // X (Square) held = stand, let go = sit
-    PAD.active = !!(PAD.lean || PAD.thr > 0.02 || PAD.front > 0.02 || PAD.rear || b.some(x => x && x.pressed));
+    PAD.active = !!(PAD.lean || PAD.back || PAD.thr > 0.02 || PAD.front > 0.02 || PAD.rear || b.some(x => x && x.pressed));
   } else {
     PAD.lean = DZ(ax[0] || 0, 0.08); const y = DZ(ax[1] || 0, 0.1);
     PAD.thr = y < 0 ? -y : 0; PAD.front = y > 0 ? y * 0.75 : 0; PAD.rear = y > 0 ? y : 0;
@@ -1138,7 +1143,7 @@ function padStyle() {
   return !/xbox|xinput|045e/i.test(id) && /054c|dualshock|dualsense|playstation|wireless controller/i.test(id) ? 'ps' : 'xbox';   // Auto: Xbox names unless it looks like a PlayStation pad
 }
 // what each stick / button does in Motocross (the real mapping in padPoll)
-const CM_DO = { ls: 'lean left / right', lt: 'front brake', lb: 'rear brake', rt: 'throttle', b: 'rear brake', x: 'HOLD = stand (let go = sit)', a: 'start engine · RIDE on menus', y: 'camera view',
+const CM_DO = { ls: 'lean left / right · pull BACK = pull on the bars (front up)', lt: 'front brake', lb: 'rear brake', rt: 'throttle', b: 'rear brake', x: 'HOLD = stand (let go = sit)', a: 'start engine · RIDE on menus', y: 'camera view',
   rb: 'VOCAB labels', up: 'kill switch RUN / OFF', down: 'pick the bike up', view: 'mistakes list', menu: 'pause', rs: 'not used' };
 // standard-layout button numbers for each part of the drawing
 const CM_BTN = { a: 0, b: 1, x: 2, y: 3, lb: 4, rb: 5, lt: 6, rt: 7, view: 8, menu: 9, up: 12, down: 13 };
