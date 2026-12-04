@@ -201,6 +201,8 @@ Unreal's **Import Content** window has lots of settings on tabs (General, Meshes
 
 ![Searching combine in the Import Content window: Static Meshes, Combine Static Meshes, Do Not Combine Static Meshes](../../assets/unreal/shots/import-search-combine.png)
 
+![The Static Meshes tab of the Import Content window: Import Static Meshes ticked, Combine Static Meshes set to Do Not Combine, LOD Group None, and closed Collision and Build sections](../../assets/unreal/shots/import-static-meshes-tab.png)
+
 ![The Import Content window: Import Source cityJB.fbx, Pipeline Stack Preset Assets, and the blue Import button at the bottom right](../../assets/unreal/shots/import-content-window.png)
 
 - [ ] The CityJB folder shows the city mesh
