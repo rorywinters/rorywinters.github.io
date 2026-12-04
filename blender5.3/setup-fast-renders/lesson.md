@@ -71,7 +71,7 @@ Part 5 · Test it
 Close Blender first if it is open.
 
 1. Click the Windows **Start** button ![Windows Start button: four blue squares](../../assets/windows/icon-start.png) and choose **Settings** ![Windows Settings: a grey gear](../../assets/windows/icon-settings.png). The Settings window opens.
-2. Click **System**, then **Display**, then scroll down and click **Graphics**. A list of apps appears.
+2. Click **System** ![Windows System icon: a blue screen](../../assets/windows/icon-system.png), then **Display**, then scroll down and click **Graphics**. A list of apps appears.
 3. Find **Blender** in the list and click it. (If it isn't there, click **Browse**, go to the Blender 5.3 folder in **Program Files**, and pick **blender.exe**.) Blender's options open under it.
 4. Set it to **High performance**. The NVIDIA card's name shows beside it.
 
