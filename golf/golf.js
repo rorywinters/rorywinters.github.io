@@ -264,6 +264,13 @@ function simulate(opt) {
     samples.push([x, y, bh]);
     if (done) break;
   }
+  // golf-8 (Rory's screenshot: the ball stopped hanging over the drawn hole): a ball that stops with its centre over the
+  // hole falls in (more than half the ball is over the hole), like a real ball on the lip.
+  { const pin = h.pin; if (S.course.mode !== 'range' && pin && Math.hypot(x - pin[0], y - pin[1]) < CUP_R) {
+    samples.push([pin[0], pin[1], -0.05]);
+    Object.assign(result, { type: 'holed', x: pin[0], y: pin[1], lie: 'green' });
+    return { samples, landIdx, result, carry, total: Math.hypot(pin[0] - start.x, pin[1] - start.y) };
+  } }
   const restLie = surfaceAt(x, y);
   result.x = x; result.y = y; result.lie = restLie;
   if (restLie === 'ob') result.type = 'ob';
