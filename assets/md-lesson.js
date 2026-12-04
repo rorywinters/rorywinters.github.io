@@ -254,6 +254,14 @@
     });
     html += '<footer>Winters Innovative Solutions · <a href="https://www.youtube.com/@winters.innovative.solutions" target="_blank" rel="noreferrer">YouTube channel</a></footer>';
     root.innerHTML = html;
+    // Screenshot buttons that follow each other share one row (Rory, Dec 4, 2026).
+    Array.prototype.forEach.call(root.querySelectorAll('details.shot'), function (d) {
+      if (d.parentNode.classList.contains('shotrow')) return;
+      var row = document.createElement('div'); row.className = 'shotrow';
+      d.parentNode.insertBefore(row, d);
+      var n = d;
+      while (n && n.nodeType === 1 && n.matches('details.shot')) { var next = n.nextSibling; while (next && next.nodeType === 3 && !next.textContent.trim()) next = next.nextSibling; row.appendChild(n); n = next; }
+    });
     Array.prototype.forEach.call(root.querySelectorAll('.bv[data-copy]'), function (v) {
       v.addEventListener('click', function () {
         var t = v.getAttribute('data-copy');
