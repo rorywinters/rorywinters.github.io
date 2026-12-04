@@ -65,8 +65,8 @@ Part 3 · Import into Unreal
 3A · Project | Home → New Project · Games → Third Person · Blueprint | Name CityRunJB · Create · Play to test
 3B · Import | Content Drawer → + Add → New Folder CityJB | Import → cityJB.fbx · Preset Assets · Import
 Part 4 · Place it and try it
-4A · Place | Drag city into level | Location 0 · 0 · 0 · move the grey blocks away
-4B · Start | PlayerStart over a street · Z 200
+4A · Place | Drag city into level | Location 0 · 0 · 0 · lands beside the arena
+4B · Way out | Click the arena wall facing the city · Delete
 4C · Try it | Play · click in the game view | Run to the city: invisible wall · Esc
 Part 5 · Make it solid and run again
 5A · Collision | Double-click the city mesh | Collision Complexity: Use Complex Collision As Simple · Save
@@ -209,29 +209,26 @@ Unreal's **Import Content** window has lots of settings on tabs (General, Meshes
 
 1. Drag the city mesh from the Content Drawer into the viewport. The city appears in the level.
 2. In the **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel, type the **Transform** values from the table, so the city is centred on the level.
-3. The grey Third Person blocks and floor are now in the way. Click each one and press **Delete**, or move it off to the side.
+3. Look at where it landed: the city sits right beside the grey Third Person arena, with the rocks, meteor and satellite floating around it. Leave the arena where it is. Your character starts inside it.
 
-- [ ] The city sits in the middle of the level
+- [ ] The city sits beside the grey Third Person arena
 
-### 4B · Put the player on a street
+### 4B · Open a way out of the arena
 
-| PlayerStart Transform | X | Y | Z |
-| --- | --- | --- | --- |
-| **Location** | (over a street) | (over a street) | **200.0** |
+The arena has walls all the way round, so the character can't get out to the city yet.
 
-Unreal measures in centimetres, so 200 means 2 m above the ground.
+1. Click the arena wall on the side facing the city. It gets an orange outline and the Move arrows.
+   ![The city beside the Third Person arena, with the wall facing the city selected (orange outline)](../../assets/unreal/shots/city-beside-arena-wall-selected.png)
+2. Press **Delete** (or **Edit → Delete**). The wall disappears, leaving an open side toward the city.
 
-1. In the **Outliner** ![Outliner icon: three lines like a list](../../assets/unreal/icon-outliner-tab.png), click **PlayerStart** ![PlayerStart icon](../../assets/unreal/icon-outliner-player-start.png). It's selected in the viewport too.
-2. Use the **Move** ![Move tool: four blue arrows](../../assets/unreal/icon-vp-move.png) tool to drag it over an open street, then set **Location Z** to `200` in the **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel.
-
-- [ ] PlayerStart sits over an open street, 2 m up
+- [ ] The arena has an open side facing the city
 
 ### 4C · Try it before it's solid
 
 Right now the city only has the rough collision Unreal made when it imported: one simple shape wrapped around the whole mesh, rocks and satellite included (the **Fallback Collision Type**, **18DOP Simplified**). Play and see what that does.
 
 1. Click **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png) (green ▶, Shortcut: Alt+P), then **click once inside the game view** so it listens to your keys.
-2. Run toward the city with **W A S D**. Before you reach the buildings, you hit an **invisible wall**. That's the rough shrink-wrap shape around the whole city: the character can't get inside it, so it can't reach the streets. Try jumping with **Space** along it.
+2. Run out of the arena toward the city with **W A S D**. Before you reach the buildings, you hit an **invisible wall**. That's the rough shrink-wrap shape around the whole city: the character can't get inside it, so it can't reach the streets. Try jumping with **Space** along it.
 3. Press **Esc** to stop (or click **Stop** ![Stop button: a grey square](../../assets/unreal/icon-pie-stop.png)).
 
 ![The Collision settings in the Import Content window: Import Collisions ticked, Fallback Collision Type 18DOP Simplified](../../assets/unreal/shots/import-collision-settings.png)
@@ -279,7 +276,7 @@ The streets are narrow in places. If you get stuck, jump onto a low rooftop and 
 
 Optional, either or both:
 
-- **Wider streets:** Click the city in the level and set **Scale** to **2.0, 2.0, 2.0** in the **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel. The whole city doubles in size, so the alleys are twice as wide. Move **PlayerStart** ![PlayerStart icon](../../assets/unreal/icon-outliner-player-start.png) back over a street and play again.
+- **Wider streets:** Click the city in the level and set **Scale** to **2.0, 2.0, 2.0** in the **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel. The whole city doubles in size, so the alleys are twice as wide. If the bigger city now overlaps the arena, drag it away with the **Move** tool until there's a gap. Then play again.
 - **A clean city:** in Blender, switch to **Edit Mode**, click a loose piece, choose **Select → Select Linked → Linked** (Shortcut: Ctrl+L) and then **Mesh → Delete → Vertices** (Shortcut: X). Delete the rocks and lumps but keep the meteors, export `cityJB.fbx` again, and in Unreal right-click the city mesh and choose **Reimport**. Play and check the lumps are gone.
 
 ## Troubleshooting
@@ -293,6 +290,7 @@ Optional, either or both:
 | The character walks through buildings | Same fix as above. |
 | W A S D does nothing | Click once inside the game view after pressing Play. Until you do, your keys go to the editor, not the game. |
 | No character when you press Play | The project was made from **First Person**, not **Third Person**. Make a new project (3A) and pick **Third Person**. |
-| The character starts inside a building | Move **PlayerStart** ![PlayerStart icon](../../assets/unreal/icon-outliner-player-start.png) over an open street and keep **Z** at 200. |
+| The character can't get out of the arena | Delete the arena wall facing the city (4B). |
+| The character starts somewhere strange | Someone moved **PlayerStart** ![PlayerStart icon](../../assets/unreal/icon-outliner-player-start.png). Double-click it in the Outliner and move it back into the arena. |
 | The city is all grey | That's how this city was made. Models with plain colours or image textures in Blender bring them along. |
 | Play is slow or jerky | Close other programs. The amber collision setting is fine for one city, but don't add many copies. |
