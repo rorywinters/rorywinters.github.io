@@ -106,7 +106,7 @@ Around the city there are lots of shapes that aren't touching it: rocks floating
 ![The Cube row in the Outliner: a blue highlight, an orange triangle icon and the name Cube](../../assets/blender5.3/shots/outliner-object-row-cube.png)
 
 ![After renaming: the orange object row reads City, with the green Cube mesh data under it](../../assets/blender5.3/shots/outliner-object-row-city.png)
-4. **File → Save As** and name it `city_yourname.blend`.
+4. **File → Save As** and name it `CityJB.blend`, so it keeps J.B.'s initials. It is still his city.
 
 - [ ] The Outliner shows the object named City, and I've found the rocks, meteors and satellite
 
