@@ -75,7 +75,7 @@ This lesson has no amber or red settings.
 ```brief
 Part 1 · Candle and flame
 1A · New file | Blender menu → Splash Screen → General · delete Cube
-1B · Candle | Add → Mesh → Cylinder | Dim 0.6 · 0.6 · 2 · Loc Z 1
+1B · Candle | Add → Mesh → Cylinder | Dim 0.6 · 0.6 · 2 · Loc Z 1 · Object → Shade Auto Smooth
 1C · Flame | Add → Mesh → UV Sphere | Dim 0.3 · 0.3 · 0.6 · Loc Z 2.35 · Object → Shade Smooth
 Part 2 · The bone chain
 2A · Armature | Add → Armature · Loc Z 2.05 · In Front
@@ -118,6 +118,8 @@ Y | 0.6 m
 Z | 2 m
 ```
 
+3. Choose **Object → Shade Auto Smooth**. The candle's sides turn smooth, but the edge around its top stays sharp. (Use Shade Auto Smooth, not Shade Smooth. Plain Shade Smooth makes the top edge look dark and melted.)
+
 ### 1C · The flame
 
 1. Choose **Add → Mesh → UV Sphere** ![UV Sphere icon](../../assets/blender5.3/svg/icon-mesh-uv-sphere.svg). (Shortcut: Shift+A)
@@ -141,6 +143,7 @@ Z | 0.6 m
 4. Name them: click each in the Outliner and choose **Edit → Rename Active Item** (Shortcut: F2): `Candle` and `Flame`.
 
 - [ ] A candle with an oval flame sitting just above its top
+- [ ] The candle's sides look smooth and its top edge is still crisp
 - [ ] The Outliner lists Candle and Flame
 
 ## Part 2 · Build the bone chain
