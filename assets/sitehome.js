@@ -57,6 +57,7 @@
       if (u.origin === new URL(WIS).origin) return true;                       // the WIS page (simulators list)
       if (u.origin !== location.origin) return false;                          // YouTube and other outside sites: fine
       if (/^\/assets\//.test(u.pathname)) return false;
+      if (/^\/credits\//.test(u.pathname)) return false;                      // Dec 5, 2026: the Credits page opens in its own tab
       const t = simOf(u.pathname);
       return !t || t.key !== SIM.key;                                          // another page of this site that isn't this simulator
     };

@@ -26,8 +26,9 @@
   function ytEmbed(u) {
     var m = u.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{6,})/);
     var l = u.match(/list=([\w-]+)/);
-    if (m) return 'https://www.youtube.com/embed/' + m[1];
-    if (l) return 'https://www.youtube.com/embed/videoseries?list=' + l[1];
+    // Dec 5, 2026: youtube-nocookie.com is YouTube's privacy-enhanced player (no tracking cookies until the student presses play).
+    if (m) return 'https://www.youtube-nocookie.com/embed/' + m[1];
+    if (l) return 'https://www.youtube-nocookie.com/embed/videoseries?list=' + l[1];
     return u;
   }
 

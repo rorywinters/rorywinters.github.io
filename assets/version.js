@@ -1,8 +1,8 @@
 // Site version badge (Rory, Dec 4, 2026): a small "v###" at the top right of every page,
 // so he can tell which version of the site he is looking at.
 // BUMP SITE_VERSION BY 1 ON EVERY PUSH (see CLAUDE.md rule 12).
-window.SITE_VERSION = 112;
-window.SITE_VERSION_DATE = 'Dec 4, 2026';
+window.SITE_VERSION = 113;
+window.SITE_VERSION_DATE = 'Dec 5, 2026';
 (function () {
   if (window.__siteVersionBadge) return; window.__siteVersionBadge = true;
   function draw() {
@@ -47,4 +47,7 @@ window.SITE_VERSION_DATE = 'Dec 4, 2026';
     });
   }
   if (document.body) draw(); else document.addEventListener('DOMContentLoaded', draw);
+  // Dec 5, 2026: the Credits link beside the badge (Script 7, assets/credits-link.js)
+  var cl = document.createElement('script'); cl.src = '/assets/credits-link.js?v=1'; cl.defer = true;
+  (document.head || document.documentElement).appendChild(cl);
 })();
