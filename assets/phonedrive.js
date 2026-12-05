@@ -28,7 +28,7 @@
   var KEY = 'lsPhoneDrive';
   var S = (function () { var s = {}; try { s = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {} return { slider: s.slider !== 'off' ? 'on' : 'off', lock: [30, 45, 60, 90].indexOf(s.lock) >= 0 ? s.lock : 45, fwd: s.fwd === 'std' ? 'std' : 'flip', side: s.side === 'left' ? 'left' : 'right', autoTurn: s.autoTurn !== false, flip: s.flip && typeof s.flip === 'object' ? s.flip : {} }; })();
   // V7 (Rory, Dec 4 2026): load the shared START STEPS arrows (0 first, then each vehicle's own steps)
-  if (!window.StartSteps && !document.getElementById('ssScript')) { try { var ss = document.createElement('script'); ss.id = 'ssScript'; ss.src = '/assets/startsteps.js?v=4'; (document.head || document.documentElement).appendChild(ss); } catch (e) {} }
+  if (!window.StartSteps && !document.getElementById('ssScript')) { try { var ss = document.createElement('script'); ss.id = 'ssScript'; ss.src = '/assets/startsteps.js?v=5'; (document.head || document.documentElement).appendChild(ss); } catch (e) {} }
   var zeroed = false;                // V7: set only when the student taps 0 (not by the automatic zero when turn-to-steer comes on)
   // V9 (Rory, Dec 4 2026, changing lessons: "keep the phone calibration and the student's settings... only ask for 0 again
   // if phone steering is turned on fresh or the phone orientation changed a lot"). The zero is remembered for this tab

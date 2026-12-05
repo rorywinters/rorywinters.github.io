@@ -1,4 +1,4 @@
-// LESSON SITE - START STEPS - V4  (script #2, Dec 4 2026; V4: a step may name its KEY (laptops: shown when its button isn't on screen), a step may point into a card (over: true), the steps work on any simulator page (load this file directly if the page has no phonedrive.js); V3: the arrow stays lined up with its button when the note is pushed in from a screen edge; V2: buttons low on the screen get the note ABOVE them (▼), so it doesn't cover the speed box in the middle)
+// LESSON SITE - START STEPS - V5  (script #2, Dec 5 2026; V5: a wide target (full-width menu) gets its note under or over it instead of beside it, so the note never covers what it points at; at: 'below' / 'above' also allowed; V4 Dec 4 2026: V4: a step may name its KEY (laptops: shown when its button isn't on screen), a step may point into a card (over: true), the steps work on any simulator page (load this file directly if the page has no phonedrive.js); V3: the arrow stays lined up with its button when the note is pushed in from a screen edge; V2: buttons low on the screen get the note ABOVE them (▼), so it doesn't cover the speed box in the middle)
 // =====================================================================================
 // Rory (Dec 4 2026, motocross): "There's no yellow arrow pointing to the 0 button with a note telling the person to
 // calibrate their phone. It's obvious to me, but not to somebody that's not me. As soon as they touch that, it goes
@@ -142,6 +142,14 @@
       h.classList.add('right'); els.ar.textContent = '▶'; hw = h.offsetWidth; x = r.left - 6 - hw; y = r.top + r.height / 2 - hh / 2;
     } else if (at === 'right') {
       els.ar.textContent = '◀'; x = r.right + 6; y = r.top + r.height / 2 - hh / 2;
+    } else if (at === 'below' || (!at && r.width > W * 0.45 && r.top >= H * 0.22 && r.bottom + 4 + hh < H - 6)) {   // V5: wide box (a full-width menu): note UNDER it so it doesn't cover it
+      h.classList.add('down'); els.ar.textContent = '▲';
+      hw = h.offsetWidth; hh = h.offsetHeight;
+      x = r.left + r.width / 2 - hw / 2; y = r.bottom + 4;
+    } else if (at === 'above' || (!at && r.width > W * 0.45 && r.top - 4 - hh > 40)) {
+      h.classList.add('up'); els.ar.textContent = '▼';
+      hw = h.offsetWidth; hh = h.offsetHeight;
+      x = r.left + r.width / 2 - hw / 2; y = r.top - 4 - hh;
     } else if (r.top < H * 0.22) {                         // button in the top bar: arrow under it, pointing up
       h.classList.add('down'); els.ar.textContent = '▲';
       hw = h.offsetWidth; hh = h.offsetHeight;
