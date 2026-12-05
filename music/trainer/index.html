@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- MUSIC TRAINER - SIMULATOR PAGE - V33 (Program MT-33, DRAFT, Dec 5 2026; V33: Fun level loosened from ±60 to ±75 cents (tester feedback); V32: perfect pitch game moves on by itself: right answer goes straight to the next note; wrong answer plays your note then the right one, lighting each key, then goes to the next note (no Next button); V31: perfect pitch game flashes a "turn your phone sideways" note above the keyboard on an upright phone, gone once the phone is sideways (CSS only, comes back if turned upright again); V30: perfect pitch buttons under the keyboard and the octave arrows get their own colours (blue up, gold play again, purple down, green arrows with gold edge) so they stand out; V29: perfect pitch game note colours (same colour for every C, every D … in all octaves, rainbow order after Newton) and do-re-mi names under the letters; cues fade with level: Easy coloured keys + do-re-mi + coloured runs, Medium plain keys + do-re-mi + coloured runs, Hard letters only, gold runs; V28: perfect pitch game: ◀ ▶ octave arrows beside the keyboard (octave 2 to 6, middle C = 4, scores kept per octave); under the keyboard ⬆ Notes going up (left), 🔊 Play the note again (middle), ⬇ Notes going down (right), usable any time in a round; Easy / Medium / Hard can be switched any time (stops the round); V27: perfect pitch game opens each round by playing every note of the level high to low (each key lights up), waits 3 seconds, then plays the first mystery note; 🎹 Hear all the notes button replays them; V26: language bar first on screen (English, Français, Español, Italiano, Latina); every instruction, button and message switches (i18n.js); V25: karaoke words: each letter turns green (on the note), red (off) or grey (not heard) as the song reaches it; V24: each song is spread out so no lyric touches the next one (music spreads to match); V23: results pop-up offers 🐢 Slow it down 10% under 80% (and 🐇 speed back up at 90%+), kept for that song this visit; V22: Find my range sings the scale: do on a comfortable note, then re, mi, fa, sol … up and ti, la, sol … down, each note played first, two rounds averaged; V21: Perfect pitch game (Ear games in the menu): a note plays, tap its name on a one-octave keyboard, see how many half steps off; Easy/Medium/Hard, rounds of 10 with last-round comparison; V20: tin whistle, 4 recorders, flute, oboe, clarinet, alto and tenor sax, bassoon, trumpet, French horn, trombone, euphonium, tuba, bells, xylophone; each locked to its usual octave (no Find my range), written notes for B♭/E♭/F instruments, bass clef for low brass and bassoon; V19: Next song goes to the next easiest song (button names it); rating puts range first, then speed, then jumps; V18: results pop-up has a Find my range again button for whistling, humming and singing; V17: every song gets Easy / Medium / Hard (worked out from range, jumps and speed), list goes easiest first under Easy / Medium / Hard headings, Show: All / Easy / Medium / Hard bar; V16: Start arrow points at the Start in the words band (the one on screen), and both Start buttons pulse; V15: hears nothing for the first 10 notes (or 3 in a row in Hear it, then play it): stops and flashes a microphone reminder with a fix button; V14: song step points at a "Pick a song" heading (with the song count and a scroll hint) and lights up every song, not just the first; V13: Next › button on the first arrow note (keep the instrument as it is); V12: start-screen arrows in order: pick what you are doing, turn on the microphone (button also pulses until it is on), pick a song, Start; V11: earbud leak filter: with the earbud tune on, Start first plays the first note for 1 second while you stay quiet, measures how loud the mic hears the earbud, then ignores anything that quiet, so only your own whistle/voice counts; V10: pop-up compares notes with last run (green more, red fewer), break reminders (voice after 20 min, earbuds after 60 min), earbud loudness limit (limiter + lower slider top), Save phone data switch and data-use note; V9: end-of-song pop-up window (score as a fraction and %, octave/key tip, Try again / Next song / Pick another song, ✕ to close); V8: renamed from Carol Trainer and moved to /music/trainer/ (/music/carols/ forwards here); after each sung, hummed or whistled song: octave/key tip and voice type (Bass to Soprano; informal whistling labels) with most comfortable notes; V7: Start / Stop / Again button inside the words band, shorter pictures with the phone sideways; V6: Humming added (own range and octave); V5: score history per song (better/worse than last round, best, average), small Range button on the song screen (Start cancels it), Octave buttons so a teacher can pick the octave; V4: words sit between the two pictures, live dot on the music staff shows the note you are making (green on, red off, high or low); V3: Find my range (middle, low, high) for whistling and singing, each song placed in the octave/key that fits that range; V2: Fun level plays the tune in your earbuds to sing/whistle/play along with, guide volume slider)
+<!-- MUSIC TRAINER - SIMULATOR PAGE - V34 (Program MT-34, DRAFT, Dec 5 2026; V34: vibrato feedback after singing/humming/whistling in Play along (how many long notes had it, how wide as % of a half step, how fast; style, not a mistake; tips for a straighter tone); tester (trained singer) scored 0%: vibrato no longer resets the note check (pitch averaged over 0.2 s, Hear it then play it allows vibrato), each note gets a grace time after it ends for late singers (Fun 0.5 s, Practice 0.3 s, Expert 0.15 s), earbud filter can never hide a normal voice and warns when the tune sounds like a speaker; Fun auto-speed: sing behind the music and it slows down 5% at a time (as low as 75%), no points lost, creeps back toward full speed as you catch up, carries over to the next run of that song, results pop-up says what it did; V33: Fun level loosened from ±60 to ±75 cents (tester feedback); V32: perfect pitch game moves on by itself: right answer goes straight to the next note; wrong answer plays your note then the right one, lighting each key, then goes to the next note (no Next button); V31: perfect pitch game flashes a "turn your phone sideways" note above the keyboard on an upright phone, gone once the phone is sideways (CSS only, comes back if turned upright again); V30: perfect pitch buttons under the keyboard and the octave arrows get their own colours (blue up, gold play again, purple down, green arrows with gold edge) so they stand out; V29: perfect pitch game note colours (same colour for every C, every D … in all octaves, rainbow order after Newton) and do-re-mi names under the letters; cues fade with level: Easy coloured keys + do-re-mi + coloured runs, Medium plain keys + do-re-mi + coloured runs, Hard letters only, gold runs; V28: perfect pitch game: ◀ ▶ octave arrows beside the keyboard (octave 2 to 6, middle C = 4, scores kept per octave); under the keyboard ⬆ Notes going up (left), 🔊 Play the note again (middle), ⬇ Notes going down (right), usable any time in a round; Easy / Medium / Hard can be switched any time (stops the round); V27: perfect pitch game opens each round by playing every note of the level high to low (each key lights up), waits 3 seconds, then plays the first mystery note; 🎹 Hear all the notes button replays them; V26: language bar first on screen (English, Français, Español, Italiano, Latina); every instruction, button and message switches (i18n.js); V25: karaoke words: each letter turns green (on the note), red (off) or grey (not heard) as the song reaches it; V24: each song is spread out so no lyric touches the next one (music spreads to match); V23: results pop-up offers 🐢 Slow it down 10% under 80% (and 🐇 speed back up at 90%+), kept for that song this visit; V22: Find my range sings the scale: do on a comfortable note, then re, mi, fa, sol … up and ti, la, sol … down, each note played first, two rounds averaged; V21: Perfect pitch game (Ear games in the menu): a note plays, tap its name on a one-octave keyboard, see how many half steps off; Easy/Medium/Hard, rounds of 10 with last-round comparison; V20: tin whistle, 4 recorders, flute, oboe, clarinet, alto and tenor sax, bassoon, trumpet, French horn, trombone, euphonium, tuba, bells, xylophone; each locked to its usual octave (no Find my range), written notes for B♭/E♭/F instruments, bass clef for low brass and bassoon; V19: Next song goes to the next easiest song (button names it); rating puts range first, then speed, then jumps; V18: results pop-up has a Find my range again button for whistling, humming and singing; V17: every song gets Easy / Medium / Hard (worked out from range, jumps and speed), list goes easiest first under Easy / Medium / Hard headings, Show: All / Easy / Medium / Hard bar; V16: Start arrow points at the Start in the words band (the one on screen), and both Start buttons pulse; V15: hears nothing for the first 10 notes (or 3 in a row in Hear it, then play it): stops and flashes a microphone reminder with a fix button; V14: song step points at a "Pick a song" heading (with the song count and a scroll hint) and lights up every song, not just the first; V13: Next › button on the first arrow note (keep the instrument as it is); V12: start-screen arrows in order: pick what you are doing, turn on the microphone (button also pulses until it is on), pick a song, Start; V11: earbud leak filter: with the earbud tune on, Start first plays the first note for 1 second while you stay quiet, measures how loud the mic hears the earbud, then ignores anything that quiet, so only your own whistle/voice counts; V10: pop-up compares notes with last run (green more, red fewer), break reminders (voice after 20 min, earbuds after 60 min), earbud loudness limit (limiter + lower slider top), Save phone data switch and data-use note; V9: end-of-song pop-up window (score as a fraction and %, octave/key tip, Try again / Next song / Pick another song, ✕ to close); V8: renamed from Carol Trainer and moved to /music/trainer/ (/music/carols/ forwards here); after each sung, hummed or whistled song: octave/key tip and voice type (Bass to Soprano; informal whistling labels) with most comfortable notes; V7: Start / Stop / Again button inside the words band, shorter pictures with the phone sideways; V6: Humming added (own range and octave); V5: score history per song (better/worse than last round, best, average), small Range button on the song screen (Start cancels it), Octave buttons so a teacher can pick the octave; V4: words sit between the two pictures, live dot on the music staff shows the note you are making (green on, red off, high or low); V3: Find my range (middle, low, high) for whistling and singing, each song placed in the octave/key that fits that range; V2: Fun level plays the tune in your earbuds to sing/whistle/play along with, guide volume slider)
      One app for whistling, singing, guitar, ukulele (high G, low G, baritone) and piano.
      Play along (moves with the music, Fun / Practice / Expert) or Hear it, then play it (echo, optional by-ear).
      Melodies and lyrics come from /music/songs.js (all public domain). No outside code: Web Audio + microphone only.
@@ -310,7 +310,10 @@ const INST={
 };
 for(const k in INST){const I=INST[k];if(I.kind=='wind'){I.views=['lane','staff','piano'];I.def=['lane','staff'];I.verb='play';I.anyOct=false}if(I.kind=='fret'){I.lo=Math.min(...I.str);I.hi=Math.max(...I.str)+12}}
 const VIEWN={lane:'Note lane',staff:'Notes (music staff)',tab:'Tab',fret:'Fretboard',piano:'Piano keys',none:'(nothing)'};
-const LV={fun:{tol:75,frac:.2,name:'Fun'},practice:{tol:35,frac:.35,name:'Practice'},expert:{tol:15,frac:.55,name:'Expert'}};
+const LV={fun:{tol:75,frac:.2,grace:.5,name:'Fun'},practice:{tol:35,frac:.35,grace:.3,name:'Practice'},expert:{tol:15,frac:.55,grace:.15,name:'Expert'}};
+// V34: seconds per beat as the music is really playing (Fun auto-speed stretches it: rate 1 = slider tempo, 1.33 = 75% speed)
+const kNow=()=>spb()*(S.rate||1);
+function graceB(){return Math.min(1,LV[S.lv].grace/kNow())}   // grace after a note ends, in beats
 
 const SONGS=SongBook.SONGS;
 const S={leak:0,cal:null,vs:[],inst:'whistle',lv:'fun',mode:'play',byEar:false,song:0,notes:[],oct:0,shift:0,running:false,start:0,pos:0,disp:0,
@@ -409,7 +412,7 @@ function listen(){
  const mn=S.rmsH.length?Math.min(...S.rmsH):1;if(S.rmsH.length>=4&&rms>0.012&&rms>2.2*mn){S.onset=true;S.rmsH=[]}
  S.rmsH.push(rms);if(S.rmsH.length>8)S.rmsH.shift();
  if(S.cal){const t=performance.now();if(t>S.cal.from&&t<S.cal.until)S.cal.max=Math.max(S.cal.max,rms);S.pitch=null;S.hist=[];return}
- const gate=S.running&&S.mode=='play'&&S.leak>0&&$('guide').checked?Math.max(0.004,S.leak*2.5):0.004;   // V11: ignore the earbud's own sound
+ const gate=S.running&&S.mode=='play'&&S.leak>0&&$('guide').checked?Math.min(0.012,Math.max(0.004,S.leak*2.5)):0.004;   // V34: capped so a normal voice always gets through   // V11: ignore the earbud's own sound
  S.quiet=rms>0.004&&rms<=gate;
  const raw=rms>gate?yin(tb,ctx.sampleRate,I().fmin,I().fmax):null;
  S.hist.push(raw);if(S.hist.length>3)S.hist.shift();const v=S.hist.filter(x=>x!=null);
@@ -516,7 +519,7 @@ function openSong(i){S.song=i;setTimeout(()=>{$('bNext').textContent=nextLabel()
  fillViewSel();reset();rangeHome();window.scrollTo(0,0)}
 function showList(){stop();RG.on=false;rangeHome();listOpen=true;$('trainer').hidden=true;$('listView').hidden=false;window.scrollTo(0,0)}
 $('bList').onclick=showList;$('bNext').onclick=()=>openSong(nextSong());
-function reset(){stop();octMove(0);S.vs=[];S.heard=false;S.silent=0;micWarnHide();S.notes.forEach(n=>{n.res=0;n.on=0;n.tot=0;n.cs=0;n.ct=0;n.lc=[]});S.idx=0;S.pos=-0.001;S.disp=S.notes[0]?S.notes[0].b:0;S.trail=[];S.done=false;
+function reset(){stop();octMove(0);S.vs=[];S.heard=false;S.silent=0;micWarnHide();S.notes.forEach(n=>{n.res=0;n.on=0;n.tot=0;n.cs=0;n.ct=0;n.lc=[];n.lag=null;n.raw=[]});S.vh=[];S.idx=0;S.pos=-0.001;S.disp=S.notes[0]?S.notes[0].b:0;S.trail=[];S.done=false;
  sumClose();$('bStart').textContent='▶ Start';$('bStart').classList.remove('on');
  setStatus(stream?'Press ▶ Start':'Turn on the microphone (☰ Song list), then press ▶ Start');updRead()}
 function fillViewSel(){const vs=I().views;[0,1].forEach(k=>{const opts=(k?vs.concat('none'):vs);$('v'+k).innerHTML=opts.map(v=>`<option value="${v}">${VIEWN[v]}</option>`).join('');
@@ -546,7 +549,10 @@ function start(){if(RG.on){RG.on=false;rangeHome()}if(innerHeight<520&&innerWidt
   if(S.mode=='play'&&leakNeed()){lead=1.4;S.leak=0;const n0=S.notes[0];sound(tgt(n0),c.currentTime+0.05,1.1,+$('gVol').value);
    S.cal={from:performance.now()+250,until:performance.now()+1150,max:0}}
   S.start=c.currentTime+lead+4*k;for(let i=0;i<4;i++)click(c.currentTime+lead+i*k,i==0);
-  if($('guide').checked){S.notes.forEach(n=>sound(tgt(n),S.start+n.b*k,n.d*k*0.95,+$('gVol').value));earNote=performance.now()+(lead+4*k)*1000}}
+  // V34: Fun auto-speed starts where this song's last Fun run ended; guide notes are scheduled just ahead so the speed can change mid-song
+  S.rate=1;if(S.lv=='fun'){try{S.rate=Math.min(1/0.75,Math.max(1,+sessionStorage.getItem('mt-rate-'+S.song)||1))}catch(e){}}
+  S.rate0=S.rate;S.rateMax=S.rate;S.lags=[];S.rateT=0;S.posT=0;S.gNext=0;S.leakLoud=false;
+  if($('guide').checked)earNote=performance.now()+(lead+4*k)*1000}
  else{S.idx=0;echoPlay()}}
 function stop(){addUse();S.cal=null;S.running=false;stopSound();S.phase='idle'}
 $('bAgain').onclick=()=>$('bStart').click();
@@ -554,25 +560,61 @@ $('bStart').onclick=()=>S.running?(stop(),$('bStart').textContent='▶ Start',$(
 $('bListen').onclick=()=>{stop();$('bStart').textContent='▶ Start';$('bStart').classList.remove('on');const c=ac(),k=spb(),t=c.currentTime+0.1;S.notes.forEach(n=>sound(tgt(n),t+n.b*k,n.d*k*0.95,0.22))};
 $('bNote').onclick=()=>{const n=S.notes[Math.max(0,nowIdx())];if(n){sound(tgt(n),ac().currentTime+0.05,1,0.28);S.block=performance.now()+1300}};
 
-const need=n=>{const sec=n.d*spb(),f=LV[S.lv].frac*sec;return I().kind=='voice'||I().kind=='wind'?f:Math.min(f,0.15)};
+// V34: vibrato smoothing: average the pitch over the last 0.2 s (outliers from a cracked frame dropped)
+function smoothPitch(){const t=performance.now();S.vh=(S.vh||[]).filter(p=>t-p.t<200);if(S.pitch==null){S.vh=[];return null}S.vh.push({t,u:S.pitch});
+ if(I().kind!='voice'&&I().kind!='wind')return S.pitch;const v=S.vh.map(p=>p.u).sort((a,b)=>a-b),md=v[v.length>>1],k=v.filter(x=>Math.abs(x-md)<1.5);return k.reduce((a,x)=>a+x,0)/k.length}
+// V34: vibrato check. Notes held 0.4 s or more: take out the slow drift, then count how often the pitch swings
+// up and down (vibrato is about 4.5 to 8 swings a second) and how wide (cents = % of a half step). Style, not a score.
+function vibReport(){if(I().kind!='voice'||S.mode!='play')return '';let long=0,vib=0,wid=[],spd=[];
+ S.notes.forEach(n=>{const r=n.raw||[];if(r.length<20)return;const T=(r.at(-1).t-r[0].t)/1000;if(T<0.4)return;long++;
+  const sm=r.map((p,j)=>{const w=r.slice(Math.max(0,j-1),j+2);return{t:p.t,c:100*w.reduce((a,q)=>a+q.u,0)/w.length}});
+  const lo=sm.map((p,j)=>{const w=sm.filter(q=>Math.abs(q.t-p.t)<=200);return p.c-w.reduce((a,q)=>a+q.c,0)/w.length});
+  let x=0;for(let j=1;j<lo.length;j++)if((lo[j-1]<0)!=(lo[j]<0))x++;
+  const hz=x/2/T,rms=Math.sqrt(lo.reduce((a,v)=>a+v*v,0)/lo.length),ext=rms*Math.SQRT2;
+  if(hz>=4&&hz<=8.5&&ext>=15){vib++;wid.push(ext);spd.push(hz)}});
+ if(long<3)return '';const pc=Math.round(100*vib/long),verb=I().verb;
+ if(!vib)return `<p class="sRg">〰️ <b>Vibrato:</b> none heard. Your long notes were steady and straight (${long} checked).</p>`;
+ const md=a=>a.slice().sort((p,q)=>p-q)[a.length>>1],w=Math.round(md(wid)),h=md(spd).toFixed(1);
+ return `<p class="sRg">〰️ <b>Vibrato:</b> heard on <b>${vib} of ${long}</b> long notes (${pc}%). It swings about <b>±${w} cents</b> (±${w}% of a half step), about <b>${h} times a second</b>. `+
+  `Vibrato is a style, not a mistake: lots of trained singers use it, and the scoring follows the middle of your vibrato, so it doesn't cost you notes. `+
+  `Want a cleaner, straighter tone? Try to ${verb} the long notes perfectly still, and watch this number drop next time.</p>`}
+// V34: Fun auto-speed. lagSeen notes how far into each note (seconds) you first got onto it.
+// On time still reads about 0.15-0.2 s (reaction + the 0.2 s smoothing), so: behind by 0.35 s or more over the last 4 notes: 5% slower (never below 75%). On time: 5% faster, back up to full speed.
+function lagSeen(n,beats){if(n.lag!=null)return;n.lag=beats*kNow();if(S.lv!='fun'||S.mode!='play')return;
+ const j=S.notes.indexOf(n),p=S.notes[j-1];if(n.hold||(p&&tgt(p)==tgt(n)))return;   // same note again: already there, tells us nothing about timingS.lags.push(n.lag);if(S.lags.length>4)S.lags.shift();
+ const t=performance.now();if(S.lags.length<3||t-S.rateT<2500)return;const m=S.lags.slice().sort((a,b)=>a-b)[S.lags.length>>1];
+ if(m>0.35&&S.rate<1/0.75-0.001){S.rate=Math.min(1/0.75,S.rate/0.95);S.rateT=t;S.lags=[]}
+ else if(m<0.22&&S.rate>1.001){S.rate=Math.max(1,S.rate*0.95);S.rateT=t;S.lags=[]}
+ S.rateMax=Math.max(S.rateMax,S.rate)}
+const need=n=>{const sec=n.d*kNow(),f=LV[S.lv].frac*sec;return I().kind=='voice'||I().kind=='wind'?f:Math.min(f,0.15)};
 function playStep(dt){
- S.pos=(ctx.currentTime-S.start)/spb();
+ const tN=ctx.currentTime;if(!S.posT){S.pos=(tN-S.start)/spb();if(S.pos>=0)S.posT=tN}else{S.pos+=(tN-S.posT)/kNow();S.posT=tN}
  if(S.cal){if(performance.now()<S.cal.until+100){setStatus('🎧 Stay quiet for a second: checking how much the mic hears your earbud…','var(--gold)');S.lastSt=null;return}
-  S.leak=S.cal.max;S.cal=null;try{sessionStorage.setItem('mt-leak',JSON.stringify({vol:$('gVol').value,inst:S.inst,leak:S.leak}))}catch(e){}}
+  S.leak=S.cal.max;S.cal=null;if(S.leak>0.015)S.leakLoud=true;try{sessionStorage.setItem('mt-leak',JSON.stringify({vol:$('gVol').value,inst:S.inst,leak:S.leak}))}catch(e){}}
+ if($('guide').checked){const kk=kNow(),ahead=S.pos<0?(-S.pos*spb()):0;while(S.gNext<S.notes.length){const g=S.notes[S.gNext],at=tN+Math.max(0,(g.b-Math.max(0,S.pos))*kk)+ahead;if(at>tN+0.3)break;
+  if(g.b+g.d>S.pos)sound(tgt(g),Math.max(tN+0.01,at),g.d*kk*0.95,+$('gVol').value);S.gNext++}}
  if(S.pos<0){setStatus(($('guide').checked?'🎧 Earbuds in? ':'')+'Get ready… '+Math.ceil(-S.pos),'var(--gold)');S.lastSt=null;return}
- S.notes.forEach(n=>{if(!n.res&&S.pos>=n.b+n.d)n.res=n.on>=need(n)?1:2});
+ const gb=graceB();S.notes.forEach(n=>{if(!n.res&&S.pos>=n.b+n.d+gb)n.res=n.on>=need(n)?1:2});
  if(S.pitch!=null||S.quiet)S.heard=true;
  if(!S.heard&&S.notes.filter(n=>n.res).length>=Math.min(10,S.notes.length)){micWarn();return}
  const i=curIdx();
- if(i<0){const end=S.notes.at(-1);if(S.pos>end.b+end.d+0.3)finish();else{S.lastSt=null;setStatus('…','var(--dim)')}return}
- const n=S.notes[i],u=S.pitch;n.tot+=dt;
+ if(i<0){const end=S.notes.at(-1);if(S.pos>end.b+end.d+gb+0.3){finish();return}
+  // V34: in a rest or after the last note, a late singer still gets credit for the note that just ended
+  const u=smoothPitch(),pv=S.notes.filter(x=>x.b+x.d<=S.pos).at(-1);
+  if(u!=null&&pv&&!pv.res&&Math.abs(centsOff(u,tgt(pv)))<=LV[S.lv].tol){pv.on+=dt;lagSeen(pv,S.pos-pv.b);S.lastSt='ok';S.lastC=0;setStatus(S.lv=='fun'?pick(['Nice!','Great!','Yes!','On it!']):'On the note ✓ (a bit late)','var(--green)');return}
+  S.lastSt=null;setStatus('…','var(--dim)');return}
+ const n=S.notes[i],u=smoothPitch();n.tot+=dt;
+ if(I().kind=='voice'&&S.pitch!=null&&Math.abs(centsOff(S.pitch,tgt(n)))<150)(n.raw=n.raw||[]).push({t:performance.now(),u:S.pitch});   // V34: raw pitch kept for the vibrato check
  // V25: karaoke words: each letter of this note's word takes the colour of how you were doing when the song reached it
  {let w=n.hold?S.notes.slice(0,i).reverse().find(x=>!x.hold):n;if(w&&w.syl){const txt=w.syl+(w.cont?' -':''),span=w===n?[n]:S.notes.slice(S.notes.indexOf(w),i+1);
   const tot=span.reduce((a,x)=>a+x.d,0),fr=Math.min(1,(S.pos-w.b)/Math.max(0.01,tot)),k=Math.floor(fr*txt.length+0.5);w.lc=w.lc||[];
   const st=u==null?'n':Math.abs(centsOff(u,tgt(n)))<=LV[S.lv].tol?'g':'r';while(w.lc.length<k)w.lc.push(st)}}
  if(u==null){S.lastSt=null;setStatus(cap(I().verb)+' now!','var(--dim)');return}
  if(I().kind=='voice')S.vs.push({u,t:tgt(n),d:dt,i});
- const c=centsOff(u,tgt(n)),ok=Math.abs(c)<=LV[S.lv].tol;if(ok)n.on+=dt;if(Math.abs(c)<150){n.cs+=Math.abs(c)*dt;n.ct+=dt}
+ // V34: a late singer still on the last note gets credit for it during its grace time (and Fun auto-speed hears the lag)
+ {const pv=S.notes[i-1];if(pv&&!pv.res&&S.pos<pv.b+pv.d+graceB()&&Math.abs(centsOff(u,tgt(pv)))<=LV[S.lv].tol&&Math.abs(centsOff(u,tgt(n)))>LV[S.lv].tol){pv.on+=dt;lagSeen(pv,S.pos-pv.b);S.lastSt='ok';S.lastC=0;
+  setStatus(S.lv=='fun'?pick(['Nice!','Great!','Yes!','On it!']):'On the note ✓ (a bit late)','var(--green)');return}}
+ const c=centsOff(u,tgt(n)),ok=Math.abs(c)<=LV[S.lv].tol;if(ok){n.on+=dt;lagSeen(n,S.pos-n.b)}if(Math.abs(c)<150){n.cs+=Math.abs(c)*dt;n.ct+=dt}
  S.lastSt=ok?'ok':'off';S.lastC=c;
  if(S.lv=='fun')setStatus(ok?pick(['Nice!','Great!','Yes!','On it!']):Math.abs(c)<100?'Close!':'Keep going!',ok?'var(--green)':'var(--gold)');
  else setStatus(ok?'On the note ✓':c>0?`A bit high (${Math.round(c)}¢)`:`A bit low (${Math.round(-c)}¢)`,ok?'var(--green)':'var(--red)')}
@@ -588,7 +630,7 @@ function echoStep(dt){const n=S.notes[S.idx];if(!n)return;const now=performance.
   if(S.onset)S.sawOnset=true;
   setStatus(`Your turn: ${I().verb} it`,'var(--ink)');
   const u=S.pitch,mustPluck=I().kind!='voice'&&I().kind!='wind';
-  if(u!=null&&(!mustPluck||S.sawOnset)){if(S.att.length&&Math.abs(u-S.att.at(-1).u)>0.45)S.att=[];S.att.push({u,dt});S.lastSt=null}else S.att=[];
+  if(u!=null&&(!mustPluck||S.sawOnset)){if(S.att.length){const vs=S.att.map(p=>p.u).sort((a,b)=>a-b),md=vs[vs.length>>1];if(Math.abs(u-md)>(I().kind=='voice'||I().kind=='wind'?1.2:0.45))S.att=[]}/* V34: vibrato (up to about ±1 half step) no longer restarts the hold */S.att.push({u,dt});S.lastSt=null}else S.att=[];
   const held=S.att.reduce((a,p)=>a+p.dt,0);
   if(held>=200){S.silent=0;const us=S.att.map(p=>p.u).sort((a,b)=>a-b),u0=us[us.length>>1],c=centsOff(u0,tgt(n)),ok=Math.abs(c)<=LV[S.lv].tol;
    if(n.syl)n.lc=Array(n.syl.length+(n.cont?2:0)).fill(ok?'g':'r');n.res=ok?1:2;if(Math.abs(c)<600){n.cs=Math.abs(c);n.ct=1}if(I().kind=='voice')S.vs.push({u:u0,t:tgt(n),d:held/1000,i:S.idx});S.lastSt=ok?'ok':'off';S.lastC=c;
@@ -613,9 +655,14 @@ function finish(){if(S.done)return;S.done=true;addUse();S.running=false;S.phase=
    d<0?`<div class="sCmp" style="color:var(--red)">▼ <b>${-d} fewer note${d<-1?'s':''}</b> than last run (${lh} → ${h})</div>`:
    `<div class="sCmp" style="color:var(--dim)">● Same as last run (${h})</div>`}
  const brk=useBreak();
+ // V34: Fun auto-speed report, and the next run of this song starts at today's ending speed
+ let auto='';if(S.lv=='fun'&&S.mode=='play'){try{sessionStorage.setItem('mt-rate-'+S.song,S.rate)}catch(e){}
+  const sp=r=>Math.round(100/r);if(S.rateMax>1.001||S.rate0>1.001)auto=`<p class="sRg">🐢 <b>Auto-speed:</b> ${S.rateMax>S.rate0+0.001?`you sang a little behind the music, so it slowed down to ${sp(S.rateMax)}% speed to help you learn the song. No points lost.`:`started at ${sp(S.rate0)}% speed from your last run.`} ${S.rate<1.001?'You caught up: it ended back at <b>full speed</b>! 🎉':`It ended at <b>${sp(S.rate)}%</b>. Keep practising and it will creep back up to full speed.`}</p>`}
+ auto+=vibReport();
+ if(S.leakLoud)auto+='<p class="sRg">🎧 The tune sounded loud in the microphone, like it came from a speaker. Earbuds work much better.</p>';
  const cents=avg!=null?`<p style="margin:4px 0">On average you were <b>${Math.round(avg)} cents</b> off, which is about <b>${Math.round(avg)}% of a half step</b>. ${avg<=10?'That is very close.':avg<=25?'Pretty close.':avg<=50?'Getting there.':'Lots of room to grow.'}</p>`:'';
  $('summary').innerHTML=`<button class="sX" id="sClose" aria-label="Close">✕</button><h3 style="margin:2px 0">🎵 Done! <span class="lead" style="font-size:15px;font-weight:400">${SONGS[S.song].n}</span></h3>
-<div class="sScore"><b>${h} / ${N}</b><span>notes on pitch</span><b>${pct}%</b></div>${cmp}${brk}
+<div class="sScore"><b>${h} / ${N}</b><span>notes on pitch</span><b>${pct}%</b></div>${cmp}${brk}${auto}
 <p class="lead" style="margin:2px 0 6px;text-align:center">${LV[S.lv].name} level · ${next}</p>`+vr.tip+
   `<div class="row" style="justify-content:center"><button class="btn big" id="sAgain">↻ Try again</button><button class="btn" id="sNext">${nextLabel()}</button><button class="btn" id="sPick">☰ Pick another song</button></div>`+
   (S.mode=='play'&&pct<80&&+$('tempo').value>40?`<p class="sRg">Notes going by too fast? <button class="btn" id="sSlow">🐢 Slow it down 10% (${$('tempo').value} → ${Math.max(40,Math.round(+$('tempo').value*0.9))} beats a minute)</button></p>`:'')+
@@ -865,7 +912,7 @@ function drawLane(g,W,H,now){if(!S.notes.length)return;const ms=S.notes.map(tgt)
   if(i==ci){g.strokeStyle='#fff';g.lineWidth=2;g.stroke()}
   if($('names').checked&&w>24&&rowH>11){g.fillStyle='#1b1400';g.font='600 11px system-ui,sans-serif';g.fillText(letter(tgt(n)),X+5,yy+rowH*0.62)}});
  playLine(g,ph,H);
- const n=S.notes[Math.max(0,ci)],ref=n?tgt(n):(lo+hi)/2,pps=S.mode=='play'&&S.running?px/spb():140;
+ const n=S.notes[Math.max(0,ci)],ref=n?tgt(n):(lo+hi)/2,pps=S.mode=='play'&&S.running?px/kNow():140;
  g.lineWidth=4;g.lineCap='round';let prev=null;
  for(const p of S.trail){if(p.m==null){prev=null;continue}let m=p.m;if($('anyOct').checked)m+=12*Math.round((ref-m)/12);
   const X=ph-(now-p.t)/1000*pps,yy=y(m);if(prev){g.strokeStyle=p.st=='ok'?'#5fd38d':p.st=='off'?'#e0464b':'#cfd8d3';g.beginPath();g.moveTo(prev[0],prev[1]);g.lineTo(X,yy);g.stroke()}prev=[X,yy]}
