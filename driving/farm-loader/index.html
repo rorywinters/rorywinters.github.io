@@ -12,7 +12,10 @@
      the view of the bale. So you should at least make that kind of a grid" + "You can also make that one zoom".
      Clamp stops on the bale, grid back frame, camera zoom / drag / RESET VIEW (see sim.js).
      bl7 (Dec 4 2026) - Rory: "It's really hard to see the percent level on the bucket" -> big GRAPPLE ANGLE gauge (#angGauge);
-     loader can't get stuck; clamp re-measured for 4x5 bales; pickup steps explained. -->
+     loader can't get stuck; clamp re-measured for 4x5 bales; pickup steps explained.
+     bl10 (Dec 4 2026) - Rory: "We should take a look at what we can get rid of off the screen so that it's not cluttering up the screen
+     and you can have a better view" -> declutter.js + the bl10 DECLUTTER CSS: MORE menu, CLEAN VIEW (F), one-line lesson box, dash strip,
+     small angle badge, bigger phone joystick ("twice as big ... a little bit higher"). -->
 <link rel="icon" href="/favicon.ico?v=3d" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png?v=3d">
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png?v=3d">
@@ -200,6 +203,86 @@
     #rotate h2 { color: #ffd84a; }
   }
   body #rrNewBuild { top: 46px; bottom: auto; }
+
+  /* ===== bl10 DECLUTTER (Rory, Dec 4 2026: "what we can get rid of off the screen so that it's not cluttering up the screen and you
+     can have a better view"). declutter.js sets body.dc and the state classes; nothing below applies without it. ===== */
+  /* top bar: ⋯ MORE menu, CLEAN VIEW button, MISTAKES (0) hidden until there is one */
+  #dcMore { position: fixed; z-index: 26; display: flex; flex-direction: column; gap: 5px; padding: 6px; background: rgba(24,27,32,.97); border: 2px solid #3a4b63; border-radius: 10px; box-shadow: 0 4px 16px rgba(0,0,0,.5); }
+  #dcMore button { font-size: 14px; padding: 8px 12px; text-align: left; background: #3a3f46; white-space: nowrap; }
+  #dcMore button.on { background: #15803d; }
+  #dcMore .short { display: none; } #dcMore .long, #dcMore .lbl2 { display: inline; }
+  body.touch #dcMore kbd { display: none; }
+  #cleanBtn .vs { font-size: .85em; color: #9aa6b4; } #cleanBtn.on { background: #6d28d9; } #cleanBtn.on .vs { color: #fff; }
+  body.dc #mistBtn.dcZero { display: none; }
+  @media (max-width: 1000px) { body.dc #dcMoreBtn .lbl2 { display: none; } }
+  /* CLEAN VIEW: once the tractor is live, only the controls stay (Home, Back, Share, version, VIEW, CLEAN, ⋯, timer, steering,
+     throttle, joystick, clamp, shuttle / belt / park, warnings, mistake tips, start-step arrows). A pulsing gauge still shows. */
+  body.dcClean.dcLive #goal, body.dcClean.dcLive #dash, body.dcClean.dcLive #miniDash, body.dcClean.dcLive #baleRead, body.dcClean.dcLive #beLabel,
+  body.dcClean.dcLive #lessonBtn, body.dcClean.dcLive #vocabBtn, body.dcClean.dcLive #birdBtn, body.dcClean.dcLive #ptsChip, body.dcClean.dcLive #mistBtn,
+  body.dcClean.dcLive .top .siteNav a.gc, body.dcClean.dcLive #joyName { display: none !important; }
+  body.dcClean.dcLive:not(.dcPulse) #angGauge { display: none !important; }
+  body.dcClean.dcLive.dcTgt #dash { display: flex !important; }
+  /* lesson box: one line (tap to open). Full until the tractor is live and for 8 s after each new step. */
+  body.dc #goal { pointer-events: auto; cursor: pointer; }
+  body.dc:not(.dcGoalOpen) #goal { padding: 3px 10px; display: flex; gap: 8px; align-items: baseline; }
+  body.dc:not(.dcGoalOpen) #goalHint { display: none; }
+  body.dc:not(.dcGoalOpen) #goalStep { white-space: nowrap; flex: none; }
+  body.dc:not(.dcGoalOpen) #goalText { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 1; }
+  body.dc:not(.dcGoalOpen) #goal::after { content: '▾'; color: #8fb3e0; font-size: 12px; flex: none; }
+  /* bale distance: hidden while it only says "none ahead" */
+  body.dc.dcNoBale #baleRead { display: none !important; }
+  /* GRAPPLE ANGLE: a small badge unless the loader is in use (moving, near / holding a bale, a step needs it). Tap it to keep it big. */
+  #dcAng { display: none; font: 900 14px/1 system-ui, sans-serif; } #dcAng.g { color: #4dff66; } #dcAng.y { color: #ffc23a; } #dcAng.r { color: #ff6b5e; }
+  body.dc #angGauge { pointer-events: auto; cursor: pointer; }
+  body.dc.dcAngSmall #angGauge { width: auto !important; height: auto !important; padding: 5px 9px; }
+  body.dc.dcAngSmall #angGauge canvas { display: none; } body.dc.dcAngSmall #dcAng { display: block; }
+  /* dash: a thin strip (tap for the full dash) */
+  body.dc #dash { pointer-events: auto; cursor: pointer; }
+  body.dc.dcDashC #dash { display: flex; flex-wrap: wrap; align-items: center; column-gap: 12px; row-gap: 0; padding: 3px 9px; min-width: 0; font-size: 12px; line-height: 1.35; }
+  body.dc.dcDashC #dash .row { gap: 6px; align-items: baseline; }
+  body.dc.dcDashC #dash .big { font-size: 16px; }
+  body.dc.dcDashC #dash .r3, body.dc.dcDashC #dash .r7, body.dc.dcDashC #dash .rT:empty { display: none; }
+  body.dc.dcDashC #dash .rT { flex-basis: 100%; }
+  body.dc.dcDashC:not(.dcUse) #dash .r4 { display: none; }
+  body.dc.dcDashC:not(.dcStabBad) #dash .r6 { display: none; }
+  body.dc.dcDashC #dash .r1[data-b="0"] #dBelt, body.dc.dcDashC #dash .r1[data-p="0"] #dPark { display: none; }
+  body.dc.dcDashC #dash .r1[data-b="0"][data-p="0"] { display: none; }
+  body.dc.dcDashC #dash .r6 { font-size: 12px !important; }
+  /* laptop: gauge sits just above the dash strip; bird's-eye picture lifted clear of it */
+  body.dc:not(.touch).dcDashC #angGauge { bottom: 50px; }
+  body.dc:not(.touch).dcDashC #beLabel { bottom: 50px; }
+  body.dc:not(.touch).dcDashC.birdBig #beLabel { bottom: 50px; }
+  /* phones / tablets: the dash strip sits low between the steering and the joystick; no second mini dash */
+  body.dc #miniDash { display: none !important; }
+  body.dc.touch #dash { display: block; left: 200px; right: auto; bottom: 8px; transform: none; max-width: calc(100vw - 210px - var(--joyW, 330px)); }
+  body.dc.touch.dcDashC #dash { display: flex; }
+  body.dc.touch.pdL #dash { left: 266px; max-width: calc(100vw - 276px - var(--joyW, 270px)); }
+  @media (min-height: 521px) { body.dc.touch #dash { left: 230px; } }
+  /* phone: no steering pad once TURN TO STEER is on and zeroed (rule 20), except in the walk-around; slider on the left moves them over */
+  body.dc.pdZeroed:not(.walking) #steerPad { display: none; }
+  body.dc.touch.pdL #steerPad, body.dc.touch.pdL #tBtns { left: 76px; }
+  /* phone: mistake tip under the top bar in the middle (clear of the joystick and CLAMP) */
+  @media (max-height: 520px) { body.dc.touch #tipBox { right: auto; left: 50%; transform: translateX(-50%); top: 74px; width: min(380px, 46vw); font-size: 12px; padding: 5px 9px; } }
+  /* phone: gauge beside the bird's-eye picture, not on the dash strip */
+  @media (max-height: 520px) { body.dc.touch.birdOn #angGauge, body.dc.touch.birdOn.pdL #angGauge { left: 208px; top: auto; bottom: 46px; } body.dc.touch.birdOn.pdL #angGauge { left: 274px; }
+    body.dc.touch.pdL #beLabel { left: 76px; right: auto; top: 88px; }
+    #dcMore { display: grid; grid-template-columns: auto auto; } #dcMore button { font-size: 13px; padding: 7px 10px; } }
+  /* LOADER JOYSTICK on phones / tablets (Rory: "twice as big ... a little bit higher"): ~2x, lifted off the bottom edge, clear of the
+     throttle slider; CLAMP set well apart, up and to the left, so a thumb on the stick can't land on it. Cross lines show the 4 moves. */
+  body.dc.touch { --joy: min(236px, 54vh); --joyW: calc(var(--joy) + 96px); }
+  body.dc.touch #joyWrap { width: var(--joy); right: 84px; bottom: 26px; }
+  body.dc.touch:not(.pdSlider) #joyWrap, body.dc.touch.pdL #joyWrap { right: 14px; }
+  body.dc.touch:not(.pdSlider), body.dc.touch.pdL { --joyW: calc(var(--joy) + 26px); }
+  body.dc.touch #joy { width: var(--joy); height: var(--joy); border-width: 3px; background: radial-gradient(circle, rgba(30,34,40,.55) 0 14%, rgba(30,34,40,.75) 15%); }
+  body.dc.touch #joy::before, body.dc.touch #joy::after { content: ''; position: absolute; background: rgba(255,255,255,.22); pointer-events: none; border-radius: 2px; }
+  body.dc.touch #joy::before { left: 10%; right: 10%; top: 50%; height: 4px; margin-top: -2px; }
+  body.dc.touch #joy::after { top: 10%; bottom: 10%; left: 50%; width: 4px; margin-left: -2px; }
+  body.dc.touch #joy .ax { font-size: 13px; z-index: 1; }
+  body.dc.touch #joyKnob { width: 72px; height: 72px; margin: -36px 0 0 -36px; z-index: 2; }
+  body.dc.touch #joyKnob::after { font-size: 15px; }
+  body.dc.touch #joyName { font-size: 11px; margin-bottom: 2px; }
+  body.dc.touch #joyBtns { position: absolute; right: calc(100% + 22px); top: 4px; margin: 0; }
+  body.dc.touch #joyBtns button, body.dc.touch #clampBtn { font-size: 15px; padding: 12px 14px; min-width: 84px; border: 2px solid rgba(255,255,255,.5); }
 </style>
 <script type="importmap">
 { "imports": { "three": "../../assets/three/three.module.min.js" } }
@@ -279,9 +362,10 @@
   <h4>Game controller (USB or Bluetooth)</h4>
   <div id="padTest">No controller found. Plug one in (or turn on Bluetooth) and press any button.</div>
   <div class="help" style="border-top:0;padding-top:0">Left stick = steer · RT = throttle · LT = brake · RIGHT STICK = loader joystick (up = lower, down = raise, left = curl, right = dump) · A = clamp · B = shuttle F / R · X = seatbelt · Y = view · LB / RB = look left / right · D-pad down = park brake · D-pad up = horn · Back = vocab · Start = pause (and START / answer 1 on the cards)</div>
-  <div class="help keys"><b>Keys:</b> W throttle · S brake · A D steer · R shuttle forward / reverse · Space park brake · B seatbelt · I raise the loader · K lower · J curl back · L dump · C clamp · H horn · &larr; &rarr; look left / right · V view (cab / chase / side / bird's-eye) · X other side · + / − zoom · 0 reset view · U bird's-eye picture · T see-through grapple · Y walk-around · G vocab · Backspace reset · P pause · M mistakes · Esc settings</div>
-  <div class="help"><b>Camera:</b> press VIEW to go through CAB, CHASE, SIDE (beside the loader, level with the tines: best for judging the gap to the bale; OTHER SIDE swaps left / right) and BIRD'S-EYE (straight down). To zoom in or out, scroll the mouse wheel (phone: pinch with two fingers). To move the view, drag on an empty part of the screen (phone: one finger): in CAB view you look around, in the other views you move around the tractor. Each view remembers its zoom. To put it back, press RESET VIEW (top right) or double-click / double-tap the screen. BIRD'S-EYE (top bar) also shows a small picture from above, like the forklift. <b>WALK-AROUND</b> (top bar, or on the lesson's start card) pauses the drive so you can walk round the tractor on foot and read the names of the parts. <span class="keys"><b>Shortcut:</b> V view, X other side, + / − zoom, 0 reset view, U bird's-eye picture, Y walk-around</span></div>
+  <div class="help keys"><b>Keys:</b> W throttle · S brake · A D steer · R shuttle forward / reverse · Space park brake · B seatbelt · I raise the loader · K lower · J curl back · L dump · C clamp · H horn · &larr; &rarr; look left / right · V view (cab / chase / side / bird's-eye) · X other side · + / − zoom · 0 reset view · U bird's-eye picture · T see-through grapple · Y walk-around · G vocab · F clean view · Backspace reset · P pause · M mistakes · Esc settings</div>
+  <div class="help"><b>Camera:</b> press VIEW to go through CAB, CHASE, SIDE (beside the loader, level with the tines: best for judging the gap to the bale; OTHER SIDE swaps left / right) and BIRD'S-EYE (straight down). To zoom in or out, scroll the mouse wheel (phone: pinch with two fingers). To move the view, drag on an empty part of the screen (phone: one finger): in CAB view you look around, in the other views you move around the tractor. Each view remembers its zoom. To put it back, press RESET VIEW (top right) or double-click / double-tap the screen. BIRD'S-EYE (top bar) also shows a small picture from above, like the forklift. <b>WALK-AROUND</b> (the &#8943; MORE menu in the top bar, or on the lesson's start card) pauses the drive so you can walk round the tractor on foot and read the names of the parts. <span class="keys"><b>Shortcut:</b> V view, X other side, + / − zoom, 0 reset view, U bird's-eye picture, Y walk-around</span></div>
   <div class="help"><b>How to pick up a round bale</b> (with this bale grapple): come at the bale's <b>round side</b> (the curved side, not the flat end), square to it and lined up with its middle. Lower the tines <b>flat on the ground</b> (GRAPPLE ANGLE green, 0°). Drive in slowly so the tines slide in <b>low, under the bottom of the bale</b> until it touches the frame. Close the <b>top clamp</b>, lift a little (knee height) and curl back. Farmers get a grapple that fits their bales: this one is sized for standard <b>4x5 round bales</b> (1.2 m wide, 1.5 m across): 1.5 m wide with 1.25 m tines.</div>
+  <div class="help"><b>A clearer view:</b> the lesson box shrinks to one line once you are driving (tap it to read the hint), the dash is a thin strip at the bottom (tap it for the full dash), and the grapple angle is a small badge until you use the loader (tap it to keep it big). <b>CLEAN VIEW</b> (top bar) hides all the boxes once the tractor is going, so only the controls are left; press it again to bring them back. WALK-AROUND, KEYS, RESET and SETTINGS are in the &#8943; MORE menu.<span class="keys"> <b>Shortcut:</b> F clean view.</span></div>
   <div class="help"><b>Grapple angle</b> (left side): a side-view picture of the grapple that tilts with it. 0° = tines level. Green = within 5° of level, yellow = a bit off, red = far off. It pulses when a step needs the tines level.</div>
   <div class="help"><b>The loader joystick</b> (right hand in a real tractor): push it FORWARD to lower the loader, pull it BACK to raise it, LEFT to curl the attachment back, RIGHT to dump it forward. The button on top opens and closes the grapple's top clamp.</div>
   <div class="help"><b>Safety rules in this simulator</b> (simplified from Canadian farm safety guidance, not a full course): wear the seatbelt (the ROPS only protects you if you stay in the seat) · carry bales LOW (about knee height) and go slow · never turn fast with a load · clamp the bale before you lift it · keep the loader down near power lines · stop when a person is near the loader · don't drive across a steep slope with a load up · lower the loader to the ground before you park.</div>
@@ -325,8 +409,9 @@
 <script src="/assets/tilt.js?v=2"></script>
 <script src="/assets/phonedrive.js?v=10"></script>
 <script src="/assets/haptics.js?v=1"></script>
-<script>window.RR_BUILD = '20261204-bl8';</script>
-<script type="module" src="sim.js?v=bl8"></script>
+<script>window.RR_BUILD = '20261204-bl10';</script>
+<script type="module" src="sim.js?v=bl10"></script>
+<script src="declutter.js?v=bl10" defer></script>
 <script src="buildcheck.js?v=1"></script>
 <script src="/assets/tester.js?v=4"></script>
 <script src="/assets/simshare.js?v=1" defer></script>
