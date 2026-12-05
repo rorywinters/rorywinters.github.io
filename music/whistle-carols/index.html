@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<!-- WHISTLE CAROLS - SIMULATOR PAGE - V1 (Program WC-1, DRAFT, Dec 5 2026). Whistling pitch trainer: listens on the mic, compares to a public-domain carol melody. No outside code. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whistle Carols</title>
+<link rel="icon" href="/favicon.ico?v=3d" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png?v=3d">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png?v=3d">
+<link rel="manifest" href="/site.webmanifest">
+<style>
+/* VOICE: warm, calm practice tool. IDEA: a carol songbook page at night.
+   PICTURE: scrolling note lane with your whistle drawn as a glowing line.
+   COLOUR: pine green ground, candle gold notes, holly red for misses. TYPE: Georgia italic title, system UI font.
+   LAYOUT: title, lane, readout, controls; settings folded below. */
+:root{color-scheme:dark;--bg:#0f2a1f;--panel:#163a2b;--ink:#f4efe2;--dim:#a9c2b3;--gold:#f2c14e;--red:#e0464b;--green:#5fd38d;--line:#24503d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,'Segoe UI',Roboto,sans-serif;overflow-x:clip}
+button,select,input{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:44px max(4vw,14px) 6px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+h1{font:italic 700 clamp(30px,6vw,46px)/1.05 Georgia,'Times New Roman',serif;margin:0;color:var(--gold)}
+.pn{font-size:13px;color:var(--dim)}
+</style>
+<header><h1>Whistle Carols</h1><span class="pn">Program WC-1 · pitch trainer for whistling</span></header>
+
+<style>
+.wrap{padding:6px max(4vw,14px) 20px;max-width:1100px;margin:auto}
+.fig{position:relative;height:clamp(240px,42vh,380px);background:#0a1f17;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%}
+.read{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.box{background:var(--panel);border-radius:12px;padding:8px 12px}
+.box b{display:block;font-size:clamp(22px,5vw,32px);line-height:1.1;font-weight:600}
+.box span{font-size:13px;color:var(--dim)}
+#status{text-align:center;font-size:clamp(20px,4.5vw,28px);font-weight:600;min-height:1.5em;margin:4px 0 8px}
+</style>
+<div class="wrap">
+<div class="fig"><canvas id="cv"></canvas></div>
+<div id="status">Press “Start whistling” to begin</div>
+<div class="read">
+ <div class="box"><span>Target note</span><b id="rTarget">–</b></div>
+ <div class="box"><span>You</span><b id="rYou">–</b></div>
+ <div class="box"><span id="rLbl">Notes done</span><b id="rScore">0 / 0</b></div>
+</div>
+
+<style>
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.btn{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.btn:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn.big{background:var(--gold);color:#1b1400;border-color:var(--gold);font-weight:600}
+.btn.on{background:var(--red);border-color:var(--red);color:#fff}
+select{min-height:44px;border-radius:10px;padding:6px 10px;background:var(--panel);color:var(--ink);border:1px solid var(--line);font-size:16px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{min-height:44px;padding:8px 14px;border:0;background:transparent;color:var(--dim);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--gold);color:#1b1400;font-weight:600}
+</style>
+<div class="row">
+ <select id="song" aria-label="Carol"></select>
+ <div class="seg" role="group" aria-label="Mode">
+  <button id="mFollow" aria-pressed="true">Practice</button><button id="mPlay" aria-pressed="false">Play-along</button>
+ </div>
+</div>
+<div class="row">
+ <button class="btn big" id="bMic">Start whistling</button>
+ <button class="btn" id="bListen">▶ Hear the carol</button>
+ <button class="btn" id="bNote">Hear this note</button>
+ <button class="btn" id="bRestart">Restart</button>
+</div>
+
+<style>
+details{background:var(--panel);border-radius:12px;padding:6px 14px;margin:12px 0}
+summary{cursor:pointer;min-height:40px;display:flex;align-items:center;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 18px;padding:6px 0 10px}
+label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--dim)}
+label.ck{flex-direction:row;align-items:center;gap:10px;color:var(--ink);font-size:15px}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--gold)}
+input[type=range]{accent-color:var(--gold)}
+.kr{display:flex;gap:8px;align-items:center}.kr b{min-width:3em;text-align:center;color:var(--ink)}
+ul{margin:4px 0 10px;padding-left:20px}li{margin:4px 0}
+footer{font-size:13px;color:var(--dim);padding-bottom:30px}
+</style>
+<details open>
+ <summary>Settings</summary>
+ <div class="grid">
+  <label>Key shift (semitones)<span class="kr"><button class="btn" id="kDown" aria-label="Key down">−</button><b id="kVal">0</b><button class="btn" id="kUp" aria-label="Key up">+</button></span></label>
+  <label>Octave<select id="oct"><option value="0">Singing octave</option><option value="12" selected>Whistle (1 octave up)</option><option value="24">High whistle (2 up)</option></select></label>
+  <label>How close counts as “on”<select id="tol"><option value="25">Strict (±25 cents)</option><option value="35" selected>Normal (±35 cents)</option><option value="50">Easy (±50 cents)</option></select></label>
+  <label>Play-along tempo: <b id="tVal" style="color:var(--ink)">100</b> bpm<input type="range" id="tempo" min="50" max="150" step="5" value="100"></label>
+  <label class="ck"><input type="checkbox" id="ignOct" checked> Any octave counts</label>
+  <label class="ck"><input type="checkbox" id="match" checked> Match my key (first note sets the key)</label>
+  <label class="ck"><input type="checkbox" id="guide"> Guide tone during play-along (use headphones)</label>
+ </div>
+</details>
+<details>
+ <summary>Tips</summary>
+ <ul>
+  <li><b>Practice</b> waits for you: hold each note steady for a moment and it moves on. For repeated notes, take a tiny break between them.</li>
+  <li><b>Play-along</b> scrolls in time. A note turns green if you were on pitch for at least half of it.</li>
+  <li>The glowing line is your whistle. Green = on the note, red = off, and the gold box is the target.</li>
+  <li>Use headphones for the guide tone, otherwise the mic hears the computer instead of you.</li>
+  <li>Open this page in Chrome or Edge and allow the microphone when asked.</li>
+ </ul>
+</details>
+<footer>All melodies are traditional carols in the public domain. Melodies are simplified to one line.</footer>
+</div>
+
+<script>
+{
+const SONGS=[
+{n:'Jingle Bells',bpm:120,s:'E4:1 E4:1 E4:2 E4:1 E4:1 E4:2 E4:1 G4:1 C4:1.5 D4:.5 E4:4 F4:1 F4:1 F4:1.5 F4:.5 F4:1 E4:1 E4:1 E4:.5 E4:.5 E4:1 D4:1 D4:1 E4:1 D4:2 G4:2 E4:1 E4:1 E4:2 E4:1 E4:1 E4:2 E4:1 G4:1 C4:1.5 D4:.5 E4:4 F4:1 F4:1 F4:1.5 F4:.5 F4:1 E4:1 E4:1 E4:.5 E4:.5 G4:1 G4:1 F4:1 D4:1 C4:4'},
+{n:'Silent Night',bpm:95,s:'G4:1.5 A4:.5 G4:1 E4:3 G4:1.5 A4:.5 G4:1 E4:3 D5:2 D5:1 B4:3 C5:2 C5:1 G4:3 A4:2 A4:1 C5:1.5 B4:.5 A4:1 G4:1.5 A4:.5 G4:1 E4:3 A4:2 A4:1 C5:1.5 B4:.5 A4:1 G4:1.5 A4:.5 G4:1 E4:3 D5:2 D5:1 F5:1.5 D5:.5 B4:1 C5:3 E5:3 C5:1 G4:1 E4:1 G4:1.5 F4:.5 D4:1 C4:6'},
+{n:'Joy to the World',bpm:100,s:'C5:2 B4:1.5 A4:.5 G4:3 F4:1 E4:2 D4:2 C4:3 G4:1 A4:3 A4:1 B4:3 B4:1 C5:3 C5:1 C5:1 B4:1 A4:1 G4:1 G4:1.5 F4:.5 E4:1 C5:1 C5:1 B4:1 A4:1 G4:1 G4:1.5 F4:.5 E4:1 E4:1 E4:1 E4:1 E4:1 E4:.5 F4:.5 G4:3 F4:.5 E4:.5 D4:1 D4:1 D4:1 D4:.5 E4:.5 F4:3 E4:.5 D4:.5 C4:1 C5:2 A4:1 G4:1.5 F4:.5 E4:1 F4:1 E4:2 D4:2 C4:4'},
+{n:'We Wish You a Merry Christmas',bpm:120,s:'G4:1 C5:1 C5:.5 D5:.5 C5:.5 B4:.5 A4:1 A4:1 A4:1 D5:1 D5:.5 E5:.5 D5:.5 C5:.5 B4:1 G4:1 G4:1 E5:1 E5:.5 F5:.5 E5:.5 D5:.5 C5:1 A4:1 G4:.5 G4:.5 A4:1 D5:1 B4:1 C5:3'},
+{n:'Deck the Halls',bpm:110,s:'G4:1.5 F4:.5 E4:1 D4:1 C4:1 D4:1 E4:1 C4:1 D4:.5 E4:.5 F4:.5 D4:.5 E4:1.5 D4:.5 C4:1 B3:1 C4:2 G4:1.5 F4:.5 E4:1 D4:1 C4:1 D4:1 E4:1 C4:1 D4:.5 E4:.5 F4:.5 D4:.5 E4:1.5 D4:.5 C4:1 B3:1 C4:2 D4:1.5 E4:.5 F4:1 D4:1 E4:1.5 F4:.5 G4:1 D4:1 E4:.5 F#4:.5 G4:1 A4:.5 B4:.5 C5:1 B4:1 A4:1 G4:2 G4:1.5 F4:.5 E4:1 D4:1 C4:1 D4:1 E4:1 C4:1 A4:.5 A4:.5 A4:.5 A4:.5 G4:1.5 F4:.5 E4:1 D4:1 C4:2'},
+{n:'Good King Wenceslas',bpm:110,s:'C4:1 C4:1 C4:1 D4:1 C4:1 C4:1 G3:2 A3:1 G3:1 A3:1 B3:1 C4:2 C4:2 C4:1 C4:1 C4:1 D4:1 C4:1 C4:1 G3:2 A3:1 G3:1 A3:1 B3:1 C4:2 C4:2 G4:1 F4:1 E4:1 D4:1 E4:1 D4:1 C4:2 A3:1 G3:1 A3:1 B3:1 C4:2 C4:2 G3:1 G3:1 A3:1 B3:1 C4:1 C4:1 D4:2 G4:1 F4:1 E4:1 D4:1 C4:2 F4:2 C4:4'},
+{n:'The First Noel',bpm:110,s:'E4:.5 D4:.5 C4:1.5 D4:.5 E4:.5 F4:.5 G4:2 A4:.5 B4:.5 C5:1 B4:1 A4:1 G4:2 A4:.5 B4:.5 C5:1 B4:1 A4:1 G4:1 A4:1 B4:1 C5:1 G4:1 F4:1 E4:2 E4:.5 D4:.5 C4:1.5 D4:.5 E4:.5 F4:.5 G4:2 A4:.5 B4:.5 C5:1 B4:1 A4:1 G4:2 A4:.5 B4:.5 C5:1 B4:1 A4:1 G4:1 A4:1 B4:1 C5:1 G4:1 F4:1 E4:2 E4:.5 D4:.5 C4:1.5 D4:.5 E4:.5 F4:.5 G4:2 C5:.5 B4:.5 A4:2 A4:1 G4:3 C5:1 B4:1 A4:1 G4:1 A4:1 B4:1 C5:1 G4:1 F4:1 E4:2'}
+];
+const PC={C:0,D:2,E:4,F:5,G:7,A:9,B:11},NM=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+const parse=s=>{let b=0;return s.trim().split(/\s+/).map(t=>{const m=t.match(/^([A-G])(#|b)?(-?\d):([\d.]+)$/);const midi=12*(+m[3]+1)+PC[m[1]]+(m[2]=='#'?1:m[2]=='b'?-1:0),d=parseFloat(m[4]);const n={m:midi,b,d,res:0,on:0,tot:0};b+=d;return n})};
+const nm=m=>{const r=Math.round(m);return NM[((r%12)+12)%12]+(Math.floor(r/12)-1)};
+const $=id=>document.getElementById(id);
+const S={song:0,notes:[],mode:'follow',idx:0,shift:0,keySet:false,hold:0,needBreak:false,breakMs:0,running:false,start:0,pos:0,disp:0,trail:[],pitch:null,hist:[],done:false};
+let ctx=null,an=null,fbuf=null,stream=null,guideNodes=[];
+
+SONGS.forEach((s,i)=>$('song').insertAdjacentHTML('beforeend',`<option value="${i}">${s.n}</option>`));
+const tgt=n=>n.m+ +$('oct').value+S.shift;
+const tol=()=>+$('tol').value;
+function load(){
+ S.notes=parse(SONGS[S.song].s);S.idx=0;S.hold=0;S.needBreak=false;S.done=false;S.trail=[];S.pos=0;S.disp=0;S.running=false;stopGuide();
+ if($('match').checked)S.keySet=false;
+ $('tempo').value=SONGS[S.song].bpm;$('tVal').textContent=SONGS[S.song].bpm;
+ if(S.mode=='play'&&stream)startPlay();
+ updRead();setStatus(stream?(S.mode=='follow'?'Whistle the first note':'Get ready…'):'Press “Start whistling” to begin');
+}
+function setStatus(t,c){$('status').textContent=t;$('status').style.color=c||'var(--ink)'}
+function updRead(){
+ const n=S.notes[S.mode=='follow'?S.idx:curIdx()];
+ $('rTarget').textContent=n?nm(tgt(n)):'–';
+ $('kVal').textContent=(S.shift>0?'+':'')+S.shift;
+ if(S.mode=='follow'){$('rLbl').textContent='Notes done';$('rScore').textContent=S.idx+' / '+S.notes.length}
+ else{const f=S.notes.filter(x=>x.res);$('rLbl').textContent='Notes hit';$('rScore').textContent=f.filter(x=>x.res==1).length+' / '+S.notes.length}
+}
+const spb=()=>60/+$('tempo').value;
+function curIdx(){return S.notes.findIndex(n=>S.pos>=n.b&&S.pos<n.b+n.d)}
+
+function ac(){if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();if(ctx.state=='suspended')ctx.resume();return ctx}
+function tone(midi,t0,dur,vol){const c=ac(),o=c.createOscillator(),g=c.createGain(),l=c.createOscillator(),lg=c.createGain();
+ o.type='sine';o.frequency.value=440*2**((midi-69)/12);l.frequency.value=5.5;lg.gain.value=o.frequency.value*0.006;l.connect(lg).connect(o.frequency);
+ g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+0.03);g.gain.setValueAtTime(vol,t0+Math.max(0.04,dur-0.06));g.gain.linearRampToValueAtTime(0,t0+dur);
+ o.connect(g).connect(c.destination);o.start(t0);l.start(t0);o.stop(t0+dur+0.02);l.stop(t0+dur+0.02);return o}
+function stopGuide(){guideNodes.forEach(o=>{try{o.stop()}catch(e){}});guideNodes=[]}
+function playSong(vol,delay){const c=ac(),t=c.currentTime+delay,k=spb();S.notes.forEach(n=>guideNodes.push(tone(tgt(n),t+n.b*k,n.d*k*0.95,vol)))}
+
+async function startMic(){
+ if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;$('bMic').textContent='Start whistling';$('bMic').classList.remove('on');S.running=false;stopGuide();setStatus('Microphone off');return}
+ try{const c=ac();stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+  const src=c.createMediaStreamSource(stream);an=c.createAnalyser();an.fftSize=4096;an.smoothingTimeConstant=0;src.connect(an);fbuf=new Float32Array(an.frequencyBinCount);
+  $('bMic').textContent='Stop';$('bMic').classList.add('on');load();
+ }catch(e){setStatus('Microphone blocked. Open this page in Chrome and allow the mic.','var(--red)')}
+}
+function startPlay(){stopGuide();S.notes.forEach(n=>{n.res=0;n.on=0;n.tot=0});S.done=false;S.running=true;S.start=ac().currentTime+4*spb();
+ for(let i=0;i<4;i++)tone(96,ac().currentTime+i*spb(),0.05,0.15);if($('guide').checked)playSong(0.12,4*spb())}
+
+function detect(){
+ if(!an)return null;an.getFloatFrequencyData(fbuf);const bh=ctx.sampleRate/an.fftSize,lo=Math.floor(350/bh),hi=Math.ceil(5000/bh);
+ let mi=lo,mx=-Infinity,sum=0;for(let i=lo;i<=hi;i++){const v=fbuf[i];sum+=v;if(v>mx){mx=v;mi=i}}
+ const mean=sum/(hi-lo+1);if(mx<-72||mx-mean<24)return null;
+ const a=fbuf[mi-1],b=fbuf[mi],c=fbuf[mi+1],d=a-2*b+c,p=d?0.5*(a-c)/d:0;const f=(mi+p)*bh;return 69+12*Math.log2(f/440)}
+function centsOff(u,t){let d=(u-t)*100;if($('ignOct').checked)d=((d%1200)+1800)%1200-600;return d}
+
+let last=performance.now();
+function tick(now){
+ const dt=now-last;last=now;
+ let raw=detect();S.hist.push(raw);if(S.hist.length>3)S.hist.shift();
+ const v=S.hist.filter(x=>x!=null);S.pitch=v.length>=2?v.sort((a,b)=>a-b)[Math.floor(v.length/2)]:null;
+ const u=S.pitch;let st=null;
+ if(stream){
+  if(S.mode=='follow')followStep(u,dt);else playStep(u);
+ }
+ $('rYou').textContent=u!=null?nm(u):'–';
+ S.trail.push({t:now,m:u,st:S.lastSt});S.trail=S.trail.filter(p=>now-p.t<4000);
+ draw(now);requestAnimationFrame(tick);
+}
+function followStep(u,dt){
+ const n=S.notes[S.idx];S.pos=n?n.b:S.pos;
+ if(!n){S.lastSt=null;return}
+ if(u==null){S.hold=0;S.breakMs+=dt;if(S.breakMs>60)S.needBreak=false;S.lastSt=null;setStatus('Listening…','var(--dim)');return}
+ if($('match').checked&&!S.keySet&&S.idx==0){S.hold+=dt;if(S.hold>300){S.shift=((Math.round(u-(n.m+ +$('oct').value))%12)+18)%12-6;S.keySet=true;advance()}S.lastSt='ok';setStatus('Setting your key…','var(--gold)');return}
+ const c=centsOff(u,tgt(n));const ok=Math.abs(c)<=tol();S.lastSt=ok?'ok':'off';
+ if(S.needBreak){if(!ok){S.breakMs+=dt;if(S.breakMs>60)S.needBreak=false}setStatus('Take a tiny break, then the same note again','var(--gold)');return}
+ if(ok){S.hold+=dt;setStatus('On the note ✓','var(--green)');if(S.hold>=220)advance()}
+ else{S.hold=0;S.breakMs=0;setStatus(c>0?`A bit high (${Math.round(c)}¢) — come down`:`A bit low (${Math.round(-c)}¢) — go up`,'var(--red)')}
+}
+function advance(){const n=S.notes[S.idx];n.res=1;S.idx++;S.hold=0;S.breakMs=0;const nx=S.notes[S.idx];
+ S.needBreak=!!nx&&tgt(nx)==tgt(n);updRead();if(!nx){S.done=true;setStatus('🎄 Carol complete! Well whistled.','var(--gold)')}}
+function playStep(u){
+ if(!S.running){S.lastSt=null;return}
+ S.pos=(ctx.currentTime-S.start)/spb();
+ if(S.pos<0){setStatus('Count-in: '+Math.ceil(-S.pos),'var(--gold)');S.lastSt=null;return}
+ S.notes.forEach(n=>{if(!n.res&&S.pos>=n.b+n.d)n.res=n.tot&&n.on/n.tot>=0.5?1:2});
+ const i=curIdx();
+ if(i<0){const end=S.notes.at(-1);if(S.pos>end.b+end.d){S.running=false;const h=S.notes.filter(x=>x.res==1).length;setStatus(`Done! ${Math.round(100*h/S.notes.length)}% of notes on pitch`,'var(--gold)');updRead()}return}
+ const n=S.notes[i];n.tot++;
+ if(u==null){S.lastSt=null;setStatus('Whistle now!','var(--dim)')}
+ else{const c=centsOff(u,tgt(n)),ok=Math.abs(c)<=tol();if(ok)n.on++;S.lastSt=ok?'ok':'off';setStatus(ok?'On the note ✓':c>0?'A bit high':'A bit low',ok?'var(--green)':'var(--red)')}
+ updRead();
+}
+
+const cv=$('cv'),g=cv.getContext('2d');
+function draw(now){
+ const r=cv.getBoundingClientRect(),dpr=devicePixelRatio||1;if(cv.width!=Math.round(r.width*dpr)||cv.height!=Math.round(r.height*dpr)){cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr)}
+ const W=r.width,H=r.height;g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
+ if(!S.notes.length)return;
+ const ms=S.notes.map(tgt),lo=Math.min(...ms)-3,hi=Math.max(...ms)+3,y=m=>H-10-(m-lo)/(hi-lo)*(H-20),rowH=(H-20)/(hi-lo);
+ for(let m=Math.ceil(lo);m<=hi;m++){g.fillStyle=[1,3,6,8,10].includes(((m%12)+12)%12)?'rgba(255,255,255,.025)':'rgba(255,255,255,.05)';g.fillRect(0,y(m)-rowH/2,W,rowH-1);
+  if(m%12==0){g.fillStyle='#6f9483';g.font='12px system-ui,sans-serif';g.fillText(nm(m),6,y(m)+4)}}
+ const px=W<520?56:84,ph=W*0.3,pps=S.mode=='play'?px/spb():140;
+ S.disp+= (S.pos-S.disp)*(S.mode=='follow'?0.15:1);
+ S.notes.forEach((n,i)=>{const x=ph+(n.b-S.disp)*px,w=n.d*px-4;if(x>W||x+w<0)return;const yy=y(tgt(n))-rowH*0.45;
+  const cur=S.mode=='follow'?i==S.idx:(S.pos>=n.b&&S.pos<n.b+n.d);
+  g.fillStyle=n.res==1?'#5fd38d':n.res==2?'#e0464b':cur?'#f2c14e':'rgba(242,193,78,.35)';
+  g.beginPath();g.roundRect(x,yy,Math.max(w,6),rowH*0.9,5);g.fill();
+  if(cur){g.strokeStyle='#fff';g.lineWidth=2;g.stroke()}
+  if(w>28&&rowH>12){g.fillStyle='#1b1400';g.font='600 11px system-ui,sans-serif';g.fillText(nm(tgt(n)).replace(/-?\d+$/,''),x+5,yy+rowH*0.62)}});
+ g.strokeStyle='rgba(255,255,255,.5)';g.lineWidth=1;g.beginPath();g.moveTo(ph,0);g.lineTo(ph,H);g.stroke();
+ const n=S.notes[S.mode=='follow'?S.idx:Math.max(0,curIdx())],ref=n?tgt(n):(lo+hi)/2;
+ g.lineWidth=4;g.lineCap='round';let prev=null;
+ for(const p of S.trail){if(p.m==null){prev=null;continue}let m=p.m;if($('ignOct').checked)m+=12*Math.round((ref-m)/12);
+  const x=ph-(now-p.t)/1000*pps,yy=y(m);if(prev){g.strokeStyle=p.st=='ok'?'#5fd38d':p.st=='off'?'#e0464b':'#cfd8d3';g.beginPath();g.moveTo(prev[0],prev[1]);g.lineTo(x,yy);g.stroke()}prev=[x,yy]}
+ if(prev){g.fillStyle='#fff';g.shadowColor='#f2c14e';g.shadowBlur=14;g.beginPath();g.arc(ph,prev[1],7,0,7);g.fill();g.shadowBlur=0}
+}
+
+$('song').onchange=e=>{S.song=+e.target.value;load()};
+const setMode=m=>{S.mode=m;$('mFollow').setAttribute('aria-pressed',m=='follow');$('mPlay').setAttribute('aria-pressed',m=='play');load()};
+$('mFollow').onclick=()=>setMode('follow');$('mPlay').onclick=()=>setMode('play');
+$('bMic').onclick=startMic;
+$('bListen').onclick=()=>{stopGuide();playSong(0.2,0.1)};
+$('bNote').onclick=()=>{const n=S.notes[S.mode=='follow'?S.idx:0];if(n)tone(tgt(n),ac().currentTime+0.05,0.9,0.25)};
+$('bRestart').onclick=load;
+$('kDown').onclick=()=>{S.shift--;S.keySet=true;updRead()};$('kUp').onclick=()=>{S.shift++;S.keySet=true;updRead()};
+$('oct').onchange=updRead;$('tempo').oninput=e=>{$('tVal').textContent=e.target.value};
+$('match').onchange=e=>{S.keySet=!e.target.checked;if(e.target.checked)S.shift=0;updRead()};
+load();requestAnimationFrame(tick);
+(window.StartStepsQ=window.StartStepsQ||[]).push({steps:[{id:'mic',el:'#bMic',need:()=>!stream,text:'Tap <b>Start whistling</b> and allow the microphone.'}]});
+}
+</script>
+<script src="/assets/startsteps.js" defer></script>
+<script src="/assets/newversion.js" defer></script>
+<script src="/assets/nav.js?v=2" defer></script>
+<script src="/assets/simshare.js?v=1" defer></script>
+</body>
+</html>

@@ -17,6 +17,7 @@
     [/^\/driving\/(boat|drone|farm-loader|forklift|haul-truck|pallet-jack|rc-car)\//, null, [T]],
     [/^\/flight\//, 'flight', [T]],
     [/^\/golf\//, 'golf', [T]],
+    [/^\/music\/whistle-carols\//, 'whistle-carols', []],
     [/^\/nomad\/simulator\//, 'nomad', [T]],
     [/^\/robotics\/sumo\//, 'sumo', [T]],
     [/^\/measurement\/area-volume\//, 'area-volume', [T]],
