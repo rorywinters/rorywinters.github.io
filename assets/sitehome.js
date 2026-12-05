@@ -1,5 +1,5 @@
 // ==========================================================
-//  SITE HOME LINKS - V4 (Dec 4, 2026: each simulator stands alone; every way out goes to its own start screen) - V3 - V2 (Dec 3, 2026) - also loads the GoatCounter visit counter
+//  SITE HOME LINKS - V5 (Dec 5, 2026: a page can also mark itself as a simulator with <meta name="sim-root" content="/its/folder/">, so a cached copy of this file can never leave a new simulator out) - V4 (Dec 4, 2026: each simulator stands alone; every way out goes to its own start screen) - V3 - V2 (Dec 3, 2026) - also loads the GoatCounter visit counter
 //  Rory: "I'll start off in my GitHub and then all of a sudden be in the
 //  school GitHub."
 //  If this visit started on the Winters Innovative Solutions site, every
@@ -36,6 +36,8 @@
   // (V3, earlier today, sent simulator Home buttons to the WIS Simulators list. Replaced by this.)
   const simOf = (path) => {      // -> { key, root } for a simulator page, or null
     let m;
+    const sr = document.querySelector('meta[name="sim-root"]'), r0 = sr && sr.content;   // V5: the page says it is a simulator
+    if (r0 && path.startsWith(r0)) return { key: r0, root: r0 };
     if ((m = path.match(/^\/driving\/([^/]+)\//))) {
       const x = m[1];
       if (/^road-ready-moto/.test(x)) return { key: 'moto', root: '/driving/road-ready-moto/' };
