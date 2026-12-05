@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- CAROL TRAINER - SIMULATOR PAGE - V6 (Program CT-6, DRAFT, Dec 5 2026; V6: Humming added (own range and octave); V5: score history per song (better/worse than last round, best, average), small Range button on the song screen (Start cancels it), Octave buttons so a teacher can pick the octave; V4: words sit between the two pictures, live dot on the music staff shows the note you are making (green on, red off, high or low); V3: Find my range (middle, low, high) for whistling and singing, each song placed in the octave/key that fits that range; V2: Fun level plays the tune in your earbuds to sing/whistle/play along with, guide volume slider)
+<!-- CAROL TRAINER - SIMULATOR PAGE - V7 (Program CT-7, DRAFT, Dec 5 2026; V7: Start / Stop / Again button inside the words band, shorter pictures with the phone sideways; V6: Humming added (own range and octave); V5: score history per song (better/worse than last round, best, average), small Range button on the song screen (Start cancels it), Octave buttons so a teacher can pick the octave; V4: words sit between the two pictures, live dot on the music staff shows the note you are making (green on, red off, high or low); V3: Find my range (middle, low, high) for whistling and singing, each song placed in the octave/key that fits that range; V2: Fun level plays the tune in your earbuds to sing/whistle/play along with, guide volume slider)
      One app for whistling, singing, guitar, ukulele (high G, low G, baritone) and piano.
      Play along (moves with the music, Fun / Practice / Expert) or Hear it, then play it (echo, optional by-ear).
      Melodies and lyrics come from /music/songs.js (all public domain). No outside code: Web Audio + microphone only.
@@ -59,7 +59,11 @@ select{min-height:44px;border-radius:10px;padding:6px 10px;background:var(--pane
 .box b{display:block;font-size:clamp(20px,4.5vw,30px);line-height:1.1;font-weight:600}
 .box span,.box small{font-size:13px;color:var(--dim)}
 #status{text-align:center;font-size:clamp(20px,4.5vw,28px);font-weight:600;min-height:1.5em;margin:4px 0 4px}
-#summary{border:2px solid var(--gold)}#summary h3{margin:4px 0;color:var(--gold);font-size:22px}
+#summary{border:2px solid var(--gold)}
+#bAgain{position:absolute;left:6px;top:50%;transform:translateY(-50%);min-height:40px;padding:4px 12px;border-radius:999px;border:0;background:var(--gold);color:#1b1400;font-weight:700;font-size:15px;cursor:pointer;z-index:2}
+@media (max-height:520px) and (orientation:landscape){header{padding:6px max(4vw,14px) 0}h1{font-size:24px}.pn{display:none}.fig{margin:4px 0}}
+#bAgain.on{background:var(--red);color:#fff}
+#bAgain:focus-visible{outline:3px solid #fff;outline-offset:2px}#summary h3{margin:4px 0;color:var(--gold);font-size:22px}
 details{background:var(--panel);border-radius:12px;padding:6px 14px;margin:12px 0}
 summary{cursor:pointer;min-height:40px;display:flex;align-items:center;font-weight:600}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 18px;padding:6px 0 10px}
@@ -74,7 +78,7 @@ footer{font-size:13px;color:var(--dim);padding-bottom:30px}
 </style>
 </head>
 <body>
-<header><h1>Carol Trainer</h1><span class="pn">Program CT-6 · whistle, hum, sing, guitar, ukulele or piano</span></header>
+<header><h1>Carol Trainer</h1><span class="pn">Program CT-7 · whistle, hum, sing, guitar, ukulele or piano</span></header>
 
 <!-- ============ START SCREEN ============ -->
 <div class="wrap" id="listView">
@@ -129,7 +133,7 @@ footer{font-size:13px;color:var(--dim);padding-bottom:30px}
   <span class="lbl">Octave</span><span class="kr"><button class="btn" id="oDown" aria-label="Octave down" style="min-height:36px;padding:4px 12px">▼</button><b id="oVal" style="font-size:14px;min-width:5em">auto</b><button class="btn" id="oUp" aria-label="Octave up" style="min-height:36px;padding:4px 12px">▲</button></span></div>
  <div class="fig" id="slot0"><canvas></canvas></div>
  <div class="legend" id="legend"></div>
- <div class="fig" id="lyr" title="Words"><canvas></canvas></div>
+ <div class="fig" id="lyr" title="Words"><canvas></canvas><button type="button" id="bAgain" aria-label="Start again">▶ Start</button></div>
  <div class="fig" id="slot1"><canvas></canvas></div>
  <div id="status">Press ▶ Start</div>
  <div class="read">
@@ -354,22 +358,23 @@ function fillViewSel(){const vs=I().views;[0,1].forEach(k=>{const opts=(k?vs.con
   if(!opts.includes(S.views[k]))S.views[k]=I().def[k];$('v'+k).value=S.views[k]});layout()}
 [0,1].forEach(k=>$('v'+k).onchange=e=>{S.views[k]=e.target.value;layout()});
 const VH={lane:230,staff:180,tab:0,fret:0,piano:150,none:0};
-function layout(){[0,1].forEach(k=>{const v=S.views[k],el=$('slot'+k);el.hidden=v=='none';
-  let h=VH[v];if(v=='tab'||v=='fret'){const ns=(I().str||[1,1,1,1,1,1]).length;h=v=='tab'?40+ns*20:44+ns*26}el.querySelector('canvas').style.height=h+'px'});
+function layout(){const short=innerHeight<520&&innerWidth>innerHeight,sc=short?0.55:1;[0,1].forEach(k=>{const v=S.views[k],el=$('slot'+k);el.hidden=v=='none';
+  let h=VH[v];if(v=='tab'||v=='fret'){const ns=(I().str||[1,1,1,1,1,1]).length;h=v=='tab'?40+ns*20:44+ns*26}el.querySelector('canvas').style.height=Math.round(h*(v=='staff'?Math.max(sc,0.8):sc))+'px'});
  $('lyr').querySelector('canvas').style.height='56px';
  $('legend').innerHTML=S.views.includes('fret')?'<span style="--c:var(--gold)">1st choice</span>'+($('alt').checked?'<span style="--c:var(--blue)">2nd and 3rd places</span>':'')+'<span style="--c:#6f8a7c">next note</span>':''}
-$('alt').onchange=layout;
+$('alt').onchange=layout;addEventListener('resize',()=>{clearTimeout(window._lt);window._lt=setTimeout(layout,150)});
 
 // ---------- run ----------
 const spb=()=>60/+$('tempo').value;
 function curIdx(){return S.notes.findIndex(n=>S.pos>=n.b&&S.pos<n.b+n.d)}
 function nowIdx(){if(S.mode=='echo')return S.idx;let i=curIdx();if(i<0)i=S.notes.findIndex(n=>n.b>S.pos);return i}
-function start(){if(RG.on){RG.on=false;rangeHome()}if(!stream){startMic().then(()=>{if(stream)start()});return}
+function start(){if(RG.on){RG.on=false;rangeHome()}if(innerHeight<520&&innerWidth>innerHeight)$('slot0').scrollIntoView({block:'start'});if(!stream){startMic().then(()=>{if(stream)start()});return}
  reset();S.running=true;$('bStart').textContent='■ Stop';$('bStart').classList.add('on');const c=ac(),k=spb();
  if(S.mode=='play'){S.start=c.currentTime+4*k;for(let i=0;i<4;i++)click(c.currentTime+i*k,i==0);
   if($('guide').checked){S.notes.forEach(n=>sound(tgt(n),S.start+n.b*k,n.d*k*0.95,+$('gVol').value));earNote=performance.now()+4*k*1000}}
  else{S.idx=0;echoPlay()}}
 function stop(){S.running=false;stopSound();S.phase='idle'}
+$('bAgain').onclick=()=>$('bStart').click();
 $('bStart').onclick=()=>S.running?(stop(),$('bStart').textContent='▶ Start',$('bStart').classList.remove('on'),setStatus('Stopped')):start();
 $('bListen').onclick=()=>{stop();$('bStart').textContent='▶ Start';$('bStart').classList.remove('on');const c=ac(),k=spb(),t=c.currentTime+0.1;S.notes.forEach(n=>sound(tgt(n),t+n.b*k,n.d*k*0.95,0.22))};
 $('bNote').onclick=()=>{const n=S.notes[Math.max(0,nowIdx())];if(n){sound(tgt(n),ac().currentTime+0.05,1,0.28);S.block=performance.now()+1300}};
@@ -433,6 +438,7 @@ function saveRound(p,a){const h=getHist(),prev=h.at(-1);h.push({p,a:a==null?null
   if(prev.a!=null&&a!=null){const dc=Math.round(prev.a-a);if(dc>0)line+=` You were ${dc} cents closer on average.`;else if(dc<0)line+=` You were ${-dc} cents further off on average.`}}
  if(prev&&p>Math.max(...h.slice(0,-1).map(r=>r.p)))line+=' 🏆 New best!';
  return `<p style="margin:4px 0">${line}</p><p class="lead" style="margin:4px 0">All rounds of this song at ${LV[S.lv].name} level: average <b>${avg}%</b>, best <b>${best}%</b>, ${ps.length} round${ps.length>1?'s':''}.</p>`}
+function syncAgain(){const a=$('bAgain'),b=$('bStart');const tx=b.textContent;a.textContent=S.running?'■ Stop':/Again/.test(tx)||S.done?'↻ Again':'▶ Start';a.classList.toggle('on',S.running)}
 function setStatus(t,c){const s=$('status');if(s.textContent!=t)s.textContent=t;s.style.color=c||'var(--ink)'}
 function hidden(i){return S.mode=='echo'&&S.byEar&&S.running&&(i>S.idx||(i==S.idx&&S.phase!='show'))}  // by ear: nothing ahead is shown
 function updRead(){const i=nowIdx(),n=S.notes[i];
@@ -464,7 +470,7 @@ function tick(now){const dt=Math.min(100,now-last);last=now;
   const n=S.notes[nowIdx()];$('rOff').textContent=u!=null&&n&&!hidden(nowIdx())&&S.lv!='fun'?((c=>(c>0?'+':'')+Math.round(c)+'¢')(centsOff(u,tgt(n)))):'';
   S.trail.push({t:now,m:u,st:S.lastSt});S.trail=S.trail.filter(p=>now-p.t<4000);
   if(S.mode=='play'&&S.running)S.disp=Math.max(S.notes[0].b-1,S.pos);else{const nn=S.notes[Math.min(S.idx,S.notes.length-1)];if(nn)S.disp+=(nn.b-S.disp)*0.12}
-  if(++rd%6==0)updRead();
+  if(++rd%6==0){updRead();syncAgain()}
   draw(now)}
  requestAnimationFrame(tick)}
 
