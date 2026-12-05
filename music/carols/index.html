@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- CAROL TRAINER - SIMULATOR PAGE - V3 (Program CT-3, DRAFT, Dec 5 2026; V3: Find my range (middle, low, high) for whistling and singing, each song placed in the octave/key that fits that range; V2: Fun level plays the tune in your earbuds to sing/whistle/play along with, guide volume slider)
+<!-- CAROL TRAINER - SIMULATOR PAGE - V4 (Program CT-4, DRAFT, Dec 5 2026; V4: words sit between the two pictures, live dot on the music staff shows the note you are making (green on, red off, high or low); V3: Find my range (middle, low, high) for whistling and singing, each song placed in the octave/key that fits that range; V2: Fun level plays the tune in your earbuds to sing/whistle/play along with, guide volume slider)
      One app for whistling, singing, guitar, ukulele (high G, low G, baritone) and piano.
      Play along (moves with the music, Fun / Practice / Expert) or Hear it, then play it (echo, optional by-ear).
      Melodies and lyrics come from /music/songs.js (all public domain). No outside code: Web Audio + microphone only.
@@ -74,7 +74,7 @@ footer{font-size:13px;color:var(--dim);padding-bottom:30px}
 </style>
 </head>
 <body>
-<header><h1>Carol Trainer</h1><span class="pn">Program CT-3 · whistle, sing, guitar, ukulele or piano</span></header>
+<header><h1>Carol Trainer</h1><span class="pn">Program CT-4 · whistle, sing, guitar, ukulele or piano</span></header>
 
 <!-- ============ START SCREEN ============ -->
 <div class="wrap" id="listView">
@@ -126,8 +126,8 @@ footer{font-size:13px;color:var(--dim);padding-bottom:30px}
  <div class="row" style="margin-top:0"><button class="btn" id="bList">☰ Song list</button><span><span id="songName"></span><br><span id="songBy"></span><br><span id="fitInfo" style="font-size:14px"></span></span></div>
  <div class="fig" id="slot0"><canvas></canvas></div>
  <div class="legend" id="legend"></div>
- <div class="fig" id="slot1"><canvas></canvas></div>
  <div class="fig" id="lyr" title="Words"><canvas></canvas></div>
+ <div class="fig" id="slot1"><canvas></canvas></div>
  <div id="status">Press ▶ Start</div>
  <div class="read">
   <div class="box"><span>Target note</span><b id="rTarget">–</b><small id="rWhere"></small></div>
@@ -448,7 +448,7 @@ function prep(cv){const r=cv.getBoundingClientRect(),dpr=devicePixelRatio||1;if(
  const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,r.width,r.height);return [g,r.width,r.height]}
 const COL={hit:'#5fd38d',miss:'#e0464b',cur:'#f2c14e',todo:'rgba(242,193,78,.35)'};
 const noteCol=(n,i,cur)=>n.res==1?COL.hit:n.res==2?COL.miss:cur?COL.cur:COL.todo;
-function tx(W){const px=Math.max(46,Math.min(80,W/11)),ph=Math.round(W*0.24);return {px,ph,x:b=>ph+(b-S.disp)*px}}
+function tx(W){const px=Math.max(46,Math.min(80,W/11)),ph=Math.round(Math.max(110,W*0.24));return {px,ph,x:b=>ph+(b-S.disp)*px}}
 function draw(now){[0,1].forEach(k=>{const v=S.views[k];if(v=='none')return;const cv=$('slot'+k).querySelector('canvas');const [g,W,H]=prep(cv);
   ({lane:drawLane,staff:drawStaff,tab:drawTab,fret:drawFret,piano:drawPiano})[v](g,W,H,now)});
  const [g,W,H]=prep($('lyr').querySelector('canvas'));drawLyrics(g,W,H)}
@@ -475,7 +475,7 @@ function drawStaff(g,W,H){const gap=10,yb=H/2+2*gap+4,Y=d=>yb-(d-30)*gap/2,{px,p
  g.fillStyle='#cfe0d6';g.font=`${gap*6.4}px 'Segoe UI Symbol','Noto Music','Bravura',serif`;g.fillText('𝄞',4,yb+gap*1.15);
  if(I().wr){g.font='bold 11px system-ui,sans-serif';g.fillText('8',18,yb+gap*2.9)}
  playLine(g,ph,H);
- S.notes.forEach((n,i)=>{const X=x(n.b)+8;if(X>W+20||X<-20)return;const cur=i==ci;
+ S.notes.forEach((n,i)=>{const X=x(n.b)+8;if(X>W+20||X<56)return;const cur=i==ci;  // notes vanish before reaching the clef
   if(hidden(i)){g.fillStyle='#cfd8d3';g.font='bold 22px system-ui,sans-serif';g.fillText('?',X-6,yb-gap);return}
   const {d,sh}=dia(written(n)),y=Y(d),col=n.res==1?COL.hit:n.res==2?COL.miss:cur?COL.cur:'#f4efe2';
   g.strokeStyle=col;g.fillStyle=col;g.lineWidth=1.4;
@@ -488,7 +488,17 @@ function drawStaff(g,W,H){const gap=10,yb=H/2+2*gap+4,Y=d=>yb-(d-30)*gap/2,{px,p
   if([.75,1.5,3].includes(n.d)){g.beginPath();g.arc(X+gap*0.95,y-((d%2==0)?gap/2:0),1.8,0,7);g.fill()}
   if(sh){g.font='16px serif';g.fillText('♯',X-gap*1.7,y+5)}
   if($('names').checked){g.fillStyle=cur?COL.cur:'#8fae9f';g.font='11px system-ui,sans-serif';g.fillText(letter(written(n)),X-4,H-6)}
-  if(cur){g.strokeStyle='rgba(242,193,78,.6)';g.lineWidth=1;g.strokeRect(X-gap*1.3,6,gap*2.6,H-22)}})}
+  if(cur){g.strokeStyle='rgba(242,193,78,.6)';g.lineWidth=1;g.strokeRect(X-gap*1.3,6,gap*2.6,H-22)}});
+ // the note you are making: a dot on the staff, green = on the note, red = off (sits high or low by how far off you are)
+ const n=S.notes[ci],u=S.pitch;if(u==null||!n)return;
+ let m=u;if($('anyOct').checked)m+=12*Math.round((tgt(n)-m)/12);m+=I().kind=='voice'?-S.oct:(I().wr||0);
+ const f=Math.floor(m),fr=m-f,d=dia(f).d+(dia(f+1).d-dia(f).d)*fr,y=Math.max(6,Math.min(H-6,Y(d))),X=ph+8;
+ const on=!hidden(ci)&&Math.abs(centsOff(u,tgt(n)))<=LV[S.lv].tol,col=hidden(ci)?'#cfd8d3':on?'#5fd38d':'#e0464b';
+ for(let k=28;k>=d+0.5;k-=2){g.strokeStyle='rgba(207,216,211,.5)';g.lineWidth=1;g.beginPath();g.moveTo(X-12,Y(k));g.lineTo(X+12,Y(k));g.stroke()}
+ for(let k=40;k<=d-0.5;k+=2){g.strokeStyle='rgba(207,216,211,.5)';g.lineWidth=1;g.beginPath();g.moveTo(X-12,Y(k));g.lineTo(X+12,Y(k));g.stroke()}
+ g.fillStyle=col;g.shadowColor=col;g.shadowBlur=12;g.beginPath();g.arc(X,y,gap*0.55,0,7);g.fill();g.shadowBlur=0;
+ g.strokeStyle='#fff';g.lineWidth=1.5;g.stroke();
+ if(!hidden(ci)&&!on){const tt=centsOff(u,tgt(n))>0?'▼ come down':'▲ go up';g.font='bold 14px system-ui,sans-serif';const tw=g.measureText(tt).width;g.fillStyle='rgba(10,31,23,.9)';g.fillRect(X+2,3,tw+8,20);g.fillStyle=col;g.fillText(tt,X+6,18)}}
 
 function drawTab(g,W,H){const st=I().str,ns=st.length,gap=20,top=(H-(ns-1)*gap)/2,{px,ph,x}=tx(W),ci=nowIdx();
  g.font='bold 13px system-ui,sans-serif';
