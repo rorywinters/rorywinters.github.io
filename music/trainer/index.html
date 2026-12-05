@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- MUSIC TRAINER - SIMULATOR PAGE - V20 (Program MT-20, DRAFT, Dec 5 2026; V20: tin whistle, 4 recorders, flute, oboe, clarinet, alto and tenor sax, bassoon, trumpet, French horn, trombone, euphonium, tuba, bells, xylophone; each locked to its usual octave (no Find my range), written notes for B♭/E♭/F instruments, bass clef for low brass and bassoon; V19: Next song goes to the next easiest song (button names it); rating puts range first, then speed, then jumps; V18: results pop-up has a Find my range again button for whistling, humming and singing; V17: every song gets Easy / Medium / Hard (worked out from range, jumps and speed), list goes easiest first under Easy / Medium / Hard headings, Show: All / Easy / Medium / Hard bar; V16: Start arrow points at the Start in the words band (the one on screen), and both Start buttons pulse; V15: hears nothing for the first 10 notes (or 3 in a row in Hear it, then play it): stops and flashes a microphone reminder with a fix button; V14: song step points at a "Pick a song" heading (with the song count and a scroll hint) and lights up every song, not just the first; V13: Next › button on the first arrow note (keep the instrument as it is); V12: start-screen arrows in order: pick what you are doing, turn on the microphone (button also pulses until it is on), pick a song, Start; V11: earbud leak filter: with the earbud tune on, Start first plays the first note for 1 second while you stay quiet, measures how loud the mic hears the earbud, then ignores anything that quiet, so only your own whistle/voice counts; V10: pop-up compares notes with last run (green more, red fewer), break reminders (voice after 20 min, earbuds after 60 min), earbud loudness limit (limiter + lower slider top), Save phone data switch and data-use note; V9: end-of-song pop-up window (score as a fraction and %, octave/key tip, Try again / Next song / Pick another song, ✕ to close); V8: renamed from Carol Trainer and moved to /music/trainer/ (/music/carols/ forwards here); after each sung, hummed or whistled song: octave/key tip and voice type (Bass to Soprano; informal whistling labels) with most comfortable notes; V7: Start / Stop / Again button inside the words band, shorter pictures with the phone sideways; V6: Humming added (own range and octave); V5: score history per song (better/worse than last round, best, average), small Range button on the song screen (Start cancels it), Octave buttons so a teacher can pick the octave; V4: words sit between the two pictures, live dot on the music staff shows the note you are making (green on, red off, high or low); V3: Find my range (middle, low, high) for whistling and singing, each song placed in the octave/key that fits that range; V2: Fun level plays the tune in your earbuds to sing/whistle/play along with, guide volume slider)
+<!-- MUSIC TRAINER - SIMULATOR PAGE - V21 (Program MT-21, DRAFT, Dec 5 2026; V21: Perfect pitch game (Ear games in the menu): a note plays, tap its name on a one-octave keyboard, see how many half steps off; Easy/Medium/Hard, rounds of 10 with last-round comparison; V20: tin whistle, 4 recorders, flute, oboe, clarinet, alto and tenor sax, bassoon, trumpet, French horn, trombone, euphonium, tuba, bells, xylophone; each locked to its usual octave (no Find my range), written notes for B♭/E♭/F instruments, bass clef for low brass and bassoon; V19: Next song goes to the next easiest song (button names it); rating puts range first, then speed, then jumps; V18: results pop-up has a Find my range again button for whistling, humming and singing; V17: every song gets Easy / Medium / Hard (worked out from range, jumps and speed), list goes easiest first under Easy / Medium / Hard headings, Show: All / Easy / Medium / Hard bar; V16: Start arrow points at the Start in the words band (the one on screen), and both Start buttons pulse; V15: hears nothing for the first 10 notes (or 3 in a row in Hear it, then play it): stops and flashes a microphone reminder with a fix button; V14: song step points at a "Pick a song" heading (with the song count and a scroll hint) and lights up every song, not just the first; V13: Next › button on the first arrow note (keep the instrument as it is); V12: start-screen arrows in order: pick what you are doing, turn on the microphone (button also pulses until it is on), pick a song, Start; V11: earbud leak filter: with the earbud tune on, Start first plays the first note for 1 second while you stay quiet, measures how loud the mic hears the earbud, then ignores anything that quiet, so only your own whistle/voice counts; V10: pop-up compares notes with last run (green more, red fewer), break reminders (voice after 20 min, earbuds after 60 min), earbud loudness limit (limiter + lower slider top), Save phone data switch and data-use note; V9: end-of-song pop-up window (score as a fraction and %, octave/key tip, Try again / Next song / Pick another song, ✕ to close); V8: renamed from Carol Trainer and moved to /music/trainer/ (/music/carols/ forwards here); after each sung, hummed or whistled song: octave/key tip and voice type (Bass to Soprano; informal whistling labels) with most comfortable notes; V7: Start / Stop / Again button inside the words band, shorter pictures with the phone sideways; V6: Humming added (own range and octave); V5: score history per song (better/worse than last round, best, average), small Range button on the song screen (Start cancels it), Octave buttons so a teacher can pick the octave; V4: words sit between the two pictures, live dot on the music staff shows the note you are making (green on, red off, high or low); V3: Find my range (middle, low, high) for whistling and singing, each song placed in the octave/key that fits that range; V2: Fun level plays the tune in your earbuds to sing/whistle/play along with, guide volume slider)
      One app for whistling, singing, guitar, ukulele (high G, low G, baritone) and piano.
      Play along (moves with the music, Fun / Practice / Expert) or Hear it, then play it (echo, optional by-ear).
      Melodies and lyrics come from /music/songs.js (all public domain). No outside code: Web Audio + microphone only.
@@ -94,18 +94,27 @@ footer{font-size:13px;color:var(--dim);padding-bottom:30px}
 .dfh{background:none!important;color:var(--ink)!important;padding:0!important}.dfh.df0{border-left:6px solid var(--green);padding-left:8px!important}.dfh.df1{border-left:6px solid var(--gold);padding-left:8px!important}.dfh.df2{border-left:6px solid var(--red);padding-left:8px!important}
 .list small.dfw{font-size:12px}
 #summary .sRg{text-align:center;margin:8px 0 4px;color:var(--dim);font-size:14px}#summary .sRg .btn{margin-top:4px;min-height:40px;font-size:15px}
+.ppMode .songOnly{display:none!important}
+.ppKeys{position:relative;height:150px;max-width:420px;margin:8px auto;user-select:none}
+.ppKeys button{position:absolute;border-radius:0 0 8px 8px;font:700 15px system-ui,sans-serif;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;touch-action:manipulation}
+.ppKeys .w{top:0;height:150px;width:calc(100%/7 - 4px);background:#f4efe2;color:#1b2a22;border:2px solid #24503d}
+.ppKeys .b{top:0;height:92px;width:calc(100%/7*0.62);background:#10261c;color:#f4efe2;border:2px solid #8fae9f;z-index:2;font-size:12px}
+.ppKeys button:disabled{cursor:default}.ppKeys button:disabled:not(.ok):not(.bad){opacity:.35}
+.ppKeys button.ok{background:var(--green)!important;color:#0e2a1c!important}.ppKeys button.bad{background:var(--red)!important;color:#fff!important}
+#ppMsg{text-align:center;font-size:19px;font-weight:700;min-height:1.6em;margin:6px 0}
 .legend{font-size:13px;color:var(--dim);display:flex;gap:14px;flex-wrap:wrap;padding:0 4px}
 .legend span::before{content:'';display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px;background:var(--c)}
 </style>
 </head>
 <body class="micOff">
-<header><h1>Music Trainer</h1><span class="pn">Program MT-20 · voice, recorder, band instruments, guitar, ukulele or piano</span></header>
+<header><h1>Music Trainer</h1><span class="pn">Program MT-21 · voice, recorder, band instruments, guitar, ukulele or piano</span></header>
 
 <!-- ============ START SCREEN ============ -->
 <div class="wrap" id="listView">
  <div class="card">
   <div class="row"><label style="flex:1 1 260px">What are you doing?
    <select id="inst">
+    <optgroup label="Ear games"><option value="pp">🎯 Perfect pitch game (name the note)</option></optgroup>
     <optgroup label="Your voice"><option value="whistle">🎵 Whistling</option>
     <option value="hum">🎶 Humming</option>
     <option value="sing">🎤 Singing</option></optgroup>
@@ -133,13 +142,13 @@ footer{font-size:13px;color:var(--dim);padding-bottom:30px}
     <option value="bari">🪕 Baritone ukulele (D G B E)</option>
     <option value="piano">🎹 Piano / keyboard (right hand)</option></optgroup>
    </select></label></div>
-  <div class="row"><span class="lbl">Level</span>
+  <div class="row songOnly"><span class="lbl">Level</span>
    <div class="seg" role="group" aria-label="Level"><button data-lv="fun" aria-pressed="true">Fun</button><button data-lv="practice" aria-pressed="false">Practice</button><button data-lv="expert" aria-pressed="false">Expert</button></div></div>
-  <div class="row"><span class="lbl">How</span>
+  <div class="row songOnly"><span class="lbl">How</span>
    <div class="seg" role="group" aria-label="Mode"><button data-md="play" aria-pressed="true">Play along</button><button data-md="echo" aria-pressed="false">Hear it, then play it</button></div>
    <label class="ck" id="earWrap" hidden><input type="checkbox" id="byEar"> By ear (hide the note until I try)</label></div>
-  <p class="lead" id="howTxt"></p>
-  <div class="row"><button class="btn big" id="bMic">🎤 Turn on microphone</button><span class="lbl" id="micNote"></span></div>
+  <p class="lead songOnly" id="howTxt"></p>
+  <div class="row songOnly"><button class="btn big" id="bMic">🎤 Turn on microphone</button><span class="lbl" id="micNote"></span></div>
  </div>
 
  <div class="card" id="range" hidden>
@@ -158,10 +167,23 @@ footer{font-size:13px;color:var(--dim);padding-bottom:30px}
   <div id="tunMsg" class="lead">Turn on the microphone, then pluck a string</div>
  </div>
 
- <h2 id="songsHead">🎵 Pick a song <small id="songCount" class="lead" style="font-size:15px;font-weight:400"></small></h2>
- <div class="row"><span class="lbl">Show</span><div class="seg" role="group" aria-label="Difficulty" id="dfBar"><button data-df="all" aria-pressed="true">All</button><button data-df="0" aria-pressed="false">Easy</button><button data-df="1" aria-pressed="false">Medium</button><button data-df="2" aria-pressed="false">Hard</button></div></div>
- <p class="lead" style="margin:2px 0 8px;font-size:14px">Songs go from easiest to hardest. Harder songs jump further between notes, cover more notes from low to high, or move faster.</p>
- <div id="songLists"></div>
+ <div class="card" id="pp" hidden>
+  <h2 style="margin-top:2px">🎯 Perfect pitch game</h2>
+  <p class="lead">A note plays. Tap which note you think it is. There's no starting note to compare with, so you're naming it by its sound alone. Use earbuds or turn the sound up.</p>
+  <div class="row"><span class="lbl">Level</span><div class="seg" role="group" aria-label="Game level" id="ppLv"><button data-pl="0" aria-pressed="true">Easy</button><button data-pl="1" aria-pressed="false">Medium</button><button data-pl="2" aria-pressed="false">Hard</button></div></div>
+  <p class="lead" id="ppLvTxt" style="font-size:14px;margin:0 0 6px"></p>
+  <div class="row"><button class="btn big" id="ppGo">▶ Start (10 notes)</button><button class="btn" id="ppAgain" disabled>🔊 Play it again</button></div>
+  <div id="ppProg" class="lead" style="margin:6px 0"></div>
+  <div class="ppKeys" id="ppKeys"></div>
+  <div id="ppMsg" aria-live="polite"></div>
+  <div class="row" style="justify-content:center"><button class="btn big" id="ppNext" hidden>Next note →</button></div>
+  <div id="ppEnd" hidden></div>
+ </div>
+
+ <h2 class="songOnly" id="songsHead">🎵 Pick a song <small id="songCount" class="lead" style="font-size:15px;font-weight:400"></small></h2>
+ <div class="row songOnly"><span class="lbl">Show</span><div class="seg" role="group" aria-label="Difficulty" id="dfBar"><button data-df="all" aria-pressed="true">All</button><button data-df="0" aria-pressed="false">Easy</button><button data-df="1" aria-pressed="false">Medium</button><button data-df="2" aria-pressed="false">Hard</button></div></div>
+ <p class="lead songOnly" style="margin:2px 0 8px;font-size:14px">Songs go from easiest to hardest. Harder songs jump further between notes, cover more notes from low to high, or move faster.</p>
+ <div id="songLists" class="songOnly"></div>
  <footer>All melodies and words are public domain: traditional carols, and pieces by composers who died long ago. Melodies are simplified to one line. The microphone sound stays in your browser and is never recorded or sent anywhere.</footer>
 </div>
 
@@ -260,6 +282,7 @@ const INST={
  euph:{kind:'wind',off:-12,lo:40,hi:70,clef:'bass',fmin:75,fmax:500},
  tuba:{kind:'wind',off:-24,lo:31,hi:58,clef:'bass',fmin:46,fmax:300},
  bells:{kind:'keys',off:24,lo:79,hi:108,wr:-24,fmin:700,fmax:4500,views:['piano','staff','lane'],def:['piano','staff'],verb:'play'},
+ pp:{kind:'game',off:0,lo:48,hi:84,fmin:100,fmax:1200,views:['lane','staff'],def:['lane','none'],verb:'play'},
  xylo:{kind:'keys',off:12,lo:65,hi:108,wr:-12,fmin:330,fmax:4500,views:['piano','staff','lane'],def:['piano','staff'],verb:'play'}
 };
 for(const k in INST){const I=INST[k];if(I.kind=='wind'){I.views=['lane','staff','piano'];I.def=['lane','staff'];I.verb='play';I.anyOct=false}if(I.kind=='fret'){I.lo=Math.min(...I.str);I.hi=Math.max(...I.str)+12}}
@@ -304,7 +327,8 @@ $('dfBar').onclick=e=>{const b=e.target.closest('button[data-df]');if(!b)return;
 // ---------- choices on the start screen ----------
 function setInst(v){S.inst=v;$('inst').value=v;try{localStorage.setItem('ct-inst',v)}catch(e){}
  S.views=I().def.slice();$('tuner').hidden=I().kind!='fret';$('range').hidden=I().kind!='voice';$('bRange').hidden=I().kind!='voice';rgShow();buildStrs();$('altWrap').hidden=I().kind!='fret';
- $('anyOct').checked=!!I().anyOct;howText();fillViewSel()}
+ $('anyOct').checked=!!I().anyOct;howText();fillViewSel();
+ document.body.classList.toggle('ppMode',I().kind=='game');$('pp').hidden=I().kind!='game';if(I().kind!='game')ppStop()}
 $('inst').onchange=e=>{S.picked=true;setInst(e.target.value)};
 ['pointerdown','focus'].forEach(ev=>$('inst').addEventListener(ev,()=>{S.picked=true}));
 document.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{S.lv=b.dataset.lv;try{localStorage.setItem('ct-lv',S.lv)}catch(e){}$('guide').checked=S.lv=='fun';segs();howText()});
@@ -329,7 +353,7 @@ function ksBuf(m){if(KS[m])return KS[m];const c=ac(),sr=c.sampleRate,N=Math.max(
 // one note in the instrument's own sound
 function sound(m,t0,dur,vol){const c=ac(),g=c.createGain();g.connect(out());const k=I().kind;let srcs=[];
  if(k=='fret'){const s=c.createBufferSource();s.buffer=ksBuf(Math.round(m));s.connect(g);g.gain.setValueAtTime(vol*1.6,t0);g.gain.setValueAtTime(vol*1.6,t0+dur);g.gain.linearRampToValueAtTime(0,t0+dur+0.15);s.start(t0);s.stop(t0+dur+0.2);srcs=[s]}
- else if(k=='keys'){[[1,'triangle',1],[2,'sine',.35],[3,'sine',.12]].forEach(([h,ty,a])=>{const o=c.createOscillator();o.type=ty;o.frequency.value=hz(m)*h;const og=c.createGain();og.gain.value=a;o.connect(og).connect(g);o.start(t0);o.stop(t0+dur+0.3);srcs.push(o)});
+ else if(k=='keys'||k=='game'){[[1,'triangle',1],[2,'sine',.35],[3,'sine',.12]].forEach(([h,ty,a])=>{const o=c.createOscillator();o.type=ty;o.frequency.value=hz(m)*h;const og=c.createGain();og.gain.value=a;o.connect(og).connect(g);o.start(t0);o.stop(t0+dur+0.3);srcs.push(o)});
   g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+0.01);g.gain.exponentialRampToValueAtTime(vol*0.25,t0+Math.min(dur,1.2));g.gain.linearRampToValueAtTime(0,t0+dur+0.25)}
  else{const o=c.createOscillator(),l=c.createOscillator(),lg=c.createGain();o.type='sine';o.frequency.value=hz(m);l.frequency.value=5.5;lg.gain.value=hz(m)*0.006;l.connect(lg).connect(o.frequency);o.connect(g);
   g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+0.03);g.gain.setValueAtTime(vol,t0+Math.max(0.04,dur-0.06));g.gain.linearRampToValueAtTime(0,t0+dur);o.start(t0);l.start(t0);o.stop(t0+dur+0.02);l.stop(t0+dur+0.02);srcs=[o,l]}
@@ -628,6 +652,42 @@ function voiceWire(){const o=$('vOct'),k=$('vKey'),c=$('vClear');
 
 try{$('dSave').checked=localStorage.getItem('dataSaver')=='1'}catch(e){}
 $('dSave').onchange=e=>{try{localStorage.setItem('dataSaver',e.target.checked?'1':'0')}catch(x){}};
+// ---------- V21: perfect pitch game (Rory, Dec 5 2026: "you play the tone, and then they tap what the note is, and
+// then you could see how close they are"). Easy: the 7 white notes, middle octave. Medium: all 12 notes, middle octave.
+// Hard: all 12 notes, from any of 3 octaves (you still just name the note). 10 notes a round; saved like song rounds.
+const PPN=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'],PPW=[0,2,4,5,7,9,11],PPL=[['Easy','Only the 7 white-key notes (C D E F G A B), all around middle C.'],['Medium','All 12 notes, sharps too, all around middle C.'],['Hard','All 12 notes, from low, middle or high. You still just name the note.']];
+const PP={lv:0,on:false,i:0,m:0,ans:[],picked:false};try{const v=+localStorage.getItem('mt-pplv');if(v>=0&&v<3)PP.lv=v}catch(e){}
+function ppKeysBuild(){const k=$('ppKeys');k.innerHTML='';const wx=i=>`calc(${i}*100%/7 + 2px)`;
+ PPW.forEach((pc,i)=>{const b=document.createElement('button');b.type='button';b.className='w';b.dataset.pc=pc;b.textContent=PPN[pc];b.style.left=wx(i);k.append(b)});
+ [[1,1],[3,2],[6,4],[8,5],[10,6]].forEach(([pc,i])=>{const b=document.createElement('button');b.type='button';b.className='b';b.dataset.pc=pc;b.textContent=PPN[pc];b.style.left=`calc(${i}*100%/7 - 100%/7*0.31)`;k.append(b)});
+ k.onclick=e=>{const b=e.target.closest('button[data-pc]');if(b&&!b.disabled)ppPick(+b.dataset.pc,b)};ppKeysState()}
+function ppKeysState(){document.querySelectorAll('#ppKeys button').forEach(b=>{b.classList.remove('ok','bad');b.disabled=!PP.on||PP.picked||(PP.lv==0&&b.classList.contains('b'))})}
+function ppLvShow(){document.querySelectorAll('#ppLv button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.pl==PP.lv));$('ppLvTxt').textContent=PPL[PP.lv][1];ppKeysState()}
+$('ppLv').onclick=e=>{const b=e.target.closest('button[data-pl]');if(!b||PP.on)return;PP.lv=+b.dataset.pl;try{localStorage.setItem('mt-pplv',PP.lv)}catch(x){}ppLvShow()};
+function ppPlay(){if(PP.m)sound(PP.m,ac().currentTime+0.05,1.2,0.25)}
+function ppStop(){PP.on=false;PP.picked=false;if($('ppAgain'))$('ppAgain').disabled=true}
+function ppNew(){const pcs=PP.lv==0?PPW:[...Array(12).keys()];let m;do{const pc=pcs[Math.floor(Math.random()*pcs.length)],o=PP.lv==2?[48,60,72][Math.floor(Math.random()*3)]:60;m=o+pc}while(m==PP.m);
+ PP.m=m;PP.picked=false;$('ppMsg').textContent='Listen… then tap the note.';$('ppMsg').style.color='var(--ink)';$('ppNext').hidden=true;
+ $('ppProg').innerHTML=`Note <b>${PP.i+1}</b> of 10 · Right so far: <b>${PP.ans.filter(a=>a.d==0).length}</b>`;ppKeysState();setTimeout(ppPlay,250)}
+$('ppGo').onclick=()=>{ac();PP.on=true;PP.i=0;PP.ans=[];PP.m=0;$('ppEnd').hidden=true;$('ppGo').textContent='↻ Start over';$('ppAgain').disabled=false;ppNew()};
+$('ppAgain').onclick=ppPlay;
+$('ppNext').onclick=()=>{PP.i++;if(PP.i>=10)ppFinish();else ppNew()};
+function ppPick(pc,btn){if(PP.picked)return;PP.picked=true;const want=((PP.m%12)+12)%12;let d=pc-want;if(d>6)d-=12;if(d<-6)d+=12;PP.ans.push({d,want,pc});
+ document.querySelectorAll('#ppKeys button').forEach(b=>{b.disabled=true;if(+b.dataset.pc==want)b.classList.add('ok')});if(d)btn.classList.add('bad');
+ const m=$('ppMsg');if(!d){m.textContent=`✓ Yes! It was ${PPN[want]}.`;m.style.color='var(--green)'}
+ else{const a=Math.abs(d);m.textContent=`You picked ${PPN[pc]}. It was ${PPN[want]}: you were ${a} half step${a>1?'s':''} too ${d>0?'high':'low'}.`;m.style.color=a==1?'var(--gold)':'var(--red)';setTimeout(ppPlay,500)}
+ $('ppProg').innerHTML=`Note <b>${PP.i+1}</b> of 10 · Right so far: <b>${PP.ans.filter(a=>a.d==0).length}</b>`;
+ $('ppNext').hidden=false;$('ppNext').textContent=PP.i>=9?'See my score →':'Next note →';if(!d)setTimeout(()=>{if(PP.picked&&PP.on&&!$('ppNext').hidden&&PP.ans.length==PP.i+1)$('ppNext').click()},1200)}
+function ppFinish(){PP.on=false;$('ppAgain').disabled=true;$('ppGo').textContent='▶ Play again (10 notes)';$('ppNext').hidden=true;$('ppMsg').textContent='';ppKeysState();
+ const r=PP.ans.filter(a=>a.d==0).length,off=PP.ans.reduce((x,a)=>x+Math.abs(a.d),0)/PP.ans.length,key='mt-pp-'+PP.lv;let h=[];try{h=JSON.parse(localStorage.getItem(key))||[]}catch(e){}
+ const last=h.at(-1);h.push({r,off:+off.toFixed(2),t:Date.now()});while(h.length>60)h.shift();try{localStorage.setItem(key,JSON.stringify(h))}catch(e){}
+ const best=Math.max(...h.map(x=>x.r)),cmp=!last?`<div style="color:var(--dim)">First round at ${PPL[PP.lv][0]} level</div>`:r>last.r?`<div style="color:var(--green)">▲ <b>${r-last.r} more</b> right than last round (${last.r} → ${r})</div>`:r<last.r?`<div style="color:var(--red)">▼ <b>${last.r-r} fewer</b> right than last round (${last.r} → ${r})</div>`:`<div style="color:var(--dim)">● Same as last round (${r})</div>`;
+ const miss={};PP.ans.filter(a=>a.d).forEach(a=>{miss[a.want]=(miss[a.want]||0)+1});const hard=Object.keys(miss).sort((a,b)=>miss[b]-miss[a]).slice(0,3).map(k=>PPN[k]);
+ $('ppEnd').innerHTML=`<div class="sScore" style="display:flex;justify-content:center;gap:10px;align-items:baseline"><b style="font-size:34px;color:var(--gold)">${r} / 10</b><span>right</span></div>${cmp}
+<p>On average you were <b>${off.toFixed(1)} half step${off==1?'':'s'}</b> away. ${off==0?'Perfect!':off<=0.5?'Very close.':off<=1.5?'Close: most misses were next door.':'Keep listening: it gets easier with practice.'}</p>
+${hard.length?`<p>Notes to listen for: <b>${hard.join(', ')}</b></p>`:''}<p class="lead">Best at ${PPL[PP.lv][0]}: ${best} / 10 (${h.length} round${h.length>1?'s':''}).${r>=8&&PP.lv<2?' Try the next level up!':''}</p>`;
+ $('ppEnd').hidden=false;$('ppEnd').scrollIntoView({block:'nearest',behavior:'smooth'})}
+ppKeysBuild();ppLvShow();
 const HK=()=>['ct-hist',S.inst,SONGS[S.song].n,S.lv,S.mode].join('|');
 function getHist(){try{return JSON.parse(localStorage.getItem(HK()))||[]}catch(e){return []}}
 function showHist(){const h=getHist();if(!h.length){$('histInfo').textContent=`No rounds yet at ${LV[S.lv].name} level.`;return}
@@ -785,8 +845,9 @@ $('guide').checked=S.lv=='fun';segs();setInst(S.inst);micBtn();
 requestAnimationFrame(tick);
 (window.StartStepsQ=window.StartStepsQ||[]).push({steps:[
  {id:'inst',over:true,next:true,el:'#inst',need:()=>!S.picked&&!stream&&listOpen,text:'First, pick what you are doing: <b>whistling, humming, singing</b> or an instrument. Happy with it? Tap <b>Next</b>.'},
- {id:'mic',over:true,el:'#bMic',need:()=>!stream&&listOpen,text:'🎤 Tap <b>Turn on microphone</b>, then tap <b>Allow</b>. It has to be on to hear you.'},
- {id:'pick',over:true,at:'above',arrowOnly:true,el:'#songsHead',need:()=>{const n=listOpen&&!!stream;document.body.classList.toggle('pickSong',n);if(n&&!S.songScroll&&!RG.on){S.songScroll=true;setTimeout(()=>$('songsHead').scrollIntoView({block:'center',behavior:'smooth'}),300)}return listOpen},text:()=>`Now pick <b>any song</b> below. There are ${SONGS.length}: scroll down to see them all.`},
+ {id:'mic',over:true,el:'#bMic',need:()=>!stream&&listOpen&&I().kind!='game',text:'🎤 Tap <b>Turn on microphone</b>, then tap <b>Allow</b>. It has to be on to hear you.'},
+ {id:'pick',over:true,at:'above',arrowOnly:true,el:'#songsHead',need:()=>{if(I().kind=='game'){document.body.classList.remove('pickSong');return false}const n=listOpen&&!!stream;document.body.classList.toggle('pickSong',n);if(n&&!S.songScroll&&!RG.on){S.songScroll=true;setTimeout(()=>$('songsHead').scrollIntoView({block:'center',behavior:'smooth'}),300)}return listOpen},text:()=>`Now pick <b>any song</b> below. There are ${SONGS.length}: scroll down to see them all.`},
+ {id:'ppgo',over:true,el:'#ppGo',need:()=>listOpen&&I().kind=='game'&&!PP.on&&!PP.ans.length,text:'Tap <b>▶ Start</b> to hear the first note.'},
  {id:'go',over:true,el:()=>{const a=$('bAgain'),r=a.getBoundingClientRect();return r.width>2&&r.top>=0&&r.bottom<=innerHeight?a:$('bStart')},
   need:()=>{const n=!listOpen&&!S.running&&!S.done;document.body.classList.toggle('goPulse',n);return n},text:'Tap either <b>▶ Start</b> button to begin.'}]});
 }
