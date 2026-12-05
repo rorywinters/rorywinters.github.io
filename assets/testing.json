@@ -1,5 +1,12 @@
 [
   {
+    "id": "music-trainer-v8-dec5",
+    "date": "Dec 5",
+    "title": "Music Trainer V8 (was Carol Trainer, draft)",
+    "url": "/music/trainer/?do=sing",
+    "note": "Use Chrome and allow the mic. Sing, hum or whistle a whole song: the end card now suggests moving up or down an octave (or the key) and, after about 15 seconds of singing in total, gives a voice type (Bass to Soprano; Low/Middle/High whistler) with your most comfortable notes. Find my range has a Restart button beside Skip this step. Old /music/carols/ links forward here."
+  },
+  {
     "id": "whistle-carols-dec5",
     "date": "Dec 5",
     "title": "Whistle Carols V2 (draft)",

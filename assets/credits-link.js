@@ -19,6 +19,7 @@
     [/^\/golf\//, 'golf', [T]],
     [/^\/music\/whistle-carols\//, 'carol-trainer', []],
     [/^\/music\/carols\//, 'carol-trainer', []],
+    [/^\/music\/trainer\//, 'carol-trainer', []],
     [/^\/nomad\/simulator\//, 'nomad', [T]],
     [/^\/robotics\/sumo\//, 'sumo', [T]],
     [/^\/measurement\/area-volume\//, 'area-volume', [T]],
