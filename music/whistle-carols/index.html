@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- WHISTLE CAROLS - SIMULATOR PAGE - V1 (Program WC-1, DRAFT, Dec 5 2026). Whistling pitch trainer: listens on the mic, compares to a public-domain carol melody. No outside code. -->
+<!-- WHISTLE CAROLS - SIMULATOR PAGE - V2 (Program WC-2, DRAFT, Dec 5 2026; V2: carol list start screen, Next carol button, Hark the Herald and O Christmas Tree added). Whistling pitch trainer: listens on the mic, compares to a public-domain carol melody. No outside code. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -27,7 +27,7 @@ header{padding:44px max(4vw,14px) 6px;display:flex;align-items:baseline;gap:12px
 h1{font:italic 700 clamp(30px,6vw,46px)/1.05 Georgia,'Times New Roman',serif;margin:0;color:var(--gold)}
 .pn{font-size:13px;color:var(--dim)}
 </style>
-<header><h1>Whistle Carols</h1><span class="pn">Program WC-1 · pitch trainer for whistling</span></header>
+<header><h1>Whistle Carols</h1><span class="pn">Program WC-2 · pitch trainer for whistling</span></header>
 
 <style>
 .wrap{padding:6px max(4vw,14px) 20px;max-width:1100px;margin:auto}
@@ -39,7 +39,22 @@ h1{font:italic 700 clamp(30px,6vw,46px)/1.05 Georgia,'Times New Roman',serif;mar
 .box span{font-size:13px;color:var(--dim)}
 #status{text-align:center;font-size:clamp(20px,4.5vw,28px);font-weight:600;min-height:1.5em;margin:4px 0 8px}
 </style>
-<div class="wrap">
+<style>
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px;margin:6px 0 18px;padding:0;list-style:none}
+.list button{width:100%;min-height:56px;display:flex;align-items:center;gap:12px;text-align:left;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.list button:hover{border-color:var(--gold)}.list button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.list .no{flex:none;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#1b1400;display:grid;place-items:center;font-weight:700}
+.list b{font-weight:600;font-size:17px}.list small{display:block;color:var(--dim);font-size:13px}
+.lead{color:var(--dim);margin:4px 0 10px}
+#songName{font-size:20px;font-weight:600;color:var(--gold)}
+</style>
+<div class="wrap" id="listView">
+<h2 style="margin:6px 0 0;font-size:24px">Pick a carol</h2>
+<p class="lead">Most-loved carols first. Tap one to start. When you finish, <b>Next carol →</b> takes you to the next one.</p>
+<ul class="list" id="carolList"></ul>
+</div>
+<div class="wrap" id="trainer" hidden>
+<div class="row" style="margin-top:0"><button class="btn" id="bList">☰ Carol list</button><span id="songName"></span></div>
 <div class="fig"><canvas id="cv"></canvas></div>
 <div id="status">Press “Start whistling” to begin</div>
 <div class="read">
@@ -60,7 +75,6 @@ select{min-height:44px;border-radius:10px;padding:6px 10px;background:var(--pane
 .seg button[aria-pressed=true]{background:var(--gold);color:#1b1400;font-weight:600}
 </style>
 <div class="row">
- <select id="song" aria-label="Carol"></select>
  <div class="seg" role="group" aria-label="Mode">
   <button id="mFollow" aria-pressed="true">Practice</button><button id="mPlay" aria-pressed="false">Play-along</button>
  </div>
@@ -70,6 +84,7 @@ select{min-height:44px;border-radius:10px;padding:6px 10px;background:var(--pane
  <button class="btn" id="bListen">▶ Hear the carol</button>
  <button class="btn" id="bNote">Hear this note</button>
  <button class="btn" id="bRestart">Restart</button>
+ <button class="btn big" id="bNext">Next carol →</button>
 </div>
 
 <style>
@@ -114,9 +129,11 @@ footer{font-size:13px;color:var(--dim);padding-bottom:30px}
 const SONGS=[
 {n:'Jingle Bells',bpm:120,s:'E4:1 E4:1 E4:2 E4:1 E4:1 E4:2 E4:1 G4:1 C4:1.5 D4:.5 E4:4 F4:1 F4:1 F4:1.5 F4:.5 F4:1 E4:1 E4:1 E4:.5 E4:.5 E4:1 D4:1 D4:1 E4:1 D4:2 G4:2 E4:1 E4:1 E4:2 E4:1 E4:1 E4:2 E4:1 G4:1 C4:1.5 D4:.5 E4:4 F4:1 F4:1 F4:1.5 F4:.5 F4:1 E4:1 E4:1 E4:.5 E4:.5 G4:1 G4:1 F4:1 D4:1 C4:4'},
 {n:'Silent Night',bpm:95,s:'G4:1.5 A4:.5 G4:1 E4:3 G4:1.5 A4:.5 G4:1 E4:3 D5:2 D5:1 B4:3 C5:2 C5:1 G4:3 A4:2 A4:1 C5:1.5 B4:.5 A4:1 G4:1.5 A4:.5 G4:1 E4:3 A4:2 A4:1 C5:1.5 B4:.5 A4:1 G4:1.5 A4:.5 G4:1 E4:3 D5:2 D5:1 F5:1.5 D5:.5 B4:1 C5:3 E5:3 C5:1 G4:1 E4:1 G4:1.5 F4:.5 D4:1 C4:6'},
+{n:'Hark! The Herald Angels Sing',bpm:100,s:'G3:1 C4:1 C4:1.5 B3:.5 C4:1 E4:1 E4:1 D4:1 G4:1 G4:1 G4:1.5 F4:.5 E4:1 D4:1 E4:2 G3:1 C4:1 C4:1.5 B3:.5 C4:1 E4:1 E4:1 D4:1 G4:1 D4:1 D4:1.5 B3:.5 B3:1 A3:1 G3:2 G4:1 G4:1 G4:1 C4:1 F4:1 E4:1 E4:1 D4:1 G4:1 G4:1 G4:1 C4:1 F4:1 E4:1 E4:1 D4:1 A4:1 A4:1 A4:1.5 G4:.5 F4:1 E4:1 F4:2 D4:1 E4:1 F4:1.5 G4:.5 C4:1 C4:1 D4:2 A4:1 A4:1 A4:1.5 G4:.5 F4:1 E4:1 F4:2 D4:1 E4:1 F4:1.5 G4:.5 C4:1 C4:1 D4:2 C4:3'},
 {n:'Joy to the World',bpm:100,s:'C5:2 B4:1.5 A4:.5 G4:3 F4:1 E4:2 D4:2 C4:3 G4:1 A4:3 A4:1 B4:3 B4:1 C5:3 C5:1 C5:1 B4:1 A4:1 G4:1 G4:1.5 F4:.5 E4:1 C5:1 C5:1 B4:1 A4:1 G4:1 G4:1.5 F4:.5 E4:1 E4:1 E4:1 E4:1 E4:1 E4:.5 F4:.5 G4:3 F4:.5 E4:.5 D4:1 D4:1 D4:1 D4:.5 E4:.5 F4:3 E4:.5 D4:.5 C4:1 C5:2 A4:1 G4:1.5 F4:.5 E4:1 F4:1 E4:2 D4:2 C4:4'},
 {n:'We Wish You a Merry Christmas',bpm:120,s:'G4:1 C5:1 C5:.5 D5:.5 C5:.5 B4:.5 A4:1 A4:1 A4:1 D5:1 D5:.5 E5:.5 D5:.5 C5:.5 B4:1 G4:1 G4:1 E5:1 E5:.5 F5:.5 E5:.5 D5:.5 C5:1 A4:1 G4:.5 G4:.5 A4:1 D5:1 B4:1 C5:3'},
 {n:'Deck the Halls',bpm:110,s:'G4:1.5 F4:.5 E4:1 D4:1 C4:1 D4:1 E4:1 C4:1 D4:.5 E4:.5 F4:.5 D4:.5 E4:1.5 D4:.5 C4:1 B3:1 C4:2 G4:1.5 F4:.5 E4:1 D4:1 C4:1 D4:1 E4:1 C4:1 D4:.5 E4:.5 F4:.5 D4:.5 E4:1.5 D4:.5 C4:1 B3:1 C4:2 D4:1.5 E4:.5 F4:1 D4:1 E4:1.5 F4:.5 G4:1 D4:1 E4:.5 F#4:.5 G4:1 A4:.5 B4:.5 C5:1 B4:1 A4:1 G4:2 G4:1.5 F4:.5 E4:1 D4:1 C4:1 D4:1 E4:1 C4:1 A4:.5 A4:.5 A4:.5 A4:.5 G4:1.5 F4:.5 E4:1 D4:1 C4:2'},
+{n:'O Christmas Tree',bpm:90,s:'G3:1 C4:.75 C4:.25 C4:1.5 D4:.5 E4:.75 E4:.25 E4:1.5 E4:.5 D4:.5 E4:.5 F4:1 B3:1 D4:1 C4:2 G4:.5 G4:.5 E4:.5 A4:1.5 G4:.5 G4:.5 F4:.5 F4:1.5 F4:.5 F4:.5 D4:.5 G4:1.5 F4:.5 F4:.5 E4:1.5 G3:1 C4:.75 C4:.25 C4:1.5 D4:.5 E4:.75 E4:.25 E4:1.5 E4:.5 D4:.5 E4:.5 F4:1 B3:1 D4:1 C4:3'},
 {n:'Good King Wenceslas',bpm:110,s:'C4:1 C4:1 C4:1 D4:1 C4:1 C4:1 G3:2 A3:1 G3:1 A3:1 B3:1 C4:2 C4:2 C4:1 C4:1 C4:1 D4:1 C4:1 C4:1 G3:2 A3:1 G3:1 A3:1 B3:1 C4:2 C4:2 G4:1 F4:1 E4:1 D4:1 E4:1 D4:1 C4:2 A3:1 G3:1 A3:1 B3:1 C4:2 C4:2 G3:1 G3:1 A3:1 B3:1 C4:1 C4:1 D4:2 G4:1 F4:1 E4:1 D4:1 C4:2 F4:2 C4:4'},
 {n:'The First Noel',bpm:110,s:'E4:.5 D4:.5 C4:1.5 D4:.5 E4:.5 F4:.5 G4:2 A4:.5 B4:.5 C5:1 B4:1 A4:1 G4:2 A4:.5 B4:.5 C5:1 B4:1 A4:1 G4:1 A4:1 B4:1 C5:1 G4:1 F4:1 E4:2 E4:.5 D4:.5 C4:1.5 D4:.5 E4:.5 F4:.5 G4:2 A4:.5 B4:.5 C5:1 B4:1 A4:1 G4:2 A4:.5 B4:.5 C5:1 B4:1 A4:1 G4:1 A4:1 B4:1 C5:1 G4:1 F4:1 E4:2 E4:.5 D4:.5 C4:1.5 D4:.5 E4:.5 F4:.5 G4:2 C5:.5 B4:.5 A4:2 A4:1 G4:3 C5:1 B4:1 A4:1 G4:1 A4:1 B4:1 C5:1 G4:1 F4:1 E4:2'}
 ];
@@ -127,7 +144,12 @@ const $=id=>document.getElementById(id);
 const S={song:0,notes:[],mode:'follow',idx:0,shift:0,keySet:false,hold:0,needBreak:false,breakMs:0,running:false,start:0,pos:0,disp:0,trail:[],pitch:null,hist:[],done:false};
 let ctx=null,an=null,fbuf=null,stream=null,guideNodes=[];
 
-SONGS.forEach((s,i)=>$('song').insertAdjacentHTML('beforeend',`<option value="${i}">${s.n}</option>`));
+$('carolList').innerHTML=SONGS.map((s,i)=>`<li><button type="button" data-i="${i}"><span class="no">${i+1}</span><span><b>${s.n}</b><small>${parse(s.s).length} notes</small></span></button></li>`).join('');
+let listOpen=true;
+function openSong(i){S.song=i;listOpen=false;$('listView').hidden=true;$('trainer').hidden=false;$('songName').textContent=(i+1)+'. '+SONGS[i].n;
+ $('bNext').textContent=i<SONGS.length-1?'Next carol →':'Back to carol 1 →';load();window.scrollTo(0,0)}
+function showList(){stopGuide();S.running=false;listOpen=true;$('trainer').hidden=true;$('listView').hidden=false;window.scrollTo(0,0)}
+$('carolList').onclick=e=>{const b=e.target.closest('button[data-i]');if(b)openSong(+b.dataset.i)};
 const tgt=n=>n.m+ +$('oct').value+S.shift;
 const tol=()=>+$('tol').value;
 function load(){
@@ -197,14 +219,14 @@ function followStep(u,dt){
  else{S.hold=0;S.breakMs=0;setStatus(c>0?`A bit high (${Math.round(c)}¢) — come down`:`A bit low (${Math.round(-c)}¢) — go up`,'var(--red)')}
 }
 function advance(){const n=S.notes[S.idx];n.res=1;S.idx++;S.hold=0;S.breakMs=0;const nx=S.notes[S.idx];
- S.needBreak=!!nx&&tgt(nx)==tgt(n);updRead();if(!nx){S.done=true;setStatus('🎄 Carol complete! Well whistled.','var(--gold)')}}
+ S.needBreak=!!nx&&tgt(nx)==tgt(n);updRead();if(!nx){S.done=true;setStatus('🎄 Carol complete! Tap Next carol →','var(--gold)')}}
 function playStep(u){
  if(!S.running){S.lastSt=null;return}
  S.pos=(ctx.currentTime-S.start)/spb();
  if(S.pos<0){setStatus('Count-in: '+Math.ceil(-S.pos),'var(--gold)');S.lastSt=null;return}
  S.notes.forEach(n=>{if(!n.res&&S.pos>=n.b+n.d)n.res=n.tot&&n.on/n.tot>=0.5?1:2});
  const i=curIdx();
- if(i<0){const end=S.notes.at(-1);if(S.pos>end.b+end.d){S.running=false;const h=S.notes.filter(x=>x.res==1).length;setStatus(`Done! ${Math.round(100*h/S.notes.length)}% of notes on pitch`,'var(--gold)');updRead()}return}
+ if(i<0){const end=S.notes.at(-1);if(S.pos>end.b+end.d){S.running=false;const h=S.notes.filter(x=>x.res==1).length;setStatus(`Done! ${Math.round(100*h/S.notes.length)}% on pitch. Tap Next carol →`,'var(--gold)');updRead()}return}
  const n=S.notes[i];n.tot++;
  if(u==null){S.lastSt=null;setStatus('Whistle now!','var(--dim)')}
  else{const c=centsOff(u,tgt(n)),ok=Math.abs(c)<=tol();if(ok)n.on++;S.lastSt=ok?'ok':'off';setStatus(ok?'On the note ✓':c>0?'A bit high':'A bit low',ok?'var(--green)':'var(--red)')}
@@ -235,7 +257,7 @@ function draw(now){
  if(prev){g.fillStyle='#fff';g.shadowColor='#f2c14e';g.shadowBlur=14;g.beginPath();g.arc(ph,prev[1],7,0,7);g.fill();g.shadowBlur=0}
 }
 
-$('song').onchange=e=>{S.song=+e.target.value;load()};
+$('bList').onclick=showList;$('bNext').onclick=()=>openSong((S.song+1)%SONGS.length);
 const setMode=m=>{S.mode=m;$('mFollow').setAttribute('aria-pressed',m=='follow');$('mPlay').setAttribute('aria-pressed',m=='play');load()};
 $('mFollow').onclick=()=>setMode('follow');$('mPlay').onclick=()=>setMode('play');
 $('bMic').onclick=startMic;
@@ -246,7 +268,7 @@ $('kDown').onclick=()=>{S.shift--;S.keySet=true;updRead()};$('kUp').onclick=()=>
 $('oct').onchange=updRead;$('tempo').oninput=e=>{$('tVal').textContent=e.target.value};
 $('match').onchange=e=>{S.keySet=!e.target.checked;if(e.target.checked)S.shift=0;updRead()};
 load();requestAnimationFrame(tick);
-(window.StartStepsQ=window.StartStepsQ||[]).push({steps:[{id:'mic',el:'#bMic',need:()=>!stream,text:'Tap <b>Start whistling</b> and allow the microphone.'}]});
+(window.StartStepsQ=window.StartStepsQ||[]).push({steps:[{id:'pick',el:'#carolList li:first-child button',need:()=>listOpen,text:'Tap a <b>carol</b> to start.'},{id:'mic',el:'#bMic',need:()=>!stream,text:'Tap <b>Start whistling</b> and allow the microphone.'}]});
 }
 </script>
 <script src="/assets/startsteps.js" defer></script>
