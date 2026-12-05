@@ -1,5 +1,19 @@
 [
   {
+    "id": "plan-scanner-dec5",
+    "date": "Dec 5",
+    "title": "Plan: Turntable 3D Scanner (draft)",
+    "url": "/plans/turntable-scanner/",
+    "note": "Rig, software (KIRI Engine, RealityScan, Meshroom), Fusion 360 path for accurate parts, Blender path for fun objects, what students may scan, and 3 tests for today. Blender 5.3 and Fusion menu paths still untested."
+  },
+  {
+    "id": "plan-mocap-dec5",
+    "date": "Dec 5",
+    "title": "Plan: Classroom Motion Capture (draft)",
+    "url": "/plans/motion-capture/",
+    "note": "Tools compared (FreeMoCap, Roblox Animation Capture, Rokoko Vision, DeepMotion, Move.ai), getting motion onto a character, privacy, and 5 tests you can do today with a phone and a lab PC. Camera wish list being priced; it fills in later today."
+  },
+  {
     "id": "credits-dec5",
     "date": "Dec 5",
     "title": "New: Credits and Licences page, plus a Credits link on every page",

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" href="/favicon.ico?v=3d" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png?v=3d">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Classroom Motion Capture Plan · Winters Innovative Solutions</title>
+<link rel="stylesheet" href="../../assets/lesson.css?v=20261204e">
+<!-- Planning page (Rory, Dec 5, 2026). Not a lesson and not on any home page; reached from the tester panel. -->
+<style>
+.ptab{width:100%;border-collapse:collapse;margin:6px 0 18px;font-size:15px}
+.ptab th,.ptab td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.ptab th{background:#f3f1fa}
+.tw{overflow-x:auto}
+.note{background:#fff6cc;border-radius:10px;padding:10px 14px;margin:10px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="crumb"><a href="../../">Lessons</a> › Plans › Motion Capture</div>
+  <h1>Classroom Motion Capture Plan</h1>
+  <p class="sub">Draft plan, Dec 5, 2026. A student dances in front of ordinary cameras, and free software turns the video into an animation for their Blender, Unreal or Roblox character.</p>
+</header>
+
+<h2>Overview</h2>
+<p>This is markerless motion capture: software finds the dancer's joints in normal video and turns them into a moving skeleton. No suits, dots or infrared cameras are needed.</p>
+<ul>
+<li><b>One camera (a phone video):</b> quick and easy; good for dances and big moves, weaker on depth, turns and foot sliding.</li>
+<li><b>Several cameras (3 or 4 webcams):</b> much better depth and turns. The closest free match to the studio rig New Media Manitoba looked at.</li>
+</ul>
+<p>The result is a human skeleton, so it goes onto humanoid characters: Mixamo characters, a student's own rigged person, or a Roblox avatar.</p>
+
+<h2>Tool comparison (prices in US dollars)</h2>
+<div class="tw"><table class="ptab">
+<tr><th>Tool</th><th>Cameras</th><th>Cost</th><th>Free limits</th><th>Output</th></tr>
+<tr><td><a href="https://pypi.org/project/freemocap" target="_blank" rel="noopener">FreeMoCap</a> 1.8.2</td><td>1 to several webcams; 3 recommended</td><td>Free, open source</td><td>None</td><td>Opens the result in Blender with the moving skeleton</td></tr>
+<tr><td><a href="https://create.roblox.com/docs/animation/capture" target="_blank" rel="noopener">Roblox Animation Capture</a></td><td>1 recorded video</td><td>Free</td><td>One person, one shot under 15 s</td><td>Animation for R15 avatars, inside Roblox</td></tr>
+<tr><td><a href="https://rokoko.com/pricing/" target="_blank" rel="noopener">Rokoko Vision</a></td><td>1 video</td><td>Free Starter; Basic $10/month (yearly)</td><td>30 s of video a month</td><td>FBX (BVH on paid plans)</td></tr>
+<tr><td><a href="https://deepmotion.com/faq" target="_blank" rel="noopener">DeepMotion Animate 3D</a></td><td>1 video</td><td>Free Freemium</td><td>60 s a month; personal, non-commercial only</td><td>FBX, BVH, GLB</td></tr>
+<tr><td><a href="https://www.move.ai/pricing" target="_blank" rel="noopener">Move.ai</a></td><td>Move One: 1 iPhone. Move Pro: up to 12 cameras</td><td>From $15/month; Pro custom</td><td>No free tier listed</td><td>FBX and others</td></tr>
+</table></div>
+<p class="note">FreeMoCap's guide says to plug each camera straight into its own USB port, not through a hub, because shared hubs drop frames (<a href="https://docs.freemocap.org/tutorials/hardware/" target="_blank" rel="noopener">FreeMoCap docs</a>).</p>
+
+<h2>Getting the motion onto a character</h2>
+<div class="tw"><table class="ptab">
+<tr><th>Where</th><th>How</th></tr>
+<tr><td>Blender 5.3</td><td>File &gt; Import &gt; FBX to watch, trim and clean up the motion. Moving it onto a different rig needs bone constraints by hand, since stock Blender has no retarget tool.</td></tr>
+<tr><td>Unreal Engine 5</td><td>Import the FBX, then the built-in IK Retargeter copies the motion onto any humanoid, such as the students' Mixamo characters.</td></tr>
+<tr><td>DeepMotion website</td><td>Upload the student's character with the video; the motion comes back on it (free plan: personal use only).</td></tr>
+<tr><td>Roblox Studio</td><td>Animation Capture puts it straight onto the R15 avatar.</td></tr>
+</table></div>
+
+<h2 id="wishlist">Camera wish list</h2>
+<p id="wishlist-body">Being priced at Canadian stores now; this section fills in shortly.</p>
+
+<h2>Tests that need nothing new (start here)</h2>
+<ul>
+<li>☐ <b>Test 1, one phone, 10 minutes:</b> film a 10-second dance, full body in frame, plain wall behind. Try it in Rokoko Vision and DeepMotion (both free) and compare.</li>
+<li>☐ <b>Test 2, Roblox:</b> load the same clip (under 15 s) into Roblox Studio Animation Capture (turn on the Live Animation Creator beta first).</li>
+<li>☐ <b>Test 3, FreeMoCap on one lab PC:</b> install it, record with the laptop's own webcam, open the result in Blender.</li>
+<li>☐ <b>Test 4, two cameras:</b> add one USB webcam on its own port, print the ChArUco board, calibrate, record a short move.</li>
+<li>☐ <b>Test 5, Unreal:</b> import one result as FBX and retarget it onto a Mixamo character with the IK Retargeter.</li>
+</ul>
+
+<h2>Filming students</h2>
+<p>Videos of students' bodies are personal information. Record on school devices, keep raw videos only until the motion is extracted, and get permission before showing footage outside the class. Rokoko, DeepMotion and Move.ai upload video to their servers; FreeMoCap keeps everything on the lab PC. Check the division's rules before using the cloud tools with students.</p>
+
+<h2>Infrared cameras on hand</h2>
+<p>Send the make and model of the leftover infrared cameras (on a label underneath or on the cable) and they'll be checked against FreeMoCap.</p>
+</div>
+<script src="/assets/newversion.js" defer></script>
+<script src="/assets/nav.js?v=2" defer></script>
+<script src="/assets/tester.js?v=4"></script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" href="/favicon.ico?v=3d" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png?v=3d">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Turntable 3D Scanner Plan · Winters Innovative Solutions</title>
+<link rel="stylesheet" href="../../assets/lesson.css?v=20261204e">
+<!-- Planning page (Rory, Dec 5, 2026: "push them to the GitHub so that I can look at them there").
+     Not a lesson and not on any home page; reached from the tester panel (assets/testing.json). -->
+<style>
+.ptab{width:100%;border-collapse:collapse;margin:6px 0 18px;font-size:15px}
+.ptab th,.ptab td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.ptab th{background:#f3f1fa}
+.tw{overflow-x:auto}
+.note{background:#fff6cc;border-radius:10px;padding:10px 14px;margin:10px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="crumb"><a href="../../">Lessons</a> › Plans › Turntable 3D Scanner</div>
+  <h1>Turntable 3D Scanner Plan</h1>
+  <p class="sub">Draft plan, Dec 5, 2026. One turntable rig in Room 56, two paths: an accurate part for Fusion 360, or a fun object for Blender.</p>
+</header>
+
+<h2>Overview</h2>
+<div class="tw"><table class="ptab">
+<tr><th></th><th>Path A: Accurate part</th><th>Path B: Fun object</th></tr>
+<tr><td>Example</td><td>Broken car clip, bracket, knob</td><td>Toy, figurine, shoe, fruit</td></tr>
+<tr><td>Goal</td><td>A part you can rebuild or 3D print that fits</td><td>A textured model to play with</td></tr>
+<tr><td>What matters</td><td>True size and shape</td><td>Colour and surface detail</td></tr>
+<tr><td>Scan is used as</td><td>A reference to redraw over</td><td>The model itself</td></tr>
+<tr><td>Ends up in</td><td>Fusion 360, then a Bambu printer or the Shapeoko</td><td>Blender, then Unreal if wanted</td></tr>
+<tr><td>Key extra step</td><td>Scale with calipers, then rebuild in solid CAD</td><td>Clean up, decimate, fix the texture</td></tr>
+</table></div>
+<p>A photo scan alone is rarely accurate to better than about 1 mm, so for Path A the scan guides the shape while calipers set the critical dimensions.</p>
+
+<h2>The capture rig</h2>
+<div class="tw"><table class="ptab">
+<tr><th>Part</th><th>What to use</th><th>Why</th></tr>
+<tr><td>Turntable</td><td>Print one on a Bambu (lazy-Susan bearing, 15° detents), or a cheap motorized display turntable</td><td>Even steps give even photo spacing</td></tr>
+<tr><td>Phone mount</td><td>Tripod with a phone clamp</td><td>A fixed camera gives sharp, repeatable shots</td></tr>
+<tr><td>Backdrop</td><td>Matte, plain, neutral grey or white card curved behind and under the object</td><td>No features in the background, so only the object is tracked</td></tr>
+<tr><td>Lighting</td><td>Two diffused LED panels at 45°, or a folding light box</td><td>Even light, no hard shadows or hot spots</td></tr>
+<tr><td>Scale marker</td><td>A printed ruler strip or a 3D-printed 20.00 mm cube on the turntable</td><td>Lets you set true size later (Path A)</td></tr>
+<tr><td>Dulling spray</td><td>Scanning spray, or a light dusting of dry shampoo or foot powder</td><td>Shiny, black or clear parts won't scan without it</td></tr>
+</table></div>
+<p>A green screen isn't needed. Green light bounces onto the object and tints its edges; neutral grey or white does the same job without the colour cast.</p>
+<h3>How to shoot</h3>
+<ol>
+<li>Lock the phone's focus and exposure (tap and hold on most phones) so every photo matches.</li>
+<li>Take a photo every 10° to 15° of turn: 24 to 36 photos per ring.</li>
+<li>Shoot three rings: camera level with the object, about 30° above, and about 60° above.</li>
+<li>Flip the object over and shoot one more ring so the underside is covered.</li>
+<li>Fill most of the frame with the object, and keep every photo sharp.</li>
+</ol>
+
+<h2>Software options</h2>
+<div class="tw"><table class="ptab">
+<tr><th>Tool</th><th>Runs on</th><th>Free for</th><th>Limits and notes</th></tr>
+<tr><td><a href="https://www.kiriengine.app/blog/kiri-engine-basic-vs-pro" target="_blank" rel="noopener">KIRI Engine</a> (Basic plan)</td><td>iPhone and Android, cloud processing</td><td>Everyone; its FAQ allows commercial use of exported models</td><td>Up to 150 photos per scan; unlimited exports, no watermark. OBJ, STL, glTF, FBX, USDZ</td></tr>
+<tr><td><a href="https://www.realityscan.com/license?lang=en-us" target="_blank" rel="noopener">RealityScan 2.0</a> (desktop, Epic)</td><td>Lab PCs, via the Epic Games Launcher</td><td>Students, schools, and businesses under US$1 million yearly revenue</td><td>AI masking cuts out the turntable background; Epic recommends 10 GB+ video memory for that</td></tr>
+<tr><td><a href="https://github.com/alicevision/Meshroom/releases/tag/v2025.1.0" target="_blank" rel="noopener">Meshroom 2025.1</a></td><td>Windows or Linux with an NVIDIA card</td><td>Everyone (open source, MPL 2.0)</td><td>Slower; good for showing each step of photogrammetry. Runs from a zip</td></tr>
+</table></div>
+
+<h2>Path A: Accurate part for Fusion 360</h2>
+<ol>
+<li>Scan the part with the 20.00 mm cube on the turntable. Export OBJ or STL.</li>
+<li>Insert &gt; Insert Mesh, units millimetres.</li>
+<li>Measure the cube on the scan (Inspect &gt; Measure). Scale factor = 20.00 ÷ measured size. Scale the mesh.</li>
+<li>Line it up: a flat face on a main plane, the part centred on the origin.</li>
+<li>Mesh tab &gt; Create &gt; <a href="https://help.autodesk.com/cloudhelp/ENU/Fusion-Mesh/files/MESH-CREATE-MESH-SECTION-SKETCH.htm" target="_blank" rel="noopener">Create Mesh Section Sketch</a> through each key spot.</li>
+<li>Redraw over the slice with lines, arcs and circles; type in the caliper sizes for holes, walls and clips.</li>
+<li>Extrude, Revolve and Fillet into a clean solid. Hide the mesh now and then to compare.</li>
+<li>Test print in PLA, try it on the car, adjust, then print the final in PETG or ABS.</li>
+</ol>
+<p class="note"><b>Licence watch:</b> Fusion's free education and personal licences don't allow commercial work. Parts sold through Winters Innovative Solutions would need a paid licence.</p>
+
+<h2>Path B: Fun object for Blender 5.3 (stock, no add-ons)</h2>
+<ol>
+<li>Export glTF (or OBJ plus its texture) from the scan app.</li>
+<li>File &gt; Import &gt; glTF 2.0 or Wavefront (.obj).</li>
+<li>Stand it upright; Object &gt; Set Origin &gt; Origin to Geometry; move it to the centre.</li>
+<li>Edit Mode: delete stray turntable bits, then Mesh &gt; Clean Up &gt; Delete Loose.</li>
+<li>Add a Decimate modifier and lower the Ratio until it's light but still reads.</li>
+<li>Check the texture in Material Preview; touch up in Texture Paint.</li>
+<li>Sculpt, restyle, rig, or export FBX for Unreal.</li>
+</ol>
+<p>These menu paths still need checking in Blender 5.3 before this becomes a lesson.</p>
+
+<h2>What students may scan</h2>
+<div class="tw"><table class="ptab">
+<tr><th>Object</th><th>Classroom use</th><th>Share or sell</th></tr>
+<tr><td>Something the student or Rory designed or made</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Natural objects</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Plain everyday items</td><td>Yes</td><td>Usually fine; leave off logos</td></tr>
+<tr><td>A broken car part, rebuilt to fix your own car</td><td>Yes</td><td>Your own replacement is generally fine; selling copies is riskier</td></tr>
+<tr><td>Toys, characters, figurines, sculptures, model kits</td><td>Practice only, kept private</td><td>No, not without the maker's written permission</td></tr>
+<tr><td>Anything with a brand logo</td><td>Practice only</td><td>Remove the logo first, or don't share it</td></tr>
+</table></div>
+
+<h2>Possible lessons</h2>
+<div class="tw"><table class="ptab">
+<tr><th>Lesson</th><th>Class</th><th>Students make</th></tr>
+<tr><td>Scan 1: Build and use the turntable rig</td><td>Both</td><td>A clean photo set of one object</td></tr>
+<tr><td>Scan 2: Photos to a 3D model</td><td>Both</td><td>A model from KIRI Engine, then RealityScan to compare</td></tr>
+<tr><td>Scan 3A: Rebuild a broken part in Fusion</td><td>Advanced / CAD</td><td>A printed part that fits</td></tr>
+<tr><td>Scan 3B: A scanned object in Blender 5.3</td><td>Grade 10 IDM</td><td>A cleaned, textured, light model in a scene</td></tr>
+</table></div>
+
+<h2>Tests you can do today</h2>
+<ul>
+<li>☐ Scan a running shoe with KIRI Engine on your phone, on a plain grey or white card, ~100 photos in three rings.</li>
+<li>☐ Scan a small broken plastic part with a 20 mm cube beside it; bring it into Fusion and check the cube measures 20.00 mm after scaling.</li>
+<li>☐ Import the shoe into Blender 5.3 and try Decimate.</li>
+</ul>
+</div>
+<script src="/assets/newversion.js" defer></script>
+<script src="/assets/nav.js?v=2" defer></script>
+<script src="/assets/tester.js?v=4"></script>
+</body>
+</html>
