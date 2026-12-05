@@ -54,7 +54,29 @@
 </table></div>
 
 <h2 id="wishlist">Camera wish list</h2>
-<p id="wishlist-body">Being priced at Canadian stores now; this section fills in shortly.</p>
+<p>Prices CAD before tax, seen Dec 5, 2026. Amazon.ca prices still to check. Every camera on its own USB port; FreeMoCap suggests a bright room and low exposure (-7 or -8) (<a href="https://docs.freemocap.org/tutorials/capture-environment/" target="_blank" rel="noopener">capture tips</a>).</p>
+<h3>Quick and dirty: 3 cameras, about $130</h3>
+<div class="tw"><table class="ptab">
+<tr><th>Item</th><th>Why</th><th>Store</th><th>Price CAD</th></tr>
+<tr><td>3 × <a href="https://www.staples.ca/products/885123-en-logitech-c270-hd-webcam-with-noise-reducing-mics-for-video-calls-black" target="_blank" rel="noopener">Logitech C270</a> (960-000694)</td><td>720p, fixed focus so it never hunts. No tripod screw: clip to a shelf</td><td>Staples.ca</td><td>3 × $39.99</td></tr>
+<tr><td>Or 3 × <a href="https://www.staples.ca/products/3075727-en-logitech-brio-100-full-hd-webcam-for-meetings-and-streaming-auto-light-balance-built-in-mic-graphite" target="_blank" rel="noopener">Logitech Brio 100</a> (960-001580)</td><td>1080p for less; listed as autofocus, test that it locks</td><td>Staples.ca</td><td>3 × $34.99</td></tr>
+<tr><td><a href="https://www.staples.ca/products/916661-en-royal-brites-white-quick-stick-foam-20-x-30" target="_blank" rel="noopener">Quick Stick foam board</a> 20×30</td><td>Keeps the printed ChArUco board flat</td><td>Staples.ca</td><td>$9.99</td></tr>
+</table></div>
+<h3>Recommended: 4 matched cameras, about $770 plus stands</h3>
+<div class="tw"><table class="ptab">
+<tr><th>Item</th><th>Why</th><th>Store</th><th>Price CAD</th></tr>
+<tr><td>4 × <a href="https://www.staples.ca/products/2938384-en-logitech-960-001257-c920s-hd-pro-webcam" target="_blank" rel="noopener">Logitech C920s Pro HD</a> (960-001257)</td><td>Named in FreeMoCap's docs; 1080p, manual focus and exposure, tripod screw</td><td>Staples.ca</td><td>4 × $99.99</td></tr>
+<tr><td>4 × <a href="https://bestbuy.ca/en-ca/product/10293988" target="_blank" rel="noopener">Insignia tripod</a> (NS-TRP58-C)</td><td>147 cm, 1/4-20 screw</td><td>Best Buy</td><td>Price not shown</td></tr>
+<tr><td>2 × <a href="https://www.staples.ca/products/1480824-en-startech-5m-usb-20-active-extension-cable-mf" target="_blank" rel="noopener">StarTech 5 m active USB 2.0</a></td><td>For the two far cameras; a <a href="https://www.memoryexpress.com/Products/MX00133043" target="_blank" rel="noopener">UGREEN one at Memory Express</a> is likely cheaper</td><td>Staples.ca</td><td>2 × $89.99</td></tr>
+<tr><td>2 × <a href="https://www.staples.ca/products/3134607-en-mybat-pro-spotlight-tripod-with-9-ring-light-stainless-steel-stand-silver" target="_blank" rel="noopener">MyBat 9" ring light on stand</a></td><td>Even light, stand to 72"</td><td>Staples.ca</td><td>2 × $89.99</td></tr>
+</table></div>
+<h3>Nice to have</h3>
+<div class="tw"><table class="ptab">
+<tr><th>Item</th><th>Why</th><th>Store</th><th>Price CAD</th></tr>
+<tr><td><a href="https://www.staples.ca/products/24435283-en-logitech-creators-streamcam-premium-usb-webcam-for-pc-and-mac-off-white" target="_blank" rel="noopener">Logitech StreamCam</a> (960-001289)</td><td>1080p at 60 fps for fast moves</td><td>Staples.ca</td><td>$139.99 each</td></tr>
+<tr><td><a href="https://www.memoryexpress.com/Products/MX65469" target="_blank" rel="noopener">Logitech C922</a> (960-001087)</td><td>720p at 60 fps, mini tripod</td><td>Memory Express</td><td>Price not shown</td></tr>
+<tr><td><a href="https://www.homedepot.ca/product/husky-3200-lumens-multi-directional-led-tripod-work-light/1001013111" target="_blank" rel="noopener">Husky 3200 lm LED tripod light</a></td><td>Floods the space with light</td><td>Home Depot</td><td>About $159, unconfirmed</td></tr>
+</table></div>
 
 <h2>Tests that need nothing new (start here)</h2>
 <ul>
@@ -69,7 +91,16 @@
 <p>Videos of students' bodies are personal information. Record on school devices, keep raw videos only until the motion is extracted, and get permission before showing footage outside the class. Rokoko, DeepMotion and Move.ai upload video to their servers; FreeMoCap keeps everything on the lab PC. Check the division's rules before using the cloud tools with students.</p>
 
 <h2>Infrared cameras on hand</h2>
-<p>Send the make and model of the leftover infrared cameras (on a label underneath or on the cable) and they'll be checked against FreeMoCap.</p>
+<p>FreeMoCap needs cameras Windows sees as an ordinary colour webcam; infrared-only cameras won't work.</p>
+<div class="tw"><table class="ptab">
+<tr><th>Camera type</th><th>Works with FreeMoCap?</th></tr>
+<tr><td>Intel RealSense D400 series</td><td>Yes, through its colour sensor</td></tr>
+<tr><td>Kinect v2 (PC adapter) or Azure Kinect</td><td>Usually, through the colour camera; depth isn't used</td></tr>
+<tr><td>IR security cameras (network)</td><td>Only by recording video and importing it</td></tr>
+<tr><td>OptiTrack Flex or Prime</td><td>No, OptiTrack software only</td></tr>
+<tr><td>Leap Motion</td><td>No, infrared only, narrow view</td></tr>
+</table></div>
+<p>Quickest test: plug one in and see whether it shows up in the Windows Camera app. Note the model number, whether it has a colour sensor, and how it connects.</p>
 </div>
 <script src="/assets/newversion.js" defer></script>
 <script src="/assets/nav.js?v=2" defer></script>
