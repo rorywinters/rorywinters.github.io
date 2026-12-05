@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- MUSIC TRAINER - SIMULATOR PAGE - V18 (Program MT-18, DRAFT, Dec 5 2026; V18: results pop-up has a Find my range again button for whistling, humming and singing; V17: every song gets Easy / Medium / Hard (worked out from range, jumps and speed), list goes easiest first under Easy / Medium / Hard headings, Show: All / Easy / Medium / Hard bar; V16: Start arrow points at the Start in the words band (the one on screen), and both Start buttons pulse; V15: hears nothing for the first 10 notes (or 3 in a row in Hear it, then play it): stops and flashes a microphone reminder with a fix button; V14: song step points at a "Pick a song" heading (with the song count and a scroll hint) and lights up every song, not just the first; V13: Next › button on the first arrow note (keep the instrument as it is); V12: start-screen arrows in order: pick what you are doing, turn on the microphone (button also pulses until it is on), pick a song, Start; V11: earbud leak filter: with the earbud tune on, Start first plays the first note for 1 second while you stay quiet, measures how loud the mic hears the earbud, then ignores anything that quiet, so only your own whistle/voice counts; V10: pop-up compares notes with last run (green more, red fewer), break reminders (voice after 20 min, earbuds after 60 min), earbud loudness limit (limiter + lower slider top), Save phone data switch and data-use note; V9: end-of-song pop-up window (score as a fraction and %, octave/key tip, Try again / Next song / Pick another song, ✕ to close); V8: renamed from Carol Trainer and moved to /music/trainer/ (/music/carols/ forwards here); after each sung, hummed or whistled song: octave/key tip and voice type (Bass to Soprano; informal whistling labels) with most comfortable notes; V7: Start / Stop / Again button inside the words band, shorter pictures with the phone sideways; V6: Humming added (own range and octave); V5: score history per song (better/worse than last round, best, average), small Range button on the song screen (Start cancels it), Octave buttons so a teacher can pick the octave; V4: words sit between the two pictures, live dot on the music staff shows the note you are making (green on, red off, high or low); V3: Find my range (middle, low, high) for whistling and singing, each song placed in the octave/key that fits that range; V2: Fun level plays the tune in your earbuds to sing/whistle/play along with, guide volume slider)
+<!-- MUSIC TRAINER - SIMULATOR PAGE - V19 (Program MT-19, DRAFT, Dec 5 2026; V19: Next song goes to the next easiest song (button names it); rating puts range first, then speed, then jumps; V18: results pop-up has a Find my range again button for whistling, humming and singing; V17: every song gets Easy / Medium / Hard (worked out from range, jumps and speed), list goes easiest first under Easy / Medium / Hard headings, Show: All / Easy / Medium / Hard bar; V16: Start arrow points at the Start in the words band (the one on screen), and both Start buttons pulse; V15: hears nothing for the first 10 notes (or 3 in a row in Hear it, then play it): stops and flashes a microphone reminder with a fix button; V14: song step points at a "Pick a song" heading (with the song count and a scroll hint) and lights up every song, not just the first; V13: Next › button on the first arrow note (keep the instrument as it is); V12: start-screen arrows in order: pick what you are doing, turn on the microphone (button also pulses until it is on), pick a song, Start; V11: earbud leak filter: with the earbud tune on, Start first plays the first note for 1 second while you stay quiet, measures how loud the mic hears the earbud, then ignores anything that quiet, so only your own whistle/voice counts; V10: pop-up compares notes with last run (green more, red fewer), break reminders (voice after 20 min, earbuds after 60 min), earbud loudness limit (limiter + lower slider top), Save phone data switch and data-use note; V9: end-of-song pop-up window (score as a fraction and %, octave/key tip, Try again / Next song / Pick another song, ✕ to close); V8: renamed from Carol Trainer and moved to /music/trainer/ (/music/carols/ forwards here); after each sung, hummed or whistled song: octave/key tip and voice type (Bass to Soprano; informal whistling labels) with most comfortable notes; V7: Start / Stop / Again button inside the words band, shorter pictures with the phone sideways; V6: Humming added (own range and octave); V5: score history per song (better/worse than last round, best, average), small Range button on the song screen (Start cancels it), Octave buttons so a teacher can pick the octave; V4: words sit between the two pictures, live dot on the music staff shows the note you are making (green on, red off, high or low); V3: Find my range (middle, low, high) for whistling and singing, each song placed in the octave/key that fits that range; V2: Fun level plays the tune in your earbuds to sing/whistle/play along with, guide volume slider)
      One app for whistling, singing, guitar, ukulele (high G, low G, baritone) and piano.
      Play along (moves with the music, Fun / Practice / Expert) or Hear it, then play it (echo, optional by-ear).
      Melodies and lyrics come from /music/songs.js (all public domain). No outside code: Web Audio + microphone only.
@@ -99,7 +99,7 @@ footer{font-size:13px;color:var(--dim);padding-bottom:30px}
 </style>
 </head>
 <body class="micOff">
-<header><h1>Music Trainer</h1><span class="pn">Program MT-18 · whistle, hum, sing, guitar, ukulele or piano</span></header>
+<header><h1>Music Trainer</h1><span class="pn">Program MT-19 · whistle, hum, sing, guitar, ukulele or piano</span></header>
 
 <!-- ============ START SCREEN ============ -->
 <div class="wrap" id="listView">
@@ -241,13 +241,17 @@ const DFN=[['Easy','★☆☆'],['Medium','★★☆'],['Hard','★★★']];
 function songDiff(s){const n=SongBook.parse(s),m=n.map(x=>x.m),sec=60/s.bpm;
  const range=Math.max(...m)-Math.min(...m);let leap=0,big=0;for(let i=1;i<m.length;i++){const d=Math.abs(m[i]-m[i-1]);leap=Math.max(leap,d);if(d>=5)big++}
  const fast=n.filter(x=>x.d*sec<0.3).length/n.length,pcs=new Set(m.map(x=>((x%12)+12)%12)).size;
- const sc=range+leap*0.6+big/n.length*30+fast*25+Math.max(0,pcs-7)*3+n.length/30,lv=sc<24?0:sc<33?1:2;
+ const sc=range*1.2+fast*25+leap*0.4+big/n.length*20+Math.max(0,pcs-7)*2+n.length/40,lv=sc<24?0:sc<30.5?1:2;   // range counts most, then how fast the notes change, then the jumps
  const why=[];if(range>=14)why.push('wide range');else if(range<=9)why.push('small range');if(big/n.length>=0.2)why.push('big jumps');if(fast>=0.3)why.push('fast notes');if(!why.length)why.push(lv?'steady':'gentle steps');
  return {sc,lv,why:why.join(', ')}}
 S.df='all';try{const v=localStorage.getItem('mt-df');if(v)S.df=v}catch(e){}
+// V19 (Rory, Dec 5 2026: "when you pick the easiest song and then you click next, it should go to the next easiest song"):
+// Next song follows the easiest-to-hardest order, not the order the songs were typed in.
+function nextSong(){const o=S.order||SONGS.map((_,i)=>i),p=o.indexOf(S.song);return o[(p+1)%o.length]}
+function nextLabel(){const o=S.order||[],p=o.indexOf(S.song);return p==o.length-1?'Back to the easiest song →':`Next: ${SONGS[nextSong()].n} →`}
 function buildLists(){
  // V17: difficulty worked out from the melody itself (how far it jumps, how wide it goes, how fast it moves)
- const order=SONGS.map((s,i)=>({s,i,d:songDiff(s)})).sort((a,b)=>a.d.sc-b.d.sc);let k=0;
+ const order=SONGS.map((s,i)=>({s,i,d:songDiff(s)})).sort((a,b)=>a.d.sc-b.d.sc);let k=0;S.order=order.map(o=>o.i);
  const li=o=>`<li><button type="button" data-i="${o.i}"><span class="no">${++k}</span><span><b>${o.s.n}</b><small>${o.s.by}</small><span class="df df${o.d.lv}">${DFN[o.d.lv][1]} ${DFN[o.d.lv][0]}</span><small class="dfw">${o.s.g=='carol'?'Christmas carol':'Classical'} · ${o.d.why}</small></span></button></li>`;
  $('songLists').innerHTML=[0,1,2].filter(lv=>S.df=='all'||+S.df==lv).map(lv=>{const g=order.filter(o=>o.d.lv==lv);return g.length?`<h2 class="dfh df${lv}">${DFN[lv][1]} ${DFN[lv][0]}</h2><ul class="list">${g.map(li).join('')}</ul>`:''}).join('');
  document.querySelectorAll('#dfBar button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.df==S.df));
@@ -390,13 +394,13 @@ function fitOctave(notes){const I0=I();S.fitShift=0;S.fitMsg='';if(I0.kind=='voi
  return best.o}
 const tgt=n=>n.m+S.oct+S.shift;
 const written=n=>I().kind=='voice'?n.m+S.shift:tgt(n)+(I().wr||0);
-function openSong(i){S.song=i;listOpen=false;$('listView').hidden=true;$('trainer').hidden=false;
+function openSong(i){S.song=i;setTimeout(()=>{$('bNext').textContent=nextLabel()},0);listOpen=false;$('listView').hidden=true;$('trainer').hidden=false;
  $('songName').textContent=SONGS[i].n;$('songBy').textContent=SONGS[i].by;S.shift=0;
  S.notes=SongBook.parse(SONGS[i]);S.octUser=0;S.oct=fitOctave(S.notes);S.shift=S.fitShift||0;S.octAuto=S.oct;showHist();$('fitInfo').textContent=S.fitMsg||'';$('fitInfo').style.color=/^⚠/.test(S.fitMsg)?'var(--orange)':'var(--green)';
  const b=SONGS[i].bpm;$('tempo').value=I().kind=='voice'?b:Math.round(b*0.7/5)*5;$('tVal').textContent=$('tempo').value;
  fillViewSel();reset();rangeHome();window.scrollTo(0,0)}
 function showList(){stop();RG.on=false;rangeHome();listOpen=true;$('trainer').hidden=true;$('listView').hidden=false;window.scrollTo(0,0)}
-$('bList').onclick=showList;$('bNext').onclick=()=>openSong((S.song+1)%SONGS.length);
+$('bList').onclick=showList;$('bNext').onclick=()=>openSong(nextSong());
 function reset(){stop();octMove(0);S.vs=[];S.heard=false;S.silent=0;micWarnHide();S.notes.forEach(n=>{n.res=0;n.on=0;n.tot=0;n.cs=0;n.ct=0});S.idx=0;S.pos=-0.001;S.disp=S.notes[0]?S.notes[0].b:0;S.trail=[];S.done=false;
  sumClose();$('bStart').textContent='▶ Start';$('bStart').classList.remove('on');
  setStatus(stream?'Press ▶ Start':'Turn on the microphone (☰ Song list), then press ▶ Start');updRead()}
@@ -494,10 +498,10 @@ function finish(){if(S.done)return;S.done=true;addUse();S.running=false;S.phase=
  $('summary').innerHTML=`<button class="sX" id="sClose" aria-label="Close">✕</button><h3 style="margin:2px 0">🎵 Done! <span class="lead" style="font-size:15px;font-weight:400">${SONGS[S.song].n}</span></h3>
 <div class="sScore"><b>${h} / ${N}</b><span>notes on pitch</span><b>${pct}%</b></div>${cmp}${brk}
 <p class="lead" style="margin:2px 0 6px;text-align:center">${LV[S.lv].name} level · ${next}</p>`+vr.tip+
-  `<div class="row" style="justify-content:center"><button class="btn big" id="sAgain">↻ Try again</button><button class="btn" id="sNext">Next song →</button><button class="btn" id="sPick">☰ Pick another song</button></div>`+
+  `<div class="row" style="justify-content:center"><button class="btn big" id="sAgain">↻ Try again</button><button class="btn" id="sNext">${nextLabel()}</button><button class="btn" id="sPick">☰ Pick another song</button></div>`+
   (I().kind=='voice'?`<p class="sRg">${vr.tip?'Your range may have moved. ':'Notes too high or too low? '}<button class="btn" id="sRange">🎯 Find my range again (middle, low, high)</button></p>`:'')+
   vr.body+`<details class="vt"><summary>This round in detail</summary>${cents}${saveRound(pct,avg,h,N)}</details>`;
- sumOpen();$('sAgain').onclick=()=>{sumClose();start()};voiceWire();$('sNext').onclick=()=>{sumClose();openSong((S.song+1)%SONGS.length)};
+ sumOpen();$('sAgain').onclick=()=>{sumClose();start()};voiceWire();$('sNext').onclick=()=>{sumClose();openSong(nextSong())};
  $('sPick').onclick=()=>{sumClose();showList()};if($('sRange'))$('sRange').onclick=()=>{sumClose();$('bRange').click()};$('sClose').onclick=sumClose;
  setStatus(`${pct}% on pitch`,'var(--gold)');showHist();updRead()}
 
