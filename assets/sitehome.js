@@ -1,5 +1,5 @@
 // ==========================================================
-//  SITE HOME LINKS - V3 (Dec 4, 2026: simulator pages' Home goes to the Simulators list) - V2 (Dec 3, 2026) - also loads the GoatCounter visit counter
+//  SITE HOME LINKS - V4 (Dec 4, 2026: each simulator stands alone; every way out goes to its own start screen) - V3 - V2 (Dec 3, 2026) - also loads the GoatCounter visit counter
 //  Rory: "I'll start off in my GitHub and then all of a sudden be in the
 //  school GitHub."
 //  If this visit started on the Winters Innovative Solutions site, every
@@ -27,12 +27,61 @@
     if (document.referrer && new URL(document.referrer).origin === new URL(WIS).origin) sessionStorage.setItem('siteHome', WIS);
     home = sessionStorage.getItem('siteHome');
   } catch (x) { }
-  // V3 (Rory, Dec 4 2026: "the home button goes to the 3D game thing... make 2 versions of the home buttons so that one
-  // goes to the simulator page and one goes to the 3D games"): two kinds of Home.
-  //   Simulators and tools (Driving vehicles, Sky Ready, golf, robot sumo, Nomad CNC, Measurement Lab) -> the Simulators list
-  //   Everything else (lessons) -> the 3D Game Design home page, as before
-  const SIM = /^\/(driving|flight|golf|measurement|robotics\/sumo|nomad\/simulator)(\/|$)/.test(location.pathname);
-  if (SIM) home = WIS + '#simulators';
+  // V4 (Rory, Dec 4 2026: "I want the simulators to be independent. So if I was to text it to somebody, they would only get one
+  // simulator. They wouldn't get them all... let's have the simulators independent, and then you can just close them"):
+  // on a simulator page, every link that would leave THAT simulator (Home, Back, "Lessons", the Driving or Measurement
+  // section page, another simulator, the WIS simulators list) goes to the simulator's own start screen instead.
+  // Links inside the same simulator (its lessons page, ?lesson= links, the car's course pages, a tool's grade versions)
+  // and outside websites (YouTube etc.) are left alone. Section pages (/driving/, /measurement/) are not simulators.
+  // (V3, earlier today, sent simulator Home buttons to the WIS Simulators list. Replaced by this.)
+  const simOf = (path) => {      // -> { key, root } for a simulator page, or null
+    let m;
+    if ((m = path.match(/^\/driving\/([^/]+)\//))) {
+      const x = m[1];
+      if (/^road-ready-moto/.test(x)) return { key: 'moto', root: '/driving/road-ready-moto/' };
+      if (/^road-ready/.test(x)) return { key: 'car', root: '/driving/road-ready/' };
+      return { key: x, root: '/driving/' + x + '/' };
+    }
+    if ((m = path.match(/^\/measurement\/([^/]+)\//)) && m[1] !== 'common') {
+      const base = m[1].replace(/-\d.*$/, '');   // building-tape-9-10 is the same tool as building-tape
+      return { key: 'm:' + base, root: '/measurement/' + m[1] + '/' };
+    }
+    for (const r of ['/flight/', '/golf/', '/robotics/sumo/', '/nomad/simulator/']) if (path.startsWith(r)) return { key: r, root: r };
+    return null;
+  };
+  const SIM = simOf(location.pathname);
+  if (SIM) {
+    const leaves = (a) => {
+      let u; try { u = new URL(a.getAttribute('href'), location.href); } catch (x) { return false; }
+      if (u.protocol !== 'http:' && u.protocol !== 'https:') return false;
+      if (u.origin === new URL(WIS).origin) return true;                       // the WIS page (simulators list)
+      if (u.origin !== location.origin) return false;                          // YouTube and other outside sites: fine
+      if (/^\/assets\//.test(u.pathname)) return false;
+      const t = simOf(u.pathname);
+      return !t || t.key !== SIM.key;                                          // another page of this site that isn't this simulator
+    };
+    const fixSim = (root) => {
+      if (root.nodeType !== 1) return;
+      const list = root.matches && root.matches('a[href]') ? [root] : [];
+      root.querySelectorAll && list.push(...root.querySelectorAll('a[href]'));
+      list.forEach((a) => { if (leaves(a)) { a.setAttribute('href', SIM.root); a.removeAttribute('target'); if (/Home/i.test(a.textContent)) a.title = 'Back to the start of this simulator'; } });
+    };
+    new MutationObserver((ms) => ms.forEach((m) => {
+      if (m.type === 'attributes') fixSim(m.target); else m.addedNodes.forEach(fixSim);
+    })).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['href'] });
+    document.addEventListener('click', (e) => {                              // safety net, and Back's history.back() from nav.js
+      const a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      if (leaves(a)) { e.preventDefault(); e.stopImmediatePropagation(); location.href = SIM.root; return; }
+      if (/Back/.test(a.textContent) && a.closest('.siteNav')) {               // Back must not walk out to another simulator or the list
+        let ok = false; try { const r = new URL(document.referrer); const t = r.origin === location.origin && simOf(r.pathname); ok = !!t && t.key === SIM.key; } catch (x) { }
+        if (!ok) { e.preventDefault(); e.stopImmediatePropagation(); location.href = SIM.root; }
+      }
+    }, true);
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => fixSim(document.documentElement));
+    else fixSim(document.documentElement);
+    return;
+  }
   if (!home) return;
   const isSchoolHome = (a) => {
     try { const u = new URL(a.getAttribute('href'), location.href); return u.origin === location.origin && (u.pathname === '/' || u.pathname === '/index.html'); }
