@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- MUSIC TRAINER - SIMULATOR PAGE - V35 (Program MT-35, DRAFT, Dec 5 2026; V35: results pop-up cleaned up (Rory: easy and quick to read): big coloured score boxes with a percentage each (Notes hit, Pitch accuracy, Timing, Speed, Vibrato, Your voice), tap a box for its details, larger text, every button its own colour; V34: vibrato feedback after singing/humming/whistling in Play along (how many long notes had it, how wide as % of a half step, how fast; style, not a mistake; tips for a straighter tone); tester (trained singer) scored 0%: vibrato no longer resets the note check (pitch averaged over 0.2 s, Hear it then play it allows vibrato), each note gets a grace time after it ends for late singers (Fun 0.5 s, Practice 0.3 s, Expert 0.15 s), earbud filter can never hide a normal voice and warns when the tune sounds like a speaker; Fun auto-speed: sing behind the music and it slows down 5% at a time (as low as 75%), no points lost, creeps back toward full speed as you catch up, carries over to the next run of that song, results pop-up says what it did; V33: Fun level loosened from ±60 to ±75 cents (tester feedback); V32: perfect pitch game moves on by itself: right answer goes straight to the next note; wrong answer plays your note then the right one, lighting each key, then goes to the next note (no Next button); V31: perfect pitch game flashes a "turn your phone sideways" note above the keyboard on an upright phone, gone once the phone is sideways (CSS only, comes back if turned upright again); V30: perfect pitch buttons under the keyboard and the octave arrows get their own colours (blue up, gold play again, purple down, green arrows with gold edge) so they stand out; V29: perfect pitch game note colours (same colour for every C, every D … in all octaves, rainbow order after Newton) and do-re-mi names under the letters; cues fade with level: Easy coloured keys + do-re-mi + coloured runs, Medium plain keys + do-re-mi + coloured runs, Hard letters only, gold runs; V28: perfect pitch game: ◀ ▶ octave arrows beside the keyboard (octave 2 to 6, middle C = 4, scores kept per octave); under the keyboard ⬆ Notes going up (left), 🔊 Play the note again (middle), ⬇ Notes going down (right), usable any time in a round; Easy / Medium / Hard can be switched any time (stops the round); V27: perfect pitch game opens each round by playing every note of the level high to low (each key lights up), waits 3 seconds, then plays the first mystery note; 🎹 Hear all the notes button replays them; V26: language bar first on screen (English, Français, Español, Italiano, Latina); every instruction, button and message switches (i18n.js); V25: karaoke words: each letter turns green (on the note), red (off) or grey (not heard) as the song reaches it; V24: each song is spread out so no lyric touches the next one (music spreads to match); V23: results pop-up offers 🐢 Slow it down 10% under 80% (and 🐇 speed back up at 90%+), kept for that song this visit; V22: Find my range sings the scale: do on a comfortable note, then re, mi, fa, sol … up and ti, la, sol … down, each note played first, two rounds averaged; V21: Perfect pitch game (Ear games in the menu): a note plays, tap its name on a one-octave keyboard, see how many half steps off; Easy/Medium/Hard, rounds of 10 with last-round comparison; V20: tin whistle, 4 recorders, flute, oboe, clarinet, alto and tenor sax, bassoon, trumpet, French horn, trombone, euphonium, tuba, bells, xylophone; each locked to its usual octave (no Find my range), written notes for B♭/E♭/F instruments, bass clef for low brass and bassoon; V19: Next song goes to the next easiest song (button names it); rating puts range first, then speed, then jumps; V18: results pop-up has a Find my range again button for whistling, humming and singing; V17: every song gets Easy / Medium / Hard (worked out from range, jumps and speed), list goes easiest first under Easy / Medium / Hard headings, Show: All / Easy / Medium / Hard bar; V16: Start arrow points at the Start in the words band (the one on screen), and both Start buttons pulse; V15: hears nothing for the first 10 notes (or 3 in a row in Hear it, then play it): stops and flashes a microphone reminder with a fix button; V14: song step points at a "Pick a song" heading (with the song count and a scroll hint) and lights up every song, not just the first; V13: Next › button on the first arrow note (keep the instrument as it is); V12: start-screen arrows in order: pick what you are doing, turn on the microphone (button also pulses until it is on), pick a song, Start; V11: earbud leak filter: with the earbud tune on, Start first plays the first note for 1 second while you stay quiet, measures how loud the mic hears the earbud, then ignores anything that quiet, so only your own whistle/voice counts; V10: pop-up compares notes with last run (green more, red fewer), break reminders (voice after 20 min, earbuds after 60 min), earbud loudness limit (limiter + lower slider top), Save phone data switch and data-use note; V9: end-of-song pop-up window (score as a fraction and %, octave/key tip, Try again / Next song / Pick another song, ✕ to close); V8: renamed from Carol Trainer and moved to /music/trainer/ (/music/carols/ forwards here); after each sung, hummed or whistled song: octave/key tip and voice type (Bass to Soprano; informal whistling labels) with most comfortable notes; V7: Start / Stop / Again button inside the words band, shorter pictures with the phone sideways; V6: Humming added (own range and octave); V5: score history per song (better/worse than last round, best, average), small Range button on the song screen (Start cancels it), Octave buttons so a teacher can pick the octave; V4: words sit between the two pictures, live dot on the music staff shows the note you are making (green on, red off, high or low); V3: Find my range (middle, low, high) for whistling and singing, each song placed in the octave/key that fits that range; V2: Fun level plays the tune in your earbuds to sing/whistle/play along with, guide volume slider)
+<!-- MUSIC TRAINER - SIMULATOR PAGE - V36 (Program MT-36, DRAFT, Dec 5 2026; V36: Find my range made clearer (Rory: calibration was confusing): pick where to start (low and go up with do re mi, middle and go out, or high and go down), a Low / Middle / High table shows what you are aiming for and fills in your notes, do-re-mi chips show the scale with notes reached in green, one round instead of two, and a check at the end (low above middle, too close together, wider than any voice) offers a redo; V35: results pop-up cleaned up (Rory: easy and quick to read): big coloured score boxes with a percentage each (Notes hit, Pitch accuracy, Timing, Speed, Vibrato, Your voice), tap a box for its details, larger text, every button its own colour; V34: vibrato feedback after singing/humming/whistling in Play along (how many long notes had it, how wide as % of a half step, how fast; style, not a mistake; tips for a straighter tone); tester (trained singer) scored 0%: vibrato no longer resets the note check (pitch averaged over 0.2 s, Hear it then play it allows vibrato), each note gets a grace time after it ends for late singers (Fun 0.5 s, Practice 0.3 s, Expert 0.15 s), earbud filter can never hide a normal voice and warns when the tune sounds like a speaker; Fun auto-speed: sing behind the music and it slows down 5% at a time (as low as 75%), no points lost, creeps back toward full speed as you catch up, carries over to the next run of that song, results pop-up says what it did; V33: Fun level loosened from ±60 to ±75 cents (tester feedback); V32: perfect pitch game moves on by itself: right answer goes straight to the next note; wrong answer plays your note then the right one, lighting each key, then goes to the next note (no Next button); V31: perfect pitch game flashes a "turn your phone sideways" note above the keyboard on an upright phone, gone once the phone is sideways (CSS only, comes back if turned upright again); V30: perfect pitch buttons under the keyboard and the octave arrows get their own colours (blue up, gold play again, purple down, green arrows with gold edge) so they stand out; V29: perfect pitch game note colours (same colour for every C, every D … in all octaves, rainbow order after Newton) and do-re-mi names under the letters; cues fade with level: Easy coloured keys + do-re-mi + coloured runs, Medium plain keys + do-re-mi + coloured runs, Hard letters only, gold runs; V28: perfect pitch game: ◀ ▶ octave arrows beside the keyboard (octave 2 to 6, middle C = 4, scores kept per octave); under the keyboard ⬆ Notes going up (left), 🔊 Play the note again (middle), ⬇ Notes going down (right), usable any time in a round; Easy / Medium / Hard can be switched any time (stops the round); V27: perfect pitch game opens each round by playing every note of the level high to low (each key lights up), waits 3 seconds, then plays the first mystery note; 🎹 Hear all the notes button replays them; V26: language bar first on screen (English, Français, Español, Italiano, Latina); every instruction, button and message switches (i18n.js); V25: karaoke words: each letter turns green (on the note), red (off) or grey (not heard) as the song reaches it; V24: each song is spread out so no lyric touches the next one (music spreads to match); V23: results pop-up offers 🐢 Slow it down 10% under 80% (and 🐇 speed back up at 90%+), kept for that song this visit; V22: Find my range sings the scale: do on a comfortable note, then re, mi, fa, sol … up and ti, la, sol … down, each note played first, two rounds averaged; V21: Perfect pitch game (Ear games in the menu): a note plays, tap its name on a one-octave keyboard, see how many half steps off; Easy/Medium/Hard, rounds of 10 with last-round comparison; V20: tin whistle, 4 recorders, flute, oboe, clarinet, alto and tenor sax, bassoon, trumpet, French horn, trombone, euphonium, tuba, bells, xylophone; each locked to its usual octave (no Find my range), written notes for B♭/E♭/F instruments, bass clef for low brass and bassoon; V19: Next song goes to the next easiest song (button names it); rating puts range first, then speed, then jumps; V18: results pop-up has a Find my range again button for whistling, humming and singing; V17: every song gets Easy / Medium / Hard (worked out from range, jumps and speed), list goes easiest first under Easy / Medium / Hard headings, Show: All / Easy / Medium / Hard bar; V16: Start arrow points at the Start in the words band (the one on screen), and both Start buttons pulse; V15: hears nothing for the first 10 notes (or 3 in a row in Hear it, then play it): stops and flashes a microphone reminder with a fix button; V14: song step points at a "Pick a song" heading (with the song count and a scroll hint) and lights up every song, not just the first; V13: Next › button on the first arrow note (keep the instrument as it is); V12: start-screen arrows in order: pick what you are doing, turn on the microphone (button also pulses until it is on), pick a song, Start; V11: earbud leak filter: with the earbud tune on, Start first plays the first note for 1 second while you stay quiet, measures how loud the mic hears the earbud, then ignores anything that quiet, so only your own whistle/voice counts; V10: pop-up compares notes with last run (green more, red fewer), break reminders (voice after 20 min, earbuds after 60 min), earbud loudness limit (limiter + lower slider top), Save phone data switch and data-use note; V9: end-of-song pop-up window (score as a fraction and %, octave/key tip, Try again / Next song / Pick another song, ✕ to close); V8: renamed from Carol Trainer and moved to /music/trainer/ (/music/carols/ forwards here); after each sung, hummed or whistled song: octave/key tip and voice type (Bass to Soprano; informal whistling labels) with most comfortable notes; V7: Start / Stop / Again button inside the words band, shorter pictures with the phone sideways; V6: Humming added (own range and octave); V5: score history per song (better/worse than last round, best, average), small Range button on the song screen (Start cancels it), Octave buttons so a teacher can pick the octave; V4: words sit between the two pictures, live dot on the music staff shows the note you are making (green on, red off, high or low); V3: Find my range (middle, low, high) for whistling and singing, each song placed in the octave/key that fits that range; V2: Fun level plays the tune in your earbuds to sing/whistle/play along with, guide volume slider)
      One app for whistling, singing, guitar, ukulele (high G, low G, baritone) and piano.
      Play along (moves with the music, Fun / Practice / Expert) or Hear it, then play it (echo, optional by-ear).
      Melodies and lyrics come from /music/songs.js (all public domain). No outside code: Web Audio + microphone only.
@@ -138,6 +138,25 @@ footer{font-size:13px;color:var(--dim);padding-bottom:30px}
 .ppKeys.cols .w{background:linear-gradient(to bottom,#f4efe2 58%,var(--nc) 58%)}.ppKeys.cols .b{background:linear-gradient(to bottom,#10261c 62%,var(--nc) 62%)}
 .ppKeys button.ok{background:var(--green)!important;color:#0e2a1c!important}.ppKeys button.bad{background:var(--red)!important;color:#fff!important}.ppKeys button.lit{background:var(--gold)!important;color:#1b2a22!important;opacity:1!important}.ppKeys.runcol button.lit{background:var(--nc)!important;color:#10261c!important;box-shadow:0 0 14px var(--nc)}
 #ppMsg{text-align:center;font-size:19px;font-weight:700;min-height:1.6em;margin:6px 0}
+/* V36: Find my range table and scale chips */
+.rgT{width:100%;border-collapse:separate;border-spacing:0 6px;margin:6px 0;font-size:17px}
+.rgT td{padding:8px 10px;background:#123526;border-top:2px solid transparent;border-bottom:2px solid transparent}
+.rgT td:first-child{border-left:2px solid transparent;border-radius:10px 0 0 10px;font-weight:700;white-space:nowrap;width:1%}
+.rgT td:last-child{border-right:2px solid transparent;border-radius:0 10px 10px 0;text-align:center;font-size:22px;font-weight:700;white-space:nowrap;width:1%}
+.rgT tr.now td{border-color:var(--gold);background:#2b3a1c}.rgT tr.done td:last-child{color:var(--green)}.rgT tr.auto td:last-child{color:var(--blue)}
+.rgT tr.bad td{border-color:var(--red);background:#3a1c1f}
+.rgT .st{display:inline-block;width:26px;height:26px;line-height:26px;border-radius:50%;text-align:center;font-size:15px;margin-right:6px;background:#24503d}
+.rgT small{display:block;color:var(--dim);font-size:14px;font-weight:400}
+#rgAsk{font-size:21px;font-weight:600;color:var(--gold);margin:8px 0 4px}
+.rgScale{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+.rgScale span{min-width:46px;padding:4px 6px;border-radius:8px;text-align:center;background:#123526;border:2px solid #24503d;font-size:16px;line-height:1.15}
+.rgScale span small{display:block;font-size:12px;color:var(--dim)}
+.rgScale span.ok{background:#1d5a3a;border-color:var(--green)}.rgScale span.cur{border-color:var(--gold);background:#4a3c12;transform:scale(1.08)}.rgScale span.edge{opacity:.45}
+.rgProg{height:14px;border-radius:7px;background:#0a1f17;margin:8px 0 4px;overflow:hidden}.rgProg i{display:block;height:100%;background:var(--green);transition:width .1s}
+#rgLive{font-size:18px;min-height:26px}
+#rgMsg{border:2px solid var(--orange);border-radius:10px;padding:10px 12px;margin:8px 0;font-size:17px;background:rgba(255,150,40,.12)}
+#rgMsg.good{border-color:var(--green);background:rgba(95,211,141,.12)}
+#rgHear{background:#2f6fb5;border-color:#8fc0f0;color:#fff}#rgRestart{background:#7647b0;border-color:#c9a8f0;color:#fff}#rgSkip{background:#c46a1a;border-color:#ffc68f;color:#fff}
 #rgAsk .sol{font-size:30px;color:#fff;text-transform:lowercase}#rgAsk small{font-size:15px;color:var(--dim)}
 .legend{font-size:13px;color:var(--dim);display:flex;gap:14px;flex-wrap:wrap;padding:0 4px}
 .legend span::before{content:'';display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px;background:var(--c)}
@@ -191,10 +210,14 @@ footer{font-size:13px;color:var(--dim);padding-bottom:30px}
  <div class="card" id="range" hidden>
   <h2 style="margin-top:2px">Find my range</h2>
   <p class="lead" id="rgSum"></p>
-  <div id="rgStep" hidden><div id="rgAsk" style="font-size:22px;font-weight:600;color:var(--gold)"></div>
-   <div class="meter" style="background:#0a1f17"><i id="rgBar" style="left:0%"></i></div>
-   <div id="rgLive" class="lead"></div></div>
-  <div class="row"><button class="btn big" id="rgGo">🎯 Find my range</button><button class="btn" id="rgSkip" hidden>Skip this step</button><button class="btn" id="rgRestart" hidden>↺ Restart</button><button class="btn" id="rgClear" hidden>Forget my range</button></div>
+  <div class="row" id="rgPick"><span class="lbl">Start</span><div class="seg" role="group" aria-label="Where to start" id="rgOrd"><button data-o="low" aria-pressed="true">⬆ Low, go up</button><button data-o="mid" aria-pressed="false">↕ Middle, go out</button><button data-o="high" aria-pressed="false">⬇ High, go down</button></div></div>
+  <table class="rgT" id="rgTab"></table>
+  <div id="rgStep" hidden><div id="rgAsk"></div>
+   <div class="rgScale" id="rgScale"></div>
+   <div class="rgProg"><i id="rgBar" style="width:0%"></i></div>
+   <div id="rgLive"></div></div>
+  <div id="rgMsg" hidden></div>
+  <div class="row"><button class="btn big" id="rgGo">🎯 Find my range</button><button class="btn" id="rgHear" hidden>🔊 Hear the note</button><button class="btn" id="rgSkip" hidden>Skip</button><button class="btn" id="rgRestart" hidden>↺ Restart</button><button class="btn" id="rgClear" hidden>Forget my range</button></div>
  </div>
  <div class="card" id="tuner" hidden>
   <h2 style="margin-top:2px">Tune first</h2>
@@ -469,52 +492,84 @@ function getRange(){try{const r=JSON.parse(localStorage.getItem(RK()));if(r&&r.l
 // Each round: hold "do" on any comfortable note, then climb the scale (re, mi, fa, sol ...) one note at a time until a note
 // won't come, then go down from do (ti, la, sol ...) the same way. Each note is played first (mic off while it plays),
 // then the singer has 7 seconds to match it and hold it. Two rounds; the range saved is the average of the two.
-const RG={on:false};
+const RG={on:false,order:'low'};
 const SOL={0:'do',1:'di',2:'re',3:'ri',4:'mi',5:'fa',6:'fi',7:'sol',8:'si',9:'la',10:'li',11:'ti'};
+// V36: one round. Start low and go up the scale, start in the middle and go out (up, then down), or start high and go down.
 const RUP=[2,4,5,7,9,11,12,14,16,17,19,21,23,24],RDN=[-1,-3,-5,-7,-8,-10,-12,-13,-15,-17,-19,-20,-22,-24];
-function rgReset(){Object.assign(RG,{round:1,phase:'do',k:0,hold:[],res:[],quiet:false,top:0,bot:0,base:null,wait:0,tgt:null});rgBtns()}
-function rgBtns(){const p=RG.phase;$('rgSkip').textContent=p=='up'?"⏹ That's as high as I go":p=='down'?"⏹ That's as low as I go":'Skip';$('rgSkip').hidden=!RG.on||p=='do'}
-function rgShow(){const r=getRange();$('rgSum').innerHTML=r?`Your range: <b>${nm(r.lo)}</b> (low) to <b>${nm(r.hi)}</b> (high), comfortable middle <b>${nm(r.mid)}</b>. Each song is moved to fit it.`:
- 'Not set yet. Takes about a minute: you sing <b>do</b> on a comfortable note, then follow the scale up (<b>re, mi, fa, sol</b> …) and back down, twice. Every song is then moved to the octave that fits you.';
- $('rgGo').textContent=r?'🎯 Find my range again':'🎯 Find my range';$('rgClear').hidden=!r||RG.on;$('rgStep').hidden=!RG.on;$('rgRestart').hidden=!RG.on;$('rgGo').hidden=RG.on;rgBtns()}
+const RGPLAN={low:['lo','up'],mid:['mid','up','down'],high:['hi','down']};
+function rgReset(){Object.assign(RG,{phase:'hold',step:0,k:0,hold:[],quiet:false,top:0,bot:0,base:null,wait:0,tgt:null,lo:null,mid:null,hi:null,tries:[]});$('rgMsg').hidden=true;rgBtns()}
+function rgArr(){return RG.phase=='up'?RUP:RDN}
+function rgBtns(){const p=RG.phase;$('rgSkip').textContent=p=='up'?"⏹ That's as high as I go":p=='down'?"⏹ That's as low as I go":'Skip';$('rgSkip').hidden=!RG.on||p=='hold';$('rgHear').hidden=!RG.on||p=='hold'}
+function rgTable(){const v=I().verb,o=RG.order,on=RG.on,r=on?null:getRange(),ph=RG.phase,st=RGPLAN[o];
+ const val=k=>on||RG.bad?RG[k]:r?r[k]:null,stepOf=k=>{const i=st.indexOf(k=='lo'?(o=='low'?'lo':'down'):k=='hi'?(o=='high'?'hi':'up'):'mid');return i<0?null:i+1};
+ const what={lo:o=='low'?`Your <b>lowest</b> comfortable note on “do”. Hold it. <small>Low but clear, not a growl.</small>`:`Follow the scale <b>down</b>: ti, la, sol … until you can't. <small>Each note plays first.</small>`,
+  hi:o=='high'?`Your <b>highest</b> comfortable note on “do”. Hold it. <small>High but clear, not a squeak.</small>`:`Follow the scale <b>up</b>: re, mi, fa … until you can't. <small>Each note plays first.</small>`,
+  mid:o=='mid'?`A <b>comfortable</b> note on “do”, like talking. Hold it.`:`<b>Worked out</b> for you: halfway between your low and high.`};
+ const cur=on?(ph=='hold'?st[0]:ph):null,isNow=k=>on&&((k=='lo'&&(cur=='lo'||cur=='down'))||(k=='hi'&&(cur=='hi'||cur=='up'))||(k=='mid'&&cur=='mid'));
+ const rows=['hi','mid','lo'].map(k=>{const n=stepOf(k),x=val(k),auto=k=='mid'&&o!='mid';
+  const cls=[isNow(k)?'now':'',x!=null?(auto?'auto':'done'):'',RG.bad&&RG.bad.includes(k)?'bad':''].join(' ');
+  return `<tr class="${cls}"><td>${k=='hi'?'⬆ High':k=='mid'?'● Middle':'⬇ Low'}</td><td><span class="st">${n||'='}</span>${what[k]}</td><td>${x!=null?nm(x):'–'}</td></tr>`});
+ $('rgTab').innerHTML=rows.join('')}
+function rgScale(){if(!RG.on||RG.phase=='hold'||RG.base==null){$('rgScale').innerHTML='';return}
+ const arr=rgArr(),show=arr.slice(0,Math.min(arr.length,Math.max(8,RG.k+3)));
+ $('rgScale').innerHTML=`<span class="ok">do<small>${nm(RG.base)}</small></span>`+show.map((o,j)=>`<span class="${j<RG.k?'ok':j==RG.k?'cur':''}">${SOL[((o%12)+12)%12]}<small>${nm(RG.base+o)}</small></span>`).join('')}
+function rgShow(){const r=getRange();$('rgSum').innerHTML=RG.on?'':r?`Your range is saved. Each song is moved to fit it.`:
+ 'Not set yet. Takes about a minute. Pick where to start, then follow the steps in the table.';
+ $('rgGo').textContent=r?'🎯 Find my range again':'🎯 Find my range';$('rgClear').hidden=!r||RG.on;$('rgStep').hidden=!RG.on;$('rgRestart').hidden=!RG.on;$('rgGo').hidden=RG.on;$('rgPick').style.display=RG.on?'none':'';
+ document.querySelectorAll('#rgOrd button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.o==RG.order));rgTable();rgBtns()}
+document.querySelectorAll('#rgOrd button').forEach(b=>b.onclick=()=>{RG.order=b.dataset.o;try{localStorage.setItem('mt-rg-order',RG.order)}catch(e){}rgShow()});
+try{const o=localStorage.getItem('mt-rg-order');if(RGPLAN[o])RG.order=o}catch(e){}
 function rangeHome(){const c=$('range');if(listOpen){$('listView').insertBefore(c,$('tuner'));c.hidden=I().kind!='voice'}else{$('trainer').insertBefore(c,$('slot0'));c.hidden=!RG.on}rgShow()}
-async function rgBegin(){if(!stream)await startMic();if(!stream)return;RG.on=true;rgReset();rangeHome()}
+async function rgBegin(){if(!stream)await startMic();if(!stream)return;RG.bad=null;RG.on=true;rgReset();rangeHome()}
 $('bRange').onclick=async()=>{if(S.running){stop();$('bStart').textContent='▶ Start';$('bStart').classList.remove('on')}await rgBegin()};
 $('rgGo').onclick=rgBegin;
-$('rgRestart').onclick=()=>{rgReset();rgShow()};
+$('rgRestart').onclick=()=>{RG.bad=null;RG.on=true;rgReset();rgShow()};
 $('rgSkip').onclick=()=>rgLimit();
+$('rgHear').onclick=()=>{if(RG.phase!='hold')rgPlay()};
 $('rgClear').onclick=()=>{try{localStorage.removeItem(RK())}catch(e){}rgShow()};
-function rgPlay(){const off=RG.phase=='up'?RUP[RG.k]:RDN[RG.k];RG.tgt=RG.base+off;const end=sound(RG.tgt,ac().currentTime+0.05,0.7,0.18);
- S.block=performance.now()+(end-ac().currentTime)*1000+250;RG.wait=performance.now()+ (end-ac().currentTime)*1000+250;RG.hold=[]}
+function rgPlay(){const off=rgArr()[RG.k];RG.tgt=RG.base+off;const end=sound(RG.tgt,ac().currentTime+0.05,0.7,0.18);
+ S.block=performance.now()+(end-ac().currentTime)*1000+250;RG.wait=performance.now()+(end-ac().currentTime)*1000+250;RG.hold=[];rgScale()}
+function rgFill(){const b=RG.base;if(RG.order=='low'){RG.lo=b;RG.hi=b+RG.top}else if(RG.order=='high'){RG.hi=b;RG.lo=b+RG.bot}else{RG.mid=b;if(RG.phase!='up'||RG.top)RG.hi=b+RG.top;if(RG.phase=='down'||RG.bot)RG.lo=b+RG.bot}
+ if(RG.order!='mid'&&RG.lo!=null&&RG.hi!=null)RG.mid=Math.round((RG.lo+RG.hi)/2);rgTable()}
 function rgLimit(){   // this direction is done: the last note matched is the edge
- if(RG.phase=='up'){RG.phase='down';RG.k=0;rgBtns();rgPlay();return}
- if(RG.phase=='down'){RG.res.push({lo:RG.base+RG.bot,hi:RG.base+RG.top,mid:RG.base});
-  if(RG.round<2){Object.assign(RG,{round:2,phase:'do',k:0,hold:[],top:0,bot:0,base:null,quiet:true,qt:0});rgBtns();return}
-  rgDone()}}
-function rgDone(){RG.on=false;const R=RG.res,av=k=>Math.round(R.reduce((a,r)=>a+r[k],0)/R.length);
- if(R.length){let lo=av('lo'),hi=av('hi'),mid=av('mid');if(hi-lo<5){lo=Math.min(lo,mid-3);hi=Math.max(hi,mid+3)}
-  try{localStorage.setItem(RK(),JSON.stringify({lo,hi,mid,how:'scale'}))}catch(e){}}rgShow();
- if(!listOpen){S.octUser=0;S.oct=fitOctave(S.notes);S.octAuto=S.oct;S.shift=S.fitShift||0;$('fitInfo').textContent=S.fitMsg||'';$('fitInfo').style.color=/^⚠/.test(S.fitMsg)?'var(--orange)':'var(--green)';octMove(0);rangeHome()}}
-function rgStep(dt){const u=S.pitch,v=I().verb,rd=`Round ${RG.round} of 2 · `;
- if(RG.quiet){if(u==null){RG.qt=(RG.qt||0)+dt;if(RG.qt>300)RG.quiet=false}else RG.qt=0;$('rgLive').textContent=RG.phase=='do'&&RG.round==2?'Round 2: once more, the same way. Take a breath…':'✓ Got it. Take a breath…';$('rgBar').style.left='0%';return}
- if(RG.phase=='do'){
-  $('rgAsk').innerHTML=`${rd}${cap(v)} <span class="sol">“do”</span> on any comfortable note and hold it`;
-  if(u==null){RG.hold=[];$('rgLive').textContent='Listening…';$('rgBar').style.left='0%';return}
+ rgFill();const st=RGPLAN[RG.order],i=st.indexOf(RG.phase);
+ if(i>=0&&i<st.length-1){RG.phase=st[i+1];RG.k=0;rgBtns();rgTable();$('rgLive').textContent='✓ Got it. Now back to your middle “do” and down we go.';rgPlay();return}
+ rgDone()}
+// V36: sense check before saving. Low above middle, a range that's tiny, or wider than any voice: say so and offer a redo.
+function rgDone(){RG.on=false;rgFill();let {lo,mid,hi}=RG;const bad=[],why=[];
+ if(hi-lo<4){bad.push('lo','hi');why.push(`Your low and high are very close together (${nm(lo)} to ${nm(hi)}). Usually that means the scale stopped early.`)}
+ if(!bad.length&&lo>=mid){bad.push('lo','mid');why.push(`Your <b>low</b> note (${nm(lo)}) came out <b>${lo>mid?'higher than':'the same as'} your middle</b> (${nm(mid)}).`)}
+ if(!bad.length&&hi<=mid){bad.push('hi','mid');why.push(`Your <b>high</b> note (${nm(hi)}) came out <b>${hi<mid?'lower than':'the same as'} your middle</b> (${nm(mid)}).`)}
+ if(!bad.length&&hi-lo>36){bad.push('lo','hi');why.push(`That's wider than three octaves (${nm(lo)} to ${nm(hi)}), more than any voice. The microphone probably heard a note an octave off.`)}
+ if(!bad.length&&RG.order=='low'){const old=getRange();if(old&&lo>old.mid){bad.push('lo');why.push(`Your <b>low</b> note (${nm(lo)}) is <b>higher than your middle from last time</b> (${nm(old.mid)}). Was that really your lowest?`)}}
+ RG.bad=bad.length?bad:null;rgShow();const m=$('rgMsg');m.hidden=false;
+ if(bad.length){m.className='';m.innerHTML=`⚠️ ${why.join(' ')}<br>Try again, maybe starting a different way?<div class="row" style="margin-top:8px"><button class="btn big" id="rgRedo">↺ Redo it</button><button class="btn" id="rgKeep" style="background:#5a6670;border-color:#b9c4cc;color:#fff">Keep it anyway</button></div>`;
+  $('rgRedo').onclick=()=>{RG.bad=null;RG.on=true;rgReset();rgShow()};$('rgKeep').onclick=()=>{RG.bad=null;rgSave(lo,mid,hi)};rgTable();return}
+ rgSave(lo,mid,hi)}
+function rgSave(lo,mid,hi){if(hi-lo<5){lo=Math.min(lo,mid-3);hi=Math.max(hi,mid+3)}
+ try{localStorage.setItem(RK(),JSON.stringify({lo,hi,mid,how:'scale'}))}catch(e){}
+ const m=$('rgMsg');m.hidden=false;m.className='good';m.innerHTML=`✓ Saved: <b>${nm(lo)}</b> to <b>${nm(hi)}</b>, comfortable middle <b>${nm(mid)}</b>. Every song is moved to fit.`;rgShow();
+ if(!listOpen){S.octUser=0;S.oct=fitOctave(S.notes);S.octAuto=S.oct;S.shift=S.fitShift||0;$('fitInfo').textContent=S.fitMsg||'';$('fitInfo').style.color=/^⚠/.test(S.fitMsg)?'var(--orange)':'var(--green)';octMove(0);rangeHome();$('range').hidden=false;setTimeout(()=>{if(!RG.on&&!listOpen)$('range').hidden=true},6000)}}
+function rgStep(dt){const u=S.pitch,v=I().verb;
+ if(RG.quiet){if(u==null){RG.qt=(RG.qt||0)+dt;if(RG.qt>300)RG.quiet=false}else RG.qt=0;$('rgLive').textContent='✓ Got it. Take a breath…';$('rgBar').style.width='0%';return}
+ if(RG.phase=='hold'){const k=RGPLAN[RG.order][0],word=k=='lo'?'lowest comfortable':k=='hi'?'highest comfortable':'comfortable middle';
+  $('rgAsk').innerHTML=`Step 1: ${v} your <b>${word}</b> note on <span class="sol">“do”</span> and hold it`;
+  if(u==null){RG.hold=[];$('rgLive').textContent='Listening…';$('rgBar').style.width='0%';return}
   if(RG.hold.length&&Math.abs(u-RG.hold.at(-1).u)>0.6)RG.hold=[];RG.hold.push({u,dt});
-  const held=RG.hold.reduce((a,p)=>a+p.dt,0);$('rgBar').style.left=Math.min(100,held/9)+'%';$('rgLive').textContent=`Hearing ${nm(u)}, hold it…`;
-  if(held>=900){const us=RG.hold.map(p=>p.u).sort((a,b)=>a-b);RG.base=Math.round(us[us.length>>1]);RG.phase='up';RG.k=0;RG.top=0;RG.bot=0;rgBtns();
-   $('rgLive').textContent=`✓ Your “do” is ${nm(RG.base)}. Now follow the scale up.`;setTimeout(()=>{if(RG.on&&RG.phase=='up')rgPlay()},700);RG.wait=performance.now()+1e9}
+  const held=RG.hold.reduce((a,p)=>a+p.dt,0);$('rgBar').style.width=Math.min(100,held/9)+'%';$('rgLive').innerHTML=`Hearing <b>${nm(u)}</b>, hold it…`;
+  if(held>=900){const us=RG.hold.map(p=>p.u).sort((a,b)=>a-b);RG.base=Math.round(us[us.length>>1]);RG[k]=RG.base;RG.phase=RGPLAN[RG.order][1];RG.k=0;RG.top=0;RG.bot=0;rgBtns();rgTable();
+   $('rgLive').innerHTML=`✓ Your “do” is <b>${nm(RG.base)}</b>. Now follow the scale ${RG.phase=='up'?'up':'down'}.`;setTimeout(()=>{if(RG.on&&RG.phase!='hold')rgPlay()},900);RG.wait=performance.now()+1e9}
   return}
  // up or down: play the next note, then wait for the singer to match it
- const off=RG.phase=='up'?RUP[RG.k]:RDN[RG.k],syl=SOL[((off%12)+12)%12],t=RG.base+off,now=performance.now();
- $('rgAsk').innerHTML=`${rd}${RG.phase=='up'?'Going up':'Going down'}: ${v} <span class="sol">“${syl}”</span> <small>(${nm(t)})</small>`;
- if(now<RG.wait){$('rgLive').textContent='🔊 Listen…';$('rgBar').style.left='0%';return}
+ const arr=rgArr(),off=arr[RG.k],syl=SOL[((off%12)+12)%12],t=RG.base+off,now=performance.now(),n=RGPLAN[RG.order].indexOf(RG.phase)+1;
+ $('rgAsk').innerHTML=`Step ${n}: going ${RG.phase}. ${cap(v)} <span class="sol">“${syl}”</span> <small>(${nm(t)})</small>`;
+ if(now<RG.wait){$('rgLive').textContent='🔊 Listen…';$('rgBar').style.width='0%';return}
  const left=7000-(now-RG.wait);
- if(left<=0){$('rgLive').textContent='That one didn’t come. That’s your edge for this round.';rgLimit();return}
- if(u==null||Math.abs(u-t)>0.6){RG.hold=[];$('rgLive').textContent=u==null?`Your turn: ${v} “${syl}” (${Math.ceil(left/1000)} s)`:`Hearing ${nm(u)}: aim for ${nm(t)} (${Math.ceil(left/1000)} s)`;$('rgBar').style.left='0%';return}
- RG.hold.push({u,dt});const held=RG.hold.reduce((a,p)=>a+p.dt,0);$('rgBar').style.left=Math.min(100,held/5)+'%';$('rgLive').textContent=`✓ ${syl}! Hold it…`;
- if(held>=500){if(RG.phase=='up')RG.top=off;else RG.bot=off;RG.k++;
-  const arr=RG.phase=='up'?RUP:RDN;if(RG.k>=arr.length){rgLimit();return}rgPlay()}}
+ if(left<=0){$('rgLive').textContent='That one didn’t come, so the note before it is your edge.';rgLimit();return}
+ if(u==null||Math.abs(u-t)>0.6){RG.hold=[];$('rgLive').innerHTML=u==null?`Your turn: ${v} “${syl}” (${Math.ceil(left/1000)} s)`:`Hearing <b>${nm(u)}</b>, aim for <b>${nm(t)}</b>: ${u<t?'⬆ a bit higher':'⬇ a bit lower'} (${Math.ceil(left/1000)} s)`;$('rgBar').style.width='0%';return}
+ RG.hold.push({u,dt});const held=RG.hold.reduce((a,p)=>a+p.dt,0);$('rgBar').style.width=Math.min(100,held/5)+'%';$('rgLive').innerHTML=`✓ <b>${syl}</b>! Hold it…`;
+ if(held>=500){if(RG.phase=='up')RG.top=off;else RG.bot=off;RG.k++;rgFill();
+  if(RG.k>=arr.length){rgLimit();return}rgPlay()}}
 
 // ---------- opening a song ----------
 function fitOctave(notes){const I0=I();S.fitShift=0;S.fitMsg='';if(I0.kind=='voice'){const R=getRange();if(!R)return I0.off;
