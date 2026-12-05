@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- MUSIC TRAINER - SIMULATOR PAGE - V10 (Program MT-10, DRAFT, Dec 5 2026; V10: pop-up compares notes with last run (green more, red fewer), break reminders (voice after 20 min, earbuds after 60 min), earbud loudness limit (limiter + lower slider top), Save phone data switch and data-use note; V9: end-of-song pop-up window (score as a fraction and %, octave/key tip, Try again / Next song / Pick another song, ✕ to close); V8: renamed from Carol Trainer and moved to /music/trainer/ (/music/carols/ forwards here); after each sung, hummed or whistled song: octave/key tip and voice type (Bass to Soprano; informal whistling labels) with most comfortable notes; V7: Start / Stop / Again button inside the words band, shorter pictures with the phone sideways; V6: Humming added (own range and octave); V5: score history per song (better/worse than last round, best, average), small Range button on the song screen (Start cancels it), Octave buttons so a teacher can pick the octave; V4: words sit between the two pictures, live dot on the music staff shows the note you are making (green on, red off, high or low); V3: Find my range (middle, low, high) for whistling and singing, each song placed in the octave/key that fits that range; V2: Fun level plays the tune in your earbuds to sing/whistle/play along with, guide volume slider)
+<!-- MUSIC TRAINER - SIMULATOR PAGE - V12 (Program MT-12, DRAFT, Dec 5 2026; V12: start-screen arrows in order: pick what you are doing, turn on the microphone (button also pulses until it is on), pick a song, Start; V11: earbud leak filter: with the earbud tune on, Start first plays the first note for 1 second while you stay quiet, measures how loud the mic hears the earbud, then ignores anything that quiet, so only your own whistle/voice counts; V10: pop-up compares notes with last run (green more, red fewer), break reminders (voice after 20 min, earbuds after 60 min), earbud loudness limit (limiter + lower slider top), Save phone data switch and data-use note; V9: end-of-song pop-up window (score as a fraction and %, octave/key tip, Try again / Next song / Pick another song, ✕ to close); V8: renamed from Carol Trainer and moved to /music/trainer/ (/music/carols/ forwards here); after each sung, hummed or whistled song: octave/key tip and voice type (Bass to Soprano; informal whistling labels) with most comfortable notes; V7: Start / Stop / Again button inside the words band, shorter pictures with the phone sideways; V6: Humming added (own range and octave); V5: score history per song (better/worse than last round, best, average), small Range button on the song screen (Start cancels it), Octave buttons so a teacher can pick the octave; V4: words sit between the two pictures, live dot on the music staff shows the note you are making (green on, red off, high or low); V3: Find my range (middle, low, high) for whistling and singing, each song placed in the octave/key that fits that range; V2: Fun level plays the tune in your earbuds to sing/whistle/play along with, guide volume slider)
      One app for whistling, singing, guitar, ukulele (high G, low G, baritone) and piano.
      Play along (moves with the music, Fun / Practice / Expert) or Hear it, then play it (echo, optional by-ear).
      Melodies and lyrics come from /music/songs.js (all public domain). No outside code: Web Audio + microphone only.
@@ -83,12 +83,14 @@ ul.tips{margin:4px 0 10px;padding-left:20px}ul.tips li{margin:4px 0}
 footer{font-size:13px;color:var(--dim);padding-bottom:30px}
 .vbox{border-top:1px solid var(--line);margin-top:10px;padding-top:6px}
 .vt{margin:6px 0;padding:4px 12px}.vt ul{margin:4px 0 8px}
+.micOff #bMic{animation:micP 1.2s ease-in-out infinite}
+@keyframes micP{0%,100%{box-shadow:0 0 0 0 rgba(242,193,78,.9)}50%{box-shadow:0 0 0 10px rgba(242,193,78,0)}}
 .legend{font-size:13px;color:var(--dim);display:flex;gap:14px;flex-wrap:wrap;padding:0 4px}
 .legend span::before{content:'';display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px;background:var(--c)}
 </style>
 </head>
-<body>
-<header><h1>Music Trainer</h1><span class="pn">Program MT-10 · whistle, hum, sing, guitar, ukulele or piano</span></header>
+<body class="micOff">
+<header><h1>Music Trainer</h1><span class="pn">Program MT-12 · whistle, hum, sing, guitar, ukulele or piano</span></header>
 
 <!-- ============ START SCREEN ============ -->
 <div class="wrap" id="listView">
@@ -167,6 +169,7 @@ footer{font-size:13px;color:var(--dim);padding-bottom:30px}
    <label>Key shift (half steps)<span class="kr"><button class="btn" id="kDown" aria-label="Key down">−</button><b id="kVal">0</b><button class="btn" id="kUp" aria-label="Key up">+</button></span></label>
    <label>Tempo: <b id="tVal" style="color:var(--ink)">100</b> beats per minute<input type="range" id="tempo" min="40" max="150" step="5" value="100"></label>
    <label class="ck"><input type="checkbox" id="guide"> 🎧 Play the tune in my earbuds while I play along (on for Fun)</label>
+   <label class="ck"><input type="checkbox" id="leakGate" checked> 🎧 Ignore my earbud's sound (Start listens for 1 second first)</label>
    <label>Earbud tune volume<input type="range" id="gVol" min="0.03" max="0.25" step="0.01" value="0.12"><small class="lead">The page caps its own loudness. Keep your phone volume at 60% or less too.</small></label>
    <label class="ck"><input type="checkbox" id="anyOct"> Any octave counts</label>
    <label class="ck" id="altWrap"><input type="checkbox" id="alt" checked> Show 2nd and 3rd places on the fretboard</label>
@@ -183,6 +186,7 @@ footer{font-size:13px;color:var(--dim);padding-bottom:30px}
    <li><b>By ear</b> hides where the note is until after you try. That's how you learn to play by ear.</li>
    <li><b>Fun</b> is forgiving, <b>Practice</b> wants you close, and <b>Expert</b> wants you right on the note and held.</li>
    <li>Earbuds or headphones help a lot: then the microphone hears only you, not the computer.</li>
+   <li>Phone mics are sensitive enough to hear your earbud. With <b>Ignore my earbud's sound</b> on (Settings), Start plays the first note for 1 second: stay quiet while it listens. After that, sounds as faint as the earbud are ignored. It checks again if you change the earbud volume. If it still hears the earbud, turn the earbud tune volume down a little.</li>
    <li>Open this page in Chrome or Edge and allow the microphone when asked.</li>
   </ul>
  </details>
@@ -214,13 +218,13 @@ const VIEWN={lane:'Note lane',staff:'Notes (music staff)',tab:'Tab',fret:'Fretbo
 const LV={fun:{tol:60,frac:.2,name:'Fun'},practice:{tol:35,frac:.35,name:'Practice'},expert:{tol:15,frac:.55,name:'Expert'}};
 
 const SONGS=SongBook.SONGS;
-const S={vs:[],inst:'whistle',lv:'fun',mode:'play',byEar:false,song:0,notes:[],oct:0,shift:0,running:false,start:0,pos:0,disp:0,
+const S={leak:0,cal:null,vs:[],inst:'whistle',lv:'fun',mode:'play',byEar:false,song:0,notes:[],oct:0,shift:0,running:false,start:0,pos:0,disp:0,
  idx:0,phase:'idle',phaseT:0,att:[],views:['lane','staff'],trail:[],pitch:null,hist:[],rmsH:[],onset:false,block:0,done:false,tunStr:-1,tunOk:{}};
 let earNote=0,ctx=null,an=null,tb=null,stream=null,playing=[],listOpen=true;
 const I=()=>INST[S.inst];
 
 // ---------- URL + saved choices ----------
-try{const q=new URLSearchParams(location.search).get('do');if(q&&INST[q])S.inst=q;else{const v=localStorage.getItem('ct-inst');if(v&&INST[v])S.inst=v}}catch(e){}
+try{const q=new URLSearchParams(location.search).get('do');if(q&&INST[q]){S.inst=q;S.picked=true}else{const v=localStorage.getItem('ct-inst');if(v&&INST[v])S.inst=v}}catch(e){}
 try{const v=localStorage.getItem('ct-lv');if(LV[v])S.lv=v}catch(e){}
 
 // ---------- song list ----------
@@ -236,7 +240,8 @@ document.querySelectorAll('.list').forEach(u=>u.onclick=e=>{const b=e.target.clo
 function setInst(v){S.inst=v;$('inst').value=v;try{localStorage.setItem('ct-inst',v)}catch(e){}
  S.views=I().def.slice();$('tuner').hidden=I().kind!='fret';$('range').hidden=I().kind!='voice';$('bRange').hidden=I().kind!='voice';rgShow();buildStrs();$('altWrap').hidden=I().kind!='fret';
  $('anyOct').checked=!!I().anyOct;howText();fillViewSel()}
-$('inst').onchange=e=>setInst(e.target.value);
+$('inst').onchange=e=>{S.picked=true;setInst(e.target.value)};
+['pointerdown','focus'].forEach(ev=>$('inst').addEventListener(ev,()=>{S.picked=true}));
 document.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{S.lv=b.dataset.lv;try{localStorage.setItem('ct-lv',S.lv)}catch(e){}$('guide').checked=S.lv=='fun';segs();howText()});
 document.querySelectorAll('[data-md]').forEach(b=>b.onclick=()=>{S.mode=b.dataset.md;segs();howText()});
 $('byEar').onchange=e=>{S.byEar=e.target.checked;howText()};
@@ -273,7 +278,7 @@ async function startMic(){
   const src=c.createMediaStreamSource(stream);an=c.createAnalyser();an.fftSize=2048;src.connect(an);tb=new Float32Array(an.fftSize);micBtn();
  }catch(e){$('micNote').textContent='Microphone blocked. Open this page in Chrome or Edge and allow the mic.'}
 }
-function micBtn(){$('bMic').textContent=stream?'🎤 Microphone on (tap to turn off)':'🎤 Turn on microphone';$('bMic').classList.toggle('on',!!stream);$('micNote').textContent=stream?'':'Needed to hear you.'}
+function micBtn(){document.body.classList.toggle('micOff',!stream);$('bMic').textContent=stream?'🎤 Microphone on (tap to turn off)':'🎤 Turn on microphone';$('bMic').classList.toggle('on',!!stream);$('micNote').textContent=stream?'':'Needed to hear you.'}
 $('bMic').onclick=startMic;
 
 // ---------- pitch (YIN) ----------
@@ -289,7 +294,10 @@ function listen(){
  an.getFloatTimeDomainData(tb);let s=0;for(let i=0;i<tb.length;i++)s+=tb[i]*tb[i];const rms=Math.sqrt(s/tb.length);
  const mn=S.rmsH.length?Math.min(...S.rmsH):1;if(S.rmsH.length>=4&&rms>0.012&&rms>2.2*mn){S.onset=true;S.rmsH=[]}
  S.rmsH.push(rms);if(S.rmsH.length>8)S.rmsH.shift();
- const raw=rms>0.004?yin(tb,ctx.sampleRate,I().fmin,I().fmax):null;
+ if(S.cal){const t=performance.now();if(t>S.cal.from&&t<S.cal.until)S.cal.max=Math.max(S.cal.max,rms);S.pitch=null;S.hist=[];return}
+ const gate=S.running&&S.mode=='play'&&S.leak>0&&$('guide').checked?Math.max(0.004,S.leak*2.5):0.004;   // V11: ignore the earbud's own sound
+ S.quiet=rms>0.004&&rms<=gate;
+ const raw=rms>gate?yin(tb,ctx.sampleRate,I().fmin,I().fmax):null;
  S.hist.push(raw);if(S.hist.length>3)S.hist.shift();const v=S.hist.filter(x=>x!=null);
  S.pitch=v.length>=2?v.slice().sort((a,b)=>a-b)[Math.floor(v.length/2)]:null;
  if(performance.now()<S.block)S.pitch=null}
@@ -385,12 +393,22 @@ $('alt').onchange=layout;addEventListener('resize',()=>{clearTimeout(window._lt)
 const spb=()=>60/+$('tempo').value;
 function curIdx(){return S.notes.findIndex(n=>S.pos>=n.b&&S.pos<n.b+n.d)}
 function nowIdx(){if(S.mode=='echo')return S.idx;let i=curIdx();if(i<0)i=S.notes.findIndex(n=>n.b>S.pos);return i}
+// Earbud leak filter (V11, Rory Dec 5 2026: "this device can actually pick up the earbud sound ... eliminate the feedback
+// from the earbud so that it's actually the person whistling"). The first Start with the earbud tune on (or after the
+// volume changes) plays the first note for 1 s while the student stays quiet and measures how loud the mic hears it.
+// While the tune plays, anything quieter than 2.5x that (about 8 dB louder) is ignored, so the faint earbud sound
+// can't score notes. Stored for this visit only.
+function leakNeed(){if(!$('leakGate').checked||!$('guide').checked)return false;let L=null;try{L=JSON.parse(sessionStorage.getItem('mt-leak'))}catch(e){}
+ if(L&&L.vol==$('gVol').value&&L.inst==S.inst){S.leak=L.leak;return false}return true}
 function start(){if(RG.on){RG.on=false;rangeHome()}if(innerHeight<520&&innerWidth>innerHeight)$('slot0').scrollIntoView({block:'start'});if(!stream){startMic().then(()=>{if(stream)start()});return}
  reset();S.running=true;S.t0=performance.now();$('bStart').textContent='■ Stop';$('bStart').classList.add('on');const c=ac(),k=spb();
- if(S.mode=='play'){S.start=c.currentTime+4*k;for(let i=0;i<4;i++)click(c.currentTime+i*k,i==0);
-  if($('guide').checked){S.notes.forEach(n=>sound(tgt(n),S.start+n.b*k,n.d*k*0.95,+$('gVol').value));earNote=performance.now()+4*k*1000}}
+ if(S.mode=='play'){let lead=0;S.cal=null;if(!$('guide').checked||!$('leakGate').checked)S.leak=0;
+  if(S.mode=='play'&&leakNeed()){lead=1.4;S.leak=0;const n0=S.notes[0];sound(tgt(n0),c.currentTime+0.05,1.1,+$('gVol').value);
+   S.cal={from:performance.now()+250,until:performance.now()+1150,max:0}}
+  S.start=c.currentTime+lead+4*k;for(let i=0;i<4;i++)click(c.currentTime+lead+i*k,i==0);
+  if($('guide').checked){S.notes.forEach(n=>sound(tgt(n),S.start+n.b*k,n.d*k*0.95,+$('gVol').value));earNote=performance.now()+(lead+4*k)*1000}}
  else{S.idx=0;echoPlay()}}
-function stop(){addUse();S.running=false;stopSound();S.phase='idle'}
+function stop(){addUse();S.cal=null;S.running=false;stopSound();S.phase='idle'}
 $('bAgain').onclick=()=>$('bStart').click();
 $('bStart').onclick=()=>S.running?(stop(),$('bStart').textContent='▶ Start',$('bStart').classList.remove('on'),setStatus('Stopped')):start();
 $('bListen').onclick=()=>{stop();$('bStart').textContent='▶ Start';$('bStart').classList.remove('on');const c=ac(),k=spb(),t=c.currentTime+0.1;S.notes.forEach(n=>sound(tgt(n),t+n.b*k,n.d*k*0.95,0.22))};
@@ -399,6 +417,8 @@ $('bNote').onclick=()=>{const n=S.notes[Math.max(0,nowIdx())];if(n){sound(tgt(n)
 const need=n=>{const sec=n.d*spb(),f=LV[S.lv].frac*sec;return I().kind=='voice'?f:Math.min(f,0.15)};
 function playStep(dt){
  S.pos=(ctx.currentTime-S.start)/spb();
+ if(S.cal){if(performance.now()<S.cal.until+100){setStatus('🎧 Stay quiet for a second: checking how much the mic hears your earbud…','var(--gold)');S.lastSt=null;return}
+  S.leak=S.cal.max;S.cal=null;try{sessionStorage.setItem('mt-leak',JSON.stringify({vol:$('gVol').value,inst:S.inst,leak:S.leak}))}catch(e){}}
  if(S.pos<0){setStatus(($('guide').checked?'🎧 Earbuds in? ':'')+'Get ready… '+Math.ceil(-S.pos),'var(--gold)');S.lastSt=null;return}
  S.notes.forEach(n=>{if(!n.res&&S.pos>=n.b+n.d)n.res=n.on>=need(n)?1:2});
  const i=curIdx();
@@ -684,15 +704,16 @@ function drawLyrics(g,W,H){const {px,ph,x}=tx(W),ci=nowIdx();playLine(g,ph,H);
 $('guide').checked=S.lv=='fun';segs();setInst(S.inst);micBtn();
 requestAnimationFrame(tick);
 (window.StartStepsQ=window.StartStepsQ||[]).push({steps:[
- {id:'mic',el:'#bMic',need:()=>!stream&&listOpen,text:'Tap <b>Turn on microphone</b> and allow it.'},
- {id:'pick',el:'#listCarol li:first-child button',need:()=>listOpen,text:'Pick what you are doing, then tap a <b>song</b>.'},
- {id:'go',el:'#bStart',need:()=>!listOpen&&!S.running&&!S.done,text:'Tap <b>▶ Start</b>.'}]});
+ {id:'inst',over:true,el:'#inst',need:()=>!S.picked&&!stream&&listOpen,text:'First, pick what you are doing: <b>whistling, humming, singing</b> or an instrument.'},
+ {id:'mic',over:true,el:'#bMic',need:()=>!stream&&listOpen,text:'🎤 Tap <b>Turn on microphone</b>, then tap <b>Allow</b>. It has to be on to hear you.'},
+ {id:'pick',over:true,el:'#listCarol li:first-child button',need:()=>listOpen,text:'Pick what you are doing, then tap a <b>song</b>.'},
+ {id:'go',over:true,el:'#bStart',need:()=>!listOpen&&!S.running&&!S.done,text:'Tap <b>▶ Start</b>.'}]});
 }
 </script>
 <script src="/assets/startsteps.js" defer></script>
 <script src="/assets/newversion.js?v=2" defer></script>
-<script src="/assets/sitehome.js?v=5"></script>
+<script src="/assets/sitehome.js?v=6"></script>
 <script src="/assets/nav.js?v=3" defer></script>
-<script src="/assets/simshare.js?v=1" defer></script>
+<script src="/assets/simshare.js?v=2" defer></script>
 </body>
 </html>

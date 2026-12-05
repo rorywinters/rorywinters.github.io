@@ -1,5 +1,9 @@
 // ==========================================================
-//  LESSON SITE - HOME / BACK BUTTONS - V2
+//  LESSON SITE - HOME / BACK BUTTONS - V3
+//  V3 (Rory, Dec 5 2026: "instead of Google Classroom, you could just have the button called link ... copy, and then
+//    somebody could text it to their friend"): the Classroom link button is now 🔗 Link. It copies the link and says
+//    where to paste it (a text, an email, or Google Classroom). On a simulator it copies only that simulator's own
+//    start address (window.SIM_ROOT from sitehome.js), and it shows as an icon on phones instead of being hidden.
 //  V2 (Rory: "copy link to put each item on Google Classroom as an assignment"):
 //  - Tool pages (and any page without the lesson's own green teacher button)
 //    get a "Classroom link" button beside Home / Back. It copies the link to
@@ -24,7 +28,7 @@
   // Dec 4, 2026: small v### site version badge, top right of every page (assets/version.js)
   if (!window.__siteVersionBadge) { const vs = document.createElement('script'); vs.src = '/assets/version.js?t=' + Date.now(); document.head.append(vs); }   // ?t= so the number is never a cached one
   // Dec 3, 2026: when the visit started on the WIS site, every link to this site's home page goes back to WIS (assets/sitehome.js)
-  if (!window.__siteHome) { const sh = document.createElement('script'); sh.src = '/assets/sitehome.js?v=5'; document.head.append(sh); }
+  if (!window.__siteHome) { const sh = document.createElement('script'); sh.src = '/assets/sitehome.js?v=6'; document.head.append(sh); }
   const path = location.pathname.replace(/index\.html$/, '');
   if (/\/driving\/road-ready(-multi)?\/$/.test(path)) return;
   const HOME = path === '/' || path === '/wis/';   // home pages (Sisler and WIS): no Home / Back, but cards still get the Classroom link button
@@ -37,8 +41,9 @@
   background:#eef3f8;border:1px solid #c8d4e0;border-radius:8px;padding:6px 10px;text-decoration:none;white-space:nowrap;min-height:32px;box-sizing:border-box}
 .siteNav a:hover{background:#dde8f3}
 .siteNavStrip{padding:6px 12px;background:#fff;border-bottom:1px solid #dde3ea}
+@media (max-width:600px){.siteNavStrip{padding-right:92px}.siteNavStrip .siteNav{flex-wrap:wrap}.siteNav a.gc .t{display:none}}   /* Dec 5 2026: keep the v### badge clear of the buttons on phones */
 .siteNav a.gc{background:#e6f4ea;border-color:#9fd3aa;color:#14632b}
-@media (max-width:1000px){.top .siteNav a.gc{display:none}}   /* Dec 4 2026: simulator top bars on phones are too full; the teacher's Classroom link stays on laptops */
+@media (max-width:1000px){.top .siteNav a.gc .t{display:none}}   /* Dec 4 2026: simulator top bars on phones are too full; the teacher's Classroom link stays on laptops */
 .gcBox{position:fixed;z-index:9500;max-width:min(560px,calc(100vw - 20px));background:#f6fbf7;border:1px solid #9fd3aa;border-radius:10px;padding:10px 12px;box-shadow:0 8px 28px rgba(0,0,0,.25);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1b2a35}
 .gcBox input{width:100%;box-sizing:border-box;font:inherit;padding:6px 8px;border:1px solid #bbb;border-radius:6px;margin:6px 0;background:#fff}
 .gcBox .row{display:flex;gap:8px;flex-wrap:wrap}.gcBox .row a,.gcBox .row button{font:inherit;padding:6px 12px;border-radius:8px;border:1px solid #bbb;background:#fff;color:#222;cursor:pointer;text-decoration:none}
@@ -63,7 +68,7 @@
   function shareBox(url, anchor, choices) {
     if (!gcBox) {
       gcBox = document.createElement('div'); gcBox.className = 'gcBox'; gcBox.hidden = true;
-      gcBox.innerHTML = '<p style="margin:0"><span class="ok"></span> In Google Classroom: <b>Classwork › Create › Assignment</b> (or Material), then <b>Add › Link</b> and paste.</p>' +
+      gcBox.innerHTML = '<p style="margin:0"><span class="ok"></span> Paste it into a text or an email to share it. For Google Classroom: <b>Classwork › Create › Assignment</b> (or Material), then <b>Add › Link</b> and paste.</p>' +
         '<div class="ch row" style="margin:6px 0 0"></div><input type="text" readonly aria-label="Link"><div class="row"><button type="button" class="again">Copy again</button><a target="_blank" rel="noreferrer" class="gs">Open Share to Classroom</a><button type="button" class="x">Close</button></div>';
       document.body.append(gcBox);
       gcBox.querySelector('.x').onclick = () => { gcBox.hidden = true; };
@@ -98,7 +103,7 @@
       if (!link) return;
       if (getComputedStyle(c).position === 'static') c.style.position = 'relative';
       const b = document.createElement('button'); b.type = 'button'; b.className = 'gcCard'; b.textContent = '🔗';
-      b.title = 'Teacher: copy this link for Google Classroom'; b.setAttribute('aria-label', b.title);
+      b.title = 'Copy this link (text it, email it, or put it in Google Classroom)'; b.setAttribute('aria-label', b.title);
       const all = c.matches('a[href]') ? [] : [...c.querySelectorAll('a[href]')].map(a => [a.textContent.trim(), clean(a.getAttribute('href'))]);
       b.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); shareBox(clean(link), b, all); });
       c.append(b);
@@ -111,9 +116,9 @@
   function addShare(n) {
     setTimeout(() => {
       if (document.querySelector('.sharebtn')) return;         // lesson pages already have the green teacher button
-      const a = document.createElement('a'); a.href = '#'; a.className = 'gc'; a.textContent = '🔗 Classroom link';
-      a.title = 'Teacher: copy the link to this page (with its level) for Google Classroom';
-      a.addEventListener('click', (e) => { e.preventDefault(); shareBox(clean(location.href), a); });
+      const a = document.createElement('a'); a.href = '#'; a.className = 'gc'; a.innerHTML = '🔗<span class="t"> Link</span>';
+      a.title = 'Copy the link to this page, to text it to a friend, email it, or put it in Google Classroom'; a.setAttribute('aria-label', 'Copy link');
+      a.addEventListener('click', (e) => { e.preventDefault(); shareBox(window.SimShare && window.SIM_ROOT ? window.SimShare.link() : clean(location.href), a); });
       n.append(a);
     }, 1200);
     cardButtons(); watchCards();

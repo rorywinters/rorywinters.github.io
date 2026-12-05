@@ -1,10 +1,10 @@
 [
   {
-    "id": "music-trainer-v10-dec5",
+    "id": "music-trainer-v12-dec5",
     "date": "Dec 5",
-    "title": "Music Trainer V10 (draft)",
-    "url": "/music/trainer/?do=sing",
-    "note": "Use Chrome and allow the mic. Sing a song twice: the pop-up shows the score (e.g. 31 / 46 and 67%) and a green ▲ more / red ▼ fewer notes line compared with the last run. Break reminders appear after about 20 minutes of singing (voice) and 60 minutes with earbuds. Earbud tune is capped in loudness. Settings has a Save phone data switch and a data-use note. Octave tip, voice type and Restart in Find my range as before."
+    "title": "Music Trainer V12 + Share QR on every simulator (draft)",
+    "url": "/music/trainer/",
+    "note": "1) Start screen: flashing yellow arrows in order: pick what you are doing, turn on the microphone (it also pulses until on), pick a song, Start. 2) With the earbud tune on, the first Start plays one note for 1 second while you stay quiet, then ignores sounds as faint as the earbud. Check your earbud no longer scores notes on its own. 3) Green SHARE (QR icon) on every simulator: big QR code for that simulator only, Copy link, Send. Scan it with another phone. 4) The Classroom link button is now 🔗 Link. Also: last-run green/red line, break reminders, Save phone data switch."
   },
   {
     "id": "whistle-carols-dec5",
