@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- MUSIC TRAINER - SIMULATOR PAGE - V19 (Program MT-19, DRAFT, Dec 5 2026; V19: Next song goes to the next easiest song (button names it); rating puts range first, then speed, then jumps; V18: results pop-up has a Find my range again button for whistling, humming and singing; V17: every song gets Easy / Medium / Hard (worked out from range, jumps and speed), list goes easiest first under Easy / Medium / Hard headings, Show: All / Easy / Medium / Hard bar; V16: Start arrow points at the Start in the words band (the one on screen), and both Start buttons pulse; V15: hears nothing for the first 10 notes (or 3 in a row in Hear it, then play it): stops and flashes a microphone reminder with a fix button; V14: song step points at a "Pick a song" heading (with the song count and a scroll hint) and lights up every song, not just the first; V13: Next › button on the first arrow note (keep the instrument as it is); V12: start-screen arrows in order: pick what you are doing, turn on the microphone (button also pulses until it is on), pick a song, Start; V11: earbud leak filter: with the earbud tune on, Start first plays the first note for 1 second while you stay quiet, measures how loud the mic hears the earbud, then ignores anything that quiet, so only your own whistle/voice counts; V10: pop-up compares notes with last run (green more, red fewer), break reminders (voice after 20 min, earbuds after 60 min), earbud loudness limit (limiter + lower slider top), Save phone data switch and data-use note; V9: end-of-song pop-up window (score as a fraction and %, octave/key tip, Try again / Next song / Pick another song, ✕ to close); V8: renamed from Carol Trainer and moved to /music/trainer/ (/music/carols/ forwards here); after each sung, hummed or whistled song: octave/key tip and voice type (Bass to Soprano; informal whistling labels) with most comfortable notes; V7: Start / Stop / Again button inside the words band, shorter pictures with the phone sideways; V6: Humming added (own range and octave); V5: score history per song (better/worse than last round, best, average), small Range button on the song screen (Start cancels it), Octave buttons so a teacher can pick the octave; V4: words sit between the two pictures, live dot on the music staff shows the note you are making (green on, red off, high or low); V3: Find my range (middle, low, high) for whistling and singing, each song placed in the octave/key that fits that range; V2: Fun level plays the tune in your earbuds to sing/whistle/play along with, guide volume slider)
+<!-- MUSIC TRAINER - SIMULATOR PAGE - V20 (Program MT-20, DRAFT, Dec 5 2026; V20: tin whistle, 4 recorders, flute, oboe, clarinet, alto and tenor sax, bassoon, trumpet, French horn, trombone, euphonium, tuba, bells, xylophone; each locked to its usual octave (no Find my range), written notes for B♭/E♭/F instruments, bass clef for low brass and bassoon; V19: Next song goes to the next easiest song (button names it); rating puts range first, then speed, then jumps; V18: results pop-up has a Find my range again button for whistling, humming and singing; V17: every song gets Easy / Medium / Hard (worked out from range, jumps and speed), list goes easiest first under Easy / Medium / Hard headings, Show: All / Easy / Medium / Hard bar; V16: Start arrow points at the Start in the words band (the one on screen), and both Start buttons pulse; V15: hears nothing for the first 10 notes (or 3 in a row in Hear it, then play it): stops and flashes a microphone reminder with a fix button; V14: song step points at a "Pick a song" heading (with the song count and a scroll hint) and lights up every song, not just the first; V13: Next › button on the first arrow note (keep the instrument as it is); V12: start-screen arrows in order: pick what you are doing, turn on the microphone (button also pulses until it is on), pick a song, Start; V11: earbud leak filter: with the earbud tune on, Start first plays the first note for 1 second while you stay quiet, measures how loud the mic hears the earbud, then ignores anything that quiet, so only your own whistle/voice counts; V10: pop-up compares notes with last run (green more, red fewer), break reminders (voice after 20 min, earbuds after 60 min), earbud loudness limit (limiter + lower slider top), Save phone data switch and data-use note; V9: end-of-song pop-up window (score as a fraction and %, octave/key tip, Try again / Next song / Pick another song, ✕ to close); V8: renamed from Carol Trainer and moved to /music/trainer/ (/music/carols/ forwards here); after each sung, hummed or whistled song: octave/key tip and voice type (Bass to Soprano; informal whistling labels) with most comfortable notes; V7: Start / Stop / Again button inside the words band, shorter pictures with the phone sideways; V6: Humming added (own range and octave); V5: score history per song (better/worse than last round, best, average), small Range button on the song screen (Start cancels it), Octave buttons so a teacher can pick the octave; V4: words sit between the two pictures, live dot on the music staff shows the note you are making (green on, red off, high or low); V3: Find my range (middle, low, high) for whistling and singing, each song placed in the octave/key that fits that range; V2: Fun level plays the tune in your earbuds to sing/whistle/play along with, guide volume slider)
      One app for whistling, singing, guitar, ukulele (high G, low G, baritone) and piano.
      Play along (moves with the music, Fun / Practice / Expert) or Hear it, then play it (echo, optional by-ear).
      Melodies and lyrics come from /music/songs.js (all public domain). No outside code: Web Audio + microphone only.
@@ -99,21 +99,39 @@ footer{font-size:13px;color:var(--dim);padding-bottom:30px}
 </style>
 </head>
 <body class="micOff">
-<header><h1>Music Trainer</h1><span class="pn">Program MT-19 · whistle, hum, sing, guitar, ukulele or piano</span></header>
+<header><h1>Music Trainer</h1><span class="pn">Program MT-20 · voice, recorder, band instruments, guitar, ukulele or piano</span></header>
 
 <!-- ============ START SCREEN ============ -->
 <div class="wrap" id="listView">
  <div class="card">
   <div class="row"><label style="flex:1 1 260px">What are you doing?
    <select id="inst">
-    <option value="whistle">🎵 Whistling</option>
+    <optgroup label="Your voice"><option value="whistle">🎵 Whistling</option>
     <option value="hum">🎶 Humming</option>
-    <option value="sing">🎤 Singing</option>
-    <option value="guitar">🎸 Guitar</option>
+    <option value="sing">🎤 Singing</option></optgroup>
+    <optgroup label="Recorder and tin whistle"><option value="tinwhistle">🎵 Tin whistle (D)</option>
+    <option value="recS">🎵 Soprano (descant) recorder</option>
+    <option value="recA">🎵 Alto (treble) recorder</option>
+    <option value="recT">🎵 Tenor recorder</option>
+    <option value="recB">🎵 Bass recorder</option></optgroup>
+    <optgroup label="Band: woodwinds"><option value="flute">🎶 Flute</option>
+    <option value="oboe">🎶 Oboe</option>
+    <option value="clar">🎶 Clarinet (B♭)</option>
+    <option value="asax">🎷 Alto saxophone (E♭)</option>
+    <option value="tsax">🎷 Tenor saxophone (B♭)</option>
+    <option value="bsn">🎶 Bassoon</option></optgroup>
+    <optgroup label="Band: brass"><option value="tpt">🎺 Trumpet (B♭)</option>
+    <option value="horn">📯 French horn (F)</option>
+    <option value="tbn">🎺 Trombone</option>
+    <option value="euph">🎺 Baritone / euphonium (bass clef)</option>
+    <option value="tuba">🎺 Tuba</option></optgroup>
+    <optgroup label="Band: mallets"><option value="bells">🔔 Bells / glockenspiel</option>
+    <option value="xylo">🎶 Xylophone</option></optgroup>
+    <optgroup label="Strings and keys"><option value="guitar">🎸 Guitar</option>
     <option value="uke">🪕 Ukulele, high G (soprano, concert, tenor)</option>
     <option value="ukelow">🪕 Ukulele, low G</option>
     <option value="bari">🪕 Baritone ukulele (D G B E)</option>
-    <option value="piano">🎹 Piano / keyboard (right hand)</option>
+    <option value="piano">🎹 Piano / keyboard (right hand)</option></optgroup>
    </select></label></div>
   <div class="row"><span class="lbl">Level</span>
    <div class="seg" role="group" aria-label="Level"><button data-lv="fun" aria-pressed="true">Fun</button><button data-lv="practice" aria-pressed="false">Practice</button><button data-lv="expert" aria-pressed="false">Expert</button></div></div>
@@ -220,9 +238,31 @@ const INST={
  uke:{kind:'fret',off:0,str:[69,64,60,67],sn:['A','E','C','G'],wr:0,fmin:200,fmax:1300,views:['fret','tab','staff','lane'],def:['fret','tab'],verb:'play'},
  ukelow:{kind:'fret',off:0,str:[69,64,60,55],sn:['A','E','C','G'],wr:0,fmin:150,fmax:1300,views:['fret','tab','staff','lane'],def:['fret','tab'],verb:'play'},
  bari:{kind:'fret',off:-12,str:[64,59,55,50],sn:['E','B','G','D'],wr:12,fmin:120,fmax:1100,views:['fret','tab','staff','lane'],def:['fret','tab'],verb:'play'},
- piano:{kind:'keys',off:0,lo:48,hi:84,fmin:100,fmax:1200,views:['piano','staff','lane'],def:['piano','staff'],verb:'play'}
+ piano:{kind:'keys',off:0,lo:48,hi:84,fmin:100,fmax:1200,views:['piano','staff','lane'],def:['piano','staff'],verb:'play'},
+ // V20 (Rory, Dec 5 2026): recorders, tin whistle and the usual band instruments. kind 'wind' = held notes like the voice,
+ // but the song is locked to the instrument's usual octave (no Find my range). lo/hi = practical SOUNDING range for a
+ // school player; wr = how far the WRITTEN note sits from the sounding one (B♭ clarinet +2, E♭ alto sax +9 ...);
+ // clef 'bass' = shown on the bass clef. Mallets (kind 'keys') ring and fade like a piano.
+ tinwhistle:{kind:'wind',off:12,lo:74,hi:95,wr:-12,fmin:500,fmax:2300},
+ recS:{kind:'wind',off:12,lo:72,hi:93,wr:-12,fmin:450,fmax:2100},
+ recA:{kind:'wind',off:12,lo:65,hi:89,fmin:300,fmax:1600},
+ recT:{kind:'wind',off:0,lo:60,hi:84,fmin:220,fmax:1200},
+ recB:{kind:'wind',off:0,lo:53,hi:77,wr:-12,clef:'bass',fmin:150,fmax:900},
+ flute:{kind:'wind',off:12,lo:60,hi:93,fmin:230,fmax:2200},
+ oboe:{kind:'wind',off:0,lo:58,hi:88,fmin:200,fmax:1500},
+ clar:{kind:'wind',off:0,lo:50,hi:82,wr:2,fmin:130,fmax:1100,tr:'B♭'},
+ asax:{kind:'wind',off:0,lo:49,hi:80,wr:9,fmin:120,fmax:900,tr:'E♭'},
+ tsax:{kind:'wind',off:-12,lo:44,hi:75,wr:14,fmin:90,fmax:700,tr:'B♭'},
+ bsn:{kind:'wind',off:-12,lo:34,hi:72,clef:'bass',fmin:55,fmax:600},
+ tpt:{kind:'wind',off:0,lo:52,hi:79,wr:2,fmin:150,fmax:900,tr:'B♭'},
+ horn:{kind:'wind',off:-12,lo:47,hi:72,wr:7,fmin:110,fmax:600,tr:'F'},
+ tbn:{kind:'wind',off:-12,lo:40,hi:70,clef:'bass',fmin:75,fmax:500},
+ euph:{kind:'wind',off:-12,lo:40,hi:70,clef:'bass',fmin:75,fmax:500},
+ tuba:{kind:'wind',off:-24,lo:31,hi:58,clef:'bass',fmin:46,fmax:300},
+ bells:{kind:'keys',off:24,lo:79,hi:108,wr:-24,fmin:700,fmax:4500,views:['piano','staff','lane'],def:['piano','staff'],verb:'play'},
+ xylo:{kind:'keys',off:12,lo:65,hi:108,wr:-12,fmin:330,fmax:4500,views:['piano','staff','lane'],def:['piano','staff'],verb:'play'}
 };
-for(const k in INST){const I=INST[k];if(I.kind=='fret'){I.lo=Math.min(...I.str);I.hi=Math.max(...I.str)+12}}
+for(const k in INST){const I=INST[k];if(I.kind=='wind'){I.views=['lane','staff','piano'];I.def=['lane','staff'];I.verb='play';I.anyOct=false}if(I.kind=='fret'){I.lo=Math.min(...I.str);I.hi=Math.max(...I.str)+12}}
 const VIEWN={lane:'Note lane',staff:'Notes (music staff)',tab:'Tab',fret:'Fretboard',piano:'Piano keys',none:'(nothing)'};
 const LV={fun:{tol:60,frac:.2,name:'Fun'},practice:{tol:35,frac:.35,name:'Practice'},expert:{tol:15,frac:.55,name:'Expert'}};
 
@@ -397,7 +437,7 @@ const written=n=>I().kind=='voice'?n.m+S.shift:tgt(n)+(I().wr||0);
 function openSong(i){S.song=i;setTimeout(()=>{$('bNext').textContent=nextLabel()},0);listOpen=false;$('listView').hidden=true;$('trainer').hidden=false;
  $('songName').textContent=SONGS[i].n;$('songBy').textContent=SONGS[i].by;S.shift=0;
  S.notes=SongBook.parse(SONGS[i]);S.octUser=0;S.oct=fitOctave(S.notes);S.shift=S.fitShift||0;S.octAuto=S.oct;showHist();$('fitInfo').textContent=S.fitMsg||'';$('fitInfo').style.color=/^⚠/.test(S.fitMsg)?'var(--orange)':'var(--green)';
- const b=SONGS[i].bpm;$('tempo').value=I().kind=='voice'?b:Math.round(b*0.7/5)*5;$('tVal').textContent=$('tempo').value;
+ const b=SONGS[i].bpm;$('tempo').value=I().kind=='voice'?b:I().kind=='wind'?Math.round(b*0.85/5)*5:Math.round(b*0.7/5)*5;$('tVal').textContent=$('tempo').value;
  fillViewSel();reset();rangeHome();window.scrollTo(0,0)}
 function showList(){stop();RG.on=false;rangeHome();listOpen=true;$('trainer').hidden=true;$('listView').hidden=false;window.scrollTo(0,0)}
 $('bList').onclick=showList;$('bNext').onclick=()=>openSong(nextSong());
@@ -439,7 +479,7 @@ $('bStart').onclick=()=>S.running?(stop(),$('bStart').textContent='▶ Start',$(
 $('bListen').onclick=()=>{stop();$('bStart').textContent='▶ Start';$('bStart').classList.remove('on');const c=ac(),k=spb(),t=c.currentTime+0.1;S.notes.forEach(n=>sound(tgt(n),t+n.b*k,n.d*k*0.95,0.22))};
 $('bNote').onclick=()=>{const n=S.notes[Math.max(0,nowIdx())];if(n){sound(tgt(n),ac().currentTime+0.05,1,0.28);S.block=performance.now()+1300}};
 
-const need=n=>{const sec=n.d*spb(),f=LV[S.lv].frac*sec;return I().kind=='voice'?f:Math.min(f,0.15)};
+const need=n=>{const sec=n.d*spb(),f=LV[S.lv].frac*sec;return I().kind=='voice'||I().kind=='wind'?f:Math.min(f,0.15)};
 function playStep(dt){
  S.pos=(ctx.currentTime-S.start)/spb();
  if(S.cal){if(performance.now()<S.cal.until+100){setStatus('🎧 Stay quiet for a second: checking how much the mic hears your earbud…','var(--gold)');S.lastSt=null;return}
@@ -468,7 +508,7 @@ function echoStep(dt){const n=S.notes[S.idx];if(!n)return;const now=performance.
  if(S.phase=='try'){
   if(S.onset)S.sawOnset=true;
   setStatus(`Your turn: ${I().verb} it`,'var(--ink)');
-  const u=S.pitch,mustPluck=I().kind!='voice';
+  const u=S.pitch,mustPluck=I().kind!='voice'&&I().kind!='wind';
   if(u!=null&&(!mustPluck||S.sawOnset)){if(S.att.length&&Math.abs(u-S.att.at(-1).u)>0.45)S.att=[];S.att.push({u,dt});S.lastSt=null}else S.att=[];
   const held=S.att.reduce((a,p)=>a+p.dt,0);
   if(held>=200){S.silent=0;const us=S.att.map(p=>p.u).sort((a,b)=>a-b),u0=us[us.length>>1],c=centsOff(u0,tgt(n)),ok=Math.abs(c)<=LV[S.lv].tol;
@@ -604,8 +644,8 @@ function setStatus(t,c){const s=$('status');if(s.textContent!=t)s.textContent=t;
 function hidden(i){return S.mode=='echo'&&S.byEar&&S.running&&(i>S.idx||(i==S.idx&&S.phase!='show'))}  // by ear: nothing ahead is shown
 function updRead(){const i=nowIdx(),n=S.notes[i];
  if(!n||hidden(i)){$('rTarget').textContent=n?'?':'–';$('rWhere').textContent=n?'by ear: find it!':''}
- else{$('rTarget').textContent=nm(tgt(n));const p=places(tgt(n))[0];
-  $('rWhere').textContent=I().kind=='fret'?(p?`${I().sn[p.s]} string, ${p.f?'fret '+p.f:'open'}`:'out of range'):I().kind=='keys'?(tgt(n)==60?'middle C':''):(n.syl?'“'+n.syl+'”':'')}
+ else{$('rTarget').textContent=I().kind=='wind'||(I().kind=='keys'&&I().wr)?nm(written(n)):nm(tgt(n));const p=places(tgt(n))[0];
+  $('rWhere').textContent=I().kind=='fret'?(p?`${I().sn[p.s]} string, ${p.f?'fret '+p.f:'open'}`:'out of range'):I().kind=='keys'?(I().wr?'as written':tgt(n)==60?'middle C':''):I().kind=='wind'?(I().tr?`as written (sounds ${nm(tgt(n))})`:I().wr?'as written':''):(n.syl?'“'+n.syl+'”':'')}
  $('kVal').textContent=(S.shift>0?'+':'')+S.shift;
  const done=S.notes.filter(x=>x.res);$('rScore').textContent=done.filter(x=>x.res==1).length+' / '+S.notes.length;$('rLvl').textContent=LV[S.lv].name+' level'}
 function octMove(d){const u=S.octUser+d,I0=I(),o=S.octAuto+12*u;if(Math.abs(u)>2)return;
@@ -662,14 +702,15 @@ function drawLane(g,W,H,now){if(!S.notes.length)return;const ms=S.notes.map(tgt)
  if(prev){g.fillStyle='#fff';g.shadowColor='#f2c14e';g.shadowBlur=14;g.beginPath();g.arc(ph,prev[1],7,0,7);g.fill();g.shadowBlur=0}}
 
 function dia(m){const r=Math.round(m),pc=((r%12)+12)%12,L=NM[pc];return {d:(Math.floor(r/12)-1)*7+'CDEFGAB'.indexOf(L[0]),sh:L.length>1}}
-function drawStaff(g,W,H){const gap=10,yb=H/2+2*gap+4,Y=d=>yb-(d-30)*gap/2,{px,ph,x}=tx(W),ci=nowIdx();
+function drawStaff(g,W,H){const gap=10,yb=H/2+2*gap+4,Y=d=>yb-(d-30)*gap/2,{px,ph,x}=tx(W),ci=nowIdx(),CB=I().clef=='bass'?12:0;   // CB: bass clef shifts every note 12 lines/spaces up
  g.strokeStyle='#8fae9f';g.lineWidth=1;for(let k=0;k<5;k++){g.beginPath();g.moveTo(0,yb-k*gap);g.lineTo(W,yb-k*gap);g.stroke()}
- g.fillStyle='#cfe0d6';g.font=`${gap*6.4}px 'Segoe UI Symbol','Noto Music','Bravura',serif`;g.fillText('𝄞',4,yb+gap*1.15);
- if(I().wr){g.font='bold 11px system-ui,sans-serif';g.fillText('8',18,yb+gap*2.9)}
+ g.fillStyle='#cfe0d6';if(CB){g.font=`${gap*3.6}px 'Segoe UI Symbol','Noto Music','Bravura',serif`;g.fillText('𝄢',4,yb-gap*1.05)}else{g.font=`${gap*6.4}px 'Segoe UI Symbol','Noto Music','Bravura',serif`;g.fillText('𝄞',4,yb+gap*1.15)}
+ const w0=I().wr||0;g.font='bold 11px system-ui,sans-serif';
+ if(w0==12)g.fillText('8',18,yb+gap*2.9);else if(w0==-12&&!CB)g.fillText('8',18,yb-gap*5.3);else if(w0==-24)g.fillText('15',15,yb-gap*5.3);else if(I().tr){g.font='bold 12px system-ui,sans-serif';g.fillText('in '+I().tr,40,yb+gap*4.3)}
  playLine(g,ph,H);
  S.notes.forEach((n,i)=>{const X=x(n.b)+8;if(X>W+20||X<56)return;const cur=i==ci;  // notes vanish before reaching the clef
   if(hidden(i)){g.fillStyle='#cfd8d3';g.font='bold 22px system-ui,sans-serif';g.fillText('?',X-6,yb-gap);return}
-  const {d,sh}=dia(written(n)),y=Y(d),col=n.res==1?COL.hit:n.res==2?COL.miss:cur?COL.cur:'#f4efe2';
+  let {d,sh}=dia(written(n));d+=CB;const y=Y(d),col=n.res==1?COL.hit:n.res==2?COL.miss:cur?COL.cur:'#f4efe2';
   g.strokeStyle=col;g.fillStyle=col;g.lineWidth=1.4;
   for(let k=28;k>=d;k-=2){g.beginPath();g.moveTo(X-11,Y(k));g.lineTo(X+11,Y(k));g.stroke()}
   for(let k=40;k<=d;k+=2){g.beginPath();g.moveTo(X-11,Y(k));g.lineTo(X+11,Y(k));g.stroke()}
@@ -684,7 +725,7 @@ function drawStaff(g,W,H){const gap=10,yb=H/2+2*gap+4,Y=d=>yb-(d-30)*gap/2,{px,p
  // the note you are making: a dot on the staff, green = on the note, red = off (sits high or low by how far off you are)
  const n=S.notes[ci],u=S.pitch;if(u==null||!n)return;
  let m=u;if($('anyOct').checked)m+=12*Math.round((tgt(n)-m)/12);m+=I().kind=='voice'?-S.oct:(I().wr||0);
- const f=Math.floor(m),fr=m-f,d=dia(f).d+(dia(f+1).d-dia(f).d)*fr,y=Math.max(6,Math.min(H-6,Y(d))),X=ph+8;
+ const f=Math.floor(m),fr=m-f,d=dia(f).d+(dia(f+1).d-dia(f).d)*fr+CB,y=Math.max(6,Math.min(H-6,Y(d))),X=ph+8;
  const on=!hidden(ci)&&Math.abs(centsOff(u,tgt(n)))<=LV[S.lv].tol,col=hidden(ci)?'#cfd8d3':on?'#5fd38d':'#e0464b';
  for(let k=28;k>=d+0.5;k-=2){g.strokeStyle='rgba(207,216,211,.5)';g.lineWidth=1;g.beginPath();g.moveTo(X-12,Y(k));g.lineTo(X+12,Y(k));g.stroke()}
  for(let k=40;k<=d-0.5;k+=2){g.strokeStyle='rgba(207,216,211,.5)';g.lineWidth=1;g.beginPath();g.moveTo(X-12,Y(k));g.lineTo(X+12,Y(k));g.stroke()}
