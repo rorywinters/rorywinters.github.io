@@ -5,7 +5,11 @@
      Rory: "You could make a mining truck that goes into a pit mine, and it's enormous."
      Files: world.js (the mine), truck.js (models), sim.js (driving, rules, lessons, controls, sound).
      Same patterns as Road Ready and Sky Ready: Practice / Test, -1 point per mistake, MISTAKES list,
-     build.json + buildcheck.js, sound hushed when the page is hidden. -->
+     build.json + buildcheck.js, sound hushed when the page is hidden.
+     h6 (Dec 4 2026), Rory on his phone: "A lot of those buttons are really close together. On the top right hand corner, one of
+     the buttons is cut off." Top bar: SETTINGS, MISTAKES and RESTART moved into a ⋯ MORE menu (the Points chip opens the mistakes);
+     bigger, spaced buttons; BODY and LOAD BRAKE show only when they can be used; STEER hides once TURN TO STEER is zeroed;
+     a big RETARDER lever with a guide and a BRAKE TEMP gauge; a LOADING box at the shovel. CSS under "h6 LAYOUT" at the end. -->
 <link rel="icon" href="/favicon.ico?v=3d" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png?v=3d">
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png?v=3d">
@@ -156,8 +160,8 @@
   body.touch.walking #actBtn { bottom: 96px; }
   @media (max-height: 520px) { body.walking:not(.touch) #goal { bottom: 56px; left: 50%; transform: translateX(-50%); width: min(520px, calc(100vw - 24px)); } }
   /* h3: phone THROTTLE SLIDER on the left edge (assets/phonedrive.js): GO pad hides, left-side things move over */
-  body.pdSlider #gasPad { display: none; } body.pdL #tBrake { right: 12px; } body.pdL #tBtns { right: 12px; }
-  body.pdL #steerPad { left: 84px; width: min(28vw, 230px); } body.pdL.touch #actBtn { left: 84px; } body.pdL.touch #camDisp { left: 84px; }
+  body.pdSlider #gasPad { display: none; }
+  body.pdL #steerPad { left: 84px; width: min(28vw, 230px); } 
   body.pdL #pdTurnBtn, body.pdL #pdZero { top: auto; } body.pdL #pdTurnBtn { left: calc(96px + min(28vw, 230px)); bottom: 10px; } body.pdL #pdZero { left: calc(102px + min(28vw, 230px)); bottom: 62px; }
   body.walking #pdSlider { display: none !important; }
   @media (max-height: 520px) { body.pdL #goal { left: 76px; } }
@@ -175,9 +179,100 @@
   @media (max-height: 520px) { body.touch #gpsBox { width: 210px; padding: 3px 7px; grid-template-columns: 40px 1fr; } #gpsArrow { font-size: 32px; line-height: 40px; } #gpsTurn { font-size: 13px; } #gpsDist { font-size: 16px; } #gpsNext { font-size: 10px; } }
   @media (min-width: 1001px) { body:not(.touch) #gpsBox { left: auto; right: 280px; transform: none; bottom: 12px; } }
   /* h4: slider on the RIGHT edge (default): brake, buttons and dash move left */
-  body.pdR #tBrake { right: 84px; } body.pdR #tBtns { right: 84px; } body.pdR.touch #dash { right: 76px; }
   body.pdR.pdSlider #pdTurnBtn, body.pdR.pdSlider #pdZero { top: auto; } body.pdR.pdSlider #pdTurnBtn { left: calc(22px + min(30vw, 240px)); bottom: 10px; } body.pdR.pdSlider #pdZero { left: calc(28px + min(30vw, 240px)); bottom: 62px; }
-  @media (max-height: 520px) { body.pdR #tBrake { right: 72px; } body.pdR #tBtns { right: 72px; } body.pdR.touch #dash { right: 70px; } }
+
+  /* ===== h6 LAYOUT (Rory, Dec 4 2026): "A lot of those buttons are really close together. On the top right hand corner, one of
+     the buttons is cut off." ... "The controls for the engine retarding ... are too small" ===== */
+  .top { gap: 6px; }
+  .top button, .top select { min-height: 34px; }
+  #ptsChip { border: 0; color: #fff; cursor: pointer; }
+  #moreBtn.on { background: #b7791f; }
+  #morePanel { position: fixed; z-index: 27; display: flex; flex-direction: column; gap: 8px; background: rgba(28,25,20,.97); border: 2px solid #6b5a30; border-radius: 10px; padding: 8px; }
+  #morePanel[hidden] { display: none; }
+  #morePanel button { min-height: 44px; min-width: 170px; text-align: left; font-size: 14px; background: #3a3f46; }
+  #morePanel button.on { background: #b7791f; }
+  /* RETARDER panel: desktop = above the dash on the left (sim.js sets its bottom), lever across */
+  #retPanel { position: fixed; left: 8px; bottom: 170px; width: 372px; z-index: 3; background: rgba(14,16,19,.92); border: 2px solid #2f6db3; border-radius: 12px; padding: 6px 8px; display: none; }
+  body.retShow #retPanel { display: block; }
+  #retGuide { font-size: 12.5px; line-height: 1.35; color: #dfe7f0; }
+  #retGuide b.dn { color: #ffb21a; } #retGuide b.up { color: #8fd3ff; } #retGuide b.set { display: inline-block; min-width: 22px; text-align: center; background: #ffd21a; color: #1a1405; border-radius: 5px; padding: 0 4px; }
+  #retGuide .ok { color: #4dff66; font-weight: 900; } #retGuide .bad { color: #ff6a5a; font-weight: 900; }
+  #retLever { display: flex; gap: 4px; margin-top: 5px; touch-action: none; cursor: pointer; align-items: stretch; }
+  #retLever .rlTitle { font-size: 10px; font-weight: 900; color: #8fc4ff; writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; letter-spacing: 1px; }
+  #retLever .rn { position: relative; flex: 1; min-height: 44px; border-radius: 8px; background: #26303b; border: 2px solid #3d4b5a; display: flex; align-items: center; justify-content: center; font: 900 17px system-ui, sans-serif; color: #c9d6e4; }
+  #retLever .rn em { display: none; position: absolute; top: -9px; left: 50%; transform: translateX(-50%); font: 900 9px/1 system-ui; font-style: normal; background: #ffd21a; color: #1a1405; padding: 2px 4px; border-radius: 4px; }
+  #retLever .rn.rec { border-color: #ffd21a; box-shadow: 0 0 0 2px rgba(255,210,26,.5); } #retLever .rn.rec em { display: block; }
+  #retLever .rn.on { background: #2f6db3; color: #fff; border-color: #8fc4ff; }
+  #retLever .rn.on.rec { background: #3c8a3c; border-color: #ffd21a; }
+  #brakeGauge { display: flex; align-items: center; gap: 6px; margin-top: 5px; font-size: 11px; font-weight: 900; }
+  #brakeGauge .lbl { color: #9aa6b4; font-size: 10px; } #bgBar { flex: 1; height: 12px; background: #333a42; border-radius: 6px; overflow: hidden; }
+  #bgFill { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #4dff66, #ffd21a 45%, #ff8a1a 70%, #ff2a1a); background-size: 300px 100%; }
+  #bgTxt { min-width: 74px; text-align: right; color: #4dff66; } #brakeGauge.warm #bgTxt { color: #ffd21a; } #brakeGauge.hot #bgTxt { color: #ff8a1a; }
+  #brakeGauge.overheated #bgTxt { color: #ff4a3d; animation: fl .5s infinite; }
+  /* LOADING box (takes the GPS box's place near the shovel) and the LOAD BRAKE button */
+  #loadBox { position: fixed; right: 280px; bottom: 12px; z-index: 4; width: 320px; background: rgba(40,30,8,.94); border: 2px solid #ffd21a; border-radius: 12px; padding: 6px 8px;
+    display: grid; grid-template-columns: 40px 1fr; gap: 8px; align-items: center; pointer-events: none; }
+  #loadBox[hidden] { display: none; } #loadBox.ok, #loadBox.done { border-color: #4dff66; background: rgba(10,34,16,.94); }
+  #lbMap { position: relative; width: 40px; height: 58px; border: 3px solid #ffd21a; border-radius: 4px; background: rgba(255,210,26,.12); }
+  #lbMap[hidden] { display: none; } #loadBox:has(#lbMap[hidden]) { grid-template-columns: 1fr; }
+  #lbDot { position: absolute; width: 16px; height: 26px; background: #4dc3ff; border: 2px solid #fff; border-radius: 3px; transform: translate(-50%, -50%); }
+  #lbHead { font: 900 15px/1.2 system-ui; color: #ffd84a; } #loadBox.ok #lbHead, #loadBox.done #lbHead { color: #4dff66; }
+  #lbBody { font-size: 12.5px; line-height: 1.3; color: #fff; } #lbBody b { color: #ffd84a; }
+  #lbBarBg { height: 8px; background: #333a42; border-radius: 4px; overflow: hidden; margin-top: 4px; } #lbBar { height: 100%; width: 0; background: linear-gradient(90deg, #3dff5a, #ffd21a); }
+  #loadBox.go #lbBarBg, #loadBox.close #lbBarBg, #loadBox.ok #lbBarBg { display: none; }
+  #loadBrakeBtn { display: none; position: fixed; right: 610px; bottom: 12px; z-index: 8; width: 110px; min-height: 56px; background: #5a4a1a; border: 2px solid #ffd21a; font-size: 12px; line-height: 1.2; }
+  #loadBrakeBtn b { font-size: 16px; } #loadBrakeBtn.on { background: #c25e00; }
+  body.needLB:not(.walking) #loadBrakeBtn { display: block; }
+  body.camOn:not(.touch) #loadBox, body.camOn:not(.touch) #gpsBox { bottom: 182px; } body.camOn:not(.touch) #loadBrakeBtn { bottom: 182px; }
+  @media (max-width: 1000px) { body:not(.touch) #loadBox { right: auto; left: 50%; transform: translateX(-50%); bottom: 70px; } body:not(.touch) #loadBrakeBtn { right: 12px; bottom: 182px; } }
+  body.engineOn.moving:not(.walking) #actBtn, body.engineOn.loadBoxOn:not(.walking) #actBtn { display: none; }
+  /* the yellow hint arrow (same look as /assets/startsteps.js) */
+  #htHint { position: fixed; z-index: 28; display: none; align-items: center; gap: 6px; pointer-events: none; max-width: min(300px, calc(100vw - 20px)); }
+  #htHint.show { display: flex; } #htHint.toL { flex-direction: row-reverse; }
+  #htHint .ar { font: 900 36px/1 system-ui, sans-serif; color: #ffd84a; text-shadow: 0 0 8px #000, 0 0 3px #000; animation: htBlink .7s steps(1) infinite; }
+  #htHint .tx { background: rgba(14,24,40,.95); border: 2px solid #ffd84a; color: #fff; border-radius: 10px; padding: 6px 10px; font: 800 13px/1.3 system-ui, sans-serif; box-shadow: 0 2px 10px rgba(0,0,0,.6); }
+  #htHint .tx b { color: #5ee36b; } @keyframes htBlink { 50% { opacity: .15; } }
+  /* ----- phones and tablets (touch) ----- */
+  body.touch { --r0: 88px; --l0: 10px; }
+  body.touch.pdR.pdSlider { --r0: 76px; } body.touch.pdL.pdSlider { --r0: 12px; --l0: 84px; }
+  body.touch .top { top: 4px; gap: 6px; }
+  body.touch .top button, body.touch .top select, body.touch .top .siteNav a { min-height: 40px; font-size: 12px; padding: 6px 9px; }
+  body.touch .top .title { display: none; } body.touch #lessonSel { max-width: 150px; }
+  body.touch #simShareBtn { min-width: 40px; min-height: 40px; }
+  body.touch #tBrake { right: var(--r0); bottom: 10px; width: 96px; height: 72px; font-size: 16px; }
+  body.touch #tBtns { right: var(--r0); bottom: 92px; grid-template-columns: repeat(2, 46px); gap: 4px; }
+  body.touch #touch #tBtns button { font-size: 12px; min-height: 46px; padding: 4px 2px; line-height: 1.1; }
+  body.touch #tDir b { font-size: 16px; color: #4dff66; } body.touch #tDir.rev b { color: #ff9a3d; }
+  #tUp, #tDown { display: none; } body.needBody:not(.needLB) #tUp, body.needBody:not(.needLB) #tDown { display: block; }
+  body.touch #loadBrakeBtn { right: var(--r0); bottom: 92px; width: 96px; min-height: 50px; padding: 4px; font-size: 11px; }
+  body.touch.needLB #tBtns { bottom: 152px; }
+  body.touch #retPanel { left: auto; right: calc(var(--r0) + 106px); bottom: 10px; width: 72px; padding: 4px; border-radius: 12px; }
+  body.touch #retLever { flex-direction: column; height: min(222px, calc(100vh - 176px)); margin: 0; }
+  body.touch #retLever .rlTitle { writing-mode: horizontal-tb; transform: none; font-size: 9px; }
+  body.touch #retLever .rn { min-height: 0; font-size: 15px; }
+  body.touch #retLever .rn em { top: 50%; left: auto; right: calc(100% + 6px); transform: translateY(-50%); font-size: 10px; padding: 3px 5px; }
+  body.touch #retLever .rn em::after { content: ''; position: absolute; left: 100%; top: 50%; transform: translateY(-50%); border: 5px solid transparent; border-left-color: #ffd21a; }
+  body.retShow #dRetBox, body.retShow #dTempBox { display: none; }
+  body.touch #retInfo { position: fixed; right: calc(var(--r0) + 186px); top: 108px; width: 206px; background: rgba(14,16,19,.92); border: 2px solid #2f6db3; border-radius: 10px; padding: 4px 7px; }
+  body.touch #retGuide { font-size: 11px; line-height: 1.3; } body.touch #brakeGauge { margin-top: 3px; font-size: 10px; } body.touch #bgTxt { min-width: 60px; }
+  body.touch #dash { top: 48px; right: var(--r0); left: auto; bottom: auto; transform: scale(.8); transform-origin: top right; pointer-events: auto; cursor: pointer; }
+  body.touch:not(.dashOpen) #dash .r2, body.touch:not(.dashOpen) #dash .r3 { display: none; }
+  body.touch:not(.dashOpen) #dash .row { margin-bottom: 0; }
+  body.touch.dashOpen #retInfo { display: none; }
+  body.touch #goal { top: 48px; left: 8px; transform: none; width: calc(100vw - var(--r0) - 400px); font-size: 12px; padding: 4px 8px; text-align: left; }
+  body.touch #goal small { display: none; }
+  body.touch #tip { top: 48px; bottom: auto; left: 8px; right: auto; transform: none; max-width: calc(100vw - var(--r0) - 400px); z-index: 7; }
+  body.touch #gpsBox, body.touch #loadBox { left: calc(var(--l0) + min(30vw, 240px) + 82px); right: auto; transform: none; bottom: 8px; }
+  body.touch #gpsBox { width: min(240px, calc(100vw - var(--r0) - var(--l0) - min(30vw, 240px) - 280px)); }
+  body.touch #loadBox { width: calc(100vw - var(--r0) - var(--l0) - min(30vw, 240px) - 270px); max-width: 330px; }
+  body.touch #actBtn { left: calc(var(--l0) + min(30vw, 240px) + 82px); bottom: 104px; transform: none; min-height: 44px; font-size: 13px; padding: 8px 12px; }
+  body.touch #msg { left: calc(var(--l0) + min(30vw, 240px) + 82px); transform: none; bottom: 156px; top: auto; max-width: calc(100vw - var(--r0) - var(--l0) - min(30vw, 240px) - 280px); font-size: 12px; }
+  body.touch #camDisp { left: var(--l0); right: auto; top: auto; bottom: 104px; }
+  body.touch #steerPad { left: var(--l0); }
+  body.touch.pdZeroed:not(.walking) #steerPad { display: none; }      /* CLAUDE.md rule 20: once TURN TO STEER is zeroed */
+  body.touch.walking #goal { top: auto; left: calc(var(--l0) + min(30vw, 240px) + 82px); } body.touch.walking #tip { top: auto; left: auto; }
+  body.touch.walking #retPanel, body.touch.walking #retInfo, body.touch.walking #tBtns, body.touch.walking #loadBrakeBtn { display: none; }
+  @media (max-width: 760px) { body.touch #lessonSel { max-width: 110px; } body.touch #vocabBtn { padding: 6px 6px; } }
 </style>
 <script type="importmap">
 { "imports": { "three": "../../assets/three/three.module.min.js" } }
@@ -193,10 +288,13 @@
   <button id="viewBtn" title="Cab / chase / walk-around view (V)">VIEW</button>
   <button id="camBtn" title="Camera display: front, right side, rear (C)">CAMERA</button>
   <button id="vocabBtn" title="Label the parts and the mine (G)">VOCAB</button>
-  <button id="setBtn" title="Settings and help (Esc)">⚙ SETTINGS</button>
-  <button id="mistBtn" title="Mistakes (M)">MISTAKES (0)</button>
-  <button id="resetBtn" title="Restart this lesson">RESTART</button>
-  <span id="ptsChip">Points: 0</span>
+  <button id="moreBtn" type="button" title="More: settings, mistakes, restart">&#8943; MORE</button>
+  <button id="ptsChip" type="button" title="Tap to see your mistakes (M)">Points: 0</button>
+</div>
+<div id="morePanel" hidden>
+  <button id="setBtn" type="button" title="Settings and help (Esc)">⚙ SETTINGS</button>
+  <button id="mistBtn" type="button" title="Mistakes (M)">MISTAKES (0)</button>
+  <button id="resetBtn" type="button" title="Restart this lesson">RESTART</button>
 </div>
 <div id="goal" hidden></div>
 <div id="tip" hidden></div>
@@ -209,15 +307,15 @@
     <div class="cell" id="dSpeedBox"><span id="dSpeed">0</span><span class="lbl">km/h</span></div>
     <div class="cell" id="dLimitBox"><span class="lbl">MAX</span><span id="dLimit">50</span></div>
     <div class="cell"><span class="lbl">DIRECTION (R)</span><span id="dDir">F</span><span id="dEng">ENGINE OFF</span></div>
-    <div class="cell"><span class="lbl">RETARDER (Q / E)</span><div id="dRet"></div></div>
-    <div class="cell"><span class="lbl">BODY (U / J)</span><span class="val" id="dBody">DOWN</span></div>
-  </div>
-  <div class="row">
     <div class="cell" id="dPayWrap"><span class="lbl">PAYLOAD (of 400 t)</span><div style="display:flex;gap:8px;align-items:center"><span class="val" id="dPay">0 t</span><div id="dPayLights"><i></i><i></i><i></i></div></div><div id="dPayBarBg"><div id="dPayBar"></div></div></div>
-    <div class="cell"><span class="lbl">GRADE</span><span class="val" id="dGrade">0 %</span></div>
-    <div class="cell" id="dTempBox"><span class="lbl">BRAKE HEAT</span><div id="dTempBg"><div id="dTemp"></div></div></div>
   </div>
-  <div class="row" style="margin-bottom:0">
+  <div class="row r2">
+    <div class="cell"><span class="lbl">GRADE</span><span class="val" id="dGrade">0 %</span></div>
+    <div class="cell" id="dRetBox"><span class="lbl">RETARDER (Q / E)</span><div id="dRet"></div></div>
+    <div class="cell"><span class="lbl">BODY (U / J)</span><span class="val" id="dBody">DOWN</span></div>
+    <div class="cell" id="dTempBox"><span class="lbl">BRAKE TEMP</span><div id="dTempBg"><div id="dTemp"></div></div></div>
+  </div>
+  <div class="row r3" style="margin-bottom:0">
     <div class="cell"><span class="lbl">STOPPING DISTANCE</span><span class="val" id="dStop">--</span><span id="dStopL"></span></div>
     <div class="cell" id="dGapBox"><span class="lbl">GAP (truck lengths)</span><span class="val" id="dGap">--</span></div>
     <div class="cell" id="dTimeBox" hidden><span class="lbl">TIME</span><span class="val" id="dTime">0:00</span></div>
@@ -226,12 +324,20 @@
 </div>
 <div id="camDisp" hidden><div class="cv" id="camV1"><span id="camL1">FRONT</span></div><div class="cv" id="camV2"><span>RIGHT SIDE</span></div></div>
 <button id="actBtn" type="button">CLIMB IN (Enter)</button>
+<!-- h6: RETARDER lever + guide + BRAKE TEMP gauge (sim.js setupHud / hudTick) -->
+<div id="retPanel">
+  <div id="retInfo"><div id="retGuide"></div>
+    <div id="brakeGauge"><span class="lbl">BRAKE TEMP</span><div id="bgBar"><i id="bgFill"></i></div><span id="bgTxt">COOL</span></div></div>
+  <div id="retLever" title="RETARDER: tap a notch or slide (Q / E). The yellow SET marker is the notch to use on this hill."></div>
+</div>
+<button id="loadBrakeBtn" type="button" title="LOAD BRAKE (B): holds the truck still while the shovel loads it">LOAD BRAKE<br><b>OFF</b></button>
+<div id="loadBox" hidden><div id="lbMap"><i id="lbDot"></i></div><div id="lbText"><div id="lbHead"></div><div id="lbBody"></div><div id="lbBarBg"><div id="lbBar"></div></div></div></div>
 <div id="touch">
   <div id="steerPad"><div class="lbl">STEER (walk-around: WALK)</div><div id="steerKnob"></div></div>
   <div id="gasPad"><div class="lbl">GO</div><div id="gasFill"></div></div>
   <button id="tBrake" type="button">BRAKE</button>
-  <div id="tBtns"><button id="tDir" type="button">F ▸ R</button><button id="tRetDn" type="button">RET −</button><button id="tRetUp" type="button">RET +</button>
-    <button id="tUp" type="button">BODY ▲</button><button id="tDown" type="button">BODY ▼</button><button id="tHorn" type="button">HORN</button></div>
+  <div id="tBtns"><button id="tDir" type="button">F ▸ R</button><button id="tHorn" type="button">HORN</button>
+    <button id="tUp" type="button">BODY ▲</button><button id="tDown" type="button">BODY ▼</button></div>
 </div>
 <div id="rotate">Turn your phone sideways (landscape) to drive.</div>
 <div class="card" id="startCard"><div class="box">
@@ -244,7 +350,11 @@
   <div class="row"><button class="go" id="goBtn">START</button> <a href="lessons/" style="align-self:center">Lesson guide for students and teachers</a></div>
   <h3>Keys</h3>
   <table id="keysTable"></table>
-  <p style="font-size:12px;color:#c8bba8">On a phone or tablet: turn it sideways. STEER pad (left), GO and BRAKE (right), buttons for direction, retarder, body and horn. A game controller works too (SETTINGS).</p>
+  <p style="font-size:12px;color:#c8bba8">On a phone or tablet: turn it sideways. STEER pad (left), GO and BRAKE (right), the big RETARDER lever, buttons for direction and horn (BODY and LOAD BRAKE show up when you can use them). A game controller works too (⋯ MORE &gt; SETTINGS).</p>
+  <h3>Going downhill: the RETARDER</h3>
+  <p style="font-size:13px;margin:0 0 4px">The <b>retarder</b> is the truck's electric brake: the wheel motors slow the truck down and turn the energy into heat in the retarder grids, not in the brakes. <b>Use it to hold your speed going down a hill.</b> Steeper hill or a loaded truck = more retarder. The guide beside the lever shows the <b>GRADE</b>, your speed against the safe speed, and a yellow <b>SET</b> marker on the notch to use. The <b>service brakes</b> (BRAKE) are for the final stop: ride them downhill and the <b>BRAKE TEMP</b> gauge climbs, the brakes fade, and that's a mistake.</p>
+  <h3>Getting loaded at the shovel</h3>
+  <p style="font-size:13px;margin:0">Back into the yellow <b>LOADING BAY</b> (cones and a big yellow arrow) until the LOADING box says <b>ON THE SPOT</b>. Stop and set the <b>LOAD BRAKE</b> (<kbd>B</kbd>): that tells the shovel operator you're ready, and the shovel loads you in 4 passes. When it honks once, you're loaded: release the LOAD BRAKE, forward, horn, go.</p>
 </div></div>
 <div class="card" id="qCard" hidden><div class="box"><h2 id="qTitle">Quiz</h2><p id="qText"></p><div class="row" id="qBtns"></div></div></div>
 <div class="card" id="doneCard" hidden><div class="box">
@@ -277,7 +387,7 @@
     <b>Keys</b><table id="helpKeys"></table>
     <p><b>Simplified!</b> This is a learning game, not training to drive a real haul truck. Numbers are rounded for an ultra-class truck. Each mine sets its own rules, speed limits and horn code.</p>
     <p><b>Keep right.</b> Mines choose which side of the haul road to drive on. Some keep left, so the driver (who sits on the left of the cab) is next to the passing trucks. This mine keeps <b>right</b>, like Manitoba roads, and the signs say so. On the right, the edge berm is on your blind side: use the camera display.</p>
-    <p><b>Mistakes cost 1 point:</b> no walk-around · no horn signal before starting, moving forward or reversing · speeding (signed limits; 30 km/h down a ramp empty, 20 loaded) · riding the service brakes downhill instead of the retarder · too close to the edge berm (3 m) · not stopping at a stop sign · following closer than 4 truck lengths · moving with someone in a blind zone · raising the body while moving or away from the stop block / berm · driving with the body up · wrong side of the road. Hitting a pickup, a person or another truck ends the drive.</p>
+    <p><b>Mistakes cost 1 point:</b> no walk-around · no horn signal before starting, moving forward or reversing · speeding (signed limits; 30 km/h down a ramp empty, 20 loaded) · riding the service brakes downhill instead of the retarder · overheating the service brakes (BRAKE TEMP in the red) · releasing the LOAD BRAKE or moving while the shovel is loading you · too close to the edge berm (3 m) · not stopping at a stop sign · following closer than 4 truck lengths · moving with someone in a blind zone · raising the body while moving or away from the stop block / berm · driving with the body up · wrong side of the road. Hitting a pickup, a person or another truck ends the drive.</p>
     <p><b>Sources (Canadian first):</b></p>
     <ul style="margin:0;padding-left:18px">
       <li><a href="https://www.ontario.ca/laws/regulation/900854" target="_blank" rel="noreferrer">Ontario Reg. 854, Mines and Mining Plants</a>: barriers on the open side of ramps (s. 116), dump points that stop a vehicle going over the bank (s. 118), an alarm before moving a vehicle with a limited forward view (s. 105).</li>
@@ -293,8 +403,8 @@
 <script src="/assets/tilt.js?v=2"></script>
 <script src="/assets/phonedrive.js?v=10"></script>
 <script src="/assets/haptics.js?v=1"></script>
-<script type="module" src="sim.js?v=6"></script>
-<script>window.RR_BUILD = window.HAUL_BUILD = '20261204-h5';</script>
+<script type="module" src="sim.js?v=7"></script>
+<script>window.RR_BUILD = window.HAUL_BUILD = '20261204-h6';</script>
 <script src="buildcheck.js?v=1"></script>
 <script src="/assets/tester.js?v=4"></script>
 <script src="/assets/newversion.js" defer></script>

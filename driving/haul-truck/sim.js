@@ -1,5 +1,13 @@
 // ==========================================================
 //  HAUL TRUCK - OPEN-PIT MINE SIMULATOR - V1 (build haul-1)  ·  h5 Dec 4 2026: START STEPS arrows (climb in, horn, start), every lesson starts with the engine off
+//  h6 Dec 4 2026 (Rory, on his phone): "I was at the bottom of the mine and I was ready to be loaded, and the big loader never
+//   loaded my vehicle, so I don't know how you initiate the loading sequence." Why: the green ring at the spot was 6 m wide and the
+//   GPS said "Stop in the green ring" 12 m out, but the shovel only loaded inside 3.2 m (and only in lessons 4 and 9), with no
+//   word about what was wrong. Now: a LOADING BAY outline with cones and a big yellow arrow, a LOADING box that says how far to
+//   back up and which way you are off, then set the LOAD BRAKE (B) and the shovel loads you (passes and tonnes shown).
+//   "The controls for the engine retarding ... are too small, and it's not clear how much I should use and when I should use it."
+//   Now: a big RETARDER lever (OFF, 1-5) with a SET marker at the notch to use, the GRADE, speed vs the safe speed, and
+//   a BRAKE TEMP gauge (service brakes heat up with use, cool off over time; overheating is a mistake and they fade).
 //  Rory: "You could make a mining truck that goes into a pit mine, and it's enormous."
 //  An ultra-class haul truck (original design): 15 m long, 9.5 m wide, tires 4 m tall, cab 7 m up,
 //  about 260 t empty and 400 t of rock in the body.
@@ -86,10 +94,30 @@ const muck2 = muck.clone(); muck2.position.set(W.EXC.x - 30, W.EXC.y + 4, W.EXC.
 const ring = new THREE.Mesh(new THREE.TorusGeometry(6, 0.5, 6, 32), new THREE.MeshBasicMaterial({ color: 0x33ff66, fog: false }));
 ring.rotation.x = -Math.PI / 2; scene.add(ring); ring.visible = false;
 const ringPole = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.4, 30, 6), new THREE.MeshBasicMaterial({ color: 0x33ff66, transparent: true, opacity: 0.5, fog: false })); scene.add(ringPole); ringPole.visible = false;
-const spotMark = new THREE.Mesh(new THREE.RingGeometry(2.5, 3.4, 24), new THREE.MeshBasicMaterial({ color: 0xffd21a, side: THREE.DoubleSide })); spotMark.rotation.x = -Math.PI / 2; spotMark.position.set(SPOT.x, W.height(SPOT.x, SPOT.z) + 0.3, SPOT.z); scene.add(spotMark);
-// the spotting cone at the shovel (the marker the truck backs to)
-const coneG = new THREE.ConeGeometry(0.5, 1.4, 10), coneM = new THREE.MeshLambertMaterial({ color: 0xff7a1a });
-{ const c = new THREE.Mesh(coneG, coneM); c.position.set(SPOT.x - 7, W.height(SPOT.x - 7, SPOT.z + 7.5) + 0.7, SPOT.z + 7.5); scene.add(c); }
+// h6 (Rory, Dec 4 2026): the LOADING BAY: a yellow outline the size of the truck, cones at its corners, a big bobbing yellow
+// arrow and a "LOAD HERE" sign over it, so you can see where to stop from the cab and on the rear camera.
+const SPOT_TOL = { along: 2.5, side: 2.2, ang: 0.35 };      // how close counts as "on the spot" (m, m, rad)
+const bay = new THREE.Group(); scene.add(bay);
+{
+  const y0 = W.height(SPOT.x, SPOT.z) + 0.25, lineM = new THREE.MeshBasicMaterial({ color: 0xffd21a, side: THREE.DoubleSide });
+  bay.position.set(SPOT.x, y0, SPOT.z); bay.rotation.y = SPOT.h;
+  const strip = (w, l, x, z) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, l), lineM); m.rotation.x = -Math.PI / 2; m.position.set(x, 0, z); bay.add(m); };
+  const hw = TRUCK.wid / 2 + 0.8, hl = TRUCK.len / 2 + 0.6;
+  strip(0.7, hl * 2, hw, 0); strip(0.7, hl * 2, -hw, 0); strip(hw * 2 + 0.7, 0.9, 0, -hl);      // two sides and the back line (stop here)
+  strip(hw * 2, 0.35, 0, 0);                                                                       // the middle mark
+  const coneG = new THREE.ConeGeometry(0.6, 1.6, 10), coneM = new THREE.MeshLambertMaterial({ color: 0xff7a1a });
+  for (const [x, z] of [[hw, -hl], [-hw, -hl], [hw, hl], [-hw, hl]]) { const c = new THREE.Mesh(coneG, coneM); c.position.set(x, 0.8, z); bay.add(c); }
+}
+const bayArrow = new THREE.Group(); scene.add(bayArrow);
+{
+  const m = new THREE.MeshBasicMaterial({ color: 0xffd21a, fog: false });
+  const head = new THREE.Mesh(new THREE.ConeGeometry(3.2, 5, 4), m); head.rotation.x = Math.PI; head.position.y = 2.5; bayArrow.add(head);
+  const shaft = new THREE.Mesh(new THREE.BoxGeometry(1.6, 6, 1.6), m); shaft.position.y = 8; bayArrow.add(shaft);
+  const cv = document.createElement('canvas'); cv.width = 256; cv.height = 64; const g = cv.getContext('2d');
+  g.fillStyle = '#ffd21a'; g.fillRect(0, 0, 256, 64); g.fillStyle = '#1a1405'; g.font = '900 38px system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('LOAD HERE', 128, 34);
+  const sign = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(cv), fog: false })); sign.scale.set(12, 3, 1); sign.position.y = 13.5; bayArrow.add(sign);
+  bayArrow.position.set(SPOT.x, W.height(SPOT.x, SPOT.z) + 12, SPOT.z);
+}
 
 // ---------- particles: dust, spray, falling rock ----------
 const PART = (() => {
@@ -160,12 +188,15 @@ function mistake(key, title, why, cd = 10) {
   return true;
 }
 function updTop() {
-  $('ptsChip').textContent = 'Points: ' + S.points; $('ptsChip').classList.toggle('bad', S.points < 0);
+  $('ptsChip').textContent = 'Points: ' + S.points; $('ptsChip').classList.toggle('bad', S.points < 0); $('ptsChip').title = MISTAKES.length + ' mistakes: tap to see them (M)';
   $('mistBtn').textContent = 'MISTAKES (' + MISTAKES.length + ')';
 }
 
 // ---------- physics: the truck ----------
-const PHY = { P: 2.6e6, Fmax: 900e3, Fb: 1.4e6, mu: 0.35, rr: 0.02, ret: 700e3, retP: 4.5e6, vmax: 64 / KMH, steerMax: 0.45 };
+const PHY = { P: 2.6e6, Fmax: 900e3, Fb: 1.4e6, mu: 0.35, rr: 0.02, ret: 700e3, retP: 4.5e6, retC: 24000, vmax: 64 / KMH, steerMax: 0.45 };
+// h6: the retarder's pull grows with speed (each notch = retC newtons per m/s), so every notch HOLDS a speed on a hill:
+// on the 9 % ramp, empty: notch 1 holds about 27 km/h; loaded (400 t): notch 4 holds about 17 km/h, notch 5 about 14.
+const retForce = (level, sp) => level > 0 ? Math.min(PHY.ret, PHY.retP / Math.max(sp, 0.5), level * PHY.retC * sp) : 0;
 const mass = () => (TRUCK.empty + S.payload) * 1000;
 function sampleGround() {
   const fA = toWorld(0, TRUCK.frontAxle), rA = toWorld(0, TRUCK.rearAxle), L = toWorld(3.9, 0.7), R = toWorld(-3.9, 0.7);
@@ -174,7 +205,7 @@ function sampleGround() {
 }
 function stoppingDistance(v, grade, payload, retLevel) {      // m, from v (m/s), reaction 1.5 s, grade = + uphill in travel direction
   const m = (TRUCK.empty + payload) * 1000;
-  const dec = Math.min(PHY.Fb / m, PHY.mu * G) + G * grade + G * PHY.rr + (retLevel ? retLevel / 5 * PHY.ret / m : 0);
+  const dec = Math.min(PHY.Fb / m, PHY.mu * G) + G * grade + G * PHY.rr + retForce(retLevel, v) * 0.5 / m;
   if (dec <= 0.05) return 999;
   return v * 1.5 + v * v / (2 * dec);
 }
@@ -187,7 +218,7 @@ function physics(dt) {
   const mdir = Math.abs(S.v) > 0.05 ? Math.sign(S.v) : S.dir;
   let F = 0;
   // drive (electric wheel motors): force limited, then power limited
-  if (S.engine && ctl.thr > 0 && S.body < 0.05) {
+  if (S.engine && ctl.thr > 0 && S.body < 0.05 && !S.loadBrake) {
     const sp = Math.abs(S.v);
     let f = Math.min(PHY.Fmax, 0.18 * m * G, PHY.P / Math.max(sp, 0.5)) * ctl.thr;
     if (S.dir > 0 && sp > PHY.vmax) f = 0;
@@ -199,11 +230,14 @@ function physics(dt) {
   const resist = m * G * PHY.rr + 40 * S.v * S.v;
   // retarder (engine / electric brake): only works while rolling
   const sp = Math.abs(S.v);
-  const retF = S.engine && S.ret > 0 ? S.ret / 5 * Math.min(PHY.ret, PHY.retP / Math.max(sp, 0.5)) * clamp(sp / 0.6, 0, 1) : 0;
-  const brakeF = ctl.brake * Math.min(PHY.Fb, PHY.mu * m * G);
+  const retF = S.engine ? retForce(S.ret, sp) : 0;
+  // h6: hot service brakes fade (lose grip) above about 70 % heat
+  const fade = 1 - 0.45 * clamp((S.brakeTemp - 70) / 30, 0, 1);
+  const brakeF = ctl.brake * Math.min(PHY.Fb, PHY.mu * m * G) * fade;
   const stopping = resist + retF + brakeF;
   // hold: stopped, no throttle -> the truck stays put (brake lock) unless gravity beats the brakes
-  if (sp < 0.15 && (ctl.thr === 0 || !S.engine) && Math.abs(m * G * S.grade) < Math.min(PHY.Fb, PHY.mu * m * G) * 0.95) S.v = 0;
+  if (S.loadBrake) S.v = 0;
+  else if (sp < 0.15 && (ctl.thr === 0 || !S.engine) && Math.abs(m * G * S.grade) < Math.min(PHY.Fb, PHY.mu * m * G) * 0.95) S.v = 0;
   else {
     let a = F / m; const sv = Math.sign(S.v) || Math.sign(F) || 1;
     const before = S.v;
@@ -214,7 +248,9 @@ function physics(dt) {
   if (S.dir < 0 && S.v > 0.3 && ctl.thr > 0) S.v = Math.max(0, S.v - 2 * dt);
   // brake heat: service brakes going downhill get hot
   const down = -S.grade * mdir;
-  S.brakeTemp = clamp(S.brakeTemp + (brakeF * sp / 1e6) * dt * 0.35 - dt * 0.6, 0, 100);
+  // h6 BRAKE TEMP (0-100): heat = the braking power the service brakes soak up; they cool off faster the hotter they are.
+  // Holding a loaded truck down the 9 % ramp on the brakes alone overheats them in well under a minute; one hard stop adds 20-30.
+  S.brakeTemp = clamp(S.brakeTemp + brakeF * sp * 1.8e-6 * dt - (0.4 + S.brakeTemp * 0.02) * dt, 0, 100);
   // move (bicycle model around the rear axle)
   const yawRate = S.v * Math.tan(S.steer) / TRUCK.wheelbase;
   S.h = angWrap(S.h + yawRate * dt);
@@ -315,8 +351,11 @@ function rules(dt) {
   else S.speedT = 0;
   // service brake used downhill instead of the retarder
   const down = -S.grade * (Math.sign(S.v) || 1);
-  if (ctl.brake > 0.3 && down > 0.04 && Math.abs(S.v) > 2) { S.brakeDownT += dt; if (S.brakeDownT > 2.5) { S.brakeDownT = 0; mistake('brakeDown', 'Rode the service brakes downhill', 'Going down a ramp, use the retarder (E, more levels = more braking) to hold your speed. The service brakes get hot and fade. Save them for stopping.', 12); } }
+  if (ctl.brake > 0.3 && down > 0.04 && Math.abs(S.v) > 2) { S.brakeDownT += dt; if (S.brakeDownT > 2.5) { S.brakeDownT = 0; mistake('brakeDown', 'Rode the service brakes downhill', `Going down a ramp, hold your speed with the RETARDER lever (E = more, Q = less). Use the notch marked SET (${retAdvice().rec} here). The service brakes get hot and fade: save them for the final stop.`, 12); } }
   else S.brakeDownT = Math.max(0, S.brakeDownT - dt * 0.08);
+  // h6: overheated service brakes (BRAKE TEMP gauge in the red)
+  if (S.brakeTemp > 88 && !S.brakeHot) { S.brakeHot = true; mistake('brakeHot', 'Overheated the service brakes', 'The BRAKE TEMP gauge went into the red: hot brakes fade and stop less. Downhill, let the RETARDER hold your speed (use the notch marked SET) and keep the brakes for the final stop. They cool off when you stop using them.', 20); }
+  if (S.brakeTemp < 60) S.brakeHot = false;
   // berms and edges
   const bc = bermCheck(); S.bc = bc;
   if (bc.hit) {
@@ -380,6 +419,22 @@ function limitNow() {
   if (down > 0.04) lim = Math.min(lim, S.payload > 50 ? 20 : 30);
   return lim;
 }
+// h6 RETARDER GUIDE (Rory, Dec 4 2026): "it's not clear how much I should use and when I should use it. I guess it's related to the
+// grade of the road, and you don't want to use your brakes too much. You want to use your engine retardation."
+// rec = the retarder notch that holds this truck (empty or loaded) at the safe speed on this grade; one more if you're too fast.
+function retAdvice() {
+  const dirN = Math.sign(S.v) || S.dir, down = -S.grade * dirN, m = mass(), safe = limitNow(), sp = kmh();
+  const loaded = S.payload > 50, vSafe = Math.max(safe, 5) / KMH;
+  // the smallest notch that holds the truck a little under the safe speed (see retForce); one more if you're already too fast
+  const vWant = Math.max(3, (safe - 2) / KMH);
+  let rec = 0;
+  if (down >= 0.02) { rec = 5; for (let n = 1; n <= 5; n++) { const v = vWant, need = m * G * (down - PHY.rr) - 40 * v * v; if (retForce(n, v) >= need) { rec = n; break; } } }
+  if (down >= 0.02 && sp > safe + 3) rec = Math.min(5, rec + 1);
+  void vSafe;
+  const pct = Math.round(Math.abs(S.grade) * 100);
+  const kind = down >= 0.02 ? 'down' : down <= -0.02 ? 'up' : 'flat';
+  return { rec, safe, sp, pct, kind, loaded, over: sp > safe + 1 };
+}
 function inBlind(which) {
   const list = [...others.lvs.map(o => ({ o, name: 'light vehicle (pickup)' })), ...others.people.filter(p => p.visible !== false).map(o => ({ o, name: 'person on foot' }))];
   for (const { o, name } of list) {
@@ -394,19 +449,37 @@ function atDumpPoint() {
 }
 
 // ---------- the shovel loads the truck in passes ----------
-function spotted() {
-  return Math.hypot(S.x - SPOT.x, S.z - SPOT.z) < 3.2 && Math.abs(angWrap(S.h - SPOT.h)) < 0.35 && Math.abs(S.v) < 0.1;
+// h6: where the truck is compared with the loading bay. along > 0: the bay's centre is AHEAD of the truck's centre (pull forward),
+// along < 0: back up. side > 0: the bay is to your LEFT (+x = left in truck coordinates). ang: how far the truck is turned off.
+function spotInfo() {
+  const l = toLocal(SPOT.x, SPOT.z), ang = angWrap(S.h - SPOT.h);
+  return { along: l.z, side: l.x, ang, d: Math.hypot(S.x - SPOT.x, S.z - SPOT.z),
+    ok: Math.abs(l.z) < SPOT_TOL.along && Math.abs(l.x) < SPOT_TOL.side && Math.abs(ang) < SPOT_TOL.ang };
+}
+function onSpot() { return spotInfo().ok; }
+function spotted() { return onSpot() && Math.abs(S.v) < 0.1; }
+// h6: the LOAD BRAKE (B, or the LOAD BRAKE button): holds the truck still while it is loaded (and while dumping, if you like).
+// Rory: "I don't know how you initiate the loading sequence." On the spot + stopped + LOAD BRAKE on = the shovel starts loading.
+function setLoadBrake(on) {
+  if (on === undefined) on = !S.loadBrake;
+  if (on && !S.engine) { say('Start the engine first.', 2); return; }
+  if (on && !stopped()) { say('Stop first, then set the LOAD BRAKE.', 2); return; }
+  if (!on && S.loading) mistake('loadRelease', 'Released the load brake while being loaded', 'Keep the LOAD BRAKE on until the shovel has finished and honked once. Then release it and drive away.', 10);
+  S.loadBrake = on; ctl.thr = 0;
+  say(on ? 'LOAD BRAKE ON: the truck is held still.' : 'LOAD BRAKE OFF: you can drive.', 1.6);
+  updButtons();
 }
 function shovelTick(dt) {
   const u = SH;
   if (u.state === 'idle') {
     u.swing = lerp(u.swing, 0, dt); poseShovel(shovel, u.swing, 0.5, 0.15, false);
-    if (lesson && lesson.loadAllowed && spotted() && S.payload < 300) { u.wait = (u.wait || 0) + dt; if (u.wait > 1) { u.state = 'dig'; u.t = 0; u.pass = 0; S.loading = true; u.honked = false; say('Spotted! The shovel starts loading. Stay stopped.', 3); } }
+    // h6: any lesson (or KEEP DRIVING), not only lessons 4 and 9: on the spot, stopped, LOAD BRAKE on, not already loaded
+    if (spotted() && S.loadBrake && S.payload < 300 && !S.crashed) { u.wait = (u.wait || 0) + dt; if (u.wait > 0.8) { u.state = 'dig'; u.t = 0; u.pass = 0; S.loading = true; u.honked = false; say('LOAD BRAKE on, on the spot: <b>the shovel starts loading you.</b> Stay stopped.', 3); } }
     else u.wait = 0;
     return;
   }
-  if (u.state === 'pause') { if (spotted()) { u.state = 'dig'; u.t = 0; } return; }
-  if (!spotted() && u.state !== 'done') { u.state = 'pause'; return; }
+  if (u.state === 'pause') { if (spotted() && S.loadBrake) { u.state = 'dig'; u.t = 0; say('Loading again.', 1.5); } return; }
+  if ((!spotted() || !S.loadBrake) && u.state !== 'done') { u.state = 'pause'; say('The shovel stopped: <b>stop on the spot with the LOAD BRAKE on</b> to finish loading.', 3); return; }
   u.t += dt;
   const T = [1.6, 2.2, 1.2, 2.0]; // dig, swing over, dump, swing back
   if (u.state === 'dig') { const k = clamp(u.t / T[0], 0, 1); poseShovel(shovel, 0, 0.6 + 0.4 * k, 0.05 + 0.2 * k, k > 0.6); if (u.t > T[0]) { u.state = 'swing'; u.t = 0; } }
@@ -422,7 +495,7 @@ function shovelTick(dt) {
     const k = clamp(u.t / T[3], 0, 1), e = k * k * (3 - 2 * k); u.swing = u.swingT * (1 - e); poseShovel(shovel, u.swing, lerp(0.35, 0.6, e), lerp(1, 0.1, e), false);
     if (u.t > T[3]) { if (u.pass >= u.passes) { u.state = 'done'; u.t = 0; } else { u.state = 'dig'; u.t = 0; } }
   } else if (u.state === 'done') {
-    if (!u.honked) { u.honked = true; S.loading = false; shovelHorn(); say('The shovel operator honked once: <b>you are loaded, go ahead.</b>', 4); }
+    if (!u.honked) { u.honked = true; S.loading = false; shovelHorn(); say('The shovel operator honked once: <b>you are loaded.</b> Release the LOAD BRAKE (B), then go.', 5); }
     if (Math.hypot(S.x - SPOT.x, S.z - SPOT.z) > 20) u.state = 'idle';
   }
 }
@@ -559,7 +632,7 @@ const WALK_CHECKS = [
 ];
 function stdStart(o) {
   Object.assign(S, { x: o.x, z: o.z, h: o.h, v: 0, steer: 0, dir: 1, ret: o.ret || 0, engine: o.engine !== false, inCab: o.inCab !== false, body: 0, payload: o.payload || 0,
-    dist: 0, walkDone: !!o.walkDone, walkChecks: [], view: o.view || 'cab', walkA: o.walkA ?? 0.4, walkR: 16, brakeTemp: 0, brakeDownT: 0, stopT: 10, wasMoving: false, loading: false, done: false, crashed: false, stopApproach: null });
+    dist: 0, walkDone: !!o.walkDone, walkChecks: [], view: o.view || 'cab', walkA: o.walkA ?? 0.4, walkR: 16, brakeTemp: 0, brakeDownT: 0, stopT: 10, wasMoving: false, loading: false, loadBrake: false, brakeHot: false, done: false, crashed: false, stopApproach: null });
   const g = sampleGround(); S.y = g.y;
 }
 function roadPose(id, s, side, reverse) {        // a pose on road id at distance s, in the right lane for the travel direction
@@ -597,12 +670,13 @@ const LESSONS = [
       { goal: () => `${S.brakeResult || ''} Now horn <b>${hc().fwd}×</b>, drive on and make a full stop at the stop sign at the intersection.`, target: { x: W.J.x - 24, z: W.J.z + W.LANE }, check: () => S.stopApproach && S.stopApproach.stopped && near(W.J.x - 30, W.J.z + W.LANE, 12) },
     ] },
   { id: 4, title: 'Spotting and loading under the shovel', time: '10 min',
-    info: 'Back up to the yellow spot marker beside the shovel, wait while it loads you in 4 passes, watch the payload, then leave when the operator honks.',
+    info: 'Back into the yellow LOADING BAY beside the shovel, stop, set the LOAD BRAKE: the shovel loads you in 4 passes. Watch the payload, then leave when the operator honks once.',
     setup() { stdStart({ x: SPOT.x, z: SPOT.z - 95, h: Math.PI }); S.dir = 1; },
     steps: [
-      { goal: () => `Shift to reverse (<b>R</b>), horn <b>${hc().rev}×</b>, then back up slowly to the yellow spot marker beside the shovel. Use the rear camera (<b>C</b>). Stop on the marker.`, target: SPOT, check: () => spotted() },
-      { goal: 'Stay stopped while the shovel loads you. Watch the PAYLOAD on the dash: 4 passes of about 100 t.', check: () => SH.state === 'done' },
-      { goal: () => `Loaded! Shift to forward (<b>R</b>), horn <b>${hc().fwd}×</b>, and drive away to the green ring.`, target: { x: SPOT.x, z: SPOT.z - 70 }, check: () => near(SPOT.x, SPOT.z - 70, 9) },
+      { goal: () => `Shift to reverse (<b>R</b>), horn <b>${hc().rev}×</b>, then back up slowly into the yellow <b>LOADING BAY</b> beside the shovel (big yellow arrow). The LOADING box tells you how far to go. Stop when it says <b>ON THE SPOT</b>.`, target: SPOT, check: () => spotted() },
+      { goal: 'On the spot. Set the <b>LOAD BRAKE</b> (<b>B</b> or the LOAD BRAKE button). That tells the shovel operator you are ready: loading starts.', check: () => SH.state !== 'idle' || S.payload >= 300 },
+      { goal: 'Stay stopped with the LOAD BRAKE on while the shovel loads you: 4 passes of about 100 t. Watch the LOADING box and the PAYLOAD.', check: () => SH.state === 'done' || S.payload >= 300 },
+      { goal: () => `Loaded! The operator honked once. Release the <b>LOAD BRAKE</b> (<b>B</b>), shift to forward (<b>R</b>), horn <b>${hc().fwd}×</b>, and drive away to the green ring.`, target: { x: SPOT.x, z: SPOT.z - 70 }, check: () => near(SPOT.x, SPOT.z - 70, 9) },
     ], loadAllowed: true },
   { id: 5, title: 'Loaded, up the haul ramp', time: '10 min',
     info: 'A full 400 t load up the 9 % ramp. Full throttle gets you about 12 km/h. Keep right, keep 4 truck lengths back, stay off the berm, stop at the top.',
@@ -613,12 +687,12 @@ const LESSONS = [
       { goal: 'Nearly out of the pit. Drive to the top and make a full stop at the stop sign.', target: { x: W.J.x + W.LANE, z: W.J.z + 30 }, check: () => S.stopApproach && S.stopApproach.stopped && near(W.J.x + W.LANE, W.J.z + 30, 14) },
     ] },
   { id: 6, title: 'Downhill with the retarder', time: '10 min',
-    info: 'Down the ramp into the pit, empty. Use the retarder (E / Q) to hold your speed, not the service brakes. Watch STOP DIST on the dash.',
+    info: 'Down the ramp into the pit, empty. Hold your speed with the RETARDER lever (E / Q, or tap the lever), not the service brakes: the yellow SET marker shows the notch to use. Watch the BRAKE TEMP gauge.',
     setup() { const p = roadPose('C', 30, 1); stdStart({ x: p.x, z: p.z, h: p.h }); spawnTraffic({ trucks: [haulAt('C', W.RAMP_TOP_S + 260, false), haulAt('C', W.RAMP_BOT_S - 60, false)], lv: 900 }); },
     steps: [
-      { goal: () => `Horn <b>${hc().fwd}×</b>, drive to the top of the ramp and set the retarder to <b>level 3</b> (<b>E</b> three times) before you go down.`, check: () => { const n = W.nearRoad(S.x, S.z); return S.ret >= 3 && n && n.road.id === 'C' && n.s > 20; } },
-      { goal: 'Go down the ramp at <b>30 km/h or less</b>. More retarder (<b>E</b>) = slower. Less (<b>Q</b>) = faster. Don\'t ride the service brakes.', check: () => { const n = W.nearRoad(S.x, S.z); return n && n.road.id === 'C' && n.s > W.RAMP_TOP_S + 300; } },
-      { goal: 'The switchback: slow to <b>20 km/h</b> with the retarder and keep right around the turn.', check: () => { const n = W.nearRoad(S.x, S.z); return n && n.road.id === 'C' && n.s > W.RAMP_TOP_S + 420; } },
+      { goal: () => `Horn <b>${hc().fwd}×</b>, drive to the top of the ramp and set the <b>RETARDER</b> lever to <b>1</b> (<b>E</b>, or tap 1 on the lever) before you go down. Empty on this 9 % ramp, 1 holds about 27 km/h.`, check: () => { const n = W.nearRoad(S.x, S.z); return S.ret >= 1 && n && n.road.id === 'C' && n.s > 20; } },
+      { goal: 'Go down the ramp at <b>30 km/h or less</b>. Keep the RETARDER lever on the yellow <b>SET</b> notch: more retarder (<b>E</b>) = slower, less (<b>Q</b>) = faster. Keep the BRAKE TEMP gauge cool: don\'t ride the service brakes.', check: () => { const n = W.nearRoad(S.x, S.z); return n && n.road.id === 'C' && n.s > W.RAMP_TOP_S + 300; } },
+      { goal: 'The switchback: slow to <b>20 km/h</b> with the retarder (one notch more) and keep right around the turn.', check: () => { const n = W.nearRoad(S.x, S.z); return n && n.road.id === 'C' && n.s > W.RAMP_TOP_S + 420; } },
       { goal: 'Down to the pit floor. Stop in the green ring.', target: () => { const p = atS(C_ROAD(), W.RAMP_BOT_S + 40); return { x: p.x - p.dz * W.LANE, z: p.z + p.dx * W.LANE }; }, check: () => { const t = stepTarget(); return t && near(t.x, t.z, 10) && stopped(); } },
     ] },
   { id: 7, title: 'Dumping at the crusher', time: '10 min',
@@ -664,11 +738,11 @@ const LESSONS = [
       { goal: 'Walk-around: all 6 check points (<b>A</b> / <b>D</b>).', check: () => S.walkDone },
       { goal: () => `Climb in (<b>Enter</b>), horn <b>${hc().fwd}×</b>, start the engine (<b>Enter</b>).`, check: () => S.inCab && S.engine, enter: () => { S.timerOn = true; S.startT = S.t; } },
       { goal: () => `Horn <b>${hc().fwd}×</b>, drive out to the haul road and east to the stop sign. Full stop.`, target: { x: W.J.x - 30, z: W.J.z + W.LANE }, check: () => S.stopApproach && S.stopApproach.stopped && near(W.J.x - 30, W.J.z + W.LANE, 14) },
-      { goal: 'Turn right onto the haul ramp and go down into the pit. Retarder on (<b>E</b>), 30 km/h max, 20 at the switchback.', target: () => { const p = atS(C_ROAD(), W.RAMP_BOT_S + 40); return { x: p.x, z: p.z }; }, check: () => { const n = W.nearRoad(S.x, S.z); return n && n.road.id === 'C' && n.s > W.RAMP_BOT_S + 20; } },
+      { goal: 'Turn right onto the haul ramp and go down into the pit. RETARDER on the yellow SET notch, 30 km/h max, 20 at the switchback.', target: () => { const p = atS(C_ROAD(), W.RAMP_BOT_S + 40); return { x: p.x, z: p.z }; }, check: () => { const n = W.nearRoad(S.x, S.z); return n && n.road.id === 'C' && n.s > W.RAMP_BOT_S + 20; } },
       { goal: 'Drive to the green ring near the shovel and stop <b>facing away</b> from the shovel (north), lined up with the yellow marker.', target: { x: SPOT.x, z: SPOT.z - 70 }, check: () => near(SPOT.x, SPOT.z - 70, 10) && headingTo(Math.PI, 0.35) && stopped() },
-      { goal: () => `Reverse (<b>R</b>), horn <b>${hc().rev}×</b>, back to the yellow spot marker.`, target: SPOT, check: () => spotted() },
-      { goal: 'Stay stopped for 4 passes.', check: () => SH.state === 'done' },
-      { goal: () => `Forward (<b>R</b>), horn <b>${hc().fwd}×</b>, back up the ramp to the stop sign at the top. Keep 4 truck lengths back.`, target: { x: W.J.x + W.LANE, z: W.J.z + 30 }, check: () => S.stopApproach && S.stopApproach.stopped && near(W.J.x + W.LANE, W.J.z + 30, 14) },
+      { goal: () => `Reverse (<b>R</b>), horn <b>${hc().rev}×</b>, back into the yellow LOADING BAY until the LOADING box says ON THE SPOT.`, target: SPOT, check: () => spotted() },
+      { goal: 'Set the <b>LOAD BRAKE</b> (<b>B</b>) and stay stopped for 4 passes.', check: () => SH.state === 'done' || S.payload >= 300 },
+      { goal: () => `Release the LOAD BRAKE (<b>B</b>), forward (<b>R</b>), horn <b>${hc().fwd}×</b>, back up the ramp to the stop sign at the top. Keep 4 truck lengths back.`, target: { x: W.J.x + W.LANE, z: W.J.z + 30 }, check: () => S.stopApproach && S.stopApproach.stopped && near(W.J.x + W.LANE, W.J.z + 30, 14) },
       { goal: 'Straight across to the crusher. Turn around on the pad so you face away from it, in the green ring.', target: { x: 0, z: -530 }, check: () => near(0, -530, 10) && headingTo(0, 0.3) && stopped() },
       { goal: () => `Reverse, horn <b>${hc().rev}×</b>, back to the stop block. Raise the body (<b>U</b>), empty it, lower it all the way (<b>J</b>).`, check: () => S.dumped && S.body < 0.01 },
       { goal: () => `Forward, horn <b>${hc().fwd}×</b>, drive back to the intersection: green ring. Done!`, target: { x: -W.LANE, z: -470 }, check: () => near(-W.LANE, -470, 10) },
@@ -832,13 +906,14 @@ function setView(v) {
 }
 function cycleView() { const order = S.inCab ? ['cab', 'chase', 'walk'] : ['walk', 'chase']; S.view = order[(order.indexOf(S.view) + 1) % order.length]; updButtons(); }
 function updButtons() {
-  $('viewBtn').textContent = 'VIEW: ' + ({ cab: 'CAB', chase: 'CHASE', walk: 'WALK-AROUND' }[S.view]);
+  $('viewBtn').textContent = 'VIEW: ' + ({ cab: 'CAB', chase: 'CHASE', walk: innerWidth < 1000 ? 'WALK' : 'WALK-AROUND' }[S.view]);
   $('camBtn').classList.toggle('on', S.camDisp); $('vocabBtn').classList.toggle('on', S.vocab);
   const a = $('actBtn'); a.hidden = false;
   if (!S.inCab) { a.textContent = S.walkDone || !(lesson && lesson.walkRequired) ? 'CLIMB IN (Enter)' : 'CLIMB IN (Enter) · walk-around first!'; }
   else if (!S.engine) a.textContent = 'START ENGINE (Enter)';
   else a.textContent = 'STOP ENGINE (Enter)';
-  $('tDir').textContent = S.dir > 0 ? 'F ▸ R' : 'R ▸ F';
+  $('tDir').innerHTML = S.dir > 0 ? '<b>F</b> ▸ R' : '<b>R</b> ▸ F'; $('tDir').classList.toggle('rev', S.dir < 0);
+  const lb = $('loadBrakeBtn'); lb.classList.toggle('on', !!S.loadBrake); lb.innerHTML = 'LOAD BRAKE<br><b>' + (S.loadBrake ? 'ON' : 'OFF') + '</b>';
   document.body.classList.toggle('walking', S.view === 'walk');
 }
 
@@ -858,14 +933,20 @@ addEventListener('blur', () => { keys.clear(); hornUp(); });
 function keyAction(c) {
   if (c === 'KeyH') hornDown();
   else if (c === 'KeyR') setDir(-S.dir);
-  else if (c === 'KeyE') { S.ret = Math.min(5, S.ret + 1); say('Retarder ' + S.ret + ' of 5', 1); }
-  else if (c === 'KeyQ') { S.ret = Math.max(0, S.ret - 1); say('Retarder ' + S.ret + ' of 5', 1); }
+  else if (c === 'KeyE') setRet(S.ret + 1);
+  else if (c === 'KeyQ') setRet(S.ret - 1);
+  else if (c === 'KeyB') setLoadBrake();
   else if (c === 'KeyV') cycleView();
   else if (c === 'KeyC') toggleCam();
   else if (c === 'KeyG') toggleVocab();
   else if (c === 'KeyP') { S.paused = !S.paused; say(S.paused ? 'PAUSED (P)' : 'Go!', S.paused ? 1e9 : 1); }
   else if (c === 'KeyM') openList();
   else if (c === 'Enter') action();
+}
+function setRet(n) {
+  n = clamp(Math.round(n), 0, 5); if (n === S.ret) return;
+  S.ret = n; const a = retAdvice();
+  say('RETARDER ' + (n ? n + ' of 5' : 'OFF') + (a.kind === 'down' ? ' · SET marker: ' + (a.rec || 'OFF') : ''), 1.2);
 }
 function toggleCam() { S.camDisp = !S.camDisp; S.camDispUser = true; S.camDispAuto = false; updButtons(); }
 function toggleVocab() { S.vocab = !S.vocab; updButtons(); if (!S.vocab) $('vocab').innerHTML = ''; }
@@ -883,6 +964,7 @@ function readControls(dt) {
     if (S.dir === want) thr = Math.max(thr, m); } }
   if (PAD.active) { if (PAD.steer) steer = -PAD.steer; if (PAD.thr) thr = PAD.thr; if (PAD.brake) brake = PAD.brake; }
   // keyboard: the throttle ramps (electric drive), the steering wheel turns at a steady rate
+  if (thr && S.loadBrake) { thr = 0; if (!S.lbNagT || S.t - S.lbNagT > 3) { S.lbNagT = S.t; say('The <b>LOAD BRAKE</b> is on: release it (<b>B</b> or the LOAD BRAKE button) to drive.', 2.5); } }
   ctl.thr = thr ? Math.min(thr, ctl.thr + dt * 0.8) : Math.max(0, ctl.thr - dt * 2.5);
   ctl.brake = brake;
   ctl.steer = steer; // + = left
@@ -978,7 +1060,7 @@ function setupTouch() {
   hold('tUp', () => touch.bodyUp = true, () => touch.bodyUp = false);
   hold('tDown', () => touch.bodyDown = true, () => touch.bodyDown = false);
   hold('tHorn', hornDown, hornUp);
-  $('tDir').onclick = () => setDir(-S.dir); $('tRetDn').onclick = () => keyAction('KeyQ'); $('tRetUp').onclick = () => keyAction('KeyE');
+  $('tDir').onclick = () => setDir(-S.dir);
 }
 // look around with the mouse / finger on the 3D view
 view.addEventListener('pointerdown', (e) => { look.dragging = true; look.x0 = e.clientX; look.y0 = e.clientY; look.yaw0 = look.yaw; look.p0 = look.pitch; startAudio(); });
@@ -1142,12 +1224,130 @@ function dashTick() {
     const l = toLocal(t.x, t.z), ang = Math.atan2(-l.x, l.z), d = Math.hypot(l.x, l.z);
     $('dArrow').style.transform = `rotate(${(ang * 57.3).toFixed(0)}deg)`; $('dDist').textContent = Math.round(d) + ' m';
     gpsShow(ang, d);
-    ring.visible = ringPole.visible = true; const y = W.height(t.x, t.z); ring.position.set(t.x, y + 0.6, t.z); ringPole.position.set(t.x, y + 15, t.z);
+    const isSpot = t === SPOT;      // h6: the loading bay has its own outline and arrow: no green ring there (it was 6 m wide and misleading)
+    ring.visible = ringPole.visible = !isSpot; const y = W.height(t.x, t.z); ring.position.set(t.x, y + 0.6, t.z); ringPole.position.set(t.x, y + 15, t.z);
   } else { ring.visible = ringPole.visible = false; $('gpsBox').hidden = true; }
   // the camera display frames
   const show = S.camDisp || S.camDispAuto && S.dir < 0;
   $('camDisp').hidden = !(show && S.view === 'cab' && S.inCab);
   $('camL1').textContent = S.dir < 0 ? 'REAR' : 'FRONT';
+}
+
+// ---------- h6: RETARDER lever + guide, BRAKE TEMP gauge, LOADING box, contextual buttons, yellow hint arrow ----------
+function setupHud() {
+  const lev = $('retLever');
+  lev.innerHTML = '<div class="rlTitle">RETARDER</div>' + [0, 1, 2, 3, 4, 5].map(n => `<div class="rn" data-n="${n}"><span>${n ? n : 'OFF'}</span><em>SET</em></div>`).join('');
+  const pick = (e) => {
+    const list = [...lev.querySelectorAll('.rn')];
+    let best = 0, bd = 1e9; for (const el of list) { const r = el.getBoundingClientRect(), d = Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2)); if (d < bd) { bd = d; best = +el.dataset.n; } }
+    setRet(best);
+  };
+  lev.addEventListener('pointerdown', (e) => { e.preventDefault(); try { lev.setPointerCapture(e.pointerId); } catch (x) { } lev.dataset.drag = '1'; pick(e); startAudio(); });
+  lev.addEventListener('pointermove', (e) => { if (lev.dataset.drag === '1') pick(e); });
+  for (const ev of ['pointerup', 'pointercancel']) lev.addEventListener(ev, () => { lev.dataset.drag = ''; });
+  $('loadBrakeBtn').onclick = (e) => { e.preventDefault(); setLoadBrake(); startAudio(); };
+  $('dash').addEventListener('click', () => document.body.classList.toggle('dashOpen'));
+  const mb = $('moreBtn'), mp = $('morePanel');
+  const place = () => { const r = mb.getBoundingClientRect(); mp.style.top = Math.round(r.bottom + 4) + 'px'; mp.style.left = Math.round(clamp(r.left, 6, innerWidth - mp.offsetWidth - 6)) + 'px'; };
+  mb.onclick = (e) => { e.stopPropagation(); mp.hidden = !mp.hidden; mb.classList.toggle('on', !mp.hidden); if (!mp.hidden) place(); };
+  mp.addEventListener('click', () => setTimeout(() => { mp.hidden = true; mb.classList.remove('on'); }, 0));
+  document.addEventListener('pointerdown', (e) => { if (!mp.hidden && !mp.contains(e.target) && !mb.contains(e.target)) { mp.hidden = true; mb.classList.remove('on'); } });
+  $('ptsChip').onclick = openList;
+}
+let hintEl = null;
+function hint(el, html, anchorY) {      // one yellow arrow + note (same look as /assets/startsteps.js), only when the start-step arrow is not showing
+  if (!hintEl) { hintEl = document.createElement('div'); hintEl.id = 'htHint'; hintEl.innerHTML = '<span class="ar">▶</span><span class="tx"></span>'; document.body.append(hintEl); }
+  const ss = document.getElementById('ssHint'), busy = ss && ss.classList.contains('show');
+  const cardOpen = ['startCard', 'doneCard', 'crashCard', 'qCard', 'mlistCard', 'setPanel'].some(id => !$(id).hidden);
+  if (!el || busy || cardOpen || S.vocab) { hintEl.className = ''; return; }
+  const r = el.getBoundingClientRect(); if (r.width < 2 || getComputedStyle(el).visibility === 'hidden') { hintEl.className = ''; return; }
+  hintEl.querySelector('.tx').innerHTML = html;
+  const right = r.left + r.width / 2 > innerWidth / 2;
+  hintEl.className = 'show ' + (right ? 'toL' : 'toR');
+  hintEl.querySelector('.ar').textContent = right ? '▶' : '◀';
+  const hw = hintEl.offsetWidth, hh = hintEl.offsetHeight;
+  const x = right ? r.left - hw - 4 : r.right + 4, y = clamp((anchorY ?? r.top + r.height / 2) - hh / 2, 46, innerHeight - hh - 4);
+  hintEl.style.left = Math.round(clamp(x, 4, innerWidth - hw - 4)) + 'px'; hintEl.style.top = Math.round(y) + 'px';
+  const dy = r.top + r.height / 2 - (y + hh / 2);       // the arrow stays lined up with its target when the note is moved
+  hintEl.querySelector('.ar').style.transform = Math.abs(dy) > 2 ? `translateY(${Math.round(dy)}px)` : '';
+}
+function hudTick(dt) {
+  const B = document.body, live = S.inCab && S.engine && S.view !== 'walk';
+  B.classList.toggle('moving', Math.abs(S.v) > 0.3);
+  B.classList.toggle('camOn', !$('camDisp').hidden);
+  if (!B.classList.contains('touch')) { const r = $('dash').getBoundingClientRect(); $('retPanel').style.bottom = r.height ? Math.round(innerHeight - r.top + 8) + 'px' : ''; }
+  else $('retPanel').style.bottom = '';
+  // RETARDER guide and lever
+  const a = retAdvice();
+  B.classList.toggle('retShow', S.inCab && S.view !== 'walk');
+  for (const el of $('retLever').querySelectorAll('.rn')) { const n = +el.dataset.n; el.classList.toggle('on', n === S.ret); el.classList.toggle('rec', a.kind === 'down' && n === a.rec); }
+  const gtxt = a.kind === 'down' ? `<b class="dn">▼ ${a.pct} % DOWNHILL</b> · ${a.loaded ? 'LOADED' : 'empty'}`
+    : a.kind === 'up' ? `<b class="up">▲ ${a.pct} % UPHILL</b> · ${a.loaded ? 'LOADED' : 'empty'}` : `<b>FLAT</b> (${a.pct} %) · ${a.loaded ? 'LOADED' : 'empty'}`;
+  const adv = a.kind === 'down' ? `Retarder <b class="set">${a.rec}</b> · keep ≤ ${a.safe} km/h · save the brakes`
+    : a.kind === 'up' ? 'Retarder OFF · throttle up the hill' : 'Retarder OFF · brakes only to stop';
+  const spd = `<span class="${a.over ? 'bad' : 'ok'}">${Math.round(a.sp)}</span> / ${a.safe} km/h`;
+  const html = `<div>${gtxt}</div><div>${adv}</div><div class="rgS">SPEED ${spd}${a.kind === 'down' && S.ret < a.rec ? ' · <b class="bad">more retarder!</b>' : a.kind === 'down' && S.ret > a.rec + 1 && a.sp < a.safe - 8 ? ' · ease off a notch' : ''}</div>`;
+  const rg = $('retGuide'); if (rg.dataset.h !== html) { rg.dataset.h = html; rg.innerHTML = html; }
+  // BRAKE TEMP gauge
+  const bt = S.brakeTemp, word = bt > 88 ? 'OVERHEATED' : bt > 65 ? 'HOT' : bt > 35 ? 'WARM' : 'COOL';
+  $('bgFill').style.width = bt.toFixed(0) + '%'; $('bgTxt').textContent = word; $('brakeGauge').className = word.toLowerCase();
+  // contextual buttons (Rory: "a lot of those buttons are really close together"): BODY only when it can be used, LOAD BRAKE near the shovel
+  const si = spotInfo(), nearShovel = si.d < 60 && (S.payload < 300 || SH.state !== 'idle');
+  B.classList.toggle('needBody', S.body > 0.005 || (stopped() && S.payload > 5 && S.engine));
+  B.classList.toggle('needLB', live && (nearShovel || S.loadBrake));
+  // the LOADING box (it takes the GPS box's place near the shovel)
+  const lbx = $('loadBox'), showLoad = S.inCab && S.view !== 'walk' && !S.done && ((si.d < 45 && (S.payload < 300 || SH.state !== 'idle')) || S.loadBrake);
+  lbx.hidden = !showLoad; B.classList.toggle('loadBoxOn', showLoad);
+  let hEl = null, hTxt = '';
+  if (showLoad) {
+    let head, body, cls = 'go', pct = 0;
+    const turned = Math.abs(si.ang) > SPOT_TOL.ang, back = -si.along, side = si.side;
+    if (S.loadBrake && si.d >= 45) { head = 'LOAD BRAKE ON'; body = 'The truck is held still. Release the <b>LOAD BRAKE</b> (<b>B</b>) to drive.'; hEl = $('loadBrakeBtn'); hTxt = 'Release the <b>LOAD BRAKE</b> to drive.'; }
+    else if (SH.state === 'done' || (S.payload >= 300 && !S.loading)) {
+      head = '✔ LOADED: ' + Math.round(S.payload) + ' t'; cls = 'done'; pct = 100;
+      body = S.loadBrake ? 'The shovel honked once. Release the <b>LOAD BRAKE</b>, then forward, horn, go.' : `Forward (<b>R</b>), horn <b>${hc().fwd}×</b>, drive away.`;
+      if (S.loadBrake) { hEl = $('loadBrakeBtn'); hTxt = 'Loaded! Release the <b>LOAD BRAKE</b>.'; }
+    } else if (SH.state !== 'idle') {
+      const p = SH.state === 'pause' ? '' : ` · pass ${Math.min(SH.pass + 1, SH.passes)} of ${SH.passes}`;
+      head = 'LOADING' + p; pct = clamp(S.payload / 400 * 100, 0, 100);
+      body = SH.state === 'pause' ? '<b>Paused:</b> stop on the spot with the LOAD BRAKE on.' : `<b>${Math.round(S.payload)} t</b> of about 400 t · stay stopped, LOAD BRAKE on`;
+    } else if (si.ok) {
+      head = '✔ ON THE SPOT'; cls = 'ok';
+      if (!stopped()) body = '<b>STOP</b> now (brake).';
+      else if (!S.engine) body = 'Start the engine.';
+      else if (!S.loadBrake) { body = 'Set the <b>LOAD BRAKE</b> (<b>B</b>): the shovel starts loading.'; hEl = $('loadBrakeBtn'); hTxt = 'Set the <b>LOAD BRAKE</b>: that tells the shovel you are ready.'; }
+      else body = 'LOAD BRAKE on: the shovel is starting…';
+    } else {
+      head = 'LOADING BAY'; const tips = [];
+      if (turned) tips.push(`Turned ${Math.round(Math.abs(si.ang) * 57.3)}° off: pull forward and straighten up`);
+      else if (Math.abs(side) >= SPOT_TOL.side) tips.push(`${Math.abs(side).toFixed(1)} m too far ${side > 0 ? 'RIGHT' : 'LEFT'}: pull forward, then back in more to the ${side > 0 ? 'left' : 'right'}`);
+      if (back > SPOT_TOL.along) tips.push(`<b>Back up ${back.toFixed(back > 20 ? 0 : 1)} m</b>`);
+      else if (back < -SPOT_TOL.along) tips.push(`<b>Too far back: go forward ${(-back).toFixed(1)} m</b>`);
+      else if (!turned && Math.abs(side) < SPOT_TOL.side) tips.push('Stop here');
+      body = tips.join(' · ') + (S.dir > 0 && back > SPOT_TOL.along && !turned ? ` (reverse: <b>R</b>, horn <b>${hc().rev}×</b>)` : '');
+      cls = Math.abs(back) < 8 && !turned && Math.abs(side) < SPOT_TOL.side ? 'close' : 'go';
+      pct = 0;
+    }
+    $('lbHead').innerHTML = head; $('lbBody').innerHTML = body; $('lbBar').style.width = pct.toFixed(0) + '%'; lbx.className = cls;
+    // the little map: the bay (outline) seen from above, driver's front at the top; the dot is your truck
+    const dot = $('lbDot'); if (si.ok || SH.state !== 'idle') { dot.style.left = '50%'; dot.style.top = '50%'; } else { dot.style.left = clamp(50 + side / 6 * 50, 6, 94) + '%'; dot.style.top = clamp(50 - back / 12 * 50, 4, 96) + '%'; }
+    dot.style.transform = 'translate(-50%, -50%) rotate(' + (-si.ang * 57.3).toFixed(0) + 'deg)';
+    $('lbMap').hidden = SH.state !== 'idle' || cls === 'done';
+  }
+  if (showLoad) $('gpsBox').hidden = true;
+  // the loading bay's arrow bobs, and only shows while it matters
+  bay.visible = S.payload < 300 || SH.state !== 'idle';
+  bayArrow.visible = bay.visible && SH.state === 'idle' && !spotted();
+  bayArrow.position.y = W.height(SPOT.x, SPOT.z) + 12 + Math.sin(S.t * 3) * 1.2;
+  // retarder hint (downhill and not enough retarder) when there's nothing about loading to say
+  if (!hEl && live && a.kind === 'down' && a.pct >= 4 && S.ret < a.rec && Math.abs(S.v) > 1) {
+    hEl = $('retLever').querySelector(`.rn[data-n="${a.rec}"]`); hTxt = `Downhill ${a.pct} %: set the <b>RETARDER</b> to <b>${a.rec}</b>` + (coarse ? '' : ' (<kbd>E</kbd>)');
+  }
+  // on a phone the note sits beside the top of the lever (the yellow SET tag marks the notch), so it doesn't cover the GPS box
+  // (on a laptop it sits to the right of the whole lever, so it doesn't cover notch 5)
+  let anchorY;
+  if (hEl && hEl.classList.contains('rn')) { if (B.classList.contains('touch')) anchorY = $('retInfo').getBoundingClientRect().bottom + 34; else hEl = $('retLever'); }
+  hint(hEl, hTxt, anchorY);
 }
 
 // ---------- settings, cards, buttons ----------
@@ -1179,7 +1379,7 @@ function setupUI() {
   bind('sMode', 'mode'); bind('sHorn', 'horn', () => { $('hornCode').textContent = hc().name; if (lesson) showGoal(); }); bind('sSound', 'sound', () => { if (SET.sound !== 'on') audioStop(false); else { startAudio(); audioResume(); } });
   bind('sQuality', 'quality', () => say('Graphics change: press RESTART or reload the page.', 3)); bind('sTouch', 'touch', setupTouch); bind('sBlind', 'blind');
   $('hornCode').textContent = hc().name;
-  const keysHtml = [['W / S', 'throttle / service brake'], ['A / D', 'steer left / right'], ['R', 'direction: forward ↔ reverse (stop first)'], ['Q / E', 'retarder (electric brake) down / up, levels 0 to 5'], ['U / J (hold)', 'dump body raise / lower'], ['H', 'horn (tap 1, 2 or 3 times)'], ['Enter', 'climb in · start / stop the engine'], ['V', 'view: cab · chase · walk-around'], ['C', 'camera display (front, right side, rear)'], ['G', 'VOCAB labels on / off'], ['P', 'pause'], ['M', 'mistakes list'], ['Esc', 'settings'], ['Mouse drag', 'look around (double-click = straight ahead)']];
+  const keysHtml = [['W / S', 'throttle / service brake'], ['A / D', 'steer left / right'], ['R', 'direction: forward ↔ reverse (stop first)'], ['Q / E', 'RETARDER lever less / more (OFF, 1 to 5): holds your speed downhill. Use the notch marked SET'], ['B', 'LOAD BRAKE on / off (at the shovel: on the spot, stopped, LOAD BRAKE on = loading starts)'], ['U / J (hold)', 'dump body raise / lower'], ['H', 'horn (tap 1, 2 or 3 times)'], ['Enter', 'climb in · start / stop the engine'], ['V', 'view: cab · chase · walk-around'], ['C', 'camera display (front, right side, rear)'], ['G', 'VOCAB labels on / off'], ['P', 'pause'], ['M', 'mistakes list'], ['Esc', 'settings'], ['Mouse drag', 'look around (double-click = straight ahead)']];
   $('keysTable').innerHTML = keysHtml.map(([k, v]) => `<tr><td><kbd>${k}</kbd></td><td>${v}</td></tr>`).join('');
   $('helpKeys').innerHTML = $('keysTable').innerHTML;
 }
@@ -1217,7 +1417,7 @@ function render(dt) {
     draw($('camV1'), S.dir < 0 ? camB : camF); draw($('camV2'), camR);
     renderer.setScissorTest(false);
   }
-  vocabTick(); dashTick(); soundTick(dt);
+  vocabTick(); dashTick(); hudTick(dt); soundTick(dt);
 }
 function frame(now) {
   const dt = clamp((now - last) / 1000, 0, 0.1); last = now;
@@ -1254,7 +1454,7 @@ window.HAUL = {
       const p = pursuit(x, z, want, rev);
       if (p.d < tol || (opts.until && opts.until())) break;
       const down = -S.grade * (Math.sign(S.v) || S.dir);
-      this.advance(0.2, () => { ctl.steer = p.steer; ctl.thr = p.thr; ctl.brake = opts.retarder !== false && down > 0.03 ? 0 : p.brake; ctl.bodyUp = ctl.bodyDown = 0; S.ret = down > 0.03 ? (kmh() > kmhWant - 3 ? 5 : kmh() < kmhWant - 8 ? 2 : S.ret) : 0; });
+      this.advance(0.2, () => { ctl.steer = p.steer; ctl.thr = p.thr; ctl.brake = opts.retarder !== false && down > 0.03 ? 0 : p.brake; ctl.bodyUp = ctl.bodyDown = 0; S.ret = down > 0.03 ? Math.min(5, retAdvice().rec + (kmh() > kmhWant ? 1 : 0)) : 0; });
       t += 0.2; if (S.crashed || S.done) break;
     }
     if (!opts.roll) this.stop();
@@ -1269,13 +1469,13 @@ window.HAUL = {
   },
   walkAll() { S.view = 'walk'; let t = 0; while (!S.walkDone && t < 40) { this.advance(0.2, () => { ctl.autoWalk = 1; }); t += 0.2; } ctl.autoWalk = 0; return S.walkDone; },
   pick(nx, ny) { const rc = new THREE.Raycaster(); rc.setFromCamera(new THREE.Vector2(nx, ny), camera); const h = rc.intersectObject(scene, true).filter(q => !q.object.material.transparent && q.object.type !== "Points")[0]; if (!h) return null; const o = h.object; const p = o.geometry.parameters; o.updateMatrixWorld(); const lp = truck.worldToLocal(h.point.clone()); return { geo: o.geometry.type, p, color: o.material.color && o.material.color.getHexString(), local: [lp.x.toFixed(2), lp.y.toFixed(2), lp.z.toFixed(2)], dist: h.distance.toFixed(2) }; },
-  lanePose: roadPose, atS, stepTarget, spotted, render: () => render(1 / 30), limitNow, inBlind, stoppingDistance,
+  lanePose: roadPose, atS, stepTarget, spotted, spotInfo, setLoadBrake, setRet, retAdvice, render: () => render(1 / 30), limitNow, inBlind, stoppingDistance,
   tiltInput: (v) => { TILT.ext = v ? { steer: clamp(+v.steer || 0, -1, 1) } : null; },
-  state: () => ({ t: +S.t.toFixed(1), lesson: S.lesson, step: S.step, done: S.done, crashed: S.crashed, x: +S.x.toFixed(1), z: +S.z.toFixed(1), y: +S.y.toFixed(1), h: +S.h.toFixed(2), kmh: +kmh().toFixed(1), dir: S.dir, ret: S.ret, payload: Math.round(S.payload), body: +S.body.toFixed(2), engine: S.engine, inCab: S.inCab, view: S.view, points: S.points, mistakes: MISTAKES.map(m => m.title + ' @' + m.x + ',' + m.z), shovel: SH.state, grade: +(S.grade * 100).toFixed(1), walk: S.walkChecks.length, gap: S.gap }),
+  state: () => ({ t: +S.t.toFixed(1), lesson: S.lesson, step: S.step, done: S.done, crashed: S.crashed, x: +S.x.toFixed(1), z: +S.z.toFixed(1), y: +S.y.toFixed(1), h: +S.h.toFixed(2), kmh: +kmh().toFixed(1), dir: S.dir, ret: S.ret, payload: Math.round(S.payload), body: +S.body.toFixed(2), engine: S.engine, inCab: S.inCab, view: S.view, points: S.points, mistakes: MISTAKES.map(m => m.title + ' @' + m.x + ',' + m.z), shovel: SH.state, pass: SH.pass, grade: +(S.grade * 100).toFixed(1), walk: S.walkChecks.length, gap: S.gap, loadBrake: !!S.loadBrake, brakeTemp: +S.brakeTemp.toFixed(1), rec: retAdvice().rec }),
 };
 
 // ---------- go ----------
-setupUI(); setupTouch(); setupTilt(); setupVibration(); resize();
+setupUI(); setupHud(); setupTouch(); setupTilt(); setupVibration(); resize();
 startLesson(+(Q.get('lesson') || 1));
 $('startCard').hidden = Q.get('skipstart') === '1';
 requestAnimationFrame(frame);
