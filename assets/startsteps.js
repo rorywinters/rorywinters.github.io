@@ -1,4 +1,4 @@
-// LESSON SITE - START STEPS - V5  (script #2, Dec 5 2026; V5: a wide target (full-width menu) gets its note under or over it instead of beside it, so the note never covers what it points at; at: 'below' / 'above' also allowed; V4 Dec 4 2026: V4: a step may name its KEY (laptops: shown when its button isn't on screen), a step may point into a card (over: true), the steps work on any simulator page (load this file directly if the page has no phonedrive.js); V3: the arrow stays lined up with its button when the note is pushed in from a screen edge; V2: buttons low on the screen get the note ABOVE them (▼), so it doesn't cover the speed box in the middle)
+// LESSON SITE - START STEPS - V6  (script #2, Dec 5 2026; V6: a step with next: true shows a Next › button in its note, so a student happy with the setting as it is can move on without changing it; V5: a wide target (full-width menu) gets its note under or over it instead of beside it, so the note never covers what it points at; at: 'below' / 'above' also allowed; V4 Dec 4 2026: V4: a step may name its KEY (laptops: shown when its button isn't on screen), a step may point into a card (over: true), the steps work on any simulator page (load this file directly if the page has no phonedrive.js); V3: the arrow stays lined up with its button when the note is pushed in from a screen edge; V2: buttons low on the screen get the note ABOVE them (▼), so it doesn't cover the speed box in the middle)
 // =====================================================================================
 // Rory (Dec 4 2026, motocross): "There's no yellow arrow pointing to the 0 button with a note telling the person to
 // calibrate their phone. It's obvious to me, but not to somebody that's not me. As soon as they touch that, it goes
@@ -49,6 +49,7 @@
     '#ssHint.key{left:50%!important;top:26%!important;transform:translateX(-50%)}#ssHint.key .ar{font-size:26px}#ssHint.over{z-index:200}' +
     '#ssHint .tx b{color:#5ee36b}#ssHint .tx kbd{display:inline-block;min-width:18px;padding:0 5px;border:1px solid #ffd84a;border-radius:4px;background:#22314a;color:#ffd84a;font:800 12px/1.5 system-ui,sans-serif;text-align:center}#ssHint .tx small{display:block;color:#ffd84a;font-size:11px;font-weight:800;margin-bottom:2px}' +
     '@keyframes ssBlink{50%{opacity:.15}}' +
+    '#ssHint .ssNext{pointer-events:auto;min-height:36px;padding:4px 16px;border-radius:999px;border:2px solid #ffd84a;background:#ffd84a;color:#111;font:800 14px system-ui,sans-serif;cursor:pointer}' +
     '.ssPulse{animation:ssRing .7s ease-in-out infinite alternate!important}@keyframes ssRing{from{box-shadow:0 0 0 0 #ffd84a}to{box-shadow:0 0 0 8px rgba(255,216,74,.45)}}' +
     'body.vocabOn #ssHint{display:none!important}';
 
@@ -76,7 +77,7 @@
     }
     return false;
   }
-  function need(st) { try { return !!st.need(); } catch (e) { return false; } }
+  function need(st) { if (st.skipped) return false; try { return !!st.need(); } catch (e) { return false; } }
   function target(st) { if (!st.el) return null; var e = typeof st.el === 'function' ? st.el() : document.querySelector(st.el); return e || null; }
   var brought = {};
   function bring(st, el) {                  // V4: a button inside a card that is scrolled out of sight: scroll it in, once per step
@@ -129,7 +130,10 @@
     var h = els.hint, id = st.id + (keyMode ? '#keyEl' : '');
     h.classList.remove('key'); h.classList.toggle('over', !!st.over);
     if (shownId !== id) {
-      els.tx.innerHTML = (total > 1 ? '<small>Step ' + k + ' of ' + total + '</small>' : '') + txt(keyMode ? st.key : st.text);
+      els.tx.innerHTML = (total > 1 ? '<small>Step ' + k + ' of ' + total + '</small>' : '') + txt(keyMode ? st.key : st.text) +
+        (st.next ? '<div style="text-align:right;margin-top:6px"><button type="button" class="ssNext">Next ›</button></div>' : '');
+      var nb = els.tx.querySelector('.ssNext');      // V6: keep the setting as it is and go to the next step
+      if (nb) nb.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); st.skipped = true; shownId = null; tick(); });
       shownId = id;
     }
     if (els.target !== el) { if (els.target) els.target.classList.remove('ssPulse'); el.classList.add('ssPulse'); els.target = el; }

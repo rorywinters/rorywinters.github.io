@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- MUSIC TRAINER - SIMULATOR PAGE - V12 (Program MT-12, DRAFT, Dec 5 2026; V12: start-screen arrows in order: pick what you are doing, turn on the microphone (button also pulses until it is on), pick a song, Start; V11: earbud leak filter: with the earbud tune on, Start first plays the first note for 1 second while you stay quiet, measures how loud the mic hears the earbud, then ignores anything that quiet, so only your own whistle/voice counts; V10: pop-up compares notes with last run (green more, red fewer), break reminders (voice after 20 min, earbuds after 60 min), earbud loudness limit (limiter + lower slider top), Save phone data switch and data-use note; V9: end-of-song pop-up window (score as a fraction and %, octave/key tip, Try again / Next song / Pick another song, ✕ to close); V8: renamed from Carol Trainer and moved to /music/trainer/ (/music/carols/ forwards here); after each sung, hummed or whistled song: octave/key tip and voice type (Bass to Soprano; informal whistling labels) with most comfortable notes; V7: Start / Stop / Again button inside the words band, shorter pictures with the phone sideways; V6: Humming added (own range and octave); V5: score history per song (better/worse than last round, best, average), small Range button on the song screen (Start cancels it), Octave buttons so a teacher can pick the octave; V4: words sit between the two pictures, live dot on the music staff shows the note you are making (green on, red off, high or low); V3: Find my range (middle, low, high) for whistling and singing, each song placed in the octave/key that fits that range; V2: Fun level plays the tune in your earbuds to sing/whistle/play along with, guide volume slider)
+<!-- MUSIC TRAINER - SIMULATOR PAGE - V13 (Program MT-13, DRAFT, Dec 5 2026; V13: Next › button on the first arrow note (keep the instrument as it is); V12: start-screen arrows in order: pick what you are doing, turn on the microphone (button also pulses until it is on), pick a song, Start; V11: earbud leak filter: with the earbud tune on, Start first plays the first note for 1 second while you stay quiet, measures how loud the mic hears the earbud, then ignores anything that quiet, so only your own whistle/voice counts; V10: pop-up compares notes with last run (green more, red fewer), break reminders (voice after 20 min, earbuds after 60 min), earbud loudness limit (limiter + lower slider top), Save phone data switch and data-use note; V9: end-of-song pop-up window (score as a fraction and %, octave/key tip, Try again / Next song / Pick another song, ✕ to close); V8: renamed from Carol Trainer and moved to /music/trainer/ (/music/carols/ forwards here); after each sung, hummed or whistled song: octave/key tip and voice type (Bass to Soprano; informal whistling labels) with most comfortable notes; V7: Start / Stop / Again button inside the words band, shorter pictures with the phone sideways; V6: Humming added (own range and octave); V5: score history per song (better/worse than last round, best, average), small Range button on the song screen (Start cancels it), Octave buttons so a teacher can pick the octave; V4: words sit between the two pictures, live dot on the music staff shows the note you are making (green on, red off, high or low); V3: Find my range (middle, low, high) for whistling and singing, each song placed in the octave/key that fits that range; V2: Fun level plays the tune in your earbuds to sing/whistle/play along with, guide volume slider)
      One app for whistling, singing, guitar, ukulele (high G, low G, baritone) and piano.
      Play along (moves with the music, Fun / Practice / Expert) or Hear it, then play it (echo, optional by-ear).
      Melodies and lyrics come from /music/songs.js (all public domain). No outside code: Web Audio + microphone only.
@@ -90,7 +90,7 @@ footer{font-size:13px;color:var(--dim);padding-bottom:30px}
 </style>
 </head>
 <body class="micOff">
-<header><h1>Music Trainer</h1><span class="pn">Program MT-12 · whistle, hum, sing, guitar, ukulele or piano</span></header>
+<header><h1>Music Trainer</h1><span class="pn">Program MT-13 · whistle, hum, sing, guitar, ukulele or piano</span></header>
 
 <!-- ============ START SCREEN ============ -->
 <div class="wrap" id="listView">
@@ -704,13 +704,13 @@ function drawLyrics(g,W,H){const {px,ph,x}=tx(W),ci=nowIdx();playLine(g,ph,H);
 $('guide').checked=S.lv=='fun';segs();setInst(S.inst);micBtn();
 requestAnimationFrame(tick);
 (window.StartStepsQ=window.StartStepsQ||[]).push({steps:[
- {id:'inst',over:true,el:'#inst',need:()=>!S.picked&&!stream&&listOpen,text:'First, pick what you are doing: <b>whistling, humming, singing</b> or an instrument.'},
+ {id:'inst',over:true,next:true,el:'#inst',need:()=>!S.picked&&!stream&&listOpen,text:'First, pick what you are doing: <b>whistling, humming, singing</b> or an instrument. Happy with it? Tap <b>Next</b>.'},
  {id:'mic',over:true,el:'#bMic',need:()=>!stream&&listOpen,text:'🎤 Tap <b>Turn on microphone</b>, then tap <b>Allow</b>. It has to be on to hear you.'},
  {id:'pick',over:true,el:'#listCarol li:first-child button',need:()=>listOpen,text:'Pick what you are doing, then tap a <b>song</b>.'},
  {id:'go',over:true,el:'#bStart',need:()=>!listOpen&&!S.running&&!S.done,text:'Tap <b>▶ Start</b>.'}]});
 }
 </script>
-<script src="/assets/startsteps.js?v=5" defer></script>
+<script src="/assets/startsteps.js?v=6" defer></script>
 <script src="/assets/newversion.js?v=2" defer></script>
 <script src="/assets/sitehome.js?v=6"></script>
 <script src="/assets/nav.js?v=3" defer></script>
