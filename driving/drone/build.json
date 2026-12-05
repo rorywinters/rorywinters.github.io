@@ -1,1 +1,1 @@
-{"build": "dr-1", "note": "Drone Ready dr-1: first draft of the gym drone simulator."}
+{"build": "dr-2", "note": "Drone Ready dr-2: ARM button now always matches the motors (fixed DISARM showing after a reset or new lesson); button shows motors ON/off."}

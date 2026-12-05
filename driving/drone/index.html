@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- DRONE READY - V1 (build dr-1) - GYM DRONE SIMULATOR (draft)
+<!-- DRONE READY - V2 (build dr-2) - GYM DRONE SIMULATOR (draft)
      Rory (Dec 4 2026): "Make a drone simulator for flying in a gymnasium. So we're going to have bleachers, and we're going
      to have hoops that the drones fly through, and then there's going to be a first-person setting where you're looking like
      you're on the drone ... kind of like the RC car where you're away from the drone and you're just kind of watching from
@@ -91,6 +91,7 @@
   /* ARM button */
   #armBtn { position: fixed; left: 12px; bottom: 12px; z-index: 7; width: 84px; height: 56px; border-radius: 14px; font-size: 16px; font-weight: 900; background: #15803d; border: 2px solid #86efac; }
   #armBtn.armed { background: #b91c1c; border-color: #fca5a5; }
+  #armBtn small { display: block; font-size: 10px; font-weight: 700; opacity: .85; line-height: 1.1; margin-top: 1px; }
   body.sticksOn #armBtn { bottom: 172px; left: 14px; }
   body.pdL #armBtn { left: 84px; }
   /* phones: once it's flying, hide what isn't needed (they come back when it lands) */
@@ -262,8 +263,8 @@
 <script src="/assets/tilt.js?v=2"></script>
 <script src="/assets/phonedrive.js?v=10"></script>
 <script src="/assets/haptics.js?v=1"></script>
-<script>window.RR_BUILD = 'dr-1';</script>
-<script type="module" src="drone.js?v=1"></script>
+<script>window.RR_BUILD = 'dr-2';</script>
+<script type="module" src="drone.js?v=2"></script>
 <script src="buildcheck.js?v=1"></script>
 <script src="/assets/tester.js?v=4"></script>
 <script src="/assets/newversion.js" defer></script>

@@ -241,6 +241,7 @@ function clearLesson() {
 function resetDrone(x, z, yaw) {
   Object.assign(D, { x, y: SKID, z, vx: 0, vy: 0, vz: 0, yaw, pitch: 0, roll: 0, armed: false, landed: true, flown: false, crashed: false, crashT: 0, thrust: 0, airT: 0 });
   D.w.set(0, 0, 0); EUL.set(0, yaw, 0, 'YXZ'); D.q.setFromEuler(EUL); I.thr = SET.thrStyle === 'real' ? -1 : 0; camSnap = true;
+  paintArm();   // dr-2 fix: reset switches the motors off, so the button must say ARM again
   if (window.StartSteps) window.StartSteps.rearm();
 }
 function startLesson(n) {
@@ -386,7 +387,15 @@ function armToggle(force) {
   }
   paintArm();
 }
-function paintArm() { const b = $('armBtn'); b.textContent = D.armed ? 'DISARM' : 'ARM'; b.classList.toggle('armed', D.armed); document.body.classList.toggle('drArmed', D.armed); }
+// dr-2 (Rory, Dec 4 2026): the button showed DISARM while the motors were off (after a reset / new lesson), and pressing it armed them.
+// Now the button always matches the motors, every frame, and says what it will do plus what the motors are doing now.
+let armPainted = null;
+function paintArm() {
+  const on = !!D.armed; if (armPainted === on) return; armPainted = on;
+  const b = $('armBtn'); b.innerHTML = on ? 'DISARM<small>motors ON</small>' : 'ARM<small>motors off</small>';
+  b.title = on ? 'Motors are ON. Press to switch them OFF (land first). (Space)' : 'Motors are OFF. Press to switch them ON. (Space)';
+  b.classList.toggle('armed', on); document.body.classList.toggle('drArmed', on);
+}
 $('armBtn').addEventListener('click', (e) => { e.preventDefault(); startAudio(); armToggle(); $('armBtn').blur(); });
 
 // ---------- views ----------
@@ -945,6 +954,7 @@ function render(dt) {
 }
 // phones: once it's flying, hide what isn't needed (TURN TO STEER, 0, ARM); they come back on the floor
 function paintArmVis() {
+  paintArm();
   const flying = D.armed && !D.landed;
   document.body.classList.toggle('drFlying', flying);
   if (coarse()) paintZeroed();
