@@ -1,5 +1,14 @@
 // ==========================================================
-//  BALE READY - FARM LOADER (BALE GRAPPLE) SIMULATOR - bl8 (build 20261204-bl8)  ·  bl8 Dec 4 2026: VOCAB toggles the part names on and off in the walk-around too (Rory: "I'm doing a walk around on the farm loader and the vocabulary doesn't toggle off, so I would like it to toggle on and off."); the button says VOCAB ON / OFF and the choice carries between the walk-around and driving
+//  BALE READY - FARM LOADER (BALE GRAPPLE) SIMULATOR - bl11 (build 20261204-bl11; bl10 was the declutter build)
+//  bl11 Dec 4 2026: bales are solid things with simple physics. Rory: "I dropped a bale into the bale feeder, and I guess it doesn't
+//  have any physics or solidness attached to it, so the bale just fell through one of the walls of the bale feeder." + "The tractor
+//  should be powerful enough to push that bale around, so if you're not quite centred, you just drive a little bit forward and it
+//  self-centres the bale." + "bales should be able to be picked up both ways. And you should be able to pick it up with the tines in
+//  the middle of the bale or near the bottom of the bale." -> the feeder ring and the wagon are solid (a bale on the rim tips and
+//  rolls in or off), loose bales get pushed (roll on the round side, slide on the flat end) and centre on the grapple, pick up from
+//  the round side OR the flat end, tines low OR through the middle, and a bale rolls BACK onto the tines (clamp closed) or FORWARD
+//  off the tips (clamp open) when you lift before the tines are in far enough.
+//  bl8 Dec 4 2026: VOCAB toggles the part names on and off in the walk-around too (Rory: "I'm doing a walk around on the farm loader and the vocabulary doesn't toggle off, so I would like it to toggle on and off."); the button says VOCAB ON / OFF and the choice carries between the walk-around and driving
 //  bl7 Dec 4 2026: the loader can't get stuck (only moves that cut deeper are stopped; a 45° push still does the free half), messages say which way to move, big GRAPPLE ANGLE gauge, top clamp re-measured so it reaches the top of a 4x5 bale, pickup lesson explains "tines flat, in low under the round side"
 //  (first build bl1 20261203)  ·  bl6 Dec 4 2026: joystick snaps to straight raise/lower or curl/dump so lifting doesn't change the grapple angle  ·  bl5 Dec 4 2026: START STEPS key notes on laptops (pointing at the dash), arrows again on every new lesson
 //  Rory (Nov 30 2026): "Make a loader tractor with the grapple fork for picking up bales on the farm."
@@ -10,8 +19,8 @@
 //  ditch), safety mistakes (-1 each), 9 lessons easy to hard + free drive, VOCAB, keyboard / phone / game controller.
 //  Coordinates: metres. x = east, z = south, y = up. Heading h: forward = (cos h, sin h). three.js rotation.y = -h.
 //  Tractor local frame: origin at the middle of the REAR axle on the ground, +x forward, +z = the right side.
-//  Simplified on purpose: bales are round (1.5 m across, about 600 kg), bales push out of the way instead of
-//  being solid, no engine RPM / gears (the shuttle is F / N / R with a throttle), only side rollovers.
+//  Simplified on purpose: bales are round (1.5 m across, about 500 kg) and always lie on their round side (they never stand
+//  on end), no engine RPM / gears (the shuttle is F / N / R with a throttle), only side rollovers.
 //  Test hook: window.LOADER (see the end of this file).
 //  V2 / bl2 (Dec 3 2026) - Rory: "The grapple goes right through, and there's a piece of unnecessary metal right
 //  blocking the view of the bale. So you should at least make that kind of a grid instead of a solid piece of metal,
@@ -50,7 +59,7 @@ const TINE = 1.25, BR = 0.75, BL = 1.2;         // tine length, bale radius, bal
 // finger always lands on the top-front of a 4x5 bale (anywhere from 0.6 m to all the way onto the tines), with 0.45 m to spare when open.
 const CL_P = [0.03, 0.64], CL_PTS = [[0, 0], [-0.05, 0.8], [0.85, 1.08], [1.45, 0.62]], CL_OPEN = 0.55, CL_SHUT = -0.5, CL_R = 0.045;
 const HELD_C = [0.2 + BR, BR + 0.015];
-const M_TR = 3600, M_BALE = 600, HCG_TR = 1.0, KSTAB = 0.65;
+const M_TR = 3600, M_BALE = 500, HCG_TR = 1.0, KSTAB = 0.65;
 const WIRE_Y = 5.0, WIRE_X = 36;                // the power line runs north-south at x = 36, wires sag to 5.0 m
 
 // ---------- renderer / scene ----------
@@ -150,6 +159,13 @@ const WAGON = { x0: -24, x1: -16, z0: -24.4, z1: -21.6, y: 1.05 };
   for (const x of [-22.5, -17.5]) for (const z of [WAGON.z0 - 0.05, WAGON.z1 - 0.25]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 0.3, 14), mat(0x151515)); w.rotation.x = Math.PI / 2; w.position.set(x, 0.45, z + 0.15); scene.add(w); }
   // the deck itself is solid for the tractor below deck height (bales can sit on it)
   OBST.push({ x0: WAGON.x0, x1: WAGON.x1 + 2.5, z0: WAGON.z0, z1: WAGON.z1, thing: 'THE HAY WAGON', low: WAGON.y }); }
+// bl11: solid posts for bales: [x, z, bottom y, top y, radius]. The feeder ring is 36 posts round the rim (its bars and rails act
+// as one solid wall up to the top rail), the wagon is posts round the deck edge (bales rest on the deck itself, see worldContacts).
+const POSTS = [];
+for (let k = 0; k < 36; k++) { const a = k * 10 * DEG; POSTS.push([FEEDER.x + Math.cos(a) * FEEDER.r, FEEDER.z + Math.sin(a) * FEEDER.r, 0, FEEDER.h, 0.05, 'feeder']); }
+for (let x = WAGON.x0; x <= WAGON.x1 + 1e-6; x += (WAGON.x1 - WAGON.x0) / 27) for (const z of [WAGON.z0, WAGON.z1]) POSTS.push([x, z, 0, WAGON.y - 0.03, 0.03, 'wagon']);
+for (let z = WAGON.z0; z <= WAGON.z1 + 1e-6; z += (WAGON.z1 - WAGON.z0) / 9) for (const x of [WAGON.x0, WAGON.x1]) POSTS.push([x, z, 0, WAGON.y - 0.03, 0.03, 'wagon']);
+const DECK = { x0: WAGON.x0, x1: WAGON.x1, z0: WAGON.z0, z1: WAGON.z1 };
 // stack area: painted box in the north-east of the yard
 const STACK = { x: 18, z: -26 };
 { for (const [a, b, c, d] of [[15.6, -28.2, 20.4, -28], [15.6, -24, 20.4, -23.8], [15.6, -28.2, 15.8, -23.8], [20.2, -28.2, 20.4, -23.8]]) sbox(a, 0, b, c, 0.03, d, 0xffd400); }
@@ -177,13 +193,15 @@ const baleMats = [new THREE.MeshLambertMaterial({ map: baleSide }), new THREE.Me
 const baleGeo = new THREE.CylinderGeometry(BR, BR, BL, 24); baleGeo.rotateX(Math.PI / 2);   // axis along local z
 const BALES = [];
 const BALEG = new THREE.Group(); scene.add(BALEG);
-// state: 'ground' (y = centre height), 'held' (on the tines), or 'rolling'
+// state: 'ground' (resting, y = centre height), 'held' (on the tines), or 'free' (bl11: moving under its own physics: falling,
+// rolling, sliding, being pushed). b.a = the heading that faces its ROUND side; its axis (and its flat ends) is across that.
+// b.spin = how far it has rolled about its own axis (for the picture).
 function addBale(x, z, appH = 0, y = null) {   // appH = the heading you drive to spear it (its axis is across that)
   const m = new THREE.Mesh(baleGeo, baleMats); m.castShadow = m.receiveShadow = true; BALEG.add(m);
-  const b = { x, z, a: appH, appH, y: y ?? ground(x, z) + BR, st: 'ground', m, vx: 0, vz: 0, where: 'ground', id: BALES.length };
+  const b = { x, z, a: appH, appH, y: y ?? ground(x, z) + BR, st: 'ground', m, vx: 0, vy: 0, vz: 0, spin: 0, sleepT: 0, tip: null, where: 'ground', id: BALES.length };
   BALES.push(b); placeBale(b); return b;
 }
-function placeBale(b) { b.m.position.set(b.x, b.y, b.z); if (b.st !== 'held') b.m.rotation.set(0, -b.a, 0); }
+function placeBale(b) { b.m.position.set(b.x, b.y, b.z); if (b.st !== 'held') b.m.rotation.set(0, -b.a, b.spin || 0, 'YXZ'); }
 
 // ---------- the tractor mesh ----------
 const TR = {};
@@ -340,30 +358,84 @@ function fillList(el) {
 // move. It only comes with you when the tines are well in (0.6 m or more) AND you close the clamp on it or lift / curl
 // the loader. It stays exactly where it was on the tines (its spot on the tines is remembered: T.hc, T.hz, T.ha).
 // To let go: open the clamp and back away (or dump it forward).
+// bl11 (Rory, Dec 4 2026: "bales should be able to be picked up both ways. And you should be able to pick it up with the tines in
+// the middle of the bale or near the bottom of the bale."): the ROUND side or the FLAT END (1.2 m long on 1.25 m tines, 1.5 m across
+// in a 1.52 m wide grapple), tines low (under the bottom) or through the middle (about 0.75 m up), and the bale keeps that pose.
 const SPEAR_IN = 0.6;            // how far the tine tips must be into the bale before it can be lifted
+const TINE_HIGH = 0.15;          // bl11: the tines can be as high as the MIDDLE of the bale (its centre + 0.15 m), no higher
+const CENTRE_OK = 0.55;          // bl11: how far off the middle of the grapple a bale can be and still be lifted
+const wrapA = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+const squareOff = (rel) => { const q = Math.PI / 2; return Math.abs(rel - Math.round(rel / q) * q); };   // 0 = square to its round side or its flat end
+const endOn = (rel) => Math.abs(Math.sin(rel)) > Math.SQRT1_2;                                         // the FLAT END faces the tines
+// bl11: the bale seen from the side of the tractor: a circle from the round side, a rectangle (1.2 m long, 1.5 m tall, slightly
+// rounded corners) from the flat end, in between at an angle. Centre (0, 0). sdProf = signed distance from its outline.
+function baleProf(rel) { const s = Math.abs(Math.sin(rel)), half = (1 - s) * BR + s * BL / 2, rc = BR * (1 - s) + 0.05 * s; return { ex: Math.max(0, half - rc), ey: BR - rc, rc, half }; }
+function sdProf(px, py, Q) { const qx = Math.abs(px) - Q.ex, qy = Math.abs(py) - Q.ey; return Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) + Math.min(Math.max(qx, qy), 0) - Q.rc; }
+function gradProf(px, py, Q) {   // the outward direction at a point
+  const qx = Math.abs(px) - Q.ex, qy = Math.abs(py) - Q.ey;
+  if (qx > 0 || qy > 0) { const gx = Math.sign(px) * Math.max(qx, 0), gy = Math.sign(py) * Math.max(qy, 0), l = Math.hypot(gx, gy) || 1; return [gx / l, gy / l]; }
+  return qx > qy ? [Math.sign(px) || 1, 0] : [0, Math.sign(py) || 1];
+}
+// a segment (ends given relative to the bale centre) against the outline: [signed distance, closest point x, y]
+function segProf(ax, ay, bx, by, Q) {
+  const ex = bx - ax, ey = by - ay, l2 = ex * ex + ey * ey; let t;
+  if (Q.ex < 1e-6 && Q.ey < 1e-6) t = l2 ? clamp(-(ax * ex + ay * ey) / l2, 0, 1) : 0;
+  else { let lo = 0, hi = 1; for (let k = 0; k < 18; k++) { const m1 = lo + (hi - lo) / 3, m2 = hi - (hi - lo) / 3; if (sdProf(ax + ex * m1, ay + ey * m1, Q) < sdProf(ax + ex * m2, ay + ey * m2, Q)) hi = m2; else lo = m1; } t = (lo + hi) / 2; }
+  const px = ax + ex * t, py = ay + ey * t; return [sdProf(px, py, Q), px, py];
+}
 // where a bale is in the attachment's own frame (u along the tines, v up), its side offset, angle, and tine depth
 function tineInfo(b, P = loaderPose()) {
   const c = T.curl * DEG, dx = Math.cos(c), dy = Math.sin(c), [lx, lz] = toLocal(b.x, b.z);
   const rx = lx - P.px, ry = b.y - T.y - P.py, u = rx * dx + ry * dy, v = -rx * dy + ry * dx;
-  const hv = v + 0.03, ins = Math.abs(hv) < BR ? (0.12 + TINE) - (u - Math.sqrt(BR * BR - hv * hv)) : -9;
-  let rel = b.a - T.h; rel = Math.atan2(Math.sin(rel), Math.cos(rel));
-  return { u, v, lx, lz, rel, ins, gap: u - BR - 0.18 };   // gap = from the grapple frame to the back of the bale
+  const rel = wrapA(b.a - T.h), Q = baleProf(rel), hv = v + 0.03, k = Math.abs(hv) - Q.ey;
+  const ins = k < Q.rc ? (0.12 + TINE) - (u - Q.ex - Math.sqrt(Q.rc * Q.rc - Math.max(0, k) ** 2)) : -9;
+  return { u, v, lx, lz, rel, ins, gap: u - Q.half - 0.18, half: Q.half, end: endOn(rel) };   // gap = from the grapple frame to the back of the bale
 }
-// the bale the tines are in right now (if any) -> T.spearB, T.spearIns
+// the bale the tines are in right now (if any) -> T.spearB, T.spearIns, T.spearLz
 function spearScan() {
-  T.spearB = null; T.spearIns = 0; if (T.bale) return;
+  T.spearB = null; T.spearIns = 0; T.spearLz = 0; if (T.bale) return;
   const P = loaderPose();
   for (const b of BALES) {
-    if (b.st !== 'ground') continue;
+    if (b.st === 'held' || b === T.freeBale) continue;   // bl11: not one that is rolling off / just let go of
     const ti = tineInfo(b, P);
-    if (ti.ins > 0.03 && spearOK(b, ti.lz, P) && ti.ins > T.spearIns) { T.spearB = b; T.spearIns = ti.ins; }
+    if (ti.ins > 0.03 && spearOK(b, ti.lz, P, ti.rel) && ti.ins > T.spearIns) { T.spearB = b; T.spearIns = ti.ins; T.spearLz = ti.lz; }
   }
 }
 function pick(b) {
   const ti = tineInfo(b);
-  T.bale = b; b.st = 'held'; b.where = 'held'; T.hc = [ti.u, ti.v]; T.hz = ti.lz; T.ha = ti.rel;
+  T.bale = b; b.st = 'held'; b.where = 'held'; b.vx = b.vy = b.vz = 0; b.tip = null; T.hc = [ti.u, ti.v]; T.hz = ti.lz; T.ha = ti.rel; T.rollIn = null;
   if (T.freeBale === b) T.freeBale = null; T.spearB = null;
   tickSound(); hap('tap');
+}
+// bl11 (Rory: "If you have a grapple closed on a bale, but your tines are not far enough in, then it would actually roll backwards,
+// I believe."): clamp closed + tines only partly in + lift / curl -> the bale rolls BACK down the tines against the frame
+function rollBack(b, ins) {
+  pick(b); T.rollIn = 0.18 + baleProf(T.ha).half;   // its centre ends up here: the bale against the frame
+  msg('The clamp was closed but the tines were only ' + Math.max(0, ins).toFixed(1) + ' m in, so lifting ' + (endOn(T.ha) ? 'slid' : 'rolled') + ' the bale BACK down the tines against the frame. Next time drive in until the bale touches the frame, THEN clamp and lift.', 4.5);
+  thudSound();
+}
+function rollInTick(dt) {
+  if (!T.bale || T.rollIn == null) return;
+  const u = T.hc[0], du = Math.min(u - T.rollIn, 1.1 * dt);
+  if (du <= 1e-4) { T.rollIn = null; return; }
+  T.hc = [u - du, T.hc[1]];
+  if (!endOn(T.ha)) T.bale.spin += du / BR * Math.sign(Math.cos(T.ha));   // rolls toward the frame
+  positionHeld();
+  // the clamp gives a little as the bale moves under it (it closes on it again by itself)
+  for (let k = 0; k < 24 && attPen(T.clampAng, true) > PEN_OK && T.clampAng < CL_OPEN; k++) T.clampAng = Math.min(CL_OPEN, T.clampAng + 0.03);
+}
+// bl11 (Rory: "if your grapple is not engaged and you try to lift it up with just your tines, then it's going to roll forward"):
+// clamp open + tines only partly in + lift / curl -> the bale rolls FORWARD off the tine tips and drops (or tips off the side
+// when it is off-centre on the outer tines)
+function rollOff(b, why, ins) {
+  const c = Math.cos(T.h), s = Math.sin(T.h), ti = tineInfo(b);
+  b.st = 'free'; b.where = 'free'; b.sleepT = 0; b.tip = null; T.freeBale = b;
+  if (why === 'side') { const sg = Math.sign(ti.lz) || 1, k = ti.end ? 1.3 : 2.2; b.vx = -s * sg * k + c * 0.2; b.vz = c * sg * k + s * 0.2; }
+  else { const k = ti.end ? 1.2 : 1.8; b.vx = c * k; b.vz = s * k; }
+  b.vy = 0.8; b.y += 0.03;
+  msg(why === 'side' ? 'The bale was OFF-CENTRE (only on the outer tines), so lifting tipped it off the side. Next time drive a little forward first: the frame pushes the bale to the middle of the grapple.'
+    : 'The bale ' + (ti.end ? 'slid' : 'rolled') + ' FORWARD off the tine tips! The tines were only ' + Math.max(0, ins).toFixed(1) + ' m in and the clamp was OPEN. Drive in until the bale touches the frame, CLOSE the clamp, THEN lift.', 4.5);
+  thudSound();
 }
 let nudgeT = -9;
 // bl7: every "blocked" message says exactly which way to move (keys for laptops, the stick for phones / controllers)
@@ -371,69 +443,57 @@ const CURL_BACK = 'Curl BACK a little (J, or the joystick ◀ CURL)', CURL_DOWN 
 function tineWhy(b) {
   if (Math.abs(T.curl) > 22) angNagT = now;   // bl7: the GRAPPLE ANGLE gauge pulses with this message
   const P = loaderPose(), ti = tineInfo(b, P), g = ground(b.x, b.z), ph = P.py + T.y - g, by = b.y - g;
-  return Math.abs(ti.lz) > 0.55 ? 'Not lined up: BACK UP (shuttle R), then steer ' + (ti.lz > 0 ? 'RIGHT ▶' : 'LEFT ◀') + ' to the MIDDLE of the bale'
-    : Math.abs(Math.sin(ti.rel)) > Math.sin(20 * DEG) ? 'Not square: BACK UP (shuttle R) and drive STRAIGHT at the bale'
+  return Math.abs(ti.lz) > CENTRE_OK && !(ph - 0.03 < by - BR + 0.3 && loose(b)) ? 'Not lined up: BACK UP (shuttle R), then steer ' + (ti.lz > 0 ? 'RIGHT ▶' : 'LEFT ◀') + ' to the MIDDLE of the bale'
+    : squareOff(ti.rel) > 20 * DEG ? 'Not square: BACK UP (shuttle R) and drive STRAIGHT at the bale (at its round side or its flat end)'
     : T.curl > 22 ? 'Tines tilted UP ' + Math.round(T.curl) + '°: ' + CURL_DOWN + ' until the angle is near 0°'
     : T.curl < -22 ? 'Tines tilted DOWN ' + Math.round(-T.curl) + '°: ' + CURL_BACK + ' until the angle is near 0°'
-    : ph > by + 0.35 ? 'Tines too high: LOWER them (K, or the joystick ▲ LOWER) to the ground, or back up (R) first' : 'The tines are against the bale: BACK UP a little (shuttle R)';
-}
-// bl7: push a loose ground bale straight ahead (away from the tractor) just far enough that the grapple no longer cuts into it
-function nudgeBale(b, lim, ins0 = null) {   // ins0: keep the tines from going deeper than this into it (partly-in tines)
-  if (b.st !== 'ground' || b.where !== 'ground' || b === T.bale) return false;
-  if (ins0 !== null) { if (tineInfo(b).ins <= ins0 + 1e-6) return true; const x0 = b.x, z0 = b.z, c = Math.cos(T.h), s = Math.sin(T.h);
-    for (let d = 0.01; d <= 0.12 + 1e-9; d += 0.01) { b.x = x0 + c * d; b.z = z0 + s * d; b.y = ground(b.x, b.z) + BR; if (tineInfo(b).ins <= ins0 + 1e-6) { placeBale(b); return true; } }
-    b.x = x0; b.z = z0; b.y = ground(x0, z0) + BR; return false; }
-  const x0 = b.x, z0 = b.z, c = Math.cos(T.h), s = Math.sin(T.h), ca = T.clampAng;
-  for (let d = 0.01; d <= 0.12 + 1e-9; d += 0.01) {
-    b.x = x0 + c * d; b.z = z0 + s * d; b.y = ground(b.x, b.z) + BR;
-    for (let k = 0; k < 24 && attPen(T.clampAng, true) > PEN_OK && T.clampAng < CL_OPEN; k++) T.clampAng = Math.min(CL_OPEN, T.clampAng + 0.03);   // a closed clamp gives too
-    if (attPen() <= lim) { placeBale(b); return true; }
-    T.clampAng = ca;
-  }
-  b.x = x0; b.z = z0; b.y = ground(x0, z0) + BR; return false;
+    : ph > by + TINE_HIGH ? 'Tines too high (above the MIDDLE of the bale): LOWER them (K, or the joystick ▲ LOWER) to the middle of the bale or right down to the ground' : 'The tines are against the bale: BACK UP a little (shuttle R)';
 }
 // how far the grapple is from a good spearing pose for this bale (0 = level enough and low enough)
 function spearBad(b, boom = T.boom, curl = T.curl) {
   const P = loaderPose(boom, curl), g = ground(b.x, b.z), ph = P.py + T.y - g, by = b.y - g;
-  return Math.max(0, Math.abs(curl) - 22) / 10 + Math.max(0, ph - (by + 0.35));
+  return Math.max(0, Math.abs(curl) - 22) / 10 + Math.max(0, ph - (by + TINE_HIGH));
 }
+function supportBelow(b) { let h = ground(b.x, b.z); if (inRect(DECK, b.x, b.z) && b.y - BR > WAGON.y - 0.35) h = Math.max(h, WAGON.y); return h; }
 function release(reason) {
   const b = T.bale; if (!b) return;
-  T.bale = null; b.st = 'ground'; T.freeBale = b;   // the tines may still be under / in it: let them slide out
-  const drop = baleBottom0(b);
-  // what is it sitting on?
-  let base = ground(b.x, b.z), where = 'ground';
-  if (inRect({ x0: WAGON.x0 - 0.3, x1: WAGON.x1 + 0.3, z0: WAGON.z0 - 0.4, z1: WAGON.z1 + 0.4 }, b.x, b.z) && b.y - BR > WAGON.y - 0.35) { base = WAGON.y; where = 'wagon'; }
-  for (const o of BALES) if (o !== b && o.st === 'ground' && Math.hypot(o.x - b.x, o.z - b.z) < 0.9 && b.y - BR > o.y + BR - 0.35 && o.y + BR > base) { base = o.y + BR; where = 'stack'; b.x = o.x * 0.6 + b.x * 0.4; b.z = o.z * 0.6 + b.z * 0.4; }
-  if (Math.hypot(b.x - FEEDER.x, b.z - FEEDER.z) < FEEDER.r - 0.3) where = 'feeder';
-  const fall = b.y - BR - base;
-  b.y = base + BR; b.where = where;
-  b.a = T.h + (T.ha || 0);
-  if (fall > 0.6 && where === 'ground') { b.st = 'rolling'; const k = Math.min(3, fall) * 0.9; b.vx = Math.cos(T.h) * k; b.vz = Math.sin(T.h) * k; }
-  if (fall > 0.6 && where !== 'feeder' && reason !== 'fell') mistake('DROPPED THE BALE', 'Set bales down gently: lower the loader until the bale is on the ground (or the stack / wagon), THEN open the clamp and back away. A dropped bale can roll.');
-  placeBale(b); thudSound();
+  T.bale = null; T.rollIn = null; T.freeBale = b;   // the tines may still be under / in it: let them slide out
+  b.a = T.h + (T.ha || 0); b.vx = b.vy = b.vz = 0; b.tip = null; b.sleepT = 0;
+  const base = supportBelow(b);
+  // set right on top of another bale: it stays there (real bales squash a little and sit in the dip)
+  for (const o of BALES) if (o !== b && o.st === 'ground' && Math.hypot(o.x - b.x, o.z - b.z) < 0.9 && b.y - BR > o.y + BR - 0.35 && o.y + BR > base) {
+    const fall = b.y - BR - (o.y + BR);
+    b.x = o.x * 0.6 + b.x * 0.4; b.z = o.z * 0.6 + b.z * 0.4; b.y = o.y + 2 * BR; b.st = 'ground'; b.where = 'stack';
+    if (fall > 0.6 && reason !== 'fell') mistake('DROPPED THE BALE', 'Set bales down gently: lower the loader until the bale is on the ground (or the stack / wagon), THEN open the clamp and back away. A dropped bale can roll.');
+    placeBale(b); thudSound(); if (reason === 'fell') msg('The bale fell off the tines!', 2.5); return;
+  }
+  // bl11: anywhere else it is a real (simple) rigid body: it falls, lands on the ground, the wagon deck or the feeder rim, tips and rolls
+  const fall = b.y - BR - base, c = Math.cos(T.h), s = Math.sin(T.h), push = reason === 'dump' ? 0.7 : 0;
+  b.st = 'free'; b.where = 'free'; b.vx = c * (T.v + push); b.vz = s * (T.v + push);
+  const nearFeeder = Math.hypot(b.x - FEEDER.x, b.z - FEEDER.z) < FEEDER.r + 0.6;
+  if (fall > 0.6 && !nearFeeder && reason !== 'fell') mistake('DROPPED THE BALE', 'Set bales down gently: lower the loader until the bale is on the ground (or the stack / wagon), THEN open the clamp and back away. A dropped bale can roll.');
+  placeBale(b);
   if (reason === 'fell') msg('The bale fell off the tines!', 2.5);
 }
 function baleBottom0(b) { return b.y - BR - ground(b.x, b.z); }
+// the bale on the tines, drawn tilted with the tractor and the grapple (a flat-end bale tips up when you curl back)
+const qA = new THREE.Quaternion(), YAX = new THREE.Vector3(0, 1, 0), ZAX = new THREE.Vector3(0, 0, 1);
+function showHeld(b) {
+  b.m.position.set(b.x, b.y, b.z);
+  b.m.quaternion.setFromAxisAngle(YAX, -T.h); qA.setFromAxisAngle(ZAX, T.pitch + T.curl * DEG); b.m.quaternion.multiply(qA);
+  qA.setFromAxisAngle(YAX, -(T.ha || 0)); b.m.quaternion.multiply(qA); qA.setFromAxisAngle(ZAX, b.spin || 0); b.m.quaternion.multiply(qA);
+}
 function bales(dt) {
-  const P = loaderPose();
   if (T.bale) {
-    const b = T.bale; positionHeld();
-    b.m.position.set(b.x, b.y, b.z); b.m.rotation.set(0, -(T.h + T.ha), 0); b.m.rotation.order = 'YZX'; b.m.rotation.z = T.pitch;
+    const b = T.bale; rollInTick(dt); positionHeld(); showHeld(b);
     // let go: clamp open and backing away, or dumped far forward
     const bb = baleBottom();
-    if (!T.clamp && (T.v < -0.15 || T.curl < -28)) { if (bb < 0.35 || (b.where !== 'feeder' && overSupport(b) && bb < supportGap(b) + 0.4) || T.curl < -28 || Math.hypot(b.x - FEEDER.x, b.z - FEEDER.z) < FEEDER.r - 0.3) release('let go'); }
+    if (!T.clamp && (T.v < -0.15 || T.curl < -28)) { if (bb < 0.35 || (overSupport(b) && bb < supportGap(b) + 0.4) || T.curl < -28 || Math.hypot(b.x - FEEDER.x, b.z - FEEDER.z) < FEEDER.r + BR || inRect({ x0: DECK.x0 - 0.9, x1: DECK.x1 + 0.9, z0: DECK.z0 - 0.9, z1: DECK.z1 + 0.9 }, b.x, b.z)) release(T.curl < -28 ? 'dump' : 'let go'); }
     // not clamped, lifted high: it can slide off when tilted forward or jolted
     else if (!T.clamp && bb > 1.2 && (T.curl < 4 || Math.abs(T.aLat) > 2.5)) { T.wobble += dt; if (T.wobble > 0.6) { T.wobble = 0; release('fell'); } }
     else T.wobble = 0;
   }
-  for (const b of BALES) {
-    if (b.st !== 'rolling') continue;
-    b.x += b.vx * dt; b.z += b.vz * dt; const sp = Math.hypot(b.vx, b.vz), d = Math.max(0, sp - 1.2 * dt);
-    if (sp > 0) { b.vx *= d / sp; b.vz *= d / sp; } b.y = ground(b.x, b.z) + BR;
-    b.m.position.set(b.x, b.y, b.z); b.m.rotation.set(0, -b.a, 0);
-    if (d <= 0.01) b.st = 'ground';
-  }
+  for (const b of BALES) if (b.st === 'free') baleSim(b, dt);
 }
 function overSupport(b) {
   if (inRect({ x0: WAGON.x0 - 0.3, x1: WAGON.x1 + 0.3, z0: WAGON.z0 - 0.4, z1: WAGON.z1 + 0.4 }, b.x, b.z)) return true;
@@ -444,9 +504,210 @@ function supportGap(b) {
   let g = 0; for (const o of BALES) if (o !== b && o.st === 'ground' && Math.hypot(o.x - b.x, o.z - b.z) < 0.9) g = Math.max(g, o.y + BR - ground(b.x, b.z)); return g;
 }
 
+// ==========================================================
+//  bl11: BALE PHYSICS - a simple rigid body for each loose bale
+// ==========================================================
+// Rory (Dec 4 2026): "I dropped a bale into the bale feeder, and I guess it doesn't have any physics or solidness attached to it,
+// so the bale just fell through one of the walls of the bale feeder. Is it possible to have any type of interaction with that?"
+// A bale is a cylinder lying on its round side (axis level). It has gravity, it lands on the ground, the wagon deck, other bales
+// and the feeder ring (the ring's bars and rails act as one solid wall up to its top rail), it rolls about its own axis when it
+// moves across it (little resistance) and slides with a lot of friction when it moves along it, it tips off a rim it is only
+// partly on (whichever side its weight is), and it settles. Bales on the stack (with one on top) or on the wagon stay put.
+const loose = (b) => b.st !== 'held' && !anchored(b);
+function anchored(b) {
+  if (b.st !== 'ground') return false;
+  if (b.where === 'stack' || b.where === 'wagon') return true;
+  return BALES.some(o => o !== b && o.st === 'ground' && o.where === 'stack' && Math.abs(o.x - b.x) < 1 && Math.abs(o.z - b.z) < 1 && o.y > b.y + 0.5);
+}
+// a point (with a radius) against a bale: how deep it is in, the way to push the BALE out (n), and where along the axis (za)
+function ptIn(b, px, py, pz, pr = 0) {
+  const ca = Math.cos(b.a), sa = Math.sin(b.a), dx = px - b.x, dz = pz - b.z;
+  const xr = dx * ca + dz * sa, za = -dx * sa + dz * ca, yy = py - b.y;
+  if (Math.abs(za) >= BL / 2 + pr) return null;
+  const r = Math.hypot(xr, yy); if (r >= BR + pr) return null;
+  const dr = BR + pr - r, da = BL / 2 + pr - Math.abs(za);
+  if (dr <= da) { const nx = r > 1e-6 ? -xr / r : 0, ny = r > 1e-6 ? -yy / r : 1; return { d: dr, n: [nx * ca, ny, nx * sa], za }; }
+  const sg = Math.sign(za) || 1; return { d: da, n: [sg * sa, 0, -sg * ca], za };
+}
+// a standing post (feeder bars, the wagon's edge, the tractor body) against a bale: its point nearest the bale's axis
+function postHit(b, px, pz, y0, y1, pr) { return ptIn(b, px, clamp(b.y, y0, y1), pz, pr); }
+// bale against bale (o can be any {x, y, z, a}): points round each one tested inside the other; the deepest, pushing b
+const BSAMP = (() => { const o = []; for (const za of [-0.58, -0.29, 0, 0.29, 0.58]) for (let k = 0; k < 12; k++) { const t = k * Math.PI / 6; o.push([za, Math.cos(t) * BR, Math.sin(t) * BR]); }
+  for (const za of [-0.6, 0.6]) { o.push([za, 0, 0]); for (let k = 0; k < 6; k++) { const t = k * Math.PI / 3; o.push([za, Math.cos(t) * 0.45, Math.sin(t) * 0.45]); } } return o; })();
+function baleHit(b, o) {
+  let best = null;
+  const one = (q, r, flip) => { const ca = Math.cos(q.a), sa = Math.sin(q.a);
+    for (const [za, xr, yy] of BSAMP) { const px = q.x - sa * za + ca * xr, pz = q.z + ca * za + sa * xr, py = q.y + yy;
+      const h = ptIn(r, px, py, pz); if (!h || (best && h.d <= best.d)) continue;
+      if (flip) { h.n = [-h.n[0], -h.n[1], -h.n[2]]; h.za = -(px - b.x) * Math.sin(b.a) + (pz - b.z) * Math.cos(b.a); }
+      best = h; } };
+  one(o, b, false); one(b, o, true); return best;
+}
+// everything in the world a bale can touch (not the tractor: see kinHit)
+function worldContacts(b) {
+  const out = [], g = ground(b.x, b.z);
+  if (g + BR - b.y > -0.003) out.push({ d: g + BR - b.y, n: [0, 1, 0], kind: 'floor', za: 0 });
+  if (inRect(DECK, b.x, b.z) && b.y > WAGON.y + 0.25) { const d = WAGON.y + BR - b.y; if (d > -0.003) out.push({ d, n: [0, 1, 0], kind: 'floor', za: 0 }); }
+  for (const p of POSTS) { if (Math.abs(p[0] - b.x) > 1.1 || Math.abs(p[1] - b.z) > 1.1) continue; const h = postHit(b, p[0], p[1], p[2], p[3], p[4]); if (h) { h.kind = 'post'; out.push(h); } }
+  for (const o of BALES) { if (o === b || o.st === 'held' || Math.abs(o.x - b.x) > 2.1 || Math.abs(o.z - b.z) > 2.1 || Math.abs(o.y - b.y) > 1.6) continue;
+    const h = baleHit(b, o); if (h) { h.kind = 'bale'; h.o = o; out.push(h); } }
+  return out;
+}
+const toward0 = (v, d) => Math.abs(v) <= d ? 0 : v - Math.sign(v) * d;
+function wake(b) { if (b.st === 'ground') { b.st = 'free'; b.where = 'free'; b.sleepT = 0; } }
+// balanced on a rim (the feeder rail, the wagon edge) with nothing under its middle: which way it goes (where its weight is)
+function rimDir(b) {
+  const fx = b.x - FEEDER.x, fz = b.z - FEEDER.z, fd = Math.hypot(fx, fz);
+  if (fd < FEEDER.r + 1.3) { const s = fd < FEEDER.r ? -1 : 1, l = fd || 1; return [s * fx / l, s * fz / l]; }   // inside the ring -> in, outside -> off
+  const dx = b.x - clamp(b.x, DECK.x0, DECK.x1), dz = b.z - clamp(b.z, DECK.z0, DECK.z1), l = Math.hypot(dx, dz);
+  return l > 1e-6 ? [dx / l, dz / l] : [0, 0];
+}
+function baleSim(b, dt) {
+  const ca = Math.cos(b.a), sa = Math.sin(b.a);
+  b.vy -= 9.8 * dt;
+  if (b.tip) { b.vx += b.tip[0] * dt; b.vz += b.tip[1] * dt; }
+  b.x += b.vx * dt; b.y += b.vy * dt; b.z += b.vz * dt;
+  let sup = false, floor = false, posts = false; const zs = [];
+  for (let it = 0; it < 4; it++) {
+    let moved = false;
+    for (const c of worldContacts(b)) {
+      if (c.n[1] > 0.45 && c.d > -0.003) { sup = true; if (c.kind === 'floor' || (c.kind === 'bale' && c.n[1] > 0.9)) floor = true; else { zs.push(c.za); if (c.kind === 'post') posts = true; } }
+      if (c.d <= 0) continue; moved = true;
+      const vn = b.vx * c.n[0] + b.vy * c.n[1] + b.vz * c.n[2];
+      let k = 1;
+      if (c.kind === 'bale' && loose(c.o) && Math.abs(c.n[1]) < 0.7) {   // a loose bale it runs into gets pushed along too
+        const o = c.o; k = 0.5; wake(o); o.x -= c.n[0] * c.d * 0.5; o.z -= c.n[2] * c.d * 0.5;
+        if (vn < 0) { o.vx -= c.n[0] * -vn * 0.5; o.vz -= c.n[2] * -vn * 0.5; } placeBale(o);
+      }
+      b.x += c.n[0] * c.d * k; b.y += c.n[1] * c.d * k; b.z += c.n[2] * c.d * k;
+      if (vn < 0) { if (vn < -2.2 && c.n[1] > 0.5) thudSound(); const f = k < 1 ? 0.5 : 1; b.vx -= c.n[0] * vn * f; b.vy -= c.n[1] * vn * f; b.vz -= c.n[2] * vn * f; }
+    }
+    if (!moved) break;
+  }
+  if (sup) {
+    // rolling across its axis is easy, sliding along it (or pushing on the flat end) takes a lot of friction
+    let va = -b.vx * sa + b.vz * ca, vr = b.vx * ca + b.vz * sa;
+    const tipping = !floor && zs.length > 0 && (zs.every(z => z > 0.06) || zs.every(z => z < -0.06));
+    if (!tipping) va = toward0(va, 5.4 * dt);
+    vr = toward0(vr, 1.1 * dt);
+    b.vx = vr * ca - va * sa; b.vz = vr * sa + va * ca;
+    b.spin -= vr / BR * dt;
+    // only one end is on something (the rim / an edge): it tips that way and slides off the end its weight is over
+    b.tip = tipping ? [Math.sign(zs[0]) * sa * 4.5, -Math.sign(zs[0]) * ca * 4.5] : null;
+    if (!floor && posts && !tipping) { const p = rimDir(b); b.vx += p[0] * 2.5 * dt; b.vz += p[1] * 2.5 * dt; }
+  } else b.tip = null;
+  const sp = Math.hypot(b.vx, b.vy, b.vz);
+  if (sup && floor && !b.tip && sp < 0.06) { b.sleepT += dt; if (b.sleepT > 0.25) settle(b); } else b.sleepT = 0;
+  placeBale(b);
+}
+function settle(b) {
+  b.st = 'ground'; b.vx = b.vy = b.vz = 0; b.tip = null; b.sleepT = 0;
+  const g = ground(b.x, b.z);
+  b.where = inRect(DECK, b.x, b.z) && b.y > WAGON.y + BR - 0.1 ? 'wagon' : b.y > g + BR + 0.3 ? 'stack' : Math.hypot(b.x - FEEDER.x, b.z - FEEDER.z) < FEEDER.r ? 'feeder' : 'ground';
+  placeBale(b);
+}
+// ---------- bl11: the tractor PUSHES loose bales ----------
+// Rory: "The tractor should be powerful enough to push that bale around, so if you're not quite centred, you just drive a little
+// bit forward and it self-centres the bale." The grapple, the tractor body and a bale on the tines push loose bales out of the way.
+// Pushed on the round side a bale rolls; pushed on the flat end it slides (more work: the tractor slows more). With the tines in
+// under it, the frame pushes it toward the middle of the grapple and squares it up. Stacked bales and bales on the wagon don't move.
+const heldPose = () => ({ x: T.bale.x, y: T.bale.y, z: T.bale.z, a: T.h + (T.ha || 0) });
+function kinHit(b, P, G) {
+  let best = grappleHit(b, P, G.filter(g => g.nm !== 'clamp'), false, null);   // (the top clamp has its own contact stop)
+  for (const [cx, cz, r] of bodyCircles()) { const h = postHit(b, cx, cz, T.y + 0.2, T.y + 1.8, r); if (h && (!best || h.d > best.pen)) best = { pen: h.d, n: h.n, why: 'body' }; }
+  if (T.bale && T.bale.y - BR < b.y) { const h = baleHit(b, heldPose()); if (h && (!best || h.d > best.pen)) best = { pen: h.d, n: h.n, why: 'held' }; }   // (setting one ON a bale is the stack's job)
+  return best;
+}
+function worldPen(b) { let m = 0; for (const c of worldContacts(b)) if (!(c.kind === 'bale' && loose(c.o) && Math.abs(c.n[1]) < 0.7)) m = Math.max(m, c.d); return m; }
+function worldFix(b) {
+  for (let it = 0; it < 3; it++) { let any = false;
+    for (const c of worldContacts(b)) { if (c.d <= 0.001) continue; any = true;
+      if (c.kind === 'bale' && loose(c.o) && Math.abs(c.n[1]) < 0.7) { const o = c.o; wake(o); o.x -= c.n[0] * c.d; o.z -= c.n[2] * c.d; placeBale(o); continue; }   // it shoves the next loose bale along
+      b.x += c.n[0] * c.d; b.y += c.n[1] * c.d; b.z += c.n[2] * c.d; }
+    if (!any) break; }
+}
+// push one bale out of the tractor: 1 = moved, 0 = not touching, -1 = jammed (it can't go anywhere: the tractor must stop)
+function shoveBale(b, P, G, dt) {
+  const x0 = b.x, y0 = b.y, z0 = b.z; let hit = null;
+  for (let it = 0; it < 8; it++) {
+    const k = kinHit(b, P, G);
+    if (!k || k.pen <= PEN_OK * 0.5) break;
+    if (!hit || k.why === 'frame') hit = k;
+    const d = k.pen + 0.002; b.x += k.n[0] * d; b.y += k.n[1] * d; b.z += k.n[2] * d;
+    worldFix(b);
+  }
+  if (!hit) return 0;
+  const k = kinHit(b, P, G);
+  if ((k && k.pen > PEN_OK) || worldPen(b) > 0.03) { b.x = x0; b.y = y0; b.z = z0; placeBale(b); return -1; }
+  wake(b);
+  const vx = (b.x - x0) / dt, vz = (b.z - z0) / dt, sp = Math.hypot(vx, vz), f = sp > 4 ? 4 / sp : 1;
+  if (Math.hypot(b.vx, b.vz) < sp * f) { b.vx = vx * f; b.vz = vz * f; }
+  b.vy = clamp((b.y - y0) / dt, -1, 0.6);
+  shoveBale.n = hit.n; shoveBale.why = hit.why; placeBale(b); return 1;
+}
+function centreBale(b, P, dt) {
+  const ti = tineInfo(b, P); if (ti.ins < 0.15 || !spearOK(b, ti.lz, P, ti.rel)) return;
+  const ds = T.v * dt, nl = ti.lz - Math.sign(ti.lz) * Math.min(Math.abs(ti.lz), 0.9 * ds), [wx, wz] = toWorld(ti.lx, nl), q = Math.PI / 2;
+  b.x = wx; b.z = wz; b.a += clamp(Math.round(ti.rel / q) * q - ti.rel, -0.7 * ds, 0.7 * ds);
+  if ((Math.abs(ti.lz) > 0.08 || squareOff(ti.rel) > 3 * DEG) && now - (centreBale.t ?? -9) > 3) { centreBale.t = now; msg('The frame is pushing the bale to the MIDDLE of the grapple', 1.8); }
+  placeBale(b);
+}
+function shoveAll(dt) {
+  const P = loaderPose(), G = gSegs(T.clampAng, P); let pushed = 0, slide = false, first = false;
+  for (const b of BALES) {
+    if (!loose(b) || Math.hypot(b.x - T.x, b.z - T.z) > 9) continue;
+    const rest = b.st === 'ground', r = shoveBale(b, P, G, dt);
+    if (r <= 0) continue;
+    pushed++; if (rest) first = true;
+    const n = shoveBale.n; if (Math.abs(-n[0] * Math.sin(b.a) + n[2] * Math.cos(b.a)) > 0.6) slide = true;
+    // with the tines in under it the bale sits on them: it is dragged along (it can't roll away) and stops when you stop
+    const ti = tineInfo(b, P); if (ti.ins > 0.1 && spearOK(b, ti.lz, P, ti.rel)) { b.vx = b.vz = 0; slide = true; }
+    if (shoveBale.why === 'frame' && T.v > 0.02) centreBale(b, P, dt);
+  }
+  if (pushed) {
+    if (first && Math.abs(T.v) > 1.5) T.v *= 0.9;   // a 500 kg bale takes a bump to get going
+    const dec = slide ? 0.3 : 0.1, cap = slide ? 1.3 : 2.4;   // the tractor has plenty of push: it just can't go fast with a bale in front
+    T.v -= Math.sign(T.v) * Math.min(Math.abs(T.v), dec * dt);
+    if (Math.abs(T.v) > cap) T.v = Math.sign(T.v) * Math.max(cap, Math.abs(T.v) - 5 * dt);
+    if (T.spearB && T.spearIns >= SPEAR_IN && T.v > 0.05 && now - attMsgT > 2.5) { attMsgT = now; msg('The bale is all the way onto the tines: you are PUSHING it now. STOP and close the CLAMP (C / CLAMP button)', 2.4); }
+  }
+  return pushed;
+}
+// ---------- bl11: the feeder ring is solid for the tractor and the grapple too; stacked / wagon bales are solid for the body ----------
+function feederPen() {
+  if (Math.hypot(T.x - FEEDER.x, T.z - FEEDER.z) > 10) return -1;
+  const P = loaderPose(), c = T.curl * DEG, dx = Math.cos(c), dy = Math.sin(c); let pen = -1;
+  const pt = (u, v, z) => { const lx = P.px + u * dx - v * dy, y = T.y + P.py + u * dy + v * dx, [wx, wz] = toWorld(lx, z);
+    const p = Math.min(0.12 - Math.abs(Math.hypot(wx - FEEDER.x, wz - FEEDER.z) - FEEDER.r), FEEDER.h + 0.06 - y); if (p > pen) pen = p; };
+  for (const z of [-0.55, -0.2, 0.2, 0.55]) for (let k = 0; k <= 9; k++) pt(0.12 + TINE * k / 9, -0.03, z);
+  for (let k = 0; k <= 10; k++) { const z = -0.76 + 1.52 * k / 10; pt(0.12, 0, z); pt(0.12, CL_P[1], z); }
+  for (const z of [-0.5, 0, 0.5]) for (const s of clampSegs(T.clampAng)) for (let k = 0; k <= 4; k++) pt(s[0] + (s[2] - s[0]) * k / 4, s[1] + (s[3] - s[1]) * k / 4, z);
+  return pen;
+}
+function solidPen() {
+  let f = feederPen(), s = 0; solidPen.b = null;
+  for (const [cx, cz, r] of bodyCircles()) f = Math.max(f, FEEDER.r + 0.05 + r - Math.hypot(cx - FEEDER.x, cz - FEEDER.z));
+  for (const b of BALES) { if (!anchored(b) || Math.hypot(b.x - T.x, b.z - T.z) > 6) continue; for (const [cx, cz, r] of bodyCircles()) { const h = postHit(b, cx, cz, T.y + 0.2, T.y + 1.8, r); if (h && h.d > s) { s = h.d; solidPen.b = b; } } }
+  return [f, s];
+}
+// after a drive move: true (and the tractor stops) if it went further into the feeder or a stacked bale. Moving out is always fine.
+function solidBlocked(ox, oz, oh) {
+  const [f1, s1] = solidPen(); if (f1 <= 0 && s1 <= 0.01) return false;
+  const sb = solidPen.b, xn = T.x, zn = T.z, hn = T.h; T.x = ox; T.z = oz; T.h = oh; const [f0, s0] = solidPen(); T.x = xn; T.z = zn; T.h = hn;
+  // already against the feeder: driving so the grapple gets FARTHER from the ring's middle (backing away) is always fine
+  const pinD = () => { const [x, z] = toWorld(loaderPose().px, 0); return Math.hypot(x - FEEDER.x, z - FEEDER.z); }, dNew = pinD(); T.x = ox; T.z = oz; T.h = oh; const dOld = pinD(); T.x = xn; T.z = zn; T.h = hn;
+  const fb = f1 > 0 && f1 > f0 + 1e-6 && !(f0 > 0 && (dNew > dOld + 1e-5) !== (dOld < FEEDER.r)), bb = s1 > 0.01 && s1 > s0 + 1e-6;
+  if (!fb && !bb) return false;
+  const fast = Math.abs(T.v) > 1.0; T.v = 0;
+  if (fast) { bumpSound(); hap('crash'); }
+  if (fb) { if (fast) mistake('HIT THE BALE FEEDER', 'Creep up to the feeder ring slowly. Bump it and you bend the ring (and spook the cattle).'); if (now - attMsgT > 2.5) { attMsgT = now; msg('Against the FEEDER RING: BACK UP (shuttle R), or RAISE the grapple over the rail (1.15 m) first', 2.4); } }
+  else { if (fast) mistake(sb && sb.where === 'wagon' ? 'HIT THE BALES ON THE WAGON' : 'HIT THE BALE STACK', 'Stacked bales and bales on the wagon don\'t move out of your way. Slow down and stop short of them: a knocked bale can roll onto you or someone else.'); if (now - attMsgT > 2.5) { attMsgT = now; msg('That bale is stacked: it won\'t move. BACK UP (shuttle R)', 2.4); } }
+  return true;
+}
+
 // ---------- bl2: the grapple is solid against bales ----------
 // Side view of the attachment (its own frame: u out along the tines, v up) as line segments with a tube radius.
-// A bale is a circle (radius BR) in that view; it overlaps a part when it also overlaps it sideways.
+// A bale is a circle (radius BR) in that view (bl11: a rectangle seen from its flat end); it overlaps a part when it also overlaps it sideways.
 function segDist(px, py, ax, ay, bx, by) {
   const ex = bx - ax, ey = by - ay, l2 = ex * ex + ey * ey;
   const t = l2 ? clamp(((px - ax) * ex + (py - ay) * ey) / l2, 0, 1) : 0;
@@ -468,35 +729,49 @@ function clampTouch(u = HELD_C[0], v = HELD_C[1]) {
   for (let k = 0; k < 30; k++) { const m = (lo + hi) / 2; if (clampCut(m, u, v) > 0) lo = m; else hi = m; }
   return hi;
 }
-// would the tines be spearing this bale the right way? (low, level, lined up, square to it)
-function spearOK(b, lz, P) {
+// would the tines be spearing this bale the right way? (low or through the middle, level, lined up, square to its round side or its flat end)
+function spearOK(b, lz, P, rel = wrapA(b.a - T.h)) {
   const g = ground(b.x, b.z), ph = P.py + T.y - g, by = b.y - g;
-  const rel = b.a - T.h;
-  return Math.abs(lz) <= 0.55 && Math.abs(Math.sin(rel)) <= Math.sin(20 * DEG) && Math.abs(T.curl) <= 22 && ph <= by + 0.35;
+  if (squareOff(rel) > 20 * DEG || Math.abs(T.curl) > 22 || ph > by + TINE_HIGH) return false;
+  if (Math.abs(lz) <= CENTRE_OK) return true;
+  // bl11: LOW tines slide in under a loose bale even when it is well off-centre (then the frame pushes it to the middle)
+  const hz = Math.abs(Math.cos(rel)) * BL / 2 + Math.abs(Math.sin(rel)) * BR;
+  return ph - 0.03 < by - BR + 0.3 && Math.abs(lz) < hz + 0.45 && loose(b);
+}
+// the grapple's parts in the tractor's side view (x forward, y up from the tractor), for clamp angle th
+function gSegs(th = T.clampAng, P = loaderPose()) {
+  const c = T.curl * DEG, dx = Math.cos(c), dy = Math.sin(c), tf = (s) => [P.px + s[0] * dx - s[1] * dy, P.py + s[0] * dy + s[1] * dx, P.px + s[2] * dx - s[3] * dy, P.py + s[2] * dy + s[3] * dx];
+  return [{ segs: clampSegs(th).map(tf), hw: 0.54, r: CL_R, nm: 'clamp' }, { segs: FRAME_SEGS.map(tf), hw: 0.78, r: 0.06, nm: 'frame' }, { segs: TINE_SEGS.map(tf), hw: 0.58, r: 0.03, nm: 'tines' }];
+}
+// one bale against the grapple: the deepest overlap, the part, and the way to push the bale out (n, world)
+function grappleHit(b, P, G, onlyClamp, tinesOK) {
+  const [lx, lz] = toLocal(b.x, b.z);
+  if (lx < P.px - 2.5 || lx > P.px + 4.5) return null;
+  const rel = wrapA(b.a - T.h), Q = baleProf(rel), hz = Math.abs(Math.cos(rel)) * BL / 2 + Math.abs(Math.sin(rel)) * BR, cy = b.y - T.y;
+  const c = Math.cos(T.h), s = Math.sin(T.h); let best = null;
+  for (const part of G) {
+    if (onlyClamp && part.nm !== 'clamp') continue;
+    if (part.nm === 'tines' && (b === T.freeBale || b === tinesOK || spearOK(b, lz, P, rel))) continue;
+    const lat = hz + part.hw - Math.abs(lz); if (lat <= 0) continue;
+    let sd = 1e9, qx = 0, qy = 0;
+    for (const sg of part.segs) { const [d, px, py] = segProf(sg[0] - lx, sg[1] - cy, sg[2] - lx, sg[3] - cy, Q); if (d < sd) { sd = d; qx = px; qy = py; } }
+    const side = part.r - sd; if (side <= 0) continue;
+    let pen, n;
+    if (lat < side) { const sg = Math.sign(lz) || 1; pen = lat; n = [-s * sg, 0, c * sg]; }       // just clipping its side: push it sideways
+    else { const [gx, gy] = gradProf(qx, qy, Q); pen = side; n = [-gx * c, -gy, -gx * s]; }
+    if (!best || pen > best.pen) best = { pen, n, why: part.nm };
+  }
+  return best;
 }
 // deepest overlap of the grapple (frame, tines, clamp at angle th) with any bale. attPen.why = the part that touched.
 function attPen(th = T.clampAng, onlyClamp = false, tinesOK = null) {   // tinesOK = a bale whose tines are let in (bl7)
-  const P = loaderPose(), c = T.curl * DEG, dx = Math.cos(c), dy = Math.sin(c);
-  let pen = -1; attPen.why = ''; attPen.b = null;
-  const cs = clampSegs(th);
-  if (T.bale) { let d = 1e9; for (const s of cs) d = Math.min(d, segDist(T.hc[0], T.hc[1], ...s)); const p = BR + CL_R - d; if (p > pen) { pen = p; attPen.why = 'clampHeld'; attPen.b = T.bale; } }
+  const P = loaderPose(), G = gSegs(th, P);
+  let pen = -1; attPen.why = ''; attPen.b = null; attPen.n = null;
+  if (T.bale) { const Q = baleProf(T.ha || 0), [hu, hv] = T.hc; let d = 1e9; for (const s of clampSegs(th)) d = Math.min(d, segProf(s[0] - hu, s[1] - hv, s[2] - hu, s[3] - hv, Q)[0]); const p = CL_R - d; if (p > pen) { pen = p; attPen.why = 'clampHeld'; attPen.b = T.bale; } }
   for (const b of BALES) {
     if (b.st === 'held') continue;
-    const [lx, lz] = toLocal(b.x, b.z);
-    if (lx < P.px - 2.5 || lx > P.px + 4.5) continue;
-    const rx = lx - P.px, ry = b.y - T.y - P.py;
-    const u = rx * dx + ry * dy, v = -rx * dy + ry * dx;
-    const rel = b.a - T.h, hz = Math.abs(Math.cos(rel)) * BL / 2 + Math.abs(Math.sin(rel)) * BR;
-    const parts = [[cs, 0.54, CL_R, 'clamp']];
-    if (!onlyClamp) {
-      parts.push([FRAME_SEGS, 0.78, 0.06, 'frame']);
-      if (b !== T.freeBale && b !== tinesOK && !spearOK(b, lz, P)) parts.push([TINE_SEGS, 0.58, 0.03, 'tines']);
-    }
-    for (const [segs, hw, r, nm] of parts) {
-      if (Math.abs(lz) >= hz + hw) continue;
-      let d = 1e9; for (const s of segs) d = Math.min(d, segDist(u, v, ...s));
-      const p = BR + r - d; if (p > pen) { pen = p; attPen.why = nm; attPen.b = b; }
-    }
+    const h = grappleHit(b, P, G, onlyClamp, tinesOK);
+    if (h && h.pen > pen) { pen = h.pen; attPen.why = h.why; attPen.b = b; attPen.n = h.n; }
   }
   return pen;
 }
@@ -504,10 +779,9 @@ function attPen(th = T.clampAng, onlyClamp = false, tinesOK = null) {   // tines
 function freeBaleTick() {
   const b = T.freeBale; if (!b) return;
   if (b.st === 'held' || !BALES.includes(b)) { T.freeBale = null; return; }
-  const P = loaderPose(), c = T.curl * DEG, dx = Math.cos(c), dy = Math.sin(c), [lx, lz] = toLocal(b.x, b.z);
-  const rx = lx - P.px, ry = b.y - T.y - P.py, u = rx * dx + ry * dy, v = -rx * dy + ry * dx;
-  const rel = b.a - T.h, hz = Math.abs(Math.cos(rel)) * BL / 2 + Math.abs(Math.sin(rel)) * BR;
-  if (Math.abs(lz) >= hz + 0.58 || BR + 0.03 - segDist(u, v, ...TINE_SEGS[0]) < -0.02) T.freeBale = null;
+  const P = loaderPose(), G = gSegs(T.clampAng, P), [lx, lz] = toLocal(b.x, b.z), rel = wrapA(b.a - T.h);
+  const hz = Math.abs(Math.cos(rel)) * BL / 2 + Math.abs(Math.sin(rel)) * BR, sg = G[2].segs[0], cy = b.y - T.y;
+  if (Math.abs(lz) >= hz + 0.58 || 0.03 - segProf(sg[0] - lx, sg[1] - cy, sg[2] - lx, sg[3] - cy, baleProf(rel))[0] < -0.02) T.freeBale = null;
 }
 const PEN_OK = 0.004;   // a few mm of overlap is allowed (rounding)
 let attMsgT = -9;
@@ -518,9 +792,12 @@ function attBlockedMsg(why, dBoom = 0, dCurl = 0) {
     : why === 'tines' ? (tb ? tineWhy(tb) : 'The tines are against the bale: BACK UP a little (shuttle R)')
     : why === 'clampHeld' ? 'The clamp is tight on the bale'
     : why === 'deeper' ? 'Tines only ' + (Math.floor(Math.max(0, T.spearIns) * 100) / 100).toFixed(2) + ' m in (need ' + SPEAR_IN.toFixed(1) + ' m): drive SLOWLY forward until the bale touches the frame, THEN lift (or back out: shuttle R)'
+    : why === 'offc' ? 'The bale is OFF-CENTRE on the tines: drive SLOWLY forward a little (the frame pushes it to the middle), then clamp'
+    : why === 'feeder' ? 'The grapple is against the FEEDER RING: RAISE it over the rail (1.15 m), or back up (shuttle R)'
     : why === 'ground' ? (dCurl < 0 ? 'The tine tips are on the ground: ' + CURL_BACK + ' or RAISE (I, or the joystick ▼ RAISE) first' : dCurl > 0 ? 'The back of the grapple is on the ground: RAISE the loader a little (I, or the joystick ▼ RAISE)' : 'The tines are on the ground. RAISE (I, or the joystick ▼ RAISE) to lift them')
-    : tb && !T.bale && tb.st === 'ground' && spearBad(tb) > 0 ? tineWhy(tb)
+    : tb && !T.bale && tb.st !== 'held' && spearBad(tb) > 0 ? tineWhy(tb)
     : T.spearB && T.spearIns >= SPEAR_IN ? 'The bale is all the way onto the tines: STOP and close the CLAMP (C / CLAMP button)'
+    : tb && anchored(tb) ? 'That bale is stacked: it won\'t move. BACK UP a little (shuttle R)' + (dBoom < 0 ? ' or RAISE (I, or the joystick ▼ RAISE)' : '')
     : 'The grapple frame is against the bale: BACK UP a little (shuttle R)' + (dBoom < 0 ? ' or RAISE (I, or the joystick ▼ RAISE)' : ''), 2.4);
 }
 
@@ -531,15 +808,21 @@ const baleIn = (b, x, z, r) => b && b.st === 'ground' && Math.hypot(b.x - x, b.z
 const ready = () => ({ t: 'Fasten your SEATBELT (B or the BELT button), take off the PARK BRAKE (Space) and put the SHUTTLE in FORWARD (R)', hint: 'The ROPS (the frame over your seat) only protects you in a rollover if the belt keeps you inside it.', check: () => T.belt && !T.park && T.shut === 1 });
 const park = (where = '') => ({ t: 'Park: LOWER the loader to the ground (K), stop, and set the PARK BRAKE (Space)' + where, hint: 'Never leave a tractor with the loader up: it can drop, and someone could walk under it.', check: () => tineH() < 0.25 && stopped() && T.park });
 const S_spear = (b, nm = 'the bale') => [
-  { t: 'Drive up to ' + nm + ': LOWER the tines to the ground (K) and make them LEVEL (angle near 0°)', hint: 'Tines about 0.1 m, and the GRAPPLE ANGLE picture (left side) green at 0°. Come at the ROUND side of the bale, lined up with its middle, and drive straight at it, slowly.', level: true, ring: () => { const [x, z] = baleApproach(b); return [x, z, 1.6]; }, check: () => tineH() < 0.3 && Math.abs(T.curl) < 8 && Math.hypot(T.x - baleApproach(b)[0], T.z - baleApproach(b)[1]) < 2.5 },
-  { t: 'Drive SLOWLY forward so the tines slide in LOW, under the bottom of ' + nm + ', until it touches the frame', hint: 'The tines go UNDER the bale (into its bottom), not into its middle. Creep in until the bale touches the frame, then stop. Watch the BALE distance readout, the spotter, or press V for the side view.', check: () => T.bale === b || (T.spearB === b && T.spearIns >= SPEAR_IN + 0.15) },
+  // bl11: from any side (round side or flat end), tines low OR at the middle of the bale
+  { t: 'Drive up to ' + nm + ': tines LOW (near the ground) or at the MIDDLE of the bale (about 0.75 m), and LEVEL (angle near 0°)', hint: 'GRAPPLE ANGLE picture (left side) green at 0°. Come at the ROUND side or the FLAT END of the bale, square to it and lined up with its middle, and drive straight at it, slowly. (Not higher than the middle: the tines would push it away.)', level: true, ring: () => { const [x, z] = baleApproach(b); return [x, z, 1.6]; }, check: () => tineH() < 0.9 && Math.abs(T.curl) < 8 && Math.hypot(T.x - baleApproach(b)[0], T.z - baleApproach(b)[1]) < 2.5 },
+  { t: 'Drive SLOWLY forward so the tines slide into ' + nm + ' until it touches the frame', hint: 'Low tines go in UNDER the bottom of the bale; middle tines go straight into it. Creep in until the bale touches the frame, then stop. A little off-centre? Keep creeping: the frame pushes it to the middle. Watch the BALE distance readout, the spotter, or press V for the side view.', check: () => T.bale === b || (T.spearB === b && T.spearIns >= SPEAR_IN + 0.15 && Math.abs(T.spearLz) <= CENTRE_OK) },
   { t: 'CLAMP it: close the top clamp (C or the CLAMP button)', hint: 'The clamp comes down on the top-front of the bale and holds it on the tines, so it can\'t roll off and back down the loader arms onto you.', check: () => T.bale === b && T.clamp && T.clampPos > 0.95 },
   { t: 'Lift it a LITTLE (I) to about knee height (0.3 to 0.8 m) and CURL it back a bit (J)', hint: 'Low and curled back = stable. Tines 0.3 to 0.8 m, angle 5° or more.', check: () => T.bale === b && T.clamp && tineH() > 0.25 && tineH() < 0.9 && T.curl >= 5 },
 ];
 const S_setDown = (where, check, hint) => [
   { t: 'Set it down ' + where + ': LOWER it until the bale sits there, then OPEN the clamp (C) and BACK away', hint: hint || 'Stop first. Let the bale rest, open the clamp, shuttle to reverse (R) and back out slowly.', check },
 ];
-function baleApproach(b) { const d = 4.5, h = b.appH ?? 0; return [b.x - Math.cos(h) * d, b.z - Math.sin(h) * d]; }
+// bl11: where to start from: the nearest of the bale's four sides (two round sides, two flat ends) to the tractor
+function baleApproach(b) {
+  let best = null, bd = 1e9;
+  for (let k = 0; k < 4; k++) { const h = b.a + k * Math.PI / 2, d = 4.5 - (k % 2 ? BR - BL / 2 : 0), p = [b.x - Math.cos(h) * d, b.z - Math.sin(h) * d], e = Math.hypot(p[0] - T.x, p[1] - T.z); if (e < bd) { bd = e; best = p; } }
+  return best;
+}
 const LESSONS = [
   { title: 'Controls tour', start: [0, 0, 0],
     blurb: 'Sit in the tractor. Seatbelt, steering, the shuttle (forward / reverse), the loader joystick (raise, lower, curl, dump), the clamp, the names of the parts, the camera. Then a 3-question quiz.',
@@ -574,7 +857,8 @@ const LESSONS = [
         check: () => { const ok = Math.abs(tineH() - h) < 0.2 && Math.abs(T.curl - a) < 5; L.hold = ok ? L.hold + 1 / 60 : 0; return L.hold > 1; } })) },
   { title: 'Spear and clamp a round bale', start: [-6, 0, 0],
     // bl7 (Rory: "is the intent that I'm going to go under with the tines, or am I going to stick it into the bale?"): say how it is done
-    blurb: 'How a bale grapple picks up a round bale: come at the ROUND side (the curved side, not the flat end), tines FLAT on the ground and lined up with the middle. Drive the tines in LOW, under the bottom of the bale, until the bale touches the frame. Close the top clamp on it, lift a little and curl back. Then back up, set it down and back away. (This grapple is sized for standard 4x5 round bales: 1.2 m wide, 1.5 m across.)',
+    // bl11 (Rory: "bales should be able to be picked up both ways ... with the tines in the middle of the bale or near the bottom")
+    blurb: 'How a bale grapple picks up a round bale: come square at its ROUND side (the curved side) or its FLAT END, tines LEVEL and lined up with the middle. The tines can go in LOW (under the bottom of the bale) or through its MIDDLE (about 0.75 m up). Drive in until the bale touches the frame (a bit off-centre? the frame pushes it to the middle). Close the top clamp on it, lift a little and curl back. Then back up, set it down and back away. (This grapple is sized for standard 4x5 round bales: 1.2 m wide, 1.5 m across.)',
     setup: () => { addBale(6, 0, 0); },
     steps: () => { const b = BALES[0]; return [ready(), ...S_spear(b),
       { t: 'Shuttle to REVERSE (R) and back up 4 metres with it, slowly', hint: 'Keep it low. Look behind with the arrow keys.', check: () => T.bale === b && T.x < -2 },
@@ -609,7 +893,7 @@ const LESSONS = [
     setup: () => { addBale(-12, 10, Math.PI); },
     steps: () => { const b = BALES[0]; return [ready(), ...S_spear(b),
       { t: 'Carry it LOW through the open GATE into the pen (blue ring)', hint: 'The gate is in the middle of the north fence. Slow and straight through it.', ring: [-20.5, 22.5, 3.0], cond: () => T.bale === b },
-      { t: 'Stop near the feeder, raise the bale over the rail (tines over 1.3 m), creep in and drop it INTO the ring', hint: 'Bale over the middle of the ring, open the clamp, back away. (Farmers often cut the net wrap off first: not in this sim.)', check: () => b.st === 'ground' && b.where === 'feeder' && !T.bale && Math.hypot(T.x - b.x, T.z - b.z) > 5 },
+      { t: 'Stop near the feeder, raise the bale over the rail (tines over 1.3 m), creep in and drop it INTO the ring', hint: 'Bale over the MIDDLE of the ring (either way round fits), open the clamp, back away. Drop it on the rail and it tips in or rolls off. (Farmers often cut the net wrap off first: not in this sim.)', check: () => b.st === 'ground' && b.where === 'feeder' && !T.bale && Math.hypot(T.x - b.x, T.z - b.z) > 5 },   // bl11: the ring is solid now: a bale on the rim tips in or rolls off
       { t: 'Lower the loader and back out through the gate to the blue ring', hint: 'Loader down before you travel.', ring: [-19.5, 12, 2.2], cond: () => tineH() < 0.6 },
       park()]; } },
   { title: 'Timed job: field to wagon', start: [26, 0, 0], timer: 420,
@@ -625,8 +909,8 @@ const LESSONS = [
 ];
 
 function resetTractor(x, z, h) {
-  if (T.bale) { const b = T.bale; T.bale = null; b.st = 'ground'; b.y = ground(b.x, b.z) + BR; placeBale(b); }
-  Object.assign(T, { x, z, h, v: 0, steer: 0, pitch: 0, roll: 0, tipped: false, tipT: 0, risk: 0, aLat: 0, boom: A_MIN, curl: 0, clamp: false, clampPos: 0, clampAng: CL_OPEN, clampStop: false, freeBale: null, wobble: 0 });
+  if (T.bale) { const b = T.bale; T.bale = null; b.a = T.h + (T.ha || 0); b.st = 'free'; b.where = 'free'; b.vx = b.vy = b.vz = 0; b.sleepT = 0; placeBale(b); }   // bl11: it drops and settles
+  Object.assign(T, { rollIn: null, x, z, h, v: 0, steer: 0, pitch: 0, roll: 0, tipped: false, tipT: 0, risk: 0, aLat: 0, boom: A_MIN, curl: 0, clamp: false, clampPos: 0, clampAng: CL_OPEN, clampStop: false, freeBale: null, wobble: 0 });
   T.boom = boomForHeight(0.1); T.y = ground(x, z); camSnap = true;
 }
 function boomForHeight(hgt) { let lo = A_MIN, hi = A_MAX; for (let k = 0; k < 30; k++) { const m = (lo + hi) / 2; if (loaderPose(m, 0).low < hgt) lo = m; else hi = m; } return lo; }
@@ -922,7 +1206,7 @@ function step(dt) {
   const rate = loaded() ? 0.8 : 1;
   const b0 = T.boom, c0 = T.curl;
   freeBaleTick(); spearScan();
-  const pen0 = attPen(), bb0 = T.bale ? baleBottom() : 0;
+  const pen0 = attPen(), bb0 = T.bale ? baleBottom() : 0, fpen0 = feederPen();
   // bl7 (Rory, Dec 4 2026: "I got in a situation where it wouldn't move one way or the other. It said that I should tilt the
   // level of the bucket."): raise / lower and curl / dump are now checked ONE AT A TIME (a 45° push that is blocked one way
   // still does the other), and a move is only stopped if it cuts DEEPER into a bale or the ground. Moves out are always fine.
@@ -933,9 +1217,16 @@ function step(dt) {
     if (loaderPose().low < 0.03 && loaderPose().low < loaderPose(ob, oc).low - 1e-6) return undo(T.bale || nc === oc ? null : 'ground');
     // bl2: lifting / curling back with the tines IN a bale takes the bale with it (only once they are far enough in)
     if (!T.bale && T.spearB && (nb > ob + 1e-7 || nc > oc + 1e-7)) {
-      if (T.spearIns >= SPEAR_IN) { T.boom = ob; T.curl = oc; pick(T.spearB); T.boom = nb; T.curl = nc; }
-      // bl7: only partly in: the loader still moves (never stuck); a loose bale just rolls a little ahead of the tines
-      else { const sb = T.spearB, i0 = T.spearIns; if (!nudgeBale(sb, null, i0)) return undo('deeper'); attBlockedMsg('deeper'); }
+      const sb = T.spearB, ins = T.spearIns, cen = Math.abs(T.spearLz) <= CENTRE_OK;
+      if (ins >= SPEAR_IN && cen) { T.boom = ob; T.curl = oc; pick(sb); T.boom = nb; T.curl = nc; }
+      // bl11: a bottom bale with another one stacked on it can't be rolled about
+      else if (anchored(sb) && sb.where !== 'stack' && sb.where !== 'wagon') return undo('deeper');
+      // bl11: off-centre on the outer tines -> it tips off the side
+      else if (ins >= SPEAR_IN) rollOff(sb, 'side', ins);
+      // bl11 (Rory): clamp CLOSED on it but the tines not in far enough -> it rolls BACK onto the tines against the frame
+      else if (T.clamp && T.clampStop && (attPen(T.clampAng - 0.04, true), attPen.b === sb)) { T.boom = ob; T.curl = oc; rollBack(sb, ins); T.boom = nb; T.curl = nc; }
+      // bl11 (Rory): clamp OPEN, only the tine tips under it -> it rolls FORWARD off the tips and drops
+      else rollOff(sb, 'front', ins);
     }
     if (T.bale) { positionHeld();
       if (baleBlocked() && !T.wasBlocked) { const w = baleBlocked.why; undo(null); if (nb > ob + 1e-7 && now - attMsgT > 2.5) { attMsgT = now; msg(w + ': BACK UP a little (shuttle R), raise it, then creep in', 2.4); } return false; }
@@ -951,9 +1242,13 @@ function step(dt) {
       if (p1 > PEN_OK && p1 > pen0 + 1e-6 && w === 'tines' && attPen.b && spearBad(attPen.b, nb, nc) < spearBad(attPen.b, ob, oc) - 1e-6) { p1 = attPen(T.clampAng, false, attPen.b); w = attPen.why; }
       // bl7: a bale sitting loose on the ground just gets nudged (rolls a few cm) when the tines / frame lift or curl
       // against its side, instead of locking the loader. Bales on the stack, the wagon or in the feeder stay put.
-      if (p1 > PEN_OK && p1 > pen0 + 1e-6 && attPen.b && nudgeBale(attPen.b, Math.max(pen0, PEN_OK) + 1e-6)) { p1 = attPen(); w = attPen.why; }
+      // bl11: a LOOSE bale the grapple moves against gets pushed (rolls / slides) instead of locking the loader. Stacked bales stay put.
+      if (p1 > PEN_OK && p1 > pen0 + 1e-6 && attPen.b && loose(attPen.b) && shoveBale(attPen.b, loaderPose(), gSegs(T.clampAng), 1 / 60) > 0) { p1 = attPen(); w = attPen.why; }
       if (p1 > PEN_OK && p1 > pen0 + 1e-6) return undo(w || 'frame');
     }
+    // bl11: the feeder ring is solid: the grapple can't be lowered / curled into its wall (moving out is fine)
+    // (only LOWERING and DUMPING can push into its wall; raising and curling back always lift away from it)
+    if (nb < ob - 1e-7 || nc < oc - 1e-7) { const fp = feederPen(); if (fp > 0 && fp > fpen0 + 1e-6) return undo('feeder'); }
     return true;
   };
   const nb = clamp(T.boom + I.lift * 17 * DEG * rate * dt, A_MIN, A_MAX), nc = clamp(T.curl + I.crl * 45 * rate * dt, C_MIN, C_MAX);
@@ -973,7 +1268,7 @@ function step(dt) {
     }
     T.clampAng = a1;
     // bl2: the clamp closing down on a bale that is well onto the tines -> now you have it
-    if (T.clampStop && !T.bale && T.spearB) { attPen(a1 - 0.02, true); if (attPen.b === T.spearB) { if (T.spearIns >= SPEAR_IN) pick(T.spearB); else attBlockedMsg('deeper'); } }
+    if (T.clampStop && !T.bale && T.spearB) { attPen(a1 - 0.02, true); if (attPen.b === T.spearB) { if (T.spearIns >= SPEAR_IN && Math.abs(T.spearLz) <= CENTRE_OK) pick(T.spearB); else attBlockedMsg(T.spearIns >= SPEAR_IN ? 'offc' : 'deeper'); } }
     T.clampPos = T.clamp && (T.clampStop || a1 <= CL_SHUT + 1e-6) ? 1 : clamp((CL_OPEN - a1) / (CL_OPEN - CL_SHUT), 0, 0.99);
   }
   if (T.bale && !T.clamp && T.boom > b0 + 1e-6 && baleBottom() > 0.35) T.liftedOpen = true; else T.liftedOpen = false;
@@ -1003,9 +1298,10 @@ function step(dt) {
   const ox = T.x, oz = T.z, oh = T.h;
   T.h += T.v * curv * dt;
   T.x += Math.cos(T.h) * T.v * dt; T.z += Math.sin(T.h) * T.v * dt;
-  if (collide()) { T.x = ox; T.z = oz; T.h = oh; }
+  if (collide() || solidBlocked(ox, oz, oh)) { T.x = ox; T.z = oz; T.h = oh; }
   // bl2: driving the grapple into a bale (except the tines spearing it the right way) stops the tractor
-  else { const p1 = attPen(); if (p1 > PEN_OK) { const w = attPen.why, wb = attPen.b, xn = T.x, zn = T.z, hn = T.h; T.x = ox; T.z = oz; T.h = oh; const p0 = attPen();
+  // bl11: ...but LOOSE bales are pushed out of the way first (shoveAll); only stacked / jammed ones stop it
+  else { shoveAll(dt); const p1 = attPen(); if (p1 > PEN_OK) { const w = attPen.why, wb = attPen.b, xn = T.x, zn = T.z, hn = T.h; T.x = ox; T.z = oz; T.h = oh; const p0 = attPen();
     // bl7: backing AWAY from a bale (the grapple pin gets farther from its middle) is always allowed, even at a bad angle
     const away = wb && T.v < 0 && (() => { const P = loaderPose(), d = () => { const [lx, lz] = toLocal(wb.x, wb.z); return Math.hypot(lx - P.px, lz); }, d0 = d(); T.x = xn; T.z = zn; T.h = hn; const d1 = d(); T.x = ox; T.z = oz; T.h = oh; return d1 > d0 + 1e-5; })();
     if (p1 > p0 + 1e-6 && !away) { if (Math.abs(T.v) > 1.2) bumpSound(); T.v = 0; attBlockedMsg(w); } else { T.x = xn; T.z = zn; T.h = hn; } } }
@@ -1024,7 +1320,7 @@ function step(dt) {
   // the bale on the tines, the worker, cones, bales in the way
   spearScan(); bales(dt);
   if (T.bale) { if (baleBlocked() && !T.wasBlocked) { T.x = ox; T.z = oz; T.h = oh; T.v = 0; positionHeld(); msg(baleBlocked.why, 1.6); } T.wasBlocked = !!baleBlocked(); } else T.wasBlocked = false;
-  worker(dt); pushBales(); spotterStep(dt);
+  worker(dt); spotterStep(dt);
   safety(dt); lessonTick(dt);
 }
 function rollover(sd) {
@@ -1053,12 +1349,6 @@ function collide() {
   if (inRect({ x0: WAGON.x0, x1: WAGON.x1, z0: WAGON.z0, z1: WAGON.z1 }, fx, fz) && P.low + T.y < WAGON.y - 0.05 && T.v > 0) { T.v = 0; msg('Raise the bale over the deck first', 1.5); return true; }
   return false;
 }
-function pushBales() {
-  for (const b of BALES) {
-    if (b.st === 'held' || b.where === 'stack' || b.where === 'wagon') continue;
-    for (const [cx, cz, r] of bodyCircles()) { const dx = b.x - cx, dz = b.z - cz, d = Math.hypot(dx, dz), m = r + BR; if (d < m && d > 0.01) { b.x += dx / d * (m - d); b.z += dz / d * (m - d); b.y = ground(b.x, b.z) + BR; placeBale(b); } }
-  }
-}
 // a held bale can't go through the wagon deck, the top of a bale, or the feeder rail: raise it first
 function positionHeld() {
   const b = T.bale; if (!b) return; const P = loaderPose(), c = T.curl * DEG, dx = Math.cos(c), dy = Math.sin(c), [u, v] = T.hc;
@@ -1066,8 +1356,8 @@ function positionHeld() {
 }
 function baleBlocked() {
   const b = T.bale; if (!b) return false; const bot = baleBottom();
-  const d = Math.hypot(b.x - FEEDER.x, b.z - FEEDER.z);
-  if (Math.abs(d - FEEDER.r) < BR && bot < FEEDER.h) { baleBlocked.why = 'Lift the bale over the feeder rail (about 1.15 m)'; return true; }
+  // bl11: against the feeder ring's posts (whichever way round the bale is held)
+  if (Math.hypot(b.x - FEEDER.x, b.z - FEEDER.z) < FEEDER.r + 1.1 && bot < FEEDER.h + 0.05) { const hp = heldPose(); for (const p of POSTS) if (p[5] === 'feeder') { const h = postHit(hp, p[0], p[1], p[2], p[3], p[4]); if (h && h.d > 0.01) { baleBlocked.why = 'Lift the bale over the feeder rail (about 1.15 m)'; return true; } } }
   if (overSupport(b) && bot < supportGap(b) - 0.05) { baleBlocked.why = 'Raise the bale above it first'; return true; }
   return false;
 }
@@ -1230,7 +1520,7 @@ const WALK_RMIN = 4.2, WALK_RMAX = 16;
 const WALK = { on: false, a: 0.35, r: 7, pitch: 0, checks: [], prevView: 'cab', auto: 0 };
 const WALK_CHECKS = [
   { a: 0, name: 'Front: grille, headlights, front weights', fact: 'The front weights (iron "suitcase" weights) help the front tires grip and steer. With a loader, the heavy job of balancing a bale is done by the ballast on the BACK.' },
-  { a: 0.75, name: 'Bale grapple: tines and top clamp', fact: 'Sized for 4x5 round bales (1.2 m wide, 1.5 m across). The 4 flat steel tines slide in LOW under the round side of the bale, and the top clamp comes down on the top-front of it, so the bale can\'t roll back down the loader arms onto the cab.' },
+  { a: 0.75, name: 'Bale grapple: tines and top clamp', fact: 'Sized for 4x5 round bales (1.2 m wide, 1.5 m across). The 4 flat steel tines slide in under the bale (low, or through its middle, from the round side or the flat end), and the top clamp comes down on the top-front of it, so the bale can\'t roll back down the loader arms onto the cab.' },
   { a: 1.55, name: 'Loader arms and hydraulic cylinders', fact: 'Oil pushed at very high pressure (about 200 times the air pressure in a car tire) moves the cylinders. Never check for a leak with your hand: a pinhole jet of oil can go through skin.' },
   { a: 2.35, name: 'Cab, ROPS and seatbelt', fact: 'The ROPS (Roll-Over Protective Structure) is the strong frame around the seat. It only protects you if the seatbelt keeps you inside it.' },
   { a: Math.PI, name: 'Back: ballast, 3-point hitch, PTO', fact: 'The PTO shaft can spin 540 times a minute. It can grab a sleeve or a drawstring in a split second: stay away while it turns.' },
@@ -1317,8 +1607,8 @@ const VOC = { on: false, touched: false, els: [] };
 const VOCAB = [
   ['Loader boom', 'The two long arms that lift the attachment up and down.', () => TR.boom, [1.6, 0.25, 0.62]],
   ['Hydraulic cylinders', 'Oil under pressure pushes these rods out to lift the boom, tilt the attachment and close the clamp.', () => TR.cyl[0], [0, 0.1, 0]],
-  ['Bale grapple (attachment)', 'The tool on the front of the loader for round bales: tines + top clamp. Farmers buy (or build) one to fit their bales: this one is sized for standard 4x5 round bales (1.2 m wide, 1.5 m across): 1.5 m wide, 1.25 m tines. It picks a bale up from its ROUND side. Swaps with a bucket or pallet forks.', () => TR.att, [0.15, 0.62, -0.75]],
-  ['Grapple tines', 'The long steel tines. Keep them FLAT and LOW: they slide in under the bottom of the bale\'s round side, not into its middle.', () => TR.tineMid, [0, 0, 0]],
+  ['Bale grapple (attachment)', 'The tool on the front of the loader for round bales: tines + top clamp. Farmers buy (or build) one to fit their bales: this one is sized for standard 4x5 round bales (1.2 m wide, 1.5 m across): 1.5 m wide, 1.25 m tines. It picks a bale up from its ROUND side or its FLAT END. Swaps with a bucket or pallet forks.', () => TR.att, [0.15, 0.62, -0.75]],
+  ['Grapple tines', 'The long steel tines. Keep them LEVEL: they slide in LOW under the bottom of the bale, or through its MIDDLE (not higher), from its round side or its flat end.', () => TR.tineMid, [0, 0, 0]],
   ['Top clamp', 'Closes down on the top-front of the bale so it can\'t roll off or back down the arms. Close it BEFORE you lift.', () => TR.clamp, [0.85, 1.08, 0.5]],
   ['Quick-attach', 'The plate that lets you change attachments quickly. Make sure its pins are locked!', () => TR.qa, [0, -0.1, -0.7]],
   ['ROPS', 'Roll-Over Protective Structure: the strong frame over the seat. With the seatbelt on, it keeps you alive in a rollover.', () => TR.rops, [0, 0.1, 0]],
@@ -1460,7 +1750,7 @@ function nearBale() {
   if (!best) return null;
   const { b, ti } = best, g = ground(b.x, b.z), ph = P.py + T.y - g, by = b.y - g;
   const tipGap = ti.ins > -9 ? -ti.ins : ti.u - BR - (0.12 + TINE);
-  return { id: b.id, gap: Math.max(0, ti.gap), tipGap, ins: Math.max(0, ti.ins), lz: ti.lz, rel: ti.rel, tineAbove: ph - 0.03 - by, highOK: ph <= by + 0.35, levelOK: Math.abs(T.curl) <= 22, squareOK: Math.abs(Math.sin(ti.rel)) <= Math.sin(20 * DEG) };
+  return { id: b.id, gap: Math.max(0, ti.gap), tipGap, ins: Math.max(0, ti.ins), lz: ti.lz, rel: ti.rel, tineAbove: ph - 0.03 - by, highOK: ph <= by + TINE_HIGH, levelOK: Math.abs(T.curl) <= 22, squareOK: squareOff(ti.rel) <= 20 * DEG, end: ti.end };
 }
 
 // ---------- the BALE distance readout (stands in for the two-eyed depth sense a real driver has) ----------
@@ -1478,10 +1768,10 @@ function readoutTick() {
   if (n.tipGap > 0) set('brD', 'Bale: ' + n.tipGap.toFixed(1) + ' m', n.tipGap < 1 ? 'warn' : '');
   else set('brD', 'Tines in: ' + n.ins.toFixed(1) + ' m' + (full ? ' ✓' : ''), full ? 'ok' : 'warn');
   if (!n.levelOK) set('brH', 'Height: tilt LEVEL (' + Math.round(T.curl) + '°)', 'bad');
-  else if (!n.highOK) set('brH', 'Height: ▼ lower ' + Math.max(0.1, n.tineAbove + 0.03 - 0.32).toFixed(1) + ' m', 'bad');
-  else set('brH', 'Height: ' + Math.abs(n.tineAbove).toFixed(1) + ' m ' + (n.tineAbove < 0 ? 'below' : 'above') + ' centre ✓', 'ok');
+  else if (!n.highOK) set('brH', 'Height: ▼ lower ' + Math.max(0.1, n.tineAbove + 0.03 - TINE_HIGH).toFixed(1) + ' m (to the middle or lower)', 'bad');
+  else set('brH', 'Height: ' + (n.tineAbove < -0.45 ? 'LOW (under the bottom)' : 'MIDDLE of the bale') + ' ✓', 'ok');   // bl11: both work
   const sd = Math.abs(n.lz);
-  set('brS', 'Side: ' + (sd < 0.05 ? 'centred' : (n.lz > 0 ? '▶ ' : '◀ ') + sd.toFixed(1) + ' m') + (n.squareOK ? '' : ' · turn square') + (sd <= 0.2 && n.squareOK ? ' ✓' : ''), sd <= 0.2 && n.squareOK ? 'ok' : sd <= 0.55 && n.squareOK ? 'warn' : 'bad');
+  set('brS', 'Side: ' + (sd < 0.05 ? 'centred' : (n.lz > 0 ? '▶ ' : '◀ ') + sd.toFixed(1) + ' m') + (n.squareOK ? (n.end ? ' · flat end' : '') : ' · turn square') + (sd <= 0.2 && n.squareOK ? ' ✓' : ''), sd <= 0.2 && n.squareOK ? 'ok' : sd <= 0.55 && n.squareOK ? 'warn' : 'bad');
 }
 
 // ---------- bl7: GRAPPLE ANGLE gauge (Rory, Dec 4 2026: "It's really hard to see the percent level on the bucket") ----------
@@ -1721,7 +2011,9 @@ const LOADER = window.LOADER = {
     bale: T.bale ? T.bale.id : null, risk: T.risk, roll: T.roll, tipped: T.tipped, lesson: L.n, on: L.on, step: L.step, steps: L.steps.length, ri: L.ri,
     stepText: L.steps[L.step] ? txt(L.steps[L.step].t) : '', done: L.done, mistakes: MISTAKES.map(m => m.title), view: viewMode, vocab: VOC.on, pad: PAD.on, padActive: PAD.active,
     touch: document.body.classList.contains('touch'), quiz: !$('quiz').hidden, rollCard: !$('rollCard').hidden, joy: [I.jx, I.jy], now }),
-  bales: () => BALES.map(b => ({ id: b.id, x: b.x, z: b.z, y: b.y, st: b.st, where: b.where, appH: b.appH })),
+  bales: () => BALES.map(b => ({ id: b.id, x: b.x, z: b.z, y: b.y, a: b.a, st: b.st, where: b.where, appH: b.appH, v: Math.hypot(b.vx, b.vz), spin: b.spin })),
+  baleSet: (id, o) => { const b = BALES[id]; Object.assign(b, o); if (b.st !== 'held') placeBale(b); },   // bl11 test hook
+  physics: () => ({ feeder: feederPen(), anchored: BALES.map(anchored), spearLz: T.spearLz, rollIn: T.rollIn ?? null, ha: T.bale ? T.ha : null, hc: T.bale ? T.hc : null, msg: $('msg').hidden ? '' : $('msg').textContent }),
   addBale: (x, z, h = 0, y = null) => addBale(x, z, h, y).id,
   pickInfo: () => { const P = loaderPose(); return BALES.map(b => { const [lx, lz] = toLocal(b.x, b.z); return { id: b.id, st: b.st, lx, lz, near: lx - BR - (P.px + 0.15), by: b.y - ground(b.x, b.z), ph: P.py + T.y - ground(b.x, b.z) }; }); },
   timer: (t) => { L.timer = t; },
@@ -1730,7 +2022,7 @@ const LOADER = window.LOADER = {
   worker: () => WK.on ? [WK.x, WK.z] : null,
   lessons: LESSONS.length - 1,
   // bl7 test hooks: save / restore the whole tractor + bales (to try each joystick move from the same spot)
-  snap: () => ({ T: { ...T }, B: BALES.map(b => ({ x: b.x, z: b.z, y: b.y, a: b.a, st: b.st, where: b.where })), now }),
+  snap: () => ({ T: { ...T, hc: T.hc ? T.hc.slice() : T.hc }, B: BALES.map(b => ({ x: b.x, z: b.z, y: b.y, a: b.a, st: b.st, where: b.where, vx: b.vx, vy: b.vy, vz: b.vz, spin: b.spin, sleepT: b.sleepT, tip: b.tip })), now }),
   restore: (s) => { now = s.now; attMsgT = -9; Object.assign(T, s.T); s.B.forEach((o, i) => { const b = BALES[i]; if (!b) return; Object.assign(b, o); if (b.st !== 'held') placeBale(b); }); if (T.bale) positionHeld(); },
 };
 
