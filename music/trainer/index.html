@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- MUSIC TRAINER - SIMULATOR PAGE - V8 (Program MT-8, DRAFT, Dec 5 2026; V8: renamed from Carol Trainer and moved to /music/trainer/ (/music/carols/ forwards here); after each sung, hummed or whistled song: octave/key tip and voice type (Bass to Soprano; informal whistling labels) with most comfortable notes; V7: Start / Stop / Again button inside the words band, shorter pictures with the phone sideways; V6: Humming added (own range and octave); V5: score history per song (better/worse than last round, best, average), small Range button on the song screen (Start cancels it), Octave buttons so a teacher can pick the octave; V4: words sit between the two pictures, live dot on the music staff shows the note you are making (green on, red off, high or low); V3: Find my range (middle, low, high) for whistling and singing, each song placed in the octave/key that fits that range; V2: Fun level plays the tune in your earbuds to sing/whistle/play along with, guide volume slider)
+<!-- MUSIC TRAINER - SIMULATOR PAGE - V9 (Program MT-9, DRAFT, Dec 5 2026; V9: end-of-song pop-up window (score as a fraction and %, octave/key tip, Try again / Next song / Pick another song, ✕ to close); V8: renamed from Carol Trainer and moved to /music/trainer/ (/music/carols/ forwards here); after each sung, hummed or whistled song: octave/key tip and voice type (Bass to Soprano; informal whistling labels) with most comfortable notes; V7: Start / Stop / Again button inside the words band, shorter pictures with the phone sideways; V6: Humming added (own range and octave); V5: score history per song (better/worse than last round, best, average), small Range button on the song screen (Start cancels it), Octave buttons so a teacher can pick the octave; V4: words sit between the two pictures, live dot on the music staff shows the note you are making (green on, red off, high or low); V3: Find my range (middle, low, high) for whistling and singing, each song placed in the octave/key that fits that range; V2: Fun level plays the tune in your earbuds to sing/whistle/play along with, guide volume slider)
      One app for whistling, singing, guitar, ukulele (high G, low G, baritone) and piano.
      Play along (moves with the music, Fun / Practice / Expert) or Hear it, then play it (echo, optional by-ear).
      Melodies and lyrics come from /music/songs.js (all public domain). No outside code: Web Audio + microphone only.
@@ -61,6 +61,11 @@ select{min-height:44px;border-radius:10px;padding:6px 10px;background:var(--pane
 .box span,.box small{font-size:13px;color:var(--dim)}
 #status{text-align:center;font-size:clamp(20px,4.5vw,28px);font-weight:600;min-height:1.5em;margin:4px 0 4px}
 #summary{border:2px solid var(--gold)}
+#summary.pop{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(580px,94vw);max-height:88vh;overflow:auto;z-index:60;margin:0;box-shadow:0 12px 40px rgba(0,0,0,.6);animation:sPop .25s ease-out}
+@keyframes sPop{from{opacity:0;transform:translate(-50%,-46%) scale(.94)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+#sumBack{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:59}
+.sX{position:sticky;top:0;float:right;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:18px;cursor:pointer}
+.sScore{display:flex;align-items:baseline;justify-content:center;gap:10px;margin:6px 0 0}.sScore b{font-size:34px;color:var(--gold)}.sScore span{color:var(--dim)}
 #bAgain{position:absolute;left:6px;top:50%;transform:translateY(-50%);min-height:40px;padding:4px 12px;border-radius:999px;border:0;background:var(--gold);color:#1b1400;font-weight:700;font-size:15px;cursor:pointer;z-index:2}
 @media (max-height:520px) and (orientation:landscape){header{padding:6px max(4vw,14px) 0}h1{font-size:24px}.pn{display:none}.fig{margin:4px 0}}
 #bAgain.on{background:var(--red);color:#fff}
@@ -81,7 +86,7 @@ footer{font-size:13px;color:var(--dim);padding-bottom:30px}
 </style>
 </head>
 <body>
-<header><h1>Music Trainer</h1><span class="pn">Program MT-8 · whistle, hum, sing, guitar, ukulele or piano</span></header>
+<header><h1>Music Trainer</h1><span class="pn">Program MT-9 · whistle, hum, sing, guitar, ukulele or piano</span></header>
 
 <!-- ============ START SCREEN ============ -->
 <div class="wrap" id="listView">
@@ -150,7 +155,8 @@ footer{font-size:13px;color:var(--dim);padding-bottom:30px}
   <button class="btn" id="bNote">🔊 Hear this note</button>
   <button class="btn" id="bNext">Next song →</button>
  </div>
- <div class="card" id="summary" hidden></div>
+ <div id="sumBack" hidden></div>
+ <div class="card" id="summary" role="dialog" aria-modal="true" aria-label="Song results" hidden></div>
  <details>
   <summary>Settings</summary>
   <div class="grid">
@@ -356,7 +362,7 @@ function openSong(i){S.song=i;listOpen=false;$('listView').hidden=true;$('traine
 function showList(){stop();RG.on=false;rangeHome();listOpen=true;$('trainer').hidden=true;$('listView').hidden=false;window.scrollTo(0,0)}
 $('bList').onclick=showList;$('bNext').onclick=()=>openSong((S.song+1)%SONGS.length);
 function reset(){stop();octMove(0);S.vs=[];S.notes.forEach(n=>{n.res=0;n.on=0;n.tot=0;n.cs=0;n.ct=0});S.idx=0;S.pos=-0.001;S.disp=S.notes[0]?S.notes[0].b:0;S.trail=[];S.done=false;
- $('summary').hidden=true;$('bStart').textContent='▶ Start';$('bStart').classList.remove('on');
+ sumClose();$('bStart').textContent='▶ Start';$('bStart').classList.remove('on');
  setStatus(stream?'Press ▶ Start':'Turn on the microphone (☰ Song list), then press ▶ Start');updRead()}
 function fillViewSel(){const vs=I().views;[0,1].forEach(k=>{const opts=(k?vs.concat('none'):vs);$('v'+k).innerHTML=opts.map(v=>`<option value="${v}">${VIEWN[v]}</option>`).join('');
   if(!opts.includes(S.views[k]))S.views[k]=I().def[k];$('v'+k).value=S.views[k]});layout()}
@@ -426,13 +432,21 @@ function finish(){if(S.done)return;S.done=true;S.running=false;S.phase='idle';$(
  const N=S.notes.length,h=S.notes.filter(n=>n.res==1).length,pct=Math.round(100*h/N);
  const tc=S.notes.reduce((a,n)=>a+n.ct,0),avg=tc?S.notes.reduce((a,n)=>a+(S.mode=='play'?n.cs:n.cs*n.ct),0)/tc:null;
  const next=S.lv=='fun'&&pct>=80?'Try <b>Practice</b> level next.':S.lv=='practice'&&pct>=85?'You could try <b>Expert</b>.':pct<50?'Try a slower tempo (Settings) or <b>Hear it, then play it</b>.':'Keep practising to push that number up.';
- const vr=I().kind=='voice'?voiceReport(h,N):'';
- $('summary').innerHTML=`<h3>🎵 Done!</h3><p style="margin:4px 0;font-size:18px"><b>${h} of ${N}</b> notes on pitch (<b>${pct}%</b>) at <b>${LV[S.lv].name}</b> level.</p>`+
-  (avg!=null?`<p style="margin:4px 0">On average you were <b>${Math.round(avg)} cents</b> off, which is about <b>${Math.round(avg)}% of a half step</b>. ${avg<=10?'That is very close.':avg<=25?'Pretty close.':avg<=50?'Getting there.':'Lots of room to grow.'}</p>`:'')+
-  saveRound(pct,avg)+vr+`<p class="lead" style="margin:4px 0">${next}</p><div class="row"><button class="btn big" id="sAgain">↻ Try again</button><button class="btn" id="sNext">Next song →</button></div>`;
- $('summary').hidden=false;$('sAgain').onclick=start;voiceWire();$('sNext').onclick=()=>openSong((S.song+1)%SONGS.length);
+ const vr=I().kind=='voice'?voiceReport(h,N):{tip:'',body:''};
+ const cents=avg!=null?`<p style="margin:4px 0">On average you were <b>${Math.round(avg)} cents</b> off, which is about <b>${Math.round(avg)}% of a half step</b>. ${avg<=10?'That is very close.':avg<=25?'Pretty close.':avg<=50?'Getting there.':'Lots of room to grow.'}</p>`:'';
+ $('summary').innerHTML=`<button class="sX" id="sClose" aria-label="Close">✕</button><h3 style="margin:2px 0">🎵 Done! <span class="lead" style="font-size:15px;font-weight:400">${SONGS[S.song].n}</span></h3>
+<div class="sScore"><b>${h} / ${N}</b><span>notes on pitch</span><b>${pct}%</b></div>
+<p class="lead" style="margin:2px 0 6px;text-align:center">${LV[S.lv].name} level · ${next}</p>`+vr.tip+
+  `<div class="row" style="justify-content:center"><button class="btn big" id="sAgain">↻ Try again</button><button class="btn" id="sNext">Next song →</button><button class="btn" id="sPick">☰ Pick another song</button></div>`+
+  vr.body+`<details class="vt"><summary>This round in detail</summary>${cents}${saveRound(pct,avg)}</details>`;
+ sumOpen();$('sAgain').onclick=()=>{sumClose();start()};voiceWire();$('sNext').onclick=()=>{sumClose();openSong((S.song+1)%SONGS.length)};
+ $('sPick').onclick=()=>{sumClose();showList()};$('sClose').onclick=sumClose;
  setStatus(`${pct}% on pitch`,'var(--gold)');showHist();updRead()}
 
+function sumOpen(){const m=$('summary');m.hidden=false;m.classList.add('pop');$('sumBack').hidden=false;m.scrollTop=0;setTimeout(()=>$('sAgain')&&$('sAgain').focus(),50)}
+function sumClose(){$('summary').hidden=true;$('summary').classList.remove('pop');$('sumBack').hidden=true}
+addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('summary').hidden)sumClose()});
+$('sumBack').onclick=sumClose;
 // ---------- after the song: octave tip + voice type ----------
 const VT=[{n:'Bass',lo:40,hi:64,c:50},{n:'Baritone',lo:45,hi:69,c:55},{n:'Tenor',lo:48,hi:72,c:59},
  {n:'Alto',lo:53,hi:77,c:64},{n:'Mezzo-soprano',lo:57,hi:81,c:67},{n:'Soprano',lo:60,hi:84,c:71}];
@@ -460,8 +474,8 @@ function voiceReport(h,N){
   const t=tgt(n),p=t+12*Math.round((us[us.length>>1]-t)/12),c=V.n[p]||[0,0];c[0]+=n.res==1?1:0;c[1]++;V.n[p]=c});
  if(S.vs.length)V.r++;try{localStorage.setItem(VK(),JSON.stringify(V))}catch(e){}
  const T=Object.values(V.h).reduce((a,b)=>a+b,0),songs=`${V.r} song${V.r==1?'':'s'}`;
- let out=tip;
- if(T<15){out+=`<p style="margin:6px 0" class="lead">🎤 ${cap(I().verb)} ${T<5?'a couple more songs':'one more song'} and you'll get your ${I().verb=='whistle'?'whistling range':'voice type'} here (heard ${Math.round(T)} seconds so far).</p>`;return `<div class="vbox">${out}</div>`}
+ let out='';
+ if(T<15){out+=`<p style="margin:6px 0" class="lead">🎤 ${cap(I().verb)} ${T<5?'a couple more songs':'one more song'} and you'll get your ${I().verb=='whistle'?'whistling range':'voice type'} here (heard ${Math.round(T)} seconds so far).</p>`;return {tip,body:`<div class="vbox">${out}</div>`}}
  const p10=wPct(V.h,.1),p50=wPct(V.h,.5),p90=wPct(V.h,.9);
  // most comfortable notes: the 7-note stretch with the most hits (at least 60% hit)
  let best=null;const ks=Object.keys(V.n).map(Number);
@@ -484,7 +498,7 @@ function voiceReport(h,N){
 <p class="lead" style="margin:4px 0">${I().verb=='hum'?'Humming usually sits a bit lower than singing, so your singing voice may be one type higher. ':''}A voice type also depends on the sound of the voice, not just the notes, and voices change a lot through the teen years, so treat this as a guide.</p>
 <details class="vt"><summary>What the voice types mean</summary><ul>${VT.map(v=>`<li${v==A?' style="color:var(--gold)"':''}><b>${v.n}</b>: about ${nm(v.lo)} to ${nm(v.hi)}${v.c<60?' (usually men)':' (usually women and children)'}</li>`).join('')}</ul></details>`}
  out+=`<p style="margin:4px 0"><button class="btn" id="vClear" style="min-height:36px;font-size:14px">Clear my ${I().verb=='whistle'?'whistling':'voice'} results</button></p>`;
- return `<div class="vbox">${out}</div>`}
+ return {tip,body:`<div class="vbox">${out}</div>`}}
 function voiceWire(){const o=$('vOct'),k=$('vKey'),c=$('vClear');
  if(o)o.onclick=()=>{octMove(+o.dataset.k);o.disabled=true;o.textContent='✓ Moved. Press ↻ Try again';setStatus('Song moved: press ↻ Try again','var(--green)')};
  if(k)k.onclick=()=>{const d=+k.dataset.k;for(let i=0;i<Math.abs(d);i++)shiftKey(Math.sign(d));k.disabled=true;k.textContent='✓ Key moved. Press ↻ Try again';setStatus('Key moved: press ↻ Try again','var(--green)')};
