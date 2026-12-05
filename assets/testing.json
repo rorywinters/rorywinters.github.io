@@ -1,10 +1,10 @@
 [
   {
-    "id": "music-trainer-v9-dec5",
+    "id": "music-trainer-v10-dec5",
     "date": "Dec 5",
-    "title": "Music Trainer V9 (draft)",
+    "title": "Music Trainer V10 (draft)",
     "url": "/music/trainer/?do=sing",
-    "note": "Use Chrome and allow the mic. Finish a song: a pop-up window shows your score (e.g. 40 / 51 and 78%), any move-up/down-an-octave tip, and Try again / Next song / Pick another song buttons (✕ or tapping outside closes it). Below that: voice type (Bass to Soprano; Low/Middle/High whistler) after about 15 seconds of singing. Find my range has Restart beside Skip this step. ⌂ Home should stay in the trainer."
+    "note": "Use Chrome and allow the mic. Sing a song twice: the pop-up shows the score (e.g. 31 / 46 and 67%) and a green ▲ more / red ▼ fewer notes line compared with the last run. Break reminders appear after about 20 minutes of singing (voice) and 60 minutes with earbuds. Earbud tune is capped in loudness. Settings has a Save phone data switch and a data-use note. Octave tip, voice type and Restart in Find my range as before."
   },
   {
     "id": "whistle-carols-dec5",

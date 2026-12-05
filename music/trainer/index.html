@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- MUSIC TRAINER - SIMULATOR PAGE - V9 (Program MT-9, DRAFT, Dec 5 2026; V9: end-of-song pop-up window (score as a fraction and %, octave/key tip, Try again / Next song / Pick another song, ✕ to close); V8: renamed from Carol Trainer and moved to /music/trainer/ (/music/carols/ forwards here); after each sung, hummed or whistled song: octave/key tip and voice type (Bass to Soprano; informal whistling labels) with most comfortable notes; V7: Start / Stop / Again button inside the words band, shorter pictures with the phone sideways; V6: Humming added (own range and octave); V5: score history per song (better/worse than last round, best, average), small Range button on the song screen (Start cancels it), Octave buttons so a teacher can pick the octave; V4: words sit between the two pictures, live dot on the music staff shows the note you are making (green on, red off, high or low); V3: Find my range (middle, low, high) for whistling and singing, each song placed in the octave/key that fits that range; V2: Fun level plays the tune in your earbuds to sing/whistle/play along with, guide volume slider)
+<!-- MUSIC TRAINER - SIMULATOR PAGE - V10 (Program MT-10, DRAFT, Dec 5 2026; V10: pop-up compares notes with last run (green more, red fewer), break reminders (voice after 20 min, earbuds after 60 min), earbud loudness limit (limiter + lower slider top), Save phone data switch and data-use note; V9: end-of-song pop-up window (score as a fraction and %, octave/key tip, Try again / Next song / Pick another song, ✕ to close); V8: renamed from Carol Trainer and moved to /music/trainer/ (/music/carols/ forwards here); after each sung, hummed or whistled song: octave/key tip and voice type (Bass to Soprano; informal whistling labels) with most comfortable notes; V7: Start / Stop / Again button inside the words band, shorter pictures with the phone sideways; V6: Humming added (own range and octave); V5: score history per song (better/worse than last round, best, average), small Range button on the song screen (Start cancels it), Octave buttons so a teacher can pick the octave; V4: words sit between the two pictures, live dot on the music staff shows the note you are making (green on, red off, high or low); V3: Find my range (middle, low, high) for whistling and singing, each song placed in the octave/key that fits that range; V2: Fun level plays the tune in your earbuds to sing/whistle/play along with, guide volume slider)
      One app for whistling, singing, guitar, ukulele (high G, low G, baritone) and piano.
      Play along (moves with the music, Fun / Practice / Expert) or Hear it, then play it (echo, optional by-ear).
      Melodies and lyrics come from /music/songs.js (all public domain). No outside code: Web Audio + microphone only.
@@ -63,6 +63,8 @@ select{min-height:44px;border-radius:10px;padding:6px 10px;background:var(--pane
 #summary{border:2px solid var(--gold)}
 #summary.pop{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(580px,94vw);max-height:88vh;overflow:auto;z-index:60;margin:0;box-shadow:0 12px 40px rgba(0,0,0,.6);animation:sPop .25s ease-out}
 @keyframes sPop{from{opacity:0;transform:translate(-50%,-46%) scale(.94)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+#summary .sCmp{text-align:center;font-size:17px;margin:2px 0}
+#summary .sBrk{border:2px solid var(--orange);border-radius:10px;padding:8px 10px;margin:8px 0;background:rgba(255,150,40,.12)}
 #sumBack{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:59}
 .sX{position:sticky;top:0;float:right;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:18px;cursor:pointer}
 .sScore{display:flex;align-items:baseline;justify-content:center;gap:10px;margin:6px 0 0}.sScore b{font-size:34px;color:var(--gold)}.sScore span{color:var(--dim)}
@@ -86,7 +88,7 @@ footer{font-size:13px;color:var(--dim);padding-bottom:30px}
 </style>
 </head>
 <body>
-<header><h1>Music Trainer</h1><span class="pn">Program MT-9 · whistle, hum, sing, guitar, ukulele or piano</span></header>
+<header><h1>Music Trainer</h1><span class="pn">Program MT-10 · whistle, hum, sing, guitar, ukulele or piano</span></header>
 
 <!-- ============ START SCREEN ============ -->
 <div class="wrap" id="listView">
@@ -165,11 +167,13 @@ footer{font-size:13px;color:var(--dim);padding-bottom:30px}
    <label>Key shift (half steps)<span class="kr"><button class="btn" id="kDown" aria-label="Key down">−</button><b id="kVal">0</b><button class="btn" id="kUp" aria-label="Key up">+</button></span></label>
    <label>Tempo: <b id="tVal" style="color:var(--ink)">100</b> beats per minute<input type="range" id="tempo" min="40" max="150" step="5" value="100"></label>
    <label class="ck"><input type="checkbox" id="guide"> 🎧 Play the tune in my earbuds while I play along (on for Fun)</label>
-   <label>Earbud tune volume<input type="range" id="gVol" min="0.03" max="0.4" step="0.01" value="0.15"></label>
+   <label>Earbud tune volume<input type="range" id="gVol" min="0.03" max="0.25" step="0.01" value="0.12"><small class="lead">The page caps its own loudness. Keep your phone volume at 60% or less too.</small></label>
    <label class="ck"><input type="checkbox" id="anyOct"> Any octave counts</label>
    <label class="ck" id="altWrap"><input type="checkbox" id="alt" checked> Show 2nd and 3rd places on the fretboard</label>
    <label class="ck"><input type="checkbox" id="names" checked> Letter names on the notes</label>
+   <label class="ck"><input type="checkbox" id="dSave"> 📶 Save phone data (stop checking for new versions)</label>
   </div>
+  <p class="lead" style="margin:0 0 8px;font-size:14px">📶 <b>Data use:</b> opening this page downloads about 125 KB, less than one photo. Practising uses no data: the microphone and the notes all stay on your phone. While the page is open it checks for a new version once a minute, under 1 MB an hour. <b>Save phone data</b> turns that off. To use no phone data at all, open the page on Wi-Fi.</p>
  </details>
  <details>
   <summary>Tips</summary>
@@ -245,12 +249,15 @@ const cap=s=>s[0].toUpperCase()+s.slice(1);
 
 // ---------- audio ----------
 function ac(){if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();if(ctx.state=='suspended')ctx.resume();return ctx}
+// Ear safety (Dec 5, 2026): every sound goes through one output that is capped and limited, so no note or click can come out loud.
+let OUT=null;function out(){const c=ac();if(!OUT){const g=c.createGain(),L=c.createDynamicsCompressor();g.gain.value=0.7;
+ L.threshold.value=-18;L.knee.value=0;L.ratio.value=20;L.attack.value=0.002;L.release.value=0.15;g.connect(L).connect(c.destination);OUT=g}return OUT}
 const hz=m=>440*2**((m-69)/12);
 const KS={};
 function ksBuf(m){if(KS[m])return KS[m];const c=ac(),sr=c.sampleRate,N=Math.max(2,Math.round(sr/hz(m))),L=Math.floor(sr*2.4),b=c.createBuffer(1,L,sr),d=b.getChannelData(0);
  for(let i=0;i<N;i++)d[i]=Math.random()*2-1;for(let i=N;i<L;i++)d[i]=0.996*0.5*(d[i-N]+d[i-N+1]);return KS[m]=b}
 // one note in the instrument's own sound
-function sound(m,t0,dur,vol){const c=ac(),g=c.createGain();g.connect(c.destination);const k=I().kind;let srcs=[];
+function sound(m,t0,dur,vol){const c=ac(),g=c.createGain();g.connect(out());const k=I().kind;let srcs=[];
  if(k=='fret'){const s=c.createBufferSource();s.buffer=ksBuf(Math.round(m));s.connect(g);g.gain.setValueAtTime(vol*1.6,t0);g.gain.setValueAtTime(vol*1.6,t0+dur);g.gain.linearRampToValueAtTime(0,t0+dur+0.15);s.start(t0);s.stop(t0+dur+0.2);srcs=[s]}
  else if(k=='keys'){[[1,'triangle',1],[2,'sine',.35],[3,'sine',.12]].forEach(([h,ty,a])=>{const o=c.createOscillator();o.type=ty;o.frequency.value=hz(m)*h;const og=c.createGain();og.gain.value=a;o.connect(og).connect(g);o.start(t0);o.stop(t0+dur+0.3);srcs.push(o)});
   g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+0.01);g.gain.exponentialRampToValueAtTime(vol*0.25,t0+Math.min(dur,1.2));g.gain.linearRampToValueAtTime(0,t0+dur+0.25)}
@@ -258,7 +265,7 @@ function sound(m,t0,dur,vol){const c=ac(),g=c.createGain();g.connect(c.destinati
   g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+0.03);g.gain.setValueAtTime(vol,t0+Math.max(0.04,dur-0.06));g.gain.linearRampToValueAtTime(0,t0+dur);o.start(t0);l.start(t0);o.stop(t0+dur+0.02);l.stop(t0+dur+0.02);srcs=[o,l]}
  playing.push(...srcs);return t0+dur}
 function stopSound(){playing.forEach(o=>{try{o.stop()}catch(e){}});playing=[]}
-function click(t,hi){const c=ac(),o=c.createOscillator(),g=c.createGain();o.frequency.value=hi?1760:1320;g.gain.setValueAtTime(0.15,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.06);o.connect(g).connect(c.destination);o.start(t);o.stop(t+0.07);playing.push(o)}
+function click(t,hi){const c=ac(),o=c.createOscillator(),g=c.createGain();o.frequency.value=hi?1760:1320;g.gain.setValueAtTime(0.15,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.06);o.connect(g).connect(out());o.start(t);o.stop(t+0.07);playing.push(o)}
 
 async function startMic(){
  if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;an=null;micBtn();return}
@@ -379,11 +386,11 @@ const spb=()=>60/+$('tempo').value;
 function curIdx(){return S.notes.findIndex(n=>S.pos>=n.b&&S.pos<n.b+n.d)}
 function nowIdx(){if(S.mode=='echo')return S.idx;let i=curIdx();if(i<0)i=S.notes.findIndex(n=>n.b>S.pos);return i}
 function start(){if(RG.on){RG.on=false;rangeHome()}if(innerHeight<520&&innerWidth>innerHeight)$('slot0').scrollIntoView({block:'start'});if(!stream){startMic().then(()=>{if(stream)start()});return}
- reset();S.running=true;$('bStart').textContent='■ Stop';$('bStart').classList.add('on');const c=ac(),k=spb();
+ reset();S.running=true;S.t0=performance.now();$('bStart').textContent='■ Stop';$('bStart').classList.add('on');const c=ac(),k=spb();
  if(S.mode=='play'){S.start=c.currentTime+4*k;for(let i=0;i<4;i++)click(c.currentTime+i*k,i==0);
   if($('guide').checked){S.notes.forEach(n=>sound(tgt(n),S.start+n.b*k,n.d*k*0.95,+$('gVol').value));earNote=performance.now()+4*k*1000}}
  else{S.idx=0;echoPlay()}}
-function stop(){S.running=false;stopSound();S.phase='idle'}
+function stop(){addUse();S.running=false;stopSound();S.phase='idle'}
 $('bAgain').onclick=()=>$('bStart').click();
 $('bStart').onclick=()=>S.running?(stop(),$('bStart').textContent='▶ Start',$('bStart').classList.remove('on'),setStatus('Stopped')):start();
 $('bListen').onclick=()=>{stop();$('bStart').textContent='▶ Start';$('bStart').classList.remove('on');const c=ac(),k=spb(),t=c.currentTime+0.1;S.notes.forEach(n=>sound(tgt(n),t+n.b*k,n.d*k*0.95,0.22))};
@@ -427,22 +434,38 @@ function echoStep(dt){const n=S.notes[S.idx];if(!n)return;const now=performance.
   return}
  if(S.phase=='show'&&now-S.phaseT>(n.res==1?900:1700)){S.idx++;if(S.idx>=S.notes.length)finish();else echoPlay()}}
 
-function finish(){if(S.done)return;S.done=true;S.running=false;S.phase='idle';$('bStart').textContent='▶ Again';$('bStart').classList.remove('on');
+function finish(){if(S.done)return;S.done=true;addUse();S.running=false;S.phase='idle';$('bStart').textContent='▶ Again';$('bStart').classList.remove('on');
  S.notes.forEach(n=>{if(!n.res)n.res=2});
  const N=S.notes.length,h=S.notes.filter(n=>n.res==1).length,pct=Math.round(100*h/N);
  const tc=S.notes.reduce((a,n)=>a+n.ct,0),avg=tc?S.notes.reduce((a,n)=>a+(S.mode=='play'?n.cs:n.cs*n.ct),0)/tc:null;
  const next=S.lv=='fun'&&pct>=80?'Try <b>Practice</b> level next.':S.lv=='practice'&&pct>=85?'You could try <b>Expert</b>.':pct<50?'Try a slower tempo (Settings) or <b>Hear it, then play it</b>.':'Keep practising to push that number up.';
  const vr=I().kind=='voice'?voiceReport(h,N):{tip:'',body:''};
+ const last=getHist().at(-1);let cmp;
+ if(!last)cmp=`<div class="sCmp" style="color:var(--dim)">First run of this song at ${LV[S.lv].name} level</div>`;
+ else{const lh=last.h!=null&&last.n==N?last.h:Math.round(last.p*N/100),d=h-lh;
+  cmp=d>0?`<div class="sCmp" style="color:var(--green)">▲ <b>${d} more note${d>1?'s':''}</b> than last run (${lh} → ${h})</div>`:
+   d<0?`<div class="sCmp" style="color:var(--red)">▼ <b>${-d} fewer note${d<-1?'s':''}</b> than last run (${lh} → ${h})</div>`:
+   `<div class="sCmp" style="color:var(--dim)">● Same as last run (${h})</div>`}
+ const brk=useBreak();
  const cents=avg!=null?`<p style="margin:4px 0">On average you were <b>${Math.round(avg)} cents</b> off, which is about <b>${Math.round(avg)}% of a half step</b>. ${avg<=10?'That is very close.':avg<=25?'Pretty close.':avg<=50?'Getting there.':'Lots of room to grow.'}</p>`:'';
  $('summary').innerHTML=`<button class="sX" id="sClose" aria-label="Close">✕</button><h3 style="margin:2px 0">🎵 Done! <span class="lead" style="font-size:15px;font-weight:400">${SONGS[S.song].n}</span></h3>
-<div class="sScore"><b>${h} / ${N}</b><span>notes on pitch</span><b>${pct}%</b></div>
+<div class="sScore"><b>${h} / ${N}</b><span>notes on pitch</span><b>${pct}%</b></div>${cmp}${brk}
 <p class="lead" style="margin:2px 0 6px;text-align:center">${LV[S.lv].name} level · ${next}</p>`+vr.tip+
   `<div class="row" style="justify-content:center"><button class="btn big" id="sAgain">↻ Try again</button><button class="btn" id="sNext">Next song →</button><button class="btn" id="sPick">☰ Pick another song</button></div>`+
-  vr.body+`<details class="vt"><summary>This round in detail</summary>${cents}${saveRound(pct,avg)}</details>`;
+  vr.body+`<details class="vt"><summary>This round in detail</summary>${cents}${saveRound(pct,avg,h,N)}</details>`;
  sumOpen();$('sAgain').onclick=()=>{sumClose();start()};voiceWire();$('sNext').onclick=()=>{sumClose();openSong((S.song+1)%SONGS.length)};
  $('sPick').onclick=()=>{sumClose();showList()};$('sClose').onclick=sumClose;
  setStatus(`${pct}% on pitch`,'var(--gold)');showHist();updRead()}
 
+const UK='mt-use';
+function getUse(){let u;try{u=JSON.parse(localStorage.getItem(UK))}catch(e){}u=u||{v:0,e:0,last:0,vw:0,ew:0};if(Date.now()-u.last>10*60000)u={v:0,e:0,last:0,vw:0,ew:0};return u}
+function addUse(){if(!S.t0)return;const sec=Math.min(1200,(performance.now()-S.t0)/1000);S.t0=0;const u=getUse();
+ if(I().kind=='voice')u.v+=sec;if($('guide').checked||S.mode=='echo')u.e+=sec;u.last=Date.now();try{localStorage.setItem(UK,JSON.stringify(u))}catch(e){}}
+function useBreak(){const u=getUse(),out=[];
+ if(u.v>=20*60&&u.vw<Math.floor(u.v/1200)){u.vw=Math.floor(u.v/1200);out.push(`🗣 <b>Time for a voice break.</b> You have been ${I().verb=='whistle'?'whistling':'singing'} for about ${Math.round(u.v/60)} minutes. Rest your voice for 5 to 10 minutes and have a drink of water. Stop and rest any time your throat feels sore or scratchy, or your voice goes hoarse.`)}
+ if(u.e>=60*60&&u.ew<Math.floor(u.e/3600)){u.ew=Math.floor(u.e/3600);out.push(`🎧 <b>Give your ears a break.</b> You have had earbuds in for about an hour. Take them out for a while, and keep your phone volume at 60% or less.`)}
+ try{localStorage.setItem(UK,JSON.stringify(u))}catch(e){}
+ return out.map(t=>`<p class="sBrk">${t}</p>`).join('')}
 function sumOpen(){const m=$('summary');m.hidden=false;m.classList.add('pop');$('sumBack').hidden=false;m.scrollTop=0;setTimeout(()=>$('sAgain')&&$('sAgain').focus(),50)}
 function sumClose(){$('summary').hidden=true;$('summary').classList.remove('pop');$('sumBack').hidden=true}
 addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('summary').hidden)sumClose()});
@@ -504,11 +527,13 @@ function voiceWire(){const o=$('vOct'),k=$('vKey'),c=$('vClear');
  if(k)k.onclick=()=>{const d=+k.dataset.k;for(let i=0;i<Math.abs(d);i++)shiftKey(Math.sign(d));k.disabled=true;k.textContent='✓ Key moved. Press ↻ Try again';setStatus('Key moved: press ↻ Try again','var(--green)')};
  if(c)c.onclick=()=>{try{localStorage.removeItem(VK())}catch(e){}c.disabled=true;c.textContent='✓ Cleared'}}
 
+try{$('dSave').checked=localStorage.getItem('dataSaver')=='1'}catch(e){}
+$('dSave').onchange=e=>{try{localStorage.setItem('dataSaver',e.target.checked?'1':'0')}catch(x){}};
 const HK=()=>['ct-hist',S.inst,SONGS[S.song].n,S.lv,S.mode].join('|');
 function getHist(){try{return JSON.parse(localStorage.getItem(HK()))||[]}catch(e){return []}}
 function showHist(){const h=getHist();if(!h.length){$('histInfo').textContent=`No rounds yet at ${LV[S.lv].name} level.`;return}
  const ps=h.map(r=>r.p);$('histInfo').textContent=`Last round ${ps.at(-1)}% · Best ${Math.max(...ps)}% · Average ${Math.round(ps.reduce((a,b)=>a+b,0)/ps.length)}% (${ps.length} round${ps.length>1?'s':''}, ${LV[S.lv].name})`}
-function saveRound(p,a){const h=getHist(),prev=h.at(-1);h.push({p,a:a==null?null:Math.round(a),t:Date.now()});while(h.length>60)h.shift();try{localStorage.setItem(HK(),JSON.stringify(h))}catch(e){}
+function saveRound(p,a,hh,nn){const h=getHist(),prev=h.at(-1);h.push({p,a:a==null?null:Math.round(a),h:hh,n:nn,t:Date.now()});while(h.length>60)h.shift();try{localStorage.setItem(HK(),JSON.stringify(h))}catch(e){}
  const ps=h.map(r=>r.p),avg=Math.round(ps.reduce((x,y)=>x+y,0)/ps.length),best=Math.max(...ps);let line='';
  if(!prev)line='📝 First round saved. Play it again to see if you improve.';
  else{const d=p-prev.p;line=d>0?`📈 Better than last round: up <b>${d} point${d>1?'s':''}</b> (${prev.p}% → ${p}%).`:d<0?`📉 A bit lower than last round: down <b>${-d} point${d<-1?'s':''}</b> (${prev.p}% → ${p}%).`:`➡ Same as last round (${p}%).`;
@@ -665,7 +690,7 @@ requestAnimationFrame(tick);
 }
 </script>
 <script src="/assets/startsteps.js" defer></script>
-<script src="/assets/newversion.js" defer></script>
+<script src="/assets/newversion.js?v=2" defer></script>
 <script src="/assets/sitehome.js?v=5"></script>
 <script src="/assets/nav.js?v=3" defer></script>
 <script src="/assets/simshare.js?v=1" defer></script>

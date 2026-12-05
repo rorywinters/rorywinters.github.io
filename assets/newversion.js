@@ -1,5 +1,5 @@
 // ==========================================================
-//  LESSON SITE - NEW VERSION CHECK - V1
+//  LESSON SITE - NEW VERSION CHECK - V2 (Dec 5, 2026: skipped when the visitor switched on Save phone data)
 //  Rory: "have the message for test new build on all lessons".
 //  The same flashing badge as Road Ready, on every page of the site.
 //  How it works (no build numbers to keep up to date):
@@ -48,6 +48,7 @@
   function start() { files.forEach(p => ask(p).then(s => { first[p] = s; })); }
   function check() {
     if (shown || document.hidden) return;
+    try { if (localStorage.getItem('dataSaver') === '1') return; } catch (e) { }   // V2 (Dec 5, 2026): Save phone data switch (Music Trainer settings)
     files.forEach(p => ask(p).then(s => { if (s && first[p] && s !== first[p]) show(); if (s && !first[p]) first[p] = s; }));
   }
   setTimeout(start, 1500);
