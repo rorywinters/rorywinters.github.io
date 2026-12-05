@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- CAROL TRAINER - SIMULATOR PAGE - V2 (Program CT-2, DRAFT, Dec 5 2026; V2: Fun level plays the tune in your earbuds to sing/whistle/play along with, guide volume slider)
+<!-- CAROL TRAINER - SIMULATOR PAGE - V3 (Program CT-3, DRAFT, Dec 5 2026; V3: Find my range (middle, low, high) for whistling and singing, each song placed in the octave/key that fits that range; V2: Fun level plays the tune in your earbuds to sing/whistle/play along with, guide volume slider)
      One app for whistling, singing, guitar, ukulele (high G, low G, baritone) and piano.
      Play along (moves with the music, Fun / Practice / Expert) or Hear it, then play it (echo, optional by-ear).
      Melodies and lyrics come from /music/songs.js (all public domain). No outside code: Web Audio + microphone only.
@@ -74,7 +74,7 @@ footer{font-size:13px;color:var(--dim);padding-bottom:30px}
 </style>
 </head>
 <body>
-<header><h1>Carol Trainer</h1><span class="pn">Program CT-2 · whistle, sing, guitar, ukulele or piano</span></header>
+<header><h1>Carol Trainer</h1><span class="pn">Program CT-3 · whistle, sing, guitar, ukulele or piano</span></header>
 
 <!-- ============ START SCREEN ============ -->
 <div class="wrap" id="listView">
@@ -98,6 +98,14 @@ footer{font-size:13px;color:var(--dim);padding-bottom:30px}
   <div class="row"><button class="btn big" id="bMic">🎤 Turn on microphone</button><span class="lbl" id="micNote"></span></div>
  </div>
 
+ <div class="card" id="range" hidden>
+  <h2 style="margin-top:2px">Find my range</h2>
+  <p class="lead" id="rgSum">Not set yet. Takes about 20 seconds: you hold a comfortable middle note, then your lowest, then your highest. Every song is then moved to the octave that fits you.</p>
+  <div id="rgStep" hidden><div id="rgAsk" style="font-size:22px;font-weight:600;color:var(--gold)"></div>
+   <div class="meter" style="background:#0a1f17"><i id="rgBar" style="left:0%"></i></div>
+   <div id="rgLive" class="lead"></div></div>
+  <div class="row"><button class="btn big" id="rgGo">🎯 Find my range</button><button class="btn" id="rgSkip" hidden>Skip this step</button><button class="btn" id="rgClear" hidden>Forget my range</button></div>
+ </div>
  <div class="card" id="tuner" hidden>
   <h2 style="margin-top:2px">Tune first</h2>
   <p class="lead">Pluck one string at a time. The tuner finds the string, or tap a string to choose it and hear it.</p>
@@ -115,7 +123,7 @@ footer{font-size:13px;color:var(--dim);padding-bottom:30px}
 
 <!-- ============ TRAINER ============ -->
 <div class="wrap" id="trainer" hidden>
- <div class="row" style="margin-top:0"><button class="btn" id="bList">☰ Song list</button><span><span id="songName"></span><br><span id="songBy"></span></span></div>
+ <div class="row" style="margin-top:0"><button class="btn" id="bList">☰ Song list</button><span><span id="songName"></span><br><span id="songBy"></span><br><span id="fitInfo" style="font-size:14px"></span></span></div>
  <div class="fig" id="slot0"><canvas></canvas></div>
  <div class="legend" id="legend"></div>
  <div class="fig" id="slot1"><canvas></canvas></div>
@@ -205,7 +213,7 @@ document.querySelectorAll('.list').forEach(u=>u.onclick=e=>{const b=e.target.clo
 
 // ---------- choices on the start screen ----------
 function setInst(v){S.inst=v;$('inst').value=v;try{localStorage.setItem('ct-inst',v)}catch(e){}
- S.views=I().def.slice();$('tuner').hidden=I().kind!='fret';buildStrs();$('altWrap').hidden=I().kind!='fret';
+ S.views=I().def.slice();$('tuner').hidden=I().kind!='fret';$('range').hidden=I().kind!='voice';rgShow();buildStrs();$('altWrap').hidden=I().kind!='fret';
  $('anyOct').checked=!!I().anyOct;howText();fillViewSel()}
 $('inst').onchange=e=>setInst(e.target.value);
 document.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{S.lv=b.dataset.lv;try{localStorage.setItem('ct-lv',S.lv)}catch(e){}$('guide').checked=S.lv=='fun';segs();howText()});
@@ -286,8 +294,38 @@ function tunerStep(){const u=S.pitch,st=I().str;if(!st)return;
  else{$('tunMsg').textContent=`${name}: ${Math.abs(cc)} cents ${cc>0?'sharp: loosen it a little':'flat: tighten it a little'}`;$('tunMsg').style.color=Math.abs(cc)<20?'var(--gold)':'var(--red)'}
  markStrs(i)}
 
+// ---------- find my range (whistle / sing) ----------
+const RK=()=>'ct-range-'+S.inst;
+function getRange(){try{const r=JSON.parse(localStorage.getItem(RK()));if(r&&r.lo<r.hi)return r}catch(e){}return null}
+const RG={on:false,step:0,hold:[],vals:[]};
+const RSTEP=[{k:'mid',ask:v=>`1 of 3: ${v} a comfortable note in the middle of your range and hold it`},
+ {k:'lo',ask:v=>`2 of 3: now ${v} the LOWEST note you can do comfortably, and hold it`},
+ {k:'hi',ask:v=>`3 of 3: now ${v} the HIGHEST note you can do comfortably, and hold it`}];
+function rgShow(){const r=getRange();$('rgSum').innerHTML=r?`Your range: <b>${nm(r.lo)}</b> (low) to <b>${nm(r.hi)}</b> (high), comfortable middle <b>${nm(r.mid)}</b>. Each song is moved to fit it.`:
+ 'Not set yet. Takes about 20 seconds: you hold a comfortable middle note, then your lowest, then your highest. Every song is then moved to the octave that fits you.';
+ $('rgGo').textContent=r?'🎯 Find my range again':'🎯 Find my range';$('rgClear').hidden=!r||RG.on;$('rgStep').hidden=!RG.on;$('rgSkip').hidden=!RG.on;$('rgGo').hidden=RG.on}
+$('rgGo').onclick=async()=>{if(!stream)await startMic();if(!stream)return;RG.on=true;RG.step=0;RG.hold=[];RG.vals={};rgShow()};
+$('rgSkip').onclick=()=>{RG.step++;RG.hold=[];if(RG.step>2)rgDone()};
+$('rgClear').onclick=()=>{try{localStorage.removeItem(RK())}catch(e){}rgShow()};
+function rgDone(){RG.on=false;const v=RG.vals;let lo=v.lo,hi=v.hi,mid=v.mid;
+ if(mid==null&&lo!=null&&hi!=null)mid=Math.round((lo+hi)/2);if(mid!=null){if(lo==null)lo=mid-7;if(hi==null)hi=mid+7}
+ if(mid!=null&&lo<hi){try{localStorage.setItem(RK(),JSON.stringify({lo:Math.min(lo,mid),hi:Math.max(hi,mid),mid}))}catch(e){}}rgShow()}
+function rgStep(dt){const u=S.pitch,st=RSTEP[RG.step];$('rgAsk').textContent=st.ask(I().verb);
+ if(u==null){RG.hold=[];$('rgLive').textContent='Listening…';$('rgBar').style.left='0%';return}
+ if(RG.hold.length&&Math.abs(u-RG.hold.at(-1).u)>0.6)RG.hold=[];RG.hold.push({u,dt});
+ const held=RG.hold.reduce((a,p)=>a+p.dt,0);$('rgBar').style.left=Math.min(100,held/9)+'%';$('rgLive').textContent=`Hearing ${nm(u)}, hold it…`;
+ if(held>=900){const us=RG.hold.map(p=>p.u).sort((a,b)=>a-b);RG.vals[st.k]=Math.round(us[us.length>>1]);sound(RG.vals[st.k],ac().currentTime+0.05,0.25,0.15);S.block=performance.now()+500;
+  RG.step++;RG.hold=[];if(RG.step>2)rgDone()}}
+
 // ---------- opening a song ----------
-function fitOctave(notes){const I0=I();if(I0.kind=='voice')return I0.off;
+function fitOctave(notes){const I0=I();S.fitShift=0;S.fitMsg='';if(I0.kind=='voice'){const R=getRange();if(!R)return I0.off;
+  const lo=Math.min(...notes.map(n=>n.m)),hi=Math.max(...notes.map(n=>n.m)),mid=(lo+hi)/2;let best=null;
+  for(const s of [0,-1,1,-2,2,-3,3,-4,4,-5,5,6])for(const k of [-36,-24,-12,0,12,24,36]){const o=k+s,out=notes.filter(n=>n.m+o<R.lo||n.m+o>R.hi).length,
+    sc=out*100+Math.abs(s)+Math.abs(mid+o-R.mid);if(!best||sc<best.sc)best={o:k,s,out,sc}}
+  S.fitShift=best.s;const span=nm(lo+best.o+best.s)+'–'+nm(hi+best.o+best.s);
+  S.fitMsg=best.out?`⚠ This song (${span}) goes past your range (${nm(R.lo)}–${nm(R.hi)}): ${best.out} note${best.out>1?'s':''} out of reach. Any octave still counts.`:
+   `✓ Fits your range (${nm(R.lo)}–${nm(R.hi)}): song placed at ${span}${best.s?`, key moved ${best.s>0?'up':'down'} ${Math.abs(best.s)}`:''}.`;
+  return best.o}
  const lo=Math.min(...notes.map(n=>n.m)),hi=Math.max(...notes.map(n=>n.m));let best=null;
  for(const k of [0,-12,12,-24,24]){const o=I0.off+k,out=notes.filter(n=>n.m+o<I0.lo||n.m+o>I0.hi).length;if(!best||out<best.out)best={o,out}}
  return best.o}
@@ -295,7 +333,7 @@ const tgt=n=>n.m+S.oct+S.shift;
 const written=n=>I().kind=='voice'?n.m+S.shift:tgt(n)+(I().wr||0);
 function openSong(i){S.song=i;listOpen=false;$('listView').hidden=true;$('trainer').hidden=false;
  $('songName').textContent=SONGS[i].n;$('songBy').textContent=SONGS[i].by;S.shift=0;
- S.notes=SongBook.parse(SONGS[i]);S.oct=fitOctave(S.notes);
+ S.notes=SongBook.parse(SONGS[i]);S.oct=fitOctave(S.notes);S.shift=S.fitShift||0;$('fitInfo').textContent=S.fitMsg||'';$('fitInfo').style.color=/^⚠/.test(S.fitMsg)?'var(--orange)':'var(--green)';
  const b=SONGS[i].bpm;$('tempo').value=I().kind=='voice'?b:Math.round(b*0.7/5)*5;$('tVal').textContent=$('tempo').value;
  fillViewSel();reset();window.scrollTo(0,0)}
 function showList(){stop();listOpen=true;$('trainer').hidden=true;$('listView').hidden=false;window.scrollTo(0,0)}
@@ -393,7 +431,7 @@ $('tempo').oninput=e=>{$('tVal').textContent=e.target.value};
 let last=performance.now(),rd=0;
 function tick(now){const dt=Math.min(100,now-last);last=now;
  if(ctx&&an)listen();else S.pitch=null;
- if(listOpen){if(I().kind=='fret')tunerStep()}
+ if(listOpen){if(I().kind=='fret')tunerStep();else if(RG.on&&I().kind=='voice')rgStep(dt)}
  else{
   if(S.running&&ctx){if(S.mode=='play')playStep(dt/1000);else echoStep(dt)}
   else S.lastSt=null;
