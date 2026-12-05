@@ -181,13 +181,18 @@
   #quizOpts button.bad { background: #7f1d1d; } #quizOpts button.good { background: #15803d; }
 
   #vocabLayer { position: fixed; inset: 0; z-index: 7; pointer-events: none; }
+  /* bl8: the part names (z 7) were drawn over the top-bar buttons, so on a phone a label could sit on VOCAB and swallow the tap.
+     The top bar, score and camera buttons now sit above the labels (still under the cards and settings). */
+  .top, #score, #camBtns { z-index: 9; }
   .vl { position: absolute; transform: translate(-50%, -100%); background: rgba(255,214,0,.96); color: #111; font-weight: 900; font-size: 12px; padding: 2px 6px; border-radius: 5px;
     white-space: nowrap; box-shadow: 0 1px 4px rgba(0,0,0,.6); pointer-events: auto; cursor: pointer; }
   .vl::after { content: ''; position: absolute; left: 50%; bottom: -6px; margin-left: -1px; width: 2px; height: 6px; background: #ffd600; }
   #gloss { position: fixed; left: 50%; transform: translateX(-50%); top: 44px; width: min(520px, calc(100% - 360px)); min-width: 260px; z-index: 8; background: rgba(20,22,26,.93); border: 2px solid #ffd600;
     border-radius: 10px; padding: 6px 9px; font-size: 13px; line-height: 1.35; }
   #gloss b { color: #ffd600; }
-  body.vocabOn #goal, body.vocabOn #tipBox, body.vocabOn #dash, body.vocabOn #miniDash { visibility: hidden; }
+  body.vocabOn #goal, body.vocabOn:not(.walking) #tipBox, body.vocabOn #dash, body.vocabOn #miniDash { visibility: hidden; }
+  /* bl8: VOCAB ON / OFF shown on the button (driving and walk-around) */
+  #vocabBtn .vs { font-size: .85em; color: #9aa6b4; } #vocabBtn.on .vs { color: inherit; }
   @media (max-height: 520px) { .vl { font-size: 10px; padding: 1px 4px; } .card { padding: 10px 14px; } #gloss { top: 40px; font-size: 11px; } }
   #rotate { display: none; }
   @media (orientation: portrait) and (max-width: 700px) and (pointer: coarse) {
@@ -209,7 +214,7 @@
   <button id="lessonBtn" title="Pick a lesson">LESSON</button>
   <button id="viewBtn" title="Camera: cab or chase (V)">VIEW: CAB<kbd>V</kbd></button>
   <button id="birdBtn" title="Bird's-eye view: a picture from above the loader, like a 360 camera (U)"><span class="long">BIRD'S-EYE</span><span class="short">BIRD</span><kbd>U</kbd></button>
-  <button id="vocabBtn" title="Show or hide the names of the tractor and loader parts (G)">VOCAB<kbd>G</kbd></button>
+  <button id="vocabBtn" title="Show or hide the names of the tractor and loader parts (G)">VOCAB <b class="vs">OFF</b><kbd>G</kbd></button>
   <button id="walkBtn" title="Walk around the tractor and see every part (Y). The drive pauses.">WALK<span class="long">-AROUND</span><kbd>Y</kbd></button>
   <button id="keysBtn" title="Show or hide the key guide">KEYS</button>
   <button id="resetBtn" title="Put the tractor back on its wheels (Backspace)">&#8634;<span class="lbl2"> RESET</span><kbd>&#9003;</kbd></button>
@@ -320,8 +325,8 @@
 <script src="/assets/tilt.js?v=2"></script>
 <script src="/assets/phonedrive.js?v=10"></script>
 <script src="/assets/haptics.js?v=1"></script>
-<script>window.RR_BUILD = '20261204-bl7';</script>
-<script type="module" src="sim.js?v=bl7"></script>
+<script>window.RR_BUILD = '20261204-bl8';</script>
+<script type="module" src="sim.js?v=bl8"></script>
 <script src="buildcheck.js?v=1"></script>
 <script src="/assets/tester.js?v=4"></script>
 <script src="/assets/simshare.js?v=1" defer></script>

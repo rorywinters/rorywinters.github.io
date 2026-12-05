@@ -1,5 +1,6 @@
 // ==========================================================
-//  BALE READY - FARM LOADER (BALE GRAPPLE) SIMULATOR - bl7 (build 20261204-bl7)  ·  bl7 Dec 4 2026: the loader can't get stuck (only moves that cut deeper are stopped; a 45° push still does the free half), messages say which way to move, big GRAPPLE ANGLE gauge, top clamp re-measured so it reaches the top of a 4x5 bale, pickup lesson explains "tines flat, in low under the round side"
+//  BALE READY - FARM LOADER (BALE GRAPPLE) SIMULATOR - bl8 (build 20261204-bl8)  ·  bl8 Dec 4 2026: VOCAB toggles the part names on and off in the walk-around too (Rory: "I'm doing a walk around on the farm loader and the vocabulary doesn't toggle off, so I would like it to toggle on and off."); the button says VOCAB ON / OFF and the choice carries between the walk-around and driving
+//  bl7 Dec 4 2026: the loader can't get stuck (only moves that cut deeper are stopped; a 45° push still does the free half), messages say which way to move, big GRAPPLE ANGLE gauge, top clamp re-measured so it reaches the top of a 4x5 bale, pickup lesson explains "tines flat, in low under the round side"
 //  (first build bl1 20261203)  ·  bl6 Dec 4 2026: joystick snaps to straight raise/lower or curl/dump so lifting doesn't change the grapple angle  ·  bl5 Dec 4 2026: START STEPS key notes on laptops (pointing at the dash), arrows again on every new lesson
 //  Rory (Nov 30 2026): "Make a loader tractor with the grapple fork for picking up bales on the farm."
 //  Spec from that chat: an original utility tractor with a front-end loader and a bale grapple (tines + hydraulic
@@ -645,7 +646,7 @@ function startLesson(n) {
   L.steps = d.steps();
   $('timer').hidden = !d.timer;
   ['menu', 'start', 'done', 'mlist', 'quiz'].forEach(id => $(id).hidden = true);
-  if (VOC.on) toggleVocab();
+  if (VOC.on) { VOC.on = false; setVocabUI(); }
   setView('cab');
   enterStep();
   if (window.StartSteps) window.StartSteps.rearm();   // bl5 (Dec 4 2026): each lesson starts shut down (belt off, park brake on): arrows again
@@ -802,7 +803,7 @@ function keyAction(c) {
   if (c === 'KeyP') { togglePause(); return; }
   if (c === 'KeyM') { $('mistBtn').click(); return; }
   if (paused) return;
-  if (WALK.on) { if (c === 'KeyY' || c === 'Enter') walkStop(); else if (c === 'Equal' || c === 'NumpadAdd') camZoom(1.2); else if (c === 'Minus' || c === 'NumpadSubtract') camZoom(1 / 1.2); return; }
+  if (WALK.on) { if (c === 'KeyG') toggleVocab(); else if (c === 'KeyY' || c === 'Enter') walkStop(); else if (c === 'Equal' || c === 'NumpadAdd') camZoom(1.2); else if (c === 'Minus' || c === 'NumpadSubtract') camZoom(1 / 1.2); return; }
   if (c === 'KeyV') cycleView();
   else if (c === 'KeyY') walkStart();
   else if (c === 'KeyX') swapSide();
@@ -1241,14 +1242,15 @@ function walkStart() {
   if (WALK.on) return; if (!L.on) return;
   WALK.on = true; WALK.prevView = viewMode; WALK.pitch = 0; WALK.r = clamp(WALK.r, WALK_RMIN, WALK_RMAX);
   document.body.classList.add('walking'); $('walkBar').hidden = false; $('walkBtn').classList.add('on');
-  if (VOC.on) toggleVocab();
-  $('vocabLayer').hidden = false; buildVocab(); walkInfo(); camTouched(); audioQuiet();
-  $('gloss').hidden = false; $('gloss').textContent = 'Walk around the tractor. Tap a yellow label to read what the part does.';
+  // bl8: the labels follow the VOCAB button (on / off) in the walk-around too. The first walk-around starts with them ON
+  // (unless VOCAB was already pressed); after that the student's choice carries between the walk-around and driving.
+  if (!VOC.touched && !VOC.on) VOC.on = true;
+  setVocabUI(); walkInfo(); camTouched(); audioQuiet();
 }
 function walkStop() {
   if (!WALK.on) return; WALK.on = false;
   document.body.classList.remove('walking'); $('walkBar').hidden = true; $('walkBtn').classList.remove('on');
-  $('vocabLayer').hidden = !VOC.on; $('gloss').hidden = !VOC.on; setView(WALK.prevView);
+  setView(WALK.prevView); setVocabUI();   // bl8: VOCAB stays as the student left it
 }
 function walkInfo() { $('walkCount').textContent = WALK.checks.length + ' of ' + WALK_CHECKS.length + ' parts checked'; }
 function walkTick(dt) {
@@ -1279,7 +1281,7 @@ function walkCamera() {
 }
 $('walkBtn').onclick = () => WALK.on ? walkStop() : walkStart();
 $('walkDone').onclick = () => walkStop();
-$('startWalk').onclick = () => { startAudio(); startLesson(pendingLesson); walkStart(); };
+$('startWalk').onclick = () => { startAudio(); const v = VOC.on || !VOC.touched; startLesson(pendingLesson); VOC.on = v; walkStart(); };   // bl8: keep the student's VOCAB choice
 
 // ---------- dash and messages ----------
 let uiT = 0;
@@ -1306,12 +1308,12 @@ function updateUI(dt) {
   $('dStab').textContent = r > 0.75 ? 'DANGER' : r > 0.5 ? 'CAREFUL' : 'OK'; $('dStab').className = r > 0.75 ? 'bad' : r > 0.5 ? 'warn' : 'ok';
   $('miniDash').textContent = kmh.toFixed(0) + ' km/h · ' + $('dShut').textContent + ' · ' + (T.belt ? 'belt ✓' : 'BELT ✗') + ' · tines ' + th.toFixed(1) + ' m ' + Math.round(T.curl) + '° · clamp ' + (T.clamp ? '✓' : 'open') + (T.park ? ' · PARK' : '');
   $('tBelt').classList.toggle('on', T.belt); $('tPark').classList.toggle('on', T.park); $('tShut').textContent = 'SHUTTLE ' + $('dShut').textContent;
-  if (VOC.on || WALK.on) placeVocab();
+  if (VOC.on) placeVocab();
   readoutTick(); angTick();
 }
 
 // ---------- VOCAB: names of the parts ----------
-const VOC = { on: false, els: [] };
+const VOC = { on: false, touched: false, els: [] };
 const VOCAB = [
   ['Loader boom', 'The two long arms that lift the attachment up and down.', () => TR.boom, [1.6, 0.25, 0.62]],
   ['Hydraulic cylinders', 'Oil under pressure pushes these rods out to lift the boom, tilt the attachment and close the clamp.', () => TR.cyl[0], [0, 0.1, 0]],
@@ -1363,11 +1365,22 @@ function placeVocab() {
     placed.push({ x: d._x, y, w }); d.style.left = d._x.toFixed(0) + 'px'; d.style.top = y.toFixed(0) + 'px';
   }
 }
-function toggleVocab() {
-  VOC.on = !VOC.on; vocabView = VOC.on; $('vocabBtn').classList.toggle('on', VOC.on); $('vocabLayer').hidden = !VOC.on; $('gloss').hidden = !VOC.on;
-  document.body.classList.toggle('vocabOn', VOC.on); camSnap = true;
-  if (VOC.on) { $('gloss').textContent = 'Tap a yellow label to read what the part does. Press VOCAB again to go back.'; updateCamera(0); buildVocab(); }
+// bl8 (Rory, Dec 4 2026: "I'm doing a walk around on the farm loader and the vocabulary doesn't toggle off, so I would like it
+// to toggle on and off. So you could go around the loader with the vocabulary on or have it off as well."): one VOCAB setting
+// for driving AND the walk-around; the button says VOCAB ON / VOCAB OFF.
+function setVocabUI() {
+  vocabView = VOC.on; camSnap = true;
+  const b = $('vocabBtn'); b.classList.toggle('on', VOC.on); b.innerHTML = 'VOCAB <b class="vs">' + (VOC.on ? 'ON' : 'OFF') + '</b><kbd>G</kbd>';
+  b.setAttribute('aria-pressed', VOC.on ? 'true' : 'false');
+  $('vocabLayer').hidden = !VOC.on; $('gloss').hidden = !VOC.on;
+  document.body.classList.toggle('vocabOn', VOC.on);
+  if (VOC.on) {
+    $('gloss').textContent = WALK.on ? 'Walk around the tractor. Tap a yellow label to read what the part does. Press VOCAB to hide the names.'
+      : 'Tap a yellow label to read what the part does. Press VOCAB again to go back.';
+    updateCamera(0); buildVocab();
+  }
 }
+function toggleVocab() { VOC.on = !VOC.on; VOC.touched = true; setVocabUI(); }
 $('vocabBtn').onclick = () => toggleVocab();
 $('viewBtn').onclick = () => cycleView();
 addEventListener('resize', () => { if (VOC.on) buildVocab(); });
