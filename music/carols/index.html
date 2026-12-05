@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- CAROL TRAINER - SIMULATOR PAGE - V4 (Program CT-4, DRAFT, Dec 5 2026; V4: words sit between the two pictures, live dot on the music staff shows the note you are making (green on, red off, high or low); V3: Find my range (middle, low, high) for whistling and singing, each song placed in the octave/key that fits that range; V2: Fun level plays the tune in your earbuds to sing/whistle/play along with, guide volume slider)
+<!-- CAROL TRAINER - SIMULATOR PAGE - V5 (Program CT-5, DRAFT, Dec 5 2026; V5: score history per song (better/worse than last round, best, average), small Range button on the song screen (Start cancels it), Octave buttons so a teacher can pick the octave; V4: words sit between the two pictures, live dot on the music staff shows the note you are making (green on, red off, high or low); V3: Find my range (middle, low, high) for whistling and singing, each song placed in the octave/key that fits that range; V2: Fun level plays the tune in your earbuds to sing/whistle/play along with, guide volume slider)
      One app for whistling, singing, guitar, ukulele (high G, low G, baritone) and piano.
      Play along (moves with the music, Fun / Practice / Expert) or Hear it, then play it (echo, optional by-ear).
      Melodies and lyrics come from /music/songs.js (all public domain). No outside code: Web Audio + microphone only.
@@ -74,7 +74,7 @@ footer{font-size:13px;color:var(--dim);padding-bottom:30px}
 </style>
 </head>
 <body>
-<header><h1>Carol Trainer</h1><span class="pn">Program CT-4 · whistle, sing, guitar, ukulele or piano</span></header>
+<header><h1>Carol Trainer</h1><span class="pn">Program CT-5 · whistle, sing, guitar, ukulele or piano</span></header>
 
 <!-- ============ START SCREEN ============ -->
 <div class="wrap" id="listView">
@@ -123,7 +123,9 @@ footer{font-size:13px;color:var(--dim);padding-bottom:30px}
 
 <!-- ============ TRAINER ============ -->
 <div class="wrap" id="trainer" hidden>
- <div class="row" style="margin-top:0"><button class="btn" id="bList">☰ Song list</button><span><span id="songName"></span><br><span id="songBy"></span><br><span id="fitInfo" style="font-size:14px"></span></span></div>
+ <div class="row" style="margin-top:0"><button class="btn" id="bList">☰ Song list</button><span><span id="songName"></span><br><span id="songBy"></span><br><span id="fitInfo" style="font-size:14px"></span><br><span id="histInfo" style="font-size:14px;color:var(--dim)"></span></span></div>
+ <div class="row" style="margin:2px 0 4px"><button class="btn" id="bRange" style="min-height:36px;padding:4px 12px;font-size:14px">🎯 Range</button>
+  <span class="lbl">Octave</span><span class="kr"><button class="btn" id="oDown" aria-label="Octave down" style="min-height:36px;padding:4px 12px">▼</button><b id="oVal" style="font-size:14px;min-width:5em">auto</b><button class="btn" id="oUp" aria-label="Octave up" style="min-height:36px;padding:4px 12px">▲</button></span></div>
  <div class="fig" id="slot0"><canvas></canvas></div>
  <div class="legend" id="legend"></div>
  <div class="fig" id="lyr" title="Words"><canvas></canvas></div>
@@ -213,7 +215,7 @@ document.querySelectorAll('.list').forEach(u=>u.onclick=e=>{const b=e.target.clo
 
 // ---------- choices on the start screen ----------
 function setInst(v){S.inst=v;$('inst').value=v;try{localStorage.setItem('ct-inst',v)}catch(e){}
- S.views=I().def.slice();$('tuner').hidden=I().kind!='fret';$('range').hidden=I().kind!='voice';rgShow();buildStrs();$('altWrap').hidden=I().kind!='fret';
+ S.views=I().def.slice();$('tuner').hidden=I().kind!='fret';$('range').hidden=I().kind!='voice';$('bRange').hidden=I().kind!='voice';rgShow();buildStrs();$('altWrap').hidden=I().kind!='fret';
  $('anyOct').checked=!!I().anyOct;howText();fillViewSel()}
 $('inst').onchange=e=>setInst(e.target.value);
 document.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{S.lv=b.dataset.lv;try{localStorage.setItem('ct-lv',S.lv)}catch(e){}$('guide').checked=S.lv=='fun';segs();howText()});
@@ -304,18 +306,23 @@ const RSTEP=[{k:'mid',ask:v=>`1 of 3: ${v} a comfortable note in the middle of y
 function rgShow(){const r=getRange();$('rgSum').innerHTML=r?`Your range: <b>${nm(r.lo)}</b> (low) to <b>${nm(r.hi)}</b> (high), comfortable middle <b>${nm(r.mid)}</b>. Each song is moved to fit it.`:
  'Not set yet. Takes about 20 seconds: you hold a comfortable middle note, then your lowest, then your highest. Every song is then moved to the octave that fits you.';
  $('rgGo').textContent=r?'🎯 Find my range again':'🎯 Find my range';$('rgClear').hidden=!r||RG.on;$('rgStep').hidden=!RG.on;$('rgSkip').hidden=!RG.on;$('rgGo').hidden=RG.on}
+function rangeHome(){const c=$('range');if(listOpen){$('listView').insertBefore(c,$('tuner'));c.hidden=I().kind!='voice'}else{$('trainer').insertBefore(c,$('slot0'));c.hidden=!RG.on}rgShow()}
+$('bRange').onclick=async()=>{if(S.running){stop();$('bStart').textContent='▶ Start';$('bStart').classList.remove('on')}if(!stream)await startMic();if(!stream)return;RG.on=true;RG.step=0;RG.hold=[];RG.vals={};rangeHome()};
 $('rgGo').onclick=async()=>{if(!stream)await startMic();if(!stream)return;RG.on=true;RG.step=0;RG.hold=[];RG.vals={};rgShow()};
 $('rgSkip').onclick=()=>{RG.step++;RG.hold=[];if(RG.step>2)rgDone()};
 $('rgClear').onclick=()=>{try{localStorage.removeItem(RK())}catch(e){}rgShow()};
 function rgDone(){RG.on=false;const v=RG.vals;let lo=v.lo,hi=v.hi,mid=v.mid;
  if(mid==null&&lo!=null&&hi!=null)mid=Math.round((lo+hi)/2);if(mid!=null){if(lo==null)lo=mid-7;if(hi==null)hi=mid+7}
- if(mid!=null&&lo<hi){try{localStorage.setItem(RK(),JSON.stringify({lo:Math.min(lo,mid),hi:Math.max(hi,mid),mid}))}catch(e){}}rgShow()}
+ if(mid!=null&&lo<hi){try{localStorage.setItem(RK(),JSON.stringify({lo:Math.min(lo,mid),hi:Math.max(hi,mid),mid}))}catch(e){}}rgShow();
+ if(!listOpen){S.octUser=0;S.oct=fitOctave(S.notes);S.octAuto=S.oct;S.shift=S.fitShift||0;$('fitInfo').textContent=S.fitMsg||'';$('fitInfo').style.color=/^⚠/.test(S.fitMsg)?'var(--orange)':'var(--green)';octMove(0);rangeHome()}}
 function rgStep(dt){const u=S.pitch,st=RSTEP[RG.step];$('rgAsk').textContent=st.ask(I().verb);
+ if(RG.quiet){if(u==null){RG.qt=(RG.qt||0)+dt;if(RG.qt>250)RG.quiet=false}else RG.qt=0;$('rgLive').textContent='✓ Got it. Take a breath, then go on.';$('rgBar').style.left='0%';return}
  if(u==null){RG.hold=[];$('rgLive').textContent='Listening…';$('rgBar').style.left='0%';return}
+ const mid=RG.vals.mid;if(mid!=null&&((st.k=='lo'&&u>mid-1)||(st.k=='hi'&&u<mid+1))){RG.hold=[];$('rgLive').textContent=`Hearing ${nm(u)}: go ${st.k=='lo'?'lower':'higher'} than your middle note (${nm(mid)})`;$('rgBar').style.left='0%';return}
  if(RG.hold.length&&Math.abs(u-RG.hold.at(-1).u)>0.6)RG.hold=[];RG.hold.push({u,dt});
  const held=RG.hold.reduce((a,p)=>a+p.dt,0);$('rgBar').style.left=Math.min(100,held/9)+'%';$('rgLive').textContent=`Hearing ${nm(u)}, hold it…`;
  if(held>=900){const us=RG.hold.map(p=>p.u).sort((a,b)=>a-b);RG.vals[st.k]=Math.round(us[us.length>>1]);sound(RG.vals[st.k],ac().currentTime+0.05,0.25,0.15);S.block=performance.now()+500;
-  RG.step++;RG.hold=[];if(RG.step>2)rgDone()}}
+  RG.step++;RG.hold=[];RG.quiet=true;RG.qt=0;if(RG.step>2)rgDone()}}
 
 // ---------- opening a song ----------
 function fitOctave(notes){const I0=I();S.fitShift=0;S.fitMsg='';if(I0.kind=='voice'){const R=getRange();if(!R)return I0.off;
@@ -333,12 +340,12 @@ const tgt=n=>n.m+S.oct+S.shift;
 const written=n=>I().kind=='voice'?n.m+S.shift:tgt(n)+(I().wr||0);
 function openSong(i){S.song=i;listOpen=false;$('listView').hidden=true;$('trainer').hidden=false;
  $('songName').textContent=SONGS[i].n;$('songBy').textContent=SONGS[i].by;S.shift=0;
- S.notes=SongBook.parse(SONGS[i]);S.oct=fitOctave(S.notes);S.shift=S.fitShift||0;$('fitInfo').textContent=S.fitMsg||'';$('fitInfo').style.color=/^⚠/.test(S.fitMsg)?'var(--orange)':'var(--green)';
+ S.notes=SongBook.parse(SONGS[i]);S.octUser=0;S.oct=fitOctave(S.notes);S.shift=S.fitShift||0;S.octAuto=S.oct;showHist();$('fitInfo').textContent=S.fitMsg||'';$('fitInfo').style.color=/^⚠/.test(S.fitMsg)?'var(--orange)':'var(--green)';
  const b=SONGS[i].bpm;$('tempo').value=I().kind=='voice'?b:Math.round(b*0.7/5)*5;$('tVal').textContent=$('tempo').value;
- fillViewSel();reset();window.scrollTo(0,0)}
-function showList(){stop();listOpen=true;$('trainer').hidden=true;$('listView').hidden=false;window.scrollTo(0,0)}
+ fillViewSel();reset();rangeHome();window.scrollTo(0,0)}
+function showList(){stop();RG.on=false;rangeHome();listOpen=true;$('trainer').hidden=true;$('listView').hidden=false;window.scrollTo(0,0)}
 $('bList').onclick=showList;$('bNext').onclick=()=>openSong((S.song+1)%SONGS.length);
-function reset(){stop();S.notes.forEach(n=>{n.res=0;n.on=0;n.tot=0;n.cs=0;n.ct=0});S.idx=0;S.pos=-0.001;S.disp=S.notes[0]?S.notes[0].b:0;S.trail=[];S.done=false;
+function reset(){stop();octMove(0);S.notes.forEach(n=>{n.res=0;n.on=0;n.tot=0;n.cs=0;n.ct=0});S.idx=0;S.pos=-0.001;S.disp=S.notes[0]?S.notes[0].b:0;S.trail=[];S.done=false;
  $('summary').hidden=true;$('bStart').textContent='▶ Start';$('bStart').classList.remove('on');
  setStatus(stream?'Press ▶ Start':'Turn on the microphone (☰ Song list), then press ▶ Start');updRead()}
 function fillViewSel(){const vs=I().views;[0,1].forEach(k=>{const opts=(k?vs.concat('none'):vs);$('v'+k).innerHTML=opts.map(v=>`<option value="${v}">${VIEWN[v]}</option>`).join('');
@@ -355,7 +362,7 @@ $('alt').onchange=layout;
 const spb=()=>60/+$('tempo').value;
 function curIdx(){return S.notes.findIndex(n=>S.pos>=n.b&&S.pos<n.b+n.d)}
 function nowIdx(){if(S.mode=='echo')return S.idx;let i=curIdx();if(i<0)i=S.notes.findIndex(n=>n.b>S.pos);return i}
-function start(){if(!stream){startMic().then(()=>{if(stream)start()});return}
+function start(){if(RG.on){RG.on=false;rangeHome()}if(!stream){startMic().then(()=>{if(stream)start()});return}
  reset();S.running=true;$('bStart').textContent='■ Stop';$('bStart').classList.add('on');const c=ac(),k=spb();
  if(S.mode=='play'){S.start=c.currentTime+4*k;for(let i=0;i<4;i++)click(c.currentTime+i*k,i==0);
   if($('guide').checked){S.notes.forEach(n=>sound(tgt(n),S.start+n.b*k,n.d*k*0.95,+$('gVol').value));earNote=performance.now()+4*k*1000}}
@@ -409,10 +416,21 @@ function finish(){if(S.done)return;S.done=true;S.running=false;S.phase='idle';$(
  const next=S.lv=='fun'&&pct>=80?'Try <b>Practice</b> level next.':S.lv=='practice'&&pct>=85?'You could try <b>Expert</b>.':pct<50?'Try a slower tempo (Settings) or <b>Hear it, then play it</b>.':'Keep practising to push that number up.';
  $('summary').innerHTML=`<h3>🎄 Done!</h3><p style="margin:4px 0;font-size:18px"><b>${h} of ${N}</b> notes on pitch (<b>${pct}%</b>) at <b>${LV[S.lv].name}</b> level.</p>`+
   (avg!=null?`<p style="margin:4px 0">On average you were <b>${Math.round(avg)} cents</b> off, which is about <b>${Math.round(avg)}% of a half step</b>. ${avg<=10?'That is very close.':avg<=25?'Pretty close.':avg<=50?'Getting there.':'Lots of room to grow.'}</p>`:'')+
-  `<p class="lead" style="margin:4px 0">${next}</p><div class="row"><button class="btn big" id="sAgain">↻ Try again</button><button class="btn" id="sNext">Next song →</button></div>`;
+  saveRound(pct,avg)+`<p class="lead" style="margin:4px 0">${next}</p><div class="row"><button class="btn big" id="sAgain">↻ Try again</button><button class="btn" id="sNext">Next song →</button></div>`;
  $('summary').hidden=false;$('sAgain').onclick=start;$('sNext').onclick=()=>openSong((S.song+1)%SONGS.length);
- setStatus(`${pct}% on pitch`,'var(--gold)');updRead()}
+ setStatus(`${pct}% on pitch`,'var(--gold)');showHist();updRead()}
 
+const HK=()=>['ct-hist',S.inst,SONGS[S.song].n,S.lv,S.mode].join('|');
+function getHist(){try{return JSON.parse(localStorage.getItem(HK()))||[]}catch(e){return []}}
+function showHist(){const h=getHist();if(!h.length){$('histInfo').textContent=`No rounds yet at ${LV[S.lv].name} level.`;return}
+ const ps=h.map(r=>r.p);$('histInfo').textContent=`Last round ${ps.at(-1)}% · Best ${Math.max(...ps)}% · Average ${Math.round(ps.reduce((a,b)=>a+b,0)/ps.length)}% (${ps.length} round${ps.length>1?'s':''}, ${LV[S.lv].name})`}
+function saveRound(p,a){const h=getHist(),prev=h.at(-1);h.push({p,a:a==null?null:Math.round(a),t:Date.now()});while(h.length>60)h.shift();try{localStorage.setItem(HK(),JSON.stringify(h))}catch(e){}
+ const ps=h.map(r=>r.p),avg=Math.round(ps.reduce((x,y)=>x+y,0)/ps.length),best=Math.max(...ps);let line='';
+ if(!prev)line='📝 First round saved. Play it again to see if you improve.';
+ else{const d=p-prev.p;line=d>0?`📈 Better than last round: up <b>${d} point${d>1?'s':''}</b> (${prev.p}% → ${p}%).`:d<0?`📉 A bit lower than last round: down <b>${-d} point${d<-1?'s':''}</b> (${prev.p}% → ${p}%).`:`➡ Same as last round (${p}%).`;
+  if(prev.a!=null&&a!=null){const dc=Math.round(prev.a-a);if(dc>0)line+=` You were ${dc} cents closer on average.`;else if(dc<0)line+=` You were ${-dc} cents further off on average.`}}
+ if(prev&&p>Math.max(...h.slice(0,-1).map(r=>r.p)))line+=' 🏆 New best!';
+ return `<p style="margin:4px 0">${line}</p><p class="lead" style="margin:4px 0">All rounds of this song at ${LV[S.lv].name} level: average <b>${avg}%</b>, best <b>${best}%</b>, ${ps.length} round${ps.length>1?'s':''}.</p>`}
 function setStatus(t,c){const s=$('status');if(s.textContent!=t)s.textContent=t;s.style.color=c||'var(--ink)'}
 function hidden(i){return S.mode=='echo'&&S.byEar&&S.running&&(i>S.idx||(i==S.idx&&S.phase!='show'))}  // by ear: nothing ahead is shown
 function updRead(){const i=nowIdx(),n=S.notes[i];
@@ -421,6 +439,11 @@ function updRead(){const i=nowIdx(),n=S.notes[i];
   $('rWhere').textContent=I().kind=='fret'?(p?`${I().sn[p.s]} string, ${p.f?'fret '+p.f:'open'}`:'out of range'):I().kind=='keys'?(tgt(n)==60?'middle C':''):(n.syl?'“'+n.syl+'”':'')}
  $('kVal').textContent=(S.shift>0?'+':'')+S.shift;
  const done=S.notes.filter(x=>x.res);$('rScore').textContent=done.filter(x=>x.res==1).length+' / '+S.notes.length;$('rLvl').textContent=LV[S.lv].name+' level'}
+function octMove(d){const u=S.octUser+d,I0=I(),o=S.octAuto+12*u;if(Math.abs(u)>2)return;
+ if(I0.kind!='voice'&&S.notes.some(n=>n.m+o+S.shift<I0.lo||n.m+o+S.shift>I0.hi)){setStatus('That octave goes off the instrument','var(--gold)');return}
+ if(S.running)stop(),$('bStart').textContent='▶ Start',$('bStart').classList.remove('on');S.octUser=u;S.oct=o;
+ const lo=Math.min(...S.notes.map(tgt)),hi=Math.max(...S.notes.map(tgt));$('oVal').textContent=u?`${u>0?'+':''}${u} (${nm(lo)}–${nm(hi)})`:`auto (${nm(lo)}–${nm(hi)})`;updRead()}
+$('oDown').onclick=()=>octMove(-1);$('oUp').onclick=()=>octMove(1);
 function shiftKey(d){const s=S.shift+d,I0=I();if(Math.abs(s)>12)return;
  if(I0.kind!='voice'&&S.notes.some(n=>n.m+S.oct+s<I0.lo||n.m+S.oct+s>I0.hi)){setStatus('That key goes off the instrument','var(--gold)');return}
  S.shift=s;updRead()}
@@ -431,7 +454,7 @@ $('tempo').oninput=e=>{$('tVal').textContent=e.target.value};
 let last=performance.now(),rd=0;
 function tick(now){const dt=Math.min(100,now-last);last=now;
  if(ctx&&an)listen();else S.pitch=null;
- if(listOpen){if(I().kind=='fret')tunerStep();else if(RG.on&&I().kind=='voice')rgStep(dt)}
+ if(RG.on&&I().kind=='voice')rgStep(dt);if(listOpen){if(I().kind=='fret')tunerStep()}
  else{
   if(S.running&&ctx){if(S.mode=='play')playStep(dt/1000);else echoStep(dt)}
   else S.lastSt=null;
