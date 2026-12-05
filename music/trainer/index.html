@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- MUSIC TRAINER - SIMULATOR PAGE - V14 (Program MT-14, DRAFT, Dec 5 2026; V14: song step points at a "Pick a song" heading (with the song count and a scroll hint) and lights up every song, not just the first; V13: Next › button on the first arrow note (keep the instrument as it is); V12: start-screen arrows in order: pick what you are doing, turn on the microphone (button also pulses until it is on), pick a song, Start; V11: earbud leak filter: with the earbud tune on, Start first plays the first note for 1 second while you stay quiet, measures how loud the mic hears the earbud, then ignores anything that quiet, so only your own whistle/voice counts; V10: pop-up compares notes with last run (green more, red fewer), break reminders (voice after 20 min, earbuds after 60 min), earbud loudness limit (limiter + lower slider top), Save phone data switch and data-use note; V9: end-of-song pop-up window (score as a fraction and %, octave/key tip, Try again / Next song / Pick another song, ✕ to close); V8: renamed from Carol Trainer and moved to /music/trainer/ (/music/carols/ forwards here); after each sung, hummed or whistled song: octave/key tip and voice type (Bass to Soprano; informal whistling labels) with most comfortable notes; V7: Start / Stop / Again button inside the words band, shorter pictures with the phone sideways; V6: Humming added (own range and octave); V5: score history per song (better/worse than last round, best, average), small Range button on the song screen (Start cancels it), Octave buttons so a teacher can pick the octave; V4: words sit between the two pictures, live dot on the music staff shows the note you are making (green on, red off, high or low); V3: Find my range (middle, low, high) for whistling and singing, each song placed in the octave/key that fits that range; V2: Fun level plays the tune in your earbuds to sing/whistle/play along with, guide volume slider)
+<!-- MUSIC TRAINER - SIMULATOR PAGE - V15 (Program MT-15, DRAFT, Dec 5 2026; V15: hears nothing for the first 10 notes (or 3 in a row in Hear it, then play it): stops and flashes a microphone reminder with a fix button; V14: song step points at a "Pick a song" heading (with the song count and a scroll hint) and lights up every song, not just the first; V13: Next › button on the first arrow note (keep the instrument as it is); V12: start-screen arrows in order: pick what you are doing, turn on the microphone (button also pulses until it is on), pick a song, Start; V11: earbud leak filter: with the earbud tune on, Start first plays the first note for 1 second while you stay quiet, measures how loud the mic hears the earbud, then ignores anything that quiet, so only your own whistle/voice counts; V10: pop-up compares notes with last run (green more, red fewer), break reminders (voice after 20 min, earbuds after 60 min), earbud loudness limit (limiter + lower slider top), Save phone data switch and data-use note; V9: end-of-song pop-up window (score as a fraction and %, octave/key tip, Try again / Next song / Pick another song, ✕ to close); V8: renamed from Carol Trainer and moved to /music/trainer/ (/music/carols/ forwards here); after each sung, hummed or whistled song: octave/key tip and voice type (Bass to Soprano; informal whistling labels) with most comfortable notes; V7: Start / Stop / Again button inside the words band, shorter pictures with the phone sideways; V6: Humming added (own range and octave); V5: score history per song (better/worse than last round, best, average), small Range button on the song screen (Start cancels it), Octave buttons so a teacher can pick the octave; V4: words sit between the two pictures, live dot on the music staff shows the note you are making (green on, red off, high or low); V3: Find my range (middle, low, high) for whistling and singing, each song placed in the octave/key that fits that range; V2: Fun level plays the tune in your earbuds to sing/whistle/play along with, guide volume slider)
      One app for whistling, singing, guitar, ukulele (high G, low G, baritone) and piano.
      Play along (moves with the music, Fun / Practice / Expert) or Hear it, then play it (echo, optional by-ear).
      Melodies and lyrics come from /music/songs.js (all public domain). No outside code: Web Audio + microphone only.
@@ -65,6 +65,9 @@ select{min-height:44px;border-radius:10px;padding:6px 10px;background:var(--pane
 @keyframes sPop{from{opacity:0;transform:translate(-50%,-46%) scale(.94)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
 #summary .sCmp{text-align:center;font-size:17px;margin:2px 0}
 #summary .sBrk{border:2px solid var(--orange);border-radius:10px;padding:8px 10px;margin:8px 0;background:rgba(255,150,40,.12)}
+#micWarn{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:70;width:min(420px,92vw);text-align:center;background:#3a0f12;color:#fff;border:3px solid var(--red);border-radius:16px;padding:14px 16px;box-shadow:0 12px 40px rgba(0,0,0,.7);animation:mwF 1s ease-in-out infinite}
+#micWarn b{font-size:22px;display:block;margin-bottom:6px}
+@keyframes mwF{0%,100%{border-color:var(--red)}50%{border-color:var(--gold)}}
 #sumBack{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:59}
 .sX{position:sticky;top:0;float:right;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:18px;cursor:pointer}
 .sScore{display:flex;align-items:baseline;justify-content:center;gap:10px;margin:6px 0 0}.sScore b{font-size:34px;color:var(--gold)}.sScore span{color:var(--dim)}
@@ -91,7 +94,7 @@ footer{font-size:13px;color:var(--dim);padding-bottom:30px}
 </style>
 </head>
 <body class="micOff">
-<header><h1>Music Trainer</h1><span class="pn">Program MT-14 · whistle, hum, sing, guitar, ukulele or piano</span></header>
+<header><h1>Music Trainer</h1><span class="pn">Program MT-15 · whistle, hum, sing, guitar, ukulele or piano</span></header>
 
 <!-- ============ START SCREEN ============ -->
 <div class="wrap" id="listView">
@@ -293,7 +296,7 @@ function yin(buf,sr,fmin,fmax){
  if(tau<0)return null;const a=c[tau-1],b=c[tau],e=c[tau+1],den=a-2*b+e,p=den?0.5*(a-e)/den:0;
  return 69+12*Math.log2(sr/(tau+p)/440)}
 function listen(){
- S.onset=false;if(!an){S.pitch=null;return}
+ S.onset=false;S.quiet=false;if(!an){S.pitch=null;return}
  an.getFloatTimeDomainData(tb);let s=0;for(let i=0;i<tb.length;i++)s+=tb[i]*tb[i];const rms=Math.sqrt(s/tb.length);
  const mn=S.rmsH.length?Math.min(...S.rmsH):1;if(S.rmsH.length>=4&&rms>0.012&&rms>2.2*mn){S.onset=true;S.rmsH=[]}
  S.rmsH.push(rms);if(S.rmsH.length>8)S.rmsH.shift();
@@ -379,7 +382,7 @@ function openSong(i){S.song=i;listOpen=false;$('listView').hidden=true;$('traine
  fillViewSel();reset();rangeHome();window.scrollTo(0,0)}
 function showList(){stop();RG.on=false;rangeHome();listOpen=true;$('trainer').hidden=true;$('listView').hidden=false;window.scrollTo(0,0)}
 $('bList').onclick=showList;$('bNext').onclick=()=>openSong((S.song+1)%SONGS.length);
-function reset(){stop();octMove(0);S.vs=[];S.notes.forEach(n=>{n.res=0;n.on=0;n.tot=0;n.cs=0;n.ct=0});S.idx=0;S.pos=-0.001;S.disp=S.notes[0]?S.notes[0].b:0;S.trail=[];S.done=false;
+function reset(){stop();octMove(0);S.vs=[];S.heard=false;S.silent=0;micWarnHide();S.notes.forEach(n=>{n.res=0;n.on=0;n.tot=0;n.cs=0;n.ct=0});S.idx=0;S.pos=-0.001;S.disp=S.notes[0]?S.notes[0].b:0;S.trail=[];S.done=false;
  sumClose();$('bStart').textContent='▶ Start';$('bStart').classList.remove('on');
  setStatus(stream?'Press ▶ Start':'Turn on the microphone (☰ Song list), then press ▶ Start');updRead()}
 function fillViewSel(){const vs=I().views;[0,1].forEach(k=>{const opts=(k?vs.concat('none'):vs);$('v'+k).innerHTML=opts.map(v=>`<option value="${v}">${VIEWN[v]}</option>`).join('');
@@ -424,6 +427,8 @@ function playStep(dt){
   S.leak=S.cal.max;S.cal=null;try{sessionStorage.setItem('mt-leak',JSON.stringify({vol:$('gVol').value,inst:S.inst,leak:S.leak}))}catch(e){}}
  if(S.pos<0){setStatus(($('guide').checked?'🎧 Earbuds in? ':'')+'Get ready… '+Math.ceil(-S.pos),'var(--gold)');S.lastSt=null;return}
  S.notes.forEach(n=>{if(!n.res&&S.pos>=n.b+n.d)n.res=n.on>=need(n)?1:2});
+ if(S.pitch!=null||S.quiet)S.heard=true;
+ if(!S.heard&&S.notes.filter(n=>n.res).length>=Math.min(10,S.notes.length)){micWarn();return}
  const i=curIdx();
  if(i<0){const end=S.notes.at(-1);if(S.pos>end.b+end.d+0.3)finish();else{S.lastSt=null;setStatus('…','var(--dim)')}return}
  const n=S.notes[i],u=S.pitch;n.tot+=dt;
@@ -447,13 +452,13 @@ function echoStep(dt){const n=S.notes[S.idx];if(!n)return;const now=performance.
   const u=S.pitch,mustPluck=I().kind!='voice';
   if(u!=null&&(!mustPluck||S.sawOnset)){if(S.att.length&&Math.abs(u-S.att.at(-1).u)>0.45)S.att=[];S.att.push({u,dt});S.lastSt=null}else S.att=[];
   const held=S.att.reduce((a,p)=>a+p.dt,0);
-  if(held>=200){const us=S.att.map(p=>p.u).sort((a,b)=>a-b),u0=us[us.length>>1],c=centsOff(u0,tgt(n)),ok=Math.abs(c)<=LV[S.lv].tol;
+  if(held>=200){S.silent=0;const us=S.att.map(p=>p.u).sort((a,b)=>a-b),u0=us[us.length>>1],c=centsOff(u0,tgt(n)),ok=Math.abs(c)<=LV[S.lv].tol;
    n.res=ok?1:2;if(Math.abs(c)<600){n.cs=Math.abs(c);n.ct=1}if(I().kind=='voice')S.vs.push({u:u0,t:tgt(n),d:held/1000,i:S.idx});S.lastSt=ok?'ok':'off';S.lastC=c;
    const it=nm(tgt(n));
    if(ok)setStatus(S.lv=='fun'?pick(['Nice! ✓','You got it! ✓','Yes! ✓']):`Hit ✓ (${c>0?'+':''}${Math.round(c)}¢)`,'var(--green)');
    else setStatus(Math.abs(c)<100?`Close: a bit ${c>0?'high':'low'}. It was ${it}`:`Not quite: you played ${nm(u0+(($('anyOct').checked)?12*Math.round((tgt(n)-u0)/12):0))}, it was ${it}`,'var(--red)');
    S.phase='show';S.phaseT=now;updRead();return}
-  if(now-S.phaseT>6000){n.res=2;setStatus(`Missed (nothing heard). It was ${nm(tgt(n))}`,'var(--red)');S.phase='show';S.phaseT=now;updRead()}
+  if(now-S.phaseT>6000){n.res=2;if(++S.silent>=3){micWarn();return}setStatus(`Missed (nothing heard). It was ${nm(tgt(n))}`,'var(--red)');S.phase='show';S.phaseT=now;updRead()}
   return}
  if(S.phase=='show'&&now-S.phaseT>(n.res==1?900:1700)){S.idx++;if(S.idx>=S.notes.length)finish();else echoPlay()}}
 
@@ -489,6 +494,17 @@ function useBreak(){const u=getUse(),out=[];
  if(u.e>=60*60&&u.ew<Math.floor(u.e/3600)){u.ew=Math.floor(u.e/3600);out.push(`🎧 <b>Give your ears a break.</b> You have had earbuds in for about an hour. Take them out for a while, and keep your phone volume at 60% or less.`)}
  try{localStorage.setItem(UK,JSON.stringify(u))}catch(e){}
  return out.map(t=>`<p class="sBrk">${t}</p>`).join('')}
+// V15 (Rory, Dec 5 2026: "if the simulator doesn't hear a whistling sound for after the first 10 notes ... a little
+// reminder flash up on the screen and say, turn on microphone ... so they're not frustrated").
+function micOK(){const t=stream&&stream.getAudioTracks()[0];return !!(t&&t.readyState=='live'&&!t.muted)}
+function micWarnHide(){const w=document.getElementById('micWarn');if(w)w.remove()}
+function micWarn(){if(document.getElementById('micWarn'))return;stop();$('bStart').textContent='▶ Start';$('bStart').classList.remove('on');setStatus('Stopped: no sound heard','var(--red)');
+ const on=micOK(),w=document.createElement('div');w.id='micWarn';w.setAttribute('role','alert');
+ w.innerHTML=`<b>🎤 I can't hear you!</b><div>${on?`The microphone is on, but it isn't picking up any ${I().verb=='play'?'sound':I().verb=='whistle'?'whistling':I().verb=='hum'?'humming':'singing'}. Hold the phone closer, ${I().kind=='voice'?I().verb+' a bit louder':'play a bit louder'}, and check this site is allowed to use the microphone.`:'The microphone is off. Turn it on, then tap <b>Allow</b>.'}</div>
+ <div class="row" style="justify-content:center"><button class="btn big" id="mwMic">🎤 ${on?'Restart the microphone':'Turn on microphone'}</button><button class="btn" id="mwGo">▶ Try again</button><button class="btn" id="mwX">Close</button></div>`;
+ document.body.append(w);
+ $('mwMic').onclick=async()=>{if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;an=null}await startMic();if(micOK()){micWarnHide();setStatus('🎤 Microphone on. Press ▶ Start','var(--green)')}};
+ $('mwGo').onclick=()=>{micWarnHide();start()};$('mwX').onclick=micWarnHide}
 function sumOpen(){const m=$('summary');m.hidden=false;m.classList.add('pop');$('sumBack').hidden=false;m.scrollTop=0;setTimeout(()=>$('sAgain')&&$('sAgain').focus(),50)}
 function sumClose(){$('summary').hidden=true;$('summary').classList.remove('pop');$('sumBack').hidden=true}
 addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('summary').hidden)sumClose()});
