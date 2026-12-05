@@ -46,7 +46,7 @@
       const base = m[1].replace(/-\d.*$/, '');   // building-tape-9-10 is the same tool as building-tape
       return { key: 'm:' + base, root: '/measurement/' + m[1] + '/' };
     }
-    for (const r of ['/flight/', '/golf/', '/robotics/sumo/', '/nomad/simulator/', '/music/whistle-carols/']) if (path.startsWith(r)) return { key: r, root: r };
+    for (const r of ['/flight/', '/golf/', '/robotics/sumo/', '/nomad/simulator/', '/music/whistle-carols/', '/music/carols/']) if (path.startsWith(r)) return { key: r, root: r };
     return null;
   };
   const SIM = simOf(location.pathname);
