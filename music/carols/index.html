@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- CAROL TRAINER - SIMULATOR PAGE - V5 (Program CT-5, DRAFT, Dec 5 2026; V5: score history per song (better/worse than last round, best, average), small Range button on the song screen (Start cancels it), Octave buttons so a teacher can pick the octave; V4: words sit between the two pictures, live dot on the music staff shows the note you are making (green on, red off, high or low); V3: Find my range (middle, low, high) for whistling and singing, each song placed in the octave/key that fits that range; V2: Fun level plays the tune in your earbuds to sing/whistle/play along with, guide volume slider)
+<!-- CAROL TRAINER - SIMULATOR PAGE - V6 (Program CT-6, DRAFT, Dec 5 2026; V6: Humming added (own range and octave); V5: score history per song (better/worse than last round, best, average), small Range button on the song screen (Start cancels it), Octave buttons so a teacher can pick the octave; V4: words sit between the two pictures, live dot on the music staff shows the note you are making (green on, red off, high or low); V3: Find my range (middle, low, high) for whistling and singing, each song placed in the octave/key that fits that range; V2: Fun level plays the tune in your earbuds to sing/whistle/play along with, guide volume slider)
      One app for whistling, singing, guitar, ukulele (high G, low G, baritone) and piano.
      Play along (moves with the music, Fun / Practice / Expert) or Hear it, then play it (echo, optional by-ear).
      Melodies and lyrics come from /music/songs.js (all public domain). No outside code: Web Audio + microphone only.
@@ -74,7 +74,7 @@ footer{font-size:13px;color:var(--dim);padding-bottom:30px}
 </style>
 </head>
 <body>
-<header><h1>Carol Trainer</h1><span class="pn">Program CT-5 · whistle, sing, guitar, ukulele or piano</span></header>
+<header><h1>Carol Trainer</h1><span class="pn">Program CT-6 · whistle, hum, sing, guitar, ukulele or piano</span></header>
 
 <!-- ============ START SCREEN ============ -->
 <div class="wrap" id="listView">
@@ -82,6 +82,7 @@ footer{font-size:13px;color:var(--dim);padding-bottom:30px}
   <div class="row"><label style="flex:1 1 260px">What are you doing?
    <select id="inst">
     <option value="whistle">🎵 Whistling</option>
+    <option value="hum">🎶 Humming</option>
     <option value="sing">🎤 Singing</option>
     <option value="guitar">🎸 Guitar</option>
     <option value="uke">🪕 Ukulele, high G (soprano, concert, tenor)</option>
@@ -183,6 +184,7 @@ const letter=m=>NM[((Math.round(m)%12)+12)%12];
 // off = usual octave move from singing pitch; lo/hi = playable range (sounding); fmin/fmax = mic search range (Hz)
 const INST={
  whistle:{kind:'voice',off:12,lo:72,hi:100,fmin:400,fmax:3200,anyOct:true,views:['lane','staff','piano'],def:['lane','staff'],verb:'whistle',where:()=>''},
+ hum:{kind:'voice',off:0,lo:43,hi:74,fmin:65,fmax:900,anyOct:true,views:['lane','staff','piano'],def:['lane','staff'],verb:'hum'},
  sing:{kind:'voice',off:0,lo:45,hi:79,fmin:70,fmax:1100,anyOct:true,views:['lane','staff','piano'],def:['lane','staff'],verb:'sing'},
  guitar:{kind:'fret',off:-12,str:[64,59,55,50,45,40],sn:['e','B','G','D','A','E'],wr:12,fmin:70,fmax:1100,views:['fret','tab','staff','lane'],def:['fret','tab'],verb:'play'},
  uke:{kind:'fret',off:0,str:[69,64,60,67],sn:['A','E','C','G'],wr:0,fmin:200,fmax:1300,views:['fret','tab','staff','lane'],def:['fret','tab'],verb:'play'},
