@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- CAROL TRAINER - SIMULATOR PAGE - V1 (Program CT-1, DRAFT, Dec 5 2026)
+<!-- CAROL TRAINER - SIMULATOR PAGE - V2 (Program CT-2, DRAFT, Dec 5 2026; V2: Fun level plays the tune in your earbuds to sing/whistle/play along with, guide volume slider)
      One app for whistling, singing, guitar, ukulele (high G, low G, baritone) and piano.
      Play along (moves with the music, Fun / Practice / Expert) or Hear it, then play it (echo, optional by-ear).
      Melodies and lyrics come from /music/songs.js (all public domain). No outside code: Web Audio + microphone only.
@@ -74,7 +74,7 @@ footer{font-size:13px;color:var(--dim);padding-bottom:30px}
 </style>
 </head>
 <body>
-<header><h1>Carol Trainer</h1><span class="pn">Program CT-1 · whistle, sing, guitar, ukulele or piano</span></header>
+<header><h1>Carol Trainer</h1><span class="pn">Program CT-2 · whistle, sing, guitar, ukulele or piano</span></header>
 
 <!-- ============ START SCREEN ============ -->
 <div class="wrap" id="listView">
@@ -140,7 +140,8 @@ footer{font-size:13px;color:var(--dim);padding-bottom:30px}
    <label>Bottom picture<select id="v1"></select></label>
    <label>Key shift (half steps)<span class="kr"><button class="btn" id="kDown" aria-label="Key down">−</button><b id="kVal">0</b><button class="btn" id="kUp" aria-label="Key up">+</button></span></label>
    <label>Tempo: <b id="tVal" style="color:var(--ink)">100</b> beats per minute<input type="range" id="tempo" min="40" max="150" step="5" value="100"></label>
-   <label class="ck"><input type="checkbox" id="guide"> Play the tune with me (use earbuds)</label>
+   <label class="ck"><input type="checkbox" id="guide"> 🎧 Play the tune in my earbuds while I play along (on for Fun)</label>
+   <label>Earbud tune volume<input type="range" id="gVol" min="0.03" max="0.4" step="0.01" value="0.15"></label>
    <label class="ck"><input type="checkbox" id="anyOct"> Any octave counts</label>
    <label class="ck" id="altWrap"><input type="checkbox" id="alt" checked> Show 2nd and 3rd places on the fretboard</label>
    <label class="ck"><input type="checkbox" id="names" checked> Letter names on the notes</label>
@@ -186,7 +187,7 @@ const LV={fun:{tol:60,frac:.2,name:'Fun'},practice:{tol:35,frac:.35,name:'Practi
 const SONGS=SongBook.SONGS;
 const S={inst:'whistle',lv:'fun',mode:'play',byEar:false,song:0,notes:[],oct:0,shift:0,running:false,start:0,pos:0,disp:0,
  idx:0,phase:'idle',phaseT:0,att:[],views:['lane','staff'],trail:[],pitch:null,hist:[],rmsH:[],onset:false,block:0,done:false,tunStr:-1,tunOk:{}};
-let ctx=null,an=null,tb=null,stream=null,playing=[],listOpen=true;
+let earNote=0,ctx=null,an=null,tb=null,stream=null,playing=[],listOpen=true;
 const I=()=>INST[S.inst];
 
 // ---------- URL + saved choices ----------
@@ -207,13 +208,13 @@ function setInst(v){S.inst=v;$('inst').value=v;try{localStorage.setItem('ct-inst
  S.views=I().def.slice();$('tuner').hidden=I().kind!='fret';buildStrs();$('altWrap').hidden=I().kind!='fret';
  $('anyOct').checked=!!I().anyOct;howText();fillViewSel()}
 $('inst').onchange=e=>setInst(e.target.value);
-document.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{S.lv=b.dataset.lv;try{localStorage.setItem('ct-lv',S.lv)}catch(e){}segs();howText()});
+document.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{S.lv=b.dataset.lv;try{localStorage.setItem('ct-lv',S.lv)}catch(e){}$('guide').checked=S.lv=='fun';segs();howText()});
 document.querySelectorAll('[data-md]').forEach(b=>b.onclick=()=>{S.mode=b.dataset.md;segs();howText()});
 $('byEar').onchange=e=>{S.byEar=e.target.checked;howText()};
 function segs(){document.querySelectorAll('[data-lv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lv==S.lv));
  document.querySelectorAll('[data-md]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.md==S.mode));$('earWrap').hidden=S.mode!='echo'}
 function howText(){const v=I().verb,L=LV[S.lv];
- $('howTxt').innerHTML=(S.mode=='play'?`The music keeps moving. ${cap(v)} each note as it reaches the line. `:`You hear one note, then ${v} it back. It tells you if you hit it and moves on${S.byEar?', and the picture shows where the note was only after you try':''}. `)+
+ $('howTxt').innerHTML=(S.mode=='play'?`The music keeps moving. ${cap(v)} each note as it reaches the line.${S.lv=='fun'?' 🎧 In Fun you hear the tune in your earbuds, so just match the note in your ear.':''} `:`You hear one note, then ${v} it back. It tells you if you hit it and moves on${S.byEar?', and the picture shows where the note was only after you try':''}. `)+
  `<b>${L.name}</b>: ${S.lv=='fun'?'close enough counts':S.lv=='practice'?'within about a third of a half step':'right on the note (within 15 cents)'}.`}
 const cap=s=>s[0].toUpperCase()+s.slice(1);
 
@@ -319,7 +320,7 @@ function nowIdx(){if(S.mode=='echo')return S.idx;let i=curIdx();if(i<0)i=S.notes
 function start(){if(!stream){startMic().then(()=>{if(stream)start()});return}
  reset();S.running=true;$('bStart').textContent='■ Stop';$('bStart').classList.add('on');const c=ac(),k=spb();
  if(S.mode=='play'){S.start=c.currentTime+4*k;for(let i=0;i<4;i++)click(c.currentTime+i*k,i==0);
-  if($('guide').checked)S.notes.forEach(n=>sound(tgt(n),S.start+n.b*k,n.d*k*0.95,0.12))}
+  if($('guide').checked){S.notes.forEach(n=>sound(tgt(n),S.start+n.b*k,n.d*k*0.95,+$('gVol').value));earNote=performance.now()+4*k*1000}}
  else{S.idx=0;echoPlay()}}
 function stop(){S.running=false;stopSound();S.phase='idle'}
 $('bStart').onclick=()=>S.running?(stop(),$('bStart').textContent='▶ Start',$('bStart').classList.remove('on'),setStatus('Stopped')):start();
@@ -329,7 +330,7 @@ $('bNote').onclick=()=>{const n=S.notes[Math.max(0,nowIdx())];if(n){sound(tgt(n)
 const need=n=>{const sec=n.d*spb(),f=LV[S.lv].frac*sec;return I().kind=='voice'?f:Math.min(f,0.15)};
 function playStep(dt){
  S.pos=(ctx.currentTime-S.start)/spb();
- if(S.pos<0){setStatus('Get ready… '+Math.ceil(-S.pos),'var(--gold)');S.lastSt=null;return}
+ if(S.pos<0){setStatus(($('guide').checked?'🎧 Earbuds in? ':'')+'Get ready… '+Math.ceil(-S.pos),'var(--gold)');S.lastSt=null;return}
  S.notes.forEach(n=>{if(!n.res&&S.pos>=n.b+n.d)n.res=n.on>=need(n)?1:2});
  const i=curIdx();
  if(i<0){const end=S.notes.at(-1);if(S.pos>end.b+end.d+0.3)finish();else{S.lastSt=null;setStatus('…','var(--dim)')}return}
@@ -499,7 +500,7 @@ function drawLyrics(g,W,H){const {px,ph,x}=tx(W),ci=nowIdx();playLine(g,ph,H);
   if(!n.syl)return;g.fillStyle=i==ci?COL.cur:n.res==1?'#9fe0b8':n.res==2?'#e89a9c':'#f4efe2';g.fillText(n.syl+(n.cont?' -':''),X,H/2+6)})}
 
 // ---------- start-up ----------
-segs();setInst(S.inst);micBtn();
+$('guide').checked=S.lv=='fun';segs();setInst(S.inst);micBtn();
 requestAnimationFrame(tick);
 (window.StartStepsQ=window.StartStepsQ||[]).push({steps:[
  {id:'mic',el:'#bMic',need:()=>!stream&&listOpen,text:'Tap <b>Turn on microphone</b> and allow it.'},
