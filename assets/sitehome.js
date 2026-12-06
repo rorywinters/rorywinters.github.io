@@ -1,5 +1,5 @@
 // ==========================================================
-//  SITE HOME LINKS - V7 (Dec 6, 2026: Find my range /music/range/ counts as part of the Music Trainer) - V6 (Dec 5, 2026: every simulator page gets the SHARE / QR button (simshare.js V2) and tells it its own start address, window.SIM_ROOT) - V5 (Dec 5, 2026: a page can also mark itself as a simulator with <meta name="sim-root" content="/its/folder/">, so a cached copy of this file can never leave a new simulator out) - V4 (Dec 4, 2026: each simulator stands alone; every way out goes to its own start screen) - V3 - V2 (Dec 3, 2026) - also loads the GoatCounter visit counter
+//  SITE HOME LINKS - V8 (Dec 6, 2026: Rory: "we want the simulators to be absolutely self contained": a Home button that stays inside a simulator, or inside a WIS-only section like Nomad or Fusion, is coloured orange (class siteHomeIn); on WIS-only section pages, Home and "Lessons" go to that section's own start page instead of the 3D Game Design page; the Nomad "How to use it" page counts as part of the Nomad simulator) - V7 (Dec 6, 2026: Find my range /music/range/ counts as part of the Music Trainer) - V6 (Dec 5, 2026: every simulator page gets the SHARE / QR button (simshare.js V2) and tells it its own start address, window.SIM_ROOT) - V5 (Dec 5, 2026: a page can also mark itself as a simulator with <meta name="sim-root" content="/its/folder/">, so a cached copy of this file can never leave a new simulator out) - V4 (Dec 4, 2026: each simulator stands alone; every way out goes to its own start screen) - V3 - V2 (Dec 3, 2026) - also loads the GoatCounter visit counter
 //  Rory: "I'll start off in my GitHub and then all of a sudden be in the
 //  school GitHub."
 //  If this visit started on the Winters Innovative Solutions site, every
@@ -22,6 +22,17 @@
     gc.src = 'https://gc.zgo.at/count.js'; document.head.append(gc);
   }
   const WIS = 'https://winters-innovative-solutions.github.io/';
+  // V8: an orange Home button means "back to the start of THIS simulator / section", not the 3D Game Design page
+  if (!document.getElementById('siteHomeInCss')) {
+    const c = document.createElement('style'); c.id = 'siteHomeInCss';
+    c.textContent = 'a.siteHomeIn,.siteNav a.siteHomeIn{background:#ea580c!important;border-color:#c2410c!important;color:#fff!important}a.siteHomeIn:hover{background:#c2410c!important}';
+    (document.head || document.documentElement).append(c);
+  }
+  const markHome = (a, root, what) => {
+    if (!/Home/i.test(a.textContent)) return;
+    let u; try { u = new URL(a.getAttribute('href'), location.href); } catch (x) { return; }
+    if (u.origin === location.origin && u.pathname === root) { a.classList.add('siteHomeIn'); a.title = 'Back to the start of this ' + what; }
+  };
   let home = null;
   try {
     if (document.referrer && new URL(document.referrer).origin === new URL(WIS).origin) sessionStorage.setItem('siteHome', WIS);
@@ -48,6 +59,7 @@
       const base = m[1].replace(/-\d.*$/, '');   // building-tape-9-10 is the same tool as building-tape
       return { key: 'm:' + base, root: '/measurement/' + m[1] + '/' };
     }
+    if (path.startsWith('/nomad/groove-block-simulator/')) return { key: '/nomad/simulator/', root: '/nomad/simulator/' };   // V8: "How to use it" is part of the Nomad simulator
     if (path.startsWith('/music/range/')) return { key: '/music/trainer/', root: '/music/trainer/' };   // Dec 6 2026 (Rory): Find my range is part of the Music Trainer
     for (const r of ['/flight/', '/golf/', '/robotics/sumo/', '/nomad/simulator/', '/music/whistle-carols/', '/music/carols/', '/music/trainer/']) if (path.startsWith(r)) return { key: r, root: r };
     return null;
@@ -70,7 +82,7 @@
       if (root.nodeType !== 1) return;
       const list = root.matches && root.matches('a[href]') ? [root] : [];
       root.querySelectorAll && list.push(...root.querySelectorAll('a[href]'));
-      list.forEach((a) => { if (leaves(a)) { a.setAttribute('href', SIM.root); a.removeAttribute('target'); if (/Home/i.test(a.textContent)) a.title = 'Back to the start of this simulator'; } });
+      list.forEach((a) => { if (leaves(a)) { a.setAttribute('href', SIM.root); a.removeAttribute('target'); } markHome(a, SIM.root, 'simulator'); });
     };
     new MutationObserver((ms) => ms.forEach((m) => {
       if (m.type === 'attributes') fixSim(m.target); else m.addedNodes.forEach(fixSim);
@@ -86,6 +98,27 @@
     }, true);
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => fixSim(document.documentElement));
     else fixSim(document.documentElement);
+    return;
+  }
+  // V8: WIS-only sections stand alone too. Visitors who didn't come from the WIS site never land on the 3D Game Design
+  // page from them: Home and "Lessons" go to the section's own start page.
+  const SECT = ['/nomad/', '/fusion/', '/robotics/', '/measurement/', '/driving/', '/math/', '/math-dav/', '/music/'].find(r => location.pathname.startsWith(r));
+  if (SECT && !home) {
+    const toSect = (root) => {
+      if (root.nodeType !== 1) return;
+      const list = root.matches && root.matches('a[href]') ? [root] : [];
+      root.querySelectorAll && list.push(...root.querySelectorAll('a[href]'));
+      list.forEach((a) => {
+        let u; try { u = new URL(a.getAttribute('href'), location.href); } catch (x) { return; }
+        if (u.origin === location.origin && (u.pathname === '/' || u.pathname === '/index.html')) { a.setAttribute('href', SECT); a.removeAttribute('target'); }
+        markHome(a, SECT, 'section');
+      });
+    };
+    new MutationObserver((ms) => ms.forEach((m) => {
+      if (m.type === 'attributes') toSect(m.target); else m.addedNodes.forEach(toSect);
+    })).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['href'] });
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => toSect(document.documentElement));
+    else toSect(document.documentElement);
     return;
   }
   if (!home) return;

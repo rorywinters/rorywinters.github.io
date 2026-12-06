@@ -412,7 +412,7 @@ h2{{margin-top:26px}}
 }})();
 window.__simShare = true;   // no SHARE button on the credits page itself
 </script>
-<script src="/assets/sitehome.js?v=6"></script>
+<script src="/assets/sitehome.js?v=8"></script>
 <script src="/assets/version.js" defer></script>
 </body>
 </html>
