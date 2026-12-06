@@ -1,4 +1,7 @@
-// MUSIC TRAINER - MY OWN SONGS - V2 (Script MS-1, Dec 5 2026; V2: each message is its own text piece so i18n.js can translate it whole)
+// MUSIC TRAINER - MY OWN SONGS - V3 (Script MS-1, Dec 6 2026; V3: 'Add a song' card at the BOTTOM of the song list (shows in Simple view too),
+//   four ways in: Tap it on the piano / Play or sing it into the mic (guitar too) / From a sound file (MP3) / From sheet music (CSV, AI);
+//   length buttons under the keys, computer keys A-K play the piano, tap a note bar to fix its length or pitch;
+//   V2: each message is its own text piece so i18n.js can translate it whole)
 // Rory: let people add songs from music books they have bought, kept to themselves and never shared.
 // "Let's say that they had an AI analyze a piece of sheet music and put it in a CSV file, could the app handle that?" -> yes.
 //
@@ -136,11 +139,96 @@
     o.connect(g).connect(a.destination); o.start(t0); o.stop(t0 + dur + 0.02); return o;
   }
 
+  // ---------- V3: note detector (YIN), used by the MP3 import and the mic ----------
+  // returns a MIDI number (with fraction) or null when there's no clear single note
+  function yin(x, off, W, sr, fmin, fmax) {
+    const tMax = Math.min(Math.floor(sr / fmin), x.length - off - W - 1), tMin = Math.max(2, Math.floor(sr / fmax));
+    if (tMax <= tMin) return null;
+    const d = new Float32Array(tMax + 1); let run = 0, best = -1;
+    for (let t = 1; t <= tMax; t++) {
+      let sum = 0; for (let j = 0; j < W; j++) { const v = x[off + j] - x[off + j + t]; sum += v * v; }
+      run += sum; d[t] = run ? sum * t / run : 1;
+      if (t >= tMin && best < 0 && d[t] < 0.15) { while (t + 1 <= tMax) { let s2 = 0; for (let j = 0; j < W; j++) { const v = x[off + j] - x[off + j + t + 1]; s2 += v * v; } run += s2; const nx = run ? s2 * (t + 1) / run : 1; if (nx < d[t]) { t++; d[t] = nx; } else break; } best = t; break; }
+    }
+    if (best < 0) return null;
+    const a = d[best - 1] || d[best], b = d[best], c = best + 1 <= tMax && d[best + 1] ? d[best + 1] : b;
+    const den = a - 2 * b + c, tt = den ? best + 0.5 * (a - c) / den : best;
+    const f = sr / tt; if (!(f > fmin && f < fmax)) return null;
+    return 69 + 12 * Math.log2(f / 440);
+  }
+  const rms = (x, off, W) => { let s = 0; for (let j = 0; j < W; j++) s += x[off + j] * x[off + j]; return Math.sqrt(s / W); };
+  const N12 = ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
+  const mName = m => N12[((m % 12) + 12) % 12] + (Math.floor(m / 12) - 1);
+  const q = (v, step) => Math.max(step, Math.round(v / step) * step);
+
+  // sound file -> CSV rows. opts: {start, len, bpm, onProg}
+  async function fileToRows(file, opts) {
+    const buf = await file.arrayBuffer();
+    const dec = await new Promise((res, rej) => { try { const pr = ac().decodeAudioData(buf, res, rej); if (pr && pr.then) pr.then(res, rej); } catch (e) { rej(e); } });
+    const SR = 11025, st = Math.max(0, Math.min(opts.start || 0, dec.duration - 1)), len = Math.min(opts.len || 60, 180, dec.duration - st);
+    const OC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    const oc = new OC(1, Math.ceil(len * SR), SR), src = oc.createBufferSource(); src.buffer = dec;
+    const lp = oc.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2600;
+    src.connect(lp).connect(oc.destination); src.start(0, st, len);
+    const x = (await oc.startRendering()).getChannelData(0);
+    const W = 512, HOP = 220, FMIN = 38, FMAX = 2400, PAD = Math.ceil(SR / FMIN) + 2;
+    const nF = Math.max(0, Math.floor((x.length - W - PAD) / HOP)), loud = new Float32Array(nF); let peak = 0;
+    for (let i = 0; i < nF; i++) { loud[i] = rms(x, i * HOP, W); if (loud[i] > peak) peak = loud[i]; }
+    const gate = Math.max(0.004, peak * 0.1), pm = new Array(nF).fill(null); let nLoud = 0, nVoiced = 0;
+    for (let i = 0; i < nF; i++) {
+      if (loud[i] >= gate) { nLoud++; const m = yin(x, i * HOP, W, SR, FMIN, FMAX); if (m != null) { pm[i] = m; nVoiced++; } }
+      if (i % 200 === 0) { opts.onProg && opts.onProg(i / nF); await new Promise(r => setTimeout(r, 0)); }
+    }
+    // smooth (median of 5), round to the nearest note, then group into runs
+    const r = pm.map((v, i) => { if (v == null) return null; const w = []; for (let k = i - 2; k <= i + 2; k++) if (pm[k] != null) w.push(pm[k]); w.sort((a, b) => a - b); return Math.round(w[w.length >> 1]); });
+    let runs = []; r.forEach(v => { const L = runs[runs.length - 1]; if (L && L.m === v) L.n++; else runs.push({ m: v, n: 1 }); });
+    const MINF = 4;   // 80 ms: shorter blips join the note before them
+    for (let pass = 0; pass < 2; pass++) {
+      const out = []; runs.forEach(u => { const L = out[out.length - 1]; if (L && (u.n < MINF || L.m === u.m)) L.n += u.n; else out.push(u); }); runs = out;
+    }
+    const spb = 60 / (opts.bpm || 100), fs = HOP / SR, rows = [];
+    while (runs.length && runs[0].m == null) runs.shift();
+    while (runs.length && runs[runs.length - 1].m == null) runs.pop();
+    runs.forEach(u => {
+      const beats = u.n * fs / spb;
+      if (u.m == null) { if (beats >= 0.5) rows.push('R,' + q(beats, 0.5) + ','); else if (rows.length) { const p = rows[rows.length - 1].split(','); p[1] = q(+p[1] + beats, 0.25); rows[rows.length - 1] = p.join(','); } return; }
+      if (u.m < 24 || u.m > 107) return;
+      rows.push(mName(u.m) + ',' + q(beats, 0.25) + ',');
+    });
+    return { rows: rows.slice(0, 800), cut: rows.length > 800, mixed: nLoud > 20 && nVoiced / nLoud < 0.45, secs: len };
+  }
+
+  // ---------- V3: play or sing it in (microphone, guitar too) ----------
+  const MIC = { on: false };
+  async function micStart(onNote, onLevel) {
+    const a = ac();
+    MIC.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+    MIC.src = a.createMediaStreamSource(MIC.stream); MIC.an = a.createAnalyser(); MIC.an.fftSize = 4096; MIC.src.connect(MIC.an);
+    const raw = new Float32Array(MIC.an.fftSize), dsF = Math.max(1, Math.round(a.sampleRate / 12000)), SR = a.sampleRate / dsF;
+    const x = new Float32Array(Math.floor(raw.length / dsF));
+    let cand = null, candN = 0, cur = null, curPeak = 0, low = 1, quiet = 0;
+    MIC.on = true;
+    MIC.tm = setInterval(() => {
+      MIC.an.getFloatTimeDomainData(raw);
+      for (let i = 0; i < x.length; i++) { let s = 0; for (let k = 0; k < dsF; k++) s += raw[i * dsF + k]; x[i] = s / dsF; }
+      const W = 512, lv = rms(x, x.length - W - Math.ceil(SR / 38) - 2, W); onLevel && onLevel(lv);
+      if (lv < 0.008) { if (++quiet > 3) { cur = null; cand = null; } low = Math.min(low, lv); return; }
+      quiet = 0;
+      const mm = yin(x, x.length - W - Math.ceil(SR / 38) - 2, W, SR, 38, 2400);
+      if (mm == null) return;
+      const m = Math.round(mm);
+      const replucked = cur === m && lv > Math.max(low * 2.2, curPeak * 0.6) && low < curPeak * 0.45;   // same note picked again
+      if (m !== cand) { cand = m; candN = 1; } else candN++;
+      if (candN >= 3 && (m !== cur || replucked)) { cur = m; curPeak = lv; low = lv; if (m >= 24 && m <= 107) onNote(m); }
+      else if (m === cur) { curPeak = Math.max(curPeak, lv); low = Math.min(low, lv); }
+    }, 30);
+  }
+  function micStop() { MIC.on = false; clearInterval(MIC.tm); try { MIC.src && MIC.src.disconnect(); } catch (e) {} if (MIC.stream) MIC.stream.getTracks().forEach(t => t.stop()); MIC.stream = null; }
+
   // ---------- page ----------
   const $ = id => document.getElementById(id);
   const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const CSS = `
-#msOpenRow{margin:0 0 8px}
 #msBox{position:fixed;inset:0;z-index:100000;background:rgba(5,15,10,.78);overflow:auto;padding:12px}
 #msBox[hidden]{display:none}
 #msIn{max-width:980px;margin:0 auto;background:var(--bg);border:2px solid var(--gold);border-radius:16px;padding:14px 16px 18px;position:relative}
@@ -169,52 +257,98 @@
 #msLen .seg button{min-width:52px}
 #msMine li{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
 #msMine li b{flex:1 1 180px}
+#msIn .msWays{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:6px 0 10px}
+#msIn .msWays button{min-height:52px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+#msIn .msWays button[aria-pressed=true]{border-color:var(--gold);background:#3a2f12}
+#msIn .msWarn{background:rgba(255,160,60,.13);border:1px solid var(--orange);border-radius:10px;padding:8px 12px;font-size:14px;margin:6px 0}
+#msIn .msLv{display:inline-block;width:120px;height:12px;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#0b1f16}
+#msIn .msLv i{display:block;height:100%;width:0;background:var(--green)}
+#msIn .msBig{font-size:26px;color:var(--gold);min-width:60px}
+#msIn kbd{background:#0b1f16;border:1px solid var(--line);border-radius:4px;padding:0 4px;font-size:13px}
+#msEdit{background:rgba(242,193,78,.12);border:2px solid var(--gold);border-radius:12px;padding:8px 12px;margin:8px 0}
+#msCard{margin:18px 0 8px;padding:12px 14px;border:2px dashed #b48cff;border-radius:14px;background:rgba(75,47,115,.25)}
+#msCard h3{margin:0 0 4px;font-size:20px}
+#msCard .msWays{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:8px 0 4px}
+#msCard .msWays button{min-height:52px;border-radius:12px;border:2px solid #b48cff;background:#4b2f73;color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
 @media (max-width:600px){#msKeys{height:120px}#msKeys .w{height:120px}#msKeys .k{height:74px}}
 `;
   const HTML = `
 <div id="msIn" role="dialog" aria-modal="true" aria-labelledby="msH">
  <button class="msX" id="msClose" aria-label="Close">✕</button>
- <h3 id="msH">➕ Add my own song</h3>
- <div class="note">🔒 <b>Your songs stay on this device.</b> They're saved in this browser only, never uploaded, and there's no way to share them, so a song from a music book you own stays your own private copy. Clearing the browser's data deletes them, so use <b>💾 Save a copy</b> to keep a backup file.</div>
+ <h3 id="msH">➕ Add a song</h3>
+ <div class="note">🔒 <b>Your songs stay on this device.</b> They're saved in this browser only, never uploaded, and there's no way to share them. Clearing the browser's data deletes them, so use <b>💾 Save a copy</b> to keep a backup file.</div>
+ <div class="msWarn">⚖ <b>Keep copies to yourself.</b> A song copied from a book or recording you own is for your own private use only. <b>Don't give the song or its backup file to anyone else</b>, even a friend who wants to practise it, unless the song is public domain (very old, like the built-in carols) or you wrote it yourself. Sharing someone else's song can break copyright law.</div>
 
  <label for="msTitle">Song name</label><input type="text" id="msTitle" maxlength="80" placeholder="e.g. My favourite carol">
  <div class="msRow"><label for="msBpm" style="margin:0">Tempo (beats per minute)</label><input type="number" id="msBpm" min="30" max="240" value="100" style="width:90px"></div>
 
  <h4>1. Put the notes in</h4>
- <p class="lead" style="font-size:14px;margin:0 0 4px">Paste a CSV (one row per note: <b>note, beats, lyric</b>), open a CSV file, or tap the notes in on the piano below. Both fill the same box.</p>
- <div class="msRow">
-  <button class="btn blue" id="msFileB">📂 Open a CSV file</button><input type="file" id="msFile" accept=".csv,.txt,text/csv,text/plain" hidden>
-  <button class="btn purple" id="msAiB">🤖 Copy the prompt for an AI</button>
-  <button class="btn orange" id="msEx">📄 Show an example</button>
+ <div class="msWays" role="group" aria-label="How to put the notes in">
+  <button data-way="tap" aria-pressed="true">🎹 Tap it on the piano</button>
+  <button data-way="mic" aria-pressed="false">🎸 Play or sing it in</button>
+  <button data-way="file" aria-pressed="false">🎧 From a sound file (MP3)</button>
+  <button data-way="csv" aria-pressed="false">📄 From sheet music</button>
  </div>
- <details id="msAiD"><summary>🤖 Using an AI to read your sheet music</summary>
-  <p style="font-size:14px">Take a clear photo of one song from your book. Give it to an AI (ChatGPT, Claude, Gemini…) with the prompt below, then paste its answer into the box. <b>AI can misread music</b>, so press <b>✔ Check</b> and <b>▶ Play it</b> and compare with the book before saving.</p>
-  <textarea id="msAiT" readonly style="min-height:150px"></textarea>
- </details>
- <label for="msCsv">The notes (CSV)</label>
- <textarea id="msCsv" spellcheck="false" placeholder="note,beats,lyric&#10;E4,1,Jin-&#10;E4,1,gle&#10;E4,2,bells"></textarea>
- <details><summary>ℹ How to write a row</summary>
+
+ <div class="msWay" data-way="tap">
+  <p class="lead" style="font-size:14px;margin:4px 0">Pick the length under the keys, then tap a key. Each tap adds one note and plays it. On a computer, the keys <kbd>A S D F G H J K</kbd> play the white notes and <kbd>W E T Y U</kbd> the black ones.</p>
+  <div class="msRow"><label for="msWord" style="margin:0">Word for the next note</label><input type="text" id="msWord" maxlength="30" placeholder="e.g. Jin-" style="max-width:220px"></div>
+ </div>
+
+ <div class="msWay" data-way="mic" hidden>
+  <p class="lead" style="font-size:14px;margin:4px 0">Play one note at a time on your guitar, keyboard or any instrument, or sing or whistle it. Each new note you play is written down. <b>Play slowly and let each note ring.</b> The lengths start as the one picked under the keys; fix them afterwards by tapping a note bar.</p>
+  <div class="msWarn">⚠ <b>One note at a time.</b> Chords, strumming and background noise confuse it. A quiet room works best.</div>
+  <div class="msWarn">⚠ <b>Bass guitar and very low notes:</b> phone, tablet and laptop microphones hear low notes poorly, so the device's microphone may miss notes or write them an octave too high. A plug-in microphone, or playing the notes an octave higher, helps. Always check with <b>▶ Play it</b>.</div>
+  <div class="msRow"><button class="btn big" id="msMicB">🎤 Start listening</button><span id="msMicLv" class="msLv"><i></i></span><b id="msMicNote" class="msBig"></b></div>
+ </div>
+
+ <div class="msWay" data-way="file" hidden>
+  <div class="msWarn">⚠ <b>Works best on one clear voice or instrument</b>: you singing, humming or whistling, or one solo instrument with no backing music. <b>A full song</b> (a band, drums, several singers) <b>usually comes out as a jumble of wrong notes</b>. The app can't pull one melody out of a whole mix. Note lengths are a best guess too, so always press <b>▶ Play it</b> and fix notes before saving. Use recordings you made or have the right to use. The file is read on this device and never uploaded.</div>
+  <p class="lead" style="font-size:14px;margin:4px 0">Set the tempo above first if you know it (the note lengths are worked out from it).</p>
+  <div class="msRow"><label for="msFrom" style="margin:0">Start at (seconds)</label><input type="number" id="msFrom" min="0" value="0" style="width:80px"><label for="msLong" style="margin:0">How long (seconds, up to 180)</label><input type="number" id="msLong" min="2" max="180" value="60" style="width:80px"></div>
+  <div class="msRow"><button class="btn big blue" id="msAudB">📂 Pick a sound file</button><input type="file" id="msAud" accept="audio/*,.mp3,.wav,.m4a,.ogg" hidden><span id="msAudMsg" class="lead" style="margin:0"></span></div>
+ </div>
+
+ <div class="msWay" data-way="csv" hidden>
+  <p class="lead" style="font-size:14px;margin:0 0 4px">Paste a CSV (one row per note: <b>note, beats, lyric</b>), open a CSV file, or have an AI read a photo of the music.</p>
+  <div class="msRow">
+   <button class="btn blue" id="msFileB">📂 Open a CSV file</button><input type="file" id="msFile" accept=".csv,.txt,text/csv,text/plain" hidden>
+   <button class="btn purple" id="msAiB">🤖 Copy the prompt for an AI</button>
+   <button class="btn orange" id="msEx">📄 Show an example</button>
+  </div>
+  <details id="msAiD"><summary>🤖 Using an AI to read your sheet music</summary>
+   <p style="font-size:14px">Take a clear photo of one song from your book. Give it to an AI (ChatGPT, Claude, Gemini…) with the prompt below, then paste its answer into the box. <b>AI can misread music</b>, so press <b>✔ Check</b> and <b>▶ Play it</b> and compare with the book before saving.</p>
+   <textarea id="msAiT" readonly style="min-height:150px"></textarea>
+  </details>
+ </div>
+
+ <div id="msPiano">
+  <div class="msRow"><button class="btn" id="msOctDn" aria-label="Lower octave">◀ Lower</button><b id="msOctT"></b><button class="btn" id="msOctUp" aria-label="Higher octave">Higher ▶</button></div>
+  <div id="msKeys"></div>
+  <div class="msRow" id="msLen"><span class="lbl" id="msLenL">Length</span><div class="seg" role="group" aria-label="Note length" id="msLenSeg">
+   <button data-b="4" aria-pressed="false">Whole (4)</button><button data-b="2" aria-pressed="false">Half (2)</button><button data-b="1" aria-pressed="true">♩ Quarter (1)</button><button data-b="0.5" aria-pressed="false">♪ Eighth (½)</button><button data-b="0.25" aria-pressed="false">16th (¼)</button></div>
+   <button class="btn" id="msDot" aria-pressed="false">· Dotted (×1.5)</button></div>
+  <div class="msRow"><button class="btn" id="msRest">𝄽 Add a rest</button><button class="btn orange" id="msUndo">↶ Undo last note</button><button class="btn red" id="msClear">🗑 Clear all</button></div>
+ </div>
+
+ <div id="msEdit" hidden>
+  <b id="msEditT"></b>
+  <div class="msRow"><button class="btn" id="msPrev">◀ Note before</button><button class="btn" id="msNext">Note after ▶</button><button class="btn" id="msDn">▼ Lower</button><button class="btn" id="msUp">▲ Higher</button><button class="btn red" id="msDel">🗑 Remove this note</button><button class="btn green" id="msDone">✔ Done fixing</button></div>
+ </div>
+ <div id="msRoll" hidden><canvas id="msCan" height="200"></canvas></div>
+ <p class="lead" id="msRollTip" style="font-size:13px;margin:0" hidden>✏ Wrong length or wrong note? Tap its bar to fix it.</p>
+
+ <details id="msRowsD"><summary>📄 The notes as text (CSV)</summary>
+  <textarea id="msCsv" spellcheck="false" placeholder="note,beats,lyric&#10;E4,1,Jin-&#10;E4,1,gle&#10;E4,2,bells"></textarea>
   <p style="font-size:14px;margin:4px 0"><b>note</b>: letter, then <b>#</b> or <b>b</b> if needed, then the octave number. Middle C is <b>C4</b> (so F#4, Bb3, E5). <b>R</b> is a rest.<br>
   <b>beats</b>: quarter = <b>1</b>, half = <b>2</b>, whole = <b>4</b>, eighth = <b>0.5</b>, sixteenth = <b>0.25</b>, dotted quarter = <b>1.5</b>, dotted half = <b>3</b>.<br>
   <b>lyric</b>: one syllable. End it with <b>-</b> when the word carries on (<b>Jin-</b>). Use <b>_</b> when the same syllable is held over another note. Leave it blank for rests or songs with no words.<br>
-  Optional lines at the top: <b>title,My song</b> and <b>tempo,100</b>. A <b>note,beats,lyric</b> header line is fine too.</p>
+  Optional lines at the top: <b>title,My song</b> and <b>tempo,100</b>.</p>
  </details>
 
- <details id="msTapD" open><summary>🎹 Tap the notes in</summary>
-  <p style="font-size:14px;margin:4px 0">Pick the length, type the word for the next note if it has one, then tap a key. Each tap adds one row to the box and plays the note.</p>
-  <div class="msRow" id="msLen"><span class="lbl">Length</span><div class="seg" role="group" aria-label="Note length" id="msLenSeg">
-   <button data-b="4" aria-pressed="false">Whole 4</button><button data-b="2" aria-pressed="false">Half 2</button><button data-b="1" aria-pressed="true">Quarter 1</button><button data-b="0.5" aria-pressed="false">Eighth ½</button><button data-b="0.25" aria-pressed="false">16th ¼</button></div>
-   <button class="btn" id="msDot" aria-pressed="false">· Dotted (×1.5)</button></div>
-  <div class="msRow"><label for="msWord" style="margin:0">Word for the next note</label><input type="text" id="msWord" maxlength="30" placeholder="e.g. Jin-" style="max-width:220px"></div>
-  <div class="msRow"><button class="btn" id="msOctDn" aria-label="Lower octave">◀ Lower</button><b id="msOctT"></b><button class="btn" id="msOctUp" aria-label="Higher octave">Higher ▶</button></div>
-  <div id="msKeys"></div>
-  <div class="msRow"><button class="btn" id="msRest">𝄽 Add a rest</button><button class="btn orange" id="msUndo">↶ Undo last row</button><button class="btn red" id="msClear">🗑 Clear the box</button></div>
- </details>
-
- <h4>2. Check it against the book</h4>
+ <h4>2. Check it</h4>
  <div class="msRow"><button class="btn big" id="msCheck">✔ Check</button><button class="btn green" id="msPlay">▶ Play it</button></div>
  <div id="msProbs" aria-live="polite"></div>
- <div id="msRoll" hidden><canvas id="msCan" height="200"></canvas></div>
 
  <h4>3. Save</h4>
  <div class="msRow"><button class="btn big" id="msSave">💾 Save to my songs</button><span id="msSaveMsg" class="lead" style="margin:0"></span></div>
@@ -228,6 +362,54 @@
   let oct = 4, editId = null, lastParse = null;
   function beatsNow() { const b = +((document.querySelector('#msLenSeg [aria-pressed=true]') || {}).dataset || {}).b || 1; return $('msDot').getAttribute('aria-pressed') === 'true' ? b * 1.5 : b; }
   function addRow(t) { const ta = $('msCsv'); let v = ta.value.replace(/\s+$/, ''); if (!v) v = 'note,beats,lyric'; ta.value = v + '\n' + t; ta.scrollTop = ta.scrollHeight; }
+
+  // ---------- V3: fix one note (Rory: "a backup button in case ... it was a full note, but it was supposed to be a quarter note") ----------
+  let sel = null;   // the line number (row) being fixed
+  const LENS = { 4: 'whole', 2: 'half', 1: 'quarter', 0.5: 'eighth', 0.25: 'sixteenth', 6: 'dotted whole', 3: 'dotted half', 1.5: 'dotted quarter', 0.75: 'dotted eighth', 0.375: 'dotted sixteenth' };
+  const lines = () => $('msCsv').value.split('\n');
+  function setLine(row, f) {   // f: [note, beats, lyric...]
+    const L = lines(); let w = f.slice(2).join(', ');
+    if (w.includes(',') || w.includes('"')) w = '"' + w.replace(/"/g, '""') + '"';
+    L[row - 1] = f[0] + ',' + f[1] + ',' + w; $('msCsv').value = L.join('\n');
+  }
+  const fieldsOf = row => splitRow(lines()[row - 1] || '', ',');
+  function select(row) {
+    sel = row; const p = check(); const r = p.rows.find(x => x.row === row);
+    if (!r) { unselect(); return; }
+    $('msEdit').hidden = false; $('msLenL').textContent = 'Change its length';
+    const nm = r.note.rest ? 'a rest' : r.note.name, ln = LENS[r.beats] || r.beats + ' beats';
+    $('msEditT').textContent = `✏ Fixing note ${p.rows.indexOf(r) + 1}: ${nm}, ${ln}. Tap a length to change it, or tap a key to change the note.`;
+    const base = [4, 2, 1, 0.5, 0.25].find(b => b === r.beats) || [4, 2, 1, 0.5, 0.25].find(b => b * 1.5 === r.beats);
+    document.querySelectorAll('#msLenSeg button').forEach(x => x.setAttribute('aria-pressed', +x.dataset.b === base));
+    $('msDot').setAttribute('aria-pressed', !!base && base * 1.5 === r.beats);
+    const h = ($('msCan')._hits || []).find(h => h.row === row), wr = $('msRoll'); if (h && (h.x < wr.scrollLeft || h.x > wr.scrollLeft + wr.clientWidth - 60)) wr.scrollLeft = h.x - 40;
+  }
+  function unselect() { sel = null; $('msEdit').hidden = true; $('msLenL').textContent = 'Length'; if (lastParse) draw(lastParse); }
+  function selLen() { if (sel == null) return; const f = fieldsOf(sel); f[1] = String(beatsNow()); setLine(sel, f); select(sel); }
+  function selPitch(n) { if (sel == null) return; const f = fieldsOf(sel); f[0] = n.name; setLine(sel, f); tone(n.midi, ac().currentTime + 0.01, 0.4); select(sel); }
+  function selMove(d) { if (sel == null || !lastParse) return; const R = lastParse.rows, i = R.findIndex(r => r.row === sel), j = i + d; if (R[j]) select(R[j].row); }
+  function selStep(d) { if (sel == null) return; const n = readNote(fieldsOf(sel)[0] || ''); if (!n || n.rest) return; const m = n.midi + d; if (m < 24 || m > 107) return; selPitch({ midi: m, name: mName(m) }); }
+  function selDel() { if (sel == null) return; const R = (lastParse || { rows: [] }).rows, i = R.findIndex(r => r.row === sel), L = lines(); L.splice(sel - 1, 1); $('msCsv').value = L.join('\n'); const p = check(); const nx = p.rows[Math.min(i, p.rows.length - 1)]; if (nx) select(nx.row); else unselect(); }
+
+  // one key pressed (screen piano, computer keys or the mic)
+  function keyNote(n, keyEl) {
+    if (sel != null) { selPitch(n); return; }
+    const b = beatsNow(); let w = clean($('msWord').value); if (w.includes(',')) w = '"' + w + '"';
+    if (keyEl !== 'mic') tone(n.midi, ac().currentTime + 0.01, Math.min(1.2, b * 0.6));
+    addRow(`${n.name},${b},${w}`); $('msWord').value = '';
+    if (keyEl && keyEl.classList) { keyEl.classList.add('hit'); setTimeout(() => keyEl.classList.remove('hit'), 180); }
+    check(); const wr = $('msRoll'); wr.scrollLeft = wr.scrollWidth;
+  }
+  const PCKEYS = { a: 0, w: 1, s: 2, e: 3, d: 4, f: 5, t: 6, g: 7, y: 8, h: 9, u: 10, j: 11, k: 12 };
+
+  function setWay(w) {
+    document.querySelectorAll('#msIn .msWays button').forEach(b => b.setAttribute('aria-pressed', b.dataset.way === w));
+    document.querySelectorAll('#msIn .msWay').forEach(d => d.hidden = d.dataset.way !== w);
+    $('msPiano').hidden = w === 'csv' || w === 'file';
+    $('msRowsD').open = w === 'csv';
+    if (w !== 'mic' && MIC.on) micOff();
+  }
+  function micOff() { micStop(); $('msMicB').textContent = '🎤 Start listening'; $('msMicNote').textContent = ''; $('msMicLv').firstChild.style.width = '0'; }
 
   function buildKeys() {
     const box = $('msKeys'), W = ['C', 'D', 'E', 'F', 'G', 'A', 'B'], BK = { C: 'C#', D: 'Eb', F: 'F#', G: 'G#', A: 'Bb' };
@@ -244,7 +426,8 @@
     const wrap = $('msRoll'), can = $('msCan');
     const rows = p.rows; if (!rows.length) { wrap.hidden = true; return; }
     wrap.hidden = false;
-    const ns = rows.filter(r => !r.note.rest), lo = Math.min(...ns.map(r => r.note.midi)) - 2, hi = Math.max(...ns.map(r => r.note.midi)) + 2;
+    const ns = rows.filter(r => !r.note.rest), lo = ns.length ? Math.min(...ns.map(r => r.note.midi)) - 2 : 58, hi = ns.length ? Math.max(...ns.map(r => r.note.midi)) + 2 : 66;
+    $('msRollTip').hidden = false;
     const PX = 46, H = 200, top = 8, bot = 40, total = rows.reduce((a, r) => a + r.beats, 0);
     const cw = Math.max(wrap.clientWidth - 2, Math.ceil(total * PX) + 60);
     const dpr = window.devicePixelRatio || 1; can.width = cw * dpr; can.height = H * dpr; can.style.width = cw + 'px'; can.style.height = H + 'px';
@@ -257,12 +440,13 @@
       const x = 30 + b * PX, w = Math.max(6, r.beats * PX - 3);
       if (!r.note.rest) {
         const yy = y(r.note.midi);
-        g.fillStyle = i === draw.cur ? '#f2c14e' : '#7cc4ff'; g.fillRect(x, yy - 6, w, 12);
+        g.fillStyle = i === draw.cur ? '#f2c14e' : r.row === sel ? '#ff9f43' : '#7cc4ff'; g.fillRect(x, yy - 6, w, 12);
+        if (r.row === sel) { g.strokeStyle = '#fff'; g.lineWidth = 2; g.strokeRect(x - 2, yy - 8, w + 4, 16); g.lineWidth = 1; }
         g.fillStyle = '#0b1f16'; g.font = 'bold 10px system-ui'; if (w > 24) g.fillText(r.note.name, x + 3, yy + 4);
         if (r.lyric) { g.fillStyle = '#f4efe2'; g.font = '13px system-ui'; g.fillText(r.lyric, x, H - 22); }
-      } else { g.fillStyle = 'rgba(255,255,255,.25)'; g.font = '13px system-ui'; g.fillText('𝄽', x + 2, H / 2); }
-      g.fillStyle = 'rgba(255,255,255,.3)'; g.font = '10px system-ui'; g.fillText(window.MTL ? MTL.T('row ' + r.row) : 'row ' + r.row, x, H - 6);
-      can._hits.push({ x, w, row: r.row }); b += r.beats;
+      } else { g.fillStyle = r.row === sel ? '#ff9f43' : 'rgba(255,255,255,.25)'; g.font = '13px system-ui'; g.fillText('𝄽', x + 2, H / 2); }
+      g.fillStyle = 'rgba(255,255,255,.3)'; g.font = '10px system-ui'; g.fillText(String(i + 1), x, H - 6);
+      can._hits.push({ x, w, row: r.row, i }); b += r.beats;
     });
   }
 
@@ -317,6 +501,7 @@
     const a = load();
     $('msMine').innerHTML = a.length ? a.map(r => `<li><b>${esc(r.n)}</b><button class="btn" data-ed="${r.id}">✏ Edit</button><button class="btn blue" data-dl="${r.id}">💾 Save a copy</button><button class="btn red" data-del="${r.id}">🗑 Delete</button></li>`).join('')
       : '<li class="lead">No songs yet.</li>';
+    $('msMine').insertAdjacentHTML('beforeend', a.length ? '<li class="lead" style="font-size:13px;border:0">💾 Save a copy is a backup for you only. Don\'t share it unless the song is public domain or your own.</li>' : '');
   }
 
   function save() {
@@ -344,26 +529,29 @@
     a.href = u; a.download = (r.n.replace(/[^\w\- ]+/g, '').trim() || 'my-song') + '.csv'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 2000);
   }
 
-  function open(id) {
+  function open(id, way) {
+    if (way) setWay(way);
     $('msBox').hidden = false; document.body.style.overflow = 'hidden';
     if (id) {
-      const r = load().find(x => x.id === id); if (r) { editId = id; $('msTitle').value = r.n; $('msBpm').value = r.bpm; $('msCsv').value = r.csv || toCSV(asSong(r)); check(); }
+      const r = load().find(x => x.id === id); if (r) { editId = id; $('msTitle').value = r.n; $('msBpm').value = r.bpm; $('msCsv').value = r.csv || toCSV(asSong(r)); setWay('tap'); check(); }
     }
     listMine(); setTimeout(() => $('msClose').focus(), 50);
   }
-  function close() { stop(); $('msBox').hidden = true; document.body.style.overflow = ''; $('msOpen').focus(); }
-  function reset() { editId = null; $('msTitle').value = ''; $('msBpm').value = 100; $('msCsv').value = ''; $('msProbs').innerHTML = ''; $('msRoll').hidden = true; $('msSaveMsg').textContent = ''; }
+  function close() { stop(); if (MIC.on) micOff(); unselect(); $('msBox').hidden = true; document.body.style.overflow = ''; ($('msOpen') || document.body).focus(); }
+  function reset() { editId = null; $('msTitle').value = ''; $('msBpm').value = 100; $('msCsv').value = ''; $('msProbs').innerHTML = ''; $('msRoll').hidden = true; $('msRollTip').hidden = true; $('msSaveMsg').textContent = ''; $('msAudMsg').textContent = ''; sel = null; $('msEdit').hidden = true; }
 
   function init() {
     if ($('msBox') || !$('songsHead')) return;
     const st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
-    const row = document.createElement('div'); row.className = 'row songOnly'; row.id = 'msOpenRow';
-    row.innerHTML = '<button class="btn" id="msOpen" style="background:#4b2f73;border-color:#b48cff">➕ Add my own song</button><span class="lead" style="margin:0;font-size:14px">From your own music book or a CSV. Stays on this device.</span>';
-    $('songsHead').insertAdjacentElement('afterend', row);
+    // V3: the "Add a song" card sits at the BOTTOM of the song list (Rory: "if you scroll down to the bottom, there's ... different ways of adding songs")
+    const row = document.createElement('div'); row.className = 'songOnly'; row.id = 'msCard';
+    row.innerHTML = '<h3>➕ Add a song</h3><p class="lead" style="margin:0;font-size:14px">Put in a song of your own. It stays on this device and is never shared.</p>' +
+      '<div class="msWays"><button data-open="tap" id="msOpen">🎹 Tap it on the piano</button><button data-open="mic">🎸 Play or sing it in</button><button data-open="file">🎧 From a sound file (MP3)</button><button data-open="csv">📄 From sheet music</button></div>';
+    ($('songLists') || $('songsHead')).insertAdjacentElement('afterend', row);
     const box = document.createElement('div'); box.id = 'msBox'; box.hidden = true; box.innerHTML = HTML; document.body.appendChild(box);
     $('msAiT').value = AI_PROMPT; buildKeys();
 
-    $('msOpen').onclick = () => { reset(); open(); };
+    row.onclick = e => { const b = e.target.closest('button[data-open]'); if (b) { reset(); open(null, b.dataset.open); } };
     $('msClose').onclick = close;
     box.addEventListener('click', e => { if (e.target === box) close(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && !box.hidden) close(); });
@@ -376,24 +564,58 @@
       else { t.select(); try { done(document.execCommand('copy')); } catch (e) { done(false); } }
     };
     $('msEx').onclick = () => { if ($('msCsv').value.trim() && !/Twinkle practice/.test($('msCsv').value)) { if ($('msEx').dataset.sure !== '1') { $('msEx').dataset.sure = '1'; $('msEx').textContent = '📄 Tap again: this replaces the box'; setTimeout(() => { $('msEx').dataset.sure = ''; $('msEx').textContent = '📄 Show an example'; }, 3500); return; } } $('msEx').dataset.sure = ''; $('msEx').textContent = '📄 Show an example'; $('msCsv').value = EXAMPLE; $('msTitle').value = ''; check(); };
-    $('msLenSeg').onclick = e => { const b = e.target.closest('button[data-b]'); if (!b) return; document.querySelectorAll('#msLenSeg button').forEach(x => x.setAttribute('aria-pressed', x === b)); };
-    $('msDot').onclick = () => { const on = $('msDot').getAttribute('aria-pressed') !== 'true'; $('msDot').setAttribute('aria-pressed', on); $('msDot').classList.toggle('on', on); };
+    $('msLenSeg').onclick = e => { const b = e.target.closest('button[data-b]'); if (!b) return; document.querySelectorAll('#msLenSeg button').forEach(x => x.setAttribute('aria-pressed', x === b)); selLen(); };
+    $('msDot').onclick = () => { const on = $('msDot').getAttribute('aria-pressed') !== 'true'; $('msDot').setAttribute('aria-pressed', on); $('msDot').classList.toggle('on', on); selLen(); };
     $('msOctDn').onclick = () => { oct = Math.max(2, oct - 1); buildKeys(); };
     $('msOctUp').onclick = () => { oct = Math.min(5, oct + 1); buildKeys(); };
-    $('msKeys').addEventListener('click', e => {
-      const k = e.target.closest('button[data-n]'); if (!k) return;
-      const n = readNote(k.dataset.n), b = beatsNow(); let w = clean($('msWord').value); if (w.includes(',')) w = '"' + w + '"';
-      tone(n.midi, ac().currentTime + 0.01, Math.min(1.2, b * 0.6)); addRow(`${n.name},${b},${w}`); $('msWord').value = '';
-      k.classList.add('hit'); setTimeout(() => k.classList.remove('hit'), 180); check();
+    $('msKeys').addEventListener('click', e => { const k = e.target.closest('button[data-n]'); if (k) keyNote(readNote(k.dataset.n), k); });
+    document.addEventListener('keydown', e => {   // computer keys A-K play the piano
+      if (box.hidden || $('msPiano').hidden || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+      if (e.target.closest && e.target.closest('input,textarea,select')) return;
+      const st = PCKEYS[e.key.toLowerCase()]; if (st == null) return;
+      e.preventDefault(); const m = 12 * (oct + 1) + st, el = document.querySelector(`#msKeys [data-n="${mName(m)}"]`);
+      keyNote({ midi: m, name: mName(m) }, el);
     });
-    $('msRest').onclick = () => { addRow(`R,${beatsNow()},`); check(); };
-    $('msUndo').onclick = () => { const ta = $('msCsv'), L = ta.value.replace(/\s+$/, '').split('\n'); if (L.length && !/^note,/i.test(L[L.length - 1])) L.pop(); ta.value = L.join('\n'); check(); };
-    $('msClear').onclick = () => { const b = $('msClear'); if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = '🗑 Tap again to clear'; setTimeout(() => { b.dataset.sure = ''; b.textContent = '🗑 Clear the box'; }, 3500); return; } b.dataset.sure = ''; b.textContent = '🗑 Clear the box'; $('msCsv').value = ''; check(); };
+    document.querySelectorAll('#msIn .msWays button').forEach(b => b.onclick = () => setWay(b.dataset.way));
+    $('msPrev').onclick = () => selMove(-1); $('msNext').onclick = () => selMove(1);
+    $('msUp').onclick = () => selStep(1); $('msDn').onclick = () => selStep(-1);
+    $('msDel').onclick = selDel; $('msDone').onclick = unselect;
+    $('msMicB').onclick = async () => {
+      if (MIC.on) { micOff(); return; }
+      try {
+        unselect();
+        await micStart(m => { $('msMicNote').textContent = mName(m); keyNote({ midi: m, name: mName(m) }, 'mic'); },
+          lv => { $('msMicLv').firstChild.style.width = Math.min(100, lv * 600) + '%'; });
+        $('msMicB').textContent = '■ Stop listening';
+      } catch (er) { micOff(); $('msMicNote').textContent = ''; $('msProbs').innerHTML = '<div class="bad">The microphone could not be turned on. Allow the microphone for this page and try again.</div>'; }
+    };
+    $('msAudB').onclick = () => $('msAud').click();
+    $('msAud').onchange = async () => {
+      const f = $('msAud').files[0]; $('msAud').value = ''; if (!f) return;
+      if (f.size > 60e6) { $('msAudMsg').textContent = 'That file is too big (over 60 MB).'; return; }
+      $('msAudB').disabled = true; $('msAudMsg').textContent = 'Listening to the file… 0%';
+      try {
+        const res = await fileToRows(f, { start: +$('msFrom').value || 0, len: +$('msLong').value || 60, bpm: +$('msBpm').value || 100, onProg: v => $('msAudMsg').textContent = `Listening to the file… ${Math.round(v * 100)}%` });
+        if (!res.rows.length) { $('msAudMsg').textContent = 'No clear notes were found in that part of the file.'; return; }
+        $('msCsv').value = 'note,beats,lyric\n' + res.rows.join('\n');
+        if (!$('msTitle').value.trim()) $('msTitle').value = clean(f.name.replace(/\.[^.]+$/, ''));
+        unselect(); check();
+        let msg = `✔ ${res.rows.length} notes and rests found in ${Math.round(res.secs)} seconds. Press ▶ Play it and compare.`;
+        if (res.cut) msg += ' Only the first 800 were kept.';
+        $('msAudMsg').textContent = msg;
+        if (res.mixed) $('msProbs').insertAdjacentHTML('afterbegin', '<div class="warn">⚠ Much of this file didn\'t sound like one clear note. It may be a full song with backing music, so these notes are probably not right.</div>');
+      } catch (er) { $('msAudMsg').textContent = 'This browser could not read that sound file. Try an MP3 or WAV.'; }
+      finally { $('msAudB').disabled = false; }
+    };
+    $('msRest').onclick = () => { if (sel != null) { const f = fieldsOf(sel); f[0] = 'R'; f.length = 2; setLine(sel, f); select(sel); return; } addRow(`R,${beatsNow()},`); check(); };
+    $('msUndo').onclick = () => { const ta = $('msCsv'), L = ta.value.replace(/\s+$/, '').split('\n'); if (L.length && !/^note,/i.test(L[L.length - 1])) L.pop(); ta.value = L.join('\n'); unselect(); check(); };
+    $('msClear').onclick = () => { const b = $('msClear'); if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = '🗑 Tap again to clear'; setTimeout(() => { b.dataset.sure = ''; b.textContent = '🗑 Clear all'; }, 3500); return; } b.dataset.sure = ''; b.textContent = '🗑 Clear all'; $('msCsv').value = ''; unselect(); check(); };
+    $('msCsv').addEventListener('input', () => { if (sel != null) unselect(); });
     $('msCheck').onclick = check;
     $('msPlay').onclick = play;
     $('msSave').onclick = save;
     $('msProbs').onclick = e => { const b = e.target.closest('button[data-row]'); if (b) goRow(+b.dataset.row); };
-    $('msCan').addEventListener('click', e => { const r = $('msCan').getBoundingClientRect(), x = e.clientX - r.left, h = ($('msCan')._hits || []).find(h => x >= h.x && x <= h.x + h.w); if (h) goRow(h.row); });
+    $('msCan').addEventListener('click', e => { const r = $('msCan').getBoundingClientRect(), x = e.clientX - r.left, h = ($('msCan')._hits || []).find(h => x >= h.x && x <= h.x + h.w); if (h) { if (sel === h.row) unselect(); else select(h.row); } });
     $('msMine').onclick = e => {
       const b = e.target.closest('button'); if (!b) return;
       if (b.dataset.ed) { reset(); open(b.dataset.ed); $('msIn').scrollIntoView(); }
@@ -406,5 +628,5 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
-  window.MySongs = { parse, toSong, toCSV, load, sync, AI_PROMPT };
+  window.MySongs = { parse, toSong, toCSV, load, sync, AI_PROMPT, open: (way) => { reset(); open(null, way || 'tap'); }, fileToRows };
 })();
