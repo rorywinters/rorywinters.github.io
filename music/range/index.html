@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<!-- FIND MY RANGE - TEST PAGE - V1 (Program VR-1, DRAFT, Dec 5 2026)
+     Rory: test the range check on its own page first, plain, then build it into Music Trainer once it works.
+     1. Sing a note you're comfortable with (nothing plays): hold it about a second, that's your start.
+     2. Up: the app plays a note 3 piano keys higher, you sing it (screen stays green while you're on it); hit -> 3 keys higher again.
+        Miss (one retry) -> back to your last good note and up 1 key at a time until you miss again: that's your top.
+     3. Down: the same from your start note: your bottom.
+     4. Result: range, middle note, voice type, Lock, and which songs fit. Saved where Music Trainer reads it (ct-range-<sing|hum|whistle>).
+     No outside code. Microphone sound stays in the browser. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find my range (test)</title>
+<style>
+:root{color-scheme:dark;--bg:#0f2a1f;--panel:#163a2b;--ink:#f4efe2;--dim:#a9c2b3;--gold:#f2c14e;--red:#e0464b;--green:#5fd38d;--line:#24503d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,'Segoe UI',Roboto,sans-serif;transition:background .15s}
+body.on{background:#11402a}
+.wrap{max-width:560px;margin:auto;padding:18px 16px 40px}
+h1{margin:6px 0 2px;font-size:26px;color:var(--gold)}.small{font-size:13px;color:var(--dim)}
+.btn{display:block;width:100%;min-height:56px;margin:10px 0;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 19px system-ui,sans-serif;cursor:pointer}
+.btn.gold{background:var(--gold);color:#1b1400;border-color:var(--gold)}.btn.sel{outline:3px solid var(--gold)}
+.row3{display:flex;gap:8px}.row3 .btn{flex:1}
+#big{text-align:center;font-size:clamp(34px,10vw,52px);font-weight:800;color:var(--gold);margin:14px 0 4px;min-height:1.2em}
+#sub{text-align:center;font-size:19px;min-height:1.5em}
+#live{text-align:center;font-size:22px;font-weight:700;min-height:1.4em;margin:6px 0}
+canvas{width:100%;height:220px;display:block;background:#0a1f17;border:1px solid var(--line);border-radius:12px}
+.card{background:var(--panel);border-radius:14px;padding:12px 14px;margin:12px 0}
+.res{font-size:24px;font-weight:700}.ok{color:var(--green)}.warn{color:#f39a3d}
+ul{margin:4px 0;padding-left:20px}li{margin:3px 0}
+select{font-size:18px;min-height:44px;border-radius:10px;background:#0a1f17;color:var(--ink);border:1px solid var(--line);padding:4px 8px}
+label.ck{display:flex;gap:10px;align-items:center;font-size:18px;margin:8px 0}input[type=checkbox]{width:24px;height:24px;accent-color:var(--gold)}
+[hidden]{display:none!important}
+</style></head>
+<body>
+<div class="wrap">
+ <h1>Find my range</h1><div class="small">Test page · Program VR-1 · v196</div>
+
+ <!-- start -->
+ <div id="pStart">
+  <div class="card" id="saved" hidden></div>
+  <p>What will you do?</p>
+  <div class="row3"><button class="btn sel" data-i="sing">🎤 Sing</button><button class="btn" data-i="hum">🎶 Hum</button><button class="btn" data-i="whistle">🎵 Whistle</button></div>
+  <button class="btn gold" id="go">▶ Find my range (about 1 minute)</button>
+  <p class="small">Earbuds help: then the microphone hears only you, not the notes the phone plays.</p>
+ </div>
+
+ <!-- running -->
+ <div id="pRun" hidden>
+  <div id="big"></div><div id="sub"></div><div id="live"></div>
+  <canvas id="cv"></canvas>
+  <button class="btn" id="stop">✕ Stop</button>
+ </div>
+
+ <!-- result -->
+ <div id="pRes" hidden>
+  <div class="card"><div class="res" id="rRange"></div><div id="rMore"></div>
+   <button class="btn" id="hearMid">🔊 Hear my middle note</button>
+   <label class="ck"><input type="checkbox" id="lock" checked> 🔒 Lock my range (nothing changes it until I unlock)</label></div>
+  <div class="card"><b class="ok">✓ Songs that fit your voice</b><ul id="fit"></ul><b class="warn">⚠ Harder for your voice</b><ul id="nofit"></ul></div>
+  <button class="btn gold" id="again">↺ Do it again</button>
+  <button class="btn" id="home">Back to start</button>
+ </div>
+</div>
+<script src="/music/songs.js?v=3"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const NM=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'],nm=m=>{const r=Math.round(m);return NM[((r%12)+12)%12]+(Math.floor(r/12)-1)};
+const VT=[{n:'Bass',c:50},{n:'Baritone',c:55},{n:'Tenor',c:59},{n:'Alto',c:64},{n:'Mezzo-soprano',c:67},{n:'Soprano',c:71}];
+const INST={sing:{verb:'sing',fmin:65,fmax:1100},hum:{verb:'hum',fmin:60,fmax:900},whistle:{verb:'whistle',fmin:400,fmax:3200}};
+let inst='sing';
+const RK=()=>'ct-range-'+inst;   // the same place Music Trainer keeps a range
+const getR=()=>{try{const r=JSON.parse(localStorage.getItem(RK()));if(r&&r.lo<r.hi)return r}catch(e){}return null};
+
+// ---------- sound + microphone ----------
+let ctx,an,buf,stream,playing=[];
+const ac=()=>{if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();if(ctx.state=='suspended')ctx.resume();return ctx};
+function tone(m,dur){const c=ac(),t=c.currentTime+0.05,o=c.createOscillator(),g=c.createGain(),f=440*2**(((inst=='whistle'?m-12:m)-69)/12);
+ o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(0.18,t+0.04);g.gain.setValueAtTime(0.18,t+dur-0.08);g.gain.linearRampToValueAtTime(0,t+dur);
+ o.connect(g).connect(c.destination);o.start(t);o.stop(t+dur+0.02);playing.push(o)}
+const hush=()=>{playing.forEach(o=>{try{o.stop()}catch(e){}});playing=[]};
+async function mic(){if(stream)return true;try{const c=ac();stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+ const s=c.createMediaStreamSource(stream);an=c.createAnalyser();an.fftSize=2048;s.connect(an);buf=new Float32Array(2048);return true}catch(e){alert('Please allow the microphone.');return false}}
+function yin(b,sr,fmin,fmax){const W=b.length>>1,tmin=Math.max(2,Math.floor(sr/fmax)),tmax=Math.min(W-2,Math.ceil(sr/fmin)),d=new Float32Array(tmax+2);
+ for(let t=1;t<=tmax+1;t++){let s=0;for(let i=0;i<W;i++){const x=b[i]-b[i+t];s+=x*x}d[t]=s}
+ let run=0;const c=new Float32Array(tmax+2);c[0]=1;for(let t=1;t<=tmax+1;t++){run+=d[t];c[t]=run?d[t]*t/run:1}
+ let tau=-1;for(let t=tmin;t<=tmax;t++){if(c[t]<0.15){while(t<tmax&&c[t+1]<c[t])t++;tau=t;break}}
+ if(tau<0)return null;const a=c[tau-1],q=c[tau],e=c[tau+1],den=a-2*q+e,p=den?0.5*(a-e)/den:0;return 69+12*Math.log2(sr/(tau+p)/440)}
+let hist=[],block=0;
+function pitch(){if(location.search.includes('dev=1')&&window.__fake)return window.__fake(L);if(!an||performance.now()<block)return null;an.getFloatTimeDomainData(buf);let s=0;for(const x of buf)s+=x*x;
+ const raw=Math.sqrt(s/buf.length)>0.006?yin(buf,ctx.sampleRate,INST[inst].fmin,INST[inst].fmax):null;hist.push(raw);if(hist.length>3)hist.shift();
+ const v=hist.filter(x=>x!=null).sort((a,b)=>a-b);return v.length>=2?v[v.length>>1]:null}
+
+// ---------- the range check ----------
+// phase: 'start' (sing any comfortable note) / 'hear' (target plays) / 'sing' (sing the target) / 'pause'
+const L={};
+function show(p){['pStart','pRun','pRes'].forEach(x=>$(x).hidden=x!=p)}
+async function begin(){if(!await mic())return;hush();Object.assign(L,{phase:'start',held:[],start:null,dir:1,step:3,good:null,cur:null,tries:0,top:null,bot:null,log:[],gen:(L.gen||0)+1});
+ show('pRun');big('🎤 '+cap(INST[inst].verb));$('sub').textContent='a note you\'re comfortable with, and hold it';$('live').textContent=''}
+const cap=s=>s[0].toUpperCase()+s.slice(1),big=w=>{$('big').textContent=w};
+function later(f,ms){const g=L.gen;setTimeout(()=>{if(g===L.gen&&!$('pRun').hidden)f()},ms)}
+function play(m){L.cur=m;L.on=0;L.phase='hear';tone(m,0.9);block=performance.now()+1100;big('🎧 Listen');
+ $('sub').textContent=L.dir>0?'⬆ going up':'⬇ going down';$('live').textContent='';later(()=>{L.phase='sing';L.t0=performance.now();big('🎤 '+cap(INST[inst].verb)+'!')},1150)}
+let last=performance.now();
+function tick(now){const dt=Math.min(100,now-last)/1000;last=now;
+ if(!$('pRun').hidden){const u=pitch();L.u=u;let on=false;
+  if(L.phase=='start'){if(u!=null){if(L.held.length&&Math.abs(u-L.held.at(-1))>0.6)L.held=[];L.held.push(u);$('live').textContent='Hearing '+nm(u)+'…';on=true;
+    if(L.held.length>=45){const h=L.held.slice().sort((a,b)=>a-b);L.start=Math.round(h[h.length>>1]);L.good=L.start;L.log.push({m:L.start,hit:true});
+     L.phase='pause';big('✓ '+nm(L.start));$('sub').textContent='That\'s your starting note';later(()=>play(L.start+3),1300)}}
+   else{L.held=[];$('live').textContent='Listening…'}}
+  else if(L.phase=='sing'){const T=L.cur;if(u!=null){const d=(u-T)*100;on=Math.abs(d)<=60;if(on)L.on+=dt;
+    $('live').innerHTML=on?'<span class="ok">✓ On it, hold…</span>':d>0?'<span style="color:var(--red)">▼ a bit lower</span>':'<span style="color:var(--red)">▲ a bit higher</span>'}
+   if(L.on>=0.7)done(true);else if(now-L.t0>3500)done(false)}
+  document.body.classList.toggle('on',on);draw()}
+ requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+function done(hit){L.phase='pause';const m=L.cur;L.log.push({m,hit});document.body.classList.remove('on');
+ big(hit?'✓':'✗');$('live').innerHTML=hit?'<span class="ok">Got it!</span>':'<span style="color:var(--red)">Missed</span>';
+ let next;
+ if(hit){L.good=m;L.tries=0;next=m+L.dir*L.step}
+ else if(L.tries==0){L.tries=1;next=m}                                       // one more try at the same note
+ else if(L.step==3){L.step=1;L.tries=0;next=L.good+L.dir}                    // narrow in: 1 key at a time from the last good note
+ else next=null;                                                             // two misses at 1 key: that's the edge
+ if(next!=null&&Math.abs(next-L.start)>19)next=null;
+ if(next==null){if(L.dir>0){L.top=L.good;L.dir=-1;L.step=3;L.tries=0;L.good=L.start;next=L.start-3;$('sub').textContent='Now going down';}
+  else{L.bot=L.good;return finish()}}
+ later(()=>play(next),hit?700:1100)}
+function finish(){const lo=L.bot,hi=L.top,mid=Math.round((lo+hi)/2);let v=VT[0];for(const t of VT)if(Math.abs(t.c-mid)<Math.abs(v.c-mid))v=t;
+ const vt=inst=='whistle'?(mid<81?'a Low whistler':mid<88?'a Middle whistler':'a High whistler'):(/^[AEIOU]/.test(v.n)?'an ':'a ')+v.n;
+ const r={lo,hi,mid,how:'ladder',home:NM[((mid%12)+12)%12],vt,locked:true};try{localStorage.setItem(RK(),JSON.stringify(r))}catch(e){}
+ result(r)}
+function result(r){show('pRes');$('rRange').textContent=`Your range: ${nm(r.lo)} to ${nm(r.hi)}`;
+ $('rMore').innerHTML=`Middle note: <b>${nm(r.mid)}</b>${inst=='whistle'?'':` · You're ${r.vt}`}`;$('lock').checked=!!r.locked;
+ const fit=[],no=[];SongBook.SONGS.forEach(s=>{const ns=SongBook.parse(s).map(n=>n.m),lo=Math.min(...ns),hi=Math.max(...ns);let best=null;
+  for(const k of [-24,-12,0,12,24])for(const sh of [0,-1,1,-2,2,-3,3]){const o=k+sh,out=ns.filter(m=>m+o<r.lo||m+o>r.hi).length,sc=out*100+Math.abs(sh)+Math.abs((lo+hi)/2+o-r.mid);if(!best||sc<best.sc)best={out,sc,sh}}
+  (best.out?no:fit).push(`<li>${s.n}${best.out?` <span class="small">(${best.out} note${best.out>1?'s':''} out of reach)</span>`:best.sh?' <span class="small">(key moved a little)</span>':''}</li>`)});
+ $('fit').innerHTML=fit.join('')||'<li>None yet</li>';$('nofit').innerHTML=no.join('')||'<li>None: every song fits!</li>'}
+function draw(){const cv=$('cv'),r=cv.getBoundingClientRect(),dpr=devicePixelRatio||1;cv.width=r.width*dpr;cv.height=r.height*dpr;const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);
+ const W=r.width,H=r.height,pts=L.log.map(x=>x.m).concat(L.cur!=null?[L.cur]:[]).concat(L.u!=null?[L.u]:[]);if(!pts.length)return;
+ const lo=Math.min(...pts)-3,hi=Math.max(...pts)+3,y=m=>H-12-(m-lo)/(hi-lo)*(H-24);
+ for(let m=Math.ceil(lo);m<=hi;m++)if(m%12==0){g.fillStyle='#6f9483';g.font='12px system-ui';g.fillText(nm(m),6,y(m)+4)}
+ const n=L.log.length+1,x=i=>40+i*Math.min(30,(W-70)/Math.max(1,n));
+ L.log.forEach((p,i)=>{g.fillStyle=p.hit?'#5fd38d':'#e0464b';g.beginPath();g.arc(x(i),y(p.m),7,0,7);g.fill()});
+ if(L.cur!=null&&L.phase!='start'){g.fillStyle='#f2c14e';g.beginPath();g.roundRect(x(n-1)-14,y(L.cur)-6,28,12,5);g.fill();g.fillStyle='#cfe0d6';g.font='13px system-ui';g.fillText(nm(L.cur),x(n-1)+18,y(L.cur)+5)}
+ if(L.u!=null&&(L.phase=='sing'||L.phase=='start')){const ok=L.phase=='start'||Math.abs(L.u-L.cur)<=0.6;g.fillStyle=ok?'#5fd38d':'#e0464b';g.shadowColor=g.fillStyle;g.shadowBlur=14;g.beginPath();g.arc(x(n-1),y(L.u),9,0,7);g.fill();g.shadowBlur=0}}
+
+// ---------- buttons ----------
+document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{inst=b.dataset.i;document.querySelectorAll('[data-i]').forEach(x=>x.classList.toggle('sel',x==b));savedCard()});
+$('go').onclick=begin;$('again').onclick=begin;
+$('stop').onclick=()=>{L.gen++;hush();document.body.classList.remove('on');show('pStart');savedCard()};
+$('home').onclick=()=>{show('pStart');savedCard()};
+$('hearMid').onclick=()=>{const r=getR();if(r)tone(r.mid,1.2)};
+$('lock').onchange=()=>{const r=getR();if(r){r.locked=$('lock').checked;try{localStorage.setItem(RK(),JSON.stringify(r))}catch(e){}}};
+function savedCard(){const r=getR(),c=$('saved');if(!r){c.hidden=true;return}c.hidden=false;
+ c.innerHTML=`Saved ${inst} range: <b>${nm(r.lo)}</b> to <b>${nm(r.hi)}</b>, middle <b>${nm(r.mid)}</b> ${r.locked?'🔒':''}<button class="btn" id="seeRes">See my songs</button>`;$('seeRes').onclick=()=>result(r)}
+savedCard();
+}
+</script>
+</body></html>
