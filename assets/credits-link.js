@@ -21,7 +21,7 @@
     [/^\/driving\/(boat|drone|farm-loader|forklift|haul-truck|pallet-jack|rc-car)\//, function (m) { return '/driving/' + m[1] + '/credits/'; }, [T]],
     [/^\/flight\//, '/flight/credits/', [T]],
     [/^\/golf\//, '/golf/credits/', [T]],
-    [/^\/music\/(trainer|carols|whistle-carols)\//, '/music/trainer/credits/', []],
+    [/^\/music\/(trainer|carols|whistle-carols|range)\//, '/music/trainer/credits/', []],   // Dec 6 2026: Find my range is part of the Music Trainer
     [/^\/nomad\/simulator\//, '/nomad/simulator/credits/', [T]],
     [/^\/robotics\/sumo\//, '/robotics/sumo/credits/', [T]],
     [/^\/measurement\/area-volume\//, '/measurement/area-volume/credits/', [T]],

@@ -7,7 +7,8 @@
      3. Down: the same from your start note: your bottom.
      4. Result: range, middle note, voice type, Lock, and which songs fit. Saved where Music Trainer reads it (ct-range-<sing|hum|whistle>).
      No outside code. Microphone sound stays in the browser. -->
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head>
+<meta name="sim-root" content="/music/trainer/"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Find my range (test)</title>
 <style>
 :root{color-scheme:dark;--bg:#0f2a1f;--panel:#163a2b;--ink:#f4efe2;--dim:#a9c2b3;--gold:#f2c14e;--red:#e0464b;--green:#5fd38d;--line:#24503d}
@@ -80,6 +81,7 @@ label.ck{display:flex;gap:10px;align-items:center;font-size:18px;margin:8px 0}in
  </div>
 </div>
 <script src="/music/songs.js?v=3"></script>
+<script src="/assets/sitehome.js?v=7"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -270,4 +272,5 @@ $('midSave').onclick=()=>setMid(+$('midSel').value);
 pick(inst);
 }
 </script>
+<script src="/assets/version.js" defer></script>
 </body></html>

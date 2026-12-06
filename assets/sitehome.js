@@ -1,5 +1,5 @@
 // ==========================================================
-//  SITE HOME LINKS - V6 (Dec 5, 2026: every simulator page gets the SHARE / QR button (simshare.js V2) and tells it its own start address, window.SIM_ROOT) - V5 (Dec 5, 2026: a page can also mark itself as a simulator with <meta name="sim-root" content="/its/folder/">, so a cached copy of this file can never leave a new simulator out) - V4 (Dec 4, 2026: each simulator stands alone; every way out goes to its own start screen) - V3 - V2 (Dec 3, 2026) - also loads the GoatCounter visit counter
+//  SITE HOME LINKS - V7 (Dec 6, 2026: Find my range /music/range/ counts as part of the Music Trainer) - V6 (Dec 5, 2026: every simulator page gets the SHARE / QR button (simshare.js V2) and tells it its own start address, window.SIM_ROOT) - V5 (Dec 5, 2026: a page can also mark itself as a simulator with <meta name="sim-root" content="/its/folder/">, so a cached copy of this file can never leave a new simulator out) - V4 (Dec 4, 2026: each simulator stands alone; every way out goes to its own start screen) - V3 - V2 (Dec 3, 2026) - also loads the GoatCounter visit counter
 //  Rory: "I'll start off in my GitHub and then all of a sudden be in the
 //  school GitHub."
 //  If this visit started on the Winters Innovative Solutions site, every
@@ -48,6 +48,7 @@
       const base = m[1].replace(/-\d.*$/, '');   // building-tape-9-10 is the same tool as building-tape
       return { key: 'm:' + base, root: '/measurement/' + m[1] + '/' };
     }
+    if (path.startsWith('/music/range/')) return { key: '/music/trainer/', root: '/music/trainer/' };   // Dec 6 2026 (Rory): Find my range is part of the Music Trainer
     for (const r of ['/flight/', '/golf/', '/robotics/sumo/', '/nomad/simulator/', '/music/whistle-carols/', '/music/carols/', '/music/trainer/']) if (path.startsWith(r)) return { key: r, root: r };
     return null;
   };
