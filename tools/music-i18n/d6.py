@@ -1,5 +1,10 @@
 # Script I-7: Music Trainer words, part 6 (Dec 5 2026): the results pop-up song pitch row (V60). [English, French, Spanish, Italian, Latin]
 D=[
+["Filled = press · 1 = nearest your mouth", "Plein = appuie · 1 = le plus près de la bouche", "Lleno = pulsa · 1 = el más cercano a la boca", "Pieno = premi · 1 = il più vicino alla bocca", "Plenum = preme · 1 = ori proximum"],   # V102
+["Valves","Pistons","Pistones","Pistoni","Epistomia"],   # V101
+["Slide","Coulisse","Vara","Coulisse","Tubus ductilis"],   # V101
+["Filled = press that valve · 1 is nearest your mouth · all empty = open","Plein = appuie sur ce piston · 1 est le plus près de la bouche · tout vide = à vide","Lleno = pulsa ese pistón · el 1 es el más cercano a la boca · todo vacío = al aire","Pieno = premi quel pistone · 1 è il più vicino alla bocca · tutto vuoto = libero","Plenum = id epistomium preme · 1 ori proximum · omnia vacua = apertum"],   # V101
+["Slide position: 1 = all the way in, 7 = all the way out","Position de coulisse : 1 = tout rentré, 7 = tout sorti","Posición de vara: 1 = toda dentro, 7 = toda fuera","Posizione della coulisse: 1 = tutta dentro, 7 = tutta fuori","Positio tubi: 1 = penitus, 7 = longissime"],   # V101
 ["🎸 Guitar (E A D G B E)","🎸 Guitare (mi la ré sol si mi)","🎸 Guitarra (mi la re sol si mi)","🎸 Chitarra (mi la re sol si mi)","🎸 Cithara (E A D G B E)"],   # V100
 ["🎸 Bass guitar (E A D G)","🎸 Guitare basse (mi la ré sol)","🎸 Bajo eléctrico (mi la re sol)","🎸 Basso elettrico (mi la re sol)","🎸 Cithara gravis (E A D G)"],   # V100
 ["🪕 Ukulele, high G (G C E A) · soprano, concert, tenor","🪕 Ukulélé, sol aigu (sol do mi la) · soprano, concert, ténor","🪕 Ukelele, sol agudo (sol do mi la) · soprano, concierto, tenor","🪕 Ukulele, sol acuto (sol do mi la) · soprano, concerto, tenore","🪕 Ukulele, G acutum (G C E A)"],   # V100
