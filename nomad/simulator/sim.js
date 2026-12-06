@@ -509,6 +509,7 @@ function reset() {
   newHome(); S.p = HOME.slice(); S.zero = HOME.slice(); S.best = bestTaps();
   S.taps = 0; S.done = false; S.faces = 0; S.certReady = false; S.final = null; certBtn();
   $('goal').hidden = false;
+  if (window.StartSteps) window.StartSteps.rearm();   // P20: the yellow start arrows come back for a new block
   hideHint(); hideOffer(); offerShut = false;
   showHint();
 }
@@ -608,6 +609,36 @@ function act(a) {
   else if (STEPS[a]) setStep(a);
   else if (MOVES[a]) { S.taps++; jog(...MOVES[a]); }
 }
+
+
+// ---------- P20 (Rory, Dec 6 2026): GOAL goes at the first touch; yellow start arrows ----------
+// "if you touch it, or if you touch anything else, it should probably go away"
+function goalGone(e) {
+  if (document.getElementById('simIntro')) return;       // the start card's own click doesn't count
+  if (e && e.target && e.target.closest && e.target.closest('#simIntro')) return;
+  $('goal').hidden = true;
+}
+window.addEventListener('pointerdown', goalGone, true);
+window.addEventListener('keydown', goalGone, true);
+window.addEventListener('wheel', goalGone, { capture: true, passive: true });
+// Arrows (free, no point cost): 1 in steps, then line up X, then Y, then slow down. Once those are done they stop.
+const FAR = 0.5 + EPS;   // closer than this needs a smaller step
+const farX = () => Math.abs(S.p[0]) > FAR, farY = () => Math.abs(S.p[1]) > FAR;
+const padBtn = a => document.querySelector('#pad button[data-a="' + a + '"]');
+const stepBtn = k => document.querySelector('button[data-a="' + k + '"]');
+(window.StartStepsQ = window.StartStepsQ || []).push({
+  blocked: () => S.running || S.broken || !!document.getElementById('simIntro') ||
+    ['toolBox', 'progBox'].some(id => $(id) && !$(id).hidden),
+  steps: [
+    { id: 'big', el: () => stepBtn('S4'), need: () => (farX() || farY()) && S.stepKey !== 'S4',
+      text: 'Pick the <b>1</b> inch step for big moves. <kbd>4</kbd>' },
+    { id: 'x', el: () => padBtn(S.p[0] > 0 ? 'X-' : 'X+'), need: farX,
+      text: () => 'Jog <b>X</b> ' + (S.p[0] > 0 ? '<kbd>←</kbd>' : '<kbd>→</kbd>') + ' until the cutter lines up with the black pencil cross, left to right.' },
+    { id: 'y', el: () => padBtn(S.p[1] > 0 ? 'Y-' : 'Y+'), need: farY,
+      text: () => 'Now jog <b>Y</b> ' + (S.p[1] > 0 ? '<kbd>↓</kbd>' : '<kbd>↑</kbd>') + ' until it lines up front to back.' },
+    { id: 'slow', el: () => stepBtn('S3'), need: () => S.step > 0.1 + EPS,
+      text: 'Close! Slow down: pick a smaller step (<b>.1</b>, then .01 and .001) to fine tune. <kbd>3</kbd>' }]
+});
 
 // ---------- drawing the state ----------
 function update() {
