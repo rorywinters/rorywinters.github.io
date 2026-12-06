@@ -1,4 +1,5 @@
-// MUSIC TRAINER - LANGUAGES - V1 (Script I-4 builds this file, Dec 5 2026)
+// MUSIC TRAINER - LANGUAGES - V2 (Script I-4 builds this file, Dec 5 2026)
+// Dec 5 2026: keys for Easy setup, Simple view, Add my own song (agent)
 // Rory: "the very first thing on the screen should be a language selection. The default should be English, but if you
 // select one, all the instructions should be in the language that you selected."
 // English stays in the page; this file swaps every instruction, button and message into French, Spanish, Italian or Latin,
@@ -12,11 +13,13 @@ let lang='en';try{const v=localStorage.getItem('mt-lang');if(NAMES[v])lang=v}cat
 const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 let TPL={};function tpls(){TPL={};for(const l in D){TPL[l]=Object.keys(D[l]).filter(k=>/\{\d\}/.test(k)).map(k=>{const lit=k.replace(/\{\d\}/g,'').length;
   return {k,lit,re:new RegExp('^'+esc(k).replace(/\\\{(\d)\\\}/g,'(?<g$1>[\\s\\S]+?)')+'$')}}).sort((a,b)=>b.lit-a.lit)}}tpls();
+// V2: a {0} may not cut through a tag ("{0} and {1}" must not split "Expert<small>… and …</small>")
+const bal=v=>(v.match(/<[a-z][^>]*>/gi)||[]).filter(x=>!/^<br/i.test(x)).length==(v.match(/<\/[a-z]+>/gi)||[]).length;
 function T(s,depth){if(lang=='en'||s==null)return s;const d=D[lang];const t=s.trim();if(!t)return s;
  if(d[t]!=null)return s.replace(t,d[t]);
  if((depth||0)>2)return s;
  if(t.includes(', ')){const parts=t.split(', ');if(parts.every(p=>d[p]!=null))return s.replace(t,parts.map(p=>d[p]).join(', '))}
- for(const x of TPL[lang]){const m=t.match(x.re);if(m){let r=d[x.k];for(const g in m.groups){const v=m.groups[g];let tv=T(v,(depth||0)+1);if(tv===v&&/</.test(v))tv=v.replace(/>([^<>]+)</g,(q,x)=>'>'+T(x,(depth||0)+1)+'<');r=r.replace('{'+g.slice(1)+'}',tv)}return s.replace(t,r)}}
+ for(const x of TPL[lang]){const m=t.match(x.re);if(m&&Object.values(m.groups).every(bal)){let r=d[x.k];for(const g in m.groups){const v=m.groups[g];let tv=T(v,(depth||0)+1);if(tv===v&&/</.test(v))tv=v.replace(/>([^<>]+)</g,(q,x)=>'>'+T(x,(depth||0)+1)+'<');r=r.replace('{'+g.slice(1)+'}',tv)}return s.replace(t,r)}}
  return s}
 // ---- the page ----
 const SKIP='script,style,canvas,svg,input,textarea,#mtLang';

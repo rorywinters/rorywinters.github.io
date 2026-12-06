@@ -1,4 +1,4 @@
-// MUSIC TRAINER - MY OWN SONGS - V1 (Script MS-1, Dec 5 2026)
+// MUSIC TRAINER - MY OWN SONGS - V2 (Script MS-1, Dec 5 2026; V2: each message is its own text piece so i18n.js can translate it whole)
 // Rory: let people add songs from music books they have bought, kept to themselves and never shared.
 // "Let's say that they had an AI analyze a piece of sheet music and put it in a CSV file, could the app handle that?" -> yes.
 //
@@ -261,14 +261,14 @@
         g.fillStyle = '#0b1f16'; g.font = 'bold 10px system-ui'; if (w > 24) g.fillText(r.note.name, x + 3, yy + 4);
         if (r.lyric) { g.fillStyle = '#f4efe2'; g.font = '13px system-ui'; g.fillText(r.lyric, x, H - 22); }
       } else { g.fillStyle = 'rgba(255,255,255,.25)'; g.font = '13px system-ui'; g.fillText('𝄽', x + 2, H / 2); }
-      g.fillStyle = 'rgba(255,255,255,.3)'; g.font = '10px system-ui'; g.fillText('row ' + r.row, x, H - 6);
+      g.fillStyle = 'rgba(255,255,255,.3)'; g.font = '10px system-ui'; g.fillText(window.MTL ? MTL.T('row ' + r.row) : 'row ' + r.row, x, H - 6);
       can._hits.push({ x, w, row: r.row }); b += r.beats;
     });
   }
 
   function showProbs(p) {
     const out = [];
-    p.errors.forEach(e => out.push(`<div class="bad">❌ <button data-row="${e.row}">Row ${e.row}</button>: ${esc(e.why)}. <small>(${esc(e.text)})</small></div>`));
+    p.errors.forEach(e => out.push(`<div class="bad">❌ <button data-row="${e.row}">Row ${e.row}</button>: <span>${esc(e.why)}.</span> <small>(${esc(e.text)})</small></div>`));
     p.warn.forEach(w => out.push(`<div class="warn">⚠ ${esc(w)}</div>`));
     const n = p.rows.filter(r => !r.note.rest).length;
     if (!p.errors.length && n >= 2) out.push(`<div class="good">✔ ${n} notes read. Press ▶ Play it and follow along in your book.</div>`);
