@@ -1,5 +1,12 @@
 # Script I-7: Music Trainer words, part 6 (Dec 5 2026): the results pop-up song pitch row (V60). [English, French, Spanish, Italian, Latin]
 D=[
+["Note bars","Barres de notes","Barras de notas","Barre delle note","Virgae notarum"],   # V95
+["Sheet music","Partition","Partitura","Spartito","Notae scriptae"],   # V95
+["Swap","Inverser","Cambiar","Scambia","Permuta"],   # V95
+["Swap top and bottom","Inverser haut et bas","Cambiar arriba y abajo","Scambia sopra e sotto","Summum et imum permuta"],   # V95
+["Fretboard","Manche","Diapasón","Tastiera","Collum"],   # V95
+["Piano keys","Touches de piano","Teclas de piano","Tasti del piano","Claves"],   # V95
+["Tab","Tablature","Tablatura","Intavolatura","Tabulatura"],   # V95
 ["Tempo","Tempo","Tempo","Tempo","Tempus"],   # V93, Dec 6 2026
 ["Your microphone","Ton micro","Tu micrófono","Il tuo microfono","Microphonum tuum"],   # V90, Dec 6 2026
 ["Listening with:","J’écoute avec :","Escuchando con:","Ascolto con:","Audio per:"],   # V87, Dec 6 2026
