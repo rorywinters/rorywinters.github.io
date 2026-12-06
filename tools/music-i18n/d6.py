@@ -38,3 +38,16 @@ D+=[
 ["✓ Set for your next try","✓ Réglé pour ton prochain essai","✓ Ajustado para tu próximo intento","✓ Impostato per il prossimo tentativo","✓ Ad proximum conatum positum"],
 ["⭐ Suggested for your next try: tap it","⭐ Conseillé pour ton prochain essai : touche-le","⭐ Recomendado para tu próximo intento: tócalo","⭐ Consigliato per il prossimo tentativo: toccalo","⭐ Ad proximum conatum suasum: tange"],
 ]
+D+=[
+['<span class="st">{0}</span>Follow the scale <b>down</b>, one note at a time:<br>do → ti → la → sol → fa → mi → re → do … until you can\'t go lower. <small>The app plays each note first, then you copy it.</small>',
+ '<span class="st">{0}</span>Suis la gamme en <b>descendant</b>, une note à la fois :<br>do → si → la → sol → fa → mi → ré → do … jusqu’à ne plus pouvoir descendre. <small>L’appli joue chaque note d’abord, puis tu la répètes.</small>',
+ '<span class="st">{0}</span>Sigue la escala <b>bajando</b>, una nota cada vez:<br>do → si → la → sol → fa → mi → re → do … hasta que no puedas bajar más. <small>La app toca cada nota primero y luego tú la copias.</small>',
+ '<span class="st">{0}</span>Segui la scala <b>scendendo</b>, una nota alla volta:<br>do → si → la → sol → fa → mi → re → do … finché non riesci a scendere di più. <small>L’app suona prima ogni nota, poi tu la ripeti.</small>',
+ '<span class="st">{0}</span>Scalam <b>deorsum</b> sequere, notam singulam:<br>do → ti → la → sol → fa → mi → re → do … donec gravius non potes. <small>Programma quamque notam prius canit, deinde tu imitaris.</small>'],
+['<span class="st">{0}</span>Follow the scale <b>up</b>, one note at a time:<br>do → re → mi → fa → sol → la → ti → do … until you can\'t go higher. <small>The app plays each note first, then you copy it.</small>',
+ '<span class="st">{0}</span>Suis la gamme en <b>montant</b>, une note à la fois :<br>do → ré → mi → fa → sol → la → si → do … jusqu’à ne plus pouvoir monter. <small>L’appli joue chaque note d’abord, puis tu la répètes.</small>',
+ '<span class="st">{0}</span>Sigue la escala <b>subiendo</b>, una nota cada vez:<br>do → re → mi → fa → sol → la → si → do … hasta que no puedas subir más. <small>La app toca cada nota primero y luego tú la copias.</small>',
+ '<span class="st">{0}</span>Segui la scala <b>salendo</b>, una nota alla volta:<br>do → re → mi → fa → sol → la → si → do … finché non riesci a salire di più. <small>L’app suona prima ogni nota, poi tu la ripeti.</small>',
+ '<span class="st">{0}</span>Scalam <b>sursum</b> sequere, notam singulam:<br>do → re → mi → fa → sol → la → ti → do … donec acutius non potes. <small>Programma quamque notam prius canit, deinde tu imitaris.</small>'],
+["Don't know do, re, mi? That's fine: just copy each note the app plays, singing “la”.","Tu ne connais pas do, ré, mi ? Pas grave : répète simplement chaque note que l’appli joue en chantant « la ».","¿No conoces do, re, mi? No pasa nada: copia cada nota que toca la app cantando “la”.","Non conosci do, re, mi? Va bene: ripeti ogni nota che suona l’app cantando “la”.","Do, re, mi ignoras? Nihil refert: quamque notam quam programma canit imitare, “la” canens."],
+]
