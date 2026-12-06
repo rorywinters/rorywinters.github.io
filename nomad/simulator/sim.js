@@ -272,6 +272,7 @@ const paper = box(1.0, 3.0, PAPER, 0, TOOL_Y - 1.2, STOCK_TOP + PAPER / 2, MAT.p
 const halves = [box(1.0, 1.4, PAPER, 0, 0, 0, MAT.torn), box(1.0, 1.4, PAPER, 0, 0, 0, MAT.torn)];
 
 // ---------- machine state ----------
+const VSEEN = {};   // P21: views picked since the last RESET (basic-training arrows)
 const S = {
   p: HOME.slice(), zero: HOME.slice(), zx: false, zy: false, zz: false, hints: 0, hintsSeen: new Set(), hintNow: -1, step: 0.1, stepKey: 'S3',
   paperIn: false, torn: false, tearShown: false, broken: false, running: false,
@@ -509,6 +510,7 @@ function reset() {
   newHome(); S.p = HOME.slice(); S.zero = HOME.slice(); S.best = bestTaps();
   S.taps = 0; S.done = false; S.faces = 0; S.certReady = false; S.final = null; certBtn();
   $('goal').hidden = false;
+  for (const k in VSEEN) delete VSEEN[k];
   if (window.StartSteps) window.StartSteps.rearm();   // P20: the yellow start arrows come back for a new block
   hideHint(); hideOffer(); offerShut = false;
   showHint();
@@ -621,24 +623,73 @@ function goalGone(e) {
 window.addEventListener('pointerdown', goalGone, true);
 window.addEventListener('keydown', goalGone, true);
 window.addEventListener('wheel', goalGone, { capture: true, passive: true });
-// Arrows (free, no point cost): 1 in steps, then line up X, then Y, then slow down. Once those are done they stop.
+// Arrows (free, no point cost) walk through the whole setup in BASIC TRAINING (Rory, Dec 6 2026: "the first time we go
+// through it, it's kind of more of a training thing ... keep the yellow hints going"). They follow the same 9 steps as the
+// HINTS list (stepNow). The HINTS button and the "Stuck?" offer are for a later competency test mode, not basic training.
+const TRAINING = true;
 const FAR = 0.5 + EPS;   // closer than this needs a smaller step
 const farX = () => Math.abs(S.p[0]) > FAR, farY = () => Math.abs(S.p[1]) > FAR;
 const padBtn = a => document.querySelector('#pad button[data-a="' + a + '"]');
-const stepBtn = k => document.querySelector('button[data-a="' + k + '"]');
+const btn = a => document.querySelector('button[data-a="' + a + '"]');
+const STEPKEY = [[1, 'S4'], [0.1, 'S3'], [0.01, 'S2'], [0.001, 'S1']];
+const STEPNAME = { S4: '1', S3: '.1', S2: '.01', S1: '.001' };
+function wantStep(d) { for (const [v, k] of STEPKEY) if (v <= d + EPS) return k; return 'S1'; }
+// point at the step size that suits the distance left, or else at the jog button
+function guide(d, jogKey, jogText) {
+  const k = wantStep(Math.abs(d));
+  if (S.stepKey !== k) return { el: btn(k), text: 'Change the step size to <b>' + STEPNAME[k] + '</b> for ' + (STEPS[k] < S.step ? 'smaller, careful' : 'bigger') + ' moves. <kbd>' + k[1] + '</kbd>' };
+  return { el: padBtn(jogKey), text: jogText };
+}
+const ARROW = { '←': 'X-', '→': 'X+', '↓': 'Y-', '↑': 'Y+' };
+function fineNow() {
+  const ax = Math.abs(S.p[0]) > XY_OK / 2 ? 0 : 1, v = S.p[ax];
+  const key = ax === 0 ? (v > 0 ? 'X-' : 'X+') : (v > 0 ? 'Y-' : 'Y+');
+  const kb = { 'X-': '←', 'X+': '→', 'Y-': '↓', 'Y+': '↑' }[key];
+  return guide(v, key, 'Nudge <b>' + key[0] + '</b> <kbd>' + kb + '</kbd> until the red laser cross sits right on the black pencil cross. The <b>Close</b> view helps.');
+}
+function downNow() {
+  return guide(S.p[2] - STOCK_TOP - 0.25, 'Z-', 'Bring the cutter head down with <b>Z-</b> <kbd>PgDn</kbd> to about 1/4 in above the block.');
+}
+function paperNow() {
+  if (!S.paperIn || S.torn) return { el: btn('PAPER'), text: 'Slide in the <b>PAPER</b> to feel the gap. <kbd>P</kbd>' };
+  return guide(S.p[2] - STOCK_TOP - 0.0035 > 0.02 ? 0.01 : 0.001, 'Z-', 'Come down one tap at a time with <b>Z-</b>. Yellow paper means almost there; stop when it turns <b>green</b>.');
+}
+function liftNow() {
+  if (S.paperIn) return { el: btn('PAPER'), text: 'Take the <b>PAPER</b> out. <kbd>P</kbd>' };
+  return guide(0.1, 'Z+', 'Raise the cutter head with <b>Z+</b> <kbd>PgUp</kbd> to Z +0.200 or more.');
+}
+const at = n => () => stepNow() === n;
 (window.StartStepsQ = window.StartStepsQ || []).push({
-  blocked: () => S.running || S.broken || !!document.getElementById('simIntro') ||
+  blocked: () => !TRAINING || S.running || !!document.getElementById('simIntro') ||
     ['toolBox', 'progBox'].some(id => $(id) && !$(id).hidden),
   steps: [
-    { id: 'big', el: () => stepBtn('S4'), need: () => (farX() || farY()) && S.stepKey !== 'S4',
+    { id: 'big', el: () => btn('S4'), need: () => at(0)() && (farX() || farY()) && S.stepKey !== 'S4',
       text: 'Pick the <b>1</b> inch step for big moves. <kbd>4</kbd>' },
-    { id: 'x', el: () => padBtn(S.p[0] > 0 ? 'X-' : 'X+'), need: farX,
+    { id: 'x', el: () => padBtn(S.p[0] > 0 ? 'X-' : 'X+'), need: () => at(0)() && farX(),
       text: () => 'Jog <b>X</b> ' + (S.p[0] > 0 ? '<kbd>←</kbd>' : '<kbd>→</kbd>') + ' until the cutter lines up with the black pencil cross, left to right.' },
-    { id: 'y', el: () => padBtn(S.p[1] > 0 ? 'Y-' : 'Y+'), need: farY,
+    { id: 'y', el: () => padBtn(S.p[1] > 0 ? 'Y-' : 'Y+'), need: () => at(0)() && farY(),
       text: () => 'Now jog <b>Y</b> ' + (S.p[1] > 0 ? '<kbd>↓</kbd>' : '<kbd>↑</kbd>') + ' until it lines up front to back.' },
-    { id: 'slow', el: () => stepBtn('S3'), need: () => S.step > 0.1 + EPS,
-      text: 'Close! Slow down: pick a smaller step (<b>.1</b>, then .01 and .001) to fine tune. <kbd>3</kbd>' }]
+    { id: 'vtop', el: () => btn('VTOP'), need: () => stepNow() <= 1 && !farX() && !farY() && !VSEEN.VTOP,
+      text: 'Fine tuning is easier from above. Click <b>Top</b> view. <kbd>T</kbd>' },
+    { id: 'vclose', el: () => btn('VCLOSE'), need: () => stepNow() <= 1 && !farX() && !farY() && !VSEEN.VCLOSE,
+      text: 'Now click <b>Close</b> to zoom in on the crosses (click it again to get even closer). <kbd>C</kbd>' },
+    { id: 'fine', el: () => fineNow().el, text: () => fineNow().text, need: () => stepNow() <= 1 && !farX() && !farY() },
+    { id: 'zxy', el: () => btn(S.zx ? 'ZY' : 'ZX'), need: at(2),
+      text: () => 'Right on the cross! Click <b>' + (S.zx ? 'ZERO Y' : 'ZERO X') + '</b>.' },
+    { id: 'vfront', el: () => btn('VFRONT'), need: () => stepNow() === 3 && !VSEEN.VFRONT,
+      text: 'To see the gap under the cutter, click <b>Front</b> view. <kbd>F</kbd>' },
+    { id: 'down', el: () => downNow().el, text: () => downNow().text, need: at(3) },
+    { id: 'slow', el: () => btn('S2'), need: at(4),
+      text: 'Getting close: change the step size to <b>.01</b> so it does not crash in. <kbd>2</kbd>' },
+    { id: 'paper', el: () => paperNow().el, text: () => paperNow().text, need: at(5) },
+    { id: 'zz', el: () => btn('ZZ'), need: at(6), text: 'Green paper: click <b>ZERO Z</b>.' },
+    { id: 'lift', el: () => liftNow().el, text: () => liftNow().text, need: at(7) },
+    { id: 'run', el: () => btn('RUN'), need: () => at(8)() && !S.done, text: 'All zeroed. Press <b>RUN</b>!' },
+    { id: 'broken', count: false, el: () => btn('RESET'), need: at(9), text: 'The end mill broke. Click <b>RESET</b> for a new one and a new block.' },
+    { id: 'tool', count: false, el: () => btn('TOOL'), need: at(10), text: 'This program needs a different tool. Click <b>TOOL</b>.' },
+    { id: 'meas', count: false, el: () => btn('MEASURE'), need: at(11), text: 'Click <b>MEASURE</b> so the machine knows how long this tool is.' }]
 });
+if (TRAINING) { hintBtn.hidden = true; hintBtn.style.display = 'none'; hintBtn.parentElement.style.gridTemplateColumns = '1fr 1.4fr'; }
 
 // ---------- drawing the state ----------
 function update() {
@@ -704,7 +755,7 @@ function frame(now) {
   if (hintUntil && now >= hintUntil) { hideHint(); lastPoke = now; }   // the pause clock starts again after a hint
   if (costUntil && now >= costUntil) { costUntil = 0; showHint(); }
   if (S.running || S.done || certOpen() || S.hintNow >= 0) lastPoke = now;
-  else if (!offerShut && now - lastPoke >= PAUSE_SECS * 1000 && $('hintOffer').hidden) $('hintOffer').hidden = false;
+  else if (!TRAINING && !offerShut && now - lastPoke >= PAUSE_SECS * 1000 && $('hintOffer').hidden) $('hintOffer').hidden = false;
   // running the program
   if (S.running) {
     let budget = (S.path.length && S.path[0][1] ? 10 : 2.5) * dt;
@@ -851,6 +902,7 @@ const TARGET = new THREE.Vector3(0, STOCK_TOP, -TOOL_Y);
 // P18: CLOSE keeps the angle you're looking from and zooms in on the cutter in two steps
 let closeLv = 0;
 function setView(v) {
+  VSEEN[v] = true;   // P21: basic-training arrows ask for Top, then Close, then Front
   if (v === 'VCLOSE') {
     closeLv = closeLv === 1 ? 2 : 1;
     const dir = camera.position.clone().sub(controls.target).normalize();

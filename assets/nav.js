@@ -41,7 +41,8 @@
   background:#eef3f8;border:1px solid #c8d4e0;border-radius:8px;padding:6px 10px;text-decoration:none;white-space:nowrap;min-height:32px;box-sizing:border-box}
 .siteNav a:hover{background:#dde8f3}
 .siteNavStrip{padding:6px 12px;background:#fff;border-bottom:1px solid #dde3ea}
-@media (max-width:600px){.siteNavStrip{padding-right:92px}.siteNavStrip .siteNav{flex-wrap:wrap}.siteNav a.gc .t{display:none}}   /* Dec 5 2026: keep the v### badge clear of the buttons on phones */
+@media (max-width:600px){.siteNavStrip{padding-right:92px}.siteNavStrip .siteNav{flex-wrap:wrap}.siteNav a.gc .t{display:none}}
+@media (max-width:440px){.siteNavStrip{padding-left:8px;padding-right:84px}.siteNavStrip .siteNav{flex-wrap:nowrap;gap:4px;margin-right:0}.siteNavStrip .siteNav>*{padding-left:7px!important;padding-right:7px!important}}   /* Dec 6 2026: Rory: the Link button had dropped to a second line on phones; keep one row */   /* Dec 5 2026: keep the v### badge clear of the buttons on phones */
 .siteNav a.gc{background:#e6f4ea;border-color:#9fd3aa;color:#14632b}
 @media (max-width:1000px){.top .siteNav a.gc .t{display:none}}   /* Dec 4 2026: simulator top bars on phones are too full; the teacher's Classroom link stays on laptops */
 .gcBox{position:fixed;z-index:9500;max-width:min(560px,calc(100vw - 20px));background:#f6fbf7;border:1px solid #9fd3aa;border-radius:10px;padding:10px 12px;box-shadow:0 8px 28px rgba(0,0,0,.25);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1b2a35}
