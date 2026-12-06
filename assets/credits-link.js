@@ -1,48 +1,51 @@
-// Script 7 - Credits link (Rory, Dec 5, 2026).
+// Script 7 - Credits link - V3 (Rory, Dec 5, 2026).
 // Rory: "I think we should be above board on everything."
 // Puts a blue "Credits" button at the bottom middle of every page (version.js loads this file); on full-screen pages that
 // don't scroll it stays small beside the v### badge at the top right.
-// On a simulator or Measurement Lab tool it also says what outside code that simulator is built with,
-// in the link's hover note, and the link jumps to that simulator's section of /credits/.
-// It opens in a new tab, so the student stays inside the simulator (each simulator stands alone, CLAUDE.md rule 6).
-// NEW SIMULATOR? Add it to SIMS below and to /credits/index.html, then run  python3 tools/credits_audit.py  (Script 8).
+// V3 (Rory, Dec 5, 2026: "the credit should be very specific to the simulator that we're using ... self-contained simulator"):
+// on a simulator or Measurement Lab tool the button opens THAT simulator's own credits page (<its folder>/credits/, made by
+// tools/sim_credits.py, Script 9) in the SAME tab, so the student never leaves the simulator; its Back button returns.
+// The hover note names the main outside code first. Every other page links to the site-wide /credits/ page.
+// NEW SIMULATOR? Add it to SIMS below and to tools/sim_credits.py, then run  python3 tools/sim_credits.py  and
+// python3 tools/credits_audit.py  (Script 8).
 (function () {
   if (window.__creditsLink) return; window.__creditsLink = true;
+  if (/\/credits\//.test(location.pathname)) return;          // a credits page needs no Credits button
   var T = 'three.js (MIT)', P = 'PeerJS (MIT)', Q = 'qrcode-generator (MIT)';
-  // [path test, anchor on the credits page, outside code it uses]
+  // [path test, this simulator's credits page (a function of the match, or a string), main outside code it uses]
   var SIMS = [
-    [/^\/driving\/road-ready-multi\//, 'road-ready-multi', [T, P]],
-    [/^\/driving\/road-ready-moto/, 'road-ready-moto', [T]],
-    [/^\/driving\/road-ready/, 'road-ready', [T, P]],
-    [/^\/driving\/motocross\//, 'motocross', [T, P, Q]],
-    [/^\/driving\/(boat|drone|farm-loader|forklift|haul-truck|pallet-jack|rc-car)\//, null, [T]],
-    [/^\/flight\//, 'flight', [T]],
-    [/^\/golf\//, 'golf', [T]],
-    [/^\/music\/whistle-carols\//, 'carol-trainer', []],
-    [/^\/music\/carols\//, 'carol-trainer', []],
-    [/^\/music\/trainer\//, 'carol-trainer', []],
-    [/^\/nomad\/simulator\//, 'nomad', [T]],
-    [/^\/robotics\/sumo\//, 'sumo', [T]],
-    [/^\/measurement\/area-volume\//, 'area-volume', [T]],
-    [/^\/measurement\/(?!common)[^/]+\//, 'measurement', []]
+    [/^\/driving\/road-ready-multi\//, '/driving/road-ready-multi/credits/', [T, P]],
+    [/^\/driving\/road-ready-moto/, '/driving/road-ready-moto/credits/', [T]],
+    [/^\/driving\/road-ready/, '/driving/road-ready/credits/', [T, P]],
+    [/^\/driving\/motocross\//, '/driving/motocross/credits/', [T, P, Q]],
+    [/^\/driving\/(boat|drone|farm-loader|forklift|haul-truck|pallet-jack|rc-car)\//, function (m) { return '/driving/' + m[1] + '/credits/'; }, [T]],
+    [/^\/flight\//, '/flight/credits/', [T]],
+    [/^\/golf\//, '/golf/credits/', [T]],
+    [/^\/music\/(trainer|carols|whistle-carols)\//, '/music/trainer/credits/', []],
+    [/^\/nomad\/simulator\//, '/nomad/simulator/credits/', [T]],
+    [/^\/robotics\/sumo\//, '/robotics/sumo/credits/', [T]],
+    [/^\/measurement\/area-volume\//, '/measurement/area-volume/credits/', [T]],
+    // a tool's grade versions share its page: ruler-8 and ruler-9-10 -> ruler, vernier-caliper-002 -> vernier-caliper
+    [/^\/measurement\/(?!common\/)([^/]+)\//, function (m) { return '/measurement/' + m[1].replace(/-\d.*$/, '') + '/credits/'; }, []]
   ];
   function draw() {
     var badge = document.getElementById('site-version');
     if (!badge) return setTimeout(draw, 200);
-    var path = location.pathname, anchor = '', libs = null;
+    var path = location.pathname, href = '/credits/', libs = null;
     for (var i = 0; i < SIMS.length; i++) {
       var m = path.match(SIMS[i][0]);
-      if (m) { anchor = SIMS[i][1] || ('driving-' + m[1]); libs = SIMS[i][2]; break; }
+      if (m) { href = typeof SIMS[i][1] === 'function' ? SIMS[i][1](m) : SIMS[i][1]; libs = SIMS[i][2]; break; }
     }
     var a = document.createElement('a');
     a.id = 'site-credits';
-    a.href = '/credits/' + (anchor ? '#' + anchor : '');
-    a.target = '_blank'; a.rel = 'noopener';
+    a.href = href;
+    if (!libs) { a.target = '_blank'; a.rel = 'noopener'; }   // lesson pages: the site-wide list opens in a new tab, as before
     // Kept to one short word: a longer "Built with three.js (MIT)" pushed the badge down onto the speed panel
-    // on Rory's phone-size test (Dec 5, 2026). The library names go in the hover note and on the credits page row.
+    // on Rory's phone-size test (Dec 5, 2026). The library names go in the hover note and on the credits page.
     a.textContent = 'Credits';
-    if (libs && libs.length) a.title = 'Built with ' + libs.join(', ') + '. Credits and licences open in a new tab.';
-    else a.title = libs ? 'This tool uses no outside code. Credits and licences for the whole site open in a new tab.'
+    var what = /^\/measurement\//.test(path) ? 'tool' : /^\/music\//.test(path) ? 'trainer' : 'simulator';
+    if (libs && libs.length) a.title = 'Built with ' + libs.join(', ') + '. Tap for this ' + what + '\'s credits.';
+    else a.title = libs ? 'Made from scratch for this site. Tap for this ' + what + '\'s credits.'
                         : 'Credits, licences and privacy for this site. Opens in a new tab.';
     // Dec 5, 2026 (Rory: "Move the credits to the bottom middle and make a blue color"): a blue Credits button centred at the
     // bottom of the page. Full-screen pages that don't scroll (most simulators) can't show anything below the screen, and a

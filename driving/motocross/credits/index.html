@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Credits: Motocross Practice · Winters Innovative Solutions</title>
+<meta name="sim-root" content="/driving/motocross/">
+<meta name="credits-family" content="^/driving/motocross/">
+<link rel="icon" href="/favicon.ico?v=3d" sizes="any">
+<link rel="stylesheet" href="/assets/lesson.css?v=20261204e">
+<!-- Credits for this simulator only (Rory, Dec 5, 2026). MADE BY tools/sim_credits.py (Script 9): change that script, not this file.
+     Each simulator stands alone (CLAUDE.md rule 6): no links to other simulators, the site home or the WIS site. -->
+<style>
+.wrap{max-width:860px}
+.crBack{display:inline-block;font:700 18px/1.2 system-ui,sans-serif;color:#fff;background:#1f63c6;border:1px solid #7cc4ff;border-radius:999px;padding:13px 26px;min-height:50px;box-sizing:border-box;text-decoration:none;margin:6px 0 10px}
+.crBack:hover{background:#174f9f}
+.lib,.item{background:#fff;border:1px solid var(--line);border-left:8px solid #5b4b9a;border-radius:12px;padding:12px 16px;margin:0 0 14px}
+.item{border-left-color:#2f8a5b}
+.lib h3,.item h3{margin:0 0 4px}
+.lib p,.item p{margin:4px 0}
+.ver{font-weight:400;color:var(--quiet);font-size:.9em}
+details.lic{margin:6px 0 14px}
+details.lic summary{cursor:pointer;color:#3b2d7a;font-weight:600}
+details.lic pre{white-space:pre-wrap;font-size:13px;background:#f7f7f7;border-radius:8px;padding:10px;overflow-x:auto}
+h2{margin-top:26px}
+.botBack{text-align:center;margin:26px 0 30px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="crBack" href="/driving/motocross/">← Back to Motocross Practice</a>
+  <h1>Credits: Motocross Practice</h1>
+  <p class="sub">What this simulator is built with, and who made it. Most important first.</p>
+  
+</header>
+<h2 id="code">1. Outside code</h2>
+<p class="sub">Open-source code this simulator is built with, most important first. All of it is under the MIT licence, which lets anyone use it as long as the copyright notice is kept.</p>
+<div class="lib" data-credit="three"><h3>1. three.js <span class="ver">release 170 (r170)</span></h3><p><b>Used here for:</b> draws the 3D dirt track, the bike and the rider.</p><p>Stored on this site at <code>/assets/three/three.module.min.js</code>, with its copyright notice kept at the top of the file.</p><p>Copyright © 2010–2024 three.js authors · <a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener">MIT licence</a> · <a href="https://threejs.org/" target="_blank" rel="noopener">threejs.org</a> · <a href="https://github.com/mrdoob/three.js" target="_blank" rel="noopener">source code</a></p></div>
+<div class="lib" data-credit="peerjs"><h3>2. PeerJS <span class="ver">1.5.4</span></h3><p><b>Used here for:</b> connects riders' browsers for races.</p><p>Loaded from <a href="https://unpkg.com/" target="_blank" rel="noopener">unpkg.com</a> (or <a href="https://www.jsdelivr.com/" target="_blank" rel="noopener">jsDelivr</a> if unpkg is blocked) only when this feature is turned on.</p><p>Copyright © 2015 Michelle Bu and Eric Zhang · <a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener">MIT licence</a> · <a href="https://peerjs.com/" target="_blank" rel="noopener">peerjs.com</a> · <a href="https://github.com/peers/peerjs" target="_blank" rel="noopener">source code</a></p></div>
+<div class="lib" data-credit="qrcode144"><h3>3. qrcode-generator <span class="ver">1.4.4</span></h3><p><b>Used here for:</b> draws the join QR code when a race is set up.</p><p>Loaded from unpkg.com (or jsDelivr) only when a race is set up.</p><p>Copyright © 2009 Kazuhiko Arase · <a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener">MIT licence</a> · <a href="https://github.com/kazuhikoarase/qrcode-generator" target="_blank" rel="noopener">source code</a></p></div>
+<div class="lib" data-credit="qrcode"><h3>4. qrcode-generator <span class="ver">2.0.4</span></h3><p><b>Used here for:</b> draws the QR code on the <b>SHARE</b> button, so someone can scan it to open this simulator on their phone.</p><p>Stored on this site at <code>/assets/qrcode/qrcode.js</code> with its copyright notice and licence, so the QR code is made on the device and nothing is sent anywhere.</p><p>Copyright © 2009 Kazuhiko Arase · <a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener">MIT licence</a> · <a href="https://github.com/kazuhikoarase/qrcode-generator" target="_blank" rel="noopener">source code</a></p></div>
+<details class="lic"><summary>Full text of the MIT licence</summary><pre>Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre></details>
+<h2 id="other">2. Other outside things it uses</h2>
+<div class="item" data-credit="peerserver"><h3>PeerJS server (0.peerjs.com)</h3><p>The free PeerJS server introduces the browsers to each other. PeerJS also uses Google's public STUN server and the PeerJS TURN servers to get through school networks. After that, the browsers talk directly. Only used while this feature is turned on.</p></div>
+<div class="item" data-credit="goatcounter"><h3>GoatCounter visit counter</h3><p>Counts page visits with <a href="https://www.goatcounter.com/" target="_blank" rel="noopener">GoatCounter</a>. No cookies and no personal information: only which page was opened, roughly when, and general browser, screen and country details.</p></div>
+<div class="item" data-credit="classroom"><h3>Google Classroom button (for teachers)</h3><p>The green Classroom button copies this page's link and can open <a href="https://classroom.google.com/" target="_blank" rel="noopener">Google Classroom</a> so a teacher can post it. Nothing is sent until a teacher taps it.</p></div>
+<h2 id="own">3. Written for this site</h2>
+<p>Everything else in Motocross Practice (the simulator code, the shapes and drawings made in code, the sounds made in code, the lessons and the help screens) was written for this site by Rory Winters, Winters Innovative Solutions. © 2026. Students are welcome to use it for learning.</p>
+<h2 id="trademarks">4. Trademarks</h2>
+<p>"QR Code" is a registered trademark of DENSO WAVE INCORPORATED. Xbox is a trademark of Microsoft. PlayStation is a trademark of Sony Interactive Entertainment. They are named only to say which game controllers work. Chrome and Android are trademarks of Google LLC. iPhone and Safari are trademarks of Apple Inc. They are named only in tips about which browser to use. Google Classroom is a trademark of Google LLC. Other names belong to their owners. This simulator is not made, sponsored or approved by any of these companies.</p>
+<h2 id="privacy">5. Privacy</h2><ul><li>No accounts and no emails. Scores, settings and progress are saved only in this browser, on this device.</li><li>Phone steering reads the phone's tilt sensor inside the browser. Nothing about it is sent anywhere.</li><li>When a race is turned on, the browsers connect through the free PeerJS server. Only driving data (position, speed, heading) and the name or initials typed in are sent, and only to the other players in that session. Initials or a nickname are enough. Nothing is kept after the session ends.</li><li>Engine and other sounds are made in code with the browser's Web Audio; no sound files are downloaded.</li><li>The <b>SHARE</b> QR code is made on this device; nothing is sent to make it.</li><li>Visits are counted with GoatCounter: no cookies and no personal information.</li><li>The Classroom button opens Google Classroom only when a teacher taps it.</li><li>The site is hosted on <a href="https://pages.github.com/" target="_blank" rel="noopener">GitHub Pages</a>. GitHub may keep standard server logs, as any web host does.</li></ul>
+<p class="sub">The simulator is for practice and learning. It is not a substitute for real training, a licensed instructor, or the operator's manual of a real machine.</p>
+<div class="botBack"><a class="crBack" href="/driving/motocross/">← Back to Motocross Practice</a></div>
+</div>
+<script>
+// Back: return to the exact screen you came from in this simulator (it may still be open), otherwise to its start screen.
+(function () {
+  var fam = new RegExp(document.querySelector('meta[name="credits-family"]').content);
+  document.querySelectorAll('a.crBack').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      try {
+        var r = new URL(document.referrer);
+        if (r.origin === location.origin && fam.test(r.pathname) && !/\/credits\//.test(r.pathname) && history.length > 1) { e.preventDefault(); history.back(); }
+      } catch (x) { }
+    });
+  });
+})();
+window.__simShare = true;   // no SHARE button on the credits page itself
+</script>
+<script src="/assets/sitehome.js?v=6"></script>
+<script src="/assets/version.js" defer></script>
+</body>
+</html>

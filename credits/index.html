@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="../assets/lesson.css?v=20261204e">
 <!-- Credits and Licences page (Rory, Dec 5, 2026: "I think we should be above board on everything").
      Every outside library, icon set, service and data source the site uses, with its licence.
-     Simulators link here through the small Credits link beside the version badge (Script 7, assets/credits-link.js).
+     Each simulator also has its own credits page in its folder (made by tools/sim_credits.py, Script 9); its Credits button opens that page (Script 7, assets/credits-link.js). The rows below link to them.
      Before every push, python3 tools/credits_audit.py (Script 8) checks that nothing outside is missing from this page. -->
 <style>
 .lib{background:#fff;border:1px solid var(--line);border-left:8px solid #5b4b9a;border-radius:12px;padding:12px 16px;margin:0 0 14px}
@@ -44,6 +44,12 @@ details.lic pre{white-space:pre-wrap;font-size:13px;background:#f7f7f7;border-ra
   <p>Copyright © 2010–2024 three.js authors · <a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener">MIT licence</a> · <a href="https://threejs.org/" target="_blank" rel="noopener">threejs.org</a> · <a href="https://github.com/mrdoob/three.js" target="_blank" rel="noopener">source code</a></p>
 </div>
 
+<div class="lib" id="orbitcontrols">
+  <h3>OrbitControls (three.js add-on, release 170)</h3>
+  <p>Lets students turn, zoom and pan the view in the Nomad Simulator and the Measurement Lab's Area and volume tool. Part of the three.js examples, stored on this site at <code>/assets/three/OrbitControls.js</code>.</p>
+  <p>Copyright © 2010–2024 three.js authors · <a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener">MIT licence</a> · <a href="https://threejs.org/docs/#examples/en/controls/OrbitControls" target="_blank" rel="noopener">documentation</a></p>
+</div>
+
 <div class="lib" id="peerjs">
   <h3>PeerJS 1.5.4</h3>
   <p>Lets Road Ready cars and Motocross riders see each other (class ghost cars, multiplayer and races). Loaded from <a href="https://unpkg.com/" target="_blank" rel="noopener">unpkg.com</a> or <a href="https://www.jsdelivr.com/" target="_blank" rel="noopener">jsDelivr</a> only when a student turns those features on. Browsers find each other through the free PeerJS server at 0.peerjs.com; after that the cars talk directly, browser to browser.</p>
@@ -57,7 +63,7 @@ details.lic pre{white-space:pre-wrap;font-size:13px;background:#f7f7f7;border-ra
 </div>
 
 <details class="lic" id="mit">
-  <summary>Full text of the MIT licence (applies to the three libraries above)</summary>
+  <summary>Full text of the MIT licence (applies to all the code above)</summary>
 <pre>Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
 in the Software without restriction, including without limitation the rights
@@ -78,28 +84,28 @@ SOFTWARE.</pre>
 </details>
 
 <h2 id="sims">What each simulator uses</h2>
-<p>The Measurement Lab tools (rulers, tapes, calipers, micrometer, graduated cylinders, scales, thermometers and the rest) are drawn from scratch in plain code and use no outside libraries. The 3D simulators use the code below.</p>
+<p>Each simulator and Measurement Lab tool has its own credits page that lists only what it uses, most significant first (Rory, Dec 5, 2026). The Credits button inside a simulator opens that page. The Measurement Lab tools are drawn from scratch in plain code; apart from Area and volume, the only outside code they use is the QR code maker behind the <b>SHARE</b> button.</p>
 <table class="simtab">
 <tr><th>Simulator</th><th>Outside code</th><th>Other credits</th></tr>
-<tr id="road-ready"><td>Road Ready (car) and its course lessons</td><td>three.js; PeerJS for class ghost cars</td><td>Rules of the road follow the <a href="https://apps.mpi.mb.ca/comms/drivershandbook/" target="_blank" rel="noopener">MPI Driver's Handbook</a>, linked in the lessons</td></tr>
-<tr id="road-ready-multi"><td>Road Ready Multiplayer</td><td>three.js, PeerJS</td><td></td></tr>
-<tr id="road-ready-moto"><td>Road Ready Motorcycle and its lessons</td><td>three.js</td><td></td></tr>
-<tr id="motocross"><td>Motocross Practice</td><td>three.js; PeerJS and qrcode-generator for races</td><td></td></tr>
-<tr id="driving-boat"><td>Boat Ready</td><td>three.js</td><td>Safety rules from the <a href="https://tc.canada.ca/en/marine-transportation/marine-safety/safe-boating-guide" target="_blank" rel="noopener">Transport Canada Safe Boating Guide</a>, linked in the lessons</td></tr>
-<tr id="driving-drone"><td>Drone Ready (gym drone)</td><td>three.js</td><td></td></tr>
-<tr id="driving-farm-loader"><td>Bale Ready (farm loader)</td><td>three.js</td><td></td></tr>
-<tr id="driving-forklift"><td>Lift Ready (forklift)</td><td>three.js</td><td>Safety rules from CCOHS, OSHA and provincial guides, linked in the lessons</td></tr>
-<tr id="driving-haul-truck"><td>Haul Truck (open-pit mine)</td><td>three.js</td><td>Safety rules from MSHA, NIOSH and provincial guides, linked in the lessons</td></tr>
-<tr id="driving-pallet-jack"><td>Jack Ready (pallet jack)</td><td>three.js</td><td></td></tr>
-<tr id="driving-rc-car"><td>RC Ready (FPV RC car)</td><td>three.js</td><td></td></tr>
-<tr id="flight"><td>Sky Ready (flight)</td><td>three.js</td><td>Aviation rules from Transport Canada's Canadian Aviation Regulations, linked in the lessons. The plane is a simplified high-wing trainer in the style of a Cessna 172. It is not made or approved by Textron Aviation.</td></tr>
-<tr id="golf"><td>Golf</td><td>three.js</td><td>Hole pars and yardages are taken from the published scorecard of Bel Acres Golf &amp; Country Club. The course layout is drawn for the simulator and is not an official map.</td></tr>
-<tr id="carol-trainer"><td>Music Trainer (was Carol Trainer; replaces Whistle Carols)</td><td>None (uses the browser's own Web Audio and microphone)</td><td>All melodies and words are in the public domain: traditional carols (Jingle Bells, Silent Night, Hark! The Herald Angels Sing, Joy to the World, We Wish You a Merry Christmas, Deck the Halls, O Christmas Tree, Good King Wenceslas, The First Noel) with pre-1929 English words, and classical pieces by composers who died long ago (Beethoven: Ode to Joy and F&uuml;r Elise; Mozart: Eine kleine Nachtmusik; the Twinkle tune Mozart used, with Jane Taylor's 1806 words; Petzold: Minuet in G). Ode to Joy words are Henry van Dyke's 1907 hymn. All typed in by hand as single-line melodies. The microphone sound stays in the browser and is never recorded or sent anywhere.</td></tr>
-<tr id="whistle-carols"><td>Whistle Carols</td><td colspan="2">Now part of Music Trainer (see above); the old link forwards there.</td></tr>
-<tr id="nomad"><td>Nomad Simulator</td><td>three.js</td><td>A teaching simulator of a desktop CNC mill's controls, made to match the Nomad 3 lessons. Not made or approved by Carbide 3D.</td></tr>
-<tr id="sumo"><td>Sumo Ready (robot sumo)</td><td>three.js</td><td></td></tr>
-<tr id="area-volume"><td>Measurement Lab: Area and volume</td><td>three.js</td><td></td></tr>
-<tr id="measurement"><td>All other Measurement Lab tools</td><td>None</td><td>Drawn from scratch. They copy no brand's design or logo.</td></tr>
+<tr id="road-ready" data-page="/driving/road-ready/credits/"><td><a href="/driving/road-ready/credits/">Road Ready (car) and its course lessons</a></td><td>three.js; PeerJS for class ghost cars; qrcode-generator (SHARE)</td><td>Rules of the road follow the MPI Driver's Handbook</td></tr>
+<tr id="road-ready-multi" data-page="/driving/road-ready-multi/credits/"><td><a href="/driving/road-ready-multi/credits/">Road Ready Multiplayer</a></td><td>three.js, PeerJS, qrcode-generator (SHARE)</td><td></td></tr>
+<tr id="road-ready-moto" data-page="/driving/road-ready-moto/credits/"><td><a href="/driving/road-ready-moto/credits/">Road Ready Motorcycle and its lessons</a></td><td>three.js, qrcode-generator (SHARE)</td><td>Riding rules follow the MPI Motorcycle Handbook</td></tr>
+<tr id="motocross" data-page="/driving/motocross/credits/"><td><a href="/driving/motocross/credits/">Motocross Practice</a></td><td>three.js; PeerJS and qrcode-generator 1.4.4 for races; qrcode-generator 2.0.4 (SHARE)</td><td></td></tr>
+<tr id="driving-boat" data-page="/driving/boat/credits/"><td><a href="/driving/boat/credits/">Boat Ready</a></td><td>three.js, qrcode-generator (SHARE)</td><td>Transport Canada Safe Boating Guide</td></tr>
+<tr id="driving-drone" data-page="/driving/drone/credits/"><td><a href="/driving/drone/credits/">Drone Ready (gym drone)</a></td><td>three.js, qrcode-generator (SHARE)</td><td></td></tr>
+<tr id="driving-farm-loader" data-page="/driving/farm-loader/credits/"><td><a href="/driving/farm-loader/credits/">Bale Ready (farm loader)</a></td><td>three.js, qrcode-generator (SHARE)</td><td>Farm safety guides (CASA, Ohio State, WSPS, Manitoba Co-operator)</td></tr>
+<tr id="driving-forklift" data-page="/driving/forklift/credits/"><td><a href="/driving/forklift/credits/">Lift Ready (forklift)</a></td><td>three.js, qrcode-generator (SHARE)</td><td>CCOHS, SAFE Work Manitoba, OSHA</td></tr>
+<tr id="driving-haul-truck" data-page="/driving/haul-truck/credits/"><td><a href="/driving/haul-truck/credits/">Haul Truck (open-pit mine)</a></td><td>three.js, qrcode-generator (SHARE)</td><td>MSHA, NIOSH and provincial guides</td></tr>
+<tr id="driving-pallet-jack" data-page="/driving/pallet-jack/credits/"><td><a href="/driving/pallet-jack/credits/">Jack Ready (pallet jack)</a></td><td>three.js, qrcode-generator (SHARE)</td><td>CCOHS, OSHA and provincial guides</td></tr>
+<tr id="driving-rc-car" data-page="/driving/rc-car/credits/"><td><a href="/driving/rc-car/credits/">RC Ready (FPV RC car)</a></td><td>three.js, qrcode-generator (SHARE)</td><td></td></tr>
+<tr id="flight" data-page="/flight/credits/"><td><a href="/flight/credits/">Sky Ready (flight)</a></td><td>three.js, qrcode-generator (SHARE)</td><td>Canadian Aviation Regulations. A high-wing trainer in the style of a Cessna 172, not made or approved by Textron Aviation.</td></tr>
+<tr id="golf" data-page="/golf/credits/"><td><a href="/golf/credits/">Golf</a></td><td>three.js, qrcode-generator (SHARE)</td><td>Par and yardages from the Bel Acres Golf &amp; Country Club scorecard and the Breezy Bend Country Club hole guides; hole shapes drawn for the simulator, not exact maps.</td></tr>
+<tr id="carol-trainer" data-page="/music/trainer/credits/"><td><a href="/music/trainer/credits/">Music Trainer (was Carol Trainer; replaces Whistle Carols)</a></td><td>qrcode-generator (SHARE); otherwise the browser's own Web Audio and microphone</td><td>Public-domain melodies and words, typed in by hand. The microphone sound stays on the device.</td></tr>
+<tr id="nomad" data-page="/nomad/simulator/credits/"><td><a href="/nomad/simulator/credits/">Nomad Simulator</a></td><td>three.js with its OrbitControls add-on, qrcode-generator (SHARE)</td><td>Not made or approved by Carbide 3D.</td></tr>
+<tr id="sumo" data-page="/robotics/sumo/credits/"><td><a href="/robotics/sumo/credits/">Sumo Ready (robot sumo)</a></td><td>three.js, qrcode-generator (SHARE)</td><td></td></tr>
+<tr id="area-volume" data-page="/measurement/area-volume/credits/"><td><a href="/measurement/area-volume/credits/">Measurement Lab: Area and volume</a></td><td>three.js with its OrbitControls add-on, qrcode-generator (SHARE)</td><td></td></tr>
+<tr id="whistle-carols" data-page="/music/trainer/credits/"><td>Whistle Carols</td><td colspan="2">Now part of Music Trainer (see above); the old link forwards there.</td></tr>
+<tr id="measurement"><td>All other Measurement Lab tools</td><td>qrcode-generator (SHARE)</td><td>Drawn from scratch; they copy no brand's design or logo. Credits pages: <a href="/measurement/building-tape/credits/">Building tape</a>, <a href="/measurement/combination-square/credits/">Combination square</a>, <a href="/measurement/dial-thermometer/credits/">Dial thermometer</a>, <a href="/measurement/digital-scale/credits/">Digital scale</a>, <a href="/measurement/graduated-cylinder/credits/">Graduated cylinder</a>, <a href="/measurement/measuring-cup/credits/">Measuring cup</a>, <a href="/measurement/micrometer/credits/">Micrometer</a>, <a href="/measurement/multimeter/credits/">Analog multimeter</a>, <a href="/measurement/ruler/credits/">Ruler</a>, <a href="/measurement/sewing-tape/credits/">Sewing tape</a>, <a href="/measurement/speed-square/credits/">Speed square</a>, <a href="/measurement/spring-scale/credits/">Spring scale</a>, <a href="/measurement/syringe/credits/">Syringe</a>, <a href="/measurement/thermometer/credits/">Thermometer</a>, <a href="/measurement/triple-beam-balance/credits/">Triple beam balance</a>, <a href="/measurement/vernier-caliper/credits/">Vernier caliper</a>, <a href="/measurement/vernier-caliper-inch/credits/">Vernier caliper (inch)</a></td></tr>
 </table>
 
 <h2 id="art">Icons, pictures and sound</h2>
@@ -122,7 +128,7 @@ SOFTWARE.</pre>
 </div>
 
 <h2 id="trademarks">Trademarks</h2>
-<p>Blender is a trademark of the Blender Foundation. Unreal Engine and Fab are trademarks of Epic Games. Unity is a trademark of Unity Technologies. Godot is a trademark of the Godot Foundation. Construct 3 is a trademark of Scirra. Scratch is a project of the Scratch Foundation. Fusion is a trademark of Autodesk. Nomad 3 and Carbide Motion are trademarks of Carbide 3D. Cessna is a trademark of Textron Aviation. Other product and company names belong to their owners. They are named here only to say which program or machine a lesson teaches. This site is not made, sponsored or approved by any of these companies.</p>
+<p>Blender is a trademark of the Blender Foundation. Unreal Engine and Fab are trademarks of Epic Games. Unity is a trademark of Unity Technologies. Godot is a trademark of the Godot Foundation. Construct 3 is a trademark of Scirra. Scratch is a project of the Scratch Foundation. Fusion is a trademark of Autodesk. Nomad 3 and Carbide Motion are trademarks of Carbide 3D. Cessna is a trademark of Textron Aviation. Komatsu is a trademark of Komatsu Ltd. Speed Square is a registered trademark of Swanson Tool Co. Xbox is a trademark of Microsoft. PlayStation is a trademark of Sony Interactive Entertainment. Google Classroom, YouTube, Chrome and Android are trademarks of Google LLC. iPhone and Safari are trademarks of Apple Inc. Wikipedia is a trademark of the Wikimedia Foundation. Other product and company names belong to their owners. They are named here only to say which program or machine a lesson teaches. This site is not made, sponsored or approved by any of these companies.</p>
 
 <h2 id="privacy">Privacy</h2>
 <ul>
@@ -140,5 +146,10 @@ SOFTWARE.</pre>
 </div>
 <script src="/assets/newversion.js" defer></script>
 <script src="/assets/nav.js?v=3" defer></script>
+<script>
+// Dec 5, 2026: an old link to a simulator's row here (e.g. /credits/#carol-trainer) opens that simulator's own credits page.
+(function () { function go() { var id = decodeURIComponent(location.hash.slice(1)), r = id && document.getElementById(id), p = r && r.getAttribute('data-page');
+  if (p) location.replace(p); } go(); window.addEventListener('hashchange', go); })();
+</script>
 </body>
 </html>
