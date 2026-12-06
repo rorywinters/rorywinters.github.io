@@ -1,5 +1,9 @@
 # Script I-7: Music Trainer words, part 6 (Dec 5 2026): the results pop-up song pitch row (V60). [English, French, Spanish, Italian, Latin]
 D=[
+["🎸 Guitar (E A D G B E)","🎸 Guitare (mi la ré sol si mi)","🎸 Guitarra (mi la re sol si mi)","🎸 Chitarra (mi la re sol si mi)","🎸 Cithara (E A D G B E)"],   # V100
+["🎸 Bass guitar (E A D G)","🎸 Guitare basse (mi la ré sol)","🎸 Bajo eléctrico (mi la re sol)","🎸 Basso elettrico (mi la re sol)","🎸 Cithara gravis (E A D G)"],   # V100
+["🪕 Ukulele, high G (G C E A) · soprano, concert, tenor","🪕 Ukulélé, sol aigu (sol do mi la) · soprano, concert, ténor","🪕 Ukelele, sol agudo (sol do mi la) · soprano, concierto, tenor","🪕 Ukulele, sol acuto (sol do mi la) · soprano, concerto, tenore","🪕 Ukulele, G acutum (G C E A)"],   # V100
+["🪕 Ukulele, low G (G C E A)","🪕 Ukulélé, sol grave (sol do mi la)","🪕 Ukelele, sol grave (sol do mi la)","🪕 Ukulele, sol grave (sol do mi la)","🪕 Ukulele, G grave (G C E A)"],   # V100
 ["covered","bouché","tapado","chiuso","clausum"],   # V99
 ["open","ouvert","abierto","aperto","apertum"],   # V99
 ["half","moitié","medio","metà","dimidium"],   # V99
