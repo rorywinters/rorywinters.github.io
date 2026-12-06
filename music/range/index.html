@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- FIND MY RANGE - TEST PAGE - V4 (Program VR-4, Dec 5 2026: whistle result now names Low/Middle/High whistler; step-test button uses the chosen verb; V3 (Program VR-3, DRAFT, Dec 5 2026; V3 (Rory: ask them to sing the highest note they can, then the lowest, and pick the middle): Quick test is the main button: hold your highest note, then your lowest; middle = halfway, shown as a note and in hertz; the step test stays as a second option; V2 (Rory: my middle is C#3, how hard is it to just set that): "I already know my middle note" picker (hear it, save, locked; range = 8 keys either side), and a one-tap link ?mid=C%233 (&do=hum or whistle) that saves it straight away)
+<!-- FIND MY RANGE - TEST PAGE - V5 (Program VR-5, Dec 5 2026: (Rory: buttons seem to do nothing; two yellow buttons) the chosen Sing/Hum/Whistle fills green with a ✓; Save and lock is blue so Quick test is the only gold button; the middle-note list reaches C8 and jumps to the saved note, or a typical one for that mode (whistle A5); a hand-set whistle names Low/Middle/High whistler; V4 (Program VR-4, Dec 5 2026: whistle result now names Low/Middle/High whistler; step-test button uses the chosen verb; V3 (Program VR-3, DRAFT, Dec 5 2026; V3 (Rory: ask them to sing the highest note they can, then the lowest, and pick the middle): Quick test is the main button: hold your highest note, then your lowest; middle = halfway, shown as a note and in hertz; the step test stays as a second option; V2 (Rory: my middle is C#3, how hard is it to just set that): "I already know my middle note" picker (hear it, save, locked; range = 8 keys either side), and a one-tap link ?mid=C%233 (&do=hum or whistle) that saves it straight away)
      Rory: test the range check on its own page first, plain, then build it into Music Trainer once it works.
      1. Sing a note you're comfortable with (nothing plays): hold it about a second, that's your start.
      2. Up: the app plays a note 3 piano keys higher, you sing it (screen stays green while you're on it); hit -> 3 keys higher again.
@@ -16,8 +16,8 @@ body.on{background:#11402a}
 .wrap{max-width:560px;margin:auto;padding:18px 16px 40px}
 h1{margin:6px 0 2px;font-size:26px;color:var(--gold)}.small{font-size:13px;color:var(--dim)}
 .btn{display:block;width:100%;min-height:56px;margin:10px 0;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 19px system-ui,sans-serif;cursor:pointer}
-.btn.gold{background:var(--gold);color:#1b1400;border-color:var(--gold)}.btn.sel{outline:3px solid var(--gold)}
-.row3{display:flex;gap:8px}.row3 .btn{flex:1}
+.btn.gold{background:var(--gold);color:#1b1400;border-color:var(--gold)}.btn.sel{background:var(--green);color:#06210f;border-color:var(--green)}.btn.blue{background:#3b82d6;color:#fff;border-color:#3b82d6}
+.vtg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.vtg .btn{margin:0;min-height:50px;font-size:17px}.row3{display:flex;gap:8px}.row3 .btn{flex:1}
 #big{text-align:center;font-size:clamp(34px,10vw,52px);font-weight:800;color:var(--gold);margin:14px 0 4px;min-height:1.2em}
 #sub{text-align:center;font-size:19px;min-height:1.5em}
 #live{text-align:center;font-size:22px;font-weight:700;min-height:1.4em;margin:6px 0}
@@ -31,7 +31,7 @@ label.ck{display:flex;gap:10px;align-items:center;font-size:18px;margin:8px 0}in
 </style></head>
 <body>
 <div class="wrap">
- <h1>Find my range</h1><div class="small">Test page · Program VR-4 · v199</div>
+ <h1>Find my range</h1><div class="small">Test page · Program VR-5 · v200</div>
 
  <!-- start -->
  <div id="pStart">
@@ -42,7 +42,9 @@ label.ck{display:flex;gap:10px;align-items:center;font-size:18px;margin:8px 0}in
   <button class="btn" id="go">Step test: <span id="goVerb">sing</span> notes one at a time (1 minute)</button>
   <div class="card"><b>🎹 I already know my middle note</b>
    <div style="display:flex;gap:8px;align-items:center;margin-top:8px"><select id="midSel"></select><button class="btn" id="midHear" style="margin:0;min-height:44px;width:auto;padding:0 14px">🔊 Hear it</button></div>
-   <button class="btn gold" id="midSave">💾 Save and lock</button></div>
+   <button class="btn blue" id="midSave">💾 Save and lock</button></div>
+  <div class="card"><b id="vtHead">🎤 I already know my voice type</b><div class="small">Tap yours. It sets a typical middle note for that voice.</div>
+   <div class="vtg" id="vtBtns"></div></div>
   <p class="small">Earbuds help: then the microphone hears only you, not the notes the phone plays.</p>
  </div>
 
@@ -168,7 +170,14 @@ function save(lo,hi,how){const mid=Math.round((lo+hi)/2);let v=VT[0];for(const t
  const r={lo,hi,mid,how,home:NM[((mid%12)+12)%12],vt,locked:true};try{localStorage.setItem(RK(),JSON.stringify(r))}catch(e){}result(r)}
 
 // ---------- buttons ----------
-document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{inst=b.dataset.i;document.querySelectorAll('[data-i]').forEach(x=>x.classList.toggle('sel',x==b));$('goVerb').textContent=INST[inst].verb;savedCard()});
+function pick(i){inst=i;document.querySelectorAll('[data-i]').forEach(x=>{x.classList.toggle('sel',x.dataset.i==i);x.firstChild.textContent=x.dataset.i==i?'✓ ':''});$('goVerb').textContent=INST[i].verb;
+ const r=getR();if($('midSel'))$('midSel').value=r?r.mid:(i=='whistle'?81:i=='hum'?48:49);vtButtons();savedCard()}
+// V5 (Rory: a second box, I already know I'm a bass, tenor, soprano...): each voice type sets its typical middle note
+const WT=[{n:'Low whistler',c:77},{n:'Middle whistler',c:84},{n:'High whistler',c:91}];
+function vtButtons(){const w=inst=='whistle',list=w?WT:VT;$('vtHead').textContent=w?'🎵 I already know my whistle range':'🎤 I already know my voice type';
+ $('vtBtns').innerHTML=list.map((t,k)=>`<button class="btn" data-k="${k}">${t.n} <span class="small">(${nm(t.c)})</span></button>`).join('');
+ $('vtBtns').querySelectorAll('button').forEach(b=>b.onclick=()=>{const m=list[+b.dataset.k].c;$('midSel').value=m;setMid(m)})}
+document.querySelectorAll('[data-i]').forEach(b=>{b.insertBefore(document.createElement('span'),b.firstChild);b.onclick=()=>pick(b.dataset.i)});
 $('go').onclick=begin;$('quick').onclick=quick;$('again').onclick=()=>L.mode=='step'?begin():quick();
 $('stop').onclick=()=>{L.gen++;hush();document.body.classList.remove('on');show('pStart');savedCard()};
 $('home').onclick=()=>{show('pStart');savedCard()};
@@ -178,15 +187,15 @@ function savedCard(){const r=getR(),c=$('saved');if(!r){c.hidden=true;return}c.h
  c.innerHTML=`Saved ${inst} range: <b>${nm(r.lo)}</b> to <b>${nm(r.hi)}</b>, middle <b>${nm(r.mid)}</b> ${r.locked?'🔒':''}<button class="btn" id="seeRes">See my songs</button>`;$('seeRes').onclick=()=>result(r)}
 // V2: set the middle note by hand (range = 8 keys either side), or straight from the link (?mid=C%233)
 const NOTE=s=>{const x=String(s||'').trim().toUpperCase().replace('♯','#').match(/^([A-G])(#|B)?(-?\d)$/);if(!x)return null;return 12*(+x[3]+1)+{C:0,D:2,E:4,F:5,G:7,A:9,B:11}[x[1]]+(x[2]=='#'?1:x[2]=='B'?-1:0)};
-for(let m=36;m<=84;m++){const o=document.createElement('option');o.value=m;o.textContent=nm(m)+(m==60?' (middle C)':'');$('midSel').appendChild(o)}$('midSel').value=49;
+for(let m=36;m<=108;m++){const o=document.createElement('option');o.value=m;o.textContent=nm(m)+(m==60?' (middle C)':'');$('midSel').appendChild(o)}$('midSel').value=49;
 $('midHear').onclick=()=>tone(+$('midSel').value,1.2);
 function setMid(mid){let v=VT[0];for(const t of VT)if(Math.abs(t.c-mid)<Math.abs(v.c-mid))v=t;
- const r={lo:mid-8,hi:mid+8,mid,how:'manual',home:NM[((mid%12)+12)%12],vt:inst=='whistle'?'':(/^[AEIOU]/.test(v.n)?'an ':'a ')+v.n,locked:true};
+ const r={lo:mid-8,hi:mid+8,mid,how:'manual',home:NM[((mid%12)+12)%12],vt:inst=='whistle'?(mid<81?'a Low whistler':mid<88?'a Middle whistler':'a High whistler'):(/^[AEIOU]/.test(v.n)?'an ':'a ')+v.n,locked:true};
  try{localStorage.setItem(RK(),JSON.stringify(r))}catch(e){}result(r)}
 $('midSave').onclick=()=>setMid(+$('midSel').value);
-{const q=new URLSearchParams(location.search),d=q.get('do');if(INST[d]){inst=d;document.querySelectorAll('[data-i]').forEach(x=>x.classList.toggle('sel',x.dataset.i==d));$('goVerb').textContent=INST[d].verb}
+{const q=new URLSearchParams(location.search),d=q.get('do');if(INST[d])pick(d)
  const m=NOTE(q.get('mid'));if(m!=null){$('midSel').value=m;setMid(m)}}
-savedCard();
+pick(inst);
 }
 </script>
 </body></html>
