@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- FIND MY RANGE - TEST PAGE - V9 (Program VR-9, Dec 5 2026: Step test goes 2 keys at a time from your comfortable note, one bonus try a key past the last good note at the first miss, then done (no more pushing for notes you can't reach); green top/bottom brackets on the drawing that push out as you reach new notes; result has Try higher / Try lower (1 key at a time from the saved edge, stop at the first miss, saves the new range); V8 (Program VR-8, Dec 5 2026: Microphone not working? fold-out with the USB mic (Blue Yeti) steps on the page; V7 (Program VR-7, Dec 5 2026: microphone errors shown on the page with the error name and a fix, retry with plain settings; V6 (Program VR-6, Dec 5 2026: (Rory: Save would be fine; lock seems like you can't change it, I want to play around with songs that have a big range) lock removed (Music Trainer never read it); button says Save; result says each song can still move up or down; V5 (Program VR-5, Dec 5 2026: (Rory: buttons seem to do nothing; two yellow buttons) the chosen Sing/Hum/Whistle fills green with a ✓; Save and lock is blue so Quick test is the only gold button; the middle-note list reaches C8 and jumps to the saved note, or a typical one for that mode (whistle A5); a hand-set whistle names Low/Middle/High whistler; V4 (Program VR-4, Dec 5 2026: whistle result now names Low/Middle/High whistler; step-test button uses the chosen verb; V3 (Program VR-3, DRAFT, Dec 5 2026; V3 (Rory: ask them to sing the highest note they can, then the lowest, and pick the middle): Quick test is the main button: hold your highest note, then your lowest; middle = halfway, shown as a note and in hertz; the step test stays as a second option; V2 (Rory: my middle is C#3, how hard is it to just set that): "I already know my middle note" picker (hear it, save, locked; range = 8 keys either side), and a one-tap link ?mid=C%233 (&do=hum or whistle) that saves it straight away)
+<!-- FIND MY RANGE - TEST PAGE - V10 (Program VR-10, Dec 5 2026: (Rory: Try higher/lower is at the bottom where nobody sees it) result order: range card, Try higher / Try lower, Do it again, Back to start, ⬇ See your songs, then the song lists; V9 (Program VR-9, Dec 5 2026: Step test goes 2 keys at a time from your comfortable note, one bonus try a key past the last good note at the first miss, then done (no more pushing for notes you can't reach); green top/bottom brackets on the drawing that push out as you reach new notes; result has Try higher / Try lower (1 key at a time from the saved edge, stop at the first miss, saves the new range); V8 (Program VR-8, Dec 5 2026: Microphone not working? fold-out with the USB mic (Blue Yeti) steps on the page; V7 (Program VR-7, Dec 5 2026: microphone errors shown on the page with the error name and a fix, retry with plain settings; V6 (Program VR-6, Dec 5 2026: (Rory: Save would be fine; lock seems like you can't change it, I want to play around with songs that have a big range) lock removed (Music Trainer never read it); button says Save; result says each song can still move up or down; V5 (Program VR-5, Dec 5 2026: (Rory: buttons seem to do nothing; two yellow buttons) the chosen Sing/Hum/Whistle fills green with a ✓; Save and lock is blue so Quick test is the only gold button; the middle-note list reaches C8 and jumps to the saved note, or a typical one for that mode (whistle A5); a hand-set whistle names Low/Middle/High whistler; V4 (Program VR-4, Dec 5 2026: whistle result now names Low/Middle/High whistler; step-test button uses the chosen verb; V3 (Program VR-3, DRAFT, Dec 5 2026; V3 (Rory: ask them to sing the highest note they can, then the lowest, and pick the middle): Quick test is the main button: hold your highest note, then your lowest; middle = halfway, shown as a note and in hertz; the step test stays as a second option; V2 (Rory: my middle is C#3, how hard is it to just set that): "I already know my middle note" picker (hear it, save, locked; range = 8 keys either side), and a one-tap link ?mid=C%233 (&do=hum or whistle) that saves it straight away)
      Rory: test the range check on its own page first, plain, then build it into Music Trainer once it works.
      1. Sing a note you're comfortable with (nothing plays): hold it about a second, that's your start.
      2. Up: the app plays a note 3 piano keys higher, you sing it (screen stays green while you're on it); hit -> 3 keys higher again.
@@ -31,7 +31,7 @@ label.ck{display:flex;gap:10px;align-items:center;font-size:18px;margin:8px 0}in
 </style></head>
 <body>
 <div class="wrap">
- <h1>Find my range</h1><div class="small">Test page · Program VR-9 · v204</div>
+ <h1>Find my range</h1><div class="small">Test page · Program VR-10 · v205</div>
 
  <!-- start -->
  <div id="pStart">
@@ -70,10 +70,11 @@ label.ck{display:flex;gap:10px;align-items:center;font-size:18px;margin:8px 0}in
   <div class="card"><div class="res" id="rRange"></div><div id="rMore"></div>
    <button class="btn" id="hearMid">🔊 Hear my middle note</button>
    <div class="small" style="margin-top:8px">This is your starting point. In Music Trainer you can still move any song up or down an octave or a key, so songs with a very high or very low note still work.</div></div>
-  <div class="card"><b class="ok">✓ Songs that fit your voice</b><ul id="fit"></ul><b class="warn">⚠ Harder for your voice</b><ul id="nofit"></ul></div>
   <div class="row3"><button class="btn" id="pushHi">⬆ Try higher</button><button class="btn" id="pushLo">⬇ Try lower</button></div>
   <button class="btn gold" id="again">↺ Do it again</button>
   <button class="btn" id="home">Back to start</button>
+  <a class="btn" id="toSongs" href="#songs" style="text-align:center;line-height:56px;text-decoration:none">⬇ See your songs</a>
+  <div class="card" id="songs"><b class="ok">✓ Songs that fit your voice</b><ul id="fit"></ul><b class="warn">⚠ Harder for your voice</b><ul id="nofit"></ul></div>
  </div>
 </div>
 <script src="/music/songs.js?v=3"></script>
@@ -212,7 +213,7 @@ function vtButtons(){const w=inst=='whistle',list=w?WT:VT;$('vtHead').textConten
  $('vtBtns').innerHTML=list.map((t,k)=>`<button class="btn" data-k="${k}">${t.n} <span class="small">(${nm(t.c)})</span></button>`).join('');
  $('vtBtns').querySelectorAll('button').forEach(b=>b.onclick=()=>{const m=list[+b.dataset.k].c;$('midSel').value=m;setMid(m)})}
 document.querySelectorAll('[data-i]').forEach(b=>{b.insertBefore(document.createElement('span'),b.firstChild);b.onclick=()=>pick(b.dataset.i)});
-$('go').onclick=begin;$('pushHi').onclick=()=>extend(1);$('pushLo').onclick=()=>extend(-1);$('quick').onclick=quick;$('again').onclick=()=>L.mode=='step'?begin():quick();
+$('go').onclick=begin;$('toSongs').onclick=e=>{e.preventDefault();$('songs').scrollIntoView({behavior:'smooth'})};$('pushHi').onclick=()=>extend(1);$('pushLo').onclick=()=>extend(-1);$('quick').onclick=quick;$('again').onclick=()=>L.mode=='step'?begin():quick();
 $('stop').onclick=()=>{L.gen++;hush();document.body.classList.remove('on');show('pStart');savedCard()};
 $('home').onclick=()=>{show('pStart');savedCard()};
 $('hearMid').onclick=()=>{const r=getR();if(r)tone(r.mid,1.2)};
