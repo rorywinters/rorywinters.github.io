@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- FIND MY RANGE - TEST PAGE - V3 (Program VR-3, DRAFT, Dec 5 2026; V3 (Rory: ask them to sing the highest note they can, then the lowest, and pick the middle): Quick test is the main button: hold your highest note, then your lowest; middle = halfway, shown as a note and in hertz; the step test stays as a second option; V2 (Rory: my middle is C#3, how hard is it to just set that): "I already know my middle note" picker (hear it, save, locked; range = 8 keys either side), and a one-tap link ?mid=C%233 (&do=hum or whistle) that saves it straight away)
+<!-- FIND MY RANGE - TEST PAGE - V4 (Program VR-4, Dec 5 2026: whistle result now names Low/Middle/High whistler; step-test button uses the chosen verb; V3 (Program VR-3, DRAFT, Dec 5 2026; V3 (Rory: ask them to sing the highest note they can, then the lowest, and pick the middle): Quick test is the main button: hold your highest note, then your lowest; middle = halfway, shown as a note and in hertz; the step test stays as a second option; V2 (Rory: my middle is C#3, how hard is it to just set that): "I already know my middle note" picker (hear it, save, locked; range = 8 keys either side), and a one-tap link ?mid=C%233 (&do=hum or whistle) that saves it straight away)
      Rory: test the range check on its own page first, plain, then build it into Music Trainer once it works.
      1. Sing a note you're comfortable with (nothing plays): hold it about a second, that's your start.
      2. Up: the app plays a note 3 piano keys higher, you sing it (screen stays green while you're on it); hit -> 3 keys higher again.
@@ -31,7 +31,7 @@ label.ck{display:flex;gap:10px;align-items:center;font-size:18px;margin:8px 0}in
 </style></head>
 <body>
 <div class="wrap">
- <h1>Find my range</h1><div class="small">Test page · Program VR-3 · v198</div>
+ <h1>Find my range</h1><div class="small">Test page · Program VR-4 · v199</div>
 
  <!-- start -->
  <div id="pStart">
@@ -39,7 +39,7 @@ label.ck{display:flex;gap:10px;align-items:center;font-size:18px;margin:8px 0}in
   <p>What will you do?</p>
   <div class="row3"><button class="btn sel" data-i="sing">🎤 Sing</button><button class="btn" data-i="hum">🎶 Hum</button><button class="btn" data-i="whistle">🎵 Whistle</button></div>
   <button class="btn gold" id="quick">▶ Quick test: your highest and lowest note (15 seconds)</button>
-  <button class="btn" id="go">Step test: sing notes one at a time (1 minute)</button>
+  <button class="btn" id="go">Step test: <span id="goVerb">sing</span> notes one at a time (1 minute)</button>
   <div class="card"><b>🎹 I already know my middle note</b>
    <div style="display:flex;gap:8px;align-items:center;margin-top:8px"><select id="midSel"></select><button class="btn" id="midHear" style="margin:0;min-height:44px;width:auto;padding:0 14px">🔊 Hear it</button></div>
    <button class="btn gold" id="midSave">💾 Save and lock</button></div>
@@ -133,7 +133,7 @@ function finish(){const lo=L.bot,hi=L.top,mid=Math.round((lo+hi)/2);let v=VT[0];
  const vt=inst=='whistle'?(mid<81?'a Low whistler':mid<88?'a Middle whistler':'a High whistler'):(/^[AEIOU]/.test(v.n)?'an ':'a ')+v.n;
  save(lo,hi,'ladder')}
 function result(r){show('pRes');$('rRange').textContent=`Your range: ${nm(r.lo)} to ${nm(r.hi)}`;$('rRange').insertAdjacentHTML('beforeend',`<div class="small" style="font-weight:400">${hz(r.lo)} Hz to ${hz(r.hi)} Hz</div>`);
- $('rMore').innerHTML=`Middle note: <b>${nm(r.mid)}</b> (${hz(r.mid)} Hz), the key you'll likely find most comfortable${inst=='whistle'?'':` · You're ${r.vt}`}`;$('lock').checked=!!r.locked;
+ $('rMore').innerHTML=`Middle note: <b>${nm(r.mid)}</b> (${hz(r.mid)} Hz), the key you'll likely find most comfortable${r.vt?` · You're ${r.vt}`:''}`;$('lock').checked=!!r.locked;
  const fit=[],no=[];SongBook.SONGS.forEach(s=>{const ns=SongBook.parse(s).map(n=>n.m),lo=Math.min(...ns),hi=Math.max(...ns);let best=null;
   for(const k of [-24,-12,0,12,24])for(const sh of [0,-1,1,-2,2,-3,3]){const o=k+sh,out=ns.filter(m=>m+o<r.lo||m+o>r.hi).length,sc=out*100+Math.abs(sh)+Math.abs((lo+hi)/2+o-r.mid);if(!best||sc<best.sc)best={out,sc,sh}}
   (best.out?no:fit).push(`<li>${s.n}${best.out?` <span class="small">(${best.out} note${best.out>1?'s':''} out of reach)</span>`:best.sh?' <span class="small">(key moved a little)</span>':''}</li>`)});
@@ -168,7 +168,7 @@ function save(lo,hi,how){const mid=Math.round((lo+hi)/2);let v=VT[0];for(const t
  const r={lo,hi,mid,how,home:NM[((mid%12)+12)%12],vt,locked:true};try{localStorage.setItem(RK(),JSON.stringify(r))}catch(e){}result(r)}
 
 // ---------- buttons ----------
-document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{inst=b.dataset.i;document.querySelectorAll('[data-i]').forEach(x=>x.classList.toggle('sel',x==b));savedCard()});
+document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{inst=b.dataset.i;document.querySelectorAll('[data-i]').forEach(x=>x.classList.toggle('sel',x==b));$('goVerb').textContent=INST[inst].verb;savedCard()});
 $('go').onclick=begin;$('quick').onclick=quick;$('again').onclick=()=>L.mode=='step'?begin():quick();
 $('stop').onclick=()=>{L.gen++;hush();document.body.classList.remove('on');show('pStart');savedCard()};
 $('home').onclick=()=>{show('pStart');savedCard()};
@@ -184,7 +184,7 @@ function setMid(mid){let v=VT[0];for(const t of VT)if(Math.abs(t.c-mid)<Math.abs
  const r={lo:mid-8,hi:mid+8,mid,how:'manual',home:NM[((mid%12)+12)%12],vt:inst=='whistle'?'':(/^[AEIOU]/.test(v.n)?'an ':'a ')+v.n,locked:true};
  try{localStorage.setItem(RK(),JSON.stringify(r))}catch(e){}result(r)}
 $('midSave').onclick=()=>setMid(+$('midSel').value);
-{const q=new URLSearchParams(location.search),d=q.get('do');if(INST[d]){inst=d;document.querySelectorAll('[data-i]').forEach(x=>x.classList.toggle('sel',x.dataset.i==d))}
+{const q=new URLSearchParams(location.search),d=q.get('do');if(INST[d]){inst=d;document.querySelectorAll('[data-i]').forEach(x=>x.classList.toggle('sel',x.dataset.i==d));$('goVerb').textContent=INST[d].verb}
  const m=NOTE(q.get('mid'));if(m!=null){$('midSel').value=m;setMid(m)}}
 savedCard();
 }
