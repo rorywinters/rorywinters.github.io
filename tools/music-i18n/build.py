@@ -1,9 +1,9 @@
-# Script I-4 (V2): builds music/trainer/i18n.js from the word lists (parts 1-5)
+# Script I-4 (V3): builds music/trainer/i18n.js from the word lists (parts 1-6; V3 Dec 5 2026 adds d6, the song pitch row)
 # V2 (Dec 5 2026, agent): adds d5 (Easy setup, Simple view, Add my own song); a phrase already in an earlier part keeps
 # its first translation; every "@group" label also gets a plain key (Easy setup shows the group names as headings).
 import json
 D=[]
-for f in ['d1','d2','d3','d4','d5']:
+for f in ['d1','d2','d3','d4','d5','d6']:
     g={};exec(open(f'tools/music-i18n/{f}.py').read(),g);D+=g['D']
 L=['fr','es','it','la'];out={l:{} for l in L}
 for row in D:
