@@ -1605,8 +1605,8 @@ function wzShow(){const L=wzSteps(),k=L[WZ.i],B=$('wzBody'),nx=$('wzNext');
    const b=e.target.closest('[data-i]');if(b){WZ.kind='inst';S.picked=true;S.svMore=true;setInst(b.dataset.i);if(I().kind=='game'){wzClose();return}WZ.i++;wzShow()}}}
  else if(k=='buds'){$('wzH').textContent='Earbuds or headphones?';
   B.innerHTML=`<p>The app plays the tune quietly while you ${WZ.kind=='inst'?'play':I().verb}. With earbuds, the microphone hears only <b>you</b>.</p>
-  <div class="wzPick">${WZ.buds?'':'<span class="wzArw" aria-hidden="true">▶</span>'}<button type="button" class="wzBig${WZ.buds=='yes'?' gold':''}" data-b="yes">🎧 I have them in<small>Best. Keep the phone volume at 60% or less.</small></button>
-  <button type="button" class="wzBig${WZ.buds=='no'?' gold':''}" data-b="no">🔈 No earbuds<small>The tune won't play, so the microphone only hears you. Find a quiet room.</small></button></div>
+  <div class="wzPick">${WZ.buds?'':'<span class="wzArw" aria-hidden="true">▶</span>'}<button type="button" class="wzBig${WZ.buds=='yes'?' gold':''}" data-b="yes">🎧 Earbuds or headphones on<small>Best. Keep the phone volume at 60% or less.</small></button>
+  <button type="button" class="wzBig${WZ.buds=='no'?' gold':''}" data-b="no">🔈 No earbuds or headphones<small>The tune won't play, so the microphone only hears you. Find a quiet room.</small></button></div>
   <div class="wzVol"><p><b>🔉 Turn your phone volume down to about half first.</b> Then tap the test sound and set the app volume so it's comfortable.</p>
   <label class="mvRow">🔉 <span>App volume</span><input type="range" class="mVol" min="0.05" max="0.7" step="0.05" value="${MV()}"></label>
   <button type="button" class="btn" id="wzTest">🔊 Play a test sound</button></div>`;
