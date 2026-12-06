@@ -1,6 +1,7 @@
 // MUSIC TRAINER - MY OWN SONGS - V3 (Script MS-1, Dec 6 2026; V3: 'Add a song' card at the BOTTOM of the song list (shows in Simple view too),
 //   four ways in: Tap it on the piano / Play or sing it into the mic (guitar too) / From a sound file (MP3) / From sheet music (CSV, AI);
 //   length buttons under the keys, computer keys A-K play the piano, tap a note bar to fix its length or pitch;
+//   V3: 📲 Send to my other device: the song packed into a link + QR code (no server), with a share notice;
 //   V2: each message is its own text piece so i18n.js can translate it whole)
 // Rory: let people add songs from music books they have bought, kept to themselves and never shared.
 // "Let's say that they had an AI analyze a piece of sheet music and put it in a CSV file, could the app handle that?" -> yes.
@@ -225,6 +226,48 @@
   }
   function micStop() { MIC.on = false; clearInterval(MIC.tm); try { MIC.src && MIC.src.disconnect(); } catch (e) {} if (MIC.stream) MIC.stream.getTracks().forEach(t => t.stop()); MIC.stream = null; }
 
+  // ---------- V3: send a song to my other device (Rory: "communicating your saved songs between your phone and your computer") ----------
+  // The song travels inside the link itself (#addsong=...), so nothing is stored on any server.
+  const b64u = u8 => { let t = ''; u8.forEach(c => t += String.fromCharCode(c)); return btoa(t).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+  const unb64u = t => { t = t.replace(/-/g, '+').replace(/_/g, '/'); while (t.length % 4) t += '='; const b = atob(t), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; };
+  async function pipe(u8, S) { const st = new Blob([u8]).stream().pipeThrough(S); return new Uint8Array(await new Response(st).arrayBuffer()); }
+  async function packSong(r) {
+    const raw = new TextEncoder().encode(JSON.stringify({ n: r.n, bpm: r.bpm, csv: r.csv || toCSV(asSong(r)) }));
+    if (window.CompressionStream) { try { return 'z' + b64u(await pipe(raw, new CompressionStream('deflate-raw'))); } catch (e) {} }
+    return 'p' + b64u(raw);
+  }
+  async function unpackSong(t) {
+    let u = unb64u(t.slice(1));
+    if (t[0] === 'z') u = await pipe(u, new DecompressionStream('deflate-raw'));
+    const o = JSON.parse(new TextDecoder().decode(u));
+    return { n: clean(o.n).slice(0, 80), bpm: Math.min(240, Math.max(30, +o.bpm || 100)), csv: String(o.csv || '').slice(0, 60000) };
+  }
+  const sendURL = code => location.origin + '/music/trainer/#addsong=' + code;
+  function loadQR() {
+    if (window.qrcode) return Promise.resolve(window.qrcode);
+    return new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = '/assets/qrcode/qrcode.js'; sc.onload = () => window.qrcode ? res(window.qrcode) : rej(); sc.onerror = rej; document.head.appendChild(sc); });
+  }
+  async function showSend(r) {
+    const box = $('msSend'); box.hidden = false;
+    $('msSendT').textContent = `📲 Send "${r.n}" to my other device`;
+    $('msQR').innerHTML = ''; $('msSendMsg').textContent = '';
+    const url = sendURL(await packSong(r)); $('msSendCopy').dataset.url = url;
+    if (url.length > 2900) { $('msQR').innerHTML = '<p class="lead">This song is too long for a QR code. Use 🔗 Copy the link, or 💾 Save a copy and open the file on the other device.</p>'; }
+    else { try { const qr = await loadQR(), qq = qr(0, 'L'); qq.addData(url); qq.make(); $('msQR').innerHTML = qq.createSvgTag({ cellSize: 4, margin: 3, scalable: true }); } catch (e) { $('msQR').innerHTML = '<p class="lead">The QR code could not be made. Use 🔗 Copy the link instead.</p>'; } }
+    box.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  // arriving from a send link: open the song ready to check and save
+  async function receive() {
+    const m = location.hash.match(/addsong=([A-Za-z0-9_-]+)/); if (!m) return;
+    try {
+      const r = await unpackSong(m[1]);
+      history.replaceState(null, '', location.pathname + location.search);
+      reset(); open(null, 'csv'); $('msTitle').value = r.n; $('msBpm').value = r.bpm; $('msCsv').value = r.csv; check();
+      $('msSaveMsg').innerHTML = '📲 <b>A song was sent to this device.</b> Press ▶ Play it to check it, then 💾 Save to my songs.';
+      $('msSave').scrollIntoView({ block: 'center' });
+    } catch (e) { /* a broken link just opens the trainer as normal */ }
+  }
+
   // ---------- page ----------
   const $ = id => document.getElementById(id);
   const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -265,6 +308,8 @@
 #msIn .msLv i{display:block;height:100%;width:0;background:var(--green)}
 #msIn .msBig{font-size:26px;color:var(--gold);min-width:60px}
 #msIn kbd{background:#0b1f16;border:1px solid var(--line);border-radius:4px;padding:0 4px;font-size:13px}
+#msSend{background:rgba(124,196,255,.10);border:2px solid var(--blue);border-radius:12px;padding:8px 12px;margin:10px 0}
+#msQR svg{width:240px;height:240px;background:#fff;border-radius:8px;display:block;margin:6px 0}
 #msEdit{background:rgba(242,193,78,.12);border:2px solid var(--gold);border-radius:12px;padding:8px 12px;margin:8px 0}
 #msCard{margin:18px 0 8px;padding:12px 14px;border:2px dashed #b48cff;border-radius:14px;background:rgba(75,47,115,.25)}
 #msCard h3{margin:0 0 4px;font-size:20px}
@@ -355,6 +400,13 @@
 
  <h4>⭐ My songs on this device</h4>
  <ul id="msMine" style="list-style:none;padding:0;margin:0"></ul>
+ <div id="msSend" hidden>
+  <b id="msSendT"></b>
+  <div class="msWarn">⚖ <b>Only share songs you wrote or that are in the public domain.</b> This is for moving your own copy between your own phone, tablet and computer. Sending someone else's song to another person can break copyright law, even if you own the book.</div>
+  <p class="lead" style="font-size:14px;margin:4px 0">Scan this with the camera on your other device, or copy the link and open it there. The song travels inside the link itself; it isn't stored anywhere online.</p>
+  <div id="msQR"></div>
+  <div class="msRow"><button class="btn blue" id="msSendCopy">🔗 Copy the link</button><button class="btn" id="msSendX">✕ Close</button><span id="msSendMsg" class="lead" style="margin:0"></span></div>
+ </div>
 </div>`;
 
   const EXAMPLE = 'title,Twinkle practice\ntempo,100\nnote,beats,lyric\nC4,1,Twin-\nC4,1,kle\nG4,1,twin-\nG4,1,kle\nA4,1,lit-\nA4,1,tle\nG4,2,star\nR,1,\nF4,1,How\nF4,1,I\nE4,1,won-\nE4,1,der\nD4,1,what\nD4,1,you\nC4,2,are';
@@ -499,9 +551,9 @@
 
   function listMine() {
     const a = load();
-    $('msMine').innerHTML = a.length ? a.map(r => `<li><b>${esc(r.n)}</b><button class="btn" data-ed="${r.id}">✏ Edit</button><button class="btn blue" data-dl="${r.id}">💾 Save a copy</button><button class="btn red" data-del="${r.id}">🗑 Delete</button></li>`).join('')
+    $('msMine').innerHTML = a.length ? a.map(r => `<li><b>${esc(r.n)}</b><button class="btn" data-ed="${r.id}">✏ Edit</button><button class="btn blue" data-dl="${r.id}">💾 Save a copy</button><button class="btn" data-send="${r.id}">📲 Send to my other device</button><button class="btn red" data-del="${r.id}">🗑 Delete</button></li>`).join('')
       : '<li class="lead">No songs yet.</li>';
-    $('msMine').insertAdjacentHTML('beforeend', a.length ? '<li class="lead" style="font-size:13px;border:0">💾 Save a copy is a backup for you only. Don\'t share it unless the song is public domain or your own.</li>' : '');
+    $('msMine').insertAdjacentHTML('beforeend', a.length ? '<li class="lead" style="font-size:13px;border:0">💾 Save a copy is a backup for you only. 📲 Send is for your own devices. Only share songs you wrote or that are in the public domain.</li>' : '');
   }
 
   function save() {
@@ -538,7 +590,7 @@
     listMine(); setTimeout(() => $('msClose').focus(), 50);
   }
   function close() { stop(); if (MIC.on) micOff(); unselect(); $('msBox').hidden = true; document.body.style.overflow = ''; ($('msOpen') || document.body).focus(); }
-  function reset() { editId = null; $('msTitle').value = ''; $('msBpm').value = 100; $('msCsv').value = ''; $('msProbs').innerHTML = ''; $('msRoll').hidden = true; $('msRollTip').hidden = true; $('msSaveMsg').textContent = ''; $('msAudMsg').textContent = ''; sel = null; $('msEdit').hidden = true; }
+  function reset() { editId = null; $('msTitle').value = ''; $('msBpm').value = 100; $('msCsv').value = ''; $('msProbs').innerHTML = ''; $('msRoll').hidden = true; $('msRollTip').hidden = true; $('msSaveMsg').textContent = ''; $('msAudMsg').textContent = ''; $('msSend').hidden = true; sel = null; $('msEdit').hidden = true; }
 
   function init() {
     if ($('msBox') || !$('songsHead')) return;
@@ -611,6 +663,10 @@
     $('msUndo').onclick = () => { const ta = $('msCsv'), L = ta.value.replace(/\s+$/, '').split('\n'); if (L.length && !/^note,/i.test(L[L.length - 1])) L.pop(); ta.value = L.join('\n'); unselect(); check(); };
     $('msClear').onclick = () => { const b = $('msClear'); if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = '🗑 Tap again to clear'; setTimeout(() => { b.dataset.sure = ''; b.textContent = '🗑 Clear all'; }, 3500); return; } b.dataset.sure = ''; b.textContent = '🗑 Clear all'; $('msCsv').value = ''; unselect(); check(); };
     $('msCsv').addEventListener('input', () => { if (sel != null) unselect(); });
+    $('msSendX').onclick = () => $('msSend').hidden = true;
+    $('msSendCopy').onclick = () => { const u = $('msSendCopy').dataset.url || ''; const ok = () => $('msSendMsg').textContent = '✔ Link copied. Open it on your other device.';
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(ok, () => { $('msSendMsg').textContent = u; }); else $('msSendMsg').textContent = u; };
+    window.addEventListener('hashchange', receive); setTimeout(receive, 400);
     $('msCheck').onclick = check;
     $('msPlay').onclick = play;
     $('msSave').onclick = save;
@@ -620,6 +676,7 @@
       const b = e.target.closest('button'); if (!b) return;
       if (b.dataset.ed) { reset(); open(b.dataset.ed); $('msIn').scrollIntoView(); }
       else if (b.dataset.dl) { const r = load().find(x => x.id === b.dataset.dl); if (r) download(r); }
+      else if (b.dataset.send) { const r = load().find(x => x.id === b.dataset.send); if (r) showSend(r); }
       else if (b.dataset.del) {
         if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = '🗑 Tap again to delete'; setTimeout(() => { if (b.isConnected) { b.dataset.sure = ''; b.textContent = '🗑 Delete'; } }, 3500); return; }
         store(load().filter(x => x.id !== b.dataset.del)); if (editId === b.dataset.del) editId = null; sync(); refreshList(); listMine();
