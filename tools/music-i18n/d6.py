@@ -19,3 +19,13 @@ D+=[
 ["🎧 The microphone can hear your earbuds, so the tune was turned down a little. ","🎧 Le micro entend tes écouteurs, alors la mélodie a été un peu baissée. ","🎧 El micrófono oye tus auriculares, así que se bajó un poco la melodía. ","🎧 Il microfono sente i tuoi auricolari, quindi la melodia è stata abbassata un po’. ","🎧 Microphonum auricula tua audit, itaque melodia paulum submissa est. "],
 ["🎧 The microphone could hear your earbuds. Turn the earbud volume down a little. With Bluetooth earbuds, the phone may be using the earbuds' own microphone.","🎧 Le micro entendait tes écouteurs. Baisse un peu le volume des écouteurs. Avec des écouteurs Bluetooth, le téléphone utilise peut-être le micro des écouteurs.","🎧 El micrófono oía tus auriculares. Baja un poco su volumen. Con auriculares Bluetooth, el teléfono puede estar usando el micrófono de los auriculares.","🎧 Il microfono sentiva i tuoi auricolari. Abbassa un po’ il loro volume. Con auricolari Bluetooth, il telefono potrebbe usare il microfono degli auricolari.","🎧 Microphonum auricula tua audiebat. Vocem auriculorum paulum summitte. Auriculis Bluetooth, telephonum fortasse microphono auriculorum utitur."],
 ]
+D+=[
+["Microphone","Micro","Micrófono","Microfono","Microphonum"],
+["Which microphone?","Quel micro ?","¿Qué micrófono?","Quale microfono?","Quod microphonum?"],
+["Automatic (phone microphone when it can tell)","Automatique (micro du téléphone s’il peut le savoir)","Automático (micrófono del teléfono si lo distingue)","Automatico (microfono del telefono se lo riconosce)","Sponte (microphonum telephoni, si discernere potest)"],
+["📱 Phone microphone","📱 Micro du téléphone","📱 Micrófono del teléfono","📱 Microfono del telefono","📱 Microphonum telephoni"],
+["🎧 Earbud microphone","🎧 Micro des écouteurs","🎧 Micrófono de los auriculares","🎧 Microfono degli auricolari","🎧 Microphonum auriculorum"],
+["🎤 Other microphone","🎤 Autre micro","🎤 Otro micrófono","🎤 Altro microfono","🎤 Aliud microphonum"],
+["Whistle, sing or say something: the bar should jump.","Siffle, chante ou dis quelque chose : la barre doit bouger.","Silba, canta o di algo: la barra debe moverse.","Fischia, canta o di’ qualcosa: la barra deve muoversi.","Sibila, cane aut aliquid dic: virga salire debet."],
+["If the bar moves when only the earbud tune plays, pick the phone microphone.","Si la barre bouge quand seule la mélodie des écouteurs joue, choisis le micro du téléphone.","Si la barra se mueve cuando solo suena la melodía de los auriculares, elige el micrófono del teléfono.","Se la barra si muove quando suona solo la melodia degli auricolari, scegli il microfono del telefono.","Si virga movetur dum sola melodia auriculorum sonat, microphonum telephoni elige."],
+]
