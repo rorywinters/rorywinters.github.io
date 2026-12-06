@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- FIND MY RANGE - TEST PAGE - V8 (Program VR-8, Dec 5 2026: Microphone not working? fold-out with the USB mic (Blue Yeti) steps on the page; V7 (Program VR-7, Dec 5 2026: microphone errors shown on the page with the error name and a fix, retry with plain settings; V6 (Program VR-6, Dec 5 2026: (Rory: Save would be fine; lock seems like you can't change it, I want to play around with songs that have a big range) lock removed (Music Trainer never read it); button says Save; result says each song can still move up or down; V5 (Program VR-5, Dec 5 2026: (Rory: buttons seem to do nothing; two yellow buttons) the chosen Sing/Hum/Whistle fills green with a ✓; Save and lock is blue so Quick test is the only gold button; the middle-note list reaches C8 and jumps to the saved note, or a typical one for that mode (whistle A5); a hand-set whistle names Low/Middle/High whistler; V4 (Program VR-4, Dec 5 2026: whistle result now names Low/Middle/High whistler; step-test button uses the chosen verb; V3 (Program VR-3, DRAFT, Dec 5 2026; V3 (Rory: ask them to sing the highest note they can, then the lowest, and pick the middle): Quick test is the main button: hold your highest note, then your lowest; middle = halfway, shown as a note and in hertz; the step test stays as a second option; V2 (Rory: my middle is C#3, how hard is it to just set that): "I already know my middle note" picker (hear it, save, locked; range = 8 keys either side), and a one-tap link ?mid=C%233 (&do=hum or whistle) that saves it straight away)
+<!-- FIND MY RANGE - TEST PAGE - V9 (Program VR-9, Dec 5 2026: Step test goes 2 keys at a time from your comfortable note, one bonus try a key past the last good note at the first miss, then done (no more pushing for notes you can't reach); green top/bottom brackets on the drawing that push out as you reach new notes; result has Try higher / Try lower (1 key at a time from the saved edge, stop at the first miss, saves the new range); V8 (Program VR-8, Dec 5 2026: Microphone not working? fold-out with the USB mic (Blue Yeti) steps on the page; V7 (Program VR-7, Dec 5 2026: microphone errors shown on the page with the error name and a fix, retry with plain settings; V6 (Program VR-6, Dec 5 2026: (Rory: Save would be fine; lock seems like you can't change it, I want to play around with songs that have a big range) lock removed (Music Trainer never read it); button says Save; result says each song can still move up or down; V5 (Program VR-5, Dec 5 2026: (Rory: buttons seem to do nothing; two yellow buttons) the chosen Sing/Hum/Whistle fills green with a ✓; Save and lock is blue so Quick test is the only gold button; the middle-note list reaches C8 and jumps to the saved note, or a typical one for that mode (whistle A5); a hand-set whistle names Low/Middle/High whistler; V4 (Program VR-4, Dec 5 2026: whistle result now names Low/Middle/High whistler; step-test button uses the chosen verb; V3 (Program VR-3, DRAFT, Dec 5 2026; V3 (Rory: ask them to sing the highest note they can, then the lowest, and pick the middle): Quick test is the main button: hold your highest note, then your lowest; middle = halfway, shown as a note and in hertz; the step test stays as a second option; V2 (Rory: my middle is C#3, how hard is it to just set that): "I already know my middle note" picker (hear it, save, locked; range = 8 keys either side), and a one-tap link ?mid=C%233 (&do=hum or whistle) that saves it straight away)
      Rory: test the range check on its own page first, plain, then build it into Music Trainer once it works.
      1. Sing a note you're comfortable with (nothing plays): hold it about a second, that's your start.
      2. Up: the app plays a note 3 piano keys higher, you sing it (screen stays green while you're on it); hit -> 3 keys higher again.
@@ -31,7 +31,7 @@ label.ck{display:flex;gap:10px;align-items:center;font-size:18px;margin:8px 0}in
 </style></head>
 <body>
 <div class="wrap">
- <h1>Find my range</h1><div class="small">Test page · Program VR-8 · v203</div>
+ <h1>Find my range</h1><div class="small">Test page · Program VR-9 · v204</div>
 
  <!-- start -->
  <div id="pStart">
@@ -71,6 +71,7 @@ label.ck{display:flex;gap:10px;align-items:center;font-size:18px;margin:8px 0}in
    <button class="btn" id="hearMid">🔊 Hear my middle note</button>
    <div class="small" style="margin-top:8px">This is your starting point. In Music Trainer you can still move any song up or down an octave or a key, so songs with a very high or very low note still work.</div></div>
   <div class="card"><b class="ok">✓ Songs that fit your voice</b><ul id="fit"></ul><b class="warn">⚠ Harder for your voice</b><ul id="nofit"></ul></div>
+  <div class="row3"><button class="btn" id="pushHi">⬆ Try higher</button><button class="btn" id="pushLo">⬇ Try lower</button></div>
   <button class="btn gold" id="again">↺ Do it again</button>
   <button class="btn" id="home">Back to start</button>
  </div>
@@ -122,7 +123,7 @@ function pitch(){if(location.search.includes('dev=1')&&window.__fake)return wind
 // phase: 'start' (sing any comfortable note) / 'hear' (target plays) / 'sing' (sing the target) / 'pause'
 const L={};
 function show(p){['pStart','pRun','pRes'].forEach(x=>$(x).hidden=x!=p)}
-async function begin(){if(!await mic())return;hush();Object.assign(L,{mode:'step',phase:'start',held:[],start:null,dir:1,step:3,good:null,cur:null,tries:0,top:null,bot:null,log:[],gen:(L.gen||0)+1});
+async function begin(){if(!await mic())return;hush();Object.assign(L,{mode:'step',ext:null,phase:'start',held:[],start:null,dir:1,step:2,good:null,cur:null,bonus:false,top:null,bot:null,log:[],gen:(L.gen||0)+1});
  show('pRun');$('cv').hidden=false;big('🎤 '+cap(INST[inst].verb));$('sub').textContent='a note you\'re comfortable with, and hold it';$('live').textContent=''}
 const cap=s=>s[0].toUpperCase()+s.slice(1),big=w=>{$('big').textContent=w};
 function later(f,ms){const g=L.gen;setTimeout(()=>{if(g===L.gen&&!$('pRun').hidden)f()},ms)}
@@ -134,7 +135,7 @@ function tick(now){const dt=Math.min(100,now-last)/1000;last=now;
   if(L.mode=='quick'){on=u!=null&&(L.phase=='qhi'||L.phase=='qlo');qStep(u);document.body.classList.toggle('on',on);draw();requestAnimationFrame(tick);return}
   if(L.phase=='start'){if(u!=null){if(L.held.length&&Math.abs(u-L.held.at(-1))>0.6)L.held=[];L.held.push(u);$('live').textContent='Hearing '+nm(u)+'…';on=true;
     if(L.held.length>=45){const h=L.held.slice().sort((a,b)=>a-b);L.start=Math.round(h[h.length>>1]);L.good=L.start;L.log.push({m:L.start,hit:true});
-     L.phase='pause';big('✓ '+nm(L.start));$('sub').textContent='That\'s your starting note';later(()=>play(L.start+3),1300)}}
+     L.phase='pause';big('✓ '+nm(L.start));$('sub').textContent='That\'s your starting note';later(()=>play(L.start+L.step),1300)}}
    else{L.held=[];$('live').textContent='Listening…'}}
   else if(L.phase=='sing'){const T=L.cur;if(u!=null){const d=(u-T)*100;on=Math.abs(d)<=60;if(on)L.on+=dt;
     $('live').innerHTML=on?'<span class="ok">✓ On it, hold…</span>':d>0?'<span style="color:var(--red)">▼ a bit lower</span>':'<span style="color:var(--red)">▲ a bit higher</span>'}
@@ -144,15 +145,22 @@ function tick(now){const dt=Math.min(100,now-last)/1000;last=now;
 requestAnimationFrame(tick);
 function done(hit){L.phase='pause';const m=L.cur;L.log.push({m,hit});document.body.classList.remove('on');
  big(hit?'✓':'✗');$('live').innerHTML=hit?'<span class="ok">Got it!</span>':'<span style="color:var(--red)">Missed</span>';
+ // V9 (Rory: going down was torturing me when I clearly couldn't go lower): 2 keys at a time from your comfortable note;
+ // at the first miss you get ONE bonus try a single key past your last good note, then that direction is done
  let next;
- if(hit){L.good=m;L.tries=0;next=m+L.dir*L.step}
- else if(L.tries==0){L.tries=1;next=m}                                       // one more try at the same note
- else if(L.step==3){L.step=1;L.tries=0;next=L.good+L.dir}                    // narrow in: 1 key at a time from the last good note
- else next=null;                                                             // two misses at 1 key: that's the edge
- if(next!=null&&Math.abs(next-L.start)>19)next=null;
- if(next==null){if(L.dir>0){L.top=L.good;L.dir=-1;L.step=3;L.tries=0;L.good=L.start;next=L.start-3;$('sub').textContent='Now going down';}
-  else{L.bot=L.good;return finish()}}
+ if(hit){L.good=m;next=L.bonus?null:m+L.dir*L.step}
+ else if(!L.bonus&&Math.abs(m-L.good)>1){L.bonus=true;next=L.good+L.dir;$('sub').textContent='One more try, just a little '+(L.dir>0?'higher':'lower')}
+ else next=null;
+ if(next!=null&&Math.abs(next-L.start)>24)next=null;
+ if(next==null){
+  if(L.ext){if(L.ext=='up')L.top=L.good;else L.bot=L.good;return later(finish,900)}
+  if(L.dir>0){L.top=L.good;L.dir=-1;L.bonus=false;L.good=L.start;next=L.start-L.step;later(()=>{big('⬇');$('sub').textContent='Now going down from your comfortable note'},500)}
+  else{L.bot=L.good;return later(finish,900)}}
  later(()=>play(next),hit?700:1100)}
+// V9 (Rory: if you want to test the higher one you could, same for the lower one): push one bracket from your saved range, 1 key at a time, stop at the first miss
+async function extend(dir){const r=getR();if(!r||!await mic())return;hush();const e=dir>0?r.hi:r.lo;
+ Object.assign(L,{mode:'step',ext:dir>0?'up':'down',phase:'pause',held:[],start:e,dir,step:1,good:e,cur:null,bonus:true,top:r.hi,bot:r.lo,log:[{m:e,hit:true}],gen:(L.gen||0)+1});
+ show('pRun');$('cv').hidden=false;big(dir>0?'⬆ Higher?':'⬇ Lower?');$('sub').textContent=`Starting just ${dir>0?'above your top':'below your bottom'} note, ${nm(e)}`;$('live').textContent='';later(()=>play(e+dir),1400)}
 function finish(){const lo=L.bot,hi=L.top,mid=Math.round((lo+hi)/2);let v=VT[0];for(const t of VT)if(Math.abs(t.c-mid)<Math.abs(v.c-mid))v=t;
  const vt=inst=='whistle'?(mid<81?'a Low whistler':mid<88?'a Middle whistler':'a High whistler'):(/^[AEIOU]/.test(v.n)?'an ':'a ')+v.n;
  save(lo,hi,'ladder')}
@@ -168,6 +176,10 @@ function draw(){const cv=$('cv'),r=cv.getBoundingClientRect(),dpr=devicePixelRat
  for(let m=Math.ceil(lo);m<=hi;m++)if(m%12==0){g.fillStyle='#6f9483';g.font='12px system-ui';g.fillText(nm(m),6,y(m)+4)}
  const n=L.log.length+1,x=i=>40+i*Math.min(30,(W-70)/Math.max(1,n));
  L.log.forEach((p,i)=>{g.fillStyle=p.hit?'#5fd38d':'#e0464b';g.beginPath();g.arc(x(i),y(p.m),7,0,7);g.fill()});
+ // V9 brackets: your highest and lowest notes so far, pushed out as you reach new ones
+ {const hits=L.log.filter(p=>p.hit).map(p=>p.m);if(hits.length){const t=L.ext=='down'?L.top:Math.max(...hits),b=L.ext=='up'?L.bot:Math.min(...hits);
+  g.strokeStyle='#5fd38d';g.lineWidth=3;g.fillStyle='#5fd38d';g.font='bold 13px system-ui';
+  for(const [m,up] of [[t,1],[b,0]]){if(m==null||m<lo||m>hi)continue;const yy=y(m)+(up?-10:10);g.beginPath();g.moveTo(34,yy+(up?8:-8));g.lineTo(34,yy);g.lineTo(W-100,yy);g.lineTo(W-100,yy+(up?8:-8));g.stroke();g.fillText((up?"top ":"bottom ")+nm(m),W-94,yy+4)}}}
  if(L.cur!=null&&L.phase!='start'){g.fillStyle='#f2c14e';g.beginPath();g.roundRect(x(n-1)-14,y(L.cur)-6,28,12,5);g.fill();g.fillStyle='#cfe0d6';g.font='13px system-ui';g.fillText(nm(L.cur),x(n-1)+18,y(L.cur)+5)}
  if(L.u!=null&&(L.phase=='sing'||L.phase=='start')){const ok=L.phase=='start'||Math.abs(L.u-L.cur)<=0.6;g.fillStyle=ok?'#5fd38d':'#e0464b';g.shadowColor=g.fillStyle;g.shadowBlur=14;g.beginPath();g.arc(x(n-1),y(L.u),9,0,7);g.fill();g.shadowBlur=0}}
 
@@ -200,7 +212,7 @@ function vtButtons(){const w=inst=='whistle',list=w?WT:VT;$('vtHead').textConten
  $('vtBtns').innerHTML=list.map((t,k)=>`<button class="btn" data-k="${k}">${t.n} <span class="small">(${nm(t.c)})</span></button>`).join('');
  $('vtBtns').querySelectorAll('button').forEach(b=>b.onclick=()=>{const m=list[+b.dataset.k].c;$('midSel').value=m;setMid(m)})}
 document.querySelectorAll('[data-i]').forEach(b=>{b.insertBefore(document.createElement('span'),b.firstChild);b.onclick=()=>pick(b.dataset.i)});
-$('go').onclick=begin;$('quick').onclick=quick;$('again').onclick=()=>L.mode=='step'?begin():quick();
+$('go').onclick=begin;$('pushHi').onclick=()=>extend(1);$('pushLo').onclick=()=>extend(-1);$('quick').onclick=quick;$('again').onclick=()=>L.mode=='step'?begin():quick();
 $('stop').onclick=()=>{L.gen++;hush();document.body.classList.remove('on');show('pStart');savedCard()};
 $('home').onclick=()=>{show('pStart');savedCard()};
 $('hearMid').onclick=()=>{const r=getR();if(r)tone(r.mid,1.2)};
