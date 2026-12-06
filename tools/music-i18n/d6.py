@@ -29,3 +29,8 @@ D+=[
 ["Whistle, sing or say something: the bar should jump.","Siffle, chante ou dis quelque chose : la barre doit bouger.","Silba, canta o di algo: la barra debe moverse.","Fischia, canta o di’ qualcosa: la barra deve muoversi.","Sibila, cane aut aliquid dic: virga salire debet."],
 ["If the bar moves when only the earbud tune plays, pick the phone microphone.","Si la barre bouge quand seule la mélodie des écouteurs joue, choisis le micro du téléphone.","Si la barra se mueve cuando solo suena la melodía de los auriculares, elige el micrófono del teléfono.","Se la barra si muove quando suona solo la melodia degli auricolari, scegli il microfono del telefono.","Si virga movetur dum sola melodia auriculorum sonat, microphonum telephoni elige."],
 ]
+D+=[
+["App volume","Volume de l’appli","Volumen de la app","Volume dell’app","Vox programmatis"],
+["<b>🔉 Turn your phone volume down to about half first.</b> Then tap the test sound and set the app volume so it's comfortable.","<b>🔉 Baisse d’abord le volume du téléphone à environ la moitié.</b> Puis touche le son d’essai et règle le volume de l’appli pour qu’il soit confortable.","<b>🔉 Primero baja el volumen del teléfono a la mitad más o menos.</b> Luego toca el sonido de prueba y ajusta el volumen de la app para que sea cómodo.","<b>🔉 Prima abbassa il volume del telefono a circa metà.</b> Poi tocca il suono di prova e regola il volume dell’app in modo che sia comodo.","<b>🔉 Primum vocem telephoni ad dimidium fere summitte.</b> Deinde sonum probationis tange et vocem programmatis ita pone ut commoda sit."],
+["🔊 Play a test sound","🔊 Jouer un son d’essai","🔊 Tocar un sonido de prueba","🔊 Suona un suono di prova","🔊 Sonum probationis cane"],
+]
