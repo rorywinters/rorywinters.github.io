@@ -1,4 +1,4 @@
-// Script 7 - Credits link - V3 (Rory, Dec 5, 2026).
+// Script 7 - Credits link - V4 (Dec 6, 2026: loads Script 10, the simulator start card and company logo) - was V3 (Rory, Dec 5, 2026).
 // Rory: "I think we should be above board on everything."
 // Puts a blue "Credits" button at the bottom middle of every page (version.js loads this file); on full-screen pages that
 // don't scroll it stays small beside the v### badge at the top right.
@@ -28,6 +28,11 @@
     // a tool's grade versions share its page: ruler-8 and ruler-9-10 -> ruler, vernier-caliper-002 -> vernier-caliper
     [/^\/measurement\/(?!common\/)([^/]+)\//, function (m) { return '/measurement/' + m[1].replace(/-\d.*$/, '') + '/credits/'; }, []]
   ];
+  // Script 10 (Dec 6, 2026): every simulator and tool also gets the start card and the company logo at the bottom.
+  for (var k = 0; k < SIMS.length; k++) if (SIMS[k][0].test(location.pathname)) {
+    var si = document.createElement('script'); si.src = '/assets/sim-intro.js?v=1'; si.defer = true;
+    (document.head || document.documentElement).appendChild(si); break;
+  }
   function draw() {
     var badge = document.getElementById('site-version');
     if (!badge) return setTimeout(draw, 200);
