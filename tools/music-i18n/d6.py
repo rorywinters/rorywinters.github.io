@@ -1,5 +1,15 @@
 # Script I-7: Music Trainer words, part 6 (Dec 5 2026): the results pop-up song pitch row (V60). [English, French, Spanish, Italian, Latin]
 D=[
+["covered","bouché","tapado","chiuso","clausum"],   # V99
+["open","ouvert","abierto","aperto","apertum"],   # V99
+["half","moitié","medio","metà","dimidium"],   # V99
+["+ blow harder","+ souffle plus fort","+ sopla más fuerte","+ soffia più forte","+ fortius sufla"],   # V99
+["top = thumb (back)","haut = pouce (dos)","arriba = pulgar (detrás)","in alto = pollice (dietro)","summum = pollex (a tergo)"],   # V99
+["Fingering","Doigté","Digitación","Diteggiatura","Digitatio"],   # V99
+["Fingering (holes)","Doigté (trous)","Digitación (agujeros)","Diteggiatura (fori)","Digitatio (foramina)"],   # V99
+["● covered  ○ open  ◐ half","● bouché  ○ ouvert  ◐ à moitié","● tapado  ○ abierto  ◐ medio","● chiuso  ○ aperto  ◐ metà","● clausum  ○ apertum  ◐ dimidium"],   # V99
+["  + blow harder","  + souffle plus fort","  + sopla más fuerte","  + soffia più forte","  + fortius sufla"],   # V99
+["  · top hole = thumb (back)","  · trou du haut = pouce (dos)","  · agujero de arriba = pulgar (detrás)","  · foro in alto = pollice (dietro)","  · foramen summum = pollex (a tergo)"],   # V99
 ["Note bars","Barres de notes","Barras de notas","Barre delle note","Virgae notarum"],   # V95
 ["Sheet music","Partition","Partitura","Spartito","Notae scriptae"],   # V95
 ["Swap","Inverser","Cambiar","Scambia","Permuta"],   # V95
