@@ -52,9 +52,11 @@
     // fixed button at the bottom would sit on their controls, so there it stays small beside the v### badge, as before.
     var foot = document.createElement('div');
     foot.id = 'site-credits-foot';
-    foot.setAttribute('style', 'text-align:center;margin:24px 0 18px;clear:both;');
-    a.setAttribute('style', 'display:inline-block;font:700 20px/1.2 system-ui,sans-serif;color:#fff;background:#1f63c6;' +
-      'border:1px solid #7cc4ff;border-radius:999px;padding:14px 32px;min-height:52px;box-sizing:border-box;text-decoration:none;');
+    // Dec 6, 2026 (Rory: "The credits button is too big and it's too high, so drop it by, I don't know, 3 or 4 lines"):
+    // smaller button, with about 4 more lines of space above it.
+    foot.setAttribute('style', 'text-align:center;margin:120px 0 18px;clear:both;');
+    a.setAttribute('style', 'display:inline-block;font:600 15px/1.2 system-ui,sans-serif;color:#fff;background:#1f63c6;' +
+      'border:1px solid #7cc4ff;border-radius:999px;padding:8px 20px;min-height:36px;box-sizing:border-box;text-decoration:none;');
     foot.appendChild(a);
     function place() {
       var de = document.documentElement, cs = getComputedStyle(document.body), cd = getComputedStyle(de);
@@ -62,7 +64,7 @@
       var scrolls = lock || (cs.overflowY !== 'hidden' && cd.overflowY !== 'hidden');
       if (scrolls) {
         if (a.parentNode !== foot) { var sep = badge.querySelector('.cr-sep'); if (sep) sep.remove(); foot.appendChild(a);
-          a.setAttribute('style', 'display:inline-block;font:600 15px/1.2 system-ui,sans-serif;color:#fff;background:#1f63c6;border:1px solid #7cc4ff;border-radius:999px;padding:14px 32px;min-height:52px;box-sizing:border-box;text-decoration:none;'); }
+          a.setAttribute('style', 'display:inline-block;font:600 15px/1.2 system-ui,sans-serif;color:#fff;background:#1f63c6;border:1px solid #7cc4ff;border-radius:999px;padding:8px 20px;min-height:36px;box-sizing:border-box;text-decoration:none;'); }
         if (document.body.lastElementChild !== foot) document.body.appendChild(foot);
       } else if (a.parentNode !== badge) {
         if (foot.parentNode) foot.remove();
