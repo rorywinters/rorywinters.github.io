@@ -1,5 +1,6 @@
 # Script I-7: Music Trainer words, part 6 (Dec 5 2026): the results pop-up song pitch row (V60). [English, French, Spanish, Italian, Latin]
 D=[
+["Your microphone","Ton micro","Tu micrófono","Il tuo microfono","Microphonum tuum"],   # V90, Dec 6 2026
 ["Listening with:","J’écoute avec :","Escuchando con:","Ascolto con:","Audio per:"],   # V87, Dec 6 2026
 ["🎚 Song pitch for next time","🎚 Hauteur de la chanson pour la prochaine fois","🎚 Tono de la canción para la próxima vez","🎚 Altezza della canzone per la prossima volta","🎚 Altitudo cantus in proximum"],
 ["Now: as written","Maintenant : comme écrit","Ahora: como está escrita","Ora: come è scritta","Nunc: ut scriptum est"],
