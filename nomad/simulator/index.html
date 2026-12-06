@@ -121,6 +121,12 @@
     #view { height: 60vh; flex: none; }
     #panel { width: 100%; border-left: 0; border-top: 3px solid #2e3134; }
   }
+  /* P22 (Rory, Dec 6 2026: "can you move them down for the CNC simulator?"): Home / Back / SHARE / Link sit at the bottom of the control panel */
+  #panel .siteNavStrip { background: transparent; border: 0; border-top: 1px solid #6b7075; margin-top: 12px; padding: 10px 0 2px !important; display: flex; justify-content: center; }
+  #panel .siteNavStrip .siteNav { margin: 0; flex-wrap: wrap; justify-content: center; }
+  #panel .siteNavStrip { flex-wrap: wrap; gap: 8px; }
+  #panel .howTo { color: #9cc9ff; font-size: 14px; width: 100%; text-align: center; }
+  #crumb { display: none; }   /* P22: only the version number stays at the top; How to use it moves to the bottom bar */
 </style>
 <script type="importmap">
 { "imports": { "three": "../../assets/three/three.module.min.js" } }
@@ -139,7 +145,7 @@
     <div id="hint">Drag to orbit · right-drag to pan · wheel to zoom</div>
   </div>
   <div id="panel">
-    <h1>JOG &nbsp;P21</h1>
+    <h1>JOG &nbsp;P22</h1>
     <div id="readout"><div id="rx">X +0.000</div><div id="ry">Y +0.000</div><div id="rz">Z +0.000</div></div>
     <div id="state">at HOME</div>
     <div id="info"></div>
@@ -254,6 +260,22 @@
 </div>
 <script type="module" src="sim.js?v=20261206p21"></script>
 <script src="/assets/startsteps.js?v=8"></script>
+<script>
+// P22: move the site button bar (made by nav.js at the top of the page) to the bottom of the control panel
+(function () {
+  function move() {
+    var s = document.querySelector('.siteNavStrip'), p = document.getElementById('panel');
+    if (!s || !p) return false;
+    if (s.parentNode !== p) p.appendChild(s);
+    if (!s.querySelector('.howTo')) { var a = document.createElement('a'); a.className = 'howTo'; a.href = '../groove-block-simulator/'; a.textContent = 'How to use this simulator'; s.appendChild(a); }
+    return true;
+  }
+  if (move()) return;
+  var mo = new MutationObserver(function () { if (move()) mo.disconnect(); });
+  mo.observe(document.documentElement, { childList: true, subtree: true });
+  setTimeout(function () { mo.disconnect(); move(); }, 6000);
+})();
+</script>
 <script src="/assets/newversion.js" defer></script>
 <script src="/assets/nav.js?v=4" defer></script>
 </body>
