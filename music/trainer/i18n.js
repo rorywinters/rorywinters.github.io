@@ -1,4 +1,4 @@
-// MUSIC TRAINER - LANGUAGES - V3 (Dec 6 2026: Skip setup translated)
+// MUSIC TRAINER - LANGUAGES - V4 (Dec 6 2026: song titles; V3 Skip setup translated)
 // was V2 (Script I-4 builds this file, Dec 5 2026)
 // Dec 5 2026: keys for Easy setup, Simple view, Add my own song (agent)
 // Rory: "the very first thing on the screen should be a language selection. The default should be English, but if you
@@ -14,6 +14,12 @@ Object.assign(D.fr,{"Skip setup ⏭":"Passer la configuration ⏭"});
 Object.assign(D.es,{"Skip setup ⏭":"Saltar la configuración ⏭"});
 Object.assign(D.it,{"Skip setup ⏭":"Salta la configurazione ⏭"});
 Object.assign(D.la,{"Skip setup ⏭":"Praeteri praeparationem ⏭"});
+// V4 (Rory, Dec 6 2026: song titles stayed in English): a song's own title in that language where one is well known,
+// with the English name in brackets; songs with no version in that language stay in English.
+Object.assign(D.fr,{"Jingle Bells": "Vive le vent (Jingle Bells)", "Silent Night": "Douce nuit (Silent Night)", "O Christmas Tree": "Mon beau sapin (O Christmas Tree)", "O Come, All Ye Faithful": "Peuple fidèle (Adeste fideles) (O Come, All Ye Faithful)", "Angels We Have Heard on High": "Les anges dans nos campagnes (Angels We Have Heard on High)", "We Wish You a Merry Christmas": "Nous vous souhaitons un joyeux Noël (We Wish You a Merry Christmas)", "Ode to Joy": "Hymne à la joie (Ode to Joy)", "Twinkle, Twinkle, Little Star": "Ah ! vous dirai-je, maman (Twinkle, Twinkle, Little Star)", "Für Elise (opening)": "Lettre à Élise (début) (Für Elise)", "Eine kleine Nachtmusik (opening)": "Une petite musique de nuit (début) (Eine kleine Nachtmusik)", "Minuet in G": "Menuet en sol (Minuet in G)"});
+Object.assign(D.es,{"Silent Night": "Noche de paz (Silent Night)", "Joy to the World": "Al mundo paz (Joy to the World)", "O Christmas Tree": "Oh árbol de Navidad (O Christmas Tree)", "O Come, All Ye Faithful": "Venid, fieles todos (Adeste fideles) (O Come, All Ye Faithful)", "Angels We Have Heard on High": "Ángeles cantando están (Angels We Have Heard on High)", "The First Noel": "La primera Navidad (The First Noel)", "Ode to Joy": "Himno de la alegría (Ode to Joy)", "Twinkle, Twinkle, Little Star": "Estrellita, ¿dónde estás? (Twinkle, Twinkle, Little Star)", "Für Elise (opening)": "Para Elisa (inicio) (Für Elise)", "Eine kleine Nachtmusik (opening)": "Pequeña serenata nocturna (inicio) (Eine kleine Nachtmusik)", "Minuet in G": "Minueto en sol (Minuet in G)"});
+Object.assign(D.it,{"Silent Night": "Astro del ciel (Silent Night)", "O Come, All Ye Faithful": "Adeste fideles (O Come, All Ye Faithful)", "Ode to Joy": "Inno alla gioia (Ode to Joy)", "Twinkle, Twinkle, Little Star": "Brilla brilla la stellina (Twinkle, Twinkle, Little Star)", "Für Elise (opening)": "Per Elisa (inizio) (Für Elise)", "Eine kleine Nachtmusik (opening)": "Piccola serenata notturna (inizio) (Eine kleine Nachtmusik)", "Minuet in G": "Minuetto in sol (Minuet in G)"});
+Object.assign(D.la,{"O Come, All Ye Faithful": "Adeste fideles (O Come, All Ye Faithful)"});
 const NAMES={en:'English',fr:'Français',es:'Español',it:'Italiano',la:'Latina'};
 let lang='en';try{const v=localStorage.getItem('mt-lang');if(NAMES[v])lang=v}catch(e){}
 const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
