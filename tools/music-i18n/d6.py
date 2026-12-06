@@ -15,3 +15,7 @@ D=[
 ["✓ Moved for your voice","✓ Déplacée pour ta voix","✓ Movida para tu voz","✓ Spostata per la tua voce","✓ Ad vocem tuam mota"],
 ["⭐ Suggested for your voice","⭐ Conseillé pour ta voix","⭐ Recomendado para tu voz","⭐ Consigliato per la tua voce","⭐ Voci tuae suasum"],
 ]
+D+=[
+["🎧 The microphone can hear your earbuds, so the tune was turned down a little. ","🎧 Le micro entend tes écouteurs, alors la mélodie a été un peu baissée. ","🎧 El micrófono oye tus auriculares, así que se bajó un poco la melodía. ","🎧 Il microfono sente i tuoi auricolari, quindi la melodia è stata abbassata un po’. ","🎧 Microphonum auricula tua audit, itaque melodia paulum submissa est. "],
+["🎧 The microphone could hear your earbuds. Turn the earbud volume down a little. With Bluetooth earbuds, the phone may be using the earbuds' own microphone.","🎧 Le micro entendait tes écouteurs. Baisse un peu le volume des écouteurs. Avec des écouteurs Bluetooth, le téléphone utilise peut-être le micro des écouteurs.","🎧 El micrófono oía tus auriculares. Baja un poco su volumen. Con auriculares Bluetooth, el teléfono puede estar usando el micrófono de los auriculares.","🎧 Il microfono sentiva i tuoi auricolari. Abbassa un po’ il loro volume. Con auricolari Bluetooth, il telefono potrebbe usare il microfono degli auricolari.","🎧 Microphonum auricula tua audiebat. Vocem auriculorum paulum summitte. Auriculis Bluetooth, telephonum fortasse microphono auriculorum utitur."],
+]
