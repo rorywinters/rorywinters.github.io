@@ -1,4 +1,4 @@
-// Script 10 - Simulator start card and company logo - V1 (Rory, Dec 6, 2026).
+// Script 10 - Simulator start card and company logo - V2 (Rory, Dec 6, 2026; V2 Dec 7: none on math and science pages).
 // Loaded by credits-link.js (Script 7) on every simulator and Measurement Lab tool. The words come from
 // assets/sim-intro-data.js, made by tools/sim_intro.py from the same table as the credits pages.
 //
@@ -246,7 +246,12 @@
     document.addEventListener('click', function () { setTimeout(function () { keepPlaced(m); }, 300); }, true);
   }
 
+  // Math and science pages skip the start card and the company logo (Rory, Dec 7, 2026: "a little self promoting"
+  // for class work). Measurement Lab, Math Lab and math-dav only; vehicles, games and the other simulators keep both.
+  var CLASS_ONLY = /^\/(measurement|math|math-dav)(\/|$)/;
+
   function boot() {
+    if (CLASS_ONLY.test(location.pathname)) return;
     if (window.SIM_INTRO) return go();
     var s = document.createElement('script');
     s.src = '/assets/sim-intro-data.js?v=1';

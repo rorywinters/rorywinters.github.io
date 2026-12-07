@@ -30,7 +30,7 @@
   ];
   // Script 10 (Dec 6, 2026): every simulator and tool also gets the start card and the company logo at the bottom.
   for (var k = 0; k < SIMS.length; k++) if (SIMS[k][0].test(location.pathname)) {
-    var si = document.createElement('script'); si.src = '/assets/sim-intro.js?v=1'; si.defer = true;
+    var si = document.createElement('script'); si.src = '/assets/sim-intro.js?v=2'; si.defer = true;
     (document.head || document.documentElement).appendChild(si); break;
   }
   function draw() {
