@@ -307,6 +307,7 @@ The streets are narrow in places. If you get stuck, jump onto a low rooftop and 
 1. Click the city and, in **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png), set its **Location** and **Scale** from the first table. The city grows to ten times its real size, clear of the arena.
 2. Click **Quick Add** ![Quick Add button: a grey cube with a green plus](../../assets/unreal/icon-quick-add.png) (main toolbar, the first button, left of the Blueprint, Cinematics and ▶ Play buttons) and choose **Shapes** ![Shapes icon](../../assets/unreal/icon-place-cat-shapes.png) **→ Cube**.
    ![The main toolbar: Quick Add (grey cube with a green +) first, then the Blueprint and Cinematics buttons, then Play](../../assets/unreal/shots/main-toolbar-quick-add.png)
+   ![The Quick Add menu: Shapes highlighted, with Cube in the list beside it](../../assets/unreal/shots/quick-add-shapes-cube.png)
 3. In the **Outliner**, right-click the new cube, choose **Rename** and call it `SafetyFloor`.
 4. In **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png), type its **Location** and **Scale** from the second table. It becomes a 6 km square sheet, 1 m thick, centred under the city and reaching well past every side.
 5. Add one more cube, rename it `Ramp`, and set its **Scale** and **Rotation Pitch** from the table. Drag it with the **Move** arrows to the edge of the city next to the arena, so its low end rests on the safety floor and its high end meets the ground beside the city.
