@@ -381,6 +381,9 @@ In Unreal there's no real north, so this lesson calls the direction of the red *
 
 - [ ] Five material instances: red, blue, green, yellow and purple
 
+![What you should see in the CityJB folder: cityJB, M_Beacon, M_RampYellow, M_SafetyOrange and the five glowing instances MI_East, MI_Goal, MI_North, MI_South, MI_West. A white * on a thumbnail means it isn't saved yet: click Save All](../../assets/unreal/shots/cityjb-folder-five-beacons.png)
+
+
 ### 6C · Put up the four direction beacons
 
 | Beacon cylinder | X | Y | Z |
