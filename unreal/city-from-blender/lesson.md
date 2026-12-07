@@ -386,16 +386,21 @@ In Unreal there's no real north, so this lesson calls the direction of the red *
 
 ### 6C · Put up the four direction beacons
 
-| Beacon cylinder | X | Y | Z |
-| --- | --- | --- | --- |
-| **Scale** | 15.0 | 15.0 | 1300.0 |
+| Beacon | Location X | Y | Z | Scale X | Y | Z | Material | Quick notes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **North** | (drag) | (drag) | 64550.0 | 15.0 | 15.0 | 1300.0 | MI_North `E02020` | Past the city edge, red X arrow side · drag with red + green arrows only |
+| **South** | (drag) | (drag) | 64550.0 | 15.0 | 15.0 | 1300.0 | MI_South `2060FF` | Opposite North |
+| **East** | (drag) | (drag) | 64550.0 | 15.0 | 15.0 | 1300.0 | MI_East `20C040` | Past the city edge, green Y arrow side |
+| **West** | (drag) | (drag) | 64550.0 | 15.0 | 15.0 | 1300.0 | MI_West `FFD400` | Opposite East |
 
-The cylinder starts 1 m wide and 1 m tall, so this makes a tower 15 m wide and 1300 m tall: taller than the city's buildings.
+**Quick notes:** Quick Add → Shapes → Cylinder · type Z and Scale · drag MI_ onto it · move only with the **red** and **green** arrows so Z stays 64550.
+
+The cylinder starts 1 m wide and 1 m tall, so this makes a tower 15 m wide and 1300 m tall: taller than the city's buildings. Its **pivot is in its middle**, so Location Z 64550 lifts it until its bottom sits on the orange floor (the floor's top is at −450, plus half the tower, 65000). Without it, half the tower pokes down through the floor.
 
 1. Switch the viewport to look straight down: click **Perspective** ![Perspective view icon](../../assets/unreal/icon-vp-perspective.png) at the top-left of the viewport and choose **Top**. You see the whole city from above.
 2. Click **Quick Add** ![Quick Add button: a grey cube with a green plus](../../assets/unreal/icon-quick-add.png) (main toolbar, the first button, left of the Blueprint, Cinematics and ▶ Play buttons) and choose **Shapes** ![Shapes icon](../../assets/unreal/icon-place-cat-shapes.png) **→ Cylinder**. A cylinder appears.
-3. In **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png), set its **Scale** from the table.
-4. Drag the cylinder (use the **Move** arrows) until it sits just past the edge of the city on the **North** side, in the direction of the red X arrow. Keep it outside the buildings.
+3. In **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png), type its **Location Z** and **Scale** from the table.
+4. Drag the cylinder with the **red** and **green** Move arrows only (not the blue one, so Z stays 64550) until it sits just past the edge of the city on the **North** side, in the direction of the red X arrow. Keep it outside the buildings.
 5. Drag **MI_North** from the Content Drawer onto the cylinder. It turns red (`E02020`).
 6. Repeat steps 2 to 5 for South (**MI_South**, blue `2060FF`), East (**MI_East**, green `20C040`) and West (**MI_West**, yellow `FFD400`).
 7. Switch the viewport back with **Top → Perspective**.
@@ -404,12 +409,12 @@ The cylinder starts 1 m wide and 1 m tall, so this makes a tower 15 m wide and 1
 
 ### 6D · Hide the goal beacon
 
-| Goal cylinder | X | Y | Z |
-| --- | --- | --- | --- |
-| **Scale** | 10.0 | 10.0 | 500.0 |
+| Beacon | Location X | Y | Z | Scale X | Y | Z | Material | Quick notes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **Goal** | (drag) | (drag) | 30000.0, then **Snap to Floor** | 10.0 | 10.0 | 500.0 | MI_Goal `9030E0` | Deep in a street far from the arena · End drops it onto the street |
 
-1. Add one more cylinder (**Quick Add** ![Quick Add button: a grey cube with a green plus](../../assets/unreal/icon-quick-add.png) **→ Shapes → Cylinder**), set its **Scale** from the table and drag **MI_Goal** onto it. It turns purple.
-2. In the **Top** view, drag it deep into the city, in a street far from the arena. It's shorter than the four direction beacons, so it's harder to spot over the rooftops.
+1. Add one more cylinder (**Quick Add** ![Quick Add button: a grey cube with a green plus](../../assets/unreal/icon-quick-add.png) **→ Shapes → Cylinder**), type its **Location Z** and **Scale** from the table and drag **MI_Goal** onto it. It turns purple.
+2. In the **Top** view, drag it (red and green arrows) deep into the city, over a street far from the arena. Then right-click it and choose **Transform → Snap to Floor** (**Shortcut: End**): it drops until its bottom sits on the street. It's shorter than the four direction beacons, so it's harder to spot over the rooftops.
 
 **Swap with a partner (optional):** have your partner hide your purple beacon while you look away, then find theirs.
 
