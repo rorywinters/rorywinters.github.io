@@ -377,6 +377,7 @@ In Unreal there's no real north, so this lesson calls the direction of the red *
    ![The Color Picker: Hex sRGB box reading E02020FF, the new red shown top right, OK and Cancel at the bottom](../../assets/unreal/shots/color-picker-hex-srgb-e02020.png)
    ![MI_North's Details: Colour ticked under Global Vector Parameter Values with a red swatch, and Parent M_Beacon. Save Sibling and Save Child aren't needed](../../assets/unreal/shots/mi-north-details-colour.png)
 3. Do steps 1 and 2 four more times: each time right-click **M_Beacon** (not MI_North) → **Create Material Instance**, name it, open it, tick **Colour** and type its code in the **Hex sRGB** box: `MI_South` blue `2060FF`, `MI_East` green `20C040`, `MI_West` yellow `FFD400` and `MI_Goal` purple `9030E0` (click a code to copy it). The table at the top of Part 6 has them too.
+   > **Note:** you could also right-click **MI_North** → **Duplicate** (**Shortcut: Ctrl+D**), rename the copy and change only its colour. Either way works: the copy is still an instance of M_Beacon, and **Colour** is already ticked.
 
 - [ ] Five material instances: red, blue, green, yellow and purple
 
