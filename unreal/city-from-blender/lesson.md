@@ -363,6 +363,7 @@ In Unreal there's no real north, so this lesson calls the direction of the red *
 3. Right-click an empty spot in the graph again, type `multiply` in the search box at the top of the menu and click **Multiply** (under **Math**) (**Shortcut:** hold **M** and left-click the graph). If the search finds nothing, untick **Context Sensitive** (top right of the menu) and try again. On the node, click in the **B** box (it reads **1.0**), type `20` and press **Enter**. Leave **A** at 0.0: the Colour wire plugs into A. This makes the colour glow brightly.
    ![The new Multiply node: A box reading 0.0, B box reading 1.0, and its output pin on the right](../../assets/unreal/shots/multiply-node-a-b.png)
 4. Drag from the **Colour** node's white output pin to **Base Color** on the big M_Beacon node. Drag from the same pin to **A** on the Multiply node, then drag from the Multiply output to **Emissive Color**.
+   ![M_Beacon wired: Colour RGB to Base Color and to Multiply A, Multiply B 20.0, Multiply output to Emissive Color](../../assets/unreal/shots/m-beacon-wired.png)
 5. Click **Save** (top-left) and close the Material Editor.
 
 - [ ] M_Beacon is in the CityJB folder and its preview ball glows white
