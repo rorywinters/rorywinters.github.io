@@ -354,13 +354,14 @@ In Unreal there's no real north, so this lesson calls the direction of the red *
 | Material node | Setting |
 | --- | --- |
 | Vector Parameter | Name **Colour** · Default Value Hex sRGB `FFFFFF` (white) |
-| Multiply | B = **20** |
+| Multiply | B box on the node = **20** |
 | Connections | Colour → Base Color · Colour → Multiply A · Multiply → Emissive Color |
 
 1. In the **Content Drawer** ![Content Drawer button](../../assets/unreal/icon-content-drawer.png), open the **CityJB** folder, click **+ Add** ![+ Add button: a green plus sign](../../assets/unreal/icon-cd-add.png) and choose **Material** ![Material icon](../../assets/unreal/icon-add-material.png). Name it `M_Beacon` and double-click it. The Material Editor opens.
 2. Right-click an empty spot in the **graph** (the dark grid background), type `vector parameter` and click **VectorParameter**. Name it `Colour`, and in its **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) click the **Default Value** colour box, then in the **Hex sRGB** box type `FFFFFF` (white; click the code to copy it) and press **Enter**, then **OK**.
    ![The Colour Vector Parameter node with a white Default Value and pins RGB, R, G, B, A, RGBA, to the left of the M_Beacon node](../../assets/unreal/shots/m-beacon-colour-param-white.png)
-3. Right-click an empty spot in the graph again, type `multiply` in the search box at the top of the menu and click **Multiply** (under **Math**) (**Shortcut:** hold **M** and left-click the graph). If the search finds nothing, untick **Context Sensitive** (top right of the menu) and try again. Click it and set **Const B** to `20` in its **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png). This makes the colour glow brightly.
+3. Right-click an empty spot in the graph again, type `multiply` in the search box at the top of the menu and click **Multiply** (under **Math**) (**Shortcut:** hold **M** and left-click the graph). If the search finds nothing, untick **Context Sensitive** (top right of the menu) and try again. On the node, click in the **B** box (it reads **1.0**), type `20` and press **Enter**. Leave **A** at 0.0: the Colour wire plugs into A. This makes the colour glow brightly.
+   ![The new Multiply node: A box reading 0.0, B box reading 1.0, and its output pin on the right](../../assets/unreal/shots/multiply-node-a-b.png)
 4. Drag from the **Colour** node's white output pin to **Base Color** on the big M_Beacon node. Drag from the same pin to **A** on the Multiply node, then drag from the Multiply output to **Emissive Color**.
 5. Click **Save** (top-left) and close the Material Editor.
 
@@ -450,6 +451,6 @@ Optional:
 | The character starts somewhere strange | Someone moved **PlayerStart** ![PlayerStart icon](../../assets/unreal/icon-outliner-player-start.png). Double-click it in the Outliner and move it back into the arena. |
 | The city is all grey | That's how this city was made. Models with plain colours or image textures in Blender bring them along. |
 | Lost in the viewport after zooming or moving | In the **Outliner** ![Outliner icon: three lines like a list](../../assets/unreal/icon-outliner-tab.png), double-click **cityJB**: the camera flies back to the city (Shortcut: click it, then **F** over the viewport). In a flat map view? Click **Top** and choose **Perspective** ![Perspective drop-down: a movie camera](../../assets/unreal/icon-vp-perspective.png). Zooming too far each time? Set the **camera speed** (camera icon, top-right of the viewport) to about **10**. |
-| The beacons don't glow | In M_Beacon, check the Multiply goes into **Emissive Color** and Const B is 20, then **Save**. |
+| The beacons don't glow | In M_Beacon, check the Multiply goes into **Emissive Color** and its B box reads 20, then **Save**. |
 | The camera jumps in close in narrow streets | That's normal: it moves in so a wall doesn't block your view. |
 | Play is slow or jerky | Close other programs. The amber collision setting is fine for one city, but don't add many copies. |
