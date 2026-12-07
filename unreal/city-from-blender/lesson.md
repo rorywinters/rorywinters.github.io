@@ -440,7 +440,8 @@ Optional:
 | An invisible wall stops the character before the city | That's the rough import collision from 4C. Do 5A and click **Save**. |
 | The character falls forever through a crack | Add the safety floor (5D). |
 | The character falls through the street | 5A wasn't saved. Open the mesh again, set Collision Complexity, and click **Save**. |
-| The character walks through buildings | Same fix as above. |
+| The character walks through every building | Same fix as above. |
+| The character walks through **some** buildings but not most | Those buildings' faces probably point inward. **Check in Unreal:** in the viewport click **Show → Collision** (**Shortcut: Alt+C**); if the building has a collision outline, the collision is there and the faces are the problem. **Check in Blender:** open the .blend, click the **Overlays** ▾ (top right of the 3D Viewport) and tick **Face Orientation**: blue faces point out, **red** faces point in. **Fix:** in **Edit Mode** choose **Select → All** (**Shortcut: A**), then **Mesh → Normals → Recalculate Outside** (**Shortcut: Shift+N**); the red turns blue. Export the FBX again, then in Unreal right-click the mesh in the **Content Drawer** ![Content Drawer button: a folder with a magnifying glass and the words Content Drawer](../../assets/unreal/icon-content-drawer.png) and choose **Reimport**. Click **Save** and Play. |
 | W A S D does nothing | Click once inside the game view after pressing Play. Until you do, your keys go to the editor, not the game. |
 | No character when you press Play | The project was made from **First Person**, not **Third Person**. Make a new project (3A) and pick **Third Person**. |
 | The character can't get out of the arena | Delete the arena wall facing the city (4B). |

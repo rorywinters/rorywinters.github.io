@@ -1,5 +1,12 @@
 [
   {
+    "id": "unreal-city-walk-through-some",
+    "date": "Dec 7",
+    "title": "Unreal city lesson: trouble row for walking through some buildings",
+    "url": "/unreal/city-from-blender/",
+    "note": "Trouble table: 'walks through some buildings but not most' → check Show → Collision in Unreal and Face Orientation in Blender; fix with Recalculate Outside, export, Reimport. Untested on J.B.'s city: tell me if red faces were the cause."
+  },
+  {
     "id": "colour-hex-click-to-copy",
     "date": "Dec 7",
     "title": "Colour steps give click-to-copy hex codes (Script 11)",
