@@ -279,7 +279,7 @@
       b.style.cssText = 'display:inline-block;margin:2px 0 2px 6px;padding:1px 8px;border-radius:8px;background:#b45309;color:#fff;text-decoration:none;font-size:.85em;font-weight:700;white-space:nowrap';
       a.parentNode.insertBefore(b, a.nextSibling);
     });
-    var s = document.createElement('script'); s.src = base + 'assets/lesson.js?v=20261203j'; document.body.appendChild(s);
+    var s = document.createElement('script'); s.src = base + 'assets/lesson.js?v=20261207a'; document.body.appendChild(s);
     document.body.setAttribute('data-program', meta.program || '');
     var le = document.createElement('script'); le.src = base + 'assets/lesson-end.js?v=20261201d'; document.body.appendChild(le);
     // Navigate cheat sheets for every program that has one (Script 5, assets/cheatsheet.js decides where the buttons go).

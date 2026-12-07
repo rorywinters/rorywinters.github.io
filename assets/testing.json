@@ -1,5 +1,12 @@
 [
   {
+    "id": "hex-script-12",
+    "date": "Dec 7",
+    "title": "Colours always listed as clickable hex codes (Script 12)",
+    "url": "/unreal/city-from-blender/#part6",
+    "note": "Any code like `2060FF` on a lesson page is now click-to-copy with a colour chip, even without the word Hex beside it. Script 12 (tools/add_colour_hex.py) adds codes to colour steps automatically. Part 6 of the city lesson shows them: every beacon colour should copy when clicked."
+  },
+  {
     "id": "hex-codes-beacons",
     "date": "Dec 7",
     "title": "Hex codes for the beacons and more colour steps",

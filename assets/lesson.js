@@ -65,7 +65,9 @@
       if (!/^[0-9A-Fa-f]{6}$/.test(s)) return;
       var ctx = el.closest('li, p, tr'), tbl = el.closest('table');
       var hexy = (ctx && /hex/i.test(ctx.textContent)) || (tbl && tbl.rows[0] && /hex/i.test(tbl.rows[0].textContent));
-      if (!hexy) return;
+      // Dec 7, 2026 (Rory: "always list colors as a clickable Hex number"): a 6-digit code in backticks is always a colour code
+      // when it has a letter A-F in it (or is 000000), even on a line that doesn't say Hex.
+      if (!hexy && !(el.tagName === 'CODE' && ((/[A-F]/.test(s) && s === s.toUpperCase()) || (/\d/.test(s) && /[a-f]/i.test(s)) || s === '000000'))) return;   // not lowercase words like `facade`
     }
     el.classList.add('hex'); el.title = 'Click to copy ' + s;
     var chip = document.createElement('span'); chip.className = 'chip'; chip.style.background = s.charAt(0) === '#' ? s : '#' + s;

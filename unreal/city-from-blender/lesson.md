@@ -384,8 +384,8 @@ The cylinder starts 1 m wide and 1 m tall, so this makes a tower 15 m wide and 1
 2. Click **Quick Add** ![Quick Add button: a grey cube with a green plus](../../assets/unreal/icon-quick-add.png) (main toolbar, the first button, left of the Blueprint, Cinematics and ▶ Play buttons) and choose **Shapes** ![Shapes icon](../../assets/unreal/icon-place-cat-shapes.png) **→ Cylinder**. A cylinder appears.
 3. In **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png), set its **Scale** from the table.
 4. Drag the cylinder (use the **Move** arrows) until it sits just past the edge of the city on the **North** side, in the direction of the red X arrow. Keep it outside the buildings.
-5. Drag **MI_North** from the Content Drawer onto the cylinder. It turns red.
-6. Repeat steps 2 to 5 for South (**MI_South**, blue), East (**MI_East**, green) and West (**MI_West**, yellow).
+5. Drag **MI_North** from the Content Drawer onto the cylinder. It turns red (`E02020`).
+6. Repeat steps 2 to 5 for South (**MI_South**, blue `2060FF`), East (**MI_East**, green `20C040`) and West (**MI_West**, yellow `FFD400`).
 7. Switch the viewport back with **Top → Perspective**.
 
 - [ ] Four tall coloured towers stand outside the city, one on each side
