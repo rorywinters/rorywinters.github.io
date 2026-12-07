@@ -72,7 +72,7 @@ Part 5 · Make it solid and run again
 5A · Collision | Double-click the city mesh | Collision Complexity: Use Complex Collision As Simple · Save
 5B · Run again | Play · W A S D · Space | streets and walls work now
 5C · Bigger city | Esc · click the city · Details → Scale 3 · 3 · 3 | Move it clear of the arena · Play: roomier streets
-5D · Scale 10 + safety floor | City: Scale 10 · 10 · 10 · Location 2010 · −530 · 160 | Quick Add → Shapes → Cube · SafetyFloor · Location 2010 · −530 · −500 · Scale 1000 · 1000 · 1 · Ramp: Cube 30 · 8 · 0.5, Pitch 15 · Top view: high end at the city edge · Snap to Floor · Front view check · M_SafetyOrange on both
+5D · Scale 10 + safety floor | City: Scale 10 · 10 · 10 · Location 2010 · −530 · 160 | Quick Add → Shapes → Cube · SafetyFloor · Location 2010 · −530 · −500 · Scale 1000 · 1000 · 1 · Ramp: Cube 30 · 8 · 0.5, Pitch 15 · Top view: high end at the city edge · Snap to Floor · Front view check · M_SafetyOrange floor · M_RampYellow ramp
 5E · Loose pieces | Run to one · bump and jump | Esc · click a rock: whole city selected · meteors hang still
 Part 6 · Find your way
 6A · Glow material | CityJB folder → + Add → Material M_Beacon | Vector Parameter Colour × 20 → Emissive Color · Save
@@ -315,12 +315,14 @@ The streets are narrow in places. If you get stuck, jump onto a low rooftop and 
    **Point it at the city.** Click **Perspective** and choose **Top**. Drag the ramp (Move arrows) to the side of the city that faces the arena, with its high end just over the city's edge and its low end out in the open, away from the city. If the high end points away from the city, set **Rotation Yaw** to **180**.
    **Drop it onto the floor.** Right-click the ramp and choose **Transform → Snap to Floor** (Shortcut: End). It drops straight down until its low end rests on the orange floor.
    **Check it from the side.** Click **Top** and choose **Front** (or **Right**). The high end should sit level with the street or a little above it, so you step off onto the street. If it stops short below the street, slide it further under the city's edge, then **Snap to Floor** again. Switch back with **Front → Perspective**.
-6. Give both an orange warning colour, so students know at once they've fallen under the city. In the **Content Drawer** ![Content Drawer button](../../assets/unreal/icon-content-drawer.png), open the **CityJB** folder, click **+ Add** and choose **Material** ![Material icon](../../assets/unreal/icon-add-material.png). Name it `M_SafetyOrange` and double-click it. Right-click the grey graph, type `constant3vector` and click **Constant3Vector**. Double-click its black colour box, pick **bright orange**, click **OK**, then drag its output pin to **Base Color**. Click **Save** and close the Material Editor. Drag **M_SafetyOrange** onto the SafetyFloor and onto the Ramp.
-7. Click **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png), run through the wide streets, find a crack (or jump off the edge onto the safety floor), then run out from under the city and up the ramp.
-8. Press **Esc**, then click **Save All** ![Save All icon: a stack of floppy disks](../../assets/unreal/icon-file-save-all.png).
+6. **Colour the floor orange.** Students should know at once they've fallen under the city. In the **Content Drawer** ![Content Drawer button](../../assets/unreal/icon-content-drawer.png), open the **CityJB** folder, click **+ Add** and choose **Material** ![Material icon](../../assets/unreal/icon-add-material.png). Name it `M_SafetyOrange` and double-click it. Right-click the grey graph, type `constant3vector` and click **Constant3Vector**. Double-click its black colour box, pick **bright orange**, click **OK**, then drag its output pin to **Base Color**. Click **Save**, close the Material Editor, and drag **M_SafetyOrange** onto the SafetyFloor.
+   **Don't change the green BasicShapeMaterial.** It's the material every Quick Add shape shares, and it belongs to Unreal itself. If you open it by mistake, click **Cancel**, close it and choose **Don't Save**.
+7. **Colour the ramp yellow,** so it stands out as the way back up. In the CityJB folder, right-click **M_SafetyOrange** and choose **Duplicate** (Shortcut: Ctrl+D). Name the copy `M_RampYellow` and double-click it. Double-click the colour box, pick **bright yellow**, click **OK**, then **Save** and close it. Drag **M_RampYellow** onto the Ramp.
+8. Click **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png), run through the wide streets, find a crack (or jump off the edge onto the safety floor), then run out from under the city and up the ramp.
+9. Press **Esc**, then click **Save All** ![Save All icon: a stack of floppy disks](../../assets/unreal/icon-file-save-all.png).
 
 - [ ] The city's Scale reads 10.0, 10.0, 10.0
-- [ ] The safety floor and ramp are orange
+- [ ] The safety floor is orange and the ramp is yellow
 - [ ] Falling through lands on the orange safety floor, and the ramp leads back up
 
 ### 5E · Visit the loose pieces
