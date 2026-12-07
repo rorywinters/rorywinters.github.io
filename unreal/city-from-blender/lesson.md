@@ -73,6 +73,13 @@ Part 5 · Make it solid and run again
 5B · Run again | Play · W A S D · Space | streets and walls work now
 5C · Bigger city | Esc · click the city · Details → Scale 3 · 3 · 3 | Move it clear of the arena · Play: wider streets
 5D · Loose pieces | Run to one · bump and jump | Esc · click a rock: whole city selected · meteors hang still
+Part 6 · Find your way
+6A · Glow material | CityJB folder → + Add → Material M_Beacon | Vector Parameter Colour × 20 → Emissive Color · Save
+6B · Five colours | Right-click M_Beacon → Create Material Instance ×5 | MI_North red · MI_South blue · MI_East green · MI_West yellow · MI_Goal purple
+6C · Four beacons | Viewport → Top · Quick Add → Shapes → Cylinder | Scale 5 · 5 · 400 · one past each side of the city · drag on its colour
+6D · Goal beacon | One purple cylinder deep in the streets | Scale 3 · 3 · 150 · hide it well
+6E · Camera back | ThirdPerson → Blueprints → BP_ThirdPersonCharacter → CameraBoom | Target Arm Length 1000 · Socket Offset Z 300 · Compile · Save
+6F · Find it | Play · use the four beacons to steer | reach the purple beacon
 Extra · Finished early?
 E1 · Clean city | Delete lumps in Blender · keep meteor | Export again · Reimport
 ```
@@ -291,6 +298,97 @@ The streets are narrow in places. If you get stuck, jump onto a low rooftop and 
 
 - [ ] I bumped into a loose piece, and clicking a rock selects the whole city
 
+## Part 6 · Find your way
+
+At three times the size, the streets all look the same and it's easy to get lost. You'll add **five beacons**: four tall glowing towers just outside the city, one on each side, so you can always look up and tell which way you're facing, and one purple **goal beacon** hidden in the streets to find. Then you'll pull the camera back so you can see over the rooftops.
+
+In Unreal there's no real north, so this lesson calls the direction of the red **X** arrow (bottom-left of the viewport) **North**.
+
+| Beacon | Colour | Where |
+| --- | --- | --- |
+| North | Red | Past the city in the direction of the red X arrow |
+| South | Blue | Past the opposite side |
+| East | Green | Past the side the green Y arrow points to |
+| West | Yellow | Past the opposite side |
+| Goal | Purple | Somewhere deep in the streets |
+
+### 6A · Make one glowing material
+
+| Material node | Setting |
+| --- | --- |
+| Vector Parameter | Name **Colour** |
+| Multiply | B = **20** |
+| Connections | Colour → Base Color · Colour → Multiply A · Multiply → Emissive Color |
+
+1. In the **Content Drawer** ![Content Drawer button](../../assets/unreal/icon-content-drawer.png), open the **CityJB** folder, click **+ Add** and choose **Material** ![Material icon](../../assets/unreal/icon-add-material.png). Name it `M_Beacon` and double-click it. The Material Editor opens.
+2. Right-click in the empty grey graph, type `vector parameter` and click **VectorParameter**. Name it `Colour`, and in its **Details** set **Default Value** to white.
+3. Right-click the graph again, type `multiply` and click **Multiply**. Click it and set **Const B** to `20` in its **Details**. This makes the colour glow brightly.
+4. Drag from the **Colour** node's white output pin to **Base Color** on the big M_Beacon node. Drag from the same pin to **A** on the Multiply node, then drag from the Multiply output to **Emissive Color**.
+5. Click **Save** (top-left) and close the Material Editor.
+
+- [ ] M_Beacon is in the CityJB folder and its preview ball glows white
+
+### 6B · Make five colours
+
+1. In the CityJB folder, right-click **M_Beacon** and choose **Create Material Instance** ![Material Instance icon](../../assets/unreal/icon-add-material-instance.png). Name it `MI_North`.
+2. Double-click **MI_North**. In its **Details**, tick **Colour** under **Parameter Groups → Global Vector Parameter Values**, click the colour box and pick **red**. Click **Save** and close it.
+3. Do the same four more times for `MI_South` (blue), `MI_East` (green), `MI_West` (yellow) and `MI_Goal` (purple). The table at the top of Part 6 has the colours.
+
+- [ ] Five material instances: red, blue, green, yellow and purple
+
+### 6C · Put up the four direction beacons
+
+| Beacon cylinder | X | Y | Z |
+| --- | --- | --- | --- |
+| **Scale** | 5.0 | 5.0 | 400.0 |
+
+The cylinder starts 1 m wide and 1 m tall, so this makes a tower 5 m wide and 400 m tall: taller than the city's buildings.
+
+1. Switch the viewport to look straight down: click **Perspective** at the top-left of the viewport and choose **Top**. You see the whole city from above.
+2. Click **Quick Add** (the cube with a green **+** in the main toolbar) and choose **Shapes → Cylinder**. A cylinder appears.
+3. In **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png), set its **Scale** from the table.
+4. Drag the cylinder (use the **Move** arrows) until it sits just past the edge of the city on the **North** side, in the direction of the red X arrow. Keep it outside the buildings.
+5. Drag **MI_North** from the Content Drawer onto the cylinder. It turns red.
+6. Repeat steps 2 to 5 for South (**MI_South**, blue), East (**MI_East**, green) and West (**MI_West**, yellow).
+7. Switch the viewport back with **Top → Perspective**.
+
+- [ ] Four tall coloured towers stand outside the city, one on each side
+
+### 6D · Hide the goal beacon
+
+| Goal cylinder | X | Y | Z |
+| --- | --- | --- | --- |
+| **Scale** | 3.0 | 3.0 | 150.0 |
+
+1. Add one more cylinder (**Quick Add → Shapes → Cylinder**), set its **Scale** from the table and drag **MI_Goal** onto it. It turns purple.
+2. In the **Top** view, drag it deep into the city, in a street far from the arena. It's shorter than the four direction beacons, so it's harder to spot over the rooftops.
+
+**Swap with a partner (optional):** have your partner hide your purple beacon while you look away, then find theirs.
+
+- [ ] A purple goal beacon stands somewhere inside the city
+
+### 6E · Pull the camera back
+
+| CameraBoom | Setting |
+| --- | --- |
+| Target Arm Length | **1000** (was 400) |
+| Socket Offset | Z **300** |
+
+1. In the **Content Drawer** ![Content Drawer button](../../assets/unreal/icon-content-drawer.png), open **ThirdPerson → Blueprints** and double-click **BP_ThirdPersonCharacter**.
+2. In the **Components** panel (top-left), click **CameraBoom**.
+3. In **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png), under **Camera**, set **Target Arm Length** and **Socket Offset Z** from the table. The camera moves further back and higher, so you can see over the walls.
+4. Click **Compile** (top-left), then **Save**, and close the Blueprint window.
+
+- [ ] Target Arm Length reads 1000 and Socket Offset Z reads 300
+
+### 6F · Find the goal
+
+1. Click **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png), click once inside the game view, and run into the city.
+2. Look up: the coloured towers tell you which way you're facing. Use them and the higher camera to steer to the purple goal beacon.
+3. Press **Esc** when you reach it, then click **Save All** ![Save All icon: a stack of floppy disks](../../assets/unreal/icon-file-save-all.png).
+
+- [ ] I found the purple goal beacon using the coloured towers
+
 ## Extra · Finished early?
 
 Optional:
@@ -311,4 +409,6 @@ Optional:
 | The character can't get out of the arena | Delete the arena wall facing the city (4B). |
 | The character starts somewhere strange | Someone moved **PlayerStart** ![PlayerStart icon](../../assets/unreal/icon-outliner-player-start.png). Double-click it in the Outliner and move it back into the arena. |
 | The city is all grey | That's how this city was made. Models with plain colours or image textures in Blender bring them along. |
+| The beacons don't glow | In M_Beacon, check the Multiply goes into **Emissive Color** and Const B is 20, then **Save**. |
+| The camera jumps in close in narrow streets | That's normal: it moves in so a wall doesn't block your view. |
 | Play is slow or jerky | Close other programs. The amber collision setting is fine for one city, but don't add many copies. |
