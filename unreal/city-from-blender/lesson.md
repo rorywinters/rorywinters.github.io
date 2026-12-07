@@ -72,7 +72,7 @@ Part 5 · Make it solid and run again
 5A · Collision | Double-click the city mesh | Collision Complexity: Use Complex Collision As Simple · Save
 5B · Run again | Play · W A S D · Space | streets and walls work now
 5C · Bigger city | Esc · click the city · Details → Scale 3 · 3 · 3 | Move it clear of the arena · Play: roomier streets
-5D · Scale 10 + safety floor | City: Scale 10 · 10 · 10 · Location 2010 · −530 · 160 | Quick Add → Shapes → Cube · SafetyFloor · Location 2010 · −530 · −500 · Scale 1000 · 1000 · 1 · Ramp: Cube 30 · 8 · 0.5, Pitch 15 · Top view: high end at the city edge · Snap to Floor · Front view check · M_SafetyOrange floor · M_RampYellow ramp
+5D · Scale 10 + safety floor | City: Scale 10 · 10 · 10 · Location 2010 · −530 · 160 | Quick Add → Shapes → Cube · SafetyFloor · Location 2010 · −530 · −500 · Scale 1000 · 1000 · 1 · Ramp: Cube 30 · 8 · 0.5, Pitch 14 · Top view: high end at the city edge · Snap to Floor · Front view check · M_SafetyOrange floor · M_RampYellow ramp
 5E · Loose pieces | Run to one · bump and jump | Esc · click a rock: whole city selected · meteors hang still
 Part 6 · Find your way
 6A · Glow material | CityJB folder → + Add → Material M_Beacon | Vector Parameter Colour × 20 → Emissive Color · Save
@@ -300,7 +300,7 @@ The streets are narrow in places. If you get stuck, jump onto a low rooftop and 
 | Cube | Location X | Y | Z | Rotation (Pitch) | Scale X | Y | Z |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | **SafetyFloor** | 2010.0 | −530.0 | −500.0 | 0° | 1000.0 | 1000.0 | 1.0 |
-| **Ramp** | (you place it) | | | 15° | 30.0 | 8.0 | 0.5 |
+| **Ramp** | (you place it) | | | 14° | 30.0 | 8.0 | 0.5 |
 
 **Why:** at three times, the streets are still tight. Ten times gives plenty of room, but the city's ground has small cracks, and they grow too. Fall through one and the character drops forever. A big flat floor 5 m under the city catches you, and a ramp at the edge lets you walk back up.
 
