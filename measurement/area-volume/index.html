@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico?v=3d" sizes="any">
-<title>Measurement Lab — Area &amp; volume conversions (V18)</title>
+<title>Measurement Lab — Area &amp; volume conversions (V19)</title>
 <link rel="stylesheet" href="../common/lab.css?v=10">
 <!-- V12: Three.js (local copy) for the 3D view; only loaded when "3D view" is pressed -->
 <script type="importmap">{ "imports": { "three": "../../assets/three/three.module.min.js" } }</script>
@@ -76,19 +76,21 @@
     <div class="avcBox">
       <h2>What do you want to practise?</h2>
       <p>Change centimetres to inches (or inches to centimetres).</p>
-      <a class="avcBig" href="?level=10&amp;shape=single"><b>Distance</b><span>A single length · Level 10</span></a>
-      <a class="avcBig" href="?level=10p&amp;shape=single"><b>Area</b><span>Rectangles, then combined shapes · Level 10+</span></a>
-      <a class="avcBig avcSub" href="?level=10p&amp;shape=surface"><b>Surface area</b><span>Rectangular prisms you can turn and unfold · Level 10+</span></a>
-      <a class="avcBig" href="?level=10pp&amp;shape=single"><b>Volume</b><span>Boxes, then combined boxes · Level 10++</span></a>
+      <a class="avcBig" href="?topic=distance&amp;level=10"><b>Distance</b><span>A single length</span></a>
+      <a class="avcBig" href="?topic=area&amp;level=10&amp;shape=single"><b>Area</b><span>Rectangles, then combined shapes</span></a>
+      <a class="avcBig" href="?topic=surface&amp;level=10"><b>Surface area</b><span>Rectangular prisms you can turn and unfold</span></a>
+      <a class="avcBig" href="?topic=volume&amp;level=10&amp;shape=single"><b>Volume</b><span>Boxes, then combined boxes</span></a>
+      <p style="margin:10px 0 0">Each topic has 3 levels: <b>10</b> whole numbers, <b>10+</b> one decimal place, <b>10++</b> two decimal places. <b>Challenge</b> gives you the answer and leaves one side for you to find.</p>
     </div>
   </div>
   <div class="pic"><svg id="stage" role="img" aria-label="The object with its measurements in centimetres" viewBox="0 0 600 320" xmlns="http://www.w3.org/2000/svg"></svg>
     <div id="v3" class="v3" hidden aria-label="3D view of the object: drag to turn it, pinch or scroll to zoom"></div>
     <div class="viewbar" id="viewbar"><button type="button" id="v3on">3D view</button><button type="button" id="v3off">Flat drawing</button><span id="surfViews" hidden><button type="button" data-cam="iso">Corner</button><button type="button" data-cam="front">Front</button><button type="button" data-cam="top">Top</button><button type="button" data-cam="side">Side</button><button type="button" id="foldBtn" class="primary">Unfold into the net</button></span><button type="button" id="v3reset" hidden>Reset view</button><span class="v3msg" id="v3msg"></span></div></div>
   <div class="bar">
-    <div class="group" role="group" aria-label="Topic"><span class="lbl">Topic</span><button data-topic="1">Distance</button><button data-topic="2">Area</button><button data-topic="3">Volume</button></div>
+    <div class="group" id="lvlRow" role="group" aria-label="Level"><span class="lbl">Level</span><button data-level="1" title="Whole numbers">10</button><button data-level="2" title="One decimal place">10+</button><button data-level="3" title="Two decimal places">10++</button></div>
+    <div class="group" id="chalRow" role="group" aria-label="Challenge"><button type="button" id="chalBtn" title="You get the answer and every side but one: find the missing side">Challenge: missing side</button></div>
     <div class="group" id="dirRow" role="group" aria-label="Direction"><span class="lbl">Change</span><button data-dir="cm2in">cm → in</button><button data-dir="in2cm">in → cm</button></div>
-    <div class="group" id="shapeRow" role="group" aria-label="Shape"><span class="lbl">Shape</span><button data-shape="one">Single</button><button data-shape="combo" title="Two parts added together (or two equal side parts)">Combined</button><button data-shape="combo2" title="Harder: three different parts, and shapes with a part cut out">Combined+</button><button data-shape="surf" id="surfBtn" title="Area of all 6 faces of a cube or a box, shown unfolded as a net">Surface area</button></div>
+    <div class="group" id="shapeRow" role="group" aria-label="Shape"><span class="lbl">Shape</span><button data-shape="one">Single</button><button data-shape="combo" title="Two parts added together (or two equal side parts)">Combined</button><button data-shape="combo2" title="Harder: three different parts, and shapes with a part cut out">Combined+</button></div>
     <div class="group mode" id="methodRow" role="group" aria-label="Method"><span class="lbl">Method</span>
       <button data-m="first"><span class="long">Convert first</span><span class="short">First</span></button>
       <button data-m="after"><span class="long">Convert after</span><span class="short">After</span></button>
@@ -128,7 +130,8 @@ cube,6,,,cm</pre>
         <li><b>1 inch = 2.54 cm.</b> To change centimetres to inches, <b>divide by 2.54</b>. To change inches to centimetres, <b>multiply by 2.54</b>.</li>
         <li><b>Convert first:</b> change every measurement to inches, then multiply. Length × width gives in², length × width × height gives in³.</li>
         <li><b>Convert after:</b> multiply in centimetres first (cm² or cm³), then convert. Area has two lengths multiplied, so divide (or multiply) by 2.54 <b>twice</b>: 2.54 × 2.54 = 6.4516. Volume has three, so divide (or multiply) by 2.54 <b>three times</b>: 2.54 × 2.54 × 2.54 = 16.387.</li>
-        <li><b>Surface area</b> (Area, Surface area shape) is the area of all 6 faces. A box has 3 pairs of matching faces: front + back = 2 × length × height, top + bottom = 2 × length × width, left + right = 2 × width × height. Add the three pairs. A cube has 6 equal faces: side × side, then × 6. It's an <b>area</b>, so convert after with 6.4516 (not 16.387).</li>
+        <li><b>Challenge (missing side):</b> you get the area or volume and every side but one. Area: missing side = area ÷ the other side. Volume: missing side = volume ÷ (the other two sides multiplied). Surface area: take away the 2 faces that don't use the missing side (2 × one side × the other), then divide what's left by the distance around the other 4 faces (2 × one side + 2 × the other). Then convert the side you found.</li>
+        <li><b>Surface area</b> is the area of all 6 faces. A box has 3 pairs of matching faces: front + back = 2 × length × height, top + bottom = 2 × length × width, left + right = 2 × width × height. Add the three pairs. A cube has 6 equal faces: side × side, then × 6. It's an <b>area</b>, so convert after with 6.4516 (not 16.387).</li>
         <li>Dividing cm² or cm³ by just 2.54 is the most common mistake: the answer comes out far too big.</li>
         <li>Round inches to <b>2 decimal places</b>. The two methods can be a hundredth or so apart because of rounding; both are marked right.</li>
         <li>When you multiply decimals on paper, line the numbers up one over the other and count the decimal places in the numbers you multiply: 1.18 × 1.97 has 2 + 2 = 4 decimal places.</li>
@@ -136,14 +139,15 @@ cube,6,,,cm</pre>
     </details>
   </div>
 </main>
-<footer>V18 · Test version. New in V18: the Level 10 / 10+ / 10++ buttons are now a Topic row (Distance, Area, Volume), since each one changes the topic. V17: Level 10++ sizes have one decimal place; no side is ever 1; a start screen asks Distance, Area (or Surface area) or Volume, and Home goes there; every shape at Levels 10+ and 10++ opens in 3D; Surface area uses rectangular prisms (length, width and height all different, shortest side at least 3 and at least a third of the longest), drawn in proportion in 3D, and teachers can list prisms (or cubes) in their CSV. V16: Surface area was cubes only, named Object 1, 2, 3 …, each a different colour from the one before. The cube opens in 3D: drag to turn it, use Corner / Front / Top / Side, or Unfold into the net. Teachers can make their own set of cubes from a CSV file and get a link to post. V15: the Math section is split into Distance (Level 10), Area (Level 10+) and Volume (Level 10++), and Area has a new Surface area shape: cubes and boxes, shown unfolded as a net. V14: the piece on top is a rectangular prism, never a single cube; some boxes have two equal cubes on top (at most one per round). Every object has its own drawing; Levels 10+ and 10++ have a 3D view you can turn and zoom. Level 10: lengths. Level 10+: area of a rectangle. Level 10++: volume of a box. Shape: Combined joins two parts (or two equal side parts) in many ways; Combined+ is harder: three different parts, and shapes with a part cut out (main − cut-out). Change: cm → in or in → cm. Whole numbers under 10. Manitoba Grade 10 Introduction to Applied and Pre-Calculus Mathematics, 10I.M.2 and 10I.M.3.</footer>
+<footer>V19 · Test version. New in V19: you pick the topic (Distance, Area, Surface area, Volume) on the Home screen and stay in it; each topic has 3 levels: 10 whole numbers, 10+ one decimal place, 10++ two decimal places; Challenge gives the answer and every side but one, and the student finds the missing side, then converts it. V18: the Level 10 / 10+ / 10++ buttons are now a Topic row (Distance, Area, Volume), since each one changes the topic. V17: Level 10++ sizes have one decimal place; no side is ever 1; a start screen asks Distance, Area (or Surface area) or Volume, and Home goes there; every shape at Levels 10+ and 10++ opens in 3D; Surface area uses rectangular prisms (length, width and height all different, shortest side at least 3 and at least a third of the longest), drawn in proportion in 3D, and teachers can list prisms (or cubes) in their CSV. V16: Surface area was cubes only, named Object 1, 2, 3 …, each a different colour from the one before. The cube opens in 3D: drag to turn it, use Corner / Front / Top / Side, or Unfold into the net. Teachers can make their own set of cubes from a CSV file and get a link to post. V15: the Math section is split into Distance (Level 10), Area (Level 10+) and Volume (Level 10++), and Area has a new Surface area shape: cubes and boxes, shown unfolded as a net. V14: the piece on top is a rectangular prism, never a single cube; some boxes have two equal cubes on top (at most one per round). Every object has its own drawing; Levels 10+ and 10++ have a 3D view you can turn and zoom. Level 10: lengths. Level 10+: area of a rectangle. Level 10++: volume of a box. Shape: Combined joins two parts (or two equal side parts) in many ways; Combined+ is harder: three different parts, and shapes with a part cut out (main − cut-out). Change: cm → in or in → cm. Whole numbers under 10. Manitoba Grade 10 Introduction to Applied and Pre-Calculus Mathematics, 10I.M.2 and 10I.M.3.</footer>
 <script src="../common/levels.js?v=6"></script>
 <script src="../common/session.js?v=7"></script>
 <script src="../common/testmode.js?v=2"></script>
 <script src="../common/results.js?v=2"></script>
 <script>
 // ==========================================================
-//  MEASUREMENT LAB - AREA & VOLUME CONVERSIONS - V17
+//  MEASUREMENT LAB - AREA & VOLUME CONVERSIONS - V19
+//  V19 (Rory): Topic row Distance | Area | Surface area | Volume; no Topic row: the topic is chosen only on the Home start screen and never changes inside it (Rory); Level row 10 (whole) | 10+ (1 decimal) | 10++ (2 decimals) in every topic; Challenge: find the missing side.
 //  V17 (Rory): Surface area = rectangular prisms (all sides different, shortest >= 3 and >= a third of the longest), in proportion in 3D; teacher CSV takes prism/cube rows -> ?prisms=8x5x4,...
 //  V16 (Rory): Surface area = cubes only for this test, Object 1..10 (no real-life names), no two colours in a row the same.
 //    Opens in 3D: orbit, Corner / Front / Top / Side, Unfold into the net (hinged faces). Teacher CSV -> ?cubes=4,6,2.5[&dir=in] link.
@@ -239,7 +243,7 @@ function comboOk(it) {
     if ((it.arr === 'top' || it.arr === 'cubes2') && !diff) return false; return !(a === b && b === c); }) && it.p.every(d => d.every(v => v >= 2));   // V17 (Rory): no side is ever 1
 }
 function genCombo1(r, level) {
-  const arr = r[1]; let k = 3; const N = () => { const v = ri(r[k], r[k + 1]) + (level === 3 ? ri(1, 9) / 10 : 0); k += 2; return v; }, mn = Math.min, mx = Math.max;   // V17 (Rory): Level 10++ sizes have one decimal place
+  const arr = r[1]; let k = 3; const N = () => { const v = rd2(ri(r[k], r[k + 1]) + frac()); k += 2; return v; }, mn = Math.min, mx = Math.max;   // V17 (Rory): Level 10++ sizes have one decimal place
   let p;
   if (level === 2) {
     const a = N(), b = N();
@@ -267,13 +271,13 @@ function genCombo1(r, level) {
       else if (arr === 'hole') { const c = mn(N(), L - 2), e = mn(N(), H - 2); p = [[L, W, H], [c, W, e]]; } }
   }
   const nm = (level === 2 ? PN2 : PN3)[arr];
-  p = p.map(a => a.map(v => Math.round(v * 10) / 10));   // V17: tidy the tenths (shared sizes stay equal)
+  p = p.map(a => a.map(v => rd2(v)));   // V19: tidy the decimals (shared sizes stay equal)
   return { name: r[0], combo: true, arr, p, d: p[0], d2: p[1], parts: p.map((d, i) => ({ nm: nm[i], d, sign: i && CUT[arr] ? -1 : 1, cube: arr === 'cubes2' && i > 0 })), points: 0, tries: 0, hinted: false };
 }
 let DIR = /[?&]dir=in/i.test(location.search) ? 'in2cm' : 'cm2in';
 try { if (!/[?&]dir=/i.test(location.search)) DIR = localStorage.getItem('avc-dir') || 'cm2in'; } catch (e) {}
 // V17: with no ?level= (and no teacher's set) in the address, show the start screen first
-if (!/[?&](level|prisms|cubes)=/i.test(location.search)) document.getElementById('avcStart').hidden = false;
+if (!/[?&](level|topic|prisms|cubes)=/i.test(location.search)) document.getElementById('avcStart').hidden = false;
 let SHAPE = /[?&]shape=surface/i.test(location.search) ? 'surf' : /[?&]shape=combined-plus/i.test(location.search) ? 'combo2' : /[?&]shape=comb/i.test(location.search) ? 'combo' : 'one';
 try { if (!/[?&]shape=/i.test(location.search)) SHAPE = localStorage.getItem('avc-shape') || 'one'; } catch (e) {}
 if (/[?&](cubes|prisms)=/i.test(location.search)) { SHAPE = 'surf'; DIR = /[?&]dir=in/i.test(location.search) ? 'in2cm' : 'cm2in'; }   // V16: a teacher's set: the link decides the shape and the unit
@@ -281,14 +285,29 @@ const combo = () => LEVEL > 1 && (SHAPE === 'combo' || SHAPE === 'combo2');
 const surf = () => LEVEL === 2 && SHAPE === 'surf';   // V15: surface area of cubes and boxes (Area level only)
 const shapeQ = () => SHAPE === 'surf' ? (LEVEL === 2 ? 'shape=surface' : '') : SHAPE === 'combo2' ? 'shape=combined-plus' : SHAPE === 'combo' ? 'shape=combined' : '';   // V13: Combined (easier) or Combined+ (harder)
 const ML = window.MLabLevels;
-let LEVEL = Math.min(3, Math.max(1, ML.index('area-volume', 1)));
+// V19 (Rory): four topics (Distance, Area, Surface area, Volume), each with 3 levels: 10 whole numbers, 10+ one decimal place, 10++ two decimal places.
+// LEVEL is still the topic's number of sizes (1 distance, 2 area / surface area, 3 volume); DIFF is the level (1, 2, 3).
+// Old links (?level=10 / 10p / 10pp with no topic) still open the topic they used to.
+const TOPIC_Q = (() => { const m = location.search.match(/[?&]topic=([a-z]+)/i), t = m && m[1].toLowerCase(); return ['distance', 'area', 'surface', 'volume'].includes(t) ? t : null; })();
+let LEVEL, DIFF;
+if (TOPIC_Q) { LEVEL = { distance: 1, area: 2, surface: 2, volume: 3 }[TOPIC_Q]; DIFF = Math.min(3, Math.max(1, ML.index('area-volume', 1)));
+  if (TOPIC_Q === 'surface') SHAPE = 'surf'; else if (SHAPE === 'surf') SHAPE = 'one'; }
+else { LEVEL = Math.min(3, Math.max(1, ML.index('area-volume', 1))); DIFF = LEVEL === 3 ? 2 : 1; }
+if (/[?&](cubes|prisms)=/i.test(location.search)) LEVEL = 2;   // a teacher's set is always surface area
+let CHAL = /[?&]challenge=1/i.test(location.search) && LEVEL > 1;   // V19 (Rory): challenge: the answer is given and one side is missing
+if (CHAL && (SHAPE === 'combo' || SHAPE === 'combo2')) SHAPE = 'one';
+const topicName = () => LEVEL === 1 ? 'distance' : LEVEL === 3 ? 'volume' : SHAPE === 'surf' ? 'surface' : 'area';
+const TOPIC_LBL = { distance: 'Distance', area: 'Area', surface: 'Surface area', volume: 'Volume' };
+const frac = () => { if (DIFF === 2) return ri(1, 9) / 10; if (DIFF === 3) { let k; do k = ri(1, 99); while (k % 10 === 0); return k / 100; } return 0; };   // the decimal part of a size
+const rd2 = v => Math.round(v * 100) / 100, rd4 = v => Math.round(v * 1e4) / 1e4;
+const PT = () => DIFF === 1 ? 0.001 : 0.006;   // a product in cm² / cm³: exact for whole numbers, rounded to 2 decimal places is fine with decimals
 let prMethod = 'first';
 try { prMethod = localStorage.getItem('avc-method') || 'first'; } catch (e) {}
 const TM = MLabTest({ bar: document.querySelector('.bar'), before: $('methodRow'),
   tests: [{ id: 'first', label: 'Convert-first test', short: 'First' }, { id: 'after', label: 'Convert-after test', short: 'After' }],
   hide: [$('methodRow')], onChange: () => newRound() });
 const method = () => LEVEL === 1 ? 'one' : TM.mode === 'test' ? TM.test.id : prMethod;
-const suffix = () => 'Level ' + ML.label(LEVEL) + (DIR === 'in2cm' ? ' · in → cm' : '') + (combo() ? (SHAPE === 'combo2' ? ' · Combined+' : ' · Combined') : surf() ? ' · Surface area' : '');
+const suffix = () => TOPIC_LBL[topicName()] + ' · Level ' + ML.label(DIFF) + (CHAL ? ' · Challenge' : '') + (DIR === 'in2cm' ? ' · in → cm' : '') + (combo() ? (SHAPE === 'combo2' ? ' · Combined+' : ' · Combined') : '');
 window.MLabToolSuffix = suffix();
 
 // ---------- questions ----------
@@ -304,18 +323,26 @@ function makeRound() {
   if (surf()) {           // V16 (Rory): cubes only for this test, named Object 1, 2, 3 ..., no two in a row the same colour or size.
     // A teacher's own set (?cubes=4,6,2.5) is used in the order given. Boxes come back later with a minimum size (no flat boxes).
     // V17 (Rory): rectangular prisms (length, width, height all different), shortest side at least 3 and at least a third of the longest
-    const sets = TEACH_SET || (() => { const a = []; while (a.length < 10) { const d = [ri(3, 10), ri(3, 10), ri(3, 10)], mn = Math.min(...d), mx = Math.max(...d);
+    const sets = TEACH_SET || (() => { const a = []; while (a.length < 10) { const d = [rd2(ri(3, 10) + frac()), rd2(ri(3, 10) + frac()), rd2(ri(3, 10) + frac())], mn = Math.min(...d), mx = Math.max(...d);
       if (new Set(d).size < 3 || mn * 3 < mx) continue; const pv = a[a.length - 1]; if (pv && pv.join() === d.join()) continue; a.push(d); } return a; })();
     const col = surfColours(sets.length);
-    return sets.map((d, i) => ({ name: 'Object ' + (i + 1), d: d.slice(), surf: true, col: SURF_COL[col[i]], points: 0, tries: 0, hinted: false }));
+    return sets.map((d, i) => chalize({ name: 'Object ' + (i + 1), d: d.slice(), surf: true, col: SURF_COL[col[i]], points: 0, tries: 0, hinted: false }));
   }
   const src = LEVEL === 1 ? ONE : LEVEL === 2 ? TWO : THREE;
   return shuffle(src.slice()).slice(0, 10).map(r => {
-    const d = []; for (let i = 1; i < r.length; i += 2) d.push(ri(Math.max(2, r[i]), Math.max(2, r[i + 1])) + (LEVEL === 3 ? ri(1, 9) / 10 : 0));   // V17 (Rory): no side of 1; Level 10++ has one decimal place
-    return { name: r[0], d, points: 0, tries: 0, hinted: false };
+    const d = []; for (let i = 1; i < r.length; i += 2) d.push(rd2(ri(Math.max(2, r[i]), Math.max(2, r[i + 1])) + frac()));   // V17 (Rory): no side of 1; Level 10++ has one decimal place
+    return chalize({ name: r[0], d, points: 0, tries: 0, hinted: false });
   });
 }
+// V19 (Rory): challenge questions give the answer and every side but one; the student finds the missing side, then converts it
+function chalize(it) {
+  if (!CHAL || it.d.length < 2) return it;
+  const d = it.d; it.chal = true; it.miss = ri(0, d.length - 1);
+  it.tot = it.surf ? rd2(2 * (d[0] * d[1] + d[0] * d[2] + d[1] * d[2])) : rd2(d.reduce((a, b) => a * b, 1));
+  return it;
+}
 const DN = ['Length', 'Width', 'Height'];
+const DT = (it, i) => it.chal && it.miss === i ? '?' : it.d[i] + ' ' + U().A;   // V19: a challenge's missing side shows as ?
 // V15: surface area: cubes get their own list (the box list's cubes are left out so they don't come up twice)
 const SURF_CUBES = [['Dice', 2, 2], ['Puzzle cube', 5, 6], ['Sugar cube', 1, 1], ['Ice cube', 2, 3], ['Toy block', 3, 4], ['Gift cube', 7, 9], ['Tissue box (cube)', 9, 9], ['Wooden cube', 4, 5]];
 const SURF_SKIP = ['Dice', 'Puzzle cube', 'Sugar cube'];
@@ -343,6 +370,7 @@ function U() {
     cv: v => toCm ? v * K : v / K, cvN: (v, n) => toCm ? v * (n === 2 ? K2 : K3) : v / (n === 2 ? K2 : K3) };
 }
 function steps(it) {
+  if (it.chal) return stepsChal(it);
   if (it.combo) return stepsCombo(it);
   if (it.surf) return stepsSurf(it);
   const m = method(), d = it.d, n = d.length, S = [], u0 = U(), { A, B, BW, OP, cv } = u0;
@@ -356,7 +384,7 @@ function steps(it) {
   }
   if (m === 'after' || m === 'both') {
     if (m === 'both') S.push({ head: 'Convert after' });
-    S.push({ id: 'pc', lbl: (n === 2 ? 'Area' : 'Volume') + ' in ' + A + u, sum: d.join(` ${A} × `) + ` ${A} =`, unit: A + u, val: prod, tol: 0.001, how: `${d.join(' × ')} = ${prod} ${A}${u}` });
+    S.push({ id: 'pc', lbl: (n === 2 ? 'Area' : 'Volume') + ' in ' + A + u, sum: d.join(` ${A} × `) + ` ${A} =`, unit: A + u, val: prod, tol: PT(), how: `${d.join(' × ')} = ${prod} ${A}${u}` });
     S.push({ id: 'pa', lbl: (n === 2 ? 'Area' : 'Volume') + ' in ' + B + u, sum: `${A}${u} ${OP} ${kTxt} =`, unit: B + u, val: u0.cvN(prod, n), rel: 0.02, how: `${prod} ${OP} ${kTxt} = ${f2(u0.cvN(prod, n))} ${B}${u}` });
   }
   return S;
@@ -381,8 +409,8 @@ function stepsCombo(it) {
   }
   if (m === 'after' || m === 'both') {
     if (m === 'both') S.push({ head: 'Convert after' });
-    P.forEach((p, k) => S.push({ id: 'pc' + k, lbl: p.nm + ' ' + q.toLowerCase() + ' in ' + A + u, sum: p.d.join(` ${A} × `) + ` ${A} =`, unit: A + u, val: prod(p.d), tol: 0.001, how: `${p.nm}: ${p.d.join(' × ')} = ${prod(p.d)} ${A}${u}` }));
-    S.push({ id: 'tc', lbl: totL + ' in ' + A + u, sum: totS, unit: A + u, val: totA, tol: 0.001, how: `${join(P.map(p => prod(p.d)))} = ${totA} ${A}${u}` });
+    P.forEach((p, k) => S.push({ id: 'pc' + k, lbl: p.nm + ' ' + q.toLowerCase() + ' in ' + A + u, sum: p.d.join(` ${A} × `) + ` ${A} =`, unit: A + u, val: prod(p.d), tol: PT(), how: `${p.nm}: ${p.d.join(' × ')} = ${prod(p.d)} ${A}${u}` }));
+    S.push({ id: 'tc', lbl: totL + ' in ' + A + u, sum: totS, unit: A + u, val: rd4(totA), tol: PT(), how: `${join(P.map(p => prod(p.d)))} = ${rd4(totA)} ${A}${u}` });
     S.push({ id: 'ta', lbl: totL + ' in ' + B + u, sum: `${A}${u} ${OP} ${kTxt} =`, unit: B + u, val: totB, rel: 0.02, how: `${totA} ${OP} ${kTxt} = ${f2(totB)} ${B}${u}` });
   }
   return S;
@@ -391,13 +419,13 @@ function stepsCombo(it) {
 // left + right = 2 × width × height), then add. Cube: one face (side × side), then × 6. Area units: ÷ 6.4516 to convert after.
 function surfFaces(it) {
   const [L, W, H] = it.d;
-  if (it.d[0] === it.d[1] && it.d[1] === it.d[2]) return { cube: true, P: [{ nm: 'One face', a: L, b: L, k: 1, how: 'side × side' }], tot: 6 * L * L };
+  if (it.d[0] === it.d[1] && it.d[1] === it.d[2]) return { cube: true, P: [{ nm: 'One face', a: L, b: L, k: 1, how: 'side × side' }], tot: rd4(6 * L * L) };
   return { cube: false, P: [{ nm: 'Front + back', a: L, b: H, k: 2, how: '2 × length × height' }, { nm: 'Top + bottom', a: L, b: W, k: 2, how: '2 × length × width' },
-    { nm: 'Left + right sides', a: W, b: H, k: 2, how: '2 × width × height' }], tot: 2 * (L * H + L * W + W * H) };
+    { nm: 'Left + right sides', a: W, b: H, k: 2, how: '2 × width × height' }], tot: rd4(2 * (L * H + L * W + W * H)) };
 }
 function stepsSurf(it) {
   const m = method(), S = [], u0 = U(), { A, B, BW, OP, cv } = u0, F = surfFaces(it), P = F.P, [L, W, H] = it.d;
-  const rin = p => p.k * r2(cv(p.a)) * r2(cv(p.b)), facA = p => p.k * p.a * p.b;
+  const rin = p => p.k * r2(cv(p.a)) * r2(cv(p.b)), facA = p => rd4(p.k * p.a * p.b);
   const altTot = F.cube ? 6 * r2(rin(P[0])) : P.reduce((a, p) => a + r2(rin(p)), 0), totB = u0.cvN(F.tot, 2);   // totals add the rounded faces, as on paper
   const totL = 'Total surface area', totS = F.cube ? '6 × one face =' : 'add the three pairs =';
   if (m === 'first' || m === 'both') {
@@ -411,12 +439,35 @@ function stepsSurf(it) {
   }
   if (m === 'after' || m === 'both') {
     if (m === 'both') S.push({ head: 'Convert after' });
-    P.forEach((p, k) => S.push({ id: 'pc' + k, lbl: p.nm + ' in ' + A + '²', sum: (p.k === 2 ? '2 × ' : '') + `${p.a} ${A} × ${p.b} ${A} =`, unit: A + '²', val: facA(p), tol: 0.001,
+    P.forEach((p, k) => S.push({ id: 'pc' + k, lbl: p.nm + ' in ' + A + '²', sum: (p.k === 2 ? '2 × ' : '') + `${p.a} ${A} × ${p.b} ${A} =`, unit: A + '²', val: facA(p), tol: PT(),
       how: `${p.nm}: ${p.k === 2 ? '2 × ' : ''}${p.a} × ${p.b} = ${facA(p)} ${A}²` }));
-    S.push({ id: 'tc', lbl: totL + ' in ' + A + '²', sum: totS, unit: A + '²', val: F.tot, tol: 0.001,
+    S.push({ id: 'tc', lbl: totL + ' in ' + A + '²', sum: totS, unit: A + '²', val: F.tot, tol: PT(),
       how: F.cube ? `6 × ${facA(P[0])} = ${F.tot} ${A}²` : `${P.map(facA).join(' + ')} = ${F.tot} ${A}²` });
     S.push({ id: 'ta', lbl: totL + ' in ' + B + '²', sum: `${A}² ${OP} 6.4516 =`, unit: B + '²', val: totB, rel: 0.02, how: `${F.tot} ${OP} 6.4516 = ${f2(totB)} ${B}²` });
   }
+  return S;
+}
+// V19 (Rory): challenge: the total is given with every side but one. Area: missing = area ÷ the other side.
+// Volume: missing = volume ÷ (the other two multiplied). Surface area: the 2 faces without the missing side are 2 × p × q;
+// the other 4 faces wrap round it, so missing = (surface area − 2 × p × q) ÷ (2 × p + 2 × q). Then convert the side.
+function stepsChal(it) {
+  const u0 = U(), { A, B, BW, OP, cv } = u0, d = it.d, m = it.miss, nm = DN[m], k = d.filter((v, i) => i !== m), S = [], AW = A === 'cm' ? 'centimetres' : 'inches';
+  let side;
+  if (it.surf) {
+    const [p, q] = k, pq2 = rd4(2 * p * q), rest = rd4(it.tot - pq2), per = rd2(2 * p + 2 * q); side = rd2(rest / per);
+    S.push({ id: 'x1', lbl: 'The 2 faces without the ' + nm.toLowerCase(), sum: `2 × ${p} ${A} × ${q} ${A} =`, unit: A + '²', val: pq2, tol: 0.011, how: `2 × ${p} × ${q} = ${pq2} ${A}²` });
+    S.push({ id: 'x2', lbl: 'Area left for the other 4 faces', sum: `${it.tot} ${A}² − 2 faces =`, unit: A + '²', val: rest, tol: 0.011, how: `${it.tot} − ${pq2} = ${rest} ${A}²` });
+    S.push({ id: 'x3', lbl: 'Around those 4 faces', sum: `2 × ${p} ${A} + 2 × ${q} ${A} =`, unit: A, val: per, tol: 0.011, how: `2 × ${p} + 2 × ${q} = ${per} ${A}` });
+    S.push({ id: 'x4', lbl: 'Missing ' + nm.toLowerCase() + ' in ' + AW, sum: `area left ÷ around =`, unit: A, val: side, alt: d[m], tol: 0.011, how: `${rest} ÷ ${per} = ${f2(side)} ${A}` });
+  } else if (d.length === 2) {
+    side = rd2(it.tot / k[0]);
+    S.push({ id: 'x4', lbl: 'Missing ' + nm.toLowerCase() + ' in ' + AW, sum: `${it.tot} ${A}² ÷ ${k[0]} ${A} =`, unit: A, val: side, alt: d[m], tol: 0.011, how: `${it.tot} ÷ ${k[0]} = ${f2(side)} ${A}` });
+  } else {
+    const face = rd4(k[0] * k[1]); side = rd2(it.tot / face);
+    S.push({ id: 'x1', lbl: 'The other two sides multiplied', sum: `${k[0]} ${A} × ${k[1]} ${A} =`, unit: A + '²', val: face, tol: PT(), how: `${k[0]} × ${k[1]} = ${face} ${A}²` });
+    S.push({ id: 'x4', lbl: 'Missing ' + nm.toLowerCase() + ' in ' + AW, sum: `${it.tot} ${A}³ ÷ ${A}² =`, unit: A, val: side, alt: d[m], tol: 0.011, how: `${it.tot} ÷ ${face} = ${f2(side)} ${A}` });
+  }
+  S.push({ id: 'xc', lbl: nm + ' in ' + BW, sum: `the ${nm.toLowerCase()} ${OP} 2.54 =`, unit: B, val: cv(d[m]), alt: cv(side), tol: 0.011, how: `${f2(side)} ${OP} 2.54 = ${f2(cv(d[m]))} ${B}` });
   return S;
 }
 const ok = (s, raw) => { const v = parseFloat(String(raw).replace(',', '.')); if (!isFinite(v)) return false;
@@ -898,8 +949,8 @@ function surfNet(it) {
   o += fl(W, W, W, W + H) + fl(W + L, W, W + L, W + H) + fl(2 * W + L, W, 2 * W + L, W + H) + fl(W, W, W + L, W) + fl(W, W + H, W + L, W + H);
   o += `<text x="${nx}" y="${ny - 10}" font-size="14" font-weight="700" fill="#5b4b9a">The net (unfolded)</text>`;
   // key
-  const ky = ny + (H + 2 * W) * k + 24, key = cube ? [[sc ? sc[1] : 'ddd6fe', `All 6 faces: ${L}${u} × ${L}${u} each`]] :
-    [[C.fb, `Front + back: ${L}${u} × ${H}${u} each`], [C.tb, `Top + bottom: ${L}${u} × ${W}${u} each`], [C.lr, `Left + right: ${W}${u} × ${H}${u} each`]];
+  const q = i => DT(it, i), ky = ny + (H + 2 * W) * k + 24, key = cube ? [[sc ? sc[1] : 'ddd6fe', `All 6 faces: ${q(0)} × ${q(0)} each`]] :
+    [[C.fb, `Front + back: ${q(0)} × ${q(2)} each`], [C.tb, `Top + bottom: ${q(0)} × ${q(1)} each`], [C.lr, `Left + right: ${q(1)} × ${q(2)} each`]];
   key.forEach(([c, t], i) => { const yy = ky + i * 22; o += `<rect x="${nx}" y="${yy - 12}" width="16" height="16" fill="${c[0] === '#' ? c : '#' + c}" stroke="${OL}" stroke-width="1.2"/><text x="${nx + 22}" y="${yy + 1}" font-size="14" fill="#1b2a35">${t}</text>`; });
   return o;
 }
@@ -1004,17 +1055,17 @@ function draw(it) {
   } else if (d.length === 2) {
     const k = Math.min(S, 190 / d[1]), w = d[0] * k, hh = d[1] * k, x = 330 - w / 2, y = 175 - hh / 2;
     h += (ART2[it.name] || ((x, y, w, hh) => `<rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="4" fill="#cdbff3" stroke="${col}" stroke-width="2"/>`))(x, y, w, hh) +
-      dimBelow(x, x + w, y + hh, d[0] + ' ' + U().A) + dimLeft(y, y + hh, x, d[1] + ' ' + U().A);
+      dimBelow(x, x + w, y + hh, DT(it, 0)) + dimLeft(y, y + hh, x, DT(it, 1));
   } else if (it.surf) {                       // V15: the box (with its sizes) on the left, its net (6 faces unfolded) on the right
     const s = Math.min(30, 170 / (d[0] + d[1] * .5), 170 / (d[2] + d[1] * .5)), w = d[0] * s, hh = d[2] * s, dp = d[1] * s * .5, x = 150 - (w + dp) / 2, y = 185 - (hh - dp) / 2;
-    h += (it.col ? BOX([it.col.c[1], it.col.c[0], it.col.c[2]]) : STY[ART3[it.name] || 'plain'])(x, y, w, hh, dp) + dimBelow(x, x + w, y + hh, d[0] + ' ' + U().A) + dimLeft(y, y + hh, x, d[2] + ' ' + U().A) +
-      depthDim(x + w, y + hh, x + w + dp, y + hh - dp, d[1] + ' ' + U().A);
+    h += (it.col ? BOX([it.col.c[1], it.col.c[0], it.col.c[2]]) : STY[ART3[it.name] || 'plain'])(x, y, w, hh, dp) + dimBelow(x, x + w, y + hh, DT(it, 0)) + dimLeft(y, y + hh, x, DT(it, 2)) +
+      depthDim(x + w, y + hh, x + w + dp, y + hh - dp, DT(it, 1));
     h += surfNet(it);
   } else {
     const s = Math.min(40, 260 / (d[0] + d[1] * .5), 190 / (d[2] + d[1] * .5)), w = d[0] * s, hh = d[2] * s, dp = d[1] * s * .5, x = 300 - (w + dp) / 2, y = 175 - (hh - dp) / 2;   // front face at (x,y)
     h += STY[ART3[it.name] || 'plain'](x, y, w, hh, dp) +
-      dimBelow(x, x + w, y + hh, d[0] + ' ' + U().A) + dimLeft(y, y + hh, x, d[2] + ' ' + U().A);
-    h += depthDim(x + w, y + hh, x + w + dp, y + hh - dp, d[1] + ' ' + U().A);   // depth: along the receding edge, off to the right
+      dimBelow(x, x + w, y + hh, DT(it, 0)) + dimLeft(y, y + hh, x, DT(it, 2));
+    h += depthDim(x + w, y + hh, x + w + dp, y + hh - dp, DT(it, 1));   // depth: along the receding edge, off to the right
   }
   g.innerHTML = `<defs><marker id="a" viewBox="0 0 12 6" refX="12" refY="3" markerWidth="12" markerHeight="6" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.6 L12,3 L0,5.4 z" fill="#c2410c"/></marker></defs>
     <text x="16" y="34" font-size="22" font-weight="700" fill="#1b2a35">${it.name}</text>
@@ -1114,9 +1165,10 @@ function faceTex(T, nm, sub, bg, fg, fw, fh) {   // V17: the picture has the fac
 function buildSurf3(it) {   // V17 (Rory): a rectangular prism, drawn in proportion with its longest side 1 unit long
   const T = V3.T, V = (x, y, z) => new T.Vector3(x, y, z), u = ' ' + U().A, cc = it.col ? it.col.c : ['#ddd6fe', '#a78bfa', '#6d28d9'];
   const [Lr, Wr, Hr] = it.d, k = 1 / Math.max(Lr, Wr, Hr), L = Lr * k, W = Wr * k, H = Hr * k, a = L / 2, b = H / 2, c = W / 2;
+  const Q = v => it.chal && v === it.d[it.miss] ? '?' : v + u;   // V19: a challenge's missing side is ? on the faces too
   const inner = new T.MeshBasicMaterial({ color: 0xe5e7eb }), edgeM = new T.LineBasicMaterial({ color: 0x1f2937 });
   const face = (nm, shade, fw, fh, sw, sh) => { const g = new T.Group(), geo = new T.PlaneGeometry(fw, fh);
-    const front = new T.Mesh(geo, new T.MeshBasicMaterial({ map: faceTex(T, nm, `${sw}${u} × ${sh}${u}`, cc[shade], shade === 2 ? '#ffffff' : '#111827', fw, fh) }));
+    const front = new T.Mesh(geo, new T.MeshBasicMaterial({ map: faceTex(T, nm, `${Q(sw)} × ${Q(sh)}`, cc[shade], shade === 2 ? '#ffffff' : '#111827', fw, fh) }));
     const back = new T.Mesh(geo, inner); back.rotation.y = Math.PI;   // the inside of the box (seen from behind when unfolded)
     g.add(front, back, new T.LineSegments(new T.EdgesGeometry(geo), edgeM)); return g; };
   const root = new T.Group(), piv = {};
@@ -1128,9 +1180,9 @@ function buildSurf3(it) {   // V17 (Rory): a rectangular prism, drawn in proport
   const pt = hinge('top', V(0, b, c)), ft = face('Top', 0, L, W, Lr, Wr); ft.position.set(0, 0, -c); ft.rotation.x = -Math.PI / 2; pt.add(ft);
   const pd = hinge('bottom', V(0, -b, c)), fd = face('Bottom', 0, L, W, Lr, Wr); fd.position.set(0, 0, -c); fd.rotation.x = Math.PI / 2; pd.add(fd);
   const dims = new T.Group(), dl = [new T.Group(), new T.Group(), new T.Group()], o = .2; dims.add(...dl);
-  dim3(T, dl[0], V(-a, -b, c), V(a, -b, c), V(0, -o * .7, o * .7), Lr + u, 1.25);   // length, along the bottom front edge
-  dim3(T, dl[1], V(-a, -b, c), V(-a, b, c), V(-o, 0, 0), Hr + u, 1.25);            // height, up the front left edge
-  dim3(T, dl[2], V(a, -b, c), V(a, -b, -c), V(o, -o * .4, 0), Wr + u, 1.25);       // width, back along the bottom right edge
+  dim3(T, dl[0], V(-a, -b, c), V(a, -b, c), V(0, -o * .7, o * .7), it.chal && it.miss === 0 ? '?' : Lr + u, 1.25);   // length, along the bottom front edge
+  dim3(T, dl[1], V(-a, -b, c), V(-a, b, c), V(-o, 0, 0), it.chal && it.miss === 2 ? '?' : Hr + u, 1.25);            // height, up the front left edge
+  dim3(T, dl[2], V(a, -b, c), V(a, -b, -c), V(o, -o * .4, 0), it.chal && it.miss === 1 ? '?' : Wr + u, 1.25);       // width, back along the bottom right edge
   v3dispose(); const sc = new T.Scene(); sc.add(root, dims); V3.scene = sc;
   V3.surf = { piv, dims, dl, f: 0, to: 0, a: null, L, W, H }; setFold(0);
   V3.ctl.minDistance = 1.4; V3.ctl.maxDistance = 9;
@@ -1185,9 +1237,9 @@ async function build3(it) {
   } else if (d.length === 3) {
     const [L, W, H] = d; s = Math.max(L, W, H); const o = s * .16;
     const box = await boxMesh(T, ART3[it.name] || 'plain', L, H, W); box.position.set(0, H / 2, 0); obj.add(box);
-    dim3(T, dims, V(-L / 2, 0, W / 2), V(L / 2, 0, W / 2), V(0, 0, o), L + u, s);
-    dim3(T, dims, V(-L / 2, 0, W / 2), V(-L / 2, H, W / 2), V(-o, 0, 0), H + u, s);
-    dim3(T, dims, V(L / 2, 0, W / 2), V(L / 2, 0, -W / 2), V(o, 0, 0), W + u, s);
+    dim3(T, dims, V(-L / 2, 0, W / 2), V(L / 2, 0, W / 2), V(0, 0, o), DT(it, 0), s);
+    dim3(T, dims, V(-L / 2, 0, W / 2), V(-L / 2, H, W / 2), V(-o, 0, 0), DT(it, 2), s);
+    dim3(T, dims, V(L / 2, 0, W / 2), V(L / 2, 0, -W / 2), V(o, 0, 0), DT(it, 1), s);
   } else if (it.combo) {   // V13: flat combined shapes as a thin slab
     const c2 = combo2(it); s = Math.max(c2.Wt, c2.Ht); const t = s * .05, o = s * .14, Wt = c2.Wt, Ht = c2.Ht, up = ([x, y]) => [x, Ht - y];
     const hole = c2.A === 'hole2' ? [[c2.cut.x, c2.cut.y], [c2.cut.x, c2.cut.y + c2.cut.h], [c2.cut.x + c2.cut.w, c2.cut.y + c2.cut.h], [c2.cut.x + c2.cut.w, c2.cut.y]].map(up) : null;
@@ -1198,8 +1250,8 @@ async function build3(it) {
     const [a, b] = d; s = Math.max(a, b); const t = s * .05, o = s * .14;
     const art = ART2[it.name] || ((x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#cdbff3"/>`);
     const m = await slab(T, [[0, 0], [a, 0], [a, b], [0, b]], art(0, 0, a * PX, b * PX), a, b, t); m.position.set(-a / 2, 0, b / 2); obj.add(m);
-    dim3(T, dims, V(-a / 2, t, b / 2), V(a / 2, t, b / 2), V(0, 0, o), a + u, s);
-    dim3(T, dims, V(-a / 2, t, b / 2), V(-a / 2, t, -b / 2), V(-o, 0, 0), b + u, s);
+    dim3(T, dims, V(-a / 2, t, b / 2), V(a / 2, t, b / 2), V(0, 0, o), DT(it, 0), s);
+    dim3(T, dims, V(-a / 2, t, b / 2), V(-a / 2, t, -b / 2), V(-o, 0, 0), DT(it, 1), s);
   }
   if (tok !== V3.tok) return;   // a newer object was asked for while the pictures were being made
   v3dispose(); const sc = new T.Scene(); sc.add(obj, dims); V3.scene = sc;
@@ -1252,32 +1304,33 @@ function paintTabs() {
 }
 const nextOpen = () => { const n = items.length; for (let k = 1; k <= n; k++) { const i = (cur + k) % n; if (!items[i].done) return i; } return -1; };
 function newRound() {
-  ML.paint(LEVEL); document.querySelectorAll('[data-topic]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.topic === LEVEL)));   // V18 (Rory): the row says Distance / Area / Volume, not 10 / 10+ / 10++
+  ML.paint(DIFF); document.querySelectorAll('[data-topic]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.topic === topicName())));   // V19: Topic row + Level row (10 / 10+ / 10++ inside each topic)
+  $('chalRow').style.display = LEVEL === 1 ? 'none' : ''; $('chalBtn').setAttribute('aria-pressed', String(CHAL));
   window.MLabToolSuffix = suffix();
   if (LEVEL === 1 && V3.on) V3.on = false;
   paintViewbar();
-  $('shapeRow').style.display = LEVEL === 1 ? 'none' : '';
-  $('surfBtn').style.display = LEVEL === 2 ? '' : 'none';   // V15: surface area is an Area (10+) shape
-  document.querySelectorAll('[data-shape]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.shape === (SHAPE === 'surf' && LEVEL !== 2 ? 'one' : SHAPE))));
+  $('shapeRow').style.display = LEVEL === 1 || surf() || CHAL ? 'none' : '';
+  document.querySelectorAll('[data-shape]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.shape === SHAPE)));
   document.querySelectorAll('[data-dir]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.dir === DIR)));
   { const hs = document.querySelector('#howTo summary'); if (hs) hs.textContent = DIR === 'in2cm' ? 'How to convert inches to centimetres' : 'How to convert centimetres to inches'; }
   $('stage').setAttribute('aria-label', 'The object with its measurements in ' + (DIR === 'in2cm' ? 'inches' : 'centimetres'));
   document.querySelectorAll('[data-m]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === prMethod)));
-  $('methodRow').style.display = LEVEL === 1 ? 'none' : '';
+  $('methodRow').style.display = LEVEL === 1 || CHAL ? 'none' : '';
   items = makeRound(); cur = 0; ended = false; $('summary').classList.add('hidden'); $('summary').innerHTML = ''; show();
   // V17 (Rory): every shape opens in 3D (Levels 10+ and 10++); Flat drawing is one tap away and stays chosen until 3D view is pressed
   if (LEVEL > 1 && !V3.on && !V3.flat && $('v3msg').dataset.err !== '1') setView(true);
   else if (LEVEL === 1 && V3.on) setView(false);
   $('teach').hidden = !surf();
 }
+const chalTxt = it => ` <span class="tset" style="background:#fef3c7;color:#92400e">${it.surf ? 'Surface area' : it.d.length === 2 ? 'Area' : 'Volume'} = ${it.tot} ${U().A}${it.d.length === 2 || it.surf ? '²' : '³'} · find the missing ${DN[it.miss].toLowerCase()}</span>`;
 function show(review) {
   const it = items[cur], S = steps(it); reviewing = !!review;
   draw(it); paintTabs();
-  const badge = TM.mode === 'test' && LEVEL > 1 ? ` <span class="tmBanner">${TM.test.label}</span>` : TM.mode === 'test' ? ' <span class="tmBanner">Test</span>' : '';
-  $('task').innerHTML = it.surf ? `<span class="swatch" style="background:${it.col.c[1]}"></span>Object ${cur + 1} of ${items.length}: a rectangular prism, ${it.d[0]} × ${it.d[1]} × ${it.d[2]} ${U().A}${TEACH_SET ? ' <span class="tset">Your teacher\'s set</span>' : ''}${badge}`
-    : `Object ${cur + 1} of ${items.length}: ${it.name}${badge}`;
+  const badge = TM.mode === 'test' && LEVEL > 1 ? ` <span class="tmBanner">${CHAL ? 'Challenge test' : TM.test.label}</span>` : TM.mode === 'test' ? ' <span class="tmBanner">Test</span>' : '';
+  $('task').innerHTML = it.surf ? `<span class="swatch" style="background:${it.col.c[1]}"></span>Object ${cur + 1} of ${items.length}: a rectangular prism, ${it.chal ? DT(it, 0) + ' × ' + DT(it, 1) + ' × ' + DT(it, 2) + chalTxt(it) : `${it.d[0]} × ${it.d[1]} × ${it.d[2]} ${U().A}`}${TEACH_SET ? ' <span class="tset">Your teacher\'s set</span>' : ''}${badge}`
+    : `Object ${cur + 1} of ${items.length}: ${it.name}${it.chal ? chalTxt(it) : ''}${badge}`;
   { const ht = document.getElementById('howTo'); if (ht) { ht.hidden = TM.mode === 'test'; if (ht.hidden) ht.open = false; } }   // V3: no formulas or how-to in a test
-  { const toCm = DIR === 'in2cm', aft = method() === 'after' || method() === 'both';
+  { const toCm = DIR === 'in2cm', aft = !CHAL && (method() === 'after' || method() === 'both');
     $('facts').innerHTML = '<span class="fact">1 in = 2.54 cm</span>' + (aft ? (LEVEL === 2 ? '<span class="fact">1 in² = 6.4516 cm²</span>' : '<span class="fact">1 in³ = 16.387 cm³</span>') : '') + '<span class="fact">Round ' + (toCm ? 'centimetres' : 'inches') + ' to 2 decimal places</span>'; }
   $('work').innerHTML = S.map(s => s.head ? `<div class="whead">${s.head}</div>` :
     `<div class="wrow"><span class="wl">${s.lbl}</span><span class="sum">${TM.mode === 'test' ? '' : s.sum}</span><input data-s="${s.id}" inputmode="decimal" autocomplete="off" aria-label="${s.lbl}"><span>${s.unit}</span><span class="tag"></span></div>`).join('') +
@@ -1323,7 +1376,7 @@ function hint() {
   $('feedback').textContent = 'Hint: ' + s.how + '. This object now scores 0; carry on with the next step.'; $('feedback').className = 'bad';
 }
 function endRound() {
-  const title = TM.mode === 'test' ? (LEVEL > 1 ? TM.test.label : 'Test') : 'Practice round';
+  const title = TM.mode === 'test' ? (CHAL ? 'Challenge test' : LEVEL > 1 ? TM.test.label : 'Test') : 'Practice round';
   items.forEach(it => { it.right = steps(it).filter(s => !s.head).pop(); });
   MLabResults({ summary: $('summary'), items, title,
     again: newRound, againLabel: TM.mode === 'test' ? 'Take the test again' : 'New round (new sizes)',
@@ -1333,18 +1386,26 @@ function endRound() {
     onReview: on => { if (!on) { reviewing = false; } } });
   MLabSession.roundDone(items, $('summary'));
   const score = items.reduce((a, x) => a + x.points, 0), hints = items.filter(x => x.hinted).length;
-  if (score >= items.length * .8 && !hints && LEVEL < 3 && !TEACH_SET) { const b = document.createElement('button'); b.id = 'nextLevel'; b.type = 'button';
-    b.textContent = 'Go to Level ' + ML.label(LEVEL + 1) + ' ▶'; b.onclick = () => setLevel(LEVEL + 1); $('summary').append(b); }
-  try { localStorage.setItem('avc-pass-' + LEVEL, '1'); } catch (e) {}
+  if (score >= items.length * .8 && !hints && DIFF < 3 && !TEACH_SET) { const b = document.createElement('button'); b.id = 'nextLevel'; b.type = 'button';
+    b.textContent = 'Go to Level ' + ML.label(DIFF + 1) + ' ▶'; b.onclick = () => setDiff(DIFF + 1); $('summary').append(b); }
+  try { localStorage.setItem('avc-pass-' + topicName() + '-' + DIFF + (CHAL ? '-c' : ''), '1'); } catch (e) {}
 }
-function setLevel(l) { LEVEL = l; const q = []; if (l > 1) q.push(ML.query(l, 'area-volume').slice(1)); if (l > 1 && shapeQ()) q.push(shapeQ()); if (DIR === 'in2cm') q.push('dir=in');
-  history.replaceState(null, '', location.pathname + (q.length ? '?' + q.join('&') : '')); newRound(); }
-document.querySelectorAll('[data-level],[data-topic]').forEach(b => b.onclick = () => setLevel(+(b.dataset.level || b.dataset.topic)));
+// V19: the address always says the topic and the level, so a link opens exactly this
+function writeUrl() {
+  const q = ['topic=' + topicName(), ML.query(DIFF, 'area-volume').slice(1)];
+  if (combo()) q.push(shapeQ()); if (CHAL && LEVEL > 1) q.push('challenge=1'); if (DIR === 'in2cm') q.push('dir=in');
+  if (surf() && TEACH_SET) { const m = location.search.match(/[?&]((?:prisms|cubes)=[^&]+)/i); if (m) q.push(m[1]); }
+  history.replaceState(null, '', location.pathname + '?' + q.join('&'));
+}
+function setTopic(t) { LEVEL = { distance: 1, area: 2, surface: 2, volume: 3 }[t]; if (t === 'surface') SHAPE = 'surf'; else if (SHAPE === 'surf') SHAPE = 'one';
+  if (LEVEL === 1) CHAL = false; writeUrl(); newRound(); }
+function setDiff(n) { DIFF = n; writeUrl(); newRound(); }
+document.querySelectorAll('[data-topic]').forEach(b => b.onclick = () => setTopic(b.dataset.topic));
+document.querySelectorAll('[data-level]').forEach(b => b.onclick = () => setDiff(+b.dataset.level));
+$('chalBtn').onclick = () => { CHAL = !CHAL && LEVEL > 1; if (CHAL && combo()) SHAPE = 'one'; writeUrl(); newRound(); };
 document.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { prMethod = b.dataset.m; try { localStorage.setItem('avc-method', prMethod); } catch (e) {} newRound(); });
-document.querySelectorAll('[data-dir]').forEach(b => b.onclick = () => { DIR = b.dataset.dir; try { localStorage.setItem('avc-dir', DIR); } catch (e) {}
-  const u = new URL(location.href); if (DIR === 'in2cm') u.searchParams.set('dir', 'in'); else u.searchParams.delete('dir'); history.replaceState(null, '', u.pathname + u.search.replace(/%2B/g, '+')); newRound(); });
-document.querySelectorAll('[data-shape]').forEach(b => b.onclick = () => { SHAPE = b.dataset.shape; try { localStorage.setItem('avc-shape', SHAPE); } catch (e) {}
-  const u = new URL(location.href); if (shapeQ()) u.searchParams.set('shape', shapeQ().slice(6)); else u.searchParams.delete('shape'); history.replaceState(null, '', u.pathname + u.search.replace(/%2B/g, '+')); newRound(); });
+document.querySelectorAll('[data-dir]').forEach(b => b.onclick = () => { DIR = b.dataset.dir; try { localStorage.setItem('avc-dir', DIR); } catch (e) {} writeUrl(); newRound(); });
+document.querySelectorAll('[data-shape]').forEach(b => b.onclick = () => { SHAPE = b.dataset.shape; try { localStorage.setItem('avc-shape', SHAPE); } catch (e) {} writeUrl(); newRound(); });
 // ---------- V16 (Rory): a teacher's own set of cubes, from a CSV file or pasted rows, carried in the link (nothing is stored anywhere) ----------
 const TPL = 'shape,length,width,height,unit\r\nprism,8,5,4,cm\r\nprism,10,6,3.5,cm\r\ncube,6,,,cm\r\n';
 $('tplBtn').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([TPL], { type: 'text/csv' })); a.download = 'surface-area-prisms-template.csv'; document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); };

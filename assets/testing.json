@@ -1,10 +1,10 @@
 [
   {
-    "id": "mlab-area-volume-v18",
+    "id": "mlab-area-volume-v19",
     "date": "Dec 7",
-    "title": "Area & volume V18: Topic row (Distance, Area, Volume) replaces Level 10 / 10+ / 10++",
-    "url": "/measurement/area-volume/?level=10pp",
-    "note": "The row that said Level 10 / 10+ / 10++ now says Topic: Distance / Area / Volume, since each button changes the topic. The Level chip at the top still shows 10, 10+ or 10++ for teachers."
+    "title": "Area & volume V19: pick the topic on Home, 3 levels in each, Challenge (missing side)",
+    "url": "/measurement/area-volume/",
+    "note": "1) Open the plain address: pick Distance, Area, Surface area or Volume. 2) Inside a topic there's no way to jump to another one; press Home to change topics. 3) Level 10 = whole numbers, 10+ = one decimal place, 10++ = two decimal places, in every topic. 4) Challenge: missing side gives the area / surface area / volume and every side but one (shown as ?); find it, then convert it. Not in Distance."
   },
   {
     "id": "mlab-area-volume-v17",
