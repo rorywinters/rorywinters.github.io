@@ -76,7 +76,7 @@ Part 5 · Make it solid and run again
 5D · Scale 10 + safety floor | City: Scale 10 · 10 · 10 · Location 2010 · −530 · 160 | Quick Add → Shapes → Cube · SafetyFloor · Location 2010 · −530 · −500 · Scale 1000 · 1000 · 1 · Ramp: Cube · Location 650 · −5650 · −230 · Pitch 14 · Scale 30 · 8 · 0.5 · Front view check: low end on the floor, high end at the street · M_SafetyOrange floor (Hex sRGB FF6A00) · M_RampYellow ramp (Hex sRGB FFD400)
 5E · Loose pieces | Run to one · bump and jump | Esc · click a rock: whole city selected · meteors hang still
 Part 6 · Find your way
-6A · Glow material | CityJB folder → + Add → Material M_Beacon | Vector Parameter Colour × 20 → Emissive Color · Save
+6A · Glow material | CityJB folder → + Add → Material M_Beacon | Vector Parameter Colour × 5 → Emissive Color · Save
 6B · Five colours | Right-click M_Beacon → Create Material Instance ×5 | Hex sRGB: MI_North red E02020 · MI_South blue 2060FF · MI_East green 20C040 · MI_West yellow FFD400 · MI_Goal purple 9030E0
 6C · Four beacons | Viewport → Top · Quick Add → Shapes → Cylinder | Scale 15 · 15 · 1300 · one past each side of the city · drag on its colour
 6D · Goal beacon | One purple cylinder deep in the streets | Scale 10 · 10 · 500 · hide it well
@@ -354,16 +354,16 @@ In Unreal there's no real north, so this lesson calls the direction of the red *
 | Material node | Setting |
 | --- | --- |
 | Vector Parameter | Name **Colour** · Default Value Hex sRGB `FFFFFF` (white) |
-| Multiply | B box on the node = **20** |
+| Multiply | B box on the node = **5** |
 | Connections | Colour → Base Color · Colour → Multiply A · Multiply → Emissive Color |
 
 1. In the **Content Drawer** ![Content Drawer button](../../assets/unreal/icon-content-drawer.png), open the **CityJB** folder, click **+ Add** ![+ Add button: a green plus sign](../../assets/unreal/icon-cd-add.png) and choose **Material** ![Material icon](../../assets/unreal/icon-add-material.png). Name it `M_Beacon` and double-click it. The Material Editor opens.
 2. Right-click an empty spot in the **graph** (the dark grid background), type `vector parameter` and click **VectorParameter**. Name it `Colour`, and in its **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) click the **Default Value** colour box, then in the **Hex sRGB** box type `FFFFFF` (white; click the code to copy it) and press **Enter**, then **OK**.
    ![The Colour Vector Parameter node with a white Default Value and pins RGB, R, G, B, A, RGBA, to the left of the M_Beacon node](../../assets/unreal/shots/m-beacon-colour-param-white.png)
-3. Right-click an empty spot in the graph again, type `multiply` in the search box at the top of the menu and click **Multiply** (under **Math**) (**Shortcut:** hold **M** and left-click the graph). If the search finds nothing, untick **Context Sensitive** (top right of the menu) and try again. On the node, click in the **B** box (it reads **1.0**), type `20` and press **Enter**. Leave **A** at 0.0: the Colour wire plugs into A. This makes the colour glow brightly.
+3. Right-click an empty spot in the graph again, type `multiply` in the search box at the top of the menu and click **Multiply** (under **Math**) (**Shortcut:** hold **M** and left-click the graph). If the search finds nothing, untick **Context Sensitive** (top right of the menu) and try again. On the node, click in the **B** box (it reads **1.0**), type `5` and press **Enter**. Leave **A** at 0.0: the Colour wire plugs into A. This makes the colour glow. (Higher, like 20, glows brighter but washes the colour out to a pale peach.)
    ![The new Multiply node: A box reading 0.0, B box reading 1.0, and its output pin on the right](../../assets/unreal/shots/multiply-node-a-b.png)
 4. Drag from the **Colour** node's white output pin to **Base Color** on the big M_Beacon node. Drag from the same pin to **A** on the Multiply node, then drag from the Multiply output to **Emissive Color**.
-   ![M_Beacon wired: Colour RGB to Base Color and to Multiply A, Multiply B 20.0, Multiply output to Emissive Color](../../assets/unreal/shots/m-beacon-wired.png)
+   ![M_Beacon wired: Colour RGB to Base Color and to Multiply A, Multiply B (20.0 here; use 5), Multiply output to Emissive Color](../../assets/unreal/shots/m-beacon-wired.png)
 5. Click **Save** (top-left) and close the Material Editor.
 
 - [ ] M_Beacon is in the CityJB folder and its preview ball glows white
@@ -454,6 +454,7 @@ Optional:
 | The character starts somewhere strange | Someone moved **PlayerStart** ![PlayerStart icon](../../assets/unreal/icon-outliner-player-start.png). Double-click it in the Outliner and move it back into the arena. |
 | The city is all grey | That's how this city was made. Models with plain colours or image textures in Blender bring them along. |
 | Lost in the viewport after zooming or moving | In the **Outliner** ![Outliner icon: three lines like a list](../../assets/unreal/icon-outliner-tab.png), double-click **cityJB**: the camera flies back to the city (Shortcut: click it, then **F** over the viewport). In a flat map view? Click **Top** and choose **Perspective** ![Perspective drop-down: a movie camera](../../assets/unreal/icon-vp-perspective.png). Zooming too far each time? Set the **camera speed** (camera icon, top-right of the viewport) to about **10**. |
-| The beacons don't glow | In M_Beacon, check the Multiply goes into **Emissive Color** and its B box reads 20, then **Save**. |
+| The beacons don't glow | In M_Beacon, check the Multiply goes into **Emissive Color** and its B box reads 5, then **Save**. |
+| The beacons look pale, not their colour | The Multiply's B is too high. Set it to `5` in M_Beacon and **Save**. |
 | The camera jumps in close in narrow streets | That's normal: it moves in so a wall doesn't block your view. |
 | Play is slow or jerky | Close other programs. The amber collision setting is fine for one city, but don't add many copies. |
