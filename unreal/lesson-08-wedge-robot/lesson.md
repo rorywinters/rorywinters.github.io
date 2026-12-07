@@ -474,7 +474,7 @@ Add shapes to the level and make the robot shove them, driving forward or backwa
 | **Shape** | Cube |
 | **Place** | A little in front of the robot |
 
-1. On the main toolbar, click the **Quick Add** button (the cube with a +), then **Shapes → Cube**. Move it a little in front of the robot.
+1. On the main toolbar, click the **Quick Add** ![Quick Add button: a grey cube with a green plus](../../assets/unreal/icon-quick-add.png) button (the cube with a +), then **Shapes → Cube**. Move it a little in front of the robot.
 2. Press **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png) and drive into the cube. The robot stops dead at the cube, and the cube doesn't move.
 
 ★ **If your robot goes through the floor:**

@@ -1,5 +1,12 @@
 [
   {
+    "id": "unreal-city-ramp-location",
+    "date": "Dec 7",
+    "title": "Unreal city lesson: ramp has your Location numbers, F2 to rename",
+    "url": "/unreal/city-from-blender/",
+    "note": "Part 5D: the ramp row now has Location 650, −5650, −230 (from your screenshot), with the screenshot under the step; the drag / Snap to Floor steps are gone. Rename steps say Shortcut: F2."
+  },
+  {
     "id": "mlab-area-volume-v19",
     "date": "Dec 7",
     "title": "Area & volume V19: pick the topic on Home, 3 levels in each, Challenge (missing side)",
