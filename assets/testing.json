@@ -1,5 +1,12 @@
 [
   {
+    "id": "mlab-area-volume-v17",
+    "date": "Dec 7",
+    "title": "Area & volume V17: start screen, rectangular prisms, 3D for every shape, decimals at 10++",
+    "url": "/measurement/area-volume/",
+    "note": "1) Open the plain address (or press Home): you get a start screen with Distance, Area, Surface area and Volume. 2) Surface area: rectangular prisms now, all three sides different, drawn in proportion; turn it and Unfold into the net. 3) Every shape at Levels 10+ and 10++ opens in 3D (try the podium); Flat drawing is one tap away. 4) Level 10++ sizes have one decimal place. 5) No side is ever 1. 6) Teacher panel takes prism rows (prism,8,5,4,cm) and cube rows."
+  },
+  {
     "id": "mlab-area-volume-v16",
     "date": "Dec 7",
     "title": "Surface area V16: turning cube, unfold into net, teacher's own cubes",

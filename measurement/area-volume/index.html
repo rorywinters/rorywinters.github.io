@@ -1,15 +1,24 @@
 <!DOCTYPE html>
-<!-- MEASUREMENT LAB - AREA & VOLUME CONVERSIONS - V16 (test version for Rory) -->
+<!-- MEASUREMENT LAB - AREA & VOLUME CONVERSIONS - V17 (test version for Rory) -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico?v=3d" sizes="any">
-<title>Measurement Lab — Area &amp; volume conversions (V16)</title>
+<title>Measurement Lab — Area &amp; volume conversions (V17)</title>
 <link rel="stylesheet" href="../common/lab.css?v=10">
 <!-- V12: Three.js (local copy) for the 3D view; only loaded when "3D view" is pressed -->
 <script type="importmap">{ "imports": { "three": "../../assets/three/three.module.min.js" } }</script>
 <style>
+/* V17 (Rory): start screen: the plain address (and Home) asks Distance, Area or Volume */
+#avcStart{position:fixed;inset:0;z-index:50;background:#f3f7fa;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
+#avcStart[hidden]{display:none}
+#avcStart .avcBox{max-width:460px;width:100%;text-align:center}
+#avcStart h2{margin:0 0 4px;font-size:1.5rem}#avcStart p{margin:0 0 14px;color:#4b5563}
+#avcStart .avcBig{display:block;margin:10px 0;padding:16px;border-radius:12px;background:#2563eb;color:#fff;text-decoration:none;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+#avcStart .avcBig b{display:block;font-size:1.35rem}#avcStart .avcBig span{font-size:.9rem;opacity:.9}
+#avcStart .avcSub{margin-left:28px;background:#7c3aed;padding:12px}
+#avcStart .avcBig:hover{filter:brightness(1.1)}
 .pic{background:linear-gradient(#fbfdff,#e7eff5);border:1px solid var(--line);border-radius:10px;padding:6px}
 .pic svg{display:block;width:100%;height:clamp(180px,34vh,320px)}
 .fact{display:inline-block;background:#eef6ff;border:1px solid #bcd7f0;color:#0c4a75;border-radius:8px;padding:3px 9px;font-weight:600;font-size:.92rem;margin:2px 4px 2px 0}
@@ -63,6 +72,16 @@
   <span class="chip" id="scoreChip">Score 0 / 10</span>
 </div>
 <main>
+  <div id="avcStart" hidden role="dialog" aria-label="Choose what to practise">
+    <div class="avcBox">
+      <h2>What do you want to practise?</h2>
+      <p>Change centimetres to inches (or inches to centimetres).</p>
+      <a class="avcBig" href="?level=10&amp;shape=single"><b>Distance</b><span>A single length · Level 10</span></a>
+      <a class="avcBig" href="?level=10p&amp;shape=single"><b>Area</b><span>Rectangles, then combined shapes · Level 10+</span></a>
+      <a class="avcBig avcSub" href="?level=10p&amp;shape=surface"><b>Surface area</b><span>Rectangular prisms you can turn and unfold · Level 10+</span></a>
+      <a class="avcBig" href="?level=10pp&amp;shape=single"><b>Volume</b><span>Boxes, then combined boxes · Level 10++</span></a>
+    </div>
+  </div>
   <div class="pic"><svg id="stage" role="img" aria-label="The object with its measurements in centimetres" viewBox="0 0 600 320" xmlns="http://www.w3.org/2000/svg"></svg>
     <div id="v3" class="v3" hidden aria-label="3D view of the object: drag to turn it, pinch or scroll to zoom"></div>
     <div class="viewbar" id="viewbar"><button type="button" id="v3on">3D view</button><button type="button" id="v3off">Flat drawing</button><span id="surfViews" hidden><button type="button" data-cam="iso">Corner</button><button type="button" data-cam="front">Front</button><button type="button" data-cam="top">Top</button><button type="button" data-cam="side">Side</button><button type="button" id="foldBtn" class="primary">Unfold into the net</button></span><button type="button" id="v3reset" hidden>Reset view</button><span class="v3msg" id="v3msg"></span></div></div>
@@ -89,14 +108,14 @@
     <div id="breakdown" class="hidden"></div>
     <div id="summary" class="hidden" style="margin-top:6px"></div>
     <details id="teach" hidden style="margin-top:6px">
-      <summary>For teachers: make your own set of cubes</summary>
+      <summary>For teachers: make your own set of rectangular prisms</summary>
       <div class="teachIn">
-        <p>Make a CSV file with one cube per row, up to 10 rows. In Excel use <b>File → Save As → CSV</b>; in Google Sheets use <b>File → Download → CSV</b>. Or type the rows into the box below. For now it takes <b>cubes only</b>. Boxes and other shapes will come later.</p>
+        <p>Make a CSV file with one rectangular prism per row, up to 10 rows. In Excel use <b>File → Save As → CSV</b>; in Google Sheets use <b>File → Download → CSV</b>. Or type the rows into the box below.</p>
         <pre>shape,length,width,height,unit
-cube,4,4,4,cm
-cube,6,,,cm
-cube,2.5,,,cm</pre>
-        <p>You can leave width and height blank for a cube. Use one unit for the whole set: <b>cm</b> (students change to inches) or <b>in</b> (students change to centimetres). Sizes can have up to 2 decimal places.</p>
+prism,8,5,4,cm
+prism,10,6,3.5,cm
+cube,6,,,cm</pre>
+        <p>Each row is <b>prism</b> (or box) with its length, width and height. A <b>cube</b> is a prism with all three sides the same, so you can leave its width and height blank. Use one unit for the whole set: <b>cm</b> (students change to inches) or <b>in</b> (students change to centimetres). Sizes can have up to 2 decimal places.</p>
         <div class="teachRow"><button type="button" id="tplBtn">Download the template</button><label class="fileBtn">Open a CSV file<input type="file" id="csvFile" accept=".csv,text/csv,text/plain"></label></div>
         <textarea id="csvTxt" rows="6" spellcheck="false" placeholder="…or paste or type the rows here"></textarea>
         <div class="teachRow"><button type="button" id="csvGo" class="primary">Check and make the link</button></div>
@@ -117,14 +136,15 @@ cube,2.5,,,cm</pre>
     </details>
   </div>
 </main>
-<footer>V16 · Test version. New in V16: Surface area is cubes only for now, named Object 1, 2, 3 …, each a different colour from the one before. The cube opens in 3D: drag to turn it, use Corner / Front / Top / Side, or Unfold into the net. Teachers can make their own set of cubes from a CSV file and get a link to post. V15: the Math section is split into Distance (Level 10), Area (Level 10+) and Volume (Level 10++), and Area has a new Surface area shape: cubes and boxes, shown unfolded as a net. V14: the piece on top is a rectangular prism, never a single cube; some boxes have two equal cubes on top (at most one per round). Every object has its own drawing; Levels 10+ and 10++ have a 3D view you can turn and zoom. Level 10: lengths. Level 10+: area of a rectangle. Level 10++: volume of a box. Shape: Combined joins two parts (or two equal side parts) in many ways; Combined+ is harder: three different parts, and shapes with a part cut out (main − cut-out). Change: cm → in or in → cm. Whole numbers under 10. Manitoba Grade 10 Introduction to Applied and Pre-Calculus Mathematics, 10I.M.2 and 10I.M.3.</footer>
+<footer>V17 · Test version. New in V17: Level 10++ sizes have one decimal place; no side is ever 1; a start screen asks Distance, Area (or Surface area) or Volume, and Home goes there; every shape at Levels 10+ and 10++ opens in 3D; Surface area uses rectangular prisms (length, width and height all different, shortest side at least 3 and at least a third of the longest), drawn in proportion in 3D, and teachers can list prisms (or cubes) in their CSV. V16: Surface area was cubes only, named Object 1, 2, 3 …, each a different colour from the one before. The cube opens in 3D: drag to turn it, use Corner / Front / Top / Side, or Unfold into the net. Teachers can make their own set of cubes from a CSV file and get a link to post. V15: the Math section is split into Distance (Level 10), Area (Level 10+) and Volume (Level 10++), and Area has a new Surface area shape: cubes and boxes, shown unfolded as a net. V14: the piece on top is a rectangular prism, never a single cube; some boxes have two equal cubes on top (at most one per round). Every object has its own drawing; Levels 10+ and 10++ have a 3D view you can turn and zoom. Level 10: lengths. Level 10+: area of a rectangle. Level 10++: volume of a box. Shape: Combined joins two parts (or two equal side parts) in many ways; Combined+ is harder: three different parts, and shapes with a part cut out (main − cut-out). Change: cm → in or in → cm. Whole numbers under 10. Manitoba Grade 10 Introduction to Applied and Pre-Calculus Mathematics, 10I.M.2 and 10I.M.3.</footer>
 <script src="../common/levels.js?v=6"></script>
 <script src="../common/session.js?v=7"></script>
 <script src="../common/testmode.js?v=2"></script>
 <script src="../common/results.js?v=2"></script>
 <script>
 // ==========================================================
-//  MEASUREMENT LAB - AREA & VOLUME CONVERSIONS - V16
+//  MEASUREMENT LAB - AREA & VOLUME CONVERSIONS - V17
+//  V17 (Rory): Surface area = rectangular prisms (all sides different, shortest >= 3 and >= a third of the longest), in proportion in 3D; teacher CSV takes prism/cube rows -> ?prisms=8x5x4,...
 //  V16 (Rory): Surface area = cubes only for this test, Object 1..10 (no real-life names), no two colours in a row the same.
 //    Opens in 3D: orbit, Corner / Front / Top / Side, Unfold into the net (hinged faces). Teacher CSV -> ?cubes=4,6,2.5[&dir=in] link.
 //  V15 (Rory): Math section split into Distance (Level 10), Area (10+) and Volume (10++).
@@ -167,7 +187,7 @@ const TWO_C = [['L-shaped sticker', 'L', 1, 6, 9, 5, 8, 2, 4, 2, 3], ['Game L bl
   ['Step template', 'L', 1, 6, 9, 5, 8, 2, 4, 2, 4], ['Two buildings side by side', 'side', 1, 3, 5, 6, 9, 3, 5, 3, 5], ['Bar graph (two bars)', 'side', 1, 2, 3, 5, 9, 2, 3, 2, 4],
   ['Game T block', 'T', 1, 6, 9, 2, 3, 2, 3, 2, 4], ['T-shaped sign', 'T', 1, 6, 9, 2, 4, 1, 2, 3, 6],
   ['Folder with a tab', 'tabTop', 1, 7, 9, 5, 8, 2, 4, 1, 2], ['Name badge with a clip tab', 'tabTop', 1, 6, 9, 4, 6, 2, 3, 1, 2], ['Key tag with a tab', 'tabTop', 1, 4, 6, 3, 5, 2, 3, 1, 2],
-  ['Thumb drive (outline)', 'tabSide', 1, 4, 6, 2, 3, 1, 2, 1, 1], ['Puzzle piece with a tab', 'tabSide', 1, 4, 7, 4, 7, 1, 2, 2, 3], ['Stamp with a tab', 'tabSide', 1, 4, 6, 3, 5, 1, 2, 1, 2],
+  ['Thumb drive (outline)', 'tabSide', 1, 5, 7, 3, 4, 2, 2, 2, 2], ['Puzzle piece with a tab', 'tabSide', 1, 4, 7, 4, 7, 1, 2, 2, 3], ['Stamp with a tab', 'tabSide', 1, 4, 6, 3, 5, 1, 2, 1, 2],
   ['Computer monitor on a stand', 'tabBottom', 1, 7, 9, 4, 6, 2, 3, 2, 3], ['Sign with a bottom tab', 'tabBottom', 1, 5, 8, 3, 5, 1, 3, 1, 2],
   ['Building with two equal wings', 'sides2E', 1, 3, 5, 6, 9, 2, 3, 3, 5], ['Podium with two equal side steps', 'sides2E', 1, 3, 4, 4, 6, 2, 3, 2, 3],
   ['Winners podium (three places)', 'sides2H', 2, 3, 4, 5, 7, 2, 4, 3, 4, 2, 4, 1, 3], ['Town skyline (three buildings)', 'sides2H', 2, 2, 4, 6, 9, 2, 4, 3, 6, 2, 4, 2, 5],
@@ -214,12 +234,12 @@ function genCombo(r, level) {
   let it; for (let i = 0; i < 300; i++) { it = genCombo1(r, level); if (comboOk(it)) break; } return it;
 }
 function comboOk(it) {
-  if (it.p[0].length !== 3) return true;
+  if (it.p[0].length !== 3) return it.p.every(d => d.every(v => v >= 2));
   return it.parts.every((q, i) => { if (q.cube) return true; const [a, b, c] = q.d, diff = a !== b && b !== c && a !== c;
-    if ((it.arr === 'top' || it.arr === 'cubes2') && !diff) return false; return !(a === b && b === c); });
+    if ((it.arr === 'top' || it.arr === 'cubes2') && !diff) return false; return !(a === b && b === c); }) && it.p.every(d => d.every(v => v >= 2));   // V17 (Rory): no side is ever 1
 }
 function genCombo1(r, level) {
-  const arr = r[1]; let k = 3; const N = () => { const v = ri(r[k], r[k + 1]); k += 2; return v; }, mn = Math.min, mx = Math.max;
+  const arr = r[1]; let k = 3; const N = () => { const v = ri(r[k], r[k + 1]) + (level === 3 ? ri(1, 9) / 10 : 0); k += 2; return v; }, mn = Math.min, mx = Math.max;   // V17 (Rory): Level 10++ sizes have one decimal place
   let p;
   if (level === 2) {
     const a = N(), b = N();
@@ -247,13 +267,16 @@ function genCombo1(r, level) {
       else if (arr === 'hole') { const c = mn(N(), L - 2), e = mn(N(), H - 2); p = [[L, W, H], [c, W, e]]; } }
   }
   const nm = (level === 2 ? PN2 : PN3)[arr];
+  p = p.map(a => a.map(v => Math.round(v * 10) / 10));   // V17: tidy the tenths (shared sizes stay equal)
   return { name: r[0], combo: true, arr, p, d: p[0], d2: p[1], parts: p.map((d, i) => ({ nm: nm[i], d, sign: i && CUT[arr] ? -1 : 1, cube: arr === 'cubes2' && i > 0 })), points: 0, tries: 0, hinted: false };
 }
 let DIR = /[?&]dir=in/i.test(location.search) ? 'in2cm' : 'cm2in';
 try { if (!/[?&]dir=/i.test(location.search)) DIR = localStorage.getItem('avc-dir') || 'cm2in'; } catch (e) {}
+// V17: with no ?level= (and no teacher's set) in the address, show the start screen first
+if (!/[?&](level|prisms|cubes)=/i.test(location.search)) document.getElementById('avcStart').hidden = false;
 let SHAPE = /[?&]shape=surface/i.test(location.search) ? 'surf' : /[?&]shape=combined-plus/i.test(location.search) ? 'combo2' : /[?&]shape=comb/i.test(location.search) ? 'combo' : 'one';
 try { if (!/[?&]shape=/i.test(location.search)) SHAPE = localStorage.getItem('avc-shape') || 'one'; } catch (e) {}
-if (/[?&]cubes=/i.test(location.search)) { SHAPE = 'surf'; DIR = /[?&]dir=in/i.test(location.search) ? 'in2cm' : 'cm2in'; }   // V16: a teacher's set: the link decides the shape and the unit
+if (/[?&](cubes|prisms)=/i.test(location.search)) { SHAPE = 'surf'; DIR = /[?&]dir=in/i.test(location.search) ? 'in2cm' : 'cm2in'; }   // V16: a teacher's set: the link decides the shape and the unit
 const combo = () => LEVEL > 1 && (SHAPE === 'combo' || SHAPE === 'combo2');
 const surf = () => LEVEL === 2 && SHAPE === 'surf';   // V15: surface area of cubes and boxes (Area level only)
 const shapeQ = () => SHAPE === 'surf' ? (LEVEL === 2 ? 'shape=surface' : '') : SHAPE === 'combo2' ? 'shape=combined-plus' : SHAPE === 'combo' ? 'shape=combined' : '';   // V13: Combined (easier) or Combined+ (harder)
@@ -280,13 +303,15 @@ function makeRound() {
   }
   if (surf()) {           // V16 (Rory): cubes only for this test, named Object 1, 2, 3 ..., no two in a row the same colour or size.
     // A teacher's own set (?cubes=4,6,2.5) is used in the order given. Boxes come back later with a minimum size (no flat boxes).
-    const sides = TEACH_SET || (() => { const a = []; while (a.length < 10) { const v = ri(2, 9); if (v !== a[a.length - 1]) a.push(v); } return a; })();
-    const col = surfColours(sides.length);
-    return sides.map((v, i) => ({ name: 'Object ' + (i + 1), d: [v, v, v], surf: true, col: SURF_COL[col[i]], points: 0, tries: 0, hinted: false }));
+    // V17 (Rory): rectangular prisms (length, width, height all different), shortest side at least 3 and at least a third of the longest
+    const sets = TEACH_SET || (() => { const a = []; while (a.length < 10) { const d = [ri(3, 10), ri(3, 10), ri(3, 10)], mn = Math.min(...d), mx = Math.max(...d);
+      if (new Set(d).size < 3 || mn * 3 < mx) continue; const pv = a[a.length - 1]; if (pv && pv.join() === d.join()) continue; a.push(d); } return a; })();
+    const col = surfColours(sets.length);
+    return sets.map((d, i) => ({ name: 'Object ' + (i + 1), d: d.slice(), surf: true, col: SURF_COL[col[i]], points: 0, tries: 0, hinted: false }));
   }
   const src = LEVEL === 1 ? ONE : LEVEL === 2 ? TWO : THREE;
   return shuffle(src.slice()).slice(0, 10).map(r => {
-    const d = []; for (let i = 1; i < r.length; i += 2) d.push(ri(r[i], r[i + 1]));
+    const d = []; for (let i = 1; i < r.length; i += 2) d.push(ri(Math.max(2, r[i]), Math.max(2, r[i + 1])) + (LEVEL === 3 ? ri(1, 9) / 10 : 0));   // V17 (Rory): no side of 1; Level 10++ has one decimal place
     return { name: r[0], d, points: 0, tries: 0, hinted: false };
   });
 }
@@ -304,8 +329,12 @@ function surfColours(n) {   // all 8 colours before any comes again, and never t
   return a.slice(0, n);
 }
 // V16: a teacher's own cubes, from the link the teacher panel makes (?cubes=4,6,2.5 and dir=in for inches)
-const TEACH_SET = (() => { const m = location.search.match(/[?&]cubes=([^&]+)/i); if (!m) return null;
-  const a = decodeURIComponent(m[1]).split(/[,;]/).map(Number).filter(v => isFinite(v) && v > 0 && v <= 100).slice(0, 10); return a.length ? a : null; })();
+// V17: ?prisms=8x5x4,6x6x6 (length x width x height); the old ?cubes=4,6 links still work
+const TEACH_SET = (() => { const ok = v => isFinite(v) && v > 0 && v <= 100, q = location.search;
+  let m = q.match(/[?&]prisms=([^&]+)/i), a = [];
+  if (m) a = decodeURIComponent(m[1]).split(/[,;]/).map(t => t.split(/[x*]/i).map(Number)).filter(d => d.length === 3 && d.every(ok));
+  else if ((m = q.match(/[?&]cubes=([^&]+)/i))) a = decodeURIComponent(m[1]).split(/[,;]/).map(Number).filter(ok).map(v => [v, v, v]);
+  a = a.slice(0, 10); return a.length ? a : null; })();
 // the steps a question needs, for the current method
 // V11 (Rory): Direction: centimetres -> inches (÷ 2.54) or inches -> centimetres (× 2.54)
 function U() {
@@ -317,7 +346,7 @@ function steps(it) {
   if (it.combo) return stepsCombo(it);
   if (it.surf) return stepsSurf(it);
   const m = method(), d = it.d, n = d.length, S = [], u0 = U(), { A, B, BW, OP, cv } = u0;
-  const prod = d.reduce((a, b) => a * b, 1), u = n === 2 ? '²' : '³', kTxt = n === 2 ? '6.4516' : '16.387';
+  const prod = Math.round(d.reduce((a, b) => a * b, 1) * 1e4) / 1e4, u = n === 2 ? '²' : '³', kTxt = n === 2 ? '6.4516' : '16.387';
   if (m === 'one') { S.push({ id: 'L', lbl: 'Length in ' + BW, sum: `${d[0]} ${A} ${OP} 2.54 =`, unit: B, val: cv(d[0]), tol: 0.011, how: `${d[0]} ${OP} 2.54 = ${f2(cv(d[0]))} ${B}` }); return S; }
   if (m === 'first' || m === 'both') {
     if (m === 'both') S.push({ head: 'Convert first' });
@@ -335,7 +364,7 @@ function steps(it) {
 // V7: combined shapes: find each part, then add them. V13: any number of parts; a cut-out is taken away (main − cut-out)
 function stepsCombo(it) {
   const m = method(), n = it.d.length, u = n === 2 ? '²' : '³', kTxt = n === 2 ? '6.4516' : '16.387', S = [], u0 = U(), { A, B, BW, OP, cv } = u0;
-  const P = it.parts, cut = P.some(p => p.sign < 0), q = n === 2 ? 'Area' : 'Volume', prod = d => d.reduce((a, b) => a * b, 1), rin = d => d.reduce((a, v) => a * r2(cv(v)), 1);
+  const P = it.parts, cut = P.some(p => p.sign < 0), q = n === 2 ? 'Area' : 'Volume', prod = d => Math.round(d.reduce((a, b) => a * b, 1) * 1e4) / 1e4, rin = d => d.reduce((a, v) => a * r2(cv(v)), 1);
   const totA = P.reduce((a, p) => a + p.sign * prod(p.d), 0), totB = u0.cvN(totA, n), totAlt = P.reduce((a, p) => a + p.sign * rin(p.d), 0);
   const join = arr => arr.map((v, i) => (i ? (P[i].sign < 0 ? ' − ' : ' + ') : '') + v).join('');
   const totL = 'Total ' + q.toLowerCase() + (cut ? ' (main − cut-out)' : ''), totS = cut ? 'main − cut-out =' : it.arr === 'cubes2' ? 'box + cube + cube =' : P.length > 2 ? 'add the three parts =' : 'add the two parts =';
@@ -1073,36 +1102,37 @@ function v3dispose() { if (!V3.scene) return; V3.scene.traverse(o => { if (o.geo
 // and unfolds into its net. Six faces, each on a hinge: Left, Right and Back (on Right's far edge) swing out round the
 // front's side edges, Top and Bottom round its top and bottom edges, so the net lies flat facing you:
 // Left, Front, Right, Back in a row, Top above Front, Bottom below (the same net as the flat drawing).
-function faceTex(T, nm, sub, bg, fg, s) {
-  const c = document.createElement('canvas'), n = 512; c.width = c.height = n; const x = c.getContext('2d');
-  x.fillStyle = bg; x.fillRect(0, 0, n, n); x.strokeStyle = 'rgba(0,0,0,.18)'; x.lineWidth = 10; x.strokeRect(5, 5, n - 10, n - 10);
+function faceTex(T, nm, sub, bg, fg, fw, fh) {   // V17: the picture has the face's own shape (fw x fh) so the writing isn't stretched
+  const k = 512 / Math.max(fw, fh), cw = Math.round(fw * k), ch = Math.round(fh * k), c = document.createElement('canvas'); c.width = cw; c.height = ch; const x = c.getContext('2d');
+  x.fillStyle = bg; x.fillRect(0, 0, cw, ch); x.strokeStyle = 'rgba(0,0,0,.18)'; x.lineWidth = 10; x.strokeRect(5, 5, cw - 10, ch - 10);
   x.fillStyle = fg; x.textAlign = 'center'; x.textBaseline = 'middle';
-  x.font = '700 96px system-ui, sans-serif'; x.fillText(nm, n / 2, n / 2 - 40);
-  x.font = '600 66px system-ui, sans-serif'; x.fillText(sub, n / 2, n / 2 + 64);
+  const fit = (t, px, wt) => { let z = px; x.font = `${wt} ${z}px system-ui, sans-serif`; while (z > 18 && x.measureText(t).width > cw * .9) { z -= 4; x.font = `${wt} ${z}px system-ui, sans-serif`; } return z; };
+  const m = Math.min(cw, ch), a = fit(nm, m * .19, 700); x.fillText(nm, cw / 2, ch / 2 - a * .45);
+  const b = fit(sub, m * .13, 600); x.fillText(sub, cw / 2, ch / 2 + b * .85);
   const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; return t;
 }
-function buildSurf3(it) {
-  const T = V3.T, V = (x, y, z) => new T.Vector3(x, y, z), u = ' ' + U().A, sd = it.d[0], s = 1, h = .5, cc = it.col ? it.col.c : ['#ddd6fe', '#a78bfa', '#6d28d9'];
-  // the cube is drawn 1 unit across whatever its size (the labels give the real size), so the view and buttons work the same for every cube
-  const sub = `${sd}${u} × ${sd}${u}`, inner = new T.MeshBasicMaterial({ color: 0xe5e7eb }), edgeM = new T.LineBasicMaterial({ color: 0x1f2937 });
-  const face = (nm, shade) => { const g = new T.Group(), geo = new T.PlaneGeometry(s, s);
-    const front = new T.Mesh(geo, new T.MeshBasicMaterial({ map: faceTex(T, nm, sub, cc[shade], shade === 2 ? '#ffffff' : '#111827', s) }));
+function buildSurf3(it) {   // V17 (Rory): a rectangular prism, drawn in proportion with its longest side 1 unit long
+  const T = V3.T, V = (x, y, z) => new T.Vector3(x, y, z), u = ' ' + U().A, cc = it.col ? it.col.c : ['#ddd6fe', '#a78bfa', '#6d28d9'];
+  const [Lr, Wr, Hr] = it.d, k = 1 / Math.max(Lr, Wr, Hr), L = Lr * k, W = Wr * k, H = Hr * k, a = L / 2, b = H / 2, c = W / 2;
+  const inner = new T.MeshBasicMaterial({ color: 0xe5e7eb }), edgeM = new T.LineBasicMaterial({ color: 0x1f2937 });
+  const face = (nm, shade, fw, fh, sw, sh) => { const g = new T.Group(), geo = new T.PlaneGeometry(fw, fh);
+    const front = new T.Mesh(geo, new T.MeshBasicMaterial({ map: faceTex(T, nm, `${sw}${u} × ${sh}${u}`, cc[shade], shade === 2 ? '#ffffff' : '#111827', fw, fh) }));
     const back = new T.Mesh(geo, inner); back.rotation.y = Math.PI;   // the inside of the box (seen from behind when unfolded)
     g.add(front, back, new T.LineSegments(new T.EdgesGeometry(geo), edgeM)); return g; };
   const root = new T.Group(), piv = {};
   const hinge = (name, pos, parent) => { const p = new T.Group(); p.position.copy(pos); (parent || root).add(p); piv[name] = p; return p; };
-  const F = face('Front', 1); F.position.set(0, 0, h); root.add(F);
-  const pl = hinge('left', V(-h, 0, h)), fl = face('Left', 2); fl.position.set(0, 0, -h); fl.rotation.y = -Math.PI / 2; pl.add(fl);
-  const pr = hinge('right', V(h, 0, h)), fr = face('Right', 2); fr.position.set(0, 0, -h); fr.rotation.y = Math.PI / 2; pr.add(fr);
-  const pb = hinge('back', V(0, 0, -s), pr), fb = face('Back', 1); fb.position.set(-h, 0, 0); fb.rotation.y = Math.PI; pb.add(fb);
-  const pt = hinge('top', V(0, h, h)), ft = face('Top', 0); ft.position.set(0, 0, -h); ft.rotation.x = -Math.PI / 2; pt.add(ft);
-  const pd = hinge('bottom', V(0, -h, h)), fd = face('Bottom', 0); fd.position.set(0, 0, -h); fd.rotation.x = Math.PI / 2; pd.add(fd);
-  const dims = new T.Group(), dl = [new T.Group(), new T.Group(), new T.Group()], o = .2, t = sd + u; dims.add(...dl);
-  dim3(T, dl[0], V(-h, -h, h), V(h, -h, h), V(0, -o * .7, o * .7), t, 1.25);   // length, along the bottom front edge
-  dim3(T, dl[1], V(-h, -h, h), V(-h, h, h), V(-o, 0, 0), t, 1.25);            // height, up the front left edge
-  dim3(T, dl[2], V(h, -h, h), V(h, -h, -h), V(o, -o * .4, 0), t, 1.25);      // width, back along the bottom right edge
+  const F = face('Front', 1, L, H, Lr, Hr); F.position.set(0, 0, c); root.add(F);
+  const pl = hinge('left', V(-a, 0, c)), fl = face('Left', 2, W, H, Wr, Hr); fl.position.set(0, 0, -c); fl.rotation.y = -Math.PI / 2; pl.add(fl);
+  const pr = hinge('right', V(a, 0, c)), fr = face('Right', 2, W, H, Wr, Hr); fr.position.set(0, 0, -c); fr.rotation.y = Math.PI / 2; pr.add(fr);
+  const pb = hinge('back', V(0, 0, -W), pr), fb = face('Back', 1, L, H, Lr, Hr); fb.position.set(-a, 0, 0); fb.rotation.y = Math.PI; pb.add(fb);
+  const pt = hinge('top', V(0, b, c)), ft = face('Top', 0, L, W, Lr, Wr); ft.position.set(0, 0, -c); ft.rotation.x = -Math.PI / 2; pt.add(ft);
+  const pd = hinge('bottom', V(0, -b, c)), fd = face('Bottom', 0, L, W, Lr, Wr); fd.position.set(0, 0, -c); fd.rotation.x = Math.PI / 2; pd.add(fd);
+  const dims = new T.Group(), dl = [new T.Group(), new T.Group(), new T.Group()], o = .2; dims.add(...dl);
+  dim3(T, dl[0], V(-a, -b, c), V(a, -b, c), V(0, -o * .7, o * .7), Lr + u, 1.25);   // length, along the bottom front edge
+  dim3(T, dl[1], V(-a, -b, c), V(-a, b, c), V(-o, 0, 0), Hr + u, 1.25);            // height, up the front left edge
+  dim3(T, dl[2], V(a, -b, c), V(a, -b, -c), V(o, -o * .4, 0), Wr + u, 1.25);       // width, back along the bottom right edge
   v3dispose(); const sc = new T.Scene(); sc.add(root, dims); V3.scene = sc;
-  V3.surf = { piv, dims, dl, f: 0, to: 0, a: null }; setFold(0);
+  V3.surf = { piv, dims, dl, f: 0, to: 0, a: null, L, W, H }; setFold(0);
   V3.ctl.minDistance = 1.4; V3.ctl.maxDistance = 9;
   camTo('iso', true); V3.ctl.saveState();
   paintSurfBar();
@@ -1114,7 +1144,8 @@ function setFold(f) { const P = V3.surf.piv, a = Math.PI / 2 * f; V3.surf.f = f;
 function camSpot(k) {
   const T = V3.T, V = (x, y, z) => new T.Vector3(x, y, z), fit = (w, hgt) => { const vf = V3.cam.fov * Math.PI / 360, hf = Math.atan(Math.tan(vf) * V3.cam.aspect);
     return Math.max(hgt / 2 / Math.tan(vf), w / 2 / Math.tan(hf)) * 1.04; };
-  if (k === 'net') return { tg: V(.5, 0, .5), p: V(.5, 0, .5 + fit(4.25, 3.25)) };
+  const S = V3.surf || { L: 1, W: 1, H: 1 };   // V17: the unfolded net is 2L + 2W across and H + 2W high, centred on x = L / 2
+  if (k === 'net') { const z = S.W / 2; return { tg: V(S.L / 2, 0, z), p: V(S.L / 2, 0, z + fit(2 * S.L + 2 * S.W + .25, S.H + 2 * S.W + .25)) }; }
   const d = fit(2.1, 2.1), dir = { iso: V(.75, .62, 1.35), front: V(0, 0, 1), top: V(0, 1, .0015), side: V(1, 0, 0) }[k] || V(.75, .62, 1.35);
   return { tg: V(0, 0, 0), p: dir.normalize().multiplyScalar(k === 'iso' ? d * 1.08 : d) };
 }
@@ -1200,9 +1231,9 @@ async function setView(on) {
     } catch (e) { $('v3msg').textContent = 'The 3D view could not start on this device. The flat drawing still works.'; $('v3msg').dataset.err = '1'; V3.on = false; paintViewbar(); return; }
   }
   V3.on = on; paintViewbar();
-  if (on) { $('v3msg').textContent = V3.it && V3.it.surf ? 'Drag to turn the cube. Pinch or scroll to zoom.' : 'Drag to turn it all the way round. Pinch or scroll to zoom.'; v3size(); await build3(V3.it); v3size(); if (!V3.raf) v3loop(); }
+  if (on) { $('v3msg').textContent = V3.it && V3.it.surf ? 'Drag to turn the prism. Pinch or scroll to zoom.' : 'Drag to turn it all the way round. Pinch or scroll to zoom.'; v3size(); await build3(V3.it); v3size(); if (!V3.raf) v3loop(); }
 }
-$('v3on').onclick = () => { V3.flat = false; setView(true); }; $('v3off').onclick = () => { V3.flat = surf(); setView(false); };
+$('v3on').onclick = () => { V3.flat = false; setView(true); }; $('v3off').onclick = () => { V3.flat = true; setView(false); };
 $('v3reset').onclick = () => { if (V3.surf) { V3.surf.a = null; setFold(0); V3.surf.to = 0; camTo('iso'); return; } if (V3.ctl) V3.ctl.reset(); };
 document.querySelectorAll('#surfViews [data-cam]').forEach(b => b.onclick = () => camTo(b.dataset.cam));
 $('foldBtn').onclick = () => { if (V3.surf) foldTo(V3.surf.to ? 0 : 1); };
@@ -1233,16 +1264,16 @@ function newRound() {
   document.querySelectorAll('[data-m]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === prMethod)));
   $('methodRow').style.display = LEVEL === 1 ? 'none' : '';
   items = makeRound(); cur = 0; ended = false; $('summary').classList.add('hidden'); $('summary').innerHTML = ''; show();
-  // V16: surface area opens in 3D (turn it, Front / Top / Side, unfold); other shapes go back to the flat drawing
-  if (surf() && !V3.on && !V3.flat && $('v3msg').dataset.err !== '1') setView(true);
-  else if (!surf() && V3.on && V3.auto) setView(false);
-  V3.auto = surf(); $('teach').hidden = !surf();
+  // V17 (Rory): every shape opens in 3D (Levels 10+ and 10++); Flat drawing is one tap away and stays chosen until 3D view is pressed
+  if (LEVEL > 1 && !V3.on && !V3.flat && $('v3msg').dataset.err !== '1') setView(true);
+  else if (LEVEL === 1 && V3.on) setView(false);
+  $('teach').hidden = !surf();
 }
 function show(review) {
   const it = items[cur], S = steps(it); reviewing = !!review;
   draw(it); paintTabs();
   const badge = TM.mode === 'test' && LEVEL > 1 ? ` <span class="tmBanner">${TM.test.label}</span>` : TM.mode === 'test' ? ' <span class="tmBanner">Test</span>' : '';
-  $('task').innerHTML = it.surf ? `<span class="swatch" style="background:${it.col.c[1]}"></span>Object ${cur + 1} of ${items.length}: a cube${TEACH_SET ? ' <span class="tset">Your teacher\'s set</span>' : ''}${badge}`
+  $('task').innerHTML = it.surf ? `<span class="swatch" style="background:${it.col.c[1]}"></span>Object ${cur + 1} of ${items.length}: a rectangular prism, ${it.d[0]} × ${it.d[1]} × ${it.d[2]} ${U().A}${TEACH_SET ? ' <span class="tset">Your teacher\'s set</span>' : ''}${badge}`
     : `Object ${cur + 1} of ${items.length}: ${it.name}${badge}`;
   { const ht = document.getElementById('howTo'); if (ht) { ht.hidden = TM.mode === 'test'; if (ht.hidden) ht.open = false; } }   // V3: no formulas or how-to in a test
   { const toCm = DIR === 'in2cm', aft = method() === 'after' || method() === 'both';
@@ -1314,8 +1345,8 @@ document.querySelectorAll('[data-dir]').forEach(b => b.onclick = () => { DIR = b
 document.querySelectorAll('[data-shape]').forEach(b => b.onclick = () => { SHAPE = b.dataset.shape; try { localStorage.setItem('avc-shape', SHAPE); } catch (e) {}
   const u = new URL(location.href); if (shapeQ()) u.searchParams.set('shape', shapeQ().slice(6)); else u.searchParams.delete('shape'); history.replaceState(null, '', u.pathname + u.search.replace(/%2B/g, '+')); newRound(); });
 // ---------- V16 (Rory): a teacher's own set of cubes, from a CSV file or pasted rows, carried in the link (nothing is stored anywhere) ----------
-const TPL = 'shape,length,width,height,unit\r\ncube,4,4,4,cm\r\ncube,6,,,cm\r\ncube,2.5,,,cm\r\n';
-$('tplBtn').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([TPL], { type: 'text/csv' })); a.download = 'surface-area-cubes-template.csv'; document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); };
+const TPL = 'shape,length,width,height,unit\r\nprism,8,5,4,cm\r\nprism,10,6,3.5,cm\r\ncube,6,,,cm\r\n';
+$('tplBtn').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([TPL], { type: 'text/csv' })); a.download = 'surface-area-prisms-template.csv'; document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); };
 $('csvFile').onchange = e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { $('csvTxt').value = String(r.result).replace(/^\uFEFF/, ''); readCsv(); }; r.readAsText(f); e.target.value = ''; };
 $('csvGo').onclick = () => readCsv();
 function readCsv() {
@@ -1329,19 +1360,23 @@ function readCsv() {
     if (i === 0 && /shape|length|side/i.test(l)) return;   // the heading row
     row++;
     const sh = (c[0] || '').toLowerCase(), L = num(c[1]), W = num(c[2]), H = num(c[3]), un = unitOf(c[4] || '');
-    if (sh !== 'cube') { errs.push(`Line ${n}: "${esc(c[0] || '')}": only <b>cube</b> works for now${/box|prism|rect/.test(sh) ? ' (boxes will come later)' : ''}.`); return; }
+    const isCube = sh === 'cube', isPrism = /^(prism|rectangular ?prism|box|rect)$/.test(sh);
+    if (!isCube && !isPrism) { errs.push(`Line ${n}: "${esc(c[0] || '')}": use <b>prism</b> or <b>cube</b>.`); return; }
+    const nmD = ['length', 'width', 'height'], raw = [c[1], c[2], c[3]];
     if (L === null || isNaN(L)) { errs.push(`Line ${n}: the length "${esc(c[1] || '')}" isn't a number (use a number like 4 or 2.5, up to 2 decimal places).`); return; }
-    if (L <= 0 || L > 100) { errs.push(`Line ${n}: the length must be more than 0 and no more than 100.`); return; }
-    if ((W !== null && W !== L) || (H !== null && H !== L)) { errs.push(`Line ${n}: a cube has all three sides the same. Make width and height ${L}, or leave them blank.`); return; }
+    if (isCube) { if ((W !== null && W !== L) || (H !== null && H !== L)) { errs.push(`Line ${n}: a cube has all three sides the same. Make width and height ${L}, or leave them blank.`); return; } }
+    else { const bad = [W, H].findIndex(v => v === null || isNaN(v)); if (bad >= 0) { errs.push(`Line ${n}: the ${nmD[bad + 1]} "${esc(raw[bad + 1] || '')}" isn't a number. A prism needs its length, width and height.`); return; } }
+    const d = isCube ? [L, L, L] : [L, W, H];
+    if (d.some(v => v <= 0 || v > 100)) { errs.push(`Line ${n}: every side must be more than 0 and no more than 100.`); return; }
     if (un === null) { errs.push(`Line ${n}: the unit "${esc(c[4])}" should be cm or in.`); return; }
-    units.add(un || 'cm'); sides.push(L);
+    units.add(un || 'cm'); sides.push(d);
   });
-  if (row > 10) errs.push(`There are ${row} cubes. A set can have up to 10.`);
+  if (row > 10) errs.push(`There are ${row} rows. A set can have up to 10.`);
   if (units.size > 1) errs.push('Some rows are cm and some are in. Use one unit for the whole set.');
-  if (!row && !errs.length) errs.push('There are no cubes yet. Add one row per cube, like: cube,4,,,cm');
+  if (!row && !errs.length) errs.push('There are no prisms yet. Add one row per prism, like: prism,8,5,4,cm');
   if (errs.length) { $('csvOut').innerHTML = `<p class="bad"><b>Fix ${errs.length === 1 ? 'this' : 'these'}, then press Check again:</b></p><ul class="bad">${errs.map(e => `<li>${e}</li>`).join('')}</ul>`; return; }
-  const inch = units.has('in'), url = location.origin + location.pathname + '?level=10p&shape=surface&cubes=' + sides.join(',') + (inch ? '&dir=in' : '');
-  $('csvOut').innerHTML = `<p><b>✓ ${sides.length} cube${sides.length > 1 ? 's' : ''}</b>, sides ${sides.join(', ')} ${inch ? 'in (students change to centimetres)' : 'cm (students change to inches)'}. Post this link in Google Classroom:</p>
+  const inch = units.has('in'), url = location.origin + location.pathname + '?level=10p&shape=surface&prisms=' + sides.map(d => d.join('x')).join(',') + (inch ? '&dir=in' : '');
+  $('csvOut').innerHTML = `<p><b>✓ ${sides.length} prism${sides.length > 1 ? 's' : ''}</b>: ${sides.map(d => d.join(' × ')).join(', ')} ${inch ? 'in (students change to centimetres)' : 'cm (students change to inches)'}. Post this link in Google Classroom:</p>
     <input id="setLink" readonly value="${esc(url)}"><div class="teachRow"><button type="button" id="copyLink" class="primary">Copy the link</button><a class="btn" href="${esc(url)}">Try it</a></div>`;
   $('copyLink').onclick = async () => { try { await navigator.clipboard.writeText(url); $('copyLink').textContent = 'Copied ✓'; } catch (e) { $('setLink').select(); document.execCommand('copy'); $('copyLink').textContent = 'Copied ✓'; } };
 }
