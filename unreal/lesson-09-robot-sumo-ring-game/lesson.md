@@ -236,7 +236,7 @@ When it's done, BeginPlay saves Start Location once, and the new Then 4 row chec
 | **Teleport** | Unticked |
 
 1. Drag off **True** → **Delay**. Set **Duration** to **1**.
-2. Drag off **Completed** → **Print String**. Type **Out of bounds, restart**. Open the small arrow and set **Text Color** to red (**FF0000FF**).
+2. Drag off **Completed** → **Print String**. Type **Out of bounds, restart**. Open the small arrow and set **Text Color** to red: in the **Hex sRGB** box type `FF0000` (click the code to copy it).
 3. Drag off Print String → **Set Actor Location**.
 4. Drag **StartLocation** in from My Blueprint → **Get** → wire into **New Location**.
 5. Compile, Save, test.
@@ -397,7 +397,7 @@ After each spawn, the spawner counts the balls. At 10 it shows a big **YOU LOSE!
 
 1. Right-click → **User Interface → Widget Blueprint** → **User Widget** → name it **WBP_YouLose**.
 2. From the **Palette**, drag a **Canvas Panel** into the middle.
-3. From the **Palette**, drag a **Text** onto the canvas. Set **Text** to **YOU LOSE!**, **Font Size** to **240** and the colour to red.
+3. From the **Palette**, drag a **Text** onto the canvas. Set **Text** to **YOU LOSE!**, **Font Size** to **240** and the colour to red (click the colour box, then in the **Hex sRGB** box type `FF0000`; click the code to copy it).
 4. Set **Anchors** to the centre one, **Position** to **0, 0** and **Alignment** to **0.5, 0.5**. Tick **Size To Content**.
 5. Compile, Save.
 

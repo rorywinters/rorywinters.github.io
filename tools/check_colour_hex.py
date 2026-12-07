@@ -16,7 +16,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKIP = ('blender' + os.sep,)
 COL = r'(?:bright |dark |light |pale |deep |pure )?(?:red|orange|yellow|green|blue|purple|pink|white|black|grey|gray|brown|teal|cyan|gold|magenta|violet)'
 PICK = re.compile(r'(?:\bpick|\bchoose|\bselect|\bset (?:it|the colou?r) to|\bcolou?r(?: box)? to|\bmake it)\b[^.|]{0,40}?\*\*' + COL + r'\*\*', re.I)
-BAR = re.compile(r'brightness bar|drag the colou?r wheel', re.I)   # a free choice ('pick a colour you like') is fine
+BAR = re.compile(r'brightness bar|drag the colou?r wheel|\b(?:default value|colou?r|base colou?r|tint|text colou?r)\*{0,2} to \*{0,2}' + COL + r'\b', re.I)   # V2: 'set Default Value to white' (Dec 7, 2026)   # a free choice ('pick a colour you like') is fine
 HEX = re.compile(r'(?<![0-9A-Za-z])#?[0-9A-Fa-f]{6}(?![0-9A-Za-z])')
 OKHEX = re.compile(r'`#?[0-9A-Fa-f]{6}`|\*\*#[0-9A-Fa-f]{6}\*\*')   # `FF6A00` (on a line that says Hex) or **#FF6A00**: both click to copy (assets/lesson.js)
 

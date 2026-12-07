@@ -1,5 +1,12 @@
 [
   {
+    "id": "hex-codes-beacons",
+    "date": "Dec 7",
+    "title": "Hex codes for the beacons and more colour steps",
+    "url": "/unreal/city-from-blender/",
+    "note": "Part 6: M_Beacon Default Value white FFFFFF; beacon colours in the table and step 3: red E02020, blue 2060FF, green 20C040, yellow FFD400, purple 9030E0. Also fixed: Robot Sumo red text FF0000, Blender 5.3 candle flame orange FF8A1E, Falling Rocks trouble row. Script 11 now also catches 'set Default Value to white'."
+  },
+  {
     "id": "unreal-city-walk-through-some",
     "date": "Dec 7",
     "title": "Unreal city lesson: trouble row for walking through some buildings",

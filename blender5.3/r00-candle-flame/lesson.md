@@ -260,7 +260,7 @@ Rotation Y | 0°
 
 ## Extra · Finished early?
 
-Optional. Make the flame glow. Click the Flame, open the **Material** tab in the Properties editor and click **New**. Set **Base Color** to orange, then under **Emission** set **Color** to orange and **Strength** to `5`. See it with the **Rendered** ![Rendered icon](../../assets/blender5.3/icon-shading-rendered.png) shading button, top-right of the 3D Viewport.
+Optional. Make the flame glow. Click the Flame, open the **Material** tab in the Properties editor and click **New**. Set **Base Color** to orange (click the colour box, choose the **Hex** tab and type `FF8A1E`; click the code to copy it), then under **Emission** set **Color** to the same `FF8A1E` (Hex) and **Strength** to `5`. See it with the **Rendered** ![Rendered icon](../../assets/blender5.3/icon-shading-rendered.png) shading button, top-right of the 3D Viewport.
 
 ## Troubleshooting
 

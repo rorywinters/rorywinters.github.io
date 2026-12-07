@@ -76,7 +76,7 @@ Part 5 · Make it solid and run again
 5E · Loose pieces | Run to one · bump and jump | Esc · click a rock: whole city selected · meteors hang still
 Part 6 · Find your way
 6A · Glow material | CityJB folder → + Add → Material M_Beacon | Vector Parameter Colour × 20 → Emissive Color · Save
-6B · Five colours | Right-click M_Beacon → Create Material Instance ×5 | MI_North red · MI_South blue · MI_East green · MI_West yellow · MI_Goal purple
+6B · Five colours | Right-click M_Beacon → Create Material Instance ×5 | Hex sRGB: MI_North red E02020 · MI_South blue 2060FF · MI_East green 20C040 · MI_West yellow FFD400 · MI_Goal purple 9030E0
 6C · Four beacons | Viewport → Top · Quick Add → Shapes → Cylinder | Scale 15 · 15 · 1300 · one past each side of the city · drag on its colour
 6D · Goal beacon | One purple cylinder deep in the streets | Scale 10 · 10 · 500 · hide it well
 6E · Camera back | ThirdPerson → Blueprints → BP_ThirdPersonCharacter → CameraBoom | Target Arm Length 1000 · Socket Offset Z 300 · Compile · Save
@@ -340,24 +340,24 @@ At ten times the size, the streets all look the same and it's easy to get lost. 
 
 In Unreal there's no real north, so this lesson calls the direction of the red **X** arrow (bottom-left of the viewport) **North**.
 
-| Beacon | Colour | Where |
-| --- | --- | --- |
-| North | Red | Past the city in the direction of the red X arrow |
-| South | Blue | Past the opposite side |
-| East | Green | Past the side the green Y arrow points to |
-| West | Yellow | Past the opposite side |
-| Goal | Purple | Somewhere deep in the streets |
+| Beacon | Colour | Hex sRGB | Where |
+| --- | --- | --- | --- |
+| North | Red | `E02020` | Past the city in the direction of the red X arrow |
+| South | Blue | `2060FF` | Past the opposite side |
+| East | Green | `20C040` | Past the side the green Y arrow points to |
+| West | Yellow | `FFD400` | Past the opposite side |
+| Goal | Purple | `9030E0` | Somewhere deep in the streets |
 
 ### 6A · Make one glowing material
 
 | Material node | Setting |
 | --- | --- |
-| Vector Parameter | Name **Colour** |
+| Vector Parameter | Name **Colour** · Default Value Hex sRGB `FFFFFF` (white) |
 | Multiply | B = **20** |
 | Connections | Colour → Base Color · Colour → Multiply A · Multiply → Emissive Color |
 
 1. In the **Content Drawer** ![Content Drawer button](../../assets/unreal/icon-content-drawer.png), open the **CityJB** folder, click **+ Add** ![+ Add button: a green plus sign](../../assets/unreal/icon-cd-add.png) and choose **Material** ![Material icon](../../assets/unreal/icon-add-material.png). Name it `M_Beacon` and double-click it. The Material Editor opens.
-2. Right-click in the empty grey graph, type `vector parameter` and click **VectorParameter**. Name it `Colour`, and in its **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) set **Default Value** to white.
+2. Right-click in the empty grey graph, type `vector parameter` and click **VectorParameter**. Name it `Colour`, and in its **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) click the **Default Value** colour box, then in the **Hex sRGB** box type `FFFFFF` (white; click the code to copy it) and press **Enter**, then **OK**.
 3. Right-click the graph again, type `multiply` and click **Multiply**. Click it and set **Const B** to `20` in its **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png). This makes the colour glow brightly.
 4. Drag from the **Colour** node's white output pin to **Base Color** on the big M_Beacon node. Drag from the same pin to **A** on the Multiply node, then drag from the Multiply output to **Emissive Color**.
 5. Click **Save** (top-left) and close the Material Editor.
@@ -368,7 +368,7 @@ In Unreal there's no real north, so this lesson calls the direction of the red *
 
 1. In the CityJB folder, right-click **M_Beacon** and choose **Create Material Instance** ![Material Instance icon](../../assets/unreal/icon-add-material-instance.png). Name it `MI_North`.
 2. Double-click **MI_North**. In its **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png), tick **Colour** under **Parameter Groups → Global Vector Parameter Values**, click the colour box, then in the **Hex sRGB** box type `E02020` (red; click the code to copy it) and press **Enter**, then **OK**. Click **Save** and close it.
-3. Do the same four more times for `MI_South` (blue), `MI_East` (green), `MI_West` (yellow) and `MI_Goal` (purple). The table at the top of Part 6 has the colours.
+3. Do the same four more times, typing each one's code in the **Hex sRGB** box: `MI_South` blue `2060FF`, `MI_East` green `20C040`, `MI_West` yellow `FFD400` and `MI_Goal` purple `9030E0` (click a code to copy it). The table at the top of Part 6 has them too.
 
 - [ ] Five material instances: red, blue, green, yellow and purple
 

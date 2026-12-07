@@ -185,4 +185,4 @@ Optional. Rocks that drift a little sideways as they fall.
 | One rock slides off to the right at the start | The pattern rock is still on the layout. Type **Position -100, -100** (Part 2, step 4). |
 | All rocks fall in the same place | X is a number instead of `random(16, 624)` (Part 3). |
 | Lasers pass through rocks | The event starts with Rock, or names Ship. Make it from **Laser** (4B). |
-| The score text is invisible | It's black on dark blue. Set its **Color** to white (4A). |
+| The score text is invisible | It's black on dark blue. Set its **Color** to white, Hex `FFFFFF` (4A). |
