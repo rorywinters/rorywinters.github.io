@@ -245,8 +245,10 @@ Right now the city only has the rough collision Unreal made when it imported: on
 
 **What this fixes:** the rough shape you played on in 4C is like shrink-wrap around the whole city. **Use Complex Collision As Simple** throws it away and uses the city's real walls and streets instead.
 
-1. In the **CityJB** folder, double-click the city mesh. The Static Mesh Editor opens in its own window, showing the city.
-2. In its **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel (right side), find **Collision** and set **Collision Complexity** to **Use Complex Collision As Simple**. Tip: type `complexity` in the Details search box.
+1. In the **CityJB** folder, double-click the city mesh (**cityJB**, the one marked Static Mesh, not Material). The Static Mesh Editor opens in its own window. The city may look tiny or out of view because the meteors and satellite stretch it; that's fine.
+   ![The CityJB folder in the Content Drawer: cityJB (Static Mesh, blue line) and Material](../../assets/unreal/shots/content-drawer-cityjb-mesh.png)
+2. In its **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel (right side), find **Collision** and set **Collision Complexity** to **Use Complex Collision As Simple**. Tip: type `complexity` in the Details search box. If a **Convex Decomposition** panel is open, close it and don't press Apply: it only makes more rough blobs.
+   ![The Details search box with complexity typed in: Collision Complexity set to Use Complex Collision As Simple](../../assets/unreal/shots/collision-complexity-complex-as-simple.png)
 3. Click **Save** at the top-left of the window, then close the window.
 
 If the import made several meshes (one per building), select them all in the Content Drawer, right-click, and choose **Asset Actions → Edit Selection in Property Matrix**. Set **Collision Complexity** there once for all of them, then **Save All**.
@@ -257,6 +259,7 @@ If the import made several meshes (one per building), select them all in the Con
 
 1. Click **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png) (green ▶, Shortcut: Alt+P), then **click once inside the game view** so it listens to your keys. Run with **W A S D**, jump with **Space**, and turn with the mouse.
 2. Compare it with 4C: the invisible wall is gone. The character runs into the streets and stops at the real walls.
+   ![The character standing in a narrow street between the city's buildings](../../assets/unreal/shots/city-run-streets.png)
 3. Press **Esc** to stop (or click **Stop** ![Stop button: a grey square](../../assets/unreal/icon-pie-stop.png)).
 4. Click **Save All** ![Save All icon: a stack of floppy disks](../../assets/unreal/icon-file-save-all.png).
 
