@@ -1,4 +1,4 @@
-// LESSON SITE - START STEPS - V9  (script #2, Dec 7 2026; V9: a button scrolled out of sight (page or a scrolling panel, e.g. the CNC panel on a phone) gets a flashing note at that edge: "Scroll down ▼", so students see the hint and learn to scroll; V8: a step with count: false (a fix-up step like RESET after a broken tool) is left out of the "Step k of N" numbering; V7: arrowOnly: true shows just the flashing arrow (for a target that already says what to do); V6: a step with next: true shows a Next › button in its note, so a student happy with the setting as it is can move on without changing it; V5: a wide target (full-width menu) gets its note under or over it instead of beside it, so the note never covers what it points at; at: 'below' / 'above' also allowed; V4 Dec 4 2026: V4: a step may name its KEY (laptops: shown when its button isn't on screen), a step may point into a card (over: true), the steps work on any simulator page (load this file directly if the page has no phonedrive.js); V3: the arrow stays lined up with its button when the note is pushed in from a screen edge; V2: buttons low on the screen get the note ABOVE them (▼), so it doesn't cover the speed box in the middle)
+// LESSON SITE - START STEPS - V10  (script #2, Dec 7 2026; V10: a config with noOverlays: true is not hidden by the page's own always-open .card boxes (Measurement Lab training); V9: a button scrolled out of sight (page or a scrolling panel, e.g. the CNC panel on a phone) gets a flashing note at that edge: "Scroll down ▼", so students see the hint and learn to scroll; V8: a step with count: false (a fix-up step like RESET after a broken tool) is left out of the "Step k of N" numbering; V7: arrowOnly: true shows just the flashing arrow (for a target that already says what to do); V6: a step with next: true shows a Next › button in its note, so a student happy with the setting as it is can move on without changing it; V5: a wide target (full-width menu) gets its note under or over it instead of beside it, so the note never covers what it points at; at: 'below' / 'above' also allowed; V4 Dec 4 2026: V4: a step may name its KEY (laptops: shown when its button isn't on screen), a step may point into a card (over: true), the steps work on any simulator page (load this file directly if the page has no phonedrive.js); V3: the arrow stays lined up with its button when the note is pushed in from a screen edge; V2: buttons low on the screen get the note ABOVE them (▼), so it doesn't cover the speed box in the middle)
 // =====================================================================================
 // Rory (Dec 4 2026, motocross): "There's no yellow arrow pointing to the 0 button with a note telling the person to
 // calibrate their phone. It's obvious to me, but not to somebody that's not me. As soon as they touch that, it goes
@@ -92,7 +92,7 @@
   }
   function blocked(st) {
     for (var i = 0; i < blockers.length; i++) { try { if (blockers[i]()) return true; } catch (e) {} }
-    if (st && st.over) return false;              // V4: this step's button is inside a card
+    if (st && (st.over || st.noOv)) return false;   // V4: this step's button is inside a card; V10: noOverlays config
     for (var j = 0; j < OVERLAYS.length; j++) {
       var list = document.querySelectorAll(OVERLAYS[j]);
       for (var k = 0; k < list.length; k++) if (visible(list[k])) return true;
@@ -223,14 +223,14 @@
 
   function addCfg(cfg) {
     if (!cfg) return;
-    (cfg.steps || []).forEach(function (s, i) { if (!s.id) s.id = 'sim' + simSteps.length + '_' + i; simSteps.push(s); });
+    (cfg.steps || []).forEach(function (s, i) { if (!s.id) s.id = 'sim' + simSteps.length + '_' + i; if (cfg.noOverlays) s.noOv = true; simSteps.push(s); });
     if (cfg.blocked) blockers.push(cfg.blocked);
     live = false; ready();
   }
   function ready() { if (document.body) build(); else document.addEventListener('DOMContentLoaded', build); }
 
   window.StartSteps = {
-    version: 9,
+    version: 10,
     setZero: function (st) { zeroStep = st; st.id = st.id || 'zero'; ready(); },
     add: addCfg,
     rearm: function () { live = false; tick(); },
