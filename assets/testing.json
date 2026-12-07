@@ -1,5 +1,12 @@
 [
   {
+    "id": "mlab-area-volume-v16",
+    "date": "Dec 7",
+    "title": "Surface area V16: turning cube, unfold into net, teacher's own cubes",
+    "url": "/measurement/area-volume/?level=10p&shape=surface",
+    "note": "1) Cubes only for now, named Object 1 to 10. Each one is a different colour from the one before, and the question tabs show the colour. 2) The cube opens in 3D: drag to turn it, scroll or pinch to zoom. Try Corner, Front, Top, Side. 3) Press Unfold into the net and watch it open flat, then Fold it back up. 4) Open 'For teachers: make your own set of cubes': Download the template, fill it in (Excel or Google Sheets), Open a CSV file, Check and make the link, then Try it. Try a bad row (a box, or 4,5 sides) to see the error. 5) Flat drawing still works if 3D won't start. Does it look solid enough now?"
+  },
+  {
     "id": "music-trainer-v12-dec5",
     "date": "Dec 5",
     "title": "Music Trainer V12 + Share QR on every simulator (draft)",
