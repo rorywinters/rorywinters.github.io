@@ -1,12 +1,14 @@
 ---
-title: Run Around a Blender City in Unreal
+title: Run Around a Blender City in Unreal (Complex)
 program: Unreal Engine
 foldintro: yes
 blurb: Take a city built in Blender by a Sisler student, clean it up, export it as an FBX, bring it into a Third Person game, make the walls solid, and run through the streets.
 ---
 You take a whole city made in Blender, bring it into Unreal Engine and run around it with the Third Person character. The city was built by a Sisler student, **J.B.**, who kindly let the class use it. The same steps work for any model you make yourself. These steps are for Blender 5.3 and Unreal Engine 5.
 
-**The Unreal Engine series:** [0 Third Person Game Setup and Basic Editor Controls](../third-person-basics/) · [1 Record Gameplay and Export to MP4](../lesson-05-record-gameplay/) · 2 Run Around a Blender City in Unreal (this lesson)
+This is the **Complex** version: every setting explained, the rough collision tried first, a safety floor and direction beacons. Short on time? Do the [**Simple version**](../city-from-blender-simple/) instead.
+
+**The Unreal Engine series:** [0 Third Person Game Setup and Basic Editor Controls](../third-person-basics/) · [1 Record Gameplay and Export to MP4](../lesson-05-record-gameplay/) · [2 Run Around a Blender City in Unreal (Simple)](../city-from-blender-simple/) · 3 Run Around a Blender City in Unreal (Complex) (this lesson)
 
 ### About this lesson
 
@@ -376,7 +378,7 @@ In Unreal there's no real north, so this lesson calls the direction of the red *
 2. Double-click **MI_North**. In its **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png), tick **Colour** under **Parameter Groups → Global Vector Parameter Values**, click the colour box, then in the **Hex sRGB** box type `E02020` (red; click the code to copy it) and press **Enter**, then **OK**. Click **Save** and close it. Unreal adds **FF** to the end (it shows E02020FF): that's normal, it means fully solid.
    ![The Color Picker: Hex sRGB box reading E02020FF, the new red shown top right, OK and Cancel at the bottom](../../assets/unreal/shots/color-picker-hex-srgb-e02020.png)
    ![MI_North's Details: Colour ticked under Global Vector Parameter Values with a red swatch, and Parent M_Beacon. Save Sibling and Save Child aren't needed](../../assets/unreal/shots/mi-north-details-colour.png)
-3. Do steps 1 and 2 four more times: each time right-click **M_Beacon** (not MI_North) → **Create Material Instance**, name it, open it, tick **Colour** and type its code in the **Hex sRGB** box: `MI_South` blue `2060FF`, `MI_East` green `20C040`, `MI_West` yellow `FFD400` and `MI_Goal` purple `9030E0` (click a code to copy it). The table at the top of Part 6 has them too.
+3. Do steps 1 and 2 four more times: each time right-click **M_Beacon** (not MI_North) → **Create Material Instance** ![Material Instance icon](../../assets/unreal/icon-add-material-instance.png), name it, open it, tick **Colour** and type its code in the **Hex sRGB** box: `MI_South` blue `2060FF`, `MI_East` green `20C040`, `MI_West` yellow `FFD400` and `MI_Goal` purple `9030E0` (click a code to copy it). The table at the top of Part 6 has them too.
    > **Note:** you could also right-click **MI_North** → **Duplicate** (**Shortcut: Ctrl+D**), rename the copy and change only its colour. Either way works: the copy is still an instance of M_Beacon, and **Colour** is already ticked.
 
 - [ ] Five material instances: red, blue, green, yellow and purple

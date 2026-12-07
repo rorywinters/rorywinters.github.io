@@ -1,5 +1,12 @@
 [
   {
+    "id": "unreal-city-simple",
+    "date": "Dec 7",
+    "title": "Unreal city lesson: new Simple version (Complex is the old one)",
+    "url": "/unreal/city-from-blender-simple/",
+    "note": "Default FBX export, default import, Location 2010, −530, 160 at Scale 10, delete one or two arena walls, Use Complex Collision As Simple, run. Untested end to end: does the default FBX export come in the right size, and does the city land beside the arena?"
+  },
+  {
     "id": "hex-script-12",
     "date": "Dec 7",
     "title": "Colours always listed as clickable hex codes (Script 12)",
