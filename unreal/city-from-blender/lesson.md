@@ -409,6 +409,7 @@ Optional:
 | The character can't get out of the arena | Delete the arena wall facing the city (4B). |
 | The character starts somewhere strange | Someone moved **PlayerStart** ![PlayerStart icon](../../assets/unreal/icon-outliner-player-start.png). Double-click it in the Outliner and move it back into the arena. |
 | The city is all grey | That's how this city was made. Models with plain colours or image textures in Blender bring them along. |
+| Lost in the viewport after zooming or moving | In the **Outliner**, double-click **cityJB**: the camera flies back to the city (Shortcut: click it, then **F** over the viewport). In a flat map view? Click **Top** and choose **Perspective**. |
 | The beacons don't glow | In M_Beacon, check the Multiply goes into **Emissive Color** and Const B is 20, then **Save**. |
 | The camera jumps in close in narrow streets | That's normal: it moves in so a wall doesn't block your view. |
 | Play is slow or jerky | Close other programs. The amber collision setting is fine for one city, but don't add many copies. |
