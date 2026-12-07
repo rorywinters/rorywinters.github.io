@@ -370,6 +370,8 @@ In Unreal there's no real north, so this lesson calls the direction of the red *
 
 ### 6B · Make five colours
 
+**Why instances?** M_Beacon is the **parent**; each MI_ is an **instance** of it and uses its nodes. Change the Multiply's B in M_Beacon once and every beacon's glow changes with it. Each instance ticks **Colour**, which replaces M_Beacon's white with its own colour, so changing M_Beacon's colour doesn't touch them.
+
 1. In the CityJB folder, right-click **M_Beacon** and choose **Create Material Instance** ![Material Instance icon](../../assets/unreal/icon-add-material-instance.png). Name it `MI_North`.
 2. Double-click **MI_North**. In its **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png), tick **Colour** under **Parameter Groups → Global Vector Parameter Values**, click the colour box, then in the **Hex sRGB** box type `E02020` (red; click the code to copy it) and press **Enter**, then **OK**. Click **Save** and close it. Unreal adds **FF** to the end (it shows E02020FF): that's normal, it means fully solid.
    ![The Color Picker: Hex sRGB box reading E02020FF, the new red shown top right, OK and Cancel at the bottom](../../assets/unreal/shots/color-picker-hex-srgb-e02020.png)
