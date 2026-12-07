@@ -8,7 +8,7 @@
 //  Test hook: window.GOLF
 // ==========================================================
 import * as THREE from 'three';
-import { COURSES } from './courses.js?v=5';
+import { COURSES } from './courses.js?v=6';
 
 const $ = id => document.getElementById(id);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -496,12 +496,19 @@ function windFor(ci, hi) {
   if (L && L[hi]) { const w = courseWind(ci); return { speed: w.speed, dir: w.dir - L[hi].th, compass: w.dir }; }   // the course wind seen from this hole
   let s = (ci * 97 + hi * 31 + 7) >>> 0; const r = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); return { speed: r() * 5.5, dir: r() * Math.PI * 2 }; }
 function startCourse(idx) {
+  if (COURSES[idx].training) {           // golf-19 Basic Training: every tip again, Learner level, no flyover, yellow arrows
+    tipsSeen = {}; try { localStorage.removeItem('golfTipsSeen'); } catch (e) {}
+    S.level = 'learner'; document.querySelectorAll('[data-level]').forEach(x => x.classList.toggle('on', x.dataset.level === 'learner'));
+    S.trainClub = false;
+    if (window.StartSteps && StartSteps.rearm) StartSteps.rearm();
+  }
   S.round = (S.round || 0) + 1; S.courseIdx = idx; S.course = COURSES[idx]; S.scores = []; S.rangeShots = 0; S.puttMade = 0; S.puttTries = 0;
-  $('startCard').hidden = true; $('finalCard').hidden = true; startHole(0, !S.instant);
+  $('startCard').hidden = true; $('finalCard').hidden = true; startHole(0, !S.instant && !COURSES[idx].training);
 }
 function startHole(i, fly) {
   S.holeIdx = i; S.hole = holeToMetres(S.course.holes[i]); S.strokes = 0; S.penalties = 0; S.traces = []; S.lastShot = null; S.puttsThisHole = 0; S.dropMark = null;
   S.wind = S.course.mode === 'putt' ? { speed: 0, dir: 0 } : windFor(S.courseIdx, i);
+  if (S.course.training) S.wind = { speed: 0.6, dir: S.wind.dir };   // golf-19: Basic Training is nearly calm
   S.ball = { x: S.hole.tee[0], y: S.hole.tee[1] }; S.lie = 'tee';
   if (S.course.mode === 'putt') newPuttSpot();
   buildHole(); setTrace([]);
@@ -1016,6 +1023,7 @@ view.addEventListener('pointercancel', () => { drag = null; });
 $('swingBtn').addEventListener('pointerdown', e => { e.preventDefault(); press(); });
 for (const ev of ['pointerup', 'pointercancel', 'pointerleave']) $('swingBtn').addEventListener(ev, release);
 $('clubBtn').onclick = () => { $('clubPanel').hidden = !$('clubPanel').hidden; };
+$('clubSelect').addEventListener('click', () => { S.trainClub = true; });
 $('clubSelect').onclick = () => { $('clubPanel').hidden = true; };
 $('clubMinus').onclick = () => changeClub(-1); $('clubPlus').onclick = () => changeClub(1);
 $('sizeRange').addEventListener('input', () => { S.size = $('sizeRange').value / 100; $('sizeVal').textContent = sizeName(S.size); });
@@ -1030,7 +1038,7 @@ function padPoll() {
   const gp = [...(navigator.getGamepads ? navigator.getGamepads() : [])].find(g => g && g.connected); if (!gp) { padAim = 0; return; }
   const b = gp.buttons.map(x => x && x.pressed), ax = gp.axes || [];
   const edge = i => b[i] && !padPrev[i];
-  if (edge(0)) { if (!$('startCard').hidden) $('goBtn').click(); else press(); }
+  if (edge(0)) { if (!$('startCard').hidden) { const b = $('courseBtns').querySelector('button'); if (b) b.click(); } else press(); }
   if (!b[0] && padPrev[0]) release();
   if (edge(4)) changeClub(-1); if (edge(5)) changeClub(1);
   if (edge(13) || edge(12)) { S.size = clamp(Math.round((S.size + (edge(12) ? 0.25 : -0.25)) * 4) / 4, 0.25, 1); $('sizeRange').value = Math.round(S.size * 100); $('sizeVal').textContent = sizeName(S.size); }
@@ -1057,16 +1065,21 @@ function showTipList() {
 }
 
 // ---------- start menu ----------
+// golf-19 (Rory, Dec 7 2026): "What do you want to do?" One tap on a choice goes straight into it (no PLAY button).
+// Shown easiest first. COURSES keeps its own order (wind and layout are keyed by position).
+const MENU_ORDER = ['training', 'putting', 'pitchputt', 'range', 'practice', 'belacres9', 'breezy8'];
+const MENU_NAME = { practice: 'Sample Course (3 holes)', belacres9: 'Bel Acres front 9', breezy8: 'Breezy Bend 18 holes' };
 function showMenu() {
-  S.phase = 'menu'; $('holeCard').hidden = true; $('finalCard').hidden = true;
-  $('courseBtns').innerHTML = COURSES.map((c, i) => `<button data-c="${i}" class="${i === S.courseIdx ? 'on' : ''}">${c.short}<small>${c.about}</small></button>`).join('');
-  $('courseBtns').querySelectorAll('button').forEach(b => b.onclick = () => { S.courseIdx = +b.dataset.c; showMenu(); });
+  S.phase = 'menu'; $('holeCard').hidden = true; $('finalCard').hidden = true; $('scoreCard').hidden = true; $('clubPanel').hidden = true;
+  const order = MENU_ORDER.map(id => COURSES.findIndex(c => c.id === id)).filter(i => i >= 0);
+  COURSES.forEach((c, i) => { if (!order.includes(i)) order.push(i); });
+  $('courseBtns').innerHTML = order.map(i => { const c = COURSES[i]; return `<button data-c="${i}" class="${c.training ? 'train' : ''}">${MENU_NAME[c.id] || c.short}<small>${c.about}</small></button>`; }).join('');
+  $('courseBtns').querySelectorAll('button').forEach(b => b.onclick = () => startCourse(+b.dataset.c));
   $('startCard').hidden = false;
 }
 S.level = 'learner';
 document.querySelectorAll('[data-level]').forEach(b => b.onclick = () => { S.level = b.dataset.level; document.querySelectorAll('[data-level]').forEach(x => x.classList.toggle('on', x === b)); });
 document.querySelectorAll('[data-fly]').forEach(b => b.onclick = () => { S.flyover = b.dataset.fly === 'on'; document.querySelectorAll('[data-fly]').forEach(x => x.classList.toggle('on', x === b)); });
-$('goBtn').onclick = () => startCourse(S.courseIdx);
 const clubRows = CLUBS.slice(0, PUTTER).map(c => `<tr><td>${c.name}</td><td>${c.carry} yd</td><td>${Math.round(c.carry * YD)} m</td><td>${c.launch}°</td></tr>`).join('');
 $('clubTable').innerHTML = `<tr><td><b>Club</b></td><td><b>Carry</b></td><td></td><td><b>Launch</b></td></tr>${clubRows}<tr><td>Putter</td><td colspan="3">rolls the ball on the green</td></tr>`;
 if (matchMedia('(pointer: coarse)').matches || /[?&]pd=1\b/.test(location.search)) document.body.classList.add('touch');
@@ -1140,3 +1153,10 @@ window.GOLF = {
   tipsSeen: () => Object.keys(tipsSeen),
   cardText: () => (document.querySelector('#finalCard:not([hidden]) table, #holeCard:not([hidden]) table') || {}).innerText || ''
 };
+
+// golf-19 Basic Training: yellow arrows (assets/startsteps.js) show what to press first: the CLUB button, SELECT, then SWING.
+(window.StartStepsQ = window.StartStepsQ || []).push({ steps: [
+  { id: 'club', el: '#clubBtn', text: 'Tap the red <b>CLUB</b> button to see which club you have.', need: () => !S.trainClub && $('clubPanel').hidden },
+  { id: 'select', el: '#clubSelect', over: true, text: 'This club is fine for now. Tap <b>SELECT</b>.', need: () => !S.trainClub },
+  { id: 'swing', el: '#swingBtn', text: '<b>Hold SWING</b>, let go near 100%, then tap again at the white line.', key: 'Hold <kbd>Space</kbd> to swing.', need: () => S.strokes === 0 && S.phase === 'aim' }
+], blocked: () => !(S.course && S.course.training) || !['aim', 'power', 'acc'].includes(S.phase) });

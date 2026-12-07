@@ -124,6 +124,18 @@
     #shotMsg { top: 44px; left: calc(40vw + 22px); transform: none; font-size: 12px; max-width: calc(60vw - 140px); }
     .card .box { padding: 10px 12px; font-size: 13px; }
   }
+  /* golf-19 start menu: big one-tap choices */
+  #startCard { background: #10241a; }
+  #startCard h2 { font-size: 24px; text-align: center; margin-bottom: 10px; }
+  #courseBtns { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
+  #courseBtns button { padding: 12px 14px; font-size: 18px; min-height: 74px; border: 2px solid #2f7a4f; }
+  #courseBtns button:hover { background: #15803d; border-color: #ffd84a; }
+  #courseBtns button small { font-size: 12px; }
+  #courseBtns button.train { background: #a16207; border-color: #fde047; }
+  .opts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 12px 0 4px; font-size: 13px; font-weight: 700; color: #9fb8a8; }
+  .opts span { margin-left: 8px; } .opts button { background: #1f5135; font-size: 13px; padding: 5px 10px; } .opts button.on { background: #15803d; outline: 2px solid #ffd84a; }
+  .howto { margin-top: 8px; } .howto summary { cursor: pointer; font-weight: 800; color: #86efac; padding: 6px 0; }
+  @media (max-height: 520px), (max-width: 760px) { #courseBtns button { min-height: 56px; font-size: 15px; padding: 8px 10px; } #startCard h2 { font-size: 19px; margin-bottom: 6px; } }
 </style>
 <script type="importmap">
 { "imports": { "three": "../assets/three/three.module.min.js" } }
@@ -170,16 +182,18 @@
 <div id="swingWrap"><button class="aimB" id="aimL">◀<br>AIM</button><button class="aimB" id="aimR">▶<br>AIM</button><button id="swingBtn">SWING</button></div>
 <div id="rotate">Turn your phone sideways (landscape) to play golf.</div>
 
+<!-- golf-19 (Rory, Dec 7 2026): "page opens, it says, what do you want to do? ... once you touch one of those, it'll go
+     right into it." One tap on a choice starts it. Level, flyover and How to play sit underneath. Solid background so the
+     simulator doesn't flash before the menu. -->
 <div class="card" id="startCard"><div class="box">
-  <h2>⛳ Golf</h2>
-  <p class="draft">DRAFT for testing. The holes are made-up Manitoba parkland holes. A real course may come later.</p>
-  <h3>Pick a course</h3>
+  <h2>⛳ What do you want to do?</h2>
   <div id="courseBtns"></div>
-  <h3>Flyover at the start of each hole</h3>
-  <div class="row"><button data-fly="on" class="on">On</button><button data-fly="off">Off</button></div>
-  <h3>Level</h3>
-  <div class="row"><button data-level="learner" class="on">Learner</button><button data-level="golfer">Golfer (putts use the meter, no yellow ring)</button></div>
-  <h3>How to play</h3>
+  <div class="opts">
+    <span>Level:</span><button data-level="learner" class="on">Learner</button><button data-level="golfer">Golfer</button>
+    <span>Flyover:</span><button data-fly="on" class="on">On</button><button data-fly="off">Off</button>
+  </div>
+  <details class="howto"><summary>How to play</summary>
+  <p class="draft">DRAFT for testing. The holes are made-up Manitoba parkland holes. Golfer level: putts use the meter and there is no yellow ring.</p>
   <table>
     <tr><td>Aim</td><td>Drag left or right on the course. On a phone you can also hold the <b>◀ AIM</b> / <b>AIM ▶</b> buttons. <span class="shortcut">Shortcut: <kbd>A</kbd> <kbd>D</kbd> or <kbd>←</kbd> <kbd>→</kbd> (hold Shift for fine aim)</span></td></tr>
     <tr><td>Club</td><td>Press <b>◀</b> / <b>▶</b> beside the club name. A club is picked for you; change it if you like. <span class="shortcut">Shortcut: <kbd>Q</kbd> <kbd>E</kbd></span></td></tr>
@@ -191,16 +205,17 @@
   </table>
   <h3>Clubs (typical distances in the air)</h3>
   <table id="clubTable"></table>
-  <div class="row" style="margin-top:10px"><button class="go" id="goBtn">PLAY</button></div>
+  </details>
 </div></div>
 <div class="card" id="holeCard" hidden><div class="box" id="holeBox"></div></div>
 <div class="card" id="finalCard" hidden><div class="box" id="finalBox"></div></div>
 <div class="card" id="scoreCard" hidden><div class="box" id="scoreBox"></div></div>
 <div class="card" id="mapCard" hidden><div class="box"><div id="mapTitle"></div><canvas id="bigMap" width="600" height="400"></canvas><div class="row"><button id="mapAll">WHOLE COURSE</button><button class="go" id="mapClose">CLOSE MAP</button></div></div></div>
 
-<script>window.RR_BUILD = 'golf-20261204-18';</script>
-<script type="module" src="golf.js?v=18"></script>
+<script>window.RR_BUILD = 'golf-20261207-19';</script>
+<script type="module" src="golf.js?v=19"></script>
 <script src="buildcheck.js?v=1"></script>
+<script src="/assets/startsteps.js?v=8"></script>
 <script src="/assets/tester.js?v=4"></script>
 <script src="/assets/newversion.js" defer></script>
 <script src="/assets/nav.js?v=4" defer></script>

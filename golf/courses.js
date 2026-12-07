@@ -278,4 +278,30 @@ const putting = {
   }]
 };
 
-export const COURSES = [practice, belAcres, breezyBend, range, putting];
+// ---------- PITCH AND PUTT (golf-19, Dec 7 2026) ----------
+// Rory: "Do you want to do pitch and putt?" Six short par 3s (60 to 115 yards): a wedge onto the green, then putt.
+const pitchPutt = {
+  id: 'pitchputt',
+  name: 'Pitch and Putt (6 short holes)',
+  short: 'Pitch and Putt',
+  about: 'Six short par 3s, 60 to 115 yards. One wedge shot onto the green, then putt it in.',
+  holes: [[1, 65, 0, 701], [2, 90, 0, 702], [3, 75, 1, 703], [4, 110, 0, 704], [5, 60, -1, 705], [6, 100, 0, 706]].map(([no, yd, pond, seed]) => {
+    const h = makeHole(no, 3, yd, 0, pond, seed);
+    h.note = `Par 3, ${yd} yards. Pick a wedge (or a short iron), land it on the green, then putt.` + (pond ? ' Watch the pond beside the green.' : '');
+    return h;
+  })
+};
+
+// ---------- BASIC TRAINING (golf-19, Dec 7 2026) ----------
+// Rory: "Do you want to have basic training?" One easy, open par 3. Yellow arrows show what to press first
+// (club, then swing), and every golf tip shows again from the start.
+const training = {
+  id: 'training', training: true,
+  name: 'Basic Training',
+  short: 'Basic Training',
+  about: 'Start here. One easy hole. Yellow arrows show you what to press, and tips explain each step.',
+  holes: [(() => { const h = makeHole(1, 3, 95, 0, 0, 801); h.name = 'Training Hole'; h.bunkers = []; h.note = 'An easy 95-yard par 3 with no bunkers or water. Follow the yellow arrows: pick a club, then swing. On the green, putt it in.'; return h; })()]
+};
+
+// New courses go at the END of this list: the game keys wind and course layout by position.
+export const COURSES = [practice, belAcres, breezyBend, range, putting, pitchPutt, training];
