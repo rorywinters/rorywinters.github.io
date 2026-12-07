@@ -284,7 +284,7 @@ The streets are narrow in places. If you get stuck, jump onto a low rooftop and 
 
 1. Press **Esc** to stop playing, then click the city in the level. The whole city gets the outline.
 2. In the **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel, set **Scale** to **3.0, 3.0, 3.0** from the table. The city grows to three times its size, and its collision grows with it.
-3. If the bigger city now overlaps the arena, drag it away with the **Move** tool until there's a gap between them.
+3. If the bigger city now overlaps the arena, drag it away with the **Move** ![Move tool: four blue arrows](../../assets/unreal/icon-vp-move.png) tool until there's a gap between them.
 4. Click **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png) (green ▶, Shortcut: Alt+P), click once inside the game view, and run into the city. The streets are now wide enough to run through easily, and the walls are still solid.
 5. Click **Save All** ![Save All icon: a stack of floppy disks](../../assets/unreal/icon-file-save-all.png).
 
@@ -320,9 +320,9 @@ In Unreal there's no real north, so this lesson calls the direction of the red *
 | Multiply | B = **20** |
 | Connections | Colour → Base Color · Colour → Multiply A · Multiply → Emissive Color |
 
-1. In the **Content Drawer** ![Content Drawer button](../../assets/unreal/icon-content-drawer.png), open the **CityJB** folder, click **+ Add** and choose **Material** ![Material icon](../../assets/unreal/icon-add-material.png). Name it `M_Beacon` and double-click it. The Material Editor opens.
-2. Right-click in the empty grey graph, type `vector parameter` and click **VectorParameter**. Name it `Colour`, and in its **Details** set **Default Value** to white.
-3. Right-click the graph again, type `multiply` and click **Multiply**. Click it and set **Const B** to `20` in its **Details**. This makes the colour glow brightly.
+1. In the **Content Drawer** ![Content Drawer button](../../assets/unreal/icon-content-drawer.png), open the **CityJB** folder, click **+ Add** ![+ Add button: a green plus sign](../../assets/unreal/icon-cd-add.png) and choose **Material** ![Material icon](../../assets/unreal/icon-add-material.png). Name it `M_Beacon` and double-click it. The Material Editor opens.
+2. Right-click in the empty grey graph, type `vector parameter` and click **VectorParameter**. Name it `Colour`, and in its **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) set **Default Value** to white.
+3. Right-click the graph again, type `multiply` and click **Multiply**. Click it and set **Const B** to `20` in its **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png). This makes the colour glow brightly.
 4. Drag from the **Colour** node's white output pin to **Base Color** on the big M_Beacon node. Drag from the same pin to **A** on the Multiply node, then drag from the Multiply output to **Emissive Color**.
 5. Click **Save** (top-left) and close the Material Editor.
 
@@ -331,7 +331,7 @@ In Unreal there's no real north, so this lesson calls the direction of the red *
 ### 6B · Make five colours
 
 1. In the CityJB folder, right-click **M_Beacon** and choose **Create Material Instance** ![Material Instance icon](../../assets/unreal/icon-add-material-instance.png). Name it `MI_North`.
-2. Double-click **MI_North**. In its **Details**, tick **Colour** under **Parameter Groups → Global Vector Parameter Values**, click the colour box and pick **red**. Click **Save** and close it.
+2. Double-click **MI_North**. In its **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png), tick **Colour** under **Parameter Groups → Global Vector Parameter Values**, click the colour box and pick **red**. Click **Save** and close it.
 3. Do the same four more times for `MI_South` (blue), `MI_East` (green), `MI_West` (yellow) and `MI_Goal` (purple). The table at the top of Part 6 has the colours.
 
 - [ ] Five material instances: red, blue, green, yellow and purple
@@ -344,8 +344,8 @@ In Unreal there's no real north, so this lesson calls the direction of the red *
 
 The cylinder starts 1 m wide and 1 m tall, so this makes a tower 5 m wide and 400 m tall: taller than the city's buildings.
 
-1. Switch the viewport to look straight down: click **Perspective** at the top-left of the viewport and choose **Top**. You see the whole city from above.
-2. Click **Quick Add** (the cube with a green **+** in the main toolbar) and choose **Shapes → Cylinder**. A cylinder appears.
+1. Switch the viewport to look straight down: click **Perspective** ![Perspective view icon](../../assets/unreal/icon-vp-perspective.png) at the top-left of the viewport and choose **Top**. You see the whole city from above.
+2. Click **Quick Add** (the cube with a green **+** in the main toolbar) and choose **Shapes** ![Shapes icon](../../assets/unreal/icon-place-cat-shapes.png) **→ Cylinder**. A cylinder appears.
 3. In **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png), set its **Scale** from the table.
 4. Drag the cylinder (use the **Move** arrows) until it sits just past the edge of the city on the **North** side, in the direction of the red X arrow. Keep it outside the buildings.
 5. Drag **MI_North** from the Content Drawer onto the cylinder. It turns red.
