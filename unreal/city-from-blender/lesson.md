@@ -72,7 +72,7 @@ Part 5 · Make it solid and run again
 5A · Collision | Double-click the city mesh | Collision Complexity: Use Complex Collision As Simple · Save
 5B · Run again | Play · W A S D · Space | streets and walls work now
 5C · Bigger city | Esc · click the city · Details → Scale 3 · 3 · 3 | Move it clear of the arena · Play: roomier streets
-5D · Scale 10 + safety floor | City: Scale 10 · 10 · 10 · Location 2010 · −530 · 160 | Quick Add → Shapes → Cube · SafetyFloor · Location 2010 · −530 · −500 · Scale 6000 · 6000 · 1 · Ramp: Cube 20 · 6 · 0.5, Pitch 15
+5D · Scale 10 + safety floor | City: Scale 10 · 10 · 10 · Location 2010 · −530 · 160 | Quick Add → Shapes → Cube · SafetyFloor · Location 2010 · −530 · −500 · Scale 6000 · 6000 · 1 · Ramp: Cube 20 · 6 · 0.5, Pitch 15 · M_SafetyOrange on both
 5E · Loose pieces | Run to one · bump and jump | Esc · click a rock: whole city selected · meteors hang still
 Part 6 · Find your way
 6A · Glow material | CityJB folder → + Add → Material M_Beacon | Vector Parameter Colour × 20 → Emissive Color · Save
@@ -311,11 +311,13 @@ The streets are narrow in places. If you get stuck, jump onto a low rooftop and 
 3. In the **Outliner**, right-click the new cube, choose **Rename** and call it `SafetyFloor`.
 4. In **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png), type its **Location** and **Scale** from the second table. It becomes a 6 km square sheet, 1 m thick, centred under the city and reaching well past every side.
 5. Add one more cube, rename it `Ramp`, and set its **Scale** and **Rotation Pitch** from the table. Drag it with the **Move** arrows to the edge of the city next to the arena, so its low end rests on the safety floor and its high end meets the ground beside the city.
-6. Click **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png), run through the wide streets, find a crack (or jump off the edge onto the safety floor), then run out from under the city and up the ramp.
-7. Press **Esc**, then click **Save All** ![Save All icon: a stack of floppy disks](../../assets/unreal/icon-file-save-all.png).
+6. Give both an orange warning colour, so students know at once they've fallen under the city. In the **Content Drawer** ![Content Drawer button](../../assets/unreal/icon-content-drawer.png), open the **CityJB** folder, click **+ Add** and choose **Material** ![Material icon](../../assets/unreal/icon-add-material.png). Name it `M_SafetyOrange` and double-click it. Right-click the grey graph, type `constant3vector` and click **Constant3Vector**. Double-click its black colour box, pick **bright orange**, click **OK**, then drag its output pin to **Base Color**. Click **Save** and close the Material Editor. Drag **M_SafetyOrange** onto the SafetyFloor and onto the Ramp.
+7. Click **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png), run through the wide streets, find a crack (or jump off the edge onto the safety floor), then run out from under the city and up the ramp.
+8. Press **Esc**, then click **Save All** ![Save All icon: a stack of floppy disks](../../assets/unreal/icon-file-save-all.png).
 
 - [ ] The city's Scale reads 10.0, 10.0, 10.0
-- [ ] Falling through lands on the safety floor, and the ramp leads back up
+- [ ] The safety floor and ramp are orange
+- [ ] Falling through lands on the orange safety floor, and the ramp leads back up
 
 ### 5E · Visit the loose pieces
 
