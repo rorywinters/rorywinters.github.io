@@ -251,6 +251,8 @@ Right now the city only has the rough collision Unreal made when it imported: on
    ![The Details search box with complexity typed in: Collision Complexity set to Use Complex Collision As Simple](../../assets/unreal/shots/collision-complexity-complex-as-simple.png)
 3. Click **Save** at the top-left of the window, then close the window.
 
+> **\* Tip for other models (not needed for this city):** this city comes into Unreal as one mesh, so skip this. A different model made of several separate objects can import as many meshes, one per object. Then select them all in the Content Drawer, right-click, and choose **Asset Actions → Edit Selection in Property Matrix**. Set **Collision Complexity** there once for all of them, then **Save All**.
+
 - [ ] Collision Complexity reads Use Complex Collision As Simple
 
 ### 5B · Run again
@@ -287,7 +289,6 @@ Optional, either or both:
 | The city is huge or tiny in Unreal | In Blender, check Dimensions (1A) and Apply All Transforms (Part 2), then export again and import it into the CityJB folder again, replacing the old mesh. |
 | The city is lying on its side | Click it in the level and set **Rotation X (Roll)** to 90 or −90. |
 | An invisible wall stops the character before the city | That's the rough import collision from 4C. Do 5A and click **Save**. |
-| The CityJB folder has many meshes (one per building), not one cityJB | The city wasn't one object in Blender. Select all the meshes in the Content Drawer, right-click, choose **Asset Actions → Edit Selection in Property Matrix**, set **Collision Complexity** to **Use Complex Collision As Simple** once for all of them, then **Save All**. |
 | The character falls through the street | 5A wasn't saved. Open the mesh again, set Collision Complexity, and click **Save**. |
 | The character walks through buildings | Same fix as above. |
 | W A S D does nothing | Click once inside the game view after pressing Play. Until you do, your keys go to the editor, not the game. |
