@@ -71,10 +71,10 @@ Part 4 · Place it and try it
 Part 5 · Make it solid and run again
 5A · Collision | Double-click the city mesh | Collision Complexity: Use Complex Collision As Simple · Save
 5B · Run again | Play · W A S D · Space | streets and walls work now
-5C · Loose pieces | Run to one · bump and jump | Esc · click a rock: whole city selected · meteors hang still
+5C · Bigger city | Esc · click the city · Details → Scale 3 · 3 · 3 | Move it clear of the arena · Play: wider streets
+5D · Loose pieces | Run to one · bump and jump | Esc · click a rock: whole city selected · meteors hang still
 Extra · Finished early?
-E1 · Bigger city | Scale 2 · 2 · 2 | wider streets
-E2 · Clean city | Delete lumps in Blender · keep meteor | Export again · Reimport
+E1 · Clean city | Delete lumps in Blender · keep meteor | Export again · Reimport
 ```
 
 ## Part 1 · Check and clean the city (Blender)
@@ -263,11 +263,27 @@ Right now the city only has the rough collision Unreal made when it imported: on
 3. Press **Esc** to stop (or click **Stop** ![Stop button: a grey square](../../assets/unreal/icon-pie-stop.png)).
 4. Click **Save All** ![Save All icon: a stack of floppy disks](../../assets/unreal/icon-file-save-all.png).
 
-The streets are narrow in places. If you get stuck, jump onto a low rooftop and run across the roofs.
+The streets are narrow in places. If you get stuck, jump onto a low rooftop and run across the roofs. You'll make the city bigger next.
 
 - [ ] The character runs on the streets and stops at the walls
 
-### 5C · Visit the loose pieces
+### 5C · Make the city bigger
+
+| Transform | X | Y | Z |
+| --- | --- | --- | --- |
+| **Scale** | 3.0 | 3.0 | 3.0 |
+
+**Why:** at its real size the streets are tight for the Third Person character. Three times bigger gives it room to run.
+
+1. Press **Esc** to stop playing, then click the city in the level. The whole city gets the outline.
+2. In the **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel, set **Scale** to **3.0, 3.0, 3.0** from the table. The city grows to three times its size, and its collision grows with it.
+3. If the bigger city now overlaps the arena, drag it away with the **Move** tool until there's a gap between them.
+4. Click **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png) (green ▶, Shortcut: Alt+P), click once inside the game view, and run into the city. The streets are now wide enough to run through easily, and the walls are still solid.
+5. Click **Save All** ![Save All icon: a stack of floppy disks](../../assets/unreal/icon-file-save-all.png).
+
+- [ ] Scale reads 3.0, 3.0, 3.0 and the character runs through wide streets
+
+### 5D · Visit the loose pieces
 
 1. While playing, run to one of the loose pieces near the ground. Bump into it and try jumping on it. With complex collision it's solid, even though it isn't touching the city.
 2. Press **Esc** to stop playing, then click a floating rock in the viewport. The whole city gets the yellow outline, because the rock came in as part of the **City** mesh, the same as in Blender. You can't move one rock on its own in Unreal.
@@ -277,9 +293,8 @@ The streets are narrow in places. If you get stuck, jump onto a low rooftop and 
 
 ## Extra · Finished early?
 
-Optional, either or both:
+Optional:
 
-- **Wider streets:** Click the city in the level and set **Scale** to **2.0, 2.0, 2.0** in the **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel. The whole city doubles in size, so the alleys are twice as wide. If the bigger city now overlaps the arena, drag it away with the **Move** tool until there's a gap. Then play again.
 - **A clean city:** in Blender, switch to **Edit Mode**, click a loose piece, choose **Select → Select Linked → Linked** (Shortcut: Ctrl+L) and then **Mesh → Delete → Vertices** (Shortcut: X). Delete the rocks and lumps but keep the meteors, export `cityJB.fbx` again, and in Unreal right-click the city mesh and choose **Reimport**. Play and check the lumps are gone.
 
 ## Troubleshooting
