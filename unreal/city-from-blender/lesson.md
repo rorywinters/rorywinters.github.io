@@ -72,7 +72,7 @@ Part 5 · Make it solid and run again
 5A · Collision | Double-click the city mesh | Collision Complexity: Use Complex Collision As Simple · Save
 5B · Run again | Play · W A S D · Space | streets and walls work now
 5C · Bigger city | Esc · click the city · Details → Scale 3 · 3 · 3 | Move it clear of the arena · Play: roomier streets
-5D · Scale 10 + safety floor | City: Scale 10 · 10 · 10 · Location 2010 · −530 · 160 | Quick Add → Shapes → Cube · SafetyFloor · Location 2010 · −530 · −500 · Scale 1000 · 1000 · 1 · Ramp: Cube 20 · 6 · 0.5, Pitch 15 · M_SafetyOrange on both
+5D · Scale 10 + safety floor | City: Scale 10 · 10 · 10 · Location 2010 · −530 · 160 | Quick Add → Shapes → Cube · SafetyFloor · Location 2010 · −530 · −500 · Scale 1000 · 1000 · 1 · Ramp: Cube 30 · 8 · 0.5, Pitch 15 · Top view: high end at the city edge · Snap to Floor · Front view check · M_SafetyOrange on both
 5E · Loose pieces | Run to one · bump and jump | Esc · click a rock: whole city selected · meteors hang still
 Part 6 · Find your way
 6A · Glow material | CityJB folder → + Add → Material M_Beacon | Vector Parameter Colour × 20 → Emissive Color · Save
@@ -300,7 +300,7 @@ The streets are narrow in places. If you get stuck, jump onto a low rooftop and 
 | Cube | Location X | Y | Z | Rotation (Pitch) | Scale X | Y | Z |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | **SafetyFloor** | 2010.0 | −530.0 | −500.0 | 0° | 1000.0 | 1000.0 | 1.0 |
-| **Ramp** | (at the city edge) | | | 15° | 20.0 | 6.0 | 0.5 |
+| **Ramp** | (you place it) | | | 15° | 30.0 | 8.0 | 0.5 |
 
 **Why:** at three times, the streets are still tight. Ten times gives plenty of room, but the city's ground has small cracks, and they grow too. Fall through one and the character drops forever. A big flat floor 5 m under the city catches you, and a ramp at the edge lets you walk back up.
 
@@ -310,7 +310,11 @@ The streets are narrow in places. If you get stuck, jump onto a low rooftop and 
    ![The Quick Add menu: Shapes highlighted, with Cube in the list beside it](../../assets/unreal/shots/quick-add-shapes-cube.png)
 3. In the **Outliner**, right-click the new cube, choose **Rename** and call it `SafetyFloor`.
 4. In **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png), type its **Location** and **Scale** from the second table. It becomes a 1 km square sheet, 1 m thick, centred under the city.
-5. Add one more cube, rename it `Ramp`, and set its **Scale** and **Rotation Pitch** from the table. Drag it with the **Move** arrows to the edge of the city next to the arena, so its low end rests on the safety floor and its high end meets the ground beside the city.
+5. **Make the ramp.** Add one more cube (**Quick Add → Shapes → Cube**), rename it `Ramp`, and set its **Rotation Pitch** and **Scale** from the table. It becomes a slab 30 m long and 8 m wide, tilted so one end is about 8 m higher than the other: enough to climb from the safety floor back up to the street.
+   - **Which end is high?** The end the red **X** arrow points to.
+   **Point it at the city.** Click **Perspective** and choose **Top**. Drag the ramp (Move arrows) to the side of the city that faces the arena, with its high end just over the city's edge and its low end out in the open, away from the city. If the high end points away from the city, set **Rotation Yaw** to **180**.
+   **Drop it onto the floor.** Right-click the ramp and choose **Transform → Snap to Floor** (Shortcut: End). It drops straight down until its low end rests on the orange floor.
+   **Check it from the side.** Click **Top** and choose **Front** (or **Right**). The high end should sit level with the street or a little above it, so you step off onto the street. If it stops short below the street, slide it further under the city's edge, then **Snap to Floor** again. Switch back with **Front → Perspective**.
 6. Give both an orange warning colour, so students know at once they've fallen under the city. In the **Content Drawer** ![Content Drawer button](../../assets/unreal/icon-content-drawer.png), open the **CityJB** folder, click **+ Add** and choose **Material** ![Material icon](../../assets/unreal/icon-add-material.png). Name it `M_SafetyOrange` and double-click it. Right-click the grey graph, type `constant3vector` and click **Constant3Vector**. Double-click its black colour box, pick **bright orange**, click **OK**, then drag its output pin to **Base Color**. Click **Save** and close the Material Editor. Drag **M_SafetyOrange** onto the SafetyFloor and onto the Ramp.
 7. Click **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png), run through the wide streets, find a crack (or jump off the edge onto the safety floor), then run out from under the city and up the ramp.
 8. Press **Esc**, then click **Save All** ![Save All icon: a stack of floppy disks](../../assets/unreal/icon-file-save-all.png).
