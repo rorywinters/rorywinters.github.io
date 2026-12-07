@@ -71,14 +71,14 @@ Part 4 · Place it and try it
 Part 5 · Make it solid and run again
 5A · Collision | Double-click the city mesh | Collision Complexity: Use Complex Collision As Simple · Save
 5B · Run again | Play · W A S D · Space | streets and walls work now
-5C · Bigger city | Esc · click the city · Details → Scale 3 · 3 · 3 | Move it clear of the arena · Play: wider streets
-5D · Safety floor | Quick Add → Shapes → Cube · SafetyFloor | Location 0 · 0 · −500 · Scale 2000 · 2000 · 1 · Ramp: Cube 20 · 6 · 0.5, Pitch 15
+5C · Bigger city | Esc · click the city · Details → Scale 10 · 10 · 10 | Location 2010 · −530 · 160 · clear of the arena · Play: wide streets
+5D · Safety floor | Quick Add → Shapes → Cube · SafetyFloor | Location 2010 · −530 · −500 · Scale 6000 · 6000 · 1 · Ramp: Cube 20 · 6 · 0.5, Pitch 15
 5E · Loose pieces | Run to one · bump and jump | Esc · click a rock: whole city selected · meteors hang still
 Part 6 · Find your way
 6A · Glow material | CityJB folder → + Add → Material M_Beacon | Vector Parameter Colour × 20 → Emissive Color · Save
 6B · Five colours | Right-click M_Beacon → Create Material Instance ×5 | MI_North red · MI_South blue · MI_East green · MI_West yellow · MI_Goal purple
-6C · Four beacons | Viewport → Top · Quick Add → Shapes → Cylinder | Scale 5 · 5 · 400 · one past each side of the city · drag on its colour
-6D · Goal beacon | One purple cylinder deep in the streets | Scale 3 · 3 · 150 · hide it well
+6C · Four beacons | Viewport → Top · Quick Add → Shapes → Cylinder | Scale 15 · 15 · 1300 · one past each side of the city · drag on its colour
+6D · Goal beacon | One purple cylinder deep in the streets | Scale 10 · 10 · 500 · hide it well
 6E · Camera back | ThirdPerson → Blueprints → BP_ThirdPersonCharacter → CameraBoom | Target Arm Length 1000 · Socket Offset Z 300 · Compile · Save
 6F · Find it | Play · use the four beacons to steer | reach the purple beacon
 Extra · Finished early?
@@ -279,30 +279,31 @@ The streets are narrow in places. If you get stuck, jump onto a low rooftop and 
 
 | Transform | X | Y | Z |
 | --- | --- | --- | --- |
-| **Scale** | 3.0 | 3.0 | 3.0 |
+| **Location** | 2010.0 | −530.0 | 160.0 |
+| **Scale** | 10.0 | 10.0 | 10.0 |
 
-**Why:** at its real size the streets are tight for the Third Person character. Three times bigger gives it room to run.
+**Why:** at its real size the streets are tight for the Third Person character. Ten times bigger gives it room to run.
 
 1. Press **Esc** to stop playing, then click the city in the level. The whole city gets the outline.
-2. In the **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel, set **Scale** to **3.0, 3.0, 3.0** from the table. The city grows to three times its size, and its collision grows with it.
-3. If the bigger city now overlaps the arena, drag it away with the **Move** ![Move tool: four blue arrows](../../assets/unreal/icon-vp-move.png) tool until there's a gap between them.
+2. In the **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel, set **Location** and **Scale** from the table. The city grows to ten times its size, its collision grows with it, and the new Location moves it clear of the arena.
+3. If the city still overlaps the arena, drag it away with the **Move** ![Move tool: four blue arrows](../../assets/unreal/icon-vp-move.png) tool until there's a gap between them.
 4. Click **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png) (green ▶, Shortcut: Alt+P), click once inside the game view, and run into the city. The streets are now wide enough to run through easily, and the walls are still solid.
 5. Click **Save All** ![Save All icon: a stack of floppy disks](../../assets/unreal/icon-file-save-all.png).
 
-- [ ] Scale reads 3.0, 3.0, 3.0 and the character runs through wide streets
+- [ ] Scale reads 10.0, 10.0, 10.0 and the character runs through wide streets
 
 ### 5D · Add a safety floor
 
 | Cube | Location X | Y | Z | Rotation (Pitch) | Scale X | Y | Z |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| **SafetyFloor** | 0.0 | 0.0 | −500.0 | 0° | 2000.0 | 2000.0 | 1.0 |
+| **SafetyFloor** | 2010.0 | −530.0 | −500.0 | 0° | 6000.0 | 6000.0 | 1.0 |
 | **Ramp** | (at the city edge) | | | 15° | 20.0 | 6.0 | 0.5 |
 
 **Why:** the city's ground has small cracks. Fall through one and the character drops forever. A big flat floor 5 m under the city catches you, and a ramp at the edge lets you walk back up.
 
 1. Click **Quick Add** (the cube with a green **+** in the main toolbar) and choose **Shapes** {SH} **→ Cube**.
 2. In the **Outliner**, right-click the new cube, choose **Rename** and call it `SafetyFloor`.
-3. In **Details** {D}, type its **Location** and **Scale** from the table. It becomes a 2 km square sheet, 1 m thick, 5 m below the city, reaching well past every side.
+3. In **Details** {D}, type its **Location** and **Scale** from the table. It becomes a 6 km square sheet, 1 m thick, centred under the city and reaching well past every side.
 4. Add one more cube, rename it `Ramp`, and set its **Scale** and **Rotation Pitch** from the table. Drag it with the **Move** arrows to the edge of the city next to the arena, so its low end rests on the safety floor and its high end meets the ground beside the city.
 5. Click **Play** {PL}, find a crack (or jump off the edge onto the safety floor), then run out from under the city and up the ramp.
 6. Press **Esc**, then click **Save All** {SA}.
@@ -319,7 +320,7 @@ The streets are narrow in places. If you get stuck, jump onto a low rooftop and 
 
 ## Part 6 · Find your way
 
-At three times the size, the streets all look the same and it's easy to get lost. You'll add **five beacons**: four tall glowing towers just outside the city, one on each side, so you can always look up and tell which way you're facing, and one purple **goal beacon** hidden in the streets to find. Then you'll pull the camera back so you can see over the rooftops.
+At ten times the size, the streets all look the same and it's easy to get lost. You'll add **five beacons**: four tall glowing towers just outside the city, one on each side, so you can always look up and tell which way you're facing, and one purple **goal beacon** hidden in the streets to find. Then you'll pull the camera back so you can see over the rooftops.
 
 In Unreal there's no real north, so this lesson calls the direction of the red **X** arrow (bottom-left of the viewport) **North**.
 
@@ -359,9 +360,9 @@ In Unreal there's no real north, so this lesson calls the direction of the red *
 
 | Beacon cylinder | X | Y | Z |
 | --- | --- | --- | --- |
-| **Scale** | 5.0 | 5.0 | 400.0 |
+| **Scale** | 15.0 | 15.0 | 1300.0 |
 
-The cylinder starts 1 m wide and 1 m tall, so this makes a tower 5 m wide and 400 m tall: taller than the city's buildings.
+The cylinder starts 1 m wide and 1 m tall, so this makes a tower 15 m wide and 1300 m tall: taller than the city's buildings.
 
 1. Switch the viewport to look straight down: click **Perspective** ![Perspective view icon](../../assets/unreal/icon-vp-perspective.png) at the top-left of the viewport and choose **Top**. You see the whole city from above.
 2. Click **Quick Add** (the cube with a green **+** in the main toolbar) and choose **Shapes** ![Shapes icon](../../assets/unreal/icon-place-cat-shapes.png) **→ Cylinder**. A cylinder appears.
@@ -377,7 +378,7 @@ The cylinder starts 1 m wide and 1 m tall, so this makes a tower 5 m wide and 40
 
 | Goal cylinder | X | Y | Z |
 | --- | --- | --- | --- |
-| **Scale** | 3.0 | 3.0 | 150.0 |
+| **Scale** | 10.0 | 10.0 | 500.0 |
 
 1. Add one more cylinder (**Quick Add → Shapes → Cylinder**), set its **Scale** from the table and drag **MI_Goal** onto it. It turns purple.
 2. In the **Top** view, drag it deep into the city, in a street far from the arena. It's shorter than the four direction beacons, so it's harder to spot over the rooftops.
