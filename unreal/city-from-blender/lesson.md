@@ -305,7 +305,8 @@ The streets are narrow in places. If you get stuck, jump onto a low rooftop and 
 **Why:** at three times, the streets are still tight. Ten times gives plenty of room, but the city's ground has small cracks, and they grow too. Fall through one and the character drops forever. A big flat floor 5 m under the city catches you, and a ramp at the edge lets you walk back up.
 
 1. Click the city and, in **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png), set its **Location** and **Scale** from the first table. The city grows to ten times its real size, clear of the arena.
-2. Click **Quick Add** ![Quick Add button: a grey cube with a green plus](../../assets/unreal/icon-quick-add.png) (main toolbar, just right of the mode dropdown) and choose **Shapes** ![Shapes icon](../../assets/unreal/icon-place-cat-shapes.png) **→ Cube**.
+2. Click **Quick Add** ![Quick Add button: a grey cube with a green plus](../../assets/unreal/icon-quick-add.png) (main toolbar, the first button, left of the Blueprint, Cinematics and ▶ Play buttons) and choose **Shapes** ![Shapes icon](../../assets/unreal/icon-place-cat-shapes.png) **→ Cube**.
+   ![The main toolbar: Quick Add (grey cube with a green +) first, then the Blueprint and Cinematics buttons, then Play](../../assets/unreal/shots/main-toolbar-quick-add.png)
 3. In the **Outliner**, right-click the new cube, choose **Rename** and call it `SafetyFloor`.
 4. In **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png), type its **Location** and **Scale** from the second table. It becomes a 6 km square sheet, 1 m thick, centred under the city and reaching well past every side.
 5. Add one more cube, rename it `Ramp`, and set its **Scale** and **Rotation Pitch** from the table. Drag it with the **Move** arrows to the edge of the city next to the arena, so its low end rests on the safety floor and its high end meets the ground beside the city.
@@ -370,7 +371,7 @@ In Unreal there's no real north, so this lesson calls the direction of the red *
 The cylinder starts 1 m wide and 1 m tall, so this makes a tower 15 m wide and 1300 m tall: taller than the city's buildings.
 
 1. Switch the viewport to look straight down: click **Perspective** ![Perspective view icon](../../assets/unreal/icon-vp-perspective.png) at the top-left of the viewport and choose **Top**. You see the whole city from above.
-2. Click **Quick Add** ![Quick Add button: a grey cube with a green plus](../../assets/unreal/icon-quick-add.png) (main toolbar, just right of the mode dropdown) and choose **Shapes** ![Shapes icon](../../assets/unreal/icon-place-cat-shapes.png) **→ Cylinder**. A cylinder appears.
+2. Click **Quick Add** ![Quick Add button: a grey cube with a green plus](../../assets/unreal/icon-quick-add.png) (main toolbar, the first button, left of the Blueprint, Cinematics and ▶ Play buttons) and choose **Shapes** ![Shapes icon](../../assets/unreal/icon-place-cat-shapes.png) **→ Cylinder**. A cylinder appears.
 3. In **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png), set its **Scale** from the table.
 4. Drag the cylinder (use the **Move** arrows) until it sits just past the edge of the city on the **North** side, in the direction of the red X arrow. Keep it outside the buildings.
 5. Drag **MI_North** from the Content Drawer onto the cylinder. It turns red.
