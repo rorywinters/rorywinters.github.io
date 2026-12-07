@@ -324,6 +324,8 @@ The streets are narrow in places. If you get stuck, jump onto a low rooftop and 
 - [ ] The safety floor is orange and the ramp is yellow
 - [ ] Falling through lands on the orange safety floor, and the ramp leads back up
 
+![What you should see: the orange safety floor under the city, the yellow ramp leaning against the city's edge, and the arena beside it](../../assets/unreal/shots/safety-floor-and-ramp.png)
+
 ### 5E · Visit the loose pieces
 
 1. While playing, run to one of the loose pieces near the ground. Bump into it and try jumping on it. With complex collision it's solid, even though it isn't touching the city.
