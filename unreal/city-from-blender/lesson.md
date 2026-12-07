@@ -72,7 +72,8 @@ Part 5 · Make it solid and run again
 5A · Collision | Double-click the city mesh | Collision Complexity: Use Complex Collision As Simple · Save
 5B · Run again | Play · W A S D · Space | streets and walls work now
 5C · Bigger city | Esc · click the city · Details → Scale 3 · 3 · 3 | Move it clear of the arena · Play: wider streets
-5D · Loose pieces | Run to one · bump and jump | Esc · click a rock: whole city selected · meteors hang still
+5D · Safety floor | Quick Add → Shapes → Cube · SafetyFloor | Location 0 · 0 · −500 · Scale 2000 · 2000 · 1 · Ramp: Cube 20 · 6 · 0.5, Pitch 15
+5E · Loose pieces | Run to one · bump and jump | Esc · click a rock: whole city selected · meteors hang still
 Part 6 · Find your way
 6A · Glow material | CityJB folder → + Add → Material M_Beacon | Vector Parameter Colour × 20 → Emissive Color · Save
 6B · Five colours | Right-click M_Beacon → Create Material Instance ×5 | MI_North red · MI_South blue · MI_East green · MI_West yellow · MI_Goal purple
@@ -290,7 +291,25 @@ The streets are narrow in places. If you get stuck, jump onto a low rooftop and 
 
 - [ ] Scale reads 3.0, 3.0, 3.0 and the character runs through wide streets
 
-### 5D · Visit the loose pieces
+### 5D · Add a safety floor
+
+| Cube | Location X | Y | Z | Rotation (Pitch) | Scale X | Y | Z |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **SafetyFloor** | 0.0 | 0.0 | −500.0 | 0° | 2000.0 | 2000.0 | 1.0 |
+| **Ramp** | (at the city edge) | | | 15° | 20.0 | 6.0 | 0.5 |
+
+**Why:** the city's ground has small cracks. Fall through one and the character drops forever. A big flat floor 5 m under the city catches you, and a ramp at the edge lets you walk back up.
+
+1. Click **Quick Add** (the cube with a green **+** in the main toolbar) and choose **Shapes** {SH} **→ Cube**.
+2. In the **Outliner**, right-click the new cube, choose **Rename** and call it `SafetyFloor`.
+3. In **Details** {D}, type its **Location** and **Scale** from the table. It becomes a 2 km square sheet, 1 m thick, 5 m below the city, reaching well past every side.
+4. Add one more cube, rename it `Ramp`, and set its **Scale** and **Rotation Pitch** from the table. Drag it with the **Move** arrows to the edge of the city next to the arena, so its low end rests on the safety floor and its high end meets the ground beside the city.
+5. Click **Play** {PL}, find a crack (or jump off the edge onto the safety floor), then run out from under the city and up the ramp.
+6. Press **Esc**, then click **Save All** {SA}.
+
+- [ ] Falling through lands on the safety floor, and the ramp leads back up
+
+### 5E · Visit the loose pieces
 
 1. While playing, run to one of the loose pieces near the ground. Bump into it and try jumping on it. With complex collision it's solid, even though it isn't touching the city.
 2. Press **Esc** to stop playing, then click a floating rock in the viewport. The whole city gets the yellow outline, because the rock came in as part of the **City** mesh, the same as in Blender. You can't move one rock on its own in Unreal.
@@ -402,6 +421,7 @@ Optional:
 | The city is huge or tiny in Unreal | In Blender, check Dimensions (1A) and Apply All Transforms (Part 2), then export again and import it into the CityJB folder again, replacing the old mesh. |
 | The city is lying on its side | Click it in the level and set **Rotation X (Roll)** to 90 or −90. |
 | An invisible wall stops the character before the city | That's the rough import collision from 4C. Do 5A and click **Save**. |
+| The character falls forever through a crack | Add the safety floor (5D). |
 | The character falls through the street | 5A wasn't saved. Open the mesh again, set Collision Complexity, and click **Save**. |
 | The character walks through buildings | Same fix as above. |
 | W A S D does nothing | Click once inside the game view after pressing Play. Until you do, your keys go to the editor, not the game. |
@@ -409,7 +429,7 @@ Optional:
 | The character can't get out of the arena | Delete the arena wall facing the city (4B). |
 | The character starts somewhere strange | Someone moved **PlayerStart** ![PlayerStart icon](../../assets/unreal/icon-outliner-player-start.png). Double-click it in the Outliner and move it back into the arena. |
 | The city is all grey | That's how this city was made. Models with plain colours or image textures in Blender bring them along. |
-| Lost in the viewport after zooming or moving | In the **Outliner**, double-click **cityJB**: the camera flies back to the city (Shortcut: click it, then **F** over the viewport). In a flat map view? Click **Top** and choose **Perspective**. |
+| Lost in the viewport after zooming or moving | In the **Outliner**, double-click **cityJB**: the camera flies back to the city (Shortcut: click it, then **F** over the viewport). In a flat map view? Click **Top** and choose **Perspective**. Zooming too far each time? Set the **camera speed** (camera icon, top-right of the viewport) to about **10**. |
 | The beacons don't glow | In M_Beacon, check the Multiply goes into **Emissive Color** and Const B is 20, then **Save**. |
 | The camera jumps in close in narrow streets | That's normal: it moves in so a wall doesn't block your view. |
 | Play is slow or jerky | Close other programs. The amber collision setting is fine for one city, but don't add many copies. |
