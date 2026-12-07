@@ -208,6 +208,17 @@
   body.touch.pdTurn.pdZeroed #pdTurnBtn, body.touch.pdTurn.pdZeroed #leanPad { display: none !important; }
   body.touch:not(.mxFall) #resetT { display: none !important; }
   #touch #startT.stop { background: rgba(185,28,28,.85); border-color: #fca5a5; }   /* mx-26: START becomes STOP */
+  /* mx-41 Training: only what Lesson 1 needs */
+  #fullBtn { display: none; background: #1d4ed8 !important; }
+  body.mxTut #fullBtn { display: inline-block; }
+  body.mxTut #lessonSel, body.mxTut #dirBtn, body.mxTut #sBike3, body.mxTut #tiltBtn, body.mxTut #vocabBtn, body.mxTut #viewBtn,
+  body.mxTut #keysBtn, body.mxTut #setBtn, body.mxTut #ptsChip, body.mxTut #lapChip, body.mxTut #keyGuide,
+  body.mxTut #touch #standT, body.mxTut #touch #rbT, body.mxTut #leanCv, body.mxTut #lim, body.mxTut #body, body.mxTut #cs, body.mxTut #raceBtn, body.mxTut #tvBtn, body.mxTut #mistBtn { display: none !important; }
+  body.mxTut #pdTurnBtn { transform: scale(.55); transform-origin: left bottom; opacity: .55; }
+  .tutBox { max-width: 520px; text-align: center; font-size: 16px; }
+  .tutBox h2 { font-size: 26px; }
+  #tutGo { font-size: 20px; padding: 14px 28px; }
+  #tutFull { font-size: 12px; padding: 6px 10px; background: rgba(40,46,64,.7); }
 </style>
 <script type="importmap">
 { "imports": { "three": "../../assets/three/three.module.min.js" } }
@@ -228,6 +239,7 @@
   <button id="setBtn" title="Settings (Esc)">⚙<span class="lg"> SETTINGS</span></button>
   <button id="mistBtn" title="Mistakes (M)">✗<span class="lg"> MISTAKES</span> (0)</button>
   <button id="resetBtn" title="Restart this lesson">RESTART</button>
+  <button id="fullBtn" title="Leave Training: all lessons and settings">FULL SIMULATOR</button>
   <span id="ptsChip">Points: 0</span>
   <span id="lapChip" hidden></span>
 </div>
@@ -256,6 +268,15 @@
   <div id="thrLever"><div class="lbl">THROTTLE</div><div id="thrKnob"></div></div>
 </div>
 <div id="rotate">Turn your phone sideways (landscape) to ride.</div>
+
+<!-- mx-41 (Rory, Dec 7 2026): open on a simple Training card; FULL SIMULATOR skips to the normal lesson menu -->
+<div class="card" id="tutCard" hidden><div class="box tutBox">
+  <h2>🏍 Training</h2>
+  <p>This is the <b>tutorial</b>. You will start the bike, ride straight down a lane of cones and stop on the white line.</p>
+  <p><b>Phone:</b> turn it sideways and hold it in a comfortable riding position. The yellow arrows show you what to tap, one thing at a time.</p>
+  <div class="row" style="justify-content:center"><button class="go" id="tutGo">START TRAINING</button></div>
+  <div class="row" style="justify-content:center"><button id="tutFull">Skip: FULL SIMULATOR (all lessons and settings)</button></div>
+</div></div>
 
 <div class="card" id="startCard"><div class="box">
   <h2>Motocross practice: learn to lean</h2>
@@ -328,8 +349,8 @@
 <script src="/assets/tilt.js?v=2"></script>
 <script src="/assets/phonedrive.js?v=10"></script>
 <script src="/assets/haptics.js?v=1"></script>
-<script>window.RR_BUILD = 'mx-20261204-40';</script>
-<script type="module" src="mx.js?v=40"></script>
+<script>window.RR_BUILD = 'mx-20261207-41';</script>
+<script type="module" src="mx.js?v=41"></script>
 <script type="module" src="race.js?v=1"></script>
 <script src="tvclean.js?v=1"></script>
 <script src="buildcheck.js?v=1"></script>

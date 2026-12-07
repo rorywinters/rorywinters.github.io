@@ -130,7 +130,7 @@ function readInputs(dt) {
   let usingPad = false;
   if (touch.lean !== null) { steer = touch.lean; usingPad = true; }
   gas = Math.max(gas, touch.thr);
-  if (touch.fb) front = 1; if (touch.rb) rear = 1;
+  if (touch.fb) { front = 1; if (TUT()) rear = 1; } if (touch.rb) rear = 1;   // mx-41: in Training the one BRAKE button works both brakes
   const tl = readTilt();
   const ps = PD && !TILT.ext ? PD.steer() : null;              // mx-3: TURN TO STEER (hold the phone like handlebars), full lock = setting
   if (tl && !usingPad && !steer) steer = clamp((ps !== null ? ps : tl.steer) * TUNE.PHONE_TURN_GAIN, -1, 1);
@@ -936,6 +936,8 @@ function lapTick() {
 
 function startLesson(id) {
   const def = LESSONS.find(l => l.id === id) || LESSONS[0];
+  if (def.id !== 'ride') setTut(false);
+  $('tutCard').hidden = true;
   if ((def.track || 'main') !== TRACK) {           // mx-15: this lesson rides the other track: reload the page with it
     const u = new URLSearchParams(location.search); u.set('lesson', def.id); u.set('go', '1'); if (def.track) u.set('track', def.track); else u.delete('track');
     location.search = u.toString(); return;
@@ -1081,11 +1083,11 @@ function standTick() {
 function toggleView() { SET.cam = SET.cam === 'chase' ? 'rider' : 'chase'; saveSet(); $('sCam').value = SET.cam; if ($('sCam2')) $('sCam2').value = SET.cam; camSnap = true; say(SET.cam === 'rider' ? 'Rider view (helmet)' : 'Chase view', 1.2); }
 function togglePause() { S.paused = !S.paused; say(S.paused ? 'PAUSED (P)' : 'Go!', S.paused ? 1e9 : 1); }
 function openList() { $('mlistSum').textContent = MISTAKES.length ? `${MISTAKES.length} mistake${MISTAKES.length === 1 ? '' : 's'} so far.` : 'No mistakes so far.'; fillList($('mlistOl')); $('mlistCard').hidden = false; }
-function anyCard() { return !$('startCard').hidden || !$('doneCard').hidden || !$('mlistCard').hidden; }
+function anyCard() { return !$('tutCard').hidden || !$('startCard').hidden || !$('doneCard').hidden || !$('mlistCard').hidden; }
 function keyAction(c) {
   if (c === 'KeyE') toggleStand();
   else if (c === 'KeyK') toggleKill();
-  else if (c === 'Enter') { if (!$('startCard').hidden) $('goBtn').click(); else if (!$('doneCard').hidden) $('againBtn').click(); else startEngine(); }
+  else if (c === 'Enter') { if (!$('tutCard').hidden) $('tutGo').click(); else if (!$('startCard').hidden) $('goBtn').click(); else if (!$('doneCard').hidden) $('againBtn').click(); else startEngine(); }
   else if (c === 'KeyC') toggleView();
   else if (c === 'KeyB') setVocab(!VOC.on);
   else if (c === 'KeyR') { if (!P.fallen) { putBack(); say('Bike picked up', 1.2); } }
@@ -1717,7 +1719,7 @@ function setupMenus() {
   $('againBtn').onclick = () => startLesson(L.id);
   $('nextBtn').onclick = () => { const i = LESSONS.findIndex(l => l.id === L.id); startLesson(LESSONS[i + 1].id); };
   $('freeBtn').onclick = () => startLesson('free');
-  $('menuBtn').onclick = () => { pick = L.id || pick; paintPick(); $('doneCard').hidden = true; $('startCard').hidden = false; };
+  $('menuBtn').onclick = () => { setTut(false); pick = L.id || pick; paintPick(); $('doneCard').hidden = true; $('startCard').hidden = false; };
   $('mlistClose').onclick = () => { $('mlistCard').hidden = true; };
   $('mlistRestart').onclick = () => startLesson(L.id);
   $('resetBtn').onclick = () => startLesson(L.id || pick);
@@ -1743,6 +1745,18 @@ function setupMenus() {
 }
 function setupTouchClass() { const on = SET.touch === 'on' || (SET.touch === 'auto' && matchMedia('(pointer: coarse)').matches); touch.on = on; document.body.classList.toggle('touch', on); }
 
+// ---------- Training (mx-41, Rory Dec 7 2026) ----------
+// "Eliminate all the choices because the screen's overwhelming ... say that this is a tutorial phase." The page opens on a
+// Training card. Training = Lesson 1 (straight lane) on the 85 cc bike with only what that lesson needs: the 0, KILL, START,
+// throttle and one BRAKE button. STAND, the rear brake, the gauge and the top-bar extras are hidden (body.mxTut); TURN TO STEER
+// shrinks to a tiny "No tilt?" button for phones that can't rotate. FULL SIMULATOR goes to the normal screen.
+const TUT = () => document.body.classList.contains('mxTut');
+function setTut(on) {
+  document.body.classList.toggle('mxTut', !!on);
+  const fb = $('fbT'); if (fb) fb.textContent = on ? 'BRAKE' : 'FRONT BRAKE';
+  const tb = $('pdTurnBtn'); if (tb && on) tb.title = 'No tilt on your phone? Tap to use the LEAN pad instead.';
+}
+
 // ---------- start ----------
 resetBike(PAD_LANE.x0, PAD_LANE.z, 90 * DEG, { engine: false, kill: 'off' });
 L.def = LESSONS[0]; L.id = 'ride'; L.def.setup();
@@ -1752,6 +1766,14 @@ setupTouch(); setupTilt(); setupVibration();
   if (gb) { const pg = () => { gb.textContent = 'LEAN GAUGE: ' + (SET.gauge === 'on' ? 'ON' : 'OFF'); gb.classList.toggle('on', SET.gauge === 'on'); };
     gb.onclick = () => { SET.gauge = SET.gauge === 'on' ? 'off' : 'on'; saveSet(); pg(); }; pg(); } }
 if (boot.want && Q.get('go') === '1') startLesson(boot.want.id);
+else if (!boot.want) { $('startCard').hidden = true; $('tutCard').hidden = false; }   // mx-41: open on the simple Training card
+$('tutGo').onclick = () => {
+  startAudio(); setTut(true);
+  SET.bike = '85'; SET.diff = 'learner'; SET.mode = 'practice'; applyBike();   // the basic bike, learner, practice (not saved)
+  startLesson('ride'); say('Training', 2);
+};
+$('tutFull').onclick = () => { setTut(false); $('tutCard').hidden = true; $('startCard').hidden = false; };
+$('fullBtn').onclick = () => { setTut(false); $('doneCard').hidden = true; $('startCard').hidden = false; };
 requestAnimationFrame(frame);
 
 // ==========================================================
