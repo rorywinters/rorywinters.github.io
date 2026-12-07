@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico?v=3d" sizes="any">
-<title>Measurement Lab — Area &amp; volume conversions (V17)</title>
+<title>Measurement Lab — Area &amp; volume conversions (V18)</title>
 <link rel="stylesheet" href="../common/lab.css?v=10">
 <!-- V12: Three.js (local copy) for the 3D view; only loaded when "3D view" is pressed -->
 <script type="importmap">{ "imports": { "three": "../../assets/three/three.module.min.js" } }</script>
@@ -86,7 +86,7 @@
     <div id="v3" class="v3" hidden aria-label="3D view of the object: drag to turn it, pinch or scroll to zoom"></div>
     <div class="viewbar" id="viewbar"><button type="button" id="v3on">3D view</button><button type="button" id="v3off">Flat drawing</button><span id="surfViews" hidden><button type="button" data-cam="iso">Corner</button><button type="button" data-cam="front">Front</button><button type="button" data-cam="top">Top</button><button type="button" data-cam="side">Side</button><button type="button" id="foldBtn" class="primary">Unfold into the net</button></span><button type="button" id="v3reset" hidden>Reset view</button><span class="v3msg" id="v3msg"></span></div></div>
   <div class="bar">
-    <div class="group" role="group" aria-label="Level"><span class="lbl">Level</span><button data-level="1">10</button><button data-level="2">10+</button><button data-level="3">10++</button></div>
+    <div class="group" role="group" aria-label="Topic"><span class="lbl">Topic</span><button data-topic="1">Distance</button><button data-topic="2">Area</button><button data-topic="3">Volume</button></div>
     <div class="group" id="dirRow" role="group" aria-label="Direction"><span class="lbl">Change</span><button data-dir="cm2in">cm → in</button><button data-dir="in2cm">in → cm</button></div>
     <div class="group" id="shapeRow" role="group" aria-label="Shape"><span class="lbl">Shape</span><button data-shape="one">Single</button><button data-shape="combo" title="Two parts added together (or two equal side parts)">Combined</button><button data-shape="combo2" title="Harder: three different parts, and shapes with a part cut out">Combined+</button><button data-shape="surf" id="surfBtn" title="Area of all 6 faces of a cube or a box, shown unfolded as a net">Surface area</button></div>
     <div class="group mode" id="methodRow" role="group" aria-label="Method"><span class="lbl">Method</span>
@@ -136,7 +136,7 @@ cube,6,,,cm</pre>
     </details>
   </div>
 </main>
-<footer>V17 · Test version. New in V17: Level 10++ sizes have one decimal place; no side is ever 1; a start screen asks Distance, Area (or Surface area) or Volume, and Home goes there; every shape at Levels 10+ and 10++ opens in 3D; Surface area uses rectangular prisms (length, width and height all different, shortest side at least 3 and at least a third of the longest), drawn in proportion in 3D, and teachers can list prisms (or cubes) in their CSV. V16: Surface area was cubes only, named Object 1, 2, 3 …, each a different colour from the one before. The cube opens in 3D: drag to turn it, use Corner / Front / Top / Side, or Unfold into the net. Teachers can make their own set of cubes from a CSV file and get a link to post. V15: the Math section is split into Distance (Level 10), Area (Level 10+) and Volume (Level 10++), and Area has a new Surface area shape: cubes and boxes, shown unfolded as a net. V14: the piece on top is a rectangular prism, never a single cube; some boxes have two equal cubes on top (at most one per round). Every object has its own drawing; Levels 10+ and 10++ have a 3D view you can turn and zoom. Level 10: lengths. Level 10+: area of a rectangle. Level 10++: volume of a box. Shape: Combined joins two parts (or two equal side parts) in many ways; Combined+ is harder: three different parts, and shapes with a part cut out (main − cut-out). Change: cm → in or in → cm. Whole numbers under 10. Manitoba Grade 10 Introduction to Applied and Pre-Calculus Mathematics, 10I.M.2 and 10I.M.3.</footer>
+<footer>V18 · Test version. New in V18: the Level 10 / 10+ / 10++ buttons are now a Topic row (Distance, Area, Volume), since each one changes the topic. V17: Level 10++ sizes have one decimal place; no side is ever 1; a start screen asks Distance, Area (or Surface area) or Volume, and Home goes there; every shape at Levels 10+ and 10++ opens in 3D; Surface area uses rectangular prisms (length, width and height all different, shortest side at least 3 and at least a third of the longest), drawn in proportion in 3D, and teachers can list prisms (or cubes) in their CSV. V16: Surface area was cubes only, named Object 1, 2, 3 …, each a different colour from the one before. The cube opens in 3D: drag to turn it, use Corner / Front / Top / Side, or Unfold into the net. Teachers can make their own set of cubes from a CSV file and get a link to post. V15: the Math section is split into Distance (Level 10), Area (Level 10+) and Volume (Level 10++), and Area has a new Surface area shape: cubes and boxes, shown unfolded as a net. V14: the piece on top is a rectangular prism, never a single cube; some boxes have two equal cubes on top (at most one per round). Every object has its own drawing; Levels 10+ and 10++ have a 3D view you can turn and zoom. Level 10: lengths. Level 10+: area of a rectangle. Level 10++: volume of a box. Shape: Combined joins two parts (or two equal side parts) in many ways; Combined+ is harder: three different parts, and shapes with a part cut out (main − cut-out). Change: cm → in or in → cm. Whole numbers under 10. Manitoba Grade 10 Introduction to Applied and Pre-Calculus Mathematics, 10I.M.2 and 10I.M.3.</footer>
 <script src="../common/levels.js?v=6"></script>
 <script src="../common/session.js?v=7"></script>
 <script src="../common/testmode.js?v=2"></script>
@@ -1252,7 +1252,8 @@ function paintTabs() {
 }
 const nextOpen = () => { const n = items.length; for (let k = 1; k <= n; k++) { const i = (cur + k) % n; if (!items[i].done) return i; } return -1; };
 function newRound() {
-  ML.paint(LEVEL); window.MLabToolSuffix = suffix();
+  ML.paint(LEVEL); document.querySelectorAll('[data-topic]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.topic === LEVEL)));   // V18 (Rory): the row says Distance / Area / Volume, not 10 / 10+ / 10++
+  window.MLabToolSuffix = suffix();
   if (LEVEL === 1 && V3.on) V3.on = false;
   paintViewbar();
   $('shapeRow').style.display = LEVEL === 1 ? 'none' : '';
@@ -1338,7 +1339,7 @@ function endRound() {
 }
 function setLevel(l) { LEVEL = l; const q = []; if (l > 1) q.push(ML.query(l, 'area-volume').slice(1)); if (l > 1 && shapeQ()) q.push(shapeQ()); if (DIR === 'in2cm') q.push('dir=in');
   history.replaceState(null, '', location.pathname + (q.length ? '?' + q.join('&') : '')); newRound(); }
-document.querySelectorAll('[data-level]').forEach(b => b.onclick = () => setLevel(+b.dataset.level));
+document.querySelectorAll('[data-level],[data-topic]').forEach(b => b.onclick = () => setLevel(+(b.dataset.level || b.dataset.topic)));
 document.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { prMethod = b.dataset.m; try { localStorage.setItem('avc-method', prMethod); } catch (e) {} newRound(); });
 document.querySelectorAll('[data-dir]').forEach(b => b.onclick = () => { DIR = b.dataset.dir; try { localStorage.setItem('avc-dir', DIR); } catch (e) {}
   const u = new URL(location.href); if (DIR === 'in2cm') u.searchParams.set('dir', 'in'); else u.searchParams.delete('dir'); history.replaceState(null, '', u.pathname + u.search.replace(/%2B/g, '+')); newRound(); });
