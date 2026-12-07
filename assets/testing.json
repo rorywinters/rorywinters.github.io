@@ -1,5 +1,12 @@
 [
   {
+    "id": "colour-hex-click-to-copy",
+    "date": "Dec 7",
+    "title": "Colour steps give click-to-copy hex codes (Script 11)",
+    "url": "/unreal/city-from-blender/",
+    "note": "Every 'pick a colour' step now gives a hex code you can click to copy. Fixed: Unreal city (orange FF6A00, yellow FFD400, MI_North red E02020), Construct 3 Falling Rocks score text (FFFFFF), Pong (white and black). New check tools/check_colour_hex.py runs before every push."
+  },
+  {
     "id": "unreal-city-ramp-location",
     "date": "Dec 7",
     "title": "Unreal city lesson: ramp has your Location numbers, F2 to rename",

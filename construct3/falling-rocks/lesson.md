@@ -129,7 +129,7 @@ Quick notes: 90° is straight down. Y 0 puts the new rock half above the top edg
 | Text **ScoreText** | Position 10, 6 · Size 200, 30 · Text `Score: 0` · font size 18 · Color white |
 
 1. On **Event sheet 1**, right-click an empty spot → **Add global variable** → **Score**, Number, **0** → **OK**.
-2. On **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png), insert a **Text** named **ScoreText**. Type its Position, Size, Text and font size from the table. Click **Color** and choose **white**, so it shows on the dark background.
+2. On **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png), insert a **Text** named **ScoreText**. Type its Position, Size, Text and font size from the table. Click **Color** and choose **white** (Hex `FFFFFF`; click the code to copy it), so it shows on the dark background.
 
 ### 4B · Laser hits rock
 

@@ -365,7 +365,7 @@ In Unreal there's no real north, so this lesson calls the direction of the red *
 ### 6B · Make five colours
 
 1. In the CityJB folder, right-click **M_Beacon** and choose **Create Material Instance** ![Material Instance icon](../../assets/unreal/icon-add-material-instance.png). Name it `MI_North`.
-2. Double-click **MI_North**. In its **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png), tick **Colour** under **Parameter Groups → Global Vector Parameter Values**, click the colour box and pick **red**. Click **Save** and close it.
+2. Double-click **MI_North**. In its **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png), tick **Colour** under **Parameter Groups → Global Vector Parameter Values**, click the colour box, then in the **Hex sRGB** box type `E02020` (red; click the code to copy it) and press **Enter**, then **OK**. Click **Save** and close it.
 3. Do the same four more times for `MI_South` (blue), `MI_East` (green), `MI_West` (yellow) and `MI_Goal` (purple). The table at the top of Part 6 has the colours.
 
 - [ ] Five material instances: red, blue, green, yellow and purple

@@ -93,7 +93,7 @@ All other settings stay at their defaults.
 
 1. Go to [piskelapp.com](https://www.piskelapp.com/) and click **Create Sprite**. A blank 32 × 32 grid appears.
 2. On the right side, click the **Resize** button ![Piskel Resize button: a square with an arrow](../assets/piskel/icon-resize.png) (the square with arrows). Untick **Maintain aspect ratio**, type **8** for **Width** and **32** for **Height**, then click **Resize**. The grid turns into a tall, thin strip.
-3. On the left, click the top colour square and choose **white** (#ffffff).
+3. On the left, click the top colour square and choose **white** (**#FFFFFF**; click the code to copy it).
 4. Pick the **Paint bucket** tool and click inside the grid. The whole strip turns white.
 5. Click the **Save** button ![Piskel Save button: a floppy disk](../assets/piskel/icon-save.png) on the right and type **paddle** in the **Title** box. The name at the top of the screen changes to paddle.
 6. Click the **Export** button on the right, open the **PNG** tab, and click **Download**. A file called **paddle.png** appears in your Downloads folder. If it is called New Piskel.png, rename it **paddle.png**.
@@ -108,7 +108,7 @@ All other settings stay at their defaults.
 
 1. Reload [piskelapp.com](https://www.piskelapp.com/) and click **Create Sprite** again.
 2. Click **Resize** ![Piskel Resize button: a square with an arrow](../assets/piskel/icon-resize.png), type **8** and **8**, and click **Resize**. The grid becomes a small square.
-3. Choose **white** and fill the square with the **Paint bucket**.
+3. Choose **white** (**#FFFFFF**) and fill the square with the **Paint bucket**.
 4. Optional: pick the **Eraser** and click each of the four corner pixels. The square now looks rounder.
 5. Set the **Title** to **ball** in the **Save** panel.
 6. **Export → PNG → Download**. Check that **ball.png** is in your Downloads folder.
@@ -154,7 +154,7 @@ The game area is 1280 × 720, landscape, with a black background.
 | Background color | Black |
 
 1. Open the **Layers Bar** (a tab beside the Project Bar) and click **Layer 0**.
-2. In the **Properties Bar**, untick **Transparent** if it is ticked (leave **Initially visible** ticked, or the whole layer disappears), then click **Background color** and choose **black**. The layout turns black.
+2. In the **Properties Bar**, untick **Transparent** if it is ticked (leave **Initially visible** ticked, or the whole layer disappears), then click **Background color** and choose **black** (**#000000**; click the code to copy it). The layout turns black.
 
 - [ ] The project is called Pong
 - [ ] The layout edge and the dotted rectangle line up
