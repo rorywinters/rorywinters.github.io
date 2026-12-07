@@ -1,4 +1,4 @@
-// LESSON SITE - START STEPS - V8  (script #2, Dec 6 2026; V8: a step with count: false (a fix-up step like RESET after a broken tool) is left out of the "Step k of N" numbering; V7: arrowOnly: true shows just the flashing arrow (for a target that already says what to do); V6: a step with next: true shows a Next › button in its note, so a student happy with the setting as it is can move on without changing it; V5: a wide target (full-width menu) gets its note under or over it instead of beside it, so the note never covers what it points at; at: 'below' / 'above' also allowed; V4 Dec 4 2026: V4: a step may name its KEY (laptops: shown when its button isn't on screen), a step may point into a card (over: true), the steps work on any simulator page (load this file directly if the page has no phonedrive.js); V3: the arrow stays lined up with its button when the note is pushed in from a screen edge; V2: buttons low on the screen get the note ABOVE them (▼), so it doesn't cover the speed box in the middle)
+// LESSON SITE - START STEPS - V9  (script #2, Dec 7 2026; V9: a button scrolled out of sight (page or a scrolling panel, e.g. the CNC panel on a phone) gets a flashing note at that edge: "Scroll down ▼", so students see the hint and learn to scroll; V8: a step with count: false (a fix-up step like RESET after a broken tool) is left out of the "Step k of N" numbering; V7: arrowOnly: true shows just the flashing arrow (for a target that already says what to do); V6: a step with next: true shows a Next › button in its note, so a student happy with the setting as it is can move on without changing it; V5: a wide target (full-width menu) gets its note under or over it instead of beside it, so the note never covers what it points at; at: 'below' / 'above' also allowed; V4 Dec 4 2026: V4: a step may name its KEY (laptops: shown when its button isn't on screen), a step may point into a card (over: true), the steps work on any simulator page (load this file directly if the page has no phonedrive.js); V3: the arrow stays lined up with its button when the note is pushed in from a screen edge; V2: buttons low on the screen get the note ABOVE them (▼), so it doesn't cover the speed box in the middle)
 // =====================================================================================
 // Rory (Dec 4 2026, motocross): "There's no yellow arrow pointing to the 0 button with a note telling the person to
 // calibrate their phone. It's obvious to me, but not to somebody that's not me. As soon as they touch that, it goes
@@ -52,6 +52,7 @@
     '#ssHint.ao .tx{display:none}#ssHint.ao .ar{font-size:48px}' +
     '#ssHint .ssNext{pointer-events:auto;min-height:36px;padding:4px 16px;border-radius:999px;border:2px solid #ffd84a;background:#ffd84a;color:#111;font:800 14px system-ui,sans-serif;cursor:pointer}' +
     '.ssPulse{animation:ssRing .7s ease-in-out infinite alternate!important}@keyframes ssRing{from{box-shadow:0 0 0 0 #ffd84a}to{box-shadow:0 0 0 8px rgba(255,216,74,.45)}}' +
+    '#ssHint.scroll .tx{border-style:dashed}#ssHint.scroll .ar{font-size:44px}' +
     'body.vocabOn #ssHint{display:none!important}';
 
   function build() {
@@ -68,6 +69,26 @@
     if (!el || el.hidden) return false;
     var cs = getComputedStyle(el); if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity === 0) return false;
     var r = el.getBoundingClientRect(); return r.width > 2 && r.height > 2 && r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth;
+  }
+  // V9 (Rory, Dec 7 2026, CNC tutorial on his phone: "one of the yellow arrows was off the screen, so then there was nothing
+  // showing ... have the arrow showing on the screen and then pointing that you have to go down to activate a button").
+  // Which way the student has to scroll to reach a button that is drawn but out of sight: 'down' | 'up' | 'right' | 'left'
+  // (null = in sight, or not drawn at all). Checks the screen and every scrolling box around the button.
+  function offDir(el) {
+    if (!el || el.hidden) return null;
+    var cs = getComputedStyle(el); if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity === 0) return null;
+    var r = el.getBoundingClientRect(); if (r.width <= 2 || r.height <= 2) return null;
+    var box = { top: 0, bottom: innerHeight, left: 0, right: innerWidth }, clip = null;
+    for (var a = el.parentElement; a && a !== document.body && a !== document.documentElement; a = a.parentElement) {
+      var ac = getComputedStyle(a);
+      if (ac.display === 'none') return null;
+      if (/(auto|scroll|hidden)/.test(ac.overflowY + ac.overflowX)) { var ar = a.getBoundingClientRect();
+        box = { top: Math.max(box.top, ar.top), bottom: Math.min(box.bottom, ar.bottom), left: Math.max(box.left, ar.left), right: Math.min(box.right, ar.right) }; clip = clip || a; }
+    }
+    var d = r.top + r.height / 2 > box.bottom - 2 ? 'down' : r.top + r.height / 2 < box.top + 2 ? 'up' :
+            r.left + r.width / 2 > box.right - 2 ? 'right' : r.left + r.width / 2 < box.left + 2 ? 'left' : null;
+    if (d) { box.top = Math.max(box.top, 0); box.bottom = Math.min(box.bottom, innerHeight); box.left = Math.max(box.left, 0); box.right = Math.min(box.right, innerWidth); }
+    return d ? { dir: d, box: box } : null;
   }
   function blocked(st) {
     for (var i = 0; i < blockers.length; i++) { try { if (blockers[i]()) return true; } catch (e) {} }
@@ -108,6 +129,8 @@
       return hide();
     }
     bring(cur, el);
+    var off = !visible(el) && offDir(el);
+    if (off) return showScroll(cur, el, off, idx + 1, all.length);
     if (!visible(el)) {                     // V4: laptop, button not on screen: name the key
       if (!cur.key || !keyOK()) return hide();
       var ke = cur.keyEl ? target({ el: cur.keyEl }) : null;
@@ -121,15 +144,30 @@
   }
   function txt(v) { return typeof v === 'function' ? v() : v; }
   function showKey(st, k, total) {          // V4: no button to point at: a note at the top naming the key
-    var h = els.hint, id = st.id + '#key';
+    var h = els.hint, id = st.id + '#key'; h.classList.remove('scroll');
     if (els.target) { els.target.classList.remove('ssPulse'); els.target = null; }
     if (shownId !== id) { els.tx.innerHTML = (total > 1 ? '<small>Step ' + k + ' of ' + total + '</small>' : '') + txt(st.key); shownId = id; }
     h.classList.remove('down', 'right', 'up'); h.classList.add('key', 'show'); h.classList.toggle('over', !!st.over);
     els.ar.textContent = '⌨'; els.ar.style.transform = ''; h.style.left = ''; h.style.top = '';
   }
+  function showScroll(st, el, off, k, total) {   // V9: the button is there but scrolled out of sight
+    var h = els.hint, id = st.id + '#scroll' + off.dir, B = off.box;
+    var words = { down: 'Scroll down ▼', up: 'Scroll up ▲', right: 'Scroll right ▶', left: 'Scroll left ◀' }[off.dir];
+    if (els.target !== el) { if (els.target) els.target.classList.remove('ssPulse'); el.classList.add('ssPulse'); els.target = el; }
+    if (shownId !== id) { els.tx.innerHTML = (total > 1 ? '<small>Step ' + k + ' of ' + total + '</small>' : '') + '<b>' + words + '</b> to find the next button.<br>' + txt(st.text); shownId = id; }
+    h.classList.remove('key', 'down', 'up', 'right', 'ao'); h.classList.add('show', 'scroll'); h.classList.toggle('over', !!st.over);
+    h.style.transform = ''; els.ar.style.transform = '';
+    var hw, hh, x, y, W = innerWidth, H = innerHeight;
+    if (off.dir === 'down') { h.classList.add('up'); els.ar.textContent = '▼'; hw = h.offsetWidth; hh = h.offsetHeight; x = (B.left + B.right) / 2 - hw / 2; y = B.bottom - hh - 6; }
+    else if (off.dir === 'up') { h.classList.add('down'); els.ar.textContent = '▲'; hw = h.offsetWidth; hh = h.offsetHeight; x = (B.left + B.right) / 2 - hw / 2; y = B.top + 6; }
+    else if (off.dir === 'right') { h.classList.add('right'); els.ar.textContent = '▶'; hw = h.offsetWidth; hh = h.offsetHeight; x = B.right - hw - 6; y = (B.top + B.bottom) / 2 - hh / 2; }
+    else { els.ar.textContent = '◀'; hw = h.offsetWidth; hh = h.offsetHeight; x = B.left + 6; y = (B.top + B.bottom) / 2 - hh / 2; }
+    x = Math.max(6, Math.min(W - hw - 6, x)); y = Math.max(40, Math.min(H - hh - 6, y));
+    h.style.left = x + 'px'; h.style.top = y + 'px';
+  }
   function show(st, el, k, total, keyMode) {
     var h = els.hint, id = st.id + (keyMode ? '#keyEl' : '');
-    h.classList.remove('key'); h.classList.toggle('over', !!st.over); h.classList.toggle('ao', !!st.arrowOnly);
+    h.classList.remove('key', 'scroll'); h.classList.toggle('over', !!st.over); h.classList.toggle('ao', !!st.arrowOnly);
     if (shownId !== id) {
       els.tx.innerHTML = (total > 1 ? '<small>Step ' + k + ' of ' + total + '</small>' : '') + txt(keyMode ? st.key : st.text) +
         (st.next ? '<div style="text-align:right;margin-top:6px"><button type="button" class="ssNext">Next ›</button></div>' : '');
@@ -145,6 +183,8 @@
     var at = st.at || '';                           // V4: a step can choose: at: 'left' (note to the left, ▶) or 'right' (◀)
     if (at === 'left') {
       h.classList.add('right'); els.ar.textContent = '▶'; hw = h.offsetWidth; x = r.left - 6 - hw; y = r.top + r.height / 2 - hh / 2;
+      // V7 (Dec 6, 2026, CNC sim): leftOf = a selector: sit left of that whole box (a side panel), not over its other buttons
+      var lo = st.leftOf && document.querySelector(st.leftOf); if (lo) x = lo.getBoundingClientRect().left - 6 - hw;
     } else if (at === 'right') {
       els.ar.textContent = '◀'; x = r.right + 6; y = r.top + r.height / 2 - hh / 2;
     } else if (at === 'below' || (!at && r.width > W * 0.45 && r.top >= H * 0.22 && r.bottom + 4 + hh < H - 6)) {   // V5: wide box (a full-width menu): note UNDER it so it doesn't cover it
@@ -190,7 +230,7 @@
   function ready() { if (document.body) build(); else document.addEventListener('DOMContentLoaded', build); }
 
   window.StartSteps = {
-    version: 4,
+    version: 9,
     setZero: function (st) { zeroStep = st; st.id = st.id || 'zero'; ready(); },
     add: addCfg,
     rearm: function () { live = false; tick(); },

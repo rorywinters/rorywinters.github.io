@@ -41,7 +41,7 @@ async function boot() {
   for (const s of scripts) if (!s.src && !s.type && !/RR_BUILD/.test(s.textContent)) { const n = document.createElement('script'); n.textContent = s.textContent; document.body.append(n); }
   // 4. the simulator (same file and version as the single-player page), then multiplayer
   const src = (re) => { const s = scripts.find(q => q.getAttribute('src') && re.test(q.getAttribute('src'))); return s ? s.getAttribute('src') : null; };
-  addScript('/assets/startsteps.js?v=7');                         // B2: START STEPS arrows (hidden while the lobby is open)
+  addScript('/assets/startsteps.js?v=10');                         // B2: START STEPS arrows (hidden while the lobby is open)
   await import(MAIN + (src(/^sim\.js/) || 'sim.js'));
   await import('./mpsim.js?v=2');
   await import('./multi.js?v=2');
