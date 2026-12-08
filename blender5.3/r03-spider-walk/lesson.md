@@ -132,7 +132,7 @@ Walk forward, colour | Move the Armature along −Y · dark material · red hour
 1. Choose **Add → Armature** ![Armature icon](../../assets/blender5.3/svg/icon-add-armature.svg). (Shortcut: Shift+A) One bone stands straight up from the middle of the spider.
 2. In the **Armature data** tab ![Armature data tab](../../assets/blender5.3/icon-tab-armature-data.png), open **Viewport Display** and tick **In Front** ![In Front ticked](../../assets/blender5.3/icon-in-front-ticked.png), so you can see the bones through the spider. Tick **Names** too: every bone will show its name.
    ![Where the Armature data tab is: the green running figure near the bottom of the Properties tabs, just above the green Bone tab](../../assets/blender5.3/shots/armature-data-tab-where.png)
-   ![Viewport Display opened: under Show are Names, Shapes, Bone Colors and In Front](../../assets/blender5.3/shots/armature-viewport-display-in-front.png)
+   ![Viewport Display with Names and In Front ticked (Shapes and Bone Colors stay ticked)](../../assets/blender5.3/shots/armature-viewport-display-names-in-front.png)
 3. Choose **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg). (Shortcut: Tab) Choose **Select → All** (Shortcut: A) so the whole bone is selected.
 4. In the Item tab ![Item tab](../../assets/blender5.3/icon-sidebar-item-tab-flat.png), set **Head** and **Tail**. The bone now lies flat along the middle of the spider, from the eyes to the abdomen.
 

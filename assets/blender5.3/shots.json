@@ -161,7 +161,18 @@
   "added": "2026-12-08",
   "label_from": "lesson-alt",
   "used_in": [
-   "blender5.3/r00-candle-flame/",
+   "blender5.3/r00-candle-flame/"
+  ]
+ },
+ {
+  "file": "shots/armature-viewport-display-names-in-front.png",
+  "label": "The Viewport Display panel set up for rigging: Names and In Front ticked, so every bone shows its name and can be seen through the model",
+  "where": "Properties editor, Armature data tab, second panel",
+  "shows": "Names on, Shapes on, Bone Colors on, In Front on; Display As Octahedral",
+  "version": "Blender 5.3",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": [
    "blender5.3/r03-spider-walk/"
   ]
  },
