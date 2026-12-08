@@ -197,7 +197,7 @@
         .sort(function (a, b) { return a.programs[meta.program] - b.programs[meta.program]; });
       meta.lesson = String(sib.indexOf(l)); meta.group = cat;
     });
-    document.title = (meta.lesson !== undefined ? meta.program + (meta.group ? ' ' + meta.group : '') + ' Lesson ' + meta.lesson + ' · ' : '') + meta.title + ' · Winters Innovative Solutions';
+    document.title = (meta.lesson !== undefined ? meta.program + (meta.group ? ' ' + meta.group : '') + ' Lesson ' + meta.lesson + ' · ' : '') + meta.title + (/^\/(nomad|fusion|robotics|measurement|driving|flight|golf|math|math-dav|music|wis)\//.test(location.pathname) ? ' · Winters Innovative Solutions' : ' · 3D Game Design');
     var folder = (meta.program || '').toLowerCase().replace(/\s+/g, '').replace('unrealengine', 'unreal').replace('construct3', 'construct3');
     var html = '<header><div class="crumb"><a href="' + base + '">Lessons</a> › <a href="' + base + folder + '/">' + esc(meta.program || '') + '</a></div>' +
       '<div class="lessonnum">' + esc(meta.program || '') + (meta.group ? ' · ' + esc(meta.group) : '') + ' · Lesson ' + esc(meta.lesson || '') + ' ' + statusBadge(meta.status) + '</div><h1>' + inline(meta.title || '') + '</h1>' +
