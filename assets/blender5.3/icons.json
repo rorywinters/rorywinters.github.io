@@ -2733,5 +2733,229 @@
    353,
    61
   ]
+ },
+ {
+  "file": "icon-tool-measure.png",
+  "name": "Measure tool",
+  "what": "Measure distances and angles in the scene",
+  "where": "Toolbar on the left",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/editmode-toolbar-loop-cut.png",
+  "shot": "shots/editmode-toolbar-loop-cut.png",
+  "box": [
+   18,
+   525,
+   55,
+   47
+  ]
+ },
+ {
+  "file": "icon-tool-add-cube.png",
+  "name": "Add Cube tool",
+  "what": "Draw a box shape by clicking and dragging",
+  "where": "Toolbar on the left",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/editmode-toolbar-loop-cut.png",
+  "shot": "shots/editmode-toolbar-loop-cut.png",
+  "box": [
+   18,
+   583,
+   55,
+   47
+  ]
+ },
+ {
+  "file": "icon-tool-extrude-region.png",
+  "name": "Extrude Region tool",
+  "what": "Pull selected faces out to make new geometry",
+  "where": "Toolbar on the left, in Edit Mode",
+  "menu": "Mesh > Extrude > Extrude Faces (Shortcut: E)",
+  "version": "Blender 5.3",
+  "from": "shots/editmode-toolbar-loop-cut.png",
+  "shot": "shots/editmode-toolbar-loop-cut.png",
+  "box": [
+   18,
+   640,
+   55,
+   47
+  ]
+ },
+ {
+  "file": "icon-tool-inset-faces.png",
+  "name": "Inset Faces tool",
+  "what": "Make a smaller face inside each selected face",
+  "where": "Toolbar on the left, in Edit Mode",
+  "menu": "Face > Inset Faces (Shortcut: I)",
+  "version": "Blender 5.3",
+  "from": "shots/editmode-toolbar-loop-cut.png",
+  "shot": "shots/editmode-toolbar-loop-cut.png",
+  "box": [
+   18,
+   689,
+   55,
+   47
+  ]
+ },
+ {
+  "file": "icon-tool-bevel.png",
+  "name": "Bevel tool",
+  "what": "Round off or chamfer selected edges",
+  "where": "Toolbar on the left, in Edit Mode",
+  "menu": "Edge > Bevel Edges (Shortcut: Ctrl+B)",
+  "version": "Blender 5.3",
+  "from": "shots/editmode-toolbar-loop-cut.png",
+  "shot": "shots/editmode-toolbar-loop-cut.png",
+  "box": [
+   18,
+   739,
+   55,
+   47
+  ]
+ },
+ {
+  "file": "icon-tool-loop-cut.png",
+  "name": "Loop Cut tool",
+  "what": "Add a new ring of edges around a mesh",
+  "where": "Toolbar on the left, in Edit Mode",
+  "menu": "Edge > Loop Cut and Slide (Shortcut: Ctrl+R)",
+  "version": "Blender 5.3",
+  "from": "shots/editmode-toolbar-loop-cut.png",
+  "shot": "shots/editmode-toolbar-loop-cut.png",
+  "box": [
+   18,
+   789,
+   55,
+   47
+  ]
+ },
+ {
+  "file": "icon-tool-knife.png",
+  "name": "Knife tool",
+  "what": "Cut new edges across faces by clicking",
+  "where": "Toolbar on the left, in Edit Mode",
+  "menu": "(Shortcut: K)",
+  "version": "Blender 5.3",
+  "from": "shots/editmode-toolbar-loop-cut.png",
+  "shot": "shots/editmode-toolbar-loop-cut.png",
+  "box": [
+   18,
+   839,
+   55,
+   47
+  ]
+ },
+ {
+  "file": "icon-tool-poly-build.png",
+  "name": "Poly Build tool",
+  "what": "Add and join vertices one at a time",
+  "where": "Toolbar on the left, in Edit Mode",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/editmode-toolbar-loop-cut.png",
+  "shot": "shots/editmode-toolbar-loop-cut.png",
+  "box": [
+   18,
+   889,
+   55,
+   47
+  ]
+ },
+ {
+  "file": "icon-tool-spin.png",
+  "name": "Spin tool",
+  "what": "Spin selected geometry around the 3D cursor",
+  "where": "Toolbar on the left, in Edit Mode",
+  "menu": "",
+  "version": "Blender 5.3",
+  "from": "shots/editmode-toolbar-loop-cut.png",
+  "shot": "shots/editmode-toolbar-loop-cut.png",
+  "box": [
+   18,
+   939,
+   55,
+   47
+  ]
+ },
+ {
+  "file": "icon-tool-smooth.png",
+  "name": "Smooth tool",
+  "what": "Smooth out selected vertices",
+  "where": "Toolbar on the left, in Edit Mode",
+  "menu": "Vertex > Smooth Vertices",
+  "version": "Blender 5.3",
+  "from": "shots/editmode-toolbar-loop-cut.png",
+  "shot": "shots/editmode-toolbar-loop-cut.png",
+  "box": [
+   18,
+   989,
+   55,
+   47
+  ]
+ },
+ {
+  "file": "icon-tool-edge-slide.png",
+  "name": "Edge Slide tool",
+  "what": "Slide selected edges along the mesh",
+  "where": "Toolbar on the left, in Edit Mode",
+  "menu": "Edge > Edge Slide",
+  "version": "Blender 5.3",
+  "from": "shots/editmode-toolbar-loop-cut.png",
+  "shot": "shots/editmode-toolbar-loop-cut.png",
+  "box": [
+   18,
+   1039,
+   55,
+   47
+  ]
+ },
+ {
+  "file": "icon-tool-shrink-fatten.png",
+  "name": "Shrink/Fatten tool",
+  "what": "Move selected parts in or out along their normals",
+  "where": "Toolbar on the left, in Edit Mode",
+  "menu": "Mesh > Transform > Shrink/Fatten (Shortcut: Alt+S)",
+  "version": "Blender 5.3",
+  "from": "shots/editmode-toolbar-loop-cut.png",
+  "shot": "shots/editmode-toolbar-loop-cut.png",
+  "box": [
+   18,
+   1089,
+   55,
+   47
+  ]
+ },
+ {
+  "file": "icon-tool-shear.png",
+  "name": "Shear tool",
+  "what": "Slant the selection sideways",
+  "where": "Toolbar on the left, in Edit Mode",
+  "menu": "Mesh > Transform > Shear (Shortcut: Shift+Ctrl+Alt+S)",
+  "version": "Blender 5.3",
+  "from": "shots/editmode-toolbar-loop-cut.png",
+  "shot": "shots/editmode-toolbar-loop-cut.png",
+  "box": [
+   18,
+   1139,
+   55,
+   47
+  ]
+ },
+ {
+  "file": "icon-tool-rip-region.png",
+  "name": "Rip Region tool",
+  "what": "Tear selected vertices away from the mesh",
+  "where": "Toolbar on the left, in Edit Mode",
+  "menu": "Vertex > Rip Vertices (Shortcut: V)",
+  "version": "Blender 5.3",
+  "from": "shots/editmode-toolbar-loop-cut.png",
+  "shot": "shots/editmode-toolbar-loop-cut.png",
+  "box": [
+   18,
+   1189,
+   55,
+   47
+  ]
  }
 ]

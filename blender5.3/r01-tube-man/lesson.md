@@ -46,7 +46,7 @@ This lesson has no amber or red settings.
 | Thing | Where on the screen |
 | --- | --- |
 | **Mode** menu | 3D Viewport header, far left: ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) Object, ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg) Edit, ![Pose Mode icon: a little figure](../../assets/blender5.3/svg/icon-mode-pose.svg) Pose |
-| **Loop Cut** tool | Toolbar on the left, in Edit Mode: the cube with a ring around its middle |
+| **Loop Cut** ![Loop Cut tool: a cube with a green ring line up its middle](../../assets/blender5.3/icon-tool-loop-cut.png) tool | Toolbar on the left, in Edit Mode: the cube with a ring around its middle |
 | **Adjust Last Operation** panel | Bottom-left of the 3D Viewport after a tool runs. Also **Edit → Adjust Last Operation** (Shortcut: F9) |
 | **Armature data** tab ![Armature data tab](../../assets/blender5.3/icon-tab-armature-data.png) | Properties editor, when the armature is selected |
 | **Timeline** | Along the bottom, with ![Play icon](../../assets/blender5.3/svg/icon-play.svg) Play |
@@ -121,9 +121,11 @@ Z | 5 m
 A plain cylinder has no rings up its sides, so it can't bend. Loop cuts add rings.
 
 1. Open the **Mode** menu and choose **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg). (Shortcut: Tab)
-2. Click the **Loop Cut** tool in the toolbar (the cube with a ring around its middle). (Shortcut: Ctrl+R)
+2. Click the **Loop Cut** ![Loop Cut tool: a cube with a green ring line up its middle](../../assets/blender5.3/icon-tool-loop-cut.png) tool in the toolbar (the cube with a ring around its middle). (Shortcut: Ctrl+R)
+   ![Edit Mode toolbar with the Loop Cut tool highlighted](../../assets/blender5.3/shots/editmode-toolbar-loop-cut.png)
 3. Hover over one of the tall side edges of the tube. A yellow ring shows around the tube. Click. A new ring appears.
 4. Open the **Adjust Last Operation** panel at the bottom-left (or **Edit → Adjust Last Operation**, Shortcut: F9) and set **Number of Cuts** to `9`. Nine rings now run up the tube, evenly spaced. There is no OK button: the rings appear as soon as you type the number. (If you used Ctrl+R, the ring slides with your mouse after you click; right-click to drop it back in the centre, then set the number.)
+   ![The tube with 9 rings up its sides](../../assets/blender5.3/shots/tube-man-body-9-loop-cuts.png)
 
 ```panel
 Loop Cut and Slide:
@@ -160,7 +162,7 @@ Y | 0.25 m
 Z | 3 m
 ```
 
-3. Give the arms rings the same way as the body: **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg), **Loop Cut** tool, click a long edge, then **Number of Cuts** `7`. Back to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg).
+3. Give the arms rings the same way as the body: **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg), **Loop Cut** ![Loop Cut tool: a cube with a green ring line up its middle](../../assets/blender5.3/icon-tool-loop-cut.png) tool, click a long edge, then **Number of Cuts** `7`. Back to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg).
 
 > **Pick the right one:** Dimensions here are the tube's own size, so **Z** is its length even though it lies sideways.
 
@@ -266,7 +268,7 @@ Optional.
 
 | Problem | Fix |
 | --- | --- |
-| The tube bends like a stiff stick | It needs rings: Edit Mode, Loop Cut, **Number of Cuts** `9`. |
+| The tube bends like a stiff stick | It needs rings: Edit Mode, **Loop Cut** ![Loop Cut tool: a cube with a green ring line up its middle](../../assets/blender5.3/icon-tool-loop-cut.png), **Number of Cuts** `9`. |
 | The arms don't bend | They need rings too (Number of Cuts `7`), and their own bones. |
 | An arm moves with the wrong side | The left arm bones are the ones at X −0.75 and −1.5. Check which bones you selected. |
 | The shoulders bend in a strange place | The arm bones must start at the joint 4 m up (tail of bone 4). |
