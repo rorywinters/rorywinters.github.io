@@ -46,6 +46,8 @@ The rover's **Max speed** (Part 2) is amber. **Removing 8 Direction** (Part 2) i
 
 Same places as in [Lesson 15](../pathfinding-ghost/): **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) and **Event sheet 1** tabs along the top of the middle area, **Properties Bar** on the left, **Project Bar** top-right, **Behaviors** link in the Properties Bar, **Preview** ![Preview button](../../assets/construct3/icon-preview.png) on the main toolbar, the **device toolbar** (F12, then Ctrl + Shift + M in the preview window) as in [Lesson 10.5](../play-on-phone/#part2).
 
+![Where the panels are in Construct 3: Properties Bar on the left, main toolbar and the Layout 1 and Event sheet 1 tabs along the top, the Layout in the middle, the Asset Browser along the bottom, the Project Bar top right and the Layers Bar bottom right](../../assets/construct3/shots/panel-locations.png)
+
 ```brief
 Part 1 · Open your maze
 1 · Open | Menu → Project → Open | Your Lesson 15 ghost maze
@@ -66,7 +68,7 @@ Turn faster | Rover Pathfinding Rotate speed 720
 ## Part 1 · Open your maze
 
 1. Go to [editor.construct.net](https://editor.construct.net/) (log in first if you used a cloud save).
-2. **Menu → Project → Open**, pick your ghost maze from Lesson 15.
+2. **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png) **→ Project → Open**, pick your ghost maze from Lesson 15.
 3. **Preview** ![Preview button](../../assets/construct3/icon-preview.png): the ghost chases the rover. Close the preview tab.
 
 - [ ] Your ghost maze is open
@@ -128,7 +130,7 @@ The free way from [Lesson 10.5: Play Your Game on a Phone](../play-on-phone/): a
 
 1. **Preview** ![Preview button](../../assets/construct3/icon-preview.png). In the preview window, click the game, press **F12**, then **Ctrl + Shift + M**. Pick a phone in **Dimensions**, click **Rotate** so it's sideways, and press **F5**, as in [Lesson 10.5, Part 2](../play-on-phone/#part2). The maze fills the phone-shaped box.
 2. Click a floor spot with the grey circle: the rover drives there. Reach the coin before the ghost catches you. Close the preview window.
-3. For the real phone, export as in [Lesson 10.5, Part 3](../play-on-phone/#part3): **Menu → Project → Export → Web (HTML5) → Next → Next → Download**. Upload the zip, unopened, to the **Phone test** assignment in [Google Classroom](https://classroom.google.com/).
+3. For the real phone, export as in [Lesson 10.5, Part 3](../play-on-phone/#part3): **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png) **→ Project → Export → Web (HTML5) → Next → Next → Download**. Upload the zip, unopened, to the **Phone test** assignment in [Google Classroom](https://classroom.google.com/).
 4. When your teacher posts the class link, open it on your phone, turn it sideways and tap to drive ([Lesson 10.5, Part 4](../play-on-phone/#part4)).
 
 - [ ] In the phone-shaped preview, clicking the floor drives the rover
@@ -137,8 +139,8 @@ The free way from [Lesson 10.5: Play Your Game on a Phone](../play-on-phone/): a
 
 ## Part 5 · Save as a new game
 
-1. **Menu → Project → Save as**, new name (for example `Maze tap yourname`): **Cloud save** if logged in, **Download a copy** as a guest.
-2. **To hand in:** **Menu → Project → Save as → Download a copy**, upload the .c3p to [Google Classroom](https://classroom.google.com/).
+1. **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png) **→ Project → Save as**, new name (for example `Maze tap yourname`): **Cloud save** if logged in, **Download a copy** as a guest.
+2. **To hand in:** **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png) **→ Project → Save as → Download a copy**, upload the .c3p to [Google Classroom](https://classroom.google.com/).
 
 - [ ] The game is saved with a new name
 - [ ] The .c3p file is uploaded to Google Classroom

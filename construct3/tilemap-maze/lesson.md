@@ -63,8 +63,10 @@ This is a new game. You paint a maze with a **Tilemap**, an object that draws a 
 | **Properties Bar** | Left side panel |
 | **Project Bar** | Top-right panel. Click the project's name at the top for project settings (Sampling). |
 | **Layers Bar** | Bottom-right panel |
-| **Tilemap Bar** | Appears when the Tilemap is selected, as a tab beside the Layers Bar (bottom-right). If it's missing: **Menu → View → Tilemap Bar**. |
+| **Tilemap Bar** | Appears when the Tilemap is selected, as a tab beside the Layers Bar (bottom-right). If it's missing: **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png) **→ View → Tilemap Bar**. |
 | **Preview** ![Preview button](../../assets/construct3/icon-preview.png) | Main toolbar (F5) |
+
+![Where the panels are in Construct 3: Properties Bar on the left, main toolbar and the Layout 1 and Event sheet 1 tabs along the top, the Layout in the middle, the Asset Browser along the bottom, the Project Bar top right and the Layers Bar bottom right](../../assets/construct3/shots/panel-locations.png)
 
 ```brief
 Part 1 · Start the project
@@ -244,10 +246,10 @@ Quick notes: 40, 40 is the middle of tile (2, 2). Set angle turns the rover to f
 
 ## Part 6 · Save your game
 
-1. **Menu → Project → Save as** and name it, for example `Maze yourname`.
+1. **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png) **→ Project → Save as** and name it, for example `Maze yourname`.
    - **Logged in:** **Cloud save**. After that, **Save** ![Save button: a disk](../../assets/construct3/icon-save.png) (Ctrl+S) saves to the same place.
    - **Guest:** **Download a copy** before you close the tab.
-2. **To hand in:** **Menu → Project → Save as → Download a copy**, upload the .c3p to [Google Classroom](https://classroom.google.com/).
+2. **To hand in:** **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png) **→ Project → Save as → Download a copy**, upload the .c3p to [Google Classroom](https://classroom.google.com/).
 
 - [ ] The game is saved as Maze
 - [ ] The .c3p file is uploaded to Google Classroom
@@ -264,7 +266,7 @@ Optional. A secret shortcut.
 | Problem | Fix |
 | --- | --- |
 | The tiles show as one big picture | **Tile width** and **Tile height** aren't 16 (2A). |
-| The Tilemap Bar isn't there | Click **Walls** on the layout, or open **Menu → View → Tilemap Bar**. |
+| The Tilemap Bar isn't there | Click **Walls** on the layout, or open **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png) **→ View → Tilemap Bar**. |
 | The rover drives through walls | **Walls** is missing **Solid** (2B). |
 | The rover gets stuck at a gap | The gap is narrower than 2 tiles. Erase more tiles around it (Part 3). |
 | The pixels look blurry | Set the project's **Sampling** to **Nearest** (1B). |

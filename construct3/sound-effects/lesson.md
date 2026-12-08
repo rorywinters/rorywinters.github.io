@@ -64,6 +64,8 @@ The **Volume** values (Part 4) are amber. The **On jump** ![Trigger: green arrow
 | **Preview** ![Preview button](../../assets/construct3/icon-preview.png) | Main toolbar |
 | **sfxr.me** buttons | Left side of the [sfxr.me](https://sfxr.me/) page: **Pickup/coin**, **Jump**, **Hit/hurt** and more. The **sfx.wav** download link is in the **Download** area under the sound settings. |
 
+![Where the panels are in Construct 3: Properties Bar on the left, main toolbar and the Layout 1 and Event sheet 1 tabs along the top, the Layout in the middle, the Asset Browser along the bottom, the Project Bar top right and the Layers Bar bottom right](../../assets/construct3/shots/panel-locations.png)
+
 ```brief
 Part 1 · Open your platformer
 1 · Open | Menu → Project → Open | Your Lesson 11 touch game
@@ -85,7 +87,7 @@ Win sound | Win's sheet: On start of layout → Audio Play coin, Volume 0
 ## Part 1 · Open your platformer
 
 1. Go to [editor.construct.net](https://editor.construct.net/) (log in first if you used a cloud save).
-2. **Menu → Project → Open**, pick your touch game from Lesson 11.
+2. **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png) **→ Project → Open**, pick your touch game from Lesson 11.
 3. Click the **Title** tab and **Preview** ![Preview button](../../assets/construct3/icon-preview.png). Play a little. It's silent. Close the preview tab.
 
 - [ ] Your touch platformer is open
@@ -165,8 +167,8 @@ Win sound | Win's sheet: On start of layout → Audio Play coin, Volume 0
 
 ## Part 5 · Save as a new game
 
-1. **Menu → Project → Save as**, new name (for example `Platformer sound yourname`): **Cloud save** if logged in, **Download a copy** as a guest.
-2. **To hand in:** **Menu → Project → Save as → Download a copy**, upload the .c3p to [Google Classroom](https://classroom.google.com/).
+1. **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png) **→ Project → Save as**, new name (for example `Platformer sound yourname`): **Cloud save** if logged in, **Download a copy** as a guest.
+2. **To hand in:** **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png) **→ Project → Save as → Download a copy**, upload the .c3p to [Google Classroom](https://classroom.google.com/).
 
 - [ ] The game is saved with a new name
 - [ ] The .c3p file is uploaded to Google Classroom

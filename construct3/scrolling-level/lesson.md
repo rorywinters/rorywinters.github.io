@@ -56,7 +56,9 @@ The **platform positions** (Part 5) are amber. The **HUD layer** (Part 4) is red
 | **Behaviors** link | Properties Bar, **Behaviors** group |
 | **Preview** ![Preview button](../../assets/construct3/icon-preview.png) | Main toolbar, top of the window (F5) |
 
-If a bar is missing, open **Menu → View** and tick it. To see the whole long layout, hold **Ctrl** and scroll the mouse wheel over it (this only zooms the editor view).
+If a bar is missing, open **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png) **→ View** and tick it. To see the whole long layout, hold **Ctrl** and scroll the mouse wheel over it (this only zooms the editor view).
+
+![Where the panels are in Construct 3: Properties Bar on the left, main toolbar and the Layout 1 and Event sheet 1 tabs along the top, the Layout in the middle, the Asset Browser along the bottom, the Project Bar top right and the Layers Bar bottom right](../../assets/construct3/shots/panel-locations.png)
 
 ```brief
 Part 1 · Open your platformer
@@ -80,7 +82,7 @@ No running off the left | Player → Add Bound to layout
 ## Part 1 · Open your platformer
 
 1. Go to [editor.construct.net](https://editor.construct.net/) (log in first if you used a cloud save).
-2. **Menu → Project → Open**, pick your lives game from Lesson 7. It opens on the **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) tab.
+2. **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png) **→ Project → Open**, pick your lives game from Lesson 7. It opens on the **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) tab.
 3. **Preview** ![Preview button](../../assets/construct3/icon-preview.png): coins, slime and lives all work. Close the preview tab.
 
 - [ ] Your lives platformer is open
@@ -208,8 +210,8 @@ Quick notes: each coin is 32 above its platform's top, at the height of the play
 
 ## Part 6 · Save as a new game
 
-1. **Menu → Project → Save as**, new name (for example `Platformer scrolling yourname`): **Cloud save** if logged in, **Download a copy** as a guest.
-2. **To hand in:** **Menu → Project → Save as → Download a copy**, upload the .c3p to [Google Classroom](https://classroom.google.com/).
+1. **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png) **→ Project → Save as**, new name (for example `Platformer scrolling yourname`): **Cloud save** if logged in, **Download a copy** as a guest.
+2. **To hand in:** **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png) **→ Project → Save as → Download a copy**, upload the .c3p to [Google Classroom](https://classroom.google.com/).
 
 - [ ] The game is saved with a new name
 - [ ] The .c3p file is uploaded to Google Classroom

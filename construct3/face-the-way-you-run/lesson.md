@@ -49,6 +49,18 @@ Missing a picture from Piskel? Use these examples. Click a file name to download
 - Time: about half a class period.
 - Click a part to open it. Opening one part closes the others. Tick every checkpoint box before you move on; your ticks are remembered on this computer.
 
+### Where things are
+
+| Thing | Where on the screen |
+| --- | --- |
+| **Properties Bar** | Left side panel. Shows the settings of whatever you clicked. |
+| **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) and **Event sheet 1** ![Event sheet icon](../../assets/construct3/icon-event-sheet.png) tabs | Along the top of the middle area |
+| **Project Bar** (**Object types**) | Top-right panel |
+| **Layers Bar** | Bottom-right panel |
+| **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png), **Save** ![Save button: a disk](../../assets/construct3/icon-save.png) and **Preview** ![Preview button: a black play triangle](../../assets/construct3/icon-preview.png) | Main toolbar, top left |
+
+![Where the panels are in Construct 3: Properties Bar on the left, main toolbar and the Layout 1 and Event sheet 1 tabs along the top, the Layout in the middle, the Asset Browser along the bottom, the Project Bar top right and the Layers Bar bottom right](../../assets/construct3/shots/panel-locations.png)
+
 ```brief
 Part 1 · Open your platformer
 1 · Open | Menu → Project → Open | Your Outside Assets project
@@ -69,7 +81,7 @@ Your own left frame | Set mirrored → Set frame | Left: frame 1 · Right: frame
 You don't start from scratch. You open the platformer you built in the Outside Assets lesson.
 
 1. Go to [**editor.construct.net**](https://editor.construct.net/). If you used a cloud save, log in first.
-2. Choose **Menu → Project → Open**, then pick where your project is: your cloud save, or the **.c3p** file you downloaded (check your Downloads folder).
+2. Choose **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png) **→ Project → Open**, then pick where your project is: your cloud save, or the **.c3p** file you downloaded (check your Downloads folder).
 3. Your platformer opens on the **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) tab (middle of the screen), with the alien, the ground, the log and the block.
 
 > **No saved project?** Do [Jump and Fall with Outside Assets](../platformer-outside-assets/) first, Parts 1 to 4.
@@ -173,9 +185,9 @@ Use **Save as**, not Save, so your Outside Assets game stays as it was and this 
 
 ### Save your work
 
-- **Logged in:** the first time, **Menu → Project → Save as → Cloud save**. After that, the **Save** ![Save button: a disk](../../assets/construct3/icon-save.png) button ![Save button: a disk](../../assets/construct3/icon-save.png) (just right of Menu) saves to the same place. (Shortcut: Ctrl+S)
-- **Guest:** **Menu → Project → Save as → Download a copy** before you close the tab.
-- **To hand in:** **Menu → Project → Save as → Download a copy** and upload the.c3p file to [**Google Classroom**](https://classroom.google.com/) (classroom.google.com).
+- **Logged in:** the first time, **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png) **→ Project → Save as → Cloud save**. After that, the **Save** ![Save button: a disk](../../assets/construct3/icon-save.png) button ![Save button: a disk](../../assets/construct3/icon-save.png) (just right of Menu) saves to the same place. (Shortcut: Ctrl+S)
+- **Guest:** **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png) **→ Project → Save as → Download a copy** before you close the tab.
+- **To hand in:** **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png) **→ Project → Save as → Download a copy** and upload the.c3p file to [**Google Classroom**](https://classroom.google.com/) (classroom.google.com).
 
 - [ ] The game is saved with a new name
 - [ ] The.c3p file is uploaded to Google Classroom

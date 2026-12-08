@@ -49,6 +49,8 @@ The **key "best"** (Part 3 and 4) is red: it must be typed exactly the same, wit
 
 Same places as in [Lesson 10](../title-game-over/): **Title** and **Title sheet** tabs along the top of the middle area, **Properties Bar** on the left, **Project Bar** top-right (Layouts, Event sheets, Object types), **Preview** ![Preview button](../../assets/construct3/icon-preview.png) on the main toolbar.
 
+![Where the panels are in Construct 3: Properties Bar on the left, main toolbar and the Layout 1 and Event sheet 1 tabs along the top, the Layout in the middle, the Asset Browser along the bottom, the Project Bar top right and the Layers Bar bottom right](../../assets/construct3/shots/panel-locations.png)
+
 ```brief
 Part 1 · Open your platformer
 1 · Open | Menu → Project → Open | Your Lesson 12 sound game
@@ -69,7 +71,7 @@ Reset best | Title: Text ResetText 1040, 660 · 220 × 40 · font 20 | Touch On 
 ## Part 1 · Open your platformer
 
 1. Go to [editor.construct.net](https://editor.construct.net/) (log in first if you used a cloud save).
-2. **Menu → Project → Open**, pick your sound game from Lesson 12.
+2. **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png) **→ Project → Open**, pick your sound game from Lesson 12.
 3. Click the **Title** tab and **Preview** ![Preview button](../../assets/construct3/icon-preview.png). Play, collect some coins, lose or win, and go back to the title. Nothing remembers your score yet. Close the preview tab.
 
 - [ ] Your sound platformer is open
@@ -151,8 +153,8 @@ When the title opens after a game, **Score** still holds that game's coins (it's
 
 ## Part 5 · Save as a new game
 
-1. **Menu → Project → Save as**, new name (for example `Platformer best yourname`): **Cloud save** if logged in, **Download a copy** as a guest.
-2. **To hand in:** **Menu → Project → Save as → Download a copy**, upload the .c3p to [Google Classroom](https://classroom.google.com/).
+1. **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png) **→ Project → Save as**, new name (for example `Platformer best yourname`): **Cloud save** if logged in, **Download a copy** as a guest.
+2. **To hand in:** **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png) **→ Project → Save as → Download a copy**, upload the .c3p to [Google Classroom](https://classroom.google.com/).
 
 - [ ] The game is saved with a new name
 - [ ] The .c3p file is uploaded to Google Classroom

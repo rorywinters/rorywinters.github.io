@@ -66,9 +66,11 @@ The **coin positions** (Part 2B) are amber. The **event** in Part 4 is red: it's
 | **Animations** ![Animations group icon: a green film strip](../../assets/construct3/icon-animations.png) list and **Animation Properties** | Animations Editor, right side |
 | **Add event** | Bottom of the event sheet |
 | **Preview** ![Preview button: a black play triangle](../../assets/construct3/icon-preview.png) | Main toolbar, top of the window (Shortcut: F5) |
-| **Save** ![Save button: a disk](../../assets/construct3/icon-save.png) | Main toolbar, just right of **Menu** (Shortcut: Ctrl+S) |
+| **Save** ![Save button: a disk](../../assets/construct3/icon-save.png) | Main toolbar, just right of **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png) (Shortcut: Ctrl+S) |
 
-If a bar is missing, open **Menu → View** and tick it.
+If a bar is missing, open **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png) **→ View** and tick it.
+
+![Where the panels are in Construct 3: Properties Bar on the left, main toolbar and the Layout 1 and Event sheet 1 tabs along the top, the Layout in the middle, the Asset Browser along the bottom, the Project Bar top right and the Layers Bar bottom right](../../assets/construct3/shots/panel-locations.png)
 
 ```brief
 Part 1 · Open your platformer
@@ -90,7 +92,7 @@ High coin | 5th coin 960, 190 over the high log
 ## Part 1 · Open your platformer
 
 1. Go to [editor.construct.net](https://editor.construct.net/). If you used a cloud save, log in first.
-2. Choose **Menu → Project → Open** and pick your platformer from Lesson 3 (cloud save, or the .c3p file in your Downloads folder). It opens on the **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) tab (middle of the screen).
+2. Choose **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png) **→ Project → Open** and pick your platformer from Lesson 3 (cloud save, or the .c3p file in your Downloads folder). It opens on the **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) tab (middle of the screen).
 3. Click **Preview** ![Preview button: a black play triangle](../../assets/construct3/icon-preview.png). The player runs, jumps and lands as before. Close the preview tab.
 
 - [ ] Your platformer is open on the Layout 1 tab
@@ -213,10 +215,10 @@ Quick notes: the condition starts with **Player** · Destroy removes only the co
 
 ## Part 5 · Save as a new game
 
-1. Choose **Menu → Project → Save as** and give it a new name, for example `Platformer coins yourname`.
+1. Choose **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png) **→ Project → Save as** and give it a new name, for example `Platformer coins yourname`.
    - **Logged in:** choose **Cloud save**. After that, the **Save** ![Save button: a disk](../../assets/construct3/icon-save.png) button ![Save button: a disk](../../assets/construct3/icon-save.png) saves to the same place. (Shortcut: Ctrl+S)
    - **Guest:** choose **Download a copy** before you close the tab.
-2. **To hand in:** **Menu → Project → Save as → Download a copy** and upload the .c3p file to [Google Classroom](https://classroom.google.com/).
+2. **To hand in:** **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png) **→ Project → Save as → Download a copy** and upload the .c3p file to [Google Classroom](https://classroom.google.com/).
 
 - [ ] The game is saved with a new name
 - [ ] The .c3p file is uploaded to Google Classroom

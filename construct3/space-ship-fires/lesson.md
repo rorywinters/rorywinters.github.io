@@ -62,6 +62,8 @@ The laser **speed** and **every 0.3 seconds** (Parts 3 and 4) are amber. The las
 | **Preview** ![Preview button](../../assets/construct3/icon-preview.png) | Main toolbar (F5) |
 | **Device toolbar** | In the preview window: **F12**, then **Ctrl + Shift + M**, as in [Lesson 10.5](../play-on-phone/#part2) |
 
+![Where the panels are in Construct 3: Properties Bar on the left, main toolbar and the Layout 1 and Event sheet 1 tabs along the top, the Layout in the middle, the Asset Browser along the bottom, the Project Bar top right and the Layers Bar bottom right](../../assets/construct3/shots/panel-locations.png)
+
 ```brief
 Part 1 · Start the project
 1 · New project | Name Space · Viewport 640 × 360 · Layout 640 × 360 | Layer 0: Transparent off · 16, 16, 40 · Sampling Nearest
@@ -170,9 +172,9 @@ Quick notes: 270° is straight up in Construct (0° is right, 90° is down). Aft
 
 ## Part 5 · Save your game
 
-1. **Menu → Project → Save as**, name it `Space yourname`: **Cloud save** if logged in, **Download a copy** as a guest.
+1. **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png) **→ Project → Save as**, name it `Space yourname`: **Cloud save** if logged in, **Download a copy** as a guest.
 2. Test it phone-shaped: **Preview** ![Preview button](../../assets/construct3/icon-preview.png), click the game, press **F12**, then **Ctrl + Shift + M**. Pick a phone in **Dimensions**, click **Rotate** so it's sideways, and press **F5**, as in [Lesson 10.5, Part 2](../play-on-phone/#part2). Slide the grey circle along the bottom: the ship follows and fires. To play it on a real phone, export it as in [Lesson 10.5, Part 3](../play-on-phone/#part3) when your teacher asks.
-3. **To hand in:** **Menu → Project → Save as → Download a copy**, upload the .c3p to [Google Classroom](https://classroom.google.com/).
+3. **To hand in:** **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png) **→ Project → Save as → Download a copy**, upload the .c3p to [Google Classroom](https://classroom.google.com/).
 
 - [ ] The game is saved as Space
 - [ ] In the phone-shaped preview, dragging the grey circle moves the ship and it fires

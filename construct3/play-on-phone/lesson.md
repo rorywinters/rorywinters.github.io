@@ -52,10 +52,12 @@ The phone picked in **Dimensions** (Part 2) is green: any phone works. **Don't u
 | --- | --- |
 | **Layout** and **Event sheet** tabs | Along the top of the middle area, as in [Lesson 10](../title-game-over/) |
 | **Preview** ![Preview button](../../assets/construct3/icon-preview.png) | Main toolbar. It previews the layout whose tab is open. |
-| **Menu** | Top-left of Construct 3, the button with three lines. **Project** is inside it. |
+| **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png) | Top-left of Construct 3, the button with three lines. **Project** is inside it. |
 | **DevTools** | Opens with **F12**, along the right side (or bottom) of the preview window |
 | **Toggle device toolbar** | Top-left corner of DevTools: a small phone-and-tablet icon. Shortcut **Ctrl + Shift + M**. |
 | **Device toolbar** | A bar across the top of the game: **Dimensions** list on the left, then width × height, then the **Rotate** button |
+
+![Where the panels are in Construct 3: Properties Bar on the left, main toolbar and the Layout 1 and Event sheet 1 tabs along the top, the Layout in the middle, the Asset Browser along the bottom, the Project Bar top right and the Layers Bar bottom right](../../assets/construct3/shots/panel-locations.png)
 
 ```brief
 Part 1 · Open your game
@@ -74,7 +76,7 @@ Upright test | Dimensions → iPhone SE · Rotate back · see what fits
 ## Part 1 · Open your game
 
 1. Go to [editor.construct.net](https://editor.construct.net/) (log in first if you used a cloud save).
-2. **Menu → Project → Open**, pick your menus game from [Lesson 10](../title-game-over/).
+2. **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png) **→ Project → Open**, pick your menus game from [Lesson 10](../title-game-over/).
 3. Click the **Title** tab, so the game starts on the title screen.
 
 - [ ] Your menus platformer is open
@@ -121,7 +123,7 @@ Quick notes: any phone in the list works. Your game is 1280 × 720, which is sid
 
 Exporting makes the finished game as a zip file. The free edition can do this ([Construct's export manual page](https://www.construct.net/en/make-games/manuals/construct-3/overview/publishing-projects)).
 
-1. Back in the Construct 3 editor, click **Menu → Project → Export**. A window lists the places a game can go. Several have a lock or say they need a paid plan; that's expected.
+1. Back in the Construct 3 editor, click **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png) **→ Project → Export**. A window lists the places a game can go. Several have a lock or say they need a paid plan; that's expected.
 2. Click **Web (HTML5)**, then **Next**. A window of export options opens.
 3. Leave every option as it is and click **Next** (or **Export** ![Export icon](../../assets/piskel/icon-export.png)). A progress bar fills while Construct builds the game.
 4. When it finishes, a window shows an **export report**. Click **Download**. A zip file lands in your **Downloads** folder, named after your project.
@@ -176,4 +178,4 @@ Optional. See your game on an upright phone.
 - **The lesson site on GitHub Pages:** unzip each game into its own folder (for example `play/maze-ab/`), with `index.html` at the top of that folder, and link each folder from one page. Free and quick, but anyone with the link can play, so use game names, not full student names.
 - **[itch.io](https://itch.io/docs/creators/html5):** one teacher account, one page per game: Kind of project **HTML**, upload the zip, tick that it plays in the browser, and tick **Mobile friendly** in Embed options. Keep the page in **Draft** or **Restricted** so only people with the link see it.
 
-**Construct Arcade (optional, with permission only):** **Menu → Project → Export → Construct Arcade** makes a zip that is uploaded on the Construct Arcade page with **Upload a Game** ([Construct's Arcade tutorial](https://www.construct.net/en/tutorials/publishing-construct-arcade-2849)). It needs a construct.net account, and Construct's [privacy policy](https://www.construct.net/privacy-policy) says students under 16 need a parent's or guardian's consent for an account. Uploaded games stay unpublished until **Publish** is clicked; a game's settings can make it non-public. Use only with school and parent permission.
+**Construct Arcade (optional, with permission only):** **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png) **→ Project → Export → Construct Arcade** makes a zip that is uploaded on the Construct Arcade page with **Upload a Game** ([Construct's Arcade tutorial](https://www.construct.net/en/tutorials/publishing-construct-arcade-2849)). It needs a construct.net account, and Construct's [privacy policy](https://www.construct.net/privacy-policy) says students under 16 need a parent's or guardian's consent for an account. Uploaded games stay unpublished until **Publish** is clicked; a game's settings can make it non-public. Use only with school and parent permission.

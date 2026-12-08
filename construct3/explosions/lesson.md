@@ -56,6 +56,8 @@ The Particles **Rate 30** (Part 2) is amber: hundreds of particles at once can s
 
 Same places as in [Lesson 18](../falling-rocks/): **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) and **Event sheet 1** tabs along the top of the middle area, **Properties Bar** on the left, **Project Bar** top-right, **Behaviors** link in the Properties Bar, **Preview** ![Preview button](../../assets/construct3/icon-preview.png) on the main toolbar.
 
+![Where the panels are in Construct 3: Properties Bar on the left, main toolbar and the Layout 1 and Event sheet 1 tabs along the top, the Layout in the middle, the Asset Browser along the bottom, the Project Bar top right and the Layers Bar bottom right](../../assets/construct3/shots/panel-locations.png)
+
 ```brief
 Part 1 · Open your game
 1 · Open | Menu → Project → Open | Your Lesson 18 Space game
@@ -74,7 +76,7 @@ Crash burst | Ship On collision with Rock: Ship Spawn Sparks (above Restart layo
 ## Part 1 · Open your game
 
 1. Go to [editor.construct.net](https://editor.construct.net/) (log in first if you used a cloud save).
-2. **Menu → Project → Open**, pick your Space game from Lesson 18.
+2. **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png) **→ Project → Open**, pick your Space game from Lesson 18.
 3. **Preview** ![Preview button](../../assets/construct3/icon-preview.png): rocks fall and break. Close the preview tab.
 
 - [ ] Your Space game is open
@@ -153,8 +155,8 @@ You add three actions to the **Laser On collision with Rock** event from [Lesson
 
 ## Part 5 · Save as a new game
 
-1. **Menu → Project → Save as**, new name (for example `Space boom yourname`): **Cloud save** if logged in, **Download a copy** as a guest.
-2. **To hand in:** **Menu → Project → Save as → Download a copy**, upload the .c3p to [Google Classroom](https://classroom.google.com/).
+1. **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png) **→ Project → Save as**, new name (for example `Space boom yourname`): **Cloud save** if logged in, **Download a copy** as a guest.
+2. **To hand in:** **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png) **→ Project → Save as → Download a copy**, upload the .c3p to [Google Classroom](https://classroom.google.com/).
 
 - [ ] The game is saved with a new name
 - [ ] The .c3p file is uploaded to Google Classroom

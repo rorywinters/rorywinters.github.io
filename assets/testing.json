@@ -1,5 +1,12 @@
 [
   {
+    "id": "c3-icons-panels",
+    "date": "Dec 8",
+    "title": "Construct 3: 31 new icons from your 2 screenshots, Menu icon in every lesson, labelled panel picture in every lesson",
+    "url": "/construct3/platformer/",
+    "note": "Icons cut from the Start page and Pong editor screenshots (Menu, Undo, Redo, 2D/3D/eye, Families, Timeline, Flowchart, Asset Browser, Layers lock/visible, Start page tiles). Menu icon added 90 times. Every Construct 3 lesson and Pong now has a labelled 'where the panels are' screenshot under Where things are (4 lessons got a new Where things are section)."
+  },
+  {
     "id": "pong-part2-files",
     "date": "Dec 8",
     "title": "Pong: paddle.png and ball.png downloads at the start of Part 2",

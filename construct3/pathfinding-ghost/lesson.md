@@ -59,6 +59,8 @@ The ghost's **Max speed** and the **every 1 second** (Parts 3 and 4) are amber. 
 
 Same places as in [Lesson 14](../tilemap-maze/): **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) and **Event sheet 1** tabs along the top of the middle area, **Properties Bar** on the left, **Project Bar** top-right, **Behaviors** link in the Properties Bar, **Preview** ![Preview button](../../assets/construct3/icon-preview.png) on the main toolbar.
 
+![Where the panels are in Construct 3: Properties Bar on the left, main toolbar and the Layout 1 and Event sheet 1 tabs along the top, the Layout in the middle, the Asset Browser along the bottom, the Project Bar top right and the Layers Bar bottom right](../../assets/construct3/shots/panel-locations.png)
+
 ```brief
 Part 1 · Open your maze
 1 · Open | Menu → Project → Open | Your Lesson 14 Maze
@@ -80,7 +82,7 @@ Faster ghost | Max speed 80 · Every 0.5 seconds
 ## Part 1 · Open your maze
 
 1. Go to [editor.construct.net](https://editor.construct.net/) (log in first if you used a cloud save).
-2. **Menu → Project → Open**, pick your Maze from Lesson 14.
+2. **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png) **→ Project → Open**, pick your Maze from Lesson 14.
 3. **Preview** ![Preview button](../../assets/construct3/icon-preview.png): the rover drives the zig-zag to the coin. Close the preview tab.
 
 - [ ] Your Maze project is open
@@ -169,8 +171,8 @@ Pathfinding works in two steps: **ask** for a route, then **go** when it's ready
 
 ## Part 6 · Save as a new game
 
-1. **Menu → Project → Save as**, new name (for example `Maze ghost yourname`): **Cloud save** if logged in, **Download a copy** as a guest.
-2. **To hand in:** **Menu → Project → Save as → Download a copy**, upload the .c3p to [Google Classroom](https://classroom.google.com/).
+1. **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png) **→ Project → Save as**, new name (for example `Maze ghost yourname`): **Cloud save** if logged in, **Download a copy** as a guest.
+2. **To hand in:** **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png) **→ Project → Save as → Download a copy**, upload the .c3p to [Google Classroom](https://classroom.google.com/).
 
 - [ ] The game is saved with a new name
 - [ ] The .c3p file is uploaded to Google Classroom

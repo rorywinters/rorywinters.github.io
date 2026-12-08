@@ -43,6 +43,18 @@ A one-player Pong game: you control the left paddle and the computer controls th
 - Time: about two class periods. Parts 1 to 4 in the first, Parts 5 to 7 in the second.
 - Click a part to open it. Opening one part closes the others. Tick every checkpoint box before you move on; your ticks are remembered on this computer.
 
+### Where things are
+
+| Thing | Where on the screen |
+| --- | --- |
+| **Properties Bar** | Left side panel. Shows the settings of whatever you clicked. |
+| **Layout 1** ![Layout icon: a green window](../assets/construct3/icon-layout.png) and **Event sheet 1** ![Event sheet icon](../assets/construct3/icon-event-sheet.png) tabs | Along the top of the middle area |
+| **Project Bar** (**Object types**) | Top-right panel |
+| **Layers Bar** | Bottom-right panel |
+| **Menu** ![Menu button](../assets/construct3/icon-menu-button.png), **Save** ![Save button: a disk](../assets/construct3/icon-save.png) and **Preview** ![Preview button: a black play triangle](../assets/construct3/icon-preview.png) | Main toolbar, top left |
+
+![Where the panels are in Construct 3: Properties Bar on the left, main toolbar and the Layout 1 and Event sheet 1 tabs along the top, the Layout in the middle, the Asset Browser along the bottom, the Project Bar top right and the Layers Bar bottom right](../assets/construct3/shots/panel-locations.png)
+
 ```brief
 Part 1 · Draw the sprites in Piskel
 1A · Paddle | [piskelapp.com](https://www.piskelapp.com/) → Create Sprite | Resize 8 × 32, aspect ratio off | Fill white · Export → PNG: paddle.png
@@ -141,7 +153,7 @@ Missing your Piskel pictures, or starting here? Use these copies of the Part 1 p
 3. Type **Pong** in **Name**, and **1280** and **720** in **Viewport size**. Click **Create**.
 4. An empty layout opens with a dotted rectangle on it. The dotted rectangle is what the player will see.
 
-> Already working as a Guest and want to log in? Save first with **Menu → Project → Save as → Download a copy**, log in, then open the file again with **Menu → Project → Open**. Nothing is lost.
+> Already working as a Guest and want to log in? Save first with **Menu** ![Menu button](../assets/construct3/icon-menu-button.png) **→ Project → Save as → Download a copy**, log in, then open the file again with **Menu** ![Menu button](../assets/construct3/icon-menu-button.png) **→ Project → Open**. Nothing is lost.
 
 ### 2B · Layout size
 
@@ -151,6 +163,7 @@ Missing your Piskel pictures, or starting here? Use these copies of the Part 1 p
 
 1. In the **Project Bar** on the right, click **Layout 1** ![Layout icon: a green window](../assets/construct3/icon-layout.png) under **Layouts**.
 2. In the **Properties Bar** on the left, set **Size** to **1280** and **720**. The edge of the layout now lines up with the dotted rectangle.
+   ![Where the panels are: the Properties Bar is the tall panel on the left](../assets/construct3/shots/panel-locations.png)
 
 > **Looks small?** The editor shows the layout zoomed out to fit (the zoom percentage is at the bottom of the layout view). Hold **Ctrl** and scroll to zoom. This only changes the view, not the game.
 
@@ -498,9 +511,9 @@ In words: while a finger is on the screen, the paddle moves to the finger's heig
 
 ### Save your work
 
-- **Logged in:** the first time, **Menu → Project → Save as → Cloud save** and pick where to keep it (for example Google Drive). After that, the **Save** button ![Save button: a disk](../assets/construct3/icon-save.png) (just right of Menu) saves to the same place. (Shortcut: Ctrl+S)
-- **Guest:** **Menu → Project → Save as → Download a copy** before you close the tab.
-- **To hand in:** **Menu → Project → Save as → Download a copy** and upload the.c3p file to [**Google Classroom**](https://classroom.google.com/) (classroom.google.com).
+- **Logged in:** the first time, **Menu** ![Menu button](../assets/construct3/icon-menu-button.png) **→ Project → Save as → Cloud save** and pick where to keep it (for example Google Drive). After that, the **Save** button ![Save button: a disk](../assets/construct3/icon-save.png) (just right of Menu) saves to the same place. (Shortcut: Ctrl+S)
+- **Guest:** **Menu** ![Menu button](../assets/construct3/icon-menu-button.png) **→ Project → Save as → Download a copy** before you close the tab.
+- **To hand in:** **Menu** ![Menu button](../assets/construct3/icon-menu-button.png) **→ Project → Save as → Download a copy** and upload the.c3p file to [**Google Classroom**](https://classroom.google.com/) (classroom.google.com).
 
 - [ ] Touch is listed under Object types
 - [ ] The event sheet has events 1 to 7

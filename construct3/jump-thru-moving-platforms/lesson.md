@@ -43,7 +43,7 @@ Missing a picture from Piskel? Use these examples. Click a file name to download
 | ![The example alien sprite sheet](../../piskel/lesson-00-jumping-alien/img/finished-sprite-sheet.png) | [alien.png](../../piskel/lesson-00-jumping-alien/img/finished-sprite-sheet.png) | Jumping Alien, 5 poses (160 × 32) | [Piskel Lesson 1: Jumping Alien Sprite](../../piskel/lesson-00-jumping-alien/) |
 | ![The example side-view runner sprite sheet](../../piskel/lesson-02-side-view-runner/img/runner-sheet.png) | [runner.png](../../piskel/lesson-02-side-view-runner/img/runner-sheet.png) | Side-view runner, 2 frames (64 × 32) | [Piskel Lesson 2: Side-View Runner](../../piskel/lesson-02-side-view-runner/) |
 
-**No saved platformer?** Download the starter game, [platformer-starter.c3p](platformer-starter.c3p): the finished Lesson 2 platformer with the runner, ground, log and block, ready for this lesson. Open it with **Menu → Project → Open** (Part 1). Or build your own first in [Lesson 1: Jump and Fall with Outside Assets](../platformer-outside-assets/) Parts 1 to 4.
+**No saved platformer?** Download the starter game, [platformer-starter.c3p](platformer-starter.c3p): the finished Lesson 2 platformer with the runner, ground, log and block, ready for this lesson. Open it with **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png) **→ Project → Open** (Part 1). Or build your own first in [Lesson 1: Jump and Fall with Outside Assets](../platformer-outside-assets/) Parts 1 to 4.
 
 ### Where things are
 
@@ -54,9 +54,11 @@ Missing a picture from Piskel? Use these examples. Click a file name to download
 | **Project Bar** (**Object types**) | Top-right panel |
 | **Behaviors** link | Properties Bar, **Behaviors** group, beside **Add / edit** |
 | **Preview** ![Preview button: a black play triangle](../../assets/construct3/icon-preview.png) | Main toolbar, top of the window, right of the undo arrows (Shortcut: F5) |
-| **Save** ![Save button: a disk](../../assets/construct3/icon-save.png) | Main toolbar, just right of **Menu** (Shortcut: Ctrl+S) |
+| **Save** ![Save button: a disk](../../assets/construct3/icon-save.png) | Main toolbar, just right of **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png) (Shortcut: Ctrl+S) |
 
-If a bar is missing, open **Menu → View** and tick it.
+If a bar is missing, open **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png) **→ View** and tick it.
+
+![Where the panels are in Construct 3: Properties Bar on the left, main toolbar and the Layout 1 and Event sheet 1 tabs along the top, the Layout in the middle, the Asset Browser along the bottom, the Project Bar top right and the Layers Bar bottom right](../../assets/construct3/shots/panel-locations.png)
 
 ```brief
 Part 1 · Open your platformer
@@ -82,7 +84,7 @@ Faster ride | block Sine Period 2
 You don't start from scratch. You open the platformer you already built and saved.
 
 1. Go to [editor.construct.net](https://editor.construct.net/). If you used a cloud save, log in first.
-2. Choose **Menu → Project → Open**, then pick where your project is: your cloud save, or the .c3p file you downloaded (check your Downloads folder). Your platformer opens on the **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) tab (middle of the screen), with the player, the ground, the log and the block.
+2. Choose **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png) **→ Project → Open**, then pick where your project is: your cloud save, or the .c3p file you downloaded (check your Downloads folder). Your platformer opens on the **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) tab (middle of the screen), with the player, the ground, the log and the block.
 3. Look in the **Project Bar** (top-right panel) under **Object types**. You should see **Player**, **ground**, **log** and **block**.
 4. Click **Preview** ![Preview button: a black play triangle](../../assets/construct3/icon-preview.png) (the play button at the top). The player still runs, jumps and lands. Close the preview tab.
 
@@ -205,10 +207,10 @@ Quick notes: the block slides 40 pixels each way from where you placed it (700),
 
 Use **Save as**, not Save, so your earlier game stays as it was and this becomes a new game.
 
-1. Choose **Menu → Project → Save as** and give it a new name, for example `Platformer jump-thru yourname`.
+1. Choose **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png) **→ Project → Save as** and give it a new name, for example `Platformer jump-thru yourname`.
    - **Logged in:** choose **Cloud save**. After that, the **Save** ![Save button: a disk](../../assets/construct3/icon-save.png) button ![Save button: a disk](../../assets/construct3/icon-save.png) (just right of Menu) saves to the same place. (Shortcut: Ctrl+S)
    - **Guest:** choose **Download a copy** before you close the tab.
-2. **To hand in:** **Menu → Project → Save as → Download a copy** and upload the .c3p file to [Google Classroom](https://classroom.google.com/).
+2. **To hand in:** **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png) **→ Project → Save as → Download a copy** and upload the .c3p file to [Google Classroom](https://classroom.google.com/).
 
 - [ ] The game is saved with a new name
 - [ ] The .c3p file is uploaded to Google Classroom

@@ -47,6 +47,8 @@ The rock's **Health 3** and the ship's **Lives 3** are amber. Moving the effects
 
 Same places as in [Lesson 19](../explosions/): **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) and **Event sheet 1** tabs along the top of the middle area, **Properties Bar** on the left, **Project Bar** top-right, **Behaviors** link and **Instance variables** link in the Properties Bar, **Preview** ![Preview button](../../assets/construct3/icon-preview.png) on the main toolbar.
 
+![Where the panels are in Construct 3: Properties Bar on the left, main toolbar and the Layout 1 and Event sheet 1 tabs along the top, the Layout in the middle, the Asset Browser along the bottom, the Project Bar top right and the Layers Bar bottom right](../../assets/construct3/shots/panel-locations.png)
+
 ```brief
 Part 1 · Open your game
 1 · Open | Menu → Project → Open | Your Lesson 19 Space game
@@ -69,7 +71,7 @@ Mixed rocks | Create event: Rock Set Health to choose(1, 2, 3)
 ## Part 1 · Open your game
 
 1. Go to [editor.construct.net](https://editor.construct.net/) (log in first if you used a cloud save).
-2. **Menu → Project → Open**, pick your Space game from Lesson 19.
+2. **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png) **→ Project → Open**, pick your Space game from Lesson 19.
 3. **Preview** ![Preview button](../../assets/construct3/icon-preview.png): rocks burst into sparks. Close the preview tab.
 
 - [ ] Your Space game is open
@@ -169,9 +171,9 @@ Quick notes: the same six actions you just deleted, now in an event that only pi
 
 ## Part 6 · Save as a new game
 
-1. **Menu → Project → Save as**, new name (for example `Space tough yourname`): **Cloud save** if logged in, **Download a copy** as a guest.
+1. **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png) **→ Project → Save as**, new name (for example `Space tough yourname`): **Cloud save** if logged in, **Download a copy** as a guest.
 2. Test it phone-shaped: **Preview** ![Preview button](../../assets/construct3/icon-preview.png), click the game, press **F12**, then **Ctrl + Shift + M**. Pick a phone in **Dimensions**, click **Rotate** so it's sideways, and press **F5**, as in [Lesson 10.5, Part 2](../play-on-phone/#part2). Drag the grey circle to steer the ship. To play it on a real phone, export it as in [Lesson 10.5, Part 3](../play-on-phone/#part3) when your teacher asks.
-3. **To hand in:** **Menu → Project → Save as → Download a copy**, upload the .c3p to [Google Classroom](https://classroom.google.com/).
+3. **To hand in:** **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png) **→ Project → Save as → Download a copy**, upload the .c3p to [Google Classroom](https://classroom.google.com/).
 
 - [ ] The game is saved with a new name
 - [ ] In the phone-shaped preview, the rocks take 3 hits and a crash costs a life

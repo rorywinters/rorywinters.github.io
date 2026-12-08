@@ -56,6 +56,8 @@ The **First layout** setting (Part 2) and the key **"catcherBest"** (Part 3) are
 
 Same places as in [Lesson 10](../title-game-over/): **Layout** and **Event sheet** tabs along the top of the middle area, **Project Bar** top-right (**Layouts**, **Event sheets**, **Sounds**, **Object types**; project name at the top for **First layout**), **Properties Bar** on the left, **Layers Bar** bottom-right, **Preview** ![Preview button](../../assets/construct3/icon-preview.png), the **device toolbar** (F12, then Ctrl + Shift + M in the preview window) as in [Lesson 10.5](../play-on-phone/#part2).
 
+![Where the panels are in Construct 3: Properties Bar on the left, main toolbar and the Layout 1 and Event sheet 1 tabs along the top, the Layout in the middle, the Asset Browser along the bottom, the Project Bar top right and the Layers Bar bottom right](../../assets/construct3/shots/panel-locations.png)
+
 ```brief
 Part 1 · Open your game
 1 · Open | Menu → Project → Open | Your Lesson 23 Catcher
@@ -79,7 +81,7 @@ Your own twist | Bonus star · new sprite · or your own difficulty numbers
 ## Part 1 · Open your game
 
 1. Go to [editor.construct.net](https://editor.construct.net/) (log in first if you used a cloud save).
-2. **Menu → Project → Open**, pick your Catcher game from Lesson 23.
+2. **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png) **→ Project → Open**, pick your Catcher game from Lesson 23.
 3. **Preview** ![Preview button](../../assets/construct3/icon-preview.png): stars, bombs, score, lives and the speed-up all work. Close the preview tab.
 
 - [ ] Your Catcher game is open and plays
@@ -166,7 +168,7 @@ Quick notes: events 2 and 3 are the same as [Lesson 13, Part 4](../best-score/#p
 ## Part 5 · Test and playtest
 
 1. Click the **Title** tab and **Preview** ![Preview button](../../assets/construct3/icon-preview.png). In the preview window, click the game, press **F12**, then **Ctrl + Shift + M**. Pick a phone in **Dimensions**, leave it upright, and press **F5**, as in [Lesson 10.5, Part 2](../play-on-phone/#part2). Play a full game with the grey circle: Title → play → Game Over → Title.
-2. For the real phone, export as in [Lesson 10.5, Part 3](../play-on-phone/#part3): **Menu → Project → Export → Web (HTML5) → Next → Next → Download**. Upload the zip, unopened, to the **Phone test** assignment in [Google Classroom](https://classroom.google.com/). When your teacher posts the class link, play it on your phone held **upright** ([Lesson 10.5, Part 4](../play-on-phone/#part4)).
+2. For the real phone, export as in [Lesson 10.5, Part 3](../play-on-phone/#part3): **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png) **→ Project → Export → Web (HTML5) → Next → Next → Download**. Upload the zip, unopened, to the **Phone test** assignment in [Google Classroom](https://classroom.google.com/). When your teacher posts the class link, play it on your phone held **upright** ([Lesson 10.5, Part 4](../play-on-phone/#part4)).
 3. Hand the phone (or the laptop) to a classmate. Don't tell them how to play. Watch, and write down one thing that confused them or felt unfair.
 4. Fix that one thing. For example: stars too fast at the start → lower **FallSpeed**'s starting value; bombs too common → change **Every 2 seconds** to a bigger number, like **3**, so bombs come less often.
 
@@ -176,7 +178,7 @@ Quick notes: events 2 and 3 are the same as [Lesson 13, Part 4](../best-score/#p
 
 ## Part 6 · Save and hand in
 
-1. **Menu → Project → Save as** → `Catcher final yourname`: **Cloud save** if logged in, and also **Menu → Project → Save as → Download a copy**.
+1. **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png) **→ Project → Save as** → `Catcher final yourname`: **Cloud save** if logged in, and also **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png) **→ Project → Save as → Download a copy**.
 2. Upload the .c3p to [Google Classroom](https://classroom.google.com/). In the comment, write the one change you made after the playtest.
 
 - [ ] The finished game is saved

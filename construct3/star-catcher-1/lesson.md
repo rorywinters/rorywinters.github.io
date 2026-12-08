@@ -58,6 +58,8 @@ The timings (**0.8**, **2** and **5** seconds) and **FallSpeed** numbers are amb
 
 Same places as in [Lesson 17](../space-ship-fires/#part1): **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) and **Event sheet 1** tabs along the top of the middle area, **Properties Bar** on the left, **Project Bar** top-right, **Layers Bar** bottom-right, **Behaviors** and **Instance variables** links in the Properties Bar, **Preview** ![Preview button](../../assets/construct3/icon-preview.png), the **device toolbar** (F12, then Ctrl + Shift + M in the preview window) as in [Lesson 10.5](../play-on-phone/#part2).
 
+![Where the panels are in Construct 3: Properties Bar on the left, main toolbar and the Layout 1 and Event sheet 1 tabs along the top, the Layout in the middle, the Asset Browser along the bottom, the Project Bar top right and the Layers Bar bottom right](../../assets/construct3/shots/panel-locations.png)
+
 ```brief
 Part 1 · Start the project
 1 · Portrait | Name Catcher · Viewport 360 × 640 · Layout 360 × 640 | Layer 0: 20, 24, 60 · Sampling Nearest
@@ -195,9 +197,9 @@ Quick notes: **FallSpeed** is a global variable (Number, **150**) so Part 6 can 
 
 ## Part 7 · Save your game
 
-1. **Menu → Project → Save as** → `Catcher yourname`: **Cloud save** if logged in, **Download a copy** as a guest.
+1. **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png) **→ Project → Save as** → `Catcher yourname`: **Cloud save** if logged in, **Download a copy** as a guest.
 2. Test it phone-shaped: **Preview** ![Preview button](../../assets/construct3/icon-preview.png), click the game, press **F12**, then **Ctrl + Shift + M**. Pick a phone in **Dimensions**, leave it upright (don't click Rotate), and press **F5**, as in [Lesson 10.5, Part 2](../play-on-phone/#part2). Drag the grey circle to slide the basket. To play it on a real phone, export it as in [Lesson 10.5, Part 3](../play-on-phone/#part3) when your teacher asks.
-3. **To hand in:** **Menu → Project → Save as → Download a copy**, upload the .c3p to [Google Classroom](https://classroom.google.com/).
+3. **To hand in:** **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png) **→ Project → Save as → Download a copy**, upload the .c3p to [Google Classroom](https://classroom.google.com/).
 
 - [ ] The game is saved as Catcher
 - [ ] In the upright phone-shaped preview, dragging the grey circle slides the basket

@@ -44,6 +44,18 @@ A character that runs left and right with the arrow keys and jumps with the Up a
 - Time: about one class period.
 - Click a part to open it. Opening one part closes the others. Tick every checkpoint box before you move on; your ticks are remembered on this computer.
 
+### Where things are
+
+| Thing | Where on the screen |
+| --- | --- |
+| **Properties Bar** | Left side panel. Shows the settings of whatever you clicked. |
+| **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) and **Event sheet 1** ![Event sheet icon](../../assets/construct3/icon-event-sheet.png) tabs | Along the top of the middle area |
+| **Project Bar** (**Object types**) | Top-right panel |
+| **Layers Bar** | Bottom-right panel |
+| **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png), **Save** ![Save button: a disk](../../assets/construct3/icon-save.png) and **Preview** ![Preview button: a black play triangle](../../assets/construct3/icon-preview.png) | Main toolbar, top left |
+
+![Where the panels are in Construct 3: Properties Bar on the left, main toolbar and the Layout 1 and Event sheet 1 tabs along the top, the Layout in the middle, the Asset Browser along the bottom, the Project Bar top right and the Layers Bar bottom right](../../assets/construct3/shots/panel-locations.png)
+
 ```brief
 Part 1 · Start the project
 1A · New project | [editor.construct.net](https://editor.construct.net/) | Name Platformer · Viewport 1280 × 720
@@ -75,7 +87,7 @@ The game area is 1280 × 720 with a sky-blue background.
 | **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) and **Event sheet 1** tabs | Along the top of the middle area |
 | **Preview** ![Preview button: a black play triangle](../../assets/construct3/icon-preview.png) | Main toolbar, top of the window |
 
-If a bar is missing, open **Menu → View** and tick it.
+If a bar is missing, open **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png) **→ View** and tick it.
 
 ### 1A · New project
 
@@ -367,6 +379,6 @@ Right now the character always faces the same way. Two events flip it to face th
 
 ### Save your work
 
-- **Logged in:** the first time, **Menu → Project → Save as → Cloud save**. After that, the **Save** ![Save button: a disk](../../assets/construct3/icon-save.png) button ![Save button: a disk](../../assets/construct3/icon-save.png) (just right of Menu) saves to the same place. (Shortcut: Ctrl+S)
-- **Guest:** **Menu → Project → Save as → Download a copy** before you close the tab.
-- **To hand in:** **Menu → Project → Save as → Download a copy** and upload the.c3p file to [**Google Classroom**](https://classroom.google.com/) (classroom.google.com).
+- **Logged in:** the first time, **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png) **→ Project → Save as → Cloud save**. After that, the **Save** ![Save button: a disk](../../assets/construct3/icon-save.png) button ![Save button: a disk](../../assets/construct3/icon-save.png) (just right of Menu) saves to the same place. (Shortcut: Ctrl+S)
+- **Guest:** **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png) **→ Project → Save as → Download a copy** before you close the tab.
+- **To hand in:** **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png) **→ Project → Save as → Download a copy** and upload the.c3p file to [**Google Classroom**](https://classroom.google.com/) (classroom.google.com).

@@ -63,6 +63,8 @@ The **First layout** setting (Part 2) and changing the **Lives ≤ 0** event (Pa
 | **Layers Bar** | Bottom-right panel |
 | **Preview** ![Preview button](../../assets/construct3/icon-preview.png) | Main toolbar. It previews the layout whose tab is open. |
 
+![Where the panels are in Construct 3: Properties Bar on the left, main toolbar and the Layout 1 and Event sheet 1 tabs along the top, the Layout in the middle, the Asset Browser along the bottom, the Project Bar top right and the Layers Bar bottom right](../../assets/construct3/shots/panel-locations.png)
+
 ```brief
 Part 1 · Open your platformer
 1 · Open | Menu → Project → Open | Your Lesson 9 You Win game
@@ -87,7 +89,7 @@ Tap to play | Text TAP TO PLAY under the button · Flash 0.5, 0.5, 600
 ## Part 1 · Open your platformer
 
 1. Go to [editor.construct.net](https://editor.construct.net/) (log in first if you used a cloud save).
-2. **Menu → Project → Open**, pick your You Win game from Lesson 9.
+2. **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png) **→ Project → Open**, pick your You Win game from Lesson 9.
 3. Click the **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) tab and **Preview** ![Preview button](../../assets/construct3/icon-preview.png): touching the flag still opens the Win screen. Close the preview tab.
 
 - [ ] Your You Win platformer is open
@@ -218,8 +220,8 @@ Both end screens get a button back to the title.
 
 ## Part 6 · Save as a new game
 
-1. **Menu → Project → Save as**, new name (for example `Platformer menus yourname`): **Cloud save** if logged in, **Download a copy** as a guest.
-2. **To hand in:** **Menu → Project → Save as → Download a copy**, upload the .c3p to [Google Classroom](https://classroom.google.com/).
+1. **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png) **→ Project → Save as**, new name (for example `Platformer menus yourname`): **Cloud save** if logged in, **Download a copy** as a guest.
+2. **To hand in:** **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png) **→ Project → Save as → Download a copy**, upload the .c3p to [Google Classroom](https://classroom.google.com/).
 
 - [ ] The game is saved with a new name
 - [ ] The .c3p file is uploaded to Google Classroom
