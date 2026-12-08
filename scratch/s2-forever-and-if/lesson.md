@@ -98,6 +98,7 @@ Top and bottom | if y position > 160 → set y to 160 | if < −160 → set y to
    ![The key list open, with right arrow ticked](../../assets/scratch/shots/key-dropdown-open.png)
    ![The if now holds key (right arrow) pressed?, inside the forever loop](../../assets/scratch/shots/if-key-right-arrow.png)
 3. Drag **change x by (10)** ![change x by (10)](../../assets/scratch/icon-block-change-x.png) inside the **if** ![if < > then](../../assets/scratch/icon-block-if-then.png) and type `5`.
+   ![change x by 5 inside the if key (right arrow) pressed? then](../../assets/scratch/shots/if-right-arrow-change-x-5.png)
 4. Right-click the **if** ![if < > then](../../assets/scratch/icon-block-if-then.png) block and choose **duplicate**. Drop the copy under the first **if** ![if < > then](../../assets/scratch/icon-block-if-then.png), still inside **forever** ![forever](../../assets/scratch/icon-block-forever.png). Do this until you have four. Change each one to match the table.
 5. Click the **green flag** ![Green flag](../../assets/scratch/icon-green-flag.png), then hold the arrow keys. The cat glides with no pause. Hold two keys to go diagonally.
 
