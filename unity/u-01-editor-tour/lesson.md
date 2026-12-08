@@ -83,7 +83,7 @@ Layouts | Window → Layouts → 2 by 3 | Back to Default
 1. Open **Unity Hub**. Click **Projects** ![Projects in Unity Hub](../../assets/unity/icon-hub-projects.png) on the left, then **New project** (top-right).
 2. At the top, check that **Editor Version** reads **6000.0.30f1**.
 3. Click the **Universal 3D** template. (Download it first if it shows a download arrow.)
-4. Type `MyFirstUnity` in **Project name** and click **Create project**. The first time takes a few minutes while Unity sets things up.
+4. Type `MyFirstUnity` in **Project name** and click **Create project** ![Create project button: blue with a plus](../../assets/unity/icon-hub-create-project.png). The first time takes a few minutes while Unity sets things up.
 
 > **Pick the right one:** **Universal 3D**, not **3D (Built-In Render Pipeline)** or **High Definition 3D**. Universal is the one these lessons use.
 

@@ -47,8 +47,8 @@ Setting **Z zero** and **X and Y zero** (2A) are red: if they are wrong, the cut
 | Thing | Where on the screen |
 | --- | --- |
 | **Connect to Cutter / Initialize** | Carbide Motion: middle of the start screen |
-| **Jog** | Carbide Motion: top menu bar. Load Tool, Set Zero, and the jog buttons |
-| **Run** | Carbide Motion: top menu bar. Load New File, Start Job |
+| **Jog** ![JOG tab in the green top bar](../../assets/carbide-motion/icon-tab-jog.png) | Carbide Motion: top menu bar. Load Tool, Set Zero, and the jog buttons |
+| **Run** ![RUN tab in the green top bar](../../assets/carbide-motion/icon-tab-run.png) | Carbide Motion: top menu bar. Load New File, Start Job |
 
 ### Shop safety: read before you start
 
@@ -98,7 +98,7 @@ Measure | Calipers: groove width and island | Compare with 0.5 in and 2 × 1 in
 
 1. If Carbide Motion has never been set up on this computer, do [Set Up Carbide Motion for the Nomad 3](../setup-carbide-motion/) first.
 2. Close the Nomad door. Turn on the **Power Switch**.
-3. Open **Carbide Motion** on the computer and click **Connect to Cutter**. The status changes to connected.
+3. Open **Carbide Motion** on the computer and click **Connect to Cutter** ![CONNECT TO CUTTER button: green](../../assets/carbide-motion/icon-connect-to-cutter.png). The status changes to connected.
 4. Click **Initialize**. The Nomad homes each axis. Keep your hands out while it moves.
 
 ### 1C · Install the 1/4 in end mill
@@ -111,7 +111,7 @@ Measure | Calipers: groove width and island | Compare with 0.5 in and 2 × 1 in
 
 Only change tools when Carbide Motion asks you to, or after you click **Load Tool**. Otherwise the BitSetter measurement and your zero no longer agree ([Carbide 3D: Set Zero](https://my.carbide3d.com/docs/set-zero/)).
 
-1. Click **Jog** (top menu bar), then **Load Tool**. Choose tool **#1** when asked. The spindle moves forward to the tool-change spot and stops.
+1. Click **Jog** ![JOG tab in the green top bar](../../assets/carbide-motion/icon-tab-jog.png) (top menu bar), then **Load Tool**. Choose tool **#1** when asked. The spindle moves forward to the tool-change spot and stops.
 2. Open the door. Snap the **1/4 in ER-11 collet** into the collet nut first, until it clicks. Then thread the nut loosely onto the spindle.
 3. Holding the end mill in a shop rag, slide it up into the collet. Leave about **3/4 in** sticking out below the nut.
 4. Hold the spindle with one wrench and tighten the nut with the other: snug and firm, without leaning your whole weight on it.
@@ -134,32 +134,32 @@ Only change tools when Carbide Motion asks you to, or after you click **Load Too
 | Set Zero | X, Y and Z |
 | Spindle | Off the whole time |
 
-**Jogging with the keyboard** (Carbide Motion **Jog** screen, a regular keyboard):
+**Jogging with the keyboard** (Carbide Motion **Jog** ![JOG tab in the green top bar](../../assets/carbide-motion/icon-tab-jog.png) screen, a regular keyboard):
 
 | Key | Moves |
 | --- | --- |
 | **←** / **→** | X: **←** moves left, **→** moves right |
 | **↑** / **↓** | Y: **↑** moves away from the front of the machine, **↓** toward the front |
 | **Page Up** / **Page Down** | Z: up and down |
-| **1 2 3 4** number keys | Set the step size: **1** is the smallest step, **4** the biggest. Use **4** or **3** to get close, **1** for the last bit. You can also click **INCREMENT +** and **INCREMENT -** on the Jog screen |
+| **1 2 3 4** number keys | Set the step size: **1** is the smallest step, **4** the biggest. Use **4** or **3** to get close, **1** for the last bit. You can also click **INCREMENT +** ![INCREMENT + button: green](../../assets/carbide-motion/icon-increment-plus.png) and **INCREMENT -** ![INCREMENT - button: green](../../assets/carbide-motion/icon-increment-minus.png) on the Jog screen |
 
 > **Take your time near the block.** Switch to key **1** (the smallest step) before the end mill gets within about 1/4 in of the top. A fast Page Down into the block can break the end mill.
 
-1. On the **Jog** screen, click once on an empty part of the screen so the keys go to Carbide Motion.
+1. On the **Jog** ![JOG tab in the green top bar](../../assets/carbide-motion/icon-tab-jog.png) screen, click once on an empty part of the screen so the keys go to Carbide Motion.
 2. Press **4** for the biggest step. Use the **arrow keys** to move the end mill over the **pencil cross**. Keep it well above the block.
 3. Press **Page Down** to lower the end mill to about 1/4 in above the top. Press **2**, then **1**, as you get close.
 4. Look from the **front**, then from the **side**. Nudge with the arrow keys until the tip of the end mill sits right over the cross from both views.
 5. Open the door. Hold a strip of **paper** flat on the top of the block, under the end mill. The spindle stays off.
 6. Press **1** for the smallest step. Press **Page Down** one step at a time, sliding the paper back and forth after each step. Stop as soon as the paper **just drags** (it catches but still slides). If the paper won't move at all, press **Page Up** one step.
 7. Slide the paper out. Close the door.
-8. Click **Set Zero** and choose **XYZ** (all three). X, Y and Z now read 0: the top centre of the block, to match the Fusion Setup from Groove Block 2.
+8. Click **Set Zero** ![SET ZERO button: green](../../assets/carbide-motion/icon-set-zero.png) and choose **XYZ** (all three). X, Y and Z now read 0: the top centre of the block, to match the Fusion Setup from Groove Block 2.
 9. Press **Page Up** a few times to lift the end mill clear of the block.
 
 **Quick notes:** Paper is about 0.004 in thick, so the groove comes out that much shallower than 0.0625 in. That is close enough for this part.
 
 ### 2B · Load and run the program
 
-1. Click **Run** (top menu bar), then **Load New File**. Open **1001.nc**. A preview of the groove path appears with the job time.
+1. Click **Run** ![RUN tab in the green top bar](../../assets/carbide-motion/icon-tab-run.png) (top menu bar), then **Load New File** ![LOAD NEW FILE button: green](../../assets/carbide-motion/icon-load-new-file.png). Open **1001.nc**. A preview of the groove path appears with the job time.
 2. Check that the preview is a rounded rectangle inside the block, and the time is close to the Fusion simulation.
 3. If you like, put a few drops of cutting fluid or WD-40 along the groove line now, with the door open and the spindle stopped.
 4. Close the door. Put your hand near **Pause**, and know where the **Power Switch** is.

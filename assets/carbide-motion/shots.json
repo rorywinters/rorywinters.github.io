@@ -1,0 +1,32 @@
+[
+ {
+  "file": "shots/job-info.png",
+  "label": "The Job Info screen (RUN tab): load a G-code file and home the machine here",
+  "where": "Whole Carbide Motion window, RUN tab",
+  "shows": "Position X/Y/Z 0.000, No file loaded, LOAD NEW FILE, INITIALIZE MACHINE, STOP",
+  "version": "Carbide Motion build 667",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/jog-position.png",
+  "label": "The Jog / Position screen (JOG tab): move the tool with the jog buttons and set zero",
+  "where": "Whole Carbide Motion window, JOG tab",
+  "shows": "Jog pad X/Y/Z, INCREMENT +/- (0.025 mm), SET ZERO, RAPID POSITION, PROBE, STOP",
+  "version": "Carbide Motion build 667",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/not-connected.png",
+  "label": "Carbide Motion when it first opens and no machine is plugged in or turned on",
+  "where": "Whole Carbide Motion window",
+  "shows": "CONNECT TO CUTTER (pale), SETUP NEW MACHINE, \"No machine found\"",
+  "version": "Carbide Motion build 667",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ }
+]

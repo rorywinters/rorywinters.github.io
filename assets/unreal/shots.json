@@ -150,6 +150,16 @@
   "used_in": []
  },
  {
+  "file": "shots/blueprint-add-actor-local-rotation-turn-speed.png",
+  "label": "Blueprint: Turn Speed multiplied into Add Actor Local Rotation (Yaw)",
+  "where": "Blueprint editor, Event Graph tab (middle of the window)",
+  "shows": "Unreal Blueprint: Turn Speed multiplied into Add Actor Local Rotation (Yaw)",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
   "file": "shots/blueprint-add-controller-yaw-input-node.png",
   "label": "Blueprint: IA_Turn to Add Controller Yaw Input",
   "where": "Blueprint Editor, Event Graph tab",
@@ -170,10 +180,70 @@
   "used_in": []
  },
  {
+  "file": "shots/blueprint-add-movement-input-forward-vector.png",
+  "label": "Blueprint: Branch into Add Movement Input with Get Actor Forward Vector, scale 1 and -1",
+  "where": "Blueprint editor, Event Graph tab (middle of the window)",
+  "shows": "Unreal Blueprint: Branch into Add Movement Input with Get Actor Forward Vector, scale 1 and -1",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
   "file": "shots/blueprint-add-movement-input-node.png",
   "label": "Blueprint: IA_Move to Add Movement Input with forward vector",
   "where": "Blueprint Editor, Event Graph tab",
   "shows": "Blueprint: IA_Move to Add Movement Input with forward vector",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/blueprint-ball-graph-wide.png",
+  "label": "Blueprint: wider ball-spawning graph",
+  "where": "Blueprint editor, Event Graph tab (middle of the window)",
+  "shows": "Unreal Blueprint: wider ball-spawning graph",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/blueprint-class-defaults-details.png",
+  "label": "Blueprint editor Class Defaults: Details list (pawn, camera, input settings)",
+  "where": "Blueprint editor, Event Graph tab (middle of the window)",
+  "shows": "Unreal Blueprint editor Class Defaults: Details list (pawn, camera, input settings)",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/blueprint-editor-content-drawer-open.png",
+  "label": "Blueprint editor with Content Drawer open showing input asset icons",
+  "where": "Blueprint editor, Event Graph tab (middle of the window)",
+  "shows": "Unreal Blueprint editor with Content Drawer open showing input asset icons",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/blueprint-editor-event-graph-cube-robot.png",
+  "label": "Blueprint editor, BP_CubeRobotRW Event Graph with grey starter events, Components and My Blueprint panels",
+  "where": "Blueprint editor, Event Graph tab (middle of the window)",
+  "shows": "Unreal Blueprint editor, BP_CubeRobotRW Event Graph with grey starter events, Components and My Blueprint panels",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/blueprint-editor-hit-graph-full-window.png",
+  "label": "Blueprint editor full window with hit/impulse graph",
+  "where": "Blueprint editor, Event Graph tab (middle of the window)",
+  "shows": "Unreal Blueprint editor full window with hit/impulse graph",
   "version": "Unreal Engine 5",
   "added": "2026-12-08",
   "label_from": "rory-chat",
@@ -190,6 +260,96 @@
   "used_in": []
  },
  {
+  "file": "shots/blueprint-event-tick-is-input-key-down-sequence.png",
+  "label": "Blueprint: Event Tick to Sequence to four Is Input Key Down (W A S D)",
+  "where": "Blueprint editor, Event Graph tab (middle of the window)",
+  "shows": "Blueprint: Event Tick to Sequence to four Is Input Key Down (W A S D)",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/blueprint-event-tick-sequence.png",
+  "label": "Blueprint close-up: Event Tick into Sequence (Then 0-3, Add pin)",
+  "where": "Blueprint editor, Event Graph tab (middle of the window)",
+  "shows": "Unreal Blueprint close-up: Event Tick into Sequence (Then 0-3, Add pin)",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/blueprint-get-actor-location-z-check-set-location.png",
+  "label": "Blueprint: Get Actor Location, Z check, Set Actor Location (respawn)",
+  "where": "Blueprint editor, Event Graph tab (middle of the window)",
+  "shows": "Unreal Blueprint: Get Actor Location, Z check, Set Actor Location (respawn)",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/blueprint-is-input-key-down-branches.png",
+  "label": "Blueprint: Get Player Controller, Is Input Key Down into Branches",
+  "where": "Blueprint editor, Event Graph tab (middle of the window)",
+  "shows": "Unreal Blueprint: Get Player Controller, Is Input Key Down into Branches",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/blueprint-is-simulating-physics-branch-impulse.png",
+  "label": "Blueprint: On Component Hit, Is Simulating Physics, Branch, Add Impulse",
+  "where": "Blueprint editor, Event Graph tab (middle of the window)",
+  "shows": "Unreal Blueprint: On Component Hit, Is Simulating Physics, Branch, Add Impulse",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/blueprint-on-component-hit-add-impulse.png",
+  "label": "Blueprint: On Component Hit, Get Actor Forward Vector x 500, Add Impulse",
+  "where": "Blueprint editor, Event Graph tab (middle of the window)",
+  "shows": "Unreal Blueprint: On Component Hit, Get Actor Forward Vector x 500, Add Impulse",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/blueprint-on-hit-break-hit-result-impulse.png",
+  "label": "Blueprint: On Component Hit, Break Hit Result, Normal x -500 into Add Impulse",
+  "where": "Blueprint editor, Event Graph tab (middle of the window)",
+  "shows": "Unreal Blueprint: On Component Hit, Break Hit Result, Normal x -500 into Add Impulse",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/blueprint-set-timer-spawn-ball-random-float.png",
+  "label": "Blueprint: BeginPlay, Set Timer by Event, SpawnBallEvent, Random Float in Range, SpawnActor",
+  "where": "Blueprint editor, Event Graph tab (middle of the window)",
+  "shows": "Unreal Blueprint: BeginPlay, Set Timer by Event, SpawnBallEvent, Random Float in Range, SpawnActor",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/blueprint-simulating-event-graph.png",
+  "label": "Blueprint editor while simulating (orange SIMULATING border)",
+  "where": "Blueprint editor, Event Graph tab (middle of the window)",
+  "shows": "Unreal Blueprint editor while simulating (orange SIMULATING border)",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
   "file": "shots/blueprint-tick-sequence-branch-move.png",
   "label": "Event Tick, Sequence, Branch, Is Input Key Down W, Add Movement Input",
   "where": "Blueprint Editor, Event Graph tab",
@@ -200,10 +360,60 @@
   "used_in": []
  },
  {
+  "file": "shots/blueprint-wasd-branches-graph.png",
+  "label": "Blueprint: WASD graph with Branch nodes",
+  "where": "Blueprint editor, Event Graph tab (middle of the window)",
+  "shows": "Unreal Blueprint: WASD graph with Branch nodes",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/blueprint-wasd-graph-full-window.png",
+  "label": "Blueprint editor: full WASD movement graph",
+  "where": "Blueprint editor, Event Graph tab (middle of the window)",
+  "shows": "Unreal Blueprint editor: full WASD movement graph",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
   "file": "shots/blueprint-wasd-key-down-full-graph.png",
   "label": "Full WASD key down graph",
   "where": "Blueprint Editor, Event Graph tab",
   "shows": "Full WASD key down graph",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/blueprint-wasd-move-rotate-nodes-speed.png",
+  "label": "Blueprint: WASD graph with speed variable nodes",
+  "where": "Blueprint editor, Event Graph tab (middle of the window)",
+  "shows": "Unreal Blueprint: WASD graph with speed variable nodes",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/blueprint-wasd-move-rotate-nodes.png",
+  "label": "Blueprint: Event Tick, Sequence, Is Input Key Down, Add Actor Local Offset/Rotation",
+  "where": "Blueprint editor, Event Graph tab (middle of the window)",
+  "shows": "Unreal Blueprint: Event Tick, Sequence, Is Input Key Down, Add Actor Local Offset/Rotation",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/blueprint-wasd-movement-input-graph.png",
+  "label": "Blueprint: full WASD graph using Add Movement Input and Add Actor Local Rotation",
+  "where": "Blueprint editor, Event Graph tab (middle of the window)",
+  "shows": "Unreal Blueprint: full WASD graph using Add Movement Input and Add Actor Local Rotation",
   "version": "Unreal Engine 5",
   "added": "2026-12-08",
   "label_from": "rory-chat",
@@ -472,6 +682,16 @@
   ]
  },
  {
+  "file": "shots/components-panel-spring-arm-camera-floating-pawn.png",
+  "label": "Components panel: BP_Robot, Cube, SpringArm, Camera, FloatingPawnMovement selected",
+  "where": "Components panel, top-left of the Blueprint editor",
+  "shows": "Unreal Components panel: BP_Robot, Cube, SpringArm, Camera, FloatingPawnMovement selected",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
   "file": "shots/console-variables-engine-search.png",
   "label": "Console variables window searched engine",
   "where": "Window → Console Variables",
@@ -619,6 +839,26 @@
   "used_in": []
  },
  {
+  "file": "shots/editor-empty-level-wide.png",
+  "label": "Editor wide shot, nearly empty level",
+  "where": "Level editor viewport (middle of the Unreal window)",
+  "shows": "Unreal editor wide shot, nearly empty level",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/editor-full-window-dark-panels.png",
+  "label": "Full Unreal 5 editor, details/outliner panels",
+  "where": "Level editor viewport (middle of the Unreal window)",
+  "shows": "Full Unreal 5 editor, details/outliner panels",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
   "file": "shots/engine-5-8-launcher-sample-games.png",
   "label": "Unreal Engine 5.8 start panel with Stack O Bot and sample games",
   "where": "Unreal Engine start panel (Project Browser)",
@@ -679,6 +919,16 @@
   "used_in": []
  },
  {
+  "file": "shots/fab-add-to-project-dialog.png",
+  "label": "Fab in the Epic launcher: Select the Project to Add the Asset to (no compatible projects)",
+  "where": "Epic Games Launcher → Fab Library → Add to Project",
+  "shows": "Fab in the Epic launcher: Select the Project to Add the Asset to (no compatible projects)",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
   "file": "shots/glowing-beacon-sphere.png",
   "label": "Unreal glowing orange beacon sphere",
   "where": "Level editor viewport",
@@ -709,10 +959,30 @@
   "used_in": []
  },
  {
+  "file": "shots/imc-add-mapping-pick-ia-move.png",
+  "label": "IMC_RobotRW: mapping drop-down open, choosing IA_MoveRW",
+  "where": "Double-click the Input Mapping Context in the Content Drawer; Details panel",
+  "shows": "Unreal IMC_RobotRW: mapping drop-down open, choosing IA_MoveRW",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
   "file": "shots/imc-move-turn-negate-mappings.png",
   "label": "IMC mappings IA_Move W S, IA_Turn D A negate",
   "where": "Input Mapping Context window (double-click the IMC file in the Content Browser)",
   "shows": "IMC mappings IA_Move W S, IA_Turn D A negate",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/imc-robot-rw-mappings-empty.png",
+  "label": "Input Mapping Context IMC_RobotRW: Mappings list with + button, before adding",
+  "where": "Double-click the Input Mapping Context in the Content Drawer; Details panel",
+  "shows": "Unreal Input Mapping Context IMC_RobotRW: Mappings list with + button, before adding",
   "version": "Unreal Engine 5",
   "added": "2026-12-08",
   "label_from": "rory-chat",
@@ -898,6 +1168,16 @@
   ]
  },
  {
+  "file": "shots/input-action-ia-move-rw-details.png",
+  "label": "Input Action IA_MoveRW Details: Value Type Digital (bool), Triggers, Modifiers",
+  "where": "Double-click the Input Action in the Content Drawer; Details panel",
+  "shows": "Unreal Input Action IA_MoveRW Details: Value Type Digital (bool), Triggers, Modifiers",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
   "file": "shots/landscape-mode-new-landscape.png",
   "label": "Landscape mode: Create New, Fill World, Create",
   "where": "Selection Mode → Landscape (left panel)",
@@ -958,6 +1238,16 @@
   "used_in": []
  },
  {
+  "file": "shots/level-green-wedge-robot.png",
+  "label": "Level: green wedge robot, Details panel",
+  "where": "Level editor viewport (middle of the Unreal window)",
+  "shows": "Unreal level: green wedge robot, Details panel",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
   "file": "shots/level-octagon-ground-brush.png",
   "label": "Unreal level with octagon ground brush, Place Actors geometry",
   "where": "Level editor, the main window",
@@ -972,6 +1262,56 @@
   "label": "Unreal level editor, robot brush selected with gizmo, Place Actors geometry",
   "where": "Level editor, the main window",
   "shows": "Unreal level editor, robot brush selected with gizmo, Place Actors geometry",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/level-robot-closeup-selected.png",
+  "label": "Level: blue robot close-up, selected",
+  "where": "Level editor viewport (middle of the Unreal window)",
+  "shows": "Unreal level: blue robot close-up, selected",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/level-robot-gizmo-camera-preview.png",
+  "label": "Level: robot with move gizmo, camera preview window, Place Actors panel",
+  "where": "Level editor viewport (middle of the Unreal window)",
+  "shows": "Unreal level: robot with move gizmo, camera preview window, Place Actors panel",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/level-sumo-ring-camera-preview.png",
+  "label": "Level: white sumo ring on checker floor with camera preview",
+  "where": "Level editor viewport (middle of the Unreal window)",
+  "shows": "Unreal level: white sumo ring on checker floor with camera preview",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/level-sumo-ring-selected.png",
+  "label": "Level: black sumo ring with white edge, selected",
+  "where": "Level editor viewport (middle of the Unreal window)",
+  "shows": "Unreal level: black sumo ring with white edge, selected",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/level-viewport-sky-checker-floor.png",
+  "label": "Level viewport, sky and checker floor, camera preview",
+  "where": "Level editor viewport (middle of the Unreal window)",
+  "shows": "Unreal 5 level viewport, sky and checker floor, camera preview",
   "version": "Unreal Engine 5",
   "added": "2026-12-08",
   "label_from": "rory-chat",
@@ -1044,6 +1384,16 @@
   ]
  },
  {
+  "file": "shots/mannequin-green-floor.png",
+  "label": "Mannequin standing on a green floor",
+  "where": "Whole window",
+  "shows": "Unreal mannequin standing on a green floor",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
   "file": "shots/mapharvest-demo-level-barrel.png",
   "label": "MapHarvest demo farm level, barrel selected",
   "where": "Level editor viewport",
@@ -1086,10 +1436,40 @@
   ]
  },
  {
+  "file": "shots/material-editor-sphere-preview.png",
+  "label": "Material editor: sphere preview, material output node, Details",
+  "where": "Double-click a material in the Content Drawer",
+  "shows": "Unreal Material editor: sphere preview, material output node, Details",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/message-log-accessed-none-errors.png",
+  "label": "Message Log: Blueprint Runtime Error \"Accessed None\" list",
+  "where": "Message Log window that opens after you press Play or Simulate",
+  "shows": "Unreal Message Log: Blueprint Runtime Error \"Accessed None\" list",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
   "file": "shots/message-log-pie.png",
   "label": "Unreal Message Log after Play in Editor",
   "where": "Window → Message Log",
   "shows": "Unreal Message Log after Play in Editor",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/message-log-simulate-physics-warnings.png",
+  "label": "Message Log: warnings that the floor needs Simulate Physics",
+  "where": "Message Log window that opens after you press Play or Simulate",
+  "shows": "Unreal Message Log: warnings that the floor needs Simulate Physics",
   "version": "Unreal Engine 5",
   "added": "2026-12-08",
   "label_from": "rory-chat",
@@ -1192,6 +1572,26 @@
   "used_in": [
    "unreal/city-from-blender/"
   ]
+ },
+ {
+  "file": "shots/project-settings-engine-input-full.png",
+  "label": "Project Settings > Engine - Input, full list",
+  "where": "Edit → Project Settings window (Engine → Input)",
+  "shows": "Unreal Project Settings > Engine - Input, full list",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/project-settings-engine-input.png",
+  "label": "Project Settings > Engine - Input (Enhanced Input defaults)",
+  "where": "Edit → Project Settings window (Engine → Input)",
+  "shows": "Unreal Project Settings > Engine - Input (Enhanced Input defaults)",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
  },
  {
   "file": "shots/quick-add-shapes-cube-sphere-cylinder.png",
@@ -1324,6 +1724,16 @@
   "label": "Full Unreal static mesh editor window with collision and convex decomposition settings",
   "where": "Static Mesh editor (double-click a mesh in the Content Browser)",
   "shows": "Full Unreal static mesh editor window with collision and convex decomposition settings",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/third-person-character-green-level.png",
+  "label": "Editor: third-person character on green level, camera preview",
+  "where": "Level editor viewport (middle of the Unreal window)",
+  "shows": "Unreal editor: third-person character on green level, camera preview",
   "version": "Unreal Engine 5",
   "added": "2026-12-08",
   "label_from": "rory-chat",

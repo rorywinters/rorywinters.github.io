@@ -27,7 +27,7 @@ You set up a computer to run the Carbide 3D Nomad 3: install Carbide Motion, tel
 | **Machine Setup Wizard** | A set of screens in Carbide Motion that asks which machine you have and saves the answers. |
 | **Spindle** | The motor that spins the cutter. The Nomad 3 has its own built-in spindle. |
 | **Configuration** | The saved settings that tell Carbide Motion which machine it is talking to. |
-| **Connect to Cutter** | The button that opens the USB link between Carbide Motion and the machine. |
+| **Connect to Cutter** ![CONNECT TO CUTTER button: green](../../assets/carbide-motion/icon-connect-to-cutter.png) | The button that opens the USB link between Carbide Motion and the machine. |
 | **Homing** | The machine moves until it touches its limit switches, so it knows exactly where it is. On the Nomad 3, home is the back right corner. |
 
 ### Colour key
@@ -44,17 +44,17 @@ The machine type, **Nomad 3** (2B and 2D), is red: picking a Shapeoko or another
 
 | Thing | Where on the screen |
 | --- | --- |
-| **Setup New Machine** | Carbide Motion start screen: green button at the bottom middle |
-| **Connect to Cutter** | Carbide Motion start screen: light green button in the middle |
+| **Setup New Machine** ![SETUP NEW MACHINE button: green](../../assets/carbide-motion/icon-setup-new-machine.png) | Carbide Motion start screen: green button at the bottom middle |
+| **Connect to Cutter** ![CONNECT TO CUTTER button: green](../../assets/carbide-motion/icon-connect-to-cutter.png) | Carbide Motion start screen: light green button in the middle |
 | **Next** / **Cancel** | Machine Setup Wizard: bottom right of every page |
 | **Back arrow** ← | Machine Setup Wizard: top left, beside the words Machine Setup Wizard |
 | **Machine list** | Machine Setup Wizard, power-up page: drop-down box at the top |
 | **Connect to Machine**, **Download**, **Initialize Machine**, **Save Changes** | Machine Setup Wizard: middle of their pages |
 | **Finish** | Machine Setup Wizard, last page: bottom right, where Next was |
-| **RUN** / **SETTINGS** | Carbide Motion: green bar along the top, right side |
-| **Position** and **STOP** | Job Info screen: left side, STOP in red at the bottom left |
-| **LOAD NEW FILE** / **INITIALIZE MACHINE** | Job Info screen: middle, green and yellow |
-| **JOG** | Green bar along the top, between RUN and SETTINGS. Only shows after homing |
+| **RUN** ![RUN tab in the green top bar](../../assets/carbide-motion/icon-tab-run.png) / **SETTINGS** ![SETTINGS tab in the green top bar](../../assets/carbide-motion/icon-tab-settings.png) | Carbide Motion: green bar along the top, right side |
+| **Position** and **STOP** ![STOP button: red](../../assets/carbide-motion/icon-stop.png) | Job Info screen: left side, STOP in red at the bottom left |
+| **LOAD NEW FILE** ![LOAD NEW FILE button: green](../../assets/carbide-motion/icon-load-new-file.png) / **INITIALIZE MACHINE** ![INITIALIZE MACHINE button: yellow](../../assets/carbide-motion/icon-initialize-machine.png) | Job Info screen: middle, green and yellow |
+| **JOG** ![JOG tab in the green top bar](../../assets/carbide-motion/icon-tab-jog.png) | Green bar along the top, between RUN and SETTINGS. Only shows after homing |
 
 If the wizard window disappears, it is usually hidden behind the main Carbide Motion window. Click it on the Windows taskbar (bottom of the screen) to bring it back.
 
@@ -116,7 +116,7 @@ Jog | JOG · keys 1–4 = smallest to biggest step | Arrows · Page Up/Down · t
 
 @figure cm-not-connected.png The Carbide Motion 667 start screen. Connect to Cutter (middle) is pale because no machine is set up yet. Setup New Machine is the darker green button at the bottom.
 
-2. Click **Setup New Machine** (green button, bottom middle). The **Machine Setup Wizard** window opens on the **Introduction** page.
+2. Click **Setup New Machine** ![SETUP NEW MACHINE button: green](../../assets/carbide-motion/icon-setup-new-machine.png) (green button, bottom middle). The **Machine Setup Wizard** window opens on the **Introduction** page.
 
 @figure wizard-introduction.png The Introduction page. Your answers are saved as you go, page by page.
 
@@ -237,43 +237,43 @@ The **Set Machine Options** page only changes how Carbide Motion looks. Nothing 
 | **Initialize Machine** | Red: the machine moves |
 | Home position | Back right corner |
 
-The **Job Info** screen is Carbide Motion's main screen once it is connected. You see it after the wizard, and every class after **Connect to Cutter**.
+The **Job Info** screen is Carbide Motion's main screen once it is connected. You see it after the wizard, and every class after **Connect to Cutter** ![CONNECT TO CUTTER button: green](../../assets/carbide-motion/icon-connect-to-cutter.png).
 
 @figure cm-job-info.png The Job Info screen. Position (left) shows X, Y and Z, with the units underneath. STOP (red, bottom left) stops the machine. LOAD NEW FILE and INITIALIZE MACHINE are in the middle.
 
-1. Look at the screen: **Position** (left side) shows **X**, **Y** and **Z**, with the units under them. The big red **STOP** button (bottom left) stops the machine. **No file loaded** sits above the two buttons in the middle.
+1. Look at the screen: **Position** (left side) shows **X**, **Y** and **Z**, with the units under them. The big red **STOP** ![STOP button: red](../../assets/carbide-motion/icon-stop.png) button (bottom left) stops the machine. **No file loaded** sits above the two buttons in the middle.
 2. Check the door is shut and nothing is in the bed.
-3. Click **INITIALIZE MACHINE** (yellow, middle). The Nomad homes to the back right corner and stops. Keep your hands out while it moves.
-4. When it stops, a new **JOG** tab appears in the green bar along the top, between **RUN** and **SETTINGS**. It only shows once the machine is homed.
+3. Click **INITIALIZE MACHINE** ![INITIALIZE MACHINE button: yellow](../../assets/carbide-motion/icon-initialize-machine.png) (yellow, middle). The Nomad homes to the back right corner and stops. Keep your hands out while it moves.
+4. When it stops, a new **JOG** ![JOG tab in the green top bar](../../assets/carbide-motion/icon-tab-jog.png) tab appears in the green bar along the top, between **RUN** ![RUN tab in the green top bar](../../assets/carbide-motion/icon-tab-run.png) and **SETTINGS** ![SETTINGS tab in the green top bar](../../assets/carbide-motion/icon-tab-settings.png). It only shows once the machine is homed.
 
 **Every class after this one,** the wizard is already done:
 
-1. Turn on the Nomad, open **Carbide Motion**, and click **Connect to Cutter** (middle of the start screen).
-2. The **Job Info** screen opens. Click **INITIALIZE MACHINE** before anything else.
+1. Turn on the Nomad, open **Carbide Motion**, and click **Connect to Cutter** ![CONNECT TO CUTTER button: green](../../assets/carbide-motion/icon-connect-to-cutter.png) (middle of the start screen).
+2. The **Job Info** screen opens. Click **INITIALIZE MACHINE** ![INITIALIZE MACHINE button: yellow](../../assets/carbide-motion/icon-initialize-machine.png) before anything else.
 
 - [ ] Carbide Motion shows the **Job Info** screen with **No file loaded**
 - [ ] The Nomad homed to the back right corner and stopped
-- [ ] **JOG** now shows in the top bar
-- [ ] You know where **STOP** is
+- [ ] **JOG** ![JOG tab in the green top bar](../../assets/carbide-motion/icon-tab-jog.png) now shows in the top bar
+- [ ] You know where **STOP** ![STOP button: red](../../assets/carbide-motion/icon-stop.png) is
 
 ## Extra · Finished early?
 
 Optional.
 
-**Try jogging:** click **JOG** (top bar). The **Jog / Position** screen opens. Click once on an empty part of the screen so the keys go to Carbide Motion.
+**Try jogging:** click **JOG** ![JOG tab in the green top bar](../../assets/carbide-motion/icon-tab-jog.png) (top bar). The **Jog / Position** screen opens. Click once on an empty part of the screen so the keys go to Carbide Motion.
 
 | Key | Does |
 | --- | --- |
-| **1 2 3 4** | Step size: **1** is the smallest step, **4** the biggest. The size shows between **INCREMENT +** and **INCREMENT -** (right side), which do the same job |
-| **←** / **→** | X: **←** moves left, **→** moves right (same as **X-** / **X+**) |
-| **↑** / **↓** | Y: **↑** moves away from the front of the machine, **↓** toward the front (same as **Y+** / **Y-**) |
-| **Page Up** / **Page Down** | Z: up and down (same as **Z+** / **Z-**) |
+| **1 2 3 4** | Step size: **1** is the smallest step, **4** the biggest. The size shows between **INCREMENT +** ![INCREMENT + button: green](../../assets/carbide-motion/icon-increment-plus.png) and **INCREMENT -** ![INCREMENT - button: green](../../assets/carbide-motion/icon-increment-minus.png) (right side), which do the same job |
+| **←** / **→** | X: **←** moves left, **→** moves right (same as **X-** ![X- jog button: green square](../../assets/carbide-motion/icon-jog-x-minus.png) / **X+** ![X+ jog button: green square](../../assets/carbide-motion/icon-jog-x-plus.png)) |
+| **↑** / **↓** | Y: **↑** moves away from the front of the machine, **↓** toward the front (same as **Y+** ![Y+ jog button: green square](../../assets/carbide-motion/icon-jog-y-plus.png) / **Y-** ![Y- jog button: green square](../../assets/carbide-motion/icon-jog-y-minus.png)) |
+| **Page Up** / **Page Down** | Z: up and down (same as **Z+** ![Z+ jog button: green square](../../assets/carbide-motion/icon-jog-z-plus.png) / **Z-** ![Z- jog button: green square](../../assets/carbide-motion/icon-jog-z-minus.png)) |
 
 1. Press **3**. Watch the step size change on the right.
 2. Press **←** three times. The spindle moves left a little each time, and **X** under **Position** changes by the step size.
 3. Press **↓** three times. The spindle moves toward you.
 4. Press **Page Down** once, then **Page Up** once. The spindle goes down and back up.
-5. Click **RUN** (top bar), then **INITIALIZE MACHINE** to send it home again.
+5. Click **RUN** ![RUN tab in the green top bar](../../assets/carbide-motion/icon-tab-run.png) (top bar), then **INITIALIZE MACHINE** ![INITIALIZE MACHINE button: yellow](../../assets/carbide-motion/icon-initialize-machine.png) to send it home again.
 
 @figure cm-jog-position.png The Jog / Position screen after homing. The numbers under Position are measured from home, so they are negative. SET ZERO, RAPID POSITION and PROBE along the bottom are for later lessons.
 
@@ -282,9 +282,9 @@ Optional.
 | Problem | Fix |
 | --- | --- |
 | No **Connection Established** in the wizard | Check the Power Switch is on and the USB cable is pushed in at both ends, then click **Connect to Machine** again. |
-| **Connect to Cutter** stays pale, or **No machine found** | Check the Power Switch is on and the USB cable is pushed in at both ends. Try another USB port, then click Connect to Cutter again. |
-| Wrong machine picked in the wizard | Click **Setup New Machine** again and start over, picking **Nomad 3**. |
+| **Connect to Cutter** ![CONNECT TO CUTTER button: green](../../assets/carbide-motion/icon-connect-to-cutter.png) stays pale, or **No machine found** | Check the Power Switch is on and the USB cable is pushed in at both ends. Try another USB port, then click Connect to Cutter again. |
+| Wrong machine picked in the wizard | Click **Setup New Machine** ![SETUP NEW MACHINE button: green](../../assets/carbide-motion/icon-setup-new-machine.png) again and start over, picking **Nomad 3**. |
 | The wizard window disappeared | It is behind the main window. Click it on the Windows taskbar. |
-| No **JOG** tab in the top bar | The machine isn't homed yet. Click **RUN**, then **INITIALIZE MACHINE**. |
+| No **JOG** ![JOG tab in the green top bar](../../assets/carbide-motion/icon-tab-jog.png) tab in the top bar | The machine isn't homed yet. Click **RUN** ![RUN tab in the green top bar](../../assets/carbide-motion/icon-tab-run.png), then **INITIALIZE MACHINE** ![INITIALIZE MACHINE button: yellow](../../assets/carbide-motion/icon-initialize-machine.png). |
 | "Please close machine door" or the screen says BUSY | The door is not fully shut, so the interlock holds the machine. Close the door firmly. |
 | The installer asks for an administrator password | Ask your teacher. |

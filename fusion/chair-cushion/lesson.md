@@ -33,7 +33,7 @@ You make the seat cushion for a formal chair: a soft, rounded 400 × 400 mm cush
 | **Origin** | The three starting planes (XY, XZ, YZ) and axes at the centre of every design. |
 | **Offset Plane** ![Offset Plane icon: a green and an orange plane](../../assets/fusion/icon-offset-plane.png) | A new flat plane made a set distance away from another plane, so you can sketch somewhere new. |
 | **Component** | A named part of a design. A chair is many components (cushion, legs, back) put together. |
-| **Appearance** | How a body looks on screen (fabric, leather, wood, plastic). It does not change its size or shape. |
+| **Appearance** ![Appearance icon: a colour wheel](../../assets/fusion/icon-appearance.png) | How a body looks on screen (fabric, leather, wood, plastic). It does not change its size or shape. |
 
 ### Colour key
 
@@ -51,7 +51,7 @@ This lesson has no red settings. The **400 mm** box sizes (2B) and the **40 mm**
 | --- | --- |
 | **Save** ![Save icon: a grey floppy disk](../../assets/fusion/icon-save.png) | Fusion: top-left bar, just right of the File menu |
 | **Browser** | Fusion: left side, under the toolbar. Document Settings, Origin, Bodies, Sketches, Construction |
-| **SOLID** tab | Fusion: toolbar along the top, DESIGN workspace. CREATE ▾ has **Create Form** ![Create Form icon: a purple box with a green plus](../../assets/fusion/icon-create-form.png) and **Extrude** ![Extrude icon: a blue box with an arrow pointing up](../../assets/fusion/icon-extrude.png). MODIFY ▾ has **Fillet** ![Fillet icon: a blue curved corner](../../assets/fusion/icon-fillet.png) and **Appearance**. CONSTRUCT ▾ has **Offset Plane** ![Offset Plane icon: a green and an orange plane](../../assets/fusion/icon-offset-plane.png) |
+| **SOLID** tab | Fusion: toolbar along the top, DESIGN workspace. CREATE ▾ has **Create Form** ![Create Form icon: a purple box with a green plus](../../assets/fusion/icon-create-form.png) and **Extrude** ![Extrude icon: a blue box with an arrow pointing up](../../assets/fusion/icon-extrude.png). MODIFY ▾ has **Fillet** ![Fillet icon: a blue curved corner](../../assets/fusion/icon-fillet.png) and **Appearance** ![Appearance icon: a colour wheel](../../assets/fusion/icon-appearance.png). CONSTRUCT ▾ has **Offset Plane** ![Offset Plane icon: a green and an orange plane](../../assets/fusion/icon-offset-plane.png) |
 | **FORM** tab | Fusion: toolbar, opens on its own after Create Form. Purple buttons. **Box** is the purple cube, 2nd button in CREATE. **FINISH FORM** is the green tick at the right end |
 | **Create Sketch** ![Create Sketch icon: a dashed sketch outline with a green plus](../../assets/fusion/icon-create-sketch.png) | Fusion: toolbar, left end of the SOLID tab |
 | **SKETCH** tab | Fusion: toolbar, opens on its own while you sketch. CREATE ▾ → Rectangle → 2-Point Rectangle ![Rectangle icon: a grey rectangle with two blue corner dots](../../assets/fusion/icon-rectangle.png) (shortcut R) · Sketch Dimension ![Sketch Dimension icon: a blue dimension line with arrows](../../assets/fusion/icon-sketch-dimension.png) (shortcut D) |
@@ -260,7 +260,7 @@ The chair will have many parts. Making each one a component with a clear name ke
 | Choice | Fabric (Light Brown), a cream fabric with a woven pattern |
 | Apply To | Bodies/Components |
 
-1. On the **SOLID** tab, open **MODIFY ▾** and choose **Appearance** (shortcut **A**). The **APPEARANCE** box opens on the right.
+1. On the **SOLID** tab, open **MODIFY ▾** and choose **Appearance** ![Appearance icon: a colour wheel](../../assets/fusion/icon-appearance.png) (shortcut **A**). The **APPEARANCE** box opens on the right.
 2. Under **Library**, click the small **▶** arrow beside **Fabric**. The fabrics show: Fabric (Grey), Fabric (Light Brown), Fabric (White) and a Leather folder.
 3. Drag **Fabric (Light Brown)** onto the cushion and let go. The cushion turns cream with a woven fabric pattern.
 4. Click **Close**. Then click **Save** ![Save icon: a grey floppy disk](../../assets/fusion/icon-save.png).
@@ -274,7 +274,7 @@ The chair will have many parts. Making each one a component with a clear name ke
 
 Optional.
 
-- **Try leather:** open **Appearance** again, open **Fabric → Leather** and drag **Leather - Weathered** onto the cushion. Which looks better on a formal chair? Put the one you like back before you save.
+- **Try leather:** open **Appearance** ![Appearance icon: a colour wheel](../../assets/fusion/icon-appearance.png) again, open **Fabric → Leather** and drag **Leather - Weathered** onto the cushion. Which looks better on a formal chair? Put the one you like back before you save.
 - **A softer edge:** on the **Timeline** (along the bottom), double-click the **Fillet** ![Fillet icon: a blue curved corner](../../assets/fusion/icon-fillet.png). Change **25** to `40` and click **OK**. Compare it with 25 mm, then choose one.
 
 ## Troubleshooting

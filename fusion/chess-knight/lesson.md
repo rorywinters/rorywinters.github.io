@@ -248,7 +248,7 @@ Orbit ![Orbit icon: a curved arrow around a blue dot](../../assets/fusion/icon-o
 
 Optional.
 
-- **Make it shine:** in the **Browser**, open **Bodies**, right-click the body and choose **Appearance**. Drag **Anodized Aluminum (Blue)** (or any metal) onto the knight and click **Close**. Then switch the workspace (top-left, **DESIGN ▾**) to **RENDER** to see it shiny, as in [Chess Pawn](../chess-pawn/).
+- **Make it shine:** in the **Browser**, open **Bodies**, right-click the body and choose **Appearance** ![Appearance icon: a colour wheel](../../assets/fusion/icon-appearance.png). Drag **Anodized Aluminum (Blue)** (or any metal) onto the knight and click **Close**. Then switch the workspace (top-left, **DESIGN ▾**) to **RENDER** to see it shiny, as in [Chess Pawn](../chess-pawn/).
 
 ## Troubleshooting
 

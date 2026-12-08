@@ -95,7 +95,7 @@ Chamfer | MODIFY ▾ → Chamfer · top outer edges 0.03 in | Then Suppress it o
 | Design name | Groove Block |
 
 1. Open Fusion. Check that the **workspace switcher** (far left of the toolbar) says **DESIGN**.
-2. Open the **File** menu and choose **New Design**. The **What do you want to design?** box opens.
+2. Open the **File** ![File icon: a grey page](../../assets/fusion/icon-file-menu.png) menu and choose **New Design**. The **What do you want to design?** box opens.
 3. Click **Part Design** (top-left card). It turns blue, and its settings show on the right.
 4. Click the **Unit System** list and choose **inch (in), ouncemass**. A tick appears beside it.
 

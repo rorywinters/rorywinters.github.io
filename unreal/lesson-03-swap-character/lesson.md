@@ -80,7 +80,7 @@ You add the character on the **Fab website**, then the **Epic Games Launcher** c
 | Age rating (under Details) | **Not Mature** |
 
 4. Click **Add to My Library**.
-5. Open the **Epic Games Launcher**. Click **Unreal Engine** (left side), then the **Library** tab (along the top), and scroll down to **Fab Library**. (Don't see it? Click the refresh arrow beside the search box.)
+5. Open the **Epic Games Launcher**. Click **Unreal Engine** ![Unreal Engine in the launcher: the Unreal logo and the words Unreal Engine](../../assets/unreal/icon-launcher-unreal-engine.png) (left side), then the **Library** ![Library tab: the word Library with a yellow line under it](../../assets/unreal/icon-launcher-library-tab.png) tab (along the top), and scroll down to **Fab Library**. (Don't see it? Click the refresh arrow beside the search box.)
 6. Click **Adventure Character**, then **Add to Project**. Click **CharacterSwap**, then **Add to Project** again. Wait for the download to finish (bottom-left of the Launcher).
 
 > **"No compatible user projects found"?** The character was made for an older Unreal, so the Launcher hides your 5.8 project. Tick **Show all projects** (top right), click **CharacterSwap**, pick the **newest version** in the box that appears under it, and click **Add to Project**.

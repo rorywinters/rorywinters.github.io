@@ -142,12 +142,12 @@ When you're done, **IMC_Robot** looks like this:
 | IA_Turn | A | Negate |
 
 1. In the Input folder, right-click, hover over **Input**, and choose **Input Mapping Context**. Name it **IMC_Robot** and double-click to open it.
-2. Under **Default Key Mappings**, click the **+** next to **Mappings**. Change the drop-down from **None** to **IA_Move**.
+2. Under **Default Key Mappings**, click the **+** ![Add Element button: a plus in a circle](../../assets/unreal/icon-details-array-add.png) next to **Mappings**. Change the drop-down from **None** to **IA_Move**.
 3. Click the small keyboard button under IA_Move and press **W**.
-4. Click the **+** next to IA_Move to add a second key, click its keyboard button, and press **S**.
-5. Click the **▶** arrow next to S to open it. Click the **+** next to **Modifiers** and choose **Negate**. This makes S go backward.
-6. Click the **+** next to Mappings again. Set the new slot to **IA_Turn** and give it the key **D**.
-7. Click the **+** next to IA_Turn, press **A**, open A with its **▶** arrow, and add a **Negate** modifier the same way. This makes A turn the other way.
+4. Click the **+** ![Add Element button: a plus in a circle](../../assets/unreal/icon-details-array-add.png) next to IA_Move to add a second key, click its keyboard button, and press **S**.
+5. Click the **▶** arrow next to S to open it. Click the **+** ![Add Element button: a plus in a circle](../../assets/unreal/icon-details-array-add.png) next to **Modifiers** and choose **Negate**. This makes S go backward.
+6. Click the **+** ![Add Element button: a plus in a circle](../../assets/unreal/icon-details-array-add.png) next to Mappings again. Set the new slot to **IA_Turn** and give it the key **D**.
+7. Click the **+** ![Add Element button: a plus in a circle](../../assets/unreal/icon-details-array-add.png) next to IA_Turn, press **A**, open A with its **▶** arrow, and add a **Negate** modifier the same way. This makes A turn the other way.
 8. Leave the X, Y and Z ticks as they are, and ignore Mapping Profile Overrides.
 9. Click the **Save** icon at the top left and close IMC_Robot.
 

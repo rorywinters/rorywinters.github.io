@@ -1,0 +1,287 @@
+[
+ {
+  "file": "icon-connect-to-cutter.png",
+  "name": "CONNECT TO CUTTER",
+  "what": "Connects Carbide Motion to the machine (pale until a machine is found)",
+  "where": "Middle of the Not Connected screen",
+  "menu": "Turn the machine on, then click it",
+  "version": "Carbide Motion build 667",
+  "shot": "shots/not-connected.png",
+  "box": [
+   693,
+   418,
+   289,
+   71
+  ]
+ },
+ {
+  "file": "icon-setup-new-machine.png",
+  "name": "SETUP NEW MACHINE",
+  "what": "Starts the Machine Setup Wizard",
+  "where": "Bottom of the Not Connected screen",
+  "menu": "Click it the first time on each computer",
+  "version": "Carbide Motion build 667",
+  "shot": "shots/not-connected.png",
+  "box": [
+   691,
+   1005,
+   293,
+   72
+  ]
+ },
+ {
+  "file": "icon-load-new-file.png",
+  "name": "LOAD NEW FILE",
+  "what": "Opens a G-code file (.nc) to run",
+  "where": "Job Info screen, right side",
+  "menu": "RUN tab → LOAD NEW FILE",
+  "version": "Carbide Motion build 667",
+  "shot": "shots/job-info.png",
+  "box": [
+   802,
+   370,
+   217,
+   71
+  ]
+ },
+ {
+  "file": "icon-initialize-machine.png",
+  "name": "INITIALIZE MACHINE",
+  "what": "Homes the machine so it knows where it is",
+  "where": "Job Info screen, right side",
+  "menu": "RUN tab → INITIALIZE MACHINE (door shut, hands clear)",
+  "version": "Carbide Motion build 667",
+  "shot": "shots/job-info.png",
+  "box": [
+   1030,
+   370,
+   278,
+   71
+  ]
+ },
+ {
+  "file": "icon-stop.png",
+  "name": "STOP",
+  "what": "Stops the machine",
+  "where": "Bottom-left of the Job Info and Jog screens",
+  "menu": "Click STOP (the Power Switch is the emergency stop)",
+  "version": "Carbide Motion build 667",
+  "shot": "shots/job-info.png",
+  "box": [
+   37,
+   795,
+   371,
+   70
+  ]
+ },
+ {
+  "file": "icon-jog-y-plus.png",
+  "name": "Y+",
+  "what": "Moves the tool towards the back",
+  "where": "Jog / Position screen, jog pad",
+  "menu": "JOG tab → Y+ (Shortcut: Up arrow)",
+  "version": "Carbide Motion build 667",
+  "shot": "shots/jog-position.png",
+  "box": [
+   702,
+   306,
+   105,
+   105
+  ]
+ },
+ {
+  "file": "icon-jog-z-plus.png",
+  "name": "Z+",
+  "what": "Moves the tool up",
+  "where": "Jog / Position screen, beside the jog pad",
+  "menu": "JOG tab → Z+",
+  "version": "Carbide Motion build 667",
+  "shot": "shots/jog-position.png",
+  "box": [
+   1052,
+   341,
+   105,
+   105
+  ]
+ },
+ {
+  "file": "icon-increment-plus.png",
+  "name": "INCREMENT +",
+  "what": "Makes each jog step bigger",
+  "where": "Jog / Position screen, right side",
+  "menu": "JOG tab → INCREMENT + (Shortcut: number keys 1 to 4)",
+  "version": "Carbide Motion build 667",
+  "shot": "shots/jog-position.png",
+  "box": [
+   1332,
+   374,
+   200,
+   72
+  ]
+ },
+ {
+  "file": "icon-jog-x-minus.png",
+  "name": "X-",
+  "what": "Moves the tool left",
+  "where": "Jog / Position screen, jog pad",
+  "menu": "JOG tab → X- (Shortcut: Left arrow)",
+  "version": "Carbide Motion build 667",
+  "shot": "shots/jog-position.png",
+  "box": [
+   562,
+   446,
+   105,
+   105
+  ]
+ },
+ {
+  "file": "icon-jog-x-plus.png",
+  "name": "X+",
+  "what": "Moves the tool right",
+  "where": "Jog / Position screen, jog pad",
+  "menu": "JOG tab → X+ (Shortcut: Right arrow)",
+  "version": "Carbide Motion build 667",
+  "shot": "shots/jog-position.png",
+  "box": [
+   842,
+   446,
+   105,
+   105
+  ]
+ },
+ {
+  "file": "icon-jog-z-minus.png",
+  "name": "Z-",
+  "what": "Moves the tool down",
+  "where": "Jog / Position screen, beside the jog pad",
+  "menu": "JOG tab → Z-",
+  "version": "Carbide Motion build 667",
+  "shot": "shots/jog-position.png",
+  "box": [
+   1052,
+   551,
+   105,
+   105
+  ]
+ },
+ {
+  "file": "icon-increment-minus.png",
+  "name": "INCREMENT -",
+  "what": "Makes each jog step smaller",
+  "where": "Jog / Position screen, right side",
+  "menu": "JOG tab → INCREMENT -",
+  "version": "Carbide Motion build 667",
+  "shot": "shots/jog-position.png",
+  "box": [
+   1332,
+   551,
+   200,
+   71
+  ]
+ },
+ {
+  "file": "icon-jog-y-minus.png",
+  "name": "Y-",
+  "what": "Moves the tool towards the front",
+  "where": "Jog / Position screen, jog pad",
+  "menu": "JOG tab → Y- (Shortcut: Down arrow)",
+  "version": "Carbide Motion build 667",
+  "shot": "shots/jog-position.png",
+  "box": [
+   702,
+   586,
+   105,
+   105
+  ]
+ },
+ {
+  "file": "icon-set-zero.png",
+  "name": "SET ZERO",
+  "what": "Sets the current tool position as zero for the job",
+  "where": "Jog / Position screen, bottom",
+  "menu": "JOG tab → SET ZERO",
+  "version": "Carbide Motion build 667",
+  "shot": "shots/jog-position.png",
+  "box": [
+   678,
+   859,
+   219,
+   71
+  ]
+ },
+ {
+  "file": "icon-rapid-position.png",
+  "name": "RAPID POSITION",
+  "what": "Moves quickly to a set spot (front, back, centre)",
+  "where": "Jog / Position screen, bottom",
+  "menu": "JOG tab → RAPID POSITION",
+  "version": "Carbide Motion build 667",
+  "shot": "shots/jog-position.png",
+  "box": [
+   932,
+   859,
+   231,
+   71
+  ]
+ },
+ {
+  "file": "icon-probe.png",
+  "name": "PROBE",
+  "what": "Finds the top or corner of the part with the probe",
+  "where": "Jog / Position screen, bottom",
+  "menu": "JOG tab → PROBE",
+  "version": "Carbide Motion build 667",
+  "shot": "shots/jog-position.png",
+  "box": [
+   1198,
+   859,
+   218,
+   71
+  ]
+ },
+ {
+  "file": "icon-tab-run.png",
+  "name": "RUN tab",
+  "what": "Shows the Job Info screen to load and run a file",
+  "where": "Green bar along the top",
+  "menu": "Click RUN",
+  "version": "Carbide Motion build 667",
+  "shot": "shots/jog-position.png",
+  "box": [
+   1135,
+   72,
+   80,
+   44
+  ]
+ },
+ {
+  "file": "icon-tab-jog.png",
+  "name": "JOG tab",
+  "what": "Shows the Jog / Position screen to move the machine",
+  "where": "Green bar along the top",
+  "menu": "Click JOG",
+  "version": "Carbide Motion build 667",
+  "shot": "shots/jog-position.png",
+  "box": [
+   1255,
+   72,
+   80,
+   44
+  ]
+ },
+ {
+  "file": "icon-tab-settings.png",
+  "name": "SETTINGS tab",
+  "what": "Shows the machine and program settings",
+  "where": "Green bar along the top",
+  "menu": "Click SETTINGS",
+  "version": "Carbide Motion build 667",
+  "shot": "shots/jog-position.png",
+  "box": [
+   1375,
+   72,
+   138,
+   44
+  ]
+ }
+]

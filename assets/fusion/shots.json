@@ -32,11 +32,31 @@
   "used_in": []
  },
  {
+  "file": "shots/application-bar-icons.png",
+  "label": "Top bar: Home, Show Data Panel, File, Save, Undo, Redo",
+  "where": "Application bar, top-left corner of the Fusion window",
+  "shows": "Fusion top bar: Home, Show Data Panel, File, Save, Undo, Redo",
+  "version": "Fusion (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
   "file": "shots/browser-document-settings-units-mm.png",
   "label": "Browser opened: Document Settings → Units: mm, g, plus Named Views and Origin",
   "where": "Top-left of the window",
   "shows": "Units: mm, g",
   "version": "Fusion (Dec 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/browser-document-settings.png",
+  "label": "Browser: (Unsaved), Document Settings, Units mm g, Part Design, Named Views, Origin",
+  "where": "Browser panel, left side of the Fusion window",
+  "shows": "Fusion Browser: (Unsaved), Document Settings, Units mm g, Part Design, Named Views, Origin",
+  "version": "Fusion (Nov 2026)",
   "added": "2026-12-08",
   "label_from": "rory-chat",
   "used_in": []
@@ -52,6 +72,26 @@
   "used_in": []
  },
  {
+  "file": "shots/configure-menu-open.png",
+  "label": "Configure menu: Configure, Display Configuration Table, Create Configuration Rules",
+  "where": "Toolbar along the top of the Fusion window (Solid tab); click the menu name",
+  "shows": "Fusion Configure menu: Configure, Display Configuration Table, Create Configuration Rules",
+  "version": "Fusion (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/construct-menu-open.png",
+  "label": "Construct menu: Offset Plane, Plane at Angle, Midplane, axes and points",
+  "where": "Toolbar along the top of the Fusion window (Solid tab); click the menu name",
+  "shows": "Fusion Construct menu: Offset Plane, Plane at Angle, Midplane, axes and points",
+  "version": "Fusion (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
   "file": "shots/create-menu-center-rectangle.png",
   "label": "SKETCH → CREATE menu → Rectangle → Center Rectangle highlighted",
   "where": "Top toolbar, CREATE menu",
@@ -62,11 +102,31 @@
   "used_in": []
  },
  {
+  "file": "shots/create-menu-open.png",
+  "label": "Solid > Create menu: Create Sketch, Extrude, Revolve, Sweep, Loft, Box, Cylinder, Sphere, Torus, Coil, Pipe, Pattern, Mirror...",
+  "where": "Toolbar along the top of the Fusion window (Solid tab); click the menu name",
+  "shows": "Fusion Solid > Create menu: Create Sketch, Extrude, Revolve, Sweep, Loft, Box, Cylinder, Sphere, Torus, Coil, Pipe, Pattern, Mirror...",
+  "version": "Fusion (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
   "file": "shots/create-menu-rectangle-submenu.png",
   "label": "SKETCH → CREATE menu with all sketch tools, Rectangle submenu open (2-Point, 3-Point, Center)",
   "where": "Top toolbar, CREATE menu",
   "shows": "2-Point Rectangle (R)",
   "version": "Fusion (Dec 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/design-toolbar-solid-tab.png",
+  "label": "Design toolbar strip, Solid tab (Create, Modify, Assemble, Construct, Inspect, Insert, Select)",
+  "where": "Toolbar along the top of the Fusion window",
+  "shows": "Fusion Design toolbar strip, Solid tab (Create, Modify, Assemble, Construct, Inspect, Insert, Select)",
+  "version": "Fusion (Nov 2026)",
   "added": "2026-12-08",
   "label_from": "rory-chat",
   "used_in": []
@@ -162,6 +222,16 @@
   "used_in": []
  },
  {
+  "file": "shots/inspect-menu-open.png",
+  "label": "Inspect menu: Measure, Interference, Zebra, Draft, Section Analysis, Center of Mass, Display Component Colors",
+  "where": "Toolbar along the top of the Fusion window (Solid tab); click the menu name",
+  "shows": "Fusion Inspect menu: Measure, Interference, Zebra, Draft, Section Analysis, Center of Mass, Display Component Colors",
+  "version": "Fusion (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
   "file": "shots/manufacture-milling-toolbar.png",
   "label": "The whole MANUFACTURE → MILLING toolbar strip",
   "where": "Top of the window in Manufacture",
@@ -177,6 +247,26 @@
   "where": "MANUFACTURE → MILLING → SETUP ▾",
   "shows": "",
   "version": "Fusion (Dec 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/modify-menu-open.png",
+  "label": "Solid > Modify menu: Press Pull, Fillet, Chamfer, Shell, Draft, Scale, Combine, Move/Copy, Align, Delete, Appearance...",
+  "where": "Toolbar along the top of the Fusion window (Solid tab); click the menu name",
+  "shows": "Fusion Solid > Modify menu: Press Pull, Fillet, Chamfer, Shell, Draft, Scale, Combine, Move/Copy, Align, Delete, Appearance...",
+  "version": "Fusion (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/navigation-bar-icons.png",
+  "label": "Navigation bar: Orbit, Look At, Pan, Zoom, Fit, Display Settings, Grid, Viewports",
+  "where": "Navigation bar, bottom middle of the Fusion window",
+  "shows": "Fusion navigation bar: Orbit, Look At, Pan, Zoom, Fit, Display Settings, Grid, Viewports",
+  "version": "Fusion (Nov 2026)",
   "added": "2026-12-08",
   "label_from": "rory-chat",
   "used_in": []
@@ -277,6 +367,26 @@
   "where": "Top toolbar, CREATE ▾",
   "shows": "",
   "version": "Fusion (Dec 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/viewcube-home-2.png",
+  "label": "ViewCube (Top/Front/Right) with Home button",
+  "where": "ViewCube, top-right corner of the Fusion window",
+  "shows": "Fusion ViewCube (Top/Front/Right) with Home button",
+  "version": "Fusion (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/workspace-menu.png",
+  "label": "Workspace menu: Design, Generative Design, Render, Animation, Simulation, Manufacture, Drawing, Electronics",
+  "where": "Toolbar along the top of the Fusion window (Solid tab); click the menu name",
+  "shows": "Fusion workspace menu: Design, Generative Design, Render, Animation, Simulation, Manufacture, Drawing, Electronics",
+  "version": "Fusion (Nov 2026)",
   "added": "2026-12-08",
   "label_from": "rory-chat",
   "used_in": []

@@ -32,7 +32,7 @@ The video starts (0:00 to 0:58) by saving the cube into a new project. You did t
 | Word | Meaning |
 | --- | --- |
 | **Fillet** ![Fillet icon: a blue curved corner](../../assets/fusion/icon-fillet.png) (on a body) | A rounded edge of a set radius. |
-| **Chamfer** | A flat, angled cut along an edge instead of a sharp corner. Machinists use it to "break" sharp edges. |
+| **Chamfer** ![Chamfer icon: a grey corner cut flat with a blue face](../../assets/fusion/icon-chamfer.png) | A flat, angled cut along an edge instead of a sharp corner. Machinists use it to "break" sharp edges. |
 | **Selection set** | A group of edges in one Fillet or Chamfer, with its own size. **+** starts a new set. |
 | **Version** | Each save keeps a numbered copy (v1, v2…) you can go back to. |
 | **Data Panel** | The list of your projects and designs in the Fusion cloud. |
@@ -55,7 +55,7 @@ The edit of the first sketch in 4B is amber: changing an early step changes ever
 | Thing | Where on the screen |
 | --- | --- |
 | Toolbar, Browser, Timeline, ViewCube, navigation bar | Same places as in [Fancy Cube 1](../fancy-cube-1/) |
-| **MODIFY ▾** menu (SOLID tab) | Toolbar, just right of CREATE ▾. Has **Fillet** ![Fillet icon: a blue curved corner](../../assets/fusion/icon-fillet.png) (Shortcut: F) and **Chamfer** |
+| **MODIFY ▾** menu (SOLID tab) | Toolbar, just right of CREATE ▾. Has **Fillet** ![Fillet icon: a blue curved corner](../../assets/fusion/icon-fillet.png) (Shortcut: F) and **Chamfer** ![Chamfer icon: a grey corner cut flat with a blue face](../../assets/fusion/icon-chamfer.png) |
 | **Show Data Panel** | Top-left corner of the window: the button made of nine small squares, left of the File menu |
 | **Save** ![Save icon: a grey floppy disk](../../assets/fusion/icon-save.png) | Top-left bar, just right of the File menu |
 | **New design (+)** | Right end of the design tabs along the top |
@@ -142,7 +142,7 @@ A **chamfer** is like a fillet, but it cuts a flat across the edge instead of ro
 | Distance | 0.5 mm |
 
 1. Click **Home** ![Home icon: a small white house](../../assets/fusion/icon-home.png) and orbit until you can see the triangle. Press **Esc** to stop orbiting.
-2. Open **MODIFY ▾** and choose **Chamfer**. The **Chamfer** box opens.
+2. Open **MODIFY ▾** and choose **Chamfer** ![Chamfer icon: a grey corner cut flat with a blue face](../../assets/fusion/icon-chamfer.png). The **Chamfer** ![Chamfer icon: a grey corner cut flat with a blue face](../../assets/fusion/icon-chamfer.png) box opens.
 3. Click the 3 edges around the front (flat) face of the triangle. Type **0.5** for **Distance**. The edges show a small flat.
 
 ### 2B · A second set for the triangle's sides

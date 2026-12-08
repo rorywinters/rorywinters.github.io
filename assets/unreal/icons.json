@@ -1434,5 +1434,81 @@
    17,
    22
   ]
+ },
+ {
+  "file": "icon-details-array-add.png",
+  "name": "Add Element (+)",
+  "what": "Adds a new slot to a list in the Details panel, e.g. a new key mapping",
+  "where": "Details panel, beside a list name such as Mappings",
+  "menu": "Click the + beside the list",
+  "version": "Unreal Engine 5",
+  "shot": "shots/imc-robot-rw-mappings-empty.png",
+  "box": [
+   177,
+   384,
+   32,
+   32
+  ]
+ },
+ {
+  "file": "icon-details-array-clear.png",
+  "name": "Remove All Elements (bin)",
+  "what": "Empties the whole list",
+  "where": "Details panel, beside a list name",
+  "menu": "Click the bin beside the list",
+  "version": "Unreal Engine 5",
+  "shot": "shots/imc-robot-rw-mappings-empty.png",
+  "box": [
+   223,
+   383,
+   30,
+   33
+  ]
+ },
+ {
+  "file": "icon-details-use-selected-asset.png",
+  "name": "Use Selected Asset",
+  "what": "Fills the box with the asset selected in the Content Drawer",
+  "where": "Details panel, beside an asset box",
+  "menu": "Select the asset in the Content Drawer, then click the arrow",
+  "version": "Unreal Engine 5",
+  "shot": "shots/imc-robot-rw-mappings-empty.png",
+  "box": [
+   464,
+   430,
+   33,
+   34
+  ]
+ },
+ {
+  "file": "icon-details-browse-to-asset.png",
+  "name": "Browse to Asset",
+  "what": "Shows the chosen asset in the Content Drawer",
+  "where": "Details panel, beside an asset box",
+  "menu": "Click the folder with the magnifying glass",
+  "version": "Unreal Engine 5",
+  "shot": "shots/imc-robot-rw-mappings-empty.png",
+  "box": [
+   510,
+   430,
+   34,
+   34
+  ]
+ },
+ {
+  "file": "icon-launcher-library-tab.png",
+  "name": "Library tab (Epic Games Launcher)",
+  "what": "Shows your installed engine versions, projects and Fab Library",
+  "where": "Epic Games Launcher, along the top after you click Unreal Engine",
+  "menu": "Unreal Engine (left side) → Library",
+  "version": "Unreal Engine 5"
+ },
+ {
+  "file": "icon-launcher-unreal-engine.png",
+  "name": "Unreal Engine (Epic Games Launcher)",
+  "what": "Opens the Unreal Engine section of the launcher",
+  "where": "Epic Games Launcher, left side",
+  "menu": "Click Unreal Engine",
+  "version": "Unreal Engine 5"
  }
 ]

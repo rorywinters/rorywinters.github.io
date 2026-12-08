@@ -20,6 +20,26 @@
   "used_in": []
  },
  {
+  "file": "shots/editor-scene-camera-preview.png",
+  "label": "Editor, Scene view with camera preview box",
+  "where": "Unity editor window",
+  "shows": "Unity 6 editor, Scene view with camera preview box",
+  "version": "Unity 6",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/editor-urp-sample-scene.png",
+  "label": "Editor, URP sample scene, Project panel and Inspector",
+  "where": "Unity editor window",
+  "shows": "Unity 6 editor, URP sample scene, Project panel and Inspector",
+  "version": "Unity 6",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
   "file": "shots/hub-editor-install-failed.png",
   "label": "Unity Hub: the editor install failed (try again or ask the teacher)",
   "where": "Unity Hub → Installs",
@@ -35,6 +55,16 @@
   "where": "Unity Hub → Installs",
   "shows": "",
   "version": "Unity 6 (6000.0.30f1)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/hub-install-editor-versions.png",
+  "label": "Hub Install Unity Editor: Unity 6.6, 6.3 LTS, 6.0 LTS with Install buttons",
+  "where": "Unity Hub window",
+  "shows": "Unity Hub Install Unity Editor: Unity 6.6, 6.3 LTS, 6.0 LTS with Install buttons",
+  "version": "Unity 6",
   "added": "2026-12-08",
   "label_from": "rory-chat",
   "used_in": []

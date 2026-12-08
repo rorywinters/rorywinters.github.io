@@ -991,5 +991,1115 @@
   "where": "MANUFACTURE → MILLING → MANAGE",
   "menu": "MANAGE ▾ → Tool Library",
   "version": "Fusion (Dec 2026)"
+ },
+ {
+  "file": "icon-loft.png",
+  "name": "Loft",
+  "what": "Makes a solid that blends between two or more profiles",
+  "where": "SOLID tab → CREATE menu",
+  "menu": "CREATE ▾ → Loft",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/create-menu-open.png",
+  "box": [
+   14,
+   263,
+   34,
+   34
+  ]
+ },
+ {
+  "file": "icon-rib.png",
+  "name": "Rib",
+  "what": "Adds a thin support wall from an open sketch line",
+  "where": "SOLID tab → CREATE menu",
+  "menu": "CREATE ▾ → Rib",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/create-menu-open.png",
+  "box": [
+   14,
+   298,
+   34,
+   34
+  ]
+ },
+ {
+  "file": "icon-web.png",
+  "name": "Web",
+  "what": "Adds a grid of thin support walls from sketch lines",
+  "where": "SOLID tab → CREATE menu",
+  "menu": "CREATE ▾ → Web",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/create-menu-open.png",
+  "box": [
+   14,
+   333,
+   34,
+   34
+  ]
+ },
+ {
+  "file": "icon-emboss.png",
+  "name": "Emboss",
+  "what": "Raises or cuts a sketch (text or a shape) onto a curved face",
+  "where": "SOLID tab → CREATE menu",
+  "menu": "CREATE ▾ → Emboss",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/create-menu-open.png",
+  "box": [
+   14,
+   368,
+   34,
+   34
+  ]
+ },
+ {
+  "file": "icon-thread.png",
+  "name": "Thread",
+  "what": "Adds a screw thread to a round face",
+  "where": "SOLID tab → CREATE menu",
+  "menu": "CREATE ▾ → Thread",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/create-menu-open.png",
+  "box": [
+   15,
+   439,
+   33,
+   34
+  ]
+ },
+ {
+  "file": "icon-box.png",
+  "name": "Box",
+  "what": "Makes a box body without drawing a sketch first",
+  "where": "SOLID tab → CREATE menu",
+  "menu": "CREATE ▾ → Box",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/create-menu-open.png",
+  "box": [
+   14,
+   476,
+   34,
+   34
+  ]
+ },
+ {
+  "file": "icon-cylinder.png",
+  "name": "Cylinder",
+  "what": "Makes a cylinder body without a sketch",
+  "where": "SOLID tab → CREATE menu",
+  "menu": "CREATE ▾ → Cylinder",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/create-menu-open.png",
+  "box": [
+   14,
+   511,
+   34,
+   34
+  ]
+ },
+ {
+  "file": "icon-sphere.png",
+  "name": "Sphere",
+  "what": "Makes a sphere body",
+  "where": "SOLID tab → CREATE menu",
+  "menu": "CREATE ▾ → Sphere",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/create-menu-open.png",
+  "box": [
+   14,
+   546,
+   34,
+   34
+  ]
+ },
+ {
+  "file": "icon-torus.png",
+  "name": "Torus",
+  "what": "Makes a ring (doughnut) body",
+  "where": "SOLID tab → CREATE menu",
+  "menu": "CREATE ▾ → Torus",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/create-menu-open.png",
+  "box": [
+   14,
+   584,
+   34,
+   28
+  ]
+ },
+ {
+  "file": "icon-coil.png",
+  "name": "Coil",
+  "what": "Makes a spring or coil shape",
+  "where": "SOLID tab → CREATE menu",
+  "menu": "CREATE ▾ → Coil",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/create-menu-open.png",
+  "box": [
+   17,
+   616,
+   28,
+   34
+  ]
+ },
+ {
+  "file": "icon-pipe.png",
+  "name": "Pipe",
+  "what": "Makes a tube that follows a path",
+  "where": "SOLID tab → CREATE menu",
+  "menu": "CREATE ▾ → Pipe",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/create-menu-open.png",
+  "box": [
+   15,
+   657,
+   32,
+   22
+  ]
+ },
+ {
+  "file": "icon-thicken.png",
+  "name": "Thicken",
+  "what": "Gives a surface a thickness so it becomes a solid",
+  "where": "SOLID tab → CREATE menu",
+  "menu": "CREATE ▾ → Thicken",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/create-menu-open.png",
+  "box": [
+   14,
+   762,
+   33,
+   30
+  ]
+ },
+ {
+  "file": "icon-boundary-fill.png",
+  "name": "Boundary Fill",
+  "what": "Makes a solid from the space closed in by surfaces and planes",
+  "where": "SOLID tab → CREATE menu",
+  "menu": "CREATE ▾ → Boundary Fill",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/create-menu-open.png",
+  "box": [
+   14,
+   795,
+   34,
+   34
+  ]
+ },
+ {
+  "file": "icon-create-base-feature.png",
+  "name": "Create Base Feature",
+  "what": "Starts a direct-edit area that the timeline does not track",
+  "where": "SOLID tab → CREATE menu",
+  "menu": "CREATE ▾ → Create Base Feature",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/create-menu-open.png",
+  "box": [
+   14,
+   831,
+   32,
+   33
+  ]
+ },
+ {
+  "file": "icon-joint-origin.png",
+  "name": "Joint Origin",
+  "what": "Places a point that joints can snap to",
+  "where": "SOLID tab → CREATE menu",
+  "menu": "CREATE ▾ → Joint Origin",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/create-menu-open.png",
+  "box": [
+   14,
+   901,
+   34,
+   34
+  ]
+ },
+ {
+  "file": "icon-chamfer.png",
+  "name": "Chamfer",
+  "what": "Cuts a sloped flat bevel on an edge",
+  "where": "SOLID tab → MODIFY menu",
+  "menu": "MODIFY ▾ → Chamfer",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/modify-menu-open.png",
+  "box": [
+   13,
+   83,
+   33,
+   34
+  ]
+ },
+ {
+  "file": "icon-draft.png",
+  "name": "Draft",
+  "what": "Tilts faces a few degrees so a part can come out of a mould",
+  "where": "SOLID tab → MODIFY menu",
+  "menu": "MODIFY ▾ → Draft",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/modify-menu-open.png",
+  "box": [
+   13,
+   155,
+   33,
+   30
+  ]
+ },
+ {
+  "file": "icon-scale.png",
+  "name": "Scale",
+  "what": "Makes a body or sketch bigger or smaller",
+  "where": "SOLID tab → MODIFY menu",
+  "menu": "MODIFY ▾ → Scale",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/modify-menu-open.png",
+  "box": [
+   13,
+   189,
+   33,
+   34
+  ]
+ },
+ {
+  "file": "icon-combine.png",
+  "name": "Combine",
+  "what": "Joins, cuts or intersects two bodies",
+  "where": "SOLID tab → MODIFY menu",
+  "menu": "MODIFY ▾ → Combine",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/modify-menu-open.png",
+  "box": [
+   13,
+   224,
+   33,
+   34
+  ]
+ },
+ {
+  "file": "icon-offset-face.png",
+  "name": "Offset Face",
+  "what": "Moves a face in or out by a set distance",
+  "where": "SOLID tab → MODIFY menu",
+  "menu": "MODIFY ▾ → Offset Face",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/modify-menu-open.png",
+  "box": [
+   13,
+   263,
+   34,
+   30
+  ]
+ },
+ {
+  "file": "icon-replace-face.png",
+  "name": "Replace Face",
+  "what": "Swaps a face for another surface",
+  "where": "SOLID tab → MODIFY menu",
+  "menu": "MODIFY ▾ → Replace Face",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/modify-menu-open.png",
+  "box": [
+   13,
+   294,
+   33,
+   26
+  ]
+ },
+ {
+  "file": "icon-split-face.png",
+  "name": "Split Face",
+  "what": "Splits a face into two faces",
+  "where": "SOLID tab → MODIFY menu",
+  "menu": "MODIFY ▾ → Split Face",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/modify-menu-open.png",
+  "box": [
+   14,
+   329,
+   32,
+   34
+  ]
+ },
+ {
+  "file": "icon-split-body.png",
+  "name": "Split Body",
+  "what": "Cuts a body into two bodies",
+  "where": "SOLID tab → MODIFY menu",
+  "menu": "MODIFY ▾ → Split Body",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/modify-menu-open.png",
+  "box": [
+   13,
+   364,
+   33,
+   34
+  ]
+ },
+ {
+  "file": "icon-silhouette-split.png",
+  "name": "Silhouette Split",
+  "what": "Splits a body along its outline as seen from one direction",
+  "where": "SOLID tab → MODIFY menu",
+  "menu": "MODIFY ▾ → Silhouette Split",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/modify-menu-open.png",
+  "box": [
+   13,
+   400,
+   33,
+   32
+  ]
+ },
+ {
+  "file": "icon-align.png",
+  "name": "Align",
+  "what": "Lines up one body with another",
+  "where": "SOLID tab → MODIFY menu",
+  "menu": "MODIFY ▾ → Align",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/modify-menu-open.png",
+  "box": [
+   13,
+   471,
+   33,
+   33
+  ]
+ },
+ {
+  "file": "icon-remove.png",
+  "name": "Remove",
+  "what": "Removes a body or component from the design",
+  "where": "SOLID tab → MODIFY menu",
+  "menu": "MODIFY ▾ → Remove",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/modify-menu-open.png",
+  "box": [
+   15,
+   548,
+   31,
+   20
+  ]
+ },
+ {
+  "file": "icon-volumetric-lattice.png",
+  "name": "Volumetric Lattice",
+  "what": "Fills a body with a lattice structure",
+  "where": "SOLID tab → MODIFY menu",
+  "menu": "MODIFY ▾ → Volumetric Lattice",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/modify-menu-open.png",
+  "box": [
+   13,
+   616,
+   33,
+   34
+  ]
+ },
+ {
+  "file": "icon-physical-material.png",
+  "name": "Physical Material",
+  "what": "Sets what the part is made of (weight, strength)",
+  "where": "SOLID tab → MODIFY menu",
+  "menu": "MODIFY ▾ → Physical Material",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/modify-menu-open.png",
+  "box": [
+   13,
+   652,
+   33,
+   34
+  ]
+ },
+ {
+  "file": "icon-appearance.png",
+  "name": "Appearance",
+  "what": "Sets how a face or body looks (colour, finish)",
+  "where": "SOLID tab → MODIFY menu",
+  "menu": "MODIFY ▾ → Appearance",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/modify-menu-open.png",
+  "box": [
+   13,
+   687,
+   33,
+   34
+  ]
+ },
+ {
+  "file": "icon-manage-materials.png",
+  "name": "Manage Materials",
+  "what": "Opens the material library",
+  "where": "SOLID tab → MODIFY menu",
+  "menu": "MODIFY ▾ → Manage Materials",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/modify-menu-open.png",
+  "box": [
+   14,
+   722,
+   30,
+   34
+  ]
+ },
+ {
+  "file": "icon-change-parameters.png",
+  "name": "Change Parameters",
+  "what": "Lists the dimensions so you can change them by name",
+  "where": "SOLID tab → MODIFY menu",
+  "menu": "MODIFY ▾ → Change Parameters",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/modify-menu-open.png",
+  "box": [
+   13,
+   759,
+   33,
+   34
+  ]
+ },
+ {
+  "file": "icon-compute-all.png",
+  "name": "Compute All",
+  "what": "Recalculates every feature in the timeline",
+  "where": "SOLID tab → MODIFY menu",
+  "menu": "MODIFY ▾ → Compute All",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/modify-menu-open.png",
+  "box": [
+   18,
+   794,
+   24,
+   34
+  ]
+ },
+ {
+  "file": "icon-bill-of-materials.png",
+  "name": "Bill of Materials",
+  "what": "Lists every part in the design",
+  "where": "SOLID tab → MODIFY menu",
+  "menu": "MODIFY ▾ → Bill of Materials",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/modify-menu-open.png",
+  "box": [
+   13,
+   831,
+   33,
+   34
+  ]
+ },
+ {
+  "file": "icon-ucs.png",
+  "name": "User Coordinate System (UCS)",
+  "what": "Places a new X, Y, Z origin",
+  "where": "SOLID tab → CONSTRUCT menu",
+  "menu": "CONSTRUCT ▾ → User Coordinate System (UCS)",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/construct-menu-open.png",
+  "box": [
+   14,
+   46,
+   33,
+   33
+  ]
+ },
+ {
+  "file": "icon-plane-at-angle.png",
+  "name": "Plane at Angle",
+  "what": "Makes a plane tilted around an edge",
+  "where": "SOLID tab → CONSTRUCT menu",
+  "menu": "CONSTRUCT ▾ → Plane at Angle",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/construct-menu-open.png",
+  "box": [
+   13,
+   118,
+   34,
+   34
+  ]
+ },
+ {
+  "file": "icon-tangent-plane.png",
+  "name": "Tangent Plane",
+  "what": "Makes a plane touching a round face",
+  "where": "SOLID tab → CONSTRUCT menu",
+  "menu": "CONSTRUCT ▾ → Tangent Plane",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/construct-menu-open.png",
+  "box": [
+   13,
+   153,
+   34,
+   34
+  ]
+ },
+ {
+  "file": "icon-midplane.png",
+  "name": "Midplane",
+  "what": "Makes a plane halfway between two faces",
+  "where": "SOLID tab → CONSTRUCT menu",
+  "menu": "CONSTRUCT ▾ → Midplane",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/construct-menu-open.png",
+  "box": [
+   13,
+   188,
+   34,
+   34
+  ]
+ },
+ {
+  "file": "icon-perpendicular-plane.png",
+  "name": "Perpendicular Plane",
+  "what": "Makes a plane at 90° to a line or edge",
+  "where": "SOLID tab → CONSTRUCT menu",
+  "menu": "CONSTRUCT ▾ → Perpendicular Plane",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/construct-menu-open.png",
+  "box": [
+   13,
+   223,
+   34,
+   34
+  ]
+ },
+ {
+  "file": "icon-plane-through-two-edges.png",
+  "name": "Plane Through Two Edges",
+  "what": "Makes a plane through two edges",
+  "where": "SOLID tab → CONSTRUCT menu",
+  "menu": "CONSTRUCT ▾ → Plane Through Two Edges",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/construct-menu-open.png",
+  "box": [
+   13,
+   258,
+   34,
+   34
+  ]
+ },
+ {
+  "file": "icon-plane-through-three-points.png",
+  "name": "Plane Through Three Points",
+  "what": "Makes a plane through three points",
+  "where": "SOLID tab → CONSTRUCT menu",
+  "menu": "CONSTRUCT ▾ → Plane Through Three Points",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/construct-menu-open.png",
+  "box": [
+   13,
+   293,
+   34,
+   34
+  ]
+ },
+ {
+  "file": "icon-plane-along-path.png",
+  "name": "Plane Along Path",
+  "what": "Makes a plane at a spot along a path",
+  "where": "SOLID tab → CONSTRUCT menu",
+  "menu": "CONSTRUCT ▾ → Plane Along Path",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/construct-menu-open.png",
+  "box": [
+   13,
+   328,
+   34,
+   34
+  ]
+ },
+ {
+  "file": "icon-axis-through-cylinder.png",
+  "name": "Axis Through Cylinder/Cone/Torus",
+  "what": "Makes an axis down the middle of a round shape",
+  "where": "SOLID tab → CONSTRUCT menu",
+  "menu": "CONSTRUCT ▾ → Axis Through Cylinder/Cone/Torus",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/construct-menu-open.png",
+  "box": [
+   13,
+   364,
+   34,
+   34
+  ]
+ },
+ {
+  "file": "icon-axis-perpendicular-to-face.png",
+  "name": "Axis Perpendicular To Face",
+  "what": "Makes an axis sticking straight out of a face",
+  "where": "SOLID tab → CONSTRUCT menu",
+  "menu": "CONSTRUCT ▾ → Axis Perpendicular To Face",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/construct-menu-open.png",
+  "box": [
+   13,
+   399,
+   34,
+   34
+  ]
+ },
+ {
+  "file": "icon-axis-through-two-planes.png",
+  "name": "Axis Through Two Planes",
+  "what": "Makes an axis where two planes meet",
+  "where": "SOLID tab → CONSTRUCT menu",
+  "menu": "CONSTRUCT ▾ → Axis Through Two Planes",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/construct-menu-open.png",
+  "box": [
+   13,
+   434,
+   34,
+   34
+  ]
+ },
+ {
+  "file": "icon-axis-through-two-points.png",
+  "name": "Axis Through Two Points",
+  "what": "Makes an axis through two points",
+  "where": "SOLID tab → CONSTRUCT menu",
+  "menu": "CONSTRUCT ▾ → Axis Through Two Points",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/construct-menu-open.png",
+  "box": [
+   13,
+   469,
+   34,
+   34
+  ]
+ },
+ {
+  "file": "icon-axis-through-edge.png",
+  "name": "Axis Through Edge",
+  "what": "Makes an axis along an edge",
+  "where": "SOLID tab → CONSTRUCT menu",
+  "menu": "CONSTRUCT ▾ → Axis Through Edge",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/construct-menu-open.png",
+  "box": [
+   13,
+   504,
+   34,
+   34
+  ]
+ },
+ {
+  "file": "icon-point-at-vertex.png",
+  "name": "Point At Vertex",
+  "what": "Makes a point on a corner",
+  "where": "SOLID tab → CONSTRUCT menu",
+  "menu": "CONSTRUCT ▾ → Point At Vertex",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/construct-menu-open.png",
+  "box": [
+   13,
+   541,
+   33,
+   33
+  ]
+ },
+ {
+  "file": "icon-point-through-two-edges.png",
+  "name": "Point Through Two Edges",
+  "what": "Makes a point where two edges cross",
+  "where": "SOLID tab → CONSTRUCT menu",
+  "menu": "CONSTRUCT ▾ → Point Through Two Edges",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/construct-menu-open.png",
+  "box": [
+   13,
+   576,
+   33,
+   33
+  ]
+ },
+ {
+  "file": "icon-point-through-three-planes.png",
+  "name": "Point Through Three Planes",
+  "what": "Makes a point where three planes meet",
+  "where": "SOLID tab → CONSTRUCT menu",
+  "menu": "CONSTRUCT ▾ → Point Through Three Planes",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/construct-menu-open.png",
+  "box": [
+   13,
+   611,
+   34,
+   34
+  ]
+ },
+ {
+  "file": "icon-point-at-center.png",
+  "name": "Point At Center Of Circle/Sphere/Torus",
+  "what": "Makes a point in the centre of a round shape",
+  "where": "SOLID tab → CONSTRUCT menu",
+  "menu": "CONSTRUCT ▾ → Point At Center Of Circle/Sphere/Torus",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/construct-menu-open.png",
+  "box": [
+   13,
+   646,
+   33,
+   33
+  ]
+ },
+ {
+  "file": "icon-point-at-edge-and-plane.png",
+  "name": "Point At Edge And Plane",
+  "what": "Makes a point where an edge goes through a plane",
+  "where": "SOLID tab → CONSTRUCT menu",
+  "menu": "CONSTRUCT ▾ → Point At Edge And Plane",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/construct-menu-open.png",
+  "box": [
+   13,
+   681,
+   34,
+   34
+  ]
+ },
+ {
+  "file": "icon-point-along-path.png",
+  "name": "Point Along Path",
+  "what": "Makes a point at a spot along a path",
+  "where": "SOLID tab → CONSTRUCT menu",
+  "menu": "CONSTRUCT ▾ → Point Along Path",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/construct-menu-open.png",
+  "box": [
+   13,
+   719,
+   34,
+   28
+  ]
+ },
+ {
+  "file": "icon-history.png",
+  "name": "History",
+  "what": "Shows the inspect results you made before",
+  "where": "SOLID tab → INSPECT menu",
+  "menu": "INSPECT ▾ → History",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/inspect-menu-open.png",
+  "box": [
+   17,
+   47,
+   31,
+   33
+  ]
+ },
+ {
+  "file": "icon-interference.png",
+  "name": "Interference",
+  "what": "Finds places where bodies overlap",
+  "where": "SOLID tab → INSPECT menu",
+  "menu": "INSPECT ▾ → Interference",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/inspect-menu-open.png",
+  "box": [
+   17,
+   119,
+   34,
+   34
+  ]
+ },
+ {
+  "file": "icon-curvature-comb.png",
+  "name": "Curvature Comb Analysis",
+  "what": "Shows how smoothly a curve bends",
+  "where": "SOLID tab → INSPECT menu",
+  "menu": "INSPECT ▾ → Curvature Comb Analysis",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/inspect-menu-open.png",
+  "box": [
+   17,
+   156,
+   33,
+   30
+  ]
+ },
+ {
+  "file": "icon-zebra-analysis.png",
+  "name": "Zebra Analysis",
+  "what": "Shows stripes to check how smoothly faces join",
+  "where": "SOLID tab → INSPECT menu",
+  "menu": "INSPECT ▾ → Zebra Analysis",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/inspect-menu-open.png",
+  "box": [
+   17,
+   190,
+   34,
+   34
+  ]
+ },
+ {
+  "file": "icon-environment-map.png",
+  "name": "Environment Map Analysis",
+  "what": "Shows a reflection to check smooth faces",
+  "where": "SOLID tab → INSPECT menu",
+  "menu": "INSPECT ▾ → Environment Map Analysis",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/inspect-menu-open.png",
+  "box": [
+   18,
+   226,
+   32,
+   32
+  ]
+ },
+ {
+  "file": "icon-draft-analysis.png",
+  "name": "Draft Analysis",
+  "what": "Colours faces by how much they slope",
+  "where": "SOLID tab → INSPECT menu",
+  "menu": "INSPECT ▾ → Draft Analysis",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/inspect-menu-open.png",
+  "box": [
+   18,
+   260,
+   33,
+   34
+  ]
+ },
+ {
+  "file": "icon-curvature-map.png",
+  "name": "Curvature Map Analysis",
+  "what": "Colours faces by how much they curve",
+  "where": "SOLID tab → INSPECT menu",
+  "menu": "INSPECT ▾ → Curvature Map Analysis",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/inspect-menu-open.png",
+  "box": [
+   17,
+   295,
+   34,
+   34
+  ]
+ },
+ {
+  "file": "icon-isocurve-analysis.png",
+  "name": "Isocurve Analysis",
+  "what": "Shows lines across a surface",
+  "where": "SOLID tab → INSPECT menu",
+  "menu": "INSPECT ▾ → Isocurve Analysis",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/inspect-menu-open.png",
+  "box": [
+   17,
+   330,
+   34,
+   34
+  ]
+ },
+ {
+  "file": "icon-accessibility-analysis.png",
+  "name": "Accessibility Analysis",
+  "what": "Shows which faces a tool can reach",
+  "where": "SOLID tab → INSPECT menu",
+  "menu": "INSPECT ▾ → Accessibility Analysis",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/inspect-menu-open.png",
+  "box": [
+   18,
+   365,
+   33,
+   34
+  ]
+ },
+ {
+  "file": "icon-minimum-radius.png",
+  "name": "Minimum Radius Analysis",
+  "what": "Finds curves too tight for a cutter",
+  "where": "SOLID tab → INSPECT menu",
+  "menu": "INSPECT ▾ → Minimum Radius Analysis",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/inspect-menu-open.png",
+  "box": [
+   17,
+   400,
+   34,
+   34
+  ]
+ },
+ {
+  "file": "icon-section-analysis.png",
+  "name": "Section Analysis",
+  "what": "Cuts the model open on screen so you can see inside",
+  "where": "SOLID tab → INSPECT menu",
+  "menu": "INSPECT ▾ → Section Analysis",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/inspect-menu-open.png",
+  "box": [
+   18,
+   435,
+   30,
+   33
+  ]
+ },
+ {
+  "file": "icon-center-of-mass.png",
+  "name": "Center of Mass",
+  "what": "Shows the balance point of a body",
+  "where": "SOLID tab → INSPECT menu",
+  "menu": "INSPECT ▾ → Center of Mass",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/inspect-menu-open.png",
+  "box": [
+   17,
+   470,
+   34,
+   34
+  ]
+ },
+ {
+  "file": "icon-sustainability-insights.png",
+  "name": "Sustainability Insights",
+  "what": "Estimates the environmental impact of the part",
+  "where": "SOLID tab → INSPECT menu",
+  "menu": "INSPECT ▾ → Sustainability Insights",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/inspect-menu-open.png",
+  "box": [
+   17,
+   505,
+   34,
+   34
+  ]
+ },
+ {
+  "file": "icon-display-component-colors.png",
+  "name": "Display Component Colors",
+  "what": "Gives each component its own colour",
+  "where": "SOLID tab → INSPECT menu",
+  "menu": "INSPECT ▾ → Display Component Colors",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/inspect-menu-open.png",
+  "box": [
+   17,
+   542,
+   34,
+   34
+  ]
+ },
+ {
+  "file": "icon-display-mesh-face-groups.png",
+  "name": "Display Mesh Face Groups",
+  "what": "Colours the face groups on a mesh",
+  "where": "SOLID tab → INSPECT menu",
+  "menu": "INSPECT ▾ → Display Mesh Face Groups",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/inspect-menu-open.png",
+  "box": [
+   17,
+   577,
+   33,
+   34
+  ]
+ },
+ {
+  "file": "icon-navigator.png",
+  "name": "Navigator",
+  "what": "Opens the Navigator panel",
+  "where": "SOLID tab → INSPECT menu",
+  "menu": "INSPECT ▾ → Navigator",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/inspect-menu-open.png",
+  "box": [
+   17,
+   614,
+   34,
+   34
+  ]
+ },
+ {
+  "file": "icon-configure.png",
+  "name": "Configure",
+  "what": "Starts a configured design (one design, several versions)",
+  "where": "SOLID tab → CONFIGURE menu",
+  "menu": "CONFIGURE ▾ → Configure",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/configure-menu-open.png",
+  "box": [
+   14,
+   39,
+   34,
+   34
+  ]
+ },
+ {
+  "file": "icon-display-configuration-table.png",
+  "name": "Display Configuration Table",
+  "what": "Shows the table of configurations",
+  "where": "SOLID tab → CONFIGURE menu",
+  "menu": "CONFIGURE ▾ → Display Configuration Table",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/configure-menu-open.png",
+  "box": [
+   14,
+   75,
+   34,
+   33
+  ]
+ },
+ {
+  "file": "icon-create-configuration-rules.png",
+  "name": "Create Configuration Rules",
+  "what": "Sets rules for the configurations",
+  "where": "SOLID tab → CONFIGURE menu",
+  "menu": "CONFIGURE ▾ → Create Configuration Rules",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/configure-menu-open.png",
+  "box": [
+   14,
+   111,
+   34,
+   31
+  ]
+ },
+ {
+  "file": "icon-redo.png",
+  "name": "Redo",
+  "what": "Puts back what Undo took away",
+  "where": "Application bar, top-left",
+  "menu": "Click Redo (Shortcut: Ctrl+Y)",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/application-bar-icons.png",
+  "box": [
+   295,
+   24,
+   28,
+   21
+  ]
+ },
+ {
+  "file": "icon-file-menu.png",
+  "name": "File",
+  "what": "Opens the File menu: New Design, Open, Save As, Export",
+  "where": "Application bar, top-left",
+  "menu": "Click File",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/application-bar-icons.png",
+  "box": [
+   102,
+   3,
+   43,
+   48
+  ]
+ },
+ {
+  "file": "icon-viewports.png",
+  "name": "Viewports",
+  "what": "Splits the screen into one or four views",
+  "where": "Navigation bar, bottom middle",
+  "menu": "Click Viewports ▾",
+  "version": "Fusion (Nov 2026)",
+  "shot": "shots/navigation-bar-icons.png",
+  "box": [
+   375,
+   15,
+   40,
+   31
+  ]
  }
 ]

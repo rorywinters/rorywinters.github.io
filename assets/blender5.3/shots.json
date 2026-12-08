@@ -849,6 +849,26 @@
   "used_in": []
  },
  {
+  "file": "shots/nodes-mapping-scale-closeup.png",
+  "label": "Nodes close-up: Mapping node Scale values, Image Texture settings",
+  "where": "Shading workspace, node editor (bottom half)",
+  "shows": "Blender 5.2 nodes close-up: Mapping node Scale values, Image Texture settings",
+  "version": "Blender 5.2 (taken in 5.2)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/nodes-texture-coordinate-mapping-image-texture.png",
+  "label": "Nodes: Texture Coordinate, Mapping, Image Texture into Principled BSDF",
+  "where": "Shading workspace, node editor (bottom half)",
+  "shows": "Blender 5.2 nodes: Texture Coordinate, Mapping, Image Texture into Principled BSDF",
+  "version": "Blender 5.2 (taken in 5.2)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
   "file": "shots/outliner-armature-bone-tree.png",
   "label": "The Outliner with an Armature opened up: the Armature object (orange figure), its Pose, its Armature data (green figure), one Bone and Bone Collections. Click the arrows to open each level.",
   "where": "Outliner, top right",

@@ -78,7 +78,7 @@ Nothing in this lesson is red.
 2. Check that **Editor version** at the top reads **6000.0.30f1**. If not, pick it from the dropdown.
 3. Click the **Universal 3D** template. It gets a blue outline.
 4. In **Project name**, delete "My project" and type **CubeMoveUnity**. Leave the other fields as they are, and leave **Use AI Assistant** unticked.
-5. Click **Create project**. The first time can take a few minutes.
+5. Click **Create project** ![Create project button: blue with a plus](../../assets/unity/icon-hub-create-project.png). The first time can take a few minutes.
 
 > **Be patient:** the first time a project opens, Unity shows an **Importing** or **Loading** window for a minute or more while it builds the project's files. It can look stuck. Don't click Create project again; wait for the editor to appear. Later opens are faster.
 

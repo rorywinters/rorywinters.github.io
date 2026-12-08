@@ -321,7 +321,7 @@ Area A is hidden under the body, so you hide the body to click it.
 
 [▶ Watch (13:59)](https://youtu.be/97-jkNmUyOs?t=839)
 
-1. Press **Esc** a few times so nothing is picked. Right-click a link's body and choose **Appearance**. The **Appearance** box opens with a library of materials.
+1. Press **Esc** a few times so nothing is picked. Right-click a link's body and choose **Appearance** ![Appearance icon: a colour wheel](../../assets/fusion/icon-appearance.png). The **Appearance** ![Appearance icon: a colour wheel](../../assets/fusion/icon-appearance.png) box opens with a library of materials.
 2. Drag a colour (the video uses a yellow) onto one link's body. Drag a different colour onto the next link. Click **Close**.
 3. Click **Save** ![Save icon: a grey floppy disk](../../assets/fusion/icon-save.png).
 

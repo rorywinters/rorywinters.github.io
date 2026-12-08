@@ -358,5 +358,13 @@
    95,
    25
   ]
+ },
+ {
+  "file": "icon-hub-create-project.png",
+  "name": "Create project (Hub)",
+  "what": "Makes the new project from the template you picked",
+  "where": "Unity Hub → Projects → New project, bottom-right",
+  "menu": "Pick a template, type a name, click Create project",
+  "version": "Unity Hub (Sep 2026)"
  }
 ]
