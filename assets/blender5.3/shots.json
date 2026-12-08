@@ -133,6 +133,16 @@
   ]
  },
  {
+  "file": "shots/armature-motion-paths-panel.png",
+  "label": "The Motion Paths panel in the Armature data tab (the first panel there, not the one for In Front): Paths Type, Calculation Range, Step, Calculate and Update All Paths. It draws a line showing where a bone travels over time.",
+  "where": "Properties editor, Armature data tab, top panel",
+  "shows": "Paths Type In Range, Calculation Range Scene Frame Range, Start 1, End 250, Step 1, Nothing to show yet",
+  "version": "Blender 5.3",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
   "file": "shots/armature-viewport-display-in-front.png",
   "label": "Viewport Display opened: under Show are Names, Shapes, Bone Colors and In Front. Tick In Front",
   "where": "",
