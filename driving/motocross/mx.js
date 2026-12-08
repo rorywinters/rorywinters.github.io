@@ -1030,6 +1030,10 @@ function autoStep() {
   const steer = clamp((1 - a) * Math.atan(kappa * WB) / barMax + a * leanDes / maxLean(), -1, 1);
   AUTO.dbg = [+e.toFixed(2), +eh.toFixed(3), +kff.toFixed(3), +kappa.toFixed(3), +steer.toFixed(2), bp];
   let vT = pl.sp ? pl.sp[Math.min(pl.sp.length - 1, best + 2)] : pl.speed();
+  if ((AUTO.boost || AUTO.jumpBoost) && pl.sp) {   // mx-42 DEMO: ride harder on open straights; carry more speed at a tabletop to clear it
+    let near = null; for (let k = -4; k <= 26; k += 2) { const q = T.featureAt(P.s + k); if (q && q.kind !== 'gate') { near = q; break; } }
+    if (!near) vT *= AUTO.boost || 1; else if (near.kind === 'tabletop' && AUTO.jumpBoost) vT *= AUTO.jumpBoost;
+  }
   if (pl.stopAtEnd) vT = pl.speed();
   let gas = clamp((vT - v) * 0.9 + 0.12 * (vT > 0.5) + 0.03 * vT, 0, 0.8), front = 0, rear = 0;
   if (v > vT + 0.8) { const b = clamp((v - vT) * 0.35, 0, 1); front = b * (Math.abs(P.lean) < 10 * DEG ? 0.7 : 0); rear = b; gas = 0; }
@@ -1780,7 +1784,7 @@ requestAnimationFrame(frame);
 //  TEST HOOK: window.MX
 // ==========================================================
 window.MX = {
-  version: 'mx-2', TUNE, P, T, L, LESSONS: LESSONS.map(l => l.id),
+  version: 'mx-2', TRACK, TUNE, P, T, L, LESSONS: LESSONS.map(l => l.id),
   // mx-29: for race.js (race with friends)
   THREE, scene, makeDirtBike, TRACK, FRAME_HOOKS, fmtT, say, startLesson, sim: { G, DEG, BIKES, getSet: () => SET },
   start(id, opt = {}) { if (opt.mode) SET.mode = opt.mode; if (opt.diff) SET.diff = opt.diff; startLesson(id); return this.state(); },
@@ -1806,5 +1810,7 @@ window.MX = {
   riderLow() { BIKE.root.updateMatrixWorld(true); const bx = new THREE.Box3().setFromObject(BIKE.rider); return +(bx.min.y - T.heightAt(P.x, P.z)).toFixed(2); },
   tilt(o) { TILT.ext = o; },
   pad: PAD, padPoll, AUTO, SET, KT,
+  // mx-42: for demo.js (the self-playing DEMO for videos)
+  startAudio, setTut, applyBike, toggleKill, startEngine, setCam(c) { SET.cam = c; camSnap = true; for (const id of ['sCam', 'sCam2']) { const e = $(id); if (e) e.value = c; } },
   keyGuide() { const g = $('keyGuide'); return { shown: !g.hidden, rows: [...$('kgRows').children].map(e => e.textContent), hit: [...$('kgRows').querySelectorAll('.hit')].map(e => e.dataset.k), padHit: [...$('kgPad').querySelectorAll('.cs.hit')].map(e => e.dataset.c) }; },
 };
