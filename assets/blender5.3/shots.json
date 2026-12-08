@@ -96,6 +96,18 @@
   "used_in": []
  },
  {
+  "file": "shots/armature-menu-edit-mode.png",
+  "label": "The Armature menu while editing an armature (Edit Mode): Extrude, Duplicate, Symmetrize, Names, Parent, Delete and more",
+  "where": "3D Viewport header, Armature menu (only in Edit Mode on an armature)",
+  "shows": "Extrude E, Extrude to Cursor Ctrl Right Mouse, Duplicate Shift D, Fill Between Joints F, Split Y, Separate Bones P, Switch Direction Alt F, Symmetrize, Bone Settings Shift W",
+  "version": "Blender 5.3",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": [
+   "blender5.3/r03-spider-walk/"
+  ]
+ },
+ {
   "file": "shots/armature-viewport-display-in-front.png",
   "label": "Viewport Display opened: under Show are Names, Shapes, Bone Colors and In Front. Tick In Front",
   "where": "",

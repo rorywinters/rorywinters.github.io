@@ -193,6 +193,7 @@ Z | 1 m
 ```
 
 4. Choose **Armature → Extrude** (Shortcut: E), press **Z**, type `1`, press **Enter**. Do this **four times** in all. Five bones now stand up the body, from the ground to the top.
+   ![The Armature menu in Edit Mode, with Extrude (E) near the top](../../assets/blender5.3/shots/armature-menu-edit-mode.png)
 
 - [ ] Five 1 m bones stand end to end inside the body
 

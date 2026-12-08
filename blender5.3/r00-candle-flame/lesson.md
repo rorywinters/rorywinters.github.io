@@ -191,6 +191,7 @@ The Tail values are measured from the armature's Location, so `0.2` means 0.2 m 
 ### 2C · Extrude two more bones
 
 1. With the tail still selected, choose **Armature → Extrude**. (Shortcut: E) A new bone grows out of the tail and follows the mouse.
+   ![The Armature menu in Edit Mode, with Extrude (E) near the top](../../assets/blender5.3/shots/armature-menu-edit-mode.png)
 2. Press **Z** so it only goes straight up, type `0.2` and press **Enter**. A second bone stands on the first.
 3. Do it once more: **Armature → Extrude** (Shortcut: E), **Z**, `0.2`, **Enter**. Three bones now reach the top of the flame.
 4. Go back to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) with the Mode menu (Shortcut: Tab).

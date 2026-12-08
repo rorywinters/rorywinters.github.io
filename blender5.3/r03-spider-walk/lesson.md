@@ -183,6 +183,7 @@ Z | 0.9 m
 
 1. Click the **tail** of Leg1.L (the small ball at the knee). Only the ball lights up.
 2. Choose **Armature → Extrude**. (Shortcut: E) A new bone grows out of the knee and follows the mouse.
+   ![The Armature menu in Edit Mode: Transform, Mirror, Snap, Bone Roll, Extrude (E), Extrude to Cursor, Duplicate, Fill Between Joints, Split, Separate Bones, Subdivide, Switch Direction, Symmetrize, Names, Parent, Bone Settings, Delete](../../assets/blender5.3/shots/armature-menu-edit-mode.png)
 3. Move the mouse a little, anywhere, and click. The new bone stays where you clicked. Its exact spot doesn't matter: you type it next.
 4. In the Item tab, set only its **Tail**. The bone jumps to run from the knee down to the front-left foot.
 
@@ -275,6 +276,7 @@ Z | 0 m
 
 1. Still in **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg), choose **Select → All**. (Shortcut: A)
 2. Choose **Armature → Symmetrize**. Eight new bones appear in the right legs, named **Leg1.R**, **Shin1.R** and so on. Body stays as it is, because it sits in the middle.
+   ![The Armature menu in Edit Mode: Transform, Mirror, Snap, Bone Roll, Extrude (E), Extrude to Cursor, Duplicate, Fill Between Joints, Split, Separate Bones, Subdivide, Switch Direction, Symmetrize, Names, Parent, Bone Settings, Delete](../../assets/blender5.3/shots/armature-menu-edit-mode.png)
 3. Go back to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg). (Shortcut: Tab)
 
 - [ ] Every leg, left and right, has two bones
