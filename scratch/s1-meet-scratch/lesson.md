@@ -146,7 +146,8 @@ The stage is 480 steps wide and 360 high. The middle is **x 0, y 0**.
 
 ## Part 4 · Save and reopen
 
-1. Choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your browser saves `my-first-scratch.sb3`. If it asks where, pick your class folder.
+1. Choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your browser saves `my-first-scratch.sb3`. If it asks where, pick your class folder. The browser's download list shows the file when it's done. If the name ends in **(1)** or **(2)**, an older copy is already there: open the newest one.
+   ![The browser's Downloads list showing my-first-scratch (1).sb3 with Open file under it](../../assets/scratch/shots/browser-downloads-sb3.png)
 2. To check it worked, choose **File → Load from your computer** ![File menu](../../assets/scratch/icon-menu-file.png), pick `my-first-scratch.sb3` and click **Open**. Your five scripts come back.
 
 > Save often. If the browser tab closes, anything you didn't save is gone.
