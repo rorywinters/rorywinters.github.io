@@ -1,5 +1,5 @@
 // ==========================================================
-//  GOLF - SIMULATOR - V1  (script #1, build golf-1, Dec 3 2026)
+//  GOLF - SIMULATOR - V1  (script #1, build golf-1, Dec 3 2026; now build golf-20, Dec 8 2026: rolling greens)
 //  Rory: "I had an idea about a golf simulator ... start with the simulator, and then
 //  we'll see what works and if you can pick that course out or not."
 //  First draft. Third-person golfer, 3-click swing meter, 8 clubs, wind, lies,
@@ -62,7 +62,7 @@ const TIPS = {
   sand: ['Bunker (sand trap)', 'You may not touch the sand with your club before your swing. That is a two-stroke penalty. Rake the sand when you leave. The sand wedge works best here.'],
   green: ['Green', 'The short, smooth grass around the hole. Use the putter. Mark your ball, fix your ball mark (pitch mark) and never walk on another player\'s putting line.'],
   fringe: ['Fringe (first cut)', 'The slightly longer grass around the green. Most players putt from here.'],
-  slope: ['Reading the green', 'The arrows on the green point <b>downhill</b>. The ball curves the way the arrows point, so aim a little uphill of the hole.'],
+  slope: ['Reading the green', 'The arrows on the green point <b>downhill</b>; bigger arrows mean steeper. Greens have mounds and hollows, so the ball can break one way and then the other. Read the arrows along your line and aim a little uphill of the hole.'],
   water: ['Water: penalty area', 'One-stroke penalty. Drop a ball behind the spot where your ball last crossed into the water, keeping that spot between you and the hole.'],
   ob: ['Out of bounds (white stakes)', 'Stroke and distance: add one penalty stroke and play again from where you hit the last shot.'],
   tree: ['Trees', 'Your ball hit a tree. If your ball heads toward other people, shout <b>"Fore!"</b> to warn them.'],
@@ -161,9 +161,63 @@ function surfaceAt(x, y, h = S.hole) {
   return 'rough';
 }
 const isPuttLie = l => l === 'green' || l === 'fringe';
+// golf-20 (Rory, Dec 8 2026: "make the greens a little bit more up and downy ... more interesting to putt"):
+// each green now has 3 or 4 gentle mounds and hollows on top of its overall tilt. They are made from the hole's
+// name, so a hole always has the same green. They fade to nothing at the fringe edge and flatten out around the cup.
+// Steepest spots stay about 3.5 % so a ball can still stop. A green with slope [0,0] (practice) or bumps:0 stays flat.
+function ellipseR(x, y, e) {   // 0 at the centre, 1 on the green's edge
+  const r = -e.rot * Math.PI / 180; const dx = x - e.c[0], dy = y - e.c[1];
+  const u = dx * Math.cos(r) - dy * Math.sin(r), v = dx * Math.sin(r) + dy * Math.cos(r);
+  return Math.sqrt((u * u) / (e.rx * e.rx) + (v * v) / (e.ry * e.ry));
+}
+function makeBumps(h) {
+  const g = h.green, src = h.src.green || {};
+  if (src.bumps === 0 || (Math.abs(g.slope[0]) + Math.abs(g.slope[1]) === 0)) return [];
+  let seed = 7; for (const ch of (h.name || '') + h.par + g.c[0].toFixed(1)) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
+  const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+  const n = src.bumps || 3 + Math.floor(rnd() * 2), out = [], R = Math.min(g.rx, g.ry);
+  const rot = g.rot * Math.PI / 180;
+  for (let i = 0; i < n; i++) {
+    const a = rnd() * Math.PI * 2, d = 0.15 + rnd() * 0.55;
+    const u = Math.cos(a) * g.rx * d, v = Math.sin(a) * g.ry * d;
+    const sig = R * (0.28 + rnd() * 0.2);
+    const amp = (i % 2 ? -1 : 1) * sig * (0.022 + rnd() * 0.012);   // peak slope about 0.6 x amp / sig, so 1.3 to 2 %
+    out.push({ x: g.c[0] + u * Math.cos(rot) - v * Math.sin(rot), y: g.c[1] + u * Math.sin(rot) + v * Math.cos(rot), s2: 2 * sig * sig, amp });
+  }
+  return out;
+}
+function bumpRaw(x, y, B) { let z = 0; for (const b of B) { const dx = x - b.x, dy = y - b.y; z += b.amp * Math.exp(-(dx * dx + dy * dy) / b.s2); } return z; }
+// height of the mounds (metres) at x,y; the overall tilt is left out so the drawn green stays level at its edges
+function greenBumpH(x, y, h = S.hole) {
+  if (!h || !h.bumps || !h.bumps.length) return 0;
+  const r = ellipseR(x, y, h.green); if (r >= 1.18) return 0;
+  const fade = r <= 0.95 ? 1 : (t => 1 - t * t * (3 - 2 * t))((r - 0.95) / 0.23);
+  const z = bumpRaw(x, y, h.bumps);
+  const dp = Math.hypot(x - h.pin[0], y - h.pin[1]); const w = Math.exp(-(dp * dp) / 2.2);   // flatter round the cup
+  return (z * (1 - w) + h.pinBump * w + (h.zOff || 0)) * fade;   // zOff lifts the hollows above the fairway (a slightly raised green)
+}
 function slopeAcc(x, y, h = S.hole) {
   if (!inEllipse(x, y, h.green, 1.18)) return [0, 0];
-  const k = G * 5 / 7; return [h.green.slope[0] * k, h.green.slope[1] * k];
+  const k = G * 5 / 7, e = 0.05;
+  const gx = (greenBumpH(x + e, y, h) - greenBumpH(x - e, y, h)) / (2 * e), gy = (greenBumpH(x, y + e, h) - greenBumpH(x, y - e, h)) / (2 * e);
+  return [(h.green.slope[0] - gx) * k, (h.green.slope[1] - gy) * k];
+}
+function setupBumps(h = S.hole) {
+  h.bumps = makeBumps(h); h.pinBump = h.bumps.length ? bumpRaw(h.pin[0], h.pin[1], h.bumps) : 0;
+  // keep the steepest spot (tilt + mounds) at or under 3.6 % so a ball can stop anywhere on the green
+  const g = h.green, k = G * 5 / 7;
+  const lift = () => { h.zOff = 0; let mn = 0;
+    for (let i = -1; i <= 1; i += 0.05) for (let j = -1; j <= 1; j += 0.05) mn = Math.min(mn, greenBumpH(g.c[0] + i * g.rx * 1.18, g.c[1] + j * g.ry * 1.18, h));
+    h.zOff = -mn + 0.01; };
+  for (let it = 0; it < 20 && h.bumps.length; it++) {
+    lift(); let mx = 0;
+    for (let i = -1; i <= 1; i += 0.08) for (let j = -1; j <= 1; j += 0.08) {
+      const x = g.c[0] + i * g.rx * 1.18, y = g.c[1] + j * g.ry * 1.18; const a = slopeAcc(x, y, h); mx = Math.max(mx, Math.hypot(a[0], a[1]) / k);
+    }
+    if (mx <= 0.036) break;
+    for (const b of h.bumps) b.amp *= 0.88; h.pinBump = bumpRaw(h.pin[0], h.pin[1], h.bumps);
+  }
+  if (h.bumps.length) lift();
 }
 
 // ---------- the ball simulation (deterministic, so tests can preview a shot) ----------
@@ -326,6 +380,23 @@ function stakesAlong(pts, color, every, group, closed = true) {
 }
 
 let flag, cupRing, slopeArrows, aimLine, landRing, puttDot;
+// golf-20: a round mesh (rings x spokes) lifted by the green's mounds, so the hills show in the light
+function bumpyEllipse(e, scale, color, yh) {
+  const rings = 22, segs = 72, rot = (e.rot || 0) * Math.PI / 180, pos = [], idx = [], col = [], base = new THREE.Color(color);
+  const P = (rr, a) => { const u = Math.cos(a) * e.rx * scale * rr, v = Math.sin(a) * e.ry * scale * rr;
+    const x = e.c[0] + u * Math.cos(rot) - v * Math.sin(rot), y = e.c[1] + u * Math.sin(rot) + v * Math.cos(rot);
+    const z = greenBumpH(x, y); pos.push(x, yh + z, -y);
+    const f = clamp(0.84 + z * 3.2, 0.74, 1.26); col.push(base.r * f, base.g * f, base.b * f); };   // lighter on the crowns, darker in the hollows
+  P(0, 0);
+  for (let i = 1; i <= rings; i++) for (let j = 0; j < segs; j++) P(i / rings, j / segs * Math.PI * 2);
+  for (let j = 0; j < segs; j++) idx.push(0, 1 + j, 1 + (j + 1) % segs);
+  for (let i = 1; i < rings; i++) for (let j = 0; j < segs; j++) {
+    const a = 1 + (i - 1) * segs + j, b = 1 + (i - 1) * segs + (j + 1) % segs, c = a + segs, d = b + segs;
+    idx.push(a, c, b, b, c, d);
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setIndex(idx); g.computeVertexNormals();
+  return new THREE.Mesh(g, new THREE.MeshLambertMaterial({ vertexColors: true }));
+}
 function buildHole() {
   holeGroup.remove(ballMesh, ballShadow, golfer, traceLine); scene.remove(holeGroup); holeGroup.traverse(o => { if (o.geometry) o.geometry.dispose(); });
   holeGroup = new THREE.Group(); scene.add(holeGroup);
@@ -336,8 +407,9 @@ function buildHole() {
   holeGroup.add(flatMesh(h.bounds, 0x4f8a37, 0.0));
   for (const f of h.fairways) holeGroup.add(flatMesh(f, 0x74b84c, 0.012));
   // mowing stripes on fairways (a few lighter bands)
-  holeGroup.add(flatMesh(ellipsePts(h.green, 1.18), 0x6fbf4f, 0.02));
-  holeGroup.add(flatMesh(ellipsePts(h.green), 0x86d65c, 0.026));
+  setupBumps(h);
+  holeGroup.add(bumpyEllipse(h.green, 1.18, 0x6fbf4f, 0.02));
+  holeGroup.add(bumpyEllipse(h.green, 1, 0x86d65c, 0.026));
   for (const b of h.bunkers) { holeGroup.add(flatMesh(shapePts(b).map(p => p), 0xd9c690, 0.03)); holeGroup.add(flatMesh(shrink(shapePts(b), 0.85), 0xeadcaa, 0.034)); }
   for (const w of h.water) { holeGroup.add(flatMesh(shapePts(w), 0x2d6aa3, 0.035)); stakesAlong(shapePts(w), 0xf4c20d, 9, holeGroup); }
   // tee box and markers
@@ -375,22 +447,22 @@ function buildHole() {
   flag = new THREE.Group();
   const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 2.3, 6), new THREE.MeshLambertMaterial({ color: 0xffffff })); pole.position.y = 1.15;
   const cloth = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 0.4).translate(0.3, 0, 0), new THREE.MeshLambertMaterial({ color: 0xdc2626, side: THREE.DoubleSide })); cloth.position.set(0, 2.05, 0);   // golf-3: hinged at the pole so it turns around the pole and streams downwind
-  flag.add(pole, cloth); flag.position.copy(W(h.pin[0], h.pin[1], 0)); holeGroup.add(flag);
-  cupRing = new THREE.Mesh(new THREE.CircleGeometry(CUP_R, 20), new THREE.MeshBasicMaterial({ color: 0x111111 })); cupRing.rotation.x = -Math.PI / 2; cupRing.position.copy(W(h.pin[0], h.pin[1], 0.03)); holeGroup.add(cupRing);
-  const cupBig = new THREE.Mesh(new THREE.RingGeometry(CUP_R * 1.02, CUP_R * 2.2, 24), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.35 })); cupBig.rotation.x = -Math.PI / 2; cupBig.position.copy(W(h.pin[0], h.pin[1], 0.029)); holeGroup.add(cupBig);
+  flag.add(pole, cloth); flag.position.copy(W(h.pin[0], h.pin[1], greenBumpH(h.pin[0], h.pin[1]))); holeGroup.add(flag);
+  cupRing = new THREE.Mesh(new THREE.CircleGeometry(CUP_R, 20), new THREE.MeshBasicMaterial({ color: 0x111111 })); cupRing.rotation.x = -Math.PI / 2; cupRing.position.copy(W(h.pin[0], h.pin[1], 0.03 + greenBumpH(h.pin[0], h.pin[1]))); holeGroup.add(cupRing);
+  const cupBig = new THREE.Mesh(new THREE.RingGeometry(CUP_R * 1.02, CUP_R * 2.2, 24), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.35 })); cupBig.rotation.x = -Math.PI / 2; cupBig.position.copy(W(h.pin[0], h.pin[1], 0.029 + greenBumpH(h.pin[0], h.pin[1]))); holeGroup.add(cupBig);
   // slope arrows on the green
   slopeArrows = new THREE.Group(); holeGroup.add(slopeArrows);
-  const sl = h.green.slope, sm = Math.hypot(sl[0], sl[1]);
-  if (sm > 0.001) {
-    const ang = Math.atan2(sl[0], sl[1]); // bearing of downhill
+  // golf-20: each arrow shows the slope right where it sits (bigger arrow = steeper), so the mounds can be read
+  {
     const shape = new THREE.Shape([new THREE.Vector2(-0.18, -0.5), new THREE.Vector2(0.18, -0.5), new THREE.Vector2(0.18, 0.1), new THREE.Vector2(0.4, 0.1), new THREE.Vector2(0, 0.6), new THREE.Vector2(-0.4, 0.1), new THREE.Vector2(-0.18, 0.1)]);
     const ag = new THREE.ShapeGeometry(shape); ag.rotateX(-Math.PI / 2);
     const am = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.4 });
-    const g = h.green; const step = 3.6; const size = 0.45 + Math.min(0.55, sm * 30);
+    const g = h.green; const step = 3.0; const k = G * 5 / 7;
     for (let gx = -g.rx; gx <= g.rx; gx += step) for (let gy = -g.ry; gy <= g.ry; gy += step) {
       const px = g.c[0] + gx, py = g.c[1] + gy;
       if (!inEllipse(px, py, g, 0.92) || Math.hypot(px - h.pin[0], py - h.pin[1]) < 1.5) continue;
-      const a = new THREE.Mesh(ag, am); a.position.copy(W(px, py, 0.04)); a.rotation.y = -ang; a.scale.setScalar(size); slopeArrows.add(a);
+      const [ax, ay] = slopeAcc(px, py); const sm = Math.hypot(ax, ay) / k; if (sm < 0.002) continue;
+      const a = new THREE.Mesh(ag, am); a.position.copy(W(px, py, 0.06 + greenBumpH(px, py))); a.rotation.y = -Math.atan2(ax, ay); a.scale.setScalar(0.35 + Math.min(0.7, sm * 25)); slopeArrows.add(a);
     }
   }
   slopeArrows.visible = false;
@@ -554,15 +626,16 @@ function setupAddress() {
   S.meter = 0; S.phase = S.phase === 'flyover' ? 'flyover' : 'aim';
   placeBall(); updateAimVisuals();
   slopeArrows.visible = isPuttLie(S.lie) || S.course.mode === 'putt';
-  if (isPuttLie(S.lie)) { tip(S.lie); if (Math.hypot(...S.hole.green.slope) > 0.002) tip('slope'); }
+  if (isPuttLie(S.lie)) { tip(S.lie); if (Math.hypot(...S.hole.green.slope) > 0.002 || (S.hole.bumps && S.hole.bumps.length)) tip('slope'); }
   else if (S.lie !== 'tee') tip(S.lie);
   updateHud();
 }
 function placeBall(h = 0) {
-  ballMesh.position.copy(W(S.ball.x, S.ball.y, BALL_Y + h)); ballShadow.position.copy(W(S.ball.x, S.ball.y, 0.045));
+  const gb = greenBumpH(S.ball.x, S.ball.y);
+  ballMesh.position.copy(W(S.ball.x, S.ball.y, BALL_Y + h + gb)); ballShadow.position.copy(W(S.ball.x, S.ball.y, 0.045 + gb));
   const perp = [Math.cos(S.aim), -Math.sin(S.aim)];
   const gx = S.ball.x - perp[0] * 0.78, gy = S.ball.y - perp[1] * 0.78;
-  golfer.position.copy(W(gx, gy, 0)); golfer.rotation.y = Math.atan2(perp[0], -perp[1]);
+  golfer.position.copy(W(gx, gy, greenBumpH(gx, gy))); golfer.rotation.y = Math.atan2(perp[0], -perp[1]);
   arms.rotation.z = 0; golfer.visible = true; buildClub();
 }
 function updateAimVisuals() {
@@ -575,10 +648,10 @@ function updateAimVisuals() {
   }
   const n = Math.max(2, Math.floor(len / (S.club === PUTTER ? 0.4 : 4)));
   const geo = new THREE.SphereGeometry(S.club === PUTTER ? 0.035 : 0.18, 6, 4); const mat = new THREE.MeshBasicMaterial({ color: S.club === PUTTER ? 0xffffff : 0xffd84a });
-  for (let i = 1; i <= n; i++) { const d = len * i / n; const m = new THREE.Mesh(geo, mat); m.position.copy(W(S.ball.x + dir[0] * d, S.ball.y + dir[1] * d, 0.08)); aimLine.add(m); }
+  for (let i = 1; i <= n; i++) { const d = len * i / n; const m = new THREE.Mesh(geo, mat); m.position.copy(W(S.ball.x + dir[0] * d, S.ball.y + dir[1] * d, 0.08 + greenBumpH(S.ball.x + dir[0] * d, S.ball.y + dir[1] * d))); aimLine.add(m); }
   const ex = S.ball.x + dir[0] * len, ey = S.ball.y + dir[1] * len;
-  landRing.visible = S.club !== PUTTER; landRing.position.copy(W(ex, ey, 0.06));
-  puttDot.visible = S.club === PUTTER && S.level !== 'golfer'; puttDot.position.copy(W(ex, ey, 0.05));
+  landRing.visible = S.club !== PUTTER; landRing.position.copy(W(ex, ey, 0.06 + greenBumpH(ex, ey)));
+  puttDot.visible = S.club === PUTTER && S.level !== 'golfer'; puttDot.position.copy(W(ex, ey, 0.05 + greenBumpH(ex, ey)));
   aimLine.visible = true;
   S.aimEnd = [ex, ey];
 }
@@ -1108,8 +1181,9 @@ function frame(now) {
       if (arms.rotation.z < (S.shot.opt.club === PUTTER ? 0.35 : 2.2)) arms.rotation.z += dt * 8;
       const sm = S.shot.sim.samples; S.playT += dt * (keys.ShiftLeft ? 3 : 1);
       const i = Math.min(sm.length - 1, Math.floor(S.playT * 60)); const [x, y, hh] = sm[i];
-      ballMesh.position.copy(W(x, y, BALL_Y + hh)); ballShadow.position.copy(W(x, y, 0.045));
-      setTrace(sm.slice(0, i + 1).filter((_, k) => k % 3 === 0).map(s => W(s[0], s[1], BALL_Y + s[2])));
+      const gb = greenBumpH(x, y);
+      ballMesh.position.copy(W(x, y, BALL_Y + hh + (hh < 0.01 ? gb : 0))); ballShadow.position.copy(W(x, y, 0.045 + gb));
+      setTrace(sm.slice(0, i + 1).filter((_, k) => k % 3 === 0).map(s => W(s[0], s[1], BALL_Y + s[2] + (s[2] < 0.01 ? greenBumpH(s[0], s[1]) : 0))));
       if (i >= sm.length - 1) { S.phase = 'rest'; S.restT = 0; }
       if (i % 10 === 0) drawMap();
     }
@@ -1131,7 +1205,7 @@ showMenu();
 
 // ---------- test hook ----------
 window.GOLF = {
-  CLUBS, COURSES,
+  CLUBS, COURSES, slopeAt: (x, y) => { const k = G * 5 / 7; const a = slopeAcc(x, y); return [a[0] / k, a[1] / k]; }, bumpH: (x, y) => greenBumpH(x, y), hole: () => S.hole, goHole: i => startHole(i, false),
   state: () => ({ course: S.course && S.course.id, holeIdx: S.holeIdx, holes: S.course && S.course.holes.length, par: S.hole && S.hole.par,
     strokes: S.strokes, penalties: S.penalties, ball: { ...S.ball }, pin: S.hole && [...S.hole.pin], lie: S.lie, club: S.club, clubName: CLUBS[S.club].name,
     aimDeg: S.aim * 180 / Math.PI, phase: S.phase, toPin: S.hole ? Math.hypot(S.hole.pin[0] - S.ball.x, S.hole.pin[1] - S.ball.y) : 0,
