@@ -31,7 +31,7 @@ Do [Create a Snowman](../snowman/) and [Make a Fancy Column](../fancy-column/) f
 | **Shading buttons** (Wireframe, Solid, Material Preview, Rendered) | Four circles at the top-right of the 3D Viewport |
 | **Toggle X-Ray** button | Just left of the shading circles (Shortcut: Alt+Z) |
 | **Navigation gizmo** ![Navigation gizmo: a ball of coloured dots, red X, green Y, blue Z](../../assets/blender5.3/icon-nav-gizmo.png) | Top-right of the 3D Viewport. Click a coloured dot to look along that axis. |
-| **Modifier Properties** | Properties editor (bottom-right), the blue wrench icon |
+| **Modifier Properties** ![Modifiers tab](../../assets/blender5.3/icon-tab-modifiers.png) | Properties editor (bottom-right), the blue wrench icon |
 | **Adjust Last Operation** panel | Bottom-left of the 3D Viewport, right after an action |
 
 Hover over the column of icons in the Properties editor (or drag its left edge out) to see their names.
@@ -95,7 +95,7 @@ The video shows the mouse buttons and keys at the bottom of the screen as you go
 2. Click the cube. Choose **Object → Delete** ![Delete icon](../../assets/blender5.3/icon-delete-x.png). It's gone. (Shortcut: X)
 3. Choose **Add → Mesh → Cube** ![Cube icon](../../assets/blender5.3/svg/icon-mesh-cube.svg) to bring it back.
 4. Drag the right edge of the **Toolbar** (left side) until the tool names show.
-5. Find the blue **wrench** icon in the **Properties editor** (bottom-right). That's **Modifier Properties**, which you use in Part 5.
+5. Find the blue **wrench** icon in the **Properties editor** (bottom-right). That's **Modifier Properties** ![Modifiers tab](../../assets/blender5.3/icon-tab-modifiers.png), which you use in Part 5.
 6. Choose **File → Save As** and name it `wine_glass_yourname.blend`.
 
 - [ ] There is one cube, and the toolbar shows tool names
@@ -204,7 +204,7 @@ You draw only the **right half** of the glass, from the bottom middle out to the
 
 Everything else stays at its defaults.
 
-1. Open **Modifier Properties** (blue wrench).
+1. Open **Modifier Properties** ![Modifiers tab](../../assets/blender5.3/icon-tab-modifiers.png) (blue wrench).
 2. Click **Add Modifier → Generate → Screw**. Straight away the outline spins into a glass.
 3. Hold the mouse wheel and drag to spin around it.
 
@@ -227,7 +227,7 @@ If the outline doesn't have enough points, curves look jagged. You add points, t
 
 [▶ Watch this part (14:41)](https://youtu.be/lYjcspdTIkM?t=881)
 
-1. Stay in **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg). Click the **Loop Cut** tool. (Shortcut: Ctrl+R)
+1. Stay in **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg). Click the **Loop Cut** ![Loop Cut tool: a cube with a green ring line up its middle](../../assets/blender5.3/icon-tool-loop-cut.png) tool. (Shortcut: Ctrl+R)
 2. Click on a line of the outline. A new point appears on it. Click again for another.
 3. Click the **Select Box** ![Select Box tool](../../assets/blender5.3/icon-tool-select-box.png) tool to get back to normal selecting.
 
@@ -235,7 +235,7 @@ If the outline doesn't have enough points, curves look jagged. You add points, t
 
 [▶ Watch (15:44)](https://youtu.be/lYjcspdTIkM?t=944)
 
-1. Click **Vertex Select** (first of the three small buttons). (Shortcut: 1)
+1. Click **Vertex Select** ![Vertex select icon](../../assets/blender5.3/svg/icon-select-vertex.svg) (first of the three small buttons). (Shortcut: 1)
 2. Click a point. Press **G** (grab): it moves anywhere. Press **G** again: now it only **slides along its line**. Move it and click.
 3. To fatten the stem, click a stem point, press **G** and move it out.
 4. Spin around to check the glass from the side and top (**`** → Top / Front).
@@ -296,7 +296,7 @@ Anything that touches a face or hand should have no sharp edges. A **bevel** rou
 
 [▶ Watch (25:45)](https://youtu.be/lYjcspdTIkM?t=1545)
 
-1. Use **Loop Cut** (Ctrl+R) near the bottom of the foot. Roll the wheel before clicking to add more than one; right-click to keep them evenly spaced.
+1. Use **Loop Cut** ![Loop Cut tool: a cube with a green ring line up its middle](../../assets/blender5.3/icon-tool-loop-cut.png) (Ctrl+R) near the bottom of the foot. Roll the wheel before clicking to add more than one; right-click to keep them evenly spaced.
 2. Alt-click a new ring, press **G G** and slide it down near the bottom edge. The bottom looks flatter.
 
 - [ ] No sharp edges are left on the stem, foot or rim
@@ -351,7 +351,7 @@ It doesn't have to be beautiful. Make a wine glass (or another round object) usi
 
 1. Squash a cube to one point and draw half the outline with **Extrude**.
 2. Spin it with the **Screw** modifier.
-3. Fix the shape with **Loop Cut** and **G G**.
+3. Fix the shape with **Loop Cut** ![Loop Cut tool: a cube with a green ring line up its middle](../../assets/blender5.3/icon-tool-loop-cut.png) and **G G**.
 4. Apply it and **bevel** the sharp edges.
 
 - [ ] My object was made from an outline and the Screw modifier

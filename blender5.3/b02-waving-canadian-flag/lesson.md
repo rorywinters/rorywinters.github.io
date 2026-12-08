@@ -99,7 +99,6 @@ Part 4 · Wind
 4B · Settings | Strength 800 · Noise 2 | Mass 0.1 · Gravity 0.6 · Steps 10
 Part 5 · Flag texture
 5A · Image | Shading · New · Add → Texture → Image Texture | canada_flag.png Color → Base Color
-5B · Turn it | Tex Coord UV → Mapping → Vector | only if sideways
 Part 6 · Look better
 6 · Cloth look | Shade Smooth · Subdivision 0 / Render 2 (red) | Solidify 0.01 · Roughness 0.8 · Sheen 0.3
 Part 7 · Backdrop and render
@@ -258,27 +257,6 @@ The flag streams out to the side and ripples. If it blows back toward the pole, 
 5. Drag from **Image Texture: Color** (yellow dot) to **Principled BSDF: Base Color**.
 
 The flag shows the red bands and maple leaf in the viewport. The red should look like `FF0000` and the middle like `FFFFFF`.
-
-### 5B · Only if the flag is sideways
-
-Skip this if the maple leaf already stands upright. A **Mapping** node turns the picture without changing the mesh.
-
-1. Choose **Add → Input → Texture Coordinate** and place it far left. (Shortcut: Shift+A)
-2. Choose **Add → Vector → Mapping** and place it between Texture Coordinate and the Image Texture.
-3. Drag **Texture Coordinate: UV → Mapping: Vector**, then **Mapping: Vector → Image Texture: Vector** (purple dot, left side).
-4. Type the Mapping values. The flag turns the right way.
-
-```panel
-Mapping:
-Location X | 1
-Rotation Z | 90°
-```
-
-If it ends up upside down, use **Rotation Z** `-90`, **Location X** `0` and **Location Y** `1`.
-
-> **Pick the right one:** the Mapping node controls **where** the picture lands, not its colour. It plugs into the image node's **Vector** input, never between Color and Base Color. Use **Texture Coordinate: UV**, not Generated or Object.
-
-To break a wrong link, drag the wire's input end into empty space. (Shortcut: Ctrl+right-drag across the wire)
 
 - [ ] The flag shows the maple leaf the right way up
 
@@ -441,11 +419,32 @@ Output Quality | Medium Quality
 | Video starts with the flag hanging limp | That's the simulation warming up. Bake from frame 1, then set Frame Start to the first frame where the flag is flying (about 50–70). |
 | Flag stops moving partway through | The cloth cache ends at frame 250 by default. Physics → Cloth → Cache → set End to match your last frame. |
 | Cloth modifier is gone after clicking Apply | **Edit → Undo** ![Undo icon: a curved arrow pointing back](../../assets/blender5.3/svg/icon-edit-undo.svg) (Shortcut: Ctrl+Z), or **Edit → Undo History** and pick the step before Apply Modifier. |
-| Texture is sideways | Use the Mapping node fix in 5B. |
+| Texture is sideways | Use the **Sideways picture fix** below. |
 | Image shows as solid colour or pink | Pink means Blender lost the picture file. Click **Open** on the Image Texture node and pick the PNG again. |
 | Flag looks blocky | **Object → Shade Smooth**, plus Subdivision Surface below Cloth in the modifier stack. |
 | Flag passes through the pole | Add **Collision** physics to the pole, or move the pole slightly further from the flag. |
 | Backdrop looks dark or shadowed | Use an Emission material and untick Shadow under Object tab → Visibility → Ray Visibility. |
+
+### Sideways picture fix
+
+If the maple leaf ever comes out sideways, a **Mapping** node turns the picture without changing the mesh.
+
+1. Choose **Add → Input → Texture Coordinate** and place it far left. (Shortcut: Shift+A)
+2. Choose **Add → Vector → Mapping** and place it between Texture Coordinate and the Image Texture.
+3. Drag **Texture Coordinate: UV → Mapping: Vector**, then **Mapping: Vector → Image Texture: Vector** (purple dot, left side).
+4. Type the Mapping values. The flag turns the right way.
+
+```panel
+Mapping:
+Location X | 1
+Rotation Z | 90°
+```
+
+If it ends up upside down, use **Rotation Z** `-90`, **Location X** `0` and **Location Y** `1`.
+
+> **Pick the right one:** the Mapping node controls **where** the picture lands, not its colour. It plugs into the image node's **Vector** input, never between Color and Base Color. Use **Texture Coordinate: UV**, not Generated or Object.
+
+To break a wrong link, drag the wire's input end into empty space. (Shortcut: Ctrl+right-drag across the wire)
 
 **Video length:** seconds = frames ÷ frame rate. At 24 fps, 240 frames is 10 seconds.
 

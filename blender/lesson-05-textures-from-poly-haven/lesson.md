@@ -222,7 +222,7 @@ Use this on the **Sidewalk** and **Wall**. Normal maps fake the bumps with shadi
 | **Render** (red) | **6** |  |
 
 1. Turn on the wireframe: open the **Overlays** drop-down (two circles, top right of the 3D view) and tick **Wireframe**. Thin lines appear on each block. A plain block has only one face per side.
-2. Select the **Sidewalk**. In **Modifier Properties** (blue wrench), choose **Add Modifier → Generate → Subdivision Surface**.
+2. Select the **Sidewalk**. In **Modifier Properties** ![Modifiers tab](../../assets/blender5.3/icon-tab-modifiers.png) (blue wrench), choose **Add Modifier → Generate → Subdivision Surface**.
 3. Click **Simple** so the block stays square. Set **Levels Viewport** to **5** and **Render** to **6**. Use **3** while you work if Blender slows down.
 
 The wireframe fills with a fine grid of tiny squares. Those are the faces displacement will push.

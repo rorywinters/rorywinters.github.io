@@ -56,7 +56,7 @@ Part 9 · Assignment
 Loop cuts are rings that go around the column. They let you shape one section without changing the rest.
 
 1. Move your mouse over the viewport and press **Tab**. The block goes into Edit Mode, and you see dots and lines on it.
-2. In the toolbar on the left, click the **Loop Cut** tool.
+2. In the toolbar on the left, click the **Loop Cut** ![Loop Cut tool: a cube with a green ring line up its middle](../../assets/blender5.3/icon-tool-loop-cut.png) tool.
 3. Hover over a side of the column. A yellow ring appears. Only use rings that go **around** the column, not up and down.
 4. Click to add a ring. Add about **five** near the top and **five** near the bottom.
 
@@ -73,7 +73,7 @@ Everyone adds a ring in the wrong place sometimes. Here is how to fix it.
 3. Click the **Select Box** ![Select Box tool](../../assets/blender5.3/icon-tool-select-box.png) tool in the toolbar, then click one edge of the extra ring. Only the front edge turns orange.
 4. In the top menu click **Select → Select Loops → Edge Loops**. Now the whole ring turns orange.
 5. Right-click on the column and choose **Dissolve Edges**. The ring disappears.
-6. If you want it back, use the **Loop Cut** tool again.
+6. If you want it back, use the **Loop Cut** ![Loop Cut tool: a cube with a green ring line up its middle](../../assets/blender5.3/icon-tool-loop-cut.png) tool again.
 
 - [ ] The extra ring in the middle is gone
 - [ ] The column still has its rings at the top and bottom
@@ -105,7 +105,7 @@ If your toolbar only shows small icons, you can make it show the names too.
 
 [▶ Watch this part (3:16)](https://youtu.be/lxKNAoFo2Wk?t=196)
 
-1. Use the **Loop Cut** tool to add a new ring near the bottom. Right after you add it, it is already selected (orange).
+1. Use the **Loop Cut** ![Loop Cut tool: a cube with a green ring line up its middle](../../assets/blender5.3/icon-tool-loop-cut.png) tool to add a new ring near the bottom. Right after you add it, it is already selected (orange).
 2. Click the **Move** ![Move tool](../../assets/blender5.3/icon-tool-move.png) tool. Red, green and blue arrows appear.
 3. Drag the **blue** arrow. The ring slides only up or down.
 4. To move a different ring, click one of its edges, then use **Select → Select Loops → Edge Loops** so the whole ring is selected before you move it.

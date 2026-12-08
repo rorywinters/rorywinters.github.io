@@ -30,7 +30,7 @@ The **Boolean** modifier (Part 3) is amber: it is slow to update on detailed obj
 | **Sidebar** (N panel), **Item** tab | Right edge of the 3D Viewport. **View → Sidebar** (Shortcut: N) |
 | **Navigation gizmo** ![Navigation gizmo: a ball of coloured dots, red X, green Y, blue Z](../../assets/blender5.3/icon-nav-gizmo.png) | Top-right of the 3D Viewport. Click **X**, **Y** or **Z** to look along that axis. |
 | **Outliner** ![Outliner icon](../../assets/blender5.3/icon-editor-outliner.png) | Top-right of the window. The **eye** icon hides an object; double-click a name to rename. |
-| **Modifier Properties** | Properties editor (bottom-right), the blue wrench icon |
+| **Modifier Properties** ![Modifiers tab](../../assets/blender5.3/icon-tab-modifiers.png) | Properties editor (bottom-right), the blue wrench icon |
 | **Material Properties** ![Material Properties icon](../../assets/blender5.3/icon-tab-material.png) | Properties editor, the red sphere icon |
 
 ```brief
@@ -77,7 +77,7 @@ B · Animate | I = keyframe · G forward · I | [▶ 12:23](https://youtu.be/30w
 
 [▶ Watch (0:28)](https://youtu.be/30wfJMyzoKw?t=28)
 
-1. Click **Vertex Select**. (Shortcut: 1)
+1. Click **Vertex Select** ![Vertex select icon](../../assets/blender5.3/svg/icon-select-vertex.svg). (Shortcut: 1)
 2. On one side of the block, click a **top front corner**. Hold **Shift** and click the **bottom front corner** under it. The one you click **last** is where they meet.
 3. Choose **Mesh → Merge → At Last**. The top corner drops onto the bottom one and that side slopes. (Shortcut: M → At Last)
 4. Do the same on the other side: click the top front corner, Shift-click the bottom one, **Merge → At Last**.
@@ -142,7 +142,7 @@ You use a cylinder to cut round wheel wells into the wedge. It also becomes the 
 | Axis | X |
 | Mirror Object | Wedge |
 
-1. Click **Wheel**. Open **Modifier Properties** (blue wrench).
+1. Click **Wheel**. Open **Modifier Properties** ![Modifiers tab](../../assets/blender5.3/icon-tab-modifiers.png) (blue wrench).
 2. Click **Add Modifier → Generate → Mirror**.
 3. Click the **Mirror Object** box and choose **Wedge**. A second wheel appears on the other side of the wedge.
 

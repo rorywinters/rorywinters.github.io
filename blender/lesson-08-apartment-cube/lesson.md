@@ -80,7 +80,7 @@ You need 2 cuts going around the building, and 2 cuts going in each of the other
 
 Each side is now a 3 × 3 grid of squares.
 
-> **Pick the right one:** use **Edge → Loop Cut and Slide** (or Ctrl+R), not the **Loop Cut** icon in the toolbar. The icon works differently: you click and drag it, and set the number of cuts in the bar at the top.
+> **Pick the right one:** use **Edge → Loop Cut and Slide** (or Ctrl+R), not the **Loop Cut** ![Loop Cut tool: a cube with a green ring line up its middle](../../assets/blender5.3/icon-tool-loop-cut.png) icon in the toolbar. The icon works differently: you click and drag it, and set the number of cuts in the bar at the top.
 
 - [ ] Every side of the cube is a 3 × 3 grid of equal squares
 

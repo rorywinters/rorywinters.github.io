@@ -216,7 +216,7 @@ The resin stays at 0.9 transmission everywhere except under the numbers, where i
 Add the bevel last, as a modifier, so the UV map stays clean.
 
 1. Return to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) with the d4 selected. (Shortcut: Tab)
-2. Open **Modifier Properties** (blue wrench) and choose **Add Modifier → Generate → Bevel**. The sharp edges round off.
+2. Open **Modifier Properties** ![Modifiers tab](../../assets/blender5.3/icon-tab-modifiers.png) (blue wrench) and choose **Add Modifier → Generate → Bevel**. The sharp edges round off.
 3. Type the values from the table.
 4. Right-click the d4 and choose **Shade Smooth**. The rounded edges go smooth.
 

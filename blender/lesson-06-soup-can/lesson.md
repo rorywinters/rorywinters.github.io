@@ -161,7 +161,7 @@ The UV Editor shows the side of the can unrolled flat, as a long strip on top of
 
 [▶ Watch this part (6:04)](https://youtu.be/za8ghj8zJOY?t=364)
 
-1. Choose the **Loop Cut** tool (or press **Ctrl+R**). Hover over the side of the can. A yellow ring shows where the cut goes.
+1. Choose the **Loop Cut** ![Loop Cut tool: a cube with a green ring line up its middle](../../assets/blender5.3/icon-tool-loop-cut.png) tool (or press **Ctrl+R**). Hover over the side of the can. A yellow ring shows where the cut goes.
 2. Roll the mouse wheel to make it **2** rings, then left-click and slide them up near the top. Click.
 3. If one ring is in the wrong spot, click **Edge Select** (Shortcut: 2), hold **Alt** and click that ring. Press **G** twice: now it slides only along the can. Move it and click.
 
