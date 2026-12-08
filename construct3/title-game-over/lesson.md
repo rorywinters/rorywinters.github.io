@@ -113,6 +113,7 @@ Quick notes: the same steps as the Win layout in [Lesson 9, Part 3](../flag-you-
 3. Right-click the new event sheet under **Event sheets** → **Rename** → type **Title sheet** → **Enter**. Now you can tell it apart from Event sheets 1 and 2.
 4. Click **Title** in the Project Bar. In the **Properties Bar**, set **Size** to **1280, 720**, and check **Event sheet** reads **Title sheet**.
    ![The Layout properties in the Properties Bar: Name, Event sheet, Size (open it with the ▶ arrow), Unbounded scrolling, Sampling, Projection](../../assets/construct3/shots/layout-properties.png)
+   ![Size opened with its ▼ arrow: Width 1280 and Height 720 on their own rows](../../assets/construct3/shots/layout-size-open-width-height.png)
 5. In the **Layers Bar** (bottom-right panel), click **Layer 0**, untick **Transparent**, and set **Background color** to **135, 206, 235**. The Title layout turns sky blue.
    ![The Layers Bar (bottom-right panel): Layer 0 with its visible tick box and lock](../../assets/construct3/shots/layers-bar-layer0-locked.png)
 

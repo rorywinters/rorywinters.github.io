@@ -162,9 +162,10 @@ Missing your Piskel pictures, or starting here? Use these copies of the Part 1 p
 | **Size** | 1280 | 720 |
 
 1. In the **Project Bar** on the right, click **Layout 1** ![Layout icon: a green window](../assets/construct3/icon-layout.png) under **Layouts**.
-2. In the **Properties Bar** on the left, set **Size** to **1280** and **720**. The edge of the layout now lines up with the dotted rectangle.
+2. In the **Properties Bar** on the left, click the **▶** arrow beside **Size**. It turns to **▼** and opens **Width** and **Height** under it. Type `1280` in **Width** and `720` in **Height**, pressing **Enter** after each. The edge of the layout now lines up with the dotted rectangle.
    ![Where the panels are: the Properties Bar is the tall panel on the left](../assets/construct3/shots/panel-locations.png)
    ![The Layout properties in the Properties Bar: Name, Event sheet, Size (open it with the ▶ arrow), Unbounded scrolling, Sampling, Projection](../assets/construct3/shots/layout-properties.png)
+   ![Size opened with its ▼ arrow: Width 1280 and Height 720 on their own rows](../assets/construct3/shots/layout-size-open-width-height.png)
 
 > **Looks small?** The editor shows the layout zoomed out to fit (the zoom percentage is at the bottom of the layout view). Hold **Ctrl** and scroll to zoom. This only changes the view, not the game.
 
