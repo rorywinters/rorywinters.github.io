@@ -460,7 +460,7 @@ const BERM1 = feat('berm', 'Berm 1'), FLAT1 = feat('flat', 'Flat turn 1'), WHOOP
 // ---------- mx-13 BIKE SIZE (Rory): real motocross classes. Smaller engine = gentler pull and lower top speed.
 // 85 cc = junior / kids' class, 125 cc = two-stroke youth / beginner, 250 cc = the default (the speeds on the signs were set on it), 450 cc = open class.
 // mx-16 (Rory): all bikes punchier again (were 4.6 / 5.8 / 7.0 / 8.6) so you can 'give her the beans' out of a corner
-const BIKES = { '85': { name: '85 cc (junior)', POW: 5.6, VMAX: 17.5 }, '125': { name: '125 cc', POW: 7.0, VMAX: 19.5 }, '250': { name: '250 cc', POW: 8.4, VMAX: 21, SLIDE: 1.3 }, '450': { name: '450 cc', POW: 13.5, VMAX: 25, LAUNCH: 0.95 } };   // mx-34 (Rory, Dec 3 2026): the 450 'wasn't very zippy' (was POW 10.2, VMAX 23, soft launch)
+const BIKES = { '85': { name: '85 cc (junior)', POW: 5.6, VMAX: 17.5 }, '125': { name: '125 cc', POW: 7.0, VMAX: 19.5 }, '250': { name: '250 cc', POW: 8.4, VMAX: 21, SLIDE: 1.3 }, '450': { name: '450 cc', POW: 14.5, VMAX: 30, LAUNCH: 0.95 } };   // mx-44 (Rory, Dec 7 2026): more horsepower for everyone (was POW 13.5, VMAX 25)   // mx-34 (Rory, Dec 3 2026): the 450 'wasn't very zippy' (was POW 10.2, VMAX 23, soft launch)
 function applyBike() { const b = BIKES[SET.bike] || BIKES['250']; TUNE.POW = b.POW; TUNE.VMAX = b.VMAX; TUNE.LAUNCH = b.LAUNCH || 0.75; TUNE.SLIDE = b.SLIDE || 1; for (const id of ['sBike', 'sBike2', 'sBike3']) { const e = $(id); if (e && e.value !== SET.bike) e.value = SET.bike; } }
 // ---------- mx-11 SPEED LIMIT SIGNS (Rory): a yellow MAX sign before every turn, the bumps and the jump, so riders get in the
 // habit of reading the posted speed, like driving in town. The HUD shows the limit for the next part of the track and turns
