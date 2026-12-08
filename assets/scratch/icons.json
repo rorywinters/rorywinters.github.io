@@ -1633,5 +1633,170 @@
    121,
    42
   ]
+ },
+ {
+  "file": "icon-block-switch-costume.png",
+  "name": "switch costume to (costume2)",
+  "what": "Changes to a chosen costume",
+  "where": "Code tab → Looks",
+  "menu": "Drag it into the code area",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-looks-costumes-effects.png",
+  "box": [
+   5,
+   8,
+   235,
+   52
+  ]
+ },
+ {
+  "file": "icon-block-next-costume.png",
+  "name": "next costume",
+  "what": "Changes to the next costume (makes walking animations)",
+  "where": "Code tab → Looks",
+  "menu": "Drag it into the code area",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-looks-costumes-effects.png",
+  "box": [
+   5,
+   66,
+   103,
+   50
+  ]
+ },
+ {
+  "file": "icon-block-switch-backdrop.png",
+  "name": "switch backdrop to (backdrop1)",
+  "what": "Changes the stage to a chosen backdrop",
+  "where": "Code tab → Looks",
+  "menu": "Drag it into the code area",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-looks-costumes-effects.png",
+  "box": [
+   5,
+   123,
+   244,
+   51
+  ]
+ },
+ {
+  "file": "icon-block-next-backdrop.png",
+  "name": "next backdrop",
+  "what": "Changes the stage to the next backdrop",
+  "where": "Code tab → Looks",
+  "menu": "Drag it into the code area",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-looks-costumes-effects.png",
+  "box": [
+   5,
+   180,
+   109,
+   50
+  ]
+ },
+ {
+  "file": "icon-block-change-size.png",
+  "name": "change size by (10)",
+  "what": "Makes the sprite bigger (or smaller with a minus number)",
+  "where": "Code tab → Looks",
+  "menu": "Drag it into the code area",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-looks-costumes-effects.png",
+  "box": [
+   5,
+   260,
+   151,
+   52
+  ]
+ },
+ {
+  "file": "icon-block-set-size.png",
+  "name": "set size to (100) %",
+  "what": "Sets an exact size (100 = normal)",
+  "where": "Code tab → Looks",
+  "menu": "Drag it into the code area",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-looks-costumes-effects.png",
+  "box": [
+   5,
+   316,
+   145,
+   52
+  ]
+ },
+ {
+  "file": "icon-block-change-effect.png",
+  "name": "change (color) effect by (25)",
+  "what": "Changes a graphic effect a little (colour, ghost, brightness...)",
+  "where": "Code tab → Looks",
+  "menu": "Drag it into the code area",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-looks-costumes-effects.png",
+  "box": [
+   5,
+   393,
+   234,
+   51
+  ]
+ },
+ {
+  "file": "icon-block-set-effect.png",
+  "name": "set (color) effect to (0)",
+  "what": "Sets a graphic effect to an exact amount",
+  "where": "Code tab → Looks",
+  "menu": "Drag it into the code area",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-looks-costumes-effects.png",
+  "box": [
+   5,
+   453,
+   214,
+   51
+  ]
+ },
+ {
+  "file": "icon-block-clear-graphic-effects.png",
+  "name": "clear graphic effects",
+  "what": "Takes off every graphic effect",
+  "where": "Code tab → Looks",
+  "menu": "Drag it into the code area",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-looks-costumes-effects.png",
+  "box": [
+   5,
+   513,
+   144,
+   51
+  ]
+ },
+ {
+  "file": "icon-block-show.png",
+  "name": "show",
+  "what": "Makes the sprite visible",
+  "where": "Code tab → Looks",
+  "menu": "Drag it into the code area",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-looks-costumes-effects.png",
+  "box": [
+   5,
+   590,
+   58,
+   50
+  ]
+ },
+ {
+  "file": "icon-block-hide.png",
+  "name": "hide",
+  "what": "Hides the sprite",
+  "where": "Code tab → Looks",
+  "menu": "Drag it into the code area",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-looks-costumes-effects.png",
+  "box": [
+   5,
+   648,
+   58,
+   50
+  ]
  }
 ]

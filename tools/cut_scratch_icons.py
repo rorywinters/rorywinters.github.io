@@ -124,6 +124,20 @@ B+=[
 ('block-think-for-secs',S5,(4,652,249,707),'think (Hmm...) for (2) seconds','Shows a thought bubble, then hides it','Code tab \u2192 Looks','Drag it into the code area'),
 ('block-think',S5,(4,710,127,753),'think (Hmm...)','Shows a thought bubble that stays','Code tab \u2192 Looks','Drag it into the code area'),
 ]
+S6='shots/blocks-looks-costumes-effects.png'
+B+=[
+('block-switch-costume',S6,(4, 8, 240, 60),'switch costume to (costume2)','Changes to a chosen costume','Code tab \u2192 Looks','Drag it into the code area'),
+('block-next-costume',S6,(4, 66, 110, 116),'next costume','Changes to the next costume (makes walking animations)','Code tab \u2192 Looks','Drag it into the code area'),
+('block-switch-backdrop',S6,(4, 123, 250, 174),'switch backdrop to (backdrop1)','Changes the stage to a chosen backdrop','Code tab \u2192 Looks','Drag it into the code area'),
+('block-next-backdrop',S6,(4, 180, 116, 230),'next backdrop','Changes the stage to the next backdrop','Code tab \u2192 Looks','Drag it into the code area'),
+('block-change-size',S6,(4, 260, 156, 312),'change size by (10)','Makes the sprite bigger (or smaller with a minus number)','Code tab \u2192 Looks','Drag it into the code area'),
+('block-set-size',S6,(4, 316, 153, 368),'set size to (100) %','Sets an exact size (100 = normal)','Code tab \u2192 Looks','Drag it into the code area'),
+('block-change-effect',S6,(4, 393, 243, 444),'change (color) effect by (25)','Changes a graphic effect a little (colour, ghost, brightness...)','Code tab \u2192 Looks','Drag it into the code area'),
+('block-set-effect',S6,(4, 453, 220, 504),'set (color) effect to (0)','Sets a graphic effect to an exact amount','Code tab \u2192 Looks','Drag it into the code area'),
+('block-clear-graphic-effects',S6,(4, 513, 151, 564),'clear graphic effects','Takes off every graphic effect','Code tab \u2192 Looks','Drag it into the code area'),
+('block-show',S6,(4, 590, 65, 640),'show','Makes the sprite visible','Code tab \u2192 Looks','Drag it into the code area'),
+('block-hide',S6,(4, 648, 65, 698),'hide','Hides the sprite','Code tab \u2192 Looks','Drag it into the code area'),
+]
 ims={}
 def tight(im,box):
     c=im.crop(box); w,h=c.size
