@@ -163,6 +163,16 @@ B+=[
 ('block-when-i-receive',S8,(4, 618, 208, 685),'when I receive (message1)','Starts the script when a broadcast message arrives','Code tab \u2192 Events','Drag it to the top of a script'),
 ('block-broadcast',S8,(4, 688, 190, 742),'broadcast (message1)','Sends a message to every sprite and the stage','Code tab \u2192 Events','Drag it into the code area'),
 ]
+S9='shots/blocks-broadcast-control.png'
+B+=[
+('block-broadcast-and-wait',S9,(4, 6, 249, 54),'broadcast (message1) and wait','Sends a message and waits until every script it starts has finished','Code tab \u2192 Events','Drag it into the code area'),
+('block-wait',S9,(4, 110, 151, 160),'wait (1) seconds','Pauses the script','Code tab \u2192 Control','Drag it into the code area'),
+('block-repeat',S9,(4, 186, 151, 284),'repeat (10)','Runs the blocks inside a set number of times','Code tab \u2192 Control','Drag it into the code area'),
+('block-forever',S9,(4, 290, 151, 387),'forever','Runs the blocks inside over and over until Stop','Code tab \u2192 Control','Drag it into the code area'),
+('block-if-then',S9,(4, 408, 151, 504),'if < > then','Runs the blocks inside only when the condition is true','Code tab \u2192 Control','Drag it into the code area'),
+('block-if-then-else',S9,(4, 513, 151, 657),'if < > then / else','Runs the top blocks when true, the bottom blocks when false','Code tab \u2192 Control','Drag it into the code area'),
+('block-wait-until',S9,(4, 664, 133, 718),'wait until < >','Pauses until the condition is true','Code tab \u2192 Control','Drag it into the code area'),
+]
 ims={}
 def tight(im,box):
     c=im.crop(box); w,h=c.size

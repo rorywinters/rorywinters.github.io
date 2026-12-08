@@ -2113,5 +2113,110 @@
    183,
    52
   ]
+ },
+ {
+  "file": "icon-block-broadcast-and-wait.png",
+  "name": "broadcast (message1) and wait",
+  "what": "Sends a message and waits until every script it starts has finished",
+  "where": "Code tab → Events",
+  "menu": "Drag it into the code area",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-broadcast-control.png",
+  "box": [
+   4,
+   6,
+   245,
+   48
+  ]
+ },
+ {
+  "file": "icon-block-wait.png",
+  "name": "wait (1) seconds",
+  "what": "Pauses the script",
+  "where": "Code tab → Control",
+  "menu": "Drag it into the code area",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-broadcast-control.png",
+  "box": [
+   6,
+   110,
+   144,
+   50
+  ]
+ },
+ {
+  "file": "icon-block-repeat.png",
+  "name": "repeat (10)",
+  "what": "Runs the blocks inside a set number of times",
+  "where": "Code tab → Control",
+  "menu": "Drag it into the code area",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-broadcast-control.png",
+  "box": [
+   6,
+   187,
+   142,
+   97
+  ]
+ },
+ {
+  "file": "icon-block-forever.png",
+  "name": "forever",
+  "what": "Runs the blocks inside over and over until Stop",
+  "where": "Code tab → Control",
+  "menu": "Drag it into the code area",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-broadcast-control.png",
+  "box": [
+   6,
+   291,
+   142,
+   96
+  ]
+ },
+ {
+  "file": "icon-block-if-then.png",
+  "name": "if < > then",
+  "what": "Runs the blocks inside only when the condition is true",
+  "where": "Code tab → Control",
+  "menu": "Drag it into the code area",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-broadcast-control.png",
+  "box": [
+   6,
+   409,
+   142,
+   95
+  ]
+ },
+ {
+  "file": "icon-block-if-then-else.png",
+  "name": "if < > then / else",
+  "what": "Runs the top blocks when true, the bottom blocks when false",
+  "where": "Code tab → Control",
+  "menu": "Drag it into the code area",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-broadcast-control.png",
+  "box": [
+   6,
+   514,
+   142,
+   143
+  ]
+ },
+ {
+  "file": "icon-block-wait-until.png",
+  "name": "wait until < >",
+  "what": "Pauses until the condition is true",
+  "where": "Code tab → Control",
+  "menu": "Drag it into the code area",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-broadcast-control.png",
+  "box": [
+   6,
+   666,
+   125,
+   52
+  ]
  }
 ]
