@@ -129,6 +129,7 @@ The stage is 480 steps wide and 360 high. The middle is **x 0, y 0**.
 2. On the copy, change **right arrow** to **left arrow**. Click in the white oval, type `-10`.
 3. Make two more copies. For **up arrow** and **down arrow**, drag the **change x** block back into the palette (that deletes it) and snap on **change y by** ![change y by (10)](../../assets/scratch/icon-block-change-y.png) instead. Type the numbers from the table.
 4. Press all four arrow keys. The cat moves in each direction.
+   ![The four arrow-key scripts: right change x by 10, left change x by -10, up change y by 10, down change y by -10](../../assets/scratch/shots/arrow-key-scripts.png)
 
 ### 3C · A starting spot
 
