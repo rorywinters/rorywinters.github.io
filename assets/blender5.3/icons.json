@@ -2821,11 +2821,11 @@
   "where": "Toolbar on the left, in Edit Mode",
   "menu": "Edge > Loop Cut and Slide (Shortcut: Ctrl+R)",
   "version": "Blender 5.3",
-  "from": "shots/editmode-toolbar-loop-cut.png",
-  "shot": "shots/editmode-toolbar-loop-cut.png",
+  "from": "shots/editmode-toolbar-names-select-box.png",
+  "shot": "shots/editmode-toolbar-names-select-box.png",
   "box": [
-   18,
-   789,
+   7,
+   681,
    55,
    47
   ]
