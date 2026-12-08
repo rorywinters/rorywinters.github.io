@@ -1035,7 +1035,7 @@ function autoStep() {
     if (!near) vT *= AUTO.boost || 1; else if (near.kind === 'tabletop' && AUTO.jumpBoost) vT *= AUTO.jumpBoost;
   }
   if (pl.stopAtEnd) vT = pl.speed();
-  let gas = clamp((vT - v) * 0.9 + 0.12 * (vT > 0.5) + 0.03 * vT, 0, 0.8), front = 0, rear = 0;
+  let gas = clamp((vT - v) * 0.9 + 0.12 * (vT > 0.5) + 0.03 * vT, 0, AUTO.boost > 1 && v > 12 && !P.air ? 1 : 0.8), front = 0, rear = 0;   // mx-42 DEMO: wide open when boosted, once rolling fast (lower down it loops out)
   if (v > vT + 0.8) { const b = clamp((v - vT) * 0.35, 0, 1); front = b * (Math.abs(P.lean) < 10 * DEG ? 0.7 : 0); rear = b; gas = 0; }
   if (vT < 0.05 && v < 1.2) { front = 0.6; rear = 1; gas = 0; }
   // jump face: a steady throttle, no braking
@@ -1113,7 +1113,7 @@ addEventListener('blur', () => keys.clear());
 //  GAME CONTROLLER (USB or Bluetooth) - the same approach as Sky Ready (flight/sim.js)
 //  Browser Gamepad API (Chrome / Edge / Firefox on computers, Chrome on Android, Safari on iPhone).
 //  Type: auto-detected. Xbox / PlayStation / most others report the 'standard' layout.
-//  Standard: left stick = lean · RT = throttle · LT = front brake · LB or B = rear brake · X = stand / sit
+//  Standard: left stick = lean · RT = throttle · LT or B = rear brake · LB = front brake (mx-42) · X = stand / sit
 //   A = start engine (RIDE on the menu) · Y = view · RB = VOCAB · D-pad up = kill switch · D-pad down = pick up
 //   Start = pause · Back = mistakes.   Other (generic joystick): axis 0 = lean, axis 1 forward = throttle,
 //   back = both brakes, button 0 = start, 1 = stand, 2 = view.
@@ -1135,7 +1135,7 @@ function padPoll() {
   const edge = (i, fn) => { if (down(i) && !PAD.prev[i]) fn(); };
   const card = !$('startCard').hidden || !$('doneCard').hidden;
   if (kind === 'standard') {
-    PAD.lean = DZ(ax[0] || 0); PAD.back = Math.max(0, DZ(ax[1] || 0, 0.15)); PAD.thr = val(7); PAD.front = val(6); PAD.rear = Math.max(down(4) ? 1 : 0, down(1) ? 1 : 0);
+    PAD.lean = DZ(ax[0] || 0); PAD.back = Math.max(0, DZ(ax[1] || 0, 0.15)); PAD.thr = val(7); PAD.front = down(4) ? 1 : 0; PAD.rear = Math.max(val(6), down(1) ? 1 : 0);   // mx-42 (Rory, Dec 7 2026): rear brake on LT, front brake on LB
     if (card) { edge(0, () => keyAction('Enter')); edge(9, () => keyAction('Enter')); }
     else {
       edge(0, () => startEngine()); edge(3, () => toggleView()); edge(5, () => setVocab(!VOC.on));
@@ -1181,7 +1181,7 @@ function padStyle() {
   return !/xbox|xinput|045e/i.test(id) && /054c|dualshock|dualsense|playstation|wireless controller/i.test(id) ? 'ps' : 'xbox';   // Auto: Xbox names unless it looks like a PlayStation pad
 }
 // what each stick / button does in Motocross (the real mapping in padPoll)
-const CM_DO = { ls: 'lean left / right · pull BACK = pull on the bars (front up)', lt: 'front brake', lb: 'rear brake', rt: 'throttle', b: 'rear brake', x: 'HOLD = stand (let go = sit)', a: 'start engine · RIDE on menus', y: 'camera view',
+const CM_DO = { ls: 'lean left / right · pull BACK = pull on the bars (front up)', lt: 'rear brake', lb: 'front brake', rt: 'throttle', b: 'rear brake', x: 'HOLD = stand (let go = sit)', a: 'start engine · RIDE on menus', y: 'camera view',
   rb: 'VOCAB labels', up: 'kill switch RUN / OFF', down: 'pick the bike up', view: 'mistakes list', menu: 'pause', rs: 'not used' };
 // standard-layout button numbers for each part of the drawing
 const CM_BTN = { a: 0, b: 1, x: 2, y: 3, lb: 4, rb: 5, lt: 6, rt: 7, view: 8, menu: 9, up: 12, down: 13 };
@@ -1232,7 +1232,7 @@ function cmPaint(root, on) { if (!root) return; for (const el of root.querySelec
 // KEY GUIDE rows: [action id, what it does, keyboard, controller part, phone button]
 const ACT = {
   lean: ['Lean', 'A / D or ← / →', 'ls', 'LEAN pad'], gas: ['Throttle', 'W or ↑ (Shift = full)', 'rt', 'THROTTLE'], brake: ['Both brakes', 'S or ↓', null, 'both BRAKES'],
-  front: ['Front brake', 'F', 'lt', 'FRONT BRAKE'], rear: ['Rear brake', 'Space or V', 'lb', 'REAR BRAKE'], stand: ['Stand (hold) · E = stand / sit', 'hold 8 or 7', 'x', 'tap STAND'],
+  front: ['Front brake', 'F', 'lb', 'FRONT BRAKE'], rear: ['Rear brake', 'Space or V', 'lt', 'REAR BRAKE'], stand: ['Stand (hold) · E = stand / sit', 'hold 8 or 7', 'x', 'tap STAND'],
   start: ['Start engine', 'Enter', 'a', 'START'], kill: ['Kill switch', 'K', 'up', 'KILL'], pickup: ['Pick bike up', 'R', 'down', 'PICK UP'],
   view: ['Camera view', 'C', 'y', 'VIEW'],
 };

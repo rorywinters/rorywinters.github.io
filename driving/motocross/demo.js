@@ -7,8 +7,12 @@
 //  reloads between them (?track=...&demo=N) and a black title card covers the reload.
 //  Stop any time: Esc, or the small STOP button that shows when the mouse moves.
 // ==========================================================
-const KEY = 'mx-demo';
-const LOAD_MS = 1700;                       // black title card between parts
+const KEY = 'mx-demo', MKEY = 'mx-demo-mode';
+const SITE_URL = 'https://rorywinters.github.io/driving/motocross/';
+let SHORT_MODE = false; try { SHORT_MODE = sessionStorage.getItem(MKEY) === 'short'; } catch (e) { }
+const T = (sec) => SHORT_MODE ? sec * 0.6 : sec;   // the Short is quicker
+const LOAD_MS_LONG = 1700, LOAD_MS_SHORT = 1100;
+const loadMs = () => SHORT_MODE ? LOAD_MS_SHORT : LOAD_MS_LONG;                       // black title card between parts
 
 // track, lesson, bike, seconds on screen, sim seconds skipped before showing (to get to the action)
 const PARTS = [
@@ -70,6 +74,27 @@ body.mxDemo #dmCap { display: block; }
 #dmStop { position: fixed; right: 12px; top: 64px; z-index: 80; display: none; padding: 6px 12px; border-radius: 8px; border: 2px solid #fff;
   background: rgba(200,30,30,.85); color: #fff; font: 800 14px system-ui, Arial, sans-serif; cursor: pointer; }
 #dmStop.show { display: block; }
+#dmCard .qr { background: #fff; padding: 10px; border-radius: 12px; line-height: 0; }
+#dmCard .qr svg { display: block; }
+#dmShare { padding: 12px 22px; border-radius: 12px; border: 3px solid #fff; background: #2060ff; color: #fff; font: 900 22px system-ui, Arial, sans-serif; cursor: pointer; }
+#dmBot { display: none; }
+/* ---- SHORT (vertical 9:16): banner band on top, the riding in the middle, QR band at the bottom ---- */
+body.mxShort #dmBanner { height: 15vh; flex-direction: column; justify-content: center; text-align: center; gap: 6px; padding: 0 12px;
+  background: linear-gradient(#140c28, #281850); font-size: 4.6vw; }
+body.mxShort #dmBanner img { width: 7vh; height: 7vh; }
+body.mxShort #dmBanner small { font-size: 2.6vw; }
+body.mxShort #dmCap { left: 50%; bottom: auto; top: calc(15vh + 12px); transform: translateX(-50%); width: calc(100vw - 32px); max-width: none; text-align: center;
+  border-left: 0; border-top: 5px solid #ffd400; font-size: 4.6vw; }
+body.mxShort #dmCap.hide { transform: translate(-50%, -12px); }
+body.mxShort #dmCap small { font-size: 2.8vw; } body.mxShort #dmCap span { font-size: 3.2vw; }
+body.mxShort.mxDemo #dmBot { display: flex; position: fixed; left: 0; right: 0; bottom: 0; height: 17vh; z-index: 60; align-items: center; justify-content: center; gap: 4vw;
+  background: linear-gradient(#281850, #140c28); color: #fff; font: 800 4.2vw/1.15 system-ui, Arial, sans-serif; pointer-events: none; padding: 0 16px; }
+#dmBot .qr { background: #fff; padding: 1vh; border-radius: 10px; line-height: 0; }
+#dmBot small { display: block; font: 700 3vw/1.3 system-ui, Arial, sans-serif; color: #9fd0ff; margin-top: 4px; }
+body.mxShort #hud { bottom: calc(17vh + 10px) !important; }
+body.mxShort #dmCard { font-size: 8vw; } body.mxShort #dmCard .k { font-size: 3.4vw; } body.mxShort #dmCard .s { font-size: 4.2vw; } body.mxShort #dmCard .u { font-size: 3.4vw; }
+body.mxShort #dmCard img { width: 22vw; height: 22vw; }
+#dmBtnTopS { background: #ff6a00 !important; color: #fff !important; border-color: #ff6a00 !important; font-weight: 900; }
 #dmBtnTop { background: #ffd400 !important; color: #1a1030 !important; border-color: #ffd400 !important; font-weight: 900; }
 `;
 document.head.append(css);
@@ -79,8 +104,26 @@ const banner = document.createElement('div'); banner.id = 'dmBanner';
 banner.innerHTML = `<img src="${LOGO}" alt=""><div>WINTERS INNOVATIVE SOLUTIONS<small>MOTOCROSS SIMULATOR</small></div>`;
 const cap = document.createElement('div'); cap.id = 'dmCap'; cap.className = 'hide';
 const card = document.createElement('div'); card.id = 'dmCard';
+const bot = document.createElement('div'); bot.id = 'dmBot';
 const stopB = document.createElement('button'); stopB.id = 'dmStop'; stopB.type = 'button'; stopB.textContent = '■ STOP DEMO';
-document.body.append(banner, cap, card, stopB);
+document.body.append(banner, cap, card, bot, stopB);
+
+// QR code (the site's own copy of qrcode-generator, MIT: /assets/qrcode/qrcode.js)
+function qrSvg(px) {
+  if (!window.qrcode) return '';
+  const q = window.qrcode(0, 'M'); q.addData(SITE_URL); q.make();
+  const n = q.getModuleCount(), c = px / n; let d = '';
+  for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (q.isDark(r, k)) d += `M${(k * c).toFixed(2)} ${(r * c).toFixed(2)}h${c.toFixed(2)}v${c.toFixed(2)}h-${c.toFixed(2)}z`;
+  return `<div class="qr"><svg width="${px}" height="${px}" viewBox="0 0 ${px} ${px}" shape-rendering="crispEdges"><path d="${d}" fill="#000"/></svg></div>`;
+}
+function fillBot() { const h = Math.round(innerHeight * 0.13); bot.innerHTML = qrSvg(h) + '<div>Scan to ride it<br>on your phone<small>rorywinters.github.io/driving/motocross</small></div>'; }
+(function loadQr() { if (window.qrcode) return; const sc = document.createElement('script'); sc.src = '/assets/qrcode/qrcode.js'; document.head.append(sc); })();
+function share() {
+  const b = $('simShareBtn');
+  if (b) { b.style.setProperty('display', 'block', 'important'); b.click(); return; }
+  if (navigator.share) navigator.share({ title: 'Motocross Simulator', url: SITE_URL }).catch(() => { });
+  else { try { navigator.clipboard.writeText(SITE_URL); } catch (e) { } }
+}
 
 function showCard(html) { const pre = $('dmPre'); if (pre) pre.remove(); card.innerHTML = html; card.classList.remove('fade'); card.classList.add('on'); }
 async function hideCard() { card.classList.add('fade'); await wait(500); card.classList.remove('on', 'fade'); }
@@ -108,25 +151,25 @@ async function intro() {
   showCard(`<img src="${LOGO}" alt=""><div class="k">WINTERS INNOVATIVE SOLUTIONS</div><div>MOTOCROSS SIMULATOR</div>
     <div class="s">Learn to ride a dirt bike by leaning: 14 lessons, from starting the engine to clearing a tabletop</div>`);
   // put a bike on the track behind the card so the free ride starts moving
-  await wait(4200);
+  await wait(SHORT_MODE ? 2800 : 4200);
 }
 async function freeRide() {
   const m = MX();
   document.body.classList.add('mxDemoFree');
   setBike('450'); m.SET.diff = 'rider'; m.setCam('chase');
-  m.start('free'); m.auto(true); setBoost({ bo: 1.5, jb: 1.45 });
+  m.start('free'); m.auto(true); setBoost({ bo: 1.8, jb: 1.45 });
   m.advance(4);                                       // already rolling when the card lifts
   if (card.classList.contains('on')) await hideCard();
   caption('FREE RIDE · 450 cc', 'Ride the whole track', 'Berms, flat turns, rollers, whoops and the tabletop');
-  await ride(14); if (stopped) return;
+  await ride(T(14)); if (stopped) return;
   noCaption(); await ride(1);
   m.setCam('rider'); caption('RIDER VIEW', 'See it through the helmet', 'Press C to switch views');
-  await ride(9); if (stopped) return;
+  await ride(T(9)); if (stopped) return;
   m.setCam('chase'); noCaption(); await ride(1);
   m.vocab(true); caption('VOCAB', 'Learn the names of the parts', 'Press B to label the bike and the track');
-  await ride(8); m.vocab(false); if (stopped) return;
+  await ride(T(8)); m.vocab(false); if (stopped) return;
   caption('PHONE, KEYBOARD OR GAME CONTROLLER', 'Ride it your way', 'Tilt your phone to lean, or plug in an Xbox or PlayStation controller');
-  await ride(8); noCaption();
+  await ride(T(8)); noCaption();
   document.body.classList.remove('mxDemoFree');
 }
 async function lesson(p, i) {
@@ -139,33 +182,43 @@ async function lesson(p, i) {
   m.SET.gauge = p.gauge ? 'on' : 'off';
   m.start(p.id);
   if (p.startup) {                                     // Lesson 1: show the start-up slowly (kill switch, START)
-    m.auto(false); await wait(LOAD_MS); await hideCard();
+    m.auto(false); await wait(loadMs()); await hideCard();
     caption('LESSON ' + n + ' OF ' + TOTAL_LESSONS, name, 'Kill switch to RUN, then START');
     await wait(1200); m.toggleKill(); await wait(1300); m.startEngine(); await wait(600);
     m.auto(true); setBoost(p);
-    await ride(p.secs - 3); noCaption(); return;
+    await ride(T(p.secs) - 3); noCaption(); return;
   }
   m.auto(true); setBoost(p);
   if (p.pre) m.advance(p.pre);
-  await wait(LOAD_MS); if (stopped) return;
+  await wait(loadMs()); if (stopped) return;
   await hideCard();
   caption('LESSON ' + n + ' OF ' + TOTAL_LESSONS, name, short);
-  await ride(p.secs); noCaption();
+  await ride(T(p.secs)); noCaption();
 }
 async function end() {
   MX().auto(false);
   showCard(`<img src="${LOGO}" alt=""><div class="k">WINTERS INNOVATIVE SOLUTIONS</div><div>MOTOCROSS SIMULATOR</div>
-    <div class="s">Free in your browser: computer, phone or tablet</div><div class="u">rorywinters.github.io/driving/motocross</div>
-    <div class="k" style="margin-top:14px">GOOD LUCK, HAVE FUN</div>`);
+    <div class="s">Free in your browser: computer, phone or tablet</div>${qrSvg(SHORT_MODE ? 300 : 220)}<div class="s" style="font-size:20px">Scan to ride it on your phone</div><div class="u">rorywinters.github.io/driving/motocross</div>
+    <div class="row"><button type="button" id="dmShare">📤 SHARE THIS SIMULATOR</button></div>
+    <div class="k" style="margin-top:10px">GOOD LUCK, HAVE FUN</div>`);
+  const sh = $('dmShare'); if (sh) sh.onclick = share;
   try { sessionStorage.removeItem(KEY); } catch (e) { }
 }
 const SHORT = {};
 
 // ---------- run ----------
 function trackNow() { return MX().TRACK || 'main'; }
-async function run(from) {
-  if (running) return; running = true; stopped = false;
+async function run(from, mode) {
+  if (running && !stopped) return;
+  while (running) await wait(50);                       // a stopped run is still winding down: let it finish first
+  running = true; stopped = false;
+  try { await runParts(from, mode); } finally { running = false; }
+}
+async function runParts(from, mode) {
+  if (mode) { SHORT_MODE = mode === 'short'; try { sessionStorage.setItem(MKEY, mode); } catch (e) { } }
+  document.body.classList.toggle('mxShort', SHORT_MODE);
   document.body.classList.add('mxDemo');
+  if (SHORT_MODE) { fillBot(); addEventListener('resize', fillBot); }
   try { MX().startAudio(); } catch (e) { }
   MX().setTut(false);
   for (let i = from; i < PARTS.length && !stopped; i++) {
@@ -182,13 +235,12 @@ async function run(from) {
     else if (p.kind === 'end') { await end(); break; }
     else await lesson(p, i - 1);
   }
-  running = false;
 }
 function stop() {
-  stopped = true; running = false;
+  stopped = true;
   try { sessionStorage.removeItem(KEY); } catch (e) { }
   const m = MX(); m.auto(false); m.AUTO.boost = 0; m.AUTO.jumpBoost = 0; m.vocab(false);
-  document.body.classList.remove('mxDemo', 'mxDemoFree'); card.classList.remove('on'); noCaption(); stopB.classList.remove('show');
+  document.body.classList.remove('mxDemo', 'mxDemoFree', 'mxShort'); card.classList.remove('on'); noCaption(); stopB.classList.remove('show');
   const u = new URLSearchParams(location.search); if (u.has('demo')) { u.delete('demo'); history.replaceState(null, '', location.pathname + (u.toString() ? '?' + u : '')); }
   $('startCard').hidden = false;
 }
@@ -200,12 +252,14 @@ addEventListener('mousemove', () => { if (!document.body.classList.contains('mxD
 // ---------- DEMO buttons ----------
 function addButtons() {
   const top = $('top'), full = $('fullBtn');
-  if (top && !$('dmBtnTop')) { const b = document.createElement('button'); b.id = 'dmBtnTop'; b.type = 'button'; b.textContent = '▶ DEMO'; b.title = 'Self-playing demo for videos (Esc stops it)'; b.onclick = () => run(0); top.insertBefore(b, full || null); }
+  if (top && !$('dmBtnTop')) { const b = document.createElement('button'); b.id = 'dmBtnTop'; b.type = 'button'; b.textContent = '▶ DEMO'; b.title = 'Self-playing demo for videos (Esc stops it)'; b.onclick = () => run(0, 'long'); top.insertBefore(b, full || null);
+    const bs = document.createElement('button'); bs.id = 'dmBtnTopS'; bs.type = 'button'; bs.textContent = '▶ SHORT'; bs.title = 'Vertical demo for YouTube Shorts: make the window tall and narrow first (Esc stops it)'; bs.onclick = () => run(0, 'short'); top.insertBefore(bs, full || null); }
   for (const [boxSel, id] of [['#startCard .box', 'dmBtnStart'], ['#tutCard .box', 'dmBtnTut']]) {
     const box = document.querySelector(boxSel); if (!box || $(id)) continue;
     const row = document.createElement('div'); row.className = 'row'; row.style.justifyContent = 'center';
-    const b = document.createElement('button'); b.id = id; b.type = 'button'; b.textContent = '▶ DEMO (plays by itself, for videos)'; b.onclick = () => run(0);
-    row.append(b); box.append(row);
+    const b = document.createElement('button'); b.id = id; b.type = 'button'; b.textContent = '▶ DEMO (plays by itself, for videos)'; b.onclick = () => run(0, 'long');
+    const bs = document.createElement('button'); bs.id = id + 'S'; bs.type = 'button'; bs.textContent = '▶ SHORT DEMO (vertical, for YouTube Shorts)'; bs.onclick = () => run(0, 'short');
+    row.append(b, bs); box.append(row);
   }
 }
 
