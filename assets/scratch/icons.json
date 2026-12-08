@@ -2578,5 +2578,395 @@
    91,
    39
   ]
+ },
+ {
+  "file": "icon-block-add.png",
+  "name": "( ) + ( )",
+  "what": "Adds two numbers",
+  "where": "Code tab → Operators",
+  "menu": "Drop it into a block that has a round hole",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-operators.png",
+  "box": [
+   5,
+   30,
+   104,
+   37
+  ]
+ },
+ {
+  "file": "icon-block-subtract.png",
+  "name": "( ) - ( )",
+  "what": "Takes one number from another",
+  "where": "Code tab → Operators",
+  "menu": "Drop it into a block that has a round hole",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-operators.png",
+  "box": [
+   3,
+   76,
+   107,
+   38
+  ]
+ },
+ {
+  "file": "icon-block-multiply.png",
+  "name": "( ) * ( )",
+  "what": "Multiplies two numbers",
+  "where": "Code tab → Operators",
+  "menu": "Drop it into a block that has a round hole",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-operators.png",
+  "box": [
+   5,
+   118,
+   101,
+   39
+  ]
+ },
+ {
+  "file": "icon-block-divide.png",
+  "name": "( ) / ( )",
+  "what": "Divides one number by another",
+  "where": "Code tab → Operators",
+  "menu": "Drop it into a block that has a round hole",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-operators.png",
+  "box": [
+   5,
+   161,
+   100,
+   39
+  ]
+ },
+ {
+  "file": "icon-block-pick-random.png",
+  "name": "pick random (1) to (10)",
+  "what": "Reports a random number between the two",
+  "where": "Code tab → Operators",
+  "menu": "Drop it into a block that has a round hole",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-operators.png",
+  "box": [
+   5,
+   226,
+   198,
+   39
+  ]
+ },
+ {
+  "file": "icon-block-greater-than.png",
+  "name": "( ) > (50)",
+  "what": "True when the first is bigger",
+  "where": "Code tab → Operators",
+  "menu": "Drop it into a block that has a pointed hole",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-operators.png",
+  "box": [
+   5,
+   288,
+   131,
+   41
+  ]
+ },
+ {
+  "file": "icon-block-less-than.png",
+  "name": "( ) < (50)",
+  "what": "True when the first is smaller",
+  "where": "Code tab → Operators",
+  "menu": "Drop it into a block that has a pointed hole",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-operators.png",
+  "box": [
+   4,
+   333,
+   132,
+   40
+  ]
+ },
+ {
+  "file": "icon-block-equals.png",
+  "name": "( ) = (50)",
+  "what": "True when both are the same",
+  "where": "Code tab → Operators",
+  "menu": "Drop it into a block that has a pointed hole",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-operators.png",
+  "box": [
+   5,
+   376,
+   131,
+   41
+  ]
+ },
+ {
+  "file": "icon-block-and.png",
+  "name": "< > and < >",
+  "what": "True when both are true",
+  "where": "Code tab → Operators",
+  "menu": "Drop it into a block that has a pointed hole",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-operators.png",
+  "box": [
+   4,
+   440,
+   139,
+   41
+  ]
+ },
+ {
+  "file": "icon-block-or.png",
+  "name": "< > or < >",
+  "what": "True when either one is true",
+  "where": "Code tab → Operators",
+  "menu": "Drop it into a block that has a pointed hole",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-operators.png",
+  "box": [
+   5,
+   485,
+   128,
+   40
+  ]
+ },
+ {
+  "file": "icon-block-not.png",
+  "name": "not < >",
+  "what": "Flips true and false",
+  "where": "Code tab → Operators",
+  "menu": "Drop it into a block that has a pointed hole",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-operators.png",
+  "box": [
+   5,
+   528,
+   99,
+   41
+  ]
+ },
+ {
+  "file": "icon-block-join.png",
+  "name": "join (apple) (banana)",
+  "what": "Joins two pieces of text",
+  "where": "Code tab → Operators",
+  "menu": "Drop it into a block that has a round hole",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-operators.png",
+  "box": [
+   5,
+   594,
+   177,
+   39
+  ]
+ },
+ {
+  "file": "icon-block-letter-of.png",
+  "name": "letter (1) of (apple)",
+  "what": "Reports one letter of some text",
+  "where": "Code tab → Operators",
+  "menu": "Drop it into a block that has a round hole",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-operators.png",
+  "box": [
+   3,
+   638,
+   175,
+   40
+  ]
+ },
+ {
+  "file": "icon-block-length-of.png",
+  "name": "length of (apple)",
+  "what": "Reports how many letters the text has",
+  "where": "Code tab → Operators",
+  "menu": "Drop it into a block that has a round hole",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-operators.png",
+  "box": [
+   5,
+   680,
+   136,
+   40
+  ]
+ },
+ {
+  "file": "icon-block-contains.png",
+  "name": "(apple) contains (a)?",
+  "what": "True when the text has those letters in it",
+  "where": "Code tab → Operators",
+  "menu": "Drop it into a block that has a pointed hole",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-operators-end-variables.png",
+  "box": [
+   2,
+   3,
+   198,
+   39
+  ]
+ },
+ {
+  "file": "icon-block-mod.png",
+  "name": "( ) mod ( )",
+  "what": "Reports the remainder after dividing",
+  "where": "Code tab → Operators",
+  "menu": "Drop it into a block that has a round hole",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-operators-end-variables.png",
+  "box": [
+   3,
+   66,
+   123,
+   38
+  ]
+ },
+ {
+  "file": "icon-block-round.png",
+  "name": "round ( )",
+  "what": "Rounds to the nearest whole number",
+  "where": "Code tab → Operators",
+  "menu": "Drop it into a block that has a round hole",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-operators-end-variables.png",
+  "box": [
+   3,
+   110,
+   98,
+   39
+  ]
+ },
+ {
+  "file": "icon-block-math-of.png",
+  "name": "(abs) of ( )",
+  "what": "Maths functions: abs, floor, sqrt, sin and more",
+  "where": "Code tab → Operators",
+  "menu": "Drop it into a block that has a round hole",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-operators-end-variables.png",
+  "box": [
+   3,
+   172,
+   132,
+   40
+  ]
+ },
+ {
+  "file": "icon-block-make-a-variable.png",
+  "name": "Make a Variable",
+  "what": "Makes a new variable (a named box that holds a value)",
+  "where": "Code tab → Variables",
+  "menu": "Click the button, type a name, OK",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-operators-end-variables.png",
+  "box": [
+   3,
+   268,
+   171,
+   41
+  ]
+ },
+ {
+  "file": "icon-block-my-variable.png",
+  "name": "(my variable)",
+  "what": "Reports the variable’s value (tick the box to show it on the stage)",
+  "where": "Code tab → Variables",
+  "menu": "Drop it into a block that has a round hole",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-operators-end-variables.png",
+  "box": [
+   33,
+   316,
+   103,
+   38
+  ]
+ },
+ {
+  "file": "icon-block-set-variable.png",
+  "name": "set (my variable) to (0)",
+  "what": "Puts a value in the variable",
+  "where": "Code tab → Variables",
+  "menu": "Drag it into the code area",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-operators-end-variables.png",
+  "box": [
+   3,
+   368,
+   216,
+   49
+  ]
+ },
+ {
+  "file": "icon-block-change-variable.png",
+  "name": "change (my variable) by (1)",
+  "what": "Adds to the variable (or takes away with a minus number)",
+  "where": "Code tab → Variables",
+  "menu": "Drag it into the code area",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-operators-end-variables.png",
+  "box": [
+   3,
+   425,
+   235,
+   47
+  ]
+ },
+ {
+  "file": "icon-block-show-variable.png",
+  "name": "show variable (my variable)",
+  "what": "Shows the variable’s box on the stage",
+  "where": "Code tab → Variables",
+  "menu": "Drag it into the code area",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-operators-end-variables.png",
+  "box": [
+   3,
+   481,
+   207,
+   46
+  ]
+ },
+ {
+  "file": "icon-block-hide-variable.png",
+  "name": "hide variable (my variable)",
+  "what": "Hides the variable’s box",
+  "where": "Code tab → Variables",
+  "menu": "Drag it into the code area",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-operators-end-variables.png",
+  "box": [
+   3,
+   538,
+   207,
+   46
+  ]
+ },
+ {
+  "file": "icon-block-make-a-list.png",
+  "name": "Make a List",
+  "what": "Makes a new list",
+  "where": "Code tab → Variables",
+  "menu": "Click the button, type a name, OK",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-operators-end-variables.png",
+  "box": [
+   3,
+   595,
+   143,
+   40
+  ]
+ },
+ {
+  "file": "icon-block-make-a-block.png",
+  "name": "Make a Block",
+  "what": "Makes your own block",
+  "where": "Code tab → My Blocks",
+  "menu": "Click the button, name it, OK",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-operators-end-variables.png",
+  "box": [
+   3,
+   668,
+   155,
+   41
+  ]
  }
 ]

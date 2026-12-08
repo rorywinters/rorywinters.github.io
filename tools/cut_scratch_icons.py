@@ -201,6 +201,36 @@ B+=[
 ('block-online',S11,(35, 641, 118, 679),'online?','True when the computer is online','Code tab \u2192 Sensing','Drop it into a block that has a pointed hole'),
 ('block-username',S11,(35, 683, 128, 722),'username','Reports the Scratch username of the player','Code tab \u2192 Sensing','Drop it into a block that has a round hole'),
 ]
+S12='shots/blocks-operators.png'
+S13='shots/blocks-operators-end-variables.png'
+B+=[
+('block-add',S12,(3, 30, 110, 67),'( ) + ( )','Adds two numbers','Code tab \u2192 Operators','Drop it into a block that has a round hole'),
+('block-subtract',S12,(3, 76, 110, 114),'( ) - ( )','Takes one number from another','Code tab \u2192 Operators','Drop it into a block that has a round hole'),
+('block-multiply',S12,(3, 118, 110, 157),'( ) * ( )','Multiplies two numbers','Code tab \u2192 Operators','Drop it into a block that has a round hole'),
+('block-divide',S12,(3, 161, 110, 200),'( ) / ( )','Divides one number by another','Code tab \u2192 Operators','Drop it into a block that has a round hole'),
+('block-pick-random',S12,(3, 226, 203, 265),'pick random (1) to (10)','Reports a random number between the two','Code tab \u2192 Operators','Drop it into a block that has a round hole'),
+('block-greater-than',S12,(3, 288, 136, 329),'( ) > (50)','True when the first is bigger','Code tab \u2192 Operators','Drop it into a block that has a pointed hole'),
+('block-less-than',S12,(3, 333, 136, 374),'( ) < (50)','True when the first is smaller','Code tab \u2192 Operators','Drop it into a block that has a pointed hole'),
+('block-equals',S12,(3, 376, 136, 419),'( ) = (50)','True when both are the same','Code tab \u2192 Operators','Drop it into a block that has a pointed hole'),
+('block-and',S12,(3, 440, 143, 484),'< > and < >','True when both are true','Code tab \u2192 Operators','Drop it into a block that has a pointed hole'),
+('block-or',S12,(3, 485, 136, 529),'< > or < >','True when either one is true','Code tab \u2192 Operators','Drop it into a block that has a pointed hole'),
+('block-not',S12,(3, 528, 105, 572),'not < >','Flips true and false','Code tab \u2192 Operators','Drop it into a block that has a pointed hole'),
+('block-join',S12,(3, 594, 183, 634),'join (apple) (banana)','Joins two pieces of text','Code tab \u2192 Operators','Drop it into a block that has a round hole'),
+('block-letter-of',S12,(3, 638, 178, 678),'letter (1) of (apple)','Reports one letter of some text','Code tab \u2192 Operators','Drop it into a block that has a round hole'),
+('block-length-of',S12,(3, 680, 141, 720),'length of (apple)','Reports how many letters the text has','Code tab \u2192 Operators','Drop it into a block that has a round hole'),
+('block-contains',S13,(2, 3, 200, 42),'(apple) contains (a)?','True when the text has those letters in it','Code tab \u2192 Operators','Drop it into a block that has a pointed hole'),
+('block-mod',S13,(2, 66, 126, 104),'( ) mod ( )','Reports the remainder after dividing','Code tab \u2192 Operators','Drop it into a block that has a round hole'),
+('block-round',S13,(2, 110, 101, 149),'round ( )','Rounds to the nearest whole number','Code tab \u2192 Operators','Drop it into a block that has a round hole'),
+('block-math-of',S13,(2, 171, 136, 212),'(abs) of ( )','Maths functions: abs, floor, sqrt, sin and more','Code tab \u2192 Operators','Drop it into a block that has a round hole'),
+('block-make-a-variable',S13,(3, 268, 175, 309),'Make a Variable','Makes a new variable (a named box that holds a value)','Code tab \u2192 Variables','Click the button, type a name, OK'),
+('block-my-variable',S13,(33, 316, 136, 354),'(my variable)','Reports the variable’s value (tick the box to show it on the stage)','Code tab \u2192 Variables','Drop it into a block that has a round hole'),
+('block-set-variable',S13,(3, 368, 220, 417),'set (my variable) to (0)','Puts a value in the variable','Code tab \u2192 Variables','Drag it into the code area'),
+('block-change-variable',S13,(3, 425, 238, 472),'change (my variable) by (1)','Adds to the variable (or takes away with a minus number)','Code tab \u2192 Variables','Drag it into the code area'),
+('block-show-variable',S13,(3, 481, 210, 527),'show variable (my variable)','Shows the variable’s box on the stage','Code tab \u2192 Variables','Drag it into the code area'),
+('block-hide-variable',S13,(3, 538, 210, 584),'hide variable (my variable)','Hides the variable’s box','Code tab \u2192 Variables','Drag it into the code area'),
+('block-make-a-list',S13,(3, 595, 146, 635),'Make a List','Makes a new list','Code tab \u2192 Variables','Click the button, type a name, OK'),
+('block-make-a-block',S13,(3, 668, 160, 709),'Make a Block','Makes your own block','Code tab \u2192 My Blocks','Click the button, name it, OK'),
+]
 ims={}
 def tight(im,box):
     c=im.crop(box); w,h=c.size
