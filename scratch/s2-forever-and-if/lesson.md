@@ -93,6 +93,7 @@ Top and bottom | if y position > 160 → set y to 160 | if < −160 → set y to
 
 1. Drag **if < > then** ![if < > then](../../assets/scratch/icon-block-if-then.png) (Control) inside the **forever** ![forever](../../assets/scratch/icon-block-forever.png) mouth.
 2. Click **Sensing** ![Sensing](../../assets/scratch/icon-cat-sensing.png) (light blue). Drag **key (space) pressed?** ![key (space) pressed?](../../assets/scratch/icon-block-key-pressed.png) into the pointed hole of the **if** ![if < > then](../../assets/scratch/icon-block-if-then.png). The hole fits only pointed blocks. Change **space** ![Key dropdown (space)](../../assets/scratch/icon-dropdown-key.png) to **right arrow**.
+   ![The key list open, with right arrow ticked](../../assets/scratch/shots/key-dropdown-open.png)
 3. Drag **change x by (10)** ![change x by (10)](../../assets/scratch/icon-block-change-x.png) inside the **if** ![if < > then](../../assets/scratch/icon-block-if-then.png) and type `5`.
 4. Right-click the **if** ![if < > then](../../assets/scratch/icon-block-if-then.png) block and choose **duplicate**. Drop the copy under the first **if** ![if < > then](../../assets/scratch/icon-block-if-then.png), still inside **forever** ![forever](../../assets/scratch/icon-block-forever.png). Do this until you have four. Change each one to match the table.
 5. Click the **green flag** ![Green flag](../../assets/scratch/icon-green-flag.png), then hold the arrow keys. The cat glides with no pause. Hold two keys to go diagonally.

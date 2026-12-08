@@ -241,6 +241,10 @@ S15='shots/dropdown-space-key.png'
 B+=[
 ('dropdown-key',S15,(0,0,72,36),'Key dropdown (space)','Picks which key the block listens for (space, arrows, letters, any)','Inside when key pressed and key pressed? blocks','Click the white triangle, pick a key'),
 ]
+S16='shots/key-dropdown-open.png'
+B+=[
+('key-choice-right-arrow',S16,(0,154,266,206),'Key list: right arrow (ticked)','The open key list; the tick shows the key now picked','Opens under the key dropdown in when key pressed and key pressed? blocks','Click the white triangle, then click a key in the list'),
+]
 ims={}
 def tight(im,box):
     c=im.crop(box); w,h=c.size

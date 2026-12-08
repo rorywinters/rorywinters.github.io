@@ -3101,5 +3101,20 @@
    71,
    35
   ]
+ },
+ {
+  "file": "icon-key-choice-right-arrow.png",
+  "name": "Key list: right arrow (ticked)",
+  "what": "The open key list; the tick shows the key now picked",
+  "where": "Opens under the key dropdown in when key pressed and key pressed? blocks",
+  "menu": "Click the white triangle, then click a key in the list",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/key-dropdown-open.png",
+  "box": [
+   0,
+   154,
+   266,
+   52
+  ]
  }
 ]
