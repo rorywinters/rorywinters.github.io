@@ -94,7 +94,7 @@ Part 2 · The body bone
 2 · Body | Add → Armature · In Front · Edit Mode · Head 0 · −0.3 · 0.5 · Tail 0 · 1.1 · 0.6 · name Body
 Part 3 · The left legs
 3A · Leg 1 | Add → Single Bone · Head/Tail from the table · name Leg1.L
-3B · Shin 1 | Select its tail · Armature → Extrude · Enter · Tail · name Shin1.L
+3B · Shin 1 | Select its tail · Armature → Extrude · click anywhere · type Tail · name Shin1.L
 3C · Legs 2 to 4 | Same two steps with the table numbers
 Part 4 · Mirror to the right
 4 · Symmetrize | Select → All · Armature → Symmetrize · 8 legs
@@ -182,8 +182,9 @@ Z | 0.9 m
 ### 3B · Leg 1, lower bone
 
 1. Click the **tail** of Leg1.L (the small ball at the knee). Only the ball lights up.
-2. Choose **Armature → Extrude**, then press **Enter** straight away without moving the mouse. (Shortcut: E, then Enter) A new bone starts at the knee, still too short to see.
-3. In the Item tab, set only its **Tail**. The bone now runs from the knee down to the front-left foot.
+2. Choose **Armature → Extrude**. (Shortcut: E) A new bone grows out of the knee and follows the mouse.
+3. Move the mouse a little, anywhere, and click. The new bone stays where you clicked. Its exact spot doesn't matter: you type it next.
+4. In the Item tab, set only its **Tail**. The bone jumps to run from the knee down to the front-left foot.
 
 ```panel
 Tail:
@@ -192,7 +193,7 @@ Y | -1.07 m
 Z | 0 m
 ```
 
-4. Choose **Edit → Rename Active Item** (Shortcut: F2), type `Shin1.L` and press **Enter**.
+5. Choose **Edit → Rename Active Item** (Shortcut: F2), type `Shin1.L` and press **Enter**.
 
 - [ ] Two bones run through the front-left leg: Leg1.L from hip to knee, Shin1.L from knee to foot
 
@@ -336,7 +337,7 @@ Optional.
 | --- | --- |
 | The spider is on its back or face | Undo and import again with the default settings (**Forward −Z**, **Up Y**). |
 | A new bone appeared at the wrong place | Type its **Head** and **Tail** again in the Item tab. Edit Mode must be on. |
-| Extrude made a long bone that follows the mouse | You moved before pressing Enter. Right-click to cancel, then try again and press **Enter** straight away. |
+| The lower bone is pointing the wrong way | That's fine until you type its **Tail**. Click the bone and type the Tail numbers again. |
 | Symmetrize did nothing | The names must end in **.L**. Rename with **Edit → Rename Active Item** (Shortcut: F2), then **Select → All** and Symmetrize again. |
 | The right side got two sets of bones | Symmetrize ran twice. Undo once. |
 | Parent → With Automatic Weights is missing | Click Spider first, then Shift-click the Armature. |
