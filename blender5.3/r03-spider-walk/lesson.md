@@ -159,7 +159,8 @@ Each leg gets two bones: the **upper leg** from hip to knee, and the **lower leg
 
 ### 3A · Leg 1, upper bone
 
-1. Choose **Add → Single Bone**. (Shortcut: Shift+A) A new bone appears and is selected.
+1. Choose **Add → Single Bone** ![Single Bone icon: a white bone](../../assets/blender5.3/icon-add-single-bone.png). (Shortcut: Shift+A) A new bone appears and is selected.
+   ![The Add menu in Edit Mode on an armature: Single Bone, Shortcut Shift A](../../assets/blender5.3/shots/add-single-bone.png)
 2. In the Item tab, set its **Head** and **Tail**. The bone now runs from the front-left hip up to the front-left knee.
 
 ```panel

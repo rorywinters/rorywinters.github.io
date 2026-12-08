@@ -2957,5 +2957,21 @@
    55,
    47
   ]
+ },
+ {
+  "file": "icon-add-single-bone.png",
+  "name": "Single Bone",
+  "what": "Adds one new bone to the armature you are editing",
+  "where": "Add menu, 3D Viewport header, in Edit Mode on an armature",
+  "menu": "Add → Single Bone (Shortcut: Shift+A)",
+  "version": "Blender 5.3",
+  "from": "shots/add-single-bone.png",
+  "shot": "shots/add-single-bone.png",
+  "box": [
+   13,
+   33,
+   24,
+   24
+  ]
  }
 ]

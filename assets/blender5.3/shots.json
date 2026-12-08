@@ -50,6 +50,18 @@
   "used_in": []
  },
  {
+  "file": "shots/add-single-bone.png",
+  "label": "The Add menu while editing an armature (Edit Mode): it has one choice, Single Bone, which adds a new bone",
+  "where": "3D Viewport header, Add menu",
+  "shows": "Single Bone, Shortcut Shift A",
+  "version": "Blender 5.3",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": [
+   "blender5.3/r03-spider-walk/"
+  ]
+ },
+ {
   "file": "shots/adjust-symmetrize.png",
   "label": "The Symmetrize settings: Direction -X to +X, Threshold 0.0001 m",
   "where": "",
