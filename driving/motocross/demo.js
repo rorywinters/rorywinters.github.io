@@ -202,6 +202,7 @@ async function end() {
     <div class="row"><button type="button" id="dmShare">📤 SHARE THIS SIMULATOR</button></div>
     <div class="k" style="margin-top:10px">GOOD LUCK, HAVE FUN</div>`);
   const sh = $('dmShare'); if (sh) sh.onclick = share;
+  setTimeout(() => { if (!stopped && card.classList.contains('on')) share(); }, 2500);   // Rory, Dec 7 2026: the share panel comes up by itself at the end
   try { sessionStorage.removeItem(KEY); } catch (e) { }
 }
 const SHORT = {};
