@@ -2218,5 +2218,365 @@
    125,
    52
   ]
+ },
+ {
+  "file": "icon-block-repeat-until.png",
+  "name": "repeat until < >",
+  "what": "Runs the blocks inside until the condition is true",
+  "where": "Code tab → Control",
+  "menu": "Drag it into the code area",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-control-end-sensing.png",
+  "box": [
+   4,
+   2,
+   140,
+   98
+  ]
+ },
+ {
+  "file": "icon-block-stop.png",
+  "name": "stop (all)",
+  "what": "Stops all scripts, this script, or the sprite’s other scripts",
+  "where": "Code tab → Control",
+  "menu": "Drag it into the code area",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-control-end-sensing.png",
+  "box": [
+   4,
+   126,
+   97,
+   50
+  ]
+ },
+ {
+  "file": "icon-block-when-start-as-clone.png",
+  "name": "when I start as a clone",
+  "what": "Starts the script in each new clone",
+  "where": "Code tab → Control",
+  "menu": "Drag it to the top of a script",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-control-end-sensing.png",
+  "box": [
+   4,
+   199,
+   155,
+   65
+  ]
+ },
+ {
+  "file": "icon-block-create-clone.png",
+  "name": "create clone of (myself)",
+  "what": "Makes a copy of the sprite",
+  "where": "Code tab → Control",
+  "menu": "Drag it into the code area",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-control-end-sensing.png",
+  "box": [
+   4,
+   270,
+   193,
+   52
+  ]
+ },
+ {
+  "file": "icon-block-delete-this-clone.png",
+  "name": "delete this clone",
+  "what": "Removes the clone running the script",
+  "where": "Code tab → Control",
+  "menu": "Drag it into the code area",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-control-end-sensing.png",
+  "box": [
+   4,
+   328,
+   119,
+   48
+  ]
+ },
+ {
+  "file": "icon-block-touching.png",
+  "name": "touching (mouse-pointer)?",
+  "what": "True when the sprite touches the mouse, the edge or another sprite",
+  "where": "Code tab → Sensing",
+  "menu": "Drop it into a block that has a pointed hole",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-control-end-sensing.png",
+  "box": [
+   2,
+   427,
+   243,
+   41
+  ]
+ },
+ {
+  "file": "icon-block-touching-color.png",
+  "name": "touching color ( )?",
+  "what": "True when the sprite touches a colour",
+  "where": "Code tab → Sensing",
+  "menu": "Drop it into a block that has a pointed hole",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-control-end-sensing.png",
+  "box": [
+   2,
+   471,
+   183,
+   41
+  ]
+ },
+ {
+  "file": "icon-block-color-touching-color.png",
+  "name": "color ( ) is touching ( )?",
+  "what": "True when one colour on the sprite touches another",
+  "where": "Code tab → Sensing",
+  "menu": "Drop it into a block that has a pointed hole",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-control-end-sensing.png",
+  "box": [
+   2,
+   515,
+   240,
+   41
+  ]
+ },
+ {
+  "file": "icon-block-distance-to.png",
+  "name": "distance to (mouse-pointer)",
+  "what": "Reports how far away the mouse or a sprite is",
+  "where": "Code tab → Sensing",
+  "menu": "Drop it into a block that has a round hole",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-control-end-sensing.png",
+  "box": [
+   2,
+   561,
+   223,
+   39
+  ]
+ },
+ {
+  "file": "icon-block-ask-and-wait.png",
+  "name": "ask (What’s your name?) and wait",
+  "what": "Asks a question and waits for typing",
+  "where": "Code tab → Sensing",
+  "menu": "Drag it into the code area",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-control-end-sensing.png",
+  "box": [
+   2,
+   623,
+   249,
+   49
+  ]
+ },
+ {
+  "file": "icon-block-answer.png",
+  "name": "answer",
+  "what": "Reports what was typed for the last ask",
+  "where": "Code tab → Sensing",
+  "menu": "Drop it into a block that has a round hole",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-control-end-sensing.png",
+  "box": [
+   33,
+   683,
+   74,
+   39
+  ]
+ },
+ {
+  "file": "icon-block-key-pressed.png",
+  "name": "key (space) pressed?",
+  "what": "True while that key is held down",
+  "where": "Code tab → Sensing",
+  "menu": "Drop it into a block that has a pointed hole",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-sensing-rest.png",
+  "box": [
+   2,
+   2,
+   214,
+   38
+  ]
+ },
+ {
+  "file": "icon-block-mouse-down.png",
+  "name": "mouse down?",
+  "what": "True while the mouse button is held down",
+  "where": "Code tab → Sensing",
+  "menu": "Drop it into a block that has a pointed hole",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-sensing-rest.png",
+  "box": [
+   3,
+   43,
+   127,
+   39
+  ]
+ },
+ {
+  "file": "icon-block-mouse-x.png",
+  "name": "mouse x",
+  "what": "Reports the mouse’s left-right position",
+  "where": "Code tab → Sensing",
+  "menu": "Drop it into a block that has a round hole",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-sensing-rest.png",
+  "box": [
+   4,
+   87,
+   79,
+   35
+  ]
+ },
+ {
+  "file": "icon-block-mouse-y.png",
+  "name": "mouse y",
+  "what": "Reports the mouse’s up-down position",
+  "where": "Code tab → Sensing",
+  "menu": "Drop it into a block that has a round hole",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-sensing-rest.png",
+  "box": [
+   4,
+   133,
+   79,
+   39
+  ]
+ },
+ {
+  "file": "icon-block-set-drag-mode.png",
+  "name": "set drag mode (draggable)",
+  "what": "Lets players drag the sprite in full screen",
+  "where": "Code tab → Sensing",
+  "menu": "Drag it into the code area",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-sensing-rest.png",
+  "box": [
+   4,
+   195,
+   206,
+   52
+  ]
+ },
+ {
+  "file": "icon-block-loudness.png",
+  "name": "loudness",
+  "what": "Reports how loud the microphone hears",
+  "where": "Code tab → Sensing",
+  "menu": "Drop it into a block that has a round hole",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-sensing-rest.png",
+  "box": [
+   35,
+   276,
+   85,
+   40
+  ]
+ },
+ {
+  "file": "icon-block-timer.png",
+  "name": "timer",
+  "what": "Reports seconds since the timer was reset",
+  "where": "Code tab → Sensing",
+  "menu": "Drop it into a block that has a round hole",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-sensing-rest.png",
+  "box": [
+   35,
+   339,
+   64,
+   41
+  ]
+ },
+ {
+  "file": "icon-block-reset-timer.png",
+  "name": "reset timer",
+  "what": "Sets the timer back to 0",
+  "where": "Code tab → Sensing",
+  "menu": "Drag it into the code area",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-sensing-rest.png",
+  "box": [
+   4,
+   383,
+   87,
+   49
+  ]
+ },
+ {
+  "file": "icon-block-of-stage.png",
+  "name": "(backdrop #) of (Stage)",
+  "what": "Reports a value from the stage or another sprite",
+  "where": "Code tab → Sensing",
+  "menu": "Drop it into a block that has a round hole",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-sensing-rest.png",
+  "box": [
+   4,
+   460,
+   218,
+   44
+  ]
+ },
+ {
+  "file": "icon-block-current.png",
+  "name": "current (year)",
+  "what": "Reports the year, month, day, hour, minute or second",
+  "where": "Code tab → Sensing",
+  "menu": "Drop it into a block that has a round hole",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-sensing-rest.png",
+  "box": [
+   35,
+   527,
+   139,
+   42
+  ]
+ },
+ {
+  "file": "icon-block-days-since-2000.png",
+  "name": "days since 2000",
+  "what": "Reports the days since the year 2000",
+  "where": "Code tab → Sensing",
+  "menu": "Drop it into a block that has a round hole",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-sensing-rest.png",
+  "box": [
+   2,
+   576,
+   126,
+   38
+  ]
+ },
+ {
+  "file": "icon-block-online.png",
+  "name": "online?",
+  "what": "True when the computer is online",
+  "where": "Code tab → Sensing",
+  "menu": "Drop it into a block that has a pointed hole",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-sensing-rest.png",
+  "box": [
+   35,
+   641,
+   83,
+   38
+  ]
+ },
+ {
+  "file": "icon-block-username.png",
+  "name": "username",
+  "what": "Reports the Scratch username of the player",
+  "where": "Code tab → Sensing",
+  "menu": "Drop it into a block that has a round hole",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-sensing-rest.png",
+  "box": [
+   35,
+   683,
+   91,
+   39
+  ]
  }
 ]

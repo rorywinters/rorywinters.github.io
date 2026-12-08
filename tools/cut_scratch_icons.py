@@ -173,6 +173,34 @@ B+=[
 ('block-if-then-else',S9,(4, 513, 151, 657),'if < > then / else','Runs the top blocks when true, the bottom blocks when false','Code tab \u2192 Control','Drag it into the code area'),
 ('block-wait-until',S9,(4, 664, 133, 718),'wait until < >','Pauses until the condition is true','Code tab \u2192 Control','Drag it into the code area'),
 ]
+S10='shots/blocks-control-end-sensing.png'
+S11='shots/blocks-sensing-rest.png'
+B+=[
+('block-repeat-until',S10,(4, 2, 145, 100),'repeat until < >','Runs the blocks inside until the condition is true','Code tab \u2192 Control','Drag it into the code area'),
+('block-stop',S10,(4, 126, 101, 177),'stop (all)','Stops all scripts, this script, or the sprite’s other scripts','Code tab \u2192 Control','Drag it into the code area'),
+('block-when-start-as-clone',S10,(4, 196, 161, 264),'when I start as a clone','Starts the script in each new clone','Code tab \u2192 Control','Drag it to the top of a script'),
+('block-create-clone',S10,(4, 270, 198, 322),'create clone of (myself)','Makes a copy of the sprite','Code tab \u2192 Control','Drag it into the code area'),
+('block-delete-this-clone',S10,(4, 328, 123, 377),'delete this clone','Removes the clone running the script','Code tab \u2192 Control','Drag it into the code area'),
+('block-touching',S10,(2, 426, 246, 472),'touching (mouse-pointer)?','True when the sprite touches the mouse, the edge or another sprite','Code tab \u2192 Sensing','Drop it into a block that has a pointed hole'),
+('block-touching-color',S10,(2, 471, 198, 514),'touching color ( )?','True when the sprite touches a colour','Code tab \u2192 Sensing','Drop it into a block that has a pointed hole'),
+('block-color-touching-color',S10,(2, 513, 243, 560),'color ( ) is touching ( )?','True when one colour on the sprite touches another','Code tab \u2192 Sensing','Drop it into a block that has a pointed hole'),
+('block-distance-to',S10,(2, 561, 225, 602),'distance to (mouse-pointer)','Reports how far away the mouse or a sprite is','Code tab \u2192 Sensing','Drop it into a block that has a round hole'),
+('block-ask-and-wait',S10,(2, 623, 253, 672),'ask (What’s your name?) and wait','Asks a question and waits for typing','Code tab \u2192 Sensing','Drag it into the code area'),
+('block-answer',S10,(31, 683, 108, 722),'answer','Reports what was typed for the last ask','Code tab \u2192 Sensing','Drop it into a block that has a round hole'),
+('block-key-pressed',S11,(2, 2, 216, 40),'key (space) pressed?','True while that key is held down','Code tab \u2192 Sensing','Drop it into a block that has a pointed hole'),
+('block-mouse-down',S11,(2, 43, 130, 82),'mouse down?','True while the mouse button is held down','Code tab \u2192 Sensing','Drop it into a block that has a pointed hole'),
+('block-mouse-x',S11,(2, 86, 83, 122),'mouse x','Reports the mouse’s left-right position','Code tab \u2192 Sensing','Drop it into a block that has a round hole'),
+('block-mouse-y',S11,(2, 133, 83, 172),'mouse y','Reports the mouse’s up-down position','Code tab \u2192 Sensing','Drop it into a block that has a round hole'),
+('block-set-drag-mode',S11,(2, 195, 210, 247),'set drag mode (draggable)','Lets players drag the sprite in full screen','Code tab \u2192 Sensing','Drag it into the code area'),
+('block-loudness',S11,(35, 276, 123, 317),'loudness','Reports how loud the microphone hears','Code tab \u2192 Sensing','Drop it into a block that has a round hole'),
+('block-timer',S11,(35, 338, 101, 380),'timer','Reports seconds since the timer was reset','Code tab \u2192 Sensing','Drop it into a block that has a round hole'),
+('block-reset-timer',S11,(2, 383, 93, 432),'reset timer','Sets the timer back to 0','Code tab \u2192 Sensing','Drag it into the code area'),
+('block-of-stage',S11,(2, 460, 235, 504),'(backdrop #) of (Stage)','Reports a value from the stage or another sprite','Code tab \u2192 Sensing','Drop it into a block that has a round hole'),
+('block-current',S11,(35, 526, 175, 569),'current (year)','Reports the year, month, day, hour, minute or second','Code tab \u2192 Sensing','Drop it into a block that has a round hole'),
+('block-days-since-2000',S11,(2, 576, 128, 614),'days since 2000','Reports the days since the year 2000','Code tab \u2192 Sensing','Drop it into a block that has a round hole'),
+('block-online',S11,(35, 641, 118, 679),'online?','True when the computer is online','Code tab \u2192 Sensing','Drop it into a block that has a pointed hole'),
+('block-username',S11,(35, 683, 128, 722),'username','Reports the Scratch username of the player','Code tab \u2192 Sensing','Drop it into a block that has a round hole'),
+]
 ims={}
 def tight(im,box):
     c=im.crop(box); w,h=c.size
