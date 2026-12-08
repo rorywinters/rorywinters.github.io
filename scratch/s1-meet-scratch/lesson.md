@@ -166,6 +166,8 @@ Optional.
 
 Press **space**. The cat says Hello! in a speech bubble. Change the words to your own.
 
+![The Say hi script: when space key pressed, then say Hello! for 2 seconds](../../assets/scratch/shots/space-say-hello.png)
+
 ## Troubleshooting
 
 | Problem | Fix |
