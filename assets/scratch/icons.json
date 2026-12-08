@@ -1,0 +1,1472 @@
+[
+ {
+  "file": "icon-menu-settings.png",
+  "name": "Settings menu",
+  "what": "Language, colour mode and theme",
+  "where": "Purple menu bar, left",
+  "menu": "Settings",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/editor-code-tab-motion.png",
+  "box": [
+   151,
+   116,
+   112,
+   27
+  ]
+ },
+ {
+  "file": "icon-menu-file.png",
+  "name": "File menu",
+  "what": "New, Load from your computer, Save to your computer, Save now",
+  "where": "Purple menu bar, left",
+  "menu": "File",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/editor-code-tab-motion.png",
+  "box": [
+   300,
+   115,
+   79,
+   29
+  ]
+ },
+ {
+  "file": "icon-menu-edit.png",
+  "name": "Edit menu",
+  "what": "Restore, Turbo Mode",
+  "where": "Purple menu bar, left",
+  "menu": "Edit",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/editor-code-tab-motion.png",
+  "box": [
+   418,
+   118,
+   80,
+   24
+  ]
+ },
+ {
+  "file": "icon-share.png",
+  "name": "Share",
+  "what": "Shares the project on the Scratch website",
+  "where": "Purple menu bar, right of the project title",
+  "menu": "Share button",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/editor-code-tab-motion.png",
+  "box": [
+   768,
+   108,
+   76,
+   42
+  ]
+ },
+ {
+  "file": "icon-see-project-page.png",
+  "name": "See Project Page",
+  "what": "Opens the project page (instructions, notes, comments)",
+  "where": "Purple menu bar, middle",
+  "menu": "See Project Page button",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/editor-code-tab-motion.png",
+  "box": [
+   867,
+   119,
+   159,
+   22
+  ]
+ },
+ {
+  "file": "icon-tutorials.png",
+  "name": "Tutorials",
+  "what": "Opens Scratch’s built-in tutorials",
+  "where": "Purple menu bar, middle",
+  "menu": "Tutorials",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/editor-code-tab-motion.png",
+  "box": [
+   1073,
+   114,
+   97,
+   31
+  ]
+ },
+ {
+  "file": "icon-debug.png",
+  "name": "Debug",
+  "what": "Opens Scratch’s debugging help",
+  "where": "Purple menu bar, right of Tutorials",
+  "menu": "Debug",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/editor-code-tab-motion.png",
+  "box": [
+   1184,
+   114,
+   83,
+   30
+  ]
+ },
+ {
+  "file": "icon-my-stuff.png",
+  "name": "My Stuff",
+  "what": "Lists all your saved projects",
+  "where": "Purple menu bar, right, left of your username",
+  "menu": "Folder button",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/editor-code-tab-motion.png",
+  "box": [
+   1656,
+   116,
+   30,
+   26
+  ]
+ },
+ {
+  "file": "icon-tab-code.png",
+  "name": "Code tab",
+  "what": "Shows the blocks and the code area",
+  "where": "Top left, first tab",
+  "menu": "Code tab",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/editor-code-tab-motion.png",
+  "box": [
+   10,
+   172,
+   108,
+   32
+  ]
+ },
+ {
+  "file": "icon-tab-costumes.png",
+  "name": "Costumes tab",
+  "what": "Opens the paint editor for the sprite’s costumes",
+  "where": "Top left, second tab",
+  "menu": "Costumes tab",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/editor-code-tab-motion.png",
+  "box": [
+   140,
+   182,
+   99,
+   25
+  ]
+ },
+ {
+  "file": "icon-tab-sounds.png",
+  "name": "Sounds tab",
+  "what": "Opens the sound editor",
+  "where": "Top left, third tab",
+  "menu": "Sounds tab",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/editor-code-tab-motion.png",
+  "box": [
+   279,
+   185,
+   83,
+   22
+  ]
+ },
+ {
+  "file": "icon-green-flag.png",
+  "name": "Green flag",
+  "what": "Starts the project (runs every when-green-flag-clicked script)",
+  "where": "Above the stage, left",
+  "menu": "Click the green flag",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/editor-code-tab-motion.png",
+  "box": [
+   1308,
+   171,
+   31,
+   31
+  ]
+ },
+ {
+  "file": "icon-stop.png",
+  "name": "Stop",
+  "what": "Stops every script",
+  "where": "Above the stage, right of the green flag",
+  "menu": "Click the red stop sign",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/editor-code-tab-motion.png",
+  "box": [
+   1348,
+   171,
+   31,
+   31
+  ]
+ },
+ {
+  "file": "icon-stage-small.png",
+  "name": "Small stage",
+  "what": "Makes the stage small so the code area is bigger",
+  "where": "Above the stage, top right",
+  "menu": "Small stage button",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/editor-code-tab-motion.png",
+  "box": [
+   1772,
+   166,
+   40,
+   42
+  ]
+ },
+ {
+  "file": "icon-stage-normal.png",
+  "name": "Normal stage",
+  "what": "Puts the stage back to normal size",
+  "where": "Above the stage, top right",
+  "menu": "Normal stage button",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/editor-code-tab-motion.png",
+  "box": [
+   1816,
+   166,
+   44,
+   42
+  ]
+ },
+ {
+  "file": "icon-full-screen.png",
+  "name": "Full screen",
+  "what": "Shows the stage full screen",
+  "where": "Above the stage, far top right",
+  "menu": "Full screen button",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/editor-code-tab-motion.png",
+  "box": [
+   1862,
+   166,
+   44,
+   42
+  ]
+ },
+ {
+  "file": "icon-cat-motion.png",
+  "name": "Motion",
+  "what": "Blue blocks that move and turn sprites",
+  "where": "Block categories, left column",
+  "menu": "Click Motion",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/editor-code-tab-motion.png",
+  "box": [
+   22,
+   220,
+   44,
+   45
+  ]
+ },
+ {
+  "file": "icon-cat-looks.png",
+  "name": "Looks",
+  "what": "Purple blocks for costumes, size, speech and effects",
+  "where": "Block categories, left column",
+  "menu": "Click Looks",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/editor-code-tab-motion.png",
+  "box": [
+   24,
+   278,
+   40,
+   45
+  ]
+ },
+ {
+  "file": "icon-cat-sound.png",
+  "name": "Sound",
+  "what": "Pink blocks that play sounds",
+  "where": "Block categories, left column",
+  "menu": "Click Sound",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/editor-code-tab-motion.png",
+  "box": [
+   22,
+   335,
+   43,
+   45
+  ]
+ },
+ {
+  "file": "icon-cat-events.png",
+  "name": "Events",
+  "what": "Yellow hat blocks that start scripts (green flag, key pressed)",
+  "where": "Block categories, left column",
+  "menu": "Click Events",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/editor-code-tab-motion.png",
+  "box": [
+   22,
+   392,
+   44,
+   46
+  ]
+ },
+ {
+  "file": "icon-cat-control.png",
+  "name": "Control",
+  "what": "Orange blocks: wait, repeat, forever, if",
+  "where": "Block categories, left column",
+  "menu": "Click Control",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/editor-code-tab-motion.png",
+  "box": [
+   20,
+   450,
+   47,
+   45
+  ]
+ },
+ {
+  "file": "icon-cat-sensing.png",
+  "name": "Sensing",
+  "what": "Light blue blocks that check touching, keys and the mouse",
+  "where": "Block categories, left column",
+  "menu": "Click Sensing",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/editor-code-tab-motion.png",
+  "box": [
+   17,
+   507,
+   53,
+   49
+  ]
+ },
+ {
+  "file": "icon-cat-operators.png",
+  "name": "Operators",
+  "what": "Green blocks for maths, comparing and random numbers",
+  "where": "Block categories, left column",
+  "menu": "Click Operators",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/editor-code-tab-motion.png",
+  "box": [
+   12,
+   565,
+   63,
+   48
+  ]
+ },
+ {
+  "file": "icon-cat-variables.png",
+  "name": "Variables",
+  "what": "Dark orange blocks for variables and lists",
+  "where": "Block categories, left column",
+  "menu": "Click Variables",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/editor-code-tab-motion.png",
+  "box": [
+   14,
+   622,
+   59,
+   46
+  ]
+ },
+ {
+  "file": "icon-cat-my-blocks.png",
+  "name": "My Blocks",
+  "what": "Pink blocks you make yourself",
+  "where": "Block categories, left column",
+  "menu": "Click My Blocks",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/editor-code-tab-motion.png",
+  "box": [
+   12,
+   680,
+   64,
+   48
+  ]
+ },
+ {
+  "file": "icon-add-extension.png",
+  "name": "Add Extension",
+  "what": "Adds extra block sets (Pen, Music, Video Sensing)",
+  "where": "Bottom left corner",
+  "menu": "Click the button under the categories",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/editor-code-tab-motion.png",
+  "box": [
+   6,
+   906,
+   74,
+   66
+  ]
+ },
+ {
+  "file": "icon-zoom-in.png",
+  "name": "Zoom in",
+  "what": "Makes the blocks in the code area bigger",
+  "where": "Bottom right of the code area",
+  "menu": "Click the + magnifier",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/editor-code-tab-motion.png",
+  "box": [
+   1207,
+   776,
+   50,
+   50
+  ]
+ },
+ {
+  "file": "icon-zoom-out.png",
+  "name": "Zoom out",
+  "what": "Makes the blocks in the code area smaller",
+  "where": "Bottom right of the code area",
+  "menu": "Click the − magnifier",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/editor-code-tab-motion.png",
+  "box": [
+   1207,
+   826,
+   50,
+   50
+  ]
+ },
+ {
+  "file": "icon-zoom-reset.png",
+  "name": "Reset zoom",
+  "what": "Puts the code area back to normal size",
+  "where": "Bottom right of the code area",
+  "menu": "Click the = button",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/editor-code-tab-motion.png",
+  "box": [
+   1207,
+   886,
+   50,
+   50
+  ]
+ },
+ {
+  "file": "icon-show-sprite.png",
+  "name": "Show",
+  "what": "Makes the sprite visible",
+  "where": "Sprite info panel, Show row",
+  "menu": "Click the eye",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/editor-code-tab-motion.png",
+  "box": [
+   1360,
+   745,
+   43,
+   42
+  ]
+ },
+ {
+  "file": "icon-hide-sprite.png",
+  "name": "Hide",
+  "what": "Hides the sprite",
+  "where": "Sprite info panel, Show row",
+  "menu": "Click the crossed-out eye",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/editor-code-tab-motion.png",
+  "box": [
+   1403,
+   745,
+   43,
+   42
+  ]
+ },
+ {
+  "file": "icon-sprite-x.png",
+  "name": "x position",
+  "what": "Left-right position of the sprite",
+  "where": "Sprite info panel, top row",
+  "menu": "Type in the x box",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/editor-code-tab-motion.png",
+  "box": [
+   1545,
+   706,
+   27,
+   15
+  ]
+ },
+ {
+  "file": "icon-sprite-y.png",
+  "name": "y position",
+  "what": "Up-down position of the sprite",
+  "where": "Sprite info panel, top row",
+  "menu": "Type in the y box",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/editor-code-tab-motion.png",
+  "box": [
+   1684,
+   700,
+   14,
+   27
+  ]
+ },
+ {
+  "file": "icon-delete-sprite.png",
+  "name": "Delete",
+  "what": "Deletes the selected sprite (or costume)",
+  "where": "Top right corner of the selected sprite or costume",
+  "menu": "Click the bin",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/editor-code-tab-motion.png",
+  "box": [
+   1378,
+   803,
+   36,
+   36
+  ]
+ },
+ {
+  "file": "icon-choose-sprite.png",
+  "name": "Choose a Sprite",
+  "what": "Adds a sprite (pick, paint, surprise or upload)",
+  "where": "Sprite pane, bottom right",
+  "menu": "Hover, then pick",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/editor-code-tab-motion.png",
+  "box": [
+   1722,
+   938,
+   70,
+   66
+  ]
+ },
+ {
+  "file": "icon-choose-backdrop.png",
+  "name": "Choose a Backdrop",
+  "what": "Adds a backdrop to the stage",
+  "where": "Stage pane, bottom right",
+  "menu": "Hover, then pick",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/editor-code-tab-motion.png",
+  "box": [
+   1826,
+   938,
+   70,
+   66
+  ]
+ },
+ {
+  "file": "icon-block-move-steps.png",
+  "name": "move (10) steps",
+  "what": "Moves the sprite forward the way it is pointing",
+  "where": "Code tab → Motion",
+  "menu": "Drag it into the code area",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/editor-code-tab-motion.png",
+  "box": [
+   90,
+   246,
+   132,
+   50
+  ]
+ },
+ {
+  "file": "icon-block-turn-right.png",
+  "name": "turn right (15) degrees",
+  "what": "Turns the sprite clockwise",
+  "where": "Code tab → Motion",
+  "menu": "Drag it into the code area",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/editor-code-tab-motion.png",
+  "box": [
+   90,
+   304,
+   168,
+   50
+  ]
+ },
+ {
+  "file": "icon-block-turn-left.png",
+  "name": "turn left (15) degrees",
+  "what": "Turns the sprite anticlockwise",
+  "where": "Code tab → Motion",
+  "menu": "Drag it into the code area",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/editor-code-tab-motion.png",
+  "box": [
+   90,
+   362,
+   168,
+   50
+  ]
+ },
+ {
+  "file": "icon-block-go-to-random.png",
+  "name": "go to (random position)",
+  "what": "Jumps to a random spot, the mouse or another sprite",
+  "where": "Code tab → Motion",
+  "menu": "Drag it into the code area",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/editor-code-tab-motion.png",
+  "box": [
+   90,
+   438,
+   198,
+   50
+  ]
+ },
+ {
+  "file": "icon-block-go-to-xy.png",
+  "name": "go to x: () y: ()",
+  "what": "Jumps to an exact x and y",
+  "where": "Code tab → Motion",
+  "menu": "Drag it into the code area",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/editor-code-tab-motion.png",
+  "box": [
+   90,
+   496,
+   164,
+   50
+  ]
+ },
+ {
+  "file": "icon-block-glide-random.png",
+  "name": "glide (1) secs to (random position)",
+  "what": "Slides smoothly to a spot",
+  "where": "Code tab → Motion",
+  "menu": "Drag it into the code area",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/editor-code-tab-motion.png",
+  "box": [
+   90,
+   553,
+   284,
+   50
+  ]
+ },
+ {
+  "file": "icon-block-glide-xy.png",
+  "name": "glide (1) secs to x: () y: ()",
+  "what": "Slides smoothly to an exact x and y",
+  "where": "Code tab → Motion",
+  "menu": "Drag it into the code area",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/editor-code-tab-motion.png",
+  "box": [
+   90,
+   611,
+   250,
+   50
+  ]
+ },
+ {
+  "file": "icon-block-point-in-direction.png",
+  "name": "point in direction (90)",
+  "what": "Turns to face a direction (90 = right)",
+  "where": "Code tab → Motion",
+  "menu": "Drag it into the code area",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/editor-code-tab-motion.png",
+  "box": [
+   90,
+   688,
+   167,
+   50
+  ]
+ },
+ {
+  "file": "icon-block-point-towards.png",
+  "name": "point towards (mouse-pointer)",
+  "what": "Turns to face the mouse or another sprite",
+  "where": "Code tab → Motion",
+  "menu": "Drag it into the code area",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/editor-code-tab-motion.png",
+  "box": [
+   90,
+   745,
+   240,
+   50
+  ]
+ },
+ {
+  "file": "icon-block-change-x.png",
+  "name": "change x by (10)",
+  "what": "Moves right (or left with a minus number)",
+  "where": "Code tab → Motion",
+  "menu": "Drag it into the code area",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/editor-code-tab-motion.png",
+  "box": [
+   90,
+   823,
+   134,
+   50
+  ]
+ },
+ {
+  "file": "icon-block-set-x.png",
+  "name": "set x to (0)",
+  "what": "Puts the sprite at an exact left-right spot",
+  "where": "Code tab → Motion",
+  "menu": "Drag it into the code area",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/editor-code-tab-motion.png",
+  "box": [
+   90,
+   880,
+   104,
+   50
+  ]
+ },
+ {
+  "file": "icon-paint-undo.png",
+  "name": "Undo",
+  "what": "Takes back the last change",
+  "where": "Costumes tab, beside the costume name",
+  "menu": "Undo arrow (Shortcut: Ctrl Z)",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/costumes-tab-paint-editor.png",
+  "box": [
+   451,
+   88,
+   25,
+   17
+  ]
+ },
+ {
+  "file": "icon-paint-redo.png",
+  "name": "Redo",
+  "what": "Puts back what Undo took away",
+  "where": "Costumes tab, beside Undo",
+  "menu": "Redo arrow (Shortcut: Ctrl Shift Z)",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/costumes-tab-paint-editor.png",
+  "box": [
+   491,
+   88,
+   25,
+   17
+  ]
+ },
+ {
+  "file": "icon-paint-group.png",
+  "name": "Group",
+  "what": "Joins the selected shapes into one",
+  "where": "Costumes tab, top row",
+  "menu": "Group",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/costumes-tab-paint-editor.png",
+  "box": [
+   549,
+   72,
+   40,
+   50
+  ]
+ },
+ {
+  "file": "icon-paint-ungroup.png",
+  "name": "Ungroup",
+  "what": "Splits a group back into shapes",
+  "where": "Costumes tab, top row",
+  "menu": "Ungroup",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/costumes-tab-paint-editor.png",
+  "box": [
+   603,
+   72,
+   53,
+   50
+  ]
+ },
+ {
+  "file": "icon-paint-forward.png",
+  "name": "Forward",
+  "what": "Moves the shape one layer up",
+  "where": "Costumes tab, top row",
+  "menu": "Forward",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/costumes-tab-paint-editor.png",
+  "box": [
+   686,
+   74,
+   51,
+   46
+  ]
+ },
+ {
+  "file": "icon-paint-backward.png",
+  "name": "Backward",
+  "what": "Moves the shape one layer down",
+  "where": "Costumes tab, top row",
+  "menu": "Backward",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/costumes-tab-paint-editor.png",
+  "box": [
+   745,
+   74,
+   60,
+   46
+  ]
+ },
+ {
+  "file": "icon-paint-front.png",
+  "name": "Front",
+  "what": "Moves the shape to the very top",
+  "where": "Costumes tab, top row",
+  "menu": "Front",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/costumes-tab-paint-editor.png",
+  "box": [
+   843,
+   74,
+   35,
+   46
+  ]
+ },
+ {
+  "file": "icon-paint-back.png",
+  "name": "Back",
+  "what": "Moves the shape to the very bottom",
+  "where": "Costumes tab, top row",
+  "menu": "Back",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/costumes-tab-paint-editor.png",
+  "box": [
+   904,
+   74,
+   33,
+   46
+  ]
+ },
+ {
+  "file": "icon-paint-copy.png",
+  "name": "Copy",
+  "what": "Copies the selected shape",
+  "where": "Costumes tab, second row",
+  "menu": "Copy (Shortcut: Ctrl C)",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/costumes-tab-paint-editor.png",
+  "box": [
+   550,
+   141,
+   34,
+   50
+  ]
+ },
+ {
+  "file": "icon-paint-paste.png",
+  "name": "Paste",
+  "what": "Pastes the copied shape",
+  "where": "Costumes tab, second row",
+  "menu": "Paste (Shortcut: Ctrl V)",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/costumes-tab-paint-editor.png",
+  "box": [
+   609,
+   141,
+   37,
+   47
+  ]
+ },
+ {
+  "file": "icon-paint-delete.png",
+  "name": "Delete",
+  "what": "Deletes the selected shape",
+  "where": "Costumes tab, second row",
+  "menu": "Delete (Shortcut: Delete)",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/costumes-tab-paint-editor.png",
+  "box": [
+   692,
+   140,
+   42,
+   48
+  ]
+ },
+ {
+  "file": "icon-paint-flip-horizontal.png",
+  "name": "Flip Horizontal",
+  "what": "Mirrors the shape left to right",
+  "where": "Costumes tab, second row",
+  "menu": "Flip Horizontal",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/costumes-tab-paint-editor.png",
+  "box": [
+   773,
+   142,
+   85,
+   49
+  ]
+ },
+ {
+  "file": "icon-paint-flip-vertical.png",
+  "name": "Flip Vertical",
+  "what": "Flips the shape upside down",
+  "where": "Costumes tab, second row",
+  "menu": "Flip Vertical",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/costumes-tab-paint-editor.png",
+  "box": [
+   866,
+   141,
+   69,
+   50
+  ]
+ },
+ {
+  "file": "icon-paint-fill-colour.png",
+  "name": "Fill",
+  "what": "Colour inside the shape",
+  "where": "Costumes tab, second row, left",
+  "menu": "Click the Fill swatch",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/costumes-tab-paint-editor.png",
+  "box": [
+   202,
+   142,
+   93,
+   46
+  ]
+ },
+ {
+  "file": "icon-paint-outline-colour.png",
+  "name": "Outline",
+  "what": "Colour and thickness of the shape’s edge",
+  "where": "Costumes tab, second row, beside Fill",
+  "menu": "Click the Outline swatch; type the width",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/costumes-tab-paint-editor.png",
+  "box": [
+   310,
+   142,
+   118,
+   46
+  ]
+ },
+ {
+  "file": "icon-paint-tool-select.png",
+  "name": "Select tool",
+  "what": "Picks, moves and resizes shapes",
+  "where": "Costumes tab, tool column, first",
+  "menu": "Click the arrow",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/costumes-tab-paint-editor.png",
+  "box": [
+   208,
+   235,
+   54,
+   52
+  ]
+ },
+ {
+  "file": "icon-paint-tool-reshape.png",
+  "name": "Reshape tool",
+  "what": "Drags the points of a shape",
+  "where": "Costumes tab, tool column, right of Select",
+  "menu": "Click the pointer with a point",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/costumes-tab-paint-editor.png",
+  "box": [
+   308,
+   242,
+   32,
+   39
+  ]
+ },
+ {
+  "file": "icon-paint-tool-brush.png",
+  "name": "Brush",
+  "what": "Draws freehand lines",
+  "where": "Costumes tab, tool column",
+  "menu": "Click the brush",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/costumes-tab-paint-editor.png",
+  "box": [
+   217,
+   305,
+   36,
+   32
+  ]
+ },
+ {
+  "file": "icon-paint-tool-eraser.png",
+  "name": "Eraser",
+  "what": "Rubs out parts of shapes",
+  "where": "Costumes tab, tool column",
+  "menu": "Click the eraser",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/costumes-tab-paint-editor.png",
+  "box": [
+   308,
+   306,
+   34,
+   31
+  ]
+ },
+ {
+  "file": "icon-paint-tool-fill.png",
+  "name": "Fill tool",
+  "what": "Fills a shape with the Fill colour",
+  "where": "Costumes tab, tool column",
+  "menu": "Click the paint bucket",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/costumes-tab-paint-editor.png",
+  "box": [
+   218,
+   364,
+   34,
+   32
+  ]
+ },
+ {
+  "file": "icon-paint-tool-text.png",
+  "name": "Text",
+  "what": "Types words onto the costume",
+  "where": "Costumes tab, tool column",
+  "menu": "Click the T",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/costumes-tab-paint-editor.png",
+  "box": [
+   310,
+   366,
+   30,
+   30
+  ]
+ },
+ {
+  "file": "icon-paint-tool-line.png",
+  "name": "Line",
+  "what": "Draws straight lines",
+  "where": "Costumes tab, tool column",
+  "menu": "Click the line",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/costumes-tab-paint-editor.png",
+  "box": [
+   219,
+   425,
+   32,
+   32
+  ]
+ },
+ {
+  "file": "icon-paint-tool-circle.png",
+  "name": "Circle",
+  "what": "Draws circles and ovals (hold Shift for a perfect circle)",
+  "where": "Costumes tab, tool column",
+  "menu": "Click the circle",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/costumes-tab-paint-editor.png",
+  "box": [
+   310,
+   426,
+   30,
+   30
+  ]
+ },
+ {
+  "file": "icon-paint-tool-rectangle.png",
+  "name": "Rectangle",
+  "what": "Draws rectangles (hold Shift for a square)",
+  "where": "Costumes tab, tool column",
+  "menu": "Click the square",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/costumes-tab-paint-editor.png",
+  "box": [
+   220,
+   486,
+   30,
+   30
+  ]
+ },
+ {
+  "file": "icon-paint-convert-to-bitmap.png",
+  "name": "Convert to Bitmap",
+  "what": "Turns the costume into pixels (Bitmap mode)",
+  "where": "Costumes tab, under the drawing area, left",
+  "menu": "Convert to Bitmap",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/costumes-tab-paint-editor.png",
+  "box": [
+   362,
+   746,
+   190,
+   50
+  ]
+ },
+ {
+  "file": "icon-paint-zoom-out.png",
+  "name": "Zoom out",
+  "what": "Makes the costume smaller on screen",
+  "where": "Costumes tab, under the drawing area, right",
+  "menu": "Click the − magnifier",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/costumes-tab-paint-editor.png",
+  "box": [
+   1145,
+   760,
+   24,
+   24
+  ]
+ },
+ {
+  "file": "icon-paint-zoom-reset.png",
+  "name": "Reset zoom",
+  "what": "Back to normal size",
+  "where": "Costumes tab, under the drawing area, right",
+  "menu": "Click the = button",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/costumes-tab-paint-editor.png",
+  "box": [
+   1188,
+   764,
+   17,
+   15
+  ]
+ },
+ {
+  "file": "icon-paint-zoom-in.png",
+  "name": "Zoom in",
+  "what": "Makes the costume bigger on screen",
+  "where": "Costumes tab, under the drawing area, right",
+  "menu": "Click the + magnifier",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/costumes-tab-paint-editor.png",
+  "box": [
+   1225,
+   760,
+   24,
+   24
+  ]
+ },
+ {
+  "file": "icon-choose-costume.png",
+  "name": "Choose a Costume",
+  "what": "Adds a costume (pick, paint, surprise or upload)",
+  "where": "Costumes tab, bottom left",
+  "menu": "Hover, then pick",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/costumes-tab-paint-editor.png",
+  "box": [
+   60,
+   732,
+   70,
+   70
+  ]
+ },
+ {
+  "file": "icon-sound-copy.png",
+  "name": "Copy",
+  "what": "Copies the selected part of the sound",
+  "where": "Sounds tab, top row",
+  "menu": "Copy (Shortcut: Ctrl C)",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/sounds-tab-sound-editor.png",
+  "box": [
+   620,
+   138,
+   36,
+   50
+  ]
+ },
+ {
+  "file": "icon-sound-paste.png",
+  "name": "Paste",
+  "what": "Pastes the copied part into the sound",
+  "where": "Sounds tab, top row",
+  "menu": "Paste (Shortcut: Ctrl V)",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/sounds-tab-sound-editor.png",
+  "box": [
+   700,
+   139,
+   37,
+   46
+  ]
+ },
+ {
+  "file": "icon-sound-copy-to-new.png",
+  "name": "Copy to New",
+  "what": "Makes a new sound from the selected part",
+  "where": "Sounds tab, top row",
+  "menu": "Copy to New",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/sounds-tab-sound-editor.png",
+  "box": [
+   760,
+   138,
+   78,
+   50
+  ]
+ },
+ {
+  "file": "icon-sound-delete.png",
+  "name": "Delete",
+  "what": "Cuts out the selected part of the sound",
+  "where": "Sounds tab, top row, right",
+  "menu": "Delete (Shortcut: Delete)",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/sounds-tab-sound-editor.png",
+  "box": [
+   879,
+   138,
+   41,
+   47
+  ]
+ },
+ {
+  "file": "icon-sound-undo.png",
+  "name": "Undo",
+  "what": "Takes back the last change",
+  "where": "Sounds tab, beside the sound name",
+  "menu": "Undo arrow (Shortcut: Ctrl Z)",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/sounds-tab-sound-editor.png",
+  "box": [
+   485,
+   153,
+   24,
+   16
+  ]
+ },
+ {
+  "file": "icon-sound-redo.png",
+  "name": "Redo",
+  "what": "Puts back what Undo took away",
+  "where": "Sounds tab, beside Undo",
+  "menu": "Redo arrow (Shortcut: Ctrl Shift Z)",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/sounds-tab-sound-editor.png",
+  "box": [
+   524,
+   153,
+   24,
+   16
+  ]
+ },
+ {
+  "file": "icon-sound-play.png",
+  "name": "Play",
+  "what": "Plays the sound",
+  "where": "Sounds tab, under the sound wave, left",
+  "menu": "Click the round play button",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/sounds-tab-sound-editor.png",
+  "box": [
+   207,
+   560,
+   66,
+   66
+  ]
+ },
+ {
+  "file": "icon-sound-faster.png",
+  "name": "Faster",
+  "what": "Speeds the sound up (higher pitch)",
+  "where": "Sounds tab, effects row",
+  "menu": "Faster",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/sounds-tab-sound-editor.png",
+  "box": [
+   308,
+   574,
+   41,
+   40
+  ]
+ },
+ {
+  "file": "icon-sound-slower.png",
+  "name": "Slower",
+  "what": "Slows the sound down (lower pitch)",
+  "where": "Sounds tab, effects row",
+  "menu": "Slower",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/sounds-tab-sound-editor.png",
+  "box": [
+   381,
+   574,
+   45,
+   40
+  ]
+ },
+ {
+  "file": "icon-sound-louder.png",
+  "name": "Louder",
+  "what": "Turns the sound up",
+  "where": "Sounds tab, effects row",
+  "menu": "Louder",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/sounds-tab-sound-editor.png",
+  "box": [
+   456,
+   574,
+   45,
+   40
+  ]
+ },
+ {
+  "file": "icon-sound-softer.png",
+  "name": "Softer",
+  "what": "Turns the sound down",
+  "where": "Sounds tab, effects row",
+  "menu": "Softer",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/sounds-tab-sound-editor.png",
+  "box": [
+   534,
+   574,
+   39,
+   40
+  ]
+ },
+ {
+  "file": "icon-sound-mute.png",
+  "name": "Mute",
+  "what": "Makes the selected part silent",
+  "where": "Sounds tab, effects row",
+  "menu": "Mute",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/sounds-tab-sound-editor.png",
+  "box": [
+   612,
+   572,
+   33,
+   42
+  ]
+ },
+ {
+  "file": "icon-sound-fade-in.png",
+  "name": "Fade in",
+  "what": "Starts quiet and gets louder",
+  "where": "Sounds tab, effects row",
+  "menu": "Fade in",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/sounds-tab-sound-editor.png",
+  "box": [
+   680,
+   571,
+   47,
+   43
+  ]
+ },
+ {
+  "file": "icon-sound-fade-out.png",
+  "name": "Fade out",
+  "what": "Gets quieter to silence",
+  "where": "Sounds tab, effects row",
+  "menu": "Fade out",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/sounds-tab-sound-editor.png",
+  "box": [
+   751,
+   571,
+   55,
+   43
+  ]
+ },
+ {
+  "file": "icon-sound-reverse.png",
+  "name": "Reverse",
+  "what": "Plays the sound backwards",
+  "where": "Sounds tab, effects row",
+  "menu": "Reverse",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/sounds-tab-sound-editor.png",
+  "box": [
+   828,
+   572,
+   51,
+   42
+  ]
+ },
+ {
+  "file": "icon-sound-robot.png",
+  "name": "Robot",
+  "what": "Gives the sound a robot voice",
+  "where": "Sounds tab, effects row",
+  "menu": "Robot",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/sounds-tab-sound-editor.png",
+  "box": [
+   909,
+   571,
+   39,
+   43
+  ]
+ },
+ {
+  "file": "icon-choose-sound.png",
+  "name": "Choose a Sound",
+  "what": "Adds a sound (pick, record, surprise or upload)",
+  "where": "Sounds tab, bottom left",
+  "menu": "Hover, then pick",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/sounds-tab-sound-editor.png",
+  "box": [
+   60,
+   792,
+   70,
+   70
+  ]
+ },
+ {
+  "file": "icon-sprite-menu-upload.png",
+  "name": "Upload Sprite",
+  "what": "Adds a sprite from a picture file on your computer",
+  "where": "Choose a Sprite pop-up (hover the cat button), top",
+  "menu": "Hover Choose a Sprite → Upload Sprite",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/choose-sprite-menu.png",
+  "box": [
+   19,
+   16,
+   33,
+   24
+  ]
+ },
+ {
+  "file": "icon-sprite-menu-surprise.png",
+  "name": "Surprise",
+  "what": "Adds a random sprite from the library",
+  "where": "Choose a Sprite pop-up, second",
+  "menu": "Hover Choose a Sprite → Surprise",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/choose-sprite-menu.png",
+  "box": [
+   20,
+   60,
+   23,
+   24
+  ]
+ },
+ {
+  "file": "icon-sprite-menu-paint.png",
+  "name": "Paint",
+  "what": "Adds a blank sprite and opens the Costumes tab to draw it",
+  "where": "Choose a Sprite pop-up, third",
+  "menu": "Hover Choose a Sprite → Paint",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/choose-sprite-menu.png",
+  "box": [
+   19,
+   106,
+   25,
+   24
+  ]
+ },
+ {
+  "file": "icon-sprite-menu-choose.png",
+  "name": "Choose a Sprite (library)",
+  "what": "Opens the sprite library to pick one",
+  "where": "Choose a Sprite pop-up, fourth",
+  "menu": "Hover Choose a Sprite → Choose a Sprite",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/choose-sprite-menu.png",
+  "box": [
+   19,
+   150,
+   25,
+   24
+  ]
+ },
+ {
+  "file": "icon-choose-sprite-hover.png",
+  "name": "Choose a Sprite (mouse over it)",
+  "what": "The button turns green when the mouse is on it and the pop-up opens",
+  "where": "Sprite pane, bottom right",
+  "menu": "Hover the cat button",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/choose-sprite-menu.png",
+  "box": [
+   0,
+   183,
+   65,
+   64
+  ]
+ }
+]

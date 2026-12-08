@@ -39,7 +39,7 @@
     back.querySelector('.iloc-head span').textContent = entry.name || '';
     back.querySelector('.iloc-where').textContent = (entry.where ? 'Where: ' + entry.where : '') + (entry.menu ? '  ·  ' + entry.menu : '');
     var pic = back.querySelector('.iloc-pic'), shot = pic.querySelector('img');
-    shot.alt = 'Blender screen with ' + (entry.name || 'the icon') + ' marked';
+    shot.alt = 'Program screen with ' + (entry.name || 'the icon') + ' marked';
     back.addEventListener('click', function (e) { if (e.target === back || e.target.closest('button')) close(back); });
     document.addEventListener('keydown', onKey);
     document.body.appendChild(back);

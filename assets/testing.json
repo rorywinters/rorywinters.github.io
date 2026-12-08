@@ -1,5 +1,12 @@
 [
   {
+    "id": "scratch-icon-sheet",
+    "date": "Dec 8",
+    "title": "New Scratch icon sheet (98 icons from your 4 screenshots)",
+    "url": "/scratch/icons/",
+    "note": "Menu bar, tabs, green flag/stop, stage buttons, block categories, zoom, sprite panel, the first 11 Motion blocks, all paint-editor tools, all sound effects and the Choose a Sprite pop-up. Check: does the yellow Icon sheet button now show on Scratch lessons, and does clicking an icon on the sheet open the screenshot with the flashing ring in the right spot?"
+  },
+  {
     "id": "unreal-city-simple",
     "date": "Dec 7",
     "title": "Unreal city lesson: new Simple version (Complex is the old one)",

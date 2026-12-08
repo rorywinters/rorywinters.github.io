@@ -1,0 +1,135 @@
+# Script 14 — cut Scratch icons from assets/scratch/shots into assets/scratch (4x Lanczos + sharpen), write icons.json
+# Add a row to B (file, shot, box, name, what, where, menu), run it, then run Script 13.
+import json, sys
+from PIL import Image, ImageFilter, ImageDraw, ImageFont, ImageChops
+import os; R=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'assets','scratch')+'/'
+S1='shots/editor-code-tab-motion.png'; S2='shots/costumes-tab-paint-editor.png'
+B=[ # file, shot, box, name, what, where, menu
+('menu-settings',S1,(148,112,268,148),'Settings menu','Language, colour mode and theme','Purple menu bar, left','Settings'),
+('menu-file',S1,(296,112,384,148),'File menu','New, Load from your computer, Save to your computer, Save now','Purple menu bar, left','File'),
+('menu-edit',S1,(414,112,502,148),'Edit menu','Restore, Turbo Mode','Purple menu bar, left','Edit'),
+('share',S1,(768,108,844,150),'Share','Shares the project on the Scratch website','Purple menu bar, right of the project title','Share button'),
+('see-project-page',S1,(850,106,1042,152),'See Project Page','Opens the project page (instructions, notes, comments)','Purple menu bar, middle','See Project Page button'),
+('tutorials',S1,(1068,112,1172,148),'Tutorials','Opens Scratch’s built-in tutorials','Purple menu bar, middle','Tutorials'),
+('debug',S1,(1182,112,1272,148),'Debug','Opens Scratch’s debugging help','Purple menu bar, right of Tutorials','Debug'),
+('my-stuff',S1,(1650,110,1692,148),'My Stuff','Lists all your saved projects','Purple menu bar, right, left of your username','Folder button'),
+('tab-code',S1,(10,172,118,210),'Code tab','Shows the blocks and the code area','Top left, first tab','Code tab'),
+('tab-costumes',S1,(134,174,250,212),'Costumes tab','Opens the paint editor for the sprite’s costumes','Top left, second tab','Costumes tab'),
+('tab-sounds',S1,(272,174,372,212),'Sounds tab','Opens the sound editor','Top left, third tab','Sounds tab'),
+('green-flag',S1,(1300,170,1345,205),'Green flag','Starts the project (runs every when-green-flag-clicked script)','Above the stage, left','Click the green flag'),
+('stop',S1,(1345,170,1385,205),'Stop','Stops every script','Above the stage, right of the green flag','Click the red stop sign'),
+('stage-small',S1,(1772,166,1812,208),'Small stage','Makes the stage small so the code area is bigger','Above the stage, top right','Small stage button'),
+('stage-normal',S1,(1816,166,1860,208),'Normal stage','Puts the stage back to normal size','Above the stage, top right','Normal stage button'),
+('full-screen',S1,(1862,166,1906,208),'Full screen','Shows the stage full screen','Above the stage, far top right','Full screen button'),
+('cat-motion',S1,(8,218,80,268),'Motion','Blue blocks that move and turn sprites','Block categories, left column','Click Motion'),
+('cat-looks',S1,(8,278,80,326),'Looks','Purple blocks for costumes, size, speech and effects','Block categories, left column','Click Looks'),
+('cat-sound',S1,(8,335,80,383),'Sound','Pink blocks that play sounds','Block categories, left column','Click Sound'),
+('cat-events',S1,(8,392,80,440),'Events','Yellow hat blocks that start scripts (green flag, key pressed)','Block categories, left column','Click Events'),
+('cat-control',S1,(8,450,80,498),'Control','Orange blocks: wait, repeat, forever, if','Block categories, left column','Click Control'),
+('cat-sensing',S1,(8,507,80,556),'Sensing','Light blue blocks that check touching, keys and the mouse','Block categories, left column','Click Sensing'),
+('cat-operators',S1,(10,565,78,613),'Operators','Green blocks for maths, comparing and random numbers','Block categories, left column','Click Operators'),
+('cat-variables',S1,(10,622,78,670),'Variables','Dark orange blocks for variables and lists','Block categories, left column','Click Variables'),
+('cat-my-blocks',S1,(10,680,78,728),'My Blocks','Pink blocks you make yourself','Block categories, left column','Click My Blocks'),
+('add-extension',S1,(6,906,80,972),'Add Extension','Adds extra block sets (Pen, Music, Video Sensing)','Bottom left corner','Click the button under the categories'),
+('zoom-in',S1,(1206,776,1260,828),'Zoom in','Makes the blocks in the code area bigger','Bottom right of the code area','Click the + magnifier'),
+('zoom-out',S1,(1206,826,1260,878),'Zoom out','Makes the blocks in the code area smaller','Bottom right of the code area','Click the − magnifier'),
+('zoom-reset',S1,(1206,884,1260,938),'Reset zoom','Puts the code area back to normal size','Bottom right of the code area','Click the = button'),
+('show-sprite',S1,(1360,745,1403,787),'Show','Makes the sprite visible','Sprite info panel, Show row','Click the eye'),
+('hide-sprite',S1,(1403,745,1446,787),'Hide','Hides the sprite','Sprite info panel, Show row','Click the crossed-out eye'),
+('sprite-x',S1,(1544,700,1572,725),'x position','Left-right position of the sprite','Sprite info panel, top row','Type in the x box'),
+('sprite-y',S1,(1680,698,1700,727),'y position','Up-down position of the sprite','Sprite info panel, top row','Type in the y box'),
+('delete-sprite',S1,(1378,803,1414,839),'Delete','Deletes the selected sprite (or costume)','Top right corner of the selected sprite or costume','Click the bin'),
+('choose-sprite',S1,(1722,938,1794,1004),'Choose a Sprite','Adds a sprite (pick, paint, surprise or upload)','Sprite pane, bottom right','Hover, then pick'),
+('choose-backdrop',S1,(1826,938,1898,1004),'Choose a Backdrop','Adds a backdrop to the stage','Stage pane, bottom right','Hover, then pick'),
+('block-move-steps',S1,(90,246,222,296),'move (10) steps','Moves the sprite forward the way it is pointing','Code tab → Motion','Drag it into the code area'),
+('block-turn-right',S1,(90,304,258,354),'turn right (15) degrees','Turns the sprite clockwise','Code tab → Motion','Drag it into the code area'),
+('block-turn-left',S1,(90,362,258,412),'turn left (15) degrees','Turns the sprite anticlockwise','Code tab → Motion','Drag it into the code area'),
+('block-go-to-random',S1,(90,438,288,488),'go to (random position)','Jumps to a random spot, the mouse or another sprite','Code tab → Motion','Drag it into the code area'),
+('block-go-to-xy',S1,(90,496,254,546),'go to x: () y: ()','Jumps to an exact x and y','Code tab → Motion','Drag it into the code area'),
+('block-glide-random',S1,(90,553,374,603),'glide (1) secs to (random position)','Slides smoothly to a spot','Code tab → Motion','Drag it into the code area'),
+('block-glide-xy',S1,(90,611,340,661),'glide (1) secs to x: () y: ()','Slides smoothly to an exact x and y','Code tab → Motion','Drag it into the code area'),
+('block-point-in-direction',S1,(90,688,258,738),'point in direction (90)','Turns to face a direction (90 = right)','Code tab → Motion','Drag it into the code area'),
+('block-point-towards',S1,(90,745,330,795),'point towards (mouse-pointer)','Turns to face the mouse or another sprite','Code tab → Motion','Drag it into the code area'),
+('block-change-x',S1,(90,823,224,873),'change x by (10)','Moves right (or left with a minus number)','Code tab → Motion','Drag it into the code area'),
+('block-set-x',S1,(90,880,194,930),'set x to (0)','Puts the sprite at an exact left-right spot','Code tab → Motion','Drag it into the code area'),
+('paint-undo',S2,(444,78,484,116),'Undo','Takes back the last change','Costumes tab, beside the costume name','Undo arrow (Shortcut: Ctrl Z)'),
+('paint-redo',S2,(484,78,524,116),'Redo','Puts back what Undo took away','Costumes tab, beside Undo','Redo arrow (Shortcut: Ctrl Shift Z)'),
+('paint-group',S2,(545,70,595,122),'Group','Joins the selected shapes into one','Costumes tab, top row','Group'),
+('paint-ungroup',S2,(600,70,660,122),'Ungroup','Splits a group back into shapes','Costumes tab, top row','Ungroup'),
+('paint-forward',S2,(684,70,740,122),'Forward','Moves the shape one layer up','Costumes tab, top row','Forward'),
+('paint-backward',S2,(744,70,806,122),'Backward','Moves the shape one layer down','Costumes tab, top row','Backward'),
+('paint-front',S2,(838,70,882,122),'Front','Moves the shape to the very top','Costumes tab, top row','Front'),
+('paint-back',S2,(896,70,944,122),'Back','Moves the shape to the very bottom','Costumes tab, top row','Back'),
+('paint-copy',S2,(545,140,590,192),'Copy','Copies the selected shape','Costumes tab, second row','Copy (Shortcut: Ctrl C)'),
+('paint-paste',S2,(605,140,650,192),'Paste','Pastes the copied shape','Costumes tab, second row','Paste (Shortcut: Ctrl V)'),
+('paint-delete',S2,(688,140,738,192),'Delete','Deletes the selected shape','Costumes tab, second row','Delete (Shortcut: Delete)'),
+('paint-flip-horizontal',S2,(770,140,860,192),'Flip Horizontal','Mirrors the shape left to right','Costumes tab, second row','Flip Horizontal'),
+('paint-flip-vertical',S2,(862,140,938,192),'Flip Vertical','Flips the shape upside down','Costumes tab, second row','Flip Vertical'),
+('paint-fill-colour',S2,(198,142,295,188),'Fill','Colour inside the shape','Costumes tab, second row, left','Click the Fill swatch'),
+('paint-outline-colour',S2,(308,142,428,188),'Outline','Colour and thickness of the shape’s edge','Costumes tab, second row, beside Fill','Click the Outline swatch; type the width'),
+('paint-tool-select',S2,(208,235,262,287),'Select tool','Picks, moves and resizes shapes','Costumes tab, tool column, first','Click the arrow'),
+('paint-tool-reshape',S2,(298,235,352,287),'Reshape tool','Drags the points of a shape','Costumes tab, tool column, right of Select','Click the pointer with a point'),
+('paint-tool-brush',S2,(208,295,262,347),'Brush','Draws freehand lines','Costumes tab, tool column','Click the brush'),
+('paint-tool-eraser',S2,(298,295,352,347),'Eraser','Rubs out parts of shapes','Costumes tab, tool column','Click the eraser'),
+('paint-tool-fill',S2,(208,355,262,407),'Fill tool','Fills a shape with the Fill colour','Costumes tab, tool column','Click the paint bucket'),
+('paint-tool-text',S2,(298,355,352,407),'Text','Types words onto the costume','Costumes tab, tool column','Click the T'),
+('paint-tool-line',S2,(208,415,262,467),'Line','Draws straight lines','Costumes tab, tool column','Click the line'),
+('paint-tool-circle',S2,(298,415,352,467),'Circle','Draws circles and ovals (hold Shift for a perfect circle)','Costumes tab, tool column','Click the circle'),
+('paint-tool-rectangle',S2,(208,475,262,527),'Rectangle','Draws rectangles (hold Shift for a square)','Costumes tab, tool column','Click the square'),
+('paint-convert-to-bitmap',S2,(362,746,552,796),'Convert to Bitmap','Turns the costume into pixels (Bitmap mode)','Costumes tab, under the drawing area, left','Convert to Bitmap'),
+('paint-zoom-out',S2,(1140,758,1174,788),'Zoom out','Makes the costume smaller on screen','Costumes tab, under the drawing area, right','Click the − magnifier'),
+('paint-zoom-reset',S2,(1181,758,1211,788),'Reset zoom','Back to normal size','Costumes tab, under the drawing area, right','Click the = button'),
+('paint-zoom-in',S2,(1221,758,1254,788),'Zoom in','Makes the costume bigger on screen','Costumes tab, under the drawing area, right','Click the + magnifier'),
+('choose-costume',S2,(60,732,130,802),'Choose a Costume','Adds a costume (pick, paint, surprise or upload)','Costumes tab, bottom left','Hover, then pick'),
+]
+S3='shots/sounds-tab-sound-editor.png'
+B+=[
+('sound-copy',S3,(612,136,664,190),'Copy','Copies the selected part of the sound','Sounds tab, top row','Copy (Shortcut: Ctrl C)'),
+('sound-paste',S3,(694,136,744,190),'Paste','Pastes the copied part into the sound','Sounds tab, top row','Paste (Shortcut: Ctrl V)'),
+('sound-copy-to-new',S3,(756,136,842,190),'Copy to New','Makes a new sound from the selected part','Sounds tab, top row','Copy to New'),
+('sound-delete',S3,(872,136,926,190),'Delete','Cuts out the selected part of the sound','Sounds tab, top row, right','Delete (Shortcut: Delete)'),
+('sound-undo',S3,(481,146,512,176),'Undo','Takes back the last change','Sounds tab, beside the sound name','Undo arrow (Shortcut: Ctrl Z)'),
+('sound-redo',S3,(521,146,552,176),'Redo','Puts back what Undo took away','Sounds tab, beside Undo','Redo arrow (Shortcut: Ctrl Shift Z)'),
+('sound-play',S3,(206,560,274,626),'Play','Plays the sound','Sounds tab, under the sound wave, left','Click the round play button'),
+('sound-faster',S3,(302,568,356,620),'Faster','Speeds the sound up (higher pitch)','Sounds tab, effects row','Faster'),
+('sound-slower',S3,(378,568,430,620),'Slower','Slows the sound down (lower pitch)','Sounds tab, effects row','Slower'),
+('sound-louder',S3,(452,568,504,620),'Louder','Turns the sound up','Sounds tab, effects row','Louder'),
+('sound-softer',S3,(528,568,580,620),'Softer','Turns the sound down','Sounds tab, effects row','Softer'),
+('sound-mute',S3,(604,568,654,620),'Mute','Makes the selected part silent','Sounds tab, effects row','Mute'),
+('sound-fade-in',S3,(676,568,730,620),'Fade in','Starts quiet and gets louder','Sounds tab, effects row','Fade in'),
+('sound-fade-out',S3,(750,568,808,620),'Fade out','Gets quieter to silence','Sounds tab, effects row','Fade out'),
+('sound-reverse',S3,(826,568,882,620),'Reverse','Plays the sound backwards','Sounds tab, effects row','Reverse'),
+('sound-robot',S3,(904,568,954,620),'Robot','Gives the sound a robot voice','Sounds tab, effects row','Robot'),
+('choose-sound',S3,(60,792,130,862),'Choose a Sound','Adds a sound (pick, record, surprise or upload)','Sounds tab, bottom left','Hover, then pick'),
+]
+S4='shots/choose-sprite-menu.png'
+B+=[
+('sprite-menu-upload',S4,(14,16,52,42),'Upload Sprite','Adds a sprite from a picture file on your computer','Choose a Sprite pop-up (hover the cat button), top','Hover Choose a Sprite → Upload Sprite'),
+('sprite-menu-surprise',S4,(14,58,52,84),'Surprise','Adds a random sprite from the library','Choose a Sprite pop-up, second','Hover Choose a Sprite → Surprise'),
+('sprite-menu-paint',S4,(14,102,52,130),'Paint','Adds a blank sprite and opens the Costumes tab to draw it','Choose a Sprite pop-up, third','Hover Choose a Sprite → Paint'),
+('sprite-menu-choose',S4,(14,146,52,174),'Choose a Sprite (library)','Opens the sprite library to pick one','Choose a Sprite pop-up, fourth','Hover Choose a Sprite → Choose a Sprite'),
+('choose-sprite-hover',S4,(0,183,65,247),'Choose a Sprite (mouse over it)','The button turns green when the mouse is on it and the pop-up opens','Sprite pane, bottom right','Hover the cat button'),
+]
+ims={}
+def tight(im,box):
+    c=im.crop(box); w,h=c.size
+    px=c.load(); bg=max(((px[x,0]) for x in range(w)), key=lambda p: sum(1 for x in range(w) if px[x,0]==p))
+    diff=ImageChops.difference(c,Image.new('RGB',c.size,bg)).convert('L').point(lambda v:255 if v>24 else 0)
+    bb=diff.getbbox() or (0,0,w,h)
+    x0=max(0,bb[0]-3);y0=max(0,bb[1]-3);x1=min(w,bb[2]+3);y1=min(h,bb[3]+3)
+    return (box[0]+x0,box[1]+y0,box[0]+x1,box[1]+y1)
+rows=[]
+for f,shot,box,name,what,where,menu in B:
+    im=ims.setdefault(shot,Image.open(R+shot).convert('RGB'))
+    t=tight(im,box); c=im.crop(t)
+    c.save(R+'icons-original/icon-'+f+'.png')
+    big=c.resize((c.width*4,c.height*4),Image.LANCZOS).filter(ImageFilter.UnsharpMask(3,90,2))
+    big.save(R+'icon-'+f+'.png')
+    rows.append(dict(file='icon-'+f+'.png',name=name,what=what,where=where,menu=menu,version='Scratch 3 (scratch.mit.edu, Dec 2026)',shot=shot,box=[t[0],t[1],t[2]-t[0],t[3]-t[1]]))
+json.dump(rows,open(R+'icons.json','w'),indent=1,ensure_ascii=False)
+# contact sheet
+cw,ch=260,130; cols=6; n=len(rows); sheet=Image.new('RGB',(cw*cols,ch*((n+cols-1)//cols)),'white'); d=ImageDraw.Draw(sheet)
+for i,r in enumerate(rows):
+    o=Image.open(R+'icons-original/'+r['file']); s=min(3,(cw-20)/o.width,(ch-30)/o.height); o=o.resize((int(o.width*s),int(o.height*s)))
+    x=(i%cols)*cw;y=(i//cols)*ch; sheet.paste(o,(x+10,y+5)); d.rectangle((x,y,x+cw-1,y+ch-1),outline='#ccc'); d.text((x+5,y+ch-18),r['file'][5:-4],fill='black')
+sheet.save('/tmp/scratch-contact.png'); print(n)
