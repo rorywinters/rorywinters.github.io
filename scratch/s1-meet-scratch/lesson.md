@@ -138,6 +138,7 @@ The stage is 480 steps wide and 360 high. The middle is **x 0, y 0**.
 | Start | **when green flag clicked** ![when green flag clicked](../../assets/scratch/icon-block-when-flag-clicked.png) (Events) → **go to x: (0) y: (0)** ![go to x: () y: ()](../../assets/scratch/icon-block-go-to-xy.png) (Motion) |
 
 1. Drag **when green flag clicked** ![when green flag clicked](../../assets/scratch/icon-block-when-flag-clicked.png) into an empty spot. Snap **go to x: () y: ()** ![go to x: () y: ()](../../assets/scratch/icon-block-go-to-xy.png) under it and type `0` and `0`.
+   ![The start script: when green flag clicked, then go to x: 0 y: 0](../../assets/scratch/shots/green-flag-go-to-start.png)
 2. Move the cat away with the arrows, then click the **green flag** ![Green flag](../../assets/scratch/icon-green-flag.png). The cat jumps back to the middle.
 
 - [ ] Five scripts in the code area: four arrow keys and the green flag
