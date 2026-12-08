@@ -86,6 +86,18 @@
   ]
  },
  {
+  "file": "shots/armature-data-tab-where.png",
+  "label": "Labelled: where the Armature data tab (green running figure) and the Bone tab (green bone) are, near the bottom of the Properties tabs, when an armature is selected",
+  "where": "Properties editor, bottom right, left edge tab column",
+  "shows": "Made from armature-edit-mode-window.png for beginners",
+  "version": "Blender 5.3",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": [
+   "blender5.3/r03-spider-walk/"
+  ]
+ },
+ {
   "file": "shots/armature-edit-mode-bone-tail.png",
   "label": "Armature edit mode bone tail",
   "where": "",
@@ -93,6 +105,16 @@
   "version": "",
   "added": "2026-12-08",
   "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "shots/armature-edit-mode-window.png",
+  "label": "The whole Blender window while editing a new armature (Edit Mode): Armature menu in the header, the bone in the middle of the grid, the Outliner showing Armature, Pose, Armature data and Bone, and the Properties tabs on the right",
+  "where": "Whole window",
+  "shows": "Edit Mode, one bone, Properties showing the Render tab",
+  "version": "Blender 5.3",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
   "used_in": []
  },
  {
