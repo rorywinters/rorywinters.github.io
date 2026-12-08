@@ -110,6 +110,20 @@ B+=[
 ('sprite-menu-choose',S4,(14,146,52,174),'Choose a Sprite (library)','Opens the sprite library to pick one','Choose a Sprite pop-up, fourth','Hover Choose a Sprite → Choose a Sprite'),
 ('choose-sprite-hover',S4,(0,183,65,247),'Choose a Sprite (mouse over it)','The button turns green when the mouse is on it and the pop-up opens','Sprite pane, bottom right','Hover the cat button'),
 ]
+S5='shots/blocks-motion-end-looks-start.png'
+B+=[
+('block-change-y',S5,(4,64,142,114),'change y by (10)','Moves up (or down with a minus number)','Code tab \u2192 Motion','Drag it into the code area'),
+('block-set-y',S5,(4,122,112,172),'set y to (0)','Puts the sprite at an exact up-down spot','Code tab \u2192 Motion','Drag it into the code area'),
+('block-if-on-edge-bounce',S5,(4,200,142,252),'if on edge, bounce','Turns the sprite around when it touches the edge of the stage','Code tab \u2192 Motion','Drag it into the code area'),
+('block-set-rotation-style',S5,(4,278,228,330),'set rotation style (left-right)','Stops the sprite flipping upside down when it turns','Code tab \u2192 Motion','Drag it into the code area'),
+('block-x-position',S5,(38,360,130,400),'x position','Reports the sprite\u2019s left-right position (tick the box to show it on the stage)','Code tab \u2192 Motion, near the bottom','Drop it into a block that has a round hole'),
+('block-y-position',S5,(38,403,130,443),'y position','Reports the sprite\u2019s up-down position','Code tab \u2192 Motion, near the bottom','Drop it into a block that has a round hole'),
+('block-direction',S5,(38,448,122,488),'direction','Reports which way the sprite is pointing','Code tab \u2192 Motion, bottom','Drop it into a block that has a round hole'),
+('block-say-for-secs',S5,(4,538,238,592),'say (Hello!) for (2) seconds','Shows a speech bubble, then hides it','Code tab \u2192 Looks, first','Drag it into the code area'),
+('block-say',S5,(4,595,115,647),'say (Hello!)','Shows a speech bubble that stays','Code tab \u2192 Looks','Drag it into the code area'),
+('block-think-for-secs',S5,(4,652,249,707),'think (Hmm...) for (2) seconds','Shows a thought bubble, then hides it','Code tab \u2192 Looks','Drag it into the code area'),
+('block-think',S5,(4,710,127,753),'think (Hmm...)','Shows a thought bubble that stays','Code tab \u2192 Looks','Drag it into the code area'),
+]
 ims={}
 def tight(im,box):
     c=im.crop(box); w,h=c.size

@@ -1468,5 +1468,170 @@
    65,
    64
   ]
+ },
+ {
+  "file": "icon-block-change-y.png",
+  "name": "change y by (10)",
+  "what": "Moves up (or down with a minus number)",
+  "where": "Code tab → Motion",
+  "menu": "Drag it into the code area",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-motion-end-looks-start.png",
+  "box": [
+   6,
+   65,
+   135,
+   49
+  ]
+ },
+ {
+  "file": "icon-block-set-y.png",
+  "name": "set y to (0)",
+  "what": "Puts the sprite at an exact up-down spot",
+  "where": "Code tab → Motion",
+  "menu": "Drag it into the code area",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-motion-end-looks-start.png",
+  "box": [
+   6,
+   123,
+   106,
+   49
+  ]
+ },
+ {
+  "file": "icon-block-if-on-edge-bounce.png",
+  "name": "if on edge, bounce",
+  "what": "Turns the sprite around when it touches the edge of the stage",
+  "where": "Code tab → Motion",
+  "menu": "Drag it into the code area",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-motion-end-looks-start.png",
+  "box": [
+   6,
+   200,
+   135,
+   52
+  ]
+ },
+ {
+  "file": "icon-block-set-rotation-style.png",
+  "name": "set rotation style (left-right)",
+  "what": "Stops the sprite flipping upside down when it turns",
+  "where": "Code tab → Motion",
+  "menu": "Drag it into the code area",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-motion-end-looks-start.png",
+  "box": [
+   6,
+   278,
+   215,
+   52
+  ]
+ },
+ {
+  "file": "icon-block-x-position.png",
+  "name": "x position",
+  "what": "Reports the sprite’s left-right position (tick the box to show it on the stage)",
+  "where": "Code tab → Motion, near the bottom",
+  "menu": "Drop it into a block that has a round hole",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-motion-end-looks-start.png",
+  "box": [
+   38,
+   360,
+   90,
+   39
+  ]
+ },
+ {
+  "file": "icon-block-y-position.png",
+  "name": "y position",
+  "what": "Reports the sprite’s up-down position",
+  "where": "Code tab → Motion, near the bottom",
+  "menu": "Drop it into a block that has a round hole",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-motion-end-looks-start.png",
+  "box": [
+   38,
+   403,
+   90,
+   40
+  ]
+ },
+ {
+  "file": "icon-block-direction.png",
+  "name": "direction",
+  "what": "Reports which way the sprite is pointing",
+  "where": "Code tab → Motion, bottom",
+  "menu": "Drop it into a block that has a round hole",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-motion-end-looks-start.png",
+  "box": [
+   38,
+   448,
+   84,
+   39
+  ]
+ },
+ {
+  "file": "icon-block-say-for-secs.png",
+  "name": "say (Hello!) for (2) seconds",
+  "what": "Shows a speech bubble, then hides it",
+  "where": "Code tab → Looks, first",
+  "menu": "Drag it into the code area",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-motion-end-looks-start.png",
+  "box": [
+   6,
+   539,
+   230,
+   53
+  ]
+ },
+ {
+  "file": "icon-block-say.png",
+  "name": "say (Hello!)",
+  "what": "Shows a speech bubble that stays",
+  "where": "Code tab → Looks",
+  "menu": "Drag it into the code area",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-motion-end-looks-start.png",
+  "box": [
+   6,
+   596,
+   109,
+   51
+  ]
+ },
+ {
+  "file": "icon-block-think-for-secs.png",
+  "name": "think (Hmm...) for (2) seconds",
+  "what": "Shows a thought bubble, then hides it",
+  "where": "Code tab → Looks",
+  "menu": "Drag it into the code area",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-motion-end-looks-start.png",
+  "box": [
+   6,
+   653,
+   242,
+   54
+  ]
+ },
+ {
+  "file": "icon-block-think.png",
+  "name": "think (Hmm...)",
+  "what": "Shows a thought bubble that stays",
+  "where": "Code tab → Looks",
+  "menu": "Drag it into the code area",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-motion-end-looks-start.png",
+  "box": [
+   6,
+   711,
+   121,
+   42
+  ]
  }
 ]
