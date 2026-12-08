@@ -3086,5 +3086,20 @@
    108,
    42
   ]
+ },
+ {
+  "file": "icon-dropdown-key.png",
+  "name": "Key dropdown (space)",
+  "what": "Picks which key the block listens for (space, arrows, letters, any)",
+  "where": "Inside when key pressed and key pressed? blocks",
+  "menu": "Click the white triangle, pick a key",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/dropdown-space-key.png",
+  "box": [
+   1,
+   1,
+   71,
+   35
+  ]
  }
 ]

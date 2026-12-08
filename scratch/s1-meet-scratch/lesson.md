@@ -112,7 +112,7 @@ The stage is 480 steps wide and 360 high. The middle is **x 0, y 0**.
 | Right | **when [right arrow] key pressed** ![when (space) key pressed](../../assets/scratch/icon-block-when-key-pressed.png) (Events) → **change x by (10)** ![change x by (10)](../../assets/scratch/icon-block-change-x.png) (Motion) |
 
 1. Click **Events** ![Events](../../assets/scratch/icon-cat-events.png) (yellow). Drag **when [space] key pressed** ![when (space) key pressed](../../assets/scratch/icon-block-when-key-pressed.png) into the code area. It has a rounded top, because it starts a script.
-2. Click the small **▾** on **space** and choose **right arrow**.
+2. Click the small **▾** on **space** ![Key dropdown (space)](../../assets/scratch/icon-dropdown-key.png) and choose **right arrow**.
 3. Click **Motion** ![Motion](../../assets/scratch/icon-cat-motion.png). Drag **change x by (10)** ![change x by (10)](../../assets/scratch/icon-block-change-x.png) under the yellow block until a grey shadow shows, then let go. It snaps on.
 4. Press the **right arrow** key on the keyboard. The cat moves right.
 

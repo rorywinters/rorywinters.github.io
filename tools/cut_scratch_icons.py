@@ -237,6 +237,10 @@ B+=[
 ('sprite-x-box',S14,(226,4,346,46),'x box','Left-right position of the sprite (0 is the middle; right is +)','Sprite pane, top row','Click the box, type a number, press Enter'),
 ('sprite-y-box',S14,(352,4,476,46),'y box','Up-down position of the sprite (0 is the middle; up is +)','Sprite pane, top row','Click the box, type a number, press Enter'),
 ]
+S15='shots/dropdown-space-key.png'
+B+=[
+('dropdown-key',S15,(0,0,72,36),'Key dropdown (space)','Picks which key the block listens for (space, arrows, letters, any)','Inside when key pressed and key pressed? blocks','Click the white triangle, pick a key'),
+]
 ims={}
 def tight(im,box):
     c=im.crop(box); w,h=c.size
