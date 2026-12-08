@@ -123,7 +123,7 @@ A plain cylinder has no rings up its sides, so it can't bend. Loop cuts add ring
 1. Open the **Mode** menu and choose **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg). (Shortcut: Tab)
 2. Click the **Loop Cut** tool in the toolbar (the cube with a ring around its middle). (Shortcut: Ctrl+R)
 3. Hover over one of the tall side edges of the tube. A yellow ring shows around the tube. Click. A new ring appears.
-4. Open the **Adjust Last Operation** panel at the bottom-left (or **Edit → Adjust Last Operation**, Shortcut: F9) and set **Number of Cuts** to `9`. Nine rings now run up the tube, evenly spaced.
+4. Open the **Adjust Last Operation** panel at the bottom-left (or **Edit → Adjust Last Operation**, Shortcut: F9) and set **Number of Cuts** to `9`. Nine rings now run up the tube, evenly spaced. There is no OK button: the rings appear as soon as you type the number. (If you used Ctrl+R, the ring slides with your mouse after you click; right-click to drop it back in the centre, then set the number.)
 
 ```panel
 Loop Cut and Slide:

@@ -1,5 +1,6 @@
 // ==========================================================
-//  LESSON SITE - NEW VERSION CHECK - V2 (Dec 5, 2026: skipped when the visitor switched on Save phone data)
+//  LESSON SITE - NEW VERSION CHECK - V3 (Dec 8, 2026: small, top right, just left of the v### badge so it never covers lesson content)
+//  V2 (Dec 5, 2026: skipped when the visitor switched on Save phone data)
 //  Rory: "have the message for test new build on all lessons".
 //  The same flashing badge as Road Ready, on every page of the site.
 //  How it works (no build numbers to keep up to date):
@@ -31,8 +32,8 @@
   function show() {
     if (shown) return; shown = true;
     const css = document.createElement('style');
-    css.textContent = '#siteNewVer{position:fixed;left:8px;top:42%;z-index:9999;font:800 15px/1.2 system-ui,Arial,sans-serif;max-width:160px;' +
-      'padding:9px 12px;border-radius:10px;border:2px solid #fff;background:#16a34a;color:#fff;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.45);animation:siteNvF 1.4s infinite}' +
+    css.textContent = '#siteNewVer{position:fixed;right:6px;top:24px;z-index:2147483000;font:700 12px/1.2 system-ui,Arial,sans-serif;max-width:150px;' +
+      'padding:3px 8px;border-radius:6px;border:1px solid #fff;background:#16a34a;color:#fff;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.35);animation:siteNvF 1.4s infinite}' +
       '@keyframes siteNvF{0%,100%{background:#16a34a}50%{background:#f59e0b}}@media print{#siteNewVer{display:none}}';
     document.head.append(css);
     const b = document.createElement('button'); b.id = 'siteNewVer'; b.type = 'button';
@@ -44,6 +45,15 @@
       const u = new URL(location.href); u.searchParams.set('v', Date.now()); location.href = u.toString();
     };
     document.body.append(b);
+    // V3: sit on the v### badge's line, just to its left (left of a small Credits link too, on simulators).
+    function place() {
+      const v = document.getElementById('site-version'); if (!v) return;
+      let r = v.getBoundingClientRect();
+      document.querySelectorAll('[id*="credit" i]').forEach(el => { const q = el.getBoundingClientRect(); if (q.width && Math.abs(q.top - r.top) < 12 && q.left < r.left) r = { left: q.left, top: Math.min(r.top, q.top), height: r.height }; });
+      b.style.top = Math.max(2, Math.round(r.top + r.height / 2 - b.offsetHeight / 2)) + 'px';
+      b.style.right = Math.round(innerWidth - r.left + 6) + 'px';
+    }
+    place(); setInterval(place, 4000);
   }
   function start() { files.forEach(p => ask(p).then(s => { first[p] = s; })); }
   function check() {
