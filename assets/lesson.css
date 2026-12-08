@@ -166,3 +166,11 @@ pre.hascopy{position:relative;padding-top:40px;tab-size:4}
   a.bar:hover { border-color: var(--c, #2f6fdb); }
   a.bar b { font-size: 16px; color: var(--c, #2f6fdb); }
   a.bar span { color: var(--quiet); font-size: 14px; }
+
+/* Jump to a part of the video (Rory, Dec 8, 2026) */
+ul.chapters { list-style: none; padding-left: 0; columns: 2 260px; column-gap: 24px; }
+ul.chapters li { margin: 0 0 6px; break-inside: avoid; }
+ul.chapters a { display: inline-block; min-width: 64px; padding: 2px 8px; margin-right: 6px; border-radius: 6px; background: #c4302b; color: #fff; text-decoration: none; font-variant-numeric: tabular-nums; }
+ul.chapters a:hover { background: #a02420; }
+.ytcopy { margin-top: 14px; }
+.ytcopybtn { font-size: 12px; padding: 3px 8px; border: 1px solid #c8cdd6; border-radius: 6px; background: transparent; color: #5b6475; cursor: pointer; }

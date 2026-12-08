@@ -247,14 +247,46 @@
         : '<section class="brief"><h2>Lesson Flow Chart</h2>' + bIn + '</section>';
     }
     html += '<div class="controls"><button type="button" id="openAll">Open all parts</button><button type="button" id="closeAll">Close all parts</button><button type="button" id="clearTicks">Clear my ticks</button></div>';
+    // Video chapters: students get clickable times that jump to that part of the video (Rory, Dec 8, 2026).
+    // The plain list for the YouTube description stays one click away under a small copy button.
+    // Blender 5.2 (/blender/) keeps its old box (rule 11).
+    function vtSecs(t) { return t.split(':').reduce(function (a, b) { return a * 60 + (+b); }, 0); }
+    function vtLink(sec) { return meta.video + (meta.video.indexOf('?') < 0 ? '?' : '&') + 't=' + sec; }
+    function chaptersBody(lines) {
+      var rows = [], rest = [], inCode = false;
+      lines.forEach(function (l) {
+        if (/^```/.test(l)) { inCode = !inCode; return; }
+        var m = inCode && l.match(/^\s*((?:\d+:)?\d+:\d\d)\s+(.+)$/);
+        if (m) rows.push({ t: m[1], name: m[2] });
+        else if (!inCode && !/^Copy this list into the YouTube/i.test(l)) rest.push(l);
+      });
+      if (!rows.length) return null;
+      var plain = rows.map(function (r) { return r.t + ' ' + r.name; }).join('\n');
+      return '<p>Click a time to jump to that part of the video. It opens on YouTube.</p><ul class="chapters">' + rows.map(function (r) {
+        return '<li><a href="' + vtLink(vtSecs(r.t)) + '" target="_blank" rel="noreferrer"><b>▶ ' + esc(r.t) + '</b></a> ' + esc(r.name) + '</li>';
+      }).join('') + '</ul>' +
+        '<p class="ytcopy"><button type="button" class="ytcopybtn" data-list="' + esc(plain).replace(/\n/g, '&#10;') + '">Copy chapter list for YouTube</button></p>' + blocks(rest);
+    }
+    var keepOldChapters = /^\/blender\//.test(location.pathname);
     var pIndex = 0;
     parts.forEach(function (p, n) {
+      if (meta.video && !keepOldChapters && /^Video chapters\s*$/i.test(p.title)) {
+        var cb = chaptersBody(p.lines);
+        if (cb) { html += '<details class="part" id="sec' + n + '" name="parts" style="--c:' + colours[n] + '"><summary><h2>Jump to a part of the video</h2><span class="done"></span></summary><div class="body">' + cb + '</div></details>'; return; }
+      }
       var isPart = /^(Part|Bonus|Extra)\b/i.test(p.title);
       var id = isPart ? 'part' + (++pIndex) : 'sec' + n;
       html += '<details class="part" id="' + id + '" name="parts" style="--c:' + colours[n] + '"><summary><h2>' + inline(p.title) + '</h2><span class="done"></span></summary><div class="body">' + blocks(p.lines) + '</div></details>';
     });
     html += '<footer>Winters Innovative Solutions · <a href="https://www.youtube.com/@winters.innovative.solutions" target="_blank" rel="noreferrer">YouTube channel</a></footer>';
     root.innerHTML = html;
+    Array.prototype.forEach.call(root.querySelectorAll('.ytcopybtn'), function (b) {
+      b.addEventListener('click', function () {
+        var t = b.getAttribute('data-list');
+        function done() { b.textContent = '✓ Copied'; setTimeout(function () { b.textContent = 'Copy chapter list for YouTube'; }, 1500); }
+        if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, done); else done();
+      });
+    });
     // Screenshot buttons that follow each other share one row (Rory, Dec 4, 2026).
     Array.prototype.forEach.call(root.querySelectorAll('details.shot'), function (d) {
       if (d.parentNode.classList.contains('shotrow')) return;
