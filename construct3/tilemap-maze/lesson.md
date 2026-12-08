@@ -104,6 +104,7 @@ Quick notes: half the width and height of the platformer. Tiles can't be stretch
 1. Go to [editor.construct.net](https://editor.construct.net/) and log in if you have an account.
 2. Click **New project**. Type **Maze** in **Name**, and **640** and **360** in **Viewport size**. Click **Create**. An empty layout opens with a dotted rectangle.
 3. In the **Project Bar** (top-right panel), click **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png). In the **Properties Bar** (left side panel), open **Size** with its **▶** arrow and type **640** and **360**. The layout edge lines up with the dotted rectangle.
+   ![The Layout properties in the Properties Bar: Name, Event sheet, Size (open it with the ▶ arrow), Unbounded scrolling, Sampling, Projection](../../assets/construct3/shots/layout-properties.png)
 
 ### 1B · Floor colour and sharp pixels
 
@@ -114,6 +115,7 @@ Quick notes: half the width and height of the platformer. Tiles can't be stretch
 | Project · Sampling | Nearest |
 
 1. In the **Layers Bar** (bottom-right panel), click **Layer 0**. Untick **Transparent** and set **Background color** to **216, 200, 160**. The layout turns sandy: that's the maze floor.
+   ![The Layers Bar (bottom-right panel): Layer 0 with its visible tick box and lock](../../assets/construct3/shots/layers-bar-layer0-locked.png)
 2. In the Project Bar, click the project's name (**Maze**) at the top. In the Properties Bar, set **Sampling** to **Nearest**, as in [Lesson 1, step 2C](../platformer-outside-assets/#part2). Pixel art stays sharp when it's scaled up.
 
 - [ ] A new project called Maze, 640 × 360, with a sand-coloured layout

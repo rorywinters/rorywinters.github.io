@@ -98,6 +98,7 @@ Quick notes: 3840 is 3 × 1280. The height stays 720, so the level is three scre
 
 1. In the **Project Bar** (top-right panel), open **Layouts** and click **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png). The Properties Bar (left side panel) shows the layout's settings.
 2. Find **Size** and click its **▶** arrow. Type **3840** in **Width** and leave **Height** at **720**. Press **Enter**. The layout's white area stretches far to the right of the dotted rectangle (the dotted rectangle is still one screen).
+   ![The Layout properties in the Properties Bar: Name, Event sheet, Size (open it with the ▶ arrow), Unbounded scrolling, Sampling, Projection](../../assets/construct3/shots/layout-properties.png)
 3. Hold **Ctrl** and scroll the mouse wheel down over the layout to zoom out until you see the whole long layout. Your platforms are all on the left third.
 
 - [ ] Layout 1's Size reads 3840, 720
@@ -131,6 +132,7 @@ The counters are on **Layer 0** with everything else, so they scroll away. You p
 Quick notes: the HUD layer must be **above** Layer 0 in the Layers Bar, so the counters draw on top of the game.
 
 1. In the **Layers Bar** (bottom-right panel), right-click **Layer 0** and choose **Add layer at top**. A new layer (**Layer 1**) appears above Layer 0 in the list.
+   ![The Layers Bar (bottom-right panel): Layer 0 with its visible tick box and lock](../../assets/construct3/shots/layers-bar-layer0-locked.png)
 2. Click the new layer. In the **Properties Bar**, type **HUD** in **Name** and press **Enter**. The Layers Bar now shows **HUD** above **Layer 0**.
 3. Find **Parallax** and click its **▶** arrow. Type **0** in **X** and **0** in **Y**.
 4. Check **Transparent** is ticked. If it isn't, tick it, or the HUD layer would cover the whole game with a solid colour.

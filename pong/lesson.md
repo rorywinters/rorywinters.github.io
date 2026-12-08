@@ -164,6 +164,7 @@ Missing your Piskel pictures, or starting here? Use these copies of the Part 1 p
 1. In the **Project Bar** on the right, click **Layout 1** ![Layout icon: a green window](../assets/construct3/icon-layout.png) under **Layouts**.
 2. In the **Properties Bar** on the left, set **Size** to **1280** and **720**. The edge of the layout now lines up with the dotted rectangle.
    ![Where the panels are: the Properties Bar is the tall panel on the left](../assets/construct3/shots/panel-locations.png)
+   ![The Layout properties in the Properties Bar: Name, Event sheet, Size (open it with the ▶ arrow), Unbounded scrolling, Sampling, Projection](../assets/construct3/shots/layout-properties.png)
 
 > **Looks small?** The editor shows the layout zoomed out to fit (the zoom percentage is at the bottom of the layout view). Hold **Ctrl** and scroll to zoom. This only changes the view, not the game.
 
@@ -175,7 +176,8 @@ Missing your Piskel pictures, or starting here? Use these copies of the Part 1 p
 | Transparent | Off |
 | Background color | Black |
 
-1. Open the **Layers Bar** (a tab beside the Project Bar) and click **Layer 0**.
+1. In the **Layers Bar** (bottom-right panel), click **Layer 0**.
+   ![The Layers Bar (bottom-right panel): Layer 0 with its visible tick box and lock](../assets/construct3/shots/layers-bar-layer0-locked.png)
 2. In the **Properties Bar**, untick **Transparent** if it is ticked (leave **Initially visible** ticked, or the whole layer disappears), then click **Background color** and choose **black** (**#000000**; click the code to copy it). The layout turns black.
 
 - [ ] The project is called Pong
