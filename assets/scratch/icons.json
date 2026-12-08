@@ -1798,5 +1798,320 @@
    58,
    50
   ]
+ },
+ {
+  "file": "icon-block-go-to-layer.png",
+  "name": "go to (front) layer",
+  "what": "Puts the sprite in front of (or behind) all the others",
+  "where": "Code tab → Looks",
+  "menu": "Drag it into the code area",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-looks-layers-sound.png",
+  "box": [
+   9,
+   8,
+   157,
+   54
+  ]
+ },
+ {
+  "file": "icon-block-go-layers.png",
+  "name": "go (forward) (1) layers",
+  "what": "Moves the sprite forward or back by some layers",
+  "where": "Code tab → Looks",
+  "menu": "Drag it into the code area",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-looks-layers-sound.png",
+  "box": [
+   9,
+   68,
+   216,
+   54
+  ]
+ },
+ {
+  "file": "icon-block-costume-number.png",
+  "name": "costume (number)",
+  "what": "Reports the costume number or name",
+  "where": "Code tab → Looks",
+  "menu": "Drop it into a block that has a round hole",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-looks-layers-sound.png",
+  "box": [
+   41,
+   130,
+   169,
+   40
+  ]
+ },
+ {
+  "file": "icon-block-backdrop-number.png",
+  "name": "backdrop (number)",
+  "what": "Reports the backdrop number or name",
+  "where": "Code tab → Looks",
+  "menu": "Drop it into a block that has a round hole",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-looks-layers-sound.png",
+  "box": [
+   41,
+   175,
+   174,
+   40
+  ]
+ },
+ {
+  "file": "icon-block-size.png",
+  "name": "size",
+  "what": "Reports the sprite\\u2019s size",
+  "where": "Code tab → Looks",
+  "menu": "Drop it into a block that has a round hole",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-looks-layers-sound.png",
+  "box": [
+   41,
+   220,
+   53,
+   40
+  ]
+ },
+ {
+  "file": "icon-block-play-sound-until-done.png",
+  "name": "play sound (Meow) until done",
+  "what": "Plays a sound and waits until it ends",
+  "where": "Code tab → Sound",
+  "menu": "Drag it into the code area",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-looks-layers-sound.png",
+  "box": [
+   9,
+   313,
+   237,
+   49
+  ]
+ },
+ {
+  "file": "icon-block-start-sound.png",
+  "name": "start sound (Meow)",
+  "what": "Starts a sound and carries straight on",
+  "where": "Code tab → Sound",
+  "menu": "Drag it into the code area",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-looks-layers-sound.png",
+  "box": [
+   9,
+   371,
+   172,
+   49
+  ]
+ },
+ {
+  "file": "icon-block-stop-all-sounds.png",
+  "name": "stop all sounds",
+  "what": "Stops every sound playing",
+  "where": "Code tab → Sound",
+  "menu": "Drag it into the code area",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-looks-layers-sound.png",
+  "box": [
+   9,
+   428,
+   112,
+   52
+  ]
+ },
+ {
+  "file": "icon-block-change-sound-effect.png",
+  "name": "change (pitch) effect by (10)",
+  "what": "Raises the pitch (or pans left/right) a little",
+  "where": "Code tab → Sound",
+  "menu": "Drag it into the code area",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-looks-layers-sound.png",
+  "box": [
+   9,
+   505,
+   234,
+   52
+  ]
+ },
+ {
+  "file": "icon-block-set-sound-effect.png",
+  "name": "set (pitch) effect to (100)",
+  "what": "Sets the pitch or pan to an exact amount",
+  "where": "Code tab → Sound",
+  "menu": "Drag it into the code area",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-looks-layers-sound.png",
+  "box": [
+   9,
+   565,
+   213,
+   52
+  ]
+ },
+ {
+  "file": "icon-block-clear-sound-effects.png",
+  "name": "clear sound effects",
+  "what": "Puts pitch and pan back to normal",
+  "where": "Code tab → Sound",
+  "menu": "Drag it into the code area",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-looks-layers-sound.png",
+  "box": [
+   9,
+   625,
+   136,
+   52
+  ]
+ },
+ {
+  "file": "icon-block-change-volume.png",
+  "name": "change volume by (-10)",
+  "what": "Turns this sprite\\u2019s sounds up or down",
+  "where": "Code tab → Sound",
+  "menu": "Drag it into the code area",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-sound-volume-events.png",
+  "box": [
+   4,
+   8,
+   177,
+   52
+  ]
+ },
+ {
+  "file": "icon-block-set-volume.png",
+  "name": "set volume to (100) %",
+  "what": "Sets an exact volume (100 = normal)",
+  "where": "Code tab → Sound",
+  "menu": "Drag it into the code area",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-sound-volume-events.png",
+  "box": [
+   4,
+   64,
+   169,
+   52
+  ]
+ },
+ {
+  "file": "icon-block-volume.png",
+  "name": "volume",
+  "what": "Reports the sprite\\u2019s volume",
+  "where": "Code tab → Sound",
+  "menu": "Drop it into a block that has a round hole",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-sound-volume-events.png",
+  "box": [
+   36,
+   121,
+   76,
+   39
+  ]
+ },
+ {
+  "file": "icon-block-when-flag-clicked.png",
+  "name": "when green flag clicked",
+  "what": "Starts the script when the green flag is clicked",
+  "where": "Code tab → Events",
+  "menu": "Drag it to the top of a script",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-sound-volume-events.png",
+  "box": [
+   5,
+   212,
+   129,
+   58
+  ]
+ },
+ {
+  "file": "icon-block-when-key-pressed.png",
+  "name": "when (space) key pressed",
+  "what": "Starts the script when a key is pressed",
+  "where": "Code tab → Events",
+  "menu": "Drag it to the top of a script",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-sound-volume-events.png",
+  "box": [
+   5,
+   288,
+   203,
+   65
+  ]
+ },
+ {
+  "file": "icon-block-when-sprite-clicked.png",
+  "name": "when this sprite clicked",
+  "what": "Starts the script when the sprite is clicked",
+  "where": "Code tab → Events",
+  "menu": "Drag it to the top of a script",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-sound-volume-events.png",
+  "box": [
+   5,
+   358,
+   163,
+   62
+  ]
+ },
+ {
+  "file": "icon-block-when-backdrop-switches.png",
+  "name": "when backdrop switches to (backdrop1)",
+  "what": "Starts the script when the stage changes to that backdrop",
+  "where": "Code tab → Events",
+  "menu": "Drag it to the top of a script",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-sound-volume-events.png",
+  "box": [
+   5,
+   428,
+   287,
+   66
+  ]
+ },
+ {
+  "file": "icon-block-when-loudness.png",
+  "name": "when (loudness) > (10)",
+  "what": "Starts the script when the sound or timer goes over a number",
+  "where": "Code tab → Events",
+  "menu": "Drag it to the top of a script",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-sound-volume-events.png",
+  "box": [
+   5,
+   523,
+   202,
+   69
+  ]
+ },
+ {
+  "file": "icon-block-when-i-receive.png",
+  "name": "when I receive (message1)",
+  "what": "Starts the script when a broadcast message arrives",
+  "where": "Code tab → Events",
+  "menu": "Drag it to the top of a script",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-sound-volume-events.png",
+  "box": [
+   5,
+   618,
+   203,
+   67
+  ]
+ },
+ {
+  "file": "icon-block-broadcast.png",
+  "name": "broadcast (message1)",
+  "what": "Sends a message to every sprite and the stage",
+  "where": "Code tab → Events",
+  "menu": "Drag it into the code area",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-sound-volume-events.png",
+  "box": [
+   5,
+   690,
+   183,
+   52
+  ]
  }
 ]

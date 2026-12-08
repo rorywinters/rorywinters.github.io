@@ -138,6 +138,31 @@ B+=[
 ('block-show',S6,(4, 590, 65, 640),'show','Makes the sprite visible','Code tab \u2192 Looks','Drag it into the code area'),
 ('block-hide',S6,(4, 648, 65, 698),'hide','Hides the sprite','Code tab \u2192 Looks','Drag it into the code area'),
 ]
+S7='shots/blocks-looks-layers-sound.png'
+S8='shots/blocks-sound-volume-events.png'
+B+=[
+('block-go-to-layer',S7,(4, 8, 166, 62),'go to (front) layer','Puts the sprite in front of (or behind) all the others','Code tab \u2192 Looks','Drag it into the code area'),
+('block-go-layers',S7,(4, 68, 230, 122),'go (forward) (1) layers','Moves the sprite forward or back by some layers','Code tab \u2192 Looks','Drag it into the code area'),
+('block-costume-number',S7,(41, 130, 210, 170),'costume (number)','Reports the costume number or name','Code tab \u2192 Looks','Drop it into a block that has a round hole'),
+('block-backdrop-number',S7,(41, 175, 215, 215),'backdrop (number)','Reports the backdrop number or name','Code tab \u2192 Looks','Drop it into a block that has a round hole'),
+('block-size',S7,(41, 220, 95, 260),'size','Reports the sprite\\u2019s size','Code tab \u2192 Looks','Drop it into a block that has a round hole'),
+('block-play-sound-until-done',S7,(4, 313, 246, 362),'play sound (Meow) until done','Plays a sound and waits until it ends','Code tab \u2192 Sound','Drag it into the code area'),
+('block-start-sound',S7,(4, 371, 183, 420),'start sound (Meow)','Starts a sound and carries straight on','Code tab \u2192 Sound','Drag it into the code area'),
+('block-stop-all-sounds',S7,(4, 428, 121, 480),'stop all sounds','Stops every sound playing','Code tab \u2192 Sound','Drag it into the code area'),
+('block-change-sound-effect',S7,(4, 505, 243, 557),'change (pitch) effect by (10)','Raises the pitch (or pans left/right) a little','Code tab \u2192 Sound','Drag it into the code area'),
+('block-set-sound-effect',S7,(4, 565, 222, 617),'set (pitch) effect to (100)','Sets the pitch or pan to an exact amount','Code tab \u2192 Sound','Drag it into the code area'),
+('block-clear-sound-effects',S7,(4, 625, 145, 677),'clear sound effects','Puts pitch and pan back to normal','Code tab \u2192 Sound','Drag it into the code area'),
+('block-change-volume',S8,(4, 8, 181, 60),'change volume by (-10)','Turns this sprite\\u2019s sounds up or down','Code tab \u2192 Sound','Drag it into the code area'),
+('block-set-volume',S8,(4, 64, 173, 116),'set volume to (100) %','Sets an exact volume (100 = normal)','Code tab \u2192 Sound','Drag it into the code area'),
+('block-volume',S8,(35, 121, 113, 160),'volume','Reports the sprite\\u2019s volume','Code tab \u2192 Sound','Drop it into a block that has a round hole'),
+('block-when-flag-clicked',S8,(4, 203, 136, 270),'when green flag clicked','Starts the script when the green flag is clicked','Code tab \u2192 Events','Drag it to the top of a script'),
+('block-when-key-pressed',S8,(4, 288, 208, 354),'when (space) key pressed','Starts the script when a key is pressed','Code tab \u2192 Events','Drag it to the top of a script'),
+('block-when-sprite-clicked',S8,(4, 358, 168, 420),'when this sprite clicked','Starts the script when the sprite is clicked','Code tab \u2192 Events','Drag it to the top of a script'),
+('block-when-backdrop-switches',S8,(4, 423, 293, 494),'when backdrop switches to (backdrop1)','Starts the script when the stage changes to that backdrop','Code tab \u2192 Events','Drag it to the top of a script'),
+('block-when-loudness',S8,(4, 523, 208, 592),'when (loudness) > (10)','Starts the script when the sound or timer goes over a number','Code tab \u2192 Events','Drag it to the top of a script'),
+('block-when-i-receive',S8,(4, 618, 208, 685),'when I receive (message1)','Starts the script when a broadcast message arrives','Code tab \u2192 Events','Drag it to the top of a script'),
+('block-broadcast',S8,(4, 688, 190, 742),'broadcast (message1)','Sends a message to every sprite and the stage','Code tab \u2192 Events','Drag it into the code area'),
+]
 ims={}
 def tight(im,box):
     c=im.crop(box); w,h=c.size
