@@ -374,10 +374,75 @@ Check your event sheet. Events 3 and 4 both start with **Ball** on the left.
 
 In words: if the ball goes off the left edge, the computer scores. If it goes off the right edge, you score. Either way the ball goes back to the centre at its starting speed.
 
-1. **Add event** → **Ball** → **Compare X**. Choose **Less than**, type **0**, click **Done**.
-2. Add the five actions in the order shown, using the grey **Add action** each time.
-3. Make **event 6** the same way with **Greater than**, **1280**, **ScoreLeft**, **TextLeft** and angle **160**.
-4. Click **Preview** ![Preview button: a black play triangle](../assets/construct3/icon-preview.png). Miss the ball on purpose: the right score goes to 1 and the ball serves again. Then get one past the computer: the left score goes to 1.
+Each event has **one condition** and **five actions**. Take them one at a time. After each **Done**, look at the event sheet: the new action appears on the right side of the event.
+
+**Event 5 · The ball goes off the left edge**
+
+Work on the **Event Sheet 1** tab ![Event sheet icon](../assets/construct3/icon-event-sheet.png) (middle of the screen).
+
+1. Click **Add event** at the bottom of the sheet, below event 4. (Not the grey **Add action**, which would add to event 4.) The **Add condition** window opens.
+2. Double-click **Ball**. Double-click **Compare X**.
+3. Set **Comparison** to **Less than**. In the **X** box type `0`. Click **Done**. Event 5 appears with **Ball X < 0** on the left.
+
+Action 1 of 5: add 1 to the computer's score.
+
+4. On event 5, click the faint grey **Add action**. Double-click **System** ![System icon: a blue gear](../assets/construct3/icon-system.png).
+5. Double-click **Add to** (in the **Global & local variables** group).
+6. Set **Variable** to **ScoreRight**. In **Value** type `1`. Click **Done**. Event 5 now reads **Add 1 to ScoreRight**.
+
+Action 2 of 5: show the new score.
+
+7. Click the grey **Add action** on event 5 again. Double-click **TextRight**.
+8. Double-click **Set text**.
+9. In the **Text** box type `ScoreRight` (no quote marks, so it shows the number, not the word). Click **Done**.
+
+Action 3 of 5: put the ball back in the centre.
+
+10. Grey **Add action** → double-click **Ball** → double-click **Set position**.
+11. Type `640` in **X** and `360` in **Y**. Click **Done**.
+
+Action 4 of 5: back to the starting speed.
+
+12. Grey **Add action** → double-click **Ball** → double-click **Set speed** in the **Bullet** ![Bullet behaviour icon: an orange bullet](../assets/construct3/icon-bullet.png) group (not the other Set speed).
+13. Type `400` and click **Done**.
+
+Action 5 of 5: serve toward your opponent.
+
+14. Grey **Add action** → double-click **Ball** → double-click **Set angle of motion** in the **Bullet** ![Bullet behaviour icon: an orange bullet](../assets/construct3/icon-bullet.png) group.
+15. Type `20` and click **Done**.
+16. Check event 5 against the table: one condition on the left, five actions on the right, in the same order.
+
+**Event 6 · The ball goes off the right edge**
+
+17. Click **Add event** at the bottom of the sheet, below event 5. Double-click **Ball**, then double-click **Compare X**.
+18. Set **Comparison** to **Greater than**. In the **X** box type `1280`. Click **Done**. Event 6 shows **Ball X > 1280**.
+
+Action 1 of 5: add 1 to your score.
+
+19. On event 6, click the grey **Add action**. Double-click **System** ![System icon: a blue gear](../assets/construct3/icon-system.png), then double-click **Add to**.
+20. Set **Variable** to **ScoreLeft**. In **Value** type `1`. Click **Done**.
+
+Action 2 of 5: show the new score.
+
+21. Grey **Add action** → double-click **TextLeft** → double-click **Set text**.
+22. In the **Text** box type `ScoreLeft`. Click **Done**.
+
+Action 3 of 5: put the ball back in the centre.
+
+23. Grey **Add action** → double-click **Ball** → double-click **Set position**. Type `640` in **X** and `360` in **Y**. Click **Done**.
+
+Action 4 of 5: back to the starting speed.
+
+24. Grey **Add action** → double-click **Ball** → double-click **Set speed** in the **Bullet** ![Bullet behaviour icon: an orange bullet](../assets/construct3/icon-bullet.png) group. Type `400` and click **Done**.
+
+Action 5 of 5: serve toward the computer.
+
+25. Grey **Add action** → double-click **Ball** → double-click **Set angle of motion** in the **Bullet** ![Bullet behaviour icon: an orange bullet](../assets/construct3/icon-bullet.png) group. Type `160` and click **Done**.
+26. Check event 6 against the table.
+
+**Try it**
+
+27. Click **Preview** ![Preview button: a black play triangle](../assets/construct3/icon-preview.png). Miss the ball on purpose: the right score goes to 1 and the ball serves again from the centre. Then get one past the computer: the left score goes to 1.
 
 > **Pick the right one:** **Set angle of motion** (Bullet group) changes the direction the ball travels. The plain **Set angle** rotates the picture and the ball keeps going the same way.
 

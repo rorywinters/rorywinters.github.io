@@ -1,5 +1,12 @@
 [
   {
+    "id": "pong-6c-slow-steps",
+    "date": "Dec 8",
+    "title": "Pong 6C (scoring and serving) rewritten as 27 slow steps with icons",
+    "url": "/pong/",
+    "note": "One action per step, labelled Action 1 of 5 to 5 of 5, event 6 written out in full, System, Bullet, Event Sheet and Preview icons. Check the window names in chat (Comparison, Global & local variables, Variable/Value, Text box, X/Y)."
+  },
+  {
     "id": "blender53-waving-flag",
     "date": "Dec 8",
     "title": "New Blender 5.3 lesson: Waving Canadian Flag (new group Simulation and Geometry Nodes)",
