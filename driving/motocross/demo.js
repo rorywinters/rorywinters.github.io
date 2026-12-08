@@ -1,5 +1,5 @@
 // ==========================================================
-//  MOTOCROSS - DEMO - V1 (mx-42, Rory, Dec 7 2026)
+//  MOTOCROSS - DEMO - V3 (Dec 8 2026: Short sized to a 9:16 centre column so OBS can crop a wide screen, QR only) - V1 (mx-42, Rory, Dec 7 2026)
 //  "click the demo button and then you're going to be on and then I can just talk over it."
 //  A self-playing demo for YouTube / OBS: a title card, a hard free ride on the 450,
 //  then a quick look at every lesson (1-14), then an end card.
@@ -78,22 +78,27 @@ body.mxDemo #dmCap { display: block; }
 #dmCard .qr svg { display: block; }
 #dmShare { padding: 12px 22px; border-radius: 12px; border: 3px solid #fff; background: #2060ff; color: #fff; font: 900 22px system-ui, Arial, sans-serif; cursor: pointer; }
 #dmBot { display: none; }
-/* ---- SHORT (vertical 9:16): banner band on top, the riding in the middle, QR band at the bottom ---- */
+/* ---- SHORT (vertical 9:16): banner band on top, the riding in the middle, QR band at the bottom ----
+   V2 (Dec 8 2026): sizes use --u (1% of a 9:16 frame's width), so a wide window no longer makes the text huge. */
+body.mxShort { --u: min(1vw, 0.5625vh); --fw: min(100vw, 56.25vh); --fx: calc((100vw - var(--fw)) / 2); }
+/* V3: in a wide window (OBS cropping a 9:16 slice out of a full screen), keep every overlay inside the centre 9:16 column */
+body.mxShort #dmBanner, body.mxShort.mxDemo #dmBot { left: var(--fx) !important; right: var(--fx) !important; }
+body.mxShort #dmCard .s { max-width: calc(var(--fw) - 32px); }
 body.mxShort #dmBanner { height: 15vh; flex-direction: column; justify-content: center; text-align: center; gap: 6px; padding: 0 12px;
-  background: linear-gradient(#140c28, #281850); font-size: 4.6vw; }
+  background: linear-gradient(#140c28, #281850); font-size: calc(4.6 * var(--u)); }
 body.mxShort #dmBanner img { width: 7vh; height: 7vh; }
-body.mxShort #dmBanner small { font-size: 2.6vw; }
-body.mxShort #dmCap { left: 50%; bottom: auto; top: calc(15vh + 12px); transform: translateX(-50%); width: calc(100vw - 32px); max-width: none; text-align: center;
-  border-left: 0; border-top: 5px solid #ffd400; font-size: 4.6vw; }
+body.mxShort #dmBanner small { font-size: calc(2.6 * var(--u)); }
+body.mxShort #dmCap { left: 50%; bottom: auto; top: calc(15vh + 12px); transform: translateX(-50%); width: calc(var(--fw) - 32px); max-width: none; text-align: center;
+  border-left: 0; border-top: 5px solid #ffd400; font-size: calc(4.6 * var(--u)); }
 body.mxShort #dmCap.hide { transform: translate(-50%, -12px); }
-body.mxShort #dmCap small { font-size: 2.8vw; } body.mxShort #dmCap span { font-size: 3.2vw; }
-body.mxShort.mxDemo #dmBot { display: flex; position: fixed; left: 0; right: 0; bottom: 0; height: 17vh; z-index: 60; align-items: center; justify-content: center; gap: 4vw;
-  background: linear-gradient(#281850, #140c28); color: #fff; font: 800 4.2vw/1.15 system-ui, Arial, sans-serif; pointer-events: none; padding: 0 16px; }
+body.mxShort #dmCap small { font-size: calc(2.8 * var(--u)); } body.mxShort #dmCap span { font-size: calc(3.2 * var(--u)); }
+body.mxShort.mxDemo #dmBot { display: flex; position: fixed; left: 0; right: 0; bottom: 0; height: 12vh; z-index: 60; align-items: center; justify-content: center; gap: calc(4 * var(--u));
+  background: linear-gradient(#281850, #140c28); color: #fff; font: 800 calc(4.2 * var(--u))/1.15 system-ui, Arial, sans-serif; pointer-events: none; padding: 0 16px; }
 #dmBot .qr { background: #fff; padding: 1vh; border-radius: 10px; line-height: 0; }
-#dmBot small { display: block; font: 700 3vw/1.3 system-ui, Arial, sans-serif; color: #9fd0ff; margin-top: 4px; }
-body.mxShort #hud { bottom: calc(17vh + 10px) !important; }
-body.mxShort #dmCard { font-size: 8vw; } body.mxShort #dmCard .k { font-size: 3.4vw; } body.mxShort #dmCard .s { font-size: 4.2vw; } body.mxShort #dmCard .u { font-size: 3.4vw; }
-body.mxShort #dmCard img { width: 22vw; height: 22vw; }
+#dmBot small { display: block; font: 700 calc(3 * var(--u))/1.3 system-ui, Arial, sans-serif; color: #9fd0ff; margin-top: 4px; }
+body.mxShort #hud { bottom: calc(12vh + 10px) !important; }
+body.mxShort #dmCard { font-size: calc(8 * var(--u)); } body.mxShort #dmCard .k { font-size: calc(3.4 * var(--u)); } body.mxShort #dmCard .s { font-size: calc(4.2 * var(--u)); } body.mxShort #dmCard .u { font-size: calc(3.4 * var(--u)); }
+body.mxShort #dmCard img { width: calc(22 * var(--u)); height: calc(22 * var(--u)); }
 #dmBtnTopS { background: #ff6a00 !important; color: #fff !important; border-color: #ff6a00 !important; font-weight: 900; }
 #dmBtnTop { background: #ffd400 !important; color: #1a1030 !important; border-color: #ffd400 !important; font-weight: 900; }
 `;
@@ -116,7 +121,8 @@ function qrSvg(px) {
   for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (q.isDark(r, k)) d += `M${(k * c).toFixed(2)} ${(r * c).toFixed(2)}h${c.toFixed(2)}v${c.toFixed(2)}h-${c.toFixed(2)}z`;
   return `<div class="qr"><svg width="${px}" height="${px}" viewBox="0 0 ${px} ${px}" shape-rendering="crispEdges"><path d="${d}" fill="#000"/></svg></div>`;
 }
-function fillBot() { const h = Math.round(innerHeight * 0.13); bot.innerHTML = qrSvg(h) + '<div>Scan to ride it<br>on your phone<small>rorywinters.github.io/driving/motocross</small></div>'; }
+// V2 (Rory, Dec 8 2026): just the QR code, no "Scan to ride it" words: everyone knows what a QR code is for.
+function fillBot() { const h = Math.round(innerHeight * 0.09); bot.innerHTML = qrSvg(h); }
 (function loadQr() { if (window.qrcode) return; const sc = document.createElement('script'); sc.src = '/assets/qrcode/qrcode.js'; document.head.append(sc); })();
 function share() {
   const b = $('simShareBtn');
@@ -198,7 +204,7 @@ async function lesson(p, i) {
 async function end() {
   MX().auto(false);
   showCard(`<img src="${LOGO}" alt=""><div class="k">WINTERS INNOVATIVE SOLUTIONS</div><div>MOTOCROSS SIMULATOR</div>
-    <div class="s">Free in your browser: computer, phone or tablet</div>${qrSvg(SHORT_MODE ? 300 : 220)}<div class="s" style="font-size:20px">Scan to ride it on your phone</div><div class="u">rorywinters.github.io/driving/motocross</div>
+    <div class="s">Free in your browser: computer, phone or tablet</div>${qrSvg(SHORT_MODE ? 300 : 220)}<div class="u">rorywinters.github.io/driving/motocross</div>
     <div class="row"><button type="button" id="dmShare">📤 SHARE THIS SIMULATOR</button></div>
     <div class="k" style="margin-top:10px">GOOD LUCK, HAVE FUN</div>`);
   const sh = $('dmShare'); if (sh) sh.onclick = share;
