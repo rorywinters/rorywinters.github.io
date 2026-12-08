@@ -94,7 +94,6 @@ Quick notes: the same set-up as the Maze in [Lesson 14, Part 1](../tilemap-maze/
 1. Go to [editor.construct.net](https://editor.construct.net/) and log in if you have an account. Click **New project**, name it **Space**, Viewport size **640** and **360**, **Create**.
 2. In the **Project Bar** (top-right panel), click **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) and set **Size** to **640, 360** in the **Properties Bar** (left side panel).
    ![The Layout properties in the Properties Bar: Name, Event sheet, Size (open it with the ▶ arrow), Unbounded scrolling, Sampling, Projection](../../assets/construct3/shots/layout-properties.png)
-   ![Size opened with its ▼ arrow: Width 1280 and Height 720 on their own rows](../../assets/construct3/shots/layout-size-open-width-height.png)
 3. In the **Layers Bar** (bottom-right panel), click **Layer 0**: untick **Transparent**, set **Background color** to **16, 16, 40**. The layout turns dark blue.
    ![The Layers Bar (bottom-right panel): Layer 0 with its visible tick box and lock](../../assets/construct3/shots/layers-bar-layer0-locked.png)
 4. Click the project name (**Space**) at the top of the Project Bar and set **Sampling** to **Nearest**.

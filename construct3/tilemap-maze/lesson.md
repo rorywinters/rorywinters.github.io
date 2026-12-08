@@ -105,7 +105,6 @@ Quick notes: half the width and height of the platformer. Tiles can't be stretch
 2. Click **New project**. Type **Maze** in **Name**, and **640** and **360** in **Viewport size**. Click **Create**. An empty layout opens with a dotted rectangle.
 3. In the **Project Bar** (top-right panel), click **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png). In the **Properties Bar** (left side panel), open **Size** with its **▶** arrow and type **640** and **360**. The layout edge lines up with the dotted rectangle.
    ![The Layout properties in the Properties Bar: Name, Event sheet, Size (open it with the ▶ arrow), Unbounded scrolling, Sampling, Projection](../../assets/construct3/shots/layout-properties.png)
-   ![Size opened with its ▼ arrow: Width 1280 and Height 720 on their own rows](../../assets/construct3/shots/layout-size-open-width-height.png)
 
 ### 1B · Floor colour and sharp pixels
 
