@@ -457,6 +457,16 @@
   "used_in": []
  },
  {
+  "file": "shots/new-single-bone-standing-named.png",
+  "label": "A new bone just after Add → Single Bone, with Names ticked: it stands straight up from the middle of the grid with its name beside it. The tail (top ball) is selected.",
+  "where": "3D Viewport, middle of the grid",
+  "shows": "Bone.001 (a second bone, on top of the first one); Edit Mode",
+  "version": "Blender 5.3",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
   "file": "shots/outliner-armature-bone-tree.png",
   "label": "The Outliner with an Armature opened up: the Armature object (orange figure), its Pose, its Armature data (green figure), one Bone and Bone Collections. Click the arrows to open each level.",
   "where": "Outliner, top right",
