@@ -86,6 +86,7 @@ Harder | Pipe Bullet Speed 160 · Every 1.6 seconds
 1. Go to [editor.construct.net](https://editor.construct.net/), log in if you can, and click **New project**: Name **Flappy**, Viewport **640** × **360**, **Create**.
 2. **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) → **Size 640, 360**. **Layer 0** → Transparent off, Background color **135, 206, 235**. Project name → **Sampling Nearest**. These are the same steps as [Lesson 17, Part 1](../space-ship-fires/#part1).
    ![Layer 0 Appearance: Transparent unticked and Background color 135, 206, 235 (sky blue)](../../assets/construct3/shots/layer-appearance-transparent-off-sky-blue.png)
+   ![Size opened with its ▼ arrow: Width 640 and Height 360 on their own rows](../../assets/construct3/shots/layout-size-open-640x360.png)
 
 - [ ] A sky-blue 640 × 360 project called Flappy, Sampling Nearest
 
