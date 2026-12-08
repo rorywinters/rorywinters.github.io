@@ -31,7 +31,7 @@ You make your first Godot project and a 2D scene with the Godot logo in it, then
 | **Scene** | One piece of a game, like a level or a player, saved as a `.tscn` file. |
 | **Node** | One building block in a scene, like a picture, a sound or a camera. |
 | **Scene tree** | The list of nodes in a scene. Nodes can sit inside (under) other nodes. |
-| **Sprite2D** | A node that shows a 2D picture. |
+| **Sprite2D** ![Sprite2D icon: a blue smiling face](../../assets/godot/icon-node-sprite-2d.png) | A node that shows a 2D picture. |
 | **Inspector** | The panel that shows the settings of the selected node. |
 | **Texture** | The picture a Sprite2D shows. |
 
@@ -50,7 +50,7 @@ This lesson has no amber or red settings.
 | Thing | Where on the screen |
 | --- | --- |
 | **Project Manager** | The first window when Godot opens. It lists your projects. |
-| **Main screen buttons**: **2D** ![2D button](../../assets/godot/icon-main-2d.png), **3D**, **Script**, **Game**, **AssetLib** | Top middle of the editor |
+| **Main screen buttons**: **2D** ![2D button](../../assets/godot/icon-main-2d.png), **3D**, **Script** ![Script button: a scroll and the word Script](../../assets/godot/icon-main-script.png), **Game** ![Game button: a joystick and the word Game](../../assets/godot/icon-main-game.png), **AssetLib** ![AssetLib button: a download arrow and the word AssetLib](../../assets/godot/icon-main-assetlib.png) | Top middle of the editor |
 | **Viewport** | The big middle area where you see and arrange the scene |
 | **Scene** dock | Top-left. It shows the scene tree. |
 | **FileSystem** dock | Bottom-left. It shows the project's files. |
@@ -128,7 +128,7 @@ More logos | Ctrl+D duplicate × 3 | Modulate colours · Rotation 45°
 
 ### 3A · The root node
 
-1. In the **Scene** dock, click **2D Scene** ![2D Scene button: a blue circle and the words 2D Scene](../../assets/godot/icon-root-2d-scene.png). A node called **Node2D** appears. It is the **root**, the top of the scene tree.
+1. In the **Scene** dock, click **2D Scene** ![2D Scene button: a blue circle and the words 2D Scene](../../assets/godot/icon-root-2d-scene.png). A node called **Node2D** ![Node2D icon: a blue circle](../../assets/godot/icon-node-2d.png) appears. It is the **root**, the top of the scene tree.
 
 @figure ../../assets/godot/editor-2d-node2d-root.png After clicking 2D Scene: Node2D is the root in the Scene dock, and the purple-blue rectangle in the viewport is the edge of the game window.
 
@@ -148,11 +148,11 @@ More logos | Ctrl+D duplicate × 3 | Modulate colours · Rotation 45°
 
 @figure ../../assets/godot/create-new-node-window.png The Create New Node window. Type in the Search box at the top to find a node instead of scrolling the long list.
 
-2. Type `sprite2d`, click **Sprite2D** and click **Create**. **Sprite2D** appears, indented under Main.
+2. Type `sprite2d`, click **Sprite2D** ![Sprite2D icon: a blue smiling face](../../assets/godot/icon-node-sprite-2d.png) and click **Create**. **Sprite2D** ![Sprite2D icon: a blue smiling face](../../assets/godot/icon-node-sprite-2d.png) appears, indented under Main.
 
 @figure ../../assets/godot/search-sprite2d.png Searching sprite2d: pick Sprite2D (highlighted), not AnimatedSprite2D just above it.
 
-> **Pick the right one:** **Sprite2D**, not **Sprite3D** or **AnimatedSprite2D**. Sprite2D is the plain 2D picture node.
+> **Pick the right one:** **Sprite2D** ![Sprite2D icon: a blue smiling face](../../assets/godot/icon-node-sprite-2d.png), not **Sprite3D** or **AnimatedSprite2D** ![AnimatedSprite2D icon: stacked blue faces](../../assets/godot/icon-node-animated-sprite-2d.png). Sprite2D is the plain 2D picture node.
 
 3. Drag **icon.svg** ![icon.svg in the FileSystem dock, under res://](../../assets/godot/icon-file-icon-svg.png) from the **FileSystem** dock onto the empty **Texture** box ![Texture box in the Inspector, showing <empty>](../../assets/godot/inspector-texture-empty.png) in the **Inspector**. The Godot logo appears in the viewport.
 
@@ -168,7 +168,7 @@ More logos | Ctrl+D duplicate × 3 | Modulate colours · Rotation 45°
 
 @figure ../../assets/godot/inspector-node2d-transform.png The Inspector: Transform is the first row under the Node2D heading. Click the › arrow or the word to open it. (Sprite2D shows the same Node2D section, below its own Sprite2D settings.)
 
-1. In the **Inspector**, find **Transform** under **Node2D** and click it to open it. Type **Position x** `576` and **y** `324`. The logo jumps to the middle of the game window. 576 × 324 is half of the window's 1152 × 648 pixels.
+1. In the **Inspector**, find **Transform** under **Node2D** ![Node2D icon: a blue circle](../../assets/godot/icon-node-2d.png) and click it to open it. Type **Position x** `576` and **y** `324`. The logo jumps to the middle of the game window. 576 × 324 is half of the window's 1152 × 648 pixels.
 
 @figure ../../assets/godot/inspector-transform-open.png Transform open: Position x and y, Rotation, Scale and Skew. Click a number, type the new value and press Enter.
 
@@ -180,7 +180,7 @@ More logos | Ctrl+D duplicate × 3 | Modulate colours · Rotation 45°
 
 > In 2D, Godot measures in **pixels**, and **y goes down**: a bigger y is lower on the screen.
 
-- [ ] **Main** is the root, with **Sprite2D** indented under it
+- [ ] **Main** is the root, with **Sprite2D** ![Sprite2D icon: a blue smiling face](../../assets/godot/icon-node-sprite-2d.png) indented under it
 - [ ] The Godot logo is in the middle of the purple-blue rectangle
 
 ## Part 4 · Save and run
@@ -213,7 +213,7 @@ Optional. A row of coloured logos.
 | **Modulate** | a different colour on each |
 | **Rotation** (Transform) | `45` ° on one of them |
 
-1. Right-click **Sprite2D** and choose **Duplicate** ![Duplicate in the right-click menu](../../assets/godot/menu-item-duplicate.png). **Shortcut: Ctrl+D** Do it three times. Three copies appear in the Scene dock.
+1. Right-click **Sprite2D** ![Sprite2D icon: a blue smiling face](../../assets/godot/icon-node-sprite-2d.png) and choose **Duplicate** ![Duplicate in the right-click menu](../../assets/godot/menu-item-duplicate.png). **Shortcut: Ctrl+D** Do it three times. Three copies appear in the Scene dock.
 2. Move each one, open **Visibility → Modulate** in the Inspector, and pick a colour. Run it with **Run Project** ![Run Project button: a play triangle](../../assets/godot/icon-run-project.png) (▶, top-right).
 
 ## Troubleshooting

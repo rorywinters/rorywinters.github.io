@@ -1,0 +1,72 @@
+[
+ {
+  "file": "shots/editor-add-component-script-list.png",
+  "label": "Unity editor with the Add Component list of scripts open in the Inspector",
+  "where": "Inspector → Add Component",
+  "shows": "Unity 6",
+  "version": "Unity 6 (6000.0.30f1)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/editor-movecube-script.png",
+  "label": "Whole Unity editor: Hierarchy, Scene, Inspector showing MoveCube script, Project panel with Assets",
+  "where": "Full window",
+  "shows": "Play / Pause / Step at the top middle",
+  "version": "Unity 6 (6000.0.30f1)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/hub-editor-install-failed.png",
+  "label": "Unity Hub: the editor install failed (try again or ask the teacher)",
+  "where": "Unity Hub → Installs",
+  "shows": "",
+  "version": "Unity 6 (6000.0.30f1)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/hub-editor-installing.png",
+  "label": "Unity Hub: the editor is downloading and installing",
+  "where": "Unity Hub → Installs",
+  "shows": "",
+  "version": "Unity 6 (6000.0.30f1)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/hub-installs-list.png",
+  "label": "Unity Hub Installs page with Unity 6 (6000.0.30f1) installed, Install Editor button top right",
+  "where": "Unity Hub → Installs",
+  "shows": "Unity 6000.0.30f1",
+  "version": "Unity 6 (6000.0.30f1)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/hub-new-project-templates.png",
+  "label": "Unity Hub New project page: templates (Universal 2D, Universal 3D...), project name and location",
+  "where": "Unity Hub → Projects → New project",
+  "shows": "Editor version 6000.0.30f1",
+  "version": "Unity 6 (6000.0.30f1)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/hub-welcome-install-editor.png",
+  "label": "Unity Hub welcome page with Install the latest Unity Editor",
+  "where": "First time Unity Hub opens",
+  "shows": "",
+  "version": "Unity 6 (6000.0.30f1)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ }
+]

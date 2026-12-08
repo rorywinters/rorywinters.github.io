@@ -21,7 +21,7 @@ The grey mannequin already walks with **W A S D** and jumps with **Space**. You 
 | Where things are in Unreal | Location on screen |
 | --- | --- |
 | **Content Drawer** ![Content Drawer button: a folder with a magnifying glass and the words Content Drawer](../../assets/unreal/icon-content-drawer.png) | Button at the bottom-left corner |
-| **Components** panel (in a Blueprint) | Top-left of the Blueprint editor |
+| **Components** ![Components panel tab: a C shape](../../assets/unreal/icon-bp-components-tab.png) panel (in a Blueprint) | Top-left of the Blueprint editor |
 | **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel | Right side of the window |
 | **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png) (green ▶) | Main toolbar, top middle |
 
@@ -99,9 +99,9 @@ The player is a Blueprint called **BP_ThirdPersonCharacter**. It already has the
 | **Skeletal Mesh Asset** | the Adventure Character mesh |
 
 1. Click **Content Drawer** ![Content Drawer button: a folder with a magnifying glass and the words Content Drawer](../../assets/unreal/icon-content-drawer.png) (bottom-left corner). Go to **Content → ThirdPerson → Blueprints** and double-click **BP_ThirdPersonCharacter**. If a small window opens, click **Open Full Blueprint Editor**.
-2. In the **Components** panel (top-left), click **Mesh (CharacterMesh0)**.
+2. In the **Components** ![Components panel tab: a C shape](../../assets/unreal/icon-bp-components-tab.png) panel (top-left), click **Mesh (CharacterMesh0)**.
 3. In the **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel (right side), find **Skeletal Mesh Asset** and click its dropdown. Type **Adventure** in the search box and pick the Adventure Character mesh. If there are two, pick the one that isn't marked UE4. The grey mannequin turns into your character.
-4. Click **Compile**, then **Save** (top-left of the Blueprint toolbar).
+4. Click **Compile** ![Compile button: a small grid with a coloured circle (yellow ? = needs compiling, green tick = done)](../../assets/unreal/icon-bp-compile.png), then **Save** (top-left of the Blueprint toolbar).
 
 > **Pick the right one:** click **Mesh (CharacterMesh0)**, not **Capsule Component**. Don't drag the character into the level: that only makes a statue.
 
@@ -118,7 +118,7 @@ The player is a Blueprint called **BP_ThirdPersonCharacter**. It already has the
 
 1. With **Mesh (CharacterMesh0)** still selected, find **Scale** near the top of the **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel (under **Transform**).
 2. Click the small **lock** icon beside Scale so the three boxes change together. Type **2** in the first box and press **Enter**. All three boxes read 2, and the character in the viewport doubles in size.
-3. Click **Compile**, then **Save**. Click **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png) and run around as a giant.
+3. Click **Compile** ![Compile button: a small grid with a coloured circle (yellow ? = needs compiling, green tick = done)](../../assets/unreal/icon-bp-compile.png), then **Save**. Click **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png) and run around as a giant.
 4. Try **0.5** for a tiny character. Pick the size you like best for your hand-in.
 
 > **What changed:** only the look. The player still bumps into things at normal size, so a giant's head can go through low ceilings. That's fine for this lesson.

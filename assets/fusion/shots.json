@@ -13,22 +13,272 @@
  },
  {
   "file": "manufacture-toolbar.png",
-  "label": "Manufacture toolbar",
-  "where": "",
+  "label": "MANUFACTURE workspace toolbar, MILLING tab: SETUP (New Setup, Create NC Program) and 2D toolpaths",
+  "where": "Top of the window in Manufacture",
   "shows": "",
-  "version": "",
+  "version": "Fusion (Dec 2026)",
   "added": "2026-12-08",
-  "label_from": "file-name",
+  "label_from": "rory-chat",
   "used_in": []
  },
  {
   "file": "navigation-bar.png",
-  "label": "Navigation bar",
-  "where": "",
+  "label": "Navigation bar: Orbit, Look At, Pan, Zoom, Fit, Display Settings, Grid and Snaps, Viewports",
+  "where": "Bottom middle of the window",
   "shows": "",
-  "version": "",
+  "version": "Fusion (Dec 2026)",
   "added": "2026-12-08",
-  "label_from": "file-name",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/browser-document-settings-units-mm.png",
+  "label": "Browser opened: Document Settings → Units: mm, g, plus Named Views and Origin",
+  "where": "Top-left of the window",
+  "shows": "Units: mm, g",
+  "version": "Fusion (Dec 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/change-active-units-dialog.png",
+  "label": "Change Active Units box: Unit System millimeter (mm), gram (g)",
+  "where": "Hover over Units in the Browser, click the pencil-and-ruler button",
+  "shows": "millimeter (mm)",
+  "version": "Fusion (Dec 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/create-menu-center-rectangle.png",
+  "label": "SKETCH → CREATE menu → Rectangle → Center Rectangle highlighted",
+  "where": "Top toolbar, CREATE menu",
+  "shows": "",
+  "version": "Fusion (Dec 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/create-menu-rectangle-submenu.png",
+  "label": "SKETCH → CREATE menu with all sketch tools, Rectangle submenu open (2-Point, 3-Point, Center)",
+  "where": "Top toolbar, CREATE menu",
+  "shows": "2-Point Rectangle (R)",
+  "version": "Fusion (Dec 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/extrude-cut-dialog-0625.png",
+  "label": "Extrude (Edit Feature) box set to cut a groove: One Side, Distance -0.0625 in, Operation Cut",
+  "where": "Right side of the window after picking Extrude",
+  "shows": "Distance -0.0625 in, Cut",
+  "version": "Fusion (Dec 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/finish-sketch-toolbar-button.png",
+  "label": "The green FINISH SKETCH tick",
+  "where": "SKETCH tab, far right of the toolbar",
+  "shows": "",
+  "version": "Fusion (Dec 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/full-window-groove-block-extruded.png",
+  "label": "Whole Fusion window with the groove block extruded into a solid",
+  "where": "Full window",
+  "shows": "SOLID tab, Browser, timeline",
+  "version": "Fusion (Dec 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/full-window-groove-block-sketch.png",
+  "label": "Whole Fusion window with the groove block sketch, before extruding",
+  "where": "Full window",
+  "shows": "SOLID tab toolbar at the top",
+  "version": "Fusion (Dec 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/groove-block-extruded-body.png",
+  "label": "The extruded block body close up",
+  "where": "Middle of the window",
+  "shows": "",
+  "version": "Fusion (Dec 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/groove-block-finished.png",
+  "label": "The finished groove block with the rounded groove cut in the top",
+  "where": "Middle of the window",
+  "shows": "",
+  "version": "Fusion (Dec 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/groove-pick-profile.png",
+  "label": "Picking the groove profile on the top of the block (highlighted blue)",
+  "where": "Middle of the window",
+  "shows": "",
+  "version": "Fusion (Dec 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/groove-sketch-rounded-rectangle-r050.png",
+  "label": "Groove sketch: 3.00 x 2.00 rectangle with R0.50 rounded corners",
+  "where": "Middle of the window, top view",
+  "shows": "3.00 x 2.00, R0.50",
+  "version": "Fusion (Dec 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/groove-sketch-typing-dimensions-3-by-2.png",
+  "label": "Typing the groove rectangle size 3 in by 2 in the boxes beside the mouse",
+  "where": "Middle of the window",
+  "shows": "3 x 2",
+  "version": "Fusion (Dec 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/manufacture-milling-toolbar.png",
+  "label": "The whole MANUFACTURE → MILLING toolbar strip",
+  "where": "Top of the window in Manufacture",
+  "shows": "",
+  "version": "Fusion (Dec 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/manufacture-setup-menu-new-setup.png",
+  "label": "SETUP menu open: New Setup, Create NC Program, New Folder, Manual NC and more",
+  "where": "MANUFACTURE → MILLING → SETUP ▾",
+  "shows": "",
+  "version": "Fusion (Dec 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/new-design-part-design-unit-system.png",
+  "label": "\"What do you want to design?\" box: Part Design picked, Unit System list open (inch)",
+  "where": "Opens for a new design",
+  "shows": "Unit System: inch (in), ouncemass",
+  "version": "Fusion (Dec 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/pick-sketch-plane-origin-planes.png",
+  "label": "The three origin planes shown so you can pick a sketch plane",
+  "where": "Middle of the window after Create Sketch",
+  "shows": "",
+  "version": "Fusion (Dec 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/setup-dialog-setup-tab.png",
+  "label": "Setup box, Setup tab: Machine, Operation Type Milling, WCS orientation and origin, Model",
+  "where": "Right side after New Setup",
+  "shows": "Operation Type: Milling",
+  "version": "Fusion (Dec 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/setup-stock-box-groove-block.png",
+  "label": "Stock box drawn around the groove block, with the X Y Z arrows",
+  "where": "Middle of the window during New Setup",
+  "shows": "",
+  "version": "Fusion (Dec 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/setup-stock-offset-mode-menu.png",
+  "label": "Stock tab: Stock Offset Mode list open on No additional stock",
+  "where": "Setup box → Stock tab",
+  "shows": "No additional stock",
+  "version": "Fusion (Dec 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/setup-stock-tab-relative-size-box.png",
+  "label": "Stock tab: Relative size box with 1.00 mm side and top offsets",
+  "where": "Setup box → Stock tab",
+  "shows": "Side 1.00 mm, Top 1.00 mm",
+  "version": "Fusion (Dec 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/sketch-center-rectangle-4-by-3.png",
+  "label": "Center rectangle sketch 4.00 x 3.00",
+  "where": "Middle of the window",
+  "shows": "4.00 x 3.00",
+  "version": "Fusion (Dec 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/sketch-palette-finish-sketch.png",
+  "label": "Sketch Palette options with the Finish Sketch button at the bottom",
+  "where": "Right side while sketching",
+  "shows": "",
+  "version": "Fusion (Dec 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/sketch-toolbar.png",
+  "label": "SKETCH tab toolbar: CREATE, MODIFY and CONSTRAINTS buttons",
+  "where": "Top of the window while sketching",
+  "shows": "",
+  "version": "Fusion (Dec 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/solid-create-menu-extrude.png",
+  "label": "SOLID → CREATE menu with Extrude highlighted (E)",
+  "where": "Top toolbar, CREATE ▾",
+  "shows": "",
+  "version": "Fusion (Dec 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
   "used_in": []
  },
  {
@@ -45,32 +295,32 @@
  },
  {
   "file": "viewcube-top.png",
-  "label": "Viewcube top",
-  "where": "",
+  "label": "ViewCube turned to TOP",
+  "where": "Top right corner",
   "shows": "",
-  "version": "",
+  "version": "Fusion (Dec 2026)",
   "added": "2026-12-08",
-  "label_from": "file-name",
+  "label_from": "rory-chat",
   "used_in": []
  },
  {
   "file": "viewcube.png",
-  "label": "Viewcube",
-  "where": "",
+  "label": "ViewCube showing Front, Right and Top",
+  "where": "Top right corner",
   "shows": "",
-  "version": "",
+  "version": "Fusion (Dec 2026)",
   "added": "2026-12-08",
-  "label_from": "file-name",
+  "label_from": "rory-chat",
   "used_in": []
  },
  {
   "file": "workspace-menu.png",
-  "label": "Workspace menu",
-  "where": "",
+  "label": "Workspace menu: DESIGN, GENERATIVE DESIGN, RENDER, ANIMATION, SIMULATION, MANUFACTURE, DRAWING",
+  "where": "Top-left, the DESIGN ▾ button",
   "shows": "",
-  "version": "",
+  "version": "Fusion (Dec 2026)",
   "added": "2026-12-08",
-  "label_from": "file-name",
+  "label_from": "rory-chat",
   "used_in": []
  }
 ]

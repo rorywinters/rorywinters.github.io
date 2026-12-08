@@ -115,7 +115,7 @@ public class Coin : MonoBehaviour
 
 1. Drag **Coin** from the Hierarchy into **Assets** to make a prefab.
 2. Drag four more coins in from the prefab, spread around the floor at **Position Y** `1`.
-3. Press **Play**. Walk through each coin. It vanishes and **Coin collected!** shows in the **Console**. Stop and save.
+3. Press **Play** ![Play button: a white triangle](../../assets/unity/icon-play.png). Walk through each coin. It vanishes and **Coin collected!** shows in the **Console** ![Console tab](../../assets/unity/icon-tab-console.png). Stop and save.
 
 - [ ] Five spinning coins in the scene
 - [ ] Walking through a coin removes it and prints **Coin collected!**
@@ -131,5 +131,5 @@ Optional. Put 10 coins in an arc the player has to jump along, and one on top of
 | The player bumps into the coin | Tick **Is Trigger** on the coin's Capsule Collider. |
 | Walking through does nothing | The Player GameObject's Tag must be **Player**, and it needs its Rigidbody. |
 | The coin spins like a wheel | Spinner must use `Space.World`, as in [C# 1](../u-05-spinner/). |
-| Nothing shows in the Console | Click the **Console** tab, and check **Collapse**/filters aren't hiding messages. |
+| Nothing shows in the Console | Click the **Console** ![Console tab](../../assets/unity/icon-tab-console.png) tab, and check **Collapse**/filters aren't hiding messages. |
 | A coin vanishes the moment Play starts | Only the Player collects coins; check the `CompareTag("Player")` line. |

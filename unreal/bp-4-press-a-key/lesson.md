@@ -46,8 +46,8 @@ This lesson has no amber or red settings.
 | Thing | Where on the screen |
 | --- | --- |
 | **Outliner** ![Outliner icon: three lines like a list](../../assets/unreal/icon-outliner-tab.png) | Top-right panel. It lists everything in the level. If it's missing: **Window → Outliner**. |
-| **Blueprints** button | Main toolbar, left side, as in [Lesson 1](../bp-1-hello-world/) |
-| **Event Graph**, **Compile**, **Save**, **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png) | Same places as in [Lesson 1](../bp-1-hello-world/) |
+| **Blueprints** ![Blueprints button: a small flow chart with a down arrow](../../assets/unreal/icon-lv-blueprints-menu.png) button | Main toolbar, left side, as in [Lesson 1](../bp-1-hello-world/) |
+| **Event Graph** ![Event Graph tab: white boxes joined by a line](../../assets/unreal/icon-bp-event-graph.png), **Compile** ![Compile button: a small grid with a coloured circle (yellow ? = needs compiling, green tick = done)](../../assets/unreal/icon-bp-compile.png), **Save**, **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png) | Same places as in [Lesson 1](../bp-1-hello-world/) |
 
 ```brief
 Part 1 · Point to a spinner
@@ -66,7 +66,7 @@ Second hopper | Another spinner · key G | Z 200.0 and −200.0
 ## Part 1 · Point to a spinner
 
 1. Open your Third Person project. In the **Outliner** ![Outliner icon: three lines like a list](../../assets/unreal/icon-outliner-tab.png) (top-right panel), click one of your spinners, for example **BP_Spinner**. It's selected in the viewport too, with an orange outline.
-2. Click the **Blueprints** button on the main toolbar and choose **Open Level Blueprint**. You see your Hello, World nodes from Lesson 1. Leave them.
+2. Click the **Blueprints** ![Blueprints button: a small flow chart with a down arrow](../../assets/unreal/icon-lv-blueprints-menu.png) button on the main toolbar and choose **Open Level Blueprint**. You see your Hello, World nodes from Lesson 1. Leave them.
 3. Right-click an empty spot of the grid, below your Lesson 1 nodes. At the very top of the menu is **Create a Reference to BP_Spinner**. Click it.
 4. A small rounded node called **BP_Spinner** appears, with a blue pin on its right.
 
@@ -116,7 +116,7 @@ Leave **Sweep** and **Teleport** unticked.
 1. Drag from the **BP_Spinner** pin again and add a second **Add Actor World Offset** below the first. Its Target is wired too.
 2. Drag from the **Released** arrow on the F node to the white arrow on this second node.
 3. Set its **Delta Location Z** to `-100.0`.
-4. Click **Compile**, then **Save**.
+4. Click **Compile** ![Compile button: a small grid with a coloured circle (yellow ? = needs compiling, green tick = done)](../../assets/unreal/icon-bp-compile.png), then **Save**.
 5. Click your level's tab. Click **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png), then click inside the game view.
 6. Hold **F**. The spinner jumps up 1 metre and keeps spinning. Let go: it drops back down. Press **Esc**.
 7. Save everything: **File → Save All** ![Save All icon: a stack of floppy disks](../../assets/unreal/icon-file-save-all.png) (Shortcut: Ctrl+Shift+S).
@@ -139,7 +139,7 @@ Optional. Make a second spinner hop higher with the **G** key.
 
 | Problem | Fix |
 | --- | --- |
-| Pressing F does nothing | Click inside the game view after pressing Play, so the game gets the keys. Then check that Pressed and Released are wired and you clicked **Compile** and **Save**. |
+| Pressing F does nothing | Click inside the game view after pressing Play, so the game gets the keys. Then check that Pressed and Released are wired and you clicked **Compile** ![Compile button: a small grid with a coloured circle (yellow ? = needs compiling, green tick = done)](../../assets/unreal/icon-bp-compile.png) and **Save**. |
 | The wrong spinner moves | The reference points to a different one. Select the spinner you want in the Outliner, make a new reference, and wire it to both Target pins. |
 | It goes up and never comes down | **Released** isn't wired, or the second Z isn't **-100.0** (with the minus sign). |
 | It climbs higher every time | The two Z numbers don't match. Use `100.0` and `-100.0`. |

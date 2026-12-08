@@ -181,7 +181,7 @@ The Setup tells Fusion what the stock is, where zero is, and which way is up. If
 
 1. With **Setup1** selected, click **Post Process** ![Post Process icon: G1 G2 in blue](../../assets/fusion/icon-post-process.png) (the **G1 G2** button under **ACTIONS**). The **Post Process** ![Post Process icon: G1 G2 in blue](../../assets/fusion/icon-post-process.png) window opens.
 2. Click the post processor list, search for **Carbide 3D** and choose **Carbide 3D (Grbl)** from the **Fusion Library** ([Carbide 3D: Fusion 360](https://docs.carbide3d.com/software-faq/fusion360/)). Tick its star to keep it in your favourites.
-3. Check **Program name** is **1001** and **Units** are **Inches**. Choose an **Output folder** you can reach from the Nomad's computer (USB stick or shared drive).
+3. Check **Program name** is **1001** and **Units** ![Units icon: a page with a ruler](../../assets/fusion/icon-units.png) are **Inches**. Choose an **Output folder** you can reach from the Nomad's computer (USB stick or shared drive).
 4. Click **Post**. A **1001.nc** file is saved and usually opens in a text window.
 5. Look at the first lines. You should see **G20** (inches), **T1**, **S10000 M3** (spindle on at 10,000 rpm) and a **G0** move to a safe height. Close the window.
 

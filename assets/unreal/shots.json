@@ -1,142 +1,392 @@
 [
  {
   "file": "build-menu.png",
-  "label": "Build menu",
-  "where": "",
-  "shows": "",
-  "version": "",
+  "label": "Build menu: lighting, geometry and navigation builds",
+  "where": "Menu bar along the top of the editor",
+  "shows": "Build menu: lighting, geometry and navigation builds",
+  "version": "Unreal Engine 5",
   "added": "2026-12-08",
-  "label_from": "file-name",
+  "label_from": "rory-chat",
   "used_in": []
  },
  {
   "file": "content-drawer-add-blueprint-menu.png",
-  "label": "Content drawer add blueprint menu",
-  "where": "",
-  "shows": "",
-  "version": "",
+  "label": "The Blueprint part of the + Add menu: Blueprint Class, Interface, Enumeration, Structure",
+  "where": "Content Browser (click Content Drawer, bottom left)",
+  "shows": "The Blueprint part of the + Add menu: Blueprint Class, Interface, Enumeration, Structure",
+  "version": "Unreal Engine 5",
   "added": "2026-12-08",
-  "label_from": "file-name",
+  "label_from": "rory-chat",
   "used_in": []
  },
  {
   "file": "content-drawer-add-menu.png",
-  "label": "Content drawer add menu",
-  "where": "",
-  "shows": "",
-  "version": "",
+  "label": "The + Add menu in the Content Browser: folder, Blueprint Class, Level, Material",
+  "where": "Content Browser (click Content Drawer, bottom left)",
+  "shows": "The + Add menu in the Content Browser: folder, Blueprint Class, Level, Material",
+  "version": "Unreal Engine 5",
   "added": "2026-12-08",
-  "label_from": "file-name",
+  "label_from": "rory-chat",
   "used_in": []
  },
  {
   "file": "content-drawer.png",
-  "label": "Content drawer",
-  "where": "",
-  "shows": "",
-  "version": "",
+  "label": "The Content Browser: the project's folders and files",
+  "where": "Content Browser (click Content Drawer, bottom left)",
+  "shows": "The Content Browser: the project's folders and files",
+  "version": "Unreal Engine 5",
   "added": "2026-12-08",
-  "label_from": "file-name",
+  "label_from": "rory-chat",
   "used_in": []
  },
  {
   "file": "details-panel.png",
-  "label": "Details panel",
-  "where": "",
-  "shows": "",
-  "version": "",
+  "label": "The Details panel for a selected object: Transform, Static Mesh, Materials",
+  "where": "Details panel, right side of the editor",
+  "shows": "The Details panel for a selected object: Transform, Static Mesh, Materials",
+  "version": "Unreal Engine 5",
   "added": "2026-12-08",
-  "label_from": "file-name",
+  "label_from": "rory-chat",
   "used_in": []
  },
  {
   "file": "edit-menu.png",
-  "label": "Edit menu",
-  "where": "",
-  "shows": "",
-  "version": "",
+  "label": "Edit menu: undo, copy, paste, Project Settings, Editor Preferences",
+  "where": "Menu bar along the top of the editor",
+  "shows": "Edit menu: undo, copy, paste, Project Settings, Editor Preferences",
+  "version": "Unreal Engine 5",
   "added": "2026-12-08",
-  "label_from": "file-name",
+  "label_from": "rory-chat",
   "used_in": []
  },
  {
   "file": "file-menu.png",
-  "label": "File menu",
-  "where": "",
-  "shows": "",
-  "version": "",
+  "label": "File menu: new and open levels and projects, save",
+  "where": "Menu bar along the top of the editor",
+  "shows": "File menu: new and open levels and projects, save",
+  "version": "Unreal Engine 5",
   "added": "2026-12-08",
-  "label_from": "file-name",
+  "label_from": "rory-chat",
   "used_in": []
  },
  {
   "file": "help-menu.png",
-  "label": "Help menu",
-  "where": "",
-  "shows": "",
-  "version": "",
+  "label": "Help menu: documentation and forums",
+  "where": "Menu bar along the top of the editor",
+  "shows": "Help menu: documentation and forums",
+  "version": "Unreal Engine 5",
   "added": "2026-12-08",
-  "label_from": "file-name",
+  "label_from": "rory-chat",
   "used_in": []
  },
  {
   "file": "main-menu-bar.png",
-  "label": "Main menu bar",
-  "where": "",
-  "shows": "",
-  "version": "",
+  "label": "The menu bar along the top: File, Edit, Window, Tools, Build, Select, Actor, Help",
+  "where": "Menu bar along the top of the editor",
+  "shows": "The menu bar along the top: File, Edit, Window, Tools, Build, Select, Actor, Help",
+  "version": "Unreal Engine 5",
   "added": "2026-12-08",
-  "label_from": "file-name",
+  "label_from": "rory-chat",
   "used_in": []
  },
  {
   "file": "outliner.png",
-  "label": "Outliner",
-  "where": "",
-  "shows": "",
-  "version": "",
+  "label": "The Outliner: every object in the level, in folders",
+  "where": "Outliner, top right",
+  "shows": "The Outliner: every object in the level, in folders",
+  "version": "Unreal Engine 5",
   "added": "2026-12-08",
-  "label_from": "file-name",
+  "label_from": "rory-chat",
   "used_in": []
  },
  {
   "file": "place-actors-basic.png",
-  "label": "Place actors basic",
-  "where": "",
-  "shows": "",
-  "version": "",
+  "label": "Place Actors, Basic list: Actor, Character, Pawn, Point Light, Player Start",
+  "where": "Window → Place Actors (left side)",
+  "shows": "Place Actors, Basic list: Actor, Character, Pawn, Point Light, Player Start",
+  "version": "Unreal Engine 5",
   "added": "2026-12-08",
-  "label_from": "file-name",
+  "label_from": "rory-chat",
   "used_in": []
  },
  {
   "file": "place-actors-categories.png",
-  "label": "Place actors categories",
-  "where": "",
-  "shows": "",
-  "version": "",
+  "label": "Place Actors categories down the left: Recent, Basic, Lights, Shapes, Visual Effects",
+  "where": "Window → Place Actors (left side)",
+  "shows": "Place Actors categories down the left: Recent, Basic, Lights, Shapes, Visual Effects",
+  "version": "Unreal Engine 5",
   "added": "2026-12-08",
-  "label_from": "file-name",
+  "label_from": "rory-chat",
   "used_in": []
  },
  {
   "file": "platforms-menu.png",
-  "label": "Platforms menu",
-  "where": "",
-  "shows": "",
-  "version": "",
+  "label": "Platforms menu: package the game for Windows and other devices",
+  "where": "Menu bar along the top of the editor",
+  "shows": "Platforms menu: package the game for Windows and other devices",
+  "version": "Unreal Engine 5",
   "added": "2026-12-08",
-  "label_from": "file-name",
+  "label_from": "rory-chat",
   "used_in": []
  },
  {
   "file": "select-menu.png",
-  "label": "Select menu",
-  "where": "",
-  "shows": "",
-  "version": "",
+  "label": "Select menu: select all, select matching objects",
+  "where": "Menu bar along the top of the editor",
+  "shows": "Select menu: select all, select matching objects",
+  "version": "Unreal Engine 5",
   "added": "2026-12-08",
-  "label_from": "file-name",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/abp-unarmed-anim-graph-state-machine.png",
+  "label": "ABP_Unarmed animation graph state machine",
+  "where": "Animation Blueprint editor, AnimGraph",
+  "shows": "ABP_Unarmed animation graph state machine",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/blueprint-add-controller-yaw-input-node.png",
+  "label": "Blueprint: IA_Turn to Add Controller Yaw Input",
+  "where": "Blueprint Editor, Event Graph tab",
+  "shows": "Blueprint: IA_Turn to Add Controller Yaw Input",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/blueprint-add-mapping-context-node.png",
+  "label": "Blueprint: BeginPlay to Add Mapping Context node",
+  "where": "Blueprint Editor, Event Graph tab",
+  "shows": "Blueprint: BeginPlay to Add Mapping Context node",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/blueprint-add-movement-input-node.png",
+  "label": "Blueprint: IA_Move to Add Movement Input with forward vector",
+  "where": "Blueprint Editor, Event Graph tab",
+  "shows": "Blueprint: IA_Move to Add Movement Input with forward vector",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/blueprint-enhanced-input-full-graph.png",
+  "label": "Full graph: mapping context, move, turn",
+  "where": "Blueprint Editor, Event Graph tab",
+  "shows": "Full graph: mapping context, move, turn",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/blueprint-tick-sequence-branch-move.png",
+  "label": "Event Tick, Sequence, Branch, Is Input Key Down W, Add Movement Input",
+  "where": "Blueprint Editor, Event Graph tab",
+  "shows": "Event Tick, Sequence, Branch, Is Input Key Down W, Add Movement Input",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/blueprint-wasd-key-down-full-graph.png",
+  "label": "Full WASD key down graph",
+  "where": "Blueprint Editor, Event Graph tab",
+  "shows": "Full WASD key down graph",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/blueprint-wasd-turn-local-rotation-graph.png",
+  "label": "WASD graph with AddActorLocalRotation turn nodes",
+  "where": "Blueprint Editor, Event Graph tab",
+  "shows": "WASD graph with AddActorLocalRotation turn nodes",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/blueprint-wasd-turn-turnspeed-graph.png",
+  "label": "WASD turn graph with TurnSpeed multiply",
+  "where": "Blueprint Editor, Event Graph tab",
+  "shows": "WASD turn graph with TurnSpeed multiply",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/bp-cuberw9-details-visible-search.png",
+  "label": "Blueprint details searched visible, rendering options",
+  "where": "Blueprint Editor (double-click the Blueprint in the Content Browser)",
+  "shows": "Blueprint details searched visible, rendering options",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/bp-cuberw9-event-graph.png",
+  "label": "BP_CubeRW9 event graph, camera springarm components",
+  "where": "Blueprint Editor (double-click the Blueprint in the Content Browser)",
+  "shows": "BP_CubeRW9 event graph, camera springarm components",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/bp-cuberw9-mesh-component-viewport.png",
+  "label": "Blueprint viewport with mesh component and camera",
+  "where": "Blueprint Editor (double-click the Blueprint in the Content Browser)",
+  "shows": "Blueprint viewport with mesh component and camera",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/bp-robot1-blueprint-viewport-sphere.png",
+  "label": "BP_Robot1 Blueprint editor viewport, empty scene root",
+  "where": "Blueprint Editor (double-click the Blueprint in the Content Browser)",
+  "shows": "BP_Robot1 Blueprint editor viewport, empty scene root",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/bp-robot1-component-right-click-menu.png",
+  "label": "Right-click menu on component in Blueprint",
+  "where": "Blueprint Editor (double-click the Blueprint in the Content Browser)",
+  "shows": "Right-click menu on component in Blueprint",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/bp-robot1-cube-mesh-viewport.png",
+  "label": "BP_Robot1 viewport with cube static mesh",
+  "where": "Blueprint Editor (double-click the Blueprint in the Content Browser)",
+  "shows": "BP_Robot1 viewport with cube static mesh",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/bp-robot1-event-graph-empty.png",
+  "label": "BP_Robot1 Event Graph with disabled default nodes",
+  "where": "Blueprint Editor (double-click the Blueprint in the Content Browser)",
+  "shows": "BP_Robot1 Event Graph with disabled default nodes",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/bp-robot1-floating-pawn-movement.png",
+  "label": "FloatingPawnMovement component details",
+  "where": "Blueprint Editor (double-click the Blueprint in the Content Browser)",
+  "shows": "FloatingPawnMovement component details",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/bp-robot1-static-mesh-details.png",
+  "label": "BP_Robot1 static mesh details, autosave popup",
+  "where": "Blueprint Editor (double-click the Blueprint in the Content Browser)",
+  "shows": "BP_Robot1 static mesh details, autosave popup",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/bp-sharpturnrobot-class-defaults.png",
+  "label": "SharpTurnRobot class defaults details",
+  "where": "Blueprint Editor (double-click the Blueprint in the Content Browser)",
+  "shows": "SharpTurnRobot class defaults details",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/bp-sharpturnrobot-event-graph-full.png",
+  "label": "SharpTurnRobot full event graph in editor",
+  "where": "Blueprint Editor (double-click the Blueprint in the Content Browser)",
+  "shows": "SharpTurnRobot full event graph in editor",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/bp-sharpturnrobot-tick-sequence.png",
+  "label": "SharpTurnRobot tick, sequence, branch, key down",
+  "where": "Blueprint Editor (double-click the Blueprint in the Content Browser)",
+  "shows": "SharpTurnRobot tick, sequence, branch, key down",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/bp-sharpturnrobot-variables.png",
+  "label": "BP_SharpTurnRobot event graph, TurnSpeed variable",
+  "where": "Blueprint Editor (double-click the Blueprint in the Content Browser)",
+  "shows": "BP_SharpTurnRobot event graph, TurnSpeed variable",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/bp-thirdpersoncharacter-mesh-swap.png",
+  "label": "BP_ThirdPersonCharacter mesh swapped to creature",
+  "where": "Blueprint Editor (double-click the Blueprint in the Content Browser)",
+  "shows": "BP_ThirdPersonCharacter mesh swapped to creature",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/camera-speed-button.png",
+  "label": "Viewport camera speed button (15.4)",
+  "where": "Viewport toolbar, top right",
+  "shows": "Viewport camera speed button (15.4)",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/choose-parent-class-actor-tooltip.png",
+  "label": "Choose Parent Class dialog with Actor tooltip text",
+  "where": "+ Add → Blueprint Class",
+  "shows": "Choose Parent Class dialog with Actor tooltip text",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
   "used_in": []
  },
  {
@@ -162,6 +412,16 @@
   "used_in": [
    "unreal/city-from-blender/"
   ]
+ },
+ {
+  "file": "shots/city-with-tall-beacon-pole.png",
+  "label": "Unreal city on orange ground with tall beacon pole",
+  "where": "Level editor viewport",
+  "shows": "Unreal city on orange ground with tall beacon pole",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
  },
  {
   "file": "shots/cityjb-details-location-scale-10.png",
@@ -212,6 +472,56 @@
   ]
  },
  {
+  "file": "shots/console-variables-engine-search.png",
+  "label": "Console variables window searched engine",
+  "where": "Window → Console Variables",
+  "shows": "Console variables window searched engine",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/console-variables-inputs-search.png",
+  "label": "Console variables searched inputs, Enhanced Input",
+  "where": "Window → Console Variables",
+  "shows": "Console variables searched inputs, Enhanced Input",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/content-browser-abe-retargeted-anims.png",
+  "label": "Content browser Abe folder with retargeted anims",
+  "where": "Content Browser (click Content Drawer, bottom left)",
+  "shows": "Content browser Abe folder with retargeted anims",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/content-browser-abe-textures.png",
+  "label": "Content browser Abe folder textures and mesh",
+  "where": "Content Browser (click Content Drawer, bottom left)",
+  "shows": "Content browser Abe folder textures and mesh",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/content-browser-myproject9.png",
+  "label": "Unreal content browser with BP_Robot1, SumoGame1",
+  "where": "Content Browser (click Content Drawer, bottom left)",
+  "shows": "Unreal content browser with BP_Robot1, SumoGame1",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
   "file": "shots/content-drawer-cityjb-empty.png",
   "label": "The CityJB folder open and empty: 0 items",
   "where": "",
@@ -247,6 +557,286 @@
   "used_in": [
    "unreal/city-from-blender/"
   ]
+ },
+ {
+  "file": "shots/cubelevel-viewport-playing.png",
+  "label": "Unreal CubeLevel viewport while playing",
+  "where": "Viewport while playing (after pressing Play)",
+  "shows": "Unreal CubeLevel viewport while playing",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/details-cityjb-instance-transform-static-mesh.png",
+  "label": "Details for cityJB instance: Transform, Mobility, Static Mesh",
+  "where": "Details panel, right side of the editor",
+  "shows": "Details for cityJB instance: Transform, Mobility, Static Mesh",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/details-cube-rotation-14-ramp.png",
+  "label": "Details for cube ramp: Location, Rotation Y 14, Scale 30 x 8 x 0.5, material",
+  "where": "Details panel, right side of the editor",
+  "shows": "Details for cube ramp: Location, Rotation Y 14, Scale 30 x 8 x 0.5, material",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/details-cube-scale-1000-basic-shape-material.png",
+  "label": "Details for cube: Scale 1000 x 1000 x 1, BasicShapeMaterial",
+  "where": "Details panel, right side of the editor",
+  "shows": "Details for cube: Scale 1000 x 1000 x 1, BasicShapeMaterial",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/details-cylinder-transform-scale.png",
+  "label": "Unreal Details panel, Cylinder instance transform scale 15,15,1300",
+  "where": "Details panel, right side of the editor",
+  "shows": "Unreal Details panel, Cylinder instance transform scale 15,15,1300",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/editor-cube-move-level.png",
+  "label": "Unreal editor, CubeMoveMent level with BP_CubeWASD",
+  "where": "Level editor, the main window",
+  "shows": "Unreal editor, CubeMoveMent level with BP_CubeWASD",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/engine-5-8-launcher-sample-games.png",
+  "label": "Unreal Engine 5.8 start panel with Stack O Bot and sample games",
+  "where": "Unreal Engine start panel (Project Browser)",
+  "shows": "Unreal Engine 5.8 start panel with Stack O Bot and sample games",
+  "version": "Unreal Engine 5.8",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/epic-launcher-develop-tools-ue-5-8.png",
+  "label": "Epic Launcher Develop > Tools: Unreal Engine 5.8 installed, Launch",
+  "where": "Epic Games Launcher",
+  "shows": "Epic Launcher Develop > Tools: Unreal Engine 5.8 installed, Launch",
+  "version": "Unreal Engine 5.8",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/epic-launcher-edge-data-directory-error.png",
+  "label": "Error: Microsoft Edge cannot read its data directory (Epic launcher web view)",
+  "where": "Epic Games Launcher",
+  "shows": "Error: Microsoft Edge cannot read its data directory (Epic launcher web view)",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/epic-launcher-fab-discover-my-library.png",
+  "label": "Epic Launcher Fab tab: Discover, My Library",
+  "where": "Epic Games Launcher",
+  "shows": "Epic Launcher Fab tab: Discover, My Library",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/epic-launcher-fab-wishlist.png",
+  "label": "Epic Launcher Fab tab Wishlist",
+  "where": "Epic Games Launcher",
+  "shows": "Epic Launcher Fab tab Wishlist",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/epic-launcher-library-empty.png",
+  "label": "Epic Games Launcher Library tab, nothing here yet",
+  "where": "Epic Games Launcher",
+  "shows": "Epic Games Launcher Library tab, nothing here yet",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/glowing-beacon-sphere.png",
+  "label": "Unreal glowing orange beacon sphere",
+  "where": "Level editor viewport",
+  "shows": "Unreal glowing orange beacon sphere",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/ia-moverw-details-content-browser.png",
+  "label": "IA_MoveRW details with content browser",
+  "where": "Input Action window (double-click the IA file in the Content Browser)",
+  "shows": "IA_MoveRW details with content browser",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/ia-moverw-details.png",
+  "label": "IA_MoveRW input action details, Axis2D",
+  "where": "Input Action window (double-click the IA file in the Content Browser)",
+  "shows": "IA_MoveRW input action details, Axis2D",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/imc-move-turn-negate-mappings.png",
+  "label": "IMC mappings IA_Move W S, IA_Turn D A negate",
+  "where": "Input Mapping Context window (double-click the IMC file in the Content Browser)",
+  "shows": "IMC mappings IA_Move W S, IA_Turn D A negate",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/imc-robotrw-a-negate.png",
+  "label": "A key with Negate",
+  "where": "Input Mapping Context window (double-click the IMC file in the Content Browser)",
+  "shows": "A key with Negate",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/imc-robotrw-key-none.png",
+  "label": "IMC mapping with key None",
+  "where": "Input Mapping Context window (double-click the IMC file in the Content Browser)",
+  "shows": "IMC mapping with key None",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/imc-robotrw-mapping-added.png",
+  "label": "IMC_RobotRW with IA_MoveRW mapping added",
+  "where": "Input Mapping Context window (double-click the IMC file in the Content Browser)",
+  "shows": "IMC_RobotRW with IA_MoveRW mapping added",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/imc-robotrw-mapping-profile-overrides.png",
+  "label": "IMC_RobotRW details empty",
+  "where": "Input Mapping Context window (double-click the IMC file in the Content Browser)",
+  "shows": "IMC_RobotRW details empty",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/imc-robotrw-s-swizzle-negate.png",
+  "label": "S key with swizzle and negate",
+  "where": "Input Mapping Context window (double-click the IMC file in the Content Browser)",
+  "shows": "S key with swizzle and negate",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/imc-robotrw-s-swizzle.png",
+  "label": "S key with swizzle modifier",
+  "where": "Input Mapping Context window (double-click the IMC file in the Content Browser)",
+  "shows": "S key with swizzle modifier",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/imc-robotrw-w-key.png",
+  "label": "IMC mapping W key",
+  "where": "Input Mapping Context window (double-click the IMC file in the Content Browser)",
+  "shows": "IMC mapping W key",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/imc-robotrw-w-s-a-d-keys.png",
+  "label": "IMC_RobotRW with W S A D keys mapped",
+  "where": "Input Mapping Context window (double-click the IMC file in the Content Browser)",
+  "shows": "IMC_RobotRW with W S A D keys mapped",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/imc-robotrw-w-s-a-keys.png",
+  "label": "W S A keys mapped",
+  "where": "Input Mapping Context window (double-click the IMC file in the Content Browser)",
+  "shows": "W S A keys mapped",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/imc-robotrw-w-s-keys.png",
+  "label": "W and S keys mapped",
+  "where": "Input Mapping Context window (double-click the IMC file in the Content Browser)",
+  "shows": "W and S keys mapped",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/imc-robotrw-w-swizzle.png",
+  "label": "W key with Swizzle Input Axis Values",
+  "where": "Input Mapping Context window (double-click the IMC file in the Content Browser)",
+  "shows": "W key with Swizzle Input Axis Values",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/imc-ws-ad-negate-modifiers.png",
+  "label": "IMC mappings W S and IA_Turn D A with Negate modifiers",
+  "where": "Input Mapping Context window (double-click the IMC file in the Content Browser)",
+  "shows": "IMC mappings W S and IA_Turn D A with Negate modifiers",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
  },
  {
   "file": "shots/import-collision-settings.png",
@@ -287,12 +877,12 @@
  },
  {
   "file": "shots/import-static-meshes-collision-build.png",
-  "label": "Import static meshes collision build",
-  "where": "",
-  "shows": "",
-  "version": "",
+  "label": "Import options: Static Meshes settings with collision and Build",
+  "where": "Import Content window",
+  "shows": "Import Static Meshes on, collision options, Build settings",
+  "version": "Unreal Engine 5",
   "added": "2026-12-08",
-  "label_from": "file-name",
+  "label_from": "rory-chat",
   "used_in": []
  },
  {
@@ -306,6 +896,116 @@
   "used_in": [
    "unreal/city-from-blender/"
   ]
+ },
+ {
+  "file": "shots/landscape-mode-new-landscape.png",
+  "label": "Landscape mode: Create New, Fill World, Create",
+  "where": "Selection Mode → Landscape (left panel)",
+  "shows": "Landscape mode: Create New, Fill World, Create",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/landscape-sculpt-brush-settings.png",
+  "label": "Sculpt tool strength and brush size/falloff",
+  "where": "Selection Mode → Landscape (left panel)",
+  "shows": "Sculpt tool strength and brush size/falloff",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/level-bp-cuberw9-camera-preview.png",
+  "label": "Level with BP_CubeRW9 pawn and camera preview",
+  "where": "Level editor, the main window",
+  "shows": "Level with BP_CubeRW9 pawn and camera preview",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/level-bp-cuberw9-outliner.png",
+  "label": "BP_CubeRW9 selected in outliner",
+  "where": "Level editor, the main window",
+  "shows": "BP_CubeRW9 selected in outliner",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/level-bp-cuberw9-selected.png",
+  "label": "BP_CubeRW9 selected in level, camera preview",
+  "where": "Level editor, the main window",
+  "shows": "BP_CubeRW9 selected in level, camera preview",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/level-floor-selected.png",
+  "label": "Floor selected in level with pawn",
+  "where": "Level editor, the main window",
+  "shows": "Floor selected in level with pawn",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/level-octagon-ground-brush.png",
+  "label": "Unreal level with octagon ground brush, Place Actors geometry",
+  "where": "Level editor, the main window",
+  "shows": "Unreal level with octagon ground brush, Place Actors geometry",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/level-robot-brush-transform-gizmo.png",
+  "label": "Unreal level editor, robot brush selected with gizmo, Place Actors geometry",
+  "where": "Level editor, the main window",
+  "shows": "Unreal level editor, robot brush selected with gizmo, Place Actors geometry",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/level-will2-camera-and-cube.png",
+  "label": "Level Will2 with camera pawn and white cube",
+  "where": "Level editor, the main window",
+  "shows": "Level Will2 with camera pawn and white cube",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/level-world-settings-gamemode.png",
+  "label": "Level with World Settings GameMode override",
+  "where": "Level editor, the main window",
+  "shows": "Level with World Settings GameMode override",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/level-yellowbird-content-browser-anims.png",
+  "label": "Level with YellowBird, content browser Anims folder",
+  "where": "Level editor, the main window",
+  "shows": "Level with YellowBird, content browser Anims folder",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
  },
  {
   "file": "shots/m-beacon-colour-param-white.png",
@@ -344,6 +1044,36 @@
   ]
  },
  {
+  "file": "shots/mapharvest-demo-level-barrel.png",
+  "label": "MapHarvest demo farm level, barrel selected",
+  "where": "Level editor viewport",
+  "shows": "MapHarvest demo farm level, barrel selected",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/mapharvest-demo-level-foliage.png",
+  "label": "MapHarvest demo, instanced foliage selected",
+  "where": "Level editor viewport",
+  "shows": "MapHarvest demo, instanced foliage selected",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/material-color-picker.png",
+  "label": "Material editor Color Picker with RGB/HSV values and hex F34C4BFF",
+  "where": "Material editor",
+  "shows": "Material editor Color Picker with RGB/HSV values and hex F34C4BFF",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
   "file": "shots/material-editor-new-m-safetyorange.png",
   "label": "The Material Editor for M_SafetyOrange: the preview ball on the left, the empty grey graph, and the M_SafetyOrange node on the right with Base Color at the top",
   "where": "",
@@ -354,6 +1084,16 @@
   "used_in": [
    "unreal/city-from-blender/"
   ]
+ },
+ {
+  "file": "shots/message-log-pie.png",
+  "label": "Unreal Message Log after Play in Editor",
+  "where": "Window → Message Log",
+  "shows": "Unreal Message Log after Play in Editor",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
  },
  {
   "file": "shots/mi-north-details-colour.png",
@@ -368,6 +1108,16 @@
   ]
  },
  {
+  "file": "shots/movie-render-queue-window.png",
+  "label": "Unreal Movie Render Queue window with sequencer",
+  "where": "Window → Cinematics → Movie Render Queue",
+  "shows": "Unreal Movie Render Queue window with sequencer",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
   "file": "shots/multiply-node-a-b.png",
   "label": "The new Multiply node: A box reading 0.0, B box reading 1.0, and its output pin on the right",
   "where": "",
@@ -378,6 +1128,16 @@
   "used_in": [
    "unreal/city-from-blender/"
   ]
+ },
+ {
+  "file": "shots/new-project-generate-error.png",
+  "label": "Unreal Create Project error generating project files",
+  "where": "Project Browser, after Create",
+  "shows": "Unreal Create Project error generating project files",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
  },
  {
   "file": "shots/new-project-third-person.png",
@@ -392,13 +1152,33 @@
   ]
  },
  {
-  "file": "shots/play-toolbar.png",
-  "label": "Play toolbar",
-  "where": "",
-  "shows": "",
-  "version": "",
+  "file": "shots/play-camera-and-cube-closeup.png",
+  "label": "Play view, camera mesh near white cube",
+  "where": "Viewport while playing (after pressing Play)",
+  "shows": "Play view, camera mesh near white cube",
+  "version": "Unreal Engine 5",
   "added": "2026-12-08",
-  "label_from": "file-name",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/play-third-person-purple-creature.png",
+  "label": "Playing third person level with purple creature",
+  "where": "Viewport while playing (after pressing Play)",
+  "shows": "Playing third person level with purple creature",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/play-toolbar.png",
+  "label": "The Play buttons: Play, Advance Frame, Stop, Eject",
+  "where": "Main toolbar, top middle of the editor",
+  "shows": "Green Play triangle, Stop square, Eject",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
   "used_in": []
  },
  {
@@ -412,6 +1192,16 @@
   "used_in": [
    "unreal/city-from-blender/"
   ]
+ },
+ {
+  "file": "shots/quick-add-shapes-cube-sphere-cylinder.png",
+  "label": "Place Actors menu: Basic, Lights, Shapes > Cube, Sphere, Cylinder",
+  "where": "Quick Add button on the main toolbar",
+  "shows": "Place Actors menu: Basic, Lights, Shapes > Cube, Sphere, Cylinder",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
  },
  {
   "file": "shots/quick-add-shapes-cube.png",
@@ -438,6 +1228,36 @@
   ]
  },
  {
+  "file": "shots/retarget-animations-quinn-to-mixamo.png",
+  "label": "Retarget Animations Quinn to Mixamo character",
+  "where": "Right-click an animation → Retarget Animations",
+  "shows": "Retarget Animations Quinn to Mixamo character",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/retarget-animations-window-empty-target.png",
+  "label": "Retarget Animations window, no target",
+  "where": "Right-click an animation → Retarget Animations",
+  "shows": "Retarget Animations window, no target",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/robo3-event-graph-full.png",
+  "label": "Robo3 event graph with enhanced input nodes",
+  "where": "Blueprint Editor, Event Graph tab",
+  "shows": "Robo3 event graph with enhanced input nodes",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
   "file": "shots/safety-floor-and-ramp.png",
   "label": "What you should see: the orange safety floor under the city, the yellow ramp leaning against the city's edge, and the arena beside it",
   "where": "",
@@ -450,33 +1270,113 @@
   ]
  },
  {
-  "file": "tools-menu.png",
-  "label": "Tools menu",
-  "where": "",
-  "shows": "",
-  "version": "",
+  "file": "shots/sam2-blueprint-springarm-details.png",
+  "label": "Sam2 blueprint spring arm camera details",
+  "where": "Blueprint Editor",
+  "shows": "Sam2 blueprint spring arm camera details",
+  "version": "Unreal Engine 5",
   "added": "2026-12-08",
-  "label_from": "file-name",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/save-level-as-dialog.png",
+  "label": "Save Level As dialog",
+  "where": "File → Save Current Level As",
+  "shows": "Save Level As dialog",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/selection-mode-menu.png",
+  "label": "Selection Mode menu: Landscape, Foliage, Modeling etc",
+  "where": "Selection Mode button, top left of the main toolbar",
+  "shows": "Selection Mode menu: Landscape, Foliage, Modeling etc",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/sharp-turn-robot-in-level.png",
+  "label": "Green sharp turn robot in level",
+  "where": "Level editor viewport",
+  "shows": "Green sharp turn robot in level",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/static-mesh-collision-convex-decomposition.png",
+  "label": "Static mesh Details collision primitives and Convex Decomposition (Hull Count 4)",
+  "where": "Static Mesh editor (double-click a mesh in the Content Browser)",
+  "shows": "Static mesh Details collision primitives and Convex Decomposition (Hull Count 4)",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/static-mesh-editor-collision-full-screen.png",
+  "label": "Full Unreal static mesh editor window with collision and convex decomposition settings",
+  "where": "Static Mesh editor (double-click a mesh in the Content Browser)",
+  "shows": "Full Unreal static mesh editor window with collision and convex decomposition settings",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/viewport-show-flags-menu.png",
+  "label": "Viewport Show menu with show flags",
+  "where": "Viewport toolbar → Show (eye)",
+  "shows": "Viewport Show menu with show flags",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/will2-blueprint-viewport-pose-search.png",
+  "label": "Will2 blueprint viewport, details search pose",
+  "where": "Blueprint Editor, Viewport tab",
+  "shows": "Will2 blueprint viewport, details search pose",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "tools-menu.png",
+  "label": "Tools menu: Find in Blueprints, New C++ Class and more",
+  "where": "Menu bar along the top of the editor",
+  "shows": "Tools menu: Find in Blueprints, New C++ Class and more",
+  "version": "Unreal Engine 5",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
   "used_in": []
  },
  {
   "file": "viewport-toolbar.png",
-  "label": "Viewport toolbar",
-  "where": "",
-  "shows": "",
-  "version": "",
+  "label": "The toolbar along the top of the level viewport: view mode, Move/Rotate/Scale, snapping, camera speed",
+  "where": "Unreal Editor",
+  "shows": "The toolbar along the top of the level viewport: view mode, Move/Rotate/Scale, snapping, camera speed",
+  "version": "Unreal Engine 5",
   "added": "2026-12-08",
-  "label_from": "file-name",
+  "label_from": "rory-chat",
   "used_in": []
  },
  {
   "file": "window-menu.png",
-  "label": "Window menu",
-  "where": "",
-  "shows": "",
-  "version": "",
+  "label": "Window menu: open panels such as Outliner, Details, Content Browser, Output Log",
+  "where": "Menu bar along the top of the editor",
+  "shows": "Window menu: open panels such as Outliner, Details, Content Browser, Output Log",
+  "version": "Unreal Engine 5",
   "added": "2026-12-08",
-  "label_from": "file-name",
+  "label_from": "rory-chat",
   "used_in": []
  }
 ]

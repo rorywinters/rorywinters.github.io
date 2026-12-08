@@ -1,0 +1,78 @@
+[
+ {
+  "file": "icon-start.png",
+  "name": "Start",
+  "what": "Opens the Start menu to find apps such as Settings",
+  "where": "Taskbar, bottom middle",
+  "menu": "Click it (Shortcut: Windows key)",
+  "version": "Windows 11"
+ },
+ {
+  "file": "icon-settings.png",
+  "name": "Settings",
+  "what": "Opens Windows Settings",
+  "where": "Start menu",
+  "menu": "Start → Settings (Shortcut: Windows key + I)",
+  "version": "Windows 11"
+ },
+ {
+  "file": "icon-system.png",
+  "name": "System",
+  "what": "Settings page for display, sound and power",
+  "where": "Settings, left list",
+  "menu": "Settings → System",
+  "shot": "shots/settings-system-item.png",
+  "box": [
+   22,
+   12,
+   30,
+   30
+  ],
+  "version": "Windows 11"
+ },
+ {
+  "file": "icon-display.png",
+  "name": "Display",
+  "what": "Settings for screens, scale and graphics",
+  "where": "Settings → System",
+  "menu": "Settings → System → Display",
+  "shot": "shots/settings-display.png",
+  "box": [
+   12,
+   18,
+   30,
+   30
+  ],
+  "version": "Windows 11"
+ },
+ {
+  "file": "icon-graphics.png",
+  "name": "Graphics",
+  "what": "Chooses which graphics card each app uses",
+  "where": "Settings → System → Display, near the bottom",
+  "menu": "Settings → System → Display → Graphics",
+  "shot": "shots/settings-graphics.png",
+  "box": [
+   10,
+   16,
+   34,
+   34
+  ],
+  "version": "Windows 11"
+ },
+ {
+  "file": "icon-add-desktop-app.png",
+  "name": "Add desktop app",
+  "what": "Adds a program to the Graphics list so you can pick its GPU",
+  "where": "Graphics page, Add an app row",
+  "menu": "Settings → System → Display → Graphics → Add desktop app",
+  "shot": "shots/graphics-blender-added.png",
+  "box": [
+   843,
+   30,
+   160,
+   38
+  ],
+  "version": "Windows 11"
+ }
+]

@@ -31,7 +31,7 @@ You make the seat cushion for a formal chair: a soft, rounded 400 × 400 mm cush
 | **Form** (T-spline) | Fusion's sculpting tools. Shapes made here are soft and rounded, like clay, instead of sharp-edged. |
 | **Finish Form** | The green tick that leaves the Form tools and turns the soft shape into a normal solid body. |
 | **Origin** | The three starting planes (XY, XZ, YZ) and axes at the centre of every design. |
-| **Offset Plane** | A new flat plane made a set distance away from another plane, so you can sketch somewhere new. |
+| **Offset Plane** ![Offset Plane icon: a green and an orange plane](../../assets/fusion/icon-offset-plane.png) | A new flat plane made a set distance away from another plane, so you can sketch somewhere new. |
 | **Component** | A named part of a design. A chair is many components (cushion, legs, back) put together. |
 | **Appearance** | How a body looks on screen (fabric, leather, wood, plastic). It does not change its size or shape. |
 
@@ -51,7 +51,7 @@ This lesson has no red settings. The **400 mm** box sizes (2B) and the **40 mm**
 | --- | --- |
 | **Save** ![Save icon: a grey floppy disk](../../assets/fusion/icon-save.png) | Fusion: top-left bar, just right of the File menu |
 | **Browser** | Fusion: left side, under the toolbar. Document Settings, Origin, Bodies, Sketches, Construction |
-| **SOLID** tab | Fusion: toolbar along the top, DESIGN workspace. CREATE ▾ has **Create Form** and **Extrude** ![Extrude icon: a blue box with an arrow pointing up](../../assets/fusion/icon-extrude.png). MODIFY ▾ has **Fillet** ![Fillet icon: a blue curved corner](../../assets/fusion/icon-fillet.png) and **Appearance**. CONSTRUCT ▾ has **Offset Plane** |
+| **SOLID** tab | Fusion: toolbar along the top, DESIGN workspace. CREATE ▾ has **Create Form** ![Create Form icon: a purple box with a green plus](../../assets/fusion/icon-create-form.png) and **Extrude** ![Extrude icon: a blue box with an arrow pointing up](../../assets/fusion/icon-extrude.png). MODIFY ▾ has **Fillet** ![Fillet icon: a blue curved corner](../../assets/fusion/icon-fillet.png) and **Appearance**. CONSTRUCT ▾ has **Offset Plane** ![Offset Plane icon: a green and an orange plane](../../assets/fusion/icon-offset-plane.png) |
 | **FORM** tab | Fusion: toolbar, opens on its own after Create Form. Purple buttons. **Box** is the purple cube, 2nd button in CREATE. **FINISH FORM** is the green tick at the right end |
 | **Create Sketch** ![Create Sketch icon: a dashed sketch outline with a green plus](../../assets/fusion/icon-create-sketch.png) | Fusion: toolbar, left end of the SOLID tab |
 | **SKETCH** tab | Fusion: toolbar, opens on its own while you sketch. CREATE ▾ → Rectangle → 2-Point Rectangle ![Rectangle icon: a grey rectangle with two blue corner dots](../../assets/fusion/icon-rectangle.png) (shortcut R) · Sketch Dimension ![Sketch Dimension icon: a blue dimension line with arrows](../../assets/fusion/icon-sketch-dimension.png) (shortcut D) |
@@ -60,7 +60,7 @@ This lesson has no red settings. The **400 mm** box sizes (2B) and the **40 mm**
 | **Navigation bar**: Orbit ![Orbit icon: a curved arrow around a blue dot](../../assets/fusion/icon-orbit.png) · Look At ![Look At icon: a blue screen with a camera top](../../assets/fusion/icon-look-at.png) · Pan ![Pan icon: an open hand](../../assets/fusion/icon-pan.png) · Zoom ![Zoom icon: a magnifying glass with plus and minus](../../assets/fusion/icon-zoom.png) · Fit ![Fit icon: a magnifying glass in a dashed box](../../assets/fusion/icon-fit.png) | Fusion: bottom centre of the canvas, just above the Timeline |
 | **Timeline** ![The Timeline: a row of small feature icons along the bottom](../../assets/fusion/timeline.png) | Fusion: along the bottom. Every feature in order; double-click one to edit it |
 
-A folded item in the **Browser** opens with the small **›** arrow on its left. The **eye** beside an item shows or hides it. If a tool's box seems to be missing, it opens at the top-left or right side of the canvas.
+A folded item in the **Browser** opens with the small **›** arrow on its left. The **eye** ![Eye icon: shows or hides an item](../../assets/fusion/icon-browser-eye.png) beside an item shows or hides it. If a tool's box seems to be missing, it opens at the top-left or right side of the canvas.
 
 ```brief
 Part 1 · New design in millimetres
@@ -95,8 +95,8 @@ The finished chair has four legs, a cushion, a base, round dowels, a back that l
 | Set as default | Off (this design only) |
 
 1. Open Fusion. Click the **+** at the right end of the tabs along the top. A new **Untitled** design opens.
-2. In the **Browser** (left side), click the small **›** arrow beside **Document Settings**. **Units** shows under it.
-3. Read the line. If it already says **Units: mm**, you are done. If it says **in**, point at **Units** and click the small pencil button that appears (**Change Active Units**). The **Change Active Units** box opens. Set **Unit Type** to **Millimeter**, leave **Set as Default** unticked and click **OK**. The line now reads **Units: mm**.
+2. In the **Browser** (left side), click the small **›** arrow beside **Document Settings** ![Document Settings icon: a grey gear](../../assets/fusion/icon-document-settings.png). **Units** ![Units icon: a page with a ruler](../../assets/fusion/icon-units.png) shows under it.
+3. Read the line. If it already says **Units: mm**, you are done. If it says **in**, point at **Units** ![Units icon: a page with a ruler](../../assets/fusion/icon-units.png) and click the small pencil button that appears (**Change Active Units** ![Change Active Units button: a pencil over a ruler](../../assets/fusion/icon-change-active-units.png)). The **Change Active Units** ![Change Active Units button: a pencil over a ruler](../../assets/fusion/icon-change-active-units.png) box opens. Set **Unit Type** to **Millimeter**, leave **Set as Default** unticked and click **OK**. The line now reads **Units: mm**.
 
 - [ ] A new design is open and the Browser shows **Units: mm**
 
@@ -108,7 +108,7 @@ The finished chair has four legs, a cushion, a base, round dowels, a back that l
 
 [▶ Watch (1:06)](https://youtu.be/auOQymH7-Rk?t=66)
 
-1. On the **SOLID** tab, open the **CREATE ▾** menu and choose **Create Form**. The toolbar changes to the purple **FORM** tab, with a green **FINISH FORM** tick at its right end.
+1. On the **SOLID** tab, open the **CREATE ▾** menu and choose **Create Form** ![Create Form icon: a purple box with a green plus](../../assets/fusion/icon-create-form.png). The toolbar changes to the purple **FORM** tab, with a green **FINISH FORM** tick at its right end.
 
 ### 2B · Draw the box
 
@@ -160,12 +160,12 @@ The bottom of a cushion is flat so it sits on the chair. You make a plane beside
 | Plane | XZ (from the Browser's **Origin** folder) |
 | Distance | -260 mm (anything past 200 mm works: 200 is the cushion's edge) |
 
-1. In the **Browser**, click the **eye** beside **Origin**. The three origin planes and axes show on the canvas.
-2. Click the **eye** beside **Bodies** to hide the cushion for a moment. Only the origin planes show, so they are easy to click.
-3. On the **SOLID** tab, open **CONSTRUCT ▾** and choose **Offset Plane** (the first choice). The **OFFSET PLANE** box opens.
+1. In the **Browser**, click the **eye** ![Eye icon: shows or hides an item](../../assets/fusion/icon-browser-eye.png) beside **Origin**. The three origin planes and axes show on the canvas.
+2. Click the **eye** ![Eye icon: shows or hides an item](../../assets/fusion/icon-browser-eye.png) beside **Bodies** to hide the cushion for a moment. Only the origin planes show, so they are easy to click.
+3. On the **SOLID** tab, open **CONSTRUCT ▾** and choose **Offset Plane** ![Offset Plane icon: a green and an orange plane](../../assets/fusion/icon-offset-plane.png) (the first choice). The **OFFSET PLANE** box opens.
 4. In the Browser, click the small **›** beside **Origin** and click **XZ**. A blue plane highlights on the canvas. (The video says it doesn't matter which of the two planes through the cushion's sides you use, because the cushion is 400 × 400. XZ keeps the steps below matching.)
 5. Type `-260` in **Distance** and press **Enter**. A new orange plane appears 260 mm away. If you drag the arrow instead, go past **200**. Click **OK**. **Plane1** appears in a **Construction** folder in the Browser.
-6. Click the **eye** beside **Bodies** again. The cushion comes back, with the new plane standing off to one side of it.
+6. Click the **eye** ![Eye icon: shows or hides an item](../../assets/fusion/icon-browser-eye.png) beside **Bodies** again. The cushion comes back, with the new plane standing off to one side of it.
 
 ### 3B · Sketch the cut on the plane
 
@@ -201,7 +201,7 @@ The bottom of a cushion is flat so it sits on the chair. You make a plane beside
 1. Click **Home** ![Home icon: a small white house](../../assets/fusion/icon-home.png) so you see the cushion and the plane at an angle.
 2. Open **CREATE ▾** and choose **Extrude** ![Extrude icon: a blue box with an arrow pointing up](../../assets/fusion/icon-extrude.png) (shortcut **E**). Click inside the rectangle. It turns blue.
 3. Type `600` for **Distance** and press **Tab**. A long red box pushes through the cushion. Red means it is cutting. If the box goes away from the cushion instead, type `-600`.
-4. Check **Operation** says **Cut**. Click **OK**. The bottom of the cushion is now flat.
+4. Check **Operation** says **Cut** ![Operation Cut icon: a block with a red cut-out](../../assets/fusion/icon-operation-cut.png). Click **OK**. The bottom of the cushion is now flat.
 5. Orbit ![Orbit icon: a curved arrow around a blue dot](../../assets/fusion/icon-orbit.png) underneath to look. A flat face with a sharp edge around it shows where the cut was.
 
 - [ ] **Plane1** sits beside the cushion, and its sketch is in the Browser
@@ -282,11 +282,11 @@ Optional.
 | Problem | Fix |
 | --- | --- |
 | The box came out tiny | The units were wrong. Check **Document Settings → Units: mm** (Part 1), undo and draw the box again with 400. |
-| You can't find Box | Box is on the purple **FORM** tab. Go to SOLID → CREATE ▾ → **Create Form** first (2A). |
+| You can't find Box | Box is on the purple **FORM** tab. Go to SOLID → CREATE ▾ → **Create Form** ![Create Form icon: a purple box with a green plus](../../assets/fusion/icon-create-form.png) first (2A). |
 | Extrude, Fillet or Offset Plane is greyed out or missing | You are still in the FORM tab. Click **FINISH FORM** (2C). |
 | You can't click the XZ plane | Click **XZ** in the Browser's **Origin** folder instead of on the canvas. |
 | The sketch went onto the cushion, not the plane | Undo, click **Create Sketch** ![Create Sketch icon: a dashed sketch outline with a green plus](../../assets/fusion/icon-create-sketch.png) again and click **Plane1** (or click Plane1 in the Browser's Construction folder). |
-| The extrude makes a new block instead of cutting | Set **Operation** to **Cut**, and make sure it points towards the cushion (use `-600` if needed). |
+| The extrude makes a new block instead of cutting | Set **Operation** to **Cut** ![Operation Cut icon: a block with a red cut-out](../../assets/fusion/icon-operation-cut.png), and make sure it points towards the cushion (use `-600` if needed). |
 | Too much or too little was cut off | Double-click the sketch on the Timeline and change the dimension to 40 mm. |
 | The fillet fails | Pick only the one edge around the flat bottom, or try a smaller radius such as 20. |
 | The fabric went on only one face | In the Appearance box, set **Apply To** to **Bodies/Components** and drag it on again. |

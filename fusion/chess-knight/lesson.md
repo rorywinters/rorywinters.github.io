@@ -51,7 +51,7 @@ The head's extrude **Distance** in 3A and 3C is amber: too much and the head han
 | **SKETCH** tab | Fusion: toolbar, opens on its own while you sketch. CREATE ▾ → Rectangle → Center Rectangle ![Center Rectangle icon: a grey rectangle with a blue dot in the middle](../../assets/fusion/icon-center-rectangle.png), Line (shortcut L). MODIFY ▾ → Break |
 | **Finish Sketch** ![Finish Sketch icon: a green circle with a white tick](../../assets/fusion/icon-finish-sketch.png) | Fusion: green tick at the right end of the SKETCH tab |
 | **INSERT ▾** menu | Fusion: near the right end of the toolbar. Has **Insert SVG** |
-| **Revolve** | Fusion: SOLID tab, CREATE ▾ menu, beside Extrude |
+| **Revolve** ![Revolve icon: a blue arc with a curved arrow](../../assets/fusion/icon-revolve.png) | Fusion: SOLID tab, CREATE ▾ menu, beside Extrude |
 | **Extrude** ![Extrude icon: a blue box with an arrow pointing up](../../assets/fusion/icon-extrude.png) | Fusion: SOLID tab, CREATE ▾ menu (Shortcut: E) |
 | **Fillet** ![Fillet icon: a blue curved corner](../../assets/fusion/icon-fillet.png) | Fusion: SOLID tab, MODIFY ▾ menu (Shortcut: F) |
 | **Browser** | Fusion: left side, under the toolbar. Bodies and Sketches folders |
@@ -161,7 +161,7 @@ The base is round, so it is revolved around a line down its middle, just like th
 | Axis | The middle line from 2A |
 | Angle | Full (360°, the default) |
 
-1. Open **CREATE ▾** and choose **Revolve**. The **Revolve** box opens with **Profile** waiting.
+1. Open **CREATE ▾** and choose **Revolve** ![Revolve icon: a blue arc with a curved arrow](../../assets/fusion/icon-revolve.png). The **Revolve** ![Revolve icon: a blue arc with a curved arrow](../../assets/fusion/icon-revolve.png) box opens with **Profile** waiting.
 2. Click each part of the base below the base line on the **left** side of the axis. They turn blue. Pick every piece on that side, or the base comes out hollow.
 3. Click **Axis** in the box, then click the middle line. A round base appears.
 4. Click **OK**. Click **Home** ![Home icon: a small white house](../../assets/fusion/icon-home.png) (beside the ViewCube) to see the round base at an angle.
@@ -184,7 +184,7 @@ The base is round, so it is revolved around a line down its middle, just like th
 | Distance (amber) | 3 mm (3 mm each way, so the head is 6 mm thick) |
 | Operation | Join |
 
-1. The sketch hides after the revolve. In the **Browser**, open **Sketches** with its **›** arrow and click the **eye** beside **Sketch1**. The knight's lines show again.
+1. The sketch hides after the revolve. In the **Browser**, open **Sketches** with its **›** arrow and click the **eye** ![Eye icon: shows or hides an item](../../assets/fusion/icon-browser-eye.png) beside **Sketch1**. The knight's lines show again.
 2. Open **CREATE ▾** and choose **Extrude** ![Extrude icon: a blue box with an arrow pointing up](../../assets/fusion/icon-extrude.png). Click each part of the head above the base line, on **both** sides of the axis. They turn blue.
 3. Set **Direction** to **Symmetric**. The head now grows out of both sides of the sketch.
 4. Type **3** for **Distance**. Check **Operation** says **Join**. Click **OK**. A flat horse head stands on the round base.

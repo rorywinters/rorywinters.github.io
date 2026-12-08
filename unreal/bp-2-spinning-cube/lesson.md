@@ -48,10 +48,10 @@ This lesson has no amber or red settings. **Event Tick** runs every frame, but o
 | Thing | Where on the screen |
 | --- | --- |
 | **Content Drawer** ![Content Drawer button: a folder with a magnifying glass and the words Content Drawer](../../assets/unreal/icon-content-drawer.png) | Bottom-left corner button (Shortcut: Ctrl+Space). It opens the list of your project's files along the bottom. |
-| **Components** panel (in a Blueprint) | Top-left of the Blueprint window, with **+ Add** ![+ Add button: a green plus sign](../../assets/unreal/icon-cd-add.png) at its top |
-| **Viewport** and **Event Graph** tabs (in a Blueprint) | Along the top of the middle area of the Blueprint window |
+| **Components** ![Components panel tab: a C shape](../../assets/unreal/icon-bp-components-tab.png) panel (in a Blueprint) | Top-left of the Blueprint window, with **+ Add** ![+ Add (Components) button: a green plus](../../assets/unreal/icon-bp-components-add.png) at its top |
+| **Viewport** and **Event Graph** ![Event Graph tab: white boxes joined by a line](../../assets/unreal/icon-bp-event-graph.png) tabs (in a Blueprint) | Along the top of the middle area of the Blueprint window |
 | **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel | Right side of the window (in the level and in a Blueprint) |
-| **Compile** and **Save** | Blueprint window toolbar, top-left |
+| **Compile** ![Compile button: a small grid with a coloured circle (yellow ? = needs compiling, green tick = done)](../../assets/unreal/icon-bp-compile.png) and **Save** | Blueprint window toolbar, top-left |
 | **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png) (green ▶) | Main toolbar, middle |
 
 If a panel goes missing, open it again from the **Window** menu.
@@ -101,10 +101,10 @@ Tumble | Delta Rotation X 1.0 · Z 2.0 | Spins and rolls
 
 All of these are the defaults. Leave them.
 
-1. Click the **Viewport** tab (top of the middle area). You see an empty space with a small white ball. That ball is the Blueprint's starting point, called **DefaultSceneRoot**.
-2. In the **Components** panel (top-left), click **+ Add** ![+ Add button: a green plus sign](../../assets/unreal/icon-cd-add.png). Type `cube`.
+1. Click the **Viewport** ![Viewport tab: four squares](../../assets/unreal/icon-bp-viewport-tab.png) tab (top of the middle area). You see an empty space with a small white ball. That ball is the Blueprint's starting point, called **DefaultSceneRoot**.
+2. In the **Components** ![Components panel tab: a C shape](../../assets/unreal/icon-bp-components-tab.png) panel (top-left), click **+ Add** ![+ Add (Components) button: a green plus](../../assets/unreal/icon-bp-components-add.png). Type `cube`.
 3. Click **Cube**. A grey cube appears in the Viewport, and **Cube** shows in the Components list under **DefaultSceneRoot**.
-4. Click **Compile**, then **Save**.
+4. Click **Compile** ![Compile button: a small grid with a coloured circle (yellow ? = needs compiling, green tick = done)](../../assets/unreal/icon-bp-compile.png), then **Save**.
 
 > **Pick the right one:** the plain **Cube** shape, not **Cube Grid Tool** or anything with **Cubemap** in its name.
 
@@ -121,11 +121,11 @@ All of these are the defaults. Leave them.
 
 Leave **Target** as **self**, and leave **Sweep** and **Teleport** unticked.
 
-1. Click the **Event Graph** tab (top of the middle area). You see three faded red nodes: **Event BeginPlay**, **Event ActorBeginOverlap** and **Event Tick**.
+1. Click the **Event Graph** ![Event Graph tab: white boxes joined by a line](../../assets/unreal/icon-bp-event-graph.png) tab (top of the middle area). You see three faded red nodes: **Event BeginPlay**, **Event ActorBeginOverlap** and **Event Tick**.
 2. Drag from the white arrow on the right of **Event Tick**, and let go on an empty spot to the right. Type `add actor local rotation`.
 3. Click **Add Actor Local Rotation**. A blue node appears, wired to Event Tick. Event Tick is no longer faded.
 4. On the new node, find **Delta Rotation**. It has three boxes, **X**, **Y** and **Z**. Click the **Z** box, type `2.0` and press **Enter**.
-5. Click **Compile** (green tick), then **Save**.
+5. Click **Compile** ![Compile button: a small grid with a coloured circle (yellow ? = needs compiling, green tick = done)](../../assets/unreal/icon-bp-compile.png) (green tick), then **Save**.
 
 Every frame, the cube turns 2° more around Z. At 60 frames a second, that's 120° every second.
 
@@ -160,14 +160,14 @@ Optional. Make it tumble as well as spin.
 | --- | --- | --- | --- |
 | **Delta Rotation** | **1.0** (Roll) | 0.0 (Pitch) | 2.0 (Yaw) |
 
-1. Open **BP_Spinner**, click the **Event Graph** tab, and set **Delta Rotation X** to `1.0`.
-2. **Compile**, **Save** and **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png). The cube rolls over while it spins. Set X back to `0.0` before Lesson 3.
+1. Open **BP_Spinner**, click the **Event Graph** ![Event Graph tab: white boxes joined by a line](../../assets/unreal/icon-bp-event-graph.png) tab, and set **Delta Rotation X** to `1.0`.
+2. **Compile** ![Compile button: a small grid with a coloured circle (yellow ? = needs compiling, green tick = done)](../../assets/unreal/icon-bp-compile.png), **Save** and **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png). The cube rolls over while it spins. Set X back to `0.0` before Lesson 3.
 
 ## Troubleshooting
 
 | Problem | Fix |
 | --- | --- |
-| The cube doesn't spin | Check the white wire joins **Event Tick** to the rotation node, then **Compile** and **Save**. The cube only spins in Play. |
+| The cube doesn't spin | Check the white wire joins **Event Tick** to the rotation node, then **Compile** ![Compile button: a small grid with a coloured circle (yellow ? = needs compiling, green tick = done)](../../assets/unreal/icon-bp-compile.png) and **Save**. The cube only spins in Play. |
 | It spins way too fast | You typed a big number in Z. Use `2.0`. |
 | It turns once and stops | You used **Set Actor Rotation**. Delete it and add **Add Actor Local Rotation**. |
 | The cube is half in the floor | Select it in the level and raise **Location Z**. |

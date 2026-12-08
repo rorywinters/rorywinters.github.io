@@ -27,12 +27,12 @@ You write your first Blueprint code. When you press **Play** ![Play button: a gr
 | --- | --- |
 | **Blueprint** | Unreal's way of coding with boxes and wires instead of typing code. |
 | **Level Blueprint** | The Blueprint that belongs to one level (map). Its code runs whenever that level is played. |
-| **Event Graph** | The grid inside a Blueprint where you place and wire nodes. |
+| **Event Graph** ![Event Graph tab: white boxes joined by a line](../../assets/unreal/icon-bp-event-graph.png) | The grid inside a Blueprint where you place and wire nodes. |
 | **Node** | One box in the Event Graph. Each node does one job. |
 | **Event** | A red node that starts the code when something happens, like the game starting. |
 | **Pin** | A connection point on the side of a node. Wires go from pin to pin. |
 | **Execution wire** | The white wire. It sets the order: the code runs along it from left to right. |
-| **Compile** | Checks your Blueprint and gets it ready to run. A green tick means it worked. |
+| **Compile** ![Compile button: a small grid with a coloured circle (yellow ? = needs compiling, green tick = done)](../../assets/unreal/icon-bp-compile.png) | Checks your Blueprint and gets it ready to run. A green tick means it worked. |
 
 ### Colour key
 
@@ -49,11 +49,11 @@ This lesson has no amber or red settings.
 | Thing | Where on the screen |
 | --- | --- |
 | **Main toolbar** | Along the top of the window, under the menu bar (**File**, **Edit**, **Window**…) |
-| **Blueprints** button (a small flow-chart icon) | Main toolbar, left side, just right of the **Selection Mode ▾** drop-down ![Selection Mode icon: a grey box with a mouse pointer](../../assets/unreal/icon-selection-mode.png) and the **Add** button |
+| **Blueprints** ![Blueprints button: a small flow chart with a down arrow](../../assets/unreal/icon-lv-blueprints-menu.png) button (a small flow-chart icon) | Main toolbar, left side, just right of the **Selection Mode ▾** drop-down ![Selection Mode icon: a grey box with a mouse pointer](../../assets/unreal/icon-selection-mode.png) and the **Add** button |
 | **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png) (green ▶) | Main toolbar, middle |
 | **Editor tabs** | Very top of the window. One tab is your level (its map name), the other is the Level Blueprint once it's open |
-| **Event Graph** | The big grid in the middle of the Blueprint window |
-| **Compile** and **Save** | Blueprint window toolbar, top-left |
+| **Event Graph** ![Event Graph tab: white boxes joined by a line](../../assets/unreal/icon-bp-event-graph.png) | The big grid in the middle of the Blueprint window |
+| **Compile** ![Compile button: a small grid with a coloured circle (yellow ? = needs compiling, green tick = done)](../../assets/unreal/icon-bp-compile.png) and **Save** | Blueprint window toolbar, top-left |
 
 If a panel goes missing, open it again from the **Window** menu.
 
@@ -75,8 +75,8 @@ Second message | Print String after the first | My name is … · Duration 5.0
 ## Part 1 · Open the Level Blueprint
 
 1. Open your **Third Person** project from the last lesson. Its level opens in the big middle area (the **viewport**).
-2. On the **main toolbar** (along the top), click the **Blueprints** button. It's the small flow-chart icon just right of **Selection Mode ▾** and **Add**. A menu drops down.
-3. Click **Open Level Blueprint**. A new window opens with a grid in the middle. This is the **Event Graph**.
+2. On the **main toolbar** (along the top), click the **Blueprints** ![Blueprints button: a small flow chart with a down arrow](../../assets/unreal/icon-lv-blueprints-menu.png) button. It's the small flow-chart icon just right of **Selection Mode ▾** and **Add**. A menu drops down.
+3. Click **Open Level Blueprint**. A new window opens with a grid in the middle. This is the **Event Graph** ![Event Graph tab: white boxes joined by a line](../../assets/unreal/icon-bp-event-graph.png).
 4. Look at the grid. You should see two faded red nodes, **Event BeginPlay** and **Event Tick**. Faded means they're there but not used yet.
 
 > If you don't see **Event BeginPlay**, right-click an empty spot on the grid, type `beginplay` and click **Event BeginPlay**.
@@ -109,7 +109,7 @@ Second message | Print String after the first | My name is … · Duration 5.0
 
 1. Click in the **In String** box on the Print String node. It says **Hello**.
 2. Delete **Hello**, type `Hello, World!` and press **Enter**. The box now shows your message.
-3. Click **Compile** (Blueprint toolbar, top-left). Its icon turns to a green tick.
+3. Click **Compile** ![Compile button: a small grid with a coloured circle (yellow ? = needs compiling, green tick = done)](../../assets/unreal/icon-bp-compile.png) (Blueprint toolbar, top-left). Its icon turns to a green tick.
 4. Click **Save**, just right of Compile.
 
 - [ ] Event BeginPlay and Print String are joined by a white wire
@@ -143,7 +143,7 @@ Second message | Print String after the first | My name is … · Duration 5.0
 3. Click the light-blue colour swatch beside **Text Color**. The **Color Picker** window opens.
 4. Click in the **Hex sRGB** box, select what's there, type `FFD400` and press **Enter**. The new colour square turns yellow. Click **OK**. The swatch on the node is yellow now.
 5. Click in the **Duration** box, type `5.0` and press **Enter**. Duration is how many seconds the message stays.
-6. Click **Compile**, then **Save**.
+6. Click **Compile** ![Compile button: a small grid with a coloured circle (yellow ? = needs compiling, green tick = done)](../../assets/unreal/icon-bp-compile.png), then **Save**.
 7. Go back to the level tab and click **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png). The message is yellow and stays for 5 seconds. Press **Esc**.
 8. Save everything: **File → Save All** ![Save All icon: a stack of floppy disks](../../assets/unreal/icon-file-save-all.png) (Shortcut: Ctrl+Shift+S).
 
@@ -161,15 +161,15 @@ Optional. Add a second message after the first.
 
 1. Drag from the white arrow on the **right** of your first Print String and let go on an empty spot. Type `print string` and click **Print String**.
 2. Type your message in its **In String** box. Open its **▾** and set **Duration** to `5.0`.
-3. **Compile**, **Save** and **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png). Both lines show. The newest one is on top.
+3. **Compile** ![Compile button: a small grid with a coloured circle (yellow ? = needs compiling, green tick = done)](../../assets/unreal/icon-bp-compile.png), **Save** and **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png). Both lines show. The newest one is on top.
 
 ## Troubleshooting
 
 | Problem | Fix |
 | --- | --- |
-| Nothing shows when I press Play | Check that the white wire joins Event BeginPlay to Print String, then **Compile** and **Save** again. |
+| Nothing shows when I press Play | Check that the white wire joins Event BeginPlay to Print String, then **Compile** ![Compile button: a small grid with a coloured circle (yellow ? = needs compiling, green tick = done)](../../assets/unreal/icon-bp-compile.png) and **Save** again. |
 | Compile shows a red or yellow icon | Click Compile again and read the message in the **Compiler Results** box at the bottom. Usually a node isn't wired. |
 | The message flashes by too fast | Open the node's **▾** and raise **Duration**. |
-| I closed the Level Blueprint | **Blueprints** button → **Open Level Blueprint** again. Your nodes are still there. |
+| I closed the Level Blueprint | **Blueprints** ![Blueprints button: a small flow chart with a down arrow](../../assets/unreal/icon-lv-blueprints-menu.png) button → **Open Level Blueprint** again. Your nodes are still there. |
 | I added the wrong node | Click it and press **Delete**, then add the right one. |
 | The text colour didn't change | Click **OK** in the Color Picker, then Compile and Save. |

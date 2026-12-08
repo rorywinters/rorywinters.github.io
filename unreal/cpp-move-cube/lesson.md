@@ -293,7 +293,7 @@ From here on, you only change the **.cpp** file, and Unreal stays open. Each tim
 
 1. **Stop** ![Stop button: a grey square](../../assets/unreal/icon-pie-stop.png) Simulate if it is running.
 2. Change the code in Visual Studio and save (**Ctrl + S**).
-3. In Unreal, click **Compile** at the bottom right of the editor (**Ctrl + Alt + F11**). A message reads **Live coding succeeded**.
+3. In Unreal, click **Compile** ![Compile button: a small grid with a coloured circle (yellow ? = needs compiling, green tick = done)](../../assets/unreal/icon-bp-compile.png) at the bottom right of the editor (**Ctrl + Alt + F11**). A message reads **Live coding succeeded**.
 4. **Simulate** (**Alt + S**).
 
 ### 4A · Example 1, jump LEFT
@@ -318,7 +318,7 @@ Change **line 20 only**:
     AddActorWorldOffset(FVector(0, 0, 300));    // jumps 3 m UP
 ```
 
-Save, **Compile**, **Simulate**. The cube jumps up. **Location Z** reads **350**.
+Save, **Compile** ![Compile button: a small grid with a coloured circle (yellow ? = needs compiling, green tick = done)](../../assets/unreal/icon-bp-compile.png), **Simulate**. The cube jumps up. **Location Z** reads **350**.
 
 ### 4C · Example 3, jump FORWARD
 
@@ -326,7 +326,7 @@ Save, **Compile**, **Simulate**. The cube jumps up. **Location Z** reads **350**
     AddActorWorldOffset(FVector(500, 0, 0));    // jumps 5 m FORWARD
 ```
 
-Save, **Compile**, **Simulate**. The cube jumps away from you. **Location X** reads **500**.
+Save, **Compile** ![Compile button: a small grid with a coloured circle (yellow ? = needs compiling, green tick = done)](../../assets/unreal/icon-bp-compile.png), **Simulate**. The cube jumps away from you. **Location X** reads **500**.
 
 Only the three numbers changed. **Try it:** change any of them and predict where the cube lands before you Simulate.
 
@@ -374,7 +374,7 @@ void AMoveCube::Tick(float DeltaTime)
 }
 ```
 
-Save, **Compile**, **Simulate**. The cube hops left once a second, 5 times, and stops at **Y = -500**.
+Save, **Compile** ![Compile button: a small grid with a coloured circle (yellow ? = needs compiling, green tick = done)](../../assets/unreal/icon-bp-compile.png), **Simulate**. The cube hops left once a second, 5 times, and stops at **Y = -500**.
 
 **Try it:** change 1.0f to 0.5f for faster hops, or -100 to -50 for smaller ones.
 
@@ -425,7 +425,7 @@ void AMoveCube::Hop()
 }
 ```
 
-Save, **Compile**, **Simulate**. The cube slides left for 5 seconds and stops. **Location Y** reads **-500**.
+Save, **Compile** ![Compile button: a small grid with a coloured circle (yellow ? = needs compiling, green tick = done)](../../assets/unreal/icon-bp-compile.png), **Simulate**. The cube slides left for 5 seconds and stops. **Location Y** reads **-500**.
 
 | Code                                          | What it does                                                               |
 |-----------------------------------------------|----------------------------------------------------------------------------|
@@ -494,7 +494,7 @@ If Windows + Alt + R does nothing, record with **Free Cam 8** instead.
 | Nothing shows after dragging MoveCube in                                            | Set **Static Mesh** to **Cube** (3A). Still nothing: the class was made from Actor, not StaticMeshActor (2A).     |
 | Warning about **Mobility**                                                          | The .cpp is missing line 8 (SetMobility). Copy the code again from 2C.                                            |
 | Player view and an **eject** button appear                                          | You pressed Play. Press **Esc**, switch to **Simulate** (3C).                                                     |
-| Code changed but nothing changed                                                    | You didn't Compile. Stop Simulate, then **Compile** (Ctrl + Alt + F11).                                           |
+| Code changed but nothing changed                                                    | You didn't Compile. Stop Simulate, then **Compile** ![Compile button: a small grid with a coloured circle (yellow ? = needs compiling, green tick = done)](../../assets/unreal/icon-bp-compile.png) (Ctrl + Alt + F11).                                           |
 | **Live coding failed**                                                              | Close Unreal, Build Solution in Visual Studio, reopen (2D).                                                       |
 | Build fails for no clear reason, project in OneDrive                                | Move the project to **C:\Unreal Projects** (1A).                                                                  |
 | Changed Distance in code, cube still uses the old value                             | The level keeps the Details value. Change it in Details (5B).                                                     |
@@ -507,7 +507,7 @@ If Windows + Alt + R does nothing, record with **Free Cam 8** instead.
 |-------------------------------------------|---------------------------------------------------------------------------|
 | New C++ class                             | **Tools → New C++ Class → All Classes → StaticMeshActor**                 |
 | Build after changing the .h (Part 2 only) | Close Unreal, Visual Studio **Build → Build Solution** (Ctrl + Shift + B) |
-| Build after changing the .cpp             | Stop Simulate, **Compile** (Ctrl + Alt + F11)                             |
+| Build after changing the .cpp             | Stop Simulate, **Compile** ![Compile button: a small grid with a coloured circle (yellow ? = needs compiling, green tick = done)](../../assets/unreal/icon-bp-compile.png) (Ctrl + Alt + F11)                             |
 | Frame the cube                            | Select it, press **F**                                                    |
 | Orbit around it                           | **Alt** + left mouse drag                                                 |
 | Simulate / Stop                           | **Alt + S** / **Esc**                                                     |

@@ -27,10 +27,10 @@ You straighten the top view picture so the fork sits on the red axis, then trace
 
 | Word | Meaning |
 | --- | --- |
-| **Spline** | A smooth, bendy curve that passes along a row of points you click. |
+| **Spline** ![Spline icon: a curvy line through points](../../assets/fusion/icon-spline.png) | A smooth, bendy curve that passes along a row of points you click. |
 | **Control point spline** | A spline shaped by points that pull on the curve like magnets. The curve doesn't go through them; you drag them to change it. |
 | **3-point arc** | Part of a circle drawn by clicking a start, an end and a third point that sets how much it bulges. |
-| **Trim** | The scissors tool. Click a piece of a line or curve that sticks out past where it crosses another one, and it is cut away. |
+| **Trim** ![Trim icon: black scissors](../../assets/fusion/icon-trim.png) | The scissors tool. Click a piece of a line or curve that sticks out past where it crosses another one, and it is cut away. |
 | **Closed profile** | An outline with no gaps. Fusion shades it, and only a closed profile can be extruded. |
 
 ### Colour key
@@ -50,8 +50,8 @@ Same places as in [Making a Fork 1](../fork-1/), plus:
 | Thing | Where on the screen |
 | --- | --- |
 | **Eye** button | Fusion: **Browser**, just left of each item's name. Click it to hide or show that item |
-| **CREATE ▾** menu (SKETCH tab) | Fusion: toolbar while sketching. **Line** (shortcut L) · **Arc → 3-Point Arc** · **Spline → Control Point Spline** |
-| **MODIFY ▾** menu (SKETCH tab) | Fusion: toolbar while sketching, right of CREATE. **Trim** (the scissors, shortcut T) |
+| **CREATE ▾** menu (SKETCH tab) | Fusion: toolbar while sketching. **Line** ![Line icon: a dashed line ending in an arc](../../assets/fusion/icon-line.png) (shortcut L) · **Arc → 3-Point Arc** · **Spline → Control Point Spline** |
+| **MODIFY ▾** menu (SKETCH tab) | Fusion: toolbar while sketching, right of CREATE. **Trim** ![Trim icon: black scissors](../../assets/fusion/icon-trim.png) (the scissors, shortcut T) |
 | **Edit Canvas** box | Fusion: right side. **X Distance**, **Y Distance**, **Z Angle** |
 
 ```brief
@@ -87,7 +87,7 @@ Tine gaps | Control Point Spline round each gap | Close them at the tip line · 
 | Sketch plane | **XY** (the plane the top view is on) |
 
 1. Open your **fork yourname** design. In the **Browser** (left side), open **Canvases** with the **▶** arrow.
-2. Click the **eye** button beside **fork side**. The side picture disappears, so it doesn't get in the way. (It is still there; you turn it back on in a later video.)
+2. Click the **eye** ![Eye icon: shows or hides an item](../../assets/fusion/icon-browser-eye.png) button beside **fork side**. The side picture disappears, so it doesn't get in the way. (It is still there; you turn it back on in a later video.)
 3. If the toolbar shows the **SKETCH** tab, click **Finish Sketch** ![Finish Sketch icon: a green circle with a white tick](../../assets/fusion/icon-finish-sketch.png) first.
 4. Click **Create Sketch** ![Create Sketch icon: a dashed sketch outline with a green plus](../../assets/fusion/icon-create-sketch.png). Open **Origin** in the Browser and click **XY**. The view turns to look straight at the top view and the toolbar switches to **SKETCH**.
 
@@ -121,7 +121,7 @@ This is a creative project: your fork can be any shape you like. These steps tra
 
 [▶ Watch (3:29)](https://youtu.be/RHXsE4j1lH4?t=209)
 
-1. Open **CREATE ▾** and choose **Line** (or press **L**).
+1. Open **CREATE ▾** and choose **Line** ![Line icon: a dashed line ending in an arc](../../assets/fusion/icon-line.png) (or press **L**).
 2. Click at the end of the handle on its top edge, then click where the handle starts to widen toward the tines. A straight line appears along the edge. Press **Esc** to stop the line.
 3. Do the same along the bottom edge of the handle. You now have two straight lines along the handle.
 
@@ -135,7 +135,7 @@ This is a creative project: your fork can be any shape you like. These steps tra
 
 **Pick the right one:** Put the third point in the middle of the end. Off to one side, the arc comes out lopsided.
 
-**Quick notes:** If your fork were perfectly straight you could draw half and **Mirror** it. Rory tried that off camera and it was hard, so this lesson traces both sides.
+**Quick notes:** If your fork were perfectly straight you could draw half and **Mirror** ![Mirror icon: two triangles facing each other](../../assets/fusion/icon-mirror.png) it. Rory tried that off camera and it was hard, so this lesson traces both sides.
 
 ### 2C · A line across the tine tips
 
@@ -172,7 +172,7 @@ This is a creative project: your fork can be any shape you like. These steps tra
 [▶ Watch (5:52)](https://youtu.be/RHXsE4j1lH4?t=352)
 
 1. When you reach the tine tips, click one point just **past** the tip line from 2C, then press **Enter**. (Ending exactly on the line makes the spline curve at the end; going past and trimming keeps it straight.)
-2. Open **MODIFY ▾** and choose **Trim** (the scissors, or press **T**).
+2. Open **MODIFY ▾** and choose **Trim** ![Trim icon: black scissors](../../assets/fusion/icon-trim.png) (the scissors, or press **T**).
 3. Point at the bit of spline that sticks out past the tip line. It turns red. Click it. It is cut back to the line.
 
 ### 3C · The other side
@@ -182,7 +182,7 @@ This is a creative project: your fork can be any shape you like. These steps tra
 1. Press **Esc** to leave Trim. Choose **Spline → Control Point Spline** again.
 2. Click the end of the bottom handle line, then trace the bottom edge of the fork the same way (close points on curves, far apart on straight bits).
 3. Click one point just past the tip line and press **Enter**.
-4. Use **Trim** to cut off the bit past the line, as in 3B.
+4. Use **Trim** ![Trim icon: black scissors](../../assets/fusion/icon-trim.png) to cut off the bit past the line, as in 3B.
 
 ### 3D · Adjust the curve
 
@@ -212,7 +212,7 @@ This is a creative project: your fork can be any shape you like. These steps tra
 
 Optional.
 
-- **Trace the tine gaps:** open the sketch again (right-click it → **Edit Sketch**). Use **Control Point Spline** to trace round each gap between the tines, starting and ending just past the tip line. **Trim** the ends, as in 3B. Rory does this off camera in the video. When you finish the sketch, the gaps are their own shaded areas.
+- **Trace the tine gaps:** open the sketch again (right-click it → **Edit Sketch**). Use **Control Point Spline** to trace round each gap between the tines, starting and ending just past the tip line. **Trim** ![Trim icon: black scissors](../../assets/fusion/icon-trim.png) the ends, as in 3B. Rory does this off camera in the video. When you finish the sketch, the gaps are their own shaded areas.
 
 ## Troubleshooting
 
@@ -221,7 +221,7 @@ Optional.
 | The picture jumps a long way when I change Z Angle or Y Distance | Use small numbers: 0.5 deg and 0.1 mm at a time. |
 | The spline goes wiggly | Fewer points on the straight bits; points close together only on tight curves. Drag points to smooth it (3D). |
 | The spline won't stop | Press **Enter** (or **Esc**) after the last point. |
-| The end of the spline curves away at the tip line | End one point past the line, then **Trim** it back (3B). |
+| The end of the spline curves away at the tip line | End one point past the line, then **Trim** ![Trim icon: black scissors](../../assets/fusion/icon-trim.png) it back (3B). |
 | Trim cuts away the wrong piece | Undo (Ctrl + Z). Point at the bit **past** the line so it turns red before you click. |
 | Dragging moves the whole picture, not a point | Press **Esc** to leave the tool first, then drag a dot on the spline. |
 | The outline isn't shaded | There is a gap. Edit the sketch and drag the line ends together until they snap. |

@@ -102,7 +102,7 @@ Chamfer | MODIFY ▾ → Chamfer · top outer edges 0.03 in | Then Suppress it o
 @figure new-design-dialog.png The What do you want to design? box: Part Design picked, and the Unit System list open with inch (in), ouncemass ticked.
 
 5. Click **Create New**. A new **Untitled** tab appears along the top.
-6. In the **Browser** (left side), click the small **›** arrow beside **Document Settings**. The arrow turns to point down, and the line under it reads **Units: in, ouncemass**.
+6. In the **Browser** (left side), click the small **›** arrow beside **Document Settings** ![Document Settings icon: a grey gear](../../assets/fusion/icon-document-settings.png). The arrow turns to point down, and the line under it reads **Units: in, ouncemass**.
 
 @figure browser-document-settings.png Document Settings open in the Browser. This one still says mm, g: if yours does too, see Troubleshooting.
 
@@ -204,7 +204,7 @@ Chamfer | MODIFY ▾ → Chamfer · top outer edges 0.03 in | Then Suppress it o
 @figure select-ring.png Choosing the profile for the cut. With the mouse over the ring, it lights up between the outer loop and the island. The island in the middle stays out.
 
 2. In **Distance**, type **-0.0625**. The arrow points down into the block.
-3. Check that **Operation** says **Cut** (red preview) and **Profiles** says **1 selected**. Leave the other settings as they are. Click **OK**. The groove is cut into the top of the block.
+3. Check that **Operation** says **Cut** ![Operation Cut icon: a block with a red cut-out](../../assets/fusion/icon-operation-cut.png) (red preview) and **Profiles** says **1 selected**. Leave the other settings as they are. Click **OK**. The groove is cut into the top of the block.
 
 @figure extrude-cut-settings.png The Extrude settings for the groove: Profiles 1 selected, Distance −0.0625 in, Operation Cut. (This picture was taken while editing the feature, so its title says EDIT FEATURE. Yours says EXTRUDE.)
 
@@ -225,7 +225,7 @@ Optional, and not part of the cut in the next lessons.
 
 | Problem | Fix |
 | --- | --- |
-| The Units line says mm, not in | In the Browser, hover over **Units** and click the pencil at the end of the line. Set **Unit System** to **inch (in), ouncemass** and click **OK**. |
+| The Units line says mm, not in | In the Browser, hover over **Units** ![Units icon: a page with a ruler](../../assets/fusion/icon-units.png) and click the pencil at the end of the line. Set **Unit System** to **inch (in), ouncemass** and click **OK**. |
 | The rectangle came out the wrong size | The mouse moved while you typed. Press **Ctrl + Z** and draw it again with your hand off the mouse. |
 | The numbers went into the wrong boxes | Only the **highlighted** box takes your typing. Use **Tab** to move to the other box before you type. |
 | The groove is cut in the island instead of the ring | Double-click the second Extrude on the Timeline, clear the profile with the **×**, and click only the ring. |

@@ -40,7 +40,7 @@ You make your first model in Autodesk Fusion: a 30 mm cube with something differ
 | **Pattern** | Copies of a shape. **Circular** copies go around a centre point, **rectangular** copies go in rows and columns. |
 | **ViewCube** | The cube in the top-right corner that turns your view. |
 | **Timeline** | The row of icons along the bottom: every step you did, in order. |
-| **Project** | A folder in the Fusion cloud that holds your designs. |
+| **Project** ![Project icon: an outline dropped onto a sketch plane](../../assets/fusion/icon-project.png) | A folder in the Fusion cloud that holds your designs. |
 
 ### Colour key
 
@@ -130,7 +130,7 @@ Fusion works in two steps. First you draw a flat **sketch** (like a drawing on p
    - the big grey **canvas** in the middle, with the **ViewCube** in its top-right corner
    - the **navigation bar** at the bottom centre of the canvas
    - the **Timeline** along the very bottom, with Play buttons on its left. It is empty for now.
-3. In the **Browser**, click the small **›** arrow beside **Document Settings**. The line under it should say **Units: mm**. This lesson is in millimetres. If it says **in**, see Troubleshooting.
+3. In the **Browser**, click the small **›** arrow beside **Document Settings** ![Document Settings icon: a grey gear](../../assets/fusion/icon-document-settings.png). The line under it should say **Units: mm**. This lesson is in millimetres. If it says **in**, see Troubleshooting.
 
 ### 1B · Start a sketch on the XY plane
 
@@ -140,7 +140,7 @@ Fusion works in two steps. First you draw a flat **sketch** (like a drawing on p
 2. Point at each plane without clicking. It highlights. Point at the flat one lying on the grid, between the red X axis and the green Y axis: that is the **XY** plane.
 3. Click the **XY** plane. The view turns to look straight down on it, the ViewCube shows **TOP**, and the toolbar switches to the **SKETCH** tab.
 
-**Quick notes:** In the Browser, **Origin** has an **eye** button. Click the eye to show or hide the origin planes and axes. The video hides them after the first sketch so the cube is easier to see.
+**Quick notes:** In the Browser, **Origin** has an **eye** ![Eye icon: shows or hides an item](../../assets/fusion/icon-browser-eye.png) button. Click the eye to show or hide the origin planes and axes. The video hides them after the first sketch so the cube is easier to see.
 
 ### 1C · Draw a 30 × 30 mm square
 
@@ -237,7 +237,7 @@ Fusion works in two steps. First you draw a flat **sketch** (like a drawing on p
 1. Click **Home** ![Home icon: a small white house](../../assets/fusion/icon-home.png). Open **CREATE ▾ → Extrude** ![Extrude icon: a blue box with an arrow pointing up](../../assets/fusion/icon-extrude.png) (E).
 2. Click inside the circle. It turns blue.
 3. Type **-30** for **Distance**. The minus sign makes the arrow point down into the cube, and the preview turns red.
-4. Check **Operation** says **Cut**. If not, choose **Cut** from the list. Click **OK**. A round hole goes right through the cube.
+4. Check **Operation** says **Cut** ![Operation Cut icon: a block with a red cut-out](../../assets/fusion/icon-operation-cut.png). If not, choose **Cut** ![Operation Cut icon: a block with a red cut-out](../../assets/fusion/icon-operation-cut.png) from the list. Click **OK**. A round hole goes right through the cube.
 
 - [ ] A 20 mm hole goes through the cube from top to bottom
 - [ ] The Timeline shows Sketch, Extrude, Sketch, Extrude
@@ -327,7 +327,7 @@ Fusion works in two steps. First you draw a flat **sketch** (like a drawing on p
 | Square | Center Rectangle, 2.5 × 2.5 mm, about 8 mm above the point |
 
 1. Orbit (or click a side of the **ViewCube**) so you can see the next side face round from the triangle. Click **Create Sketch** ![Create Sketch icon: a dashed sketch outline with a green plus](../../assets/fusion/icon-create-sketch.png) and click that face.
-2. Open **CREATE ▾** and choose **Point**. Click the centre of the face (blue triangles, as in 3A). A small point appears. Press **Esc**.
+2. Open **CREATE ▾** and choose **Point** ![Point icon: a small cross](../../assets/fusion/icon-point.png). Click the centre of the face (blue triangles, as in 3A). A small point appears. Press **Esc**.
 3. Open **CREATE ▾ → Rectangle → Center Rectangle** ![Center Rectangle icon: a grey rectangle with a blue dot in the middle](../../assets/fusion/icon-center-rectangle.png). (The video picks it from the SKETCH tab's own buttons; the menu gives the same tool.) Click about 8 mm straight above the point (a bit more than a quarter of the way to the top edge).
 4. Hand off the mouse. Type **2.5**, press **Tab**, type **2.5** and press **Enter**. A tiny square appears.
 
@@ -344,7 +344,7 @@ Fusion works in two steps. First you draw a flat **sketch** (like a drawing on p
 | Type | Full |
 | Quantity | 7 |
 
-1. Open **CREATE ▾** and choose **Circular Pattern**. The **Circular Pattern** box opens on the right. **Objects** is waiting.
+1. Open **CREATE ▾** and choose **Circular Pattern** ![Circular Pattern icon: blue dots in a ring](../../assets/fusion/icon-circular-pattern.png). The **Circular Pattern** ![Circular Pattern icon: blue dots in a ring](../../assets/fusion/icon-circular-pattern.png) box opens on the right. **Objects** is waiting.
 2. Click the 4 lines of the small square, one after the other. Each turns blue.
 3. Click **Select** beside **Center Point**, then click the point in the middle of the face. Copies of the square appear in a ring.
 4. Check **Type** says **Full**. Set **Quantity** to **7**. Seven squares sit in a ring around the point. Click **OK**.
@@ -414,7 +414,7 @@ Fusion works in two steps. First you draw a flat **sketch** (like a drawing on p
 | Operation | Cut |
 
 1. **CREATE ▾ → Extrude** ![Extrude icon: a blue box with an arrow pointing up](../../assets/fusion/icon-extrude.png) (E). Click inside every circle, one at a time, until all 20 are blue.
-2. Type **-1** for **Distance**. The preview goes into the face and turns red. Check **Operation** says **Cut**. Click **OK**. Twenty small dimples appear.
+2. Type **-1** for **Distance**. The preview goes into the face and turns red. Check **Operation** says **Cut** ![Operation Cut icon: a block with a red cut-out](../../assets/fusion/icon-operation-cut.png). Click **OK**. Twenty small dimples appear.
 
 **Quick notes:** Twenty clicks is slow. When you plan your own designs, think ahead so you can pick one big area instead of lots of small ones.
 
@@ -438,7 +438,7 @@ Fusion works in two steps. First you draw a flat **sketch** (like a drawing on p
 | Font, Bold, Italic, Alignment | Leave as they are |
 
 1. Turn to the last side face. **Create Sketch** ![Create Sketch icon: a dashed sketch outline with a green plus](../../assets/fusion/icon-create-sketch.png) and click it.
-2. **CREATE ▾ → Text**. Click near the top-left of the face, then near the bottom-right. A box appears and the **Text** box opens on the right.
+2. **CREATE ▾ → Text**. Click near the top-left of the face, then near the bottom-right. A box appears and the **Text** ![Text icon: a capital A](../../assets/fusion/icon-text.png) box opens on the right.
 3. Set **Height** to **5**. Type your first name in the text area. Your name appears on the face. (Long name? Use **4**.)
 4. Click **OK**. Point at the text and drag it if it needs to sit in the middle of the face. Click **Finish Sketch** ![Finish Sketch icon: a green circle with a white tick](../../assets/fusion/icon-finish-sketch.png).
 
@@ -455,7 +455,7 @@ Fusion works in two steps. First you draw a flat **sketch** (like a drawing on p
 | Operation | Cut |
 
 1. **CREATE ▾ → Extrude** ![Extrude icon: a blue box with an arrow pointing up](../../assets/fusion/icon-extrude.png) (E). Click right on one of the letters. All the text turns blue together. Text can be hard to pick: zoom in with the mouse wheel if you keep picking the face instead.
-2. Type **-1** for **Distance**. Check **Operation** says **Cut** and click **OK**. Your name is cut 1 mm into the face. Cutting in is safer for a 3D print than letters standing out.
+2. Type **-1** for **Distance**. Check **Operation** says **Cut** ![Operation Cut icon: a block with a red cut-out](../../assets/fusion/icon-operation-cut.png) and click **OK**. Your name is cut 1 mm into the face. Cutting in is safer for a 3D print than letters standing out.
 
 - [ ] My name is cut into side face 4
 - [ ] All four sides and the top have their feature: triangle and slot, ring of posts, dimples, my name, and the hole
@@ -489,7 +489,7 @@ Optional.
 
 | Problem | Fix |
 | --- | --- |
-| The Units line says in, not mm | In the Browser, point at **Units** and click the pencil at the end of the line. Choose **Millimeter** and click **OK**. |
+| The Units line says in, not mm | In the Browser, point at **Units** ![Units icon: a page with a ruler](../../assets/fusion/icon-units.png) and click the pencil at the end of the line. Choose **Millimeter** and click **OK**. |
 | The square came out the wrong size | The mouse moved while you typed. Press **Ctrl + Z** and draw it again with your hand off the mouse. |
 | A number went into the wrong box | Only the blue box takes your typing. Press **Tab** to move to the other box first. |
 | A tool keeps going after you finish | Press **Esc**. |

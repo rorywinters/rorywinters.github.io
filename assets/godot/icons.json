@@ -1,0 +1,662 @@
+[
+ {
+  "file": "icon-add-child-node.png",
+  "name": "Add Child Node",
+  "what": "Adds a new node under the selected node",
+  "where": "Scene dock, top-left +",
+  "menu": "Click +, search the node, click Create (Shortcut: Ctrl + A)",
+  "version": "Godot 4.6",
+  "shot": "script-editor-extends.png",
+  "box": [
+   11,
+   131,
+   36,
+   38
+  ]
+ },
+ {
+  "file": "icon-attach-script.png",
+  "name": "Attach Script",
+  "what": "Attaches a new GDScript file to the selected node",
+  "where": "Scene dock, scroll-with-green-plus button",
+  "menu": "Click it, or right-click the node → Attach Script",
+  "version": "Godot 4.6",
+  "shot": "scene-dock-node2d.png",
+  "box": [
+   264,
+   49,
+   36,
+   38
+  ]
+ },
+ {
+  "file": "icon-file-icon-svg.png",
+  "name": "icon.svg in FileSystem",
+  "what": "The Godot logo picture every new project has",
+  "where": "FileSystem dock, bottom-left",
+  "menu": "Drag it onto a Sprite2D's Texture box",
+  "version": "Godot 4.6",
+  "shot": "editor-new-project-3d.png",
+  "box": [
+   5,
+   689,
+   152,
+   57
+  ]
+ },
+ {
+  "file": "icon-main-2d.png",
+  "name": "2D (main screen)",
+  "what": "Switches the viewport to the 2D view",
+  "where": "Top middle of the editor",
+  "menu": "Click 2D (Shortcut: Ctrl + F1)",
+  "version": "Godot 4.6",
+  "shot": "script-editor-extends.png",
+  "box": [
+   718,
+   38,
+   68,
+   36
+  ]
+ },
+ {
+  "file": "icon-main-3d.png",
+  "name": "3D (main screen)",
+  "what": "Switches the viewport to the 3D view",
+  "where": "Top middle of the editor",
+  "menu": "Click 3D (Shortcut: Ctrl + F2)",
+  "version": "Godot 4.6",
+  "shot": "editor-new-project-3d.png",
+  "box": [
+   790,
+   6,
+   66,
+   36
+  ]
+ },
+ {
+  "file": "icon-pm-create-new-project.png",
+  "name": "Create New Project",
+  "what": "Starts a new project from an empty Project Manager",
+  "where": "Middle of the empty Project Manager",
+  "menu": "Click it, name the project, choose a folder",
+  "version": "Godot 4.6",
+  "shot": "project-manager-empty.png",
+  "box": [
+   249,
+   524,
+   201,
+   41
+  ]
+ },
+ {
+  "file": "icon-pm-create.png",
+  "name": "+ Create",
+  "what": "Starts a new project",
+  "where": "Project Manager, top-left",
+  "menu": "Click + Create",
+  "version": "Godot 4.6",
+  "shot": "shots/project-manager-first-test-rw.png",
+  "box": [
+   12,
+   72,
+   94,
+   42
+  ]
+ },
+ {
+  "file": "icon-pm-import-existing.png",
+  "name": "Import Existing Project",
+  "what": "Adds a project that is already on the computer",
+  "where": "Middle of the empty Project Manager",
+  "menu": "Click it, then choose project.godot",
+  "version": "Godot 4.6",
+  "shot": "project-manager-empty.png",
+  "box": [
+   455,
+   524,
+   229,
+   41
+  ]
+ },
+ {
+  "file": "icon-pm-import.png",
+  "name": "Import",
+  "what": "Adds a project that is already on the computer",
+  "where": "Project Manager, top-left beside Create",
+  "menu": "Click Import, then choose project.godot",
+  "version": "Godot 4.6",
+  "shot": "project-manager-empty.png",
+  "box": [
+   118,
+   68,
+   103,
+   42
+  ]
+ },
+ {
+  "file": "icon-root-2d-scene.png",
+  "name": "2D Scene",
+  "what": "Makes a Node2D the root of a new scene",
+  "where": "Scene dock, Create Root Node list",
+  "menu": "Click 2D Scene",
+  "version": "Godot 4.6",
+  "shot": "editor-new-project-3d.png",
+  "box": [
+   4,
+   181,
+   341,
+   42
+  ]
+ },
+ {
+  "file": "icon-root-3d-scene.png",
+  "name": "3D Scene",
+  "what": "Makes a Node3D the root of a new scene",
+  "where": "Scene dock, Create Root Node list",
+  "menu": "Click 3D Scene",
+  "version": "Godot 4.6",
+  "shot": "editor-new-project-3d.png",
+  "box": [
+   8,
+   228,
+   335,
+   40
+  ]
+ },
+ {
+  "file": "icon-run-current-scene.png",
+  "name": "Run Current Scene",
+  "what": "Plays only the scene you have open",
+  "where": "Top right run buttons",
+  "menu": "Click it (Shortcut: F6)",
+  "version": "Godot 4.6",
+  "shot": "script-editor-extends.png",
+  "box": [
+   1669,
+   37,
+   34,
+   36
+  ]
+ },
+ {
+  "file": "icon-run-project.png",
+  "name": "Run Project",
+  "what": "Plays the whole game from its main scene",
+  "where": "Top right, first run button",
+  "menu": "Click it (Shortcut: F5)",
+  "version": "Godot 4.6",
+  "shot": "run-buttons.png",
+  "box": [
+   1,
+   4,
+   37,
+   32
+  ]
+ },
+ {
+  "file": "icon-stop.png",
+  "name": "Stop",
+  "what": "Stops the running game",
+  "where": "Top right run buttons",
+  "menu": "Click it (Shortcut: F8)",
+  "version": "Godot 4.6",
+  "shot": "script-editor-extends.png",
+  "box": [
+   1588,
+   37,
+   34,
+   36
+  ]
+ },
+ {
+  "file": "icon-tool-move.png",
+  "name": "Move Mode",
+  "what": "Drags nodes to move them",
+  "where": "Viewport toolbar",
+  "menu": "Click it (Shortcut: W)",
+  "version": "Godot 4.6",
+  "shot": "editor-new-project-3d.png",
+  "box": [
+   396,
+   98,
+   36,
+   38
+  ]
+ },
+ {
+  "file": "icon-tool-rotate.png",
+  "name": "Rotate Mode",
+  "what": "Drags to turn nodes",
+  "where": "Viewport toolbar",
+  "menu": "Click it (Shortcut: E)",
+  "version": "Godot 4.6",
+  "shot": "toolbar-2d.png",
+  "box": [
+   101,
+   1,
+   36,
+   38
+  ]
+ },
+ {
+  "file": "icon-tool-scale.png",
+  "name": "Scale Mode",
+  "what": "Drags to resize nodes",
+  "where": "Viewport toolbar",
+  "menu": "Click it (Shortcut: S)",
+  "version": "Godot 4.6",
+  "shot": "editor-new-project-3d.png",
+  "box": [
+   476,
+   98,
+   36,
+   38
+  ]
+ },
+ {
+  "file": "icon-tool-select.png",
+  "name": "Select Mode",
+  "what": "Clicks to pick nodes; drag to move them",
+  "where": "Viewport toolbar, first button",
+  "menu": "Click it (Shortcut: Q)",
+  "version": "Godot 4.6",
+  "shot": "editor-2d-node2d-root.png",
+  "box": [
+   362,
+   97,
+   36,
+   38
+  ]
+ },
+ {
+  "file": "icon-main-script.png",
+  "name": "Script (main screen)",
+  "what": "Opens the Script editor to write GDScript code",
+  "where": "Top middle of the editor, after 2D and 3D",
+  "menu": "Click Script",
+  "version": "Godot 4.6",
+  "shot": "editor-2d-node2d-root.png",
+  "box": [
+   875,
+   11,
+   85,
+   26
+  ]
+ },
+ {
+  "file": "icon-main-game.png",
+  "name": "Game (main screen)",
+  "what": "Shows the running game inside the editor",
+  "where": "Top middle of the editor",
+  "menu": "Click Game",
+  "version": "Godot 4.6",
+  "shot": "editor-2d-node2d-root.png",
+  "box": [
+   981,
+   11,
+   84,
+   24
+  ]
+ },
+ {
+  "file": "icon-main-assetlib.png",
+  "name": "AssetLib (main screen)",
+  "what": "Opens the Asset Library of free add-ons (not used in class: stock Godot only)",
+  "where": "Top middle of the editor",
+  "menu": "Click AssetLib",
+  "version": "Godot 4.6",
+  "shot": "editor-2d-node2d-root.png",
+  "box": [
+   1085,
+   11,
+   111,
+   24
+  ]
+ },
+ {
+  "file": "icon-pause.png",
+  "name": "Pause running project",
+  "what": "Pauses the game while it runs",
+  "where": "Top right, between Run Project and Stop",
+  "menu": "Click Pause (Shortcut: F7)",
+  "version": "Godot 4.6",
+  "shot": "editor-2d-node2d-root.png",
+  "box": [
+   1557,
+   13,
+   20,
+   20
+  ]
+ },
+ {
+  "file": "icon-distraction-free.png",
+  "name": "Distraction Free Mode",
+  "what": "Hides the side docks so the view fills the window",
+  "where": "Top right corner of the viewport",
+  "menu": "Click it again to bring the docks back (Shortcut: Ctrl + Shift + F11)",
+  "version": "Godot 4.6",
+  "shot": "editor-2d-node2d-root.png",
+  "box": [
+   1530,
+   58,
+   24,
+   24
+  ]
+ },
+ {
+  "file": "icon-inspector-new-resource.png",
+  "name": "Create a new resource",
+  "what": "Makes a new resource in the Inspector",
+  "where": "Inspector dock, top-left button",
+  "menu": "Click it, then pick a resource type",
+  "version": "Godot 4.6",
+  "shot": "editor-2d-node2d-root.png",
+  "box": [
+   1580,
+   102,
+   22,
+   24
+  ]
+ },
+ {
+  "file": "icon-inspector-load-resource.png",
+  "name": "Load a resource",
+  "what": "Opens a saved resource file into the Inspector",
+  "where": "Inspector dock, second button",
+  "menu": "Click it, then pick the file",
+  "version": "Godot 4.6",
+  "shot": "editor-2d-node2d-root.png",
+  "box": [
+   1618,
+   103,
+   24,
+   23
+  ]
+ },
+ {
+  "file": "icon-inspector-save-resource.png",
+  "name": "Save the current resource",
+  "what": "Saves the resource shown in the Inspector",
+  "where": "Inspector dock, third button",
+  "menu": "Click it",
+  "version": "Godot 4.6",
+  "shot": "editor-2d-node2d-root.png",
+  "box": [
+   1658,
+   102,
+   24,
+   24
+  ]
+ },
+ {
+  "file": "icon-inspector-doc.png",
+  "name": "Open documentation",
+  "what": "Opens the help page for the selected node type",
+  "where": "Inspector dock, right of the node name",
+  "menu": "Click DOC",
+  "version": "Godot 4.6",
+  "shot": "editor-2d-node2d-root.png",
+  "box": [
+   1877,
+   141,
+   25,
+   26
+  ]
+ },
+ {
+  "file": "icon-tool-list-select.png",
+  "name": "Show list of selectable nodes",
+  "what": "Lists every node under the mouse so you can pick one",
+  "where": "2D toolbar, right of the Scale tool",
+  "menu": "Click it, then click in the viewport",
+  "version": "Godot 4.6",
+  "shot": "editor-2d-node2d-root.png",
+  "box": [
+   558,
+   104,
+   25,
+   25
+  ]
+ },
+ {
+  "file": "icon-tool-pivot.png",
+  "name": "Change Pivot",
+  "what": "Moves the point a node rotates around",
+  "where": "2D toolbar",
+  "menu": "Click it, then click in the viewport (Shortcut: V)",
+  "version": "Godot 4.6",
+  "shot": "editor-2d-node2d-root.png",
+  "box": [
+   598,
+   104,
+   25,
+   25
+  ]
+ },
+ {
+  "file": "icon-tool-pan.png",
+  "name": "Pan Mode",
+  "what": "Drags the view around without moving nodes",
+  "where": "2D toolbar",
+  "menu": "Click it, then drag in the viewport (Shortcut: G, or hold the middle mouse button)",
+  "version": "Godot 4.6",
+  "shot": "editor-2d-node2d-root.png",
+  "box": [
+   638,
+   104,
+   23,
+   24
+  ]
+ },
+ {
+  "file": "icon-tool-ruler.png",
+  "name": "Ruler Mode",
+  "what": "Measures distances in the 2D view",
+  "where": "2D toolbar",
+  "menu": "Click it, then drag in the viewport (Shortcut: R)",
+  "version": "Godot 4.6",
+  "shot": "editor-2d-node2d-root.png",
+  "box": [
+   678,
+   104,
+   24,
+   24
+  ]
+ },
+ {
+  "file": "icon-tool-lock.png",
+  "name": "Lock selected node",
+  "what": "Stops the selected node from being moved by mistake",
+  "where": "2D toolbar, right side",
+  "menu": "Click it again to unlock (Shortcut: Ctrl + L)",
+  "version": "Godot 4.6",
+  "shot": "editor-2d-node2d-root.png",
+  "box": [
+   909,
+   104,
+   22,
+   24
+  ]
+ },
+ {
+  "file": "icon-scene-instantiate.png",
+  "name": "Instantiate Child Scene",
+  "what": "Adds a saved scene (.tscn) as a child of the selected node",
+  "where": "Scene dock, the chain-link button beside +",
+  "menu": "Click it, then pick the scene file (Shortcut: Ctrl + Shift + A)",
+  "version": "Godot 4.6",
+  "shot": "editor-2d-node2d-root.png",
+  "box": [
+   58,
+   105,
+   24,
+   24
+  ]
+ },
+ {
+  "file": "icon-visibility-eye.png",
+  "name": "Toggle visibility",
+  "what": "Shows or hides a node in the editor view",
+  "where": "Scene dock, right end of each node row",
+  "menu": "Click the eye",
+  "version": "Godot 4.6",
+  "shot": "editor-2d-node2d-root.png",
+  "box": [
+   318,
+   152,
+   27,
+   26
+  ]
+ },
+ {
+  "file": "icon-new-scene-tab.png",
+  "name": "Add a new scene tab",
+  "what": "Opens a new empty scene in another tab",
+  "where": "Top of the viewport, right of the scene tabs",
+  "menu": "Click + (Scene → New Scene does the same)",
+  "version": "Godot 4.6",
+  "shot": "editor-2d-node2d-root.png",
+  "box": [
+   577,
+   58,
+   24,
+   24
+  ]
+ },
+ {
+  "file": "icon-node.png",
+  "name": "Node",
+  "what": "The basic node every other node is built on (white circle)",
+  "where": "Create New Node window and Scene dock",
+  "menu": "Scene dock → + → search the node name",
+  "version": "Godot 4.6",
+  "shot": "search-sprite2d.png",
+  "box": [
+   44,
+   131,
+   22,
+   22
+  ]
+ },
+ {
+  "file": "icon-node-2d.png",
+  "name": "Node2D",
+  "what": "A 2D node with a position, rotation and scale (blue circle)",
+  "where": "Create New Node window and Scene dock",
+  "menu": "Scene dock → + → search Node2D",
+  "version": "Godot 4.6",
+  "shot": "create-new-node-window.png",
+  "box": [
+   255,
+   333,
+   22,
+   22
+  ]
+ },
+ {
+  "file": "icon-node-3d.png",
+  "name": "Node3D",
+  "what": "A 3D node with a position, rotation and scale (red circle)",
+  "where": "Create New Node window and Scene dock",
+  "menu": "Scene dock → + → search Node3D",
+  "version": "Godot 4.6",
+  "shot": "create-new-node-window.png",
+  "box": [
+   240,
+   281,
+   22,
+   22
+  ]
+ },
+ {
+  "file": "icon-node-control.png",
+  "name": "Control",
+  "what": "The base for user-interface nodes such as Label and Button (green circle)",
+  "where": "Create New Node window",
+  "menu": "Scene dock → + → search Control",
+  "version": "Godot 4.6",
+  "shot": "create-new-node-window.png",
+  "box": [
+   255,
+   359,
+   22,
+   22
+  ]
+ },
+ {
+  "file": "icon-node-sprite-2d.png",
+  "name": "Sprite2D",
+  "what": "Shows a picture (texture) in a 2D scene",
+  "where": "Create New Node window and Scene dock",
+  "menu": "Scene dock → + → search Sprite2D",
+  "version": "Godot 4.6",
+  "shot": "search-sprite2d.png",
+  "box": [
+   86,
+   232,
+   28,
+   28
+  ]
+ },
+ {
+  "file": "icon-node-animated-sprite-2d.png",
+  "name": "AnimatedSprite2D",
+  "what": "Shows a picture that flips through animation frames",
+  "where": "Create New Node window",
+  "menu": "Scene dock → + → search AnimatedSprite2D",
+  "version": "Godot 4.6",
+  "shot": "search-sprite2d.png",
+  "box": [
+   87,
+   209,
+   24,
+   24
+  ]
+ },
+ {
+  "file": "icon-node-static-body-2d.png",
+  "name": "StaticBody2D",
+  "what": "A 2D body that never moves, such as a floor or wall",
+  "where": "Create New Node window and Scene dock",
+  "menu": "Scene dock → + → search StaticBody2D",
+  "version": "Godot 4.6",
+  "shot": "search-staticbody2d.png",
+  "box": [
+   297,
+   300,
+   29,
+   29
+  ]
+ },
+ {
+  "file": "icon-node-warning.png",
+  "name": "Node configuration warning",
+  "what": "Yellow triangle: the node is missing something, usually a CollisionShape child",
+  "where": "Scene dock, right of the node name",
+  "menu": "Hover over it to read the warning, then fix it",
+  "version": "Godot 4.6",
+  "shot": "staticbody2d-warning.png",
+  "box": [
+   285,
+   2,
+   24,
+   22
+  ]
+ },
+ {
+  "file": "icon-pm-scan.png",
+  "name": "Scan",
+  "what": "Searches a folder for Godot projects to add to the list",
+  "where": "Project Manager, top-left beside Create and Import",
+  "menu": "Click Scan, then choose a folder",
+  "version": "Godot 4.6",
+  "shot": "shots/project-manager-first-test-rw.png",
+  "box": [
+   223,
+   72,
+   93,
+   42
+  ]
+ }
+]

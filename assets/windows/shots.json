@@ -25,32 +25,82 @@
  },
  {
   "file": "shots/add-app-file-window-c-drive.png",
-  "label": "Add app file window c drive",
-  "where": "",
+  "label": "Add desktop app file window open at Windows (C:)",
+  "where": "Opens from Add desktop app",
   "shows": "",
-  "version": "",
+  "version": "Windows 11",
   "added": "2026-12-08",
-  "label_from": "file-name",
+  "label_from": "rory-chat",
   "used_in": []
  },
  {
   "file": "shots/add-app-program-files.png",
-  "label": "Add app program files",
-  "where": "",
+  "label": "Add desktop app file window inside Program Files",
+  "where": "Opens from Add desktop app",
   "shows": "",
-  "version": "",
+  "version": "Windows 11",
   "added": "2026-12-08",
-  "label_from": "file-name",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/company-portal-downloads-updates.png",
+  "label": "Company Portal: Downloads & updates list of school apps",
+  "where": "Company Portal app → Downloads & updates",
+  "shows": "",
+  "version": "Windows 11",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/downloads-scratch-files.png",
+  "label": "File Explorer Downloads folder with my-first-scratch .sb3 files",
+  "where": "File Explorer → Downloads",
+  "shows": "",
+  "version": "Windows 11",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/explorer-unity-build-folder-perplex-paradise.png",
+  "label": "File Explorer showing a finished Unity game build folder",
+  "where": "File Explorer",
+  "shows": "",
+  "version": "Windows 11",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/firewall-allow-access-dual-screen.png",
+  "label": "Two screens with the Windows \"allow network access\" pop-up",
+  "where": "Pops up the first time a program uses the network",
+  "shows": "",
+  "version": "Windows 11",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/firewall-allowed-apps.png",
+  "label": "Windows Defender Firewall Allowed apps list",
+  "where": "Control Panel → Windows Defender Firewall → Allowed apps",
+  "shows": "",
+  "version": "Windows 11",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
   "used_in": []
  },
  {
   "file": "shots/graphics-app-list.png",
-  "label": "Graphics app list",
-  "where": "",
+  "label": "Graphics settings app list: Visual Studio, Unity Editors, Maya",
+  "where": "Settings → System → Display → Graphics",
   "shows": "",
-  "version": "",
+  "version": "Windows 11",
   "added": "2026-12-08",
-  "label_from": "file-name",
+  "label_from": "rory-chat",
   "used_in": []
  },
  {
@@ -102,33 +152,173 @@
   ]
  },
  {
-  "file": "shots/settings-display.png",
-  "label": "Settings display",
-  "where": "",
+  "file": "shots/graphics-settings-custom-apps.png",
+  "label": "Graphics page: Custom settings for applications with Add desktop app",
+  "where": "Settings → System → Display → Graphics",
   "shows": "",
-  "version": "",
+  "version": "Windows 11",
   "added": "2026-12-08",
-  "label_from": "file-name",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/poly-haven-blend-folders.png",
+  "label": "Folders of Poly Haven texture .blend files",
+  "where": "File Explorer",
+  "shows": "",
+  "version": "Windows 11",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/security-at-a-glance.png",
+  "label": "Windows Security home page",
+  "where": "Start → Windows Security",
+  "shows": "",
+  "version": "Windows 11",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/select-folder-paperzd-project-contents.png",
+  "label": "Select Folder window inside the PaperZD project folder",
+  "where": "A Select Folder window",
+  "shows": "",
+  "version": "Windows 11",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/select-folder-paperzd-project.png",
+  "label": "Select Folder window with the PaperZD project folder picked",
+  "where": "A Select Folder window",
+  "shows": "",
+  "version": "Windows 11",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/settings-display.png",
+  "label": "Display item in Settings → System",
+  "where": "Settings → System",
+  "shows": "",
+  "version": "Windows 11",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
   "used_in": []
  },
  {
   "file": "shots/settings-graphics.png",
-  "label": "Settings graphics",
-  "where": "",
+  "label": "Graphics item near the bottom of Display settings",
+  "where": "Settings → System → Display",
   "shows": "",
-  "version": "",
+  "version": "Windows 11",
   "added": "2026-12-08",
-  "label_from": "file-name",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/settings-system-item.png",
+  "label": "System item in the Settings left list",
+  "where": "Settings, left side",
+  "shows": "",
+  "version": "Windows 11",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
   "used_in": []
  },
  {
   "file": "shots/settings-system.png",
-  "label": "Settings system",
-  "where": "",
+  "label": "System page in Settings",
+  "where": "Settings → System",
   "shows": "",
-  "version": "",
+  "version": "Windows 11",
   "added": "2026-12-08",
-  "label_from": "file-name",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/visual-studio-copilot-free-popup.png",
+  "label": "Visual Studio: GitHub Copilot Free sign-up pop-up (close it)",
+  "where": "Pops up when Visual Studio opens",
+  "shows": "",
+  "version": "Visual Studio 2022",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/visual-studio-file-modification-detected-dialog.png",
+  "label": "Visual Studio: File Modification Detected box, click Reload All",
+  "where": "Pops up after Unreal changes the files",
+  "shows": "",
+  "version": "Visual Studio 2022",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/visual-studio-installer-game-dev-cpp-details.png",
+  "label": "Visual Studio Installer: Game development with C++ details on the right",
+  "where": "Visual Studio Installer → Modify → Workloads",
+  "shows": "",
+  "version": "Visual Studio 2022",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/visual-studio-installer-installed.png",
+  "label": "Visual Studio Installer Installed tab with the Modify button",
+  "where": "Start → Visual Studio Installer",
+  "shows": "",
+  "version": "Visual Studio 2022",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/visual-studio-installer-workloads.png",
+  "label": "Visual Studio Installer workloads list",
+  "where": "Visual Studio Installer → Modify",
+  "shows": "",
+  "version": "Visual Studio 2022",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/visual-studio-movecube-cpp-error-list.png",
+  "label": "Visual Studio: MoveCube.cpp code with the Error List below",
+  "where": "Visual Studio editor",
+  "shows": "",
+  "version": "Visual Studio 2022",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/visual-studio-movecube-header.png",
+  "label": "Visual Studio: MoveCube.h header code",
+  "where": "Visual Studio editor",
+  "shows": "",
+  "version": "Visual Studio 2022",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/visual-studio-start-whats-new.png",
+  "label": "Visual Studio 17.14 start page with What's New and Copilot Chat",
+  "where": "Visual Studio first window",
+  "shows": "Visual Studio 2022 (17.14)",
+  "version": "Visual Studio 2022",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
   "used_in": []
  }
 ]

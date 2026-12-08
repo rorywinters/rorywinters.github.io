@@ -1,0 +1,995 @@
+[
+ {
+  "file": "icon-create-sketch.png",
+  "name": "Create Sketch",
+  "what": "Starts a new 2D sketch on a plane or flat face",
+  "where": "SOLID tab → CREATE, first button",
+  "menu": "CREATE ▾ → Create Sketch",
+  "version": "Fusion (Dec 2026)",
+  "shot": "shots/full-window-groove-block-sketch.png",
+  "box": [
+   168,
+   97,
+   46,
+   46
+  ]
+ },
+ {
+  "file": "icon-save.png",
+  "name": "Save",
+  "what": "Saves the design to the cloud",
+  "where": "Top-left quick toolbar",
+  "menu": "Click it (Shortcut: Ctrl + S)",
+  "version": "Fusion (Dec 2026)",
+  "shot": "shots/full-window-groove-block-sketch.png",
+  "box": [
+   138,
+   34,
+   24,
+   23
+  ]
+ },
+ {
+  "file": "icon-rectangle.png",
+  "name": "2-Point Rectangle",
+  "what": "Draws a rectangle from one corner to the opposite corner",
+  "where": "SKETCH tab → CREATE, first button",
+  "menu": "CREATE ▾ → Rectangle → 2-Point Rectangle (Shortcut: R)",
+  "version": "Fusion (Dec 2026)",
+  "shot": "shots/sketch-toolbar.png",
+  "box": [
+   7,
+   34,
+   45,
+   35
+  ]
+ },
+ {
+  "file": "icon-fillet.png",
+  "name": "Fillet (sketch)",
+  "what": "Rounds a sketch corner with an arc",
+  "where": "SKETCH tab → MODIFY",
+  "menu": "MODIFY ▾ → Fillet",
+  "version": "Fusion (Dec 2026)",
+  "shot": "shots/sketch-toolbar.png",
+  "box": [
+   344,
+   29,
+   44,
+   41
+  ]
+ },
+ {
+  "file": "icon-offset.png",
+  "name": "Offset",
+  "what": "Draws a copy of sketch lines a set distance away",
+  "where": "SKETCH tab → MODIFY",
+  "menu": "MODIFY ▾ → Offset (Shortcut: O)",
+  "version": "Fusion (Dec 2026)",
+  "shot": "shots/sketch-toolbar.png",
+  "box": [
+   451,
+   34,
+   46,
+   36
+  ]
+ },
+ {
+  "file": "icon-extrude.png",
+  "name": "Extrude",
+  "what": "Pulls a sketch profile into a 3D solid, or cuts it into one",
+  "where": "SOLID tab → CREATE",
+  "menu": "CREATE ▾ → Extrude (Shortcut: E)",
+  "version": "Fusion (Dec 2026)",
+  "shot": "shots/solid-create-menu-extrude.png",
+  "box": [
+   6,
+   130,
+   24,
+   22
+  ]
+ },
+ {
+  "file": "icon-orbit.png",
+  "name": "Orbit",
+  "what": "Turns the view around the model",
+  "where": "Navigation bar at the bottom",
+  "menu": "Click it, then drag (Shortcut: Shift + middle mouse button)",
+  "version": "Fusion (Dec 2026)",
+  "shot": "navigation-bar.png",
+  "box": [
+   8,
+   10,
+   24,
+   25
+  ]
+ },
+ {
+  "file": "icon-look-at.png",
+  "name": "Look At",
+  "what": "Turns the view to look straight at a face or sketch",
+  "where": "Navigation bar at the bottom",
+  "menu": "Click it, then click a face",
+  "version": "Fusion (Dec 2026)",
+  "shot": "navigation-bar.png",
+  "box": [
+   51,
+   10,
+   24,
+   25
+  ]
+ },
+ {
+  "file": "icon-pan.png",
+  "name": "Pan",
+  "what": "Slides the view without turning it",
+  "where": "Navigation bar at the bottom",
+  "menu": "Click it, then drag (Shortcut: hold the middle mouse button)",
+  "version": "Fusion (Dec 2026)",
+  "shot": "navigation-bar.png",
+  "box": [
+   83,
+   10,
+   26,
+   25
+  ]
+ },
+ {
+  "file": "icon-zoom.png",
+  "name": "Zoom",
+  "what": "Moves the view closer or farther",
+  "where": "Navigation bar at the bottom",
+  "menu": "Click it, then drag up or down (Shortcut: mouse wheel)",
+  "version": "Fusion (Dec 2026)",
+  "shot": "navigation-bar.png",
+  "box": [
+   115,
+   10,
+   27,
+   25
+  ]
+ },
+ {
+  "file": "icon-fit.png",
+  "name": "Fit",
+  "what": "Zooms so the whole model fits in the window",
+  "where": "Navigation bar at the bottom",
+  "menu": "Click it (Shortcut: F6)",
+  "version": "Fusion (Dec 2026)",
+  "shot": "navigation-bar.png",
+  "box": [
+   148,
+   10,
+   26,
+   25
+  ]
+ },
+ {
+  "file": "icon-new-setup.png",
+  "name": "New Setup",
+  "what": "Starts a CAM setup: the machine, stock and work zero",
+  "where": "MANUFACTURE → MILLING → SETUP",
+  "menu": "SETUP ▾ → New Setup",
+  "version": "Fusion (Dec 2026)",
+  "shot": "manufacture-toolbar.png",
+  "box": [
+   168,
+   28,
+   44,
+   44
+  ]
+ },
+ {
+  "file": "icon-2d-pocket.png",
+  "name": "2D Pocket",
+  "what": "Makes a toolpath that clears out a pocket or groove",
+  "where": "MANUFACTURE → MILLING → 2D",
+  "menu": "2D ▾ → 2D Pocket",
+  "version": "Fusion (Dec 2026)",
+  "shot": "manufacture-toolbar.png",
+  "box": [
+   343,
+   28,
+   44,
+   44
+  ]
+ },
+ {
+  "file": "icon-finish-sketch.png",
+  "name": "Finish Sketch",
+  "what": "Closes the sketch and goes back to the 3D tools",
+  "where": "SKETCH tab, far right green tick",
+  "menu": "Click FINISH SKETCH",
+  "version": "Fusion (Dec 2026)",
+  "shot": "shots/finish-sketch-toolbar-button.png",
+  "box": [
+   9,
+   14,
+   126,
+   67
+  ]
+ },
+ {
+  "file": "icon-revolve.png",
+  "name": "Revolve",
+  "what": "Spins a sketch profile around an axis to make a round solid",
+  "where": "SOLID tab → CREATE",
+  "menu": "CREATE ▾ → Revolve",
+  "version": "Fusion (Dec 2026)",
+  "shot": "shots/full-window-groove-block-sketch.png",
+  "box": [
+   222,
+   99,
+   46,
+   41
+  ]
+ },
+ {
+  "file": "icon-hole.png",
+  "name": "Hole",
+  "what": "Drills a hole into a face",
+  "where": "SOLID tab → CREATE",
+  "menu": "CREATE ▾ → Hole (Shortcut: H)",
+  "version": "Fusion (Dec 2026)",
+  "shot": "shots/full-window-groove-block-sketch.png",
+  "box": [
+   276,
+   97,
+   46,
+   46
+  ]
+ },
+ {
+  "file": "icon-rectangular-pattern.png",
+  "name": "Rectangular Pattern",
+  "what": "Copies a feature or body in rows and columns",
+  "where": "SOLID tab → CREATE",
+  "menu": "CREATE ▾ → Pattern → Rectangular Pattern",
+  "version": "Fusion (Dec 2026)",
+  "shot": "shots/full-window-groove-block-sketch.png",
+  "box": [
+   329,
+   99,
+   42,
+   42
+  ]
+ },
+ {
+  "file": "icon-create-form.png",
+  "name": "Create Form",
+  "what": "Starts a Form (T-spline) for smooth sculpted shapes",
+  "where": "SOLID tab → CREATE",
+  "menu": "CREATE ▾ → Create Form",
+  "version": "Fusion (Dec 2026)",
+  "shot": "shots/full-window-groove-block-sketch.png",
+  "box": [
+   383,
+   97,
+   46,
+   46
+  ]
+ },
+ {
+  "file": "icon-delete.png",
+  "name": "Delete",
+  "what": "Deletes the selected item",
+  "where": "SOLID tab → MODIFY",
+  "menu": "Select it, then MODIFY ▾ → Delete (Shortcut: Delete key)",
+  "version": "Fusion (Dec 2026)",
+  "shot": "shots/full-window-groove-block-sketch.png",
+  "box": [
+   453,
+   99,
+   42,
+   42
+  ]
+ },
+ {
+  "file": "icon-press-pull.png",
+  "name": "Press Pull",
+  "what": "Pushes or pulls a face to change its size",
+  "where": "SOLID tab → MODIFY",
+  "menu": "MODIFY ▾ → Press Pull (Shortcut: Q)",
+  "version": "Fusion (Dec 2026)",
+  "shot": "shots/full-window-groove-block-sketch.png",
+  "box": [
+   505,
+   96,
+   44,
+   47
+  ]
+ },
+ {
+  "file": "icon-solid-fillet.png",
+  "name": "Fillet (solid)",
+  "what": "Rounds the edges of a body",
+  "where": "SOLID tab → MODIFY",
+  "menu": "MODIFY ▾ → Fillet (Shortcut: F)",
+  "version": "Fusion (Dec 2026)",
+  "shot": "shots/full-window-groove-block-sketch.png",
+  "box": [
+   558,
+   96,
+   47,
+   47
+  ]
+ },
+ {
+  "file": "icon-shell.png",
+  "name": "Shell",
+  "what": "Hollows out a body, leaving walls",
+  "where": "SOLID tab → MODIFY",
+  "menu": "MODIFY ▾ → Shell",
+  "version": "Fusion (Dec 2026)",
+  "shot": "shots/full-window-groove-block-sketch.png",
+  "box": [
+   612,
+   96,
+   46,
+   47
+  ]
+ },
+ {
+  "file": "icon-move-copy.png",
+  "name": "Move/Copy",
+  "what": "Moves or copies bodies and sketches",
+  "where": "SOLID tab → MODIFY",
+  "menu": "MODIFY ▾ → Move/Copy (Shortcut: M)",
+  "version": "Fusion (Dec 2026)",
+  "shot": "shots/full-window-groove-block-sketch.png",
+  "box": [
+   773,
+   97,
+   46,
+   46
+  ]
+ },
+ {
+  "file": "icon-offset-plane.png",
+  "name": "Offset Plane",
+  "what": "Makes a new construction plane a set distance from a face or plane",
+  "where": "SOLID tab → CONSTRUCT",
+  "menu": "CONSTRUCT ▾ → Offset Plane",
+  "version": "Fusion (Dec 2026)",
+  "shot": "shots/full-window-groove-block-sketch.png",
+  "box": [
+   1048,
+   97,
+   44,
+   45
+  ]
+ },
+ {
+  "file": "icon-measure.png",
+  "name": "Measure",
+  "what": "Measures distances and angles",
+  "where": "SOLID tab → INSPECT",
+  "menu": "INSPECT ▾ → Measure (Shortcut: I)",
+  "version": "Fusion (Dec 2026)",
+  "shot": "shots/full-window-groove-block-sketch.png",
+  "box": [
+   1148,
+   106,
+   42,
+   27
+  ]
+ },
+ {
+  "file": "icon-insert-canvas.png",
+  "name": "Canvas",
+  "what": "Puts a picture on a plane to trace over",
+  "where": "SOLID tab → INSERT",
+  "menu": "INSERT ▾ → Canvas",
+  "version": "Fusion (Dec 2026)",
+  "shot": "shots/full-window-groove-block-sketch.png",
+  "box": [
+   1430,
+   98,
+   42,
+   43
+  ]
+ },
+ {
+  "file": "icon-select.png",
+  "name": "Select",
+  "what": "Picks items in the window; the arrow tool",
+  "where": "SOLID tab → SELECT",
+  "menu": "SELECT ▾ → Window Selection",
+  "version": "Fusion (Dec 2026)",
+  "shot": "shots/full-window-groove-block-sketch.png",
+  "box": [
+   1630,
+   96,
+   55,
+   47
+  ]
+ },
+ {
+  "file": "icon-data-panel.png",
+  "name": "Show Data Panel",
+  "what": "Opens the panel of your projects and files",
+  "where": "Top-left quick toolbar",
+  "menu": "Click the grid of squares",
+  "version": "Fusion (Dec 2026)",
+  "shot": "shots/full-window-groove-block-sketch.png",
+  "box": [
+   53,
+   34,
+   24,
+   23
+  ]
+ },
+ {
+  "file": "icon-undo.png",
+  "name": "Undo",
+  "what": "Takes back the last step",
+  "where": "Top-left quick toolbar",
+  "menu": "Click the curved arrow (Shortcut: Ctrl + Z)",
+  "version": "Fusion (Dec 2026)",
+  "shot": "shots/full-window-groove-block-sketch.png",
+  "box": [
+   173,
+   37,
+   40,
+   17
+  ]
+ },
+ {
+  "file": "icon-line.png",
+  "name": "Line",
+  "what": "Draws straight lines between points you click",
+  "where": "SKETCH tab → CREATE",
+  "menu": "CREATE ▾ → Line (Shortcut: L)",
+  "version": "Fusion (Dec 2026)",
+  "shot": "shots/sketch-toolbar.png",
+  "box": [
+   61,
+   37,
+   45,
+   30
+  ]
+ },
+ {
+  "file": "icon-circle.png",
+  "name": "Circle",
+  "what": "Draws a circle from a centre point",
+  "where": "SKETCH tab → CREATE",
+  "menu": "CREATE ▾ → Circle → Center Diameter Circle (Shortcut: C)",
+  "version": "Fusion (Dec 2026)",
+  "shot": "shots/sketch-toolbar.png",
+  "box": [
+   115,
+   29,
+   45,
+   41
+  ]
+ },
+ {
+  "file": "icon-spline.png",
+  "name": "Spline",
+  "what": "Draws a smooth curve through points",
+  "where": "SKETCH tab → CREATE",
+  "menu": "CREATE ▾ → Spline",
+  "version": "Fusion (Dec 2026)",
+  "shot": "shots/sketch-toolbar.png",
+  "box": [
+   169,
+   29,
+   46,
+   41
+  ]
+ },
+ {
+  "file": "icon-mirror.png",
+  "name": "Mirror",
+  "what": "Copies sketch lines across a mirror line",
+  "where": "SKETCH tab → CREATE",
+  "menu": "CREATE ▾ → Mirror",
+  "version": "Fusion (Dec 2026)",
+  "shot": "shots/sketch-toolbar.png",
+  "box": [
+   222,
+   30,
+   44,
+   40
+  ]
+ },
+ {
+  "file": "icon-project.png",
+  "name": "Project",
+  "what": "Copies edges of the body onto the sketch",
+  "where": "SKETCH tab → CREATE",
+  "menu": "CREATE ▾ → Project / Include → Project (Shortcut: P)",
+  "version": "Fusion (Dec 2026)",
+  "shot": "shots/sketch-toolbar.png",
+  "box": [
+   277,
+   36,
+   44,
+   32
+  ]
+ },
+ {
+  "file": "icon-trim.png",
+  "name": "Trim",
+  "what": "Cuts away a piece of a sketch line between crossings",
+  "where": "SKETCH tab → MODIFY",
+  "menu": "MODIFY ▾ → Trim (Shortcut: T)",
+  "version": "Fusion (Dec 2026)",
+  "shot": "shots/sketch-toolbar.png",
+  "box": [
+   397,
+   29,
+   46,
+   41
+  ]
+ },
+ {
+  "file": "icon-fix.png",
+  "name": "Fix/Unfix",
+  "what": "Locks sketch geometry so it cannot move",
+  "where": "SKETCH tab → CONSTRAINTS",
+  "menu": "CONSTRAINTS ▾ → Fix/UnFix",
+  "version": "Fusion (Dec 2026)",
+  "shot": "shots/sketch-toolbar.png",
+  "box": [
+   634,
+   31,
+   29,
+   39
+  ]
+ },
+ {
+  "file": "icon-perpendicular.png",
+  "name": "Perpendicular",
+  "what": "Makes two lines meet at 90°",
+  "where": "SKETCH tab → CONSTRAINTS",
+  "menu": "CONSTRAINTS ▾ → Perpendicular",
+  "version": "Fusion (Dec 2026)",
+  "shot": "shots/sketch-toolbar.png",
+  "box": [
+   680,
+   29,
+   43,
+   41
+  ]
+ },
+ {
+  "file": "icon-tangent.png",
+  "name": "Tangent",
+  "what": "Makes a line or arc touch a curve smoothly",
+  "where": "SKETCH tab → CONSTRAINTS",
+  "menu": "CONSTRAINTS ▾ → Tangent",
+  "version": "Fusion (Dec 2026)",
+  "shot": "shots/sketch-toolbar.png",
+  "box": [
+   734,
+   30,
+   45,
+   40
+  ]
+ },
+ {
+  "file": "icon-equal.png",
+  "name": "Equal",
+  "what": "Makes two lines or circles the same size",
+  "where": "SKETCH tab → CONSTRAINTS",
+  "menu": "CONSTRAINTS ▾ → Equal",
+  "version": "Fusion (Dec 2026)",
+  "shot": "shots/sketch-toolbar.png",
+  "box": [
+   794,
+   40,
+   32,
+   24
+  ]
+ },
+ {
+  "file": "icon-parallel.png",
+  "name": "Parallel",
+  "what": "Makes two lines run side by side",
+  "where": "SKETCH tab → CONSTRAINTS",
+  "menu": "CONSTRAINTS ▾ → Parallel",
+  "version": "Fusion (Dec 2026)",
+  "shot": "shots/sketch-toolbar.png",
+  "box": [
+   846,
+   34,
+   36,
+   36
+  ]
+ },
+ {
+  "file": "icon-midpoint-line.png",
+  "name": "Midpoint Line",
+  "what": "Draws a line out from its middle point",
+  "where": "SKETCH tab → CREATE menu",
+  "menu": "CREATE ▾ → Midpoint Line",
+  "version": "Fusion (Dec 2026)",
+  "shot": "shots/create-menu-rectangle-submenu.png",
+  "box": [
+   10,
+   55,
+   25,
+   22
+  ]
+ },
+ {
+  "file": "icon-ellipse.png",
+  "name": "Ellipse",
+  "what": "Draws an oval",
+  "where": "SKETCH tab → CREATE menu",
+  "menu": "CREATE ▾ → Ellipse",
+  "version": "Fusion (Dec 2026)",
+  "shot": "shots/create-menu-rectangle-submenu.png",
+  "box": [
+   10,
+   182,
+   25,
+   20
+  ]
+ },
+ {
+  "file": "icon-conic-curve.png",
+  "name": "Conic Curve",
+  "what": "Draws a curve between two points with a set bend",
+  "where": "SKETCH tab → CREATE menu",
+  "menu": "CREATE ▾ → Conic Curve",
+  "version": "Fusion (Dec 2026)",
+  "shot": "shots/create-menu-rectangle-submenu.png",
+  "box": [
+   10,
+   254,
+   25,
+   26
+  ]
+ },
+ {
+  "file": "icon-point.png",
+  "name": "Point",
+  "what": "Puts a single sketch point",
+  "where": "SKETCH tab → CREATE menu",
+  "menu": "CREATE ▾ → Point",
+  "version": "Fusion (Dec 2026)",
+  "shot": "shots/create-menu-rectangle-submenu.png",
+  "box": [
+   10,
+   280,
+   25,
+   22
+  ]
+ },
+ {
+  "file": "icon-text.png",
+  "name": "Text",
+  "what": "Adds words to a sketch",
+  "where": "SKETCH tab → CREATE menu",
+  "menu": "CREATE ▾ → Text",
+  "version": "Fusion (Dec 2026)",
+  "shot": "shots/create-menu-rectangle-submenu.png",
+  "box": [
+   12,
+   305,
+   22,
+   22
+  ]
+ },
+ {
+  "file": "icon-circular-pattern.png",
+  "name": "Circular Pattern",
+  "what": "Copies sketch items around a centre point",
+  "where": "SKETCH tab → CREATE menu",
+  "menu": "CREATE ▾ → Circular Pattern",
+  "version": "Fusion (Dec 2026)",
+  "shot": "shots/create-menu-rectangle-submenu.png",
+  "box": [
+   11,
+   356,
+   24,
+   26
+  ]
+ },
+ {
+  "file": "icon-sketch-rectangular-pattern.png",
+  "name": "Rectangular Pattern (sketch)",
+  "what": "Copies sketch items in rows and columns",
+  "where": "SKETCH tab → CREATE menu",
+  "menu": "CREATE ▾ → Rectangular Pattern",
+  "version": "Fusion (Dec 2026)",
+  "shot": "shots/create-menu-rectangle-submenu.png",
+  "box": [
+   11,
+   382,
+   23,
+   23
+  ]
+ },
+ {
+  "file": "icon-derive.png",
+  "name": "Derive",
+  "what": "Brings parts of another design into this one",
+  "where": "SOLID tab → CREATE menu",
+  "menu": "CREATE ▾ → Derive",
+  "version": "Fusion (Dec 2026)",
+  "shot": "shots/solid-create-menu-extrude.png",
+  "box": [
+   6,
+   78,
+   24,
+   22
+  ]
+ },
+ {
+  "file": "icon-automated-modeling.png",
+  "name": "Automated Modeling",
+  "what": "Lets Fusion suggest shapes that join faces",
+  "where": "SOLID tab → CREATE menu",
+  "menu": "CREATE ▾ → Automated Modeling",
+  "version": "Fusion (Dec 2026)",
+  "shot": "shots/solid-create-menu-extrude.png",
+  "box": [
+   6,
+   104,
+   24,
+   24
+  ]
+ },
+ {
+  "file": "icon-sweep.png",
+  "name": "Sweep",
+  "what": "Moves a profile along a path to make a solid",
+  "where": "SOLID tab → CREATE menu",
+  "menu": "CREATE ▾ → Sweep",
+  "version": "Fusion (Dec 2026)",
+  "shot": "shots/solid-create-menu-extrude.png",
+  "box": [
+   6,
+   180,
+   24,
+   23
+  ]
+ },
+ {
+  "file": "icon-start-profile-plane.png",
+  "name": "Start: Profile Plane",
+  "what": "The extrude starts on the sketch plane",
+  "where": "Extrude dialog, Start box",
+  "menu": "Leave Start on Profile Plane",
+  "version": "Fusion (Dec 2026)",
+  "shot": "shots/extrude-cut-dialog-0625.png",
+  "box": [
+   123,
+   111,
+   17,
+   26
+  ]
+ },
+ {
+  "file": "icon-direction-one-side.png",
+  "name": "Direction: One Side",
+  "what": "The extrude goes one way only",
+  "where": "Extrude dialog, Direction box",
+  "menu": "Pick One Side in the Direction list",
+  "version": "Fusion (Dec 2026)",
+  "shot": "shots/extrude-cut-dialog-0625.png",
+  "box": [
+   118,
+   143,
+   28,
+   31
+  ]
+ },
+ {
+  "file": "icon-extent-distance.png",
+  "name": "Extent Type: Distance",
+  "what": "The extrude goes a set distance you type",
+  "where": "Extrude dialog, Extent Type box",
+  "menu": "Pick Distance, then type it in Distance",
+  "version": "Fusion (Dec 2026)",
+  "shot": "shots/extrude-cut-dialog-0625.png",
+  "box": [
+   118,
+   183,
+   27,
+   29
+  ]
+ },
+ {
+  "file": "icon-operation-cut.png",
+  "name": "Operation: Cut",
+  "what": "The extrude cuts material away instead of adding it",
+  "where": "Extrude dialog, Operation box",
+  "menu": "Pick Cut in the Operation list",
+  "version": "Fusion (Dec 2026)",
+  "shot": "shots/extrude-cut-dialog-0625.png",
+  "box": [
+   118,
+   308,
+   24,
+   28
+  ]
+ },
+ {
+  "file": "icon-browser-eye.png",
+  "name": "Show / hide (eye)",
+  "what": "Shows or hides an item in the window",
+  "where": "Browser, left of each item",
+  "menu": "Click the eye",
+  "version": "Fusion (Dec 2026)",
+  "shot": "shots/browser-document-settings-units-mm.png",
+  "box": [
+   55,
+   43,
+   25,
+   17
+  ]
+ },
+ {
+  "file": "icon-browser-hidden-eye.png",
+  "name": "Hidden (eye crossed out)",
+  "what": "This item is hidden; click to show it",
+  "where": "Browser, left of the item",
+  "menu": "Click it to show the item",
+  "version": "Fusion (Dec 2026)",
+  "shot": "shots/browser-document-settings-units-mm.png",
+  "box": [
+   72,
+   192,
+   23,
+   21
+  ]
+ },
+ {
+  "file": "icon-document-settings.png",
+  "name": "Document Settings",
+  "what": "Holds the design's units",
+  "where": "Browser, top of the list",
+  "menu": "Click the arrow beside it to open it",
+  "version": "Fusion (Dec 2026)",
+  "shot": "shots/browser-document-settings-units-mm.png",
+  "box": [
+   70,
+   72,
+   26,
+   22
+  ]
+ },
+ {
+  "file": "icon-units.png",
+  "name": "Units",
+  "what": "Shows the design's units, e.g. mm or in",
+  "where": "Browser → Document Settings",
+  "menu": "Hover over it and click Change Active Units",
+  "version": "Fusion (Dec 2026)",
+  "shot": "shots/browser-document-settings-units-mm.png",
+  "box": [
+   93,
+   101,
+   24,
+   23
+  ]
+ },
+ {
+  "file": "icon-change-active-units.png",
+  "name": "Change Active Units",
+  "what": "Opens the box to switch between mm and inches",
+  "where": "Browser → Document Settings → Units, at the right end when you hover",
+  "menu": "Click the pencil-and-ruler button",
+  "version": "Fusion (Dec 2026)",
+  "shot": "shots/change-active-units-dialog.png",
+  "box": [
+   153,
+   2,
+   27,
+   27
+  ]
+ },
+ {
+  "file": "icon-browser-folder.png",
+  "name": "Folder (Origin, Named Views, Bodies, Sketches)",
+  "what": "A group of items in the Browser",
+  "where": "Browser",
+  "menu": "Click the arrow beside it to open it",
+  "version": "Fusion (Dec 2026)",
+  "shot": "shots/browser-document-settings-units-mm.png",
+  "box": [
+   72,
+   161,
+   23,
+   23
+  ]
+ },
+ {
+  "file": "icon-display-settings.png",
+  "name": "Display Settings",
+  "what": "Changes how the model looks (shaded, edges, visual style)",
+  "where": "Navigation bar at the bottom",
+  "menu": "Click it, then pick a setting",
+  "version": "Fusion (Dec 2026)",
+  "shot": "navigation-bar.png",
+  "box": [
+   190,
+   12,
+   26,
+   24
+  ]
+ },
+ {
+  "file": "icon-grid-snaps.png",
+  "name": "Grid and Snaps",
+  "what": "Turns the grid and snapping on or off",
+  "where": "Navigation bar at the bottom",
+  "menu": "Click it, then tick or untick Layout Grid",
+  "version": "Fusion (Dec 2026)",
+  "shot": "navigation-bar.png",
+  "box": [
+   229,
+   10,
+   22,
+   23
+  ]
+ },
+ {
+  "file": "icon-create-nc-program.png",
+  "name": "Create NC Program",
+  "what": "Turns the setup's toolpaths into a program for the machine",
+  "where": "MANUFACTURE → MILLING → SETUP",
+  "menu": "SETUP ▾ → Create NC Program",
+  "version": "Fusion (Dec 2026)",
+  "shot": "manufacture-toolbar.png",
+  "box": [
+   223,
+   28,
+   40,
+   44
+  ]
+ },
+ {
+  "file": "icon-center-rectangle.png",
+  "name": "Center Rectangle",
+  "what": "Draws a rectangle out from its middle point",
+  "where": "SKETCH tab → CREATE → Rectangle",
+  "menu": "CREATE ▾ → Rectangle → Center Rectangle",
+  "version": "Fusion (Dec 2026)"
+ },
+ {
+  "file": "icon-home.png",
+  "name": "Home (ViewCube)",
+  "what": "Turns the view back to the home angle",
+  "where": "Beside the ViewCube, top right",
+  "menu": "Click the little house",
+  "version": "Fusion (Dec 2026)"
+ },
+ {
+  "file": "icon-post-process.png",
+  "name": "Post Process",
+  "what": "Writes the toolpaths out as a G-code file for the machine",
+  "where": "MANUFACTURE → MILLING → ACTIONS",
+  "menu": "ACTIONS ▾ → Post Process",
+  "version": "Fusion (Dec 2026)"
+ },
+ {
+  "file": "icon-simulate.png",
+  "name": "Simulate",
+  "what": "Plays the toolpath so you can watch the cut",
+  "where": "MANUFACTURE → MILLING → ACTIONS",
+  "menu": "ACTIONS ▾ → Simulate",
+  "version": "Fusion (Dec 2026)"
+ },
+ {
+  "file": "icon-sketch-dimension.png",
+  "name": "Sketch Dimension",
+  "what": "Sets an exact size on a sketch line or circle",
+  "where": "SKETCH tab → CREATE",
+  "menu": "CREATE ▾ → Sketch Dimension (Shortcut: D)",
+  "version": "Fusion (Dec 2026)"
+ },
+ {
+  "file": "icon-tool-library.png",
+  "name": "Tool Library",
+  "what": "Lists the cutters you can pick for a toolpath",
+  "where": "MANUFACTURE → MILLING → MANAGE",
+  "menu": "MANAGE ▾ → Tool Library",
+  "version": "Fusion (Dec 2026)"
+ }
+]

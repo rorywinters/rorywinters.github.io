@@ -430,9 +430,9 @@ The cylinder starts 1 m wide and 1 m tall, so this makes a tower 15 m wide and 1
 | Socket Offset | Z **300** |
 
 1. In the **Content Drawer** ![Content Drawer button](../../assets/unreal/icon-content-drawer.png), open **ThirdPerson → Blueprints** and double-click **BP_ThirdPersonCharacter**.
-2. In the **Components** panel (top-left), click **CameraBoom**.
+2. In the **Components** ![Components panel tab: a C shape](../../assets/unreal/icon-bp-components-tab.png) panel (top-left), click **CameraBoom**.
 3. In **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png), under **Camera**, set **Target Arm Length** and **Socket Offset Z** from the table. The camera moves further back and higher, so you can see over the walls.
-4. Click **Compile** (top-left), then **Save**, and close the Blueprint window.
+4. Click **Compile** ![Compile button: a small grid with a coloured circle (yellow ? = needs compiling, green tick = done)](../../assets/unreal/icon-bp-compile.png) (top-left), then **Save**, and close the Blueprint window.
 
 - [ ] Target Arm Length reads 1000 and Socket Offset Z reads 300
 

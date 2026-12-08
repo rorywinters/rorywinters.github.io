@@ -1,0 +1,362 @@
+[
+ {
+  "file": "icon-play.png",
+  "name": "Play",
+  "what": "Starts the game in the Game view (Play Mode)",
+  "where": "Top middle toolbar",
+  "menu": "Click Play; click it again to stop (Shortcut: Ctrl + P)",
+  "version": "Unity 6 (6000.0.30f1)",
+  "shot": "shots/editor-movecube-script.png",
+  "box": [
+   897,
+   55,
+   42,
+   27
+  ]
+ },
+ {
+  "file": "icon-pause.png",
+  "name": "Pause",
+  "what": "Freezes the game while in Play Mode",
+  "where": "Top middle toolbar, beside Play",
+  "menu": "Click Pause (Shortcut: Ctrl + Shift + P)",
+  "version": "Unity 6 (6000.0.30f1)",
+  "shot": "shots/editor-movecube-script.png",
+  "box": [
+   939,
+   55,
+   42,
+   27
+  ]
+ },
+ {
+  "file": "icon-step.png",
+  "name": "Step",
+  "what": "Moves the paused game forward one frame",
+  "where": "Top middle toolbar, right of Pause",
+  "menu": "Click Step (Shortcut: Ctrl + Alt + P)",
+  "version": "Unity 6 (6000.0.30f1)",
+  "shot": "shots/editor-movecube-script.png",
+  "box": [
+   981,
+   55,
+   42,
+   27
+  ]
+ },
+ {
+  "file": "icon-tab-hierarchy.png",
+  "name": "Hierarchy",
+  "what": "Lists every GameObject in the scene",
+  "where": "Left side of the editor",
+  "menu": "Window → General → Hierarchy (Shortcut: Ctrl + 4)",
+  "version": "Unity 6 (6000.0.30f1)",
+  "shot": "shots/editor-movecube-script.png",
+  "box": [
+   6,
+   98,
+   94,
+   21
+  ]
+ },
+ {
+  "file": "icon-tab-scene.png",
+  "name": "Scene",
+  "what": "The view where you place and move GameObjects",
+  "where": "Middle of the editor, top tabs",
+  "menu": "Window → General → Scene (Shortcut: Ctrl + 1)",
+  "version": "Unity 6 (6000.0.30f1)",
+  "shot": "shots/editor-movecube-script.png",
+  "box": [
+   323,
+   96,
+   70,
+   20
+  ]
+ },
+ {
+  "file": "icon-tab-game.png",
+  "name": "Game",
+  "what": "Shows what the player sees through the camera",
+  "where": "Middle of the editor, beside Scene",
+  "menu": "Window → General → Game (Shortcut: Ctrl + 2)",
+  "version": "Unity 6 (6000.0.30f1)",
+  "shot": "shots/editor-movecube-script.png",
+  "box": [
+   435,
+   98,
+   68,
+   18
+  ]
+ },
+ {
+  "file": "icon-tab-inspector.png",
+  "name": "Inspector",
+  "what": "Shows and changes the selected GameObject's components",
+  "where": "Right side of the editor",
+  "menu": "Window → General → Inspector (Shortcut: Ctrl + 3)",
+  "version": "Unity 6 (6000.0.30f1)",
+  "shot": "shots/editor-movecube-script.png",
+  "box": [
+   1287,
+   98,
+   91,
+   21
+  ]
+ },
+ {
+  "file": "icon-tab-project.png",
+  "name": "Project",
+  "what": "Shows the project's files and folders (Assets)",
+  "where": "Bottom-left of the editor",
+  "menu": "Window → General → Project (Shortcut: Ctrl + 5)",
+  "version": "Unity 6 (6000.0.30f1)",
+  "shot": "shots/editor-movecube-script.png",
+  "box": [
+   4,
+   594,
+   96,
+   26
+  ]
+ },
+ {
+  "file": "icon-tab-console.png",
+  "name": "Console",
+  "what": "Shows messages and errors from your scripts",
+  "where": "Bottom of the editor, beside Project",
+  "menu": "Window → General → Console (Shortcut: Ctrl + Shift + C)",
+  "version": "Unity 6 (6000.0.30f1)",
+  "shot": "shots/editor-movecube-script.png",
+  "box": [
+   126,
+   597,
+   82,
+   20
+  ]
+ },
+ {
+  "file": "icon-hierarchy-add.png",
+  "name": "+ (Hierarchy)",
+  "what": "Adds a new GameObject to the scene",
+  "where": "Hierarchy, top-left",
+  "menu": "Click +, or GameObject menu → 3D Object → Cube",
+  "version": "Unity 6 (6000.0.30f1)",
+  "shot": "shots/editor-movecube-script.png",
+  "box": [
+   2,
+   123,
+   38,
+   24
+  ]
+ },
+ {
+  "file": "icon-project-add.png",
+  "name": "+ (Project)",
+  "what": "Makes a new asset: folder, script, material and more",
+  "where": "Project panel, top-left",
+  "menu": "Click +, or right-click in Assets → Create",
+  "version": "Unity 6 (6000.0.30f1)",
+  "shot": "shots/editor-movecube-script.png",
+  "box": [
+   2,
+   624,
+   36,
+   22
+  ]
+ },
+ {
+  "file": "icon-gameobject.png",
+  "name": "GameObject",
+  "what": "A thing in the scene: camera, light, cube and so on",
+  "where": "Hierarchy, left of each name",
+  "menu": "Click the name to select it",
+  "version": "Unity 6 (6000.0.30f1)",
+  "shot": "shots/editor-movecube-script.png",
+  "box": [
+   70,
+   166,
+   23,
+   23
+  ]
+ },
+ {
+  "file": "icon-script-asset.png",
+  "name": "C# script (MonoBehaviour Script)",
+  "what": "A code file you attach to a GameObject",
+  "where": "Project panel → Assets",
+  "menu": "Assets → Create → MonoBehaviour Script",
+  "version": "Unity 6 (6000.0.30f1)",
+  "shot": "shots/editor-movecube-script.png",
+  "box": [
+   757,
+   688,
+   66,
+   76
+  ]
+ },
+ {
+  "file": "icon-scene-asset.png",
+  "name": "Scene file",
+  "what": "A saved level of the game",
+  "where": "Project panel → Assets → Scenes",
+  "menu": "Double-click it to open the scene",
+  "version": "Unity 6 (6000.0.30f1)",
+  "shot": "shots/editor-movecube-script.png",
+  "box": [
+   568,
+   688,
+   66,
+   77
+  ]
+ },
+ {
+  "file": "icon-tool-hand.png",
+  "name": "View Tool (hand)",
+  "what": "Drags the view around without moving objects",
+  "where": "Scene view, tool strip at the top-left",
+  "menu": "Click it (Shortcut: Q)",
+  "version": "Unity 6 (6000.0.30f1)",
+  "shot": "shots/editor-movecube-script.png",
+  "box": [
+   321,
+   178,
+   48,
+   27
+  ]
+ },
+ {
+  "file": "icon-tool-move.png",
+  "name": "Move Tool",
+  "what": "Moves the selected GameObject with arrows",
+  "where": "Scene view, tool strip",
+  "menu": "Click it (Shortcut: W)",
+  "version": "Unity 6 (6000.0.30f1)",
+  "shot": "shots/editor-movecube-script.png",
+  "box": [
+   321,
+   205,
+   48,
+   26
+  ]
+ },
+ {
+  "file": "icon-tool-rotate.png",
+  "name": "Rotate Tool",
+  "what": "Turns the selected GameObject",
+  "where": "Scene view, tool strip",
+  "menu": "Click it (Shortcut: E)",
+  "version": "Unity 6 (6000.0.30f1)",
+  "shot": "shots/editor-movecube-script.png",
+  "box": [
+   321,
+   231,
+   48,
+   26
+  ]
+ },
+ {
+  "file": "icon-tool-scale.png",
+  "name": "Scale Tool",
+  "what": "Resizes the selected GameObject",
+  "where": "Scene view, tool strip",
+  "menu": "Click it (Shortcut: R)",
+  "version": "Unity 6 (6000.0.30f1)",
+  "shot": "shots/editor-movecube-script.png",
+  "box": [
+   321,
+   257,
+   48,
+   26
+  ]
+ },
+ {
+  "file": "icon-tool-rect.png",
+  "name": "Rect Tool",
+  "what": "Moves and resizes flat things such as UI",
+  "where": "Scene view, tool strip",
+  "menu": "Click it (Shortcut: T)",
+  "version": "Unity 6 (6000.0.30f1)",
+  "shot": "shots/editor-movecube-script.png",
+  "box": [
+   321,
+   283,
+   48,
+   26
+  ]
+ },
+ {
+  "file": "icon-tool-transform.png",
+  "name": "Transform Tool",
+  "what": "Move, rotate and scale in one tool",
+  "where": "Scene view, tool strip",
+  "menu": "Click it (Shortcut: Y)",
+  "version": "Unity 6 (6000.0.30f1)",
+  "shot": "shots/editor-movecube-script.png",
+  "box": [
+   321,
+   309,
+   48,
+   27
+  ]
+ },
+ {
+  "file": "icon-layout.png",
+  "name": "Layout",
+  "what": "Changes or resets the window layout",
+  "where": "Top right of the editor",
+  "menu": "Window → Layouts → Default",
+  "version": "Unity 6 (6000.0.30f1)",
+  "shot": "shots/editor-movecube-script.png",
+  "box": [
+   1806,
+   58,
+   94,
+   22
+  ]
+ },
+ {
+  "file": "icon-hub-install-editor.png",
+  "name": "Install Editor",
+  "what": "Downloads a Unity Editor version",
+  "where": "Unity Hub → Installs, top right",
+  "menu": "Click Install Editor, then pick the version",
+  "version": "Unity 6 (6000.0.30f1)",
+  "shot": "shots/hub-installs-list.png",
+  "box": [
+   1748,
+   128,
+   134,
+   40
+  ]
+ },
+ {
+  "file": "icon-hub-projects.png",
+  "name": "Projects (Hub)",
+  "what": "Lists your Unity projects and the New project button",
+  "where": "Unity Hub, left side",
+  "menu": "Click Projects",
+  "version": "Unity 6 (6000.0.30f1)",
+  "shot": "shots/hub-installs-list.png",
+  "box": [
+   25,
+   218,
+   105,
+   25
+  ]
+ },
+ {
+  "file": "icon-hub-installs.png",
+  "name": "Installs (Hub)",
+  "what": "Lists the Unity Editor versions on this computer",
+  "where": "Unity Hub, left side",
+  "menu": "Click Installs",
+  "version": "Unity 6 (6000.0.30f1)",
+  "shot": "shots/hub-installs-list.png",
+  "box": [
+   26,
+   312,
+   95,
+   25
+  ]
+ }
+]

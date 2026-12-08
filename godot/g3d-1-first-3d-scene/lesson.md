@@ -26,7 +26,7 @@ You build your first **3D** scene: a floor, a red box, a sun, a sky and a camera
 
 | Word | Meaning |
 | --- | --- |
-| **Node3D** | The basic 3D node. Its root is the top of a 3D scene. |
+| **Node3D** ![Node3D icon: a red circle](../../assets/godot/icon-node-3d.png) | The basic 3D node. Its root is the top of a 3D scene. |
 | **MeshInstance3D** | A node that shows a 3D shape (a **mesh**), like a box or a plane. |
 | **Material** | The look of a surface: its colour, shine and roughness. |
 | **DirectionalLight3D** | A light like the sun: it lights everything from one direction. |
@@ -77,7 +77,7 @@ Snowman | 3 SphereMesh · 0.6 · 0.45 · 0.3 radius | White · orange cone nose
 | Frame the selected node | Press **F** |
 
 1. Open **MyFirst2D**. Choose **Scene → New Scene**. In the **Scene** dock, click **3D Scene**. The main screen switches to **3D**.
-2. Rename **Node3D** to `World` and save as `world.tscn`.
+2. Rename **Node3D** ![Node3D icon: a red circle](../../assets/godot/icon-node-3d.png) to `World` and save as `world.tscn`.
 3. Hold the right mouse button in the viewport and press **W**, **A**, **S** and **D** to fly around. The red, green and blue lines are the **X**, **Y** and **Z** axes. **Y** (green) points up.
 
 - [ ] **world.tscn** is open with **World** as the root

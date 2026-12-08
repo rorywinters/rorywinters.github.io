@@ -5,7 +5,7 @@ foldintro: yes
 video: https://youtu.be/1ucWcDm7xb8
 blurb: Turn an outline picture of a chess pawn into an SVG, fit it inside a 25 × 50 mm box in Fusion, draw an axis line down its middle and Revolve half of it into a solid pawn. Give it a shiny metal look. First of the chess piece lessons. About one class period.
 ---
-You make a 3D chess pawn from a flat picture. You turn an outline picture into an SVG, fit it in a 25 × 50 mm box in Fusion, and spin half of it around a centre line with **Revolve**, the way a lathe turns wood. Then you give it a shiny metal look. These steps are for the current version of Autodesk Fusion on Windows 11 (the video calls it Fusion 360, its old name). Every part has a ▶ link that jumps the video to that step.
+You make a 3D chess pawn from a flat picture. You turn an outline picture into an SVG, fit it in a 25 × 50 mm box in Fusion, and spin half of it around a centre line with **Revolve** ![Revolve icon: a blue arc with a curved arrow](../../assets/fusion/icon-revolve.png), the way a lathe turns wood. Then you give it a shiny metal look. These steps are for the current version of Autodesk Fusion on Windows 11 (the video calls it Fusion 360, its old name). Every part has a ▶ link that jumps the video to that step.
 
 **The chess piece series:** 1 Pawn (this lesson) · [2 Castle](../chess-castle/) · [3 Knight](../chess-knight/)
 
@@ -30,7 +30,7 @@ You make a 3D chess pawn from a flat picture. You turn an outline picture into a
 | --- | --- |
 | **PNG** | A picture file made of pixels (tiny coloured squares). It goes blocky when you make it bigger. |
 | **SVG** (scalable vector graphic) | A picture file made of lines and curves, so it stays sharp at any size. Fusion can use its lines as sketch lines. Remember it as "super very good". |
-| **Revolve** | Spin a flat sketch shape around a line to make a round 3D part, like a vase on a pottery wheel. |
+| **Revolve** ![Revolve icon: a blue arc with a curved arrow](../../assets/fusion/icon-revolve.png) | Spin a flat sketch shape around a line to make a round 3D part, like a vase on a pottery wheel. |
 | **Axis** | The line a shape spins around. |
 | **Profile** | A closed area in a sketch that Fusion can turn into 3D. It turns blue when you point at it. |
 | **Window selection** | Dragging a box to select. Left to right picks only what is fully inside; right to left also picks anything the box touches. |
@@ -57,7 +57,7 @@ The **box size** (25 × 50 mm) in 1B is amber: a bigger pawn takes much longer t
 | **SKETCH** tab | Fusion: toolbar, opens on its own while you sketch. CREATE ▾ → Rectangle → Center Rectangle ![Center Rectangle icon: a grey rectangle with a blue dot in the middle](../../assets/fusion/icon-center-rectangle.png) · CREATE ▾ → Line (shortcut L) |
 | **INSERT ▾** menu | Fusion: toolbar, to the right of CREATE and MODIFY. Has **Insert SVG** |
 | **Finish Sketch** ![Finish Sketch icon: a green circle with a white tick](../../assets/fusion/icon-finish-sketch.png) | Fusion: green tick at the right end of the SKETCH tab |
-| **Revolve** | Fusion: SOLID tab, CREATE ▾ menu, under Extrude |
+| **Revolve** ![Revolve icon: a blue arc with a curved arrow](../../assets/fusion/icon-revolve.png) | Fusion: SOLID tab, CREATE ▾ menu, under Extrude |
 | **Browser** | Fusion: left side, under the toolbar. Bodies and Sketches folders |
 | **Workspace switcher** (DESIGN ▾ / RENDER) | Fusion: far left of the toolbar |
 | **ViewCube** and **Home** ![Home icon: a small white house](../../assets/fusion/icon-home.png) | Fusion: top-right corner of the canvas. The Home button shows only when the mouse is near the ViewCube |
@@ -244,7 +244,7 @@ The box has done its job: it set the size.
 | End | Below the bottom of the pawn |
 | Angle | 90° (straight up and down) |
 
-1. Open **CREATE ▾** and choose **Line** (shortcut **L**).
+1. Open **CREATE ▾** and choose **Line** ![Line icon: a dashed line ending in an arc](../../assets/fusion/icon-line.png) (shortcut **L**).
 2. Click a point on the green axis line a little **above** the top of the pawn.
 3. Move the mouse straight down past the bottom of the pawn. Watch the angle box: it should say **90°**, and a small upright mark shows the line is vertical. The length doesn't matter. Drawing past both ends makes it easy to see.
 4. Click to end the line, then press **Esc** twice to put the tool down. A straight line now runs down the middle of the pawn and cuts it into a left half and a right half.
@@ -261,7 +261,7 @@ The box has done its job: it set the size.
 | Operation | New Body |
 
 1. Click **Finish Sketch** ![Finish Sketch icon: a green circle with a white tick](../../assets/fusion/icon-finish-sketch.png). The toolbar goes back to the **SOLID** tab.
-2. Open **CREATE ▾** and choose **Revolve**. The **Revolve** box opens on the right with **Profile** waiting.
+2. Open **CREATE ▾** and choose **Revolve** ![Revolve icon: a blue arc with a curved arrow](../../assets/fusion/icon-revolve.png). The **Revolve** ![Revolve icon: a blue arc with a curved arrow](../../assets/fusion/icon-revolve.png) box opens on the right with **Profile** waiting.
 3. Click inside the **left half** of the pawn. That piece turns blue. The SVG outline has two lines, an outer one and an inner one, so the left half is split into a few pieces. Click **every piece** in the left half, including the thin strip between the two outlines. If you leave a piece out, the pawn comes out hollow inside.
 4. Click **Select** beside **Axis**, then click the line you drew. A see-through orange pawn appears, spun all the way round.
 5. Click **OK**. A solid grey pawn appears. **Body1** shows in the **Browser** under **Bodies**.

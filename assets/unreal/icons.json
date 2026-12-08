@@ -1,0 +1,1438 @@
+[
+ {
+  "file": "icon-add-animation-blueprint.png",
+  "name": "Animation Blueprint",
+  "what": "Makes a Blueprint that controls a character's animations",
+  "where": "Content Browser / Content Drawer → + Add menu",
+  "menu": "+ Add → Animation → Animation Blueprint",
+  "version": "Unreal Engine 5",
+  "shot": "content-drawer-add-menu.png"
+ },
+ {
+  "file": "icon-add-blueprint-class.png",
+  "name": "Blueprint Class",
+  "what": "Makes a new Blueprint (an Actor, Pawn or Character with its own graph)",
+  "where": "Content Browser / Content Drawer → + Add menu",
+  "menu": "+ Add → Blueprint Class",
+  "version": "Unreal Engine 5",
+  "shot": "content-drawer-add-menu.png"
+ },
+ {
+  "file": "icon-add-bp-function-library.png",
+  "name": "Blueprint Function Library",
+  "what": "Makes a set of functions any Blueprint can use",
+  "where": "Content Browser / Content Drawer → + Add menu",
+  "menu": "+ Add → Blueprint → Blueprint Function Library",
+  "version": "Unreal Engine 5",
+  "shot": "content-drawer-add-blueprint-menu.png"
+ },
+ {
+  "file": "icon-add-bp-interface.png",
+  "name": "Blueprint Interface",
+  "what": "Makes a list of functions Blueprints can share",
+  "where": "Content Browser / Content Drawer → + Add menu",
+  "menu": "+ Add → Blueprint → Blueprint Interface",
+  "version": "Unreal Engine 5",
+  "shot": "content-drawer-add-blueprint-menu.png"
+ },
+ {
+  "file": "icon-add-bp-macro-library.png",
+  "name": "Blueprint Macro Library",
+  "what": "Makes a set of reusable node groups",
+  "where": "Content Browser / Content Drawer → + Add menu",
+  "menu": "+ Add → Blueprint → Blueprint Macro Library",
+  "version": "Unreal Engine 5",
+  "shot": "content-drawer-add-blueprint-menu.png"
+ },
+ {
+  "file": "icon-add-editor-utility-blueprint.png",
+  "name": "Editor Utility Blueprint",
+  "what": "Makes a Blueprint that runs tools inside the editor",
+  "where": "Content Browser / Content Drawer → + Add menu",
+  "menu": "+ Add → Editor Utilities → Editor Utility Blueprint",
+  "version": "Unreal Engine 5",
+  "shot": "content-drawer-add-menu.png"
+ },
+ {
+  "file": "icon-add-editor-utility-widget.png",
+  "name": "Editor Utility Widget",
+  "what": "Makes a panel of buttons for editor tools",
+  "where": "Content Browser / Content Drawer → + Add menu",
+  "menu": "+ Add → Editor Utilities → Editor Utility Widget",
+  "version": "Unreal Engine 5",
+  "shot": "content-drawer-add-menu.png"
+ },
+ {
+  "file": "icon-add-enumeration.png",
+  "name": "Enumeration",
+  "what": "Makes a list of named choices (e.g. Easy, Normal, Hard)",
+  "where": "Content Browser / Content Drawer → + Add menu",
+  "menu": "+ Add → Blueprint → Enumeration",
+  "version": "Unreal Engine 5",
+  "shot": "content-drawer-add-blueprint-menu.png"
+ },
+ {
+  "file": "icon-add-fab.png",
+  "name": "Add Fab Content",
+  "what": "Opens Fab to bring in free and paid models",
+  "where": "Content Browser / Content Drawer → + Add menu",
+  "menu": "+ Add → Add Fab Content",
+  "version": "Unreal Engine 5",
+  "shot": "content-drawer-add-menu.png"
+ },
+ {
+  "file": "icon-add-feature-pack.png",
+  "name": "Add Feature or Content Pack",
+  "what": "Adds a starter pack such as Third Person to the project",
+  "where": "Content Browser / Content Drawer → + Add menu",
+  "menu": "+ Add → Add Feature or Content Pack",
+  "version": "Unreal Engine 5",
+  "shot": "content-drawer-add-menu.png"
+ },
+ {
+  "file": "icon-add-import-to-folder.png",
+  "name": "Import to (folder)",
+  "what": "Brings a file (FBX, PNG...) into the open folder",
+  "where": "Content Browser / Content Drawer → + Add menu",
+  "menu": "+ Add → Import to /Game/...",
+  "version": "Unreal Engine 5",
+  "shot": "content-drawer-add-menu.png"
+ },
+ {
+  "file": "icon-add-level-sequence.png",
+  "name": "Level Sequence",
+  "what": "Makes a timeline for cut-scenes and camera moves",
+  "where": "Content Browser / Content Drawer → + Add menu",
+  "menu": "+ Add → Cinematics → Level Sequence",
+  "version": "Unreal Engine 5",
+  "shot": "content-drawer-add-menu.png"
+ },
+ {
+  "file": "icon-add-level.png",
+  "name": "Level",
+  "what": "Makes a new empty level (map)",
+  "where": "Content Browser / Content Drawer → + Add menu",
+  "menu": "+ Add → Level",
+  "version": "Unreal Engine 5",
+  "shot": "content-drawer-add-menu.png"
+ },
+ {
+  "file": "icon-add-material-instance.png",
+  "name": "Material Instance",
+  "what": "Makes a copy of a material whose colours you can change without rebuilding it",
+  "where": "Content Browser / Content Drawer → + Add menu",
+  "menu": "+ Add → Material Instance, or right-click a material → Create Material Instance",
+  "version": "Unreal Engine 5",
+  "shot": "content-drawer-add-menu.png"
+ },
+ {
+  "file": "icon-add-material.png",
+  "name": "Material",
+  "what": "Makes a new material (the colour and surface of an object)",
+  "where": "Content Browser / Content Drawer → + Add menu",
+  "menu": "+ Add → Material",
+  "version": "Unreal Engine 5",
+  "shot": "content-drawer-add-menu.png"
+ },
+ {
+  "file": "icon-add-new-folder.png",
+  "name": "New Folder",
+  "what": "Makes a new folder in the Content Browser",
+  "where": "Content Browser / Content Drawer → + Add menu",
+  "menu": "+ Add → New Folder",
+  "version": "Unreal Engine 5",
+  "shot": "content-drawer-add-menu.png"
+ },
+ {
+  "file": "icon-add-niagara-system.png",
+  "name": "Niagara System",
+  "what": "Makes a particle effect (sparks, smoke, fire)",
+  "where": "Content Browser / Content Drawer → + Add menu",
+  "menu": "+ Add → FX → Niagara System",
+  "version": "Unreal Engine 5",
+  "shot": "content-drawer-add-menu.png"
+ },
+ {
+  "file": "icon-add-structure.png",
+  "name": "Structure",
+  "what": "Makes a group of variables kept together",
+  "where": "Content Browser / Content Drawer → + Add menu",
+  "menu": "+ Add → Blueprint → Structure",
+  "version": "Unreal Engine 5",
+  "shot": "content-drawer-add-blueprint-menu.png"
+ },
+ {
+  "file": "icon-camera-speed.png",
+  "name": "Camera Speed",
+  "what": "Sets how fast the viewport camera flies when you hold right-click and use W A S D",
+  "where": "Viewport toolbar, top right of the level viewport",
+  "menu": "Click it and drag the slider",
+  "version": "Unreal Engine 5",
+  "shot": "shots/editor-cube-move-level.png"
+ },
+ {
+  "file": "icon-cd-add.png",
+  "name": "+ Add",
+  "what": "Opens the Add menu to make folders, Blueprints, materials and levels",
+  "where": "Top left of the Content Browser / Content Drawer",
+  "menu": "Click + Add",
+  "version": "Unreal Engine 5",
+  "shot": "content-drawer.png"
+ },
+ {
+  "file": "icon-cd-fab.png",
+  "name": "Fab",
+  "what": "Opens Fab to bring in models",
+  "where": "Content Browser toolbar",
+  "menu": "Click Fab",
+  "version": "Unreal Engine 5",
+  "shot": "content-drawer.png"
+ },
+ {
+  "file": "icon-cd-import.png",
+  "name": "Import",
+  "what": "Brings files (FBX, PNG, WAV...) into the project",
+  "where": "Content Browser toolbar, beside + Add",
+  "menu": "Click Import",
+  "version": "Unreal Engine 5",
+  "shot": "content-drawer.png"
+ },
+ {
+  "file": "icon-cd-save-all.png",
+  "name": "Save All",
+  "what": "Saves every changed file in the project",
+  "where": "Content Browser toolbar",
+  "menu": "Click Save All (Shortcut: Ctrl+Shift+S)",
+  "version": "Unreal Engine 5",
+  "shot": "content-drawer.png"
+ },
+ {
+  "file": "icon-content-drawer.png",
+  "name": "Content Drawer",
+  "what": "Opens the Content Browser from the bottom of the screen",
+  "where": "Status bar, bottom left of the editor",
+  "menu": "Click it (Shortcut: Ctrl+Space)",
+  "version": "Unreal Engine 5",
+  "shot": "shots/editor-cube-move-level.png"
+ },
+ {
+  "file": "icon-details-tab.png",
+  "name": "Details",
+  "what": "Shows the settings of the selected object: Location, Rotation, Scale, material",
+  "where": "Right side of the editor, under the Outliner",
+  "menu": "Window → Details",
+  "version": "Unreal Engine 5",
+  "shot": "details-panel.png"
+ },
+ {
+  "file": "icon-file-new-level.png",
+  "name": "New Level",
+  "what": "Makes a new level",
+  "where": "File menu",
+  "menu": "File → New Level (Shortcut: Ctrl+N)",
+  "version": "Unreal Engine 5",
+  "shot": "file-menu.png"
+ },
+ {
+  "file": "icon-file-new-project.png",
+  "name": "New Project",
+  "what": "Starts a new project",
+  "where": "File menu",
+  "menu": "File → New Project",
+  "version": "Unreal Engine 5",
+  "shot": "file-menu.png"
+ },
+ {
+  "file": "icon-file-open-level.png",
+  "name": "Open Level",
+  "what": "Opens another level in this project",
+  "where": "File menu",
+  "menu": "File → Open Level (Shortcut: Ctrl+O)",
+  "version": "Unreal Engine 5",
+  "shot": "file-menu.png"
+ },
+ {
+  "file": "icon-file-open-project.png",
+  "name": "Open Project",
+  "what": "Opens a different project",
+  "where": "File menu",
+  "menu": "File → Open Project",
+  "version": "Unreal Engine 5",
+  "shot": "file-menu.png"
+ },
+ {
+  "file": "icon-file-save-all.png",
+  "name": "Save All",
+  "what": "Saves the level and every changed file",
+  "where": "File menu",
+  "menu": "File → Save All (Shortcut: Ctrl+Shift+S)",
+  "version": "Unreal Engine 5",
+  "shot": "file-menu.png"
+ },
+ {
+  "file": "icon-file-save-current-level.png",
+  "name": "Save Current Level",
+  "what": "Saves the level you are working on",
+  "where": "File menu",
+  "menu": "File → Save Current Level (Shortcut: Ctrl+S)",
+  "version": "Unreal Engine 5",
+  "shot": "file-menu.png"
+ },
+ {
+  "file": "icon-import-content-import.png",
+  "name": "Import (blue)",
+  "what": "Finishes the import with the settings shown",
+  "where": "Bottom right of the Import Content window",
+  "menu": "Click Import",
+  "version": "Unreal Engine 5",
+  "shot": "shots/import-content-window.png"
+ },
+ {
+  "file": "icon-import-tab-all.png",
+  "name": "All",
+  "what": "Shows every import setting at once",
+  "where": "Top of the Import Content settings",
+  "menu": "Click All",
+  "version": "Unreal Engine 5",
+  "shot": "shots/import-content-window.png"
+ },
+ {
+  "file": "icon-landscape-create.png",
+  "name": "Create",
+  "what": "Builds the new landscape with the settings shown",
+  "where": "Bottom of the New Landscape panel",
+  "menu": "Click Create",
+  "version": "Unreal Engine 5",
+  "shot": "shots/landscape-mode-new-landscape.png"
+ },
+ {
+  "file": "icon-landscape-mode.png",
+  "name": "Landscape mode",
+  "what": "Switches to tools for making and shaping ground",
+  "where": "Selection Mode menu",
+  "menu": "Selection Mode → Landscape (Shortcut: Shift+2)",
+  "version": "Unreal Engine 5",
+  "shot": "shots/landscape-mode-new-landscape.png"
+ },
+ {
+  "file": "icon-landscape-new.png",
+  "name": "New (Landscape)",
+  "what": "Starts a new landscape",
+  "where": "Landscape mode, Manage tab",
+  "menu": "Selection Mode → Landscape → Manage → New",
+  "version": "Unreal Engine 5",
+  "shot": "shots/landscape-mode-new-landscape.png"
+ },
+ {
+  "file": "icon-outliner-player-start.png",
+  "name": "Player Start",
+  "what": "Where the player appears when you press Play",
+  "where": "Outliner list, and Quick Add → Basic",
+  "menu": "Quick Add → Basic → Player Start",
+  "version": "Unreal Engine 5",
+  "shot": "outliner.png"
+ },
+ {
+  "file": "icon-outliner-tab.png",
+  "name": "Outliner",
+  "what": "Lists every object in the level",
+  "where": "Top right of the editor",
+  "menu": "Window → Outliner",
+  "version": "Unreal Engine 5",
+  "shot": "outliner.png"
+ },
+ {
+  "file": "icon-pb-my-projects.png",
+  "name": "My Projects",
+  "what": "Lists the projects already made",
+  "where": "Project Browser, left side",
+  "menu": "Click My Projects",
+  "version": "Unreal Engine 5",
+  "shot": "shots/project-browser-home.png"
+ },
+ {
+  "file": "icon-pb-new-project.png",
+  "name": "New Project",
+  "what": "Starts a new project from a template",
+  "where": "Project Browser, left side",
+  "menu": "Click New Project",
+  "version": "Unreal Engine 5",
+  "shot": "shots/project-browser-home.png"
+ },
+ {
+  "file": "icon-pie-eject.png",
+  "name": "Eject",
+  "what": "While playing, frees the mouse so you can select things in the level",
+  "where": "Play toolbar, top of the editor (while playing)",
+  "menu": "Click it (Shortcut: F8)",
+  "version": "Unreal Engine 5",
+  "shot": "shots/play-toolbar.png"
+ },
+ {
+  "file": "icon-pie-frame-advance.png",
+  "name": "Advance Frame",
+  "what": "Moves the paused game forward one frame",
+  "where": "Play toolbar, top of the editor (while playing)",
+  "menu": "Click it",
+  "version": "Unreal Engine 5",
+  "shot": "shots/play-toolbar.png"
+ },
+ {
+  "file": "icon-pie-play-options.png",
+  "name": "Play options (⋮)",
+  "what": "Chooses how Play starts: viewport, new window, number of players",
+  "where": "Play toolbar, right of the Play buttons",
+  "menu": "Click ⋮",
+  "version": "Unreal Engine 5",
+  "shot": "shots/play-toolbar.png"
+ },
+ {
+  "file": "icon-pie-play.png",
+  "name": "Play",
+  "what": "Starts the game in the viewport",
+  "where": "Play toolbar, top middle of the editor",
+  "menu": "Click Play (Shortcut: Alt+P)",
+  "version": "Unreal Engine 5",
+  "shot": "shots/play-toolbar.png"
+ },
+ {
+  "file": "icon-pie-stop.png",
+  "name": "Stop",
+  "what": "Stops the game and goes back to editing",
+  "where": "Play toolbar, top middle of the editor (while playing)",
+  "menu": "Click Stop (Shortcut: Esc)",
+  "version": "Unreal Engine 5",
+  "shot": "shots/play-toolbar.png"
+ },
+ {
+  "file": "icon-place-actor.png",
+  "name": "Actor",
+  "what": "Places an empty Actor",
+  "where": "Quick Add → Basic",
+  "menu": "Quick Add → Basic → Actor",
+  "version": "Unreal Engine 5",
+  "shot": "place-actors-basic.png"
+ },
+ {
+  "file": "icon-place-cat-basic.png",
+  "name": "Basic",
+  "what": "Shows the basic things to place: Actor, Character, Pawn, Player Start",
+  "where": "Place Actors panel, left column",
+  "menu": "Click Basic",
+  "version": "Unreal Engine 5",
+  "shot": "place-actors-categories.png"
+ },
+ {
+  "file": "icon-place-cat-cine.png",
+  "name": "Cinematic",
+  "what": "Shows cameras and sequences to place",
+  "where": "Place Actors panel, left column",
+  "menu": "Click Cinematic",
+  "version": "Unreal Engine 5",
+  "shot": "place-actors-categories.png"
+ },
+ {
+  "file": "icon-place-cat-favorites.png",
+  "name": "Favorites",
+  "what": "Shows the things you starred",
+  "where": "Place Actors panel, left column",
+  "menu": "Click Favorites",
+  "version": "Unreal Engine 5",
+  "shot": "place-actors-categories.png"
+ },
+ {
+  "file": "icon-place-cat-geometry.png",
+  "name": "Geometry",
+  "what": "Shows brush shapes (box, cylinder, stairs)",
+  "where": "Place Actors panel, left column",
+  "menu": "Click Geometry",
+  "version": "Unreal Engine 5",
+  "shot": "place-actors-categories.png"
+ },
+ {
+  "file": "icon-place-cat-lights.png",
+  "name": "Lights",
+  "what": "Shows lights to place",
+  "where": "Place Actors panel, left column",
+  "menu": "Click Lights",
+  "version": "Unreal Engine 5",
+  "shot": "place-actors-categories.png"
+ },
+ {
+  "file": "icon-place-cat-media.png",
+  "name": "Media",
+  "what": "Shows video screens to place",
+  "where": "Place Actors panel, left column",
+  "menu": "Click Media",
+  "version": "Unreal Engine 5",
+  "shot": "place-actors-categories.png"
+ },
+ {
+  "file": "icon-place-cat-recent.png",
+  "name": "Recent",
+  "what": "Shows what you placed lately",
+  "where": "Place Actors panel, left column",
+  "menu": "Click Recent",
+  "version": "Unreal Engine 5",
+  "shot": "place-actors-categories.png"
+ },
+ {
+  "file": "icon-place-cat-shapes.png",
+  "name": "Shapes",
+  "what": "Shows Cube, Sphere, Cylinder, Cone and Plane",
+  "where": "Place Actors panel, left column",
+  "menu": "Click Shapes",
+  "version": "Unreal Engine 5",
+  "shot": "place-actors-categories.png"
+ },
+ {
+  "file": "icon-place-cat-vfx.png",
+  "name": "Visual Effects",
+  "what": "Shows fog, post-process and particle effects",
+  "where": "Place Actors panel, left column",
+  "menu": "Click VFX",
+  "version": "Unreal Engine 5",
+  "shot": "place-actors-categories.png"
+ },
+ {
+  "file": "icon-place-character.png",
+  "name": "Character",
+  "what": "Places a character that can walk and jump",
+  "where": "Quick Add → Basic",
+  "menu": "Quick Add → Basic → Character",
+  "version": "Unreal Engine 5",
+  "shot": "place-actors-basic.png"
+ },
+ {
+  "file": "icon-place-pawn.png",
+  "name": "Pawn",
+  "what": "Places a pawn the player can control",
+  "where": "Quick Add → Basic",
+  "menu": "Quick Add → Basic → Pawn",
+  "version": "Unreal Engine 5",
+  "shot": "place-actors-basic.png"
+ },
+ {
+  "file": "icon-place-player-start.png",
+  "name": "Player Start",
+  "what": "Places where the player starts",
+  "where": "Quick Add → Basic",
+  "menu": "Quick Add → Basic → Player Start",
+  "version": "Unreal Engine 5",
+  "shot": "place-actors-basic.png"
+ },
+ {
+  "file": "icon-place-point-light.png",
+  "name": "Point Light",
+  "what": "Places a light that shines in every direction, like a bulb",
+  "where": "Quick Add → Lights",
+  "menu": "Quick Add → Lights → Point Light",
+  "version": "Unreal Engine 5",
+  "shot": "place-actors-basic.png"
+ },
+ {
+  "file": "icon-place-trigger-box.png",
+  "name": "Trigger Box",
+  "what": "Places an invisible box that fires an event when something enters",
+  "where": "Quick Add → Basic",
+  "menu": "Quick Add → Basic → Box Trigger",
+  "version": "Unreal Engine 5",
+  "shot": "place-actors-basic.png"
+ },
+ {
+  "file": "icon-place-trigger-sphere.png",
+  "name": "Trigger Sphere",
+  "what": "Places an invisible ball that fires an event when something enters",
+  "where": "Quick Add → Basic",
+  "menu": "Quick Add → Basic → Sphere Trigger",
+  "version": "Unreal Engine 5",
+  "shot": "place-actors-basic.png"
+ },
+ {
+  "file": "icon-quick-add.png",
+  "name": "Quick Add",
+  "what": "Adds shapes, lights and actors to the level",
+  "where": "Main toolbar, top of the editor",
+  "menu": "Click it",
+  "version": "Unreal Engine 5",
+  "shot": "shots/main-toolbar-quick-add.png"
+ },
+ {
+  "file": "icon-selection-mode.png",
+  "name": "Selection Mode",
+  "what": "Switches between Selection, Landscape, Foliage, Modeling and other modes",
+  "where": "Main toolbar, top left",
+  "menu": "Click it",
+  "version": "Unreal Engine 5"
+ },
+ {
+  "file": "icon-tools-find-in-blueprints.png",
+  "name": "Find in Blueprints",
+  "what": "Searches every Blueprint for a name",
+  "where": "Tools menu",
+  "menu": "Tools → Find in Blueprints",
+  "version": "Unreal Engine 5",
+  "shot": "tools-menu.png"
+ },
+ {
+  "file": "icon-tools-new-cpp-class.png",
+  "name": "New C++ Class",
+  "what": "Makes a new C++ class",
+  "where": "Tools menu",
+  "menu": "Tools → New C++ Class",
+  "version": "Unreal Engine 5",
+  "shot": "tools-menu.png"
+ },
+ {
+  "file": "icon-vp-gear.png",
+  "name": "Viewport options (gear)",
+  "what": "Settings for the viewport: field of view, realtime, screen percentage",
+  "where": "Viewport toolbar, top left of the level viewport",
+  "menu": "Click the gear",
+  "version": "Unreal Engine 5",
+  "shot": "viewport-toolbar.png"
+ },
+ {
+  "file": "icon-vp-grid-snap.png",
+  "name": "Grid snap",
+  "what": "Makes the Move tool jump in steps (e.g. 10)",
+  "where": "Viewport toolbar, top right",
+  "menu": "Click the blue grid to turn it on, the number to change it",
+  "version": "Unreal Engine 5",
+  "shot": "viewport-toolbar.png"
+ },
+ {
+  "file": "icon-vp-layout.png",
+  "name": "Viewport layout",
+  "what": "Splits the viewport into 1, 2, 3 or 4 views",
+  "where": "Viewport toolbar, top right",
+  "menu": "Click it",
+  "version": "Unreal Engine 5",
+  "shot": "viewport-toolbar.png"
+ },
+ {
+  "file": "icon-vp-lit.png",
+  "name": "Lit (view mode)",
+  "what": "Changes how the viewport is drawn: Lit, Unlit, Wireframe",
+  "where": "Viewport toolbar, top left",
+  "menu": "Click Lit",
+  "version": "Unreal Engine 5",
+  "shot": "viewport-toolbar.png"
+ },
+ {
+  "file": "icon-vp-move.png",
+  "name": "Move tool",
+  "what": "Shows arrows to move the selected object",
+  "where": "Viewport toolbar, top right of the level viewport",
+  "menu": "Click it (Shortcut: W)",
+  "version": "Unreal Engine 5",
+  "shot": "viewport-toolbar.png"
+ },
+ {
+  "file": "icon-vp-perspective.png",
+  "name": "Perspective",
+  "what": "Switches to Top, Front, Side or Perspective view",
+  "where": "Viewport toolbar, top left",
+  "menu": "Click Perspective",
+  "version": "Unreal Engine 5",
+  "shot": "viewport-toolbar.png"
+ },
+ {
+  "file": "icon-vp-rotate-snap.png",
+  "name": "Rotation snap",
+  "what": "Makes the Rotate tool turn in steps (e.g. 10°)",
+  "where": "Viewport toolbar, top right",
+  "menu": "Click the blue arrow to turn it on, the number to change it",
+  "version": "Unreal Engine 5",
+  "shot": "viewport-toolbar.png"
+ },
+ {
+  "file": "icon-vp-rotate.png",
+  "name": "Rotate tool",
+  "what": "Shows rings to turn the selected object",
+  "where": "Viewport toolbar, top right",
+  "menu": "Click it (Shortcut: E)",
+  "version": "Unreal Engine 5",
+  "shot": "viewport-toolbar.png"
+ },
+ {
+  "file": "icon-vp-scale.png",
+  "name": "Scale tool",
+  "what": "Shows handles to make the selected object bigger or smaller",
+  "where": "Viewport toolbar, top right",
+  "menu": "Click it (Shortcut: R)",
+  "version": "Unreal Engine 5",
+  "shot": "viewport-toolbar.png"
+ },
+ {
+  "file": "icon-vp-select.png",
+  "name": "Select tool",
+  "what": "Selects objects without showing move arrows",
+  "where": "Viewport toolbar, top right",
+  "menu": "Click it (Shortcut: Q)",
+  "version": "Unreal Engine 5",
+  "shot": "viewport-toolbar.png"
+ },
+ {
+  "file": "icon-vp-show.png",
+  "name": "Show",
+  "what": "Turns things on or off in the viewport (grid, collision, navigation)",
+  "where": "Viewport toolbar, top left",
+  "menu": "Click the eye",
+  "version": "Unreal Engine 5",
+  "shot": "viewport-toolbar.png"
+ },
+ {
+  "file": "icon-vp-surface-snap.png",
+  "name": "Surface snapping",
+  "what": "Drops moved objects onto the surface below",
+  "where": "Viewport toolbar, top right",
+  "menu": "Click the magnet",
+  "version": "Unreal Engine 5",
+  "shot": "viewport-toolbar.png"
+ },
+ {
+  "file": "icon-vp-world-local.png",
+  "name": "World / Local",
+  "what": "Switches the move arrows between world and object directions",
+  "where": "Viewport toolbar, top right",
+  "menu": "Click the globe",
+  "version": "Unreal Engine 5",
+  "shot": "viewport-toolbar.png"
+ },
+ {
+  "file": "icon-window-content-browser.png",
+  "name": "Content Browser",
+  "what": "Opens a Content Browser panel",
+  "where": "Window menu",
+  "menu": "Window → Content Browser",
+  "version": "Unreal Engine 5",
+  "shot": "window-menu.png"
+ },
+ {
+  "file": "icon-window-details.png",
+  "name": "Details",
+  "what": "Opens the Details panel",
+  "where": "Window menu",
+  "menu": "Window → Details",
+  "version": "Unreal Engine 5",
+  "shot": "window-menu.png"
+ },
+ {
+  "file": "icon-window-outliner.png",
+  "name": "Outliner",
+  "what": "Opens the Outliner panel",
+  "where": "Window menu",
+  "menu": "Window → Outliner",
+  "version": "Unreal Engine 5",
+  "shot": "window-menu.png"
+ },
+ {
+  "file": "icon-window-output-log.png",
+  "name": "Output Log",
+  "what": "Opens the log of messages and errors",
+  "where": "Window menu",
+  "menu": "Window → Output Log",
+  "version": "Unreal Engine 5",
+  "shot": "window-menu.png"
+ },
+ {
+  "file": "icon-window-place-actors.png",
+  "name": "Place Actors",
+  "what": "Opens the Place Actors panel",
+  "where": "Window menu",
+  "menu": "Window → Place Actors",
+  "version": "Unreal Engine 5",
+  "shot": "window-menu.png"
+ },
+ {
+  "file": "icon-bp-save.png",
+  "name": "Save (Blueprint)",
+  "what": "Saves this Blueprint",
+  "where": "Blueprint Editor toolbar, top of the Blueprint window",
+  "menu": "Click it (Shortcut: Ctrl+S)",
+  "version": "Unreal Engine 5",
+  "shot": "shots/bp-robot1-event-graph-empty.png",
+  "box": [
+   14,
+   75,
+   29,
+   29
+  ]
+ },
+ {
+  "file": "icon-bp-browse.png",
+  "name": "Browse to asset",
+  "what": "Shows this Blueprint in the Content Browser",
+  "where": "Blueprint Editor toolbar, top of the Blueprint window",
+  "menu": "Click it",
+  "version": "Unreal Engine 5",
+  "shot": "shots/bp-robot1-event-graph-empty.png",
+  "box": [
+   68,
+   74,
+   31,
+   31
+  ]
+ },
+ {
+  "file": "icon-bp-compile.png",
+  "name": "Compile",
+  "what": "Checks and builds the Blueprint so changes work in Play",
+  "where": "Blueprint Editor toolbar, top of the Blueprint window",
+  "menu": "Click Compile after every change (Shortcut: F7)",
+  "version": "Unreal Engine 5",
+  "shot": "shots/bp-robot1-event-graph-empty.png",
+  "box": [
+   141,
+   74,
+   99,
+   31
+  ]
+ },
+ {
+  "file": "icon-bp-diff.png",
+  "name": "Diff",
+  "what": "Compares this Blueprint with an older version",
+  "where": "Blueprint Editor toolbar, top of the Blueprint window",
+  "menu": "Click it",
+  "version": "Unreal Engine 5",
+  "shot": "shots/bp-robot1-event-graph-empty.png",
+  "box": [
+   286,
+   75,
+   81,
+   30
+  ]
+ },
+ {
+  "file": "icon-bp-find.png",
+  "name": "Find",
+  "what": "Searches the nodes in this Blueprint",
+  "where": "Blueprint Editor toolbar, top of the Blueprint window",
+  "menu": "Click it (Shortcut: Ctrl+F)",
+  "version": "Unreal Engine 5",
+  "shot": "shots/bp-robot1-event-graph-empty.png",
+  "box": [
+   405,
+   74,
+   68,
+   31
+  ]
+ },
+ {
+  "file": "icon-bp-hide-unrelated.png",
+  "name": "Hide Unrelated",
+  "what": "Dims nodes not connected to the selected one",
+  "where": "Blueprint Editor toolbar, top of the Blueprint window",
+  "menu": "Select a node, then click it",
+  "version": "Unreal Engine 5",
+  "shot": "shots/bp-robot1-event-graph-empty.png",
+  "box": [
+   493,
+   76,
+   149,
+   27
+  ]
+ },
+ {
+  "file": "icon-bp-class-settings.png",
+  "name": "Class Settings",
+  "what": "Shows the Blueprint's class options (parent class, interfaces) in Details",
+  "where": "Blueprint Editor toolbar, top of the Blueprint window",
+  "menu": "Click it",
+  "version": "Unreal Engine 5",
+  "shot": "shots/bp-robot1-event-graph-empty.png",
+  "box": [
+   696,
+   74,
+   144,
+   30
+  ]
+ },
+ {
+  "file": "icon-bp-class-defaults.png",
+  "name": "Class Defaults",
+  "what": "Shows the starting values of the Blueprint's variables in Details",
+  "where": "Blueprint Editor toolbar, top of the Blueprint window",
+  "menu": "Click it",
+  "version": "Unreal Engine 5",
+  "shot": "shots/bp-robot1-event-graph-empty.png",
+  "box": [
+   856,
+   68,
+   165,
+   42
+  ]
+ },
+ {
+  "file": "icon-bp-simulation.png",
+  "name": "Simulation",
+  "what": "Runs physics in the Blueprint viewport without playing the game",
+  "where": "Blueprint Editor toolbar, top of the Blueprint window",
+  "menu": "Click it",
+  "version": "Unreal Engine 5",
+  "shot": "shots/bp-robot1-event-graph-empty.png",
+  "box": [
+   1036,
+   74,
+   117,
+   31
+  ]
+ },
+ {
+  "file": "icon-bp-components-tab.png",
+  "name": "Components panel",
+  "what": "Lists the parts that make up the Blueprint (mesh, camera, movement)",
+  "where": "Top left of the Blueprint Editor",
+  "menu": "Window → Components",
+  "version": "Unreal Engine 5",
+  "shot": "shots/bp-robot1-event-graph-empty.png",
+  "box": [
+   5,
+   125,
+   132,
+   22
+  ]
+ },
+ {
+  "file": "icon-bp-components-add.png",
+  "name": "+ Add (Components)",
+  "what": "Adds a part such as a Static Mesh, Camera or Spring Arm",
+  "where": "Top of the Components panel",
+  "menu": "Click + Add, then type the part name",
+  "version": "Unreal Engine 5",
+  "shot": "shots/bp-robot1-event-graph-empty.png",
+  "box": [
+   5,
+   158,
+   91,
+   27
+  ]
+ },
+ {
+  "file": "icon-bp-my-blueprint-tab.png",
+  "name": "My Blueprint panel",
+  "what": "Lists the graphs, functions and variables",
+  "where": "Left side of the Blueprint Editor, under Components",
+  "menu": "Window → My Blueprint",
+  "version": "Unreal Engine 5",
+  "shot": "shots/bp-robot1-event-graph-empty.png",
+  "box": [
+   5,
+   382,
+   131,
+   24
+  ]
+ },
+ {
+  "file": "icon-bp-my-blueprint-add.png",
+  "name": "+ Add (My Blueprint)",
+  "what": "Adds a variable, function, macro, graph or event dispatcher",
+  "where": "Top of the My Blueprint panel",
+  "menu": "Click + Add",
+  "version": "Unreal Engine 5",
+  "shot": "shots/bp-robot1-event-graph-empty.png",
+  "box": [
+   5,
+   417,
+   91,
+   27
+  ]
+ },
+ {
+  "file": "icon-bp-section-plus.png",
+  "name": "+ (add to section)",
+  "what": "Adds a new item to that section, e.g. a new variable beside VARIABLES",
+  "where": "Right end of each heading in My Blueprint",
+  "menu": "Click the + beside the heading",
+  "version": "Unreal Engine 5",
+  "shot": "shots/bp-robot1-event-graph-empty.png",
+  "box": [
+   255,
+   740,
+   23,
+   24
+  ]
+ },
+ {
+  "file": "icon-bp-event-graph.png",
+  "name": "EventGraph",
+  "what": "The graph where you wire events (BeginPlay, Tick) to actions",
+  "where": "My Blueprint → GRAPHS",
+  "menu": "Double-click EventGraph",
+  "version": "Unreal Engine 5",
+  "shot": "shots/bp-robot1-event-graph-empty.png",
+  "box": [
+   23,
+   495,
+   117,
+   23
+  ]
+ },
+ {
+  "file": "icon-bp-event.png",
+  "name": "Event",
+  "what": "A red event node that starts a chain of actions (BeginPlay, Tick, Overlap)",
+  "where": "My Blueprint → GRAPHS → EventGraph",
+  "menu": "Double-click an event to jump to it",
+  "version": "Unreal Engine 5",
+  "shot": "shots/bp-robot1-event-graph-empty.png",
+  "box": [
+   35,
+   527,
+   23,
+   24
+  ]
+ },
+ {
+  "file": "icon-bp-construction-script.png",
+  "name": "Construction Script",
+  "what": "Runs when the Blueprint is placed or changed in the editor",
+  "where": "My Blueprint → FUNCTIONS",
+  "menu": "Double-click it",
+  "version": "Unreal Engine 5",
+  "shot": "shots/bp-robot1-event-graph-empty.png",
+  "box": [
+   22,
+   666,
+   178,
+   24
+  ]
+ },
+ {
+  "file": "icon-bp-viewport-tab.png",
+  "name": "Viewport tab",
+  "what": "Shows the Blueprint's parts in 3D",
+  "where": "Tabs across the middle of the Blueprint Editor",
+  "menu": "Click Viewport",
+  "version": "Unreal Engine 5",
+  "shot": "shots/bp-robot1-event-graph-empty.png",
+  "box": [
+   296,
+   125,
+   102,
+   22
+  ]
+ },
+ {
+  "file": "icon-output-log-button.png",
+  "name": "Output Log",
+  "what": "Opens the log of messages and errors",
+  "where": "Status bar, bottom left",
+  "menu": "Click it, or Window → Output Log",
+  "version": "Unreal Engine 5",
+  "shot": "shots/bp-robot1-event-graph-empty.png",
+  "box": [
+   182,
+   980,
+   115,
+   26
+  ]
+ },
+ {
+  "file": "icon-lv-save.png",
+  "name": "Save (level toolbar)",
+  "what": "Saves the current level",
+  "where": "Main toolbar, top left of the level editor",
+  "menu": "File → Save Current Level (Shortcut: Ctrl+S)",
+  "version": "Unreal Engine 5",
+  "shot": "shots/level-robot-brush-transform-gizmo.png",
+  "box": [
+   16,
+   75,
+   29,
+   29
+  ]
+ },
+ {
+  "file": "icon-lv-browse.png",
+  "name": "Browse",
+  "what": "Opens the Content Browser",
+  "where": "Main toolbar, top left of the level editor",
+  "menu": "Click it",
+  "version": "Unreal Engine 5",
+  "shot": "shots/level-robot-brush-transform-gizmo.png",
+  "box": [
+   70,
+   74,
+   31,
+   31
+  ]
+ },
+ {
+  "file": "icon-lv-blueprints-menu.png",
+  "name": "Blueprints menu",
+  "what": "Makes or opens Blueprints, including the Level Blueprint",
+  "where": "Main toolbar, beside Quick Add",
+  "menu": "Click it",
+  "version": "Unreal Engine 5",
+  "shot": "shots/level-robot-brush-transform-gizmo.png",
+  "box": [
+   440,
+   77,
+   49,
+   26
+  ]
+ },
+ {
+  "file": "icon-lv-cinematics-menu.png",
+  "name": "Cinematics menu",
+  "what": "Adds a Level Sequence for cut-scenes and camera moves",
+  "where": "Main toolbar, beside Blueprints",
+  "menu": "Click it",
+  "version": "Unreal Engine 5",
+  "shot": "shots/level-robot-brush-transform-gizmo.png",
+  "box": [
+   509,
+   74,
+   48,
+   30
+  ]
+ },
+ {
+  "file": "icon-mode-selection.png",
+  "name": "Selection mode",
+  "what": "Switches the editor to Selection mode",
+  "where": "Selection Mode menu (main toolbar, top left)",
+  "menu": "Selection Mode → Selection (Shortcut: Shift+1)",
+  "version": "Unreal Engine 5",
+  "shot": "shots/selection-mode-menu.png",
+  "box": [
+   38,
+   53,
+   22,
+   23
+  ]
+ },
+ {
+  "file": "icon-mode-landscape.png",
+  "name": "Landscape mode",
+  "what": "Switches the editor to Landscape mode",
+  "where": "Selection Mode menu (main toolbar, top left)",
+  "menu": "Selection Mode → Landscape (Shortcut: Shift+2)",
+  "version": "Unreal Engine 5",
+  "shot": "shots/selection-mode-menu.png",
+  "box": [
+   38,
+   81,
+   23,
+   22
+  ]
+ },
+ {
+  "file": "icon-mode-foliage.png",
+  "name": "Foliage mode",
+  "what": "Switches the editor to Foliage mode",
+  "where": "Selection Mode menu (main toolbar, top left)",
+  "menu": "Selection Mode → Foliage (Shortcut: Shift+3)",
+  "version": "Unreal Engine 5",
+  "shot": "shots/selection-mode-menu.png",
+  "box": [
+   40,
+   109,
+   20,
+   22
+  ]
+ },
+ {
+  "file": "icon-mode-mesh-paint.png",
+  "name": "Mesh Paint mode",
+  "what": "Switches the editor to Mesh Paint mode",
+  "where": "Selection Mode menu (main toolbar, top left)",
+  "menu": "Selection Mode → Mesh Paint (Shortcut: Shift+4)",
+  "version": "Unreal Engine 5",
+  "shot": "shots/selection-mode-menu.png",
+  "box": [
+   38,
+   135,
+   23,
+   24
+  ]
+ },
+ {
+  "file": "icon-mode-modeling.png",
+  "name": "Modeling mode",
+  "what": "Switches the editor to Modeling mode",
+  "where": "Selection Mode menu (main toolbar, top left)",
+  "menu": "Selection Mode → Modeling (Shortcut: Shift+5)",
+  "version": "Unreal Engine 5",
+  "shot": "shots/selection-mode-menu.png",
+  "box": [
+   39,
+   163,
+   22,
+   23
+  ]
+ },
+ {
+  "file": "icon-mode-fracture.png",
+  "name": "Fracture mode",
+  "what": "Switches the editor to Fracture mode",
+  "where": "Selection Mode menu (main toolbar, top left)",
+  "menu": "Selection Mode → Fracture (Shortcut: Shift+6)",
+  "version": "Unreal Engine 5",
+  "shot": "shots/selection-mode-menu.png",
+  "box": [
+   39,
+   191,
+   21,
+   22
+  ]
+ },
+ {
+  "file": "icon-mode-brush-editing.png",
+  "name": "Brush Editing mode",
+  "what": "Switches the editor to Brush Editing mode",
+  "where": "Selection Mode menu (main toolbar, top left)",
+  "menu": "Selection Mode → Brush Editing (Shortcut: Shift+7)",
+  "version": "Unreal Engine 5",
+  "shot": "shots/selection-mode-menu.png",
+  "box": [
+   38,
+   218,
+   23,
+   22
+  ]
+ },
+ {
+  "file": "icon-mode-animation.png",
+  "name": "Animation mode",
+  "what": "Switches the editor to Animation mode",
+  "where": "Selection Mode menu (main toolbar, top left)",
+  "menu": "Selection Mode → Animation (Shortcut: Shift+8)",
+  "version": "Unreal Engine 5",
+  "shot": "shots/selection-mode-menu.png",
+  "box": [
+   39,
+   246,
+   22,
+   23
+  ]
+ },
+ {
+  "file": "icon-mode-pcg.png",
+  "name": "PCG mode",
+  "what": "Switches the editor to PCG mode",
+  "where": "Selection Mode menu (main toolbar, top left)",
+  "menu": "Selection Mode → PCG (Shortcut: Shift+9)",
+  "version": "Unreal Engine 5",
+  "shot": "shots/selection-mode-menu.png",
+  "box": [
+   40,
+   274,
+   20,
+   21
+  ]
+ },
+ {
+  "file": "icon-landscape-import.png",
+  "name": "Landscape Import",
+  "what": "Imports a heightmap picture",
+  "where": "Landscape mode, Manage tab tools",
+  "menu": "Selection Mode → Landscape, Manage tab → Import",
+  "version": "Unreal Engine 5",
+  "shot": "shots/landscape-mode-new-landscape.png",
+  "box": [
+   84,
+   98,
+   43,
+   46
+  ]
+ },
+ {
+  "file": "icon-landscape-select.png",
+  "name": "Landscape Select",
+  "what": "Selects landscape pieces",
+  "where": "Landscape mode, Manage tab tools",
+  "menu": "Selection Mode → Landscape, Manage tab → Select",
+  "version": "Unreal Engine 5",
+  "shot": "shots/landscape-mode-new-landscape.png",
+  "box": [
+   148,
+   98,
+   41,
+   43
+  ]
+ },
+ {
+  "file": "icon-landscape-add.png",
+  "name": "Landscape Add",
+  "what": "Adds landscape pieces",
+  "where": "Landscape mode, Manage tab tools",
+  "menu": "Selection Mode → Landscape, Manage tab → Add",
+  "version": "Unreal Engine 5",
+  "shot": "shots/landscape-mode-new-landscape.png",
+  "box": [
+   215,
+   97,
+   31,
+   44
+  ]
+ },
+ {
+  "file": "icon-landscape-delete.png",
+  "name": "Landscape Delete",
+  "what": "Deletes landscape pieces",
+  "where": "Landscape mode, Manage tab tools",
+  "menu": "Selection Mode → Landscape, Manage tab → Delete",
+  "version": "Unreal Engine 5",
+  "shot": "shots/landscape-mode-new-landscape.png",
+  "box": [
+   272,
+   98,
+   42,
+   43
+  ]
+ },
+ {
+  "file": "icon-landscape-move.png",
+  "name": "Landscape Move",
+  "what": "Moves pieces to another level",
+  "where": "Landscape mode, Manage tab tools",
+  "menu": "Selection Mode → Landscape, Manage tab → Move",
+  "version": "Unreal Engine 5",
+  "shot": "shots/landscape-mode-new-landscape.png",
+  "box": [
+   337,
+   97,
+   37,
+   44
+  ]
+ },
+ {
+  "file": "icon-landscape-resize.png",
+  "name": "Landscape Resize",
+  "what": "Changes the landscape's size",
+  "where": "Landscape mode, Manage tab tools",
+  "menu": "Selection Mode → Landscape, Manage tab → Resize",
+  "version": "Unreal Engine 5",
+  "shot": "shots/landscape-mode-new-landscape.png",
+  "box": [
+   21,
+   151,
+   44,
+   44
+  ]
+ },
+ {
+  "file": "icon-landscape-splines.png",
+  "name": "Landscape Splines",
+  "what": "Draws roads and paths that follow the ground",
+  "where": "Landscape mode, Manage tab tools",
+  "menu": "Selection Mode → Landscape, Manage tab → Splines",
+  "version": "Unreal Engine 5",
+  "shot": "shots/landscape-mode-new-landscape.png",
+  "box": [
+   82,
+   151,
+   46,
+   47
+  ]
+ },
+ {
+  "file": "icon-landscape-blueprint.png",
+  "name": "Landscape Blueprint",
+  "what": "Uses Blueprint brushes",
+  "where": "Landscape mode, Manage tab tools",
+  "menu": "Selection Mode → Landscape, Manage tab → Blueprint",
+  "version": "Unreal Engine 5",
+  "shot": "shots/landscape-mode-new-landscape.png",
+  "box": [
+   140,
+   151,
+   56,
+   47
+  ]
+ },
+ {
+  "file": "icon-landscape-sculpt-tab.png",
+  "name": "Sculpt tab",
+  "what": "Tools to raise, lower and smooth the ground",
+  "where": "Top of Landscape mode",
+  "menu": "Click Sculpt",
+  "version": "Unreal Engine 5",
+  "shot": "shots/landscape-mode-new-landscape.png",
+  "box": [
+   178,
+   46,
+   54,
+   22
+  ]
+ },
+ {
+  "file": "icon-landscape-paint-tab.png",
+  "name": "Paint tab",
+  "what": "Tools to paint grass, rock and dirt layers",
+  "where": "Top of Landscape mode",
+  "menu": "Click Paint",
+  "version": "Unreal Engine 5",
+  "shot": "shots/landscape-mode-new-landscape.png",
+  "box": [
+   266,
+   46,
+   45,
+   19
+  ]
+ },
+ {
+  "file": "icon-landscape-fill-world.png",
+  "name": "Fill World",
+  "what": "Makes the new landscape fill the whole world",
+  "where": "Bottom of the New Landscape panel",
+  "menu": "Click it, then Create",
+  "version": "Unreal Engine 5",
+  "shot": "shots/landscape-mode-new-landscape.png",
+  "box": [
+   147,
+   738,
+   113,
+   32
+  ]
+ },
+ {
+  "file": "icon-shape-cube.png",
+  "name": "Cube",
+  "what": "Places a cube",
+  "where": "Quick Add → Shapes",
+  "menu": "Quick Add → Shapes → Cube",
+  "version": "Unreal Engine 5",
+  "shot": "shots/quick-add-shapes-cube-sphere-cylinder.png",
+  "box": [
+   278,
+   90,
+   22,
+   23
+  ]
+ },
+ {
+  "file": "icon-shape-sphere.png",
+  "name": "Sphere",
+  "what": "Places a sphere",
+  "where": "Quick Add → Shapes",
+  "menu": "Quick Add → Shapes → Sphere",
+  "version": "Unreal Engine 5",
+  "shot": "shots/quick-add-shapes-cube-sphere-cylinder.png",
+  "box": [
+   278,
+   120,
+   23,
+   21
+  ]
+ },
+ {
+  "file": "icon-shape-cylinder.png",
+  "name": "Cylinder",
+  "what": "Places a cylinder",
+  "where": "Quick Add → Shapes",
+  "menu": "Quick Add → Shapes → Cylinder",
+  "version": "Unreal Engine 5",
+  "shot": "shots/quick-add-shapes-cube-sphere-cylinder.png",
+  "box": [
+   281,
+   150,
+   17,
+   22
+  ]
+ }
+]

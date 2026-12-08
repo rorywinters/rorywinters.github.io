@@ -28,11 +28,11 @@ You make a chess castle (also called a rook). The body is made the same way as t
 
 | Word | Meaning |
 | --- | --- |
-| **Offset Plane** | A new flat plane that floats a set distance away from a face or another plane. You can sketch on it. |
-| **Project** | Copy the edges of a body into your sketch as lines, so you can draw around them. |
-| **Trim** | The scissors tool. Click part of a line and it is cut away up to where it meets another line. |
+| **Offset Plane** ![Offset Plane icon: a green and an orange plane](../../assets/fusion/icon-offset-plane.png) | A new flat plane that floats a set distance away from a face or another plane. You can sketch on it. |
+| **Project** ![Project icon: an outline dropped onto a sketch plane](../../assets/fusion/icon-project.png) | Copy the edges of a body into your sketch as lines, so you can draw around them. |
+| **Trim** ![Trim icon: black scissors](../../assets/fusion/icon-trim.png) | The scissors tool. Click part of a line and it is cut away up to where it meets another line. |
 | **Sketch Dimension** ![Sketch Dimension icon: a blue dimension line with arrows](../../assets/fusion/icon-sketch-dimension.png) | A measurement you put on a sketch, like a ruler. Shortcut D. |
-| **Cut** | An extrude that takes material away from a body instead of adding it. |
+| **Cut** ![Operation Cut icon: a block with a red cut-out](../../assets/fusion/icon-operation-cut.png) | An extrude that takes material away from a body instead of adding it. |
 | **Edit Feature** | Open a step you already did from the Timeline and change it. Everything after it updates. |
 
 ### Colour key
@@ -52,10 +52,10 @@ Most places are the same as in [Chess Pawn](../chess-pawn/). New ones for this l
 | Thing | Where on the screen |
 | --- | --- |
 | **Sketch Dimension** ![Sketch Dimension icon: a blue dimension line with arrows](../../assets/fusion/icon-sketch-dimension.png) | Fusion: SKETCH tab, last item in the CREATE ▾ menu (Shortcut: D) |
-| **Trim** (scissors) | Fusion: SKETCH tab, MODIFY ▾ menu (Shortcut: T) |
-| **CONSTRUCT ▾** menu | Fusion: SOLID tab, in the middle of the toolbar. **Offset Plane** is the top choice |
+| **Trim** ![Trim icon: black scissors](../../assets/fusion/icon-trim.png) (scissors) | Fusion: SKETCH tab, MODIFY ▾ menu (Shortcut: T) |
+| **CONSTRUCT ▾** menu | Fusion: SOLID tab, in the middle of the toolbar. **Offset Plane** ![Offset Plane icon: a green and an orange plane](../../assets/fusion/icon-offset-plane.png) is the top choice |
 | **Project / Include** | Fusion: SKETCH tab, CREATE ▾ → Project / Include → Project (Shortcut: P) |
-| **Circle**, **Line**, **Circular Pattern** | Fusion: SKETCH tab, CREATE ▾ menu. Circle → Center Diameter Circle (Shortcut: C) |
+| **Circle** ![Circle icon: a circle with a blue diameter arrow](../../assets/fusion/icon-circle.png), **Line** ![Line icon: a dashed line ending in an arc](../../assets/fusion/icon-line.png), **Circular Pattern** ![Circular Pattern icon: blue dots in a ring](../../assets/fusion/icon-circular-pattern.png) | Fusion: SKETCH tab, CREATE ▾ menu. Circle → Center Diameter Circle (Shortcut: C) |
 | **Extrude** ![Extrude icon: a blue box with an arrow pointing up](../../assets/fusion/icon-extrude.png) | Fusion: SOLID tab, CREATE ▾ menu (Shortcut: E) |
 | **Timeline** | Fusion: along the very bottom of the screen. One icon for every step you did |
 | **Browser** eye buttons | Fusion: left side. The eye beside **Bodies**, **Sketches** or **Construction** hides or shows them |
@@ -160,7 +160,7 @@ In the pawn lesson you drew a new axis line. This time you reuse the box's old r
 
 The SVG outline has two lines, an outer and an inner one, so the left half is split into lots of pieces. Trimming the inner lines on the left joins those pieces into one, so one click picks the whole half in 2C. You only revolve the left half, so leave the right half as it is.
 
-1. Open **MODIFY ▾** and choose **Trim** (the scissors, shortcut **T**).
+1. Open **MODIFY ▾** and choose **Trim** ![Trim icon: black scissors](../../assets/fusion/icon-trim.png) (the scissors, shortcut **T**).
 2. Point at one of the **inner** outline lines on the **left half**. The part that will be cut turns red. Click it. It disappears up to the next line it meets.
 3. Keep clicking the inner lines on the left half until none are left. Don't trim the outer outline or the axis line. If you cut the wrong one, press **Ctrl + Z**.
 4. Press **Esc** to put the scissors down.
@@ -176,7 +176,7 @@ The SVG outline has two lines, an outer and an inner one, so the left half is sp
 | Operation | New Body |
 
 1. Click **Finish Sketch** ![Finish Sketch icon: a green circle with a white tick](../../assets/fusion/icon-finish-sketch.png).
-2. Open **CREATE ▾** and choose **Revolve**. Click inside the **left half** of the castle. It all turns blue as **one** piece.
+2. Open **CREATE ▾** and choose **Revolve** ![Revolve icon: a blue arc with a curved arrow](../../assets/fusion/icon-revolve.png). Click inside the **left half** of the castle. It all turns blue as **one** piece.
 3. Click **Select** beside **Axis**, then click the line. A see-through orange castle appears. Click **OK**.
 4. Click **Home** ![Home icon: a small white house](../../assets/fusion/icon-home.png) and orbit around it. It has a flat bottom, but the top is plain: the notches came out round, because a spun shape can't have notches. You make them in Parts 3 and 4.
 5. Click **Save** ![Save icon: a grey floppy disk](../../assets/fusion/icon-save.png) and name it `chess castle yourname`.
@@ -199,7 +199,7 @@ The SVG outline has two lines, an outer and an inner one, so the left half is sp
 | Distance | 5 mm (above the top) |
 
 1. Press **Esc** to make sure no tool is running.
-2. On the **SOLID** tab, open **CONSTRUCT ▾**. There are lots of choices: click the top one, **Offset Plane**. The **Offset Plane** box opens.
+2. On the **SOLID** tab, open **CONSTRUCT ▾**. There are lots of choices: click the top one, **Offset Plane** ![Offset Plane icon: a green and an orange plane](../../assets/fusion/icon-offset-plane.png). The **Offset Plane** ![Offset Plane icon: a green and an orange plane](../../assets/fusion/icon-offset-plane.png) box opens.
 3. Click the flat **top face** of the castle (the ring around the round top). An orange plane appears on it with an arrow.
 4. Type `5` for **Distance** and press **Enter**. The plane floats 5 mm above the castle. Look at it from the side (click **FRONT** on the ViewCube, then **Home** ![Home icon: a small white house](../../assets/fusion/icon-home.png)) to see the gap. Click **OK** if the box is still open.
 
@@ -208,9 +208,9 @@ The SVG outline has two lines, an outer and an inner one, so the left half is sp
 [▶ Watch (3:45)](https://youtu.be/IGghbvwaQxw?t=225)
 
 1. Click **Create Sketch** ![Create Sketch icon: a dashed sketch outline with a green plus](../../assets/fusion/icon-create-sketch.png) and click the new orange plane. The view turns to look straight down on it.
-2. Open **CREATE ▾** → **Project / Include** → **Project** (shortcut **P**). The **Project** box opens.
+2. Open **CREATE ▾** → **Project / Include** → **Project** ![Project icon: an outline dropped onto a sketch plane](../../assets/fusion/icon-project.png) (shortcut **P**). The **Project** ![Project icon: an outline dropped onto a sketch plane](../../assets/fusion/icon-project.png) box opens.
 3. Set **Selection Filter** to **Bodies**, then click the castle. It turns blue. Click **OK**.
-4. In the **Browser**, click the **eye** beside **Bodies** to hide the castle. Now you can see the purple circles that Project copied into your sketch: the outline of the castle seen from above.
+4. In the **Browser**, click the **eye** ![Eye icon: shows or hides an item](../../assets/fusion/icon-browser-eye.png) beside **Bodies** to hide the castle. Now you can see the purple circles that Project copied into your sketch: the outline of the castle seen from above.
 
 ### 3C · A big circle and one line
 
@@ -221,8 +221,8 @@ The SVG outline has two lines, an outer and an inner one, so the left half is sp
 | Circle | Center Diameter Circle, on the centre point, 35 mm (bigger than the castle, which is under 30 mm) |
 | Line | One line from the centre point out past the 35 mm circle, any direction |
 
-1. Open **CREATE ▾** → **Circle** → **Center Diameter Circle** (shortcut **C**). Click the **centre point** (the dot in the middle of the projected circles). Type `35` and press **Enter**. A big circle appears around everything. It can be "ridiculously big": it only has to be bigger than the castle. Press **Esc**.
-2. Open **CREATE ▾** → **Line** (shortcut **L**). Click the **centre point**, then click a point **outside** the big circle. It doesn't matter which way it points, because you copy it next. Press **Esc** twice.
+1. Open **CREATE ▾** → **Circle** ![Circle icon: a circle with a blue diameter arrow](../../assets/fusion/icon-circle.png) → **Center Diameter Circle** (shortcut **C**). Click the **centre point** (the dot in the middle of the projected circles). Type `35` and press **Enter**. A big circle appears around everything. It can be "ridiculously big": it only has to be bigger than the castle. Press **Esc**.
+2. Open **CREATE ▾** → **Line** ![Line icon: a dashed line ending in an arc](../../assets/fusion/icon-line.png) (shortcut **L**). Click the **centre point**, then click a point **outside** the big circle. It doesn't matter which way it points, because you copy it next. Press **Esc** twice.
 
 ### 3D · Copy the line round with Circular Pattern
 
@@ -234,7 +234,7 @@ The SVG outline has two lines, an outer and an inner one, so the left half is sp
 | Center Point | The centre point |
 | Quantity | 10 (the default is 3) |
 
-1. Open **CREATE ▾** and choose **Circular Pattern** (in the video he says "rectangular pattern", but the tool he uses is Circular Pattern). The **Circular Pattern** box opens.
+1. Open **CREATE ▾** and choose **Circular Pattern** ![Circular Pattern icon: blue dots in a ring](../../assets/fusion/icon-circular-pattern.png) (in the video he says "rectangular pattern", but the tool he uses is Circular Pattern). The **Circular Pattern** ![Circular Pattern icon: blue dots in a ring](../../assets/fusion/icon-circular-pattern.png) box opens.
 2. Click the line. It turns blue.
 3. Click **Select** beside **Center Point**, then click the centre point. Three copies of the line appear, spread around.
 4. Type `10` for **Quantity** and press **Enter**. Ten lines now cut the circles into 10 pie slices. Click **OK**.
@@ -247,9 +247,9 @@ The SVG outline has two lines, an outer and an inner one, so the left half is sp
 | --- | --- |
 | Circle | Center Diameter Circle, on the centre point, 15 mm |
 
-1. Open **CREATE ▾** → **Circle** → **Center Diameter Circle**. Click the centre point, type `15` and press **Enter**. Press **Esc**. This circle is the edge of the hollow middle.
+1. Open **CREATE ▾** → **Circle** ![Circle icon: a circle with a blue diameter arrow](../../assets/fusion/icon-circle.png) → **Center Diameter Circle**. Click the centre point, type `15` and press **Enter**. Press **Esc**. This circle is the edge of the hollow middle.
 2. Click **Finish Sketch** ![Finish Sketch icon: a green circle with a white tick](../../assets/fusion/icon-finish-sketch.png).
-3. In the **Browser**, click the **eye** beside **Bodies** to show the castle again.
+3. In the **Browser**, click the **eye** ![Eye icon: shows or hides an item](../../assets/fusion/icon-browser-eye.png) beside **Bodies** to show the castle again.
 
 - [ ] An orange plane floats 5 mm above the castle (it may be hidden under Construction)
 - [ ] Sketch2 on that plane has the projected circles, a 35 mm circle, a 15 mm circle and 10 lines making pie slices
@@ -275,14 +275,14 @@ The sketch floats 5 mm above the castle, so the first 5 mm of every cut goes thr
 1. Open **CREATE ▾** and choose **Extrude** ![Extrude icon: a blue box with an arrow pointing up](../../assets/fusion/icon-extrude.png) (shortcut **E**).
 2. Click the pieces of one pie slice **outside** the 15 mm circle. Skip the next slice, then click the one after that. Go all the way round until **5** slices are blue, with a gap between each one.
 3. Type `-10` for **Distance** (or drag the arrow down). The preview goes down into the castle.
-4. Check **Operation** says **Cut**. The preview turns red. Click **OK**. Notches appear in the top. You may see a thin **wall** still standing in some notches: the projected circles split each slice into several pieces, and some weren't picked. You fix that next.
+4. Check **Operation** says **Cut** ![Operation Cut icon: a block with a red cut-out](../../assets/fusion/icon-operation-cut.png). The preview turns red. Click **OK**. Notches appear in the top. You may see a thin **wall** still standing in some notches: the projected circles split each slice into several pieces, and some weren't picked. You fix that next.
 
 ### 4B · Fix the wall with Edit Feature
 
 [▶ Watch (5:37)](https://youtu.be/IGghbvwaQxw?t=337)
 
 1. Look at the **Timeline** along the bottom of the screen. The last icon is the extrude you just made. Right-click it and choose **Edit Feature**. The **Edit Feature** box opens with your slices still picked.
-2. If you can't see the sketch, click the **eye** beside **Sketches** in the **Browser** (sketches often turn off by themselves after an extrude).
+2. If you can't see the sketch, click the **eye** ![Eye icon: shows or hides an item](../../assets/fusion/icon-browser-eye.png) beside **Sketches** in the **Browser** (sketches often turn off by themselves after an extrude).
 3. Click the pieces of the same 5 slices that weren't picked: the narrow strips that made the wall. If you click one by mistake, click it again to unselect it.
 4. Click **OK**. The walls are gone and each notch is clean.
 
@@ -296,10 +296,10 @@ The sketch floats 5 mm above the castle, so the first 5 mm of every cut goes thr
 | Distance (amber) | −10 mm |
 | Operation (red) | Cut |
 
-1. Make sure the sketch is showing (the **eye** beside **Sketches**).
+1. Make sure the sketch is showing (the **eye** ![Eye icon: shows or hides an item](../../assets/fusion/icon-browser-eye.png) beside **Sketches**).
 2. Open **CREATE ▾** → **Extrude** ![Extrude icon: a blue box with an arrow pointing up](../../assets/fusion/icon-extrude.png). Click every pie piece **inside** the 15 mm circle, all the way round, including the tiny ones right in the middle.
-3. Type `-10` for **Distance**. Check **Operation** says **Cut**. Click **OK**. The middle of the top is now hollow.
-4. Click the **eye** beside **Sketches** to hide the sketch. You have to turn it off yourself this time.
+3. Type `-10` for **Distance**. Check **Operation** says **Cut** ![Operation Cut icon: a block with a red cut-out](../../assets/fusion/icon-operation-cut.png). Click **OK**. The middle of the top is now hollow.
+4. Click the **eye** ![Eye icon: shows or hides an item](../../assets/fusion/icon-browser-eye.png) beside **Sketches** to hide the sketch. You have to turn it off yourself this time.
 
 ### 4D · Change your mind: edit the depths
 
@@ -336,8 +336,8 @@ Optional.
 | Trim cut away the outer outline | Ctrl + Z. Point first: the red part shows what will be cut before you click. |
 | Offset Plane went down into the castle | Type `5`, not `-5`, or drag the arrow up. |
 | Project shows nothing | Set **Selection Filter** to **Bodies** and click the castle. Hide the body with its eye to see the purple lines. |
-| Circular Pattern made copies in rows | You picked Rectangular Pattern. Undo and choose **Circular Pattern**. |
-| The extrude added a lump on top | **Operation** said Join or New Body. Edit Feature and change it to **Cut**. |
+| Circular Pattern made copies in rows | You picked Rectangular Pattern. Undo and choose **Circular Pattern** ![Circular Pattern icon: blue dots in a ring](../../assets/fusion/icon-circular-pattern.png). |
+| The extrude added a lump on top | **Operation** said Join or New Body. Edit Feature and change it to **Cut** ![Operation Cut icon: a block with a red cut-out](../../assets/fusion/icon-operation-cut.png). |
 | A thin wall is left in the notches | Edit Feature and pick the missing pieces of those slices (4B). |
 | The top didn't change at all | The distance was only −5 mm, which stops at the top of the castle. Use −8 or −10. |
 | I can't see the sketch to pick pieces | Click the eye beside **Sketches** in the Browser. |

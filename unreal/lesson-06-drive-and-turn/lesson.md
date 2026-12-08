@@ -7,7 +7,7 @@ blurb: Build a cube robot you drive like a tank, using Unreal's Enhanced Input s
 ---
 By the end, your robot is a cube you drive like a tank: **W** goes forward, **S** goes backward, **A** turns left and **D** turns right. Everything is done in Blueprint, with no code. This lesson teaches Unreal's **Enhanced Input** system (Input Actions and a Mapping Context), which most Unreal games use.
 
-Work through the parts in order. Click **Compile** after every step in the Event Graph: if something breaks, you'll know which step did it. Every part has a ▶ link that jumps the video to that step.
+Work through the parts in order. Click **Compile** ![Compile button: a small grid with a coloured circle (yellow ? = needs compiling, green tick = done)](../../assets/unreal/icon-bp-compile.png) after every step in the Event Graph: if something breaks, you'll know which step did it. Every part has a ▶ link that jumps the video to that step.
 
 **Sharing a project?** Make a folder inside Content with your name on it, and put everything you make in that folder, so nobody overwrites anyone else's files.
 
@@ -16,10 +16,10 @@ Work through the parts in order. Click **Compile** after every step in the Event
 | Where things are in Unreal | Location on screen |
 | --- | --- |
 | **Content Drawer** ![Content Drawer button: a folder with a magnifying glass and the words Content Drawer](../../assets/unreal/icon-content-drawer.png) | Bottom-left corner button |
-| **Components** panel (in a Blueprint) | Top-left of the Blueprint editor |
+| **Components** ![Components panel tab: a C shape](../../assets/unreal/icon-bp-components-tab.png) panel (in a Blueprint) | Top-left of the Blueprint editor |
 | **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel | Right side of the window |
-| **Event Graph** tab (in a Blueprint) | Middle of the Blueprint editor |
-| **Compile**, **Save**, **Class Defaults** | Blueprint editor toolbar, top |
+| **Event Graph** ![Event Graph tab: white boxes joined by a line](../../assets/unreal/icon-bp-event-graph.png) tab (in a Blueprint) | Middle of the Blueprint editor |
+| **Compile** ![Compile button: a small grid with a coloured circle (yellow ? = needs compiling, green tick = done)](../../assets/unreal/icon-bp-compile.png), **Save**, **Class Defaults** ![Class Defaults button: a pencil on a page](../../assets/unreal/icon-bp-class-defaults.png) | Blueprint editor toolbar, top |
 | **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png) (green ▶) | Main toolbar, top middle |
 
 This lesson has no heavy settings.
@@ -83,14 +83,14 @@ Part 5 · Place and test
 1. Open the **Content Drawer** ![Content Drawer button: a folder with a magnifying glass and the words Content Drawer](../../assets/unreal/icon-content-drawer.png) (bottom-left corner) and click the **Content** folder. Don't use the Engine folder.
 2. Click **+ Add → Blueprint Class** ![Blueprint Class icon: white boxes joined by lines, blue underline](../../assets/unreal/icon-add-blueprint-class.png). In the window that opens, click **Pawn** (not DefaultPawn this time).
 3. Name the Blueprint **BP_Robot** and double-click it to open it.
-4. In the **Components** panel (top-left), click **+ Add** ![+ Add button: a green plus sign](../../assets/unreal/icon-cd-add.png), type **Cube**, and click it. This is your robot's body.
+4. In the **Components** ![Components panel tab: a C shape](../../assets/unreal/icon-bp-components-tab.png) panel (top-left), click **+ Add** ![+ Add (Components) button: a green plus](../../assets/unreal/icon-bp-components-add.png), type **Cube**, and click it. This is your robot's body.
 5. Drag the **Cube** up and drop it onto **DefaultSceneRoot**. The Cube becomes the top item in the list. This matters: the top item is what bumps into other robots.
 6. With the Cube selected, click **+ Add** ![+ Add button: a green plus sign](../../assets/unreal/icon-cd-add.png) and choose **Spring Arm**.
 7. With the Spring Arm selected, click **+ Add** ![+ Add button: a green plus sign](../../assets/unreal/icon-cd-add.png) and choose **Camera**. The camera sits underneath the Spring Arm.
 8. Click **+ Add** ![+ Add button: a green plus sign](../../assets/unreal/icon-cd-add.png), type **Floating Pawn Movement**, and click it. This is what lets the robot move.
 9. Click the Spring Arm and set **Target Arm Length** to **400** and **Rotation Y (Pitch)** to **−20** in the **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel (right side). The red line tips up behind the cube.
 10. Click the **Camera**. It may point upward: set its own **Rotation Y (Pitch)** to **0**.
-11. Click **Compile**, then **Save**.
+11. Click **Compile** ![Compile button: a small grid with a coloured circle (yellow ? = needs compiling, green tick = done)](../../assets/unreal/icon-bp-compile.png), then **Save**.
 
 - [ ] The Components list matches the "done" list above
 
@@ -104,9 +104,9 @@ The robot needs permission to turn when you press A or D.
 | --- | --- |
 | **Use Controller Rotation Yaw** | ticked |
 
-1. In BP_Robot, click **Class Defaults** in the top toolbar.
+1. In BP_Robot, click **Class Defaults** ![Class Defaults button: a pencil on a page](../../assets/unreal/icon-bp-class-defaults.png) in the top toolbar.
 2. In the **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel (right side) search box, type **use controller rotation**. Check **Use Controller Rotation Yaw** is ticked. Without this, A and D do nothing.
-3. Click **Compile**, then **Save**, and close BP_Robot for now.
+3. Click **Compile** ![Compile button: a small grid with a coloured circle (yellow ? = needs compiling, green tick = done)](../../assets/unreal/icon-bp-compile.png), then **Save**, and close BP_Robot for now.
 
 - [ ] Use Controller Rotation Yaw is ticked
 
@@ -156,7 +156,7 @@ When you're done, **IMC_Robot** looks like this:
 
 ## Part 4 · Build the Event Graph
 
-Open BP_Robot and click the **Event Graph** tab. You see three faded nodes. Keep **Event BeginPlay**. Click **Event ActorBeginOverlap** and **Event Tick** and press **Delete**, since they aren't used.
+Open BP_Robot and click the **Event Graph** ![Event Graph tab: white boxes joined by a line](../../assets/unreal/icon-bp-event-graph.png) tab. You see three faded nodes. Keep **Event BeginPlay**. Click **Event ActorBeginOverlap** and **Event Tick** and press **Delete**, since they aren't used.
 
 **How to add a node:** drag from a pin, let go on an empty spot of the grid, type the node's name, and click it. It connects on its own. To add a node without a pin, right-click an empty spot instead.
 
@@ -180,7 +180,7 @@ Open BP_Robot and click the **Event Graph** tab. You see three faded nodes. Keep
 3. Drag from that node's blue **Return Value** pin and add **Add Mapping Context**.
 4. On Add Mapping Context, set the **Mapping Context** drop-down to **IMC_Robot**.
 5. Drag from the white arrow on the right of **Event BeginPlay** to the white arrow at the top left of **Add Mapping Context**.
-6. Click **Compile**. It should say it compiled successfully.
+6. Click **Compile** ![Compile button: a small grid with a coloured circle (yellow ? = needs compiling, green tick = done)](../../assets/unreal/icon-bp-compile.png). It should say it compiled successfully.
 
 > **Pick the right one:** **Get Enhanced Input Local Player Subsystem** (Local Player Subsystem), not the Enhanced Input **Component** one. Drag it off the Return Value pin: if you search in empty space with **Context Sensitive** off, you get many more look-alikes.
 
@@ -192,7 +192,7 @@ Open BP_Robot and click the **Event Graph** tab. You see three faded nodes. Keep
 2. Drag from its **Triggered** arrow and add **Add Movement Input** (in the video it's the bottom one in the list).
 3. Drag from the **World Direction** pin on Add Movement Input and add **Get Actor Forward Vector**.
 4. Drag the green **Action Value** pin on IA_Move to the **Scale Value** pin on Add Movement Input.
-5. Click **Compile**.
+5. Click **Compile** ![Compile button: a small grid with a coloured circle (yellow ? = needs compiling, green tick = done)](../../assets/unreal/icon-bp-compile.png).
 
 > **Pick the right one:** the **IA_Move** event under **Enhanced Action Events** (red node with Triggered), not the **Action Value** getter.
 
@@ -203,7 +203,7 @@ Open BP_Robot and click the **Event Graph** tab. You see three faded nodes. Keep
 1. Right-click an empty spot and type **IA_Turn**. Choose the Enhanced Action Events one.
 2. Drag from its **Triggered** arrow and add **Add Controller Yaw Input**.
 3. Drag the green **Action Value** pin on IA_Turn to the **Val** pin on Add Controller Yaw Input.
-4. Click **Compile** (you want a green tick), then **Save**.
+4. Click **Compile** ![Compile button: a small grid with a coloured circle (yellow ? = needs compiling, green tick = done)](../../assets/unreal/icon-bp-compile.png) (you want a green tick), then **Save**.
 
 - [ ] Every wire in the table above is connected
 - [ ] Compile shows a green tick

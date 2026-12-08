@@ -46,9 +46,9 @@ The Point Light's **Shadow Type** is amber: shadows from many point lights cost 
 
 | Thing | Where on the screen |
 | --- | --- |
-| **Project** window → **Assets** folder | Bottom of the editor |
+| **Project** ![Project tab: a folder and the word Project](../../assets/unity/icon-tab-project.png) window → **Assets** folder | Bottom of the editor |
 | **Create** menu | Right-click an empty spot in the Project window |
-| Material settings | **Inspector**, when the material is selected in the Project window |
+| Material settings | **Inspector** ![Inspector tab: an i and the word Inspector](../../assets/unity/icon-tab-inspector.png), when the material is selected in the Project window |
 
 ```brief
 Part 1 · Make the materials
@@ -70,7 +70,7 @@ Glow | Emission ✓ · #00E5FF | A glowing cube
 | `Wood` | **#8B5A2B** |
 | `Floor_Mat` | **#6E8B3D** |
 
-1. In the **Project** window, click **Assets**. Right-click an empty spot and choose **Create → Folder**. Name it `Materials` and double-click it.
+1. In the **Project** ![Project tab: a folder and the word Project](../../assets/unity/icon-tab-project.png) window, click **Assets**. Right-click an empty spot and choose **Create → Folder**. Name it `Materials` and double-click it.
 2. Right-click inside **Materials** and choose **Create → Material**. Name it `Wood`. A white ball icon appears.
 3. With **Wood** selected, look at the Inspector. Its shader is **Universal Render Pipeline/Lit**. Click the white colour box beside **Base Map**. In the colour picker, click the **Hexadecimal** box, paste the code (click **#8B5A2B** on this page to copy it, then **Ctrl+V**) and press **Enter**. If the box won't take the **#**, delete it. Close the picker. The ball turns brown.
 4. Make a second material, `Floor_Mat`, with **6E8B3D** (grassy green).
@@ -112,7 +112,7 @@ Glow | Emission ✓ · #00E5FF | A glowing cube
 | **Shadow Type** (amber) | Soft Shadows |
 
 1. Choose **GameObject → Light → Point Light**. Set it from the table. An orange glow lights the table from above.
-2. Press **Play** to see it in the Game view, then stop. Save (**Ctrl+S**).
+2. Press **Play** ![Play button: a white triangle](../../assets/unity/icon-play.png) to see it in the Game view, then stop. Save (**Ctrl+S**).
 
 - [ ] The table is lit with a warm orange glow from above
 

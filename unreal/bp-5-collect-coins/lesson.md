@@ -46,9 +46,9 @@ This lesson has no amber or red settings.
 
 | Thing | Where on the screen |
 | --- | --- |
-| **Content Drawer** ![Content Drawer button: a folder with a magnifying glass and the words Content Drawer](../../assets/unreal/icon-content-drawer.png), **Components** panel, **+ Add** ![+ Add button: a green plus sign](../../assets/unreal/icon-cd-add.png), **Viewport** and **Event Graph** tabs | Same places as in [Lesson 2](../bp-2-spinning-cube/) |
+| **Content Drawer** ![Content Drawer button: a folder with a magnifying glass and the words Content Drawer](../../assets/unreal/icon-content-drawer.png), **Components** ![Components panel tab: a C shape](../../assets/unreal/icon-bp-components-tab.png) panel, **+ Add** ![+ Add (Components) button: a green plus](../../assets/unreal/icon-bp-components-add.png), **Viewport** and **Event Graph** ![Event Graph tab: white boxes joined by a line](../../assets/unreal/icon-bp-event-graph.png) tabs | Same places as in [Lesson 2](../bp-2-spinning-cube/) |
 | **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel → **Collision** section | Right side of the Blueprint window, with the cylinder selected. Scroll down, or type `collision` in the Details search box at its top. |
-| **Move** ![Move tool: four blue arrows](../../assets/unreal/icon-vp-move.png) tool ![Move tool: four blue arrows](../../assets/unreal/icon-vp-move.png) | Viewport toolbar, top-left of the level viewport (Shortcut: W) |
+| **Move** ![Move tool: four blue arrows](../../assets/unreal/icon-vp-move.png) tool | Viewport toolbar, top-left of the level viewport (Shortcut: W) |
 
 ```brief
 Part 1 · Build the coin
@@ -88,7 +88,7 @@ Coin trail | Move tool · Alt-drag copies | 10 coins in a line · Text Color FFD
 | **Rotation** | **90.0°** (Roll) | 0.0° (Pitch) | 0.0° (Yaw) |
 | **Scale** | 1.0 | 1.0 | **0.1** |
 
-1. Click the **Viewport** tab. In the **Components** panel, click **+ Add** ![+ Add button: a green plus sign](../../assets/unreal/icon-cd-add.png), type `cylinder` and click **Cylinder**. A grey cylinder appears.
+1. Click the **Viewport** ![Viewport tab: four squares](../../assets/unreal/icon-bp-viewport-tab.png) tab. In the **Components** ![Components panel tab: a C shape](../../assets/unreal/icon-bp-components-tab.png) panel, click **+ Add** ![+ Add (Components) button: a green plus](../../assets/unreal/icon-bp-components-add.png), type `cylinder` and click **Cylinder**. A grey cylinder appears.
 2. With **Cylinder** selected, go to the **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel (right side). In **Transform**, set **Scale Z** to `0.1`. The cylinder squashes into a flat disc.
 3. Set **Rotation X** to `90.0`. The disc stands up on its edge, like a coin.
 
@@ -104,7 +104,7 @@ Coin trail | Move tool · Alt-drag copies | 10 coins in a line · Text Color FFD
 1. With **Cylinder** still selected, type `collision` in the search box at the top of the **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel. The Collision section shows.
 2. Check that **Generate Overlap Events** is ticked. Tick it if it isn't.
 3. Click the **Collision Presets** drop-down (it says **BlockAllDynamic**) and choose **OverlapAllDynamic**.
-4. Clear the search box. Click **Compile**, then **Save**.
+4. Clear the search box. Click **Compile** ![Compile button: a small grid with a coloured circle (yellow ? = needs compiling, green tick = done)](../../assets/unreal/icon-bp-compile.png), then **Save**.
 
 > **What changed:** nothing moves in the Viewport, because collision can't be seen here. You'll see it in Part 4, when the character walks into the coin instead of bumping into it.
 
@@ -119,7 +119,7 @@ This is the same spin as [Lesson 2, Part 3](../bp-2-spinning-cube/#part3), a lit
 | --- | --- | --- | --- |
 | **Delta Rotation** | 0.0 (Roll) | 0.0 (Pitch) | **3.0** (Yaw) |
 
-1. Click the **Event Graph** tab. Drag from the white arrow on **Event Tick** and add **Add Actor Local Rotation**.
+1. Click the **Event Graph** ![Event Graph tab: white boxes joined by a line](../../assets/unreal/icon-bp-event-graph.png) tab. Drag from the white arrow on **Event Tick** and add **Add Actor Local Rotation**.
 2. Set **Delta Rotation Z** to `3.0`.
 
 - [ ] Event Tick is wired to Add Actor Local Rotation with Z 3.0
@@ -138,7 +138,7 @@ This is the same spin as [Lesson 2, Part 3](../bp-2-spinning-cube/#part3), a lit
 2. Drag from its white arrow, let go on an empty spot, type `print string` and click **Print String**.
 3. In the **In String** box, type `Coin collected!` and press **Enter**.
 4. Drag from the white arrow on the **right** of Print String, let go, type `destroy actor` and click **Destroy Actor**. Leave its **Target** as **self**, which means this coin.
-5. Click **Compile**, then **Save**.
+5. Click **Compile** ![Compile button: a small grid with a coloured circle (yellow ? = needs compiling, green tick = done)](../../assets/unreal/icon-bp-compile.png), then **Save**.
 
 > **Pick the right one:** **Destroy Actor** (Target is Actor), not **Destroy Component**. Destroy Component removes only the cylinder and leaves an invisible coin behind.
 
@@ -172,9 +172,9 @@ Optional. A trail of yellow messages.
 | Print String → **Text Color** (open its ▾) | `FFD400` (Hex sRGB, as in [Lesson 1](../bp-1-hello-world/#part3)) |
 | Print String → **Duration** | `1.0` |
 
-1. In the level, click a coin. Choose the **Move** ![Move tool: four blue arrows](../../assets/unreal/icon-vp-move.png) tool ![Move tool: four blue arrows](../../assets/unreal/icon-vp-move.png) (Shortcut: W).
+1. In the level, click a coin. Choose the **Move** ![Move tool: four blue arrows](../../assets/unreal/icon-vp-move.png) tool (Shortcut: W).
 2. Hold **Alt** and drag one of the arrows. A copy of the coin comes with it. Repeat until you have 10 coins in a line.
-3. In BP_Coin, open Print String's **▾** and set the colour and duration above. **Compile**, **Save** and **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png).
+3. In BP_Coin, open Print String's **▾** and set the colour and duration above. **Compile** ![Compile button: a small grid with a coloured circle (yellow ? = needs compiling, green tick = done)](../../assets/unreal/icon-bp-compile.png), **Save** and **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png).
 
 ## Troubleshooting
 

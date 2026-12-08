@@ -103,7 +103,7 @@ The top picture lies on the **XY** plane. The side picture goes on the plane at 
 | Face | **XZ** plane (not XY) |
 
 1. Click **Home** ![Home icon: a small white house](../../assets/fusion/icon-home.png) (above the ViewCube's top-left corner) to see the box and the fork at an angle.
-2. On the **SOLID** tab, open **INSERT ▾** and choose **Canvas**. The **Canvas** box opens on the right.
+2. On the **SOLID** tab, open **INSERT ▾** and choose **Canvas** ![Canvas icon: a blue picture of mountains](../../assets/fusion/icon-insert-canvas.png). The **Canvas** ![Canvas icon: a blue picture of mountains](../../assets/fusion/icon-insert-canvas.png) box opens on the right.
 3. Click the button beside **Image**, open **fork images**, click **fork side** and click **Open**.
 4. For **Face**, open **Origin** in the **Browser** with the **▶** arrow and click **XZ**. The side picture appears standing up at a right angle to the top view.
 

@@ -42,7 +42,7 @@ This lesson has no amber or red settings.
 
 ### Where things are
 
-Same places as in [C# 1](../u-05-spinner/): **Project** window, **Visual Studio**, **Inspector**, **Console**, **Play**.
+Same places as in [C# 1](../u-05-spinner/): **Project** ![Project tab: a folder and the word Project](../../assets/unity/icon-tab-project.png) window, **Visual Studio**, **Inspector** ![Inspector tab: an i and the word Inspector](../../assets/unity/icon-tab-inspector.png), **Console** ![Console tab](../../assets/unity/icon-tab-console.png), **Play** ![Play button: a white triangle](../../assets/unity/icon-play.png).
 
 ```brief
 Part 1 · The script
@@ -92,7 +92,7 @@ public class FollowCamera : MonoBehaviour
 
 1. Drag **FollowCamera** onto **Main Camera** in the Hierarchy. Its Inspector shows **Target: None (Transform)** and **Offset**.
 2. Drag **Player** from the Hierarchy into the **Target** slot. It now reads **Player (Transform)**.
-3. Press **Play** and walk around with **W A S D**. The camera stays behind and above, looking down at the player. Stop and save.
+3. Press **Play** ![Play button: a white triangle](../../assets/unity/icon-play.png) and walk around with **W A S D**. The camera stays behind and above, looking down at the player. Stop and save.
 
 - [ ] **Target** reads **Player (Transform)**
 - [ ] In Play mode, the camera follows the player everywhere

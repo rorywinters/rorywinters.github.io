@@ -25,10 +25,10 @@
   "from": "shots/blender-menu.png",
   "shot": "shots/blender-menu.png",
   "box": [
+   0,
    1,
-   1,
-   26,
-   24
+   23,
+   23
   ]
  },
  {
@@ -43,7 +43,7 @@
   "box": [
    15,
    66,
-   27,
+   24,
    24
   ]
  },
@@ -155,7 +155,7 @@
   "box": [
    1255,
    66,
-   29,
+   22,
    24
   ]
  },
@@ -170,9 +170,9 @@
   "shot": "shots/3dviewport-sidebar-tabs.png",
   "box": [
    1302,
-   64,
-   26,
-   26
+   65,
+   23,
+   25
   ]
  },
  {
@@ -186,9 +186,9 @@
   "shot": "shots/3dviewport-sidebar-tabs.png",
   "box": [
    1357,
-   64,
-   27,
-   26
+   65,
+   24,
+   25
   ]
  },
  {
@@ -697,10 +697,10 @@
   "from": "shots/outliner-chevron-popover-sort.png",
   "shot": "shots/outliner-chevron-popover-sort.png",
   "box": [
-   139,
-   140,
-   24,
-   26
+   141,
+   146,
+   21,
+   20
   ]
  },
  {
@@ -713,10 +713,10 @@
   "from": "shots/outliner-chevron-popover-sort.png",
   "shot": "shots/outliner-chevron-popover-sort.png",
   "box": [
-   191,
-   140,
-   20,
-   26
+   190,
+   145,
+   23,
+   21
   ]
  },
  {
@@ -730,9 +730,9 @@
   "shot": "shots/outliner-chevron-popover-sort.png",
   "box": [
    239,
-   140,
-   20,
-   24
+   145,
+   24,
+   19
   ]
  },
  {
@@ -745,10 +745,10 @@
   "from": "shots/outliner-chevron-popover-sort.png",
   "shot": "shots/outliner-chevron-popover-sort.png",
   "box": [
-   263,
-   140,
-   20,
-   26
+   265,
+   142,
+   23,
+   24
   ]
  },
  {
@@ -873,10 +873,10 @@
   "from": "shots/add-mesh-quad-sphere.png",
   "shot": "shots/add-mesh-quad-sphere.png",
   "box": [
-   12,
-   33,
-   30,
-   26
+   16,
+   36,
+   20,
+   22
   ]
  },
  {
@@ -2169,10 +2169,10 @@
   "from": "shots/sidebar-tab-right-click-search.png",
   "shot": "shots/sidebar-tab-right-click-search.png",
   "box": [
-   22,
-   48,
-   30,
-   28
+   26,
+   54,
+   24,
+   22
   ]
  },
  {
@@ -2185,10 +2185,10 @@
   "from": "shots/view-menu-right-click.png",
   "shot": "shots/view-menu-right-click.png",
   "box": [
-   2,
-   32,
-   28,
-   26
+   7,
+   35,
+   24,
+   20
   ]
  },
  {
@@ -2621,7 +2621,8 @@
    58,
    22,
    22
-  ]
+  ],
+  "redrawn_from": "svg/icon-edit-redo.svg (CC BY-SA 4.0)"
  },
  {
   "file": "icon-menu-search.png",
@@ -2685,7 +2686,8 @@
    109,
    28,
    28
-  ]
+  ],
+  "redrawn_from": "svg/icon-tab-armature-data.svg (CC BY-SA 4.0)"
  },
  {
   "file": "icon-in-front-ticked.png",
@@ -2713,10 +2715,10 @@
   "from": "shots/preferences-save-load-page.png",
   "shot": "shots/preferences-save-load-page.png",
   "box": [
-   4,
-   618,
-   28,
-   28
+   8,
+   623,
+   21,
+   18
   ]
  },
  {
@@ -2728,10 +2730,10 @@
   "version": "Blender 5.3",
   "shot": "shots/fbx-path-mode-copy-embed-on.png",
   "box": [
-   325,
-   34,
-   353,
-   61
+   326,
+   35,
+   25,
+   26
   ]
  },
  {
@@ -2973,5 +2975,277 @@
    24,
    24
   ]
+ },
+ {
+  "file": "icon-jump-to-start.png",
+  "name": "Jump to Endpoint (start)",
+  "what": "Jumps the playhead to the first frame",
+  "where": "Timeline header, middle (playback buttons)",
+  "menu": "Click it (Shortcut: Shift Left Arrow)",
+  "version": "Blender 5.2/5.3",
+  "shot": "shots/timeline-playback-frame-120.png",
+  "box": [
+   63,
+   5,
+   18,
+   19
+  ],
+  "from": "shots/timeline-playback-frame-120.png"
+ },
+ {
+  "file": "icon-jump-to-prev-keyframe.png",
+  "name": "Jump to Keyframe (previous)",
+  "what": "Jumps back to the previous keyframe",
+  "where": "Timeline header, middle",
+  "menu": "Click it (Shortcut: Down Arrow)",
+  "version": "Blender 5.2/5.3",
+  "shot": "shots/timeline-playback-frame-120.png",
+  "box": [
+   84,
+   6,
+   25,
+   18
+  ],
+  "from": "shots/timeline-playback-frame-120.png"
+ },
+ {
+  "file": "icon-play-reverse.png",
+  "name": "Play Animation (reverse)",
+  "what": "Plays the animation backwards",
+  "where": "Timeline header, middle",
+  "menu": "Click it (Shortcut: Shift Ctrl Spacebar)",
+  "version": "Blender 5.2/5.3",
+  "shot": "shots/timeline-playback-frame-120.png",
+  "box": [
+   112,
+   4,
+   21,
+   21
+  ],
+  "from": "shots/timeline-playback-frame-120.png"
+ },
+ {
+  "file": "icon-play.png",
+  "name": "Play Animation",
+  "what": "Plays the animation; click again to pause",
+  "where": "Timeline header, middle",
+  "menu": "Click it (Shortcut: Spacebar)",
+  "version": "Blender 5.2/5.3",
+  "shot": "shots/timeline-playback-frame-120.png",
+  "box": [
+   137,
+   4,
+   19,
+   21
+  ],
+  "from": "shots/timeline-playback-frame-120.png"
+ },
+ {
+  "file": "icon-jump-to-next-keyframe.png",
+  "name": "Jump to Keyframe (next)",
+  "what": "Jumps forward to the next keyframe",
+  "where": "Timeline header, middle",
+  "menu": "Click it (Shortcut: Up Arrow)",
+  "version": "Blender 5.2/5.3",
+  "shot": "shots/timeline-playback-frame-120.png",
+  "box": [
+   159,
+   6,
+   25,
+   18
+  ],
+  "from": "shots/timeline-playback-frame-120.png"
+ },
+ {
+  "file": "icon-jump-to-end.png",
+  "name": "Jump to Endpoint (end)",
+  "what": "Jumps the playhead to the last frame",
+  "where": "Timeline header, middle",
+  "menu": "Click it (Shortcut: Shift Right Arrow)",
+  "version": "Blender 5.2/5.3",
+  "shot": "shots/timeline-playback-frame-120.png",
+  "box": [
+   188,
+   5,
+   18,
+   19
+  ],
+  "from": "shots/timeline-playback-frame-120.png"
+ },
+ {
+  "file": "icon-preview-range.png",
+  "name": "Use Preview Range",
+  "what": "Turns on a temporary frame range just for playback",
+  "where": "Timeline header, left of Start",
+  "menu": "Click the stopwatch",
+  "version": "Blender 5.2/5.3",
+  "shot": "shots/timeline-start-end-120.png",
+  "box": [
+   107,
+   8,
+   23,
+   24
+  ],
+  "from": "shots/timeline-start-end-120.png"
+ },
+ {
+  "file": "icon-pin.png",
+  "name": "Pin",
+  "what": "Keeps the Properties editor on this item even when you select something else",
+  "where": "Properties editor, top right",
+  "menu": "Click it",
+  "version": "Blender 5.2/5.3",
+  "shot": "shots/render-engine-eevee.png",
+  "box": [
+   304,
+   10,
+   23,
+   23
+  ],
+  "from": "shots/render-engine-eevee.png"
+ },
+ {
+  "file": "icon-presets.png",
+  "name": "Presets",
+  "what": "Opens a list of ready-made settings for the panel",
+  "where": "Right end of a panel header (e.g. Format)",
+  "menu": "Click it",
+  "version": "Blender 5.2/5.3",
+  "shot": "shots/output-format-frame-range.png",
+  "box": [
+   226,
+   6,
+   22,
+   22
+  ],
+  "from": "shots/output-format-frame-range.png"
+ },
+ {
+  "file": "icon-file-browse.png",
+  "name": "Browse (folder)",
+  "what": "Opens the File Browser to pick a folder or file path",
+  "where": "Right end of a path box (e.g. Output)",
+  "menu": "Click it",
+  "version": "Blender 5.2/5.3",
+  "shot": "shots/output-path-tmp.png",
+  "box": [
+   248,
+   39,
+   24,
+   23
+  ],
+  "from": "shots/output-path-tmp.png"
+ },
+ {
+  "file": "icon-lock-unlocked.png",
+  "name": "Lock (unlocked)",
+  "what": "Locks one transform value so it can't be changed in the viewport",
+  "where": "Sidebar or Object properties, right of each Location/Rotation/Scale value",
+  "menu": "Click it to lock (it closes)",
+  "version": "Blender 5.2/5.3",
+  "shot": "shots/camera-transform-keyed.png",
+  "box": [
+   257,
+   65,
+   18,
+   23
+  ],
+  "from": "shots/camera-transform-keyed.png"
+ },
+ {
+  "file": "icon-animate-property.png",
+  "name": "Animate Property (dot)",
+  "what": "Inserts a keyframe for this one value; turns into a diamond",
+  "where": "Right of a value in Properties",
+  "menu": "Click the dot (Shortcut: hover and press I)",
+  "version": "Blender 5.2/5.3",
+  "shot": "shots/camera-lens-perspective-24mm.png",
+  "box": [
+   256,
+   49,
+   12,
+   12
+  ],
+  "from": "shots/camera-lens-perspective-24mm.png"
+ },
+ {
+  "file": "icon-image-browse.png",
+  "name": "Browse Image",
+  "what": "Picks an image that is already in the file",
+  "where": "Image Texture node, left of the image name",
+  "menu": "Click it",
+  "version": "Blender 5.2/5.3",
+  "shot": "shots/remembrance-image-emission-nodes.png",
+  "box": [
+   39,
+   102,
+   18,
+   22
+  ],
+  "from": "shots/remembrance-image-emission-nodes.png"
+ },
+ {
+  "file": "icon-image-open.png",
+  "name": "Open Image",
+  "what": "Opens an image file from your computer",
+  "where": "Image Texture node, right of the image name",
+  "menu": "Click the folder (Shortcut: Alt O)",
+  "version": "Blender 5.2/5.3",
+  "shot": "shots/remembrance-image-emission-nodes.png",
+  "box": [
+   226,
+   103,
+   22,
+   21
+  ],
+  "from": "shots/remembrance-image-emission-nodes.png"
+ },
+ {
+  "file": "icon-material-data.png",
+  "name": "Material",
+  "what": "The object's material (red ball); click to open it",
+  "where": "Outliner, beside the mesh data",
+  "menu": "Click it",
+  "version": "Blender 5.2/5.3",
+  "shot": "shots/outliner-cube-expanded-camera-light.png",
+  "box": [
+   184,
+   134,
+   26,
+   24
+  ],
+  "from": "shots/outliner-cube-expanded-camera-light.png"
+ },
+ {
+  "file": "icon-constraint-track-to.png",
+  "name": "Track To constraint",
+  "what": "Makes an object (light or camera) always point at a target",
+  "where": "Object Constraint properties, constraint header",
+  "menu": "Add Object Constraint > Track To",
+  "version": "Blender 5.2/5.3",
+  "shot": "shots/street-corner-light-track-to-constraint.png",
+  "box": [
+   1623,
+   350,
+   26,
+   24
+  ],
+  "from": "shots/street-corner-light-track-to-constraint.png"
+ },
+ {
+  "file": "icon-outliner-modifiers.png",
+  "name": "Modifiers (Outliner)",
+  "what": "Shows the object has modifiers; click to open the Modifier tab",
+  "where": "Outliner, beside the object name",
+  "menu": "Click it",
+  "version": "Blender 5.2/5.3",
+  "shot": "shots/flag-solidify-subdivision-modifiers.png",
+  "box": [
+   1459,
+   117,
+   22,
+   21
+  ],
+  "from": "shots/flag-solidify-subdivision-modifiers.png"
  }
 ]

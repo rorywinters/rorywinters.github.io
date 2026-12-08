@@ -15,9 +15,9 @@ You make a cube that drives around the level with **W**, **A**, **S** and **D**,
 | **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel | Right side of the window. If it's missing: **Window → Details**. |
 | **Outliner** ![Outliner icon: three lines like a list](../../assets/unreal/icon-outliner-tab.png) | Top-right panel (list of everything in the level) |
 | **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png) (green ▶) | Main toolbar, top middle |
-| **Components** panel (in a Blueprint) | Top-left of the Blueprint editor |
+| **Components** ![Components panel tab: a C shape](../../assets/unreal/icon-bp-components-tab.png) panel (in a Blueprint) | Top-left of the Blueprint editor |
 | **+ Add** ![+ Add button: a green plus sign](../../assets/unreal/icon-cd-add.png) (in a Blueprint) | Top of the Components panel |
-| **Compile**, **Save**, **Class Defaults** | Blueprint editor toolbar, along the top |
+| **Compile** ![Compile button: a small grid with a coloured circle (yellow ? = needs compiling, green tick = done)](../../assets/unreal/icon-bp-compile.png), **Save**, **Class Defaults** ![Class Defaults button: a pencil on a page](../../assets/unreal/icon-bp-class-defaults.png) | Blueprint editor toolbar, along the top |
 
 This lesson has no heavy settings.
 
@@ -87,7 +87,7 @@ Part 6 · Place and test
 
 DefaultPawn already has its own built-in **Mesh Component**. Don't change it: swapping its shape can make it invisible in Play. Add a new one.
 
-1. In the **Components** panel (top-left), click the top item, **Rob1 (Self)**, so the new part attaches at the root.
+1. In the **Components** ![Components panel tab: a C shape](../../assets/unreal/icon-bp-components-tab.png) panel (top-left), click the top item, **Rob1 (Self)**, so the new part attaches at the root.
 2. Click **+ Add** ![+ Add button: a green plus sign](../../assets/unreal/icon-cd-add.png) and choose **Static Mesh**. It's called **StaticMesh2** because DefaultPawn already has one.
 3. In the **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel (right side), find **Static Mesh**. Click **None**, type **cube**, and pick a cube. A cube appears in the Blueprint viewport.
 4. If no cube shows in the list, click the settings gear in that list and tick **Show Engine Content**.
@@ -137,8 +137,8 @@ DefaultPawn already has its own built-in **Mesh Component**. Don't change it: sw
 | **Auto Possess Player** | Player 0 |
 
 1. Click **Rob1 (Self)**, click **+ Add** ![+ Add button: a green plus sign](../../assets/unreal/icon-cd-add.png), type **float** and add **Floating Pawn Movement**.
-2. Click **Class Defaults** in the toolbar. In the **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) search box, type **poss**. Change **Auto Possess Player** from **Disabled** to **Player 0**.
-3. Click **Compile**, then **Save**. Compile shows a green tick. Close the Blueprint tab.
+2. Click **Class Defaults** ![Class Defaults button: a pencil on a page](../../assets/unreal/icon-bp-class-defaults.png) in the toolbar. In the **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) search box, type **poss**. Change **Auto Possess Player** from **Disabled** to **Player 0**.
+3. Click **Compile** ![Compile button: a small grid with a coloured circle (yellow ? = needs compiling, green tick = done)](../../assets/unreal/icon-bp-compile.png), then **Save**. Compile shows a green tick. Close the Blueprint tab.
 
 > **Pick the right one:** **Floating Pawn Movement**, not **Character Movement** (only works on a Character) or **Projectile Movement** (flies off on its own).
 
@@ -173,7 +173,7 @@ DefaultPawn already has its own built-in **Mesh Component**. Don't change it: sw
 | Camera is too far away or too close | Change the SpringArm's Target Arm Length (smaller is closer). |
 | The mouse rotates the view | On the Spring Arm, untick **Use Pawn Control Rotation**. |
 | Nothing moves at all | Don't use **Constrain to Plane** on the movement component. |
-| Changes don't show up | After any change in the Blueprint, click **Compile** and then **Save**. |
+| Changes don't show up | After any change in the Blueprint, click **Compile** ![Compile button: a small grid with a coloured circle (yellow ? = needs compiling, green tick = done)](../../assets/unreal/icon-bp-compile.png) and then **Save**. |
 
 **Make it look like a robot (after it works)**
 

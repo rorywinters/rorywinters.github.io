@@ -145,7 +145,7 @@ public class Player : MonoBehaviour
 
 1. Click **Mover** and untick the box beside **Key Mover (Script)** in its Inspector, so the arrow keys don't move it too.
 2. Drag **Player** (the script) onto the **Player** GameObject.
-3. Press **Play**, click in the Game view, and walk with **W A S D**. Press **Space** to jump. Walk into the table: you bump it and stay upright. Stop and save.
+3. Press **Play** ![Play button: a white triangle](../../assets/unity/icon-play.png), click in the Game view, and walk with **W A S D**. Press **Space** to jump. Walk into the table: you bump it and stay upright. Stop and save.
 
 - [ ] In Play mode, W A S D walk the capsule around and Space makes it jump
 - [ ] It can't jump again in mid-air, and it stays upright when it bumps things

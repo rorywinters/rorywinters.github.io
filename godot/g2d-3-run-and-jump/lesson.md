@@ -27,7 +27,7 @@ You build a player that runs left and right, jumps with **Space**, falls with gr
 | Word | Meaning |
 | --- | --- |
 | **CharacterBody2D** | A body you move with code. It stops when it bumps into solid things. |
-| **StaticBody2D** | A solid body that never moves, like a floor or a wall. |
+| **StaticBody2D** ![StaticBody2D icon: a blue square with dotted corners](../../assets/godot/icon-node-static-body-2d.png) | A solid body that never moves, like a floor or a wall. |
 | **CollisionShape2D** | The invisible shape a body uses to bump into things. A body without one can't touch anything. |
 | **Gravity** | The pull downward. Godot adds it to the player's speed every frame while it's in the air. |
 | **Velocity** | Speed and direction together. `velocity.y` negative means moving up. |
@@ -70,7 +70,7 @@ Ledge | Copy the Floor · 300 × 40 at 300 · 420 | JUMP_VELOCITY −600
 @figure ../../assets/godot/menu-scene-save.png The Scene menu: New Scene is at the top, Save Scene further down.
 
 1. Open **MyFirst2D**. Choose **Scene → New Scene** (Shortcut: Ctrl+N). A new empty tab opens.
-2. In the **Scene** dock, click **2D Scene** ![2D Scene button: a blue circle and the words 2D Scene](../../assets/godot/icon-root-2d-scene.png). Rename **Node2D** to `Level`.
+2. In the **Scene** dock, click **2D Scene** ![2D Scene button: a blue circle and the words 2D Scene](../../assets/godot/icon-root-2d-scene.png). Rename **Node2D** ![Node2D icon: a blue circle](../../assets/godot/icon-node-2d.png) to `Level`.
 3. Choose **Scene → Save Scene** (Shortcut: Ctrl+S) and save it as `level.tscn`.
 
 - [ ] A **level.tscn** tab is open with **Level** as the root
@@ -79,22 +79,22 @@ Ledge | Copy the Floor · 300 × 40 at 300 · 420 | JUMP_VELOCITY −600
 
 | Node (under Level) | Setting | Value |
 | --- | --- | --- |
-| **StaticBody2D** → Transform | Position | x `576`, y `600` |
+| **StaticBody2D** ![StaticBody2D icon: a blue square with dotted corners](../../assets/godot/icon-node-static-body-2d.png) → Transform | Position | x `576`, y `600` |
 | **CollisionShape2D** (under StaticBody2D) | Shape | New **RectangleShape2D** |
 | RectangleShape2D | Size | x `1152`, y `40` |
 | **ColorRect** (under StaticBody2D) → Layout → Transform | Position | x `-576`, y `-20` |
 |  | Size | x `1152`, y `40` |
 | ColorRect | Color | **#3A9D23** (green) |
 
-1. Click **Level**, click **+** ![Add Child Node button: a plus sign](../../assets/godot/icon-add-child-node.png) (Add Child Node), type `staticbody2d` in Search, click **StaticBody2D** and click **Create**. It shows a yellow warning triangle ![StaticBody2D in the Scene dock with a yellow warning triangle](../../assets/godot/staticbody2d-warning.png): it has no shape yet.
+1. Click **Level**, click **+** ![Add Child Node button: a plus sign](../../assets/godot/icon-add-child-node.png) (Add Child Node), type `staticbody2d` in Search, click **StaticBody2D** ![StaticBody2D icon: a blue square with dotted corners](../../assets/godot/icon-node-static-body-2d.png) and click **Create**. It shows a yellow warning triangle ![StaticBody2D in the Scene dock with a yellow warning triangle](../../assets/godot/staticbody2d-warning.png): it has no shape yet.
 
 @figure ../../assets/godot/scene-level-staticbody2d.png StaticBody2D sits under Level. The yellow triangle goes away once it has a collision shape (step 3).
 
 @figure ../../assets/godot/search-staticbody2d.png Searching staticbody2d: StaticBody2D is at the bottom of the matches, under Node2D.
-2. Click **StaticBody2D** in the **Scene** dock to select it. Then in the **Inspector** (right side), open **Transform** under **Node2D** and set **Position** to x `576`, y `600`. That's near the bottom of the game window.
-3. With **StaticBody2D** selected, add a child **CollisionShape2D**. In the Inspector, click **Shape → <empty>** and choose **New RectangleShape2D**. A small blue box appears and the warning goes away.
+2. Click **StaticBody2D** ![StaticBody2D icon: a blue square with dotted corners](../../assets/godot/icon-node-static-body-2d.png) in the **Scene** dock to select it. Then in the **Inspector** (right side), open **Transform** under **Node2D** ![Node2D icon: a blue circle](../../assets/godot/icon-node-2d.png) and set **Position** to x `576`, y `600`. That's near the bottom of the game window.
+3. With **StaticBody2D** ![StaticBody2D icon: a blue square with dotted corners](../../assets/godot/icon-node-static-body-2d.png) selected, add a child **CollisionShape2D**. In the Inspector, click **Shape → <empty>** and choose **New RectangleShape2D**. A small blue box appears and the warning goes away.
 4. Click the word **RectangleShape2D** in the Inspector to open it. Set **Size** to `1152` and `40`. The blue box stretches across the window.
-5. Select **StaticBody2D** again and add a child **ColorRect**. In the Inspector, open **Layout → Transform** and set **Position** to `-576`, `-20` and **Size** to `1152`, `40`. Set **Color** to **#3A9D23** (click a code on this page to copy it, then paste it into the colour picker's hex box). A green strip now covers the blue box.
+5. Select **StaticBody2D** ![StaticBody2D icon: a blue square with dotted corners](../../assets/godot/icon-node-static-body-2d.png) again and add a child **ColorRect**. In the Inspector, open **Layout → Transform** and set **Position** to `-576`, `-20` and **Size** to `1152`, `40`. Set **Color** to **#3A9D23** (click a code on this page to copy it, then paste it into the colour picker's hex box). A green strip now covers the blue box.
 
 > The collision shape is what the player stands on. The ColorRect is only the paint, so players can see the floor. Without the ColorRect the floor still works, but it's invisible in the game.
 
@@ -106,16 +106,16 @@ Ledge | Copy the Floor · 300 × 40 at 300 · 420 | JUMP_VELOCITY −600
 | Node (under Level) | Setting | Value |
 | --- | --- | --- |
 | **CharacterBody2D** (rename `Player`) → Transform | Position | x `576`, y `300` |
-| **Sprite2D** (under Player) | Texture | icon.svg |
+| **Sprite2D** ![Sprite2D icon: a blue smiling face](../../assets/godot/icon-node-sprite-2d.png) (under Player) | Texture | icon.svg |
 | **CollisionShape2D** (under Player) | Shape | New **RectangleShape2D**, Size `128` × `128` |
 
 1. Click **Level** and add a child **CharacterBody2D**. Rename it `Player` and set its **Position** to `576`, `300`.
-2. With **Player** selected, add a child **Sprite2D** and drag **icon.svg** ![icon.svg in the FileSystem dock, under res://](../../assets/godot/icon-file-icon-svg.png) onto its **Texture**.
+2. With **Player** selected, add a child **Sprite2D** ![Sprite2D icon: a blue smiling face](../../assets/godot/icon-node-sprite-2d.png) and drag **icon.svg** ![icon.svg in the FileSystem dock, under res://](../../assets/godot/icon-file-icon-svg.png) onto its **Texture**.
 3. Select **Player** again and add a child **CollisionShape2D** with a **New RectangleShape2D**, **Size** `128` × `128`. The blue box fits around the logo.
 
 > **Pick the right one:** **CharacterBody2D**, not **RigidBody2D** (pushed around by physics, not by your keys) or **CharacterBody3D**.
 
-- [ ] The Scene dock shows **Player** with **Sprite2D** and **CollisionShape2D** under it
+- [ ] The Scene dock shows **Player** with **Sprite2D** ![Sprite2D icon: a blue smiling face](../../assets/godot/icon-node-sprite-2d.png) and **CollisionShape2D** under it
 - [ ] The blue collision box fits around the logo
 
 ## Part 4 · Movement script
@@ -152,7 +152,7 @@ Optional. A ledge to jump onto.
 | CollisionShape2D Size | `300` × `40` |
 | ColorRect Position / Size | `-150`, `-20` / `300` × `40` |
 
-1. Right-click **StaticBody2D** and choose **Duplicate** ![Duplicate in the right-click menu](../../assets/godot/menu-item-duplicate.png) (Shortcut: Ctrl+D). On the copy's CollisionShape2D, click the shape and choose **Make Unique**, so changing its size doesn't change the floor. Then set the values above.
+1. Right-click **StaticBody2D** ![StaticBody2D icon: a blue square with dotted corners](../../assets/godot/icon-node-static-body-2d.png) and choose **Duplicate** ![Duplicate in the right-click menu](../../assets/godot/menu-item-duplicate.png) (Shortcut: Ctrl+D). On the copy's CollisionShape2D, click the shape and choose **Make Unique**, so changing its size doesn't change the floor. Then set the values above.
 2. If the ledge is too high to reach, change `JUMP_VELOCITY` to `-600.0`.
 
 ## Troubleshooting

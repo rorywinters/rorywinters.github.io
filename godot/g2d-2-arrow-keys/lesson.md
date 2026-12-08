@@ -48,7 +48,7 @@ This lesson has no amber or red settings.
 | Thing | Where on the screen |
 | --- | --- |
 | **Attach Script** button (a scroll with a green +) | Top of the **Scene** dock, top-left |
-| **Script** main screen (the script editor) | **Script** button, top middle |
+| **Script** ![Script button: a scroll and the word Script](../../assets/godot/icon-main-script.png) main screen (the script editor) | **Script** ![Script button: a scroll and the word Script](../../assets/godot/icon-main-script.png) button, top middle |
 | **Errors** | Bottom of the script editor, in red, with the line number |
 | **Scene**, **FileSystem**, **Inspector**, **Run** buttons | Same places as in [Lesson 1](../g2d-1-first-scene/) |
 
@@ -72,14 +72,14 @@ Spin | rotation += 2 * delta | Turns while it moves
 | **Template** | **Object: Empty** |
 | **Path** | res://sprite_2d.gd (filled in for you) |
 
-1. Open your **MyFirst2D** project. In the **Scene** dock, click **Sprite2D**.
-2. Right-click **Sprite2D** and choose **Attach Script** ![Attach Script... in the right-click menu](../../assets/godot/menu-item-attach-script.png). Or click the **Attach Script** button ![Attach Script button: a scroll with a green plus](../../assets/godot/icon-attach-script.png) at the top of the Scene dock. The **Attach Node Script** window opens.
+1. Open your **MyFirst2D** project. In the **Scene** dock, click **Sprite2D** ![Sprite2D icon: a blue smiling face](../../assets/godot/icon-node-sprite-2d.png).
+2. Right-click **Sprite2D** ![Sprite2D icon: a blue smiling face](../../assets/godot/icon-node-sprite-2d.png) and choose **Attach Script** ![Attach Script... in the right-click menu](../../assets/godot/menu-item-attach-script.png). Or click the **Attach Script** button ![Attach Script button: a scroll with a green plus](../../assets/godot/icon-attach-script.png) at the top of the Scene dock. The **Attach Node Script** window opens.
 
 @figure ../../assets/godot/node-right-click-menu.png Right-clicking a node in the Scene dock opens this menu. Attach Script is in the middle; Rename and Duplicate are here too.
 @figure ../../assets/godot/attach-node-script.png The Attach Node Script window. Template starts as Node: Default. Click it and choose Object: Empty, so the script starts with only one line. Leave Built-in Script unticked.
 
 3. Set **Template** to **Object: Empty** ![Template set to Object: Empty](../../assets/godot/template-object-empty.png), and leave the rest. Click **Create**.
-4. The **Script** screen opens with one line: `extends Sprite2D`. A scroll icon now shows beside Sprite2D in the Scene dock.
+4. The **Script** ![Script button: a scroll and the word Script](../../assets/godot/icon-main-script.png) screen opens with one line: `extends Sprite2D`. A scroll icon now shows beside Sprite2D in the Scene dock.
 
 - [ ] Sprite2D has a scroll icon beside it in the Scene dock
 @figure ../../assets/godot/script-editor-extends.png The script editor after Create: Sprite2D has a scroll icon in the Scene dock, and the script shows one line, extends Sprite2D.

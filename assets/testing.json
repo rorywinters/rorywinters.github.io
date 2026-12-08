@@ -1,5 +1,12 @@
 [
   {
+    "id": "icons-harvest-dec8",
+    "date": "Dec 8",
+    "title": "Icons from your Dropbox screenshots: new icon sheets for Unreal, Godot, Fusion and Unity; more Blender 5.3 icons; bad icons redone",
+    "url": "/unreal/icons/",
+    "note": "Check the icon sheets (/unreal/icons/, /godot/icons/, /fusion/icons/, /unity/icons/, /blender5.3/icons/) and a few lessons for icons in the right places. Construct 3 and Piskel come in the next push."
+  },
+  {
     "id": "blender53-spider-rig",
     "date": "Dec 8",
     "title": "New Blender 5.3 lesson: Rigging 3 · A Walking Spider",

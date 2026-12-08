@@ -96,7 +96,7 @@ Use a large brush and low strength. Rolling hills have long, gentle slopes with 
 
 @figure sculpt-settings.png The Sculpt tool's settings, in the left side panel. A curved arrow at the right of a row means it's been changed from the default; click the arrow to put it back.
 
-1. Click the **Sculpt** tab, then select the **Sculpt** tool (left side panel).
+1. Click the **Sculpt** ![Sculpt tab](../../assets/unreal/icon-landscape-sculpt-tab.png) tab, then select the **Sculpt** tool (left side panel).
 2. Under **Tool Settings**, click in **Tool Strength**, type `0.29` and press **Enter**.
 3. Under **Brush Settings**, click in **Brush Size**, type `8192` and press **Enter**. Leave **Brush Falloff** at **0.5**. A curved arrow appears at the right of each row you changed.
 > **Moving around the viewport.** Hold the **right mouse button** and use **W A S D** to fly (**Q** down, **E** up). This doesn't paint, even with the Sculpt tool on. The landscape is big, so if the camera crawls or doesn't move, click **Camera Speed** ![Camera Speed button: a small movie camera with a number, such as 8.4](../../assets/unreal/icon-camera-speed.png) (top-right corner of the viewport) and drag it up to about `8`. To speed up while flying, hold the right button and roll the mouse wheel **up**; rolling down slows it.

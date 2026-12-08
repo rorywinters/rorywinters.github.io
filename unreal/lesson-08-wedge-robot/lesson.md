@@ -194,14 +194,14 @@ A Blueprint is the robot's parts plus its instructions. Here you add the parts a
 Everything else stays at its default.
 
 1. In your **Robot** folder, right-click → **Blueprint Class** ![Blueprint Class icon: white boxes joined by lines, blue underline](../../assets/unreal/icon-add-blueprint-class.png) → **Pawn**. Name it **BP_SharpTurnRobot** and double-click to open it.
-2. In the **Components** panel (top left), click **+ Add → Static Mesh**. Name it **RobotMesh**.
+2. In the **Components** ![Components panel tab: a C shape](../../assets/unreal/icon-bp-components-tab.png) panel (top left), click **+ Add → Static Mesh**. Name it **RobotMesh**.
 3. Drag **RobotMesh** on top of **DefaultSceneRoot**. It replaces it and becomes the root.
 4. With RobotMesh selected, go to **Details → Static Mesh** and pick your robot mesh.
 5. Click **+ Add → Floating Pawn Movement**. In its Details, set **Max Speed** (green) to **600**.
 6. Select **RobotMesh**, then **+ Add → Spring Arm**. Set **Target Arm Length** (green) to **600** and **Rotation Y** to **-30**.
 7. Select **SpringArm**, then **+ Add → Camera**. It attaches to the end of the arm.
 8. With **Camera** selected, check **Transform → Rotation**. If **Y** is not **0**, type **0**. Otherwise the camera points up or down instead of along the arm.
-9. Click **Compile**, then **Save**.
+9. Click **Compile** ![Compile button: a small grid with a coloured circle (yellow ? = needs compiling, green tick = done)](../../assets/unreal/icon-bp-compile.png), then **Save**.
 
 > **Pick the right one:** add **Floating Pawn Movement**, not **Character Movement** or **Projectile Movement**. Character Movement only works on a Character Blueprint, and Projectile Movement flies off on its own.
 
@@ -213,9 +213,9 @@ Everything else stays at its default.
 | **Variable Type** | Float |
 | **Default Value** | 150.0 |
 
-1. Find the **My Blueprint** panel, under Components on the left. (Missing? **Window → My Blueprint**.)
+1. Find the **My Blueprint** ![My Blueprint panel tab: an open book](../../assets/unreal/icon-bp-my-blueprint-tab.png) panel, under Components on the left. (Missing? **Window → My Blueprint**.)
 2. On the **Variables** line, click **+**. Name it **TurnSpeed** and set the type to **Float**.
-3. Click **Compile**. You can't set a value until you compile.
+3. Click **Compile** ![Compile button: a small grid with a coloured circle (yellow ? = needs compiling, green tick = done)](../../assets/unreal/icon-bp-compile.png). You can't set a value until you compile.
 4. With TurnSpeed selected, look at the bottom of the **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel. Under **Default Value**, type **150** (green) in the Turn Speed box.
 
 150 means the robot turns 150 degrees every second while A or D is held. Higher means sharper turns. TurnSpeed is the only variable the driving part needs.
@@ -231,7 +231,7 @@ Every frame, the robot checks which keys are held. Each key gets its own row of 
 
 **Event Graph basics**
 
-The **Event Graph** is the big grid in the middle of the Blueprint editor (the EventGraph tab). Instead of typing code, you place **nodes** and connect them with **wires**.
+The **Event Graph** ![Event Graph tab: white boxes joined by a line](../../assets/unreal/icon-bp-event-graph.png) is the big grid in the middle of the Blueprint editor (the EventGraph tab). Instead of typing code, you place **nodes** and connect them with **wires**.
 
 - **Right-click** empty space to add a node, then type its name.
 - **Hold right mouse and drag** to move around. **Scroll** to zoom.
@@ -309,7 +309,7 @@ The S row is a copy of the W row. Only these change:
 2. Wire **Then 1** into the new Branch.
 3. Drag a second blue wire from Get Player Controller into the new Is Input Key Down's **Target**. Copies lose wires to nodes you didn't copy, so Target shows **[self]** until you connect it.
 4. Change the key to **S** and **Scale Value** to **-1.0**. Check the red wire reaches the Condition. A ticked Condition box means "always true" and the robot would never stop.
-5. **Compile** and **Save**.
+5. **Compile** ![Compile button: a small grid with a coloured circle (yellow ? = needs compiling, green tick = done)](../../assets/unreal/icon-bp-compile.png) and **Save**.
 
 - [ ] Sequence has Then 0 to Then 3
 - [ ] W and S rows wired, with Scale Value 1.0 and -1.0
@@ -359,7 +359,7 @@ When it's done, Then 2 feeds the D Branch, and True runs Add Actor Local Rotatio
 7. Drag **TurnSpeed** (green) from My Blueprint into the graph and choose **Get**.
 8. Add a **Multiply**. Wire **TurnSpeed** into one input and **Delta Seconds** (green pin on Event Tick) into the other. **Neither input should still show 0.0.**
 9. Wire the Multiply's output into **Z (Yaw)**, not Y (Pitch), which tips the nose up. Leave X and Y at 0.0.
-10. **Compile**, **Save**.
+10. **Compile** ![Compile button: a small grid with a coloured circle (yellow ? = needs compiling, green tick = done)](../../assets/unreal/icon-bp-compile.png), **Save**.
 
 > **Pick the right one:** **Add Actor Local Rotation** (Target is Actor), not **Add Local Rotation (RobotMesh)**, which spins only the mesh and leaves the camera behind, and not **Add Relative Rotation** or **Add Actor World Rotation**. **Multiply** is the plain one under **Math → Operators** (two inputs, one output), not **Multiply (Vector)** or **Multiply by Pi**. When you drag in **TurnSpeed**, choose **Get** (a pill with one output), not **Set** (it has white arrow pins).
 
@@ -380,7 +380,7 @@ The A row matches the D row, plus a second Multiply that turns the number negati
 5. **Re-wire Delta Seconds.** Pasting keeps the wire from TurnSpeed but loses the wire from Event Tick, so the new Multiply shows **0.0**. Drag from **Delta Seconds** into that 0.0 input.
 6. Drag off the new Multiply's output and add a second **Multiply**. Type **-1** in its empty box.
 7. Wire that second Multiply into **Z (Yaw)**.
-8. **Compile**, **Save**.
+8. **Compile** ![Compile button: a small grid with a coloured circle (yellow ? = needs compiling, green tick = done)](../../assets/unreal/icon-bp-compile.png), **Save**.
 
 **Check before you test**
 
@@ -423,7 +423,7 @@ Everything else stays at its default.
 1. In your **Robot** folder, right-click → **Blueprint Class** ![Blueprint Class icon: white boxes joined by lines, blue underline](../../assets/unreal/icon-add-blueprint-class.png) → **Game Mode Base** (a big button under Common Classes). Name it **GM_SharpTurnRobot**.
 2. Open it. It shows a list of settings (a data-only Blueprint). That's normal.
 3. Under **Classes**, set **Default Pawn Class** to **None** (top of the list).
-4. **Compile**, **Save** and close.
+4. **Compile** ![Compile button: a small grid with a coloured circle (yellow ? = needs compiling, green tick = done)](../../assets/unreal/icon-bp-compile.png), **Save** and close.
 
 > **Pick the right one:** **Game Mode Base**, not **Game Mode** or **Game State Base**. Game Mode adds match rules this project doesn't need, and Game State only stores scores.
 
@@ -584,7 +584,7 @@ When it's done, a Branch sits between the hit event and Add Impulse, and only ob
 | **Axis Value** | → **Val** |
 
 1. In the Robot Blueprint, select **SpringArm** and tick **Use Pawn Control Rotation**.
-2. Click **Class Defaults** on the toolbar, search **controller rotation** and untick **Use Controller Rotation Yaw**. Now the mouse turns only the camera, not the robot.
+2. Click **Class Defaults** ![Class Defaults button: a pencil on a page](../../assets/unreal/icon-bp-class-defaults.png) on the toolbar, search **controller rotation** and untick **Use Controller Rotation Yaw**. Now the mouse turns only the camera, not the robot.
 3. In the Event Graph, right-click and add the **Mouse X** event.
 4. Drag from its **Axis Value** and add **Add Controller Yaw Input**.
 5. Compile, Save and test: moving the mouse left and right swings the camera around the robot.

@@ -161,7 +161,7 @@ Later lessons bring in things from Blender and from **Fab** ![Fab button: a smal
 | **Space** | Jump |
 | **Esc** | Stop playing |
 
-1. Click the green **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png) triangle ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png) in the main toolbar. (Shortcut: Alt+P)
+1. Click the green **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png) triangle in the main toolbar. (Shortcut: Alt+P)
 2. **Click once inside the game view** so it listens to your keys and mouse. The mouse pointer disappears.
 3. Run around and jump. Try to climb onto the blocks: some are too high to jump onto.
 4. Press **Esc** to stop.

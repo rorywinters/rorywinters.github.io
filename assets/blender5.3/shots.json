@@ -1,52 +1,72 @@
 [
  {
   "file": "shots/3dviewport-sidebar-tabs.png",
-  "label": "3dviewport sidebar tabs",
+  "label": "Full Blender 5.3 window, default cube, sidebar open",
+  "where": "",
+  "shows": "",
+  "version": "Blender 5.3",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/5-3-splash-quick-setup.png",
+  "label": "Splash: Import 5.2 preferences",
+  "where": "",
+  "shows": "",
+  "version": "Blender 5.3.0",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/add-cylinder-panel-tall-ui.png",
+  "label": "Blender, Add Cylinder operator panel, cylinder on axle (tall window)",
   "where": "",
   "shows": "",
   "version": "",
   "added": "2026-12-08",
-  "label_from": "file-name",
+  "label_from": "rory-dropbox-screenshot",
   "used_in": []
  },
  {
   "file": "shots/add-mesh-quad-sphere.png",
-  "label": "Add mesh quad sphere",
+  "label": "Add > Mesh menu with Plane, Cube, Circle, UV Sphere, Monkey etc. (5.3; Modern Primitive add-on visible)",
   "where": "",
   "shows": "",
-  "version": "",
+  "version": "Blender 5.3",
   "added": "2026-12-08",
-  "label_from": "file-name",
+  "label_from": "rory-dropbox-screenshot",
   "used_in": []
  },
  {
   "file": "shots/add-scene-effect-bloom.png",
-  "label": "Add scene effect bloom",
+  "label": "Search result: Camera & Lens Effects > Bloom (5.3)",
   "where": "",
   "shows": "",
-  "version": "",
+  "version": "Blender 5.3",
   "added": "2026-12-08",
-  "label_from": "file-name",
+  "label_from": "rory-dropbox-screenshot",
   "used_in": []
  },
  {
   "file": "shots/add-scene-effect-list-1.png",
-  "label": "Add scene effect list 1",
+  "label": "Add Scene Effect list: Bloom, Chromatic Aberration, Film Grain, Vignette (5.3)",
   "where": "",
   "shows": "",
-  "version": "",
+  "version": "Blender 5.3",
   "added": "2026-12-08",
-  "label_from": "file-name",
+  "label_from": "rory-dropbox-screenshot",
   "used_in": []
  },
  {
   "file": "shots/add-scene-effect-list-2.png",
-  "label": "Add scene effect list 2",
+  "label": "Scene effect list continued: Creative effects, globe download icons (5.3)",
   "where": "",
   "shows": "",
-  "version": "",
+  "version": "Blender 5.3",
   "added": "2026-12-08",
-  "label_from": "file-name",
+  "label_from": "rory-dropbox-screenshot",
   "used_in": []
  },
  {
@@ -62,6 +82,16 @@
   ]
  },
  {
+  "file": "shots/add-uv-sphere-low-segments.png",
+  "label": "Add UV Sphere panel, 4 segments 3 rings",
+  "where": "",
+  "shows": "",
+  "version": "Blender 5.2",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
   "file": "shots/adjust-symmetrize.png",
   "label": "The Symmetrize settings: Direction -X to +X, Threshold 0.0001 m",
   "where": "",
@@ -72,6 +102,56 @@
   "used_in": [
    "blender5.3/s01-sidebar-search-outliner/"
   ]
+ },
+ {
+  "file": "shots/apartment-building-textured.png",
+  "label": "Textured apartment building, material slots",
+  "where": "",
+  "shows": "",
+  "version": "Blender 5.3",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/apartment-geometry-nodes-crop.png",
+  "label": "Geometry Nodes crop for apartment UVs",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/apartment-geometry-nodes-tree-2.png",
+  "label": "Geometry nodes tree apartment, wider view",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/apartment-geometry-nodes-tree.png",
+  "label": "Geometry Nodes tree for apartment building",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/area-light-output-properties-video.png",
+  "label": "Output properties FFmpeg video settings",
+  "where": "",
+  "shows": "",
+  "version": "Blender 5.2",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
  },
  {
   "file": "shots/armature-data-tab-panels.png",
@@ -99,12 +179,12 @@
  },
  {
   "file": "shots/armature-edit-mode-bone-tail.png",
-  "label": "Armature edit mode bone tail",
+  "label": "Full Blender 5.3 window: candle with armature, bone properties (rigging lesson)",
   "where": "",
   "shows": "",
-  "version": "",
+  "version": "Blender 5.3",
   "added": "2026-12-08",
-  "label_from": "file-name",
+  "label_from": "rory-dropbox-screenshot",
   "used_in": []
  },
  {
@@ -115,6 +195,16 @@
   "version": "Blender 5.3",
   "added": "2026-12-08",
   "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/armature-in-front-checkbox.png",
+  "label": "In Front checkbox ticked (armature)",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
   "used_in": []
  },
  {
@@ -150,7 +240,9 @@
   "version": "Blender 5.3",
   "added": "2026-12-08",
   "label_from": "rory-chat",
-  "used_in": []
+  "used_in": [
+   "blender5.3/r04-spider-control-circles/"
+  ]
  },
  {
   "file": "shots/armature-viewport-display-in-front.png",
@@ -178,32 +270,222 @@
  },
  {
   "file": "shots/blender-menu.png",
-  "label": "Blender menu",
+  "label": "Blender logo menu: Splash Screen, About Blender, Install Application Template, System (5.3)",
+  "where": "",
+  "shows": "",
+  "version": "Blender 5.3",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/bouncing-ball-render-squash.png",
+  "label": "Render of ball squashing on floor",
   "where": "",
   "shows": "",
   "version": "",
   "added": "2026-12-08",
-  "label_from": "file-name",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/bouncing-ball-render.png",
+  "label": "Render of ball above floor",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/bouncing-circle-graph-editor-channels.png",
+  "label": "Graph Editor with channel list",
+  "where": "",
+  "shows": "",
+  "version": "Blender 5.2",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/bouncing-circle-graph-editor.png",
+  "label": "Graph Editor curve for bounce",
+  "where": "",
+  "shows": "",
+  "version": "Blender 5.2",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/bouncing-circle-timeline.png",
+  "label": "Red circle bounce, camera view and timeline",
+  "where": "",
+  "shows": "",
+  "version": "Blender 5.2",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/camera-data-icon.png",
+  "label": "Camera object data icon (green)",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/camera-lens-perspective-24mm.png",
+  "label": "Camera Lens panel, Perspective, 24 mm",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/camera-transform-keyed.png",
+  "label": "Transform with keyed (yellow) location, rotation 85",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/camera-view-dream-room.png",
+  "label": "Camera view of dream room with transform values",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/canada-flag-mapping-bsdf-nodes.png",
+  "label": "Canada flag Mapping to Image Texture to BSDF, sheen",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/city-model-selected-perspective.png",
+  "label": "Imported city model fully selected, perspective view",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/city-model-selected-top-view.png",
+  "label": "Imported city model selected, zoomed-out view with scattered parts",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/city-model-transform-dimensions.png",
+  "label": "Imported city model selected, Transform with large Dimensions (141 x 435 m)",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/cloth-flag-falling-pinned.png",
+  "label": "Cloth flag hanging from pin",
+  "where": "",
+  "shows": "",
+  "version": "Blender 5.2",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/cloth-flag-wind-force-field.png",
+  "label": "Flag blowing, Wind force field settings",
+  "where": "",
+  "shows": "",
+  "version": "Blender 5.2",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
   "used_in": []
  },
  {
   "file": "shots/compositor-effects-add-scene-effect.png",
-  "label": "Compositor effects add scene effect",
+  "label": "Compositor & Effects tab with Add Scene Effect button (5.3)",
   "where": "",
   "shows": "",
-  "version": "",
+  "version": "Blender 5.3",
   "added": "2026-12-08",
-  "label_from": "file-name",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/cube-brick-window-texture-material.png",
+  "label": "Cube with brick window texture, material panel",
+  "where": "",
+  "shows": "",
+  "version": "Blender 5.3",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/cube-keyframe-insert-menu.png",
+  "label": "Cube, Insert Keyframe menu, output panel",
+  "where": "",
+  "shows": "",
+  "version": "Blender 5.2",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
   "used_in": []
  },
  {
   "file": "shots/desktop-shortcut.png",
-  "label": "Desktop shortcut",
+  "label": "Windows desktop shortcut icon for Blender 5.3",
+  "where": "",
+  "shows": "",
+  "version": "Blender 5.3",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/door-texture-shader-nodes.png",
+  "label": "Shading workspace, door texture image nodes",
+  "where": "",
+  "shows": "",
+  "version": "Blender 5.2.4",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/dream-room-viewport.png",
+  "label": "Dream room scene in 3D viewport (bed, desk, lamp, plant)",
   "where": "",
   "shows": "",
   "version": "",
   "added": "2026-12-08",
-  "label_from": "file-name",
+  "label_from": "rory-dropbox-screenshot",
   "used_in": []
  },
  {
@@ -220,12 +502,12 @@
  },
  {
   "file": "shots/editmode-item-dimensions.png",
-  "label": "Editmode item dimensions",
+  "label": "Sidebar Transform in Edit Mode: Median, Dimensions, Global/Local (5.3)",
   "where": "",
   "shows": "",
-  "version": "",
+  "version": "Blender 5.3",
   "added": "2026-12-08",
-  "label_from": "file-name",
+  "label_from": "rory-dropbox-screenshot",
   "used_in": []
  },
  {
@@ -242,22 +524,22 @@
  },
  {
   "file": "shots/editmode-toolbar-names-select-box.png",
-  "label": "Editmode toolbar names select box",
+  "label": "Blender edit mode toolbar with labels, Select Box highlighted",
   "where": "",
   "shows": "",
   "version": "",
   "added": "2026-12-08",
-  "label_from": "file-name",
+  "label_from": "rory-dropbox-screenshot",
   "used_in": []
  },
  {
   "file": "shots/editmode-toolbar-names.png",
-  "label": "Editmode toolbar names",
+  "label": "Blender edit mode toolbar with labels, Loop Cut highlighted",
   "where": "",
   "shows": "",
   "version": "",
   "added": "2026-12-08",
-  "label_from": "file-name",
+  "label_from": "rory-dropbox-screenshot",
   "used_in": []
  },
  {
@@ -274,12 +556,12 @@
  },
  {
   "file": "shots/fbx-export-settings-done.png",
-  "label": "Fbx export settings done",
+  "label": "Export FBX options: Path Mode Copy, Mesh, FBX Units Scale, Apply Unit",
   "where": "",
   "shows": "",
   "version": "",
   "added": "2026-12-08",
-  "label_from": "file-name",
+  "label_from": "rory-dropbox-screenshot",
   "used_in": []
  },
  {
@@ -332,42 +614,132 @@
  },
  {
   "file": "shots/file-view-fbx-export.png",
-  "label": "File view fbx export",
+  "label": "Full Blender File View export FBX window with bookmarks and options",
   "where": "",
   "shows": "",
   "version": "",
   "added": "2026-12-08",
-  "label_from": "file-name",
+  "label_from": "rory-dropbox-screenshot",
   "used_in": []
  },
  {
   "file": "shots/finished-h.png",
-  "label": "Finished h",
+  "label": "Letter H in viewport with a box-select drag rectangle (5.3)",
   "where": "",
   "shows": "",
-  "version": "",
+  "version": "Blender 5.3",
   "added": "2026-12-08",
-  "label_from": "file-name",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/flag-cloth-sim-frame-142.png",
+  "label": "Flag cloth sim mid-frame",
+  "where": "",
+  "shows": "",
+  "version": "Blender 5.2",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/flag-plane-rotate-cloth-settings.png",
+  "label": "Flag plane rotated, cloth settings",
+  "where": "",
+  "shows": "",
+  "version": "Blender 5.2",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/flag-solidify-subdivision-modifiers.png",
+  "label": "Flag with cloth, subdivision and solidify modifiers",
+  "where": "",
+  "shows": "",
+  "version": "Blender 5.2",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
   "used_in": []
  },
  {
   "file": "shots/globe-effect-download-assets.png",
-  "label": "Globe effect download assets",
+  "label": "Right-click on scene effect asset: Download Assets, Quick Favorites (5.3)",
   "where": "",
   "shows": "",
-  "version": "",
+  "version": "Blender 5.3",
   "added": "2026-12-08",
-  "label_from": "file-name",
+  "label_from": "rory-dropbox-screenshot",
   "used_in": []
  },
  {
   "file": "shots/help-menu.png",
-  "label": "Help menu",
+  "label": "Help menu: Manual, Support, Release Notes, Report a Bug (5.3)",
+  "where": "",
+  "shows": "",
+  "version": "Blender 5.3",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/icon-armature-data-tab.png",
+  "label": "Armature data tab icon (green stick figure)",
   "where": "",
   "shows": "",
   "version": "",
   "added": "2026-12-08",
-  "label_from": "file-name",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/image-texture-principled-bsdf-nodes.png",
+  "label": "Image Texture to Principled BSDF to Material Output",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/letter-h-cubes-model.png",
+  "label": "Letter H built from cubes in the viewport (lesson model)",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/letter-h-selected-transform-outliner.png",
+  "label": "Letter H selected with sidebar Transform, Outliner and Object properties (5.3)",
+  "where": "",
+  "shows": "",
+  "version": "Blender 5.3",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/location-animated-green-orange.png",
+  "label": "Location fields green/orange (animated, changed)",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/location-keyed-yellow.png",
+  "label": "Location fields yellow (keyframe on this frame)",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
   "used_in": []
  },
  {
@@ -384,42 +756,52 @@
  },
  {
   "file": "shots/menu-search-circle-to-circle.png",
-  "label": "Menu search circle to circle",
+  "label": "F3 search for circle: Circle, To Circle, Circle Select (5.3)",
   "where": "",
   "shows": "",
-  "version": "",
+  "version": "Blender 5.3",
   "added": "2026-12-08",
-  "label_from": "file-name",
+  "label_from": "rory-dropbox-screenshot",
   "used_in": []
  },
  {
   "file": "shots/menu-search-empty.png",
-  "label": "Menu search empty",
+  "label": "F3 operator search listing 3D Viewport Add items (5.3)",
   "where": "",
   "shows": "",
-  "version": "",
+  "version": "Blender 5.3",
   "added": "2026-12-08",
-  "label_from": "file-name",
+  "label_from": "rory-dropbox-screenshot",
   "used_in": []
  },
  {
   "file": "shots/menu-search-splash.png",
-  "label": "Menu search splash",
+  "label": "Search for splash: Top Bar Blender > Splash Screen (5.3)",
   "where": "",
   "shows": "",
-  "version": "",
+  "version": "Blender 5.3",
   "added": "2026-12-08",
-  "label_from": "file-name",
+  "label_from": "rory-dropbox-screenshot",
   "used_in": []
  },
  {
   "file": "shots/mesh-transform-looptools.png",
-  "label": "Mesh transform looptools",
+  "label": "Mesh > Transform submenu showing Space Edge Loops Evenly, To Circle (5.3)",
+  "where": "",
+  "shows": "",
+  "version": "Blender 5.3",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/mirror-modifier-panel.png",
+  "label": "Mirror modifier panel, axis bisect clipping merge",
   "where": "",
   "shows": "",
   "version": "",
   "added": "2026-12-08",
-  "label_from": "file-name",
+  "label_from": "rory-dropbox-screenshot",
   "used_in": []
  },
  {
@@ -448,12 +830,12 @@
  },
  {
   "file": "shots/navigation-gizmo.png",
-  "label": "Navigation gizmo",
+  "label": "Viewport navigation gizmo with X Y Z balls (5.3)",
   "where": "",
   "shows": "",
-  "version": "",
+  "version": "Blender 5.3",
   "added": "2026-12-08",
-  "label_from": "file-name",
+  "label_from": "rory-dropbox-screenshot",
   "used_in": []
  },
  {
@@ -478,12 +860,52 @@
  },
  {
   "file": "shots/outliner-chevron-popover-sort.png",
-  "label": "Outliner chevron popover sort",
+  "label": "Outliner filter popover: restriction toggles, sort, filters (5.3)",
+  "where": "",
+  "shows": "",
+  "version": "Blender 5.3",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/outliner-city-object-renamed.png",
+  "label": "Outliner object renamed City with Cube mesh data",
   "where": "",
   "shows": "",
   "version": "",
   "added": "2026-12-08",
-  "label_from": "file-name",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/outliner-collections-lights-camera.png",
+  "label": "Outliner: Room, Furniture, Lights, Camera collections",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/outliner-cube-expanded-camera-light.png",
+  "label": "Outliner: Collection with Camera, Cube (selected), Light, Point (5.3)",
+  "where": "",
+  "shows": "",
+  "version": "Blender 5.3",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/outliner-cube-row-selected.png",
+  "label": "Outliner Cube object row highlighted",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
   "used_in": []
  },
  {
@@ -511,13 +933,93 @@
   ]
  },
  {
-  "file": "shots/outliner-sort-choices.png",
-  "label": "Outliner sort choices",
+  "file": "shots/outliner-room-furniture.png",
+  "label": "Outliner, Room and Furniture collections",
   "where": "",
   "shows": "",
   "version": "",
   "added": "2026-12-08",
-  "label_from": "file-name",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/outliner-room-objects-lights-camera.png",
+  "label": "Outliner lower half: furniture objects, Lights, Camera",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/outliner-sort-choices.png",
+  "label": "Outliner Sort dropdown: Alphabetical, Custom, No Sorting (5.3)",
+  "where": "",
+  "shows": "",
+  "version": "Blender 5.3",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/output-format-frame-range.png",
+  "label": "Output Format 1920x1080, 24 fps, frame range 1-120",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/output-path-camera1-pushin.png",
+  "label": "Output path set to camera1_pushin_v1",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/output-path-tmp.png",
+  "label": "Output path /tmp\\ with File Extensions tick",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/output-properties-format-frame-range.png",
+  "label": "Output Properties: resolution 1920x1080, 24 fps, frame range 1-120",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/output-properties-icon.png",
+  "label": "Output properties tab icon",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/output-properties-video-ffmpeg-mpeg4-h264.png",
+  "label": "Output Properties: output path, Media Type Video, MPEG-4 container, H.264",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
   "used_in": []
  },
  {
@@ -533,13 +1035,23 @@
   ]
  },
  {
-  "file": "shots/preferences-file-paths.png",
-  "label": "Preferences file paths",
+  "file": "shots/plane-subdivided-pin-vertex-group.png",
+  "label": "Subdivided plane, Pin vertex group",
   "where": "",
   "shows": "",
-  "version": "",
+  "version": "Blender 5.2",
   "added": "2026-12-08",
-  "label_from": "file-name",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/preferences-file-paths.png",
+  "label": "Preferences > File Paths: Fonts, Textures, Render Output (5.3)",
+  "where": "",
+  "shows": "",
+  "version": "Blender 5.3",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
   "used_in": []
  },
  {
@@ -556,12 +1068,12 @@
  },
  {
   "file": "shots/preferences-save-load-menu.png",
-  "label": "Preferences save load menu",
+  "label": "Preferences tabs File Paths and Save & Load with hamburger menu (5.3)",
   "where": "",
   "shows": "",
-  "version": "",
+  "version": "Blender 5.3",
   "added": "2026-12-08",
-  "label_from": "file-name",
+  "label_from": "rory-dropbox-screenshot",
   "used_in": []
  },
  {
@@ -589,6 +1101,16 @@
   ]
  },
  {
+  "file": "shots/principled-bsdf-roughness-ior-alpha-closeup.png",
+  "label": "Close-up Principled BSDF Roughness IOR Alpha values",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
   "file": "shots/properties-visible-tabs.png",
   "label": "The Properties tabs with their names: Physics is the blue circle with an orbit, Data the green triangle",
   "where": "",
@@ -599,6 +1121,36 @@
   "used_in": [
    "blender5.3/b02-waving-canadian-flag/"
   ]
+ },
+ {
+  "file": "shots/pumpkin-scene-viewport.png",
+  "label": "Viewport, pumpkin with pieces, side panel",
+  "where": "",
+  "shows": "",
+  "version": "Blender 5.2",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/remembrance-image-emission-nodes.png",
+  "label": "Remembrance image texture to Emission to Material Output",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/render-concrete-block-cube.png",
+  "label": "Render of textured block cube",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
  },
  {
   "file": "shots/render-cycles-gpu-compute.png",
@@ -637,6 +1189,16 @@
   ]
  },
  {
+  "file": "shots/render-denoise-unticked.png",
+  "label": "Denoise panel collapsed and unticked",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
   "file": "shots/render-device-choices.png",
   "label": "The Device list open: CPU and GPU Compute. Pick GPU Compute",
   "where": "",
@@ -647,6 +1209,26 @@
   "used_in": [
    "blender5.3/setup-fast-renders/"
   ]
+ },
+ {
+  "file": "shots/render-engine-eevee.png",
+  "label": "Render properties, Render Engine EEVEE",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/render-properties-icon.png",
+  "label": "Render properties tab icon",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
  },
  {
   "file": "shots/render-sampling-render-denoise-closed.png",
@@ -661,6 +1243,16 @@
   ]
  },
  {
+  "file": "shots/render-street-corner-scene.png",
+  "label": "Render of street corner road, sidewalk, brick wall, door",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
   "file": "shots/render-tab-cycles-cpu.png",
   "label": "The Render tab with Render Engine Cycles and Device still on CPU. Change Device to GPU Compute",
   "where": "",
@@ -673,13 +1265,43 @@
   ]
  },
  {
-  "file": "shots/scene-effect-new.png",
-  "label": "Scene effect new",
+  "file": "shots/render-winters-tomato-soup-can.png",
+  "label": "Render of Winters Tomato Soup can",
   "where": "",
   "shows": "",
   "version": "",
   "added": "2026-12-08",
-  "label_from": "file-name",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/rough-pine-door-texture-nodes.png",
+  "label": "Rough pine door diff, normal, rough textures with Normal Map",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/scene-effect-new.png",
+  "label": "Scene Effect panel with New button (5.3)",
+  "where": "",
+  "shows": "",
+  "version": "Blender 5.3",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/scene-properties-camera.png",
+  "label": "Scene properties tab, Camera, Gravity",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
   "used_in": []
  },
  {
@@ -695,13 +1317,113 @@
   ]
  },
  {
-  "file": "shots/shader-add-search-light.png",
-  "label": "Shader add search light",
+  "file": "shots/selection-mode-buttons-new-replace-extend.png",
+  "label": "Selection mode buttons (new / extend / subtract) in header (5.3)",
   "where": "",
   "shows": "",
-  "version": "",
+  "version": "Blender 5.3",
   "added": "2026-12-08",
-  "label_from": "file-name",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/shader-add-search-light.png",
+  "label": "Shader node search for light: Light Path, Light Falloff, Light Evaluation, Light Accumulation (5.3)",
+  "where": "",
+  "shows": "",
+  "version": "Blender 5.3",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/shading-apartment-edit-mode-roof.png",
+  "label": "Shading workspace edit mode, Roof material",
+  "where": "",
+  "shows": "",
+  "version": "Blender 5.3",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/shading-apartment-walls-edit-mode.png",
+  "label": "Shading workspace, walls edit mode, window image",
+  "where": "",
+  "shows": "",
+  "version": "Blender 5.3",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/shading-asphalt-normal-map-node.png",
+  "label": "Asphalt with Normal Map node",
+  "where": "",
+  "shows": "",
+  "version": "Blender 5.3",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/shading-asphalt-roughness-connected.png",
+  "label": "Asphalt cube with roughness connected",
+  "where": "",
+  "shows": "",
+  "version": "Blender 5.3",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/shading-asphalt-textures-cube.png",
+  "label": "Shading Poly Haven asphalt textures on cube",
+  "where": "",
+  "shows": "",
+  "version": "Blender 5.3",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/shading-canada-flag-mapping-nodes.png",
+  "label": "Shading flag with Mapping and Texture Coordinate nodes",
+  "where": "",
+  "shows": "",
+  "version": "Blender 5.2",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/shading-canada-flag-texture.png",
+  "label": "Shading, Canada flag texture on plane",
+  "where": "",
+  "shows": "",
+  "version": "Blender 5.2",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/shading-plaster-textures-displacement.png",
+  "label": "Plaster textures with displacement node",
+  "where": "",
+  "shows": "",
+  "version": "Blender 5.3",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/shading-workspace-window-texture.png",
+  "label": "Shading workspace, window texture",
+  "where": "",
+  "shows": "",
+  "version": "Blender 5.2",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
   "used_in": []
  },
  {
@@ -715,6 +1437,46 @@
   "used_in": [
    "blender5.3/b02-waving-canadian-flag/"
   ]
+ },
+ {
+  "file": "shots/shell-maker-full-node-tree.png",
+  "label": "Full Shell Maker node tree with Set Position",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/shell-maker-geometry-nodes-curve-circle.png",
+  "label": "Shell Maker nodes with curve circle profile",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/shell-maker-geometry-nodes-group-sockets.png",
+  "label": "Shell Maker geometry node group sockets panel",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/shell-maker-spline-parameter-multiply-nodes.png",
+  "label": "Spline Parameter, Multiply, Vector Rotate nodes",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
  },
  {
   "file": "shots/sidebar-item-edit-mode.png",
@@ -743,42 +1505,132 @@
  },
  {
   "file": "shots/sidebar-tab-right-click-search.png",
-  "label": "Sidebar tab right click search",
+  "label": "Sidebar tab right-click: Search, Compact Tabs (5.3)",
   "where": "",
   "shows": "",
-  "version": "",
+  "version": "Blender 5.3",
   "added": "2026-12-08",
-  "label_from": "file-name",
+  "label_from": "rory-dropbox-screenshot",
   "used_in": []
  },
  {
   "file": "shots/snap-target-origin.png",
-  "label": "Snap target origin",
+  "label": "Snapping popover: Snap Base, Snap Target, Target Selection, Affect (5.3)",
   "where": "",
   "shows": "",
-  "version": "",
+  "version": "Blender 5.3",
   "added": "2026-12-08",
-  "label_from": "file-name",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/sphere-resize-into-d8-shape.png",
+  "label": "Sphere scaled into octahedron, Resize panel",
+  "where": "",
+  "shows": "",
+  "version": "Blender 5.2",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
   "used_in": []
  },
  {
   "file": "shots/splash-5.3.0.png",
-  "label": "Splash 5.3.0",
+  "label": "Splash screen with New File and Recent Files lists",
+  "where": "",
+  "shows": "",
+  "version": "Blender 5.3.0",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/street-corner-light-track-to-constraint.png",
+  "label": "Street corner scene, light Track To constraint",
+  "where": "",
+  "shows": "",
+  "version": "Blender 5.3",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/texture-coordinate-mapping-nodes.png",
+  "label": "Texture Coordinate, Mapping, Image Texture, BSDF",
   "where": "",
   "shows": "",
   "version": "",
   "added": "2026-12-08",
-  "label_from": "file-name",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/timeline-frame-1-playhead.png",
+  "label": "Timeline playhead at frame 1",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/timeline-full-width.png",
+  "label": "Timeline strip with playback buttons, end 250",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/timeline-keyframe-frame-1.png",
+  "label": "Timeline frame 1 with keyframe diamond",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/timeline-keyframe-frame-120.png",
+  "label": "Playhead 120 with keyframe diamond",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/timeline-playback-frame-120.png",
+  "label": "Timeline playback buttons, playhead 120",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/timeline-start-end-120.png",
+  "label": "Timeline current frame 1, Start 1, End 120",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
   "used_in": []
  },
  {
   "file": "shots/transmission-dispersion-abbe.png",
-  "label": "Transmission dispersion abbe",
+  "label": "Transmission panel: Weight, Dispersion Scale, Dispersion Abbe Number (5.3)",
   "where": "",
   "shows": "",
-  "version": "",
+  "version": "Blender 5.3",
   "added": "2026-12-08",
-  "label_from": "file-name",
+  "label_from": "rory-dropbox-screenshot",
   "used_in": []
  },
  {
@@ -804,23 +1656,123 @@
   ]
  },
  {
-  "file": "shots/view-menu-full.png",
-  "label": "View menu full",
+  "file": "shots/uv-editing-apartment-windows-wall.png",
+  "label": "UV Editing apartment windows, wall material",
+  "where": "",
+  "shows": "",
+  "version": "Blender 5.3",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/uv-editing-cube-unwrap-grid.png",
+  "label": "UV Editing cube unwrapped faces, walls material",
+  "where": "",
+  "shows": "",
+  "version": "Blender 5.3",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/uv-editing-cylinder-label-error.png",
+  "label": "UV Editing cylinder, Active face not selected error",
+  "where": "",
+  "shows": "",
+  "version": "Blender 5.3",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/uv-editing-d4-dice-numbers-texture.png",
+  "label": "D4 dice numbers texture and nodes",
+  "where": "",
+  "shows": "",
+  "version": "Blender 5.2",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/uv-editing-d4-dice-resin-material.png",
+  "label": "D4 dice resin material preview",
+  "where": "",
+  "shows": "",
+  "version": "Blender 5.2",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/uv-editing-d4-dice-unwrap.png",
+  "label": "D4 dice unwrap, Unwrap options panel",
+  "where": "",
+  "shows": "",
+  "version": "Blender 5.2",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/uv-editing-door-unwrap-brick-wall.png",
+  "label": "UV Editing door unwrap, brick wall",
+  "where": "",
+  "shows": "",
+  "version": "Blender 5.3",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/uv-editing-soup-can-label.png",
+  "label": "UV Editing soup can label",
+  "where": "",
+  "shows": "",
+  "version": "Blender 5.3",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/uv-editing-window-tile-cube.png",
+  "label": "UV Editing, window tile on cube",
+  "where": "",
+  "shows": "",
+  "version": "Blender 5.3",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/video-sequencer-red-circle.png",
+  "label": "Blender Video Editing workspace sequencer strips",
   "where": "",
   "shows": "",
   "version": "",
   "added": "2026-12-08",
-  "label_from": "file-name",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/view-menu-full.png",
+  "label": "Full Blender 5.3 window with View menu open (Sidebar, Tool Settings, Frame Selected)",
+  "where": "",
+  "shows": "",
+  "version": "Blender 5.3",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
   "used_in": []
  },
  {
   "file": "shots/view-menu-right-click.png",
-  "label": "View menu right click",
+  "label": "Header right-click menu: Add to Quick Favorites, Assign Shortcut, Header (5.3)",
   "where": "",
   "shows": "",
-  "version": "",
+  "version": "Blender 5.3",
   "added": "2026-12-08",
-  "label_from": "file-name",
+  "label_from": "rory-dropbox-screenshot",
   "used_in": []
  },
  {
@@ -837,12 +1789,12 @@
  },
  {
   "file": "shots/viewport-denoise-optix.png",
-  "label": "Viewport denoise optix",
+  "label": "Denoise set to OptiX, Passes Albedo, Start Sample",
   "where": "",
   "shows": "",
   "version": "",
   "added": "2026-12-08",
-  "label_from": "file-name",
+  "label_from": "rory-dropbox-screenshot",
   "used_in": []
  },
  {
@@ -869,42 +1821,42 @@
  },
  {
   "file": "shots/vse-blade-remove-gaps.png",
-  "label": "Vse blade remove gaps",
+  "label": "Sequencer ... popover: Remove Gaps, Only Selected, Ignore Connections (5.3)",
   "where": "",
   "shows": "",
-  "version": "",
+  "version": "Blender 5.3",
   "added": "2026-12-08",
-  "label_from": "file-name",
+  "label_from": "rory-dropbox-screenshot",
   "used_in": []
  },
  {
   "file": "shots/vse-blade-tool-settings.png",
-  "label": "Vse blade tool settings",
+  "label": "Sequencer header Soft/Hard and toolbar: select, blade, slip (5.3)",
   "where": "",
   "shows": "",
-  "version": "",
+  "version": "Blender 5.3",
   "added": "2026-12-08",
-  "label_from": "file-name",
+  "label_from": "rory-dropbox-screenshot",
   "used_in": []
  },
  {
   "file": "shots/vse-blade-tool-workspace.png",
-  "label": "Vse blade tool workspace",
+  "label": "Full Blender 5.3 Video Editing workspace with file browser, preview and sequencer",
   "where": "",
   "shows": "",
-  "version": "",
+  "version": "Blender 5.3",
   "added": "2026-12-08",
-  "label_from": "file-name",
+  "label_from": "rory-dropbox-screenshot",
   "used_in": []
  },
  {
   "file": "shots/vse-strip-menu-ripple-delete.png",
-  "label": "Vse strip menu ripple delete",
+  "label": "Video Sequencer strip right-click menu: Split, Copy, Ripple Delete, colour tags (5.3)",
   "where": "",
   "shows": "",
-  "version": "",
+  "version": "Blender 5.3",
   "added": "2026-12-08",
-  "label_from": "file-name",
+  "label_from": "rory-dropbox-screenshot",
   "used_in": []
  },
  {
@@ -918,5 +1870,25 @@
   "used_in": [
    "blender5.3/s01-sidebar-search-outliner/"
   ]
+ },
+ {
+  "file": "shots/wedge-robot-green-material.png",
+  "label": "Wedge robot green with wheel, material panel",
+  "where": "",
+  "shows": "",
+  "version": "Blender 5.2",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/wheelwell-cylinder-and-wedge.png",
+  "label": "Cylinder and wedge, object properties",
+  "where": "",
+  "shows": "",
+  "version": "Blender 5.2",
+  "added": "2026-12-08",
+  "label_from": "rory-dropbox-screenshot",
+  "used_in": []
  }
 ]

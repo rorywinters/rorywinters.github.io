@@ -4,7 +4,7 @@ program: Unity
 foldintro: yes
 blurb: Write a short C# script in Visual Studio that spins any object, with a public speed variable you can change in the Inspector, and use Time.deltaTime so it spins at the same speed on every computer. About 25 minutes.
 ---
-You write a **Spinner** script in Visual Studio, put it on the metal ball and a new cube, and give each its own speed in the **Inspector**. These steps are for Unity 6 (6000.0.30f1) with Visual Studio.
+You write a **Spinner** script in Visual Studio, put it on the metal ball and a new cube, and give each its own speed in the **Inspector** ![Inspector tab: an i and the word Inspector](../../assets/unity/icon-tab-inspector.png). These steps are for Unity 6 (6000.0.30f1) with Visual Studio.
 
 **C# series:** [Move a cube](../lesson-00-move-cube/) · 1 A spinner script (this lesson) · [2 Move with the keys](../u-06-keyboard/) · [3 A player that jumps](../u-07-player-jump/) · [4 Follow camera](../u-08-follow-camera/) · [5 Collect the coins](../u-09-coins/) · [6 Score on screen](../u-10-score-ui/)
 
@@ -45,10 +45,10 @@ This lesson has no amber or red settings.
 
 | Thing | Where on the screen |
 | --- | --- |
-| **Create → Scripting → MonoBehaviour Script** | Right-click in the **Project** window |
+| **Create → Scripting → MonoBehaviour Script** | Right-click in the **Project** ![Project tab: a folder and the word Project](../../assets/unity/icon-tab-project.png) window |
 | **Visual Studio** | Opens in its own window when you double-click a script |
-| Script settings (public variables) | **Inspector**, in the script's own section |
-| **Console** (errors) | Bottom tab beside Project |
+| Script settings (public variables) | **Inspector** ![Inspector tab: an i and the word Inspector](../../assets/unity/icon-tab-inspector.png), in the script's own section |
+| **Console** ![Console tab](../../assets/unity/icon-tab-console.png) (errors) | Bottom tab beside Project |
 
 ```brief
 Part 1 · Make the script
@@ -96,7 +96,7 @@ public class Spinner : MonoBehaviour
 
 1. Delete the `Start` method Unity put in; this script doesn't need it.
 2. Type the `speed` line and the line inside `Update`. Capitals matter: `Time.deltaTime`, `Space.World`.
-3. Save in Visual Studio (**Ctrl+S**). Click back into Unity. It compiles the script for a moment. The **Console** should show no red errors.
+3. Save in Visual Studio (**Ctrl+S**). Click back into Unity. It compiles the script for a moment. The **Console** ![Console tab](../../assets/unity/icon-tab-console.png) should show no red errors.
 
 - [ ] The script matches the box
 - [ ] Unity's Console shows no red errors
@@ -112,7 +112,7 @@ public class Spinner : MonoBehaviour
 1. Drag **Spinner** from the Project window onto the metal **Sphere** in the Hierarchy. A **Spinner (Script)** section appears in its Inspector, with **Speed 90**.
 2. Add a **Cube**, set its Position from the table, and drag **Spinner** onto it. Set **Speed** to `360`.
 3. Duplicate the cube (**Ctrl+D**), move it to x `-3`, and set **Speed** to `-45`.
-4. Press **Play**. Three things spin at three speeds; the last turns the other way. Stop and save.
+4. Press **Play** ![Play button: a white triangle](../../assets/unity/icon-play.png). Three things spin at three speeds; the last turns the other way. Stop and save.
 
 - [ ] Each object has its own **Spinner (Script)** section with its own Speed
 - [ ] In Play mode, they spin at different speeds

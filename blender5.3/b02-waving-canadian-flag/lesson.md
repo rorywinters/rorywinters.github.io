@@ -253,7 +253,7 @@ The flag streams out to the side and ripples. If it blows back toward the pole, 
    ![The Shading workspace: the 3D Viewport on top and the node editor along the bottom half](../../assets/blender5.3/shots/shading-workspace.png)
 2. In the node editor header at the bottom, click **New**. A **Principled BSDF** and a **Material Output** node appear.
 3. With the mouse over the node editor, choose **Add → Texture → Image Texture** and click to place it left of the Principled BSDF. (Shortcut: Shift+A)
-4. On the Image Texture node, click **Open**, find `canada_flag.png` and click **Open Image**. (Shortcut: drag the PNG from your folder straight into the node editor.)
+4. On the Image Texture node, click **Open** ![Open Image: folder button](../../assets/blender5.3/icon-image-open.png), find `canada_flag.png` and click **Open Image**. (Shortcut: drag the PNG from your folder straight into the node editor.)
 5. Drag from **Image Texture: Color** (yellow dot) to **Principled BSDF: Base Color**.
 
 The flag shows the red bands and maple leaf in the viewport. The red should look like `FF0000` and the middle like `FFFFFF`.
@@ -351,7 +351,7 @@ Z | 1.000
 
 3. Choose **View → Cameras → Active Camera** ![Camera view button: a small movie camera](../../assets/blender5.3/icon-nav-camera-view.png). (Shortcut: Numpad 0, or the **Camera view** button ![Camera view button: a small movie camera](../../assets/blender5.3/icon-nav-camera-view.png) at the right of the viewport) Move the plane behind the flag (raise its **Location Y**) and raise its **Scale** evenly until it fills the camera frame.
 4. With the **backdrop plane** selected, go to the **Shading** workspace and click **New**.
-5. Choose **Add → Texture → Image Texture**, click **Open** and pick `remembrance_background.png`.
+5. Choose **Add → Texture → Image Texture**, click **Open** ![Open Image: folder button](../../assets/blender5.3/icon-image-open.png) and pick `remembrance_background.png`.
 6. Click this material's **Principled BSDF** (only on the backdrop, never the flag) and choose **Node → Delete**. (Shortcut: X) Choose **Add → Shader → Emission**.
 7. Drag **Image Texture: Color → Emission: Color**, then **Emission: Emission → Material Output: Surface**. The backdrop shows at full brightness.
 8. Open the **Object** tab ![Object tab](../../assets/blender5.3/icon-tab-object.png) (orange square). Under **Visibility → Ray Visibility**, untick **Shadow** so the flag doesn't cast a shadow on the sky.
@@ -389,7 +389,7 @@ End | 240 (10 seconds)
 
 ```panel
 Output:
-Output folder | click the folder icon and pick where to save
+Output folder | click the folder icon ![Browse folder button](../../assets/blender5.3/icon-file-browse.png) and pick where to save
 Media Type | Video
 ```
 
@@ -420,7 +420,7 @@ Output Quality | Medium Quality
 | Flag stops moving partway through | The cloth cache ends at frame 250 by default. Physics → Cloth → Cache → set End to match your last frame. |
 | Cloth modifier is gone after clicking Apply | **Edit → Undo** ![Undo icon: a curved arrow pointing back](../../assets/blender5.3/svg/icon-edit-undo.svg) (Shortcut: Ctrl+Z), or **Edit → Undo History** and pick the step before Apply Modifier. |
 | Texture is sideways | Use the **Sideways picture fix** below. |
-| Image shows as solid colour or pink | Pink means Blender lost the picture file. Click **Open** on the Image Texture node and pick the PNG again. |
+| Image shows as solid colour or pink | Pink means Blender lost the picture file. Click **Open** ![Open Image: folder button](../../assets/blender5.3/icon-image-open.png) on the Image Texture node and pick the PNG again. |
 | Flag looks blocky | **Object → Shade Smooth**, plus Subdivision Surface below Cloth in the modifier stack. |
 | Flag passes through the pole | Add **Collision** physics to the pole, or move the pole slightly further from the flag. |
 | Backdrop looks dark or shadowed | Use an Emission material and untick Shadow under Object tab → Visibility → Ray Visibility. |

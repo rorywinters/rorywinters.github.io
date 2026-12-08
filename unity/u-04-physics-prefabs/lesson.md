@@ -48,7 +48,7 @@ The **number of Rigidbodies** is amber: 20 bouncing balls is fine; hundreds can 
 | --- | --- |
 | **Add Component** button | Bottom of the Inspector |
 | **Collider** sections (Box Collider, Sphere Collider) | In the Inspector, under Mesh Renderer |
-| **Project** window, **Hierarchy**, **Play** | Same places as in [Lesson 1](../u-01-editor-tour/) |
+| **Project** ![Project tab: a folder and the word Project](../../assets/unity/icon-tab-project.png) window, **Hierarchy** ![Hierarchy tab: a list and the word Hierarchy](../../assets/unity/icon-tab-hierarchy.png), **Play** ![Play button: a white triangle](../../assets/unity/icon-play.png) | Same places as in [Lesson 1](../u-01-editor-tour/) |
 
 ```brief
 Part 1 · A falling ball
@@ -73,7 +73,7 @@ Marble run | More ramps | Rotation 30 and −30
 1. Add a **GameObject → 3D Object → Sphere** and rename it `Ball`. Type the Transform values. A small ball hangs in the air.
 2. Look at the Inspector: it already has a **Sphere Collider**.
 3. Click **Add Component** (bottom of the Inspector), type `rigidbody` and click **Rigidbody**. A Rigidbody section appears with **Use Gravity** ticked.
-4. Press **Play**. The ball falls and lands on the floor. Stop Play mode.
+4. Press **Play** ![Play button: a white triangle](../../assets/unity/icon-play.png). The ball falls and lands on the floor. Stop Play mode.
 
 > **Pick the right one:** **Rigidbody**, not **Rigidbody 2D** (only for 2D games). The 2D one won't fall in a 3D scene.
 
@@ -89,7 +89,7 @@ Marble run | More ramps | Rotation 30 and −30
 
 1. Add a **Cube**, rename it `Ramp`, and type the values. A tilted board sits under the ball.
 2. Drag your **Wood** material onto it.
-3. Press **Play**. The ball lands on the ramp and rolls off the end. Stop.
+3. Press **Play** ![Play button: a white triangle](../../assets/unity/icon-play.png). The ball lands on the ramp and rolls off the end. Stop.
 
 - [ ] The ball lands on the ramp and rolls down it
 
@@ -105,7 +105,7 @@ Marble run | More ramps | Rotation 30 and −30
 
 1. In the Project window, right-click in **Materials** and choose **Create → Physics Material**. Name it `Bouncy` and set the values above.
 2. Click **Ball**. Drag **Bouncy** into the **Material** slot of its **Sphere Collider**.
-3. Press **Play**. The ball bounces several times before it rolls away. Stop.
+3. Press **Play** ![Play button: a white triangle](../../assets/unity/icon-play.png). The ball bounces several times before it rolls away. Stop.
 
 > **Bounce Combine: Maximum** means the bounciest of the two things touching wins, so the ball bounces even on the plain floor.
 
@@ -116,7 +116,7 @@ Marble run | More ramps | Rotation 30 and −30
 1. Drag **Ball** from the Hierarchy into the **Assets** folder in the Project window. A **Ball** prefab appears with a blue cube icon, and Ball turns blue in the Hierarchy.
 2. Drag the **Ball** prefab into the Scene view five times, at different spots above the ramp and floor (Position Y about `5`).
 3. Double-click the prefab in the Project window. It opens on its own. Give it a different material (for example **Metal**), then click the **<** arrow at the top-left of the Hierarchy to go back. Every ball changed.
-4. Press **Play** and watch them all bounce. Stop and save (**Ctrl+S**).
+4. Press **Play** ![Play button: a white triangle](../../assets/unity/icon-play.png) and watch them all bounce. Stop and save (**Ctrl+S**).
 
 - [ ] A **Ball** prefab with a blue icon is in Assets
 - [ ] Changing the prefab changed every ball in the scene

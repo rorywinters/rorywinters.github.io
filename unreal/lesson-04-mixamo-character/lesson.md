@@ -16,7 +16,7 @@ In these steps, **YourCharacter** stands for your character's name. Use your own
 | Where things are in Unreal | Location on screen |
 | --- | --- |
 | **Content Drawer** ![Content Drawer button: a folder with a magnifying glass and the words Content Drawer](../../assets/unreal/icon-content-drawer.png) | Bottom-left corner button |
-| **Components** panel (in a Blueprint) | Top-left of the Blueprint editor |
+| **Components** ![Components panel tab: a C shape](../../assets/unreal/icon-bp-components-tab.png) panel (in a Blueprint) | Top-left of the Blueprint editor |
 | **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel | Right side of the window |
 | **Outliner** ![Outliner icon: three lines like a list](../../assets/unreal/icon-outliner-tab.png) | Top-right panel |
 | **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png) (green ▶) | Main toolbar, top middle |
@@ -114,9 +114,9 @@ The player is a Blueprint called **BP_ThirdPersonCharacter**. You swap its body 
 | **Animation → Anim Class** | YourCharacter_ABP_Unarmed |
 
 1. In the Content Drawer, go to **ThirdPerson → Blueprints** and double-click **BP_ThirdPersonCharacter**.
-2. In the **Components** panel (top-left), click **Mesh**. Don't click the Capsule Component.
+2. In the **Components** ![Components panel tab: a C shape](../../assets/unreal/icon-bp-components-tab.png) panel (top-left), click **Mesh**. Don't click the Capsule Component.
 3. In the **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel (right side), set **Skeletal Mesh Asset** and **Anim Class** from the table.
-4. Click **Compile**, then **Save**.
+4. Click **Compile** ![Compile button: a small grid with a coloured circle (yellow ? = needs compiling, green tick = done)](../../assets/unreal/icon-bp-compile.png), then **Save**.
 
 Your character is probably the wrong size or in the wrong spot inside the capsule. Part 5 fixes that.
 
@@ -134,12 +134,12 @@ The capsule is the invisible shape that touches the floor. Your character's feet
 | **Rotation** | 0° (Roll) | 0° (Pitch) | -90° (Yaw) |
 | **Scale** | 1 | 1 | 1 |
 
-Stay in BP_ThirdPersonCharacter with **Mesh** selected. Type the starting numbers in **Details → Transform** (open each line with its **▶** arrow if needed), then adjust while looking at the **Viewport** tab:
+Stay in BP_ThirdPersonCharacter with **Mesh** selected. Type the starting numbers in **Details → Transform** (open each line with its **▶** arrow if needed), then adjust while looking at the **Viewport** ![Viewport tab: four squares](../../assets/unreal/icon-bp-viewport-tab.png) tab:
 
 1. **Too small or too big?** Click the lock icon beside **Scale**, then change one Scale number. All three change together.
 2. **Floating or sunk into the floor?** Change **Location Z** until the feet just touch the bottom of the capsule outline.
 3. **Facing sideways?** Change **Rotation Z** to -90 or 90 so the character faces the same way as the blue arrow.
-4. Click **Compile**, then **Save**.
+4. Click **Compile** ![Compile button: a small grid with a coloured circle (yellow ? = needs compiling, green tick = done)](../../assets/unreal/icon-bp-compile.png), then **Save**.
 
 Always change the Mesh, never the Capsule Component.
 

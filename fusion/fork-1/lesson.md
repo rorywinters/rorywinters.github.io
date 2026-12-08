@@ -29,7 +29,7 @@ You find pictures of a fork from the top and from the side, save them, and bring
 | --- | --- |
 | **Reference picture** | A photo or drawing you copy from while you model. It is not part of the finished model. |
 | **Top view / side view** | A picture of an object looking straight down on it, or straight at its side. Two views together show its full shape. |
-| **Canvas** | A picture placed on a plane or flat face in Fusion, so you can sketch over it. |
+| **Canvas** ![Canvas icon: a blue picture of mountains](../../assets/fusion/icon-insert-canvas.png) | A picture placed on a plane or flat face in Fusion, so you can sketch over it. |
 | **Snip delay** | A Snipping Tool setting that waits a few seconds before snipping, so you can open a menu first. |
 
 ### Colour key
@@ -50,7 +50,7 @@ The **20 × 6 mm** box in 2A and the canvas **size** in 3C are amber: the fork l
 | **Create Sketch** ![Create Sketch icon: a dashed sketch outline with a green plus](../../assets/fusion/icon-create-sketch.png) | Fusion: toolbar, left end of the SOLID tab |
 | **SKETCH** tab | Fusion: toolbar, opens on its own while you sketch. CREATE ▾ → Rectangle → Center Rectangle ![Center Rectangle icon: a grey rectangle with a blue dot in the middle](../../assets/fusion/icon-center-rectangle.png) |
 | **Finish Sketch** ![Finish Sketch icon: a green circle with a white tick](../../assets/fusion/icon-finish-sketch.png) | Fusion: green tick at the right end of the SKETCH tab |
-| **INSERT ▾** menu | Fusion: SOLID tab, near the right end of the toolbar. Has **Canvas** (a small picture of mountains) |
+| **INSERT ▾** menu | Fusion: SOLID tab, near the right end of the toolbar. Has **Canvas** ![Canvas icon: a blue picture of mountains](../../assets/fusion/icon-insert-canvas.png) (a small picture of mountains) |
 | **Browser** | Fusion: left side, under the toolbar. Origin (planes), Sketches and Canvases folders |
 | **ViewCube** and **Home** ![Home icon: a small white house](../../assets/fusion/icon-home.png) | Fusion: top-right corner of the canvas area. The Home button shows only when the mouse is near the ViewCube |
 | **Save** ![Save icon: a grey floppy disk](../../assets/fusion/icon-save.png) | Fusion: top-left bar, just right of the File menu |
@@ -157,7 +157,7 @@ A **canvas** sits behind your sketches like tracing paper. (If you could find a 
 | Image | **top view** (fork images folder) |
 | Face | **XY** plane (same plane as the box) |
 
-1. On the **SOLID** tab, open **INSERT ▾** and choose **Canvas**. The **Canvas** box opens on the right.
+1. On the **SOLID** tab, open **INSERT ▾** and choose **Canvas** ![Canvas icon: a blue picture of mountains](../../assets/fusion/icon-insert-canvas.png). The **Canvas** ![Canvas icon: a blue picture of mountains](../../assets/fusion/icon-insert-canvas.png) box opens on the right.
 2. Click the button beside **Image** (**Select image** or a folder button). Find your **fork images** folder, click **top view** and click **Open**.
 3. For **Face**, click **XY** in the **Browser** (left side): click the small **▶** arrow beside **Origin** to open it, then click **XY**. Picking it in the Browser is easier than clicking the plane in the view, where Fusion can grab the wrong one. The fork picture appears on the plane, with move, turn and size handles.
 4. Leave the box open for 3B.

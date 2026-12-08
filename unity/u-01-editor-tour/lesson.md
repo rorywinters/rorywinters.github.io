@@ -4,7 +4,7 @@ program: Unity
 foldintro: yes
 blurb: Your first time in Unity. Make a Universal 3D project in Unity Hub, learn the Scene, Game, Hierarchy, Inspector, Project and Console windows, fly around the Scene view and press Play. About 30 minutes.
 ---
-You make your first Unity project and learn where everything is, then fly around the sample scene and press **Play**. These steps are for Unity 6 (6000.0.30f1), the version on the school laptops.
+You make your first Unity project and learn where everything is, then fly around the sample scene and press **Play** ![Play button: a white triangle](../../assets/unity/icon-play.png). These steps are for Unity 6 (6000.0.30f1), the version on the school laptops.
 
 **Unity Basics:** 1 The editor tour (this lesson) · [2 GameObjects and Transform](../u-02-gameobjects/) · [3 Materials and colour](../u-03-materials/) · [4 Physics and prefabs](../u-04-physics-prefabs/)
 
@@ -30,8 +30,8 @@ You make your first Unity project and learn where everything is, then fly around
 | **Project** | One game. A folder holding every file it uses. |
 | **Scene** | One level or screen of the game. |
 | **GameObject** | Anything in a scene: a cube, a light, a camera, a player. |
-| **Hierarchy** | The list of GameObjects in the open scene. |
-| **Inspector** | Shows the settings (components) of the selected GameObject. |
+| **Hierarchy** ![Hierarchy tab: a list and the word Hierarchy](../../assets/unity/icon-tab-hierarchy.png) | The list of GameObjects in the open scene. |
+| **Inspector** ![Inspector tab: an i and the word Inspector](../../assets/unity/icon-tab-inspector.png) | Shows the settings (components) of the selected GameObject. |
 | **Play mode** | Running the game inside the editor to test it. |
 
 ### Colour key
@@ -48,13 +48,13 @@ This lesson has no amber or red settings.
 
 | Window | Where on the screen | What it's for |
 | --- | --- | --- |
-| **Hierarchy** | Left side | The GameObjects in the scene |
-| **Scene** view | Middle, **Scene** tab | Where you build the level |
-| **Game** view | Middle, **Game** tab beside Scene | What the player sees, through the camera |
-| **Inspector** | Right side | Settings of the selected GameObject |
-| **Project** window | Bottom, **Project** tab | Every file (asset) in the project |
-| **Console** | Bottom, **Console** tab beside Project | Messages and errors |
-| **Play** ▶ / **Pause** / **Step** | Top middle toolbar | Start and stop Play mode |
+| **Hierarchy** ![Hierarchy tab: a list and the word Hierarchy](../../assets/unity/icon-tab-hierarchy.png) | Left side | The GameObjects in the scene |
+| **Scene** ![Scene tab: a # grid and the word Scene](../../assets/unity/icon-tab-scene.png) view | Middle, **Scene** ![Scene tab: a # grid and the word Scene](../../assets/unity/icon-tab-scene.png) tab | Where you build the level |
+| **Game** ![Game tab: a game controller and the word Game](../../assets/unity/icon-tab-game.png) view | Middle, **Game** ![Game tab: a game controller and the word Game](../../assets/unity/icon-tab-game.png) tab beside Scene | What the player sees, through the camera |
+| **Inspector** ![Inspector tab: an i and the word Inspector](../../assets/unity/icon-tab-inspector.png) | Right side | Settings of the selected GameObject |
+| **Project** ![Project tab: a folder and the word Project](../../assets/unity/icon-tab-project.png) window | Bottom, **Project** ![Project tab: a folder and the word Project](../../assets/unity/icon-tab-project.png) tab | Every file (asset) in the project |
+| **Console** ![Console tab](../../assets/unity/icon-tab-console.png) | Bottom, **Console** ![Console tab](../../assets/unity/icon-tab-console.png) tab beside Project | Messages and errors |
+| **Play** ![Play button: a white triangle](../../assets/unity/icon-play.png) ▶ / **Pause** ![Pause button: two bars](../../assets/unity/icon-pause.png) / **Step** ![Step button: a triangle and a bar](../../assets/unity/icon-step.png) | Top middle toolbar | Start and stop Play mode |
 
 If a window goes missing: **Window → Layouts → Default**.
 
@@ -80,7 +80,7 @@ Layouts | Window → Layouts → 2 by 3 | Back to Default
 | **Project name** | `MyFirstUnity` |
 | **Location** | your OneDrive Documents folder (Hub fills it in) |
 
-1. Open **Unity Hub**. Click **Projects** on the left, then **New project** (top-right).
+1. Open **Unity Hub**. Click **Projects** ![Projects in Unity Hub](../../assets/unity/icon-hub-projects.png) on the left, then **New project** (top-right).
 2. At the top, check that **Editor Version** reads **6000.0.30f1**.
 3. Click the **Universal 3D** template. (Download it first if it shows a download arrow.)
 4. Type `MyFirstUnity` in **Project name** and click **Create project**. The first time takes a few minutes while Unity sets things up.
@@ -92,10 +92,10 @@ Layouts | Window → Layouts → 2 by 3 | Back to Default
 ## Part 2 · The six windows
 
 1. Find each window from the **Where things are** table. If yours look different, choose **Window → Layouts → Default**.
-2. In the **Hierarchy** (left), click **Main Camera**. The **Inspector** (right) shows its settings.
+2. In the **Hierarchy** ![Hierarchy tab: a list and the word Hierarchy](../../assets/unity/icon-tab-hierarchy.png) (left), click **Main Camera**. The **Inspector** ![Inspector tab: an i and the word Inspector](../../assets/unity/icon-tab-inspector.png) (right) shows its settings.
 3. Click **Directional Light**. The Inspector changes to the light's settings. The Inspector always shows whatever is selected.
-4. In the **Project** window (bottom), open the **Assets** folder, then **Scenes**. **SampleScene** is the scene you're looking at.
-5. Click the **Console** tab beside Project. It's empty for now. Click **Project** again.
+4. In the **Project** ![Project tab: a folder and the word Project](../../assets/unity/icon-tab-project.png) window (bottom), open the **Assets** folder, then **Scenes**. **SampleScene** is the scene you're looking at.
+5. Click the **Console** ![Console tab](../../assets/unity/icon-tab-console.png) tab beside Project. It's empty for now. Click **Project** again.
 
 - [ ] You can point to all six windows
 - [ ] Clicking a GameObject in the Hierarchy changes what the Inspector shows
@@ -110,7 +110,7 @@ Layouts | Window → Layouts → 2 by 3 | Back to Default
 | Zoom | Scroll the mouse wheel |
 | Frame an object | Double-click it in the Hierarchy, or select it and press **F** |
 
-1. Click in the **Scene** view. Hold the right mouse button and fly around with **W A S D**.
+1. Click in the **Scene** ![Scene tab: a # grid and the word Scene](../../assets/unity/icon-tab-scene.png) view. Hold the right mouse button and fly around with **W A S D**.
 2. Double-click **Main Camera** in the Hierarchy. The Scene view zooms to the camera.
 3. Hold **Alt** and left-drag to orbit around it. Scroll to zoom out.
 
@@ -119,8 +119,8 @@ Layouts | Window → Layouts → 2 by 3 | Back to Default
 
 ## Part 4 · Play mode
 
-1. Click **Play** (▶, top middle). The **Game** tab opens and the Play button turns blue. You see the scene through **Main Camera**. Nothing moves yet, because there's no code.
-2. Click **Play** again to stop.
+1. Click **Play** ![Play button: a white triangle](../../assets/unity/icon-play.png) (▶, top middle). The **Game** ![Game tab: a game controller and the word Game](../../assets/unity/icon-tab-game.png) tab opens and the Play button turns blue. You see the scene through **Main Camera**. Nothing moves yet, because there's no code.
+2. Click **Play** ![Play button: a white triangle](../../assets/unity/icon-play.png) again to stop.
 
 > Changes made while Play mode is on are **thrown away** when you stop. Always stop before you build.
 

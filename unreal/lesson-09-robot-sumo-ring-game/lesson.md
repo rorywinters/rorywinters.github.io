@@ -504,7 +504,7 @@ When it's done, the Part 18 Branch's False pin shortens SpawnDelay and sets a ne
 | **Default Value** | **2.0** |
 
 1. In **BP_BallSpawner**, click **+** on the **Variables** line. Name it **SpawnDelay** and set the type to **Float**.
-2. Click **Compile**, then set **Default Value** to **2**.
+2. Click **Compile** ![Compile button: a small grid with a coloured circle (yellow ? = needs compiling, green tick = done)](../../assets/unreal/icon-bp-compile.png), then set **Default Value** to **2**.
 
 ### 19B · Change the first timer
 

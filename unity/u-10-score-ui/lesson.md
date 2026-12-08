@@ -75,7 +75,7 @@ Win colour | scoreText.color = Color.yellow | And a bigger font
 2. Rename **Text (TMP)** to `ScoreText`.
 3. In its Inspector, click the **anchor** square at the top-left of the Rect Transform and pick the **top-left** one. Set the Pos X, Pos Y, Width and Height from the table.
 4. In **Text Input**, type `Coins: 0`. Set **Font Size** to `48`.
-5. Press **Play**. **Coins: 0** shows at the top-left of the Game view. Stop.
+5. Press **Play** ![Play button: a white triangle](../../assets/unity/icon-play.png). **Coins: 0** shows at the top-left of the Game view. Stop.
 
 > **Pick the right one:** **Text - TextMeshPro**, not **Legacy → Text**.
 
@@ -139,7 +139,7 @@ public class Coin : MonoBehaviour
 }
 ```
 
-2. Press **Play** and collect the coins. The counter goes **Coins: 1**, **2**, **3**, **4**, then **You win!** Stop and save.
+2. Press **Play** ![Play button: a white triangle](../../assets/unity/icon-play.png) and collect the coins. The counter goes **Coins: 1**, **2**, **3**, **4**, then **You win!** Stop and save.
 
 - [ ] The counter goes up by 1 for each coin
 - [ ] After the fifth coin, the screen says **You win!**

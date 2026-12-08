@@ -74,7 +74,7 @@ Nothing in this lesson is red.
 |                      | Use AI Assistant        | Off                                                  |
 |                      | Source control provider | leave as Select provider                             |
 
-1. In Unity Hub, click **Projects**, then **New project**.
+1. In Unity Hub, click **Projects** ![Projects in Unity Hub](../../assets/unity/icon-hub-projects.png), then **New project**.
 2. Check that **Editor version** at the top reads **6000.0.30f1**. If not, pick it from the dropdown.
 3. Click the **Universal 3D** template. It gets a blue outline.
 4. In **Project name**, delete "My project" and type **CubeMoveUnity**. Leave the other fields as they are, and leave **Use AI Assistant** unticked.
@@ -82,7 +82,7 @@ Nothing in this lesson is red.
 
 > **Be patient:** the first time a project opens, Unity shows an **Importing** or **Loading** window for a minute or more while it builds the project's files. It can look stuck. Don't click Create project again; wait for the editor to appear. Later opens are faster.
 
-**What changed:** the Unity editor opens on a scene called **SampleScene**. The **Hierarchy** on the left lists **Main Camera**, **Directional Light** and **Global Volume**.
+**What changed:** the Unity editor opens on a scene called **SampleScene**. The **Hierarchy** ![Hierarchy tab: a list and the word Hierarchy](../../assets/unity/icon-tab-hierarchy.png) on the left lists **Main Camera**, **Directional Light** and **Global Volume**.
 
 ### 1B · Add the floor
 
@@ -93,7 +93,7 @@ Nothing in this lesson is red.
 | **Scale**             | 2   | 1   | 2   |
 
 1. Go to **GameObject → 3D Object → Plane**. A flat grey square appears and **Plane** shows in the Hierarchy.
-2. In the **Inspector** on the right, type the values from the table into **Transform**. A plane is 10 m wide, so Scale 2 makes it 20 m: room for the cube to move 5 m and more.
+2. In the **Inspector** ![Inspector tab: an i and the word Inspector](../../assets/unity/icon-tab-inspector.png) on the right, type the values from the table into **Transform**. A plane is 10 m wide, so Scale 2 makes it 20 m: room for the cube to move 5 m and more.
 
 ### 1C · Add the cube
 
@@ -107,7 +107,7 @@ Nothing in this lesson is red.
 
 1. Go to **GameObject → 3D Object → Cube**. **Cube** shows in the Hierarchy.
 2. Type the values from the table. Y = 0.5 lifts the 1 m cube so its bottom sits on the floor instead of halfway into it.
-3. Click the **Game** tab above the view. You see the cube in the middle of the floor, from the Main Camera. Click the **Scene** tab to go back.
+3. Click the **Game** ![Game tab: a game controller and the word Game](../../assets/unity/icon-tab-game.png) tab above the view. You see the cube in the middle of the floor, from the Main Camera. Click the **Scene** ![Scene tab: a # grid and the word Scene](../../assets/unity/icon-tab-scene.png) tab to go back.
 4. Save with **File → Save** (shortcut Ctrl + S). The ✱ beside **SampleScene** in the Hierarchy disappears.
 
 > **Pick the right one:** use **GameObject → 3D Object**, not **2D Object** or **UI**. A 3D cube has a **Mesh Renderer** and **Box Collider** in the Inspector; 2D sprites and UI parts don't.
@@ -118,7 +118,7 @@ Before Part 2, check every line. If one is wrong, fix it in the step named.
 - [ ] Hierarchy lists **Main Camera, Directional Light, Global Volume, Plane, Cube** (1B, 1C)
 - [ ] Plane **Scale** reads **2, 1, 2** (1B)
 - [ ] Cube **Position** reads **0, 0.5, 0** and it sits on the floor, not in it (1C)
-- [ ] The **Game** tab shows the cube in the middle of the floor (1C)
+- [ ] The **Game** ![Game tab: a game controller and the word Game](../../assets/unity/icon-tab-game.png) tab shows the cube in the middle of the floor (1C)
 - [ ] No ✱ beside SampleScene: the scene is saved (1C)
 
 ## Part 2 · Create the MoveCube script
@@ -127,7 +127,7 @@ A **script** is a code file that gives a GameObject a new behaviour. In Unity, a
 
 ### 2A · Create the script
 
-1. In the **Project** window at the bottom, click the **Assets** folder.
+1. In the **Project** ![Project tab: a folder and the word Project](../../assets/unity/icon-tab-project.png) window at the bottom, click the **Assets** folder.
 2. Right-click in the empty space and choose **Create → Scripting → MonoBehaviour Script**. (In older Unity versions: **Create → C# Script**.) A new file appears with its name highlighted, ready to type.
 3. Type **MoveCube** straight away and press **Enter**. The file now reads **MoveCube** with a **#** script icon.
 
@@ -162,12 +162,12 @@ Your first program is **one line**. It tells the cube to jump to a new spot when
 
 ### Keep the Scene view when you press Play (do this once)
 
-By default, Play jumps to the **Game** tab. To keep watching the **Scene** view instead:
+By default, Play jumps to the **Game** ![Game tab: a game controller and the word Game](../../assets/unity/icon-tab-game.png) tab. To keep watching the **Scene** ![Scene tab: a # grid and the word Scene](../../assets/unity/icon-tab-scene.png) view instead:
 
 1. Make sure Play is **stopped**. The setting is greyed out while the game runs.
-2. Click the **Game** tab. On the toolbar just under it, find the dropdown that says **Play Focused**, to the left of the speaker icon.
+2. Click the **Game** ![Game tab: a game controller and the word Game](../../assets/unity/icon-tab-game.png) tab. On the toolbar just under it, find the dropdown that says **Play Focused**, to the left of the speaker icon.
 3. Click it and choose **Play Unfocused**, the last of the three choices.
-4. Click the **Scene** tab. From now on, Play leaves the Scene view in front.
+4. Click the **Scene** ![Scene tab: a # grid and the word Scene](../../assets/unity/icon-tab-scene.png) tab. From now on, Play leaves the Scene view in front.
 
 Ignore the rest of that toolbar for this lesson. If a long list of icons and tick boxes opens, that is the **Gizmos** menu: press **Esc** to close it.
 
@@ -193,8 +193,8 @@ public class MoveCube : MonoBehaviour
 2. Type or paste Example 1. Lines that start with **//** are **comments**: notes for people. Unity ignores them.
 3. Save with **File → Save MoveCube.cs** (shortcut Ctrl + S). The ✱ on the tab disappears.
 4. Click back into Unity. Wait for the spinning circle at the bottom right to stop.
-5. Press **Play** (▶). The cube jumps 5 m to the left. Select **Cube**: **Position X** reads **-5**.
-6. Press **Play** again to stop. The cube goes back to the middle.
+5. Press **Play** ![Play button: a white triangle](../../assets/unity/icon-play.png) (▶). The cube jumps 5 m to the left. Select **Cube**: **Position X** reads **-5**.
+6. Press **Play** ![Play button: a white triangle](../../assets/unity/icon-play.png) again to stop. The cube goes back to the middle.
 
 ### 3C · Example 2: jump up
 
@@ -203,7 +203,7 @@ public class MoveCube : MonoBehaviour
 ```
 
 1. In Visual Studio, change only **line 11** (the Translate line) to the one above. Visual Studio shows line numbers down the left side. Keep the comments.
-2. Save, click back into Unity, press **Play**. The cube jumps 3 m up and floats. **Position Y** reads **3.5**. Stop.
+2. Save, click back into Unity, press **Play** ![Play button: a white triangle](../../assets/unity/icon-play.png). The cube jumps 3 m up and floats. **Position Y** reads **3.5**. Stop.
 
 ### 3D · Example 3: jump away from the camera
 
@@ -211,11 +211,11 @@ public class MoveCube : MonoBehaviour
         transform.Translate(0, 0, 5);    // moves 5 m AWAY from the camera
 ```
 
-1. Change **line 11** again, save, and press **Play**. The cube jumps 5 m away and looks smaller. **Position Z** reads **5**. Stop.
+1. Change **line 11** again, save, and press **Play** ![Play button: a white triangle](../../assets/unity/icon-play.png). The cube jumps 5 m away and looks smaller. **Position Z** reads **5**. Stop.
 
 **What changed:** the same line moved the cube three different ways. The first number is X (left/right), the middle is Y (up/down), the last is Z (toward/away). A minus sign flips the direction.
 
-> **Tip for Example 3:** in the **Game** view the camera looks almost straight along Z, so moving away mostly makes the cube look **smaller**. Watch the **Scene** view to see it move, or check that **Position Z** reads **5**.
+> **Tip for Example 3:** in the **Game** ![Game tab: a game controller and the word Game](../../assets/unity/icon-tab-game.png) view the camera looks almost straight along Z, so moving away mostly makes the cube look **smaller**. Watch the **Scene** ![Scene tab: a # grid and the word Scene](../../assets/unity/icon-tab-scene.png) view to see it move, or check that **Position Z** reads **5**.
 
 ### 3E · Example 4: hop in steps, like a delay
 
@@ -240,14 +240,14 @@ public class MoveCube : MonoBehaviour
 
 1. Select everything in MoveCube.cs (Ctrl + A), delete it, and type or paste Example 4.
 2. Notice two changes: the new first line **using System.Collections;**, and **Start** now begins with **IEnumerator** instead of **void**. Both are needed for the wait to work.
-3. Save, click back into Unity, press **Play**. The cube hops left once a second. After 5 hops, **Position X** reads **-5**. Stop.
+3. Save, click back into Unity, press **Play** ![Play button: a white triangle](../../assets/unity/icon-play.png). The cube hops left once a second. After 5 hops, **Position X** reads **-5**. Stop.
 
 **Try it:** change any of the numbers. The **5** in the loop sets how many hops, the **Translate** numbers set the direction and size of each hop (X, Y or Z), and the **1** in WaitForSeconds sets the pause in seconds.
 
 > **Why not a plain delay?** In Unity, a delay that stops the program would freeze the whole game. **yield return** pauses only this script and lets the game keep running.
 
 - [ ] MoveCube.cs has the comments and one **Translate** line inside **Start** (3B)
-- [ ] The **Console** tab has **no red** messages (yellow warnings are fine) (3B)
+- [ ] The **Console** ![Console tab](../../assets/unity/icon-tab-console.png) tab has **no red** messages (yellow warnings are fine) (3B)
 - [ ] Example 1 on Play: **Position X = -5** (3B)
 - [ ] Example 2 on Play: **Position Y = 3.5** (3C)
 - [ ] Example 3 on Play: **Position Z = 5** (3D)
@@ -286,7 +286,7 @@ public class MoveCube : MonoBehaviour
 4. Save with **File → Save MoveCube.cs** (shortcut Ctrl + S). The ✱ disappears.
 5. Click back into Unity. A small spinning circle shows at the bottom right while Unity compiles the script. Unity compiles by itself; there is no build button.
 
-**What changed:** if the code has a mistake, a red message appears in the bar at the bottom of Unity and in the **Console** tab. No red message means it compiled.
+**What changed:** if the code has a mistake, a red message appears in the bar at the bottom of Unity and in the **Console** ![Console tab](../../assets/unity/icon-tab-console.png) tab. No red message means it compiled.
 
 | Line                                          | What it does                                                                                                                                                                                                  |
 |-----------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -303,17 +303,17 @@ public class MoveCube : MonoBehaviour
 
 - [ ] Visual Studio shows **MoveCube.cs** with no ✱ on its tab (saved)
 - [ ] Back in Unity, the spinning circle at the bottom right has stopped
-- [ ] The **Console** tab has **no red** messages (yellow warnings are fine)
+- [ ] The **Console** ![Console tab](../../assets/unity/icon-tab-console.png) tab has **no red** messages (yellow warnings are fine)
 - [ ] With **Cube** selected, **Move Cube (Script)** shows **Distance 5** and **Speed 1**
 
 ## Part 5 · Play and test
 
 ### 5A · Watch it move
 
-1. Click the **Play** button (▶) at the top centre (shortcut Ctrl + P). Unity switches to the **Game** view.
+1. Click the **Play** ![Play button: a white triangle](../../assets/unity/icon-play.png) button (▶) at the top centre (shortcut Ctrl + P). Unity switches to the **Game** ![Game tab: a game controller and the word Game](../../assets/unity/icon-tab-game.png) view.
 2. Watch the cube slide left for 5 seconds, then stop.
 3. Click **Cube** in the Hierarchy while still playing. In the Inspector, **Transform → Position X** reads **-5** once it stops.
-4. Click **Play** again to stop (shortcut Ctrl + P). The cube jumps back to its start, because changes made during play are not kept.
+4. Click **Play** ![Play button: a white triangle](../../assets/unity/icon-play.png) again to stop (shortcut Ctrl + P). The cube jumps back to its start, because changes made during play are not kept.
 
 ### 5B · Change the values without code
 
@@ -323,7 +323,7 @@ public class MoveCube : MonoBehaviour
 | Speed                          | 2     |
 
 1. With Play **stopped**, select **Cube** and type the values from the table into **Move Cube (Script)**. Both are green: safe to change.
-2. Press **Play**. The cube now goes 8 m in 4 seconds, and Position X ends at **-8**.
+2. Press **Play** ![Play button: a white triangle](../../assets/unity/icon-play.png). The cube now goes 8 m in 4 seconds, and Position X ends at **-8**.
 
 Values typed while playing are lost when you stop. Always change them with Play stopped.
 
@@ -346,9 +346,9 @@ Record a short video of your cube moving and post it to Google Classroom.
 
 ### 6A · Record the Game view
 
-1. In Unity, make sure Play is **stopped** and the **Game** tab is showing.
+1. In Unity, make sure Play is **stopped** and the **Game** ![Game tab: a game controller and the word Game](../../assets/unity/icon-tab-game.png) tab is showing.
 2. Press **Windows + Alt + R**. A small recording timer appears at the edge of the screen.
-3. Press **Play** (▶). Let the cube finish moving.
+3. Press **Play** ![Play button: a white triangle](../../assets/unity/icon-play.png) (▶). Let the cube finish moving.
 4. Press **Windows + Alt + R** again to stop recording.
 
 **What changed:** a message says the clip was saved. It is in **Videos → Captures**.
@@ -360,7 +360,7 @@ If Windows + Alt + R does nothing, record with **Free Cam 8** instead.
 1. Open the assignment in **Google Classroom** and click **Add or create → File**.
 2. Pick your clip from **Videos → Captures**, then click **Hand in**.
 
-- [ ] The clip shows the cube moving in the **Game** view, start to finish (6A)
+- [ ] The clip shows the cube moving in the **Game** ![Game tab: a game controller and the word Game](../../assets/unity/icon-tab-game.png) view, start to finish (6A)
 - [ ] The clip is attached to the Classroom assignment and it says **Handed in** (6B)
 
 ## Troubleshooting
@@ -383,7 +383,7 @@ If Windows + Alt + R does nothing, record with **Free Cam 8** instead.
 | Compile         | Save in Visual Studio, click back into Unity (automatic)                    |
 | Attach a script | Drag it onto the GameObject, or **Add Component**                           |
 | Play / Stop     | ▶ button (Ctrl + P)                                                         |
-| Errors          | **Console** tab (Window → General → Console)                                |
+| Errors          | **Console** ![Console tab](../../assets/unity/icon-tab-console.png) tab (Window → General → Console)                                |
 | 5 m in Unity    | 5                                                                           |
 | Left in Unity   | minus X                                                                     |
 

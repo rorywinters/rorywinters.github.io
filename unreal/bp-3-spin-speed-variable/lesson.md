@@ -47,9 +47,9 @@ This lesson has no amber or red settings.
 
 | Thing | Where on the screen |
 | --- | --- |
-| **My Blueprint** panel (in a Blueprint) | Bottom-left of the Blueprint window, under Components. It has a **Variables** section with a **+** button. |
+| **My Blueprint** ![My Blueprint panel tab: an open book](../../assets/unreal/icon-bp-my-blueprint-tab.png) panel (in a Blueprint) | Bottom-left of the Blueprint window, under Components. It has a **Variables** section with a **+** button. |
 | **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel | Right side of the window. In a Blueprint, it shows the settings of whatever you last clicked. |
-| **Content Drawer** ![Content Drawer button: a folder with a magnifying glass and the words Content Drawer](../../assets/unreal/icon-content-drawer.png), **Event Graph**, **Compile**, **Save**, **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png) | Same places as in [Lesson 2](../bp-2-spinning-cube/) |
+| **Content Drawer** ![Content Drawer button: a folder with a magnifying glass and the words Content Drawer](../../assets/unreal/icon-content-drawer.png), **Event Graph** ![Event Graph tab: white boxes joined by a line](../../assets/unreal/icon-bp-event-graph.png), **Compile** ![Compile button: a small grid with a coloured circle (yellow ? = needs compiling, green tick = done)](../../assets/unreal/icon-bp-compile.png), **Save**, **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png) | Same places as in [Lesson 2](../bp-2-spinning-cube/) |
 
 ```brief
 Part 1 · Make the variable
@@ -74,12 +74,12 @@ Giant | 4th spinner · Scale 3 · 3 · 3 | Spin Speed 0.5
 | **Instance Editable** | ✓ ticked |
 | **Default Value → Spin Speed** | `2.0` |
 
-1. Open the **Content Drawer** ![Content Drawer button: a folder with a magnifying glass and the words Content Drawer](../../assets/unreal/icon-content-drawer.png) (bottom-left) and double-click **BP_Spinner**. Click the **Event Graph** tab.
-2. In the **My Blueprint** panel (bottom-left), find **Variables** and click its **+** button. A new variable called **NewVar** appears, with its name ready to type.
+1. Open the **Content Drawer** ![Content Drawer button: a folder with a magnifying glass and the words Content Drawer](../../assets/unreal/icon-content-drawer.png) (bottom-left) and double-click **BP_Spinner**. Click the **Event Graph** ![Event Graph tab: white boxes joined by a line](../../assets/unreal/icon-bp-event-graph.png) tab.
+2. In the **My Blueprint** ![My Blueprint panel tab: an open book](../../assets/unreal/icon-bp-my-blueprint-tab.png) panel (bottom-left), find **Variables** and click its **+** button. A new variable called **NewVar** appears, with its name ready to type.
 3. Type `SpinSpeed` and press **Enter**.
 4. Look at the **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel (right side). Find **Variable Type**. It shows a red pill that says **Boolean**. Click it and choose **Float**. The pill turns green.
 5. Tick **Instance Editable**. In My Blueprint, the closed-eye icon beside SpinSpeed opens.
-6. Click **Compile**. A **Default Value** section appears at the bottom of the Details panel.
+6. Click **Compile** ![Compile button: a small grid with a coloured circle (yellow ? = needs compiling, green tick = done)](../../assets/unreal/icon-bp-compile.png). A **Default Value** section appears at the bottom of the Details panel.
 7. Under **Default Value**, set **Spin Speed** to `2.0` and press **Enter**. Unreal shows the name with a space, **Spin Speed**. It's the same variable.
 
 - [ ] **SpinSpeed** is in My Blueprint → Variables with a green pill and an open eye
@@ -106,7 +106,7 @@ Giant | 4th spinner · Scale 3 · 3 · 3 | Spin Speed 0.5
 1. Drag **SpinSpeed** from My Blueprint onto an empty spot of the graph, below Event Tick. A small menu asks **Get** or **Set**.
 2. Click **Get SpinSpeed**. A small rounded node called **Spin Speed** appears, with a green pin on its right.
 3. Drag from that green pin to the green pin beside **Delta Rotation Z (Yaw)**. A green wire joins them, and the Z box disappears because the variable fills it now.
-4. Click **Compile**, then **Save**.
+4. Click **Compile** ![Compile button: a small grid with a coloured circle (yellow ? = needs compiling, green tick = done)](../../assets/unreal/icon-bp-compile.png), then **Save**.
 
 > **Pick the right one:** **Get SpinSpeed**, not **Set SpinSpeed**. A Get node is small and rounded with only a green output pin. A Set node is a big blue node with white arrows; it changes the value instead of reading it.
 
@@ -146,8 +146,8 @@ Set its **Spin Speed** to `0.5`. Play and walk around it.
 
 | Problem | Fix |
 | --- | --- |
-| No **Default** section in the level's Details panel | **Instance Editable** isn't ticked. Tick it in the Blueprint, **Compile** and **Save**. |
-| No **Default Value** box in the Blueprint | Click **Compile** first. It shows up after Compile. |
+| No **Default** section in the level's Details panel | **Instance Editable** isn't ticked. Tick it in the Blueprint, **Compile** ![Compile button: a small grid with a coloured circle (yellow ? = needs compiling, green tick = done)](../../assets/unreal/icon-bp-compile.png) and **Save**. |
+| No **Default Value** box in the Blueprint | Click **Compile** ![Compile button: a small grid with a coloured circle (yellow ? = needs compiling, green tick = done)](../../assets/unreal/icon-bp-compile.png) first. It shows up after Compile. |
 | The variable's pill is red | It's still **Boolean**. Change Variable Type to **Float**. |
 | The green wire won't connect | Split the Delta Rotation pin first. A Float only joins a green pin. |
 | All three spin at the same speed | You changed the Default Value in the Blueprint, not each spinner. Click each spinner in the level and change its own Spin Speed. |

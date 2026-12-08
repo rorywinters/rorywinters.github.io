@@ -49,7 +49,7 @@ This lesson has no amber or red settings.
 | **GameObject** menu (3D Object, Create Empty) | Menu bar along the top |
 | **Tools** overlay: View (Q), Move (W), Rotate (E), Scale (R) | Top-left corner inside the Scene view |
 | **Transform** | Top of the Inspector (right side) |
-| **Hierarchy**, **Scene**, **Play** | Same places as in [Lesson 1](../u-01-editor-tour/) |
+| **Hierarchy** ![Hierarchy tab: a list and the word Hierarchy](../../assets/unity/icon-tab-hierarchy.png), **Scene** ![Scene tab: a # grid and the word Scene](../../assets/unity/icon-tab-scene.png), **Play** ![Play button: a white triangle](../../assets/unity/icon-play.png) | Same places as in [Lesson 1](../u-01-editor-tour/) |
 
 ```brief
 Part 1 · Floor and first cube

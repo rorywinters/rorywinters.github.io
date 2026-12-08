@@ -153,8 +153,8 @@ Fusion can't use a PNG picture for engraving: it needs lines. In this part you g
 | Set as default | Off (this design only) |
 
 1. Open Fusion. Click the **+** at the right end of the tabs along the top. A new **Untitled** design opens.
-2. In the **Browser** (left side), click the small **›** arrow beside **Document Settings**. **Units** shows under it.
-3. Point at **Units** and click the small pencil button that appears (**Change Active Units**). The **Change Active Units** box opens on the right.
+2. In the **Browser** (left side), click the small **›** arrow beside **Document Settings** ![Document Settings icon: a grey gear](../../assets/fusion/icon-document-settings.png). **Units** ![Units icon: a page with a ruler](../../assets/fusion/icon-units.png) shows under it.
+3. Point at **Units** ![Units icon: a page with a ruler](../../assets/fusion/icon-units.png) and click the small pencil button that appears (**Change Active Units** ![Change Active Units button: a pencil over a ruler](../../assets/fusion/icon-change-active-units.png)). The **Change Active Units** ![Change Active Units button: a pencil over a ruler](../../assets/fusion/icon-change-active-units.png) box opens on the right.
 4. Set **Unit Type** to **Inch**. Leave **Set as Default** unticked. Click **OK**. The line in the Browser now reads **Units: in**.
 
 ### 2B · Sketch the block

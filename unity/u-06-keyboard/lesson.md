@@ -44,7 +44,7 @@ This lesson has no amber or red settings.
 
 ### Where things are
 
-Same places as in [C# 1](../u-05-spinner/): **Project** window (Create → Scripting), **Visual Studio**, **Inspector**, **Console**, **Play**.
+Same places as in [C# 1](../u-05-spinner/): **Project** ![Project tab: a folder and the word Project](../../assets/unity/icon-tab-project.png) window (Create → Scripting), **Visual Studio**, **Inspector** ![Inspector tab: an i and the word Inspector](../../assets/unity/icon-tab-inspector.png), **Console** ![Console tab](../../assets/unity/icon-tab-console.png), **Play** ![Play button: a white triangle](../../assets/unity/icon-play.png).
 
 ```brief
 Part 1 · The cube to move
@@ -108,7 +108,7 @@ public class KeyMover : MonoBehaviour
 ## Part 3 · Play
 
 1. Drag **KeyMover** onto **Mover**. Its Inspector shows **Speed 5**.
-2. Press **Play** and click once inside the **Game** view so it gets the keys. Hold the arrow keys: the cube slides around. Two keys at once go diagonally.
+2. Press **Play** ![Play button: a white triangle](../../assets/unity/icon-play.png) and click once inside the **Game** ![Game tab: a game controller and the word Game](../../assets/unity/icon-tab-game.png) view so it gets the keys. Hold the arrow keys: the cube slides around. Two keys at once go diagonally.
 3. Stop, change **Speed** to `10` in the Inspector, and play again. Twice as fast. Stop and save.
 
 - [ ] In Play mode, the arrow keys slide the cube around the floor

@@ -30,9 +30,9 @@ You make one link of a chain that prints **in place**: the links come off the 3D
 | **Print in place** | A moving part that prints already put together, with gaps so the pieces don't stick to each other. |
 | **Air gap** (clearance) | The small empty space between two parts that lets them move. |
 | **Construction line** | A dashed helper line in a sketch. It is not part of any profile. |
-| **Tangent** | A line that just touches a circle at one point without crossing it. |
-| **Mirror** | Copy sketch lines to the other side of a line. |
-| **Trim** | Cut away a piece of a sketch line up to where it meets another line. |
+| **Tangent** ![Tangent icon: a line touching a red circle](../../assets/fusion/icon-tangent.png) | A line that just touches a circle at one point without crossing it. |
+| **Mirror** ![Mirror icon: two triangles facing each other](../../assets/fusion/icon-mirror.png) | Copy sketch lines to the other side of a line. |
+| **Trim** ![Trim icon: black scissors](../../assets/fusion/icon-trim.png) | Cut away a piece of a sketch line up to where it meets another line. |
 | **Component** | A part with its own name in the Browser that can be copied and moved on its own. |
 | **Paste New** | Paste a copy of a component as a separate new component. |
 | **Opacity** | How see-through a part is. 100% is solid. |
@@ -142,8 +142,8 @@ The back of the link (left in the drawing) holds the peg. The front (right) is a
 [▶ Watch (2:18)](https://youtu.be/97-jkNmUyOs?t=138)
 
 1. Press **L**. Click on the top of the back Ø6 circle, then on the top of the front Ø6 circle. Press **Esc**. A line runs across the top. It doesn't have to be perfect yet.
-2. On the **CONSTRAINTS** part of the toolbar, click **Tangent**. Click the line, then the back Ø6 circle. Click the line again, then the front Ø6 circle. The line snaps to just touch both circles, and turns black (fully defined).
-3. Open **CREATE ▾** and choose **Mirror**. Click the top line for **Objects**, then click **Mirror Line** in the Mirror box and click the orange centre line. Click **OK**. A matching line appears along the bottom.
+2. On the **CONSTRAINTS** part of the toolbar, click **Tangent** ![Tangent icon: a line touching a red circle](../../assets/fusion/icon-tangent.png). Click the line, then the back Ø6 circle. Click the line again, then the front Ø6 circle. The line snaps to just touch both circles, and turns black (fully defined).
+3. Open **CREATE ▾** and choose **Mirror** ![Mirror icon: two triangles facing each other](../../assets/fusion/icon-mirror.png). Click the top line for **Objects**, then click **Mirror Line** in the Mirror box and click the orange centre line. Click **OK**. A matching line appears along the bottom.
 
 ### 1D · The socket circle
 
@@ -157,7 +157,7 @@ The back of the link (left in the drawing) holds the peg. The front (right) is a
 
 1. Press **C**. Click a point on the orange centre line, roughly in the middle, type **6** and press **Enter**. Press **Esc**.
 2. Press **D** for **Sketch Dimension** ![Sketch Dimension icon: a blue dimension arrow with a red line](../../assets/fusion/icon-sketch-dimension.png). Click the new circle's centre, then the back centre (the origin). Click above to place the dimension, type **5.5** and press **Enter**. The circle slides along the line to 5.5 mm. Press **Esc**.
-3. Press **T** for **Trim**. Click the **left half** of the socket circle. It disappears, leaving a curve that bulges to the right. Press **Esc**.
+3. Press **T** for **Trim** ![Trim icon: black scissors](../../assets/fusion/icon-trim.png). Click the **left half** of the socket circle. It disappears, leaving a curve that bulges to the right. Press **Esc**.
 
 **Quick notes:** Check the gap between the socket curve and the front Ø6 circle: 5.5 + 3 = 8.5 and 12.5 − 3 = 9.5, so it is **1.00** mm, as on the drawing.
 
@@ -183,7 +183,7 @@ This arc leaves room for the previous link's tongue to swing inside the slot.
 
 1. Where the clearance arc meets the top line it makes a sharp point. Open **CREATE ▾** and choose **Arc → 3-Point Arc**. Click on the top line a little to the right of the point, click on the clearance arc a little below it, then click between them to set the curve. A small rounded corner appears. Its exact size doesn't matter.
 2. Press **T** and click the sharp point's leftover bits so the small arc joins the two lines smoothly. Press **Esc**.
-3. Open **CREATE ▾** → **Mirror**. Pick the small arc, set the **Mirror Line** to the orange centre line and click **OK**. Trim the bottom the same way.
+3. Open **CREATE ▾** → **Mirror** ![Mirror icon: two triangles facing each other](../../assets/fusion/icon-mirror.png). Pick the small arc, set the **Mirror Line** to the orange centre line and click **OK**. Trim the bottom the same way.
 4. Check your sketch against the drawing: back Ø3.5 with a round back end, the clearance arc and its two small arcs, the socket curve 5.5 mm along, and three circles at the front.
 5. Click **Finish Sketch** ![Finish Sketch icon: a green circle with a white tick](../../assets/fusion/icon-finish-sketch.png).
 
@@ -219,7 +219,7 @@ Every extrude in this part is **Symmetric**, so the link is centred on the sketc
 | Direction · Distance (red) | Symmetric · 1.45 mm (2.9 mm thick) |
 | Operation | Join |
 
-1. The sketch hides after an extrude. In the **Browser**, open **Sketches** with its **›** arrow and click the **eye** beside **Sketch1**. The lines show again.
+1. The sketch hides after an extrude. In the **Browser**, open **Sketches** with its **›** arrow and click the **eye** ![Eye icon: shows or hides an item](../../assets/fusion/icon-browser-eye.png) beside **Sketch1**. The lines show again.
 2. Start **Extrude** ![Extrude icon: a blue box with an arrow pointing up](../../assets/fusion/icon-extrude.png). Click area **D** and the ring **E**. Leave the inside of the Ø4.5 circle unpicked: it is the hole.
 3. Set **Direction** to **Symmetric**, type **1.45** and check **Operation** says **Join**. Click **TOP** on the ViewCube: the tongue is a little under half as thick as the body. Click **OK**.
 
@@ -235,10 +235,10 @@ Every extrude in this part is **Symmetric**, so the link is centred on the sketc
 
 Area A is hidden under the body, so you hide the body to click it.
 
-1. In the **Browser**, open **Bodies** and click the **eye** beside **Body1**. The body hides and the sketch shows.
+1. In the **Browser**, open **Bodies** and click the **eye** ![Eye icon: shows or hides an item](../../assets/fusion/icon-browser-eye.png) beside **Body1**. The body hides and the sketch shows.
 2. Start **Extrude** ![Extrude icon: a blue box with an arrow pointing up](../../assets/fusion/icon-extrude.png) and click area **A**. Leave circle **B** unpicked for now.
-3. Set **Direction** to **Symmetric**, type **1.55** and set **Operation** to **Cut**. Fusion shows an error, because there is no body to cut while it's hidden.
-4. Click the **eye** beside **Body1** again so the body shows. The error goes away. Click **OK**. A slot opens through the back of the link, 0.1 mm wider on each side than the tongue.
+3. Set **Direction** to **Symmetric**, type **1.55** and set **Operation** to **Cut** ![Operation Cut icon: a block with a red cut-out](../../assets/fusion/icon-operation-cut.png). Fusion shows an error, because there is no body to cut while it's hidden.
+4. Click the **eye** ![Eye icon: shows or hides an item](../../assets/fusion/icon-browser-eye.png) beside **Body1** again so the body shows. The error goes away. Click **OK**. A slot opens through the back of the link, 0.1 mm wider on each side than the tongue.
 
 ### 2D · The peg
 
@@ -252,7 +252,7 @@ Area A is hidden under the body, so you hide the body to click it.
 
 1. Start **Extrude** ![Extrude icon: a blue box with an arrow pointing up](../../assets/fusion/icon-extrude.png) and click the back **Ø3.5** circle **B**.
 2. Set **Direction** to **Symmetric**, type **4** and check **Operation** says **Join**. Click **OK**. A peg now runs across the slot.
-3. In the Browser, click the **eye** beside **Sketch1** to hide the sketch again.
+3. In the Browser, click the **eye** ![Eye icon: shows or hides an item](../../assets/fusion/icon-browser-eye.png) beside **Sketch1** to hide the sketch again.
 
 - [ ] The link has a full-thickness back with a slot and a peg across it
 - [ ] The front is a thin tongue with a hole bigger than the peg
@@ -285,7 +285,7 @@ Area A is hidden under the body, so you hide the body to click it.
 | Y, Z Distance | 0 |
 
 1. Right-click **Link1:1** in the Browser and choose **Copy**.
-2. Right-click the top item in the Browser (your design's name) and choose **Paste New**. A copy, **Link1 (1):1**, sits exactly on top of the first link, and the **Move/Copy** box opens on the right.
+2. Right-click the top item in the Browser (your design's name) and choose **Paste New**. A copy, **Link1 (1):1**, sits exactly on top of the first link, and the **Move/Copy** ![Move/Copy icon: a four-way arrow](../../assets/fusion/icon-move-copy.png) box opens on the right.
 3. Type **12.5** in **X Distance** and press **Enter**. The copy slides along so its back sits over the first link's tongue. Click **OK**.
 
 **Pick the right one:** use **Paste New**, not **Paste**. Paste makes a second copy of the same component, so changing one changes both.

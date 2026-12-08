@@ -67,19 +67,19 @@ Coin trail | 8 coins up the ledge | Ctrl+D copies
 | Node | Setting | Value |
 | --- | --- | --- |
 | **Area2D** (root, rename `Coin`) | — | — |
-| **Sprite2D** (under Coin) | Texture | icon.svg |
+| **Sprite2D** ![Sprite2D icon: a blue smiling face](../../assets/godot/icon-node-sprite-2d.png) (under Coin) | Texture | icon.svg |
 |  | Transform → Scale | `0.4`, `0.4` |
 |  | Visibility → Modulate | **#FFD400** (yellow) |
 | **CollisionShape2D** (under Coin) | Shape | New **CircleShape2D** |
 | CircleShape2D | Radius | `25` |
 
 1. Choose **Scene → New Scene**. In the **Scene** dock, click **Other Node**, find **Area2D** and click **Create**. Rename it `Coin`.
-2. Add a child **Sprite2D** to Coin, drag **icon.svg** ![icon.svg in the FileSystem dock, under res://](../../assets/godot/icon-file-icon-svg.png) onto its **Texture**, and set **Scale** to `0.4`, `0.4`. The logo shrinks to coin size.
+2. Add a child **Sprite2D** ![Sprite2D icon: a blue smiling face](../../assets/godot/icon-node-sprite-2d.png) to Coin, drag **icon.svg** ![icon.svg in the FileSystem dock, under res://](../../assets/godot/icon-file-icon-svg.png) onto its **Texture**, and set **Scale** to `0.4`, `0.4`. The logo shrinks to coin size.
 3. Open **Visibility → Modulate**, and paste **#FFD400** into the hex box. The logo turns yellow.
 4. Select **Coin** and add a child **CollisionShape2D** with a **New CircleShape2D**. Click it and set **Radius** to `25`. A blue circle fits over the small logo.
 5. Choose **Scene → Save Scene** (Shortcut: Ctrl+S) and save as `coin.tscn`.
 
-> **Pick the right one:** **Area2D**, not **StaticBody2D**. A StaticBody2D is solid, so the player would stand on the coin instead of collecting it.
+> **Pick the right one:** **Area2D**, not **StaticBody2D** ![StaticBody2D icon: a blue square with dotted corners](../../assets/godot/icon-node-static-body-2d.png). A StaticBody2D is solid, so the player would stand on the coin instead of collecting it.
 
 - [ ] coin.tscn has **Coin** (Area2D) with a yellow Sprite2D and a CollisionShape2D under it
 
