@@ -197,7 +197,7 @@ The **Lives ≤ 0** event from [Lesson 7, Part 5](../three-lives/#part5) restart
 | --- | --- | --- | --- |
 | Lives ≤ 0 | System → Compare variable Lives ≤ 0 | Set value Score 0 · Set value Lives 3 · Restart layout | System → **Go to layout** → GameOver |
 
-1. Click the **Event sheet 1** tab and find the **Lives ≤ 0** event.
+1. Click the **Event sheet 1** ![Event sheet icon](../../assets/construct3/icon-event-sheet.png) tab and find the **Lives ≤ 0** event.
 2. Click its **Restart layout** action and press **Delete**. It disappears. Do the same for both **Set value** actions. The event has no actions left.
 3. **Add action** on it → **System** ![System icon: a blue gear](../../assets/construct3/icon-system.png) → **Go to layout** → **GameOver** → **Done**.
 4. Click the **Title** tab, **Preview** ![Preview button](../../assets/construct3/icon-preview.png), click Play, and let the slime take all 3 lives. The **GAME OVER** screen appears. Its button does nothing yet.

@@ -56,7 +56,7 @@ The ball's **Density 5** and the **Impulse 4** (Parts 4 and 5) are amber: tune t
 
 ### Where things are
 
-Same places as in [Lesson 21](../tap-to-fly/): **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) and **Event sheet 1** tabs along the top of the middle area, **Properties Bar** on the left, **Project Bar** top-right, **Behaviors** link in the Properties Bar, **Preview** ![Preview button](../../assets/construct3/icon-preview.png) on the main toolbar, the **device toolbar** (F12, then Ctrl + Shift + M in the preview window) as in [Lesson 10.5](../play-on-phone/#part2).
+Same places as in [Lesson 21](../tap-to-fly/): **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) and **Event sheet 1** ![Event sheet icon](../../assets/construct3/icon-event-sheet.png) tabs along the top of the middle area, **Properties Bar** on the left, **Project Bar** top-right, **Behaviors** link in the Properties Bar, **Preview** ![Preview button](../../assets/construct3/icon-preview.png) on the main toolbar, the **device toolbar** (F12, then Ctrl + Shift + M in the preview window) as in [Lesson 10.5](../play-on-phone/#part2).
 
 ![Where the panels are in Construct 3: Properties Bar on the left, main toolbar and the Layout 1 and Event sheet 1 tabs along the top, the Layout in the middle, the Asset Browser along the bottom, the Project Bar top right and the Layers Bar bottom right](../../assets/construct3/shots/panel-locations.png)
 
@@ -157,7 +157,7 @@ Quick notes: two columns of four, touching. Each crate is 32 tall, so each row i
 Quick notes: each tap puts the ball back at the launch spot, stops it, then kicks it towards your finger. Tap above the tower to lob it; tap at the tower to throw it straight.
 
 1. Insert **Touch** and turn **Use mouse input** on.
-2. **Event sheet 1** → **Add event** → **Touch** → **On any touch start** ![Trigger: green arrow](../../assets/construct3/icon-trigger.png).
+2. **Event sheet 1** ![Event sheet icon](../../assets/construct3/icon-event-sheet.png) → **Add event** → **Touch** → **On any touch start** ![Trigger: green arrow](../../assets/construct3/icon-trigger.png).
 3. **Add action** → **Ball** → **Set position** → X **100**, Y **300**.
 4. **Add action** → **Ball** → **Set velocity** (Physics group) → X **0**, Y **0**.
 5. **Add action** → **Ball** → **Apply impulse toward position** (Physics group) → Impulse **4**, X `Touch.X`, Y `Touch.Y`, Image point **0**.

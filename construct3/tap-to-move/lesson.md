@@ -44,7 +44,7 @@ The rover's **Max speed** (Part 2) is amber. **Removing 8 Direction** (Part 2) i
 
 ### Where things are
 
-Same places as in [Lesson 15](../pathfinding-ghost/): **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) and **Event sheet 1** tabs along the top of the middle area, **Properties Bar** on the left, **Project Bar** top-right, **Behaviors** link in the Properties Bar, **Preview** ![Preview button](../../assets/construct3/icon-preview.png) on the main toolbar, the **device toolbar** (F12, then Ctrl + Shift + M in the preview window) as in [Lesson 10.5](../play-on-phone/#part2).
+Same places as in [Lesson 15](../pathfinding-ghost/): **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) and **Event sheet 1** ![Event sheet icon](../../assets/construct3/icon-event-sheet.png) tabs along the top of the middle area, **Properties Bar** on the left, **Project Bar** top-right, **Behaviors** link in the Properties Bar, **Preview** ![Preview button](../../assets/construct3/icon-preview.png) on the main toolbar, the **device toolbar** (F12, then Ctrl + Shift + M in the preview window) as in [Lesson 10.5](../play-on-phone/#part2).
 
 ![Where the panels are in Construct 3: Properties Bar on the left, main toolbar and the Layout 1 and Event sheet 1 tabs along the top, the Layout in the middle, the Asset Browser along the bottom, the Project Bar top right and the Layers Bar bottom right](../../assets/construct3/shots/panel-locations.png)
 
@@ -113,7 +113,7 @@ Quick notes: the same settings as the ghost, except the rover is faster and **do
 | Touch → **On any touch start** ![Trigger: green arrow](../../assets/construct3/icon-trigger.png) | Rover → **Find path** → X `Touch.X`, Y `Touch.Y` |
 | Rover → **On path found** ![Trigger: green arrow](../../assets/construct3/icon-trigger.png) | Rover → **Move along path** |
 
-1. Click the **Event sheet 1** tab. **Add event** → **Touch** → **On any touch start** ![Trigger: green arrow](../../assets/construct3/icon-trigger.png).
+1. Click the **Event sheet 1** ![Event sheet icon](../../assets/construct3/icon-event-sheet.png) tab. **Add event** → **Touch** → **On any touch start** ![Trigger: green arrow](../../assets/construct3/icon-trigger.png).
 2. **Add action** → **Rover** → **Find path**. X: `Touch.X`. Y: `Touch.Y`. **Done**.
 3. **Add event** → **Rover** → **On path found** ![Trigger: green arrow](../../assets/construct3/icon-trigger.png). **Add action** → **Rover** → **Move along path**.
 4. **Preview** ![Preview button](../../assets/construct3/icon-preview.png). Click a spot on the floor. The rover turns and drives there, going round the walls. Click near the coin to win; keep clicking to stay away from the ghost.

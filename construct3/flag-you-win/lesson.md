@@ -193,7 +193,7 @@ Quick notes: the spaces inside the quotes keep the words apart · Score still ho
 | --- | --- | --- |
 | New | Player → **On collision with another object** → Flag | System → **Go to layout** → **Win** |
 
-1. Click the **Event sheet 1** tab. **Add event** → **Player** → **On collision with another object** → **Flag** → **Done**.
+1. Click the **Event sheet 1** ![Event sheet icon](../../assets/construct3/icon-event-sheet.png) tab. **Add event** → **Player** → **On collision with another object** → **Flag** → **Done**.
 2. **Add action** → **System** ![System icon: a blue gear](../../assets/construct3/icon-system.png) → **Go to layout** (in the **Layout** group). Pick **Win** and click **Done**.
 3. Click the **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) tab, then **Preview** ![Preview button](../../assets/construct3/icon-preview.png). Play the level and touch the flag. The Win screen appears: **You win!** and **You collected 7 coins** (or however many you got).
 

@@ -59,7 +59,7 @@ The **coin positions** (Part 2B) are amber. The **event** in Part 4 is red: it's
 
 | Thing | Where on the screen |
 | --- | --- |
-| **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) and **Event sheet 1** tabs | Along the top of the middle area |
+| **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) and **Event sheet 1** ![Event sheet icon](../../assets/construct3/icon-event-sheet.png) tabs | Along the top of the middle area |
 | **Properties Bar** | Left side panel. Shows the settings of whatever you clicked. |
 | **Project Bar** (**Object types**) | Top-right panel |
 | **Animation 1 Frames** panel | Animations Editor, bottom middle, blue title bar |
@@ -164,7 +164,7 @@ The game needs to remember how many coins you have. A **global variable** holds 
 | --- | --- | --- |
 | Score | Number | 0 |
 
-1. Click the **Event sheet 1** tab (along the top of the middle area, beside Layout 1).
+1. Click the **Event sheet 1** ![Event sheet icon](../../assets/construct3/icon-event-sheet.png) tab (along the top of the middle area, beside Layout 1).
 2. Right-click an empty part of the event sheet and choose **Add global variable**.
 3. Type **Score**, keep **Type** on **Number** and **Initial value** on **0**, and click **OK**. A line **Global number Score = 0** appears at the top of the sheet.
 
@@ -198,7 +198,7 @@ One event does everything. In words: *when the player touches a coin, remove tha
 
 Quick notes: the condition starts with **Player** · Destroy removes only the coin that was touched · type the quotes in Set text, and the space after the colon.
 
-1. Click the **Event sheet 1** tab. Click **Add event** at the bottom of the sheet. The **Add condition** window opens.
+1. Click the **Event sheet 1** ![Event sheet icon](../../assets/construct3/icon-event-sheet.png) tab. Click **Add event** at the bottom of the sheet. The **Add condition** window opens.
 2. Double-click **Player**. Find **On collision with another object** (it has a green trigger arrow ![Trigger: green arrow](../../assets/construct3/icon-trigger.png)) and double-click it. Click the **Object** box, pick **Coin**, and click **Done**. A new event appears: **Player On collision with Coin**.
 3. On that event, click **Add action**. Double-click **Coin**, then double-click **Destroy**. The action **Coin: Destroy** appears on the right.
 4. Click **Add action** on the same event again. Double-click **System** ![System icon: a blue gear](../../assets/construct3/icon-system.png), then **Add to** (in the **Global & local variables** group). Pick **Score** in **Variable**, type **1** in **Value**, and click **Done**. **Add 1 to Score** appears under Destroy.

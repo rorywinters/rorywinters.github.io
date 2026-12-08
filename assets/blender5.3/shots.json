@@ -92,7 +92,8 @@
   "added": "2026-12-08",
   "label_from": "lesson-alt",
   "used_in": [
-   "blender5.3/r00-candle-flame/"
+   "blender5.3/r00-candle-flame/",
+   "blender5.3/r03-spider-walk/"
   ]
  },
  {

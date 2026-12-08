@@ -58,7 +58,7 @@ The **Flash times** (Part 4) are amber. Deleting the old slime event and the **I
 
 ### Where things are
 
-Same places as in [Lesson 6](../slime-enemy/): **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) and **Event sheet 1** tabs along the top of the middle area, **Properties Bar** on the left, **Project Bar** (Object types) top-right, **Behaviors** link in the Properties Bar, **Preview** ![Preview button](../../assets/construct3/icon-preview.png) on the main toolbar.
+Same places as in [Lesson 6](../slime-enemy/): **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) and **Event sheet 1** ![Event sheet icon](../../assets/construct3/icon-event-sheet.png) tabs along the top of the middle area, **Properties Bar** on the left, **Project Bar** (Object types) top-right, **Behaviors** link in the Properties Bar, **Preview** ![Preview button](../../assets/construct3/icon-preview.png) on the main toolbar.
 
 ![Where the panels are in Construct 3: Properties Bar on the left, main toolbar and the Layout 1 and Event sheet 1 tabs along the top, the Layout in the middle, the Asset Browser along the bottom, the Project Bar top right and the Layers Bar bottom right](../../assets/construct3/shots/panel-locations.png)
 
@@ -101,7 +101,7 @@ The lives go under the coin counter: a heart picture and the words **Lives: 3**.
 | --- | --- | --- |
 | Lives | Number | 3 |
 
-1. Click the **Event sheet 1** tab. Right-click an empty part of the sheet and choose **Add global variable**.
+1. Click the **Event sheet 1** ![Event sheet icon](../../assets/construct3/icon-event-sheet.png) tab. Right-click an empty part of the sheet and choose **Add global variable**.
 2. Type **Lives**, keep **Number**, type **3** in **Initial value**, click **OK**. **Global number Lives = 3** appears under Score at the top of the sheet.
 
 ### 2B · The heart
@@ -147,7 +147,7 @@ The Lesson 6 event restarts the level on the first touch. You replace it with on
 
 ### 4A · Delete the old slime event
 
-1. Click the **Event sheet 1** tab. Click the left edge of the event **Player On collision with Slime** (the narrow area to the left of the condition). The whole event turns highlighted.
+1. Click the **Event sheet 1** ![Event sheet icon](../../assets/construct3/icon-event-sheet.png) tab. Click the left edge of the event **Player On collision with Slime** (the narrow area to the left of the condition). The whole event turns highlighted.
 2. Press **Delete** on the keyboard. The event and its two actions disappear.
 
 ### 4B · The new hit event
@@ -207,7 +207,7 @@ When Lives reaches 0, everything goes back to the start: Score to 0, Lives to 3,
 
 Optional. Falling off the bottom costs a life too.
 
-1. On **Event sheet 1**, find **Event 1** from [Lesson 1](../platformer-outside-assets/#part4): **Player Y > 800** with Set position and Set vector Y.
+1. On **Event sheet 1** ![Event sheet icon](../../assets/construct3/icon-event-sheet.png), find **Event 1** from [Lesson 1](../platformer-outside-assets/#part4): **Player Y > 800** with Set position and Set vector Y.
 2. **Add action** on it → **System** ![System icon: a blue gear](../../assets/construct3/icon-system.png) → **Subtract from**: **Lives**, **1**.
 3. **Add action** → **LivesText** → **Set text**: `"Lives: " & Lives`.
 4. Preview and jump off the bottom of the screen three times. The third fall restarts the level.

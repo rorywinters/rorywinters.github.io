@@ -55,7 +55,7 @@ No coins game yet? Do [Lesson 5](../collect-coins/) first. This lesson needs its
 
 ### Where things are
 
-Same places as in [Lesson 5](../collect-coins/): **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) and **Event sheet 1** tabs along the top of the middle area, **Properties Bar** on the left, **Project Bar** (Object types) top-right, the **Animations Editor** frames panel bottom middle, **Preview** ![Preview button](../../assets/construct3/icon-preview.png) on the main toolbar. The **Behaviors** link is in the Properties Bar, **Behaviors** group.
+Same places as in [Lesson 5](../collect-coins/): **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) and **Event sheet 1** ![Event sheet icon](../../assets/construct3/icon-event-sheet.png) tabs along the top of the middle area, **Properties Bar** on the left, **Project Bar** (Object types) top-right, the **Animations Editor** frames panel bottom middle, **Preview** ![Preview button](../../assets/construct3/icon-preview.png) on the main toolbar. The **Behaviors** link is in the Properties Bar, **Behaviors** group.
 
 ![Where the panels are in Construct 3: Properties Bar on the left, main toolbar and the Layout 1 and Event sheet 1 tabs along the top, the Layout in the middle, the Asset Browser along the bottom, the Project Bar top right and the Layers Bar bottom right](../../assets/construct3/shots/panel-locations.png)
 
@@ -151,7 +151,7 @@ In words: *when the player touches the slime, set the score back to 0 and start 
 | Player → On collision with another object → **Slime** ![Trigger: green arrow](../../assets/construct3/icon-trigger.png) | System → **Set value** → Score, **0** |
 | | System → **Restart layout** |
 
-1. Click the **Event sheet 1** tab. Click **Add event** (bottom of the sheet). Double-click **Player**, then **On collision with another object**. Pick **Slime** in **Object** and click **Done**. The event reads **Player On collision with Slime**.
+1. Click the **Event sheet 1** ![Event sheet icon](../../assets/construct3/icon-event-sheet.png) tab. Click **Add event** (bottom of the sheet). Double-click **Player**, then **On collision with another object**. Pick **Slime** in **Object** and click **Done**. The event reads **Player On collision with Slime**.
 2. Click **Add action** on that event. Double-click **System** ![System icon: a blue gear](../../assets/construct3/icon-system.png), then **Set value** (in the **Global & local variables** group). Pick **Score**, type **0** in **Value**, and click **Done**.
 3. Click **Add action** again. Double-click **System** ![System icon: a blue gear](../../assets/construct3/icon-system.png), then **Restart layout** (in the **Layout** group). It has no settings, so it's added straight away. The event now has two actions.
 4. **Preview** ![Preview button](../../assets/construct3/icon-preview.png). Collect a coin or two, then run into the slime. Everything jumps back to the start: the player at the left, all four coins back, and **Coins: 0**.

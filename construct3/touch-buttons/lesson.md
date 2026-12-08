@@ -121,7 +121,7 @@ The keyboard events from [Lesson 2](../face-the-way-you-run/) turn the player wh
 | New | Touch → **Is touching object** → RightButton | Player → **Simulate control** → Right |
 | | | Player → **Set mirrored** → Not mirrored |
 
-1. Click the **Event sheet 1** tab. **Add event** → **Touch** → **Is touching object** → pick **LeftButton** → **Done**.
+1. Click the **Event sheet 1** ![Event sheet icon](../../assets/construct3/icon-event-sheet.png) tab. **Add event** → **Touch** → **Is touching object** → pick **LeftButton** → **Done**.
 2. **Add action** → **Player** → **Simulate control** (in the **Platform** ![Platform behaviour icon: an orange running figure](../../assets/construct3/icon-platform-behavior.png) group). Pick **Left** in **Control** and click **Done**.
 3. **Add action** → **Player** → **Set mirrored** (Appearance group) → State **Mirrored** → **Done**.
 4. **Add event** → **Touch** → **Is touching object** → pick **RightButton** → **Done**.

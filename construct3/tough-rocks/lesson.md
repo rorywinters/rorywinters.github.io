@@ -45,7 +45,7 @@ The rock's **Health 3** and the ship's **Lives 3** are amber. Moving the effects
 
 ### Where things are
 
-Same places as in [Lesson 19](../explosions/): **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) and **Event sheet 1** tabs along the top of the middle area, **Properties Bar** on the left, **Project Bar** top-right, **Behaviors** link and **Instance variables** link in the Properties Bar, **Preview** ![Preview button](../../assets/construct3/icon-preview.png) on the main toolbar.
+Same places as in [Lesson 19](../explosions/): **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) and **Event sheet 1** ![Event sheet icon](../../assets/construct3/icon-event-sheet.png) tabs along the top of the middle area, **Properties Bar** on the left, **Project Bar** top-right, **Behaviors** link and **Instance variables** link in the Properties Bar, **Preview** ![Preview button](../../assets/construct3/icon-preview.png) on the main toolbar.
 
 ![Where the panels are in Construct 3: Properties Bar on the left, main toolbar and the Layout 1 and Event sheet 1 tabs along the top, the Layout in the middle, the Asset Browser along the bottom, the Project Bar top right and the Layers Bar bottom right](../../assets/construct3/shots/panel-locations.png)
 
@@ -102,7 +102,7 @@ The **Laser On collision with Rock** event breaks the rock straight away. Now it
 | --- | --- | --- |
 | Actions | Laser Destroy · Spawn Sparks · Spawn PlusText · PlusText angle 270 · Rock Destroy · Add 1 to Score · ScoreText Set text | Laser → **Destroy** · Rock → **Subtract from** → Health, **1** · Rock → **Flash** → 0.05, 0.05, 0.3 |
 
-1. Click the **Event sheet 1** tab and find **Laser On collision with Rock**.
+1. Click the **Event sheet 1** ![Event sheet icon](../../assets/construct3/icon-event-sheet.png) tab and find **Laser On collision with Rock**.
 2. Click each of these actions and press **Delete**: Spawn Sparks, Spawn PlusText, PlusText Set angle of motion, Rock Destroy, Add 1 to Score, ScoreText Set text. Only **Laser → Destroy** is left. (You make them again in Part 4.)
 3. **Add action** → **Rock** → **Subtract from** (in the **Instance variables** group) → Instance variable **Health**, Value **1** → **Done**.
 4. **Add action** → **Rock** → **Flash** → On time **0.05**, Off time **0.05**, Duration **0.3** → **Done**.

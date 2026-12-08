@@ -1,0 +1,346 @@
+---
+title: A Walking Spider
+program: Blender 5.3
+foldintro: yes
+blurb: Import a ready-made low-poly spider, give it a body bone and a two-bone chain in each of its eight legs (build four, then mirror them), and keyframe a walk where the legs lift in two groups of four. About 50 minutes.
+---
+A spider walks on eight legs by lifting four at a time: front and third legs on one side together with the second and fourth on the other side, then swapping. In this lesson you rig a spider with a body bone and a two-bone chain (upper leg and lower leg) in every leg. You build the four left legs by typing exact numbers, then let Blender mirror them to the right side. These steps are for Blender 5.3.
+
+**The Blender 5.3 series:** [Interface 0 · Make an H Two Different Ways](../s01-sidebar-search-outliner/) · [Interface 1 · Create a Snowman: the Move, Scale and Transform Tools](../b01-snowman/) · [Rigging 0 · A Swaying Candle Flame](../r00-candle-flame/) · [Rigging 1 · An Inflatable Tube Man](../r01-tube-man/) · [Rigging 2 · A Swimming Piranha](../r02-piranha-swim/) · Rigging 3 · A Walking Spider (this lesson) · [Interface and Modelling 0 · The New Quad Sphere](../s02-quad-sphere/) · [Interface and Modelling 1 · Exact Sizes in Edit Mode and Snapping to Origins](../s03-edit-dimensions-snap-origin/) · [Interface and Modelling 2 · Round Windows with Built-in Loop Tools](../s04-round-window-looptools/) · [Interface and Modelling 3 · Sticky Notes for Your Nodes: the Comment Node](../s11-comment-node-notes/) · [Effects and Editing 0 · Glow with Scene Effects: Bloom and Vignette](../s05-bloom-vignette-effects/) · [Effects and Editing 1 · A Film Look: Grain, Chromatic Aberration and Effect Order](../s06-film-look-effect-order/) · [Effects and Editing 2 · Make Your Own Scene Effect](../s20-make-your-own-scene-effect/) · [Effects and Editing 3 · Ripple Editing in the Video Sequencer](../s07-ripple-editing/) · [Grease Pencil Drawing 0 · Grease Pencil: Fix Lines Without Leaving Draw Mode](../s15-grease-pencil-edit-while-drawing/) · [Grease Pencil Drawing 1 · Grease Pencil: The Carver Cookie Cutter](../s16-grease-pencil-carver/) · [Grease Pencil Drawing 2 · Grease Pencil: Fill Many Spaces and Gradient Colours](../s17-grease-pencil-multi-fill-gradient/) · [Cameras, Light and Shading 0 · Clay Renders with Ray-Traced Shadows in Solid Mode](../s12-clay-shadows-solid-mode/) · [Cameras, Light and Shading 1 · A Sunset with the Sky Texture Sun](../s13-sunset-sky-sun-disc/) · [Cameras, Light and Shading 2 · Real-Time Cycles with the DLSS Denoiser](../s14-realtime-cycles-dlss/) · [Cameras, Light and Shading 3 · Fisheye and 360° Shots in EEVEE](../s08-eevee-fisheye-360/) · [Cameras, Light and Shading 4 · A Rainbow Prism with Glass Dispersion](../s09-glass-dispersion-rainbow/) · [Cameras, Light and Shading 5 · Frosted, Streaky Glass with Anisotropy](../s18-frosted-streaky-glass/) · [Cameras, Light and Shading 6 · Cartoon Shading with Material Lighting Nodes](../s10-toon-shading-light-nodes/) · [Animation 0 · Copy Animation from One Object to Another](../s19-copy-world-space-animation/) · [Animation 1 · Fix a Flipping Spin by Converting Rotation Modes](../s21-convert-rotation-modes/) · [Animation 2 · Spell Book 1 (Simple): Open the Cover and Light the Words](../s23-spell-book-open-glow/) · [Animation 3 · Spell Book 2 (Intermediate): Writing That Lights Up Letter by Letter](../s24-spell-book-write-on/) · [Animation 4 · Spell Book 3 (Expert): One Magic Dial, Drivers and a Rising Rune Circle](../s25-spell-book-magic-drivers/) · [Simulation and Geometry Nodes 0 · Waving Canadian Flag](../b02-waving-canadian-flag/)
+
+![The spider you will rig: a round body, a bigger round abdomen at the back, two small eyes and eight long bent legs](spider-preview.png)
+
+### About this lesson
+
+- **Learning objective:** We are learning to rig a model with many limbs, name bones left and right, mirror half a rig, and animate a walking pattern.
+- **Prior knowledge:** [Rigging Lesson 2 · A Swimming Piranha](../r02-piranha-swim/) (importing an OBJ, Head and Tail values, Extrude, parent With Automatic Weights, Pose Mode keyframes)
+- **File you need:** [spider.obj](spider.obj), a plain low-poly spider with no bones. Click it to download. It is free to use (CC0).
+- **Time:** about 50 minutes
+
+### Success criteria
+
+- I can add a new bone in Edit Mode and place it with exact Head and Tail values.
+- I can name bones with **.L** and mirror them to the right side with **Symmetrize**.
+- I can keyframe a walk where two groups of legs take turns lifting.
+
+### Key vocabulary
+
+| Word | Meaning |
+| --- | --- |
+| **Upper leg** | The bone from the hip (where the leg meets the body) up to the knee. |
+| **Lower leg** | The bone from the knee down to the foot. |
+| **.L and .R** | Endings on a bone's name that mean the spider's left and right side. Blender uses them to mirror bones. |
+| **Symmetrize** | Copies the selected left bones to the right side, mirrored, and names them **.R**. |
+| **Gait** | The pattern a creature's legs move in when it walks. |
+
+### Colour key
+
+| Colour | Meaning |
+| --- | --- |
+| Green | Safe to change. No real effect on speed. |
+| Amber | Raises the load a little. Fine at the values given. |
+| Red | Use with caution. Big effect on speed or memory. |
+
+This lesson has no amber or red settings.
+
+### Where things are
+
+| Thing | Where on the screen |
+| --- | --- |
+| **File → Import** | Top menu bar, far left |
+| **Mode** menu | 3D Viewport header, far left: ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) Object, ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg) Edit, ![Pose Mode icon: a little figure](../../assets/blender5.3/svg/icon-mode-pose.svg) Pose |
+| **Item** tab ![Item tab](../../assets/blender5.3/icon-sidebar-item-tab-flat.png) | Sidebar on the right of the 3D Viewport (**View → Sidebar**, Shortcut: N) |
+| **Armature data** tab ![Armature data tab](../../assets/blender5.3/icon-tab-armature-data.png) | Properties editor, when the armature is selected |
+| **Outliner** ![Outliner icon](../../assets/blender5.3/icon-editor-outliner.png) | Top right. Bones show under Armature when you click its arrow. |
+| **Timeline** | Along the bottom, with ![Play icon](../../assets/blender5.3/svg/icon-play.svg) Play |
+
+### The spider and its bones
+
+The spider faces the front (−Y). Its **left** side is +X. Every leg has a **hip**, a **knee** and a **foot**. Leg 1 is at the front, leg 4 at the back.
+
+| Bone | Head (X · Y · Z) | Tail (X · Y · Z) |
+| --- | --- | --- |
+| **Body** | 0 · −0.3 · 0.5 | 0 · 1.1 · 0.6 |
+| **Leg1.L** (upper) | 0.19 · −0.23 · 0.5 | 0.45 · −0.54 · 0.9 |
+| **Shin1.L** (lower) | starts at the knee | 0.9 · −1.07 · 0 |
+| **Leg2.L** | 0.29 · −0.09 · 0.5 | 0.67 · −0.22 · 0.9 |
+| **Shin2.L** | starts at the knee | 1.33 · −0.43 · 0 |
+| **Leg3.L** | 0.29 · 0.09 · 0.5 | 0.67 · 0.22 · 0.9 |
+| **Shin3.L** | starts at the knee | 1.33 · 0.43 · 0 |
+| **Leg4.L** | 0.19 · 0.23 · 0.5 | 0.45 · 0.54 · 0.9 |
+| **Shin4.L** | starts at the knee | 0.9 · 1.07 · 0 |
+
+**Quick notes:** every hip is at height 0.5, every knee at 0.9 and every foot on the grid (0). Legs 2 and 3 are the same numbers with the Y sign flipped, and so are legs 1 and 4. You only type the left side; Symmetrize makes the right.
+
+### The walk
+
+Every value is **Rotation X** on the **upper** leg bones (Leg1 to Leg4). The lower legs come along.
+
+| Frame | Group A: Leg1.L, Leg3.L, Leg2.R, Leg4.R | Group B: Leg2.L, Leg4.L, Leg1.R, Leg3.R |
+| --- | --- | --- |
+| 1 | 0° | 0° |
+| 7 | 25° | 0° |
+| 13 | 0° | 0° |
+| 19 | 0° | 25° |
+| 25 | 0° | 0° |
+
+**Quick notes:** group A lifts, lands, then group B lifts and lands. Each group is a zigzag of four legs, so the spider always stands on the other four. Frame 25 matches frame 1, so with **End** at 24 the walk loops.
+
+```brief
+Part 1 · The spider
+1A · New file | Blender menu → Splash Screen → General · delete Cube
+1B · Import | File → Import → Wavefront (.obj) · spider.obj
+Part 2 · The body bone
+2 · Body | Add → Armature · In Front · Edit Mode · Head 0 · −0.3 · 0.5 · Tail 0 · 1.1 · 0.6 · name Body
+Part 3 · The left legs
+3A · Leg 1 | Add → Single Bone · Head/Tail from the table · name Leg1.L
+3B · Shin 1 | Select its tail · Armature → Extrude · Enter · Tail · name Shin1.L
+3C · Legs 2 to 4 | Same two steps with the table numbers
+Part 4 · Mirror to the right
+4 · Symmetrize | Select → All · Armature → Symmetrize · 8 legs
+Part 5 · Bind
+5 · Parent | Spider, then Shift-click Armature · Object → Parent → With Automatic Weights
+Part 6 · Walk
+6A · Poses | Pose Mode · XYZ Euler · group A / group B Rotation X 25 · Insert Keyframe
+6B · Loop | End 24 · Play
+Extra · Finished early? (optional)
+Walk forward, colour | Move the Armature along −Y · dark material · red hourglass
+```
+
+## Part 1 · Bring in the spider
+
+### 1A · Start a new file
+
+1. Double-click the **Blender 5.3** shortcut ![Blender 5.3 desktop shortcut](../../assets/blender5.3/icon-desktop-shortcut.png). On the splash screen, under **New File**, click **General**.
+2. Click the cube and choose **Object → Delete** ![Delete icon](../../assets/blender5.3/icon-delete-x.png). (Shortcut: X)
+
+### 1B · Import the spider
+
+1. Download [spider.obj](spider.obj) and save it in your folder.
+2. Choose **File → Import → Wavefront (.obj)**.
+3. Find **spider.obj**, click it, and click **Import Wavefront OBJ**. Leave the settings as they are.
+4. A grey spider appears in the middle of the grid, its feet on the grid and its eyes facing the front (−Y).
+5. Choose **View → Viewpoint → Top** (Shortcut: Numpad 7). Looking down, you see four legs on each side.
+
+> **Pick the right one:** If the spider is standing on its face or lying on its back, undo with **Edit → Undo** ![Undo icon: a curved arrow pointing back](../../assets/blender5.3/svg/icon-edit-undo.svg) (Shortcut: Ctrl+Z) and import again with the settings left at their defaults (**Forward −Z**, **Up Y**).
+
+- [ ] A grey spider stands on the grid, eyes to the front
+- [ ] The Outliner shows one object called Spider
+
+## Part 2 · The body bone
+
+1. Choose **Add → Armature** ![Armature icon](../../assets/blender5.3/svg/icon-add-armature.svg). (Shortcut: Shift+A) One bone stands straight up from the middle of the spider.
+2. In the **Armature data** tab ![Armature data tab](../../assets/blender5.3/icon-tab-armature-data.png), open **Viewport Display** and tick **In Front** ![In Front ticked](../../assets/blender5.3/icon-in-front-ticked.png), so you can see the bones through the spider. Tick **Names** too: every bone will show its name.
+   ![Viewport Display opened: under Show are Names, Shapes, Bone Colors and In Front](../../assets/blender5.3/shots/armature-viewport-display-in-front.png)
+3. Choose **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg). (Shortcut: Tab) Choose **Select → All** (Shortcut: A) so the whole bone is selected.
+4. In the Item tab ![Item tab](../../assets/blender5.3/icon-sidebar-item-tab-flat.png), set **Head** and **Tail**. The bone now lies flat along the middle of the spider, from the eyes to the abdomen.
+
+```panel
+Head:
+X | 0 m
+Y | -0.3 m
+Z | 0.5 m
+```
+
+```panel
+Tail:
+X | 0 m
+Y | 1.1 m
+Z | 0.6 m
+```
+
+5. Choose **Edit → Rename Active Item** (Shortcut: F2), type `Body` and press **Enter**. The bone's name in the viewport changes to Body.
+
+- [ ] One bone called Body lies along the middle of the spider
+
+## Part 3 · Build the four left legs
+
+Each leg gets two bones: the **upper leg** from hip to knee, and the **lower leg** from knee to foot. Stay in **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg) for this whole part.
+
+### 3A · Leg 1, upper bone
+
+1. Choose **Add → Single Bone**. (Shortcut: Shift+A) A new bone appears and is selected.
+2. In the Item tab, set its **Head** and **Tail**. The bone now runs from the front-left hip up to the front-left knee.
+
+```panel
+Head:
+X | 0.19 m
+Y | -0.23 m
+Z | 0.5 m
+```
+
+```panel
+Tail:
+X | 0.45 m
+Y | -0.54 m
+Z | 0.9 m
+```
+
+3. Choose **Edit → Rename Active Item** (Shortcut: F2), type `Leg1.L` and press **Enter**.
+
+### 3B · Leg 1, lower bone
+
+1. Click the **tail** of Leg1.L (the small ball at the knee). Only the ball lights up.
+2. Choose **Armature → Extrude**, then press **Enter** straight away without moving the mouse. (Shortcut: E, then Enter) A new bone starts at the knee, still too short to see.
+3. In the Item tab, set only its **Tail**. The bone now runs from the knee down to the front-left foot.
+
+```panel
+Tail:
+X | 0.9 m
+Y | -1.07 m
+Z | 0 m
+```
+
+4. Choose **Edit → Rename Active Item** (Shortcut: F2), type `Shin1.L` and press **Enter**.
+
+- [ ] Two bones run through the front-left leg: Leg1.L from hip to knee, Shin1.L from knee to foot
+
+### 3C · Legs 2, 3 and 4
+
+Do **3A** and **3B** again for each leg, with these numbers. Name the bones as shown.
+
+```panel
+Leg2.L Head:
+X | 0.29 m
+Y | -0.09 m
+Z | 0.5 m
+```
+
+```panel
+Leg2.L Tail:
+X | 0.67 m
+Y | -0.22 m
+Z | 0.9 m
+```
+
+```panel
+Shin2.L Tail:
+X | 1.33 m
+Y | -0.43 m
+Z | 0 m
+```
+
+```panel
+Leg3.L Head:
+X | 0.29 m
+Y | 0.09 m
+Z | 0.5 m
+```
+
+```panel
+Leg3.L Tail:
+X | 0.67 m
+Y | 0.22 m
+Z | 0.9 m
+```
+
+```panel
+Shin3.L Tail:
+X | 1.33 m
+Y | 0.43 m
+Z | 0 m
+```
+
+```panel
+Leg4.L Head:
+X | 0.19 m
+Y | 0.23 m
+Z | 0.5 m
+```
+
+```panel
+Leg4.L Tail:
+X | 0.45 m
+Y | 0.54 m
+Z | 0.9 m
+```
+
+```panel
+Shin4.L Tail:
+X | 0.9 m
+Y | 1.07 m
+Z | 0 m
+```
+
+**Check from above:** choose **View → Viewpoint → Top** (Shortcut: Numpad 7). All four left legs have a bone pair running down their middle. The right legs have none yet.
+
+> **Pick the right one:** a name must end in **.L** (dot, capital L), for example `Leg2.L`. Without it, Symmetrize in Part 4 can't tell which side the bone is on.
+
+- [ ] Nine bones: Body, plus Leg and Shin bones 1 to 4, all named with .L
+- [ ] The four left legs each have two bones; the right legs have none
+
+## Part 4 · Mirror the legs to the right
+
+1. Still in **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg), choose **Select → All**. (Shortcut: A)
+2. Choose **Armature → Symmetrize**. Eight new bones appear in the right legs, named **Leg1.R**, **Shin1.R** and so on. Body stays as it is, because it sits in the middle.
+3. Go back to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg). (Shortcut: Tab)
+
+- [ ] Every leg, left and right, has two bones
+- [ ] The right-side bones end in .R
+
+## Part 5 · Bind the spider
+
+1. Click **Spider** in the Outliner, then hold **Shift** and click **Armature**.
+2. Choose **Object → Parent → With Automatic Weights**. (Shortcut: Ctrl+P) Spider moves under Armature in the Outliner.
+
+> **What changed:** Spider moved under Armature in the Outliner. Each leg now follows the two bones inside it, and the body and abdomen follow Body.
+
+- [ ] In the Outliner, Spider is tucked under Armature
+
+## Part 6 · Make it walk
+
+### 6A · Keyframe the walk
+
+1. Click the **Armature** and choose **Pose Mode** ![Pose Mode icon](../../assets/blender5.3/svg/icon-mode-pose.svg). (Shortcut: Ctrl+Tab)
+2. Choose **Select → All** (Shortcut: A). In the Item tab, hold **Alt** and change Rotation **Mode** to **XYZ Euler**, so every bone uses X, Y, Z.
+3. Choose **View → Viewpoint → Front** (Shortcut: Numpad 1), so you can see the legs lift.
+4. **Frame 1:** type `1` in the Timeline frame box. Choose **Select → All**, then **Pose → Animation → Insert Keyframe** (Shortcut: I). Diamonds appear at frame 1.
+5. **Frame 7, group A up:** type `7` in the frame box. Click **Leg1.L**, then hold **Shift** and click **Leg3.L**, **Leg2.R** and **Leg4.R** (the upper bones, hip to knee). In the Item tab, click **Rotation X**, type `25` and press **Alt+Enter**, so all four change together. Four legs lift in a zigzag. Choose **Select → All**, then **Pose → Animation → Insert Keyframe**.
+
+```panel
+Frame 7, group A:
+Leg1.L X | 25°
+Leg3.L X | 25°
+Leg2.R X | 25°
+Leg4.R X | 25°
+```
+
+6. **Frame 13, all down:** type `13`. Select the same four bones, set **Rotation X** to `0` with **Alt+Enter**. **Select → All**, **Insert Keyframe**.
+7. **Frame 19, group B up:** type `19`. Click **Leg2.L**, Shift-click **Leg4.L**, **Leg1.R** and **Leg3.R**. Set **Rotation X** to `25` with **Alt+Enter**. The other four legs lift. **Select → All**, **Insert Keyframe**.
+8. **Frame 25, all down:** type `25`. Select the group B bones again, set **Rotation X** to `0` with **Alt+Enter**. **Select → All**, **Insert Keyframe**.
+
+> **Pick the right one:** the legs should rise off the grid. If they push down through it instead, undo and use `-25` for both groups. Click the **upper** bones (hip to knee), not the Shin bones: lifting a Shin only kicks the foot out.
+
+- [ ] Five sets of diamonds in the Timeline at frames 1, 7, 13, 19 and 25
+
+### 6B · Loop and play
+
+1. In the Timeline, set **End** to `24`.
+2. Click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg). (Shortcut: Space) Four legs lift and land, then the other four, over and over.
+3. Save with **File → Save As** (Shortcut: Shift+Ctrl+S) as `spider_yourname`.
+
+- [ ] The spider steps in a loop without a jump
+- [ ] The file is saved
+
+## Extra · Finished early?
+
+Optional.
+
+- **Walk forward:** go to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg), click the Armature, set the Timeline **End** to `96`. At frame 1 keyframe **Location Y** `0` (hover over Location and choose **Object → Animation → Insert Keyframe**, Shortcut: I). At frame 96 set **Location Y** to `-2` and keyframe again. The spider walks towards you while its legs step.
+- **Colour:** click Spider, open the **Material** tab and click **New**. Set **Base Color** to near-black: click the colour box, choose **Hex** and type `1A1A1A` (click the code to copy it). For a black widow, add a second material slot with **+**, make it red (**Hex** `E02020`), go to **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg), select a few faces under the abdomen and click **Assign**.
+
+## Troubleshooting
+
+| Problem | Fix |
+| --- | --- |
+| The spider is on its back or face | Undo and import again with the default settings (**Forward −Z**, **Up Y**). |
+| A new bone appeared at the wrong place | Type its **Head** and **Tail** again in the Item tab. Edit Mode must be on. |
+| Extrude made a long bone that follows the mouse | You moved before pressing Enter. Right-click to cancel, then try again and press **Enter** straight away. |
+| Symmetrize did nothing | The names must end in **.L**. Rename with **Edit → Rename Active Item** (Shortcut: F2), then **Select → All** and Symmetrize again. |
+| The right side got two sets of bones | Symmetrize ran twice. Undo once. |
+| Parent → With Automatic Weights is missing | Click Spider first, then Shift-click the Armature. |
+| The legs go down into the floor | Use `-25` instead of `25`. |
+| Only one leg lifted | Type the value with **Alt+Enter**, not Enter, so all selected bones change. |
+| The walk jumps at the end | **End** must be `24`, one less than the last keyframe (25). |
+
+Blender interface icons: © Blender Foundation and contributors, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).

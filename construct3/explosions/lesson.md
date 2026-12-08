@@ -54,7 +54,7 @@ The Particles **Rate 30** (Part 2) is amber: hundreds of particles at once can s
 
 ### Where things are
 
-Same places as in [Lesson 18](../falling-rocks/): **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) and **Event sheet 1** tabs along the top of the middle area, **Properties Bar** on the left, **Project Bar** top-right, **Behaviors** link in the Properties Bar, **Preview** ![Preview button](../../assets/construct3/icon-preview.png) on the main toolbar.
+Same places as in [Lesson 18](../falling-rocks/): **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) and **Event sheet 1** ![Event sheet icon](../../assets/construct3/icon-event-sheet.png) tabs along the top of the middle area, **Properties Bar** on the left, **Project Bar** top-right, **Behaviors** link in the Properties Bar, **Preview** ![Preview button](../../assets/construct3/icon-preview.png) on the main toolbar.
 
 ![Where the panels are in Construct 3: Properties Bar on the left, main toolbar and the Layout 1 and Event sheet 1 tabs along the top, the Layout in the middle, the Asset Browser along the bottom, the Project Bar top right and the Layers Bar bottom right](../../assets/construct3/shots/panel-locations.png)
 
@@ -141,7 +141,7 @@ You add three actions to the **Laser On collision with Rock** event from [Lesson
 | 6 | System → Add 1 to Score |
 | 7 | ScoreText → Set text |
 
-1. Click the **Event sheet 1** tab and find **Laser On collision with Rock**.
+1. Click the **Event sheet 1** ![Event sheet icon](../../assets/construct3/icon-event-sheet.png) tab and find **Laser On collision with Rock**.
 2. **Add action** → **Rock** → **Spawn another object** → **Sparks**, Layer **0**, Image point **0** → **Done**. It's added at the bottom of the event.
 3. **Add action** → **Rock** → **Spawn another object** → **PlusText**, Layer **0**, Image point **0** → **Done**.
 4. **Add action** → **PlusText** → **Set angle of motion** → **270** → **Done**.

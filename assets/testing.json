@@ -1,5 +1,12 @@
 [
   {
+    "id": "blender53-spider-rig",
+    "date": "Dec 8",
+    "title": "New Blender 5.3 lesson: Rigging 3 · A Walking Spider",
+    "url": "/blender5.3/r03-spider-walk/",
+    "note": "spider.obj made by script (CC0). Body bone + Leg/Shin bones typed for the 4 left legs, Armature → Symmetrize for the right, Automatic Weights, two-group walk on Rotation X. Untested 5.3 steps listed in chat."
+  },
+  {
     "id": "c3-icons-panels",
     "date": "Dec 8",
     "title": "Construct 3: 31 new icons from your 2 screenshots, Menu icon in every lesson, labelled panel picture in every lesson",

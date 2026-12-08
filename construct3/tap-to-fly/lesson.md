@@ -52,7 +52,7 @@ A quick game that needs only one finger. The bird uses the **Bullet** ![Bullet i
 
 ### Where things are
 
-Same places as in [Lesson 17](../space-ship-fires/#part1): **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) and **Event sheet 1** tabs along the top of the middle area, **Properties Bar** on the left, **Project Bar** top-right (project name for Sampling), **Layers Bar** bottom-right, **Preview** ![Preview button](../../assets/construct3/icon-preview.png) on the main toolbar, the **device toolbar** (F12, then Ctrl + Shift + M in the preview window) as in [Lesson 10.5](../play-on-phone/#part2).
+Same places as in [Lesson 17](../space-ship-fires/#part1): **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) and **Event sheet 1** ![Event sheet icon](../../assets/construct3/icon-event-sheet.png) tabs along the top of the middle area, **Properties Bar** on the left, **Project Bar** top-right (project name for Sampling), **Layers Bar** bottom-right, **Preview** ![Preview button](../../assets/construct3/icon-preview.png) on the main toolbar, the **device toolbar** (F12, then Ctrl + Shift + M in the preview window) as in [Lesson 10.5](../play-on-phone/#part2).
 
 ![Where the panels are in Construct 3: Properties Bar on the left, main toolbar and the Layout 1 and Event sheet 1 tabs along the top, the Layout in the middle, the Asset Browser along the bottom, the Project Bar top right and the Layers Bar bottom right](../../assets/construct3/shots/panel-locations.png)
 
@@ -124,7 +124,7 @@ Harder | Pipe Bullet Speed 160 · Every 1.6 seconds
 | | Bird → **Set speed** (Bullet) → 300 |
 
 1. Insert **Touch** and turn **Use mouse input** on.
-2. **Event sheet 1** → **Add event** → **Touch** → **On any touch start** ![Trigger: green arrow](../../assets/construct3/icon-trigger.png).
+2. **Event sheet 1** ![Event sheet icon](../../assets/construct3/icon-event-sheet.png) → **Add event** → **Touch** → **On any touch start** ![Trigger: green arrow](../../assets/construct3/icon-trigger.png).
 3. **Add action** → **Bird** → **Set angle of motion** (Bullet) → **270**. **Add action** → **Bird** → **Set speed** (Bullet group) → **300**.
 4. **Preview** ![Preview button](../../assets/construct3/icon-preview.png). Click again and again: each click throws the bird upward, and gravity pulls it back down. Find the rhythm that keeps it in the middle.
 

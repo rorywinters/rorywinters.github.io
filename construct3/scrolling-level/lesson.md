@@ -49,7 +49,7 @@ The **platform positions** (Part 5) are amber. The **HUD layer** (Part 4) is red
 
 | Thing | Where on the screen |
 | --- | --- |
-| **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) and **Event sheet 1** tabs | Along the top of the middle area |
+| **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) and **Event sheet 1** ![Event sheet icon](../../assets/construct3/icon-event-sheet.png) tabs | Along the top of the middle area |
 | **Properties Bar** | Left side panel |
 | **Project Bar** (Layouts, Object types) | Top-right panel |
 | **Layers Bar** | Bottom-right panel. Lists **Layer 0** now. |

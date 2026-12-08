@@ -56,7 +56,7 @@ The timings (**0.8**, **2** and **5** seconds) and **FallSpeed** numbers are amb
 
 ### Where things are
 
-Same places as in [Lesson 17](../space-ship-fires/#part1): **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) and **Event sheet 1** tabs along the top of the middle area, **Properties Bar** on the left, **Project Bar** top-right, **Layers Bar** bottom-right, **Behaviors** and **Instance variables** links in the Properties Bar, **Preview** ![Preview button](../../assets/construct3/icon-preview.png), the **device toolbar** (F12, then Ctrl + Shift + M in the preview window) as in [Lesson 10.5](../play-on-phone/#part2).
+Same places as in [Lesson 17](../space-ship-fires/#part1): **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) and **Event sheet 1** ![Event sheet icon](../../assets/construct3/icon-event-sheet.png) tabs along the top of the middle area, **Properties Bar** on the left, **Project Bar** top-right, **Layers Bar** bottom-right, **Behaviors** and **Instance variables** links in the Properties Bar, **Preview** ![Preview button](../../assets/construct3/icon-preview.png), the **device toolbar** (F12, then Ctrl + Shift + M in the preview window) as in [Lesson 10.5](../play-on-phone/#part2).
 
 ![Where the panels are in Construct 3: Properties Bar on the left, main toolbar and the Layout 1 and Event sheet 1 tabs along the top, the Layout in the middle, the Asset Browser along the bottom, the Project Bar top right and the Layers Bar bottom right](../../assets/construct3/shots/panel-locations.png)
 
@@ -112,7 +112,7 @@ Quick notes: the same finger control as the ship in [Lesson 17, step 2B](../spac
 
 1. Insert a **Sprite** named **Basket** → **Load an image from a file** → **basket.png**. Type its Position and Size. Add the **Flash** behaviour (you'll use it in Part 5).
 2. Insert **Touch** and turn **Use mouse input** on.
-3. Make the event from the table on **Event sheet 1**.
+3. Make the event from the table on **Event sheet 1** ![Event sheet icon](../../assets/construct3/icon-event-sheet.png).
 4. **Preview** ![Preview button](../../assets/construct3/icon-preview.png). Hold the mouse and move it: the basket slides along the bottom and stops at the edges.
 
 - [ ] The basket sits at the bottom and follows the mouse while it's held

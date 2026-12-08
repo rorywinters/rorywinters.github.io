@@ -59,7 +59,7 @@ This is a new game. You paint a maze with a **Tilemap**, an object that draws a 
 
 | Thing | Where on the screen |
 | --- | --- |
-| **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) and **Event sheet 1** tabs | Along the top of the middle area |
+| **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) and **Event sheet 1** ![Event sheet icon](../../assets/construct3/icon-event-sheet.png) tabs | Along the top of the middle area |
 | **Properties Bar** | Left side panel |
 | **Project Bar** | Top-right panel. Click the project's name at the top for project settings (Sampling). |
 | **Layers Bar** | Bottom-right panel |
@@ -239,7 +239,7 @@ Quick notes: 40, 40 is the middle of tile (2, 2). Set angle turns the rover to f
 | Rover → **On collision with another object** → Coin | Coin → **Destroy** |
 | | WinText → **Set text** → `"You escaped!"` |
 
-1. Click the **Event sheet 1** tab. **Add event** → **Rover** → **On collision with another object** → **Coin** → **Done**.
+1. Click the **Event sheet 1** ![Event sheet icon](../../assets/construct3/icon-event-sheet.png) tab. **Add event** → **Rover** → **On collision with another object** → **Coin** → **Done**.
 2. **Add action** → **Coin** → **Destroy**.
 3. **Add action** → **WinText** → **Set text** → `"You escaped!"` → **Done**.
 4. **Preview** ![Preview button](../../assets/construct3/icon-preview.png). Drive the zig-zag to the coin. It vanishes and **You escaped!** appears in the middle.

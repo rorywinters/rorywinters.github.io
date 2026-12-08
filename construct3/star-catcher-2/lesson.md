@@ -130,7 +130,7 @@ Your own twist | Bonus star · new sprite · or your own difficulty numbers
 
 ### 3B · Lives run out → Game Over
 
-1. On **Event sheet 1**, find **Lives ≤ 0**. Click each of its 4 actions and press **Delete**.
+1. On **Event sheet 1** ![Event sheet icon](../../assets/construct3/icon-event-sheet.png), find **Lives ≤ 0**. Click each of its 4 actions and press **Delete**.
 2. **Add action** → **System** ![System icon: a blue gear](../../assets/construct3/icon-system.png) → **Go to layout** → **GameOver**, as in [Lesson 10, step 4B](../title-game-over/#part4).
 
 ### 3C · The GameOver sheet

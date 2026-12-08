@@ -60,7 +60,7 @@ The **Volume** values (Part 4) are amber. The **On jump** ![Trigger: green arrow
 | Thing | Where on the screen |
 | --- | --- |
 | **Project Bar**, its **Sounds** folder | Top-right panel, under Object types and the other folders |
-| **Event sheet 1** tab | Along the top of the middle area |
+| **Event sheet 1** ![Event sheet icon](../../assets/construct3/icon-event-sheet.png) tab | Along the top of the middle area |
 | **Preview** ![Preview button](../../assets/construct3/icon-preview.png) | Main toolbar |
 | **sfxr.me** buttons | Left side of the [sfxr.me](https://sfxr.me/) page: **Pickup/coin**, **Jump**, **Hit/hurt** and more. The **sfx.wav** download link is in the **Download** area under the sound settings. |
 
@@ -139,7 +139,7 @@ Win sound | Win's sheet: On start of layout → Audio Play coin, Volume 0
 | --- | --- | --- | --- | --- | --- |
 | Lesson 5 | Player On collision with Coin | Audio → **Play** | coin | not looping | 0 |
 
-1. Click the **Event sheet 1** tab and find **Player On collision with Coin**.
+1. Click the **Event sheet 1** ![Event sheet icon](../../assets/construct3/icon-event-sheet.png) tab and find **Player On collision with Coin**.
 2. Click **Add action** on that event → **Audio** → **Play**. Pick **coin** in **Audio file**, leave **Loop** on **not looping**, type **0** in **Volume**, and leave **Tag** empty. If there's a **Stereo pan** box, leave it at **0**. Click **Done**. The coin event now has 4 actions.
 
 ### 4B · Jump sound

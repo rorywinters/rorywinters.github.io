@@ -55,7 +55,7 @@ The laser **speed** and **every 0.3 seconds** (Parts 3 and 4) are amber. The las
 
 | Thing | Where on the screen |
 | --- | --- |
-| **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) and **Event sheet 1** tabs | Along the top of the middle area |
+| **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) and **Event sheet 1** ![Event sheet icon](../../assets/construct3/icon-event-sheet.png) tabs | Along the top of the middle area |
 | **Properties Bar** | Left side panel |
 | **Project Bar** | Top-right panel (project name at the top for Sampling) |
 | **Layers Bar** | Bottom-right panel |
@@ -124,7 +124,7 @@ Quick notes: the same set-up as the Maze in [Lesson 14, Part 1](../tilemap-maze/
 Quick notes: the same idea as the Pong paddle ([Pong, step 7B](../../pong/#part7)) but sideways: the ship's X follows the finger, and clamp keeps it 16 pixels (half the ship) from each edge.
 
 1. Double-click the layout → **Touch** → **Insert**. Click **Touch** under Object types and turn **Use mouse input** on.
-2. Click the **Event sheet 1** tab. **Add event** → **Touch** → **Is in touch** → **Done**.
+2. Click the **Event sheet 1** ![Event sheet icon](../../assets/construct3/icon-event-sheet.png) tab. **Add event** → **Touch** → **Is in touch** → **Done**.
 3. **Add action** → **Ship** → **Set X**. Type `clamp(Touch.X, 16, 624)` and click **Done**.
 4. **Preview** ![Preview button](../../assets/construct3/icon-preview.png). Hold the mouse button down and move left and right. The ship slides along the bottom under the mouse and stops at the edges.
 

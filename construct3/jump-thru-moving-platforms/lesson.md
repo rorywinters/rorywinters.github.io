@@ -49,7 +49,7 @@ Missing a picture from Piskel? Use these examples. Click a file name to download
 
 | Thing | Where on the screen |
 | --- | --- |
-| **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) and **Event sheet 1** tabs | Along the top of the middle area |
+| **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) and **Event sheet 1** ![Event sheet icon](../../assets/construct3/icon-event-sheet.png) tabs | Along the top of the middle area |
 | **Properties Bar** | Left side panel. Shows the settings of whatever you clicked. |
 | **Project Bar** (**Object types**) | Top-right panel |
 | **Behaviors** link | Properties Bar, **Behaviors** group, beside **Add / edit** |
@@ -223,7 +223,7 @@ Optional. Try one or both, then Save again.
 | --- | --- | --- |
 | New | Keyboard ![Keyboard icon: a blue keyboard](../../assets/construct3/icon-keyboard.png) → Key is down → Down arrow | Player → Platform → Fall through |
 
-1. **Drop down through a log:** on the **Event sheet 1** tab, click **Add event** at the bottom of the sheet → **Keyboard** ![Keyboard icon: a blue keyboard](../../assets/construct3/icon-keyboard.png) → **Key is down** ![Keyboard icon: a blue keyboard](../../assets/construct3/icon-keyboard.png). Click the key box, press the **Down arrow**, and click **Done**. Then click the grey **Add action** on that row → **Player** → **Fall through** (in the **Platform** ![Platform behaviour icon: an orange running figure](../../assets/construct3/icon-platform-behavior.png) group) → **Done**. Preview, stand on a log and press the Down arrow: the player drops through it. On the ground or the block nothing happens, because they're Solid.
+1. **Drop down through a log:** on the **Event sheet 1** ![Event sheet icon](../../assets/construct3/icon-event-sheet.png) tab, click **Add event** at the bottom of the sheet → **Keyboard** ![Keyboard icon: a blue keyboard](../../assets/construct3/icon-keyboard.png) → **Key is down** ![Keyboard icon: a blue keyboard](../../assets/construct3/icon-keyboard.png). Click the key box, press the **Down arrow**, and click **Done**. Then click the grey **Add action** on that row → **Player** → **Fall through** (in the **Platform** ![Platform behaviour icon: an orange running figure](../../assets/construct3/icon-platform-behavior.png) group) → **Done**. Preview, stand on a log and press the Down arrow: the player drops through it. On the ground or the block nothing happens, because they're Solid.
    - No **Keyboard** ![Keyboard icon: a blue keyboard](../../assets/construct3/icon-keyboard.png) in the Add condition list? Your game came from Lesson 1. Insert it first: double-click an empty part of the layout, click **Keyboard** ![Keyboard icon: a blue keyboard](../../assets/construct3/icon-keyboard.png), click **Insert**, as in [Lesson 2, Part 3A](../face-the-way-you-run/).
 2. **Faster ride:** click the block and change its Sine **Period** from 4 to **2**. Preview. The block slides twice as fast, so the timing is harder.
 

@@ -84,7 +84,7 @@ The game area is 1280 × 720 with a sky-blue background.
 | **Properties Bar** | Left side panel |
 | **Project Bar** | Top-right panel |
 | **Layers Bar** | Bottom-right panel |
-| **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) and **Event sheet 1** tabs | Along the top of the middle area |
+| **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) and **Event sheet 1** ![Event sheet icon](../../assets/construct3/icon-event-sheet.png) tabs | Along the top of the middle area |
 | **Preview** ![Preview button: a black play triangle](../../assets/construct3/icon-preview.png) | Main toolbar, top of the window |
 
 If a bar is missing, open **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png) **→ View** and tick it.
@@ -321,7 +321,7 @@ One event puts the character back on the first platform when it falls off the bo
 
 In words: if the character is below the bottom of the screen (the screen is 720 tall), move it back to the start and stop its fall speed.
 
-1. Click the **Event sheet 1** tab (along the top of the middle area, beside Layout 1).
+1. Click the **Event sheet 1** ![Event sheet icon](../../assets/construct3/icon-event-sheet.png) tab (along the top of the middle area, beside Layout 1).
 2. Click **Add event** → double-click **Player** → double-click **Compare Y**. Choose **Greater than**, type **800**, click **Done**. The condition appears on the left.
 3. On the same row, click the faint grey **Add action** text in the middle of the row (it looks greyed out, but it works). Double-click **Player** → **Set position**. Type **160** and **500**, click **Done**.
 4. Click the grey **Add action** under that action → **Player** → **Set vector Y** (in the **Platform** ![Platform behaviour icon: an orange running figure](../../assets/construct3/icon-platform-behavior.png) group). Type **0**, click **Done**. The event now has two actions.
