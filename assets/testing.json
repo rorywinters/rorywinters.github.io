@@ -1,5 +1,12 @@
 [
   {
+    "id": "blender53-waving-flag",
+    "date": "Dec 8",
+    "title": "New Blender 5.3 lesson: Waving Canadian Flag (new group Simulation and Geometry Nodes)",
+    "url": "/blender5.3/b02-waving-canadian-flag/",
+    "note": "5.3 copy of the 5.2 flag lesson: menu-first steps, icons, screenshot buttons, click-to-copy flag red FF0000 and white FFFFFF, folded first page. One path only (the Grid and box-select alternatives were dropped). Several steps use 5.3 buttons not yet confirmed: see the yes/no list in chat. The 5.2 flag lesson only gained icons."
+  },
+  {
     "id": "scratch-lesson-icons",
     "date": "Dec 8",
     "title": "Scratch lessons S1 to S10 now show icons (about 350)",

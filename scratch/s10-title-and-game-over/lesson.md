@@ -97,7 +97,7 @@ Share it | File → Save to your computer · Score shown only while playing
 1. On each sprite, drag the blocks off the old **when green flag clicked** ![when green flag clicked](../../assets/scratch/icon-block-when-flag-clicked.png) hat, drop in **when I receive (start)** ![when I receive (message1)](../../assets/scratch/icon-block-when-i-receive.png) (Events), and snap the blocks back under it. Drag the old hat to the palette to delete it.
 2. Give each sprite a new **when green flag clicked → hide** script.
 3. On **Car**, put **show** ![show](../../assets/scratch/icon-block-show.png) at the top of its **when I receive start** ![when I receive (message1)](../../assets/scratch/icon-block-when-i-receive.png) movement script.
-4. Click the green flag. The title screen shows with no car or barrels. Press **space**: the road appears and the game starts.
+4. Click the green flag. The title screen shows with no car or barrels. Press **space** ![Key dropdown (space)](../../assets/scratch/icon-dropdown-key.png): the road appears and the game starts.
 
 Clone scripts (**when I start as a clone** ![when I start as a clone](../../assets/scratch/icon-block-when-start-as-clone.png)) don't change.
 
@@ -129,7 +129,7 @@ Everything you faked in Scratch, a 3D engine does for real. Read the table, then
 
 | What you did in Scratch | Lesson | What a 3D engine does instead |
 | --- | --- | --- |
-| Used **y** to stand in for near and far | 4 | A real third axis, **Z**, for depth (Unreal: X, Y, Z; Godot: x, y, z) |
+| Used **y** ![y position](../../assets/scratch/icon-sprite-y.png) to stand in for near and far | 4 | A real third axis, **Z**, for depth (Unreal: X, Y, Z; Godot: x, y, z) |
 | Shaded the crate's faces by hand | 3 | Lights shade every face automatically (Blender, Unreal, Godot) |
 | Size formula, 80 − y ÷ 3 | 4, 6 | The **camera** makes far things small by itself |
 | Switched layers by comparing y | 5 | The **depth buffer** sorts every pixel |
