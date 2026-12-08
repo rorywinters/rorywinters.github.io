@@ -231,6 +231,12 @@ B+=[
 ('block-make-a-list',S13,(3, 595, 146, 635),'Make a List','Makes a new list','Code tab \u2192 Variables','Click the button, type a name, OK'),
 ('block-make-a-block',S13,(3, 668, 160, 709),'Make a Block','Makes your own block','Code tab \u2192 My Blocks','Click the button, name it, OK'),
 ]
+S14='shots/sprite-info-name-x-y.png'
+B+=[
+('sprite-name',S14,(2,4,212,46),'Sprite name box','The selected sprite\u2019s name; click and type to rename it','Sprite pane, top left','Click the box, type, press Enter'),
+('sprite-x-box',S14,(226,4,346,46),'x box','Left-right position of the sprite (0 is the middle; right is +)','Sprite pane, top row','Click the box, type a number, press Enter'),
+('sprite-y-box',S14,(352,4,476,46),'y box','Up-down position of the sprite (0 is the middle; up is +)','Sprite pane, top row','Click the box, type a number, press Enter'),
+]
 ims={}
 def tight(im,box):
     c=im.crop(box); w,h=c.size

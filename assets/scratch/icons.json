@@ -3041,5 +3041,50 @@
    155,
    41
   ]
+ },
+ {
+  "file": "icon-sprite-name.png",
+  "name": "Sprite name box",
+  "what": "The selected sprite’s name; click and type to rename it",
+  "where": "Sprite pane, top left",
+  "menu": "Click the box, type, press Enter",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/sprite-info-name-x-y.png",
+  "box": [
+   2,
+   4,
+   209,
+   42
+  ]
+ },
+ {
+  "file": "icon-sprite-x-box.png",
+  "name": "x box",
+  "what": "Left-right position of the sprite (0 is the middle; right is +)",
+  "where": "Sprite pane, top row",
+  "menu": "Click the box, type a number, press Enter",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/sprite-info-name-x-y.png",
+  "box": [
+   229,
+   4,
+   115,
+   42
+  ]
+ },
+ {
+  "file": "icon-sprite-y-box.png",
+  "name": "y box",
+  "what": "Up-down position of the sprite (0 is the middle; up is +)",
+  "where": "Sprite pane, top row",
+  "menu": "Click the box, type a number, press Enter",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/sprite-info-name-x-y.png",
+  "box": [
+   368,
+   4,
+   108,
+   42
+  ]
  }
 ]
