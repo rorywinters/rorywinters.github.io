@@ -120,6 +120,15 @@ All other settings stay at their defaults.
 
 The game area is 1280 × 720, landscape, with a black background.
 
+### Paddle and ball files from Part 1
+
+Missing your Piskel pictures, or starting here? Use these copies of the Part 1 paddle and ball. Click a file name to download it. It lands in your **Downloads** folder, ready for Part 3. (They are white, so they are shown on black here.)
+
+| Picture | File | What it is | From |
+| --- | --- | --- | --- |
+| ![The white paddle on black](img/paddle-preview.png) | [paddle.png](img/paddle.png) | White paddle, 8 × 32 (also used for the walls) | Part 1A |
+| ![The white ball on black, corners rounded](img/ball-preview.png) | [ball.png](img/ball.png) | White ball, 8 × 8, rounded corners | Part 1B |
+
 ### 2A · New project
 
 | New project | Value |

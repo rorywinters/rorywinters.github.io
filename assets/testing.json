@@ -1,5 +1,12 @@
 [
   {
+    "id": "pong-part2-files",
+    "date": "Dec 8",
+    "title": "Pong: paddle.png and ball.png downloads at the start of Part 2",
+    "url": "/pong/",
+    "note": "Copies of the Part 1 Piskel paddle (8 x 32) and ball (8 x 8, rounded corners), white, shown on black. Click a name to download. Check they drop into Construct 3 the same as Piskel exports."
+  },
+  {
     "id": "pong-6c-slow-steps",
     "date": "Dec 8",
     "title": "Pong 6C (scoring and serving) rewritten as 27 slow steps with icons",
