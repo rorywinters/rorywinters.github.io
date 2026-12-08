@@ -49,7 +49,7 @@ This lesson has no amber or red settings.
 | --- | --- |
 | **File → Import** | Top menu bar, far left |
 | **Mode** menu | 3D Viewport header, far left: ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) Object, ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg) Edit, ![Pose Mode icon: a little figure](../../assets/blender5.3/svg/icon-mode-pose.svg) Pose |
-| **Item** tab ![Item tab](../../assets/blender5.3/icon-sidebar-item-tab-flat.png) | Sidebar on the right of the 3D Viewport (**View → Sidebar**, Shortcut: N) |
+| **Item** tab ![Item tab](../../assets/blender5.3/icon-sidebar-item-tab-flat.png) and **View** tab | Sidebar on the right of the 3D Viewport (**View → Sidebar**, Shortcut: N). The View tab holds the **3D Cursor** location. |
 | **Armature data** tab ![Armature data tab](../../assets/blender5.3/icon-tab-armature-data.png) | Properties editor, when the armature is selected |
 | **Outliner** ![Outliner icon](../../assets/blender5.3/icon-editor-outliner.png) | Top right. Bones show under Armature when you click its arrow. |
 | **Timeline** | Along the bottom, with ![Play icon](../../assets/blender5.3/svg/icon-play.svg) Play |
@@ -93,7 +93,7 @@ Part 1 · The spider
 Part 2 · The body bone
 2 · Body | Add → Armature · In Front · Edit Mode · Head 0 · −0.3 · 0.5 · Tail 0 · 1.1 · 0.6 · name Body
 Part 3 · The left legs
-3A · Leg 1 | Add → Single Bone · Head/Tail from the table · name Leg1.L
+3A · Leg 1 | View tab · 3D Cursor Y −1.8 · Add → Single Bone · Head/Tail from the table · name Leg1.L
 3B · Shin 1 | Select its tail · Armature → Extrude · click anywhere · type Tail · name Shin1.L
 3C · Legs 2 to 4 | Same two steps with the table numbers
 Part 4 · Mirror to the right
@@ -160,9 +160,21 @@ Each leg gets two bones: the **upper leg** from hip to knee, and the **lower leg
 
 ### 3A · Leg 1, upper bone
 
-1. Choose **Add → Single Bone** ![Single Bone icon: a white bone](../../assets/blender5.3/icon-add-single-bone.png). (Shortcut: Shift+A) A new bone stands straight up from the middle of the grid, inside the spider, with its name (**Bone**) showing beside it. It is already selected.
+New bones appear at the **3D Cursor** (the red-and-white ring, now in the middle of the spider). Move the cursor out in front of the spider first, so each new bone shows up on its own where you can see it.
+
+1. In the Sidebar, click the **View** tab. Find **3D Cursor** and set its **Location**. The red-and-white ring jumps out in front of the spider's eyes.
+
+```panel
+3D Cursor Location:
+X | 0 m
+Y | -1.8 m
+Z | 0 m
+```
+
+
+2. Click the **Item** tab ![Item tab](../../assets/blender5.3/icon-sidebar-item-tab-flat.png) again. Choose **Add → Single Bone** ![Single Bone icon: a white bone](../../assets/blender5.3/icon-add-single-bone.png). (Shortcut: Shift+A) A new bone stands straight up on the 3D Cursor, in front of the spider, with its name (**Bone**) beside it. It is already selected.
    ![The Add menu in Edit Mode on an armature: Single Bone, Shortcut Shift A](../../assets/blender5.3/shots/add-single-bone.png)
-2. In the Item tab, set its **Head** and **Tail**. The bone now runs from the front-left hip up to the front-left knee.
+3. In the Item tab, set its **Head** and **Tail**. The bone jumps from in front of the spider into the front-left leg, from the hip up to the knee.
 
 ```panel
 Head:
@@ -178,7 +190,7 @@ Y | -0.54 m
 Z | 0.9 m
 ```
 
-3. Choose **Edit → Rename Active Item** (Shortcut: F2), type `Leg1.L` and press **Enter**.
+4. Choose **Edit → Rename Active Item** (Shortcut: F2), type `Leg1.L` and press **Enter**.
 
 ### 3B · Leg 1, lower bone
 
@@ -201,7 +213,7 @@ Z | 0 m
 
 ### 3C · Legs 2, 3 and 4
 
-Do **3A** and **3B** again for each leg, with these numbers. Name the bones as shown.
+Do **3A** (from step 2: the cursor stays where you put it) and **3B** again for each leg, with these numbers. Each new bone appears in front of the spider, then jumps into its leg when you type its Head and Tail. Name the bones as shown.
 
 ```panel
 Leg2.L Head:
@@ -339,6 +351,7 @@ Optional.
 | Problem | Fix |
 | --- | --- |
 | The spider is on its back or face | Undo and import again with the default settings (**Forward −Z**, **Up Y**). |
+| A new bone appeared inside an old one | Move the 3D Cursor out in front of the spider (View tab → 3D Cursor → Location Y `-1.8`) before **Add → Single Bone**. |
 | A new bone appeared at the wrong place | Type its **Head** and **Tail** again in the Item tab. Edit Mode must be on. |
 | The lower bone is pointing the wrong way | That's fine until you type its **Tail**. Click the bone and type the Tail numbers again. |
 | Symmetrize did nothing | The names must end in **.L**. Rename with **Edit → Rename Active Item** (Shortcut: F2), then **Select → All** and Symmetrize again. |
