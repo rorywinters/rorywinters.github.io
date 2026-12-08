@@ -143,6 +143,16 @@
   "used_in": []
  },
  {
+  "file": "shots/armature-viewport-display-full.png",
+  "label": "The Viewport Display panel in the Armature data tab, as it starts: Display As, the Show tick boxes (Names, Shapes, Bone Colors, In Front), Axes and Relations. Tick Names to see bone names and In Front to see bones through the model.",
+  "where": "Properties editor, Armature data tab, second panel",
+  "shows": "Display As Octahedral; Names off, Shapes on, Bone Colors on, In Front off; Relations Tail",
+  "version": "Blender 5.3",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
   "file": "shots/armature-viewport-display-in-front.png",
   "label": "Viewport Display opened: under Show are Names, Shapes, Bone Colors and In Front. Tick In Front",
   "where": "",
