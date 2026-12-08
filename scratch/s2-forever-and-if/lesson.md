@@ -81,6 +81,7 @@ Top and bottom | if y position > 160 → set y to 160 | if < −160 → set y to
 | Game loop | **when green flag clicked** ![when green flag clicked](../../assets/scratch/icon-block-when-flag-clicked.png) → **go to x: (0) y: (0)** ![go to x: () y: ()](../../assets/scratch/icon-block-go-to-xy.png) → **forever** ![forever](../../assets/scratch/icon-block-forever.png) (Control) |
 
 1. Click **Control** ![Control](../../assets/scratch/icon-cat-control.png) (orange). Drag **forever** ![forever](../../assets/scratch/icon-block-forever.png) under **go to x: 0 y: 0** ![go to x: () y: ()](../../assets/scratch/icon-block-go-to-xy.png). It snaps on and opens like a C-shaped mouth.
+   ![The game loop so far: when green flag clicked, go to x: 0 y: 0, then an empty forever](../../assets/scratch/shots/flag-goto-forever.png)
 
 ### 2C · Four if blocks inside the loop
 
