@@ -28,7 +28,7 @@ You start the driving game you'll finish in Lesson 9. Old arcade racers didn't m
 | --- | --- |
 | **Clone** | A copy of a sprite made while the project runs. It runs its own scripts. |
 | **Spawn** | Making a new object while the game runs. Unreal and Godot spawn objects the same way. |
-| **repeat until** | A loop that keeps going until its condition becomes true. |
+| **repeat until** ![repeat until < >](../../assets/scratch/icon-block-repeat-until.png) | A loop that keeps going until its condition becomes true. |
 | **Vanishing point** | The spot on the horizon where the edges of the road meet. |
 
 ### Colour key
@@ -43,7 +43,7 @@ You start the driving game you'll finish in Lesson 9. Old arcade racers didn't m
 
 ### Where things are
 
-Same places as in [Lesson 3](../s4-shaded-box/) and [Lesson 4](../s5-far-looks-small/). The clone blocks are at the bottom of **Control** (orange).
+Same places as in [Lesson 3](../s4-shaded-box/) and [Lesson 4](../s5-far-looks-small/). The clone blocks are at the bottom of **Control** ![Control](../../assets/scratch/icon-cat-control.png) (orange).
 
 ```brief
 Part 1 · New project and the road
@@ -76,15 +76,15 @@ Side posts | Duplicate Stripe → Post · x = (70 − y) × 1.2
 
 1. Click the **Stage** pane, then **Backdrops**. Paint the sky and grass the same way as [Lesson 4](../s5-far-looks-small/#part1).
 2. Draw a dark grey rectangle from the horizon to the bottom, as wide as the whole canvas.
-3. With **Reshape**, drag its **top-left** corner right and its **top-right** corner left until they almost meet in the middle of the horizon. The road now narrows into the distance like a real road.
+3. With **Reshape** ![Reshape tool](../../assets/scratch/icon-paint-tool-reshape.png), drag its **top-left** corner right and its **top-right** corner left until they almost meet in the middle of the horizon. The road now narrows into the distance like a real road.
 
 - [ ] The backdrop shows a grey road shrinking to a point on the horizon
 
 ## Part 2 · The stripe sprite
 
-1. Hover **Choose a Sprite** and click **Paint**. Name the sprite `Stripe`.
-2. With the **Rectangle** tool, white fill and no outline, draw a thin upright rectangle about 10 wide and 30 tall.
-3. With the **Select** tool, drag it to the middle of the canvas, on the centre mark.
+1. Hover **Choose a Sprite** ![Choose a Sprite](../../assets/scratch/icon-choose-sprite.png) and click **Paint** ![Paint](../../assets/scratch/icon-sprite-menu-paint.png). Name the sprite `Stripe`.
+2. With the **Rectangle** ![Rectangle](../../assets/scratch/icon-paint-tool-rectangle.png) tool, white fill and no outline, draw a thin upright rectangle about 10 wide and 30 tall.
+3. With the **Select** ![Select tool](../../assets/scratch/icon-paint-tool-select.png) tool, drag it to the middle of the canvas, on the centre mark.
 
 - [ ] A sprite called **Stripe**: a small white upright rectangle
 
@@ -92,9 +92,9 @@ Side posts | Duplicate Stripe → Post · x = (70 − y) × 1.2
 
 | Stripe's script | Blocks |
 | --- | --- |
-| Spawner | **when green flag clicked** → **hide** → **forever** → **create clone of (myself)** → **wait (`0.4`) seconds** |
+| Spawner | **when green flag clicked** ![when green flag clicked](../../assets/scratch/icon-block-when-flag-clicked.png) → **hide** ![hide](../../assets/scratch/icon-block-hide.png) → **forever** ![forever](../../assets/scratch/icon-block-forever.png) → **create clone of (myself)** ![create clone of (myself)](../../assets/scratch/icon-block-create-clone.png) → **wait (`0.4`) seconds** ![wait (1) seconds](../../assets/scratch/icon-block-wait.png) |
 
-1. Click **Stripe** and the **Code** tab. Build the spawner from the table. **create clone of (myself)** is near the bottom of **Control**.
+1. Click **Stripe** and the **Code** ![Code tab](../../assets/scratch/icon-tab-code.png) tab. Build the spawner from the table. **create clone of (myself)** ![create clone of (myself)](../../assets/scratch/icon-block-create-clone.png) is near the bottom of **Control** ![Control](../../assets/scratch/icon-cat-control.png).
 2. The original stripe hides itself and just makes copies. Each clone starts hidden too, because it copies the original.
 3. Click the green flag. The white stripe disappears from the stage. Nothing else shows yet, because the clones are hidden until Part 4.
 
@@ -104,12 +104,12 @@ Side posts | Duplicate Stripe → Post · x = (70 − y) × 1.2
 
 | Stripe's second script | Blocks |
 | --- | --- |
-| Start | **when I start as a clone** → **go to x:** `0` **y:** `60` → **show** |
-| Loop | **repeat until < (y position) < (`-170`) >** |
-| Inside the loop | **change y by ( ( (y position) − (`70`) ) / (`12`) )** → **set size to ( (`70`) − (y position) ) %** |
-| End | **delete this clone** (after the loop) |
+| Start | **when I start as a clone** ![when I start as a clone](../../assets/scratch/icon-block-when-start-as-clone.png) → **go to x:** `0` **y:** `60` → **show** ![show](../../assets/scratch/icon-block-show.png) |
+| Loop | **repeat until < (y position) < (`-170`) >** ![repeat until < >](../../assets/scratch/icon-block-repeat-until.png) |
+| Inside the loop | **change y by ( ( (y position) − (`70`) ) / (`12`) )** ![change y by (10)](../../assets/scratch/icon-block-change-y.png) → **set size to ( (`70`) − (y position) ) %** ![set size to (100) %](../../assets/scratch/icon-block-set-size.png) |
+| End | **delete this clone** ![delete this clone](../../assets/scratch/icon-block-delete-this-clone.png) (after the loop) |
 
-1. Drag **when I start as a clone** (Control) into an empty spot and build the script from the table.
+1. Drag **when I start as a clone** ![when I start as a clone](../../assets/scratch/icon-block-when-start-as-clone.png) (Control) into an empty spot and build the script from the table.
 2. Click the green flag. Stripes appear at the horizon, tiny, then rush down the road, growing and speeding up, and vanish at the bottom.
 
 Why it speeds up: **y − 70** is a small number near the horizon and a big one near you, so each clone moves farther every frame as it comes closer. Size works the same way.
@@ -132,9 +132,9 @@ Optional. Roadside posts: right-click **Stripe** → **duplicate**, name it `Pos
 
 | Problem | Fix |
 | --- | --- |
-| Nothing appears | The clone script needs **show**. The original is hidden, so clones start hidden. |
+| Nothing appears | The clone script needs **show** ![show](../../assets/scratch/icon-block-show.png). The original is hidden, so clones start hidden. |
 | Stripes go up, not down | The subtraction must be **y position − 70** (y on the left). |
-| Stripes never disappear | Check **repeat until y position < -170** and **delete this clone** after the loop. |
-| One big stripe sits in the middle | That's the original. Add **hide** at the top of the spawner script. |
-| The project gets slow | **wait** is too short. Keep it at 0.4 or more (red setting). |
+| Stripes never disappear | Check **repeat until y position < -170** and **delete this clone** ![delete this clone](../../assets/scratch/icon-block-delete-this-clone.png) after the loop. |
+| One big stripe sits in the middle | That's the original. Add **hide** ![hide](../../assets/scratch/icon-block-hide.png) at the top of the spawner script. |
+| The project gets slow | **wait** ![wait (1) seconds](../../assets/scratch/icon-block-wait.png) is too short. Keep it at 0.4 or more (red setting). |
 | Stripes are off the road | The road's vanishing point isn't at x 0. Reshape the road so its top meets the middle. |

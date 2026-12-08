@@ -1,5 +1,12 @@
 [
   {
+    "id": "scratch-lesson-icons",
+    "date": "Dec 8",
+    "title": "Scratch lessons S1 to S10 now show icons (about 350)",
+    "url": "/scratch/s1-meet-scratch/",
+    "note": "Every bold button, tab, tool, category and block name in the 10 Scratch lessons now has its icon right after it (Script 15, tools/add_scratch_icons.py). Hover an icon to zoom it 4x; click it to see where it is. 73 buttons and tools are now sharp (drawn from Scratch's own BSD-licensed SVG icons); blocks are still enlarged screenshot crops. Check: do the block pictures read well in the steps, or are they too small at text height?"
+  },
+  {
     "id": "scratch-icon-sheet",
     "date": "Dec 8",
     "title": "New Scratch icon sheet (198 icons from your 13 screenshots: every block category)",

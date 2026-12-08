@@ -40,11 +40,11 @@ Now the road needs a driver and something to dodge. You draw a car from behind, 
 | Amber | Raises the load a little. Fine at the values given. |
 | Red | Use with caution. Big effect on speed or memory. |
 
-The barrel spawner's **wait** (Part 3) is red, the same as the stripes: don't go below 0.5 seconds.
+The barrel spawner's **wait** ![wait (1) seconds](../../assets/scratch/icon-block-wait.png) (Part 3) is red, the same as the stripes: don't go below 0.5 seconds.
 
 ### Where things are
 
-Same places as before. **Make a Variable** is at the top of **Variables** (dark orange). **touching (mouse-pointer)?** is at the top of **Sensing**.
+Same places as before. **Make a Variable** ![Make a Variable](../../assets/scratch/icon-block-make-a-variable.png) is at the top of **Variables** ![Variables](../../assets/scratch/icon-cat-variables.png) (dark orange). **touching (mouse-pointer)?** is at the top of **Sensing** ![Sensing](../../assets/scratch/icon-cat-sensing.png).
 
 ```brief
 Part 1 · The car
@@ -73,15 +73,15 @@ Crash sound | Sounds tab → Choose a Sound → Crash Cymbal · play sound until
 | Wheels (2) | **#222222** | about 15 × 15, under the left and right corners |
 
 1. Open `barrel-run.sb3` and name it `barrel-run-2`.
-2. **Choose a Sprite → Paint**. Name the sprite `Car`. Draw the three parts from the table with the **Rectangle** tool and no outline.
+2. **Choose a Sprite → Paint** ![Paint](../../assets/scratch/icon-sprite-menu-paint.png). Name the sprite `Car`. Draw the three parts from the table with the **Rectangle** ![Rectangle](../../assets/scratch/icon-paint-tool-rectangle.png) tool and no outline.
 3. Select everything and drag it onto the canvas centre mark.
 
 ### 1B · Steer
 
 | Car's script | Blocks |
 | --- | --- |
-| Start | **when green flag clicked** → **go to x:** `0` **y:** `-140` → **go to [front] layer** → **forever** |
-| In the loop | right arrow if: **change x by** `6` · left arrow if: **change x by** `-6` |
+| Start | **when green flag clicked** ![when green flag clicked](../../assets/scratch/icon-block-when-flag-clicked.png) → **go to x:** `0` **y:** `-140` → **go to [front] layer** ![go to (front) layer](../../assets/scratch/icon-block-go-to-layer.png) → **forever** ![forever](../../assets/scratch/icon-block-forever.png) |
+| In the loop | right arrow if: **change x by** ![change x by (10)](../../assets/scratch/icon-block-change-x.png) `6` · left arrow if: **change x by** ![change x by (10)](../../assets/scratch/icon-block-change-x.png) `-6` |
 | Keep on the road | **if x position > 150 → set x to** `150` · **if x position < -150 → set x to** `-150` |
 
 1. Build the car's script. The ifs are the same as [Lesson 1](../s2-forever-and-if/#part2).
@@ -96,8 +96,8 @@ Crash sound | Sounds tab → Choose a Sound → Crash Cymbal · play sound until
 | Circle, about 30 across | **#F28C28** |
 | Thin rectangle across its middle | **#FFFFFF** |
 
-1. **Choose a Sprite → Paint**. Name it `Barrel`.
-2. Click the **Circle** tool. Hold **Shift** and drag to draw an orange circle about 30 across. Add a thin white rectangle across the middle.
+1. **Choose a Sprite → Paint** ![Paint](../../assets/scratch/icon-sprite-menu-paint.png). Name it `Barrel`.
+2. Click the **Circle** ![Circle](../../assets/scratch/icon-paint-tool-circle.png) tool. Hold **Shift** and drag to draw an orange circle about 30 across. Add a thin white rectangle across the middle.
 3. Select both and drag them onto the centre mark.
 
 - [ ] A sprite called **Barrel**: an orange circle with a white stripe
@@ -106,7 +106,7 @@ Crash sound | Sounds tab → Choose a Sound → Crash Cymbal · play sound until
 
 ### 3A · A lane for each barrel
 
-1. Click **Barrel**, then **Variables**. Click **Make a Variable**.
+1. Click **Barrel**, then **Variables** ![Variables](../../assets/scratch/icon-cat-variables.png). Click **Make a Variable** ![Make a Variable](../../assets/scratch/icon-block-make-a-variable.png).
 2. Name it `lane`, choose **For this sprite only** and click **OK**.
 3. Untick the box beside **lane** in the palette so it doesn't show on the stage.
 
@@ -114,16 +114,16 @@ Crash sound | Sounds tab → Choose a Sound → Crash Cymbal · play sound until
 
 | Barrel's script | Blocks |
 | --- | --- |
-| Spawner | **when green flag clicked** → **hide** → **forever** → **create clone of (myself)** → **wait ( pick random (`1`) to (`2`) ) seconds** |
+| Spawner | **when green flag clicked** ![when green flag clicked](../../assets/scratch/icon-block-when-flag-clicked.png) → **hide** ![hide](../../assets/scratch/icon-block-hide.png) → **forever** ![forever](../../assets/scratch/icon-block-forever.png) → **create clone of (myself)** ![create clone of (myself)](../../assets/scratch/icon-block-create-clone.png) → **wait ( pick random (`1`) to (`2`) ) seconds** ![wait (1) seconds](../../assets/scratch/icon-block-wait.png) |
 
 ### 3C · Each barrel's trip
 
 | Barrel's clone script | Blocks |
 | --- | --- |
-| Start | **when I start as a clone** → **set [lane] to ( pick random (`-1`) to (`1`) )** → **go to x:** `0` **y:** `60` → **show** |
-| Loop | **repeat until < (y position) < (`-170`) >** |
-| Inside | **change y by ( ( (y position) − (`70`) ) / (`15`) )** → **set size to ( (`70`) − (y position) ) %** → **set x to ( ( (lane) * ( (`70`) − (y position) ) ) * (`0.6`) )** |
-| End | **delete this clone** |
+| Start | **when I start as a clone** ![when I start as a clone](../../assets/scratch/icon-block-when-start-as-clone.png) → **set [lane] to ( pick random (`-1`) to (`1`) )** ![set (my variable) to (0)](../../assets/scratch/icon-block-set-variable.png) → **go to x:** `0` **y:** `60` → **show** ![show](../../assets/scratch/icon-block-show.png) |
+| Loop | **repeat until < (y position) < (`-170`) >** ![repeat until < >](../../assets/scratch/icon-block-repeat-until.png) |
+| Inside | **change y by ( ( (y position) − (`70`) ) / (`15`) )** ![change y by (10)](../../assets/scratch/icon-block-change-y.png) → **set size to ( (`70`) − (y position) ) %** ![set size to (100) %](../../assets/scratch/icon-block-set-size.png) → **set x to ( ( (lane) * ( (`70`) − (y position) ) ) * (`0.6`) )** |
+| End | **delete this clone** ![delete this clone](../../assets/scratch/icon-block-delete-this-clone.png) |
 
 1. Build the clone script. It's the stripe's script from [Lesson 6](../s7-road-comes-to-you/#part4) with two more blocks: **set lane** at the start and **set x** in the loop. You can drag the stripe's clone script onto **Barrel** to copy it, then add them.
 2. Click the green flag. Barrels appear at the horizon and slide down the left, middle or right lane, spreading apart as they come.
@@ -134,9 +134,9 @@ Lane × (70 − y) is 0 far away, so every barrel starts at the vanishing point,
 
 ## Part 4 · Crash
 
-| Add inside the barrel's **repeat until**, at the bottom | Blocks |
+| Add inside the barrel's **repeat until** ![repeat until < >](../../assets/scratch/icon-block-repeat-until.png), at the bottom | Blocks |
 | --- | --- |
-| Hit | **if < touching (Car)? > then** → **stop [all]** |
+| Hit | **if < touching (Car)? > then** ![if < > then](../../assets/scratch/icon-block-if-then.png) → **stop [all]** ![stop (all)](../../assets/scratch/icon-block-stop.png) |
 
 1. Add the if from the table. Change **mouse-pointer** to **Car**.
 2. Click the green flag and steer into a barrel. Everything freezes. Click the green flag to play again.
@@ -147,7 +147,7 @@ Lane × (70 − y) is 0 far away, so every barrel starts at the vanishing point,
 
 ## Extra · Finished early?
 
-Optional. A crash sound: on **Barrel**, open the **Sounds** tab, **Choose a Sound**, search `crash` and pick **Crash Cymbal**. In the crash if, put **play sound (Crash Cymbal) until done** above **stop all**.
+Optional. A crash sound: on **Barrel**, open the **Sounds** ![Sounds tab](../../assets/scratch/icon-tab-sounds.png) tab, **Choose a Sound** ![Choose a Sound](../../assets/scratch/icon-choose-sound.png), search `crash` and pick **Crash Cymbal**. In the crash if, put **play sound (Crash Cymbal) until done** ![play sound (Meow) until done](../../assets/scratch/icon-block-play-sound-until-done.png) above **stop all** ![stop (all)](../../assets/scratch/icon-block-stop.png).
 
 ## Troubleshooting
 
@@ -156,5 +156,5 @@ Optional. A crash sound: on **Barrel**, open the **Sounds** tab, **Choose a Soun
 | All barrels come down the middle | **lane** was made **For all sprites**. Delete it and make it again **For this sprite only**. |
 | Barrels jump to the side at the start | **set x** must use **70 − y**, which is near 0 at the horizon. |
 | The game stops as soon as it starts | A barrel starts touching the car. Check the car is at y −140 and barrels start at y 60. |
-| The car hides behind barrels | Add **go to [front] layer** under the car's green flag. |
+| The car hides behind barrels | Add **go to [front] layer** ![go to (front) layer](../../assets/scratch/icon-block-go-to-layer.png) under the car's green flag. |
 | Barrels miss the car in the side lanes | Change **0.6** a little (0.5 or 0.7) until the lanes line up with where the car can steer. |

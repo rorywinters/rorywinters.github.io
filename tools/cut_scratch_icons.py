@@ -254,3 +254,39 @@ for i,r in enumerate(rows):
     o=Image.open(R+'icons-original/'+r['file']); s=min(3,(cw-20)/o.width,(ch-30)/o.height); o=o.resize((int(o.width*s),int(o.height*s)))
     x=(i%cols)*cw;y=(i//cols)*ch; sheet.paste(o,(x+10,y+5)); d.rectangle((x,y,x+cw-1,y+ch-1),outline='#ccc'); d.text((x+5,y+ch-18),r['file'][5:-4],fill='black')
 sheet.save('/tmp/scratch-contact.png'); print(n)
+
+# ---- Sharp versions (Rory, Dec 8, 2026: "improve the resolution of the icons") ----
+# Where Scratch's own icon exists as an SVG (scratch-gui v4.1.7 and scratch-paint v2.2.518,
+# both BSD 3-clause, licences in assets/scratch/svg/), the lesson PNG is drawn from that SVG
+# instead of the enlarged crop. White icons get the background colour they sit on in Scratch.
+import re, subprocess, glob
+SRC=os.path.join(os.path.dirname(os.path.abspath(__file__)),'scratch-svg-src')+'/'
+PURPLE='#855CD6'; GREEN='#0FBD8C'
+BG={'menu-settings':('rect',PURPLE),'menu-file':('rect',PURPLE),'menu-edit':('rect',PURPLE),'see-project-page':('rect',PURPLE),
+ 'tutorials':('rect',PURPLE),'add-extension':('rect',PURPLE),'paint-convert-to-bitmap':('rect',PURPLE),
+ 'sprite-menu-upload':('rect',PURPLE),'sprite-menu-surprise':('rect',PURPLE),'sprite-menu-paint':('rect',PURPLE),'sprite-menu-choose':('rect',PURPLE),
+ 'choose-sprite':('circle',PURPLE),'choose-backdrop':('circle',PURPLE),'choose-costume':('circle',PURPLE),'choose-sound':('circle',PURPLE),
+ 'delete-sprite':('circle',PURPLE),'sound-play':('circle',PURPLE),'choose-sprite-hover':('circle',GREEN)}
+def wrap(name, svg):
+    svg=re.sub(r'<\?xml[^>]*\?>','',svg).strip()
+    m=re.search(r'viewBox="([^"]+)"',svg)
+    if m: vx,vy,vw,vh=[float(v) for v in m.group(1).replace(',',' ').split()]
+    else:
+        vw=float(re.search(r'width="([\d.]+)',svg).group(1)); vh=float(re.search(r'height="([\d.]+)',svg).group(1)); vx=vy=0
+        svg=svg.replace('<svg','<svg viewBox="0 0 %g %g"'%(vw,vh),1)
+    if name not in BG: return svg, vw, vh
+    kind,col=BG[name]; pad=max(vw,vh)*(0.45 if kind=='circle' else 0.3); W=vw+2*pad; H=vh+2*pad
+    if kind=='circle': W=H=max(W,H)
+    back=('<circle cx="%g" cy="%g" r="%g" fill="%s"/>'%(W/2,H/2,W/2,col)) if kind=='circle' else ('<rect width="%g" height="%g" rx="%g" fill="%s"/>'%(W,H,min(W,H)*0.2,col))
+    inner=re.sub(r'\s(width|height)="[^"]*"','',svg.split('>',1)[0],count=2)+'>'+svg.split('>',1)[1]
+    inner=inner.replace('<svg','<svg x="%g" y="%g" width="%g" height="%g"'%((W-vw)/2,(H-vh)/2,vw,vh),1)
+    return '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 %g %g" width="%g" height="%g">%s%s</svg>'%(W,H,W,H,back,inner), W, H
+for f in sorted(glob.glob(SRC+'*.svg')):
+    name=os.path.basename(f)[:-4]
+    out,W,H=wrap(name,open(f,encoding='utf-8').read())
+    sv=R+'svg/icon-'+name+'.svg'; open(sv,'w',encoding='utf-8').write(out)
+    subprocess.run(['rsvg-convert','-h','160','-o',R+'icon-'+name+'.png',sv],check=True)
+for r in rows:
+    if os.path.exists(R+'svg/'+r['file'][:-4]+'.svg'): r['svg']='svg/'+r['file'][:-4]+'.svg'
+json.dump(rows,open(R+'icons.json','w'),indent=1,ensure_ascii=False)
+print('sharp SVG versions:',len(glob.glob(SRC+'*.svg')))

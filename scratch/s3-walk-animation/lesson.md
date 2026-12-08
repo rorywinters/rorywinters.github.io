@@ -29,7 +29,7 @@ Your cat glides, but it slides like a statue and always faces right. Now it turn
 | **Frame** | One picture in an animation. Films and games show many frames a second. |
 | **Walk cycle** | A short set of frames that loops to make a character look like it's walking. |
 | **Rotation style** | How a sprite turns. **left-right** flips it to face left or right without going upside down. |
-| **or** | A condition that is true when either side is true. |
+| **or** ![< > or < >](../../assets/scratch/icon-block-or.png) | A condition that is true when either side is true. |
 
 ### Colour key
 
@@ -47,7 +47,7 @@ Same places as in [Lesson 0](../s1-meet-scratch/), plus:
 
 | Thing | Where on the screen |
 | --- | --- |
-| **Costumes** tab | Top-left, beside **Code** |
+| **Costumes** ![Costumes tab](../../assets/scratch/icon-tab-costumes.png) tab | Top-left, beside **Code** ![Code tab](../../assets/scratch/icon-tab-code.png) |
 | Costume list | Down the left side of the Costumes tab, one thumbnail per costume |
 
 ```brief
@@ -64,11 +64,11 @@ Footsteps | inside the legs if | start sound Pop · volume 30
 
 ## Part 1 · Open and look at the costumes
 
-1. At [scratch.mit.edu](https://scratch.mit.edu), click **Create**, then **File → Load from your computer** and open `smooth-moves.sb3`.
+1. At [scratch.mit.edu](https://scratch.mit.edu), click **Create**, then **File → Load from your computer** ![File menu](../../assets/scratch/icon-menu-file.png) and open `smooth-moves.sb3`.
 2. Change the title box to `walk-cycle`.
-3. Click the **Costumes** tab. The cat has two costumes, **costume1** and **costume2**, with its legs in different spots.
+3. Click the **Costumes** ![Costumes tab](../../assets/scratch/icon-tab-costumes.png) tab. The cat has two costumes, **costume1** and **costume2**, with its legs in different spots.
 4. Click **costume2**, then **costume1**. The cat on the stage switches between them.
-5. Click the **Code** tab to go back.
+5. Click the **Code** ![Code tab](../../assets/scratch/icon-tab-code.png) tab to go back.
 
 - [ ] You saw both costumes and the cat changed on the stage
 - [ ] The title box says **walk-cycle**
@@ -77,21 +77,21 @@ Footsteps | inside the legs if | start sound Pop · volume 30
 
 ### 2A · Rotation style
 
-| Add under **go to x: 0 y: 0** | Setting |
+| Add under **go to x: 0 y: 0** ![go to x: () y: ()](../../assets/scratch/icon-block-go-to-xy.png) | Setting |
 | --- | --- |
-| **set rotation style [ ]** (Motion) | **left-right** |
+| **set rotation style [ ]** ![set rotation style (left-right)](../../assets/scratch/icon-block-set-rotation-style.png) (Motion) | **left-right** |
 
-1. Drag **set rotation style** (near the bottom of **Motion**) between **go to x: 0 y: 0** and **forever**. Set it to **left-right**.
+1. Drag **set rotation style** ![set rotation style (left-right)](../../assets/scratch/icon-block-set-rotation-style.png) (near the bottom of **Motion** ![Motion](../../assets/scratch/icon-cat-motion.png)) between **go to x: 0 y: 0** ![go to x: () y: ()](../../assets/scratch/icon-block-go-to-xy.png) and **forever** ![forever](../../assets/scratch/icon-block-forever.png). Set it to **left-right**.
 
 ### 2B · Turn with the arrows
 
-| if block | Add inside, above **change x by** |
+| if block | Add inside, above **change x by** ![change x by (10)](../../assets/scratch/icon-block-change-x.png) |
 | --- | --- |
-| right arrow | **point in direction** `90` |
-| left arrow | **point in direction** `-90` |
+| right arrow | **point in direction** ![point in direction (90)](../../assets/scratch/icon-block-point-in-direction.png) `90` |
+| left arrow | **point in direction** ![point in direction (90)](../../assets/scratch/icon-block-point-in-direction.png) `-90` |
 
-1. Drag **point in direction (90)** into the right-arrow **if**, above **change x by 5**.
-2. Put another into the left-arrow **if** and type `-90`.
+1. Drag **point in direction (90)** ![point in direction (90)](../../assets/scratch/icon-block-point-in-direction.png) into the right-arrow **if** ![if < > then](../../assets/scratch/icon-block-if-then.png), above **change x by 5** ![change x by (10)](../../assets/scratch/icon-block-change-x.png).
+2. Put another into the left-arrow **if** ![if < > then](../../assets/scratch/icon-block-if-then.png) and type `-90`.
 3. Click the green flag and press left. The cat flips to face left. Press right and it faces right again.
 
 > **Pick the right one:** without **left-right**, direction −90 turns the cat upside down.
@@ -102,16 +102,16 @@ Footsteps | inside the legs if | start sound Pop · volume 30
 
 | Script | Blocks, top to bottom |
 | --- | --- |
-| Legs | **when green flag clicked** → **forever** → **if < (key right arrow pressed?) or (key left arrow pressed?) > then** → **next costume** (Looks) → **wait (`0.15`) seconds** (Control) |
+| Legs | **when green flag clicked** ![when green flag clicked](../../assets/scratch/icon-block-when-flag-clicked.png) → **forever** ![forever](../../assets/scratch/icon-block-forever.png) → **if < (key right arrow pressed?) or (key left arrow pressed?) > then** ![if < > then](../../assets/scratch/icon-block-if-then.png) → **next costume** ![next costume](../../assets/scratch/icon-block-next-costume.png) (Looks) → **wait (`0.15`) seconds** ![wait (1) seconds](../../assets/scratch/icon-block-wait.png) (Control) |
 
-1. Drag a new **when green flag clicked** into an empty spot. A sprite can have more than one script started by the flag; they run at the same time.
-2. Snap **forever** under it, and an **if < > then** inside.
-3. From **Operators**, drag **< > or < >** into the if's hole.
-4. Drag **key (space) pressed?** into each side of **or**. Set them to **right arrow** and **left arrow**.
-5. Inside the if, put **next costume** (Looks) and then **wait (1) seconds** (Control). Type `0.15` in the wait.
+1. Drag a new **when green flag clicked** ![when green flag clicked](../../assets/scratch/icon-block-when-flag-clicked.png) into an empty spot. A sprite can have more than one script started by the flag; they run at the same time.
+2. Snap **forever** ![forever](../../assets/scratch/icon-block-forever.png) under it, and an **if < > then** ![if < > then](../../assets/scratch/icon-block-if-then.png) inside.
+3. From **Operators** ![Operators](../../assets/scratch/icon-cat-operators.png), drag **< > or < >** ![< > or < >](../../assets/scratch/icon-block-or.png) into the if's hole.
+4. Drag **key (space) pressed?** ![key (space) pressed?](../../assets/scratch/icon-block-key-pressed.png) into each side of **or** ![< > or < >](../../assets/scratch/icon-block-or.png). Set them to **right arrow** and **left arrow**.
+5. Inside the if, put **next costume** ![next costume](../../assets/scratch/icon-block-next-costume.png) (Looks) and then **wait (1) seconds** ![wait (1) seconds](../../assets/scratch/icon-block-wait.png) (Control). Type `0.15` in the wait.
 6. Click the green flag and walk left and right. The legs move while a key is down and stop when you let go.
 
-The **wait** is why this is a separate script. If it were in the movement loop, the whole cat would pause every step. Real game engines keep animation and movement apart in the same way.
+The **wait** ![wait (1) seconds](../../assets/scratch/icon-block-wait.png) is why this is a separate script. If it were in the movement loop, the whole cat would pause every step. Real game engines keep animation and movement apart in the same way.
 
 - [ ] Two green-flag scripts: movement and legs
 - [ ] The cat's legs move only while it walks left or right
@@ -119,14 +119,14 @@ The **wait** is why this is a separate script. If it were in the movement loop, 
 
 ## Extra · Finished early?
 
-Optional. Footsteps: inside the legs **if**, under **next costume**, add **start sound (Meow)** (Sound) and set it to **Pop**. Add **set volume to** `30` % under the green flag so it's quiet. (Pop may need to be added first: **Sounds** tab → **Choose a Sound** → search `pop`.)
+Optional. Footsteps: inside the legs **if** ![if < > then](../../assets/scratch/icon-block-if-then.png), under **next costume** ![next costume](../../assets/scratch/icon-block-next-costume.png), add **start sound (Meow)** ![start sound (Meow)](../../assets/scratch/icon-block-start-sound.png) (Sound) and set it to **Pop**. Add **set volume to** ![set volume to (100) %](../../assets/scratch/icon-block-set-volume.png) `30` % under the green flag so it's quiet. (Pop may need to be added first: **Sounds** ![Sounds tab](../../assets/scratch/icon-tab-sounds.png) tab → **Choose a Sound** ![Choose a Sound](../../assets/scratch/icon-choose-sound.png) → search `pop`.)
 
 ## Troubleshooting
 
 | Problem | Fix |
 | --- | --- |
-| The cat is upside down | Add **set rotation style [left-right]** under the green flag (2A). |
+| The cat is upside down | Add **set rotation style [left-right]** ![set rotation style (left-right)](../../assets/scratch/icon-block-set-rotation-style.png) under the green flag (2A). |
 | The legs flip far too fast | The **wait 0.15** is missing or outside the if. |
-| The whole cat stutters while walking | The **wait** got into the movement loop. Move it to the legs script. |
-| Legs move even when standing | **next costume** is outside the if. Drag it inside. |
+| The whole cat stutters while walking | The **wait** ![wait (1) seconds](../../assets/scratch/icon-block-wait.png) got into the movement loop. Move it to the legs script. |
+| Legs move even when standing | **next costume** ![next costume](../../assets/scratch/icon-block-next-costume.png) is outside the if. Drag it inside. |
 | The legs freeze halfway | That's fine. The cat stops on whichever costume it was on. |

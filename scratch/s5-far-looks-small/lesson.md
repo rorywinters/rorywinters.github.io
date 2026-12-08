@@ -49,7 +49,7 @@ Same places as in [Lesson 3](../s4-shaded-box/), plus:
 | Thing | Where on the screen |
 | --- | --- |
 | **Stage** pane | Far right of the sprite pane, with a small picture of the backdrop |
-| **Backdrops** tab | Top-left, where **Costumes** was, once the Stage is selected |
+| **Backdrops** tab | Top-left, where **Costumes** ![Costumes tab](../../assets/scratch/icon-tab-costumes.png) was, once the Stage is selected |
 
 ```brief
 Part 1 · Paint the horizon
@@ -73,7 +73,7 @@ Slow far away | change y by 3 · change x by (4 × size ÷ 100)
 
 1. Open `depth-world.sb3` and name it `depth-world-2`.
 2. Click the **Stage** pane, far right of the sprite pane. Click the **Backdrops** tab. A blank white backdrop opens in the paint editor.
-3. With the **Rectangle** tool and no outline, draw a light-blue rectangle across the whole top third of the canvas.
+3. With the **Rectangle** ![Rectangle](../../assets/scratch/icon-paint-tool-rectangle.png) tool and no outline, draw a light-blue rectangle across the whole top third of the canvas.
 4. Draw a green rectangle that fills everything underneath. Let it go past the canvas edges so no white shows. The line where they meet is your horizon.
 
 - [ ] The stage shows sky on top and grass below, with no white gaps
@@ -82,11 +82,11 @@ Slow far away | change y by 3 · change x by (4 × size ÷ 100)
 
 | Cat's script | Blocks |
 | --- | --- |
-| Start | **when green flag clicked** → **go to x:** `0` **y:** `-100` → **set rotation style [left-right]** → **forever** |
-| Inside forever | the four arrow-key **if** blocks from [Lesson 1](../s2-forever-and-if/#part2), using `4` and `-4` |
-| Horizon stop | **if < (y position) > (`40`) > then** → **set y to** `40` |
+| Start | **when green flag clicked** ![when green flag clicked](../../assets/scratch/icon-block-when-flag-clicked.png) → **go to x:** `0` **y:** `-100` → **set rotation style [left-right]** ![set rotation style (left-right)](../../assets/scratch/icon-block-set-rotation-style.png) → **forever** ![forever](../../assets/scratch/icon-block-forever.png) |
+| Inside forever | the four arrow-key **if** ![if < > then](../../assets/scratch/icon-block-if-then.png) blocks from [Lesson 1](../s2-forever-and-if/#part2), using `4` and `-4` |
+| Horizon stop | **if < (y position) > (`40`) > then** ![if < > then](../../assets/scratch/icon-block-if-then.png) → **set y to** ![set y to (0)](../../assets/scratch/icon-block-set-y.png) `40` |
 
-1. Click the **cat** in the sprite pane and the **Code** tab.
+1. Click the **cat** in the sprite pane and the **Code** ![Code tab](../../assets/scratch/icon-tab-code.png) tab.
 2. Build the script in the table. It's the same loop as Lesson 1. The horizon stop keeps the cat from walking up into the sky.
 3. Click the green flag and walk around. The cat stays below the horizon, but it's the same size everywhere. It looks like it's floating up the screen, not walking away.
 
@@ -94,13 +94,13 @@ Slow far away | change y by 3 · change x by (4 × size ÷ 100)
 
 ## Part 3 · Shrink with distance
 
-| Add inside **forever** (last) | Block |
+| Add inside **forever** ![forever](../../assets/scratch/icon-block-forever.png) (last) | Block |
 | --- | --- |
-| Size | **set size to ( (`80`) − ( (y position) / (`3`) ) ) %** |
+| Size | **set size to ( (`80`) − ( (y position) / (`3`) ) ) %** ![set size to (100) %](../../assets/scratch/icon-block-set-size.png) |
 
-1. Drag **set size to (100) %** (Looks) into the forever loop, under the horizon if.
-2. From **Operators**, drag **( ) − ( )** into its white oval. Type `80` on the left.
-3. Drag **( ) / ( )** into the right side of the minus. Drag **y position** (Motion) into its left space and type `3` on the right.
+1. Drag **set size to (100) %** ![set size to (100) %](../../assets/scratch/icon-block-set-size.png) (Looks) into the forever loop, under the horizon if.
+2. From **Operators** ![Operators](../../assets/scratch/icon-cat-operators.png), drag **( ) − ( )** into its white oval. Type `80` on the left.
+3. Drag **( ) / ( )** ![( ) / ( )](../../assets/scratch/icon-block-divide.png) into the right side of the minus. Drag **y position** ![y position](../../assets/scratch/icon-block-y-position.png) (Motion) into its left space and type `3` on the right.
 4. Click the green flag. Walk up: the cat shrinks into the distance. Walk down: it grows toward you.
 
 How the formula works:
@@ -117,11 +117,11 @@ How the formula works:
 
 | Crate's script | Blocks |
 | --- | --- |
-| Size | **when green flag clicked** → **go to x:** `-120` **y:** `-20` → **set size to ( 80 − (y position ÷ 3) ) %** |
+| Size | **when green flag clicked** ![when green flag clicked](../../assets/scratch/icon-block-when-flag-clicked.png) → **go to x:** `-120` **y:** `-20` → **set size to ( 80 − (y position ÷ 3) ) %** ![set size to (100) %](../../assets/scratch/icon-block-set-size.png) |
 
-1. In the cat's code, drag a new **when green flag clicked** into an empty spot and build just the first and last rows of the table.
+1. In the cat's code, drag a new **when green flag clicked** ![when green flag clicked](../../assets/scratch/icon-block-when-flag-clicked.png) into an empty spot and build just the first and last rows of the table.
 2. Drag that little script onto the **Crate** in the sprite pane and let go when the crate wiggles. That copies it to the crate. Delete the copy left on the cat.
-3. Click the **Crate**. Change the **go to** to x `-120`, y `-20`.
+3. Click the **Crate**. Change the **go to** ![go to (random position)](../../assets/scratch/icon-block-go-to-random.png) to x `-120`, y `-20`.
 4. Click the green flag. Walk the cat up past the crate and back down. They now look like they're on the same ground, and the cat is bigger than the crate only when it's in front of it.
 5. Save `depth-world-2.sb3`.
 
@@ -130,7 +130,7 @@ How the formula works:
 
 ## Extra · Finished early?
 
-Optional. Far-away things also look slower. In the cat's left and right ifs, change the `4` to **( (`4`) × (size) ) / (`100`)** using **size** from Looks. The cat walks sideways slower near the horizon.
+Optional. Far-away things also look slower. In the cat's left and right ifs, change the `4` to **( (`4`) × (size) ) / (`100`)** using **size** ![size](../../assets/scratch/icon-block-size.png) from Looks. The cat walks sideways slower near the horizon.
 
 ## Troubleshooting
 
@@ -141,4 +141,4 @@ Optional. Far-away things also look slower. In the cat's left and right ifs, cha
 | The cat grows walking up | The minus is the wrong way round. It should be 80 **−** (y ÷ 3), with 80 on the left. |
 | The cat never changes size | **set size** is outside the forever loop. Drag it inside. |
 | The script didn't copy to the crate | Let go only when the crate thumbnail wiggles. |
-| The cat walks into the sky | Check the horizon if: **y position > 40** → **set y to 40**. |
+| The cat walks into the sky | Check the horizon if: **y position > 40** → **set y to 40** ![set y to (0)](../../assets/scratch/icon-block-set-y.png). |

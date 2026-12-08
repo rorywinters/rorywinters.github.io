@@ -4,7 +4,7 @@ program: Scratch
 foldintro: yes
 blurb: Finish Barrel Run with a title screen, a start message that sets off the game, and a game-over screen that shows your score. Then see how every Scratch trick you used maps onto real 3D engines. About 35 minutes.
 ---
-You turn Barrel Run into a finished game: a title screen that waits for the space bar, a **broadcast** message that starts everything at once, and a game-over screen with your score. Then you look back at every fake-3D trick from this series and see what Unreal and Godot do for you in real 3D. These steps are for Scratch 3 at [scratch.mit.edu](https://scratch.mit.edu).
+You turn Barrel Run into a finished game: a title screen that waits for the space bar, a **broadcast** ![broadcast (message1)](../../assets/scratch/icon-block-broadcast.png) message that starts everything at once, and a game-over screen with your score. Then you look back at every fake-3D trick from this series and see what Unreal and Godot do for you in real 3D. These steps are for Scratch 3 at [scratch.mit.edu](https://scratch.mit.edu).
 
 **The Scratch series:** [0 Meet Scratch](../s1-meet-scratch/) · [1 Smooth moves](../s2-forever-and-if/) · [2 Walk animation](../s3-walk-animation/) · [3 Draw a shaded box](../s4-shaded-box/) · [4 Far away looks small](../s5-far-looks-small/) · [5 Who's in front?](../s6-who-is-in-front/) · [6 The road comes to you](../s7-road-comes-to-you/) · [7 Dodge the barrels](../s8-dodge-the-barrels/) · [8 Score and speed](../s9-score-and-speed/) · 9 Title screen and game over (this lesson)
 
@@ -26,9 +26,9 @@ You turn Barrel Run into a finished game: a title screen that waits for the spac
 
 | Word | Meaning |
 | --- | --- |
-| **Broadcast** | Sends a message to every sprite. Any script that starts with **when I receive** that message runs. |
+| **Broadcast** | Sends a message to every sprite. Any script that starts with **when I receive** ![when I receive (message1)](../../assets/scratch/icon-block-when-i-receive.png) that message runs. |
 | **Game state** | Which part of the game you're in: title, playing or game over. |
-| **wait until** | Pauses a script until its condition is true. |
+| **wait until** ![wait until < >](../../assets/scratch/icon-block-wait-until.png) | Pauses a script until its condition is true. |
 | **Signal / event** | Godot's and Unreal's names for a broadcast. |
 
 ### Colour key
@@ -43,7 +43,7 @@ This lesson has no amber or red settings.
 
 ### Where things are
 
-Same places as before. **broadcast** and **when I receive** are in **Events** (yellow). The **Text** tool is the **T** in the paint editor's tool column.
+Same places as before. **broadcast** ![broadcast (message1)](../../assets/scratch/icon-block-broadcast.png) and **when I receive** ![when I receive (message1)](../../assets/scratch/icon-block-when-i-receive.png) are in **Events** ![Events](../../assets/scratch/icon-cat-events.png) (yellow). The **Text** ![Text](../../assets/scratch/icon-paint-tool-text.png) tool is the **T** in the paint editor's tool column.
 
 ```brief
 Part 1 · Three backdrops
@@ -70,7 +70,7 @@ Share it | File → Save to your computer · Score shown only while playing
 1. Open `barrel-run-3.sb3` and name it `barrel-run-final`.
 2. Click the **Stage** pane, then **Backdrops**. In the name box above the canvas, rename **backdrop1** to `Road`.
 3. Right-click **Road** in the backdrop list and choose **duplicate**. Rename the copy `Title`.
-4. On **Title**, click the **Text** tool, click on the sky and type `BARREL RUN`. Use the **Select** tool and drag a corner handle to make it big. Add `Press space to start` underneath, smaller.
+4. On **Title**, click the **Text** ![Text](../../assets/scratch/icon-paint-tool-text.png) tool, click on the sky and type `BARREL RUN`. Use the **Select** ![Select tool](../../assets/scratch/icon-paint-tool-select.png) tool and drag a corner handle to make it big. Add `Press space to start` underneath, smaller.
 5. Duplicate **Road** again, rename it `Game Over`, and add `GAME OVER` in big text.
 
 - [ ] Three backdrops: Road, Title and Game Over
@@ -81,25 +81,25 @@ Share it | File → Save to your computer · Score shown only while playing
 
 | Stage's script | Blocks |
 | --- | --- |
-| Title | **when green flag clicked** → **switch backdrop to (Title)** → **wait until < key (space) pressed? >** → **switch backdrop to (Road)** → **broadcast (start)** |
+| Title | **when green flag clicked** ![when green flag clicked](../../assets/scratch/icon-block-when-flag-clicked.png) → **switch backdrop to (Title)** ![switch backdrop to (backdrop1)](../../assets/scratch/icon-block-switch-backdrop.png) → **wait until < key (space) pressed? >** ![wait until < >](../../assets/scratch/icon-block-wait-until.png) → **switch backdrop to (Road)** ![switch backdrop to (backdrop1)](../../assets/scratch/icon-block-switch-backdrop.png) → **broadcast (start)** |
 
-1. With the **Stage** selected, click the **Code** tab and build the script. **wait until** is in **Control**.
-2. For **broadcast**, click its dropdown, choose **New message**, type `start` and click **OK**.
+1. With the **Stage** selected, click the **Code** ![Code tab](../../assets/scratch/icon-tab-code.png) tab and build the script. **wait until** ![wait until < >](../../assets/scratch/icon-block-wait-until.png) is in **Control** ![Control](../../assets/scratch/icon-cat-control.png).
+2. For **broadcast** ![broadcast (message1)](../../assets/scratch/icon-block-broadcast.png), click its dropdown, choose **New message**, type `start` and click **OK**.
 
 ### 2B · Sprites wait for start
 
-| Sprite | Under **when green flag clicked** now | Scripts that change to **when I receive (start)** |
+| Sprite | Under **when green flag clicked** ![when green flag clicked](../../assets/scratch/icon-block-when-flag-clicked.png) now | Scripts that change to **when I receive (start)** ![when I receive (message1)](../../assets/scratch/icon-block-when-i-receive.png) |
 | --- | --- | --- |
-| Car | just **hide** | the movement script (add **show** at its top) and the Speed timer |
-| Stripe | just **hide** | the spawner (keep its **hide**) |
-| Barrel | just **hide** | the spawner (keep its **hide**) |
+| Car | just **hide** ![hide](../../assets/scratch/icon-block-hide.png) | the movement script (add **show** ![show](../../assets/scratch/icon-block-show.png) at its top) and the Speed timer |
+| Stripe | just **hide** ![hide](../../assets/scratch/icon-block-hide.png) | the spawner (keep its **hide** ![hide](../../assets/scratch/icon-block-hide.png)) |
+| Barrel | just **hide** ![hide](../../assets/scratch/icon-block-hide.png) | the spawner (keep its **hide** ![hide](../../assets/scratch/icon-block-hide.png)) |
 
-1. On each sprite, drag the blocks off the old **when green flag clicked** hat, drop in **when I receive (start)** (Events), and snap the blocks back under it. Drag the old hat to the palette to delete it.
+1. On each sprite, drag the blocks off the old **when green flag clicked** ![when green flag clicked](../../assets/scratch/icon-block-when-flag-clicked.png) hat, drop in **when I receive (start)** ![when I receive (message1)](../../assets/scratch/icon-block-when-i-receive.png) (Events), and snap the blocks back under it. Drag the old hat to the palette to delete it.
 2. Give each sprite a new **when green flag clicked → hide** script.
-3. On **Car**, put **show** at the top of its **when I receive start** movement script.
+3. On **Car**, put **show** ![show](../../assets/scratch/icon-block-show.png) at the top of its **when I receive start** ![when I receive (message1)](../../assets/scratch/icon-block-when-i-receive.png) movement script.
 4. Click the green flag. The title screen shows with no car or barrels. Press **space**: the road appears and the game starts.
 
-Clone scripts (**when I start as a clone**) don't change.
+Clone scripts (**when I start as a clone** ![when I start as a clone](../../assets/scratch/icon-block-when-start-as-clone.png)) don't change.
 
 - [ ] The green flag shows the Title screen and nothing moves
 - [ ] Space starts the game with the car and barrels
@@ -108,16 +108,16 @@ Clone scripts (**when I start as a clone**) don't change.
 
 | Sprite | Script |
 | --- | --- |
-| Barrel (clone loop) | swap **stop [all]** for **broadcast (game over)** |
-| Stage | **when I receive (game over)** → **switch backdrop to (Game Over)** → **wait (`0.1`) seconds** → **stop [all]** |
-| Car | **when I receive (game over)** → **hide** |
+| Barrel (clone loop) | swap **stop [all]** ![stop (all)](../../assets/scratch/icon-block-stop.png) for **broadcast (game over)** |
+| Stage | **when I receive (game over)** ![when I receive (message1)](../../assets/scratch/icon-block-when-i-receive.png) → **switch backdrop to (Game Over)** ![switch backdrop to (backdrop1)](../../assets/scratch/icon-block-switch-backdrop.png) → **wait (`0.1`) seconds** ![wait (1) seconds](../../assets/scratch/icon-block-wait.png) → **stop [all]** ![stop (all)](../../assets/scratch/icon-block-stop.png) |
+| Car | **when I receive (game over)** ![when I receive (message1)](../../assets/scratch/icon-block-when-i-receive.png) → **hide** ![hide](../../assets/scratch/icon-block-hide.png) |
 
-1. On **Barrel**, take **stop all** out of the crash if and put **broadcast** in its place. Make a **New message** called `game over`.
+1. On **Barrel**, take **stop all** ![stop (all)](../../assets/scratch/icon-block-stop.png) out of the crash if and put **broadcast** ![broadcast (message1)](../../assets/scratch/icon-block-broadcast.png) in its place. Make a **New message** called `game over`.
 2. Build the Stage and Car scripts from the table.
 3. Play and crash on purpose. The Game Over screen shows, with your **Score** still in its box. Click the green flag to go back to the title.
 4. Save `barrel-run-final.sb3`. That's a finished game.
 
-**stop all** also deletes every clone, so the barrels and stripes vanish from the Game Over screen by themselves.
+**stop all** ![stop (all)](../../assets/scratch/icon-block-stop.png) also deletes every clone, so the barrels and stripes vanish from the Game Over screen by themselves.
 
 - [ ] Crashing shows the Game Over screen with your score
 - [ ] The green flag goes back to the title, ready to play again
@@ -147,14 +147,14 @@ Next steps in 3D: [Godot 3D 1: Your First 3D Scene](../../godot/g3d-1-first-3d-s
 
 ## Extra · Finished early?
 
-Optional. Show the score only while playing: on **Car**, add **hide variable [Score]** to its **when green flag clicked** script and **show variable [Score]** to its **when I receive start** script.
+Optional. Show the score only while playing: on **Car**, add **hide variable [Score]** ![hide variable (my variable)](../../assets/scratch/icon-block-hide-variable.png) to its **when green flag clicked** ![when green flag clicked](../../assets/scratch/icon-block-when-flag-clicked.png) script and **show variable [Score]** ![show variable (my variable)](../../assets/scratch/icon-block-show-variable.png) to its **when I receive start** ![when I receive (message1)](../../assets/scratch/icon-block-when-i-receive.png) script.
 
 ## Troubleshooting
 
 | Problem | Fix |
 | --- | --- |
 | Space does nothing on the title | The Stage script must use **wait until key space pressed?**, and the backdrop names must match exactly. |
-| The game runs behind the title screen | A sprite still has a gameplay script under **when green flag clicked**. Change it to **when I receive start**. |
-| The car is missing during play | Add **show** at the top of the Car's **when I receive start** script. |
-| Game Over flashes, then the road comes back | Something still says **switch backdrop to Road** after game over. Only the title script should. |
-| The score resets on Game Over | **set Score to 0** should be in the Car's **when I receive start**, not the green flag. |
+| The game runs behind the title screen | A sprite still has a gameplay script under **when green flag clicked** ![when green flag clicked](../../assets/scratch/icon-block-when-flag-clicked.png). Change it to **when I receive start** ![when I receive (message1)](../../assets/scratch/icon-block-when-i-receive.png). |
+| The car is missing during play | Add **show** ![show](../../assets/scratch/icon-block-show.png) at the top of the Car's **when I receive start** ![when I receive (message1)](../../assets/scratch/icon-block-when-i-receive.png) script. |
+| Game Over flashes, then the road comes back | Something still says **switch backdrop to Road** ![switch backdrop to (backdrop1)](../../assets/scratch/icon-block-switch-backdrop.png) after game over. Only the title script should. |
+| The score resets on Game Over | **set Score to 0** ![set (my variable) to (0)](../../assets/scratch/icon-block-set-variable.png) should be in the Car's **when I receive start** ![when I receive (message1)](../../assets/scratch/icon-block-when-i-receive.png), not the green flag. |

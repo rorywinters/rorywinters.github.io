@@ -42,7 +42,7 @@ This lesson has no amber or red settings.
 
 ### Where things are
 
-Same places as in [Lesson 3](../s4-shaded-box/). The **( backdrop # ) of ( Stage )** block is near the bottom of **Sensing** (light blue).
+Same places as in [Lesson 3](../s4-shaded-box/). The **( backdrop # ) of ( Stage )** ![(backdrop #) of (Stage)](../../assets/scratch/icon-block-of-stage.png) block is near the bottom of **Sensing** ![Sensing](../../assets/scratch/icon-cat-sensing.png) (light blue).
 
 ```brief
 Part 1 · See the problem
@@ -69,10 +69,10 @@ Scratch draws whichever sprite was moved or clicked last on top. It knows nothin
 
 | Block (Sensing) | Left dropdown | Right dropdown |
 | --- | --- | --- |
-| **( ) of ( )** | **y position** | **Crate** |
+| **( ) of ( )** ![(backdrop #) of (Stage)](../../assets/scratch/icon-block-of-stage.png) | **y position** ![y position](../../assets/scratch/icon-block-y-position.png) | **Crate** |
 
-1. Click the **cat** and **Sensing**. Near the bottom, find **(backdrop #) of (Stage)**. Drag it into an empty spot.
-2. Change the **right** dropdown first, from **Stage** to **Crate**. Then change the left one to **y position**.
+1. Click the **cat** and **Sensing** ![Sensing](../../assets/scratch/icon-cat-sensing.png). Near the bottom, find **(backdrop #) of (Stage)** ![(backdrop #) of (Stage)](../../assets/scratch/icon-block-of-stage.png). Drag it into an empty spot.
+2. Change the **right** dropdown first, from **Stage** to **Crate**. Then change the left one to **y position** ![y position](../../assets/scratch/icon-block-y-position.png).
 3. Click the block. A bubble shows `-20`, the crate's y position.
 
 > **Pick the right one:** change the right dropdown (the sprite) first. The left list changes to fit it.
@@ -81,14 +81,14 @@ Scratch draws whichever sprite was moved or clicked last on top. It knows nothin
 
 ## Part 3 · Sort the layers
 
-| Add inside the cat's **forever** | Blocks |
+| Add inside the cat's **forever** ![forever](../../assets/scratch/icon-block-forever.png) | Blocks |
 | --- | --- |
-| Sort | **if < (y position) < ( (y position) of (Crate) ) > then** → **go to [front] layer** **else** → **go to [back] layer** |
+| Sort | **if < (y position) < ( (y position) of (Crate) ) > then** ![if < > then](../../assets/scratch/icon-block-if-then.png) → **go to [front] layer** ![go to (front) layer](../../assets/scratch/icon-block-go-to-layer.png) **else** ![if < > then / else](../../assets/scratch/icon-block-if-then-else.png) → **go to [back] layer** ![go to (front) layer](../../assets/scratch/icon-block-go-to-layer.png) |
 
 1. Drag **if < > then else** (Control) into the cat's forever loop, at the bottom.
-2. Put **( ) < ( )** (Operators) in its hole. Put the cat's own **y position** (Motion) on the left, and your **(y position) of (Crate)** block on the right.
-3. In the top mouth, put **go to [front] layer** (Looks).
-4. In the **else** mouth, put another **go to [front] layer** and change it to **back**.
+2. Put **( ) < ( )** ![( ) < (50)](../../assets/scratch/icon-block-less-than.png) (Operators) in its hole. Put the cat's own **y position** ![y position](../../assets/scratch/icon-block-y-position.png) (Motion) on the left, and your **(y position) of (Crate)** ![(backdrop #) of (Stage)](../../assets/scratch/icon-block-of-stage.png) block on the right.
+3. In the top mouth, put **go to [front] layer** ![go to (front) layer](../../assets/scratch/icon-block-go-to-layer.png) (Looks).
+4. In the **else** ![if < > then / else](../../assets/scratch/icon-block-if-then-else.png) mouth, put another **go to [front] layer** ![go to (front) layer](../../assets/scratch/icon-block-go-to-layer.png) and change it to **back**.
 5. Click the green flag. Walk above the crate: the cat goes behind it. Walk below: the cat is in front.
 
 A lower y is nearer to you, so if the cat's y is lower than the crate's, the cat is nearer and goes in front. The backdrop always stays at the very back.
@@ -99,13 +99,13 @@ A lower y is nearer to you, so if the cat's y is lower than the crate's, the cat
 
 ## Extra · Finished early?
 
-Optional. Far-off things look hazy. In the cat's forever loop add **set [ghost] effect to ( ( (y position) + (`180`) ) / (`6`) )** (Looks). The cat fades a little as it walks toward the horizon. Give the crate the same block in its script.
+Optional. Far-off things look hazy. In the cat's forever loop add **set [ghost] effect to ( ( (y position) + (`180`) ) / (`6`) )** ![set (color) effect to (0)](../../assets/scratch/icon-block-set-effect.png) (Looks). The cat fades a little as it walks toward the horizon. Give the crate the same block in its script.
 
 ## Troubleshooting
 
 | Problem | Fix |
 | --- | --- |
-| The **of** block shows the wrong number | Check the right dropdown says **Crate** and the left says **y position**. |
+| The **of** block shows the wrong number | Check the right dropdown says **Crate** and the left says **y position** ![y position](../../assets/scratch/icon-block-y-position.png). |
 | The cat is behind the crate when it's below it | The **<** is the wrong way round, or front and back are swapped. |
 | The cat flickers in front and behind | The cat's feet line up with the crate's. Walk a bit higher or lower; that's the swap point. |
 | The cat went behind the grass | It can't: the backdrop is always last. If the cat vanished, check it's not hidden behind the crate. |

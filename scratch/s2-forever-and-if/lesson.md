@@ -25,7 +25,7 @@ In Lesson 0 the cat jerked and paused when you held a key down. Now you build on
 
 | Word | Meaning |
 | --- | --- |
-| **Loop** | Blocks that run again and again. **forever** never stops until you click Stop. |
+| **Loop** | Blocks that run again and again. **forever** ![forever](../../assets/scratch/icon-block-forever.png) never stops until you click Stop. |
 | **Game loop** | The loop that checks the keys and moves things, many times a second. Every game has one. |
 | **Condition** | A yes/no question, like "is the right arrow pressed?". It has pointed ends. |
 | **if … then** | Runs the blocks inside it only when its condition is true. |
@@ -42,7 +42,7 @@ This lesson has no amber or red settings.
 
 ### Where things are
 
-Same places as in [Lesson 0](../s1-meet-scratch/). **Control** (orange) holds **forever** and **if**. **Sensing** (light blue) holds **key (space) pressed?**.
+Same places as in [Lesson 0](../s1-meet-scratch/). **Control** ![Control](../../assets/scratch/icon-cat-control.png) (orange) holds **forever** ![forever](../../assets/scratch/icon-block-forever.png) and **if** ![if < > then](../../assets/scratch/icon-block-if-then.png). **Sensing** ![Sensing](../../assets/scratch/icon-cat-sensing.png) (light blue) holds **key (space) pressed?** ![key (space) pressed?](../../assets/scratch/icon-block-key-pressed.png).
 
 ```brief
 Part 1 · Open and save a copy
@@ -60,7 +60,7 @@ Top and bottom | if y position > 160 → set y to 160 | if < −160 → set y to
 ## Part 1 · Open and save a copy
 
 1. Go to [scratch.mit.edu](https://scratch.mit.edu) and click **Create**.
-2. Choose **File → Load from your computer**, pick `my-first-scratch.sb3` and click **Open**. Your five scripts appear.
+2. Choose **File → Load from your computer** ![File menu](../../assets/scratch/icon-menu-file.png), pick `my-first-scratch.sb3` and click **Open**. Your five scripts appear.
 3. Change the title box to `smooth-moves`. Saving under a new name keeps Lesson 0 safe.
 
 - [ ] Your Lesson 0 scripts are in the code area
@@ -71,31 +71,31 @@ Top and bottom | if y position > 160 → set y to 160 | if < −160 → set y to
 ### 2A · Clear out the old key scripts
 
 1. Hold the right arrow key down. The cat moves once, pauses, then keeps going. That pause is your keyboard's repeat delay. It feels bad in a game.
-2. Drag each of the four **when [ ] key pressed** scripts back onto the block palette. They disappear.
+2. Drag each of the four **when [ ] key pressed** ![when (space) key pressed](../../assets/scratch/icon-block-when-key-pressed.png) scripts back onto the block palette. They disappear.
 3. Keep the **when green flag clicked → go to x: 0 y: 0** script.
 
 ### 2B · Add the loop
 
 | Script | Blocks, top to bottom |
 | --- | --- |
-| Game loop | **when green flag clicked** → **go to x: (0) y: (0)** → **forever** (Control) |
+| Game loop | **when green flag clicked** ![when green flag clicked](../../assets/scratch/icon-block-when-flag-clicked.png) → **go to x: (0) y: (0)** ![go to x: () y: ()](../../assets/scratch/icon-block-go-to-xy.png) → **forever** ![forever](../../assets/scratch/icon-block-forever.png) (Control) |
 
-1. Click **Control** (orange). Drag **forever** under **go to x: 0 y: 0**. It snaps on and opens like a C-shaped mouth.
+1. Click **Control** ![Control](../../assets/scratch/icon-cat-control.png) (orange). Drag **forever** ![forever](../../assets/scratch/icon-block-forever.png) under **go to x: 0 y: 0** ![go to x: () y: ()](../../assets/scratch/icon-block-go-to-xy.png). It snaps on and opens like a C-shaped mouth.
 
 ### 2C · Four if blocks inside the loop
 
 | if … then | Condition (Sensing) | Block inside (Motion) |
 | --- | --- | --- |
-| 1 | **key (right arrow) pressed?** | **change x by** `5` |
-| 2 | **key (left arrow) pressed?** | **change x by** `-5` |
-| 3 | **key (up arrow) pressed?** | **change y by** `5` |
-| 4 | **key (down arrow) pressed?** | **change y by** `-5` |
+| 1 | **key (right arrow) pressed?** ![key (space) pressed?](../../assets/scratch/icon-block-key-pressed.png) | **change x by** ![change x by (10)](../../assets/scratch/icon-block-change-x.png) `5` |
+| 2 | **key (left arrow) pressed?** ![key (space) pressed?](../../assets/scratch/icon-block-key-pressed.png) | **change x by** ![change x by (10)](../../assets/scratch/icon-block-change-x.png) `-5` |
+| 3 | **key (up arrow) pressed?** ![key (space) pressed?](../../assets/scratch/icon-block-key-pressed.png) | **change y by** ![change y by (10)](../../assets/scratch/icon-block-change-y.png) `5` |
+| 4 | **key (down arrow) pressed?** ![key (space) pressed?](../../assets/scratch/icon-block-key-pressed.png) | **change y by** ![change y by (10)](../../assets/scratch/icon-block-change-y.png) `-5` |
 
-1. Drag **if < > then** (Control) inside the **forever** mouth.
-2. Click **Sensing** (light blue). Drag **key (space) pressed?** into the pointed hole of the **if**. The hole fits only pointed blocks. Change **space** to **right arrow**.
-3. Drag **change x by (10)** inside the **if** and type `5`.
-4. Right-click the **if** block and choose **duplicate**. Drop the copy under the first **if**, still inside **forever**. Do this until you have four. Change each one to match the table.
-5. Click the **green flag**, then hold the arrow keys. The cat glides with no pause. Hold two keys to go diagonally.
+1. Drag **if < > then** ![if < > then](../../assets/scratch/icon-block-if-then.png) (Control) inside the **forever** ![forever](../../assets/scratch/icon-block-forever.png) mouth.
+2. Click **Sensing** ![Sensing](../../assets/scratch/icon-cat-sensing.png) (light blue). Drag **key (space) pressed?** ![key (space) pressed?](../../assets/scratch/icon-block-key-pressed.png) into the pointed hole of the **if** ![if < > then](../../assets/scratch/icon-block-if-then.png). The hole fits only pointed blocks. Change **space** to **right arrow**.
+3. Drag **change x by (10)** ![change x by (10)](../../assets/scratch/icon-block-change-x.png) inside the **if** ![if < > then](../../assets/scratch/icon-block-if-then.png) and type `5`.
+4. Right-click the **if** ![if < > then](../../assets/scratch/icon-block-if-then.png) block and choose **duplicate**. Drop the copy under the first **if** ![if < > then](../../assets/scratch/icon-block-if-then.png), still inside **forever** ![forever](../../assets/scratch/icon-block-forever.png). Do this until you have four. Change each one to match the table.
+5. Click the **green flag** ![Green flag](../../assets/scratch/icon-green-flag.png), then hold the arrow keys. The cat glides with no pause. Hold two keys to go diagonally.
 
 The forever loop runs about 30 times a second. Each time round it asks four questions and moves the cat a little. Small steps, many times a second, look smooth. Godot calls this loop `_process`; in Unreal it's **Event Tick**.
 
@@ -106,35 +106,35 @@ The forever loop runs about 30 times a second. Each time round it asks four ques
 
 | if … then | Condition (Operators + Motion) | Block inside |
 | --- | --- | --- |
-| 5 | **(x position) > (`220`)** | **set x to** `220` |
-| 6 | **(x position) < (`-220`)** | **set x to** `-220` |
+| 5 | **(x position) > (`220`)** | **set x to** ![set x to (0)](../../assets/scratch/icon-block-set-x.png) `220` |
+| 6 | **(x position) < (`-220`)** | **set x to** ![set x to (0)](../../assets/scratch/icon-block-set-x.png) `-220` |
 
-1. Add a fifth **if** inside the forever loop, under the other four.
-2. Click **Operators** (green). Drag the **( ) > ( )** block into the if's pointed hole.
-3. Click **Motion**. Scroll to the bottom of the palette and drag the round **x position** block into the left space of **>**. Type `220` in the right space.
-4. Inside the if, put **set x to** and type `220`.
-5. Duplicate it for the left edge, using **( ) < ( )**, `-220` and **set x to** `-220`.
+1. Add a fifth **if** ![if < > then](../../assets/scratch/icon-block-if-then.png) inside the forever loop, under the other four.
+2. Click **Operators** ![Operators](../../assets/scratch/icon-cat-operators.png) (green). Drag the **( ) > ( )** ![( ) > (50)](../../assets/scratch/icon-block-greater-than.png) block into the if's pointed hole.
+3. Click **Motion** ![Motion](../../assets/scratch/icon-cat-motion.png). Scroll to the bottom of the palette and drag the round **x position** ![x position](../../assets/scratch/icon-block-x-position.png) block into the left space of **>**. Type `220` in the right space.
+4. Inside the if, put **set x to** ![set x to (0)](../../assets/scratch/icon-block-set-x.png) and type `220`.
+5. Duplicate it for the left edge, using **( ) < ( )** ![( ) < (50)](../../assets/scratch/icon-block-less-than.png), `-220` and **set x to** ![set x to (0)](../../assets/scratch/icon-block-set-x.png) `-220`.
 6. Click the green flag and hold the right arrow. The cat stops at the edge instead of walking off.
-7. Choose **File → Save to your computer**. Your browser saves `smooth-moves.sb3`.
+7. Choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your browser saves `smooth-moves.sb3`.
 
 - [ ] The cat stops at the left and right edges
 - [ ] **smooth-moves.sb3** is saved in your folder
 
 ## Extra · Finished early?
 
-Optional. Do the same for the top and bottom with **y position**:
+Optional. Do the same for the top and bottom with **y position** ![y position](../../assets/scratch/icon-block-y-position.png):
 
 | Condition | Block inside |
 | --- | --- |
-| **(y position) > (`160`)** | **set y to** `160` |
-| **(y position) < (`-160`)** | **set y to** `-160` |
+| **(y position) > (`160`)** | **set y to** ![set y to (0)](../../assets/scratch/icon-block-set-y.png) `160` |
+| **(y position) < (`-160`)** | **set y to** ![set y to (0)](../../assets/scratch/icon-block-set-y.png) `-160` |
 
 ## Troubleshooting
 
 | Problem | Fix |
 | --- | --- |
 | Nothing moves | Click the green flag first. The loop only starts from the flag. |
-| The cat moves by itself without a key | A **change** block is outside an **if**, straight in the forever loop. Drag it inside its if. |
+| The cat moves by itself without a key | A **change** block is outside an **if** ![if < > then](../../assets/scratch/icon-block-if-then.png), straight in the forever loop. Drag it inside its if. |
 | One arrow goes the wrong way | Check the number: right and up are positive, left and down are negative. |
-| The cat goes through the edge | Check **>** for 220 and **<** for −220, and that the ifs are inside **forever**. |
+| The cat goes through the edge | Check **>** for 220 and **<** for −220, and that the ifs are inside **forever** ![forever](../../assets/scratch/icon-block-forever.png). |
 | The cat is too fast or slow | Change the 5s to 3 (slower) or 8 (faster). Keep all four the same. |
