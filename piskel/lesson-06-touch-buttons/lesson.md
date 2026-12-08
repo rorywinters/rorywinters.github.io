@@ -11,7 +11,7 @@ You draw one 32 × 32 button with an arrow pointing right. Then, instead of draw
 ### About this lesson
 
 - **Learning objective:** We are learning to save time by turning one drawing into several with Flip and Rotate.
-- **Prior knowledge:** [Piskel Lesson 5: Heart and Goal Flag](../lesson-05-heart-and-flag/) (outline from a grid, Stroke + Shift, Paint bucket, Export PNG). From [Piskel Lesson 2](../lesson-02-side-view-runner/#part3): the Transform panel's **Flip horizontally**.
+- **Prior knowledge:** [Piskel Lesson 5: Heart and Goal Flag](../lesson-05-heart-and-flag/) (outline from a grid, Stroke + Shift, Paint bucket, Export PNG). From [Piskel Lesson 2](../lesson-02-side-view-runner/#part3): the Transform panel's **Flip horizontally** ![Flip horizontally: a triangle and its mirror image](../../assets/piskel/icon-flip-horizontally.png).
 - **File you need:** none. You start with a new sprite.
 - **Time:** about half a class period.
 
@@ -134,7 +134,7 @@ Play button | Right button + Pen #FFFFFF border ring inside the outline
 
 ## Part 4 · The left button
 
-The Transform panel's **Flip horizontally** mirrors the frame left to right, the same button you used in [Piskel Lesson 2, step 3B](../lesson-02-side-view-runner/#part3).
+The Transform panel's **Flip horizontally** ![Flip horizontally: a triangle and its mirror image](../../assets/piskel/icon-flip-horizontally.png) mirrors the frame left to right, the same button you used in [Piskel Lesson 2, step 3B](../lesson-02-side-view-runner/#part3).
 
 @figure ../../assets/piskel/flip-horizontally-tooltip.png Flip horizontally, the first button in the Transform panel. Click it with no keys held.
 
@@ -152,7 +152,7 @@ The jump button points **up**. A right-pointing arrow turned a quarter turn coun
 
 ### 5A · Back to right
 
-1. Click **Flip horizontally** again. The arrow points right again.
+1. Click **Flip horizontally** ![Flip horizontally: a triangle and its mirror image](../../assets/piskel/icon-flip-horizontally.png) again. The arrow points right again.
 
 ### 5B · Rotate to point up
 

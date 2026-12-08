@@ -594,14 +594,454 @@
   ]
  },
  {
-  "file": "shots/asset-browser.png",
-  "label": "The Asset Browser: Source drop-down, up arrow, settings gear and search box; free asset packs listed on the left and the open pack's files on the right",
-  "where": "Bottom panel, under the layout",
-  "shows": "Source: Store free bundled assets",
-  "version": "Construct 3 r506.4",
+  "file": "shots/add-behavior-platform.png",
+  "label": "Add behavior window with Platform picked; the line at the bottom says what it does",
+  "where": "Opens from Add new behavior",
+  "shows": "Platform: Jump and run along platforms",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": [
+   "construct3/platformer-outside-assets/",
+   "construct3/platformer/"
+  ]
+ },
+ {
+  "file": "shots/add-condition-8direction.png",
+  "label": "Add condition window for the right paddle, showing the 8Direction conditions (Allows sliding, Compare speed, Is enabled, Is moving) and the Animations conditions",
+  "where": "Event sheet → Add event → double-click PaddleRight",
+  "shows": "8Direction group",
+  "version": "Construct 3 (Nov 2026)",
   "added": "2026-12-08",
   "label_from": "rory-chat",
   "used_in": []
+ },
+ {
+  "file": "shots/add-condition-pick-keyboard.png",
+  "label": "Add condition window with Keyboard picked",
+  "where": "Event sheet → Add event",
+  "shows": "System, block, ground, Keyboard, log",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/add-condition-pick-system.png",
+  "label": "Add condition window with System (blue gear) picked",
+  "where": "Event sheet → Add event",
+  "shows": "System first in the list",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/animation-actions-set-frame.png",
+  "label": "Player Animations actions with Set frame picked",
+  "where": "Add action → double-click Player → Animations group",
+  "shows": "Set frame",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/animation-actions-start.png",
+  "label": "Player Animations actions with Start picked",
+  "where": "Add action → double-click Player → Animations group",
+  "shows": "Start",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/animation-actions-stop.png",
+  "label": "Player Animations actions with Stop picked",
+  "where": "Add action → double-click Player → Animations group",
+  "shows": "Stop",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/animation-frames-32px.png",
+  "label": "The five alien poses ready to import, numbered 0 to 4, each 32x32",
+  "where": "Bottom of the From Sheet window",
+  "shows": "5 frames, 32x32",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/animation-preview-green-alien.png",
+  "label": "Preview - Animation 1 window playing the alien, with the Restart button",
+  "where": "Opens from the Preview animation (play) button in the Animations Editor",
+  "shows": "",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/animation-properties-loop.png",
+  "label": "Animation Properties with Loop picked (click Animation 1 to see these)",
+  "where": "Right side of the Animations Editor",
+  "shows": "Speed 0, Loop off",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/animation-properties-speed-0-no-loop.png",
+  "label": "Animation Properties with Speed 0 and Loop off (holds the first pose)",
+  "where": "Right side of the Animations Editor (click Animation 1)",
+  "shows": "Speed 0, Loop off",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/animation-properties-speed-8-loop.png",
+  "label": "Animations list and Animation Properties with Speed 8 and Loop ticked (plays the poses over and over)",
+  "where": "Right side of the Animations Editor (click Animation 1)",
+  "shows": "Speed 8, Loop on",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/animations-editor-green-robot.png",
+  "label": "Animations Editor with a green robot drawn on the frame and the Pencil tool picked",
+  "where": "Animations Editor",
+  "shows": "Size 1, Hardness 1, Opacity 1",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/animations-editor-paddle.png",
+  "label": "The Animations Editor open for the paddle sprite: colours on the left, drawing area in the middle, Animations list on the right",
+  "where": "Opens over the whole window after inserting a Sprite",
+  "shows": "Animation 1, 1 frame",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/animations-editor-palette-and-canvas.png",
+  "label": "Close-up of the Animations Editor: palette swatches, primary and secondary colours, tools and a white square drawing",
+  "where": "Left side and middle of the Animations Editor",
+  "shows": "Rectangle tool picked",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/animations-editor-platform-rectangle.png",
+  "label": "Animations Editor drawing the platform: a green filled rectangle with a brown border",
+  "where": "Animations Editor",
+  "shows": "Fill and Border ticked",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/animations-editor-player-32px.png",
+  "label": "Animations Editor for the Player after resizing the frame to 32 x 32 (a tiny square in the middle)",
+  "where": "Animations Editor",
+  "shows": "Size 32 x 32",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/animations-editor-player-blank.png",
+  "label": "Animations Editor for the Player with a blank 250 x 250 frame",
+  "where": "Opens after Insert",
+  "shows": "Size 250 x 250",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/animations-editor-six-frames.png",
+  "label": "Animations Editor after importing: 6 frames, with the empty starting frame still at 0",
+  "where": "Frames panel, bottom middle",
+  "shows": "Animation 1 Frames (6)",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/appearance-actions-set-mirrored.png",
+  "label": "Sprite Appearance actions with Set mirrored picked (Set flipped turns it upside down instead)",
+  "where": "Add action → double-click Player → Appearance group",
+  "shows": "Set mirrored",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/appearance-background-color-2.png",
+  "label": "Layer Appearance: Transparent unticked, Background color sky blue",
+  "where": "Properties Bar after clicking the layer",
+  "shows": "135, 206, 235 (87CEEB)",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/appearance-background-color.png",
+  "label": "Layer Appearance settings: Transparent unticked and Background color sky blue",
+  "where": "Properties Bar after clicking the layer",
+  "shows": "Background color 135, 206, 235 (87CEEB)",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/asset-browser.png",
+  "label": "Asset Browser with the free bundled asset packs on the left and files on the right",
+  "where": "Bottom middle panel",
+  "shows": "Store free bundled assets",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/colour-swatch-red-rgb.png",
+  "label": "Colour squares in the Animations Editor with red picked, and the Red, Green, Blue, Alpha boxes; RGB - HSL - HEX links switch the boxes",
+  "where": "Left side of the Animations Editor, under the colour palette",
+  "shows": "Red 255, Green 0, Blue 0 (E02020 is the site red)",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/common-properties-position.png",
+  "label": "Common properties of the Player: Position, Size, Angle, Opacity, Layer",
+  "where": "Properties Bar after clicking the Player",
+  "shows": "Position 160, 500, Size 64 x 64",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/compare-y-condition.png",
+  "label": "Compare Y condition in the Player's conditions list",
+  "where": "Add condition → double-click Player",
+  "shows": "Compare Y",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/compare-y-parameters.png",
+  "label": "Parameters for Player: Compare Y, set to Greater than 800 (the player fell off the bottom)",
+  "where": "Opens after picking Compare Y",
+  "shows": "Greater than, 800",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/create-new-object-type-keyboard.png",
+  "label": "Create new object type window, Input group: Gamepad, Keyboard (picked), Mouse, Touch",
+  "where": "Double-click an empty part of the layout",
+  "shows": "Keyboard picked",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/create-new-object-type-platform.png",
+  "label": "Create new object type window with Sprite picked and the name Platform typed",
+  "where": "Double-click an empty part of the layout",
+  "shows": "Name: Platform",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/create-new-object-type-sprite.png",
+  "label": "Create new object type window with Sprite picked (General group)",
+  "where": "Opens when you double-click an empty part of the layout",
+  "shows": "Name: Sprite",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/display-properties-trilinear.png",
+  "label": "Project Display properties with Sampling set to Trilinear (blurry pixel art)",
+  "where": "Properties Bar after clicking the project name",
+  "shows": "Viewport 1280 x 720, Sampling Trilinear",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/display-sampling-nearest.png",
+  "label": "Project Display properties with Sampling set to Nearest (sharp pixel art)",
+  "where": "Properties Bar after clicking the project name",
+  "shows": "Sampling Nearest",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/editor-pong-layout.png",
+  "label": "Whole Construct 3 editor for Pong with the Asset Browser open at the bottom",
+  "where": "Whole window",
+  "shows": "Store free bundled assets",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/event-sheet-player-animation-events.png",
+  "label": "Event sheet: Player Y > 800 reset, Platform is moving → stop and set frame 0, Else → start animation",
+  "where": "Event sheet 1 tab",
+  "shows": "3 events",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/event-sheet-player-fall-reset.png",
+  "label": "Event sheet: when Player Y is more than 800, set size and Platform vector Y to 0",
+  "where": "Event sheet 1 tab",
+  "shows": "Y > 800",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/frame-properties.png",
+  "label": "Frame Properties panel (shows while a frame is picked)",
+  "where": "Right side of the Animations Editor, under Animations",
+  "shows": "Index 0, Duration 1",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": [
+   "construct3/platformer-outside-assets/"
+  ]
+ },
+ {
+  "file": "shots/frames-right-click-menu.png",
+  "label": "Right-click menu in the Animation Frames panel: Add Frame, Duplicate Last, Reverse Frames, Cut, Copy, Paste, Import Frames, Thumbnail Size",
+  "where": "Right-click an empty spot in the Frames panel (bottom middle of the Animations Editor)",
+  "shows": "",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/free-edition-events-remaining.png",
+  "label": "Notice that pops up in the free edition of Construct 3: you can use up to 50 events in a project",
+  "where": "Middle of the event sheet",
+  "shows": "You have 49 events remaining",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/import-frames-button.png",
+  "label": "Import frames and Cancel buttons",
+  "where": "Bottom-right of the From Sheet window",
+  "shows": "",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": [
+   "construct3/platformer-outside-assets/"
+  ]
+ },
+ {
+  "file": "shots/import-frames-from-files.png",
+  "label": "Import Frames menu opened, with From Files lit up",
+  "where": "Right-click the Frames panel → Import Frames",
+  "shows": "From Files / From Sheet",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/import-frames-from-sheet.png",
+  "label": "Import Frames menu opened, with From Sheet lit up (use this for a sprite strip)",
+  "where": "Right-click the Frames panel → Import Frames",
+  "shows": "From Sheet",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/import-sheet-columns-closeup.png",
+  "label": "Close-up of the + and grid buttons and Columns box, with the five alien poses picked",
+  "where": "Top-left of the From Sheet window",
+  "shows": "Columns 5",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/import-sheet-columns-rows.png",
+  "label": "Bar at the top of the From Sheet window: Add selected (+), Add all frames (grid), Columns, Rows, Width, Height, Order",
+  "where": "Top of the From Sheet window",
+  "shows": "Columns 5, Rows 1, Width 32, Height 32, Left to right",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/keyboard-key-is-down.png",
+  "label": "Keyboard conditions: Key is down (picked) and On any key pressed (green arrow = trigger)",
+  "where": "Add condition → double-click Keyboard",
+  "shows": "",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": [
+   "construct3/face-the-way-you-run/",
+   "construct3/platformer/"
+  ]
  },
  {
   "file": "shots/layer-appearance-transparent-off-sky-blue.png",
@@ -635,11 +1075,51 @@
   ]
  },
  {
+  "file": "shots/layers-bar.png",
+  "label": "Layers Bar with Layer 0 visible (tick) and locked (padlock)",
+  "where": "Bottom-right panel",
+  "shows": "Layer 0",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/layers-panel.png",
+  "label": "Layers Bar with the tick box (visible) and padlock (lock) beside Layer 0",
+  "where": "Bottom-right panel",
+  "shows": "Layer 0",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/layout-platform-level-player.png",
+  "label": "Platformer level: grey blocks, grass ground, logs and the Player selected",
+  "where": "Layout 1 tab",
+  "shows": "",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/layout-properties-size.png",
+  "label": "Properties Bar for the layout: Name Layout 1, Event sheet 1, Size opened to Width and Height",
+  "where": "Left panel (click an empty part of the layout first)",
+  "shows": "Width 1280, Height 720",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
   "file": "shots/layout-properties.png",
-  "label": "Layout properties in the Properties Bar (click Layout 1 in the Project Bar first): Name, Event sheet, Size, Unbounded scrolling, Sampling, Projection, Effects and the Editor grid settings",
-  "where": "Left panel",
-  "shows": "Size 2560 x 1440 (do not use for a step with a different size)",
-  "version": "Construct 3 r506.4",
+  "label": "Properties Bar for a layout: Size, Sampling, Projection, Effects and Editor grid settings",
+  "where": "Left panel (click an empty part of the layout)",
+  "shows": "Size 2560 x 1440",
+  "version": "Construct 3 (Nov 2026)",
   "added": "2026-12-08",
   "label_from": "rory-chat",
   "used_in": [
@@ -690,6 +1170,36 @@
   ]
  },
  {
+  "file": "shots/movement-behaviour-icons.png",
+  "label": "The Movements group of behaviors with their icons: 8 Direction, Bullet, Car, Custom, Follow, Move To, Orbit, Pathfinding, Physics, Platform",
+  "where": "Add behavior window",
+  "shows": "10 movement behaviors",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/new-object-name-player.png",
+  "label": "Bottom of the Create new object type window: Name box with Player typed in, and the Insert button",
+  "where": "Bottom of the window",
+  "shows": "Name: Player",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/palette-swatches.png",
+  "label": "Palette swatches in the Animations Editor with black, red and white saved",
+  "where": "Left side of the Animations Editor",
+  "shows": "Swatches 50",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
   "file": "shots/panel-locations.png",
   "label": "Labelled map of the Construct 3 editor: a coloured box and name on each panel (Properties Bar, main toolbar, Layout 1 and Event sheet 1 tabs, Layout, Asset Browser, Project Bar, Layers Bar)",
   "where": "Whole window",
@@ -727,11 +1237,164 @@
   ]
  },
  {
+  "file": "shots/pick-object-for-condition.png",
+  "label": "Add condition window: pick an object (System, block, ground, log, Player)",
+  "where": "Event sheet → Add event",
+  "shows": "Player picked",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/platform-behaviors-dialog-empty.png",
+  "label": "The object's Behaviors window before any behavior is added, with the Add new behavior link",
+  "where": "Opens from Properties Bar → Behaviors → Add / edit",
+  "shows": "No behaviors yet",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/platform-conditions-is-moving.png",
+  "label": "Player Platform conditions with Is moving picked",
+  "where": "Add condition → double-click Player → Platform group",
+  "shows": "Compare speed ... Is on floor",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/platformer-full-window-events-remaining.png",
+  "label": "Whole Construct 3 window with the event sheet and the free edition events-remaining notice",
+  "where": "Whole window",
+  "shows": "You have 49 events remaining",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/platformer-layout-ground-sprite.png",
+  "label": "Whole Construct 3 window with a new, small ground sprite dropped onto the big empty layout",
+  "where": "Whole window",
+  "shows": "Layout 2560 x 1440",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/platformer-layout-platform-behavior.png",
+  "label": "Whole Construct 3 window for the platformer: steps of blocks in the layout and the Player's Platform behavior settings in the Properties Bar",
+  "where": "Whole window",
+  "shows": "Max speed 330, Jump strength 650, Gravity 1500",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/platformer-level-platform-selected.png",
+  "label": "Platformer level in the layout with the top-right platform selected",
+  "where": "Layout 1 tab, middle of the screen",
+  "shows": "Sky blue background",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/platformer-level-player-selected.png",
+  "label": "Platformer level in the layout with the small alien Player selected",
+  "where": "Layout 1 tab",
+  "shows": "Player bottom left",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/platformer-preview-tall-player.png",
+  "label": "Preview showing the bug: the player stretched very tall after Set size was used instead of Set position",
+  "where": "Preview tab",
+  "shows": "Wrong result",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/player-behaviors-platform.png",
+  "label": "Player behaviors window with Platform added",
+  "where": "Properties Bar → Behaviors → Add / edit",
+  "shows": "Name Platform, Type Platform",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": [
+   "construct3/platformer-outside-assets/",
+   "construct3/platformer/"
+  ]
+ },
+ {
+  "file": "shots/player-sprite-selected-zoomed.png",
+  "label": "The alien Player sprite selected in the layout, zoomed in, showing its square handles",
+  "where": "Layout 1 tab",
+  "shows": "Sharp pixels",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
   "file": "shots/pong-editor-asset-browser.png",
   "label": "The whole Construct 3 editor with a project open: Properties Bar on the left, Layout 1 and Event sheet 1 tabs at the top, the layout in the middle, the Asset Browser along the bottom, the Project Bar top right and the Layers Bar bottom right",
   "where": "Whole window",
   "shows": "Pong project, Layout 1 open, 2D/3D/eye buttons, Asset Browser showing Store free bundled assets",
   "version": "Construct 3 r506.4",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/pong-event-sheet-closeup.png",
+  "label": "Close-up of the Pong events: paddles move with 8Direction \"Simulate pressing Up/Down\", and the ball bounces off each paddle and speeds up",
+  "where": "Event sheet 1 tab",
+  "shows": "Ball.Bullet.Speed + 25",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/pong-event-sheet.png",
+  "label": "The whole Construct 3 window with the Pong event sheet open: score variables, paddle movement and ball bounce events",
+  "where": "Event sheet 1 tab, middle of the screen",
+  "shows": "6 events",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/pong-layout-properties.png",
+  "label": "The whole Construct 3 window for the Pong game: empty black layout in the middle, Properties Bar on the left, Project Bar top right, Layers Bar bottom right",
+  "where": "Whole window",
+  "shows": "Layout 1, size 1280 x 720",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/project-bar-added-keyboard.png",
+  "label": "Pop-up \"Added 'Keyboard'\" beside the Project Bar; Keyboard shows in italics under Object types",
+  "where": "Top-right panel",
+  "shows": "",
+  "version": "Construct 3 (Nov 2026)",
   "added": "2026-12-08",
   "label_from": "rory-chat",
   "used_in": []
@@ -747,11 +1410,173 @@
   "used_in": []
  },
  {
+  "file": "shots/project-bar-object-types-player.png",
+  "label": "Project Bar Object types list: block, ground, Keyboard, log, Player, runner",
+  "where": "Top-right panel",
+  "shows": "",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/project-bar-object-types.png",
+  "label": "Project Bar showing Layouts, Event sheets and Object types with Platform and Player",
+  "where": "Top-right panel",
+  "shows": "Platform, Player",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": [
+   "construct3/platformer/"
+  ]
+ },
+ {
+  "file": "shots/project-bar-platformer-layouts.png",
+  "label": "Project Bar opened to Platformer → Layouts → Layout 1 (green window icon)",
+  "where": "Top-right panel",
+  "shows": "Layout 1",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/project-bar.png",
+  "label": "Project Bar for Pong with every folder open: Layouts, Event sheets, Scripts, Object types, Families, Timelines, Flowcharts, 3D models, Sounds, Music, Videos, Fonts, Icons & screenshots, Files",
+  "where": "Top-right panel",
+  "shows": "",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/properties-behaviors-add-edit.png",
+  "label": "Properties Bar Behaviors section with the Add / edit Behaviors link",
+  "where": "Left panel, after clicking the object",
+  "shows": "Behaviors: Add / edit",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/set-mirrored-parameters.png",
+  "label": "Parameters for Player: Set mirrored with the State dropdown",
+  "where": "Add action → Player → Appearance → Set mirrored",
+  "shows": "State: Not mirrored",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/set-position-parameters.png",
+  "label": "Parameters for Player: Set position with X and Y boxes",
+  "where": "Opens after picking Set position",
+  "shows": "X 160, Y 500",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/set-size-parameters.png",
+  "label": "Parameters for Player: Set size (this was the wrong action: it stretched the player)",
+  "where": "Opens after picking Set size",
+  "shows": "Width 160, Height 500",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/set-vector-y-action.png",
+  "label": "Platform Set vector Y action (stops the fall speed)",
+  "where": "Add action → Player → Platform group",
+  "shows": "Set vector Y",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/size-1280x720.png",
+  "label": "Layout Size opened into Width and Height",
+  "where": "Properties Bar → Size (click the arrow)",
+  "shows": "Width 1280, Height 720",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/size-2560x1440.png",
+  "label": "Layout Size opened into Width and Height (the default for a new project)",
+  "where": "Properties Bar → Size",
+  "shows": "Width 2560, Height 1440",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/size-640x360.png",
+  "label": "Layout Size opened into Width and Height",
+  "where": "Properties Bar → Size",
+  "shows": "Width 640, Height 360",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/size-position-actions.png",
+  "label": "Size & Position actions for the Player, with Set position lit up",
+  "where": "Add action → double-click Player",
+  "shows": "Move at angle, Move forward, Set height, Set position",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
   "file": "shots/start-page.png",
-  "label": "Construct 3 Start page: Menu, Save, Undo, Redo and Preview along the top; NEW and OPEN buttons; Recent projects on the left; Learn, Participate and Explore tiles",
-  "where": "Whole window when Construct 3 opens (editor.construct.net)",
-  "shows": "Recent projects pong2a.c3p and PongVersion1.c3p; Free edition; r506.4",
-  "version": "Construct 3 r506.4",
+  "label": "Construct 3 start page: New and Open buttons, recent projects, Beginner's guide, Manual, Tutorials, Arcade and more",
+  "where": "First screen at editor.construct.net",
+  "shows": "",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/system-conditions-else.png",
+  "label": "System Special conditions with Else picked",
+  "where": "Add condition → double-click System",
+  "shows": "Else, Is in preview, Trigger once while true",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/system-conditions-trigger-once.png",
+  "label": "System Special conditions with Trigger once while true picked",
+  "where": "Add condition → double-click System",
+  "shows": "",
+  "version": "Construct 3 (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/zoom-pointer-status.png",
+  "label": "Status bar at the bottom of the Animations Editor: zoom level and which pixel the mouse is over",
+  "where": "Bottom-left of the Animations Editor",
+  "shows": "800%, Pointer 13, 17",
+  "version": "Construct 3 (Nov 2026)",
   "added": "2026-12-08",
   "label_from": "rory-chat",
   "used_in": []

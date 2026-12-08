@@ -210,7 +210,7 @@ Quick notes: walls alternate, one hanging from the top border, the next standing
 
 Quick notes: 40, 40 is the middle of tile (2, 2). Set angle turns the rover to face the way it drives, so the headlight leads.
 
-1. Double-click an empty floor spot → **Sprite** → Name **Rover** → **Insert** → click the layout. In the Animations Editor, click **Load an image from a file** (folder icon) → **rover.png**. Close the editor.
+1. Double-click an empty floor spot → **Sprite** ![Sprite object: a blue space invader](../../assets/construct3/icon-sprite.png) → Name **Rover** → **Insert** → click the layout. In the Animations Editor, click **Load an image from a file** (folder icon) → **rover.png**. Close the editor.
 2. Type **Position 40, 40** and **Size 16, 16**. The rover sits in the top-left corridor.
 3. **Behaviors** → **Add new behavior** → **8 Direction** ![8 Direction icon](../../assets/construct3/icon-8-direction.png) (Movements group) → **Add**. Close the window.
 4. In the Properties Bar under **8 Direction** ![8 Direction icon](../../assets/construct3/icon-8-direction.png), type **100** in **Max speed**, set **Directions** to **4 directions**, and **Set angle** to **90-degree intervals**.
@@ -228,7 +228,7 @@ Quick notes: 40, 40 is the middle of tile (2, 2). Set angle turns the rover to f
 | Coin (Sprite, From Sheet) | 600, 296 | 16, 16 | Columns 4 · 16 × 16 · delete frame 0 · Speed 8 · Loop |
 | WinText (Text) | 200, 150 | 240, 60 | Text empty · font size 24 · Horizontal alignment Center |
 
-1. Insert a **Sprite** named **Coin** and import **coin.png** with **Import Frames → From Sheet**, Columns **4**, 16 × 16, as in [Lesson 5, step 2A](../collect-coins/#part2). Delete the empty frame 0, then **Animation 1**: Speed **8**, Loop on. Close the editor.
+1. Insert a **Sprite** ![Sprite object: a blue space invader](../../assets/construct3/icon-sprite.png) named **Coin** and import **coin.png** with **Import Frames → From Sheet**, Columns **4**, 16 × 16, as in [Lesson 5, step 2A](../collect-coins/#part2). Delete the empty frame 0, then **Animation 1**: Speed **8**, Loop on. Close the editor.
 2. Type **Position 600, 296** and **Size 16, 16**. The coin spins in the bottom-right corridor, at tile (37, 18).
 3. Insert a **Text** named **WinText**. Type **Position 200, 150**, **Size 240, 60**, delete any words in **Text** so it's empty, font size **24**, and **Horizontal alignment Center**.
 

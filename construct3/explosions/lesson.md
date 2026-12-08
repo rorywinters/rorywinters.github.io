@@ -5,7 +5,7 @@ foldintro: yes
 demolink: ../demos/space-shooter/
 blurb: When a laser breaks a rock, a burst of sparks flies out with a Particles object and a small "+1" floats up and fades away with the Fade behaviour. About one class period.
 ---
-Breaking a rock should feel good. You add a **Particles** object that throws out a one-time burst of your Piskel sparks, and a **+1** text that drifts up and fades out. Both are spawned by the rock in the laser-hits-rock event you already have, so the game still has 5 events. These steps are for Construct 3 in the browser ([editor.construct.net](https://editor.construct.net/)).
+Breaking a rock should feel good. You add a **Particles** ![Particles object: a cluster of dots](../../assets/construct3/icon-particles.png) object that throws out a one-time burst of your Piskel sparks, and a **+1** text that drifts up and fades out. Both are spawned by the rock in the laser-hits-rock event you already have, so the game still has 5 events. These steps are for Construct 3 in the browser ([editor.construct.net](https://editor.construct.net/)).
 
 @figure ../../piskel/lesson-10-rock-spark/img/spark-big.png The spark you bring in. Particles scatters dozens of copies of it.
 
@@ -30,7 +30,7 @@ Breaking a rock should feel good. You add a **Particles** object that throws out
 
 | Word | Meaning |
 | --- | --- |
-| **Particles** | An object that throws out many tiny copies of one picture, for sparks, smoke or rain. |
+| **Particles** ![Particles object: a cluster of dots](../../assets/construct3/icon-particles.png) | An object that throws out many tiny copies of one picture, for sparks, smoke or rain. |
 | **One-shot** | A Particles type that makes one burst, then removes itself. |
 | **Spray cone** | How wide the particles spread, in degrees. 360 sprays in every direction. |
 | **Fade** | A behaviour that fades an object out (and in) over a few seconds, then can destroy it. |
@@ -98,7 +98,7 @@ Leave the other Particles settings as they are.
 
 Quick notes: one burst of 30 sparks, 8 pixels each (the 4 × 4 spark doubled), flying out in every direction at 150 pixels a second and fading over 0.6 seconds.
 
-1. Double-click the layout → **Particles** (under **General**, or search **Particles**) → Name **Sparks** → **Insert** → click the layout. A Particles object appears, spraying a default picture.
+1. Double-click the layout → **Particles** ![Particles object: a cluster of dots](../../assets/construct3/icon-particles.png) (under **General**, or search **Particles** ![Particles object: a cluster of dots](../../assets/construct3/icon-particles.png)) → Name **Sparks** → **Insert** → click the layout. A Particles object appears, spraying a default picture.
 2. In the **Properties Bar**, find **Image** and click it. The image editor opens. Click **Load an image from a file** (folder icon) → **spark.png**. Close the editor.
 3. Set **Type** to **One-shot**, then type **Rate 30**, **Spray cone 360**, **Speed 150**, **Size 8** and **Timeout 0.6**.
 4. Type **Position -100, -100** for Sparks. It moves outside the layout as the pattern: at the start it bursts once where nobody sees it.

@@ -81,7 +81,7 @@ Reset best | Title: Text ResetText 1040, 660 · 220 × 40 · font 20 | Touch On 
 
 ### 2A · The Local Storage object
 
-1. Click the **Title** tab. Double-click the layout → **Local Storage** (in the **Data & storage** group, or type **Local** in the Search box) → **Insert**. Nothing appears on the layout. **LocalStorage** shows under **Object types**.
+1. Click the **Title** tab. Double-click the layout → **Local Storage** (in the **Data & storage** group, or type **Local** in the Search box) → **Insert**. Nothing appears on the layout. **LocalStorage** ![Local storage object: a blue box with a lid](../../assets/construct3/icon-local-storage.png) shows under **Object types**.
 
 ### 2B · The BestText object
 
@@ -95,7 +95,7 @@ Reset best | Title: Text ResetText 1040, 660 · 220 × 40 · font 20 | Touch On 
 1. On the **Title** layout, double-click → **Text** → Name **BestText** → **Insert** → click the layout.
 2. Type **Position 440, 560**, **Size 400, 60**, `Best: 0` in **Text**, and **36** in the font size box under **Font**. **Best: 0** shows under the Play button.
 
-- [ ] **LocalStorage** is under Object types
+- [ ] **LocalStorage** ![Local storage object: a blue box with a lid](../../assets/construct3/icon-local-storage.png) is under Object types
 - [ ] **Best: 0** shows under the Play button on the Title layout
 
 ## Part 3 · Load the best score
@@ -108,7 +108,7 @@ Local Storage doesn't answer straight away, so this is done in two steps: **ask*
 
 1. Double-click **Title sheet** under **Event sheets** in the Project Bar.
 2. **Add event** → **System** ![System icon: a blue gear](../../assets/construct3/icon-system.png) → **On start of layout** ![Trigger: green arrow](../../assets/construct3/icon-trigger.png).
-3. **Add action** → **LocalStorage** → **Get item**. In **Key**, type `"best"` (with the quotes). Click **Done**.
+3. **Add action** → **LocalStorage** ![Local storage object: a blue box with a lid](../../assets/construct3/icon-local-storage.png) → **Get item**. In **Key**, type `"best"` (with the quotes). Click **Done**.
 
 - [ ] Title sheet has **On start of layout → LocalStorage Get item "best"**
 
@@ -123,8 +123,8 @@ When the title opens after a game, **Score** still holds that game's coins (it's
 | New | LocalStorage → **On item get** → Key `"best"` ![Trigger: green arrow](../../assets/construct3/icon-trigger.png) | LocalStorage → **Set item** → Key `"best"`, Value `max(Score, LocalStorage.ItemValue)` |
 | | | BestText → **Set text** → `"Best: " & max(Score, LocalStorage.ItemValue)` |
 
-1. **Add event** → **LocalStorage** → **On item get**. Key: `"best"`. **Done**.
-2. **Add action** → **LocalStorage** → **Set item**. Key: `"best"`. Value: `max(Score, LocalStorage.ItemValue)`. **Done**.
+1. **Add event** → **LocalStorage** ![Local storage object: a blue box with a lid](../../assets/construct3/icon-local-storage.png) → **On item get**. Key: `"best"`. **Done**.
+2. **Add action** → **LocalStorage** ![Local storage object: a blue box with a lid](../../assets/construct3/icon-local-storage.png) → **Set item**. Key: `"best"`. Value: `max(Score, LocalStorage.ItemValue)`. **Done**.
 3. **Add action** → **BestText** → **Set text**: `"Best: " & max(Score, LocalStorage.ItemValue)`. **Done**.
 
 ### 4B · Nothing saved yet
@@ -134,8 +134,8 @@ When the title opens after a game, **Score** still holds that game's coins (it's
 | New | LocalStorage → **On item missing** → Key `"best"` ![Trigger: green arrow](../../assets/construct3/icon-trigger.png) | LocalStorage → **Set item** → Key `"best"`, Value `Score` |
 | | | BestText → **Set text** → `"Best: " & Score` |
 
-1. **Add event** → **LocalStorage** → **On item missing**. Key: `"best"`. **Done**.
-2. **Add action** → **LocalStorage** → **Set item**. Key: `"best"`. Value: `Score`. **Done**.
+1. **Add event** → **LocalStorage** ![Local storage object: a blue box with a lid](../../assets/construct3/icon-local-storage.png) → **On item missing**. Key: `"best"`. **Done**.
+2. **Add action** → **LocalStorage** ![Local storage object: a blue box with a lid](../../assets/construct3/icon-local-storage.png) → **Set item**. Key: `"best"`. Value: `Score`. **Done**.
 3. **Add action** → **BestText** → **Set text**: `"Best: " & Score`. **Done**.
 
 ### 4C · Test it
@@ -164,7 +164,7 @@ When the title opens after a game, **Score** still holds that game's coins (it's
 Optional. A way to clear the best score, for testing.
 
 1. On the **Title** layout, insert a **Text** named **ResetText**: **Position 1040, 660**, **Size 220, 40**, Text `reset best`, font size **20**.
-2. On **Title sheet**, **Add event** → **Touch** → **On tap object** → **ResetText**. Actions: **LocalStorage → Set item** Key `"best"`, Value `0`; then **BestText → Set text** `"Best: 0"`.
+2. On **Title sheet**, **Add event** → **Touch** ![Touch object: a pointing finger](../../assets/construct3/icon-touch.png) → **On tap object** → **ResetText**. Actions: **LocalStorage → Set item** Key `"best"`, Value `0`; then **BestText → Set text** `"Best: 0"`.
 3. Preview and tap **reset best**. The title shows **Best: 0**.
 
 ## Troubleshooting

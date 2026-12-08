@@ -26,7 +26,7 @@ A 32 × 32 runner with a red cap and a yellow backpack. Frame 1 faces right. Fra
 | --- | --- |
 | **Side view** | Seeing a character from the side, so it faces left or right. |
 | **Symmetrical** | The same on both sides. The Jumping Alien is; the runner is not. |
-| **Flip horizontally** | Turn a picture left to right, like a mirror. |
+| **Flip horizontally** ![Flip horizontally: a triangle and its mirror image](../../assets/piskel/icon-flip-horizontally.png) | Turn a picture left to right, like a mirror. |
 
 ### Tools and notes
 
@@ -67,7 +67,7 @@ You start with an empty 32 × 32 canvas with a grid on it, so every pixel is eas
 | **Colour squares** (primary and secondary) | Far left, under the tools |
 | **Frames** column and **Add new frame** button | Left side, between the tools and the canvas |
 | **Canvas** (where you draw) | Middle of the screen |
-| **Preview** window, its speed slider and the quick **#** grid button | Top-right corner. The # button stays hidden until you move the mouse to the top of the Preview window, under Create Sprite. |
+| **Preview** window, its speed slider and the quick **#** ![Grid on/off button: a yellow #](../../assets/piskel/icon-grid-toggle.png) grid button | Top-right corner. The # button stays hidden until you move the mouse to the top of the Preview window, under Create Sprite. |
 | **Settings** ![Settings icon: a gear](../../assets/piskel/icon-settings.png) (gear) and its **Grid** tab | Strip of icons on the far right edge. Background (Misc tab), grid colour and turning the grid on (Grid tab) are set here. |
 | **Mouse position** (yellow numbers) | Bottom-right, under the Palettes panel. Shows column:row of the pixel under the mouse, counting from 0. |
 | **Resize** ![Resize icon](../../assets/piskel/icon-resize.png), **Save** ![Save icon: a floppy disk](../../assets/piskel/icon-save.png), **Export** ![Export icon](../../assets/piskel/icon-export.png), **Import** buttons | A strip of icons down the far right edge |
@@ -103,7 +103,7 @@ Hold your mouse over any icon and its name pops up. Piskel has no hidden panels 
 | Grid spacing | First square (a line around every pixel) |
 | Grid color | Pink (bottom row, fourth square), or any bright colour that is not one of your runner's colours. |
 
-4. **Quick on/off button.** Once the grid is set up, you can hide or show it without opening Settings. Move your mouse to the top of the **Preview** window (top-right corner, just under the **Create Sprite** button). Three small buttons appear. They stay hidden until the mouse is over them. The middle one, **#**, turns the grid off and on. Click it twice to try it, and leave the grid on.
+4. **Quick on/off button.** Once the grid is set up, you can hide or show it without opening Settings. Move your mouse to the top of the **Preview** window (top-right corner, just under the **Create Sprite** button). Three small buttons appear. They stay hidden until the mouse is over them. The middle one, **#** ![Grid on/off button: a yellow #](../../assets/piskel/icon-grid-toggle.png), turns the grid off and on. Click it twice to try it, and leave the grid on.
 
 ![Three buttons above the Preview window, under Create Sprite: 1x, a grid symbol, and an arrow](../../assets/piskel/preview-buttons.png)
 
@@ -221,7 +221,7 @@ Frame 2 looks exactly like frame 1 for now. That's expected.
 
 1. Check **frame 2** is the one selected in the Frames column (it has a yellow outline).
 2. Find the **Transform** panel on the right side, under the Layers panel.
-3. Hold the mouse over the first button in the Transform panel (a triangle beside its mirror image). Its name pops up: **Flip horizontally**.
+3. Hold the mouse over the first button in the Transform panel (a triangle beside its mirror image). Its name pops up: **Flip horizontally** ![Flip horizontally: a triangle and its mirror image](../../assets/piskel/icon-flip-horizontally.png).
 
 ![Transform panel Flip button with its tooltip: Flip horizontally; ALT Flip vertically; CTRL Apply to all layers; SHIFT Apply to all frames](../../assets/piskel/flip-horizontally-tooltip.png)
 
@@ -231,10 +231,10 @@ Frame 2 looks exactly like frame 1 for now. That's expected.
 >
 > | Button | What it does | Use it? |
 > | --- | --- | --- |
-> | **Flip horizontally** (triangle and its mirror image) | Turns the frame left to right | **Yes**, with no keys held |
-> | **Counter-clockwise rotation** (circular arrow) | Tips the runner on its side | No |
-> | **Clone current layer to all frames** (sheep) | Copies this frame over every other frame, so frame 1 would be replaced | No |
-> | **Align image to the center** (cross with arrows) | Slides the runner to the middle of the canvas, which moves it off the frame-1 spot | No |
+> | **Flip horizontally** ![Flip horizontally: a triangle and its mirror image](../../assets/piskel/icon-flip-horizontally.png) (triangle and its mirror image) | Turns the frame left to right | **Yes**, with no keys held |
+> | **Counter-clockwise rotation** ![Rotation: a circular arrow](../../assets/piskel/icon-rotate.png) (circular arrow) | Tips the runner on its side | No |
+> | **Clone current layer to all frames** ![Clone to all frames: a sheep](../../assets/piskel/icon-clone-to-all-frames.png) (sheep) | Copies this frame over every other frame, so frame 1 would be replaced | No |
+> | **Align image to the center** ![Align to the center: a cross with arrows](../../assets/piskel/icon-align-center.png) (cross with arrows) | Slides the runner to the middle of the canvas, which moves it off the frame-1 spot | No |
 >
 > Holding **Alt** while you click Flip flips upside down, and holding **Shift** flips every frame, so frame 1 would face left too. Make sure frame 2 is selected first. If the wrong thing happens, press **Ctrl+Z** and try again.
 >

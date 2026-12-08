@@ -110,8 +110,8 @@ More stars later | Every 0.8 → Every 0.6 · Bombs every 1.5
 
 Quick notes: the same finger control as the ship in [Lesson 17, step 2B](../space-ship-fires/#part2); 32 is half the basket's width.
 
-1. Insert a **Sprite** named **Basket** → **Load an image from a file** → **basket.png**. Type its Position and Size. Add the **Flash** behaviour (you'll use it in Part 5).
-2. Insert **Touch** and turn **Use mouse input** on.
+1. Insert a **Sprite** ![Sprite object: a blue space invader](../../assets/construct3/icon-sprite.png) named **Basket** → **Load an image from a file** → **basket.png**. Type its Position and Size. Add the **Flash** behaviour (you'll use it in Part 5).
+2. Insert **Touch** ![Touch object: a pointing finger](../../assets/construct3/icon-touch.png) and turn **Use mouse input** on.
 3. Make the event from the table on **Event sheet 1** ![Event sheet icon](../../assets/construct3/icon-event-sheet.png).
 4. **Preview** ![Preview button](../../assets/construct3/icon-preview.png). Hold the mouse and move it: the basket slides along the bottom and stops at the edges.
 
@@ -126,8 +126,8 @@ Quick notes: the same finger control as the ship in [Lesson 17, step 2B](../spac
 
 Quick notes: the same pattern idea as the laser and rock in [Lesson 17, Part 3](../space-ship-fires/#part3) and [Lesson 18, Part 2](../falling-rocks/#part2).
 
-1. Insert a **Sprite** named **Star** → **star.png**. Size **32, 32**. Add **Bullet** ![Bullet icon](../../assets/construct3/icon-bullet.png) (Speed 150, untick Set angle) and **Destroy outside layout**. Type **Position -100, -100**.
-2. Insert a **Sprite** named **Bomb** → **bomb.png** and set it up exactly the same way, ending at **Position -100, -100**.
+1. Insert a **Sprite** ![Sprite object: a blue space invader](../../assets/construct3/icon-sprite.png) named **Star** → **star.png**. Size **32, 32**. Add **Bullet** ![Bullet icon](../../assets/construct3/icon-bullet.png) (Speed 150, untick Set angle) and **Destroy outside layout**. Type **Position -100, -100**.
+2. Insert a **Sprite** ![Sprite object: a blue space invader](../../assets/construct3/icon-sprite.png) named **Bomb** → **bomb.png** and set it up exactly the same way, ending at **Position -100, -100**.
 
 - [ ] Star and Bomb are under Object types, both parked at -100, -100
 

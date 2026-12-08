@@ -98,9 +98,9 @@ Bigger jump | JumpButton Size 160 × 160 · Position 1160, 600
 Quick notes: the HUD has Parallax 0, so these numbers are spots on the screen: bottom-left for ◀ ▶ (thumb on the left), bottom-right for ▲ (thumb on the right).
 
 1. Click the **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) tab. In the **Layers Bar** (bottom-right panel), click **HUD**. It's highlighted, so new objects land on it.
-2. Double-click the layout → **Sprite** → Name **LeftButton** → **Insert** → click the layout. In the Animations Editor, click **Load an image from a file** (folder icon) and choose **button-left.png**. Close the editor. Type **Position 100, 620** and **Size 128, 128**. A ◀ button sits at the bottom left.
-3. Double-click the layout → **Sprite** → Name **RightButton** → **Insert** → click the layout → folder icon → **button-right.png**. Close the editor. Type **Position 260, 620** and **Size 128, 128**. A ▶ button sits beside it.
-4. Double-click the layout → **Sprite** → Name **JumpButton** → **Insert** → click the layout → folder icon → **button-jump.png**. Close the editor. Type **Position 1180, 620** and **Size 128, 128**. A ▲ button sits at the bottom right.
+2. Double-click the layout → **Sprite** ![Sprite object: a blue space invader](../../assets/construct3/icon-sprite.png) → Name **LeftButton** → **Insert** → click the layout. In the Animations Editor, click **Load an image from a file** (folder icon) and choose **button-left.png**. Close the editor. Type **Position 100, 620** and **Size 128, 128**. A ◀ button sits at the bottom left.
+3. Double-click the layout → **Sprite** ![Sprite object: a blue space invader](../../assets/construct3/icon-sprite.png) → Name **RightButton** → **Insert** → click the layout → folder icon → **button-right.png**. Close the editor. Type **Position 260, 620** and **Size 128, 128**. A ▶ button sits beside it.
+4. Double-click the layout → **Sprite** ![Sprite object: a blue space invader](../../assets/construct3/icon-sprite.png) → Name **JumpButton** → **Insert** → click the layout → folder icon → **button-jump.png**. Close the editor. Type **Position 1180, 620** and **Size 128, 128**. A ▲ button sits at the bottom right.
 5. Click each button and check that **Layer** in the Properties Bar reads **HUD**. While it's selected, find **Opacity** and type **60**. The button turns partly see-through.
 6. **Preview** ![Preview button](../../assets/construct3/icon-preview.png) from the Title tab and play. The three buttons stay at the bottom of the screen while the level scrolls. They cover part of the first ground, which is expected on a phone game; being see-through, they don't hide it. They don't do anything yet.
 
@@ -121,10 +121,10 @@ The keyboard events from [Lesson 2](../face-the-way-you-run/) turn the player wh
 | New | Touch → **Is touching object** → RightButton | Player → **Simulate control** → Right |
 | | | Player → **Set mirrored** → Not mirrored |
 
-1. Click the **Event sheet 1** ![Event sheet icon](../../assets/construct3/icon-event-sheet.png) tab. **Add event** → **Touch** → **Is touching object** → pick **LeftButton** → **Done**.
+1. Click the **Event sheet 1** ![Event sheet icon](../../assets/construct3/icon-event-sheet.png) tab. **Add event** → **Touch** ![Touch object: a pointing finger](../../assets/construct3/icon-touch.png) → **Is touching object** → pick **LeftButton** → **Done**.
 2. **Add action** → **Player** → **Simulate control** (in the **Platform** ![Platform behaviour icon: an orange running figure](../../assets/construct3/icon-platform-behavior.png) group). Pick **Left** in **Control** and click **Done**.
 3. **Add action** → **Player** → **Set mirrored** (Appearance group) → State **Mirrored** → **Done**.
-4. **Add event** → **Touch** → **Is touching object** → pick **RightButton** → **Done**.
+4. **Add event** → **Touch** ![Touch object: a pointing finger](../../assets/construct3/icon-touch.png) → **Is touching object** → pick **RightButton** → **Done**.
 5. **Add action** → **Player** → **Simulate control** → **Right** → **Done**.
 6. **Add action** → **Player** → **Set mirrored** → State **Not mirrored** → **Done**.
 7. Click the **Title** tab and **Preview** ![Preview button](../../assets/construct3/icon-preview.png). Click Play, then **hold** the mouse button down on ▶. The player runs right and faces right. Let go: it slows to a stop. Hold ◀: it runs left and faces left.
@@ -140,7 +140,7 @@ A jump should happen once per tap, so this event uses the trigger **On touched o
 | --- | --- | --- |
 | New | Touch → **On touched object** → JumpButton ![Trigger: green arrow](../../assets/construct3/icon-trigger.png) | Player → **Simulate control** → Jump |
 
-1. **Add event** → **Touch** → **On touched object** (green trigger arrow) → pick **JumpButton** → **Done**.
+1. **Add event** → **Touch** ![Touch object: a pointing finger](../../assets/construct3/icon-touch.png) → **On touched object** (green trigger arrow) → pick **JumpButton** → **Done**.
 2. **Add action** → **Player** → **Simulate control** → **Jump** → **Done**.
 3. **Preview** ![Preview button](../../assets/construct3/icon-preview.png) from the Title tab. Click ▲: the player jumps once. With the mouse you can only press one button at a time; on a phone you can hold ▶ and tap ▲ together.
 

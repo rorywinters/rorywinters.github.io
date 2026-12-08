@@ -174,7 +174,7 @@ Each size is 4 times the Piskel size: the 32 × 32 alien shows at 64 × 64, and 
 | Animation Speed (after importing) | 0 |
 
 1. On the **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) tab (middle of the screen), double-click inside the layout (or right-click it and choose **Insert new object**).
-2. The **Create new object type** window opens. Click **Sprite** (under **General**; scroll down, or type **Sprite** in the **Search** box at the top-right). Type **Player** in **Name** at the bottom. Click **Insert**, then click on the layout. The **Animations Editor** opens over the middle of the screen with one blank frame.
+2. The **Create new object type** window opens. Click **Sprite** ![Sprite object: a blue space invader](../../assets/construct3/icon-sprite.png) (under **General**; scroll down, or type **Sprite** in the **Search** box at the top-right). Type **Player** in **Name** at the bottom. Click **Insert**, then click on the layout. The **Animations Editor** opens over the middle of the screen with one blank frame.
 
 ![Construct 3 Create new object type window: Sprite selected under General, a Name box at the bottom, and Insert and Cancel buttons](../../assets/construct3/create-new-object-sprite.png)
 
@@ -182,7 +182,7 @@ Each size is 4 times the Piskel size: the 32 × 32 alien shows at 64 × 64, and 
 
 ![Construct 3 Animations Editor for Player: colour picker on the left, drawing tools down a narrow column, an empty image in the middle, Animations on the right, and Animation frames along the bottom](../../assets/construct3/animations-editor.png)
 
-3. Find the **Animation 1 Frames** panel (bottom middle of the Animations Editor, under the image, with a blue title bar). It shows one blank frame, numbered **0**. Right-click an empty white spot in that panel. A menu opens: Hold the mouse over **Import Frames** (the arrow ▶ on its right opens two more choices, **From Files** and **From Sheet**) and click **From Sheet**.
+3. Find the **Animation 1 Frames** panel (bottom middle of the Animations Editor, under the image, with a blue title bar). It shows one blank frame, numbered **0**. Right-click an empty white spot in that panel. A menu opens: Hold the mouse over **Import Frames** ![Import Frames: an arrow into a box](../../assets/construct3/icon-import-frames.png) (the arrow ▶ on its right opens two more choices, **From Files** and **From Sheet**) and click **From Sheet**.
 
 ![Construct 3 Animations Editor, bottom middle: a blue bar titled Animation 1 Frames (1) with one blank frame numbered 0 under it](../../assets/construct3/animation-frames-panel.png)
 
@@ -200,7 +200,7 @@ Each size is 4 times the Piskel size: the 32 × 32 alien shows at 64 × 64, and 
 >
 > ![Add all frames button: a 3 by 3 grid of small black squares](../../assets/construct3/icon-add-all-frames.png)
 >
-> (grid), not **Add frames from selected**
+> (grid), not **Add frames from selected** ![Add frames from selected: a plus](../../assets/construct3/icon-add-selected-frames.png)
 >
 > ![Add frames from selected button: a plus sign](../../assets/construct3/icon-add-selected-frames.png)
 >

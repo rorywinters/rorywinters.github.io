@@ -1,0 +1,377 @@
+[
+ {
+  "file": "icon-align-center.png",
+  "name": "Align image to the center",
+  "what": "Moves the drawing to the middle of the canvas (Ctrl = all layers, Shift = all frames)",
+  "where": "Transform panel, right side under Layers",
+  "menu": "Click it with no keys held",
+  "version": "Piskel (piskelapp.com, Nov 2026)",
+  "shot": "shots/tooltip-align-image-to-center-2.png",
+  "box": [
+   204,
+   14,
+   58,
+   58
+  ]
+ },
+ {
+  "file": "icon-clone-to-all-frames.png",
+  "name": "Clone current layer to all frames (sheep)",
+  "what": "Copies the current frame over every other frame",
+  "where": "Transform panel, right side under Layers",
+  "menu": "Click the sheep",
+  "version": "Piskel (piskelapp.com, Nov 2026)",
+  "shot": "shots/tooltip-copy-layer-to-all-frames.png",
+  "box": [
+   231,
+   0,
+   56,
+   56
+  ]
+ },
+ {
+  "file": "icon-colour-picker.png",
+  "name": "Colour picker (eyedropper)",
+  "what": "Picks up a colour from the drawing to paint with",
+  "where": "Far left, just above the colour squares",
+  "menu": "Click it, then click a pixel in the drawing",
+  "version": "Piskel (piskelapp.com, Nov 2026)",
+  "shot": "shots/eyedropper-colour-swatches.png",
+  "box": [
+   0,
+   3,
+   57,
+   57
+  ]
+ },
+ {
+  "file": "icon-rotate.png",
+  "name": "Counter-clockwise rotation",
+  "what": "Turns the frame a quarter turn (Alt = clockwise, Ctrl = all layers, Shift = all frames)",
+  "where": "Transform panel, right side under Layers",
+  "menu": "Click it with no keys held",
+  "version": "Piskel (piskelapp.com, Nov 2026)",
+  "shot": "shots/tooltip-clockwise-rotation.png",
+  "box": [
+   209,
+   34,
+   53,
+   54
+  ]
+ },
+ {
+  "file": "icon-delete-frame.png",
+  "name": "Delete frame (bin)",
+  "what": "Deletes that frame",
+  "where": "Top-right corner of a frame in the Frames column (shows when the mouse is over it)",
+  "menu": "Move the mouse over the frame, then click the bin",
+  "version": "Piskel (piskelapp.com, Nov 2026)",
+  "shot": "shots/frame-thumbnail-alien.png",
+  "box": [
+   93,
+   6,
+   30,
+   38
+  ]
+ },
+ {
+  "file": "icon-duplicate.png",
+  "name": "Duplicate frame",
+  "what": "Copies the frame to a new frame below it",
+  "where": "Corner of a frame in the Frames column (shows when the mouse is over the frame), bottom-right (two pages)",
+  "menu": "Move the mouse over the frame, then click it",
+  "version": "Piskel (Nov 2026)",
+  "shot": "",
+  "box": null
+ },
+ {
+  "file": "icon-edit-palette.png",
+  "name": "Edit palette (pencil)",
+  "what": "Opens the Edit Palette window to add, change or remove colours",
+  "where": "Palettes panel, right side, right of the palette name",
+  "menu": "Click the pencil in the Palettes panel",
+  "version": "Piskel (piskelapp.com, Nov 2026)",
+  "shot": "shots/palettes-dirt.png",
+  "box": [
+   214,
+   50,
+   34,
+   27
+  ]
+ },
+ {
+  "file": "icon-eraser.png",
+  "name": "Eraser",
+  "what": "Rubs out pixels (makes them see-through)",
+  "where": "Tools, far left (two columns of icons)",
+  "menu": "Click it, then drag over pixels (or right-click with the Pen)",
+  "version": "Piskel (Nov 2026)",
+  "shot": "",
+  "box": null
+ },
+ {
+  "file": "icon-export.png",
+  "name": "Export",
+  "what": "Opens the Export panel to download a PNG for Construct 3",
+  "where": "Strip of buttons down the far right edge",
+  "menu": "Click it → PNG tab → Download",
+  "version": "Piskel (Nov 2026)",
+  "shot": "shots/pink-grid-right-toolbar.png",
+  "box": [
+   999,
+   176,
+   59,
+   57
+  ]
+ },
+ {
+  "file": "icon-flip-horizontally.png",
+  "name": "Flip horizontally",
+  "what": "Flips the frame left to right (Alt = flip vertically, Ctrl = all layers, Shift = all frames)",
+  "where": "Transform panel, right side under Layers",
+  "menu": "Click it with no keys held",
+  "version": "Piskel (piskelapp.com, Nov 2026)",
+  "shot": "shots/tooltip-flip-horizontally.png",
+  "box": [
+   208,
+   34,
+   54,
+   54
+  ]
+ },
+ {
+  "file": "icon-grid-toggle.png",
+  "name": "Grid on/off (#)",
+  "what": "Quick on/off switch for the grid you set up in Settings → Grid",
+  "where": "Just above the Preview (top right), under Create Sprite; hidden until the mouse is over the top of the Preview",
+  "menu": "Move the mouse over the top of the Preview, then click #",
+  "version": "Piskel (piskelapp.com, Nov 2026)",
+  "shot": "shots/create-sprite-preview-toolbar.png",
+  "box": [
+   88,
+   67,
+   30,
+   30
+  ]
+ },
+ {
+  "file": "icon-import.png",
+  "name": "Import (open folder)",
+  "what": "Opens a .piskel file or a picture to keep working on it",
+  "where": "Strip of buttons down the far right edge, at the bottom",
+  "menu": "Click it, then pick the file",
+  "version": "Piskel (Nov 2026)",
+  "shot": "shots/pink-grid-right-toolbar.png",
+  "box": [
+   1000,
+   237,
+   58,
+   55
+  ]
+ },
+ {
+  "file": "icon-move-frame.png",
+  "name": "Move frame handle",
+  "what": "Drags the frame up or down the list (not the drawing)",
+  "where": "Corner of a frame in the Frames column (shows when the mouse is over the frame), bottom-left (four-way arrow)",
+  "menu": "Drag it up or down",
+  "version": "Piskel (Nov 2026)",
+  "shot": "",
+  "box": null
+ },
+ {
+  "file": "icon-move.png",
+  "name": "Move tool (hand)",
+  "what": "Moves the drawing around the canvas",
+  "where": "Tools, far left (two columns of icons)",
+  "menu": "Click it, then drag the drawing",
+  "version": "Piskel (Nov 2026)",
+  "shot": "",
+  "box": null
+ },
+ {
+  "file": "icon-new-palette.png",
+  "name": "New palette (+)",
+  "what": "Makes a new colour palette",
+  "where": "Palettes panel, right side, left of the palette name",
+  "menu": "Click + in the Palettes panel",
+  "version": "Piskel (piskelapp.com, Nov 2026)",
+  "shot": "shots/palettes-dirt.png",
+  "box": [
+   9,
+   50,
+   34,
+   27
+  ]
+ },
+ {
+  "file": "icon-preview-popout.png",
+  "name": "Open preview in a new window",
+  "what": "Pops the Preview out into its own window",
+  "where": "Just above the Preview (top right), under Create Sprite; hidden until the mouse is over the top of the Preview",
+  "menu": "Move the mouse over the top of the Preview, then click the arrow",
+  "version": "Piskel (piskelapp.com, Nov 2026)",
+  "shot": "shots/create-sprite-preview-toolbar.png",
+  "box": [
+   126,
+   67,
+   31,
+   30
+  ]
+ },
+ {
+  "file": "icon-original-size.png",
+  "name": "Original size (1x)",
+  "what": "Shows the Preview at its real size",
+  "where": "Just above the Preview (top right), under Create Sprite; hidden until the mouse is over the top of the Preview",
+  "menu": "Move the mouse over the top of the Preview, then click 1x",
+  "version": "Piskel (piskelapp.com, Nov 2026)",
+  "shot": "shots/create-sprite-preview-toolbar.png",
+  "box": [
+   48,
+   67,
+   30,
+   30
+  ]
+ },
+ {
+  "file": "icon-bucket.png",
+  "name": "Paint bucket",
+  "what": "Fills an area of one colour with the new colour",
+  "where": "Tools, far left (two columns of icons)",
+  "menu": "Click it, then click inside the area",
+  "version": "Piskel (Nov 2026)",
+  "shot": "",
+  "box": null
+ },
+ {
+  "file": "icon-bucket-selected.png",
+  "name": "Paint bucket (picked)",
+  "what": "The paint bucket with its yellow outline: it is the tool in use",
+  "where": "Tools, far left (two columns of icons)",
+  "menu": "",
+  "version": "Piskel (Nov 2026)",
+  "shot": "",
+  "box": null
+ },
+ {
+  "file": "icon-pen.png",
+  "name": "Pen",
+  "what": "Draws one pixel at a time in the primary colour",
+  "where": "Tools, far left (two columns of icons)",
+  "menu": "Click it, then click pixels (right-click erases)",
+  "version": "Piskel (Nov 2026)",
+  "shot": "",
+  "box": null
+ },
+ {
+  "file": "icon-rectangle.png",
+  "name": "Rectangle",
+  "what": "Draws a rectangle outline",
+  "where": "Tools, far left (two columns of icons)",
+  "menu": "Click it, then drag from corner to corner",
+  "version": "Piskel (Nov 2026)",
+  "shot": "",
+  "box": null
+ },
+ {
+  "file": "icon-resize.png",
+  "name": "Resize",
+  "what": "Changes the canvas size",
+  "where": "Strip of buttons down the far right edge",
+  "menu": "Click it, type Width and Height, then Resize",
+  "version": "Piskel (Nov 2026)",
+  "shot": "shots/pink-grid-right-toolbar.png",
+  "box": [
+   999,
+   56,
+   59,
+   57
+  ]
+ },
+ {
+  "file": "icon-save.png",
+  "name": "Save",
+  "what": "Opens the Save panel (Save as .piskel)",
+  "where": "Strip of buttons down the far right edge",
+  "menu": "Click it → Save as .piskel",
+  "version": "Piskel (Nov 2026)",
+  "shot": "shots/pink-grid-right-toolbar.png",
+  "box": [
+   999,
+   116,
+   59,
+   57
+  ]
+ },
+ {
+  "file": "icon-settings.png",
+  "name": "Settings (gear)",
+  "what": "Opens Settings: Misc (background) and Grid",
+  "where": "Strip of buttons down the far right edge, at the top",
+  "menu": "Click the gear",
+  "version": "Piskel (Nov 2026)",
+  "shot": "shots/pink-grid-right-toolbar.png",
+  "box": [
+   995,
+   0,
+   53,
+   53
+  ]
+ },
+ {
+  "file": "icon-settings-selected.png",
+  "name": "Settings (open)",
+  "what": "The gear with a yellow bar: the Settings panel is open",
+  "where": "Strip of buttons down the far right edge",
+  "menu": "",
+  "version": "Piskel (Nov 2026)",
+  "shot": "shots/pink-grid-right-toolbar.png",
+  "box": [
+   990,
+   0,
+   58,
+   53
+  ]
+ },
+ {
+  "file": "icon-stroke.png",
+  "name": "Stroke (line)",
+  "what": "Draws a straight line; hold Shift to keep it straight across or down",
+  "where": "Tools, far left (two columns of icons)",
+  "menu": "Click it, then drag",
+  "version": "Piskel (Nov 2026)",
+  "shot": "",
+  "box": null
+ },
+ {
+  "file": "icon-swap-colours.png",
+  "name": "Swap colours",
+  "what": "Swaps the primary and secondary colours",
+  "where": "Far left, beside the colour squares (curved arrow)",
+  "menu": "Click the curved arrow",
+  "version": "Piskel (piskelapp.com, Nov 2026)",
+  "shot": "shots/eyedropper-colour-swatches.png",
+  "box": [
+   14,
+   132,
+   32,
+   32
+  ]
+ },
+ {
+  "file": "icon-vertical-mirror-pen.png",
+  "name": "Vertical mirror pen",
+  "what": "Draws on both sides at once, like a mirror down the middle",
+  "where": "Tools, far left (two pens with a line between them)",
+  "menu": "Click it, then draw on one side",
+  "version": "Piskel (piskelapp.com, Nov 2026)",
+  "shot": "shots/pen-size-and-mirror-pen.png",
+  "box": [
+   62,
+   42,
+   60,
+   59
+  ]
+ }
+]

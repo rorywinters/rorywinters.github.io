@@ -210,5 +210,5 @@ Optional. A third tile: plain grey stone. Do it before Part 5, while the tiles a
 | A mortar line is slanted | Keep Shift held and the mouse near the row (2B). |
 | The bush tile has the bricks on it | You used Duplicate instead of **Add new frame**. Delete it with the bin and add a new frame (Part 3). |
 | Blue fills the treads too | A pixel is missing between a tread and the body. Ctrl+Z, close the gap with the Pen (5B). |
-| The headlight is on the left | Use Transform → **Flip horizontally** (no keys) so it faces right. |
+| The headlight is on the left | Use Transform → **Flip horizontally** ![Flip horizontally: a triangle and its mirror image](../../assets/piskel/icon-flip-horizontally.png) (no keys) so it faces right. |
 | maze-tiles.png is 16 × 32 | Export with Columns 2, Rows 1 (Part 4). |

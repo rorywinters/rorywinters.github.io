@@ -75,7 +75,7 @@ You start with an empty 32 × 32 canvas with a grid on it, so every pixel is eas
 | **Colour squares** (primary and secondary) | Far left, under the tools |
 | **Frames** column and **Add new frame** button | Left side, between the tools and the canvas |
 | **Canvas** (where you draw) | Middle of the screen |
-| **Preview** window, its speed slider and the quick **#** grid button | Top-right corner. The # button stays hidden until you move the mouse to the top of the Preview window, under Create Sprite. |
+| **Preview** window, its speed slider and the quick **#** ![Grid on/off button: a yellow #](../../assets/piskel/icon-grid-toggle.png) grid button | Top-right corner. The # button stays hidden until you move the mouse to the top of the Preview window, under Create Sprite. |
 | **Settings** ![Settings icon: a gear](../../assets/piskel/icon-settings.png) (gear) and its **Grid** tab | Strip of icons on the far right edge. Background (Misc tab), grid colour and turning the grid on (Grid tab) are set here. |
 | **Mouse position** (yellow numbers) | Bottom-right, under the Palettes panel. Shows column:row of the pixel under the mouse, counting from 0. |
 | **Resize** ![Resize icon](../../assets/piskel/icon-resize.png), **Save** ![Save icon: a floppy disk](../../assets/piskel/icon-save.png), **Export** ![Export icon](../../assets/piskel/icon-export.png), **Import** buttons | A strip of icons down the far right edge |
@@ -111,7 +111,7 @@ Hold your mouse over any icon and its name pops up. Piskel has no hidden panels 
 | Grid spacing | First square (a line around every pixel) |
 | Grid color | Pink (bottom row, fourth square), or any bright colour that is not one of your alien's colours. |
 
-4. **Quick on/off button.** Once the grid is set up, you can hide or show it without opening Settings. Move your mouse to the top of the **Preview** window (top-right corner, just under the **Create Sprite** button). Three small buttons appear. They stay hidden until the mouse is over them. The middle one, **#**, turns the grid off and on. Click it twice to try it, and leave the grid on.
+4. **Quick on/off button.** Once the grid is set up, you can hide or show it without opening Settings. Move your mouse to the top of the **Preview** window (top-right corner, just under the **Create Sprite** button). Three small buttons appear. They stay hidden until the mouse is over them. The middle one, **#** ![Grid on/off button: a yellow #](../../assets/piskel/icon-grid-toggle.png), turns the grid off and on. Click it twice to try it, and leave the grid on.
 
 ![Three buttons above the Preview window, under Create Sprite: 1x, a grid symbol, and an arrow](../../assets/piskel/preview-buttons.png)
 

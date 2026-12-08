@@ -5,14 +5,14 @@ foldintro: yes
 demolink: ../demos/maze/
 blurb: Make the maze playable on a phone. Swap the rover's arrow-key movement for Pathfinding, so you tap a spot and it drives there by itself, then play it on a phone. About one class period.
 ---
-Arrow keys don't work on a phone, and on-screen buttons fill a small screen. In a maze, there's a neater way: **tap where you want to go** and the rover finds its own route, the same way the ghost does. You take the 8 Direction behaviour off the rover, give it **Pathfinding**, and add one event for the tap. These steps are for Construct 3 in the browser ([editor.construct.net](https://editor.construct.net/)).
+Arrow keys don't work on a phone, and on-screen buttons fill a small screen. In a maze, there's a neater way: **tap where you want to go** and the rover finds its own route, the same way the ghost does. You take the 8 Direction behaviour off the rover, give it **Pathfinding** ![Pathfinding behaviour: a winding path to an X](../../assets/construct3/icon-pathfinding.png), and add one event for the tap. These steps are for Construct 3 in the browser ([editor.construct.net](https://editor.construct.net/)).
 
 **Maze series:** [14 Tile Maze](../tilemap-maze/) · [15 Ghost](../pathfinding-ghost/) · 16 Tap to Move (this lesson)
 
 ### About this lesson
 
 - **Learning objective:** We are learning to control a character by tapping where it should go.
-- **Prior knowledge:** [Construct 3 Lesson 15: A Ghost That Finds You](../pathfinding-ghost/) (Pathfinding: Find path, On path found, Move along path). From [Lesson 10](../title-game-over/#part3): **Touch** with **Use mouse input**. From [Lesson 10.5](../play-on-phone/): the **device toolbar** and the **Web (HTML5)** export.
+- **Prior knowledge:** [Construct 3 Lesson 15: A Ghost That Finds You](../pathfinding-ghost/) (Pathfinding: Find path, On path found, Move along path). From [Lesson 10](../title-game-over/#part3): **Touch** ![Touch object: a pointing finger](../../assets/construct3/icon-touch.png) with **Use mouse input**. From [Lesson 10.5](../play-on-phone/): the **device toolbar** and the **Web (HTML5)** export.
 - **File you need:** your ghost maze from Lesson 15. No new pictures.
 - **Time:** about one class period.
 
@@ -92,19 +92,19 @@ Turn faster | Rover Pathfinding Rotate speed 720
 
 Quick notes: the same settings as the ghost, except the rover is faster and **does** turn, so its headlight leads.
 
-1. Still in **Rover behaviors**, click **Add new behavior** → **Pathfinding** → **Add**. Close the window.
-2. Under **Pathfinding** in the Properties Bar, type **100** in **Max speed** and **16** in **Cell size**, set **Rotate object** to **Yes**, and check **Obstacles** reads **Solids**.
+1. Still in **Rover behaviors**, click **Add new behavior** → **Pathfinding** ![Pathfinding behaviour: a winding path to an X](../../assets/construct3/icon-pathfinding.png) → **Add**. Close the window.
+2. Under **Pathfinding** ![Pathfinding behaviour: a winding path to an X](../../assets/construct3/icon-pathfinding.png) in the Properties Bar, type **100** in **Max speed** and **16** in **Cell size**, set **Rotate object** to **Yes**, and check **Obstacles** reads **Solids**.
 3. **Preview** ![Preview button](../../assets/construct3/icon-preview.png). The arrow keys no longer move the rover. That's expected: Part 3 adds the tap.
 
-- [ ] Rover behaviors lists **Pathfinding** and not 8 Direction
+- [ ] Rover behaviors lists **Pathfinding** ![Pathfinding behaviour: a winding path to an X](../../assets/construct3/icon-pathfinding.png) and not 8 Direction
 - [ ] The arrow keys don't move the rover any more
 
 ## Part 3 · Tap to move
 
 ### 3A · The Touch object
 
-1. Double-click an empty floor spot → **Touch** → **Insert**. **Touch** shows under Object types.
-2. Click **Touch** under Object types and turn **Use mouse input** on, as in [Lesson 10, step 3A](../title-game-over/#part3).
+1. Double-click an empty floor spot → **Touch** ![Touch object: a pointing finger](../../assets/construct3/icon-touch.png) → **Insert**. **Touch** ![Touch object: a pointing finger](../../assets/construct3/icon-touch.png) shows under Object types.
+2. Click **Touch** ![Touch object: a pointing finger](../../assets/construct3/icon-touch.png) under Object types and turn **Use mouse input** on, as in [Lesson 10, step 3A](../title-game-over/#part3).
 
 ### 3B · The two events
 
@@ -113,7 +113,7 @@ Quick notes: the same settings as the ghost, except the rover is faster and **do
 | Touch → **On any touch start** ![Trigger: green arrow](../../assets/construct3/icon-trigger.png) | Rover → **Find path** → X `Touch.X`, Y `Touch.Y` |
 | Rover → **On path found** ![Trigger: green arrow](../../assets/construct3/icon-trigger.png) | Rover → **Move along path** |
 
-1. Click the **Event sheet 1** ![Event sheet icon](../../assets/construct3/icon-event-sheet.png) tab. **Add event** → **Touch** → **On any touch start** ![Trigger: green arrow](../../assets/construct3/icon-trigger.png).
+1. Click the **Event sheet 1** ![Event sheet icon](../../assets/construct3/icon-event-sheet.png) tab. **Add event** → **Touch** ![Touch object: a pointing finger](../../assets/construct3/icon-touch.png) → **On any touch start** ![Trigger: green arrow](../../assets/construct3/icon-trigger.png).
 2. **Add action** → **Rover** → **Find path**. X: `Touch.X`. Y: `Touch.Y`. **Done**.
 3. **Add event** → **Rover** → **On path found** ![Trigger: green arrow](../../assets/construct3/icon-trigger.png). **Add action** → **Rover** → **Move along path**.
 4. **Preview** ![Preview button](../../assets/construct3/icon-preview.png). Click a spot on the floor. The rover turns and drives there, going round the walls. Click near the coin to win; keep clicking to stay away from the ghost.
@@ -149,7 +149,7 @@ The free way from [Lesson 10.5: Play Your Game on a Phone](../play-on-phone/): a
 
 Optional. Make the rover turn faster at corners.
 
-1. Click the rover. Under **Pathfinding**, look at **Rotate speed** (degrees per second), then type **720**.
+1. Click the rover. Under **Pathfinding** ![Pathfinding behaviour: a winding path to an X](../../assets/construct3/icon-pathfinding.png), look at **Rotate speed** (degrees per second), then type **720**.
 2. Preview. The rover swings round corners faster.
 
 ## Troubleshooting

@@ -98,8 +98,8 @@ Second slime | Drag Slime from Object types · 480, 487 | Same Sine, so it patro
 
 Quick notes: the same steps as the Coin in [Lesson 5, step 2A](../collect-coins/#part2), with Columns 2 and Speed 3.
 
-1. On the **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) tab (middle of the screen), double-click an empty part of the layout. Click **Sprite**, type **Slime** in **Name**, click **Insert**, then click on the layout. The **Animations Editor** opens.
-2. Right-click an empty white spot in the **Animation 1 Frames** panel (bottom middle) → **Import Frames** → **From Sheet**. Pick **slime.png**.
+1. On the **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) tab (middle of the screen), double-click an empty part of the layout. Click **Sprite** ![Sprite object: a blue space invader](../../assets/construct3/icon-sprite.png), type **Slime** in **Name**, click **Insert**, then click on the layout. The **Animations Editor** opens.
+2. Right-click an empty white spot in the **Animation 1 Frames** panel (bottom middle) → **Import Frames** ![Import Frames: an arrow into a box](../../assets/construct3/icon-import-frames.png) → **From Sheet**. Pick **slime.png**.
 3. Type **2** in **Columns**. Check **Rows 1**, **Width 16**, **Height 16**. Click **Add all frames** ![Add all frames button: a 3 by 3 grid](../../assets/construct3/icon-add-all-frames.png). Two slimes appear along the bottom, numbered 0 and 1.
 4. Click **Import frames**. The panel reads **(3)**. Right-click the empty **frame 0** → **Delete**. It reads **(2)**.
 5. Click **Animation 1** in the Animations list (top-right of the editor). Type **3** in **Speed** and tick **Loop**.

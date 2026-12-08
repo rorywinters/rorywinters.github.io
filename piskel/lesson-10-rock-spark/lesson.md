@@ -134,7 +134,7 @@ Second rock | Rock frame 2: Transform → Flip horizontally · rock-2.png
 Optional. A second rock shape for variety, made in seconds. Do it right after Part 3.
 
 1. Hold the mouse over the rock's frame and click **Duplicate** ![Duplicate icon](../../assets/piskel/icon-duplicate.png). Click **frame 2**.
-2. In the **Transform** panel, click **Flip horizontally** (no keys held). Frame 2's bumps and craters are now on the other side (the light edge too; that's fine in space).
+2. In the **Transform** panel, click **Flip horizontally** ![Flip horizontally: a triangle and its mirror image](../../assets/piskel/icon-flip-horizontally.png) (no keys held). Frame 2's bumps and craters are now on the other side (the light edge too; that's fine in space).
 3. **Export** ![Export icon](../../assets/piskel/icon-export.png) with **Columns 2** and name it **rock-2.png**.
 
 ## Troubleshooting

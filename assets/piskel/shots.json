@@ -225,5 +225,215 @@
   "added": "2026-12-08",
   "label_from": "file-name",
   "used_in": []
+ },
+ {
+  "file": "shots/colour-picker-primary.png",
+  "label": "Colour chooser opened from the primary colour square, with its code box",
+  "where": "Far left: click the primary colour square",
+  "shows": "#000000",
+  "version": "Piskel (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/create-sprite-preview-toolbar.png",
+  "label": "Create Sprite button and the three buttons above the Preview: 1x, # (grid on/off), pop-out arrow",
+  "where": "Top right; the three buttons show only when the mouse is over the top of the Preview",
+  "shows": "",
+  "version": "Piskel (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/edit-palette-dirt.png",
+  "label": "Edit Palette window for a palette named Dirt: colour squares, + square, colour picker and code box",
+  "where": "Palettes panel → pencil",
+  "shows": "#6B4220",
+  "version": "Piskel (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/export-png-panel.png",
+  "label": "Export panel, PNG tab: Spritesheet file export Download button",
+  "where": "Export button on the far right edge → PNG",
+  "shows": "Scale 1.0x, 64 x 16 px, 1 frame",
+  "version": "Piskel (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/eyedropper-colour-swatches.png",
+  "label": "Colour picker (eyedropper), primary colour (black) and secondary colour (see-through), with the swap arrow",
+  "where": "Far left, under the tools",
+  "shows": "",
+  "version": "Piskel (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/frame-thumbnail-alien.png",
+  "label": "A frame in the Frames column with its corner buttons: number, bin (delete), four-way arrow (move), two pages (duplicate)",
+  "where": "Frames column, left of the canvas (move the mouse over a frame)",
+  "shows": "Frame 1",
+  "version": "Piskel (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/green-grid-right-toolbar.png",
+  "label": "A canvas with a green grid (hard to see on grass) and the strip of buttons down the far right: Settings, Resize, Save, Export, Import",
+  "where": "Middle and far right edge",
+  "shows": "Grid color green",
+  "version": "Piskel (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/ground-sprite-canvas.png",
+  "label": "Ground sprite drawn on the grid: green grass row on top of brown dirt",
+  "where": "Middle of the screen",
+  "shows": "64 x 16",
+  "version": "Piskel (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/layers-transform-palettes-panel.png",
+  "label": "Right-hand panels: Layers, Transform (flip, rotate, sheep, centre) and Palettes, with the yellow mouse position underneath",
+  "where": "Right side of the screen",
+  "shows": "x17.60 [48x16] 26:7",
+  "version": "Piskel (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/palettes-dirt.png",
+  "label": "Palettes panel: + (new palette), the palette name Dirt, pencil (edit), and numbered swatches",
+  "where": "Right side, under Transform",
+  "shows": "2 swatches",
+  "version": "Piskel (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/pen-size-and-mirror-pen.png",
+  "label": "Pen size squares (smallest picked), the Pen tool and the Vertical mirror pen",
+  "where": "Far left, top of the tools",
+  "shows": "Size 1",
+  "version": "Piskel (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/pink-grid-right-toolbar.png",
+  "label": "The same canvas with a pink grid (easier to see) and the right-hand buttons",
+  "where": "Middle and far right edge",
+  "shows": "Grid color pink",
+  "version": "Piskel (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/save-panel-ground.png",
+  "label": "Save panel with Title ground and the yellow Save as .piskel button",
+  "where": "Save button on the far right edge",
+  "shows": "Title ground",
+  "version": "Piskel (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/save-panel-largeplatform.png",
+  "label": "Save panel with Title LargePlatform and the yellow Save as .piskel button",
+  "where": "Save button on the far right edge",
+  "shows": "Title LargePlatform",
+  "version": "Piskel (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/settings-grid-pink.png",
+  "label": "Settings, Grid tab with the pink grid colour picked (bottom row, fourth square)",
+  "where": "Gear → Grid",
+  "shows": "Grid size 1, spacing 1, pink",
+  "version": "Piskel (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/settings-grid.png",
+  "label": "Settings panel, Grid tab: Enable grid, Grid size, Grid spacing, Grid color",
+  "where": "Gear button on the far right edge → Grid",
+  "shows": "Enable grid ticked",
+  "version": "Piskel (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/settings-misc.png",
+  "label": "Settings panel, Misc tab: Background squares, Layer opacity, Maximum FPS, Color format",
+  "where": "Gear button on the far right edge → Misc",
+  "shows": "Layer opacity 0.20, FPS 24, Hex",
+  "version": "Piskel (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/tooltip-align-image-to-center-2.png",
+  "label": "Tooltip for Align image to the center: Ctrl = all layers, Shift = all frames",
+  "where": "Transform panel, fourth button",
+  "shows": "",
+  "version": "Piskel (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/tooltip-clockwise-rotation.png",
+  "label": "Tooltip for Counter-clockwise rotation: Alt = clockwise, Ctrl = all layers, Shift = all frames",
+  "where": "Transform panel, second button",
+  "shows": "",
+  "version": "Piskel (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/tooltip-copy-layer-to-all-frames.png",
+  "label": "Tooltip for the sheep button: Clone current layer to all frames",
+  "where": "Transform panel, third button",
+  "shows": "",
+  "version": "Piskel (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/tooltip-flip-horizontally.png",
+  "label": "Tooltip for Flip horizontally with its keys: Alt = flip vertically, Ctrl = all layers, Shift = all frames",
+  "where": "Transform panel, first button",
+  "shows": "",
+  "version": "Piskel (Nov 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
  }
 ]

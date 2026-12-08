@@ -5,7 +5,7 @@ foldintro: yes
 demolink: ../demos/platformer/
 blurb: Add a title screen with a Play button that works with a tap or a click, a Game Over screen for when the lives run out, and a button on the Win screen, so the game loops like a real one. About one class period.
 ---
-Your game starts straight in the level and restarts when the lives run out. In this lesson it gets a **Title** screen with a **Play** button, a **Game Over** screen, and a way back to the title from both Game Over and Win. Buttons use the **Touch** object, so the same button works with a mouse click on the laptop and a finger tap on a phone. These steps are for Construct 3 in the browser ([editor.construct.net](https://editor.construct.net/)).
+Your game starts straight in the level and restarts when the lives run out. In this lesson it gets a **Title** screen with a **Play** button, a **Game Over** screen, and a way back to the title from both Game Over and Win. Buttons use the **Touch** ![Touch object: a pointing finger](../../assets/construct3/icon-touch.png) object, so the same button works with a mouse click on the laptop and a finger tap on a phone. These steps are for Construct 3 in the browser ([editor.construct.net](https://editor.construct.net/)).
 
 @figure ../../piskel/lesson-06-touch-buttons/img/button-right-big.png The right button from Piskel becomes the Play button.
 
@@ -14,7 +14,7 @@ Your game starts straight in the level and restarts when the lives run out. In t
 ### About this lesson
 
 - **Learning objective:** We are learning to join layouts into a game loop with buttons that work with a tap or a click.
-- **Prior knowledge:** [Construct 3 Lesson 9: Reach the Flag: You Win!](../flag-you-win/) (adding a layout with its own event sheet, Go to layout, On start of layout). From [Pong, step 7A](../../pong/#part7): inserting **Touch**.
+- **Prior knowledge:** [Construct 3 Lesson 9: Reach the Flag: You Win!](../flag-you-win/) (adding a layout with its own event sheet, Go to layout, On start of layout). From [Pong, step 7A](../../pong/#part7): inserting **Touch** ![Touch object: a pointing finger](../../assets/construct3/icon-touch.png).
 - **File you need:** your You Win platformer from Lesson 9, and **button-right.png** from [Piskel Lesson 6: Touch Buttons](../../piskel/lesson-06-touch-buttons/) (32 × 32).
 - **Time:** about one class period.
 
@@ -126,7 +126,7 @@ Quick notes: the same steps as the Win layout in [Lesson 9, Part 3](../flag-you-
 | PlayButton | Sprite (button-right.png) | 640, 440 | 128, 128 | 4 × the Piskel size |
 
 1. On the **Title** tab, double-click the layout → **Text** → Name **TitleText** → **Insert** → click the layout. Type its Position and Size, type your game's name (for example `Coin Runner`) in **Text**, and **72** in the font size box under **Font**.
-2. Double-click the layout → **Sprite** → Name **PlayButton** → **Insert** → click the layout. The Animations Editor opens.
+2. Double-click the layout → **Sprite** ![Sprite object: a blue space invader](../../assets/construct3/icon-sprite.png) → Name **PlayButton** → **Insert** → click the layout. The Animations Editor opens.
 3. In the Animations Editor's toolbar, click **Load an image from a file** (the folder icon) and choose **button-right.png**, the same way as the paddle in [Pong, step 3A](../../pong/#part3). The blue button shows in the editor. Close the Animations Editor.
 4. Click the button on the layout and type **Position 640, 440** and **Size 128, 128**. A big blue Play button sits under the title.
 
@@ -150,8 +150,8 @@ Quick notes: the same steps as the Win layout in [Lesson 9, Part 3](../flag-you-
 | --- | --- |
 | Use mouse input | On |
 
-1. Double-click the **Title** layout → **Touch** → **Insert**. Nothing appears on the layout, because Touch isn't a picture. **Touch** shows under **Object types**.
-2. Click **Touch** under Object types and turn **Use mouse input** on, as in [Pong, step 7A](../../pong/#part7). Now a mouse click counts as a tap, so you can test on the laptop.
+1. Double-click the **Title** layout → **Touch** ![Touch object: a pointing finger](../../assets/construct3/icon-touch.png) → **Insert**. Nothing appears on the layout, because Touch isn't a picture. **Touch** ![Touch object: a pointing finger](../../assets/construct3/icon-touch.png) shows under **Object types**.
+2. Click **Touch** ![Touch object: a pointing finger](../../assets/construct3/icon-touch.png) under Object types and turn **Use mouse input** on, as in [Pong, step 7A](../../pong/#part7). Now a mouse click counts as a tap, so you can test on the laptop.
 
 ### 3B · The Play event
 
@@ -163,7 +163,7 @@ Quick notes: the same steps as the Win layout in [Lesson 9, Part 3](../flag-you-
 Quick notes: Reset global variables puts Score back to 0 and Lives back to 3 before every new game.
 
 1. Double-click **Title sheet** under **Event sheets** in the Project Bar. Its tab opens, empty.
-2. **Add event** → **Touch** → **On tap object** → pick **PlayButton** → **Done**.
+2. **Add event** → **Touch** ![Touch object: a pointing finger](../../assets/construct3/icon-touch.png) → **On tap object** → pick **PlayButton** → **Done**.
 3. **Add action** → **System** ![System icon: a blue gear](../../assets/construct3/icon-system.png) → **Reset global variables** (Global & local variables group). It has no settings.
 4. **Add action** → **System** ![System icon: a blue gear](../../assets/construct3/icon-system.png) → **Go to layout** → **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) → **Done**.
 5. Click the **Title** tab and **Preview** ![Preview button](../../assets/construct3/icon-preview.png). Click the Play button. The level starts with **Coins: 0** and **Lives: 3**.
@@ -215,7 +215,7 @@ Both end screens get a button back to the title.
 | GameOver sheet | Touch → **On tap object** → PlayButton | System → **Go to layout** → Title |
 | Event sheet 2 (Win) | Touch → **On tap object** → PlayButton | System → **Go to layout** → Title |
 
-1. Double-click **GameOver sheet** under Event sheets. **Add event** → **Touch** → **On tap object** → **PlayButton** → **Done**. **Add action** → **System** ![System icon: a blue gear](../../assets/construct3/icon-system.png) → **Go to layout** → **Title** → **Done**.
+1. Double-click **GameOver sheet** under Event sheets. **Add event** → **Touch** ![Touch object: a pointing finger](../../assets/construct3/icon-touch.png) → **On tap object** → **PlayButton** → **Done**. **Add action** → **System** ![System icon: a blue gear](../../assets/construct3/icon-system.png) → **Go to layout** → **Title** → **Done**.
 2. Click the **Win** tab. Drag **PlayButton** from Object types onto it. Type **Position 640, 560** and **Size 128, 128**. It sits under the coins line; tapping it takes you back to the title.
 3. Open **Event sheet 2** (Win's sheet). Make the same event: **Touch → On tap object → PlayButton**, action **System → Go to layout → Title**.
 4. Click the **Title** tab and **Preview** ![Preview button](../../assets/construct3/icon-preview.png). Play, lose, tap the button on GAME OVER: you're back on the title. Play again and reach the flag, tap the button on the Win screen: back on the title. The loop works.

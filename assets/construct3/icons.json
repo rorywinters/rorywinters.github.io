@@ -1,0 +1,1012 @@
+[
+ {
+  "file": "icon-view-2d.png",
+  "name": "2D view",
+  "what": "Shows the layout flat (normal)",
+  "where": "Top of the Layout 1 tab",
+  "menu": "",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "",
+  "box": null
+ },
+ {
+  "file": "icon-view-3d.png",
+  "name": "3D view",
+  "what": "Shows the layout tilted in 3D",
+  "where": "Top of the Layout 1 tab",
+  "menu": "",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "",
+  "box": null
+ },
+ {
+  "file": "icon-8-direction.png",
+  "name": "8 Direction behavior",
+  "what": "Moves an object in 8 directions with the arrow keys",
+  "where": "Add behavior window, Movements group",
+  "menu": "Properties Bar → Behaviors → Add / edit → Add new behavior → 8 Direction",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "",
+  "box": null
+ },
+ {
+  "file": "icon-9-patch.png",
+  "name": "9-patch object",
+  "what": "A box picture that stretches without blurring its corners (panels, buttons)",
+  "where": "Create new object type window",
+  "menu": "Double-click an empty part of the layout → pick it → Insert",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "shots/create-new-object-type-sprite.png",
+  "box": [
+   89,
+   363,
+   38,
+   38
+  ]
+ },
+ {
+  "file": "icon-add-all-frames.png",
+  "name": "Add all frames (grid)",
+  "what": "Adds every frame of the sprite sheet at once",
+  "where": "From Sheet window, top bar",
+  "menu": "Import Frames → From Sheet → click the grid",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "",
+  "box": null
+ },
+ {
+  "file": "icon-add-frame.png",
+  "name": "Add Frame",
+  "what": "Adds a new blank frame to the animation",
+  "where": "Right-click menu in the Animation Frames panel (bottom middle of the Animations Editor)",
+  "menu": "Right-click the Frames panel → Add Frame",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "shots/import-frames-from-sheet.png",
+  "box": [
+   15,
+   16,
+   19,
+   19
+  ]
+ },
+ {
+  "file": "icon-add-selected-frames.png",
+  "name": "Add frames from selected (+)",
+  "what": "Adds only the frames you picked",
+  "where": "From Sheet window, top bar, left of the grid",
+  "menu": "Import Frames → From Sheet → pick frames → click +",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "",
+  "box": null
+ },
+ {
+  "file": "icon-animations.png",
+  "name": "Animations (film strip)",
+  "what": "Marks animation conditions and actions, and each animation in the Animations list",
+  "where": "Animations Editor right side; Add condition / Add action lists",
+  "menu": "Click Animation 1 to see its properties",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "",
+  "box": null
+ },
+ {
+  "file": "icon-arcade.png",
+  "name": "Arcade",
+  "what": "Plays games other people made in Construct",
+  "where": "Start page",
+  "menu": "Start page → Arcade",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "",
+  "box": null
+ },
+ {
+  "file": "icon-asset-settings.png",
+  "name": "Asset Browser settings",
+  "what": "Changes how the Asset Browser shows files",
+  "where": "Asset Browser, bottom middle panel, top bar",
+  "menu": "",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "",
+  "box": null
+ },
+ {
+  "file": "icon-asset-store.png",
+  "name": "Asset store",
+  "what": "Finds free and paid assets for your game",
+  "where": "Start page",
+  "menu": "Start page → Asset store",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "",
+  "box": null
+ },
+ {
+  "file": "icon-beginners-guide.png",
+  "name": "Beginner's guide",
+  "what": "Step-by-step first game guide",
+  "where": "Start page",
+  "menu": "Start page → Beginner's guide",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "",
+  "box": null
+ },
+ {
+  "file": "icon-blogs.png",
+  "name": "Blogs",
+  "what": "News from the people who make Construct",
+  "where": "Start page",
+  "menu": "Start page → Blogs",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "",
+  "box": null
+ },
+ {
+  "file": "icon-brush.png",
+  "name": "Brush tool",
+  "what": "Paints soft strokes",
+  "where": "Animations Editor, tools down the left",
+  "menu": "",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "",
+  "box": null
+ },
+ {
+  "file": "icon-bullet.png",
+  "name": "Bullet behavior",
+  "what": "Moves an object forward at a speed (bullets, balls)",
+  "where": "Add behavior window, Movements group",
+  "menu": "Add new behavior → Bullet",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "",
+  "box": null
+ },
+ {
+  "file": "icon-car.png",
+  "name": "Car behavior",
+  "what": "Drives an object like a car seen from above: speeds up, brakes and steers",
+  "where": "Add behavior window, Movements group",
+  "menu": "Properties Bar → Behaviors → Add / edit → Add new behavior → double-click it",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "shots/movement-behaviour-icons.png",
+  "box": [
+   290,
+   48,
+   34,
+   43
+  ]
+ },
+ {
+  "file": "icon-close-x.png",
+  "name": "Close (X)",
+  "what": "Closes a panel or window",
+  "where": "Top-right corner of panels and windows",
+  "menu": "",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "",
+  "box": null
+ },
+ {
+  "file": "icon-tree-closed-arrow.png",
+  "name": "Closed folder arrow",
+  "what": "Click to open the folder",
+  "where": "Project Bar, top-right panel",
+  "menu": "Click the arrow",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "",
+  "box": null
+ },
+ {
+  "file": "icon-construct-net.png",
+  "name": "Construct.net",
+  "what": "Opens the Construct website",
+  "where": "Start page",
+  "menu": "",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "",
+  "box": null
+ },
+ {
+  "file": "icon-copy.png",
+  "name": "Copy",
+  "what": "Copies the selected frame",
+  "where": "Right-click menu in the Animation Frames panel (bottom middle of the Animations Editor)",
+  "menu": "Right-click a frame → Copy (Shortcut: Ctrl+C)",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "shots/import-frames-from-sheet.png",
+  "box": [
+   82,
+   142,
+   20,
+   23
+  ]
+ },
+ {
+  "file": "icon-custom.png",
+  "name": "Custom movement behavior",
+  "what": "Moves an object only by your own events (speed and direction you set)",
+  "where": "Add behavior window, Movements group",
+  "menu": "Properties Bar → Behaviors → Add / edit → Add new behavior → double-click it",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "shots/movement-behaviour-icons.png",
+  "box": [
+   409,
+   48,
+   42,
+   42
+  ]
+ },
+ {
+  "file": "icon-cut.png",
+  "name": "Cut",
+  "what": "Cuts the selected frame",
+  "where": "Right-click menu in the Animation Frames panel (bottom middle of the Animations Editor)",
+  "menu": "Right-click a frame → Cut (Shortcut: Ctrl+X)",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "shots/import-frames-from-sheet.png",
+  "box": [
+   14,
+   143,
+   21,
+   21
+  ]
+ },
+ {
+  "file": "icon-dictionary.png",
+  "name": "Dictionary object",
+  "what": "Stores words and numbers under names (data)",
+  "where": "Create new object type window",
+  "menu": "Double-click an empty part of the layout → pick it → Insert",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "shots/create-new-object-type-sprite.png",
+  "box": [
+   91,
+   196,
+   34,
+   42
+  ]
+ },
+ {
+  "file": "icon-duplicate-last.png",
+  "name": "Duplicate Last",
+  "what": "Copies the last frame to a new frame",
+  "where": "Right-click menu in the Animation Frames panel (bottom middle of the Animations Editor)",
+  "menu": "Right-click the Frames panel → Duplicate Last",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "shots/import-frames-from-sheet.png",
+  "box": [
+   14,
+   52,
+   20,
+   23
+  ]
+ },
+ {
+  "file": "icon-effect-fx.png",
+  "name": "Effect (fx)",
+  "what": "Marks actions that switch or change an effect",
+  "where": "Sprite actions list, Appearance group (event sheet → Add action → the sprite)",
+  "menu": "Add action → pick the sprite → Appearance → Set effect enabled",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "shots/appearance-actions-set-mirrored.png",
+  "box": [
+   30,
+   73,
+   19,
+   16
+  ]
+ },
+ {
+  "file": "icon-event-sheet.png",
+  "name": "Event sheet",
+  "what": "The page where you write the game rules (events)",
+  "where": "Project Bar, top-right panel (Event sheets folder), and its tab",
+  "menu": "Double-click Event sheet 1",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "",
+  "box": null
+ },
+ {
+  "file": "icon-families.png",
+  "name": "Families folder",
+  "what": "Groups objects that share events",
+  "where": "Project Bar, top-right panel",
+  "menu": "",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "",
+  "box": null
+ },
+ {
+  "file": "icon-asset-file.png",
+  "name": "File (Asset Browser)",
+  "what": "A file inside an asset pack",
+  "where": "Asset Browser, bottom middle panel",
+  "menu": "Double-click it, or drag it onto the layout",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "",
+  "box": null
+ },
+ {
+  "file": "icon-file-system.png",
+  "name": "File system object",
+  "what": "Opens and saves files on the computer",
+  "where": "Create new object type window",
+  "menu": "Double-click an empty part of the layout → pick it → Insert",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "shots/create-new-object-type-sprite.png",
+  "box": [
+   210,
+   192,
+   42,
+   50
+  ]
+ },
+ {
+  "file": "icon-flowchart.png",
+  "name": "Flowchart",
+  "what": "A flowchart for dialogue and choices",
+  "where": "Project Bar, top-right panel (Flowcharts folder)",
+  "menu": "",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "",
+  "box": null
+ },
+ {
+  "file": "icon-flowchart-controller.png",
+  "name": "Flowchart controller object",
+  "what": "Runs a flowchart (for dialogue and choices)",
+  "where": "Create new object type window",
+  "menu": "Double-click an empty part of the layout → pick it → Insert",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "shots/create-new-object-type-sprite.png",
+  "box": [
+   214,
+   359,
+   36,
+   46
+  ]
+ },
+ {
+  "file": "icon-folder.png",
+  "name": "Folder",
+  "what": "A folder in the Project Bar",
+  "where": "Project Bar, top-right panel",
+  "menu": "Click the arrow beside it to open or close it",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "",
+  "box": null
+ },
+ {
+  "file": "icon-asset-folder.png",
+  "name": "Folder (Asset Browser)",
+  "what": "An asset pack folder",
+  "where": "Asset Browser, bottom middle panel",
+  "menu": "Click the arrow beside it to open it",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "",
+  "box": null
+ },
+ {
+  "file": "icon-folder-filled.png",
+  "name": "Folder (filled)",
+  "what": "A folder with something in it",
+  "where": "Project Bar, top-right panel / Asset Browser, bottom middle panel",
+  "menu": "",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "",
+  "box": null
+ },
+ {
+  "file": "icon-follow.png",
+  "name": "Follow behavior",
+  "what": "Makes an object follow the path another object took",
+  "where": "Add behavior window, Movements group",
+  "menu": "Properties Bar → Behaviors → Add / edit → Add new behavior → double-click it",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "shots/movement-behaviour-icons.png",
+  "box": [
+   534,
+   49,
+   40,
+   39
+  ]
+ },
+ {
+  "file": "icon-forum.png",
+  "name": "Forum",
+  "what": "Ask and answer questions with other users",
+  "where": "Start page",
+  "menu": "Start page → Forum",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "",
+  "box": null
+ },
+ {
+  "file": "icon-gamepad.png",
+  "name": "Gamepad object",
+  "what": "Lets the game read a game controller",
+  "where": "Create new object type window",
+  "menu": "Double-click an empty part of the layout → pick it → Insert",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "shots/create-new-object-type-keyboard.png",
+  "box": [
+   74,
+   91,
+   46,
+   34
+  ]
+ },
+ {
+  "file": "icon-import-frames.png",
+  "name": "Import Frames",
+  "what": "Brings pictures in as frames: From Files or From Sheet",
+  "where": "Right-click menu in the Animation Frames panel (bottom middle of the Animations Editor)",
+  "menu": "Right-click the Frames panel → Import Frames → From Sheet",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "shots/import-frames-from-sheet.png",
+  "box": [
+   14,
+   193,
+   21,
+   25
+  ]
+ },
+ {
+  "file": "icon-json.png",
+  "name": "JSON object",
+  "what": "Reads and writes JSON data",
+  "where": "Create new object type window",
+  "menu": "Double-click an empty part of the layout → pick it → Insert",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "shots/create-new-object-type-sprite.png",
+  "box": [
+   334,
+   200,
+   42,
+   34
+  ]
+ },
+ {
+  "file": "icon-keyboard.png",
+  "name": "Keyboard object",
+  "what": "Lets the game read keys; needed for Key is down",
+  "where": "Create new object type window, Input group; Project Bar",
+  "menu": "Double-click an empty part of the layout → Keyboard → Insert",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "",
+  "box": null
+ },
+ {
+  "file": "icon-layer-lock.png",
+  "name": "Layer lock (padlock)",
+  "what": "Locks a layer so things on it can't be clicked or moved",
+  "where": "Layers Bar, bottom-right panel",
+  "menu": "Click the padlock beside the layer",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "",
+  "box": null
+ },
+ {
+  "file": "icon-layer-visible.png",
+  "name": "Layer visible (tick)",
+  "what": "Shows or hides a layer in the editor",
+  "where": "Layers Bar, bottom-right panel",
+  "menu": "Click the tick box beside the layer",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "",
+  "box": null
+ },
+ {
+  "file": "icon-layout.png",
+  "name": "Layout",
+  "what": "The game screen you build on",
+  "where": "Project Bar, top-right panel (Layouts folder), and its tab",
+  "menu": "Double-click Layout 1",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "",
+  "box": null
+ },
+ {
+  "file": "icon-asset-link.png",
+  "name": "Link (Asset Browser)",
+  "what": "A web link that came with the pack (e.g. Visit Kenney)",
+  "where": "Asset Browser, bottom middle panel",
+  "menu": "Double-click to open the website",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "",
+  "box": null
+ },
+ {
+  "file": "icon-local-file.png",
+  "name": "Local file",
+  "what": "A project saved on this computer",
+  "where": "Start page, recent projects",
+  "menu": "",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "",
+  "box": null
+ },
+ {
+  "file": "icon-local-storage.png",
+  "name": "Local storage object",
+  "what": "Saves data (like a best score) in the browser so it is there next time",
+  "where": "Create new object type window",
+  "menu": "Double-click an empty part of the layout → pick it → Insert",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "shots/create-new-object-type-sprite.png",
+  "box": [
+   457,
+   196,
+   42,
+   42
+  ]
+ },
+ {
+  "file": "icon-manual.png",
+  "name": "Manual",
+  "what": "The full Construct 3 help",
+  "where": "Start page",
+  "menu": "Start page → Manual",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "",
+  "box": null
+ },
+ {
+  "file": "icon-menu-button.png",
+  "name": "Menu",
+  "what": "The main menu: Project, Save, Preview and more",
+  "where": "Top-left corner of the editor",
+  "menu": "Click Menu",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "",
+  "box": null
+ },
+ {
+  "file": "icon-mouse.png",
+  "name": "Mouse object",
+  "what": "Lets the game read the mouse",
+  "where": "Create new object type window",
+  "menu": "Double-click an empty part of the layout → pick it → Insert",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "shots/create-new-object-type-keyboard.png",
+  "box": [
+   327,
+   85,
+   34,
+   46
+  ]
+ },
+ {
+  "file": "icon-move-to.png",
+  "name": "Move To behavior",
+  "what": "Moves an object to a spot you choose, then stops",
+  "where": "Add behavior window, Movements group",
+  "menu": "Properties Bar → Behaviors → Add / edit → Add new behavior → double-click it",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "shots/movement-behaviour-icons.png",
+  "box": [
+   45,
+   190,
+   30,
+   30
+  ]
+ },
+ {
+  "file": "icon-tree-open-arrow.png",
+  "name": "Open folder arrow",
+  "what": "Click to close the folder",
+  "where": "Project Bar, top-right panel",
+  "menu": "Click the arrow",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "",
+  "box": null
+ },
+ {
+  "file": "icon-orbit.png",
+  "name": "Orbit behavior",
+  "what": "Makes an object circle around a point or another object",
+  "where": "Add behavior window, Movements group",
+  "menu": "Properties Bar → Behaviors → Add / edit → Add new behavior → double-click it",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "shots/movement-behaviour-icons.png",
+  "box": [
+   162,
+   184,
+   42,
+   42
+  ]
+ },
+ {
+  "file": "icon-particles.png",
+  "name": "Particles object",
+  "what": "Sprays lots of small pictures: sparks, smoke, explosions",
+  "where": "Create new object type window",
+  "menu": "Double-click an empty part of the layout → pick it → Insert",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "shots/create-new-object-type-sprite.png",
+  "box": [
+   336,
+   363,
+   36,
+   36
+  ]
+ },
+ {
+  "file": "icon-paste.png",
+  "name": "Paste",
+  "what": "Pastes a cut or copied frame",
+  "where": "Right-click menu in the Animation Frames panel (bottom middle of the Animations Editor)",
+  "menu": "Right-click the Frames panel → Paste (Shortcut: Ctrl+V)",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "shots/import-frames-from-sheet.png",
+  "box": [
+   164,
+   141,
+   19,
+   23
+  ]
+ },
+ {
+  "file": "icon-pathfinding.png",
+  "name": "Pathfinding behavior",
+  "what": "Finds a way around solid objects to reach a target",
+  "where": "Add behavior window, Movements group",
+  "menu": "Properties Bar → Behaviors → Add / edit → Add new behavior → double-click it",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "shots/movement-behaviour-icons.png",
+  "box": [
+   289,
+   186,
+   38,
+   40
+  ]
+ },
+ {
+  "file": "icon-pencil.png",
+  "name": "Pencil tool",
+  "what": "Draws sharp single pixels",
+  "where": "Animations Editor, tools down the left",
+  "menu": "Click it, then draw",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "",
+  "box": null
+ },
+ {
+  "file": "icon-physics.png",
+  "name": "Physics behavior",
+  "what": "Makes objects fall, bounce and push each other like real things",
+  "where": "Add behavior window, Movements group",
+  "menu": "Properties Bar → Behaviors → Add / edit → Add new behavior → double-click it",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "shots/movement-behaviour-icons.png",
+  "box": [
+   410,
+   185,
+   40,
+   40
+  ]
+ },
+ {
+  "file": "icon-pin.png",
+  "name": "Pin",
+  "what": "Keeps a panel open in place",
+  "where": "Panel title bars",
+  "menu": "",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "",
+  "box": null
+ },
+ {
+  "file": "icon-platform-behavior.png",
+  "name": "Platform behavior",
+  "what": "Run and jump on solid objects with the arrow keys",
+  "where": "Add behavior window, Movements group; event lists",
+  "menu": "Add new behavior → Platform",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "",
+  "box": null
+ },
+ {
+  "file": "icon-preview.png",
+  "name": "Preview (play)",
+  "what": "Runs the game in a new tab so you can test it",
+  "where": "Toolbar at the top of the editor",
+  "menu": "Click it (Shortcut: F5)",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "",
+  "box": null
+ },
+ {
+  "file": "icon-preview-animation.png",
+  "name": "Preview animation (play in a circle)",
+  "what": "Plays the animation in a small window",
+  "where": "Animations Editor, toolbar (right side)",
+  "menu": "Click it; close the window with its X",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "",
+  "box": null
+ },
+ {
+  "file": "icon-preview-menu.png",
+  "name": "Preview menu",
+  "what": "Runs the game; the small arrow shows other preview choices",
+  "where": "Toolbar at the top of the editor",
+  "menu": "Click the play triangle (Shortcut: F5)",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "",
+  "box": null
+ },
+ {
+  "file": "icon-redo.png",
+  "name": "Redo",
+  "what": "Puts back what Undo took away",
+  "where": "Toolbar at the top of the editor",
+  "menu": "Click it (Shortcut: Ctrl+Y)",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "",
+  "box": null
+ },
+ {
+  "file": "icon-resize.png",
+  "name": "Resize image",
+  "what": "Changes the frame size (e.g. to 32 x 32)",
+  "where": "Animations Editor, top toolbar",
+  "menu": "Click it, type the new Width and Height",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "",
+  "box": null
+ },
+ {
+  "file": "icon-reverse-frames.png",
+  "name": "Reverse Frames",
+  "what": "Puts the frames in the opposite order",
+  "where": "Right-click menu in the Animation Frames panel (bottom middle of the Animations Editor)",
+  "menu": "Right-click the Frames panel → Reverse Frames",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "shots/import-frames-from-sheet.png",
+  "box": [
+   15,
+   95,
+   18,
+   13
+  ]
+ },
+ {
+  "file": "icon-rotate.png",
+  "name": "Rotate behavior",
+  "what": "Spins an object all the time",
+  "where": "Add behavior window, Movements group",
+  "menu": "Properties Bar → Behaviors → Add / edit → Add new behavior → double-click it",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "shots/add-behavior-platform.png",
+  "box": [
+   81,
+   418,
+   38,
+   38
+  ]
+ },
+ {
+  "file": "icon-save.png",
+  "name": "Save",
+  "what": "Saves the project",
+  "where": "Toolbar at the top of the editor (disk)",
+  "menu": "Click it (Shortcut: Ctrl+S)",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "",
+  "box": null
+ },
+ {
+  "file": "icon-search.png",
+  "name": "Search",
+  "what": "Finds things in the list or panel",
+  "where": "Top of panels and windows",
+  "menu": "Type in the box beside it",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "",
+  "box": null
+ },
+ {
+  "file": "icon-shadow-light.png",
+  "name": "Shadow light object",
+  "what": "A light that makes objects cast shadows",
+  "where": "Create new object type window",
+  "menu": "Double-click an empty part of the layout → pick it → Insert",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "shots/create-new-object-type-sprite.png",
+  "box": [
+   463,
+   361,
+   30,
+   42
+  ]
+ },
+ {
+  "file": "icon-sine.png",
+  "name": "Sine behavior",
+  "what": "Moves an object back and forth smoothly (wobble, float)",
+  "where": "Add behavior window, Movements group",
+  "menu": "Add new behavior → Sine",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "",
+  "box": null
+ },
+ {
+  "file": "icon-sprite.png",
+  "name": "Sprite object",
+  "what": "An animated picture: players, enemies, platforms",
+  "where": "Create new object type window",
+  "menu": "Double-click an empty part of the layout → pick it → Insert",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "shots/create-new-object-type-sprite.png",
+  "box": [
+   578,
+   365,
+   46,
+   34
+  ]
+ },
+ {
+  "file": "icon-system.png",
+  "name": "System (blue gear)",
+  "what": "Built-in conditions and actions: Every tick, Else, Trigger once",
+  "where": "First in the Add condition and Add action windows",
+  "menu": "Event sheet → Add event → double-click System",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "",
+  "box": null
+ },
+ {
+  "file": "icon-thumbnail-size.png",
+  "name": "Thumbnail Size",
+  "what": "Makes the frame pictures in the panel bigger or smaller",
+  "where": "Right-click menu in the Animation Frames panel (bottom middle of the Animations Editor)",
+  "menu": "Right-click the Frames panel → Thumbnail Size",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "shots/import-frames-from-sheet.png",
+  "box": [
+   16,
+   249,
+   17,
+   17
+  ]
+ },
+ {
+  "file": "icon-tile-movement.png",
+  "name": "Tile movement behavior",
+  "what": "Moves an object one grid square at a time",
+  "where": "Add behavior window, Movements group",
+  "menu": "Properties Bar → Behaviors → Add / edit → Add new behavior → double-click it",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "shots/add-behavior-platform.png",
+  "box": [
+   330,
+   420,
+   34,
+   34
+  ]
+ },
+ {
+  "file": "icon-timeline.png",
+  "name": "Timeline",
+  "what": "Animates objects along a timeline",
+  "where": "Project Bar, top-right panel (Timelines folder)",
+  "menu": "",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "",
+  "box": null
+ },
+ {
+  "file": "icon-touch.png",
+  "name": "Touch object",
+  "what": "Lets the game read taps on a phone or tablet",
+  "where": "Create new object type window",
+  "menu": "Double-click an empty part of the layout → pick it → Insert",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "shots/create-new-object-type-keyboard.png",
+  "box": [
+   452,
+   89,
+   31,
+   44
+  ]
+ },
+ {
+  "file": "icon-trigger.png",
+  "name": "Trigger (green arrow)",
+  "what": "Marks a condition that runs once at the moment it happens (e.g. On any key pressed)",
+  "where": "Add condition lists",
+  "menu": "",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "",
+  "box": null
+ },
+ {
+  "file": "icon-turret.png",
+  "name": "Turret behavior",
+  "what": "Turns an object to aim at targets in range",
+  "where": "Add behavior window, Movements group",
+  "menu": "Properties Bar → Behaviors → Add / edit → Add new behavior → double-click it",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "shots/add-behavior-platform.png",
+  "box": [
+   449,
+   416,
+   42,
+   42
+  ]
+ },
+ {
+  "file": "icon-tutorials.png",
+  "name": "Tutorials",
+  "what": "Lessons made by other users",
+  "where": "Start page",
+  "menu": "Start page → Tutorials",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "",
+  "box": null
+ },
+ {
+  "file": "icon-undo.png",
+  "name": "Undo",
+  "what": "Takes back the last change",
+  "where": "Toolbar at the top of the editor",
+  "menu": "Click it (Shortcut: Ctrl+Z)",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "",
+  "box": null
+ },
+ {
+  "file": "icon-asset-up.png",
+  "name": "Up a folder",
+  "what": "Goes back up one folder",
+  "where": "Asset Browser, bottom middle panel, top bar",
+  "menu": "",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "",
+  "box": null
+ },
+ {
+  "file": "icon-view-eye.png",
+  "name": "View options (eye)",
+  "what": "Changes what the layout view shows",
+  "where": "Top of the Layout 1 tab",
+  "menu": "",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "",
+  "box": null
+ },
+ {
+  "file": "icon-whats-new.png",
+  "name": "What's new",
+  "what": "Lists the latest Construct 3 changes",
+  "where": "Start page",
+  "menu": "",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "",
+  "box": null
+ },
+ {
+  "file": "icon-xml.png",
+  "name": "XML object",
+  "what": "Reads XML data",
+  "where": "Create new object type window",
+  "menu": "Double-click an empty part of the layout → pick it → Insert",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "shots/create-new-object-type-sprite.png",
+  "box": [
+   579,
+   203,
+   44,
+   28
+  ]
+ },
+ {
+  "file": "icon-zoom-in.png",
+  "name": "Zoom in",
+  "what": "Makes the picture in the Animations Editor bigger",
+  "where": "Animations Editor, top toolbar (right side)",
+  "menu": "Click it, or Ctrl + mouse wheel up",
+  "version": "Construct 3 (Nov 2026)",
+  "shot": "",
+  "box": null
+ }
+]

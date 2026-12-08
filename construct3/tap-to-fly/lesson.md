@@ -101,7 +101,7 @@ Harder | Pipe Bullet Speed 160 · Every 1.6 seconds
 | Position | 160, 180 |
 | Size | 32, 32 |
 
-1. Insert a **Sprite** named **Bird**. In the Animations Editor, **Import Frames → From Sheet** → **bird.png**, Columns **2**, 16 × 16, **Add all frames** ![Add all frames button](../../assets/construct3/icon-add-all-frames.png), **Import frames**. Delete the empty frame 0. **Animation 1**: Speed **6**, Loop on. Close the editor.
+1. Insert a **Sprite** ![Sprite object: a blue space invader](../../assets/construct3/icon-sprite.png) named **Bird**. In the Animations Editor, **Import Frames → From Sheet** → **bird.png**, Columns **2**, 16 × 16, **Add all frames** ![Add all frames button](../../assets/construct3/icon-add-all-frames.png), **Import frames**. Delete the empty frame 0. **Animation 1**: Speed **6**, Loop on. Close the editor.
 2. Type **Position 160, 180** and **Size 32, 32**. The bird flaps on the left, halfway up.
 
 ### 2B · Gravity
@@ -123,8 +123,8 @@ Harder | Pipe Bullet Speed 160 · Every 1.6 seconds
 | Touch → **On any touch start** ![Trigger: green arrow](../../assets/construct3/icon-trigger.png) | Bird → **Set angle of motion** → 270 |
 | | Bird → **Set speed** (Bullet) → 300 |
 
-1. Insert **Touch** and turn **Use mouse input** on.
-2. **Event sheet 1** ![Event sheet icon](../../assets/construct3/icon-event-sheet.png) → **Add event** → **Touch** → **On any touch start** ![Trigger: green arrow](../../assets/construct3/icon-trigger.png).
+1. Insert **Touch** ![Touch object: a pointing finger](../../assets/construct3/icon-touch.png) and turn **Use mouse input** on.
+2. **Event sheet 1** ![Event sheet icon](../../assets/construct3/icon-event-sheet.png) → **Add event** → **Touch** ![Touch object: a pointing finger](../../assets/construct3/icon-touch.png) → **On any touch start** ![Trigger: green arrow](../../assets/construct3/icon-trigger.png).
 3. **Add action** → **Bird** → **Set angle of motion** (Bullet) → **270**. **Add action** → **Bird** → **Set speed** (Bullet group) → **300**.
 4. **Preview** ![Preview button](../../assets/construct3/icon-preview.png). Click again and again: each click throws the bird upward, and gravity pulls it back down. Find the rhythm that keeps it in the middle.
 
@@ -147,7 +147,7 @@ Harder | Pipe Bullet Speed 160 · Every 1.6 seconds
 
 Quick notes: 32 × 400 stretches the 16 × 16 piece 25 times taller; the stripes go straight down, so it still looks right.
 
-1. Insert a **Sprite** named **Pipe** → **Load an image from a file** → **pipe.png**. Close the editor. Type **Size 32, 400**.
+1. Insert a **Sprite** ![Sprite object: a blue space invader](../../assets/construct3/icon-sprite.png) named **Pipe** → **Load an image from a file** → **pipe.png**. Close the editor. Type **Size 32, 400**.
 2. **Behaviors**: add **Bullet** ![Bullet icon](../../assets/construct3/icon-bullet.png) (Speed **120**, untick **Set angle**) and **Destroy outside layout**.
 3. Type **Position -100, -100**. The pipe moves outside the layout as the pattern, as in [Lesson 17, Part 3](../space-ship-fires/#part3).
 

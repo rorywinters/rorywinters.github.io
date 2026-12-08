@@ -6,7 +6,7 @@ demo: ../demos/physics-tower/
 demothumb: ../demos/physics-tower/thumb.png
 blurb: Build a tower of crates that obeys real-world physics, then tap anywhere to launch a ball at it and watch the crates tumble. A one-event phone game. About one class period.
 ---
-The **Physics** behaviour makes objects fall, stack, bounce and topple like real things. You build a tower of eight crates on the ground, and each tap launches a ball from the left towards the spot you tapped, with an **impulse**: a sudden push. These steps are for Construct 3 in the browser ([editor.construct.net](https://editor.construct.net/)).
+The **Physics** ![Physics behaviour: an atom](../../assets/construct3/icon-physics.png) behaviour makes objects fall, stack, bounce and topple like real things. You build a tower of eight crates on the ground, and each tap launches a ball from the left towards the spot you tapped, with an **impulse**: a sudden push. These steps are for Construct 3 in the browser ([editor.construct.net](https://editor.construct.net/)).
 
 @figure ../../piskel/lesson-12-crate-ball/img/crate-big.png The crate you stack into a tower.
 
@@ -30,7 +30,7 @@ The **Physics** behaviour makes objects fall, stack, bounce and topple like real
 
 | Word | Meaning |
 | --- | --- |
-| **Physics** | A behaviour that moves objects with gravity, weight, friction and bounce, like the real world. |
+| **Physics** ![Physics behaviour: an atom](../../assets/construct3/icon-physics.png) | A behaviour that moves objects with gravity, weight, friction and bounce, like the real world. |
 | **Immovable** | A Physics setting for things that never move, like the ground. Other physics objects bump into it. |
 | **Density** | How heavy an object is for its size. A dense ball knocks crates over more easily. |
 | **Collision mask** | The shape Physics uses for an object. **Circle** makes the ball roll. |
@@ -102,12 +102,12 @@ Start again | Keyboard R → Restart layout
 
 Quick notes: the ground's top edge is at Y 328; the rest hangs below the screen.
 
-1. Insert a **Sprite** named **Ground** → **Load an image from a file** → **ground.png**. Close the editor. Type **Position 320, 408** and **Size 640, 160**. Big grass and dirt fill the bottom of the screen.
-2. **Behaviors** → **Add new behavior** → **Physics** (Movements group) → **Add**. Close the window.
-3. Under **Physics**, tick **Immovable**.
+1. Insert a **Sprite** ![Sprite object: a blue space invader](../../assets/construct3/icon-sprite.png) named **Ground** → **Load an image from a file** → **ground.png**. Close the editor. Type **Position 320, 408** and **Size 640, 160**. Big grass and dirt fill the bottom of the screen.
+2. **Behaviors** → **Add new behavior** → **Physics** ![Physics behaviour: an atom](../../assets/construct3/icon-physics.png) (Movements group) → **Add**. Close the window.
+3. Under **Physics** ![Physics behaviour: an atom](../../assets/construct3/icon-physics.png), tick **Immovable**.
 4. **Preview** ![Preview button](../../assets/construct3/icon-preview.png). The ground stays put.
 
-- [ ] Ground has **Physics** with **Immovable** ticked
+- [ ] Ground has **Physics** ![Physics behaviour: an atom](../../assets/construct3/icon-physics.png) with **Immovable** ticked
 - [ ] The ground fills the bottom of the screen in Preview
 
 ## Part 3 · The tower
@@ -121,8 +121,8 @@ Quick notes: the ground's top edge is at Y 328; the rest hangs below the screen.
 
 Quick notes: two columns of four, touching. Each crate is 32 tall, so each row is 32 higher. The bottom row sits on the ground's top edge (312 + 16 = 328).
 
-1. Insert a **Sprite** named **Crate** → **Load an image from a file** → **crate.png**. Close the editor. Type **Position 464, 312** and **Size 32, 32**.
-2. **Behaviors** → add **Physics**. Leave **Immovable** unticked.
+1. Insert a **Sprite** ![Sprite object: a blue space invader](../../assets/construct3/icon-sprite.png) named **Crate** → **Load an image from a file** → **crate.png**. Close the editor. Type **Position 464, 312** and **Size 32, 32**.
+2. **Behaviors** → add **Physics** ![Physics behaviour: an atom](../../assets/construct3/icon-physics.png). Leave **Immovable** unticked.
 3. Drag **Crate** from **Object types** seven more times, typing each Position from the table and **Size 32, 32**. A tower of eight crates stands on the right.
 4. **Preview** ![Preview button](../../assets/construct3/icon-preview.png). The tower stands still (it may settle a tiny bit as the crates touch).
 
@@ -139,8 +139,8 @@ Quick notes: two columns of four, touching. Each crate is 32 tall, so each row i
 | Physics → Density | 5 |
 | Physics → Collision mask | Circle |
 
-1. Insert a **Sprite** named **Ball** → **Load an image from a file** → **ball.png**. Close the editor. Type **Position 100, 300** and **Size 16, 16**.
-2. **Behaviors** → add **Physics**. Under **Physics**, type **5** in **Density** and set **Collision mask** to **Circle**.
+1. Insert a **Sprite** ![Sprite object: a blue space invader](../../assets/construct3/icon-sprite.png) named **Ball** → **Load an image from a file** → **ball.png**. Close the editor. Type **Position 100, 300** and **Size 16, 16**.
+2. **Behaviors** → add **Physics** ![Physics behaviour: an atom](../../assets/construct3/icon-physics.png). Under **Physics** ![Physics behaviour: an atom](../../assets/construct3/icon-physics.png), type **5** in **Density** and set **Collision mask** to **Circle**.
 3. **Preview** ![Preview button](../../assets/construct3/icon-preview.png). The ball drops onto the ground on the left and settles.
 
 - [ ] Ball has Physics with Density 5 and Collision mask Circle
@@ -156,8 +156,8 @@ Quick notes: two columns of four, touching. Each crate is 32 tall, so each row i
 
 Quick notes: each tap puts the ball back at the launch spot, stops it, then kicks it towards your finger. Tap above the tower to lob it; tap at the tower to throw it straight.
 
-1. Insert **Touch** and turn **Use mouse input** on.
-2. **Event sheet 1** ![Event sheet icon](../../assets/construct3/icon-event-sheet.png) → **Add event** → **Touch** → **On any touch start** ![Trigger: green arrow](../../assets/construct3/icon-trigger.png).
+1. Insert **Touch** ![Touch object: a pointing finger](../../assets/construct3/icon-touch.png) and turn **Use mouse input** on.
+2. **Event sheet 1** ![Event sheet icon](../../assets/construct3/icon-event-sheet.png) → **Add event** → **Touch** ![Touch object: a pointing finger](../../assets/construct3/icon-touch.png) → **On any touch start** ![Trigger: green arrow](../../assets/construct3/icon-trigger.png).
 3. **Add action** → **Ball** → **Set position** → X **100**, Y **300**.
 4. **Add action** → **Ball** → **Set velocity** (Physics group) → X **0**, Y **0**.
 5. **Add action** → **Ball** → **Apply impulse toward position** (Physics group) → Impulse **4**, X `Touch.X`, Y `Touch.Y`, Image point **0**.
@@ -191,7 +191,7 @@ Optional. A key to build the tower again on the laptop.
 | Problem | Fix |
 | --- | --- |
 | Everything falls off the bottom | The ground's **Immovable** isn't ticked, or it has no Physics (Part 2). |
-| The crates fall through the ground | The ground has no **Physics** behaviour (only physics objects bump into each other). |
+| The crates fall through the ground | The ground has no **Physics** ![Physics behaviour: an atom](../../assets/construct3/icon-physics.png) behaviour (only physics objects bump into each other). |
 | The tower falls over at the start | Two crates overlap. Check each Position against the table (Part 3). |
 | The ball slides instead of rolling | **Collision mask** isn't Circle (Part 4). |
 | The ball barely moves | Make the Impulse bigger, for example **8** (Part 5). |

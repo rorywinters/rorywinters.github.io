@@ -26,7 +26,7 @@ A character that runs left and right with the arrow keys and jumps with the Up a
 | Word | Meaning |
 | --- | --- |
 | **Layout** | The level: the space where you place everything the player sees. |
-| **Sprite** | A picture object in the game, like the character or a platform. |
+| **Sprite** ![Sprite object: a blue space invader](../../assets/construct3/icon-sprite.png) | A picture object in the game, like the character or a platform. |
 | **Behaviour** | Ready-made movement you add to an object, like Platform (run and jump) or Solid (can be stood on). |
 | **Preview** ![Preview button: a black play triangle](../../assets/construct3/icon-preview.png) | Runs the game in a new tab so you can play it. |
 | **Event** | A rule on the event sheet: a condition on the left (when this is true) and actions on the right (do this). |
@@ -153,7 +153,7 @@ Place every object by typing its numbers into the **Properties Bar**. You can al
 | Zoom | About 800% (so each pixel is easy to see) |
 
 1. On the **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) tab (middle of the screen), double-click inside the layout (or right-click it and choose **Insert new object**).
-2. The **Create new object type** window opens. Click **Sprite** (under **General**; scroll down, or type **Sprite** in the **Search** box at the top-right). Type **Player** in **Name** at the bottom. Click **Insert**, then click on the layout. The **Animations Editor** opens over the middle of the screen. It starts with a blank 250 × 250 image (the bottom bar reads **Size: 250x250**).
+2. The **Create new object type** window opens. Click **Sprite** ![Sprite object: a blue space invader](../../assets/construct3/icon-sprite.png) (under **General**; scroll down, or type **Sprite** in the **Search** box at the top-right). Type **Player** in **Name** at the bottom. Click **Insert**, then click on the layout. The **Animations Editor** opens over the middle of the screen. It starts with a blank 250 × 250 image (the bottom bar reads **Size: 250x250**).
 
 ![Construct 3 Create new object type window: Sprite selected under General, a Name box at the bottom, and Insert and Cancel buttons](../../assets/construct3/create-new-object-sprite.png)
 
@@ -165,7 +165,7 @@ Place every object by typing its numbers into the **Properties Bar**. You can al
 
 ![Animations Editor bottom bar: zoom 400%, Pointer position, and Size: 32x32](../../assets/construct3/animations-editor-bottom-bar.png)
 
-4. In the editor's top toolbar, find the three magnifiers ![Three magnifier buttons: zoom in (plus), zoom out (minus), and reset zoom](../../assets/construct3/animations-editor-zoom.png) and click the first one, **Zoom in** (with the **+**), until the bottom bar reads about **800%** and the small square fills the middle of the editor. The bottom-left corner shows the zoom, and **Pointer** shows which pixel the mouse is over (across, then down). The second magnifier zooms out. If the square drifts off to one side, press and hold the **mouse wheel** and drag to pan it back to the middle.
+4. In the editor's top toolbar, find the three magnifiers ![Three magnifier buttons: zoom in (plus), zoom out (minus), and reset zoom](../../assets/construct3/animations-editor-zoom.png) and click the first one, **Zoom in** ![Zoom in: a magnifying glass with +](../../assets/construct3/icon-zoom-in.png) (with the **+**), until the bottom bar reads about **800%** and the small square fills the middle of the editor. The bottom-left corner shows the zoom, and **Pointer** shows which pixel the mouse is over (across, then down). The second magnifier zooms out. If the square drifts off to one side, press and hold the **mouse wheel** and drag to pan it back to the middle.
 
 ![Bottom-left of the Animations Editor: 800% and Pointer: 13, 17](../../assets/construct3/animations-editor-zoom-pointer.png)
 
@@ -207,7 +207,7 @@ Place every object by typing its numbers into the **Properties Bar**. You can al
 | Dirt colour (Red, Green, Blue) | 139, 90, 43 or **#8B5A2B** |
 | Grass colour (Red, Green, Blue) | 76, 175, 80 or **#4CAF50** |
 
-1. Insert a new **Sprite** called **Platform** ![Platform behaviour icon: an orange running figure](../../assets/construct3/icon-platform-behavior.png) the same way: double-click the layout, click **Sprite**, type **Platform** ![Platform behaviour icon: an orange running figure](../../assets/construct3/icon-platform-behavior.png) in **Name**, and click **Insert**, then click on the layout. The Animations Editor opens.
+1. Insert a new **Sprite** ![Sprite object: a blue space invader](../../assets/construct3/icon-sprite.png) called **Platform** ![Platform behaviour icon: an orange running figure](../../assets/construct3/icon-platform-behavior.png) the same way: double-click the layout, click **Sprite** ![Sprite object: a blue space invader](../../assets/construct3/icon-sprite.png), type **Platform** ![Platform behaviour icon: an orange running figure](../../assets/construct3/icon-platform-behavior.png) in **Name**, and click **Insert**, then click on the layout. The Animations Editor opens.
 
 ![Create new object type window with Sprite selected under General and Platform typed in the Name box](../../assets/construct3/create-new-object-platform.png)
 

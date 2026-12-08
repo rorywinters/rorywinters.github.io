@@ -116,11 +116,11 @@ The coin is one sprite with 4 frames. You import it the same way as the Jumping 
 Quick notes: Sprite named **Coin** · From Sheet, not From Files · delete the empty frame 0 so the panel reads (4) · Speed 8 + Loop makes it spin with no events.
 
 1. On the **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) tab (middle of the screen), double-click an empty part of the layout. The **Create new object type** window opens.
-2. Click **Sprite** (under **General**), type **Coin** in **Name** at the bottom, and click **Insert**. Click on the layout. The **Animations Editor** opens with one blank frame.
+2. Click **Sprite** ![Sprite object: a blue space invader](../../assets/construct3/icon-sprite.png) (under **General**), type **Coin** in **Name** at the bottom, and click **Insert**. Click on the layout. The **Animations Editor** opens with one blank frame.
 
 @figure ../../assets/construct3/create-new-object-sprite.png The Create new object type window: Sprite under General, with the Name box at the bottom.
 
-3. Right-click an empty white spot in the **Animation 1 Frames** panel (bottom middle of the editor, blue title bar). Hold the mouse over **Import Frames** and click **From Sheet**. Pick **coin.png** and click **Open**.
+3. Right-click an empty white spot in the **Animation 1 Frames** panel (bottom middle of the editor, blue title bar). Hold the mouse over **Import Frames** ![Import Frames: an arrow into a box](../../assets/construct3/icon-import-frames.png) and click **From Sheet**. Pick **coin.png** and click **Open**.
 4. In the From Sheet window, type **4** in **Columns**. Check **Rows 1**, **Width 16**, **Height 16**. Click **Add all frames** ![Add all frames button: a 3 by 3 grid of small squares](../../assets/construct3/icon-add-all-frames.png) (the grid button at the left end of the bar). Four coins appear along the bottom, numbered **0 to 3**.
 5. Click **Import frames** (bottom-right, beside Cancel). The panel reads **Animation 1 Frames (5)**: the empty frame 0, then your 4 coins.
 6. Right-click the empty **frame 0** and choose **Delete**. The panel reads **(4)**.

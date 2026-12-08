@@ -5,7 +5,7 @@ foldintro: yes
 demolink: ../demos/maze/
 blurb: Add a ghost to your maze that works out its own way around the walls to chase the rover, using the Pathfinding behaviour and a System event that repeats every second. One to two class periods.
 ---
-A chaser that moves in a straight line gets stuck on the first wall. The **Pathfinding** behaviour works out a route around the walls instead. You add a ghost, tell it once a second to **find a path** to the rover, and when the path is ready, to **move along** it. If it catches you, the maze starts over. These steps are for Construct 3 in the browser ([editor.construct.net](https://editor.construct.net/)).
+A chaser that moves in a straight line gets stuck on the first wall. The **Pathfinding** ![Pathfinding behaviour: a winding path to an X](../../assets/construct3/icon-pathfinding.png) behaviour works out a route around the walls instead. You add a ghost, tell it once a second to **find a path** to the rover, and when the path is ready, to **move along** it. If it catches you, the maze starts over. These steps are for Construct 3 in the browser ([editor.construct.net](https://editor.construct.net/)).
 
 @figure ../../piskel/lesson-08-ghost/img/ghost.gif The ghost you bring in. In the game it floats after the rover.
 
@@ -31,7 +31,7 @@ A chaser that moves in a straight line gets stuck on the first wall. The **Pathf
 
 | Word | Meaning |
 | --- | --- |
-| **Pathfinding** | A behaviour that works out a route around obstacles to a spot, then moves along it. |
+| **Pathfinding** ![Pathfinding behaviour: a winding path to an X](../../assets/construct3/icon-pathfinding.png) | A behaviour that works out a route around obstacles to a spot, then moves along it. |
 | **Obstacles** | What the path must go around. Here, every object with **Solid**: the Walls tilemap. |
 | **Cell size** | Pathfinding cuts the layout into squares this big to plan the route. 16 matches the tiles. |
 | **Find path** | An action that asks for a route to a spot. The answer comes a moment later. |
@@ -99,8 +99,8 @@ Faster ghost | Max speed 80 · Every 0.5 seconds
 
 Quick notes: 600, 40 is tile (37, 2), the top-right corridor, as far from the rover as the maze allows.
 
-1. Double-click an empty floor spot → **Sprite** → Name **Ghost** → **Insert** → click the layout.
-2. In the Animations Editor, right-click the **Animation 1 Frames** panel → **Import Frames** → **From Sheet** → **ghost.png**. Columns **2**, Rows 1, 16 × 16 → **Add all frames** ![Add all frames button](../../assets/construct3/icon-add-all-frames.png) → **Import frames**.
+1. Double-click an empty floor spot → **Sprite** ![Sprite object: a blue space invader](../../assets/construct3/icon-sprite.png) → Name **Ghost** → **Insert** → click the layout.
+2. In the Animations Editor, right-click the **Animation 1 Frames** panel → **Import Frames** ![Import Frames: an arrow into a box](../../assets/construct3/icon-import-frames.png) → **From Sheet** → **ghost.png**. Columns **2**, Rows 1, 16 × 16 → **Add all frames** ![Add all frames button](../../assets/construct3/icon-add-all-frames.png) → **Import frames**.
 3. Right-click the empty **frame 0** → **Delete**. Click **Animation 1**: Speed **4**, tick **Loop**. Close the editor.
 4. Type **Position 600, 40** and **Size 16, 16**. The ghost floats in the top-right corridor.
 
@@ -120,11 +120,11 @@ Leave the other Pathfinding settings as they are.
 
 Quick notes: 60 is a bit slower than the rover's 100, so you can escape. Rotate object No keeps the ghost upright, because it faces you.
 
-1. Click the **ghost**. **Behaviors** → **Add new behavior** → **Pathfinding** (Movements group, or search **Path**) → **Add**. Close the window.
-2. In the Properties Bar under **Pathfinding**, type **60** in **Max speed** and **16** in **Cell size**. Set **Rotate object** to **No**, and check **Obstacles** reads **Solids**.
+1. Click the **ghost**. **Behaviors** → **Add new behavior** → **Pathfinding** ![Pathfinding behaviour: a winding path to an X](../../assets/construct3/icon-pathfinding.png) (Movements group, or search **Path**) → **Add**. Close the window.
+2. In the Properties Bar under **Pathfinding** ![Pathfinding behaviour: a winding path to an X](../../assets/construct3/icon-pathfinding.png), type **60** in **Max speed** and **16** in **Cell size**. Set **Rotate object** to **No**, and check **Obstacles** reads **Solids**.
 3. **Preview** ![Preview button](../../assets/construct3/icon-preview.png). The ghost floats in place. It doesn't move until an event tells it where to go.
 
-- [ ] Ghost behaviors lists **Pathfinding**
+- [ ] Ghost behaviors lists **Pathfinding** ![Pathfinding behaviour: a winding path to an X](../../assets/construct3/icon-pathfinding.png)
 - [ ] Max speed 60, Cell size 16, Rotate object No, Obstacles Solids
 
 ## Part 4 · Chase the rover

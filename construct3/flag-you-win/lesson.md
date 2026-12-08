@@ -107,8 +107,8 @@ Lives too | WinText: … & " coins with " & Lives & " lives left"
 | **Animation 1** | Speed **3** · Loop **on** |
 
 1. Click **Layer 0** in the **Layers Bar** (bottom-right panel), so the flag lands on the game layer.
-2. Scroll the layout to the right end. Double-click an empty spot, choose **Sprite**, type **Flag** in **Name**, click **Insert**, click on the layout. The Animations Editor opens.
-3. Right-click the **Animation 1 Frames** panel → **Import Frames** → **From Sheet** → **flag.png**. Type **2** in **Columns**, check **Rows 1** and **16 × 16**, click **Add all frames** ![Add all frames button](../../assets/construct3/icon-add-all-frames.png), then **Import frames**.
+2. Scroll the layout to the right end. Double-click an empty spot, choose **Sprite** ![Sprite object: a blue space invader](../../assets/construct3/icon-sprite.png), type **Flag** in **Name**, click **Insert**, click on the layout. The Animations Editor opens.
+3. Right-click the **Animation 1 Frames** panel → **Import Frames** ![Import Frames: an arrow into a box](../../assets/construct3/icon-import-frames.png) → **From Sheet** → **flag.png**. Type **2** in **Columns**, check **Rows 1** and **16 × 16**, click **Add all frames** ![Add all frames button](../../assets/construct3/icon-add-all-frames.png), then **Import frames**.
 4. Right-click the empty **frame 0** → **Delete**. The panel reads **(2)**.
 5. Click **Animation 1**: **Speed 3**, tick **Loop**. Close the Animations Editor.
 

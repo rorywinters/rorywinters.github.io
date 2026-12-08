@@ -96,7 +96,7 @@ Wobbly rocks | Rock Set angle of motion random(80, 100)
 
 Quick notes: the same set-up as the laser in [Lesson 17, Part 3](../space-ship-fires/#part3), slower, and parked outside the layout as a pattern so only created rocks appear.
 
-1. Double-click the layout → **Sprite** → Name **Rock** → **Insert** → click the layout → **Load an image from a file** → **rock.png**. Close the editor. Type **Size 32, 32**.
+1. Double-click the layout → **Sprite** ![Sprite object: a blue space invader](../../assets/construct3/icon-sprite.png) → Name **Rock** → **Insert** → click the layout → **Load an image from a file** → **rock.png**. Close the editor. Type **Size 32, 32**.
 2. **Behaviors** → add **Bullet** ![Bullet icon](../../assets/construct3/icon-bullet.png), then **Destroy outside layout**. Close the window.
 3. Under **Bullet** ![Bullet icon](../../assets/construct3/icon-bullet.png), type **120** in **Speed** and untick **Set angle**.
 4. Type **Position -100, -100**. The rock jumps off the top-left corner of the layout, where it waits as the pattern.

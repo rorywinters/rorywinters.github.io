@@ -104,7 +104,7 @@ The player keeps its name, its size, its Platform behaviour and its event. Only 
 | Height | 32 |
 
 1. On the **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) tab, double-click the alien. The **Animations Editor** opens, showing the five alien poses in the **Animation 1 Frames** panel (bottom middle).
-2. Right-click an empty white spot in that panel, after the last frame. Hold the mouse over **Import Frames** and click **From Sheet**. This is the same as in [Outside Assets, step 2A](../platformer-outside-assets/#part2).
+2. Right-click an empty white spot in that panel, after the last frame. Hold the mouse over **Import Frames** ![Import Frames: an arrow into a box](../../assets/construct3/icon-import-frames.png) and click **From Sheet**. This is the same as in [Outside Assets, step 2A](../platformer-outside-assets/#part2).
 3. Pick your runner PNG and click **Open**. In the window that opens, type **2** in **Columns** and check **Rows 1**, **Width 32**, **Height 32**.
 4. Click **Add all frames** ![Add all frames button: a 3 by 3 grid of small black squares](../../assets/construct3/icon-add-all-frames.png) (the grid button at the left end of the bar). Two frames appear along the bottom, numbered **0** and **1**: facing right and facing left.
 5. Click **Import frames** (bottom-right, beside Cancel). The panel now reads **Animation 1 Frames (7)**: the five alien poses as frames 0 to 4, then the runner as frames 5 and 6.

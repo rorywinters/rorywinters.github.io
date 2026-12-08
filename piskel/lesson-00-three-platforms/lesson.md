@@ -92,7 +92,7 @@ You start with an empty, long, flat canvas (64 pixels wide, 16 tall) with a grid
 | **Palettes** panel | Right side, under Layers and Transform |
 | **Mouse position** (yellow numbers) | Bottom-right, under the Palettes panel. Shows column:row of the pixel under the mouse. It counts from 0, the same as this lesson. |
 | **Canvas** (where you draw) | Middle of the screen |
-| **Preview** window and the quick **#** grid button | Top-right corner. The # button stays hidden until you move the mouse to the top of the Preview window, under Create Sprite. |
+| **Preview** window and the quick **#** ![Grid on/off button: a yellow #](../../assets/piskel/icon-grid-toggle.png) grid button | Top-right corner. The # button stays hidden until you move the mouse to the top of the Preview window, under Create Sprite. |
 | **Settings** ![Settings icon: a gear](../../assets/piskel/icon-settings.png) (gear) and its **Grid** tab | Strip of icons on the far right edge. Background (Misc tab), grid colour and turning the grid on (Grid tab) are set here. |
 | **Resize** ![Resize icon](../../assets/piskel/icon-resize.png), **Save** ![Save icon: a floppy disk](../../assets/piskel/icon-save.png), **Export** ![Export icon](../../assets/piskel/icon-export.png), **Import** buttons | A strip of icons down the far right edge |
 
@@ -132,7 +132,7 @@ Hold your mouse over any icon and its name pops up. Piskel has no hidden panels 
 | Grid spacing | First square (a line around every pixel) |
 | Grid color | Pink (bottom row, fourth square). Green would vanish on the grass, and black or dark colours blend into the dark brown outlines. |
 
-6. **Quick on/off button.** Once the grid is set up, you can hide or show it without opening Settings. Move your mouse to the top of the **Preview** window (top-right corner, just under the **Create Sprite** button). Three small buttons appear. They stay hidden until the mouse is over them. The middle one, **#**, turns the grid off and on. Click it twice to try it, and leave the grid on.
+6. **Quick on/off button.** Once the grid is set up, you can hide or show it without opening Settings. Move your mouse to the top of the **Preview** window (top-right corner, just under the **Create Sprite** button). Three small buttons appear. They stay hidden until the mouse is over them. The middle one, **#** ![Grid on/off button: a yellow #](../../assets/piskel/icon-grid-toggle.png), turns the grid off and on. Click it twice to try it, and leave the grid on.
 
 ![Three buttons above the Preview window, under Create Sprite: 1x, a grid symbol, and an arrow](../../assets/piskel/preview-buttons.png)
 
@@ -152,7 +152,7 @@ Hold your mouse over any icon and its name pops up. Piskel has no hidden panels 
 | 6 | **#6B4220** | darker brown (specks) |
 | 7 | **#B4A08C** | pale grey-brown (stones) |
 
-1. Find the **Palettes** panel (right side, under **Layers** and **Transform**). It has a **+**, a dropdown with the palette's name, and a pencil.
+1. Find the **Palettes** panel (right side, under **Layers** and **Transform**). It has a **+** ![New palette: a white plus](../../assets/piskel/icon-new-palette.png), a dropdown with the palette's name, and a pencil.
 
 ![Piskel Palettes panel: a plus button, a dropdown showing the palette name, a pencil button, and two numbered colour swatches](../../assets/piskel/palettes-panel.png)
 
@@ -302,8 +302,8 @@ A small stone square. A light line on the top and left and a dark line on the bo
 
 1. Open a **new browser tab** (Ctrl+T) and go to [piskelapp.com](https://www.piskelapp.com/). Click **Create Sprite**.
 2. Click the **Resize** ![Resize icon](../../assets/piskel/icon-resize.png) icon. Check **Maintain aspect ratio** is still unticked (Piskel remembers it). Type **16** in **Width** and **16** in **Height** and click **Resize** ![Resize icon](../../assets/piskel/icon-resize.png). Close the panel.
-3. **Optional: make the Block palette.** In the **Palettes** panel, click **+**. In **Name**, type **Block**. Add the 4 colours from the table above, in order (first square **#3C3C46**): click a square, or the dashed **+** square for a new one, then paste or type its code in the box under the colour picker and press **Enter**. Click **Save** ![Save icon: a floppy disk](../../assets/piskel/icon-save.png). The panel shows **Block** with swatches 1 to 4. (The dropdown beside **+** switches between your palettes.)
-4. Make sure the grid is showing (the quick **#** button above the Preview) and zoom in until the square fills the middle of the screen.
+3. **Optional: make the Block palette.** In the **Palettes** panel, click **+** ![New palette: a white plus](../../assets/piskel/icon-new-palette.png). In **Name**, type **Block**. Add the 4 colours from the table above, in order (first square **#3C3C46**): click a square, or the dashed **+** square for a new one, then paste or type its code in the box under the colour picker and press **Enter**. Click **Save** ![Save icon: a floppy disk](../../assets/piskel/icon-save.png). The panel shows **Block** with swatches 1 to 4. (The dropdown beside **+** ![New palette: a white plus](../../assets/piskel/icon-new-palette.png) switches between your palettes.)
+4. Make sure the grid is showing (the quick **#** ![Grid on/off button: a yellow #](../../assets/piskel/icon-grid-toggle.png) button above the Preview) and zoom in until the square fills the middle of the screen.
 
 ### 3B · Outline and fill
 
@@ -371,8 +371,8 @@ A log is a cylinder lying on its side. Rounded ends and a light stripe near the 
 
 1. Open a **new browser tab**, go to [piskelapp.com](https://www.piskelapp.com/) and click **Create Sprite**.
 2. **Resize** ![Resize icon](../../assets/piskel/icon-resize.png) to **48** wide and **16** high (Maintain aspect ratio unticked). Close the panel.
-3. **Optional: make the Log palette.** In the **Palettes** panel, click **+**. In **Name**, type **Log**. Add the 5 colours from the table above, in order (first square **#4A2C12**): click a square, or the dashed **+** square for a new one, then paste or type its code in the box under the colour picker and press **Enter**. Click **Save** ![Save icon: a floppy disk](../../assets/piskel/icon-save.png). The panel shows **Log** with swatches 1 to 5. (The dropdown beside **+** switches between your palettes.)
-4. Make sure the grid is showing (the quick **#** button above the Preview) and zoom in.
+3. **Optional: make the Log palette.** In the **Palettes** panel, click **+** ![New palette: a white plus](../../assets/piskel/icon-new-palette.png). In **Name**, type **Log**. Add the 5 colours from the table above, in order (first square **#4A2C12**): click a square, or the dashed **+** square for a new one, then paste or type its code in the box under the colour picker and press **Enter**. Click **Save** ![Save icon: a floppy disk](../../assets/piskel/icon-save.png). The panel shows **Log** with swatches 1 to 5. (The dropdown beside **+** ![New palette: a white plus](../../assets/piskel/icon-new-palette.png) switches between your palettes.)
+4. Make sure the grid is showing (the quick **#** ![Grid on/off button: a yellow #](../../assets/piskel/icon-grid-toggle.png) button above the Preview) and zoom in.
 
 ### 4B · Outline and round ends
 

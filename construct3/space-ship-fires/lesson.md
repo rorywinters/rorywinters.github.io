@@ -112,7 +112,7 @@ Quick notes: the same set-up as the Maze in [Lesson 14, Part 1](../tilemap-maze/
 | Position | 320, 330 |
 | Size | 32, 32 |
 
-1. Double-click the layout → **Sprite** → Name **Ship** → **Insert** → click the layout. In the Animations Editor click **Load an image from a file** (folder icon) → **ship.png**. Close the editor.
+1. Double-click the layout → **Sprite** ![Sprite object: a blue space invader](../../assets/construct3/icon-sprite.png) → Name **Ship** → **Insert** → click the layout. In the Animations Editor click **Load an image from a file** (folder icon) → **ship.png**. Close the editor.
 2. Type **Position 320, 330** and **Size 32, 32** (the Piskel size × 2). The ship sits at the bottom middle, pointing up.
 
 ### 2B · Follow the finger
@@ -123,8 +123,8 @@ Quick notes: the same set-up as the Maze in [Lesson 14, Part 1](../tilemap-maze/
 
 Quick notes: the same idea as the Pong paddle ([Pong, step 7B](../../pong/#part7)) but sideways: the ship's X follows the finger, and clamp keeps it 16 pixels (half the ship) from each edge.
 
-1. Double-click the layout → **Touch** → **Insert**. Click **Touch** under Object types and turn **Use mouse input** on.
-2. Click the **Event sheet 1** ![Event sheet icon](../../assets/construct3/icon-event-sheet.png) tab. **Add event** → **Touch** → **Is in touch** → **Done**.
+1. Double-click the layout → **Touch** ![Touch object: a pointing finger](../../assets/construct3/icon-touch.png) → **Insert**. Click **Touch** ![Touch object: a pointing finger](../../assets/construct3/icon-touch.png) under Object types and turn **Use mouse input** on.
+2. Click the **Event sheet 1** ![Event sheet icon](../../assets/construct3/icon-event-sheet.png) tab. **Add event** → **Touch** ![Touch object: a pointing finger](../../assets/construct3/icon-touch.png) → **Is in touch** → **Done**.
 3. **Add action** → **Ship** → **Set X**. Type `clamp(Touch.X, 16, 624)` and click **Done**.
 4. **Preview** ![Preview button](../../assets/construct3/icon-preview.png). Hold the mouse button down and move left and right. The ship slides along the bottom under the mouse and stops at the edges.
 
@@ -144,7 +144,7 @@ Quick notes: the same idea as the Pong paddle ([Pong, step 7B](../../pong/#part7
 
 Quick notes: **Set angle** unticked keeps the laser upright; Part 4 sends it up the screen. Each laser is spawned by the ship, so the one you insert here is only a **pattern**. Construct copies new objects from one placed on a layout, so this pattern stays in the project, parked just outside the layout where the player never sees it. When the game starts, Destroy outside layout removes it.
 
-1. On the **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) tab, double-click → **Sprite** → Name **Laser** → **Insert** → click the layout. **Load an image from a file** → **laser.png**. Close the editor. Type **Size 8, 16**.
+1. On the **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) tab, double-click → **Sprite** ![Sprite object: a blue space invader](../../assets/construct3/icon-sprite.png) → Name **Laser** → **Insert** → click the layout. **Load an image from a file** → **laser.png**. Close the editor. Type **Size 8, 16**.
 2. **Behaviors** → **Add new behavior** → **Bullet** ![Bullet icon](../../assets/construct3/icon-bullet.png) (Movements) → **Add**. Then **Add new behavior** again → **Destroy outside layout** (in the **Attributes** group) → **Add**. Close the window. **Laser behaviors** lists both.
 3. Under **Bullet** ![Bullet icon](../../assets/construct3/icon-bullet.png) in the Properties Bar, type **400** in **Speed** and untick **Set angle**.
 4. With the laser still selected, type **Position -100, -100**. It jumps off the top-left corner of the layout. (Hold **Ctrl** and scroll the mouse wheel down to zoom out if you want to see it waiting there.)
