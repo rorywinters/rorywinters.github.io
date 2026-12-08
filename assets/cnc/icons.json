@@ -46,7 +46,7 @@
  {
   "key": "Y+",
   "name": "Y+",
-  "file": "icon-y-minusplus.png",
+  "file": "icon-y-plus.png",
   "box": [
    1362,
    320,
@@ -57,7 +57,7 @@
  {
   "key": "Z+",
   "name": "Z+",
-  "file": "icon-z-minusplus.png",
+  "file": "icon-z-plus.png",
   "box": [
    1517,
    320,
@@ -79,7 +79,7 @@
  {
   "key": "X+",
   "name": "X+",
-  "file": "icon-x-minusplus.png",
+  "file": "icon-x-plus.png",
   "box": [
    1440,
    370,
@@ -145,8 +145,13 @@
  {
   "key": "S4",
   "name": "Step 1",
-  "file": null,
-  "note": "hidden in Basic Training"
+  "file": "icon-s4.png",
+  "box": [
+   1517,
+   490,
+   71,
+   40
+  ]
  },
  {
   "key": "LASER",
