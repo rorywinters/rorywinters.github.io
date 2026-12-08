@@ -1,0 +1,297 @@
+[
+ {
+  "file": "shots/arrow-key-scripts.png",
+  "label": "The four arrow-key scripts: right change x by 10, left change x by -10, up change y by 10, down change y by -10",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "scratch/s1-meet-scratch/"
+  ]
+ },
+ {
+  "file": "shots/blocks-broadcast-control.png",
+  "label": "Blocks broadcast control",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "shots/blocks-control-end-sensing.png",
+  "label": "Blocks control end sensing",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "shots/blocks-looks-costumes-effects.png",
+  "label": "Blocks looks costumes effects",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "shots/blocks-looks-layers-sound.png",
+  "label": "Blocks looks layers sound",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "shots/blocks-motion-end-looks-start.png",
+  "label": "Blocks motion end looks start",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "shots/blocks-operators-end-variables.png",
+  "label": "Blocks operators end variables",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "shots/blocks-operators.png",
+  "label": "Blocks operators",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "shots/blocks-sensing-rest.png",
+  "label": "Blocks sensing rest",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "shots/blocks-sound-volume-events.png",
+  "label": "Blocks sound volume events",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "shots/browser-downloads-sb3.png",
+  "label": "The browser's Downloads list showing my-first-scratch (1).sb3 with Open file under it",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "scratch/s1-meet-scratch/"
+  ]
+ },
+ {
+  "file": "shots/choose-sprite-menu.png",
+  "label": "Choose sprite menu",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "shots/costumes-tab-paint-editor.png",
+  "label": "Costumes tab paint editor",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "shots/dropdown-space-key.png",
+  "label": "Dropdown space key",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "shots/editor-code-tab-motion.png",
+  "label": "Editor code tab motion",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "shots/flag-goto-forever.png",
+  "label": "The game loop so far: when green flag clicked, go to x: 0 y: 0, then an empty forever",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "scratch/s2-forever-and-if/"
+  ]
+ },
+ {
+  "file": "shots/forever-with-empty-if.png",
+  "label": "An empty if < > then inside the forever loop, under when green flag clicked and go to x: 0 y: 0",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "scratch/s2-forever-and-if/"
+  ]
+ },
+ {
+  "file": "shots/game-loop-four-ifs.png",
+  "label": "The finished game loop: four ifs for right, left, up and down arrow, with change x by 5, change x by -5, change y by 5 and change y by -5",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "scratch/s2-forever-and-if/"
+  ]
+ },
+ {
+  "file": "shots/green-flag-go-to-start.png",
+  "label": "The start script: when green flag clicked, then go to x: 0 y: 0",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "scratch/s1-meet-scratch/"
+  ]
+ },
+ {
+  "file": "shots/if-key-right-arrow.png",
+  "label": "The if now holds key (right arrow) pressed?, inside the forever loop",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "scratch/s2-forever-and-if/"
+  ]
+ },
+ {
+  "file": "shots/if-right-arrow-change-x-5.png",
+  "label": "change x by 5 inside the if key (right arrow) pressed? then",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "scratch/s2-forever-and-if/"
+  ]
+ },
+ {
+  "file": "shots/key-dropdown-open.png",
+  "label": "The key list open, with right arrow ticked",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "scratch/s1-meet-scratch/",
+   "scratch/s2-forever-and-if/"
+  ]
+ },
+ {
+  "file": "shots/open-dialog-downloads-sb3.png",
+  "label": "The Open window on Downloads, showing my-first-scratch (2).sb3, (1).sb3 and my-first-scratch.sb3 under Today",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "scratch/s1-meet-scratch/"
+  ]
+ },
+ {
+  "file": "shots/sounds-tab-sound-editor.png",
+  "label": "Sounds tab sound editor",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "shots/space-say-hello.png",
+  "label": "The Say hi script: when space key pressed, then say Hello! for 2 seconds",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "scratch/s1-meet-scratch/"
+  ]
+ },
+ {
+  "file": "shots/sprite-info-name-x-y.png",
+  "label": "Sprite info name x y",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "shots/stage-cat-says-hello.png",
+  "label": "On the stage: the cat with a Hello! speech bubble",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "scratch/s1-meet-scratch/"
+  ]
+ }
+]

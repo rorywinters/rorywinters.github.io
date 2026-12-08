@@ -1,0 +1,482 @@
+[
+ {
+  "file": "build-menu.png",
+  "label": "Build menu",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "content-drawer-add-blueprint-menu.png",
+  "label": "Content drawer add blueprint menu",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "content-drawer-add-menu.png",
+  "label": "Content drawer add menu",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "content-drawer.png",
+  "label": "Content drawer",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "details-panel.png",
+  "label": "Details panel",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "edit-menu.png",
+  "label": "Edit menu",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "file-menu.png",
+  "label": "File menu",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "help-menu.png",
+  "label": "Help menu",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "main-menu-bar.png",
+  "label": "Main menu bar",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "outliner.png",
+  "label": "Outliner",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "place-actors-basic.png",
+  "label": "Place actors basic",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "place-actors-categories.png",
+  "label": "Place actors categories",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "platforms-menu.png",
+  "label": "Platforms menu",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "select-menu.png",
+  "label": "Select menu",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "shots/city-beside-arena-wall-selected.png",
+  "label": "The city beside the Third Person arena, with the wall facing the city selected (orange outline)",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "unreal/city-from-blender/"
+  ]
+ },
+ {
+  "file": "shots/city-run-streets.png",
+  "label": "The character standing in a narrow street between the city's buildings",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "unreal/city-from-blender/"
+  ]
+ },
+ {
+  "file": "shots/cityjb-details-location-scale-10.png",
+  "label": "The Details panel for cityJB: Location 2010, −530, 160, Rotation 0, 0, 0, Scale 10, 10, 10",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "unreal/city-from-blender-simple/"
+  ]
+ },
+ {
+  "file": "shots/cityjb-folder-five-beacons.png",
+  "label": "What you should see in the CityJB folder: cityJB, M_Beacon, M_RampYellow, M_SafetyOrange and the five glowing instances MI_East, MI_Goal, MI_North, MI_South, MI_West. A white * on a thumbnail means it isn't saved yet: click Save All",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "unreal/city-from-blender/"
+  ]
+ },
+ {
+  "file": "shots/collision-complexity-complex-as-simple.png",
+  "label": "The Details search box with complexity typed in: Collision Complexity set to Use Complex Collision As Simple",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "unreal/city-from-blender/"
+  ]
+ },
+ {
+  "file": "shots/color-picker-hex-srgb-e02020.png",
+  "label": "The Color Picker: Hex sRGB box reading E02020FF, the new red shown top right, OK and Cancel at the bottom",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "unreal/city-from-blender/"
+  ]
+ },
+ {
+  "file": "shots/content-drawer-cityjb-empty.png",
+  "label": "The CityJB folder open and empty: 0 items",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "unreal/city-from-blender/"
+  ]
+ },
+ {
+  "file": "shots/content-drawer-cityjb-folder.png",
+  "label": "The Content Drawer with the new CityJB folder beside Characters, Input, LevelPrototyping and ThirdPerson",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "unreal/city-from-blender-simple/",
+   "unreal/city-from-blender/"
+  ]
+ },
+ {
+  "file": "shots/content-drawer-cityjb-mesh.png",
+  "label": "The CityJB folder in the Content Drawer: cityJB (Static Mesh, blue line) and Material",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "unreal/city-from-blender/"
+  ]
+ },
+ {
+  "file": "shots/import-collision-settings.png",
+  "label": "The Collision settings in the Import Content window: Import Collisions ticked, Fallback Collision Type 18DOP Simplified",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "unreal/city-from-blender/"
+  ]
+ },
+ {
+  "file": "shots/import-content-window.png",
+  "label": "The Import Content window: Import Source cityJB.fbx, Pipeline Stack Preset Assets, and the blue Import button at the bottom right",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "unreal/city-from-blender-simple/",
+   "unreal/city-from-blender/"
+  ]
+ },
+ {
+  "file": "shots/import-search-combine.png",
+  "label": "Searching combine in the Import Content window: Static Meshes, Combine Static Meshes, Do Not Combine Static Meshes",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "unreal/city-from-blender/"
+  ]
+ },
+ {
+  "file": "shots/import-static-meshes-collision-build.png",
+  "label": "Import static meshes collision build",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "shots/import-static-meshes-tab.png",
+  "label": "The Static Meshes tab of the Import Content window: Import Static Meshes ticked, Combine Static Meshes set to Do Not Combine, LOD Group None, and closed Collision and Build sections",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "unreal/city-from-blender/"
+  ]
+ },
+ {
+  "file": "shots/m-beacon-colour-param-white.png",
+  "label": "The Colour Vector Parameter node with a white Default Value and pins RGB, R, G, B, A, RGBA, to the left of the M_Beacon node",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "unreal/city-from-blender/"
+  ]
+ },
+ {
+  "file": "shots/m-beacon-wired.png",
+  "label": "M_Beacon wired: Colour RGB to Base Color and to Multiply A, Multiply B (20.0 here; use 5), Multiply output to Emissive Color",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "unreal/city-from-blender/"
+  ]
+ },
+ {
+  "file": "shots/main-toolbar-quick-add.png",
+  "label": "The main toolbar: Quick Add (grey cube with a green +) first, then the Blueprint and Cinematics buttons, then Play",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "unreal/city-from-blender/"
+  ]
+ },
+ {
+  "file": "shots/material-editor-new-m-safetyorange.png",
+  "label": "The Material Editor for M_SafetyOrange: the preview ball on the left, the empty grey graph, and the M_SafetyOrange node on the right with Base Color at the top",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "unreal/city-from-blender/"
+  ]
+ },
+ {
+  "file": "shots/mi-north-details-colour.png",
+  "label": "MI_North's Details: Colour ticked under Global Vector Parameter Values with a red swatch, and Parent M_Beacon. Save Sibling and Save Child aren't needed",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "unreal/city-from-blender/"
+  ]
+ },
+ {
+  "file": "shots/multiply-node-a-b.png",
+  "label": "The new Multiply node: A box reading 0.0, B box reading 1.0, and its output pin on the right",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "unreal/city-from-blender/"
+  ]
+ },
+ {
+  "file": "shots/new-project-third-person.png",
+  "label": "The New Project window: Games, Third Person highlighted, BLUEPRINT, Variant None, and CityRunJB as the Project Name",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "unreal/city-from-blender/"
+  ]
+ },
+ {
+  "file": "shots/play-toolbar.png",
+  "label": "Play toolbar",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "shots/project-browser-home.png",
+  "label": "The Unreal start window on Home: the blue New Project button at the top, My Projects under it",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "unreal/city-from-blender/"
+  ]
+ },
+ {
+  "file": "shots/quick-add-shapes-cube.png",
+  "label": "The Quick Add menu: Shapes highlighted, with Cube in the list beside it",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "unreal/city-from-blender/"
+  ]
+ },
+ {
+  "file": "shots/ramp-details-transform.png",
+  "label": "The ramp's Details: Location 650.0, −5650.0, −230.0; Rotation 0.0°, 14.0°, 0.0°; Scale 30.0, 8.0, 0.5",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "unreal/city-from-blender/"
+  ]
+ },
+ {
+  "file": "shots/safety-floor-and-ramp.png",
+  "label": "What you should see: the orange safety floor under the city, the yellow ramp leaning against the city's edge, and the arena beside it",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "unreal/city-from-blender/"
+  ]
+ },
+ {
+  "file": "tools-menu.png",
+  "label": "Tools menu",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "viewport-toolbar.png",
+  "label": "Viewport toolbar",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "window-menu.png",
+  "label": "Window menu",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ }
+]

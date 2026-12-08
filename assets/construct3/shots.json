@@ -1,0 +1,821 @@
+[
+ {
+  "file": "add-behavior-platform.png",
+  "label": "Construct 3 Add behavior window, Movements group, with Platform selected and the line Platform: Jump and run along platforms (solid/jump-thru objects) at the bottom, above the Add button",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "construct3/platformer-outside-assets/",
+   "construct3/platformer/"
+  ]
+ },
+ {
+  "file": "add-condition-keyboard-outside.png",
+  "label": "Construct 3 Add condition window: System, block, ground, Keyboard (highlighted) and log",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "construct3/face-the-way-you-run/"
+  ]
+ },
+ {
+  "file": "add-condition-system.png",
+  "label": "Add condition system",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "alien-frames-imported.png",
+  "label": "Bottom of the From Sheet window: Current frame 4, and five alien frames numbered 0 to 4, each 32x32: stand, crouch, jump, top and land",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "construct3/platformer-outside-assets/"
+  ]
+ },
+ {
+  "file": "alien-sharp-zoomed.png",
+  "label": "The alien zoomed in on the layout after Sampling Nearest: every pixel is a sharp square",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "construct3/platformer-outside-assets/"
+  ]
+ },
+ {
+  "file": "animation-frames-panel.png",
+  "label": "Construct 3 Animations Editor, bottom middle: a blue bar titled Animation 1 Frames (1) with one blank frame numbered 0 under it",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "construct3/platformer-outside-assets/"
+  ]
+ },
+ {
+  "file": "animation-properties-speed0-loop-off.png",
+  "label": "Animation Properties for Animation 1: Speed 0, Loop unticked, Repeat Count 1, Repeat To 0, Ping Pong unticked",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "construct3/face-the-way-you-run/"
+  ]
+ },
+ {
+  "file": "animation-properties-speed0.png",
+  "label": "Construct 3 Animation Properties after the change: Name Animation 1, Speed 0, Loop unticked, Repeat Count 1, Repeat To 0, Ping Pong unticked",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "construct3/platformer-outside-assets/"
+  ]
+ },
+ {
+  "file": "animation-properties-speed8-loop.png",
+  "label": "Animations list with Animation 1, and Animation Properties showing Speed 8 and Loop ticked",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "construct3/platformer-outside-assets/"
+  ]
+ },
+ {
+  "file": "animation-properties.png",
+  "label": "Construct 3 Animation Properties panel: Name Animation 1, Speed 5, Loop unticked, Repeat Count 1, Repeat To 0, Ping Pong unticked",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "construct3/platformer-outside-assets/"
+  ]
+ },
+ {
+  "file": "animations-editor-bottom-bar.png",
+  "label": "Animations Editor bottom bar: zoom 400%, Pointer position, and Size: 32x32",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "construct3/platformer/"
+  ]
+ },
+ {
+  "file": "animations-editor-tools-size.png",
+  "label": "Animations Editor tools column with the Pencil highlighted in yellow, and the Size slider and box reading 12 above the image",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "construct3/platformer/"
+  ]
+ },
+ {
+  "file": "animations-editor-zoom-pointer.png",
+  "label": "Bottom-left of the Animations Editor: 800% and Pointer: 13, 17",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "construct3/platformer/"
+  ]
+ },
+ {
+  "file": "animations-editor-zoom.png",
+  "label": "Three magnifier buttons: zoom in (plus), zoom out (minus), and reset zoom",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "construct3/platformer/"
+  ]
+ },
+ {
+  "file": "animations-editor.png",
+  "label": "Construct 3 Animations Editor for Player: colour picker and Red, Green, Blue boxes on the left, drawing tools down a narrow column, a Size box reading 12 at the top, an empty image in the middle, and Animations on the right",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "construct3/platformer-outside-assets/",
+   "construct3/platformer/"
+  ]
+ },
+ {
+  "file": "appearance-set-mirrored.png",
+  "label": "Player actions, Appearance group: Set blend mode, Set color, Set effect enabled, Set effect parameter, Set flipped and Set mirrored (highlighted)",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "construct3/face-the-way-you-run/",
+   "construct3/platformer/"
+  ]
+ },
+ {
+  "file": "behaviors-window-platform.png",
+  "label": "Construct 3 window titled Platform behaviors, with Name and Type columns and an Add new behavior link",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "construct3/platformer/"
+  ]
+ },
+ {
+  "file": "color-panel.png",
+  "label": "Construct 3 Animations Editor colour panel: a big red square in front of a white square, three small squares on the right, and Red 255, Green 0, Blue 0, Alpha 255 boxes with RGB, HSL and HEX links",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "construct3/platformer/"
+  ]
+ },
+ {
+  "file": "create-new-object-platform.png",
+  "label": "Create new object type window with Sprite selected under General and Platform typed in the Name box",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "construct3/platformer/"
+  ]
+ },
+ {
+  "file": "create-new-object-sprite.png",
+  "label": "Construct 3 Create new object type window: Sprite selected under General, a Name box at the bottom, and Insert and Cancel buttons",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "construct3/platformer-outside-assets/",
+   "construct3/platformer/"
+  ]
+ },
+ {
+  "file": "drop-ground-layout.png",
+  "label": "The ground platform sitting on the white Construct 3 layout",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "piskel/lesson-00-three-platforms/"
+  ]
+ },
+ {
+  "file": "drop-ground-object.png",
+  "label": "Construct 3 Project Bar: Object types folder containing a sprite called ground",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "construct3/platformer-outside-assets/",
+   "piskel/lesson-00-three-platforms/"
+  ]
+ },
+ {
+  "file": "example-player.png",
+  "label": "Example 32 by 32 character: a green box-shaped head with a smiling face and two long green legs",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "construct3/platformer/"
+  ]
+ },
+ {
+  "file": "frame-properties.png",
+  "label": "Construct 3 Frame Properties panel: Index 0, Duration 1, Tag empty, More Information Help",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "construct3/platformer-outside-assets/"
+  ]
+ },
+ {
+  "file": "frames-panel-6-blank.png",
+  "label": "Animation 1 Frames (6): an empty frame 0, then the five alien poses as frames 1 to 5",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "construct3/platformer-outside-assets/"
+  ]
+ },
+ {
+  "file": "frames-right-click-menu.png",
+  "label": "Frames right click menu",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "from-sheet-settings.png",
+  "label": "Construct 3 From Sheet window: Columns 5, Rows 1, Width 32, Height 32, Order Left to right, with the five alien poses shown underneath",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "construct3/platformer-outside-assets/"
+  ]
+ },
+ {
+  "file": "import-frames-button.png",
+  "label": "Bottom-right of the From Sheet window: an Import frames button beside Cancel",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "construct3/platformer-outside-assets/"
+  ]
+ },
+ {
+  "file": "insert-object-input-keyboard.png",
+  "label": "Insert object input keyboard",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "keyboard-added-object-types.png",
+  "label": "Project Bar Object types list with Keyboard added under block and ground, and the pop-up message Added Keyboard, this object is available to the entire project",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "construct3/face-the-way-you-run/",
+   "construct3/platformer/"
+  ]
+ },
+ {
+  "file": "keyboard-key-is-down.png",
+  "label": "Keyboard conditions list with Key is down highlighted, next to On any key pressed",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "construct3/face-the-way-you-run/",
+   "construct3/platformer/"
+  ]
+ },
+ {
+  "file": "layer-background-sky.png",
+  "label": "Construct 3 Properties Bar, Appearance group: Transparent unticked and Background color showing a sky-blue square with 135, 206, 235",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "construct3/platformer-outside-assets/",
+   "construct3/platformer/"
+  ]
+ },
+ {
+  "file": "layer-transparent-off.png",
+  "label": "Construct 3 Properties Bar, Appearance group: Transparent with an empty tick box",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "construct3/platformer-outside-assets/",
+   "construct3/platformer/"
+  ]
+ },
+ {
+  "file": "layers-bar-layer0.png",
+  "label": "Construct 3 Layers Bar for Layout 1: Layer 0 with a ticked visibility box and a padlock",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "construct3/platformer-outside-assets/",
+   "construct3/platformer/"
+  ]
+ },
+ {
+  "file": "layout-size-1280x720.png",
+  "label": "Construct 3 Properties Bar for Layout 1: Size opened with its arrow pointing down, showing 1280 x 720, Width 1280 and Height 720",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "construct3/platformer-outside-assets/",
+   "construct3/platformer/"
+  ]
+ },
+ {
+  "file": "movements-platform.png",
+  "label": "Movements platform",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "name-player.png",
+  "label": "Bottom of the Create new object type window: Name box reading Player, with Insert and Cancel buttons",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "construct3/platformer-outside-assets/",
+   "construct3/platformer/"
+  ]
+ },
+ {
+  "file": "outside-assets-layout.png",
+  "label": "Outside assets layout",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "platform-is-moving.png",
+  "label": "Platform is moving",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "player-behaviors-platform.png",
+  "label": "Construct 3 Player behaviors window listing one behaviour: Platform, type Platform, with the running figure icon",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "construct3/platformer-outside-assets/",
+   "construct3/platformer/"
+  ]
+ },
+ {
+  "file": "preview-animation-window.png",
+  "label": "Preview - Animation 1 window showing the green one-eyed alien, with a Restart button underneath",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "construct3/platformer-outside-assets/"
+  ]
+ },
+ {
+  "file": "project-bar-layout1.png",
+  "label": "Construct 3 Project Bar: the Platformer project folder, its Layouts folder open, and Layout 1 inside",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "construct3/platformer-outside-assets/",
+   "construct3/platformer/"
+  ]
+ },
+ {
+  "file": "project-bar-object-types.png",
+  "label": "Construct 3 Project Bar: Platformer with Layouts, Event sheets, Scripts, and Object types holding Platform and Player",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "construct3/platformer/"
+  ]
+ },
+ {
+  "file": "project-display-sampling-nearest.png",
+  "label": "Construct 3 project properties, Display group, with Sampling now set to Nearest",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "construct3/platformer-outside-assets/",
+   "construct3/platformer/",
+   "pong/"
+  ]
+ },
+ {
+  "file": "project-display-sampling.png",
+  "label": "Construct 3 project properties, Display group: Viewport size 1280 x 720, Viewport fit Auto, Fullscreen mode Letterbox scale, Orientations Landscape, and Sampling set to Trilinear",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "construct3/platformer-outside-assets/",
+   "construct3/platformer/",
+   "pong/"
+  ]
+ },
+ {
+  "file": "properties-behaviors.png",
+  "label": "Construct 3 Properties Bar: Instance variables and Behaviors groups, each with an Add / edit row; the Behaviors link is highlighted",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "construct3/platformer-outside-assets/",
+   "construct3/platformer/"
+  ]
+ },
+ {
+  "file": "rectangle-colours.png",
+  "label": "Rectangle colours",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "rectangle-options.png",
+  "label": "Rectangle tool options above the image: Border Thickness slider and box reading 1, a ticked Fill box and a ticked Border box",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "construct3/platformer/"
+  ]
+ },
+ {
+  "file": "set-mirrored-not-mirrored.png",
+  "label": "Parameters for Player: Set mirrored window with the State dropdown set to Not mirrored",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "construct3/face-the-way-you-run/",
+   "construct3/platformer/"
+  ]
+ },
+ {
+  "file": "shots/asset-browser.png",
+  "label": "The Asset Browser: Source drop-down, up arrow, settings gear and search box; free asset packs listed on the left and the open pack's files on the right",
+  "where": "Bottom panel, under the layout",
+  "shows": "Source: Store free bundled assets",
+  "version": "Construct 3 r506.4",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/layer-appearance-transparent-off-sky-blue.png",
+  "label": "Layer Appearance in the Properties Bar: Transparent unticked and the Background color box (click Layer 0 in the Layers Bar first)",
+  "where": "Properties Bar, Layer properties",
+  "shows": "Transparent off, Background color 135, 206, 235 (sky blue)",
+  "version": "Construct 3 r506.4",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": [
+   "construct3/flag-you-win/",
+   "construct3/tap-to-fly/",
+   "construct3/title-game-over/"
+  ]
+ },
+ {
+  "file": "shots/layers-bar-layer0-locked.png",
+  "label": "The Layers Bar with Layer 0: the visible tick box, the lock and the layer name",
+  "where": "Bottom-right panel",
+  "shows": "Layer 0, visible ticked",
+  "version": "Construct 3 r506.4",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": [
+   "construct3/flag-you-win/",
+   "construct3/scrolling-level/",
+   "construct3/space-ship-fires/",
+   "construct3/tilemap-maze/",
+   "construct3/title-game-over/",
+   "pong/"
+  ]
+ },
+ {
+  "file": "shots/layout-properties.png",
+  "label": "Layout properties in the Properties Bar (click Layout 1 in the Project Bar first): Name, Event sheet, Size, Unbounded scrolling, Sampling, Projection, Effects and the Editor grid settings",
+  "where": "Left panel",
+  "shows": "Size 2560 x 1440 (do not use for a step with a different size)",
+  "version": "Construct 3 r506.4",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": [
+   "construct3/flag-you-win/",
+   "construct3/scrolling-level/",
+   "construct3/space-ship-fires/",
+   "construct3/tilemap-maze/",
+   "construct3/title-game-over/",
+   "pong/"
+  ]
+ },
+ {
+  "file": "shots/layout-size-open-2560x1440.png",
+  "label": "Size opened with its arrow, showing Width and Height on their own rows",
+  "where": "Properties Bar, Layout properties",
+  "shows": "Width 2560, Height 1440",
+  "version": "Construct 3 r506.4",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/layout-size-open-640x360.png",
+  "label": "Size opened with its arrow, showing Width and Height on their own rows",
+  "where": "Properties Bar, Layout properties",
+  "shows": "Width 640, Height 360",
+  "version": "Construct 3 r506.4",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": [
+   "construct3/space-ship-fires/",
+   "construct3/tap-to-fly/",
+   "construct3/tilemap-maze/"
+  ]
+ },
+ {
+  "file": "shots/layout-size-open-width-height.png",
+  "label": "Size opened with its arrow, showing Width and Height on their own rows",
+  "where": "Properties Bar, Layout properties",
+  "shows": "Width 1280, Height 720",
+  "version": "Construct 3 r506.4",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": [
+   "construct3/flag-you-win/",
+   "construct3/title-game-over/",
+   "pong/"
+  ]
+ },
+ {
+  "file": "shots/panel-locations.png",
+  "label": "Labelled map of the Construct 3 editor: a coloured box and name on each panel (Properties Bar, main toolbar, Layout 1 and Event sheet 1 tabs, Layout, Asset Browser, Project Bar, Layers Bar)",
+  "where": "Whole window",
+  "shows": "Made from pong-editor-asset-browser.png for beginners",
+  "version": "Construct 3 r506.4",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": [
+   "construct3/best-score/",
+   "construct3/collect-coins/",
+   "construct3/explosions/",
+   "construct3/face-the-way-you-run/",
+   "construct3/falling-rocks/",
+   "construct3/flag-you-win/",
+   "construct3/jump-thru-moving-platforms/",
+   "construct3/pathfinding-ghost/",
+   "construct3/physics-tower/",
+   "construct3/platformer-outside-assets/",
+   "construct3/platformer/",
+   "construct3/play-on-phone/",
+   "construct3/scrolling-level/",
+   "construct3/slime-enemy/",
+   "construct3/sound-effects/",
+   "construct3/space-ship-fires/",
+   "construct3/star-catcher-1/",
+   "construct3/star-catcher-2/",
+   "construct3/tap-to-fly/",
+   "construct3/tap-to-move/",
+   "construct3/three-lives/",
+   "construct3/tilemap-maze/",
+   "construct3/title-game-over/",
+   "construct3/touch-buttons/",
+   "construct3/tough-rocks/",
+   "pong/"
+  ]
+ },
+ {
+  "file": "shots/pong-editor-asset-browser.png",
+  "label": "The whole Construct 3 editor with a project open: Properties Bar on the left, Layout 1 and Event sheet 1 tabs at the top, the layout in the middle, the Asset Browser along the bottom, the Project Bar top right and the Layers Bar bottom right",
+  "where": "Whole window",
+  "shows": "Pong project, Layout 1 open, 2D/3D/eye buttons, Asset Browser showing Store free bundled assets",
+  "version": "Construct 3 r506.4",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/project-bar-folders.png",
+  "label": "The Project Bar with its folders open: Layouts (Layout 1), Event sheets (Event sheet 1), Scripts, Object types, Families, Timelines, Flowcharts, 3D models, Sounds, Music, Videos, Fonts, Files",
+  "where": "Top-right panel",
+  "shows": "Pong project",
+  "version": "Construct 3 r506.4",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/start-page.png",
+  "label": "Construct 3 Start page: Menu, Save, Undo, Redo and Preview along the top; NEW and OPEN buttons; Recent projects on the left; Learn, Participate and Explore tiles",
+  "where": "Whole window when Construct 3 opens (editor.construct.net)",
+  "shows": "Recent projects pong2a.c3p and PongVersion1.c3p; Free edition; r506.4",
+  "version": "Construct 3 r506.4",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "sprite-animations-actions.png",
+  "label": "Sprite animations actions",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "sprite-animations-set-frame.png",
+  "label": "Sprite animations set frame",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "sprite-animations-start.png",
+  "label": "Sprite animations start",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "swatches.png",
+  "label": "Construct 3 swatches: black, red and white saved in the first three squares, the rest empty",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "construct3/platformer/"
+  ]
+ },
+ {
+  "file": "system-else.png",
+  "label": "System else",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "system-trigger-once.png",
+  "label": "System trigger once",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ }
+]

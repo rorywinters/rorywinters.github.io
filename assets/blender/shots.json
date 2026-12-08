@@ -1,0 +1,184 @@
+[
+ {
+  "file": "camera-lens-panel.png",
+  "label": "Camera lens panel",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "n-panel-camera-start.png",
+  "label": "N panel camera start",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "n-panel-location-changed.png",
+  "label": "N panel location changed",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "n-panel-location-keyed-120.png",
+  "label": "N panel location keyed 120",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "n-panel-location-keyed.png",
+  "label": "N panel location keyed",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "outliner-furniture-folded.png",
+  "label": "Outliner furniture folded",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "output-format-frame-range.png",
+  "label": "Output format frame range",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "output-path-default.png",
+  "label": "Output path default",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "output-properties-tab.png",
+  "label": "Output properties tab",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "output-video-encoding.png",
+  "label": "Output video encoding",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "render-engine-eevee.png",
+  "label": "Render engine eevee",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "scene-properties-camera.png",
+  "label": "Scene properties camera",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "timeline-end-120.png",
+  "label": "Timeline end 120",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "timeline-frame-boxes.png",
+  "label": "Timeline frame boxes: current frame 1, Start 1, End 250",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "blender/camera-1-push-in/"
+  ]
+ },
+ {
+  "file": "timeline-key-frame1.png",
+  "label": "Timeline key frame1",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "timeline-key-frame120.png",
+  "label": "Timeline key frame120",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "timeline-playhead-frame1.png",
+  "label": "Timeline playhead frame1",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "timeline-playhead-frame120.png",
+  "label": "Timeline playhead frame120",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ }
+]

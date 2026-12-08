@@ -1,0 +1,821 @@
+[
+ {
+  "file": "shots/3dviewport-sidebar-tabs.png",
+  "label": "3dviewport sidebar tabs",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "shots/add-mesh-quad-sphere.png",
+  "label": "Add mesh quad sphere",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "shots/add-scene-effect-bloom.png",
+  "label": "Add scene effect bloom",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "shots/add-scene-effect-list-1.png",
+  "label": "Add scene effect list 1",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "shots/add-scene-effect-list-2.png",
+  "label": "Add scene effect list 2",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "shots/adjust-symmetrize.png",
+  "label": "The Symmetrize settings: Direction -X to +X, Threshold 0.0001 m",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "blender5.3/s01-sidebar-search-outliner/"
+  ]
+ },
+ {
+  "file": "shots/armature-data-tab-panels.png",
+  "label": "The Armature data tab (running figure, highlighted on the left) with its panels closed: Motion Paths, Viewport Display, Inverse Kinematics, Selection Sets, Animation, Custom Properties",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "blender5.3/r00-candle-flame/"
+  ]
+ },
+ {
+  "file": "shots/armature-edit-mode-bone-tail.png",
+  "label": "Armature edit mode bone tail",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "shots/armature-viewport-display-in-front.png",
+  "label": "Viewport Display opened: under Show are Names, Shapes, Bone Colors and In Front. Tick In Front",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "blender5.3/r00-candle-flame/"
+  ]
+ },
+ {
+  "file": "shots/blender-menu.png",
+  "label": "Blender menu",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "shots/compositor-effects-add-scene-effect.png",
+  "label": "Compositor effects add scene effect",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "shots/desktop-shortcut.png",
+  "label": "Desktop shortcut",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "shots/edit-menu.png",
+  "label": "The Edit menu with Adjust Last Operation (F9) highlighted",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "blender5.3/s01-sidebar-search-outliner/"
+  ]
+ },
+ {
+  "file": "shots/editmode-item-dimensions.png",
+  "label": "Editmode item dimensions",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "shots/editmode-toolbar-loop-cut.png",
+  "label": "Edit Mode toolbar with the Loop Cut tool highlighted",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "blender5.3/r01-tube-man/"
+  ]
+ },
+ {
+  "file": "shots/editmode-toolbar-names-select-box.png",
+  "label": "Editmode toolbar names select box",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "shots/editmode-toolbar-names.png",
+  "label": "Editmode toolbar names",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "shots/fbx-export-panel.png",
+  "label": "The FBX export window in Blender 5.3 before any changes: Path Mode Auto, all six Object Types highlighted, Apply Scalings All Local. Change the three bold settings from the table.",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "unreal/city-from-blender/"
+  ]
+ },
+ {
+  "file": "shots/fbx-export-settings-done.png",
+  "label": "Fbx export settings done",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "shots/fbx-export-settings-final.png",
+  "label": "The finished FBX export settings: Path Mode Copy with Embed Textures blue, only Mesh highlighted, Apply Scalings FBX Units Scale, and cityJB.fbx in the name box",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "unreal/city-from-blender/"
+  ]
+ },
+ {
+  "file": "shots/fbx-object-types-mesh-only.png",
+  "label": "Object Types after one click on Mesh: only Mesh is blue, so the camera and lights are left out.",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "unreal/city-from-blender/"
+  ]
+ },
+ {
+  "file": "shots/fbx-path-mode-copy-embed-on.png",
+  "label": "Path Mode Copy with the Embed Textures box turned blue",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "unreal/city-from-blender/"
+  ]
+ },
+ {
+  "file": "shots/file-defaults-save-startup.png",
+  "label": "The File menu open at Defaults, with Save Startup File: Make the current file the default startup file",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "blender5.3/setup-fast-renders/"
+  ]
+ },
+ {
+  "file": "shots/file-view-fbx-export.png",
+  "label": "File view fbx export",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "shots/finished-h.png",
+  "label": "Finished h",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "shots/globe-effect-download-assets.png",
+  "label": "Globe effect download assets",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "shots/help-menu.png",
+  "label": "Help menu",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "shots/material-principled-panels.png",
+  "label": "The Material tab's Surface panel: Base Color, Metallic, Roughness, and closed panels including Sheen",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "blender5.3/b02-waving-canadian-flag/"
+  ]
+ },
+ {
+  "file": "shots/menu-search-circle-to-circle.png",
+  "label": "Menu search circle to circle",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "shots/menu-search-empty.png",
+  "label": "Menu search empty",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "shots/menu-search-splash.png",
+  "label": "Menu search splash",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "shots/mesh-transform-looptools.png",
+  "label": "Mesh transform looptools",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "shots/mode-dropdown.png",
+  "label": "The Mode menu open in the 3D Viewport header",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "blender5.3/b02-waving-canadian-flag/"
+  ]
+ },
+ {
+  "file": "shots/navigation-buttons.png",
+  "label": "The navigation buttons under the ball, top to bottom: zoom (magnifying glass), move (hand), camera view (camera) and perspective (grid)",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "blender5.3/s01-sidebar-search-outliner/"
+  ]
+ },
+ {
+  "file": "shots/navigation-gizmo.png",
+  "label": "Navigation gizmo",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "shots/outliner-chevron-popover-sort.png",
+  "label": "Outliner chevron popover sort",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "shots/outliner-object-row-city.png",
+  "label": "After renaming: the orange object row reads City, with the green Cube mesh data under it",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "unreal/city-from-blender/"
+  ]
+ },
+ {
+  "file": "shots/outliner-object-row-cube.png",
+  "label": "The Cube row in the Outliner: a blue highlight, an orange triangle icon and the name Cube",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "unreal/city-from-blender/"
+  ]
+ },
+ {
+  "file": "shots/outliner-sort-choices.png",
+  "label": "Outliner sort choices",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "shots/overwrite-startup-file.png",
+  "label": "The Overwrite Startup File box: Blender will start next time as it is now. Click Overwrite",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "blender5.3/setup-fast-renders/"
+  ]
+ },
+ {
+  "file": "shots/preferences-file-paths.png",
+  "label": "Preferences file paths",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "shots/preferences-menu-auto-save.png",
+  "label": "The menu that opens: Auto-Save Preferences ticked, then Save Preferences, Revert to Saved Preferences and Load Factory Preferences",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "blender5.3/setup-fast-renders/"
+  ]
+ },
+ {
+  "file": "shots/preferences-save-load-menu.png",
+  "label": "Preferences save load menu",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "shots/preferences-save-load-page.png",
+  "label": "The Preferences window: the small three-line button is in the very bottom left corner, under the list",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "blender5.3/setup-fast-renders/"
+  ]
+ },
+ {
+  "file": "shots/preferences-system-cycles-optix.png",
+  "label": "Preferences → System: Cycles Render Devices set to OptiX, NVIDIA GeForce RTX 5060 Ti ticked, Intel Core Ultra 7 265 unticked",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "blender5.3/setup-fast-renders/"
+  ]
+ },
+ {
+  "file": "shots/properties-visible-tabs.png",
+  "label": "The Properties tabs with their names: Physics is the blue circle with an orbit, Data the green triangle",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "blender5.3/b02-waving-canadian-flag/"
+  ]
+ },
+ {
+  "file": "shots/render-cycles-gpu-compute.png",
+  "label": "Done: Render Engine Cycles, Device GPU Compute",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "blender5.3/setup-fast-renders/"
+  ]
+ },
+ {
+  "file": "shots/render-denoise-oidn-use-gpu-off.png",
+  "label": "Render Denoise: OpenImageDenoise, Passes Albedo and Normal, Prefilter Accurate, Quality High, and Use GPU still unticked. Tick Use GPU",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "blender5.3/setup-fast-renders/"
+  ]
+ },
+ {
+  "file": "shots/render-denoise-oidn-use-gpu-on.png",
+  "label": "Done: OpenImageDenoise with Use GPU ticked",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "blender5.3/setup-fast-renders/"
+  ]
+ },
+ {
+  "file": "shots/render-device-choices.png",
+  "label": "The Device list open: CPU and GPU Compute. Pick GPU Compute",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "blender5.3/setup-fast-renders/"
+  ]
+ },
+ {
+  "file": "shots/render-sampling-render-denoise-closed.png",
+  "label": "Sampling → Render: Noise Threshold, Max Samples, Min Samples, Time Limit, then Denoise (ticked, closed)",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "blender5.3/setup-fast-renders/"
+  ]
+ },
+ {
+  "file": "shots/render-tab-cycles-cpu.png",
+  "label": "The Render tab with Render Engine Cycles and Device still on CPU. Change Device to GPU Compute",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "blender5.3/setup-fast-renders/"
+  ]
+ },
+ {
+  "file": "shots/scene-effect-new.png",
+  "label": "Scene effect new",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "shots/select-mode-buttons.png",
+  "label": "The three select mode buttons: Vertex (left, highlighted), Edge and Face",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "blender5.3/b02-waving-canadian-flag/"
+  ]
+ },
+ {
+  "file": "shots/shader-add-search-light.png",
+  "label": "Shader add search light",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "shots/shading-workspace.png",
+  "label": "The Shading workspace: the 3D Viewport on top and the node editor along the bottom half",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "blender5.3/b02-waving-canadian-flag/"
+  ]
+ },
+ {
+  "file": "shots/sidebar-item-edit-mode.png",
+  "label": "The Sidebar Item tab in Edit Mode: Median, then Dimensions, then the Global and Local buttons under them",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "blender5.3/s01-sidebar-search-outliner/"
+  ]
+ },
+ {
+  "file": "shots/sidebar-item-object-mode.png",
+  "label": "The Sidebar Item tab for the starting cube: Location 0, Rotation 0, Scale 1 and Dimensions 2 m",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "blender5.3/b02-waving-canadian-flag/",
+   "blender5.3/s01-sidebar-search-outliner/"
+  ]
+ },
+ {
+  "file": "shots/sidebar-tab-right-click-search.png",
+  "label": "Sidebar tab right click search",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "shots/snap-target-origin.png",
+  "label": "Snap target origin",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "shots/splash-5.3.0.png",
+  "label": "Splash 5.3.0",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "shots/transmission-dispersion-abbe.png",
+  "label": "Transmission dispersion abbe",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "shots/transmission-dispersion-narrow.png",
+  "label": "Transmission dispersion narrow",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "shots/tube-man-body-9-loop-cuts.png",
+  "label": "The tube with 9 rings up its sides",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "blender5.3/r01-tube-man/"
+  ]
+ },
+ {
+  "file": "shots/view-menu-full.png",
+  "label": "View menu full",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "shots/view-menu-right-click.png",
+  "label": "View menu right click",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "shots/viewport-denoise-dlss.png",
+  "label": "Viewport Denoise set: Denoiser DLSS, Upscale Mode Balanced",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "blender5.3/setup-fast-renders/"
+  ]
+ },
+ {
+  "file": "shots/viewport-denoise-optix.png",
+  "label": "Viewport denoise optix",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "shots/viewport-denoiser-choices.png",
+  "label": "The Viewport Denoiser list: Automatic, OptiX, OpenImageDenoise and DLSS. Pick DLSS here",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "blender5.3/setup-fast-renders/"
+  ]
+ },
+ {
+  "file": "shots/viewport-denoiser-dlss-picked.png",
+  "label": "Viewport denoiser dlss picked",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "shots/vse-blade-remove-gaps.png",
+  "label": "Vse blade remove gaps",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "shots/vse-blade-tool-settings.png",
+  "label": "Vse blade tool settings",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "shots/vse-blade-tool-workspace.png",
+  "label": "Vse blade tool workspace",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "shots/vse-strip-menu-ripple-delete.png",
+  "label": "Vse strip menu ripple delete",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "shots/way2-top-face-selected.png",
+  "label": "The small block with only its top face selected",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "blender5.3/s01-sidebar-search-outliner/"
+  ]
+ }
+]

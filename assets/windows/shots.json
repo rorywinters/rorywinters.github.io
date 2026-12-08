@@ -1,0 +1,134 @@
+[
+ {
+  "file": "shots/add-app-blender-exe.png",
+  "label": "Inside the Blender 5.3 folder: blender (Application, about 124 MB) selected, not blender-launcher",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "blender5.3/setup-fast-renders/"
+  ]
+ },
+ {
+  "file": "shots/add-app-blender-versions.png",
+  "label": "Inside Blender Foundation: folders for Blender 5.1, 5.2 and 5.3. Open Blender 5.3",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "blender5.3/setup-fast-renders/"
+  ]
+ },
+ {
+  "file": "shots/add-app-file-window-c-drive.png",
+  "label": "Add app file window c drive",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "shots/add-app-program-files.png",
+  "label": "Add app program files",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "shots/graphics-app-list.png",
+  "label": "Graphics app list",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "shots/graphics-blender-added.png",
+  "label": "Blender added to the Graphics list, with its path to Blender 5.3 blender.exe",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "blender5.3/setup-fast-renders/"
+  ]
+ },
+ {
+  "file": "shots/graphics-blender-gpu-preference.png",
+  "label": "Blender's settings opened: GPU preference says Let Windows decide",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "blender5.3/setup-fast-renders/"
+  ]
+ },
+ {
+  "file": "shots/graphics-gpu-preference-choices.png",
+  "label": "The GPU preference choices: Let Windows decide, Power Saving (Intel Graphics), and High Performance (NVIDIA GeForce RTX)",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "blender5.3/setup-fast-renders/"
+  ]
+ },
+ {
+  "file": "shots/graphics-page-add-app.png",
+  "label": "The Windows Graphics page: Search this list, and the Add desktop app button",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "blender5.3/setup-fast-renders/"
+  ]
+ },
+ {
+  "file": "shots/settings-display.png",
+  "label": "Settings display",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "shots/settings-graphics.png",
+  "label": "Settings graphics",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "shots/settings-system.png",
+  "label": "Settings system",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ }
+]

@@ -1,0 +1,229 @@
+[
+ {
+  "file": "align-center-tooltip.png",
+  "label": "Centre button with its tooltip: Align image to the center; CTRL Apply to all layers; SHIFT Apply to all frames",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "piskel/lesson-02-side-view-runner/"
+  ]
+ },
+ {
+  "file": "clone-tooltip.png",
+  "label": "Sheep button with its tooltip: Clone current layer to all frames",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "piskel/lesson-02-side-view-runner/"
+  ]
+ },
+ {
+  "file": "colour-chooser.png",
+  "label": "The Piskel colour chooser: a colour square and rainbow bar, with the text box at the bottom reading #000000, and a label saying Primary - left mouse button",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "piskel/lesson-00-jumping-alien/",
+   "piskel/lesson-00-three-platforms/",
+   "piskel/lesson-02-side-view-runner/"
+  ]
+ },
+ {
+  "file": "colour-squares.png",
+  "label": "Bottom of the tools column: the eyedropper tool, then the big black primary colour square, the smaller see-through secondary square behind it, and a curved arrow between them",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "piskel/lesson-00-jumping-alien/",
+   "piskel/lesson-00-three-platforms/",
+   "piskel/lesson-02-side-view-runner/"
+  ]
+ },
+ {
+  "file": "edit-palette.png",
+  "label": "Piskel Edit Palette window: Name box, two colour squares and a dashed plus square on the left; colour picker, a code box reading #6B4220 and colour sliders on the right; Cancel, Delete and Save buttons at the bottom",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "piskel/lesson-00-three-platforms/"
+  ]
+ },
+ {
+  "file": "flip-horizontally-tooltip.png",
+  "label": "Transform panel Flip button with its tooltip: Flip horizontally; ALT Flip vertically; CTRL Apply to all layers; SHIFT Apply to all frames",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "piskel/lesson-02-side-view-runner/",
+   "piskel/lesson-06-touch-buttons/"
+  ]
+ },
+ {
+  "file": "frame-tile-icons.png",
+  "label": "Frame 1 in the Frames column with the mouse over it: the number 1 in a yellow corner at the top-left, a bin at the top-right, a four-way arrow at the bottom-left and two overlapping pages at the bottom-right",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "piskel/lesson-00-jumping-alien/",
+   "piskel/lesson-02-side-view-runner/"
+  ]
+ },
+ {
+  "file": "mouse-position.png",
+  "label": "Yellow numbers at the bottom-right of Piskel: x17.60 (zoom), [48x16) 26:7 (canvas size, then column and row under the mouse), 1/1 (frame)",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "piskel/lesson-00-jumping-alien/",
+   "piskel/lesson-00-three-platforms/",
+   "piskel/lesson-02-side-view-runner/"
+  ]
+ },
+ {
+  "file": "palettes-panel.png",
+  "label": "Piskel Palettes panel: a plus button, a dropdown showing the palette name, a pencil button, and two numbered colour swatches",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "piskel/lesson-00-three-platforms/"
+  ]
+ },
+ {
+  "file": "pen-size.png",
+  "label": "Pen size: four squares in a row with the first, smallest one outlined in yellow; below it the Pen tool, also outlined in yellow",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "piskel/lesson-00-jumping-alien/",
+   "piskel/lesson-00-three-platforms/",
+   "piskel/lesson-02-side-view-runner/"
+  ]
+ },
+ {
+  "file": "platforms-export-png.png",
+  "label": "Piskel Export panel, PNG tab: Scale 1.0x, Resolution 64 by 16, and the Download button under Spritesheet file export showing 64 x 16 px, 1 frame",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "piskel/lesson-00-three-platforms/"
+  ]
+ },
+ {
+  "file": "platforms-grid-result.png",
+  "label": "Platforms grid result",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "platforms-ground-basic-screen.png",
+  "label": "Piskel canvas showing the basic ground platform with the pink grid: a dark brown outline, a green band across the top and brown dirt below",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "piskel/lesson-00-three-platforms/"
+  ]
+ },
+ {
+  "file": "platforms-save-panel.png",
+  "label": "Piskel Save panel: Title and Description both say ground; under Save offline as file is the yellow Save as.piskel button",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "piskel/lesson-00-three-platforms/"
+  ]
+ },
+ {
+  "file": "preview-buttons.png",
+  "label": "Three buttons above the Preview window, under Create Sprite: 1x, a grid symbol, and an arrow",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "piskel/lesson-00-jumping-alien/",
+   "piskel/lesson-00-three-platforms/",
+   "piskel/lesson-02-side-view-runner/"
+  ]
+ },
+ {
+  "file": "rotate-tooltip.png",
+  "label": "The next Transform button, a circular arrow, with its tooltip: Counter-clockwise rotation; ALT Clockwise rotation; CTRL Apply to all layers; SHIFT Apply to all frames",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "piskel/lesson-02-side-view-runner/",
+   "piskel/lesson-06-touch-buttons/"
+  ]
+ },
+ {
+  "file": "settings-background.png",
+  "label": "Settings panel, Misc tab: four Background choices, two checkerboards and two plain greys",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "piskel/lesson-00-jumping-alien/",
+   "piskel/lesson-00-three-platforms/",
+   "piskel/lesson-02-side-view-runner/"
+  ]
+ },
+ {
+  "file": "settings-grid.png",
+  "label": "Settings grid",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ }
+]

@@ -1,0 +1,297 @@
+[
+ {
+  "file": "attach-node-script.png",
+  "label": "Attach node script",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "confirm-main-scene.png",
+  "label": "Confirm main scene",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "create-new-node-window.png",
+  "label": "Create new node window",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "create-project-not-empty.png",
+  "label": "Create project not empty",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "editor-2d-node2d-root.png",
+  "label": "Editor 2d node2d root",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "editor-new-project-3d.png",
+  "label": "Editor new project 3d",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "filesystem-icon-svg.png",
+  "label": "Filesystem icon svg",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "inspector-node2d-transform.png",
+  "label": "Inspector node2d transform",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "inspector-texture-empty.png",
+  "label": "Texture box in the Inspector, showing <empty>",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "godot/g2d-1-first-scene/"
+  ]
+ },
+ {
+  "file": "inspector-texture-filled.png",
+  "label": "Inspector texture filled",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "inspector-transform-open.png",
+  "label": "Inspector transform open",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "menu-item-attach-script.png",
+  "label": "Attach Script... in the right-click menu",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "godot/g2d-2-arrow-keys/"
+  ]
+ },
+ {
+  "file": "menu-item-duplicate.png",
+  "label": "Duplicate in the right-click menu",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "godot/g2d-1-first-scene/",
+   "godot/g2d-3-run-and-jump/",
+   "godot/g2d-4-coins/",
+   "godot/g3d-2-spin/"
+  ]
+ },
+ {
+  "file": "menu-item-rename.png",
+  "label": "Rename in the right-click menu",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "godot/g2d-1-first-scene/"
+  ]
+ },
+ {
+  "file": "menu-scene-save.png",
+  "label": "Menu scene save",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "node-right-click-menu.png",
+  "label": "Node right click menu",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "project-manager-empty.png",
+  "label": "Project manager empty",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "run-buttons.png",
+  "label": "Run buttons",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "save-scene-as.png",
+  "label": "Save scene as",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "scene-dock-node2d.png",
+  "label": "Scene dock node2d",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "scene-level-staticbody2d.png",
+  "label": "Scene level staticbody2d",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "script-editor-extends.png",
+  "label": "Script editor extends",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "search-sprite2d.png",
+  "label": "Search sprite2d",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "search-staticbody2d.png",
+  "label": "Search staticbody2d",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "staticbody2d-warning.png",
+  "label": "StaticBody2D in the Scene dock with a yellow warning triangle",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "godot/g2d-3-run-and-jump/"
+  ]
+ },
+ {
+  "file": "template-object-empty.png",
+  "label": "Template set to Object: Empty",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "godot/g2d-2-arrow-keys/"
+  ]
+ },
+ {
+  "file": "toolbar-2d.png",
+  "label": "Toolbar 2d",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "warning-folder-not-empty.png",
+  "label": "Warning folder not empty",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ }
+]

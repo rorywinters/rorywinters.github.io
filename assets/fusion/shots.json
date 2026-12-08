@@ -1,0 +1,76 @@
+[
+ {
+  "file": "finish-sketch-palette.png",
+  "label": "Finish Sketch button at the bottom of the Sketch Palette, under the 3D Sketch box",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "fusion/lesson-00-groove-block/"
+  ]
+ },
+ {
+  "file": "manufacture-toolbar.png",
+  "label": "Manufacture toolbar",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "navigation-bar.png",
+  "label": "Navigation bar",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "timeline.png",
+  "label": "The Timeline: a row of small feature icons along the bottom",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "fusion/chair-cushion/"
+  ]
+ },
+ {
+  "file": "viewcube-top.png",
+  "label": "Viewcube top",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "viewcube.png",
+  "label": "Viewcube",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "workspace-menu.png",
+  "label": "Workspace menu",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-08",
+  "label_from": "file-name",
+  "used_in": []
+ }
+]
