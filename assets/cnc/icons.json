@@ -1,0 +1,289 @@
+[
+ {
+  "key": "PAPER",
+  "name": "PAPER",
+  "file": "icon-paper.png",
+  "box": [
+   1285,
+   234,
+   71,
+   40
+  ]
+ },
+ {
+  "key": "ZX",
+  "name": "ZERO X",
+  "file": "icon-zx.png",
+  "box": [
+   1362,
+   234,
+   71,
+   40
+  ]
+ },
+ {
+  "key": "ZY",
+  "name": "ZERO Y",
+  "file": "icon-zy.png",
+  "box": [
+   1440,
+   234,
+   71,
+   40
+  ]
+ },
+ {
+  "key": "ZZ",
+  "name": "ZERO Z",
+  "file": "icon-zz.png",
+  "box": [
+   1517,
+   234,
+   71,
+   40
+  ]
+ },
+ {
+  "key": "Y+",
+  "name": "Y+",
+  "file": "icon-y-minusplus.png",
+  "box": [
+   1362,
+   320,
+   71,
+   44
+  ]
+ },
+ {
+  "key": "Z+",
+  "name": "Z+",
+  "file": "icon-z-minusplus.png",
+  "box": [
+   1517,
+   320,
+   71,
+   44
+  ]
+ },
+ {
+  "key": "X-",
+  "name": "X-",
+  "file": "icon-x-minus.png",
+  "box": [
+   1285,
+   370,
+   71,
+   44
+  ]
+ },
+ {
+  "key": "X+",
+  "name": "X+",
+  "file": "icon-x-minusplus.png",
+  "box": [
+   1440,
+   370,
+   71,
+   44
+  ]
+ },
+ {
+  "key": "Y-",
+  "name": "Y-",
+  "file": "icon-y-minus.png",
+  "box": [
+   1362,
+   420,
+   71,
+   44
+  ]
+ },
+ {
+  "key": "Z-",
+  "name": "Z-",
+  "file": "icon-z-minus.png",
+  "box": [
+   1517,
+   420,
+   71,
+   44
+  ]
+ },
+ {
+  "key": "S1",
+  "name": "Step .001",
+  "file": "icon-s1.png",
+  "box": [
+   1285,
+   490,
+   71,
+   40
+  ]
+ },
+ {
+  "key": "S2",
+  "name": "Step .01",
+  "file": "icon-s2.png",
+  "box": [
+   1362,
+   490,
+   71,
+   40
+  ]
+ },
+ {
+  "key": "S3",
+  "name": "Step .1",
+  "file": "icon-s3.png",
+  "box": [
+   1440,
+   490,
+   71,
+   40
+  ]
+ },
+ {
+  "key": "S4",
+  "name": "Step 1",
+  "file": null,
+  "note": "hidden in Basic Training"
+ },
+ {
+  "key": "LASER",
+  "name": "LASER",
+  "file": "icon-laser.png",
+  "box": [
+   1285,
+   556,
+   59,
+   40
+  ]
+ },
+ {
+  "key": "TOOL",
+  "name": "TOOL",
+  "file": "icon-tool.png",
+  "box": [
+   1350,
+   556,
+   52,
+   40
+  ]
+ },
+ {
+  "key": "MEASURE",
+  "name": "MEASURE",
+  "file": "icon-measure.png",
+  "box": [
+   1408,
+   556,
+   87,
+   40
+  ]
+ },
+ {
+  "key": "PROG",
+  "name": "PROGRAM",
+  "file": "icon-prog.png",
+  "box": [
+   1501,
+   556,
+   91,
+   40
+  ]
+ },
+ {
+  "key": "RESET",
+  "name": "RESET",
+  "file": "icon-reset.png",
+  "box": [
+   1285,
+   604,
+   124,
+   41
+  ]
+ },
+ {
+  "key": "HINT",
+  "name": "HINTS",
+  "file": null,
+  "note": "hidden in Basic Training"
+ },
+ {
+  "key": "RUN",
+  "name": "RUN",
+  "file": "icon-run.png",
+  "box": [
+   1415,
+   604,
+   173,
+   41
+  ]
+ },
+ {
+  "key": "VTOP",
+  "name": "Top view",
+  "file": "icon-vtop.png",
+  "box": [
+   1285,
+   672,
+   71,
+   40
+  ]
+ },
+ {
+  "key": "VFRONT",
+  "name": "Front view",
+  "file": "icon-vfront.png",
+  "box": [
+   1362,
+   672,
+   71,
+   40
+  ]
+ },
+ {
+  "key": "VCLOSE",
+  "name": "Close view",
+  "file": "icon-vclose.png",
+  "box": [
+   1440,
+   672,
+   71,
+   40
+  ]
+ },
+ {
+  "key": "V3D",
+  "name": "3D view",
+  "file": "icon-v3d.png",
+  "box": [
+   1517,
+   672,
+   71,
+   40
+  ]
+ },
+ {
+  "key": "SCORE",
+  "name": "SCORE",
+  "file": "icon-score.png",
+  "box": [
+   1285,
+   720,
+   148,
+   40
+  ]
+ },
+ {
+  "key": "CERT",
+  "name": "CERTIFICATE",
+  "file": "icon-cert.png",
+  "box": [
+   1440,
+   720,
+   148,
+   40
+  ]
+ }
+]
