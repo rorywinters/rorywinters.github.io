@@ -104,6 +104,9 @@
   "added": "2026-12-08",
   "label_from": "rory-chat",
   "used_in": [
+   "blender5.3/r00-candle-flame/",
+   "blender5.3/r01-tube-man/",
+   "blender5.3/r02-piranha-swim/",
    "blender5.3/r03-spider-walk/"
   ]
  },
@@ -398,6 +401,16 @@
   "version": "",
   "added": "2026-12-08",
   "label_from": "file-name",
+  "used_in": []
+ },
+ {
+  "file": "shots/outliner-armature-bone-tree.png",
+  "label": "The Outliner with an Armature opened up: the Armature object (orange figure), its Pose, its Armature data (green figure), one Bone and Bone Collections. Click the arrows to open each level.",
+  "where": "Outliner, top right",
+  "shows": "One bone called Bone (a new armature before any extra bones)",
+  "version": "Blender 5.3",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
   "used_in": []
  },
  {
