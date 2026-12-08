@@ -93,6 +93,7 @@ Top and bottom | if y position > 160 → set y to 160 | if < −160 → set y to
 | 4 | **key (down arrow) pressed?** ![key (space) pressed?](../../assets/scratch/icon-block-key-pressed.png) | **change y by** ![change y by (10)](../../assets/scratch/icon-block-change-y.png) `-5` |
 
 1. Drag **if < > then** ![if < > then](../../assets/scratch/icon-block-if-then.png) (Control) inside the **forever** ![forever](../../assets/scratch/icon-block-forever.png) mouth.
+   ![An empty if < > then inside the forever loop, under when green flag clicked and go to x: 0 y: 0](../../assets/scratch/shots/forever-with-empty-if.png)
 2. Click **Sensing** ![Sensing](../../assets/scratch/icon-cat-sensing.png) (light blue). Drag **key (space) pressed?** ![key (space) pressed?](../../assets/scratch/icon-block-key-pressed.png) into the pointed hole of the **if** ![if < > then](../../assets/scratch/icon-block-if-then.png). The hole fits only pointed blocks. Change **space** ![Key dropdown (space)](../../assets/scratch/icon-dropdown-key.png) to **right arrow**.
    ![The key list open, with right arrow ticked](../../assets/scratch/shots/key-dropdown-open.png)
 3. Drag **change x by (10)** ![change x by (10)](../../assets/scratch/icon-block-change-x.png) inside the **if** ![if < > then](../../assets/scratch/icon-block-if-then.png) and type `5`.
