@@ -116,6 +116,7 @@ Quick notes: the same steps as the Win layout in [Lesson 9, Part 3](../flag-you-
    ![Size opened with its ▼ arrow: Width 1280 and Height 720 on their own rows](../../assets/construct3/shots/layout-size-open-width-height.png)
 5. In the **Layers Bar** (bottom-right panel), click **Layer 0**, untick **Transparent**, and set **Background color** to **135, 206, 235**. The Title layout turns sky blue.
    ![The Layers Bar (bottom-right panel): Layer 0 with its visible tick box and lock](../../assets/construct3/shots/layers-bar-layer0-locked.png)
+   ![Layer 0 Appearance: Transparent unticked and Background color 135, 206, 235 (sky blue)](../../assets/construct3/shots/layer-appearance-transparent-off-sky-blue.png)
 
 ### 2B · The words and the Play button
 
@@ -184,6 +185,7 @@ Quick notes: Reset global variables puts Score back to 0 and Lives back to 3 bef
 
 1. Add another layout with its own event sheet (**Layouts** → **Add layout**, add the event sheet). Rename the layout **GameOver** and its new event sheet **GameOver sheet**. Set the layout's **Size 1280, 720** and check its **Event sheet** reads **GameOver sheet**.
 2. On the **GameOver** tab, set **Layer 0**: Transparent off, Background color **135, 206, 235**.
+   ![Layer 0 Appearance: Transparent unticked and Background color 135, 206, 235 (sky blue)](../../assets/construct3/shots/layer-appearance-transparent-off-sky-blue.png)
 3. Insert a **Text** named **OverText** with the values in the table.
 4. Drag **PlayButton** from **Object types** onto the GameOver layout. Type **Position 640, 440** and **Size 128, 128**.
 

@@ -153,6 +153,7 @@ A new layout is like a new screen. When you add it, Construct offers to add an e
 2. In the same list, find **Event sheet**. Check it reads **Event sheet 2**. If it reads **(none)** or Event sheet 1, click it and pick **Event sheet 2**.
 3. In the **Layers Bar**, click **Layer 0**. Untick **Transparent** and set **Background color** to **135, 206, 235**, as in [Lesson 1, step 1B](../platformer-outside-assets/#part1). The Win layout turns sky blue.
    ![The Layers Bar (bottom-right panel): Layer 0 with its visible tick box and lock](../../assets/construct3/shots/layers-bar-layer0-locked.png)
+   ![Layer 0 Appearance: Transparent unticked and Background color 135, 206, 235 (sky blue)](../../assets/construct3/shots/layer-appearance-transparent-off-sky-blue.png)
 
 ### 3C · The words
 
