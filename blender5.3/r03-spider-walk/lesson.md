@@ -309,6 +309,8 @@ Z | 0 m
 @endfold
 
 @fold Leg 4 · Leg4.L and Shin4.L
+> **Try it by eye (optional):** on Leg 4, try placing the bones without the numbers first. After **Add bone**, click only the small ball at the bottom of the bone (its **head**). Choose **Armature → Transform → Move** (Shortcut: G), move the mouse until the ball sits at the hip, and click. Then click the ball at the top (its **tail**) and move it to the knee the same way. For Shin4.L, in **Rough place tail**, take the tail all the way to the foot. While moving, press **X**, **Y** or **Z** to slide along one direction only, and turn the view (or choose **View → Viewpoint → Top**, Shortcut: Numpad 7) to check the bone is inside the leg from more than one side. When you're done, look at the Item tab and compare your numbers with the ones below, then type the real numbers so your rig matches the lesson.
+
 **Upper bone, Leg4.L**
 
 1. **Add bone:** choose **Add → Single Bone** ![Single Bone icon: a white bone](../../assets/blender5.3/icon-add-single-bone.png). (Shortcut: Shift+A) A new bone stands straight up on the 3D Cursor, in front of the spider.
