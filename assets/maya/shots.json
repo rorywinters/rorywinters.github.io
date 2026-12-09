@@ -482,5 +482,15 @@
   "added": "2026-12-09",
   "label_from": "rory-chat",
   "used_in": []
+ },
+ {
+  "file": "shots/render-settings-common-tab.png",
+  "label": "The Render Settings window (Windows → Rendering Editors → Render Settings), Common tab: where renders are saved, the file type and the image size. The System tab holds Render Device (CPU or GPU). An Arnold Update Available notice sits at the top right.",
+  "where": "Separate Render Settings window",
+  "shows": "Render Using Arnold Renderer; tabs Common, Arnold Renderer, System, AOVs, Diagnostics; Image format exr; Image size 960 x 540; Frame Range 1 to 10",
+  "version": "Maya 2027.2",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": []
  }
 ]
