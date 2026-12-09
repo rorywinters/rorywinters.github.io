@@ -1,0 +1,3363 @@
+[
+ {
+  "file": "icon-bottom-script-editor-button.png",
+  "name": "Script Editor Button",
+  "what": "Script Editor Button",
+  "where": "Bottom right corner of the window",
+  "menu": "Click it",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-curves-shelf-01-nurbs-circle.png",
+  "name": "Nurbs Circle",
+  "what": "Nurbs Circle",
+  "where": "Shelf, Curves tab",
+  "menu": "Click the Curves tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-curves-shelf-02-nurbs-square.png",
+  "name": "Nurbs Square",
+  "what": "Nurbs Square",
+  "where": "Shelf, Curves tab",
+  "menu": "Click the Curves tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-curves-shelf-03-cv-curve-tool.png",
+  "name": "Cv Curve Tool",
+  "what": "Cv Curve Tool",
+  "where": "Shelf, Curves tab",
+  "menu": "Click the Curves tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-curves-shelf-04-pencil-curve-tool.png",
+  "name": "Pencil Curve Tool",
+  "what": "Pencil Curve Tool",
+  "where": "Shelf, Curves tab",
+  "menu": "Click the Curves tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-curves-shelf-05-three-point-circular-arc.png",
+  "name": "Three Point Circular Arc",
+  "what": "Three Point Circular Arc",
+  "where": "Shelf, Curves tab",
+  "menu": "Click the Curves tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-curves-shelf-06-attach-curves.png",
+  "name": "Attach Curves",
+  "what": "Attach Curves",
+  "where": "Shelf, Curves tab",
+  "menu": "Click the Curves tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-curves-shelf-07-detach-curves.png",
+  "name": "Detach Curves",
+  "what": "Detach Curves",
+  "where": "Shelf, Curves tab",
+  "menu": "Click the Curves tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-curves-shelf-08-insert-knot.png",
+  "name": "Insert Knot",
+  "what": "Insert Knot",
+  "where": "Shelf, Curves tab",
+  "menu": "Click the Curves tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-curves-shelf-09-extend-curve.png",
+  "name": "Extend Curve",
+  "what": "Extend Curve",
+  "where": "Shelf, Curves tab",
+  "menu": "Click the Curves tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-curves-shelf-10-offset-curve.png",
+  "name": "Offset Curve",
+  "what": "Offset Curve",
+  "where": "Shelf, Curves tab",
+  "menu": "Click the Curves tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-curves-shelf-11-rebuild-curve.png",
+  "name": "Rebuild Curve",
+  "what": "Rebuild Curve",
+  "where": "Shelf, Curves tab",
+  "menu": "Click the Curves tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-curves-shelf-12-add-points-tool.png",
+  "name": "Add Points Tool",
+  "what": "Add Points Tool",
+  "where": "Shelf, Curves tab",
+  "menu": "Click the Curves tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-curves-shelf-13-curve-editing-tool.png",
+  "name": "Curve Editing Tool",
+  "what": "Curve Editing Tool",
+  "where": "Shelf, Curves tab",
+  "menu": "Click the Curves tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-curves-shelf-14-bezier-curve-tool.png",
+  "name": "Bezier Curve Tool",
+  "what": "Bezier Curve Tool",
+  "where": "Shelf, Curves tab",
+  "menu": "Click the Curves tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-arnold-about.png",
+  "name": "About",
+  "what": "About",
+  "where": "Arnold menu, menu bar at the top",
+  "menu": "Arnold \u2192 About",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-arnold-curve-collector.png",
+  "name": "Curve Collector",
+  "what": "Curve Collector",
+  "where": "Arnold menu, menu bar at the top",
+  "menu": "Arnold \u2192 Curve Collector",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-arnold-gaussian-splat.png",
+  "name": "Gaussian Splat",
+  "what": "Gaussian Splat",
+  "where": "Arnold menu, menu bar at the top",
+  "menu": "Arnold \u2192 Gaussian Splat",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-arnold-open-arnold-renderview.png",
+  "name": "Open Arnold Renderview",
+  "what": "Open Arnold Renderview",
+  "where": "Arnold menu, menu bar at the top",
+  "menu": "Arnold \u2192 Open Arnold Renderview",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-arnold-open-renderview-logs.png",
+  "name": "Open Renderview Logs",
+  "what": "Open Renderview Logs",
+  "where": "Arnold menu, menu bar at the top",
+  "menu": "Arnold \u2192 Open Renderview Logs",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-arnold-render.png",
+  "name": "Render",
+  "what": "Render",
+  "where": "Arnold menu, menu bar at the top",
+  "menu": "Arnold \u2192 Render",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-arnold-standin.png",
+  "name": "Standin",
+  "what": "Standin",
+  "where": "Arnold menu, menu bar at the top",
+  "menu": "Arnold \u2192 Standin",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-arnold-volume.png",
+  "name": "Volume",
+  "what": "Volume",
+  "where": "Arnold menu, menu bar at the top",
+  "menu": "Arnold \u2192 Volume",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-create-adobe-illustrator-object.png",
+  "name": "Adobe Illustrator Object",
+  "what": "Adobe Illustrator Object",
+  "where": "Create menu, menu bar at the top",
+  "menu": "Create \u2192 Adobe Illustrator Object",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-create-annotation.png",
+  "name": "Annotation",
+  "what": "Annotation",
+  "where": "Create menu, menu bar at the top",
+  "menu": "Create \u2192 Annotation",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-create-construction-plane.png",
+  "name": "Construction Plane",
+  "what": "Construction Plane",
+  "where": "Create menu, menu bar at the top",
+  "menu": "Create \u2192 Construction Plane",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-create-locator.png",
+  "name": "Locator",
+  "what": "Locator",
+  "where": "Create menu, menu bar at the top",
+  "menu": "Create \u2192 Locator",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-create-materialx-stack.png",
+  "name": "Materialx Stack",
+  "what": "Materialx Stack",
+  "where": "Create menu, menu bar at the top",
+  "menu": "Create \u2192 Materialx Stack",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-create-polygon-type.png",
+  "name": "Polygon Type",
+  "what": "Polygon Type",
+  "where": "Create menu, menu bar at the top",
+  "menu": "Create \u2192 Polygon Type",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-create-svg.png",
+  "name": "SVG",
+  "what": "SVG",
+  "where": "Create menu, menu bar at the top",
+  "menu": "Create \u2192 SVG",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-create-sweep-mesh.png",
+  "name": "Sweep Mesh",
+  "what": "Sweep Mesh",
+  "where": "Create menu, menu bar at the top",
+  "menu": "Create \u2192 Sweep Mesh",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-create-usd.png",
+  "name": "USD",
+  "what": "USD",
+  "where": "Create menu, menu bar at the top",
+  "menu": "Create \u2192 USD",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-curves-add-points-tool.png",
+  "name": "Add Points Tool",
+  "what": "Add Points Tool",
+  "where": "Curves menu, menu bar at the top",
+  "menu": "Curves \u2192 Add Points Tool",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-curves-align.png",
+  "name": "Align",
+  "what": "Align",
+  "where": "Curves menu, menu bar at the top",
+  "menu": "Curves \u2192 Align",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-curves-attach.png",
+  "name": "Attach",
+  "what": "Attach",
+  "where": "Curves menu, menu bar at the top",
+  "menu": "Curves \u2192 Attach",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-curves-bend.png",
+  "name": "Bend",
+  "what": "Bend",
+  "where": "Curves menu, menu bar at the top",
+  "menu": "Curves \u2192 Bend",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-curves-curl.png",
+  "name": "Curl",
+  "what": "Curl",
+  "where": "Curves menu, menu bar at the top",
+  "menu": "Curves \u2192 Curl",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-curves-cut.png",
+  "name": "Cut",
+  "what": "Cut",
+  "where": "Curves menu, menu bar at the top",
+  "menu": "Curves \u2192 Cut",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-curves-cv-hardness.png",
+  "name": "Cv Hardness",
+  "what": "Cv Hardness",
+  "where": "Curves menu, menu bar at the top",
+  "menu": "Curves \u2192 Cv Hardness",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-curves-detach.png",
+  "name": "Detach",
+  "what": "Detach",
+  "where": "Curves menu, menu bar at the top",
+  "menu": "Curves \u2192 Detach",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-curves-duplicate-surface-curves.png",
+  "name": "Duplicate Surface Curves",
+  "what": "Duplicate Surface Curves",
+  "where": "Curves menu, menu bar at the top",
+  "menu": "Curves \u2192 Duplicate Surface Curves",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-curves-edit-curve-tool.png",
+  "name": "Edit Curve Tool",
+  "what": "Edit Curve Tool",
+  "where": "Curves menu, menu bar at the top",
+  "menu": "Curves \u2192 Edit Curve Tool",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-curves-fillet.png",
+  "name": "Fillet",
+  "what": "Fillet",
+  "where": "Curves menu, menu bar at the top",
+  "menu": "Curves \u2192 Fillet",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-curves-fit-b-spline.png",
+  "name": "Fit B Spline",
+  "what": "Fit B Spline",
+  "where": "Curves menu, menu bar at the top",
+  "menu": "Curves \u2192 Fit B Spline",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-curves-insert-knot.png",
+  "name": "Insert Knot",
+  "what": "Insert Knot",
+  "where": "Curves menu, menu bar at the top",
+  "menu": "Curves \u2192 Insert Knot",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-curves-intersect.png",
+  "name": "Intersect",
+  "what": "Intersect",
+  "where": "Curves menu, menu bar at the top",
+  "menu": "Curves \u2192 Intersect",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-curves-lock-length.png",
+  "name": "Lock Length",
+  "what": "Lock Length",
+  "where": "Curves menu, menu bar at the top",
+  "menu": "Curves \u2192 Lock Length",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-curves-move-seam.png",
+  "name": "Move Seam",
+  "what": "Move Seam",
+  "where": "Curves menu, menu bar at the top",
+  "menu": "Curves \u2192 Move Seam",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-curves-open-close.png",
+  "name": "Open Close",
+  "what": "Open Close",
+  "where": "Curves menu, menu bar at the top",
+  "menu": "Curves \u2192 Open Close",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-curves-project-tangent.png",
+  "name": "Project Tangent",
+  "what": "Project Tangent",
+  "where": "Curves menu, menu bar at the top",
+  "menu": "Curves \u2192 Project Tangent",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-curves-rebuild.png",
+  "name": "Rebuild",
+  "what": "Rebuild",
+  "where": "Curves menu, menu bar at the top",
+  "menu": "Curves \u2192 Rebuild",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-curves-reverse-direction.png",
+  "name": "Reverse Direction",
+  "what": "Reverse Direction",
+  "where": "Curves menu, menu bar at the top",
+  "menu": "Curves \u2192 Reverse Direction",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-curves-scale-curvature.png",
+  "name": "Scale Curvature",
+  "what": "Scale Curvature",
+  "where": "Curves menu, menu bar at the top",
+  "menu": "Curves \u2192 Scale Curvature",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-curves-smooth-curve-tool.png",
+  "name": "Smooth Curve Tool",
+  "what": "Smooth Curve Tool",
+  "where": "Curves menu, menu bar at the top",
+  "menu": "Curves \u2192 Smooth Curve Tool",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-curves-smooth.png",
+  "name": "Smooth",
+  "what": "Smooth",
+  "where": "Curves menu, menu bar at the top",
+  "menu": "Curves \u2192 Smooth",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-curves-straighten.png",
+  "name": "Straighten",
+  "what": "Straighten",
+  "where": "Curves menu, menu bar at the top",
+  "menu": "Curves \u2192 Straighten",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-curves-unlock-length.png",
+  "name": "Unlock Length",
+  "what": "Unlock Length",
+  "where": "Curves menu, menu bar at the top",
+  "menu": "Curves \u2192 Unlock Length",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-deform-blend-shape.png",
+  "name": "Blend Shape",
+  "what": "Blend Shape",
+  "where": "Deform menu, menu bar at the top",
+  "menu": "Deform \u2192 Blend Shape",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-deform-cluster.png",
+  "name": "Cluster",
+  "what": "Cluster",
+  "where": "Deform menu, menu bar at the top",
+  "menu": "Deform \u2192 Cluster",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-deform-delta-mush.png",
+  "name": "Delta Mush",
+  "what": "Delta Mush",
+  "where": "Deform menu, menu bar at the top",
+  "menu": "Deform \u2192 Delta Mush",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-deform-display-intermediate-objects.png",
+  "name": "Display Intermediate Objects",
+  "what": "Display Intermediate Objects",
+  "where": "Deform menu, menu bar at the top",
+  "menu": "Deform \u2192 Display Intermediate Objects",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-deform-edit-membership-tool.png",
+  "name": "Edit Membership Tool",
+  "what": "Edit Membership Tool",
+  "where": "Deform menu, menu bar at the top",
+  "menu": "Deform \u2192 Edit Membership Tool",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-deform-export-weights.png",
+  "name": "Export Weights",
+  "what": "Export Weights",
+  "where": "Deform menu, menu bar at the top",
+  "menu": "Deform \u2192 Export Weights",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-deform-hide-intermediate-objects.png",
+  "name": "Hide Intermediate Objects",
+  "what": "Hide Intermediate Objects",
+  "where": "Deform menu, menu bar at the top",
+  "menu": "Deform \u2192 Hide Intermediate Objects",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-deform-import-weights.png",
+  "name": "Import Weights",
+  "what": "Import Weights",
+  "where": "Deform menu, menu bar at the top",
+  "menu": "Deform \u2192 Import Weights",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-deform-lattice.png",
+  "name": "Lattice",
+  "what": "Lattice",
+  "where": "Deform menu, menu bar at the top",
+  "menu": "Deform \u2192 Lattice",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-deform-mirror-deformer-weights.png",
+  "name": "Mirror Deformer Weights",
+  "what": "Mirror Deformer Weights",
+  "where": "Deform menu, menu bar at the top",
+  "menu": "Deform \u2192 Mirror Deformer Weights",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-deform-ml-deformer.png",
+  "name": "Ml Deformer",
+  "what": "Ml Deformer",
+  "where": "Deform menu, menu bar at the top",
+  "menu": "Deform \u2192 Ml Deformer",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-deform-morph.png",
+  "name": "Morph",
+  "what": "Morph",
+  "where": "Deform menu, menu bar at the top",
+  "menu": "Deform \u2192 Morph",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-deform-paint-membership.png",
+  "name": "Paint Membership",
+  "what": "Paint Membership",
+  "where": "Deform menu, menu bar at the top",
+  "menu": "Deform \u2192 Paint Membership",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-deform-point-on-curve.png",
+  "name": "Point On Curve",
+  "what": "Point On Curve",
+  "where": "Deform menu, menu bar at the top",
+  "menu": "Deform \u2192 Point On Curve",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-deform-proximity-wrap.png",
+  "name": "Proximity Wrap",
+  "what": "Proximity Wrap",
+  "where": "Deform menu, menu bar at the top",
+  "menu": "Deform \u2192 Proximity Wrap",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-deform-sculpt.png",
+  "name": "Sculpt",
+  "what": "Sculpt",
+  "where": "Deform menu, menu bar at the top",
+  "menu": "Deform \u2192 Sculpt",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-deform-shrinkwrap.png",
+  "name": "Shrinkwrap",
+  "what": "Shrinkwrap",
+  "where": "Deform menu, menu bar at the top",
+  "menu": "Deform \u2192 Shrinkwrap",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-deform-soft-modification-tool.png",
+  "name": "Soft Modification Tool",
+  "what": "Soft Modification Tool",
+  "where": "Deform menu, menu bar at the top",
+  "menu": "Deform \u2192 Soft Modification Tool",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-deform-solidify.png",
+  "name": "Solidify",
+  "what": "Solidify",
+  "where": "Deform menu, menu bar at the top",
+  "menu": "Deform \u2192 Solidify",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-deform-tension.png",
+  "name": "Tension",
+  "what": "Tension",
+  "where": "Deform menu, menu bar at the top",
+  "menu": "Deform \u2192 Tension",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-deform-texture.png",
+  "name": "Texture",
+  "what": "Texture",
+  "where": "Deform menu, menu bar at the top",
+  "menu": "Deform \u2192 Texture",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-deform-wire.png",
+  "name": "Wire",
+  "what": "Wire",
+  "where": "Deform menu, menu bar at the top",
+  "menu": "Deform \u2192 Wire",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-deform-wrap.png",
+  "name": "Wrap",
+  "what": "Wrap",
+  "where": "Deform menu, menu bar at the top",
+  "menu": "Deform \u2192 Wrap",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-deform-wrinkle.png",
+  "name": "Wrinkle",
+  "what": "Wrinkle",
+  "where": "Deform menu, menu bar at the top",
+  "menu": "Deform \u2192 Wrinkle",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-edit-mesh-add-divisions.png",
+  "name": "Add Divisions",
+  "what": "Add Divisions",
+  "where": "Edit Mesh menu, menu bar at the top",
+  "menu": "Edit Mesh \u2192 Add Divisions",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-edit-mesh-assign-invisible-faces.png",
+  "name": "Assign Invisible Faces",
+  "what": "Assign Invisible Faces",
+  "where": "Edit Mesh menu, menu bar at the top",
+  "menu": "Edit Mesh \u2192 Assign Invisible Faces",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-edit-mesh-average-vertices.png",
+  "name": "Average Vertices",
+  "what": "Average Vertices",
+  "where": "Edit Mesh menu, menu bar at the top",
+  "menu": "Edit Mesh \u2192 Average Vertices",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-edit-mesh-bevel.png",
+  "name": "Bevel",
+  "what": "Bevel",
+  "where": "Edit Mesh menu, menu bar at the top",
+  "menu": "Edit Mesh \u2192 Bevel",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-edit-mesh-bridge.png",
+  "name": "Bridge",
+  "what": "Bridge",
+  "where": "Edit Mesh menu, menu bar at the top",
+  "menu": "Edit Mesh \u2192 Bridge",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-edit-mesh-chamfer-vertices.png",
+  "name": "Chamfer Vertices",
+  "what": "Chamfer Vertices",
+  "where": "Edit Mesh menu, menu bar at the top",
+  "menu": "Edit Mesh \u2192 Chamfer Vertices",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-edit-mesh-circularize.png",
+  "name": "Circularize",
+  "what": "Circularize",
+  "where": "Edit Mesh menu, menu bar at the top",
+  "menu": "Edit Mesh \u2192 Circularize",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-edit-mesh-collapse.png",
+  "name": "Collapse",
+  "what": "Collapse",
+  "where": "Edit Mesh menu, menu bar at the top",
+  "menu": "Edit Mesh \u2192 Collapse",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-edit-mesh-connect.png",
+  "name": "Connect",
+  "what": "Connect",
+  "where": "Edit Mesh menu, menu bar at the top",
+  "menu": "Edit Mesh \u2192 Connect",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-edit-mesh-delete-edge-vertex.png",
+  "name": "Delete Edge/Vertex",
+  "what": "Removes the selected ring cleanly (Shortcut: Ctrl + Delete)",
+  "where": "Edit Mesh menu, menu bar at the top",
+  "menu": "Edit Mesh \u2192 Delete Edge Vertex",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-edit-mesh-detach.png",
+  "name": "Detach",
+  "what": "Detach",
+  "where": "Edit Mesh menu, menu bar at the top",
+  "menu": "Edit Mesh \u2192 Detach",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-edit-mesh-duplicate.png",
+  "name": "Duplicate",
+  "what": "Duplicate",
+  "where": "Edit Mesh menu, menu bar at the top",
+  "menu": "Edit Mesh \u2192 Duplicate",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-edit-mesh-edit-edge-flow.png",
+  "name": "Edit Edge Flow",
+  "what": "Edit Edge Flow",
+  "where": "Edit Mesh menu, menu bar at the top",
+  "menu": "Edit Mesh \u2192 Edit Edge Flow",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-edit-mesh-extract.png",
+  "name": "Extract",
+  "what": "Extract",
+  "where": "Edit Mesh menu, menu bar at the top",
+  "menu": "Edit Mesh \u2192 Extract",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-edit-mesh-extrude.png",
+  "name": "Extrude",
+  "what": "Pulls a new piece out of the selected face (Shortcut: Ctrl + E)",
+  "where": "Edit Mesh menu, menu bar at the top",
+  "menu": "Edit Mesh \u2192 Extrude",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-edit-mesh-flip-triangle-edge.png",
+  "name": "Flip Triangle Edge",
+  "what": "Flip Triangle Edge",
+  "where": "Edit Mesh menu, menu bar at the top",
+  "menu": "Edit Mesh \u2192 Flip Triangle Edge",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-edit-mesh-flip.png",
+  "name": "Flip",
+  "what": "Flip",
+  "where": "Edit Mesh menu, menu bar at the top",
+  "menu": "Edit Mesh \u2192 Flip",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-edit-mesh-merge-to-center.png",
+  "name": "Merge To Center",
+  "what": "Merge To Center",
+  "where": "Edit Mesh menu, menu bar at the top",
+  "menu": "Edit Mesh \u2192 Merge To Center",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-edit-mesh-merge.png",
+  "name": "Merge",
+  "what": "Merge",
+  "where": "Edit Mesh menu, menu bar at the top",
+  "menu": "Edit Mesh \u2192 Merge",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-edit-mesh-poke.png",
+  "name": "Poke",
+  "what": "Poke",
+  "where": "Edit Mesh menu, menu bar at the top",
+  "menu": "Edit Mesh \u2192 Poke",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-edit-mesh-project-curve-on-mesh.png",
+  "name": "Project Curve On Mesh",
+  "what": "Project Curve On Mesh",
+  "where": "Edit Mesh menu, menu bar at the top",
+  "menu": "Edit Mesh \u2192 Project Curve On Mesh",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-edit-mesh-reorder-vertices.png",
+  "name": "Reorder Vertices",
+  "what": "Reorder Vertices",
+  "where": "Edit Mesh menu, menu bar at the top",
+  "menu": "Edit Mesh \u2192 Reorder Vertices",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-edit-mesh-smart-bevel.png",
+  "name": "Smart Bevel",
+  "what": "Smart Bevel",
+  "where": "Edit Mesh menu, menu bar at the top",
+  "menu": "Edit Mesh \u2192 Smart Bevel",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-edit-mesh-smart-extrude.png",
+  "name": "Smart Extrude",
+  "what": "Smart Extrude",
+  "where": "Edit Mesh menu, menu bar at the top",
+  "menu": "Edit Mesh \u2192 Smart Extrude",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-edit-mesh-spin-edge-backward.png",
+  "name": "Spin Edge Backward",
+  "what": "Spin Edge Backward",
+  "where": "Edit Mesh menu, menu bar at the top",
+  "menu": "Edit Mesh \u2192 Spin Edge Backward",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-edit-mesh-spin-edge-forward.png",
+  "name": "Spin Edge Forward",
+  "what": "Spin Edge Forward",
+  "where": "Edit Mesh menu, menu bar at the top",
+  "menu": "Edit Mesh \u2192 Spin Edge Forward",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-edit-mesh-split-mesh-with-projected-curve.png",
+  "name": "Split Mesh With Projected Curve",
+  "what": "Split Mesh With Projected Curve",
+  "where": "Edit Mesh menu, menu bar at the top",
+  "menu": "Edit Mesh \u2192 Split Mesh With Projected Curve",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-edit-mesh-symmetrize.png",
+  "name": "Symmetrize",
+  "what": "Symmetrize",
+  "where": "Edit Mesh menu, menu bar at the top",
+  "menu": "Edit Mesh \u2192 Symmetrize",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-edit-mesh-transform.png",
+  "name": "Transform",
+  "what": "Transform",
+  "where": "Edit Mesh menu, menu bar at the top",
+  "menu": "Edit Mesh \u2192 Transform",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-edit-mesh-wedge.png",
+  "name": "Wedge",
+  "what": "Wedge",
+  "where": "Edit Mesh menu, menu bar at the top",
+  "menu": "Edit Mesh \u2192 Wedge",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-generate-convert-to-interactive-groom.png",
+  "name": "Convert To Interactive Groom",
+  "what": "Convert To Interactive Groom",
+  "where": "Generate menu, menu bar at the top",
+  "menu": "Generate \u2192 Convert To Interactive Groom",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-generate-convert-xgen-primitives-to-polygons.png",
+  "name": "Convert Xgen Primitives To Polygons",
+  "what": "Convert Xgen Primitives To Polygons",
+  "where": "Generate menu, menu bar at the top",
+  "menu": "Generate \u2192 Convert Xgen Primitives To Polygons",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-generate-create-description.png",
+  "name": "Create Description",
+  "what": "Create Description",
+  "where": "Generate menu, menu bar at the top",
+  "menu": "Generate \u2192 Create Description",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-generate-create-interactive-groom-splines.png",
+  "name": "Create Interactive Groom Splines",
+  "what": "Create Interactive Groom Splines",
+  "where": "Generate menu, menu bar at the top",
+  "menu": "Generate \u2192 Create Interactive Groom Splines",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-generate-create-modifier.png",
+  "name": "Create Modifier",
+  "what": "Create Modifier",
+  "where": "Generate menu, menu bar at the top",
+  "menu": "Generate \u2192 Create Modifier",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-generate-flip-tube-direction.png",
+  "name": "Flip Tube Direction",
+  "what": "Flip Tube Direction",
+  "where": "Generate menu, menu bar at the top",
+  "menu": "Generate \u2192 Flip Tube Direction",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-generate-get-brush.png",
+  "name": "Get Brush",
+  "what": "Get Brush",
+  "where": "Generate menu, menu bar at the top",
+  "menu": "Generate \u2192 Get Brush",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-generate-import-collections-or-descriptions.png",
+  "name": "Import Collections Or Descriptions",
+  "what": "Import Collections Or Descriptions",
+  "where": "Generate menu, menu bar at the top",
+  "menu": "Generate \u2192 Import Collections Or Descriptions",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-generate-interactive-groom-editor.png",
+  "name": "Interactive Groom Editor",
+  "what": "Interactive Groom Editor",
+  "where": "Generate menu, menu bar at the top",
+  "menu": "Generate \u2192 Interactive Groom Editor",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-generate-make-collide.png",
+  "name": "Make Collide",
+  "what": "Make Collide",
+  "where": "Generate menu, menu bar at the top",
+  "menu": "Generate \u2192 Make Collide",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-generate-make-paintable.png",
+  "name": "Make Paintable",
+  "what": "Make Paintable",
+  "where": "Generate menu, menu bar at the top",
+  "menu": "Generate \u2192 Make Paintable",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-generate-paint-effects-tool.png",
+  "name": "Paint Effects Tool",
+  "what": "Paint Effects Tool",
+  "where": "Generate menu, menu bar at the top",
+  "menu": "Generate \u2192 Paint Effects Tool",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-generate-reset-template-brush.png",
+  "name": "Reset Template Brush",
+  "what": "Reset Template Brush",
+  "where": "Generate menu, menu bar at the top",
+  "menu": "Generate \u2192 Reset Template Brush",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-generate-template-brush-settings.png",
+  "name": "Template Brush Settings",
+  "what": "Template Brush Settings",
+  "where": "Generate menu, menu bar at the top",
+  "menu": "Generate \u2192 Template Brush Settings",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-generate-xgen-editor.png",
+  "name": "Xgen Editor",
+  "what": "Xgen Editor",
+  "where": "Generate menu, menu bar at the top",
+  "menu": "Generate \u2192 Xgen Editor",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-generate-xgen-library.png",
+  "name": "Xgen Library",
+  "what": "Xgen Library",
+  "where": "Generate menu, menu bar at the top",
+  "menu": "Generate \u2192 Xgen Library",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-help-maya-help.png",
+  "name": "Maya Help",
+  "what": "Maya Help",
+  "where": "Help menu, menu bar at the top",
+  "menu": "Help \u2192 Maya Help",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-help-search.png",
+  "name": "Search",
+  "what": "Search",
+  "where": "Help menu, menu bar at the top",
+  "menu": "Help \u2192 Search",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-mesh-cleanup.png",
+  "name": "Cleanup",
+  "what": "Cleanup",
+  "where": "Mesh menu, menu bar at the top",
+  "menu": "Mesh \u2192 Cleanup",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-mesh-combine.png",
+  "name": "Combine",
+  "what": "Combine",
+  "where": "Mesh menu, menu bar at the top",
+  "menu": "Mesh \u2192 Combine",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-mesh-display-apply-color.png",
+  "name": "Apply Color",
+  "what": "Apply Color",
+  "where": "Mesh Display menu, menu bar at the top",
+  "menu": "Mesh Display \u2192 Apply Color",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-mesh-display-assign-existing-set.png",
+  "name": "Assign Existing Set",
+  "what": "Assign Existing Set",
+  "where": "Mesh Display menu, menu bar at the top",
+  "menu": "Mesh Display \u2192 Assign Existing Set",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-mesh-display-assign-new-set.png",
+  "name": "Assign New Set",
+  "what": "Assign New Set",
+  "where": "Mesh Display menu, menu bar at the top",
+  "menu": "Mesh Display \u2192 Assign New Set",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-mesh-display-average.png",
+  "name": "Average",
+  "what": "Average",
+  "where": "Mesh Display menu, menu bar at the top",
+  "menu": "Mesh Display \u2192 Average",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-mesh-display-color-set-editor.png",
+  "name": "Color Set Editor",
+  "what": "Color Set Editor",
+  "where": "Mesh Display menu, menu bar at the top",
+  "menu": "Mesh Display \u2192 Color Set Editor",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-mesh-display-conform.png",
+  "name": "Conform",
+  "what": "Conform",
+  "where": "Mesh Display menu, menu bar at the top",
+  "menu": "Mesh Display \u2192 Conform",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-mesh-display-create-empty-set.png",
+  "name": "Create Empty Set",
+  "what": "Create Empty Set",
+  "where": "Mesh Display menu, menu bar at the top",
+  "menu": "Mesh Display \u2192 Create Empty Set",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-mesh-display-delete-current-set.png",
+  "name": "Delete Current Set",
+  "what": "Delete Current Set",
+  "where": "Mesh Display menu, menu bar at the top",
+  "menu": "Mesh Display \u2192 Delete Current Set",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-mesh-display-edit-assigned-set.png",
+  "name": "Edit Assigned Set",
+  "what": "Edit Assigned Set",
+  "where": "Mesh Display menu, menu bar at the top",
+  "menu": "Mesh Display \u2192 Edit Assigned Set",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-mesh-display-harden-edge.png",
+  "name": "Harden Edge",
+  "what": "Harden Edge",
+  "where": "Mesh Display menu, menu bar at the top",
+  "menu": "Mesh Display \u2192 Harden Edge",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-mesh-display-lock-normals.png",
+  "name": "Lock Normals",
+  "what": "Lock Normals",
+  "where": "Mesh Display menu, menu bar at the top",
+  "menu": "Mesh Display \u2192 Lock Normals",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-mesh-display-modify-current-set.png",
+  "name": "Modify Current Set",
+  "what": "Modify Current Set",
+  "where": "Mesh Display menu, menu bar at the top",
+  "menu": "Mesh Display \u2192 Modify Current Set",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-mesh-display-paint-vertex-color-tool.png",
+  "name": "Paint Vertex Color Tool",
+  "what": "Paint Vertex Color Tool",
+  "where": "Mesh Display menu, menu bar at the top",
+  "menu": "Mesh Display \u2192 Paint Vertex Color Tool",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-mesh-display-prelight.png",
+  "name": "Prelight",
+  "what": "Prelight",
+  "where": "Mesh Display menu, menu bar at the top",
+  "menu": "Mesh Display \u2192 Prelight",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-mesh-display-rename-current-set.png",
+  "name": "Rename Current Set",
+  "what": "Rename Current Set",
+  "where": "Mesh Display menu, menu bar at the top",
+  "menu": "Mesh Display \u2192 Rename Current Set",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-mesh-display-reverse.png",
+  "name": "Reverse",
+  "what": "Reverse",
+  "where": "Mesh Display menu, menu bar at the top",
+  "menu": "Mesh Display \u2192 Reverse",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-mesh-display-set-keyframe-for-vertex-color.png",
+  "name": "Set Keyframe For Vertex Color",
+  "what": "Set Keyframe For Vertex Color",
+  "where": "Mesh Display menu, menu bar at the top",
+  "menu": "Mesh Display \u2192 Set Keyframe For Vertex Color",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-mesh-display-set-to-face.png",
+  "name": "Set To Face",
+  "what": "Set To Face",
+  "where": "Mesh Display menu, menu bar at the top",
+  "menu": "Mesh Display \u2192 Set To Face",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-mesh-display-set-vertex-normal.png",
+  "name": "Set Vertex Normal",
+  "what": "Set Vertex Normal",
+  "where": "Mesh Display menu, menu bar at the top",
+  "menu": "Mesh Display \u2192 Set Vertex Normal",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-mesh-display-soften-edge.png",
+  "name": "Soften Edge",
+  "what": "Soften Edge",
+  "where": "Mesh Display menu, menu bar at the top",
+  "menu": "Mesh Display \u2192 Soften Edge",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-mesh-display-soften-harden-edges.png",
+  "name": "Soften Harden Edges",
+  "what": "Soften Harden Edges",
+  "where": "Mesh Display menu, menu bar at the top",
+  "menu": "Mesh Display \u2192 Soften Harden Edges",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-mesh-display-toggle-display-colors-attribute.png",
+  "name": "Toggle Display Colors Attribute",
+  "what": "Toggle Display Colors Attribute",
+  "where": "Mesh Display menu, menu bar at the top",
+  "menu": "Mesh Display \u2192 Toggle Display Colors Attribute",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-mesh-display-unlock-normals.png",
+  "name": "Unlock Normals",
+  "what": "Unlock Normals",
+  "where": "Mesh Display menu, menu bar at the top",
+  "menu": "Mesh Display \u2192 Unlock Normals",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-mesh-display-vertex-normal-edit-tool.png",
+  "name": "Vertex Normal Edit Tool",
+  "what": "Vertex Normal Edit Tool",
+  "where": "Mesh Display menu, menu bar at the top",
+  "menu": "Mesh Display \u2192 Vertex Normal Edit Tool",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-mesh-fill-hole.png",
+  "name": "Fill Hole",
+  "what": "Fill Hole",
+  "where": "Mesh menu, menu bar at the top",
+  "menu": "Mesh \u2192 Fill Hole",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-mesh-mirror.png",
+  "name": "Mirror",
+  "what": "Mirror",
+  "where": "Mesh menu, menu bar at the top",
+  "menu": "Mesh \u2192 Mirror",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-mesh-quadrangulate.png",
+  "name": "Quadrangulate",
+  "what": "Quadrangulate",
+  "where": "Mesh menu, menu bar at the top",
+  "menu": "Mesh \u2192 Quadrangulate",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-mesh-reduce.png",
+  "name": "Reduce",
+  "what": "Reduce",
+  "where": "Mesh menu, menu bar at the top",
+  "menu": "Mesh \u2192 Reduce",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-mesh-remesh.png",
+  "name": "Remesh",
+  "what": "Remesh",
+  "where": "Mesh menu, menu bar at the top",
+  "menu": "Mesh \u2192 Remesh",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-mesh-retopologize.png",
+  "name": "Retopologize",
+  "what": "Retopologize",
+  "where": "Mesh menu, menu bar at the top",
+  "menu": "Mesh \u2192 Retopologize",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-mesh-separate.png",
+  "name": "Separate",
+  "what": "Separate",
+  "where": "Mesh menu, menu bar at the top",
+  "menu": "Mesh \u2192 Separate",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-mesh-smooth.png",
+  "name": "Smooth",
+  "what": "Smooth",
+  "where": "Mesh menu, menu bar at the top",
+  "menu": "Mesh \u2192 Smooth",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-mesh-tools-append-to-polygon.png",
+  "name": "Append To Polygon",
+  "what": "Append To Polygon",
+  "where": "Mesh Tools menu, menu bar at the top",
+  "menu": "Mesh Tools \u2192 Append To Polygon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-mesh-tools-connect.png",
+  "name": "Connect",
+  "what": "Connect",
+  "where": "Mesh Tools menu, menu bar at the top",
+  "menu": "Mesh Tools \u2192 Connect",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-mesh-tools-crease-tool.png",
+  "name": "Crease Tool",
+  "what": "Crease Tool",
+  "where": "Mesh Tools menu, menu bar at the top",
+  "menu": "Mesh Tools \u2192 Crease Tool",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-mesh-tools-create-polygon.png",
+  "name": "Create Polygon",
+  "what": "Create Polygon",
+  "where": "Mesh Tools menu, menu bar at the top",
+  "menu": "Mesh Tools \u2192 Create Polygon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-mesh-tools-insert-edge-loop.png",
+  "name": "Insert Edge Loop",
+  "what": "Adds a ring of edges all the way round the object",
+  "where": "Mesh Tools menu, menu bar at the top",
+  "menu": "Mesh Tools \u2192 Insert Edge Loop",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-mesh-tools-make-hole.png",
+  "name": "Make Hole",
+  "what": "Make Hole",
+  "where": "Mesh Tools menu, menu bar at the top",
+  "menu": "Mesh Tools \u2192 Make Hole",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-mesh-tools-multi-cut.png",
+  "name": "Multi Cut",
+  "what": "Multi Cut",
+  "where": "Mesh Tools menu, menu bar at the top",
+  "menu": "Mesh Tools \u2192 Multi Cut",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-mesh-tools-offset-edge-loop.png",
+  "name": "Offset Edge Loop",
+  "what": "Offset Edge Loop",
+  "where": "Mesh Tools menu, menu bar at the top",
+  "menu": "Mesh Tools \u2192 Offset Edge Loop",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-mesh-tools-paint-reduce-weights.png",
+  "name": "Paint Reduce Weights",
+  "what": "Paint Reduce Weights",
+  "where": "Mesh Tools menu, menu bar at the top",
+  "menu": "Mesh Tools \u2192 Paint Reduce Weights",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-mesh-tools-paint-transfer-attributes.png",
+  "name": "Paint Transfer Attributes",
+  "what": "Paint Transfer Attributes",
+  "where": "Mesh Tools menu, menu bar at the top",
+  "menu": "Mesh Tools \u2192 Paint Transfer Attributes",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-mesh-tools-quad-draw.png",
+  "name": "Quad Draw",
+  "what": "Quad Draw",
+  "where": "Mesh Tools menu, menu bar at the top",
+  "menu": "Mesh Tools \u2192 Quad Draw",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-mesh-tools-slide-edge.png",
+  "name": "Slide Edge",
+  "what": "Slide Edge",
+  "where": "Mesh Tools menu, menu bar at the top",
+  "menu": "Mesh Tools \u2192 Slide Edge",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-mesh-tools-target-weld.png",
+  "name": "Target Weld",
+  "what": "Target Weld",
+  "where": "Mesh Tools menu, menu bar at the top",
+  "menu": "Mesh Tools \u2192 Target Weld",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-mesh-transfer-attributes.png",
+  "name": "Transfer Attributes",
+  "what": "Transfer Attributes",
+  "where": "Mesh menu, menu bar at the top",
+  "menu": "Mesh \u2192 Transfer Attributes",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-mesh-transfer-shading-sets.png",
+  "name": "Transfer Shading Sets",
+  "what": "Transfer Shading Sets",
+  "where": "Mesh menu, menu bar at the top",
+  "menu": "Mesh \u2192 Transfer Shading Sets",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-mesh-transfer-vertex-order.png",
+  "name": "Transfer Vertex Order",
+  "what": "Transfer Vertex Order",
+  "where": "Mesh menu, menu bar at the top",
+  "menu": "Mesh \u2192 Transfer Vertex Order",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-mesh-triangulate.png",
+  "name": "Triangulate",
+  "what": "Triangulate",
+  "where": "Mesh menu, menu bar at the top",
+  "menu": "Mesh \u2192 Triangulate",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-mesh-unsmooth.png",
+  "name": "Unsmooth",
+  "what": "Unsmooth",
+  "where": "Mesh menu, menu bar at the top",
+  "menu": "Mesh \u2192 Unsmooth",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-modify-align-tool.png",
+  "name": "Align Tool",
+  "what": "Align Tool",
+  "where": "Modify menu, menu bar at the top",
+  "menu": "Modify \u2192 Align Tool",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-modify-center-pivot.png",
+  "name": "Center Pivot",
+  "what": "Center Pivot",
+  "where": "Modify menu, menu bar at the top",
+  "menu": "Modify \u2192 Center Pivot",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-modify-make-live.png",
+  "name": "Make Live",
+  "what": "Make Live",
+  "where": "Modify menu, menu bar at the top",
+  "menu": "Modify \u2192 Make Live",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-modify-paint-attributes-tool.png",
+  "name": "Paint Attributes Tool",
+  "what": "Paint Attributes Tool",
+  "where": "Modify menu, menu bar at the top",
+  "menu": "Modify \u2192 Paint Attributes Tool",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-modify-paint-scripts-tool.png",
+  "name": "Paint Scripts Tool",
+  "what": "Paint Scripts Tool",
+  "where": "Modify menu, menu bar at the top",
+  "menu": "Modify \u2192 Paint Scripts Tool",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-modify-snap-together-tool.png",
+  "name": "Snap Together Tool",
+  "what": "Snap Together Tool",
+  "where": "Modify menu, menu bar at the top",
+  "menu": "Modify \u2192 Snap Together Tool",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-select-all-cvs.png",
+  "name": "All Cvs",
+  "what": "All Cvs",
+  "where": "Select menu, menu bar at the top",
+  "menu": "Select \u2192 All Cvs",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-select-cluster-curve.png",
+  "name": "Cluster Curve",
+  "what": "Cluster Curve",
+  "where": "Select menu, menu bar at the top",
+  "menu": "Select \u2192 Cluster Curve",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-select-contiguous-edges.png",
+  "name": "Contiguous Edges",
+  "what": "Contiguous Edges",
+  "where": "Select menu, menu bar at the top",
+  "menu": "Select \u2192 Contiguous Edges",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-select-cv-selection-boundary.png",
+  "name": "Cv Selection Boundary",
+  "what": "Cv Selection Boundary",
+  "where": "Select menu, menu bar at the top",
+  "menu": "Select \u2192 Cv Selection Boundary",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-select-first-cv.png",
+  "name": "First Cv",
+  "what": "First Cv",
+  "where": "Select menu, menu bar at the top",
+  "menu": "Select \u2192 First Cv",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-select-grow.png",
+  "name": "Grow",
+  "what": "Grow",
+  "where": "Select menu, menu bar at the top",
+  "menu": "Select \u2192 Grow",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-select-last-cv.png",
+  "name": "Last Cv",
+  "what": "Last Cv",
+  "where": "Select menu, menu bar at the top",
+  "menu": "Select \u2192 Last Cv",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-select-object-component.png",
+  "name": "Object Component",
+  "what": "Object Component",
+  "where": "Select menu, menu bar at the top",
+  "menu": "Select \u2192 Object Component",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-select-shortest-edge-path-tool.png",
+  "name": "Shortest Edge Path Tool",
+  "what": "Shortest Edge Path Tool",
+  "where": "Select menu, menu bar at the top",
+  "menu": "Select \u2192 Shortest Edge Path Tool",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-select-shrink.png",
+  "name": "Shrink",
+  "what": "Shrink",
+  "where": "Select menu, menu bar at the top",
+  "menu": "Select \u2192 Shrink",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-select-similar.png",
+  "name": "Similar",
+  "what": "Similar",
+  "where": "Select menu, menu bar at the top",
+  "menu": "Select \u2192 Similar",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-select-surface-border.png",
+  "name": "Surface Border",
+  "what": "Surface Border",
+  "where": "Select menu, menu bar at the top",
+  "menu": "Select \u2192 Surface Border",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-select-use-constraints.png",
+  "name": "Use Constraints",
+  "what": "Use Constraints",
+  "where": "Select menu, menu bar at the top",
+  "menu": "Select \u2192 Use Constraints",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-surfaces-align.png",
+  "name": "Align",
+  "what": "Align",
+  "where": "Surfaces menu, menu bar at the top",
+  "menu": "Surfaces \u2192 Align",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-surfaces-attach-without-moving.png",
+  "name": "Attach Without Moving",
+  "what": "Attach Without Moving",
+  "where": "Surfaces menu, menu bar at the top",
+  "menu": "Surfaces \u2192 Attach Without Moving",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-surfaces-attach.png",
+  "name": "Attach",
+  "what": "Attach",
+  "where": "Surfaces menu, menu bar at the top",
+  "menu": "Surfaces \u2192 Attach",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-surfaces-bevel-plus.png",
+  "name": "Bevel Plus",
+  "what": "Bevel Plus",
+  "where": "Surfaces menu, menu bar at the top",
+  "menu": "Surfaces \u2192 Bevel Plus",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-surfaces-bevel.png",
+  "name": "Bevel",
+  "what": "Bevel",
+  "where": "Surfaces menu, menu bar at the top",
+  "menu": "Surfaces \u2192 Bevel",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-surfaces-boundary.png",
+  "name": "Boundary",
+  "what": "Boundary",
+  "where": "Surfaces menu, menu bar at the top",
+  "menu": "Surfaces \u2192 Boundary",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-surfaces-detach.png",
+  "name": "Detach",
+  "what": "Detach",
+  "where": "Surfaces menu, menu bar at the top",
+  "menu": "Surfaces \u2192 Detach",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-surfaces-duplicate-nurbs-patch.png",
+  "name": "Duplicate Nurbs Patch",
+  "what": "Duplicate Nurbs Patch",
+  "where": "Surfaces menu, menu bar at the top",
+  "menu": "Surfaces \u2192 Duplicate Nurbs Patch",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-surfaces-extend.png",
+  "name": "Extend",
+  "what": "Extend",
+  "where": "Surfaces menu, menu bar at the top",
+  "menu": "Surfaces \u2192 Extend",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-surfaces-extrude.png",
+  "name": "Extrude",
+  "what": "Extrude",
+  "where": "Surfaces menu, menu bar at the top",
+  "menu": "Surfaces \u2192 Extrude",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-surfaces-insert-isoparms.png",
+  "name": "Insert Isoparms",
+  "what": "Insert Isoparms",
+  "where": "Surfaces menu, menu bar at the top",
+  "menu": "Surfaces \u2192 Insert Isoparms",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-surfaces-intersect.png",
+  "name": "Intersect",
+  "what": "Intersect",
+  "where": "Surfaces menu, menu bar at the top",
+  "menu": "Surfaces \u2192 Intersect",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-surfaces-loft.png",
+  "name": "Loft",
+  "what": "Loft",
+  "where": "Surfaces menu, menu bar at the top",
+  "menu": "Surfaces \u2192 Loft",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-surfaces-move-seam.png",
+  "name": "Move Seam",
+  "what": "Move Seam",
+  "where": "Surfaces menu, menu bar at the top",
+  "menu": "Surfaces \u2192 Move Seam",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-surfaces-offset.png",
+  "name": "Offset",
+  "what": "Offset",
+  "where": "Surfaces menu, menu bar at the top",
+  "menu": "Surfaces \u2192 Offset",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-surfaces-open-close.png",
+  "name": "Open Close",
+  "what": "Open Close",
+  "where": "Surfaces menu, menu bar at the top",
+  "menu": "Surfaces \u2192 Open Close",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-surfaces-planar.png",
+  "name": "Planar",
+  "what": "Planar",
+  "where": "Surfaces menu, menu bar at the top",
+  "menu": "Surfaces \u2192 Planar",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-surfaces-project-curve-on-surface.png",
+  "name": "Project Curve On Surface",
+  "what": "Project Curve On Surface",
+  "where": "Surfaces menu, menu bar at the top",
+  "menu": "Surfaces \u2192 Project Curve On Surface",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-surfaces-rebuild.png",
+  "name": "Rebuild",
+  "what": "Rebuild",
+  "where": "Surfaces menu, menu bar at the top",
+  "menu": "Surfaces \u2192 Rebuild",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-surfaces-reverse-direction.png",
+  "name": "Reverse Direction",
+  "what": "Reverse Direction",
+  "where": "Surfaces menu, menu bar at the top",
+  "menu": "Surfaces \u2192 Reverse Direction",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-surfaces-revolve.png",
+  "name": "Revolve",
+  "what": "Revolve",
+  "where": "Surfaces menu, menu bar at the top",
+  "menu": "Surfaces \u2192 Revolve",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-surfaces-round-tool.png",
+  "name": "Round Tool",
+  "what": "Round Tool",
+  "where": "Surfaces menu, menu bar at the top",
+  "menu": "Surfaces \u2192 Round Tool",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-surfaces-sculpt-geometry-tool.png",
+  "name": "Sculpt Geometry Tool",
+  "what": "Sculpt Geometry Tool",
+  "where": "Surfaces menu, menu bar at the top",
+  "menu": "Surfaces \u2192 Sculpt Geometry Tool",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-surfaces-square.png",
+  "name": "Square",
+  "what": "Square",
+  "where": "Surfaces menu, menu bar at the top",
+  "menu": "Surfaces \u2192 Square",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-surfaces-trim-tool.png",
+  "name": "Trim Tool",
+  "what": "Trim Tool",
+  "where": "Surfaces menu, menu bar at the top",
+  "menu": "Surfaces \u2192 Trim Tool",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-surfaces-untrim.png",
+  "name": "Untrim",
+  "what": "Untrim",
+  "where": "Surfaces menu, menu bar at the top",
+  "menu": "Surfaces \u2192 Untrim",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-uv-3d-cut-and-sew-uv-tool.png",
+  "name": "3d Cut And Sew UV Tool",
+  "what": "3d Cut And Sew UV Tool",
+  "where": "UV menu, menu bar at the top",
+  "menu": "UV \u2192 3d Cut And Sew UV Tool",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-uv-3d-grab-uv-tool.png",
+  "name": "3d Grab UV Tool",
+  "what": "3d Grab UV Tool",
+  "where": "UV menu, menu bar at the top",
+  "menu": "UV \u2192 3d Grab UV Tool",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-uv-assign-checker-shader.png",
+  "name": "Assign Checker Shader",
+  "what": "Assign Checker Shader",
+  "where": "UV menu, menu bar at the top",
+  "menu": "UV \u2192 Assign Checker Shader",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-uv-auto-seams.png",
+  "name": "Auto Seams",
+  "what": "Auto Seams",
+  "where": "UV menu, menu bar at the top",
+  "menu": "UV \u2192 Auto Seams",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-uv-automatic.png",
+  "name": "Automatic",
+  "what": "Automatic",
+  "where": "UV menu, menu bar at the top",
+  "menu": "UV \u2192 Automatic",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-uv-best-plane.png",
+  "name": "Best Plane",
+  "what": "Best Plane",
+  "where": "UV menu, menu bar at the top",
+  "menu": "UV \u2192 Best Plane",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-uv-camera-based.png",
+  "name": "Camera Based",
+  "what": "Camera Based",
+  "where": "UV menu, menu bar at the top",
+  "menu": "UV \u2192 Camera Based",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-uv-contour-stretch.png",
+  "name": "Contour Stretch",
+  "what": "Contour Stretch",
+  "where": "UV menu, menu bar at the top",
+  "menu": "UV \u2192 Contour Stretch",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-uv-cut-uv-edges.png",
+  "name": "Cut UV Edges",
+  "what": "Cut UV Edges",
+  "where": "UV menu, menu bar at the top",
+  "menu": "UV \u2192 Cut UV Edges",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-uv-cylindrical.png",
+  "name": "Cylindrical",
+  "what": "Cylindrical",
+  "where": "UV menu, menu bar at the top",
+  "menu": "UV \u2192 Cylindrical",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-uv-delete-uvs.png",
+  "name": "Delete UVs",
+  "what": "Delete UVs",
+  "where": "UV menu, menu bar at the top",
+  "menu": "UV \u2192 Delete UVs",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-uv-merge-uvs.png",
+  "name": "Merge UVs",
+  "what": "Merge UVs",
+  "where": "UV menu, menu bar at the top",
+  "menu": "UV \u2192 Merge UVs",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-uv-normal-based.png",
+  "name": "Normal Based",
+  "what": "Normal Based",
+  "where": "UV menu, menu bar at the top",
+  "menu": "UV \u2192 Normal Based",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-uv-planar.png",
+  "name": "Planar",
+  "what": "Planar",
+  "where": "UV menu, menu bar at the top",
+  "menu": "UV \u2192 Planar",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-uv-sew-uv-edges.png",
+  "name": "Sew UV Edges",
+  "what": "Sew UV Edges",
+  "where": "UV menu, menu bar at the top",
+  "menu": "UV \u2192 Sew UV Edges",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-uv-spherical.png",
+  "name": "Spherical",
+  "what": "Spherical",
+  "where": "UV menu, menu bar at the top",
+  "menu": "UV \u2192 Spherical",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-uv-split-uvs.png",
+  "name": "Split UVs",
+  "what": "Split UVs",
+  "where": "UV menu, menu bar at the top",
+  "menu": "UV \u2192 Split UVs",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-uv-uv-editor.png",
+  "name": "UV Editor",
+  "what": "UV Editor",
+  "where": "UV menu, menu bar at the top",
+  "menu": "UV \u2192 UV Editor",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-uv-uv-set-editor.png",
+  "name": "UV Set Editor",
+  "what": "UV Set Editor",
+  "where": "UV menu, menu bar at the top",
+  "menu": "UV \u2192 UV Set Editor",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-windows-content-browser.png",
+  "name": "Content Browser",
+  "what": "Content Browser",
+  "where": "Windows menu, menu bar at the top",
+  "menu": "Windows \u2192 Content Browser",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-windows-home.png",
+  "name": "Home",
+  "what": "Home",
+  "where": "Windows menu, menu bar at the top",
+  "menu": "Windows \u2192 Home",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-windows-lookdevx-graph-editor.png",
+  "name": "Lookdevx Graph Editor",
+  "what": "Lookdevx Graph Editor",
+  "where": "Windows menu, menu bar at the top",
+  "menu": "Windows \u2192 Lookdevx Graph Editor",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-windows-playblast.png",
+  "name": "Playblast",
+  "what": "Playblast",
+  "where": "Windows menu, menu bar at the top",
+  "menu": "Windows \u2192 Playblast",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-menu-windows-usd-tools.png",
+  "name": "USD Tools",
+  "what": "USD Tools",
+  "where": "Windows menu, menu bar at the top",
+  "menu": "Windows \u2192 USD Tools",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-modeling-toolkit-add-divisions.png",
+  "name": "Add Divisions",
+  "what": "Add Divisions",
+  "where": "Modeling Toolkit panel, right side",
+  "menu": "Click it",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-modeling-toolkit-bevel.png",
+  "name": "Bevel",
+  "what": "Bevel",
+  "where": "Modeling Toolkit panel, right side",
+  "menu": "Click it",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-modeling-toolkit-boolean.png",
+  "name": "Boolean",
+  "what": "Boolean",
+  "where": "Modeling Toolkit panel, right side",
+  "menu": "Click it",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-modeling-toolkit-bridge.png",
+  "name": "Bridge",
+  "what": "Bridge",
+  "where": "Modeling Toolkit panel, right side",
+  "menu": "Click it",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-modeling-toolkit-combine.png",
+  "name": "Combine",
+  "what": "Combine",
+  "where": "Modeling Toolkit panel, right side",
+  "menu": "Click it",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-modeling-toolkit-connect.png",
+  "name": "Connect",
+  "what": "Connect",
+  "where": "Modeling Toolkit panel, right side",
+  "menu": "Click it",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-modeling-toolkit-edge-mode.png",
+  "name": "Edge",
+  "what": "Pick edges (Shortcut: F10)",
+  "where": "Modeling Toolkit panel, right side",
+  "menu": "Click it",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-modeling-toolkit-extrude.png",
+  "name": "Extrude",
+  "what": "Extrude",
+  "where": "Modeling Toolkit panel, right side",
+  "menu": "Click it",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-modeling-toolkit-face-mode.png",
+  "name": "Face",
+  "what": "Pick faces (Shortcut: F11)",
+  "where": "Modeling Toolkit panel, right side",
+  "menu": "Click it",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-modeling-toolkit-multi-cut.png",
+  "name": "Multi Cut",
+  "what": "Multi Cut",
+  "where": "Modeling Toolkit panel, right side",
+  "menu": "Click it",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-modeling-toolkit-object-mode.png",
+  "name": "Object Mode",
+  "what": "Pick whole objects (Shortcut: F8)",
+  "where": "Modeling Toolkit panel, right side",
+  "menu": "Click it",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-modeling-toolkit-quad-draw.png",
+  "name": "Quad Draw",
+  "what": "Quad Draw",
+  "where": "Modeling Toolkit panel, right side",
+  "menu": "Click it",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-modeling-toolkit-separate.png",
+  "name": "Separate",
+  "what": "Separate",
+  "where": "Modeling Toolkit panel, right side",
+  "menu": "Click it",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-modeling-toolkit-smart-bevel.png",
+  "name": "Smart Bevel",
+  "what": "Smart Bevel",
+  "where": "Modeling Toolkit panel, right side",
+  "menu": "Click it",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-modeling-toolkit-smart-extrude.png",
+  "name": "Smart Extrude",
+  "what": "Smart Extrude",
+  "where": "Modeling Toolkit panel, right side",
+  "menu": "Click it",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-modeling-toolkit-smooth.png",
+  "name": "Smooth",
+  "what": "Smooth",
+  "where": "Modeling Toolkit panel, right side",
+  "menu": "Click it",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-modeling-toolkit-target-weld.png",
+  "name": "Target Weld",
+  "what": "Target Weld",
+  "where": "Modeling Toolkit panel, right side",
+  "menu": "Click it",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-modeling-toolkit-uv-mode.png",
+  "name": "UV Mode",
+  "what": "UV Mode",
+  "where": "Modeling Toolkit panel, right side",
+  "menu": "Click it",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-modeling-toolkit-vertex-mode.png",
+  "name": "Vertex",
+  "what": "Pick points (Shortcut: F9)",
+  "where": "Modeling Toolkit panel, right side",
+  "menu": "Click it",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-panel-switch-human-ik-character-menu.png",
+  "name": "Human IK Character Menu",
+  "what": "Human IK Character Menu",
+  "where": "Top right corner, the panel buttons",
+  "menu": "Click it to show or hide that panel",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-panel-switch-show-attribute-editor.png",
+  "name": "Show Attribute Editor",
+  "what": "Show Attribute Editor",
+  "where": "Top right corner, the panel buttons",
+  "menu": "Click it to show or hide that panel",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-panel-switch-show-channel-box-layer-editor.png",
+  "name": "Channel Box / Layer Editor",
+  "what": "Shows or hides the Channel Box, where you type exact sizes and positions",
+  "where": "Top right corner, the panel buttons",
+  "menu": "Click it to show or hide that panel",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-panel-switch-show-character-controls-human-ik.png",
+  "name": "Show Character Controls Human IK",
+  "what": "Show Character Controls Human IK",
+  "where": "Top right corner, the panel buttons",
+  "menu": "Click it to show or hide that panel",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-panel-switch-show-modeling-toolkit.png",
+  "name": "Show Modeling Toolkit",
+  "what": "Show Modeling Toolkit",
+  "where": "Top right corner, the panel buttons",
+  "menu": "Click it to show or hide that panel",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-panel-switch-show-tool-settings.png",
+  "name": "Show Tool Settings",
+  "what": "Show Tool Settings",
+  "where": "Top right corner, the panel buttons",
+  "menu": "Click it to show or hide that panel",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-panel-switch-workspace-lock.png",
+  "name": "Workspace Lock",
+  "what": "Workspace Lock",
+  "where": "Top right corner, the panel buttons",
+  "menu": "Click it to show or hide that panel",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-playback-animation-preferences.png",
+  "name": "Animation Preferences",
+  "what": "Animation Preferences",
+  "where": "Playback controls, bottom right under the Time Slider",
+  "menu": "Click it",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-playback-cache-settings.png",
+  "name": "Cache Settings",
+  "what": "Cache Settings",
+  "where": "Playback controls, bottom right under the Time Slider",
+  "menu": "Click it",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-playback-cached-playback.png",
+  "name": "Cached Playback",
+  "what": "Cached Playback",
+  "where": "Playback controls, bottom right under the Time Slider",
+  "menu": "Click it",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-playback-go-to-end.png",
+  "name": "Go To End",
+  "what": "Go To End",
+  "where": "Playback controls, bottom right under the Time Slider",
+  "menu": "Click it",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-playback-go-to-start.png",
+  "name": "Go To Start",
+  "what": "Go To Start",
+  "where": "Playback controls, bottom right under the Time Slider",
+  "menu": "Click it",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-playback-loop.png",
+  "name": "Loop",
+  "what": "Loop",
+  "where": "Playback controls, bottom right under the Time Slider",
+  "menu": "Click it",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-playback-play-backwards.png",
+  "name": "Play Backwards",
+  "what": "Play Backwards",
+  "where": "Playback controls, bottom right under the Time Slider",
+  "menu": "Click it",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-playback-play-forwards.png",
+  "name": "Play Forwards",
+  "what": "Play Forwards",
+  "where": "Playback controls, bottom right under the Time Slider",
+  "menu": "Click it",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-playback-sound.png",
+  "name": "Sound",
+  "what": "Sound",
+  "where": "Playback controls, bottom right under the Time Slider",
+  "menu": "Click it",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-playback-step-back-one-frame.png",
+  "name": "Step Back One Frame",
+  "what": "Step Back One Frame",
+  "where": "Playback controls, bottom right under the Time Slider",
+  "menu": "Click it",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-playback-step-back-one-key.png",
+  "name": "Step Back One Key",
+  "what": "Step Back One Key",
+  "where": "Playback controls, bottom right under the Time Slider",
+  "menu": "Click it",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-playback-step-forward-one-frame.png",
+  "name": "Step Forward One Frame",
+  "what": "Step Forward One Frame",
+  "where": "Playback controls, bottom right under the Time Slider",
+  "menu": "Click it",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-playback-step-forward-one-key.png",
+  "name": "Step Forward One Key",
+  "what": "Step Forward One Key",
+  "where": "Playback controls, bottom right under the Time Slider",
+  "menu": "Click it",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-shelf-01-sphere.png",
+  "name": "Sphere",
+  "what": "Sphere",
+  "where": "Shelf, Poly Modeling tab",
+  "menu": "Click the Poly Modeling tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-shelf-02-cube.png",
+  "name": "Polygon Cube",
+  "what": "Makes a new cube",
+  "where": "Shelf, Poly Modeling tab",
+  "menu": "Click the Poly Modeling tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-shelf-03-cylinder.png",
+  "name": "Cylinder",
+  "what": "Cylinder",
+  "where": "Shelf, Poly Modeling tab",
+  "menu": "Click the Poly Modeling tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-shelf-04-cone.png",
+  "name": "Cone",
+  "what": "Cone",
+  "where": "Shelf, Poly Modeling tab",
+  "menu": "Click the Poly Modeling tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-shelf-05-torus.png",
+  "name": "Torus",
+  "what": "Torus",
+  "where": "Shelf, Poly Modeling tab",
+  "menu": "Click the Poly Modeling tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-shelf-06-plane.png",
+  "name": "Plane",
+  "what": "Plane",
+  "where": "Shelf, Poly Modeling tab",
+  "menu": "Click the Poly Modeling tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-shelf-07-disc.png",
+  "name": "Disc",
+  "what": "Disc",
+  "where": "Shelf, Poly Modeling tab",
+  "menu": "Click the Poly Modeling tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-shelf-08-platonic-solid.png",
+  "name": "Platonic Solid",
+  "what": "Platonic Solid",
+  "where": "Shelf, Poly Modeling tab",
+  "menu": "Click the Poly Modeling tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-shelf-09-super-shape.png",
+  "name": "Super Shape",
+  "what": "Super Shape",
+  "where": "Shelf, Poly Modeling tab",
+  "menu": "Click the Poly Modeling tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-shelf-10-sweep-mesh.png",
+  "name": "Sweep Mesh",
+  "what": "Sweep Mesh",
+  "where": "Shelf, Poly Modeling tab",
+  "menu": "Click the Poly Modeling tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-shelf-11-type.png",
+  "name": "Type",
+  "what": "Type",
+  "where": "Shelf, Poly Modeling tab",
+  "menu": "Click the Poly Modeling tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-shelf-12-svg.png",
+  "name": "SVG",
+  "what": "SVG",
+  "where": "Shelf, Poly Modeling tab",
+  "menu": "Click the Poly Modeling tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-shelf-14-center-pivot.png",
+  "name": "Center Pivot",
+  "what": "Center Pivot",
+  "where": "Shelf, Poly Modeling tab",
+  "menu": "Click the Poly Modeling tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-shelf-15-delete-history.png",
+  "name": "Delete History",
+  "what": "Delete History",
+  "where": "Shelf, Poly Modeling tab",
+  "menu": "Click the Poly Modeling tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-shelf-16-freeze-transformations.png",
+  "name": "Freeze Transformations",
+  "what": "Freeze Transformations",
+  "where": "Shelf, Poly Modeling tab",
+  "menu": "Click the Poly Modeling tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-shelf-17-boolean.png",
+  "name": "Boolean",
+  "what": "Boolean",
+  "where": "Shelf, Poly Modeling tab",
+  "menu": "Click the Poly Modeling tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-shelf-18-combine.png",
+  "name": "Combine",
+  "what": "Combine",
+  "where": "Shelf, Poly Modeling tab",
+  "menu": "Click the Poly Modeling tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-shelf-20-mirror.png",
+  "name": "Mirror",
+  "what": "Mirror",
+  "where": "Shelf, Poly Modeling tab",
+  "menu": "Click the Poly Modeling tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-shelf-21-smooth.png",
+  "name": "Smooth",
+  "what": "Smooth",
+  "where": "Shelf, Poly Modeling tab",
+  "menu": "Click the Poly Modeling tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-shelf-22-reduce.png",
+  "name": "Reduce",
+  "what": "Reduce",
+  "where": "Shelf, Poly Modeling tab",
+  "menu": "Click the Poly Modeling tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-shelf-23-remesh.png",
+  "name": "Remesh",
+  "what": "Remesh",
+  "where": "Shelf, Poly Modeling tab",
+  "menu": "Click the Poly Modeling tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-shelf-24-retopologize.png",
+  "name": "Retopologize",
+  "what": "Retopologize",
+  "where": "Shelf, Poly Modeling tab",
+  "menu": "Click the Poly Modeling tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-shelf-25-extrude.png",
+  "name": "Extrude",
+  "what": "Extrude",
+  "where": "Shelf, Poly Modeling tab",
+  "menu": "Click the Poly Modeling tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-shelf-26-smart-extrude.png",
+  "name": "Smart Extrude",
+  "what": "Smart Extrude",
+  "where": "Shelf, Poly Modeling tab",
+  "menu": "Click the Poly Modeling tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-shelf-27-bridge.png",
+  "name": "Bridge",
+  "what": "Bridge",
+  "where": "Shelf, Poly Modeling tab",
+  "menu": "Click the Poly Modeling tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-shelf-28-bevel.png",
+  "name": "Bevel",
+  "what": "Bevel",
+  "where": "Shelf, Poly Modeling tab",
+  "menu": "Click the Poly Modeling tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-shelf-29-smart-bevel.png",
+  "name": "Smart Bevel",
+  "what": "Smart Bevel",
+  "where": "Shelf, Poly Modeling tab",
+  "menu": "Click the Poly Modeling tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-shelf-30-merge.png",
+  "name": "Merge",
+  "what": "Merge",
+  "where": "Shelf, Poly Modeling tab",
+  "menu": "Click the Poly Modeling tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-shelf-31-merge-to-center.png",
+  "name": "Merge To Center",
+  "what": "Merge To Center",
+  "where": "Shelf, Poly Modeling tab",
+  "menu": "Click the Poly Modeling tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-shelf-34-collapse.png",
+  "name": "Collapse",
+  "what": "Collapse",
+  "where": "Shelf, Poly Modeling tab",
+  "menu": "Click the Poly Modeling tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-shelf-35-circularize.png",
+  "name": "Circularize",
+  "what": "Circularize",
+  "where": "Shelf, Poly Modeling tab",
+  "menu": "Click the Poly Modeling tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-shelf-36-multi-cut.png",
+  "name": "Multi Cut",
+  "what": "Multi Cut",
+  "where": "Shelf, Poly Modeling tab",
+  "menu": "Click the Poly Modeling tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-shelf-37-target-weld.png",
+  "name": "Target Weld",
+  "what": "Target Weld",
+  "where": "Shelf, Poly Modeling tab",
+  "menu": "Click the Poly Modeling tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-shelf-38-quad-draw.png",
+  "name": "Quad Draw",
+  "what": "Quad Draw",
+  "where": "Shelf, Poly Modeling tab",
+  "menu": "Click the Poly Modeling tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-shelf-anim-01-playblast.png",
+  "name": "Playblast",
+  "what": "Playblast",
+  "where": "Shelf, Animation tab",
+  "menu": "Click the Animation tab, then the icon",
+  "version": "Maya 2027.2",
+  "shot": "shots/shelf-animation.png",
+  "box": [
+   16,
+   60,
+   44,
+   35
+  ]
+ },
+ {
+  "file": "icon-shelf-render-01-ambient-light.png",
+  "name": "Ambient Light",
+  "what": "Ambient Light",
+  "where": "Shelf, Rendering tab",
+  "menu": "Click the Rendering tab, then the icon",
+  "version": "Maya 2027.2",
+  "shot": "shots/shelf-rendering.png",
+  "box": [
+   21,
+   15,
+   48,
+   49
+  ]
+ },
+ {
+  "file": "icon-shelf-render-02-directional-light.png",
+  "name": "Directional Light",
+  "what": "Directional Light",
+  "where": "Shelf, Rendering tab",
+  "menu": "Click the Rendering tab, then the icon",
+  "version": "Maya 2027.2",
+  "shot": "shots/shelf-rendering.png",
+  "box": [
+   94,
+   18,
+   42,
+   43
+  ]
+ },
+ {
+  "file": "icon-shelf-render-03-point-light.png",
+  "name": "Point Light",
+  "what": "Point Light",
+  "where": "Shelf, Rendering tab",
+  "menu": "Click the Rendering tab, then the icon",
+  "version": "Maya 2027.2",
+  "shot": "shots/shelf-rendering.png",
+  "box": [
+   164,
+   19,
+   40,
+   41
+  ]
+ },
+ {
+  "file": "icon-shelf-render-04-spot-light.png",
+  "name": "Spot Light",
+  "what": "Spot Light",
+  "where": "Shelf, Rendering tab",
+  "menu": "Click the Rendering tab, then the icon",
+  "version": "Maya 2027.2",
+  "shot": "shots/shelf-rendering.png",
+  "box": [
+   228,
+   12,
+   50,
+   51
+  ]
+ },
+ {
+  "file": "icon-shelf-render-05-area-light.png",
+  "name": "Area Light",
+  "what": "Area Light",
+  "where": "Shelf, Rendering tab",
+  "menu": "Click the Rendering tab, then the icon",
+  "version": "Maya 2027.2",
+  "shot": "shots/shelf-rendering.png",
+  "box": [
+   299,
+   19,
+   52,
+   41
+  ]
+ },
+ {
+  "file": "icon-shelf-render-06-volume-light.png",
+  "name": "Volume Light",
+  "what": "Volume Light",
+  "where": "Shelf, Rendering tab",
+  "menu": "Click the Rendering tab, then the icon",
+  "version": "Maya 2027.2",
+  "shot": "shots/shelf-rendering.png",
+  "box": [
+   371,
+   15,
+   48,
+   49
+  ]
+ },
+ {
+  "file": "icon-shelf-rig-01-locator.png",
+  "name": "Locator",
+  "what": "Locator",
+  "where": "Shelf, Rigging tab",
+  "menu": "Click the Rigging tab, then the icon",
+  "version": "Maya 2027.2",
+  "shot": "shots/shelf-rigging.png",
+  "box": [
+   17,
+   17,
+   36,
+   46
+  ]
+ },
+ {
+  "file": "icon-shelf-sculpt-01-sculpt.png",
+  "name": "Sculpt",
+  "what": "Sculpt",
+  "where": "Shelf, Sculpting tab",
+  "menu": "Click the Sculpting tab, then the icon",
+  "version": "Maya 2027.2",
+  "shot": "shots/shelf-sculpting.png",
+  "box": [
+   26,
+   56,
+   44,
+   45
+  ]
+ },
+ {
+  "file": "icon-shelf-sculpt-02-smooth.png",
+  "name": "Smooth",
+  "what": "Smooth",
+  "where": "Shelf, Sculpting tab",
+  "menu": "Click the Sculpting tab, then the icon",
+  "version": "Maya 2027.2",
+  "shot": "shots/shelf-sculpting.png",
+  "box": [
+   91,
+   56,
+   49,
+   49
+  ]
+ },
+ {
+  "file": "icon-shelf-sculpt-03-relax.png",
+  "name": "Relax",
+  "what": "Relax",
+  "where": "Shelf, Sculpting tab",
+  "menu": "Click the Sculpting tab, then the icon",
+  "version": "Maya 2027.2",
+  "shot": "shots/shelf-sculpting.png",
+  "box": [
+   165,
+   56,
+   44,
+   45
+  ]
+ },
+ {
+  "file": "icon-shelf-sculpt-04-grab.png",
+  "name": "Grab",
+  "what": "Grab",
+  "where": "Shelf, Sculpting tab",
+  "menu": "Click the Sculpting tab, then the icon",
+  "version": "Maya 2027.2",
+  "shot": "shots/shelf-sculpting.png",
+  "box": [
+   236,
+   48,
+   52,
+   53
+  ]
+ },
+ {
+  "file": "icon-shelf-sculpt-05-pinch.png",
+  "name": "Pinch",
+  "what": "Pinch",
+  "where": "Shelf, Sculpting tab",
+  "menu": "Click the Sculpting tab, then the icon",
+  "version": "Maya 2027.2",
+  "shot": "shots/shelf-sculpting.png",
+  "box": [
+   306,
+   49,
+   50,
+   52
+  ]
+ },
+ {
+  "file": "icon-shelf-sculpt-06-flatten.png",
+  "name": "Flatten",
+  "what": "Flatten",
+  "where": "Shelf, Sculpting tab",
+  "menu": "Click the Sculpting tab, then the icon",
+  "version": "Maya 2027.2",
+  "shot": "shots/shelf-sculpting.png",
+  "box": [
+   376,
+   59,
+   44,
+   42
+  ]
+ },
+ {
+  "file": "icon-shelf-sculpt-07-foamy.png",
+  "name": "Foamy",
+  "what": "Foamy",
+  "where": "Shelf, Sculpting tab",
+  "menu": "Click the Sculpting tab, then the icon",
+  "version": "Maya 2027.2",
+  "shot": "shots/shelf-sculpting.png",
+  "box": [
+   445,
+   49,
+   46,
+   52
+  ]
+ },
+ {
+  "file": "icon-shelf-sculpt-08-spray.png",
+  "name": "Spray",
+  "what": "Spray",
+  "where": "Shelf, Sculpting tab",
+  "menu": "Click the Sculpting tab, then the icon",
+  "version": "Maya 2027.2",
+  "shot": "shots/shelf-sculpting.png",
+  "box": [
+   516,
+   49,
+   44,
+   55
+  ]
+ },
+ {
+  "file": "icon-shelf-sculpt-09-repeat.png",
+  "name": "Repeat",
+  "what": "Repeat",
+  "where": "Shelf, Sculpting tab",
+  "menu": "Click the Sculpting tab, then the icon",
+  "version": "Maya 2027.2",
+  "shot": "shots/shelf-sculpting.png",
+  "box": [
+   586,
+   49,
+   44,
+   55
+  ]
+ },
+ {
+  "file": "icon-shelf-sculpt-10-imprint.png",
+  "name": "Imprint",
+  "what": "Imprint",
+  "where": "Shelf, Sculpting tab",
+  "menu": "Click the Sculpting tab, then the icon",
+  "version": "Maya 2027.2",
+  "shot": "shots/shelf-sculpting.png",
+  "box": [
+   657,
+   55,
+   42,
+   46
+  ]
+ },
+ {
+  "file": "icon-shelf-sculpt-11-wax.png",
+  "name": "Wax",
+  "what": "Wax",
+  "where": "Shelf, Sculpting tab",
+  "menu": "Click the Sculpting tab, then the icon",
+  "version": "Maya 2027.2",
+  "shot": "shots/shelf-sculpting.png",
+  "box": [
+   723,
+   53,
+   48,
+   48
+  ]
+ },
+ {
+  "file": "icon-shelf-sculpt-12-scrape.png",
+  "name": "Scrape",
+  "what": "Scrape",
+  "where": "Shelf, Sculpting tab",
+  "menu": "Click the Sculpting tab, then the icon",
+  "version": "Maya 2027.2",
+  "shot": "shots/shelf-sculpting.png",
+  "box": [
+   796,
+   50,
+   47,
+   51
+  ]
+ },
+ {
+  "file": "icon-shelf-sculpt-13-fill.png",
+  "name": "Fill",
+  "what": "Fill",
+  "where": "Shelf, Sculpting tab",
+  "menu": "Click the Sculpting tab, then the icon",
+  "version": "Maya 2027.2",
+  "shot": "shots/shelf-sculpting.png",
+  "box": [
+   863,
+   53,
+   50,
+   51
+  ]
+ },
+ {
+  "file": "icon-shelf-sculpt-14-knife.png",
+  "name": "Knife",
+  "what": "Knife",
+  "where": "Shelf, Sculpting tab",
+  "menu": "Click the Sculpting tab, then the icon",
+  "version": "Maya 2027.2",
+  "shot": "shots/shelf-sculpting.png",
+  "box": [
+   936,
+   57,
+   44,
+   45
+  ]
+ },
+ {
+  "file": "icon-shelf-sculpt-15-smear.png",
+  "name": "Smear",
+  "what": "Smear",
+  "where": "Shelf, Sculpting tab",
+  "menu": "Click the Sculpting tab, then the icon",
+  "version": "Maya 2027.2",
+  "shot": "shots/shelf-sculpting.png",
+  "box": [
+   1006,
+   57,
+   44,
+   45
+  ]
+ },
+ {
+  "file": "icon-shelf-sculpt-16-bulge.png",
+  "name": "Bulge",
+  "what": "Bulge",
+  "where": "Shelf, Sculpting tab",
+  "menu": "Click the Sculpting tab, then the icon",
+  "version": "Maya 2027.2",
+  "shot": "shots/shelf-sculpting.png",
+  "box": [
+   1077,
+   52,
+   45,
+   50
+  ]
+ },
+ {
+  "file": "icon-shelf-sculpt-17-amplify.png",
+  "name": "Amplify",
+  "what": "Amplify",
+  "where": "Shelf, Sculpting tab",
+  "menu": "Click the Sculpting tab, then the icon",
+  "version": "Maya 2027.2",
+  "shot": "shots/shelf-sculpting.png",
+  "box": [
+   1142,
+   49,
+   56,
+   56
+  ]
+ },
+ {
+  "file": "icon-shelf-sculpt-18-freeze.png",
+  "name": "Freeze",
+  "what": "Freeze",
+  "where": "Shelf, Sculpting tab",
+  "menu": "Click the Sculpting tab, then the icon",
+  "version": "Maya 2027.2",
+  "shot": "shots/shelf-sculpting.png",
+  "box": [
+   1217,
+   56,
+   44,
+   45
+  ]
+ },
+ {
+  "file": "icon-shelf-uv-01-planar-mapping.png",
+  "name": "Planar Mapping",
+  "what": "Planar Mapping",
+  "where": "Shelf, UV Editing tab",
+  "menu": "Click the UV Editing tab, then the icon",
+  "version": "Maya 2027.2",
+  "shot": "shots/shelf-uv-editing.png",
+  "box": [
+   16,
+   56,
+   47,
+   42
+  ]
+ },
+ {
+  "file": "icon-shelf-uv-02-cylindrical-mapping.png",
+  "name": "Cylindrical Mapping",
+  "what": "Cylindrical Mapping",
+  "where": "Shelf, UV Editing tab",
+  "menu": "Click the UV Editing tab, then the icon",
+  "version": "Maya 2027.2",
+  "shot": "shots/shelf-uv-editing.png",
+  "box": [
+   85,
+   59,
+   48,
+   39
+  ]
+ },
+ {
+  "file": "icon-shelf-uv-03-spherical-mapping.png",
+  "name": "Spherical Mapping",
+  "what": "Spherical Mapping",
+  "where": "Shelf, UV Editing tab",
+  "menu": "Click the UV Editing tab, then the icon",
+  "version": "Maya 2027.2",
+  "shot": "shots/shelf-uv-editing.png",
+  "box": [
+   152,
+   59,
+   51,
+   39
+  ]
+ },
+ {
+  "file": "icon-shelf-uv-04-automatic-mapping.png",
+  "name": "Automatic Mapping",
+  "what": "Automatic Mapping",
+  "where": "Shelf, UV Editing tab",
+  "menu": "Click the UV Editing tab, then the icon",
+  "version": "Maya 2027.2",
+  "shot": "shots/shelf-uv-editing.png",
+  "box": [
+   225,
+   52,
+   48,
+   47
+  ]
+ },
+ {
+  "file": "icon-shelf-uv-05-contour-stretch-mapping.png",
+  "name": "Contour Stretch Mapping",
+  "what": "Contour Stretch Mapping",
+  "where": "Shelf, UV Editing tab",
+  "menu": "Click the UV Editing tab, then the icon",
+  "version": "Maya 2027.2",
+  "shot": "shots/shelf-uv-editing.png",
+  "box": [
+   294,
+   53,
+   48,
+   46
+  ]
+ },
+ {
+  "file": "icon-status-01-new-scene.png",
+  "name": "New Scene",
+  "what": "Starts an empty scene",
+  "where": "Status Line, top row under the menus",
+  "menu": "Click it",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-status-02-open-scene.png",
+  "name": "Open Scene",
+  "what": "Open Scene",
+  "where": "Status Line, top row under the menus",
+  "menu": "Click it",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-status-03-save-scene.png",
+  "name": "Save Scene",
+  "what": "Saves the scene (Shortcut: Ctrl + S)",
+  "where": "Status Line, top row under the menus",
+  "menu": "Click it",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-status-04-undo.png",
+  "name": "Undo",
+  "what": "Undo",
+  "where": "Status Line, top row under the menus",
+  "menu": "Click it",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-status-05-redo.png",
+  "name": "Redo",
+  "what": "Redo",
+  "where": "Status Line, top row under the menus",
+  "menu": "Click it",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-surfaces-shelf-01-nurbs-sphere.png",
+  "name": "Nurbs Sphere",
+  "what": "Nurbs Sphere",
+  "where": "Shelf, Surfaces tab",
+  "menu": "Click the Surfaces tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-surfaces-shelf-02-nurbs-cube.png",
+  "name": "Nurbs Cube",
+  "what": "Nurbs Cube",
+  "where": "Shelf, Surfaces tab",
+  "menu": "Click the Surfaces tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-surfaces-shelf-03-nurbs-cylinder.png",
+  "name": "Nurbs Cylinder",
+  "what": "Nurbs Cylinder",
+  "where": "Shelf, Surfaces tab",
+  "menu": "Click the Surfaces tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-surfaces-shelf-04-nurbs-cone.png",
+  "name": "Nurbs Cone",
+  "what": "Nurbs Cone",
+  "where": "Shelf, Surfaces tab",
+  "menu": "Click the Surfaces tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-surfaces-shelf-05-nurbs-plane.png",
+  "name": "Nurbs Plane",
+  "what": "Nurbs Plane",
+  "where": "Shelf, Surfaces tab",
+  "menu": "Click the Surfaces tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-surfaces-shelf-06-nurbs-torus.png",
+  "name": "Nurbs Torus",
+  "what": "Nurbs Torus",
+  "where": "Shelf, Surfaces tab",
+  "menu": "Click the Surfaces tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-surfaces-shelf-07-revolve.png",
+  "name": "Revolve",
+  "what": "Revolve",
+  "where": "Shelf, Surfaces tab",
+  "menu": "Click the Surfaces tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-surfaces-shelf-08-loft.png",
+  "name": "Loft",
+  "what": "Loft",
+  "where": "Shelf, Surfaces tab",
+  "menu": "Click the Surfaces tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-surfaces-shelf-09-planar.png",
+  "name": "Planar",
+  "what": "Planar",
+  "where": "Shelf, Surfaces tab",
+  "menu": "Click the Surfaces tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-surfaces-shelf-10-extrude.png",
+  "name": "Extrude",
+  "what": "Extrude",
+  "where": "Shelf, Surfaces tab",
+  "menu": "Click the Surfaces tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-surfaces-shelf-11-birail-1.png",
+  "name": "Birail 1",
+  "what": "Birail 1",
+  "where": "Shelf, Surfaces tab",
+  "menu": "Click the Surfaces tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-surfaces-shelf-12-bevel-plus.png",
+  "name": "Bevel Plus",
+  "what": "Bevel Plus",
+  "where": "Shelf, Surfaces tab",
+  "menu": "Click the Surfaces tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-surfaces-shelf-13-project-curve-on-surface.png",
+  "name": "Project Curve On Surface",
+  "what": "Project Curve On Surface",
+  "where": "Shelf, Surfaces tab",
+  "menu": "Click the Surfaces tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-surfaces-shelf-14-intersect.png",
+  "name": "Intersect",
+  "what": "Intersect",
+  "where": "Shelf, Surfaces tab",
+  "menu": "Click the Surfaces tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-surfaces-shelf-15-trim-tool.png",
+  "name": "Trim Tool",
+  "what": "Trim Tool",
+  "where": "Shelf, Surfaces tab",
+  "menu": "Click the Surfaces tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-surfaces-shelf-16-untrim.png",
+  "name": "Untrim",
+  "what": "Untrim",
+  "where": "Shelf, Surfaces tab",
+  "menu": "Click the Surfaces tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-surfaces-shelf-17-attach.png",
+  "name": "Attach",
+  "what": "Attach",
+  "where": "Shelf, Surfaces tab",
+  "menu": "Click the Surfaces tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-surfaces-shelf-18-detach.png",
+  "name": "Detach",
+  "what": "Detach",
+  "where": "Shelf, Surfaces tab",
+  "menu": "Click the Surfaces tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-surfaces-shelf-19-open-close.png",
+  "name": "Open Close",
+  "what": "Open Close",
+  "where": "Shelf, Surfaces tab",
+  "menu": "Click the Surfaces tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-surfaces-shelf-20-insert-isoparms.png",
+  "name": "Insert Isoparms",
+  "what": "Insert Isoparms",
+  "where": "Shelf, Surfaces tab",
+  "menu": "Click the Surfaces tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-surfaces-shelf-21-extend.png",
+  "name": "Extend",
+  "what": "Extend",
+  "where": "Shelf, Surfaces tab",
+  "menu": "Click the Surfaces tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-surfaces-shelf-22-rebuild.png",
+  "name": "Rebuild",
+  "what": "Rebuild",
+  "where": "Shelf, Surfaces tab",
+  "menu": "Click the Surfaces tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-surfaces-shelf-23-sculpt-geometry-tool.png",
+  "name": "Sculpt Geometry Tool",
+  "what": "Sculpt Geometry Tool",
+  "where": "Shelf, Surfaces tab",
+  "menu": "Click the Surfaces tab, then the icon",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-toolbox-lasso-select.png",
+  "name": "Lasso Select",
+  "what": "Lasso Select",
+  "where": "Tool Box, left edge of the window",
+  "menu": "Click it",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-toolbox-layout-four-views.png",
+  "name": "Layout Four Views",
+  "what": "Layout Four Views",
+  "where": "Tool Box, left edge of the window",
+  "menu": "Click it",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-toolbox-layout-outliner.png",
+  "name": "Layout Outliner",
+  "what": "Layout Outliner",
+  "where": "Tool Box, left edge of the window",
+  "menu": "Click it",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-toolbox-layout-single-view.png",
+  "name": "Layout Single View",
+  "what": "Layout Single View",
+  "where": "Tool Box, left edge of the window",
+  "menu": "Click it",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-toolbox-layout-two-side-by-side.png",
+  "name": "Layout Two Side By Side",
+  "what": "Layout Two Side By Side",
+  "where": "Tool Box, left edge of the window",
+  "menu": "Click it",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-toolbox-move.png",
+  "name": "Move Tool",
+  "what": "Moves what is selected with red, green and blue arrows (Shortcut: W)",
+  "where": "Tool Box, left edge of the window",
+  "menu": "Click it",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-toolbox-paint-selection.png",
+  "name": "Paint Selection",
+  "what": "Paint Selection",
+  "where": "Tool Box, left edge of the window",
+  "menu": "Click it",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-toolbox-rotate.png",
+  "name": "Rotate Tool",
+  "what": "Turns what is selected (Shortcut: E)",
+  "where": "Tool Box, left edge of the window",
+  "menu": "Click it",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-toolbox-scale.png",
+  "name": "Scale Tool",
+  "what": "Makes what is selected bigger or smaller (Shortcut: R)",
+  "where": "Tool Box, left edge of the window",
+  "menu": "Click it",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-toolbox-search.png",
+  "name": "Search",
+  "what": "Search",
+  "where": "Tool Box, left edge of the window",
+  "menu": "Click it",
+  "version": "Maya 2027.2"
+ },
+ {
+  "file": "icon-toolbox-select.png",
+  "name": "Select Tool",
+  "what": "Picks objects or parts of them (Shortcut: Q)",
+  "where": "Tool Box, left edge of the window",
+  "menu": "Click it",
+  "version": "Maya 2027.2"
+ }
+]

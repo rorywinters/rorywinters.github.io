@@ -1,5 +1,12 @@
 [
   {
+    "id": "maya-icons-dec9",
+    "date": "Dec 9",
+    "title": "Maya: icon sheet filled (393 icons from your screenshots) and icons beside every tool in the Fancy Column lesson",
+    "url": "/maya/m00-fancy-column/",
+    "note": "Check: do the icons show beside Select Tool, Move Tool, Scale Tool, Channel Box, Edge, Face, Object Mode and the menu steps? Does the yellow Icon sheet button open /maya/icons/? Shelf icons (not Poly Modeling) flash where they are when clicked."
+  },
+  {
     "id": "pong-score-text-dec9",
     "date": "Dec 9",
     "title": "Pong 3E and 6C: score text colour step (HEX FFFFFF), quick test after Set text, and an 'If the score doesn't show or go up' table",
