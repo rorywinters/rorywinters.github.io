@@ -388,5 +388,17 @@
   "added": "2026-12-09",
   "label_from": "rory-chat",
   "used_in": []
+ },
+ {
+  "file": "shots/full-window-new-cube-attribute-editor.png",
+  "label": "The whole Maya window right after Create → Polygon Primitives → Cube: the cube in the middle of the grid, pCube1 picked in the Outliner, and the Attribute Editor open on the right (not the Channel Box)",
+  "where": "Whole Maya window",
+  "shows": "pCube1 selected; Attribute Editor tabs pCube1, pCubeShape1, polyCube1; Modeling menu set; Sculpting shelf tab",
+  "version": "Maya 2027.2",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": [
+   "maya/m00-fancy-column"
+  ]
  }
 ]
