@@ -504,5 +504,15 @@
   "used_in": [
    "maya/m00-fancy-column"
   ]
+ },
+ {
+  "file": "shots/full-window-fancy-column-soften-edge.png",
+  "label": "The whole Maya window with a finished fancy column (rings squeezed, moved and scaled) after Mesh Display → Soften Edge. The Attribute Editor on the right shows the new history tabs polySoftEdge1 and polyNormalPerVertex1; the polySoftEdge1 tab holds the Angle that sets how much is smoothed. The viewport background is tinted by a yellow Skydome Light.",
+  "where": "Whole Maya window",
+  "shows": "Fancy column in persp view; Outliner with pCube1, materialXStack1, aiSkyDomeLight1, directionalLight1; Attribute Editor tabs pCubeShape1, polyNormalPerVertex1, polySoftEdge1, polyTweak2; saved as Fancy_Winters.mb",
+  "version": "Maya 2027.2",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": []
  }
 ]
