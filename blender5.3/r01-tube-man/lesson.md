@@ -92,7 +92,7 @@ Part 4 · Dance
 4B · Loop | End 31 · Play · eye next to Armature hides the bones
 Extra · Finished early? (optional)
 Keep dancing | End 96 · Pose Mode · Select → All · Dope Sheet · Select → All · Key → Duplicate 31 (3 times)
-Eyes | 2 UV Spheres · Dim 0.12 first · then Loc ±0.12 · −0.28 · 4.6 · black 000000 · Pose Mode · click Body5 · Ctrl+P → Bone
+Eyes | 2 UV Spheres · Dim 0.12 first · then Loc ±0.12 · −0.28 · 4.6 · black 000000 · Pose Mode · click Body5 · Object Mode · eyes, then Armature · Object → Parent → Bone
 Colour | Material Tube · orange FF6A00
 ```
 
@@ -459,11 +459,13 @@ Z | 4.6 m
 
 > **Frame 1 first:** check the frame box says `1` before you fix the eyes. At frame 1 every bone is at 0° and he is standing straight, which is where you placed the eyes. Fixed at any other frame, they join a turned **Body5** and sit crooked from then on.
 
-9. **Fix them to Body5:** click **Eye.L** in the Outliner, **Ctrl**-click **Eye.R**, then **Ctrl**-click **Armature** (last, so it is the active one). Choose **Pose Mode** ![Pose Mode icon](../../assets/blender5.3/svg/icon-mode-pose.svg) (Shortcut: Ctrl+Tab); the eyes stay outlined in orange.
-10. Click the **Body5** bone (the top one), press **Ctrl+P** and choose **Bone**. In the Outliner, Eye.L and Eye.R now sit under Armature.
-11. Choose **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) and click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg). The eyes flop along with his head.
+9. **Pick the bone first:** click **Armature** in the Outliner, open the **Mode** menu and choose **Pose Mode** ![Pose Mode icon](../../assets/blender5.3/svg/icon-mode-pose.svg). (Shortcut: Ctrl+Tab) Click the **Body5** bone (the top one) so it lights up blue. Blender remembers it as the armature's active bone.
+10. Open the **Mode** menu and choose **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg). (Shortcut: Ctrl+Tab)
+11. Click **Eye.L** in the Outliner, hold **Ctrl** and click **Eye.R**, then hold **Ctrl** and click **Armature**. Armature is last, so it is the active one (lighter highlight).
+12. Choose **Object → Parent → Bone**. (Shortcut: Ctrl+P → Bone) In the Outliner, Eye.L and Eye.R now sit under Armature.
+13. Click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg). The eyes flop along with his head.
 
-> **Pick the right one:** choose **Bone**, not **With Automatic Weights**. Bone fixes each eye to one bone, so it stays round and rides along.
+> **Pick the right one:** choose **Bone**, not **Object** or **With Automatic Weights**. **Bone** fixes each eye to the bone you picked in Pose Mode, so it stays round and rides along. If **Bone** isn't in the menu, the Armature wasn't clicked last: click the eyes and Armature again, Armature last.
 
 - [ ] Two black eyes near the top, on the front, one each side
 - [ ] The eyes flop with his head when he dances

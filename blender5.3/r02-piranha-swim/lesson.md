@@ -91,7 +91,7 @@ Part 4 · Swim
 4B · Loop | End 24 · Play · eye next to Armature hides the bones
 Extra · Finished early? (optional)
 Swim forward | End 96 · Pose Mode · Select → All · Dope Sheet · Select → All · Key → Duplicate 24 (3 times) · then Location Y 0 → −4
-Eyes | 2 UV Spheres · Dim 0.1 first · then Loc ±0.12 · −0.75 · 0.08 · black 000000 · Pose Mode · click Head · Ctrl+P → Bone
+Eyes | 2 UV Spheres · Dim 0.1 first · then Loc ±0.12 · −0.75 · 0.08 · black 000000 · Pose Mode · click Head · Object Mode · eyes, then Armature · Object → Parent → Bone
 Colour | Piranha Body A0A4A8 · second slot Belly E04010 · Edit Mode · Face · Right view · X-Ray · box the belly · Assign
 Compare | open a ready-rigged piranha
 ```
@@ -411,13 +411,13 @@ Z | 0.08 m
 
 > **Frame 1 first:** check the frame box says `1` before you fix the eyes. At frame 1 every bone is at 0° and the fish is back at the start, which is where you placed the eyes. Fixed at any other frame, they join a turned **Head** and sit crooked from then on.
 
-10. Click **Eye.L** in the Outliner, hold **Ctrl** and click **Eye.R**, then hold **Ctrl** and click **Armature**. Armature is last, so it is the active one (lighter highlight).
-11. Open the **Mode** menu and choose **Pose Mode** ![Pose Mode icon](../../assets/blender5.3/svg/icon-mode-pose.svg). (Shortcut: Ctrl+Tab) The two eyes stay selected, outlined in orange.
-12. Click the **Head** bone (the bone at the nose) so it lights up blue.
-13. Press **Ctrl+P** and choose **Bone** from the **Set Parent To** menu. In the Outliner, Eye.L and Eye.R now sit under Armature.
-14. Choose **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) and click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg). The eyes swing side to side with the head, and travel with the fish if you did Swim forward.
+10. **Pick the bone first:** click **Armature** in the Outliner, open the **Mode** menu and choose **Pose Mode** ![Pose Mode icon](../../assets/blender5.3/svg/icon-mode-pose.svg). (Shortcut: Ctrl+Tab) Click the **Head** bone (the bone at the nose) so it lights up blue. Blender remembers it as the armature's active bone.
+11. Open the **Mode** menu and choose **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg). (Shortcut: Ctrl+Tab)
+12. Click **Eye.L** in the Outliner, hold **Ctrl** and click **Eye.R**, then hold **Ctrl** and click **Armature**. Armature is last, so it is the active one (lighter highlight).
+13. Choose **Object → Parent → Bone**. (Shortcut: Ctrl+P → Bone) In the Outliner, Eye.L and Eye.R now sit under Armature.
+14. Click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg). The eyes swing side to side with the head, and travel with the fish if you did Swim forward.
 
-> **Pick the right one:** choose **Bone**, not **Object** or **With Automatic Weights**. **Bone** fixes each eye to one bone, so it stays round and rides along. With Automatic Weights would try to bend the eyes.
+> **Pick the right one:** choose **Bone**, not **Object** or **With Automatic Weights**. **Bone** fixes each eye to the bone you picked in Pose Mode, so it stays round and rides along. If **Bone** isn't in the menu, the Armature wasn't clicked last: click the eyes and Armature again, Armature last.
 
 - [ ] The eyes swing with the head as the fish swims
 - [ ] In the Outliner, Eye.L and Eye.R sit under Armature
@@ -473,7 +473,7 @@ The free [Quaternius animated animals pack on OpenGameArt](https://opengameart.o
 | The fish bends up and down, not sideways | Use **Rotation Z**, not X. |
 | The swim jumps at the end | **End** must be `24`, one less than the last keyframe (25). |
 | A bone leans the wrong way, or twists on an axis the table doesn't use | It was turned by hand. **Select → All** (Shortcut: A), **Pose → Clear Transform → All**, then key the poses again from the table. |
-| The eyes stay behind when the head swings | They aren't fixed to Head. Redo steps 10 to 13 of **Extra · Eyes**: click the eyes, Ctrl-click Armature, Pose Mode, click **Head**, **Ctrl+P → Bone**. |
+| The eyes stay behind when the head swings | They aren't fixed to Head. Redo steps 10 to 13 of **Extra · Eyes**: Pose Mode and click **Head**, Object Mode, click the eyes then Ctrl-click Armature, **Object → Parent → Bone**. |
 | With End at 96, the fish stops after frame 25 | The swim keys only go to 25. Copy them forward in the Dope Sheet (**Extra · Swim forward**, steps 2 to 6). |
 | Only one side of the belly is red | X-Ray was off. Edit Mode, **Toggle X-Ray** ![X-Ray icon](../../assets/blender5.3/icon-xray.png) (Alt+Z), box the belly again, **Assign**. |
 | You can't click the Armature, or Pose Mode won't come on | The Armature is hidden (you hid it to watch the fish). Click the eye ![Eye icon](../../assets/blender5.3/icon-hide-in-viewport.png) next to **Armature** in the Outliner. |

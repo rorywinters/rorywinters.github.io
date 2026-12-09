@@ -9,9 +9,9 @@
   {
     "id": "piranha-eyes-dec9",
     "date": "Dec 9",
-    "title": "Piranha Extra: Eyes written out step by step (UV Spheres, black material, Ctrl+P → Bone in Pose Mode)",
+    "title": "Piranha and Tube Man Extra: Eyes. Bone picked in Pose Mode, then Object Mode → eyes, Ctrl-click Armature → Object → Parent → Bone",
     "url": "/blender5.3/r02-piranha-swim/",
-    "note": "Check: with the eyes and Armature selected, does Pose Mode keep the eyes selected, and does Ctrl+P show Set Parent To → Bone? Is there a menu for it in Pose Mode? Do the eyes swing with Head?"
+    "note": "Check: does Object → Parent show Bone when the Armature is active (clicked last)? Do the eyes join the bone you clicked in Pose Mode (Head / Body5) and swing with it?"
   },
   {
     "id": "piranha-swim-forward-dec9",
