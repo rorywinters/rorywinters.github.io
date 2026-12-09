@@ -1,4 +1,5 @@
 ---
+status: approved
 title: A Swaying Candle Flame
 program: Blender 5.3
 foldintro: yes
