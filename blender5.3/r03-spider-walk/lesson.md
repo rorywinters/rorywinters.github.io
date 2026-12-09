@@ -451,7 +451,8 @@ Leg4.R X | 25°
 
 1. In the Timeline, set **End** to `24`.
 2. Click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg). (Shortcut: Space) Four legs lift and land, then the other four, over and over.
-3. Save with **File → Save As** (Shortcut: Shift+Ctrl+S) as `spider_yourname`.
+3. To watch the spider without the bones, click the eye ![Eye icon](../../assets/blender5.3/icon-hide-in-viewport.png) next to **Armature** in the Outliner (a plain click, not Ctrl). The bones disappear, and the spider keeps walking. Bones never show in a render anyway.
+4. Save with **File → Save As** (Shortcut: Shift+Ctrl+S) as `spider_yourname`.
 
 - [ ] The spider steps in a loop without a jump
 - [ ] The file is saved

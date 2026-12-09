@@ -1,5 +1,12 @@
 [
   {
+    "id": "spider-r03-dec9",
+    "date": "Dec 9",
+    "title": "Rigging 3 spider: walked through and fixed live (select bone first, Sidebar, leg bars, test the rig, Ctrl-click to parent, Recalculate Roll in 4B)",
+    "url": "/blender5.3/r03-spider-walk/",
+    "note": "Run through once from the top on a lab laptop."
+  },
+  {
     "id": "sidebar-step-dec9",
     "date": "Dec 9",
     "title": "Rigging 2 and 3: step 4 now opens the Sidebar (View → Sidebar, N) before the Item tab",
