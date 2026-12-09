@@ -370,6 +370,7 @@ Z | 0 m
 1. Still in **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg), choose **Select → All**. (Shortcut: A)
 2. Choose **Armature → Symmetrize**. Eight new bones appear in the right legs, named **Leg1.R**, **Shin1.R** and so on. Body stays as it is, because it sits in the middle.
    ![The Armature menu in Edit Mode: Transform, Mirror, Snap, Bone Roll, Extrude (E), Extrude to Cursor, Duplicate, Fill Between Joints, Split, Separate Bones, Subdivide, Switch Direction, Symmetrize, Names, Parent, Bone Settings, Delete](../../assets/blender5.3/shots/armature-menu-edit-mode.png)
+   ![Done: eight new bones in the right legs, Leg1.R to Leg4.R and Shin1.R to Shin4.R, still selected (orange) after Symmetrize](../../assets/blender5.3/shots/spider-symmetrize-right-legs.png)
 3. Go back to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg). (Shortcut: Tab)
 
 - [ ] Every leg, left and right, has two bones

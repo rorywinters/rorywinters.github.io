@@ -1636,6 +1636,18 @@
   ]
  },
  {
+  "file": "shots/spider-symmetrize-right-legs.png",
+  "label": "Rigging 3 spider right after Armature → Symmetrize in Edit Mode: the right legs now have mirrored bones Leg1.R–Leg4.R and Shin1.R–Shin4.R, shown selected in orange; the left .L bones and Body are unchanged",
+  "where": "3D Viewport, perspective view from above",
+  "shows": "17 bones: Body, Leg1–4 and Shin1–4 on .L and .R sides",
+  "version": "5.3",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": [
+   "blender5.3/r03-spider-walk/"
+  ]
+ },
+ {
   "file": "shots/splash-5.3.0.png",
   "label": "Splash screen with New File and Recent Files lists",
   "where": "",
