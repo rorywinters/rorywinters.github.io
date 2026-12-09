@@ -182,7 +182,8 @@ In Maya you hold **Alt** while you use the mouse to move the view. This is diffe
 Make a **fancy column** using the skills from this lesson: edge loops, selecting loops, scaling, moving and extruding. Try different ideas, like a wide base, a thin middle and a decorated top.
 
 1. Click **File → Save Scene As** (Shortcut: Ctrl + Shift + S).
-2. Name the file with your name, for example **FancyColumn_YourName**, and keep the file type **Maya Binary (.mb)**.
+2. In the **File name** box at the bottom, type the file name with your name, for example **FancyColumn_YourName**. Leave **Files of type** on **Maya Binary**. Maya saves it in the **scenes** folder of your project.
+   ![The Save As window: type the name in the File name box at the bottom; Files of type says Maya Binary](../../assets/maya/shots/save-scene-as-window.png)
 3. Click **Save As**.
 
 - [ ] My column uses edge loops, scaling, moving and extruding

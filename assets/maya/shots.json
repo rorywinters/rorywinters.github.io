@@ -492,5 +492,17 @@
   "added": "2026-12-09",
   "label_from": "rory-chat",
   "used_in": []
+ },
+ {
+  "file": "shots/save-scene-as-window.png",
+  "label": "Maya's Save As window (File → Save Scene As). Type the name in the File name box at the bottom, leave Files of type on Maya Binary, then click Save As. It opens in the project's scenes folder.",
+  "where": "Separate Save As window",
+  "shows": "Look in: Documents\\maya\\projects\\default\\scenes; Current Project default; project folders list (scenes, assets, images, sourceimages ...); File name box; Files of type Maya Binary; Save As and Cancel buttons",
+  "version": "Maya 2027.2",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": [
+   "maya/m00-fancy-column"
+  ]
  }
 ]
