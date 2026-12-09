@@ -1658,6 +1658,18 @@
   ]
  },
  {
+  "file": "shots/spider-outliner-bound-under-armature.png",
+  "label": "CORRECT parenting in the Outliner after Object → Parent → With Automatic Weights: Spider sits under Armature, and Spider now has Modifiers (Armature modifier) and Vertex Groups (17, one per bone)",
+  "where": "Outliner, top right",
+  "shows": "Armature > Animation, Pose (17), Armature data, Spider > Spider mesh, Modifiers, Vertex Groups 17; Camera; Light",
+  "version": "5.3",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": [
+   "blender5.3/r03-spider-walk/"
+  ]
+ },
+ {
   "file": "shots/spider-symmetrize-right-legs.png",
   "label": "Rigging 3 spider right after Armature → Symmetrize in Edit Mode: the right legs now have mirrored bones Leg1.R–Leg4.R and Shin1.R–Shin4.R, shown selected in orange; the left .L bones and Body are unchanged",
   "where": "3D Viewport, perspective view from above",

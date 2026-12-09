@@ -381,6 +381,7 @@ Z | 0 m
 
 1. Click **Spider** in the Outliner, then hold **Ctrl** and click **Armature** in the Outliner, so Armature is the active one (lighter highlight). (In the Outliner use **Ctrl**, not Shift: Shift-click there selects a range and leaves the first object in charge, so the armature ends up *under* it.)
 2. Choose **Object → Parent → With Automatic Weights**. (Shortcut: Ctrl+P) Spider moves under Armature in the Outliner.
+   ![Done: in the Outliner, Spider sits under Armature, with Modifiers (an Armature modifier) and 17 Vertex Groups, one per bone](../../assets/blender5.3/shots/spider-outliner-bound-under-armature.png)
 
 > **What changed:** Spider moved under Armature in the Outliner. Each leg now follows the two bones inside it, and the body and abdomen follow Body.
 
@@ -394,6 +395,7 @@ Before you animate, check that every leg follows its bones. A leg that stays beh
 2. Click **Shin1.L**. Choose **Pose → Transform → Rotate** (Shortcut: R) and move the mouse. The lower part of the front-left leg swings with the bone.
 3. Right-click (or press **Esc**) to cancel. The leg springs back to where it was.
 4. Do the same for every **Shin** and every **Leg** bone, left and right: 16 bones in all. Watch the **back legs** most closely (Shin4.L and Shin4.R).
+5. If any bone stayed turned, choose **Select → All** (Shortcut: A), then **Pose → Clear Transform → All** (Shortcut: Alt+R clears rotation). Every bone and leg goes back to where it started.
 
 - [ ] Every leg piece swings with the bone inside it, and springs back when you cancel
 
