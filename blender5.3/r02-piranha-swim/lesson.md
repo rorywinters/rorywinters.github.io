@@ -91,7 +91,7 @@ Part 4 · Swim
 4B · Loop | End 24 · Play · eye next to Armature hides the bones
 Extra · Finished early? (optional)
 Swim forward | End 96 · Pose Mode · Select → All · Dope Sheet · Select → All · Key → Duplicate 24 (3 times) · then Location Y 0 → −4
-Eyes | 2 UV Spheres · Loc ±0.12 · −0.75 · 0.08 · Dim 0.1 · black 000000 · Pose Mode · click Head · Ctrl+P → Bone
+Eyes | 2 UV Spheres · Dim 0.1 first · then Loc ±0.12 · −0.75 · 0.08 · black 000000 · Pose Mode · click Head · Ctrl+P → Bone
 Colour | Piranha Body A0A4A8 · second slot Belly E04010 · Edit Mode · Face · Right view · X-Ray · box the belly · Assign
 Compare | open a ready-rigged piranha
 ```
@@ -363,7 +363,14 @@ Two small black spheres for eyes, fixed to the **Head** bone so they swing with 
 
 1. **Show the bones again:** the bones are hidden from the end of the lesson. Click the eye ![Eye icon](../../assets/blender5.3/icon-hide-in-viewport.png) next to **Armature** in the Outliner, so the bones come back. You can't click or pose a hidden armature. **Timeline back?** If the bottom area still shows the Dope Sheet (the diamond button ![Dope Sheet icon: diamonds](../../assets/blender5.3/icon-editor-dope-sheet.png) at its far left), click that button and under **Animation** choose **Timeline** ![Timeline icon](../../assets/blender5.3/icon-editor-timeline.png), so you have the frame box and **Play**. **Start in Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) at frame `1`. If you did Swim forward, type `1` in the frame box so the fish is back at the start.
 2. **Left eye:** choose **Add → Mesh** ![Mesh icon](../../assets/blender5.3/svg/icon-add-mesh.svg) **→ UV Sphere** ![UV Sphere icon](../../assets/blender5.3/svg/icon-mesh-uv-sphere.svg). (Shortcut: Shift+A) A big sphere appears in the middle of the fish.
-3. In the Item tab ![Item tab](../../assets/blender5.3/icon-sidebar-item-tab-flat.png), set **Location** and **Dimensions**. The sphere shrinks to a small ball on the side of the head, half sticking out.
+3. In the Item tab ![Item tab](../../assets/blender5.3/icon-sidebar-item-tab-flat.png), set **Dimensions** first, then **Location**. The big sphere shrinks to a small ball in the middle of the fish, then jumps out to the side of the head, half sticking out. (Shrink it first: while it's big it hides the head, so you can't see where it lands.)
+
+```panel
+Dimensions:
+X | 0.1 m
+Y | 0.1 m
+Z | 0.1 m
+```
 
 ```panel
 Location:
@@ -372,30 +379,23 @@ Y | -0.75 m
 Z | 0.08 m
 ```
 
+4. Choose **Object → Shade Smooth**. The ball's flat faces turn smooth.
+5. Rename it with **Edit → Rename Active Item** (Shortcut: F2): `Eye.L`. The fish faces −Y, so its own left side is +X.
+6. **Colour:** in the **Material** tab ![Material tab](../../assets/blender5.3/icon-tab-material.png), click **New**. Click the **Base Color** box, choose **Hex**, type `000000` (black) and press **Enter**. Name the material `Eye`.
+7. **Right eye:** choose **Add → Mesh → UV Sphere** ![UV Sphere icon](../../assets/blender5.3/svg/icon-mesh-uv-sphere.svg) again, and set the same **Dimensions** first, then the **Location** with **X** negative:
+
 ```panel
 Dimensions:
 X | 0.1 m
 Y | 0.1 m
 Z | 0.1 m
 ```
-
-4. Choose **Object → Shade Smooth**. The ball's flat faces turn smooth.
-5. Rename it with **Edit → Rename Active Item** (Shortcut: F2): `Eye.L`. The fish faces −Y, so its own left side is +X.
-6. **Colour:** in the **Material** tab ![Material tab](../../assets/blender5.3/icon-tab-material.png), click **New**. Click the **Base Color** box, choose **Hex**, type `000000` (black) and press **Enter**. Name the material `Eye`.
-7. **Right eye:** choose **Add → Mesh → UV Sphere** ![UV Sphere icon](../../assets/blender5.3/svg/icon-mesh-uv-sphere.svg) again, and set the same values with **X** negative:
 
 ```panel
 Location:
 X | -0.12 m
 Y | -0.75 m
 Z | 0.08 m
-```
-
-```panel
-Dimensions:
-X | 0.1 m
-Y | 0.1 m
-Z | 0.1 m
 ```
 
 8. **Object → Shade Smooth**, rename it `Eye.R`, and in the **Material** tab click the material list (the sphere icon beside **New**) and pick **Eye**. It turns black too.

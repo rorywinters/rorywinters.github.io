@@ -92,7 +92,7 @@ Part 4 · Dance
 4B · Loop | End 31 · Play · eye next to Armature hides the bones
 Extra · Finished early? (optional)
 Keep dancing | End 96 · Pose Mode · Select → All · Dope Sheet · Select → All · Key → Duplicate 31 (3 times)
-Eyes | 2 UV Spheres · Loc ±0.12 · −0.28 · 4.6 · Dim 0.12 · black 000000 · Pose Mode · click Body5 · Ctrl+P → Bone
+Eyes | 2 UV Spheres · Dim 0.12 first · then Loc ±0.12 · −0.28 · 4.6 · black 000000 · Pose Mode · click Body5 · Ctrl+P → Bone
 Colour | Material Tube · orange FF6A00
 ```
 
@@ -416,14 +416,7 @@ Two small black spheres for eyes near the top, fixed to the **Body5** bone so th
 
 1. **Show the bones again:** the bones are hidden from the end of the lesson. Click the eye ![Eye icon](../../assets/blender5.3/icon-hide-in-viewport.png) next to **Armature** in the Outliner, so the bones come back. You can't click or pose a hidden armature. **Timeline back?** If the bottom area still shows the Dope Sheet (the diamond button ![Dope Sheet icon: diamonds](../../assets/blender5.3/icon-editor-dope-sheet.png) at its far left), click that button and under **Animation** choose **Timeline** ![Timeline icon](../../assets/blender5.3/icon-editor-timeline.png), so you have the frame box and **Play**. **Start in Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) at frame `1`.
 2. **Left eye:** choose **Add → Mesh** ![Mesh icon](../../assets/blender5.3/svg/icon-add-mesh.svg) **→ UV Sphere** ![UV Sphere icon](../../assets/blender5.3/svg/icon-mesh-uv-sphere.svg). (Shortcut: Shift+A)
-3. In the Item tab ![Item tab](../../assets/blender5.3/icon-sidebar-item-tab-flat.png), set **Location** and **Dimensions**. A small ball sits on the front of the tube near the top, half sticking out.
-
-```panel
-Location:
-X | 0.12 m
-Y | -0.28 m
-Z | 4.6 m
-```
+3. In the Item tab ![Item tab](../../assets/blender5.3/icon-sidebar-item-tab-flat.png), set **Dimensions** first, then **Location**. The big sphere shrinks to a small ball at the bottom of the tube, then jumps up to the front near the top, half sticking out. (Shrink it first: while it's big you can't see where it lands.)
 
 ```panel
 Dimensions:
@@ -432,9 +425,23 @@ Y | 0.12 m
 Z | 0.12 m
 ```
 
+```panel
+Location:
+X | 0.12 m
+Y | -0.28 m
+Z | 4.6 m
+```
+
 4. Choose **Object → Shade Smooth**, and rename it with **Edit → Rename Active Item** (Shortcut: F2): `Eye.L`. He faces you (−Y), so his left is +X, on your right.
 5. **Colour:** in the **Material** tab ![Material tab](../../assets/blender5.3/icon-tab-material.png), click **New**. Click the **Base Color** box, choose **Hex**, type `000000` (black) and press **Enter**. Name the material `Eye`.
-6. **Right eye:** add another **UV Sphere** ![UV Sphere icon](../../assets/blender5.3/svg/icon-mesh-uv-sphere.svg) with the same values and **X** negative:
+6. **Right eye:** add another **UV Sphere** ![UV Sphere icon](../../assets/blender5.3/svg/icon-mesh-uv-sphere.svg). Set its **Dimensions** first, then the **Location** with **X** negative:
+
+```panel
+Dimensions:
+X | 0.12 m
+Y | 0.12 m
+Z | 0.12 m
+```
 
 ```panel
 Location:
@@ -443,7 +450,7 @@ Y | -0.28 m
 Z | 4.6 m
 ```
 
-7. Set its **Dimensions** to `0.12` each way, **Object → Shade Smooth**, rename it `Eye.R`, and in the **Material** tab pick **Eye** from the material list (the sphere icon beside **New**).
+7. **Object → Shade Smooth**, rename it `Eye.R`, and in the **Material** tab pick **Eye** from the material list (the sphere icon beside **New**).
 8. **Fix them to Body5:** click **Eye.L** in the Outliner, **Ctrl**-click **Eye.R**, then **Ctrl**-click **Armature** (last, so it is the active one). Choose **Pose Mode** ![Pose Mode icon](../../assets/blender5.3/svg/icon-mode-pose.svg) (Shortcut: Ctrl+Tab); the eyes stay outlined in orange.
 9. Click the **Body5** bone (the top one), press **Ctrl+P** and choose **Bone**. In the Outliner, Eye.L and Eye.R now sit under Armature.
 10. Choose **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) and click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg). The eyes flop along with his head.
