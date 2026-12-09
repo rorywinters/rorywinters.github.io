@@ -93,6 +93,15 @@
         while (i < lines.length && !/^```/.test(lines[i])) { code.push(esc(lines[i])); i++; }
         out += '<pre' + (lang ? ' data-lang="' + lang + '"' : '') + '><code>' + code.join('\n') + '</code></pre>'; i++; continue;
       }
+      // @fold Title ... @endfold: a click-to-open bar inside a part; @fold+ starts open (Rory, Dec 9, 2026: values in pairs, closed to start, first one open, named on the button).
+      var fo = l.match(/^@fold(\+?)\s+(.*)$/);
+      if (fo) {
+        flush(); var inner = []; i++;
+        while (i < lines.length && !/^@endfold\s*$/.test(lines[i])) { inner.push(lines[i]); i++; }
+        i++;
+        out += '<details class="fold pairfold"' + (fo[1] === '+' ? ' open' : '') + '><summary>' + inline(fo[2]) + '</summary><div class="foldbody">' + blocks(inner) + '</div></details>';
+        continue;
+      }
       if (/^#### /.test(l)) { flush(); out += '<h4>' + inline(l.slice(5)) + '</h4>'; i++; continue; }
       if (/^### /.test(l)) { flush(); out += '<h3>' + inline(l.slice(4)) + '</h3>'; i++; continue; }
       if (/^\|/.test(l)) {

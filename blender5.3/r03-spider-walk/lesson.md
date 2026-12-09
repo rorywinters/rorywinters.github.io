@@ -219,6 +219,9 @@ Z | 0 m
 
 Do **3A** (from step 2: the cursor stays where you put it) and **3B** again for each leg, with these numbers. Each new bone appears in front of the spider, then jumps into its leg when you type its Head and Tail. Name the bones as shown.
 
+@fold+ Leg 2 · Leg2.L and Shin2.L
+**Leg2.L** (3A steps 2 to 4): type its Head and Tail, then rename it `Leg2.L`. **Shin2.L** (3B): extrude from the knee, type its Tail, then rename it `Shin2.L`.
+
 ```panel
 Leg2.L Head:
 X | 0.29 m
@@ -239,6 +242,10 @@ X | 1.33 m
 Y | -0.43 m
 Z | 0 m
 ```
+@endfold
+
+@fold Leg 3 · Leg3.L and Shin3.L
+**Leg3.L** (3A steps 2 to 4): type its Head and Tail, then rename it `Leg3.L`. **Shin3.L** (3B): extrude from the knee, type its Tail, then rename it `Shin3.L`.
 
 ```panel
 Leg3.L Head:
@@ -260,6 +267,10 @@ X | 1.33 m
 Y | 0.43 m
 Z | 0 m
 ```
+@endfold
+
+@fold Leg 4 · Leg4.L and Shin4.L
+**Leg4.L** (3A steps 2 to 4): type its Head and Tail, then rename it `Leg4.L`. **Shin4.L** (3B): extrude from the knee, type its Tail, then rename it `Shin4.L`.
 
 ```panel
 Leg4.L Head:
@@ -281,6 +292,8 @@ X | 0.9 m
 Y | 1.07 m
 Z | 0 m
 ```
+@endfold
+
 
 **Check from above:** choose **View → Viewpoint → Top** (Shortcut: Numpad 7). All four left legs have a bone pair running down their middle. The right legs have none yet.
 
