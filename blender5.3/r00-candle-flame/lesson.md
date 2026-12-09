@@ -63,7 +63,7 @@ This lesson has no amber or red settings.
 
 ### The sway
 
-| Frame | Each bone's Rotation Y |
+| Frame | Each bone's Rotation Z |
 | --- | --- |
 | 1 | 0° |
 | 12 | 15° |
@@ -85,7 +85,7 @@ Part 2 · The bone chain
 Part 3 · Bind the flame
 3 · Parent | Object Mode · Flame, then Ctrl-click Armature in the Outliner · Object → Parent → With Automatic Weights
 Part 4 · Bend it
-4 · Pose | Pose Mode · Select → All · Rotation mode XYZ Euler · Y 15° (Alt+Enter)
+4 · Pose | Pose Mode · Select → All · Rotation mode XYZ Euler · Z 15° (Alt+Enter)
 Part 5 · Animate the sway
 5A · Keys | Frame 1 · 12 · 24 · 36 · Pose → Animation → Insert Keyframe
 5B · Loop | End 35 · Play · eye next to Armature hides the bones
@@ -252,7 +252,9 @@ Every bone gets a name, so you can tell them apart. Blender's own names (Bone, B
 1. Click the **Armature**. Open the **Mode** menu and choose **Pose Mode** ![Pose Mode icon](../../assets/blender5.3/svg/icon-mode-pose.svg). (Shortcut: Ctrl+Tab) The bones turn blue-grey.
 2. Choose **Select → All**. (Shortcut: A) All three bones light up.
 3. In the Item tab, find **Rotation**. Next to it, change the **Mode** box from **Quaternion (WXYZ)** to **XYZ Euler**. Do this for all three bones: hold **Alt** while you pick it. The box now shows X, Y and Z.
-4. Double-click the **Y** box, type `15`, and press **Alt+Enter** (not just Enter). Every selected bone turns 15°, and the flame curves to the side like it is blowing in a draft.
+4. Double-click the **Z** box under Rotation, type `15`, and press **Alt+Enter** (not just Enter). Every selected bone turns 15°, and the flame curves to the side like it is blowing in a draft.
+
+> **Why Z, not Y?** A bone's own **Y** axis runs along its length, so turning Y only twists the bone and the round flame looks the same. **Z** tips it to the side.
 
 > **Pick the right one:** **Alt+Enter** sets the value on every selected bone. Plain **Enter** only sets the last one you clicked.
 
@@ -266,27 +268,27 @@ Every bone gets a name, so you can tell them apart. Blender's own names (Bone, B
 Use the sway table. For each row:
 
 1. In the **Timeline**, click the frame number box and type the frame (start with `1`).
-2. With all three bones selected, set **Rotation Y** with **Alt+Enter**.
+2. With all three bones selected, set **Rotation Z** with **Alt+Enter**.
 3. Choose **Pose → Animation → Insert Keyframe**. (Shortcut: I) Small diamonds appear in the Timeline at that frame.
 
 ```panel
 Frame 1:
-Rotation Y | 0°
+Rotation Z | 0°
 ```
 
 ```panel
 Frame 12:
-Rotation Y | 15°
+Rotation Z | 15°
 ```
 
 ```panel
 Frame 24:
-Rotation Y | -12°
+Rotation Z | -12°
 ```
 
 ```panel
 Frame 36:
-Rotation Y | 0°
+Rotation Z | 0°
 ```
 
 ### 5B · Loop and play
