@@ -1588,6 +1588,18 @@
   ]
  },
  {
+  "file": "shots/spider-four-left-legs-bones.png",
+  "label": "Rigging 3 spider in Edit Mode: all four left legs rigged with two bones each (Leg1.L–Leg4.L hip to knee, Shin1.L–Shin4.L knee to foot) plus the Body bone; the right legs have no bones yet (end of Part 3)",
+  "where": "3D Viewport, perspective view from above the spider's left side",
+  "shows": "Bones Body, Leg1.L–Leg4.L, Shin1.L–Shin4.L",
+  "version": "5.3",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": [
+   "blender5.3/r03-spider-walk/"
+  ]
+ },
+ {
   "file": "shots/spider-leg1-upper-and-lower-bones.png",
   "label": "Rigging 3 spider in Edit Mode: the front-left leg's two bones, Leg1.L from hip to knee and Shin1.L from knee to foot, next to the Body bone (end of Part 3B)",
   "where": "3D Viewport, perspective view from the spider's left side",

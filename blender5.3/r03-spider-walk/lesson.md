@@ -352,6 +352,7 @@ Z | 0 m
 ```
 
 10. **Name bone:** choose **Edit → Rename Active Item** (Shortcut: F2), type `Shin4.L` and press **Enter**.
+   ![Done: all four left legs have two bones each (Leg1.L to Leg4.L from hip to knee, Shin1.L to Shin4.L from knee to foot); the right legs have none yet](../../assets/blender5.3/shots/spider-four-left-legs-bones.png)
 
 - [ ] Two bones run through leg 4: Leg4.L from hip to knee, Shin4.L from knee to foot
 @endfold
