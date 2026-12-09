@@ -82,7 +82,7 @@ Part 2 · The bone chain
 2B · First bone | Edit Mode · Tail Z 0.2
 2C · Chain | Armature → Extrude · Z · 0.2 · twice
 Part 3 · Bind the flame
-3 · Parent | Flame, then Shift-click armature · Object → Parent → With Automatic Weights
+3 · Parent | Flame, then Ctrl-click Armature in the Outliner · Object → Parent → With Automatic Weights
 Part 4 · Bend it
 4 · Pose | Pose Mode · Select → All · Rotation mode XYZ Euler · Y 8° (Alt+Enter)
 Part 5 · Animate the sway
@@ -201,7 +201,7 @@ The Tail values are measured from the armature's Location, so `0.2` means 0.2 m 
 
 ## Part 3 · Bind the flame to the bones
 
-1. Click the **Flame** in the Outliner. Then hold **Shift** and click the **Armature** in the Outliner. The armature is now the last one selected (the **active** one), which matters for the next step.
+1. Click the **Flame** in the Outliner. Then hold **Ctrl** and click the **Armature** in the Outliner. The armature is now the last one selected (the **active** one, lighter highlight), which matters for the next step.
 2. Choose **Object → Parent → With Automatic Weights**. (Shortcut: Ctrl+P) Nothing seems to move, but in the Outliner the Flame now sits under the Armature.
 
 > **What changed:** the Flame moved under the Armature in the Outliner. Blender also gave each part of the flame a weight for each bone, so the bones can bend it.
@@ -269,7 +269,7 @@ Optional. Make the flame glow. Click the Flame, open the **Material** tab in the
 | --- | --- |
 | I can't see the bones | Armature data tab → **Viewport Display** → tick **In Front** ![In Front ticked](../../assets/blender5.3/icon-in-front-ticked.png). |
 | The bone went sideways when I extruded | Press **Z** right after **Armature → Extrude**, before you type `0.2`. |
-| Parent → With Automatic Weights isn't there | Click the Flame first, then Shift-click the Armature, so the armature is last. |
+| Parent → With Automatic Weights isn't there | Click the Flame first, then Ctrl-click the Armature in the Outliner, so the armature is last. |
 | The candle bends too | Only the Flame should be parented. In the Outliner, the Candle must not be under the Armature. |
 | Only one bone moved | Use **Alt+Enter**, not Enter, after typing the rotation. |
 | The Rotation box has four numbers (W X Y Z) | Change its Mode to **XYZ Euler**. |

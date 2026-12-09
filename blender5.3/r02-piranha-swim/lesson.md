@@ -83,7 +83,7 @@ Part 2 · The spine
 2A · First bone | Add → Armature · In Front · Edit Mode · Head 0 · −1 · 0 · Tail 0 · −0.6 · 0
 2B · Chain | Select the tail · Armature → Extrude Y 0.4 ×4
 Part 3 · Bind
-3 · Parent | Piranha, then Shift-click armature · Object → Parent → With Automatic Weights
+3 · Parent | Piranha, then Ctrl-click Armature in the Outliner · Object → Parent → With Automatic Weights
 Part 4 · Swim
 4A · Poses | Pose Mode · Rotation Z from the swim table · Pose → Animation → Insert Keyframe
 4B · Loop | End 24 · Play
@@ -150,7 +150,7 @@ Z | 0 m
 
 ## Part 3 · Bind the piranha
 
-1. Click **Piranha** in the Outliner, then hold **Shift** and click **Armature**.
+1. Click **Piranha** in the Outliner, then hold **Ctrl** and click **Armature** in the Outliner, so Armature is the active one (lighter highlight). (In the Outliner use **Ctrl**, not Shift: Shift-click there selects a range and leaves the first object in charge, so the armature ends up *under* it.)
 2. Choose **Object → Parent → With Automatic Weights**. (Shortcut: Ctrl+P) Piranha moves under Armature in the Outliner.
 
 > **What changed:** Piranha moved under Armature in the Outliner. Each slice of the fish now follows the bone nearest to it.
@@ -197,7 +197,7 @@ The other frames are in **the swim** table on the first page (Lesson details).
 
 Optional.
 
-- **Eyes:** add two small UV Spheres (Dimensions `0.1` each way) at X `0.12` and `-0.12`, Y `-0.75`, Z `0.08`. Click an eye, Shift-click the Armature, go to **Pose Mode** ![Pose Mode icon](../../assets/blender5.3/svg/icon-mode-pose.svg), click **bone 1**, then choose **Object → Parent → Bone**. Do the other eye the same way. The eyes now ride along with the head.
+- **Eyes:** add two small UV Spheres (Dimensions `0.1` each way) at X `0.12` and `-0.12`, Y `-0.75`, Z `0.08`. Click an eye, then Ctrl-click the Armature in the Outliner, go to **Pose Mode** ![Pose Mode icon](../../assets/blender5.3/svg/icon-mode-pose.svg), click **bone 1**, then choose **Object → Parent → Bone**. Do the other eye the same way. The eyes now ride along with the head.
 - **Colour:** give the Piranha a silver-grey material (Material tab → **New**). For a real piranha look, go into **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg), select the faces along the belly, add a second material slot with **+**, make it orange-red, and click **Assign**.
 - **Compare with a ready-made rig:** the free [Quaternius animated animals pack on OpenGameArt](https://opengameart.org/node/78596) (CC0) includes a rigged, animated piranha. Open it and compare its bones with yours.
 
@@ -209,7 +209,7 @@ Optional.
 | The fish is standing up or upside down | Undo and import again with the default settings (**Forward −Z**, **Up Y**). |
 | The bones grow out of the nose | You typed `-0.4`. Undo and extrude with `0.4`. |
 | The first bone still stands up | Select the whole bone (**Select → All** (Shortcut: A) in Edit Mode) before typing Head and Tail. |
-| Parent → With Automatic Weights is missing | Click Piranha first, then Shift-click the Armature. |
+| Parent → With Automatic Weights is missing | Click Piranha first, then Ctrl-click the Armature in the Outliner. |
 | The fish bends up and down, not sideways | Use **Rotation Z**, not X. |
 | The swim jumps at the end | **End** must be `24`, one less than the last keyframe (25). |
 

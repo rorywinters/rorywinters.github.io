@@ -99,7 +99,7 @@ Part 3 · The left legs
 Part 4 · Mirror to the right
 4 · Symmetrize | Select → All · Armature → Symmetrize · 8 legs
 Part 5 · Bind
-5 · Parent | Spider, then Shift-click Armature · Object → Parent → With Automatic Weights
+5 · Parent | Spider, then Ctrl-click Armature in the Outliner · Object → Parent → With Automatic Weights
 5B · Test | Pose Mode · rotate each Shin and Leg bone (R) · leg follows · cancel
 Part 6 · Walk
 6A · Poses | Pose Mode · XYZ Euler · group A / group B Rotation X 25 · Insert Keyframe
@@ -379,7 +379,7 @@ Z | 0 m
 
 ## Part 5 · Bind the spider
 
-1. Click **Spider** in the Outliner, then hold **Shift** and click **Armature**.
+1. Click **Spider** in the Outliner, then hold **Ctrl** and click **Armature** in the Outliner, so Armature is the active one (lighter highlight). (In the Outliner use **Ctrl**, not Shift: Shift-click there selects a range and leaves the first object in charge, so the armature ends up *under* it.)
 2. Choose **Object → Parent → With Automatic Weights**. (Shortcut: Ctrl+P) Spider moves under Armature in the Outliner.
 
 > **What changed:** Spider moved under Armature in the Outliner. Each leg now follows the two bones inside it, and the body and abdomen follow Body.
@@ -399,7 +399,7 @@ Before you animate, check that every leg follows its bones. A leg that stays beh
 
 @fold A leg stays behind when its bone moves
 1. **Check the bone's numbers:** choose **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg), click **Armature**, choose **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg) (Shortcut: Tab), and click the middle of that bone. In the Item tab, compare its **Head** and **Tail** with the lesson's numbers. Long decimals or a wrong number mean the bone isn't inside the leg: type the lesson's numbers. Right-side bones use the same numbers as the left with X turned negative (for example `Shin4.R` Tail X `-0.9`, Y `1.07`, Z `0`).
-2. **Bind again:** choose **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg). Click **Spider** in the Outliner, hold **Shift** and click **Armature**, then choose **Object → Parent → With Automatic Weights** (Shortcut: Ctrl+P). Blender works out which bone moves which piece again, using the fixed bones.
+2. **Bind again:** choose **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg). Click **Spider** in the Outliner, hold **Ctrl** and click **Armature** in the Outliner, then choose **Object → Parent → With Automatic Weights** (Shortcut: Ctrl+P). Blender works out which bone moves which piece again, using the fixed bones.
 3. Test that bone again (steps 1 to 3 above).
 @endfold
 
@@ -456,7 +456,8 @@ Optional.
 | The lower bone is pointing the wrong way | That's fine until you type its **Tail**. Click the bone and type the Tail numbers again. |
 | Symmetrize did nothing | The names must end in **.L**. Rename with **Edit → Rename Active Item** (Shortcut: F2), then **Select → All** (Shortcut: A) and Symmetrize again. |
 | The right side got two sets of bones | Symmetrize ran twice. Undo once. |
-| Parent → With Automatic Weights is missing | Click Spider first, then Shift-click the Armature. |
+| Parent → With Automatic Weights is missing | Click Spider first, then Ctrl-click the Armature in the Outliner. |
+| **Armature** ended up *under* **Spider** in the Outliner, and the legs don't follow the bones | Spider became the parent because Armature wasn't the active one. Click **Armature** and choose **Object → Parent → Clear Parent** (Shortcut: Alt+P). Then click **Spider** in the Outliner, **Ctrl**-click **Armature**, and choose **Object → Parent → With Automatic Weights** again. |
 | The legs go down into the floor | Use `-25` instead of `25`. |
 | Only one leg lifted | Type the value with **Alt+Enter**, not Enter, so all selected bones change. |
 | The walk jumps at the end | **End** must be `24`, one less than the last keyframe (25). |

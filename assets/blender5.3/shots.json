@@ -1588,6 +1588,16 @@
   "used_in": []
  },
  {
+  "file": "shots/spider-armature-wrongly-under-spider-outliner.png",
+  "label": "WRONG parenting example (whole Blender window): the Outliner shows Armature tucked UNDER Spider, because Spider was the active object when parenting (Shift-click in the Outliner selects a range and doesn't change the active one). Correct is Spider under Armature. Also shows the Item tab, the Armature data tab with Pose Position / Bone Collections / Viewport Display (Octahedral, Names)",
+  "where": "Whole window: 3D Viewport with Sidebar Item tab, Outliner top right, Properties editor bottom right on the Armature data tab, Timeline at the bottom",
+  "shows": "Object Mode; 17 spider bones with names; Outliner: Spider > Spider (mesh), Armature > Animation, Pose, Armature",
+  "version": "5.3",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
   "file": "shots/spider-body-bone-placed.png",
   "label": "Rigging 3 spider: the Body bone lying flat along the middle of the spider, from the eyes to the abdomen (Edit Mode, after setting Head and Tail in the Sidebar Item tab and renaming it Body)",
   "where": "3D Viewport, perspective view",

@@ -82,7 +82,7 @@ Part 2 · The rig
 2A · Body chain | Add → Armature · Edit Mode · Tail Z 1 · Armature → Extrude Z 1 ×4
 2B · Arms | Select bone 4's tail · Extrude X 0.75 ×2 · then X -0.75 ×2
 Part 3 · Bind
-3 · Parent | Tube man, then Shift-click armature · Object → Parent → With Automatic Weights
+3 · Parent | Tube man, then Ctrl-click Armature in the Outliner · Object → Parent → With Automatic Weights
 Part 4 · Dance
 4A · Poses | Pose Mode · rotations from the dance table · Pose → Animation → Insert Keyframe
 4B · Loop | End 31 · Play
@@ -213,7 +213,7 @@ The arms cross the body 4 m up, right at the joint between bones 4 and 5. Branch
 
 ## Part 3 · Bind the tube man
 
-1. Click **Tube Man** in the Outliner, then hold **Shift** and click **Armature**.
+1. Click **Tube Man** in the Outliner, then hold **Ctrl** and click **Armature** in the Outliner, so Armature is the active one (lighter highlight). (In the Outliner use **Ctrl**, not Shift: Shift-click there selects a range and leaves the first object in charge, so the armature ends up *under* it.)
 2. Choose **Object → Parent → With Automatic Weights**. (Shortcut: Ctrl+P) Tube Man moves under Armature in the Outliner.
 
 > **What changed:** Tube Man moved under Armature in the Outliner. Each ring of the tube now follows the bone nearest to it.
@@ -261,7 +261,7 @@ The other frames are in **the dance** table on the first page (Lesson details).
 
 Optional.
 
-- **Face:** add two small UV Spheres for eyes near the top. Click an eye, Shift-click the Armature, go to **Pose Mode** ![Pose Mode icon](../../assets/blender5.3/svg/icon-mode-pose.svg), click the top body bone, then choose **Object → Parent → Bone**. The eyes now ride along with the head.
+- **Face:** add two small UV Spheres for eyes near the top. Click an eye, then Ctrl-click the Armature in the Outliner, go to **Pose Mode** ![Pose Mode icon](../../assets/blender5.3/svg/icon-mode-pose.svg), click the top body bone, then choose **Object → Parent → Bone**. The eyes now ride along with the head.
 - **Colour:** give Tube Man a bright material (Material tab → **New**, Base Color red or yellow).
 - **More flop:** add frames in between with bigger angles. A real tube man is wild.
 
@@ -273,7 +273,7 @@ Optional.
 | The arms don't bend | They need rings too (Number of Cuts `7`), and their own bones. |
 | An arm moves with the wrong side | The left arm bones are the ones at X −0.75 and −1.5. Check which bones you selected. |
 | The shoulders bend in a strange place | The arm bones must start at the joint 4 m up (tail of bone 4). |
-| Parent → With Automatic Weights is missing | Click Tube Man first, then Shift-click the Armature. |
+| Parent → With Automatic Weights is missing | Click Tube Man first, then Ctrl-click the Armature in the Outliner. |
 | Only one bone moved | Use **Alt+Enter** after typing a rotation. |
 | The dance jumps at the end | **End** must be `31`, one less than the last keyframe (32). |
 
