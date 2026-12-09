@@ -12,7 +12,7 @@ A **rig** is a skeleton of **bones** inside a model. You move the bones, and the
 
 - **Learning objective:** We are learning to build a bone chain, bind a mesh to it and pose it to make an animation.
 - **Prior knowledge:** [Interface Lesson 0 · Make an H Two Different Ways](../s01-sidebar-search-outliner/) (Edit Mode, typing values, extrude) and [Interface Lesson 1 · Create a Snowman](../b01-snowman/) (adding shapes, the tools, Front view)
-- **File you need:** none. You start a new General file.
+- **File you need:** none. You start a new General file. (Short on time? [candle.obj](candle.obj) has the candle and the flame ready made, so you can skip the modelling. See the end of Part 1A.)
 - **Time:** about 35 minutes
 
 ### Success criteria
@@ -74,7 +74,7 @@ This lesson has no amber or red settings.
 
 ```brief
 Part 1 · Candle and flame
-1A · New file | Blender menu → Splash Screen → General · delete Cube
+1A · New file | Blender menu → Splash Screen → General · delete Cube · File → Save As candle_yourname · (skip ahead: import candle.obj)
 1B · Candle | Add → Mesh → Cylinder | Dim 0.6 · 0.6 · 2 · Loc Z 1 · Object → Shade Auto Smooth
 1C · Flame | Add → Mesh → UV Sphere | Dim 0.3 · 0.3 · 0.6 · Loc Z 2.35 · Object → Shade Smooth
 Part 2 · The bone chain
@@ -98,6 +98,20 @@ Glow | Material: orange, Emission Strength 5
 
 1. Double-click the **Blender 5.3** shortcut ![Blender 5.3 desktop shortcut](../../assets/blender5.3/icon-desktop-shortcut.png). On the splash screen, under **New File**, click **General**.
 2. Click the cube and choose **Object → Delete** ![Delete icon](../../assets/blender5.3/icon-delete-x.png). (Shortcut: X)
+3. **Save and name it now, before you build anything.** Choose **File → Save As** (Shortcut: Shift+Ctrl+S). In the file window, open your folder, type `candle_yourname` in the name box at the bottom and click **Save As**. The title bar at the top of Blender now shows candle_yourname.
+
+> **Good habit:** name and save your file first, then press **File → Save** (Shortcut: Ctrl+S) every few minutes. If Blender crashes, you lose minutes, not the whole lesson.
+
+- [ ] The title bar shows candle_yourname
+
+> **Want to skip the modelling? (optional)** If you have already made the candle and the flame before, or you are short on time, you can bring in a ready-made one instead of doing 1B and 1C:
+>
+> 1. Download [candle.obj](candle.obj) and save it in your folder. It is free to use (CC0).
+> 2. Choose **File → Import → Wavefront (.obj)**. Find **candle.obj**, click it, and click **Import Wavefront OBJ**. Leave the settings as they are.
+> 3. You see a candle with an oval flame on top. The Outliner shows **Candle** and **Flame**, already named and shaded smooth, at the same sizes and places as the parts table.
+> 4. Choose **File → Save** (Shortcut: Ctrl+S), then go straight to **Part 2 · Build the bone chain**.
+
+![The ready-made candle: a pale candle 2 m tall with an orange oval flame sitting just above its top](candle-preview.png)
 
 ### 1B · The candle
 
@@ -254,7 +268,7 @@ Rotation Y | 0°
 
 1. In the Timeline, set **End** to `35`. Frame 36 is the same as frame 1, so stopping at 35 makes the loop smooth.
 2. Click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg) in the Timeline. (Shortcut: Space) The flame sways one way, then the other, over and over.
-3. Click it again to stop. Save with **File → Save As** (Shortcut: Shift+Ctrl+S) as `candle_yourname`.
+3. Click it again to stop. Save with **File → Save** (Shortcut: Ctrl+S). It saves over candle_yourname, the file you named at the start.
 
 - [ ] The flame sways and loops without a jump
 - [ ] The file is saved

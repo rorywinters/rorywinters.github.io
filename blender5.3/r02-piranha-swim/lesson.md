@@ -77,7 +77,7 @@ Every value is **Rotation Z**. Bone 1 is the head, bone 5 is the tail.
 
 ```brief
 Part 1 · The piranha
-1A · New file | Blender menu → Splash Screen → General · delete Cube
+1A · New file | Blender menu → Splash Screen → General · delete Cube · File → Save As piranha_yourname
 1B · Import | File → Import → Wavefront (.obj) · piranha.obj
 Part 2 · The spine
 2A · First bone | Add → Armature · In Front · Edit Mode · Head 0 · −1 · 0 · Tail 0 · −0.6 · 0
@@ -97,6 +97,11 @@ Eyes, colour, compare | Eye spheres · Parent → Bone · red belly · open a re
 
 1. Double-click the **Blender 5.3** shortcut ![Blender 5.3 desktop shortcut](../../assets/blender5.3/icon-desktop-shortcut.png). On the splash screen, under **New File**, click **General**.
 2. Click the cube and choose **Object → Delete** ![Delete icon](../../assets/blender5.3/icon-delete-x.png). (Shortcut: X)
+3. **Save and name it now, before you build anything.** Choose **File → Save As** (Shortcut: Shift+Ctrl+S). In the file window, open your folder, type `piranha_yourname` in the name box at the bottom and click **Save As**. The title bar at the top of Blender now shows piranha_yourname.
+
+> **Good habit:** name and save your file first, then press **File → Save** (Shortcut: Ctrl+S) every few minutes. If Blender crashes, you lose minutes, not the whole lesson.
+
+- [ ] The title bar shows piranha_yourname
 
 ### 1B · Import the piranha
 
@@ -188,7 +193,7 @@ The other frames are in **the swim** table on the first page (Lesson details).
 
 1. In the Timeline, set **End** to `24`.
 2. Click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg). (Shortcut: Space) The head nods gently, and a wave runs down the body to a big flick of the tail, over and over.
-3. Save with **File → Save As** (Shortcut: Shift+Ctrl+S) as `piranha_yourname`.
+3. Save with **File → Save** (Shortcut: Ctrl+S). It saves over piranha_yourname, the file you named at the start.
 
 - [ ] The piranha swims in a loop without a jump
 - [ ] The file is saved

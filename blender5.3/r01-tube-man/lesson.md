@@ -12,7 +12,7 @@ You've seen them outside car lots and stores having a big sale: a tall tube full
 
 - **Learning objective:** We are learning to rig a model with a long bone chain and branches, and to animate a loose, floppy motion.
 - **Prior knowledge:** [Rigging Lesson 0 · A Swaying Candle Flame](../r00-candle-flame/) (armature, extrude bones, parent With Automatic Weights, Pose Mode, keyframes)
-- **File you need:** none. You start a new General file.
+- **File you need:** none. You start a new General file. (Short on time? [tube-man.obj](tube-man.obj) has the tube man ready made, so you can skip the modelling. See the end of Part 1A.)
 - **Time:** about 50 minutes
 
 ### Success criteria
@@ -73,7 +73,7 @@ This lesson has no amber or red settings.
 
 ```brief
 Part 1 · Body and arms
-1A · New file | Blender menu → Splash Screen → General · delete Cube
+1A · New file | Blender menu → Splash Screen → General · delete Cube · File → Save As tubeman_yourname · (skip ahead: import tube-man.obj)
 1B · Body | Add → Mesh → Cylinder · Dim 0.6 · 0.6 · 5 · Loc Z 2.5
 1C · Rings | Edit Mode · Loop Cut tool · Number of Cuts 9
 1D · Arms | Cylinder · Dim 0.25 · 0.25 · 3 · Loc Z 4 · Rot Y 90° · Number of Cuts 7
@@ -96,6 +96,20 @@ Face and colour | Two eye spheres · Parent → Bone · bright material
 
 1. Double-click the **Blender 5.3** shortcut ![Blender 5.3 desktop shortcut](../../assets/blender5.3/icon-desktop-shortcut.png). On the splash screen, under **New File**, click **General**.
 2. Click the cube and choose **Object → Delete** ![Delete icon](../../assets/blender5.3/icon-delete-x.png). (Shortcut: X)
+3. **Save and name it now, before you build anything.** Choose **File → Save As** (Shortcut: Shift+Ctrl+S). In the file window, open your folder, type `tubeman_yourname` in the name box at the bottom and click **Save As**. The title bar at the top of Blender now shows tubeman_yourname.
+
+> **Good habit:** name and save your file first, then press **File → Save** (Shortcut: Ctrl+S) every few minutes. If Blender crashes, you lose minutes, not the whole lesson.
+
+- [ ] The title bar shows tubeman_yourname
+
+> **Want to skip the modelling? (optional)** If you have already made the tube man before, or you are short on time, you can bring in a ready-made one instead of doing 1B to 1E:
+>
+> 1. Download [tube-man.obj](tube-man.obj) and save it in your folder. It is free to use (CC0).
+> 2. Choose **File → Import → Wavefront (.obj)**. Find **tube-man.obj**, click it, and click **Import Wavefront OBJ**. Leave the settings as they are.
+> 3. You see the tube man: a tall ringed tube with ringed arms across it near the top. The Outliner shows one object called **Tube Man**, already joined and shaded smooth, at the same sizes and places as the parts table.
+> 4. Choose **File → Save** (Shortcut: Ctrl+S), then go straight to **Part 2 · Build the rig**.
+
+![The ready-made tube man: a tall orange tube with 9 rings and a thinner ringed tube across it near the top for arms](tube-man-preview.png)
 
 ### 1B · The body
 
@@ -252,7 +266,7 @@ The other frames are in **the dance** table on the first page (Lesson details).
 
 1. In the Timeline, set **End** to `31`.
 2. Click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg). (Shortcut: Space) The tube man flops one way, bends back, and flails his arms, over and over.
-3. Save with **File → Save As** (Shortcut: Shift+Ctrl+S) as `tubeman_yourname`.
+3. Save with **File → Save** (Shortcut: Ctrl+S). It saves over tubeman_yourname, the file you named at the start.
 
 - [ ] He dances in a loop without a jump
 - [ ] The file is saved

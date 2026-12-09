@@ -1,5 +1,12 @@
 [
   {
+    "id": "rig-skip-models-dec9",
+    "date": "Dec 9",
+    "title": "Rigging 0 and 1: ready-made candle.obj and tube-man.obj to skip the modelling; Rigging 0 to 3 now save and name the file first (step 3 of 1A)",
+    "url": "/blender5.3/r00-candle-flame/",
+    "note": "Import each OBJ in Blender 5.3 with the default settings: candle + flame (Candle, Flame) and one Tube Man, smooth, right way up, right size. Then rig them through Part 2 to check they bend. Also check the Save As step 3 wording in 1A."
+  },
+  {
     "id": "sidebar-step-dec9",
     "date": "Dec 9",
     "title": "Rigging 2 and 3: step 4 now opens the Sidebar (View → Sidebar, N) before the Item tab",

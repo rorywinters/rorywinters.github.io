@@ -90,7 +90,7 @@ Every value is **Rotation X** on the **upper** leg bones (Leg1 to Leg4). The low
 
 ```brief
 Part 1 · The spider
-1A · New file | Blender menu → Splash Screen → General · delete Cube
+1A · New file | Blender menu → Splash Screen → General · delete Cube · File → Save As spider_yourname
 1B · Import | File → Import → Wavefront (.obj) · spider.obj
 Part 2 · The body bone
 2 · Body | Add → Armature · In Front · Edit Mode · Head 0 · −0.3 · 0.5 · Tail 0 · 1.1 · 0.6 · name Body
@@ -118,6 +118,11 @@ Colour | Hide bones · Spider · Material New · Spider Body 3B2A1E · Red Mark 
 
 1. Double-click the **Blender 5.3** shortcut ![Blender 5.3 desktop shortcut](../../assets/blender5.3/icon-desktop-shortcut.png). On the splash screen, under **New File**, click **General**.
 2. Click the cube and choose **Object → Delete** ![Delete icon](../../assets/blender5.3/icon-delete-x.png). (Shortcut: X)
+3. **Save and name it now, before you build anything.** Choose **File → Save As** (Shortcut: Shift+Ctrl+S). In the file window, open your folder, type `spider_yourname` in the name box at the bottom and click **Save As**. The title bar at the top of Blender now shows spider_yourname.
+
+> **Good habit:** name and save your file first, then press **File → Save** (Shortcut: Ctrl+S) every few minutes. If Blender crashes, you lose minutes, not the whole lesson.
+
+- [ ] The title bar shows spider_yourname
 
 ### 1B · Import the spider
 
@@ -424,7 +429,7 @@ Before you animate, check that every leg follows its bones. A leg that stays beh
 
 ### 6A · Keyframe the walk
 
-1. Start in **Object Mode**: open the **Mode** menu and choose **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg). (Shortcut: Tab, or Ctrl+Tab if you are still in Pose Mode) Then click **Armature** in the Outliner, so the bones are what you work on, not the spider.
+1. Start in **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg): open the **Mode** menu and choose **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg). (Shortcut: Tab, or Ctrl+Tab if you are still in Pose Mode) Then click **Armature** in the Outliner, so the bones are what you work on, not the spider.
 2. Choose **Pose Mode** ![Pose Mode icon](../../assets/blender5.3/svg/icon-mode-pose.svg). (Shortcut: Ctrl+Tab)
 3. Choose **Select → All** (Shortcut: A). In the Item tab, hold **Alt** and change Rotation **Mode** to **XYZ Euler**, so every bone uses X, Y, Z.
    ![The Item tab's Rotation box set to XYZ Euler: X, Y and Z at 0°, with the Mode menu below them](../../assets/blender5.3/shots/item-tab-rotation-mode-xyz-euler.png)
@@ -453,7 +458,7 @@ Leg4.R X | 25°
 1. In the Timeline, set **End** to `24`.
 2. Click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg). (Shortcut: Space) Four legs lift and land, then the other four, over and over.
 3. To watch the spider without the bones, click the eye ![Eye icon](../../assets/blender5.3/icon-hide-in-viewport.png) next to **Armature** in the Outliner (a plain click, not Ctrl). The bones disappear, and the spider keeps walking. Bones never show in a render anyway.
-4. Save with **File → Save As** (Shortcut: Shift+Ctrl+S) as `spider_yourname`.
+4. Save with **File → Save** (Shortcut: Ctrl+S). It saves over spider_yourname, the file you named at the start.
 
 - [ ] The spider steps in a loop without a jump
 - [ ] The file is saved
@@ -481,7 +486,7 @@ Copy 2 | Shift+D · move the mouse · 24 · Enter
 Copy 3 | Shift+D · move the mouse · 24 · Enter
 ```
 
-8. Click **Play**: the legs step for all 96 frames without stopping. At 24 frames a second, that's 4 seconds. The one diamond at 97 is past the end and never plays, so leave it.
+8. Click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg): the legs step for all 96 frames without stopping. At 24 frames a second, that's 4 seconds. The one diamond at 97 is past the end and never plays, so leave it.
 9. **Now move it:** go back to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg), with Armature still selected. At frame `1`, in the Item tab set **Location Y** to `0`, hover over it and choose **Object → Animation → Insert Keyframe** (Shortcut: I). At frame `96`, set **Location Y** to `-2` and keyframe again. The spider walks towards you while its legs step.
 10. To get the Timeline back, choose **Editor Type → Timeline**.
 
@@ -525,7 +530,7 @@ Copy 3 | Shift+D · move the mouse · 24 · Enter
 | Symmetrize did nothing | The names must end in **.L**. Rename with **Edit → Rename Active Item** (Shortcut: F2), then **Select → All** (Shortcut: A) and Symmetrize again. |
 | The right side got two sets of bones | Symmetrize ran twice. Undo once. |
 | Parent → With Automatic Weights is missing | Click Spider first, then Ctrl-click the Armature in the Outliner. |
-| A leg swings forward, backward or down instead of lifting with Rotation X | Its bone has the wrong twist. Do **4B** again: **Edit Mode**, **Select → All**, **Armature → Bone Roll → Recalculate Roll → Global +Z Axis**. Then set the rotations again. |
+| A leg swings forward, backward or down instead of lifting with Rotation X | Its bone has the wrong twist. Do **4B** again: **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg), **Select → All**, **Armature → Bone Roll → Recalculate Roll → Global +Z Axis**. Then set the rotations again. |
 | **Armature** ended up *under* **Spider** in the Outliner, and the legs don't follow the bones | Spider became the parent because Armature wasn't the active one. Click **Armature** and choose **Object → Parent → Clear Parent** (Shortcut: Alt+P). Then click **Spider** in the Outliner, **Ctrl**-click **Armature**, and choose **Object → Parent → With Automatic Weights** again. |
 | The legs go down into the floor | Use `-25` instead of `25`. |
 | Only one leg lifted | Type the value with **Alt+Enter**, not Enter, so all selected bones change. |
