@@ -303,6 +303,7 @@ Z | 0 m
 ```
 
 10. **Name bone:** choose **Edit → Rename Active Item** (Shortcut: F2), type `Shin3.L` and press **Enter**.
+   ![Done: legs 1, 2 and 3 each have two bones (Leg1.L and Shin1.L, Leg2.L and Shin2.L, Leg3.L and Shin3.L) beside the Body bone](../../assets/blender5.3/shots/spider-legs-1-to-3-bones.png)
 
 - [ ] Two bones run through leg 3: Leg3.L from hip to knee, Shin3.L from knee to foot
 @endfold
