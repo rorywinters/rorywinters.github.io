@@ -232,6 +232,7 @@ Every bone gets a name, so you can tell them apart. Blender's own names (Bone, B
    ![Viewport Display with Names and In Front ticked (Shapes and Bone Colors stay ticked)](../../assets/blender5.3/shots/armature-viewport-display-names-in-front.png)
 3. Click the middle of the bottom bone. Choose **Edit → Rename Active Item** (Shortcut: F2), type `Flame1` and press **Enter**. Its name in the viewport changes to Flame1.
 4. Do the same for the middle bone (`Flame2`) and the top bone (`Flame3`).
+   ![The three bones renamed: Flame1 at the bottom, Flame2 in the middle, Flame3 at the top of the flame](../../assets/blender5.3/shots/candle-bones-named-flame1-3.png)
 5. Go back to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg). (Shortcut: Tab)
 
 - [ ] The bones show the names Flame1, Flame2 and Flame3, bottom to top

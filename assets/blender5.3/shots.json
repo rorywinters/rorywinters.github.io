@@ -383,6 +383,18 @@
     "used_in": []
   },
   {
+    "file": "shots/candle-bones-named-flame1-3.png",
+    "label": "Candle flame bones after renaming in Edit Mode: Flame1 at the bottom, Flame2 in the middle, Flame3 at the top",
+    "where": "3D Viewport, close on the flame",
+    "shows": "Flame1, Flame2, Flame3 with Names ticked; all bones selected (light blue)",
+    "version": "5.3",
+    "added": "2026-12-09",
+    "label_from": "rory-chat",
+    "used_in": [
+      "blender5.3/r00-candle-flame/"
+    ]
+  },
+  {
     "file": "shots/candle-three-bones-default-names.png",
     "label": "Candle flame with its three bones in Edit Mode, Names ticked, before renaming: Bone at the bottom, Bone.001 in the middle, Bone.002 at the top",
     "where": "3D Viewport, close on the flame",
