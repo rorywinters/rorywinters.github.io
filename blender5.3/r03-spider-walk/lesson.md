@@ -21,6 +21,7 @@ A spider walks on eight legs by lifting four at a time: front and third legs on 
 
 - I can add a new bone in Edit Mode and place it with exact Head and Tail values.
 - I can name bones with **.L** and mirror them to the right side with **Symmetrize**.
+- I can fix how bones are twisted with **Recalculate Roll**, so every leg lifts the same way.
 - I can keyframe a walk where two groups of legs take turns lifting.
 
 ### Key vocabulary
@@ -30,6 +31,7 @@ A spider walks on eight legs by lifting four at a time: front and third legs on 
 | **Upper leg** | The bone from the hip (where the leg meets the body) up to the knee. |
 | **Lower leg** | The bone from the knee down to the foot. |
 | **.L and .R** | Endings on a bone's name that mean the spider's left and right side. Blender uses them to mirror bones. |
+| **Roll** | How much a bone is twisted around its own length. It decides which way Rotation X turns the bone. |
 | **Symmetrize** | Copies the selected left bones to the right side, mirrored, and names them **.R**. |
 | **Gait** | The pattern a creature's legs move in when it walks. |
 
@@ -98,6 +100,7 @@ Part 3 · The left legs
 3C · Legs 2 to 4 | Same two steps with the table numbers
 Part 4 · Mirror to the right
 4 · Symmetrize | Select → All · Armature → Symmetrize · 8 legs
+4B · Roll | Axes on · Select → All · Armature → Bone Roll → Recalculate Roll → Global +Z · Axes off
 Part 5 · Bind
 5 · Parent | Spider, then Ctrl-click Armature in the Outliner · Object → Parent → With Automatic Weights
 5B · Test | Pose Mode · rotate each Shin and Leg bone (R) · leg follows · cancel
@@ -372,10 +375,21 @@ Z | 0 m
 2. Choose **Armature → Symmetrize**. Eight new bones appear in the right legs, named **Leg1.R**, **Shin1.R** and so on. Body stays as it is, because it sits in the middle.
    ![The Armature menu in Edit Mode: Transform, Mirror, Snap, Bone Roll, Extrude (E), Extrude to Cursor, Duplicate, Fill Between Joints, Split, Separate Bones, Subdivide, Switch Direction, Symmetrize, Names, Parent, Bone Settings, Delete](../../assets/blender5.3/shots/armature-menu-edit-mode.png)
    ![Done: eight new bones in the right legs, Leg1.R to Leg4.R and Shin1.R to Shin4.R, still selected (orange) after Symmetrize](../../assets/blender5.3/shots/spider-symmetrize-right-legs.png)
-3. Go back to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg). (Shortcut: Tab)
+### 4B · Fix the twist in the bones
 
-- [ ] Every leg, left and right, has two bones
-- [ ] The right-side bones end in .R
+When you typed each bone's Head and Tail, Blender picked a twist (**roll**) for it on its own, and Symmetrize mirrored those twists. Some legs ended up twisted differently from others, so later **Rotation X** would lift one leg but swing another forward or back. Fix it now, while you can watch it happen.
+
+3. In the **Armature data** tab ![Armature data tab](../../assets/blender5.3/icon-tab-armature-data.png), open **Viewport Display** and tick **Axes**. Every bone now shows small red, green and blue lines. Look at the blue lines (Z): on the legs they point in all different directions.
+   ![The Viewport Display panel in the Armature data tab: the Show tick boxes Names, Shapes, Bone Colors, In Front, then Axes](../../assets/blender5.3/shots/armature-viewport-display-full.png)
+4. Still in **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg), choose **Select → All** (Shortcut: A). All 17 bones light up.
+5. Choose **Armature → Bone Roll → Recalculate Roll → Global +Z Axis**. (Shortcut: Shift+N) Every blue Z line now points up towards the sky.
+6. Untick **Axes** again. Go back to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg). (Shortcut: Tab)
+
+> **What changed:** every leg now turns the same way. In Part 6, **Rotation X** `25` lifts any leg, left or right, off the ground.
+
+- [ ] Every leg, left and right, has two bones, and the right-side bones end in .R
+- [ ] With Axes on, every blue line pointed up after Recalculate Roll
+- [ ] Axes is ticked off again and you are in Object Mode
 
 ## Part 5 · Bind the spider
 
@@ -460,6 +474,7 @@ Optional.
 | Symmetrize did nothing | The names must end in **.L**. Rename with **Edit → Rename Active Item** (Shortcut: F2), then **Select → All** (Shortcut: A) and Symmetrize again. |
 | The right side got two sets of bones | Symmetrize ran twice. Undo once. |
 | Parent → With Automatic Weights is missing | Click Spider first, then Ctrl-click the Armature in the Outliner. |
+| A leg swings forward, backward or down instead of lifting with Rotation X | Its bone has the wrong twist. Do **4B** again: **Edit Mode**, **Select → All**, **Armature → Bone Roll → Recalculate Roll → Global +Z Axis**. Then set the rotations again. |
 | **Armature** ended up *under* **Spider** in the Outliner, and the legs don't follow the bones | Spider became the parent because Armature wasn't the active one. Click **Armature** and choose **Object → Parent → Clear Parent** (Shortcut: Alt+P). Then click **Spider** in the Outliner, **Ctrl**-click **Armature**, and choose **Object → Parent → With Automatic Weights** again. |
 | The legs go down into the floor | Use `-25` instead of `25`. |
 | Only one leg lifted | Type the value with **Alt+Enter**, not Enter, so all selected bones change. |

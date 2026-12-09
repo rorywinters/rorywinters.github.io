@@ -103,6 +103,8 @@ Square body | Add → Mesh → Plane as a square ring for Body
 
 When you typed each leg bone's Head and Tail in Rigging 3, Blender picked a twist (**roll**) for it on its own. Some legs ended up twisted differently from others, so **Rotation X** lifts one leg but pushes another down. You fix that now, and you can watch it happen.
 
+> **Already done?** Rigging 3 now does this in Part 4B. Tick **Axes** (step 2): if every blue line already points up, untick it and go on to Part 3.
+
 1. Click the **Armature** in the Outliner ![Outliner icon](../../assets/blender5.3/icon-editor-outliner.png).
 2. In the **Armature data** tab ![Armature data tab](../../assets/blender5.3/icon-tab-armature-data.png), open **Viewport Display** and tick **Axes**. Every bone now shows little red, green and blue lines at its tail. Look at the blue lines (Z): on the legs they point in all different directions.
    ![The Viewport Display panel in the Armature data tab: the Show tick boxes Names, Shapes, Bone Colors, In Front, then Axes](../../assets/blender5.3/shots/armature-viewport-display-full.png)
