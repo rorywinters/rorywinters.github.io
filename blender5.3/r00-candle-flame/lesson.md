@@ -66,8 +66,8 @@ This lesson has no amber or red settings.
 | Frame | Each bone's Rotation Y |
 | --- | --- |
 | 1 | 0° |
-| 12 | 8° |
-| 24 | -6° |
+| 12 | 15° |
+| 24 | -12° |
 | 36 | 0° |
 
 **Quick notes:** the flame sits on top of the 2 m candle, from 2.05 m to 2.65 m. The three bones fill it from bottom to top (0.2 + 0.2 + 0.2 = 0.6). Every bone bends the same amount, so the flame curves smoothly. Frame 36 matches frame 1, so the sway loops.
@@ -85,7 +85,7 @@ Part 2 · The bone chain
 Part 3 · Bind the flame
 3 · Parent | Object Mode · Flame, then Ctrl-click Armature in the Outliner · Object → Parent → With Automatic Weights
 Part 4 · Bend it
-4 · Pose | Pose Mode · Select → All · Rotation mode XYZ Euler · Y 8° (Alt+Enter)
+4 · Pose | Pose Mode · Select → All · Rotation mode XYZ Euler · Y 15° (Alt+Enter)
 Part 5 · Animate the sway
 5A · Keys | Frame 1 · 12 · 24 · 36 · Pose → Animation → Insert Keyframe
 5B · Loop | End 35 · Play · eye next to Armature hides the bones
@@ -252,7 +252,7 @@ Every bone gets a name, so you can tell them apart. Blender's own names (Bone, B
 1. Click the **Armature**. Open the **Mode** menu and choose **Pose Mode** ![Pose Mode icon](../../assets/blender5.3/svg/icon-mode-pose.svg). (Shortcut: Ctrl+Tab) The bones turn blue-grey.
 2. Choose **Select → All**. (Shortcut: A) All three bones light up.
 3. In the Item tab, find **Rotation**. Next to it, change the **Mode** box from **Quaternion (WXYZ)** to **XYZ Euler**. Do this for all three bones: hold **Alt** while you pick it. The box now shows X, Y and Z.
-4. Double-click the **Y** box, type `8`, and press **Alt+Enter** (not just Enter). Every selected bone turns 8°, and the flame curves to the side like it is blowing in a draft.
+4. Double-click the **Y** box, type `15`, and press **Alt+Enter** (not just Enter). Every selected bone turns 15°, and the flame curves to the side like it is blowing in a draft.
 
 > **Pick the right one:** **Alt+Enter** sets the value on every selected bone. Plain **Enter** only sets the last one you clicked.
 
@@ -276,12 +276,12 @@ Rotation Y | 0°
 
 ```panel
 Frame 12:
-Rotation Y | 8°
+Rotation Y | 15°
 ```
 
 ```panel
 Frame 24:
-Rotation Y | -6°
+Rotation Y | -12°
 ```
 
 ```panel
