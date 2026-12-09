@@ -1499,6 +1499,18 @@
   "used_in": []
  },
  {
+  "file": "shots/sidebar-3d-cursor-spider-front.png",
+  "label": "Sidebar View tab, 3D Cursor Location set to move the cursor out in front of the spider (Rigging 3, Part 3A step 1)",
+  "where": "Right side of the 3D Viewport, Sidebar View tab",
+  "shows": "3D Cursor Location X 0 m, Y -1.8 m, Z 0 m",
+  "version": "5.3",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": [
+   "blender5.3/r03-spider-walk/"
+  ]
+ },
+ {
   "file": "shots/sidebar-item-edit-mode.png",
   "label": "The Sidebar Item tab in Edit Mode: Median, then Dimensions, then the Global and Local buttons under them",
   "where": "",
@@ -1531,6 +1543,16 @@
   "version": "Blender 5.3",
   "added": "2026-12-08",
   "label_from": "rory-dropbox-screenshot",
+  "used_in": []
+ },
+ {
+  "file": "shots/sidebar-view-tab-3d-cursor-panel.png",
+  "label": "The Sidebar's View tab (View → Sidebar, Shortcut N, then click View): Focal Length, Clip Start/End, View Lock and the 3D Cursor panel with its Location and Rotation",
+  "where": "Right side of the 3D Viewport; the tabs Item, Tool, View, Animation run down its right edge",
+  "shows": "Focal Length 50 mm; Clip Start 0.01 m, End 1000 m; 3D Cursor Location 0, 0, 0 m; Rotation 0°, XYZ Euler",
+  "version": "5.3",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
   "used_in": []
  },
  {

@@ -162,7 +162,8 @@ Each leg gets two bones: the **upper leg** from hip to knee, and the **lower leg
 
 New bones appear at the **3D Cursor** (the red-and-white ring, now in the middle of the spider). Move the cursor out in front of the spider first, so each new bone shows up on its own where you can see it.
 
-1. In the Sidebar, click the **View** tab. Find **3D Cursor** and set its **Location**. The red-and-white ring jumps out in front of the spider's eyes.
+1. In the Sidebar, click the **View** tab ![View tab](../../assets/blender5.3/icon-sidebar-view-tab-flat.png). Find **3D Cursor** and set its **Location**. The red-and-white ring jumps out in front of the spider's eyes.
+   ![The Sidebar View tab: the 3D Cursor panel with Location X 0 m, Y -1.8 m, Z 0 m](../../assets/blender5.3/shots/sidebar-3d-cursor-spider-front.png)
 
 ```panel
 3D Cursor Location:

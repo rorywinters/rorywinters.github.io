@@ -3247,5 +3247,101 @@
    21
   ],
   "from": "shots/flag-solidify-subdivision-modifiers.png"
+ },
+ {
+  "file": "icon-sidebar-view-tab.png",
+  "name": "Sidebar View tab",
+  "what": "View settings: Focal Length, Clip Start/End, View Lock, and the 3D Cursor Location and Rotation",
+  "where": "Right edge of the Sidebar, below the Tool tab",
+  "menu": "View → Sidebar, then click View (Shortcut: N)",
+  "version": "Blender 5.3",
+  "from": "shots/sidebar-view-tab-3d-cursor-panel.png",
+  "shot": "shots/sidebar-view-tab-3d-cursor-panel.png",
+  "box": [
+   324,
+   132,
+   26,
+   54
+  ]
+ },
+ {
+  "file": "icon-sidebar-view-tab-flat.png",
+  "name": "Sidebar View tab (turned flat to read)",
+  "what": "View settings: Focal Length, Clip Start/End, View Lock, and the 3D Cursor Location and Rotation",
+  "where": "Right edge of the Sidebar, below the Tool tab",
+  "menu": "View → Sidebar, then click View (Shortcut: N)",
+  "version": "Blender 5.3",
+  "from": "shots/sidebar-view-tab-3d-cursor-panel.png",
+  "shot": "shots/sidebar-view-tab-3d-cursor-panel.png",
+  "box": [
+   324,
+   132,
+   26,
+   54
+  ]
+ },
+ {
+  "file": "icon-sidebar-tool-tab.png",
+  "name": "Sidebar Tool tab",
+  "what": "Settings for the active tool and workspace",
+  "where": "Right edge of the Sidebar, below the Item tab",
+  "menu": "View → Sidebar, then click Tool (Shortcut: N)",
+  "version": "Blender 5.3",
+  "from": "shots/sidebar-view-tab-3d-cursor-panel.png",
+  "shot": "shots/sidebar-view-tab-3d-cursor-panel.png",
+  "box": [
+   324,
+   80,
+   26,
+   50
+  ]
+ },
+ {
+  "file": "icon-sidebar-tool-tab-flat.png",
+  "name": "Sidebar Tool tab (turned flat to read)",
+  "what": "Settings for the active tool and workspace",
+  "where": "Right edge of the Sidebar, below the Item tab",
+  "menu": "View → Sidebar, then click Tool (Shortcut: N)",
+  "version": "Blender 5.3",
+  "from": "shots/sidebar-view-tab-3d-cursor-panel.png",
+  "shot": "shots/sidebar-view-tab-3d-cursor-panel.png",
+  "box": [
+   324,
+   80,
+   26,
+   50
+  ]
+ },
+ {
+  "file": "icon-sidebar-animation-tab.png",
+  "name": "Sidebar Animation tab",
+  "what": "Animation settings for the selected item",
+  "where": "Right edge of the Sidebar, below the View tab",
+  "menu": "View → Sidebar, then click Animation (Shortcut: N)",
+  "version": "Blender 5.3",
+  "from": "shots/sidebar-view-tab-3d-cursor-panel.png",
+  "shot": "shots/sidebar-view-tab-3d-cursor-panel.png",
+  "box": [
+   324,
+   188,
+   26,
+   88
+  ]
+ },
+ {
+  "file": "icon-sidebar-animation-tab-flat.png",
+  "name": "Sidebar Animation tab (turned flat to read)",
+  "what": "Animation settings for the selected item",
+  "where": "Right edge of the Sidebar, below the View tab",
+  "menu": "View → Sidebar, then click Animation (Shortcut: N)",
+  "version": "Blender 5.3",
+  "from": "shots/sidebar-view-tab-3d-cursor-panel.png",
+  "shot": "shots/sidebar-view-tab-3d-cursor-panel.png",
+  "box": [
+   324,
+   188,
+   26,
+   88
+  ]
  }
 ]
