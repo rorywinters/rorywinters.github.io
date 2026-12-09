@@ -139,6 +139,10 @@ Y | -0.6 m
 Z | 0 m
 ```
 
+> **Watch Tail Z:** a new bone's **Tail Z** starts at `1`, so it is easy to leave it there. Change it to `0`. If the bone still sticks up out of the fish, Tail Z is still 1. When it is right, **Length** in the same panel says **0.4 m**.
+
+![Done wrong: Tail Z left at 1, so the first bone sticks up out of the fish's head (Length 1.077 m)](../../assets/blender5.3/shots/piranha-first-bone-tail-z-still-1.png)
+
 - [ ] One short bone lies flat inside the head, pointing back
 
 ### 2B · The rest of the spine
@@ -211,6 +215,7 @@ Optional.
 
 | Problem | Fix |
 | --- | --- |
+| The first bone sticks up out of the fish | **Tail Z** is still `1`. Edit Mode, click the bone, and in the Item tab set **Tail Z** to `0`. **Length** should say 0.4 m. |
 | File → Import doesn't list Wavefront (.obj) | Look again under **File → Import**: it's in the list as **Wavefront (.obj)**. |
 | The fish is standing up or upside down | Undo and import again with the default settings (**Forward −Z**, **Up Y**). |
 | The bones grow out of the nose | You typed `-0.4`. Undo and extrude with `0.4`. |
