@@ -151,6 +151,7 @@ Z | 0.6 m
 ```
 
 5. Choose **Edit → Rename Active Item** (Shortcut: F2), type `Body` and press **Enter**. The bone's name in the viewport changes to Body.
+   ![Done: one bone called Body lies flat along the middle of the spider, from the eyes to the abdomen](../../assets/blender5.3/shots/spider-body-bone-placed.png)
 
 - [ ] One bone called Body lies along the middle of the spider
 
@@ -192,6 +193,7 @@ Z | 0.9 m
 ```
 
 4. Choose **Edit → Rename Active Item** (Shortcut: F2), type `Leg1.L` and press **Enter**.
+   ![Done: Leg1.L runs from the hip up to the knee of the front-left leg, beside the Body bone](../../assets/blender5.3/shots/spider-leg1-upper-bone.png)
 
 ### 3B · Leg 1, lower bone
 
@@ -209,6 +211,7 @@ Z | 0 m
 ```
 
 5. Choose **Edit → Rename Active Item** (Shortcut: F2), type `Shin1.L` and press **Enter**.
+   ![Done: two bones in the front-left leg, Leg1.L from hip to knee and Shin1.L from knee to foot](../../assets/blender5.3/shots/spider-leg1-upper-and-lower-bones.png)
 
 - [ ] Two bones run through the front-left leg: Leg1.L from hip to knee, Shin1.L from knee to foot
 
