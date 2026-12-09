@@ -534,5 +534,15 @@
   "added": "2026-12-09",
   "label_from": "rory-chat",
   "used_in": []
+ },
+ {
+  "file": "shots/channel-box-polyextrudeface1.png",
+  "label": "The full list of extrude settings in the Channel Box: after an extrude, click polyExtrudeFace1 under INPUTS. Keep Faces Together is here too (on/off), along with Local Translate Z (how far it pulls out), Offset, Divisions, Twist, Taper and Thickness.",
+  "where": "Channel Box, right side, INPUTS → polyExtrudeFace1",
+  "shows": "Translate/Rotate/Scale XYZ, Pivot X 1.126 Y 6.208 Z 0, Random 0, Local Translate Z 0.58, Local Direction X 1, Local Center middle, Offset 0, Keep Faces Together on, Divisions 1, Twist 0, Taper 1, Smoothing Angle 30, Thickness 0, Reverse All Faces on",
+  "version": "Maya 2027.2",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": []
  }
 ]
