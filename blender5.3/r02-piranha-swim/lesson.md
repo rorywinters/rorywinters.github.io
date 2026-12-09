@@ -83,7 +83,7 @@ Part 2 · The spine
 2A · First bone | Add → Armature · In Front · Edit Mode · Head 0 · −1 · 0 · Tail 0 · −0.6 · 0
 2B · Chain | Select the tail · Armature → Extrude Y 0.4 ×4
 Part 3 · Bind
-3 · Parent | Piranha, then Ctrl-click Armature in the Outliner · Object → Parent → With Automatic Weights
+3 · Parent | Object Mode · Piranha, then Ctrl-click Armature in the Outliner · Object → Parent → With Automatic Weights
 Part 4 · Swim
 4A · Poses | Pose Mode · Rotation Z from the swim table · Pose → Animation → Insert Keyframe
 4B · Loop | End 24 · Play
@@ -160,8 +160,9 @@ Z | 0 m
 
 ## Part 3 · Bind the piranha
 
-1. Click **Piranha** in the Outliner, then hold **Ctrl** and click **Armature** in the Outliner, so Armature is the active one (lighter highlight). (In the Outliner use **Ctrl**, not Shift: Shift-click there selects a range and leaves the first object in charge, so the armature ends up *under* it.)
-2. Choose **Object → Parent → With Automatic Weights**. (Shortcut: Ctrl+P) Piranha moves under Armature in the Outliner.
+1. **Check you are in Object Mode.** Open the **Mode** menu at the top left of the 3D Viewport. If it says **Edit Mode** or **Pose Mode**, choose **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) (Shortcut: Tab, from Edit Mode). The **Parent** choice only shows in Object Mode's **Object** menu.
+2. Click **Piranha** in the Outliner, then hold **Ctrl** and click **Armature** in the Outliner, so Armature is the active one (lighter highlight). (In the Outliner use **Ctrl**, not Shift: Shift-click there selects a range and leaves the first object in charge, so the armature ends up *under* it.)
+3. Choose **Object → Parent → With Automatic Weights**. (Shortcut: Ctrl+P) Piranha moves under Armature in the Outliner.
 
 > **What changed:** Piranha moved under Armature in the Outliner. Each slice of the fish now follows the bone nearest to it.
 

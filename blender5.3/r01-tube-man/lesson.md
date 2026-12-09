@@ -82,7 +82,7 @@ Part 2 · The rig
 2A · Body chain | Add → Armature · Edit Mode · Tail Z 1 · Armature → Extrude Z 1 ×4
 2B · Arms | Select bone 4's tail · Extrude X 0.75 ×2 · then X -0.75 ×2
 Part 3 · Bind
-3 · Parent | Tube man, then Ctrl-click Armature in the Outliner · Object → Parent → With Automatic Weights
+3 · Parent | Object Mode · Tube man, then Ctrl-click Armature in the Outliner · Object → Parent → With Automatic Weights
 Part 4 · Dance
 4A · Poses | Pose Mode · rotations from the dance table · Pose → Animation → Insert Keyframe
 4B · Loop | End 31 · Play
@@ -227,8 +227,9 @@ The arms cross the body 4 m up, right at the joint between bones 4 and 5. Branch
 
 ## Part 3 · Bind the tube man
 
-1. Click **Tube Man** in the Outliner, then hold **Ctrl** and click **Armature** in the Outliner, so Armature is the active one (lighter highlight). (In the Outliner use **Ctrl**, not Shift: Shift-click there selects a range and leaves the first object in charge, so the armature ends up *under* it.)
-2. Choose **Object → Parent → With Automatic Weights**. (Shortcut: Ctrl+P) Tube Man moves under Armature in the Outliner.
+1. **Check you are in Object Mode.** Open the **Mode** menu at the top left of the 3D Viewport. If it says **Edit Mode** or **Pose Mode**, choose **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) (Shortcut: Tab, from Edit Mode). The **Parent** choice only shows in Object Mode's **Object** menu.
+2. Click **Tube Man** in the Outliner, then hold **Ctrl** and click **Armature** in the Outliner, so Armature is the active one (lighter highlight). (In the Outliner use **Ctrl**, not Shift: Shift-click there selects a range and leaves the first object in charge, so the armature ends up *under* it.)
+3. Choose **Object → Parent → With Automatic Weights**. (Shortcut: Ctrl+P) Tube Man moves under Armature in the Outliner.
 
 > **What changed:** Tube Man moved under Armature in the Outliner. Each ring of the tube now follows the bone nearest to it.
 

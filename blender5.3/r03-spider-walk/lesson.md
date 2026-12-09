@@ -102,7 +102,7 @@ Part 4 · Mirror to the right
 4 · Symmetrize | Select → All · Armature → Symmetrize · 8 legs
 4B · Roll | Axes on · Select → All · Armature → Bone Roll → Recalculate Roll → Global +Z · Axes off
 Part 5 · Bind
-5 · Parent | Spider, then Ctrl-click Armature in the Outliner · Object → Parent → With Automatic Weights
+5 · Parent | Object Mode · Spider, then Ctrl-click Armature in the Outliner · Object → Parent → With Automatic Weights
 5B · Test | Pose Mode · rotate each Shin and Leg bone (R) · leg follows · cancel
 Part 6 · Walk
 6A · Poses | Object Mode · click Armature · Pose Mode · XYZ Euler · group A / group B Rotation X 25 · Insert Keyframe
@@ -399,8 +399,9 @@ When you typed each bone's Head and Tail, Blender picked a twist (**roll**) for 
 
 ## Part 5 · Bind the spider
 
-1. Click **Spider** in the Outliner, then hold **Ctrl** and click **Armature** in the Outliner, so Armature is the active one (lighter highlight). (In the Outliner use **Ctrl**, not Shift: Shift-click there selects a range and leaves the first object in charge, so the armature ends up *under* it.)
-2. Choose **Object → Parent → With Automatic Weights**. (Shortcut: Ctrl+P) Spider moves under Armature in the Outliner.
+1. **Check you are in Object Mode.** Open the **Mode** menu at the top left of the 3D Viewport. If it says **Edit Mode** or **Pose Mode**, choose **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) (Shortcut: Tab, from Edit Mode). The **Parent** choice only shows in Object Mode's **Object** menu.
+2. Click **Spider** in the Outliner, then hold **Ctrl** and click **Armature** in the Outliner, so Armature is the active one (lighter highlight). (In the Outliner use **Ctrl**, not Shift: Shift-click there selects a range and leaves the first object in charge, so the armature ends up *under* it.)
+3. Choose **Object → Parent → With Automatic Weights**. (Shortcut: Ctrl+P) Spider moves under Armature in the Outliner.
    ![Done: in the Outliner, Spider sits under Armature, with Modifiers (an Armature modifier) and 17 Vertex Groups, one per bone](../../assets/blender5.3/shots/spider-outliner-bound-under-armature.png)
 
 > **What changed:** Spider moved under Armature in the Outliner. Each leg now follows the two bones inside it, and the body and abdomen follow Body.
