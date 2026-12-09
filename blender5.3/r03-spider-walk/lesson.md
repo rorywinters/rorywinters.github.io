@@ -102,7 +102,7 @@ Part 5 · Bind
 5 · Parent | Spider, then Ctrl-click Armature in the Outliner · Object → Parent → With Automatic Weights
 5B · Test | Pose Mode · rotate each Shin and Leg bone (R) · leg follows · cancel
 Part 6 · Walk
-6A · Poses | Pose Mode · XYZ Euler · group A / group B Rotation X 25 · Insert Keyframe
+6A · Poses | Object Mode · click Armature · Pose Mode · XYZ Euler · group A / group B Rotation X 25 · Insert Keyframe
 6B · Loop | End 24 · Play
 Extra · Finished early? (optional)
 Walk forward, colour | Move the Armature along −Y · dark material · red hourglass
@@ -409,12 +409,13 @@ Before you animate, check that every leg follows its bones. A leg that stays beh
 
 ### 6A · Keyframe the walk
 
-1. Click the **Armature** and choose **Pose Mode** ![Pose Mode icon](../../assets/blender5.3/svg/icon-mode-pose.svg). (Shortcut: Ctrl+Tab)
-2. Choose **Select → All** (Shortcut: A). In the Item tab, hold **Alt** and change Rotation **Mode** to **XYZ Euler**, so every bone uses X, Y, Z.
+1. Start in **Object Mode**: open the **Mode** menu and choose **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg). (Shortcut: Tab, or Ctrl+Tab if you are still in Pose Mode) Then click **Armature** in the Outliner, so the bones are what you work on, not the spider.
+2. Choose **Pose Mode** ![Pose Mode icon](../../assets/blender5.3/svg/icon-mode-pose.svg). (Shortcut: Ctrl+Tab)
+3. Choose **Select → All** (Shortcut: A). In the Item tab, hold **Alt** and change Rotation **Mode** to **XYZ Euler**, so every bone uses X, Y, Z.
    ![The Item tab's Rotation box set to XYZ Euler: X, Y and Z at 0°, with the Mode menu below them](../../assets/blender5.3/shots/item-tab-rotation-mode-xyz-euler.png)
-3. Choose **View → Viewpoint → Front** (Shortcut: Numpad 1), so you can see the legs lift.
-4. **Frame 1:** type `1` in the Timeline frame box. Choose **Select → All** (Shortcut: A), then **Pose → Animation → Insert Keyframe** (Shortcut: I). Diamonds appear at frame 1.
-5. **Frame 7, group A up:** type `7` in the frame box. Click **Leg1.L**, then hold **Shift** and click **Leg3.L**, **Leg2.R** and **Leg4.R** (the upper bones, hip to knee). In the Item tab, click **Rotation X**, type `25` and press **Alt+Enter**, so all four change together. Four legs lift in a zigzag. Choose **Select → All** (Shortcut: A), then **Pose → Animation → Insert Keyframe** (Shortcut: I).
+4. Choose **View → Viewpoint → Front** (Shortcut: Numpad 1), so you can see the legs lift.
+5. **Frame 1:** type `1` in the Timeline frame box. Choose **Select → All** (Shortcut: A), then **Pose → Animation → Insert Keyframe** (Shortcut: I). Diamonds appear at frame 1.
+6. **Frame 7, group A up:** type `7` in the frame box. Click **Leg1.L**, then hold **Shift** and click **Leg3.L**, **Leg2.R** and **Leg4.R** (the upper bones, hip to knee). In the Item tab, click **Rotation X**, type `25` and press **Alt+Enter**, so all four change together. Four legs lift in a zigzag. Choose **Select → All** (Shortcut: A), then **Pose → Animation → Insert Keyframe** (Shortcut: I).
 
 ```panel
 Frame 7, group A:
@@ -424,9 +425,9 @@ Leg2.R X | 25°
 Leg4.R X | 25°
 ```
 
-6. **Frame 13, all down:** type `13`. Select the same four bones, set **Rotation X** to `0` with **Alt+Enter**. **Select → All** (Shortcut: A), then **Pose → Animation → Insert Keyframe** (Shortcut: I).
-7. **Frame 19, group B up:** type `19`. Click **Leg2.L**, Shift-click **Leg4.L**, **Leg1.R** and **Leg3.R**. Set **Rotation X** to `25` with **Alt+Enter**. The other four legs lift. **Select → All** (Shortcut: A), then **Pose → Animation → Insert Keyframe** (Shortcut: I).
-8. **Frame 25, all down:** type `25`. Select the group B bones again, set **Rotation X** to `0` with **Alt+Enter**. **Select → All** (Shortcut: A), then **Pose → Animation → Insert Keyframe** (Shortcut: I).
+7. **Frame 13, all down:** type `13`. Select the same four bones, set **Rotation X** to `0` with **Alt+Enter**. **Select → All** (Shortcut: A), then **Pose → Animation → Insert Keyframe** (Shortcut: I).
+8. **Frame 19, group B up:** type `19`. Click **Leg2.L**, Shift-click **Leg4.L**, **Leg1.R** and **Leg3.R**. Set **Rotation X** to `25` with **Alt+Enter**. The other four legs lift. **Select → All** (Shortcut: A), then **Pose → Animation → Insert Keyframe** (Shortcut: I).
+9. **Frame 25, all down:** type `25`. Select the group B bones again, set **Rotation X** to `0` with **Alt+Enter**. **Select → All** (Shortcut: A), then **Pose → Animation → Insert Keyframe** (Shortcut: I).
 
 > **Pick the right one:** the legs should rise off the grid. If they push down through it instead, undo and use `-25` for both groups. Click the **upper** bones (hip to knee), not the Shin bones: lifting a Shin only kicks the foot out.
 
