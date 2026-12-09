@@ -253,7 +253,7 @@ Also set **Location X** to `1.45` once (no key needed). A dash means no key on t
 
 1. Choose **View → Sidebar** (Shortcut: N) and click the **Modifiers** tab on the right.
 2. Click **Add Modifier** and choose **Noise**. Type the values from the table. The flat part of the curve now wiggles up and down.
-3. Switch the editor back with **Editor Type → Timeline**, go to **Rendered** ![Rendered icon](../../assets/blender5.3/icon-shading-rendered.png) and click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg). The rune circle flickers as it rises, while the writing stays steady.
+3. Switch the editor back with **Editor Type** ![Editor Type button: a small clock with a down arrow](../../assets/blender5.3/icon-editor-type-timeline.png) **→ Timeline**, go to **Rendered** ![Rendered icon](../../assets/blender5.3/icon-shading-rendered.png) and click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg). The rune circle flickers as it rises, while the writing stays steady.
 4. Choose **File → Save**.
 
 > **Pick the right one:** Add the Noise to the **Strength** channel, not to **magic**. Noise on magic would shake the writing and the light too.

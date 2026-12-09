@@ -266,6 +266,9 @@
     "added": "2026-12-08",
     "label_from": "rory-chat",
     "used_in": [
+      "blender5.3/r00-candle-flame/",
+      "blender5.3/r01-tube-man/",
+      "blender5.3/r02-piranha-swim/",
       "blender5.3/r03-spider-walk/"
     ]
   },
@@ -542,6 +545,21 @@
     "added": "2026-12-08",
     "label_from": "rory-dropbox-screenshot",
     "used_in": []
+  },
+  {
+    "file": "shots/editor-type-menu-timeline.png",
+    "label": "The Editor Type menu, opened by clicking the clock button at the far left of the Timeline header. Animation column: Dope Sheet, Timeline (highlighted), Graph Editor, Drivers, Nonlinear Animation. Use it to switch the bottom area to the Dope Sheet and back.",
+    "where": "Pops up above the Timeline header at the bottom of the window",
+    "shows": "General, Animation, Scripting, Data columns; header View, Marker, Playback",
+    "version": "5.3",
+    "added": "2026-12-09",
+    "label_from": "rory-chat",
+    "used_in": [
+      "blender5.3/r00-candle-flame/",
+      "blender5.3/r01-tube-man/",
+      "blender5.3/r02-piranha-swim/",
+      "blender5.3/r03-spider-walk/"
+    ]
   },
   {
     "file": "shots/fbx-export-panel.png",
@@ -1075,7 +1093,9 @@
     "version": "5.3",
     "added": "2026-12-09",
     "label_from": "rory-chat",
-    "used_in": []
+    "used_in": [
+      "blender5.3/r02-piranha-swim/"
+    ]
   },
   {
     "file": "shots/piranha-five-bone-spine.png",
@@ -1085,7 +1105,9 @@
     "version": "5.3",
     "added": "2026-12-09",
     "label_from": "rory-chat",
-    "used_in": []
+    "used_in": [
+      "blender5.3/r02-piranha-swim/"
+    ]
   },
   {
     "file": "shots/plane-subdivided-pin-vertex-group.png",
@@ -1730,6 +1752,16 @@
     "version": "",
     "added": "2026-12-08",
     "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/timeline-editor-type-button.png",
+    "label": "The Editor Type button of the Timeline: a small clock with a down arrow. Click it to switch the bottom area to the Dope Sheet (under Animation) and back to the Timeline.",
+    "where": "Far left of the Timeline header, bottom of the Blender window",
+    "shows": "clock icon and down arrow",
+    "version": "5.3",
+    "added": "2026-12-09",
+    "label_from": "rory-chat",
     "used_in": []
   },
   {

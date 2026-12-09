@@ -240,7 +240,7 @@ Play it now and the spider starts slowly, speeds up, then slows down again. Blen
 
 1. Switch the Timeline to the **Graph Editor** (**Editor Type → Graph Editor**). You see the Location lines. The Y line is an S-shape.
 2. Choose **Select → All** (Shortcut: A), then **Key → Interpolation Mode → Linear**. (Shortcut: T) The S-shape turns into a straight line.
-3. Switch back with **Editor Type → Timeline**.
+3. Switch back with **Editor Type** ![Editor Type button: a small clock with a down arrow](../../assets/blender5.3/icon-editor-type-timeline.png) **→ Timeline**.
 4. Click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg). The spider walks forward in a straight line at a steady speed, its legs stepping the whole way.
 5. Choose **File → Save** (Shortcut: Ctrl+S).
 

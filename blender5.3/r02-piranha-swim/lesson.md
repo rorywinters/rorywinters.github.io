@@ -190,7 +190,7 @@ Every bone gets a name, so you can tell them apart in the Outliner, the Item tab
 
 ### 3A · Parent it to the armature
 
-1. **Check you are in Object Mode.** Open the **Mode** menu at the top left of the 3D Viewport. If it says **Edit Mode** or **Pose Mode**, choose **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) (Shortcut: Tab, from Edit Mode). The **Parent** choice only shows in Object Mode's **Object** menu.
+1. **Check you are in Object Mode.** Open the **Mode** menu at the top left of the 3D Viewport. If it says **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg) or **Pose Mode** ![Pose Mode icon](../../assets/blender5.3/svg/icon-mode-pose.svg), choose **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) (Shortcut: Tab, from Edit Mode). The **Parent** choice only shows in Object Mode's **Object** menu.
 2. Click **Piranha** in the Outliner, then hold **Ctrl** and click **Armature** in the Outliner, so Armature is the active one (lighter highlight). (In the Outliner use **Ctrl**, not Shift: Shift-click there selects a range and leaves the first object in charge, so the armature ends up *under* it.)
 3. Choose **Object → Parent → With Automatic Weights**. (Shortcut: Ctrl+P) Piranha moves under Armature in the Outliner.
 
@@ -314,7 +314,13 @@ The swim you keyed only runs from frame 1 to 25. To swim across 96 frames, first
 
 1. Go to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) and click **Armature** in the Outliner. In the Timeline, set **End** to `96`. Click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg): the fish swims until frame 25, then stops still. Stop it.
 2. Choose **Pose Mode** ![Pose Mode icon](../../assets/blender5.3/svg/icon-mode-pose.svg) (Shortcut: Ctrl+Tab). With the mouse over the 3D Viewport, choose **Select → All** (Shortcut: A). Every bone turns blue. The Dope Sheet only shows keys for selected bones, so this makes the diamonds appear.
-3. **Open the Dope Sheet:** at the far left of the Timeline header, click the **Editor Type** menu and choose **Dope Sheet**. The bottom area now shows a row of diamonds for each bone: Head, Body1, Body2, Body3 and Tail.
+3. **Open the Dope Sheet.** The Timeline along the bottom becomes the Dope Sheet, which shows every key as a diamond, one row per bone:
+   - **Make the bottom area taller first.** Hover over the line between the 3D Viewport and the Timeline until the pointer turns into a double arrow, then drag it up about a third of the screen. There's now room for a row per bone.
+   - **Find the Editor Type button.** It's the very first button at the **far left of the Timeline's header** (the strip with **View**, **Marker**, **Playback** and the play buttons). It shows a small clock with a tiny down arrow beside it: ![Editor Type button: a small clock with a down arrow](../../assets/blender5.3/icon-editor-type-timeline.png)
+   - **Click it.** A big menu opens above it, with columns headed **General**, **Animation**, **Scripting** and **Data**. **Timeline** is highlighted in blue under Animation, because that's the editor you're in now.
+   - Under **Animation**, click **Dope Sheet** ![Dope Sheet icon: diamonds](../../assets/blender5.3/icon-editor-dope-sheet.png), the first item, just above Timeline. The header changes (its first menu now says **View**, **Select**, **Marker**, **Channel**, **Key**) and a list of channels appears on the left with a row of diamonds for each bone: Head, Body1, Body2, Body3 and Tail.
+   - **Can't see the diamonds?** Click the small arrows in the channel list on the left to open **Armature** and its **Action**, and make sure the bones are still selected in the 3D Viewport.
+   ![The Editor Type menu opened from the Timeline: columns General, Animation (Dope Sheet, Timeline, Graph Editor, Drivers, Nonlinear Animation), Scripting and Data. Timeline is highlighted; Dope Sheet is just above it](../../assets/blender5.3/shots/editor-type-menu-timeline.png)
 4. With the mouse over the Dope Sheet, use the Dope Sheet's own **Select → All** (Shortcut: A), not the 3D Viewport's. Every diamond turns orange.
 5. **Copy forward:** choose **Key → Duplicate** (Shortcut: Shift+D). Move the mouse a little to the right, so you can see the copies slide, then type `24` and press **Enter**. A copy of the swim now sits from frame 25 to 49, and it is still selected.
 6. Do **Key → Duplicate**, move the mouse a little, type `24`, **Enter** two more times. The diamonds now run all the way to frame 97.
@@ -334,14 +340,14 @@ Frame 1 · Location:
 Y | 0 m
 ```
 
-9. Type `96` in the frame box, set **Location Y** to `-4` and keyframe it the same way. Click **Play**: the piranha swims nose first, 4 m along the grid, its tail flicking the whole way.
+9. Type `96` in the frame box, set **Location Y** to `-4` and keyframe it the same way. Click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg): the piranha swims nose first, 4 m along the grid, its tail flicking the whole way.
 
 ```panel
 Frame 96 · Location:
 Y | -4 m
 ```
 
-10. To get the Timeline back, choose **Editor Type → Timeline**.
+10. **Get the Timeline back:** click the **Editor Type** button again (far left of the header, now showing the Dope Sheet's diamond icon ![Dope Sheet icon: diamonds](../../assets/blender5.3/icon-editor-dope-sheet.png)), and under **Animation** choose **Timeline** ![Timeline icon](../../assets/blender5.3/icon-editor-timeline.png). The frame numbers and **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg) button come back. Drag the line back down if you like.
 
 > **Copy first, move second:** if you keyframe Location Y before copying, step 5 copies those keys too and the fish jumps back and forth.
 
@@ -424,7 +430,7 @@ A silver-grey body with an orange-red belly, like a real red-bellied piranha.
 6. Choose **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg) (Shortcut: Tab), then click **Face** select ![Face select icon](../../assets/blender5.3/icon-select-face.png) at the top left of the 3D Viewport (Shortcut: 3). Choose **Select → None** (Shortcut: Alt+A), so nothing is highlighted.
 7. Choose **View → Viewpoint → Right** (Shortcut: Numpad 3). You see the fish side on, nose to one side, tail to the other.
 8. Click **Toggle X-Ray** ![X-Ray icon](../../assets/blender5.3/icon-xray.png) at the top right of the 3D Viewport (Shortcut: Alt+Z). The fish turns see-through, so a box can catch the faces on both sides, not just the side facing you.
-9. Click the **Select Box** tool ![Select Box tool](../../assets/blender5.3/icon-tool-select-box.png) at the top of the toolbar on the left. Drag a box around the **bottom third** of the body, from just behind the nose to where the tail starts. Keep the box below the middle of the fish. The belly faces turn orange.
+9. Click the **Select Box** ![Select Box tool](../../assets/blender5.3/icon-tool-select-box.png) tool ![Select Box tool](../../assets/blender5.3/icon-tool-select-box.png) at the top of the toolbar on the left. Drag a box around the **bottom third** of the body, from just behind the nose to where the tail starts. Keep the box below the middle of the fish. The belly faces turn orange.
 10. In the Material tab, click the **Belly** slot, then click **Assign**. The belly turns orange-red.
 11. Click **Toggle X-Ray** ![X-Ray icon](../../assets/blender5.3/icon-xray.png) again to turn it off, and go back to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) (Shortcut: Tab). Turn the view around: the belly is red on both sides.
 
@@ -460,6 +466,6 @@ The free [Quaternius animated animals pack on OpenGameArt](https://opengameart.o
 | A bone leans the wrong way, or twists on an axis the table doesn't use | It was turned by hand. **Select → All** (Shortcut: A), **Pose → Clear Transform → All**, then key the poses again from the table. |
 | The eyes stay behind when the head swings | They aren't fixed to Head. Redo steps 9 to 12 of **Extra · Eyes**: click the eyes, Ctrl-click Armature, Pose Mode, click **Head**, **Ctrl+P → Bone**. |
 | With End at 96, the fish stops after frame 25 | The swim keys only go to 25. Copy them forward in the Dope Sheet (**Extra · Swim forward**, steps 2 to 6). |
-| Only one side of the belly is red | X-Ray was off. Edit Mode, **Toggle X-Ray** (Alt+Z), box the belly again, **Assign**. |
+| Only one side of the belly is red | X-Ray was off. Edit Mode, **Toggle X-Ray** ![X-Ray icon](../../assets/blender5.3/icon-xray.png) (Alt+Z), box the belly again, **Assign**. |
 
 Blender interface icons: © Blender Foundation and contributors, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).

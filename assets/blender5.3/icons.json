@@ -3343,5 +3343,69 @@
    26,
    88
   ]
+ },
+ {
+  "file": "icon-editor-type-timeline.png",
+  "name": "Editor Type button (Timeline)",
+  "what": "Opens the Editor Type menu to switch the Timeline to another editor, such as the Dope Sheet",
+  "where": "Far left of the Timeline header, along the bottom of the window: a small clock with a down arrow",
+  "menu": "Click it, then pick an editor under Animation (Dope Sheet, Timeline, Graph Editor)",
+  "version": "Blender 5.3",
+  "from": "shots/timeline-editor-type-button.png",
+  "shot": "shots/timeline-editor-type-button.png",
+  "box": [
+   0,
+   0,
+   55,
+   31
+  ]
+ },
+ {
+  "file": "icon-editor-dope-sheet.png",
+  "name": "Dope Sheet",
+  "what": "Shows every keyframe as a diamond, one row per bone or object; used to select, copy and move keys",
+  "where": "Editor Type menu → Animation column (click the clock button at the far left of the Timeline header)",
+  "menu": "Editor Type → Dope Sheet",
+  "version": "Blender 5.3",
+  "from": "shots/editor-type-menu-timeline.png",
+  "shot": "shots/editor-type-menu-timeline.png",
+  "box": [
+   284,
+   40,
+   310,
+   64
+  ]
+ },
+ {
+  "file": "icon-editor-timeline.png",
+  "name": "Timeline",
+  "what": "The frame strip with Play; the default bottom editor",
+  "where": "Editor Type menu → Animation column (click the clock button at the far left of the Timeline header)",
+  "menu": "Editor Type → Timeline",
+  "version": "Blender 5.3",
+  "from": "shots/editor-type-menu-timeline.png",
+  "shot": "shots/editor-type-menu-timeline.png",
+  "box": [
+   284,
+   67,
+   310,
+   91
+  ]
+ },
+ {
+  "file": "icon-editor-graph.png",
+  "name": "Graph Editor",
+  "what": "Shows animation as curves",
+  "where": "Editor Type menu → Animation column (click the clock button at the far left of the Timeline header)",
+  "menu": "Editor Type → Graph Editor",
+  "version": "Blender 5.3",
+  "from": "shots/editor-type-menu-timeline.png",
+  "shot": "shots/editor-type-menu-timeline.png",
+  "box": [
+   284,
+   94,
+   310,
+   118
+  ]
  }
 ]

@@ -230,7 +230,7 @@ Every bone gets a name, so you can tell them apart. Blender's own names (Bone, B
 
 ## Part 3 · Bind the flame to the bones
 
-1. **Check you are in Object Mode.** Open the **Mode** menu at the top left of the 3D Viewport. If it says **Edit Mode** or **Pose Mode**, choose **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) (Shortcut: Tab, from Edit Mode). The **Parent** choice only shows in Object Mode's **Object** menu.
+1. **Check you are in Object Mode.** Open the **Mode** menu at the top left of the 3D Viewport. If it says **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg) or **Pose Mode** ![Pose Mode icon](../../assets/blender5.3/svg/icon-mode-pose.svg), choose **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) (Shortcut: Tab, from Edit Mode). The **Parent** choice only shows in Object Mode's **Object** menu.
 2. Click the **Flame** in the Outliner. Then hold **Ctrl** and click the **Armature** in the Outliner. The armature is now the last one selected (the **active** one, lighter highlight), which matters for the next step.
 3. Choose **Object → Parent → With Automatic Weights**. (Shortcut: Ctrl+P) Nothing seems to move, but in the Outliner the Flame now sits under the Armature.
 
@@ -299,7 +299,13 @@ The sway you keyed only runs from frame 1 to 36. To keep it going for 96 frames 
 
 1. Go to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) and click **Armature** in the Outliner. In the Timeline, set **End** to `96`. Click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg): it sways until frame 36, then stops still. Stop it.
 2. Choose **Pose Mode** ![Pose Mode icon](../../assets/blender5.3/svg/icon-mode-pose.svg) (Shortcut: Ctrl+Tab). With the mouse over the 3D Viewport, choose **Select → All** (Shortcut: A). Every bone turns blue. The Dope Sheet only shows keys for selected bones, so this makes the diamonds appear.
-3. **Open the Dope Sheet:** at the far left of the Timeline header, click the **Editor Type** menu and choose **Dope Sheet**. The bottom area now shows a row of diamonds for each bone: Flame1, Flame2 and Flame3.
+3. **Open the Dope Sheet.** The Timeline along the bottom becomes the Dope Sheet, which shows every key as a diamond, one row per bone:
+   - **Make the bottom area taller first.** Hover over the line between the 3D Viewport and the Timeline until the pointer turns into a double arrow, then drag it up about a third of the screen. There's now room for a row per bone.
+   - **Find the Editor Type button.** It's the very first button at the **far left of the Timeline's header** (the strip with **View**, **Marker**, **Playback** and the play buttons). It shows a small clock with a tiny down arrow beside it: ![Editor Type button: a small clock with a down arrow](../../assets/blender5.3/icon-editor-type-timeline.png)
+   - **Click it.** A big menu opens above it, with columns headed **General**, **Animation**, **Scripting** and **Data**. **Timeline** is highlighted in blue under Animation, because that's the editor you're in now.
+   - Under **Animation**, click **Dope Sheet** ![Dope Sheet icon: diamonds](../../assets/blender5.3/icon-editor-dope-sheet.png), the first item, just above Timeline. The header changes (its first menu now says **View**, **Select**, **Marker**, **Channel**, **Key**) and a list of channels appears on the left with a row of diamonds for each bone: Flame1, Flame2 and Flame3.
+   - **Can't see the diamonds?** Click the small arrows in the channel list on the left to open **Armature** and its **Action**, and make sure the bones are still selected in the 3D Viewport.
+   ![The Editor Type menu opened from the Timeline: columns General, Animation (Dope Sheet, Timeline, Graph Editor, Drivers, Nonlinear Animation), Scripting and Data. Timeline is highlighted; Dope Sheet is just above it](../../assets/blender5.3/shots/editor-type-menu-timeline.png)
 4. With the mouse over the Dope Sheet, use the Dope Sheet's own **Select → All** (Shortcut: A), not the 3D Viewport's. Every diamond turns orange.
 5. **Copy forward:** choose **Key → Duplicate** (Shortcut: Shift+D). Move the mouse a little to the right, so you can see the copies slide, then type `35` and press **Enter**. A copy now sits from frame 36 to 71, and it is still selected. (35 is the length of one loop: frame 36 is the same pose as frame 1.)
 6. Do **Key → Duplicate**, move the mouse a little, type `35`, **Enter** one more time. The diamonds now run to frame 106.
@@ -311,7 +317,7 @@ Copy 2 | Shift+D · move the mouse · 35 · Enter
 ```
 
 7. Click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg): it sways for all 96 frames without stopping. Keys past frame 96 never play, so leave them.
-8. To get the Timeline back, choose **Editor Type → Timeline**.
+8. **Get the Timeline back:** click the **Editor Type** button again (far left of the header, now showing the Dope Sheet's diamond icon ![Dope Sheet icon: diamonds](../../assets/blender5.3/icon-editor-dope-sheet.png)), and under **Animation** choose **Timeline** ![Timeline icon](../../assets/blender5.3/icon-editor-timeline.png). The frame numbers and **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg) button come back. Drag the line back down if you like.
 
 - [ ] The diamonds in the Dope Sheet run to frame 106
 - [ ] It sways for all 96 frames without stopping
