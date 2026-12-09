@@ -383,6 +383,18 @@
     "used_in": []
   },
   {
+    "file": "shots/child-of-head-eye-jumped.png",
+    "label": "Object Constraints tab with a Child Of constraint on Eye.L: Target Armature, Bone Head, before Set Inverse. The eye has jumped below the fish.",
+    "where": "Properties editor (right), Object Constraints tab; 3D Viewport (left)",
+    "shows": "Target Armature, Bone Head, Location/Rotation/Scale X Y Z on, Set Inverse button, Influence 1.000; Scale 0.050, Dimensions 0.1 m",
+    "version": "5.3",
+    "added": "2026-12-09",
+    "label_from": "rory-chat",
+    "used_in": [
+      "blender5.3/r02-piranha-swim/"
+    ]
+  },
+  {
     "file": "shots/city-model-selected-perspective.png",
     "label": "Imported city model fully selected, perspective view",
     "where": "",

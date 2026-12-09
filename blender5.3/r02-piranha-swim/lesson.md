@@ -458,7 +458,8 @@ Black eyes, then a silver-grey body with an orange-red belly, like a real red-be
 3. Click the **Object Constraints** tab ![Object Constraints tab](../../assets/blender5.3/icon-tab-constraints.png) in the Properties editor (the column of tabs on the right side, just below the **Physics** tab). It shows an **Add Object Constraint** button and nothing else.
 4. Click **Add Object Constraint** and, in the **Relationship** column, choose **Child Of**. A **Child Of** panel appears with an empty **Target** box. The eye doesn't move yet.
 5. Click the **Target** box and choose **Armature**. A new **Bone** box appears under it.
-6. Click the **Bone** box and choose **Head** (the bone at the nose).
+6. Click the **Bone** box and choose **Head** (the bone at the nose). The left eye jumps away from the fish (a dotted line runs from Head down to it).
+   ![Child Of panel with Target Armature and Bone Head; the left eye has jumped below the fish](../../assets/blender5.3/shots/child-of-head-eye-jumped.png)
 7. **Look at the eye.** If it jumped away from the head, click **Set Inverse** in the Child Of panel: it pops back to where you placed it. If it didn't move, leave it.
 
 | Child Of | Value |
