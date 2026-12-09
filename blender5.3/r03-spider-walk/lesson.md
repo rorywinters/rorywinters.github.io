@@ -108,7 +108,8 @@ Part 6 · Walk
 6A · Poses | Object Mode · click Armature · Pose Mode · XYZ Euler · group A / group B Rotation X 25 · Insert Keyframe
 6B · Loop | End 24 · Play
 Extra · Finished early? (optional)
-Walk forward, colour | Move the Armature along −Y · dark material · red hourglass
+Walk forward | Eye on Armature · End 96 · Pose Mode · Dope Sheet · Select → All · Key → Duplicate 24 (3 times) · then Location Y 0 → −2
+Colour | Dark material · red hourglass
 ```
 
 ## Part 1 · Bring in the spider
@@ -461,8 +462,37 @@ Leg4.R X | 25°
 
 Optional.
 
-- **Walk forward:** go to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg), click the Armature, set the Timeline **End** to `96`. At frame 1 keyframe **Location Y** `0` (hover over Location and choose **Object → Animation → Insert Keyframe**, Shortcut: I). At frame 96 set **Location Y** to `-2` and keyframe again. The spider walks towards you while its legs step.
-- **Colour:** click Spider, open the **Material** tab and click **New**. Set **Base Color** to near-black: click the colour box, choose **Hex** and type `1A1A1A` (click the code to copy it). For a black widow, add a second material slot with **+**, make it red (**Hex** `E02020`), go to **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg), select a few faces under the abdomen and click **Assign**.
+### Walk forward
+
+The walk you keyed only runs from frame 1 to 25. To walk across 96 frames, first copy the steps forward, then move the whole spider.
+
+1. **Show the bones again:** in 6B you hid the Armature. Click the eye ![Eye icon](../../assets/blender5.3/icon-hide-in-viewport.png) next to **Armature** in the Outliner, so the bones come back. You can't click or pose a hidden armature.
+2. Go to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) and click **Armature** in the Outliner. In the Timeline, set **End** to `96`. Click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg): the legs step until frame 25, then stand still. Stop it.
+3. Choose **Pose Mode** ![Pose Mode icon](../../assets/blender5.3/svg/icon-mode-pose.svg) (Shortcut: Ctrl+Tab), then **Select → All** (Shortcut: A), so every bone's keys show.
+4. **Open the Dope Sheet:** at the far left of the Timeline header, click the **Editor Type** menu and choose **Dope Sheet**. The bottom area now shows a row of diamonds for each bone.
+5. With the mouse over the Dope Sheet, choose **Select → All** (Shortcut: A). Every diamond turns orange.
+6. **Copy forward:** choose **Key → Duplicate** (Shortcut: Shift+D), type `24` and press **Enter**. A copy of the walk appears 24 frames later, from 25 to 49, and it is still selected.
+7. Do **Key → Duplicate**, `24`, **Enter** two more times. The diamonds now run all the way to frame 97.
+
+```panel
+Copy forward:
+Copy 1 | Shift+D · 24 · Enter
+Copy 2 | Shift+D · 24 · Enter
+Copy 3 | Shift+D · 24 · Enter
+```
+
+8. Click **Play**: the legs step for all 96 frames without stopping.
+9. **Now move it:** go back to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg), with Armature still selected. At frame `1`, in the Item tab set **Location Y** to `0`, hover over it and choose **Object → Animation → Insert Keyframe** (Shortcut: I). At frame `96`, set **Location Y** to `-2` and keyframe again. The spider walks towards you while its legs step.
+10. To get the Timeline back, choose **Editor Type → Timeline**.
+
+> **Copy first, move second:** if you keyframe Location Y before copying, step 6 copies those keys too and the spider jumps back and forth.
+
+- [ ] The diamonds in the Dope Sheet run to frame 97
+- [ ] The legs step for all 96 frames and the spider walks forward
+
+### Colour
+
+Click Spider, open the **Material** tab and click **New**. Set **Base Color** to near-black: click the colour box, choose **Hex** and type `1A1A1A` (click the code to copy it). For a black widow, add a second material slot with **+**, make it red (**Hex** `E02020`), go to **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg), select a few faces under the abdomen and click **Assign**.
 
 ## Troubleshooting
 
@@ -480,5 +510,7 @@ Optional.
 | The legs go down into the floor | Use `-25` instead of `25`. |
 | Only one leg lifted | Type the value with **Alt+Enter**, not Enter, so all selected bones change. |
 | The walk jumps at the end | **End** must be `24`, one less than the last keyframe (25). |
+| You can't click the Armature, or Pose Mode won't come on | The Armature is hidden. Check the eye ![Eye icon](../../assets/blender5.3/icon-hide-in-viewport.png) next to **Armature** in the Outliner and click it so the bones show again. |
+| With End at 96, the legs stop after frame 25 | The walk keys only go to 25. Copy them forward in the Dope Sheet (**Extra · Walk forward**, steps 3 to 7). |
 
 Blender interface icons: © Blender Foundation and contributors, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
