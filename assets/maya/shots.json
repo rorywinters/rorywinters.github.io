@@ -524,5 +524,15 @@
   "added": "2026-12-09",
   "label_from": "rory-chat",
   "used_in": []
+ },
+ {
+  "file": "shots/extrude-in-view-editor-keep-faces-together.png",
+  "label": "The small polyExtrudeFace1 box that pops up in the viewport right after Edit Mesh → Extrude (Ctrl + E). Keep Faces Together is here: click On to switch it to Off, and each selected face extrudes on its own (like Blender's Extrude Individual Faces). It is not in the Edit Mesh menu or the Extrude Options window.",
+  "where": "Pop-up box in the viewport, beside the extruded faces",
+  "shows": "Thickness 0, Local Translate Z 0.58, Offset 0, Divisions 1, Keep Faces Together On",
+  "version": "Maya 2027.2",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": []
  }
 ]
