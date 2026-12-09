@@ -409,6 +409,8 @@ Z | 0.08 m
 
 **Fix the eyes to the Head bone**
 
+> **Frame 1 first:** check the frame box says `1` before you fix the eyes. At frame 1 every bone is at 0° and the fish is back at the start, which is where you placed the eyes. Fixed at any other frame, they join a turned **Head** and sit crooked from then on.
+
 10. Click **Eye.L** in the Outliner, hold **Ctrl** and click **Eye.R**, then hold **Ctrl** and click **Armature**. Armature is last, so it is the active one (lighter highlight).
 11. Open the **Mode** menu and choose **Pose Mode** ![Pose Mode icon](../../assets/blender5.3/svg/icon-mode-pose.svg). (Shortcut: Ctrl+Tab) The two eyes stay selected, outlined in orange.
 12. Click the **Head** bone (the bone at the nose) so it lights up blue.
@@ -475,5 +477,6 @@ The free [Quaternius animated animals pack on OpenGameArt](https://opengameart.o
 | With End at 96, the fish stops after frame 25 | The swim keys only go to 25. Copy them forward in the Dope Sheet (**Extra · Swim forward**, steps 2 to 6). |
 | Only one side of the belly is red | X-Ray was off. Edit Mode, **Toggle X-Ray** ![X-Ray icon](../../assets/blender5.3/icon-xray.png) (Alt+Z), box the belly again, **Assign**. |
 | You can't click the Armature, or Pose Mode won't come on | The Armature is hidden (you hid it to watch the fish). Click the eye ![Eye icon](../../assets/blender5.3/icon-hide-in-viewport.png) next to **Armature** in the Outliner. |
+| The eyes are crooked or in the wrong place when it plays | They were fixed at a frame other than 1. Click each eye, **Object → Parent → Clear Parent** (Shortcut: Alt+P), type `1` in the frame box, set their **Location** again, and fix them to **Head** again. |
 
 Blender interface icons: © Blender Foundation and contributors, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
