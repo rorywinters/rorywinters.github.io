@@ -90,7 +90,7 @@ Part 5 · Animate the sway
 5A · Keys | Frame 1 · 12 · 24 · 36 · Pose → Animation → Insert Keyframe
 5B · Loop | End 35 · Play · eye next to Armature hides the bones
 Extra · Finished early? (optional)
-Glow | Material: orange, Emission Strength 5
+Glow | Object Mode · Flame · Material: orange FF8A1E, Emission Strength 5 · Rendered
 Keep swaying | End 96 · Pose Mode · Select → All · Dope Sheet · Select → All · Key → Duplicate 35 (2 times)
 ```
 
@@ -308,7 +308,17 @@ Optional.
 
 ### Glow
 
-Make the flame glow. Click the Flame, open the **Material** tab in the Properties editor and click **New**. Set **Base Color** to orange (click the colour box, choose the **Hex** tab and type `FF8A1E`; click the code to copy it), then under **Emission** set **Color** to the same `FF8A1E` (Hex) and **Strength** to `5`. See it with the **Rendered** ![Rendered icon](../../assets/blender5.3/icon-shading-rendered.png) shading button, top-right of the 3D Viewport.
+Make the flame glow.
+
+1. **Object Mode first:** the lesson ended in Pose Mode. Open the **Mode** menu at the top left of the 3D Viewport and choose **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg). (Shortcut: Ctrl+Tab) The Mode menu now says Object Mode.
+2. Click **Flame** in the Outliner, so only the flame is outlined in orange.
+3. In the **Material** tab ![Material tab](../../assets/blender5.3/icon-tab-material.png) in the Properties editor, click **New**.
+4. Click the **Base Color** box, choose the **Hex** tab and type `FF8A1E` (orange; click the code to copy it), then press **Enter**.
+5. Click the **>** arrow beside **Emission** to open it. Set **Color** to the same `FF8A1E` (Hex) and **Strength** to `5`.
+6. Click the **Rendered** ![Rendered icon](../../assets/blender5.3/icon-shading-rendered.png) shading button, top right of the 3D Viewport. The flame glows orange.
+
+- [ ] The Mode menu says Object Mode
+- [ ] In Rendered view the flame glows orange
 
 ### Keep swaying
 
