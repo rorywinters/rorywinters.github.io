@@ -109,7 +109,7 @@ Part 6 · Walk
 6B · Loop | End 24 · Play
 Extra · Finished early? (optional)
 Walk forward | Eye on Armature · End 96 · Pose Mode · Dope Sheet · Select → All · Key → Duplicate 24 (3 times) · then Location Y 0 → −2
-Colour | Dark material · red hourglass
+Colour | Hide bones · Spider · Material New · Spider Body 3B2A1E · Red Mark C8102E · Face select · Select Mirror + Extend · Assign
 ```
 
 ## Part 1 · Bring in the spider
@@ -468,20 +468,20 @@ The walk you keyed only runs from frame 1 to 25. To walk across 96 frames, first
 
 1. **Show the bones again:** in 6B you hid the Armature. Click the eye ![Eye icon](../../assets/blender5.3/icon-hide-in-viewport.png) next to **Armature** in the Outliner, so the bones come back. You can't click or pose a hidden armature.
 2. Go to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) and click **Armature** in the Outliner. In the Timeline, set **End** to `96`. Click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg): the legs step until frame 25, then stand still. Stop it.
-3. Choose **Pose Mode** ![Pose Mode icon](../../assets/blender5.3/svg/icon-mode-pose.svg) (Shortcut: Ctrl+Tab), then **Select → All** (Shortcut: A), so every bone's keys show.
+3. Choose **Pose Mode** ![Pose Mode icon](../../assets/blender5.3/svg/icon-mode-pose.svg) (Shortcut: Ctrl+Tab). With the mouse over the 3D Viewport, choose **Select → All** (Shortcut: A). Every bone turns blue. The Dope Sheet only shows keys for selected bones, so this makes the diamonds appear.
 4. **Open the Dope Sheet:** at the far left of the Timeline header, click the **Editor Type** menu and choose **Dope Sheet**. The bottom area now shows a row of diamonds for each bone.
-5. With the mouse over the Dope Sheet, choose **Select → All** (Shortcut: A). Every diamond turns orange.
-6. **Copy forward:** choose **Key → Duplicate** (Shortcut: Shift+D), type `24` and press **Enter**. A copy of the walk appears 24 frames later, from 25 to 49, and it is still selected.
-7. Do **Key → Duplicate**, `24`, **Enter** two more times. The diamonds now run all the way to frame 97.
+5. With the mouse over the Dope Sheet, use the Dope Sheet's own **Select → All** (Shortcut: A), not the 3D Viewport's. Every diamond turns orange. (Dragging a box around them works too.)
+6. **Copy forward:** choose **Key → Duplicate** (Shortcut: Shift+D). Move the mouse a little to the right, so you can see the copies slide, then type `24` and press **Enter**. No X is needed: in the Dope Sheet keys only move sideways. A copy of the walk now sits from frame 25 to 49, and it is still selected.
+7. Do **Key → Duplicate**, move the mouse a little, type `24`, **Enter** two more times. The diamonds now run all the way to frame 97.
 
 ```panel
 Copy forward:
-Copy 1 | Shift+D · 24 · Enter
-Copy 2 | Shift+D · 24 · Enter
-Copy 3 | Shift+D · 24 · Enter
+Copy 1 | Shift+D · move the mouse · 24 · Enter
+Copy 2 | Shift+D · move the mouse · 24 · Enter
+Copy 3 | Shift+D · move the mouse · 24 · Enter
 ```
 
-8. Click **Play**: the legs step for all 96 frames without stopping.
+8. Click **Play**: the legs step for all 96 frames without stopping. At 24 frames a second, that's 4 seconds. The one diamond at 97 is past the end and never plays, so leave it.
 9. **Now move it:** go back to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg), with Armature still selected. At frame `1`, in the Item tab set **Location Y** to `0`, hover over it and choose **Object → Animation → Insert Keyframe** (Shortcut: I). At frame `96`, set **Location Y** to `-2` and keyframe again. The spider walks towards you while its legs step.
 10. To get the Timeline back, choose **Editor Type → Timeline**.
 
@@ -492,7 +492,27 @@ Copy 3 | Shift+D · 24 · Enter
 
 ### Colour
 
-Click Spider, open the **Material** tab and click **New**. Set **Base Color** to near-black: click the colour box, choose **Hex** and type `1A1A1A` (click the code to copy it). For a black widow, add a second material slot with **+**, make it red (**Hex** `E02020`), go to **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg), select a few faces under the abdomen and click **Assign**.
+1. **Hide the bones:** click the eye ![Eye icon](../../assets/blender5.3/icon-hide-in-viewport.png) next to **Armature** in the Outliner, so they're out of the way. Turn it back on later when you need the bones.
+2. In **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg), click **Spider** in the Outliner, so only the spider is outlined in orange. (Don't use Select → All here: a new material only goes on the active object.)
+3. In the Properties editor, click the **Material** tab ![Material tab](../../assets/blender5.3/icon-tab-material.png) (the red sphere near the bottom), then click **New**. Double-click the material's name, type `Spider Body` and press **Enter**.
+4. Click the **Base Color** box, choose **Hex**, type `3B2A1E` (dark brown) and press **Enter**. Or pick any colour you like.
+5. **Red marks:** click **+** beside the material slot list to add a second slot, then click **New**. Name it `Red Mark` and set its **Base Color** **Hex** to `C8102E`.
+6. Choose **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg) (Shortcut: Tab), then click **Face** select ![Face select icon](../../assets/blender5.3/icon-select-face.png) at the top left of the 3D Viewport (Shortcut: 3). Choose **Select → None** (Shortcut: Alt+A), so nothing is highlighted.
+7. Click a face where you want red: an eye, or the hourglass under the abdomen. Hold **Shift** and click to add more faces.
+8. **Mirror it:** choose **Select → Select Mirror** (Shortcut: Shift+Ctrl+M). The selection jumps to the other side. Open the small panel at the bottom left of the 3D Viewport and tick **Extend**, so both sides stay selected.
+9. In the Material tab ![Material tab](../../assets/blender5.3/icon-tab-material.png), click the **Red Mark** slot, then click **Assign**.
+10. To see the colours, click **Material Preview** ![Material Preview icon](../../assets/blender5.3/icon-shading-material-preview.png), the third shading sphere at the top right of the 3D Viewport. The spider is brown with red marks.
+11. **Get creative:** change the colours to your own, or add more slots for stripes on the legs, a pattern on the abdomen or bright eyes.
+
+| Material | Hex | Goes on |
+| --- | --- | --- |
+| Spider Body | `3B2A1E` | the whole spider |
+| Red Mark | `C8102E` | eyes, hourglass, or faces you pick |
+
+**Quick notes:** body colour first, then a second slot, pick faces in Edit Mode, Select Mirror with Extend, Assign. Any colours are fine.
+
+- [ ] In Material Preview the spider is brown
+- [ ] The red faces are red on both sides
 
 ## Troubleshooting
 
@@ -512,5 +532,8 @@ Click Spider, open the **Material** tab and click **New**. Set **Base Color** to
 | The walk jumps at the end | **End** must be `24`, one less than the last keyframe (25). |
 | You can't click the Armature, or Pose Mode won't come on | The Armature is hidden. Check the eye ![Eye icon](../../assets/blender5.3/icon-hide-in-viewport.png) next to **Armature** in the Outliner and click it so the bones show again. |
 | With End at 96, the legs stop after frame 25 | The walk keys only go to 25. Copy them forward in the Dope Sheet (**Extra · Walk forward**, steps 3 to 7). |
+| No diamonds show in the Dope Sheet | No bones are selected. In Pose Mode, hover over the 3D Viewport and choose **Select → All** (Shortcut: A). |
+| Only the last diamond is orange | Use the Dope Sheet's own **Select → All** with the mouse over the Dope Sheet, or drag a box around all the diamonds. |
+| The new material went on the wrong thing | Click **Spider** alone in the Outliner before clicking **New**. |
 
 Blender interface icons: © Blender Foundation and contributors, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
