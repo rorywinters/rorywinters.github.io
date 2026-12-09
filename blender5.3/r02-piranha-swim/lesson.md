@@ -91,8 +91,9 @@ Part 4 · Swim
 4B · Loop | End 24 · Play · eye next to Armature hides the bones
 Extra · Finished early? (optional)
 Swim forward | End 96 · Pose Mode · Select → All · Dope Sheet · Select → All · Key → Duplicate 24 (3 times) · then Location Y 0 → −4
-Eyes | 2 UV Spheres · Dim 0.1 first · then Loc ±0.12 · −0.75 · 0.08 · black 000000 · click Eye.L · Object Constraints tab · Add Object Constraint → Child Of · Target Armature · Bone Head · Set Inverse if it jumped · same for Eye.R
-Colour | Piranha Body A0A4A8 · second slot Belly E04010 · Edit Mode · Face · Right view · X-Ray · box the belly · Assign
+Add eyes | 2 UV Spheres · Dim 0.1 first · then Loc ±0.12 · −0.75 · 0.08 · Shade Smooth · Eye.L, Eye.R
+Colour | Eye 000000 on both eyes · Piranha Body A0A4A8 · second slot Belly E04010 · Edit Mode · Face · Right view · X-Ray · box the belly · Assign
+Fix eyes | frame 1 · click Eye.L · Object Constraints tab · Add Object Constraint → Child Of · Target Armature · Bone Head · Set Inverse if it jumped · same for Eye.R
 Compare | open a ready-rigged piranha
 ```
 
@@ -310,8 +311,9 @@ Tail | 19°
 
 Optional.
 
-### Swim forward
+Each extra below is in its own bar. Click a bar to open it. Do them in order: the eyes need adding before you colour them or fix them to the head.
 
+@fold Swim forward
 The swim you keyed only runs from frame 1 to 25. To swim across 96 frames, first copy the swim forward, then move the whole fish.
 
 1. **Show the bones again:** the bones are hidden from the end of the lesson. Click the eye ![Eye icon](../../assets/blender5.3/icon-hide-in-viewport.png) next to **Armature** in the Outliner, so the bones come back. You can't click or pose a hidden armature. Go to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) and click **Armature** in the Outliner. In the Timeline, set **End** to `96`. Click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg): the fish swims until frame 25, then stops still. Stop it.
@@ -356,11 +358,10 @@ Y | -4 m
 
 - [ ] The diamonds in the Dope Sheet run to frame 97
 - [ ] The fish swims for all 96 frames and moves nose first along Y
+@endfold
 
-### Eyes
-
-Two small black spheres for eyes, fixed to the **Head** bone so they swing with the head as it swims.
-
+@fold Add eyes
+Two small spheres for eyes on the sides of the head. You colour them in **Colour eyes and fish** and fix them to the head in **Fix eyes to Head**.
 1. **Show the bones again:** the bones are hidden from the end of the lesson. Click the eye ![Eye icon](../../assets/blender5.3/icon-hide-in-viewport.png) next to **Armature** in the Outliner, so the bones come back. You can't click or pose a hidden armature. **Timeline back?** If the bottom area still shows the Dope Sheet (the diamond button ![Dope Sheet icon: diamonds](../../assets/blender5.3/icon-editor-dope-sheet.png) at its far left), click that button and under **Animation** choose **Timeline** ![Timeline icon](../../assets/blender5.3/icon-editor-timeline.png), so you have the frame box and **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg). **Start in Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) at frame `1`. If you did Swim forward, type `1` in the frame box so the fish is back at the start.
 2. **Left eye:** choose **Add → Mesh** ![Mesh icon](../../assets/blender5.3/svg/icon-add-mesh.svg) **→ UV Sphere** ![UV Sphere icon](../../assets/blender5.3/svg/icon-mesh-uv-sphere.svg). (Shortcut: Shift+A) A big sphere appears in the middle of the fish.
 3. In the Item tab ![Item tab](../../assets/blender5.3/icon-sidebar-item-tab-flat.png), set **Dimensions** first, then **Location**. The big sphere shrinks to a small ball in the middle of the fish, then jumps out to the side of the head, half sticking out. (Shrink it first: while it's big it hides the head, so you can't see where it lands.)
@@ -381,8 +382,7 @@ Z | 0.08 m
 
 4. Choose **Object → Shade Smooth**. The ball's flat faces turn smooth.
 5. Rename it with **Edit → Rename Active Item** (Shortcut: F2): `Eye.L`. The fish faces −Y, so its own left side is +X.
-6. **Colour:** in the **Material** tab ![Material tab](../../assets/blender5.3/icon-tab-material.png), click **New**. Click the **Base Color** box, choose **Hex**, type `000000` (black) and press **Enter**. Name the material `Eye`.
-7. **Right eye:** choose **Add → Mesh → UV Sphere** ![UV Sphere icon](../../assets/blender5.3/svg/icon-mesh-uv-sphere.svg) again, and set the same **Dimensions** first, then the **Location** with **X** negative:
+6. **Right eye:** choose **Add → Mesh → UV Sphere** ![UV Sphere icon](../../assets/blender5.3/svg/icon-mesh-uv-sphere.svg) again, and set the same **Dimensions** first, then the **Location** with **X** negative:
 
 ```panel
 Dimensions:
@@ -398,25 +398,68 @@ Y | -0.75 m
 Z | 0.08 m
 ```
 
-8. **Object → Shade Smooth**, rename it `Eye.R`, and in the **Material** tab click the material list (the sphere icon beside **New**) and pick **Eye**. It turns black too.
+7. **Object → Shade Smooth**, and rename it `Eye.R`.
 
-- [ ] Two small black eyes, one each side of the head, half sticking out
+- [ ] Two small grey eyes, one each side of the head, half sticking out
 - [ ] The Outliner shows Eye.L and Eye.R
+@endfold
 
-9. **Watch first:** click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg). The fish swims, but the eyes stay where they are, floating in the water while the head swings away from them. They aren't joined to anything yet. Click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg) again to stop, and type `1` in the frame box.
+@fold Colour eyes and fish
+Black eyes, then a silver-grey body with an orange-red belly, like a real red-bellied piranha.
+
+**The eyes**
+
+1. In **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg), click **Eye.L** in the Outliner.
+2. In the **Material** tab ![Material tab](../../assets/blender5.3/icon-tab-material.png), click **New**. Click the **Base Color** box, choose **Hex**, type `000000` (black) and press **Enter**. Name the material `Eye`. To see it, click **Material Preview** ![Material Preview icon](../../assets/blender5.3/icon-shading-material-preview.png), the third shading sphere at the top right of the 3D Viewport.
+3. Click **Eye.R** in the Outliner. In the **Material** tab, click the material list (the sphere icon beside **New**) and pick **Eye**. It turns black too.
+
+- [ ] Both eyes are black in Material Preview
+
+**The fish body**
+4. In **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg), click **Piranha** in the Outliner, so only the fish is outlined in orange. (A new material only goes on the active object.)
+5. **Body colour:** in the **Material** tab ![Material tab](../../assets/blender5.3/icon-tab-material.png) (the red sphere near the bottom of the Properties editor), click **New**. Double-click the material's name, type `Piranha Body` and press **Enter**.
+6. Click the **Base Color** box, choose **Hex**, type `A0A4A8` (silver-grey) and press **Enter**.
+7. To see colours, click **Material Preview** ![Material Preview icon](../../assets/blender5.3/icon-shading-material-preview.png), the third shading sphere at the top right of the 3D Viewport. The whole fish turns silver-grey.
+
+- [ ] In Material Preview the whole fish is silver-grey
+
+**The red belly**
+
+8. **Second slot:** click **+** beside the material slot list, then click **New**. Name it `Belly` and set its **Base Color** **Hex** to `E04010` (orange-red). Nothing changes on the fish yet: the new colour isn't on any faces.
+9. Choose **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg) (Shortcut: Tab), then click **Face** select ![Face select icon](../../assets/blender5.3/icon-select-face.png) at the top left of the 3D Viewport (Shortcut: 3). Choose **Select → None** (Shortcut: Alt+A), so nothing is highlighted.
+10. Choose **View → Viewpoint → Right** (Shortcut: Numpad 3). You see the fish side on, nose to one side, tail to the other.
+11. Click **Toggle X-Ray** ![X-Ray icon](../../assets/blender5.3/icon-xray.png) at the top right of the 3D Viewport (Shortcut: Alt+Z). The fish turns see-through, so a box can catch the faces on both sides, not just the side facing you.
+12. Click the **Select Box** ![Select Box tool](../../assets/blender5.3/icon-tool-select-box.png) tool ![Select Box tool](../../assets/blender5.3/icon-tool-select-box.png) at the top of the toolbar on the left. Drag a box around the **bottom third** of the body, from just behind the nose to where the tail starts. Keep the box below the middle of the fish. The belly faces turn orange.
+13. In the Material tab, click the **Belly** slot, then click **Assign**. The belly turns orange-red.
+14. Click **Toggle X-Ray** ![X-Ray icon](../../assets/blender5.3/icon-xray.png) again to turn it off, and go back to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) (Shortcut: Tab). Turn the view around: the belly is red on both sides.
+
+| Material | Hex | Goes on |
+| --- | --- | --- |
+| Piranha Body | `A0A4A8` | the whole fish |
+| Belly | `E04010` | the bottom third, nose to tail |
+| Eye | `000000` | both eyes |
+
+**Quick notes:** body colour first, then a second slot, pick the belly faces in Edit Mode with X-Ray on, Assign. Any colours are fine.
+
+> **Pick the right one:** if only one side of the belly turned red, X-Ray was off when you dragged the box. Turn it on, drag again and **Assign** again.
+
+- [ ] In Material Preview the fish is silver-grey with an orange-red belly on both sides
+- [ ] Play: the colours swim along with the fish
+@endfold
+
+@fold Fix eyes to Head
+1. **Watch first:** click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg). The fish swims, but the eyes stay where they are, floating in the water while the head swings away from them. They aren't joined to anything yet. Click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg) again to stop, and type `1` in the frame box.
 
 - [ ] When it plays, the eyes stay still while the head swings away from them
 
-**Fix the eyes to the Head bone**
-
 > **Frame 1 first:** check the frame box says `1` before you fix the eyes. At frame 1 every bone is at 0° and the fish is back at the start, which is where you placed the eyes. Fixed at any other frame, they join a turned **Head** and sit crooked from then on.
 
-10. **Left eye first:** in **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg), click **Eye.L** in the Outliner, so only it is outlined in orange.
-11. Click the **Object Constraints** tab ![Object Constraints tab](../../assets/blender5.3/icon-tab-constraints.png) in the Properties editor (the column of tabs on the right side, just below the **Physics** tab). It shows an **Add Object Constraint** button and nothing else.
-12. Click **Add Object Constraint** and, in the **Relationship** column, choose **Child Of**. A **Child Of** panel appears with an empty **Target** box. The eye doesn't move yet.
-13. Click the **Target** box and choose **Armature**. A new **Bone** box appears under it.
-14. Click the **Bone** box and choose **Head** (the bone at the nose).
-15. **Look at the eye.** If it jumped away from the head, click **Set Inverse** in the Child Of panel: it pops back to where you placed it. If it didn't move, leave it.
+2. **Left eye first:** in **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg), click **Eye.L** in the Outliner, so only it is outlined in orange.
+3. Click the **Object Constraints** tab ![Object Constraints tab](../../assets/blender5.3/icon-tab-constraints.png) in the Properties editor (the column of tabs on the right side, just below the **Physics** tab). It shows an **Add Object Constraint** button and nothing else.
+4. Click **Add Object Constraint** and, in the **Relationship** column, choose **Child Of**. A **Child Of** panel appears with an empty **Target** box. The eye doesn't move yet.
+5. Click the **Target** box and choose **Armature**. A new **Bone** box appears under it.
+6. Click the **Bone** box and choose **Head** (the bone at the nose).
+7. **Look at the eye.** If it jumped away from the head, click **Set Inverse** in the Child Of panel: it pops back to where you placed it. If it didn't move, leave it.
 
 | Child Of | Value |
 | --- | --- |
@@ -425,47 +468,14 @@ Z | 0.08 m
 
 All the other Child Of settings stay at their defaults.
 
-16. **Right eye:** click **Eye.R** in the Outliner and do steps 11 to 15 again, with the same **Target** and **Bone**.
-17. Click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg). The eyes swing side to side with the head, and travel with the fish if you did Swim forward. Click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg) again to stop.
+8. **Right eye:** click **Eye.R** in the Outliner and do steps 3 to 7 again, with the same **Target** and **Bone**.
+9. Click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg). The eyes swing side to side with the head, and travel with the fish if you did Swim forward. Click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg) again to stop.
 
 > **Pick the right one:** in the **Add Object Constraint** list, **Child Of** is in the **Relationship** column, next to **Copy Location** and **Follow Path**. Don't use **Copy Location**: the eye would jump to the bone and stop turning with it. Check the panel title says **Child Of** and has a **Set Inverse** button.
 
 - [ ] Each eye shows a **Child Of** panel with **Target** Armature and **Bone** Head
 - [ ] The eyes stay on the head as it plays
-
-### Colour the fish
-
-A silver-grey body with an orange-red belly, like a real red-bellied piranha.
-
-1. In **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg), click **Piranha** in the Outliner, so only the fish is outlined in orange. (A new material only goes on the active object.)
-2. **Body colour:** in the **Material** tab ![Material tab](../../assets/blender5.3/icon-tab-material.png) (the red sphere near the bottom of the Properties editor), click **New**. Double-click the material's name, type `Piranha Body` and press **Enter**.
-3. Click the **Base Color** box, choose **Hex**, type `A0A4A8` (silver-grey) and press **Enter**.
-4. To see colours, click **Material Preview** ![Material Preview icon](../../assets/blender5.3/icon-shading-material-preview.png), the third shading sphere at the top right of the 3D Viewport. The whole fish turns silver-grey.
-
-- [ ] In Material Preview the whole fish is silver-grey
-
-**The red belly**
-
-5. **Second slot:** click **+** beside the material slot list, then click **New**. Name it `Belly` and set its **Base Color** **Hex** to `E04010` (orange-red). Nothing changes on the fish yet: the new colour isn't on any faces.
-6. Choose **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg) (Shortcut: Tab), then click **Face** select ![Face select icon](../../assets/blender5.3/icon-select-face.png) at the top left of the 3D Viewport (Shortcut: 3). Choose **Select → None** (Shortcut: Alt+A), so nothing is highlighted.
-7. Choose **View → Viewpoint → Right** (Shortcut: Numpad 3). You see the fish side on, nose to one side, tail to the other.
-8. Click **Toggle X-Ray** ![X-Ray icon](../../assets/blender5.3/icon-xray.png) at the top right of the 3D Viewport (Shortcut: Alt+Z). The fish turns see-through, so a box can catch the faces on both sides, not just the side facing you.
-9. Click the **Select Box** ![Select Box tool](../../assets/blender5.3/icon-tool-select-box.png) tool ![Select Box tool](../../assets/blender5.3/icon-tool-select-box.png) at the top of the toolbar on the left. Drag a box around the **bottom third** of the body, from just behind the nose to where the tail starts. Keep the box below the middle of the fish. The belly faces turn orange.
-10. In the Material tab, click the **Belly** slot, then click **Assign**. The belly turns orange-red.
-11. Click **Toggle X-Ray** ![X-Ray icon](../../assets/blender5.3/icon-xray.png) again to turn it off, and go back to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) (Shortcut: Tab). Turn the view around: the belly is red on both sides.
-
-| Material | Hex | Goes on |
-| --- | --- | --- |
-| Piranha Body | `A0A4A8` | the whole fish |
-| Belly | `E04010` | the bottom third, nose to tail |
-| Eye (from Eyes) | `000000` | both eyes |
-
-**Quick notes:** body colour first, then a second slot, pick the belly faces in Edit Mode with X-Ray on, Assign. Any colours are fine.
-
-> **Pick the right one:** if only one side of the belly turned red, X-Ray was off when you dragged the box. Turn it on, drag again and **Assign** again.
-
-- [ ] In Material Preview the fish is silver-grey with an orange-red belly on both sides
-- [ ] Play: the colours swim along with the fish
+@endfold
 
 ### Compare with a ready-made rig
 
@@ -484,7 +494,7 @@ The free [Quaternius animated animals pack on OpenGameArt](https://opengameart.o
 | The fish bends up and down, not sideways | Use **Rotation Z**, not X. |
 | The swim jumps at the end | **End** must be `24`, one less than the last keyframe (25). |
 | A bone leans the wrong way, or twists on an axis the table doesn't use | It was turned by hand. **Select → All** (Shortcut: A), **Pose → Clear Transform → All**, then key the poses again from the table. |
-| The eyes stay behind when the head swings | They have no **Child Of** yet. Click each eye and do the **Child Of** steps of **Extra · Eyes** (Target **Armature**, Bone **Head**). |
+| The eyes stay behind when the head swings | They have no **Child Of** yet. Click each eye and do the **Child Of** steps of **Extra · Fix eyes to Head** (Target **Armature**, Bone **Head**). |
 | With End at 96, the fish stops after frame 25 | The swim keys only go to 25. Copy them forward in the Dope Sheet (**Extra · Swim forward**, steps 2 to 6). |
 | Only one side of the belly is red | X-Ray was off. Edit Mode, **Toggle X-Ray** ![X-Ray icon](../../assets/blender5.3/icon-xray.png) (Alt+Z), box the belly again, **Assign**. |
 | You can't click the Armature, or Pose Mode won't come on | The Armature is hidden (you hid it to watch the fish). Click the eye ![Eye icon](../../assets/blender5.3/icon-hide-in-viewport.png) next to **Armature** in the Outliner. |
