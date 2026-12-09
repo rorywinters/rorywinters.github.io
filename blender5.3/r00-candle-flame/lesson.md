@@ -78,7 +78,7 @@ Part 1 · Candle and flame
 1B · Candle | Add → Mesh → Cylinder | Dim 0.6 · 0.6 · 2 · Loc Z 1 · Object → Shade Auto Smooth
 1C · Flame | Add → Mesh → UV Sphere | Dim 0.3 · 0.3 · 0.6 · Loc Z 2.35 · Object → Shade Smooth
 Part 2 · The bone chain
-2A · Armature | Add → Armature · In Front · Loc Z 2.05 · View → Frame Selected
+2A · Armature | Object Mode · Add → Armature · In Front · Loc Z 2.05 · View → Frame Selected
 2B · First bone | Edit Mode · Tail Z 0.2
 2C · Chain | Armature → Extrude · Z · 0.2 · twice
 2D · Names | Edit Mode · tick Names · Edit → Rename Active Item (F2) · Flame1, Flame2, Flame3
@@ -166,13 +166,17 @@ Z | 0.6 m
 
 ### 2A · Add the armature
 
-1. Choose **Add → Armature** ![Armature icon: a little running figure](../../assets/blender5.3/svg/icon-add-armature.svg). (Shortcut: Shift+A) **Armature** appears in the Outliner. The bone itself is at the middle of the grid, hidden inside the candle, so you can't see it yet.
-2. In the **Properties** editor, click the **Armature data** tab ![Armature data tab](../../assets/blender5.3/icon-tab-armature-data.png). Click the **>** arrow beside **Viewport Display** to open it, then tick **In Front** ![In Front ticked](../../assets/blender5.3/icon-in-front-ticked.png). The bone now shows through the candle.
+1. **Object Mode first:** look at the **Mode** menu at the top left of the 3D Viewport. If it doesn't say **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg), open it and choose **Object Mode**. (Shortcut: Tab) In Edit Mode the **Add** menu only lists mesh shapes, so **Armature** isn't there.
+
+- [ ] The Mode menu says **Object Mode**
+
+2. Choose **Add → Armature** ![Armature icon: a little running figure](../../assets/blender5.3/svg/icon-add-armature.svg). (Shortcut: Shift+A) **Armature** appears in the Outliner. The bone itself is at the middle of the grid, hidden inside the candle, so you can't see it yet.
+3. In the **Properties** editor, click the **Armature data** tab ![Armature data tab](../../assets/blender5.3/icon-tab-armature-data.png). Click the **>** arrow beside **Viewport Display** to open it, then tick **In Front** ![In Front ticked](../../assets/blender5.3/icon-in-front-ticked.png). The bone now shows through the candle.
 
 ![The Armature data tab (running figure, highlighted on the left) with its panels closed: Motion Paths, Viewport Display, Inverse Kinematics, Selection Sets, Animation, Custom Properties](../../assets/blender5.3/shots/armature-data-tab-panels.png)
 
 ![Viewport Display opened: under Show are Names, Shapes, Bone Colors and In Front. Tick In Front](../../assets/blender5.3/shots/armature-viewport-display-in-front.png)
-3. Set its **Location**. You can watch the bone jump up to the bottom of the flame.
+4. Set its **Location**. You can watch the bone jump up to the bottom of the flame.
 
 ```panel
 Location:
@@ -181,7 +185,7 @@ Y | 0 m
 Z | 2.05 m
 ```
 
-4. Get a closer look at the flame. Choose **View → Frame Selected** (Shortcut: Numpad .). The view zooms in on the bone and flame.
+5. Get a closer look at the flame. Choose **View → Frame Selected** (Shortcut: Numpad .). The view zooms in on the bone and flame.
    - To zoom in or out more, drag up or down on the **Zoom** button ![Zoom button: a magnifying glass](../../assets/blender5.3/icon-nav-zoom.png) at the right of the 3D Viewport (Shortcut: mouse wheel).
    - To slide the view, drag on the **Pan** button ![Pan button: a hand](../../assets/blender5.3/icon-nav-pan.png) just under it (Shortcut: Shift + middle mouse drag).
 
