@@ -131,7 +131,7 @@ In Maya you hold **Alt** while you use the mouse to move the view. This is diffe
 1. Hold **Alt** and drag with the **left** mouse button. The view spins around the column.
 2. Hold **Alt** and drag with the **middle** mouse button (press the wheel). The view slides left, right, up and down.
 3. Hold **Alt** and drag with the **right** mouse button, or roll the wheel. The view zooms in and out.
-4. If you lose the column, move your mouse over the viewport and press **F**. The view jumps to fit the selected thing. (No menu needed for this one: **View → Frame Selection** does the same.)
+4. If you lose the column, click **View → Frame Selection** in the viewport's own menu. The view jumps to fit the selected thing. **Shortcut: F** (with the mouse over the viewport)
 
 - [ ] I can spin, slide and zoom the view, and press F to find the column again
 
