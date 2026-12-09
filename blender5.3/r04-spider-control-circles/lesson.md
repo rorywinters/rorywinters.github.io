@@ -74,13 +74,13 @@ A spider lifts four legs at a time, in a zigzag. Each group gets one colour. In 
 
 ```brief
 Part 1 · Open your spider
-1 · Open, Save As | File → Open · spider_yourname · File → Save As · spider_controls_yourname
+1 · Open, Save As | File → Open · spider_yourname · File → Save As · spider_controls_yourname · eye on Armature if the bones are hidden
 Part 2 · Fix the twist
 2 · Recalculate Roll | Axes on · Edit Mode · Select → All · Armature → Bone Roll → Recalculate Roll → Global +Z Axis · blue axes point up
 Part 3 · The circle
 3 · Add a circle | Object Mode · Add → Mesh → Circle · name CTRL_Circle
 Part 4 · Rings on the bones
-4A · Body ring | Pose Mode · Body · Bone tab → Viewport Display → Custom Shape · CTRL_Circle · Translation Y 0.7
+4A · Body ring | Armature showing · Pose Mode · Body · Bone tab → Viewport Display → Custom Shape · CTRL_Circle · Translation Y 0.7
 4B · Leg rings | Leg1.L · CTRL_Circle · Y 0.57 · Rotation X 90 · Scale 0.2 · Copy to Selected → 8 legs
 4C · Leaders | Leg1.L and Leg2.L · Scale 0.35
 Part 5 · Colours
@@ -95,6 +95,7 @@ Square body | Add → Mesh → Plane as a square ring for Body
 
 1. Choose **File → Open** (Shortcut: Ctrl+O), find **spider_yourname** from Rigging 3 and click **Open**.
 2. Choose **File → Save As** (Shortcut: Shift+Ctrl+S) and save it as `spider_controls_yourname`. Your Rigging 3 file stays safe.
+3. **Show the bones:** in Rigging 3 you hid the Armature to watch the walk, so it may open hidden. If you can't see the bones through the spider, click the eye ![Eye icon](../../assets/blender5.3/icon-hide-in-viewport.png) next to **Armature** in the Outliner. The bones come back. You can't click or pose a hidden armature.
 
 - [ ] The rigged spider is on screen, with its bones showing through it
 - [ ] The title bar says spider_controls_yourname
@@ -131,6 +132,8 @@ The rings are all drawn from one circle object.
 ## Part 4 · Put the rings on the bones
 
 ### 4A · The Body ring
+
+> **Armature turned off?** If you can't click the Armature or no bones show, it's hidden. Click the eye ![Eye icon](../../assets/blender5.3/icon-hide-in-viewport.png) next to **Armature** in the Outliner so the bones show again.
 
 1. Click the **Armature** in the Outliner, then choose **Pose Mode** ![Pose Mode icon](../../assets/blender5.3/svg/icon-mode-pose.svg). (Shortcut: Ctrl+Tab)
 2. Click the **Body** bone (along the middle of the spider). It turns light blue.
@@ -237,6 +240,7 @@ Optional.
 
 | Problem | Fix |
 | --- | --- |
+| You can't click the Armature, or no bones show | It's hidden (you hid it in Rigging 3). Click the eye ![Eye icon](../../assets/blender5.3/icon-hide-in-viewport.png) next to **Armature** in the Outliner. |
 | Recalculate Roll is greyed out | You must be in **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg) with the bones selected (**Select → All** (Shortcut: A)). |
 | Custom Shape is missing | You are in Object Mode or Edit Mode. Go to **Pose Mode** ![Pose Mode icon](../../assets/blender5.3/svg/icon-mode-pose.svg) and click a bone. |
 | The ring is huge | **Scale** is still `1`. Set it to `0.2` (or `0.35` for the leaders). |
