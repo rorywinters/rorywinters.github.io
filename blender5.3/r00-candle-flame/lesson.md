@@ -314,7 +314,8 @@ Make the flame glow.
 2. Click **Flame** in the Outliner, so only the flame is outlined in orange.
 3. In the **Material** tab ![Material tab](../../assets/blender5.3/icon-tab-material.png) in the Properties editor, click **New**.
 4. Click the **Base Color** box, choose the **Hex** tab and type `FF8A1E` (orange; click the code to copy it), then press **Enter**.
-5. Click the **>** arrow beside **Emission** to open it. Set **Color** to the same `FF8A1E` (Hex) and **Strength** to `5`.
+5. Click the **>** arrow beside **Emission** to open it. Set **Color** to the same `FF8A1E` (Hex) and **Strength** to `5`. In Solid view the flame turns a pale orange but doesn't glow yet; the candle is still grey.
+   ![Solid view: the flame is pale orange on top of a grey candle, before the candle is coloured and before Rendered view](../../assets/blender5.3/shots/candle-flame-coloured-solid-view.png)
 6. **Candle colour:** click **Candle** in the Outliner, so only the candle is outlined in orange. In the **Material** tab, click **New**.
 7. Click the **Base Color** box, choose the **Hex** tab and type `F4EFE6` (a warm, waxy white; click the code to copy it), then press **Enter**. Leave Emission alone: only the flame glows.
 8. Click the **Rendered** ![Rendered icon](../../assets/blender5.3/icon-shading-rendered.png) shading button, top right of the 3D Viewport. The flame glows orange on top of a whitish candle.

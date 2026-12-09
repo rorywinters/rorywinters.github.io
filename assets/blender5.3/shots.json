@@ -395,6 +395,18 @@
     ]
   },
   {
+    "file": "shots/candle-flame-coloured-solid-view.png",
+    "label": "Candle in Solid view after the flame gets its orange material: flame pale orange, candle still grey, no glow yet (glow shows only in Rendered view)",
+    "where": "3D Viewport, Solid shading",
+    "shows": "Flame Base Color FF8A1E seen in Solid view; candle has no material yet",
+    "version": "5.3",
+    "added": "2026-12-09",
+    "label_from": "rory-chat",
+    "used_in": [
+      "blender5.3/r00-candle-flame/"
+    ]
+  },
+  {
     "file": "shots/candle-three-bones-default-names.png",
     "label": "Candle flame with its three bones in Edit Mode, Names ticked, before renaming: Bone at the bottom, Bone.001 in the middle, Bone.002 at the top",
     "where": "3D Viewport, close on the flame",
