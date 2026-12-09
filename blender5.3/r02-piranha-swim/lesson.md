@@ -235,15 +235,57 @@ Tail | 19°
 ```
 
 7. Choose **Select → All** (Shortcut: A), then **Pose → Animation → Insert Keyframe** (Shortcut: I). Diamonds appear in the Timeline at frame 1.
-8. Do steps 5 to 7 again for frames **7**, **13**, **19** and **25**, with the numbers from this table (the same as **the swim** table on the first page):
+8. Do steps 5 to 7 again for frames **7**, **13**, **19** and **25**. Click a bar to open its numbers. (They're also in **the swim** table on the first page.)
 
-| Frame | Head | Body1 | Body2 | Body3 | Tail |
-| --- | --- | --- | --- | --- | --- |
-| 1 | 0° | -3° | -7° | 0° | 19° |
-| 7 | 2° | 2° | -4° | -14° | -11° |
-| 13 | 0° | 3° | 7° | 0° | -19° |
-| 19 | -2° | -2° | 4° | 14° | 11° |
-| 25 | 0° | -3° | -7° | 0° | 19° |
+@fold+ Frames 7 and 13
+**Frame 7:** type `7` in the frame box, set each bone's **Rotation Z**, then **Select → All** and **Pose → Animation → Insert Keyframe**.
+
+```panel
+Frame 7 · Rotation Z:
+Head | 2°
+Body1 | 2°
+Body2 | -4°
+Body3 | -14°
+Tail | -11°
+```
+
+**Frame 13:** type `13` in the frame box, set each bone's **Rotation Z**, then **Select → All** and **Pose → Animation → Insert Keyframe**.
+
+```panel
+Frame 13 · Rotation Z:
+Head | 0°
+Body1 | 3°
+Body2 | 7°
+Body3 | 0°
+Tail | -19°
+```
+@endfold
+
+@fold Frames 19 and 25
+**Frame 19:** type `19` in the frame box, set each bone's **Rotation Z**, then **Select → All** and **Pose → Animation → Insert Keyframe**.
+
+```panel
+Frame 19 · Rotation Z:
+Head | -2°
+Body1 | -2°
+Body2 | 4°
+Body3 | 14°
+Tail | 11°
+```
+
+**Frame 25:** type `25` in the frame box, set each bone's **Rotation Z**, then **Select → All** and **Pose → Animation → Insert Keyframe**.
+
+```panel
+Frame 25 · Rotation Z:
+Head | 0°
+Body1 | -3°
+Body2 | -7°
+Body3 | 0°
+Tail | 19°
+```
+
+> Frame 25 is the same as frame 1, so the swim loops.
+@endfold
 
 > **Pick the right one:** Seen from the top, the body should curve sideways like an S. If it bends up and down instead, you're using the wrong box: undo, and check you typed into **Rotation Z**.
 

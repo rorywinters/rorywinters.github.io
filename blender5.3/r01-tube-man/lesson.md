@@ -309,15 +309,55 @@ Arm1.R, Arm2.R Y | -40°
 ```
 
 8. Choose **Select → All** (Shortcut: A), then **Pose → Animation → Insert Keyframe** (Shortcut: I). Diamonds appear in the Timeline at frame 8.
-9. Do steps 5 to 8 again for frames **16**, **24** and **32**, with the numbers from this table (the same as **the dance** table on the first page):
+9. Do steps 5 to 8 again for frames **16**, **24** and **32**. Click a bar to open its numbers. (They're also in **the dance** table on the first page.)
 
-| Frame | Body1 to Body5 Rotation Y | Body1 to Body5 Rotation X | Arm1.L and Arm2.L Rotation Y | Arm1.R and Arm2.R Rotation Y |
-| --- | --- | --- | --- | --- |
-| 1 | 0° | 0° | 0° | 0° |
-| 8 | 12° | 4° | 20° | -40° |
-| 16 | -10° | -6° | -40° | 30° |
-| 24 | 6° | 8° | 35° | -20° |
-| 32 | 0° | 0° | 0° | 0° |
+@fold+ Frames 16 and 24
+**Frame 16:** type `16` in the frame box. Body bones, then arms, with **Alt+Enter**, then **Select → All** and **Pose → Animation → Insert Keyframe**.
+
+```panel
+Frame 16 (Body1 to Body5):
+Rotation X | -6°
+Rotation Y | -10°
+```
+
+```panel
+Frame 16 (arms):
+Arm1.L, Arm2.L Y | -40°
+Arm1.R, Arm2.R Y | 30°
+```
+
+**Frame 24:** type `24` in the frame box. Body bones, then arms, with **Alt+Enter**, then **Select → All** and **Pose → Animation → Insert Keyframe**.
+
+```panel
+Frame 24 (Body1 to Body5):
+Rotation X | 8°
+Rotation Y | 6°
+```
+
+```panel
+Frame 24 (arms):
+Arm1.L, Arm2.L Y | 35°
+Arm1.R, Arm2.R Y | -20°
+```
+@endfold
+
+@fold Frame 32
+**Frame 32:** type `32` in the frame box. Body bones, then arms, with **Alt+Enter**, then **Select → All** and **Pose → Animation → Insert Keyframe**.
+
+```panel
+Frame 32 (Body1 to Body5):
+Rotation X | 0°
+Rotation Y | 0°
+```
+
+```panel
+Frame 32 (arms):
+Arm1.L, Arm2.L Y | 0°
+Arm1.R, Arm2.R Y | 0°
+```
+
+> Frame 32 is all 0°, the same as frame 1, so the dance loops.
+@endfold
 
 - [ ] Five sets of diamonds in the Timeline at frames 1, 8, 16, 24 and 32
 - [ ] Click any bone: Rotation Z reads 0°, and the Arm bones' Rotation X reads 0° too
