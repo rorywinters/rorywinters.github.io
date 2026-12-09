@@ -174,9 +174,10 @@ Z | 0 m
 ```
 
 
-2. Click the **Item** tab ![Item tab](../../assets/blender5.3/icon-sidebar-item-tab-flat.png) again. Choose **Add → Single Bone** ![Single Bone icon: a white bone](../../assets/blender5.3/icon-add-single-bone.png). (Shortcut: Shift+A) A new bone stands straight up on the 3D Cursor, in front of the spider, with its name (**Bone**) beside it. It is already selected.
+2. **Add bone:** click the **Item** tab ![Item tab](../../assets/blender5.3/icon-sidebar-item-tab-flat.png) again. Choose **Add → Single Bone** ![Single Bone icon: a white bone](../../assets/blender5.3/icon-add-single-bone.png). (Shortcut: Shift+A) A new bone stands straight up on the 3D Cursor, in front of the spider, with its name (**Bone**) beside it. It is already selected.
    ![The Add menu in Edit Mode on an armature: Single Bone, Shortcut Shift A](../../assets/blender5.3/shots/add-single-bone.png)
-3. **Select the bone first:** click the middle of the new bone (not one of the balls at its ends), so the whole bone lights up. Then in the Item tab ![Item tab](../../assets/blender5.3/icon-sidebar-item-tab-flat.png), set its **Head** and **Tail**. The bone jumps from in front of the spider into the front-left leg, from the hip up to the knee.
+3. **Select bone:** click the middle of the new bone (not one of the balls at its ends), so the whole bone lights up.
+4. **Place bone:** in the Item tab ![Item tab](../../assets/blender5.3/icon-sidebar-item-tab-flat.png), set its **Head** and **Tail**. The bone jumps from in front of the spider into the front-left leg, from the hip up to the knee.
 
 ```panel
 Head:
@@ -192,16 +193,17 @@ Y | -0.54 m
 Z | 0.9 m
 ```
 
-4. Choose **Edit → Rename Active Item** (Shortcut: F2), type `Leg1.L` and press **Enter**.
+5. **Name bone:** choose **Edit → Rename Active Item** (Shortcut: F2), type `Leg1.L` and press **Enter**.
    ![Done: Leg1.L runs from the hip up to the knee of the front-left leg, beside the Body bone](../../assets/blender5.3/shots/spider-leg1-upper-bone.png)
 
 ### 3B · Leg 1, lower bone
 
-1. Click the **tail** of Leg1.L (the small ball at the knee). Only the ball lights up.
-2. Choose **Armature → Extrude**. (Shortcut: E) A new bone grows out of the knee and follows the mouse.
+1. **Select the tail:** click the **tail** of Leg1.L (the small ball at the knee). Only the ball lights up.
+2. **E (Extrude):** choose **Armature → Extrude**. (Shortcut: E) A new bone grows out of the knee and follows the mouse.
    ![The Armature menu in Edit Mode: Transform, Mirror, Snap, Bone Roll, Extrude (E), Extrude to Cursor, Duplicate, Fill Between Joints, Split, Separate Bones, Subdivide, Switch Direction, Symmetrize, Names, Parent, Bone Settings, Delete](../../assets/blender5.3/shots/armature-menu-edit-mode.png)
-3. Move the mouse a little, anywhere, and click. The new bone stays where you clicked. Its exact spot doesn't matter: you type it next.
-4. **Select the bone first:** click the middle of the new lower bone (not one of the balls at its ends), so the whole bone lights up. Then in the Item tab ![Item tab](../../assets/blender5.3/icon-sidebar-item-tab-flat.png), set only its **Tail**. The bone jumps to run from the knee down to the front-left foot.
+3. **Rough place tail:** move the mouse a little, anywhere, and click. The new bone stays where you clicked. Its exact spot doesn't matter: you type it next.
+4. **Select bone:** click the middle of the new lower bone (not one of the balls at its ends), so the whole bone lights up.
+5. **Adjust tail:** in the Item tab ![Item tab](../../assets/blender5.3/icon-sidebar-item-tab-flat.png), set only its **Tail**. The bone jumps to run from the knee down to the front-left foot.
 
 ```panel
 Tail:
@@ -210,17 +212,21 @@ Y | -1.07 m
 Z | 0 m
 ```
 
-5. Choose **Edit → Rename Active Item** (Shortcut: F2), type `Shin1.L` and press **Enter**.
+6. **Name bone:** choose **Edit → Rename Active Item** (Shortcut: F2), type `Shin1.L` and press **Enter**.
    ![Done: two bones in the front-left leg, Leg1.L from hip to knee and Shin1.L from knee to foot](../../assets/blender5.3/shots/spider-leg1-upper-and-lower-bones.png)
 
 - [ ] Two bones run through the front-left leg: Leg1.L from hip to knee, Shin1.L from knee to foot
 
 ### 3C · Legs 2, 3 and 4
 
-Do **3A** (from step 2: the cursor stays where you put it) and **3B** again for each leg, with these numbers. Each new bone appears in front of the spider, then jumps into its leg when you type its Head and Tail. Name the bones as shown.
+Each leg uses the same steps as Leg 1, with its own numbers. The 3D Cursor stays where you put it, so each new bone appears in front of the spider, then jumps into its leg when you type its Head and Tail. Open each leg's bar in turn.
 
 @fold+ Leg 2 · Leg2.L and Shin2.L
-**Leg2.L** (3A steps 2 to 4): type its Head and Tail, then rename it `Leg2.L`. **Shin2.L** (3B): extrude from the knee, type its Tail, then rename it `Shin2.L`.
+**Upper bone, Leg2.L**
+
+1. **Add bone:** choose **Add → Single Bone** ![Single Bone icon: a white bone](../../assets/blender5.3/icon-add-single-bone.png). (Shortcut: Shift+A) A new bone stands straight up on the 3D Cursor, in front of the spider.
+2. **Select bone:** click the middle of the new bone (not one of the balls at its ends), so the whole bone lights up.
+3. **Place bone:** in the Item tab ![Item tab](../../assets/blender5.3/icon-sidebar-item-tab-flat.png), set its **Head** and **Tail**. The bone jumps into leg 2, from the hip up to the knee.
 
 ```panel
 Leg2.L Head:
@@ -236,16 +242,34 @@ Y | -0.22 m
 Z | 0.9 m
 ```
 
+4. **Name bone:** choose **Edit → Rename Active Item** (Shortcut: F2), type `Leg2.L` and press **Enter**.
+
+**Lower bone, Shin2.L**
+
+5. **Select the tail:** click the **tail** of Leg2.L (the small ball at the knee). Only the ball lights up.
+6. **E (Extrude):** choose **Armature → Extrude**. (Shortcut: E) A new bone grows out of the knee and follows the mouse.
+7. **Rough place tail:** move the mouse a little, anywhere, and click. Its exact spot doesn't matter: you type it next.
+8. **Select bone:** click the middle of the new lower bone, so the whole bone lights up.
+9. **Adjust tail:** in the Item tab ![Item tab](../../assets/blender5.3/icon-sidebar-item-tab-flat.png), set only its **Tail**. The bone jumps to run from the knee down to the foot.
+
 ```panel
 Shin2.L Tail:
 X | 1.33 m
 Y | -0.43 m
 Z | 0 m
 ```
+
+10. **Name bone:** choose **Edit → Rename Active Item** (Shortcut: F2), type `Shin2.L` and press **Enter**.
+
+- [ ] Two bones run through leg 2: Leg2.L from hip to knee, Shin2.L from knee to foot
 @endfold
 
 @fold Leg 3 · Leg3.L and Shin3.L
-**Leg3.L** (3A steps 2 to 4): type its Head and Tail, then rename it `Leg3.L`. **Shin3.L** (3B): extrude from the knee, type its Tail, then rename it `Shin3.L`.
+**Upper bone, Leg3.L**
+
+1. **Add bone:** choose **Add → Single Bone** ![Single Bone icon: a white bone](../../assets/blender5.3/icon-add-single-bone.png). (Shortcut: Shift+A) A new bone stands straight up on the 3D Cursor, in front of the spider.
+2. **Select bone:** click the middle of the new bone (not one of the balls at its ends), so the whole bone lights up.
+3. **Place bone:** in the Item tab ![Item tab](../../assets/blender5.3/icon-sidebar-item-tab-flat.png), set its **Head** and **Tail**. The bone jumps into leg 3, from the hip up to the knee.
 
 ```panel
 Leg3.L Head:
@@ -261,16 +285,34 @@ Y | 0.22 m
 Z | 0.9 m
 ```
 
+4. **Name bone:** choose **Edit → Rename Active Item** (Shortcut: F2), type `Leg3.L` and press **Enter**.
+
+**Lower bone, Shin3.L**
+
+5. **Select the tail:** click the **tail** of Leg3.L (the small ball at the knee). Only the ball lights up.
+6. **E (Extrude):** choose **Armature → Extrude**. (Shortcut: E) A new bone grows out of the knee and follows the mouse.
+7. **Rough place tail:** move the mouse a little, anywhere, and click. Its exact spot doesn't matter: you type it next.
+8. **Select bone:** click the middle of the new lower bone, so the whole bone lights up.
+9. **Adjust tail:** in the Item tab ![Item tab](../../assets/blender5.3/icon-sidebar-item-tab-flat.png), set only its **Tail**. The bone jumps to run from the knee down to the foot.
+
 ```panel
 Shin3.L Tail:
 X | 1.33 m
 Y | 0.43 m
 Z | 0 m
 ```
+
+10. **Name bone:** choose **Edit → Rename Active Item** (Shortcut: F2), type `Shin3.L` and press **Enter**.
+
+- [ ] Two bones run through leg 3: Leg3.L from hip to knee, Shin3.L from knee to foot
 @endfold
 
 @fold Leg 4 · Leg4.L and Shin4.L
-**Leg4.L** (3A steps 2 to 4): type its Head and Tail, then rename it `Leg4.L`. **Shin4.L** (3B): extrude from the knee, type its Tail, then rename it `Shin4.L`.
+**Upper bone, Leg4.L**
+
+1. **Add bone:** choose **Add → Single Bone** ![Single Bone icon: a white bone](../../assets/blender5.3/icon-add-single-bone.png). (Shortcut: Shift+A) A new bone stands straight up on the 3D Cursor, in front of the spider.
+2. **Select bone:** click the middle of the new bone (not one of the balls at its ends), so the whole bone lights up.
+3. **Place bone:** in the Item tab ![Item tab](../../assets/blender5.3/icon-sidebar-item-tab-flat.png), set its **Head** and **Tail**. The bone jumps into leg 4, from the hip up to the knee.
 
 ```panel
 Leg4.L Head:
@@ -286,12 +328,26 @@ Y | 0.54 m
 Z | 0.9 m
 ```
 
+4. **Name bone:** choose **Edit → Rename Active Item** (Shortcut: F2), type `Leg4.L` and press **Enter**.
+
+**Lower bone, Shin4.L**
+
+5. **Select the tail:** click the **tail** of Leg4.L (the small ball at the knee). Only the ball lights up.
+6. **E (Extrude):** choose **Armature → Extrude**. (Shortcut: E) A new bone grows out of the knee and follows the mouse.
+7. **Rough place tail:** move the mouse a little, anywhere, and click. Its exact spot doesn't matter: you type it next.
+8. **Select bone:** click the middle of the new lower bone, so the whole bone lights up.
+9. **Adjust tail:** in the Item tab ![Item tab](../../assets/blender5.3/icon-sidebar-item-tab-flat.png), set only its **Tail**. The bone jumps to run from the knee down to the foot.
+
 ```panel
 Shin4.L Tail:
 X | 0.9 m
 Y | 1.07 m
 Z | 0 m
 ```
+
+10. **Name bone:** choose **Edit → Rename Active Item** (Shortcut: F2), type `Shin4.L` and press **Enter**.
+
+- [ ] Two bones run through leg 4: Leg4.L from hip to knee, Shin4.L from knee to foot
 @endfold
 
 
