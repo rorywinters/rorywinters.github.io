@@ -1,8 +1,11 @@
 // ==========================================================
-//  MOTOCROSS - THE DIRT BIKE AND RIDER - V1
+//  MOTOCROSS - THE DIRT BIKE AND RIDER - V2  (script #1 of this file, V2 Dec 8 2026)
+//  V2 (Rory, Dec 8 2026: make it look like the Canva banner, "I kind of like the purple"):
+//   purple tank, fenders and fork guards; black plates with white 17s; teal jersey with an outlined white 17;
+//   purple gloves; black pants with purple knee pads; white boots with black soles; teal goggles.
 //  A stripped-down practice dirt bike: no lights, no turn signals, no mirrors.
 //  Knobby tyres, long forks, high front fender, tall flat seat, number plates (#17).
-//  Original design: white plastics, purple shrouds and plates, no brand names or logos.
+//  Original design: purple plastics, black number plates, no brand names or logos.
 //  makeDirtBike(THREE) -> { root, yaw, pitch, roll, steer, rider, anchors, set(state) }
 //   root.position = the ground contact point (world). yaw.rotation.y = heading,
 //   pitch.rotation.x = -nose-up angle, roll.rotation.z = lean (+ = right).
@@ -16,7 +19,8 @@ export function makeDirtBike(THREE, opts = {}) {
     white: M(0xf4f4f2), purple: M(opts.color || 0x6d28d9),   // mx-29: opts.color / opts.jersey colour other riders' bikes (race with friends)
     yellow: M(0xffd23a), black: M(0x1b1b1d), tyre: M(0x232323), rim: M(0x2b2f36),
     silver: M(0xb9c0c8), gold: M(0xd4a017), seat: M(0x26272b), pipe: M(0x9da3aa), spring: M(0xe0b000),
-    jersey: M(opts.jersey || 0x0f8b8d), jersey2: M(0xf4f4f2), pants: M(0x34383f), boot: M(0xe9e9e9), glove: M(0x1d1d1f), helmet: M(0xf4f4f2), goggle: M(0x2a3a4a),
+    jersey: M(opts.jersey || 0x17a99e), jersey2: M(0xf4f4f2), pants: M(0x1c1c22), boot: M(0xf0f0ee), glove: M(opts.color || 0x6d28d9), helmet: M(0xf4f4f2), goggle: M(0x22c8c8),
+    sole: M(0x141416),
   };
   const root = new THREE.Group(), yaw = new THREE.Group(), pitch = new THREE.Group(), roll = new THREE.Group();
   root.add(yaw); yaw.add(pitch); pitch.add(roll);
@@ -68,20 +72,22 @@ export function makeDirtBike(THREE, opts = {}) {
   cylBetween([-0.1, 0.48, 0.3], [-0.14, 0.6, -0.15], 0.028, MAT.pipe);
   cylBetween([-0.14, 0.62, -0.15], [-0.15, 0.86, -0.72], 0.055, MAT.silver, roll, 12);
   // tank, shrouds, seat, rear fender, side number plates
-  const tank = new THREE.Mesh(new THREE.SphereGeometry(0.17, 14, 10), MAT.white); tank.scale.set(1.1, 0.75, 1.5); tank.position.set(0, 1.0, 0.18); roll.add(tank);
+  const tank = new THREE.Mesh(new THREE.SphereGeometry(0.17, 14, 10), MAT.purple); tank.scale.set(1.1, 0.75, 1.5); tank.position.set(0, 1.0, 0.18); roll.add(tank);
   for (const sx of [-1, 1]) {
     const sh = box(0.03, 0.26, 0.34, sx * 0.16, 0.94, 0.3, MAT.purple); sh.rotation.y = sx * -0.25; sh.rotation.x = -0.25;
     box(0.035, 0.2, 0.26, sx * 0.135, 0.9, 0.31, MAT.black);                   // radiator
   }
   const seat = box(0.2, 0.08, 0.82, 0, 1.03, -0.27, MAT.seat); seat.rotation.x = -0.05;
-  const rf = box(0.22, 0.025, 0.55, 0, 1.0, -0.82, MAT.white); rf.rotation.x = 0.28;
+  const rf = box(0.22, 0.025, 0.55, 0, 1.0, -0.82, MAT.purple); rf.rotation.x = 0.28;
   // number texture
-  function numTex(bg, fg) {
+  function numTex(bg, fg, outline) {
     const c = document.createElement('canvas'); c.width = 128; c.height = 112; const g = c.getContext('2d');
-    g.fillStyle = bg; g.fillRect(0, 0, 128, 112); g.fillStyle = fg; g.font = '900 86px system-ui, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(NUM, 64, 60);
+    g.fillStyle = bg; g.fillRect(0, 0, 128, 112); g.font = '900 86px system-ui, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    if (outline) { g.strokeStyle = outline; g.lineWidth = 10; g.lineJoin = 'round'; g.strokeText(NUM, 64, 60); }
+    g.fillStyle = fg; g.fillText(NUM, 64, 60);
     const t = new THREE.CanvasTexture(c); if ('colorSpace' in t) t.colorSpace = THREE.SRGBColorSpace; return t;
   }
-  const sideTex = numTex('#6d28d9', '#ffd23a');
+  const sideTex = numTex('#141416', '#ffffff');
   for (const sx of [-1, 1]) {
     const p = new THREE.Mesh(new THREE.PlaneGeometry(0.34, 0.26), new THREE.MeshLambertMaterial({ map: sideTex, side: THREE.DoubleSide }));
     p.position.set(sx * 0.125, 0.88, -0.6); p.rotation.y = sx * Math.PI / 2; if (sx < 0) p.scale.x = -1; roll.add(p);
@@ -98,12 +104,13 @@ export function makeDirtBike(THREE, opts = {}) {
   for (const sx of [-1, 1]) {
     cylBetween([sx * 0.08, 0.05, 0], [sx * 0.08, -0.42, 0], 0.032, MAT.gold, steer);      // upper tubes
     cylBetween([sx * 0.08, -0.4, 0], [sx * 0.08, -FORK, 0], 0.026, MAT.black, steer);     // lowers
+    box(0.035, 0.26, 0.07, sx * 0.105, -0.56, 0.02, MAT.purple, steer);                     // V2: purple fork guards
   }
   box(0.24, 0.05, 0.1, 0, 0.02, 0, MAT.silver, steer); box(0.24, 0.05, 0.1, 0, -0.17, 0, MAT.silver, steer);   // triple clamps
   const frontW = new THREE.Group(); frontW.position.set(0, -FORK, 0); frontW.rotation.x = 0.42; steer.add(frontW);
   const front = wheel(RF, frontW, 0, 0, 0);
-  const ff = box(0.17, 0.025, 0.62, 0, -0.22, 0.1, MAT.white, steer); ff.rotation.x = 0.42 + 0.1;   // high front fender
-  const plateTex = numTex('#6d28d9', '#ffd23a');
+  const ff = box(0.17, 0.025, 0.62, 0, -0.22, 0.1, MAT.purple, steer); ff.rotation.x = 0.42 + 0.1;   // high front fender
+  const plateTex = numTex('#141416', '#ffffff');
   const plate = new THREE.Mesh(new THREE.PlaneGeometry(0.28, 0.25), new THREE.MeshLambertMaterial({ map: plateTex, side: THREE.DoubleSide }));
   plate.position.set(0, -0.05, 0.13); plate.rotation.x = 0.42 - 0.2; steer.add(plate);
   anchor('plate', 0, -0.05, 0.14, steer);
@@ -127,7 +134,7 @@ export function makeDirtBike(THREE, opts = {}) {
   const rider = new THREE.Group(); roll.add(rider);
   const R = {};
   R.torso = box(0.36, 0.48, 0.22, 0, 0, 0, MAT.jersey, rider);
-  const numBack = new THREE.Mesh(new THREE.PlaneGeometry(0.22, 0.2), new THREE.MeshLambertMaterial({ map: numTex('#0f8b8d', '#ffffff') }));
+  const numBack = new THREE.Mesh(new THREE.PlaneGeometry(0.22, 0.2), new THREE.MeshLambertMaterial({ map: numTex('#' + MAT.jersey.color.getHexString(), '#ffffff', '#111111') }));
   numBack.position.set(0, 0.05, -0.112); numBack.rotation.y = Math.PI; R.torso.add(numBack);
   R.helmet = new THREE.Mesh(new THREE.SphereGeometry(0.15, 16, 12), MAT.helmet); rider.add(R.helmet);
   const chin = box(0.16, 0.1, 0.12, 0, -0.07, 0.1, MAT.purple, R.helmet); void chin;
@@ -141,6 +148,9 @@ export function makeDirtBike(THREE, opts = {}) {
   // mx-11: elbows and shoulders (round joints so the arm reads as upper arm + forearm), white cuff stripe at the wrist
   const joint = (r, m) => { const o = new THREE.Mesh(new THREE.SphereGeometry(r, 10, 8), m); rider.add(o); return o; };
   R.elbL = joint(0.055, MAT.jersey); R.elbR = joint(0.055, MAT.jersey); R.shL = joint(0.065, MAT.jersey); R.shR = joint(0.065, MAT.jersey);
+  // V2: purple knee pads and black boot soles, like the banner rider
+  R.kneeL = joint(0.08, MAT.purple); R.kneeR = joint(0.08, MAT.purple);
+  R.soleL = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.05, 0.24), MAT.sole); rider.add(R.soleL); R.soleR = R.soleL.clone(); rider.add(R.soleR);
   R.cuffL = new THREE.Mesh(new THREE.CylinderGeometry(0.053, 0.053, 0.05, 10), MAT.jersey2); rider.add(R.cuffL); R.cuffR = R.cuffL.clone(); rider.add(R.cuffR);
   const tmpQ = new THREE.Quaternion(), tmpQ2 = new THREE.Quaternion();
   const UP = new THREE.Vector3(0, 1, 0), tmpA = new THREE.Vector3(), tmpB = new THREE.Vector3();
@@ -170,6 +180,7 @@ export function makeDirtBike(THREE, opts = {}) {
       if (out > 0) F.lerp(v3(sx * 0.62, 0.16, 0.42), out);                   // leg out to the side and forward, boot near the ground
       const K = Hp.clone().lerp(F, 0.5).add(v3(sx * 0.1, 0.02, 0.22 - 0.08 * st));
       place(R.parts[sx > 0 ? 'thL' : 'thR'], Hp, K); place(R.parts[sx > 0 ? 'shL' : 'shR'], K, F);
+      (sx > 0 ? R.kneeL : R.kneeR).position.copy(K).add(v3(0, 0, 0.03)); (sx > 0 ? R.soleL : R.soleR).position.copy(F).add(v3(0, -0.04, 0.05));
       const sfx = sx > 0 ? 'L' : 'R'; JL['sh' + sfx] = S.clone(); JL['el' + sfx] = E.clone(); JL['ha' + sfx] = G.clone(); JL['hip' + sfx] = Hp.clone(); JL['kn' + sfx] = K.clone(); JL['ft' + sfx] = F.clone();
     }
   }

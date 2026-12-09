@@ -21,7 +21,7 @@
 // ==========================================================
 import * as THREE from 'three';
 import { buildDirtTrack } from './dirt-track.js?v=10';
-import { makeDirtBike } from './bike.js?v=10';
+import { makeDirtBike } from './bike.js?v=11';
 import { makeRagdoll } from './ragdoll.js?v=1';
 
 const $ = (id) => document.getElementById(id);
