@@ -92,7 +92,7 @@ Part 4 · Dance
 4B · Loop | End 31 · Play · eye next to Armature hides the bones
 Extra · Finished early? (optional)
 Keep dancing | End 96 · Pose Mode · Select → All · Dope Sheet · Select → All · Key → Duplicate 31 (3 times)
-Eyes | 2 UV Spheres · Dim 0.12 first · then Loc ±0.12 · −0.28 · 4.6 · black 000000 · Pose Mode · click Body5 · Object Mode · eyes, then Armature · Object → Parent → Bone
+Eyes | 2 UV Spheres · Dim 0.12 first · then Loc ±0.12 · −0.28 · 4.6 · black 000000 · click Eye.L · Object Constraints tab · Add Object Constraint → Child Of · Target Armature · Bone Body5 · Set Inverse if it jumped · same for Eye.R
 Colour | Material Tube · orange FF6A00
 ```
 
@@ -389,8 +389,8 @@ The dance you keyed only runs from frame 1 to 32. To keep it going for 96 frames
    - **Make the bottom area taller first.** Hover over the line between the 3D Viewport and the Timeline until the pointer turns into a double arrow, then drag it up about a third of the screen. There's now room for a row per bone.
    - **Find the Editor Type button.** It's the very first button at the **far left of the Timeline's header** (the strip with **View**, **Marker**, **Playback** and the play buttons). It shows a small clock with a tiny down arrow beside it: ![Editor Type button: a small clock with a down arrow](../../assets/blender5.3/icon-editor-type-timeline.png)
    - **Click it.** A big menu opens above it, with columns headed **General**, **Animation**, **Scripting** and **Data**. **Timeline** is highlighted in blue under Animation, because that's the editor you're in now.
-   - Under **Animation**, click **Dope Sheet** ![Dope Sheet icon: diamonds](../../assets/blender5.3/icon-editor-dope-sheet.png), the first item, just above Timeline. The header changes: after the diamond button there's a **Dope Sheet** menu, then **View**, **Select**, **Marker**, **Channel** and **Key**, and **Playback** moves down to its own strip. A row of diamonds shows one diamond for each frame you keyed.
-   - **Can't see the diamonds?** The bones must still be selected in **Pose Mode** in the 3D Viewport (step above). Hover over the Dope Sheet and choose **View → Frame All** (Shortcut: Home) to bring them into view.
+   - Under **Animation**, click **Dope Sheet** ![Dope Sheet icon: diamonds](../../assets/blender5.3/icon-editor-dope-sheet.png), the first item, just above Timeline. The header changes: after the diamond button there's a **Dope Sheet** ![Dope Sheet icon: diamonds](../../assets/blender5.3/icon-editor-dope-sheet.png) menu, then **View**, **Select**, **Marker**, **Channel** and **Key**, and **Playback** moves down to its own strip. A row of diamonds shows one diamond for each frame you keyed.
+   - **Can't see the diamonds?** The bones must still be selected in **Pose Mode** ![Pose Mode icon](../../assets/blender5.3/svg/icon-mode-pose.svg) in the 3D Viewport (step above). Hover over the Dope Sheet and choose **View → Frame All** (Shortcut: Home) to bring them into view.
    ![The Editor Type menu opened from the Timeline: columns General, Animation (Dope Sheet, Timeline, Graph Editor, Drivers, Nonlinear Animation), Scripting and Data. Timeline is highlighted; Dope Sheet is just above it](../../assets/blender5.3/shots/editor-type-menu-timeline.png)
    ![The Dope Sheet open at the bottom: its header shows the diamond Editor Type button, a Dope Sheet menu, then View, Select, Marker, Channel, Key. A row of diamonds sits at frames 1, 7, 13, 19 and 25](../../assets/blender5.3/shots/dope-sheet-open-piranha-keys.png)
 4. With the mouse over the Dope Sheet, use the Dope Sheet's own **Select → All** (Shortcut: A), not the 3D Viewport's. Every diamond turns orange.
@@ -405,7 +405,7 @@ Copy 3 | Shift+D · move the mouse · 31 · Enter
 ```
 
 7. Click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg): it dances for all 96 frames without stopping. Keys past frame 96 never play, so leave them.
-8. **Get the Timeline back:** click the **Editor Type** button again (far left of the header, now showing the Dope Sheet's diamond icon ![Dope Sheet icon: diamonds](../../assets/blender5.3/icon-editor-dope-sheet.png)), and under **Animation** choose **Timeline** ![Timeline icon](../../assets/blender5.3/icon-editor-timeline.png). The frame numbers and **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg) button come back. Drag the line back down if you like.
+8. **Get the Timeline back:** click the **Editor Type** ![Editor Type button: a small clock with a down arrow](../../assets/blender5.3/icon-editor-type-timeline.png) button again (far left of the header, now showing the Dope Sheet's diamond icon ![Dope Sheet icon: diamonds](../../assets/blender5.3/icon-editor-dope-sheet.png)), and under **Animation** choose **Timeline** ![Timeline icon](../../assets/blender5.3/icon-editor-timeline.png). The frame numbers and **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg) button come back. Drag the line back down if you like.
 
 - [ ] The diamonds in the Dope Sheet run to frame 125
 - [ ] It dances for all 96 frames without stopping
@@ -414,7 +414,7 @@ Copy 3 | Shift+D · move the mouse · 31 · Enter
 
 Two small black spheres for eyes near the top, fixed to the **Body5** bone so they flop with his head.
 
-1. **Show the bones again:** the bones are hidden from the end of the lesson. Click the eye ![Eye icon](../../assets/blender5.3/icon-hide-in-viewport.png) next to **Armature** in the Outliner, so the bones come back. You can't click or pose a hidden armature. **Timeline back?** If the bottom area still shows the Dope Sheet (the diamond button ![Dope Sheet icon: diamonds](../../assets/blender5.3/icon-editor-dope-sheet.png) at its far left), click that button and under **Animation** choose **Timeline** ![Timeline icon](../../assets/blender5.3/icon-editor-timeline.png), so you have the frame box and **Play**. **Start in Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) at frame `1`.
+1. **Show the bones again:** the bones are hidden from the end of the lesson. Click the eye ![Eye icon](../../assets/blender5.3/icon-hide-in-viewport.png) next to **Armature** in the Outliner, so the bones come back. You can't click or pose a hidden armature. **Timeline back?** If the bottom area still shows the Dope Sheet (the diamond button ![Dope Sheet icon: diamonds](../../assets/blender5.3/icon-editor-dope-sheet.png) at its far left), click that button and under **Animation** choose **Timeline** ![Timeline icon](../../assets/blender5.3/icon-editor-timeline.png), so you have the frame box and **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg). **Start in Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) at frame `1`.
 2. **Left eye:** choose **Add → Mesh** ![Mesh icon](../../assets/blender5.3/svg/icon-add-mesh.svg) **→ UV Sphere** ![UV Sphere icon](../../assets/blender5.3/svg/icon-mesh-uv-sphere.svg). (Shortcut: Shift+A)
 3. In the Item tab ![Item tab](../../assets/blender5.3/icon-sidebar-item-tab-flat.png), set **Dimensions** first, then **Location**. The big sphere shrinks to a small ball at the bottom of the tube, then jumps up to the front near the top, half sticking out. (Shrink it first: while it's big you can't see where it lands.)
 
@@ -451,7 +451,7 @@ Z | 4.6 m
 ```
 
 7. **Object → Shade Smooth**, rename it `Eye.R`, and in the **Material** tab pick **Eye** from the material list (the sphere icon beside **New**).
-8. **Watch first:** click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg). He dances, but the eyes stay where they are, floating in the air while his head flops away from them. They aren't joined to anything yet. Click **Play** again to stop, and type `1` in the frame box.
+8. **Watch first:** click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg). He dances, but the eyes stay where they are, floating in the air while his head flops away from them. They aren't joined to anything yet. Click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg) again to stop, and type `1` in the frame box.
 
 - [ ] When it plays, the eyes stay still while his head flops away from them
 
@@ -459,16 +459,27 @@ Z | 4.6 m
 
 > **Frame 1 first:** check the frame box says `1` before you fix the eyes. At frame 1 every bone is at 0° and he is standing straight, which is where you placed the eyes. Fixed at any other frame, they join a turned **Body5** and sit crooked from then on.
 
-9. **Pick the bone first:** click **Armature** in the Outliner, open the **Mode** menu and choose **Pose Mode** ![Pose Mode icon](../../assets/blender5.3/svg/icon-mode-pose.svg). (Shortcut: Ctrl+Tab) Click the **Body5** bone (the top one) so it lights up blue. Blender remembers it as the armature's active bone.
-10. Open the **Mode** menu and choose **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg). (Shortcut: Ctrl+Tab)
-11. Click **Eye.L** in the Outliner, hold **Ctrl** and click **Eye.R**, then hold **Ctrl** and click **Armature**. Armature is last, so it is the active one (lighter highlight).
-12. Choose **Object → Parent → Bone**. (Shortcut: Ctrl+P → Bone) In the Outliner, Eye.L and Eye.R now sit under Armature.
-13. Click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg). The eyes flop along with his head.
+9. **Left eye first:** in **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg), click **Eye.L** in the Outliner, so only it is outlined in orange.
+10. Click the **Object Constraints** tab ![Object Constraints tab](../../assets/blender5.3/icon-tab-constraints.png) in the Properties editor (the column of tabs on the right side, just below the **Physics** tab). It shows an **Add Object Constraint** button and nothing else.
+11. Click **Add Object Constraint** and, in the **Relationship** column, choose **Child Of**. A **Child Of** panel appears with an empty **Target** box. The eye doesn't move yet.
+12. Click the **Target** box and choose **Armature**. A new **Bone** box appears under it.
+13. Click the **Bone** box and choose **Body5** (the top bone).
+14. **Look at the eye.** If it jumped away from the head, click **Set Inverse** in the Child Of panel: it pops back to where you placed it. If it didn't move, leave it.
 
-> **Pick the right one:** choose **Bone**, not **Object** or **With Automatic Weights**. **Bone** fixes each eye to the bone you picked in Pose Mode, so it stays round and rides along. If **Bone** isn't in the menu, the Armature wasn't clicked last: click the eyes and Armature again, Armature last.
+| Child Of | Value |
+| --- | --- |
+| Target | Armature |
+| Bone | Body5 |
 
-- [ ] Two black eyes near the top, on the front, one each side
-- [ ] The eyes flop with his head when he dances
+All the other Child Of settings stay at their defaults.
+
+15. **Right eye:** click **Eye.R** in the Outliner and do steps 10 to 14 again, with the same **Target** and **Bone**.
+16. Click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg). The eyes flop along with his head. Click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg) again to stop.
+
+> **Pick the right one:** in the **Add Object Constraint** list, **Child Of** is in the **Relationship** column, next to **Copy Location** and **Follow Path**. Don't use **Copy Location**: the eye would jump to the bone and stop turning with it. Check the panel title says **Child Of** and has a **Set Inverse** button.
+
+- [ ] Each eye shows a **Child Of** panel with **Target** Armature and **Bone** Body5
+- [ ] The eyes stay on the head as it plays
 
 ### Colour
 
@@ -497,6 +508,7 @@ Add frames in between with bigger angles: a real tube man is wild. Key them the 
 | The dance jumps at the end | **End** must be `31`, one less than the last keyframe (32). |
 | With End at 96, he stops after frame 32 | The dance keys only go to 32. Copy them forward in the Dope Sheet (**Extra · Keep dancing**, steps 2 to 6). |
 | You can't click the Armature, or Pose Mode won't come on | The Armature is hidden (you hid it to watch the tube man). Click the eye ![Eye icon](../../assets/blender5.3/icon-hide-in-viewport.png) next to **Armature** in the Outliner. |
-| The eyes are crooked or in the wrong place when it plays | They were fixed at a frame other than 1. Click each eye, **Object → Parent → Clear Parent** (Shortcut: Alt+P), type `1` in the frame box, set their **Location** again, and fix them to **Body5** again. |
+| The eyes are crooked or in the wrong place when it plays | They were fixed at a frame other than 1, or **Set Inverse** was missed. Type `1` in the frame box, click each eye, and in its **Child Of** panel click **Set Inverse**. |
+| An eye jumps far away when you pick the Bone | Normal. Click **Set Inverse** in the Child Of panel and it pops back. |
 
 Blender interface icons: © Blender Foundation and contributors, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).

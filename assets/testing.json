@@ -1,17 +1,17 @@
 [
   {
+    "id": "eyes-childof-dec9",
+    "date": "Dec 9",
+    "title": "Piranha and Tube Man Extra: Eyes, rewritten with a Child Of constraint (Object Constraints tab → Add Object Constraint → Child Of → Target Armature, Bone Head / Body5, Set Inverse if it jumps)",
+    "url": "/blender5.3/r02-piranha-swim/",
+    "note": "Check: is Child Of under Relationship? Does the Bone box appear after Target = Armature? Does the eye jump when you pick the bone, and does Set Inverse put it back? Do the eyes swing with the head on Play?"
+  },
+  {
     "id": "rig-extras-dec9b",
     "date": "Dec 9",
     "title": "Extras: Candle Keep swaying and Tube Man Keep dancing (copy to 96 frames); Tube Man eyes and colour step by step; Piranha colour step by step (X-Ray box select for the belly)",
     "url": "/blender5.3/r02-piranha-swim/",
     "note": "Check the copy lengths (candle 35, tube man 31) give a smooth loop, the Toggle X-Ray button and Select Box tool, and that the belly box catches both sides."
-  },
-  {
-    "id": "piranha-eyes-dec9",
-    "date": "Dec 9",
-    "title": "Piranha and Tube Man Extra: Eyes. Bone picked in Pose Mode, then Object Mode → eyes, Ctrl-click Armature → Object → Parent → Bone",
-    "url": "/blender5.3/r02-piranha-swim/",
-    "note": "Check: does Object → Parent show Bone when the Armature is active (clicked last)? Do the eyes join the bone you clicked in Pose Mode (Head / Body5) and swing with it?"
   },
   {
     "id": "piranha-swim-forward-dec9",
