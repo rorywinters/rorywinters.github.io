@@ -169,6 +169,29 @@
         ['Undo a mistake', 'Ctrl+Z']
       ]
     },
+    'maya': {
+      label: '🧭 Maya: Navigate',
+      title: 'Moving around in Maya',
+      intro: 'Maya moves the view by holding <b>Alt</b> and a mouse button. Let go of Alt and the mouse selects things again. Move the mouse over the viewport (the big middle area) first. Y is up in Maya, not Z like Blender.',
+      rows: [
+        ['Turn the view around (tumble)', 'Hold <b>Alt</b> and the <b>left</b> mouse button, then drag. Or drag the <b>ViewCube</b> at the top right.'],
+        ['Slide the view (track)', 'Hold <b>Alt</b> and the <b>middle</b> mouse button (press the wheel down), then drag'],
+        ['Zoom in and out (dolly)', 'Roll the mouse wheel. Or hold <b>Alt</b> and the <b>right</b> mouse button, then drag.'],
+        ['Look straight from the top, front or side', 'Click a face of the <b>ViewCube</b> (top right). Or in the viewport\'s own menus: <b>Panels → Orthographic → top / front / side</b>.'],
+        ['Back to the 3D view', '<b>Panels → Perspective → persp</b>. Or click a corner of the ViewCube.'],
+        ['One view or four views', 'Tap the <b>Spacebar</b> with the mouse over a view'],
+        ['Zoom to the selected object', '<b>View → Frame Selection</b> (Shortcut: F)'],
+        ['Lost? See everything', '<b>View → Frame All</b> (Shortcut: A). Or click the little house <b>Home</b> by the ViewCube.'],
+        ['Select', 'Click an object. Drag a box around several. Hold <b>Shift</b> and click to add more.'],
+        ['Select, Move, Rotate, Scale', 'Toolbox on the left: <b>Select</b> · <b>Move</b> · <b>Rotate</b> · <b>Scale</b> (Shortcut: Q, W, E, R, the same keys as Unreal)'],
+        ['Pick vertices, edges or faces', 'Hold the <b>right</b> mouse button on the object and choose <b>Vertex</b>, <b>Edge</b>, <b>Face</b> or <b>Object Mode</b>. This is like Edit Mode in Blender.'],
+        ['Type exact sizes and positions', 'The <b>Channel Box</b> on the right. If it is gone: <b>Windows → General Editors → Channel Box / Layer Editor</b>.'],
+        ['Solid, wireframe or textured', '<b>Shading</b> menu at the top of the viewport (Shortcut: 4 wireframe, 5 solid, 6 textured)'],
+        ['Model looks round and blobby', 'You pressed <b>3</b> (smooth preview). Click the model and press <b>1</b> to go back.'],
+        ['Play the animation', 'The <b>Play</b> button at the bottom right, by the Time Slider (Shortcut: Alt+V)'],
+        ['Undo a mistake', '<b>Edit → Undo</b> (Shortcut: Ctrl+Z)']
+      ]
+    },
     'fusion': {
       label: '🧭 Fusion: Navigate',
       title: 'Moving around in Fusion',
@@ -205,6 +228,8 @@
     { name: /scratch/i, top: ['scratch'], parts: [['scratch', ANY]] },
     { name: /construct/i, top: ['construct3'], parts: [['construct3', /layout|event sheet|preview|project bar|properties bar/i]] },
     { name: /piskel/i, top: ['piskel'], parts: [['piskel', ANY]] },
+    { name: /\bmaya\b/i, top: ['maya'], parts: [
+      ['maya', /viewport|tumble|orbit|zoom|look around|viewcube|frame|channel box|edge loop|vertex|\bedge\b|\bface\b|move tool|rotate tool|scale tool|\bselect\b/i]] },
     { name: /fusion/i, top: ['fusion'], parts: [['fusion', /sketch|extrude|orbit|viewcube|canvas|look at|model|setup|toolpath/i]] }
   ];
   function progFor(text) { return PROGRAMS.filter(function (p) { return p.name.test(text); })[0]; }
@@ -220,6 +245,7 @@
     '.cs-scratch{border-color:#d9861a!important;background:#fff4dc!important;color:#8a5200!important}' +
     '.cs-construct3{border-color:#2f8a3b!important;background:#e8f6ea!important;color:#1f5e28!important}' +
     '.cs-piskel{border-color:#7a4fd6!important;background:#f1ebfc!important;color:#4d2c96!important}' +
+    '.cs-maya{border-color:#1fa3a3!important;background:#e3f6f6!important;color:#136b6b!important}' +
     '.cs-fusion{border-color:#c25b12!important;background:#fdeee3!important;color:#87400c!important}' +
     '.cheatbg{position:fixed;inset:0;background:rgba(10,20,40,.55);z-index:9999;display:flex;align-items:flex-start;justify-content:center;padding:4vh 12px;overflow:auto}' +
     '.cheatbox{background:#fff;color:#1d2433;border-radius:12px;max-width:760px;width:100%;padding:18px 20px 20px;box-shadow:0 10px 40px rgba(0,0,0,.35)}' +
