@@ -90,7 +90,7 @@ Part 5 · Animate the sway
 5A · Keys | Frame 1 · 12 · 24 · 36 · Pose → Animation → Insert Keyframe
 5B · Loop | End 35 · Play · eye next to Armature hides the bones
 Extra · Finished early? (optional)
-Glow | Object Mode · Flame · Material: orange FF8A1E, Emission Strength 5 · Rendered
+Glow | Object Mode · Flame · Material: orange FF8A1E, Emission Strength 5 · Candle F4EFE6 · Rendered
 Keep swaying | End 96 · Pose Mode · Select → All · Dope Sheet · Select → All · Key → Duplicate 35 (2 times)
 ```
 
@@ -306,7 +306,7 @@ Rotation Z | 0°
 
 Optional.
 
-### Glow
+### Glow and candle colour
 
 Make the flame glow.
 
@@ -315,10 +315,17 @@ Make the flame glow.
 3. In the **Material** tab ![Material tab](../../assets/blender5.3/icon-tab-material.png) in the Properties editor, click **New**.
 4. Click the **Base Color** box, choose the **Hex** tab and type `FF8A1E` (orange; click the code to copy it), then press **Enter**.
 5. Click the **>** arrow beside **Emission** to open it. Set **Color** to the same `FF8A1E` (Hex) and **Strength** to `5`.
-6. Click the **Rendered** ![Rendered icon](../../assets/blender5.3/icon-shading-rendered.png) shading button, top right of the 3D Viewport. The flame glows orange.
+6. **Candle colour:** click **Candle** in the Outliner, so only the candle is outlined in orange. In the **Material** tab, click **New**.
+7. Click the **Base Color** box, choose the **Hex** tab and type `F4EFE6` (a warm, waxy white; click the code to copy it), then press **Enter**. Leave Emission alone: only the flame glows.
+8. Click the **Rendered** ![Rendered icon](../../assets/blender5.3/icon-shading-rendered.png) shading button, top right of the 3D Viewport. The flame glows orange on top of a whitish candle.
+
+| Material | Hex | Goes on |
+| --- | --- | --- |
+| Flame | `FF8A1E` · Emission `FF8A1E`, Strength 5 | the flame |
+| Candle | `F4EFE6` | the candle |
 
 - [ ] The Mode menu says Object Mode
-- [ ] In Rendered view the flame glows orange
+- [ ] In Rendered view the flame glows orange and the candle is whitish
 
 ### Keep swaying
 
