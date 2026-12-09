@@ -90,8 +90,8 @@ Part 5 · Animate the sway
 5A · Keys | Frame 1 · 12 · 24 · 36 · Pose → Animation → Insert Keyframe
 5B · Loop | End 35 · Play · eye next to Armature hides the bones
 Extra · Finished early? (optional)
-Keep swaying | End 96 · Pose Mode · Select → All · Dope Sheet · Select → All · Key → Duplicate 35 (2 times)
 Glow | Material: orange, Emission Strength 5
+Keep swaying | End 96 · Pose Mode · Select → All · Dope Sheet · Select → All · Key → Duplicate 35 (2 times)
 ```
 
 ## Part 1 · Make the candle and the flame
@@ -306,6 +306,10 @@ Rotation Z | 0°
 
 Optional.
 
+### Glow
+
+Make the flame glow. Click the Flame, open the **Material** tab in the Properties editor and click **New**. Set **Base Color** to orange (click the colour box, choose the **Hex** tab and type `FF8A1E`; click the code to copy it), then under **Emission** set **Color** to the same `FF8A1E` (Hex) and **Strength** to `5`. See it with the **Rendered** ![Rendered icon](../../assets/blender5.3/icon-shading-rendered.png) shading button, top-right of the 3D Viewport.
+
 ### Keep swaying
 
 The sway you keyed only runs from frame 1 to 36. To keep it going for 96 frames (4 seconds), copy it forward in the Dope Sheet.
@@ -335,10 +339,6 @@ Copy 2 | Shift+D · move the mouse · 35 · Enter
 
 - [ ] The diamonds in the Dope Sheet run to frame 106
 - [ ] It sways for all 96 frames without stopping
-
-### Glow
-
-Make the flame glow. Click the Flame, open the **Material** tab in the Properties editor and click **New**. Set **Base Color** to orange (click the colour box, choose the **Hex** tab and type `FF8A1E`; click the code to copy it), then under **Emission** set **Color** to the same `FF8A1E` (Hex) and **Strength** to `5`. See it with the **Rendered** ![Rendered icon](../../assets/blender5.3/icon-shading-rendered.png) shading button, top-right of the 3D Viewport.
 
 ## Troubleshooting
 
