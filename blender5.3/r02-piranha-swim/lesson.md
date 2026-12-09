@@ -91,7 +91,8 @@ Part 4 · Swim
 4B · Loop | End 24 · Play
 Extra · Finished early? (optional)
 Swim forward | End 96 · Pose Mode · Select → All · Dope Sheet · Select → All · Key → Duplicate 24 (3 times) · then Location Y 0 → −4
-Eyes, colour, compare | Eye spheres · Parent → Bone · red belly · open a ready-rigged piranha
+Eyes | 2 UV Spheres · Loc ±0.12 · −0.75 · 0.08 · Dim 0.1 · black 000000 · Pose Mode · click Head · Ctrl+P → Bone
+Colour, compare | red belly · open a ready-rigged piranha
 ```
 
 ## Part 1 · Bring in the piranha
@@ -346,10 +347,68 @@ Y | -4 m
 - [ ] The diamonds in the Dope Sheet run to frame 97
 - [ ] The fish swims for all 96 frames and moves nose first along Y
 
-### More ideas
+### Eyes
 
-- **Eyes:** add two small UV Spheres (Dimensions `0.1` each way) at X `0.12` and `-0.12`, Y `-0.75`, Z `0.08`. Click an eye, then Ctrl-click the Armature in the Outliner, go to **Pose Mode** ![Pose Mode icon](../../assets/blender5.3/svg/icon-mode-pose.svg), click **Head**, then choose **Object → Parent → Bone**. Do the other eye the same way. The eyes now ride along with the head.
-- **Colour:** give the Piranha a silver-grey material (Material tab → **New**). For a real piranha look, go into **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg), select the faces along the belly, add a second material slot with **+**, make it orange-red, and click **Assign**.
+Two small black spheres for eyes, fixed to the **Head** bone so they swing with the head as it swims.
+
+1. **Start in Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) at frame `1`. If you did Swim forward, type `1` in the frame box so the fish is back at the start.
+2. **Left eye:** choose **Add → Mesh** ![Mesh icon](../../assets/blender5.3/svg/icon-add-mesh.svg) **→ UV Sphere** ![UV Sphere icon](../../assets/blender5.3/svg/icon-mesh-uv-sphere.svg). (Shortcut: Shift+A) A big sphere appears in the middle of the fish.
+3. In the Item tab ![Item tab](../../assets/blender5.3/icon-sidebar-item-tab-flat.png), set **Location** and **Dimensions**. The sphere shrinks to a small ball on the side of the head, half sticking out.
+
+```panel
+Location:
+X | 0.12 m
+Y | -0.75 m
+Z | 0.08 m
+```
+
+```panel
+Dimensions:
+X | 0.1 m
+Y | 0.1 m
+Z | 0.1 m
+```
+
+4. Choose **Object → Shade Smooth**. The ball's flat faces turn smooth.
+5. Rename it with **Edit → Rename Active Item** (Shortcut: F2): `Eye.L`. The fish faces −Y, so its own left side is +X.
+6. **Colour:** in the **Material** tab ![Material tab](../../assets/blender5.3/icon-tab-material.png), click **New**. Click the **Base Color** box, choose **Hex**, type `000000` (black) and press **Enter**. Name the material `Eye`.
+7. **Right eye:** choose **Add → Mesh → UV Sphere** ![UV Sphere icon](../../assets/blender5.3/svg/icon-mesh-uv-sphere.svg) again, and set the same values with **X** negative:
+
+```panel
+Location:
+X | -0.12 m
+Y | -0.75 m
+Z | 0.08 m
+```
+
+```panel
+Dimensions:
+X | 0.1 m
+Y | 0.1 m
+Z | 0.1 m
+```
+
+8. **Object → Shade Smooth**, rename it `Eye.R`, and in the **Material** tab click the material list (the sphere icon beside **New**) and pick **Eye**. It turns black too.
+
+- [ ] Two small black eyes, one each side of the head, half sticking out
+- [ ] The Outliner shows Eye.L and Eye.R
+
+**Fix the eyes to the Head bone**
+
+9. Click **Eye.L** in the Outliner, hold **Ctrl** and click **Eye.R**, then hold **Ctrl** and click **Armature**. Armature is last, so it is the active one (lighter highlight).
+10. Open the **Mode** menu and choose **Pose Mode** ![Pose Mode icon](../../assets/blender5.3/svg/icon-mode-pose.svg). (Shortcut: Ctrl+Tab) The two eyes stay selected, outlined in orange.
+11. Click the **Head** bone (the bone at the nose) so it lights up blue.
+12. Press **Ctrl+P** and choose **Bone** from the **Set Parent To** menu. In the Outliner, Eye.L and Eye.R now sit under Armature.
+13. Choose **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) and click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg). The eyes swing side to side with the head, and travel with the fish if you did Swim forward.
+
+> **Pick the right one:** choose **Bone**, not **Object** or **With Automatic Weights**. **Bone** fixes each eye to one bone, so it stays round and rides along. With Automatic Weights would try to bend the eyes.
+
+- [ ] The eyes swing with the head as the fish swims
+- [ ] In the Outliner, Eye.L and Eye.R sit under Armature
+
+### Colour and compare
+
+- **Colour:** give the Piranha a silver-grey material (Material tab → **New**, **Base Color** **Hex** `A0A4A8`). For a real piranha look, go into **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg), select the faces along the belly, add a second material slot with **+**, make it orange-red (**Hex** `E04010`), and click **Assign**.
 - **Compare with a ready-made rig:** the free [Quaternius animated animals pack on OpenGameArt](https://opengameart.org/node/78596) (CC0) includes a rigged, animated piranha. Open it and compare its bones with yours.
 
 ## Troubleshooting
@@ -365,6 +424,7 @@ Y | -4 m
 | The fish bends up and down, not sideways | Use **Rotation Z**, not X. |
 | The swim jumps at the end | **End** must be `24`, one less than the last keyframe (25). |
 | A bone leans the wrong way, or twists on an axis the table doesn't use | It was turned by hand. **Select → All** (Shortcut: A), **Pose → Clear Transform → All**, then key the poses again from the table. |
+| The eyes stay behind when the head swings | They aren't fixed to Head. Redo steps 9 to 12 of **Extra · Eyes**: click the eyes, Ctrl-click Armature, Pose Mode, click **Head**, **Ctrl+P → Bone**. |
 | With End at 96, the fish stops after frame 25 | The swim keys only go to 25. Copy them forward in the Dope Sheet (**Extra · Swim forward**, steps 2 to 6). |
 
 Blender interface icons: © Blender Foundation and contributors, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).

@@ -1,5 +1,12 @@
 [
   {
+    "id": "piranha-eyes-dec9",
+    "date": "Dec 9",
+    "title": "Piranha Extra: Eyes written out step by step (UV Spheres, black material, Ctrl+P → Bone in Pose Mode)",
+    "url": "/blender5.3/r02-piranha-swim/",
+    "note": "Check: with the eyes and Armature selected, does Pose Mode keep the eyes selected, and does Ctrl+P show Set Parent To → Bone? Is there a menu for it in Pose Mode? Do the eyes swing with Head?"
+  },
+  {
     "id": "piranha-swim-forward-dec9",
     "date": "Dec 9",
     "title": "Piranha Extra: Swim forward (copy the swim to 96 frames in the Dope Sheet, then Location Y 0 to -4)",
