@@ -422,5 +422,15 @@
   "added": "2026-12-09",
   "label_from": "rory-chat",
   "used_in": []
+ },
+ {
+  "file": "shots/arnold-render-skydome-only-flat.png",
+  "label": "An Arnold render of the white fancy column lit only by a Skydome Light: everything is white on white, with no shadows, so the shape is hard to see. Fix: lower the Skydome Intensity, set its Camera visibility to 0, and add a Directional Light.",
+  "where": "Arnold RenderView window",
+  "shows": "White Lambert column, Skydome Light only, light background",
+  "version": "Maya 2027.2",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": []
  }
 ]
