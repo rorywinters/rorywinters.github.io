@@ -140,7 +140,7 @@ Z | 0 m
 
 1. Open the **Mode** menu and choose **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg). (Shortcut: Tab)
    ![The Mode menu open in the 3D Viewport header](../../assets/blender5.3/shots/mode-dropdown.png)
-2. Choose **Select → All**. The whole plane turns orange. (Shortcut: A)
+2. Choose **Select → All** (Shortcut: A). The whole plane turns orange. (Shortcut: A)
 3. Choose **Edge → Subdivide**. A small **Subdivide** panel appears in the bottom-left corner of the 3D Viewport. Click its title if it's closed.
 4. In that panel, set **Number of Cuts** to `40` (amber). The plane fills with a fine grid. More cuts give finer ripples but a slower simulation.
 

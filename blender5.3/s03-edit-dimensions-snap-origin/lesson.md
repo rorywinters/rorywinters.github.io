@@ -79,7 +79,7 @@ Four legs | Duplicate the post · snap each top to a corner vertex
 
 1. Choose **View → Sidebar** and click the **Item** tab. In Edit Mode it now shows **Dimensions** for what you have selected. With everything selected it reads 2 m × 2 m × 2 m.
 2. Click only the top face, and read Dimensions again: Z is 0, because a flat face has no height.
-3. Choose **Select → All** again. Type the three values from the table. The cube flattens into a 2 m by 1 m tabletop.
+3. Choose **Select → All** (Shortcut: A) again. Type the three values from the table. The cube flattens into a 2 m by 1 m tabletop.
 4. Switch the **Mode** menu back to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg).
 
 - [ ] Object Mode's Item tab shows the tabletop as 2 × 1 × 0.1 m
@@ -127,6 +127,6 @@ Optional. Untick the origin option, tick **Vertex**, and snap four post tops to 
 | Problem | Fix |
 | --- | --- |
 | No Dimensions in Edit Mode | Check Blender 5.3, and that something is selected. |
-| Typing a size squashed the wrong part | Choose **Select → All** before typing. |
+| Typing a size squashed the wrong part | Choose **Select → All** (Shortcut: A) before typing. |
 | The post won't snap | Turn the magnet on (blue) and tick the origin option in its popover. |
 | The whole post moved, not just the top | You were in Object Mode. Switch to Edit Mode and select only the top ring. |

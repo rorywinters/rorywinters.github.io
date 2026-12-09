@@ -148,7 +148,7 @@ Use the table **Who copies whom** at the top of the lesson.
 2. Click the big red ring on **Leg1.L**. In the **Item** tab ![Item tab](../../assets/blender5.3/icon-sidebar-item-tab-flat.png), make sure Rotation **Mode** says **XYZ Euler**, then set **Rotation X** to `20`. All four red legs lift together, two on each side, in a zigzag.
 3. Choose **View → Viewpoint → Top** (Shortcut: Numpad 7). Set **Rotation Z** to `-20`. All four red legs swing towards the spider's eyes (the bottom of the screen).
 4. Click the big blue ring on **Leg2.L** and try the same: the four blue legs move together.
-5. Choose **Select → All**, then **Pose → Clear Transform → All**. Every leg goes back to standing.
+5. Choose **Select → All** (Shortcut: A), then **Pose → Clear Transform → All**. Every leg goes back to standing.
 
 > **Pick the right one:** if one right leg swings backward while the others swing forward, its **Invert Y** and **Z** ticks are missing. If a left leg swings the wrong way, untick them.
 
@@ -175,7 +175,7 @@ Rotation Z | -20°
 ```
 
 3. Click the big red ring, then **Shift**-click the big blue ring, so both are selected. Choose **Pose → Animation → Insert Keyframe** (Shortcut: I). Diamonds appear at frame 1.
-4. Do the same for frames **7**, **13**, **19** and **25**, with the numbers from **The walk** table at the top of the lesson. Each time: type the frame, set the red ring, set the blue ring, select both, **Insert Keyframe**.
+4. Do the same for frames **7**, **13**, **19** and **25**, with the numbers from **The walk** table at the top of the lesson. Each time: type the frame, set the red ring, set the blue ring, select both, **Pose → Animation → Insert Keyframe** (Shortcut: I).
 
 ```panel
 Frame 7:
@@ -223,7 +223,7 @@ Leg2.L X · Z | 0° · -20°
 1. In **Pose Mode** ![Pose Mode icon](../../assets/blender5.3/svg/icon-mode-pose.svg), choose **Select → None** (Shortcut: Alt+A). The rings go back to their own colours.
 2. Choose **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg). (Shortcut: Ctrl+Tab) The Armature stays selected.
 3. Type `1` in the frame box. In the **Item** tab, check **Location Y** is `0`. Choose **Object → Animation → Insert Keyframe** (Shortcut: I).
-4. Type `97` in the frame box. Set **Location Y** to `-2`. The whole spider jumps 2 m towards the front. Choose **Object → Animation → Insert Keyframe** again.
+4. Type `97` in the frame box. Set **Location Y** to `-2`. The whole spider jumps 2 m towards the front. Choose **Object → Animation → Insert Keyframe** (Shortcut: I) again.
 
 ```panel
 Armature Location (frame 97):
@@ -239,7 +239,7 @@ Z | 0 m
 Play it now and the spider starts slowly, speeds up, then slows down again. Blender eases in and out of every keyframe. A walk should be one steady speed.
 
 1. Switch the Timeline to the **Graph Editor** (**Editor Type → Graph Editor**). You see the Location lines. The Y line is an S-shape.
-2. Choose **Select → All**, then **Key → Interpolation Mode → Linear**. (Shortcut: T) The S-shape turns into a straight line.
+2. Choose **Select → All** (Shortcut: A), then **Key → Interpolation Mode → Linear**. (Shortcut: T) The S-shape turns into a straight line.
 3. Switch back with **Editor Type → Timeline**.
 4. Click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg). The spider walks forward in a straight line at a steady speed, its legs stepping the whole way.
 5. Choose **File → Save** (Shortcut: Ctrl+S).
@@ -254,7 +254,7 @@ Play it now and the spider starts slowly, speeds up, then slows down again. Blen
 
 Optional.
 
-- **A longer walk:** set **End** to `192`. In Object Mode, at frame 193 set **Location Y** to `-4` and **Insert Keyframe**. Make that key **Linear** too. The legs keep looping because of Make Cyclic.
+- **A longer walk:** set **End** to `192`. In Object Mode, at frame 193 set **Location Y** to `-4` and choose **Object → Animation → Insert Keyframe** (Shortcut: I). Make that key **Linear** too. The legs keep looping because of Make Cyclic.
 - **A floor:** choose **Add → Mesh → Plane** ![Plane icon](../../assets/blender5.3/icon-mesh-plane.png) and set its size in the Item tab's **Dimensions** to X `4`, Y `8`. The spider now walks across a floor.
 
 ## Troubleshooting
@@ -266,7 +266,7 @@ Optional.
 | A follower moves much more or less than its leader | Set both space dropdowns to **Local Space**. |
 | One leg on the right swings the wrong way | Tick **Invert Y** and **Invert Z** on that leg. Left legs have no Invert. |
 | Rotation X pushes the legs into the ground | Your bones still have their old twist. Do Part 2 of [Rigging 4](../r04-spider-control-circles/) (**Recalculate Roll → Global +Z Axis**). |
-| The walk stops at frame 25 | Redo Part 4: **Graph Editor** → **Select → All** → **Channel → Extrapolation Mode → Make Cyclic**. |
+| The walk stops at frame 25 | Redo Part 4: **Graph Editor** → **Select → All** (Shortcut: A) → **Channel → Extrapolation Mode → Make Cyclic**. |
 | The spider jumps back to the start partway through | Make Cyclic was put on the Location too. Undo back to before Part 5, or in the Graph Editor click the **Y Location** line and choose **Channel → Extrapolation Mode → Clear Cyclic**. |
 | The legs walk stiffly after Linear | The leg lines got Linear too. Undo, choose **Select → None** in Pose Mode, then do 5B again. |
 | The spider walks backwards | **Location Y** at frame 97 must be negative: `-2`. |

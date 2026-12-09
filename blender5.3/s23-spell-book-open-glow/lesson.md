@@ -114,7 +114,7 @@ The book lies flat with its spine along the left edge, at X = 0. Each piece keep
 |  | Z | `0.4` m |
 
 1. Choose **Add → Mesh → Cube** ![Cube icon](../../assets/blender5.3/svg/icon-mesh-cube.svg). A new cube appears at the origin, half sunk into the back cover.
-2. Choose **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg), then **Select → All**, and type the values from the table. A thick block of pages sits on the back cover, a little smaller so the cover sticks out around it.
+2. Choose **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg), then **Select → All** (Shortcut: A), and type the values from the table. A thick block of pages sits on the back cover, a little smaller so the cover sticks out around it.
 3. Choose **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) and rename it `Pages`.
 
 - [ ] A thick block of pages sits on top of the back cover
@@ -136,7 +136,7 @@ The book lies flat with its spine along the left edge, at X = 0. Each piece keep
 |  | Z | `0.1` m |
 
 1. Choose **Add → Mesh → Cube** ![Cube icon](../../assets/blender5.3/svg/icon-mesh-cube.svg). In **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg), type **Location Z** `0.55`. The cube and its origin rise to the top of the pages.
-2. Choose **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg), then **Select → All**. Type the **Dimensions** from the second table, then **Median X** `1.5`. Leave Median Y and Z as they are. The cover slides right and lies on the pages.
+2. Choose **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg), then **Select → All** (Shortcut: A). Type the **Dimensions** from the second table, then **Median X** `1.5`. Leave Median Y and Z as they are. The cover slides right and lies on the pages.
 3. Choose **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) and rename it `Cover`.
 4. Look at the cover's orange dot. It sits on the top-left edge, right on the spine. This is the hinge.
 
@@ -236,8 +236,8 @@ Why −190 and not 180? At −180 the cover would lie flat in mid-air at the hei
 | 40 | `0` |
 | 70 | `8` |
 
-1. Go to frame `40`. Right-click **Strength** and choose **Insert Keyframe**. The box turns yellow.
-2. Go to frame `70`. Type `8` in **Strength**. The words turn bright blue. Right-click **Strength** and choose **Insert Keyframe** again.
+1. Go to frame `40`. Right-click **Strength** and choose **Insert Keyframe** (Shortcut: hover over it and press I). The box turns yellow.
+2. Go to frame `70`. Type `8` in **Strength**. The words turn bright blue. Right-click **Strength** and choose **Insert Keyframe** (Shortcut: hover over it and press I) again.
 
 ### 4C · See the glow
 

@@ -61,7 +61,7 @@ Full lesson | Round Windows with Built-in Loop Tools
 
 ## Part 2 · The new way
 
-1. Add a **Plane**, switch to **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg), choose **Select → All**, then **Edge → Subdivide** with **Number of Cuts** `3`.
+1. Add a **Plane**, switch to **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg), choose **Select → All** (Shortcut: A), then **Edge → Subdivide** with **Number of Cuts** `3`.
 2. Choose **Select → Select Loops → Select Boundary Loop**, then **Edit → Menu Search**, type `circle` and click **To Circle**. The square edge becomes a circle.
 
 - [ ] The plane's outer edge is a circle with no add-on installed

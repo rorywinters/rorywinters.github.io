@@ -208,7 +208,7 @@ Optional.
 | File → Import doesn't list Wavefront (.obj) | Look again under **File → Import**: it's in the list as **Wavefront (.obj)**. |
 | The fish is standing up or upside down | Undo and import again with the default settings (**Forward −Z**, **Up Y**). |
 | The bones grow out of the nose | You typed `-0.4`. Undo and extrude with `0.4`. |
-| The first bone still stands up | Select the whole bone (**Select → All** in Edit Mode) before typing Head and Tail. |
+| The first bone still stands up | Select the whole bone (**Select → All** (Shortcut: A) in Edit Mode) before typing Head and Tail. |
 | Parent → With Automatic Weights is missing | Click Piranha first, then Shift-click the Armature. |
 | The fish bends up and down, not sideways | Use **Rotation Z**, not X. |
 | The swim jumps at the end | **End** must be `24`, one less than the last keyframe (25). |

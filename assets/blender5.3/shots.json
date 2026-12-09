@@ -703,6 +703,18 @@
   "used_in": []
  },
  {
+  "file": "shots/item-tab-rotation-mode-xyz-euler.png",
+  "label": "The Sidebar Item tab's Rotation section: X, Y, Z at 0° with lock icons, and the rotation Mode menu under them set to XYZ Euler (change it from Quaternion here)",
+  "where": "Sidebar (View → Sidebar, Shortcut N), Item tab, Rotation; the viewport's Pan, Camera and Grid buttons show on the left",
+  "shows": "Rotation X 0°, Y 0°, Z 0°; Mode XYZ Euler",
+  "version": "5.3",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": [
+   "blender5.3/r03-spider-walk/"
+  ]
+ },
+ {
   "file": "shots/letter-h-cubes-model.png",
   "label": "Letter H built from cubes in the viewport (lesson model)",
   "where": "",

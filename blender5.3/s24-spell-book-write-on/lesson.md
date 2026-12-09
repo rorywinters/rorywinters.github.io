@@ -172,8 +172,8 @@ To add each node: in the Shader Editor's header choose **Add**, type the node's 
 
 ### 3A · Keyframe the glow line
 
-1. Go to frame `40`. Right-click the Subtract node's bottom **Value** and choose **Insert Keyframe**. It turns yellow ![Keyframe icon](../../assets/blender5.3/svg/icon-keyframe.svg).
-2. Go to frame `100`. Type `1.1` and choose **Insert Keyframe** again.
+1. Go to frame `40`. Right-click the Subtract node's bottom **Value** and choose **Insert Keyframe** (Shortcut: hover over it and press I). It turns yellow ![Keyframe icon](../../assets/blender5.3/svg/icon-keyframe.svg).
+2. Go to frame `100`. Type `1.1` and choose **Insert Keyframe** again (Shortcut: hover over it and press I).
 
 Why −0.1 and 1.1, not 0 and 1? The soft edge is 0.1 wide. Starting a little before 0 and ending a little after 1 makes sure the first letter starts dark and the last letter ends fully lit.
 
@@ -205,7 +205,7 @@ Why −0.1 and 1.1, not 0 and 1? The soft edge is 0.1 wide. Starting a little be
 
 ### 4B · Keyframe its power
 
-1. Go to frame `40`. Set **Power** to `0` W. Right-click **Power** → **Insert Keyframe**.
+1. Go to frame `40`. Set **Power** to `0` W. Right-click **Power** → **Insert Keyframe** (Shortcut: hover over it and press I).
 2. Go to frame `100`. Set **Power** to `300` W and insert a keyframe again. The page turns blue.
 3. Click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg). As the words light up, blue light grows across the pages and the open cover.
 4. Choose **File → Save**.

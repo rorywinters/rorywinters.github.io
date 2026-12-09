@@ -235,13 +235,13 @@ Optional.
 
 | Problem | Fix |
 | --- | --- |
-| Recalculate Roll is greyed out | You must be in **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg) with the bones selected (**Select → All**). |
+| Recalculate Roll is greyed out | You must be in **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg) with the bones selected (**Select → All** (Shortcut: A)). |
 | Custom Shape is missing | You are in Object Mode or Edit Mode. Go to **Pose Mode** ![Pose Mode icon](../../assets/blender5.3/svg/icon-mode-pose.svg) and click a bone. |
 | The ring is huge | **Scale** is still `1`. Set it to `0.2` (or `0.35` for the leaders). |
 | The ring is in the middle of the leg, not at the knee | Change **Translation Y** a little, such as `0.5` or `0.6`, until it sits at the knee. |
 | Copy to Selected changed nothing | The bone you copy from must be active: **Shift**-click it last, so it is the brightest. |
 | The rings don't change colour | Tick **Bone Colors** in the Armature data tab → **Viewport Display**. |
 | The rings vanished when you hid CTRL_Circle | Click the eye ![Hide in Viewport icon: an eye](../../assets/blender5.3/icon-hide-in-viewport.png) again to show it, then check **Custom Object** still says CTRL_Circle. |
-| Rotation X 20 pushed the leg into the ground | Do Part 2 again: **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg) → **Select → All** → **Recalculate Roll → Global +Z Axis**. |
+| Rotation X 20 pushed the leg into the ground | Do Part 2 again: **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg) → **Select → All** (Shortcut: A) → **Recalculate Roll → Global +Z Axis**. |
 
 Blender interface icons: © Blender Foundation and contributors, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).

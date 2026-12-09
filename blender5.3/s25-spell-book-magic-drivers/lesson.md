@@ -112,7 +112,7 @@ Steady spin | Graph Editor · Rotation Z channel · Key → Interpolation Mode �
 | 40 | `0` |
 | 100 | `1` |
 
-1. Go to frame `40`. Set **magic** to `0`, right-click it and choose **Insert Keyframe**. It turns yellow ![Keyframe icon](../../assets/blender5.3/svg/icon-keyframe.svg).
+1. Go to frame `40`. Set **magic** to `0`, right-click it and choose **Insert Keyframe** (Shortcut: hover over it and press I). It turns yellow ![Keyframe icon](../../assets/blender5.3/svg/icon-keyframe.svg).
 2. Go to frame `100`. Set **magic** to `1` and insert a keyframe again.
 3. Drag through the frames. The number climbs from 0 to 1 between frames 40 and 100, but nothing in the book changes yet. That's what drivers fix.
 
@@ -264,7 +264,7 @@ Also set **Location X** to `1.45` once (no key needed). A dash means no key on t
 
 ## Extra · Finished early?
 
-Optional. The spin speeds up and slows down because Blender eases between keys. In the Graph Editor, click the **Rotation** Z channel, choose **Select → All**, then **Key → Interpolation Mode → Linear**. Now it turns at one steady speed. Want a video? Add a camera and render an MP4 using the settings in [Camera Moves 1, Part 4](../../blender/camera-1-push-in/#part4), with the frame range 1 to 220.
+Optional. The spin speeds up and slows down because Blender eases between keys. In the Graph Editor, click the **Rotation** Z channel, choose **Select → All** (Shortcut: A), then **Key → Interpolation Mode → Linear**. Now it turns at one steady speed. Want a video? Add a camera and render an MP4 using the settings in [Camera Moves 1, Part 4](../../blender/camera-1-push-in/#part4), with the frame range 1 to 220.
 
 ## Troubleshooting
 
