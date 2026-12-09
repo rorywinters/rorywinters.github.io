@@ -1586,6 +1586,16 @@
   "used_in": []
  },
  {
+  "file": "shots/spider-leg1-upper-and-lower-bones.png",
+  "label": "Rigging 3 spider in Edit Mode: the front-left leg's two bones, Leg1.L from hip to knee and Shin1.L from knee to foot, next to the Body bone (end of Part 3B)",
+  "where": "3D Viewport, perspective view from the spider's left side",
+  "shows": "Bones named Body, Leg1.L and Shin1.L",
+  "version": "5.3",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
   "file": "shots/spider-leg1-upper-bone.png",
   "label": "Rigging 3 spider in Edit Mode: the Body bone plus the first leg bone, Leg1.L, running from the hip up to the knee of the front-left leg (after Add → Single Bone, setting Head and Tail, and renaming it)",
   "where": "3D Viewport, perspective view from behind the spider",
