@@ -91,7 +91,9 @@ Part 4 · Dance
 4A · Poses | Pose Mode · rotations from the dance table · Pose → Animation → Insert Keyframe
 4B · Loop | End 31 · Play
 Extra · Finished early? (optional)
-Face and colour | Two eye spheres · Parent → Bone · bright material
+Keep dancing | End 96 · Pose Mode · Select → All · Dope Sheet · Select → All · Key → Duplicate 31 (3 times)
+Eyes | 2 UV Spheres · Loc ±0.12 · −0.28 · 4.6 · Dim 0.12 · black 000000 · Pose Mode · click Body5 · Ctrl+P → Bone
+Colour | Material Tube · orange FF6A00
 ```
 
 ## Part 1 · Build the body and arms
@@ -375,9 +377,85 @@ Arm1.R, Arm2.R Y | 0°
 
 Optional.
 
-- **Face:** add two small UV Spheres for eyes near the top. Click an eye, then Ctrl-click the Armature in the Outliner, go to **Pose Mode** ![Pose Mode icon](../../assets/blender5.3/svg/icon-mode-pose.svg), click **Body5**, then choose **Object → Parent → Bone**. The eyes now ride along with the head.
-- **Colour:** give Tube Man a bright material (Material tab → **New**, Base Color red or yellow).
-- **More flop:** add frames in between with bigger angles. A real tube man is wild.
+### Keep dancing
+
+The dance you keyed only runs from frame 1 to 32. To keep it going for 96 frames (4 seconds), copy it forward in the Dope Sheet.
+
+1. Go to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) and click **Armature** in the Outliner. In the Timeline, set **End** to `96`. Click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg): it dances until frame 32, then stops still. Stop it.
+2. Choose **Pose Mode** ![Pose Mode icon](../../assets/blender5.3/svg/icon-mode-pose.svg) (Shortcut: Ctrl+Tab). With the mouse over the 3D Viewport, choose **Select → All** (Shortcut: A). Every bone turns blue. The Dope Sheet only shows keys for selected bones, so this makes the diamonds appear.
+3. **Open the Dope Sheet:** at the far left of the Timeline header, click the **Editor Type** menu and choose **Dope Sheet**. The bottom area now shows a row of diamonds for each bone: Body1 to Body5, Arm1.L, Arm2.L, Arm1.R and Arm2.R.
+4. With the mouse over the Dope Sheet, use the Dope Sheet's own **Select → All** (Shortcut: A), not the 3D Viewport's. Every diamond turns orange.
+5. **Copy forward:** choose **Key → Duplicate** (Shortcut: Shift+D). Move the mouse a little to the right, so you can see the copies slide, then type `31` and press **Enter**. A copy now sits from frame 32 to 63, and it is still selected. (31 is the length of one loop: frame 32 is the same pose as frame 1.)
+6. Do **Key → Duplicate**, move the mouse a little, type `31`, **Enter** 2 more times. The diamonds now run to frame 125.
+
+```panel
+Copy forward:
+Copy 1 | Shift+D · move the mouse · 31 · Enter
+Copy 2 | Shift+D · move the mouse · 31 · Enter
+Copy 3 | Shift+D · move the mouse · 31 · Enter
+```
+
+7. Click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg): it dances for all 96 frames without stopping. Keys past frame 96 never play, so leave them.
+8. To get the Timeline back, choose **Editor Type → Timeline**.
+
+- [ ] The diamonds in the Dope Sheet run to frame 125
+- [ ] It dances for all 96 frames without stopping
+
+### Eyes
+
+Two small black spheres for eyes near the top, fixed to the **Body5** bone so they flop with his head.
+
+1. **Start in Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) at frame `1`.
+2. **Left eye:** choose **Add → Mesh** ![Mesh icon](../../assets/blender5.3/svg/icon-add-mesh.svg) **→ UV Sphere** ![UV Sphere icon](../../assets/blender5.3/svg/icon-mesh-uv-sphere.svg). (Shortcut: Shift+A)
+3. In the Item tab ![Item tab](../../assets/blender5.3/icon-sidebar-item-tab-flat.png), set **Location** and **Dimensions**. A small ball sits on the front of the tube near the top, half sticking out.
+
+```panel
+Location:
+X | 0.12 m
+Y | -0.28 m
+Z | 4.6 m
+```
+
+```panel
+Dimensions:
+X | 0.12 m
+Y | 0.12 m
+Z | 0.12 m
+```
+
+4. Choose **Object → Shade Smooth**, and rename it with **Edit → Rename Active Item** (Shortcut: F2): `Eye.L`. He faces you (−Y), so his left is +X, on your right.
+5. **Colour:** in the **Material** tab ![Material tab](../../assets/blender5.3/icon-tab-material.png), click **New**. Click the **Base Color** box, choose **Hex**, type `000000` (black) and press **Enter**. Name the material `Eye`.
+6. **Right eye:** add another **UV Sphere** ![UV Sphere icon](../../assets/blender5.3/svg/icon-mesh-uv-sphere.svg) with the same values and **X** negative:
+
+```panel
+Location:
+X | -0.12 m
+Y | -0.28 m
+Z | 4.6 m
+```
+
+7. Set its **Dimensions** to `0.12` each way, **Object → Shade Smooth**, rename it `Eye.R`, and in the **Material** tab pick **Eye** from the material list (the sphere icon beside **New**).
+8. **Fix them to Body5:** click **Eye.L** in the Outliner, **Ctrl**-click **Eye.R**, then **Ctrl**-click **Armature** (last, so it is the active one). Choose **Pose Mode** ![Pose Mode icon](../../assets/blender5.3/svg/icon-mode-pose.svg) (Shortcut: Ctrl+Tab); the eyes stay outlined in orange.
+9. Click the **Body5** bone (the top one), press **Ctrl+P** and choose **Bone**. In the Outliner, Eye.L and Eye.R now sit under Armature.
+10. Choose **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) and click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg). The eyes flop along with his head.
+
+> **Pick the right one:** choose **Bone**, not **With Automatic Weights**. Bone fixes each eye to one bone, so it stays round and rides along.
+
+- [ ] Two black eyes near the top, on the front, one each side
+- [ ] The eyes flop with his head when he dances
+
+### Colour
+
+1. In **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg), click **Tube Man** in the Outliner, so only he is outlined in orange.
+2. In the **Material** tab ![Material tab](../../assets/blender5.3/icon-tab-material.png), click **New**. Double-click the name and type `Tube`.
+3. Click the **Base Color** box, choose **Hex**, type `FF6A00` (bright orange) and press **Enter**. Or pick any colour you like: car lots often use red `E02020` or yellow `FFD400`.
+4. Click **Material Preview** ![Material Preview icon](../../assets/blender5.3/icon-shading-material-preview.png), the third shading sphere at the top right of the 3D Viewport, to see it.
+
+- [ ] In Material Preview the tube man is bright orange (or your colour), with black eyes
+
+### More flop
+
+Add frames in between with bigger angles: a real tube man is wild. Key them the same way as 4A.
 
 ## Troubleshooting
 
@@ -391,5 +469,6 @@ Optional.
 | A bone leans the wrong way, or twists on an axis the table doesn't use | It was turned by hand. **Select → All** (Shortcut: A), **Pose → Clear Transform → All**, then key the poses again from the table. |
 | Only one bone moved | Use **Alt+Enter** after typing a rotation. |
 | The dance jumps at the end | **End** must be `31`, one less than the last keyframe (32). |
+| With End at 96, he stops after frame 32 | The dance keys only go to 32. Copy them forward in the Dope Sheet (**Extra · Keep dancing**, steps 2 to 6). |
 
 Blender interface icons: © Blender Foundation and contributors, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).

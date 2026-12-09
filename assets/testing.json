@@ -1,5 +1,12 @@
 [
   {
+    "id": "rig-extras-dec9b",
+    "date": "Dec 9",
+    "title": "Extras: Candle Keep swaying and Tube Man Keep dancing (copy to 96 frames); Tube Man eyes and colour step by step; Piranha colour step by step (X-Ray box select for the belly)",
+    "url": "/blender5.3/r02-piranha-swim/",
+    "note": "Check the copy lengths (candle 35, tube man 31) give a smooth loop, the Toggle X-Ray button and Select Box tool, and that the belly box catches both sides."
+  },
+  {
     "id": "piranha-eyes-dec9",
     "date": "Dec 9",
     "title": "Piranha Extra: Eyes written out step by step (UV Spheres, black material, Ctrl+P → Bone in Pose Mode)",

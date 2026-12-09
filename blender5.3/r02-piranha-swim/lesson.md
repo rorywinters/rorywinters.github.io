@@ -92,7 +92,8 @@ Part 4 · Swim
 Extra · Finished early? (optional)
 Swim forward | End 96 · Pose Mode · Select → All · Dope Sheet · Select → All · Key → Duplicate 24 (3 times) · then Location Y 0 → −4
 Eyes | 2 UV Spheres · Loc ±0.12 · −0.75 · 0.08 · Dim 0.1 · black 000000 · Pose Mode · click Head · Ctrl+P → Bone
-Colour, compare | red belly · open a ready-rigged piranha
+Colour | Piranha Body A0A4A8 · second slot Belly E04010 · Edit Mode · Face · Right view · X-Ray · box the belly · Assign
+Compare | open a ready-rigged piranha
 ```
 
 ## Part 1 · Bring in the piranha
@@ -406,10 +407,43 @@ Z | 0.1 m
 - [ ] The eyes swing with the head as the fish swims
 - [ ] In the Outliner, Eye.L and Eye.R sit under Armature
 
-### Colour and compare
+### Colour the fish
 
-- **Colour:** give the Piranha a silver-grey material (Material tab → **New**, **Base Color** **Hex** `A0A4A8`). For a real piranha look, go into **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg), select the faces along the belly, add a second material slot with **+**, make it orange-red (**Hex** `E04010`), and click **Assign**.
-- **Compare with a ready-made rig:** the free [Quaternius animated animals pack on OpenGameArt](https://opengameart.org/node/78596) (CC0) includes a rigged, animated piranha. Open it and compare its bones with yours.
+A silver-grey body with an orange-red belly, like a real red-bellied piranha.
+
+1. In **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg), click **Piranha** in the Outliner, so only the fish is outlined in orange. (A new material only goes on the active object.)
+2. **Body colour:** in the **Material** tab ![Material tab](../../assets/blender5.3/icon-tab-material.png) (the red sphere near the bottom of the Properties editor), click **New**. Double-click the material's name, type `Piranha Body` and press **Enter**.
+3. Click the **Base Color** box, choose **Hex**, type `A0A4A8` (silver-grey) and press **Enter**.
+4. To see colours, click **Material Preview** ![Material Preview icon](../../assets/blender5.3/icon-shading-material-preview.png), the third shading sphere at the top right of the 3D Viewport. The whole fish turns silver-grey.
+
+- [ ] In Material Preview the whole fish is silver-grey
+
+**The red belly**
+
+5. **Second slot:** click **+** beside the material slot list, then click **New**. Name it `Belly` and set its **Base Color** **Hex** to `E04010` (orange-red). Nothing changes on the fish yet: the new colour isn't on any faces.
+6. Choose **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg) (Shortcut: Tab), then click **Face** select ![Face select icon](../../assets/blender5.3/icon-select-face.png) at the top left of the 3D Viewport (Shortcut: 3). Choose **Select → None** (Shortcut: Alt+A), so nothing is highlighted.
+7. Choose **View → Viewpoint → Right** (Shortcut: Numpad 3). You see the fish side on, nose to one side, tail to the other.
+8. Click **Toggle X-Ray** ![X-Ray icon](../../assets/blender5.3/icon-xray.png) at the top right of the 3D Viewport (Shortcut: Alt+Z). The fish turns see-through, so a box can catch the faces on both sides, not just the side facing you.
+9. Click the **Select Box** tool ![Select Box tool](../../assets/blender5.3/icon-tool-select-box.png) at the top of the toolbar on the left. Drag a box around the **bottom third** of the body, from just behind the nose to where the tail starts. Keep the box below the middle of the fish. The belly faces turn orange.
+10. In the Material tab, click the **Belly** slot, then click **Assign**. The belly turns orange-red.
+11. Click **Toggle X-Ray** ![X-Ray icon](../../assets/blender5.3/icon-xray.png) again to turn it off, and go back to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) (Shortcut: Tab). Turn the view around: the belly is red on both sides.
+
+| Material | Hex | Goes on |
+| --- | --- | --- |
+| Piranha Body | `A0A4A8` | the whole fish |
+| Belly | `E04010` | the bottom third, nose to tail |
+| Eye (from Eyes) | `000000` | both eyes |
+
+**Quick notes:** body colour first, then a second slot, pick the belly faces in Edit Mode with X-Ray on, Assign. Any colours are fine.
+
+> **Pick the right one:** if only one side of the belly turned red, X-Ray was off when you dragged the box. Turn it on, drag again and **Assign** again.
+
+- [ ] In Material Preview the fish is silver-grey with an orange-red belly on both sides
+- [ ] Play: the colours swim along with the fish
+
+### Compare with a ready-made rig
+
+The free [Quaternius animated animals pack on OpenGameArt](https://opengameart.org/node/78596) (CC0) includes a rigged, animated piranha. Open it and compare its bones with yours.
 
 ## Troubleshooting
 
@@ -426,5 +460,6 @@ Z | 0.1 m
 | A bone leans the wrong way, or twists on an axis the table doesn't use | It was turned by hand. **Select → All** (Shortcut: A), **Pose → Clear Transform → All**, then key the poses again from the table. |
 | The eyes stay behind when the head swings | They aren't fixed to Head. Redo steps 9 to 12 of **Extra · Eyes**: click the eyes, Ctrl-click Armature, Pose Mode, click **Head**, **Ctrl+P → Bone**. |
 | With End at 96, the fish stops after frame 25 | The swim keys only go to 25. Copy them forward in the Dope Sheet (**Extra · Swim forward**, steps 2 to 6). |
+| Only one side of the belly is red | X-Ray was off. Edit Mode, **Toggle X-Ray** (Alt+Z), box the belly again, **Assign**. |
 
 Blender interface icons: © Blender Foundation and contributors, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
