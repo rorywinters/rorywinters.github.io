@@ -89,7 +89,7 @@ Part 3 · Bind
 3B · Test | Pose Mode · Front view · rotate each bone (R) · tube follows · cancel
 Part 4 · Dance
 4A · Poses | Pose Mode · rotations from the dance table · Pose → Animation → Insert Keyframe
-4B · Loop | End 31 · Play
+4B · Loop | End 31 · Play · eye next to Armature hides the bones
 Extra · Finished early? (optional)
 Keep dancing | End 96 · Pose Mode · Select → All · Dope Sheet · Select → All · Key → Duplicate 31 (3 times)
 Eyes | 2 UV Spheres · Loc ±0.12 · −0.28 · 4.6 · Dim 0.12 · black 000000 · Pose Mode · click Body5 · Ctrl+P → Bone
@@ -368,9 +368,11 @@ Arm1.R, Arm2.R Y | 0°
 
 1. In the Timeline, set **End** to `31`.
 2. Click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg). (Shortcut: Space) The tube man flops one way, bends back, and flails his arms, over and over.
-3. Save with **File → Save** (Shortcut: Ctrl+S). It saves over tubeman_yourname, the file you named at the start.
+3. **Watch it without the bones:** click the eye ![Eye icon](../../assets/blender5.3/icon-hide-in-viewport.png) next to **Armature** in the Outliner (a plain click, not Ctrl). The bones disappear and you see just the tube man. He keeps moving: hiding the bones doesn't stop the animation, and bones never show in a render anyway.
+4. Save with **File → Save** (Shortcut: Ctrl+S). It saves over tubeman_yourname, the file you named at the start.
 
 - [ ] He dances in a loop without a jump
+- [ ] With the Armature hidden, you see only the tube man, still moving
 - [ ] The file is saved
 
 ## Extra · Finished early?
@@ -381,7 +383,7 @@ Optional.
 
 The dance you keyed only runs from frame 1 to 32. To keep it going for 96 frames (4 seconds), copy it forward in the Dope Sheet.
 
-1. Go to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) and click **Armature** in the Outliner. In the Timeline, set **End** to `96`. Click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg): it dances until frame 32, then stops still. Stop it.
+1. **Show the bones again:** the bones are hidden from the end of the lesson. Click the eye ![Eye icon](../../assets/blender5.3/icon-hide-in-viewport.png) next to **Armature** in the Outliner, so the bones come back. You can't click or pose a hidden armature. Go to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) and click **Armature** in the Outliner. In the Timeline, set **End** to `96`. Click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg): it dances until frame 32, then stops still. Stop it.
 2. Choose **Pose Mode** ![Pose Mode icon](../../assets/blender5.3/svg/icon-mode-pose.svg) (Shortcut: Ctrl+Tab). With the mouse over the 3D Viewport, choose **Select → All** (Shortcut: A). Every bone turns blue. The Dope Sheet only shows keys for selected bones, so this makes the diamonds appear.
 3. **Open the Dope Sheet.** The Timeline along the bottom becomes the Dope Sheet, which shows every key as a diamond, one row per bone:
    - **Make the bottom area taller first.** Hover over the line between the 3D Viewport and the Timeline until the pointer turns into a double arrow, then drag it up about a third of the screen. There's now room for a row per bone.
@@ -412,7 +414,7 @@ Copy 3 | Shift+D · move the mouse · 31 · Enter
 
 Two small black spheres for eyes near the top, fixed to the **Body5** bone so they flop with his head.
 
-1. **Start in Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) at frame `1`.
+1. **Show the bones again:** the bones are hidden from the end of the lesson. Click the eye ![Eye icon](../../assets/blender5.3/icon-hide-in-viewport.png) next to **Armature** in the Outliner, so the bones come back. You can't click or pose a hidden armature. **Start in Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) at frame `1`.
 2. **Left eye:** choose **Add → Mesh** ![Mesh icon](../../assets/blender5.3/svg/icon-add-mesh.svg) **→ UV Sphere** ![UV Sphere icon](../../assets/blender5.3/svg/icon-mesh-uv-sphere.svg). (Shortcut: Shift+A)
 3. In the Item tab ![Item tab](../../assets/blender5.3/icon-sidebar-item-tab-flat.png), set **Location** and **Dimensions**. A small ball sits on the front of the tube near the top, half sticking out.
 
@@ -477,5 +479,6 @@ Add frames in between with bigger angles: a real tube man is wild. Key them the 
 | Only one bone moved | Use **Alt+Enter** after typing a rotation. |
 | The dance jumps at the end | **End** must be `31`, one less than the last keyframe (32). |
 | With End at 96, he stops after frame 32 | The dance keys only go to 32. Copy them forward in the Dope Sheet (**Extra · Keep dancing**, steps 2 to 6). |
+| You can't click the Armature, or Pose Mode won't come on | The Armature is hidden (you hid it to watch the tube man). Click the eye ![Eye icon](../../assets/blender5.3/icon-hide-in-viewport.png) next to **Armature** in the Outliner. |
 
 Blender interface icons: © Blender Foundation and contributors, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).

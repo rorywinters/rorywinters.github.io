@@ -88,7 +88,7 @@ Part 4 · Bend it
 4 · Pose | Pose Mode · Select → All · Rotation mode XYZ Euler · Y 8° (Alt+Enter)
 Part 5 · Animate the sway
 5A · Keys | Frame 1 · 12 · 24 · 36 · Pose → Animation → Insert Keyframe
-5B · Loop | End 35 · Play
+5B · Loop | End 35 · Play · eye next to Armature hides the bones
 Extra · Finished early? (optional)
 Keep swaying | End 96 · Pose Mode · Select → All · Dope Sheet · Select → All · Key → Duplicate 35 (2 times)
 Glow | Material: orange, Emission Strength 5
@@ -284,9 +284,11 @@ Rotation Y | 0°
 
 1. In the Timeline, set **End** to `35`. Frame 36 is the same as frame 1, so stopping at 35 makes the loop smooth.
 2. Click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg) in the Timeline. (Shortcut: Space) The flame sways one way, then the other, over and over.
-3. Click it again to stop. Save with **File → Save** (Shortcut: Ctrl+S). It saves over candle_yourname, the file you named at the start.
+3. **Watch it without the bones:** click the eye ![Eye icon](../../assets/blender5.3/icon-hide-in-viewport.png) next to **Armature** in the Outliner (a plain click, not Ctrl). The bones disappear and you see just the flame. The flame keeps moving: hiding the bones doesn't stop the animation, and bones never show in a render anyway.
+4. Click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg) again to stop. Save with **File → Save** (Shortcut: Ctrl+S). It saves over candle_yourname, the file you named at the start.
 
 - [ ] The flame sways and loops without a jump
+- [ ] With the Armature hidden, you see only the flame, still moving
 - [ ] The file is saved
 
 ## Extra · Finished early?
@@ -297,7 +299,7 @@ Optional.
 
 The sway you keyed only runs from frame 1 to 36. To keep it going for 96 frames (4 seconds), copy it forward in the Dope Sheet.
 
-1. Go to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) and click **Armature** in the Outliner. In the Timeline, set **End** to `96`. Click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg): it sways until frame 36, then stops still. Stop it.
+1. **Show the bones again:** the bones are hidden from the end of the lesson. Click the eye ![Eye icon](../../assets/blender5.3/icon-hide-in-viewport.png) next to **Armature** in the Outliner, so the bones come back. You can't click or pose a hidden armature. Go to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) and click **Armature** in the Outliner. In the Timeline, set **End** to `96`. Click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg): it sways until frame 36, then stops still. Stop it.
 2. Choose **Pose Mode** ![Pose Mode icon](../../assets/blender5.3/svg/icon-mode-pose.svg) (Shortcut: Ctrl+Tab). With the mouse over the 3D Viewport, choose **Select → All** (Shortcut: A). Every bone turns blue. The Dope Sheet only shows keys for selected bones, so this makes the diamonds appear.
 3. **Open the Dope Sheet.** The Timeline along the bottom becomes the Dope Sheet, which shows every key as a diamond, one row per bone:
    - **Make the bottom area taller first.** Hover over the line between the 3D Viewport and the Timeline until the pointer turns into a double arrow, then drag it up about a third of the screen. There's now room for a row per bone.
@@ -339,5 +341,6 @@ Make the flame glow. Click the Flame, open the **Material** tab in the Propertie
 | The Rotation box has four numbers (W X Y Z) | Change its Mode to **XYZ Euler**. |
 | The sway jumps at the end | Set **End** to `35`, one less than the last keyframe. |
 | With End at 96, the flame stops after frame 36 | The sway keys only go to 36. Copy them forward in the Dope Sheet (**Extra · Keep swaying**, steps 2 to 6). |
+| You can't click the Armature, or Pose Mode won't come on | The Armature is hidden (you hid it to watch the flame). Click the eye ![Eye icon](../../assets/blender5.3/icon-hide-in-viewport.png) next to **Armature** in the Outliner. |
 
 Blender interface icons: © Blender Foundation and contributors, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).

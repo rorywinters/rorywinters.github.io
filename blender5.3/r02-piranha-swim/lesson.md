@@ -88,7 +88,7 @@ Part 3 · Bind
 3B · Test | Pose Mode · Top view · rotate each bone (R) · fish follows · cancel
 Part 4 · Swim
 4A · Poses | Pose Mode · Rotation Z from the swim table · Pose → Animation → Insert Keyframe
-4B · Loop | End 24 · Play
+4B · Loop | End 24 · Play · eye next to Armature hides the bones
 Extra · Finished early? (optional)
 Swim forward | End 96 · Pose Mode · Select → All · Dope Sheet · Select → All · Key → Duplicate 24 (3 times) · then Location Y 0 → −4
 Eyes | 2 UV Spheres · Loc ±0.12 · −0.75 · 0.08 · Dim 0.1 · black 000000 · Pose Mode · click Head · Ctrl+P → Bone
@@ -299,9 +299,11 @@ Tail | 19°
 
 1. In the Timeline, set **End** to `24`.
 2. Click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg). (Shortcut: Space) The head nods gently, and a wave runs down the body to a big flick of the tail, over and over.
-3. Save with **File → Save** (Shortcut: Ctrl+S). It saves over piranha_yourname, the file you named at the start.
+3. **Watch it without the bones:** click the eye ![Eye icon](../../assets/blender5.3/icon-hide-in-viewport.png) next to **Armature** in the Outliner (a plain click, not Ctrl). The bones disappear and you see just the fish. The fish keeps moving: hiding the bones doesn't stop the animation, and bones never show in a render anyway.
+4. Save with **File → Save** (Shortcut: Ctrl+S). It saves over piranha_yourname, the file you named at the start.
 
 - [ ] The piranha swims in a loop without a jump
+- [ ] With the Armature hidden, you see only the fish, still moving
 - [ ] The file is saved
 
 ## Extra · Finished early?
@@ -312,7 +314,7 @@ Optional.
 
 The swim you keyed only runs from frame 1 to 25. To swim across 96 frames, first copy the swim forward, then move the whole fish.
 
-1. Go to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) and click **Armature** in the Outliner. In the Timeline, set **End** to `96`. Click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg): the fish swims until frame 25, then stops still. Stop it.
+1. **Show the bones again:** the bones are hidden from the end of the lesson. Click the eye ![Eye icon](../../assets/blender5.3/icon-hide-in-viewport.png) next to **Armature** in the Outliner, so the bones come back. You can't click or pose a hidden armature. Go to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) and click **Armature** in the Outliner. In the Timeline, set **End** to `96`. Click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg): the fish swims until frame 25, then stops still. Stop it.
 2. Choose **Pose Mode** ![Pose Mode icon](../../assets/blender5.3/svg/icon-mode-pose.svg) (Shortcut: Ctrl+Tab). With the mouse over the 3D Viewport, choose **Select → All** (Shortcut: A). Every bone turns blue. The Dope Sheet only shows keys for selected bones, so this makes the diamonds appear.
 3. **Open the Dope Sheet.** The Timeline along the bottom becomes the Dope Sheet, which shows every key as a diamond, one row per bone:
    - **Make the bottom area taller first.** Hover over the line between the 3D Viewport and the Timeline until the pointer turns into a double arrow, then drag it up about a third of the screen. There's now room for a row per bone.
@@ -359,7 +361,7 @@ Y | -4 m
 
 Two small black spheres for eyes, fixed to the **Head** bone so they swing with the head as it swims.
 
-1. **Start in Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) at frame `1`. If you did Swim forward, type `1` in the frame box so the fish is back at the start.
+1. **Show the bones again:** the bones are hidden from the end of the lesson. Click the eye ![Eye icon](../../assets/blender5.3/icon-hide-in-viewport.png) next to **Armature** in the Outliner, so the bones come back. You can't click or pose a hidden armature. **Start in Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) at frame `1`. If you did Swim forward, type `1` in the frame box so the fish is back at the start.
 2. **Left eye:** choose **Add → Mesh** ![Mesh icon](../../assets/blender5.3/svg/icon-add-mesh.svg) **→ UV Sphere** ![UV Sphere icon](../../assets/blender5.3/svg/icon-mesh-uv-sphere.svg). (Shortcut: Shift+A) A big sphere appears in the middle of the fish.
 3. In the Item tab ![Item tab](../../assets/blender5.3/icon-sidebar-item-tab-flat.png), set **Location** and **Dimensions**. The sphere shrinks to a small ball on the side of the head, half sticking out.
 
@@ -468,5 +470,6 @@ The free [Quaternius animated animals pack on OpenGameArt](https://opengameart.o
 | The eyes stay behind when the head swings | They aren't fixed to Head. Redo steps 9 to 12 of **Extra · Eyes**: click the eyes, Ctrl-click Armature, Pose Mode, click **Head**, **Ctrl+P → Bone**. |
 | With End at 96, the fish stops after frame 25 | The swim keys only go to 25. Copy them forward in the Dope Sheet (**Extra · Swim forward**, steps 2 to 6). |
 | Only one side of the belly is red | X-Ray was off. Edit Mode, **Toggle X-Ray** ![X-Ray icon](../../assets/blender5.3/icon-xray.png) (Alt+Z), box the belly again, **Assign**. |
+| You can't click the Armature, or Pose Mode won't come on | The Armature is hidden (you hid it to watch the fish). Click the eye ![Eye icon](../../assets/blender5.3/icon-hide-in-viewport.png) next to **Armature** in the Outliner. |
 
 Blender interface icons: © Blender Foundation and contributors, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
