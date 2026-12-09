@@ -1,5 +1,12 @@
 [
   {
+    "id": "sidebar-step-dec9",
+    "date": "Dec 9",
+    "title": "Rigging 2 and 3: step 4 now opens the Sidebar (View → Sidebar, N) before the Item tab",
+    "url": "/blender5.3/r03-spider-walk/",
+    "note": "Check Part 2 step 4 in the spider lesson, and step 2A-4 in the piranha lesson."
+  },
+  {
     "id": "icons-eshots-dec8",
     "date": "Dec 8",
     "title": "More icons from your E: screenshots: Fusion menus (74), new Carbide Motion icon sheet (19), Unreal and Unity extras",
