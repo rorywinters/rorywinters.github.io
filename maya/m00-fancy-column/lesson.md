@@ -1,0 +1,191 @@
+---
+title: Make a Fancy Column in Maya
+program: Maya
+foldintro: yes
+lesson: 0
+blurb: Turn a cube into a tall column in Autodesk Maya, then shape it with edge loops, scaling, moving and extruding. The same column as the Blender lesson, so you can compare the two programs. About one class period.
+---
+You make the same **fancy column** you made in Blender, this time in **Autodesk Maya**, a program many game and film studios use. You stretch a cube into a tall column, add **edge loops** (rings around the column) and shape them into bands, grooves and a decorated top. Watch for what is the same as Blender and what is different.
+
+**The Maya series:** Getting Started 0 · Make a Fancy Column in Maya (this lesson)
+
+### About this lesson
+
+- **Learning objective:** We are learning to find our way around Maya and shape a model with edge loops, scaling, moving and extruding.
+- **Prior knowledge:** [Blender · Make a Fancy Column](../../blender/fancy-column/) (loop cuts, selecting loops, scaling, moving and extruding: the same ideas, with Maya's menus and names)
+- **File you need:** none. You start a new scene.
+- **Time:** about one class period
+
+### Success criteria
+
+- I can make a cube and type its exact width, height and depth in the Channel Box.
+- I can add and remove edge loops.
+- I can look around my model from any side.
+- I can select a whole edge loop and scale or move it.
+- I can extrude a face and save my scene with my name.
+
+### Key vocabulary
+
+| Word | Meaning |
+| --- | --- |
+| **Channel Box** | The panel on the right side of Maya that shows the numbers for the selected object: where it is, its size and how it was made. |
+| **INPUTS** | The part of the Channel Box under the object's numbers. **polyCube1** in it holds the cube's Width, Height and Depth. |
+| **Marking menu** | A ring of choices that pops up around your mouse when you hold down the right mouse button on an object. |
+| **Component mode** | Working on the pieces of an object (vertices, edges or faces) instead of the whole object. Like Edit Mode in Blender. |
+| **Edge loop** | A ring of edges that goes all the way around the model. Blender calls adding one a loop cut. |
+| **Tool Box** | The column of tool buttons down the left side of Maya: Select, Move, Rotate and Scale. |
+
+### Blender and Maya side by side
+
+| In Blender | In Maya |
+| --- | --- |
+| Z is up | **Y is up** (green) |
+| Sidebar → Dimensions | **Channel Box → INPUTS → polyCube1** |
+| Tab for Edit Mode | Hold the **right mouse button** on the object → **Edge**, **Face** or **Object Mode** |
+| Loop Cut tool | **Mesh Tools → Insert Edge Loop** |
+| Select → Select Loops → Edge Loops | **Double-click** an edge |
+| Dissolve Edges | **Edit Mesh → Delete Edge/Vertex** |
+| Middle mouse drag to spin the view | **Alt + left mouse** drag |
+
+### Where things are
+
+| Thing | Where on the screen |
+| --- | --- |
+| **Menu bar** | Across the top of the window: File, Edit, Create, Select, Modify, Display, Windows, then the menus for the menu set (Mesh, Edit Mesh, Mesh Tools …) |
+| **Menu set** | The drop-down box at the far left of the line under the menu bar. It should say **Modeling**. |
+| **Tool Box** | Down the left edge of the window: Select, Lasso, Paint Select, Move, Rotate, Scale |
+| **Channel Box** | Right side of the window. If it is gone, click **Windows → General Editors → Channel Box / Layer Editor**. |
+| **Viewport** | The big grey area in the middle with the grid. |
+
+```brief
+Part 1 · Set up the cube
+1 · Set up the cube | File → New Scene · Create → Polygon Primitives → Cube | INPUTS polyCube1: Width 1.5, Height 6, Depth 1.5 · Translate Y 3
+Part 2 · Add edge loops
+2 · Add edge loops | Mesh Tools → Insert Edge Loop | About five rings near the top and five near the bottom
+Part 3 · Remove an edge loop
+3 · Remove a loop | Right mouse → Edge · double-click an edge | Edit Mesh → Delete Edge/Vertex
+Part 4 · Look around
+4 · Look around | Alt + left mouse: spin · Alt + middle: slide · Alt + right: zoom | F frames the column
+Part 5 · Squeeze a ring
+5 · Squeeze a ring | Double-click a ring · Scale tool | Drag the yellow centre box
+Part 6 · Move a ring
+6 · Move a ring | Insert an edge loop · double-click it | Move tool, green arrow, drag up or down
+Part 7 · Shape two rings at once
+7 · Shape two rings | Double-click one ring · Shift + double-click another | Scale
+Part 8 · Make it fancy
+8 · Make it fancy | Close edge loops · scale or move | Right mouse → Face · Edit Mesh → Extrude the top face
+Part 9 · Assignment
+9 · Fancy column | Edge loops, select loops, scale, move, extrude | File → Save Scene As with your name
+```
+
+## Part 1 · Set up the cube
+
+| Channel Box | Value |
+| --- | --- |
+| polyCube1 → Width | 1.5 |
+| polyCube1 → Height | 6 |
+| polyCube1 → Depth | 1.5 |
+| pCube1 → Translate Y | 3 |
+
+**Quick notes:** Maya's cube starts 1 unit on each side. Height 6 makes it tall. It grows up and down from the middle, so Translate Y 3 lifts it to stand on the grid.
+
+1. Open Maya. Click **File → New Scene**. The viewport shows an empty grid.
+2. Check the **menu set** box at the far left, under the menu bar. If it doesn't say **Modeling**, click it and choose **Modeling**.
+3. Click **Create → Polygon Primitives → Cube**. A small grey cube appears in the middle of the grid.
+4. Look at the **Channel Box** on the right. At the top it says **pCube1**. Under it, in **INPUTS**, click **polyCube1**. A list opens with **Width**, **Height** and **Depth**.
+5. Click in **Height**, type **6**, press **Enter**. The cube stretches up and down.
+6. Click in **Width**, type **1.5**, press **Enter**. Do the same for **Depth**.
+7. Click in **Translate Y** (near the top of the Channel Box), type **3**, press **Enter**. The column jumps up so its bottom sits on the grid.
+
+- [ ] A tall, thin block stands on the grid
+- [ ] polyCube1 shows Width 1.5, Height 6, Depth 1.5, and Translate Y is 3
+
+## Part 2 · Add edge loops
+
+Edge loops are rings that go around the column, like loop cuts in Blender. They let you shape one section without changing the rest.
+
+1. Click **Mesh Tools → Insert Edge Loop**.
+2. Move your mouse onto one of the column's **upright** (up and down) edges. Click it. A new ring appears all the way around the column where you clicked.
+3. Keep clicking on upright edges to add more rings. Add about **five** near the top and **five** near the bottom.
+4. When you are done, click the **Select Tool** (the arrow at the top of the Tool Box). The Insert Edge Loop tool stops. **Shortcut: Q**
+
+- [ ] About ten rings go around the column, grouped near the top and bottom
+
+## Part 3 · Remove an edge loop
+
+Everyone adds a ring in the wrong place sometimes. Here is how to fix it.
+
+1. Add one extra ring on purpose in the middle with **Mesh Tools → Insert Edge Loop**, then click the **Select Tool**.
+2. Move your mouse over the column, **hold down the right mouse button**, and a marking menu pops up. Slide to **Edge** and let go. The column shows its edges, ready to pick. **Shortcut: F10**
+3. **Double-click** one edge of the extra ring. The whole ring lights up, all the way around.
+4. Click **Edit Mesh → Delete Edge/Vertex**. The ring disappears. **Shortcut: Ctrl + Delete**
+5. If you want it back, use **Mesh Tools → Insert Edge Loop** again.
+
+- [ ] The extra ring in the middle is gone
+- [ ] The column still has its rings at the top and bottom
+
+## Part 4 · Look around
+
+In Maya you hold **Alt** while you use the mouse to move the view. This is different from Blender, so practise it now.
+
+1. Hold **Alt** and drag with the **left** mouse button. The view spins around the column.
+2. Hold **Alt** and drag with the **middle** mouse button (press the wheel). The view slides left, right, up and down.
+3. Hold **Alt** and drag with the **right** mouse button, or roll the wheel. The view zooms in and out.
+4. If you lose the column, move your mouse over the viewport and press **F**. The view jumps to fit the selected thing. (No menu needed for this one: **View → Frame Selection** does the same.)
+
+- [ ] I can spin, slide and zoom the view, and press F to find the column again
+
+## Part 5 · Squeeze a ring
+
+1. Make sure you are still picking edges (right mouse button on the column → **Edge**).
+2. **Double-click** an edge of a ring. The whole ring lights up.
+3. Click the **Scale Tool** in the Tool Box. Coloured handles with small boxes on the ends appear on the ring. **Shortcut: R**
+4. Drag the **yellow box in the middle** to the left. The ring pulls in and the column gets thinner there.
+
+- [ ] One section of the column is skinnier than the rest
+
+## Part 6 · Move a ring
+
+1. Use **Mesh Tools → Insert Edge Loop** to add a new ring near the bottom, then click the **Select Tool**.
+2. **Double-click** an edge of the new ring so the whole ring is selected.
+3. Click the **Move Tool** in the Tool Box. Red, green and blue arrows appear. **Shortcut: W**
+4. Drag the **green** arrow. In Maya, green (Y) is up and down, so the ring slides only up or down.
+
+- [ ] A ring has moved up or down, and the shape of the column changed
+
+## Part 7 · Shape two rings at once
+
+1. **Double-click** an edge of one ring. The whole ring lights up.
+2. Hold **Shift** and **double-click** an edge of a second ring. Now both rings are selected.
+3. To check, hold **Alt** and drag with the left mouse button to spin your view. Both rings should be lit up on every side.
+4. Click the **Scale Tool** and drag the **yellow centre box** to the left. Both rings squeeze together.
+
+- [ ] Two rings are selected all the way around
+- [ ] Scaling changed both rings at the same time
+
+## Part 8 · Make it fancy
+
+1. Add a few edge loops very close together, then scale or move them to make bands and grooves.
+2. To raise the top, hold the **right mouse button** on the column and choose **Face**. **Shortcut: F11**
+3. Click the top face of the column. It lights up.
+4. Click **Edit Mesh → Extrude**. A handle appears on the top face. **Shortcut: Ctrl + E**
+5. Drag the **blue** arrow of that handle up. A new piece grows from the top. (After an extrude, the blue arrow points straight out of the face, which here is up.)
+6. Hold the **right mouse button** on the column and choose **Object Mode** when you are done. **Shortcut: F8**
+
+- [ ] Your column has at least three different shaped sections
+- [ ] The top has been extruded or shaped
+
+## Part 9 · Assignment
+
+Make a **fancy column** using the skills from this lesson: edge loops, selecting loops, scaling, moving and extruding. Try different ideas, like a wide base, a thin middle and a decorated top.
+
+1. Click **File → Save Scene As**.
+2. Name the file with your name, for example **FancyColumn_YourName**, and keep the file type **Maya Binary (.mb)**.
+3. Click **Save As**.
+
+- [ ] My column uses edge loops, scaling, moving and extruding
+- [ ] My scene is saved with my name
+
+## Extra · Finished early?
+
+Optional. Put your Maya column beside your Blender column in your head (or on screen) and write down **two things that were easier in Maya** and **two that were easier in Blender**. Then try one more trick: select a ring, use the **Scale Tool**, and drag only the **red** box. The ring squashes in one direction only, like a flat side on the column.
