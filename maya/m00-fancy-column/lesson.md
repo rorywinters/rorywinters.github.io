@@ -94,6 +94,7 @@ Part 9 · Assignment
 3. Click **Create → Polygon Primitives → Cube** ![Polygon Cube icon](../../assets/maya/icon-shelf-02-cube.png). A small grey cube appears in the middle of the grid.
    ![Maya window right after making the cube: the cube sits in the middle of the grid, and here the right side shows the Attribute Editor](../../assets/maya/shots/full-window-new-cube-attribute-editor.png)
 4. Look at the **Channel Box** ![Channel Box button icon](../../assets/maya/icon-panel-switch-show-channel-box-layer-editor.png) on the right. If the right side shows the **Attribute Editor** instead (tabs along the top: pCube1, pCubeShape1, polyCube1, and a long list of grey bars), click **Windows → General Editors → Channel Box / Layer Editor** to switch to the Channel Box. At the top it says **pCube1**. Under it, in **INPUTS**, click **polyCube1**. A list opens with **Width**, **Height** and **Depth**.
+   ![Maya window with the Channel Box on the right: pCube1 at the top, and polyCube1 under INPUTS](../../assets/maya/shots/full-window-new-cube-channel-box.png)
 5. Click in **Height**, type **6**, press **Enter**. The cube stretches up and down.
 6. Click in **Width**, type **1.5**, press **Enter**. Do the same for **Depth**.
 7. Click in **Translate Y** (near the top of the Channel Box), type **3**, press **Enter**. The column jumps up so its bottom sits on the grid.

@@ -400,5 +400,17 @@
   "used_in": [
    "maya/m00-fancy-column"
   ]
+ },
+ {
+  "file": "shots/full-window-new-cube-channel-box.png",
+  "label": "The whole Maya window right after making a cube, with the Channel Box on the right: pCube1 at the top, its Translate, Rotate and Scale boxes, and polyCube1 under INPUTS (click it to get Width, Height, Depth)",
+  "where": "Whole Maya window; Channel Box on the right",
+  "shows": "Translate 0 0 0, Rotate 0 0 0, Scale 1 1 1, Visibility on; Poly Modeling shelf; Workspace General",
+  "version": "Maya 2027.2",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": [
+   "maya/m00-fancy-column"
+  ]
  }
 ]
