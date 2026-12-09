@@ -2,6 +2,7 @@
 title: A Swimming Piranha
 program: Blender 5.3
 foldintro: yes
+status: approved
 blurb: Import a ready-made low-poly piranha, give it a backbone of five bones from nose to tail, then keyframe a side-to-side wave that travels down its body so it swims in a loop. About 40 minutes.
 ---
 A fish swims by sending a wave down its body: the head barely moves, and each part further back swings a little more, ending in a big flick of the tail. In this lesson you rig a piranha with a backbone of five bones and keyframe that wave. It builds on the tube man's bone chain, with the chain lying flat instead of standing up. These steps are for Blender 5.3.
