@@ -78,7 +78,7 @@ Part 1 · Candle and flame
 1B · Candle | Add → Mesh → Cylinder | Dim 0.6 · 0.6 · 2 · Loc Z 1 · Object → Shade Auto Smooth
 1C · Flame | Add → Mesh → UV Sphere | Dim 0.3 · 0.3 · 0.6 · Loc Z 2.35 · Object → Shade Smooth
 Part 2 · The bone chain
-2A · Armature | Object Mode · Add → Armature · In Front · Loc Z 2.05 · View → Frame Selected
+2A · Armature | Object Mode · Add → Armature · In Front · View → Sidebar (N) · Item · Loc Z 2.05 · View → Frame Selected
 2B · First bone | Edit Mode · Tail Z 0.2
 2C · Chain | Armature → Extrude · Z · 0.2 · twice
 2D · Names | Edit Mode · tick Names · Edit → Rename Active Item (F2) · Flame1, Flame2, Flame3
@@ -176,7 +176,7 @@ Z | 0.6 m
 ![The Armature data tab (running figure, highlighted on the left) with its panels closed: Motion Paths, Viewport Display, Inverse Kinematics, Selection Sets, Animation, Custom Properties](../../assets/blender5.3/shots/armature-data-tab-panels.png)
 
 ![Viewport Display opened: under Show are Names, Shapes, Bone Colors and In Front. Tick In Front](../../assets/blender5.3/shots/armature-viewport-display-in-front.png)
-4. Set its **Location**. You can watch the bone jump up to the bottom of the flame.
+4. Open the Sidebar with **View → Sidebar** (Shortcut: N), if it isn't already showing on the right side of the 3D Viewport. Click its **Item** tab ![Item tab](../../assets/blender5.3/icon-sidebar-item-tab-flat.png) and set the Armature's **Location**. You can watch the bone jump up to the bottom of the flame.
 
 ```panel
 Location:
