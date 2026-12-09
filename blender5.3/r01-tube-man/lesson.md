@@ -82,7 +82,8 @@ Part 2 · The rig
 2A · Body chain | Add → Armature · Edit Mode · Tail Z 1 · Armature → Extrude Z 1 ×4
 2B · Arms | Select bone 4's tail · Extrude X 0.75 ×2 · then X -0.75 ×2
 Part 3 · Bind
-3 · Parent | Object Mode · Tube man, then Ctrl-click Armature in the Outliner · Object → Parent → With Automatic Weights
+3A · Parent | Object Mode · Tube man, then Ctrl-click Armature in the Outliner · Object → Parent → With Automatic Weights
+3B · Test | Pose Mode · Front view · rotate each bone (R) · tube follows · cancel
 Part 4 · Dance
 4A · Poses | Pose Mode · rotations from the dance table · Pose → Animation → Insert Keyframe
 4B · Loop | End 31 · Play
@@ -227,6 +228,8 @@ The arms cross the body 4 m up, right at the joint between bones 4 and 5. Branch
 
 ## Part 3 · Bind the tube man
 
+### 3A · Parent it to the armature
+
 1. **Check you are in Object Mode.** Open the **Mode** menu at the top left of the 3D Viewport. If it says **Edit Mode** or **Pose Mode**, choose **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) (Shortcut: Tab, from Edit Mode). The **Parent** choice only shows in Object Mode's **Object** menu.
 2. Click **Tube Man** in the Outliner, then hold **Ctrl** and click **Armature** in the Outliner, so Armature is the active one (lighter highlight). (In the Outliner use **Ctrl**, not Shift: Shift-click there selects a range and leaves the first object in charge, so the armature ends up *under* it.)
 3. Choose **Object → Parent → With Automatic Weights**. (Shortcut: Ctrl+P) Tube Man moves under Armature in the Outliner.
@@ -234,6 +237,26 @@ The arms cross the body 4 m up, right at the joint between bones 4 and 5. Branch
 > **What changed:** Tube Man moved under Armature in the Outliner. Each ring of the tube now follows the bone nearest to it.
 
 - [ ] In the Outliner, Tube Man is tucked under Armature
+
+### 3B · Test the rig
+
+Before you animate, check that the tube man follows his bones. A piece that stays behind now is easy to fix; once it's keyframed, it isn't.
+
+1. Click **Armature** in the Outliner and choose **Pose Mode** ![Pose Mode icon](../../assets/blender5.3/svg/icon-mode-pose.svg). (Shortcut: Ctrl+Tab)
+2. Choose **View → Viewpoint → Front** (Shortcut: Numpad 1).
+3. Click the bottom body bone. Choose **Pose → Transform → Rotate** (Shortcut: R) and move the mouse. Everything above it bends over with it.
+4. Right-click (or press **Esc**) to cancel. He springs back to standing straight.
+5. Do the same for the other body bones, then the two bones in each arm. Each part of the tube bends with the bone inside it.
+6. If any bone stayed turned, choose **Select → All** (Shortcut: A), then **Pose → Clear Transform → All**. Every bone goes back to where it started.
+
+- [ ] The body and both arms bend with their bones, and spring back when you cancel
+
+@fold Part of the tube stays behind when its bone moves
+1. **Check the rings:** a part with no rings can't bend. Body: **Number of Cuts** `9`. Arms: `7` (1C and 1D).
+2. **Check the arm bones** start at the joint 4 m up (the tail of body bone 4) and run out along X.
+3. **Bind again:** choose **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg). Click **Tube Man** in the Outliner, hold **Ctrl** and click **Armature** in the Outliner, then choose **Object → Parent → With Automatic Weights** (Shortcut: Ctrl+P).
+4. Test again (steps 1 to 5 above).
+@endfold
 
 ## Part 4 · Make it dance
 

@@ -83,7 +83,8 @@ Part 2 · The spine
 2A · First bone | Add → Armature · In Front · Edit Mode · Head 0 · −1 · 0 · Tail 0 · −0.6 · 0
 2B · Chain | Select the tail · Armature → Extrude Y 0.4 ×4
 Part 3 · Bind
-3 · Parent | Object Mode · Piranha, then Ctrl-click Armature in the Outliner · Object → Parent → With Automatic Weights
+3A · Parent | Object Mode · Piranha, then Ctrl-click Armature in the Outliner · Object → Parent → With Automatic Weights
+3B · Test | Pose Mode · Top view · rotate each bone (R) · fish follows · cancel
 Part 4 · Swim
 4A · Poses | Pose Mode · Rotation Z from the swim table · Pose → Animation → Insert Keyframe
 4B · Loop | End 24 · Play
@@ -160,6 +161,8 @@ Z | 0 m
 
 ## Part 3 · Bind the piranha
 
+### 3A · Parent it to the armature
+
 1. **Check you are in Object Mode.** Open the **Mode** menu at the top left of the 3D Viewport. If it says **Edit Mode** or **Pose Mode**, choose **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) (Shortcut: Tab, from Edit Mode). The **Parent** choice only shows in Object Mode's **Object** menu.
 2. Click **Piranha** in the Outliner, then hold **Ctrl** and click **Armature** in the Outliner, so Armature is the active one (lighter highlight). (In the Outliner use **Ctrl**, not Shift: Shift-click there selects a range and leaves the first object in charge, so the armature ends up *under* it.)
 3. Choose **Object → Parent → With Automatic Weights**. (Shortcut: Ctrl+P) Piranha moves under Armature in the Outliner.
@@ -167,6 +170,25 @@ Z | 0 m
 > **What changed:** Piranha moved under Armature in the Outliner. Each slice of the fish now follows the bone nearest to it.
 
 - [ ] In the Outliner, Piranha is tucked under Armature
+
+### 3B · Test the rig
+
+Before you animate, check that the fish follows its bones. A piece that stays behind now is easy to fix; once it's keyframed, it isn't.
+
+1. Click **Armature** in the Outliner and choose **Pose Mode** ![Pose Mode icon](../../assets/blender5.3/svg/icon-mode-pose.svg). (Shortcut: Ctrl+Tab)
+2. Choose **View → Viewpoint → Top** (Shortcut: Numpad 7), so you look down on the fish.
+3. Click **bone 5** (the tail bone). Choose **Pose → Transform → Rotate** (Shortcut: R) and move the mouse. The tail swings from side to side with the bone.
+4. Right-click (or press **Esc**) to cancel. The tail springs back to where it was.
+5. Do the same for bones 4, 3, 2 and 1. Each slice of the fish bends with the bone inside it, and the bones in front of it stay still.
+6. If any bone stayed turned, choose **Select → All** (Shortcut: A), then **Pose → Clear Transform → All**. Every bone goes back to where it started.
+
+- [ ] Each part of the fish swings with the bone inside it, and springs back when you cancel
+
+@fold Part of the fish stays behind when its bone moves
+1. **Check the numbers:** choose **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg), click **Armature**, choose **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg) (Shortcut: Tab) and click bone 1. In the Item tab, check **Head** `0 · -1 · 0` and **Tail** `0 · -0.6 · 0`, with **Tail Z** `0`. All five bones should run through the middle of the fish (see the 📷 picture in 2B).
+2. **Bind again:** choose **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg). Click **Piranha** in the Outliner, hold **Ctrl** and click **Armature** in the Outliner, then choose **Object → Parent → With Automatic Weights** (Shortcut: Ctrl+P).
+3. Test again (steps 1 to 5 above).
+@endfold
 
 ## Part 4 · Make it swim
 
