@@ -235,8 +235,11 @@ Every object is placed by typing its numbers into the **Properties Bar**, not by
 | **TextRight** | 660 | 30 | 100 | 60 | 0 | 36 | White | Center |
 
 1. Double-click the layout, choose **Text**, name it **TextLeft**, click **Insert**, then click on the layout.
-2. Type the values from the table into the **Properties Bar**. A white 0 appears left of centre near the top.
-3. Repeat with a new **Text** object called **TextRight**. A second 0 appears right of centre.
+2. Type the Position, Size, **Text** (`0`) and **Font size** (`36`) from the table into the **Properties Bar**.
+3. **Colour:** the text starts black, so on the black background you can't see it yet. In the **Properties Bar**, click the **Color** box, type `FFFFFF` (white) in the **HEX** box and click **OK**. A white 0 appears left of centre near the top. Set **Horizontal alignment** to **Center**.
+4. Repeat steps 1 to 3 with a new **Text** object called **TextRight**, using its row of the table. A second white 0 appears right of centre.
+
+> **Can't see the 0?** Check the **Color** is white `FFFFFF`, **Text** is `0`, and the box is **100 × 60**. A box smaller than the number hides it.
 
 ### 3F · Sharp pixels
 
@@ -419,7 +422,13 @@ Action 2 of 5: show the new score.
 
 7. Click the grey **Add action** on event 5 again. Double-click **TextRight**.
 8. Double-click **Set text**.
-9. In the **Text** box type `ScoreRight` (no quote marks, so it shows the number, not the word). Click **Done**.
+9. In the **Text** box type `ScoreRight` (no quote marks, so it shows the number, not the word). Click **Done**. Event 5 now has a second action: **TextRight: Set text to ScoreRight**.
+
+**Quick test:** click **Preview** ![Preview button: a black play triangle](../assets/construct3/icon-preview.png) and miss the ball on purpose. When it goes off the left edge, the right-hand 0 starts counting up very fast (1, 2, 3...). That's right for now: the ball stays off the screen, so event 5 keeps adding 1. Action 3 brings the ball back, which stops it. Close the preview tab.
+
+- [ ] Missing the ball makes the right-hand number count up
+
+> **Score not working?** If it shows the word **ScoreRight**, double-click the action and take out the quote marks. If it stays at **0**, check the action says **TextRight** (not TextLeft), the variable at the top of the sheet says **Global number ScoreRight**, and **Add 1 to ScoreRight** is the first action, above Set text.
 
 Action 3 of 5: put the ball back in the centre.
 
@@ -449,8 +458,8 @@ Action 1 of 5: add 1 to your score.
 
 Action 2 of 5: show the new score.
 
-21. Grey **Add action** → double-click **TextLeft** → double-click **Set text**.
-22. In the **Text** box type `ScoreLeft`. Click **Done**.
+21. Click the grey **Add action** on event 6 again. Double-click **TextLeft**, then double-click **Set text**.
+22. In the **Text** box type `ScoreLeft` (no quote marks). Click **Done**. Event 6 now has a second action: **TextLeft: Set text to ScoreLeft**.
 
 Action 3 of 5: put the ball back in the centre.
 
@@ -475,6 +484,17 @@ Action 5 of 5: serve toward the computer.
 - [ ] The event sheet has events 1 to 6
 - [ ] The ball bounces off both paddles and speeds up during a rally
 - [ ] Missing the ball raises the other side's score, and the ball serves again from the centre
+
+**If the score doesn't show or go up**
+
+| Problem | Fix |
+| --- | --- |
+| No 0 at the top | The text is black. Click the Text object, then the **Color** box, and type `FFFFFF` in **HEX**. Also check its box is **100 × 60**. |
+| It shows the word ScoreRight | You typed quote marks. Double-click the **Set text** action and type `ScoreRight` with no quote marks. |
+| The number stays at 0 | The **Set text** action is missing or on the wrong Text object. Event 5 needs **TextRight**, event 6 needs **TextLeft**. |
+| The number shows 1 less than it should | **Set text** is above **Add to**. Drag **Add to** up so it is the first action. |
+| The number counts up very fast and the ball never comes back | **Set position** (`640`, `360`) is missing from that event. |
+| ScoreRight isn't in the Variable list | It wasn't made, or it was made inside an event. At the top of the sheet you need **Global number ScoreRight = 0** (step 6A). |
 
 ## Part 7 · Play it on a phone
 

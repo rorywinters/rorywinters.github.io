@@ -1,5 +1,12 @@
 [
   {
+    "id": "pong-score-text-dec9",
+    "date": "Dec 9",
+    "title": "Pong 3E and 6C: score text colour step (HEX FFFFFF), quick test after Set text, and an 'If the score doesn't show or go up' table",
+    "url": "/pong/",
+    "note": "Check: does the Color box in Construct 3 open a picker with a HEX box? Does the right number count up fast before Set position is added?"
+  },
+  {
     "id": "eyes-childof-dec9",
     "date": "Dec 9",
     "title": "Tube Man Extra: Eyes with a Child Of constraint (Object Constraints tab → Add Object Constraint → Child Of → Target Armature, Bone Body5, Set Inverse when it jumps). Piranha version approved Dec 9.",
