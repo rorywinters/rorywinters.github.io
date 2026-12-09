@@ -159,6 +159,9 @@ Z | 0.6 m
 
 Each leg gets two bones: the **upper leg** from hip to knee, and the **lower leg** from knee to foot. Stay in **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg) for this whole part.
 
+> **Type the names exactly:** in Part 4 you mirror these four legs to the right side with **Armature → Symmetrize**. Blender reads the **.L** at the end of each name (capital L, with the dot) to know a bone is on the left. It makes the copy on the right and names it **.R** for you, so `Leg1.L` becomes `Leg1.R`. A bone named without **.L** (or still called **Bone**) won't get a right-side twin with the right name, and the walk in Part 5 uses these names.
+
+
 ### 3A · Leg 1, upper bone
 
 New bones appear at the **3D Cursor** (the red-and-white ring, now in the middle of the spider). Move the cursor out in front of the spider first, so each new bone shows up on its own where you can see it.
@@ -193,7 +196,7 @@ Y | -0.54 m
 Z | 0.9 m
 ```
 
-5. **Name bone:** choose **Edit → Rename Active Item** (Shortcut: F2), type `Leg1.L` and press **Enter**.
+5. **Name bone:** choose **Edit → Rename Active Item** (Shortcut: F2), type `Leg1.L` and press **Enter**. The **.L** matters: it's how Blender mirrors this bone to the right side later.
    ![Done: Leg1.L runs from the hip up to the knee of the front-left leg, beside the Body bone](../../assets/blender5.3/shots/spider-leg1-upper-bone.png)
 
 ### 3B · Leg 1, lower bone
