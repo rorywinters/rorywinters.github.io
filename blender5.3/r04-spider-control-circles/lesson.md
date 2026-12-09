@@ -66,11 +66,11 @@ A spider lifts four legs at a time, in a zigzag. Each group gets one colour. In 
 
 | Bone | Translation Y | Rotation X | Scale X · Y · Z |
 | --- | --- | --- | --- |
-| **Body** | 0.7 | 0° | 1 · 1 · 1 |
+| **Body** | 0.3 | 0° | 1 · 1 · 1 |
 | Every leg (Leg1 to Leg4, .L and .R) | 0.57 | 90° | 0.2 · 0.2 · 0.2 |
 | Leaders (**Leg1.L**, **Leg2.L**) | 0.57 | 90° | 0.35 · 0.35 · 0.35 |
 
-**Quick notes:** Translation Y slides the ring along the bone (0.57 puts it at the knee). Rotation X 90 stands the ring up so it wraps around the leg. The Body ring has no rotation, so it lies flat around the whole spider.
+**Quick notes:** Translation Y slides the ring along the bone (0.57 puts a leg ring at the knee; 0.3 centres the Body ring between the front and back feet). Rotation X 90 stands the ring up so it wraps around the leg. The Body ring has no rotation, so it lies flat around the whole spider.
 
 ```brief
 Part 1 · Open your spider
@@ -80,7 +80,7 @@ Part 2 · Fix the twist
 Part 3 · The circle
 3 · Add a circle | Object Mode · Add → Mesh → Circle · name CTRL_Circle
 Part 4 · Rings on the bones
-4A · Body ring | Armature showing · Pose Mode · Body · Bone tab → Viewport Display → Custom Shape · CTRL_Circle · Translation Y 0.7
+4A · Body ring | Armature showing · Pose Mode · Body · Bone tab → Viewport Display → Custom Shape · CTRL_Circle · Translation Y 0.3
 4B · Leg rings | Leg1.L · CTRL_Circle · Y 0.57 · Rotation X 90 · Scale 0.2 · Copy to Selected → 8 legs
 4C · Leaders | Leg1.L and Leg2.L · Scale 0.35
 Part 5 · Colours
@@ -139,18 +139,18 @@ The rings are all drawn from one circle object.
 2. Click the **Body** bone (along the middle of the spider). It turns light blue.
 3. Click the **Bone** tab ![Bone tab](../../assets/blender5.3/icon-tab-bone.png) in the Properties editor. Open **Viewport Display**, then open **Custom Shape**.
 4. Click the **Custom Object** box and choose **CTRL_Circle** from the list. The Body bone disappears and a ring takes its place, standing at the front of the spider.
-5. Set **Translation** so the ring moves to the middle of the spider. It lies flat around the whole spider, with every foot inside it.
+5. Set **Translation Y** to `0.3`. The ring slides back and lies flat around the spider, centred between the front and back feet, with all eight feet inside it. Leave **Scale** at `1`.
 
 ```panel
 Translation:
 X | 0 m
-Y | 0.7 m
+Y | 0.3 m
 Z | 0 m
 ```
 
 > **Pick the right one:** the ring should lie flat, like a hula hoop on the ground around the spider. If it stands up like a wheel, set **Rotation X** in the same panel to `90` (or back to `0` if you typed something there).
 
-- [ ] A big flat ring circles the spider at body height
+- [ ] A big flat ring circles the spider at body height, with all eight feet inside it
 - [ ] Clicking the ring selects Body
 
 ### 4B · The leg rings
@@ -241,6 +241,7 @@ Optional.
 | Problem | Fix |
 | --- | --- |
 | You can't click the Armature, or no bones show | It's hidden (you hid it in Rigging 3). Click the eye ![Eye icon](../../assets/blender5.3/icon-hide-in-viewport.png) next to **Armature** in the Outliner. |
+| The front feet stick out of the Body ring | Check the Body's **Translation Y** is `0.3`, not `0.7`. |
 | Recalculate Roll is greyed out | You must be in **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg) with the bones selected (**Select → All** (Shortcut: A)). |
 | Custom Shape is missing | You are in Object Mode or Edit Mode. Go to **Pose Mode** ![Pose Mode icon](../../assets/blender5.3/svg/icon-mode-pose.svg) and click a bone. |
 | The ring is huge | **Scale** is still `1`. Set it to `0.2` (or `0.35` for the leaders). |
