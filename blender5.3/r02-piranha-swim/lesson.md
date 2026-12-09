@@ -147,6 +147,7 @@ Z | 0 m
 2. Choose **Armature → Extrude** (Shortcut: E), press **Y**, type `0.4`, press **Enter**. A second bone grows towards the tail.
    ![The Armature menu in Edit Mode, with Extrude (E) near the top](../../assets/blender5.3/shots/armature-menu-edit-mode.png)
 3. Do this **four times** in all. Five bones now run end to end through the fish, the last one ending at the tip of the tail.
+   ![Five bones end to end through the middle of the piranha, from the nose to the tip of the tail](../../assets/blender5.3/shots/piranha-five-bone-spine.png)
 4. Go back to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg). (Shortcut: Tab)
 
 > **Pick the right one:** Type `0.4`, not `-0.4`. The bones must grow towards the tail (+Y). If a bone grows out of the nose, undo and try again.

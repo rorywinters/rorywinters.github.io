@@ -1,2042 +1,2063 @@
 [
- {
-  "file": "shots/3dviewport-sidebar-tabs.png",
-  "label": "Full Blender 5.3 window, default cube, sidebar open",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.3",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/5-3-splash-quick-setup.png",
-  "label": "Splash: Import 5.2 preferences",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.3.0",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/add-cylinder-panel-tall-ui.png",
-  "label": "Blender, Add Cylinder operator panel, cylinder on axle (tall window)",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/add-mesh-quad-sphere.png",
-  "label": "Add > Mesh menu with Plane, Cube, Circle, UV Sphere, Monkey etc. (5.3; Modern Primitive add-on visible)",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.3",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/add-scene-effect-bloom.png",
-  "label": "Search result: Camera & Lens Effects > Bloom (5.3)",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.3",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/add-scene-effect-list-1.png",
-  "label": "Add Scene Effect list: Bloom, Chromatic Aberration, Film Grain, Vignette (5.3)",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.3",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/add-scene-effect-list-2.png",
-  "label": "Scene effect list continued: Creative effects, globe download icons (5.3)",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.3",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/add-single-bone.png",
-  "label": "The Add menu while editing an armature (Edit Mode): it has one choice, Single Bone, which adds a new bone",
-  "where": "3D Viewport header, Add menu",
-  "shows": "Single Bone, Shortcut Shift A",
-  "version": "Blender 5.3",
-  "added": "2026-12-08",
-  "label_from": "rory-chat",
-  "used_in": [
-   "blender5.3/r03-spider-walk/"
-  ]
- },
- {
-  "file": "shots/add-uv-sphere-low-segments.png",
-  "label": "Add UV Sphere panel, 4 segments 3 rings",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.2",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/adjust-symmetrize.png",
-  "label": "The Symmetrize settings: Direction -X to +X, Threshold 0.0001 m",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "lesson-alt",
-  "used_in": [
-   "blender5.3/s01-sidebar-search-outliner/"
-  ]
- },
- {
-  "file": "shots/apartment-building-textured.png",
-  "label": "Textured apartment building, material slots",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.3",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/apartment-geometry-nodes-crop.png",
-  "label": "Geometry Nodes crop for apartment UVs",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/apartment-geometry-nodes-tree-2.png",
-  "label": "Geometry nodes tree apartment, wider view",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/apartment-geometry-nodes-tree.png",
-  "label": "Geometry Nodes tree for apartment building",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/area-light-output-properties-video.png",
-  "label": "Output properties FFmpeg video settings",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.2",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/armature-data-tab-panels.png",
-  "label": "The Armature data tab (running figure, highlighted on the left) with its panels closed: Motion Paths, Viewport Display, Inverse Kinematics, Selection Sets, Animation, Custom Properties",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "lesson-alt",
-  "used_in": [
-   "blender5.3/r00-candle-flame/"
-  ]
- },
- {
-  "file": "shots/armature-data-tab-where.png",
-  "label": "Labelled: where the Armature data tab (green running figure) and the Bone tab (green bone) are, near the bottom of the Properties tabs, when an armature is selected",
-  "where": "Properties editor, bottom right, left edge tab column",
-  "shows": "Made from armature-edit-mode-window.png for beginners",
-  "version": "Blender 5.3",
-  "added": "2026-12-08",
-  "label_from": "rory-chat",
-  "used_in": [
-   "blender5.3/r03-spider-walk/"
-  ]
- },
- {
-  "file": "shots/armature-edit-mode-bone-tail.png",
-  "label": "Full Blender 5.3 window: candle with armature, bone properties (rigging lesson)",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.3",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/armature-edit-mode-window.png",
-  "label": "The whole Blender window while editing a new armature (Edit Mode): Armature menu in the header, the bone in the middle of the grid, the Outliner showing Armature, Pose, Armature data and Bone, and the Properties tabs on the right",
-  "where": "Whole window",
-  "shows": "Edit Mode, one bone, Properties showing the Render tab",
-  "version": "Blender 5.3",
-  "added": "2026-12-08",
-  "label_from": "rory-chat",
-  "used_in": []
- },
- {
-  "file": "shots/armature-in-front-checkbox.png",
-  "label": "In Front checkbox ticked (armature)",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/armature-menu-edit-mode.png",
-  "label": "The Armature menu while editing an armature (Edit Mode): Extrude, Duplicate, Symmetrize, Names, Parent, Delete and more",
-  "where": "3D Viewport header, Armature menu (only in Edit Mode on an armature)",
-  "shows": "Extrude E, Extrude to Cursor Ctrl Right Mouse, Duplicate Shift D, Fill Between Joints F, Split Y, Separate Bones P, Switch Direction Alt F, Symmetrize, Bone Settings Shift W",
-  "version": "Blender 5.3",
-  "added": "2026-12-08",
-  "label_from": "rory-chat",
-  "used_in": [
-   "blender5.3/r00-candle-flame/",
-   "blender5.3/r01-tube-man/",
-   "blender5.3/r02-piranha-swim/",
-   "blender5.3/r03-spider-walk/"
-  ]
- },
- {
-  "file": "shots/armature-motion-paths-panel.png",
-  "label": "The Motion Paths panel in the Armature data tab (the first panel there, not the one for In Front): Paths Type, Calculation Range, Step, Calculate and Update All Paths. It draws a line showing where a bone travels over time.",
-  "where": "Properties editor, Armature data tab, top panel",
-  "shows": "Paths Type In Range, Calculation Range Scene Frame Range, Start 1, End 250, Step 1, Nothing to show yet",
-  "version": "Blender 5.3",
-  "added": "2026-12-08",
-  "label_from": "rory-chat",
-  "used_in": []
- },
- {
-  "file": "shots/armature-viewport-display-full.png",
-  "label": "The Viewport Display panel in the Armature data tab, as it starts: Display As, the Show tick boxes (Names, Shapes, Bone Colors, In Front), Axes and Relations. Tick Names to see bone names and In Front to see bones through the model.",
-  "where": "Properties editor, Armature data tab, second panel",
-  "shows": "Display As Octahedral; Names off, Shapes on, Bone Colors on, In Front off; Relations Tail",
-  "version": "Blender 5.3",
-  "added": "2026-12-08",
-  "label_from": "rory-chat",
-  "used_in": [
-   "blender5.3/r04-spider-control-circles/"
-  ]
- },
- {
-  "file": "shots/armature-viewport-display-in-front.png",
-  "label": "Viewport Display opened: under Show are Names, Shapes, Bone Colors and In Front. Tick In Front",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "lesson-alt",
-  "used_in": [
-   "blender5.3/r00-candle-flame/"
-  ]
- },
- {
-  "file": "shots/armature-viewport-display-names-in-front.png",
-  "label": "The Viewport Display panel set up for rigging: Names and In Front ticked, so every bone shows its name and can be seen through the model",
-  "where": "Properties editor, Armature data tab, second panel",
-  "shows": "Names on, Shapes on, Bone Colors on, In Front on; Display As Octahedral",
-  "version": "Blender 5.3",
-  "added": "2026-12-08",
-  "label_from": "rory-chat",
-  "used_in": [
-   "blender5.3/r03-spider-walk/"
-  ]
- },
- {
-  "file": "shots/blender-menu.png",
-  "label": "Blender logo menu: Splash Screen, About Blender, Install Application Template, System (5.3)",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.3",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/bouncing-ball-render-squash.png",
-  "label": "Render of ball squashing on floor",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/bouncing-ball-render.png",
-  "label": "Render of ball above floor",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/bouncing-circle-graph-editor-channels.png",
-  "label": "Graph Editor with channel list",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.2",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/bouncing-circle-graph-editor.png",
-  "label": "Graph Editor curve for bounce",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.2",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/bouncing-circle-timeline.png",
-  "label": "Red circle bounce, camera view and timeline",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.2",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/camera-data-icon.png",
-  "label": "Camera object data icon (green)",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/camera-lens-perspective-24mm.png",
-  "label": "Camera Lens panel, Perspective, 24 mm",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/camera-transform-keyed.png",
-  "label": "Transform with keyed (yellow) location, rotation 85",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/camera-view-dream-room.png",
-  "label": "Camera view of dream room with transform values",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/canada-flag-mapping-bsdf-nodes.png",
-  "label": "Canada flag Mapping to Image Texture to BSDF, sheen",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/city-model-selected-perspective.png",
-  "label": "Imported city model fully selected, perspective view",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/city-model-selected-top-view.png",
-  "label": "Imported city model selected, zoomed-out view with scattered parts",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/city-model-transform-dimensions.png",
-  "label": "Imported city model selected, Transform with large Dimensions (141 x 435 m)",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/cloth-flag-falling-pinned.png",
-  "label": "Cloth flag hanging from pin",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.2",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/cloth-flag-wind-force-field.png",
-  "label": "Flag blowing, Wind force field settings",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.2",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/compositor-effects-add-scene-effect.png",
-  "label": "Compositor & Effects tab with Add Scene Effect button (5.3)",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.3",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/cube-brick-window-texture-material.png",
-  "label": "Cube with brick window texture, material panel",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.3",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/cube-keyframe-insert-menu.png",
-  "label": "Cube, Insert Keyframe menu, output panel",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.2",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/desktop-shortcut.png",
-  "label": "Windows desktop shortcut icon for Blender 5.3",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.3",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/door-texture-shader-nodes.png",
-  "label": "Shading workspace, door texture image nodes",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.2.4",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/dream-room-viewport.png",
-  "label": "Dream room scene in 3D viewport (bed, desk, lamp, plant)",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/edit-menu.png",
-  "label": "The Edit menu with Adjust Last Operation (F9) highlighted",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "lesson-alt",
-  "used_in": [
-   "blender5.3/s01-sidebar-search-outliner/"
-  ]
- },
- {
-  "file": "shots/editmode-item-dimensions.png",
-  "label": "Sidebar Transform in Edit Mode: Median, Dimensions, Global/Local (5.3)",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.3",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/editmode-toolbar-loop-cut.png",
-  "label": "Edit Mode toolbar with the Loop Cut tool highlighted",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "lesson-alt",
-  "used_in": [
-   "blender5.3/r01-tube-man/"
-  ]
- },
- {
-  "file": "shots/editmode-toolbar-names-select-box.png",
-  "label": "Blender edit mode toolbar with labels, Select Box highlighted",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/editmode-toolbar-names.png",
-  "label": "Blender edit mode toolbar with labels, Loop Cut highlighted",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/fbx-export-panel.png",
-  "label": "The FBX export window in Blender 5.3 before any changes: Path Mode Auto, all six Object Types highlighted, Apply Scalings All Local. Change the three bold settings from the table.",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "lesson-alt",
-  "used_in": [
-   "unreal/city-from-blender/"
-  ]
- },
- {
-  "file": "shots/fbx-export-settings-done.png",
-  "label": "Export FBX options: Path Mode Copy, Mesh, FBX Units Scale, Apply Unit",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/fbx-export-settings-final.png",
-  "label": "The finished FBX export settings: Path Mode Copy with Embed Textures blue, only Mesh highlighted, Apply Scalings FBX Units Scale, and cityJB.fbx in the name box",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "lesson-alt",
-  "used_in": [
-   "unreal/city-from-blender/"
-  ]
- },
- {
-  "file": "shots/fbx-object-types-mesh-only.png",
-  "label": "Object Types after one click on Mesh: only Mesh is blue, so the camera and lights are left out.",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "lesson-alt",
-  "used_in": [
-   "unreal/city-from-blender/"
-  ]
- },
- {
-  "file": "shots/fbx-path-mode-copy-embed-on.png",
-  "label": "Path Mode Copy with the Embed Textures box turned blue",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "lesson-alt",
-  "used_in": [
-   "unreal/city-from-blender/"
-  ]
- },
- {
-  "file": "shots/file-defaults-save-startup.png",
-  "label": "The File menu open at Defaults, with Save Startup File: Make the current file the default startup file",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "lesson-alt",
-  "used_in": [
-   "blender5.3/setup-fast-renders/"
-  ]
- },
- {
-  "file": "shots/file-view-fbx-export.png",
-  "label": "Full Blender File View export FBX window with bookmarks and options",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/finished-h.png",
-  "label": "Letter H in viewport with a box-select drag rectangle (5.3)",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.3",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/flag-cloth-sim-frame-142.png",
-  "label": "Flag cloth sim mid-frame",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.2",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/flag-plane-rotate-cloth-settings.png",
-  "label": "Flag plane rotated, cloth settings",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.2",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/flag-solidify-subdivision-modifiers.png",
-  "label": "Flag with cloth, subdivision and solidify modifiers",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.2",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/globe-effect-download-assets.png",
-  "label": "Right-click on scene effect asset: Download Assets, Quick Favorites (5.3)",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.3",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/help-menu.png",
-  "label": "Help menu: Manual, Support, Release Notes, Report a Bug (5.3)",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.3",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/icon-armature-data-tab.png",
-  "label": "Armature data tab icon (green stick figure)",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/image-texture-principled-bsdf-nodes.png",
-  "label": "Image Texture to Principled BSDF to Material Output",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/item-tab-rotation-mode-xyz-euler.png",
-  "label": "The Sidebar Item tab's Rotation section: X, Y, Z at 0° with lock icons, and the rotation Mode menu under them set to XYZ Euler (change it from Quaternion here)",
-  "where": "Sidebar (View → Sidebar, Shortcut N), Item tab, Rotation; the viewport's Pan, Camera and Grid buttons show on the left",
-  "shows": "Rotation X 0°, Y 0°, Z 0°; Mode XYZ Euler",
-  "version": "5.3",
-  "added": "2026-12-09",
-  "label_from": "rory-chat",
-  "used_in": [
-   "blender5.3/r03-spider-walk/"
-  ]
- },
- {
-  "file": "shots/letter-h-cubes-model.png",
-  "label": "Letter H built from cubes in the viewport (lesson model)",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/letter-h-selected-transform-outliner.png",
-  "label": "Letter H selected with sidebar Transform, Outliner and Object properties (5.3)",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.3",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/location-animated-green-orange.png",
-  "label": "Location fields green/orange (animated, changed)",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/location-keyed-yellow.png",
-  "label": "Location fields yellow (keyframe on this frame)",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/material-principled-panels.png",
-  "label": "The Material tab's Surface panel: Base Color, Metallic, Roughness, and closed panels including Sheen",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "lesson-alt",
-  "used_in": [
-   "blender5.3/b02-waving-canadian-flag/"
-  ]
- },
- {
-  "file": "shots/menu-search-circle-to-circle.png",
-  "label": "F3 search for circle: Circle, To Circle, Circle Select (5.3)",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.3",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/menu-search-empty.png",
-  "label": "F3 operator search listing 3D Viewport Add items (5.3)",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.3",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/menu-search-splash.png",
-  "label": "Search for splash: Top Bar Blender > Splash Screen (5.3)",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.3",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/mesh-transform-looptools.png",
-  "label": "Mesh > Transform submenu showing Space Edge Loops Evenly, To Circle (5.3)",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.3",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/mirror-modifier-panel.png",
-  "label": "Mirror modifier panel, axis bisect clipping merge",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/mode-dropdown.png",
-  "label": "The Mode menu open in the 3D Viewport header",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "lesson-alt",
-  "used_in": [
-   "blender5.3/b02-waving-canadian-flag/"
-  ]
- },
- {
-  "file": "shots/navigation-buttons.png",
-  "label": "The navigation buttons under the ball, top to bottom: zoom (magnifying glass), move (hand), camera view (camera) and perspective (grid)",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "lesson-alt",
-  "used_in": [
-   "blender5.3/s01-sidebar-search-outliner/"
-  ]
- },
- {
-  "file": "shots/navigation-gizmo.png",
-  "label": "Viewport navigation gizmo with X Y Z balls (5.3)",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.3",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/new-single-bone-standing-named.png",
-  "label": "A new bone just after Add → Single Bone, with Names ticked: it stands straight up from the middle of the grid with its name beside it. The tail (top ball) is selected.",
-  "where": "3D Viewport, middle of the grid",
-  "shows": "Bone.001 (a second bone, on top of the first one); Edit Mode",
-  "version": "Blender 5.3",
-  "added": "2026-12-08",
-  "label_from": "rory-chat",
-  "used_in": []
- },
- {
-  "file": "shots/nodes-mapping-scale-closeup.png",
-  "label": "Nodes close-up: Mapping node Scale values, Image Texture settings",
-  "where": "Shading workspace, node editor (bottom half)",
-  "shows": "Blender 5.2 nodes close-up: Mapping node Scale values, Image Texture settings",
-  "version": "Blender 5.2 (taken in 5.2)",
-  "added": "2026-12-08",
-  "label_from": "rory-chat",
-  "used_in": []
- },
- {
-  "file": "shots/nodes-texture-coordinate-mapping-image-texture.png",
-  "label": "Nodes: Texture Coordinate, Mapping, Image Texture into Principled BSDF",
-  "where": "Shading workspace, node editor (bottom half)",
-  "shows": "Blender 5.2 nodes: Texture Coordinate, Mapping, Image Texture into Principled BSDF",
-  "version": "Blender 5.2 (taken in 5.2)",
-  "added": "2026-12-08",
-  "label_from": "rory-chat",
-  "used_in": []
- },
- {
-  "file": "shots/outliner-armature-bone-tree.png",
-  "label": "The Outliner with an Armature opened up: the Armature object (orange figure), its Pose, its Armature data (green figure), one Bone and Bone Collections. Click the arrows to open each level.",
-  "where": "Outliner, top right",
-  "shows": "One bone called Bone (a new armature before any extra bones)",
-  "version": "Blender 5.3",
-  "added": "2026-12-08",
-  "label_from": "rory-chat",
-  "used_in": []
- },
- {
-  "file": "shots/outliner-chevron-popover-sort.png",
-  "label": "Outliner filter popover: restriction toggles, sort, filters (5.3)",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.3",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/outliner-city-object-renamed.png",
-  "label": "Outliner object renamed City with Cube mesh data",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/outliner-collections-lights-camera.png",
-  "label": "Outliner: Room, Furniture, Lights, Camera collections",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/outliner-cube-expanded-camera-light.png",
-  "label": "Outliner: Collection with Camera, Cube (selected), Light, Point (5.3)",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.3",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/outliner-cube-row-selected.png",
-  "label": "Outliner Cube object row highlighted",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/outliner-object-row-city.png",
-  "label": "After renaming: the orange object row reads City, with the green Cube mesh data under it",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "lesson-alt",
-  "used_in": [
-   "unreal/city-from-blender/"
-  ]
- },
- {
-  "file": "shots/outliner-object-row-cube.png",
-  "label": "The Cube row in the Outliner: a blue highlight, an orange triangle icon and the name Cube",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "lesson-alt",
-  "used_in": [
-   "unreal/city-from-blender/"
-  ]
- },
- {
-  "file": "shots/outliner-room-furniture.png",
-  "label": "Outliner, Room and Furniture collections",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/outliner-room-objects-lights-camera.png",
-  "label": "Outliner lower half: furniture objects, Lights, Camera",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/outliner-sort-choices.png",
-  "label": "Outliner Sort dropdown: Alphabetical, Custom, No Sorting (5.3)",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.3",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/output-format-frame-range.png",
-  "label": "Output Format 1920x1080, 24 fps, frame range 1-120",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/output-path-camera1-pushin.png",
-  "label": "Output path set to camera1_pushin_v1",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/output-path-tmp.png",
-  "label": "Output path /tmp\\ with File Extensions tick",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/output-properties-format-frame-range.png",
-  "label": "Output Properties: resolution 1920x1080, 24 fps, frame range 1-120",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/output-properties-icon.png",
-  "label": "Output properties tab icon",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/output-properties-video-ffmpeg-mpeg4-h264.png",
-  "label": "Output Properties: output path, Media Type Video, MPEG-4 container, H.264",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/overwrite-startup-file.png",
-  "label": "The Overwrite Startup File box: Blender will start next time as it is now. Click Overwrite",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "lesson-alt",
-  "used_in": [
-   "blender5.3/setup-fast-renders/"
-  ]
- },
- {
-  "file": "shots/plane-subdivided-pin-vertex-group.png",
-  "label": "Subdivided plane, Pin vertex group",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.2",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/preferences-file-paths.png",
-  "label": "Preferences > File Paths: Fonts, Textures, Render Output (5.3)",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.3",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/preferences-menu-auto-save.png",
-  "label": "The menu that opens: Auto-Save Preferences ticked, then Save Preferences, Revert to Saved Preferences and Load Factory Preferences",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "lesson-alt",
-  "used_in": [
-   "blender5.3/setup-fast-renders/"
-  ]
- },
- {
-  "file": "shots/preferences-save-load-menu.png",
-  "label": "Preferences tabs File Paths and Save & Load with hamburger menu (5.3)",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.3",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/preferences-save-load-page.png",
-  "label": "The Preferences window: the small three-line button is in the very bottom left corner, under the list",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "lesson-alt",
-  "used_in": [
-   "blender5.3/setup-fast-renders/"
-  ]
- },
- {
-  "file": "shots/preferences-system-cycles-optix.png",
-  "label": "Preferences → System: Cycles Render Devices set to OptiX, NVIDIA GeForce RTX 5060 Ti ticked, Intel Core Ultra 7 265 unticked",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "lesson-alt",
-  "used_in": [
-   "blender5.3/setup-fast-renders/"
-  ]
- },
- {
-  "file": "shots/principled-bsdf-roughness-ior-alpha-closeup.png",
-  "label": "Close-up Principled BSDF Roughness IOR Alpha values",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/properties-visible-tabs.png",
-  "label": "The Properties tabs with their names: Physics is the blue circle with an orbit, Data the green triangle",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "lesson-alt",
-  "used_in": [
-   "blender5.3/b02-waving-canadian-flag/"
-  ]
- },
- {
-  "file": "shots/pumpkin-scene-viewport.png",
-  "label": "Viewport, pumpkin with pieces, side panel",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.2",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/remembrance-image-emission-nodes.png",
-  "label": "Remembrance image texture to Emission to Material Output",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/render-concrete-block-cube.png",
-  "label": "Render of textured block cube",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/render-cycles-gpu-compute.png",
-  "label": "Done: Render Engine Cycles, Device GPU Compute",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "lesson-alt",
-  "used_in": [
-   "blender5.3/setup-fast-renders/"
-  ]
- },
- {
-  "file": "shots/render-denoise-oidn-use-gpu-off.png",
-  "label": "Render Denoise: OpenImageDenoise, Passes Albedo and Normal, Prefilter Accurate, Quality High, and Use GPU still unticked. Tick Use GPU",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "lesson-alt",
-  "used_in": [
-   "blender5.3/setup-fast-renders/"
-  ]
- },
- {
-  "file": "shots/render-denoise-oidn-use-gpu-on.png",
-  "label": "Done: OpenImageDenoise with Use GPU ticked",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "lesson-alt",
-  "used_in": [
-   "blender5.3/setup-fast-renders/"
-  ]
- },
- {
-  "file": "shots/render-denoise-unticked.png",
-  "label": "Denoise panel collapsed and unticked",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/render-device-choices.png",
-  "label": "The Device list open: CPU and GPU Compute. Pick GPU Compute",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "lesson-alt",
-  "used_in": [
-   "blender5.3/setup-fast-renders/"
-  ]
- },
- {
-  "file": "shots/render-engine-eevee.png",
-  "label": "Render properties, Render Engine EEVEE",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/render-properties-icon.png",
-  "label": "Render properties tab icon",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/render-sampling-render-denoise-closed.png",
-  "label": "Sampling → Render: Noise Threshold, Max Samples, Min Samples, Time Limit, then Denoise (ticked, closed)",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "lesson-alt",
-  "used_in": [
-   "blender5.3/setup-fast-renders/"
-  ]
- },
- {
-  "file": "shots/render-street-corner-scene.png",
-  "label": "Render of street corner road, sidewalk, brick wall, door",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/render-tab-cycles-cpu.png",
-  "label": "The Render tab with Render Engine Cycles and Device still on CPU. Change Device to GPU Compute",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "lesson-alt",
-  "used_in": [
-   "blender5.3/setup-fast-renders/"
-  ]
- },
- {
-  "file": "shots/render-winters-tomato-soup-can.png",
-  "label": "Render of Winters Tomato Soup can",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/rough-pine-door-texture-nodes.png",
-  "label": "Rough pine door diff, normal, rough textures with Normal Map",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/scene-effect-new.png",
-  "label": "Scene Effect panel with New button (5.3)",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.3",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/scene-properties-camera.png",
-  "label": "Scene properties tab, Camera, Gravity",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/select-mode-buttons.png",
-  "label": "The three select mode buttons: Vertex (left, highlighted), Edge and Face",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "lesson-alt",
-  "used_in": [
-   "blender5.3/b02-waving-canadian-flag/"
-  ]
- },
- {
-  "file": "shots/selection-mode-buttons-new-replace-extend.png",
-  "label": "Selection mode buttons (new / extend / subtract) in header (5.3)",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.3",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/shader-add-search-light.png",
-  "label": "Shader node search for light: Light Path, Light Falloff, Light Evaluation, Light Accumulation (5.3)",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.3",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/shading-apartment-edit-mode-roof.png",
-  "label": "Shading workspace edit mode, Roof material",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.3",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/shading-apartment-walls-edit-mode.png",
-  "label": "Shading workspace, walls edit mode, window image",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.3",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/shading-asphalt-normal-map-node.png",
-  "label": "Asphalt with Normal Map node",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.3",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/shading-asphalt-roughness-connected.png",
-  "label": "Asphalt cube with roughness connected",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.3",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/shading-asphalt-textures-cube.png",
-  "label": "Shading Poly Haven asphalt textures on cube",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.3",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/shading-canada-flag-mapping-nodes.png",
-  "label": "Shading flag with Mapping and Texture Coordinate nodes",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.2",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/shading-canada-flag-texture.png",
-  "label": "Shading, Canada flag texture on plane",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.2",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/shading-plaster-textures-displacement.png",
-  "label": "Plaster textures with displacement node",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.3",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/shading-workspace-window-texture.png",
-  "label": "Shading workspace, window texture",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.2",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/shading-workspace.png",
-  "label": "The Shading workspace: the 3D Viewport on top and the node editor along the bottom half",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "lesson-alt",
-  "used_in": [
-   "blender5.3/b02-waving-canadian-flag/"
-  ]
- },
- {
-  "file": "shots/shell-maker-full-node-tree.png",
-  "label": "Full Shell Maker node tree with Set Position",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/shell-maker-geometry-nodes-curve-circle.png",
-  "label": "Shell Maker nodes with curve circle profile",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/shell-maker-geometry-nodes-group-sockets.png",
-  "label": "Shell Maker geometry node group sockets panel",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/shell-maker-spline-parameter-multiply-nodes.png",
-  "label": "Spline Parameter, Multiply, Vector Rotate nodes",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/sidebar-3d-cursor-spider-front.png",
-  "label": "Sidebar View tab, 3D Cursor Location set to move the cursor out in front of the spider (Rigging 3, Part 3A step 1)",
-  "where": "Right side of the 3D Viewport, Sidebar View tab",
-  "shows": "3D Cursor Location X 0 m, Y -1.8 m, Z 0 m",
-  "version": "5.3",
-  "added": "2026-12-09",
-  "label_from": "rory-chat",
-  "used_in": [
-   "blender5.3/r03-spider-walk/"
-  ]
- },
- {
-  "file": "shots/sidebar-item-edit-mode.png",
-  "label": "The Sidebar Item tab in Edit Mode: Median, then Dimensions, then the Global and Local buttons under them",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "lesson-alt",
-  "used_in": [
-   "blender5.3/s01-sidebar-search-outliner/"
-  ]
- },
- {
-  "file": "shots/sidebar-item-object-mode.png",
-  "label": "The Sidebar Item tab for the starting cube: Location 0, Rotation 0, Scale 1 and Dimensions 2 m",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "lesson-alt",
-  "used_in": [
-   "blender5.3/b02-waving-canadian-flag/",
-   "blender5.3/s01-sidebar-search-outliner/"
-  ]
- },
- {
-  "file": "shots/sidebar-tab-right-click-search.png",
-  "label": "Sidebar tab right-click: Search, Compact Tabs (5.3)",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.3",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/sidebar-view-tab-3d-cursor-panel.png",
-  "label": "The Sidebar's View tab (View → Sidebar, Shortcut N, then click View): Focal Length, Clip Start/End, View Lock and the 3D Cursor panel with its Location and Rotation",
-  "where": "Right side of the 3D Viewport; the tabs Item, Tool, View, Animation run down its right edge",
-  "shows": "Focal Length 50 mm; Clip Start 0.01 m, End 1000 m; 3D Cursor Location 0, 0, 0 m; Rotation 0°, XYZ Euler",
-  "version": "5.3",
-  "added": "2026-12-09",
-  "label_from": "rory-chat",
-  "used_in": []
- },
- {
-  "file": "shots/snap-target-origin.png",
-  "label": "Snapping popover: Snap Base, Snap Target, Target Selection, Affect (5.3)",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.3",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/sphere-resize-into-d8-shape.png",
-  "label": "Sphere scaled into octahedron, Resize panel",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.2",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/spider-armature-wrongly-under-spider-outliner.png",
-  "label": "WRONG parenting example (whole Blender window): the Outliner shows Armature tucked UNDER Spider, because Spider was the active object when parenting (Shift-click in the Outliner selects a range and doesn't change the active one). Correct is Spider under Armature. Also shows the Item tab, the Armature data tab with Pose Position / Bone Collections / Viewport Display (Octahedral, Names)",
-  "where": "Whole window: 3D Viewport with Sidebar Item tab, Outliner top right, Properties editor bottom right on the Armature data tab, Timeline at the bottom",
-  "shows": "Object Mode; 17 spider bones with names; Outliner: Spider > Spider (mesh), Armature > Animation, Pose, Armature",
-  "version": "5.3",
-  "added": "2026-12-09",
-  "label_from": "rory-chat",
-  "used_in": []
- },
- {
-  "file": "shots/spider-body-bone-placed.png",
-  "label": "Rigging 3 spider: the Body bone lying flat along the middle of the spider, from the eyes to the abdomen (Edit Mode, after setting Head and Tail in the Sidebar Item tab and renaming it Body)",
-  "where": "3D Viewport, perspective view",
-  "shows": "Head 0, -0.3, 0.5 m; Tail 0, 1.1, 0.6 m; bone name Body shown",
-  "version": "5.3",
-  "added": "2026-12-09",
-  "label_from": "rory-chat",
-  "used_in": [
-   "blender5.3/r03-spider-walk/"
-  ]
- },
- {
-  "file": "shots/spider-four-left-legs-bones.png",
-  "label": "Rigging 3 spider in Edit Mode: all four left legs rigged with two bones each (Leg1.L–Leg4.L hip to knee, Shin1.L–Shin4.L knee to foot) plus the Body bone; the right legs have no bones yet (end of Part 3)",
-  "where": "3D Viewport, perspective view from above the spider's left side",
-  "shows": "Bones Body, Leg1.L–Leg4.L, Shin1.L–Shin4.L",
-  "version": "5.3",
-  "added": "2026-12-09",
-  "label_from": "rory-chat",
-  "used_in": [
-   "blender5.3/r03-spider-walk/"
-  ]
- },
- {
-  "file": "shots/spider-leg1-upper-and-lower-bones.png",
-  "label": "Rigging 3 spider in Edit Mode: the front-left leg's two bones, Leg1.L from hip to knee and Shin1.L from knee to foot, next to the Body bone (end of Part 3B)",
-  "where": "3D Viewport, perspective view from the spider's left side",
-  "shows": "Bones named Body, Leg1.L and Shin1.L",
-  "version": "5.3",
-  "added": "2026-12-09",
-  "label_from": "rory-chat",
-  "used_in": [
-   "blender5.3/r03-spider-walk/"
-  ]
- },
- {
-  "file": "shots/spider-leg1-upper-bone.png",
-  "label": "Rigging 3 spider in Edit Mode: the Body bone plus the first leg bone, Leg1.L, running from the hip up to the knee of the front-left leg (after Add → Single Bone, setting Head and Tail, and renaming it)",
-  "where": "3D Viewport, perspective view from behind the spider",
-  "shows": "Bones named Body and Leg1.L; Leg1.L selected (orange outline)",
-  "version": "5.3",
-  "added": "2026-12-09",
-  "label_from": "rory-chat",
-  "used_in": [
-   "blender5.3/r03-spider-walk/"
-  ]
- },
- {
-  "file": "shots/spider-legs-1-to-3-bones.png",
-  "label": "Rigging 3 spider in Edit Mode: three left legs rigged, each with an upper bone (Leg1.L, Leg2.L, Leg3.L) from hip to knee and a lower bone (Shin1.L, Shin2.L, Shin3.L) from knee to foot, beside the Body bone",
-  "where": "3D Viewport, perspective view from the spider's left front",
-  "shows": "Bones Body, Leg1.L–Leg3.L, Shin1.L–Shin3.L",
-  "version": "5.3",
-  "added": "2026-12-09",
-  "label_from": "rory-chat",
-  "used_in": [
-   "blender5.3/r03-spider-walk/"
-  ]
- },
- {
-  "file": "shots/spider-outliner-bound-under-armature.png",
-  "label": "CORRECT parenting in the Outliner after Object → Parent → With Automatic Weights: Spider sits under Armature, and Spider now has Modifiers (Armature modifier) and Vertex Groups (17, one per bone)",
-  "where": "Outliner, top right",
-  "shows": "Armature > Animation, Pose (17), Armature data, Spider > Spider mesh, Modifiers, Vertex Groups 17; Camera; Light",
-  "version": "5.3",
-  "added": "2026-12-09",
-  "label_from": "rory-chat",
-  "used_in": [
-   "blender5.3/r03-spider-walk/"
-  ]
- },
- {
-  "file": "shots/spider-symmetrize-right-legs.png",
-  "label": "Rigging 3 spider right after Armature → Symmetrize in Edit Mode: the right legs now have mirrored bones Leg1.R–Leg4.R and Shin1.R–Shin4.R, shown selected in orange; the left .L bones and Body are unchanged",
-  "where": "3D Viewport, perspective view from above",
-  "shows": "17 bones: Body, Leg1–4 and Shin1–4 on .L and .R sides",
-  "version": "5.3",
-  "added": "2026-12-09",
-  "label_from": "rory-chat",
-  "used_in": [
-   "blender5.3/r03-spider-walk/"
-  ]
- },
- {
-  "file": "shots/splash-5.3.0.png",
-  "label": "Splash screen with New File and Recent Files lists",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.3.0",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/street-corner-light-track-to-constraint.png",
-  "label": "Street corner scene, light Track To constraint",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.3",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/texture-coordinate-mapping-nodes.png",
-  "label": "Texture Coordinate, Mapping, Image Texture, BSDF",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/timeline-frame-1-playhead.png",
-  "label": "Timeline playhead at frame 1",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/timeline-full-width.png",
-  "label": "Timeline strip with playback buttons, end 250",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/timeline-keyframe-frame-1.png",
-  "label": "Timeline frame 1 with keyframe diamond",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/timeline-keyframe-frame-120.png",
-  "label": "Playhead 120 with keyframe diamond",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/timeline-playback-frame-120.png",
-  "label": "Timeline playback buttons, playhead 120",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/timeline-start-end-120.png",
-  "label": "Timeline current frame 1, Start 1, End 120",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/transmission-dispersion-abbe.png",
-  "label": "Transmission panel: Weight, Dispersion Scale, Dispersion Abbe Number (5.3)",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.3",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/transmission-dispersion-narrow.png",
-  "label": "Transmission dispersion narrow",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "file-name",
-  "used_in": []
- },
- {
-  "file": "shots/tube-man-body-9-loop-cuts.png",
-  "label": "The tube with 9 rings up its sides",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "lesson-alt",
-  "used_in": [
-   "blender5.3/r01-tube-man/"
-  ]
- },
- {
-  "file": "shots/uv-editing-apartment-windows-wall.png",
-  "label": "UV Editing apartment windows, wall material",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.3",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/uv-editing-cube-unwrap-grid.png",
-  "label": "UV Editing cube unwrapped faces, walls material",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.3",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/uv-editing-cylinder-label-error.png",
-  "label": "UV Editing cylinder, Active face not selected error",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.3",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/uv-editing-d4-dice-numbers-texture.png",
-  "label": "D4 dice numbers texture and nodes",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.2",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/uv-editing-d4-dice-resin-material.png",
-  "label": "D4 dice resin material preview",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.2",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/uv-editing-d4-dice-unwrap.png",
-  "label": "D4 dice unwrap, Unwrap options panel",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.2",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/uv-editing-door-unwrap-brick-wall.png",
-  "label": "UV Editing door unwrap, brick wall",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.3",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/uv-editing-soup-can-label.png",
-  "label": "UV Editing soup can label",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.3",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/uv-editing-window-tile-cube.png",
-  "label": "UV Editing, window tile on cube",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.3",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/video-sequencer-red-circle.png",
-  "label": "Blender Video Editing workspace sequencer strips",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/view-menu-full.png",
-  "label": "Full Blender 5.3 window with View menu open (Sidebar, Tool Settings, Frame Selected)",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.3",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/view-menu-right-click.png",
-  "label": "Header right-click menu: Add to Quick Favorites, Assign Shortcut, Header (5.3)",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.3",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/viewport-denoise-dlss.png",
-  "label": "Viewport Denoise set: Denoiser DLSS, Upscale Mode Balanced",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "lesson-alt",
-  "used_in": [
-   "blender5.3/setup-fast-renders/"
-  ]
- },
- {
-  "file": "shots/viewport-denoise-optix.png",
-  "label": "Denoise set to OptiX, Passes Albedo, Start Sample",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/viewport-denoiser-choices.png",
-  "label": "The Viewport Denoiser list: Automatic, OptiX, OpenImageDenoise and DLSS. Pick DLSS here",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "lesson-alt",
-  "used_in": [
-   "blender5.3/setup-fast-renders/"
-  ]
- },
- {
-  "file": "shots/viewport-denoiser-dlss-picked.png",
-  "label": "Viewport denoiser dlss picked",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "file-name",
-  "used_in": []
- },
- {
-  "file": "shots/vse-blade-remove-gaps.png",
-  "label": "Sequencer ... popover: Remove Gaps, Only Selected, Ignore Connections (5.3)",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.3",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/vse-blade-tool-settings.png",
-  "label": "Sequencer header Soft/Hard and toolbar: select, blade, slip (5.3)",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.3",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/vse-blade-tool-workspace.png",
-  "label": "Full Blender 5.3 Video Editing workspace with file browser, preview and sequencer",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.3",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/vse-strip-menu-ripple-delete.png",
-  "label": "Video Sequencer strip right-click menu: Split, Copy, Ripple Delete, colour tags (5.3)",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.3",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/way2-top-face-selected.png",
-  "label": "The small block with only its top face selected",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "lesson-alt",
-  "used_in": [
-   "blender5.3/s01-sidebar-search-outliner/"
-  ]
- },
- {
-  "file": "shots/wedge-robot-green-material.png",
-  "label": "Wedge robot green with wheel, material panel",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.2",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- },
- {
-  "file": "shots/wheelwell-cylinder-and-wedge.png",
-  "label": "Cylinder and wedge, object properties",
-  "where": "",
-  "shows": "",
-  "version": "Blender 5.2",
-  "added": "2026-12-08",
-  "label_from": "rory-dropbox-screenshot",
-  "used_in": []
- }
+  {
+    "file": "shots/3dviewport-sidebar-tabs.png",
+    "label": "Full Blender 5.3 window, default cube, sidebar open",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.3",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/5-3-splash-quick-setup.png",
+    "label": "Splash: Import 5.2 preferences",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.3.0",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/add-cylinder-panel-tall-ui.png",
+    "label": "Blender, Add Cylinder operator panel, cylinder on axle (tall window)",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/add-mesh-quad-sphere.png",
+    "label": "Add > Mesh menu with Plane, Cube, Circle, UV Sphere, Monkey etc. (5.3; Modern Primitive add-on visible)",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.3",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/add-scene-effect-bloom.png",
+    "label": "Search result: Camera & Lens Effects > Bloom (5.3)",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.3",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/add-scene-effect-list-1.png",
+    "label": "Add Scene Effect list: Bloom, Chromatic Aberration, Film Grain, Vignette (5.3)",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.3",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/add-scene-effect-list-2.png",
+    "label": "Scene effect list continued: Creative effects, globe download icons (5.3)",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.3",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/add-single-bone.png",
+    "label": "The Add menu while editing an armature (Edit Mode): it has one choice, Single Bone, which adds a new bone",
+    "where": "3D Viewport header, Add menu",
+    "shows": "Single Bone, Shortcut Shift A",
+    "version": "Blender 5.3",
+    "added": "2026-12-08",
+    "label_from": "rory-chat",
+    "used_in": [
+      "blender5.3/r03-spider-walk/"
+    ]
+  },
+  {
+    "file": "shots/add-uv-sphere-low-segments.png",
+    "label": "Add UV Sphere panel, 4 segments 3 rings",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.2",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/adjust-symmetrize.png",
+    "label": "The Symmetrize settings: Direction -X to +X, Threshold 0.0001 m",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "lesson-alt",
+    "used_in": [
+      "blender5.3/s01-sidebar-search-outliner/"
+    ]
+  },
+  {
+    "file": "shots/apartment-building-textured.png",
+    "label": "Textured apartment building, material slots",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.3",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/apartment-geometry-nodes-crop.png",
+    "label": "Geometry Nodes crop for apartment UVs",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/apartment-geometry-nodes-tree-2.png",
+    "label": "Geometry nodes tree apartment, wider view",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/apartment-geometry-nodes-tree.png",
+    "label": "Geometry Nodes tree for apartment building",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/area-light-output-properties-video.png",
+    "label": "Output properties FFmpeg video settings",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.2",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/armature-data-tab-panels.png",
+    "label": "The Armature data tab (running figure, highlighted on the left) with its panels closed: Motion Paths, Viewport Display, Inverse Kinematics, Selection Sets, Animation, Custom Properties",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "lesson-alt",
+    "used_in": [
+      "blender5.3/r00-candle-flame/"
+    ]
+  },
+  {
+    "file": "shots/armature-data-tab-where.png",
+    "label": "Labelled: where the Armature data tab (green running figure) and the Bone tab (green bone) are, near the bottom of the Properties tabs, when an armature is selected",
+    "where": "Properties editor, bottom right, left edge tab column",
+    "shows": "Made from armature-edit-mode-window.png for beginners",
+    "version": "Blender 5.3",
+    "added": "2026-12-08",
+    "label_from": "rory-chat",
+    "used_in": [
+      "blender5.3/r03-spider-walk/"
+    ]
+  },
+  {
+    "file": "shots/armature-edit-mode-bone-tail.png",
+    "label": "Full Blender 5.3 window: candle with armature, bone properties (rigging lesson)",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.3",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/armature-edit-mode-window.png",
+    "label": "The whole Blender window while editing a new armature (Edit Mode): Armature menu in the header, the bone in the middle of the grid, the Outliner showing Armature, Pose, Armature data and Bone, and the Properties tabs on the right",
+    "where": "Whole window",
+    "shows": "Edit Mode, one bone, Properties showing the Render tab",
+    "version": "Blender 5.3",
+    "added": "2026-12-08",
+    "label_from": "rory-chat",
+    "used_in": []
+  },
+  {
+    "file": "shots/armature-in-front-checkbox.png",
+    "label": "In Front checkbox ticked (armature)",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/armature-menu-edit-mode.png",
+    "label": "The Armature menu while editing an armature (Edit Mode): Extrude, Duplicate, Symmetrize, Names, Parent, Delete and more",
+    "where": "3D Viewport header, Armature menu (only in Edit Mode on an armature)",
+    "shows": "Extrude E, Extrude to Cursor Ctrl Right Mouse, Duplicate Shift D, Fill Between Joints F, Split Y, Separate Bones P, Switch Direction Alt F, Symmetrize, Bone Settings Shift W",
+    "version": "Blender 5.3",
+    "added": "2026-12-08",
+    "label_from": "rory-chat",
+    "used_in": [
+      "blender5.3/r00-candle-flame/",
+      "blender5.3/r01-tube-man/",
+      "blender5.3/r02-piranha-swim/",
+      "blender5.3/r03-spider-walk/"
+    ]
+  },
+  {
+    "file": "shots/armature-motion-paths-panel.png",
+    "label": "The Motion Paths panel in the Armature data tab (the first panel there, not the one for In Front): Paths Type, Calculation Range, Step, Calculate and Update All Paths. It draws a line showing where a bone travels over time.",
+    "where": "Properties editor, Armature data tab, top panel",
+    "shows": "Paths Type In Range, Calculation Range Scene Frame Range, Start 1, End 250, Step 1, Nothing to show yet",
+    "version": "Blender 5.3",
+    "added": "2026-12-08",
+    "label_from": "rory-chat",
+    "used_in": []
+  },
+  {
+    "file": "shots/armature-viewport-display-full.png",
+    "label": "The Viewport Display panel in the Armature data tab, as it starts: Display As, the Show tick boxes (Names, Shapes, Bone Colors, In Front), Axes and Relations. Tick Names to see bone names and In Front to see bones through the model.",
+    "where": "Properties editor, Armature data tab, second panel",
+    "shows": "Display As Octahedral; Names off, Shapes on, Bone Colors on, In Front off; Relations Tail",
+    "version": "Blender 5.3",
+    "added": "2026-12-08",
+    "label_from": "rory-chat",
+    "used_in": [
+      "blender5.3/r03-spider-walk/",
+      "blender5.3/r04-spider-control-circles/"
+    ]
+  },
+  {
+    "file": "shots/armature-viewport-display-in-front.png",
+    "label": "Viewport Display opened: under Show are Names, Shapes, Bone Colors and In Front. Tick In Front",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "lesson-alt",
+    "used_in": [
+      "blender5.3/r00-candle-flame/"
+    ]
+  },
+  {
+    "file": "shots/armature-viewport-display-names-in-front.png",
+    "label": "The Viewport Display panel set up for rigging: Names and In Front ticked, so every bone shows its name and can be seen through the model",
+    "where": "Properties editor, Armature data tab, second panel",
+    "shows": "Names on, Shapes on, Bone Colors on, In Front on; Display As Octahedral",
+    "version": "Blender 5.3",
+    "added": "2026-12-08",
+    "label_from": "rory-chat",
+    "used_in": [
+      "blender5.3/r03-spider-walk/"
+    ]
+  },
+  {
+    "file": "shots/blender-menu.png",
+    "label": "Blender logo menu: Splash Screen, About Blender, Install Application Template, System (5.3)",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.3",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/bouncing-ball-render-squash.png",
+    "label": "Render of ball squashing on floor",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/bouncing-ball-render.png",
+    "label": "Render of ball above floor",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/bouncing-circle-graph-editor-channels.png",
+    "label": "Graph Editor with channel list",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.2",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/bouncing-circle-graph-editor.png",
+    "label": "Graph Editor curve for bounce",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.2",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/bouncing-circle-timeline.png",
+    "label": "Red circle bounce, camera view and timeline",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.2",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/camera-data-icon.png",
+    "label": "Camera object data icon (green)",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/camera-lens-perspective-24mm.png",
+    "label": "Camera Lens panel, Perspective, 24 mm",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/camera-transform-keyed.png",
+    "label": "Transform with keyed (yellow) location, rotation 85",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/camera-view-dream-room.png",
+    "label": "Camera view of dream room with transform values",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/canada-flag-mapping-bsdf-nodes.png",
+    "label": "Canada flag Mapping to Image Texture to BSDF, sheen",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/city-model-selected-perspective.png",
+    "label": "Imported city model fully selected, perspective view",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/city-model-selected-top-view.png",
+    "label": "Imported city model selected, zoomed-out view with scattered parts",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/city-model-transform-dimensions.png",
+    "label": "Imported city model selected, Transform with large Dimensions (141 x 435 m)",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/cloth-flag-falling-pinned.png",
+    "label": "Cloth flag hanging from pin",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.2",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/cloth-flag-wind-force-field.png",
+    "label": "Flag blowing, Wind force field settings",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.2",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/compositor-effects-add-scene-effect.png",
+    "label": "Compositor & Effects tab with Add Scene Effect button (5.3)",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.3",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/cube-brick-window-texture-material.png",
+    "label": "Cube with brick window texture, material panel",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.3",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/cube-keyframe-insert-menu.png",
+    "label": "Cube, Insert Keyframe menu, output panel",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.2",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/desktop-shortcut.png",
+    "label": "Windows desktop shortcut icon for Blender 5.3",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.3",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/door-texture-shader-nodes.png",
+    "label": "Shading workspace, door texture image nodes",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.2.4",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/dream-room-viewport.png",
+    "label": "Dream room scene in 3D viewport (bed, desk, lamp, plant)",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/edit-menu.png",
+    "label": "The Edit menu with Adjust Last Operation (F9) highlighted",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "lesson-alt",
+    "used_in": [
+      "blender5.3/s01-sidebar-search-outliner/"
+    ]
+  },
+  {
+    "file": "shots/editmode-item-dimensions.png",
+    "label": "Sidebar Transform in Edit Mode: Median, Dimensions, Global/Local (5.3)",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.3",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/editmode-toolbar-loop-cut.png",
+    "label": "Edit Mode toolbar with the Loop Cut tool highlighted",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "lesson-alt",
+    "used_in": [
+      "blender5.3/r01-tube-man/"
+    ]
+  },
+  {
+    "file": "shots/editmode-toolbar-names-select-box.png",
+    "label": "Blender edit mode toolbar with labels, Select Box highlighted",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/editmode-toolbar-names.png",
+    "label": "Blender edit mode toolbar with labels, Loop Cut highlighted",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/fbx-export-panel.png",
+    "label": "The FBX export window in Blender 5.3 before any changes: Path Mode Auto, all six Object Types highlighted, Apply Scalings All Local. Change the three bold settings from the table.",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "lesson-alt",
+    "used_in": [
+      "unreal/city-from-blender/"
+    ]
+  },
+  {
+    "file": "shots/fbx-export-settings-done.png",
+    "label": "Export FBX options: Path Mode Copy, Mesh, FBX Units Scale, Apply Unit",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/fbx-export-settings-final.png",
+    "label": "The finished FBX export settings: Path Mode Copy with Embed Textures blue, only Mesh highlighted, Apply Scalings FBX Units Scale, and cityJB.fbx in the name box",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "lesson-alt",
+    "used_in": [
+      "unreal/city-from-blender/"
+    ]
+  },
+  {
+    "file": "shots/fbx-object-types-mesh-only.png",
+    "label": "Object Types after one click on Mesh: only Mesh is blue, so the camera and lights are left out.",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "lesson-alt",
+    "used_in": [
+      "unreal/city-from-blender/"
+    ]
+  },
+  {
+    "file": "shots/fbx-path-mode-copy-embed-on.png",
+    "label": "Path Mode Copy with the Embed Textures box turned blue",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "lesson-alt",
+    "used_in": [
+      "unreal/city-from-blender/"
+    ]
+  },
+  {
+    "file": "shots/file-defaults-save-startup.png",
+    "label": "The File menu open at Defaults, with Save Startup File: Make the current file the default startup file",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "lesson-alt",
+    "used_in": [
+      "blender5.3/setup-fast-renders/"
+    ]
+  },
+  {
+    "file": "shots/file-view-fbx-export.png",
+    "label": "Full Blender File View export FBX window with bookmarks and options",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/finished-h.png",
+    "label": "Letter H in viewport with a box-select drag rectangle (5.3)",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.3",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/flag-cloth-sim-frame-142.png",
+    "label": "Flag cloth sim mid-frame",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.2",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/flag-plane-rotate-cloth-settings.png",
+    "label": "Flag plane rotated, cloth settings",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.2",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/flag-solidify-subdivision-modifiers.png",
+    "label": "Flag with cloth, subdivision and solidify modifiers",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.2",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/globe-effect-download-assets.png",
+    "label": "Right-click on scene effect asset: Download Assets, Quick Favorites (5.3)",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.3",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/help-menu.png",
+    "label": "Help menu: Manual, Support, Release Notes, Report a Bug (5.3)",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.3",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/icon-armature-data-tab.png",
+    "label": "Armature data tab icon (green stick figure)",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/image-texture-principled-bsdf-nodes.png",
+    "label": "Image Texture to Principled BSDF to Material Output",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/item-tab-rotation-mode-xyz-euler.png",
+    "label": "The Sidebar Item tab's Rotation section: X, Y, Z at 0° with lock icons, and the rotation Mode menu under them set to XYZ Euler (change it from Quaternion here)",
+    "where": "Sidebar (View → Sidebar, Shortcut N), Item tab, Rotation; the viewport's Pan, Camera and Grid buttons show on the left",
+    "shows": "Rotation X 0°, Y 0°, Z 0°; Mode XYZ Euler",
+    "version": "5.3",
+    "added": "2026-12-09",
+    "label_from": "rory-chat",
+    "used_in": [
+      "blender5.3/r03-spider-walk/"
+    ]
+  },
+  {
+    "file": "shots/letter-h-cubes-model.png",
+    "label": "Letter H built from cubes in the viewport (lesson model)",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/letter-h-selected-transform-outliner.png",
+    "label": "Letter H selected with sidebar Transform, Outliner and Object properties (5.3)",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.3",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/location-animated-green-orange.png",
+    "label": "Location fields green/orange (animated, changed)",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/location-keyed-yellow.png",
+    "label": "Location fields yellow (keyframe on this frame)",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/material-principled-panels.png",
+    "label": "The Material tab's Surface panel: Base Color, Metallic, Roughness, and closed panels including Sheen",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "lesson-alt",
+    "used_in": [
+      "blender5.3/b02-waving-canadian-flag/"
+    ]
+  },
+  {
+    "file": "shots/menu-search-circle-to-circle.png",
+    "label": "F3 search for circle: Circle, To Circle, Circle Select (5.3)",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.3",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/menu-search-empty.png",
+    "label": "F3 operator search listing 3D Viewport Add items (5.3)",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.3",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/menu-search-splash.png",
+    "label": "Search for splash: Top Bar Blender > Splash Screen (5.3)",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.3",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/mesh-transform-looptools.png",
+    "label": "Mesh > Transform submenu showing Space Edge Loops Evenly, To Circle (5.3)",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.3",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/mirror-modifier-panel.png",
+    "label": "Mirror modifier panel, axis bisect clipping merge",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/mode-dropdown.png",
+    "label": "The Mode menu open in the 3D Viewport header",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "lesson-alt",
+    "used_in": [
+      "blender5.3/b02-waving-canadian-flag/"
+    ]
+  },
+  {
+    "file": "shots/navigation-buttons.png",
+    "label": "The navigation buttons under the ball, top to bottom: zoom (magnifying glass), move (hand), camera view (camera) and perspective (grid)",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "lesson-alt",
+    "used_in": [
+      "blender5.3/s01-sidebar-search-outliner/"
+    ]
+  },
+  {
+    "file": "shots/navigation-gizmo.png",
+    "label": "Viewport navigation gizmo with X Y Z balls (5.3)",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.3",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/new-single-bone-standing-named.png",
+    "label": "A new bone just after Add → Single Bone, with Names ticked: it stands straight up from the middle of the grid with its name beside it. The tail (top ball) is selected.",
+    "where": "3D Viewport, middle of the grid",
+    "shows": "Bone.001 (a second bone, on top of the first one); Edit Mode",
+    "version": "Blender 5.3",
+    "added": "2026-12-08",
+    "label_from": "rory-chat",
+    "used_in": []
+  },
+  {
+    "file": "shots/nodes-mapping-scale-closeup.png",
+    "label": "Nodes close-up: Mapping node Scale values, Image Texture settings",
+    "where": "Shading workspace, node editor (bottom half)",
+    "shows": "Blender 5.2 nodes close-up: Mapping node Scale values, Image Texture settings",
+    "version": "Blender 5.2 (taken in 5.2)",
+    "added": "2026-12-08",
+    "label_from": "rory-chat",
+    "used_in": []
+  },
+  {
+    "file": "shots/nodes-texture-coordinate-mapping-image-texture.png",
+    "label": "Nodes: Texture Coordinate, Mapping, Image Texture into Principled BSDF",
+    "where": "Shading workspace, node editor (bottom half)",
+    "shows": "Blender 5.2 nodes: Texture Coordinate, Mapping, Image Texture into Principled BSDF",
+    "version": "Blender 5.2 (taken in 5.2)",
+    "added": "2026-12-08",
+    "label_from": "rory-chat",
+    "used_in": []
+  },
+  {
+    "file": "shots/outliner-armature-bone-tree.png",
+    "label": "The Outliner with an Armature opened up: the Armature object (orange figure), its Pose, its Armature data (green figure), one Bone and Bone Collections. Click the arrows to open each level.",
+    "where": "Outliner, top right",
+    "shows": "One bone called Bone (a new armature before any extra bones)",
+    "version": "Blender 5.3",
+    "added": "2026-12-08",
+    "label_from": "rory-chat",
+    "used_in": []
+  },
+  {
+    "file": "shots/outliner-chevron-popover-sort.png",
+    "label": "Outliner filter popover: restriction toggles, sort, filters (5.3)",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.3",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/outliner-city-object-renamed.png",
+    "label": "Outliner object renamed City with Cube mesh data",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/outliner-collections-lights-camera.png",
+    "label": "Outliner: Room, Furniture, Lights, Camera collections",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/outliner-cube-expanded-camera-light.png",
+    "label": "Outliner: Collection with Camera, Cube (selected), Light, Point (5.3)",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.3",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/outliner-cube-row-selected.png",
+    "label": "Outliner Cube object row highlighted",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/outliner-object-row-city.png",
+    "label": "After renaming: the orange object row reads City, with the green Cube mesh data under it",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "lesson-alt",
+    "used_in": [
+      "unreal/city-from-blender/"
+    ]
+  },
+  {
+    "file": "shots/outliner-object-row-cube.png",
+    "label": "The Cube row in the Outliner: a blue highlight, an orange triangle icon and the name Cube",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "lesson-alt",
+    "used_in": [
+      "unreal/city-from-blender/"
+    ]
+  },
+  {
+    "file": "shots/outliner-room-furniture.png",
+    "label": "Outliner, Room and Furniture collections",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/outliner-room-objects-lights-camera.png",
+    "label": "Outliner lower half: furniture objects, Lights, Camera",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/outliner-sort-choices.png",
+    "label": "Outliner Sort dropdown: Alphabetical, Custom, No Sorting (5.3)",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.3",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/output-format-frame-range.png",
+    "label": "Output Format 1920x1080, 24 fps, frame range 1-120",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/output-path-camera1-pushin.png",
+    "label": "Output path set to camera1_pushin_v1",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/output-path-tmp.png",
+    "label": "Output path /tmp\\ with File Extensions tick",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/output-properties-format-frame-range.png",
+    "label": "Output Properties: resolution 1920x1080, 24 fps, frame range 1-120",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/output-properties-icon.png",
+    "label": "Output properties tab icon",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/output-properties-video-ffmpeg-mpeg4-h264.png",
+    "label": "Output Properties: output path, Media Type Video, MPEG-4 container, H.264",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/overwrite-startup-file.png",
+    "label": "The Overwrite Startup File box: Blender will start next time as it is now. Click Overwrite",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "lesson-alt",
+    "used_in": [
+      "blender5.3/setup-fast-renders/"
+    ]
+  },
+  {
+    "file": "shots/piranha-first-bone-tail-z-still-1.png",
+    "label": "Piranha Rigging 2, step 2A-4, done wrong: Head is 0, -1, 0 but Tail Z was left at 1, so the first bone sticks up out of the fish. Tail Z must be 0 to lay it flat in the head.",
+    "where": "3D Viewport with the Sidebar Item tab (Transform: Head, Tail, Radius, Roll, Length, Envelope) open on the right",
+    "shows": "Head X 0, Y -1, Z 0; Tail X 0, Y -0.6, Z 1; Length 1.077 m; Roll 0°",
+    "version": "5.3",
+    "added": "2026-12-09",
+    "label_from": "rory-chat",
+    "used_in": []
+  },
+  {
+    "file": "shots/piranha-five-bone-spine.png",
+    "label": "Piranha Rigging 2, end of 2B, done right: five bones run end to end through the middle of the fish, from the nose (Y -1) to the tail tip (Y 1)",
+    "where": "3D Viewport, Edit Mode, armature shown In Front",
+    "shows": "5 bones of 0.4 m each, Head of bone 1 at the nose, last tail at the tail tip",
+    "version": "5.3",
+    "added": "2026-12-09",
+    "label_from": "rory-chat",
+    "used_in": []
+  },
+  {
+    "file": "shots/plane-subdivided-pin-vertex-group.png",
+    "label": "Subdivided plane, Pin vertex group",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.2",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/preferences-file-paths.png",
+    "label": "Preferences > File Paths: Fonts, Textures, Render Output (5.3)",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.3",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/preferences-menu-auto-save.png",
+    "label": "The menu that opens: Auto-Save Preferences ticked, then Save Preferences, Revert to Saved Preferences and Load Factory Preferences",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "lesson-alt",
+    "used_in": [
+      "blender5.3/setup-fast-renders/"
+    ]
+  },
+  {
+    "file": "shots/preferences-save-load-menu.png",
+    "label": "Preferences tabs File Paths and Save & Load with hamburger menu (5.3)",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.3",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/preferences-save-load-page.png",
+    "label": "The Preferences window: the small three-line button is in the very bottom left corner, under the list",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "lesson-alt",
+    "used_in": [
+      "blender5.3/setup-fast-renders/"
+    ]
+  },
+  {
+    "file": "shots/preferences-system-cycles-optix.png",
+    "label": "Preferences → System: Cycles Render Devices set to OptiX, NVIDIA GeForce RTX 5060 Ti ticked, Intel Core Ultra 7 265 unticked",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "lesson-alt",
+    "used_in": [
+      "blender5.3/setup-fast-renders/"
+    ]
+  },
+  {
+    "file": "shots/principled-bsdf-roughness-ior-alpha-closeup.png",
+    "label": "Close-up Principled BSDF Roughness IOR Alpha values",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/properties-visible-tabs.png",
+    "label": "The Properties tabs with their names: Physics is the blue circle with an orbit, Data the green triangle",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "lesson-alt",
+    "used_in": [
+      "blender5.3/b02-waving-canadian-flag/"
+    ]
+  },
+  {
+    "file": "shots/pumpkin-scene-viewport.png",
+    "label": "Viewport, pumpkin with pieces, side panel",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.2",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/remembrance-image-emission-nodes.png",
+    "label": "Remembrance image texture to Emission to Material Output",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/render-concrete-block-cube.png",
+    "label": "Render of textured block cube",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/render-cycles-gpu-compute.png",
+    "label": "Done: Render Engine Cycles, Device GPU Compute",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "lesson-alt",
+    "used_in": [
+      "blender5.3/setup-fast-renders/"
+    ]
+  },
+  {
+    "file": "shots/render-denoise-oidn-use-gpu-off.png",
+    "label": "Render Denoise: OpenImageDenoise, Passes Albedo and Normal, Prefilter Accurate, Quality High, and Use GPU still unticked. Tick Use GPU",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "lesson-alt",
+    "used_in": [
+      "blender5.3/setup-fast-renders/"
+    ]
+  },
+  {
+    "file": "shots/render-denoise-oidn-use-gpu-on.png",
+    "label": "Done: OpenImageDenoise with Use GPU ticked",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "lesson-alt",
+    "used_in": [
+      "blender5.3/setup-fast-renders/"
+    ]
+  },
+  {
+    "file": "shots/render-denoise-unticked.png",
+    "label": "Denoise panel collapsed and unticked",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/render-device-choices.png",
+    "label": "The Device list open: CPU and GPU Compute. Pick GPU Compute",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "lesson-alt",
+    "used_in": [
+      "blender5.3/setup-fast-renders/"
+    ]
+  },
+  {
+    "file": "shots/render-engine-eevee.png",
+    "label": "Render properties, Render Engine EEVEE",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/render-properties-icon.png",
+    "label": "Render properties tab icon",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/render-sampling-render-denoise-closed.png",
+    "label": "Sampling → Render: Noise Threshold, Max Samples, Min Samples, Time Limit, then Denoise (ticked, closed)",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "lesson-alt",
+    "used_in": [
+      "blender5.3/setup-fast-renders/"
+    ]
+  },
+  {
+    "file": "shots/render-street-corner-scene.png",
+    "label": "Render of street corner road, sidewalk, brick wall, door",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/render-tab-cycles-cpu.png",
+    "label": "The Render tab with Render Engine Cycles and Device still on CPU. Change Device to GPU Compute",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "lesson-alt",
+    "used_in": [
+      "blender5.3/setup-fast-renders/"
+    ]
+  },
+  {
+    "file": "shots/render-winters-tomato-soup-can.png",
+    "label": "Render of Winters Tomato Soup can",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/rough-pine-door-texture-nodes.png",
+    "label": "Rough pine door diff, normal, rough textures with Normal Map",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/scene-effect-new.png",
+    "label": "Scene Effect panel with New button (5.3)",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.3",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/scene-properties-camera.png",
+    "label": "Scene properties tab, Camera, Gravity",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/select-mode-buttons.png",
+    "label": "The three select mode buttons: Vertex (left, highlighted), Edge and Face",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "lesson-alt",
+    "used_in": [
+      "blender5.3/b02-waving-canadian-flag/"
+    ]
+  },
+  {
+    "file": "shots/selection-mode-buttons-new-replace-extend.png",
+    "label": "Selection mode buttons (new / extend / subtract) in header (5.3)",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.3",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/shader-add-search-light.png",
+    "label": "Shader node search for light: Light Path, Light Falloff, Light Evaluation, Light Accumulation (5.3)",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.3",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/shading-apartment-edit-mode-roof.png",
+    "label": "Shading workspace edit mode, Roof material",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.3",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/shading-apartment-walls-edit-mode.png",
+    "label": "Shading workspace, walls edit mode, window image",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.3",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/shading-asphalt-normal-map-node.png",
+    "label": "Asphalt with Normal Map node",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.3",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/shading-asphalt-roughness-connected.png",
+    "label": "Asphalt cube with roughness connected",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.3",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/shading-asphalt-textures-cube.png",
+    "label": "Shading Poly Haven asphalt textures on cube",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.3",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/shading-canada-flag-mapping-nodes.png",
+    "label": "Shading flag with Mapping and Texture Coordinate nodes",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.2",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/shading-canada-flag-texture.png",
+    "label": "Shading, Canada flag texture on plane",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.2",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/shading-plaster-textures-displacement.png",
+    "label": "Plaster textures with displacement node",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.3",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/shading-workspace-window-texture.png",
+    "label": "Shading workspace, window texture",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.2",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/shading-workspace.png",
+    "label": "The Shading workspace: the 3D Viewport on top and the node editor along the bottom half",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "lesson-alt",
+    "used_in": [
+      "blender5.3/b02-waving-canadian-flag/"
+    ]
+  },
+  {
+    "file": "shots/shell-maker-full-node-tree.png",
+    "label": "Full Shell Maker node tree with Set Position",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/shell-maker-geometry-nodes-curve-circle.png",
+    "label": "Shell Maker nodes with curve circle profile",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/shell-maker-geometry-nodes-group-sockets.png",
+    "label": "Shell Maker geometry node group sockets panel",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/shell-maker-spline-parameter-multiply-nodes.png",
+    "label": "Spline Parameter, Multiply, Vector Rotate nodes",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/sidebar-3d-cursor-spider-front.png",
+    "label": "Sidebar View tab, 3D Cursor Location set to move the cursor out in front of the spider (Rigging 3, Part 3A step 1)",
+    "where": "Right side of the 3D Viewport, Sidebar View tab",
+    "shows": "3D Cursor Location X 0 m, Y -1.8 m, Z 0 m",
+    "version": "5.3",
+    "added": "2026-12-09",
+    "label_from": "rory-chat",
+    "used_in": [
+      "blender5.3/r03-spider-walk/"
+    ]
+  },
+  {
+    "file": "shots/sidebar-item-edit-mode.png",
+    "label": "The Sidebar Item tab in Edit Mode: Median, then Dimensions, then the Global and Local buttons under them",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "lesson-alt",
+    "used_in": [
+      "blender5.3/s01-sidebar-search-outliner/"
+    ]
+  },
+  {
+    "file": "shots/sidebar-item-object-mode.png",
+    "label": "The Sidebar Item tab for the starting cube: Location 0, Rotation 0, Scale 1 and Dimensions 2 m",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "lesson-alt",
+    "used_in": [
+      "blender5.3/b02-waving-canadian-flag/",
+      "blender5.3/s01-sidebar-search-outliner/"
+    ]
+  },
+  {
+    "file": "shots/sidebar-tab-right-click-search.png",
+    "label": "Sidebar tab right-click: Search, Compact Tabs (5.3)",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.3",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/sidebar-view-tab-3d-cursor-panel.png",
+    "label": "The Sidebar's View tab (View → Sidebar, Shortcut N, then click View): Focal Length, Clip Start/End, View Lock and the 3D Cursor panel with its Location and Rotation",
+    "where": "Right side of the 3D Viewport; the tabs Item, Tool, View, Animation run down its right edge",
+    "shows": "Focal Length 50 mm; Clip Start 0.01 m, End 1000 m; 3D Cursor Location 0, 0, 0 m; Rotation 0°, XYZ Euler",
+    "version": "5.3",
+    "added": "2026-12-09",
+    "label_from": "rory-chat",
+    "used_in": []
+  },
+  {
+    "file": "shots/snap-target-origin.png",
+    "label": "Snapping popover: Snap Base, Snap Target, Target Selection, Affect (5.3)",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.3",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/sphere-resize-into-d8-shape.png",
+    "label": "Sphere scaled into octahedron, Resize panel",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.2",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/spider-armature-wrongly-under-spider-outliner.png",
+    "label": "WRONG parenting example (whole Blender window): the Outliner shows Armature tucked UNDER Spider, because Spider was the active object when parenting (Shift-click in the Outliner selects a range and doesn't change the active one). Correct is Spider under Armature. Also shows the Item tab, the Armature data tab with Pose Position / Bone Collections / Viewport Display (Octahedral, Names)",
+    "where": "Whole window: 3D Viewport with Sidebar Item tab, Outliner top right, Properties editor bottom right on the Armature data tab, Timeline at the bottom",
+    "shows": "Object Mode; 17 spider bones with names; Outliner: Spider > Spider (mesh), Armature > Animation, Pose, Armature",
+    "version": "5.3",
+    "added": "2026-12-09",
+    "label_from": "rory-chat",
+    "used_in": []
+  },
+  {
+    "file": "shots/spider-body-bone-placed.png",
+    "label": "Rigging 3 spider: the Body bone lying flat along the middle of the spider, from the eyes to the abdomen (Edit Mode, after setting Head and Tail in the Sidebar Item tab and renaming it Body)",
+    "where": "3D Viewport, perspective view",
+    "shows": "Head 0, -0.3, 0.5 m; Tail 0, 1.1, 0.6 m; bone name Body shown",
+    "version": "5.3",
+    "added": "2026-12-09",
+    "label_from": "rory-chat",
+    "used_in": [
+      "blender5.3/r03-spider-walk/"
+    ]
+  },
+  {
+    "file": "shots/spider-four-left-legs-bones.png",
+    "label": "Rigging 3 spider in Edit Mode: all four left legs rigged with two bones each (Leg1.L–Leg4.L hip to knee, Shin1.L–Shin4.L knee to foot) plus the Body bone; the right legs have no bones yet (end of Part 3)",
+    "where": "3D Viewport, perspective view from above the spider's left side",
+    "shows": "Bones Body, Leg1.L–Leg4.L, Shin1.L–Shin4.L",
+    "version": "5.3",
+    "added": "2026-12-09",
+    "label_from": "rory-chat",
+    "used_in": [
+      "blender5.3/r03-spider-walk/"
+    ]
+  },
+  {
+    "file": "shots/spider-leg1-upper-and-lower-bones.png",
+    "label": "Rigging 3 spider in Edit Mode: the front-left leg's two bones, Leg1.L from hip to knee and Shin1.L from knee to foot, next to the Body bone (end of Part 3B)",
+    "where": "3D Viewport, perspective view from the spider's left side",
+    "shows": "Bones named Body, Leg1.L and Shin1.L",
+    "version": "5.3",
+    "added": "2026-12-09",
+    "label_from": "rory-chat",
+    "used_in": [
+      "blender5.3/r03-spider-walk/"
+    ]
+  },
+  {
+    "file": "shots/spider-leg1-upper-bone.png",
+    "label": "Rigging 3 spider in Edit Mode: the Body bone plus the first leg bone, Leg1.L, running from the hip up to the knee of the front-left leg (after Add → Single Bone, setting Head and Tail, and renaming it)",
+    "where": "3D Viewport, perspective view from behind the spider",
+    "shows": "Bones named Body and Leg1.L; Leg1.L selected (orange outline)",
+    "version": "5.3",
+    "added": "2026-12-09",
+    "label_from": "rory-chat",
+    "used_in": [
+      "blender5.3/r03-spider-walk/"
+    ]
+  },
+  {
+    "file": "shots/spider-legs-1-to-3-bones.png",
+    "label": "Rigging 3 spider in Edit Mode: three left legs rigged, each with an upper bone (Leg1.L, Leg2.L, Leg3.L) from hip to knee and a lower bone (Shin1.L, Shin2.L, Shin3.L) from knee to foot, beside the Body bone",
+    "where": "3D Viewport, perspective view from the spider's left front",
+    "shows": "Bones Body, Leg1.L–Leg3.L, Shin1.L–Shin3.L",
+    "version": "5.3",
+    "added": "2026-12-09",
+    "label_from": "rory-chat",
+    "used_in": [
+      "blender5.3/r03-spider-walk/"
+    ]
+  },
+  {
+    "file": "shots/spider-outliner-bound-under-armature.png",
+    "label": "CORRECT parenting in the Outliner after Object → Parent → With Automatic Weights: Spider sits under Armature, and Spider now has Modifiers (Armature modifier) and Vertex Groups (17, one per bone)",
+    "where": "Outliner, top right",
+    "shows": "Armature > Animation, Pose (17), Armature data, Spider > Spider mesh, Modifiers, Vertex Groups 17; Camera; Light",
+    "version": "5.3",
+    "added": "2026-12-09",
+    "label_from": "rory-chat",
+    "used_in": [
+      "blender5.3/r03-spider-walk/"
+    ]
+  },
+  {
+    "file": "shots/spider-symmetrize-right-legs.png",
+    "label": "Rigging 3 spider right after Armature → Symmetrize in Edit Mode: the right legs now have mirrored bones Leg1.R–Leg4.R and Shin1.R–Shin4.R, shown selected in orange; the left .L bones and Body are unchanged",
+    "where": "3D Viewport, perspective view from above",
+    "shows": "17 bones: Body, Leg1–4 and Shin1–4 on .L and .R sides",
+    "version": "5.3",
+    "added": "2026-12-09",
+    "label_from": "rory-chat",
+    "used_in": [
+      "blender5.3/r03-spider-walk/"
+    ]
+  },
+  {
+    "file": "shots/splash-5.3.0.png",
+    "label": "Splash screen with New File and Recent Files lists",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.3.0",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/street-corner-light-track-to-constraint.png",
+    "label": "Street corner scene, light Track To constraint",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.3",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/texture-coordinate-mapping-nodes.png",
+    "label": "Texture Coordinate, Mapping, Image Texture, BSDF",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/timeline-frame-1-playhead.png",
+    "label": "Timeline playhead at frame 1",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/timeline-full-width.png",
+    "label": "Timeline strip with playback buttons, end 250",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/timeline-keyframe-frame-1.png",
+    "label": "Timeline frame 1 with keyframe diamond",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/timeline-keyframe-frame-120.png",
+    "label": "Playhead 120 with keyframe diamond",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/timeline-playback-frame-120.png",
+    "label": "Timeline playback buttons, playhead 120",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/timeline-start-end-120.png",
+    "label": "Timeline current frame 1, Start 1, End 120",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/transmission-dispersion-abbe.png",
+    "label": "Transmission panel: Weight, Dispersion Scale, Dispersion Abbe Number (5.3)",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.3",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/transmission-dispersion-narrow.png",
+    "label": "Transmission dispersion narrow",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "file-name",
+    "used_in": []
+  },
+  {
+    "file": "shots/tube-man-body-9-loop-cuts.png",
+    "label": "The tube with 9 rings up its sides",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "lesson-alt",
+    "used_in": [
+      "blender5.3/r01-tube-man/"
+    ]
+  },
+  {
+    "file": "shots/uv-editing-apartment-windows-wall.png",
+    "label": "UV Editing apartment windows, wall material",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.3",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/uv-editing-cube-unwrap-grid.png",
+    "label": "UV Editing cube unwrapped faces, walls material",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.3",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/uv-editing-cylinder-label-error.png",
+    "label": "UV Editing cylinder, Active face not selected error",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.3",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/uv-editing-d4-dice-numbers-texture.png",
+    "label": "D4 dice numbers texture and nodes",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.2",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/uv-editing-d4-dice-resin-material.png",
+    "label": "D4 dice resin material preview",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.2",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/uv-editing-d4-dice-unwrap.png",
+    "label": "D4 dice unwrap, Unwrap options panel",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.2",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/uv-editing-door-unwrap-brick-wall.png",
+    "label": "UV Editing door unwrap, brick wall",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.3",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/uv-editing-soup-can-label.png",
+    "label": "UV Editing soup can label",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.3",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/uv-editing-window-tile-cube.png",
+    "label": "UV Editing, window tile on cube",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.3",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/video-sequencer-red-circle.png",
+    "label": "Blender Video Editing workspace sequencer strips",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/view-menu-full.png",
+    "label": "Full Blender 5.3 window with View menu open (Sidebar, Tool Settings, Frame Selected)",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.3",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/view-menu-right-click.png",
+    "label": "Header right-click menu: Add to Quick Favorites, Assign Shortcut, Header (5.3)",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.3",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/viewport-denoise-dlss.png",
+    "label": "Viewport Denoise set: Denoiser DLSS, Upscale Mode Balanced",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "lesson-alt",
+    "used_in": [
+      "blender5.3/setup-fast-renders/"
+    ]
+  },
+  {
+    "file": "shots/viewport-denoise-optix.png",
+    "label": "Denoise set to OptiX, Passes Albedo, Start Sample",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/viewport-denoiser-choices.png",
+    "label": "The Viewport Denoiser list: Automatic, OptiX, OpenImageDenoise and DLSS. Pick DLSS here",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "lesson-alt",
+    "used_in": [
+      "blender5.3/setup-fast-renders/"
+    ]
+  },
+  {
+    "file": "shots/viewport-denoiser-dlss-picked.png",
+    "label": "Viewport denoiser dlss picked",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "file-name",
+    "used_in": []
+  },
+  {
+    "file": "shots/vse-blade-remove-gaps.png",
+    "label": "Sequencer ... popover: Remove Gaps, Only Selected, Ignore Connections (5.3)",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.3",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/vse-blade-tool-settings.png",
+    "label": "Sequencer header Soft/Hard and toolbar: select, blade, slip (5.3)",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.3",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/vse-blade-tool-workspace.png",
+    "label": "Full Blender 5.3 Video Editing workspace with file browser, preview and sequencer",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.3",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/vse-strip-menu-ripple-delete.png",
+    "label": "Video Sequencer strip right-click menu: Split, Copy, Ripple Delete, colour tags (5.3)",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.3",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/way2-top-face-selected.png",
+    "label": "The small block with only its top face selected",
+    "where": "",
+    "shows": "",
+    "version": "",
+    "added": "2026-12-08",
+    "label_from": "lesson-alt",
+    "used_in": [
+      "blender5.3/s01-sidebar-search-outliner/"
+    ]
+  },
+  {
+    "file": "shots/wedge-robot-green-material.png",
+    "label": "Wedge robot green with wheel, material panel",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.2",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  },
+  {
+    "file": "shots/wheelwell-cylinder-and-wedge.png",
+    "label": "Cylinder and wedge, object properties",
+    "where": "",
+    "shows": "",
+    "version": "Blender 5.2",
+    "added": "2026-12-08",
+    "label_from": "rory-dropbox-screenshot",
+    "used_in": []
+  }
 ]
