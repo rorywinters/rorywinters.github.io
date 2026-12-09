@@ -89,7 +89,7 @@ Part 9 · Assignment
 
 **Quick notes:** Maya's cube starts 1 unit on each side. Height 6 makes it tall. It grows up and down from the middle, so Translate Y 3 lifts it to stand on the grid.
 
-1. Open Maya. Click **File → New Scene** ![New Scene icon](../../assets/maya/icon-status-01-new-scene.png). The viewport shows an empty grid.
+1. Open Maya. Click **File → New Scene** ![New Scene icon](../../assets/maya/icon-status-01-new-scene.png) (Shortcut: Ctrl + N). The viewport shows an empty grid.
 2. Check the **menu set** box at the far left, under the menu bar. If it doesn't say **Modeling**, click it and choose **Modeling**.
 3. Click **Create → Polygon Primitives → Cube** ![Polygon Cube icon](../../assets/maya/icon-shelf-02-cube.png). A small grey cube appears in the middle of the grid.
 4. Look at the **Channel Box** ![Channel Box button icon](../../assets/maya/icon-panel-switch-show-channel-box-layer-editor.png) on the right. At the top it says **pCube1**. Under it, in **INPUTS**, click **polyCube1**. A list opens with **Width**, **Height** and **Depth**.
@@ -107,7 +107,7 @@ Edge loops are rings that go around the column, like loop cuts in Blender. They 
 1. Click **Mesh Tools → Insert Edge Loop** ![Insert Edge Loop icon](../../assets/maya/icon-menu-mesh-tools-insert-edge-loop.png).
 2. Move your mouse onto one of the column's **upright** (up and down) edges. Click it. A new ring appears all the way around the column where you clicked.
 3. Keep clicking on upright edges to add more rings. Add about **five** near the top and **five** near the bottom.
-4. When you are done, click the **Select Tool** ![Select Tool icon](../../assets/maya/icon-toolbox-select.png) (the arrow at the top of the Tool Box). The Insert Edge Loop tool stops. **Shortcut: Q**
+4. When you are done, click the **Select Tool** ![Select Tool icon](../../assets/maya/icon-toolbox-select.png) (Shortcut: Q) (the arrow at the top of the Tool Box). The Insert Edge Loop tool stops.
 
 - [ ] About ten rings go around the column, grouped near the top and bottom
 
@@ -116,9 +116,9 @@ Edge loops are rings that go around the column, like loop cuts in Blender. They 
 Everyone adds a ring in the wrong place sometimes. Here is how to fix it.
 
 1. Add one extra ring on purpose in the middle with **Mesh Tools → Insert Edge Loop** ![Insert Edge Loop icon](../../assets/maya/icon-menu-mesh-tools-insert-edge-loop.png), then click the **Select Tool** ![Select Tool icon](../../assets/maya/icon-toolbox-select.png).
-2. Move your mouse over the column, **hold down the right mouse button**, and a marking menu pops up. Slide to **Edge** ![Edge mode icon](../../assets/maya/icon-modeling-toolkit-edge-mode.png) and let go. The column shows its edges, ready to pick. **Shortcut: F10**
+2. Move your mouse over the column, **hold down the right mouse button**, and a marking menu pops up. Slide to **Edge** ![Edge mode icon](../../assets/maya/icon-modeling-toolkit-edge-mode.png) (Shortcut: F10) and let go. The column shows its edges, ready to pick.
 3. **Double-click** one edge of the extra ring. The whole ring lights up, all the way around.
-4. Click **Edit Mesh → Delete Edge/Vertex** ![Delete Edge/Vertex icon](../../assets/maya/icon-menu-edit-mesh-delete-edge-vertex.png). The ring disappears. **Shortcut: Ctrl + Delete**
+4. Click **Edit Mesh → Delete Edge/Vertex** ![Delete Edge/Vertex icon](../../assets/maya/icon-menu-edit-mesh-delete-edge-vertex.png) (Shortcut: Ctrl + Delete). The ring disappears.
 5. If you want it back, use **Mesh Tools → Insert Edge Loop** ![Insert Edge Loop icon](../../assets/maya/icon-menu-mesh-tools-insert-edge-loop.png) again.
 
 - [ ] The extra ring in the middle is gone
@@ -131,7 +131,7 @@ In Maya you hold **Alt** while you use the mouse to move the view. This is diffe
 1. Hold **Alt** and drag with the **left** mouse button. The view spins around the column.
 2. Hold **Alt** and drag with the **middle** mouse button (press the wheel). The view slides left, right, up and down.
 3. Hold **Alt** and drag with the **right** mouse button, or roll the wheel. The view zooms in and out.
-4. If you lose the column, click **View → Frame Selection** in the viewport's own menu. The view jumps to fit the selected thing. **Shortcut: F** (with the mouse over the viewport)
+4. If you lose the column, click **View → Frame Selection** (Shortcut: F, with the mouse over the viewport) in the viewport's own menu. The view jumps to fit the selected thing.
 
 - [ ] I can spin, slide and zoom the view, and press F to find the column again
 
@@ -139,7 +139,7 @@ In Maya you hold **Alt** while you use the mouse to move the view. This is diffe
 
 1. Make sure you are still picking edges (right mouse button on the column → **Edge** ![Edge mode icon](../../assets/maya/icon-modeling-toolkit-edge-mode.png)).
 2. **Double-click** an edge of a ring. The whole ring lights up.
-3. Click the **Scale Tool** ![Scale Tool icon](../../assets/maya/icon-toolbox-scale.png) in the Tool Box. Coloured handles with small boxes on the ends appear on the ring. **Shortcut: R**
+3. Click the **Scale Tool** ![Scale Tool icon](../../assets/maya/icon-toolbox-scale.png) (Shortcut: R) in the Tool Box. Coloured handles with small boxes on the ends appear on the ring.
 4. Drag the **yellow box in the middle** to the left. The ring pulls in and the column gets thinner there.
 
 - [ ] One section of the column is skinnier than the rest
@@ -148,7 +148,7 @@ In Maya you hold **Alt** while you use the mouse to move the view. This is diffe
 
 1. Use **Mesh Tools → Insert Edge Loop** ![Insert Edge Loop icon](../../assets/maya/icon-menu-mesh-tools-insert-edge-loop.png) to add a new ring near the bottom, then click the **Select Tool** ![Select Tool icon](../../assets/maya/icon-toolbox-select.png).
 2. **Double-click** an edge of the new ring so the whole ring is selected.
-3. Click the **Move Tool** ![Move Tool icon](../../assets/maya/icon-toolbox-move.png) in the Tool Box. Red, green and blue arrows appear. **Shortcut: W**
+3. Click the **Move Tool** ![Move Tool icon](../../assets/maya/icon-toolbox-move.png) (Shortcut: W) in the Tool Box. Red, green and blue arrows appear.
 4. Drag the **green** arrow. In Maya, green (Y) is up and down, so the ring slides only up or down.
 
 - [ ] A ring has moved up or down, and the shape of the column changed
@@ -166,11 +166,11 @@ In Maya you hold **Alt** while you use the mouse to move the view. This is diffe
 ## Part 8 · Make it fancy
 
 1. Add a few edge loops very close together, then scale or move them to make bands and grooves.
-2. To raise the top, hold the **right mouse button** on the column and choose **Face** ![Face mode icon](../../assets/maya/icon-modeling-toolkit-face-mode.png). **Shortcut: F11**
+2. To raise the top, hold the **right mouse button** on the column and choose **Face** ![Face mode icon](../../assets/maya/icon-modeling-toolkit-face-mode.png) (Shortcut: F11).
 3. Click the top face of the column. It lights up.
-4. Click **Edit Mesh → Extrude** ![Extrude icon](../../assets/maya/icon-menu-edit-mesh-extrude.png). A handle appears on the top face. **Shortcut: Ctrl + E**
+4. Click **Edit Mesh → Extrude** ![Extrude icon](../../assets/maya/icon-menu-edit-mesh-extrude.png) (Shortcut: Ctrl + E). A handle appears on the top face.
 5. Drag the **blue** arrow of that handle up. A new piece grows from the top. (After an extrude, the blue arrow points straight out of the face, which here is up.)
-6. Hold the **right mouse button** on the column and choose **Object Mode** ![Object Mode icon](../../assets/maya/icon-modeling-toolkit-object-mode.png) when you are done. **Shortcut: F8**
+6. Hold the **right mouse button** on the column and choose **Object Mode** ![Object Mode icon](../../assets/maya/icon-modeling-toolkit-object-mode.png) (Shortcut: F8) when you are done.
 
 - [ ] Your column has at least three different shaped sections
 - [ ] The top has been extruded or shaped
@@ -179,7 +179,7 @@ In Maya you hold **Alt** while you use the mouse to move the view. This is diffe
 
 Make a **fancy column** using the skills from this lesson: edge loops, selecting loops, scaling, moving and extruding. Try different ideas, like a wide base, a thin middle and a decorated top.
 
-1. Click **File → Save Scene As**.
+1. Click **File → Save Scene As** (Shortcut: Ctrl + Shift + S).
 2. Name the file with your name, for example **FancyColumn_YourName**, and keep the file type **Maya Binary (.mb)**.
 3. Click **Save As**.
 
