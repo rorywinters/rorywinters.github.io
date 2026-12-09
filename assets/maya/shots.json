@@ -1,0 +1,392 @@
+[
+ {
+  "file": "shots/menu-00-menu-bar-modeling-set.png",
+  "label": "The Menu Bar Modeling Set menu opened (click Menu Bar Modeling Set in the menu bar)",
+  "where": "Menu bar at the top of the Maya window",
+  "shows": "",
+  "version": "Maya 2027.2",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/menu-01-file.png",
+  "label": "The File menu opened (click File in the menu bar)",
+  "where": "Menu bar at the top of the Maya window",
+  "shows": "",
+  "version": "Maya 2027.2",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/menu-02-edit.png",
+  "label": "The Edit menu opened (click Edit in the menu bar)",
+  "where": "Menu bar at the top of the Maya window",
+  "shows": "",
+  "version": "Maya 2027.2",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/menu-03-create.png",
+  "label": "The Create menu opened (click Create in the menu bar)",
+  "where": "Menu bar at the top of the Maya window",
+  "shows": "",
+  "version": "Maya 2027.2",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/menu-04-select.png",
+  "label": "The Select menu opened (click Select in the menu bar)",
+  "where": "Menu bar at the top of the Maya window",
+  "shows": "",
+  "version": "Maya 2027.2",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/menu-05-modify.png",
+  "label": "The Modify menu opened (click Modify in the menu bar)",
+  "where": "Menu bar at the top of the Maya window",
+  "shows": "",
+  "version": "Maya 2027.2",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/menu-06-display.png",
+  "label": "The Display menu opened (click Display in the menu bar)",
+  "where": "Menu bar at the top of the Maya window",
+  "shows": "",
+  "version": "Maya 2027.2",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/menu-07-windows.png",
+  "label": "The Windows menu opened (click Windows in the menu bar)",
+  "where": "Menu bar at the top of the Maya window",
+  "shows": "",
+  "version": "Maya 2027.2",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/menu-08-mesh.png",
+  "label": "The Mesh menu opened (click Mesh in the menu bar)",
+  "where": "Menu bar at the top of the Maya window",
+  "shows": "",
+  "version": "Maya 2027.2",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/menu-09-edit-mesh.png",
+  "label": "The Edit Mesh menu opened (click Edit Mesh in the menu bar)",
+  "where": "Menu bar at the top of the Maya window",
+  "shows": "",
+  "version": "Maya 2027.2",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/menu-10-mesh-tools.png",
+  "label": "The Mesh Tools menu opened (click Mesh Tools in the menu bar)",
+  "where": "Menu bar at the top of the Maya window",
+  "shows": "",
+  "version": "Maya 2027.2",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/menu-11-mesh-display.png",
+  "label": "The Mesh Display menu opened (click Mesh Display in the menu bar)",
+  "where": "Menu bar at the top of the Maya window",
+  "shows": "",
+  "version": "Maya 2027.2",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/menu-12-curves.png",
+  "label": "The Curves menu opened (click Curves in the menu bar)",
+  "where": "Menu bar at the top of the Maya window",
+  "shows": "",
+  "version": "Maya 2027.2",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/menu-13-surfaces.png",
+  "label": "The Surfaces menu opened (click Surfaces in the menu bar)",
+  "where": "Menu bar at the top of the Maya window",
+  "shows": "",
+  "version": "Maya 2027.2",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/menu-14-deform.png",
+  "label": "The Deform menu opened (click Deform in the menu bar)",
+  "where": "Menu bar at the top of the Maya window",
+  "shows": "",
+  "version": "Maya 2027.2",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/menu-15-uv.png",
+  "label": "The Uv menu opened (click Uv in the menu bar)",
+  "where": "Menu bar at the top of the Maya window",
+  "shows": "",
+  "version": "Maya 2027.2",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/menu-16-generate.png",
+  "label": "The Generate menu opened (click Generate in the menu bar)",
+  "where": "Menu bar at the top of the Maya window",
+  "shows": "",
+  "version": "Maya 2027.2",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/menu-17-cache.png",
+  "label": "The Cache menu opened (click Cache in the menu bar)",
+  "where": "Menu bar at the top of the Maya window",
+  "shows": "",
+  "version": "Maya 2027.2",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/menu-18-arnold.png",
+  "label": "The Arnold menu opened (click Arnold in the menu bar)",
+  "where": "Menu bar at the top of the Maya window",
+  "shows": "",
+  "version": "Maya 2027.2",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/menu-19-help.png",
+  "label": "The Help menu opened (click Help in the menu bar)",
+  "where": "Menu bar at the top of the Maya window",
+  "shows": "",
+  "version": "Maya 2027.2",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/menu-20-modeling-toolkit-panel.png",
+  "label": "The Modeling Toolkit Panel panel",
+  "where": "Right side of the Maya window",
+  "shows": "",
+  "version": "Maya 2027.2",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/menu-21-human-ik-panel.png",
+  "label": "The Human Ik Panel panel",
+  "where": "Right side of the Maya window",
+  "shows": "",
+  "version": "Maya 2027.2",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/menu-22-tool-settings-select-tool.png",
+  "label": "The Tool Settings Select Tool panel",
+  "where": "Right side of the Maya window",
+  "shows": "",
+  "version": "Maya 2027.2",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/menu-23-workspace-menu.png",
+  "label": "The Workspace Menu panel",
+  "where": "Right side of the Maya window",
+  "shows": "",
+  "version": "Maya 2027.2",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/menu-24-curves-shelf.png",
+  "label": "The Curves Shelf panel",
+  "where": "Right side of the Maya window",
+  "shows": "",
+  "version": "Maya 2027.2",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/menu-25-surfaces-shelf.png",
+  "label": "The Surfaces Shelf panel",
+  "where": "Right side of the Maya window",
+  "shows": "",
+  "version": "Maya 2027.2",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/shelf-animation.png",
+  "label": "The Animation shelf: click the Animation tab above the shelf to see these buttons",
+  "where": "Shelf, the row of icons under the Status Line",
+  "shows": "",
+  "version": "Maya 2027.2",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/shelf-arnold.png",
+  "label": "The Arnold shelf: click the Arnold tab above the shelf to see these buttons",
+  "where": "Shelf, the row of icons under the Status Line",
+  "shows": "",
+  "version": "Maya 2027.2",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/shelf-bifrost.png",
+  "label": "The Bifrost shelf: click the Bifrost tab above the shelf to see these buttons",
+  "where": "Shelf, the row of icons under the Status Line",
+  "shows": "",
+  "version": "Maya 2027.2",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/shelf-fx-caching.png",
+  "label": "The FX Caching shelf: click the FX Caching tab above the shelf to see these buttons",
+  "where": "Shelf, the row of icons under the Status Line",
+  "shows": "",
+  "version": "Maya 2027.2",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/shelf-fx.png",
+  "label": "The FX shelf: click the FX tab above the shelf to see these buttons",
+  "where": "Shelf, the row of icons under the Status Line",
+  "shows": "",
+  "version": "Maya 2027.2",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/shelf-mash.png",
+  "label": "The MASH shelf: click the MASH tab above the shelf to see these buttons",
+  "where": "Shelf, the row of icons under the Status Line",
+  "shows": "",
+  "version": "Maya 2027.2",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/shelf-motion-graphics.png",
+  "label": "The Motion Graphics shelf: click the Motion Graphics tab above the shelf to see these buttons",
+  "where": "Shelf, the row of icons under the Status Line",
+  "shows": "",
+  "version": "Maya 2027.2",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/shelf-poly-modeling.png",
+  "label": "The Poly Modeling shelf: click the Poly Modeling tab above the shelf to see these buttons",
+  "where": "Shelf, the row of icons under the Status Line",
+  "shows": "",
+  "version": "Maya 2027.2",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/shelf-rendering.png",
+  "label": "The Rendering shelf: click the Rendering tab above the shelf to see these buttons",
+  "where": "Shelf, the row of icons under the Status Line",
+  "shows": "",
+  "version": "Maya 2027.2",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/shelf-rigging.png",
+  "label": "The Rigging shelf: click the Rigging tab above the shelf to see these buttons",
+  "where": "Shelf, the row of icons under the Status Line",
+  "shows": "",
+  "version": "Maya 2027.2",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/shelf-sculpting.png",
+  "label": "The Sculpting shelf: click the Sculpting tab above the shelf to see these buttons",
+  "where": "Shelf, the row of icons under the Status Line",
+  "shows": "",
+  "version": "Maya 2027.2",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/shelf-uv-editing.png",
+  "label": "The UV Editing shelf: click the UV Editing tab above the shelf to see these buttons",
+  "where": "Shelf, the row of icons under the Status Line",
+  "shows": "",
+  "version": "Maya 2027.2",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/shelf-xgen.png",
+  "label": "The XGen shelf: click the XGen tab above the shelf to see these buttons",
+  "where": "Shelf, the row of icons under the Status Line",
+  "shows": "",
+  "version": "Maya 2027.2",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": []
+ }
+]
