@@ -2,29 +2,22 @@
   {
     "id": "eyes-childof-dec9",
     "date": "Dec 9",
-    "title": "Piranha and Tube Man Extra: Eyes, rewritten with a Child Of constraint (Object Constraints tab → Add Object Constraint → Child Of → Target Armature, Bone Head / Body5, Set Inverse if it jumps)",
-    "url": "/blender5.3/r02-piranha-swim/",
-    "note": "Check: is Child Of under Relationship? Does the Bone box appear after Target = Armature? Does the eye jump when you pick the bone, and does Set Inverse put it back? Do the eyes swing with the head on Play?"
+    "title": "Tube Man Extra: Eyes with a Child Of constraint (Object Constraints tab → Add Object Constraint → Child Of → Target Armature, Bone Body5, Set Inverse when it jumps). Piranha version approved Dec 9.",
+    "url": "/blender5.3/r01-tube-man/",
+    "note": "Check the eyes stay on his head and flop with Body5 on Play."
   },
   {
     "id": "rig-extras-dec9b",
     "date": "Dec 9",
-    "title": "Extras: Candle Keep swaying and Tube Man Keep dancing (copy to 96 frames); Tube Man eyes and colour step by step; Piranha colour step by step (X-Ray box select for the belly)",
-    "url": "/blender5.3/r02-piranha-swim/",
-    "note": "Check the copy lengths (candle 35, tube man 31) give a smooth loop, the Toggle X-Ray button and Select Box tool, and that the belly box catches both sides."
-  },
-  {
-    "id": "piranha-swim-forward-dec9",
-    "date": "Dec 9",
-    "title": "Piranha Extra: Swim forward (copy the swim to 96 frames in the Dope Sheet, then Location Y 0 to -4)",
-    "url": "/blender5.3/r02-piranha-swim/",
-    "note": "Same Dope Sheet steps as the spider's Walk forward. Check the fish swims nose first and all 96 frames play."
+    "title": "Extras: Candle Keep swaying and Tube Man Keep dancing (copy to 96 frames); Tube Man eyes and colour step by step",
+    "url": "/blender5.3/r01-tube-man/",
+    "note": "Check the copy lengths (candle 35, tube man 31) give a smooth loop."
   },
   {
     "id": "rig-bone-names-dec9",
     "date": "Dec 9",
-    "title": "Rigging 0-2 now name the bones: Candle 2D (Flame1-3), Tube Man 2C (Body1-5, Arm1.L/2.L on your right, Arm1.R/2.R), Piranha 2C (Head, Body1-3, Tail); bind starts in Object Mode; 3B Test the rig; Part 4 starts every bone at zero",
-    "url": "/blender5.3/r02-piranha-swim/",
+    "title": "Rigging 0-1 now name the bones: Candle 2D (Flame1-3), Tube Man 2C (Body1-5, Arm1.L/2.L on your right, Arm1.R/2.R); bind starts in Object Mode; 3B Test the rig; Part 4 starts every bone at zero",
+    "url": "/blender5.3/r01-tube-man/",
     "note": "Check F2 renames a bone in Edit Mode, and Names shows the names. Tube Man: the dance table columns now go by his left/right (.L = your right, +X) and were swapped so the dance looks the same."
   },
   {
@@ -37,7 +30,7 @@
   {
     "id": "sidebar-step-dec9",
     "date": "Dec 9",
-    "title": "Rigging 2 and 3: step 4 now opens the Sidebar (View → Sidebar, N) before the Item tab",
+    "title": "Rigging 3: step 4 now opens the Sidebar (View → Sidebar, N) before the Item tab",
     "url": "/blender5.3/r03-spider-walk/",
     "note": "Check Part 2 step 4 in the spider lesson, and step 2A-4 in the piranha lesson."
   },
@@ -222,13 +215,6 @@
     "title": "New: Sumo Ready robot sumo simulator (draft)",
     "url": "/robotics/sumo/",
     "note": "Build 20261203-su1. Black ring with white edge, start lines, your blue wedge vs the computer's red wedge. 10 levels, first to 2 wins a match and unlocks the next level. Two-stick (like the RC car) or tank transmitter, W/S/A/D keys, phone sticks, game controller. Views: arena (side), chase, top. Difficulty tuned with test drivers: Levels 1-7 fairly easy, 8-10 hard. Check it feels fair on your phone."
-  },
-  {
-    "id": "b53-rigging2-piranha-dec3",
-    "date": "Dec 3",
-    "title": "Blender 5.3 Rigging 2: A Swimming Piranha (new)",
-    "url": "/blender5.3/r02-piranha-swim/",
-    "note": "New piranha.obj made for this lesson (one closed mesh, no rig). Untested in Blender: check the import lands nose to -Y with the top fin up, the five bones bind with Automatic Weights, and Rotation Z swings the fish sideways."
   },
   {
     "id": "blender53-rigging-dec3",
