@@ -93,8 +93,8 @@ Part 1 · The spider
 Part 2 · The body bone
 2 · Body | Add → Armature · In Front · Edit Mode · Head 0 · −0.3 · 0.5 · Tail 0 · 1.1 · 0.6 · name Body
 Part 3 · The left legs
-3A · Leg 1 | View tab · 3D Cursor Y −1.8 · Add → Single Bone · Head/Tail from the table · name Leg1.L
-3B · Shin 1 | Select its tail · Armature → Extrude · click anywhere · type Tail · name Shin1.L
+3A · Leg 1 | View tab · 3D Cursor Y −1.8 · Add → Single Bone · select the bone · Head/Tail from the table · name Leg1.L
+3B · Shin 1 | Select its tail · Armature → Extrude · click anywhere · select the new bone · type Tail · name Shin1.L
 3C · Legs 2 to 4 | Same two steps with the table numbers
 Part 4 · Mirror to the right
 4 · Symmetrize | Select → All · Armature → Symmetrize · 8 legs
@@ -175,7 +175,7 @@ Z | 0 m
 
 2. Click the **Item** tab ![Item tab](../../assets/blender5.3/icon-sidebar-item-tab-flat.png) again. Choose **Add → Single Bone** ![Single Bone icon: a white bone](../../assets/blender5.3/icon-add-single-bone.png). (Shortcut: Shift+A) A new bone stands straight up on the 3D Cursor, in front of the spider, with its name (**Bone**) beside it. It is already selected.
    ![The Add menu in Edit Mode on an armature: Single Bone, Shortcut Shift A](../../assets/blender5.3/shots/add-single-bone.png)
-3. In the Item tab, set its **Head** and **Tail**. The bone jumps from in front of the spider into the front-left leg, from the hip up to the knee.
+3. **Select the bone first:** click the middle of the new bone (not one of the balls at its ends), so the whole bone lights up. Then in the Item tab ![Item tab](../../assets/blender5.3/icon-sidebar-item-tab-flat.png), set its **Head** and **Tail**. The bone jumps from in front of the spider into the front-left leg, from the hip up to the knee.
 
 ```panel
 Head:
@@ -199,7 +199,7 @@ Z | 0.9 m
 2. Choose **Armature → Extrude**. (Shortcut: E) A new bone grows out of the knee and follows the mouse.
    ![The Armature menu in Edit Mode: Transform, Mirror, Snap, Bone Roll, Extrude (E), Extrude to Cursor, Duplicate, Fill Between Joints, Split, Separate Bones, Subdivide, Switch Direction, Symmetrize, Names, Parent, Bone Settings, Delete](../../assets/blender5.3/shots/armature-menu-edit-mode.png)
 3. Move the mouse a little, anywhere, and click. The new bone stays where you clicked. Its exact spot doesn't matter: you type it next.
-4. In the Item tab, set only its **Tail**. The bone jumps to run from the knee down to the front-left foot.
+4. **Select the bone first:** click the middle of the new lower bone (not one of the balls at its ends), so the whole bone lights up. Then in the Item tab ![Item tab](../../assets/blender5.3/icon-sidebar-item-tab-flat.png), set only its **Tail**. The bone jumps to run from the knee down to the front-left foot.
 
 ```panel
 Tail:
@@ -353,7 +353,7 @@ Optional.
 | --- | --- |
 | The spider is on its back or face | Undo and import again with the default settings (**Forward −Z**, **Up Y**). |
 | A new bone appeared inside an old one | Move the 3D Cursor out in front of the spider (View tab → 3D Cursor → Location Y `-1.8`) before **Add → Single Bone** ![Single Bone icon: a white bone](../../assets/blender5.3/icon-add-single-bone.png). |
-| A new bone appeared at the wrong place | Type its **Head** and **Tail** again in the Item tab. Edit Mode must be on. |
+| A new bone appeared at the wrong place | Click the middle of the bone so the whole bone lights up, then type its **Head** and **Tail** again in the Item tab. Edit Mode must be on. |
 | The lower bone is pointing the wrong way | That's fine until you type its **Tail**. Click the bone and type the Tail numbers again. |
 | Symmetrize did nothing | The names must end in **.L**. Rename with **Edit → Rename Active Item** (Shortcut: F2), then **Select → All** and Symmetrize again. |
 | The right side got two sets of bones | Symmetrize ran twice. Undo once. |
