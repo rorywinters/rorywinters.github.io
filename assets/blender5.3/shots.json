@@ -1554,6 +1554,16 @@
   "used_in": []
  },
  {
+  "file": "shots/spider-body-bone-placed.png",
+  "label": "Rigging 3 spider: the Body bone lying flat along the middle of the spider, from the eyes to the abdomen (Edit Mode, after setting Head and Tail in the Sidebar Item tab and renaming it Body)",
+  "where": "3D Viewport, perspective view",
+  "shows": "Head 0, -0.3, 0.5 m; Tail 0, 1.1, 0.6 m; bone name Body shown",
+  "version": "5.3",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
   "file": "shots/splash-5.3.0.png",
   "label": "Splash screen with New File and Recent Files lists",
   "where": "",
