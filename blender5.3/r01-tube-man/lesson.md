@@ -451,9 +451,15 @@ Z | 4.6 m
 ```
 
 7. **Object → Shade Smooth**, rename it `Eye.R`, and in the **Material** tab pick **Eye** from the material list (the sphere icon beside **New**).
-8. **Fix them to Body5:** click **Eye.L** in the Outliner, **Ctrl**-click **Eye.R**, then **Ctrl**-click **Armature** (last, so it is the active one). Choose **Pose Mode** ![Pose Mode icon](../../assets/blender5.3/svg/icon-mode-pose.svg) (Shortcut: Ctrl+Tab); the eyes stay outlined in orange.
-9. Click the **Body5** bone (the top one), press **Ctrl+P** and choose **Bone**. In the Outliner, Eye.L and Eye.R now sit under Armature.
-10. Choose **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) and click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg). The eyes flop along with his head.
+8. **Watch first:** click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg). He dances, but the eyes stay where they are, floating in the air while his head flops away from them. They aren't joined to anything yet. Click **Play** again to stop, and type `1` in the frame box.
+
+- [ ] When it plays, the eyes stay still while his head flops away from them
+
+**Fix the eyes to the Body5 bone**
+
+9. **Fix them to Body5:** click **Eye.L** in the Outliner, **Ctrl**-click **Eye.R**, then **Ctrl**-click **Armature** (last, so it is the active one). Choose **Pose Mode** ![Pose Mode icon](../../assets/blender5.3/svg/icon-mode-pose.svg) (Shortcut: Ctrl+Tab); the eyes stay outlined in orange.
+10. Click the **Body5** bone (the top one), press **Ctrl+P** and choose **Bone**. In the Outliner, Eye.L and Eye.R now sit under Armature.
+11. Choose **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) and click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg). The eyes flop along with his head.
 
 > **Pick the right one:** choose **Bone**, not **With Automatic Weights**. Bone fixes each eye to one bone, so it stays round and rides along.
 
