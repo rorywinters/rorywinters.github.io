@@ -197,7 +197,8 @@ Before you animate, check that the fish follows its bones. A piece that stays be
 1. Click the **Armature** and choose **Pose Mode** ![Pose Mode icon](../../assets/blender5.3/svg/icon-mode-pose.svg). (Shortcut: Ctrl+Tab)
 2. Choose **View → Viewpoint → Top** (Shortcut: Numpad 7). Looking down on the fish makes the side-to-side swing easy to see.
 3. Choose **Select → All** (Shortcut: A). In the Item tab, hold **Alt** and change Rotation **Mode** to **XYZ Euler**, so every bone uses X, Y, Z.
-4. For each row of **the swim** table:
+4. **Start every bone at zero.** With all the bones still selected, choose **Pose → Clear Transform → All**. This undoes any turning or moving you did by hand, such as in the rig test. Click any bone: in the Item tab, **Location** and **Rotation** all read `0`, and **Scale** reads `1`.
+5. For each row of **the swim** table:
    - Type the frame number in the Timeline.
    - Click **bone 1** (the head) and set **Rotation Z**. Then click bone 2 and set its Rotation Z, and so on to bone 5 (the tail).
    - Choose **Select → All** (Shortcut: A), then **Pose → Animation → Insert Keyframe** (Shortcut: I). Diamonds appear in the Timeline.
@@ -216,6 +217,7 @@ The other frames are in **the swim** table on the first page (Lesson details).
 > **Pick the right one:** Seen from the top, the body should curve sideways like an S. If it bends up and down instead, you're using the wrong box: undo, and check you typed into **Rotation Z**.
 
 - [ ] Five sets of diamonds in the Timeline at frames 1, 7, 13, 19 and 25
+- [ ] Click any bone: Rotation X and Y read 0° (only Z changes in this lesson)
 
 ### 4B · Loop and play
 
@@ -246,5 +248,6 @@ Optional.
 | Parent → With Automatic Weights is missing | Click Piranha first, then Ctrl-click the Armature in the Outliner. |
 | The fish bends up and down, not sideways | Use **Rotation Z**, not X. |
 | The swim jumps at the end | **End** must be `24`, one less than the last keyframe (25). |
+| A bone leans the wrong way, or twists on an axis the table doesn't use | It was turned by hand. **Select → All** (Shortcut: A), **Pose → Clear Transform → All**, then key the poses again from the table. |
 
 Blender interface icons: © Blender Foundation and contributors, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).

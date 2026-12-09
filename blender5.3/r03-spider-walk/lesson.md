@@ -434,9 +434,10 @@ Before you animate, check that every leg follows its bones. A leg that stays beh
 2. Choose **Pose Mode** ![Pose Mode icon](../../assets/blender5.3/svg/icon-mode-pose.svg). (Shortcut: Ctrl+Tab)
 3. Choose **Select → All** (Shortcut: A). In the Item tab, hold **Alt** and change Rotation **Mode** to **XYZ Euler**, so every bone uses X, Y, Z.
    ![The Item tab's Rotation box set to XYZ Euler: X, Y and Z at 0°, with the Mode menu below them](../../assets/blender5.3/shots/item-tab-rotation-mode-xyz-euler.png)
-4. Choose **View → Viewpoint → Front** (Shortcut: Numpad 1), so you can see the legs lift.
-5. **Frame 1:** type `1` in the Timeline frame box. Choose **Select → All** (Shortcut: A), then **Pose → Animation → Insert Keyframe** (Shortcut: I). Diamonds appear at frame 1.
-6. **Frame 7, group A up:** type `7` in the frame box. Click **Leg1.L**, then hold **Shift** and click **Leg3.L**, **Leg2.R** and **Leg4.R** (the upper bones, hip to knee). In the Item tab, click **Rotation X**, type `25` and press **Alt+Enter**, so all four change together. Four legs lift in a zigzag. Choose **Select → All** (Shortcut: A), then **Pose → Animation → Insert Keyframe** (Shortcut: I).
+4. **Start every bone at zero.** With all the bones still selected, choose **Pose → Clear Transform → All**. This undoes any turning or moving you did by hand, such as in the rig test. Click any bone: in the Item tab, **Location** and **Rotation** all read `0`, and **Scale** reads `1`.
+5. Choose **View → Viewpoint → Front** (Shortcut: Numpad 1), so you can see the legs lift.
+6. **Frame 1:** type `1` in the Timeline frame box. Choose **Select → All** (Shortcut: A), then **Pose → Animation → Insert Keyframe** (Shortcut: I). Diamonds appear at frame 1.
+7. **Frame 7, group A up:** type `7` in the frame box. Click **Leg1.L**, then hold **Shift** and click **Leg3.L**, **Leg2.R** and **Leg4.R** (the upper bones, hip to knee). In the Item tab, click **Rotation X**, type `25` and press **Alt+Enter**, so all four change together. Four legs lift in a zigzag. Choose **Select → All** (Shortcut: A), then **Pose → Animation → Insert Keyframe** (Shortcut: I).
 
 ```panel
 Frame 7, group A:
@@ -453,6 +454,7 @@ Leg4.R X | 25°
 > **Pick the right one:** the legs should rise off the grid. If they push down through it instead, undo and use `-25` for both groups. Click the **upper** bones (hip to knee), not the Shin bones: lifting a Shin only kicks the foot out.
 
 - [ ] Five sets of diamonds in the Timeline at frames 1, 7, 13, 19 and 25
+- [ ] Click any bone: Rotation Y and Z read 0° (only X changes in this lesson)
 
 ### 6B · Loop and play
 
@@ -541,5 +543,6 @@ Copy 3 | Shift+D · move the mouse · 24 · Enter
 | No diamonds show in the Dope Sheet | No bones are selected. In Pose Mode, hover over the 3D Viewport and choose **Select → All** (Shortcut: A). |
 | Only the last diamond is orange | Use the Dope Sheet's own **Select → All** with the mouse over the Dope Sheet, or drag a box around all the diamonds. |
 | The new material went on the wrong thing | Click **Spider** alone in the Outliner before clicking **New**. |
+| A bone leans the wrong way, or twists on an axis the table doesn't use | It was turned by hand. **Select → All** (Shortcut: A), **Pose → Clear Transform → All**, then key the poses again from the table. |
 
 Blender interface icons: © Blender Foundation and contributors, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).

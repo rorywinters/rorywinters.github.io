@@ -264,7 +264,8 @@ Before you animate, check that the tube man follows his bones. A piece that stay
 
 1. Click the **Armature** and choose **Pose Mode** ![Pose Mode icon](../../assets/blender5.3/svg/icon-mode-pose.svg). (Shortcut: Ctrl+Tab)
 2. Choose **Select → All** (Shortcut: A). In the Item tab, hold **Alt** and change Rotation **Mode** to **XYZ Euler**, so every bone uses X, Y, Z.
-3. For each row of **the dance** table:
+3. **Start every bone at zero.** With all the bones still selected, choose **Pose → Clear Transform → All**. This undoes any turning or moving you did by hand, such as in the rig test. Click any bone: in the Item tab, **Location** and **Rotation** all read `0`, and **Scale** reads `1`.
+4. For each row of **the dance** table:
    - Type the frame number in the Timeline.
    - Select the **five body bones** (click the bottom one, Shift-click the others), set **Rotation Y** and **Rotation X** with **Alt+Enter**.
    - Select the **two left arm bones**, set **Rotation Y** with **Alt+Enter**. Then the **two right arm bones**.
@@ -285,6 +286,7 @@ Right Y | 20°
 The other frames are in **the dance** table on the first page (Lesson details).
 
 - [ ] Five sets of diamonds in the Timeline at frames 1, 8, 16, 24 and 32
+- [ ] Click any bone: Rotation Z reads 0°, and the arm bones' Rotation X reads 0° too
 
 ### 4B · Loop and play
 
@@ -312,6 +314,7 @@ Optional.
 | An arm moves with the wrong side | The left arm bones are the ones at X −0.75 and −1.5. Check which bones you selected. |
 | The shoulders bend in a strange place | The arm bones must start at the joint 4 m up (tail of bone 4). |
 | Parent → With Automatic Weights is missing | Click Tube Man first, then Ctrl-click the Armature in the Outliner. |
+| A bone leans the wrong way, or twists on an axis the table doesn't use | It was turned by hand. **Select → All** (Shortcut: A), **Pose → Clear Transform → All**, then key the poses again from the table. |
 | Only one bone moved | Use **Alt+Enter** after typing a rotation. |
 | The dance jumps at the end | **End** must be `31`, one less than the last keyframe (32). |
 
