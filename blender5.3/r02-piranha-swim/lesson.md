@@ -222,10 +222,8 @@ Before you animate, check that the fish follows its bones. A piece that stays be
 2. Choose **View → Viewpoint → Top** (Shortcut: Numpad 7). Looking down on the fish makes the side-to-side swing easy to see.
 3. Choose **Select → All** (Shortcut: A). In the Item tab, hold **Alt** and change Rotation **Mode** to **XYZ Euler**, so every bone uses X, Y, Z.
 4. **Start every bone at zero.** With all the bones still selected, choose **Pose → Clear Transform → All**. This undoes any turning or moving you did by hand, such as in the rig test. Click any bone: in the Item tab, **Location** and **Rotation** all read `0`, and **Scale** reads `1`.
-5. For each row of **the swim** table:
-   - Type the frame number in the Timeline.
-   - Click **Head** and set **Rotation Z**. Then click **Body1** and set its Rotation Z, and so on through **Body2** and **Body3** to **Tail**.
-   - Choose **Select → All** (Shortcut: A), then **Pose → Animation → Insert Keyframe** (Shortcut: I). Diamonds appear in the Timeline.
+5. **Frame 1:** type `1` in the Timeline frame box.
+6. Click **Head** and set **Rotation Z**. Then click **Body1** and set its Rotation Z, and so on through **Body2** and **Body3** to **Tail**:
 
 ```panel
 Frame 1 · Rotation Z:
@@ -236,7 +234,16 @@ Body3 | 0°
 Tail | 19°
 ```
 
-The other frames are in **the swim** table on the first page (Lesson details).
+7. Choose **Select → All** (Shortcut: A), then **Pose → Animation → Insert Keyframe** (Shortcut: I). Diamonds appear in the Timeline at frame 1.
+8. Do steps 5 to 7 again for frames **7**, **13**, **19** and **25**, with the numbers from this table (the same as **the swim** table on the first page):
+
+| Frame | Head | Body1 | Body2 | Body3 | Tail |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 0° | -3° | -7° | 0° | 19° |
+| 7 | 2° | 2° | -4° | -14° | -11° |
+| 13 | 0° | 3° | 7° | 0° | -19° |
+| 19 | -2° | -2° | 4° | 14° | 11° |
+| 25 | 0° | -3° | -7° | 0° | 19° |
 
 > **Pick the right one:** Seen from the top, the body should curve sideways like an S. If it bends up and down instead, you're using the wrong box: undo, and check you typed into **Rotation Z**.
 

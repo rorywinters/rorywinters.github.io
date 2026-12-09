@@ -290,11 +290,9 @@ Before you animate, check that the tube man follows his bones. A piece that stay
 1. Click the **Armature** and choose **Pose Mode** ![Pose Mode icon](../../assets/blender5.3/svg/icon-mode-pose.svg). (Shortcut: Ctrl+Tab)
 2. Choose **Select → All** (Shortcut: A). In the Item tab, hold **Alt** and change Rotation **Mode** to **XYZ Euler**, so every bone uses X, Y, Z.
 3. **Start every bone at zero.** With all the bones still selected, choose **Pose → Clear Transform → All**. This undoes any turning or moving you did by hand, such as in the rig test. Click any bone: in the Item tab, **Location** and **Rotation** all read `0`, and **Scale** reads `1`.
-4. For each row of **the dance** table:
-   - Type the frame number in the Timeline.
-   - Select **Body1** to **Body5** (click Body1, Shift-click the others), set **Rotation Y** and **Rotation X** with **Alt+Enter**.
-   - Select **Arm1.L** and **Arm2.L**, set **Rotation Y** with **Alt+Enter**. Then **Arm1.R** and **Arm2.R**.
-   - Choose **Select → All** (Shortcut: A), then **Pose → Animation → Insert Keyframe** (Shortcut: I). Diamonds appear in the Timeline.
+4. **Frame 1:** type `1` in the Timeline frame box. Every bone is already at 0°, so just choose **Select → All** (Shortcut: A), then **Pose → Animation → Insert Keyframe** (Shortcut: I). Diamonds appear at frame 1.
+5. **Frame 8:** type `8` in the Timeline frame box.
+6. Select **Body1** to **Body5** (click Body1, Shift-click the others), and set **Rotation Y** and **Rotation X** with **Alt+Enter**:
 
 ```panel
 Frame 8 (Body1 to Body5):
@@ -302,13 +300,24 @@ Rotation X | 4°
 Rotation Y | 12°
 ```
 
+7. Select **Arm1.L** and **Arm2.L**, set **Rotation Y** with **Alt+Enter**. Then **Arm1.R** and **Arm2.R**:
+
 ```panel
 Frame 8 (arms):
 Arm1.L, Arm2.L Y | 20°
 Arm1.R, Arm2.R Y | -40°
 ```
 
-The other frames are in **the dance** table on the first page (Lesson details).
+8. Choose **Select → All** (Shortcut: A), then **Pose → Animation → Insert Keyframe** (Shortcut: I). Diamonds appear in the Timeline at frame 8.
+9. Do steps 5 to 8 again for frames **16**, **24** and **32**, with the numbers from this table (the same as **the dance** table on the first page):
+
+| Frame | Body1 to Body5 Rotation Y | Body1 to Body5 Rotation X | Arm1.L and Arm2.L Rotation Y | Arm1.R and Arm2.R Rotation Y |
+| --- | --- | --- | --- | --- |
+| 1 | 0° | 0° | 0° | 0° |
+| 8 | 12° | 4° | 20° | -40° |
+| 16 | -10° | -6° | -40° | 30° |
+| 24 | 6° | 8° | 35° | -20° |
+| 32 | 0° | 0° | 0° | 0° |
 
 - [ ] Five sets of diamonds in the Timeline at frames 1, 8, 16, 24 and 32
 - [ ] Click any bone: Rotation Z reads 0°, and the Arm bones' Rotation X reads 0° too
