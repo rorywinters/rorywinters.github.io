@@ -383,6 +383,18 @@
     "used_in": []
   },
   {
+    "file": "shots/candle-three-bones-default-names.png",
+    "label": "Candle flame with its three bones in Edit Mode, Names ticked, before renaming: Bone at the bottom, Bone.001 in the middle, Bone.002 at the top",
+    "where": "3D Viewport, close on the flame",
+    "shows": "Bone, Bone.001, Bone.002 (Blender's default names); tip of Bone.002 selected (orange)",
+    "version": "5.3",
+    "added": "2026-12-09",
+    "label_from": "rory-chat",
+    "used_in": [
+      "blender5.3/r00-candle-flame/"
+    ]
+  },
+  {
     "file": "shots/child-of-head-eye-jumped.png",
     "label": "Object Constraints tab with a Child Of constraint on Eye.L: Target Armature, Bone Head, before Set Inverse. The eye has jumped below the fish.",
     "where": "Properties editor (right), Object Constraints tab; 3D Viewport (left)",

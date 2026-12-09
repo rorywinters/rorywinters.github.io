@@ -227,7 +227,8 @@ The Tail values are measured from the armature's Location, so `0.2` means 0.2 m 
 Every bone gets a name, so you can tell them apart. Blender's own names (Bone, Bone.001, Bone.002) tell you nothing. Naming bones is a habit you'll use in every rig.
 
 1. Click **Armature** in the Outliner and choose **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg). (Shortcut: Tab)
-2. In the **Armature data** tab ![Armature data tab](../../assets/blender5.3/icon-tab-armature-data.png), under **Viewport Display**, tick **Names**. Each bone now shows its name in the viewport.
+2. In the **Armature data** tab ![Armature data tab](../../assets/blender5.3/icon-tab-armature-data.png), under **Viewport Display**, tick **Names**. Each bone now shows its name in the viewport: **Bone**, **Bone.001** and **Bone.002**, bottom to top.
+   ![Three bones inside the candle flame showing Blender's own names: Bone at the bottom, Bone.001 in the middle, Bone.002 at the top](../../assets/blender5.3/shots/candle-three-bones-default-names.png)
    ![Viewport Display with Names and In Front ticked (Shapes and Bone Colors stay ticked)](../../assets/blender5.3/shots/armature-viewport-display-names-in-front.png)
 3. Click the middle of the bottom bone. Choose **Edit → Rename Active Item** (Shortcut: F2), type `Flame1` and press **Enter**. Its name in the viewport changes to Flame1.
 4. Do the same for the middle bone (`Flame2`) and the top bone (`Flame3`).
