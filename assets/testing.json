@@ -1,5 +1,12 @@
 [
   {
+    "id": "piranha-swim-forward-dec9",
+    "date": "Dec 9",
+    "title": "Piranha Extra: Swim forward (copy the swim to 96 frames in the Dope Sheet, then Location Y 0 to -4)",
+    "url": "/blender5.3/r02-piranha-swim/",
+    "note": "Same Dope Sheet steps as the spider's Walk forward. Check the fish swims nose first and all 96 frames play."
+  },
+  {
     "id": "rig-bone-names-dec9",
     "date": "Dec 9",
     "title": "Rigging 0-2 now name the bones: Candle 2D (Flame1-3), Tube Man 2C (Body1-5, Arm1.L/2.L on your right, Arm1.R/2.R), Piranha 2C (Head, Body1-3, Tail); bind starts in Object Mode; 3B Test the rig; Part 4 starts every bone at zero",

@@ -90,6 +90,7 @@ Part 4 · Swim
 4A · Poses | Pose Mode · Rotation Z from the swim table · Pose → Animation → Insert Keyframe
 4B · Loop | End 24 · Play
 Extra · Finished early? (optional)
+Swim forward | End 96 · Pose Mode · Select → All · Dope Sheet · Select → All · Key → Duplicate 24 (3 times) · then Location Y 0 → −4
 Eyes, colour, compare | Eye spheres · Parent → Bone · red belly · open a ready-rigged piranha
 ```
 
@@ -305,6 +306,48 @@ Tail | 19°
 
 Optional.
 
+### Swim forward
+
+The swim you keyed only runs from frame 1 to 25. To swim across 96 frames, first copy the swim forward, then move the whole fish.
+
+1. Go to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) and click **Armature** in the Outliner. In the Timeline, set **End** to `96`. Click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg): the fish swims until frame 25, then stops still. Stop it.
+2. Choose **Pose Mode** ![Pose Mode icon](../../assets/blender5.3/svg/icon-mode-pose.svg) (Shortcut: Ctrl+Tab). With the mouse over the 3D Viewport, choose **Select → All** (Shortcut: A). Every bone turns blue. The Dope Sheet only shows keys for selected bones, so this makes the diamonds appear.
+3. **Open the Dope Sheet:** at the far left of the Timeline header, click the **Editor Type** menu and choose **Dope Sheet**. The bottom area now shows a row of diamonds for each bone: Head, Body1, Body2, Body3 and Tail.
+4. With the mouse over the Dope Sheet, use the Dope Sheet's own **Select → All** (Shortcut: A), not the 3D Viewport's. Every diamond turns orange.
+5. **Copy forward:** choose **Key → Duplicate** (Shortcut: Shift+D). Move the mouse a little to the right, so you can see the copies slide, then type `24` and press **Enter**. A copy of the swim now sits from frame 25 to 49, and it is still selected.
+6. Do **Key → Duplicate**, move the mouse a little, type `24`, **Enter** two more times. The diamonds now run all the way to frame 97.
+
+```panel
+Copy forward:
+Copy 1 | Shift+D · move the mouse · 24 · Enter
+Copy 2 | Shift+D · move the mouse · 24 · Enter
+Copy 3 | Shift+D · move the mouse · 24 · Enter
+```
+
+7. Click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg): the fish swims for all 96 frames without stopping. At 24 frames a second, that's 4 seconds. The one diamond at 97 is past the end and never plays, so leave it.
+8. **Now move it:** go back to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg), with Armature still selected. Type `1` in the frame box, set **Location Y** to `0` in the Item tab, hover over it and choose **Object → Animation → Insert Keyframe** (Shortcut: I).
+
+```panel
+Frame 1 · Location:
+Y | 0 m
+```
+
+9. Type `96` in the frame box, set **Location Y** to `-4` and keyframe it the same way. Click **Play**: the piranha swims nose first, 4 m along the grid, its tail flicking the whole way.
+
+```panel
+Frame 96 · Location:
+Y | -4 m
+```
+
+10. To get the Timeline back, choose **Editor Type → Timeline**.
+
+> **Copy first, move second:** if you keyframe Location Y before copying, step 5 copies those keys too and the fish jumps back and forth.
+
+- [ ] The diamonds in the Dope Sheet run to frame 97
+- [ ] The fish swims for all 96 frames and moves nose first along Y
+
+### More ideas
+
 - **Eyes:** add two small UV Spheres (Dimensions `0.1` each way) at X `0.12` and `-0.12`, Y `-0.75`, Z `0.08`. Click an eye, then Ctrl-click the Armature in the Outliner, go to **Pose Mode** ![Pose Mode icon](../../assets/blender5.3/svg/icon-mode-pose.svg), click **Head**, then choose **Object → Parent → Bone**. Do the other eye the same way. The eyes now ride along with the head.
 - **Colour:** give the Piranha a silver-grey material (Material tab → **New**). For a real piranha look, go into **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg), select the faces along the belly, add a second material slot with **+**, make it orange-red, and click **Assign**.
 - **Compare with a ready-made rig:** the free [Quaternius animated animals pack on OpenGameArt](https://opengameart.org/node/78596) (CC0) includes a rigged, animated piranha. Open it and compare its bones with yours.
@@ -322,5 +365,6 @@ Optional.
 | The fish bends up and down, not sideways | Use **Rotation Z**, not X. |
 | The swim jumps at the end | **End** must be `24`, one less than the last keyframe (25). |
 | A bone leans the wrong way, or twists on an axis the table doesn't use | It was turned by hand. **Select → All** (Shortcut: A), **Pose → Clear Transform → All**, then key the poses again from the table. |
+| With End at 96, the fish stops after frame 25 | The swim keys only go to 25. Copy them forward in the Dope Sheet (**Extra · Swim forward**, steps 2 to 6). |
 
 Blender interface icons: © Blender Foundation and contributors, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
