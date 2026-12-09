@@ -452,5 +452,35 @@
   "added": "2026-12-09",
   "label_from": "rory-chat",
   "used_in": []
+ },
+ {
+  "file": "shots/skydome-light-visibility-open-camera.png",
+  "label": "The Skydome Light's Visibility section opened (click the arrow beside Visibility in the Attribute Editor). Camera is the first box: set it to 0 to hide the sky so the render background is black.",
+  "where": "Attribute Editor, Skydome Light, Visibility section",
+  "shows": "Camera, Transmission, Diffuse, Specular, SSS, Indirect, Volume all 1.000; Max Bounces 999",
+  "version": "Maya 2027.2",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/arnold-render-yellow-skydome-black-background.png",
+  "label": "An Arnold render with the Skydome Light's Camera visibility at 0 (black background) and a dim yellow Skydome as the only light: the column shows against black but looks flat, because no light comes from one side. Add a Directional Light to get a bright side and a shaded side.",
+  "where": "Arnold RenderView window",
+  "shows": "Yellow-tinted flat column, black background",
+  "version": "Maya 2027.2",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/minimized-maya-window-bar.png",
+  "label": "What a minimized Maya window (like the Arnold RenderView) looks like: a small bar in the bottom-left corner of the Maya window, not on the Windows taskbar. Click the square in the middle to open it again; the X closes it.",
+  "where": "Bottom-left corner of the Maya window",
+  "shows": "Maya icon, restore (square) button, close (X) button",
+  "version": "Maya 2027.2",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": []
  }
 ]
