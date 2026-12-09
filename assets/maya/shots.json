@@ -432,5 +432,15 @@
   "added": "2026-12-09",
   "label_from": "rory-chat",
   "used_in": []
+ },
+ {
+  "file": "shots/skydome-light-attribute-editor.png",
+  "label": "The Skydome Light's settings in the Attribute Editor (click aiSkyDomeLight1 in the Outliner, then the Attribute Editor tab on the right). Color tints the light, Intensity and Exposure make it brighter or darker, and the Visibility bar at the bottom holds the Camera setting for a dark background.",
+  "where": "Attribute Editor, right side, tab aiSkyDomeLightShape1",
+  "shows": "Color yellow, Intensity 0.385, Resolution 1000, Format latlong, Exposure -0.449, Samples 1, Normalize on, Cast Shadows on, Visibility bar below",
+  "version": "Maya 2027.2",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": []
  }
 ]
