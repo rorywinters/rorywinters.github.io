@@ -186,8 +186,11 @@ Z | 2.05 m
 ```
 
 5. Get a closer look at the flame. Choose **View → Frame Selected** (Shortcut: Numpad .). The view zooms in on the bone and flame.
-   - To zoom in or out more, drag up or down on the **Zoom** button ![Zoom button: a magnifying glass](../../assets/blender5.3/icon-nav-zoom.png) at the right of the 3D Viewport (Shortcut: mouse wheel).
-   - To slide the view, drag on the **Pan** button ![Pan button: a hand](../../assets/blender5.3/icon-nav-pan.png) just under it (Shortcut: Shift + middle mouse drag).
+
+@fold Need help moving the view?
+- To zoom in or out more, drag up or down on the **Zoom** button ![Zoom button: a magnifying glass](../../assets/blender5.3/icon-nav-zoom.png) at the right of the 3D Viewport (Shortcut: mouse wheel).
+- To slide the view, drag on the **Pan** button ![Pan button: a hand](../../assets/blender5.3/icon-nav-pan.png) just under it (Shortcut: Shift + middle mouse drag).
+@endfold
 
 **Check:** the bone's bottom sits at the bottom of the flame. If it's down at the bottom of the candle, you were in Edit Mode: open the **Mode** menu, choose **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) (Shortcut: Tab) and set **Location Z** to `2.05` again.
 
