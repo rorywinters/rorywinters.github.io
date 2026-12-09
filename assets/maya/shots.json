@@ -514,5 +514,15 @@
   "added": "2026-12-09",
   "label_from": "rory-chat",
   "used_in": []
+ },
+ {
+  "file": "shots/extrude-face-options.png",
+  "label": "The Extrude Face Options window, opened by clicking the small square at the right end of Edit Mesh → Extrude. Settings: Divisions, Smoothing angle, Offset, Thickness; Curve Settings: Curve (None, Selected, Generated), Taper, Twist. There is no Keep Faces Together box in this window.",
+  "where": "Separate options window",
+  "shows": "Divisions 1, Smoothing angle 30, Offset 0, Thickness 0; Curve Selected, Taper 1, Twist 0; Extrude, Apply, Close buttons",
+  "version": "Maya 2027.2",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": []
  }
 ]
