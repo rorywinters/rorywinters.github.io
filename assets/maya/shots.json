@@ -442,5 +442,15 @@
   "added": "2026-12-09",
   "label_from": "rory-chat",
   "used_in": []
+ },
+ {
+  "file": "shots/skydome-light-visibility-closed-light-filters.png",
+  "label": "Lower down the Skydome Light's Attribute Editor: the Visibility bar is still closed (arrow pointing right), with AOV Light Group and the Light Filters box under it. Click the Visibility arrow to open it and see the Camera setting.",
+  "where": "Attribute Editor, right side, Skydome Light, scrolled down",
+  "shows": "Visibility closed; AOV Light Group default; Light Filters list with Add and Disconnect; Hardware Texturing, Viewport, Node Behavior bars closed",
+  "version": "Maya 2027.2",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": []
  }
 ]
