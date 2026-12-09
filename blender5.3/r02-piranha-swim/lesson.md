@@ -58,14 +58,14 @@ This lesson has no amber or red settings.
 | Part | Where | Size |
 | --- | --- | --- |
 | Piranha (imported) | Nose at Y −1, tail tip at Y 1, centred on Z 0 | 2 m long |
-| Bone 1 (head) | Head 0 · −1 · 0, Tail 0 · −0.6 · 0 | 0.4 m |
-| Bones 2 to 5 | Each extruded 0.4 m along Y | 0.4 m each, ending at Y 1 |
+| Head (bone 1) | Head 0 · −1 · 0, Tail 0 · −0.6 · 0 | 0.4 m |
+| Body1, Body2, Body3, Tail | Each extruded 0.4 m along Y | 0.4 m each, ending at Y 1 |
 
 ### The swim
 
-Every value is **Rotation Z**. Bone 1 is the head, bone 5 is the tail.
+Every value is **Rotation Z**. Head is the bone at the nose, Tail is the bone in the tail.
 
-| Frame | Bone 1 | Bone 2 | Bone 3 | Bone 4 | Bone 5 |
+| Frame | Head | Body1 | Body2 | Body3 | Tail |
 | --- | --- | --- | --- | --- | --- |
 | 1 | 0° | -3° | -7° | 0° | 19° |
 | 7 | 2° | 2° | -4° | -14° | -11° |
@@ -82,6 +82,7 @@ Part 1 · The piranha
 Part 2 · The spine
 2A · First bone | Add → Armature · In Front · Edit Mode · Head 0 · −1 · 0 · Tail 0 · −0.6 · 0
 2B · Chain | Select the tail · Armature → Extrude Y 0.4 ×4
+2C · Names | Edit Mode · tick Names · Edit → Rename Active Item (F2) · Head, Body1, Body2, Body3, Tail
 Part 3 · Bind
 3A · Parent | Object Mode · Piranha, then Ctrl-click Armature in the Outliner · Object → Parent → With Automatic Weights
 3B · Test | Pose Mode · Top view · rotate each bone (R) · fish follows · cancel
@@ -159,6 +160,29 @@ Z | 0 m
 
 - [ ] Five bones run from the nose to the tail tip, through the middle of the fish
 
+### 2C · Name the bones
+
+Every bone gets a name, so you can tell them apart in the Outliner, the Item tab and the swim table. Blender's own names (Bone, Bone.001, Bone.002...) tell you nothing.
+
+1. Click **Armature** in the Outliner and choose **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg). (Shortcut: Tab)
+2. In the **Armature data** tab ![Armature data tab](../../assets/blender5.3/icon-tab-armature-data.png), open **Viewport Display** and tick **Names**. Every bone now shows its name in the viewport: Bone, Bone.001 and so on.
+   ![Viewport Display with Names and In Front ticked (Shapes and Bone Colors stay ticked)](../../assets/blender5.3/shots/armature-viewport-display-names-in-front.png)
+3. Click the middle of the first bone, at the nose. Choose **Edit → Rename Active Item** (Shortcut: F2), type `Head` and press **Enter**. Its name in the viewport changes to Head.
+4. Do the same for the other four, from the nose back to the tail:
+
+| Bone, from the nose back | Name |
+| --- | --- |
+| 1st (in the head) | `Head` |
+| 2nd | `Body1` |
+| 3rd | `Body2` |
+| 4th | `Body3` |
+| 5th (in the tail) | `Tail` |
+
+5. Go back to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg). (Shortcut: Tab)
+
+- [ ] The five bones show the names Head, Body1, Body2, Body3 and Tail, nose to tail
+- [ ] In the Outliner, open Armature: the same five names are listed
+
 ## Part 3 · Bind the piranha
 
 ### 3A · Parent it to the armature
@@ -177,15 +201,15 @@ Before you animate, check that the fish follows its bones. A piece that stays be
 
 1. Click **Armature** in the Outliner and choose **Pose Mode** ![Pose Mode icon](../../assets/blender5.3/svg/icon-mode-pose.svg). (Shortcut: Ctrl+Tab)
 2. Choose **View → Viewpoint → Top** (Shortcut: Numpad 7), so you look down on the fish.
-3. Click **bone 5** (the tail bone). Choose **Pose → Transform → Rotate** (Shortcut: R) and move the mouse. The tail swings from side to side with the bone.
+3. Click **Tail** (the bone in the tail). Choose **Pose → Transform → Rotate** (Shortcut: R) and move the mouse. The tail swings from side to side with the bone.
 4. Right-click (or press **Esc**) to cancel. The tail springs back to where it was.
-5. Do the same for bones 4, 3, 2 and 1. Each slice of the fish bends with the bone inside it, and the bones in front of it stay still.
+5. Do the same for **Body3**, **Body2**, **Body1** and **Head**. Each slice of the fish bends with the bone inside it, and the bones in front of it stay still.
 6. If any bone stayed turned, choose **Select → All** (Shortcut: A), then **Pose → Clear Transform → All**. Every bone goes back to where it started.
 
 - [ ] Each part of the fish swings with the bone inside it, and springs back when you cancel
 
 @fold Part of the fish stays behind when its bone moves
-1. **Check the numbers:** choose **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg), click **Armature**, choose **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg) (Shortcut: Tab) and click bone 1. In the Item tab, check **Head** `0 · -1 · 0` and **Tail** `0 · -0.6 · 0`, with **Tail Z** `0`. All five bones should run through the middle of the fish (see the 📷 picture in 2B).
+1. **Check the numbers:** choose **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg), click **Armature**, choose **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg) (Shortcut: Tab) and click **Head**. In the Item tab, check **Head** `0 · -1 · 0` and **Tail** `0 · -0.6 · 0`, with **Tail Z** `0`. All five bones should run through the middle of the fish (see the 📷 picture in 2B).
 2. **Bind again:** choose **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg). Click **Piranha** in the Outliner, hold **Ctrl** and click **Armature** in the Outliner, then choose **Object → Parent → With Automatic Weights** (Shortcut: Ctrl+P).
 3. Test again (steps 1 to 5 above).
 @endfold
@@ -200,16 +224,16 @@ Before you animate, check that the fish follows its bones. A piece that stays be
 4. **Start every bone at zero.** With all the bones still selected, choose **Pose → Clear Transform → All**. This undoes any turning or moving you did by hand, such as in the rig test. Click any bone: in the Item tab, **Location** and **Rotation** all read `0`, and **Scale** reads `1`.
 5. For each row of **the swim** table:
    - Type the frame number in the Timeline.
-   - Click **bone 1** (the head) and set **Rotation Z**. Then click bone 2 and set its Rotation Z, and so on to bone 5 (the tail).
+   - Click **Head** and set **Rotation Z**. Then click **Body1** and set its Rotation Z, and so on through **Body2** and **Body3** to **Tail**.
    - Choose **Select → All** (Shortcut: A), then **Pose → Animation → Insert Keyframe** (Shortcut: I). Diamonds appear in the Timeline.
 
 ```panel
-Frame 1:
-Bone 1 Z | 0°
-Bone 2 Z | -3°
-Bone 3 Z | -7°
-Bone 4 Z | 0°
-Bone 5 Z | 19°
+Frame 1 · Rotation Z:
+Head | 0°
+Body1 | -3°
+Body2 | -7°
+Body3 | 0°
+Tail | 19°
 ```
 
 The other frames are in **the swim** table on the first page (Lesson details).
@@ -232,7 +256,7 @@ The other frames are in **the swim** table on the first page (Lesson details).
 
 Optional.
 
-- **Eyes:** add two small UV Spheres (Dimensions `0.1` each way) at X `0.12` and `-0.12`, Y `-0.75`, Z `0.08`. Click an eye, then Ctrl-click the Armature in the Outliner, go to **Pose Mode** ![Pose Mode icon](../../assets/blender5.3/svg/icon-mode-pose.svg), click **bone 1**, then choose **Object → Parent → Bone**. Do the other eye the same way. The eyes now ride along with the head.
+- **Eyes:** add two small UV Spheres (Dimensions `0.1` each way) at X `0.12` and `-0.12`, Y `-0.75`, Z `0.08`. Click an eye, then Ctrl-click the Armature in the Outliner, go to **Pose Mode** ![Pose Mode icon](../../assets/blender5.3/svg/icon-mode-pose.svg), click **Head**, then choose **Object → Parent → Bone**. Do the other eye the same way. The eyes now ride along with the head.
 - **Colour:** give the Piranha a silver-grey material (Material tab → **New**). For a real piranha look, go into **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg), select the faces along the belly, add a second material slot with **+**, make it orange-red, and click **Assign**.
 - **Compare with a ready-made rig:** the free [Quaternius animated animals pack on OpenGameArt](https://opengameart.org/node/78596) (CC0) includes a rigged, animated piranha. Open it and compare its bones with yours.
 

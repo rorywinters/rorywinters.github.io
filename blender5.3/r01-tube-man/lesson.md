@@ -61,13 +61,15 @@ This lesson has no amber or red settings.
 
 ### The dance
 
-| Frame | Body bones Rotation Y | Body bones Rotation X | Left arm Rotation Y | Right arm Rotation Y |
+| Frame | Body1 to Body5 Rotation Y | Body1 to Body5 Rotation X | Arm1.L and Arm2.L Rotation Y | Arm1.R and Arm2.R Rotation Y |
 | --- | --- | --- | --- | --- |
 | 1 | 0° | 0° | 0° | 0° |
-| 8 | 12° | 4° | -40° | 20° |
-| 16 | -10° | -6° | 30° | -40° |
-| 24 | 6° | 8° | -20° | 35° |
+| 8 | 12° | 4° | 20° | -40° |
+| 16 | -10° | -6° | -40° | 30° |
+| 24 | 6° | 8° | 35° | -20° |
 | 32 | 0° | 0° | 0° | 0° |
+
+**.L and .R** are the tube man's own left and right. He faces you in Front view, so his left arm (**.L**) is on **your right**, at +X.
 
 **Quick notes:** the body is a 5 m tube standing on the grid, with 9 rings so it can bend. The arms are one long tube lying across it 4 m up. Five 1 m bones fill the body; each arm gets two 0.75 m bones from the middle out to the hand. Frame 32 matches frame 1, so the dance loops.
 
@@ -80,7 +82,8 @@ Part 1 · Body and arms
 1E · One object | Select both · Object → Join · Shade Smooth
 Part 2 · The rig
 2A · Body chain | Add → Armature · Edit Mode · Tail Z 1 · Armature → Extrude Z 1 ×4
-2B · Arms | Select bone 4's tail · Extrude X 0.75 ×2 · then X -0.75 ×2
+2B · Arms | Select the 4th body bone's tail · Extrude X 0.75 ×2 · then X -0.75 ×2
+2C · Names | Edit Mode · tick Names · F2 · Body1–Body5 · Arm1.L, Arm2.L (your right) · Arm1.R, Arm2.R
 Part 3 · Bind
 3A · Parent | Object Mode · Tube man, then Ctrl-click Armature in the Outliner · Object → Parent → With Automatic Weights
 3B · Test | Pose Mode · Front view · rotate each bone (R) · tube follows · cancel
@@ -214,17 +217,39 @@ Z | 1 m
 
 ### 2B · The arm bones
 
-The arms cross the body 4 m up, right at the joint between bones 4 and 5. Branch the arm bones from that joint so they run through the middle of the arms.
+The arms cross the body 4 m up, right at the joint between the 4th and 5th body bones. Branch the arm bones from that joint so they run through the middle of the arms.
 
-1. Click the **tail of bone 4** (the joint 4 m up). It lights up.
-2. Choose **Armature → Extrude** (Shortcut: E), press **X**, type `0.75`, press **Enter**. An arm bone points to the right.
-3. Extrude again: **Armature → Extrude**, **X**, `0.75`, **Enter**. The right arm has two bones reaching the hand.
-4. Click the **tail of bone 4** again. Extrude with **X** and `-0.75` twice. The left arm has two bones.
+1. Click the **tail of the 4th body bone** (the joint 4 m up). It lights up.
+2. Choose **Armature → Extrude** (Shortcut: E), press **X**, type `0.75`, press **Enter**. An arm bone points to your right. This is the tube man's **left** arm: he faces you.
+3. Extrude again: **Armature → Extrude**, **X**, `0.75`, **Enter**. His left arm has two bones reaching the hand.
+4. Click the **tail of the 4th body bone** again. Extrude with **X** and `-0.75` twice. His right arm, on your left, has two bones.
 5. Go back to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg) (Shortcut: Tab).
 
 > **Pick the right one:** Click the joint at 4 m, not the top of the body. If the arm bones start at the very top, the shoulders will bend in the wrong place.
 
 - [ ] Two bones go out each side from the joint 4 m up, inside the arms
+
+### 2C · Name the bones
+
+Every bone gets a name, so you can tell them apart in the Outliner, the Item tab and the dance table. Blender's own names (Bone, Bone.001...) tell you nothing.
+
+1. Click **Armature** in the Outliner and choose **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg). (Shortcut: Tab)
+2. In the **Armature data** tab ![Armature data tab](../../assets/blender5.3/icon-tab-armature-data.png), open **Viewport Display** and tick **Names**. Every bone now shows its name in the viewport.
+   ![Viewport Display with Names and In Front ticked (Shapes and Bone Colors stay ticked)](../../assets/blender5.3/shots/armature-viewport-display-names-in-front.png)
+3. Click the middle of the bottom body bone. Choose **Edit → Rename Active Item** (Shortcut: F2), type `Body1` and press **Enter**. Its name in the viewport changes to Body1.
+4. Do the same for the rest:
+
+| Bone | Name |
+| --- | --- |
+| Body, from the bottom up | `Body1`, `Body2`, `Body3`, `Body4`, `Body5` |
+| Arm on your right (+X), shoulder then hand | `Arm1.L`, `Arm2.L` |
+| Arm on your left (−X), shoulder then hand | `Arm1.R`, `Arm2.R` |
+
+5. Go back to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg). (Shortcut: Tab)
+
+> **Pick the right one:** **.L** is the tube man's left, not yours. He faces you, so his left arm is the one on your right. Blender uses .L and .R to pair bones, as you'll see in the spider.
+
+- [ ] Nine named bones: Body1 to Body5 up the body, Arm1.L and Arm2.L on your right, Arm1.R and Arm2.R on your left
 
 ## Part 3 · Bind the tube man
 
@@ -244,16 +269,16 @@ Before you animate, check that the tube man follows his bones. A piece that stay
 
 1. Click **Armature** in the Outliner and choose **Pose Mode** ![Pose Mode icon](../../assets/blender5.3/svg/icon-mode-pose.svg). (Shortcut: Ctrl+Tab)
 2. Choose **View → Viewpoint → Front** (Shortcut: Numpad 1).
-3. Click the bottom body bone. Choose **Pose → Transform → Rotate** (Shortcut: R) and move the mouse. Everything above it bends over with it.
+3. Click **Body1**. Choose **Pose → Transform → Rotate** (Shortcut: R) and move the mouse. Everything above it bends over with it.
 4. Right-click (or press **Esc**) to cancel. He springs back to standing straight.
-5. Do the same for the other body bones, then the two bones in each arm. Each part of the tube bends with the bone inside it.
+5. Do the same for **Body2** to **Body5**, then **Arm1.L**, **Arm2.L**, **Arm1.R** and **Arm2.R**. Each part of the tube bends with the bone inside it.
 6. If any bone stayed turned, choose **Select → All** (Shortcut: A), then **Pose → Clear Transform → All**. Every bone goes back to where it started.
 
 - [ ] The body and both arms bend with their bones, and spring back when you cancel
 
 @fold Part of the tube stays behind when its bone moves
 1. **Check the rings:** a part with no rings can't bend. Body: **Number of Cuts** `9`. Arms: `7` (1C and 1D).
-2. **Check the arm bones** start at the joint 4 m up (the tail of body bone 4) and run out along X.
+2. **Check the arm bones** start at the joint 4 m up (the tail of **Body4**) and run out along X.
 3. **Bind again:** choose **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg). Click **Tube Man** in the Outliner, hold **Ctrl** and click **Armature** in the Outliner, then choose **Object → Parent → With Automatic Weights** (Shortcut: Ctrl+P).
 4. Test again (steps 1 to 5 above).
 @endfold
@@ -267,26 +292,26 @@ Before you animate, check that the tube man follows his bones. A piece that stay
 3. **Start every bone at zero.** With all the bones still selected, choose **Pose → Clear Transform → All**. This undoes any turning or moving you did by hand, such as in the rig test. Click any bone: in the Item tab, **Location** and **Rotation** all read `0`, and **Scale** reads `1`.
 4. For each row of **the dance** table:
    - Type the frame number in the Timeline.
-   - Select the **five body bones** (click the bottom one, Shift-click the others), set **Rotation Y** and **Rotation X** with **Alt+Enter**.
-   - Select the **two left arm bones**, set **Rotation Y** with **Alt+Enter**. Then the **two right arm bones**.
+   - Select **Body1** to **Body5** (click Body1, Shift-click the others), set **Rotation Y** and **Rotation X** with **Alt+Enter**.
+   - Select **Arm1.L** and **Arm2.L**, set **Rotation Y** with **Alt+Enter**. Then **Arm1.R** and **Arm2.R**.
    - Choose **Select → All** (Shortcut: A), then **Pose → Animation → Insert Keyframe** (Shortcut: I). Diamonds appear in the Timeline.
 
 ```panel
-Frame 8 (body):
+Frame 8 (Body1 to Body5):
 Rotation X | 4°
 Rotation Y | 12°
 ```
 
 ```panel
 Frame 8 (arms):
-Left Y | -40°
-Right Y | 20°
+Arm1.L, Arm2.L Y | 20°
+Arm1.R, Arm2.R Y | -40°
 ```
 
 The other frames are in **the dance** table on the first page (Lesson details).
 
 - [ ] Five sets of diamonds in the Timeline at frames 1, 8, 16, 24 and 32
-- [ ] Click any bone: Rotation Z reads 0°, and the arm bones' Rotation X reads 0° too
+- [ ] Click any bone: Rotation Z reads 0°, and the Arm bones' Rotation X reads 0° too
 
 ### 4B · Loop and play
 
@@ -301,7 +326,7 @@ The other frames are in **the dance** table on the first page (Lesson details).
 
 Optional.
 
-- **Face:** add two small UV Spheres for eyes near the top. Click an eye, then Ctrl-click the Armature in the Outliner, go to **Pose Mode** ![Pose Mode icon](../../assets/blender5.3/svg/icon-mode-pose.svg), click the top body bone, then choose **Object → Parent → Bone**. The eyes now ride along with the head.
+- **Face:** add two small UV Spheres for eyes near the top. Click an eye, then Ctrl-click the Armature in the Outliner, go to **Pose Mode** ![Pose Mode icon](../../assets/blender5.3/svg/icon-mode-pose.svg), click **Body5**, then choose **Object → Parent → Bone**. The eyes now ride along with the head.
 - **Colour:** give Tube Man a bright material (Material tab → **New**, Base Color red or yellow).
 - **More flop:** add frames in between with bigger angles. A real tube man is wild.
 
@@ -311,8 +336,8 @@ Optional.
 | --- | --- |
 | The tube bends like a stiff stick | It needs rings: Edit Mode, **Loop Cut** ![Loop Cut tool: a cube with a green ring line up its middle](../../assets/blender5.3/icon-tool-loop-cut.png), **Number of Cuts** `9`. |
 | The arms don't bend | They need rings too (Number of Cuts `7`), and their own bones. |
-| An arm moves with the wrong side | The left arm bones are the ones at X −0.75 and −1.5. Check which bones you selected. |
-| The shoulders bend in a strange place | The arm bones must start at the joint 4 m up (tail of bone 4). |
+| An arm moves with the wrong side | **.L** is the tube man's left: Arm1.L and Arm2.L are on your right, at X 0.75 and 1.5. Check which bones you selected and their names. |
+| The shoulders bend in a strange place | The arm bones must start at the joint 4 m up (tail of **Body4**). |
 | Parent → With Automatic Weights is missing | Click Tube Man first, then Ctrl-click the Armature in the Outliner. |
 | A bone leans the wrong way, or twists on an axis the table doesn't use | It was turned by hand. **Select → All** (Shortcut: A), **Pose → Clear Transform → All**, then key the poses again from the table. |
 | Only one bone moved | Use **Alt+Enter** after typing a rotation. |

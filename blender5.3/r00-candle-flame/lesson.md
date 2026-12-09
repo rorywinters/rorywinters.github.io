@@ -81,6 +81,7 @@ Part 2 · The bone chain
 2A · Armature | Add → Armature · In Front · Loc Z 2.05 · View → Frame Selected
 2B · First bone | Edit Mode · Tail Z 0.2
 2C · Chain | Armature → Extrude · Z · 0.2 · twice
+2D · Names | Edit Mode · tick Names · Edit → Rename Active Item (F2) · Flame1, Flame2, Flame3
 Part 3 · Bind the flame
 3 · Parent | Object Mode · Flame, then Ctrl-click Armature in the Outliner · Object → Parent → With Automatic Weights
 Part 4 · Bend it
@@ -212,6 +213,19 @@ The Tail values are measured from the armature's Location, so `0.2` means 0.2 m 
 
 - [ ] Three short bones stand inside the flame, end to end, from bottom to top
 - [ ] The bones show through the flame (In Front)
+
+### 2D · Name the bones
+
+Every bone gets a name, so you can tell them apart. Blender's own names (Bone, Bone.001, Bone.002) tell you nothing. Naming bones is a habit you'll use in every rig.
+
+1. Click **Armature** in the Outliner and choose **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg). (Shortcut: Tab)
+2. In the **Armature data** tab ![Armature data tab](../../assets/blender5.3/icon-tab-armature-data.png), under **Viewport Display**, tick **Names**. Each bone now shows its name in the viewport.
+   ![Viewport Display with Names and In Front ticked (Shapes and Bone Colors stay ticked)](../../assets/blender5.3/shots/armature-viewport-display-names-in-front.png)
+3. Click the middle of the bottom bone. Choose **Edit → Rename Active Item** (Shortcut: F2), type `Flame1` and press **Enter**. Its name in the viewport changes to Flame1.
+4. Do the same for the middle bone (`Flame2`) and the top bone (`Flame3`).
+5. Go back to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg). (Shortcut: Tab)
+
+- [ ] The bones show the names Flame1, Flame2 and Flame3, bottom to top
 
 ## Part 3 · Bind the flame to the bones
 
