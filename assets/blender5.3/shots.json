@@ -483,6 +483,21 @@
     "used_in": []
   },
   {
+    "file": "shots/dope-sheet-open-piranha-keys.png",
+    "label": "The Dope Sheet after switching from the Timeline (Editor Type menu still open above it, Dope Sheet highlighted). Header: diamond Editor Type button, Dope Sheet mode menu, View, Select, Marker, Channel, Key; Playback moves to a strip below. Diamonds at the piranha swim keys 1, 7, 13, 19, 25.",
+    "where": "Bottom area of the Blender window",
+    "shows": "keys at frames 1, 7, 13, 19, 25; current frame 20",
+    "version": "5.3",
+    "added": "2026-12-09",
+    "label_from": "rory-chat",
+    "used_in": [
+      "blender5.3/r00-candle-flame/",
+      "blender5.3/r01-tube-man/",
+      "blender5.3/r02-piranha-swim/",
+      "blender5.3/r03-spider-walk/"
+    ]
+  },
+  {
     "file": "shots/dream-room-viewport.png",
     "label": "Dream room scene in 3D viewport (bed, desk, lamp, plant)",
     "where": "",
