@@ -1,12 +1,5 @@
 [
   {
-    "id": "spider-r03-dec9",
-    "date": "Dec 9",
-    "title": "Rigging 3 spider: walked through and fixed live (select bone first, Sidebar, leg bars, test the rig, Ctrl-click to parent, Recalculate Roll in 4B)",
-    "url": "/blender5.3/r03-spider-walk/",
-    "note": "Run through once from the top on a lab laptop."
-  },
-  {
     "id": "sidebar-step-dec9",
     "date": "Dec 9",
     "title": "Rigging 2 and 3: step 4 now opens the Sidebar (View → Sidebar, N) before the Item tab",
@@ -33,13 +26,6 @@
     "title": "Icons from your Dropbox screenshots: new icon sheets for Unreal, Godot, Fusion and Unity; more Blender 5.3 icons; bad icons redone",
     "url": "/unreal/icons/",
     "note": "Check the icon sheets (/unreal/icons/, /godot/icons/, /fusion/icons/, /unity/icons/, /blender5.3/icons/) and a few lessons for icons in the right places. Construct 3 and Piskel come in the next push."
-  },
-  {
-    "id": "blender53-spider-rig",
-    "date": "Dec 8",
-    "title": "New Blender 5.3 lesson: Rigging 3 · A Walking Spider",
-    "url": "/blender5.3/r03-spider-walk/",
-    "note": "spider.obj made by script (CC0). Body bone + Leg/Shin bones typed for the 4 left legs, Armature → Symmetrize for the right, Automatic Weights, two-group walk on Rotation X. Untested 5.3 steps listed in chat."
   },
   {
     "id": "c3-icons-panels",
