@@ -412,5 +412,15 @@
   "used_in": [
    "maya/m00-fancy-column"
   ]
+ },
+ {
+  "file": "shots/color-picker-hsv-white.png",
+  "label": "Maya's colour picker, opened by clicking the Color square in a Lambert material (Attribute Editor). Colour wheel at the top, Numeric Input below with RGB and HSV tabs, set to white (H 0, S 0, V 1). There is no hex box: type RGB as 0 to 1 numbers instead.",
+  "where": "Pop-up window after clicking the Color square in the material's Attribute Editor",
+  "shows": "HSV tab: H 0.000, S 0.000, V 1.000 (white); Mixing Color Space: Rendering Space; Done and Revert buttons",
+  "version": "Maya 2027.2",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": []
  }
 ]
