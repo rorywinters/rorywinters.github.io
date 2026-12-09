@@ -100,6 +100,7 @@ Part 4 · Mirror to the right
 4 · Symmetrize | Select → All · Armature → Symmetrize · 8 legs
 Part 5 · Bind
 5 · Parent | Spider, then Shift-click Armature · Object → Parent → With Automatic Weights
+5B · Test | Pose Mode · rotate each Shin and Leg bone (R) · leg follows · cancel
 Part 6 · Walk
 6A · Poses | Pose Mode · XYZ Euler · group A / group B Rotation X 25 · Insert Keyframe
 6B · Loop | End 24 · Play
@@ -384,6 +385,23 @@ Z | 0 m
 > **What changed:** Spider moved under Armature in the Outliner. Each leg now follows the two bones inside it, and the body and abdomen follow Body.
 
 - [ ] In the Outliner, Spider is tucked under Armature
+
+### 5B · Test the rig
+
+Before you animate, check that every leg follows its bones. A leg that stays behind now is easy to fix; once it's keyframed, it isn't.
+
+1. Click **Armature** in the Outliner and choose **Pose Mode** ![Pose Mode icon](../../assets/blender5.3/svg/icon-mode-pose.svg). (Shortcut: Ctrl+Tab)
+2. Click **Shin1.L**. Choose **Pose → Transform → Rotate** (Shortcut: R) and move the mouse. The lower part of the front-left leg swings with the bone.
+3. Right-click (or press **Esc**) to cancel. The leg springs back to where it was.
+4. Do the same for every **Shin** and every **Leg** bone, left and right: 16 bones in all. Watch the **back legs** most closely (Shin4.L and Shin4.R).
+
+- [ ] Every leg piece swings with the bone inside it, and springs back when you cancel
+
+@fold A leg stays behind when its bone moves
+1. **Check the bone's numbers:** choose **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg), click **Armature**, choose **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg) (Shortcut: Tab), and click the middle of that bone. In the Item tab, compare its **Head** and **Tail** with the lesson's numbers. Long decimals or a wrong number mean the bone isn't inside the leg: type the lesson's numbers. Right-side bones use the same numbers as the left with X turned negative (for example `Shin4.R` Tail X `-0.9`, Y `1.07`, Z `0`).
+2. **Bind again:** choose **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg). Click **Spider** in the Outliner, hold **Shift** and click **Armature**, then choose **Object → Parent → With Automatic Weights** (Shortcut: Ctrl+P). Blender works out which bone moves which piece again, using the fixed bones.
+3. Test that bone again (steps 1 to 3 above).
+@endfold
 
 ## Part 6 · Make it walk
 
