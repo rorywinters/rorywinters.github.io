@@ -1726,6 +1726,18 @@
   ]
  },
  {
+  "file": "shots/pong-set-text-scoreleft.png",
+  "label": "Parameters for TextLeft: Set text: Text ScoreLeft, in dark blue with no quote marks",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-10",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "pong/"
+  ]
+ },
+ {
   "file": "shots/pong-set-text-scoreright.png",
   "label": "Set text window showing a variable name typed with no quote marks (dark blue = a variable)",
   "where": "Parameters for TextRight: Set text",

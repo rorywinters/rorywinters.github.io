@@ -481,6 +481,7 @@ Action 2 of 5: show the new score.
 21. Click the grey **Add action** on event 6 again. Double-click **TextLeft**, then double-click **Set text** (in the **Text** group).
    @hint ![Add action: double-click TextLeft](../assets/construct3/shots/pong-action-pick-textleft.png) > ![Text group: double-click Set text](../assets/construct3/shots/text-actions-pick-set-text.png)
 22. In the **Text** box type `ScoreLeft` (no quote marks). Click **Done**. Event 6 now has a second action: **TextLeft: Set text to ScoreLeft**.
+   ![Parameters for TextLeft: Set text: Text ScoreLeft, in dark blue with no quote marks](../assets/construct3/shots/pong-set-text-scoreleft.png)
 
 Action 3 of 5: put the ball back in the centre.
 
