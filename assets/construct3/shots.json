@@ -1942,6 +1942,16 @@
   "used_in": []
  },
  {
+  "file": "shots/system-actions-global-local-variables.png",
+  "label": "System actions global local variables",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-10",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
   "file": "shots/system-actions-list.png",
   "label": "System actions list; Add to is in the Global & local variables group",
   "where": "Add System action window",
@@ -1953,7 +1963,7 @@
  },
  {
   "file": "shots/system-actions-pick-add-to.png",
-  "label": "System actions with a red box around Add to (Global & local variables group)",
+  "label": "Global & local variables group (System actions) with a red box around Add to",
   "where": "Add System action window",
   "shows": "Add to boxed",
   "version": "Construct 3 r4xx (browser, Dec 2026)",
