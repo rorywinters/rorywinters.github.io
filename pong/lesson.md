@@ -422,12 +422,14 @@ Action 1 of 5: add 1 to the computer's score.
    @hint ![Add action: double-click System (the blue gear)](../assets/construct3/shots/pong-action-pick-system.png) > ![Global & local variables: double-click Add to](../assets/construct3/shots/system-actions-pick-add-to.png)
 5. Double-click **Add to** (in the **Global & local variables** group).
 6. Set **Variable** to **ScoreRight**. In **Value** type `1`. Click **Done**. Event 5 now reads **Add 1 to ScoreRight**.
+   ![Parameters for System: Add to: Variable ScoreRight, Value 1](../assets/construct3/shots/pong-add-to-scoreright-1.png)
+   ![Event 5: Ball X < 0 on the left, System Add 1 to ScoreRight on the right](../assets/construct3/shots/pong-event5-add-1-to-scoreright.png)
 
 Action 2 of 5: show the new score.
 
 7. Click the grey **Add action** on event 5 again. Double-click **TextRight**.
-   @hint ![Add action: double-click TextRight](../assets/construct3/shots/pong-action-pick-textright.png)
-8. Double-click **Set text**.
+   @hint ![Add action: double-click TextRight](../assets/construct3/shots/pong-action-pick-textright.png) > ![Text group: double-click Set text](../assets/construct3/shots/text-actions-pick-set-text.png)
+8. Double-click **Set text** (in the **Text** group).
 9. In the **Text** box type `ScoreRight` (no quote marks, so it shows the number, not the word). Click **Done**. Event 5 now has a second action: **TextRight: Set text to ScoreRight**.
 
 **Quick test:** click **Preview** ![Preview button: a black play triangle](../assets/construct3/icon-preview.png) and miss the ball on purpose. When it goes off the left edge, the right-hand 0 starts counting up very fast (1, 2, 3...). That's right for now: the ball stays off the screen, so event 5 keeps adding 1. Action 3 brings the ball back, which stops it. Close the preview tab.
@@ -469,8 +471,8 @@ Action 1 of 5: add 1 to your score.
 
 Action 2 of 5: show the new score.
 
-21. Click the grey **Add action** on event 6 again. Double-click **TextLeft**, then double-click **Set text**.
-   @hint ![Add action: double-click TextLeft](../assets/construct3/shots/pong-action-pick-textleft.png)
+21. Click the grey **Add action** on event 6 again. Double-click **TextLeft**, then double-click **Set text** (in the **Text** group).
+   @hint ![Add action: double-click TextLeft](../assets/construct3/shots/pong-action-pick-textleft.png) > ![Text group: double-click Set text](../assets/construct3/shots/text-actions-pick-set-text.png)
 22. In the **Text** box type `ScoreLeft` (no quote marks). Click **Done**. Event 6 now has a second action: **TextLeft: Set text to ScoreLeft**.
 
 Action 3 of 5: put the ball back in the centre.
