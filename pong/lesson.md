@@ -345,6 +345,7 @@ Each event is one row with two halves: the **condition** on the left says *when*
 3. Set **Comparison** to **Greater than**, type `Ball.Y + 10` in **Y co-ordinate**, and click **Done**. The condition appears on the left of the event.
 4. On the same event row, find the faint grey **Add action** text in the middle of the row. It looks greyed out, but it works. (Not **Add event** underneath.) Click it. Double-click **PaddleRight**; the window title should say **Add 'PaddleRight' action**. Double-click **Simulate control** in the **8Direction** group. Choose **Up** and click **Done**. The action appears on the right.
 5. Add **event 2** as a new row: click **Add event** at the bottom of the sheet, below event 1. (Not the grey **Add action** under event 1's action, which would add a second action to event 1, and not **Add...**.) Then do it the same way, with **Less than**, `Ball.Y - 10` and **Down**.
+   ![Parameters for PaddleRight: Compare Y, for event 2: Comparison set to Less than and Y co-ordinate Ball.Y - 10, with Ball in green and .Y - 10 in purple](../assets/construct3/shots/pong-compare-y-event2-less-than.png)
 6. Click **Preview** ![Preview button: a black play triangle](../assets/construct3/icon-preview.png). The right paddle now follows the ball up and down.
 
 > **Events remaining box:** after your first event, a blue box may appear saying how many events you have left. It has no close button. **Do not click Purchase a plan.** Click the **Add event** link on the event sheet and the box goes away. You can keep working as normal.
