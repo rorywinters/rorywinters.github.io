@@ -7,7 +7,7 @@ blurb: Turn a cube into a tall column in Autodesk Maya, then shape it with edge 
 ---
 You make the same **fancy column** you made in Blender, this time in **Autodesk Maya**, a program many game and film studios use. You stretch a cube into a tall column, add **edge loops** (rings around the column) and shape them into bands, grooves and a decorated top. Watch for what is the same as Blender and what is different.
 
-**The Maya series:** Getting Started 0 · Make a Fancy Column in Maya (this lesson)
+**The Maya series:** Getting Started 0 · Make a Fancy Column in Maya (this lesson) · [Getting Started 1 · Make a Snowman in Maya: Colours, Light and a Render](../m01-snowman/)
 
 ### About this lesson
 
@@ -107,8 +107,9 @@ Part 9 · Assignment
 Edge loops are rings that go around the column, like loop cuts in Blender. They let you shape one section without changing the rest.
 
 1. Click **Mesh Tools → Insert Edge Loop** ![Insert Edge Loop icon](../../assets/maya/icon-menu-mesh-tools-insert-edge-loop.png).
-2. Move your mouse onto one of the column's **upright** (up and down) edges. Click it. A new ring appears all the way around the column where you clicked.
-3. Keep clicking on upright edges to add more rings. Add about **five** near the top and **five** near the bottom.
+2. Move your mouse onto one of the column's **upright** (up and down) edges until it lights up. Hold the **left** mouse button down on it and drag up or down: a ring slides along the column, and it stays where you let go. Clicking a face does nothing; it has to be an edge.
+3. Keep adding rings the same way: about **five** near the top and **five** near the bottom (about ten in all). They don't need to be evenly spaced. The tool stays on, so every click adds another ring. An extra one by mistake? **Edit → Undo** (Shortcut: Ctrl + Z).
+   - To move a ring you already made, click **Mesh Tools → Slide Edge** ![Slide Edge icon](../../assets/maya/icon-menu-mesh-tools-slide-edge.png), double-click the ring, then hold the **middle** mouse button (the wheel) and drag. Click the **Select Tool** ![Select Tool icon](../../assets/maya/icon-toolbox-select.png) when you are done.
 4. When you are done, click the **Select Tool** ![Select Tool icon](../../assets/maya/icon-toolbox-select.png) (Shortcut: Q) (the arrow at the top of the Tool Box). The Insert Edge Loop tool stops.
 
 - [ ] About ten rings go around the column, grouped near the top and bottom
@@ -120,7 +121,7 @@ Everyone adds a ring in the wrong place sometimes. Here is how to fix it.
 1. Add one extra ring on purpose in the middle with **Mesh Tools → Insert Edge Loop** ![Insert Edge Loop icon](../../assets/maya/icon-menu-mesh-tools-insert-edge-loop.png), then click the **Select Tool** ![Select Tool icon](../../assets/maya/icon-toolbox-select.png).
 2. Move your mouse over the column, **hold down the right mouse button**, and a marking menu pops up. Slide to **Edge** ![Edge mode icon](../../assets/maya/icon-modeling-toolkit-edge-mode.png) (Shortcut: F10) and let go. The column shows its edges, ready to pick.
 3. **Double-click** one edge of the extra ring. The whole ring lights up, all the way around.
-4. Click **Edit Mesh → Delete Edge/Vertex** ![Delete Edge/Vertex icon](../../assets/maya/icon-menu-edit-mesh-delete-edge-vertex.png) (Shortcut: Ctrl + Delete). The ring disappears.
+4. Click **Edit Mesh → Delete Edge/Vertex** ![Delete Edge/Vertex icon](../../assets/maya/icon-menu-edit-mesh-delete-edge-vertex.png) (Shortcut: Ctrl + Delete). The ring disappears. Don't use the plain **Delete** key: it removes the edges but leaves stray points on the corners. Delete Edge/Vertex takes the points too.
 5. If you want it back, use **Mesh Tools → Insert Edge Loop** ![Insert Edge Loop icon](../../assets/maya/icon-menu-mesh-tools-insert-edge-loop.png) again.
 
 - [ ] The extra ring in the middle is gone
@@ -142,7 +143,7 @@ In Maya you hold **Alt** while you use the mouse to move the view. This is diffe
 1. Make sure you are still picking edges (right mouse button on the column → **Edge** ![Edge mode icon](../../assets/maya/icon-modeling-toolkit-edge-mode.png)).
 2. **Double-click** an edge of a ring. The whole ring lights up.
 3. Click the **Scale Tool** ![Scale Tool icon](../../assets/maya/icon-toolbox-scale.png) (Shortcut: R) in the Tool Box. Coloured handles with small boxes on the ends appear on the ring.
-4. Drag the **yellow box in the middle** to the left. The ring pulls in and the column gets thinner there.
+4. Drag the **green square** (between the red and blue handles) toward the middle. The ring pulls in on all four sides but keeps its height, and the column gets thinner there. The **yellow box in the middle** works too, but it squashes the ring up and down as well.
 
 - [ ] One section of the column is skinnier than the rest
 
@@ -172,6 +173,8 @@ In Maya you hold **Alt** while you use the mouse to move the view. This is diffe
 3. Click the top face of the column. It lights up.
 4. Click **Edit Mesh → Extrude** ![Extrude icon](../../assets/maya/icon-menu-edit-mesh-extrude.png) (Shortcut: Ctrl + E). A handle appears on the top face.
 5. Drag the **blue** arrow of that handle up. A new piece grows from the top. (After an extrude, the blue arrow points straight out of the face, which here is up.)
+   - **Want each face to go its own way?** Right after the extrude, a small **polyExtrudeFace1** box pops up in the viewport. Click **Keep Faces Together: On** to switch it to **Off**. Each selected face then pulls out on its own, like Blender's Extrude Individual Faces. (It is also in the Channel Box under INPUTS → polyExtrudeFace1; type 0 for off.)
+     ![The polyExtrudeFace1 box that pops up after an extrude, with Keep Faces Together at the bottom](../../assets/maya/shots/extrude-in-view-editor-keep-faces-together.png)
 6. Hold the **right mouse button** on the column and choose **Object Mode** ![Object Mode icon](../../assets/maya/icon-modeling-toolkit-object-mode.png) (Shortcut: F8) when you are done.
 
 - [ ] Your column has at least three different shaped sections

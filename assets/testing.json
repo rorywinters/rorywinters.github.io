@@ -1,5 +1,12 @@
 [
   {
+    "id": "maya-snowman-dec9",
+    "date": "Dec 9",
+    "title": "Maya 1: Make a Snowman (new, draft): colours with Lambert, Skydome + Directional Light, Arnold render. Also: Fancy Column approved, with tonight's fixes (drag to place loops, Slide Edge, Delete key warning, green square, Keep Faces Together)",
+    "url": "/maya/m01-snowman/",
+    "note": "Check: Create → Polygon Primitives → Sphere / Cone / Plane drop in the middle; polyPlane1 Width/Height; Assign New Material → Maya → Lambert on 4 selected objects; HSV tab H range (25 for orange, or 0 to 1?); Rotate X -40 / Y 35 gives a shadow; ViewCube corner click; View → Frame All."
+  },
+  {
     "id": "maya-icons-dec9",
     "date": "Dec 9",
     "title": "Maya: icon sheet filled (393 icons from your screenshots) and icons beside every tool in the Fancy Column lesson",
