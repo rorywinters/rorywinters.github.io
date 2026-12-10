@@ -1624,6 +1624,18 @@
   ]
  },
  {
+  "file": "shots/pong-event6-add-1-to-scoreleft.png",
+  "label": "Event 6 so far: Ball X > 1280, then System Add 1 to ScoreLeft",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-10",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "pong/"
+  ]
+ },
+ {
   "file": "shots/pong-event6-condition-only.png",
   "label": "Event 6 so far: Ball X > 1280 on the left, the grey Add action text on the right",
   "where": "",
