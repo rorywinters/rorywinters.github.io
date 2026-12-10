@@ -192,3 +192,13 @@ details.shot.hint > summary::before { content: '💡 '; }
 li > details.shot.hint { display: inline; margin: 0 0 0 6px; }
 li > details.shot.hint > summary { margin: 0; vertical-align: baseline; }
 li > details.shot.hint[open] > .hflow { margin: 8px 0 6px; }
+/* Folded subsections in long parts (Dec 10, 2026, skill lesson-long-part-subsections) */
+details.subpart { border: 1px solid var(--line); border-left: 6px solid var(--c, #2f6fdb); border-radius: 10px; margin: 10px 0; background: #fff; }
+details.subpart > summary { cursor: pointer; list-style: none; padding: 8px 12px; display: flex; align-items: center; gap: 8px; }
+details.subpart > summary::-webkit-details-marker { display: none; }
+details.subpart > summary::before { content: '\25B6'; font-size: 12px; color: #5b6475; }
+details.subpart[open] > summary::before { content: '\25BC'; }
+details.subpart > summary h3 { margin: 0; font-size: 18px; }
+details.subpart > .subbody { padding: 0 14px 10px; }
+.bubble.subjump { cursor: pointer; }
+.bubble.subjump:hover { outline: 2px solid var(--c, #2f6fdb); }

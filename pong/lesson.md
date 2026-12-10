@@ -81,7 +81,9 @@ Part 5 · The computer paddle
 Part 6 · Bouncing, speed-up and scoring
 6A · Global variables | ScoreLeft, ScoreRight | Number · Initial value 0
 6B · Events 3–4 | Ball On collision → paddle | → Bounce off object (paddle) | → Set speed Ball.Bullet.Speed + 25
-6C · Events 5–6 | Ball X < 0 → ScoreRight + 1 | Ball X > 1280 → ScoreLeft + 1 | Set text · 640, 360 · speed 400 | Set angle of motion 20 / 160
+6C · Event 5 | Ball X < 0 → ScoreRight + 1 | Set text · 640, 360 · speed 400 | Set angle of motion 20
+6D · Event 6 | Ball X > 1280 → ScoreLeft + 1 | Set text · 640, 360 · speed 400 | Set angle of motion 160
+6E · Try it | Preview · miss on purpose | Score goes up · ball serves again
 Part 7 · Play it on a phone
 7A · Touch object | Insert Touch | Use mouse input on
 7B · Event 7 | Touch Is in touch | → PaddleLeft Set Y | clamp(Touch.Y, 64, 656)
@@ -395,7 +397,7 @@ Check your event sheet. Events 3 and 4 both start with **Ball** on the left.
 
 > **Test tip:** the ball starts out heading right. To check the left paddle first, set the ball's **Angle** to **160°** on the Layout 1 tab, preview, then set it back to **20°**.
 
-### 6C · Scoring and serving
+### 6C · Event 5: the ball goes off the left edge
 
 | Event | Condition | Actions |
 | --- | --- | --- |
@@ -405,8 +407,6 @@ Check your event sheet. Events 3 and 4 both start with **Ball** on the left.
 In words: if the ball goes off the left edge, the computer scores. If it goes off the right edge, you score. Either way the ball goes back to the centre at its starting speed.
 
 Each event has **one condition** and **five actions**. Take them one at a time. After each **Done**, look at the event sheet: the new action appears on the right side of the event.
-
-**Event 5 · The ball goes off the left edge**
 
 Work on the **Event Sheet 1** tab ![Event sheet icon](../assets/construct3/icon-event-sheet.png) (middle of the screen).
 
@@ -445,6 +445,7 @@ Action 3 of 5: put the ball back in the centre.
    @hint ![Add action: double-click Ball (it looks blank, its picture is white)](../assets/construct3/shots/pong-action-pick-ball.png) > ![Size & Position: double-click Set position](../assets/construct3/shots/sprite-actions-pick-set-position.png)
 11. Type `640` in **X** and `360` in **Y**. Click **Done**.
    ![Parameters for Ball: Set position: X 640, Y 360](../assets/construct3/shots/pong-set-position-640-360.png)
+   ![Event 5 with three actions: System Add 1 to ScoreRight, TextRight Set text to ScoreRight, Ball Set position to (640, 360)](../assets/construct3/shots/pong-event5-three-actions.png)
 
 Action 4 of 5: back to the starting speed.
 
@@ -459,7 +460,7 @@ Action 5 of 5: serve toward your opponent.
 15. Type `20` and click **Done**.
 16. Check event 5 against the table: one condition on the left, five actions on the right, in the same order.
 
-**Event 6 · The ball goes off the right edge**
+### 6D · Event 6: the ball goes off the right edge
 
 17. Click **Add event** at the bottom of the sheet, below event 5. Double-click **Ball**, then double-click **Compare X** (in the **Size & Position** group).
    @hint ![Add condition: double-click Ball (the small square with a dot)](../assets/construct3/shots/pong-pick-ball.png) > ![Size & Position: double-click Compare X](../assets/construct3/shots/size-position-pick-compare-x.png)
@@ -494,7 +495,7 @@ Action 5 of 5: serve toward the computer.
    @hint ![Add action: double-click Ball (it looks blank, its picture is white)](../assets/construct3/shots/pong-action-pick-ball.png)
 26. Check event 6 against the table.
 
-**Try it**
+### 6E · Try it
 
 27. Click **Preview** ![Preview button: a black play triangle](../assets/construct3/icon-preview.png). Miss the ball on purpose: the right score goes to 1 and the ball serves again from the centre. Then get one past the computer: the left score goes to 1.
 

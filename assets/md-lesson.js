@@ -53,11 +53,30 @@
         html += '<div class="band" style="--c:' + c + '"><h4><a href="#part' + (band + 1) + '">' + inline(l) + '</a></h4><div class="bubbles">';
       } else {
         var bits = l.split('|').map(function (s) { return s.trim(); });
-        html += '<div class="bubble"><b>' + inline(bits[0]) + '</b>' + bits.slice(1).map(inline).join('<br>') + '</div>';
+        var bc = (bits[0].match(/^(\d+[A-Z])\b/) || [])[1];
+        html += '<div class="bubble"' + (bc ? ' data-sub="sub-' + bc.toLowerCase() + '"' : '') + '><b>' + inline(bits[0]) + '</b>' + bits.slice(1).map(inline).join('<br>') + '</div>';
       }
     });
     if (open) html += '</div></div>';
     return html + '</div>';
+  }
+
+  // Dec 10, 2026 (Rory: "Part 6 is really long, lets create subsections and start with them collapsed ... 6A, 6B, 6C"):
+  // a LONG part (60+ non-blank lines) with 2+ coded subsections ("### 6A · ...") shows each subsection as its own closed bar.
+  // Text before the first subsection, and the part's last checkpoint list with anything after it, stay outside the bars.
+  function partBody(lines) {
+    var heads = [], filled = 0;
+    lines.forEach(function (l, k) { if (l.trim()) filled++; if (/^### \d+[A-Z]\b/.test(l)) heads.push(k); });
+    if (heads.length < 2 || filled < 60) return blocks(lines);
+    var last = heads[heads.length - 1], end = lines.length, k = lines.length - 1;
+    while (k > last && !/^\s*- \[ \]/.test(lines[k])) k--;
+    if (k > last) { while (k > last && /^\s*- \[ \]/.test(lines[k - 1])) k--; end = k; }
+    var html = blocks(lines.slice(0, heads[0]));
+    heads.forEach(function (h, j) {
+      var stop = j + 1 < heads.length ? heads[j + 1] : end, title = lines[h].slice(4), code = (title.match(/^(\d+[A-Z])\b/) || [])[1] || '';
+      html += '<details class="subpart" id="sub-' + code.toLowerCase() + '"><summary><h3>' + inline(title) + '</h3></summary><div class="subbody">' + blocks(lines.slice(h + 1, stop)) + '</div></details>';
+    });
+    return html + blocks(lines.slice(end));
   }
 
   function blocks(lines) {
@@ -290,7 +309,7 @@
       }
       var isPart = /^(Part|Bonus|Extra)\b/i.test(p.title);
       var id = isPart ? 'part' + (++pIndex) : 'sec' + n;
-      html += '<details class="part" id="' + id + '" name="parts" style="--c:' + colours[n] + '"><summary><h2>' + inline(p.title) + '</h2><span class="done"></span></summary><div class="body">' + blocks(p.lines) + '</div></details>';
+      html += '<details class="part" id="' + id + '" name="parts" style="--c:' + colours[n] + '"><summary><h2>' + inline(p.title) + '</h2><span class="done"></span></summary><div class="body">' + partBody(p.lines) + '</div></details>';
     });
     html += '<footer>Winters Innovative Solutions · <a href="https://www.youtube.com/@winters.innovative.solutions" target="_blank" rel="noreferrer">YouTube channel</a></footer>';
     root.innerHTML = html;
@@ -299,6 +318,16 @@
         var t = b.getAttribute('data-list');
         function done() { b.textContent = '✓ Copied'; setTimeout(function () { b.textContent = 'Copy chapter list for YouTube'; }, 1500); }
         if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, done); else done();
+      });
+    });
+    // A flow chart bubble whose code has a folded subsection (6C) opens that part and subsection (Dec 10, 2026).
+    Array.prototype.forEach.call(root.querySelectorAll('.bubble[data-sub]'), function (b) {
+      var s = document.getElementById(b.getAttribute('data-sub')); if (!s) return;
+      b.classList.add('subjump'); b.title = 'Open ' + b.querySelector('b').textContent;
+      b.addEventListener('click', function (e) {
+        if (e.target.closest('a')) return;
+        var part = s.closest('details.part'); if (part) part.open = true; s.open = true;
+        setTimeout(function () { s.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 50);
       });
     });
     // Screenshot buttons that follow each other share one row (Rory, Dec 4, 2026).
