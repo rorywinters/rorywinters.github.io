@@ -1474,6 +1474,18 @@
   "used_in": []
  },
  {
+  "file": "shots/pong-add-to-scoreleft-1.png",
+  "label": "Parameters for System: Add to: Variable ScoreLeft, Value 1",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-10",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "pong/"
+  ]
+ },
+ {
   "file": "shots/pong-add-to-scoreright-1.png",
   "label": "Add to window: add 1 to the ScoreRight global variable",
   "where": "Parameters for System: Add to",

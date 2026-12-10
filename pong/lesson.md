@@ -473,6 +473,7 @@ Action 1 of 5: add 1 to your score.
 19. On event 6, click the grey **Add action**. Double-click **System** ![System icon: a blue gear](../assets/construct3/icon-system.png), then double-click **Add to**.
    @hint ![Add action: double-click System (the blue gear)](../assets/construct3/shots/pong-action-pick-system.png) > ![Global & local variables: double-click Add to](../assets/construct3/shots/system-actions-pick-add-to.png)
 20. Set **Variable** to **ScoreLeft**. In **Value** type `1`. Click **Done**.
+   ![Parameters for System: Add to: Variable ScoreLeft, Value 1](../assets/construct3/shots/pong-add-to-scoreleft-1.png)
 
 Action 2 of 5: show the new score.
 
