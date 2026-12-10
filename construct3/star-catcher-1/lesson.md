@@ -167,8 +167,8 @@ Quick notes: **FallSpeed** is a global variable (Number, **150**) so Part 6 can 
 
 | Condition | Actions, in order |
 | --- | --- |
-| Basket → On collision with another object → **Star** | Star → Destroy · System → Add to → Score, 1 · ScoreText → Set text → `"Score: " & Score` |
-| Basket → On collision with another object → **Bomb** | Bomb → Destroy · System → Subtract from → Lives, 1 · LivesText → Set text → `"Lives: " & Lives` · Basket → Flash → 0.1, 0.1, 1 |
+| Basket → On collision with another object → **Star** | 1. Star → Destroy<br>2. System → Add to → Score, 1<br>3. ScoreText → Set text → `"Score: " & Score` |
+| Basket → On collision with another object → **Bomb** | 1. Bomb → Destroy<br>2. System → Subtract from → Lives, 1<br>3. LivesText → Set text → `"Lives: " & Lives`<br>4. Basket → Flash → 0.1, 0.1, 1 |
 
 1. Make the two events from the table, as in [Lesson 18, step 4B](../falling-rocks/#part4) and [Lesson 20, step 5B](../tough-rocks/#part5).
 
@@ -176,7 +176,7 @@ Quick notes: **FallSpeed** is a global variable (Number, **150**) so Part 6 can 
 
 | Condition | Actions, in order |
 | --- | --- |
-| System → Compare variable → Lives **≤** 0 | Set value Score 0 · Set value Lives 3 · Set value FallSpeed 150 · Restart layout |
+| System → Compare variable → Lives **≤** 0 | 1. Set value Score 0<br>2. Set value Lives 3<br>3. Set value FallSpeed 150<br>4. Restart layout |
 
 1. Make the event from the table, as in [Lesson 7, Part 5](../three-lives/#part5). FallSpeed goes back to 150 too, so the next game starts slow.
 2. **Preview** ![Preview button](../../assets/construct3/icon-preview.png). Catch stars: Score goes up. Catch a bomb: Lives goes down and the basket blinks. Catch three bombs: the game starts over.

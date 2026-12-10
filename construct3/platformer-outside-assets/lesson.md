@@ -348,7 +348,7 @@ One event puts the character back on the first platform when it falls off the bo
 
 | Event | Condition (left side) | Actions (right side) |
 | --- | --- | --- |
-| 1 | **Player** → Compare Y → **Greater than** → **800** | **Player** → Set position → **160**, **500** · **Player** → Platform → Set vector Y → **0** |
+| 1 | **Player** → Compare Y → **Greater than** → **800** | 1. **Player** → Set position → **160**, **500**<br>2. **Player** → Platform → Set vector Y → **0** |
 
 In words: if the character is below the bottom of the screen (the screen is 720 tall), move it back to the start and stop its fall speed.
 

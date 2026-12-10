@@ -11,6 +11,7 @@
   function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function inline(s) {
     s = esc(s);
+    s = s.replace(/&lt;br&gt;/g, '<br>');   // Dec 10, 2026: <br> breaks a table cell into lines (one event action per line)
     s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
     s = s.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
     s = s.replace(/(^|[^*])\*([^*\s][^*]*)\*/g, '$1<i>$2</i>');

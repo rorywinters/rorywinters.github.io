@@ -103,7 +103,7 @@ Your own twist | Bonus star · new sprite · or your own difficulty numbers
 
 | Title sheet | Condition | Actions, in order |
 | --- | --- | --- |
-| New | Touch → On tap object → PlayButton | System → Reset global variables · System → Go to layout → Layout 1 |
+| New | Touch → On tap object → PlayButton | 1. System → Reset global variables<br>2. System → Go to layout → Layout 1 |
 
 1. Click the project's name in the Project Bar and set **First layout** to **Title**.
 2. On **Title sheet**, make the event from the table, as in [Lesson 10, step 3B](../title-game-over/#part3). Reset global variables puts Score, Lives **and FallSpeed** back to their starting values.
@@ -137,9 +137,9 @@ Your own twist | Bonus star · new sprite · or your own difficulty numbers
 
 | GameOver sheet | Condition | Actions, in order |
 | --- | --- | --- |
-| 1 | System → On start of layout | FinalText → Set text → `"Score: " & Score` · LocalStorage → Get item → `"catcherBest"` |
-| 2 | LocalStorage → On item get → `"catcherBest"` | LocalStorage → Set item → `"catcherBest"`, `max(Score, LocalStorage.ItemValue)` · BestText → Set text → `"Best: " & max(Score, LocalStorage.ItemValue)` |
-| 3 | LocalStorage → On item missing → `"catcherBest"` | LocalStorage → Set item → `"catcherBest"`, `Score` · BestText → Set text → `"Best: " & Score` |
+| 1 | System → On start of layout | 1. FinalText → Set text → `"Score: " & Score`<br>2. LocalStorage → Get item → `"catcherBest"` |
+| 2 | LocalStorage → On item get → `"catcherBest"` | 1. LocalStorage → Set item → `"catcherBest"`, `max(Score, LocalStorage.ItemValue)`<br>2. BestText → Set text → `"Best: " & max(Score, LocalStorage.ItemValue)` |
+| 3 | LocalStorage → On item missing → `"catcherBest"` | 1. LocalStorage → Set item → `"catcherBest"`, `Score`<br>2. BestText → Set text → `"Best: " & Score` |
 | 4 | Touch → On tap object → PlayButton | System → Go to layout → Title |
 
 Quick notes: events 2 and 3 are the same as [Lesson 13, Part 4](../best-score/#part4), with their own key, `"catcherBest"`, so the platformer's best score doesn't mix in; here they run on the Game Over screen, straight after the game, while Score still holds this game's points.

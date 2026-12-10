@@ -1,5 +1,103 @@
 [
  {
+  "file": "shots/arnold-render-skydome-only-flat.png",
+  "label": "An Arnold render of the white fancy column lit only by a Skydome Light: everything is white on white, with no shadows, so the shape is hard to see. Fix: lower the Skydome Intensity, set its Camera visibility to 0, and add a Directional Light.",
+  "where": "Arnold RenderView window",
+  "shows": "White Lambert column, Skydome Light only, light background",
+  "version": "Maya 2027.2",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/arnold-render-yellow-skydome-black-background.png",
+  "label": "An Arnold render with the Skydome Light's Camera visibility at 0 (black background) and a dim yellow Skydome as the only light: the column shows against black but looks flat, because no light comes from one side. Add a Directional Light to get a bright side and a shaded side.",
+  "where": "Arnold RenderView window",
+  "shows": "Yellow-tinted flat column, black background",
+  "version": "Maya 2027.2",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/channel-box-polyextrudeface1.png",
+  "label": "The full list of extrude settings in the Channel Box: after an extrude, click polyExtrudeFace1 under INPUTS. Keep Faces Together is here too (on/off), along with Local Translate Z (how far it pulls out), Offset, Divisions, Twist, Taper and Thickness.",
+  "where": "Channel Box, right side, INPUTS → polyExtrudeFace1",
+  "shows": "Translate/Rotate/Scale XYZ, Pivot X 1.126 Y 6.208 Z 0, Random 0, Local Translate Z 0.58, Local Direction X 1, Local Center middle, Offset 0, Keep Faces Together on, Divisions 1, Twist 0, Taper 1, Smoothing Angle 30, Thickness 0, Reverse All Faces on",
+  "version": "Maya 2027.2",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/color-picker-hsv-white.png",
+  "label": "Maya's colour picker, opened by clicking the Color square in a Lambert material (Attribute Editor). Colour wheel at the top, Numeric Input below with RGB and HSV tabs, set to white (H 0, S 0, V 1). There is no hex box: type RGB as 0 to 1 numbers instead.",
+  "where": "Pop-up window after clicking the Color square in the material's Attribute Editor",
+  "shows": "HSV tab: H 0.000, S 0.000, V 1.000 (white); Mixing Color Space: Rendering Space; Done and Revert buttons",
+  "version": "Maya 2027.2",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": [
+   "maya/m01-snowman/"
+  ]
+ },
+ {
+  "file": "shots/extrude-face-options.png",
+  "label": "The Extrude Face Options window, opened by clicking the small square at the right end of Edit Mesh → Extrude. Settings: Divisions, Smoothing angle, Offset, Thickness; Curve Settings: Curve (None, Selected, Generated), Taper, Twist. There is no Keep Faces Together box in this window.",
+  "where": "Separate options window",
+  "shows": "Divisions 1, Smoothing angle 30, Offset 0, Thickness 0; Curve Selected, Taper 1, Twist 0; Extrude, Apply, Close buttons",
+  "version": "Maya 2027.2",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/extrude-in-view-editor-keep-faces-together.png",
+  "label": "The small polyExtrudeFace1 box that pops up in the viewport right after Edit Mesh → Extrude (Ctrl + E). Keep Faces Together is here: click On to switch it to Off, and each selected face extrudes on its own (like Blender's Extrude Individual Faces). It is not in the Edit Mesh menu or the Extrude Options window.",
+  "where": "Pop-up box in the viewport, beside the extruded faces",
+  "shows": "Thickness 0, Local Translate Z 0.58, Offset 0, Divisions 1, Keep Faces Together On",
+  "version": "Maya 2027.2",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": [
+   "maya/m00-fancy-column/"
+  ]
+ },
+ {
+  "file": "shots/full-window-fancy-column-soften-edge.png",
+  "label": "The whole Maya window with a finished fancy column (rings squeezed, moved and scaled) after Mesh Display → Soften Edge. The Attribute Editor on the right shows the new history tabs polySoftEdge1 and polyNormalPerVertex1; the polySoftEdge1 tab holds the Angle that sets how much is smoothed. The viewport background is tinted by a yellow Skydome Light.",
+  "where": "Whole Maya window",
+  "shows": "Fancy column in persp view; Outliner with pCube1, materialXStack1, aiSkyDomeLight1, directionalLight1; Attribute Editor tabs pCubeShape1, polyNormalPerVertex1, polySoftEdge1, polyTweak2; saved as Fancy_Winters.mb",
+  "version": "Maya 2027.2",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/full-window-new-cube-attribute-editor.png",
+  "label": "The whole Maya window right after Create → Polygon Primitives → Cube: the cube in the middle of the grid, pCube1 picked in the Outliner, and the Attribute Editor open on the right (not the Channel Box)",
+  "where": "Whole Maya window",
+  "shows": "pCube1 selected; Attribute Editor tabs pCube1, pCubeShape1, polyCube1; Modeling menu set; Sculpting shelf tab",
+  "version": "Maya 2027.2",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": [
+   "maya/m00-fancy-column/"
+  ]
+ },
+ {
+  "file": "shots/full-window-new-cube-channel-box.png",
+  "label": "The whole Maya window right after making a cube, with the Channel Box on the right: pCube1 at the top, its Translate, Rotate and Scale boxes, and polyCube1 under INPUTS (click it to get Width, Height, Depth)",
+  "where": "Whole Maya window; Channel Box on the right",
+  "shows": "Translate 0 0 0, Rotate 0 0 0, Scale 1 1 1, Visibility on; Poly Modeling shelf; Workspace General",
+  "version": "Maya 2027.2",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": [
+   "maya/m00-fancy-column/"
+  ]
+ },
+ {
   "file": "shots/menu-00-menu-bar-modeling-set.png",
   "label": "The Menu Bar Modeling Set menu opened (click Menu Bar Modeling Set in the menu bar)",
   "where": "Menu bar at the top of the Maya window",
@@ -260,6 +358,41 @@
   "used_in": []
  },
  {
+  "file": "shots/minimized-maya-window-bar.png",
+  "label": "What a minimized Maya window (like the Arnold RenderView) looks like: a small bar in the bottom-left corner of the Maya window, not on the Windows taskbar. Click the square in the middle to open it again; the X closes it.",
+  "where": "Bottom-left corner of the Maya window",
+  "shows": "Maya icon, restore (square) button, close (X) button",
+  "version": "Maya 2027.2",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": [
+   "maya/m01-snowman/"
+  ]
+ },
+ {
+  "file": "shots/render-settings-common-tab.png",
+  "label": "The Render Settings window (Windows → Rendering Editors → Render Settings), Common tab: where renders are saved, the file type and the image size. The System tab holds Render Device (CPU or GPU). An Arnold Update Available notice sits at the top right.",
+  "where": "Separate Render Settings window",
+  "shows": "Render Using Arnold Renderer; tabs Common, Arnold Renderer, System, AOVs, Diagnostics; Image format exr; Image size 960 x 540; Frame Range 1 to 10",
+  "version": "Maya 2027.2",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/save-scene-as-window.png",
+  "label": "Maya's Save As window (File → Save Scene As). Type the name in the File name box at the bottom, leave Files of type on Maya Binary, then click Save As. It opens in the project's scenes folder.",
+  "where": "Separate Save As window",
+  "shows": "Look in: Documents\\maya\\projects\\default\\scenes; Current Project default; project folders list (scenes, assets, images, sourceimages ...); File name box; Files of type Maya Binary; Save As and Cancel buttons",
+  "version": "Maya 2027.2",
+  "added": "2026-12-09",
+  "label_from": "rory-chat",
+  "used_in": [
+   "maya/m00-fancy-column/",
+   "maya/m01-snowman/"
+  ]
+ },
+ {
   "file": "shots/shelf-animation.png",
   "label": "The Animation shelf: click the Animation tab above the shelf to see these buttons",
   "where": "Shelf, the row of icons under the Status Line",
@@ -390,50 +523,6 @@
   "used_in": []
  },
  {
-  "file": "shots/full-window-new-cube-attribute-editor.png",
-  "label": "The whole Maya window right after Create → Polygon Primitives → Cube: the cube in the middle of the grid, pCube1 picked in the Outliner, and the Attribute Editor open on the right (not the Channel Box)",
-  "where": "Whole Maya window",
-  "shows": "pCube1 selected; Attribute Editor tabs pCube1, pCubeShape1, polyCube1; Modeling menu set; Sculpting shelf tab",
-  "version": "Maya 2027.2",
-  "added": "2026-12-09",
-  "label_from": "rory-chat",
-  "used_in": [
-   "maya/m00-fancy-column"
-  ]
- },
- {
-  "file": "shots/full-window-new-cube-channel-box.png",
-  "label": "The whole Maya window right after making a cube, with the Channel Box on the right: pCube1 at the top, its Translate, Rotate and Scale boxes, and polyCube1 under INPUTS (click it to get Width, Height, Depth)",
-  "where": "Whole Maya window; Channel Box on the right",
-  "shows": "Translate 0 0 0, Rotate 0 0 0, Scale 1 1 1, Visibility on; Poly Modeling shelf; Workspace General",
-  "version": "Maya 2027.2",
-  "added": "2026-12-09",
-  "label_from": "rory-chat",
-  "used_in": [
-   "maya/m00-fancy-column"
-  ]
- },
- {
-  "file": "shots/color-picker-hsv-white.png",
-  "label": "Maya's colour picker, opened by clicking the Color square in a Lambert material (Attribute Editor). Colour wheel at the top, Numeric Input below with RGB and HSV tabs, set to white (H 0, S 0, V 1). There is no hex box: type RGB as 0 to 1 numbers instead.",
-  "where": "Pop-up window after clicking the Color square in the material's Attribute Editor",
-  "shows": "HSV tab: H 0.000, S 0.000, V 1.000 (white); Mixing Color Space: Rendering Space; Done and Revert buttons",
-  "version": "Maya 2027.2",
-  "added": "2026-12-09",
-  "label_from": "rory-chat",
-  "used_in": []
- },
- {
-  "file": "shots/arnold-render-skydome-only-flat.png",
-  "label": "An Arnold render of the white fancy column lit only by a Skydome Light: everything is white on white, with no shadows, so the shape is hard to see. Fix: lower the Skydome Intensity, set its Camera visibility to 0, and add a Directional Light.",
-  "where": "Arnold RenderView window",
-  "shows": "White Lambert column, Skydome Light only, light background",
-  "version": "Maya 2027.2",
-  "added": "2026-12-09",
-  "label_from": "rory-chat",
-  "used_in": []
- },
- {
   "file": "shots/skydome-light-attribute-editor.png",
   "label": "The Skydome Light's settings in the Attribute Editor (click aiSkyDomeLight1 in the Outliner, then the Attribute Editor tab on the right). Color tints the light, Intensity and Exposure make it brighter or darker, and the Visibility bar at the bottom holds the Camera setting for a dark background.",
   "where": "Attribute Editor, right side, tab aiSkyDomeLightShape1",
@@ -441,7 +530,9 @@
   "version": "Maya 2027.2",
   "added": "2026-12-09",
   "label_from": "rory-chat",
-  "used_in": []
+  "used_in": [
+   "maya/m01-snowman/"
+  ]
  },
  {
   "file": "shots/skydome-light-visibility-closed-light-filters.png",
@@ -458,88 +549,6 @@
   "label": "The Skydome Light's Visibility section opened (click the arrow beside Visibility in the Attribute Editor). Camera is the first box: set it to 0 to hide the sky so the render background is black.",
   "where": "Attribute Editor, Skydome Light, Visibility section",
   "shows": "Camera, Transmission, Diffuse, Specular, SSS, Indirect, Volume all 1.000; Max Bounces 999",
-  "version": "Maya 2027.2",
-  "added": "2026-12-09",
-  "label_from": "rory-chat",
-  "used_in": []
- },
- {
-  "file": "shots/arnold-render-yellow-skydome-black-background.png",
-  "label": "An Arnold render with the Skydome Light's Camera visibility at 0 (black background) and a dim yellow Skydome as the only light: the column shows against black but looks flat, because no light comes from one side. Add a Directional Light to get a bright side and a shaded side.",
-  "where": "Arnold RenderView window",
-  "shows": "Yellow-tinted flat column, black background",
-  "version": "Maya 2027.2",
-  "added": "2026-12-09",
-  "label_from": "rory-chat",
-  "used_in": []
- },
- {
-  "file": "shots/minimized-maya-window-bar.png",
-  "label": "What a minimized Maya window (like the Arnold RenderView) looks like: a small bar in the bottom-left corner of the Maya window, not on the Windows taskbar. Click the square in the middle to open it again; the X closes it.",
-  "where": "Bottom-left corner of the Maya window",
-  "shows": "Maya icon, restore (square) button, close (X) button",
-  "version": "Maya 2027.2",
-  "added": "2026-12-09",
-  "label_from": "rory-chat",
-  "used_in": []
- },
- {
-  "file": "shots/render-settings-common-tab.png",
-  "label": "The Render Settings window (Windows → Rendering Editors → Render Settings), Common tab: where renders are saved, the file type and the image size. The System tab holds Render Device (CPU or GPU). An Arnold Update Available notice sits at the top right.",
-  "where": "Separate Render Settings window",
-  "shows": "Render Using Arnold Renderer; tabs Common, Arnold Renderer, System, AOVs, Diagnostics; Image format exr; Image size 960 x 540; Frame Range 1 to 10",
-  "version": "Maya 2027.2",
-  "added": "2026-12-09",
-  "label_from": "rory-chat",
-  "used_in": []
- },
- {
-  "file": "shots/save-scene-as-window.png",
-  "label": "Maya's Save As window (File → Save Scene As). Type the name in the File name box at the bottom, leave Files of type on Maya Binary, then click Save As. It opens in the project's scenes folder.",
-  "where": "Separate Save As window",
-  "shows": "Look in: Documents\\maya\\projects\\default\\scenes; Current Project default; project folders list (scenes, assets, images, sourceimages ...); File name box; Files of type Maya Binary; Save As and Cancel buttons",
-  "version": "Maya 2027.2",
-  "added": "2026-12-09",
-  "label_from": "rory-chat",
-  "used_in": [
-   "maya/m00-fancy-column"
-  ]
- },
- {
-  "file": "shots/full-window-fancy-column-soften-edge.png",
-  "label": "The whole Maya window with a finished fancy column (rings squeezed, moved and scaled) after Mesh Display → Soften Edge. The Attribute Editor on the right shows the new history tabs polySoftEdge1 and polyNormalPerVertex1; the polySoftEdge1 tab holds the Angle that sets how much is smoothed. The viewport background is tinted by a yellow Skydome Light.",
-  "where": "Whole Maya window",
-  "shows": "Fancy column in persp view; Outliner with pCube1, materialXStack1, aiSkyDomeLight1, directionalLight1; Attribute Editor tabs pCubeShape1, polyNormalPerVertex1, polySoftEdge1, polyTweak2; saved as Fancy_Winters.mb",
-  "version": "Maya 2027.2",
-  "added": "2026-12-09",
-  "label_from": "rory-chat",
-  "used_in": []
- },
- {
-  "file": "shots/extrude-face-options.png",
-  "label": "The Extrude Face Options window, opened by clicking the small square at the right end of Edit Mesh → Extrude. Settings: Divisions, Smoothing angle, Offset, Thickness; Curve Settings: Curve (None, Selected, Generated), Taper, Twist. There is no Keep Faces Together box in this window.",
-  "where": "Separate options window",
-  "shows": "Divisions 1, Smoothing angle 30, Offset 0, Thickness 0; Curve Selected, Taper 1, Twist 0; Extrude, Apply, Close buttons",
-  "version": "Maya 2027.2",
-  "added": "2026-12-09",
-  "label_from": "rory-chat",
-  "used_in": []
- },
- {
-  "file": "shots/extrude-in-view-editor-keep-faces-together.png",
-  "label": "The small polyExtrudeFace1 box that pops up in the viewport right after Edit Mesh → Extrude (Ctrl + E). Keep Faces Together is here: click On to switch it to Off, and each selected face extrudes on its own (like Blender's Extrude Individual Faces). It is not in the Edit Mesh menu or the Extrude Options window.",
-  "where": "Pop-up box in the viewport, beside the extruded faces",
-  "shows": "Thickness 0, Local Translate Z 0.58, Offset 0, Divisions 1, Keep Faces Together On",
-  "version": "Maya 2027.2",
-  "added": "2026-12-09",
-  "label_from": "rory-chat",
-  "used_in": []
- },
- {
-  "file": "shots/channel-box-polyextrudeface1.png",
-  "label": "The full list of extrude settings in the Channel Box: after an extrude, click polyExtrudeFace1 under INPUTS. Keep Faces Together is here too (on/off), along with Local Translate Z (how far it pulls out), Offset, Divisions, Twist, Taper and Thickness.",
-  "where": "Channel Box, right side, INPUTS → polyExtrudeFace1",
-  "shows": "Translate/Rotate/Scale XYZ, Pivot X 1.126 Y 6.208 Z 0, Random 0, Local Translate Z 0.58, Local Direction X 1, Local Center middle, Offset 0, Keep Faces Together on, Divisions 1, Twist 0, Taper 1, Smoothing Angle 30, Thickness 0, Reverse All Faces on",
   "version": "Maya 2027.2",
   "added": "2026-12-09",
   "label_from": "rory-chat",

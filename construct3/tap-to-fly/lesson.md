@@ -183,8 +183,8 @@ Quick notes: GapY is the middle of the gap. Each pipe is 400 tall, so its middle
 
 | Condition | Actions, in order |
 | --- | --- |
-| Bird → **On collision with another object** → Pipe | System → Set value → Score, 0 · System → Restart layout |
-| Bird → **Compare Y** → **>** 370 | System → Set value → Score, 0 · System → Restart layout |
+| Bird → **On collision with another object** → Pipe | 1. System → Set value → Score, 0<br>2. System → Restart layout |
+| Bird → **Compare Y** → **>** 370 | 1. System → Set value → Score, 0<br>2. System → Restart layout |
 
 1. **Add event** → **Bird** → **On collision with another object** → **Pipe**. Add **System → Set value → Score, 0** and **System → Restart layout**.
 2. **Add event** → **Bird** → **Compare Y** → **>** (Greater than) → **370**, as in [Lesson 1, Part 4](../platformer-outside-assets/#part4). Add the same two actions.

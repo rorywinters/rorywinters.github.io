@@ -333,10 +333,7 @@ The right paddle chases the ball, but its top speed is lower than the ball's, so
 
 ### 5B · Events: follow the ball
 
-| Event | Condition (left side) | Action (right side) |
-| --- | --- | --- |
-| 1 | **PaddleRight** → Compare Y → **Greater than** → `Ball.Y + 10` | **PaddleRight** → 8 Direction → Simulate control → **Up** |
-| 2 | **PaddleRight** → Compare Y → **Less than** → `Ball.Y - 10` | **PaddleRight** → 8 Direction → Simulate control → **Down** |
+@figure+ ../assets/construct3/shots/pong-events-1-2.png Events 1 and 2 when they're finished: **PaddleRight Y > Ball.Y + 10** → Simulate pressing **Up**, and **Y < Ball.Y - 10** → pressing **Down**.
 
 In words: if the paddle is below the ball, move up. If it is above the ball, move down. The 10 gives it a small dead zone so it doesn't shake.
 
@@ -378,10 +375,7 @@ The ball bounces off each paddle and gets a little faster every hit. When it lea
 
 ### 6B · Bounce and speed up
 
-| Event | Condition | Actions |
-| --- | --- | --- |
-| 3 | **Ball** → On collision with another object → **PaddleLeft** | **Ball** → Bullet → Bounce off object → **PaddleLeft** · **Ball** → Bullet → Set speed → `Ball.Bullet.Speed + 25` |
-| 4 | **Ball** → On collision with another object → **PaddleRight** | **Ball** → Bullet → Bounce off object → **PaddleRight** · **Ball** → Bullet → Set speed → `Ball.Bullet.Speed + 25` |
+@figure+ ../assets/construct3/shots/pong-events-3-4.png Events 3 and 4 when they're finished: each **Ball On collision with** a paddle, then **Bounce off** that paddle and **Set Bullet speed to Ball.Bullet.Speed + 25**.
 
 1. **Add event** → **Ball** → **On collision with another object**. Pick **PaddleLeft** and click **Done**.
 2. **Add action** → **Ball** → **Bounce off object** (Bullet group) → **PaddleLeft** → **Done**.
@@ -401,10 +395,7 @@ Check your event sheet. Events 3 and 4 both start with **Ball** on the left.
 
 ### 6C · Event 5: the ball goes off the left edge
 
-| Event | Condition | Actions |
-| --- | --- | --- |
-| 5 | **Ball** → Compare X → **Less than** → **0** | **System** ![System icon: a blue gear](../assets/construct3/icon-system.png) → Add to → **ScoreRight**, **1** · **TextRight** → Set text → **ScoreRight** · **Ball** → Set position → **640**, **360** · **Ball** → Bullet → Set speed → **400** · **Ball** → Bullet → Set angle of motion → **20** |
-| 6 | **Ball** → Compare X → **Greater than** → **1280** | **System** ![System icon: a blue gear](../assets/construct3/icon-system.png) → Add to → **ScoreLeft**, **1** · **TextLeft** → Set text → **ScoreLeft** · **Ball** → Set position → **640**, **360** · **Ball** → Bullet → Set speed → **400** · **Ball** → Bullet → Set angle of motion → **160** |
+@figure+ ../assets/construct3/shots/pong-event5-five-actions.png Event 5 when it's finished: **Ball X < 0** on the left, five actions on the right. Event 6 (6D) is the same with **X > 1280**, **ScoreLeft**, **TextLeft** and angle **160**.
 
 In words: if the ball goes off the left edge, the computer scores. If it goes off the right edge, you score. Either way the ball goes back to the centre at its starting speed.
 
@@ -462,10 +453,14 @@ Action 5 of 5: serve toward your opponent.
    @hint ![Add action: double-click Ball (it looks blank, its picture is white)](../assets/construct3/shots/pong-action-pick-ball.png) > ![Bullet group: double-click Set angle of motion](../assets/construct3/shots/bullet-actions-pick-set-angle-of-motion.png)
 15. Type `20` and click **Done**.
    ![Parameters for Bullet: Set angle of motion: Angle 20](../assets/construct3/shots/pong-set-angle-of-motion-20.png)
-16. Check event 5 against the table: one condition on the left, five actions on the right, in the same order.
+16. Check event 5 against the picture at the top of 6C: one condition on the left, five actions on the right, in the same order.
    ![Event 5 finished: Ball X < 0, then Add 1 to ScoreRight, Set text to ScoreRight, Set position to (640, 360), Set Bullet speed to 400, Set Bullet angle of motion to 20 degrees](../assets/construct3/shots/pong-event5-five-actions.png)
 
 ### 6D · Event 6: the ball goes off the right edge
+
+| Event | Condition | Actions |
+| --- | --- | --- |
+| 6 | **Ball** → Compare X → **Greater than** → `1280` | 1. **System** ![System icon: a blue gear](../assets/construct3/icon-system.png) → Add to → **ScoreLeft**, `1`<br>2. **TextLeft** → Set text → **ScoreLeft**<br>3. **Ball** → Set position → `640`, `360`<br>4. **Ball** → Bullet → Set speed → `400`<br>5. **Ball** → Bullet → Set angle of motion → `160` |
 
 17. Click **Add event** at the bottom of the sheet, below event 5. Double-click **Ball**, then double-click **Compare X** (in the **Size & Position** group).
    @hint ![Add condition: double-click Ball (the small square with a dot)](../assets/construct3/shots/pong-pick-ball.png) > ![Size & Position: double-click Compare X](../assets/construct3/shots/size-position-pick-compare-x.png)

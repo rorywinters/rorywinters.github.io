@@ -827,6 +827,62 @@
   "used_in": []
  },
  {
+  "file": "shots/bullet-actions-group.png",
+  "label": "Bullet behaviour actions: Bounce off object, Set angle of motion, Set speed are here",
+  "where": "Add action list, after picking an object with Bullet",
+  "shows": "Bounce off object, Set angle of motion, Set speed, Set acceleration...",
+  "version": "Construct 3 r4xx (browser, Dec 2026)",
+  "added": "2026-12-10",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/bullet-actions-pick-bounce-off-object.png",
+  "label": "Bullet actions with a red box around Bounce off object",
+  "where": "Add action list",
+  "shows": "Bounce off object boxed",
+  "version": "Construct 3 r4xx (browser, Dec 2026)",
+  "added": "2026-12-10",
+  "label_from": "rory-chat",
+  "used_in": [
+   "pong/"
+  ]
+ },
+ {
+  "file": "shots/bullet-actions-pick-set-angle-of-motion.png",
+  "label": "Bullet actions with a red box around Set angle of motion",
+  "where": "Add action list",
+  "shows": "Set angle of motion boxed",
+  "version": "Construct 3 r4xx (browser, Dec 2026)",
+  "added": "2026-12-10",
+  "label_from": "rory-chat",
+  "used_in": [
+   "pong/"
+  ]
+ },
+ {
+  "file": "shots/bullet-actions-pick-set-speed.png",
+  "label": "Bullet actions with a red box around Set speed",
+  "where": "Add action list",
+  "shows": "Set speed boxed",
+  "version": "Construct 3 r4xx (browser, Dec 2026)",
+  "added": "2026-12-10",
+  "label_from": "rory-chat",
+  "used_in": [
+   "pong/"
+  ]
+ },
+ {
+  "file": "shots/bullet-actions-set-angle-of-motion-selected.png",
+  "label": "Bullet actions with Set angle of motion highlighted",
+  "where": "Add action list",
+  "shows": "Set angle of motion selected",
+  "version": "Construct 3 r4xx (browser, Dec 2026)",
+  "added": "2026-12-10",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
   "file": "shots/colour-swatch-red-rgb.png",
   "label": "Colour squares in the Animations Editor with red picked, and the Red, Green, Blue, Alpha boxes; RGB - HSL - HEX links switch the boxes",
   "where": "Left side of the Animations Editor, under the colour palette",
@@ -1350,6 +1406,110 @@
   "used_in": []
  },
  {
+  "file": "shots/pong-action-pick-ball.png",
+  "label": "Add action window with a red box around Ball",
+  "where": "Add condition / Add action windows (middle of the screen, open from the grey Add event or Add action text)",
+  "shows": "Ball boxed",
+  "version": "Construct 3 r4xx (browser, Dec 2026)",
+  "added": "2026-12-10",
+  "label_from": "rory-chat",
+  "used_in": [
+   "pong/"
+  ]
+ },
+ {
+  "file": "shots/pong-action-pick-system.png",
+  "label": "Add action window with a red box around System (blue gear)",
+  "where": "Add condition / Add action windows (middle of the screen, open from the grey Add event or Add action text)",
+  "shows": "System boxed",
+  "version": "Construct 3 r4xx (browser, Dec 2026)",
+  "added": "2026-12-10",
+  "label_from": "rory-chat",
+  "used_in": [
+   "pong/"
+  ]
+ },
+ {
+  "file": "shots/pong-action-pick-textleft.png",
+  "label": "Add action window with a red box around TextLeft",
+  "where": "Add condition / Add action windows (middle of the screen, open from the grey Add event or Add action text)",
+  "shows": "TextLeft boxed",
+  "version": "Construct 3 r4xx (browser, Dec 2026)",
+  "added": "2026-12-10",
+  "label_from": "rory-chat",
+  "used_in": [
+   "pong/"
+  ]
+ },
+ {
+  "file": "shots/pong-action-pick-textright.png",
+  "label": "Add action window with a red box around TextRight",
+  "where": "Add condition / Add action windows (middle of the screen, open from the grey Add event or Add action text)",
+  "shows": "TextRight boxed",
+  "version": "Construct 3 r4xx (browser, Dec 2026)",
+  "added": "2026-12-10",
+  "label_from": "rory-chat",
+  "used_in": [
+   "pong/"
+  ]
+ },
+ {
+  "file": "shots/pong-add-action-pick-object.png",
+  "label": "Add action window: pick the object the action changes. White sprites look blank here",
+  "where": "Add condition / Add action windows (middle of the screen, open from the grey Add event or Add action text)",
+  "shows": "System, Ball, PaddleLeft, PaddleRight, TextLeft, TextRight, Walls",
+  "version": "Construct 3 r4xx (browser, Dec 2026)",
+  "added": "2026-12-10",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/pong-add-condition-pick-object.png",
+  "label": "Add condition window: pick the object the condition is about. White sprites (ball, paddles) look blank here",
+  "where": "Add condition / Add action windows (middle of the screen, open from the grey Add event or Add action text)",
+  "shows": "System, Ball, PaddleLeft, PaddleRight, TextLeft, TextRight, Walls",
+  "version": "Construct 3 r4xx (browser, Dec 2026)",
+  "added": "2026-12-10",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/pong-add-to-scoreright-1.png",
+  "label": "Add to window: add 1 to the ScoreRight global variable",
+  "where": "Parameters for System: Add to",
+  "shows": "Variable ScoreRight, Value 1",
+  "version": "Construct 3 r4xx (browser, Dec 2026)",
+  "added": "2026-12-10",
+  "label_from": "rory-chat",
+  "used_in": [
+   "pong/"
+  ]
+ },
+ {
+  "file": "shots/pong-compare-x-event5-less-than-0.png",
+  "label": "Compare X window for Ball, set up for Pong event 5 (ball off the left edge)",
+  "where": "Parameters window",
+  "shows": "Comparison Less than, X co-ordinate 0",
+  "version": "Construct 3 r4xx (browser, Dec 2026)",
+  "added": "2026-12-10",
+  "label_from": "rory-chat",
+  "used_in": [
+   "pong/"
+  ]
+ },
+ {
+  "file": "shots/pong-compare-y-event2-less-than.png",
+  "label": "Compare Y window for PaddleRight, set up for Pong event 2",
+  "where": "Parameters window, middle of the screen",
+  "shows": "Comparison Less than, Y co-ordinate Ball.Y - 10",
+  "version": "Construct 3 r4xx (browser, Dec 2026)",
+  "added": "2026-12-10",
+  "label_from": "rory-chat",
+  "used_in": [
+   "pong/"
+  ]
+ },
+ {
   "file": "shots/pong-editor-asset-browser.png",
   "label": "The whole Construct 3 editor with a project open: Properties Bar on the left, Layout 1 and Event sheet 1 tabs at the top, the layout in the middle, the Asset Browser along the bottom, the Project Bar top right and the Layers Bar bottom right",
   "where": "Whole window",
@@ -1370,12 +1530,92 @@
   "used_in": []
  },
  {
+  "file": "shots/pong-event-sheet-events-1-to-4.png",
+  "label": "Pong event sheet after Part 6B: two global variables, then events 1 to 4, with the grey Add event link at the bottom left",
+  "where": "Event sheet 1 tab, middle of the screen",
+  "shows": "ScoreLeft = 0, ScoreRight = 0; events 1-2 PaddleRight Compare Y; events 3-4 Ball On collision, Bounce, Set Bullet speed + 25",
+  "version": "Construct 3 r4xx (browser, Dec 2026)",
+  "added": "2026-12-10",
+  "label_from": "rory-chat",
+  "used_in": [
+   "pong/"
+  ]
+ },
+ {
   "file": "shots/pong-event-sheet.png",
   "label": "The whole Construct 3 window with the Pong event sheet open: score variables, paddle movement and ball bounce events",
   "where": "Event sheet 1 tab, middle of the screen",
   "shows": "6 events",
   "version": "Construct 3 (Nov 2026)",
   "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/pong-event5-add-1-to-scoreright.png",
+  "label": "Pong event 5 with its first action",
+  "where": "Event sheet",
+  "shows": "Ball X < 0 -> System Add 1 to ScoreRight",
+  "version": "Construct 3 r4xx (browser, Dec 2026)",
+  "added": "2026-12-10",
+  "label_from": "rory-chat",
+  "used_in": [
+   "pong/"
+  ]
+ },
+ {
+  "file": "shots/pong-event5-five-actions.png",
+  "label": "Pong event 5 finished",
+  "where": "Event sheet",
+  "shows": "Ball X < 0: Add 1 to ScoreRight, Set text, Set position (640, 360), Set Bullet speed 400, Set angle of motion 20",
+  "version": "Construct 3 r4xx (browser, Dec 2026)",
+  "added": "2026-12-10",
+  "label_from": "rory-chat",
+  "used_in": [
+   "pong/"
+  ]
+ },
+ {
+  "file": "shots/pong-event5-four-actions.png",
+  "label": "Pong event 5 with four actions",
+  "where": "Event sheet",
+  "shows": "... Set Bullet speed to 400",
+  "version": "Construct 3 r4xx (browser, Dec 2026)",
+  "added": "2026-12-10",
+  "label_from": "rory-chat",
+  "used_in": [
+   "pong/"
+  ]
+ },
+ {
+  "file": "shots/pong-event5-three-actions.png",
+  "label": "Pong event 5 with three actions",
+  "where": "Event sheet",
+  "shows": "Add 1 to ScoreRight, Set text to ScoreRight, Set position to (640, 360)",
+  "version": "Construct 3 r4xx (browser, Dec 2026)",
+  "added": "2026-12-10",
+  "label_from": "rory-chat",
+  "used_in": [
+   "pong/"
+  ]
+ },
+ {
+  "file": "shots/pong-events-1-2.png",
+  "label": "Pong events 1 and 2 finished: the computer paddle follows the ball",
+  "where": "Event sheet",
+  "shows": "Y > Ball.Y + 10 -> Simulate Up; Y < Ball.Y - 10 -> Simulate Down",
+  "version": "Construct 3 r4xx (browser, Dec 2026)",
+  "added": "2026-12-10",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/pong-events-3-4.png",
+  "label": "Pong events 3 and 4 finished: the ball bounces off each paddle and speeds up",
+  "where": "Event sheet",
+  "shows": "On collision with PaddleLeft/PaddleRight -> Bounce off, Set Bullet speed to Ball.Bullet.Speed + 25",
+  "version": "Construct 3 r4xx (browser, Dec 2026)",
+  "added": "2026-12-10",
   "label_from": "rory-chat",
   "used_in": []
  },
@@ -1388,6 +1628,66 @@
   "added": "2026-12-08",
   "label_from": "rory-chat",
   "used_in": []
+ },
+ {
+  "file": "shots/pong-pick-ball.png",
+  "label": "Add condition window with a red box around Ball (looks blank because the ball is white)",
+  "where": "Add condition / Add action windows (middle of the screen, open from the grey Add event or Add action text)",
+  "shows": "Ball boxed",
+  "version": "Construct 3 r4xx (browser, Dec 2026)",
+  "added": "2026-12-10",
+  "label_from": "rory-chat",
+  "used_in": [
+   "pong/"
+  ]
+ },
+ {
+  "file": "shots/pong-pick-paddleright.png",
+  "label": "Add condition window with a red box around PaddleRight (looks blank because the paddle is white)",
+  "where": "Add condition / Add action windows (middle of the screen, open from the grey Add event or Add action text)",
+  "shows": "PaddleRight boxed",
+  "version": "Construct 3 r4xx (browser, Dec 2026)",
+  "added": "2026-12-10",
+  "label_from": "rory-chat",
+  "used_in": [
+   "pong/"
+  ]
+ },
+ {
+  "file": "shots/pong-set-angle-of-motion-20.png",
+  "label": "Set angle of motion window: 20 degrees serves the ball down and to the right",
+  "where": "Parameters for Bullet: Set angle of motion",
+  "shows": "Angle 20",
+  "version": "Construct 3 r4xx (browser, Dec 2026)",
+  "added": "2026-12-10",
+  "label_from": "rory-chat",
+  "used_in": [
+   "pong/"
+  ]
+ },
+ {
+  "file": "shots/pong-set-position-640-360.png",
+  "label": "Set position window: put the ball back in the middle of a 1280 x 720 layout",
+  "where": "Parameters for Ball: Set position",
+  "shows": "X 640, Y 360",
+  "version": "Construct 3 r4xx (browser, Dec 2026)",
+  "added": "2026-12-10",
+  "label_from": "rory-chat",
+  "used_in": [
+   "pong/"
+  ]
+ },
+ {
+  "file": "shots/pong-set-text-scoreright.png",
+  "label": "Set text window showing a variable name typed with no quote marks (dark blue = a variable)",
+  "where": "Parameters for TextRight: Set text",
+  "shows": "Text ScoreRight",
+  "version": "Construct 3 r4xx (browser, Dec 2026)",
+  "added": "2026-12-10",
+  "label_from": "rory-chat",
+  "used_in": [
+   "pong/"
+  ]
  },
  {
   "file": "shots/project-bar-added-keyboard.png",
@@ -1542,6 +1842,72 @@
   "used_in": []
  },
  {
+  "file": "shots/size-position-compare-x-y.png",
+  "label": "A sprite's conditions, Size & Position group: Compare X and Compare Y are here",
+  "where": "Add condition list, after picking a sprite",
+  "shows": "Compare height/width/X/Y/Z, Is on-screen, Is outside layout, Pick nearest/furthest",
+  "version": "Construct 3 r4xx (browser, Dec 2026)",
+  "added": "2026-12-10",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/size-position-pick-compare-x.png",
+  "label": "Size & Position conditions with a red box around Compare X",
+  "where": "Add condition list",
+  "shows": "Compare X boxed",
+  "version": "Construct 3 r4xx (browser, Dec 2026)",
+  "added": "2026-12-10",
+  "label_from": "rory-chat",
+  "used_in": [
+   "pong/"
+  ]
+ },
+ {
+  "file": "shots/size-position-pick-compare-y.png",
+  "label": "Size & Position conditions with a red box around Compare Y",
+  "where": "Add condition list",
+  "shows": "Compare Y boxed",
+  "version": "Construct 3 r4xx (browser, Dec 2026)",
+  "added": "2026-12-10",
+  "label_from": "rory-chat",
+  "used_in": [
+   "pong/"
+  ]
+ },
+ {
+  "file": "shots/sprite-actions-animations-set-speed-wrong.png",
+  "label": "A sprite's Animations group, with Set speed highlighted: this is the WRONG Set speed for a Bullet (that one is in the Bullet group)",
+  "where": "Add action list",
+  "shows": "Animations: Set animation, Set frame, Set speed, Start, Stop",
+  "version": "Construct 3 r4xx (browser, Dec 2026)",
+  "added": "2026-12-10",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/sprite-actions-pick-set-position.png",
+  "label": "Sprite actions with a red box around Set position",
+  "where": "Add action list",
+  "shows": "Set position boxed",
+  "version": "Construct 3 r4xx (browser, Dec 2026)",
+  "added": "2026-12-10",
+  "label_from": "rory-chat",
+  "used_in": [
+   "pong/"
+  ]
+ },
+ {
+  "file": "shots/sprite-actions-size-position.png",
+  "label": "A sprite's actions, Size & Position group: Set position is here",
+  "where": "Add action list, after picking a sprite",
+  "shows": "Move at angle, Set position, Set size, Set X, Set Y...",
+  "version": "Construct 3 r4xx (browser, Dec 2026)",
+  "added": "2026-12-10",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
   "file": "shots/start-page.png",
   "label": "Construct 3 start page: New and Open buttons, recent projects, Beginner's guide, Manual, Tutorials, Arcade and more",
   "where": "First screen at editor.construct.net",
@@ -1550,6 +1916,28 @@
   "added": "2026-12-08",
   "label_from": "rory-chat",
   "used_in": []
+ },
+ {
+  "file": "shots/system-actions-list.png",
+  "label": "System actions list; Add to is in the Global & local variables group",
+  "where": "Add System action window",
+  "shows": "Display, General, Global & local variables (Add to, Reset, Set value, Subtract from...)",
+  "version": "Construct 3 r4xx (browser, Dec 2026)",
+  "added": "2026-12-10",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/system-actions-pick-add-to.png",
+  "label": "System actions with a red box around Add to (Global & local variables group)",
+  "where": "Add System action window",
+  "shows": "Add to boxed",
+  "version": "Construct 3 r4xx (browser, Dec 2026)",
+  "added": "2026-12-10",
+  "label_from": "rory-chat",
+  "used_in": [
+   "pong/"
+  ]
  },
  {
   "file": "shots/system-conditions-else.png",
@@ -1568,6 +1956,28 @@
   "shows": "",
   "version": "Construct 3 (Nov 2026)",
   "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/text-actions-pick-set-text.png",
+  "label": "Text actions with a red box around Set text",
+  "where": "Add action list",
+  "shows": "Set text boxed",
+  "version": "Construct 3 r4xx (browser, Dec 2026)",
+  "added": "2026-12-10",
+  "label_from": "rory-chat",
+  "used_in": [
+   "pong/"
+  ]
+ },
+ {
+  "file": "shots/text-actions-text-group.png",
+  "label": "A Text object's actions, Text group: Set text is here",
+  "where": "Add action list, after picking a Text object",
+  "shows": "Append text, Set text, Typewriter text...",
+  "version": "Construct 3 r4xx (browser, Dec 2026)",
+  "added": "2026-12-10",
   "label_from": "rory-chat",
   "used_in": []
  },
