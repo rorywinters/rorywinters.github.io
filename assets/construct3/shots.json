@@ -1498,6 +1498,18 @@
   ]
  },
  {
+  "file": "shots/pong-compare-x-event6-greater-than-1280.png",
+  "label": "Parameters for Ball: Compare X, for event 6: Comparison Greater than and X co-ordinate 1280",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-10",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "pong/"
+  ]
+ },
+ {
   "file": "shots/pong-compare-y-event2-less-than.png",
   "label": "Compare Y window for PaddleRight, set up for Pong event 2",
   "where": "Parameters window, middle of the screen",
