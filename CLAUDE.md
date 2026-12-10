@@ -4,7 +4,7 @@ Rory's lessons are now split into TWO sites / phone apps. Both are GitHub Pages 
 
 | App | Address | Repo | Home page shows |
 |---|---|---|---|
-| **3D Game Design** (no "Sisler" in titles) (students) | https://rorywinters.github.io | `rorywinters/rorywinters.github.io` (this repo) | ONLY Scratch, Blender (card label "Blender 5.2", folder blender/), Blender 5.3 (folder blender5.3/), Construct 3, Piskel, Unreal Engine, Unity, Godot, Maya (Godot and Scratch added Dec 1, 2026 with Rory's OK; Maya added Dec 8, 2026 as a draft with Rory's OK, folder maya/, for the post-high students since studios use it; home page in three rows: Scratch, Construct 3, Piskel / Blender 5.2, Blender 5.3 and Maya / Unreal Engine, Unity, Godot — no "Grade 9" label) |
+| **3D Game Design** (no "Sisler" in titles) (students) | https://rorywinters.github.io | `rorywinters/rorywinters.github.io` (this repo) | ONLY Scratch, Blender (card label "Blender 5.2", folder blender/), Blender 5.3 (folder blender5.3/), Construct 3, Piskel, Unreal Engine, Unity, Godot, Maya (Godot and Scratch added Dec 1, 2026 with Rory's OK; Maya added Dec 8, 2026 with Rory's OK (draft label removed Dec 9, 2026), folder maya/, for the post-high students since studios use it; home page in three rows: Scratch, Construct 3, Piskel / Blender 5.2, Blender 5.3 and Maya / Unreal Engine, Unity, Godot — no "Grade 9" label) |
 | **Winters Innovative Solutions (WIS)** (Rory / company) | https://winters-innovative-solutions.github.io | `winters-innovative-solutions/winters-innovative-solutions.github.io` | Every section, plus a card to the Sisler page |
 
 ## Rules
