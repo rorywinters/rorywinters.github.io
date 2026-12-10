@@ -1576,6 +1576,18 @@
   "used_in": []
  },
  {
+  "file": "shots/pong-event1.png",
+  "label": "Event 1 finished: PaddleRight Y > Ball.Y + 10 on the left, Simulate 8Direction pressing Up on the right",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-10",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "pong/"
+  ]
+ },
+ {
   "file": "shots/pong-event5-add-1-to-scoreright.png",
   "label": "Pong event 5 with its first action",
   "where": "Event sheet",
