@@ -1,13 +1,13 @@
 ---
 title: Pong in Construct 3
 program: Construct 3
-blurb: Draw the sprites in Piskel, build the game in Construct 3, and play it on your phone.
+blurb: Draw the sprites in Piskel, build the game in Construct 3, and play it in the browser with the keyboard and mouse.
 ---
 A one-player Pong game: you control the left paddle and the computer controls the right one. The ball bounces off the walls and paddles, speeds up a little with every hit, and the score goes up when someone misses.
 
 ### About this lesson
 
-- **Learning objective:** We are learning to build a complete game with movement, collisions, scoring and touch controls.
+- **Learning objective:** We are learning to build a complete game with movement, collisions, scoring and mouse controls.
 - **Prior knowledge:** [Construct 3 Lesson 0: Jump and Fall](../construct3/platformer/) (layouts, behaviours, events) and [Piskel Lesson 0: Three Platforms](../piskel/lesson-00-three-platforms/) (drawing and saving PNGs in Piskel)
 
 ### Success criteria
@@ -18,7 +18,7 @@ A one-player Pong game: you control the left paddle and the computer controls th
 - I can make the ball move on its own and the paddle move with the arrow keys.
 - I can make the computer paddle follow the ball.
 - I can make the ball bounce off paddles, speed up and change the score.
-- I can play my game on my phone.
+- I can drag my paddle with the mouse in Preview.
 
 ### Key vocabulary
 
@@ -29,7 +29,8 @@ A one-player Pong game: you control the left paddle and the computer controls th
 | **Collision** | When two objects touch. An event can react to it, like bouncing the ball. |
 | **Global variable** | A number the whole game remembers, like each player's score. |
 | **Text object** | An object that shows words or numbers on screen. |
-| **Remote Preview** | Plays the game on another device, like your phone, from a link or QR code. |
+| **Touch** | An object that reads touches. With **Use mouse input** on, holding the mouse button counts as a touch. |
+| **Preview** | Plays the game in a new browser tab so you can test it. |
 
 ### Tools and notes
 
@@ -84,10 +85,10 @@ Part 6 · Bouncing, speed-up and scoring
 6C · Event 5 | Ball X < 0 → ScoreRight + 1 | Set text · 640, 360 · speed 400 | Set angle of motion 20
 6D · Event 6 | Ball X > 1280 → ScoreLeft + 1 | Set text · 640, 360 · speed 400 | Set angle of motion 160
 6E · Try it | Preview · miss on purpose | Score goes up · ball serves again
-Part 7 · Play it on a phone
+Part 7 · Drag the paddle with the mouse
 7A · Touch object | Insert Touch | Use mouse input on
 7B · Event 7 | Touch Is in touch | → PaddleLeft Set Y | clamp(Touch.Y, 64, 656)
-7C · Remote Preview | Preview ▾ → Remote preview | Scan the QR code on a phone | Save your work
+7C · Try it and save | Preview · hold the mouse button | Paddle follows, stops at walls | Save your work
 ```
 
 ## Part 1 · Draw the sprites in Piskel
@@ -522,9 +523,9 @@ Action 5 of 5: serve toward the computer.
 | The number counts up very fast and the ball never comes back | **Set position** (`640`, `360`) is missing from that event. |
 | ScoreRight isn't in the Variable list | It wasn't made, or it was made inside an event. At the top of the sheet you need **Global number ScoreRight = 0** (step 6A). |
 
-## Part 7 · Play it on a phone
+## Part 7 · Drag the paddle with the mouse
 
-One more event lets a finger drag the left paddle. Then Remote Preview opens the game on a phone.
+One more event lets you drag the left paddle by holding the mouse button. Everything is tested in the browser with **Preview** ![Preview button: a black play triangle](../assets/construct3/icon-preview.png).
 
 ### 7A · Touch object
 
@@ -533,6 +534,7 @@ One more event lets a finger drag the left paddle. Then Remote Preview opens the
 | Use mouse input | On |
 
 1. Go back to the **Layout 1** tab (middle of the screen). Double-click the layout, choose **Touch**, and click **Insert**.
+   ![Create new object type: Touch picked in the Input group](../assets/construct3/shots/create-new-object-type-touch.png)
 2. Click **Touch** under **Object types** in the Project Bar and turn **Use mouse input** on.
 
 > **What changed:** nothing appears on the layout, because Touch is not a picture. Check that **Touch** is now listed under **Object types**. Use mouse input lets you test touch with the mouse on the school computer.
@@ -546,17 +548,21 @@ One more event lets a finger drag the left paddle. Then Remote Preview opens the
 In words: while a finger is on the screen, the paddle moves to the finger's height. **clamp** keeps it between the walls (48 for half the paddle + 16 for the wall).
 
 1. On **Event sheet 1**, **Add event** → **Touch** → **Is in touch** → **Done**.
+   @hint ![Add condition: double-click Touch (the hand icon)](../assets/construct3/shots/pong-condition-pick-touch.png) > ![Touch group: double-click Is in touch](../assets/construct3/shots/touch-conditions-pick-is-in-touch.png)
 2. Grey **Add action** → **PaddleLeft** → **Set Y**. Type `clamp(Touch.Y, 64, 656)` and click **Done**.
+   @hint ![Add action: double-click PaddleLeft (the white paddle)](../assets/construct3/shots/pong-action-pick-paddleleft.png) > ![Size & Position: double-click Set Y](../assets/construct3/shots/size-position-pick-set-y.png)
 3. Click **Preview** ![Preview button: a black play triangle](../assets/construct3/icon-preview.png). Hold the left mouse button and move the mouse up and down. The paddle follows it and stops at the walls. The arrow keys still work too.
 
 > **Pick the right one:** use **Is in touch**, not **On touch start**. On touch start happens once, so the paddle would jump one time and then stop following.
 
-### 7C · Remote Preview on a phone
+### 7C · Try it
 
-1. Click the small arrow beside the **Preview** ![Preview button: a black play triangle](../assets/construct3/icon-preview.png) button and choose **Remote preview**. A window shows a link and a QR code.
-2. Scan the QR code with your phone's camera and open the link. The game opens in the phone's browser.
-3. Turn the phone sideways and drag the left paddle with your finger.
-4. The game stays on the phone only while Remote Preview is open on the computer. Close it when you are done.
+1. Click **Preview** ![Preview button: a black play triangle](../assets/construct3/icon-preview.png). Play a full game against the computer: drag the paddle with the mouse, or use the arrow keys.
+2. Close the preview tab when you are done.
+
+> **Remote Preview:** the small arrow beside Preview has a **Remote preview** choice. It needs a paid plan, so the free edition shows a **Free edition limit** window. Click **Cancel**. Everything in this lesson is tested with the normal Preview.
+>
+> ![Free edition limit: Remote Preview is not available in the Free Edition](../assets/construct3/shots/free-edition-remote-preview-limit.png)
 
 ### Save your work
 
@@ -567,4 +573,4 @@ In words: while a finger is on the screen, the paddle moves to the finger's heig
 - [ ] Touch is listed under Object types
 - [ ] The event sheet has events 1 to 7
 - [ ] In Preview, holding the mouse button and moving up and down drags the left paddle, and it stops at the walls
-- [ ] The game runs on your phone through Remote Preview, and your finger moves the paddle
+- [ ] You can play a full game in Preview with the mouse or the arrow keys

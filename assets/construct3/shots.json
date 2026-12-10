@@ -923,6 +923,16 @@
   "used_in": []
  },
  {
+  "file": "shots/create-new-object-type-input-media.png",
+  "label": "Create new object type input media",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-10",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
   "file": "shots/create-new-object-type-keyboard.png",
   "label": "Create new object type window, Input group: Gamepad, Keyboard (picked), Mouse, Touch",
   "where": "Double-click an empty part of the layout",
@@ -951,6 +961,18 @@
   "added": "2026-12-08",
   "label_from": "rory-chat",
   "used_in": []
+ },
+ {
+  "file": "shots/create-new-object-type-touch.png",
+  "label": "Create new object type touch",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-10",
+  "label_from": "file-name",
+  "used_in": [
+   "pong/"
+  ]
  },
  {
   "file": "shots/display-properties-trilinear.png",
@@ -1033,6 +1055,18 @@
   "added": "2026-12-08",
   "label_from": "rory-chat",
   "used_in": []
+ },
+ {
+  "file": "shots/free-edition-remote-preview-limit.png",
+  "label": "Free edition remote preview limit",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-10",
+  "label_from": "file-name",
+  "used_in": [
+   "pong/"
+  ]
  },
  {
   "file": "shots/import-frames-button.png",
@@ -1418,6 +1452,18 @@
   ]
  },
  {
+  "file": "shots/pong-action-pick-paddleleft.png",
+  "label": "Pong action pick paddleleft",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-10",
+  "label_from": "file-name",
+  "used_in": [
+   "pong/"
+  ]
+ },
+ {
   "file": "shots/pong-action-pick-system.png",
   "label": "Add action window with a red box around System (blue gear)",
   "where": "Add condition / Add action windows (middle of the screen, open from the grey Add event or Add action text)",
@@ -1529,6 +1575,18 @@
   "version": "Construct 3 r4xx (browser, Dec 2026)",
   "added": "2026-12-10",
   "label_from": "rory-chat",
+  "used_in": [
+   "pong/"
+  ]
+ },
+ {
+  "file": "shots/pong-condition-pick-touch.png",
+  "label": "Pong condition pick touch",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-10",
+  "label_from": "file-name",
   "used_in": [
    "pong/"
   ]
@@ -1682,6 +1740,16 @@
   ]
  },
  {
+  "file": "shots/pong-event7-touch-set-y-clamp-height.png",
+  "label": "Pong event7 touch set y clamp height",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-10",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
   "file": "shots/pong-events-1-2.png",
   "label": "Pong events 1 and 2 finished: the computer paddle follows the ball",
   "where": "Event sheet",
@@ -1709,6 +1777,16 @@
   "version": "Construct 3 (Nov 2026)",
   "added": "2026-12-08",
   "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/pong-layout-touch-in-project-bar.png",
+  "label": "Pong layout touch in project bar",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-10",
+  "label_from": "file-name",
   "used_in": []
  },
  {
@@ -1782,6 +1860,16 @@
   "used_in": [
    "pong/"
   ]
+ },
+ {
+  "file": "shots/pong-set-y-paddleleft-clamp-height.png",
+  "label": "Pong set y paddleleft clamp height",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-10",
+  "label_from": "file-name",
+  "used_in": []
  },
  {
   "file": "shots/project-bar-added-keyboard.png",
@@ -1970,6 +2058,18 @@
   ]
  },
  {
+  "file": "shots/size-position-pick-set-y.png",
+  "label": "Size position pick set y",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-10",
+  "label_from": "file-name",
+  "used_in": [
+   "pong/"
+  ]
+ },
+ {
   "file": "shots/sprite-actions-animations-set-speed-wrong.png",
   "label": "A sprite's Animations group, with Set speed highlighted: this is the WRONG Set speed for a Bullet (that one is in the Bullet group)",
   "where": "Add action list",
@@ -2084,6 +2184,18 @@
   "added": "2026-12-10",
   "label_from": "rory-chat",
   "used_in": []
+ },
+ {
+  "file": "shots/touch-conditions-pick-is-in-touch.png",
+  "label": "Touch conditions pick is in touch",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-10",
+  "label_from": "file-name",
+  "used_in": [
+   "pong/"
+  ]
  },
  {
   "file": "shots/zoom-pointer-status.png",
