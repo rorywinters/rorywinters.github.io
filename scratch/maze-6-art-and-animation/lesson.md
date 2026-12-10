@@ -144,7 +144,7 @@ Title screen | Paint a Title backdrop · Stage: wait until key space pressed
 
 ## Extra · Finished early?
 
-Optional. Paint a **Title** backdrop with your game's name. On the Stage flag script, switch to **Title**, then **wait until < key (space) pressed? >** ![wait until < >](../../assets/scratch/icon-block-wait-until.png), then switch to **Maze 1**. (The player will need to wait too; the Maze Game Extras lessons cover start screens properly.)
+Optional. Paint a **Title** backdrop with your game's name. On the Stage flag script, switch to **Title**, then **wait until < key (space) pressed? >** ![wait until < >](../../assets/scratch/icon-block-wait-until.png), then switch to **Maze 1**. (The player and minions would need to wait too; the [Easy or Hard](../mx-easy-hard/) extra shows how.)
 
 ## Troubleshooting
 
