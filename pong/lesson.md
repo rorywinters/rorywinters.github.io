@@ -488,6 +488,7 @@ Action 3 of 5: put the ball back in the centre.
 23. Grey **Add action** → double-click **Ball** → double-click **Set position** (in the **Size & Position** group). Type `640` in **X** and `360` in **Y**. Click **Done**.
    @hint ![Add action: double-click Ball (it looks blank, its picture is white)](../assets/construct3/shots/pong-action-pick-ball.png) > ![Size & Position: double-click Set position](../assets/construct3/shots/sprite-actions-pick-set-position.png)
    ![Parameters for Ball: Set position: X 640, Y 360](../assets/construct3/shots/pong-set-position-640-360.png)
+   ![Event 6 with three actions: Add 1 to ScoreLeft, Set text to ScoreLeft, Set position to (640, 360)](../assets/construct3/shots/pong-event6-three-actions.png)
 
 Action 4 of 5: back to the starting speed.
 
