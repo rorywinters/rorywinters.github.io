@@ -458,9 +458,7 @@ Action 5 of 5: serve toward your opponent.
 
 ### 6D · Event 6: the ball goes off the right edge
 
-| Event | Condition | Actions |
-| --- | --- | --- |
-| 6 | **Ball** → Compare X → **Greater than** → `1280` | 1. **System** ![System icon: a blue gear](../assets/construct3/icon-system.png) → Add to → **ScoreLeft**, `1`<br>2. **TextLeft** → Set text → **ScoreLeft**<br>3. **Ball** → Set position → `640`, `360`<br>4. **Ball** → Bullet → Set speed → `400`<br>5. **Ball** → Bullet → Set angle of motion → `160` |
+@figure+ ../assets/construct3/shots/pong-event6-five-actions.png Event 6 when it's finished: **Ball X > 1280** on the left, five actions on the right. It's event 5 with **ScoreLeft**, **TextLeft** and angle **160**.
 
 17. Click **Add event** at the bottom of the sheet, below event 5. Double-click **Ball**, then double-click **Compare X** (in the **Size & Position** group).
    @hint ![Add condition: double-click Ball (the small square with a dot)](../assets/construct3/shots/pong-pick-ball.png) > ![Size & Position: double-click Compare X](../assets/construct3/shots/size-position-pick-compare-x.png)
@@ -499,7 +497,7 @@ Action 5 of 5: serve toward the computer.
 
 25. Grey **Add action** → double-click **Ball** → double-click **Set angle of motion** in the **Bullet** ![Bullet behaviour icon: an orange bullet](../assets/construct3/icon-bullet.png) group. Type `160` and click **Done**.
    @hint ![Add action: double-click Ball (it looks blank, its picture is white)](../assets/construct3/shots/pong-action-pick-ball.png) > ![Bullet group: double-click Set angle of motion](../assets/construct3/shots/bullet-actions-pick-set-angle-of-motion.png)
-26. Check event 6 against the table.
+26. Check event 6 against the picture at the top of 6D.
 
 ### 6E · Try it
 

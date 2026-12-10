@@ -1648,6 +1648,16 @@
   ]
  },
  {
+  "file": "shots/pong-event6-five-actions.png",
+  "label": "Pong event6 five actions",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-10",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
   "file": "shots/pong-event6-three-actions.png",
   "label": "Event 6 with three actions: Add 1 to ScoreLeft, Set text to ScoreLeft, Set position to (640, 360)",
   "where": "",
