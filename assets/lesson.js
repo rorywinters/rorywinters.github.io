@@ -56,6 +56,23 @@
   if (ct) ct.addEventListener('click', function () { saved = {}; boxes.forEach(function (b) { b.checked = false; }); try { localStorage.removeItem(KEY); } catch (e) {} update(); });
   update();
 
+  // Dec 10, 2026 (Rory: "as the skill or script instructs, if not one make one"): typed text in code style
+  // (names, values, expressions like Ball.Y + 10) is click-to-copy too, so students paste it with Ctrl+V.
+  // Runs after the colour-code block below, which turns colour codes into .hex first.
+  setTimeout(function () {
+    Array.prototype.forEach.call(document.querySelectorAll('code'), function (el) {
+      if (el.closest('pre, .brief, label, a, .hex, .copy')) return;
+      var s = el.textContent;
+      if (!s.trim()) return;
+      el.classList.add('copy'); el.title = 'Click to copy ' + s;
+      el.addEventListener('click', function () {
+        function done() { el.classList.add('copied'); clearTimeout(el._t); el._t = setTimeout(function () { el.classList.remove('copied'); }, 1500); }
+        if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(s).then(done, done); }
+        else { var ta = document.createElement('textarea'); ta.value = s; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} ta.remove(); done(); }
+      });
+    });
+  }, 0);
+
   // Colour codes (#RRGGBB in bold): click to copy, with a small colour chip.
   Array.prototype.forEach.call(document.querySelectorAll('b, strong, code'), function (el) {
     var s = el.textContent.trim();

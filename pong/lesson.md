@@ -76,11 +76,11 @@ Part 4 · Make things move
 4C · Left paddle | 8 Direction · Max speed 400 | Accel 2000 · Decel 2000 | Up & down · Default controls on
 Part 5 · The computer paddle
 5A · Right paddle | 8 Direction · Max speed 250 | Up & down · Accel/Decel 2000 | Default controls off
-5B · Event 1 | PaddleRight Compare Y | Greater than Ball. Y + 10 | → Simulate control Up
-5B · Event 2 | PaddleRight Compare Y | Less than Ball. Y - 10 | → Simulate control Down
+5B · Event 1 | PaddleRight Compare Y | Greater than Ball.Y + 10 | → Simulate control Up
+5B · Event 2 | PaddleRight Compare Y | Less than Ball.Y - 10 | → Simulate control Down
 Part 6 · Bouncing, speed-up and scoring
 6A · Global variables | ScoreLeft, ScoreRight | Number · Initial value 0
-6B · Events 3–4 | Ball On collision → paddle | → Bounce off object (paddle) | → Set speed Ball. Bullet. Speed + 25
+6B · Events 3–4 | Ball On collision → paddle | → Bounce off object (paddle) | → Set speed Ball.Bullet.Speed + 25
 6C · Events 5–6 | Ball X < 0 → ScoreRight + 1 | Ball X > 1280 → ScoreLeft + 1 | Set text · 640, 360 · speed 400 | Set angle of motion 20 / 160
 Part 7 · Play it on a phone
 7A · Touch object | Insert Touch | Use mouse input on
@@ -333,25 +333,25 @@ The right paddle chases the ball, but its top speed is lower than the ball's, so
 
 | Event | Condition (left side) | Action (right side) |
 | --- | --- | --- |
-| 1 | **PaddleRight** → Compare Y → **Greater than** → **Ball. Y + 10** | **PaddleRight** → 8 Direction → Simulate control → **Up** |
-| 2 | **PaddleRight** → Compare Y → **Less than** → **Ball. Y - 10** | **PaddleRight** → 8 Direction → Simulate control → **Down** |
+| 1 | **PaddleRight** → Compare Y → **Greater than** → `Ball.Y + 10` | **PaddleRight** → 8 Direction → Simulate control → **Up** |
+| 2 | **PaddleRight** → Compare Y → **Less than** → `Ball.Y - 10` | **PaddleRight** → 8 Direction → Simulate control → **Down** |
 
 In words: if the paddle is below the ball, move up. If it is above the ball, move down. The 10 gives it a small dead zone so it doesn't shake.
 
 Each event is one row with two halves: the **condition** on the left says *when*, and the **action** on the right says *what happens*.
 
-1. Click the **Event sheet 1** tab at the top.
-2. Click **Add event**. Double-click **PaddleRight**, then double-click **Compare Y**.
-3. Set **Comparison** to **Greater than**, type **Ball. Y + 10** in **Y co-ordinate**, and click **Done**. The condition appears on the left of the event.
+1. Click the **Event sheet 1** ![Event sheet icon](../assets/construct3/icon-event-sheet.png) tab, along the top of the middle area (beside **Layout 1** ![Layout icon: a green window](../assets/construct3/icon-layout.png)).
+2. Click the faint grey **Add event** text at the bottom-left of the event sheet. Double-click **PaddleRight** ![Sprite icon: a teal pixel alien](../assets/construct3/icon-sprite.png), then double-click **Compare Y** (in the **Size & Position** group).
+3. Set **Comparison** to **Greater than**, type `Ball.Y + 10` in **Y co-ordinate**, and click **Done**. The condition appears on the left of the event.
 4. On the same event row, find the faint grey **Add action** text in the middle of the row. It looks greyed out, but it works. (Not **Add event** underneath.) Click it. Double-click **PaddleRight**; the window title should say **Add 'PaddleRight' action**. Double-click **Simulate control** in the **8Direction** group. Choose **Up** and click **Done**. The action appears on the right.
-5. Add **event 2** as a new row: click **Add event** at the bottom of the sheet, below event 1. (Not the grey **Add action** under event 1's action, which would add a second action to event 1, and not **Add...**.) Then do it the same way, with **Less than**, **Ball. Y - 10** and **Down**.
+5. Add **event 2** as a new row: click **Add event** at the bottom of the sheet, below event 1. (Not the grey **Add action** under event 1's action, which would add a second action to event 1, and not **Add...**.) Then do it the same way, with **Less than**, `Ball.Y - 10` and **Down**.
 6. Click **Preview** ![Preview button: a black play triangle](../assets/construct3/icon-preview.png). The right paddle now follows the ball up and down.
 
 > **Events remaining box:** after your first event, a blue box may appear saying how many events you have left. It has no close button. **Do not click Purchase a plan.** Click the **Add event** link on the event sheet and the box goes away. You can keep working as normal.
 >
 > ![The events remaining box, with only a Purchase a plan link and no close button](shots/remaining.png)
 
-> **Pick the right one:** if the window title says **Add 'PaddleRight' condition**, you are in the conditions list. Simulate control is an action: click **Cancel** and use the grey **Add action** instead. Use **Simulate control** from the **8Direction** group, not **Set Y**, which teleports the paddle so it can't be beaten. In the Y field, type **Ball. Y** with a capital B and a dot.
+> **Pick the right one:** if the window title says **Add 'PaddleRight' condition**, you are in the conditions list. Simulate control is an action: click **Cancel** and use the grey **Add action** instead. Use **Simulate control** from the **8Direction** group, not **Set Y**, which teleports the paddle so it can't be beaten. In the Y field, type `Ball.Y` with a capital B and a dot, and no space.
 
 - [ ] The event sheet shows events 1 and 2, each with a condition on the left and an action on the right
 - [ ] In Preview the right paddle follows the ball, a little slower than the ball moves
@@ -376,18 +376,18 @@ The ball bounces off each paddle and gets a little faster every hit. When it lea
 
 | Event | Condition | Actions |
 | --- | --- | --- |
-| 3 | **Ball** → On collision with another object → **PaddleLeft** | **Ball** → Bullet → Bounce off object → **PaddleLeft** · **Ball** → Bullet → Set speed → **Ball. Bullet. Speed + 25** |
-| 4 | **Ball** → On collision with another object → **PaddleRight** | **Ball** → Bullet → Bounce off object → **PaddleRight** · **Ball** → Bullet → Set speed → **Ball. Bullet. Speed + 25** |
+| 3 | **Ball** → On collision with another object → **PaddleLeft** | **Ball** → Bullet → Bounce off object → **PaddleLeft** · **Ball** → Bullet → Set speed → `Ball.Bullet.Speed + 25` |
+| 4 | **Ball** → On collision with another object → **PaddleRight** | **Ball** → Bullet → Bounce off object → **PaddleRight** · **Ball** → Bullet → Set speed → `Ball.Bullet.Speed + 25` |
 
 1. **Add event** → **Ball** → **On collision with another object**. Pick **PaddleLeft** and click **Done**.
 2. **Add action** → **Ball** → **Bounce off object** (Bullet group) → **PaddleLeft** → **Done**.
-3. **Add action** again → **Ball** → **Set speed** (Bullet group). Type **Ball. Bullet. Speed + 25** and click **Done**. The event now has two actions.
+3. **Add action** again → **Ball** → **Set speed** (Bullet group). Type `Ball.Bullet.Speed + 25` and click **Done**. The event now has two actions.
 4. Make **event 4** the same way with **PaddleRight**.
 5. Click **Preview** ![Preview button: a black play triangle](../assets/construct3/icon-preview.png). The ball bounces off both paddles, and each rally gets faster.
 
 Check your event sheet. Events 3 and 4 both start with **Ball** on the left.
 
-![Event sheet with events 1 to 4: the computer paddle events and the two Ball collision events](shots/events.png)
+![Event sheet with events 1 to 4: the computer paddle events and the two Ball collision events](../assets/construct3/shots/pong-event-sheet-events-1-to-4.png)
 
 > **Pick the right one:** there are two Set speed actions. Use the one in the **Bullet** group. **Bounce off object** is also in the Bullet group, under Ball, not under the paddles. Both collision conditions must start with **Ball**. "PaddleRight → On collision with PaddleRight" never happens, so the ball goes straight through.
 
