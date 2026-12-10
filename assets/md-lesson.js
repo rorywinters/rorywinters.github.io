@@ -302,12 +302,13 @@
       });
     });
     // Screenshot buttons that follow each other share one row (Rory, Dec 4, 2026).
-    Array.prototype.forEach.call(root.querySelectorAll('details.shot'), function (d) {
+    // Dec 10, 2026 (Rory: "it can be on the same line as the instruction"): Hint buttons stay inline at the end of their step, not in a row.
+    Array.prototype.forEach.call(root.querySelectorAll('details.shot:not(.hint)'), function (d) {
       if (d.parentNode.classList.contains('shotrow')) return;
       var row = document.createElement('div'); row.className = 'shotrow';
       d.parentNode.insertBefore(row, d);
       var n = d;
-      while (n && n.nodeType === 1 && n.matches('details.shot')) { var next = n.nextSibling; while (next && next.nodeType === 3 && !next.textContent.trim()) next = next.nextSibling; row.appendChild(n); n = next; }
+      while (n && n.nodeType === 1 && n.matches('details.shot:not(.hint)')) { var next = n.nextSibling; while (next && next.nodeType === 3 && !next.textContent.trim()) next = next.nextSibling; row.appendChild(n); n = next; }
     });
     Array.prototype.forEach.call(root.querySelectorAll('.bv[data-copy]'), function (v) {
       v.addEventListener('click', function () {

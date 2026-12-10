@@ -188,3 +188,7 @@ details.shot.hint > summary::before { content: '💡 '; }
 .hflow figcaption { font-size: 14px; color: var(--quiet); margin-top: 4px; }
 .hflow figcaption b { display: inline-block; min-width: 1.4em; text-align: center; border-radius: 99px; background: #e0b84a; color: #fff; margin-right: 4px; }
 .harrow { font-size: 28px; color: #c9302c; flex: 0 0 auto; }
+/* Hint on the same line as its instruction (Dec 10, 2026): closed it sits at the end of the step's text; open, the pictures drop below */
+li > details.shot.hint { display: inline; margin: 0 0 0 6px; }
+li > details.shot.hint > summary { margin: 0; vertical-align: baseline; }
+li > details.shot.hint[open] > .hflow { margin: 8px 0 6px; }
