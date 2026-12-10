@@ -61,13 +61,14 @@
     return html + '</div>';
   }
 
-  // Dec 10, 2026 (Rory: "Part 6 is really long, lets create subsections and start with them collapsed ... 6A, 6B, 6C"):
-  // a LONG part (60+ non-blank lines) with 2+ coded subsections ("### 6A · ...") shows each subsection as its own closed bar.
+  // Script 24 — folded subsections (Rory, Dec 10, 2026: "Part 6 is really long, lets create subsections and start with them
+  // collapsed ... 6A, 6B, 6C"; then "The sections are great. Make it a script for the whole site").
+  // Every part with 2+ coded subsections ("### 6A · ...") shows each subsection as its own closed bar, on every lesson.
   // Text before the first subsection, and the part's last checkpoint list with anything after it, stay outside the bars.
   function partBody(lines) {
     var heads = [], filled = 0;
     lines.forEach(function (l, k) { if (l.trim()) filled++; if (/^### \d+[A-Z]\b/.test(l)) heads.push(k); });
-    if (heads.length < 2 || filled < 60) return blocks(lines);
+    if (heads.length < 2) return blocks(lines);
     var last = heads[heads.length - 1], end = lines.length, k = lines.length - 1;
     while (k > last && !/^\s*- \[ \]/.test(lines[k])) k--;
     if (k > last) { while (k > last && /^\s*- \[ \]/.test(lines[k - 1])) k--; end = k; }
