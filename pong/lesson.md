@@ -343,6 +343,7 @@ Each event is one row with two halves: the **condition** on the left says *when*
 1. Click the **Event sheet 1** ![Event sheet icon](../assets/construct3/icon-event-sheet.png) tab, along the top of the middle area (beside **Layout 1** ![Layout icon: a green window](../assets/construct3/icon-layout.png)).
 2. Click the faint grey **Add event** text at the bottom-left of the event sheet. The **Add condition** window opens. Double-click **PaddleRight**. The paddles and the ball show their own white pictures here, so on the white window they look like a blank space above the name. Then double-click **Compare Y** (in the **Size & Position** group).
    ![The Add condition window: System (a blue gear), Ball, PaddleLeft, PaddleRight, TextLeft, TextRight and the walls. The ball and paddles look blank because their pictures are white](../assets/construct3/shots/pong-add-condition-pick-object.png)
+   ![The Size & Position group of a sprite's conditions: Compare height, Compare width, Compare X, Compare Y, Compare Z, Is on-screen, Is outside layout, Pick nearest/furthest](../assets/construct3/shots/size-position-compare-x-y.png)
 3. Set **Comparison** to **Greater than**, type `Ball.Y + 10` in **Y co-ordinate**, and click **Done**. The condition appears on the left of the event.
 4. On the same event row, find the faint grey **Add action** text in the middle of the row. It looks greyed out, but it works. (Not **Add event** underneath.) Click it. Double-click **PaddleRight**; the window title should say **Add 'PaddleRight' action**. Double-click **Simulate control** in the **8Direction** group. Choose **Up** and click **Done**. The action appears on the right.
 5. Add **event 2** as a new row: click **Add event** at the bottom of the sheet, below event 1. (Not the grey **Add action** under event 1's action, which would add a second action to event 1, and not **Add...**.) Then do it the same way, with **Less than**, `Ball.Y - 10` and **Down**.
@@ -411,8 +412,9 @@ Each event has **one condition** and **five actions**. Take them one at a time. 
 Work on the **Event Sheet 1** tab ![Event sheet icon](../assets/construct3/icon-event-sheet.png) (middle of the screen).
 
 1. Click **Add event** at the bottom of the sheet, below event 4. (Not the grey **Add action**, which would add to event 4.) The **Add condition** window opens.
-2. Double-click **Ball**. Double-click **Compare X**.
+2. Double-click **Ball**. Double-click **Compare X** (in the **Size & Position** group).
    ![The Add condition window: pick Ball (it looks like a small blank square because the ball is white)](../assets/construct3/shots/pong-add-condition-pick-object.png)
+   ![The Size & Position group of a sprite's conditions: Compare height, Compare width, Compare X, Compare Y, Compare Z, Is on-screen, Is outside layout, Pick nearest/furthest](../assets/construct3/shots/size-position-compare-x-y.png)
 3. Set **Comparison** to **Less than**. In the **X** box type `0`. Click **Done**. Event 5 appears with **Ball X < 0** on the left.
 
 Action 1 of 5: add 1 to the computer's score.
