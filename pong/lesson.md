@@ -466,6 +466,7 @@ Action 5 of 5: serve toward your opponent.
    @hint ![Add condition: double-click Ball (the small square with a dot)](../assets/construct3/shots/pong-pick-ball.png) > ![Size & Position: double-click Compare X](../assets/construct3/shots/size-position-pick-compare-x.png)
 18. Set **Comparison** to **Greater than**. In the **X co-ordinate** box type `1280`. Click **Done**. Event 6 shows **Ball X > 1280**.
    ![Parameters for Ball: Compare X, for event 6: Comparison Greater than and X co-ordinate 1280](../assets/construct3/shots/pong-compare-x-event6-greater-than-1280.png)
+   ![Event 6 so far: Ball X > 1280 on the left, the grey Add action text on the right](../assets/construct3/shots/pong-event6-condition-only.png)
 
 Action 1 of 5: add 1 to your score.
 

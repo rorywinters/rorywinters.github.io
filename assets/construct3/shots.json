@@ -1612,6 +1612,18 @@
   ]
  },
  {
+  "file": "shots/pong-event6-condition-only.png",
+  "label": "Event 6 so far: Ball X > 1280 on the left, the grey Add action text on the right",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-10",
+  "label_from": "lesson-alt",
+  "used_in": [
+   "pong/"
+  ]
+ },
+ {
   "file": "shots/pong-events-1-2.png",
   "label": "Pong events 1 and 2 finished: the computer paddle follows the ball",
   "where": "Event sheet",
