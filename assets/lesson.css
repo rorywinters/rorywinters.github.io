@@ -178,3 +178,13 @@ ul.chapters a:hover { background: #a02420; }
 /* Click-to-copy typed text (Dec 10, 2026): any `code` students type, outside .brief, labels and links */
 code.copy{cursor:pointer;border-bottom:1px dashed currentColor}
 code.copy.copied::after{content:" \2713  copied";color:#2a8a2a;font-weight:normal;font-family:system-ui,sans-serif;font-size:.85em}
+
+/* Hint button: a closed pick-by-pick picture flow (Dec 10, 2026, skill lesson-select-flow-hints) */
+details.shot.hint > summary { background: #fff7d6; border-color: #e0b84a; color: #5a4300; font-weight: 600; }
+details.shot.hint > summary::before { content: '💡 '; }
+.hflow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.hflow figure.hstep { margin: 0; flex: 1 1 220px; max-width: 420px; }
+.hflow figure.hstep img { width: 100%; }
+.hflow figcaption { font-size: 14px; color: var(--quiet); margin-top: 4px; }
+.hflow figcaption b { display: inline-block; min-width: 1.4em; text-align: center; border-radius: 99px; background: #e0b84a; color: #fff; margin-right: 4px; }
+.harrow { font-size: 28px; color: #c9302c; flex: 0 0 auto; }

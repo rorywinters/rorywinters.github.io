@@ -153,6 +153,11 @@
       var l = lines[i], m = l.match(/^(\s*)(\d+\.|-)\s+(.*)$/);
       if (!m) {
         if (l.trim() && l.match(/^\s*/)[0].length > indent) {
+          // Dec 10, 2026 (Rory: "add graphics to help select flow ... have the hint closed and it opens with a Left Click ... labelled Hint"):
+          // "   @hint ![Caption 1](a.png) > ![Caption 2](b.png)" under a step makes one closed Hint button holding the pick-by-pick pictures, numbered, with arrows between.
+          if (/^@hint\s/.test(l.trim())) { var hp = [], hre = /!\[([^\]]*)\]\(([^)]+)\)/g, hm;
+            while ((hm = hre.exec(l)) !== null) hp.push('<figure class="hstep"><img src="' + hm[2] + '" alt="' + esc(hm[1]) + '" loading="lazy"><figcaption><b>' + (hp.length + 1) + '</b> ' + inline(hm[1]) + '</figcaption></figure>');
+            html = html.replace(/<\/li>$/, '') + '<details class="shot hint"><summary>Hint</summary><div class="hflow">' + hp.join('<span class="harrow" aria-hidden="true">➜</span>') + '</div></details></li>'; i++; continue; }
           // A screenshot indented under a step sits right inside that step, as a small button (Rory, Dec 4, 2026).
           var sim = l.trim().match(/^!\[([^\]]*)\]\(([^)]+)\)$/) || l.trim().match(/^@figure\s+(\S+)\s*(.*)$/);
           if (sim) { var ssrc = /^!/.test(l.trim()) ? sim[2] : sim[1], salt = /^!/.test(l.trim()) ? sim[1] : sim[2];
