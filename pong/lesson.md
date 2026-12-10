@@ -431,6 +431,7 @@ Action 2 of 5: show the new score.
    @hint ![Add action: double-click TextRight](../assets/construct3/shots/pong-action-pick-textright.png) > ![Text group: double-click Set text](../assets/construct3/shots/text-actions-pick-set-text.png)
 8. Double-click **Set text** (in the **Text** group).
 9. In the **Text** box type `ScoreRight` (no quote marks, so it shows the number, not the word). Click **Done**. Event 5 now has a second action: **TextRight: Set text to ScoreRight**.
+   ![Parameters for TextRight: Set text: Text ScoreRight, in dark blue with no quote marks](../assets/construct3/shots/pong-set-text-scoreright.png)
 
 **Quick test:** click **Preview** ![Preview button: a black play triangle](../assets/construct3/icon-preview.png) and miss the ball on purpose. When it goes off the left edge, the right-hand 0 starts counting up very fast (1, 2, 3...). That's right for now: the ball stays off the screen, so event 5 keeps adding 1. Action 3 brings the ball back, which stops it. Close the preview tab.
 
@@ -440,9 +441,10 @@ Action 2 of 5: show the new score.
 
 Action 3 of 5: put the ball back in the centre.
 
-10. Grey **Add action** → double-click **Ball** → double-click **Set position**.
-   @hint ![Add action: double-click Ball (it looks blank, its picture is white)](../assets/construct3/shots/pong-action-pick-ball.png)
+10. Grey **Add action** → double-click **Ball** → double-click **Set position** (in the **Size & Position** group).
+   @hint ![Add action: double-click Ball (it looks blank, its picture is white)](../assets/construct3/shots/pong-action-pick-ball.png) > ![Size & Position: double-click Set position](../assets/construct3/shots/sprite-actions-pick-set-position.png)
 11. Type `640` in **X** and `360` in **Y**. Click **Done**.
+   ![Parameters for Ball: Set position: X 640, Y 360](../assets/construct3/shots/pong-set-position-640-360.png)
 
 Action 4 of 5: back to the starting speed.
 
@@ -477,8 +479,9 @@ Action 2 of 5: show the new score.
 
 Action 3 of 5: put the ball back in the centre.
 
-23. Grey **Add action** → double-click **Ball** → double-click **Set position**. Type `640` in **X** and `360` in **Y**. Click **Done**.
-   @hint ![Add action: double-click Ball (it looks blank, its picture is white)](../assets/construct3/shots/pong-action-pick-ball.png)
+23. Grey **Add action** → double-click **Ball** → double-click **Set position** (in the **Size & Position** group). Type `640` in **X** and `360` in **Y**. Click **Done**.
+   @hint ![Add action: double-click Ball (it looks blank, its picture is white)](../assets/construct3/shots/pong-action-pick-ball.png) > ![Size & Position: double-click Set position](../assets/construct3/shots/sprite-actions-pick-set-position.png)
+   ![Parameters for Ball: Set position: X 640, Y 360](../assets/construct3/shots/pong-set-position-640-360.png)
 
 Action 4 of 5: back to the starting speed.
 
