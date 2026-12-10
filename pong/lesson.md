@@ -84,7 +84,7 @@ Part 6 · Bouncing, speed-up and scoring
 6C · Events 5–6 | Ball X < 0 → ScoreRight + 1 | Ball X > 1280 → ScoreLeft + 1 | Set text · 640, 360 · speed 400 | Set angle of motion 20 / 160
 Part 7 · Play it on a phone
 7A · Touch object | Insert Touch | Use mouse input on
-7B · Event 7 | Touch Is in touch | → PaddleLeft Set Y | clamp(Touch. Y, 64, 656)
+7B · Event 7 | Touch Is in touch | → PaddleLeft Set Y | clamp(Touch.Y, 64, 656)
 7C · Remote Preview | Preview ▾ → Remote preview | Scan the QR code on a phone | Save your work
 ```
 
@@ -419,12 +419,14 @@ Work on the **Event Sheet 1** tab ![Event sheet icon](../assets/construct3/icon-
 Action 1 of 5: add 1 to the computer's score.
 
 4. On event 5, click the faint grey **Add action**. Double-click **System** ![System icon: a blue gear](../assets/construct3/icon-system.png).
+   @hint ![Add action: double-click System (the blue gear)](../assets/construct3/shots/pong-action-pick-system.png) > ![Global & local variables: double-click Add to](../assets/construct3/shots/system-actions-pick-add-to.png)
 5. Double-click **Add to** (in the **Global & local variables** group).
 6. Set **Variable** to **ScoreRight**. In **Value** type `1`. Click **Done**. Event 5 now reads **Add 1 to ScoreRight**.
 
 Action 2 of 5: show the new score.
 
 7. Click the grey **Add action** on event 5 again. Double-click **TextRight**.
+   @hint ![Add action: double-click TextRight](../assets/construct3/shots/pong-action-pick-textright.png)
 8. Double-click **Set text**.
 9. In the **Text** box type `ScoreRight` (no quote marks, so it shows the number, not the word). Click **Done**. Event 5 now has a second action: **TextRight: Set text to ScoreRight**.
 
@@ -437,16 +439,19 @@ Action 2 of 5: show the new score.
 Action 3 of 5: put the ball back in the centre.
 
 10. Grey **Add action** → double-click **Ball** → double-click **Set position**.
+   @hint ![Add action: double-click Ball (it looks blank, its picture is white)](../assets/construct3/shots/pong-action-pick-ball.png)
 11. Type `640` in **X** and `360` in **Y**. Click **Done**.
 
 Action 4 of 5: back to the starting speed.
 
 12. Grey **Add action** → double-click **Ball** → double-click **Set speed** in the **Bullet** ![Bullet behaviour icon: an orange bullet](../assets/construct3/icon-bullet.png) group (not the other Set speed).
+   @hint ![Add action: double-click Ball (it looks blank, its picture is white)](../assets/construct3/shots/pong-action-pick-ball.png)
 13. Type `400` and click **Done**.
 
 Action 5 of 5: serve toward your opponent.
 
 14. Grey **Add action** → double-click **Ball** → double-click **Set angle of motion** in the **Bullet** ![Bullet behaviour icon: an orange bullet](../assets/construct3/icon-bullet.png) group.
+   @hint ![Add action: double-click Ball (it looks blank, its picture is white)](../assets/construct3/shots/pong-action-pick-ball.png)
 15. Type `20` and click **Done**.
 16. Check event 5 against the table: one condition on the left, five actions on the right, in the same order.
 
@@ -459,24 +464,29 @@ Action 5 of 5: serve toward your opponent.
 Action 1 of 5: add 1 to your score.
 
 19. On event 6, click the grey **Add action**. Double-click **System** ![System icon: a blue gear](../assets/construct3/icon-system.png), then double-click **Add to**.
+   @hint ![Add action: double-click System (the blue gear)](../assets/construct3/shots/pong-action-pick-system.png) > ![Global & local variables: double-click Add to](../assets/construct3/shots/system-actions-pick-add-to.png)
 20. Set **Variable** to **ScoreLeft**. In **Value** type `1`. Click **Done**.
 
 Action 2 of 5: show the new score.
 
 21. Click the grey **Add action** on event 6 again. Double-click **TextLeft**, then double-click **Set text**.
+   @hint ![Add action: double-click TextLeft](../assets/construct3/shots/pong-action-pick-textleft.png)
 22. In the **Text** box type `ScoreLeft` (no quote marks). Click **Done**. Event 6 now has a second action: **TextLeft: Set text to ScoreLeft**.
 
 Action 3 of 5: put the ball back in the centre.
 
 23. Grey **Add action** → double-click **Ball** → double-click **Set position**. Type `640` in **X** and `360` in **Y**. Click **Done**.
+   @hint ![Add action: double-click Ball (it looks blank, its picture is white)](../assets/construct3/shots/pong-action-pick-ball.png)
 
 Action 4 of 5: back to the starting speed.
 
 24. Grey **Add action** → double-click **Ball** → double-click **Set speed** in the **Bullet** ![Bullet behaviour icon: an orange bullet](../assets/construct3/icon-bullet.png) group. Type `400` and click **Done**.
+   @hint ![Add action: double-click Ball (it looks blank, its picture is white)](../assets/construct3/shots/pong-action-pick-ball.png)
 
 Action 5 of 5: serve toward the computer.
 
 25. Grey **Add action** → double-click **Ball** → double-click **Set angle of motion** in the **Bullet** ![Bullet behaviour icon: an orange bullet](../assets/construct3/icon-bullet.png) group. Type `160` and click **Done**.
+   @hint ![Add action: double-click Ball (it looks blank, its picture is white)](../assets/construct3/shots/pong-action-pick-ball.png)
 26. Check event 6 against the table.
 
 **Try it**
@@ -520,12 +530,12 @@ One more event lets a finger drag the left paddle. Then Remote Preview opens the
 
 | Event | Condition | Action |
 | --- | --- | --- |
-| 7 | **Touch** → Is in touch | **PaddleLeft** → Set Y → **clamp(Touch. Y, 64, 656)** |
+| 7 | **Touch** → Is in touch | **PaddleLeft** → Set Y → `clamp(Touch.Y, 64, 656)` |
 
 In words: while a finger is on the screen, the paddle moves to the finger's height. **clamp** keeps it between the walls (48 for half the paddle + 16 for the wall).
 
 1. On **Event sheet 1**, **Add event** → **Touch** → **Is in touch** → **Done**.
-2. Grey **Add action** → **PaddleLeft** → **Set Y**. Type **clamp(Touch. Y, 64, 656)** and click **Done**.
+2. Grey **Add action** → **PaddleLeft** → **Set Y**. Type `clamp(Touch.Y, 64, 656)` and click **Done**.
 3. Click **Preview** ![Preview button: a black play triangle](../assets/construct3/icon-preview.png). Hold the left mouse button and move the mouse up and down. The paddle follows it and stops at the walls. The arrow keys still work too.
 
 > **Pick the right one:** use **Is in touch**, not **On touch start**. On touch start happens once, so the paddle would jump one time and then stop following.
