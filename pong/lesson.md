@@ -385,7 +385,9 @@ The ball bounces off each paddle and gets a little faster every hit. When it lea
 
 1. **Add event** → **Ball** → **On collision with another object**. Pick **PaddleLeft** and click **Done**.
 2. **Add action** → **Ball** → **Bounce off object** (Bullet group) → **PaddleLeft** → **Done**.
+   @hint ![Add action: double-click Ball (it looks blank, its picture is white)](../assets/construct3/shots/pong-action-pick-ball.png) > ![Bullet group: double-click Bounce off object](../assets/construct3/shots/bullet-actions-pick-bounce-off-object.png)
 3. **Add action** again → **Ball** → **Set speed** (Bullet group). Type `Ball.Bullet.Speed + 25` and click **Done**. The event now has two actions.
+   @hint ![Add action: double-click Ball (it looks blank, its picture is white)](../assets/construct3/shots/pong-action-pick-ball.png) > ![Bullet group: double-click Set speed](../assets/construct3/shots/bullet-actions-pick-set-speed.png)
 4. Make **event 4** the same way with **PaddleRight**.
 5. Click **Preview** ![Preview button: a black play triangle](../assets/construct3/icon-preview.png). The ball bounces off both paddles, and each rally gets faster.
 
@@ -450,13 +452,13 @@ Action 3 of 5: put the ball back in the centre.
 Action 4 of 5: back to the starting speed.
 
 12. Grey **Add action** → double-click **Ball** → double-click **Set speed** in the **Bullet** ![Bullet behaviour icon: an orange bullet](../assets/construct3/icon-bullet.png) group (not the other Set speed).
-   @hint ![Add action: double-click Ball (it looks blank, its picture is white)](../assets/construct3/shots/pong-action-pick-ball.png)
+   @hint ![Add action: double-click Ball (it looks blank, its picture is white)](../assets/construct3/shots/pong-action-pick-ball.png) > ![Bullet group: double-click Set speed](../assets/construct3/shots/bullet-actions-pick-set-speed.png)
 13. Type `400` and click **Done**.
 
 Action 5 of 5: serve toward your opponent.
 
 14. Grey **Add action** → double-click **Ball** → double-click **Set angle of motion** in the **Bullet** ![Bullet behaviour icon: an orange bullet](../assets/construct3/icon-bullet.png) group.
-   @hint ![Add action: double-click Ball (it looks blank, its picture is white)](../assets/construct3/shots/pong-action-pick-ball.png)
+   @hint ![Add action: double-click Ball (it looks blank, its picture is white)](../assets/construct3/shots/pong-action-pick-ball.png) > ![Bullet group: double-click Set angle of motion](../assets/construct3/shots/bullet-actions-pick-set-angle-of-motion.png)
 15. Type `20` and click **Done**.
 16. Check event 5 against the table: one condition on the left, five actions on the right, in the same order.
 
@@ -487,12 +489,12 @@ Action 3 of 5: put the ball back in the centre.
 Action 4 of 5: back to the starting speed.
 
 24. Grey **Add action** → double-click **Ball** → double-click **Set speed** in the **Bullet** ![Bullet behaviour icon: an orange bullet](../assets/construct3/icon-bullet.png) group. Type `400` and click **Done**.
-   @hint ![Add action: double-click Ball (it looks blank, its picture is white)](../assets/construct3/shots/pong-action-pick-ball.png)
+   @hint ![Add action: double-click Ball (it looks blank, its picture is white)](../assets/construct3/shots/pong-action-pick-ball.png) > ![Bullet group: double-click Set speed](../assets/construct3/shots/bullet-actions-pick-set-speed.png)
 
 Action 5 of 5: serve toward the computer.
 
 25. Grey **Add action** → double-click **Ball** → double-click **Set angle of motion** in the **Bullet** ![Bullet behaviour icon: an orange bullet](../assets/construct3/icon-bullet.png) group. Type `160` and click **Done**.
-   @hint ![Add action: double-click Ball (it looks blank, its picture is white)](../assets/construct3/shots/pong-action-pick-ball.png)
+   @hint ![Add action: double-click Ball (it looks blank, its picture is white)](../assets/construct3/shots/pong-action-pick-ball.png) > ![Bullet group: double-click Set angle of motion](../assets/construct3/shots/bullet-actions-pick-set-angle-of-motion.png)
 26. Check event 6 against the table.
 
 ### 6E · Try it
