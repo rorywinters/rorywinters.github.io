@@ -454,13 +454,16 @@ Action 4 of 5: back to the starting speed.
 12. Grey **Add action** → double-click **Ball** → double-click **Set speed** in the **Bullet** ![Bullet behaviour icon: an orange bullet](../assets/construct3/icon-bullet.png) group (not the other Set speed).
    @hint ![Add action: double-click Ball (it looks blank, its picture is white)](../assets/construct3/shots/pong-action-pick-ball.png) > ![Bullet group: double-click Set speed](../assets/construct3/shots/bullet-actions-pick-set-speed.png)
 13. Type `400` and click **Done**.
+   ![Event 5 with four actions, the fourth: Ball Set Bullet speed to 400](../assets/construct3/shots/pong-event5-four-actions.png)
 
 Action 5 of 5: serve toward your opponent.
 
 14. Grey **Add action** → double-click **Ball** → double-click **Set angle of motion** in the **Bullet** ![Bullet behaviour icon: an orange bullet](../assets/construct3/icon-bullet.png) group.
    @hint ![Add action: double-click Ball (it looks blank, its picture is white)](../assets/construct3/shots/pong-action-pick-ball.png) > ![Bullet group: double-click Set angle of motion](../assets/construct3/shots/bullet-actions-pick-set-angle-of-motion.png)
 15. Type `20` and click **Done**.
+   ![Parameters for Bullet: Set angle of motion: Angle 20](../assets/construct3/shots/pong-set-angle-of-motion-20.png)
 16. Check event 5 against the table: one condition on the left, five actions on the right, in the same order.
+   ![Event 5 finished: Ball X < 0, then Add 1 to ScoreRight, Set text to ScoreRight, Set position to (640, 360), Set Bullet speed to 400, Set Bullet angle of motion to 20 degrees](../assets/construct3/shots/pong-event5-five-actions.png)
 
 ### 6D · Event 6: the ball goes off the right edge
 
