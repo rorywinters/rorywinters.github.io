@@ -1,5 +1,8 @@
 // ==========================================================
-//  LESSON SITE - HOME / BACK BUTTONS - V3
+//  LESSON SITE - HOME / BACK BUTTONS - V4
+//  V4 (Rory, Dec 11, 2026: "keep the color pattern going on the top of the page as well"): Home is green and Back is blue,
+//    the same colours as the Home / Previous / Next buttons at the end of every lesson (lesson-end.js). A Home button that
+//    stays inside a simulator keeps its orange (sitehome.js, !important).
 //  V3 (Rory, Dec 5 2026: "instead of Google Classroom, you could just have the button called link ... copy, and then
 //    somebody could text it to their friend"): the Classroom link button is now 🔗 Link. It copies the link and says
 //    where to paste it (a text, an email, or Google Classroom). On a simulator it copies only that simulator's own
@@ -40,6 +43,8 @@
 .siteNav a{display:inline-flex;align-items:center;gap:4px;font:600 14px/1 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1e3a5f;
   background:#eef3f8;border:1px solid #c8d4e0;border-radius:8px;padding:6px 10px;text-decoration:none;white-space:nowrap;min-height:32px;box-sizing:border-box}
 .siteNav a:hover{background:#dde8f3}
+.siteNav a.navHome{background:#2f8a2f;border-color:#2f8a2f;color:#fff}.siteNav a.navHome:hover{background:#25702a}
+.siteNav a.navBack{background:#2f6fdb;border-color:#2f6fdb;color:#fff}.siteNav a.navBack:hover{background:#245bb8}
 .siteNavStrip{padding:6px 12px;background:#fff;border-bottom:1px solid #dde3ea}
 @media (max-width:600px){.siteNavStrip{padding-right:92px}.siteNavStrip .siteNav{flex-wrap:wrap}.siteNav a.gc .t{display:none}}
 @media (max-width:440px){.siteNavStrip{padding-left:8px;padding-right:84px}.siteNavStrip .siteNav{flex-wrap:nowrap;gap:4px;margin-right:0}.siteNavStrip .siteNav>*{padding-left:7px!important;padding-right:7px!important}}   /* Dec 6 2026: Rory: the Link button had dropped to a second line on phones; keep one row */   /* Dec 5 2026: keep the v### badge clear of the buttons on phones */
@@ -56,7 +61,7 @@
   const up = () => { const p = path.replace(/[^/]+\/$/, ''); return p || '/'; };
   function make() {
     const n = document.createElement('span'); n.className = 'siteNav'; n.setAttribute('role', 'navigation'); n.setAttribute('aria-label', 'Site');
-    n.innerHTML = '<a href="' + HOMEURL + '" title="Home page">⌂ Home</a><a href="' + up() + '" title="Back">← Back</a>';
+    n.innerHTML = '<a class="navHome" href="' + HOMEURL + '" title="Home page">⌂ Home</a><a class="navBack" href="' + up() + '" title="Back">← Back</a>';
     n.lastChild.addEventListener('click', (e) => {
       let same = false; try { same = document.referrer && new URL(document.referrer).origin === location.origin && new URL(document.referrer).pathname !== location.pathname; } catch (x) { }
       if (same && history.length > 1) { e.preventDefault(); history.back(); }
