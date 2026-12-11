@@ -55,6 +55,7 @@ Part 3 · Stay on the stage
 3 · Edges | if x position > 220 → set x to 220 | if < −220 → set x to −220 | Your turn: y > 160 → set y to 160, y < −160 → set y to −160
 Extra · Finished early? (optional)
 Bounce | set x to 200 / −200 | set y to 150 / −150
+Screen wrap | x > 220 → set x to −220 (and back) | y > 160 → set y to −160 (and back)
 ```
 
 ## Part 1 · Open and save a copy
@@ -181,9 +182,13 @@ forever
 - [ ] The cat stops at all four edges
 - [ ] **smooth-moves.sb3** is saved in your folder
 
-## Extra · Finished early?
+## Extra · Finished early? Bounce or screen wrap
 
-Optional. **Bounce off the edges instead of stopping.** Change the number in each **set** block so the cat is pushed back a few steps when it goes past the edge:
+Optional. Try one or both. Save a copy first (**File → Save to your computer**) so you can get back to the stop version.
+
+### Bounce off the edges
+
+Change the number in each **set** block so the cat is pushed back a few steps when it goes past the edge:
 
 | if … then | Block inside |
 | --- | --- |
@@ -220,6 +225,46 @@ forever
 ```
 
 - [ ] Tapping into any wall makes the cat jump back
+
+### Screen wrap
+
+Walk off one side and come back on the other side, like Pac-Man. Keep the same four edge **if** ![if < > then](../../assets/scratch/icon-block-if-then.png) blocks. Only the **set** numbers change: each one sends the cat to the *opposite* edge, so the sign flips.
+
+| if … then | Block inside |
+| --- | --- |
+| **(x position) > (`220`)** | **set x to** ![set x to (0)](../../assets/scratch/icon-block-set-x.png) `-220` |
+| **(x position) < (`-220`)** | **set x to** ![set x to (0)](../../assets/scratch/icon-block-set-x.png) `220` |
+| **(y position) > (`160`)** | **set y to** ![set y to (0)](../../assets/scratch/icon-block-set-y.png) `-160` |
+| **(y position) < (`-160`)** | **set y to** ![set y to (0)](../../assets/scratch/icon-block-set-y.png) `160` |
+
+1. Type the new numbers into the four **set** blocks.
+2. Click the green flag ![Green flag](../../assets/scratch/icon-green-flag.png) and hold the right arrow. The cat leaves on the right and comes back on the left. Try all four directions.
+
+Why it doesn't flip back and forth: the cat lands on exactly `-220`. The left-edge check asks "is x **less than** −220?", and −220 is not less than −220, so nothing happens until the cat really walks off the left side. If you used `-240` instead, the left check would send it straight back, and the cat would flicker between the two sides.
+
+```scratch
+when green flag clicked
+go to x: 0 y: 0
+forever
+    if <key (right arrow) pressed?> then
+        change x by 5
+    if <key (left arrow) pressed?> then
+        change x by -5
+    if <key (up arrow) pressed?> then
+        change y by 5
+    if <key (down arrow) pressed?> then
+        change y by -5
+    if <(x position) > 220> then
+        set x to -220
+    if <(x position) < -220> then
+        set x to 220
+    if <(y position) > 160> then
+        set y to -160
+    if <(y position) < -160> then
+        set y to 160
+```
+
+- [ ] Walking off any edge brings the cat back on the opposite side
 
 ## Troubleshooting
 

@@ -1,5 +1,12 @@
 [
   {
+    "id": "smooth-moves-wrap-dec11",
+    "date": "Dec 11",
+    "title": "Smooth Moves Extra is now 'Bounce or screen wrap': Bounce off the edges, plus Screen wrap (x > 220 → set x to -220, and so on) with a Code Hint and a note on why it doesn't flicker",
+    "url": "/scratch/s2-forever-and-if/",
+    "note": "Check in Scratch: with the wrap numbers, walking off each edge brings the cat back on the far side and it doesn't flicker."
+  },
+  {
     "id": "smooth-moves-p3-dec11",
     "date": "Dec 11",
     "title": "Smooth Moves Part 3 reworked: 3A left/right edges step by step, 3B Your turn: top and bottom (answer hidden behind Show the answer, then the full 💡 Code Hint), 3C Save it. Extra is now the bounce version with its own Code Hint",
