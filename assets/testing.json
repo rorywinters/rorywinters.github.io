@@ -1,5 +1,12 @@
 [
   {
+    "id": "scratch-code-hint-dec11",
+    "date": "Dec 11",
+    "title": "Scratch Code Hint (Script 26): closed 💡 Code Hint button with the pseudocode on the left and the blocks on the right, line for line. On Lesson 0 (3A, 3B, 3C, Extra) and Smooth Moves (2C, Part 3, Extra)",
+    "url": "/scratch/s1-meet-scratch/",
+    "note": "Check: the 💡 Code Hint button starts closed under each block table and opens with one click; each pseudocode line sits beside its block; Copy copies the words; hovering a row lights up both sides. Smooth Moves troubleshooting now says to click the stage if the arrows do nothing."
+  },
+  {
     "id": "maya-snowman-dec9",
     "date": "Dec 9",
     "title": "Maya 1: Make a Snowman (new, draft): colours with Lambert, Skydome + Directional Light, Arnold render. Also: Fancy Column approved, with tonight's fixes (drag to place loops, Slide Edge, Delete key warning, green square, Keep Faces Together)",

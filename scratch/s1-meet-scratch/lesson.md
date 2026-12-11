@@ -111,6 +111,11 @@ The stage is 480 steps wide and 360 high. The middle is **x 0, y 0**.
 | --- | --- |
 | Right | **when [right arrow] key pressed** ![when (space) key pressed](../../assets/scratch/icon-block-when-key-pressed.png) (Events) → **change x by (10)** ![change x by (10)](../../assets/scratch/icon-block-change-x.png) (Motion) |
 
+```scratch
+when (right arrow) key pressed
+change x by 10
+```
+
 1. Click **Events** ![Events](../../assets/scratch/icon-cat-events.png) (yellow). Drag **when [space] key pressed** ![when (space) key pressed](../../assets/scratch/icon-block-when-key-pressed.png) into the code area. It has a rounded top, because it starts a script.
 2. Click the small **▾** on **space** ![Key dropdown (space)](../../assets/scratch/icon-dropdown-key.png) and choose **right arrow**.
    ![The key list open, with right arrow ticked](../../assets/scratch/shots/key-dropdown-open.png)
@@ -125,6 +130,17 @@ The stage is 480 steps wide and 360 high. The middle is **x 0, y 0**.
 | up arrow | **change y by ( )** ![change y by (10)](../../assets/scratch/icon-block-change-y.png) | `10` |
 | down arrow | **change y by ( )** ![change y by (10)](../../assets/scratch/icon-block-change-y.png) | `-10` |
 
+```scratch
+when (left arrow) key pressed
+change x by -10
+
+when (up arrow) key pressed
+change y by 10
+
+when (down arrow) key pressed
+change y by -10
+```
+
 1. Right-click your right-arrow script and choose **duplicate**. A copy follows your mouse. Click to drop it.
 2. On the copy, change **right arrow** to **left arrow**. Click in the white oval, type `-10`.
 3. Make two more copies. For **up arrow** and **down arrow**, drag the **change x** block back into the palette (that deletes it) and snap on **change y by** ![change y by (10)](../../assets/scratch/icon-block-change-y.png) instead. Type the numbers from the table.
@@ -136,6 +152,11 @@ The stage is 480 steps wide and 360 high. The middle is **x 0, y 0**.
 | Script | Blocks |
 | --- | --- |
 | Start | **when green flag clicked** ![when green flag clicked](../../assets/scratch/icon-block-when-flag-clicked.png) (Events) → **go to x: (0) y: (0)** ![go to x: () y: ()](../../assets/scratch/icon-block-go-to-xy.png) (Motion) |
+
+```scratch
+when green flag clicked
+go to x: 0 y: 0
+```
 
 1. Drag **when green flag clicked** ![when green flag clicked](../../assets/scratch/icon-block-when-flag-clicked.png) into an empty spot. Snap **go to x: () y: ()** ![go to x: () y: ()](../../assets/scratch/icon-block-go-to-xy.png) under it and type `0` and `0`.
    ![The start script: when green flag clicked, then go to x: 0 y: 0](../../assets/scratch/shots/green-flag-go-to-start.png)
@@ -163,6 +184,11 @@ Optional.
 | Script | Blocks |
 | --- | --- |
 | Say hi | **when [space] key pressed** ![when (space) key pressed](../../assets/scratch/icon-block-when-key-pressed.png) → **say (Hello!) for (2) seconds** ![say (Hello!) for (2) seconds](../../assets/scratch/icon-block-say-for-secs.png) (Looks) |
+
+```scratch
+when (space) key pressed
+say (Hello!) for 2 seconds
+```
 
 Press **space** ![Key dropdown (space)](../../assets/scratch/icon-dropdown-key.png). The cat says Hello! in a speech bubble. Change the words to your own.
 

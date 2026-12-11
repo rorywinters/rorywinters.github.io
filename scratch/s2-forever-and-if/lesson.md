@@ -105,6 +105,20 @@ Top and bottom | if y position > 160 → set y to 160 | if < −160 → set y to
 
 The forever loop runs about 30 times a second. Each time round it asks four questions and moves the cat a little. Small steps, many times a second, look smooth. Godot calls this loop `_process`; in Unreal it's **Event Tick**.
 
+```scratch
+when green flag clicked
+go to x: 0 y: 0
+forever
+    if <key (right arrow) pressed?> then
+        change x by 5
+    if <key (left arrow) pressed?> then
+        change x by -5
+    if <key (up arrow) pressed?> then
+        change y by 5
+    if <key (down arrow) pressed?> then
+        change y by -5
+```
+
 - [ ] One script: green flag → go to → forever with four ifs inside
 - [ ] Holding an arrow glides the cat with no pause, and diagonals work
 
@@ -123,6 +137,24 @@ The forever loop runs about 30 times a second. Each time round it asks four ques
 6. Click the green flag and hold the right arrow. The cat stops at the edge instead of walking off.
 7. Choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your browser saves `smooth-moves.sb3`.
 
+```scratch
+when green flag clicked
+go to x: 0 y: 0
+forever
+    if <key (right arrow) pressed?> then
+        change x by 5
+    if <key (left arrow) pressed?> then
+        change x by -5
+    if <key (up arrow) pressed?> then
+        change y by 5
+    if <key (down arrow) pressed?> then
+        change y by -5
+    if <(x position) > 220> then
+        set x to 220
+    if <(x position) < -220> then
+        set x to -220
+```
+
 - [ ] The cat stops at the left and right edges
 - [ ] **smooth-moves.sb3** is saved in your folder
 
@@ -135,11 +167,33 @@ Optional. Do the same for the top and bottom with **y position** ![y position](.
 | **(y position) > (`160`)** | **set y to** ![set y to (0)](../../assets/scratch/icon-block-set-y.png) `160` |
 | **(y position) < (`-160`)** | **set y to** ![set y to (0)](../../assets/scratch/icon-block-set-y.png) `-160` |
 
+```scratch
+when green flag clicked
+go to x: 0 y: 0
+forever
+    if <key (right arrow) pressed?> then
+        change x by 5
+    if <key (left arrow) pressed?> then
+        change x by -5
+    if <key (up arrow) pressed?> then
+        change y by 5
+    if <key (down arrow) pressed?> then
+        change y by -5
+    if <(x position) > 220> then
+        set x to 220
+    if <(x position) < -220> then
+        set x to -220
+    if <(y position) > 160> then
+        set y to 160
+    if <(y position) < -160> then
+        set y to -160
+```
+
 ## Troubleshooting
 
 | Problem | Fix |
 | --- | --- |
-| Nothing moves | Click the green flag first. The loop only starts from the flag. |
+| Nothing moves | Click the green flag ![Green flag](../../assets/scratch/icon-green-flag.png) first. The loop only starts from the flag, and the script glows yellow while it runs. Still nothing? Click once on the stage so the arrow keys go to Scratch, not to a number box or the title box. |
 | The cat moves by itself without a key | A **change** block is outside an **if** ![if < > then](../../assets/scratch/icon-block-if-then.png), straight in the forever loop. Drag it inside its if. |
 | One arrow goes the wrong way | Check the number: right and up are positive, left and down are negative. |
 | The cat goes through the edge | Check **>** for 220 and **<** for −220, and that the ifs are inside **forever** ![forever](../../assets/scratch/icon-block-forever.png). |

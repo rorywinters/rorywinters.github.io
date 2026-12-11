@@ -66,3 +66,8 @@ Rory's lessons are now split into TWO sites / phone apps. Both are GitHub Pages 
 ## Fold bars inside a part (Dec 9, 2026)
 
 25. **Long sets of values go in click-to-open bars, grouped in pairs, closed to start, the first one open, each named on its button** (Rory, Dec 9, 2026). In lesson.md write `@fold+ Leg 2 · Leg2.L and Shin2.L` (open) or `@fold Leg 3 · …` (closed), then the lines, then `@endfold` (`assets/md-lesson.js`). Example: Rigging 3 spider, Part 3C.
+
+## Scratch Code Hint (Dec 11, 2026)
+
+26. **Every Scratch block script in a lesson gets a Code Hint** (Rory, Dec 11, 2026: "add the pseudocode to the left of the blockcode line for line ... labelled Code Hint ... a collapsed button to start"). Right after the block table (or the step that builds the script), write the script as pseudocode in a ```` ```scratch ```` fence, 4 spaces per level, one line per block, blank line between scripts. `assets/scratch-pseudo.js` (Script 26, loaded by md-lesson.js) shows it as a closed **💡 Code Hint** button; opened, the pseudocode sits on the left and the matching block is drawn on the right on the same row, with C-block arms and ends drawn for forever / repeat / if / else. Writing style: `when green flag clicked`, `when (space) key pressed`, `if <key (right arrow) pressed?> then`, `if <(x position) > 220> then`, `say (Hello!) for 2 seconds`, `else` on its own line. Examples: Scratch Lesson 0 and Smooth Moves.
+
