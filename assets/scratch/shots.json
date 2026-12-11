@@ -198,6 +198,18 @@
   ]
  },
  {
+  "file": "shots/game-loop-bounce-all-edges.png",
+  "label": "Smooth Moves game loop, bounce version: four arrow-key ifs, then edge ifs that push the cat back (set x to 200 / -200, set y to 150 / -150), running (yellow glow)",
+  "where": "Code area",
+  "shows": "x > 220 → set x to 200; x < -220 → set x to -200; y > 160 → set y to 150; y < -160 → set y to -150",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-11",
+  "label_from": "rory-chat",
+  "used_in": [
+   "scratch/s2-forever-and-if/"
+  ]
+ },
+ {
   "file": "shots/game-loop-four-ifs.png",
   "label": "The finished game loop: four ifs for right, left, up and down arrow, with change x by 5, change x by -5, change y by 5 and change y by -5",
   "where": "",

@@ -1,5 +1,12 @@
 [
   {
+    "id": "lesson-end-prev-dec11",
+    "date": "Dec 11",
+    "title": "Bottom of every lesson: ← Previous Lesson on the left, ⌂ Home in the middle, Next Lesson → on the right (first lesson shows ← All Scratch lessons). Also Smooth Moves Extra: Bounce off the edges (200 / -200 / 150 / -150) with your screenshot and a Code Hint",
+    "url": "/scratch/s2-forever-and-if/",
+    "note": "Check: the three buttons at the bottom of Lesson 0 and Smooth Moves; on a phone they stack. Smooth Moves Extra: bounce table, 📷 screenshot button and the 💡 Code Hint."
+  },
+  {
     "id": "scratch-code-hint-dec11",
     "date": "Dec 11",
     "title": "Scratch Code Hint (Script 26): closed 💡 Code Hint button with the pseudocode on the left and the blocks on the right, line for line. On Lesson 0 (3A, 3B, 3C, Extra) and Smooth Moves (2C, Part 3, Extra)",

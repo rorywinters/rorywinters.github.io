@@ -189,6 +189,44 @@ forever
         set y to -160
 ```
 
+**Bounce off the edges instead of stopping.** Change the number in each **set** block so the cat is pushed back a few steps when it goes past the edge:
+
+| if … then | Block inside |
+| --- | --- |
+| **(x position) > (`220`)** | **set x to** ![set x to (0)](../../assets/scratch/icon-block-set-x.png) `200` |
+| **(x position) < (`-220`)** | **set x to** ![set x to (0)](../../assets/scratch/icon-block-set-x.png) `-200` |
+| **(y position) > (`160`)** | **set y to** ![set y to (0)](../../assets/scratch/icon-block-set-y.png) `150` |
+| **(y position) < (`-160`)** | **set y to** ![set y to (0)](../../assets/scratch/icon-block-set-y.png) `-150` |
+
+1. Click in each **set** block's white oval and type the new number from the table.
+2. Click the green flag ![Green flag](../../assets/scratch/icon-green-flag.png). Tap an arrow key into a wall. The cat jumps back, like it bounced off.
+3. Now hold the arrow key against the wall. The cat shudders: it walks past the edge, jumps back, and walks past again. Games usually use the stop version for walls, and save bounces for things like a ball hitting a paddle.
+   ![The bounce version: set x to 200 and -200, set y to 150 and -150 inside the edge ifs](../../assets/scratch/shots/game-loop-bounce-all-edges.png)
+
+```scratch
+when green flag clicked
+go to x: 0 y: 0
+forever
+    if <key (right arrow) pressed?> then
+        change x by 5
+    if <key (left arrow) pressed?> then
+        change x by -5
+    if <key (up arrow) pressed?> then
+        change y by 5
+    if <key (down arrow) pressed?> then
+        change y by -5
+    if <(x position) > 220> then
+        set x to 200
+    if <(x position) < -220> then
+        set x to -200
+    if <(y position) > 160> then
+        set y to 150
+    if <(y position) < -160> then
+        set y to -150
+```
+
+- [ ] Tapping into any wall makes the cat jump back
+
 ## Troubleshooting
 
 | Problem | Fix |
