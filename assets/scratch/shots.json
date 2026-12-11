@@ -222,6 +222,18 @@
   ]
  },
  {
+  "file": "shots/game-loop-screen-wrap.png",
+  "label": "Smooth Moves game loop, screen wrap version: edge ifs send the cat to the opposite side (x > 220 → set x to -220, x < -220 → set x to 220, y > 160 → set y to -160, y < -160 → set y to 160), running (yellow glow)",
+  "where": "Code area",
+  "shows": "set x to -220 / 220, set y to -160 / 160",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-11",
+  "label_from": "rory-chat",
+  "used_in": [
+   "scratch/s2-forever-and-if/"
+  ]
+ },
+ {
   "file": "shots/green-flag-go-to-start.png",
   "label": "The start script: when green flag clicked, then go to x: 0 y: 0",
   "where": "",

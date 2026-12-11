@@ -1,5 +1,12 @@
 [
   {
+    "id": "smooth-moves-wrap2-dec11",
+    "date": "Dec 11",
+    "title": "Smooth Moves Screen wrap is now a try-it challenge: 'try different numbers', then the 💡 Code Hint and your screenshot have the answer",
+    "url": "/scratch/s2-forever-and-if/",
+    "note": "Check the Extra: Bounce off the edges, then Screen wrap with no answer table, just the Code Hint and 📷 screenshot."
+  },
+  {
     "id": "smooth-moves-wrap-dec11",
     "date": "Dec 11",
     "title": "Smooth Moves Extra is now 'Bounce or screen wrap': Bounce off the edges, plus Screen wrap (x > 220 → set x to -220, and so on) with a Code Hint and a note on why it doesn't flicker",

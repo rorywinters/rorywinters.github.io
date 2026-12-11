@@ -254,6 +254,8 @@ forever
         set y to 160
 ```
 
+![The screen wrap version: set x to -220 and 220, set y to -160 and 160 inside the edge ifs](../../assets/scratch/shots/game-loop-screen-wrap.png)
+
 - [ ] Walking off any edge brings the cat back on the opposite side
 
 ## Troubleshooting
