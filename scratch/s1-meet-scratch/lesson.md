@@ -2,6 +2,7 @@
 title: Meet Scratch and Move the Cat
 program: Scratch
 foldintro: yes
+status: approved
 blurb: Your first time in Scratch. Find your way around the editor, snap blocks together, move the cat with the arrow keys, and save your project. About 25 minutes.
 ---
 You open Scratch, learn where everything is, and make the cat move around the stage with the arrow keys. This is the first step toward the fake-3D driving game you'll build by Lesson 9. These steps are for Scratch 3 in a web browser at [scratch.mit.edu](https://scratch.mit.edu).

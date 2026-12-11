@@ -2,6 +2,7 @@
 title: Smooth Moves with Forever and If
 program: Scratch
 foldintro: yes
+status: approved
 blurb: Swap the jerky key scripts for one smooth game loop with forever and if blocks, the way real games check the keys every frame, and keep the cat on the stage. About 25 minutes.
 ---
 In Lesson 0 the cat jerked and paused when you held a key down. Now you build one **game loop** that checks the keys over and over, so the cat glides smoothly, and you stop it from walking off the edge. Every game engine, Unreal and Godot included, runs a loop like this. These steps are for Scratch 3 at [scratch.mit.edu](https://scratch.mit.edu).
