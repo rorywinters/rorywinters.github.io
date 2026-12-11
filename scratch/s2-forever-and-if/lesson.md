@@ -52,9 +52,9 @@ Part 2 · Build the game loop
 2B · Loop | go to x: 0 y: 0 → forever
 2C · Four ifs | if key right arrow pressed? → change x by 5 | left −5 · up y 5 · down y −5
 Part 3 · Stay on the stage
-3 · Edges | if x position > 220 → set x to 220 | if < −220 → set x to −220
+3 · Edges | if x position > 220 → set x to 220 | if < −220 → set x to −220 | Your turn: y > 160 → set y to 160, y < −160 → set y to −160
 Extra · Finished early? (optional)
-Top and bottom | if y position > 160 → set y to 160 | if < −160 → set y to −160
+Bounce | set x to 200 / −200 | set y to 150 / −150
 ```
 
 ## Part 1 · Open and save a copy
@@ -124,6 +124,8 @@ forever
 
 ## Part 3 · Stay on the stage
 
+### 3A · Left and right edges
+
 | if … then | Condition (Operators + Motion) | Block inside |
 | --- | --- | --- |
 | 5 | **(x position) > (`220`)** | **set x to** ![set x to (0)](../../assets/scratch/icon-block-set-x.png) `220` |
@@ -135,37 +137,20 @@ forever
 4. Inside the if, put **set x to** ![set x to (0)](../../assets/scratch/icon-block-set-x.png) and type `220`.
 5. Duplicate it for the left edge, using **( ) < ( )** ![( ) < (50)](../../assets/scratch/icon-block-less-than.png), `-220` and **set x to** ![set x to (0)](../../assets/scratch/icon-block-set-x.png) `-220`.
 6. Click the green flag and hold the right arrow. The cat stops at the edge instead of walking off.
-7. Choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your browser saves `smooth-moves.sb3`.
 
-```scratch
-when green flag clicked
-go to x: 0 y: 0
-forever
-    if <key (right arrow) pressed?> then
-        change x by 5
-    if <key (left arrow) pressed?> then
-        change x by -5
-    if <key (up arrow) pressed?> then
-        change y by 5
-    if <key (down arrow) pressed?> then
-        change y by -5
-    if <(x position) > 220> then
-        set x to 220
-    if <(x position) < -220> then
-        set x to -220
-```
+### 3B · Your turn: top and bottom edges
 
-- [ ] The cat stops at the left and right edges
-- [ ] **smooth-moves.sb3** is saved in your folder
+Do the same for the top and bottom edges on your own. Use **y position** ![y position](../../assets/scratch/icon-block-y-position.png) (bottom of the Motion palette) and **set y to** ![set y to (0)](../../assets/scratch/icon-block-set-y.png). The stage is shorter than it is wide, so use `160` for the top and `-160` for the bottom.
 
-## Extra · Finished early?
+1. Add two more **if** ![if < > then](../../assets/scratch/icon-block-if-then.png) blocks under the others, still inside the forever loop, and build them yourself.
+2. Click the green flag and hold the up arrow, then the down arrow. The cat should stop at the top and bottom.
 
-Optional. Do the same for the top and bottom with **y position** ![y position](../../assets/scratch/icon-block-y-position.png):
-
-| Condition | Block inside |
-| --- | --- |
-| **(y position) > (`160`)** | **set y to** ![set y to (0)](../../assets/scratch/icon-block-set-y.png) `160` |
-| **(y position) < (`-160`)** | **set y to** ![set y to (0)](../../assets/scratch/icon-block-set-y.png) `-160` |
+@fold Show the answer · top and bottom
+| if … then | Condition (Operators + Motion) | Block inside |
+| --- | --- | --- |
+| 7 | **(y position) > (`160`)** | **set y to** ![set y to (0)](../../assets/scratch/icon-block-set-y.png) `160` |
+| 8 | **(y position) < (`-160`)** | **set y to** ![set y to (0)](../../assets/scratch/icon-block-set-y.png) `-160` |
+@endfold
 
 ```scratch
 when green flag clicked
@@ -189,7 +174,16 @@ forever
         set y to -160
 ```
 
-**Bounce off the edges instead of stopping.** Change the number in each **set** block so the cat is pushed back a few steps when it goes past the edge:
+### 3C · Save it
+
+1. Choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your browser saves `smooth-moves.sb3`.
+
+- [ ] The cat stops at all four edges
+- [ ] **smooth-moves.sb3** is saved in your folder
+
+## Extra · Finished early?
+
+Optional. **Bounce off the edges instead of stopping.** Change the number in each **set** block so the cat is pushed back a few steps when it goes past the edge:
 
 | if … then | Block inside |
 | --- | --- |
@@ -234,5 +228,5 @@ forever
 | Nothing moves | Click the green flag ![Green flag](../../assets/scratch/icon-green-flag.png) first. The loop only starts from the flag, and the script glows yellow while it runs. Still nothing? Click once on the stage so the arrow keys go to Scratch, not to a number box or the title box. |
 | The cat moves by itself without a key | A **change** block is outside an **if** ![if < > then](../../assets/scratch/icon-block-if-then.png), straight in the forever loop. Drag it inside its if. |
 | One arrow goes the wrong way | Check the number: right and up are positive, left and down are negative. |
-| The cat goes through the edge | Check **>** for 220 and **<** for −220, and that the ifs are inside **forever** ![forever](../../assets/scratch/icon-block-forever.png). |
+| The cat goes through the edge | Check **>** for 220 / 160 and **<** for −220 / −160, and that the ifs are inside **forever** ![forever](../../assets/scratch/icon-block-forever.png). |
 | The cat is too fast or slow | Change the 5s to 3 (slower) or 8 (faster). Keep all four the same. |

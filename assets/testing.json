@@ -1,5 +1,12 @@
 [
   {
+    "id": "smooth-moves-p3-dec11",
+    "date": "Dec 11",
+    "title": "Smooth Moves Part 3 reworked: 3A left/right edges step by step, 3B Your turn: top and bottom (answer hidden behind Show the answer, then the full 💡 Code Hint), 3C Save it. Extra is now the bounce version with its own Code Hint",
+    "url": "/scratch/s2-forever-and-if/",
+    "note": "Check: 3B's Show the answer bar starts closed; the Code Hint under it shows all four edges (stop version); the Extra Code Hint shows 200 / -200 / 150 / -150."
+  },
+  {
     "id": "lesson-end-prev-dec11",
     "date": "Dec 11",
     "title": "Bottom of every lesson: ← Previous Lesson on the left, ⌂ Home in the middle, Next Lesson → on the right (first lesson shows ← All Scratch lessons). Also Smooth Moves Extra: Bounce off the edges (200 / -200 / 150 / -150) with your screenshot and a Code Hint",
