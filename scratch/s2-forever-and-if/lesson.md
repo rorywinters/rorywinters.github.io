@@ -55,7 +55,7 @@ Part 3 · Stay on the stage
 3 · Edges | if x position > 220 → set x to 220 | if < −220 → set x to −220 | Your turn: y > 160 → set y to 160, y < −160 → set y to −160
 Extra · Finished early? (optional)
 Bounce | set x to 200 / −200 | set y to 150 / −150
-Screen wrap | x > 220 → set x to −220 (and back) | y > 160 → set y to −160 (and back)
+Screen wrap | Try different set x / set y numbers | Code Hint has the answer
 ```
 
 ## Part 1 · Open and save a copy
@@ -228,19 +228,9 @@ forever
 
 ### Screen wrap
 
-Walk off one side and come back on the other side, like Pac-Man. Keep the same four edge **if** ![if < > then](../../assets/scratch/icon-block-if-then.png) blocks. Only the **set** numbers change: each one sends the cat to the *opposite* edge, so the sign flips.
+Can you make the cat walk off one side and come back on the other side, like Pac-Man? Keep the same four edge **if** ![if < > then](../../assets/scratch/icon-block-if-then.png) blocks and try different numbers in the **set x to** ![set x to (0)](../../assets/scratch/icon-block-set-x.png) and **set y to** ![set y to (0)](../../assets/scratch/icon-block-set-y.png) blocks. With the right numbers, the cat wraps around the screen.
 
-| if … then | Block inside |
-| --- | --- |
-| **(x position) > (`220`)** | **set x to** ![set x to (0)](../../assets/scratch/icon-block-set-x.png) `-220` |
-| **(x position) < (`-220`)** | **set x to** ![set x to (0)](../../assets/scratch/icon-block-set-x.png) `220` |
-| **(y position) > (`160`)** | **set y to** ![set y to (0)](../../assets/scratch/icon-block-set-y.png) `-160` |
-| **(y position) < (`-160`)** | **set y to** ![set y to (0)](../../assets/scratch/icon-block-set-y.png) `160` |
-
-1. Type the new numbers into the four **set** blocks.
-2. Click the green flag ![Green flag](../../assets/scratch/icon-green-flag.png) and hold the right arrow. The cat leaves on the right and comes back on the left. Try all four directions.
-
-Why it doesn't flip back and forth: the cat lands on exactly `-220`. The left-edge check asks "is x **less than** −220?", and −220 is not less than −220, so nothing happens until the cat really walks off the left side. If you used `-240` instead, the left check would send it straight back, and the cat would flicker between the two sides.
+Stuck? Open the Code Hint.
 
 ```scratch
 when green flag clicked
