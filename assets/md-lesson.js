@@ -359,7 +359,7 @@
     });
     var s = document.createElement('script'); s.src = base + 'assets/lesson.js?v=20261210a'; document.body.appendChild(s);
     document.body.setAttribute('data-program', meta.program || '');
-    var le = document.createElement('script'); le.src = base + 'assets/lesson-end.js?v=20261211a'; document.body.appendChild(le);
+    var le = document.createElement('script'); le.src = base + 'assets/lesson-end.js?v=20261211c'; document.body.appendChild(le);
     // Navigate cheat sheets for every program that has one (Script 5, assets/cheatsheet.js decides where the buttons go).
     var cs = document.createElement('script'); cs.src = base + 'assets/cheatsheet.js?v=20261209m'; document.body.appendChild(cs);
     // Script 26: Scratch Code Hint (pseudocode on the left, blocks drawn on the right, line for line) for every ```scratch fence.

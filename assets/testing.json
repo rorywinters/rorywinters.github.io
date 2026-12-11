@@ -1,5 +1,12 @@
 [
   {
+    "id": "lesson-end-v2-dec11",
+    "date": "Dec 11",
+    "title": "Lesson end buttons v2: ← Previous Lesson and Next Lesson → the same size with big arrows and no names; green ⌂ Home centred with even spacing",
+    "url": "/scratch/s2-forever-and-if/",
+    "note": "Check the bottom of any lesson, on a laptop and a phone. Hover a blue button to see the lesson name."
+  },
+  {
     "id": "smooth-moves-wrap2-dec11",
     "date": "Dec 11",
     "title": "Smooth Moves Screen wrap is now a try-it challenge: 'try different numbers', then the 💡 Code Hint and your screenshot have the answer",

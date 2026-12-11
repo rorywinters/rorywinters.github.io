@@ -33,14 +33,17 @@
     // Three spots: Previous on the left, Home in the middle, Next on the right (they stack on a narrow phone).
     nav.style.cssText = 'display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin:28px 0 12px;padding-top:16px;border-top:2px solid #d9dee7';
     var btn = 'display:inline-block;padding:12px 20px;border-radius:10px;font-weight:700;font-size:17px;text-decoration:none;';
-    var blue = 'background:#2f6fdb;color:#fff;border:2px solid #2f6fdb';
+    var blue = 'background:#2f6fdb;color:#fff;border:2px solid #2f6fdb;min-width:230px;text-align:center;box-sizing:border-box';
+    // Dec 11, 2026 (Rory): same size on both sides, no lesson name (it shows on hover), bigger arrows.
+    var arL = '<span style="font-size:26px;line-height:0;vertical-align:-3px;margin-right:8px">←</span>';
+    var arR = '<span style="font-size:26px;line-height:0;vertical-align:-3px;margin-left:8px">→</span>';
     var left = '', right = '';
-    if (prev) left = '<a class="lessonprev" href="' + base + prev.path + '" style="' + btn + blue + '" title="' + String(prev.title).replace(/"/g, '&quot;') + '">← Previous Lesson: ' + esc(prev.title) + '</a>';
-    else if (folder) left = '<a class="lessonprev" href="' + base + folder + '/" style="' + btn + blue + '">← All ' + esc(prog) + ' lessons</a>';
-    if (next) right = '<a class="lessonnext" href="' + base + next.path + '" style="' + btn + blue + '" title="' + String(next.title).replace(/"/g, '&quot;') + '">Next Lesson: ' + esc(next.title) + ' →</a>';
-    else if (folder) right = '<a class="lessonnext" href="' + base + folder + '/" style="' + btn + blue + '">All ' + esc(prog) + ' lessons →</a>';
+    if (prev) left = '<a class="lessonprev" href="' + base + prev.path + '" style="' + btn + blue + '" title="' + String(prev.title).replace(/"/g, '&quot;') + '">' + arL + 'Previous Lesson</a>';
+    else if (folder) left = '<a class="lessonprev" href="' + base + folder + '/" style="' + btn + blue + '" title="All ' + esc(prog) + ' lessons">' + arL + 'All Lessons</a>';
+    if (next) right = '<a class="lessonnext" href="' + base + next.path + '" style="' + btn + blue + '" title="' + String(next.title).replace(/"/g, '&quot;') + '">Next Lesson' + arR + '</a>';
+    else if (folder) right = '<a class="lessonnext" href="' + base + folder + '/" style="' + btn + blue + '" title="All ' + esc(prog) + ' lessons">All Lessons' + arR + '</a>';
     var h = '<div style="justify-self:start">' + left + '</div>' +
-      '<div style="justify-self:center"><a href="' + home + '" style="' + btn + 'background:#fff;color:#1d2330;border:2px solid #8a93a6">⌂ Home</a></div>' +
+      '<div style="justify-self:center"><a href="' + home + '" style="' + btn + 'background:#2f8a2f;color:#fff;border:2px solid #2f8a2f;min-width:140px;text-align:center;box-sizing:border-box"><span style="font-size:22px;line-height:0;vertical-align:-2px;margin-right:6px">⌂</span>Home</a></div>' +
       '<div style="justify-self:end;text-align:right">' + right + '</div>';
     if (!document.getElementById('lessonend-css')) {
       var st = document.createElement('style'); st.id = 'lessonend-css';
