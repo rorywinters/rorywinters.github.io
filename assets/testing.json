@@ -1,5 +1,12 @@
 [
   {
+    "id": "walk-anim-test1-dec12",
+    "date": "Dec 12",
+    "title": "Scratch Lesson 2 Walk Animation: fixes from the first Chrome test run, plus your 6 screenshots",
+    "url": "/scratch/s3-walk-animation/",
+    "note": "Check: 1.3/1.4 costume 📷 buttons; 2A says left-right is already set (+ dropdown 📷); 2B dial 📷 for 90 and -90; Part 3 builds the or block in an empty spot first with a 💡 Hint (right vs wrong), new step 8 saves walk-cycle.sb3; Code Hints after 2B and Part 3; new Troubleshooting row."
+  },
+  {
     "id": "lesson-end-v2-dec11",
     "date": "Dec 11",
     "title": "Lesson end buttons v2: ← Previous Lesson and Next Lesson → the same size with big arrows and no names; green ⌂ Home centred with even spacing",

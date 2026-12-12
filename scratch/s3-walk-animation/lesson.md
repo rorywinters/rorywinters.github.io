@@ -54,10 +54,10 @@ Same places as in [Lesson 0](../s1-meet-scratch/), plus:
 Part 1 · Open and look at the costumes
 1 · Costumes | Load smooth-moves.sb3 · Title walk-cycle | Costumes tab: costume1 · costume2
 Part 2 · Face the way you walk
-2A · Style | Under go to x: 0 y: 0 | set rotation style left-right
+2A · Style | Under go to x: 0 y: 0 | set rotation style (already left-right)
 2B · Turn | right if: point in direction 90 | left if: point in direction −90
 Part 3 · Walk cycle loop
-3 · Legs | new when green flag clicked → forever → if right or left pressed | next costume · wait 0.15
+3 · Legs | new when green flag clicked → forever → if (build the or block first) | next costume · wait 0.15 · save walk-cycle.sb3
 Extra · Finished early? (optional)
 Footsteps | inside the legs if | start sound Pop · volume 30
 ```
@@ -67,7 +67,9 @@ Footsteps | inside the legs if | start sound Pop · volume 30
 1. At [scratch.mit.edu](https://scratch.mit.edu), click **Create**, then **File → Load from your computer** ![File menu](../../assets/scratch/icon-menu-file.png) and open `smooth-moves.sb3`.
 2. Change the title box to `walk-cycle`.
 3. Click the **Costumes** ![Costumes tab](../../assets/scratch/icon-tab-costumes.png) tab. The cat has two costumes, **costume1** and **costume2**, with its legs in different spots.
-4. Click **costume2**, then **costume1**. The cat on the stage switches between them.
+   ![Costumes tab with costume1 picked: costume1 and costume2 in the list on the left, the cat in the paint editor and on the stage](../../assets/scratch/shots/costumes-tab-costume1.png)
+4. Click **costume2**, then **costume1**. The cat on the stage switches between them. Watch the legs: that change is the whole animation.
+   ![Costumes tab with costume2 picked: the legs are in a different spot](../../assets/scratch/shots/costumes-tab-costume2.png)
 5. Click the **Code** ![Code tab](../../assets/scratch/icon-tab-code.png) tab to go back.
 
 - [ ] You saw both costumes and the cat changed on the stage
@@ -79,9 +81,11 @@ Footsteps | inside the legs if | start sound Pop · volume 30
 
 | Add under **go to x: 0 y: 0** ![go to x: () y: ()](../../assets/scratch/icon-block-go-to-xy.png) | Setting |
 | --- | --- |
-| **set rotation style [ ]** ![set rotation style (left-right)](../../assets/scratch/icon-block-set-rotation-style.png) (Motion) | **left-right** |
+| **set rotation style [ ]** ![set rotation style (left-right)](../../assets/scratch/icon-block-set-rotation-style.png) (Motion) | **left-right** (already set when you drag it out) |
 
-1. Drag **set rotation style** ![set rotation style (left-right)](../../assets/scratch/icon-block-set-rotation-style.png) (near the bottom of **Motion** ![Motion](../../assets/scratch/icon-cat-motion.png)) between **go to x: 0 y: 0** ![go to x: () y: ()](../../assets/scratch/icon-block-go-to-xy.png) and **forever** ![forever](../../assets/scratch/icon-block-forever.png). Set it to **left-right**.
+1. Drag **set rotation style** ![set rotation style (left-right)](../../assets/scratch/icon-block-set-rotation-style.png) (near the bottom of **Motion** ![Motion](../../assets/scratch/icon-cat-motion.png)) between **go to x: 0 y: 0** ![go to x: () y: ()](../../assets/scratch/icon-block-go-to-xy.png) and **forever** ![forever](../../assets/scratch/icon-block-forever.png). Drop it so its top edge touches the bottom of **go to x: 0 y: 0** ![go to x: () y: ()](../../assets/scratch/icon-block-go-to-xy.png); the **forever** ![forever](../../assets/scratch/icon-block-forever.png) loop moves down to make room. If it lands loose, drag it again.
+2. It already says **left-right**. Leave it. (The little ▼ opens the list: **left-right**, **don't rotate** and **all around**.)
+   ![The set rotation style list open, with left-right ticked](../../assets/scratch/shots/set-rotation-style-dropdown.png)
 
 ### 2B · Turn with the arrows
 
@@ -90,11 +94,26 @@ Footsteps | inside the legs if | start sound Pop · volume 30
 | right arrow | **point in direction** ![point in direction (90)](../../assets/scratch/icon-block-point-in-direction.png) `90` |
 | left arrow | **point in direction** ![point in direction (90)](../../assets/scratch/icon-block-point-in-direction.png) `-90` |
 
-1. Drag **point in direction (90)** ![point in direction (90)](../../assets/scratch/icon-block-point-in-direction.png) into the right-arrow **if** ![if < > then](../../assets/scratch/icon-block-if-then.png), above **change x by 5** ![change x by (10)](../../assets/scratch/icon-block-change-x.png).
-2. Put another into the left-arrow **if** ![if < > then](../../assets/scratch/icon-block-if-then.png) and type `-90`.
+1. Drag **point in direction (90)** ![point in direction (90)](../../assets/scratch/icon-block-point-in-direction.png) into the right-arrow **if** ![if < > then](../../assets/scratch/icon-block-if-then.png), above **change x by 5** ![change x by (10)](../../assets/scratch/icon-block-change-x.png). It already says `90` (90 means facing right).
+   ![The direction dial for 90: the arrow points right](../../assets/scratch/shots/direction-dial-90.png)
+2. Put another into the left-arrow **if** ![if < > then](../../assets/scratch/icon-block-if-then.png), above **change x by -5**. Click the `90`: a round blue dial pops up. Type `-90` (the number in the box changes and the dial's arrow swings to point left), then click an empty spot to close the dial.
+   ![The direction dial after typing -90: the arrow points left](../../assets/scratch/shots/direction-dial-minus-90.png)
 3. Click the green flag and press left. The cat flips to face left. Press right and it faces right again.
 
 > **Pick the right one:** without **left-right**, direction −90 turns the cat upside down.
+
+```scratch
+when green flag clicked
+go to x: 0 y: 0
+set rotation style (left-right)
+forever
+    if <key (right arrow) pressed?> then
+        point in direction (90)
+        change x by 5
+    if <key (left arrow) pressed?> then
+        point in direction (-90)
+        change x by -5
+```
 
 - [ ] The cat faces left walking left and right walking right, never upside down
 
@@ -102,14 +121,37 @@ Footsteps | inside the legs if | start sound Pop · volume 30
 
 | Script | Blocks, top to bottom |
 | --- | --- |
-| Legs | **when green flag clicked** ![when green flag clicked](../../assets/scratch/icon-block-when-flag-clicked.png) → **forever** ![forever](../../assets/scratch/icon-block-forever.png) → **if < (key right arrow pressed?) or (key left arrow pressed?) > then** ![if < > then](../../assets/scratch/icon-block-if-then.png) → **next costume** ![next costume](../../assets/scratch/icon-block-next-costume.png) (Looks) → **wait (`0.15`) seconds** ![wait (1) seconds](../../assets/scratch/icon-block-wait.png) (Control) |
+| Legs | **when green flag clicked** ![when green flag clicked](../../assets/scratch/icon-block-when-flag-clicked.png) → **forever** ![forever](../../assets/scratch/icon-block-forever.png) → **if < (key right arrow pressed?) or (key left arrow pressed?) > then** ![if < > then](../../assets/scratch/icon-block-if-then.png) (build the green **or** block first, then drop it in) → **next costume** ![next costume](../../assets/scratch/icon-block-next-costume.png) (Looks) → **wait (`0.15`) seconds** ![wait (1) seconds](../../assets/scratch/icon-block-wait.png) (Control) |
 
 1. Drag a new **when green flag clicked** ![when green flag clicked](../../assets/scratch/icon-block-when-flag-clicked.png) into an empty spot. A sprite can have more than one script started by the flag; they run at the same time.
 2. Snap **forever** ![forever](../../assets/scratch/icon-block-forever.png) under it, and an **if < > then** ![if < > then](../../assets/scratch/icon-block-if-then.png) inside.
-3. From **Operators** ![Operators](../../assets/scratch/icon-cat-operators.png), drag **< > or < >** ![< > or < >](../../assets/scratch/icon-block-or.png) into the if's hole.
-4. Drag **key (space) pressed?** ![key (space) pressed?](../../assets/scratch/icon-block-key-pressed.png) into each side of **or** ![< > or < >](../../assets/scratch/icon-block-or.png). Set them to **right arrow** and **left arrow**.
-5. Inside the if, put **next costume** ![next costume](../../assets/scratch/icon-block-next-costume.png) (Looks) and then **wait (1) seconds** ![wait (1) seconds](../../assets/scratch/icon-block-wait.png) (Control). Type `0.15` in the wait.
-6. Click the green flag and walk left and right. The legs move while a key is down and stop when you let go.
+3. Build the green **or** ![< > or < >](../../assets/scratch/icon-block-or.png) block on its own first. From **Operators** ![Operators](../../assets/scratch/icon-cat-operators.png), drag **< > or < >** ![< > or < >](../../assets/scratch/icon-block-or.png) into an **empty spot** of the code area, not into the if yet.
+4. From **Sensing** ![Sensing](../../assets/scratch/icon-cat-sensing.png), drag **key (space) pressed?** ![key (space) pressed?](../../assets/scratch/icon-block-key-pressed.png) into the left hole of **or** ![< > or < >](../../assets/scratch/icon-block-or.png), and another into the right hole. Set them to **right arrow** and **left arrow**.
+   @hint ![Right: the or block built first with both keys in its holes. Wrong: a key block dropped on an if that already holds or takes the if's hole and kicks or out](../../assets/scratch/shots/or-block-right-and-wrong.png)
+5. Now drag the whole green block (grab it by the word **or** ![< > or < >](../../assets/scratch/icon-block-or.png)) into the if's hole. It's wide: if it runs off the edge or under the zoom buttons, scroll the code area.
+6. Inside the if, put **next costume** ![next costume](../../assets/scratch/icon-block-next-costume.png) (Looks) and then **wait (1) seconds** ![wait (1) seconds](../../assets/scratch/icon-block-wait.png) (Control). Type `0.15` in the wait.
+7. Click the green flag and walk left and right. The legs move while a key is down and stop when you let go.
+   ![Both finished scripts: movement on top, legs underneath](../../assets/scratch/shots/walk-cycle-both-scripts.png)
+8. Choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your browser saves `walk-cycle.sb3`.
+
+```scratch
+when green flag clicked
+go to x: 0 y: 0
+set rotation style (left-right)
+forever
+    if <key (right arrow) pressed?> then
+        point in direction (90)
+        change x by 5
+    if <key (left arrow) pressed?> then
+        point in direction (-90)
+        change x by -5
+
+when green flag clicked
+forever
+    if <<key (right arrow) pressed?> or <key (left arrow) pressed?>> then
+        next costume
+        wait (0.15) seconds
+```
 
 The **wait** ![wait (1) seconds](../../assets/scratch/icon-block-wait.png) is why this is a separate script. If it were in the movement loop, the whole cat would pause every step. Real game engines keep animation and movement apart in the same way.
 
@@ -125,8 +167,9 @@ Optional. Footsteps: inside the legs **if** ![if < > then](../../assets/scratch/
 
 | Problem | Fix |
 | --- | --- |
-| The cat is upside down | Add **set rotation style [left-right]** ![set rotation style (left-right)](../../assets/scratch/icon-block-set-rotation-style.png) under the green flag (2A). |
+| The cat is upside down | Add **set rotation style (left-right)** ![set rotation style (left-right)](../../assets/scratch/icon-block-set-rotation-style.png) under the green flag (2A). |
 | The legs flip far too fast | The **wait 0.15** is missing or outside the if. |
 | The whole cat stutters while walking | The **wait** ![wait (1) seconds](../../assets/scratch/icon-block-wait.png) got into the movement loop. Move it to the legs script. |
 | Legs move even when standing | **next costume** ![next costume](../../assets/scratch/icon-block-next-costume.png) is outside the if. Drag it inside. |
 | The legs freeze halfway | That's fine. The cat stops on whichever costume it was on. |
+| The if says **key [or] pressed?**, or **or** ![< > or < >](../../assets/scratch/icon-block-or.png) sits loose beside the if | A key block was dropped on the if instead of into **or** ![< > or < >](../../assets/scratch/icon-block-or.png). Build **or** ![< > or < >](../../assets/scratch/icon-block-or.png) with both keys in an empty spot, then drag it in (Part 3, step 4 Hint). |

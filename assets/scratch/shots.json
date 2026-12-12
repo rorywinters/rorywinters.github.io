@@ -144,6 +144,30 @@
   "used_in": []
  },
  {
+  "file": "shots/costumes-tab-costume1.png",
+  "label": "Costumes tab with costume1 picked: costume1 and costume2 listed on the left, the cat in the paint editor, Sprite1 on the stage",
+  "where": "Costumes tab (top left, beside Code); costume list down the left side",
+  "shows": "costume1 96 x 101, costume2 92 x 106; title walk-cycle",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-12",
+  "label_from": "rory-chat",
+  "used_in": [
+   "scratch/s3-walk-animation/"
+  ]
+ },
+ {
+  "file": "shots/costumes-tab-costume2.png",
+  "label": "Costumes tab with costume2 picked: the cat's legs are in a different spot than costume1",
+  "where": "Costumes tab; costume list down the left side",
+  "shows": "costume2 92 x 106",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-12",
+  "label_from": "rory-chat",
+  "used_in": [
+   "scratch/s3-walk-animation/"
+  ]
+ },
+ {
   "file": "shots/costumes-tab-paint-editor.png",
   "label": "Costumes tab: the paint editor and its tools",
   "where": "Costumes tab, top-left",
@@ -152,6 +176,30 @@
   "added": "2026-12-08",
   "label_from": "rory-chat",
   "used_in": []
+ },
+ {
+  "file": "shots/direction-dial-90.png",
+  "label": "The round direction dial that pops up when you click the number in point in direction: 90, arrow pointing right",
+  "where": "Code area, under the point in direction block",
+  "shows": "90 = facing right",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-12",
+  "label_from": "rory-chat",
+  "used_in": [
+   "scratch/s3-walk-animation/"
+  ]
+ },
+ {
+  "file": "shots/direction-dial-minus-90.png",
+  "label": "The direction dial after typing -90: the arrow points left",
+  "where": "Code area, under the point in direction block",
+  "shows": "-90 = facing left",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-12",
+  "label_from": "rory-chat",
+  "used_in": [
+   "scratch/s3-walk-animation/"
+  ]
  },
  {
   "file": "shots/dropdown-space-key.png",
@@ -315,6 +363,30 @@
   ]
  },
  {
+  "file": "shots/or-block-right-and-wrong.png",
+  "label": "Right and wrong way to fill an or block: build or with both key blocks first (right); dropping a key block on an if that holds or takes the if's hole and kicks or out (wrong)",
+  "where": "Code area",
+  "shows": "labelled RIGHT (green box) and WRONG (red box)",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-12",
+  "label_from": "rory-chat",
+  "used_in": [
+   "scratch/s3-walk-animation/"
+  ]
+ },
+ {
+  "file": "shots/set-rotation-style-dropdown.png",
+  "label": "The set rotation style block's list opened with its little arrow: left-right (ticked), don't rotate, all around",
+  "where": "Code area, on the set rotation style block",
+  "shows": "left-right ticked",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-12",
+  "label_from": "rory-chat",
+  "used_in": [
+   "scratch/s3-walk-animation/"
+  ]
+ },
+ {
   "file": "shots/sounds-tab-sound-editor.png",
   "label": "Sounds tab: Meow waveform and sound effect buttons",
   "where": "Sounds tab",
@@ -356,6 +428,18 @@
   "label_from": "lesson-alt",
   "used_in": [
    "scratch/s1-meet-scratch/"
+  ]
+ },
+ {
+  "file": "shots/walk-cycle-both-scripts.png",
+  "label": "Walk Animation finished code: movement script (go to, set rotation style left-right, two ifs with point in direction and change x) and legs script (forever, if right or left arrow, next costume, wait 0.15)",
+  "where": "Code area",
+  "shows": "point in direction 90 / -90, change x by 5 / -5, wait 0.15",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-12",
+  "label_from": "rory-chat",
+  "used_in": [
+   "scratch/s3-walk-animation/"
   ]
  }
 ]
