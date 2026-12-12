@@ -1,6 +1,7 @@
 ---
 title: Walk Animation
 program: Scratch
+status: approved
 foldintro: yes
 blurb: Make the cat face the way it walks and flip between its two costumes so its legs move, the same frame-by-frame idea used for characters in Blender and Unreal. About 25 minutes.
 ---
