@@ -74,6 +74,7 @@ Scratch draws sprites in layers. The crate was painted and dragged after the cat
 1. Click the **cat** and **Sensing** ![Sensing](../../assets/scratch/icon-cat-sensing.png). Near the bottom, find **(backdrop #) of (Stage)** ![(backdrop #) of (Stage)](../../assets/scratch/icon-block-of-stage.png). Drag it into an empty spot.
 2. Change the **right** dropdown first, from **Stage** to **Crate**. The left one changes to **x position** ![x position](../../assets/scratch/icon-block-x-position.png) by itself. Now change it to **y position** ![y position](../../assets/scratch/icon-block-y-position.png).
 3. Click the word **of** on the block (clicking a dropdown opens it instead). A bubble under the block shows `-20`, the crate's y position.
+   ![The loose (y position) of (Crate) block with its -20 bubble showing](../../assets/scratch/shots/y-position-of-crate-bubble.png)
 
 > **Pick the right one:** change the right dropdown (the sprite) first. The left list changes to fit it.
 
@@ -89,7 +90,10 @@ Scratch draws sprites in layers. The crate was painted and dragged after the cat
 2. Put **( ) < ( )** ![( ) < (50)](../../assets/scratch/icon-block-less-than.png) (Operators) in its hole. Put the cat's own **y position** ![y position](../../assets/scratch/icon-block-y-position.png) (Motion) on the left, and your **(y position) of (Crate)** ![(backdrop #) of (Stage)](../../assets/scratch/icon-block-of-stage.png) block on the right.
 3. In the top mouth, put **go to [front] layer** ![go to (front) layer](../../assets/scratch/icon-block-go-to-layer.png) (Looks).
 4. In the **else** ![if < > then / else](../../assets/scratch/icon-block-if-then-else.png) mouth, put another **go to [front] layer** ![go to (front) layer](../../assets/scratch/icon-block-go-to-layer.png) and change it to **back**.
+   ![The finished if-else: if y position < (y position of Crate) then go to front layer, else go to back layer](../../assets/scratch/shots/who-is-in-front-if-else-layers.png)
 5. Click the green flag. Walk above the crate: the cat goes behind it. Walk below: the cat is in front.
+   ![Cat above the crate (y 8): smaller, and hidden behind the crate](../../assets/scratch/shots/who-is-in-front-cat-behind.png)
+   ![Cat below the crate (y -84): bigger, and drawn in front of the crate](../../assets/scratch/shots/who-is-in-front-cat-in-front.png)
 6. Choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your browser saves `depth-world-3.sb3`.
 
 A lower y is nearer to you, so if the cat's y is lower than the crate's, the cat is nearer and goes in front. The backdrop always stays at the very back.

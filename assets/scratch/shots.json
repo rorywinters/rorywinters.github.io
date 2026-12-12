@@ -549,5 +549,53 @@
   "used_in": [
    "scratch/s4-shaded-box/"
   ]
+ },
+ {
+  "file": "shots/y-position-of-crate-bubble.png",
+  "label": "The (y position) of (Crate) Sensing block on its own, clicked: a bubble shows -20, the crate's y position",
+  "where": "Code area, loose block",
+  "shows": "-20",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-12",
+  "label_from": "rory-chat",
+  "used_in": [
+   "scratch/s6-who-is-in-front/"
+  ]
+ },
+ {
+  "file": "shots/who-is-in-front-if-else-layers.png",
+  "label": "Who's in Front: the if-else that sorts layers: if y position < (y position of Crate) then go to front layer, else go to back layer",
+  "where": "Code area, bottom of the cat's forever loop",
+  "shows": "",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-12",
+  "label_from": "rory-chat",
+  "used_in": [
+   "scratch/s6-who-is-in-front/"
+  ]
+ },
+ {
+  "file": "shots/who-is-in-front-cat-behind.png",
+  "label": "Who's in Front working: the cat above the crate (farther away) is smaller and hidden behind it",
+  "where": "Stage and sprite pane",
+  "shows": "x -48, y 8, size 77",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-12",
+  "label_from": "rory-chat",
+  "used_in": [
+   "scratch/s6-who-is-in-front/"
+  ]
+ },
+ {
+  "file": "shots/who-is-in-front-cat-in-front.png",
+  "label": "Who's in Front working: the cat below the crate (nearer) is bigger and drawn in front of it",
+  "where": "Stage and sprite pane",
+  "shows": "x -108, y -84, size 108",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-12",
+  "label_from": "rory-chat",
+  "used_in": [
+   "scratch/s6-who-is-in-front/"
+  ]
  }
 ]
