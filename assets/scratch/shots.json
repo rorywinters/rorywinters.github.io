@@ -513,5 +513,29 @@
   "used_in": [
    "scratch/s5-far-looks-small/"
   ]
+ },
+ {
+  "file": "shots/shaded-box-finished-crate.png",
+  "label": "Draw a Shaded 3D Box: the finished crate in the Costumes tab paint editor (light top, medium front, dark side), Crate sprite picked, crate also on the stage",
+  "where": "Costumes tab, whole editor",
+  "shows": "costume1 133 x 133; Crate at x -74, y -92, size 100",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-12",
+  "label_from": "rory-chat",
+  "used_in": [
+   "scratch/s4-shaded-box/"
+  ]
+ },
+ {
+  "file": "shots/shaded-box-crate-on-stage.png",
+  "label": "The finished crate on the stage, a little left of the middle, in front of the cat",
+  "where": "Stage, top right",
+  "shows": "",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-12",
+  "label_from": "rory-chat",
+  "used_in": [
+   "scratch/s4-shaded-box/"
+  ]
  }
 ]

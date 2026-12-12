@@ -116,6 +116,7 @@ Planks | Line tool · #6B4420 · 2 lines across the front
 2. With the Rectangle tool, set **Fill** ![Fill](../../assets/scratch/icon-paint-fill-colour.png) darker: **Color** `9`, **Saturation** `71`, **Brightness** `54`. Draw a thin rectangle on the right of the front face, as tall as the front and about a third as wide.
 3. With **Reshape** ![Reshape tool](../../assets/scratch/icon-paint-tool-reshape.png), drag its **top-right** corner up until it meets the right corner of the top face. Drag the **bottom-right** corner up the same amount.
 4. The crate looks like a solid box lit from above: light top, medium front, dark side.
+   ![The finished crate in the paint editor: light top, medium front, dark side, with the crate also showing on the stage](../../assets/scratch/shots/shaded-box-finished-crate.png)
 
 > Light comes from above, so the top is brightest. The side faces away, so it's darkest. Blender works this out for you; here you choose the colours yourself.
 
@@ -124,6 +125,7 @@ Planks | Line tool · #6B4420 · 2 lines across the front
 1. Click the **Select** ![Select tool](../../assets/scratch/icon-paint-tool-select.png) tool (the arrow). Drag a box around the whole crate to select all three faces. Click **Group** ![Group](../../assets/scratch/icon-paint-group.png) (top left) so the crate moves as one piece.
 2. Drag the crate so the middle of its front face covers the small grey **+** mark (the canvas centre). Ignore the small **blue +** on the picked crate itself: you want the **grey** one that belongs to the canvas. Once the crate is on top you can't see the **+**, so drag slowly and watch for it disappearing under the middle. This makes the crate grow and shrink around its middle in Lesson 4.
 3. Click the **Code** ![Code tab](../../assets/scratch/icon-tab-code.png) tab. On the stage, drag the crate a little left of the middle, a bit below the cat. If the crate vanished, click the open eye beside **Show** in the sprite pane.
+   ![The crate on the stage, a little left of the middle, in front of the cat](../../assets/scratch/shots/shaded-box-crate-on-stage.png)
 4. Choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png) to save `depth-world.sb3`.
 
 - [ ] The crate has a light top, a medium front and a dark side, and looks solid
