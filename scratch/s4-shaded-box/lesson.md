@@ -1,6 +1,7 @@
 ---
 title: Draw a Shaded 3D Box
 program: Scratch
+status: approved
 foldintro: yes
 blurb: Draw a wooden crate that looks 3D from three flat shapes, using light, medium and dark colours the way a light from above shades a real box. The same idea as faces and lighting in Blender. About 30 minutes.
 ---
