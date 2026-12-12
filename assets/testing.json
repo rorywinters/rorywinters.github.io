@@ -1,5 +1,12 @@
 [
   {
+    "id": "scratch-3-5-test2-dec12",
+    "date": "Dec 12",
+    "title": "Scratch Lessons 3, 4 and 5 (Shaded Box, Far Away Looks Small, Who's in Front): fixes from Chrome test run 2",
+    "url": "/scratch/s4-shaded-box/",
+    "note": "L3: Paint is the 3rd button up, Sprite2, slider numbers for every colour, click empty canvas before changing Fill, Group, grey + tip. L4: full walking script spelled out with a Code Hint, new ground stop at y -150 (bottom size now 130%), clearer copy-to-Crate steps. L5: 'of' block tips, save step, full Code Hint. Code Hints now draw maths, 'of' and layer blocks properly."
+  },
+  {
     "id": "walk-anim-test1-dec12",
     "date": "Dec 12",
     "title": "Scratch Lesson 2 Walk Animation: fixes from the first Chrome test run, plus your 6 screenshots",

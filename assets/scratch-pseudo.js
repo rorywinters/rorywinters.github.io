@@ -60,6 +60,7 @@
     if (/^(broadcast)\b/.test(s)) return 'ev';
     if (/^define\b/.test(s)) return 'my';
     if (/^(forever|repeat|if|else|wait|stop|create clone|delete this clone)\b/.test(s)) return 'ct';
+    if (/^go to \(?(front|back)\)? layer\b/.test(s)) return 'lo';   // V2: go to (front) layer is Looks, not Motion
     if (/^(move|turn|go to|glide|point|if on edge|set rotation style)\b/.test(s)) return 'mo';
     if (/^(change|set) [xy]\b/.test(s)) return 'mo';
     if (/^(say|think|switch costume|switch backdrop|next costume|next backdrop|show|hide|go to front|go to back|go forward|go backward|clear graphic)\b/.test(s)) return 'lo';
@@ -80,6 +81,8 @@
     [/^(costume (number|name)|backdrop (number|name)|size)$/i, 'lo'],
     [/^(volume)$/i, 'so'],
     [/^(timer|answer|mouse x|mouse y|loudness|username|current .*|days since 2000|distance to .*)$/i, 'se'],
+    [/^\[.*\] of \(.*\)$/i, 'se'],                       // V2: ([y position] of (Crate)) is a Sensing block
+    [/^\(.*\)\s*[-+*\/]\s*\(.*\)$/, 'op'],                // V2: ((80) - ((y position) / (3))) maths reporters
     [/^(pick random .*|join .*|letter .*|length of .*|.* mod .*|round .*|.* of .*)$/i, 'op']
   ];
 
@@ -104,6 +107,8 @@
       }
       var num = text.slice(i).match(/^(-?\d+(\.\d+)?)(?=\s|$)/);
       if (num && (i === 0 || /\s/.test(text[i - 1]))) { out += '<span class="sp-in">' + num[1] + '</span>'; i += num[1].length; continue; }
+      // V2 (Dec 12, 2026): [menu choice] inside a reporter, e.g. ([y position] of (Crate)), is a dropdown
+      if (ch === '[') { var e = text.indexOf(']', i); if (e > i) { out += '<span class="sp-dd" style="background:' + C[cat] + ';filter:brightness(.92)">' + esc(text.slice(i + 1, e)) + ' ▾</span>'; i = e + 1; continue; } }
       if (ch === '\u0001') { out += '<span class="sp-flag">⚑</span>'; i++; continue; }
       out += esc(ch); i++;
     }

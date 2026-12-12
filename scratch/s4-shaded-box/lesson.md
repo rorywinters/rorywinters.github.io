@@ -56,11 +56,11 @@ This lesson has no amber or red settings.
 Part 1 · New project and a blank sprite
 1 · Start | Create · Title depth-world | Hover Choose a Sprite → Paint · name Crate
 Part 2 · Front face
-2 · Front | Rectangle · Fill #C8843C · Outline none | about 100 × 100
+2 · Front | Rectangle · Fill #C8843C (9, 70, 78) · Outline none | about 100 × 100
 Part 3 · Top and side faces
-3A · Top | Rectangle above front · Fill #E8B070 | Reshape: top 2 corners right ~30
-3B · Side | Rectangle right of front · Fill #8A5A28 | Reshape: right 2 corners up ~30
-3C · Centre | Select all · drag to canvas middle | Save depth-world.sb3
+3A · Top | Click empty canvas first · Rectangle above front · Fill #E8B070 (9, 52, 91) | Reshape: top 2 corners right
+3B · Side | Rectangle right of front · Fill #8A5A28 (9, 71, 54) | Reshape: right 2 corners up
+3C · Centre | Select all · Group · front face over the grey + | Save depth-world.sb3
 Extra · Finished early? (optional)
 Planks | Line tool · #6B4420 · 2 lines across the front
 ```
@@ -68,9 +68,9 @@ Planks | Line tool · #6B4420 · 2 lines across the front
 ## Part 1 · New project and a blank sprite
 
 1. At [scratch.mit.edu](https://scratch.mit.edu), click **Create**. Name the project `depth-world`. Keep the cat; it walks around your crate in Lessons 4 and 5.
-2. Hover the mouse over **Choose a Sprite** ![Choose a Sprite](../../assets/scratch/icon-choose-sprite.png) (bottom-right of the sprite pane). A column of buttons pops up. Click **Paint** ![Paint](../../assets/scratch/icon-sprite-menu-paint.png) (the paintbrush).
-3. A new sprite called **Sprite1** appears, and the **Costumes** ![Costumes tab](../../assets/scratch/icon-tab-costumes.png) tab opens with an empty canvas.
-4. In the sprite pane, click the **Sprite** name box, type `Crate` and press **Enter**.
+2. Hover the mouse over **Choose a Sprite** ![Choose a Sprite](../../assets/scratch/icon-choose-sprite.png) (bottom-right of the sprite pane). A column of buttons pops up. Click **Paint** ![Paint](../../assets/scratch/icon-sprite-menu-paint.png) (the paintbrush, third button up). Don't click the round cat button itself: that opens the sprite library instead. If it opened, click **Back** at its top left and try again.
+3. A new sprite called **Sprite2** appears (the cat is already **Sprite1**), and the **Costumes** ![Costumes tab](../../assets/scratch/icon-tab-costumes.png) tab opens with an empty canvas.
+4. In the sprite pane, click the **Sprite** ![Sprite name](../../assets/scratch/icon-sprite-name.png) name box, type `Crate` and press **Enter**.
 5. Under the canvas, check the button says **Convert to Bitmap** ![Convert to Bitmap](../../assets/scratch/icon-paint-convert-to-bitmap.png). That means you're in vector mode. Leave it.
 
 - [ ] A sprite called **Crate** with an empty canvas
@@ -80,12 +80,12 @@ Planks | Line tool · #6B4420 · 2 lines across the front
 
 | Rectangle | Value |
 | --- | --- |
-| **Fill** ![Fill](../../assets/scratch/icon-paint-fill-colour.png) | **#C8843C** (medium wood) |
+| **Fill** ![Fill](../../assets/scratch/icon-paint-fill-colour.png) | **#C8843C** (medium wood): **Color** `9`, **Saturation** `70`, **Brightness** `78` |
 | **Outline** ![Outline](../../assets/scratch/icon-paint-outline-colour.png) | none (the red line through the swatch) |
 | Size | about 100 × 100 on the canvas |
 
 1. Click the **Rectangle** ![Rectangle](../../assets/scratch/icon-paint-tool-rectangle.png) tool.
-2. Click **Fill** ![Fill](../../assets/scratch/icon-paint-fill-colour.png). A colour chooser opens with **Color**, **Saturation** and **Brightness** sliders. Set a medium orange-brown like the code above. (Scratch has no box to paste a code into, so match it by eye.)
+2. Click **Fill** ![Fill](../../assets/scratch/icon-paint-fill-colour.png). A colour chooser opens with **Color**, **Saturation** and **Brightness** sliders. Scratch has no box to paste a code into, so set the sliders instead: **Color** `9`, **Saturation** `70`, **Brightness** `78` (a medium orange-brown, **#C8843C**). Close enough is fine.
 3. Click **Outline** ![Outline](../../assets/scratch/icon-paint-outline-colour.png) and choose the swatch with the red line through it (no outline).
 4. Drag on the canvas to draw a square, a bit left of and below the middle. Hold **Shift** while dragging to keep it square.
 
@@ -97,31 +97,32 @@ Planks | Line tool · #6B4420 · 2 lines across the front
 
 | Rectangle | Value |
 | --- | --- |
-| **Fill** ![Fill](../../assets/scratch/icon-paint-fill-colour.png) | **#E8B070** (light wood) |
-| Reshape | drag the two **top** corners right about 30 |
+| **Fill** ![Fill](../../assets/scratch/icon-paint-fill-colour.png) | **#E8B070** (light wood): **Color** `9`, **Saturation** `52`, **Brightness** `91` |
+| Reshape | drag the two **top** corners right, about as far as the top face is tall |
 
-1. With the Rectangle tool, set **Fill** ![Fill](../../assets/scratch/icon-paint-fill-colour.png) lighter (move **Brightness** up). Draw a flat rectangle sitting right on top of the front face, the same width and about a third as tall.
-2. Click the **Reshape** ![Reshape tool](../../assets/scratch/icon-paint-tool-reshape.png) tool and click the new rectangle. Small squares show on its four corners.
-3. Drag the **top-left** corner right about 30. Then drag the **top-right** corner right the same amount. The rectangle leans into a slanted shape: the top of the crate.
+1. Click an empty part of the canvas so the blue box around the front square goes away. (If the front square is still picked, changing **Fill** ![Fill](../../assets/scratch/icon-paint-fill-colour.png) recolours it. If that happens, click **Undo**.)
+2. With the Rectangle tool, set **Fill** ![Fill](../../assets/scratch/icon-paint-fill-colour.png) lighter: **Color** `9`, **Saturation** `52`, **Brightness** `91`. Draw a flat rectangle sitting right on top of the front face, the same width and about a third as tall.
+3. Click the **Reshape** ![Reshape tool](../../assets/scratch/icon-paint-tool-reshape.png) tool and click the new rectangle. Small blue circles show on its four corners.
+4. Drag the **top-left** corner right, about as far as the top face is tall. Then drag the **top-right** corner right the same amount. The rectangle leans into a slanted shape: the top of the crate.
 
 ### 3B · The side face (darkest)
 
 | Rectangle | Value |
 | --- | --- |
-| **Fill** ![Fill](../../assets/scratch/icon-paint-fill-colour.png) | **#8A5A28** (dark wood) |
-| Reshape | drag the two **right** corners up about 30 |
+| **Fill** ![Fill](../../assets/scratch/icon-paint-fill-colour.png) | **#8A5A28** (dark wood): **Color** `9`, **Saturation** `71`, **Brightness** `54` |
+| Reshape | drag the two **right** corners up the same amount as the top |
 
-1. With the Rectangle tool, set **Fill** ![Fill](../../assets/scratch/icon-paint-fill-colour.png) darker. Draw a thin rectangle on the right of the front face, as tall as the front and about a third as wide.
-2. With **Reshape** ![Reshape tool](../../assets/scratch/icon-paint-tool-reshape.png), drag its **top-right** corner up about 30, until it meets the right corner of the top face. Drag the **bottom-right** corner up the same amount.
+1. With the Rectangle tool, set **Fill** ![Fill](../../assets/scratch/icon-paint-fill-colour.png) darker: **Color** `9`, **Saturation** `71`, **Brightness** `54`. Draw a thin rectangle on the right of the front face, as tall as the front and about a third as wide.
+2. With **Reshape** ![Reshape tool](../../assets/scratch/icon-paint-tool-reshape.png), drag its **top-right** corner up until it meets the right corner of the top face. Drag the **bottom-right** corner up the same amount.
 3. The crate looks like a solid box lit from above: light top, medium front, dark side.
 
 > Light comes from above, so the top is brightest. The side faces away, so it's darkest. Blender works this out for you; here you choose the colours yourself.
 
 ### 3C · Centre it and save
 
-1. Click the **Select** ![Select tool](../../assets/scratch/icon-paint-tool-select.png) tool (the arrow). Drag a box around the whole crate to select all three faces.
-2. Drag the crate so its middle sits on the middle of the canvas. A small grey mark shows the canvas centre. This makes the crate grow and shrink around its middle in Lesson 4.
-3. Click the **Code** ![Code tab](../../assets/scratch/icon-tab-code.png) tab. On the stage, drag the crate a little left of the middle, a bit below the cat.
+1. Click the **Select** ![Select tool](../../assets/scratch/icon-paint-tool-select.png) tool (the arrow). Drag a box around the whole crate to select all three faces. Click **Group** ![Group](../../assets/scratch/icon-paint-group.png) (top left) so the crate moves as one piece.
+2. Drag the crate so the middle of its front face covers the small grey **+** mark (the canvas centre). Once the crate is on top you can't see the **+**, so drag slowly and watch for it disappearing under the middle. This makes the crate grow and shrink around its middle in Lesson 4.
+3. Click the **Code** ![Code tab](../../assets/scratch/icon-tab-code.png) tab. On the stage, drag the crate a little left of the middle, a bit below the cat. If the crate vanished, click the open eye beside **Show** in the sprite pane.
 4. Choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png) to save `depth-world.sb3`.
 
 - [ ] The crate has a light top, a medium front and a dark side, and looks solid
@@ -129,7 +130,7 @@ Planks | Line tool · #6B4420 · 2 lines across the front
 
 ## Extra · Finished early?
 
-Optional. Planks: with the **Line** ![Line](../../assets/scratch/icon-paint-tool-line.png) tool, colour **#6B4420**, draw two lines across the front face to split it into three boards.
+Optional. Planks: with the **Line** ![Line](../../assets/scratch/icon-paint-tool-line.png) tool, colour **#6B4420** (**Color** `8`, **Saturation** `70`, **Brightness** `42`), draw two lines across the front face to split it into three boards.
 
 ## Troubleshooting
 
@@ -139,4 +140,6 @@ Optional. Planks: with the **Line** ![Line](../../assets/scratch/icon-paint-tool
 | Reshape shows lots of points, not four | You may be in bitmap mode. Undo, and check the button says **Convert to Bitmap** ![Convert to Bitmap](../../assets/scratch/icon-paint-convert-to-bitmap.png). |
 | The faces have gaps between them | Use **Reshape** ![Reshape tool](../../assets/scratch/icon-paint-tool-reshape.png) to drag corners until the shapes touch. Overlapping a little is fine. |
 | The box looks flat | Make the three colours more different: top much lighter, side much darker. |
+| Changing Fill recoloured a face you'd already drawn | That face was still picked. Click **Undo**, click an empty part of the canvas, then change **Fill** ![Fill](../../assets/scratch/icon-paint-fill-colour.png). |
+| The crate disappeared from the stage | Click the open eye beside **Show** in the sprite pane. |
 | The crate is huge on the stage | Set **Size** in the sprite pane to `60`. You set it from code in Lesson 4. |

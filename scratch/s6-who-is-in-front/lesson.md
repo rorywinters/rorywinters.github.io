@@ -50,7 +50,7 @@ Part 1 · See the problem
 Part 2 · Read the crate's depth
 2 · Of block | Sensing: (backdrop #) of (Stage) | change to (y position) of (Crate)
 Part 3 · Sort the layers
-3 · Sort | in the cat's forever: if y position < (y position of Crate) | go to front layer · else go to back layer
+3 · Sort | in the cat's forever: if y position < (y position of Crate) | go to front layer · else go to back layer · save depth-world-3.sb3
 Extra · Finished early? (optional)
 Haze | in forever: set ghost effect to ((y position + 180) ÷ 6)
 ```
@@ -72,8 +72,8 @@ Scratch draws whichever sprite was moved or clicked last on top. It knows nothin
 | **( ) of ( )** ![(backdrop #) of (Stage)](../../assets/scratch/icon-block-of-stage.png) | **y position** ![y position](../../assets/scratch/icon-block-y-position.png) | **Crate** |
 
 1. Click the **cat** and **Sensing** ![Sensing](../../assets/scratch/icon-cat-sensing.png). Near the bottom, find **(backdrop #) of (Stage)** ![(backdrop #) of (Stage)](../../assets/scratch/icon-block-of-stage.png). Drag it into an empty spot.
-2. Change the **right** dropdown first, from **Stage** to **Crate**. Then change the left one to **y position** ![y position](../../assets/scratch/icon-block-y-position.png).
-3. Click the block. A bubble shows `-20`, the crate's y position.
+2. Change the **right** dropdown first, from **Stage** to **Crate**. The left one changes to **x position** ![x position](../../assets/scratch/icon-block-x-position.png) by itself. Now change it to **y position** ![y position](../../assets/scratch/icon-block-y-position.png).
+3. Click the word **of** on the block (clicking a dropdown opens it instead). A bubble under the block shows `-20`, the crate's y position.
 
 > **Pick the right one:** change the right dropdown (the sprite) first. The left list changes to fit it.
 
@@ -85,13 +85,40 @@ Scratch draws whichever sprite was moved or clicked last on top. It knows nothin
 | --- | --- |
 | Sort | **if < (y position) < ( (y position) of (Crate) ) > then** ![if < > then](../../assets/scratch/icon-block-if-then.png) → **go to [front] layer** ![go to (front) layer](../../assets/scratch/icon-block-go-to-layer.png) **else** ![if < > then / else](../../assets/scratch/icon-block-if-then-else.png) → **go to [back] layer** ![go to (front) layer](../../assets/scratch/icon-block-go-to-layer.png) |
 
-1. Drag **if < > then else** (Control) into the cat's forever loop, at the bottom.
+1. Drag **if < > then else** ![if < > then / else](../../assets/scratch/icon-block-if-then-else.png) (Control) into the cat's forever loop, at the bottom.
 2. Put **( ) < ( )** ![( ) < (50)](../../assets/scratch/icon-block-less-than.png) (Operators) in its hole. Put the cat's own **y position** ![y position](../../assets/scratch/icon-block-y-position.png) (Motion) on the left, and your **(y position) of (Crate)** ![(backdrop #) of (Stage)](../../assets/scratch/icon-block-of-stage.png) block on the right.
 3. In the top mouth, put **go to [front] layer** ![go to (front) layer](../../assets/scratch/icon-block-go-to-layer.png) (Looks).
 4. In the **else** ![if < > then / else](../../assets/scratch/icon-block-if-then-else.png) mouth, put another **go to [front] layer** ![go to (front) layer](../../assets/scratch/icon-block-go-to-layer.png) and change it to **back**.
 5. Click the green flag. Walk above the crate: the cat goes behind it. Walk below: the cat is in front.
+6. Choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your browser saves `depth-world-3.sb3`.
 
 A lower y is nearer to you, so if the cat's y is lower than the crate's, the cat is nearer and goes in front. The backdrop always stays at the very back.
+
+```scratch
+when green flag clicked
+go to x: 0 y: -100
+set rotation style (left-right)
+forever
+    if <key (right arrow) pressed?> then
+        point in direction (90)
+        change x by 4
+    if <key (left arrow) pressed?> then
+        point in direction (-90)
+        change x by -4
+    if <key (up arrow) pressed?> then
+        change y by 4
+    if <key (down arrow) pressed?> then
+        change y by -4
+    if <(y position) > 40> then
+        set y to 40
+    if <(y position) < -150> then
+        set y to -150
+    set size to ((80) - ((y position) / (3))) %
+    if <(y position) < ([y position] of (Crate))> then
+        go to (front) layer
+    else
+        go to (back) layer
+```
 
 - [ ] Above the crate, the cat walks behind it
 - [ ] Below the crate, the cat walks in front of it
