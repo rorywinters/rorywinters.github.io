@@ -1,5 +1,12 @@
 [
   {
+    "id": "codehint-shot-dec12",
+    "date": "Dec 12",
+    "title": "Code Hints swapped: your own screenshot of the code on the LEFT, the Code Hint words on the RIGHT (Lessons 0, 1, 2). Lessons 3 to 5 keep drawn blocks (now on the left) until your screenshots arrive",
+    "url": "/scratch/s3-walk-animation/",
+    "note": "Open any Code Hint in Lessons 0 to 2. Smooth Moves 'Stay on the stage' (220 / 160 numbers) still uses drawn blocks: no screenshot of that exact code yet."
+  },
+  {
     "id": "codehint-wide-dec12",
     "date": "Dec 12",
     "title": "Code Hints: long lines no longer cut off. The words wrap under themselves and a wide block (like the 'or' block) gets room, scrolling sideways on a phone",

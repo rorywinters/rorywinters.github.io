@@ -113,6 +113,7 @@ The stage is 480 steps wide and 360 high. The middle is **x 0, y 0**.
 | Right | **when [right arrow] key pressed** ![when (space) key pressed](../../assets/scratch/icon-block-when-key-pressed.png) (Events) → **change x by (10)** ![change x by (10)](../../assets/scratch/icon-block-change-x.png) (Motion) |
 
 ```scratch
+@shot ../../assets/scratch/shots/arrow-key-right-script.png
 when (right arrow) key pressed
 change x by 10
 ```
@@ -132,6 +133,10 @@ change x by 10
 | down arrow | **change y by ( )** ![change y by (10)](../../assets/scratch/icon-block-change-y.png) | `-10` |
 
 ```scratch
+@shot ../../assets/scratch/shots/arrow-key-scripts.png
+when (right arrow) key pressed
+change x by 10
+
 when (left arrow) key pressed
 change x by -10
 
@@ -155,6 +160,7 @@ change y by -10
 | Start | **when green flag clicked** ![when green flag clicked](../../assets/scratch/icon-block-when-flag-clicked.png) (Events) → **go to x: (0) y: (0)** ![go to x: () y: ()](../../assets/scratch/icon-block-go-to-xy.png) (Motion) |
 
 ```scratch
+@shot ../../assets/scratch/shots/green-flag-go-to-start.png
 when green flag clicked
 go to x: 0 y: 0
 ```
@@ -187,6 +193,7 @@ Optional.
 | Say hi | **when [space] key pressed** ![when (space) key pressed](../../assets/scratch/icon-block-when-key-pressed.png) → **say (Hello!) for (2) seconds** ![say (Hello!) for (2) seconds](../../assets/scratch/icon-block-say-for-secs.png) (Looks) |
 
 ```scratch
+@shot ../../assets/scratch/shots/space-say-hello.png
 when (space) key pressed
 say (Hello!) for 2 seconds
 ```

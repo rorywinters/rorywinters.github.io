@@ -27,12 +27,12 @@
     '.sp-hint{margin:10px 0 14px}.sp-hint>summary{display:inline-block;cursor:pointer;list-style:none;background:#fff4d6;border:1px solid #e0b44a;color:#6b4a00;font-weight:600;font-size:14px;border-radius:8px;padding:4px 12px;user-select:none}' +
     '.sp-hint>summary::-webkit-details-marker{display:none}.sp-hint>summary:hover{background:#ffe9b0}.sp-hint[open]>summary{background:#ffe9b0}' +
     '.sp-box{margin:8px 0 4px;background:#fff;border:1px solid var(--line,#d9dee7);border-radius:10px;overflow:hidden}' +
-    '.sp-box{--spR:minmax(0,1.15fr)}.sp-head{display:grid;grid-template-columns:minmax(0,1fr) var(--spR);font-size:13px;color:var(--quiet,#5b6475);background:#eef1f5;border-bottom:1px solid var(--line,#d9dee7)}' +
-    '.sp-head span{padding:6px 12px}.sp-head span:first-child{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:600;color:#1d2330}.sp-head span+span{border-left:1px solid var(--line,#d9dee7)}' +
+    '.sp-box{--spR:minmax(0,1.15fr)}.sp-head{display:grid;grid-template-columns:var(--spR) minmax(0,1fr);font-size:13px;color:var(--quiet,#5b6475);background:#eef1f5;border-bottom:1px solid var(--line,#d9dee7)}' +
+    '.sp-head span{padding:6px 12px}.sp-head span+span{border-left:1px solid var(--line,#d9dee7)}.sp-head span:first-child{font-weight:400;color:var(--quiet,#5b6475)}.sp-head span:last-child{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:600;color:#1d2330}' +
     '.sp-copy{font:12px system-ui,sans-serif;border:1px solid #b9c2d0;background:#fff;border-radius:6px;padding:2px 8px;cursor:pointer;color:#1d2330}' +
     '.sp-copy.ok{background:#e3f6e8;border-color:#2f8a2f;color:#1d5e1d}' +
     '.sp-scroll{overflow-x:auto}.sp-rows{min-width:600px}' +
-    '.sp-row{display:grid;grid-template-columns:minmax(0,1fr) var(--spR);min-height:40px;border-bottom:1px solid #eceff3}' +
+    '.sp-row{display:grid;grid-template-columns:var(--spR) minmax(0,1fr);min-height:40px;border-bottom:1px solid #eceff3}' +
     '.sp-gap{height:14px;background:#fff;border-bottom:1px solid #eceff3}' +
     '.sp-row:last-child{border-bottom:0}.sp-row.cap{min-height:16px}' +
     '.sp-l{display:flex;align-items:stretch;padding:0 10px;background:#f9f9f9;overflow:hidden}' +
@@ -47,7 +47,11 @@
     '.sp-rep{border-radius:10px;padding:3px 8px;font-size:12px;color:#fff;border:1px solid rgba(0,0,0,.18);display:inline-flex;gap:4px;align-items:center}' +
     '.sp-bool{padding:3px 9px;display:inline-flex;gap:4px;align-items:center;color:#fff;clip-path:polygon(9px 0,calc(100% - 9px) 0,100% 50%,calc(100% - 9px) 100%,9px 100%,0 50%)}' +
     '.sp-flag{color:#4CBF56;font-size:16px;text-shadow:0 0 1px #2a7a30}' +
-    '.sp-r{font:13px/1.4 ui-monospace,Consolas,"Courier New",monospace;white-space:pre-wrap;overflow-wrap:anywhere;padding:6px 12px;display:flex;align-items:center;color:#1d2330;border-right:1px solid #eceff3;overflow:hidden}' +
+    '.sp-r{font:13px/1.4 ui-monospace,Consolas,"Courier New",monospace;white-space:pre-wrap;overflow-wrap:anywhere;padding:6px 12px;display:flex;align-items:center;color:#1d2330;border-left:1px solid #eceff3;overflow:hidden}' +
+    // V4 (Rory, Dec 12, 2026): his own screenshot of the code on the LEFT, the Code Hint words on the RIGHT
+    '.sp-shot{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,1fr);align-items:start}.sp-shot .sp-img{padding:10px;background:#f9f9f9;border-right:1px solid var(--line,#d9dee7)}' +
+    '.sp-shot .sp-img img{display:block;max-width:100%;height:auto;cursor:zoom-in;border-radius:4px}.sp-shot pre{margin:0;padding:10px 14px;font:13px/1.55 ui-monospace,Consolas,"Courier New",monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#fff;color:#1d2330}' +
+    '.sp-shot .sp-cap{font-size:12px;color:#5b6475;margin-top:6px}@media (max-width:640px){.sp-shot{grid-template-columns:1fr}.sp-shot .sp-img{border-right:0;border-bottom:1px solid var(--line,#d9dee7)}}' +
     '.sp-note{font-size:12.5px;color:var(--quiet,#5b6475);padding:6px 12px;border-top:1px solid var(--line,#d9dee7);background:#fafbfc}';
   document.head.appendChild(css);
 
@@ -163,11 +167,14 @@
 
   function render(pre) {
     var codeEl = pre.querySelector('code') || pre, src = codeEl.textContent.replace(/\s+$/, '');
+    // V4: a first line "@shot path/to/picture.png" uses Rory's own screenshot of the finished code (left) beside the words (right)
+    var shot = src.match(/^@shot\s+(\S+)\s*\n/);
+    if (shot) { src = src.slice(shot[0].length).replace(/^\n+/, ''); return renderShot(pre, shot[1], src); }
     var rows = build(src);
     var box = document.createElement('div'); box.className = 'sp-box';
     var scroll = document.createElement('div'); scroll.className = 'sp-scroll';
     var list = document.createElement('div'); list.className = 'sp-rows';
-    list.innerHTML = '<div class="sp-head"><span>💡 Code Hint<button type="button" class="sp-copy">Copy</button></span><span>🧩 Blocks</span></div>';
+    list.innerHTML = '<div class="sp-head"><span>🧩 Blocks</span><span>💡 Code Hint<button type="button" class="sp-copy">Copy</button></span></div>';
     rows.forEach(function (r) {
       if (r.gap) { var g = document.createElement('div'); g.className = 'sp-gap'; list.appendChild(g); return; }
       var row = document.createElement('div'); row.className = 'sp-row' + (r.cap ? ' cap' : '') + (r.els ? ' else' : '');
@@ -180,7 +187,7 @@
       l.appendChild(blk);
       var rt = document.createElement('div'); rt.className = 'sp-r'; rt.textContent = r.cap ? '' : r.raw.trim();
       if (r.d) rt.style.paddingLeft = 'calc(12px + ' + (r.d * 4) + 'ch)';   // V3: indent as padding, so a long line wraps under itself
-      row.appendChild(rt); row.appendChild(l); list.appendChild(row);
+      row.appendChild(l); row.appendChild(rt); list.appendChild(row);
     });
     scroll.appendChild(list); box.appendChild(scroll);
     var note = document.createElement('div'); note.className = 'sp-note';
@@ -211,6 +218,26 @@
       if (need > have + 1) { box.style.setProperty('--spR', Math.ceil(need) + 'px'); list.style.minWidth = Math.ceil(need + 280) + 'px'; }
     }
     hint.addEventListener('toggle', fit); window.addEventListener('resize', fit);
+  }
+
+  function copyBtn(btn, src) {
+    btn.addEventListener('click', function () {
+      var done = function () { btn.textContent = 'Copied ✓'; btn.classList.add('ok'); setTimeout(function () { btn.textContent = 'Copy'; btn.classList.remove('ok'); }, 1500); };
+      if (navigator.clipboard) navigator.clipboard.writeText(src).then(done, function () {}); else done();
+    });
+  }
+  function renderShot(pre, img, src) {
+    var box = document.createElement('div'); box.className = 'sp-box';
+    box.innerHTML = '<div class="sp-head" style="grid-template-columns:minmax(0,1.2fr) minmax(260px,1fr)"><span>🧩 Your blocks should look like this</span><span>💡 Code Hint<button type="button" class="sp-copy">Copy</button></span></div>' +
+      '<div class="sp-shot"><div class="sp-img"><img alt="Screenshot of the finished code" loading="lazy"><div class="sp-cap">Click the picture to see it bigger.</div></div><pre></pre></div>' +
+      '<div class="sp-note">Code Hint: each line of words is one block in the picture, top to bottom. Indented lines sit inside the block above them.</div>';
+    var im = box.querySelector('img'); im.src = img;
+    im.addEventListener('click', function () { window.open(im.src, '_blank'); });
+    box.querySelector('pre').textContent = src;
+    copyBtn(box.querySelector('.sp-copy'), src);
+    var hint = document.createElement('details'); hint.className = 'sp-hint';
+    hint.innerHTML = '<summary>💡 Code Hint</summary>'; hint.appendChild(box);
+    pre.parentNode.replaceChild(hint, pre);
   }
 
   function run() { Array.prototype.forEach.call(document.querySelectorAll('pre[data-lang="scratch"]'), render); }

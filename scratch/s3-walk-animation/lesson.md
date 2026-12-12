@@ -103,6 +103,7 @@ Footsteps | inside the legs if | start sound Pop · volume 30
 > **Pick the right one:** without **left-right**, direction −90 turns the cat upside down.
 
 ```scratch
+@shot ../../assets/scratch/shots/walk-cycle-movement-script.png
 when green flag clicked
 go to x: 0 y: 0
 set rotation style (left-right)
@@ -135,6 +136,7 @@ forever
 8. Choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your browser saves `walk-cycle.sb3`.
 
 ```scratch
+@shot ../../assets/scratch/shots/walk-cycle-both-scripts.png
 when green flag clicked
 go to x: 0 y: 0
 set rotation style (left-right)

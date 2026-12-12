@@ -108,6 +108,7 @@ Screen wrap | Try different set x / set y numbers | Code Hint has the answer
 The forever loop runs about 30 times a second. Each time round it asks four questions and moves the cat a little. Small steps, many times a second, look smooth. Godot calls this loop `_process`; in Unreal it's **Event Tick**.
 
 ```scratch
+@shot ../../assets/scratch/shots/game-loop-four-ifs.png
 when green flag clicked
 go to x: 0 y: 0
 forever
@@ -204,6 +205,7 @@ Change the number in each **set** block so the cat is pushed back a few steps wh
    ![The bounce version: set x to 200 and -200, set y to 150 and -150 inside the edge ifs](../../assets/scratch/shots/game-loop-bounce-all-edges.png)
 
 ```scratch
+@shot ../../assets/scratch/shots/game-loop-bounce-all-edges.png
 when green flag clicked
 go to x: 0 y: 0
 forever
@@ -234,6 +236,7 @@ Can you make the cat walk off one side and come back on the other side, like Pac
 Stuck? Open the Code Hint.
 
 ```scratch
+@shot ../../assets/scratch/shots/game-loop-screen-wrap.png
 when green flag clicked
 go to x: 0 y: 0
 forever

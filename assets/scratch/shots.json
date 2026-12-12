@@ -1,5 +1,15 @@
 [
  {
+  "file": "shots/arrow-key-right-script.png",
+  "label": "Arrow key right script",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-12",
+  "label_from": "file-name",
+  "used_in": []
+ },
+ {
   "file": "shots/arrow-key-scripts-wrong.png",
   "label": "Spot the mistake: four arrow-key scripts where the right arrow changes y instead of x",
   "where": "Code area",
@@ -441,5 +451,15 @@
   "used_in": [
    "scratch/s3-walk-animation/"
   ]
+ },
+ {
+  "file": "shots/walk-cycle-movement-script.png",
+  "label": "Walk cycle movement script",
+  "where": "",
+  "shows": "",
+  "version": "",
+  "added": "2026-12-12",
+  "label_from": "file-name",
+  "used_in": []
  }
 ]
