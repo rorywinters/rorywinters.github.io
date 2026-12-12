@@ -1,6 +1,7 @@
 ---
 title: Who's in Front?
 program: Scratch
+status: approved
 foldintro: yes
 blurb: Make the cat walk behind the crate when it's farther away and in front when it's closer, by comparing y positions and changing layers. Then fade far things into the haze. This is depth sorting, which 3D engines do automatically. About 25 minutes.
 ---
@@ -141,6 +142,17 @@ Optional. Far-off things look hazy. In the cat's forever loop add **set [ghost] 
 | ((y position) + `180`) / `4` | 15 | 55 | stronger |
 | ((y position) + `180`) / `3` | 20 | 73 | dramatic |
 | ((y position) + `120`) / `2` | 0 | 80 | biggest: solid up close, ghostly far away |
+
+```scratch
+@shot ../../assets/scratch/shots/who-is-in-front-haze-ghost-block.png
+... (the walking blocks above stay the same)
+    set size to ((80) - ((y position) / (3))) %
+    if <(y position) < ([y position] of (Crate))> then
+        go to (front) layer
+    else
+        go to (back) layer
+    set [ghost] effect to (((y position) + (180)) / (6))
+```
 
 ## Troubleshooting
 
