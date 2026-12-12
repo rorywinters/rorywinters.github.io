@@ -501,5 +501,17 @@
   "added": "2026-12-12",
   "label_from": "claude-chrome-capture",
   "used_in": []
+ },
+ {
+  "file": "shots/drag-script-onto-crate-thumbnail.png",
+  "label": "Copying a script to another sprite: the script is held over the Crate's thumbnail in the sprite pane until it lights up and wiggles, then let go",
+  "where": "Sprite pane, bottom right",
+  "shows": "Crate script: go to x -120 y -20, set size formula",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-12",
+  "label_from": "rory-chat",
+  "used_in": [
+   "scratch/s5-far-looks-small/"
+  ]
  }
 ]

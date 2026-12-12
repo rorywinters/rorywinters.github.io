@@ -172,6 +172,7 @@ forever
 
 1. In the cat's code, drag a new **when green flag clicked** ![when green flag clicked](../../assets/scratch/icon-block-when-flag-clicked.png) into an empty spot and build this little script under it: **go to x: y:** ![go to x: () y: ()](../../assets/scratch/icon-block-go-to-xy.png) → **set size to ( 80 − (y position ÷ 3) ) %** ![set size to (100) %](../../assets/scratch/icon-block-set-size.png). The go to fills in the cat's own x and y; you change them on the crate in step 3.
 2. Drag that little script onto the **Crate** in the sprite pane and let go when the crate wiggles. That copies it to the crate.
+   ![The little script held over the Crate thumbnail in the sprite pane: the thumbnail lights up, so let go now](../../assets/scratch/shots/drag-script-onto-crate-thumbnail.png)
 3. Drag the little script left on the cat back to the block palette to delete it. Don't skip this: if it stays, the cat jumps to that spot every time you click the green flag.
 4. Click the **Crate**. Change its **go to x: y:** ![go to x: () y: ()](../../assets/scratch/icon-block-go-to-xy.png) to x `-120`, y `-20`.
 5. Click the green flag. Walk the cat up past the crate and back down. They now look like they're on the same ground, and the cat is bigger than the crate only when it's in front of it.
