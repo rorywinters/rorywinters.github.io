@@ -1,5 +1,12 @@
 [
   {
+    "id": "codehint-wide-dec12",
+    "date": "Dec 12",
+    "title": "Code Hints: long lines no longer cut off. The words wrap under themselves and a wide block (like the 'or' block) gets room, scrolling sideways on a phone",
+    "url": "/scratch/s3-walk-animation/",
+    "note": "Open the Part 3 Code Hint in Walk Animation: the whole 'or' line and the whole green block show. Try it on your phone too."
+  },
+  {
     "id": "scratch-3-5-test2-dec12",
     "date": "Dec 12",
     "title": "Scratch Lessons 3, 4 and 5 (Shaded Box, Far Away Looks Small, Who's in Front): fixes from Chrome test run 2",
