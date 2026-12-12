@@ -133,6 +133,15 @@ forever
 
 Optional. Far-off things look hazy. In the cat's forever loop add **set [ghost] effect to ( ( (y position) + (`180`) ) / (`6`) )** ![set (color) effect to (0)](../../assets/scratch/icon-block-set-effect.png) (Looks). The cat fades a little as it walks toward the horizon. Give the crate the same block in its script.
 
+**Try these:** the **6** sets how fast the haze grows as the cat walks away (smaller = more dramatic). The **180** just makes the whole cat paler or less pale. Ghost `0` is solid, `100` is invisible.
+
+| Formula | Near the bottom | At the horizon | Feel |
+| --- | --- | --- | --- |
+| ((y position) + `180`) / `6` | 10 | 37 | gentle (start here) |
+| ((y position) + `180`) / `4` | 15 | 55 | stronger |
+| ((y position) + `180`) / `3` | 20 | 73 | dramatic |
+| ((y position) + `120`) / `2` | 0 | 80 | biggest: solid up close, ghostly far away |
+
 ## Troubleshooting
 
 | Problem | Fix |
