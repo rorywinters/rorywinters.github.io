@@ -1,12 +1,12 @@
 [
  {
   "file": "shots/arrow-key-right-script.png",
-  "label": "Arrow key right script",
-  "where": "",
-  "shows": "",
-  "version": "",
+  "label": "Meet Scratch: the right-arrow script, when right arrow key pressed then change x by 10 (cut from the four-script picture)",
+  "where": "Code area",
+  "shows": "change x by 10",
+  "version": "Scratch 3 (web)",
   "added": "2026-12-12",
-  "label_from": "file-name",
+  "label_from": "rory-chat",
   "used_in": []
  },
  {
@@ -232,6 +232,36 @@
   "used_in": []
  },
  {
+  "file": "shots/far-looks-small-cat-script.png",
+  "label": "Far Away Looks Small, Part 3: the cat's full script with set size to (80 - (y position / 3)) % last in the loop",
+  "where": "Code area, cat (Sprite1)",
+  "shows": "ground stop -120; size formula 80 - y/3",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-12",
+  "label_from": "claude-chrome-capture",
+  "used_in": []
+ },
+ {
+  "file": "shots/far-looks-small-crate-script.png",
+  "label": "Far Away Looks Small, Part 4: the Crate's script: when green flag clicked, go to x -120 y -20, set size to (80 - (y position / 3)) %",
+  "where": "Code area, Crate sprite",
+  "shows": "x -120, y -20",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-12",
+  "label_from": "claude-chrome-capture",
+  "used_in": []
+ },
+ {
+  "file": "shots/far-looks-small-walk-script.png",
+  "label": "Far Away Looks Small, Part 2: the cat's walking script (four arrow ifs, horizon stop at y 40, ground stop at y -120)",
+  "where": "Code area, cat (Sprite1)",
+  "shows": "change by 4 / -4; set y to 40 / -120",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-12",
+  "label_from": "claude-chrome-capture",
+  "used_in": []
+ },
+ {
   "file": "shots/flag-goto-forever.png",
   "label": "The game loop so far: when green flag clicked, go to x: 0 y: 0, then an empty forever",
   "where": "",
@@ -454,12 +484,22 @@
  },
  {
   "file": "shots/walk-cycle-movement-script.png",
-  "label": "Walk cycle movement script",
-  "where": "",
-  "shows": "",
-  "version": "",
+  "label": "Walk Animation: the movement script with set rotation style left-right and point in direction 90 / -90 (top half of the finished code)",
+  "where": "Code area",
+  "shows": "point in direction 90 / -90",
+  "version": "Scratch 3 (web)",
   "added": "2026-12-12",
-  "label_from": "file-name",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/who-is-in-front-cat-script.png",
+  "label": "Who's in Front, Part 3: the cat's full script ending with if y position < (y position of Crate) then go to front layer, else go to back layer",
+  "where": "Code area, cat (Sprite1)",
+  "shows": "layer sort against the Crate's y position",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-12",
+  "label_from": "claude-chrome-capture",
   "used_in": []
  }
 ]

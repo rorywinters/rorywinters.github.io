@@ -46,7 +46,7 @@ Same places as in [Lesson 3](../s4-shaded-box/). The **( backdrop # ) of ( Stage
 
 ```brief
 Part 1 · See the problem
-1 · Look | Load depth-world-2.sb3 · Title depth-world-3 | Walk the cat up behind the crate: cat still on top
+1 · Look | Load depth-world-2.sb3 · Title depth-world-3 | Walk the cat just below the crate: it hides behind it
 Part 2 · Read the crate's depth
 2 · Of block | Sensing: (backdrop #) of (Stage) | change to (y position) of (Crate)
 Part 3 · Sort the layers
@@ -58,12 +58,12 @@ Haze | in forever: set ghost effect to ((y position + 180) ÷ 6)
 ## Part 1 · See the problem
 
 1. Open `depth-world-2.sb3` and name it `depth-world-3`.
-2. Click the green flag. Walk the cat to just above the crate (farther away), then left and right across it.
-3. The small, far-away cat is drawn on top of the crate. It looks like it's floating in front.
+2. Click the green flag. Walk the cat to just **below** the crate (nearer to you), then left and right across it.
+3. The near cat disappears **behind** the crate. That's wrong: it's closer to you, so it should be in front.
 
-Scratch draws whichever sprite was moved or clicked last on top. It knows nothing about near and far.
+Scratch draws sprites in layers. The crate was painted and dragged after the cat, so it sits on the top layer and covers the cat wherever it walks. Scratch knows nothing about near and far; you have to tell it.
 
-- [ ] You can see the far-away cat drawn in front of the crate
+- [ ] You can see the near cat hidden behind the crate
 
 ## Part 2 · Read the crate's depth
 
@@ -95,6 +95,7 @@ Scratch draws whichever sprite was moved or clicked last on top. It knows nothin
 A lower y is nearer to you, so if the cat's y is lower than the crate's, the cat is nearer and goes in front. The backdrop always stays at the very back.
 
 ```scratch
+@shot ../../assets/scratch/shots/who-is-in-front-cat-script.png
 when green flag clicked
 go to x: 0 y: -100
 set rotation style (left-right)
@@ -111,8 +112,8 @@ forever
         change y by -4
     if <(y position) > 40> then
         set y to 40
-    if <(y position) < -150> then
-        set y to -150
+    if <(y position) < -120> then
+        set y to -120
     set size to ((80) - ((y position) / (3))) %
     if <(y position) < ([y position] of (Crate))> then
         go to (front) layer

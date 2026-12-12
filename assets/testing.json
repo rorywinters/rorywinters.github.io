@@ -1,5 +1,12 @@
 [
   {
+    "id": "scratch-3-5-run2-dec12",
+    "date": "Dec 12",
+    "title": "Scratch Lessons 3 to 5, fixes from test run 2: real code screenshots in every Code Hint (taken from L4-final / L5-final), ground stop now -120 (bottom size 120%), Lesson 5 Part 1 rewritten (the near cat hides behind the crate)",
+    "url": "/scratch/s6-who-is-in-front/",
+    "note": "Also: L3 Paint is the 2nd button up, sliders within 2 or 3, click empty canvas before 3B, ignore the blue +. L4 flow chart Extra fixed, -90 retype tip. Please hand-check L4 Part 4 step 2 (drag the script onto the Crate until it wiggles): the tester couldn't do that one."
+  },
+  {
     "id": "codehint-shot-dec12",
     "date": "Dec 12",
     "title": "Code Hints swapped: your own screenshot of the code on the LEFT, the Code Hint words on the RIGHT (Lessons 0, 1, 2). Lessons 3 to 5 keep drawn blocks (now on the left) until your screenshots arrive",
