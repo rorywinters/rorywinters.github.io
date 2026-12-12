@@ -1,6 +1,7 @@
 ---
 title: Far Away Looks Small
 program: Scratch
+status: approved
 foldintro: yes
 blurb: Paint a sky-and-grass backdrop with a horizon, then make the cat shrink as it walks up toward the horizon and grow as it comes back, using one size formula. This is perspective, the trick 3D cameras do for you. About 30 minutes.
 ---
