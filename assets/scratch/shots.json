@@ -537,5 +537,17 @@
   "used_in": [
    "scratch/s4-shaded-box/"
   ]
+ },
+ {
+  "file": "shots/shaded-box-planks-example.png",
+  "label": "Example of the Shaded Box Extra: plank lines and frames drawn with the Line tool on the crate's front, top and side",
+  "where": "Costumes tab canvas",
+  "shows": "black lines, width 4",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-12",
+  "label_from": "rory-chat",
+  "used_in": [
+   "scratch/s4-shaded-box/"
+  ]
  }
 ]

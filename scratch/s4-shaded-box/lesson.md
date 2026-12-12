@@ -62,7 +62,7 @@ Part 3 · Top and side faces
 3B · Side | Rectangle right of front · Fill #8A5A28 (9, 71, 54) | Reshape: right 2 corners up
 3C · Centre | Select all · Group · front face over the grey + | Save depth-world.sb3
 Extra · Finished early? (optional)
-Planks | Line tool · #6B4420 · 2 lines across the front
+Planks | Line tool (Shift = straight) · #6B4420 · lines across the front · Copy / Paste to repeat
 ```
 
 ## Part 1 · New project and a blank sprite
@@ -133,7 +133,9 @@ Planks | Line tool · #6B4420 · 2 lines across the front
 
 ## Extra · Finished early?
 
-Optional. Planks: with the **Line** ![Line](../../assets/scratch/icon-paint-tool-line.png) tool, colour **#6B4420** (**Color** `8`, **Saturation** `70`, **Brightness** `42`), draw two lines across the front face to split it into three boards.
+Optional. Planks: with the **Line** ![Line](../../assets/scratch/icon-paint-tool-line.png) tool, colour **#6B4420** (**Color** `8`, **Saturation** `70`, **Brightness** `42`), draw two lines across the front face to split it into three boards. Hold **Shift** while you drag to keep a line perfectly straight. To repeat a line, click it with **Select** ![Select tool](../../assets/scratch/icon-paint-tool-select.png), then **Copy** ![Copy](../../assets/scratch/icon-paint-copy.png) and **Paste** ![Paste](../../assets/scratch/icon-paint-paste.png), and drag the copy into place. Add a frame on the top and lines along the side's slant too if you like.
+
+![Example: a crate with plank lines and frames drawn on the front, top and side](../../assets/scratch/shots/shaded-box-planks-example.png)
 
 ## Troubleshooting
 
