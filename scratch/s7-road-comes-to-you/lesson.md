@@ -47,16 +47,16 @@ Same places as in [Lesson 3](../s4-shaded-box/) and [Lesson 4](../s5-far-looks-s
 
 ```brief
 Part 1 · New project and the road
-1A · Start | Create · Title barrel-run | Delete the cat (right-click → delete)
-1B · Backdrop | Sky #8FD3F5 top third · grass #5AB04A | Road #555555 rectangle · Reshape top corners together at the middle
+1A · Start | Create · Title barrel-run | Delete the cat (right-click → delete → confirm)
+1B · Backdrop | Click empty canvas first · sliders: sky 56/42/96 · grass 31/58/69 | Road 0/0/33 rectangle · Reshape top corners together at the middle
 Part 2 · The stripe sprite
-2 · Stripe | Paint · name Stripe | White rectangle about 10 wide × 30 tall · centred
+2 · Stripe | Paint · name Stripe · zoom in | White (0/0/100) rectangle about 10 wide × 30 tall · on the centre mark
 Part 3 · Spawn clones
 3 · Spawner | flag → hide → forever | create clone of myself · wait 0.4 (red)
 Part 4 · Rush toward you
-4 · Clone | when I start as a clone → go to x 0 y 60 → show | repeat until y < −170: change y by ((y − 70) ÷ 12) · set size to (70 − y) | delete this clone
+4 · Clone | when I start as a clone → go to x 0 y 60 → show | repeat until y < −170: change y by ((y − 70) ÷ 12) · set size to (70 − y) (outside block first, y position last) | delete this clone · save barrel-run.sb3
 Extra · Finished early? (optional)
-Side posts | Duplicate Stripe → Post · x = (70 − y) × 1.2
+Side posts | Duplicate Stripe → rename Stripe2 to Post · x = (70 − y) × 1.2
 ```
 
 ## Part 1 · New project and the road
@@ -64,18 +64,22 @@ Side posts | Duplicate Stripe → Post · x = (70 − y) × 1.2
 ### 1A · Start and remove the cat
 
 1. At [scratch.mit.edu](https://scratch.mit.edu), click **Create**. Name it `barrel-run`.
-2. Right-click the cat in the sprite pane and choose **delete**. This game uses sprites you draw.
+2. Right-click the cat in the sprite pane and choose **delete**. Scratch asks **Are you sure you want to delete this sprite?** Click the button that says yes. This game uses sprites you draw.
 
 ### 1B · Paint the road
 
-| Backdrop rectangle | Fill | Shape |
-| --- | --- | --- |
-| Sky | **#8FD3F5** | top third, edge to edge |
-| Grass | **#5AB04A** | the rest, edge to edge |
-| Road | **#555555** | wide at the bottom, top corners pulled together at the horizon |
+Scratch's colour box has no place to type a hex code. Set its three sliders to the numbers in the table instead. The hex code is there for other programs.
+
+| Backdrop rectangle | Color | Saturation | Brightness | Hex | Shape |
+| --- | --- | --- | --- | --- | --- |
+| Sky | `56` | `42` | `96` | **#8FD3F5** | top third, edge to edge |
+| Grass | `31` | `58` | `69` | **#5AB04A** | the rest, edge to edge |
+| Road | `0` | `0` | `33` | **#555555** | wide at the bottom, top corners pulled together at the horizon |
 
 1. Click the **Stage** pane, then **Backdrops**. Paint the sky and grass the same way as [Lesson 4](../s5-far-looks-small/#part1).
-2. Draw a dark grey rectangle from the horizon to the bottom, as wide as the whole canvas.
+   - **Before every colour change, click an empty spot on the canvas with Select** ![Select tool](../../assets/scratch/icon-paint-tool-select.png) so nothing is selected. If a shape is still selected, the new colour goes onto that shape. That is how a sky turns green by accident.
+   - The colour box covers the tool buttons. Click an empty spot on the canvas to close it, then pick your tool.
+2. Click an empty spot, set **Fill** ![Fill colour](../../assets/scratch/icon-paint-fill-colour.png) to the road sliders, and draw a dark grey rectangle from the horizon to the bottom, as wide as the whole canvas.
 3. With **Reshape** ![Reshape tool](../../assets/scratch/icon-paint-tool-reshape.png), drag its **top-left** corner right and its **top-right** corner left until they almost meet in the middle of the horizon. The road now narrows into the distance like a real road.
 
 - [ ] The backdrop shows a grey road shrinking to a point on the horizon
@@ -83,8 +87,9 @@ Side posts | Duplicate Stripe → Post · x = (70 − y) × 1.2
 ## Part 2 · The stripe sprite
 
 1. Hover **Choose a Sprite** ![Choose a Sprite](../../assets/scratch/icon-choose-sprite.png) and click **Paint** ![Paint](../../assets/scratch/icon-sprite-menu-paint.png). Name the sprite `Stripe`.
-2. With the **Rectangle** ![Rectangle](../../assets/scratch/icon-paint-tool-rectangle.png) tool, white fill and no outline, draw a thin upright rectangle about 10 wide and 30 tall.
-3. With the **Select** ![Select tool](../../assets/scratch/icon-paint-tool-select.png) tool, drag it to the middle of the canvas, on the centre mark.
+2. Click **Zoom in** ![Zoom in](../../assets/scratch/icon-paint-zoom-in.png) (bottom right of the paint editor) two or three times. The stripe is tiny, and white is hard to see on the empty canvas.
+3. Set **Fill** ![Fill colour](../../assets/scratch/icon-paint-fill-colour.png) to white: Saturation `0`, Brightness `100` (**#FFFFFF**). Set **Outline** ![Outline colour](../../assets/scratch/icon-paint-outline-colour.png) to none.
+4. With the **Rectangle** ![Rectangle](../../assets/scratch/icon-paint-tool-rectangle.png) tool, start right on the centre mark in the middle of the canvas and draw a thin upright rectangle about 10 wide and 30 tall. Drawing it there means you don't have to drag it into place later.
 
 - [ ] A sprite called **Stripe**: a small white upright rectangle
 
@@ -98,6 +103,14 @@ Side posts | Duplicate Stripe → Post · x = (70 − y) × 1.2
 2. The original stripe hides itself and just makes copies. Each clone starts hidden too, because it copies the original.
 3. Click the green flag. The white stripe disappears from the stage. Nothing else shows yet, because the clones are hidden until Part 4.
 
+```scratch
+when green flag clicked
+hide
+forever
+    create clone of (myself)
+    wait (0.4) seconds
+```
+
 - [ ] After the green flag, the original stripe is hidden and the stage shows only the road
 
 ## Part 4 · Rush toward you
@@ -109,8 +122,27 @@ Side posts | Duplicate Stripe → Post · x = (70 − y) × 1.2
 | Inside the loop | **change y by ( ( (y position) − (`70`) ) / (`12`) )** ![change y by (10)](../../assets/scratch/icon-block-change-y.png) → **set size to ( (`70`) − (y position) ) %** ![set size to (100) %](../../assets/scratch/icon-block-set-size.png) |
 | End | **delete this clone** ![delete this clone](../../assets/scratch/icon-block-delete-this-clone.png) (after the loop) |
 
-1. Drag **when I start as a clone** ![when I start as a clone](../../assets/scratch/icon-block-when-start-as-clone.png) (Control) into an empty spot and build the script from the table.
-2. Click the green flag. Stripes appear at the horizon, tiny, then rush down the road, growing and speeding up, and vanish at the bottom.
+1. Drag **when I start as a clone** ![when I start as a clone](../../assets/scratch/icon-block-when-start-as-clone.png) (Control) into an empty spot. Add **go to x: y:** ![go to x: () y: ()](../../assets/scratch/icon-block-go-to-xy.png) (`0`, `60`), **show** ![show](../../assets/scratch/icon-block-show.png), **repeat until** ![repeat until < >](../../assets/scratch/icon-block-repeat-until.png) and, under the loop, **delete this clone** ![delete this clone](../../assets/scratch/icon-block-delete-this-clone.png).
+2. Inside the loop, add **change y by** ![change y by (10)](../../assets/scratch/icon-block-change-y.png) and **set size to** ![set size to (100) %](../../assets/scratch/icon-block-set-size.png), still with their plain number in them.
+3. Fill the green blocks **from the outside in, and y position last**. If you drop a block on a slot that's already full, it knocks the old block out of the script.
+   - **repeat until:** drop **( ) < ( )** ![( ) < (50)](../../assets/scratch/icon-block-less-than.png) in its slot. Type `-170` on the right.
+   - **change y by:** drop **( ) / ( )** ![( ) / ( )](../../assets/scratch/icon-block-divide.png) in. Type `12` on its right. Then drop **( ) − ( )** ![( ) − ( )](../../assets/scratch/icon-block-subtract.png) into its **left** space and type `70` on the minus's right.
+   - **set size to:** drop **( ) − ( )** ![( ) − ( )](../../assets/scratch/icon-block-subtract.png) in. Type `70` on its **left**.
+   - **Last,** drag **y position** ![y position](../../assets/scratch/icon-block-y-position.png) (Motion) into the three empty spaces that are left: the left of **<**, the left of the minus inside change y, and the right of the minus in set size.
+   - If a block pops out and lands loose, right-click the code area and choose **Clean up Blocks** to find it, then drag it back.
+4. Check your script against the Code Hint below.
+5. Click the green flag. Stripes appear at the horizon, tiny, then rush down the road, growing and speeding up, and vanish at the bottom.
+6. Choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your browser saves `barrel-run.sb3`. You keep adding to this file in Lessons 7 to 9.
+
+```scratch
+when I start as a clone
+go to x: 0 y: 60
+show
+repeat until <(y position) < (-170)>
+    change y by (((y position) - (70)) / (12))
+    set size to ((70) - (y position)) %
+delete this clone
+```
 
 Why it speeds up: **y − 70** is a small number near the horizon and a big one near you, so each clone moves farther every frame as it comes closer. Size works the same way.
 
@@ -126,7 +158,23 @@ Why it speeds up: **y − 70** is a small number near the horizon and a big one 
 
 ## Extra · Finished early?
 
-Optional. Roadside posts: right-click **Stripe** → **duplicate**, name it `Post`. In its clone script, add **set x to ( ( (`70`) − (y position) ) * (`1.2`) )** inside the loop. Posts slide out to the right edge of the road as they come. (A second copy with `-1.2` gives the left side.)
+Optional. Roadside posts:
+
+1. Right-click **Stripe** → **duplicate**. Scratch names the copy **Stripe2**. Rename it `Post` in the sprite name box.
+2. In Post's clone script, drag **set x to** ![set x to (0)](../../assets/scratch/icon-block-set-x.png) (Motion) inside the loop, under **set size to** ![set size to (100) %](../../assets/scratch/icon-block-set-size.png).
+3. Build its inside from the outside in: drop **( ) * ( )** ![( ) * ( )](../../assets/scratch/icon-block-multiply.png) in and type `1.2` on its right. Drop **( ) − ( )** ![( ) − ( )](../../assets/scratch/icon-block-subtract.png) into its left space and type `70` on the minus's left. Last, drag **y position** ![y position](../../assets/scratch/icon-block-y-position.png) into the minus's right.
+4. Click the green flag. Posts slide out to the right edge of the road as they come. (A second copy with `-1.2` gives the left side.)
+
+```scratch
+when I start as a clone
+go to x: 0 y: 60
+show
+repeat until <(y position) < (-170)>
+    change y by (((y position) - (70)) / (12))
+    set size to ((70) - (y position)) %
+    set x to (((70) - (y position)) * (1.2))
+delete this clone
+```
 
 ## Troubleshooting
 

@@ -1,8 +1,8 @@
 // Site version badge (Rory, Dec 4, 2026): a small "v###" at the top right of every page,
 // so he can tell which version of the site he is looking at.
 // BUMP SITE_VERSION BY 1 ON EVERY PUSH (see CLAUDE.md rule 12).
-window.SITE_VERSION = 488;
-window.SITE_VERSION_DATE = '2026-12-12';
+window.SITE_VERSION = 489;
+window.SITE_VERSION_DATE = '2026-12-13';
 (function () {
   if (window.__siteVersionBadge) return; window.__siteVersionBadge = true;
   function draw() {
