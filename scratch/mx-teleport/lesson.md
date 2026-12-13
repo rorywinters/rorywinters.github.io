@@ -12,7 +12,7 @@ You add two cyan pads. Step on Pad A and you appear on Pad B, far across the maz
 
 - **Learning objective:** We are learning to move one sprite to another sprite's position when they touch.
 - **Prior knowledge:** [Art and Animation for the Maze](../maze-6-art-and-animation/) (the finished Maze Game)
-- **File you need:** your latest Maze Game file, for example `maze-game-art.sb3`
+- **File you need:** your latest Maze Game file, for example **maze-game-art.sb3** (in your **Downloads** folder)
 - **Time:** about 15 minutes
 
 ### Success criteria
@@ -85,7 +85,7 @@ Two-way | Pad B → Pad A · then wait 1 so you don't bounce back
 1. Click **Player**. At the bottom of its forever, add the if from the table. Set **touching** to **Pad A**. Drag **go to (random position)** ![go to (random position)](../../assets/scratch/icon-block-go-to-random.png) inside and change its dropdown to **Pad B**.
 2. Give Pad A both pad scripts, then drag them onto Pad B's tile.
 3. Play and step onto Pad A. You appear on Pad B.
-4. Save with **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png) as `maze-teleport.sb3`.
+4. Save it: click the project title box at the top of Scratch and change the name to `maze-teleport`. (Click the grey box to copy the name, then click in the title box and press **Ctrl+V**.) Then choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your file **maze-teleport.sb3** goes to your **Downloads** folder. The grey box only copies the name. It doesn't download anything.
 
 - [ ] Touching Pad A puts the player on Pad B
 - [ ] Standing on Pad B does nothing

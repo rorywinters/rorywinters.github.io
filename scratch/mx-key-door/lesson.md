@@ -12,7 +12,7 @@ A brown door blocks the path to the goal and acts like a wall. Somewhere else is
 
 - **Learning objective:** We are learning to use a broadcast to change one sprite when another is touched, and add a new kind of wall.
 - **Prior knowledge:** [Art and Animation for the Maze](../maze-6-art-and-animation/) (the finished Maze Game)
-- **File you need:** your latest Maze Game file, for example `maze-game-art.sb3`
+- **File you need:** your latest Maze Game file, for example **maze-game-art.sb3** (in your **Downloads** folder)
 - **Time:** about 20 minutes
 
 ### Success criteria
@@ -117,7 +117,7 @@ Key count | Keys variable shown on stage
 1. Build the Key script. Make a new message `unlock` in the **broadcast** dropdown.
 2. Build the Door scripts.
 3. Play. The door blocks you, you fetch the key, and the door disappears. A hidden sprite can't be touched, so the path is open.
-4. Save with **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png) as `maze-key-door.sb3`.
+4. Save it: click the project title box at the top of Scratch and change the name to `maze-key-door`. (Click the grey box to copy the name, then click in the title box and press **Ctrl+V**.) Then choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your file **maze-key-door.sb3** goes to your **Downloads** folder. The grey box only copies the name. It doesn't download anything.
 
 - [ ] Touching the key makes the door vanish
 - [ ] The green flag brings back the key and a locked door

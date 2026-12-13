@@ -12,7 +12,7 @@ Your maze needs an ending. You paint a **You Win** screen and a **Game Over** sc
 
 - **Learning objective:** We are learning to use broadcast messages so one sprite can tell the whole game to change screens.
 - **Prior knowledge:** [Enemies and Lives](../maze-4-enemies-and-lives/) (Lives, touching color)
-- **File you need:** your `maze-game-4.sb3` from Enemies and Lives
+- **File you need:** your **maze-game-4.sb3** (in your **Downloads** folder) from Enemies and Lives
 - **Time:** about 30 minutes
 
 ### Success criteria
@@ -67,7 +67,7 @@ Sound | Stage plays a sound on each screen
 
 ## Part 1 · Open and save a copy
 
-1. Open `maze-game-4.sb3` with **File → Load from your computer** ![File menu](../../assets/scratch/icon-menu-file.png).
+1. Choose **File → Load from your computer** ![File menu](../../assets/scratch/icon-menu-file.png) and open **maze-game-4.sb3** from your **Downloads** folder.
 2. Change the title box to `maze-game-final`.
 
 - [ ] Maze, player, coins and two enemies are back
@@ -144,7 +144,7 @@ The short wait gives every sprite time to hide before **stop all** ![stop (all)]
 1. Click the green flag and reach the green square. The You Win screen shows with your Score.
 2. Click the green flag again. Everything comes back: maze, coins, enemies, Score 0, Lives 3.
 3. Now let the enemies catch you three times. The Game Over screen shows.
-4. Save as `maze-game-final.sb3` with **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png).
+4. Save it: click the project title box at the top of Scratch and change the name to `maze-game-final`. (Click the grey box to copy the name, then click in the title box and press **Ctrl+V**.) Then choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your file **maze-game-final.sb3** goes to your **Downloads** folder. The grey box only copies the name. It doesn't download anything.
 
 - [ ] Reaching the goal shows **You Win** with nothing else on screen but the variables
 - [ ] Losing three lives shows **Game Over**

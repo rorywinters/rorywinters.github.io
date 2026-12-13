@@ -12,7 +12,7 @@ A giant boss patrols near the goal. It takes five hits to beat, flashes every ti
 
 - **Learning objective:** We are learning to give an enemy health with a variable and change the win condition.
 - **Prior knowledge:** [Art and Animation for the Maze](../maze-6-art-and-animation/) (the finished Maze Game), [Projectiles](../mx-projectiles/) and [Destroy Minions](../mx-destroy/)
-- **File you need:** your latest Maze Game file, for example `maze-game-art.sb3`
+- **File you need:** your latest Maze Game file, for example **maze-game-art.sb3** (in your **Downloads** folder)
 - **Time:** about 30 minutes
 
 ### Success criteria
@@ -94,7 +94,7 @@ Angry | below 3 HP: glide faster
 
 1. Click **Player**. In the **if touching color (green)?** block, drag **touching color** out, drop in **and** ![< > and < >](../../assets/scratch/icon-block-and.png), and put it back on the left. On the right put **BossHP < 1**.
 2. Play. Touching the goal does nothing while the boss is alive. Beat it, then reach the goal to win.
-3. Save with **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png) as `maze-boss.sb3`.
+3. Save it: click the project title box at the top of Scratch and change the name to `maze-boss`. (Click the grey box to copy the name, then click in the title box and press **Ctrl+V**.) Then choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your file **maze-boss.sb3** goes to your **Downloads** folder. The grey box only copies the name. It doesn't download anything.
 
 - [ ] You can't win until BossHP is 0
 - [ ] **maze-boss.sb3** is saved

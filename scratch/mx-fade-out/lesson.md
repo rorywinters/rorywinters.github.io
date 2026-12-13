@@ -12,7 +12,7 @@ Right now a coin just blinks out. You make it dissolve instead: it floats up and
 
 - **Learning objective:** We are learning to animate a sprite disappearing with the ghost effect in a repeat loop.
 - **Prior knowledge:** [Art and Animation for the Maze](../maze-6-art-and-animation/) (the finished Maze Game)
-- **File you need:** your latest Maze Game file, for example `maze-game-art.sb3`
+- **File you need:** your latest Maze Game file, for example **maze-game-art.sb3** (in your **Downloads** folder)
 - **Time:** about 15 minutes
 
 ### Success criteria
@@ -84,7 +84,7 @@ Ten steps of 10 takes the ghost from 0 to 100: fully invisible. The coin also ri
 1. Drag the coin back to its spot on the stage if it moved. Drag **go to x: y:** ![go to x: () y: ()](../../assets/scratch/icon-block-go-to-xy.png) from the palette (it holds the coin's spot) and snap it under **when green flag clicked**. Add **clear graphic effects** ![clear graphic effects](../../assets/scratch/icon-block-clear-graphic-effects.png) above it.
 2. Without these, the coin would start the next game invisible and 20 steps too high.
 3. Drag the finished script onto each other coin's tile. On each coin, delete its old collect script, then fix the new **go to x: y:** numbers: drag the coin to its spot and drag a fresh **go to** from the palette over the old one.
-4. Save with **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png) as `maze-fade.sb3`.
+4. Save it: click the project title box at the top of Scratch and change the name to `maze-fade`. (Click the grey box to copy the name, then click in the title box and press **Ctrl+V**.) Then choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your file **maze-fade.sb3** goes to your **Downloads** folder. The grey box only copies the name. It doesn't download anything.
 
 - [ ] Every coin fades and floats when collected
 - [ ] The green flag brings every coin back, solid, in its own spot

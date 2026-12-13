@@ -12,7 +12,7 @@ You add a special pickup: a purple gem that spins all the time and is worth 3 po
 
 - **Learning objective:** We are learning to make a sprite spin by turning it a few degrees every frame.
 - **Prior knowledge:** [Art and Animation for the Maze](../maze-6-art-and-animation/) (the finished Maze Game)
-- **File you need:** your latest Maze Game file, for example `maze-game-art.sb3`
+- **File you need:** your latest Maze Game file, for example **maze-game-art.sb3** (in your **Downloads** folder)
 - **Time:** about 15 minutes
 
 ### Success criteria
@@ -98,7 +98,7 @@ Wobble | turn right 10 · wait 0.2 · turn left 10
 
 1. Build the Spin script as a separate script.
 2. Click the green flag. The gem spins all the time, even while you play.
-3. Save with **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png) as `maze-gem.sb3`.
+3. Save it: click the project title box at the top of Scratch and change the name to `maze-gem`. (Click the grey box to copy the name, then click in the title box and press **Ctrl+V**.) Then choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your file **maze-gem.sb3** goes to your **Downloads** folder. The grey box only copies the name. It doesn't download anything.
 
 - [ ] The gem spins smoothly around its middle
 - [ ] **maze-gem.sb3** is saved

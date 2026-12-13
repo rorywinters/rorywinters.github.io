@@ -12,7 +12,7 @@ A game needs a goal and a challenge that grows. You add a **Score** for every ba
 
 - **Learning objective:** We are learning to use shared variables to keep score and raise the difficulty over time.
 - **Prior knowledge:** [Dodge the Barrels](../s8-dodge-the-barrels/) (variables, clones in lanes)
-- **File you need:** your `barrel-run-2.sb3` from Lesson 7
+- **File you need:** your **barrel-run-2.sb3** (in your **Downloads** folder) from Lesson 7
 - **Time:** about 30 minutes
 
 ### Success criteria
@@ -64,7 +64,7 @@ High score | Make High Score · if Score > High Score → set High Score to Scor
 | `Score` | **For all sprites** | ticked (shows) |
 | `Speed` | **For all sprites** | ticked for now (untick when you're done testing) |
 
-1. Open `barrel-run-2.sb3` and name it `barrel-run-3`.
+1. Choose **File → Load from your computer** ![File menu](../../assets/scratch/icon-menu-file.png) and open **barrel-run-2.sb3** from your **Downloads** folder. Then click the project title box at the top of Scratch and change the name to `barrel-run-3` (click the grey box to copy it, then press **Ctrl+V** in the title box).
 2. Click **Variables** ![Variables](../../assets/scratch/icon-cat-variables.png), then **Make a Variable** ![Make a Variable](../../assets/scratch/icon-block-make-a-variable.png). Type `Score`, leave **For all sprites** chosen, click **OK**. A **Score** box appears top-left of the stage.
 3. Do the same for `Speed`.
 
@@ -115,7 +115,7 @@ High score | Make High Score · if Score > High Score → set High Score to Scor
 3. In the barrel spawner, wrap **pick random 1 to 2** ![pick random (1) to (10)](../../assets/scratch/icon-block-pick-random.png) in a **( ) / ( )** ![( ) / ( )](../../assets/scratch/icon-block-divide.png) with **Speed** on the right. As Speed goes up, barrels come more often.
 4. Also in the barrel spawner, put **wait (`1`) seconds** ![wait (1) seconds](../../assets/scratch/icon-block-wait.png) between **hide** ![hide](../../assets/scratch/icon-block-hide.png) and **forever** ![forever](../../assets/scratch/icon-block-forever.png). That gives the Car a moment to set Speed to 1 first, so the spawner never divides by 0, and gives the player a second to get ready.
 5. Click the green flag and survive as long as you can. After a minute, the road is clearly faster.
-6. Untick **Speed** in the palette so only **Score** shows. Save `barrel-run-3.sb3`.
+6. Untick **Speed** in the palette so only **Score** shows. Save it: click the project title box at the top of Scratch and change the name to `barrel-run-3`. (Click the grey box to copy the name, then click in the title box and press **Ctrl+V**.) Then choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your file **barrel-run-3.sb3** goes to your **Downloads** folder. The grey box only copies the name. It doesn't download anything.
 
 - [ ] The stripes and barrels get faster the longer you play
 - [ ] Only Score shows on the stage, and **barrel-run-3.sb3** is saved

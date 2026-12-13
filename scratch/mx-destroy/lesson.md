@@ -12,7 +12,7 @@ Your shots fly straight through minions. Now a shot that hits a minion destroys 
 
 - **Learning objective:** We are learning to detect when a clone hits an enemy and remove both.
 - **Prior knowledge:** [Art and Animation for the Maze](../maze-6-art-and-animation/) (the finished Maze Game), [Projectiles](../mx-projectiles/) (the Shot clones)
-- **File you need:** your latest Maze Game file, for example `maze-game-art.sb3`
+- **File you need:** your latest Maze Game file, for example **maze-game-art.sb3** (in your **Downloads** folder)
 - **Time:** about 15 minutes
 
 ### Success criteria
@@ -81,7 +81,7 @@ Two hits | a Hits variable for this sprite only
 1. Click **Enemy** and build the Destroyed script. Touching **Shot** counts every shot clone.
 2. Drag the script onto every other minion's tile.
 3. Play and shoot a minion. It disappears and Score jumps by 5. Its patrol keeps running while hidden, but a hidden sprite can't hurt you.
-4. Save with **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png) as `maze-destroy.sb3`.
+4. Save it: click the project title box at the top of Scratch and change the name to `maze-destroy`. (Click the grey box to copy the name, then click in the title box and press **Ctrl+V**.) Then choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your file **maze-destroy.sb3** goes to your **Downloads** folder. The grey box only copies the name. It doesn't download anything.
 
 - [ ] One shot destroys a minion and gives 5 points
 - [ ] Destroyed minions come back with the green flag

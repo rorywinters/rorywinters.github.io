@@ -12,7 +12,7 @@ Getting caught now sends you back to the start. Instead, you will lose a life, s
 
 - **Learning objective:** We are learning to use a sprite-only variable as an on/off switch that changes what the game loop does.
 - **Prior knowledge:** [Art and Animation for the Maze](../maze-6-art-and-animation/) (the finished Maze Game)
-- **File you need:** your latest Maze Game file, for example `maze-game-art.sb3`
+- **File you need:** your latest Maze Game file, for example **maze-game-art.sb3** (in your **Downloads** folder)
 - **Time:** about 20 minutes
 
 ### Success criteria
@@ -96,7 +96,7 @@ Longer | repeat 12 = 3 seconds
 1. Build the Flash script as a separate script. In each **set effect to** block, change **color** to **ghost**.
 2. 8 flashes × 0.25 seconds = 2 seconds of safety.
 3. Play and touch a minion. Lives drops by 1 and you flash, and you can walk right through minions until the flashing stops.
-4. Save with **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png) as `maze-stunned.sb3`.
+4. Save it: click the project title box at the top of Scratch and change the name to `maze-stunned`. (Click the grey box to copy the name, then click in the title box and press **Ctrl+V**.) Then choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your file **maze-stunned.sb3** goes to your **Downloads** folder. The grey box only copies the name. It doesn't download anything.
 
 - [ ] One hit costs exactly one life, then the player flashes for 2 seconds
 - [ ] Minions can't hurt the player while it flashes

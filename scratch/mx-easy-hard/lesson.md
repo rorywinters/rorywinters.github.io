@@ -12,7 +12,7 @@ Before the game starts, a question box asks **Easy or Hard?**. Easy gives 3 live
 
 - **Learning objective:** We are learning to ask the player a question and use the answer to change the game's settings.
 - **Prior knowledge:** [Art and Animation for the Maze](../maze-6-art-and-animation/) (the finished Maze Game)
-- **File you need:** your latest Maze Game file, for example `maze-game-art.sb3`
+- **File you need:** your latest Maze Game file, for example **maze-game-art.sb3** (in your **Downloads** folder)
 - **Time:** about 25 minutes
 
 ### Success criteria
@@ -106,7 +106,7 @@ Medium | M → Lives 2 · glide (3.5 - Mode)
 1. On **Enemy**, drop **( ) - ( )** (Operators) into the seconds space of each glide. Type `3` on the left and drop **Mode** on the right. Easy: 3 − 1 = 2 seconds. Hard: 3 − 2 = 1 second, twice as fast.
 2. Do the same on every gliding minion.
 3. Play once on Easy and once on Hard.
-4. Save with **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png) as `maze-easy-hard.sb3`.
+4. Save it: click the project title box at the top of Scratch and change the name to `maze-easy-hard`. (Click the grey box to copy the name, then click in the title box and press **Ctrl+V**.) Then choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your file **maze-easy-hard.sb3** goes to your **Downloads** folder. The grey box only copies the name. It doesn't download anything.
 
 - [ ] On Hard the minions glide twice as fast and you have 1 life
 - [ ] **maze-easy-hard.sb3** is saved

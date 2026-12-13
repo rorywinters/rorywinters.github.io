@@ -13,7 +13,7 @@ In Lesson 0 the cat jerked and paused when you held a key down. Now you build on
 
 - **Learning objective:** We are learning to use a forever loop and if blocks to check the keys every frame.
 - **Prior knowledge:** [Meet Scratch](../s1-meet-scratch/) (blocks, x and y, saving a project)
-- **File you need:** your `my-first-scratch.sb3` from Lesson 0
+- **File you need:** your **my-first-scratch.sb3** (in your **Downloads** folder) from Lesson 0
 - **Time:** about 25 minutes
 
 ### Success criteria
@@ -62,7 +62,7 @@ Screen wrap | Try different set x / set y numbers | Code Hint has the answer
 ## Part 1 · Open and save a copy
 
 1. Go to [scratch.mit.edu](https://scratch.mit.edu) and click **Create**.
-2. Choose **File → Load from your computer** ![File menu](../../assets/scratch/icon-menu-file.png), pick `my-first-scratch.sb3` and click **Open**. Your five scripts appear.
+2. Choose **File → Load from your computer** ![File menu](../../assets/scratch/icon-menu-file.png) pick **my-first-scratch.sb3** in your **Downloads** folder and click **Open**. Your five scripts appear.
 3. Change the title box to `smooth-moves`. Saving under a new name keeps Lesson 0 safe.
 
 - [ ] Your Lesson 0 scripts are in the code area
@@ -179,7 +179,7 @@ forever
 
 ### 3C · Save it
 
-1. Choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your browser saves `smooth-moves.sb3`.
+1. Save it: click the project title box at the top of Scratch and change the name to `smooth-moves`. (Click the grey box to copy the name, then click in the title box and press **Ctrl+V**.) Then choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your file **smooth-moves.sb3** goes to your **Downloads** folder. The grey box only copies the name. It doesn't download anything.
 
 - [ ] The cat stops at all four edges
 - [ ] **smooth-moves.sb3** is saved in your folder

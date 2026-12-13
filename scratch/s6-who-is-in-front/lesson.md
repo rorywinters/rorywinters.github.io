@@ -13,7 +13,7 @@ Walk your cat up past the crate and something looks wrong: it's always drawn on 
 
 - **Learning objective:** We are learning to sort sprites by depth so nearer things are drawn in front.
 - **Prior knowledge:** [Far Away Looks Small](../s5-far-looks-small/) (the size formula, y as depth)
-- **File you need:** your `depth-world-2.sb3` from Lesson 4
+- **File you need:** your **depth-world-2.sb3** (in your **Downloads** folder) from Lesson 4
 - **Time:** about 25 minutes
 
 ### Success criteria
@@ -58,7 +58,7 @@ Haze | in forever: set ghost effect to ((y position + 180) ÷ 6)
 
 ## Part 1 · See the problem
 
-1. Open `depth-world-2.sb3` and name it `depth-world-3`.
+1. Choose **File → Load from your computer** ![File menu](../../assets/scratch/icon-menu-file.png) and open **depth-world-2.sb3** from your **Downloads** folder. Then click the project title box at the top of Scratch and change the name to `depth-world-3` (click the grey box to copy it, then press **Ctrl+V** in the title box).
 2. Click the green flag. Walk the cat to just **below** the crate (nearer to you), then left and right across it.
 3. The near cat disappears **behind** the crate. That's wrong: it's closer to you, so it should be in front.
 
@@ -95,7 +95,7 @@ Scratch draws sprites in layers. The crate was painted and dragged after the cat
 5. Click the green flag. Walk above the crate: the cat goes behind it. Walk below: the cat is in front.
    ![Cat above the crate (y 8): smaller, and hidden behind the crate](../../assets/scratch/shots/who-is-in-front-cat-behind.png)
    ![Cat below the crate (y -84): bigger, and drawn in front of the crate](../../assets/scratch/shots/who-is-in-front-cat-in-front.png)
-6. Choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your browser saves `depth-world-3.sb3`.
+6. Save it: click the project title box at the top of Scratch and change the name to `depth-world-3`. (Click the grey box to copy the name, then click in the title box and press **Ctrl+V**.) Then choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your file **depth-world-3.sb3** goes to your **Downloads** folder. The grey box only copies the name. It doesn't download anything.
 
 A lower y is nearer to you, so if the cat's y is lower than the crate's, the cat is nearer and goes in front. The backdrop always stays at the very back.
 

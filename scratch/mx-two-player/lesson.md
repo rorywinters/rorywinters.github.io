@@ -12,7 +12,7 @@ A friend joins on the same keyboard. Player 2 is a black ball moved with **W A S
 
 - **Learning objective:** We are learning to reuse a sprite's code for a second player and make other sprites react to either player.
 - **Prior knowledge:** [Art and Animation for the Maze](../maze-6-art-and-animation/) (the finished Maze Game)
-- **File you need:** your latest Maze Game file, for example `maze-game-art.sb3`
+- **File you need:** your latest Maze Game file, for example **maze-game-art.sb3** (in your **Downloads** folder)
 - **Time:** about 30 minutes
 
 ### Success criteria
@@ -102,7 +102,7 @@ Own scores | Score2 for Player 2
 
 1. Click **Coin**. Drag **touching (Player)?** out of its **wait until**, drop **or** ![< > or < >](../../assets/scratch/icon-block-or.png) in, put it back on the left, and add **touching (Player2)?** ![touching ( )?](../../assets/scratch/icon-block-touching.png) on the right.
 2. Do the same on every coin, and on any gem, heart or key you've added.
-3. Save with **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png) as `maze-two-player.sb3`.
+3. Save it: click the project title box at the top of Scratch and change the name to `maze-two-player`. (Click the grey box to copy the name, then click in the title box and press **Ctrl+V**.) Then choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your file **maze-two-player.sb3** goes to your **Downloads** folder. The grey box only copies the name. It doesn't download anything.
 
 - [ ] Either player can collect every pickup
 - [ ] Either player reaching the goal shows You Win

@@ -12,7 +12,7 @@ You add a countdown. A **Time** box starts at 60 and drops by 1 every second; if
 
 - **Learning objective:** We are learning to use a loop and a variable to count down time.
 - **Prior knowledge:** [Art and Animation for the Maze](../maze-6-art-and-animation/) (the finished Maze Game)
-- **File you need:** your latest Maze Game file, for example `maze-game-art.sb3`
+- **File you need:** your latest Maze Game file, for example **maze-game-art.sb3** (in your **Downloads** folder)
 - **Time:** about 15 minutes
 
 ### Success criteria
@@ -78,7 +78,7 @@ More time | coins: change Time by 5
 2. **broadcast (game over)** ![broadcast (message1)](../../assets/scratch/icon-block-broadcast.png) goes **under** the repeat until, not inside it. It uses the message you made in Win and Lose Screens.
 3. Click the green flag and wait. Time counts down, and at 0 the Game Over screen shows.
 4. Play again and reach the goal in time. The You Win screen shows and the clock stops, because **stop all** ![stop (all)](../../assets/scratch/icon-block-stop.png) stops every script.
-5. Save with **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png) as `maze-timer.sb3`.
+5. Save it: click the project title box at the top of Scratch and change the name to `maze-timer`. (Click the grey box to copy the name, then click in the title box and press **Ctrl+V**.) Then choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your file **maze-timer.sb3** goes to your **Downloads** folder. The grey box only copies the name. It doesn't download anything.
 
 - [ ] Time starts at 60 and drops once a second
 - [ ] At 0 the Game Over screen shows

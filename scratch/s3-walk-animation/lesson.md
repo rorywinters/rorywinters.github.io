@@ -13,7 +13,7 @@ Your cat glides, but it slides like a statue and always faces right. Now it turn
 
 - **Learning objective:** We are learning to animate a sprite by switching costumes while it moves.
 - **Prior knowledge:** [Smooth Moves](../s2-forever-and-if/) (the forever loop and if blocks)
-- **File you need:** your `smooth-moves.sb3` from Lesson 1
+- **File you need:** your **smooth-moves.sb3** (in your **Downloads** folder) from Lesson 1
 - **Time:** about 25 minutes
 
 ### Success criteria
@@ -65,7 +65,7 @@ Footsteps | inside the legs if | start sound Pop · volume 30
 
 ## Part 1 · Open and look at the costumes
 
-1. At [scratch.mit.edu](https://scratch.mit.edu), click **Create**, then **File → Load from your computer** ![File menu](../../assets/scratch/icon-menu-file.png) and open `smooth-moves.sb3`.
+1. At [scratch.mit.edu](https://scratch.mit.edu), click **Create**, then **File → Load from your computer** ![File menu](../../assets/scratch/icon-menu-file.png) and open **smooth-moves.sb3** from your **Downloads** folder.
 2. Change the title box to `walk-cycle`.
 3. Click the **Costumes** ![Costumes tab](../../assets/scratch/icon-tab-costumes.png) tab. The cat has two costumes, **costume1** and **costume2**, with its legs in different spots.
    ![Costumes tab with costume1 picked: costume1 and costume2 in the list on the left, the cat in the paint editor and on the stage](../../assets/scratch/shots/costumes-tab-costume1.png)
@@ -134,7 +134,7 @@ forever
 6. Inside the if, put **next costume** ![next costume](../../assets/scratch/icon-block-next-costume.png) (Looks) and then **wait (1) seconds** ![wait (1) seconds](../../assets/scratch/icon-block-wait.png) (Control). Type `0.15` in the wait.
 7. Click the green flag and walk left and right. The legs move while a key is down and stop when you let go.
    ![Both finished scripts: movement on top, legs underneath](../../assets/scratch/shots/walk-cycle-both-scripts.png)
-8. Choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your browser saves `walk-cycle.sb3`.
+8. Save it: click the project title box at the top of Scratch and change the name to `walk-cycle`. (Click the grey box to copy the name, then click in the title box and press **Ctrl+V**.) Then choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your file **walk-cycle.sb3** goes to your **Downloads** folder. The grey box only copies the name. It doesn't download anything.
 
 ```scratch
 @shot ../../assets/scratch/shots/walk-cycle-both-scripts.png

@@ -13,7 +13,7 @@ Things far away look smaller. You paint a horizon, then make the cat shrink as i
 
 - **Learning objective:** We are learning to fake depth by changing a sprite's size with its y position.
 - **Prior knowledge:** [Draw a Shaded 3D Box](../s4-shaded-box/) (the depth-world project, the paint editor)
-- **File you need:** your `depth-world.sb3` from Lesson 3
+- **File you need:** your **depth-world.sb3** (in your **Downloads** folder) from Lesson 3
 - **Time:** about 30 minutes
 
 ### Success criteria
@@ -72,7 +72,7 @@ Slow far away | right: change x by (4 × size ÷ 100) · left: change x by (−4
 | Sky | **#8FD3F5**: **Color** `56`, **Saturation** `42`, **Brightness** `96` | top third of the canvas |
 | Grass | **#5AB04A**: **Color** `31`, **Saturation** `58`, **Brightness** `69` | everything below the sky |
 
-1. Open `depth-world.sb3` and name it `depth-world-2`.
+1. Choose **File → Load from your computer** ![File menu](../../assets/scratch/icon-menu-file.png) and open **depth-world.sb3** from your **Downloads** folder. Then click the project title box at the top of Scratch and change the name to `depth-world-2` (click the grey box to copy it, then press **Ctrl+V** in the title box).
 2. Click the **Stage** pane, far right of the sprite pane. Click the **Backdrops** tab. A blank white backdrop opens in the paint editor. (Its name box still says **Costume**; that's normal.)
 3. With the **Rectangle** ![Rectangle](../../assets/scratch/icon-paint-tool-rectangle.png) tool and no outline, draw a light-blue rectangle across the whole top third of the canvas. Set **Fill** ![Fill](../../assets/scratch/icon-paint-fill-colour.png) to **Color** `56`, **Saturation** `42`, **Brightness** `96` (**#8FD3F5**) first.
 4. Click an empty spot so the sky isn't picked, set **Fill** ![Fill](../../assets/scratch/icon-paint-fill-colour.png) to **Color** `31`, **Saturation** `58`, **Brightness** `69` (**#5AB04A**), then draw a green rectangle that fills everything underneath. Let it go past the canvas edges so no white shows. The line where they meet is your horizon.
@@ -177,7 +177,7 @@ forever
 3. Drag the little script left on the cat back to the block palette to delete it. Don't skip this: if it stays, the cat jumps to that spot every time you click the green flag.
 4. Click the **Crate**. Change its **go to x: y:** ![go to x: () y: ()](../../assets/scratch/icon-block-go-to-xy.png) to x `-120`, y `-20`.
 5. Click the green flag. Walk the cat up past the crate and back down. They now look like they're on the same ground, and the cat is bigger than the crate only when it's in front of it.
-6. Choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your browser saves `depth-world-2.sb3`.
+6. Save it: click the project title box at the top of Scratch and change the name to `depth-world-2`. (Click the grey box to copy the name, then click in the title box and press **Ctrl+V**.) Then choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your file **depth-world-2.sb3** goes to your **Downloads** folder. The grey box only copies the name. It doesn't download anything.
 
 ```scratch
 @shot ../../assets/scratch/shots/far-looks-small-crate-script.png

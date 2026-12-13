@@ -1,5 +1,12 @@
 [
   {
+    "id": "scratch-save-steps-dec13",
+    "date": "Dec 13",
+    "title": "Every Scratch lesson (0 to 9, Maze Game and Maze Extras): save steps rewritten. The grey box only copies the name; students put it in the project title box, then File → Save to your computer, and the .sb3 lands in Downloads. Open steps now name the file to pick from Downloads (bold, no grey box)",
+    "url": "/scratch/s5-far-looks-small/",
+    "note": "Made by Script 28 (tools/scratch_save_steps.py). Check Lesson 4 step 6 and Lesson 5 Part 1 step 1. Please check: does Scratch name the saved file from the title box (e.g. depth-world-2.sb3)?"
+  },
+  {
     "id": "scratch-6-run1-fixes-dec13",
     "date": "Dec 13",
     "title": "Scratch Lesson 6 (The Road Comes to You), fixes from test run 1: slider numbers beside every hex colour, click empty canvas before each colour change, zoom in and draw the stripe on the centre mark, build order for the green operator blocks, a save step, Code Hints added, Extra renames Stripe2 to Post",

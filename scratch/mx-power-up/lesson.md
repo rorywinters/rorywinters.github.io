@@ -12,7 +12,7 @@ You add a power-up: a pink heart that shows up after a few seconds and gives you
 
 - **Learning objective:** We are learning to make a pickup that changes a different variable and appears after a random delay.
 - **Prior knowledge:** [Art and Animation for the Maze](../maze-6-art-and-animation/) (the finished Maze Game)
-- **File you need:** your latest Maze Game file, for example `maze-game-art.sb3`
+- **File you need:** your latest Maze Game file, for example **maze-game-art.sb3** (in your **Downloads** folder)
 - **Time:** about 15 minutes
 
 ### Success criteria
@@ -83,7 +83,7 @@ Two hearts | duplicate · different spot
 
 1. Click **Code** ![Code tab](../../assets/scratch/icon-tab-code.png) and build both scripts. Drop **pick random** ![pick random (1) to (10)](../../assets/scratch/icon-block-pick-random.png) (Operators) into the number space of **wait** and type `5` and `15`.
 2. Play. After 5 to 15 seconds the heart appears. Grab it: Lives goes up by 1.
-3. Save with **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png) as `maze-power-up.sb3`.
+3. Save it: click the project title box at the top of Scratch and change the name to `maze-power-up`. (Click the grey box to copy the name, then click in the title box and press **Ctrl+V**.) Then choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your file **maze-power-up.sb3** goes to your **Downloads** folder. The grey box only copies the name. It doesn't download anything.
 
 - [ ] The heart appears after a different wait each game
 - [ ] Grabbing it adds 1 to Lives

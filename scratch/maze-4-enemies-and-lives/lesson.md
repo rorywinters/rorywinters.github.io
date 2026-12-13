@@ -12,7 +12,7 @@ The maze gets dangerous. A red enemy (we'll call them **minions**) glides back a
 
 - **Learning objective:** We are learning to move an enemy on a patrol path and use a second variable to track lives.
 - **Prior knowledge:** [Coins and Points](../maze-3-coins-and-points/) (variables, the Stage reset script)
-- **File you need:** your `maze-game-3.sb3` from Coins and Points
+- **File you need:** your **maze-game-3.sb3** (in your **Downloads** folder) from Coins and Points
 - **Time:** about 30 minutes
 
 ### Success criteria
@@ -62,7 +62,7 @@ Faster | glide 1 secs · or 3 enemies
 
 ## Part 1 · Open and save a copy
 
-1. Open `maze-game-3.sb3` with **File → Load from your computer** ![File menu](../../assets/scratch/icon-menu-file.png).
+1. Choose **File → Load from your computer** ![File menu](../../assets/scratch/icon-menu-file.png) and open **maze-game-3.sb3** from your **Downloads** folder.
 2. Change the title box to `maze-game-4`.
 
 - [ ] The maze, player, coins and Score are back
@@ -131,7 +131,7 @@ Checking the red colour, instead of the sprite name, means every red enemy you a
 
 1. Right-click **Enemy** and choose **duplicate**. Drag **Enemy2** into a different corridor, at its end A.
 2. Click **Enemy2**. Drag a fresh **go to x: y:** ![go to x: () y: ()](../../assets/scratch/icon-block-go-to-xy.png) from the palette over the old one, or type the new numbers in. Do the same for both glides, as in Part 3.
-3. Play the whole game. Save as `maze-game-4.sb3` with **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png).
+3. Play the whole game. Save it: click the project title box at the top of Scratch and change the name to `maze-game-4`. (Click the grey box to copy the name, then click in the title box and press **Ctrl+V**.) Then choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your file **maze-game-4.sb3** goes to your **Downloads** folder. The grey box only copies the name. It doesn't download anything.
 
 - [ ] Two enemies patrol two different corridors
 - [ ] **maze-game-4.sb3** is saved

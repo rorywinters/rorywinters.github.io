@@ -141,7 +141,7 @@ Speed | try 2 and 4 instead of 3 · keep all four the same
 3. Inside **forever** ![forever](../../assets/scratch/icon-block-forever.png), build the four **if** ![if < > then](../../assets/scratch/icon-block-if-then.png) blocks from the second table, the same way as in [Smooth Moves Part 2C](../s2-forever-and-if/#part2). The speed is `3` this time, because maze paths are narrow.
 4. Click the **green flag** ![Green flag](../../assets/scratch/icon-green-flag.png). The player jumps to the bottom-left and glides with the arrow keys. It still goes straight through walls; you fix that next lesson.
 5. If the start spot lands on a wall, drag the player to an open spot near the bottom-left, read its **x** ![x position](../../assets/scratch/icon-sprite-x.png) and **y** ![y position](../../assets/scratch/icon-sprite-y.png) in the sprite info, and type those numbers into **go to x: y:** ![go to x: () y: ()](../../assets/scratch/icon-block-go-to-xy.png) instead.
-6. Choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your browser saves `maze-game.sb3`.
+6. Save it: click the project title box at the top of Scratch and change the name to `maze-game`. (Click the grey box to copy the name, then click in the title box and press **Ctrl+V**.) Then choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your file **maze-game.sb3** goes to your **Downloads** folder. The grey box only copies the name. It doesn't download anything.
 
 - [ ] The green flag puts the player at the bottom-left, on the floor (not on a wall)
 - [ ] The arrow keys glide it smoothly in all four directions

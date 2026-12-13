@@ -12,7 +12,7 @@ You make the gem shimmer through the rainbow, using the **color** effect. This i
 
 - **Learning objective:** We are learning to change a sprite's look with a graphic effect in a loop.
 - **Prior knowledge:** [Art and Animation for the Maze](../maze-6-art-and-animation/) (the finished Maze Game), [A Spinning Gem](../mx-spinning-gem/) (the Gem sprite)
-- **File you need:** your latest Maze Game file, for example `maze-game-art.sb3`
+- **File you need:** your latest Maze Game file, for example **maze-game-art.sb3** (in your **Downloads** folder)
 - **Time:** about 10 minutes
 
 ### Success criteria
@@ -66,7 +66,7 @@ Rainbow coins | same script on every coin
 
 1. Click **Gem**, then **Code** ![Code tab](../../assets/scratch/icon-tab-code.png), and build the Rainbow script. The dropdown on **change effect by** already says **color**.
 2. Click the green flag. The gem cycles through the rainbow while it spins.
-3. Save with **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png) as `maze-rainbow.sb3`.
+3. Save it: click the project title box at the top of Scratch and change the name to `maze-rainbow`. (Click the grey box to copy the name, then click in the title box and press **Ctrl+V**.) Then choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your file **maze-rainbow.sb3** goes to your **Downloads** folder. The grey box only copies the name. It doesn't download anything.
 
 - [ ] The gem shimmers through many colours
 - [ ] **maze-rainbow.sb3** is saved

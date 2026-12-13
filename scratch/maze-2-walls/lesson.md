@@ -12,7 +12,7 @@ Your player glides straight through the walls. Now each move checks **touching c
 
 - **Learning objective:** We are learning to detect a collision with a colour and undo the move that caused it.
 - **Prior knowledge:** [Draw a Maze and Move the Player](../maze-1-draw-and-move/) (the maze backdrop, the Player game loop)
-- **File you need:** your `maze-game.sb3` from Draw a Maze and Move
+- **File you need:** your **maze-game.sb3** (in your **Downloads** folder) from Draw a Maze and Move
 - **Time:** about 25 minutes
 
 ### Success criteria
@@ -61,7 +61,7 @@ Bump | start sound pop inside each wall if
 ## Part 1 · Open and save a copy
 
 1. Go to [scratch.mit.edu](https://scratch.mit.edu) and click **Create**.
-2. Choose **File → Load from your computer** ![File menu](../../assets/scratch/icon-menu-file.png) and open `maze-game.sb3`.
+2. Choose **File → Load from your computer** ![File menu](../../assets/scratch/icon-menu-file.png) and open **maze-game.sb3** from your **Downloads** folder.
 3. Change the title box to `maze-game-2`.
 
 - [ ] Your maze and yellow player are back
@@ -114,7 +114,7 @@ The player moves 3, checks, and if it landed on blue it moves back 3. Both happe
 
 1. Click the green flag. Drive along every path and push into every wall.
 2. Hold up and right together while touching a wall. The player slides along the wall instead of sticking, because x and y are checked separately.
-3. Choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png) to save `maze-game-2.sb3`.
+3. Save it: click the project title box at the top of Scratch and change the name to `maze-game-2`. (Click the grey box to copy the name, then click in the title box and press **Ctrl+V**.) Then choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your file **maze-game-2.sb3** goes to your **Downloads** folder. The grey box only copies the name. It doesn't download anything.
 
 - [ ] No wall lets the player through, from any side
 - [ ] Holding two arrows slides the player along a wall

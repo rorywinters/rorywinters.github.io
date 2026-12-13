@@ -12,7 +12,7 @@ Now the road needs a driver and something to dodge. You draw a car from behind, 
 
 - **Learning objective:** We are learning to place clones in lanes with perspective and detect when they hit the player.
 - **Prior knowledge:** [The Road Comes to You](../s7-road-comes-to-you/) (clones, the perspective formula)
-- **File you need:** your `barrel-run.sb3` from Lesson 6
+- **File you need:** your **barrel-run.sb3** (in your **Downloads** folder) from Lesson 6
 - **Time:** about 40 minutes
 
 ### Success criteria
@@ -72,7 +72,7 @@ Crash sound | Sounds tab → Choose a Sound → Crash Cymbal · play sound until
 | Back window | **#BDE7F7** | about 50 × 15, on top of the body |
 | Wheels (2) | **#222222** | about 15 × 15, under the left and right corners |
 
-1. Open `barrel-run.sb3` and name it `barrel-run-2`.
+1. Choose **File → Load from your computer** ![File menu](../../assets/scratch/icon-menu-file.png) and open **barrel-run.sb3** from your **Downloads** folder. Then click the project title box at the top of Scratch and change the name to `barrel-run-2` (click the grey box to copy it, then press **Ctrl+V** in the title box).
 2. **Choose a Sprite → Paint** ![Paint](../../assets/scratch/icon-sprite-menu-paint.png). Name the sprite `Car`. Draw the three parts from the table with the **Rectangle** ![Rectangle](../../assets/scratch/icon-paint-tool-rectangle.png) tool and no outline.
 3. Select everything and drag it onto the canvas centre mark.
 
@@ -140,7 +140,7 @@ Lane × (70 − y) is 0 far away, so every barrel starts at the vanishing point,
 
 1. Add the if from the table. Change **mouse-pointer** to **Car**.
 2. Click the green flag and steer into a barrel. Everything freezes. Click the green flag to play again.
-3. Save `barrel-run-2.sb3`.
+3. Save it: click the project title box at the top of Scratch and change the name to `barrel-run-2`. (Click the grey box to copy the name, then click in the title box and press **Ctrl+V**.) Then choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your file **barrel-run-2.sb3** goes to your **Downloads** folder. The grey box only copies the name. It doesn't download anything.
 
 - [ ] Hitting a barrel stops the game, and missing it lets it pass
 - [ ] **barrel-run-2.sb3** is saved

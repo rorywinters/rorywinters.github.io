@@ -12,7 +12,7 @@ You turn Barrel Run into a finished game: a title screen that waits for the spac
 
 - **Learning objective:** We are learning to control a game's screens with backdrops and broadcast messages.
 - **Prior knowledge:** [Score and Speed](../s9-score-and-speed/) (shared variables, the full Barrel Run game)
-- **File you need:** your `barrel-run-3.sb3` from Lesson 8
+- **File you need:** your **barrel-run-3.sb3** (in your **Downloads** folder) from Lesson 8
 - **Time:** about 35 minutes
 
 ### Success criteria
@@ -67,7 +67,7 @@ Share it | File → Save to your computer · Score shown only while playing
 | `Title` | duplicate of Road | `BARREL RUN` large, `Press space to start` smaller |
 | `Game Over` | duplicate of Road | `GAME OVER` large |
 
-1. Open `barrel-run-3.sb3` and name it `barrel-run-final`.
+1. Choose **File → Load from your computer** ![File menu](../../assets/scratch/icon-menu-file.png) and open **barrel-run-3.sb3** from your **Downloads** folder. Then click the project title box at the top of Scratch and change the name to `barrel-run-final` (click the grey box to copy it, then press **Ctrl+V** in the title box).
 2. Click the **Stage** pane, then **Backdrops**. In the name box above the canvas, rename **backdrop1** to `Road`.
 3. Right-click **Road** in the backdrop list and choose **duplicate**. Rename the copy `Title`.
 4. On **Title**, click the **Text** ![Text](../../assets/scratch/icon-paint-tool-text.png) tool, click on the sky and type `BARREL RUN`. Use the **Select** ![Select tool](../../assets/scratch/icon-paint-tool-select.png) tool and drag a corner handle to make it big. Add `Press space to start` underneath, smaller.
@@ -115,7 +115,7 @@ Clone scripts (**when I start as a clone** ![when I start as a clone](../../asse
 1. On **Barrel**, take **stop all** ![stop (all)](../../assets/scratch/icon-block-stop.png) out of the crash if and put **broadcast** ![broadcast (message1)](../../assets/scratch/icon-block-broadcast.png) in its place. Make a **New message** called `game over`.
 2. Build the Stage and Car scripts from the table.
 3. Play and crash on purpose. The Game Over screen shows, with your **Score** still in its box. Click the green flag to go back to the title.
-4. Save `barrel-run-final.sb3`. That's a finished game.
+4. Save it: click the project title box at the top of Scratch and change the name to `barrel-run-final`. (Click the grey box to copy the name, then click in the title box and press **Ctrl+V**.) Then choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your file **barrel-run-final.sb3** goes to your **Downloads** folder. The grey box only copies the name. It doesn't download anything. That's a finished game.
 
 **stop all** ![stop (all)](../../assets/scratch/icon-block-stop.png) also deletes every clone, so the barrels and stripes vanish from the Game Over screen by themselves.
 

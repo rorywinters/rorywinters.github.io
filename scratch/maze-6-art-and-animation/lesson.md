@@ -12,7 +12,7 @@ Your game works. Now it should look good. You add a second costume to the player
 
 - **Learning objective:** We are learning to animate sprites by switching costumes and to decorate a level without breaking the game.
 - **Prior knowledge:** [Win and Lose Screens](../maze-5-win-and-lose/) (the finished maze), [Walk Animation](../s3-walk-animation/) (costumes)
-- **File you need:** your `maze-game-final.sb3` from Win and Lose Screens
+- **File you need:** your **maze-game-final.sb3** (in your **Downloads** folder) from Win and Lose Screens
 - **Time:** about 30 minutes
 
 ### Success criteria
@@ -62,7 +62,7 @@ Title screen | Paint a Title backdrop · Stage: wait until key space pressed
 
 ## Part 1 · Open and save a copy
 
-1. Open `maze-game-final.sb3` with **File → Load from your computer** ![File menu](../../assets/scratch/icon-menu-file.png).
+1. Choose **File → Load from your computer** ![File menu](../../assets/scratch/icon-menu-file.png) and open **maze-game-final.sb3** from your **Downloads** folder.
 2. Change the title box to `maze-game-art`.
 
 - [ ] The finished maze game is back
@@ -137,7 +137,7 @@ Title screen | Paint a Title backdrop · Stage: wait until key space pressed
 1. Click the **Stage** pane, then **Backdrops**, then **Maze 1**.
 2. Add small grey dots or thin floor-tile lines in the paths with the **Circle** ![Circle](../../assets/scratch/icon-paint-tool-circle.png) or **Line** ![Line](../../assets/scratch/icon-paint-tool-line.png) tool. Keep them off the walls.
 3. Play the whole game once more: walls stop you, coins collect, enemies hurt, the goal wins.
-4. Save as `maze-game-art.sb3` with **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png).
+4. Save it: click the project title box at the top of Scratch and change the name to `maze-game-art`. (Click the grey box to copy the name, then click in the title box and press **Ctrl+V**.) Then choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your file **maze-game-art.sb3** goes to your **Downloads** folder. The grey box only copies the name. It doesn't download anything.
 
 - [ ] The floor is decorated and the game still plays exactly as before
 - [ ] **maze-game-art.sb3** is saved

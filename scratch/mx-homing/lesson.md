@@ -12,7 +12,7 @@ This minion hunts you. It waits until you come within range, then turns to face 
 
 - **Learning objective:** We are learning to make a sprite chase the player with point towards and distance to.
 - **Prior knowledge:** [Art and Animation for the Maze](../maze-6-art-and-animation/) (the finished Maze Game)
-- **File you need:** your latest Maze Game file, for example `maze-game-art.sb3`
+- **File you need:** your latest Maze Game file, for example **maze-game-art.sb3** (in your **Downloads** folder)
 - **Time:** about 15 minutes
 
 ### Success criteria
@@ -79,7 +79,7 @@ Range | try 100 or 250
 1. Build the script. Put **( ) < ( )** ![( ) < (50)](../../assets/scratch/icon-block-less-than.png) in the first if, **distance to** ![distance to (mouse-pointer)](../../assets/scratch/icon-block-distance-to.png) (Sensing) in its left side, set to **Player**, and `150` on the right.
 2. Set **point towards** ![point towards (mouse-pointer)](../../assets/scratch/icon-block-point-towards.png) to **Player**, and the touching colour to the wall blue with the eyedropper.
 3. Play and walk near the Chaser. It wakes up and follows you. It is slower than you (1.5 against your 3), so you can escape, and walls trap it, so lead it into a dead end.
-4. Save with **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png) as `maze-homing.sb3`.
+4. Save it: click the project title box at the top of Scratch and change the name to `maze-homing`. (Click the grey box to copy the name, then click in the title box and press **Ctrl+V**.) Then choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your file **maze-homing.sb3** goes to your **Downloads** folder. The grey box only copies the name. It doesn't download anything.
 
 - [ ] The Chaser stays still until you are close, then follows you
 - [ ] It can't pass through walls

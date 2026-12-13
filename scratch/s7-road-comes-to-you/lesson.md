@@ -63,7 +63,7 @@ Side posts | Duplicate Stripe → rename Stripe2 to Post · x = (70 − y) × 1.
 
 ### 1A · Start and remove the cat
 
-1. At [scratch.mit.edu](https://scratch.mit.edu), click **Create**. Name it `barrel-run`.
+1. At [scratch.mit.edu](https://scratch.mit.edu), click **Create**. Click the **project title box** at the top (it says **Untitled**) and type `barrel-run`.
 2. Right-click the cat in the sprite pane and choose **delete**. Scratch asks **Are you sure you want to delete this sprite?** Click the button that says yes. This game uses sprites you draw.
 
 ### 1B · Paint the road
@@ -132,7 +132,7 @@ forever
    - If a block pops out and lands loose, right-click the code area and choose **Clean up Blocks** to find it, then drag it back.
 4. Check your script against the Code Hint below.
 5. Click the green flag. Stripes appear at the horizon, tiny, then rush down the road, growing and speeding up, and vanish at the bottom.
-6. Choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your browser saves `barrel-run.sb3`. You keep adding to this file in Lessons 7 to 9.
+6. Save it: click the project title box at the top of Scratch and change the name to `barrel-run`. (Click the grey box to copy the name, then click in the title box and press **Ctrl+V**.) Then choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your file **barrel-run.sb3** goes to your **Downloads** folder. The grey box only copies the name. It doesn't download anything. You keep adding to this file in Lessons 7 to 9.
 
 ```scratch
 when I start as a clone

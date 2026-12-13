@@ -12,7 +12,7 @@ Your player can now shoot. Press space and a small black shot flies the way you 
 
 - **Learning objective:** We are learning to use clones as projectiles that fly in the direction the player faces.
 - **Prior knowledge:** [Art and Animation for the Maze](../maze-6-art-and-animation/) (the finished Maze Game)
-- **File you need:** your latest Maze Game file, for example `maze-game-art.sb3`
+- **File you need:** your latest Maze Game file, for example **maze-game-art.sb3** (in your **Downloads** folder)
 - **Time:** about 25 minutes
 
 ### Success criteria
@@ -112,7 +112,7 @@ Pew | start sound in the Player's space script
 2. For the direction: drag **(backdrop #) of (Stage)** from Sensing into **point in direction**. Change **Stage** to **Player** first, then the left dropdown to **direction**.
 3. In **repeat until**, put **or** ![< > or < >](../../assets/scratch/icon-block-or.png), with **touching color** ![touching color ( )?](../../assets/scratch/icon-block-touching-color.png) (eyedropper on a wall) on the left and **touching (edge)?** ![touching ( )?](../../assets/scratch/icon-block-touching.png) on the right.
 4. Play. Move, then press space. A shot flies the way you last moved and vanishes at a wall.
-5. Save with **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png) as `maze-shots.sb3`.
+5. Save it: click the project title box at the top of Scratch and change the name to `maze-shots`. (Click the grey box to copy the name, then click in the title box and press **Ctrl+V**.) Then choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your file **maze-shots.sb3** goes to your **Downloads** folder. The grey box only copies the name. It doesn't download anything.
 
 - [ ] Space fires a shot the way the player last moved
 - [ ] Shots disappear at walls and the stage edge

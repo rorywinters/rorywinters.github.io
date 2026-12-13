@@ -12,7 +12,7 @@ You add a music loop that plays all through the game, plus sounds for getting ca
 
 - **Learning objective:** We are learning to add sounds from the library and loop background music.
 - **Prior knowledge:** [Art and Animation for the Maze](../maze-6-art-and-animation/) (the finished Maze Game)
-- **File you need:** your latest Maze Game file, for example `maze-game-art.sb3`
+- **File you need:** your latest Maze Game file, for example **maze-game-art.sb3** (in your **Downloads** folder)
 - **Time:** about 15 minutes
 
 ### Success criteria
@@ -97,7 +97,7 @@ Quieter music | set volume to 40 % before the forever
 
 1. On the Stage, add a cheering sound and a sad sound with **Choose a Sound** ![Choose a Sound](../../assets/scratch/icon-choose-sound.png).
 2. Add the blocks from the table. Use **play sound until done** here, so the sound finishes before **stop all** cuts it off.
-3. Win once and lose once to hear both. Save with **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png) as `maze-music.sb3`.
+3. Win once and lose once to hear both. Save it: click the project title box at the top of Scratch and change the name to `maze-music`. (Click the grey box to copy the name, then click in the title box and press **Ctrl+V**.) Then choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your file **maze-music.sb3** goes to your **Downloads** folder. The grey box only copies the name. It doesn't download anything.
 
 - [ ] Each ending plays its own sound
 - [ ] **maze-music.sb3** is saved

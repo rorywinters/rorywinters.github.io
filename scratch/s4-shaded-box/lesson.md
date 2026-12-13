@@ -127,7 +127,7 @@ Planks | Line tool (Shift = straight) · #6B4420 · lines across the front · Co
 2. Drag the crate so the middle of its front face covers the small grey **+** mark (the canvas centre). Ignore the small **blue +** on the picked crate itself: you want the **grey** one that belongs to the canvas. Once the crate is on top you can't see the **+**, so drag slowly and watch for it disappearing under the middle. This makes the crate grow and shrink around its middle in Lesson 4.
 3. Click the **Code** ![Code tab](../../assets/scratch/icon-tab-code.png) tab. On the stage, drag the crate a little left of the middle, a bit below the cat. If the crate vanished, click the open eye beside **Show** in the sprite pane.
    ![The crate on the stage, a little left of the middle, in front of the cat](../../assets/scratch/shots/shaded-box-crate-on-stage.png)
-4. Choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png) to save `depth-world.sb3`.
+4. Save it: click the project title box at the top of Scratch and change the name to `depth-world`. (Click the grey box to copy the name, then click in the title box and press **Ctrl+V**.) Then choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your file **depth-world.sb3** goes to your **Downloads** folder. The grey box only copies the name. It doesn't download anything.
 
 - [ ] The crate has a light top, a medium front and a dark side, and looks solid
 - [ ] **depth-world.sb3** is saved with the cat and the crate

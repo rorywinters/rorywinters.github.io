@@ -12,7 +12,7 @@ The glide enemies follow the same path every time. This minion wanders: it picks
 
 - **Learning objective:** We are learning to use random numbers to make a sprite move unpredictably.
 - **Prior knowledge:** [Art and Animation for the Maze](../maze-6-art-and-animation/) (the finished Maze Game)
-- **File you need:** your latest Maze Game file, for example `maze-game-art.sb3`
+- **File you need:** your latest Maze Game file, for example **maze-game-art.sb3** (in your **Downloads** folder)
 - **Time:** about 20 minutes
 
 ### Success criteria
@@ -80,7 +80,7 @@ Pauses | wait pick random 0 to 1 after each walk
 2. **pick random 0 to 3** gives 0, 1, 2 or 3. Times 90 gives 0 (up), 90 (right), 180 (down) or 270 (left).
 3. Set the **touching color** ![touching color ( )?](../../assets/scratch/icon-block-touching-color.png) colour with the eyedropper on a blue wall.
 4. Play. The Wanderer walks one way for a moment, then picks a new way. At a wall it stops and waits for its next pick.
-5. Save with **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png) as `maze-wander.sb3`.
+5. Save it: click the project title box at the top of Scratch and change the name to `maze-wander`. (Click the grey box to copy the name, then click in the title box and press **Ctrl+V**.) Then choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your file **maze-wander.sb3** goes to your **Downloads** folder. The grey box only copies the name. It doesn't download anything.
 
 - [ ] The Wanderer moves in a different pattern every game
 - [ ] It never walks through a wall

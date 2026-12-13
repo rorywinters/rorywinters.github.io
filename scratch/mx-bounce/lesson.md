@@ -12,7 +12,7 @@ This minion never stops: it moves on a slant, and every time it hits a wall it b
 
 - **Learning objective:** We are learning to detect a wall hit and change direction so a sprite bounces.
 - **Prior knowledge:** [Art and Animation for the Maze](../maze-6-art-and-animation/) (the finished Maze Game)
-- **File you need:** your latest Maze Game file, for example `maze-game-art.sb3`
+- **File you need:** your latest Maze Game file, for example **maze-game-art.sb3** (in your **Downloads** folder)
 - **Time:** about 20 minutes
 
 ### Success criteria
@@ -79,7 +79,7 @@ Speed up | change the 3s to 5 and -5
 1. Build the script. Set the **touching color** ![touching color ( )?](../../assets/scratch/icon-block-touching-color.png) colour with the eyedropper on a wall.
 2. **move -3** steps back out of the wall. Then turning between 90 and 270 degrees points it roughly back the way it came, never straight into the same wall.
 3. Play. The Bouncer zigzags around the maze, ricocheting off walls.
-4. Save with **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png) as `maze-bounce.sb3`.
+4. Save it: click the project title box at the top of Scratch and change the name to `maze-bounce`. (Click the grey box to copy the name, then click in the title box and press **Ctrl+V**.) Then choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your file **maze-bounce.sb3** goes to your **Downloads** folder. The grey box only copies the name. It doesn't download anything.
 
 The **if on edge, bounce** block only works on the stage's edges. Your walls are paint on the backdrop, so you have to check the wall colour yourself, as here.
 

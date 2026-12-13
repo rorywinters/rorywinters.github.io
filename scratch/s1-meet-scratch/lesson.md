@@ -174,9 +174,9 @@ go to x: 0 y: 0
 
 ## Part 4 · Save and reopen
 
-1. Choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your browser saves `my-first-scratch.sb3`. If it asks where, pick your class folder. The browser's download list shows the file when it's done. If the name ends in **(1)** or **(2)**, an older copy is already there: open the newest one.
+1. Save it: check the project title box at the top of Scratch says `my-first-scratch` (you typed it in Part 1). If it doesn't, click the grey box to copy the name, then click in the title box and press **Ctrl+V**. Then choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your file **my-first-scratch.sb3** goes to your **Downloads** folder. The grey box only copies the name. It doesn't download anything. If it asks where, pick your class folder. The browser's download list shows the file when it's done. If the name ends in **(1)** or **(2)**, an older copy is already there: open the newest one.
    ![The browser's Downloads list showing my-first-scratch (1).sb3 with Open file under it](../../assets/scratch/shots/browser-downloads-sb3.png)
-2. To check it worked, choose **File → Load from your computer** ![File menu](../../assets/scratch/icon-menu-file.png), go to **Downloads** (or your class folder), pick the newest `my-first-scratch` file and click **Open**. The newest is the one with the biggest number, e.g. `my-first-scratch (2).sb3`, at the top under **Today**. Your five scripts come back.
+2. To check it worked, choose **File → Load from your computer** ![File menu](../../assets/scratch/icon-menu-file.png), go to **Downloads** (or your class folder), pick the newest **my-first-scratch** file and click **Open**. The newest is the one with the biggest number, e.g. **my-first-scratch (2).sb3**, at the top under **Today**. Your five scripts come back.
    ![The Open window on Downloads, showing my-first-scratch (2).sb3, (1).sb3 and my-first-scratch.sb3 under Today](../../assets/scratch/shots/open-dialog-downloads-sb3.png)
 
 > Save often. If the browser tab closes, anything you didn't save is gone.

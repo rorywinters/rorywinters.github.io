@@ -12,7 +12,7 @@ Now there is something to collect. You paint one coin, give it a short script th
 
 - **Learning objective:** We are learning to use a variable to count points and make items that react when the player touches them.
 - **Prior knowledge:** [Walls That Stop You](../maze-2-walls/) (the working maze)
-- **File you need:** your `maze-game-2.sb3` from Walls That Stop You
+- **File you need:** your **maze-game-2.sb3** (in your **Downloads** folder) from Walls That Stop You
 - **Time:** about 25 minutes
 
 ### Success criteria
@@ -60,7 +60,7 @@ Big coin | one coin Size 150 · change Score by 5
 
 ## Part 1 · Open and save a copy
 
-1. Open `maze-game-2.sb3` with **File → Load from your computer** ![File menu](../../assets/scratch/icon-menu-file.png).
+1. Choose **File → Load from your computer** ![File menu](../../assets/scratch/icon-menu-file.png) and open **maze-game-2.sb3** from your **Downloads** folder.
 2. Change the title box to `maze-game-3`.
 
 - [ ] The maze with solid walls is back
@@ -121,7 +121,7 @@ Big coin | one coin Size 150 · change Score by 5
 2. Do it three more times, so you have five coins.
 3. Drag each coin on the stage into a different path. Put one or two in dead ends, so players have to explore.
 4. Play the whole maze and pick up all five. Score should end at 5.
-5. Save with **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png) as `maze-game-3.sb3`.
+5. Save it: click the project title box at the top of Scratch and change the name to `maze-game-3`. (Click the grey box to copy the name, then click in the title box and press **Ctrl+V**.) Then choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your file **maze-game-3.sb3** goes to your **Downloads** folder. The grey box only copies the name. It doesn't download anything.
 
 - [ ] Five coins in different paths
 - [ ] Collecting all five gives Score 5

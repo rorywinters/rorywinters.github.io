@@ -12,7 +12,7 @@ One maze isn't enough. Reaching the green square on Maze 1 now takes you to **Ma
 
 - **Learning objective:** We are learning to use a Level variable and broadcasts to move the game to a second level.
 - **Prior knowledge:** [Art and Animation for the Maze](../maze-6-art-and-animation/) (the finished Maze Game)
-- **File you need:** your latest Maze Game file, for example `maze-game-art.sb3`
+- **File you need:** your latest Maze Game file, for example **maze-game-art.sb3** (in your **Downloads** folder)
 - **Time:** about 35 minutes
 
 ### Success criteria
@@ -129,7 +129,7 @@ Level 3 | same pattern · if Level = 2
 2. Right-click **Enemy**, **duplicate**, rename it `Enemy L2`. Delete the hide-on-level-2 script it copied. Change its flag script's **show** to **hide** and add the show-on-level-2 script.
 3. With **Maze 2** showing, set Enemy L2's **go to** and both **glide** blocks to a Maze 2 corridor, as in [Enemies and Lives Part 3](../maze-4-enemies-and-lives/#part3).
 4. Click **Maze 1** on the Stage again. Play both levels from the green flag.
-5. Save with **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png) as `maze-level-2.sb3`.
+5. Save it: click the project title box at the top of Scratch and change the name to `maze-level-2`. (Click the grey box to copy the name, then click in the title box and press **Ctrl+V**.) Then choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your file **maze-level-2.sb3** goes to your **Downloads** folder. The grey box only copies the name. It doesn't download anything.
 
 - [ ] Level 1 minions vanish and Enemy L2 patrols Maze 2
 - [ ] The green flag always starts on Maze 1, Level 1
