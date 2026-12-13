@@ -64,7 +64,11 @@ Side posts | Duplicate Stripe → rename Stripe2 to Post · x = (70 − y) × 1.
 ### 1A · Start and remove the cat
 
 1. At [scratch.mit.edu](https://scratch.mit.edu), click **Create**. Click the **project title box** at the top (it says **Untitled**) and type `barrel-run`.
-2. Right-click the cat in the sprite pane and choose **delete**. Scratch asks **Are you sure you want to delete this sprite?** Click the button that says yes. This game uses sprites you draw.
+2. Delete the cat. This game uses sprites you draw.
+   - Right-click the cat's **tile** in the **sprite pane** (below the stage, on the right), not the cat on the stage. Right-clicking the stage only opens your browser's menu (Save image as, Copy image).
+   - Choose **delete**. (The purple trash can ![Delete sprite](../../assets/scratch/icon-delete-sprite.png) on the tile's corner does the same.)
+   - Scratch asks **Are you sure you want to delete this sprite?** Click the button that says yes.
+   ![Right-click menu on the cat's tile in the sprite pane: duplicate, export, delete, with the purple trash can on the tile's corner](../../assets/scratch/shots/sprite-tile-right-click-menu.png)
 
 ### 1B · Paint the road
 

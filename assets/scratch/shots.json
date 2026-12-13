@@ -609,5 +609,17 @@
   "used_in": [
    "scratch/s6-who-is-in-front/"
   ]
+ },
+ {
+  "file": "shots/sprite-tile-right-click-menu.png",
+  "label": "Right-click menu on a sprite's tile in the sprite pane (not on the stage): duplicate, export, delete. The purple trash can on the tile's corner also deletes it.",
+  "where": "Sprite pane, below the stage on the right; the selected sprite's tile",
+  "shows": "Sprite1 (the cat) selected, menu: duplicate / export / delete",
+  "version": "Scratch 3 (scratch.mit.edu), Dec 2026",
+  "added": "2026-12-13",
+  "label_from": "rory-chat",
+  "used_in": [
+   "scratch/s7-road-comes-to-you/"
+  ]
  }
 ]
