@@ -19,6 +19,7 @@
   .note { border-left: 4px solid #8a93a6; background: #eef1f5; padding: 10px 14px; margin: 12px 0; border-radius: 0 8px 8px 0; }
   .note.pick { border-color: #c26a12; background: #fdf3e7; }
   .note.what { border-color: #2f6fdb; background: #ecf2fd; }
+  .note.danger { border: 2px solid #c62828; border-left-width: 6px; background: #fdecea; color: #5f1111; }
   .intro, .brief { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; margin-bottom: 16px; }
 
   /* Lesson brief flow chart */

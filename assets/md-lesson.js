@@ -141,7 +141,8 @@
         flush(); var q = [];
         while (i < lines.length && /^>/.test(lines[i])) { q.push(lines[i].replace(/^>\s?/, '')); i++; }
         var t = q.join('\n');
-        var cls = /^\*\*Pick the right one/i.test(t) ? 'note pick' : /^\*\*(What changed|Test tip|Looks small)/i.test(t) ? 'note what' : 'note';
+        // A red Safety box (Rory, Dec 14, 2026): a note starting **Safety shows red.
+        var cls = /^\*\*Safety/i.test(t) ? 'note danger' : /^\*\*Pick the right one/i.test(t) ? 'note pick' : /^\*\*(What changed|Test tip|Looks small)/i.test(t) ? 'note what' : 'note';
         out += '<div class="' + cls + '">' + blocks(q) + '</div>'; continue;
       }
       if (/^- \[[ x]\]/.test(l)) {
