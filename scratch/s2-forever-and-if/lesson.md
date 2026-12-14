@@ -97,7 +97,7 @@ Screen wrap | Try different set x / set y numbers | Code Hint has the answer
 1. Drag **if < > then** ![if < > then](../../assets/scratch/icon-block-if-then.png) (Control) inside the **forever** ![forever](../../assets/scratch/icon-block-forever.png) mouth.
    ![An empty if < > then inside the forever loop, under when green flag clicked and go to x: 0 y: 0](../../assets/scratch/shots/forever-with-empty-if.png)
 2. Click **Sensing** ![Sensing](../../assets/scratch/icon-cat-sensing.png) (light blue). Drag **key (space) pressed?** ![key (space) pressed?](../../assets/scratch/icon-block-key-pressed.png) into the pointed hole of the **if** ![if < > then](../../assets/scratch/icon-block-if-then.png). The hole fits only pointed blocks. Change **space** ![Key dropdown (space), Sensing](../../assets/scratch/icon-dropdown-key-sensing.png) to **right arrow**.
-   ![The blue key list open under key (space) pressed?: click right arrow](../../assets/scratch/shots/key-dropdown-open-sensing.png)
+   ![The blue key list open under key (right arrow) pressed?, with right arrow ticked](../../assets/scratch/shots/key-dropdown-open-sensing-right-arrow.png)
    ![The if now holds key (right arrow) pressed?, inside the forever loop](../../assets/scratch/shots/if-key-right-arrow.png)
 3. Drag **change x by (10)** ![change x by (10)](../../assets/scratch/icon-block-change-x.png) inside the **if** ![if < > then](../../assets/scratch/icon-block-if-then.png) and type `5`.
    ![change x by 5 inside the if key (right arrow) pressed? then](../../assets/scratch/shots/if-right-arrow-change-x-5.png)

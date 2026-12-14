@@ -370,6 +370,18 @@
   ]
  },
  {
+  "file": "shots/key-dropdown-open-sensing-right-arrow.png",
+  "label": "The key list for the light-blue Sensing block, with right arrow picked and ticked. Click the small triangle on the key name to open it.",
+  "where": "Code area, under the key (right arrow) pressed? block",
+  "shows": "Blue list: space, up arrow, down arrow, right arrow (ticked), left arrow, any, a, b",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "added": "2026-12-14",
+  "label_from": "rory-chat",
+  "used_in": [
+   "scratch/s2-forever-and-if/"
+  ]
+ },
+ {
   "file": "shots/key-dropdown-open-sensing.png",
   "label": "The key list for the light-blue Sensing block key (space) pressed?. Click the small triangle on space to open it, then pick a key such as right arrow.",
   "where": "Code area, under the key (space) pressed? block",
@@ -377,9 +389,7 @@
   "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
   "added": "2026-12-14",
   "label_from": "rory-chat",
-  "used_in": [
-   "scratch/s2-forever-and-if/"
-  ]
+  "used_in": []
  },
  {
   "file": "shots/key-dropdown-open.png",
