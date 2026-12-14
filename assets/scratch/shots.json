@@ -322,6 +322,28 @@
   ]
  },
  {
+  "file": "shots/game-loop-right-arrow-and-right-edge-partial.png",
+  "label": "Older try of the same top of the game loop, with change x by 10 (the lesson uses 5). Not used.",
+  "where": "Code area",
+  "shows": "change x by 10, x position > 220, set x to 220 (cut off)",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "added": "2026-12-14",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/game-loop-right-edge-under-right-arrow.png",
+  "label": "Top of the Lesson 1 game loop: the right-edge check (if x position > 220, set x to 220) sits right under the right-arrow if.",
+  "where": "Code area",
+  "shows": "change x by 5, x position > 220, set x to 220; left-arrow if starts below (cut off)",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "added": "2026-12-14",
+  "label_from": "rory-chat",
+  "used_in": [
+   "scratch/s2-forever-and-if/"
+  ]
+ },
+ {
   "file": "shots/game-loop-screen-wrap.png",
   "label": "Smooth Moves game loop, screen wrap version: edge ifs send the cat to the opposite side (x > 220 → set x to -220, x < -220 → set x to 220, y > 160 → set y to -160, y < -160 → set y to 160), running (yellow glow)",
   "where": "Code area",

@@ -141,6 +141,7 @@ Each edge check goes right under the arrow that walks the cat toward that edge, 
 3. Click **Motion** ![Motion](../../assets/scratch/icon-cat-motion.png). Scroll to the bottom of the palette and drag the round **x position** ![x position](../../assets/scratch/icon-block-x-position.png) block into the left space of **>**. Type `220` in the right space.
 4. Inside the if, put **set x to** ![set x to (0)](../../assets/scratch/icon-block-set-x.png) and type `220`.
 5. Drag this if into the forever loop, right under the **if key (right arrow) pressed?** block, until a grey shadow shows there, then let go. The left-arrow if moves down to make room.
+   ![The right-edge if sits right under the right-arrow if, with change x by 5, set x to 220, and the left-arrow if below](../../assets/scratch/shots/game-loop-right-edge-under-right-arrow.png)
 6. Right-click it and choose **duplicate**. Change it to the left edge: **( ) < ( )** ![( ) < (50)](../../assets/scratch/icon-block-less-than.png), `-220` and **set x to** ![set x to (0)](../../assets/scratch/icon-block-set-x.png) `-220`. Drop it right under the **if key (left arrow) pressed?** block.
 7. Click the green flag and hold the right arrow, then the left arrow. The cat stops at each edge instead of walking off.
 
