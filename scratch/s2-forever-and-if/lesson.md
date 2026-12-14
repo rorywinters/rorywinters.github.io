@@ -160,6 +160,7 @@ Do the same for the top and bottom edges on your own. Use **y position** ![y pos
 @endfold
 
 ```scratch
+@shot ../../assets/scratch/shots/game-loop-edges-under-arrows-full.png
 when green flag clicked
 go to x: 0 y: 0
 forever

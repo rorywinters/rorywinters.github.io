@@ -310,6 +310,16 @@
   ]
  },
  {
+  "file": "shots/game-loop-edges-under-arrows-full.png",
+  "label": "The whole finished Lesson 1 game loop: four arrow ifs, each followed right away by its edge check, all inside forever.",
+  "where": "Code area",
+  "shows": "change x/y by 5 and -5; x > 220 → 220, x < -220 → -220, y > 160 → 160, y < -160 → -160",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "added": "2026-12-14",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
   "file": "shots/game-loop-four-ifs.png",
   "label": "The finished game loop: four ifs for right, left, up and down arrow, with change x by 5, change x by -5, change y by 5 and change y by -5",
   "where": "",
