@@ -13,7 +13,7 @@ Your cat glides, but it slides like a statue and always faces right. Now it turn
 
 - **Learning objective:** We are learning to animate a sprite by switching costumes while it moves.
 - **Prior knowledge:** [Smooth Moves](../s2-forever-and-if/) (the forever loop and if blocks)
-- **File you need:** your **smooth-moves.sb3** (in your **Downloads** folder) from Lesson 1
+- **File you need:** none. You start a new project and build the game loop again, for practice.
 - **Time:** about 25 minutes
 
 ### Success criteria
@@ -52,8 +52,9 @@ Same places as in [Lesson 0](../s1-meet-scratch/), plus:
 | Costume list | Down the left side of the Costumes tab, one thumbnail per costume |
 
 ```brief
-Part 1 · Open and look at the costumes
-1 · Costumes | Load smooth-moves.sb3 · Title walk-cycle | Costumes tab: costume1 · costume2
+Part 1 · New project and the game loop
+1A · New | File → New · Title walk-cycle | Costumes tab: costume1 · costume2
+1B · Loop again | when green flag clicked → go to x: 0 y: 0 → forever | if right arrow → change x by 5 · if left arrow → change x by −5
 Part 2 · Face the way you walk
 2A · Style | Under go to x: 0 y: 0 | set rotation style (already left-right)
 2B · Turn | right if: point in direction 90 | left if: point in direction −90
@@ -63,9 +64,11 @@ Extra · Finished early? (optional)
 Footsteps | inside the legs if | start sound Pop · volume 30
 ```
 
-## Part 1 · Open and look at the costumes
+## Part 1 · New project and the game loop
 
-1. At [scratch.mit.edu](https://scratch.mit.edu), click **Create**, then **File → Load from your computer** ![File menu](../../assets/scratch/icon-menu-file.png) and open **smooth-moves.sb3** from your **Downloads** folder.
+### 1A · New project and costumes
+
+1. At [scratch.mit.edu](https://scratch.mit.edu), click **Create**. A new project opens with the cat in the middle. (Already in Scratch? Use **File → New** ![File menu](../../assets/scratch/icon-menu-file.png).)
 2. Change the title box to `walk-cycle`.
 3. Click the **Costumes** ![Costumes tab](../../assets/scratch/icon-tab-costumes.png) tab. The cat has two costumes, **costume1** and **costume2**, with its legs in different spots.
    ![Costumes tab with costume1 picked: costume1 and costume2 in the list on the left, the cat in the paint editor and on the stage](../../assets/scratch/shots/costumes-tab-costume1.png)
@@ -76,9 +79,34 @@ Footsteps | inside the legs if | start sound Pop · volume 30
 - [ ] You saw both costumes and the cat changed on the stage
 - [ ] The title box says **walk-cycle**
 
-## Part 2 · Face the way you walk
+### 1B · Build the game loop again
 
-**Note:** your script from Lesson 1 also has the up and down arrow ifs and the four edge ifs. Leave them as they are. This lesson only changes the right and left arrow ifs, so the pictures and Code Hints show just those to keep things simple.
+You built this in Lesson 1. Build it again from memory if you can; the table is here if you need it. This time it only needs the right and left arrows.
+
+| Block, top to bottom | Category | Set it to |
+| --- | --- | --- |
+| **when green flag clicked** ![when green flag clicked](../../assets/scratch/icon-block-when-flag-clicked.png) | Events | |
+| **go to x: () y: ()** ![go to x: () y: ()](../../assets/scratch/icon-block-go-to-xy.png) | Motion | x `0`, y `0` |
+| **forever** ![forever](../../assets/scratch/icon-block-forever.png) | Control | |
+| **if < > then** ![if < > then](../../assets/scratch/icon-block-if-then.png) with **key (right arrow) pressed?** ![key (space) pressed?](../../assets/scratch/icon-block-key-pressed.png) | Control + Sensing | inside: **change x by** ![change x by (10)](../../assets/scratch/icon-block-change-x.png) `5` |
+| **if < > then** ![if < > then](../../assets/scratch/icon-block-if-then.png) with **key (left arrow) pressed?** ![key (space) pressed?](../../assets/scratch/icon-block-key-pressed.png) | Control + Sensing | inside: **change x by** ![change x by (10)](../../assets/scratch/icon-block-change-x.png) `-5` |
+
+1. Build the script from the table. Both **if** blocks go inside **forever**, one under the other.
+2. Click once on the stage, then click the **green flag** ![Green flag](../../assets/scratch/icon-green-flag.png). Hold the right arrow, then the left arrow. The cat glides both ways, still facing right.
+
+```scratch
+when green flag clicked
+go to x: 0 y: 0
+forever
+    if <key (right arrow) pressed?> then
+        change x by 5
+    if <key (left arrow) pressed?> then
+        change x by -5
+```
+
+- [ ] The cat glides right and left with no pause
+
+## Part 2 · Face the way you walk
 
 ### 2A · Rotation style
 
