@@ -95,6 +95,7 @@ You built this in Lesson 1. Build it again from memory if you can; the table is 
 2. Click once on the stage, then click the **green flag** ![Green flag](../../assets/scratch/icon-green-flag.png). Hold the right arrow, then the left arrow. The cat glides both ways, still facing right.
 
 ```scratch
+@shot ../../assets/scratch/shots/game-loop-left-right-only.png
 when green flag clicked
 go to x: 0 y: 0
 forever

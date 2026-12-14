@@ -332,6 +332,16 @@
   ]
  },
  {
+  "file": "shots/game-loop-left-right-only.png",
+  "label": "A simple game loop with only the right and left arrows: when green flag clicked, go to x 0 y 0, forever with two arrow ifs.",
+  "where": "Code area",
+  "shows": "change x by 5 (right arrow), change x by -5 (left arrow)",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "added": "2026-12-14",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
   "file": "shots/game-loop-right-arrow-and-right-edge-partial.png",
   "label": "Older try of the same top of the game loop, with change x by 10 (the lesson uses 5). Not used.",
   "where": "Code area",
