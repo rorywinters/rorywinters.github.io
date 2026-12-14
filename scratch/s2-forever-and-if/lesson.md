@@ -105,6 +105,8 @@ Screen wrap | Try different set x / set y numbers | Code Hint has the answer
    ![The finished game loop: four ifs for right, left, up and down arrow, with change x by 5, change x by -5, change y by 5 and change y by -5](../../assets/scratch/shots/game-loop-four-ifs.png)
 5. Click the **green flag** ![Green flag](../../assets/scratch/icon-green-flag.png), then hold the arrow keys. The cat glides with no pause. Hold two keys to go diagonally.
 
+**Technical note: how fast is the loop?** Scratch redraws the stage about 30 times a second, and a **forever** ![forever](../../assets/scratch/icon-block-forever.png) loop like this goes round once each time, about a thirtieth of a second per trip. Holding an arrow moves the cat 5 steps 30 times a second, about 150 steps a second, so it crosses the 480-step stage in about 3 seconds. Real games call each trip round the loop a **frame**, and 30 trips a second is **30 frames per second (fps)**.
+
 The forever loop runs about 30 times a second. Each time round it asks four questions and moves the cat a little. Small steps, many times a second, look smooth. Godot calls this loop `_process`; in Unreal it's **Event Tick**.
 
 ```scratch
