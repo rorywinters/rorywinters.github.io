@@ -3091,7 +3091,7 @@
   "file": "icon-dropdown-key.png",
   "name": "Key dropdown (space)",
   "what": "Picks which key the block listens for (space, arrows, letters, any)",
-  "where": "Inside when key pressed and key pressed? blocks",
+  "where": "Inside the orange Events block when (space) key pressed",
   "menu": "Click the white triangle, pick a key",
   "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
   "shot": "shots/dropdown-space-key.png",
@@ -3100,6 +3100,21 @@
    1,
    71,
    35
+  ]
+ },
+ {
+  "file": "icon-dropdown-key-sensing.png",
+  "name": "Key dropdown (space), Sensing",
+  "what": "Picks which key the block checks (space, arrows, letters, any)",
+  "where": "Inside the light-blue Sensing block key (space) pressed?",
+  "menu": "Click the white triangle, pick a key",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/blocks-sensing-rest.png",
+  "box": [
+   2,
+   2,
+   214,
+   38
   ]
  },
  {
