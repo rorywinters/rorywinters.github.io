@@ -212,6 +212,18 @@
   ]
  },
  {
+  "file": "shots/drag-script-onto-crate-thumbnail.png",
+  "label": "Copying a script to another sprite: the script is held over the Crate's thumbnail in the sprite pane until it lights up and wiggles, then let go",
+  "where": "Sprite pane, bottom right",
+  "shows": "Crate script: go to x -120 y -20, set size formula",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-12",
+  "label_from": "rory-chat",
+  "used_in": [
+   "scratch/s5-far-looks-small/"
+  ]
+ },
+ {
   "file": "shots/dropdown-space-key.png",
   "label": "The space key dropdown on a when key pressed block",
   "where": "Code area",
@@ -358,16 +370,27 @@
   ]
  },
  {
-  "file": "shots/key-dropdown-open.png",
-  "label": "The key list open, with right arrow ticked",
-  "where": "",
-  "shows": "",
-  "version": "",
-  "added": "2026-12-08",
-  "label_from": "lesson-alt",
+  "file": "shots/key-dropdown-open-sensing.png",
+  "label": "The key list for the light-blue Sensing block key (space) pressed?. Click the small triangle on space to open it, then pick a key such as right arrow.",
+  "where": "Code area, under the key (space) pressed? block",
+  "shows": "Blue list: space (ticked), up arrow, down arrow, right arrow, left arrow, any, a, b",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "added": "2026-12-14",
+  "label_from": "rory-chat",
   "used_in": [
-   "scratch/s1-meet-scratch/",
    "scratch/s2-forever-and-if/"
+  ]
+ },
+ {
+  "file": "shots/key-dropdown-open.png",
+  "label": "The key list for the orange Events block when (space) key pressed, with right arrow ticked.",
+  "where": "Code area, under the when key pressed block",
+  "shows": "Orange list: right arrow ticked",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": [
+   "scratch/s1-meet-scratch/"
   ]
  },
  {
@@ -427,6 +450,42 @@
   ]
  },
  {
+  "file": "shots/shaded-box-crate-on-stage.png",
+  "label": "The finished crate on the stage, a little left of the middle, in front of the cat",
+  "where": "Stage, top right",
+  "shows": "",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-12",
+  "label_from": "rory-chat",
+  "used_in": [
+   "scratch/s4-shaded-box/"
+  ]
+ },
+ {
+  "file": "shots/shaded-box-finished-crate.png",
+  "label": "Draw a Shaded 3D Box: the finished crate in the Costumes tab paint editor (light top, medium front, dark side), Crate sprite picked, crate also on the stage",
+  "where": "Costumes tab, whole editor",
+  "shows": "costume1 133 x 133; Crate at x -74, y -92, size 100",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-12",
+  "label_from": "rory-chat",
+  "used_in": [
+   "scratch/s4-shaded-box/"
+  ]
+ },
+ {
+  "file": "shots/shaded-box-planks-example.png",
+  "label": "Example of the Shaded Box Extra: plank lines and frames drawn with the Line tool on the crate's front, top and side",
+  "where": "Costumes tab canvas",
+  "shows": "black lines, width 4",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-12",
+  "label_from": "rory-chat",
+  "used_in": [
+   "scratch/s4-shaded-box/"
+  ]
+ },
+ {
   "file": "shots/sounds-tab-sound-editor.png",
   "label": "Sounds tab: Meow waveform and sound effect buttons",
   "where": "Sounds tab",
@@ -457,6 +516,18 @@
   "added": "2026-12-08",
   "label_from": "rory-chat",
   "used_in": []
+ },
+ {
+  "file": "shots/sprite-tile-right-click-menu.png",
+  "label": "Right-click menu on a sprite's tile in the sprite pane (not on the stage): duplicate, export, delete. The purple trash can on the tile's corner also deletes it.",
+  "where": "Sprite pane, below the stage on the right; the selected sprite's tile",
+  "shows": "Sprite1 (the cat) selected, menu: duplicate / export / delete",
+  "version": "Scratch 3 (scratch.mit.edu), Dec 2026",
+  "added": "2026-12-13",
+  "label_from": "rory-chat",
+  "used_in": [
+   "scratch/s7-road-comes-to-you/"
+  ]
  },
  {
   "file": "shots/stage-cat-says-hello.png",
@@ -493,88 +564,6 @@
   "used_in": []
  },
  {
-  "file": "shots/who-is-in-front-cat-script.png",
-  "label": "Who's in Front, Part 3: the cat's full script ending with if y position < (y position of Crate) then go to front layer, else go to back layer",
-  "where": "Code area, cat (Sprite1)",
-  "shows": "layer sort against the Crate's y position",
-  "version": "Scratch 3 (web)",
-  "added": "2026-12-12",
-  "label_from": "claude-chrome-capture",
-  "used_in": []
- },
- {
-  "file": "shots/drag-script-onto-crate-thumbnail.png",
-  "label": "Copying a script to another sprite: the script is held over the Crate's thumbnail in the sprite pane until it lights up and wiggles, then let go",
-  "where": "Sprite pane, bottom right",
-  "shows": "Crate script: go to x -120 y -20, set size formula",
-  "version": "Scratch 3 (web)",
-  "added": "2026-12-12",
-  "label_from": "rory-chat",
-  "used_in": [
-   "scratch/s5-far-looks-small/"
-  ]
- },
- {
-  "file": "shots/shaded-box-finished-crate.png",
-  "label": "Draw a Shaded 3D Box: the finished crate in the Costumes tab paint editor (light top, medium front, dark side), Crate sprite picked, crate also on the stage",
-  "where": "Costumes tab, whole editor",
-  "shows": "costume1 133 x 133; Crate at x -74, y -92, size 100",
-  "version": "Scratch 3 (web)",
-  "added": "2026-12-12",
-  "label_from": "rory-chat",
-  "used_in": [
-   "scratch/s4-shaded-box/"
-  ]
- },
- {
-  "file": "shots/shaded-box-crate-on-stage.png",
-  "label": "The finished crate on the stage, a little left of the middle, in front of the cat",
-  "where": "Stage, top right",
-  "shows": "",
-  "version": "Scratch 3 (web)",
-  "added": "2026-12-12",
-  "label_from": "rory-chat",
-  "used_in": [
-   "scratch/s4-shaded-box/"
-  ]
- },
- {
-  "file": "shots/shaded-box-planks-example.png",
-  "label": "Example of the Shaded Box Extra: plank lines and frames drawn with the Line tool on the crate's front, top and side",
-  "where": "Costumes tab canvas",
-  "shows": "black lines, width 4",
-  "version": "Scratch 3 (web)",
-  "added": "2026-12-12",
-  "label_from": "rory-chat",
-  "used_in": [
-   "scratch/s4-shaded-box/"
-  ]
- },
- {
-  "file": "shots/y-position-of-crate-bubble.png",
-  "label": "The (y position) of (Crate) Sensing block on its own, clicked: a bubble shows -20, the crate's y position",
-  "where": "Code area, loose block",
-  "shows": "-20",
-  "version": "Scratch 3 (web)",
-  "added": "2026-12-12",
-  "label_from": "rory-chat",
-  "used_in": [
-   "scratch/s6-who-is-in-front/"
-  ]
- },
- {
-  "file": "shots/who-is-in-front-if-else-layers.png",
-  "label": "Who's in Front: the if-else that sorts layers: if y position < (y position of Crate) then go to front layer, else go to back layer",
-  "where": "Code area, bottom of the cat's forever loop",
-  "shows": "",
-  "version": "Scratch 3 (web)",
-  "added": "2026-12-12",
-  "label_from": "rory-chat",
-  "used_in": [
-   "scratch/s6-who-is-in-front/"
-  ]
- },
- {
   "file": "shots/who-is-in-front-cat-behind.png",
   "label": "Who's in Front working: the cat above the crate (farther away) is smaller and hidden behind it",
   "where": "Stage and sprite pane",
@@ -599,10 +588,30 @@
   ]
  },
  {
+  "file": "shots/who-is-in-front-cat-script.png",
+  "label": "Who's in Front, Part 3: the cat's full script ending with if y position < (y position of Crate) then go to front layer, else go to back layer",
+  "where": "Code area, cat (Sprite1)",
+  "shows": "layer sort against the Crate's y position",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-12",
+  "label_from": "claude-chrome-capture",
+  "used_in": []
+ },
+ {
   "file": "shots/who-is-in-front-haze-ghost-block.png",
   "label": "Who's in Front Extra (haze): set ghost effect to ((y position + 180) / 6) added at the bottom of the cat's forever loop, under the if-else",
   "where": "Code area, bottom of the cat's script",
   "shows": "ghost (y + 180) / 6",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-12",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/who-is-in-front-if-else-layers.png",
+  "label": "Who's in Front: the if-else that sorts layers: if y position < (y position of Crate) then go to front layer, else go to back layer",
+  "where": "Code area, bottom of the cat's forever loop",
+  "shows": "",
   "version": "Scratch 3 (web)",
   "added": "2026-12-12",
   "label_from": "rory-chat",
@@ -611,15 +620,15 @@
   ]
  },
  {
-  "file": "shots/sprite-tile-right-click-menu.png",
-  "label": "Right-click menu on a sprite's tile in the sprite pane (not on the stage): duplicate, export, delete. The purple trash can on the tile's corner also deletes it.",
-  "where": "Sprite pane, below the stage on the right; the selected sprite's tile",
-  "shows": "Sprite1 (the cat) selected, menu: duplicate / export / delete",
-  "version": "Scratch 3 (scratch.mit.edu), Dec 2026",
-  "added": "2026-12-13",
+  "file": "shots/y-position-of-crate-bubble.png",
+  "label": "The (y position) of (Crate) Sensing block on its own, clicked: a bubble shows -20, the crate's y position",
+  "where": "Code area, loose block",
+  "shows": "-20",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-12",
   "label_from": "rory-chat",
   "used_in": [
-   "scratch/s7-road-comes-to-you/"
+   "scratch/s6-who-is-in-front/"
   ]
  }
 ]
