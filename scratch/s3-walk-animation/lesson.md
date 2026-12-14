@@ -81,7 +81,7 @@ Footsteps | inside the legs if | start sound Pop · volume 30
 
 ### 1B · Build the game loop again
 
-You built this in Lesson 1. Build it again from memory if you can; the table is here if you need it. This time it only needs the right and left arrows.
+You built this in Lesson 1. Build it again from memory if you can; the table is here if you need it. **This time build only two if blocks, right arrow and left arrow.** No up, down or edge ifs.
 
 | Block, top to bottom | Category | Set it to |
 | --- | --- | --- |
@@ -91,7 +91,7 @@ You built this in Lesson 1. Build it again from memory if you can; the table is 
 | **if < > then** ![if < > then](../../assets/scratch/icon-block-if-then.png) with **key (right arrow) pressed?** ![key (space) pressed?](../../assets/scratch/icon-block-key-pressed.png) | Control + Sensing | inside: **change x by** ![change x by (10)](../../assets/scratch/icon-block-change-x.png) `5` |
 | **if < > then** ![if < > then](../../assets/scratch/icon-block-if-then.png) with **key (left arrow) pressed?** ![key (space) pressed?](../../assets/scratch/icon-block-key-pressed.png) | Control + Sensing | inside: **change x by** ![change x by (10)](../../assets/scratch/icon-block-change-x.png) `-5` |
 
-1. Build the script from the table. Both **if** blocks go inside **forever**, one under the other.
+1. Build the script from the table: just two **if** blocks, both inside **forever**, one under the other.
 2. Click once on the stage, then click the **green flag** ![Green flag](../../assets/scratch/icon-green-flag.png). Hold the right arrow, then the left arrow. The cat glides both ways, still facing right.
 
 ```scratch
