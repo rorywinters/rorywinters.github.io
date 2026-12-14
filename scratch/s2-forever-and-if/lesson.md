@@ -53,7 +53,7 @@ Part 2 · Build the game loop
 2B · Loop | go to x: 0 y: 0 → forever
 2C · Four ifs | if key right arrow pressed? → change x by 5 | left −5 · up y 5 · down y −5
 Part 3 · Stay on the stage
-3 · Edges | if x position > 220 → set x to 220 | if < −220 → set x to −220 | Your turn: y > 160 → set y to 160, y < −160 → set y to −160
+3 · Edges | Each edge if goes right under its arrow if | right: x > 220 → set x to 220 · left: x < −220 → set x to −220 | Your turn: up: y > 160 → 160 · down: y < −160 → −160
 Extra · Finished early? (optional)
 Bounce | set x to 200 / −200 | set y to 150 / −150
 Screen wrap | Try different set x / set y numbers | Code Hint has the answer
@@ -129,30 +129,33 @@ forever
 
 ### 3A · Left and right edges
 
-| if … then | Condition (Operators + Motion) | Block inside |
-| --- | --- | --- |
-| 5 | **(x position) > (`220`)** | **set x to** ![set x to (0)](../../assets/scratch/icon-block-set-x.png) `220` |
-| 6 | **(x position) < (`-220`)** | **set x to** ![set x to (0)](../../assets/scratch/icon-block-set-x.png) `-220` |
+Each edge check goes right under the arrow that walks the cat toward that edge, so each direction and its stop sit together.
 
-1. Add a fifth **if** ![if < > then](../../assets/scratch/icon-block-if-then.png) inside the forever loop, under the other four.
+| New if … then | Goes right under | Condition (Operators + Motion) | Block inside |
+| --- | --- | --- | --- |
+| Right edge | if key (right arrow) pressed? | **(x position) > (`220`)** | **set x to** ![set x to (0)](../../assets/scratch/icon-block-set-x.png) `220` |
+| Left edge | if key (left arrow) pressed? | **(x position) < (`-220`)** | **set x to** ![set x to (0)](../../assets/scratch/icon-block-set-x.png) `-220` |
+
+1. Drag a new **if** ![if < > then](../../assets/scratch/icon-block-if-then.png) into the code area on its own for now.
 2. Click **Operators** ![Operators](../../assets/scratch/icon-cat-operators.png) (green). Drag the **( ) > ( )** ![( ) > (50)](../../assets/scratch/icon-block-greater-than.png) block into the if's pointed hole.
 3. Click **Motion** ![Motion](../../assets/scratch/icon-cat-motion.png). Scroll to the bottom of the palette and drag the round **x position** ![x position](../../assets/scratch/icon-block-x-position.png) block into the left space of **>**. Type `220` in the right space.
 4. Inside the if, put **set x to** ![set x to (0)](../../assets/scratch/icon-block-set-x.png) and type `220`.
-5. Duplicate it for the left edge, using **( ) < ( )** ![( ) < (50)](../../assets/scratch/icon-block-less-than.png), `-220` and **set x to** ![set x to (0)](../../assets/scratch/icon-block-set-x.png) `-220`.
-6. Click the green flag and hold the right arrow. The cat stops at the edge instead of walking off.
+5. Drag this if into the forever loop, right under the **if key (right arrow) pressed?** block, until a grey shadow shows there, then let go. The left-arrow if moves down to make room.
+6. Right-click it and choose **duplicate**. Change it to the left edge: **( ) < ( )** ![( ) < (50)](../../assets/scratch/icon-block-less-than.png), `-220` and **set x to** ![set x to (0)](../../assets/scratch/icon-block-set-x.png) `-220`. Drop it right under the **if key (left arrow) pressed?** block.
+7. Click the green flag and hold the right arrow, then the left arrow. The cat stops at each edge instead of walking off.
 
 ### 3B · Your turn: top and bottom edges
 
 Do the same for the top and bottom edges on your own. Use **y position** ![y position](../../assets/scratch/icon-block-y-position.png) (bottom of the Motion palette) and **set y to** ![set y to (0)](../../assets/scratch/icon-block-set-y.png). The stage is shorter than it is wide, so use `160` for the top and `-160` for the bottom.
 
-1. Add two more **if** ![if < > then](../../assets/scratch/icon-block-if-then.png) blocks under the others, still inside the forever loop, and build them yourself.
+1. Build two more **if** ![if < > then](../../assets/scratch/icon-block-if-then.png) blocks yourself. Put the top-edge one right under the up-arrow if, and the bottom-edge one right under the down-arrow if.
 2. Click the green flag and hold the up arrow, then the down arrow. The cat should stop at the top and bottom.
 
 @fold Show the answer · top and bottom
-| if … then | Condition (Operators + Motion) | Block inside |
-| --- | --- | --- |
-| 7 | **(y position) > (`160`)** | **set y to** ![set y to (0)](../../assets/scratch/icon-block-set-y.png) `160` |
-| 8 | **(y position) < (`-160`)** | **set y to** ![set y to (0)](../../assets/scratch/icon-block-set-y.png) `-160` |
+| New if … then | Goes right under | Condition (Operators + Motion) | Block inside |
+| --- | --- | --- | --- |
+| Top edge | if key (up arrow) pressed? | **(y position) > (`160`)** | **set y to** ![set y to (0)](../../assets/scratch/icon-block-set-y.png) `160` |
+| Bottom edge | if key (down arrow) pressed? | **(y position) < (`-160`)** | **set y to** ![set y to (0)](../../assets/scratch/icon-block-set-y.png) `-160` |
 @endfold
 
 ```scratch
@@ -161,18 +164,18 @@ go to x: 0 y: 0
 forever
     if <key (right arrow) pressed?> then
         change x by 5
-    if <key (left arrow) pressed?> then
-        change x by -5
-    if <key (up arrow) pressed?> then
-        change y by 5
-    if <key (down arrow) pressed?> then
-        change y by -5
     if <(x position) > 220> then
         set x to 220
+    if <key (left arrow) pressed?> then
+        change x by -5
     if <(x position) < -220> then
         set x to -220
+    if <key (up arrow) pressed?> then
+        change y by 5
     if <(y position) > 160> then
         set y to 160
+    if <key (down arrow) pressed?> then
+        change y by -5
     if <(y position) < -160> then
         set y to -160
 ```
