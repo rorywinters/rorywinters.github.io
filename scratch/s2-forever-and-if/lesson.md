@@ -193,6 +193,8 @@ forever
 
 Optional. Try one or both. Save a copy first (**File → Save to your computer**) so you can get back to the stop version.
 
+**Note:** the screenshots below show all four arrow ifs first, then the four edge ifs. That is a different order from your script, and it's fine. Every if inside **forever** ![forever](../../assets/scratch/icon-block-forever.png) runs each time round the loop, so the order of the ifs doesn't matter here. Just change the numbers in your own edge ifs.
+
 ### Bounce off the edges
 
 Change the number in each **set** block so the cat is pushed back a few steps when it goes past the edge:
