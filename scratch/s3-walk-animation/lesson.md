@@ -78,6 +78,8 @@ Footsteps | inside the legs if | start sound Pop · volume 30
 
 ## Part 2 · Face the way you walk
 
+**Note:** your script from Lesson 1 also has the up and down arrow ifs and the four edge ifs. Leave them as they are. This lesson only changes the right and left arrow ifs, so the pictures and Code Hints show just those to keep things simple.
+
 ### 2A · Rotation style
 
 | Add under **go to x: 0 y: 0** ![go to x: () y: ()](../../assets/scratch/icon-block-go-to-xy.png) | Setting |
