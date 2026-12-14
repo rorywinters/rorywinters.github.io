@@ -122,7 +122,8 @@ change x by 10
 2. Click the small **▾** on **space** ![Key dropdown (space)](../../assets/scratch/icon-dropdown-key.png) and choose **right arrow**.
    ![The key list open, with right arrow ticked](../../assets/scratch/shots/key-dropdown-open.png)
 3. Click **Motion** ![Motion](../../assets/scratch/icon-cat-motion.png). Drag **change x by (10)** ![change x by (10)](../../assets/scratch/icon-block-change-x.png) under the yellow block until a grey shadow shows, then let go. It snaps on.
-4. Press the **right arrow** key on the keyboard. The cat moves right.
+4. Click once on the **stage** (the white area with the cat, top right). Scratch only hears the keyboard after you click there.
+5. Press the **right arrow** key on the keyboard. The cat moves right, and the script glows yellow while it runs. The glow means that script is running, not that something is wrong.
 
 ### 3B · The other three arrows
 
