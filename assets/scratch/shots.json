@@ -1087,6 +1087,16 @@
   ]
  },
  {
+  "file": "shots/who-is-in-front-haze-full-script.png",
+  "label": "Who's in Front Extra: the cat's full script with the haze block, set ghost effect, last inside forever",
+  "where": "Code area, cat (Sprite1)",
+  "shows": "ghost effect (y + 180) / 6; size 80 - y / 2; front or back layer if-else",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-15",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
   "file": "shots/who-is-in-front-haze-ghost-block.png",
   "label": "Who's in Front Extra (haze): set ghost effect to ((y position + 180) / 6) added at the bottom of the cat's forever loop, under the if-else",
   "where": "Code area, bottom of the cat's script",

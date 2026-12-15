@@ -134,27 +134,54 @@ forever
 - [ ] Below the crate, the cat walks in front of it
 - [ ] Saved as **depth-world-3.sb3**
 
-## Extra · Finished early?
+## Extra · Finished early? Add haze
 
-Optional. Far-off things look hazy. In the cat's forever loop add **set [ghost] effect to ( ( (y position) + (`180`) ) / (`6`) )** ![set (color) effect to (0)](../../assets/scratch/icon-block-set-effect.png) (Looks). The cat fades a little as it walks toward the horizon. Give the crate the same block in its script.
+Optional. Far-off things look hazy. The **ghost** effect makes a sprite see-through, so the cat fades a little as he walks toward the horizon.
 
-**Try these:** the **6** sets how fast the haze grows as the cat walks away (smaller = more dramatic). The **180** just makes the whole cat paler or less pale. Ghost `0` is solid, `100` is invisible.
+| Add at the very bottom of the cat's **forever** ![forever](../../assets/scratch/icon-block-forever.png) | Block |
+| --- | --- |
+| Haze | **set [ghost] effect to ( ( (y position) + (`180`) ) / (`6`) )** ![set (color) effect to (0)](../../assets/scratch/icon-block-set-effect.png) |
+
+1. Drag **set [color] effect to** ![set (color) effect to (0)](../../assets/scratch/icon-block-set-effect.png) (Looks) under the if-else, last inside **forever** ![forever](../../assets/scratch/icon-block-forever.png). Click its ▼ and change **color** to **ghost**.
+2. Build the formula with the green blocks: **( ) / ( )** on the outside with `6` on the right, and **( ) + ( )** in its left side with **y position** and `180`. Drop it into the white oval.
+3. Click the green flag and walk up. The cat fades as he gets farther away.
+4. Give the **Crate** the same block, under its **set size to**. Now they match.
+
+**Try these:** the `6` sets how fast the haze grows (smaller = more dramatic). The `180` makes the whole cat paler or less pale. Ghost `0` is solid, `100` is invisible.
 
 | Formula | Near the bottom | At the horizon | Feel |
 | --- | --- | --- | --- |
-| ((y position) + `180`) / `6` | 10 | 37 | gentle (start here) |
-| ((y position) + `180`) / `4` | 15 | 55 | stronger |
-| ((y position) + `180`) / `3` | 20 | 73 | dramatic |
-| ((y position) + `120`) / `2` | 0 | 80 | biggest: solid up close, ghostly far away |
+| ((y position) + `180`) / `6` | 10 | 40 | gentle (start here) |
+| ((y position) + `180`) / `4` | 15 | 60 | stronger |
+| ((y position) + `180`) / `3` | 20 | 80 | dramatic |
+| ((y position) + `120`) / `2` | 0 | 90 | biggest: solid up close, ghostly far away |
 
 ```scratch
-@shot ../../assets/scratch/shots/who-is-in-front-layers-and-haze.png
+@shot ../../assets/scratch/shots/who-is-in-front-haze-full-script.png
+when green flag clicked
+go to x: 0 y: -100
+forever
+    if <key (right arrow) pressed?> then
+        change x by (((10) * (size)) / (100))
+    if <key (left arrow) pressed?> then
+        change x by (((-10) * (size)) / (100))
+    if <key (up arrow) pressed?> then
+        change y by 10
+    if <(y position) > 60> then
+        set y to 60
+    if <key (down arrow) pressed?> then
+        change y by -10
+    if <(y position) < -120> then
+        set y to -120
+    set size to ((80) - ((y position) / (2))) %
     if <(y position) < ([y position] of (Crate))> then
         go to (front) layer
     else
         go to (back) layer
     set [ghost] effect to (((y position) + (180)) / (6))
 ```
+
+- [ ] The cat fades a little as he walks toward the horizon
 
 ## Troubleshooting
 
