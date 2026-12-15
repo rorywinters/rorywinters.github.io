@@ -84,6 +84,7 @@ Set the three sliders in Scratch's colour box to the numbers in the table. The l
    - **Before every colour change, click an empty spot on the canvas with Select** ![Select tool](../../assets/scratch/icon-paint-tool-select.png) so nothing is selected. If a shape is still selected, the new colour goes onto that shape. That is how a sky turns green by accident.
    - The colour box covers the tool buttons. Click an empty spot on the canvas to close it, then pick your tool.
    ![The Fill pop-up with Color 56, Saturation 42 and Brightness 96: sky blue](../../assets/scratch/shots/fill-sliders-sky-blue.png)
+   ![The finished backdrop: light-blue sky across the top third, green grass below, going a little past the edges of the stage area](../../assets/scratch/shots/backdrop-sky-and-grass.png)
 2. Click an empty spot, set **Fill** ![Fill colour](../../assets/scratch/icon-paint-fill-colour.png) to the road sliders, and draw a dark grey rectangle from the horizon to the bottom, as wide as the whole canvas.
 3. With **Reshape** ![Reshape tool](../../assets/scratch/icon-paint-tool-reshape.png), drag its **top-left** corner right and its **top-right** corner left until they almost meet in the middle of the horizon. The road now narrows into the distance like a real road.
 

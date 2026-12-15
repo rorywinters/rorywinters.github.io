@@ -44,6 +44,19 @@
   ]
  },
  {
+  "file": "shots/backdrop-sky-and-grass.png",
+  "label": "The finished sky and grass backdrop: the line where they meet is the horizon",
+  "where": "Backdrops tab, canvas",
+  "shows": "sky 56, 42, 96; grass 31, 58, 69; horizon about a third of the way down",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-15",
+  "label_from": "rory-chat",
+  "used_in": [
+   "scratch/s5-far-looks-small/",
+   "scratch/s7-road-comes-to-you/"
+  ]
+ },
+ {
   "file": "shots/backdrop-sky-drawn.png",
   "label": "The sky rectangle drawn on a blank backdrop: top third of the stage area, edge to edge, still picked",
   "where": "Backdrops tab, canvas",

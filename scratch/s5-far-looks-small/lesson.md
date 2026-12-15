@@ -83,6 +83,7 @@ Slow far away | right: change x by (4 × size ÷ 100) · left: change x by (−4
    ![Ready to draw: Fill is sky blue and Outline has the red line through it](../../assets/scratch/shots/fill-sky-outline-none-ready.png)
    ![The sky drawn: a light-blue rectangle across the top third of the stage area, edge to edge, with a blue box around it because it is still picked](../../assets/scratch/shots/backdrop-sky-drawn.png)
 4. Click an empty spot so the sky isn't picked, set **Fill** ![Fill](../../assets/scratch/icon-paint-fill-colour.png) to **Color** `31`, **Saturation** `58`, **Brightness** `69` (**#5AB04A**), then draw a green rectangle that fills everything underneath. Let it go past the canvas edges so no white shows. The line where they meet is your horizon.
+   ![The finished backdrop: light-blue sky across the top third, green grass below, going a little past the edges of the stage area](../../assets/scratch/shots/backdrop-sky-and-grass.png)
 
 - [ ] The stage shows sky on top and grass below, with no white gaps
 
