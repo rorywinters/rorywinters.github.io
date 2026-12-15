@@ -13,7 +13,7 @@ Walk your cat up past the crate and something looks wrong: it's always drawn on 
 
 - **Learning objective:** We are learning to sort sprites by depth so nearer things are drawn in front.
 - **Prior knowledge:** [Far Away Looks Small](../s5-far-looks-small/) (the size formula, y as depth)
-- **File you need:** your **depth-world-2.sb3** (in your **Downloads** folder) from Lesson 4
+- **File you need:** your **depth-world-2.sb3** (in your **Downloads** folder) from Lesson 4. Don't have it? Download this one: [depth-world-2.sb3](../../assets/scratch/files/depth-world-2.sb3)
 - **Time:** about 25 minutes
 
 ### Success criteria
@@ -59,6 +59,7 @@ Haze | in forever: set ghost effect to ((y position + 180) ÷ 6)
 ## Part 1 · See the problem
 
 1. Choose **File → Load from your computer** ![File menu](../../assets/scratch/icon-menu-file.png) and open **depth-world-2.sb3** from your **Downloads** folder. Then click the project title box at the top of Scratch and change the name to `depth-world-3` (click the grey box to copy it, then press **Ctrl+V** in the title box).
+   - **Didn't finish or save Lesson 4?** Click [depth-world-2.sb3](../../assets/scratch/files/depth-world-2.sb3) to download a ready-made one. It goes to your **Downloads** folder. Then do this step with that file.
 2. Click the green flag. Walk the cat to just **below** the crate (nearer to you), then left and right across it.
 3. The near cat disappears **behind** the crate. That's wrong: it's closer to you, so it should be in front.
 
@@ -139,6 +140,7 @@ Optional. Far-off things look hazy. In the cat's forever loop add **set [ghost] 
 
 | Problem | Fix |
 | --- | --- |
+| I can't find my **depth-world-2.sb3** | Download the ready-made [depth-world-2.sb3](../../assets/scratch/files/depth-world-2.sb3) and open that one. |
 | The **of** block shows the wrong number | Check the right dropdown says **Crate** and the left says **y position** ![y position](../../assets/scratch/icon-block-y-position.png). |
 | The cat is behind the crate when it's below it | The **<** is the wrong way round, or front and back are swapped. |
 | The cat flickers in front and behind | The cat's feet line up with the crate's. Walk a bit higher or lower; that's the swap point. |
