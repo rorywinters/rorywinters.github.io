@@ -44,6 +44,18 @@
   ]
  },
  {
+  "file": "shots/backdrop-renamed-sky-and-grass.png",
+  "label": "The Backdrops tab after renaming the backdrop to Sky & Grass and deleting the blank one",
+  "where": "Backdrops tab, top left",
+  "shows": "one backdrop, Sky & Grass, 485 x 366; Fill green, Outline none",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-15",
+  "label_from": "rory-chat",
+  "used_in": [
+   "scratch/s5-far-looks-small/"
+  ]
+ },
+ {
   "file": "shots/backdrop-sky-and-grass.png",
   "label": "The finished sky and grass backdrop: the line where they meet is the horizon",
   "where": "Backdrops tab, canvas",

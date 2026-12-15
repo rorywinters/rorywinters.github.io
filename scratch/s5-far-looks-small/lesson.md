@@ -54,7 +54,7 @@ Same places as in [Lesson 3](../s4-shaded-box/), plus:
 
 ```brief
 Part 1 · Paint the horizon
-1 · Backdrop | Stage pane → Backdrops tab | Sky #8FD3F5 (56, 42, 96) top third · grass #5AB04A (31, 58, 69) the rest
+1 · Backdrop | Stage pane → Backdrops tab | Sky #8FD3F5 (56, 42, 96) top third · grass #5AB04A (31, 58, 69) the rest | name it Sky & Grass
 Part 2 · Walk the Cat on the Grass
 2A · Arrows | flag → go to x 0 y 0 → forever | 4 arrow ifs: change x ±10 · change y ±10
 2B · Start | go to x, y: any spot on the grass (here 0, −100) | Optional: add your walk cycle or screen wrap
@@ -86,8 +86,12 @@ Slow far away | right: change x by (10 × size ÷ 100) · left: change x by (−
    ![The sky drawn: a light-blue rectangle across the top third of the stage area, edge to edge, with a blue box around it because it is still picked](../../assets/scratch/shots/backdrop-sky-drawn.png)
 4. Click an empty spot so the sky isn't picked, set **Fill** ![Fill](../../assets/scratch/icon-paint-fill-colour.png) to **Color** `31`, **Saturation** `58`, **Brightness** `69` (**#5AB04A**), then draw a green rectangle that fills everything underneath. Let it go past the canvas edges so no white shows. The line where they meet is your horizon.
    ![The finished backdrop: light-blue sky across the top third, green grass below, going a little past the edges of the stage area](../../assets/scratch/shots/backdrop-sky-and-grass.png)
+5. Give it a name. Click the name box at the top of the paint editor (beside **Costume**), type `Sky & Grass` and press **Enter**. The name under the small picture on the left changes too.
+   - **Two backdrops in the list?** Click the blank one, then its trash can. The number under **Backdrops** on the right side of the screen counts how many you have, so it changes to 1.
+   ![The Backdrops tab with one backdrop, named Sky & Grass in the list and in the name box](../../assets/scratch/shots/backdrop-renamed-sky-and-grass.png)
 
 - [ ] The stage shows sky on top and grass below, with no white gaps
+- [ ] The backdrop is named **Sky & Grass**
 
 ## Part 2 · Walk the Cat on the Grass
 
