@@ -93,9 +93,10 @@ Nothing happens on the stage in this part. You make one block, test it, and use 
 2. Put **( ) < ( )** ![( ) < (50)](../../assets/scratch/icon-block-less-than.png) (Operators) in its hole. Put the cat's own **y position** ![y position](../../assets/scratch/icon-block-y-position.png) (Motion) on the left, and your **(y position) of (Crate)** ![(backdrop #) of (Stage)](../../assets/scratch/icon-block-of-stage.png) block on the right. Now it asks: "Is the cat lower than the crate?" If yes, he's closer to you.
    ![The if-else with its question filled in: y position < y position of Crate. Both gaps are still empty](../../assets/scratch/shots/who-is-in-front-if-else-empty.png)
 3. In the top mouth, put **go to [front] layer** ![go to (front) layer](../../assets/scratch/icon-block-go-to-layer.png) (Looks).
-4. In the **else** ![if < > then / else](../../assets/scratch/icon-block-if-then-else.png) mouth, put another **go to [front] layer** ![go to (front) layer](../../assets/scratch/icon-block-go-to-layer.png) and change it to **back**.
+4. In the **else** ![if < > then / else](../../assets/scratch/icon-block-if-then-else.png) mouth, put another **go to [front] layer** ![go to (front) layer](../../assets/scratch/icon-block-go-to-layer.png) and change it to **back**. Check it: the top one says **front**, the bottom one says **back**.
    ![The finished if-else: if y position < (y position of Crate) then go to front layer, else go to back layer](../../assets/scratch/shots/who-is-in-front-if-else-layers.png)
 5. Drag the whole if-else to the very bottom of the cat's **forever** ![forever](../../assets/scratch/icon-block-forever.png), under **set size to**.
+   ![The cat's whole script: the new if-else is last inside forever, under set size to](../../assets/scratch/shots/who-is-in-front-full-script.png)
 6. Click the green flag. Walk above the crate: the cat goes behind it. Walk below: the cat is in front.
    ![Cat above the crate (y 8): smaller, and hidden behind the crate](../../assets/scratch/shots/who-is-in-front-cat-behind.png)
    ![Cat below the crate (y -84): bigger, and drawn in front of the crate](../../assets/scratch/shots/who-is-in-front-cat-in-front.png)
@@ -103,14 +104,30 @@ Nothing happens on the stage in this part. You make one block, test it, and use 
 
 A lower y is nearer to you, so if the cat's y is lower than the crate's, the cat is nearer and goes in front. The backdrop always stays at the very back.
 
-Your walking blocks from Lesson 4 stay the same. The new blocks go at the very bottom of **forever** ![forever](../../assets/scratch/icon-block-forever.png), under **set size to**.
+Your walking blocks from Lesson 4 stay the same. Only the **if-else** at the bottom is new. This script has the slower-far-away steps from the Lesson 4 Extra. If yours says plain `10` and `-10`, that's fine too.
 
 ```scratch
-@shot ../../assets/scratch/shots/who-is-in-front-if-else-layers.png
-if <(y position) < ([y position] of (Crate))> then
-    go to (front) layer
-else
-    go to (back) layer
+@shot ../../assets/scratch/shots/who-is-in-front-full-script.png
+when green flag clicked
+go to x: 0 y: -100
+forever
+    if <key (right arrow) pressed?> then
+        change x by (((10) * (size)) / (100))
+    if <key (left arrow) pressed?> then
+        change x by (((-10) * (size)) / (100))
+    if <key (up arrow) pressed?> then
+        change y by 10
+    if <(y position) > 60> then
+        set y to 60
+    if <key (down arrow) pressed?> then
+        change y by -10
+    if <(y position) < -120> then
+        set y to -120
+    set size to ((80) - ((y position) / (2))) %
+    if <(y position) < ([y position] of (Crate))> then
+        go to (front) layer
+    else
+        go to (back) layer
 ```
 
 - [ ] Above the crate, the cat walks behind it
@@ -145,6 +162,7 @@ Optional. Far-off things look hazy. In the cat's forever loop add **set [ghost] 
 | --- | --- |
 | I can't find my **depth-world-2.sb3** | Download the ready-made [depth-world-2.sb3](../../assets/scratch/files/depth-world-2.sb3) and open that one. |
 | The **of** block shows the wrong number | Check the right dropdown says **Crate** and the left says **y position** ![y position](../../assets/scratch/icon-block-y-position.png). |
+| The cat is always in front of the crate | Both blocks say **front**. Change the one under **else** to **back**. |
 | The cat is behind the crate when it's below it | The **<** is the wrong way round, or front and back are swapped. |
 | The cat flickers in front and behind | The cat's feet line up with the crate's. Walk a bit higher or lower; that's the swap point. |
 | The cat went behind the grass | It can't: the backdrop is always last. If the cat vanished, check it's not hidden behind the crate. |

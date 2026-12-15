@@ -1075,6 +1075,18 @@
   "used_in": []
  },
  {
+  "file": "shots/who-is-in-front-full-script.png",
+  "label": "Who's in Front: the cat's full script, with the front or back layer if-else last inside forever, under set size to",
+  "where": "Code area, cat (Sprite1)",
+  "shows": "steps 10 * size / 100; stops 60 and -120; size 80 - y / 2; if y < y of Crate then front else back",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-15",
+  "label_from": "rory-chat",
+  "used_in": [
+   "scratch/s6-who-is-in-front/"
+  ]
+ },
+ {
   "file": "shots/who-is-in-front-haze-ghost-block.png",
   "label": "Who's in Front Extra (haze): set ghost effect to ((y position + 180) / 6) added at the bottom of the cat's forever loop, under the if-else",
   "where": "Code area, bottom of the cat's script",
