@@ -75,6 +75,7 @@ Slow far away | right: change x by (4 × size ÷ 100) · left: change x by (−4
 1. Choose **File → Load from your computer** ![File menu](../../assets/scratch/icon-menu-file.png) and open **depth-world.sb3** from your **Downloads** folder. Then click the project title box at the top of Scratch and change the name to `depth-world-2` (click the grey box to copy it, then press **Ctrl+V** in the title box).
 2. Click the **Stage** pane, far right of the sprite pane. Click the **Backdrops** tab. A blank white backdrop opens in the paint editor. (Its name box still says **Costume**; that's normal.)
 3. With the **Rectangle** ![Rectangle](../../assets/scratch/icon-paint-tool-rectangle.png) tool and no outline, draw a light-blue rectangle across the whole top third of the canvas. Set **Fill** ![Fill](../../assets/scratch/icon-paint-fill-colour.png) to **Color** `56`, **Saturation** `42`, **Brightness** `96` (**#8FD3F5**) first.
+   ![The Outline pop-up with the red-line swatch picked at the bottom left: no outline](../../assets/scratch/shots/outline-none.png)
 4. Click an empty spot so the sky isn't picked, set **Fill** ![Fill](../../assets/scratch/icon-paint-fill-colour.png) to **Color** `31`, **Saturation** `58`, **Brightness** `69` (**#5AB04A**), then draw a green rectangle that fills everything underneath. Let it go past the canvas edges so no white shows. The line where they meet is your horizon.
 
 - [ ] The stage shows sky on top and grass below, with no white gaps

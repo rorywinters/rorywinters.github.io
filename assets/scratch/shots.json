@@ -338,6 +338,18 @@
   "used_in": []
  },
  {
+  "file": "shots/fill-sliders-medium-wood.png",
+  "label": "The Fill pop-up in the paint editor with the three sliders set to medium wood",
+  "where": "Costumes tab, click Fill at the top",
+  "shows": "Color 9, Saturation 70, Brightness 78 (#C8843C)",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-15",
+  "label_from": "rory-chat",
+  "used_in": [
+   "scratch/s4-shaded-box/"
+  ]
+ },
+ {
   "file": "shots/flag-goto-forever.png",
   "label": "The game loop so far: when green flag clicked, go to x: 0 y: 0, then an empty forever",
   "where": "",
@@ -607,6 +619,22 @@
   "label_from": "rory-chat",
   "used_in": [
    "scratch/s3-walk-animation/"
+  ]
+ },
+ {
+  "file": "shots/outline-none.png",
+  "label": "The Outline pop-up with no outline picked: the swatch with the red line, bottom left. The width box beside Outline says 0",
+  "where": "Costumes tab, click Outline at the top",
+  "shows": "red-line swatch picked; width 0",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-15",
+  "label_from": "rory-chat",
+  "used_in": [
+   "scratch/maze-1-draw-and-move/",
+   "scratch/s4-shaded-box/",
+   "scratch/s5-far-looks-small/",
+   "scratch/s7-road-comes-to-you/",
+   "scratch/s8-dodge-the-barrels/"
   ]
  },
  {
