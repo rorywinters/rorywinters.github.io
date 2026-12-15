@@ -314,6 +314,16 @@
   "used_in": []
  },
  {
+  "file": "shots/crate-size-script.png",
+  "label": "The crate's own script in Far Away Looks Small: go to its spot, then set its size with the same formula as the cat",
+  "where": "Code area, Crate",
+  "shows": "go to -120, -20; set size to 80 - y / 2 (90%)",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-15",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
   "file": "shots/direction-dial-90.png",
   "label": "The round direction dial that pops up when you click the number in point in direction: 90, arrow pointing right",
   "where": "Code area, under the point in direction block",

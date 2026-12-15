@@ -234,15 +234,16 @@ forever
 | --- | --- |
 | Size | **when green flag clicked** ![when green flag clicked](../../assets/scratch/icon-block-when-flag-clicked.png) → **go to x:** `-120` **y:** `-20` → **set size to ( 80 − (y position ÷ 2) ) %** ![set size to (100) %](../../assets/scratch/icon-block-set-size.png) |
 
-1. In the cat's code, drag a new **when green flag clicked** ![when green flag clicked](../../assets/scratch/icon-block-when-flag-clicked.png) into an empty spot and build this little script under it: **go to x: y:** ![go to x: () y: ()](../../assets/scratch/icon-block-go-to-xy.png) → **set size to ( 80 − (y position ÷ 2) ) %** ![set size to (100) %](../../assets/scratch/icon-block-set-size.png). The go to fills in the cat's own x and y; you change them on the crate in step 3.
-2. Drag that little script onto the **Crate** in the sprite pane and let go when the crate wiggles. That copies it to the crate.
-   ![The little script held over the Crate thumbnail in the sprite pane: the thumbnail lights up, so let go now](../../assets/scratch/shots/drag-script-onto-crate-thumbnail.png)
+1. In the cat's code, drag a new **when green flag clicked** ![when green flag clicked](../../assets/scratch/icon-block-when-flag-clicked.png) into an empty spot and build this little script under it: **go to x: y:** ![go to x: () y: ()](../../assets/scratch/icon-block-go-to-xy.png) → **set size to ( 80 − (y position ÷ 2) ) %** ![set size to (100) %](../../assets/scratch/icon-block-set-size.png). The go to fills in the cat's own x and y; you change them on the crate in step 4.
+2. Drag that little script onto the **Crate** in the sprite pane and let go when the crate wiggles. That copies it to the crate. (The picture shows a `3` in the formula. Yours has a `2`.)
+   ![The little script held over the Crate thumbnail in the sprite pane: the thumbnail lights up, so let go now. This picture has a 3 in the formula; yours has a 2](../../assets/scratch/shots/drag-script-onto-crate-thumbnail.png)
 3. Drag the little script left on the cat back to the block palette to delete it. Don't skip this: if it stays, the cat jumps to that spot every time you click the green flag.
 4. Click the **Crate**. Change its **go to x: y:** ![go to x: () y: ()](../../assets/scratch/icon-block-go-to-xy.png) to x `-120`, y `-20`.
 5. Click the green flag. Walk the cat up past the crate and back down. They now look like they're on the same ground, and the cat is bigger than the crate only when it's in front of it.
 6. Save it: click the project title box at the top of Scratch and change the name to `depth-world-2`. (Click the grey box to copy the name, then click in the title box and press **Ctrl+V**.) Then choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your file **depth-world-2.sb3** goes to your **Downloads** folder. The grey box only copies the name. It doesn't download anything.
 
 ```scratch
+@shot ../../assets/scratch/shots/crate-size-script.png
 when green flag clicked
 go to x: -120 y: -20
 set size to ((80) - ((y position) / (2))) %
