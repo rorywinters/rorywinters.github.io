@@ -48,8 +48,8 @@ Same places as in [Lesson 3](../s4-shaded-box/). The **( backdrop # ) of ( Stage
 ```brief
 Part 1 · See the problem
 1 · Look | Load depth-world-2.sb3 · Title depth-world-3 | Walk the cat just below the crate: it hides behind it
-Part 2 · Read the crate's depth
-2 · Of block | Sensing: (backdrop #) of (Stage) | change to (y position) of (Crate)
+Part 2 · Ask the crate where it is
+2 · One block | Sensing: (backdrop #) of (Stage) → change to (y position) of (Crate) | Click it: −20. Used in Part 3
 Part 3 · Sort the layers
 3 · Sort | in the cat's forever: if y position < (y position of Crate) | go to front layer · else go to back layer · save depth-world-3.sb3
 Extra · Finished early? (optional)
@@ -67,20 +67,21 @@ Scratch draws sprites in layers. The crate was painted and dragged after the cat
 
 - [ ] You can see the near cat hidden behind the crate
 
-## Part 2 · Read the crate's depth
+## Part 2 · Ask the crate where it is
 
-| Block (Sensing) | Left dropdown | Right dropdown |
-| --- | --- | --- |
-| **( ) of ( )** ![(backdrop #) of (Stage)](../../assets/scratch/icon-block-of-stage.png) | **y position** ![y position](../../assets/scratch/icon-block-y-position.png) | **Crate** |
+**Why you need this:** to know if the cat is in front of the crate or behind it, you compare their y positions. Lower on the stage means closer to you. The cat knows its own y, but not the crate's. This one block asks the crate: **"What's your y position?"**
 
-1. Click the **cat** and **Sensing** ![Sensing](../../assets/scratch/icon-cat-sensing.png). Near the bottom, find **(backdrop #) of (Stage)** ![(backdrop #) of (Stage)](../../assets/scratch/icon-block-of-stage.png). Drag it into an empty spot.
-2. Change the **right** dropdown first, from **Stage** to **Crate**. The left one changes to **x position** ![x position](../../assets/scratch/icon-block-x-position.png) by itself. Now change it to **y position** ![y position](../../assets/scratch/icon-block-y-position.png).
-3. Click the word **of** on the block (clicking a dropdown opens it instead). A bubble under the block shows `-20`, the crate's y position.
+Nothing happens on the stage in this part. You make one block, test it, and use it in Part 3.
+
+1. Click the **cat** in the sprite pane. Click **Sensing** ![Sensing](../../assets/scratch/icon-cat-sensing.png) and scroll near the bottom. Drag **(backdrop #) of (Stage)** ![(backdrop #) of (Stage)](../../assets/scratch/icon-block-of-stage.png) into an empty spot in the code area. Right now it asks the Stage a question.
+2. Click the **right** ▼ and change **Stage** to **Crate**. Now it asks the crate. (Do this side first. The list on the left changes to match.)
+3. Click the **left** ▼ and choose **y position** ![y position](../../assets/scratch/icon-block-y-position.png). Read the block out loud: "y position of Crate".
+4. Test it. Click the word **of** in the middle of the block. A bubble pops up with the crate's answer: `-20`, the y you gave it in Lesson 4.
    ![The loose (y position) of (Crate) block with its -20 bubble showing](../../assets/scratch/shots/y-position-of-crate-bubble.png)
+5. Leave the block where it is. You drop it into an **if** in Part 3.
 
-> **Pick the right one:** change the right dropdown (the sprite) first. The left list changes to fit it.
-
-- [ ] Clicking the block shows the crate's y position, -20
+- [ ] The block says **y position of Crate**
+- [ ] Clicking the word **of** shows `-20`
 
 ## Part 3 · Sort the layers
 
