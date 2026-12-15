@@ -168,12 +168,12 @@
   "used_in": []
  },
  {
-  "file": "shots/choose-sprite-menu.png",
-  "label": "Choose a Sprite pop-up buttons: Upload, Surprise, Paint, Choose",
-  "where": "Bottom right, hover the cat button",
-  "shows": "",
+  "file": "shots/choose-sprite-menu-paint.png",
+  "label": "The buttons that pop up above the cat button under the stage (Choose a Sprite), with the mouse on Paint. This makes a new sprite",
+  "where": "Bottom right of the sprite pane",
+  "shows": "Upload, Surprise, Paint (green, named), search, cat button",
   "version": "Scratch 3 (web)",
-  "added": "2026-12-08",
+  "added": "2026-12-15",
   "label_from": "rory-chat",
   "used_in": [
    "scratch/maze-1-draw-and-move/",
@@ -186,6 +186,16 @@
    "scratch/s7-road-comes-to-you/",
    "scratch/s8-dodge-the-barrels/"
   ]
+ },
+ {
+  "file": "shots/choose-sprite-menu.png",
+  "label": "Choose a Sprite pop-up buttons: Upload, Surprise, Paint, Choose",
+  "where": "Bottom right, hover the cat button",
+  "shows": "",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-08",
+  "label_from": "rory-chat",
+  "used_in": []
  },
  {
   "file": "shots/costume-editor-cat-drawing.png",
@@ -700,6 +710,18 @@
   "added": "2026-12-08",
   "label_from": "rory-chat",
   "used_in": []
+ },
+ {
+  "file": "shots/sprite-pane-sprite2-added.png",
+  "label": "The sprite pane right after clicking Paint: the cat is Sprite1 and the new empty sprite is Sprite2",
+  "where": "Sprite pane under the stage",
+  "shows": "Sprite2, x 36, y 28, Size 100, Direction 90",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-15",
+  "label_from": "rory-chat",
+  "used_in": [
+   "scratch/s4-shaded-box/"
+  ]
  },
  {
   "file": "shots/sprite-tile-right-click-menu.png",

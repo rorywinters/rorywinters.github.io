@@ -91,7 +91,7 @@ Scratch's colour box has no place to type a hex code. Set its three sliders to t
 ## Part 2 · The stripe sprite
 
 1. Hover **Choose a Sprite** ![Choose a Sprite](../../assets/scratch/icon-choose-sprite.png) and click **Paint** ![Paint](../../assets/scratch/icon-sprite-menu-paint.png). Name the sprite `Stripe`.
-   ![The Choose a Sprite button under the stage with its column of buttons open: Paint, the paintbrush, is second up from the cat](../../assets/scratch/shots/choose-sprite-menu.png)
+   ![The cat button under the stage with its column of buttons open and the mouse on Paint, the paintbrush, second up from the cat](../../assets/scratch/shots/choose-sprite-menu-paint.png)
 2. Click **Zoom in** ![Zoom in](../../assets/scratch/icon-paint-zoom-in.png) (bottom right of the paint editor) two or three times. The stripe is tiny, and white is hard to see on the empty canvas.
 3. Set **Fill** ![Fill colour](../../assets/scratch/icon-paint-fill-colour.png) to white: Saturation `0`, Brightness `100` (**#FFFFFF**). Set **Outline** ![Outline colour](../../assets/scratch/icon-paint-outline-colour.png) to none.
 4. With the **Rectangle** ![Rectangle](../../assets/scratch/icon-paint-tool-rectangle.png) tool, start right on the centre mark in the middle of the canvas and draw a thin upright rectangle about 10 wide and 30 tall. Drawing it there means you don't have to drag it into place later.

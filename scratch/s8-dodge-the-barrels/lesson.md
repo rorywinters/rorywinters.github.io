@@ -74,7 +74,7 @@ Crash sound | Sounds tab → Choose a Sound → Crash Cymbal · play sound until
 
 1. Choose **File → Load from your computer** ![File menu](../../assets/scratch/icon-menu-file.png) and open **barrel-run.sb3** from your **Downloads** folder. Then click the project title box at the top of Scratch and change the name to `barrel-run-2` (click the grey box to copy it, then press **Ctrl+V** in the title box).
 2. **Choose a Sprite → Paint** ![Paint](../../assets/scratch/icon-sprite-menu-paint.png). Name the sprite `Car`. Draw the three parts from the table with the **Rectangle** ![Rectangle](../../assets/scratch/icon-paint-tool-rectangle.png) tool and no outline.
-   ![The Choose a Sprite button under the stage with its column of buttons open: Paint, the paintbrush, is second up from the cat](../../assets/scratch/shots/choose-sprite-menu.png)
+   ![The cat button under the stage with its column of buttons open and the mouse on Paint, the paintbrush, second up from the cat](../../assets/scratch/shots/choose-sprite-menu-paint.png)
 3. Select everything and drag it onto the canvas centre mark.
 
 ### 1B · Steer
@@ -98,7 +98,7 @@ Crash sound | Sounds tab → Choose a Sound → Crash Cymbal · play sound until
 | Thin rectangle across its middle | **#FFFFFF** |
 
 1. **Choose a Sprite → Paint** ![Paint](../../assets/scratch/icon-sprite-menu-paint.png). Name it `Barrel`.
-   ![The Choose a Sprite button under the stage with its column of buttons open: Paint, the paintbrush, is second up from the cat](../../assets/scratch/shots/choose-sprite-menu.png)
+   ![The cat button under the stage with its column of buttons open and the mouse on Paint, the paintbrush, second up from the cat](../../assets/scratch/shots/choose-sprite-menu-paint.png)
 2. Click the **Circle** ![Circle](../../assets/scratch/icon-paint-tool-circle.png) tool. Hold **Shift** and drag to draw an orange circle about 30 across. Add a thin white rectangle across the middle.
 3. Select both and drag them onto the centre mark.
 

@@ -95,7 +95,7 @@ Big coin | one coin Size 150 · change Score by 5
 | Sprite name | `Coin` |
 
 1. Hover **Choose a Sprite** ![Choose a Sprite](../../assets/scratch/icon-choose-sprite.png) and click **Paint** ![Paint](../../assets/scratch/icon-sprite-menu-paint.png).
-   ![The Choose a Sprite button under the stage with its column of buttons open: Paint, the paintbrush, is second up from the cat](../../assets/scratch/shots/choose-sprite-menu.png)
+   ![The cat button under the stage with its column of buttons open and the mouse on Paint, the paintbrush, second up from the cat](../../assets/scratch/shots/choose-sprite-menu-paint.png)
 2. Draw an orange circle on the crosshair with the **Circle** ![Circle](../../assets/scratch/icon-paint-tool-circle.png) tool, holding **Shift**.
 3. Name the sprite `Coin`. Lower its **Size** until it is smaller than the player, then drag it into a path on the stage. Keep it off the walls.
 

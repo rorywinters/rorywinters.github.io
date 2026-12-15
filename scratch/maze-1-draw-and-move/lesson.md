@@ -116,7 +116,7 @@ Speed | try 2 and 4 instead of 3 · keep all four the same
 | Sprite name | `Player` |
 
 1. Hover over **Choose a Sprite** ![Choose a Sprite](../../assets/scratch/icon-choose-sprite.png) and click **Paint** ![Paint](../../assets/scratch/icon-sprite-menu-paint.png). A new empty sprite opens in the **Costumes** ![Costumes tab](../../assets/scratch/icon-tab-costumes.png) tab.
-   ![The Choose a Sprite button under the stage with its column of buttons open: Paint, the paintbrush, is second up from the cat](../../assets/scratch/shots/choose-sprite-menu.png)
+   ![The cat button under the stage with its column of buttons open and the mouse on Paint, the paintbrush, second up from the cat](../../assets/scratch/shots/choose-sprite-menu-paint.png)
 2. Click the **Circle** ![Circle](../../assets/scratch/icon-paint-tool-circle.png) tool and set **Fill** ![Fill](../../assets/scratch/icon-paint-fill-colour.png) to yellow, **Outline** ![Outline](../../assets/scratch/icon-paint-outline-colour.png) to none.
 3. Hold **Shift** and drag a small circle right on the grey crosshair in the middle of the canvas. Drawing on the crosshair keeps the sprite's centre in the middle of the ball.
 4. In the sprite info under the stage, change the **Sprite** ![Sprite name](../../assets/scratch/icon-sprite-name.png) name box from **Sprite1** to `Player`.

@@ -70,9 +70,10 @@ Planks | Line tool (Shift = straight) · #6B4420 · lines across the front · Co
 
 1. At [scratch.mit.edu](https://scratch.mit.edu), click **Create**. Name the project `depth-world`. Keep the cat; it walks around your crate in Lessons 4 and 5.
 2. Hover the mouse over **Choose a Sprite** ![Choose a Sprite](../../assets/scratch/icon-choose-sprite.png) (bottom-right of the sprite pane, **under the stage**). A column of buttons pops up. Click **Paint** ![Paint](../../assets/scratch/icon-sprite-menu-paint.png) (the paintbrush, second button up from the cat). Don't click the round cat button itself: that opens the sprite library instead. If it opened, click **Back** at its top left and try again.
-   ![The Choose a Sprite button under the stage with its column of buttons open: Paint, the paintbrush, is second up from the cat](../../assets/scratch/shots/choose-sprite-menu.png)
+   ![The cat button under the stage with its column of buttons open and the mouse on Paint, the paintbrush, second up from the cat](../../assets/scratch/shots/choose-sprite-menu-paint.png)
    @hint ![Right: the cat button under the stage, bottom right, makes a new sprite. Wrong: the cat button at the bottom left of the Costumes tab adds an empty costume3 to the cat](../../assets/scratch/shots/two-cat-buttons-right-and-wrong.png)
 3. A new sprite called **Sprite2** appears (the cat is already **Sprite1**), and the **Costumes** ![Costumes tab](../../assets/scratch/icon-tab-costumes.png) tab opens with an empty canvas. **Got costume3 under the cat instead?** You used the other cat button, at the bottom left of the Costumes tab. Click the trash can on **costume3**, then do step 2 again with the button under the stage.
+   ![The sprite pane after clicking Paint: Sprite1 is the cat, and the new empty Sprite2 is beside it](../../assets/scratch/shots/sprite-pane-sprite2-added.png)
 4. In the sprite pane, click the **Sprite** ![Sprite name](../../assets/scratch/icon-sprite-name.png) name box, type `Crate` and press **Enter**.
 5. Under the canvas, check the button says **Convert to Bitmap** ![Convert to Bitmap](../../assets/scratch/icon-paint-convert-to-bitmap.png). That means you're in vector mode. Leave it.
 
