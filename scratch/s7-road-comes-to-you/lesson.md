@@ -103,8 +103,9 @@ Set the three sliders in Scratch's colour box to the numbers in the table. The l
 4. Click the **Rectangle** ![Rectangle](../../assets/scratch/icon-paint-tool-rectangle.png) tool. Set **Fill** ![Fill colour](../../assets/scratch/icon-paint-fill-colour.png) to white: **Saturation** `0`, **Brightness** `100` (**#FFFFFF**). **Color** can be any number, because it makes no difference when Saturation is 0. Set **Outline** ![Outline colour](../../assets/scratch/icon-paint-outline-colour.png) to none.
    ![The Fill pop-up set to white: Saturation 0 and Brightness 100, with Outline set to none beside it](../../assets/scratch/shots/fill-sliders-white.png)
    ![The Outline pop-up with the red-line swatch picked at the bottom left: no outline](../../assets/scratch/shots/outline-none.png)
-5. Draw a skinny, upright rectangle over the grey **+**, so the **+** is in its middle. White is hard to see here, but a blue box shows you where it is.
+5. Draw a skinny, upright rectangle over the grey **+**, so the **+** is in its middle. Make it **3 times as tall as it is wide**. You can count the squares on the canvas, for example 6 across and 18 up. White is hard to see here, but a blue box shows you where it is.
    @hint ![1, zoom in on the grey +, the middle of the canvas. 2, draw one white dash, about 10 wide and 30 tall, with the + in its middle. On the right, what it turns into: copies rushing down the road](../../assets/scratch/shots/stripe-draw-steps.png)
+   ![The dash drawn: a white upright rectangle in a blue box, 6 squares wide and 18 squares tall](../../assets/scratch/shots/stripe-drawn-six-by-eighteen.png)
 6. Check its size. The small numbers under its picture on the left say the width and height. Aim for about **10 x 30**. Close is fine. To change it, click **Select** ![Select tool](../../assets/scratch/icon-paint-tool-select.png) and drag one of the blue dots.
 
 - [ ] A sprite called **Stripe** is in the sprite pane
