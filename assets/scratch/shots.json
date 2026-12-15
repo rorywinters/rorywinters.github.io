@@ -44,6 +44,18 @@
   ]
  },
  {
+  "file": "shots/backdrop-sky-drawn.png",
+  "label": "The sky rectangle drawn on a blank backdrop: top third of the stage area, edge to edge, still picked",
+  "where": "Backdrops tab, canvas",
+  "shows": "sky blue 56, 42, 96; about the top 38%",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-15",
+  "label_from": "rory-chat",
+  "used_in": [
+   "scratch/s5-far-looks-small/"
+  ]
+ },
+ {
   "file": "shots/backdrops-tab-blank.png",
   "label": "The Backdrops tab with a blank backdrop open in the paint editor. The paler rectangle in the middle is the stage area",
   "where": "Click the Stage pane, then the Backdrops tab at the top left",
@@ -361,6 +373,18 @@
   "added": "2026-12-12",
   "label_from": "claude-chrome-capture",
   "used_in": []
+ },
+ {
+  "file": "shots/fill-sky-outline-none-ready.png",
+  "label": "Fill and Outline set and ready to draw the sky: sky blue Fill, Outline with the red line through it (none)",
+  "where": "Paint editor, top left",
+  "shows": "Fill 56, 42, 96; Outline none",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-15",
+  "label_from": "rory-chat",
+  "used_in": [
+   "scratch/s5-far-looks-small/"
+  ]
  },
  {
   "file": "shots/fill-sliders-dark-wood.png",
