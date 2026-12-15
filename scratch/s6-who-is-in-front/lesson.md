@@ -127,9 +127,7 @@ Optional. Far-off things look hazy. In the cat's forever loop add **set [ghost] 
 | ((y position) + `120`) / `2` | 0 | 80 | biggest: solid up close, ghostly far away |
 
 ```scratch
-@shot ../../assets/scratch/shots/who-is-in-front-haze-ghost-block.png
-... (the walking blocks above stay the same)
-    set size to ((80) - ((y position) / (3))) %
+@shot ../../assets/scratch/shots/who-is-in-front-layers-and-haze.png
     if <(y position) < ([y position] of (Crate))> then
         go to (front) layer
     else

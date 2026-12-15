@@ -31,7 +31,7 @@ Things far away look smaller. You paint a horizon, then make the cat shrink as i
 | **Horizon** | The line where the ground meets the sky. Far-away things sit near it. |
 | **Perspective** | Far things look smaller and closer to the horizon. |
 | **Depth (z)** | How near or far something is. Real 3D has an x, a y and a z; here the y position stands in for z. |
-| **Formula** | A rule that works out a number, like size = 80 − y ÷ 3. |
+| **Formula** | A rule that works out a number, like size = 80 − y ÷ 2. |
 
 ### Colour key
 
@@ -60,9 +60,9 @@ Part 2 · Walk the Cat on the Grass
 2B · Start | go to x, y: any spot on the grass (here 0, −100) | Optional: add your walk cycle or screen wrap
 2C · Stay on the grass | under the up if: if y > 60 → set y to 60 (match your horizon) | under the down if: if y < −120 → set y to −120
 Part 3 · Shrink with distance
-3 · Size | inside forever: set size to (80 − (y position ÷ 3)) | top 60% · bottom 120%
+3 · Size | inside forever: set size to (80 − (y position ÷ 2)) | top 50% · bottom 140%
 Part 4 · The crate too
-4 · Copy | Drag a flag + set size script onto Crate | Crate at y −20 → about 87%
+4 · Copy | Drag a flag + set size script onto Crate | Crate at y −20 → about 90%
 Extra · Finished early? (optional)
 Slow far away | right: change x by (10 × size ÷ 100) · left: change x by (−10 × size ÷ 100)
 ```
@@ -179,23 +179,35 @@ Your **go to x: y:** numbers can be different. That's your own starting spot.
 
 | Add inside **forever** ![forever](../../assets/scratch/icon-block-forever.png) (last) | Block |
 | --- | --- |
-| Size | **set size to ( (`80`) − ( (y position) / (`3`) ) ) %** ![set size to (100) %](../../assets/scratch/icon-block-set-size.png) |
+| Size | **set size to ( (`80`) − ( (y position) / (`2`) ) ) %** ![set size to (100) %](../../assets/scratch/icon-block-set-size.png) |
 
 1. Drag **set size to (100) %** ![set size to (100) %](../../assets/scratch/icon-block-set-size.png) (Looks) into the forever loop, under the ground stop if (last in the loop).
 2. From **Operators** ![Operators](../../assets/scratch/icon-cat-operators.png), drag **( ) − ( )** into its white oval. Type `80` on the left.
-3. Drag **( ) / ( )** ![( ) / ( )](../../assets/scratch/icon-block-divide.png) into the right side of the minus. Drag **y position** ![y position](../../assets/scratch/icon-block-y-position.png) (Motion) into its left space and type `3` on the right.
+3. Drag **( ) / ( )** ![( ) / ( )](../../assets/scratch/icon-block-divide.png) into the right side of the minus. Drag **y position** ![y position](../../assets/scratch/icon-block-y-position.png) (Motion) into its left space and type `2` on the right.
 4. Click the green flag. Walk up: the cat shrinks into the distance. Walk down: it grows toward you.
+   ![The cat at the horizon: small and far away, beside the crate. The crate is still its full size; that changes in Part 4](../../assets/scratch/shots/cat-small-at-horizon.png)
 
 How the formula works:
 
-| Cat's y position | 80 − (y ÷ 3) | Size |
+| Cat's y position | 80 − (y ÷ 2) | Size |
 | --- | --- | --- |
-| `60` (at the horizon) | 80 − 20 | 60% |
+| `60` (at the horizon) | 80 − 30 | 50% |
 | `0` (halfway) | 80 − 0 | 80% |
-| `-100` (the start) | 80 + 33 | 113% |
-| `-120` (the ground stop) | 80 + 40 | 120% |
+| `-100` (the start) | 80 + 50 | 130% |
+| `-120` (the ground stop) | 80 + 60 | 140% |
+
+**Try it: change the `2`.** A smaller number makes the change more dramatic. A bigger number makes it gentler. If you change it, use the same number for the crate in Part 4.
+
+| Divide by | At the horizon | At the ground stop | Feel |
+| --- | --- | --- | --- |
+| `2` | 50% | 140% | dramatic (this lesson) |
+| `3` | 60% | 120% | medium |
+| `4` | 65% | 110% | gentle |
+
+You can change the `80` too. It makes the cat bigger or smaller everywhere: try `100` for a big cat or `60` for a small one.
 
 ```scratch
+@shot ../../assets/scratch/shots/shrink-with-distance-script.png
 when green flag clicked
 go to x: 0 y: -100
 forever
@@ -211,7 +223,7 @@ forever
         change y by -10
     if <(y position) < -120> then
         set y to -120
-    set size to ((80) - ((y position) / (3))) %
+    set size to ((80) - ((y position) / (2))) %
 ```
 
 - [ ] The cat is small near the horizon and big at the bottom of the stage
@@ -220,9 +232,9 @@ forever
 
 | Crate's script | Blocks |
 | --- | --- |
-| Size | **when green flag clicked** ![when green flag clicked](../../assets/scratch/icon-block-when-flag-clicked.png) → **go to x:** `-120` **y:** `-20` → **set size to ( 80 − (y position ÷ 3) ) %** ![set size to (100) %](../../assets/scratch/icon-block-set-size.png) |
+| Size | **when green flag clicked** ![when green flag clicked](../../assets/scratch/icon-block-when-flag-clicked.png) → **go to x:** `-120` **y:** `-20` → **set size to ( 80 − (y position ÷ 2) ) %** ![set size to (100) %](../../assets/scratch/icon-block-set-size.png) |
 
-1. In the cat's code, drag a new **when green flag clicked** ![when green flag clicked](../../assets/scratch/icon-block-when-flag-clicked.png) into an empty spot and build this little script under it: **go to x: y:** ![go to x: () y: ()](../../assets/scratch/icon-block-go-to-xy.png) → **set size to ( 80 − (y position ÷ 3) ) %** ![set size to (100) %](../../assets/scratch/icon-block-set-size.png). The go to fills in the cat's own x and y; you change them on the crate in step 3.
+1. In the cat's code, drag a new **when green flag clicked** ![when green flag clicked](../../assets/scratch/icon-block-when-flag-clicked.png) into an empty spot and build this little script under it: **go to x: y:** ![go to x: () y: ()](../../assets/scratch/icon-block-go-to-xy.png) → **set size to ( 80 − (y position ÷ 2) ) %** ![set size to (100) %](../../assets/scratch/icon-block-set-size.png). The go to fills in the cat's own x and y; you change them on the crate in step 3.
 2. Drag that little script onto the **Crate** in the sprite pane and let go when the crate wiggles. That copies it to the crate.
    ![The little script held over the Crate thumbnail in the sprite pane: the thumbnail lights up, so let go now](../../assets/scratch/shots/drag-script-onto-crate-thumbnail.png)
 3. Drag the little script left on the cat back to the block palette to delete it. Don't skip this: if it stays, the cat jumps to that spot every time you click the green flag.
@@ -231,13 +243,12 @@ forever
 6. Save it: click the project title box at the top of Scratch and change the name to `depth-world-2`. (Click the grey box to copy the name, then click in the title box and press **Ctrl+V**.) Then choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your file **depth-world-2.sb3** goes to your **Downloads** folder. The grey box only copies the name. It doesn't download anything.
 
 ```scratch
-@shot ../../assets/scratch/shots/far-looks-small-crate-script.png
 when green flag clicked
 go to x: -120 y: -20
-set size to ((80) - ((y position) / (3))) %
+set size to ((80) - ((y position) / (2))) %
 ```
 
-- [ ] The crate has its own size script and sits at about 87%
+- [ ] The crate has its own size script and sits at about 90%
 - [ ] **depth-world-2.sb3** is saved
 
 ## Extra · Finished early?
@@ -250,7 +261,7 @@ Optional. Far-away things also look slower. In the cat's right-arrow if, change 
 | --- | --- |
 | The backdrop has white edges | Make the grass rectangle go past the canvas edges. |
 | You painted on the cat, not the backdrop | Undo, click the **Stage** pane first, then **Backdrops**. |
-| The cat grows walking up | The minus is the wrong way round. It should be 80 **−** (y ÷ 3), with 80 on the left. |
+| The cat grows walking up | The minus is the wrong way round. Make it 80 **−** (y ÷ 2), with 80 on the left. |
 | The cat never changes size | **set size** is outside the forever loop. Drag it inside. |
 | I can't find my **depth-world.sb3** | Download the ready-made [depth-world.sb3](../../assets/scratch/files/depth-world.sb3) and open that one. |
 | The script didn't copy to the crate | Hold the script over the **Crate** thumbnail until it wiggles, then let go. |

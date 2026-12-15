@@ -184,6 +184,18 @@
   ]
  },
  {
+  "file": "shots/cat-small-at-horizon.png",
+  "label": "The cat at the horizon, small and far away, beside the crate at its full size",
+  "where": "Stage",
+  "shows": "cat about 50%, y about 60; crate 100%",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-15",
+  "label_from": "rory-chat",
+  "used_in": [
+   "scratch/s5-far-looks-small/"
+  ]
+ },
+ {
   "file": "shots/choose-a-sound-search-pop.png",
   "label": "The sound library after clicking Choose a Sound and typing pop: Pop and Squish Pop. The pink play button previews a sound; clicking the tile adds it",
   "where": "Choose a Sound window",
@@ -841,6 +853,16 @@
   ]
  },
  {
+  "file": "shots/shrink-with-distance-script.png",
+  "label": "The finished cat script for Far Away Looks Small: arrows, grass stops, and set size to 80 - (y position / 2) last in the loop",
+  "where": "Code area, cat (Sprite1)",
+  "shows": "go to 0, -100; stops 60 and -120; set size to 80 - y / 2",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-15",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
   "file": "shots/sounds-tab-meow-pop-footsteps.png",
   "label": "The Sounds tab with three sounds in the list: Meow, Pop and Footsteps. The small number under each name is its length in seconds. Meow is open in the sound editor",
   "where": "Sounds tab, whole left side",
@@ -1043,6 +1065,16 @@
   "used_in": [
    "scratch/s6-who-is-in-front/"
   ]
+ },
+ {
+  "file": "shots/who-is-in-front-layers-and-haze.png",
+  "label": "Who's in Front Extra: the front or back layer if-else, with set ghost effect under it",
+  "where": "Code area, bottom of the cat's forever loop",
+  "shows": "y position < y position of Crate; ghost (y + 180) / 6",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-15",
+  "label_from": "rory-chat",
+  "used_in": []
  },
  {
   "file": "shots/y-position-of-crate-bubble.png",
