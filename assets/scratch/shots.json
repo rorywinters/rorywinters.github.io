@@ -158,6 +158,18 @@
   ]
  },
  {
+  "file": "shots/choose-backdrop-menu-paint.png",
+  "label": "The buttons that pop up above the round picture button under the Stage (Choose a Backdrop), with the mouse on Paint. This makes a new blank backdrop",
+  "where": "Under the Stage pane, bottom right",
+  "shows": "Upload, Surprise, Paint (green, named), search, picture button; the cat button for sprites is to its left",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-15",
+  "label_from": "rory-chat",
+  "used_in": [
+   "scratch/maze-5-win-and-lose/"
+  ]
+ },
+ {
   "file": "shots/choose-costume-menu-paint.png",
   "label": "The buttons above the cat button at the bottom left of the COSTUMES tab (Choose a Costume), with the mouse on Paint. This adds a costume to the picked sprite. It does not make a new sprite",
   "where": "Costumes tab, bottom left",
