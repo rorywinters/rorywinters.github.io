@@ -298,6 +298,30 @@
   ]
  },
  {
+  "file": "shots/footsteps-more-complex.png",
+  "label": "Footsteps in one script, more complex: the simple version plus set rotation style left-right and point in direction 90 / -90, so the cat faces the way it walks",
+  "where": "Code area, cat (Sprite1)",
+  "shows": "volume 30; left-right; directions 90 / -90; change x 10 / -10; Pop; wait .15",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-15",
+  "label_from": "rory-chat",
+  "used_in": [
+   "scratch/s3-walk-animation/"
+  ]
+ },
+ {
+  "file": "shots/footsteps-simple.png",
+  "label": "Footsteps in one script, simple: each arrow if has change x, next costume, start sound Pop and wait .15 (the cat always faces right)",
+  "where": "Code area, cat (Sprite1)",
+  "shows": "volume 30; change x 10 / -10; Pop; wait .15",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-15",
+  "label_from": "rory-chat",
+  "used_in": [
+   "scratch/s3-walk-animation/"
+  ]
+ },
+ {
   "file": "shots/forever-with-empty-if.png",
   "label": "An empty if < > then inside the forever loop, under when green flag clicked and go to x: 0 y: 0",
   "where": "",

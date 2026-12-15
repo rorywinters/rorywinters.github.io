@@ -62,8 +62,9 @@ Part 3 · Walk cycle loop
 3 · Legs | new when green flag clicked → forever → if (build the or block first) | next costume · wait 0.15 · save walk-cycle.sb3
 Part 4 · All Around (optional)
 4 · All four ways | set rotation style: all around | right 90 · left −90 · up 0 · down 180 | edges wrap: x ±220 · y ±160 · save walk-cycle-all-around.sb3
-Extra · Finished early? (optional)
-Footsteps | Sounds tab → Choose a Sound → Pop | legs script: under next costume → start sound Pop | under the green flag → set volume to 30 %
+Part 5 · Footsteps (optional)
+5A · Simple | New project footsteps · add the Pop sound | flag → go to 0, 0 → volume 30 → forever | each arrow if: change x ±10 → next costume → start sound Pop → wait 0.15
+5B · More Complex | set rotation style left-right above forever | right if: point in direction 90 · left if: −90 | save footsteps.sb3
 ```
 
 ## Part 1 · New project and the game loop
@@ -265,29 +266,89 @@ forever
 - [ ] Walking off any edge brings the cat back on the opposite side
 - [ ] Saved as **walk-cycle-all-around.sb3**
 
-## Extra · Finished early? Add footsteps
+## Part 5 · Footsteps
 
-Optional. Each time the legs change, the cat makes a soft pop, like a footstep. You add one sound, then two blocks to the **legs script** from Part 3 (the short script with **next costume** ![next costume](../../assets/scratch/icon-block-next-costume.png)).
+Optional. The cat makes a soft pop with each step. This time everything goes in **one script**, in a new project. Build the simple version first, then add three blocks for the more complex one.
 
-1. The cat only comes with a Meow, so get the Pop sound first. Click the **Sounds** ![Sounds tab](../../assets/scratch/icon-tab-sounds.png) tab (top-left, beside Costumes).
-2. Click **Choose a Sound** ![Choose a Sound](../../assets/scratch/icon-choose-sound.png) (bottom-left). Type `pop` in the search box and click **Pop**. It joins Meow in the list.
-3. Click the **Code** ![Code tab](../../assets/scratch/icon-tab-code.png) tab and find your legs script.
-4. Click **Sound** ![Sound](../../assets/scratch/icon-cat-sound.png) (pink) in the block list. Drag **start sound** ![start sound](../../assets/scratch/icon-block-start-sound.png) into the legs script, between **next costume** ![next costume](../../assets/scratch/icon-block-next-costume.png) and **wait** ![wait (1) seconds](../../assets/scratch/icon-block-wait.png). Click its little ▼ and choose **Pop**.
-5. Drag **set volume to (100) %** ![set volume to](../../assets/scratch/icon-block-set-volume.png) to the top of the same script, between **when green flag clicked** ![when green flag clicked](../../assets/scratch/icon-block-when-flag-clicked.png) and **forever** ![forever](../../assets/scratch/icon-block-forever.png). Change `100` to `30` so the steps are quiet.
-6. Click the **green flag** ![Green flag](../../assets/scratch/icon-green-flag.png) and walk left or right. You hear a soft pop with each step, and nothing when the cat stands still.
-7. Save it with **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png).
+### 5A · Simple
+
+1. Save your last project first. Then choose **File → New** ![File menu](../../assets/scratch/icon-menu-file.png) and change the title box to `footsteps`.
+2. The cat only comes with a Meow, so get the Pop sound. Click the **Sounds** ![Sounds tab](../../assets/scratch/icon-tab-sounds.png) tab (top-left, beside Costumes).
+3. Click **Choose a Sound** ![Choose a Sound](../../assets/scratch/icon-choose-sound.png) (bottom-left). Type `pop` in the search box and click **Pop**. It joins Meow in the list. Click the **Code** ![Code tab](../../assets/scratch/icon-tab-code.png) tab to go back.
+4. Snap these together: **when green flag clicked** ![when green flag clicked](../../assets/scratch/icon-block-when-flag-clicked.png), **go to x: 0 y: 0** ![go to x: () y: ()](../../assets/scratch/icon-block-go-to-xy.png), **set volume to** ![set volume to](../../assets/scratch/icon-block-set-volume.png) `30` % and **forever** ![forever](../../assets/scratch/icon-block-forever.png).
+5. Put an **if < > then** ![if < > then](../../assets/scratch/icon-block-if-then.png) inside **forever** ![forever](../../assets/scratch/icon-block-forever.png), with **key (right arrow) pressed?** ![key (space) pressed?](../../assets/scratch/icon-block-key-pressed.png) in its hole. Fill it with these four blocks, top to bottom:
+
+| Block inside the right-arrow if | Set it to |
+| --- | --- |
+| **change x by** ![change x by (10)](../../assets/scratch/icon-block-change-x.png) | `10` |
+| **next costume** ![next costume](../../assets/scratch/icon-block-next-costume.png) | |
+| **start sound** ![start sound](../../assets/scratch/icon-block-start-sound.png) | **Pop** (click the little ▼) |
+| **wait** ![wait (1) seconds](../../assets/scratch/icon-block-wait.png) | `0.15` |
+
+6. Right-click the **if** ![if < > then](../../assets/scratch/icon-block-if-then.png) and choose **duplicate**. Drop the copy under the first one, still inside **forever** ![forever](../../assets/scratch/icon-block-forever.png). Change its key to **left arrow** and its **change x by** ![change x by (10)](../../assets/scratch/icon-block-change-x.png) to `-10`.
+   ![The simple version: both arrow ifs with change x, next costume, start sound Pop and wait .15](../../assets/scratch/shots/footsteps-simple.png)
+7. Click the **green flag** ![Green flag](../../assets/scratch/icon-green-flag.png) and hold the right arrow, then the left arrow. The cat steps along with a pop each time. Going left, it walks backwards! You fix that in 5B.
+8. Save it with **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your file **footsteps.sb3** goes to your **Downloads** folder.
+
+**Why does the cat hop?** The **wait** ![wait (1) seconds](../../assets/scratch/icon-block-wait.png) pauses the whole script after each step. In Part 3 the legs had their own script, so the cat could glide.
 
 ```scratch
+@shot ../../assets/scratch/shots/footsteps-simple.png
 when green flag clicked
+go to x: 0 y: 0
 set volume to (30) %
 forever
-    if <<key (right arrow) pressed?> or <key (left arrow) pressed?>> then
+    if <key (right arrow) pressed?> then
+        change x by 10
+        next costume
+        start sound (Pop)
+        wait (0.15) seconds
+    if <key (left arrow) pressed?> then
+        change x by -10
+        next costume
+        start sound (Pop)
+        wait (0.15) seconds
+```
+
+### 5B · More Complex
+
+Now make the cat face the way it walks. Add three blocks from **Motion** ![Motion](../../assets/scratch/icon-cat-motion.png):
+
+| Add this block | Where it goes |
+| --- | --- |
+| **set rotation style** ![set rotation style](../../assets/scratch/icon-block-set-rotation-style.png) **left-right** | Right above **forever** ![forever](../../assets/scratch/icon-block-forever.png) |
+| **point in direction** ![point in direction (90)](../../assets/scratch/icon-block-point-in-direction.png) `90` | Top of the right-arrow if, above **change x by** ![change x by (10)](../../assets/scratch/icon-block-change-x.png) |
+| **point in direction** ![point in direction (90)](../../assets/scratch/icon-block-point-in-direction.png) `-90` | Top of the left-arrow if, above **change x by** ![change x by (10)](../../assets/scratch/icon-block-change-x.png) |
+
+1. Drag in the three blocks from the table.
+   ![The more complex version: set rotation style left-right above forever, and point in direction 90 and -90 at the top of the two ifs](../../assets/scratch/shots/footsteps-more-complex.png)
+2. Click the **green flag** ![Green flag](../../assets/scratch/icon-green-flag.png) and walk both ways. The cat turns to face left, and no longer walks backwards.
+3. Save it with **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your file **footsteps.sb3** goes to your **Downloads** folder.
+
+```scratch
+@shot ../../assets/scratch/shots/footsteps-more-complex.png
+when green flag clicked
+go to x: 0 y: 0
+set volume to (30) %
+set rotation style (left-right)
+forever
+    if <key (right arrow) pressed?> then
+        point in direction (90)
+        change x by 10
+        next costume
+        start sound (Pop)
+        wait (0.15) seconds
+    if <key (left arrow) pressed?> then
+        point in direction (-90)
+        change x by -10
         next costume
         start sound (Pop)
         wait (0.15) seconds
 ```
 
 - [ ] A soft pop plays with each step, and stops when the cat stops
+- [ ] If you did 5B: the cat faces left walking left and right walking right
+- [ ] Saved as **footsteps.sb3**
 
 ## Troubleshooting
 
