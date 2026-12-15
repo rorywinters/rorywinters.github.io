@@ -469,6 +469,18 @@
   ]
  },
  {
+  "file": "shots/fill-sliders-white.png",
+  "label": "The Fill pop-up in the paint editor set to white, with Outline set to none",
+  "where": "Costumes tab, click Fill at the top",
+  "shows": "Saturation 0, Brightness 100 (Color can be anything)",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-15",
+  "label_from": "rory-chat",
+  "used_in": [
+   "scratch/s7-road-comes-to-you/"
+  ]
+ },
+ {
   "file": "shots/flag-goto-forever.png",
   "label": "The game loop so far: when green flag clicked, go to x: 0 y: 0, then an empty forever",
   "where": "",
