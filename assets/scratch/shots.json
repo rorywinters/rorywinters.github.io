@@ -570,6 +570,16 @@
   ]
  },
  {
+  "file": "shots/sounds-tab-meow-pop-footsteps.png",
+  "label": "The Sounds tab with three sounds in the list: Meow, Pop and Footsteps. The small number under each name is its length in seconds. Meow is open in the sound editor",
+  "where": "Sounds tab, whole left side",
+  "shows": "Meow 0.85, Pop 0.02, Footsteps 5.34 seconds; Copy, Paste, Copy to New, Delete; Faster, Slower, Louder, Softer, Mute, Fade in, Fade out, Reverse, Robot",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-15",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
   "file": "shots/sounds-tab-sound-editor.png",
   "label": "Sounds tab: Meow waveform and sound effect buttons",
   "where": "Sounds tab",
