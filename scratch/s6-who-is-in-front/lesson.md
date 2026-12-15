@@ -89,15 +89,17 @@ Nothing happens on the stage in this part. You make one block, test it, and use 
 | --- | --- |
 | Sort | **if < (y position) < ( (y position) of (Crate) ) > then** ![if < > then](../../assets/scratch/icon-block-if-then.png) → **go to [front] layer** ![go to (front) layer](../../assets/scratch/icon-block-go-to-layer.png) **else** ![if < > then / else](../../assets/scratch/icon-block-if-then-else.png) → **go to [back] layer** ![go to (front) layer](../../assets/scratch/icon-block-go-to-layer.png) |
 
-1. Drag **if < > then else** ![if < > then / else](../../assets/scratch/icon-block-if-then-else.png) (Control) into the cat's forever loop, at the bottom.
-2. Put **( ) < ( )** ![( ) < (50)](../../assets/scratch/icon-block-less-than.png) (Operators) in its hole. Put the cat's own **y position** ![y position](../../assets/scratch/icon-block-y-position.png) (Motion) on the left, and your **(y position) of (Crate)** ![(backdrop #) of (Stage)](../../assets/scratch/icon-block-of-stage.png) block on the right.
+1. Drag **if < > then else** ![if < > then / else](../../assets/scratch/icon-block-if-then-else.png) (Control) into an empty spot in the cat's code area.
+2. Put **( ) < ( )** ![( ) < (50)](../../assets/scratch/icon-block-less-than.png) (Operators) in its hole. Put the cat's own **y position** ![y position](../../assets/scratch/icon-block-y-position.png) (Motion) on the left, and your **(y position) of (Crate)** ![(backdrop #) of (Stage)](../../assets/scratch/icon-block-of-stage.png) block on the right. Now it asks: "Is the cat lower than the crate?" If yes, he's closer to you.
+   ![The if-else with its question filled in: y position < y position of Crate. Both gaps are still empty](../../assets/scratch/shots/who-is-in-front-if-else-empty.png)
 3. In the top mouth, put **go to [front] layer** ![go to (front) layer](../../assets/scratch/icon-block-go-to-layer.png) (Looks).
 4. In the **else** ![if < > then / else](../../assets/scratch/icon-block-if-then-else.png) mouth, put another **go to [front] layer** ![go to (front) layer](../../assets/scratch/icon-block-go-to-layer.png) and change it to **back**.
    ![The finished if-else: if y position < (y position of Crate) then go to front layer, else go to back layer](../../assets/scratch/shots/who-is-in-front-if-else-layers.png)
-5. Click the green flag. Walk above the crate: the cat goes behind it. Walk below: the cat is in front.
+5. Drag the whole if-else to the very bottom of the cat's **forever** ![forever](../../assets/scratch/icon-block-forever.png), under **set size to**.
+6. Click the green flag. Walk above the crate: the cat goes behind it. Walk below: the cat is in front.
    ![Cat above the crate (y 8): smaller, and hidden behind the crate](../../assets/scratch/shots/who-is-in-front-cat-behind.png)
    ![Cat below the crate (y -84): bigger, and drawn in front of the crate](../../assets/scratch/shots/who-is-in-front-cat-in-front.png)
-6. Save it: click the project title box at the top of Scratch and change the name to `depth-world-3`. (Click the grey box to copy the name, then click in the title box and press **Ctrl+V**.) Then choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your file **depth-world-3.sb3** goes to your **Downloads** folder. The grey box only copies the name. It doesn't download anything.
+7. Save it: click the project title box at the top of Scratch and change the name to `depth-world-3`. (Click the grey box to copy the name, then click in the title box and press **Ctrl+V**.) Then choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your file **depth-world-3.sb3** goes to your **Downloads** folder. The grey box only copies the name. It doesn't download anything.
 
 A lower y is nearer to you, so if the cat's y is lower than the crate's, the cat is nearer and goes in front. The backdrop always stays at the very back.
 

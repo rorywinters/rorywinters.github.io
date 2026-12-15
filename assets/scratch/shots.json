@@ -1085,6 +1085,18 @@
   "used_in": []
  },
  {
+  "file": "shots/who-is-in-front-if-else-empty.png",
+  "label": "Who's in Front, halfway: the if-else with y position < y position of Crate in its hole, both gaps still empty",
+  "where": "Code area, cat (Sprite1), loose blocks",
+  "shows": "y position < (y position of Crate)",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-15",
+  "label_from": "rory-chat",
+  "used_in": [
+   "scratch/s6-who-is-in-front/"
+  ]
+ },
+ {
   "file": "shots/who-is-in-front-if-else-layers.png",
   "label": "Who's in Front: the if-else that sorts layers: if y position < (y position of Crate) then go to front layer, else go to back layer",
   "where": "Code area, bottom of the cat's forever loop",
