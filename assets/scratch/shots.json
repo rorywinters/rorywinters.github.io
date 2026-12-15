@@ -1019,6 +1019,18 @@
   ]
  },
  {
+  "file": "shots/stripe-clone-fitted-to-road.png",
+  "label": "Stripe's clone script with the numbers changed to fit a different road (lower top, a little left)",
+  "where": "Code area of the Stripe sprite",
+  "shows": "go to x -10 y 40; repeat until y position < -140; change y by (y position - 70) / 12; set size to 30 - y position",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-15",
+  "label_from": "rory-chat",
+  "used_in": [
+   "scratch/s7-road-comes-to-you/"
+  ]
+ },
+ {
   "file": "shots/stripe-clone-rush-script.png",
   "label": "Stripe's clone script: each clone starts at the horizon, rushes down the road growing and speeding up, then is deleted",
   "where": "Code area of the Stripe sprite",

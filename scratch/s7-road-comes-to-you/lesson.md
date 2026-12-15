@@ -166,6 +166,22 @@ repeat until <(y position) < (-170)>
 delete this clone
 ```
 
+**Fit the stripes to your road.** Your road may not match the lesson's exactly, so your numbers can be different. Change one number at a time, then click the green flag to see what it did.
+
+| What you see | Number to change |
+| --- | --- |
+| Stripes start above or below the top of your road | **go to y:** (`60`). Lower it if they start in the sky. |
+| Stripes are left or right of the middle | **go to x:** (`0`). A minus number moves them left. |
+| Stripes are too big or too small | The `70` in **set size to**. A smaller number makes smaller stripes. |
+| Stripes are too fast or too slow | The `12` in **change y by**. A bigger number makes them slower. |
+| Stripes vanish too early or too late | The `-170` in **repeat until**. `-180` is the bottom of the stage. |
+
+Leave the `70` in **change y by** alone. It has to be bigger than your **go to y** number, or the stripes won't come down.
+
+For example, these numbers fit a road with a lower top, a little left of the middle:
+
+![The clone script fitted to a different road: go to x -10 y 40, repeat until y position is less than -140, and set size to 30 minus y position](../../assets/scratch/shots/stripe-clone-fitted-to-road.png)
+
 Why it speeds up: **y − 70** is a small number near the horizon and a big one near you, so each clone moves farther every frame as it comes closer. Size works the same way.
 
 | Clone's y position | Moves per frame | Size |
