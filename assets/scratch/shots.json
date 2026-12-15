@@ -146,6 +146,18 @@
   ]
  },
  {
+  "file": "shots/choose-a-sound-search-pop.png",
+  "label": "The sound library after clicking Choose a Sound and typing pop: Pop and Squish Pop. The pink play button previews a sound; clicking the tile adds it",
+  "where": "Choose a Sound window",
+  "shows": "search pop; Pop, Squish Pop",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-15",
+  "label_from": "rory-chat",
+  "used_in": [
+   "scratch/s3-walk-animation/"
+  ]
+ },
+ {
   "file": "shots/choose-sprite-menu.png",
   "label": "Choose a Sprite pop-up buttons: Upload, Surprise, Paint, Choose",
   "where": "Bottom right, hover the cat button",
@@ -602,6 +614,18 @@
   "added": "2026-12-15",
   "label_from": "rory-chat",
   "used_in": []
+ },
+ {
+  "file": "shots/sounds-tab-pop-added.png",
+  "label": "The Sounds tab with Pop added under Meow and open in the sound editor",
+  "where": "Sounds tab, whole left side",
+  "shows": "Meow 0.85, Pop 0.02 seconds",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-15",
+  "label_from": "rory-chat",
+  "used_in": [
+   "scratch/s3-walk-animation/"
+  ]
  },
  {
   "file": "shots/sounds-tab-sound-editor.png",

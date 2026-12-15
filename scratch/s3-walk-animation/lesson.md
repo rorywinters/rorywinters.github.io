@@ -274,9 +274,12 @@ Optional. The cat makes a soft pop with each step. This time everything goes in 
 
 1. Save your last project first. Then choose **File → New** ![File menu](../../assets/scratch/icon-menu-file.png) and change the title box to `footsteps`.
 2. The cat only comes with a Meow, so get the Pop sound. Click the **Sounds** ![Sounds tab](../../assets/scratch/icon-tab-sounds.png) tab (top-left, beside Costumes).
-3. Click **Choose a Sound** ![Choose a Sound](../../assets/scratch/icon-choose-sound.png) (bottom-left). Type `pop` in the search box and click **Pop**. It joins Meow in the list. Click the **Code** ![Code tab](../../assets/scratch/icon-tab-code.png) tab to go back.
-4. Snap these together: **when green flag clicked** ![when green flag clicked](../../assets/scratch/icon-block-when-flag-clicked.png), **go to x: 0 y: 0** ![go to x: () y: ()](../../assets/scratch/icon-block-go-to-xy.png), **set volume to** ![set volume to](../../assets/scratch/icon-block-set-volume.png) `30` % and **forever** ![forever](../../assets/scratch/icon-block-forever.png).
-5. Put an **if < > then** ![if < > then](../../assets/scratch/icon-block-if-then.png) inside **forever** ![forever](../../assets/scratch/icon-block-forever.png), with **key (right arrow) pressed?** ![key (space) pressed?](../../assets/scratch/icon-block-key-pressed.png) in its hole. Fill it with these four blocks, top to bottom:
+3. Click **Choose a Sound** ![Choose a Sound](../../assets/scratch/icon-choose-sound.png) (bottom-left). Type `pop` in the search box. Two sounds show up. Click the first one, **Pop**, not Squish Pop. (The pink ▶ on a sound plays it first.)
+   ![The sound library with pop typed in the search box: Pop on the left, Squish Pop on the right](../../assets/scratch/shots/choose-a-sound-search-pop.png)
+4. Pop is now under Meow in your list. The small number is its length: `0.02` seconds, short enough for a quick step. Click the purple **Play** ![Play](../../assets/scratch/icon-sound-play.png) button to hear it, then click the **Code** ![Code tab](../../assets/scratch/icon-tab-code.png) tab to go back.
+   ![The Sounds tab with Pop added under Meow: length 0.02, with the purple Play button under the pink wave](../../assets/scratch/shots/sounds-tab-pop-added.png)
+5. Snap these together: **when green flag clicked** ![when green flag clicked](../../assets/scratch/icon-block-when-flag-clicked.png), **go to x: 0 y: 0** ![go to x: () y: ()](../../assets/scratch/icon-block-go-to-xy.png), **set volume to** ![set volume to](../../assets/scratch/icon-block-set-volume.png) `30` % and **forever** ![forever](../../assets/scratch/icon-block-forever.png).
+6. Put an **if < > then** ![if < > then](../../assets/scratch/icon-block-if-then.png) inside **forever** ![forever](../../assets/scratch/icon-block-forever.png), with **key (right arrow) pressed?** ![key (space) pressed?](../../assets/scratch/icon-block-key-pressed.png) in its hole. Fill it with these four blocks, top to bottom:
 
 | Block inside the right-arrow if | Set it to |
 | --- | --- |
@@ -285,10 +288,10 @@ Optional. The cat makes a soft pop with each step. This time everything goes in 
 | **start sound** ![start sound](../../assets/scratch/icon-block-start-sound.png) | **Pop** (click the little ▼) |
 | **wait** ![wait (1) seconds](../../assets/scratch/icon-block-wait.png) | `0.15` |
 
-6. Right-click the **if** ![if < > then](../../assets/scratch/icon-block-if-then.png) and choose **duplicate**. Drop the copy under the first one, still inside **forever** ![forever](../../assets/scratch/icon-block-forever.png). Change its key to **left arrow** and its **change x by** ![change x by (10)](../../assets/scratch/icon-block-change-x.png) to `-10`.
+7. Right-click the **if** ![if < > then](../../assets/scratch/icon-block-if-then.png) and choose **duplicate**. Drop the copy under the first one, still inside **forever** ![forever](../../assets/scratch/icon-block-forever.png). Change its key to **left arrow** and its **change x by** ![change x by (10)](../../assets/scratch/icon-block-change-x.png) to `-10`.
    ![The simple version: both arrow ifs with change x, next costume, start sound Pop and wait .15](../../assets/scratch/shots/footsteps-simple.png)
-7. Click the **green flag** ![Green flag](../../assets/scratch/icon-green-flag.png) and hold the right arrow, then the left arrow. The cat steps along with a pop each time. Going left, it walks backwards! You fix that in 5B.
-8. Save it with **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your file **footsteps.sb3** goes to your **Downloads** folder.
+8. Click the **green flag** ![Green flag](../../assets/scratch/icon-green-flag.png) and hold the right arrow, then the left arrow. The cat steps along with a pop each time. Going left, it walks backwards! You fix that in 5B.
+9. Save it with **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your file **footsteps.sb3** goes to your **Downloads** folder.
 
 **Why does the cat hop?** The **wait** ![wait (1) seconds](../../assets/scratch/icon-block-wait.png) pauses the whole script after each step. In Part 3 the legs had their own script, so the cat could glide.
 
