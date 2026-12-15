@@ -387,6 +387,19 @@
   ]
  },
  {
+  "file": "shots/fill-sliders-sky-blue.png",
+  "label": "The Fill pop-up in the paint editor with the three sliders set to sky blue",
+  "where": "Backdrops tab, click Fill at the top",
+  "shows": "Color 56, Saturation 42, Brightness 96 (#8FD3F5)",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-15",
+  "label_from": "rory-chat",
+  "used_in": [
+   "scratch/s5-far-looks-small/",
+   "scratch/s7-road-comes-to-you/"
+  ]
+ },
+ {
   "file": "shots/flag-goto-forever.png",
   "label": "The game loop so far: when green flag clicked, go to x: 0 y: 0, then an empty forever",
   "where": "",
