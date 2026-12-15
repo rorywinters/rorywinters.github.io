@@ -1019,6 +1019,16 @@
   ]
  },
  {
+  "file": "shots/stripe-clone-rush-script.png",
+  "label": "Stripe's clone script: each clone starts at the horizon, rushes down the road growing and speeding up, then is deleted",
+  "where": "Code area of the Stripe sprite",
+  "shows": "go to x 0 y 60; repeat until y position < -170; change y by (y position - 70) / 12; set size to 70 - y position; delete this clone",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-15",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
   "file": "shots/stripe-draw-steps.png",
   "label": "Drawing: how to draw one road stripe on the grey +, and what it turns into",
   "where": "Costumes tab, canvas",

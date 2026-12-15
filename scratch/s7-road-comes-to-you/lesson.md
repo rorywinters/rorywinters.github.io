@@ -156,6 +156,7 @@ forever
 6. Save it: click the project title box at the top of Scratch and change the name to `barrel-run`. (Click the grey box to copy the name, then click in the title box and press **Ctrl+V**.) Then choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your file **barrel-run.sb3** goes to your **Downloads** folder. The grey box only copies the name. It doesn't download anything. You keep adding to this file in Lessons 7 to 9.
 
 ```scratch
+@shot ../../assets/scratch/shots/stripe-clone-rush-script.png
 when I start as a clone
 go to x: 0 y: 60
 show
@@ -202,7 +203,7 @@ delete this clone
 | Problem | Fix |
 | --- | --- |
 | Nothing appears | The clone script needs **show** ![show](../../assets/scratch/icon-block-show.png). The original is hidden, so clones start hidden. |
-| Stripes go up, not down | The subtraction must be **y position − 70** (y on the left). |
+| Stripes go up, not down | The subtraction must be **y position − 70** (y on the left). Also check that the formula with the **/** is in **change y by**, not in **set size to**. To move it, drag it by the **/** sign. |
 | Stripes never disappear | Check **repeat until y position < -170** and **delete this clone** ![delete this clone](../../assets/scratch/icon-block-delete-this-clone.png) after the loop. |
 | One big stripe sits in the middle | That's the original. Add **hide** ![hide](../../assets/scratch/icon-block-hide.png) at the top of the spawner script. |
 | The project gets slow | **wait** ![wait (1) seconds](../../assets/scratch/icon-block-wait.png) is too short. Keep it at 0.4 or more (red setting). |
