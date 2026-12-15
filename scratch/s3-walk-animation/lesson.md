@@ -63,7 +63,7 @@ Part 3 · Walk cycle loop
 Part 4 · All Around (optional)
 4 · All four ways | set rotation style: all around | right 90 · left −90 · up 0 · down 180 | edges wrap: x ±220 · y ±160 · save walk-cycle-all-around.sb3
 Extra · Finished early? (optional)
-Footsteps | inside the legs if | start sound Pop · volume 30
+Footsteps | Sounds tab → Choose a Sound → Pop | legs script: under next costume → start sound Pop | under the green flag → set volume to 30 %
 ```
 
 ## Part 1 · New project and the game loop
@@ -265,9 +265,29 @@ forever
 - [ ] Walking off any edge brings the cat back on the opposite side
 - [ ] Saved as **walk-cycle-all-around.sb3**
 
-## Extra · Finished early?
+## Extra · Finished early? Add footsteps
 
-Optional. Footsteps: inside the legs **if** ![if < > then](../../assets/scratch/icon-block-if-then.png), under **next costume** ![next costume](../../assets/scratch/icon-block-next-costume.png), add **start sound (Meow)** ![start sound (Meow)](../../assets/scratch/icon-block-start-sound.png) (Sound) and set it to **Pop**. Add **set volume to** ![set volume to (100) %](../../assets/scratch/icon-block-set-volume.png) `30` % under the green flag so it's quiet. (Pop may need to be added first: **Sounds** ![Sounds tab](../../assets/scratch/icon-tab-sounds.png) tab → **Choose a Sound** ![Choose a Sound](../../assets/scratch/icon-choose-sound.png) → search `pop`.)
+Optional. Each time the legs change, the cat makes a soft pop, like a footstep. You add one sound, then two blocks to the **legs script** from Part 3 (the short script with **next costume** ![next costume](../../assets/scratch/icon-block-next-costume.png)).
+
+1. The cat only comes with a Meow, so get the Pop sound first. Click the **Sounds** ![Sounds tab](../../assets/scratch/icon-tab-sounds.png) tab (top-left, beside Costumes).
+2. Click **Choose a Sound** ![Choose a Sound](../../assets/scratch/icon-choose-sound.png) (bottom-left). Type `pop` in the search box and click **Pop**. It joins Meow in the list.
+3. Click the **Code** ![Code tab](../../assets/scratch/icon-tab-code.png) tab and find your legs script.
+4. Click **Sound** ![Sound](../../assets/scratch/icon-cat-sound.png) (pink) in the block list. Drag **start sound** ![start sound](../../assets/scratch/icon-block-start-sound.png) into the legs script, between **next costume** ![next costume](../../assets/scratch/icon-block-next-costume.png) and **wait** ![wait (1) seconds](../../assets/scratch/icon-block-wait.png). Click its little ▼ and choose **Pop**.
+5. Drag **set volume to (100) %** ![set volume to](../../assets/scratch/icon-block-set-volume.png) to the top of the same script, between **when green flag clicked** ![when green flag clicked](../../assets/scratch/icon-block-when-flag-clicked.png) and **forever** ![forever](../../assets/scratch/icon-block-forever.png). Change `100` to `30` so the steps are quiet.
+6. Click the **green flag** ![Green flag](../../assets/scratch/icon-green-flag.png) and walk left or right. You hear a soft pop with each step, and nothing when the cat stands still.
+7. Save it with **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png).
+
+```scratch
+when green flag clicked
+set volume to (30) %
+forever
+    if <<key (right arrow) pressed?> or <key (left arrow) pressed?>> then
+        next costume
+        start sound (Pop)
+        wait (0.15) seconds
+```
+
+- [ ] A soft pop plays with each step, and stops when the cat stops
 
 ## Troubleshooting
 
