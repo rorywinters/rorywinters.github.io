@@ -107,6 +107,8 @@ Set the three sliders in Scratch's colour box to the numbers in the table. The l
    @hint ![1, zoom in on the grey +, the middle of the canvas. 2, draw one white dash, about 10 wide and 30 tall, with the + in its middle. On the right, what it turns into: copies rushing down the road](../../assets/scratch/shots/stripe-draw-steps.png)
    ![The dash drawn: a white upright rectangle in a blue box, 6 squares wide and 18 squares tall](../../assets/scratch/shots/stripe-drawn-six-by-eighteen.png)
 6. Check its size. The small numbers under its picture on the left say the width and height. Aim for about **10 x 30**. Close is fine. To change it, click **Select** ![Select tool](../../assets/scratch/icon-paint-tool-select.png) and drag one of the blue dots.
+7. Optional: make it look like it's lying on the road. Click **Reshape** ![Reshape tool](../../assets/scratch/icon-paint-tool-reshape.png), then click the dash. Drag the **top-left** corner one square right and the **top-right** corner one square left. Now the top is narrower than the bottom.
+   ![The dash after Reshape: 4 squares wide at the top, 6 squares wide at the bottom, the same on both sides](../../assets/scratch/shots/stripe-narrow-top.png)
 
 - [ ] A sprite called **Stripe** is in the sprite pane
 - [ ] It's one small white dash, about 10 x 30, with the grey **+** in its middle

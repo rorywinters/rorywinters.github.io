@@ -1043,6 +1043,18 @@
   ]
  },
  {
+  "file": "shots/stripe-narrow-top.png",
+  "label": "The road stripe after Reshape: narrower at the top so it looks like it is lying on the road",
+  "where": "Costumes tab, canvas, zoomed in, Reshape tool",
+  "shows": "top 4 squares, bottom 6 squares, 18 tall",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-15",
+  "label_from": "rory-chat",
+  "used_in": [
+   "scratch/s7-road-comes-to-you/"
+  ]
+ },
+ {
   "file": "shots/two-cat-buttons-right-and-wrong.png",
   "label": "Right and wrong cat buttons: under the stage makes a new sprite; bottom left of the Costumes tab makes a new costume",
   "where": "Sprite pane and Costumes tab, side by side",
