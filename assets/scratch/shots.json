@@ -338,6 +338,18 @@
   "used_in": []
  },
  {
+  "file": "shots/fill-sliders-dark-wood.png",
+  "label": "The Fill pop-up in the paint editor with the three sliders set to dark wood",
+  "where": "Costumes tab, click Fill at the top",
+  "shows": "Color 9, Saturation 71, Brightness 54 (#8A5A28)",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-15",
+  "label_from": "rory-chat",
+  "used_in": [
+   "scratch/s4-shaded-box/"
+  ]
+ },
+ {
   "file": "shots/fill-sliders-medium-wood.png",
   "label": "The Fill pop-up in the paint editor with the three sliders set to medium wood",
   "where": "Costumes tab, click Fill at the top",

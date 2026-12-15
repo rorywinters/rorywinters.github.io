@@ -112,7 +112,7 @@ Planks | Line tool (Shift = straight) · #6B4420 · lines across the front · Co
    @hint ![Wrong: both rectangles are the same light colour. The front square was still picked when Fill changed. The front should be darker than the top](../../assets/scratch/shots/shaded-box-front-recoloured-mistake.png)
    - **Both the same colour?** Click the **Select** ![Select tool](../../assets/scratch/icon-paint-tool-select.png) arrow, click the front square, and set **Fill** ![Fill](../../assets/scratch/icon-paint-fill-colour.png) back to **Color** `9`, **Saturation** `70`, **Brightness** `78`. Then click an empty part of the canvas.
 3. Click the **Reshape** ![Reshape tool](../../assets/scratch/icon-paint-tool-reshape.png) tool and click the new rectangle. Small blue circles show on its four corners.
-4. Drag the **top-left** corner right, about as far as the top face is tall. Then drag the **top-right** corner right the same amount. The rectangle leans into a slanted shape: the top of the crate.
+4. Drag the **top-left** corner right, about as far as the top face is tall. Then drag the **top-right** corner right the same amount. The rectangle leans into a slanted shape: the top of the crate. **Check:** the top edge is still as long as the bottom edge, and it's level. If it's shorter, drag the **top-right** corner farther right.
 
 ### 3B · The side face (darkest)
 
@@ -123,6 +123,7 @@ Planks | Line tool (Shift = straight) · #6B4420 · lines across the front · Co
 
 1. Click an empty part of the canvas first, so no face is picked (otherwise changing **Fill** ![Fill](../../assets/scratch/icon-paint-fill-colour.png) recolours it).
 2. With the Rectangle tool, set **Fill** ![Fill](../../assets/scratch/icon-paint-fill-colour.png) darker: **Color** `9`, **Saturation** `71`, **Brightness** `54`. Draw a thin rectangle on the right of the front face, as tall as the front and about a third as wide.
+   ![The Fill pop-up with Color 9, Saturation 71 and Brightness 54: dark wood](../../assets/scratch/shots/fill-sliders-dark-wood.png)
 3. With **Reshape** ![Reshape tool](../../assets/scratch/icon-paint-tool-reshape.png), drag its **top-right** corner up until it meets the right corner of the top face. Drag the **bottom-right** corner up the same amount.
 4. The crate looks like a solid box lit from above: light top, medium front, dark side.
    ![The finished crate in the paint editor: light top, medium front, dark side, with the crate also showing on the stage](../../assets/scratch/shots/shaded-box-finished-crate.png)
