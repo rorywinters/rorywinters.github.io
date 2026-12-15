@@ -64,7 +64,7 @@ Part 3 · Shrink with distance
 Part 4 · The crate too
 4 · Crate | Click Crate · flag → go to x −120 y −20 → set size to (80 − (y position ÷ 2)) | about 90% · save depth-world-2.sb3
 Extra · Finished early? (optional)
-Slow far away | right: change x by (10 × size ÷ 100) · left: change x by (−10 × size ÷ 100)
+Slow far away | right: change x by (10 × size ÷ 100) · left: change x by (−10 × size ÷ 100) | Your turn: the same for up and down
 ```
 
 ## Part 1 · Paint the horizon
@@ -251,9 +251,52 @@ set size to ((80) - ((y position) / (2))) %
 - [ ] The crate has its own size script and sits at about 90%
 - [ ] **depth-world-2.sb3** is saved
 
-## Extra · Finished early?
+## Extra · Finished early? Slower far away
 
-Optional. Far-away things also look slower. In the cat's right-arrow if, change the `10` to **( (`10`) × (size) ) / (`100`)**, and in the left-arrow if change the `-10` to **( (`-10`) × (size) ) / (`100`)**, using **size** ![size](../../assets/scratch/icon-block-size.png) from Looks. The cat walks sideways slower near the horizon.
+Optional. Far-away things also look slower. Use the cat's **size** to set how far he moves: big steps up close, small steps at the horizon.
+
+| Where | Change the number to |
+| --- | --- |
+| right-arrow if, **change x by** ![change x by (10)](../../assets/scratch/icon-block-change-x.png) | **( (`10`) × (size) ) / (`100`)** |
+| left-arrow if, **change x by** ![change x by (10)](../../assets/scratch/icon-block-change-x.png) | **( (`-10`) × (size) ) / (`100`)** |
+
+1. Click the **cat** in the sprite pane.
+2. Build the first formula in an empty spot. Start with **( ) / ( )** ![( ) / ( )](../../assets/scratch/icon-block-divide.png) from **Operators** ![Operators](../../assets/scratch/icon-cat-operators.png) and type `100` on the right.
+3. Put **( ) × ( )** ![( ) * ( )](../../assets/scratch/icon-block-multiply.png) in its left side. (Scratch shows × as a star.) Type `10` on the left, and drop **size** ![size](../../assets/scratch/icon-block-size.png) (near the bottom of Looks) on the right.
+4. Drag the whole green block into the white oval of **change x by** ![change x by (10)](../../assets/scratch/icon-block-change-x.png) in the right-arrow if.
+5. Do the same for the left arrow, with `-10`.
+6. Click the **green flag** ![Green flag](../../assets/scratch/icon-green-flag.png). Walk left and right near you, then up at the horizon. He moves slower far away.
+
+```scratch
+@shot ../../assets/scratch/shots/slow-far-away-script.png
+when green flag clicked
+go to x: 0 y: -100
+forever
+    if <key (right arrow) pressed?> then
+        change x by (((10) * (size)) / (100))
+    if <key (left arrow) pressed?> then
+        change x by (((-10) * (size)) / (100))
+    if <key (up arrow) pressed?> then
+        change y by 10
+    if <(y position) > 60> then
+        set y to 60
+    if <key (down arrow) pressed?> then
+        change y by -10
+    if <(y position) < -120> then
+        set y to -120
+    set size to ((80) - ((y position) / (2))) %
+```
+
+**Your turn: up and down.** The cat still walks up and down at one speed. Can you slow that down far away too? Try it on the two **change y by** ![change y by (10)](../../assets/scratch/icon-block-change-y.png) blocks.
+
+@fold Show the answer · up and down
+| Where | Change the number to |
+| --- | --- |
+| up-arrow if, **change y by** ![change y by (10)](../../assets/scratch/icon-block-change-y.png) | **( (`10`) × (size) ) / (`100`)** |
+| down-arrow if, **change y by** ![change y by (10)](../../assets/scratch/icon-block-change-y.png) | **( (`-10`) × (size) ) / (`100`)** |
+@endfold
+
+- [ ] The cat walks left and right slower near the horizon than up close
 
 ## Troubleshooting
 

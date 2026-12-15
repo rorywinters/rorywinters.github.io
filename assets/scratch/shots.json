@@ -871,6 +871,16 @@
   "used_in": []
  },
  {
+  "file": "shots/slow-far-away-script.png",
+  "label": "Far Away Looks Small Extra: the cat's script with left and right steps that shrink with his size, so he moves slower far away",
+  "where": "Code area, cat (Sprite1)",
+  "shows": "change x by 10 * size / 100 and -10 * size / 100; up and down still 10 and -10; size 80 - y / 2",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-15",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
   "file": "shots/sounds-tab-meow-pop-footsteps.png",
   "label": "The Sounds tab with three sounds in the list: Meow, Pop and Footsteps. The small number under each name is its length in seconds. Meow is open in the sound editor",
   "where": "Sounds tab, whole left side",
