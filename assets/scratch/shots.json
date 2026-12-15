@@ -744,6 +744,18 @@
   ]
  },
  {
+  "file": "shots/shaded-box-three-colours-right.png",
+  "label": "The finished crate with the right three colours: light top, medium front, dark side",
+  "where": "Costumes tab, canvas",
+  "shows": "top #E8B070, front #C8843C, side #8A5A28",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-15",
+  "label_from": "rory-chat",
+  "used_in": [
+   "scratch/s4-shaded-box/"
+  ]
+ },
+ {
   "file": "shots/sounds-tab-meow-pop-footsteps.png",
   "label": "The Sounds tab with three sounds in the list: Meow, Pop and Footsteps. The small number under each name is its length in seconds. Meow is open in the sound editor",
   "where": "Sounds tab, whole left side",

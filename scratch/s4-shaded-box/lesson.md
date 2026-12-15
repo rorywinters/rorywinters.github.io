@@ -135,6 +135,7 @@ Planks | Line tool (Shift = straight) · #6B4420 · lines across the front · Co
 ### 3C · Centre it and save
 
 1. Check your three colours before you join them: light top, **medium** front, dark side. If the front is as light as the top, click the **Select** ![Select tool](../../assets/scratch/icon-paint-tool-select.png) tool, click only the front, and set **Fill** ![Fill](../../assets/scratch/icon-paint-fill-colour.png) to **Color** `9`, **Saturation** `70`, **Brightness** `78`. Then click an empty part of the canvas.
+   ![The crate with the right colours: light top, medium brown front and dark side](../../assets/scratch/shots/shaded-box-three-colours-right.png)
 2. Click the **Select** ![Select tool](../../assets/scratch/icon-paint-tool-select.png) tool (the arrow). Drag a box around the whole crate to select all three faces. Click **Group** ![Group](../../assets/scratch/icon-paint-group.png) (top left) so the crate moves as one piece.
    ![The buttons above the canvas: Group is the first one, at the top left](../../assets/scratch/shots/paint-group-button.png)
 3. Drag the crate so the middle of its front face covers the small grey **+** mark (the canvas centre). Ignore the small **blue +** on the picked crate itself: you want the **grey** one that belongs to the canvas. Once the crate is on top you can't see the **+**, so drag slowly and watch for it disappearing under the middle. This makes the crate grow and shrink around its middle in Lesson 4.
