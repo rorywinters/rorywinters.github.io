@@ -73,6 +73,43 @@
     });
   }, 0);
 
+  // Scratch colours (Dec 15, 2026, Rory: "I like the little square that it shows them what color it should be ... for Scratch,
+  // hide the hexadecimal number. Because it creates a confusion"). Scratch has no box to type a hex code into, only three sliders.
+  // On Scratch lessons every #RRGGBB in lesson.md shows as the colour square only, flow chart included. The slider numbers
+  // (Color, Saturation, Brightness, 0 to 100) are worked out and added when the line or table doesn't already give them.
+  var SCRATCH = /^\/scratch\//.test(location.pathname);
+  function scratchHSB(hex) {
+    var r = parseInt(hex.substr(1, 2), 16) / 255, g = parseInt(hex.substr(3, 2), 16) / 255, b = parseInt(hex.substr(5, 2), 16) / 255;
+    var mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn, h = 0;
+    if (d) h = mx === r ? ((g - b) / d + 6) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+    return [Math.round(h / 6 * 100), Math.round(mx ? d / mx * 100 : 0), Math.round(mx * 100)];
+  }
+  if (SCRATCH) {
+    var tw = document.createTreeWalker(document.getElementById('lesson') || document.body, NodeFilter.SHOW_TEXT), tn, found = [];
+    while ((tn = tw.nextNode())) if (/#[0-9A-Fa-f]{6}\b/.test(tn.nodeValue) && !tn.parentNode.closest('script, style, pre, textarea')) found.push(tn);
+    var givenAt = found.map(function (n) {   // worked out before anything changes, so a line with several colours gets numbers for each
+      var ctx = n.parentNode.closest('tr, li, p'), tbl = n.parentNode.closest('table');
+      return (ctx && /Saturation/i.test(ctx.textContent)) || (tbl && tbl.rows[0] && /Saturation/i.test(tbl.rows[0].textContent));
+    });
+    found.forEach(function (n, k) {
+      var brief = n.parentNode.closest('.brief'), given = givenAt[k];
+      var f = document.createDocumentFragment(), last = 0, t = n.nodeValue;
+      t.replace(/#[0-9A-Fa-f]{6}\b/g, function (hex, at) {
+        f.appendChild(document.createTextNode(t.slice(last, at))); last = at + 7;
+        var v = scratchHSB(hex), c = document.createElement('span');
+        c.className = 'scol'; c.style.background = hex; c.setAttribute('role', 'img');
+        c.title = 'Color ' + v[0] + ', Saturation ' + v[1] + ', Brightness ' + v[2]; c.setAttribute('aria-label', 'this colour: ' + c.title);
+        f.appendChild(c);
+        if (brief) { if (!/^\s*\(\d+, \d+, \d+\)/.test(t.slice(last))) f.appendChild(document.createTextNode(' (' + v.join(', ') + ')')); }
+        else if (!given) { var w = document.createElement('span'); w.className = 'scolnum'; w.textContent = ' ' + c.title; f.appendChild(w); }
+        return hex;
+      });
+      f.appendChild(document.createTextNode(t.slice(last))); n.parentNode.replaceChild(f, n);
+    });
+    var bk = document.querySelector('.brief .scol') && document.querySelector('.brief .key');
+    if (bk) bk.appendChild(document.createTextNode(' Three numbers after a colour square, like (9, 70, 78), are the Color, Saturation and Brightness sliders.'));
+  }
+
   // Colour codes (#RRGGBB in bold): click to copy, with a small colour chip.
   Array.prototype.forEach.call(document.querySelectorAll('b, strong, code'), function (el) {
     var s = el.textContent.trim();

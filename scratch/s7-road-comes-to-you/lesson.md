@@ -72,9 +72,9 @@ Side posts | Duplicate Stripe → rename Stripe2 to Post · x = (70 − y) × 1.
 
 ### 1B · Paint the road
 
-Scratch's colour box has no place to type a hex code. Set its three sliders to the numbers in the table instead. The hex code is there for other programs.
+Set the three sliders in Scratch's colour box to the numbers in the table. The little square shows the colour you should get.
 
-| Backdrop rectangle | Color | Saturation | Brightness | Hex | Shape |
+| Backdrop rectangle | Color | Saturation | Brightness | Looks like | Shape |
 | --- | --- | --- | --- | --- | --- |
 | Sky | `56` | `42` | `96` | **#8FD3F5** | top third, edge to edge |
 | Grass | `31` | `58` | `69` | **#5AB04A** | the rest, edge to edge |

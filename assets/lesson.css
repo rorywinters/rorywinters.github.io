@@ -115,6 +115,8 @@
 /* Click-to-copy colour codes */
 .hex{cursor:pointer;white-space:nowrap;border-bottom:1px dashed currentColor}
 .hex .chip{display:inline-block;width:.9em;height:.9em;margin-right:.25em;border:1px solid #555;border-radius:2px;vertical-align:-.1em}
+.scol{display:inline-block;width:1.15em;height:1.15em;border:1px solid #555;border-radius:3px;vertical-align:-.22em}
+.scolnum{font-weight:normal}
 .hex.copied::after{content:" ✓ copied";color:#2a8a2a;font-weight:normal;font-size:.85em}
 
 /* Always-visible picture (@figure) */

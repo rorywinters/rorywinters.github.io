@@ -78,13 +78,13 @@ Speed | try 2 and 4 instead of 3 · keep all four the same
 
 | Wall rectangles | Value |
 | --- | --- |
-| **Fill** ![Fill](../../assets/scratch/icon-paint-fill-colour.png) | **#2060FF** (blue). Scratch has no box to type a code into, so match it by eye with the sliders. |
+| **Fill** ![Fill](../../assets/scratch/icon-paint-fill-colour.png) | **#2060FF** (blue). Within 2 or 3 of each number is fine. |
 | **Outline** ![Outline](../../assets/scratch/icon-paint-outline-colour.png) | none (the swatch with the red line through it) |
 | Thickness | about the width of your little finger on the screen |
 | Path width | about two fingers wide, so the player has room |
 
 1. Click the **Stage** pane (bottom right). Then click the **Backdrops** tab at the top left. The paint editor opens with a blank white **backdrop1**.
-2. Click the **Rectangle** ![Rectangle](../../assets/scratch/icon-paint-tool-rectangle.png) tool. Click **Fill** ![Fill](../../assets/scratch/icon-paint-fill-colour.png) and slide **Color**, **Saturation** and **Brightness** until you have a strong blue like the code above. Set **Outline** ![Outline](../../assets/scratch/icon-paint-outline-colour.png) to none.
+2. Click the **Rectangle** ![Rectangle](../../assets/scratch/icon-paint-tool-rectangle.png) tool. Click **Fill** ![Fill](../../assets/scratch/icon-paint-fill-colour.png) and slide **Color**, **Saturation** and **Brightness** to the numbers in the table (a strong blue). Set **Outline** ![Outline](../../assets/scratch/icon-paint-outline-colour.png) to none.
    ![The Outline pop-up with the red-line swatch picked at the bottom left: no outline](../../assets/scratch/shots/outline-none.png)
 3. Draw four long thin rectangles along the four edges of the canvas. This is the border, so the player can't leave.
 4. Draw 6 to 8 more walls inside to make a maze. Leave a path from the **bottom-left** corner to the **top-right** corner. Make some dead ends too.

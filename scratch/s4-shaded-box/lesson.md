@@ -90,7 +90,7 @@ Planks | Line tool (Shift = straight) · #6B4420 · lines across the front · Co
 | Size | about 100 × 100 on the canvas |
 
 1. Click the **Rectangle** ![Rectangle](../../assets/scratch/icon-paint-tool-rectangle.png) tool.
-2. Click **Fill** ![Fill](../../assets/scratch/icon-paint-fill-colour.png). A colour chooser opens with **Color**, **Saturation** and **Brightness** sliders. Scratch has no box to paste a code into, so set the sliders instead: **Color** `9`, **Saturation** `70`, **Brightness** `78` (a medium orange-brown, **#C8843C**). Within 2 or 3 of each number is fine.
+2. Click **Fill** ![Fill](../../assets/scratch/icon-paint-fill-colour.png). A colour chooser opens with **Color**, **Saturation** and **Brightness** sliders. Set them to: **Color** `9`, **Saturation** `70`, **Brightness** `78` (a medium orange-brown, **#C8843C**). Within 2 or 3 of each number is fine.
    ![The Fill pop-up with Color 9, Saturation 70 and Brightness 78: medium wood](../../assets/scratch/shots/fill-sliders-medium-wood.png)
 3. Click **Outline** ![Outline](../../assets/scratch/icon-paint-outline-colour.png) and choose the swatch with the red line through it, at the bottom left of the pop-up (no outline). The small box beside it changes to 0.
    ![The Outline pop-up with the red-line swatch picked at the bottom left: no outline](../../assets/scratch/shots/outline-none.png)
