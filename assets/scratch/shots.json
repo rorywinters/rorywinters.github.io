@@ -355,9 +355,7 @@
   "version": "Scratch 3 (web)",
   "added": "2026-12-12",
   "label_from": "rory-chat",
-  "used_in": [
-   "scratch/s5-far-looks-small/"
-  ]
+  "used_in": []
  },
  {
   "file": "shots/dropdown-space-key.png",
