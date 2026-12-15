@@ -78,6 +78,7 @@ Faster | glide 1 secs · or 3 enemies
 | Sprite name | `Enemy` |
 
 1. Hover **Choose a Sprite** ![Choose a Sprite](../../assets/scratch/icon-choose-sprite.png) and click **Paint** ![Paint](../../assets/scratch/icon-sprite-menu-paint.png). Draw a red square on the crosshair.
+   ![The Choose a Sprite button under the stage with its column of buttons open: Paint, the paintbrush, is second up from the cat](../../assets/scratch/shots/choose-sprite-menu.png)
 2. Name it `Enemy`. Set its **Size** so it is about as big as the player.
 3. Find a long straight corridor in your maze, away from the start. Drag the enemy into one end of it.
 

@@ -72,6 +72,7 @@ Wobble | turn right 10 · wait 0.2 · turn left 10
 | Sprite name | `Gem` |
 
 1. Hover **Choose a Sprite** ![Choose a Sprite](../../assets/scratch/icon-choose-sprite.png) and click **Paint** ![Paint](../../assets/scratch/icon-sprite-menu-paint.png). Draw a purple square right on the crosshair, so it spins around its middle.
+   ![The Choose a Sprite button under the stage with its column of buttons open: Paint, the paintbrush, is second up from the cat](../../assets/scratch/shots/choose-sprite-menu.png)
 2. Click it with **Select** ![Select tool](../../assets/scratch/icon-paint-tool-select.png). Drag the round arrow handle under it to turn it into a diamond shape.
 3. Name the sprite `Gem`, make it a bit bigger than a coin, and drag it into a dead end.
 

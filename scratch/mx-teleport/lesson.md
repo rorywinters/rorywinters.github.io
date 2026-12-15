@@ -70,6 +70,7 @@ Two-way | Pad B → Pad A · then wait 1 so you don't bounce back
 | Names | `Pad A`, `Pad B` |
 
 1. Hover **Choose a Sprite** ![Choose a Sprite](../../assets/scratch/icon-choose-sprite.png) and click **Paint** ![Paint](../../assets/scratch/icon-sprite-menu-paint.png). Draw a cyan oval on the crosshair, about as wide as the player.
+   ![The Choose a Sprite button under the stage with its column of buttons open: Paint, the paintbrush, is second up from the cat](../../assets/scratch/shots/choose-sprite-menu.png)
 2. Name it `Pad A`. Right-click it in the sprite list, choose **duplicate**, and rename the copy `Pad B`.
 3. Drag Pad A into a path near the start and Pad B far away, in open floor (not touching a wall).
 
