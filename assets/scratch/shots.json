@@ -364,6 +364,16 @@
   ]
  },
  {
+  "file": "shots/game-loop-screen-wrap-under-arrows.png",
+  "label": "The finished screen wrap (infinity movement) loop: each edge if sits under its arrow if and sends the cat to the opposite side",
+  "where": "Code area, cat (Sprite1)",
+  "shows": "change by 10 / -10; x > 220 set x to -220, x < -220 set x to 220, y > 160 set y to -160, y < -160 set y to 160",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-15",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
   "file": "shots/game-loop-screen-wrap.png",
   "label": "Smooth Moves game loop, screen wrap version: edge ifs send the cat to the opposite side (x > 220 → set x to -220, x < -220 → set x to 220, y > 160 → set y to -160, y < -160 → set y to 160), running (yellow glow)",
   "where": "Code area",
@@ -371,9 +381,7 @@
   "version": "Scratch 3 (web)",
   "added": "2026-12-11",
   "label_from": "rory-chat",
-  "used_in": [
-   "scratch/s2-forever-and-if/"
-  ]
+  "used_in": []
  },
  {
   "file": "shots/game-loop-wasd.png",

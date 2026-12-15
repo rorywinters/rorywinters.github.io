@@ -55,9 +55,9 @@ Part 2 · Build the game loop
 2D · Optional: W A S D keys | d: x 10 · a: x −10 | w: y 10 · s: y −10
 Part 3 · Stay on the stage
 3 · Edges | Each edge if goes right under its arrow if | right: x > 220 → set x to 220 · left: x < −220 → set x to −220 | Your turn: up: y > 160 → 160 · down: y < −160 → −160
-Extra · Finished early? (optional)
-Bounce | set x to 200 / −200 | set y to 150 / −150
-Screen wrap | Try different set x / set y numbers | Code Hint has the answer
+Part 4 · Bounce or Screen Wrap
+4A · Bounce | set x to 200 / −200 | set y to 150 / −150
+4B · Screen Wrap or Infinity Movement | Try different set x / set y numbers | Code Hint has the answer
 ```
 
 ## Part 1 · Open and save a copy
@@ -226,13 +226,11 @@ forever
 - [ ] The cat stops at all four edges
 - [ ] **smooth-moves.sb3** is saved in your folder
 
-## Extra · Finished early? Bounce or screen wrap
+## Part 4 · Bounce or Screen Wrap
 
 Optional. Try one or both. Save a copy first (**File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png)) so you can get back to the stop version.
 
-**Note:** the screenshots below show all four arrow ifs first, then the four edge ifs. That is a different order from your script, and it's fine. Every if inside **forever** ![forever](../../assets/scratch/icon-block-forever.png) runs each time round the loop, so the order of the ifs doesn't matter here. Just change the numbers in your own edge ifs.
-
-### Bounce off the edges
+### 4A · Bounce
 
 Change the number in each **set** block so the cat is pushed back a few steps when it goes past the edge:
 
@@ -242,6 +240,8 @@ Change the number in each **set** block so the cat is pushed back a few steps wh
 | **(x position) < (`-220`)** | **set x to** ![set x to (0)](../../assets/scratch/icon-block-set-x.png) `-200` |
 | **(y position) > (`160`)** | **set y to** ![set y to (0)](../../assets/scratch/icon-block-set-y.png) `150` |
 | **(y position) < (`-160`)** | **set y to** ![set y to (0)](../../assets/scratch/icon-block-set-y.png) `-150` |
+
+**Note:** the screenshot and Code Hint in 4A show all four arrow ifs first, then the four edge ifs. Your script has each edge if under its arrow. Both work, because every if inside **forever** ![forever](../../assets/scratch/icon-block-forever.png) runs each time round the loop. Just change the numbers in your own edge ifs.
 
 1. Click in each **set** block's white oval and type the new number from the table.
 2. Click the green flag ![Green flag](../../assets/scratch/icon-green-flag.png). Tap an arrow key into a wall. The cat jumps back, like it bounced off.
@@ -271,40 +271,40 @@ forever
         set y to -150
 ```
 
-- [ ] Tapping into any wall makes the cat jump back
+### 4B · Screen Wrap or Infinity Movement
 
-### Screen wrap
+Can you make the cat walk off one side and come back on the other side, like Pac-Man? Then it can keep walking the same way forever. That is why it's also called infinity movement.
 
-Can you make the cat walk off one side and come back on the other side, like Pac-Man? Keep the same four edge **if** ![if < > then](../../assets/scratch/icon-block-if-then.png) blocks and try different numbers in the **set x to** ![set x to (0)](../../assets/scratch/icon-block-set-x.png) and **set y to** ![set y to (0)](../../assets/scratch/icon-block-set-y.png) blocks. With the right numbers, the cat wraps around the screen.
+1. Keep the same four edge **if** ![if < > then](../../assets/scratch/icon-block-if-then.png) blocks. Try different numbers in the **set x to** ![set x to (0)](../../assets/scratch/icon-block-set-x.png) and **set y to** ![set y to (0)](../../assets/scratch/icon-block-set-y.png) blocks.
+2. Click the **green flag** ![Green flag](../../assets/scratch/icon-green-flag.png) and hold an arrow key. With the right numbers, the cat leaves one side and comes back on the other, and never has to stop.
 
-Stuck? Open the Code Hint.
+Stuck? Open the Code Hint. It moves the cat `10` steps at a time. Your `5` works too; the cat just goes slower.
 
 ```scratch
-@shot ../../assets/scratch/shots/game-loop-screen-wrap.png
+@shot ../../assets/scratch/shots/game-loop-screen-wrap-under-arrows.png
 when green flag clicked
 go to x: 0 y: 0
 forever
     if <key (right arrow) pressed?> then
-        change x by 5
-    if <key (left arrow) pressed?> then
-        change x by -5
-    if <key (up arrow) pressed?> then
-        change y by 5
-    if <key (down arrow) pressed?> then
-        change y by -5
+        change x by 10
     if <(x position) > 220> then
         set x to -220
+    if <key (left arrow) pressed?> then
+        change x by -10
     if <(x position) < -220> then
         set x to 220
+    if <key (up arrow) pressed?> then
+        change y by 10
     if <(y position) > 160> then
         set y to -160
+    if <key (down arrow) pressed?> then
+        change y by -10
     if <(y position) < -160> then
         set y to 160
 ```
 
-![The screen wrap version: set x to -220 and 220, set y to -160 and 160 inside the edge ifs](../../assets/scratch/shots/game-loop-screen-wrap.png)
-
-- [ ] Walking off any edge brings the cat back on the opposite side
+- [ ] If you did 4A: tapping into any wall makes the cat jump back
+- [ ] If you did 4B: walking off any edge brings the cat back on the opposite side
 
 ## Troubleshooting
 
