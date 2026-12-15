@@ -1055,6 +1055,16 @@
   ]
  },
  {
+  "file": "shots/stripe-spawner-script.png",
+  "label": "Stripe's spawner script: hide, then make a clone of myself every 0.4 seconds, forever",
+  "where": "Code area of the Stripe sprite",
+  "shows": "create clone of myself; wait .4 seconds",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-15",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
   "file": "shots/two-cat-buttons-right-and-wrong.png",
   "label": "Right and wrong cat buttons: under the stage makes a new sprite; bottom left of the Costumes tab makes a new costume",
   "where": "Sprite pane and Costumes tab, side by side",

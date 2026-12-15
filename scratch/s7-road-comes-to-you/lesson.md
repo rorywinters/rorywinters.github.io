@@ -124,6 +124,7 @@ Set the three sliders in Scratch's colour box to the numbers in the table. The l
 3. Click the green flag. The white stripe disappears from the stage. Nothing else shows yet, because the clones are hidden until Part 4.
 
 ```scratch
+@shot ../../assets/scratch/shots/stripe-spawner-script.png
 when green flag clicked
 hide
 forever
