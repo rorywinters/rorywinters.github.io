@@ -127,7 +127,9 @@ forever
 
 ### 2D · Optional: use the W A S D keys
 
-Optional. Many computer games move with **W A S D** instead of the arrows. You can skip this and go to Part 3. To try it, keep the loop you just built and change the key and the number in each **if** ![if < > then](../../assets/scratch/icon-block-if-then.png):
+> **Either way is fine.** You can use the arrow keys or **W A S D**. Pick the one you like. The rest of the lesson works with both.
+
+Optional. Many computer games move with **W A S D** instead of the arrows. Happy with the arrows? Skip this and go to Part 3. To switch, keep the loop you just built and change the key and the number in each **if** ![if < > then](../../assets/scratch/icon-block-if-then.png):
 
 | Direction | Key now | Change the key to | Change the number to |
 | --- | --- | --- | --- |
@@ -136,7 +138,8 @@ Optional. Many computer games move with **W A S D** instead of the arrows. You c
 | Up | up arrow | **w** | **change y by** ![change y by (10)](../../assets/scratch/icon-block-change-y.png) `10` |
 | Down | down arrow | **s** | **change y by** ![change y by (10)](../../assets/scratch/icon-block-change-y.png) `-10` |
 
-1. In the first **if** ![if < > then](../../assets/scratch/icon-block-if-then.png), click the small arrow beside **right arrow** in the **key (right arrow) pressed?** ![key (space) pressed?](../../assets/scratch/icon-block-key-pressed.png) block. Scroll down the list and choose **d**.
+1. In the first **if** ![if < > then](../../assets/scratch/icon-block-if-then.png), click the small arrow beside **right arrow** in the **key (right arrow) pressed?** ![key (space) pressed?](../../assets/scratch/icon-block-key-pressed.png) block. Scroll down the list and choose **d**. The letters start under **any**, in order, so **s** and **w** are farther down.
+   ![The key list scrolled down: right arrow, left arrow, any, a, b, c, and d with a tick beside it](../../assets/scratch/shots/key-dropdown-scrolled-d.png)
 2. Click in the white oval of the **change x by** ![change x by (10)](../../assets/scratch/icon-block-change-x.png) block inside it and type `10`.
 3. Do the same for the other three ifs, using the table.
    ![The finished W A S D game loop: four ifs for d, a, w and s, with change x by 10, change x by -10, change y by 10 and change y by -10](../../assets/scratch/shots/game-loop-wasd.png)

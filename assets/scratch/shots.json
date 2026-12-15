@@ -514,6 +514,18 @@
   ]
  },
  {
+  "file": "shots/key-dropdown-scrolled-d.png",
+  "label": "The key list on a key pressed? block, scrolled down past the arrows to the letters, with d ticked",
+  "where": "Code area, key (d) pressed? block (Sensing)",
+  "shows": "right arrow, left arrow, any, a, b, c, d (ticked); the rest of the letters and the numbers are below",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-15",
+  "label_from": "rory-chat",
+  "used_in": [
+   "scratch/s2-forever-and-if/"
+  ]
+ },
+ {
   "file": "shots/key-pressed-sensing-blocks.png",
   "label": "key ... pressed? blocks for the arrow keys",
   "where": "Code area",
