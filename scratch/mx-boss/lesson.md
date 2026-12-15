@@ -101,7 +101,7 @@ Angry | below 3 HP: glide faster
 
 ## Extra · Finished early?
 
-Optional. Make the boss angry when it's hurt: in its patrol, use **glide ( ( BossHP ) * ( `0.6` ) ) secs**, so it speeds up as its health drops.
+Optional. Make the boss angry when it's hurt: in its patrol, use **glide ( ( BossHP ) × ( `0.6` ) ) secs**, so it speeds up as its health drops.
 
 ## Troubleshooting
 

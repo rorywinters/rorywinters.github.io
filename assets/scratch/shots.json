@@ -791,6 +791,18 @@
   ]
  },
  {
+  "file": "shots/post-clone-script-wide-road-top.png",
+  "label": "Post's clone script, with numbers that fit a road with a wide top",
+  "where": "Code area of the Post sprite",
+  "shows": "go to x 0 y 40; repeat until y position < -140; change y by (y position - 70) / 24; set size to 30 - y position; set x to (140 - y position) * .6",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-15",
+  "label_from": "rory-chat",
+  "used_in": [
+   "scratch/s7-road-comes-to-you/"
+  ]
+ },
+ {
   "file": "shots/road-reshape-steps.png",
   "label": "Drawing: how to make the road. Grey rectangle edge to edge, then Reshape both top corners to the middle of the horizon",
   "where": "Backdrops tab, Reshape tool",
@@ -1085,6 +1097,18 @@
   "added": "2026-12-15",
   "label_from": "rory-chat",
   "used_in": []
+ },
+ {
+  "file": "shots/stripe-tile-duplicate-menu.png",
+  "label": "The right-click menu on a sprite's tile: duplicate, export, delete",
+  "where": "Sprite pane, below the stage",
+  "shows": "duplicate, export, delete",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-15",
+  "label_from": "rory-chat",
+  "used_in": [
+   "scratch/s7-road-comes-to-you/"
+  ]
  },
  {
   "file": "shots/two-cat-buttons-right-and-wrong.png",

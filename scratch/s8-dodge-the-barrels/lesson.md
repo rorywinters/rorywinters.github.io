@@ -125,7 +125,7 @@ Crash sound | Sounds tab → Choose a Sound → Crash Cymbal · play sound until
 | --- | --- |
 | Start | **when I start as a clone** ![when I start as a clone](../../assets/scratch/icon-block-when-start-as-clone.png) → **set [lane] to ( pick random (`-1`) to (`1`) )** ![set (my variable) to (0)](../../assets/scratch/icon-block-set-variable.png) → **go to x:** `0` **y:** `60` → **show** ![show](../../assets/scratch/icon-block-show.png) |
 | Loop | **repeat until < (y position) < (`-170`) >** ![repeat until < >](../../assets/scratch/icon-block-repeat-until.png) |
-| Inside | **change y by ( ( (y position) − (`70`) ) / (`15`) )** ![change y by (10)](../../assets/scratch/icon-block-change-y.png) → **set size to ( (`70`) − (y position) ) %** ![set size to (100) %](../../assets/scratch/icon-block-set-size.png) → **set x to ( ( (lane) * ( (`70`) − (y position) ) ) * (`0.6`) )** |
+| Inside | **change y by ( ( (y position) − (`70`) ) / (`15`) )** ![change y by (10)](../../assets/scratch/icon-block-change-y.png) → **set size to ( (`70`) − (y position) ) %** ![set size to (100) %](../../assets/scratch/icon-block-set-size.png) → **set x to ( ( (lane) × ( (`70`) − (y position) ) ) × (`0.6`) )** |
 | End | **delete this clone** ![delete this clone](../../assets/scratch/icon-block-delete-this-clone.png) |
 
 1. Build the clone script. It's the stripe's script from [Lesson 6](../s7-road-comes-to-you/#part4) with two more blocks: **set lane** at the start and **set x** in the loop. You can drag the stripe's clone script onto **Barrel** to copy it, then add them.

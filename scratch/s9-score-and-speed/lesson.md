@@ -105,12 +105,12 @@ High score | Make High Score · if Score > High Score → set High Score to Scor
 
 | Sprite | Change this block | To this |
 | --- | --- | --- |
-| Stripe (clone loop) | **change y by ( (y − 70) / 12 )** ![change y by (10)](../../assets/scratch/icon-block-change-y.png) | **change y by ( ( (y position − 70) / 12 ) * (Speed) )** |
-| Barrel (clone loop) | **change y by ( (y − 70) / 15 )** ![change y by (10)](../../assets/scratch/icon-block-change-y.png) | **change y by ( ( (y position − 70) / 15 ) * (Speed) )** |
+| Stripe (clone loop) | **change y by ( (y − 70) / 12 )** ![change y by (10)](../../assets/scratch/icon-block-change-y.png) | **change y by ( ( (y position − 70) / 12 ) × (Speed) )** |
+| Barrel (clone loop) | **change y by ( (y − 70) / 15 )** ![change y by (10)](../../assets/scratch/icon-block-change-y.png) | **change y by ( ( (y position − 70) / 15 ) × (Speed) )** |
 | Barrel (spawner) | **wait ( pick random 1 to 2 )** | **wait ( ( pick random (`1`) to (`2`) ) / (Speed) )** |
 | Barrel (spawner) | between **hide** ![hide](../../assets/scratch/icon-block-hide.png) and **forever** ![forever](../../assets/scratch/icon-block-forever.png) | add **wait (`1`) seconds** ![wait (1) seconds](../../assets/scratch/icon-block-wait.png) |
 
-1. On **Stripe**, drag a **( ) * ( )** ![( ) * ( )](../../assets/scratch/icon-block-multiply.png) (Operators) into an empty spot. Drag the whole old **( ) / ( )** ![( ) / ( )](../../assets/scratch/icon-block-divide.png) out of **change y by** ![change y by (10)](../../assets/scratch/icon-block-change-y.png) into its left side. Drag **Speed** into the right side. Put the new block back into **change y by** ![change y by (10)](../../assets/scratch/icon-block-change-y.png).
+1. On **Stripe**, drag a **( ) × ( )** ![( ) * ( )](../../assets/scratch/icon-block-multiply.png) (Operators) into an empty spot. Drag the whole old **( ) / ( )** ![( ) / ( )](../../assets/scratch/icon-block-divide.png) out of **change y by** ![change y by (10)](../../assets/scratch/icon-block-change-y.png) into its left side. Drag **Speed** into the right side. Put the new block back into **change y by** ![change y by (10)](../../assets/scratch/icon-block-change-y.png).
 2. Do the same on **Barrel**.
 3. In the barrel spawner, wrap **pick random 1 to 2** ![pick random (1) to (10)](../../assets/scratch/icon-block-pick-random.png) in a **( ) / ( )** ![( ) / ( )](../../assets/scratch/icon-block-divide.png) with **Speed** on the right. As Speed goes up, barrels come more often.
 4. Also in the barrel spawner, put **wait (`1`) seconds** ![wait (1) seconds](../../assets/scratch/icon-block-wait.png) between **hide** ![hide](../../assets/scratch/icon-block-hide.png) and **forever** ![forever](../../assets/scratch/icon-block-forever.png). That gives the Car a moment to set Speed to 1 first, so the spawner never divides by 0, and gives the player a second to get ready.

@@ -199,8 +199,9 @@ Why it speeds up: **y − 70** is a small number near the horizon and a big one 
 Optional. Roadside posts:
 
 1. Right-click **Stripe** → **duplicate**. Scratch names the copy **Stripe2**. Rename it `Post` in the sprite name box.
+   ![The right-click menu on the stripe's tile in the sprite pane: duplicate, export, delete](../../assets/scratch/shots/stripe-tile-duplicate-menu.png)
 2. In Post's clone script, drag **set x to** ![set x to (0)](../../assets/scratch/icon-block-set-x.png) (Motion) inside the loop, under **set size to** ![set size to (100) %](../../assets/scratch/icon-block-set-size.png).
-3. Build its inside from the outside in: drop **( ) * ( )** ![( ) * ( )](../../assets/scratch/icon-block-multiply.png) in and type `1.2` on its right. Drop **( ) − ( )** ![( ) − ( )](../../assets/scratch/icon-block-subtract.png) into its left space and type `70` on the minus's left. Last, drag **y position** ![y position](../../assets/scratch/icon-block-y-position.png) into the minus's right.
+3. Build its inside from the outside in: drop **( ) × ( )** ![( ) * ( )](../../assets/scratch/icon-block-multiply.png) in and type `1.2` on its right. Drop **( ) − ( )** ![( ) − ( )](../../assets/scratch/icon-block-subtract.png) into its left space and type `70` on the minus's left. Last, drag **y position** ![y position](../../assets/scratch/icon-block-y-position.png) into the minus's right.
 4. Click the green flag. Posts slide out to the right edge of the road as they come. (A second copy with `-1.2` gives the left side.)
 
 ```scratch
@@ -213,6 +214,19 @@ repeat until <(y position) < (-170)>
     set x to (((70) - (y position)) * (1.2))
 delete this clone
 ```
+
+**Do the posts start on the road?** Your road is wide at the top, so the posts have to start farther out. Change two numbers in Post's **set x to**:
+
+| Number | What it does | Try |
+| --- | --- | --- |
+| The `70` | How far out the posts start. A bigger number moves them farther right. | `140` |
+| The `1.2` | How much they spread apart as they come. A smaller number keeps them closer to the road. | `0.6` |
+
+For example, this script fits a road with a wide top. Its posts start at x 60, beside the road:
+
+![Post's clone script for a road with a wide top: go to x 0 y 40, repeat until y position is less than -140, change y by y position minus 70 divided by 24, set size to 30 minus y position, set x to 140 minus y position times 0.6](../../assets/scratch/shots/post-clone-script-wide-road-top.png)
+
+Keep the number after the **/** in **change y by** the same in **Stripe** and **Post**, so the stripes and posts move at the same speed.
 
 ## Troubleshooting
 
