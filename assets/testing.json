@@ -1,5 +1,12 @@
 [
   {
+    "id": "scratch-1-wasd-dec15",
+    "date": "Dec 15",
+    "title": "Scratch Lesson 1 (Smooth Moves): new optional section 2D, W A S D keys, with your screenshot and a Code Hint",
+    "url": "/scratch/s2-forever-and-if/",
+    "note": "Open Part 2, then 2D. Check that the key list has d, a, w and s when you scroll down."
+  },
+  {
     "id": "scratch-save-steps-dec13",
     "date": "Dec 13",
     "title": "Every Scratch lesson (0 to 9, Maze Game and Maze Extras): save steps rewritten. The grey box only copies the name; students put it in the project title box, then File → Save to your computer, and the .sb3 lands in Downloads. Open steps now name the file to pick from Downloads (bold, no grey box)",

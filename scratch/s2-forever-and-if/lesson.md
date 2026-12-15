@@ -52,6 +52,7 @@ Part 2 · Build the game loop
 2A · Clear out | Drag the 4 arrow scripts to the palette | Keep when green flag clicked
 2B · Loop | go to x: 0 y: 0 → forever
 2C · Four ifs | if key right arrow pressed? → change x by 5 | left −5 · up y 5 · down y −5
+2D · Optional: W A S D keys | d: x 10 · a: x −10 | w: y 10 · s: y −10
 Part 3 · Stay on the stage
 3 · Edges | Each edge if goes right under its arrow if | right: x > 220 → set x to 220 · left: x < −220 → set x to −220 | Your turn: up: y > 160 → 160 · down: y < −160 → −160
 Extra · Finished early? (optional)
@@ -124,8 +125,42 @@ forever
         change y by -5
 ```
 
+### 2D · Optional: use the W A S D keys
+
+Optional. Many computer games move with **W A S D** instead of the arrows. You can skip this and go to Part 3. To try it, keep the loop you just built and change the key and the number in each **if** ![if < > then](../../assets/scratch/icon-block-if-then.png):
+
+| Direction | Key now | Change the key to | Change the number to |
+| --- | --- | --- | --- |
+| Right | right arrow | **d** | **change x by** ![change x by (10)](../../assets/scratch/icon-block-change-x.png) `10` |
+| Left | left arrow | **a** | **change x by** ![change x by (10)](../../assets/scratch/icon-block-change-x.png) `-10` |
+| Up | up arrow | **w** | **change y by** ![change y by (10)](../../assets/scratch/icon-block-change-y.png) `10` |
+| Down | down arrow | **s** | **change y by** ![change y by (10)](../../assets/scratch/icon-block-change-y.png) `-10` |
+
+1. In the first **if** ![if < > then](../../assets/scratch/icon-block-if-then.png), click the small arrow beside **right arrow** in the **key (right arrow) pressed?** ![key (space) pressed?](../../assets/scratch/icon-block-key-pressed.png) block. Scroll down the list and choose **d**.
+2. Click in the white oval of the **change x by** ![change x by (10)](../../assets/scratch/icon-block-change-x.png) block inside it and type `10`.
+3. Do the same for the other three ifs, using the table.
+   ![The finished W A S D game loop: four ifs for d, a, w and s, with change x by 10, change x by -10, change y by 10 and change y by -10](../../assets/scratch/shots/game-loop-wasd.png)
+4. Click the **green flag** ![Green flag](../../assets/scratch/icon-green-flag.png) and hold **W**, **A**, **S** or **D**. The cat moves twice as fast as before, because each step is 10 instead of 5. For the old speed, type `5` and `-5` instead.
+
+**Going on to Part 3 with W A S D?** Where a step says right arrow, use your **d** if. Left arrow is **a**, up arrow is **w** and down arrow is **s**.
+
+```scratch
+@shot ../../assets/scratch/shots/game-loop-wasd.png
+when green flag clicked
+go to x: 0 y: 0
+forever
+    if <key (d) pressed?> then
+        change x by 10
+    if <key (a) pressed?> then
+        change x by -10
+    if <key (w) pressed?> then
+        change y by 10
+    if <key (s) pressed?> then
+        change y by -10
+```
+
 - [ ] One script: green flag → go to → forever with four ifs inside
-- [ ] Holding an arrow glides the cat with no pause, and diagonals work
+- [ ] Holding an arrow (or W A S D, if you did 2D) glides the cat with no pause, and diagonals work
 
 ## Part 3 · Stay on the stage
 
@@ -193,7 +228,7 @@ forever
 
 ## Extra · Finished early? Bounce or screen wrap
 
-Optional. Try one or both. Save a copy first (**File → Save to your computer**) so you can get back to the stop version.
+Optional. Try one or both. Save a copy first (**File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png)) so you can get back to the stop version.
 
 **Note:** the screenshots below show all four arrow ifs first, then the four edge ifs. That is a different order from your script, and it's fine. Every if inside **forever** ![forever](../../assets/scratch/icon-block-forever.png) runs each time round the loop, so the order of the ifs doesn't matter here. Just change the numbers in your own edge ifs.
 

@@ -376,6 +376,18 @@
   ]
  },
  {
+  "file": "shots/game-loop-wasd.png",
+  "label": "The finished W A S D game loop: if key d, a, w or s pressed, change x or y by 10 or -10",
+  "where": "Code area, cat (Sprite1)",
+  "shows": "d: x 10, a: x -10, w: y 10, s: y -10",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-15",
+  "label_from": "rory-chat",
+  "used_in": [
+   "scratch/s2-forever-and-if/"
+  ]
+ },
+ {
   "file": "shots/green-flag-go-to-start.png",
   "label": "The start script: when green flag clicked, then go to x: 0 y: 0",
   "where": "",
