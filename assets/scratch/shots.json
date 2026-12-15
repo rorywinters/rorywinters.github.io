@@ -1,5 +1,17 @@
 [
  {
+  "file": "shots/all-around-four-directions-wrap.png",
+  "label": "The finished all around script: the cat points right, left, up or down the way it moves, and wraps at all four edges",
+  "where": "Code area, cat (Sprite1), movement script",
+  "shows": "all around; directions 90, -90, 0, 180; change by 10 / -10; edges x 220 / -220, y 160 / -160 wrap to the opposite side",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-15",
+  "label_from": "rory-chat",
+  "used_in": [
+   "scratch/s3-walk-animation/"
+  ]
+ },
+ {
   "file": "shots/arrow-key-right-script.png",
   "label": "Meet Scratch: the right-arrow script, when right arrow key pressed then change x by 10 (cut from the four-script picture)",
   "where": "Code area",
