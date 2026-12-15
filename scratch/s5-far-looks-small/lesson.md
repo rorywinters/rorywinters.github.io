@@ -13,7 +13,7 @@ Things far away look smaller. You paint a horizon, then make the cat shrink as i
 
 - **Learning objective:** We are learning to fake depth by changing a sprite's size with its y position.
 - **Prior knowledge:** [Draw a Shaded 3D Box](../s4-shaded-box/) (the depth-world project, the paint editor)
-- **File you need:** your **depth-world.sb3** (in your **Downloads** folder) from Lesson 3
+- **File you need:** your **depth-world.sb3** (in your **Downloads** folder) from Lesson 3. Don't have it? Download this one: [depth-world.sb3](../../assets/scratch/files/depth-world.sb3)
 - **Time:** about 30 minutes
 
 ### Success criteria
@@ -73,6 +73,7 @@ Slow far away | right: change x by (4 × size ÷ 100) · left: change x by (−4
 | Grass | **#5AB04A**: **Color** `31`, **Saturation** `58`, **Brightness** `69` | everything below the sky |
 
 1. Choose **File → Load from your computer** ![File menu](../../assets/scratch/icon-menu-file.png) and open **depth-world.sb3** from your **Downloads** folder. Then click the project title box at the top of Scratch and change the name to `depth-world-2` (click the grey box to copy it, then press **Ctrl+V** in the title box).
+   - **Didn't finish or save Lesson 3?** Click [depth-world.sb3](../../assets/scratch/files/depth-world.sb3) to download a ready-made one with the cat and the crate. It goes to your **Downloads** folder. Then do this step with that file.
 2. Click the **Stage** pane, far right of the sprite pane. Click the **Backdrops** tab. A blank white backdrop opens in the paint editor. (Its name box still says **Costume**; that's normal.)
 3. With the **Rectangle** ![Rectangle](../../assets/scratch/icon-paint-tool-rectangle.png) tool and no outline, draw a light-blue rectangle across the whole top third of the canvas. Set **Fill** ![Fill](../../assets/scratch/icon-paint-fill-colour.png) to **Color** `56`, **Saturation** `42`, **Brightness** `96` (**#8FD3F5**) first.
    ![The Outline pop-up with the red-line swatch picked at the bottom left: no outline](../../assets/scratch/shots/outline-none.png)
@@ -202,6 +203,7 @@ Optional. Far-away things also look slower. In the cat's right-arrow if, change 
 | You painted on the cat, not the backdrop | Undo, click the **Stage** pane first, then **Backdrops**. |
 | The cat grows walking up | The minus is the wrong way round. It should be 80 **−** (y ÷ 3), with 80 on the left. |
 | The cat never changes size | **set size** is outside the forever loop. Drag it inside. |
+| I can't find my **depth-world.sb3** | Download the ready-made [depth-world.sb3](../../assets/scratch/files/depth-world.sb3) and open that one. |
 | The script didn't copy to the crate | Hold the script over the **Crate** thumbnail until it wiggles, then let go. |
 | The cat jumps to a strange spot on the green flag | The copy of the crate's script is still on the cat. Drag it to the block palette. |
 | An if is stuck inside another if | Drag it out and drop it under the **bottom arm** of the if above. Compare with the Code Hint. |
