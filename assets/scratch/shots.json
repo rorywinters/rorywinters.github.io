@@ -1007,6 +1007,18 @@
   ]
  },
  {
+  "file": "shots/stripe-draw-steps.png",
+  "label": "Drawing: how to draw one road stripe on the grey +, and what it turns into",
+  "where": "Costumes tab, canvas",
+  "shows": "white dash 10 x 30; copies down the road",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-15",
+  "label_from": "drawn-by-claude",
+  "used_in": [
+   "scratch/s7-road-comes-to-you/"
+  ]
+ },
+ {
   "file": "shots/two-cat-buttons-right-and-wrong.png",
   "label": "Right and wrong cat buttons: under the stage makes a new sprite; bottom left of the Costumes tab makes a new costume",
   "where": "Sprite pane and Costumes tab, side by side",

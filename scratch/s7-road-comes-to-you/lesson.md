@@ -49,8 +49,8 @@ Same places as in [Lesson 3](../s4-shaded-box/) and [Lesson 4](../s5-far-looks-s
 Part 1 · New project and the road
 1A · Start | Create · Title barrel-run | Delete the cat (right-click → delete → confirm)
 1B · Backdrop | Click empty canvas first · sliders: sky 56/42/96 · grass 31/58/69 | Road 0/0/33 rectangle · Reshape top corners together at the middle
-Part 2 · The stripe sprite
-2 · Stripe | Paint · name Stripe · zoom in | White (0/0/100) rectangle about 10 wide × 30 tall · on the centre mark
+Part 2 · Draw one road stripe
+2 · Stripe | Paint · name Stripe · zoom in on the grey + | White (0/0/100), no outline · about 10 wide × 30 tall · + in its middle
 Part 3 · Spawn clones
 3 · Spawner | flag → hide → forever | create clone of myself · wait 0.4 (red)
 Part 4 · Rush toward you
@@ -92,16 +92,22 @@ Set the three sliders in Scratch's colour box to the numbers in the table. The l
 
 - [ ] The backdrop shows a grey road shrinking to a point on the horizon
 
-## Part 2 · The stripe sprite
+## Part 2 · Draw one road stripe
 
-1. Hover **Choose a Sprite** ![Choose a Sprite](../../assets/scratch/icon-choose-sprite.png) and click **Paint** ![Paint](../../assets/scratch/icon-sprite-menu-paint.png). Name the sprite `Stripe`.
+**What this is for:** a real road has white dashes down the middle. You draw **one small white dash**. In Part 3, Scratch makes lots of copies of it. In Part 4, the copies rush toward you, and it looks like you're driving.
+
+1. Make a new sprite. Hover **Choose a Sprite** ![Choose a Sprite](../../assets/scratch/icon-choose-sprite.png) (under the stage, bottom right) and click **Paint** ![Paint](../../assets/scratch/icon-sprite-menu-paint.png).
    ![The cat button under the stage with its column of buttons open and the mouse on Paint, the paintbrush, second up from the cat](../../assets/scratch/shots/choose-sprite-menu-paint.png)
-2. Click **Zoom in** ![Zoom in](../../assets/scratch/icon-paint-zoom-in.png) (bottom right of the paint editor) two or three times. (**Shortcut:** hold **Ctrl** and roll the **center mouse wheel** to zoom in and out.) The stripe is tiny, and white is hard to see on the empty canvas.
-3. Set **Fill** ![Fill colour](../../assets/scratch/icon-paint-fill-colour.png) to white: Saturation `0`, Brightness `100` (**#FFFFFF**). Set **Outline** ![Outline colour](../../assets/scratch/icon-paint-outline-colour.png) to none.
+2. In the sprite pane, change the name to `Stripe` and press **Enter**.
+3. Find the small grey **+** in the middle of the canvas. Click **Zoom in** ![Zoom in](../../assets/scratch/icon-paint-zoom-in.png) (bottom right) three or four times to make it bigger. (**Shortcut:** hold **Ctrl** and roll the **center mouse wheel** to zoom in and out.)
+4. Click the **Rectangle** ![Rectangle](../../assets/scratch/icon-paint-tool-rectangle.png) tool. Set **Fill** ![Fill colour](../../assets/scratch/icon-paint-fill-colour.png) to white: **Color** `0`, **Saturation** `0`, **Brightness** `100` (**#FFFFFF**). Set **Outline** ![Outline colour](../../assets/scratch/icon-paint-outline-colour.png) to none.
    ![The Outline pop-up with the red-line swatch picked at the bottom left: no outline](../../assets/scratch/shots/outline-none.png)
-4. With the **Rectangle** ![Rectangle](../../assets/scratch/icon-paint-tool-rectangle.png) tool, start right on the centre mark in the middle of the canvas and draw a thin upright rectangle about 10 wide and 30 tall. Drawing it there means you don't have to drag it into place later.
+5. Draw a skinny, upright rectangle over the grey **+**, so the **+** is in its middle. White is hard to see here, but a blue box shows you where it is.
+   @hint ![1, zoom in on the grey +, the middle of the canvas. 2, draw one white dash, about 10 wide and 30 tall, with the + in its middle. On the right, what it turns into: copies rushing down the road](../../assets/scratch/shots/stripe-draw-steps.png)
+6. Check its size. The small numbers under its picture on the left say the width and height. Aim for about **10 x 30**. Close is fine. To change it, click **Select** ![Select tool](../../assets/scratch/icon-paint-tool-select.png) and drag one of the blue dots.
 
-- [ ] A sprite called **Stripe**: a small white upright rectangle
+- [ ] A sprite called **Stripe** is in the sprite pane
+- [ ] It's one small white dash, about 10 x 30, with the grey **+** in its middle
 
 ## Part 3 · Spawn clones
 
