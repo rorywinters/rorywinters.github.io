@@ -134,11 +134,13 @@ Planks | Line tool (Shift = straight) · #6B4420 · lines across the front · Co
 
 ### 3C · Centre it and save
 
-1. Click the **Select** ![Select tool](../../assets/scratch/icon-paint-tool-select.png) tool (the arrow). Drag a box around the whole crate to select all three faces. Click **Group** ![Group](../../assets/scratch/icon-paint-group.png) (top left) so the crate moves as one piece.
-2. Drag the crate so the middle of its front face covers the small grey **+** mark (the canvas centre). Ignore the small **blue +** on the picked crate itself: you want the **grey** one that belongs to the canvas. Once the crate is on top you can't see the **+**, so drag slowly and watch for it disappearing under the middle. This makes the crate grow and shrink around its middle in Lesson 4.
-3. Click the **Code** ![Code tab](../../assets/scratch/icon-tab-code.png) tab. On the stage, drag the crate a little left of the middle, a bit below the cat. If the crate vanished, click the open eye beside **Show** in the sprite pane.
-   ![The crate on the stage, a little left of the middle, in front of the cat](../../assets/scratch/shots/shaded-box-crate-on-stage.png)
-4. Save it: click the project title box at the top of Scratch and change the name to `depth-world`. (Click the grey box to copy the name, then click in the title box and press **Ctrl+V**.) Then choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your file **depth-world.sb3** goes to your **Downloads** folder. The grey box only copies the name. It doesn't download anything.
+1. Check your three colours before you join them: light top, **medium** front, dark side. If the front is as light as the top, click the **Select** ![Select tool](../../assets/scratch/icon-paint-tool-select.png) tool, click only the front, and set **Fill** ![Fill](../../assets/scratch/icon-paint-fill-colour.png) to **Color** `9`, **Saturation** `70`, **Brightness** `78`. Then click an empty part of the canvas.
+2. Click the **Select** ![Select tool](../../assets/scratch/icon-paint-tool-select.png) tool (the arrow). Drag a box around the whole crate to select all three faces. Click **Group** ![Group](../../assets/scratch/icon-paint-group.png) (top left) so the crate moves as one piece.
+   ![The buttons above the canvas: Group is the first one, at the top left](../../assets/scratch/shots/paint-group-button.png)
+3. Drag the crate so the middle of its front face covers the small grey **+** mark (the canvas centre). Ignore the small **blue +** on the picked crate itself: you want the **grey** one that belongs to the canvas. Once the crate is on top you can't see the **+**, so drag slowly and watch for it disappearing under the middle. This makes the crate grow and shrink around its middle in Lesson 4.
+4. Click the **Code** ![Code tab](../../assets/scratch/icon-tab-code.png) tab. On the stage, drag the crate a little left of the middle, a bit below the cat. If the crate vanished, click the open eye beside **Show** in the sprite pane.
+   ![The crate on the stage, a little left of the middle, in front of the cat](../../assets/scratch/shots/shaded-box-stage-and-sprite-pane.png)
+5. Save it: click the project title box at the top of Scratch and change the name to `depth-world`. (Click the grey box to copy the name, then click in the title box and press **Ctrl+V**.) Then choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your file **depth-world.sb3** goes to your **Downloads** folder. The grey box only copies the name. It doesn't download anything.
 
 - [ ] The crate has a light top, a medium front and a dark side, and looks solid
 - [ ] **depth-world.sb3** is saved with the cat and the crate

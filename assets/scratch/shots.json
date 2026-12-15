@@ -650,6 +650,18 @@
   ]
  },
  {
+  "file": "shots/paint-group-button.png",
+  "label": "The buttons above the canvas in the paint editor when several shapes are picked: Group is first, at the top left",
+  "where": "Costumes tab, above the canvas",
+  "shows": "Group, Ungroup, Forward, Backward, Front, Back, Curved, Pointed, Delete",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-15",
+  "label_from": "rory-chat",
+  "used_in": [
+   "scratch/s4-shaded-box/"
+  ]
+ },
+ {
   "file": "shots/set-rotation-style-dropdown.png",
   "label": "The set rotation style block's list opened with its little arrow: left-right (ticked), don't rotate, all around",
   "where": "Code area, on the set rotation style block",
@@ -659,18 +671,6 @@
   "label_from": "rory-chat",
   "used_in": [
    "scratch/s3-walk-animation/"
-  ]
- },
- {
-  "file": "shots/shaded-box-crate-on-stage.png",
-  "label": "The finished crate on the stage, a little left of the middle, in front of the cat",
-  "where": "Stage, top right",
-  "shows": "",
-  "version": "Scratch 3 (web)",
-  "added": "2026-12-12",
-  "label_from": "rory-chat",
-  "used_in": [
-   "scratch/s4-shaded-box/"
   ]
  },
  {
@@ -727,6 +727,18 @@
   "version": "Scratch 3 (web)",
   "added": "2026-12-15",
   "label_from": "drawn-by-claude",
+  "used_in": [
+   "scratch/s4-shaded-box/"
+  ]
+ },
+ {
+  "file": "shots/shaded-box-stage-and-sprite-pane.png",
+  "label": "The finished crate on the stage, a little left of the middle and in front of the cat, with Crate picked in the sprite pane below",
+  "where": "Stage and sprite pane",
+  "shows": "Crate x -74, y -92, Size 100, Direction 90",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-15",
+  "label_from": "rory-chat",
   "used_in": [
    "scratch/s4-shaded-box/"
   ]
