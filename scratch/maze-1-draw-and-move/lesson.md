@@ -83,7 +83,8 @@ Speed | try 2 and 4 instead of 3 · keep all four the same
 | Thickness | about the width of your little finger on the screen |
 | Path width | about two fingers wide, so the player has room |
 
-1. Click the **Stage** pane (bottom right). Then click the **Backdrops** tab at the top left. The paint editor opens with a blank white **backdrop1**.
+1. Click the **Stage** pane (bottom right). Then click the **Backdrops** tab at the top left. The paint editor opens with a blank white **backdrop1**. The paler rectangle in the middle is the part that shows on the stage.
+   ![The Backdrops tab with a blank backdrop open in the paint editor. The paler rectangle in the middle is the stage. The name box here says backdrop2; yours may say backdrop1](../../assets/scratch/shots/backdrops-tab-blank.png)
 2. Click the **Rectangle** ![Rectangle](../../assets/scratch/icon-paint-tool-rectangle.png) tool. Click **Fill** ![Fill](../../assets/scratch/icon-paint-fill-colour.png) and slide **Color**, **Saturation** and **Brightness** to the numbers in the table (a strong blue). Set **Outline** ![Outline](../../assets/scratch/icon-paint-outline-colour.png) to none.
    ![The Outline pop-up with the red-line swatch picked at the bottom left: no outline](../../assets/scratch/shots/outline-none.png)
 3. Draw four long thin rectangles along the four edges of the canvas. This is the border, so the player can't leave.

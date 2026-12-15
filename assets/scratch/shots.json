@@ -44,6 +44,19 @@
   ]
  },
  {
+  "file": "shots/backdrops-tab-blank.png",
+  "label": "The Backdrops tab with a blank backdrop open in the paint editor. The paler rectangle in the middle is the stage area",
+  "where": "Click the Stage pane, then the Backdrops tab at the top left",
+  "shows": "name box backdrop2; Fill purple, Outline black 4; Convert to Bitmap (vector mode); grey + in the centre",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-15",
+  "label_from": "rory-chat",
+  "used_in": [
+   "scratch/maze-1-draw-and-move/",
+   "scratch/s5-far-looks-small/"
+  ]
+ },
+ {
   "file": "shots/blocks-broadcast-control.png",
   "label": "Block palette: end of Events (broadcast) and Control blocks",
   "where": "Left side, Code tab",
