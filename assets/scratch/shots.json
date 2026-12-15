@@ -779,6 +779,18 @@
   ]
  },
  {
+  "file": "shots/road-reshape-steps.png",
+  "label": "Drawing: how to make the road. Grey rectangle edge to edge, then Reshape both top corners to the middle of the horizon",
+  "where": "Backdrops tab, Reshape tool",
+  "shows": "3 pictures in a row",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-15",
+  "label_from": "drawn-by-claude",
+  "used_in": [
+   "scratch/s7-road-comes-to-you/"
+  ]
+ },
+ {
   "file": "shots/set-rotation-style-dropdown.png",
   "label": "The set rotation style block's list opened with its little arrow: left-right (ticked), don't rotate, all around",
   "where": "Code area, on the set rotation style block",

@@ -362,7 +362,7 @@
     document.body.setAttribute('data-program', meta.program || '');
     var le = document.createElement('script'); le.src = base + 'assets/lesson-end.js?v=20261211d'; document.body.appendChild(le);
     // Navigate cheat sheets for every program that has one (Script 5, assets/cheatsheet.js decides where the buttons go).
-    var cs = document.createElement('script'); cs.src = base + 'assets/cheatsheet.js?v=20261209m'; document.body.appendChild(cs);
+    var cs = document.createElement('script'); cs.src = base + 'assets/cheatsheet.js?v=20261215a'; document.body.appendChild(cs);
     // Script 26: Scratch Code Hint (pseudocode on the left, blocks drawn on the right, line for line) for every ```scratch fence.
     if (root.querySelector('pre[data-lang="scratch"]')) { var sp = document.createElement('script'); sp.src = base + 'assets/scratch-pseudo.js?v=20261212e'; document.body.appendChild(sp); }
   }).catch(function () { root.innerHTML = '<p>Sorry, this lesson could not be loaded.</p>'; });

@@ -72,7 +72,7 @@ Side posts | Duplicate Stripe → rename Stripe2 to Post · x = (70 − y) × 1.
 
 ### 1B · Paint the road
 
-Set the three sliders in Scratch's colour box to the numbers in the table. The little square shows the colour you should get.
+Set the three sliders in Scratch's colour box to the numbers in the table. The little square shows the colour to aim for.
 
 | Backdrop rectangle | Color | Saturation | Brightness | Looks like | Shape |
 | --- | --- | --- | --- | --- | --- |
@@ -85,8 +85,10 @@ Set the three sliders in Scratch's colour box to the numbers in the table. The l
    - The colour box covers the tool buttons. Click an empty spot on the canvas to close it, then pick your tool.
    ![The Fill pop-up with Color 56, Saturation 42 and Brightness 96: sky blue](../../assets/scratch/shots/fill-sliders-sky-blue.png)
    ![The finished backdrop: light-blue sky across the top third, green grass below, going a little past the edges of the stage area](../../assets/scratch/shots/backdrop-sky-and-grass.png)
-2. Click an empty spot, set **Fill** ![Fill colour](../../assets/scratch/icon-paint-fill-colour.png) to the road sliders, and draw a dark grey rectangle from the horizon to the bottom, as wide as the whole canvas.
-3. With **Reshape** ![Reshape tool](../../assets/scratch/icon-paint-tool-reshape.png), drag its **top-left** corner right and its **top-right** corner left until they almost meet in the middle of the horizon. The road now narrows into the distance like a real road.
+2. Click an empty spot, set **Fill** ![Fill colour](../../assets/scratch/icon-paint-fill-colour.png) to the road sliders, and draw a dark grey rectangle from the horizon to the bottom, as wide as the whole canvas. The grey covers all the grass for now. Make it edge to edge: in Lesson 7, a car and three lanes of barrels drive on this road.
+3. With **Reshape** ![Reshape tool](../../assets/scratch/icon-paint-tool-reshape.png), drag its **top-left** corner right and its **top-right** corner left until they almost meet in the middle of the horizon. The road now narrows into the distance like a real road. **Check:** the point is in the middle of the screen, and the bottom goes from edge to edge.
+   @hint ![1, a grey rectangle edge to edge over the grass. 2, Reshape: drag both top corners to the middle of the horizon. 3, done: wide at the bottom, a point in the middle](../../assets/scratch/shots/road-reshape-steps.png)
+   - **Corners hard to grab?** Click **Zoom in** ![Zoom in](../../assets/scratch/icon-paint-zoom-in.png) at the bottom right. (**Shortcut:** hold **Ctrl** and roll the **center mouse wheel** to zoom in and out.)
 
 - [ ] The backdrop shows a grey road shrinking to a point on the horizon
 
@@ -94,7 +96,7 @@ Set the three sliders in Scratch's colour box to the numbers in the table. The l
 
 1. Hover **Choose a Sprite** ![Choose a Sprite](../../assets/scratch/icon-choose-sprite.png) and click **Paint** ![Paint](../../assets/scratch/icon-sprite-menu-paint.png). Name the sprite `Stripe`.
    ![The cat button under the stage with its column of buttons open and the mouse on Paint, the paintbrush, second up from the cat](../../assets/scratch/shots/choose-sprite-menu-paint.png)
-2. Click **Zoom in** ![Zoom in](../../assets/scratch/icon-paint-zoom-in.png) (bottom right of the paint editor) two or three times. The stripe is tiny, and white is hard to see on the empty canvas.
+2. Click **Zoom in** ![Zoom in](../../assets/scratch/icon-paint-zoom-in.png) (bottom right of the paint editor) two or three times. (**Shortcut:** hold **Ctrl** and roll the **center mouse wheel** to zoom in and out.) The stripe is tiny, and white is hard to see on the empty canvas.
 3. Set **Fill** ![Fill colour](../../assets/scratch/icon-paint-fill-colour.png) to white: Saturation `0`, Brightness `100` (**#FFFFFF**). Set **Outline** ![Outline colour](../../assets/scratch/icon-paint-outline-colour.png) to none.
    ![The Outline pop-up with the red-line swatch picked at the bottom left: no outline](../../assets/scratch/shots/outline-none.png)
 4. With the **Rectangle** ![Rectangle](../../assets/scratch/icon-paint-tool-rectangle.png) tool, start right on the centre mark in the middle of the canvas and draw a thin upright rectangle about 10 wide and 30 tall. Drawing it there means you don't have to drag it into place later.

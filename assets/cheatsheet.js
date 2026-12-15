@@ -132,7 +132,8 @@
         ['Delete a block', 'Drag it back to the block list on the left. Or right-click it and choose <b>Delete Block</b>.'],
         ['Copy blocks', 'Right-click the top block and choose <b>Duplicate</b>'],
         ['Tidy the code area', 'Right-click an empty spot in the code area and choose <b>Clean up Blocks</b>'],
-        ['Zoom the code', 'The <b>+</b>, <b>=</b> and <b>−</b> buttons at the bottom right of the code area'],
+        ['Zoom the code', 'The <b>+</b>, <b>=</b> and <b>−</b> buttons at the bottom right of the code area (Shortcut: hold <b>Ctrl</b> and roll the center mouse wheel)'],
+        ['Zoom your drawing', 'In the <b>Costumes</b> or <b>Backdrops</b> tab: the <b>+</b>, <b>=</b> and <b>−</b> buttons at the bottom right (Shortcut: hold <b>Ctrl</b> and roll the center mouse wheel)'],
         ['Bigger Stage', 'The <b>full screen</b> button at the top right of the Stage. Press <b>Esc</b> to come back.'],
         ['Undo', 'Right-click an empty spot in the code area and choose <b>Undo</b>']
       ]
