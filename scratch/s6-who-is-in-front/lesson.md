@@ -99,31 +99,14 @@ Scratch draws sprites in layers. The crate was painted and dragged after the cat
 
 A lower y is nearer to you, so if the cat's y is lower than the crate's, the cat is nearer and goes in front. The backdrop always stays at the very back.
 
+Your walking blocks from Lesson 4 stay the same. The new blocks go at the very bottom of **forever** ![forever](../../assets/scratch/icon-block-forever.png), under **set size to**.
+
 ```scratch
-@shot ../../assets/scratch/shots/who-is-in-front-cat-script.png
-when green flag clicked
-go to x: 0 y: -100
-set rotation style (left-right)
-forever
-    if <key (right arrow) pressed?> then
-        point in direction (90)
-        change x by 4
-    if <key (left arrow) pressed?> then
-        point in direction (-90)
-        change x by -4
-    if <key (up arrow) pressed?> then
-        change y by 4
-    if <key (down arrow) pressed?> then
-        change y by -4
-    if <(y position) > 40> then
-        set y to 40
-    if <(y position) < -120> then
-        set y to -120
-    set size to ((80) - ((y position) / (3))) %
-    if <(y position) < ([y position] of (Crate))> then
-        go to (front) layer
-    else
-        go to (back) layer
+@shot ../../assets/scratch/shots/who-is-in-front-if-else-layers.png
+if <(y position) < ([y position] of (Crate))> then
+    go to (front) layer
+else
+    go to (back) layer
 ```
 
 - [ ] Above the crate, the cat walks behind it

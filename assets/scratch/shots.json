@@ -507,6 +507,16 @@
   "used_in": []
  },
  {
+  "file": "shots/game-loop-four-arrows-10.png",
+  "label": "The simple movement loop: four arrow ifs, change x or y by 10 or -10",
+  "where": "Code area, cat (Sprite1)",
+  "shows": "go to 0, 0; right x 10, left x -10, up y 10, down y -10",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-15",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
   "file": "shots/game-loop-four-ifs.png",
   "label": "The finished game loop: four ifs for right, left, up and down arrow, with change x by 5, change x by -5, change y by 5 and change y by -5",
   "where": "",
@@ -965,6 +975,18 @@
   "added": "2026-12-12",
   "label_from": "rory-chat",
   "used_in": []
+ },
+ {
+  "file": "shots/walk-on-grass-script.png",
+  "label": "The finished Walk the Cat on the Grass script: four arrows, with a stop under up (y 60) and a stop under down (y -120)",
+  "where": "Code area, cat (Sprite1)",
+  "shows": "go to 0, -100; steps of 10; y > 60 set y to 60; y < -120 set y to -120",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-15",
+  "label_from": "rory-chat",
+  "used_in": [
+   "scratch/s5-far-looks-small/"
+  ]
  },
  {
   "file": "shots/who-is-in-front-cat-behind.png",
