@@ -674,6 +674,18 @@
   ]
  },
  {
+  "file": "shots/shaded-box-front-recoloured-mistake.png",
+  "label": "A common mistake in Draw a Shaded Box: the front square turned the same light colour as the top, because it was still picked when Fill changed",
+  "where": "Costumes tab, canvas",
+  "shows": "front and top both light wood (#E8B070); the top rectangle is picked; the front should be #C8843C",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-15",
+  "label_from": "rory-chat",
+  "used_in": [
+   "scratch/s4-shaded-box/"
+  ]
+ },
+ {
   "file": "shots/shaded-box-planks-example.png",
   "label": "Example of the Shaded Box Extra: plank lines and frames drawn with the Line tool on the crate's front, top and side",
   "where": "Costumes tab canvas",

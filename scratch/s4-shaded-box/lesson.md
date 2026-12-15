@@ -108,7 +108,9 @@ Planks | Line tool (Shift = straight) · #6B4420 · lines across the front · Co
 | Reshape | drag the two **top** corners right, about as far as the top face is tall |
 
 1. Click an empty part of the canvas so the blue box around the front square goes away. (If the front square is still picked, changing **Fill** ![Fill](../../assets/scratch/icon-paint-fill-colour.png) recolours it. If that happens, click **Undo**.)
-2. With the Rectangle tool, set **Fill** ![Fill](../../assets/scratch/icon-paint-fill-colour.png) lighter: **Color** `9`, **Saturation** `52`, **Brightness** `91`. Draw a flat rectangle sitting right on top of the front face, the same width and about a third as tall.
+2. With the Rectangle tool, set **Fill** ![Fill](../../assets/scratch/icon-paint-fill-colour.png) lighter: **Color** `9`, **Saturation** `52`, **Brightness** `91`. Draw a flat rectangle sitting right on top of the front face, the same width and about a third as tall. The front stays medium brown; only the new rectangle is light.
+   @hint ![Wrong: both rectangles are the same light colour. The front square was still picked when Fill changed. The front should be darker than the top](../../assets/scratch/shots/shaded-box-front-recoloured-mistake.png)
+   - **Both the same colour?** Click the **Select** ![Select tool](../../assets/scratch/icon-paint-tool-select.png) arrow, click the front square, and set **Fill** ![Fill](../../assets/scratch/icon-paint-fill-colour.png) back to **Color** `9`, **Saturation** `70`, **Brightness** `78`. Then click an empty part of the canvas.
 3. Click the **Reshape** ![Reshape tool](../../assets/scratch/icon-paint-tool-reshape.png) tool and click the new rectangle. Small blue circles show on its four corners.
 4. Drag the **top-left** corner right, about as far as the top face is tall. Then drag the **top-right** corner right the same amount. The rectangle leans into a slanted shape: the top of the crate.
 
@@ -153,6 +155,6 @@ Optional. Planks: with the **Line** ![Line](../../assets/scratch/icon-paint-tool
 | Reshape shows lots of points, not four | You may be in bitmap mode. Undo, and check the button says **Convert to Bitmap** ![Convert to Bitmap](../../assets/scratch/icon-paint-convert-to-bitmap.png). |
 | The faces have gaps between them | Use **Reshape** ![Reshape tool](../../assets/scratch/icon-paint-tool-reshape.png) to drag corners until the shapes touch. Overlapping a little is fine. |
 | The box looks flat | Make the three colours more different: top much lighter, side much darker. |
-| Changing Fill recoloured a face you'd already drawn | That face was still picked. Click **Undo**, click an empty part of the canvas, then change **Fill** ![Fill](../../assets/scratch/icon-paint-fill-colour.png). |
+| Changing Fill recoloured a face you'd already drawn | That face was still picked. Click **Undo**, or click that face with **Select** and set its own colour again. Next time, click an empty part of the canvas before you change **Fill** ![Fill](../../assets/scratch/icon-paint-fill-colour.png). |
 | The crate disappeared from the stage | Click the open eye beside **Show** in the sprite pane. |
 | The crate is huge on the stage | Set **Size** in the sprite pane to `60`. You set it from code in Lesson 4. |
