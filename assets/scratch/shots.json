@@ -698,6 +698,16 @@
   ]
  },
  {
+  "file": "shots/shaded-box-front-too-light.png",
+  "label": "A crate with the right shape but the front the same light colour as the top, so the two faces blend together",
+  "where": "Costumes tab, canvas",
+  "shows": "front and top light wood, side dark wood; the front should be #C8843C",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-15",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
   "file": "shots/shaded-box-planks-example.png",
   "label": "Example of the Shaded Box Extra: plank lines and frames drawn with the Line tool on the crate's front, top and side",
   "where": "Costumes tab canvas",
@@ -705,6 +715,18 @@
   "version": "Scratch 3 (web)",
   "added": "2026-12-12",
   "label_from": "rory-chat",
+  "used_in": [
+   "scratch/s4-shaded-box/"
+  ]
+ },
+ {
+  "file": "shots/shaded-box-side-corner-moves.png",
+  "label": "Drawing: how to move the two right corners of the dark side face so it joins the crate (3 pictures in a row)",
+  "where": "Paint editor, Reshape tool",
+  "shows": "top-right to the top face's corner; bottom-right up and left; right edge straight up and down",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-15",
+  "label_from": "drawn-by-claude",
   "used_in": [
    "scratch/s4-shaded-box/"
   ]

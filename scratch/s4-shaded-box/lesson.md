@@ -119,13 +119,15 @@ Planks | Line tool (Shift = straight) · #6B4420 · lines across the front · Co
 | Rectangle | Value |
 | --- | --- |
 | **Fill** ![Fill](../../assets/scratch/icon-paint-fill-colour.png) | **#8A5A28** (dark wood): **Color** `9`, **Saturation** `71`, **Brightness** `54` |
-| Reshape | drag the two **right** corners up the same amount as the top |
+| Reshape | drag the two **right** corners up to meet the top face, one straight under the other |
 
 1. Click an empty part of the canvas first, so no face is picked (otherwise changing **Fill** ![Fill](../../assets/scratch/icon-paint-fill-colour.png) recolours it).
 2. With the Rectangle tool, set **Fill** ![Fill](../../assets/scratch/icon-paint-fill-colour.png) darker: **Color** `9`, **Saturation** `71`, **Brightness** `54`. Draw a thin rectangle on the right of the front face, as tall as the front and about a third as wide.
    ![The Fill pop-up with Color 9, Saturation 71 and Brightness 54: dark wood](../../assets/scratch/shots/fill-sliders-dark-wood.png)
-3. With **Reshape** ![Reshape tool](../../assets/scratch/icon-paint-tool-reshape.png), drag its **top-right** corner up until it meets the right corner of the top face. Drag the **bottom-right** corner up the same amount.
-4. The crate looks like a solid box lit from above: light top, medium front, dark side.
+3. Click **Reshape** ![Reshape tool](../../assets/scratch/icon-paint-tool-reshape.png), then click the dark rectangle. Drag its **top-right** corner until it meets the right corner of the top face. If your rectangle is wide, that means up **and left**.
+4. Drag the **bottom-right** corner up and left too, until it's straight under the corner you just moved. **Check:** the right edge is straight up and down, and as tall as the front.
+   @hint ![Moving the two right corners: 1, drag the top-right corner to the corner of the top face. 2, drag the bottom-right corner up and left. 3, done when the right edge is straight up and down](../../assets/scratch/shots/shaded-box-side-corner-moves.png)
+5. The crate looks like a solid box lit from above: light top, medium front, dark side.
    ![The finished crate in the paint editor: light top, medium front, dark side, with the crate also showing on the stage](../../assets/scratch/shots/shaded-box-finished-crate.png)
 
 > Light comes from above, so the top is brightest. The side faces away, so it's darkest. Blender works this out for you; here you choose the colours yourself.
