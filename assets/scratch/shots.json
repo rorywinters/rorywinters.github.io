@@ -712,6 +712,18 @@
   "used_in": []
  },
  {
+  "file": "shots/sprite-pane-crate-named.png",
+  "label": "The sprite pane with the new sprite renamed to Crate in the Sprite name box",
+  "where": "Sprite pane under the stage, top left",
+  "shows": "Sprite1 (the cat), Crate (empty, picked)",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-15",
+  "label_from": "rory-chat",
+  "used_in": [
+   "scratch/s4-shaded-box/"
+  ]
+ },
+ {
   "file": "shots/sprite-pane-sprite2-added.png",
   "label": "The sprite pane right after clicking Paint: the cat is Sprite1 and the new empty sprite is Sprite2",
   "where": "Sprite pane under the stage",

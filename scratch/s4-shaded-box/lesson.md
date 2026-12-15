@@ -74,7 +74,8 @@ Planks | Line tool (Shift = straight) · #6B4420 · lines across the front · Co
    @hint ![Right: the cat button under the stage, bottom right, makes a new sprite. Wrong: the cat button at the bottom left of the Costumes tab adds an empty costume3 to the cat](../../assets/scratch/shots/two-cat-buttons-right-and-wrong.png)
 3. A new sprite called **Sprite2** appears (the cat is already **Sprite1**), and the **Costumes** ![Costumes tab](../../assets/scratch/icon-tab-costumes.png) tab opens with an empty canvas. **Got costume3 under the cat instead?** You used the other cat button, at the bottom left of the Costumes tab. Click the trash can on **costume3**, then do step 2 again with the button under the stage.
    ![The sprite pane after clicking Paint: Sprite1 is the cat, and the new empty Sprite2 is beside it](../../assets/scratch/shots/sprite-pane-sprite2-added.png)
-4. In the sprite pane, click the **Sprite** ![Sprite name](../../assets/scratch/icon-sprite-name.png) name box, type `Crate` and press **Enter**.
+4. In the sprite pane, click the **Sprite** ![Sprite name](../../assets/scratch/icon-sprite-name.png) name box, type `Crate` and press **Enter**. The name under the new sprite changes too.
+   ![The sprite pane with Crate typed in the Sprite name box, and Crate under the new empty sprite beside the cat](../../assets/scratch/shots/sprite-pane-crate-named.png)
 5. Under the canvas, check the button says **Convert to Bitmap** ![Convert to Bitmap](../../assets/scratch/icon-paint-convert-to-bitmap.png). That means you're in vector mode. Leave it.
 
 - [ ] A sprite called **Crate** with an empty canvas
