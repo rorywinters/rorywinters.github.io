@@ -3,9 +3,10 @@ title: Meet Scratch and Move the Cat
 program: Scratch
 foldintro: yes
 status: approved
+video: https://youtu.be/aixkGM5Jo7I
 blurb: Your first time in Scratch. Find your way around the editor, snap blocks together, move the cat with the arrow keys, and save your project. About 25 minutes.
 ---
-You open Scratch, learn where everything is, and make the cat move around the stage with the arrow keys. This is the first step toward the fake-3D driving game you'll build by Lesson 9. These steps are for Scratch 3 in a web browser at [scratch.mit.edu](https://scratch.mit.edu).
+You open Scratch, learn where everything is, and make the cat move around the stage with the arrow keys. This is the first step toward the fake-3D driving game you'll build by Lesson 9. These steps are for Scratch 3 in a web browser at [scratch.mit.edu](https://scratch.mit.edu). Parts 2 and 3 have a ▶ link that jumps the video to that step.
 
 **The Scratch series:** 0 Meet Scratch (this lesson) · [1 Smooth moves](../s2-forever-and-if/) · [2 Walk animation](../s3-walk-animation/) · [3 Draw a shaded box](../s4-shaded-box/) · [4 Far away looks small](../s5-far-looks-small/) · [5 Who's in front?](../s6-who-is-in-front/) · [6 The road comes to you](../s7-road-comes-to-you/) · [7 Dodge the barrels](../s8-dodge-the-barrels/) · [8 Score and speed](../s9-score-and-speed/) · [9 Title screen and game over](../s10-title-and-game-over/)
 
@@ -61,10 +62,10 @@ This lesson has no amber or red settings.
 Part 1 · Open Scratch
 1 · New project | scratch.mit.edu → Create | Title box: my-first-scratch
 Part 2 · Look around
-2 · Tour | Categories · palette · code area · stage | Click move 10 steps → cat moves
+2 · Tour | Categories · palette · code area · stage | Click move 10 steps → cat moves | [▶ 0:00](https://youtu.be/aixkGM5Jo7I?t=0)
 Part 3 · Arrow keys
-3A · Right | when right arrow key pressed | change x by 10
-3B · Other three | left: change x by −10 · up: change y by 10 · down: change y by −10
+3A · Right | when right arrow key pressed | change x by 10 | [▶ 0:37](https://youtu.be/aixkGM5Jo7I?t=37)
+3B · Other three | left: change x by −10 · up: change y by 10 · down: change y by −10 | [▶ 1:09](https://youtu.be/aixkGM5Jo7I?t=69)
 3C · Start spot | when green flag clicked | go to x: 0 y: 0
 Part 4 · Save
 4 · Save | File → Save to your computer | my-first-scratch.sb3 · reopen with Load from your computer
@@ -84,6 +85,8 @@ Say hi | when space key pressed | say Hello! for 2 seconds
 - [ ] The title box says **my-first-scratch**
 
 ## Part 2 · Look around
+
+[▶ Watch this part (0:00)](https://youtu.be/aixkGM5Jo7I?t=0)
 
 1. Find each thing in the **Where things are** table above.
 2. Click the blue **Motion** ![Motion](../../assets/scratch/icon-cat-motion.png) circle in the block categories. The palette shows blue blocks.
@@ -108,6 +111,8 @@ The stage is 480 steps wide and 360 high. The middle is **x 0, y 0**.
 
 ### 3A · The right arrow
 
+[▶ Watch this part (0:37)](https://youtu.be/aixkGM5Jo7I?t=37)
+
 | Script | Blocks, top to bottom |
 | --- | --- |
 | Right | **when [right arrow] key pressed** ![when (space) key pressed](../../assets/scratch/icon-block-when-key-pressed.png) (Events) → **change x by (10)** ![change x by (10)](../../assets/scratch/icon-block-change-x.png) (Motion) |
@@ -126,6 +131,8 @@ change x by 10
 5. Press the **right arrow** key on the keyboard. The cat moves right, and the script glows yellow while it runs. The glow means that script is running, not that something is wrong.
 
 ### 3B · The other three arrows
+
+[▶ Watch this part (1:09)](https://youtu.be/aixkGM5Jo7I?t=69) · up and down at [▶ 2:06](https://youtu.be/aixkGM5Jo7I?t=126)
 
 | Key | Block under it | Type this number |
 | --- | --- | --- |
@@ -214,3 +221,14 @@ Press **space** ![Key dropdown (space)](../../assets/scratch/icon-dropdown-key.p
 | The up arrow moves the cat sideways | That script still has **change x**. Swap it for **change y**. |
 | You deleted a block by mistake | Right-click an empty part of the code area and choose **Undo**. |
 | The saved file isn't in your folder | Look in **Downloads**. Move it to your class folder. |
+
+## Video chapters
+
+```
+0:00 Scratch 3 and the block categories
+0:37 Move the cat with the space bar
+1:01 Left and right arrow keys
+1:48 Zoom in on the cat
+2:06 Up and down arrow keys
+2:49 Wrap-up: try WASD keys
+```
