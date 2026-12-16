@@ -163,6 +163,8 @@ change y by -10
 
 ### 3C · A starting spot
 
+[▶ Watch this part (Scratch Lesson 1 video, 1:21)](https://youtu.be/6JDcW1XM36w?t=81)
+
 | Script | Blocks |
 | --- | --- |
 | Start | **when green flag clicked** ![when green flag clicked](../../assets/scratch/icon-block-when-flag-clicked.png) (Events) → **go to x: (0) y: (0)** ![go to x: () y: ()](../../assets/scratch/icon-block-go-to-xy.png) (Motion) |

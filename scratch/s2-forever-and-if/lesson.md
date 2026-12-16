@@ -3,9 +3,10 @@ title: Smooth Moves with Forever and If
 program: Scratch
 foldintro: yes
 status: approved
+video: https://youtu.be/6JDcW1XM36w
 blurb: Swap the jerky key scripts for one smooth game loop with forever and if blocks, the way real games check the keys every frame, and keep the cat on the stage. About 25 minutes.
 ---
-In Lesson 0 the cat jerked and paused when you held a key down. Now you build one **game loop** that checks the keys over and over, so the cat glides smoothly, and you stop it from walking off the edge. Every game engine, Unreal and Godot included, runs a loop like this. These steps are for Scratch 3 at [scratch.mit.edu](https://scratch.mit.edu).
+In Lesson 0 the cat jerked and paused when you held a key down. Now you build one **game loop** that checks the keys over and over, so the cat glides smoothly, and you stop it from walking off the edge. Every game engine, Unreal and Godot included, runs a loop like this. These steps are for Scratch 3 at [scratch.mit.edu](https://scratch.mit.edu). Each part from Part 2 on has a ▶ link that jumps the video to that step.
 
 **The Scratch series:** [0 Meet Scratch](../s1-meet-scratch/) · 1 Smooth moves (this lesson) · [2 Walk animation](../s3-walk-animation/) · [3 Draw a shaded box](../s4-shaded-box/) · [4 Far away looks small](../s5-far-looks-small/) · [5 Who's in front?](../s6-who-is-in-front/) · [6 The road comes to you](../s7-road-comes-to-you/) · [7 Dodge the barrels](../s8-dodge-the-barrels/) · [8 Score and speed](../s9-score-and-speed/) · [9 Title screen and game over](../s10-title-and-game-over/)
 
@@ -49,15 +50,15 @@ Same places as in [Lesson 0](../s1-meet-scratch/). **Control** ![Control](../../
 Part 1 · Open and save a copy
 1 · Open | File → Load from your computer → my-first-scratch.sb3 | Title: smooth-moves
 Part 2 · Build the game loop
-2A · Clear out | Drag the 4 arrow scripts to the palette | Keep when green flag clicked
-2B · Loop | go to x: 0 y: 0 → forever
-2C · Four ifs | if key right arrow pressed? → change x by 5 | left −5 · up y 5 · down y −5
-2D · Optional: W A S D keys | d: x 10 · a: x −10 | w: y 10 · s: y −10
+2A · Clear out | Drag the 4 arrow scripts to the palette | Keep when green flag clicked | [▶ 0:53](https://youtu.be/6JDcW1XM36w?t=53)
+2B · Loop | go to x: 0 y: 0 → forever | [▶ 1:21](https://youtu.be/6JDcW1XM36w?t=81)
+2C · Four ifs | if key right arrow pressed? → change x by 5 | left −5 · up y 5 · down y −5 | [▶ 1:49](https://youtu.be/6JDcW1XM36w?t=109)
+2D · Optional: W A S D keys | d: x 10 · a: x −10 | w: y 10 · s: y −10 | [▶ 4:54](https://youtu.be/6JDcW1XM36w?t=294)
 Part 3 · Stay on the stage
-3 · Edges | Each edge if goes right under its arrow if | right: x > 220 → set x to 220 · left: x < −220 → set x to −220 | Your turn: up: y > 160 → 160 · down: y < −160 → −160
+3 · Edges | Each edge if goes right under its arrow if | right: x > 220 → set x to 220 · left: x < −220 → set x to −220 | Your turn: up: y > 160 → 160 · down: y < −160 → −160 | [▶ 5:46](https://youtu.be/6JDcW1XM36w?t=346)
 Part 4 · Bounce or Screen Wrap
-4A · Bounce | set x to 200 / −200 | set y to 150 / −150
-4B · Screen Wrap or Infinity Movement | Try different set x / set y numbers | Code Hint has the answer
+4A · Bounce | set x to 200 / −200 | set y to 150 / −150 | [▶ 12:49](https://youtu.be/6JDcW1XM36w?t=769)
+4B · Screen Wrap or Infinity Movement | Try different set x / set y numbers | Code Hint has the answer | [▶ 11:46](https://youtu.be/6JDcW1XM36w?t=706)
 ```
 
 ## Part 1 · Open and save a copy
@@ -73,11 +74,15 @@ Part 4 · Bounce or Screen Wrap
 
 ### 2A · Clear out the old key scripts
 
+[▶ Watch this part (0:53)](https://youtu.be/6JDcW1XM36w?t=53)
+
 1. Hold the right arrow key down. The cat moves once, pauses, then keeps going. That pause is your keyboard's repeat delay. It feels bad in a game.
 2. Drag each of the four **when [ ] key pressed** ![when (space) key pressed](../../assets/scratch/icon-block-when-key-pressed.png) scripts back onto the block palette. They disappear.
 3. Keep the **when green flag clicked → go to x: 0 y: 0** script.
 
 ### 2B · Add the loop
+
+[▶ Watch this part (1:21)](https://youtu.be/6JDcW1XM36w?t=81)
 
 | Script | Blocks, top to bottom |
 | --- | --- |
@@ -87,6 +92,8 @@ Part 4 · Bounce or Screen Wrap
    ![The game loop so far: when green flag clicked, go to x: 0 y: 0, then an empty forever](../../assets/scratch/shots/flag-goto-forever.png)
 
 ### 2C · Four if blocks inside the loop
+
+[▶ Watch this part (1:49)](https://youtu.be/6JDcW1XM36w?t=109) · up and down at [▶ 3:19](https://youtu.be/6JDcW1XM36w?t=199)
 
 | if … then | Condition (Sensing) | Block inside (Motion) |
 | --- | --- | --- |
@@ -126,6 +133,8 @@ forever
 ```
 
 ### 2D · Optional: use the W A S D keys
+
+[▶ Watch this part (4:54)](https://youtu.be/6JDcW1XM36w?t=294)
 
 > **Either way is fine.** You can use the arrow keys or **W A S D**. Pick the one you like. The rest of the lesson works with both.
 
@@ -169,6 +178,8 @@ forever
 
 ### 3A · Left and right edges
 
+[▶ Watch this part (5:46)](https://youtu.be/6JDcW1XM36w?t=346)
+
 Each edge check goes right under the arrow that walks the cat toward that edge, so each direction and its stop sit together.
 
 | New if … then | Goes right under | Condition (Operators + Motion) | Block inside |
@@ -186,6 +197,8 @@ Each edge check goes right under the arrow that walks the cat toward that edge, 
 7. Click the green flag and hold the right arrow, then the left arrow. The cat stops at each edge instead of walking off.
 
 ### 3B · Your turn: top and bottom edges
+
+[▶ Watch this part (9:14)](https://youtu.be/6JDcW1XM36w?t=554)
 
 Do the same for the top and bottom edges on your own. Use **y position** ![y position](../../assets/scratch/icon-block-y-position.png) (bottom of the Motion palette) and **set y to** ![set y to (0)](../../assets/scratch/icon-block-set-y.png). The stage is shorter than it is wide, so use `160` for the top and `-160` for the bottom.
 
@@ -235,6 +248,8 @@ Optional. Try one or both. Save a copy first (**File → Save to your computer**
 
 ### 4A · Bounce
 
+[▶ Watch this part (12:49)](https://youtu.be/6JDcW1XM36w?t=769)
+
 Change the number in each **set** block so the cat is pushed back a few steps when it goes past the edge:
 
 | if … then | Block inside |
@@ -275,6 +290,8 @@ forever
 ```
 
 ### 4B · Screen Wrap or Infinity Movement
+
+[▶ Watch this part (11:46)](https://youtu.be/6JDcW1XM36w?t=706)
 
 Can you make the cat walk off one side and come back on the other side, like Pac-Man? Then it can keep walking the same way forever. That is why it's also called infinity movement.
 
@@ -318,3 +335,19 @@ forever
 | One arrow goes the wrong way | Check the number: right and up are positive, left and down are negative. |
 | The cat goes through the edge | Check **>** for 220 / 160 and **<** for −220 / −160, and that the ifs are inside **forever** ![forever](../../assets/scratch/icon-block-forever.png). |
 | The cat is too fast or slow | Change the 5s to 3 (slower) or 8 (faster). Keep all four the same. |
+
+## Video chapters
+
+```
+0:00 Recap of Lesson 0
+0:38 Zoom, pan and deleting blocks
+1:21 Green flag: go to the middle
+1:49 Forever loop and if-then
+2:37 Left and right arrow keys
+3:19 Up and down arrow keys
+4:54 WASD keys
+5:46 Stop at the left and right edges
+9:14 Stop at the top and bottom
+11:46 Wrap around the screen
+12:49 Bounce at the edge
+```
