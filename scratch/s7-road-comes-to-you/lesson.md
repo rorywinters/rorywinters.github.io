@@ -1,6 +1,9 @@
 ---
 title: The Road Comes to You
 program: Scratch
+demo: ../demos/barrel-run/
+demothumb: ../demos/barrel-run/thumb.png
+demotext: Where this game ends up after Lesson 9: a car, barrels, a score and a road that keeps getting faster. Try it on a laptop or a phone. It is a demo made with plain JavaScript; your version is made in Scratch, starting today.
 foldintro: yes
 blurb: Start a fake-3D driving game. Paint a road that narrows to the horizon, then use clones to send white stripes rushing toward you, speeding up and growing as they get closer. About 35 minutes.
 ---

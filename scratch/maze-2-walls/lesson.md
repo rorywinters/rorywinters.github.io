@@ -1,6 +1,7 @@
 ---
 title: Walls That Stop You
 program: Scratch
+demolink: ../demos/maze-game/
 foldintro: yes
 blurb: Make the maze walls solid. After each step the player checks if it is touching the wall colour, and if it is, it steps straight back. About 25 minutes.
 ---

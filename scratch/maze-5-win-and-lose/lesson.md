@@ -1,6 +1,7 @@
 ---
 title: Win and Lose Screens
 program: Scratch
+demolink: ../demos/maze-game/
 foldintro: yes
 blurb: Finish the Maze Game. Reaching the green square broadcasts "you win", running out of lives broadcasts "game over", and the Stage switches to the right screen while every sprite hides. About 30 minutes.
 ---

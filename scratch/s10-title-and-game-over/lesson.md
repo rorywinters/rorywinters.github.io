@@ -1,6 +1,7 @@
 ---
 title: Title Screen and Game Over
 program: Scratch
+demolink: ../demos/barrel-run/
 foldintro: yes
 blurb: Finish Barrel Run with a title screen, a start message that sets off the game, and a game-over screen that shows your score. Then see how every Scratch trick you used maps onto real 3D engines. About 35 minutes.
 ---

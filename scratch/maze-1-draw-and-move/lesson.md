@@ -1,6 +1,9 @@
 ---
 title: Draw a Maze and Move the Player
 program: Scratch
+demo: ../demos/maze-game/
+demothumb: ../demos/maze-game/thumb.png
+demotext: Where this game ends up after Lesson 14: solid walls, coins, enemies, lives and a win screen. Try it on a laptop or a phone. It is a demo made with plain JavaScript; your version is made in Scratch, starting today.
 foldintro: yes
 blurb: Paint a maze backdrop with blue walls and a green goal, paint a small round player, and drive it with a smooth arrow-key game loop. First lesson of the Maze Game. About 30 minutes.
 ---

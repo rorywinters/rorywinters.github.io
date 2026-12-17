@@ -1,6 +1,7 @@
 ---
 title: Enemies and Lives
 program: Scratch
+demolink: ../demos/maze-game/
 foldintro: yes
 blurb: Paint a red enemy that patrols a corridor with two glide blocks, add a Lives variable, and send the player back to the start with one life less when an enemy catches it. About 30 minutes.
 ---

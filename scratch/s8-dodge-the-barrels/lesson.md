@@ -1,6 +1,7 @@
 ---
 title: Dodge the Barrels
 program: Scratch
+demolink: ../demos/barrel-run/
 foldintro: yes
 blurb: Draw a car seen from behind and steer it with the arrow keys, then spawn orange barrels in three lanes that spread apart as they come toward you. Hit one and the game stops. About 40 minutes.
 ---

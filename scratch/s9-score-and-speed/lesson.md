@@ -1,6 +1,7 @@
 ---
 title: Score and Speed
 program: Scratch
+demolink: ../demos/barrel-run/
 foldintro: yes
 blurb: Add a Score that goes up for every barrel you dodge and a Speed that slowly climbs, so the road, stripes and barrels all get faster the longer you survive. About 30 minutes.
 ---

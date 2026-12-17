@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" href="/favicon.ico?v=3d" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png?v=3d">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png?v=3d">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maze Game · Play the finished game · 3D Game Design</title>
+<style>
+:root { --ink:#1d2330; --quiet:#5b6475; --line:#d9dee7; --bg:#f6f7f9; --blue:#2f6fdb; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+.wrap { max-width: 960px; margin: 0 auto; padding: 16px 20px 48px; }
+a { color: #1f5fc4; }
+.crumb { font-size: 14px; color: var(--quiet); }
+h1 { font-size: 26px; margin: 4px 0 2px; }
+.sub { color: var(--quiet); margin: 0 0 10px; }
+.demo-note { margin: 0 0 12px; padding: 8px 12px; border-left: 4px solid var(--blue); background: #ecf2fd; border-radius: 0 8px 8px 0; font-size: 15px; }
+#stage { display: flex; flex-direction: column; align-items: center; justify-content: center; background: #1d2330; border-radius: 12px; padding: 0; overflow: hidden; }
+#stage:fullscreen { border-radius: 0; background: #000; }
+#game { display: block; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; outline: none; }
+#turn { margin: 6px 0 0; font-size: 14px; color: var(--quiet); text-align: center; }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; justify-content: center; }
+.bar button { font: inherit; font-weight: 700; padding: 10px 18px; border-radius: 10px; border: 0; cursor: pointer; background: #e3e8f0; color: var(--ink); min-height: 44px; }
+.bar button#restart { background: var(--blue); color: #fff; box-shadow: 0 3px 0 #1d4ea3; }
+.bar button[aria-pressed="true"] { background: #1e7a34; color: #fff; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 700px) { .cols { grid-template-columns: 1fr; } .wrap { padding: 10px 8px 40px; } h1 { font-size: 22px; } #stage { border-radius: 8px; } }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }
+.card h2 { font-size: 17px; margin: 0 0 6px; }
+.card table { border-collapse: collapse; width: 100%; font-size: 15px; }
+.card td, .card th { border-top: 1px solid var(--line); padding: 5px 6px; text-align: left; vertical-align: top; }
+.card th { width: 34%; color: var(--quiet); font-weight: 600; }
+.card ul { margin: 0; padding-left: 20px; }
+footer { margin-top: 24px; font-size: 14px; color: var(--quiet); }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="crumb"><a href="../../../">Lessons</a> › <a href="../../">Scratch</a> › <a href="../">Play the finished games</a></div>
+  <h1>Maze Game: play the finished game</h1>
+  <p class="sub">The maze game you finish at the end of Lesson 14: solid walls, 5 coins, 2 enemies, 3 lives, and win and lose screens.</p>
+</header>
+<p class="demo-note"><b>This is a demo of what you'll build</b> — made with plain JavaScript; your version is made in Scratch, with blocks. You paint your own maze, so yours will look different.</p>
+<div id="stage"><canvas id="game" tabindex="0" aria-label="Maze Game game"></canvas></div>
+<p id="turn" hidden>Tip: turn your phone sideways for a bigger game.</p>
+<div class="bar"><button type="button" id="restart">↻ Restart</button><button type="button" id="sound" aria-pressed="false">Sound: off</button><button type="button" id="full">Full screen</button></div>
+<div class="cols">
+<section class="card"><h2>How to play</h2><table><tr><th>Keyboard</th><td>Arrow keys or W A S D</td></tr><tr><th>Phone or mouse</th><td>Hold where you want to go. The ball heads that way and slides along the walls</td></tr><tr><th>Goal</th><td>Collect the 5 coins, then reach the green square</td></tr><tr><th>Lives</th><td>3. A red enemy sends you back to the start</td></tr></table></section>
+<section class="card"><h2>Build it in Scratch</h2><ul><li><a href="../../maze-1-draw-and-move/">Lesson 10: Draw a Maze and Move the Player</a></li><li><a href="../../maze-2-walls/">Lesson 11: Walls That Stop You</a></li><li><a href="../../maze-3-coins-and-points/">Lesson 12: Coins and Points</a></li><li><a href="../../maze-4-enemies-and-lives/">Lesson 13: Enemies and Lives</a></li><li><a href="../../maze-5-win-and-lose/">Lesson 14: Win and Lose Screens</a></li></ul></section>
+</div>
+<footer>Winters Innovative Solutions · Same moves, coins and lives as the lessons · <a href="../">Both Scratch games</a></footer>
+</div>
+<script src="../kit.js?v=20261217a"></script>
+<script>
+// Maze Game: the finished game at the end of Scratch Lesson 14. Same moves, coins and lives as the lessons, in a maze of our own.
+(function () {
+  // Scratch's stage: x -240 to 240, y -180 to 180 (up is +), and 30 steps a second.
+  var TICK = 1 / 30, acc = 0;
+  function X(x) { return x + 240; }
+  function box(c, label, value, x, y) {   // a variable box like the ones on Scratch's stage
+    c.font = 'bold 12px Arial, Helvetica, sans-serif';
+    var w = c.measureText(label).width, v = Math.max(34, c.measureText(String(value)).width + 14);
+    c.fillStyle = '#e6f0ff'; K.roundRect(x, y, w + v + 20, 22, 4); c.fill(); c.strokeStyle = '#c4ccd9'; c.lineWidth = 1; c.stroke();
+    K.text(label, x + 8, y + 5, 12, '#575e75', 'left', { bold: true });
+    c.fillStyle = '#ff8c1a'; K.roundRect(x + w + 14, y + 3, v, 16, 4); c.fill();
+    K.text(String(value), x + w + 14 + v / 2, y + 5, 12, '#fff', 'center', { bold: true });
+    return x + w + v + 26;
+  }
+  function Y(y) { return 210 - y; }         // 30 px strip on top for the variable boxes, so they never cover a path
+  // Cells are 50 steps apart from (-200, -150). [column, row, 'r' = wall on its right, 't' = wall on top]
+  var WALLS = [[0,0,"t"],[0,2,"r"],[0,3,"r"],[0,4,"t"],[0,6,"r"],[1,0,"t"],[1,1,"r"],[1,2,"t"],[1,3,"t"],[1,4,"t"],[2,2,"r"],[2,4,"r"],[2,4,"t"],[3,1,"r"],[3,2,"r"],[3,2,"t"],[3,4,"t"],[3,5,"t"],[4,0,"t"],[4,3,"r"],[4,3,"t"],[4,4,"t"],[5,0,"t"],[5,2,"t"],[5,4,"t"],[5,5,"r"],[5,5,"t"],[6,0,"t"],[6,3,"t"],[6,4,"r"],[6,6,"r"],[7,0,"t"],[7,4,"t"],[7,5,"r"],[8,3,"t"]];
+  function cx(c) { return -200 + 50 * c; } function cy(r) { return -150 + 50 * r; }
+  var RECTS = WALLS.map(function (w) {
+    var x = cx(w[0]), y = cy(w[1]);
+    return w[2] === 'r' ? [x + 21, y - 29, x + 29, y + 29] : [x - 29, y + 21, x + 29, y + 29];
+  }).concat([[-240, -180, -221, 180], [221, -180, 240, 180], [-240, -180, 240, -171], [-240, 171, 240, 180]]);
+  var COINS = [[0,6],[1,3],[3,2],[5,5],[7,0]];
+  var ENEMIES = [[7, 1, 7, 4], [8, 0, 8, 3]];                      // [from column, row, to column, row], 2 seconds each way
+  var R = 9, s, screen = 'start', t = 0;
+  function reset() { s = { x: -200, y: -150, lives: 3, score: 0, got: {}, time: 0, hold: 0 }; acc = 0; }
+  function wall(x, y) {                      // touching color (blue)?
+    return RECTS.some(function (q) { var dx = x - K.clamp(x, q[0], q[2]), dy = y - K.clamp(y, q[1], q[3]); return dx * dx + dy * dy < R * R; });
+  }
+  function enemy(e, time) {                  // forever: glide 2 secs to B, glide 2 secs to A
+    var p = (time % 4) / 2; p = p > 1 ? 2 - p : p;
+    return { x: cx(e[0]) + (cx(e[2]) - cx(e[0])) * p, y: cy(e[1]) + (cy(e[3]) - cy(e[1])) * p };
+  }
+  function move(dx, dy) { if (wall(s.x + dx, s.y + dy)) return; s.x += dx; s.y += dy; }   // change by 10, change back if touching blue
+  function step() {
+    s.time += TICK;
+    if (s.hold > 0) { s.hold -= TICK; }
+    else {
+      var l = K.down('left'), r = K.down('right'), u = K.down('up'), d = K.down('down');
+      K.pointers().forEach(function (p) {    // hold a finger or the mouse where you want to go
+        var dx = p.x - X(s.x), dy = p.y - Y(s.y);
+        if (dx > 8) r = true; if (dx < -8) l = true; if (dy < -8) u = true; if (dy > 8) d = true;
+      });
+      if (r) move(10, 0); if (l) move(-10, 0); if (u) move(0, 10); if (d) move(0, -10);
+    }
+    COINS.forEach(function (q, i) { if (!s.got[i] && Math.hypot(cx(q[0]) - s.x, cy(q[1]) - s.y) < R + 7) { s.got[i] = true; s.score++; K.sfx.coin(); } });
+    var caught = ENEMIES.some(function (e) { var p = enemy(e, s.time); var dx = s.x - K.clamp(s.x, p.x - 9, p.x + 9), dy = s.y - K.clamp(s.y, p.y - 9, p.y + 9); return dx * dx + dy * dy < R * R; });
+    if (caught) { s.lives--; K.sfx.hurt(); s.x = -200; s.y = -150; s.hold = 1; if (s.lives < 1) { screen = 'lose'; t = 0; } return; }
+    if (s.x + R > 191 && s.y + R > 141) { screen = 'win'; t = 0; K.sfx.win(); }              // touching color (green)?
+  }
+  function update(dt) {
+    t += dt;
+    if (screen === 'start') { if (K.action() || K.hit('left') || K.hit('right') || K.hit('down')) { screen = 'play'; } return; }
+    if (screen !== 'play') { if (K.action() && t > 0.8) { reset(); screen = 'play'; } return; }
+    acc += dt; while (acc >= TICK && screen === 'play') { acc -= TICK; step(); }
+  }
+  function draw(c) {
+    c.fillStyle = '#1d2330'; c.fillRect(0, 0, 480, 30);
+    c.fillStyle = '#fff'; c.fillRect(0, 30, 480, 360);
+    var n = box(c, 'Score', s.score, 8, 4); box(c, 'Lives', s.lives, n, 4);
+    K.text('5 coins, then the green square', 472, 8, 13, '#cfd6e4', 'right');
+    if (screen === 'win' || screen === 'lose') {
+      var w = screen === 'win';
+      K.text(w ? 'YOU WIN!' : 'GAME OVER', 240, 150, 58, w ? '#20c040' : '#e02020', 'center', { bold: true });
+      K.text(w ? (s.score === 5 ? 'All 5 coins!' : s.score + ' of 5 coins. Can you get them all?') : 'The enemies caught you 3 times.', 240, 226, 18, '#1d2330', 'center');
+      K.text('Press space or tap to play again', 240, 256, 16, '#5b6475', 'center');
+      return;
+    }
+    c.fillStyle = '#20c040'; c.fillRect(X(191), Y(169), 28, 28);
+    c.fillStyle = '#2060ff'; RECTS.forEach(function (q) { c.fillRect(X(q[0]), Y(q[3]), q[2] - q[0], q[3] - q[1]); });
+    c.fillStyle = '#ff6a00'; COINS.forEach(function (q, i) { if (!s.got[i]) { c.beginPath(); c.arc(X(cx(q[0])), Y(cy(q[1])), 7, 0, 7); c.fill(); } });
+    c.fillStyle = '#e02020'; ENEMIES.forEach(function (e) { var p = enemy(e, s.time); c.fillRect(X(p.x) - 9, Y(p.y) - 9, 18, 18); });
+    c.fillStyle = '#ffd400'; c.strokeStyle = '#8a6d00'; c.lineWidth = 1; c.beginPath(); c.arc(X(s.x), Y(s.y), R, 0, 7); c.fill(); c.stroke();
+    if (screen === 'start') K.panel(['Maze Game', 'Collect the 5 orange coins.', 'Stay away from the red squares.', 'Finish on the green square.', 'Press space or tap to start'], { lh: 26, big: 34, w: 360 });
+  }
+  K.start({ w: 480, h: 390, images: {}, init: function () { reset(); screen = 'start'; }, restart: function () { reset(); screen = 'start'; t = 0; }, update: update, draw: draw });
+  window.demo = function () { return { screen: screen, x: s.x, y: s.y, score: s.score, lives: s.lives, time: s.time }; };
+  window.demoMaze = { wall: wall, enemy: enemy, ENEMIES: ENEMIES, COINS: COINS, cx: cx, cy: cy };
+})();
+</script>
+<script src="/assets/newversion.js" defer></script>
+<script src="/assets/nav.js?v=5" defer></script>
+</body>
+</html>

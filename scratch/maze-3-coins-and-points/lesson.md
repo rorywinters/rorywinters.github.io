@@ -1,6 +1,7 @@
 ---
 title: Coins and Points
 program: Scratch
+demolink: ../demos/maze-game/
 foldintro: yes
 blurb: Paint a coin that waits until the player touches it, adds 1 to a Score variable, pops and hides. Duplicate it around the maze. About 25 minutes.
 ---
