@@ -57,7 +57,7 @@ Part 1 · Paint the horizon
 1 · Backdrop | Stage pane → Backdrops tab | Sky #8FD3F5 (56, 42, 96) top third · grass #5AB04A (31, 58, 69) the rest | name it Sky & Grass
 Part 2 · Walk the Cat on the Grass
 2A · Arrows | Same loop as Lesson 1: flag → go to x 0 y 0 → forever | 4 arrow ifs: change x ±10 · change y ±10
-2B · Start | go to x, y: any spot on the grass (here 0, −100) | Optional: add your walk cycle or screen wrap
+2B · Start | go to x, y: any spot on the grass (here 0, −100)
 2C · Stay out of the sky | under the up if: if y > 60 → set y to 60 (match your horizon)
 Part 3 · Shrink with distance
 3 · Size | inside forever: set size to (80 − (y position ÷ 2)) | horizon 50% · start 130%
@@ -138,8 +138,6 @@ if <key (up arrow) pressed?> then
 if <(y position) > 60> then
     set y to 60
 ```
-
-**Want more?** Bring in anything you made before: facing left and right or moving legs from [Lesson 2](../s3-walk-animation/), or the left and right screen wrap from [Lesson 1](../s2-forever-and-if/). It's up to you. Everything after this works with the simple cat.
 
 - [ ] The cat walks in all four directions and stops at the horizon
 - [ ] The green flag puts the cat on the starting spot you picked

@@ -4,7 +4,7 @@
     "date": "Dec 17",
     "title": "Scratch Lessons 2, 7, 10 and 11: rebuilt movement loops use the default 10 and -10. Lesson 2 has three new code pictures",
     "url": "/scratch/s3-walk-animation/",
-    "note": "Lesson 2: check the Code Hints in 1B, 2B and Part 3. Lesson 7, Part 1B: does the car steer well at 10? Lessons 10 and 11: drive the maze at 10 and check the walls still stop the player. The Projectiles extra now moves the shot 15 steps, so it stays ahead of the player."
+    "note": "Lesson 2: check the Code Hints in 1B, 2B and Part 3. Lesson 7, Part 1B: does the car steer well at 10? The Projectiles extra now moves the shot 15 steps, so it stays ahead of the player."
   },
   {
     "id": "scratch-2-footsteps-one-dec17",
@@ -25,7 +25,7 @@
     "date": "Dec 17",
     "title": "Scratch Lesson 5: both Code Hints show only the new blocks. The ready-made depth-world-2.sb3 matches the new Lesson 4",
     "url": "/scratch/s6-who-is-in-front/",
-    "note": "Open the Code Hints in Part 3 and the Extra. Please open the ready-made depth-world-2.sb3 in Scratch once."
+    "note": "Open the Code Hints in Part 3 and the Extra."
   },
   {
     "id": "scratch-2-all-around-legs-dec17",
