@@ -98,11 +98,11 @@ Before 5.3 each fix meant Mode → Edit Mode, fix, then Mode → Draw Mode again
 
 ### 3A · Copy an eye
 
-1. Choose the eye you like less. Press and hold the **top button** in the toolbar, pick **Select Circle** ![Select Circle: an arrow in a dashed circle](../../assets/blender5.3/icon-tool-select-circle.png). Click right on that eye's line. The whole eye gets the orange line.
+1. Choose the eye you like less. Press and hold the **top button** in the toolbar, pick **Select Circle** ![Select Circle: an arrow in a dashed circle](../../assets/blender5.3/icon-tool-select-circle.png). Touch any part of that eye's line with the white circle and click once. The circle doesn't have to cover the eye: touching the line selects all of it, and the orange line shows.
    ![Select tools list | The list that opens when you hold the top toolbar button: Tweak, Select Lasso, Select Box, Select Circle](../../assets/blender5.3/shots/gp-draw-select-tools-list.png)
 2. Choose **Stroke → Delete → Strokes**. The eye is gone.
    ![Duplicate and Delete | The Stroke menu open at Transform: Move, Rotate and Scale at the top of the list, with Duplicate and Delete in the Stroke menu](../../assets/blender5.3/shots/gp-draw-stroke-menu-transform.png)
-3. Click on the good eye's line to select it.
+3. Touch the good eye's line with the circle and click once to select it.
 4. Choose **Stroke → Duplicate** (**Shortcut: Shift D**). Slide the copy to the empty spot and click to drop it. Now both eyes match.
    @hint ![Matching eyes | The face with two matching eyes: the good eye was copied to the other side](round-face-matching-eyes.png)
 
