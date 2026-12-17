@@ -66,11 +66,13 @@ Crash sound | Sounds tab → Choose a Sound → Crash Cymbal · play sound until
 
 ### 1A · Draw it from behind
 
-| Rectangle | Fill | Size and place |
-| --- | --- | --- |
-| Body | **#D93636** | about 80 wide × 40 tall, in the middle |
-| Back window | **#BDE7F7** | about 50 × 15, on top of the body |
-| Wheels (2) | **#222222** | about 15 × 15, under the left and right corners |
+Set the three sliders in Scratch's colour box to the numbers in the table. The little square shows the colour to aim for.
+
+| Rectangle | Color | Saturation | Brightness | Looks like | Size and place |
+| --- | --- | --- | --- | --- | --- |
+| Body | `0` | `75` | `85` | **#D93636** | about 80 wide × 40 tall, in the middle |
+| Back window | `55` | `23` | `97` | **#BDE7F7** | about 50 × 15, on top of the body |
+| Wheels (2) | `0` | `0` | `13` | **#222222** | about 15 × 15, under the left and right corners |
 
 1. Choose **File → Load from your computer** ![File menu](../../assets/scratch/icon-menu-file.png) and open **barrel-run.sb3** from your **Downloads** folder. Then click the project title box at the top of Scratch and change the name to `barrel-run-2` (click the grey box to copy it, then press **Ctrl+V** in the title box).
 2. **Choose a Sprite → Paint** ![Paint](../../assets/scratch/icon-sprite-menu-paint.png). Name the sprite `Car`. Draw the three parts from the table with the **Rectangle** ![Rectangle](../../assets/scratch/icon-paint-tool-rectangle.png) tool and no outline.
@@ -93,10 +95,10 @@ Crash sound | Sounds tab → Choose a Sound → Crash Cymbal · play sound until
 
 ## Part 2 · The barrel
 
-| Shape | Fill |
-| --- | --- |
-| Circle, about 30 across | **#F28C28** |
-| Thin rectangle across its middle | **#FFFFFF** |
+| Shape | Color | Saturation | Brightness | Looks like |
+| --- | --- | --- | --- | --- |
+| Circle, about 30 across | `8` | `83` | `95` | **#F28C28** |
+| Thin rectangle across its middle | `0` | `0` | `100` | **#FFFFFF** |
 
 1. **Choose a Sprite → Paint** ![Paint](../../assets/scratch/icon-sprite-menu-paint.png). Name it `Barrel`.
    ![Paint button | The cat button under the stage with its column of buttons open and the mouse on Paint, the paintbrush, second up from the cat](../../assets/scratch/shots/choose-sprite-menu-paint.png)
