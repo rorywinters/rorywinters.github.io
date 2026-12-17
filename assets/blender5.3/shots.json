@@ -2118,6 +2118,18 @@
   "used_in": []
  },
  {
+  "file": "shots/view-navigation-flip-view.png",
+  "label": "View menu open at Navigation, with Flip View highlighted",
+  "where": "3D Viewport header, View menu",
+  "shows": "Navigation submenu: Orbit, Roll Left/Right, Reset Roll, Flip View, Pan, Zoom, Fly and Walk Navigation, with their shortcuts",
+  "version": "Blender 5.3",
+  "added": "2026-12-17",
+  "label_from": "rory-chat",
+  "used_in": [
+   "blender5.3/s15-grease-pencil-edit-while-drawing/"
+  ]
+ },
+ {
   "file": "shots/viewport-denoise-dlss.png",
   "label": "Viewport Denoise set: Denoiser DLSS, Upscale Mode Balanced",
   "where": "",
