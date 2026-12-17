@@ -1,10 +1,17 @@
 [
   {
+    "id": "image-hint-label-dec17",
+    "date": "Dec 17",
+    "title": "Every lesson: the picture Hint button is now called Image Hint",
+    "url": "/scratch/s4-shaded-box/",
+    "note": "Look at Part 3A, steps 2 and 4. Code Hint keeps its name."
+  },
+  {
     "id": "scratch-3-stage-hints-dec17",
     "date": "Dec 17",
     "title": "Scratch Lesson 3: Hint pictures for every stage of building the box",
     "url": "/scratch/s4-shaded-box/",
-    "note": "Part 2 step 4 has your front square. New Hints: 3A steps 2 and 4, 3B step 2 (drawings until your screenshots arrive)."
+    "note": "Part 2 step 4 has your front square. New Image Hints: 3A steps 2 and 4, 3B step 2 (drawings until your screenshots arrive)."
   },
   {
     "id": "scratch-loops-10-dec17",
@@ -39,7 +46,7 @@
     "date": "Dec 17",
     "title": "Scratch Lesson 2 (Walk Animation), Part 4 All Around: screen wrap removed, and the legs now move for all four arrows with the nested or block (your new screenshot and Code Hint)",
     "url": "/scratch/s3-walk-animation/",
-    "note": "Open Part 4 and follow steps 6 to 12. Open the Hint on step 8, then the Code Hint: it should show one Copy button, not two. Step 2 now shows your all around block."
+    "note": "Open Part 4 and follow steps 6 to 12. Open the Image Hint on step 8, then the Code Hint: it should show one Copy button, not two. Step 2 now shows your all around block."
   },
   {
     "id": "scratch-zoom-tip-dec15",
