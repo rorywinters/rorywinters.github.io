@@ -755,6 +755,84 @@
   "used_in": []
  },
  {
+  "file": "shots/gp-draw-brush-color-panel.png",
+  "label": "Grease Pencil brush settings: Brush Asset, Color wheel and Palette",
+  "where": "Properties editor, Tool tab (top icon)",
+  "shows": "Pencil brush, Color set to Material, Mix Factor 1.000, Palette",
+  "version": "Blender 5.3.0",
+  "added": "2026-12-17",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/gp-draw-brush-shelf.png",
+  "label": "Grease Pencil brush shelf, All tab, Pencil picked",
+  "where": "Bottom of the 3D Viewport in Draw Mode",
+  "shows": "Airbrush, Ink Pen, Ink Pen Rough, Marker Bold, Marker Chisel, Pen, Pencil, Pencil Soft, Tint, Eraser Hard, Eraser Soft, Eraser Stroke, Fill",
+  "version": "Blender 5.3.0",
+  "added": "2026-12-17",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/gp-draw-mode-toolbar-labelled.png",
+  "label": "Grease Pencil Draw Mode toolbar with every tool named",
+  "where": "Left edge of the 3D Viewport",
+  "shows": "Names beside each tool",
+  "version": "Blender 5.3.0",
+  "added": "2026-12-17",
+  "label_from": "rory-chat",
+  "used_in": [
+   "blender5.3/s15-grease-pencil-edit-while-drawing/",
+   "blender5.3/s16-grease-pencil-carver/",
+   "blender5.3/s17-grease-pencil-multi-fill-gradient/"
+  ]
+ },
+ {
+  "file": "shots/gp-draw-mode-toolbar.png",
+  "label": "Grease Pencil Draw Mode toolbar, Draw tool picked",
+  "where": "Left edge of the 3D Viewport",
+  "shows": "Select Lasso, Cursor, Draw, Erase, Fill, Box, Trim, Carver, Eyedropper, Interpolate",
+  "version": "Blender 5.3.0",
+  "added": "2026-12-17",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/gp-draw-select-tools-list.png",
+  "label": "The select tools list, opened by holding the top toolbar button",
+  "where": "Toolbar, top button, in Grease Pencil Draw Mode",
+  "shows": "Tweak, Select Lasso, Select Box, Select Circle",
+  "version": "Blender 5.3.0",
+  "added": "2026-12-17",
+  "label_from": "rory-chat",
+  "used_in": [
+   "blender5.3/s15-grease-pencil-edit-while-drawing/"
+  ]
+ },
+ {
+  "file": "shots/gp-draw-stroke-fill-both-buttons.png",
+  "label": "The Stroke, Fill and Both shape buttons, named",
+  "where": "Tool settings bar, above the 3D Viewport",
+  "shows": "Stroke is picked",
+  "version": "Blender 5.3.0",
+  "added": "2026-12-17",
+  "label_from": "rory-chat",
+  "used_in": [
+   "blender5.3/s16-grease-pencil-carver/"
+  ]
+ },
+ {
+  "file": "shots/gp-draw-tool-settings-bar.png",
+  "label": "Grease Pencil tool settings bar for the Draw tool",
+  "where": "Above the 3D Viewport",
+  "shows": "Pencil, Solid Stroke, Size 0.06 m, Strength 1.000, shape Stroke, caps Round",
+  "version": "Blender 5.3.0",
+  "added": "2026-12-17",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
   "file": "shots/help-menu.png",
   "label": "Help menu: Manual, Support, Release Notes, Report a Bug (5.3)",
   "where": "",

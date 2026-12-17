@@ -47,7 +47,7 @@ for p in lessons:
 SKIP = {'Timeline', 'Create', 'New', 'Object Data Properties', 'Add', 'OK', 'Apply', 'Import'}  # Import: Unreal has two different Import buttons
 
 # Names that are also a box or field (Scale X, Location...): only add the tool icon when the line talks about the tool.
-NEEDS = {'Scale': 'tool', 'Rotate': 'tool', 'Move': 'tool', 'Transform': 'tool', 'Material': '+ Add'}
+NEEDS = {'Scale': 'tool', 'Rotate': 'tool', 'Move': 'tool', 'Transform': 'tool', 'Material': '+ Add', 'Draw': 'tool', 'Fill': 'tool'}
 
 def pick(folder, label, line=''):
     if label in SKIP: return None

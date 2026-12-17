@@ -52,11 +52,11 @@ This lesson has no amber or red settings.
 Part 1 · Draw a face
 1 · Draw | File → New → 2D Animation · Draw tool · circle head · 2 eyes · smile
 Part 2 · Fix it in Draw Mode
-2A · Select | Toolbar: Box or Lasso select · pick the smile
+2A · Select | Hold the top toolbar button → Select Box · pick the smile
 2B · Move | Stroke → Transform → Move / Rotate / Scale | back to the Draw tool and keep drawing
 Part 3 · Copy and check
 3A · Copy | Select an eye · Stroke → Duplicate · move it
-3B · Flip | View → Flip View (camera view) | check · flip back · save face_v1.blend
+3B · Flip | View → Navigation → Flip View (camera view) | check · flip back · save face_v1.blend
 Extra · Finished early? (optional)
 Hair | Draw 3 hairs · select all 3 · rotate them together
 ```
@@ -64,7 +64,8 @@ Hair | Draw 3 hairs · select all 3 · rotate them together
 ## Part 1 · Draw a face
 
 1. Choose **File → New → 2D Animation**. You are already in **Draw Mode**, looking through the camera at a blank page.
-2. Click the **Draw** tool (the pencil) in the toolbar. Drag with the mouse (or pen) to draw a big circle for the head.
+2. Click the **Draw** tool ![Draw tool: a pencil drawing a green line](../../assets/blender5.3/icon-tool-gp-draw.png) in the toolbar. Drag with the mouse (or pen) to draw a big circle for the head.
+   ![Draw Mode toolbar | The Draw Mode toolbar with each tool named: select tools, Cursor, Draw, Erase, Fill, Box, Trim, Carver, Eyedropper and Interpolate](../../assets/blender5.3/shots/gp-draw-mode-toolbar-labelled.png)
 3. Draw two small eyes and a smile.
 
 - [ ] A face with a head, two eyes and a smile
@@ -73,14 +74,15 @@ Hair | Draw 3 hairs · select all 3 · rotate them together
 
 ### 2A · Select a stroke
 
-1. In the toolbar, click the **Box** select tool (new in Draw Mode). You're still in Draw Mode.
+1. Press and hold the **top button** in the toolbar until a list opens, then pick **Select Box** ![Select Box: an arrow in a dashed square](../../assets/blender5.3/icon-tool-select-box-list.png). The small triangle in the button's corner means it holds more tools. You're still in Draw Mode.
+   ![Select tools list | The list that opens from the top toolbar button: Tweak, Select Lasso, Select Box, Select Circle](../../assets/blender5.3/shots/gp-draw-select-tools-list.png)
 2. Drag a box around the smile. It highlights.
 
 ### 2B · Move, rotate, scale
 
 1. Choose **Stroke → Transform → Move** and slide the smile a little higher. Click to drop it.
 2. Choose **Stroke → Transform → Rotate** and tilt it into a crooked grin. Click.
-3. Click the **Draw** tool and add a nose. You never left Draw Mode.
+3. Click the **Draw** tool ![Draw tool: a pencil drawing a green line](../../assets/blender5.3/icon-tool-gp-draw.png) and add a nose. You never left Draw Mode.
 
 Before 5.3 each fix meant Mode → Edit Mode, fix, then Mode → Draw Mode again.
 
@@ -90,13 +92,13 @@ Before 5.3 each fix meant Mode → Edit Mode, fix, then Mode → Draw Mode again
 
 ### 3A · Copy an eye
 
-1. With the **Lasso** select tool, circle one eye.
-2. Choose **Stroke → Duplicate** and move the copy. Delete the old eye if you like the new spot better with **Stroke → Delete**.
+1. Press and hold the **top button** in the toolbar, pick **Select Lasso** ![Select Lasso: an arrow in a dashed loop](../../assets/blender5.3/icon-tool-select-lasso.png) and circle one eye.
+2. Choose **Stroke → Duplicate** and move the copy. Delete the old eye if you like the new spot better with **Stroke → Delete → Strokes**.
 
 ### 3B · Flip to check
 
-1. Choose **View → Flip View** (in camera view). The drawing shows mirrored. Lopsided parts are easy to spot now. Fix anything that looks off.
-2. Choose **View → Flip View** again to flip back. The real drawing and the render were never mirrored.
+1. Choose **View → Navigation → Flip View** (in camera view; it sits just under **Reset Roll**). The drawing shows mirrored. Lopsided parts are easy to spot now. Fix anything that looks off.
+2. Choose **View → Navigation → Flip View** again to flip back. The real drawing and the render were never mirrored.
 3. Save it as `face_v1.blend`.
 
 - [ ] You duplicated an eye and checked the face with Flip View
@@ -112,5 +114,6 @@ Optional. Draw three hairs, select all three with Box select and rotate them tog
 | --- | --- |
 | No select tools in the toolbar | Check Blender 5.3 and that the Mode menu says Draw Mode. |
 | Dragging draws instead of selecting | Click a select tool first; the Draw tool always draws. |
-| No Flip View in the View menu | Look through the camera first (View → Cameras → Active Camera). |
+| Can't find Flip View | It's inside a submenu: **View → Navigation → Flip View**. |
+| Flip View does nothing | Look through the camera first (**View → Cameras → Active Camera**). |
 | Strokes are invisible | Check the material colour isn't white on a white page. |

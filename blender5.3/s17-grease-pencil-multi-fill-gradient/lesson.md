@@ -43,14 +43,14 @@ This lesson has no amber or red settings.
 
 | Thing | Where on the screen |
 | --- | --- |
-| **Fill** tool | Toolbar, the paint bucket |
+| **Fill** tool ![Fill tool: a tipping paint bucket](../../assets/blender5.3/icon-tool-gp-fill.png) | Toolbar, the paint bucket |
 | **Material Properties → Fill → Style** | Properties editor, red ball icon, Fill section |
 
 ```brief
 Part 1 · Draw the window
 1 · Lines | File → New → 2D Animation · Draw: an arch window · 3 lines across · 2 lines down | about 10 regions
 Part 2 · Fill in one drag
-2 · Multi | New material Fill only #3A6FE0 · Fill tool · drag across the top row | all fill at once
+2 · Multi | New material · Fill #3A6FE0 · Fill tool · drag across the top row | all fill at once
 Part 3 · Gradient
 3 · Ramp | New material · Fill Style Gradient · ramp #FFD24D → #FF6B3B → #8E0B20 · drag-fill the rest · save window.blend
 Extra · Finished early? (optional)
@@ -59,7 +59,7 @@ Radial | Gradient type Radial · fill the arch
 
 ## Part 1 · Draw the window
 
-1. Choose **File → New → 2D Animation**. With the **Draw** tool, draw a tall window with a round top (an arch).
+1. Choose **File → New → 2D Animation**. With the **Draw** tool ![Draw tool: a pencil drawing a green line](../../assets/blender5.3/icon-tool-gp-draw.png), draw a tall window with a round top (an arch).
 2. Draw three lines across it and two lines down, crossing the edges, so it splits into about ten spaces like stained glass.
 
 - [ ] An arch window split into about ten spaces
@@ -68,11 +68,11 @@ Radial | Gradient type Radial · fill the arch
 
 | New material | Value |
 | --- | --- |
-| Stroke | unticked |
-| Fill | ticked, **#3A6FE0** |
+| Fill → Base Color | **#3A6FE0** |
 
-1. In **Material Properties** ![Material Properties icon](../../assets/blender5.3/icon-tab-material.png), click **+** and **New** to add a second material. Untick **Stroke**, tick **Fill** and set its colour from the table.
-2. Click the **Fill** tool (paint bucket) in the toolbar.
+1. In **Material Properties** ![Material Properties icon](../../assets/blender5.3/icon-tab-material.png), click **+** and **New** to add a second material. Set its **Fill → Base Color** from the table. The **Fill** tool uses only this colour, so leave the **Stroke** section alone.
+2. Click the **Fill** tool ![Fill tool: a tipping paint bucket](../../assets/blender5.3/icon-tool-gp-fill.png) in the toolbar.
+   ![Draw Mode toolbar | The Draw Mode toolbar with each tool named: select tools, Cursor, Draw, Erase, Fill, Box, Trim, Carver, Eyedropper and Interpolate](../../assets/blender5.3/shots/gp-draw-mode-toolbar-labelled.png)
 3. Instead of clicking, drag the mouse across all the spaces in the top row. When you let go, every space the path crossed fills blue, as one shape with no gaps.
 
 Before 5.3 you clicked each space separately and often got thin gaps between them.
@@ -88,7 +88,7 @@ Before 5.3 you clicked each space separately and often got thin gaps between the
 
 1. Add a third material like the second one. Set **Fill → Style** to **Gradient**. A colour ramp appears.
 2. Set the ramp's colours from the table, left to right. Click **+** on the ramp to add the middle colour.
-3. With the Fill tool, drag across the remaining spaces. They fill with a sunset blend.
+3. With the **Fill** tool ![Fill tool: a tipping paint bucket](../../assets/blender5.3/icon-tool-gp-fill.png), drag across the remaining spaces. They fill with a sunset blend.
 4. Save as `window.blend`.
 
 - [ ] The rest of the window has a yellow-to-red gradient

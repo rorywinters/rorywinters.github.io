@@ -1,5 +1,12 @@
 [
   {
+    "id": "gp-draw-mode-dec17",
+    "date": "Dec 17",
+    "title": "Blender 5.3 Grease Pencil lessons: Flip View path fixed, fills now use the Both button, your toolbar pictures and icons added",
+    "url": "/blender5.3/s16-grease-pencil-carver/",
+    "note": "Carver Part 1: click Both, draw the wedge, see if it fills yellow. Fix Lines Part 3B: View, Navigation, Flip View."
+  },
+  {
     "id": "piskel-find-by-picture-dec17",
     "date": "Dec 17",
     "title": "Piskel: new Find a lesson by picture section, 27 objects",

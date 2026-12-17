@@ -45,15 +45,16 @@ This lesson has no amber or red settings.
 | --- | --- |
 | **Toolbar** | Left edge of the 3D Viewport. Carver is new in Draw Mode. |
 | **Material Properties** ![Material Properties icon](../../assets/blender5.3/icon-tab-material.png) | Properties editor, the red ball icon. Grease Pencil materials have **Stroke** and **Fill** sections. |
+| **Both** button ![Both: an outlined shape with a filled inside](../../assets/blender5.3/icon-gp-draw-both.png) | Tool settings bar above the 3D Viewport, third of the three shape buttons |
 
 ```brief
 Part 1 · A slice of cheese
-1A · Material | File → New → 2D Animation · Material: Stroke #8A5A00 · Fill on #FFD24D
-1B · Draw | Draw tool · a big closed triangle wedge | outline + yellow fill
+1A · Material | File → New → 2D Animation · Material: Stroke #8A5A00 · Fill #FFD24D
+1B · Draw | Draw tool · Both button · a big closed triangle wedge | outline + yellow fill
 Part 2 · Carve holes
 2 · Holes | Toolbar: Carver · draw small loops inside | clean holes with outlines
 Part 3 · Cut a piece off
-3 · Corner | Carver loop across the tip | Box select the tip · Stroke → Transform → Move away · save cheese.blend
+3 · Corner | Carver loop across the tip | Select Box over the tip · Stroke → Transform → Move away · save cheese.blend
 Extra · Finished early? (optional)
 Donut | Big circle with fill · carve the middle
 ```
@@ -65,21 +66,23 @@ Donut | Big circle with fill · carve the middle
 | Material Properties | Value |
 | --- | --- |
 | Stroke → Base Color | **#8A5A00** |
-| Fill | ticked |
 | Fill → Base Color | **#FFD24D** |
 
 1. Choose **File → New → 2D Animation**. Open **Material Properties** ![Material Properties icon](../../assets/blender5.3/icon-tab-material.png) and click the material at the top of the list.
-2. Set the values from the table. Tick **Fill** so closed shapes get coloured inside.
+2. Set the two colours from the table. These are the colours of the outline and the inside.
 
 ### 1B · Draw it
 
-1. With the **Draw** tool, draw a big wedge (a fat triangle) and finish where you started so it closes. It shows a brown outline and yellow fill.
+1. In the bar above the drawing, click **Both** ![Both: an outlined shape with a filled inside](../../assets/blender5.3/icon-gp-draw-both.png). Now each shape you draw gets an outline and a coloured inside.
+   ![Both button | The three shape buttons in the tool settings bar: Stroke, Fill and Both](../../assets/blender5.3/shots/gp-draw-stroke-fill-both-buttons.png)
+2. With the **Draw** tool ![Draw tool: a pencil drawing a green line](../../assets/blender5.3/icon-tool-gp-draw.png), draw a big wedge (a fat triangle) and finish where you started so it closes. It shows a brown outline and yellow fill.
 
 - [ ] A yellow wedge with a brown outline
 
 ## Part 2 · Carve holes
 
-1. Click the **Carver** tool in the toolbar.
+1. Click the **Carver** tool ![Carver tool: scissors cutting a blob shape](../../assets/blender5.3/icon-tool-gp-carver.png) in the toolbar.
+   ![Draw Mode toolbar | The Draw Mode toolbar with each tool named: select tools, Cursor, Draw, Erase, Fill, Box, Trim, Carver, Eyedropper and Interpolate](../../assets/blender5.3/shots/gp-draw-mode-toolbar-labelled.png)
 2. Inside the wedge, drag a small loop where you want a hole. Let go. A hole is cut through the fill, and a new outline appears around the hole.
 3. Carve three or four more holes of different sizes.
 
@@ -87,8 +90,8 @@ Donut | Big circle with fill · carve the middle
 
 ## Part 3 · Cut a piece off
 
-1. With the **Carver**, drag a loop across the pointy tip of the wedge so it crosses the edge. The tip is cut off as its own separate shape.
-2. With **Box** select, drag over the tip and choose **Stroke → Transform → Move**. Slide it away: it's a separate bite of cheese.
+1. With the **Carver** tool ![Carver tool: scissors cutting a blob shape](../../assets/blender5.3/icon-tool-gp-carver.png), drag a loop across the pointy tip of the wedge so it crosses the edge. The tip is cut off as its own separate shape.
+2. Press and hold the **top button** in the toolbar and pick **Select Box** ![Select Box: an arrow in a dashed square](../../assets/blender5.3/icon-tool-select-box-list.png). Drag over the tip and choose **Stroke → Transform → Move**. Slide it away: it's a separate bite of cheese.
 3. Save as `cheese.blend`.
 
 - [ ] The tip is a separate piece moved away from the wedge
@@ -96,13 +99,13 @@ Donut | Big circle with fill · carve the middle
 
 ## Extra · Finished early?
 
-Optional. Draw a big filled circle in a donut colour and carve out the middle. Add sprinkles with the Draw tool.
+Optional. Draw a big filled circle in a donut colour (keep **Both** on) and carve out the middle. Add sprinkles with the Draw tool.
 
 ## Troubleshooting
 
 | Problem | Fix |
 | --- | --- |
-| No fill colour | Tick **Fill** in the material, and close the shape (end where you started). |
+| No fill colour | Click **Both** ![Both: an outlined shape with a filled inside](../../assets/blender5.3/icon-gp-draw-both.png) in the bar above the drawing, then draw the shape again. |
 | The Carver cut nothing | The loop must cross or sit inside the shape. Try a bigger loop. |
 | Lines are smooth curves and won't cut | The Carver doesn't cut some curve types yet. Draw with the default Draw tool. |
 | Can't find Carver | Check Blender 5.3 and that you're in Draw Mode. |

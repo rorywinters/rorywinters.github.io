@@ -3407,5 +3407,613 @@
    310,
    118
   ]
+ },
+ {
+  "file": "icon-tool-gp-draw.png",
+  "name": "Draw tool",
+  "what": "Draws lines with the brush you picked",
+  "where": "Toolbar, left edge of the 3D Viewport, in Grease Pencil Draw Mode",
+  "menu": "Click it in the toolbar",
+  "version": "Blender 5.3",
+  "from": "shots/gp-draw-mode-toolbar.png",
+  "shot": "shots/gp-draw-mode-toolbar.png",
+  "box": [
+   15,
+   106,
+   35,
+   33
+  ]
+ },
+ {
+  "file": "icon-tool-gp-erase.png",
+  "name": "Erase tool",
+  "what": "Rubs out lines",
+  "where": "Toolbar, left edge of the 3D Viewport, in Grease Pencil Draw Mode",
+  "menu": "Click it in the toolbar",
+  "version": "Blender 5.3",
+  "from": "shots/gp-draw-mode-toolbar.png",
+  "shot": "shots/gp-draw-mode-toolbar.png",
+  "box": [
+   18,
+   151,
+   25,
+   29
+  ]
+ },
+ {
+  "file": "icon-tool-gp-fill.png",
+  "name": "Fill tool",
+  "what": "Colours in closed spaces",
+  "where": "Toolbar, left edge of the 3D Viewport, in Grease Pencil Draw Mode",
+  "menu": "Click it in the toolbar",
+  "version": "Blender 5.3",
+  "from": "shots/gp-draw-mode-toolbar.png",
+  "shot": "shots/gp-draw-mode-toolbar.png",
+  "box": [
+   16,
+   191,
+   30,
+   32
+  ]
+ },
+ {
+  "file": "icon-tool-gp-box.png",
+  "name": "Box tool (Grease Pencil)",
+  "what": "Draws a box shape. The corner triangle means more shapes: Line, Polyline, Arc, Curve and Circle",
+  "where": "Toolbar, left edge of the 3D Viewport, in Grease Pencil Draw Mode",
+  "menu": "Click it, or press and hold it for the other shapes",
+  "version": "Blender 5.3",
+  "from": "shots/gp-draw-mode-toolbar.png",
+  "shot": "shots/gp-draw-mode-toolbar.png",
+  "box": [
+   12,
+   232,
+   36,
+   38
+  ]
+ },
+ {
+  "file": "icon-tool-gp-trim.png",
+  "name": "Trim tool",
+  "what": "Cuts a line back to where it crosses another line",
+  "where": "Toolbar, left edge of the 3D Viewport, in Grease Pencil Draw Mode",
+  "menu": "Click it in the toolbar",
+  "version": "Blender 5.3",
+  "from": "shots/gp-draw-mode-toolbar.png",
+  "shot": "shots/gp-draw-mode-toolbar.png",
+  "box": [
+   13,
+   282,
+   36,
+   37
+  ]
+ },
+ {
+  "file": "icon-tool-gp-carver.png",
+  "name": "Carver tool",
+  "what": "Cuts a shape out of lines and fills, like a cookie cutter",
+  "where": "Toolbar, left edge of the 3D Viewport, in Grease Pencil Draw Mode",
+  "menu": "Click it in the toolbar",
+  "version": "Blender 5.3",
+  "from": "shots/gp-draw-mode-toolbar.png",
+  "shot": "shots/gp-draw-mode-toolbar.png",
+  "box": [
+   13,
+   324,
+   36,
+   38
+  ]
+ },
+ {
+  "file": "icon-tool-gp-eyedropper.png",
+  "name": "Eyedropper tool",
+  "what": "Picks up a colour from the screen",
+  "where": "Toolbar, left edge of the 3D Viewport, in Grease Pencil Draw Mode",
+  "menu": "Click it in the toolbar",
+  "version": "Blender 5.3",
+  "from": "shots/gp-draw-mode-toolbar.png",
+  "shot": "shots/gp-draw-mode-toolbar.png",
+  "box": [
+   12,
+   374,
+   33,
+   31
+  ]
+ },
+ {
+  "file": "icon-tool-gp-interpolate.png",
+  "name": "Interpolate tool",
+  "what": "Makes an in-between drawing from two keyframes",
+  "where": "Toolbar, left edge of the 3D Viewport, in Grease Pencil Draw Mode",
+  "menu": "Click it in the toolbar",
+  "version": "Blender 5.3",
+  "from": "shots/gp-draw-mode-toolbar.png",
+  "shot": "shots/gp-draw-mode-toolbar.png",
+  "box": [
+   11,
+   431,
+   40,
+   23
+  ]
+ },
+ {
+  "file": "icon-tool-tweak.png",
+  "name": "Tweak tool",
+  "what": "Click to select, drag to move",
+  "where": "Toolbar, top button: press and hold it to open the list",
+  "menu": "Press and hold the top toolbar button → Tweak",
+  "version": "Blender 5.3",
+  "from": "shots/gp-draw-select-tools-list.png",
+  "shot": "shots/gp-draw-select-tools-list.png",
+  "box": [
+   71,
+   23,
+   30,
+   29
+  ]
+ },
+ {
+  "file": "icon-tool-select-lasso.png",
+  "name": "Select Lasso tool",
+  "what": "Draw a loop around things to select them",
+  "where": "Toolbar, top button: press and hold it to open the list",
+  "menu": "Press and hold the top toolbar button → Select Lasso",
+  "version": "Blender 5.3",
+  "from": "shots/gp-draw-select-tools-list.png",
+  "shot": "shots/gp-draw-select-tools-list.png",
+  "box": [
+   66,
+   71,
+   35,
+   35
+  ]
+ },
+ {
+  "file": "icon-tool-select-box-list.png",
+  "name": "Select Box tool (in the list)",
+  "what": "Drag a box to select",
+  "where": "Toolbar, top button: press and hold it to open the list",
+  "menu": "Press and hold the top toolbar button → Select Box",
+  "version": "Blender 5.3",
+  "from": "shots/gp-draw-select-tools-list.png",
+  "shot": "shots/gp-draw-select-tools-list.png",
+  "box": [
+   67,
+   121,
+   34,
+   34
+  ]
+ },
+ {
+  "file": "icon-tool-select-circle.png",
+  "name": "Select Circle tool",
+  "what": "Paint over things with a circle to select them",
+  "where": "Toolbar, top button: press and hold it to open the list",
+  "menu": "Press and hold the top toolbar button → Select Circle",
+  "version": "Blender 5.3",
+  "from": "shots/gp-draw-select-tools-list.png",
+  "shot": "shots/gp-draw-select-tools-list.png",
+  "box": [
+   66,
+   170,
+   36,
+   36
+  ]
+ },
+ {
+  "file": "icon-gp-brush-airbrush.png",
+  "name": "Airbrush brush",
+  "what": "Soft, sprayed line",
+  "where": "Brush shelf, along the bottom of the 3D Viewport, in Draw Mode (Draw tab)",
+  "menu": "Click it in the shelf",
+  "version": "Blender 5.3",
+  "from": "shots/gp-draw-brush-shelf.png",
+  "shot": "shots/gp-draw-brush-shelf.png",
+  "box": [
+   8,
+   34,
+   62,
+   62
+  ]
+ },
+ {
+  "file": "icon-gp-brush-ink-pen.png",
+  "name": "Ink Pen brush",
+  "what": "Smooth ink line, thick and thin",
+  "where": "Brush shelf, along the bottom of the 3D Viewport, in Draw Mode (Draw tab)",
+  "menu": "Click it in the shelf",
+  "version": "Blender 5.3",
+  "from": "shots/gp-draw-brush-shelf.png",
+  "shot": "shots/gp-draw-brush-shelf.png",
+  "box": [
+   79,
+   34,
+   62,
+   62
+  ]
+ },
+ {
+  "file": "icon-gp-brush-ink-pen-rough.png",
+  "name": "Ink Pen Rough brush",
+  "what": "Ink line with rough edges",
+  "where": "Brush shelf, along the bottom of the 3D Viewport, in Draw Mode (Draw tab)",
+  "menu": "Click it in the shelf",
+  "version": "Blender 5.3",
+  "from": "shots/gp-draw-brush-shelf.png",
+  "shot": "shots/gp-draw-brush-shelf.png",
+  "box": [
+   150,
+   34,
+   62,
+   62
+  ]
+ },
+ {
+  "file": "icon-gp-brush-marker-bold.png",
+  "name": "Marker Bold brush",
+  "what": "Wide see-through marker",
+  "where": "Brush shelf, along the bottom of the 3D Viewport, in Draw Mode (Draw tab)",
+  "menu": "Click it in the shelf",
+  "version": "Blender 5.3",
+  "from": "shots/gp-draw-brush-shelf.png",
+  "shot": "shots/gp-draw-brush-shelf.png",
+  "box": [
+   221,
+   34,
+   62,
+   62
+  ]
+ },
+ {
+  "file": "icon-gp-brush-marker-chisel.png",
+  "name": "Marker Chisel brush",
+  "what": "Marker with a slanted tip",
+  "where": "Brush shelf, along the bottom of the 3D Viewport, in Draw Mode (Draw tab)",
+  "menu": "Click it in the shelf",
+  "version": "Blender 5.3",
+  "from": "shots/gp-draw-brush-shelf.png",
+  "shot": "shots/gp-draw-brush-shelf.png",
+  "box": [
+   292,
+   34,
+   62,
+   62
+  ]
+ },
+ {
+  "file": "icon-gp-brush-pen.png",
+  "name": "Pen brush",
+  "what": "Solid, even line",
+  "where": "Brush shelf, along the bottom of the 3D Viewport, in Draw Mode (Draw tab)",
+  "menu": "Click it in the shelf",
+  "version": "Blender 5.3",
+  "from": "shots/gp-draw-brush-shelf.png",
+  "shot": "shots/gp-draw-brush-shelf.png",
+  "box": [
+   363,
+   34,
+   62,
+   62
+  ]
+ },
+ {
+  "file": "icon-gp-brush-pencil.png",
+  "name": "Pencil brush",
+  "what": "Pencil line",
+  "where": "Brush shelf, along the bottom of the 3D Viewport, in Draw Mode (Draw tab)",
+  "menu": "Click it in the shelf",
+  "version": "Blender 5.3",
+  "from": "shots/gp-draw-brush-shelf.png",
+  "shot": "shots/gp-draw-brush-shelf.png",
+  "box": [
+   434,
+   34,
+   62,
+   62
+  ]
+ },
+ {
+  "file": "icon-gp-brush-pencil-soft.png",
+  "name": "Pencil Soft brush",
+  "what": "Soft, blurry pencil line",
+  "where": "Brush shelf, along the bottom of the 3D Viewport, in Draw Mode (Draw tab)",
+  "menu": "Click it in the shelf",
+  "version": "Blender 5.3",
+  "from": "shots/gp-draw-brush-shelf.png",
+  "shot": "shots/gp-draw-brush-shelf.png",
+  "box": [
+   505,
+   34,
+   62,
+   62
+  ]
+ },
+ {
+  "file": "icon-gp-brush-tint.png",
+  "name": "Tint brush",
+  "what": "Colours lines you already drew",
+  "where": "Brush shelf, along the bottom of the 3D Viewport, in Draw Mode (Draw tab)",
+  "menu": "Click it in the shelf",
+  "version": "Blender 5.3",
+  "from": "shots/gp-draw-brush-shelf.png",
+  "shot": "shots/gp-draw-brush-shelf.png",
+  "box": [
+   576,
+   34,
+   62,
+   62
+  ]
+ },
+ {
+  "file": "icon-gp-brush-eraser-hard.png",
+  "name": "Eraser Hard brush",
+  "what": "Rubs out with a sharp edge",
+  "where": "Brush shelf, along the bottom of the 3D Viewport, in Draw Mode (Erase tab)",
+  "menu": "Click it in the shelf",
+  "version": "Blender 5.3",
+  "from": "shots/gp-draw-brush-shelf.png",
+  "shot": "shots/gp-draw-brush-shelf.png",
+  "box": [
+   647,
+   34,
+   62,
+   62
+  ]
+ },
+ {
+  "file": "icon-gp-brush-eraser-soft.png",
+  "name": "Eraser Soft brush",
+  "what": "Rubs out with a soft, faded edge",
+  "where": "Brush shelf, along the bottom of the 3D Viewport, in Draw Mode (Erase tab)",
+  "menu": "Click it in the shelf",
+  "version": "Blender 5.3",
+  "from": "shots/gp-draw-brush-shelf.png",
+  "shot": "shots/gp-draw-brush-shelf.png",
+  "box": [
+   718,
+   34,
+   62,
+   62
+  ]
+ },
+ {
+  "file": "icon-gp-brush-eraser-stroke.png",
+  "name": "Eraser Stroke brush",
+  "what": "Rubs out a whole line at a time",
+  "where": "Brush shelf, along the bottom of the 3D Viewport, in Draw Mode (Erase tab)",
+  "menu": "Click it in the shelf",
+  "version": "Blender 5.3",
+  "from": "shots/gp-draw-brush-shelf.png",
+  "shot": "shots/gp-draw-brush-shelf.png",
+  "box": [
+   789,
+   34,
+   62,
+   62
+  ]
+ },
+ {
+  "file": "icon-gp-brush-fill.png",
+  "name": "Fill brush",
+  "what": "Colours in closed spaces",
+  "where": "Brush shelf, along the bottom of the 3D Viewport, in Draw Mode (Utilities tab)",
+  "menu": "Click it in the shelf",
+  "version": "Blender 5.3",
+  "from": "shots/gp-draw-brush-shelf.png",
+  "shot": "shots/gp-draw-brush-shelf.png",
+  "box": [
+   860,
+   34,
+   62,
+   62
+  ]
+ },
+ {
+  "file": "icon-gp-pin-material.png",
+  "name": "Pin Material",
+  "what": "Keeps this material with the brush",
+  "where": "Tool settings bar, above the 3D Viewport, in Draw Mode",
+  "menu": "Click the pin beside the material name",
+  "version": "Blender 5.3",
+  "from": "shots/gp-draw-tool-settings-bar.png",
+  "shot": "shots/gp-draw-tool-settings-bar.png",
+  "box": [
+   388,
+   4,
+   21,
+   20
+  ]
+ },
+ {
+  "file": "icon-gp-mode-material.png",
+  "name": "Colour mode: Material",
+  "what": "Lines use the colour of the material",
+  "where": "Tool settings bar, above the 3D Viewport, in Draw Mode",
+  "menu": "Click the first colour button",
+  "version": "Blender 5.3",
+  "from": "shots/gp-draw-tool-settings-bar.png",
+  "shot": "shots/gp-draw-tool-settings-bar.png",
+  "box": [
+   420,
+   3,
+   22,
+   21
+  ]
+ },
+ {
+  "file": "icon-gp-mode-color-attribute.png",
+  "name": "Colour mode: Color Attribute",
+  "what": "Lines use the colour on the colour wheel",
+  "where": "Tool settings bar, above the 3D Viewport, in Draw Mode",
+  "menu": "Click the second colour button",
+  "version": "Blender 5.3",
+  "from": "shots/gp-draw-tool-settings-bar.png",
+  "shot": "shots/gp-draw-tool-settings-bar.png",
+  "box": [
+   445,
+   3,
+   21,
+   21
+  ]
+ },
+ {
+  "file": "icon-gp-size-pressure.png",
+  "name": "Size Pressure",
+  "what": "A drawing pen makes thicker lines when you press harder",
+  "where": "Tool settings bar, above the 3D Viewport, in Draw Mode",
+  "menu": "Click the button at the end of Size",
+  "version": "Blender 5.3",
+  "from": "shots/gp-draw-tool-settings-bar.png",
+  "shot": "shots/gp-draw-tool-settings-bar.png",
+  "box": [
+   647,
+   3,
+   21,
+   21
+  ]
+ },
+ {
+  "file": "icon-gp-strength-pressure.png",
+  "name": "Strength Pressure",
+  "what": "A drawing pen makes darker lines when you press harder",
+  "where": "Tool settings bar, above the 3D Viewport, in Draw Mode",
+  "menu": "Click the button at the end of Strength",
+  "version": "Blender 5.3",
+  "from": "shots/gp-draw-tool-settings-bar.png",
+  "shot": "shots/gp-draw-tool-settings-bar.png",
+  "box": [
+   850,
+   3,
+   22,
+   21
+  ]
+ },
+ {
+  "file": "icon-gp-draw-stroke.png",
+  "name": "Draw: Stroke",
+  "what": "Draws the outline only",
+  "where": "Tool settings bar, above the 3D Viewport, in Draw Mode",
+  "menu": "Click the first of the three shape buttons",
+  "version": "Blender 5.3",
+  "from": "shots/gp-draw-tool-settings-bar.png",
+  "shot": "shots/gp-draw-tool-settings-bar.png",
+  "box": [
+   882,
+   3,
+   21,
+   21
+  ]
+ },
+ {
+  "file": "icon-gp-draw-fill.png",
+  "name": "Draw: Fill",
+  "what": "Draws the filled inside only",
+  "where": "Tool settings bar, above the 3D Viewport, in Draw Mode",
+  "menu": "Click the second of the three shape buttons",
+  "version": "Blender 5.3",
+  "from": "shots/gp-draw-tool-settings-bar.png",
+  "shot": "shots/gp-draw-tool-settings-bar.png",
+  "box": [
+   907,
+   4,
+   20,
+   20
+  ]
+ },
+ {
+  "file": "icon-gp-draw-both.png",
+  "name": "Draw: Both",
+  "what": "Draws the outline and the fill together",
+  "where": "Tool settings bar, above the 3D Viewport, in Draw Mode",
+  "menu": "Click the third of the three shape buttons",
+  "version": "Blender 5.3",
+  "from": "shots/gp-draw-tool-settings-bar.png",
+  "shot": "shots/gp-draw-tool-settings-bar.png",
+  "box": [
+   931,
+   3,
+   22,
+   21
+  ]
+ },
+ {
+  "file": "icon-gp-cyclic.png",
+  "name": "Cyclic",
+  "what": "Joins the end of the line to its start",
+  "where": "Tool settings bar, above the 3D Viewport, in Draw Mode",
+  "menu": "Click it",
+  "version": "Blender 5.3",
+  "from": "shots/gp-draw-tool-settings-bar.png",
+  "shot": "shots/gp-draw-tool-settings-bar.png",
+  "box": [
+   963,
+   3,
+   20,
+   21
+  ]
+ },
+ {
+  "file": "icon-gp-caps-round.png",
+  "name": "Caps: Round",
+  "what": "Lines have round ends",
+  "where": "Tool settings bar, above the 3D Viewport, in Draw Mode",
+  "menu": "Click the first end-cap button",
+  "version": "Blender 5.3",
+  "from": "shots/gp-draw-tool-settings-bar.png",
+  "shot": "shots/gp-draw-tool-settings-bar.png",
+  "box": [
+   994,
+   3,
+   20,
+   21
+  ]
+ },
+ {
+  "file": "icon-gp-caps-flat.png",
+  "name": "Caps: Flat",
+  "what": "Lines have flat ends",
+  "where": "Tool settings bar, above the 3D Viewport, in Draw Mode",
+  "menu": "Click the second end-cap button",
+  "version": "Blender 5.3",
+  "from": "shots/gp-draw-tool-settings-bar.png",
+  "shot": "shots/gp-draw-tool-settings-bar.png",
+  "box": [
+   1020,
+   3,
+   18,
+   21
+  ]
+ },
+ {
+  "file": "icon-tab-data-grease-pencil.png",
+  "name": "Data tab (Grease Pencil)",
+  "what": "Layers and other Grease Pencil settings",
+  "where": "Properties editor, icon column on the left",
+  "menu": "Click the green curve icon",
+  "version": "Blender 5.3",
+  "from": "shots/gp-draw-brush-color-panel.png",
+  "shot": "shots/gp-draw-brush-color-panel.png",
+  "box": [
+   12,
+   499,
+   24,
+   23
+  ]
+ },
+ {
+  "file": "icon-gp-brush-presets.png",
+  "name": "Brush Settings presets",
+  "what": "Opens saved brush settings",
+  "where": "Properties editor → Tool tab → Brush Settings, right side",
+  "menu": "Click the sliders icon",
+  "version": "Blender 5.3",
+  "from": "shots/gp-draw-brush-color-panel.png",
+  "shot": "shots/gp-draw-brush-color-panel.png",
+  "box": [
+   269,
+   289,
+   22,
+   22
+  ]
  }
 ]
