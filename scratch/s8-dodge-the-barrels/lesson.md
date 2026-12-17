@@ -162,6 +162,7 @@ forever
 
 1. Build the clone script. It's the stripe's script from [Lesson 6](../s7-road-comes-to-you/#part4) with two more blocks: **set lane** at the start and **set x** in the loop. You can drag the stripe's clone script onto **Barrel** to copy it, then add them. Change the `12` in **change y by** to `15`, so the barrels come a little slower than the stripes.
 2. Click the green flag. Barrels appear at the horizon and slide down the left, middle or right lane, spreading apart as they come.
+   @hint ![Barrels running | The game while it runs: the red car at the bottom of the road, a big orange barrel in the right lane and a tiny one far away in the left lane. The posts on the right are Lesson 6's Extra](../../assets/scratch/shots/barrels-in-lanes-running.png)
 
 ```scratch
 @shot ../../assets/scratch/shots/barrel-clone-script-lanes.png

@@ -153,6 +153,7 @@ forever
    - If a block pops out and lands loose, right-click the code area and choose **Clean up Blocks** to find it, then drag it back.
 4. Check your script against the Code Hint below.
 5. Click the green flag. Stripes appear at the horizon, tiny, then rush down the road, growing and speeding up, and vanish at the bottom.
+   @hint ![Stripes running | The project while it runs: white stripes down the middle of the road, tiny at the horizon and big near the bottom](../../assets/scratch/shots/road-stripes-running.png)
 6. Save it: click the project title box at the top of Scratch and change the name to `barrel-run`. (Click the grey box to copy the name, then click in the title box and press **Ctrl+V**.) Then choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your file **barrel-run.sb3** goes to your **Downloads** folder. The grey box only copies the name. It doesn't download anything. You keep adding to this file in Lessons 7 to 9.
 
 ```scratch
@@ -203,6 +204,7 @@ Optional. Roadside posts:
 2. In Post's clone script, drag **set x to** ![set x to (0)](../../assets/scratch/icon-block-set-x.png) (Motion) inside the loop, under **set size to** ![set size to (100) %](../../assets/scratch/icon-block-set-size.png).
 3. Build its inside from the outside in: drop **( ) × ( )** ![( ) * ( )](../../assets/scratch/icon-block-multiply.png) in and type `1.2` on its right. Drop **( ) − ( )** ![( ) − ( )](../../assets/scratch/icon-block-subtract.png) into its left space and type `70` on the minus's left. Last, drag **y position** ![y position](../../assets/scratch/icon-block-y-position.png) into the minus's right.
 4. Click the green flag. Posts slide out to the right edge of the road as they come. (A second copy with `-1.2` gives the left side.)
+   @hint ![Posts running | The project while it runs: stripes down the middle of the road, and posts along its right side, spreading out as they come closer](../../assets/scratch/shots/road-stripes-and-posts-running.png)
 
 ```scratch
 when I start as a clone

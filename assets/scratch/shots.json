@@ -166,6 +166,18 @@
   "used_in": []
  },
  {
+  "file": "shots/barrels-in-lanes-running.png",
+  "label": "Barrel Run running: car, two barrels in different lanes, stripes and posts",
+  "where": "Stage",
+  "shows": "Captured while Rory's project ran",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-17",
+  "label_from": "rory-chat",
+  "used_in": [
+   "scratch/s8-dodge-the-barrels/"
+  ]
+ },
+ {
   "file": "shots/blocks-broadcast-control.png",
   "label": "Block palette: end of Events (broadcast) and Control blocks",
   "where": "Left side, Code tab",
@@ -951,6 +963,16 @@
   ]
  },
  {
+  "file": "shots/play-sound-crash-cymbal-block.png",
+  "label": "The play sound Crash Cymbal until done block on its own",
+  "where": "Code area, Barrel sprite",
+  "shows": "Crash Cymbal",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-17",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
   "file": "shots/post-clone-script-wide-road-top.png",
   "label": "Post's clone script, with numbers that fit a road with a wide top",
   "where": "Code area of the Post sprite",
@@ -970,6 +992,30 @@
   "version": "Scratch 3 (web)",
   "added": "2026-12-15",
   "label_from": "drawn-by-claude",
+  "used_in": [
+   "scratch/s7-road-comes-to-you/"
+  ]
+ },
+ {
+  "file": "shots/road-stripes-and-posts-running.png",
+  "label": "The road running: stripes and right-side posts",
+  "where": "Stage",
+  "shows": "Captured while Rory's project ran",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-17",
+  "label_from": "rory-chat",
+  "used_in": [
+   "scratch/s7-road-comes-to-you/"
+  ]
+ },
+ {
+  "file": "shots/road-stripes-running.png",
+  "label": "The road running: stripes only",
+  "where": "Stage",
+  "shows": "Captured while Rory's project ran",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-17",
+  "label_from": "rory-chat",
   "used_in": [
    "scratch/s7-road-comes-to-you/"
   ]
