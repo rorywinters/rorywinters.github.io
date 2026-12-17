@@ -922,9 +922,7 @@
   "version": "Scratch 3 (web)",
   "added": "2026-12-15",
   "label_from": "rory-chat",
-  "used_in": [
-   "scratch/s4-shaded-box/"
-  ]
+  "used_in": []
  },
  {
   "file": "shots/shaded-box-front-too-light.png",
@@ -961,6 +959,30 @@
   ]
  },
  {
+  "file": "shots/shaded-box-stage-1-front.png",
+  "label": "Drawing: the front face on its own, a medium brown square",
+  "where": "Paint editor canvas",
+  "shows": "front C8843C, top E8B070, side 8A5A28",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-17",
+  "label_from": "drawn-by-claude",
+  "used_in": [
+   "scratch/s4-shaded-box/"
+  ]
+ },
+ {
+  "file": "shots/shaded-box-stage-3-side-rectangle.png",
+  "label": "Drawing: the dark side rectangle beside the front, before Reshape",
+  "where": "Paint editor canvas",
+  "shows": "front C8843C, top E8B070, side 8A5A28",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-17",
+  "label_from": "drawn-by-claude",
+  "used_in": [
+   "scratch/s4-shaded-box/"
+  ]
+ },
+ {
   "file": "shots/shaded-box-stage-and-sprite-pane.png",
   "label": "The finished crate on the stage, a little left of the middle and in front of the cat, with Crate picked in the sprite pane below",
   "where": "Stage and sprite pane",
@@ -980,6 +1002,30 @@
   "version": "Scratch 3 (web)",
   "added": "2026-12-15",
   "label_from": "rory-chat",
+  "used_in": [
+   "scratch/s4-shaded-box/"
+  ]
+ },
+ {
+  "file": "shots/shaded-box-top-corner-moves.png",
+  "label": "Drawing: how to slant the top face by moving its two top corners (3 pictures in a row)",
+  "where": "Paint editor canvas",
+  "shows": "front C8843C, top E8B070, side 8A5A28",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-17",
+  "label_from": "drawn-by-claude",
+  "used_in": [
+   "scratch/s4-shaded-box/"
+  ]
+ },
+ {
+  "file": "shots/shaded-box-top-rectangle-right-and-wrong.png",
+  "label": "Right and wrong top rectangle: only the new rectangle should be light",
+  "where": "Paint editor canvas",
+  "shows": "right is a drawing, wrong is a screenshot",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-17",
+  "label_from": "drawn-by-claude",
   "used_in": [
    "scratch/s4-shaded-box/"
   ]

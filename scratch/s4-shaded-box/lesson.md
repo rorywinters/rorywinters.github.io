@@ -95,6 +95,7 @@ Planks | Line tool (Shift = straight) · #6B4420 · lines across the front · Co
 3. Click **Outline** ![Outline](../../assets/scratch/icon-paint-outline-colour.png) and choose the swatch with the red line through it, at the bottom left of the pop-up (no outline). The small box beside it changes to 0.
    ![The Outline pop-up with the red-line swatch picked at the bottom left: no outline](../../assets/scratch/shots/outline-none.png)
 4. Drag on the canvas to draw a square, a bit left of and below the middle. Hold **Shift** while dragging to keep it square.
+   @hint ![The front face: a medium brown square with no outline](../../assets/scratch/shots/shaded-box-stage-1-front.png)
 
 - [ ] A medium-brown square on the canvas
 
@@ -109,10 +110,11 @@ Planks | Line tool (Shift = straight) · #6B4420 · lines across the front · Co
 
 1. Click an empty part of the canvas so the blue box around the front square goes away. (If the front square is still picked, changing **Fill** ![Fill](../../assets/scratch/icon-paint-fill-colour.png) recolours it. If that happens, click **Undo**.)
 2. With the Rectangle tool, set **Fill** ![Fill](../../assets/scratch/icon-paint-fill-colour.png) lighter: **Color** `9`, **Saturation** `52`, **Brightness** `91`. Draw a flat rectangle sitting right on top of the front face, the same width and about a third as tall. The front stays medium brown; only the new rectangle is light.
-   @hint ![Wrong: both rectangles are the same light colour. The front square was still picked when Fill changed. The front should be darker than the top](../../assets/scratch/shots/shaded-box-front-recoloured-mistake.png)
+   @hint ![Right: only the new top rectangle is light. Wrong: the front square was still picked when Fill changed, so it turned light too](../../assets/scratch/shots/shaded-box-top-rectangle-right-and-wrong.png)
    - **Both the same colour?** Click the **Select** ![Select tool](../../assets/scratch/icon-paint-tool-select.png) arrow, click the front square, and set **Fill** ![Fill](../../assets/scratch/icon-paint-fill-colour.png) back to **Color** `9`, **Saturation** `70`, **Brightness** `78`. Then click an empty part of the canvas.
 3. Click the **Reshape** ![Reshape tool](../../assets/scratch/icon-paint-tool-reshape.png) tool and click the new rectangle. Small blue circles show on its four corners. If they're hard to grab, click **Zoom in** ![Zoom in](../../assets/scratch/icon-paint-zoom-in.png) at the bottom right. (**Shortcut:** hold **Ctrl** and roll the **center mouse wheel** to zoom in and out.)
 4. Drag the **top-left** corner right, about as far as the top face is tall. Then drag the **top-right** corner right the same amount. The rectangle leans into a slanted shape: the top of the crate. **Check:** the top edge is still as long as the bottom edge, and it's level. If it's shorter, drag the **top-right** corner farther right.
+   @hint ![Moving the two top corners: 1, drag the top-left corner right. 2, drag the top-right corner right the same amount. 3, done when the top edge is level and as long as before](../../assets/scratch/shots/shaded-box-top-corner-moves.png)
 
 ### 3B · The side face (darkest)
 
@@ -123,6 +125,7 @@ Planks | Line tool (Shift = straight) · #6B4420 · lines across the front · Co
 
 1. Click an empty part of the canvas first, so no face is picked (otherwise changing **Fill** ![Fill](../../assets/scratch/icon-paint-fill-colour.png) recolours it).
 2. With the Rectangle tool, set **Fill** ![Fill](../../assets/scratch/icon-paint-fill-colour.png) darker: **Color** `9`, **Saturation** `71`, **Brightness** `54`. Draw a thin rectangle on the right of the front face, as tall as the front and about a third as wide.
+   @hint ![The dark rectangle drawn on the right of the front, as tall as the front, before you move its corners](../../assets/scratch/shots/shaded-box-stage-3-side-rectangle.png)
    ![The Fill pop-up with Color 9, Saturation 71 and Brightness 54: dark wood](../../assets/scratch/shots/fill-sliders-dark-wood.png)
 3. Click **Reshape** ![Reshape tool](../../assets/scratch/icon-paint-tool-reshape.png), then click the dark rectangle. Drag its **top-right** corner until it meets the right corner of the top face. If your rectangle is wide, that means up **and left**.
 4. Drag the **bottom-right** corner up and left too, until it's straight under the corner you just moved. **Check:** the right edge is straight up and down, and as tall as the front.
