@@ -67,7 +67,7 @@ Hair | Draw 3 hairs · select all 3 · rotate them together
 2. Click the **Draw** tool ![Draw tool: a pencil drawing a green line](../../assets/blender5.3/icon-tool-gp-draw.png) in the toolbar. Drag with the mouse (or pen) to draw a big circle for the head.
    ![Draw Mode toolbar | The Draw Mode toolbar with each tool named: select tools, Cursor, Draw, Erase, Fill, Box, Trim, Carver, Eyedropper and Interpolate](../../assets/blender5.3/shots/gp-draw-mode-toolbar-labelled.png)
 3. Draw two small eyes and a smile.
-   @hint ![Finished face | A hand-drawn face: a big rough circle for the head, two small eyes and a curved smile](finished-face.png)
+   @hint ![Finished face | A hand-drawn face: a big circle for the head, two small eyes and a curved smile](round-face-finished.png)
 
 - [ ] A face with a head, two eyes and a smile
 
@@ -78,14 +78,16 @@ Hair | Draw 3 hairs · select all 3 · rotate them together
 1. Press and hold the **top button** in the toolbar until a list opens, then pick **Select Box** ![Select Box: an arrow in a dashed square](../../assets/blender5.3/icon-tool-select-box-list.png). The small triangle in the button's corner means it holds more tools. You're still in Draw Mode.
    ![Select Box in the list | The list that opens when you hold the top toolbar button, with the mouse on Select Box](../../assets/blender5.3/shots/gp-draw-select-box-in-list.png)
 2. Drag a box around the smile. A thin orange line shows along the middle of it: that means it's selected.
+   @hint ![Selected smile | A close-up of the selected smile, with a thin orange line along the middle of it](smile-selected-orange-line.png)
 
 ### 2B · Move, rotate, scale
 
 1. Choose **Stroke → Transform → Move** (**Shortcut: G**) and slide the smile a little higher. Click to drop it.
    ![Stroke menu, Transform | The Stroke menu open at Transform: Move, Rotate and Scale at the top of the list, with Duplicate and Delete in the Stroke menu](../../assets/blender5.3/shots/gp-draw-stroke-menu-transform.png)
 2. Choose **Stroke → Transform → Rotate** (**Shortcut: R**) and tilt it into a crooked grin. Click.
+   @hint ![Tilted smile | The smile is tilted, so one end is higher. It is still selected, so the orange line still shows](round-face-tilted-smile.png)
 3. Click the **Draw** tool ![Draw tool: a pencil drawing a green line](../../assets/blender5.3/icon-tool-gp-draw.png) and add a nose. You never left Draw Mode.
-   @hint ![Crooked grin and nose | The face with its smile tilted into a crooked grin and a nose added](crooked-grin-and-nose.png)
+   @hint ![Crooked grin and nose | The face with its smile tilted into a crooked grin and a nose added](round-face-nose.png)
 
 Before 5.3 each fix meant Mode → Edit Mode, fix, then Mode → Draw Mode again.
 
@@ -100,12 +102,12 @@ Before 5.3 each fix meant Mode → Edit Mode, fix, then Mode → Draw Mode again
    ![Duplicate and Delete | The Stroke menu open at Transform: Move, Rotate and Scale at the top of the list, with Duplicate and Delete in the Stroke menu](../../assets/blender5.3/shots/gp-draw-stroke-menu-transform.png)
 3. Draw a loop around the good eye to select it.
 4. Choose **Stroke → Duplicate** (**Shortcut: Shift D**). Slide the copy to the empty spot and click to drop it. Now both eyes match.
-   @hint ![Matching eyes | The face with two matching eyes: the good eye was copied to the other side](matching-eyes.png)
+   @hint ![Matching eyes | The face with two matching eyes: the good eye was copied to the other side](round-face-matching-eyes.png)
 
 ### 3B · Flip to check
 
 1. Choose **View → Navigation → Flip View** (in camera view; it sits just under **Reset Roll**). The drawing shows mirrored. Lopsided parts are easy to spot now. Fix anything that looks off.
-   @hint ![Flipped face | Before and after Flip View: the eyes swap sides and the whole face is mirrored. Your own face will look different](face-before-after-flip.png)
+   @hint ![Flipped face | Before and after Flip View: the nose points the other way and the whole face is mirrored. Your own face will look different](round-face-before-after-flip.png)
    ![Flip View menu | The View menu open at Navigation, with Flip View picked just under Reset Roll](../../assets/blender5.3/shots/view-navigation-flip-view.png)
 2. Choose **View → Navigation → Flip View** again to flip back. The real drawing and the render were never mirrored.
 3. Save it as `face_v1.blend`.
