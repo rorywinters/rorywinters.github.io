@@ -67,6 +67,7 @@ Hair | Draw 3 hairs · select all 3 · rotate them together
 2. Click the **Draw** tool ![Draw tool: a pencil drawing a green line](../../assets/blender5.3/icon-tool-gp-draw.png) in the toolbar. Drag with the mouse (or pen) to draw a big circle for the head.
    ![Draw Mode toolbar | The Draw Mode toolbar with each tool named: select tools, Cursor, Draw, Erase, Fill, Box, Trim, Carver, Eyedropper and Interpolate](../../assets/blender5.3/shots/gp-draw-mode-toolbar-labelled.png)
 3. Draw two small eyes and a smile.
+   @hint ![Finished face | A hand-drawn face: a big rough circle for the head, two small eyes and a curved smile](finished-face.png)
 
 - [ ] A face with a head, two eyes and a smile
 
