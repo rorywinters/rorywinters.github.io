@@ -20,6 +20,50 @@
     <a class="bar" style="--c:var(--p7)" href="icons/"><b>🔎 Icon sheet</b><span>Look up any Piskel tool or button, and see where it is</span></a>
   </div>
 </header>
+<style>
+  .findpic ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(82px, 1fr)); gap: 8px; }
+  .findpic li { display: flex; margin: 0; min-width: 0; }
+  .findpic li a { flex: 1; min-width: 0; box-sizing: border-box; padding: 0 0 5px; border: 2px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; color: var(--ink); text-align: center; text-decoration: none; font-size: 13px; line-height: 1.2; }
+  .findpic img { display: block; box-sizing: content-box; width: 60px; height: 60px; margin: 0 0 4px; padding: 3px calc(50% - 30px); background: #a9c8ec; }
+  .findpic b, .findpic span { display: block; padding: 0 2px; }
+  .findpic span { color: var(--quiet); font-size: 12px; }
+  .findpic li a:hover { border-color: #7a4fd6; background: #f3eefc; }
+  .findpic li a:focus-visible { border-color: #7a4fd6; background: #f3eefc; outline: 3px solid #7a4fd6; outline-offset: 2px; }
+  @media (max-width: 480px) { .findpic ul { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; } .findpic li a { font-size: 12px; } }
+</style>
+<section class="findpic" aria-labelledby="findpic-h" style="background:#fff;border:1px solid var(--line);border-left:8px solid #7a4fd6;border-radius:12px;padding:12px 14px;margin:0 0 18px">
+  <h2 id="findpic-h" style="font-size:19px;margin:0 0 2px">Find a lesson by picture</h2>
+  <p style="margin:0 0 10px;color:var(--quiet);font-size:15px">Click the thing you want to draw to open its lesson.</p>
+  <ul>
+    <li><a href="lesson-00-three-platforms/"><img src="objects/ground.png" alt="" width="60" height="60"><b>Ground</b><span>Lesson 0</span></a></li>
+    <li><a href="lesson-00-three-platforms/"><img src="objects/stone-block.png" alt="" width="60" height="60"><b>Stone block</b><span>Lesson 0</span></a></li>
+    <li><a href="lesson-00-three-platforms/"><img src="objects/log.png" alt="" width="60" height="60"><b>Log</b><span>Lesson 0</span></a></li>
+    <li><a href="lesson-00-jumping-alien/"><img src="objects/alien.png" alt="" width="60" height="60"><b>Jumping alien</b><span>Lesson 1</span></a></li>
+    <li><a href="lesson-02-side-view-runner/"><img src="objects/runner.png" alt="" width="60" height="60"><b>Runner</b><span>Lesson 2</span></a></li>
+    <li><a href="lesson-03-spinning-coin/"><img src="objects/coin.png" alt="" width="60" height="60"><b>Coin</b><span>Lesson 3</span></a></li>
+    <li><a href="lesson-04-slime-enemy/"><img src="objects/slime.png" alt="" width="60" height="60"><b>Slime</b><span>Lesson 4</span></a></li>
+    <li><a href="lesson-05-heart-and-flag/"><img src="objects/heart.png" alt="" width="60" height="60"><b>Heart</b><span>Lesson 5</span></a></li>
+    <li><a href="lesson-05-heart-and-flag/"><img src="objects/flag.png" alt="" width="60" height="60"><b>Goal flag</b><span>Lesson 5</span></a></li>
+    <li><a href="lesson-06-touch-buttons/"><img src="objects/button-right.png" alt="" width="60" height="60"><b>Right button</b><span>Lesson 6</span></a></li>
+    <li><a href="lesson-06-touch-buttons/"><img src="objects/button-left.png" alt="" width="60" height="60"><b>Left button</b><span>Lesson 6</span></a></li>
+    <li><a href="lesson-06-touch-buttons/"><img src="objects/button-jump.png" alt="" width="60" height="60"><b>Jump button</b><span>Lesson 6</span></a></li>
+    <li><a href="lesson-07-maze-tiles-rover/"><img src="objects/brick-tile.png" alt="" width="60" height="60"><b>Brick tile</b><span>Lesson 7</span></a></li>
+    <li><a href="lesson-07-maze-tiles-rover/"><img src="objects/bush-tile.png" alt="" width="60" height="60"><b>Bush tile</b><span>Lesson 7</span></a></li>
+    <li><a href="lesson-07-maze-tiles-rover/"><img src="objects/rover.png" alt="" width="60" height="60"><b>Rover</b><span>Lesson 7</span></a></li>
+    <li><a href="lesson-08-ghost/"><img src="objects/ghost.png" alt="" width="60" height="60"><b>Ghost</b><span>Lesson 8</span></a></li>
+    <li><a href="lesson-09-spaceship-laser/"><img src="objects/spaceship.png" alt="" width="60" height="60"><b>Spaceship</b><span>Lesson 9</span></a></li>
+    <li><a href="lesson-09-spaceship-laser/"><img src="objects/laser.png" alt="" width="60" height="60"><b>Laser</b><span>Lesson 9</span></a></li>
+    <li><a href="lesson-10-rock-spark/"><img src="objects/space-rock.png" alt="" width="60" height="60"><b>Space rock</b><span>Lesson 10</span></a></li>
+    <li><a href="lesson-10-rock-spark/"><img src="objects/spark.png" alt="" width="60" height="60"><b>Spark</b><span>Lesson 10</span></a></li>
+    <li><a href="lesson-11-bird-pipe/"><img src="objects/bird.png" alt="" width="60" height="60"><b>Bird</b><span>Lesson 11</span></a></li>
+    <li><a href="lesson-11-bird-pipe/"><img src="objects/pipe.png" alt="" width="60" height="60"><b>Pipe</b><span>Lesson 11</span></a></li>
+    <li><a href="lesson-12-crate-ball/"><img src="objects/crate.png" alt="" width="60" height="60"><b>Crate</b><span>Lesson 12</span></a></li>
+    <li><a href="lesson-12-crate-ball/"><img src="objects/ball.png" alt="" width="60" height="60"><b>Ball</b><span>Lesson 12</span></a></li>
+    <li><a href="lesson-13-star-catcher-set/"><img src="objects/basket.png" alt="" width="60" height="60"><b>Basket</b><span>Lesson 13</span></a></li>
+    <li><a href="lesson-13-star-catcher-set/"><img src="objects/star.png" alt="" width="60" height="60"><b>Star</b><span>Lesson 13</span></a></li>
+    <li><a href="lesson-13-star-catcher-set/"><img src="objects/bomb.png" alt="" width="60" height="60"><b>Bomb</b><span>Lesson 13</span></a></li>
+  </ul>
+</section>
 <div id="lessons" data-program="Piskel" data-categories="Getting Started::Platforms, a jumping alien and a side-view runner for your first platformer|Platformer Sprites::A spinning coin, a slime, a heart, a goal flag and touch buttons for the platformer|Maze Sprites::Maze tiles, a rover and a ghost for the top-down maze|Space Shooter Sprites::A spaceship, a laser, a space rock and a spark for the space shooter|Phone Game Sprites::A bird, a pipe, a crate and a ball for the two quick phone games|Star Catcher Sprites::A basket, a star and a bomb for the Star Catcher capstone" data-colour="#7a4fd6">Loading…</div>
 <section class="outside-videos" aria-labelledby="outside-h" style="background:#fff;border:1px solid var(--line);border-left:8px solid #7a4fd6;border-radius:12px;padding:12px 14px;margin:18px 0">
   <h2 id="outside-h" style="font-size:19px;margin:0 0 2px">Outside video series: <a href="https://www.youtube.com/playlist?list=PLO3K3VFvlU6Akj3W29_nMLZFnwNOVbAzI" target="_blank" rel="noreferrer">How to Create Pixel Art and Animations with Piskel</a></h2>
