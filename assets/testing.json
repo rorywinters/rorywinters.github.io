@@ -1,5 +1,12 @@
 [
   {
+    "id": "scratch-2-all-around-legs-dec17",
+    "date": "Dec 17",
+    "title": "Scratch Lesson 2 (Walk Animation), Part 4 All Around: screen wrap removed, and the legs now move for all four arrows with the nested or block (your new screenshot and Code Hint)",
+    "url": "/scratch/s3-walk-animation/",
+    "note": "Open Part 4 and follow steps 7 to 13. Open the Hint on step 9, then the Code Hint: it should show one Copy button, not two."
+  },
+  {
     "id": "scratch-zoom-tip-dec15",
     "date": "Dec 15",
     "title": "Scratch zoom tip (hold Ctrl and roll the center mouse wheel): in the Scratch Navigate sheet on every lesson, and at the Reshape and stripe steps in Lessons 3 and 6. Lesson 6 road step is clearer, with a Hint",
@@ -61,13 +68,6 @@
     "title": "Scratch Lesson 2 (Walk Animation): the Extra (footsteps) rewritten as 7 steps in the right order, with a Code Hint",
     "url": "/scratch/s3-walk-animation/",
     "note": "Open Extra. The Code Hint uses drawn blocks until you send a screenshot of the legs script with the sound blocks."
-  },
-  {
-    "id": "scratch-2-all-around-dec15",
-    "date": "Dec 15",
-    "title": "Scratch Lesson 2 (Walk Animation): new optional Part 4, All Around: the cat points up, down, left and right, with screen wrap (your screenshot and Code Hint)",
-    "url": "/scratch/s3-walk-animation/",
-    "note": "Open Part 4 and follow steps 1 to 10. The cat is upside down walking left; the lesson says that's normal."
   },
   {
     "id": "scratch-1-part4-dec15",

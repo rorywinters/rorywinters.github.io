@@ -1,5 +1,17 @@
 [
  {
+  "file": "shots/all-around-four-directions-four-key-legs.png",
+  "label": "Both finished Part 4 scripts: the cat points and moves four ways, and its legs move for any of the four arrow keys",
+  "where": "Code area, cat (Sprite1), both scripts",
+  "shows": "all around; directions 90, -90, 0, 180; change by 10 / -10; (right or left) or (up or down); next costume; wait .15",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-17",
+  "label_from": "rory-chat",
+  "used_in": [
+   "scratch/s3-walk-animation/"
+  ]
+ },
+ {
   "file": "shots/all-around-four-directions-wrap.png",
   "label": "The finished all around script: the cat points right, left, up or down the way it moves, and wraps at all four edges",
   "where": "Code area, cat (Sprite1), movement script",
@@ -7,9 +19,7 @@
   "version": "Scratch 3 (web)",
   "added": "2026-12-15",
   "label_from": "rory-chat",
-  "used_in": [
-   "scratch/s3-walk-animation/"
-  ]
+  "used_in": []
  },
  {
   "file": "shots/arrow-key-right-script.png",
@@ -748,6 +758,18 @@
   "label_from": "lesson-alt",
   "used_in": [
    "scratch/s1-meet-scratch/"
+  ]
+ },
+ {
+  "file": "shots/or-block-four-keys-nested.png",
+  "label": "How the long or block is built: two or blocks sitting inside a third one",
+  "where": "Code area, the hole of the legs if",
+  "shows": "1 the Part 3 or (right, left), 2 the new or that holds both, 3 another new or (up, down)",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-17",
+  "label_from": "rory-chat",
+  "used_in": [
+   "scratch/s3-walk-animation/"
   ]
  },
  {

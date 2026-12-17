@@ -137,6 +137,7 @@
   // GDScript (Godot) copies with Tabs for indents, the way Godot's editor wants them.
   Array.prototype.forEach.call(document.querySelectorAll('pre'), function (pre) {
     if (pre.closest('.brief') || pre.querySelector('.copybtn')) return;
+    if (pre.getAttribute('data-lang') === 'scratch' || pre.closest('.sp-box')) return;   // Dec 17, 2026: the Scratch Code Hint has its own Copy button
     var code = pre.querySelector('code') || pre;
     var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'copybtn'; btn.textContent = 'Copy';
     btn.title = 'Copy this code';
