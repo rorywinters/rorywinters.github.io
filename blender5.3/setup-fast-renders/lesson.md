@@ -87,26 +87,26 @@ Close Blender first if it is open.
 2. Click **System** ![Windows System icon: a blue screen](../../assets/windows/icon-system.png), then **Display** ![Windows Display icon: a laptop outline](../../assets/windows/icon-display.png), then scroll down and click **Graphics** ![Windows Graphics icon: a graphics card](../../assets/windows/icon-graphics.png). A list of apps appears.
 3. Under **Custom settings for applications**, type `blender` in **Search this list**. If **Blender** shows up, skip to step 7.
 
-![The Windows Graphics page: Search this list, and the Add desktop app button](../../assets/windows/shots/graphics-page-add-app.png)
+![Add desktop app | The Windows Graphics page: Search this list, and the Add desktop app button](../../assets/windows/shots/graphics-page-add-app.png)
 
 4. If it isn't there, click **Add desktop app** ![Add desktop app button](../../assets/windows/icon-add-desktop-app.png). A file window opens. Go to **This PC → Windows (C:) → Program Files → Blender Foundation**. Three folders show.
 
-![Inside Blender Foundation: folders for Blender 5.1, 5.2 and 5.3. Open Blender 5.3](../../assets/windows/shots/add-app-blender-versions.png)
+![Blender 5.3 folder | Inside Blender Foundation: folders for Blender 5.1, 5.2 and 5.3. Open Blender 5.3](../../assets/windows/shots/add-app-blender-versions.png)
 
 5. Open **Blender 5.3**. (The laptops also have 5.1 and 5.2, and each has its own blender. If you still use 5.2 for other lessons, add it the same way later.)
 6. Click **blender**, the big Application (about 124 MB), not **blender-launcher**. Click **Add**. Blender appears in the list.
 
-![Inside the Blender 5.3 folder: blender (Application, about 124 MB) selected, not blender-launcher](../../assets/windows/shots/add-app-blender-exe.png)
+![blender application | Inside the Blender 5.3 folder: blender (Application, about 124 MB) selected, not blender-launcher](../../assets/windows/shots/add-app-blender-exe.png)
 
-![Blender added to the Graphics list, with its path to Blender 5.3 blender.exe](../../assets/windows/shots/graphics-blender-added.png)
+![Blender in the list | Blender added to the Graphics list, with its path to Blender 5.3 blender.exe](../../assets/windows/shots/graphics-blender-added.png)
 
 7. Click **Blender** in the list (or the **⌄** arrow at its right end). Its settings open under it, and **GPU preference** says **Let Windows decide**.
 
-![Blender's settings opened: GPU preference says Let Windows decide](../../assets/windows/shots/graphics-blender-gpu-preference.png)
+![GPU preference | Blender's settings opened: GPU preference says Let Windows decide](../../assets/windows/shots/graphics-blender-gpu-preference.png)
 
 8. Click the **GPU preference** box and choose **High Performance (NVIDIA GeForce RTX …)**. Don't pick **Power Saving (Intel Graphics)**: that's the small, slow chip. The NVIDIA card's name now shows in the box. Leave the other settings as they are.
 
-![The GPU preference choices: Let Windows decide, Power Saving (Intel Graphics), and High Performance (NVIDIA GeForce RTX)](../../assets/windows/shots/graphics-gpu-preference-choices.png)
+![GPU choices | The GPU preference choices: Let Windows decide, Power Saving (Intel Graphics), and High Performance (NVIDIA GeForce RTX)](../../assets/windows/shots/graphics-gpu-preference-choices.png)
 
 9. Windows says you'll need to restart the app to see your changes. Blender is already closed, so this is done.
 
@@ -129,13 +129,13 @@ Your laptop may already be set up this way. If OptiX is already highlighted and 
 2. Tick the **NVIDIA GeForce RTX** card (**5070 Ti** on a laptop, **5060 Ti** on a desktop).
 3. If anything else is ticked (the CPU, such as **Intel Core Ultra 7**, or Intel graphics), untick it. Only the RTX card is ticked now.
 
-![Preferences → System: Cycles Render Devices set to OptiX, NVIDIA GeForce RTX 5060 Ti ticked, Intel Core Ultra 7 265 unticked](../../assets/blender5.3/shots/preferences-system-cycles-optix.png)
+![OptiX ticked | Preferences → System: Cycles Render Devices set to OptiX, NVIDIA GeForce RTX 5060 Ti ticked, Intel Core Ultra 7 265 unticked](../../assets/blender5.3/shots/preferences-system-cycles-optix.png)
 
 4. Blender saves Preferences by itself. To be sure, click the small **☰** button ![The three-line button](../../assets/blender5.3/icon-preferences-save-load.png) in the very bottom left corner of the Preferences window, under the list. (Not the **Save & Load** item in the list: that's a different page.) A short menu opens: if **Auto-Save Preferences** has a tick, you're done; if not, choose **Save Preferences**.
 
-![The Preferences window: the small three-line button is in the very bottom left corner, under the list](../../assets/blender5.3/shots/preferences-save-load-page.png)
+![Three-line button | The Preferences window: the small three-line button is in the very bottom left corner, under the list](../../assets/blender5.3/shots/preferences-save-load-page.png)
 
-![The menu that opens: Auto-Save Preferences ticked, then Save Preferences, Revert to Saved Preferences and Load Factory Preferences](../../assets/blender5.3/shots/preferences-menu-auto-save.png)
+![Save Preferences | The menu that opens: Auto-Save Preferences ticked, then Save Preferences, Revert to Saved Preferences and Load Factory Preferences](../../assets/blender5.3/shots/preferences-menu-auto-save.png)
 5. Close the Preferences window.
 
 - [ ] OptiX is highlighted under Cycles Render Devices
@@ -149,25 +149,25 @@ Your laptop may already be set up this way. If OptiX is already highlighted and 
 2. Set **Render Engine** to **Cycles**. New settings appear under it, including **Device**.
 3. **Device** probably says **CPU**. Change it to **GPU Compute**.
 
-![The Render tab with Render Engine Cycles and Device still on CPU. Change Device to GPU Compute](../../assets/blender5.3/shots/render-tab-cycles-cpu.png)
+![Cycles, still on CPU | The Render tab with Render Engine Cycles and Device still on CPU. Change Device to GPU Compute](../../assets/blender5.3/shots/render-tab-cycles-cpu.png)
 
-![The Device list open: CPU and GPU Compute. Pick GPU Compute](../../assets/blender5.3/shots/render-device-choices.png)
+![Device list | The Device list open: CPU and GPU Compute. Pick GPU Compute](../../assets/blender5.3/shots/render-device-choices.png)
 
-![Done: Render Engine Cycles, Device GPU Compute](../../assets/blender5.3/shots/render-cycles-gpu-compute.png)
+![Cycles, GPU Compute | Done: Render Engine Cycles, Device GPU Compute](../../assets/blender5.3/shots/render-cycles-gpu-compute.png)
 
 ### 3B · Denoise the final render
 
 1. Under **Sampling → Render**, find **Denoise**. Its box is usually ticked already. If not, tick it.
 
-![Sampling → Render: Noise Threshold, Max Samples, Min Samples, Time Limit, then Denoise (ticked, closed)](../../assets/blender5.3/shots/render-sampling-render-denoise-closed.png)
+![Render sampling | Sampling → Render: Noise Threshold, Max Samples, Min Samples, Time Limit, then Denoise (ticked, closed)](../../assets/blender5.3/shots/render-sampling-render-denoise-closed.png)
 
 2. Click the **>** arrow beside **Denoise** (the one under **Render**, not the one under Viewport) to open it. Its settings show.
 3. Set **Denoiser** to **OpenImageDenoise**. It gives the cleanest final picture.
 4. **Use GPU** starts **unticked**. Tick it, so the denoiser runs on the RTX card and stays fast. Leave **Passes**, **Prefilter** and **Quality** as they are.
 
-![Render Denoise: OpenImageDenoise, Passes Albedo and Normal, Prefilter Accurate, Quality High, and Use GPU still unticked. Tick Use GPU](../../assets/blender5.3/shots/render-denoise-oidn-use-gpu-off.png)
+![Use GPU off | Render Denoise: OpenImageDenoise, Passes Albedo and Normal, Prefilter Accurate, Quality High, and Use GPU still unticked. Tick Use GPU](../../assets/blender5.3/shots/render-denoise-oidn-use-gpu-off.png)
 
-![Done: OpenImageDenoise with Use GPU ticked](../../assets/blender5.3/shots/render-denoise-oidn-use-gpu-on.png)
+![Use GPU on | Done: OpenImageDenoise with Use GPU ticked](../../assets/blender5.3/shots/render-denoise-oidn-use-gpu-on.png)
 
 ### 3C · Denoise the viewport
 
@@ -176,11 +176,11 @@ There's a second **Denoise** higher up, under **Sampling → Viewport**. It clea
 1. Tick **Denoise** under **Viewport**, then click its **>** arrow. Its settings show.
 2. Set **Denoiser** to **DLSS**. NVIDIA's DLSS cleans the moving view almost instantly on the RTX card. ([Real-Time Cycles with the DLSS Denoiser](../s14-realtime-cycles-dlss/) shows it in a race.)
 
-![The Viewport Denoiser list: Automatic, OptiX, OpenImageDenoise and DLSS. Pick DLSS here](../../assets/blender5.3/shots/viewport-denoiser-choices.png)
+![Denoiser list | The Viewport Denoiser list: Automatic, OptiX, OpenImageDenoise and DLSS. Pick DLSS here](../../assets/blender5.3/shots/viewport-denoiser-choices.png)
 
 3. An **Upscale Mode** setting appears under it. Leave it on **Balanced**. (DLSS draws the view a bit smaller and sharpens it back up. If the view looks soft, try **Quality**.)
 
-![Viewport Denoise set: Denoiser DLSS, Upscale Mode Balanced](../../assets/blender5.3/shots/viewport-denoise-dlss.png)
+![Denoiser DLSS | Viewport Denoise set: Denoiser DLSS, Upscale Mode Balanced](../../assets/blender5.3/shots/viewport-denoise-dlss.png)
 
 - [ ] Render Engine says Cycles and Device says GPU Compute
 - [ ] Render Denoise: OpenImageDenoise, with Use GPU ticked
@@ -212,7 +212,7 @@ Short version: **DLSS while you work, OpenImageDenoise for the final picture.**
 
 1. Choose **File → Defaults → Save Startup File**. A box asks **Overwrite Startup File**. Click **Overwrite**. A note at the bottom of the window says the startup file is saved.
 
-![The File menu open at Defaults, with Save Startup File: Make the current file the default startup file](../../assets/blender5.3/shots/file-defaults-save-startup.png)
+![Save Startup File | The File menu open at Defaults, with Save Startup File: Make the current file the default startup file](../../assets/blender5.3/shots/file-defaults-save-startup.png)
 
 ![The Overwrite Startup File box: Blender will start next time as it is now. Click Overwrite](../../assets/blender5.3/shots/overwrite-startup-file.png)
 

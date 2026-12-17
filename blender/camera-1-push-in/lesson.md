@@ -96,7 +96,7 @@ Saving your own copy keeps the example file clean for the next lesson.
 
 1. Look at the **Outliner** ![Outliner icon](../../assets/blender5.3/icon-editor-outliner.png) (top-right). It lists every object in folders called collections: **Room**, **Furniture**, **Lights** and **Camera**. The Camera collection is at the bottom, so click the **▾** arrow beside **Furniture** to fold that long list up.
 
-@figure ../../assets/blender/outliner-furniture-folded.png The Outliner after folding Furniture (the 23 means 23 objects are tucked inside). Now Lights and Camera show at the bottom. The camera's row has an orange camera icon (the object) and a green camera icon (its camera settings, the same icon as Object Data Properties).
+@figure ../../assets/blender/outliner-furniture-folded.png Furniture folded | The Outliner after folding Furniture (the 23 means 23 objects are tucked inside). Now Lights and Camera show at the bottom. The camera's row has an orange camera icon (the object) and a green camera icon (its camera settings, the same icon as Object Data Properties).
 
 2. Click the word **Camera** in the Camera collection. Its row highlights in the Outliner.
 3. The camera may be off the edge of the **3D Viewport** ![3D Viewport icon: a grey sphere with axis lines](../../assets/blender5.3/svg/icon-editor-3d-viewport.svg) (the big middle panel). Put the mouse over the viewport and scroll the mouse wheel to zoom out until you see the camera on the right side, outlined in orange.
@@ -106,7 +106,7 @@ The viewport now shows what the camera sees, inside a frame with a darker border
 
 > **Pick the right one:** Blender films through the camera named in **Scene Properties** ![Scene Properties icon: a cone and sphere](../../assets/blender/icon-scene-properties.png) → **Scene** → **Camera**. If camera view shows the wrong thing, open Scene Properties and check the **Camera** box says **Camera**. Click the box to pick a different one.
 
-@figure ../../assets/blender/scene-properties-camera.png Scene Properties: the Camera box shows which camera Blender films through.
+@figure ../../assets/blender/scene-properties-camera.png Camera box | Scene Properties: the Camera box shows which camera Blender films through.
 
 To get out of camera view, move around with the middle mouse button as usual. **View → Cameras → Active Camera** ![Camera view button: a small movie camera](../../assets/blender5.3/icon-nav-camera-view.png) brings you back.
 
@@ -130,7 +130,7 @@ Other fields stay at their defaults.
 1. Check **Camera** is still selected in the Outliner.
 2. Choose **View → Sidebar** and click the **Item** tab (the tabs run down the right edge of the Sidebar). (Shortcut: N)
 
-@figure ../../assets/blender/n-panel-camera-start.png The Item tab's Transform panel with the camera's start numbers typed in.
+@figure ../../assets/blender/n-panel-camera-start.png Camera start numbers | The Item tab's Transform panel with the camera's start numbers typed in.
 
 3. Type the values from the table into the **Location** and **Rotation** boxes, pressing **Enter** after each one. The camera jumps to its new spot.
 
@@ -150,7 +150,7 @@ The camera sits 14 m in front of the scene, at about eye height (2 m), looking s
 1. With the camera selected, open **Object Data Properties** ![Object Data Properties icon for a camera: a green movie camera](../../assets/blender/icon-camera-data.png) (the green movie-camera icon in the Properties editor). It only shows while a camera is selected.
 2. In the **Lens** panel, type **24** in **Focal Length** and press **Enter**. The view gets wider and you see more of the scene.
 
-@figure ../../assets/blender/camera-lens-panel.png The Lens panel with Focal Length at 24 mm.
+@figure ../../assets/blender/camera-lens-panel.png Lens panel | The Lens panel with Focal Length at 24 mm.
 
 3. Type **50**. The view zooms back in, like a telephoto lens.
 4. Type **35** and press **Enter**. This is the value for this lesson: close to what your eyes see.
@@ -179,15 +179,15 @@ Rotation stays 85°, 0°, 0° the whole time. Only **Location Y** changes.
 
 1. In the **Timeline** (bottom of the window), find the three number boxes on the right: the **current frame** box, then **Start** and **End**. It opens showing **End 250**.
 
-@figure ../../assets/blender/timeline-frame-boxes.png The right end of the Timeline: the current frame box, the stopwatch, then Start and End.
+@figure ../../assets/blender/timeline-frame-boxes.png Start and End | The right end of the Timeline: the current frame box, the stopwatch, then Start and End.
 
 2. Click in **End**, type **120** and press **Enter**. The ruler now ends at 120.
 
-@figure ../../assets/blender/timeline-end-120.png After: End reads 120.
+@figure ../../assets/blender/timeline-end-120.png End 120 | After: End reads 120.
 
 3. Open **Output Properties** ![Output Properties icon: a printer](../../assets/blender/icon-output-properties.png). Under **Format**, check **Frame Rate** is **24 fps**.
 
-@figure ../../assets/blender/output-format-frame-range.png Output Properties: Frame Rate 24 fps under Format. Frame Range End already reads 120, because it matches the Timeline.
+@figure ../../assets/blender/output-format-frame-range.png Frame Range | Output Properties: Frame Rate 24 fps under Format. Frame Range End already reads 120, because it matches the Timeline.
 
 
 120 frames at 24 frames per second is 5 seconds.
@@ -197,30 +197,30 @@ Rotation stays 85°, 0°, 0° the whole time. Only **Location Y** changes.
 1. Click **Camera** in the Outliner. The Outliner must show **Camera** highlighted, not another object.
 2. Check the blue playhead is on frame **1**. It's the blue tab and line at the left end of the Timeline.
 
-@figure ../../assets/blender/timeline-playhead-frame1.png The blue playhead on frame 1.
+@figure ../../assets/blender/timeline-playhead-frame1.png Playhead on 1 | The blue playhead on frame 1.
 
 3. Hover the mouse over the camera's **Location** fields in the N panel and press **I**. The three fields turn **yellow** and a diamond appears in the Timeline. (Or right-click a field → **Insert Keyframes**.)
 
-@figure ../../assets/blender/n-panel-location-keyed.png After pressing I on frame 1: the three Location fields are yellow. Rotation stays grey because it isn't keyed.
+@figure ../../assets/blender/n-panel-location-keyed.png Keyed on 1 | After pressing I on frame 1: the three Location fields are yellow. Rotation stays grey because it isn't keyed.
 
-@figure ../../assets/blender/timeline-key-frame1.png The keyframe diamond in the Timeline at frame 1. It's small and sits right on the playhead line, so look closely.
+@figure ../../assets/blender/timeline-key-frame1.png Key on frame 1 | The keyframe diamond in the Timeline at frame 1. It's small and sits right on the playhead line, so look closely.
 
 
 ### 3C · Keyframe the end
 
 1. Drag the playhead to frame **120**, or type **120** in the **current frame** box (the first box on the right of the Timeline, left of the stopwatch). ![Timeline frame boxes: current frame 1, Start 1, End 250](../../assets/blender/timeline-frame-boxes.png)
 
-@figure ../../assets/blender/timeline-playhead-frame120.png The playhead on frame 120. The Play buttons are just above it.
+@figure ../../assets/blender/timeline-playhead-frame120.png Playhead on 120 | The playhead on frame 120. The Play buttons are just above it.
 
 2. Type **−7** in **Location Y** and press **Enter**. The field turns **orange**: changed, but not keyed yet. **X** and **Z** are **green**: they're animated, but this frame has no keyframe yet. The camera view jumps closer.
 
-@figure ../../assets/blender/n-panel-location-changed.png On frame 120 before pressing I: Y is orange (changed), X and Z are green (animated, no key on this frame). After I, all three turn yellow.
+@figure ../../assets/blender/n-panel-location-changed.png Location changed | On frame 120 before pressing I: Y is orange (changed), X and Z are green (animated, no key on this frame). After I, all three turn yellow.
 
 3. Hover over the Location fields and press **I**. They turn yellow and a second diamond appears.
 
-@figure ../../assets/blender/n-panel-location-keyed-120.png After pressing I on frame 120: all three Location fields are yellow.
+@figure ../../assets/blender/n-panel-location-keyed-120.png Keyed on 120 | After pressing I on frame 120: all three Location fields are yellow.
 
-@figure ../../assets/blender/timeline-key-frame120.png The second keyframe diamond, on frame 120.
+@figure ../../assets/blender/timeline-key-frame120.png Key on frame 120 | The second keyframe diamond, on frame 120.
 
 4. Stay in camera view and click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg). (Shortcut: Spacebar) Blender jumps back to frame 1 and the camera glides toward the scene, over and over. Click **Pause**.
 
@@ -242,7 +242,7 @@ Watch the start and end: the camera eases in slowly and eases out slowly instead
 1. Open **Render Properties** ![Render Properties icon: a camera back](../../assets/blender/icon-render-properties.png) (near the top of the Properties editor).
 2. Check **Render Engine** says **EEVEE**, at the top of Render Properties. If it says something else, click it and choose **EEVEE**.
 
-@figure ../../assets/blender/render-engine-eevee.png Render Properties with Render Engine set to EEVEE.
+@figure ../../assets/blender/render-engine-eevee.png EEVEE | Render Properties with Render Engine set to EEVEE.
 
 
 EEVEE renders each frame in about a second on the lab laptops, so a 5-second clip is ready in a couple of minutes. Cycles looks more realistic but is much slower, so this series uses EEVEE.
@@ -265,12 +265,12 @@ EEVEE renders each frame in about a second on the lab laptops, so a 5-second cli
 1. Open **Output Properties** ![Output Properties icon: a printer](../../assets/blender/icon-output-properties.png).
 2. Check **Resolution X** and **Y** read **1920** and **1080**, and set **%** to **50** for this test. The dark camera border keeps the same shape.
 
-@figure ../../assets/blender/output-properties-tab.png Output Properties: the printer tab is highlighted in the icon column on the left. This picture shows % at 100 (the final setting); type 50 for your test render.
+@figure ../../assets/blender/output-properties-tab.png Output tab | Output Properties: the printer tab is highlighted in the icon column on the left. This picture shows % at 100 (the final setting); type 50 for your test render.
 
 3. In the **Output** section, change **Media Type** to **Video**. An **Encoding** section appears underneath.
 4. Set **Container** to **MPEG-4** and check the rest matches the table.
 
-@figure ../../assets/blender/output-video-encoding.png The Output and Encoding settings: Media Type Video, Container MPEG-4, Video Codec H.264, Output Quality Medium Quality. The path at the top still says /tmp\ — you change it in 4C.
+@figure ../../assets/blender/output-video-encoding.png Video settings | The Output and Encoding settings: Media Type Video, Container MPEG-4, Video Codec H.264, Output Quality Medium Quality. The path at the top still says /tmp\ — you change it in 4C.
 
 
 > **Pick the right one:** older Blender versions have no Media Type. There, set **File Format** to **FFmpeg Video**.
@@ -283,7 +283,7 @@ EEVEE renders each frame in about a second on the lab laptops, so a 5-second cli
 
 1. In the **Output** section, find the path box. It starts as `/tmp\`, a hidden system folder you'd never find again.
 
-@figure ../../assets/blender/output-path-default.png The Output section before you change it: the path says /tmp\ and the folder icon is on the right.
+@figure ../../assets/blender/output-path-default.png Output path before | The Output section before you change it: the path says /tmp\ and the folder icon is on the right.
 
 2. Set where the video goes. Use whichever way you like:
    - **Quick way:** double-click in the path box, select everything (Ctrl+A), type `//camera1_pushin_v1_` and press **Enter**. The two slashes mean "the same folder as my .blend file".

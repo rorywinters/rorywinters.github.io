@@ -155,22 +155,33 @@
         flush(); var res = list(lines, i, l.match(/^\s*/)[0].length); out += res.html; i = res.i; continue;
       }
       var img = l.match(/^!\[([^\]]*)\]\(([^)]+)\)\s*$/);
-      if (img) { flush(); var il = shotLabel(img[1]); out += '<details class="shot"><summary>' + esc(il.l || 'Show screenshot') + '</summary><img src="' + img[2] + '" alt="' + esc(il.a) + '" loading="lazy"></details>'; i++; continue; }
+      if (img) { flush(); var il = shotLabel(img[1]); out += shotOpen(il.l, img[2]) + '<img src="' + img[2] + '" alt="' + esc(il.a) + '" loading="lazy"></details>'; i++; continue; }
       // @figure+ marks a picture that always shows (a "what you'll make" picture), even with Screenshots Off
       var fig = l.match(/^@figure(\+?)\s+(\S+)(?:\s+(.*))?$/);
       if (fig) { var keepPic = fig[1] === '+'; fig = [fig[0], fig[2], fig[3]]; }
       // Screenshots start collapsed behind a Show screenshot button (Rory, Dec 4, 2026). Only @figure+ pictures, videos and drawn art (img/ folders) still show open.
-      if (fig && !keepPic && !/\.(mp4|webm)$/i.test(fig[1]) && !isArt(fig[1])) { flush(); out += '<details class="shot"><summary>Show screenshot</summary><img src="' + fig[1] + '" alt="' + esc(fig[2] || '') + '" loading="lazy">' + (fig[2] ? '<p class="cap">' + inline(fig[2]) + '</p>' : '') + '</details>'; i++; continue; }
+      if (fig && !keepPic && !/\.(mp4|webm)$/i.test(fig[1]) && !isArt(fig[1])) { flush(); var fl = shotLabel(fig[2]); fig[2] = fl.a; out += shotOpen(fl.l, fig[1]) + '<img src="' + fig[1] + '" alt="' + esc(fig[2] || '') + '" loading="lazy">' + (fig[2] ? '<p class="cap">' + inline(fig[2]) + '</p>' : '') + '</details>'; i++; continue; }
       if (fig) { flush(); var isVid = /\.(mp4|webm)$/i.test(fig[1]); out += '<figure class="fig' + (isVid || isArt(fig[1]) ? '' : (keepPic ? ' keepshot' : ' lshot')) + '">' + (isVid ? '<video src="' + fig[1] + '" controls muted loop playsinline preload="metadata"></video>' : '<img src="' + fig[1] + '" alt="' + esc(fig[2] || '') + '" loading="lazy">') + (fig[2] ? '<figcaption>' + inline(fig[2]) + '</figcaption>' : '') + '</figure>'; i++; continue; }
       var vid = l.match(/^@video\s+(\S+)(?:\s+(.*))?$/);
-      if (vid) { flush(); out += '<details class="shot"><summary>▶ ' + esc(vid[2] || 'Show video') + '</summary><div class="video"><iframe src="' + ytEmbed(vid[1]) + '" allowfullscreen loading="lazy"></iframe></div></details>'; i++; continue; }
+      if (vid) { flush(); out += '<details class="shot' + ' vidshot' + '"><summary>▶ ' + esc(vid[2] || 'Show video') + '</summary><div class="video"><iframe src="' + ytEmbed(vid[1]) + '" allowfullscreen loading="lazy"></iframe></div></details>'; i++; continue; }
       para.push(l.trim()); i++;
     }
     flush(); return out;
   }
 
   // Dec 17, 2026 (Rory: "We could label it Sky and the other more clearly labelled"): a short label before " | " in the picture's
-  // words goes on its button: "![Sky | The sky drawn](sky.png)" makes a "Sky" button. With no label it still says Show screenshot.
+  // words goes on its button: "![Sky | The sky drawn](sky.png)" makes a "Sky" button. See autoLabel for pictures with no label.
+  // Dec 17, 2026 (Rory): other screenshots are "Screen Hint: detail" in blue; Image Hint is yellow, Code Hint purple, never grey. The whole site, Blender 5.2 too.
+  // With no label written in the lesson, the button takes its words from the picture's file name, so every picture on the site has one:
+  // "fusion-parallel-heights-tab.png" -> "Parallel heights tab".
+  function autoLabel(src) {
+    var f = (src || '').split('/').pop().replace(/\?.*$/, '').replace(/\.\w+$/, '').replace(/[-_]+/g, ' ').trim();
+    f = f.replace(/^(\w+) big$/i, 'Finished $1').replace(/^icon\s+(.+)$/i, '$1 button').replace(/ tooltip$/i, ' button').replace(/^(fusion|pong|cm|graph|n panel)\s+(?=\S)/i, '').replace(/\b(where|in view editor|full window|page|window) ?$/i, function (m) { return /window|page/i.test(m) ? m : ''; });
+    var w = f.split(/\s+/).slice(0, 4); while (w.length > 1 && /^(and|of|on|in|to|the|with|from|as|at|is)$/i.test(w[w.length - 1])) w.pop();
+    f = w.join(' ').replace(/\b(2d|3d|fbx|gpu|cpu|nc|hsv|svg|ui|png|uv|id|x|y|z)\b/gi, function (m) { return m.toUpperCase(); });
+    return f ? f.charAt(0).toUpperCase() + f.slice(1) : '';
+  }
+  function shotOpen(label, src) { label = label || autoLabel(src); return '<details class="shot screen"><summary>Screen Hint' + (label ? ': ' + esc(label) : '') + '</summary>'; }
   function shotLabel(alt) { var k = (alt || '').indexOf(' | '); return k > 0 ? { l: alt.slice(0, k).trim(), a: alt.slice(k + 3).trim() } : { l: '', a: alt || '' }; }
 
   function list(lines, i, indent) {
@@ -182,12 +193,12 @@
           // Dec 10, 2026 (Rory: "add graphics to help select flow ... have the hint closed and it opens with a Left Click ... labelled Hint"):
           // "   @hint ![Caption 1](a.png) > ![Caption 2](b.png)" under a step makes one closed Image Hint button (renamed from Hint, Rory, Dec 17, 2026) holding the pick-by-pick pictures, numbered, with arrows between.
           if (/^@hint\s/.test(l.trim())) { var hp = [], hlab = '', hre = /!\[([^\]]*)\]\(([^)]+)\)/g, hm;
-            while ((hm = hre.exec(l)) !== null) { var hl = shotLabel(hm[1]); if (!hp.length) hlab = hl.l; hm[1] = hl.a; hp.push('<figure class="hstep"><img src="' + hm[2] + '" alt="' + esc(hm[1]) + '" loading="lazy"><figcaption><b>' + (hp.length + 1) + '</b> ' + inline(hm[1]) + '</figcaption></figure>'); }
+            while ((hm = hre.exec(l)) !== null) { var hl = shotLabel(hm[1]); if (!hp.length) hlab = hl.l || autoLabel(hm[2]); hm[1] = hl.a; hp.push('<figure class="hstep"><img src="' + hm[2] + '" alt="' + esc(hm[1]) + '" loading="lazy"><figcaption><b>' + (hp.length + 1) + '</b> ' + inline(hm[1]) + '</figcaption></figure>'); }
             html = html.replace(/<\/li>$/, '') + '<details class="shot hint"><summary>Image Hint' + (hlab ? ': ' + esc(hlab) : '') + '</summary><div class="hflow">' + hp.join('<span class="harrow" aria-hidden="true">➜</span>') + '</div></details></li>'; i++; continue; }
           // A screenshot indented under a step sits right inside that step, as a small button (Rory, Dec 4, 2026).
           var sim = l.trim().match(/^!\[([^\]]*)\]\(([^)]+)\)$/) || l.trim().match(/^@figure\s+(\S+)\s*(.*)$/);
           if (sim) { var ssrc = /^!/.test(l.trim()) ? sim[2] : sim[1], salt = /^!/.test(l.trim()) ? sim[1] : sim[2], slab = shotLabel(salt); salt = slab.a;
-            html = html.replace(/<\/li>$/, '') + '<details class="shot"><summary>' + esc(slab.l || 'Show screenshot') + '</summary><img src="' + ssrc + '" alt="' + esc(salt) + '" loading="lazy">' + (/^@/.test(l.trim()) && salt ? '<p class="cap">' + inline(salt) + '</p>' : '') + '</details></li>'; i++; continue; }
+            html = html.replace(/<\/li>$/, '') + shotOpen(slab.l, ssrc) + '<img src="' + ssrc + '" alt="' + esc(salt) + '" loading="lazy">' + (/^@/.test(l.trim()) && salt ? '<p class="cap">' + inline(salt) + '</p>' : '') + '</details></li>'; i++; continue; }
           html = html.replace(/<\/li>$/, '') + ' ' + inline(l.trim()) + '</li>'; i++; continue; }
         break;
       }
@@ -368,7 +379,7 @@
     // Navigate cheat sheets for every program that has one (Script 5, assets/cheatsheet.js decides where the buttons go).
     var cs = document.createElement('script'); cs.src = base + 'assets/cheatsheet.js?v=20261215a'; document.body.appendChild(cs);
     // Script 26: Scratch Code Hint (pseudocode on the left, blocks drawn on the right, line for line) for every ```scratch fence.
-    if (root.querySelector('pre[data-lang="scratch"]')) { var sp = document.createElement('script'); sp.src = base + 'assets/scratch-pseudo.js?v=20261212e'; document.body.appendChild(sp); }
+    if (root.querySelector('pre[data-lang="scratch"]')) { var sp = document.createElement('script'); sp.src = base + 'assets/scratch-pseudo.js?v=20261217a'; document.body.appendChild(sp); }
   }).catch(function () { root.innerHTML = '<p>Sorry, this lesson could not be loaded.</p>'; });
 })();
 

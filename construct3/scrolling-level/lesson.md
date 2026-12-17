@@ -58,7 +58,7 @@ The **platform positions** (Part 5) are amber. The **HUD layer** (Part 4) is red
 
 If a bar is missing, open **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png) **→ View** and tick it. To see the whole long layout, hold **Ctrl** and scroll the mouse wheel over it (this only zooms the editor view).
 
-![Where the panels are in Construct 3: Properties Bar on the left, main toolbar and the Layout 1 and Event sheet 1 tabs along the top, the Layout in the middle, the Asset Browser along the bottom, the Project Bar top right and the Layers Bar bottom right](../../assets/construct3/shots/panel-locations.png)
+![Where the panels are | Where the panels are in Construct 3: Properties Bar on the left, main toolbar and the Layout 1 and Event sheet 1 tabs along the top, the Layout in the middle, the Asset Browser along the bottom, the Project Bar top right and the Layers Bar bottom right](../../assets/construct3/shots/panel-locations.png)
 
 ```brief
 Part 1 · Open your platformer

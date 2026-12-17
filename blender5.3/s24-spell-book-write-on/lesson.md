@@ -95,7 +95,7 @@ Wider edge | Map Range From Min −0.2 · From Max 0.2 | a softer, wider glow li
 
 This is the node tree you're building. The three dotted frames match sections 2A, 2B and 2C.
 
-@figure reveal-node-tree.svg The finished glow line. Texture Coordinate gives each letter's position from left (0) to right (1). Subtract moves the glow line. Map Range gives it a soft edge. Multiply sets how bright the glow is, and the orange wire carries that into Emission Strength.
+@figure reveal-node-tree.svg Finished nodes | The finished glow line. Texture Coordinate gives each letter's position from left (0) to right (1). Subtract moves the glow line. Map Range gives it a soft edge. Multiply sets how bright the glow is, and the orange wire carries that into Emission Strength.
 
 To add each node: in the Shader Editor's header choose **Add**, type the node's name in the search box at the top of the menu, click it, then click to drop it. Drop the nodes in a row, left of the Principled BSDF.
 

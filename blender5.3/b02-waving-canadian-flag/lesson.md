@@ -117,7 +117,7 @@ The flag is a flat rectangle with enough faces for the cloth to ripple.
 2. Click the default cube and choose **Object → Delete** ![Delete icon](../../assets/blender5.3/icon-delete-x.png). (Shortcut: X)
 3. Choose **Add → Mesh** ![Mesh icon](../../assets/blender5.3/svg/icon-add-mesh.svg) **→ Plane** ![Plane icon](../../assets/blender5.3/icon-mesh-plane.png). (Shortcut: Shift+A)
 4. Choose **View → Sidebar** and click the **Item** tab ![Item tab](../../assets/blender5.3/icon-sidebar-item-tab-flat.png). (Shortcut: N)
-   ![The Sidebar Item tab in Object Mode: Location, Rotation, Scale and Dimensions boxes](../../assets/blender5.3/shots/sidebar-item-object-mode.png)
+   ![Item tab, Object Mode | The Sidebar Item tab in Object Mode: Location, Rotation, Scale and Dimensions boxes](../../assets/blender5.3/shots/sidebar-item-object-mode.png)
 5. Under **Scale**, click the **X** box, type `2` and press **Enter**. The plane becomes a 2:1 rectangle, the shape of the Canadian flag. Scaling along X keeps the flag wide and the picture right-side up later. (Shortcut: S, X, 2, Enter)
 
 ```panel
@@ -186,7 +186,7 @@ Z | 0°
 ### 3B · Cloth
 
 1. In the **Properties** editor, click the **Physics** tab ![Physics tab](../../assets/blender5.3/icon-tab-physics.png) (blue circle with an orbit) and click **Cloth**.
-   ![The Properties tabs with their names: Physics is the blue circle with an orbit, Data the green triangle](../../assets/blender5.3/shots/properties-visible-tabs.png)
+   ![Properties tabs | The Properties tabs with their names: Physics is the blue circle with an orbit, Data the green triangle](../../assets/blender5.3/shots/properties-visible-tabs.png)
 2. Click the **>** arrow beside **Shape** to open it, and set **Pin Group** to **Pin**.
 3. In the **Timeline**, click the current frame box and type `1`. Click **Play** ![Play icon](../../assets/blender5.3/svg/icon-play.svg). (Shortcut: Space)
 
@@ -282,7 +282,7 @@ Thickness | 0.01 m
 
 4. Check the stack reads **Cloth**, **Subdivision Surface**, **Solidify** from top to bottom. Never click **Apply** on any of them.
 5. Open the **Material** tab ![Material tab](../../assets/blender5.3/icon-tab-material.png). Set **Roughness** to `0.8`. Click the **>** beside **Sheen** and set its **Weight** to `0.3`. The flag looks like fabric instead of plastic.
-   ![The Material tab's Surface panel: Base Color, Metallic, Roughness, and closed panels including Sheen](../../assets/blender5.3/shots/material-principled-panels.png)
+   ![Surface panel | The Material tab's Surface panel: Base Color, Metallic, Roughness, and closed panels including Sheen](../../assets/blender5.3/shots/material-principled-panels.png)
 6. **Flagpole:** choose **Add → Mesh** ![Mesh icon](../../assets/blender5.3/svg/icon-add-mesh.svg) **→ Cylinder** ![Cylinder icon](../../assets/blender5.3/svg/icon-mesh-cylinder.svg). In the **Item** tab set its size and place it just left of the pinned corners.
 
 ```panel

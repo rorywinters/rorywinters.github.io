@@ -81,7 +81,7 @@ Use a large brush and low strength. Rolling hills have long, gentle slopes with 
 @figure selection-mode-menu.png The Selection Mode drop-down, open. Landscape is the second choice.
 
 1. Click the **Selection Mode ▾** drop-down (main toolbar, top left) and choose **Landscape** ![Landscape icon: two grey mountain peaks](../../assets/unreal/icon-landscape-mode.png). (Shortcut: Shift+2) The landscape tools open in the left side panel, and the drop-down now reads **Landscape Mode**.
-@figure landscape-manage-create.png The Landscape panel on the Manage tab: **New** is selected (blue), **Create New** is chosen, and the blue **Create** button is at the bottom.
+@figure landscape-manage-create.png Create Landscape | The Landscape panel on the Manage tab: **New** is selected (blue), **Create New** is chosen, and the blue **Create** button is at the bottom.
 
 2. The left side panel opens on the **Manage** tab with **New** ![New button: a white landscape with a plus](../../assets/unreal/icon-landscape-new.png) selected and **Create New** chosen. Leave all the settings as they are (Section Size **63×63 Quads**, Number of Components **8 × 8**).
 3. Scroll to the bottom of the panel and click the blue **Create** ![Create button: a blue button](../../assets/unreal/icon-landscape-create.png) button. A large flat grid appears in the viewport.
@@ -147,7 +147,7 @@ You make one small clump of 5 blades. Unreal copies it thousands of times, so ke
 5. Use **Mesh → Transform → Rotate**, **Scale** and **Move** with the values from the table, one at a time, pressing the axis letter, typing the number and pressing **Enter**. The plane stands up as a thin strip with its bottom edge on the ground. **Shortcut: R X 90 · S X 0.02 · S Z 0.18 · G Z 0.18** (press Enter after each)
 6. Choose **Edge → Loop Cut and Slide** and hover over a long side so the cut runs across the blade. Click, right-click, and set **Number of Cuts** to **3** in the operator panel. **Shortcut: Ctrl+R**
 
-@figure blade-loop-cuts.png The blade standing up on the ground, with 3 loop cuts (yellow lines) across it.
+@figure blade-loop-cuts.png 3 loop cuts | The blade standing up on the ground, with 3 loop cuts (yellow lines) across it.
 
 7. Click **Edge Select** in the header and click the top edge. Choose **Mesh → Merge → At Center**. The top becomes a point. **Shortcut: 2, then M → At Center**
 8. Click **Vertex Select**, click the tip, choose **Mesh → Transform → Move**, press **Y**, type **0.1** and press Enter. The tip bends. **Shortcut: 1, click the tip, G Y 0.1**

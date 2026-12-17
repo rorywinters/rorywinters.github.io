@@ -76,7 +76,7 @@ Job time | About 15 in per level × 7 ÷ 10 in/min | About 11 min · compare to 
 
 @figure ../../assets/fusion/workspace-menu.png The workspace list under the DESIGN ▾ box. MANUFACTURE is about two-thirds of the way down.
 
-@figure ../../assets/fusion/manufacture-toolbar.png The MILLING tab of the MANUFACTURE toolbar. From left: SETUP, 2D, 3D, DRILLING, MULTI-AXIS, MODIFY, ACTIONS, MANAGE, INSPECT and SELECT. This lesson uses SETUP, 2D, ACTIONS and MANAGE.
+@figure ../../assets/fusion/manufacture-toolbar.png MILLING tab | The MILLING tab of the MANUFACTURE toolbar. From left: SETUP, 2D, 3D, DRILLING, MULTI-AXIS, MODIFY, ACTIONS, MANAGE, INSPECT and SELECT. This lesson uses SETUP, 2D, ACTIONS and MANAGE.
 
 ### 1B · The Setup: stock and work zero
 
@@ -99,15 +99,15 @@ The Setup tells Fusion what the stock is, where zero is, and which way is up. If
 
 @figure setup-tab.png The Setup tab: Machine left empty, Operation Type Milling, Orientation Model orientation, Origin Stock box point with the Box Point button pressed, and Model showing Body.
 
-@figure wcs-top-centre.png Work zero on the top centre. The white dots are the stock box points you can pick. After clicking the dot in the middle of the top, the arrows start there: blue Z up, red X to the right, green Y to the back.
+@figure wcs-top-centre.png Work zero | Work zero on the top centre. The white dots are the stock box points you can pick. After clicking the dot in the middle of the top, the arrows start there: blue Z up, red X to the right, green Y to the back.
 5. Check that **Model** shows **Body** (your block). Leave **Fixture** and **Accessibility Analysis** alone.
 6. Click the **Stock** tab. Leave **Mode** on **Relative size box**. Fusion starts with 1 mm of extra stock added to the sides and top, as in the picture below.
 
-@figure stock-tab-default.png The Stock tab as it first opens: Relative size box, with 1.00 mm added to the sides and top. Stock Dimensions shows 103.6 × 78.2 × 26.4 mm, a little bigger than the block. The next step takes that extra away.
+@figure stock-tab-default.png Stock tab | The Stock tab as it first opens: Relative size box, with 1.00 mm added to the sides and top. Stock Dimensions shows 103.6 × 78.2 × 26.4 mm, a little bigger than the block. The next step takes that extra away.
 
 7. Click the **Stock Offset Mode** list and choose **No additional stock**. The offset boxes go away and **Stock Dimensions** changes to **101.6 × 76.2 × 25.4 mm**. That is exactly 4 × 3 × 1 in (Fusion shows CAM sizes in mm here), so the stock box now sits right on the block.
 
-@figure stock-no-additional.png Stock Offset Mode set to No additional stock. Stock Dimensions now read 101.6 (behind the list) × 76.2 × 25.4 mm: exactly the 4 × 3 × 1 in block.
+@figure stock-no-additional.png No additional stock | Stock Offset Mode set to No additional stock. Stock Dimensions now read 101.6 (behind the list) × 76.2 × 25.4 mm: exactly the 4 × 3 × 1 in block.
 
 > **Why this matters:** the work zero you picked is the centre of the **stock** top. With 1 mm of extra stock, zero would float 1 mm above the real block and the groove would come out 1 mm too shallow.
 8. Click the **Post Process** ![Post Process icon: G1 G2 in blue](../../assets/fusion/icon-post-process.png) tab. Set **Program Name/Number** to **1001** and **Program Comment** to **Groove Block**. Leave **WCS Offset** at **0**.

@@ -86,7 +86,7 @@ More logos | Ctrl+D duplicate × 3 | Modulate colours · Rotation 45°
 
 1. Open **Godot**. The **Project Manager** window opens with a list of projects. The first time, it says **You don't have any projects yet**.
 
-@figure ../../assets/godot/project-manager-empty.png The Project Manager the first time: no projects yet. Create New Project in the middle does the same as + Create at the top left.
+@figure ../../assets/godot/project-manager-empty.png No projects yet | The Project Manager the first time: no projects yet. Create New Project in the middle does the same as + Create at the top left.
 
 2. Click **+ Create** ![Create button: a plus sign and the word Create](../../assets/godot/icon-pm-create.png) (top-left). The **Create New Project** window opens.
 3. In **Project Name**, type `MyFirst2D`. Check that **Create Folder** is ticked, so Godot makes a folder for it.
@@ -95,14 +95,14 @@ More logos | Ctrl+D duplicate × 3 | Modulate colours · Rotation 45°
 
 > **Yellow warning: "The selected path is not empty"?** You already made MyFirst2D, maybe on another laptop. Your projects save to OneDrive, so they follow you to any school computer you sign in to. Don't click Create. Click **Cancel**, then click **Import** ![Import button: a folder and the word Import](../../assets/godot/icon-pm-import.png) in the Project Manager, open **OneDrive - Winnipeg School Division → Documents →** your MyFirst2D folder, and choose **project.godot**. If a box says **This folder is not empty**, click **Cancel**, never OK: OK pulls everything in that folder into your project.
 
-@figure ../../assets/godot/create-project-not-empty.png The yellow warning under Project Path means a folder with this name is already there. Cancel and use Import instead.
+@figure ../../assets/godot/create-project-not-empty.png Folder warning | The yellow warning under Project Path means a folder with this name is already there. Cancel and use Import instead.
 
-@figure ../../assets/godot/warning-folder-not-empty.png If this box comes up, click Cancel.
+@figure ../../assets/godot/warning-folder-not-empty.png Folder warning | If this box comes up, click Cancel.
 6. Next time, your project is listed in the Project Manager with its folder and the Godot version, **4.6**. Double-click it to open it.
 
-@figure project-list.png A project in the Project Manager list: its name, its folder in OneDrive Documents, and the Godot version (4.6) it was made with.
+@figure project-list.png Project in the list | A project in the Project Manager list: its name, its folder in OneDrive Documents, and the Godot version (4.6) it was made with.
 
-@figure ../../assets/godot/editor-new-project-3d.png A new project opens in the 3D view, with an empty scene. That's normal: you switch to 2D in Part 2.
+@figure ../../assets/godot/editor-new-project-3d.png New project | A new project opens in the 3D view, with an empty scene. That's normal: you switch to 2D in Part 2.
 
 - [ ] The Godot editor is open, with **MyFirst2D** in the title bar
 
@@ -117,7 +117,7 @@ More logos | Ctrl+D duplicate × 3 | Modulate colours · Rotation 45°
 2. Find the **Scene** dock (top-left), the **FileSystem** dock (bottom-left) and the **Inspector** (right side).
 3. In the FileSystem dock, find **icon.svg** ![icon.svg in the FileSystem dock, under res://](../../assets/godot/icon-file-icon-svg.png). It's the Godot logo, and every new project has it.
 
-@figure ../../assets/godot/filesystem-icon-svg.png The FileSystem dock (bottom-left): res:// is your project folder, and icon.svg is inside it.
+@figure ../../assets/godot/filesystem-icon-svg.png FileSystem dock | The FileSystem dock (bottom-left): res:// is your project folder, and icon.svg is inside it.
 
 4. Scroll in the viewport to zoom, and middle-drag to move around. A faint **purple-blue rectangle** shows the edges of the game window. Your scene should fit inside it.
 
@@ -130,11 +130,11 @@ More logos | Ctrl+D duplicate × 3 | Modulate colours · Rotation 45°
 
 1. In the **Scene** dock, click **2D Scene** ![2D Scene button: a blue circle and the words 2D Scene](../../assets/godot/icon-root-2d-scene.png). A node called **Node2D** ![Node2D icon: a blue circle](../../assets/godot/icon-node-2d.png) appears. It is the **root**, the top of the scene tree.
 
-@figure ../../assets/godot/editor-2d-node2d-root.png After clicking 2D Scene: Node2D is the root in the Scene dock, and the purple-blue rectangle in the viewport is the edge of the game window.
+@figure ../../assets/godot/editor-2d-node2d-root.png Node2D root | After clicking 2D Scene: Node2D is the root in the Scene dock, and the purple-blue rectangle in the viewport is the edge of the game window.
 
 2. Click the name **Node2D** (the words, not the blue circle icon beside them). When it turns into a box you can type in, type `Main` and press **Enter**. If it doesn't, right-click **Node2D** and choose **Rename** ![Rename in the right-click menu](../../assets/godot/menu-item-rename.png). **Shortcut: F2**
 
-@figure ../../assets/godot/scene-dock-node2d.png The Scene dock: click the word Node2D to rename it, not the blue circle beside it.
+@figure ../../assets/godot/scene-dock-node2d.png Scene dock | The Scene dock: click the word Node2D to rename it, not the blue circle beside it.
 
 > Don't double-click the node: that only centres the view on it.
 
@@ -146,17 +146,17 @@ More logos | Ctrl+D duplicate × 3 | Modulate colours · Rotation 45°
 
 1. With **Main** selected, click the **+** ![Add Child Node button: a plus sign](../../assets/godot/icon-add-child-node.png) button at the top of the Scene dock (**Add Child Node**, Shortcut: Ctrl+A). The **Create New Node** window opens.
 
-@figure ../../assets/godot/create-new-node-window.png The Create New Node window. Type in the Search box at the top to find a node instead of scrolling the long list.
+@figure ../../assets/godot/create-new-node-window.png Create New Node | The Create New Node window. Type in the Search box at the top to find a node instead of scrolling the long list.
 
 2. Type `sprite2d`, click **Sprite2D** ![Sprite2D icon: a blue smiling face](../../assets/godot/icon-node-sprite-2d.png) and click **Create**. **Sprite2D** ![Sprite2D icon: a blue smiling face](../../assets/godot/icon-node-sprite-2d.png) appears, indented under Main.
 
-@figure ../../assets/godot/search-sprite2d.png Searching sprite2d: pick Sprite2D (highlighted), not AnimatedSprite2D just above it.
+@figure ../../assets/godot/search-sprite2d.png Pick Sprite2D | Searching sprite2d: pick Sprite2D (highlighted), not AnimatedSprite2D just above it.
 
 > **Pick the right one:** **Sprite2D** ![Sprite2D icon: a blue smiling face](../../assets/godot/icon-node-sprite-2d.png), not **Sprite3D** or **AnimatedSprite2D** ![AnimatedSprite2D icon: stacked blue faces](../../assets/godot/icon-node-animated-sprite-2d.png). Sprite2D is the plain 2D picture node.
 
 3. Drag **icon.svg** ![icon.svg in the FileSystem dock, under res://](../../assets/godot/icon-file-icon-svg.png) from the **FileSystem** dock onto the empty **Texture** box ![Texture box in the Inspector, showing <empty>](../../assets/godot/inspector-texture-empty.png) in the **Inspector**. The Godot logo appears in the viewport.
 
-@figure ../../assets/godot/inspector-texture-filled.png The Texture box now shows the Godot logo. The curved arrow beside it means the setting was changed; clicking it would empty the box again.
+@figure ../../assets/godot/inspector-texture-filled.png Texture filled | The Texture box now shows the Godot logo. The curved arrow beside it means the setting was changed; clicking it would empty the box again.
 
 ### 3C · Place it, turn it, scale it
 
@@ -166,11 +166,11 @@ More logos | Ctrl+D duplicate × 3 | Modulate colours · Rotation 45°
 | **Rotation** | `0` ° | |
 | **Scale** | `1` | `1` |
 
-@figure ../../assets/godot/inspector-node2d-transform.png The Inspector: Transform is the first row under the Node2D heading. Click the › arrow or the word to open it. (Sprite2D shows the same Node2D section, below its own Sprite2D settings.)
+@figure ../../assets/godot/inspector-node2d-transform.png Transform row | The Inspector: Transform is the first row under the Node2D heading. Click the › arrow or the word to open it. (Sprite2D shows the same Node2D section, below its own Sprite2D settings.)
 
 1. In the **Inspector**, find **Transform** under **Node2D** ![Node2D icon: a blue circle](../../assets/godot/icon-node-2d.png) and click it to open it. Type **Position x** `576` and **y** `324`. The logo jumps to the middle of the game window. 576 × 324 is half of the window's 1152 × 648 pixels.
 
-@figure ../../assets/godot/inspector-transform-open.png Transform open: Position x and y, Rotation, Scale and Skew. Click a number, type the new value and press Enter.
+@figure ../../assets/godot/inspector-transform-open.png Transform open | Transform open: Position x and y, Rotation, Scale and Skew. Click a number, type the new value and press Enter.
 
 @figure ../../assets/godot/toolbar-2d.png The 2D toolbar above the viewport. The first four buttons are Select, Move, Rotate and Scale. The one you're using is highlighted (here, Scale).
 
@@ -185,17 +185,17 @@ More logos | Ctrl+D duplicate × 3 | Modulate colours · Rotation 45°
 
 ## Part 4 · Save and run
 
-@figure ../../assets/godot/menu-scene-save.png The Scene menu (top-left). Save Scene is at the bottom of this part of the menu.
+@figure ../../assets/godot/menu-scene-save.png Scene menu | The Scene menu (top-left). Save Scene is at the bottom of this part of the menu.
 
 1. Choose **Scene → Save Scene** (Shortcut: Ctrl+S). Keep the name `main.tscn` and click **Save**.
 
-@figure ../../assets/godot/save-scene-as.png The Save Scene As window. Godot fills in main.tscn from the root node's name, saved in res://, your project folder. Click Save.
+@figure ../../assets/godot/save-scene-as.png Save Scene As | The Save Scene As window. Godot fills in main.tscn from the root node's name, saved in res://, your project folder. Click Save.
  It appears in the FileSystem dock.
 @figure ../../assets/godot/run-buttons.png The run buttons, top-right: Run Project (▶), Pause, Stop (■), then Run Current Scene (the clapper board with ▶).
 
 2. Click **Run Project** ![Run Project button: a play triangle](../../assets/godot/icon-run-project.png) (top-right). **Shortcut: F5** Godot asks which scene to start with. Click **Select Current**.
 
-@figure ../../assets/godot/confirm-main-scene.png The first time you run a project, Godot asks for a main scene. Click Select Current to use the scene you have open (main.tscn).
+@figure ../../assets/godot/confirm-main-scene.png Pick the main scene | The first time you run a project, Godot asks for a main scene. Click Select Current to use the scene you have open (main.tscn).
 
 3. A game window opens with the logo in the middle. Close it, or click **Stop** ![Stop button: a square](../../assets/godot/icon-stop.png). **Shortcut: F8**
 

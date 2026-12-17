@@ -63,7 +63,7 @@ The **flag position** (Part 2) is amber. The Win layout's **Event sheet** settin
 | **Layers Bar** | Bottom-right panel |
 | **Preview** ![Preview button](../../assets/construct3/icon-preview.png) | Main toolbar. It previews the layout whose tab is open. |
 
-![Where the panels are in Construct 3: Properties Bar on the left, main toolbar and the Layout 1 and Event sheet 1 tabs along the top, the Layout in the middle, the Asset Browser along the bottom, the Project Bar top right and the Layers Bar bottom right](../../assets/construct3/shots/panel-locations.png)
+![Where the panels are | Where the panels are in Construct 3: Properties Bar on the left, main toolbar and the Layout 1 and Event sheet 1 tabs along the top, the Layout in the middle, the Asset Browser along the bottom, the Project Bar top right and the Layers Bar bottom right](../../assets/construct3/shots/panel-locations.png)
 
 ```brief
 Part 1 · Open your platformer

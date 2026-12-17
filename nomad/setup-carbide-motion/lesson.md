@@ -114,11 +114,11 @@ Jog | JOG · keys 1–4 = smallest to biggest step | Arrows · Page Up/Down · t
 
 1. Open **Carbide Motion** from the Start menu. It opens on the **Not Connected** screen and says **No machine found**. That is normal: it has not been told what machine you have yet.
 
-@figure cm-not-connected.png The Carbide Motion 667 start screen. Connect to Cutter (middle) is pale because no machine is set up yet. Setup New Machine is the darker green button at the bottom.
+@figure cm-not-connected.png Not connected yet | The Carbide Motion 667 start screen. Connect to Cutter (middle) is pale because no machine is set up yet. Setup New Machine is the darker green button at the bottom.
 
 2. Click **Setup New Machine** ![SETUP NEW MACHINE button: green](../../assets/carbide-motion/icon-setup-new-machine.png) (green button, bottom middle). The **Machine Setup Wizard** window opens on the **Introduction** page.
 
-@figure wizard-introduction.png The Introduction page. Your answers are saved as you go, page by page.
+@figure wizard-introduction.png Introduction page | The Introduction page. Your answers are saved as you go, page by page.
 
 3. Click **Next** (bottom right).
 
@@ -132,7 +132,7 @@ Jog | JOG · keys 1–4 = smallest to biggest step | Arrows · Page Up/Down · t
 1. The next page shows a drop-down box at the top and a picture of a machine. Click the drop-down box. A list of Carbide 3D machines opens.
 2. Click **Nomad 3**. The picture changes to show where the Nomad 3's power switch is.
 
-@figure wizard-machine-list.png The machine list. Pick Nomad 3, not Nomad 4, Nomad Pro or Nomad 883. The pictures underneath show the Shapeoko until you pick.
+@figure wizard-machine-list.png Pick Nomad 3 | The machine list. Pick Nomad 3, not Nomad 4, Nomad Pro or Nomad 883. The pictures underneath show the Shapeoko until you pick.
 
 3. Turn on the Nomad's **Power Switch**. Its lights come on.
 4. Click **Next**.
@@ -144,7 +144,7 @@ The **Verify Power is On** page links Carbide Motion to the Nomad through the US
 1. Look at the Nomad: its power light should be on.
 2. Click **Connect to Machine** (middle of the page). Under it, **Wait for connection...** and **Wait for reply from machine...** stay on the page while Carbide Motion talks to the Nomad. After a few seconds, **Connection Established** appears in bold underneath.
 
-@figure wizard-connection-established.png The Verify Power is On page after connecting. The two "Wait for..." lines stay; the bold Connection Established line underneath is the one that tells you it worked.
+@figure wizard-connection-established.png Connected | The Verify Power is On page after connecting. The two "Wait for..." lines stay; the bold Connection Established line underneath is the one that tells you it worked.
 
 3. Click **Next**.
 
@@ -162,7 +162,7 @@ The **Download Settings to your Machine** page sends the Nomad 3's settings (its
 3. Click **Download**. Carbide Motion sends the settings to the Nomad.
 4. Click **Next**.
 
-@figure wizard-download-settings.png The Download Settings page. This picture was taken on a Shapeoko 5 Pro 2x2: on the Nomad, pick **Nomad 3** in the first box instead.
+@figure wizard-download-settings.png Download Settings | The Download Settings page. This picture was taken on a Shapeoko 5 Pro 2x2: on the Nomad, pick **Nomad 3** in the first box instead.
 
 ### 2E · Initialize and home the Nomad
 
@@ -179,7 +179,7 @@ The **Initialize and Home your Machine** page homes the Nomad for the first time
 3. Click **Initialize Machine**. The Nomad moves to the back right corner, one axis at a time, and stops.
 4. Click **Next**.
 
-@figure wizard-initialize-home.png The Initialize and Home page before homing. Home Y2 is for machines with two Y motors, like the Shapeoko; the Nomad 3 has one.
+@figure wizard-initialize-home.png Initialize and Home | The Initialize and Home page before homing. Home Y2 is for machines with two Y motors, like the Shapeoko; the Nomad 3 has one.
 
 ### 2F · Spindle Setup
 
@@ -196,7 +196,7 @@ The **Spindle Setup** page tells Carbide Motion what spins the cutter. The Nomad
 3. Leave **Show popups on RPM change** as it is.
 4. Click **Save Changes**, then **Next**.
 
-@figure wizard-spindle-setup.png The Spindle Setup page, taken on a Shapeoko 5 Pro with the Carbide Compact Router. On the Nomad 3, pick its own spindle in the Spindle Type box.
+@figure wizard-spindle-setup.png Spindle Setup | The Spindle Setup page, taken on a Shapeoko 5 Pro with the Carbide Compact Router. On the Nomad 3, pick its own spindle in the Spindle Type box.
 
 ### 2G · Set Machine Options
 
@@ -213,14 +213,14 @@ The **Set Machine Options** page only changes how Carbide Motion looks. Nothing 
 3. Leave **Enable Remote Access** unticked.
 4. Click **Save Changes**, then **Next**.
 
-@figure wizard-machine-options.png The Set Machine Options page. This picture shows MM; pick Inch to match the Groove Block lessons.
+@figure wizard-machine-options.png Machine options | The Set Machine Options page. This picture shows MM; pick Inch to match the Groove Block lessons.
 
 ### 2H · Setup Complete
 
 1. The last page says **Setup Complete** and **Your machine should now be ready to run.**
 2. Click **Finish** (bottom right, where Next was). The wizard closes and Carbide Motion opens on its **Job Info** screen, still connected to the Nomad.
 
-@figure wizard-setup-complete.png The Setup Complete page. Finish replaces Next at the bottom right.
+@figure wizard-setup-complete.png Setup Complete | The Setup Complete page. Finish replaces Next at the bottom right.
 
 - [ ] The wizard shows **Nomad 3** as the machine
 - [ ] The wizard said **Connection Established** and the settings were downloaded
@@ -239,7 +239,7 @@ The **Set Machine Options** page only changes how Carbide Motion looks. Nothing 
 
 The **Job Info** screen is Carbide Motion's main screen once it is connected. You see it after the wizard, and every class after **Connect to Cutter** ![CONNECT TO CUTTER button: green](../../assets/carbide-motion/icon-connect-to-cutter.png).
 
-@figure cm-job-info.png The Job Info screen. Position (left) shows X, Y and Z, with the units underneath. STOP (red, bottom left) stops the machine. LOAD NEW FILE and INITIALIZE MACHINE are in the middle.
+@figure cm-job-info.png Job Info | The Job Info screen. Position (left) shows X, Y and Z, with the units underneath. STOP (red, bottom left) stops the machine. LOAD NEW FILE and INITIALIZE MACHINE are in the middle.
 
 1. Look at the screen: **Position** (left side) shows **X**, **Y** and **Z**, with the units under them. The big red **STOP** ![STOP button: red](../../assets/carbide-motion/icon-stop.png) button (bottom left) stops the machine. **No file loaded** sits above the two buttons in the middle.
 2. Check the door is shut and nothing is in the bed.
@@ -275,7 +275,7 @@ Optional.
 4. Press **Page Down** once, then **Page Up** once. The spindle goes down and back up.
 5. Click **RUN** ![RUN tab in the green top bar](../../assets/carbide-motion/icon-tab-run.png) (top bar), then **INITIALIZE MACHINE** ![INITIALIZE MACHINE button: yellow](../../assets/carbide-motion/icon-initialize-machine.png) to send it home again.
 
-@figure cm-jog-position.png The Jog / Position screen after homing. The numbers under Position are measured from home, so they are negative. SET ZERO, RAPID POSITION and PROBE along the bottom are for later lessons.
+@figure cm-jog-position.png Position numbers | The Jog / Position screen after homing. The numbers under Position are measured from home, so they are negative. SET ZERO, RAPID POSITION and PROBE along the bottom are for later lessons.
 
 ## Troubleshooting
 

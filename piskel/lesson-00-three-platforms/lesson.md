@@ -119,11 +119,11 @@ Hold your mouse over any icon and its name pops up. Piskel has no hidden panels 
 4. Click the Resize icon again to close the panel.
 5. **Set up the grid first.** Click the **Settings** ![Settings icon: a gear](../../assets/piskel/icon-settings.png) icon ![Settings icon: a gear](../../assets/piskel/icon-settings.png) (the gear in the strip on the far right edge). A panel slides out on the **Misc** tab. Beside **Background**, click the **third** square (plain light grey). The checkerboard behind your drawing looks like a grid of its own and hides the real grid lines, so a plain background makes them stand out. Now click the **Grid** tab and set: Thin lines appear on the canvas, one square per pixel. Click the gear again to close the panel. Your strip should look like this:
 
-![Settings panel, Misc tab: four Background choices, two checkerboards and two plain greys](../../assets/piskel/settings-background.png)
+![Background choices | Settings panel, Misc tab: four Background choices, two checkerboards and two plain greys](../../assets/piskel/settings-background.png)
 
-![Settings panel, Grid tab: Enable grid ticked, smallest Grid size, smallest Grid spacing, and Pink picked in the Grid color swatches](../../assets/piskel/settings-grid.png?v=2)
+![Grid tab | Settings panel, Grid tab: Enable grid ticked, smallest Grid size, smallest Grid spacing, and Pink picked in the Grid color swatches](../../assets/piskel/settings-grid.png?v=2)
 
-![The 64 by 16 canvas covered in a grid of thin pink lines, with the Settings, Resize, Save, Export and Open icons down the right edge](../../assets/piskel/platforms-grid-result.png?v=3)
+![Pink grid | The 64 by 16 canvas covered in a grid of thin pink lines, with the Settings, Resize, Save, Export and Open icons down the right edge](../../assets/piskel/platforms-grid-result.png?v=3)
 
 | Grid tab | Setting |
 | --- | --- |
@@ -236,7 +236,7 @@ First the basic shape: a dark brown box, a line to split off the grass, and two 
 
 On your screen, the basic ground platform should look like this, before any details:
 
-![Piskel canvas showing the basic ground platform with the pink grid: a dark brown outline, a green band across the top and brown dirt below](../../assets/piskel/platforms-ground-basic-screen.png)
+![Basic ground | Piskel canvas showing the basic ground platform with the pink grid: a dark brown outline, a green band across the top and brown dirt below](../../assets/piskel/platforms-ground-basic-screen.png)
 
 - [ ] The platform has a green top band, a brown body and a dark outline all round, like the basic-shape picture
 
@@ -269,14 +269,14 @@ You make two files for each platform: a **.piskel** file so you can keep editing
 1. Click the **Save** ![Save icon: a floppy disk](../../assets/piskel/icon-save.png) icon ![Save icon: a floppy disk](../../assets/piskel/icon-save.png) (strip on the far right edge, under Resize). A panel slides out.
 2. Delete what is in **Title** and type **ground**. You can type **ground** in **Description** too.
 
-![Piskel Save panel: Title and Description both say ground; under Save offline as file is the yellow Save as.piskel button](../../assets/piskel/platforms-save-panel.png)
+![Save panel | Piskel Save panel: Title and Description both say ground; under Save offline as file is the yellow Save as.piskel button](../../assets/piskel/platforms-save-panel.png)
 
 3. Under **Save offline as file**, click the yellow **Save as.piskel** button. A file called **ground.piskel** downloads (check your Downloads folder).
 4. Click the **Export** ![Export icon](../../assets/piskel/icon-export.png) icon ![Export icon: a framed picture of mountains and a sun](../../assets/piskel/icon-export.png) (far right edge, under Save). A panel slides out with tabs along the top: **GIF**, **PNG**, **Zip**, **Others**.
 5. Leave **Scale** at **1.0x**. **Resolution** should read **64 × 16**.
 6. Click the **PNG** tab, then under **Spritesheet file export** click **Download**. Beside it, it should say 64 x 16 px, 1 frame. A file called **ground.png** downloads. Open it to check: it is your platform, small and sharp.
 
-![Piskel Export panel, PNG tab: Scale 1.0x, Resolution 64 by 16, and the Download button under Spritesheet file export showing 64 x 16 px, 1 frame](../../assets/piskel/platforms-export-png.png)
+![Export PNG | Piskel Export panel, PNG tab: Scale 1.0x, Resolution 64 by 16, and the Download button under Spritesheet file export showing 64 x 16 px, 1 frame](../../assets/piskel/platforms-export-png.png)
 
 7. Click the Export icon again to close the panel. Leave this tab open.
 
@@ -426,9 +426,9 @@ Show the sawn-off end of the log with its tree rings, and add a knot in the bark
 - **Keep going another day:** go to [piskelapp.com](https://www.piskelapp.com/), click **Create Sprite**, click the **Import** icon (far right edge) and open one of your.piskel files.
 - **Next:** in [**Construct 3**](https://editor.construct.net/) (editor.construct.net), drag a PNG from your Downloads folder straight onto the layout. Drop it in the middle of **Layout 1**. The platform appears at its real, small size. It becomes a sprite named after the file (for example **ground**), listed under **Object types** in the **Project Bar** (top-right panel). You can give it the **Solid** behaviour, so your character can stand on it. To build a game with them, follow [**Construct 3 Lesson 1: Jump and Fall with Outside Assets**](../../construct3/platformer-outside-assets/).
 
-![The ground platform sitting on the white Construct 3 layout](../../assets/construct3/drop-ground-layout.png)
+![Ground on the layout | The ground platform sitting on the white Construct 3 layout](../../assets/construct3/drop-ground-layout.png)
 
-![Construct 3 Project Bar: Object types folder containing a sprite called ground](../../assets/construct3/drop-ground-object.png)
+![Ground in Object types | Construct 3 Project Bar: Object types folder containing a sprite called ground](../../assets/construct3/drop-ground-object.png)
 
 > **Extra, if you finish early:** make a fourth platform of your own design. Ideas: an ice block (light blue with white edges), a cloud (rounded on all sides), or a short bridge of planks. Keep the height at 16 pixels so it lines up with the others.
 

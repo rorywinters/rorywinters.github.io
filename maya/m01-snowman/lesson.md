@@ -220,7 +220,7 @@ S | 0
 V | 1
 ```
 
-   ![Maya's colour picker on the HSV tab, set to white: H 0, S 0, V 1](../../assets/maya/shots/color-picker-hsv-white.png)
+   ![White in the picker | Maya's colour picker on the HSV tab, set to white: H 0, S 0, V 1](../../assets/maya/shots/color-picker-hsv-white.png)
 
 - [ ] The three balls and the ground are white
 
@@ -264,7 +264,7 @@ Attribute Editor · aiSkyDomeLightShape1:
 Intensity | 0.5
 ```
 
-   ![The Skydome Light's settings: Color, Intensity and Exposure at the top](../../assets/maya/shots/skydome-light-attribute-editor.png)
+   ![Skydome settings | The Skydome Light's settings: Color, Intensity and Exposure at the top](../../assets/maya/shots/skydome-light-attribute-editor.png)
 
 - [ ] aiSkyDomeLight1 is in the Outliner, pale blue, Intensity 0.5
 
@@ -294,7 +294,7 @@ Maya renders what you see in the viewport (the **persp** view), so you aim the p
 5. Look at the picture: a white snowman with an orange nose, a bright side and a shadow side, a shadow on the snow and a pale blue sky.
 
    - **Window disappeared?** If you minimize the RenderView, it shrinks to a small bar in the bottom-left corner of Maya. Click the **square** on that bar to open it again.
-     ![A minimized Maya window: a small bar in the bottom-left corner](../../assets/maya/shots/minimized-maya-window-bar.png)
+     ![Minimized window | A minimized Maya window: a small bar in the bottom-left corner](../../assets/maya/shots/minimized-maya-window-bar.png)
 
 - [ ] My render shows a white snowman with an orange nose, a shadow and a blue sky
 
@@ -304,7 +304,7 @@ Finish your snowman, then save it.
 
 1. Click **File → Save Scene As** (Shortcut: Ctrl + Shift + S).
 2. In the **File name** box at the bottom, type the file name with your name, for example **Snowman_YourName**. Leave **Files of type** on **Maya Binary**.
-   ![The Save As window: type the name in the File name box at the bottom](../../assets/maya/shots/save-scene-as-window.png)
+   ![Save As window | The Save As window: type the name in the File name box at the bottom](../../assets/maya/shots/save-scene-as-window.png)
 3. Click **Save As**.
 
 - [ ] My snowman has three balls, an orange nose, white snow and a blue sky

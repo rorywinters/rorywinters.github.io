@@ -123,9 +123,9 @@ X · Try Spiral | Duplicate Parallel · change to Spiral · simulate | Look for 
 1. **3D ▾ → Parallel** ![Parallel icon: a blue box with wavy lines](../../assets/fusion/icon-parallel.png). The Parallel window opens on the right.
 2. **Tool** tab → **Select**. In a milling library (not Cutting, which only has laser, plasma and water jet tools), use **Search and filter** to find a **1/4 in ball end mill**. **Select**.
 3. Click **Edit** to check the tool. On the **Cutter** tab, set **Number of flutes** to match your real cutter (2 is best for acrylic). On the **Post processor** tab, set its number to **2**, so the Nomad asks for the right tool. **OK**.
-   ![Edit Tool, Cutter tab: Ball end mill, 2 flutes, 0.25 in diameter, 0.75 in flute length](fusion-edit-tool-cutter-tab-quarter-ball.png)
+   ![1/4 in ball end mill | Edit Tool, Cutter tab: Ball end mill, 2 flutes, 0.25 in diameter, 0.75 in flute length](fusion-edit-tool-cutter-tab-quarter-ball.png)
 4. Back on the **Tool** tab, check the speeds against the table. Change **Coolant** from Flood to **Disabled** (the Nomad has no coolant).
-   ![Parallel Tool tab: #2 1/4 in ball, 10000 rpm, 1000 mm/min, Coolant still on Flood](fusion-parallel-tool-tab-feeds.png)
+   ![Tool tab | Parallel Tool tab: #2 1/4 in ball, 10000 rpm, 1000 mm/min, Coolant still on Flood](fusion-parallel-tool-tab-feeds.png)
 
 > **Test tip:** plastic likes a fast feed. Too slow and the cutter rubs and melts the acrylic instead of cutting chips. 1000 mm/min at 10000 rpm is about 0.05 mm per tooth.
 
@@ -139,7 +139,7 @@ X · Try Spiral | Duplicate Parallel · change to Spiral · simulate | Look for 
 
 1. **Geometry** tab. Set **Machining Boundary** to **Silhouette**. You don't pick anything: Fusion traces the lens outline for you.
 2. Set **Tool Containment** to **Tool outside boundary**, so the ball finishes right over the edge of the dome.
-   ![Parallel Geometry tab: Silhouette, Tool outside boundary, Contact Only ticked](fusion-parallel-geometry-tab.png)
+   ![Geometry tab | Parallel Geometry tab: Silhouette, Tool outside boundary, Contact Only ticked](fusion-parallel-geometry-tab.png)
 
 ### 2C · Heights
 
@@ -150,7 +150,7 @@ X · Try Spiral | Duplicate Parallel · change to Spiral · simulate | Look for 
 
 1. **Heights** tab. Leave Clearance, Retract and Top as they are.
 2. **Bottom Height:** From **Model bottom**, Offset **2 mm**. The ball now stops where the dome meets the flat disc. The 2D Contour cuts the side wall later, straight.
-   ![Parallel Heights tab: Bottom Height from Model bottom (set the Offset to 2 mm)](fusion-parallel-heights-tab.png)
+   ![Heights tab | Parallel Heights tab: Bottom Height from Model bottom (set the Offset to 2 mm)](fusion-parallel-heights-tab.png)
 
 ### 2D · Passes and Linking
 
@@ -164,9 +164,9 @@ X · Try Spiral | Duplicate Parallel · change to Spiral · simulate | Look for 
 
 1. **Passes** tab. Tick **Add Perpendicular Passes**: one toolpath runs along, then across, and blends out the marks.
 2. Set **Stepover** to **0.4 mm**. Check the decimal: 0.04 mm makes the job take over an hour.
-   ![Parallel Passes tab: Add Perpendicular Passes ticked. This one shows 0.040 mm; type 0.4](fusion-parallel-passes-tab.png)
+   ![Passes tab | Parallel Passes tab: Add Perpendicular Passes ticked. This one shows 0.040 mm; type 0.4](fusion-parallel-passes-tab.png)
 3. **Linking** tab: leave the defaults. **OK**. Fusion works out the toolpath (blue lines over the dome).
-   ![Parallel Linking tab: the defaults](fusion-parallel-linking-tab.png)
+   ![Linking tab | Parallel Linking tab: the defaults](fusion-parallel-linking-tab.png)
 
 > **What changed:** at 0.4 mm the ball leaves ridges only about 0.006 mm high, which polish out. Use 0.2 mm if you want it finer; it takes about twice as long.
 
@@ -188,9 +188,9 @@ X · Try Spiral | Duplicate Parallel · change to Spiral · simulate | Look for 
 1. **2D ▾ → 2D Contour** ![2D Contour icon: a blue diamond with an outline under it](../../assets/fusion/icon-2d-contour.png). (Not 2D Adaptive: that clears big areas; Contour follows one outline.)
 2. **Tool** tab → **Select**. In a milling library, **Search and filter**: **Flat end mill**, **1/8 in** (3.175 mm). **Select**.
 3. **Edit**, **Cutter** tab: set **Number of flutes** to match your cutter. Check the **Flute length** (0.5 in = 12.7 mm) is longer than the stock is thick (about 5.5 mm). **OK**.
-   ![Edit Tool, Cutter tab: Flat end mill, 2 flutes, 0.125 in diameter, 0.5 in flute length](fusion-edit-tool-cutter-tab-eighth-flat.png)
+   ![1/8 in flat end mill | Edit Tool, Cutter tab: Flat end mill, 2 flutes, 0.125 in diameter, 0.5 in flute length](fusion-edit-tool-cutter-tab-eighth-flat.png)
 4. On the **Tool** tab, set **Coolant** to **Disabled** and check the speeds against the table.
-   ![2D Contour Tool tab: #1 1/8 in flat, 10000 rpm, 1000 mm/min. Change Coolant from Flood to Disabled](fusion-2d-contour-tool-tab-feeds.png)
+   ![Tool tab | 2D Contour Tool tab: #1 1/8 in flat, 10000 rpm, 1000 mm/min. Change Coolant from Flood to Disabled](fusion-2d-contour-tool-tab-feeds.png)
 
 ### 3B · Geometry and tabs
 
@@ -221,9 +221,9 @@ X · Try Spiral | Duplicate Parallel · change to Spiral · simulate | Look for 
 
 1. **Heights** tab. Set **Bottom Height** to **Model bottom**, so the contour cuts all the way through the 2 mm disc, not just to the base of the dome.
 2. **Passes** tab. Leave **Sideways Compensation** on **Left**.
-   ![2D Contour Passes tab: Sideways Compensation Left, Multiple Depths 1.00 mm](fusion-2d-contour-passes-tab.png)
+   ![Passes tab | 2D Contour Passes tab: Sideways Compensation Left, Multiple Depths 1.00 mm](fusion-2d-contour-passes-tab.png)
 3. Tick **Multiple Depths** and set **Maximum Roughing Stepdown** to **1 mm**. Tick **Use Even Stepdowns**, so every pass is the same depth. Leave **Stock to Leave** off. **OK**.
-   ![Multiple Depths: 1.00 mm stepdown, Rough Final ticked, Stock to Leave off](fusion-2d-contour-passes-multiple-depths.png)
+   ![Multiple Depths | Multiple Depths: 1.00 mm stepdown, Rough Final ticked, Stock to Leave off](fusion-2d-contour-passes-multiple-depths.png)
 
 > **What changed:** the usual rule is a stepdown of half the cutter diameter (about 1.5 mm here). 1 mm is a little gentler on the Nomad and still gets through in about 6 passes.
 
@@ -256,18 +256,18 @@ X · Try Spiral | Duplicate Parallel · change to Spiral · simulate | Look for 
 | Operations tab | Parallel1 only |
 
 1. Right-click **Parallel1** in the Browser → **Create NC Program** ![Create NC Program icon](../../assets/fusion/icon-create-nc-program.png). The NC Program window opens.
-   ![Right-click a toolpath: Create NC Program is near the top](fusion-operation-right-click-menu.png)
+   ![Create NC Program | Right-click a toolpath: Create NC Program is near the top](fusion-operation-right-click-menu.png)
 2. **Post**: click the folder icon, **Fusion library**, then **Carbide 3D (Grbl)**. **Select** (you don't need Copy selected or Export selected).
-   ![Post Library: Carbide 3D (Grbl), the generic milling post for Carbide 3D](fusion-post-library-carbide3d-grbl.png)
+   ![Carbide 3D post | Post Library: Carbide 3D (Grbl), the generic milling post for Carbide 3D](fusion-post-library-carbide3d-grbl.png)
 3. Name and File name: **Lens_Parallel**. Pick your **Output folder**.
-   ![NC Program settings: Carbide 3D (Grbl), Lens_Parallel](fusion-nc-program-settings.png)
+   ![NC Program settings | NC Program settings: Carbide 3D (Grbl), Lens_Parallel](fusion-nc-program-settings.png)
 4. Click the **Operations** tab and check only Parallel1 is ticked. **Post**. Fusion saves Lens_Parallel.nc.
 
 ### 5B · Lens_Contour (the flat end mill)
 
 1. Right-click **2D Contour1** → **Create NC Program**.
 2. Same post. Name and File name: **Lens_Contour**. Check the **Operations** tab shows only the 2D Contour. **Post**.
-   ![NC Program for the contour. Name it Lens_Contour](fusion-nc-program-contour-settings.png)
+   ![NC Program, contour | NC Program for the contour. Name it Lens_Contour](fusion-nc-program-contour-settings.png)
 
 > **What changed:** one file per tool keeps it simple on the Nomad: run the ball file, change the cutter, run the flat file. You can also put both in one file by right-clicking **Setup1** instead.
 
@@ -306,7 +306,7 @@ Why Parallel and not Spiral? Spiral sounds perfect for a round dome, but on this
 
 1. Right-click **Parallel1** → **Duplicate**. Make a new **3D ▾ Spiral** with the same tool, Silhouette, Tool outside boundary and 0.4 mm stepover instead.
 2. Simulate it and look at the centre of the dome. Then simulate Spiral **after** Parallel: the divot comes back, so it's Spiral cutting into the centre, not the model.
-   ![Spiral: the ring in the middle of the dome](fusion-spiral-sim-lens-corners.png)
+   ![Spiral result | Spiral: the ring in the middle of the dome](fusion-spiral-sim-lens-corners.png)
 3. Delete or suppress the Spiral before you post.
 
 ## Troubleshooting

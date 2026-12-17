@@ -64,7 +64,7 @@ The **Volume** values (Part 4) are amber. The **On jump** ![Trigger: green arrow
 | **Preview** ![Preview button](../../assets/construct3/icon-preview.png) | Main toolbar |
 | **sfxr.me** buttons | Left side of the [sfxr.me](https://sfxr.me/) page: **Pickup/coin**, **Jump**, **Hit/hurt** and more. The **sfx.wav** download link is in the **Download** area under the sound settings. |
 
-![Where the panels are in Construct 3: Properties Bar on the left, main toolbar and the Layout 1 and Event sheet 1 tabs along the top, the Layout in the middle, the Asset Browser along the bottom, the Project Bar top right and the Layers Bar bottom right](../../assets/construct3/shots/panel-locations.png)
+![Where the panels are | Where the panels are in Construct 3: Properties Bar on the left, main toolbar and the Layout 1 and Event sheet 1 tabs along the top, the Layout in the middle, the Asset Browser along the bottom, the Project Bar top right and the Layers Bar bottom right](../../assets/construct3/shots/panel-locations.png)
 
 ```brief
 Part 1 · Open your platformer

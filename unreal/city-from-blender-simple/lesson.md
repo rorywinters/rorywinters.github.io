@@ -95,7 +95,7 @@ Part 5 · Make it solid and run
 
 1. Click **Content Drawer** ![Content Drawer button: a folder with a magnifying glass and the words Content Drawer](../../assets/unreal/icon-content-drawer.png) at the bottom-left.
 2. Click **+ Add** ![+ Add button: a green plus sign](../../assets/unreal/icon-cd-add.png) **→ New Folder** ![New Folder icon: a folder with a plus](../../assets/unreal/icon-add-new-folder.png) and name it `CityJB`. Double-click it to open it.
-   ![The Content Drawer with the new CityJB folder beside Characters, Input, LevelPrototyping and ThirdPerson](../../assets/unreal/shots/content-drawer-cityjb-folder.png)
+   ![New CityJB folder | The Content Drawer with the new CityJB folder beside Characters, Input, LevelPrototyping and ThirdPerson](../../assets/unreal/shots/content-drawer-cityjb-folder.png)
 3. Click **Import** ![Import button: an arrow going into a tray](../../assets/unreal/icon-cd-import.png), choose `cityJB.fbx`, and click **Open**. The **Import Content** window opens.
 4. Leave every setting as it opens and click the blue **Import** button at the bottom right.
    ![Import Content window | The Import Content window: Import Source cityJB.fbx, Pipeline Stack Preset Assets, and the blue Import button at the bottom right](../../assets/unreal/shots/import-content-window.png)
@@ -117,7 +117,7 @@ Part 5 · Make it solid and run
 
 1. Drag the city mesh from the **CityJB** folder into the viewport. The city appears in the level.
 2. In the **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel, type the **Location** and **Scale** values from the table. The city grows to ten times its size, beside the arena.
-   ![The Details panel for cityJB: Location 2010, −530, 160, Rotation 0, 0, 0, Scale 10, 10, 10](../../assets/unreal/shots/cityjb-details-location-scale-10.png)
+   ![Location and Scale | The Details panel for cityJB: Location 2010, −530, 160, Rotation 0, 0, 0, Scale 10, 10, 10](../../assets/unreal/shots/cityjb-details-location-scale-10.png)
 
 - [ ] The city's Scale reads 10.0, 10.0, 10.0 and it sits beside the arena
 

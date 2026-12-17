@@ -56,7 +56,7 @@ The **First layout** setting (Part 2) and the key **"catcherBest"** (Part 3) are
 
 Same places as in [Lesson 10](../title-game-over/): **Layout** and **Event sheet** tabs along the top of the middle area, **Project Bar** top-right (**Layouts**, **Event sheets**, **Sounds**, **Object types**; project name at the top for **First layout**), **Properties Bar** on the left, **Layers Bar** bottom-right, **Preview** ![Preview button](../../assets/construct3/icon-preview.png), the **device toolbar** (F12, then Ctrl + Shift + M in the preview window) as in [Lesson 10.5](../play-on-phone/#part2).
 
-![Where the panels are in Construct 3: Properties Bar on the left, main toolbar and the Layout 1 and Event sheet 1 tabs along the top, the Layout in the middle, the Asset Browser along the bottom, the Project Bar top right and the Layers Bar bottom right](../../assets/construct3/shots/panel-locations.png)
+![Where the panels are | Where the panels are in Construct 3: Properties Bar on the left, main toolbar and the Layout 1 and Event sheet 1 tabs along the top, the Layout in the middle, the Asset Browser along the bottom, the Project Bar top right and the Layers Bar bottom right](../../assets/construct3/shots/panel-locations.png)
 
 ```brief
 Part 1 · Open your game

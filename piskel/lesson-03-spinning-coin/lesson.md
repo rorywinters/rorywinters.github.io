@@ -106,7 +106,7 @@ Set these up the same way as in [Piskel Lesson 2, step 1B](../lesson-02-side-vie
 2. Click the **Grid** tab. Tick **Enable grid**, then pick the first **Grid size** square, the first **Grid spacing** square and the **Pink** colour. Pink lines appear between every pixel.
 3. Click the gear again to close the panel.
 
-@figure ../../assets/piskel/settings-grid.png The Grid tab with the grid on, thinnest lines, every pixel and pink.
+@figure ../../assets/piskel/settings-grid.png Grid tab | The Grid tab with the grid on, thinnest lines, every pixel and pink.
 
 - [ ] Piskel is open with a 16 × 16 canvas in the middle
 - [ ] Pink grid lines show between every pixel on a plain light grey background
@@ -193,7 +193,7 @@ After the edge, the coin turns back through the narrow shape. Frame 4 is the sam
 
 1. In the Frames column, hold the mouse over **frame 2**. Small icons appear in its corners.
 
-@figure ../../assets/piskel/frame-tile-icons.png A frame with the mouse over it: number (top-left), bin (top-right), move handle (bottom-left), Duplicate (bottom-right).
+@figure ../../assets/piskel/frame-tile-icons.png Frame buttons | A frame with the mouse over it: number (top-left), bin (top-right), move handle (bottom-left), Duplicate (bottom-right).
 
 2. Click **Duplicate** ![Duplicate icon: two overlapping pages](../../assets/piskel/icon-duplicate.png) (bottom-right corner). A copy of the narrow coin appears right under frame 2 as the new **frame 3**, and the edge-on coin moves down to **frame 4**.
 3. Hold the mouse over the copy (frame 3). Press on its **move handle** ![Move handle: a four-way arrow](../../assets/piskel/icon-move-frame.png) (bottom-left corner) and drag it down below the edge-on coin. Let go. The order is now: **front, narrow, edge, narrow**.

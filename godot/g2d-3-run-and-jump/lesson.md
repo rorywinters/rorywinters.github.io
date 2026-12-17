@@ -67,7 +67,7 @@ Ledge | Copy the Floor · 300 × 40 at 300 · 420 | JUMP_VELOCITY −600
 
 ## Part 1 · New level scene
 
-@figure ../../assets/godot/menu-scene-save.png The Scene menu: New Scene is at the top, Save Scene further down.
+@figure ../../assets/godot/menu-scene-save.png Scene menu | The Scene menu: New Scene is at the top, Save Scene further down.
 
 1. Open **MyFirst2D**. Choose **Scene → New Scene** (Shortcut: Ctrl+N). A new empty tab opens.
 2. In the **Scene** dock, click **2D Scene** ![2D Scene button: a blue circle and the words 2D Scene](../../assets/godot/icon-root-2d-scene.png). Rename **Node2D** ![Node2D icon: a blue circle](../../assets/godot/icon-node-2d.png) to `Level`.
@@ -88,9 +88,9 @@ Ledge | Copy the Floor · 300 × 40 at 300 · 420 | JUMP_VELOCITY −600
 
 1. Click **Level**, click **+** ![Add Child Node button: a plus sign](../../assets/godot/icon-add-child-node.png) (Add Child Node), type `staticbody2d` in Search, click **StaticBody2D** ![StaticBody2D icon: a blue square with dotted corners](../../assets/godot/icon-node-static-body-2d.png) and click **Create**. It shows a yellow warning triangle ![StaticBody2D in the Scene dock with a yellow warning triangle](../../assets/godot/staticbody2d-warning.png): it has no shape yet.
 
-@figure ../../assets/godot/scene-level-staticbody2d.png StaticBody2D sits under Level. The yellow triangle goes away once it has a collision shape (step 3).
+@figure ../../assets/godot/scene-level-staticbody2d.png StaticBody2D in Level | StaticBody2D sits under Level. The yellow triangle goes away once it has a collision shape (step 3).
 
-@figure ../../assets/godot/search-staticbody2d.png Searching staticbody2d: StaticBody2D is at the bottom of the matches, under Node2D.
+@figure ../../assets/godot/search-staticbody2d.png Pick StaticBody2D | Searching staticbody2d: StaticBody2D is at the bottom of the matches, under Node2D.
 2. Click **StaticBody2D** ![StaticBody2D icon: a blue square with dotted corners](../../assets/godot/icon-node-static-body-2d.png) in the **Scene** dock to select it. Then in the **Inspector** (right side), open **Transform** under **Node2D** ![Node2D icon: a blue circle](../../assets/godot/icon-node-2d.png) and set **Position** to x `576`, y `600`. That's near the bottom of the game window.
 3. With **StaticBody2D** ![StaticBody2D icon: a blue square with dotted corners](../../assets/godot/icon-node-static-body-2d.png) selected, add a child **CollisionShape2D**. In the Inspector, click **Shape → <empty>** and choose **New RectangleShape2D**. A small blue box appears and the warning goes away.
 4. Click the word **RectangleShape2D** in the Inspector to open it. Set **Size** to `1152` and `40`. The blue box stretches across the window.

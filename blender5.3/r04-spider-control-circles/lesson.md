@@ -108,7 +108,7 @@ When you typed each leg bone's Head and Tail in Rigging 3, Blender picked a twis
 
 1. Click the **Armature** in the Outliner ![Outliner icon](../../assets/blender5.3/icon-editor-outliner.png).
 2. In the **Armature data** tab ![Armature data tab](../../assets/blender5.3/icon-tab-armature-data.png), open **Viewport Display** and tick **Axes**. Every bone now shows little red, green and blue lines at its tail. Look at the blue lines (Z): on the legs they point in all different directions.
-   ![The Viewport Display panel in the Armature data tab: the Show tick boxes Names, Shapes, Bone Colors, In Front, then Axes](../../assets/blender5.3/shots/armature-viewport-display-full.png)
+   ![Viewport Display | The Viewport Display panel in the Armature data tab: the Show tick boxes Names, Shapes, Bone Colors, In Front, then Axes](../../assets/blender5.3/shots/armature-viewport-display-full.png)
 3. Choose **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg) (Shortcut: Tab), then **Select → All** (Shortcut: A).
 4. Choose **Armature → Bone Roll → Recalculate Roll → Global +Z Axis**. (Shortcut: Shift+N) Every blue Z line now points up towards the sky.
 5. Untick **Axes** again. Go back to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg). (Shortcut: Tab)

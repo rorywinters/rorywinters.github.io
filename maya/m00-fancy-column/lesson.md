@@ -92,9 +92,9 @@ Part 9 · Assignment
 1. Open Maya. Click **File → New Scene** ![New Scene icon](../../assets/maya/icon-status-01-new-scene.png) (Shortcut: Ctrl + N). The viewport shows an empty grid.
 2. Check the **menu set** box at the far left, under the menu bar. If it doesn't say **Modeling**, click it and choose **Modeling**.
 3. Click **Create → Polygon Primitives → Cube** ![Polygon Cube icon](../../assets/maya/icon-shelf-02-cube.png). A small grey cube appears in the middle of the grid.
-   ![Maya window right after making the cube: the cube sits in the middle of the grid, and here the right side shows the Attribute Editor](../../assets/maya/shots/full-window-new-cube-attribute-editor.png)
+   ![New cube | Maya window right after making the cube: the cube sits in the middle of the grid, and here the right side shows the Attribute Editor](../../assets/maya/shots/full-window-new-cube-attribute-editor.png)
 4. Look at the **Channel Box** ![Channel Box button icon](../../assets/maya/icon-panel-switch-show-channel-box-layer-editor.png) on the right. If the right side shows the **Attribute Editor** instead (tabs along the top: pCube1, pCubeShape1, polyCube1, and a long list of grey bars), click **Windows → General Editors → Channel Box / Layer Editor** to switch to the Channel Box. At the top it says **pCube1**. Under it, in **INPUTS**, click **polyCube1**. A list opens with **Width**, **Height** and **Depth**.
-   ![Maya window with the Channel Box on the right: pCube1 at the top, and polyCube1 under INPUTS](../../assets/maya/shots/full-window-new-cube-channel-box.png)
+   ![Channel Box | Maya window with the Channel Box on the right: pCube1 at the top, and polyCube1 under INPUTS](../../assets/maya/shots/full-window-new-cube-channel-box.png)
 5. Click in **Height**, type **6**, press **Enter**. The cube stretches up and down.
 6. Click in **Width**, type **1.5**, press **Enter**. Do the same for **Depth**.
 7. Click in **Translate Y** (near the top of the Channel Box), type **3**, press **Enter**. The column jumps up so its bottom sits on the grid.
@@ -174,7 +174,7 @@ In Maya you hold **Alt** while you use the mouse to move the view. This is diffe
 4. Click **Edit Mesh → Extrude** ![Extrude icon](../../assets/maya/icon-menu-edit-mesh-extrude.png) (Shortcut: Ctrl + E). A handle appears on the top face.
 5. Drag the **blue** arrow of that handle up. A new piece grows from the top. (After an extrude, the blue arrow points straight out of the face, which here is up.)
    - **Want each face to go its own way?** Right after the extrude, a small **polyExtrudeFace1** box pops up in the viewport. Click **Keep Faces Together: On** to switch it to **Off**. Each selected face then pulls out on its own, like Blender's Extrude Individual Faces. (It is also in the Channel Box under INPUTS → polyExtrudeFace1; type 0 for off.)
-     ![The polyExtrudeFace1 box that pops up after an extrude, with Keep Faces Together at the bottom](../../assets/maya/shots/extrude-in-view-editor-keep-faces-together.png)
+     ![Keep Faces Together | The polyExtrudeFace1 box that pops up after an extrude, with Keep Faces Together at the bottom](../../assets/maya/shots/extrude-in-view-editor-keep-faces-together.png)
 6. Hold the **right mouse button** on the column and choose **Object Mode** ![Object Mode icon](../../assets/maya/icon-modeling-toolkit-object-mode.png) (Shortcut: F8) when you are done.
 
 - [ ] Your column has at least three different shaped sections
@@ -186,7 +186,7 @@ Make a **fancy column** using the skills from this lesson: edge loops, selecting
 
 1. Click **File → Save Scene As** (Shortcut: Ctrl + Shift + S).
 2. In the **File name** box at the bottom, type the file name with your name, for example **FancyColumn_YourName**. Leave **Files of type** on **Maya Binary**. Maya saves it in the **scenes** folder of your project.
-   ![The Save As window: type the name in the File name box at the bottom; Files of type says Maya Binary](../../assets/maya/shots/save-scene-as-window.png)
+   ![Save As window | The Save As window: type the name in the File name box at the bottom; Files of type says Maya Binary](../../assets/maya/shots/save-scene-as-window.png)
 3. Click **Save As**.
 
 - [ ] My column uses edge loops, scaling, moving and extruding

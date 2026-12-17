@@ -59,7 +59,7 @@ Missing a picture from Piskel? Use these examples. Click a file name to download
 | **Layers Bar** | Bottom-right panel |
 | **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png), **Save** ![Save button: a disk](../../assets/construct3/icon-save.png) and **Preview** ![Preview button: a black play triangle](../../assets/construct3/icon-preview.png) | Main toolbar, top left |
 
-![Where the panels are in Construct 3: Properties Bar on the left, main toolbar and the Layout 1 and Event sheet 1 tabs along the top, the Layout in the middle, the Asset Browser along the bottom, the Project Bar top right and the Layers Bar bottom right](../../assets/construct3/shots/panel-locations.png)
+![Where the panels are | Where the panels are in Construct 3: Properties Bar on the left, main toolbar and the Layout 1 and Event sheet 1 tabs along the top, the Layout in the middle, the Asset Browser along the bottom, the Project Bar top right and the Layers Bar bottom right](../../assets/construct3/shots/panel-locations.png)
 
 ```brief
 Part 1 · Open your platformer
@@ -120,7 +120,7 @@ The player keeps its name, its size, its Platform behaviour and its event. Only 
 2. Do it four more times, always on frame **0**, until only the two runner frames are left. The panel reads **Animation 1 Frames (2)**: frame **0** faces right, frame **1** faces left.
 3. In the **Animations** ![Animations group icon: a green film strip](../../assets/construct3/icon-animations.png) list (top-right of the editor), click **Animation 1**. In **Animation Properties**, set **Speed** to **0** and untick **Loop**, so the runner stays on frame 0 instead of flipping back and forth. It should look like this:
 
-![Animation Properties for Animation 1: Speed 0, Loop unticked, Repeat Count 1, Repeat To 0, Ping Pong unticked](../../assets/construct3/animation-properties-speed0-loop-off.png)
+![Speed 0, Loop off | Animation Properties for Animation 1: Speed 0, Loop unticked, Repeat Count 1, Repeat To 0, Ping Pong unticked](../../assets/construct3/animation-properties-speed0-loop-off.png)
 
 4. Close the Animations Editor with the **X** in its top-right corner. The runner is on the layout where the alien was, at the same 64 × 64 size.
 5. Click **Preview** ![Preview button: a black play triangle](../../assets/construct3/icon-preview.png). The runner runs, jumps and lands, but it always faces right, even when it runs left.
@@ -139,7 +139,7 @@ Two events flip the runner to face the direction it is running. **Mirrored** tur
 
 1. Go to the **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) tab (middle of the screen) and double-click an empty part of the layout. The **Create new object type** window opens. Click **Keyboard** ![Keyboard icon: a blue keyboard](../../assets/construct3/icon-keyboard.png) (it turns grey when picked), then click **Insert**.
 
-![Construct 3 Create new object type window with Keyboard picked (grey) among Gamepad, Mouse and Touch](../../assets/construct3/insert-object-input-keyboard.png?v=2)
+![Pick Keyboard | Construct 3 Create new object type window with Keyboard picked (grey) among Gamepad, Mouse and Touch](../../assets/construct3/insert-object-input-keyboard.png?v=2)
 
 > **What changed:** nothing appears on the layout, because Keyboard is not a picture. Check that **Keyboard** ![Keyboard icon: a blue keyboard](../../assets/construct3/icon-keyboard.png) is now listed under **Object types** in the Project Bar (top-right). A message also pops up: **Added 'Keyboard'**.
 >
@@ -154,20 +154,20 @@ Two events flip the runner to face the direction it is running. **Mirrored** tur
 
 1. On the event sheet, click **Add event** at the bottom of the sheet. The **Add condition** window opens; double-click **Keyboard** ![Keyboard icon: a blue keyboard](../../assets/construct3/icon-keyboard.png). Then double-click **Key is down** ![Keyboard icon: a blue keyboard](../../assets/construct3/icon-keyboard.png) (not *On any key pressed* ![Trigger icon: a green arrow](../../assets/construct3/icon-trigger.png)). Click the key box, press the **Left arrow**, and click **Done**.
 
-![Construct 3 Add condition window: System, block, ground, Keyboard (highlighted) and log](../../assets/construct3/add-condition-keyboard-outside.png)
+![Keyboard condition | Construct 3 Add condition window: System, block, ground, Keyboard (highlighted) and log](../../assets/construct3/add-condition-keyboard-outside.png)
 
-![Keyboard conditions list with Key is down highlighted, next to On any key pressed](../../assets/construct3/keyboard-key-is-down.png)
+![Key is down | Keyboard conditions list with Key is down highlighted, next to On any key pressed](../../assets/construct3/keyboard-key-is-down.png)
 
 2. Grey **Add action** → **Player** → **Set mirrored** (in the **Appearance** group, beside **Set flipped**) → **Mirrored** → **Done**.
 
-![Player actions, Appearance group: Set blend mode, Set color, Set effect enabled, Set effect parameter, Set flipped and Set mirrored (highlighted)](../../assets/construct3/appearance-set-mirrored.png)
+![Set mirrored | Player actions, Appearance group: Set blend mode, Set color, Set effect enabled, Set effect parameter, Set flipped and Set mirrored (highlighted)](../../assets/construct3/appearance-set-mirrored.png)
 
 > **Pick the right one:** use **Set mirrored**, not **Set flipped** just to its left. Mirrored turns the sprite to face the other way; Flipped turns it upside down. The little pictures beside these actions are your own sprite, so they look different in every game.
 
 3. Now make **event 3** for the right arrow. Click **Add event** at the bottom of the sheet again. In the **Add condition** window, double-click **Keyboard** ![Keyboard icon: a blue keyboard](../../assets/construct3/icon-keyboard.png), then double-click **Key is down** ![Keyboard icon: a blue keyboard](../../assets/construct3/icon-keyboard.png). Click the key box, press the **Right arrow**, and click **Done**. A new event 3 appears under event 2.
 4. On event 3, click the grey **Add action** → **Player** → **Set mirrored**. The **Parameters for Player: Set mirrored** window opens. Change the **State** dropdown from **Mirrored** to **Not mirrored**, then click **Done**.
 
-![Parameters for Player: Set mirrored window with the State dropdown set to Not mirrored](../../assets/construct3/set-mirrored-not-mirrored.png)
+![Not mirrored | Parameters for Player: Set mirrored window with the State dropdown set to Not mirrored](../../assets/construct3/set-mirrored-not-mirrored.png)
 
 5. Click **Preview** ![Preview button: a black play triangle](../../assets/construct3/icon-preview.png). Run left and the character turns to face left; run right and it turns back.
 

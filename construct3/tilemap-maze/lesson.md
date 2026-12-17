@@ -66,7 +66,7 @@ This is a new game. You paint a maze with a **Tilemap**, an object that draws a 
 | **Tilemap Bar** | Appears when the Tilemap is selected, as a tab beside the Layers Bar (bottom-right). If it's missing: **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png) **→ View → Tilemap Bar**. |
 | **Preview** ![Preview button](../../assets/construct3/icon-preview.png) | Main toolbar (F5) |
 
-![Where the panels are in Construct 3: Properties Bar on the left, main toolbar and the Layout 1 and Event sheet 1 tabs along the top, the Layout in the middle, the Asset Browser along the bottom, the Project Bar top right and the Layers Bar bottom right](../../assets/construct3/shots/panel-locations.png)
+![Where the panels are | Where the panels are in Construct 3: Properties Bar on the left, main toolbar and the Layout 1 and Event sheet 1 tabs along the top, the Layout in the middle, the Asset Browser along the bottom, the Project Bar top right and the Layers Bar bottom right](../../assets/construct3/shots/panel-locations.png)
 
 ```brief
 Part 1 · Start the project

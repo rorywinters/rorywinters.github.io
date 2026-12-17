@@ -79,7 +79,7 @@ Tumble | Delta Rotation X 1.0 · Z 2.0 | Spins and rolls
 | **Name** | `BP_Spinner` |
 
 1. Open your Third Person project. Click **Content Drawer** ![Content Drawer button: a folder with a magnifying glass and the words Content Drawer](../../assets/unreal/icon-content-drawer.png) (bottom-left corner). Your project's folders open along the bottom.
-@figure ../../assets/unreal/content-drawer-add-menu.png The Content Drawer's **+ Add** ![+ Add button: a green plus sign](../../assets/unreal/icon-cd-add.png) menu. **Blueprint Class** ![Blueprint Class icon: white boxes joined by lines, blue underline](../../assets/unreal/icon-add-blueprint-class.png) (blue underline) is in the **Create** group, second from the top.
+@figure ../../assets/unreal/content-drawer-add-menu.png + Add menu | The Content Drawer's **+ Add** ![+ Add button: a green plus sign](../../assets/unreal/icon-cd-add.png) menu. **Blueprint Class** ![Blueprint Class icon: white boxes joined by lines, blue underline](../../assets/unreal/icon-add-blueprint-class.png) (blue underline) is in the **Create** group, second from the top.
 
 2. Click **+ Add** ![+ Add button: a green plus sign](../../assets/unreal/icon-cd-add.png) (top-left of the Content Drawer) and choose **Blueprint Class** ![Blueprint Class icon: white boxes joined by lines, blue underline](../../assets/unreal/icon-add-blueprint-class.png). The **Pick Parent Class** window opens.
 3. Under **Common Classes**, click **Actor** ![Actor icon: a grey ball on a stand](../../assets/unreal/icon-place-actor.png). The window closes and a new Blueprint appears in the Content Drawer with its name ready to type.

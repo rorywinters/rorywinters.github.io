@@ -114,7 +114,7 @@ Keep swaying | End 96 · Pose Mode · Select → All · Dope Sheet · Select →
 > 3. You see a candle with an oval flame on top. The Outliner shows **Candle** and **Flame**, already named and shaded smooth, at the same sizes and places as the parts table.
 > 4. Choose **File → Save** (Shortcut: Ctrl+S), then go straight to **Part 2 · Build the bone chain**.
 
-![The ready-made candle: a pale candle 2 m tall with an orange oval flame sitting just above its top](candle-preview.png)
+![Ready-made candle | The ready-made candle: a pale candle 2 m tall with an orange oval flame sitting just above its top](candle-preview.png)
 
 ### 1B · The candle
 
@@ -174,9 +174,9 @@ Z | 0.6 m
 2. Choose **Add → Armature** ![Armature icon: a little running figure](../../assets/blender5.3/svg/icon-add-armature.svg). (Shortcut: Shift+A) **Armature** appears in the Outliner. The bone itself is at the middle of the grid, hidden inside the candle, so you can't see it yet.
 3. In the **Properties** editor, click the **Armature data** tab ![Armature data tab](../../assets/blender5.3/icon-tab-armature-data.png). Click the **>** arrow beside **Viewport Display** to open it, then tick **In Front** ![In Front ticked](../../assets/blender5.3/icon-in-front-ticked.png). The bone now shows through the candle.
 
-![The Armature data tab (running figure, highlighted on the left) with its panels closed: Motion Paths, Viewport Display, Inverse Kinematics, Selection Sets, Animation, Custom Properties](../../assets/blender5.3/shots/armature-data-tab-panels.png)
+![Armature panels | The Armature data tab (running figure, highlighted on the left) with its panels closed: Motion Paths, Viewport Display, Inverse Kinematics, Selection Sets, Animation, Custom Properties](../../assets/blender5.3/shots/armature-data-tab-panels.png)
 
-![Viewport Display opened: under Show are Names, Shapes, Bone Colors and In Front. Tick In Front](../../assets/blender5.3/shots/armature-viewport-display-in-front.png)
+![In Front | Viewport Display opened: under Show are Names, Shapes, Bone Colors and In Front. Tick In Front](../../assets/blender5.3/shots/armature-viewport-display-in-front.png)
 4. Open the Sidebar with **View → Sidebar** (Shortcut: N), if it isn't already showing on the right side of the 3D Viewport. Click its **Item** tab ![Item tab](../../assets/blender5.3/icon-sidebar-item-tab-flat.png) and set the Armature's **Location**. You can watch the bone jump up to the bottom of the flame.
 
 ```panel
@@ -233,7 +233,7 @@ Every bone gets a name, so you can tell them apart. Blender's own names (Bone, B
    ![Names and In Front | Viewport Display with Names and In Front ticked (Shapes and Bone Colors stay ticked)](../../assets/blender5.3/shots/armature-viewport-display-names-in-front.png)
 3. Click the middle of the bottom bone. Choose **Edit → Rename Active Item** (Shortcut: F2), type `Flame1` and press **Enter**. Its name in the viewport changes to Flame1.
 4. Do the same for the middle bone (`Flame2`) and the top bone (`Flame3`).
-   ![The three bones renamed: Flame1 at the bottom, Flame2 in the middle, Flame3 at the top of the flame](../../assets/blender5.3/shots/candle-bones-named-flame1-3.png)
+   ![Bones renamed | The three bones renamed: Flame1 at the bottom, Flame2 in the middle, Flame3 at the top of the flame](../../assets/blender5.3/shots/candle-bones-named-flame1-3.png)
 5. Go back to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg). (Shortcut: Tab)
 
 - [ ] The bones show the names Flame1, Flame2 and Flame3, bottom to top
@@ -316,7 +316,7 @@ Make the flame glow.
 3. In the **Material** tab ![Material tab](../../assets/blender5.3/icon-tab-material.png) in the Properties editor, click **New**.
 4. Click the **Base Color** box, choose the **Hex** tab and type `FF8A1E` (orange; click the code to copy it), then press **Enter**.
 5. Click the **>** arrow beside **Emission** to open it. Set **Color** to the same `FF8A1E` (Hex) and **Strength** to `5`. In Solid view the flame turns a pale orange but doesn't glow yet; the candle is still grey.
-   ![Solid view: the flame is pale orange on top of a grey candle, before the candle is coloured and before Rendered view](../../assets/blender5.3/shots/candle-flame-coloured-solid-view.png)
+   ![Flame in Solid view | Solid view: the flame is pale orange on top of a grey candle, before the candle is coloured and before Rendered view](../../assets/blender5.3/shots/candle-flame-coloured-solid-view.png)
 6. **Candle colour:** click **Candle** in the Outliner, so only the candle is outlined in orange. In the **Material** tab, click **New**.
 7. Click the **Base Color** box, choose the **Hex** tab and type `F4EFE6` (a warm, waxy white; click the code to copy it), then press **Enter**. Leave Emission alone: only the flame glows.
 8. Click the **Rendered** ![Rendered icon](../../assets/blender5.3/icon-shading-rendered.png) shading button, top right of the 3D Viewport. The flame glows orange on top of a whitish candle.

@@ -150,7 +150,7 @@ Turning the view only changes how you look at the scene. Nothing in the scene mo
 2. With the mouse over the 3D Viewport, choose **View → Sidebar** (Shortcut: N). A panel opens on the right edge of the viewport, with tabs down its side.
 3. Click the **Item** tab ![Item tab, turned flat here so you can read it. On screen the word Item runs down the tab.](../../assets/blender5.3/icon-sidebar-item-tab-flat.png). You see **Location**, **Rotation**, **Scale** and **Dimensions** for the cube.
 
-![The Sidebar Item tab for the starting cube: Location 0, Rotation 0, Scale 1 and Dimensions 2 m](../../assets/blender5.3/shots/sidebar-item-object-mode.png)
+![Item tab, Object Mode | The Sidebar Item tab for the starting cube: Location 0, Rotation 0, Scale 1 and Dimensions 2 m](../../assets/blender5.3/shots/sidebar-item-object-mode.png)
 
 ### 3B · Type its size and position
 
@@ -262,7 +262,7 @@ Y | 0.5 m
 Z | 0.5 m
 ```
 
-![The Sidebar Item tab in Edit Mode: Median, then Dimensions, then the Global and Local buttons under them](../../assets/blender5.3/shots/sidebar-item-edit-mode.png)
+![Item tab, Edit Mode | The Sidebar Item tab in Edit Mode: Median, then Dimensions, then the Global and Local buttons under them](../../assets/blender5.3/shots/sidebar-item-edit-mode.png)
 
 ### 6C · Place it
 
@@ -284,7 +284,7 @@ Z | 0.25 m
 1. Click the **Face select** button ![Face select button: a square outline with a filled white face](../../assets/blender5.3/svg/icon-select-face.svg) in the header (Shortcut: 3). It is the third of the three small buttons beside the Mode menu. Now clicks pick whole faces.
 2. Click the **top face** of the block. Only that face lights up.
 
-![The small block with only its top face selected](../../assets/blender5.3/shots/way2-top-face-selected.png)
+![Top face selected | The small block with only its top face selected](../../assets/blender5.3/shots/way2-top-face-selected.png)
 
 3. Choose **Mesh → Extrude → Extrude Faces** (Shortcut: E). The face follows your mouse up and down. Type `0.75` and press **Enter**. The block grows to 1.25 m tall.
 4. The new top face is still selected. Choose **Mesh → Extrude → Extrude Faces** (Shortcut: E) again, type `0.5`, press **Enter**.
@@ -311,7 +311,7 @@ You now have a 3 m post made of three stacked blocks: 1.25 m at the bottom, 0.5 
 2. Choose **Mesh → Symmetrize**. The right half of the H appears.
 3. Open the **Adjust Last Operation** panel: click its ▸ arrow at the bottom-left of the 3D Viewport, or choose **Edit → Adjust Last Operation** (Shortcut: F9). **Direction** should read **-X to +X** (it starts that way). If it doesn't, pick it from the list.
 
-![The Symmetrize settings: Direction -X to +X, Threshold 0.0001 m](../../assets/blender5.3/shots/adjust-symmetrize.png)
+![Symmetrize settings | The Symmetrize settings: Direction -X to +X, Threshold 0.0001 m](../../assets/blender5.3/shots/adjust-symmetrize.png)
 
 ![The Edit menu with Adjust Last Operation (F9) highlighted](../../assets/blender5.3/shots/edit-menu.png)
 

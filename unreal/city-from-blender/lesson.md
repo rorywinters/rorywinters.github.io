@@ -140,7 +140,7 @@ Everything else stays at its default. The bold values are the ones you change.
 2. Click **Object → Apply → All Transforms** (Shortcut: Ctrl+A).
    **What changed:** on J.B.'s city, nothing. His city already reads **Rotation** 0° and **Scale** 1.000 in the **Item** tab. Do it anyway: it's a good habit before every export. If you had rotated or scaled a model and not applied it, this step is what makes Unreal get the real size and direction. Check the **Item** tab after: Rotation 0° and Scale 1.000 means it's ready.
 3. Click **File → Export → FBX (.fbx)**. The export window opens.
-   ![The FBX export window in Blender 5.3 before any changes: Path Mode Auto, all six Object Types highlighted, Apply Scalings All Local. Change the three bold settings from the table.](../../assets/blender5.3/shots/fbx-export-panel.png)
+   ![Export window | The FBX export window in Blender 5.3 before any changes: Path Mode Auto, all six Object Types highlighted, Apply Scalings All Local. Change the three bold settings from the table.](../../assets/blender5.3/shots/fbx-export-panel.png)
 4. On the right, set the options from the table, top to bottom:
    - **Path Mode:** choose **Copy**. The small box icon beside it wakes up. Click it so it turns blue ![Embed Textures button: a blue box icon](../../assets/blender5.3/icon-fbx-embed-textures.png). That's **Embed Textures**: it packs the textures inside the FBX. (The blue icon beside **Batch Mode** is a different setting. Leave it as it is.)
    - **Object Types:** all six start highlighted in blue. Click **Mesh** once. Now only Mesh is blue, so the camera and lights stay behind.
@@ -148,7 +148,7 @@ Everything else stays at its default. The bold values are the ones you change.
    ![Path Mode | Path Mode Copy with the Embed Textures box turned blue](../../assets/blender5.3/shots/fbx-path-mode-copy-embed-on.png)
    ![Mesh only | Object Types after one click on Mesh: only Mesh is blue, so the camera and lights are left out.](../../assets/blender5.3/shots/fbx-object-types-mesh-only.png)
 5. In the name box at the bottom, type `cityJB.fbx`, save it somewhere you can find it (your Documents folder is fine), and click **Export FBX**.
-   ![The finished FBX export settings: Path Mode Copy with Embed Textures blue, only Mesh highlighted, Apply Scalings FBX Units Scale, and cityJB.fbx in the name box](../../assets/blender5.3/shots/fbx-export-settings-final.png)
+   ![Finished export settings | The finished FBX export settings: Path Mode Copy with Embed Textures blue, only Mesh highlighted, Apply Scalings FBX Units Scale, and cityJB.fbx in the name box](../../assets/blender5.3/shots/fbx-export-settings-final.png)
 
 - [ ] There's a cityJB.fbx file in your folder
 
@@ -172,10 +172,10 @@ The **Third Person** template comes with a character that already runs with **W 
 
 1. Double-click the **Epic Games Launcher** icon on the desktop and click **Launch** on your Unreal Engine version. The Unreal start window opens on **Home**.
 2. Click the blue **New Project** button ![New Project button: blue, with a plus in a circle](../../assets/unreal/icon-pb-new-project.png) near the top-left. (Not **My Projects** ![My Projects button: grey, with a folder](../../assets/unreal/icon-pb-my-projects.png), which opens projects you already have.) The list of templates appears.
-   ![The Unreal start window on Home: the blue New Project button at the top, My Projects under it](../../assets/unreal/shots/project-browser-home.png)
+   ![Unreal start window | The Unreal start window on Home: the blue New Project button at the top, My Projects under it](../../assets/unreal/shots/project-browser-home.png)
 3. Click **Games**, then **Third Person**. A short description appears on the right.
 4. On the right, under **Project Defaults**, check **BLUEPRINT** is highlighted and **Variant** says **None**. Type `CityRunJB` as the **Project Name** at the bottom right, and click **Create**. The first time takes a few minutes.
-   ![The New Project window: Games, Third Person highlighted, BLUEPRINT, Variant None, and CityRunJB as the Project Name](../../assets/unreal/shots/new-project-third-person.png)
+   ![Third Person project | The New Project window: Games, Third Person highlighted, BLUEPRINT, Variant None, and CityRunJB as the Project Name](../../assets/unreal/shots/new-project-third-person.png)
 5. When the editor opens, click **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png) (green ▶, Shortcut: Alt+P). Then **click once inside the game view** so it listens to your keys and mouse. The mouse pointer disappears. Run around for a moment with **W A S D**, so you know the character works. Press **Esc** to stop (or click **Stop** ![Stop button: a grey square](../../assets/unreal/icon-pie-stop.png)).
 
 > **Pick the right one:** **First Person** sits right beside **Third Person**, and it's easy to click by mistake. First Person puts the camera inside the character's head, so you never see the character, just the level. Third Person's picture shows a grey mannequin from behind on a green floor, and its name turns blue when it's picked. If you made a First Person project by mistake, close Unreal and make a new one.
@@ -195,9 +195,9 @@ Unreal's **Import Content** window has lots of settings on tabs (General, Meshes
 
 1. Click **Content Drawer** ![Content Drawer button: a folder with a magnifying glass and the words Content Drawer](../../assets/unreal/icon-content-drawer.png) at the bottom-left.
 2. Click **+ Add** ![+ Add button: a green plus sign](../../assets/unreal/icon-cd-add.png) **→ New Folder** ![New Folder icon: a folder with a plus](../../assets/unreal/icon-add-new-folder.png) and name it `CityJB`. It appears beside Characters, Input, LevelPrototyping and ThirdPerson.
-   ![The Content Drawer with the new CityJB folder beside Characters, Input, LevelPrototyping and ThirdPerson](../../assets/unreal/shots/content-drawer-cityjb-folder.png)
+   ![New CityJB folder | The Content Drawer with the new CityJB folder beside Characters, Input, LevelPrototyping and ThirdPerson](../../assets/unreal/shots/content-drawer-cityjb-folder.png)
 3. Double-click the **CityJB** folder to open it. It says **0 items** at the bottom.
-   ![The CityJB folder open and empty: 0 items](../../assets/unreal/shots/content-drawer-cityjb-empty.png)
+   ![Empty CityJB folder | The CityJB folder open and empty: 0 items](../../assets/unreal/shots/content-drawer-cityjb-empty.png)
 4. Click **Import** ![Import button: an arrow going into a tray](../../assets/unreal/icon-cd-import.png), choose `cityJB.fbx`, and click **Open**. The **Import Content** window opens.
 5. Check **Import Source** shows your `cityJB.fbx` and **Pipeline Stack Preset** says **Assets**. To find any one setting, type its name in the **Search** box: for example `combine` shows **Combine Static Meshes**, which should read **Do Not Combine Static Meshes**. That keeps separate Blender objects as separate meshes. J.B.'s city is one object, so it comes in as one mesh either way. Click the blue **Import** button ![Blue Import button](../../assets/unreal/icon-import-content-import.png) at the bottom right (not **Preview...** beside it).
    ![Import Content window | The Import Content window: Import Source cityJB.fbx, Pipeline Stack Preset Assets, and the blue Import button at the bottom right](../../assets/unreal/shots/import-content-window.png)
@@ -229,7 +229,7 @@ Unreal's **Import Content** window has lots of settings on tabs (General, Meshes
 The arena has walls all the way round, so the character can't get out to the city yet.
 
 1. Click the arena wall on the side facing the city. It gets an orange outline and the Move arrows.
-   ![The city beside the Third Person arena, with the wall facing the city selected (orange outline)](../../assets/unreal/shots/city-beside-arena-wall-selected.png)
+   ![City beside the arena | The city beside the Third Person arena, with the wall facing the city selected (orange outline)](../../assets/unreal/shots/city-beside-arena-wall-selected.png)
 2. Press **Delete** (or **Edit → Delete**). The wall disappears, leaving an open side toward the city.
 
 - [ ] The arena has an open side facing the city
@@ -242,7 +242,7 @@ Right now the city only has the rough collision Unreal made when it imported: on
 2. Run out of the arena toward the city with **W A S D**. Before you reach the buildings, you hit an **invisible wall**. That's the rough shrink-wrap shape around the whole city: the character can't get inside it, so it can't reach the streets. Try jumping with **Space** along it.
 3. Press **Esc** to stop (or click **Stop** ![Stop button: a grey square](../../assets/unreal/icon-pie-stop.png)).
 
-![The Collision settings in the Import Content window: Import Collisions ticked, Fallback Collision Type 18DOP Simplified](../../assets/unreal/shots/import-collision-settings.png)
+![Collision settings | The Collision settings in the Import Content window: Import Collisions ticked, Fallback Collision Type 18DOP Simplified](../../assets/unreal/shots/import-collision-settings.png)
 
 - [ ] I ran into the invisible wall around the city
 
@@ -257,9 +257,9 @@ Right now the city only has the rough collision Unreal made when it imported: on
 **What this fixes:** the rough shape you played on in 4C is like shrink-wrap around the whole city. **Use Complex Collision As Simple** throws it away and uses the city's real walls and streets instead.
 
 1. In the **CityJB** folder, double-click the city mesh (**cityJB**, the one marked Static Mesh, not Material). The Static Mesh Editor opens in its own window. The city may look tiny or out of view because the meteors and satellite stretch it; that's fine.
-   ![The CityJB folder in the Content Drawer: cityJB (Static Mesh, blue line) and Material](../../assets/unreal/shots/content-drawer-cityjb-mesh.png)
+   ![City mesh | The CityJB folder in the Content Drawer: cityJB (Static Mesh, blue line) and Material](../../assets/unreal/shots/content-drawer-cityjb-mesh.png)
 2. In its **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) panel (right side), find **Collision** and set **Collision Complexity** to **Use Complex Collision As Simple**. Tip: type `complexity` in the Details search box. If a **Convex Decomposition** panel is open, close it and don't press Apply: it only makes more rough blobs.
-   ![The Details search box with complexity typed in: Collision Complexity set to Use Complex Collision As Simple](../../assets/unreal/shots/collision-complexity-complex-as-simple.png)
+   ![Collision Complexity | The Details search box with complexity typed in: Collision Complexity set to Use Complex Collision As Simple](../../assets/unreal/shots/collision-complexity-complex-as-simple.png)
 3. Click **Save** at the top-left of the window, then close the window.
 
 > **\* Tip for other models (not needed for this city):** this city comes into Unreal as one mesh, so skip this. A different model made of several separate objects can import as many meshes, one per object. Then select them all in the Content Drawer, right-click, and choose **Asset Actions → Edit Selection in Property Matrix**. Set **Collision Complexity** there once for all of them, then **Save All**.
@@ -270,7 +270,7 @@ Right now the city only has the rough collision Unreal made when it imported: on
 
 1. Click **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png) (green ▶, Shortcut: Alt+P), then **click once inside the game view** so it listens to your keys. Run with **W A S D**, jump with **Space**, and turn with the mouse.
 2. Compare it with 4C: the invisible wall is gone. The character runs into the streets and stops at the real walls.
-   ![The character standing in a narrow street between the city's buildings](../../assets/unreal/shots/city-run-streets.png)
+   ![In the streets | The character standing in a narrow street between the city's buildings](../../assets/unreal/shots/city-run-streets.png)
 3. Press **Esc** to stop (or click **Stop** ![Stop button: a grey square](../../assets/unreal/icon-pie-stop.png)).
 4. Click **Save All** ![Save All icon: a stack of floppy disks](../../assets/unreal/icon-file-save-all.png).
 
@@ -314,10 +314,10 @@ The streets are narrow in places. If you get stuck, jump onto a low rooftop and 
 3. In the **Outliner** ![Outliner icon: three lines like a list](../../assets/unreal/icon-outliner-tab.png), right-click the new cube, choose **Rename** (**Shortcut: F2**, the same as Blender) and call it `SafetyFloor`.
 4. In **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png), type its **Location** and **Scale** from the second table. It becomes a 1 km square sheet, 1 m thick, centred under the city.
 5. **Make the ramp.** Add one more cube (**Quick Add → Shapes → Cube**), rename it `Ramp` (right-click it in the **Outliner** ![Outliner icon: three lines like a list](../../assets/unreal/icon-outliner-tab.png) → **Rename**, **Shortcut: F2**), and in **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) type its **Location**, **Rotation** and **Scale** from the table. It becomes a slab 30 m long and 8 m wide, tilted 14° so its low end rests on the orange floor and its high end reaches the street: the way back up from the safety floor.
-   ![The ramp's Details: Location 650.0, −5650.0, −230.0; Rotation 0.0°, 14.0°, 0.0°; Scale 30.0, 8.0, 0.5](../../assets/unreal/shots/ramp-details-transform.png)
+   ![Ramp numbers | The ramp's Details: Location 650.0, −5650.0, −230.0; Rotation 0.0°, 14.0°, 0.0°; Scale 30.0, 8.0, 0.5](../../assets/unreal/shots/ramp-details-transform.png)
    **Check it from the side.** Click **Perspective** ![Perspective drop-down: a movie camera](../../assets/unreal/icon-vp-perspective.png) and choose **Front** (or **Right**). The low end should sit on the orange floor and the high end level with the street or a little above it, so you step off onto the street. Switch back with **Front → Perspective**.
 6. **Colour the floor orange.** Students should know at once they've fallen under the city. In the **Content Drawer** ![Content Drawer button](../../assets/unreal/icon-content-drawer.png), open the **CityJB** folder, click **+ Add** ![+ Add button: a green plus sign](../../assets/unreal/icon-cd-add.png) and choose **Material** ![Material icon](../../assets/unreal/icon-add-material.png). Name it `M_SafetyOrange` and double-click it. Right-click an empty spot in the **graph** (the big dark grid background in the middle of the Material Editor, where the nodes sit), type `constant3vector` and click **Constant3Vector** (**Shortcut:** hold **3** and left-click the graph). Double-click its black colour box. Click in the **Hex sRGB** box, select what's there, type `FF6A00` (bright orange; click the code to copy it) and press **Enter**, then click **OK**. Drag its output pin to **Base Color**. Click **Save**, close the Material Editor, and drag **M_SafetyOrange** onto the SafetyFloor.
-   ![The Material Editor for M_SafetyOrange: the preview ball on the left, the empty grey graph, and the M_SafetyOrange node on the right with Base Color at the top](../../assets/unreal/shots/material-editor-new-m-safetyorange.png)
+   ![Material Editor | The Material Editor for M_SafetyOrange: the preview ball on the left, the empty grey graph, and the M_SafetyOrange node on the right with Base Color at the top](../../assets/unreal/shots/material-editor-new-m-safetyorange.png)
    **Don't change the green BasicShapeMaterial.** It's the material every Quick Add shape shares, and it belongs to Unreal itself. If you open it by mistake, click **Cancel**, close it and choose **Don't Save**.
 7. **Colour the ramp yellow,** so it stands out as the way back up. In the CityJB folder, right-click **M_SafetyOrange** and choose **Duplicate** (Shortcut: Ctrl+D). Name the copy `M_RampYellow` and double-click it. Double-click the colour box. In the **Hex sRGB** box type `FFD400` (bright yellow; click the code to copy it) and press **Enter**, then click **OK**, **Save** and close it. Drag **M_RampYellow** onto the Ramp.
 8. Click **Play** ![Play button: a green triangle](../../assets/unreal/icon-pie-play.png), run through the wide streets, find a crack (or jump off the edge onto the safety floor), then run out from under the city and up the ramp.
@@ -327,7 +327,7 @@ The streets are narrow in places. If you get stuck, jump onto a low rooftop and 
 - [ ] The safety floor is orange and the ramp is yellow
 - [ ] Falling through lands on the orange safety floor, and the ramp leads back up
 
-![What you should see: the orange safety floor under the city, the yellow ramp leaning against the city's edge, and the arena beside it](../../assets/unreal/shots/safety-floor-and-ramp.png)
+![Floor and ramp | What you should see: the orange safety floor under the city, the yellow ramp leaning against the city's edge, and the arena beside it](../../assets/unreal/shots/safety-floor-and-ramp.png)
 
 ### 5E · Visit the loose pieces
 
@@ -361,11 +361,11 @@ In Unreal there's no real north, so this lesson calls the direction of the red *
 
 1. In the **Content Drawer** ![Content Drawer button](../../assets/unreal/icon-content-drawer.png), open the **CityJB** folder, click **+ Add** ![+ Add button: a green plus sign](../../assets/unreal/icon-cd-add.png) and choose **Material** ![Material icon](../../assets/unreal/icon-add-material.png). Name it `M_Beacon` and double-click it. The Material Editor opens.
 2. Right-click an empty spot in the **graph** (the dark grid background), type `vector parameter` and click **VectorParameter**. Name it `Colour`, and in its **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) click the **Default Value** colour box, then in the **Hex sRGB** box type `FFFFFF` (white; click the code to copy it) and press **Enter**, then **OK**.
-   ![The Colour Vector Parameter node with a white Default Value and pins RGB, R, G, B, A, RGBA, to the left of the M_Beacon node](../../assets/unreal/shots/m-beacon-colour-param-white.png)
+   ![Colour node | The Colour Vector Parameter node with a white Default Value and pins RGB, R, G, B, A, RGBA, to the left of the M_Beacon node](../../assets/unreal/shots/m-beacon-colour-param-white.png)
 3. Right-click an empty spot in the graph again, type `multiply` in the search box at the top of the menu and click **Multiply** (under **Math**) (**Shortcut:** hold **M** and left-click the graph). If the search finds nothing, untick **Context Sensitive** (top right of the menu) and try again. On the node, click in the **B** box (it reads **1.0**), type `5` and press **Enter**. Leave **A** at 0.0: the Colour wire plugs into A. This makes the colour glow. (Higher, like 20, glows brighter but washes the colour out to a pale peach.)
-   ![The new Multiply node: A box reading 0.0, B box reading 1.0, and its output pin on the right](../../assets/unreal/shots/multiply-node-a-b.png)
+   ![Multiply node | The new Multiply node: A box reading 0.0, B box reading 1.0, and its output pin on the right](../../assets/unreal/shots/multiply-node-a-b.png)
 4. Drag from the **Colour** node's white output pin to **Base Color** on the big M_Beacon node. Drag from the same pin to **A** on the Multiply node, then drag from the Multiply output to **Emissive Color**.
-   ![M_Beacon wired: Colour RGB to Base Color and to Multiply A, Multiply B (20.0 here; use 5), Multiply output to Emissive Color](../../assets/unreal/shots/m-beacon-wired.png)
+   ![Finished wiring | M_Beacon wired: Colour RGB to Base Color and to Multiply A, Multiply B (20.0 here; use 5), Multiply output to Emissive Color](../../assets/unreal/shots/m-beacon-wired.png)
 5. Click **Save** (top-left) and close the Material Editor.
 
 - [ ] M_Beacon is in the CityJB folder and its preview ball glows white
@@ -383,7 +383,7 @@ In Unreal there's no real north, so this lesson calls the direction of the red *
 
 - [ ] Five material instances: red, blue, green, yellow and purple
 
-![What you should see in the CityJB folder: cityJB, M_Beacon, M_RampYellow, M_SafetyOrange and the five glowing instances MI_East, MI_Goal, MI_North, MI_South, MI_West. A white * on a thumbnail means it isn't saved yet: click Save All](../../assets/unreal/shots/cityjb-folder-five-beacons.png)
+![Five beacons | What you should see in the CityJB folder: cityJB, M_Beacon, M_RampYellow, M_SafetyOrange and the five glowing instances MI_East, MI_Goal, MI_North, MI_South, MI_West. A white * on a thumbnail means it isn't saved yet: click Save All](../../assets/unreal/shots/cityjb-folder-five-beacons.png)
 
 
 ### 6C · Put up the four direction beacons

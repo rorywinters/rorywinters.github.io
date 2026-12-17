@@ -11,7 +11,7 @@ You make a soup can with a label that wraps around cleanly, with no stretching. 
 
 **You need:** the label picture, [**winters_tomato_soup_label.png**](winters_tomato_soup_label.png). Click the link, then right-click the picture and choose **Save image as**. Put it in a folder called **can** where you can find it. Save your Blender file often.
 
-![The soup can label: Winters' Tomato Soup Company, red and green](winters_tomato_soup_label.png)
+![Soup label | The soup can label: Winters' Tomato Soup Company, red and green](winters_tomato_soup_label.png)
 
 ### Colour key
 

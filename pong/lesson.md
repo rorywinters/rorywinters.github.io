@@ -54,7 +54,7 @@ A one-player Pong game: you control the left paddle and the computer controls th
 | **Layers Bar** | Bottom-right panel |
 | **Menu** ![Menu button](../assets/construct3/icon-menu-button.png), **Save** ![Save button: a disk](../assets/construct3/icon-save.png) and **Preview** ![Preview button: a black play triangle](../assets/construct3/icon-preview.png) | Main toolbar, top left |
 
-![Where the panels are in Construct 3: Properties Bar on the left, main toolbar and the Layout 1 and Event sheet 1 tabs along the top, the Layout in the middle, the Asset Browser along the bottom, the Project Bar top right and the Layers Bar bottom right](../assets/construct3/shots/panel-locations.png)
+![Where the panels are | Where the panels are in Construct 3: Properties Bar on the left, main toolbar and the Layout 1 and Event sheet 1 tabs along the top, the Layout in the middle, the Asset Browser along the bottom, the Project Bar top right and the Layers Bar bottom right](../assets/construct3/shots/panel-locations.png)
 
 ```brief
 Part 1 · Draw the sprites in Piskel
@@ -253,9 +253,9 @@ Every object is placed by typing its numbers into the **Properties Bar**, not by
 1. Zoom in on the ball (hold **Ctrl** and scroll). Its edges look soft and blurry, because the 8-pixel image is stretched to 16.
 2. In the **Project Bar** (top-right panel), click the project name **Pong** at the top. The project's settings show in the **Properties Bar** (left side panel). In the **Display** group, **Sampling** starts at **Trilinear**: Click **Trilinear** and choose **Nearest** from the list. It now reads:
 
-![Construct 3 project properties, Display group: Viewport size 1280 x 720, Viewport fit Auto, Fullscreen mode Letterbox scale, Orientations Landscape, and Sampling set to Trilinear](../../assets/construct3/project-display-sampling.png)
+![Sampling setting | Construct 3 project properties, Display group: Viewport size 1280 x 720, Viewport fit Auto, Fullscreen mode Letterbox scale, Orientations Landscape, and Sampling set to Trilinear](../../assets/construct3/project-display-sampling.png)
 
-![Construct 3 project properties, Display group, with Sampling now set to Nearest](../../assets/construct3/project-display-sampling-nearest.png)
+![Sampling Nearest | Construct 3 project properties, Display group, with Sampling now set to Nearest](../../assets/construct3/project-display-sampling-nearest.png)
 
 3. The ball's edges turn sharp and blocky, like the drawing in Piskel.
 
@@ -342,12 +342,12 @@ Each event is one row with two halves: the **condition** on the left says *when*
 
 1. Click the **Event sheet 1** ![Event sheet icon](../assets/construct3/icon-event-sheet.png) tab, along the top of the middle area (beside **Layout 1** ![Layout icon: a green window](../assets/construct3/icon-layout.png)).
 2. Click the faint grey **Add event** text at the bottom-left of the event sheet. The **Add condition** window opens. Double-click **PaddleRight**. The paddles and the ball show their own white pictures here, so on the white window they look like a blank space above the name. Then double-click **Compare Y** (in the **Size & Position** group).
-   @hint ![Add condition: double-click PaddleRight (it looks blank, its picture is white)](../assets/construct3/shots/pong-pick-paddleright.png) > ![Size & Position: double-click Compare Y](../assets/construct3/shots/size-position-pick-compare-y.png)
+   @hint ![Pick PaddleRight | Add condition: double-click PaddleRight (it looks blank, its picture is white)](../assets/construct3/shots/pong-pick-paddleright.png) > ![Size & Position: double-click Compare Y](../assets/construct3/shots/size-position-pick-compare-y.png)
 3. Set **Comparison** to **Greater than**, type `Ball.Y + 10` in **Y co-ordinate**, and click **Done**. The condition appears on the left of the event.
 4. On the same event row, find the faint grey **Add action** text in the middle of the row. It looks greyed out, but it works. (Not **Add event** underneath.) Click it. Double-click **PaddleRight**; the window title should say **Add 'PaddleRight' action**. Double-click **Simulate control** in the **8Direction** group. Choose **Up** and click **Done**. The action appears on the right.
-   ![Event 1 finished: PaddleRight Y > Ball.Y + 10 on the left, Simulate 8Direction pressing Up on the right](../assets/construct3/shots/pong-event1.png)
+   ![Event 1 finished | Event 1 finished: PaddleRight Y > Ball.Y + 10 on the left, Simulate 8Direction pressing Up on the right](../assets/construct3/shots/pong-event1.png)
 5. Add **event 2** as a new row: click **Add event** at the bottom of the sheet, below event 1. (Not the grey **Add action** under event 1's action, which would add a second action to event 1, and not **Add...**.) Then do it the same way, with **Less than**, `Ball.Y - 10` and **Down**.
-   ![Parameters for PaddleRight: Compare Y, for event 2: Comparison set to Less than and Y co-ordinate Ball.Y - 10, with Ball in green and .Y - 10 in purple](../assets/construct3/shots/pong-compare-y-event2-less-than.png)
+   ![Compare Y | Parameters for PaddleRight: Compare Y, for event 2: Comparison set to Less than and Y co-ordinate Ball.Y - 10, with Ball in green and .Y - 10 in purple](../assets/construct3/shots/pong-compare-y-event2-less-than.png)
 6. Click **Preview** ![Preview button: a black play triangle](../assets/construct3/icon-preview.png). The right paddle now follows the ball up and down.
 
 > **Events remaining box:** after your first event, a blue box may appear saying how many events you have left. It has no close button. **Do not click Purchase a plan.** Click the **Add event** link on the event sheet and the box goes away. You can keep working as normal.
@@ -381,15 +381,15 @@ The ball bounces off each paddle and gets a little faster every hit. When it lea
 
 1. **Add event** → **Ball** → **On collision with another object**. Pick **PaddleLeft** and click **Done**.
 2. **Add action** → **Ball** → **Bounce off object** (Bullet group) → **PaddleLeft** → **Done**.
-   @hint ![Add action: double-click Ball (it looks blank, its picture is white)](../assets/construct3/shots/pong-action-pick-ball.png) > ![Bullet group: double-click Bounce off object](../assets/construct3/shots/bullet-actions-pick-bounce-off-object.png)
+   @hint ![Pick Ball | Add action: double-click Ball (it looks blank, its picture is white)](../assets/construct3/shots/pong-action-pick-ball.png) > ![Bullet group: double-click Bounce off object](../assets/construct3/shots/bullet-actions-pick-bounce-off-object.png)
 3. **Add action** again → **Ball** → **Set speed** (Bullet group). Type `Ball.Bullet.Speed + 25` and click **Done**. The event now has two actions.
-   @hint ![Add action: double-click Ball (it looks blank, its picture is white)](../assets/construct3/shots/pong-action-pick-ball.png) > ![Bullet group: double-click Set speed](../assets/construct3/shots/bullet-actions-pick-set-speed.png)
+   @hint ![Pick Ball | Add action: double-click Ball (it looks blank, its picture is white)](../assets/construct3/shots/pong-action-pick-ball.png) > ![Bullet group: double-click Set speed](../assets/construct3/shots/bullet-actions-pick-set-speed.png)
 4. Make **event 4** the same way with **PaddleRight**.
 5. Click **Preview** ![Preview button: a black play triangle](../assets/construct3/icon-preview.png). The ball bounces off both paddles, and each rally gets faster.
 
 Check your event sheet. Events 3 and 4 both start with **Ball** on the left.
 
-![Event sheet with events 1 to 4: the computer paddle events and the two Ball collision events](../assets/construct3/shots/pong-event-sheet-events-1-to-4.png)
+![Events 1 to 4 | Event sheet with events 1 to 4: the computer paddle events and the two Ball collision events](../assets/construct3/shots/pong-event-sheet-events-1-to-4.png)
 
 > **Pick the right one:** there are two Set speed actions. Use the one in the **Bullet** group. **Bounce off object** is also in the Bullet group, under Ball, not under the paddles. Both collision conditions must start with **Ball**. "PaddleRight → On collision with PaddleRight" never happens, so the ball goes straight through.
 
@@ -407,14 +407,14 @@ Work on the **Event Sheet 1** tab ![Event sheet icon](../assets/construct3/icon-
 
 1. Click **Add event** at the bottom of the sheet, below event 4. (Not the grey **Add action**, which would add to event 4.) The **Add condition** window opens.
 2. Double-click **Ball**. Double-click **Compare X** (in the **Size & Position** group).
-   @hint ![Add condition: double-click Ball (the small square with a dot)](../assets/construct3/shots/pong-pick-ball.png) > ![Size & Position: double-click Compare X](../assets/construct3/shots/size-position-pick-compare-x.png)
+   @hint ![Pick Ball | Add condition: double-click Ball (the small square with a dot)](../assets/construct3/shots/pong-pick-ball.png) > ![Size & Position: double-click Compare X](../assets/construct3/shots/size-position-pick-compare-x.png)
 3. Set **Comparison** to **Less than**. In the **X co-ordinate** box type `0`. Click **Done**. Event 5 appears with **Ball X < 0** on the left.
-   ![Parameters for Ball: Compare X, for event 5: Comparison Less than and X co-ordinate 0](../assets/construct3/shots/pong-compare-x-event5-less-than-0.png)
+   ![Compare X | Parameters for Ball: Compare X, for event 5: Comparison Less than and X co-ordinate 0](../assets/construct3/shots/pong-compare-x-event5-less-than-0.png)
 
 Action 1 of 5: add 1 to the computer's score.
 
 4. On event 5, click the faint grey **Add action**. Double-click **System** ![System icon: a blue gear](../assets/construct3/icon-system.png).
-   @hint ![Add action: double-click System (the blue gear)](../assets/construct3/shots/pong-action-pick-system.png) > ![Global & local variables: double-click Add to](../assets/construct3/shots/system-actions-pick-add-to.png)
+   @hint ![Pick System | Add action: double-click System (the blue gear)](../assets/construct3/shots/pong-action-pick-system.png) > ![Global & local variables: double-click Add to](../assets/construct3/shots/system-actions-pick-add-to.png)
 5. Double-click **Add to** (in the **Global & local variables** group).
 6. Set **Variable** to **ScoreRight**. In **Value** type `1`. Click **Done**. Event 5 now reads **Add 1 to ScoreRight**.
    ![Add 1 to ScoreRight | Parameters for System: Add to: Variable ScoreRight, Value 1](../assets/construct3/shots/pong-add-to-scoreright-1.png)
@@ -423,10 +423,10 @@ Action 1 of 5: add 1 to the computer's score.
 Action 2 of 5: show the new score.
 
 7. Click the grey **Add action** on event 5 again. Double-click **TextRight**.
-   @hint ![Add action: double-click TextRight](../assets/construct3/shots/pong-action-pick-textright.png) > ![Text group: double-click Set text](../assets/construct3/shots/text-actions-pick-set-text.png)
+   @hint ![Pick TextRight | Add action: double-click TextRight](../assets/construct3/shots/pong-action-pick-textright.png) > ![Text group: double-click Set text](../assets/construct3/shots/text-actions-pick-set-text.png)
 8. Double-click **Set text** (in the **Text** group).
 9. In the **Text** box type `ScoreRight` (no quote marks, so it shows the number, not the word). Click **Done**. Event 5 now has a second action: **TextRight: Set text to ScoreRight**.
-   ![Parameters for TextRight: Set text: Text ScoreRight, in dark blue with no quote marks](../assets/construct3/shots/pong-set-text-scoreright.png)
+   ![Text ScoreRight | Parameters for TextRight: Set text: Text ScoreRight, in dark blue with no quote marks](../assets/construct3/shots/pong-set-text-scoreright.png)
 
 **Quick test:** click **Preview** ![Preview button: a black play triangle](../assets/construct3/icon-preview.png) and miss the ball on purpose. When it goes off the left edge, the right-hand 0 starts counting up very fast (1, 2, 3...). That's right for now: the ball stays off the screen, so event 5 keeps adding 1. Action 3 brings the ball back, which stops it. Close the preview tab.
 
@@ -437,7 +437,7 @@ Action 2 of 5: show the new score.
 Action 3 of 5: put the ball back in the centre.
 
 10. Grey **Add action** → double-click **Ball** → double-click **Set position** (in the **Size & Position** group).
-   @hint ![Add action: double-click Ball (it looks blank, its picture is white)](../assets/construct3/shots/pong-action-pick-ball.png) > ![Size & Position: double-click Set position](../assets/construct3/shots/sprite-actions-pick-set-position.png)
+   @hint ![Pick Ball | Add action: double-click Ball (it looks blank, its picture is white)](../assets/construct3/shots/pong-action-pick-ball.png) > ![Size & Position: double-click Set position](../assets/construct3/shots/sprite-actions-pick-set-position.png)
 11. Type `640` in **X** and `360` in **Y**. Click **Done**.
    ![Position 640, 360 | Parameters for Ball: Set position: X 640, Y 360](../assets/construct3/shots/pong-set-position-640-360.png)
    ![Event 5 finished | Event 5 with three actions: System Add 1 to ScoreRight, TextRight Set text to ScoreRight, Ball Set position to (640, 360)](../assets/construct3/shots/pong-event5-three-actions.png)
@@ -445,25 +445,25 @@ Action 3 of 5: put the ball back in the centre.
 Action 4 of 5: back to the starting speed.
 
 12. Grey **Add action** → double-click **Ball** → double-click **Set speed** in the **Bullet** ![Bullet behaviour icon: an orange bullet](../assets/construct3/icon-bullet.png) group (not the other Set speed).
-   @hint ![Add action: double-click Ball (it looks blank, its picture is white)](../assets/construct3/shots/pong-action-pick-ball.png) > ![Bullet group: double-click Set speed](../assets/construct3/shots/bullet-actions-pick-set-speed.png)
+   @hint ![Pick Ball | Add action: double-click Ball (it looks blank, its picture is white)](../assets/construct3/shots/pong-action-pick-ball.png) > ![Bullet group: double-click Set speed](../assets/construct3/shots/bullet-actions-pick-set-speed.png)
 13. Type `400` and click **Done**.
-   ![Event 5 with four actions, the fourth: Ball Set Bullet speed to 400](../assets/construct3/shots/pong-event5-four-actions.png)
+   ![Event 5, four actions | Event 5 with four actions, the fourth: Ball Set Bullet speed to 400](../assets/construct3/shots/pong-event5-four-actions.png)
 
 Action 5 of 5: serve toward your opponent.
 
 14. Grey **Add action** → double-click **Ball** → double-click **Set angle of motion** in the **Bullet** ![Bullet behaviour icon: an orange bullet](../assets/construct3/icon-bullet.png) group.
-   @hint ![Add action: double-click Ball (it looks blank, its picture is white)](../assets/construct3/shots/pong-action-pick-ball.png) > ![Bullet group: double-click Set angle of motion](../assets/construct3/shots/bullet-actions-pick-set-angle-of-motion.png)
+   @hint ![Pick Ball | Add action: double-click Ball (it looks blank, its picture is white)](../assets/construct3/shots/pong-action-pick-ball.png) > ![Bullet group: double-click Set angle of motion](../assets/construct3/shots/bullet-actions-pick-set-angle-of-motion.png)
 15. Type `20` and click **Done**.
-   ![Parameters for Bullet: Set angle of motion: Angle 20](../assets/construct3/shots/pong-set-angle-of-motion-20.png)
+   ![Angle 20 | Parameters for Bullet: Set angle of motion: Angle 20](../assets/construct3/shots/pong-set-angle-of-motion-20.png)
 16. Check event 5 against the picture at the top of 6C: one condition on the left, five actions on the right, in the same order.
-   ![Event 5 finished: Ball X < 0, then Add 1 to ScoreRight, Set text to ScoreRight, Set position to (640, 360), Set Bullet speed to 400, Set Bullet angle of motion to 20 degrees](../assets/construct3/shots/pong-event5-five-actions.png)
+   ![Event 5, five actions | Event 5 finished: Ball X < 0, then Add 1 to ScoreRight, Set text to ScoreRight, Set position to (640, 360), Set Bullet speed to 400, Set Bullet angle of motion to 20 degrees](../assets/construct3/shots/pong-event5-five-actions.png)
 
 ### 6D · Event 6: the ball goes off the right edge
 
 @figure+ ../assets/construct3/shots/pong-event6-five-actions.png Event 6 when it's finished: **Ball X > 1280** on the left, five actions on the right. It's event 5 with **ScoreLeft**, **TextLeft** and angle **160**.
 
 17. Click **Add event** at the bottom of the sheet, below event 5. Double-click **Ball**, then double-click **Compare X** (in the **Size & Position** group).
-   @hint ![Add condition: double-click Ball (the small square with a dot)](../assets/construct3/shots/pong-pick-ball.png) > ![Size & Position: double-click Compare X](../assets/construct3/shots/size-position-pick-compare-x.png)
+   @hint ![Pick Ball | Add condition: double-click Ball (the small square with a dot)](../assets/construct3/shots/pong-pick-ball.png) > ![Size & Position: double-click Compare X](../assets/construct3/shots/size-position-pick-compare-x.png)
 18. Set **Comparison** to **Greater than**. In the **X co-ordinate** box type `1280`. Click **Done**. Event 6 shows **Ball X > 1280**.
    ![Compare X | Parameters for Ball: Compare X, for event 6: Comparison Greater than and X co-ordinate 1280](../assets/construct3/shots/pong-compare-x-event6-greater-than-1280.png)
    ![Event 6 condition | Event 6 so far: Ball X > 1280 on the left, the grey Add action text on the right](../assets/construct3/shots/pong-event6-condition-only.png)
@@ -471,7 +471,7 @@ Action 5 of 5: serve toward your opponent.
 Action 1 of 5: add 1 to your score.
 
 19. On event 6, click the grey **Add action**. Double-click **System** ![System icon: a blue gear](../assets/construct3/icon-system.png), then double-click **Add to**.
-   @hint ![Add action: double-click System (the blue gear)](../assets/construct3/shots/pong-action-pick-system.png) > ![Global & local variables: double-click Add to](../assets/construct3/shots/system-actions-pick-add-to.png)
+   @hint ![Pick System | Add action: double-click System (the blue gear)](../assets/construct3/shots/pong-action-pick-system.png) > ![Global & local variables: double-click Add to](../assets/construct3/shots/system-actions-pick-add-to.png)
 20. Set **Variable** to **ScoreLeft**. In **Value** type `1`. Click **Done**.
    ![Add 1 to ScoreLeft | Parameters for System: Add to: Variable ScoreLeft, Value 1](../assets/construct3/shots/pong-add-to-scoreleft-1.png)
    ![Event 6 so far | Event 6 so far: Ball X > 1280, then System Add 1 to ScoreLeft](../assets/construct3/shots/pong-event6-add-1-to-scoreleft.png)
@@ -479,26 +479,26 @@ Action 1 of 5: add 1 to your score.
 Action 2 of 5: show the new score.
 
 21. Click the grey **Add action** on event 6 again. Double-click **TextLeft**, then double-click **Set text** (in the **Text** group).
-   @hint ![Add action: double-click TextLeft](../assets/construct3/shots/pong-action-pick-textleft.png) > ![Text group: double-click Set text](../assets/construct3/shots/text-actions-pick-set-text.png)
+   @hint ![Pick TextLeft | Add action: double-click TextLeft](../assets/construct3/shots/pong-action-pick-textleft.png) > ![Text group: double-click Set text](../assets/construct3/shots/text-actions-pick-set-text.png)
 22. In the **Text** box type `ScoreLeft` (no quote marks). Click **Done**. Event 6 now has a second action: **TextLeft: Set text to ScoreLeft**.
-   ![Parameters for TextLeft: Set text: Text ScoreLeft, in dark blue with no quote marks](../assets/construct3/shots/pong-set-text-scoreleft.png)
+   ![Text ScoreLeft | Parameters for TextLeft: Set text: Text ScoreLeft, in dark blue with no quote marks](../assets/construct3/shots/pong-set-text-scoreleft.png)
 
 Action 3 of 5: put the ball back in the centre.
 
 23. Grey **Add action** → double-click **Ball** → double-click **Set position** (in the **Size & Position** group). Type `640` in **X** and `360` in **Y**. Click **Done**.
-   @hint ![Add action: double-click Ball (it looks blank, its picture is white)](../assets/construct3/shots/pong-action-pick-ball.png) > ![Size & Position: double-click Set position](../assets/construct3/shots/sprite-actions-pick-set-position.png)
+   @hint ![Pick Ball | Add action: double-click Ball (it looks blank, its picture is white)](../assets/construct3/shots/pong-action-pick-ball.png) > ![Size & Position: double-click Set position](../assets/construct3/shots/sprite-actions-pick-set-position.png)
    ![Position 640, 360 | Parameters for Ball: Set position: X 640, Y 360](../assets/construct3/shots/pong-set-position-640-360.png)
    ![Event 6 finished | Event 6 with three actions: Add 1 to ScoreLeft, Set text to ScoreLeft, Set position to (640, 360)](../assets/construct3/shots/pong-event6-three-actions.png)
 
 Action 4 of 5: back to the starting speed.
 
 24. Grey **Add action** → double-click **Ball** → double-click **Set speed** in the **Bullet** ![Bullet behaviour icon: an orange bullet](../assets/construct3/icon-bullet.png) group. Type `400` and click **Done**.
-   @hint ![Add action: double-click Ball (it looks blank, its picture is white)](../assets/construct3/shots/pong-action-pick-ball.png) > ![Bullet group: double-click Set speed](../assets/construct3/shots/bullet-actions-pick-set-speed.png)
+   @hint ![Pick Ball | Add action: double-click Ball (it looks blank, its picture is white)](../assets/construct3/shots/pong-action-pick-ball.png) > ![Bullet group: double-click Set speed](../assets/construct3/shots/bullet-actions-pick-set-speed.png)
 
 Action 5 of 5: serve toward the computer.
 
 25. Grey **Add action** → double-click **Ball** → double-click **Set angle of motion** in the **Bullet** ![Bullet behaviour icon: an orange bullet](../assets/construct3/icon-bullet.png) group. Type `160` and click **Done**.
-   @hint ![Add action: double-click Ball (it looks blank, its picture is white)](../assets/construct3/shots/pong-action-pick-ball.png) > ![Bullet group: double-click Set angle of motion](../assets/construct3/shots/bullet-actions-pick-set-angle-of-motion.png)
+   @hint ![Pick Ball | Add action: double-click Ball (it looks blank, its picture is white)](../assets/construct3/shots/pong-action-pick-ball.png) > ![Bullet group: double-click Set angle of motion](../assets/construct3/shots/bullet-actions-pick-set-angle-of-motion.png)
 26. Check event 6 against the picture at the top of 6D.
 
 ### 6E · Try it
@@ -534,7 +534,7 @@ One more event lets you drag the left paddle by holding the mouse button. Everyt
 | Use mouse input | On |
 
 1. Go back to the **Layout 1** tab (middle of the screen). Double-click the layout, choose **Touch**, and click **Insert**.
-   ![Create new object type: Touch picked in the Input group](../assets/construct3/shots/create-new-object-type-touch.png)
+   ![Pick Touch | Create new object type: Touch picked in the Input group](../assets/construct3/shots/create-new-object-type-touch.png)
 2. Click **Touch** under **Object types** in the Project Bar and turn **Use mouse input** on.
 
 > **What changed:** nothing appears on the layout, because Touch is not a picture. Check that **Touch** is now listed under **Object types**. Use mouse input lets you test touch with the mouse on the school computer.
@@ -548,9 +548,9 @@ One more event lets you drag the left paddle by holding the mouse button. Everyt
 In words: while a finger is on the screen, the paddle moves to the finger's height. **clamp** keeps it between the walls (48 for half the paddle + 16 for the wall).
 
 1. On **Event sheet 1**, **Add event** → **Touch** → **Is in touch** → **Done**.
-   @hint ![Add condition: double-click Touch (the hand icon)](../assets/construct3/shots/pong-condition-pick-touch.png) > ![Touch group: double-click Is in touch](../assets/construct3/shots/touch-conditions-pick-is-in-touch.png)
+   @hint ![Pick Touch | Add condition: double-click Touch (the hand icon)](../assets/construct3/shots/pong-condition-pick-touch.png) > ![Touch group: double-click Is in touch](../assets/construct3/shots/touch-conditions-pick-is-in-touch.png)
 2. Grey **Add action** → **PaddleLeft** → **Set Y**. Type `clamp(Touch.Y, 64, 656)` and click **Done**.
-   @hint ![Add action: double-click PaddleLeft (the white paddle)](../assets/construct3/shots/pong-action-pick-paddleleft.png) > ![Size & Position: double-click Set Y](../assets/construct3/shots/size-position-pick-set-y.png)
+   @hint ![Pick PaddleLeft | Add action: double-click PaddleLeft (the white paddle)](../assets/construct3/shots/pong-action-pick-paddleleft.png) > ![Size & Position: double-click Set Y](../assets/construct3/shots/size-position-pick-set-y.png)
 3. Click **Preview** ![Preview button: a black play triangle](../assets/construct3/icon-preview.png). Hold the left mouse button and move the mouse up and down. The paddle follows it and stops at the walls. The arrow keys still work too.
 
 > **Pick the right one:** use **Is in touch**, not **On touch start**. On touch start happens once, so the paddle would jump one time and then stop following.

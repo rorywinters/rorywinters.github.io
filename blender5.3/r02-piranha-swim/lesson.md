@@ -9,7 +9,7 @@ A fish swims by sending a wave down its body: the head barely moves, and each pa
 
 **The Blender 5.3 series:** [Interface 0 · Make an H Two Different Ways](../s01-sidebar-search-outliner/) · [Interface 1 · Create a Snowman: the Move, Scale and Transform Tools](../b01-snowman/) · [Rigging 0 · A Swaying Candle Flame](../r00-candle-flame/) · [Rigging 1 · An Inflatable Tube Man](../r01-tube-man/) · Rigging 2 · A Swimming Piranha (this lesson) · [Rigging 3 · A Walking Spider](../r03-spider-walk/) · [Rigging 4 · Spider Control Circles](../r04-spider-control-circles/) · [Rigging 5 · Linked Legs: the Spider Walks in a Straight Line](../r05-spider-linked-legs-walk/) · [Interface and Modelling 0 · The New Quad Sphere](../s02-quad-sphere/) · [Interface and Modelling 1 · Exact Sizes in Edit Mode and Snapping to Origins](../s03-edit-dimensions-snap-origin/) · [Interface and Modelling 2 · Round Windows with Built-in Loop Tools](../s04-round-window-looptools/) · [Interface and Modelling 3 · Sticky Notes for Your Nodes: the Comment Node](../s11-comment-node-notes/) · [Effects and Editing 0 · Glow with Scene Effects: Bloom and Vignette](../s05-bloom-vignette-effects/) · [Effects and Editing 1 · A Film Look: Grain, Chromatic Aberration and Effect Order](../s06-film-look-effect-order/) · [Effects and Editing 2 · Make Your Own Scene Effect](../s20-make-your-own-scene-effect/) · [Effects and Editing 3 · Ripple Editing in the Video Sequencer](../s07-ripple-editing/) · [Grease Pencil Drawing 0 · Grease Pencil: Fix Lines Without Leaving Draw Mode](../s15-grease-pencil-edit-while-drawing/) · [Grease Pencil Drawing 1 · Grease Pencil: The Carver Cookie Cutter](../s16-grease-pencil-carver/) · [Grease Pencil Drawing 2 · Grease Pencil: Fill Many Spaces and Gradient Colours](../s17-grease-pencil-multi-fill-gradient/) · [Cameras, Light and Shading 0 · Clay Renders with Ray-Traced Shadows in Solid Mode](../s12-clay-shadows-solid-mode/) · [Cameras, Light and Shading 1 · A Sunset with the Sky Texture Sun](../s13-sunset-sky-sun-disc/) · [Cameras, Light and Shading 2 · Real-Time Cycles with the DLSS Denoiser](../s14-realtime-cycles-dlss/) · [Cameras, Light and Shading 3 · Fisheye and 360° Shots in EEVEE](../s08-eevee-fisheye-360/) · [Cameras, Light and Shading 4 · A Rainbow Prism with Glass Dispersion](../s09-glass-dispersion-rainbow/) · [Cameras, Light and Shading 5 · Frosted, Streaky Glass with Anisotropy](../s18-frosted-streaky-glass/) · [Cameras, Light and Shading 6 · Cartoon Shading with Material Lighting Nodes](../s10-toon-shading-light-nodes/) · [Animation 0 · Copy Animation from One Object to Another](../s19-copy-world-space-animation/) · [Animation 1 · Fix a Flipping Spin by Converting Rotation Modes](../s21-convert-rotation-modes/) · [Animation 2 · Spell Book 1 (Simple): Open the Cover and Light the Words](../s23-spell-book-open-glow/) · [Animation 3 · Spell Book 2 (Intermediate): Writing That Lights Up Letter by Letter](../s24-spell-book-write-on/) · [Animation 4 · Spell Book 3 (Expert): One Magic Dial, Drivers and a Rising Rune Circle](../s25-spell-book-magic-drivers/) · [Simulation and Geometry Nodes 0 · Waving Canadian Flag](../b02-waving-canadian-flag/)
 
-![The piranha you will rig: a deep grey body with a top fin, a bottom fin and a forked tail](piranha-preview.png)
+![Finished piranha | The piranha you will rig: a deep grey body with a top fin, a bottom fin and a forked tail](piranha-preview.png)
 
 ### About this lesson
 
@@ -148,7 +148,7 @@ Z | 0 m
 
 > **Watch Tail Z:** a new bone's **Tail Z** starts at `1`, so it is easy to leave it there. Change it to `0`. If the bone still sticks up out of the fish, Tail Z is still 1. When it is right, **Length** in the same panel says **0.4 m**.
 
-![Done wrong: Tail Z left at 1, so the first bone sticks up out of the fish's head (Length 1.077 m)](../../assets/blender5.3/shots/piranha-first-bone-tail-z-still-1.png)
+![Done wrong | Done wrong: Tail Z left at 1, so the first bone sticks up out of the fish's head (Length 1.077 m)](../../assets/blender5.3/shots/piranha-first-bone-tail-z-still-1.png)
 
 - [ ] One short bone lies flat inside the head, pointing back
 
@@ -158,7 +158,7 @@ Z | 0 m
 2. Choose **Armature → Extrude** (Shortcut: E), press **Y**, type `0.4`, press **Enter**. A second bone grows towards the tail.
    ![Armature menu | The Armature menu in Edit Mode, with Extrude (E) near the top](../../assets/blender5.3/shots/armature-menu-edit-mode.png)
 3. Do this **four times** in all. Five bones now run end to end through the fish, the last one ending at the tip of the tail.
-   ![Five bones end to end through the middle of the piranha, from the nose to the tip of the tail](../../assets/blender5.3/shots/piranha-five-bone-spine.png)
+   ![Five-bone spine | Five bones end to end through the middle of the piranha, from the nose to the tip of the tail](../../assets/blender5.3/shots/piranha-five-bone-spine.png)
 4. Go back to **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg). (Shortcut: Tab)
 
 > **Pick the right one:** Type `0.4`, not `-0.4`. The bones must grow towards the tail (+Y). If a bone grows out of the nose, undo and try again.
@@ -460,7 +460,7 @@ Black eyes, then a silver-grey body with an orange-red belly, like a real red-be
 4. Click **Add Object Constraint** and, in the **Relationship** column, choose **Child Of**. A **Child Of** panel appears with an empty **Target** box. The eye doesn't move yet.
 5. Click the **Target** box and choose **Armature**. A new **Bone** box appears under it.
 6. Click the **Bone** box and choose **Head** (the bone at the nose). The left eye jumps away from the fish (a dotted line runs from Head down to it).
-   ![Child Of panel with Target Armature and Bone Head; the left eye has jumped below the fish](../../assets/blender5.3/shots/child-of-head-eye-jumped.png)
+   ![Eye jumped | Child Of panel with Target Armature and Bone Head; the left eye has jumped below the fish](../../assets/blender5.3/shots/child-of-head-eye-jumped.png)
 7. **Look at the eye.** If it jumped away from the head, click **Set Inverse** in the Child Of panel: it pops back to where you placed it. If it didn't move, leave it.
 
 | Child Of | Value |

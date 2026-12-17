@@ -191,6 +191,9 @@ details.shot.hint > summary::before { content: '💡 '; }
 .hflow figcaption { font-size: 14px; color: var(--quiet); margin-top: 4px; }
 .hflow figcaption b { display: inline-block; min-width: 1.4em; text-align: center; border-radius: 99px; background: #e0b84a; color: #fff; margin-right: 4px; }
 .harrow { font-size: 28px; color: #c9302c; flex: 0 0 auto; }
+/* Dec 17, 2026 (Rory: "Have a different color for each type and it can't be grey"): Image Hint yellow (above), Screen Hint blue, video red, Code Hint purple (scratch-pseudo.js) */
+details.shot.screen > summary { background: #e0f0ff; border-color: #3d8fe0; color: #0b4a86; font-weight: 600; }
+details.shot.vidshot > summary { background: #ffe5e3; border-color: #d9534a; color: #8c1d16; font-weight: 600; }
 /* Hint on the same line as its instruction (Dec 10, 2026): closed it sits at the end of the step's text; open, the pictures drop below */
 li > details.shot.hint { display: inline; margin: 0 0 0 6px; }
 li > details.shot.hint > summary { margin: 0; vertical-align: baseline; }

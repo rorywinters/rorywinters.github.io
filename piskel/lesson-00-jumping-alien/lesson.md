@@ -100,9 +100,9 @@ Hold your mouse over any icon and its name pops up. Piskel has no hidden panels 
 2. Check both say **32**. This is Piskel's starting size, so you usually only need to check. If they are different, type **32** and **32** and click **Resize** ![Resize icon](../../assets/piskel/icon-resize.png). Click the Resize icon again to close the panel.
 3. **Set up the grid first.** Click the **Settings** ![Settings icon: a gear](../../assets/piskel/icon-settings.png) icon ![Settings icon: a gear](../../assets/piskel/icon-settings.png) (the gear in the strip on the far right edge). A panel slides out on the **Misc** tab. Beside **Background**, click the **third** square (plain light grey). The checkerboard behind your drawing looks like a grid of its own and hides the real grid lines, so a plain background makes them stand out. Now click the **Grid** tab and set: Thin lines appear on the canvas, one square per pixel. Click the gear again to close the panel.
 
-![Settings panel, Misc tab: four Background choices, two checkerboards and two plain greys](../../assets/piskel/settings-background.png)
+![Background choices | Settings panel, Misc tab: four Background choices, two checkerboards and two plain greys](../../assets/piskel/settings-background.png)
 
-![Settings panel, Grid tab: Enable grid ticked, smallest Grid size, smallest Grid spacing, and Pink picked in the Grid color swatches](../../assets/piskel/settings-grid.png?v=2)
+![Grid tab | Settings panel, Grid tab: Enable grid ticked, smallest Grid size, smallest Grid spacing, and Pink picked in the Grid color swatches](../../assets/piskel/settings-grid.png?v=2)
 
 | Grid tab | Setting |
 | --- | --- |
@@ -190,7 +190,7 @@ You never start a frame from blank. Each new frame is a copy of one you already 
 
 **How to duplicate a frame:** in the **Frames** column (left side, between the tools and the canvas), hold your mouse over the frame. Small icons appear in its corners:
 
-![Frame 1 in the Frames column with the mouse over it: the number 1 in a yellow corner at the top-left, a bin at the top-right, a four-way arrow at the bottom-left and two overlapping pages at the bottom-right](../../assets/piskel/frame-tile-icons.png)
+![Frame buttons | Frame 1 in the Frames column with the mouse over it: the number 1 in a yellow corner at the top-left, a bin at the top-right, a four-way arrow at the bottom-left and two overlapping pages at the bottom-right](../../assets/piskel/frame-tile-icons.png)
 
 - **Bottom-right, Duplicate** ![Duplicate icon: two white pages, one in front of the other](../../assets/piskel/icon-duplicate.png) (two overlapping pages): makes a copy.
 - **Bottom-left, move handle** ![Frame move handle: a white four-way arrow](../../assets/piskel/icon-move-frame.png) (four-way arrow): drag it up or down to change the frame order.

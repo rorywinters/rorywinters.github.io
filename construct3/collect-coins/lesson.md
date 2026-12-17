@@ -70,7 +70,7 @@ The **coin positions** (Part 2B) are amber. The **event** in Part 4 is red: it's
 
 If a bar is missing, open **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png) **→ View** and tick it.
 
-![Where the panels are in Construct 3: Properties Bar on the left, main toolbar and the Layout 1 and Event sheet 1 tabs along the top, the Layout in the middle, the Asset Browser along the bottom, the Project Bar top right and the Layers Bar bottom right](../../assets/construct3/shots/panel-locations.png)
+![Where the panels are | Where the panels are in Construct 3: Properties Bar on the left, main toolbar and the Layout 1 and Event sheet 1 tabs along the top, the Layout in the middle, the Asset Browser along the bottom, the Project Bar top right and the Layers Bar bottom right](../../assets/construct3/shots/panel-locations.png)
 
 ```brief
 Part 1 · Open your platformer
@@ -118,7 +118,7 @@ Quick notes: Sprite named **Coin** · From Sheet, not From Files · delete the e
 1. On the **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) tab (middle of the screen), double-click an empty part of the layout. The **Create new object type** window opens.
 2. Click **Sprite** ![Sprite object: a blue space invader](../../assets/construct3/icon-sprite.png) (under **General**), type **Coin** in **Name** at the bottom, and click **Insert**. Click on the layout. The **Animations Editor** opens with one blank frame.
 
-@figure ../../assets/construct3/create-new-object-sprite.png The Create new object type window: Sprite under General, with the Name box at the bottom.
+@figure ../../assets/construct3/create-new-object-sprite.png Pick Sprite | The Create new object type window: Sprite under General, with the Name box at the bottom.
 
 3. Right-click an empty white spot in the **Animation 1 Frames** panel (bottom middle of the editor, blue title bar). Hold the mouse over **Import Frames** ![Import Frames: an arrow into a box](../../assets/construct3/icon-import-frames.png) and click **From Sheet**. Pick **coin.png** and click **Open**.
 4. In the From Sheet window, type **4** in **Columns**. Check **Rows 1**, **Width 16**, **Height 16**. Click **Add all frames** ![Add all frames button: a 3 by 3 grid of small squares](../../assets/construct3/icon-add-all-frames.png) (the grid button at the left end of the bar). Four coins appear along the bottom, numbered **0 to 3**.
@@ -127,7 +127,7 @@ Quick notes: Sprite named **Coin** · From Sheet, not From Files · delete the e
 7. In the **Animations** ![Animations group icon: a green film strip](../../assets/construct3/icon-animations.png) list (top-right of the editor), click **Animation 1**. In **Animation Properties** under it, type **8** in **Speed** and tick **Loop** (two rows below Speed).
 8. Click **Preview animation** ![Preview animation button: a play triangle in a circle](../../assets/construct3/icon-preview-animation.png). A small window plays the coin spinning. Close it with its X, then close the Animations Editor with the **X** in its top-right corner. A small coin sits on the layout.
 
-@figure ../../assets/construct3/animation-properties-speed8-loop.png Animation Properties with Speed 8 and Loop ticked (this picture is from the alien; yours says the same).
+@figure ../../assets/construct3/animation-properties-speed8-loop.png Speed 8, Loop on | Animation Properties with Speed 8 and Loop ticked (this picture is from the alien; yours says the same).
 
 > **Pick the right one:** choose **From Sheet**, not From Files. From Files brings the sheet in as one wide frame with 4 coins side by side.
 

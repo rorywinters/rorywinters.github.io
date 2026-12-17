@@ -57,7 +57,7 @@ The phone picked in **Dimensions** (Part 2) is green: any phone works. **Don't u
 | **Toggle device toolbar** | Top-left corner of DevTools: a small phone-and-tablet icon. Shortcut **Ctrl + Shift + M**. |
 | **Device toolbar** | A bar across the top of the game: **Dimensions** list on the left, then width × height, then the **Rotate** button |
 
-![Where the panels are in Construct 3: Properties Bar on the left, main toolbar and the Layout 1 and Event sheet 1 tabs along the top, the Layout in the middle, the Asset Browser along the bottom, the Project Bar top right and the Layers Bar bottom right](../../assets/construct3/shots/panel-locations.png)
+![Where the panels are | Where the panels are in Construct 3: Properties Bar on the left, main toolbar and the Layout 1 and Event sheet 1 tabs along the top, the Layout in the middle, the Asset Browser along the bottom, the Project Bar top right and the Layers Bar bottom right](../../assets/construct3/shots/panel-locations.png)
 
 ```brief
 Part 1 · Open your game

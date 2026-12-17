@@ -54,7 +54,7 @@ A character that runs left and right with the arrow keys and jumps with the Up a
 | **Layers Bar** | Bottom-right panel |
 | **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png), **Save** ![Save button: a disk](../../assets/construct3/icon-save.png) and **Preview** ![Preview button: a black play triangle](../../assets/construct3/icon-preview.png) | Main toolbar, top left |
 
-![Where the panels are in Construct 3: Properties Bar on the left, main toolbar and the Layout 1 and Event sheet 1 tabs along the top, the Layout in the middle, the Asset Browser along the bottom, the Project Bar top right and the Layers Bar bottom right](../../assets/construct3/shots/panel-locations.png)
+![Where the panels are | Where the panels are in Construct 3: Properties Bar on the left, main toolbar and the Layout 1 and Event sheet 1 tabs along the top, the Layout in the middle, the Asset Browser along the bottom, the Project Bar top right and the Layers Bar bottom right](../../assets/construct3/shots/panel-locations.png)
 
 ```brief
 Part 1 · Start the project
@@ -111,19 +111,19 @@ If a bar is missing, open **Menu** ![Menu button](../../assets/construct3/icon-m
 
 1. In the **Project Bar** (top-right panel), open **Platformer** → **Layouts** and click **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png). In the **Properties Bar** (left side panel), find **Size** and click the small **▶** (play) arrow beside it. It opens into two boxes, **Width** and **Height**. Type **1280** and **720**. The arrow now points down, and the Properties Bar should look like this: The layout edge lines up with the dotted rectangle.
 
-![Construct 3 Project Bar: the Platformer project folder, its Layouts folder open, and Layout 1 inside](../../assets/construct3/project-bar-layout1.png)
+![Layout 1 | Construct 3 Project Bar: the Platformer project folder, its Layouts folder open, and Layout 1 inside](../../assets/construct3/project-bar-layout1.png)
 
-![Construct 3 Properties Bar for Layout 1: Size opened with its arrow pointing down, showing 1280 x 720, Width 1280 and Height 720](../../assets/construct3/layout-size-1280x720.png)
+![Layout size | Construct 3 Properties Bar for Layout 1: Size opened with its arrow pointing down, showing 1280 x 720, Width 1280 and Height 720](../../assets/construct3/layout-size-1280x720.png)
 
 2. In the **Layers Bar** (bottom-right panel), click **Layer 0**. Its settings appear in the **Properties Bar** (left side panel). Under **Appearance**, check that **Transparent** is unticked. It is unticked to start, so you usually only need to look. Leave **Initially visible** ticked.
 
-![Construct 3 Layers Bar for Layout 1: Layer 0 with a ticked visibility box and a padlock](../../assets/construct3/layers-bar-layer0.png)
+![Layers Bar | Construct 3 Layers Bar for Layout 1: Layer 0 with a ticked visibility box and a padlock](../../assets/construct3/layers-bar-layer0.png)
 
-![Construct 3 Properties Bar, Appearance group: Transparent with an empty tick box](../../assets/construct3/layer-transparent-off.png)
+![Transparent off | Construct 3 Properties Bar, Appearance group: Transparent with an empty tick box](../../assets/construct3/layer-transparent-off.png)
 
 3. Click **Background color** (left side panel, under Layer 0) and type **135**, **206**, **235** for Red, Green and Blue. The layout turns sky blue, and the Properties Bar shows:
 
-![Construct 3 Properties Bar, Appearance group: Transparent unticked and Background color showing a sky-blue square with 135, 206, 235](../../assets/construct3/layer-background-sky.png)
+![Sky blue background | Construct 3 Properties Bar, Appearance group: Transparent unticked and Background color showing a sky-blue square with 135, 206, 235](../../assets/construct3/layer-background-sky.png)
 
 > **Looks small?** The editor zooms the layout out to fit (the zoom percentage is at the bottom). Hold **Ctrl** and scroll the mouse wheel to zoom in and out. To move around, hold the **left** mouse button on an empty spot and drag to pan the view. Neither one changes your game, only what you see in the editor.
 
@@ -155,19 +155,19 @@ Place every object by typing its numbers into the **Properties Bar**. You can al
 1. On the **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) tab (middle of the screen), double-click inside the layout (or right-click it and choose **Insert new object**).
 2. The **Create new object type** window opens. Click **Sprite** ![Sprite object: a blue space invader](../../assets/construct3/icon-sprite.png) (under **General**; scroll down, or type **Sprite** in the **Search** box at the top-right). Type **Player** in **Name** at the bottom. Click **Insert**, then click on the layout. The **Animations Editor** opens over the middle of the screen. It starts with a blank 250 × 250 image (the bottom bar reads **Size: 250x250**).
 
-![Construct 3 Create new object type window: Sprite selected under General, a Name box at the bottom, and Insert and Cancel buttons](../../assets/construct3/create-new-object-sprite.png)
+![Pick Sprite | Construct 3 Create new object type window: Sprite selected under General, a Name box at the bottom, and Insert and Cancel buttons](../../assets/construct3/create-new-object-sprite.png)
 
-![Bottom of the Create new object type window: Name box reading Player, with Insert and Cancel buttons](../../assets/construct3/name-player.png)
+![Name box | Bottom of the Create new object type window: Name box reading Player, with Insert and Cancel buttons](../../assets/construct3/name-player.png)
 
 ![Construct 3 Animations Editor for Player: colour picker and Red, Green, Blue boxes on the left, drawing tools down a narrow column, a Size box reading 12 at the top, an empty image in the middle, and Animations on the right](../../assets/construct3/animations-editor.png)
 
 3. Click **Resize** ![Construct 3 Resize icon: two diagonal arrows pointing apart](../../assets/construct3/icon-resize.png) in the editor's top toolbar (two diagonal arrows, right of the crop icon). Type **32** for **Width** and **32** for **Height** and click **OK**. The bottom bar now reads **Size: 32x32**. **Resize before you draw.** Resizing squashes anything already drawn down to the new size.
 
-![Animations Editor bottom bar: zoom 400%, Pointer position, and Size: 32x32](../../assets/construct3/animations-editor-bottom-bar.png)
+![Bottom bar | Animations Editor bottom bar: zoom 400%, Pointer position, and Size: 32x32](../../assets/construct3/animations-editor-bottom-bar.png)
 
 4. In the editor's top toolbar, find the three magnifiers ![Three magnifier buttons: zoom in (plus), zoom out (minus), and reset zoom](../../assets/construct3/animations-editor-zoom.png) and click the first one, **Zoom in** ![Zoom in: a magnifying glass with +](../../assets/construct3/icon-zoom-in.png) (with the **+**), until the bottom bar reads about **800%** and the small square fills the middle of the editor. The bottom-left corner shows the zoom, and **Pointer** shows which pixel the mouse is over (across, then down). The second magnifier zooms out. If the square drifts off to one side, press and hold the **mouse wheel** and drag to pan it back to the middle.
 
-![Bottom-left of the Animations Editor: 800% and Pointer: 13, 17](../../assets/construct3/animations-editor-zoom-pointer.png)
+![Zoom and Pointer | Bottom-left of the Animations Editor: 800% and Pointer: 13, 17](../../assets/construct3/animations-editor-zoom-pointer.png)
 
 5. Pick a colour in the **Color palette** (left side of the editor), or type numbers into **Red**, **Green** and **Blue** (lower-left). The big square in front (on top) is the **primary** colour, the one you draw with; the square behind it is the **secondary** colour. The **Rectangle** ![Rectangle tool icon](../../assets/piskel/icon-rectangle.png) and **Ellipse** tools use both: they **fill** with the primary colour and draw the **outline** with the secondary colour. Left-click either big square to **swap** the two. Leave **Alpha** at **255** so the colour is solid. **Have a colour code like #8B5A2B?** Click **HEX** under the boxes and paste or type the code instead. Any code on this page copies with one click.
 
@@ -179,11 +179,11 @@ Place every object by typing its numbers into the **Properties Bar**. You can al
 
 7. Choose the **Pencil** tool ![Pencil tool icon: a straight pencil](../../assets/construct3/icon-pencil.png?v=2) (third icon down in the narrow tool column, left of the image; it turns yellow when chosen). Then look at **Size** at the top-left of the image area: it starts at **12**, which draws big 12-pixel blobs. Type **1** in the Size box, so each click draws one pixel. The Eraser, Line and Rectangle tools use this size too. *Looks like a thin pencil line?* Check the bottom bar reads **Size: 32x32** (step 3) and zoom in (step 4) until each pixel shows as a clear square.
 
-![Animations Editor tools column with the Pencil highlighted in yellow, and the Size slider and box reading 12 above the image](../../assets/construct3/animations-editor-tools-size.png)
+![Pencil and Size | Animations Editor tools column with the Pencil highlighted in yellow, and the Size slider and box reading 12 above the image](../../assets/construct3/animations-editor-tools-size.png)
 
 8. Draw your character: a body, a head and two feet. The **Eraser** fixes mistakes. Here is one example (yours can look however you like):
 
-![Example 32 by 32 character: a green box-shaped head with a smiling face and two long green legs](../../assets/construct3/example-player.png)
+![Example character | Example 32 by 32 character: a green box-shaped head with a smiling face and two long green legs](../../assets/construct3/example-player.png)
 
 9. Make sure the **feet touch the bottom row**. If there are empty rows under the feet, the character will look like it floats above the platform.
 10. Close the Animations Editor with the **X** in its top-right corner. Your drawing is now on the layout.
@@ -209,7 +209,7 @@ Place every object by typing its numbers into the **Properties Bar**. You can al
 
 1. Insert a new **Sprite** ![Sprite object: a blue space invader](../../assets/construct3/icon-sprite.png) called **Platform** ![Platform behaviour icon: an orange running figure](../../assets/construct3/icon-platform-behavior.png) the same way: double-click the layout, click **Sprite** ![Sprite object: a blue space invader](../../assets/construct3/icon-sprite.png), type **Platform** ![Platform behaviour icon: an orange running figure](../../assets/construct3/icon-platform-behavior.png) in **Name**, and click **Insert**, then click on the layout. The Animations Editor opens.
 
-![Create new object type window with Sprite selected under General and Platform typed in the Name box](../../assets/construct3/create-new-object-platform.png)
+![Named Platform | Create new object type window with Sprite selected under General and Platform typed in the Name box](../../assets/construct3/create-new-object-platform.png)
 
 2. Click **Resize** ![Construct 3 Resize icon: two diagonal arrows pointing apart](../../assets/construct3/icon-resize.png) and set **Width 64**, **Height 16**. The bottom bar reads **Size: 64x16**. Zoom in until the strip is easy to see.
 3. Type **139**, **90**, **43** into Red, Green and Blue (or click **HEX** and paste **#8B5A2B**), choose the **Fill** tool (the paint bucket), and click inside the strip. It turns brown.
@@ -221,7 +221,7 @@ Place every object by typing its numbers into the **Properties Bar**. You can al
 6. Type **Platform 1** 's numbers into the Properties Bar (left side panel): **Position** **160**, **620** and **Size** **256**, **64** (open each with its **▶** arrow). A wide grass strip appears under the character.
 7. In the **Project Bar** (top-right panel), find **Platform** ![Platform behaviour icon: an orange running figure](../../assets/construct3/icon-platform-behavior.png) under **Object types** and drag it onto the layout. A second platform appears. Type **Platform 2** 's numbers: **Position** **480**, **540** and **Size** **256**, **64**.
 
-![Construct 3 Project Bar: Platformer with Layouts, Event sheets, Scripts, and Object types holding Platform and Player](../../assets/construct3/project-bar-object-types.png)
+![Object types | Construct 3 Project Bar: Platformer with Layouts, Event sheets, Scripts, and Object types holding Platform and Player](../../assets/construct3/project-bar-object-types.png)
 
 8. Drag in two more the same way. **Platform 3**: Position **800**, **460**. **Platform 4**: Position **1120**, **380**. Both are Size **256**, **64**. The four platforms step up like stairs from left to right, with gaps between them.
 
@@ -236,9 +236,9 @@ Place every object by typing its numbers into the **Properties Bar**. You can al
 1. Zoom in on the character (hold **Ctrl** and scroll). The edges look soft, because the 32-pixel drawing is stretched to 64.
 2. Click the project name **Platformer** at the top of the Project Bar (top-right panel). The project's settings show in the **Properties Bar** (left side panel). In the **Display** group, **Sampling** starts at **Trilinear**: Click **Trilinear** and choose **Nearest** from the list. It now reads: The edges turn sharp and blocky.
 
-![Construct 3 project properties, Display group: Viewport size 1280 x 720, Viewport fit Auto, Fullscreen mode Letterbox scale, Orientations Landscape, and Sampling set to Trilinear](../../assets/construct3/project-display-sampling.png)
+![Sampling setting | Construct 3 project properties, Display group: Viewport size 1280 x 720, Viewport fit Auto, Fullscreen mode Letterbox scale, Orientations Landscape, and Sampling set to Trilinear](../../assets/construct3/project-display-sampling.png)
 
-![Construct 3 project properties, Display group, with Sampling now set to Nearest](../../assets/construct3/project-display-sampling-nearest.png)
+![Sampling Nearest | Construct 3 project properties, Display group, with Sampling now set to Nearest](../../assets/construct3/project-display-sampling-nearest.png)
 
 - [ ] Your character is drawn, with its feet on the bottom edge
 - [ ] Your platform is a flat strip, green on top and brown below
@@ -253,9 +253,9 @@ Two behaviours do almost all the work. **Platform** ![Platform behaviour icon: a
 
 **How to add a behaviour:** click the object on the layout. In the **Properties Bar** (left side panel), scroll down to the **Behaviors** group and click the blue **Behaviors** link beside **Add / edit**. A window opens whose title names the object, for example **Platform behaviors** or **Player behaviors**. Check it is the object you meant. Click **Add new behavior**, pick the behaviour, and click **Add**. Close the window. Its settings now show in the Properties Bar.
 
-![Construct 3 Properties Bar: Instance variables and Behaviors groups, each with an Add / edit row; the Behaviors link is highlighted](../../assets/construct3/properties-behaviors.png)
+![Behaviors row | Construct 3 Properties Bar: Instance variables and Behaviors groups, each with an Add / edit row; the Behaviors link is highlighted](../../assets/construct3/properties-behaviors.png)
 
-![Construct 3 window titled Platform behaviors, with Name and Type columns and an Add new behavior link](../../assets/construct3/behaviors-window-platform.png)
+![Add new behavior | Construct 3 window titled Platform behaviors, with Name and Type columns and an Add new behavior link](../../assets/construct3/behaviors-window-platform.png)
 
 ### 3A · Player: Platform behaviour
 
@@ -277,9 +277,9 @@ These are Construct's starting values, so you only need to check them.
 1. Click your **character** (the Player) on the layout, not a platform. In the **Properties Bar**, click the **Behaviors** link. The window title must read **Player behaviors**.
 2. Click **Add new behavior**. In the list, find the **Movements** group and click **Platform** ![Platform behaviour icon: an orange running figure](../../assets/construct3/icon-platform-behavior.png), the running figure at the end of the second row (or type **Platform** ![Platform behaviour icon: an orange running figure](../../assets/construct3/icon-platform-behavior.png) in the **Search** box). Under the list, the description should read **Platform: Jump and run along platforms (solid/jump-thru objects).** Click **Add**. The **Player behaviors** window now lists **Platform**: Close the window.
 
-![Construct 3 Add behavior window, Movements group, with Platform selected and the line Platform: Jump and run along platforms (solid/jump-thru objects) at the bottom, above the Add button](../../assets/construct3/add-behavior-platform.png)
+![Platform behavior | Construct 3 Add behavior window, Movements group, with Platform selected and the line Platform: Jump and run along platforms (solid/jump-thru objects) at the bottom, above the Add button](../../assets/construct3/add-behavior-platform.png)
 
-![Construct 3 Player behaviors window listing one behaviour: Platform, type Platform, with the running figure icon](../../assets/construct3/player-behaviors-platform.png)
+![Platform added | Construct 3 Player behaviors window listing one behaviour: Platform, type Platform, with the running figure icon](../../assets/construct3/player-behaviors-platform.png)
 
 3. The Player now has the **Platform behaviour**: running, jumping and gravity. Its settings appear in the Properties Bar under **Behaviors**. Check the values against the table.
 4. Click **Preview** ![Preview button: a black play triangle](../../assets/construct3/icon-preview.png) (the play button at the top). (Shortcut: F5)
@@ -342,7 +342,7 @@ Right now the character always faces the same way. Two events flip it to face th
 
 1. Go to the **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) tab (middle of the screen) and double-click an empty part of the layout. The **Create new object type** window opens. Click **Keyboard** ![Keyboard icon: a blue keyboard](../../assets/construct3/icon-keyboard.png) (it turns grey when picked), then click **Insert**.
 
-![Construct 3 Create new object type window with Keyboard picked (grey) among Gamepad, Mouse and Touch](../../assets/construct3/insert-object-input-keyboard.png?v=2)
+![Pick Keyboard | Construct 3 Create new object type window with Keyboard picked (grey) among Gamepad, Mouse and Touch](../../assets/construct3/insert-object-input-keyboard.png?v=2)
 
 > **What changed:** nothing appears on the layout, because Keyboard is not a picture. Check that **Keyboard** ![Keyboard icon: a blue keyboard](../../assets/construct3/icon-keyboard.png) is now listed under **Object types** in the Project Bar (top-right). A message also pops up: **Added 'Keyboard'**.
 >
@@ -357,18 +357,18 @@ Right now the character always faces the same way. Two events flip it to face th
 
 1. On the event sheet, click **Add event** at the bottom of the sheet. The **Add condition** window opens; double-click **Keyboard** ![Keyboard icon: a blue keyboard](../../assets/construct3/icon-keyboard.png). Then double-click **Key is down** ![Keyboard icon: a blue keyboard](../../assets/construct3/icon-keyboard.png) (not *On any key pressed* ![Trigger icon: a green arrow](../../assets/construct3/icon-trigger.png)). Click the key box, press the **Left arrow**, and click **Done**.
 
-![Keyboard conditions list with Key is down highlighted, next to On any key pressed](../../assets/construct3/keyboard-key-is-down.png)
+![Key is down | Keyboard conditions list with Key is down highlighted, next to On any key pressed](../../assets/construct3/keyboard-key-is-down.png)
 
 2. Grey **Add action** → **Player** → **Set mirrored** (in the **Appearance** group, beside **Set flipped**) → **Mirrored** → **Done**.
 
-![Player actions, Appearance group: Set blend mode, Set color, Set effect enabled, Set effect parameter, Set flipped and Set mirrored (highlighted)](../../assets/construct3/appearance-set-mirrored.png)
+![Set mirrored | Player actions, Appearance group: Set blend mode, Set color, Set effect enabled, Set effect parameter, Set flipped and Set mirrored (highlighted)](../../assets/construct3/appearance-set-mirrored.png)
 
 > **Pick the right one:** use **Set mirrored**, not **Set flipped** just to its left. Mirrored turns the sprite to face the other way; Flipped turns it upside down. The little pictures beside these actions are your own sprite, so they look different in every game.
 
 3. Now make **event 3** for the right arrow. Click **Add event** at the bottom of the sheet again. In the **Add condition** window, double-click **Keyboard** ![Keyboard icon: a blue keyboard](../../assets/construct3/icon-keyboard.png), then double-click **Key is down** ![Keyboard icon: a blue keyboard](../../assets/construct3/icon-keyboard.png). Click the key box, press the **Right arrow**, and click **Done**. A new event 3 appears under event 2.
 4. On event 3, click the grey **Add action** → **Player** → **Set mirrored**. The **Parameters for Player: Set mirrored** window opens. Change the **State** dropdown from **Mirrored** to **Not mirrored**, then click **Done**.
 
-![Parameters for Player: Set mirrored window with the State dropdown set to Not mirrored](../../assets/construct3/set-mirrored-not-mirrored.png)
+![Not mirrored | Parameters for Player: Set mirrored window with the State dropdown set to Not mirrored](../../assets/construct3/set-mirrored-not-mirrored.png)
 
 5. Click **Preview** ![Preview button: a black play triangle](../../assets/construct3/icon-preview.png). Run left and the character turns to face left; run right and it turns back.
 

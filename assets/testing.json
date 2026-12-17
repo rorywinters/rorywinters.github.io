@@ -1,5 +1,12 @@
 [
   {
+    "id": "hint-colours-dec17",
+    "date": "Dec 17",
+    "title": "Hint buttons have a colour per type: Image Hint yellow, Code Hint purple, Screen Hint blue (the new name for screenshot buttons)",
+    "url": "/scratch/s5-far-looks-small/",
+    "note": "Lesson 4, Parts 1 and 2 show all three. This covers every lesson on the site, Blender 5.2 too, and every picture button says what it shows."
+  },
+  {
     "id": "picture-button-labels-dec17",
     "date": "Dec 17",
     "title": "Picture buttons now say what they show (Sky, No outline, Finished crate...) in every Scratch lesson, and on steps with several buttons in the other programs",

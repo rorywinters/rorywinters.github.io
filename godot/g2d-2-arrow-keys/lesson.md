@@ -75,14 +75,14 @@ Spin | rotation += 2 * delta | Turns while it moves
 1. Open your **MyFirst2D** project. In the **Scene** dock, click **Sprite2D** ![Sprite2D icon: a blue smiling face](../../assets/godot/icon-node-sprite-2d.png).
 2. Right-click **Sprite2D** ![Sprite2D icon: a blue smiling face](../../assets/godot/icon-node-sprite-2d.png) and choose **Attach Script** ![Attach Script... in the right-click menu](../../assets/godot/menu-item-attach-script.png). Or click the **Attach Script** button ![Attach Script button: a scroll with a green plus](../../assets/godot/icon-attach-script.png) at the top of the Scene dock. The **Attach Node Script** window opens.
 
-@figure ../../assets/godot/node-right-click-menu.png Right-clicking a node in the Scene dock opens this menu. Attach Script is in the middle; Rename and Duplicate are here too.
+@figure ../../assets/godot/node-right-click-menu.png Right-click menu | Right-clicking a node in the Scene dock opens this menu. Attach Script is in the middle; Rename and Duplicate are here too.
 @figure ../../assets/godot/attach-node-script.png The Attach Node Script window. Template starts as Node: Default. Click it and choose Object: Empty, so the script starts with only one line. Leave Built-in Script unticked.
 
 3. Set **Template** to **Object: Empty** ![Template set to Object: Empty](../../assets/godot/template-object-empty.png), and leave the rest. Click **Create**.
 4. The **Script** ![Script button: a scroll and the word Script](../../assets/godot/icon-main-script.png) screen opens with one line: `extends Sprite2D`. A scroll icon now shows beside Sprite2D in the Scene dock.
 
 - [ ] Sprite2D has a scroll icon beside it in the Scene dock
-@figure ../../assets/godot/script-editor-extends.png The script editor after Create: Sprite2D has a scroll icon in the Scene dock, and the script shows one line, extends Sprite2D.
+@figure ../../assets/godot/script-editor-extends.png Script editor | The script editor after Create: Sprite2D has a scroll icon in the Scene dock, and the script shows one line, extends Sprite2D.
 
 - [ ] The script editor shows `extends Sprite2D`
 
@@ -115,7 +115,7 @@ func _process(delta):
 
 > `ui_left`, `ui_right`, `ui_up` and `ui_down` are actions Godot already has. They're the arrow keys, so you don't have to set any keys up.
 
-@figure script-pasted.png The script after pasting. The small marks at the start of lines 6 and 7 are Tabs, so the indents are right. (*) beside the name means it isn't saved yet; it goes away when you save.
+@figure script-pasted.png Pasted script | The script after pasting. The small marks at the start of lines 6 and 7 are Tabs, so the indents are right. (*) beside the name means it isn't saved yet; it goes away when you save.
 
 - [ ] The script matches the box, with the last two lines indented
 - [ ] No red error shows at the bottom of the script editor

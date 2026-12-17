@@ -115,7 +115,7 @@ Colour | Material Tube · orange FF6A00
 > 3. You see the tube man: a tall ringed tube with ringed arms across it near the top. The Outliner shows one object called **Tube Man**, already joined and shaded smooth, at the same sizes and places as the parts table.
 > 4. Choose **File → Save** (Shortcut: Ctrl+S), then go straight to **Part 2 · Build the rig**.
 
-![The ready-made tube man: a tall orange tube with 9 rings and a thinner ringed tube across it near the top for arms](tube-man-preview.png)
+![Ready-made tube man | The ready-made tube man: a tall orange tube with 9 rings and a thinner ringed tube across it near the top for arms](tube-man-preview.png)
 
 ### 1B · The body
 
@@ -142,10 +142,10 @@ A plain cylinder has no rings up its sides, so it can't bend. Loop cuts add ring
 
 1. Open the **Mode** menu and choose **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg). (Shortcut: Tab)
 2. Click the **Loop Cut** ![Loop Cut tool: a cube with a green ring line up its middle](../../assets/blender5.3/icon-tool-loop-cut.png) tool in the toolbar (the cube with a ring around its middle). (Shortcut: Ctrl+R)
-   ![Edit Mode toolbar with the Loop Cut tool highlighted](../../assets/blender5.3/shots/editmode-toolbar-loop-cut.png)
+   ![Loop Cut tool | Edit Mode toolbar with the Loop Cut tool highlighted](../../assets/blender5.3/shots/editmode-toolbar-loop-cut.png)
 3. Hover over one of the tall side edges of the tube. A yellow ring shows around the tube. Click. A new ring appears.
 4. Open the **Adjust Last Operation** panel at the bottom-left (or **Edit → Adjust Last Operation**, Shortcut: F9) and set **Number of Cuts** to `9`. Nine rings now run up the tube, evenly spaced. There is no OK button: the rings appear as soon as you type the number. (If you used Ctrl+R, the ring slides with your mouse after you click; right-click to drop it back in the centre, then set the number.)
-   ![The tube with 9 rings up its sides](../../assets/blender5.3/shots/tube-man-body-9-loop-cuts.png)
+   ![9 rings | The tube with 9 rings up its sides](../../assets/blender5.3/shots/tube-man-body-9-loop-cuts.png)
 
 ```panel
 Loop Cut and Slide:

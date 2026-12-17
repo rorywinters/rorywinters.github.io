@@ -99,12 +99,12 @@ Chamfer | MODIFY ▾ → Chamfer · top outer edges 0.03 in | Then Suppress it o
 3. Click **Part Design** (top-left card). It turns blue, and its settings show on the right.
 4. Click the **Unit System** list and choose **inch (in), ouncemass**. A tick appears beside it.
 
-@figure new-design-dialog.png The What do you want to design? box: Part Design picked, and the Unit System list open with inch (in), ouncemass ticked.
+@figure new-design-dialog.png Part Design, inches | The What do you want to design? box: Part Design picked, and the Unit System list open with inch (in), ouncemass ticked.
 
 5. Click **Create New**. A new **Untitled** tab appears along the top.
 6. In the **Browser** (left side), click the small **›** arrow beside **Document Settings** ![Document Settings icon: a grey gear](../../assets/fusion/icon-document-settings.png). The arrow turns to point down, and the line under it reads **Units: in, ouncemass**.
 
-@figure browser-document-settings.png Document Settings open in the Browser. This one still says mm, g: if yours does too, see Troubleshooting.
+@figure browser-document-settings.png Document Settings | Document Settings open in the Browser. This one still says mm, g: if yours does too, see Troubleshooting.
 
 7. Click **Save** ![Save icon: a grey floppy disk](../../assets/fusion/icon-save.png) (top-left bar, just right of the File menu). Name the design **Groove Block** and click **Save** ![Save icon: a grey floppy disk](../../assets/fusion/icon-save.png). The tab name changes to **Groove Block**.
 
@@ -120,7 +120,7 @@ Chamfer | MODIFY ▾ → Chamfer · top outer edges 0.03 in | Then Suppress it o
 
 @figure origin-planes.png The origin planes after clicking Create Sketch. The flat square on the grid is the XY plane. Blue Z points up, and the grid numbers (0.5, 1, 1.5, 2) are inches.
 
-@figure ../../assets/fusion/viewcube-top.png After you click the XY plane, the ViewCube shows **TOP**: you are looking straight down, with Y (green) pointing up the screen and X (red) to the right.
+@figure ../../assets/fusion/viewcube-top.png ViewCube TOP | After you click the XY plane, the ViewCube shows **TOP**: you are looking straight down, with Y (green) pointing up the screen and X (red) to the right.
 3. The toolbar has switched to the **SKETCH** tab. Open its **CREATE ▾** menu and choose **Rectangle → Center Rectangle** ![Center Rectangle icon: a grey rectangle with a blue dot in the middle](../../assets/fusion/icon-center-rectangle.png).
 
 @figure create-menu.png The CREATE menu on the SKETCH tab: Rectangle → Center Rectangle, the third choice.
@@ -133,7 +133,7 @@ Chamfer | MODIFY ▾ → Chamfer · top outer edges 0.03 in | Then Suppress it o
 
 5. Type **4** into the **bottom** box. Press **Tab** to move to the **left side** box and type **3**. Press **Enter**. A 4 × 3 rectangle appears with the origin in its middle: 4 in wide (left to right) and 3 in deep (front to back).
 
-@figure block-rectangle.png The finished Center Rectangle: 4.00 along the bottom, 3.00 on the left side. The dashed lines cross at the origin, so the rectangle is centred on it.
+@figure block-rectangle.png Finished rectangle | The finished Center Rectangle: 4.00 along the bottom, 3.00 on the left side. The dashed lines cross at the origin, so the rectangle is centred on it.
 6. Click **Finish Sketch** ![Finish Sketch icon: a green circle with a white tick](../../assets/fusion/icon-finish-sketch.png), the green tick at the right end of the **SKETCH** tab. The **Sketch Palette** (right side) closes and the toolbar goes back to the **SOLID** tab.
 
 @figure sketch-palette.png The Sketch Palette on the right while you sketch. Leave its options as they are. (Its Finish Sketch button at the bottom does the same job as the green tick.)
@@ -153,16 +153,16 @@ Chamfer | MODIFY ▾ → Chamfer · top outer edges 0.03 in | Then Suppress it o
 
 1. Move the mouse up to the **ViewCube** (top-right corner of the canvas). A small **Home** ![Home icon: a small white house](../../assets/fusion/icon-home.png) button appears just above its top-left corner. It only shows while the mouse is in that area. Click it. The view turns to an angle, so the flat rectangle looks like a tile on the floor and the extrusion will make sense.
 
-@figure ../../assets/fusion/viewcube.png The ViewCube, top-right of the canvas, with the Home button (the little house) above its top-left corner. Hover there to make the house appear.
+@figure ../../assets/fusion/viewcube.png ViewCube | The ViewCube, top-right of the canvas, with the Home button (the little house) above its top-left corner. Hover there to make the house appear.
 
 2. On the **SOLID** tab, open the **CREATE ▾** menu and choose **Extrude** ![Extrude icon: a blue box with an arrow pointing up](../../assets/fusion/icon-extrude.png). (Shortcut: E) The **Extrude** ![Extrude icon: a blue box with an arrow pointing up](../../assets/fusion/icon-extrude.png) box opens on the right.
 
-@figure solid-create-menu.png The CREATE menu on the SOLID tab. Extrude is the fifth item, with the shortcut E beside it.
+@figure solid-create-menu.png CREATE menu | The CREATE menu on the SOLID tab. Extrude is the fifth item, with the shortcut E beside it.
 3. Click inside the rectangle. It turns blue and an arrow appears.
 4. In **Distance**, type **1** and press **Enter**. The preview grows into a block 1 in tall.
 5. Click **OK**. **Body1** appears in the Browser under **Bodies**. If the block is off screen, click **Fit** ![Fit icon: a magnifying glass in a dashed box](../../assets/fusion/icon-fit.png) on the navigation bar.
 
-@figure block-extruded.png The finished block after 1C, seen from the Home view: 4 × 3 in, 1 in tall.
+@figure block-extruded.png Finished block | The finished block after 1C, seen from the Home view: 4 × 3 in, 1 in tall.
 
 - [ ] The Browser shows **Units: in, ouncemass**
 - [ ] One body, a 4 × 3 × 1 in block, centred on the origin
@@ -183,10 +183,10 @@ Chamfer | MODIFY ▾ → Chamfer · top outer edges 0.03 in | Then Suppress it o
 3. Click the **origin** dot in the middle of the top face. Move the mouse out toward a corner. Two dimension boxes appear, one along the bottom and one on the left side.
 4. **Hand off the mouse.** Type **3** into the **bottom** box, press **Tab** to move to the **left side** box, and type **2**. Press **Enter**.
 
-@figure groove-dimension-boxes.png Typing the groove size. After 3 and Tab, the bottom box shows **3 in** with a gold padlock (that size is locked in), and the left box is highlighted, ready for **2**. A 3 × 2 rectangle appears in the centre of the top face, 0.5 in in from every edge.
+@figure groove-dimension-boxes.png Groove size boxes | Typing the groove size. After 3 and Tab, the bottom box shows **3 in** with a gold padlock (that size is locked in), and the left box is highlighted, ready for **2**. A 3 × 2 rectangle appears in the centre of the top face, 0.5 in in from every edge.
 5. On the **SKETCH** tab, click **Fillet** ![Fillet icon: a blue curved corner](../../assets/fusion/icon-fillet.png) (the first button under **MODIFY**). Click the two lines that meet at one corner, type **0.5** and press **Enter**. That corner rounds. Do the other three corners the same way.
 
-@figure groove-fillets.png All four corners rounded. Only one **R0.50** label shows: the small = marks at the other corners mean Fusion made them equal to it. The 3.00 and 2.00 sizes stay the same.
+@figure groove-fillets.png Rounded corners | All four corners rounded. Only one **R0.50** label shows: the small = marks at the other corners mean Fusion made them equal to it. The 3.00 and 2.00 sizes stay the same.
 6. Click **Offset** ![Offset icon: two blue U shapes, one inside the other](../../assets/fusion/icon-offset.png) (the third button under **MODIFY**). Click one line of the rounded rectangle. The whole loop highlights and an arrow appears.
 7. Type **-0.5** in **Offset position**. The preview line moves **inside** the loop. If it sits outside, type **0.5** instead. Click **OK**. You now see the rounded outer loop and a smaller 2 × 1 rectangle with square corners inside it, 1/2 in apart.
 8. Click **Finish Sketch** ![Finish Sketch icon: a green circle with a white tick](../../assets/fusion/icon-finish-sketch.png) (green tick, right end of the **SKETCH** tab). The toolbar goes back to the **SOLID** tab.
@@ -201,14 +201,14 @@ Chamfer | MODIFY ▾ → Chamfer · top outer edges 0.03 in | Then Suppress it o
 
 1. On the **SOLID** tab, choose **CREATE ▾ → Extrude** ![Extrude icon: a blue box with an arrow pointing up](../../assets/fusion/icon-extrude.png). (Shortcut: E) Fusion asks you to **Select sketch profiles or planar faces**. Hover over the **ring** between the two loops: it lights up with a dark outline. Click it. Only the ring is selected, not the island in the middle.
 
-@figure select-ring.png Choosing the profile for the cut. With the mouse over the ring, it lights up between the outer loop and the island. The island in the middle stays out.
+@figure select-ring.png Pick the ring | Choosing the profile for the cut. With the mouse over the ring, it lights up between the outer loop and the island. The island in the middle stays out.
 
 2. In **Distance**, type **-0.0625**. The arrow points down into the block.
 3. Check that **Operation** says **Cut** ![Operation Cut icon: a block with a red cut-out](../../assets/fusion/icon-operation-cut.png) (red preview) and **Profiles** says **1 selected**. Leave the other settings as they are. Click **OK**. The groove is cut into the top of the block.
 
-@figure extrude-cut-settings.png The Extrude settings for the groove: Profiles 1 selected, Distance −0.0625 in, Operation Cut. (This picture was taken while editing the feature, so its title says EDIT FEATURE. Yours says EXTRUDE.)
+@figure extrude-cut-settings.png Extrude settings | The Extrude settings for the groove: Profiles 1 selected, Distance −0.0625 in, Operation Cut. (This picture was taken while editing the feature, so its title says EDIT FEATURE. Yours says EXTRUDE.)
 
-@figure groove-finished.png The finished model: a 1/2 in groove, 1/16 in deep, running around a 2 × 1 in island in the middle of the block.
+@figure groove-finished.png Finished groove | The finished model: a 1/2 in groove, 1/16 in deep, running around a 2 × 1 in island in the middle of the block.
 4. Click **Save** ![Save icon: a grey floppy disk](../../assets/fusion/icon-save.png). Type a short note such as **groove done** and click **OK**.
 
 - [ ] A rounded-rectangle groove centred on top, 0.5 in from every edge, 1/2 in wide, round outer corners and a square-cornered island in the middle

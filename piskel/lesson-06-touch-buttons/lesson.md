@@ -136,7 +136,7 @@ Play button | Right button + Pen #FFFFFF border ring inside the outline
 
 The Transform panel's **Flip horizontally** ![Flip horizontally: a triangle and its mirror image](../../assets/piskel/icon-flip-horizontally.png) mirrors the frame left to right, the same button you used in [Piskel Lesson 2, step 3B](../lesson-02-side-view-runner/#part3).
 
-@figure ../../assets/piskel/flip-horizontally-tooltip.png Flip horizontally, the first button in the Transform panel. Click it with no keys held.
+@figure ../../assets/piskel/flip-horizontally-tooltip.png Flip horizontally | Flip horizontally, the first button in the Transform panel. Click it with no keys held.
 
 1. Find the **Transform** panel (right side, under **Layers**). Click **Flip horizontally** ![Flip horizontally tooltip](../../assets/piskel/flip-horizontally-tooltip.png), with no keys held. The arrow now points left.
 2. **Export** ![Export icon](../../assets/piskel/icon-export.png) → **PNG** → **Download**. Rename the file **button-left.png**.
@@ -156,7 +156,7 @@ The jump button points **up**. A right-pointing arrow turned a quarter turn coun
 
 ### 5B · Rotate to point up
 
-@figure ../../assets/piskel/rotate-tooltip.png Counter-clockwise rotation, the circular arrow next to Flip. Click it with no keys held.
+@figure ../../assets/piskel/rotate-tooltip.png Rotate button | Counter-clockwise rotation, the circular arrow next to Flip. Click it with no keys held.
 
 1. In the Transform panel, click **Counter-clockwise rotation** ![Counter-clockwise rotation tooltip](../../assets/piskel/rotate-tooltip.png) (the circular arrow), **once**, with no keys held. The arrow now points **up**.
 2. **Export** ![Export icon](../../assets/piskel/icon-export.png) → **PNG** → **Download**. Rename the file **button-jump.png**.

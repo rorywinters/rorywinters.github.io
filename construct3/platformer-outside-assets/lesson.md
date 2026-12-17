@@ -69,7 +69,7 @@ Missing a picture from Piskel? Use these examples. Click a file name to download
 | **Layers Bar** | Bottom-right panel |
 | **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png), **Save** ![Save button: a disk](../../assets/construct3/icon-save.png) and **Preview** ![Preview button: a black play triangle](../../assets/construct3/icon-preview.png) | Main toolbar, top left |
 
-![Where the panels are in Construct 3: Properties Bar on the left, main toolbar and the Layout 1 and Event sheet 1 tabs along the top, the Layout in the middle, the Asset Browser along the bottom, the Project Bar top right and the Layers Bar bottom right](../../assets/construct3/shots/panel-locations.png)
+![Where the panels are | Where the panels are in Construct 3: Properties Bar on the left, main toolbar and the Layout 1 and Event sheet 1 tabs along the top, the Layout in the middle, the Asset Browser along the bottom, the Project Bar top right and the Layers Bar bottom right](../../assets/construct3/shots/panel-locations.png)
 
 ```brief
 Part 1 · Start the project
@@ -125,19 +125,19 @@ If a bar is missing, open **Menu** ![Menu button](../../assets/construct3/icon-m
 
 1. In the **Project Bar** (top-right panel), open **Platformer** → **Layouts** and click **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png). In the **Properties Bar** (left side panel), find **Size** and click the small **▶** (play) arrow beside it. It opens into two boxes, **Width** and **Height**. Type **1280** and **720**. The arrow now points down, and the Properties Bar should look like this: The layout edge lines up with the dotted rectangle.
 
-![Construct 3 Project Bar: the Platformer project folder, its Layouts folder open, and Layout 1 inside](../../assets/construct3/project-bar-layout1.png)
+![Layout 1 | Construct 3 Project Bar: the Platformer project folder, its Layouts folder open, and Layout 1 inside](../../assets/construct3/project-bar-layout1.png)
 
-![Construct 3 Properties Bar for Layout 1: Size opened with its arrow pointing down, showing 1280 x 720, Width 1280 and Height 720](../../assets/construct3/layout-size-1280x720.png)
+![Layout size | Construct 3 Properties Bar for Layout 1: Size opened with its arrow pointing down, showing 1280 x 720, Width 1280 and Height 720](../../assets/construct3/layout-size-1280x720.png)
 
 2. In the **Layers Bar** (bottom-right panel), click **Layer 0**. Its settings appear in the **Properties Bar** (left side panel). Under **Appearance**, check that **Transparent** is unticked. It is unticked to start, so you usually only need to look. Leave **Initially visible** ticked.
 
-![Construct 3 Layers Bar for Layout 1: Layer 0 with a ticked visibility box and a padlock](../../assets/construct3/layers-bar-layer0.png)
+![Layers Bar | Construct 3 Layers Bar for Layout 1: Layer 0 with a ticked visibility box and a padlock](../../assets/construct3/layers-bar-layer0.png)
 
-![Construct 3 Properties Bar, Appearance group: Transparent with an empty tick box](../../assets/construct3/layer-transparent-off.png)
+![Transparent off | Construct 3 Properties Bar, Appearance group: Transparent with an empty tick box](../../assets/construct3/layer-transparent-off.png)
 
 3. Click **Background color** (left side panel, under Layer 0) and type **135**, **206**, **235** for Red, Green and Blue. The layout turns sky blue, and the Properties Bar shows:
 
-![Construct 3 Properties Bar, Appearance group: Transparent unticked and Background color showing a sky-blue square with 135, 206, 235](../../assets/construct3/layer-background-sky.png)
+![Sky blue background | Construct 3 Properties Bar, Appearance group: Transparent unticked and Background color showing a sky-blue square with 135, 206, 235](../../assets/construct3/layer-background-sky.png)
 
 > **Looks small?** The editor zooms the layout out to fit (the zoom percentage is at the bottom). Hold **Ctrl** and scroll the mouse wheel to zoom in and out. To move around, hold the **left** mouse button on an empty spot and drag to pan the view. Neither one changes your game, only what you see in the editor.
 
@@ -176,9 +176,9 @@ Each size is 4 times the Piskel size: the 32 × 32 alien shows at 64 × 64, and 
 1. On the **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) tab (middle of the screen), double-click inside the layout (or right-click it and choose **Insert new object**).
 2. The **Create new object type** window opens. Click **Sprite** ![Sprite object: a blue space invader](../../assets/construct3/icon-sprite.png) (under **General**; scroll down, or type **Sprite** in the **Search** box at the top-right). Type **Player** in **Name** at the bottom. Click **Insert**, then click on the layout. The **Animations Editor** opens over the middle of the screen with one blank frame.
 
-![Construct 3 Create new object type window: Sprite selected under General, a Name box at the bottom, and Insert and Cancel buttons](../../assets/construct3/create-new-object-sprite.png)
+![Pick Sprite | Construct 3 Create new object type window: Sprite selected under General, a Name box at the bottom, and Insert and Cancel buttons](../../assets/construct3/create-new-object-sprite.png)
 
-![Bottom of the Create new object type window: Name box reading Player, with Insert and Cancel buttons](../../assets/construct3/name-player.png)
+![Name box | Bottom of the Create new object type window: Name box reading Player, with Insert and Cancel buttons](../../assets/construct3/name-player.png)
 
 ![Construct 3 Animations Editor for Player: colour picker on the left, drawing tools down a narrow column, an empty image in the middle, Animations on the right, and Animation frames along the bottom](../../assets/construct3/animations-editor.png)
 
@@ -186,13 +186,13 @@ Each size is 4 times the Piskel size: the 32 × 32 alien shows at 64 × 64, and 
 
 ![Construct 3 Animations Editor, bottom middle: a blue bar titled Animation 1 Frames (1) with one blank frame numbered 0 under it](../../assets/construct3/animation-frames-panel.png)
 
-![Construct 3 right-click menu in the frames panel with Import Frames open and From Sheet highlighted below From Files](../../assets/construct3/frames-right-click-menu.png?v=3)
+![Right-click menu | Construct 3 right-click menu in the frames panel with Import Frames open and From Sheet highlighted below From Files](../../assets/construct3/frames-right-click-menu.png?v=3)
 
 > **Pick the right one:** choose **From Sheet**, not **From Files**. Your alien is one picture with 5 poses in a row (a sprite sheet). From Sheet cuts it into 5 frames; From Files would bring it in as one wide frame.
 
 4. Pick your alien sprite sheet PNG from Downloads and click **Open**. A window opens with a row of boxes along the top and your sheet underneath. Type **5** in **Columns**. The rest are already right, so just check them: **Rows 1**, **Width 32**, **Height 32**, **Order: Left to right**. This cuts the sheet into 5 poses across, 1 row down, each 32 × 32 pixels. Then click **Add all frames** ![Add all frames button: a 3 by 3 grid of small black squares](../../assets/construct3/icon-add-all-frames.png) (the grid button at the left end of that bar). Your five poses appear along the bottom of this window, numbered **0** to **4**, each **32x32**. Frame **0** is your alien standing.
 
-![Construct 3 From Sheet window: Columns 5, Rows 1, Width 32, Height 32, Order Left to right, with the five alien poses shown underneath](../../assets/construct3/from-sheet-settings.png)
+![From Sheet settings | Construct 3 From Sheet window: Columns 5, Rows 1, Width 32, Height 32, Order Left to right, with the five alien poses shown underneath](../../assets/construct3/from-sheet-settings.png)
 
 ![Bottom of the From Sheet window: Current frame 4, and five alien frames numbered 0 to 4, each 32x32: stand, crouch, jump, top and land](../../assets/construct3/alien-frames-imported.png)
 
@@ -210,7 +210,7 @@ Each size is 4 times the Piskel size: the 32 × 32 alien shows at 64 × 64, and 
 
 ![Bottom-right of the From Sheet window: an Import frames button beside Cancel](../../assets/construct3/import-frames-button.png)
 
-![Animation 1 Frames (6): an empty frame 0, then the five alien poses as frames 1 to 5](../../assets/construct3/frames-panel-6-blank.png)
+![Six frames | Animation 1 Frames (6): an empty frame 0, then the five alien poses as frames 1 to 5](../../assets/construct3/frames-panel-6-blank.png)
 
 6. **Delete the empty frame:** right-click frame **0** (the empty one at the far left) and choose **Delete**. The panel now reads **Animation 1 Frames (5)**, and frame **0** is your alien standing.
 7. In the **Animations** ![Animations group icon: a green film strip](../../assets/construct3/icon-animations.png) list (top-right of the editor), click **Animation 1**. The panel under it changes to **Animation Properties**. (While a frame is selected, that panel shows **Frame Properties** instead, with Index and Duration and no Speed.) In **Animation Properties**, **Speed** starts at **5**. Click the 5 and type **0**, then press **Enter**, so the alien stays in its standing pose instead of jumping on the spot all the time. It should now look like this (leave **Loop** and **Ping Pong** unticked):
@@ -219,7 +219,7 @@ Each size is 4 times the Piskel size: the 32 × 32 alien shows at 64 × 64, and 
 
 ![Construct 3 Animation Properties panel: Name Animation 1, Speed 5, Loop unticked, Repeat Count 1, Repeat To 0, Ping Pong unticked](../../assets/construct3/animation-properties.png)
 
-![Construct 3 Animation Properties after the change: Name Animation 1, Speed 0, Loop unticked, Repeat Count 1, Repeat To 0, Ping Pong unticked](../../assets/construct3/animation-properties-speed0.png)
+![Speed 0 | Construct 3 Animation Properties after the change: Name Animation 1, Speed 0, Loop unticked, Repeat Count 1, Repeat To 0, Ping Pong unticked](../../assets/construct3/animation-properties-speed0.png)
 
 8. Close the Animations Editor with the **X** in its top-right corner. The standing alien is now on the layout.
 9. Click the alien on the layout. In the **Properties Bar** (left side panel), type **Position** **160**, **500** and **Size** **64**, **64** (the Piskel size 32 × 32 times 4). The alien grows to twice its height and sits above where the first ground will go. If Position or Size shows as one line, click the small **▶** arrow beside it to open the X and Y (or Width and Height) boxes.
@@ -242,7 +242,7 @@ Each size is 4 times the Piskel size: the 32 × 32 alien shows at 64 × 64, and 
 
 1. Open your **Downloads** folder beside Construct. Drag **ground.png** straight onto the layout. It becomes a sprite called **ground**, listed under **Object types** in the **Project Bar** (top-right panel). It looks tiny at first.
 
-![Construct 3 Project Bar: Object types folder containing a sprite called ground](../../assets/construct3/drop-ground-object.png)
+![Ground in Object types | Construct 3 Project Bar: Object types folder containing a sprite called ground](../../assets/construct3/drop-ground-object.png)
 
 2. With the ground still selected, in the **Properties Bar** (left side panel) type **Position** **160**, **620** and **Size** **256**, **64** (open each with its **▶** arrow). It grows into a wide grassy strip under the alien.
 3. Drag in **log.png**. Type **Position** **480**, **540** and **Size** **192**, **64**. The log sits up and to the right of the ground.
@@ -264,15 +264,15 @@ Each size is 4 times the Piskel size: the 32 × 32 alien shows at 64 × 64, and 
 1. Zoom in on the alien (hold **Ctrl** and scroll). The edges look soft, because the 32-pixel alien is stretched to 64.
 2. Click the project name **Platformer** at the top of the Project Bar (top-right panel). The project's settings show in the **Properties Bar** (left side panel). In the **Display** group, **Sampling** starts at **Trilinear**: Click **Trilinear** and choose **Nearest** from the list. It now reads: Zoom in on the alien again: every pixel is now a sharp square.
 
-![Construct 3 project properties, Display group: Viewport size 1280 x 720, Viewport fit Auto, Fullscreen mode Letterbox scale, Orientations Landscape, and Sampling set to Trilinear](../../assets/construct3/project-display-sampling.png)
+![Sampling setting | Construct 3 project properties, Display group: Viewport size 1280 x 720, Viewport fit Auto, Fullscreen mode Letterbox scale, Orientations Landscape, and Sampling set to Trilinear](../../assets/construct3/project-display-sampling.png)
 
-![Construct 3 project properties, Display group, with Sampling now set to Nearest](../../assets/construct3/project-display-sampling-nearest.png)
+![Sampling Nearest | Construct 3 project properties, Display group, with Sampling now set to Nearest](../../assets/construct3/project-display-sampling-nearest.png)
 
-![The alien zoomed in on the layout after Sampling Nearest: every pixel is a sharp square](../../assets/construct3/alien-sharp-zoomed.png)
+![Sharp alien | The alien zoomed in on the layout after Sampling Nearest: every pixel is a sharp square](../../assets/construct3/alien-sharp-zoomed.png)
 
 **Your layout should look like this:** the alien above the first ground, then the log, the block and the second ground stepping up to the right.
 
-![Construct 3 layout on a sky-blue background: the 64 by 64 alien above a grassy ground at the bottom-left, then a log, a grey stone block and a second grassy ground stepping up to the right](../../assets/construct3/outside-assets-layout.png?v=2)
+![Finished layout | Construct 3 layout on a sky-blue background: the 64 by 64 alien above a grassy ground at the bottom-left, then a log, a grey stone block and a second grassy ground stepping up to the right](../../assets/construct3/outside-assets-layout.png?v=2)
 
 - [ ] The standing alien is on the layout (one alien, not five side by side)
 - [ ] The alien sits above the first ground
@@ -286,7 +286,7 @@ Two behaviours do almost all the work. **Platform** ![Platform behaviour icon: a
 
 **How to add a behaviour:** click the object on the layout. In the **Properties Bar** (left side panel), scroll down to the **Behaviors** group and click the blue **Behaviors** link beside **Add / edit**. A window opens whose title names the object, for example **Player behaviors** or **ground behaviors**. Check it is the object you meant. Click **Add new behavior**, pick the behaviour, and click **Add**. Close the window. Its settings now show in the Properties Bar.
 
-![Construct 3 Properties Bar: Instance variables and Behaviors groups, each with an Add / edit row; the Behaviors link is highlighted](../../assets/construct3/properties-behaviors.png)
+![Behaviors row | Construct 3 Properties Bar: Instance variables and Behaviors groups, each with an Add / edit row; the Behaviors link is highlighted](../../assets/construct3/properties-behaviors.png)
 
 ### 3A · Player: Platform behaviour
 
@@ -308,9 +308,9 @@ These are Construct's starting values, so you only need to check them.
 1. Click your **alien** (the Player) on the layout, not a platform. In the **Properties Bar**, click the **Behaviors** link. The window title must read **Player behaviors**.
 2. Click **Add new behavior**. In the list, find the **Movements** group and click **Platform** ![Platform behaviour icon: an orange running figure](../../assets/construct3/icon-platform-behavior.png), the running figure at the end of the second row (or type **Platform** ![Platform behaviour icon: an orange running figure](../../assets/construct3/icon-platform-behavior.png) in the **Search** box). Under the list, the description should read **Platform: Jump and run along platforms (solid/jump-thru objects).** Click **Add**. The **Player behaviors** window now lists **Platform**: Close the window.
 
-![Construct 3 Add behavior window, Movements group, with Platform selected and the line Platform: Jump and run along platforms (solid/jump-thru objects) at the bottom, above the Add button](../../assets/construct3/add-behavior-platform.png)
+![Platform behavior | Construct 3 Add behavior window, Movements group, with Platform selected and the line Platform: Jump and run along platforms (solid/jump-thru objects) at the bottom, above the Add button](../../assets/construct3/add-behavior-platform.png)
 
-![Construct 3 Player behaviors window listing one behaviour: Platform, type Platform, with the running figure icon](../../assets/construct3/player-behaviors-platform.png)
+![Platform added | Construct 3 Player behaviors window listing one behaviour: Platform, type Platform, with the running figure icon](../../assets/construct3/player-behaviors-platform.png)
 
 3. The Player now has the **Platform behaviour**: running, jumping and gravity. Its settings appear in the Properties Bar under **Behaviors**. Check the values against the table.
 4. Click **Preview** ![Preview button: a black play triangle](../../assets/construct3/icon-preview.png) (the play button at the top). (Shortcut: F5)
@@ -380,11 +380,11 @@ Your alien has five poses from Piskel (stand, crouch, jump, top, land), but so f
 2. In the **Animations** ![Animations group icon: a green film strip](../../assets/construct3/icon-animations.png) list (top-right of the editor), click **Animation 1**. The panel under it shows **Animation Properties**.
 3. Click the **0** in **Speed**, type **8** and press **Enter**. Tick **Loop**, two rows down.
 
-![Animations list with Animation 1, and Animation Properties showing Speed 8 and Loop ticked](../../assets/construct3/animation-properties-speed8-loop.png)
+![Speed 8, Loop on | Animations list with Animation 1, and Animation Properties showing Speed 8 and Loop ticked](../../assets/construct3/animation-properties-speed8-loop.png)
 
 4. Click the **Preview animation** ![Preview animation button: a play triangle in a circle](../../assets/construct3/icon-preview-animation.png) button ![Preview animation button: a play triangle in a circle](../../assets/construct3/icon-preview-animation.png) in the Animations Editor. A small **Preview - Animation 1** window opens and the alien bounces through its five poses. **Restart** plays it from the first pose again. Close the window with its **X**.
 
-![Preview - Animation 1 window showing the green one-eyed alien, with a Restart button underneath](../../assets/construct3/preview-animation-window.png)
+![Preview window | Preview - Animation 1 window showing the green one-eyed alien, with a Restart button underneath](../../assets/construct3/preview-animation-window.png)
 
 5. Close the Animations Editor and click **Preview** ![Preview button: a black play triangle](../../assets/construct3/icon-preview.png). The alien now bounces through all five poses the whole time, even while it runs and jumps.
 

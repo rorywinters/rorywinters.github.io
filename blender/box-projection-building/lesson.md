@@ -11,7 +11,7 @@ You turn the default cube into a four-storey apartment building. A repeating win
 
 **You need:** the window picture, [**apartment_window_tile.png**](apartment_window_tile.png). Click the link, then right-click the picture and choose **Save image as**. (On a phone, press and hold it.) Any picture of a window works too. Save it where you can find it.
 
-![The window picture: one white-framed window on red brick](apartment_window_tile.png)
+![Window picture | The window picture: one white-framed window on red brick](apartment_window_tile.png)
 
 ### Colour key
 
@@ -60,7 +60,7 @@ Part 6 · Light and render
 
 **The finished node tree.** Four nodes plus the Material Output. Read it left to right: the **Object** position of each point goes through **Mapping** (which sets the size) into the **Image Texture** (which wraps the picture on with **Box**), and its **Color** colours the building.
 
-![Finished node tree: Texture Coordinate Object → Mapping Vector (Scale 0.33) → Image Texture Vector (Box) → Color → Principled BSDF Base Color](nodes.svg)
+![Finished nodes | Finished node tree: Texture Coordinate Object → Mapping Vector (Scale 0.33) → Image Texture Vector (Box) → Color → Principled BSDF Base Color](nodes.svg)
 
 ## Part 1 · The window picture
 

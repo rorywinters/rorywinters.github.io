@@ -59,7 +59,7 @@ Missing a picture from Piskel? Use these examples. Click a file name to download
 
 If a bar is missing, open **Menu** ![Menu button](../../assets/construct3/icon-menu-button.png) **→ View** and tick it.
 
-![Where the panels are in Construct 3: Properties Bar on the left, main toolbar and the Layout 1 and Event sheet 1 tabs along the top, the Layout in the middle, the Asset Browser along the bottom, the Project Bar top right and the Layers Bar bottom right](../../assets/construct3/shots/panel-locations.png)
+![Where the panels are | Where the panels are in Construct 3: Properties Bar on the left, main toolbar and the Layout 1 and Event sheet 1 tabs along the top, the Layout in the middle, the Asset Browser along the bottom, the Project Bar top right and the Layers Bar bottom right](../../assets/construct3/shots/panel-locations.png)
 
 ```brief
 Part 1 · Open your platformer
@@ -113,7 +113,7 @@ Quick notes: one platform gets **either** Solid **or** Jump-thru, never both. Be
 1. On the **Layout 1** ![Layout icon: a green window](../../assets/construct3/icon-layout.png) tab, click the **log** once. The Properties Bar (left side panel) shows the log's settings. Check the top of the Properties Bar says **log**, not ground or block.
 2. In the Properties Bar, scroll down to the **Behaviors** group and click the blue **Behaviors** link beside **Add / edit**. A window opens. Its title must read **log behaviors**, and it lists **Solid**.
 
-@figure ../../assets/construct3/properties-behaviors.png The Properties Bar's Behaviors group. The blue Behaviors link beside Add / edit opens the behaviours window.
+@figure ../../assets/construct3/properties-behaviors.png Behaviors row | The Properties Bar's Behaviors group. The blue Behaviors link beside Add / edit opens the behaviours window.
 
 3. Right-click **Solid** in the list and choose **Delete**. Solid disappears from the list.
 4. Click **Add new behavior**. In the **Attributes** group, click **Jump-thru** (or type **Jump** in the **Search** box at the top-right). Click **Add**. The **log behaviors** window now lists **JumpThru** and no Solid.
@@ -181,7 +181,7 @@ Quick notes: the block slides 40 pixels each way from where you placed it (700),
 2. Click the blue **Behaviors** link (Properties Bar, Behaviors group). The window title must read **block behaviors**, and it lists **Solid**. Leave Solid there.
 3. Click **Add new behavior**. In the **Movements** group, click **Sine** ![Sine behaviour icon: an orange wavy line](../../assets/construct3/icon-sine.png), the wavy line at the bottom beside **Rotate**. Under the list, the description starts with **Sine:**. Click **Add**.
 
-@figure ../../assets/construct3/add-behavior-platform.png The Add behavior window's Movements group. Sine is the wavy line on the bottom row, beside Rotate. (Platform is highlighted here from Lesson 1; you click Sine.)
+@figure ../../assets/construct3/add-behavior-platform.png Platform behavior | The Add behavior window's Movements group. Sine is the wavy line on the bottom row, beside Rotate. (Platform is highlighted here from Lesson 1; you click Sine.)
 
 4. The **block behaviors** window now lists **Solid** and **Sine** ![Sine behaviour icon: an orange wavy line](../../assets/construct3/icon-sine.png). Close it with its **X**.
 5. In the Properties Bar, find the new **Sine** ![Sine behaviour icon: an orange wavy line](../../assets/construct3/icon-sine.png) settings under **Behaviors**. Check **Movement** is **Horizontal** and **Wave** is **Sine** ![Sine behaviour icon: an orange wavy line](../../assets/construct3/icon-sine.png). Type **4** in **Period** and **40** in **Magnitude**, pressing **Enter** after each.

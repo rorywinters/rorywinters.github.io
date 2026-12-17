@@ -139,7 +139,7 @@ The writing's glow line needs to move from `-0.1` to `1.1` while magic goes from
 
 ### 2B · Add the driver
 
-@figure reveal-node-tree-driver.svg The same node tree as Spell Book 2. The only change is that Subtract's bottom Value now comes from a driver (purple) instead of keyframes.
+@figure reveal-node-tree-driver.svg Finished nodes | The same node tree as Spell Book 2. The only change is that Subtract's bottom Value now comes from a driver (purple) instead of keyframes.
 
 1. Right-click the Subtract bottom **Value** and choose **Add Driver**. A popover opens, and the box turns purple.
 2. In the popover, check **Type** says **Scripted Expression**. Replace the **Expression** `var` with `magic*1.2-0.1`.
