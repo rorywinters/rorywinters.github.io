@@ -84,9 +84,10 @@ Hair | Draw 3 hairs · select all 3 · rotate them together
 
 1. Choose **Stroke → Transform → Move** (**Shortcut: G**) and slide the smile a little higher. Click to drop it.
    ![Stroke menu, Transform | The Stroke menu open at Transform: Move, Rotate and Scale at the top of the list, with Duplicate and Delete in the Stroke menu](../../assets/blender5.3/shots/gp-draw-stroke-menu-transform.png)
-2. Choose **Stroke → Transform → Rotate** (**Shortcut: R**) and tilt it into a crooked grin. Click.
+2. Choose **Stroke → Transform → Scale** (**Shortcut: S**). Move the mouse away from the smile to make it a little bigger, then click.
+3. Choose **Stroke → Transform → Rotate** (**Shortcut: R**) and tilt it into a crooked grin. Click.
    @hint ![Tilted smile | The smile is tilted, so one end is higher. It is still selected, so the orange line still shows](round-face-tilted-smile.png)
-3. Click the **Draw** tool ![Draw tool: a pencil drawing a green line](../../assets/blender5.3/icon-tool-gp-draw.png) and add a nose. You never left Draw Mode.
+4. Click the **Draw** tool ![Draw tool: a pencil drawing a green line](../../assets/blender5.3/icon-tool-gp-draw.png) and add a nose. You never left Draw Mode.
    @hint ![Crooked grin and nose | The face with its smile tilted into a crooked grin and a nose added](round-face-nose.png)
 
 Before 5.3 each fix meant Mode → Edit Mode, fix, then Mode → Draw Mode again.
