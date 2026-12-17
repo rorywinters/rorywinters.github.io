@@ -72,13 +72,16 @@ Set the three sliders in Scratch's colour box to the numbers in the table. The l
 | --- | --- | --- | --- | --- | --- |
 | Body | `0` | `75` | `85` | **#D93636** | about 80 wide × 40 tall, in the middle |
 | Back window | `55` | `23` | `97` | **#BDE7F7** | about 50 × 15, on top of the body |
-| Wheels (2) | `0` | `0` | `13` | **#222222** | about 15 × 15, under the left and right corners |
+| Wheels (2) | `0` | `0` | `13` | **#222222** | about 15 × 15, at the bottom corners, sticking out a little below the body |
 
 1. Choose **File → Load from your computer** ![File menu](../../assets/scratch/icon-menu-file.png) and open **barrel-run.sb3** from your **Downloads** folder. Then click the project title box at the top of Scratch and change the name to `barrel-run-2` (click the grey box to copy it, then press **Ctrl+V** in the title box).
-2. **Choose a Sprite → Paint** ![Paint](../../assets/scratch/icon-sprite-menu-paint.png). Name the sprite `Car`. Draw the three parts from the table with the **Rectangle** ![Rectangle](../../assets/scratch/icon-paint-tool-rectangle.png) tool and no outline.
+2. **Choose a Sprite → Paint** ![Paint](../../assets/scratch/icon-sprite-menu-paint.png). Name the sprite `Car`.
    ![Paint button | The cat button under the stage with its column of buttons open and the mouse on Paint, the paintbrush, second up from the cat](../../assets/scratch/shots/choose-sprite-menu-paint.png)
+3. Click the **Rectangle** ![Rectangle](../../assets/scratch/icon-paint-tool-rectangle.png) tool and set **Outline** ![Outline colour](../../assets/scratch/icon-paint-outline-colour.png) to none.
    ![No outline | The Outline pop-up with the red-line swatch picked at the bottom left: no outline](../../assets/scratch/shots/outline-none.png)
-3. Select everything and drag it onto the canvas centre mark.
+4. Draw the parts in the same order as the table: **body**, **back window**, then the **two wheels**. Each new rectangle goes on top of the last one. Before each colour change, click an empty spot on the canvas with **Select** ![Select tool](../../assets/scratch/icon-paint-tool-select.png).
+   @hint ![Finished car | The finished car from behind: a red body, a light-blue back window near the top, and two black wheels at the bottom corners, sticking out a little below the body](../../assets/scratch/shots/car-from-behind-finished.png)
+5. Select everything and drag it onto the canvas centre mark.
 
 ### 1B · Steer
 
@@ -102,8 +105,10 @@ Set the three sliders in Scratch's colour box to the numbers in the table. The l
 
 1. **Choose a Sprite → Paint** ![Paint](../../assets/scratch/icon-sprite-menu-paint.png). Name it `Barrel`.
    ![Paint button | The cat button under the stage with its column of buttons open and the mouse on Paint, the paintbrush, second up from the cat](../../assets/scratch/shots/choose-sprite-menu-paint.png)
-2. Click the **Circle** ![Circle](../../assets/scratch/icon-paint-tool-circle.png) tool. Hold **Shift** and drag to draw an orange circle about 30 across. Add a thin white rectangle across the middle.
-3. Select both and drag them onto the centre mark.
+2. Click the **Circle** ![Circle](../../assets/scratch/icon-paint-tool-circle.png) tool. Set **Fill** ![Fill colour](../../assets/scratch/icon-paint-fill-colour.png) to the orange numbers and **Outline** ![Outline colour](../../assets/scratch/icon-paint-outline-colour.png) to none. Hold **Shift** and drag to draw a circle about 30 across.
+3. Click an empty spot on the canvas with **Select** ![Select tool](../../assets/scratch/icon-paint-tool-select.png), then set **Fill** ![Fill colour](../../assets/scratch/icon-paint-fill-colour.png) to the white numbers. With the **Rectangle** ![Rectangle](../../assets/scratch/icon-paint-tool-rectangle.png) tool, draw a thin stripe across the middle, about 30 wide and 6 tall.
+   @hint ![Finished barrel | The finished barrel: an orange circle with a white stripe straight across the middle, edge to edge](../../assets/scratch/shots/barrel-finished.png)
+4. Select both and drag them onto the centre mark.
 
 - [ ] A sprite called **Barrel**: an orange circle with a white stripe
 

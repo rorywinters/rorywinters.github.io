@@ -114,6 +114,18 @@
   ]
  },
  {
+  "file": "shots/barrel-finished.png",
+  "label": "The finished barrel: an orange circle with a white stripe across the middle",
+  "where": "Costumes tab, canvas, zoomed in",
+  "shows": "Circle 30 across, stripe about 30 x 6",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-17",
+  "label_from": "rory-chat",
+  "used_in": [
+   "scratch/s8-dodge-the-barrels/"
+  ]
+ },
+ {
   "file": "shots/blocks-broadcast-control.png",
   "label": "Block palette: end of Events (broadcast) and Control blocks",
   "where": "Left side, Code tab",
@@ -214,6 +226,28 @@
   "used_in": [
    "scratch/s1-meet-scratch/"
   ]
+ },
+ {
+  "file": "shots/car-from-behind-finished.png",
+  "label": "The finished car from behind: red body, light-blue back window, two black wheels",
+  "where": "Costumes tab, canvas, zoomed in",
+  "shows": "Body 80 x 40, window 50 x 15, wheels 15 x 15 at the bottom corners, a little below the body",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-17",
+  "label_from": "rory-chat",
+  "used_in": [
+   "scratch/s8-dodge-the-barrels/"
+  ]
+ },
+ {
+  "file": "shots/car-steer-script-steps-of-6.png",
+  "label": "The car's whole steering script, with change x by 6 and -6",
+  "where": "Code area, Car sprite",
+  "shows": "go to 0, -140; front layer; right 6, left -6; stops at 150 and -150. Not used in Lesson 7: the lesson uses the default 10 and -10",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-17",
+  "label_from": "rory-chat",
+  "used_in": []
  },
  {
   "file": "shots/cat-small-at-horizon.png",
