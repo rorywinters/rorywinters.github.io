@@ -1603,6 +1603,21 @@
   ]
  },
  {
+  "file": "icon-block-set-rotation-style-all-around.png",
+  "name": "set rotation style (all around)",
+  "what": "Lets the sprite turn to point any way: up, down, left or right",
+  "where": "Code tab → Motion",
+  "menu": "Drag it into the code area, click the small ▼ and choose all around",
+  "version": "Scratch 3 (scratch.mit.edu, Dec 2026)",
+  "shot": "shots/all-around-four-directions-four-key-legs.png",
+  "box": [
+   17,
+   69,
+   128,
+   27
+  ]
+ },
+ {
   "file": "icon-block-x-position.png",
   "name": "x position",
   "what": "Reports the sprite’s left-right position (tick the box to show it on the stage)",

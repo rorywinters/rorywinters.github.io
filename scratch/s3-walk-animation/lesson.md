@@ -29,7 +29,7 @@ Your cat glides, but it slides like a statue and always faces right. Now it turn
 | **Costume** | One picture of a sprite. Switching costumes quickly makes animation. |
 | **Frame** | One picture in an animation. Films and games show many frames a second. |
 | **Walk cycle** | A short set of frames that loops to make a character look like it's walking. |
-| **Rotation style** | How a sprite turns. **left-right** flips it to face left or right without going upside down. **all around** turns it to point any way: up, down, left or right. |
+| **Rotation style** | How a sprite turns. **left-right** flips it to face left or right without going upside down. **all around** ![set rotation style (all around)](../../assets/scratch/icon-block-set-rotation-style-all-around.png) turns it to point any way: up, down, left or right. |
 | **or** ![< > or < >](../../assets/scratch/icon-block-or.png) | A condition that is true when either side is true. |
 
 ### Colour key
@@ -197,7 +197,7 @@ The **wait** ![wait (1) seconds](../../assets/scratch/icon-block-wait.png) is wh
 
 ## Part 4 · All Around
 
-Optional. In Part 2 the cat only faced left or right. With **all around**, a sprite turns to point any way it moves: up, down, left or right. Games seen from above, with a car or a spaceship, work like this. You also make the legs move for all four arrows, by putting **or** ![< > or < >](../../assets/scratch/icon-block-or.png) blocks inside another **or** ![< > or < >](../../assets/scratch/icon-block-or.png) block.
+Optional. In Part 2 the cat only faced left or right. With **all around** ![set rotation style (all around)](../../assets/scratch/icon-block-set-rotation-style-all-around.png), a sprite turns to point any way it moves: up, down, left or right. Games seen from above, with a car or a spaceship, work like this. You also make the legs move for all four arrows, by putting **or** ![< > or < >](../../assets/scratch/icon-block-or.png) blocks inside another **or** ![< > or < >](../../assets/scratch/icon-block-or.png) block.
 
 **The four arrow ifs**
 
@@ -209,7 +209,7 @@ Optional. In Part 2 the cat only faced left or right. With **all around**, a spr
 | down arrow | `180` | **change y by** ![change y by (10)](../../assets/scratch/icon-block-change-y.png) `-10` |
 
 1. Change the title box to `walk-cycle-all-around`. Your Part 3 file stays safe.
-2. In the movement script, click the little ▼ on **set rotation style** ![set rotation style](../../assets/scratch/icon-block-set-rotation-style.png) and choose **all around**.
+2. In the movement script, click the little ▼ on **set rotation style** ![set rotation style (left-right)](../../assets/scratch/icon-block-set-rotation-style.png) and choose **all around**. Now it looks like this: ![set rotation style (all around)](../../assets/scratch/icon-block-set-rotation-style-all-around.png)
    ![The set rotation style list open: left-right, don't rotate and all around](../../assets/scratch/shots/set-rotation-style-dropdown.png)
 3. Right-click the left-arrow **if** ![if < > then](../../assets/scratch/icon-block-if-then.png) and choose **duplicate**. Drop the copy at the bottom, still inside **forever** ![forever](../../assets/scratch/icon-block-forever.png). Set its key to **up arrow** and its direction to `0`. Drag **change x by** ![change x by (10)](../../assets/scratch/icon-block-change-x.png) out to the palette and put **change y by** ![change y by (10)](../../assets/scratch/icon-block-change-y.png) `10` in its place.
 4. Duplicate the up-arrow **if** ![if < > then](../../assets/scratch/icon-block-if-then.png) and drop the copy under it. Set its key to **down arrow**, its direction to `180` and **change y by** ![change y by (10)](../../assets/scratch/icon-block-change-y.png) to `-10`.
@@ -312,7 +312,7 @@ forever
 
 | Problem | Fix |
 | --- | --- |
-| The cat is upside down | Add **set rotation style (left-right)** ![set rotation style (left-right)](../../assets/scratch/icon-block-set-rotation-style.png) under the green flag (2A). In Part 4 (**all around**) it's normal when the cat walks left. |
+| The cat is upside down | Add **set rotation style (left-right)** ![set rotation style (left-right)](../../assets/scratch/icon-block-set-rotation-style.png) under the green flag (2A). In Part 4 (**all around** ![set rotation style (all around)](../../assets/scratch/icon-block-set-rotation-style-all-around.png)) it's normal when the cat walks left. |
 | The legs flip far too fast | The **wait 0.15** is missing or outside the if. |
 | The whole cat stutters while walking | The **wait** ![wait (1) seconds](../../assets/scratch/icon-block-wait.png) got into the movement loop. Move it to the legs script. |
 | Legs move even when standing | **next costume** ![next costume](../../assets/scratch/icon-block-next-costume.png) is outside the if. Drag it inside. |
