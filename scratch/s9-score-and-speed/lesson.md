@@ -163,6 +163,7 @@ forever
 3. In the barrel spawner, wrap **pick random 1 to 2** ![pick random (1) to (10)](../../assets/scratch/icon-block-pick-random.png) in a **( ) / ( )** ![( ) / ( )](../../assets/scratch/icon-block-divide.png) with **Speed** on the right. As Speed goes up, barrels come more often.
 4. Also in the barrel spawner, put **wait (`1`) seconds** ![wait (1) seconds](../../assets/scratch/icon-block-wait.png) between **hide** ![hide](../../assets/scratch/icon-block-hide.png) and **forever** ![forever](../../assets/scratch/icon-block-forever.png). That gives the Car a moment to set Speed to 1 first, so the spawner never divides by 0, and gives the player a second to get ready.
 5. Click the green flag and survive as long as you can. After a minute, the road is clearly faster.
+   @hint ![Game running | The game while it runs: a Score box at the top left showing 6, an orange barrel in the middle lane, and the red car on the left, staying clear of it](../../assets/scratch/shots/score-and-speed-running.png)
 6. Untick **Speed** in the palette so only **Score** shows. Save it: click the project title box at the top of Scratch and change the name to `barrel-run-3`. (Click the grey box to copy the name, then click in the title box and press **Ctrl+V**.) Then choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your file **barrel-run-3.sb3** goes to your **Downloads** folder. The grey box only copies the name. It doesn't download anything.
 
 - [ ] The stripes and barrels get faster the longer you play

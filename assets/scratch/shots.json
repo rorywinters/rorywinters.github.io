@@ -1101,6 +1101,18 @@
   ]
  },
  {
+  "file": "shots/score-and-speed-running.png",
+  "label": "Barrel Run running with a Score box: Score 6, a barrel in the middle lane, the car on the left",
+  "where": "Stage",
+  "shows": "Captured while Rory's project ran",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-17",
+  "label_from": "rory-chat",
+  "used_in": [
+   "scratch/s9-score-and-speed/"
+  ]
+ },
+ {
   "file": "shots/set-rotation-style-dropdown.png",
   "label": "The set rotation style block's list opened with its little arrow: left-right (ticked), don't rotate, all around",
   "where": "Code area, on the set rotation style block",
