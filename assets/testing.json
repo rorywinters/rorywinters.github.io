@@ -133,13 +133,6 @@
     "note": "Made by Script 28 (tools/scratch_save_steps.py). Check Lesson 4 step 6 and Lesson 5 Part 1 step 1. Please check: does Scratch name the saved file from the title box (e.g. depth-world-2.sb3)?"
   },
   {
-    "id": "scratch-6-run1-fixes-dec13",
-    "date": "Dec 13",
-    "title": "Scratch Lesson 6 (The Road Comes to You), fixes from test run 1: slider numbers beside every hex colour, click empty canvas before each colour change, zoom in and draw the stripe on the centre mark, build order for the green operator blocks, a save step, Code Hints added, Extra renames Stripe2 to Post",
-    "url": "/scratch/s7-road-comes-to-you/",
-    "note": "Code Hints use drawn blocks until you send screenshots of the spawner, clone and Post scripts. Please check the delete-cat yes button wording in 1A."
-  },
-  {
     "id": "scratch-3-5-run2-dec12",
     "date": "Dec 12",
     "title": "Scratch Lessons 3 to 5, fixes from test run 2: real code screenshots in every Code Hint (taken from L4-final / L5-final), ground stop now -120 (bottom size 120%), Lesson 5 Part 1 rewritten (the near cat hides behind the crate)",
