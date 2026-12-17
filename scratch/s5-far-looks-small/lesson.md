@@ -84,7 +84,7 @@ Slow far away | right: change x by (10 × size ÷ 100) · left: change x by (−
    ![No outline | The Outline pop-up with the red-line swatch picked at the bottom left: no outline](../../assets/scratch/shots/outline-none.png)
    ![Ready to draw | Ready to draw: Fill is sky blue and Outline has the red line through it](../../assets/scratch/shots/fill-sky-outline-none-ready.png)
 4. Draw the sky: drag a light-blue rectangle across the whole top third of the stage area, from edge to edge.
-   @hint ![Sky | Just the sky: a light-blue rectangle across the top third. The blue box means it is still picked](../../assets/scratch/shots/backdrop-sky-drawn.png)
+   @hint ![Sky | Just the sky: a light-blue rectangle across the top, edge to edge. The rest is still empty](../../assets/scratch/shots/backdrop-sky-only.png)
 5. Click an empty spot so the sky isn't picked, set **Fill** ![Fill](../../assets/scratch/icon-paint-fill-colour.png) to **Color** `31`, **Saturation** `58`, **Brightness** `69` (**#5AB04A**), then draw a green rectangle that fills everything underneath. Let it go past the canvas edges so no white shows. The line where they meet is your horizon.
    @hint ![Sky and grass | Sky and grass: the green fills everything below the sky and goes a little past the edges](../../assets/scratch/shots/backdrop-sky-and-grass.png)
 6. Give it a name. Click the name box at the top of the paint editor (beside **Costume**), type `Sky & Grass` and press **Enter**. The name under the small picture on the left changes too.

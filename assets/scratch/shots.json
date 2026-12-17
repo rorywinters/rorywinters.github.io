@@ -86,6 +86,16 @@
   "version": "Scratch 3 (web)",
   "added": "2026-12-15",
   "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/backdrop-sky-only.png",
+  "label": "Just the sky on the backdrop: a light-blue rectangle across the top, nothing picked, the rest still empty",
+  "where": "Backdrops tab, paint editor canvas",
+  "shows": "Color 56, Saturation 42, Brightness 96; no outline",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-17",
+  "label_from": "rory-chat",
   "used_in": [
    "scratch/s5-far-looks-small/"
   ]
