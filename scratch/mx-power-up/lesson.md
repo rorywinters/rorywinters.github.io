@@ -69,7 +69,7 @@ Two hearts | duplicate · different spot
 | Sprite name | `Heart` |
 
 1. Hover **Choose a Sprite** ![Choose a Sprite](../../assets/scratch/icon-choose-sprite.png) and click **Paint** ![Paint](../../assets/scratch/icon-sprite-menu-paint.png).
-   ![The cat button under the stage with its column of buttons open and the mouse on Paint, the paintbrush, second up from the cat](../../assets/scratch/shots/choose-sprite-menu-paint.png)
+   ![Paint button | The cat button under the stage with its column of buttons open and the mouse on Paint, the paintbrush, second up from the cat](../../assets/scratch/shots/choose-sprite-menu-paint.png)
 2. With **Circle** ![Circle](../../assets/scratch/icon-paint-tool-circle.png), draw two small pink circles side by side on the crosshair. With **Rectangle** ![Rectangle](../../assets/scratch/icon-paint-tool-rectangle.png), Shift-drag a square under them, then turn it 45° with **Select** ![Select tool](../../assets/scratch/icon-paint-tool-select.png) so its point faces down.
 3. Name it `Heart`, size it like a coin, and drag it into a path that is hard to reach.
 

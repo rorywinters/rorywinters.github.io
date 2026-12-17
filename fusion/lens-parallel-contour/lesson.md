@@ -203,8 +203,8 @@ X · Try Spiral | Duplicate Parallel · change to Spiral · simulate | Look for 
 1. **Geometry** tab. Click the **bottom edge** of the lens. It turns blue and **Closed Chain 1** appears in the list.
 2. Look at the red arrow: the tool must be on the **outside** of the lens. If not, click the arrow to flip it.
 3. Tick **Tabs** (just under Contour Selection). Leave the defaults. Grey tab boxes appear round the bottom of the lens, about 5 of them.
-   ![2D Contour Geometry tab: Closed Chain 1, Tabs ticked with the defaults](fusion-2d-contour-geometry-tabs.png)
-   ![The blue chain on the bottom edge, the red arrow outside and the tab boxes round the lens](fusion-2d-contour-bottom-edge-tabs-view.png)
+   ![Geometry tab | 2D Contour Geometry tab: Closed Chain 1, Tabs ticked with the defaults](fusion-2d-contour-geometry-tabs.png)
+   ![Chain and tabs | The blue chain on the bottom edge, the red arrow outside and the tab boxes round the lens](fusion-2d-contour-bottom-edge-tabs-view.png)
 
 > **Pick the right one:** an arrow on the inside cuts into the lens. The tabs sit at the bottom of the cut, so the lens stays put on the last pass.
 
@@ -238,8 +238,8 @@ X · Try Spiral | Duplicate Parallel · change to Spiral · simulate | Look for 
 2. **ACTIONS ▾ → Simulate** ![Simulate icon: a play button on a part](../../assets/fusion/icon-simulate.png). Press play. Set **Colorization** to **Operation**, so each toolpath shows in its own colour.
 3. For a smoother picture, drag the **Accuracy** slider (Stock section, right-hand panel) towards high and play again.
 4. Orbit round. The dome is smooth all over, the wall is cut, and the tabs hold the lens to the four corner blocks. **Exit Simulation**.
-   ![After Parallel: a smooth dome with no dip in the middle. The corner peaks are stock the toolpath never reaches](fusion-simulation-parallel-dome-result.png)
-   ![After the contour: the side wall cut (green) and the tabs holding the lens](fusion-simulation-contour-cut-out-tabs.png)
+   ![After Parallel | After Parallel: a smooth dome with no dip in the middle. The corner peaks are stock the toolpath never reaches](fusion-simulation-parallel-dome-result.png)
+   ![After Contour | After the contour: the side wall cut (green) and the tabs holding the lens](fusion-simulation-contour-cut-out-tabs.png)
 
 - [ ] No red in the simulation (no collisions)
 - [ ] The dome has no dip or ring in the centre

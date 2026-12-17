@@ -125,7 +125,7 @@ change x by 10
 
 1. Click **Events** ![Events](../../assets/scratch/icon-cat-events.png) (yellow). Drag **when [space] key pressed** ![when (space) key pressed](../../assets/scratch/icon-block-when-key-pressed.png) into the code area. It has a rounded top, because it starts a script.
 2. Click the small **▾** on **space** ![Key dropdown (space)](../../assets/scratch/icon-dropdown-key.png) and choose **right arrow**.
-   ![The key list open, with right arrow ticked](../../assets/scratch/shots/key-dropdown-open.png)
+   ![Key list | The key list open, with right arrow ticked](../../assets/scratch/shots/key-dropdown-open.png)
 3. Click **Motion** ![Motion](../../assets/scratch/icon-cat-motion.png). Drag **change x by (10)** ![change x by (10)](../../assets/scratch/icon-block-change-x.png) under the yellow block until a grey shadow shows, then let go. It snaps on.
 4. Click once on the **stage** (the white area with the cat, top right). Scratch only hears the keyboard after you click there.
 5. Press the **right arrow** key on the keyboard. The cat moves right, and the script glows yellow while it runs. The glow means that script is running, not that something is wrong.
@@ -159,7 +159,7 @@ change y by -10
 2. On the copy, change **right arrow** to **left arrow**. Click in the white oval, type `-10`.
 3. Make two more copies. For **up arrow** and **down arrow**, drag the **change x** block back into the palette (that deletes it) and snap on **change y by** ![change y by (10)](../../assets/scratch/icon-block-change-y.png) instead. Type the numbers from the table.
 4. Press all four arrow keys. The cat moves in each direction.
-   ![The four arrow-key scripts: right change x by 10, left change x by -10, up change y by 10, down change y by -10](../../assets/scratch/shots/arrow-key-scripts.png)
+   ![Four arrow scripts | The four arrow-key scripts: right change x by 10, left change x by -10, up change y by 10, down change y by -10](../../assets/scratch/shots/arrow-key-scripts.png)
 
 ### 3C · A starting spot
 
@@ -176,7 +176,7 @@ go to x: 0 y: 0
 ```
 
 1. Drag **when green flag clicked** ![when green flag clicked](../../assets/scratch/icon-block-when-flag-clicked.png) into an empty spot. Snap **go to x: () y: ()** ![go to x: () y: ()](../../assets/scratch/icon-block-go-to-xy.png) under it and type `0` and `0`.
-   ![The start script: when green flag clicked, then go to x: 0 y: 0](../../assets/scratch/shots/green-flag-go-to-start.png)
+   ![Start script | The start script: when green flag clicked, then go to x: 0 y: 0](../../assets/scratch/shots/green-flag-go-to-start.png)
 2. Move the cat away with the arrows, then click the **green flag** ![Green flag](../../assets/scratch/icon-green-flag.png). The cat jumps back to the middle.
 
 - [ ] Five scripts in the code area: four arrow keys and the green flag
@@ -185,9 +185,9 @@ go to x: 0 y: 0
 ## Part 4 · Save and reopen
 
 1. Save it: check the project title box at the top of Scratch says `my-first-scratch` (you typed it in Part 1). If it doesn't, click the grey box to copy the name, then click in the title box and press **Ctrl+V**. Then choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your file **my-first-scratch.sb3** goes to your **Downloads** folder. The grey box only copies the name. It doesn't download anything. If it asks where, pick your class folder. The browser's download list shows the file when it's done. If the name ends in **(1)** or **(2)**, an older copy is already there: open the newest one.
-   ![The browser's Downloads list showing my-first-scratch (1).sb3 with Open file under it](../../assets/scratch/shots/browser-downloads-sb3.png)
+   ![Downloads list | The browser's Downloads list showing my-first-scratch (1).sb3 with Open file under it](../../assets/scratch/shots/browser-downloads-sb3.png)
 2. To check it worked, choose **File → Load from your computer** ![File menu](../../assets/scratch/icon-menu-file.png), go to **Downloads** (or your class folder), pick the newest **my-first-scratch** file and click **Open**. The newest is the one with the biggest number, e.g. **my-first-scratch (2).sb3**, at the top under **Today**. Your five scripts come back.
-   ![The Open window on Downloads, showing my-first-scratch (2).sb3, (1).sb3 and my-first-scratch.sb3 under Today](../../assets/scratch/shots/open-dialog-downloads-sb3.png)
+   ![Open window | The Open window on Downloads, showing my-first-scratch (2).sb3, (1).sb3 and my-first-scratch.sb3 under Today](../../assets/scratch/shots/open-dialog-downloads-sb3.png)
 
 > Save often. If the browser tab closes, anything you didn't save is gone.
 
@@ -210,8 +210,8 @@ say (Hello!) for 2 seconds
 
 Press **space** ![Key dropdown (space)](../../assets/scratch/icon-dropdown-key.png). The cat says Hello! in a speech bubble. Change the words to your own.
 
-![The Say hi script: when space key pressed, then say Hello! for 2 seconds](../../assets/scratch/shots/space-say-hello.png)
-![On the stage: the cat with a Hello! speech bubble](../../assets/scratch/shots/stage-cat-says-hello.png)
+![Say hi script | The Say hi script: when space key pressed, then say Hello! for 2 seconds](../../assets/scratch/shots/space-say-hello.png)
+![Cat says Hello! | On the stage: the cat with a Hello! speech bubble](../../assets/scratch/shots/stage-cat-says-hello.png)
 
 ## Troubleshooting
 

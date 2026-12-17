@@ -78,18 +78,18 @@ Slow far away | right: change x by (10 × size ÷ 100) · left: change x by (−
    - **Didn't finish or save Lesson 3?** Click [depth-world.sb3](../../assets/scratch/files/depth-world.sb3) to download a ready-made one with the cat and the crate. It goes to your **Downloads** folder. Then do this step with that file.
 2. Click the **Stage** pane, far right of the sprite pane. Click the **Backdrops** tab. A blank white backdrop opens in the paint editor. (Its name box still says **Costume**; that's normal.) The paler rectangle in the middle is the part that shows on the stage.
    - You don't need a new backdrop. If you clicked the round picture button under the Stage and got **backdrop2**, that's fine: paint on that one.
-   ![The Backdrops tab with a blank backdrop open in the paint editor. The paler rectangle in the middle is the stage. The name box here says backdrop2; yours may say backdrop1](../../assets/scratch/shots/backdrops-tab-blank.png)
+   ![Blank backdrop | The Backdrops tab with a blank backdrop open in the paint editor. The paler rectangle in the middle is the stage. The name box here says backdrop2; yours may say backdrop1](../../assets/scratch/shots/backdrops-tab-blank.png)
 3. Click the **Rectangle** ![Rectangle](../../assets/scratch/icon-paint-tool-rectangle.png) tool. Set **Fill** ![Fill](../../assets/scratch/icon-paint-fill-colour.png) to **Color** `56`, **Saturation** `42`, **Brightness** `96` (**#8FD3F5**) and no outline. Check the top of the paint editor: blue Fill, red line through Outline.
-   ![The Fill pop-up with Color 56, Saturation 42 and Brightness 96: sky blue](../../assets/scratch/shots/fill-sliders-sky-blue.png)
-   ![The Outline pop-up with the red-line swatch picked at the bottom left: no outline](../../assets/scratch/shots/outline-none.png)
-   ![Ready to draw: Fill is sky blue and Outline has the red line through it](../../assets/scratch/shots/fill-sky-outline-none-ready.png)
+   ![Sky blue Fill | The Fill pop-up with Color 56, Saturation 42 and Brightness 96: sky blue](../../assets/scratch/shots/fill-sliders-sky-blue.png)
+   ![No outline | The Outline pop-up with the red-line swatch picked at the bottom left: no outline](../../assets/scratch/shots/outline-none.png)
+   ![Ready to draw | Ready to draw: Fill is sky blue and Outline has the red line through it](../../assets/scratch/shots/fill-sky-outline-none-ready.png)
 4. Draw the sky: drag a light-blue rectangle across the whole top third of the stage area, from edge to edge.
-   @hint ![Just the sky: a light-blue rectangle across the top third. The blue box means it is still picked](../../assets/scratch/shots/backdrop-sky-drawn.png)
+   @hint ![Sky | Just the sky: a light-blue rectangle across the top third. The blue box means it is still picked](../../assets/scratch/shots/backdrop-sky-drawn.png)
 5. Click an empty spot so the sky isn't picked, set **Fill** ![Fill](../../assets/scratch/icon-paint-fill-colour.png) to **Color** `31`, **Saturation** `58`, **Brightness** `69` (**#5AB04A**), then draw a green rectangle that fills everything underneath. Let it go past the canvas edges so no white shows. The line where they meet is your horizon.
-   @hint ![Sky and grass: the green fills everything below the sky and goes a little past the edges](../../assets/scratch/shots/backdrop-sky-and-grass.png)
+   @hint ![Sky and grass | Sky and grass: the green fills everything below the sky and goes a little past the edges](../../assets/scratch/shots/backdrop-sky-and-grass.png)
 6. Give it a name. Click the name box at the top of the paint editor (beside **Costume**), type `Sky & Grass` and press **Enter**. The name under the small picture on the left changes too.
    - **Two backdrops in the list?** Click the blank one, then its trash can. The number under **Backdrops** on the right side of the screen counts how many you have, so it changes to 1.
-   ![The Backdrops tab with one backdrop, named Sky & Grass in the list and in the name box](../../assets/scratch/shots/backdrop-renamed-sky-and-grass.png)
+   ![Backdrop named | The Backdrops tab with one backdrop, named Sky & Grass in the list and in the name box](../../assets/scratch/shots/backdrop-renamed-sky-and-grass.png)
 
 - [ ] The stage shows sky on top and grass below, with no white gaps
 - [ ] The backdrop is named **Sky & Grass**
@@ -102,7 +102,7 @@ You already know this one. It's the four-arrow loop from [Lesson 1, Part 2C](../
 
 1. Click the **cat** (**Sprite1**) in the sprite pane, then the **Code** ![Code tab](../../assets/scratch/icon-tab-code.png) tab.
 2. Build the loop. Open the picture if you need a reminder.
-   ![The four-arrow loop from Lesson 1: change x by 10 and -10, change y by 10 and -10](../../assets/scratch/shots/game-loop-four-arrows-10.png)
+   ![Four-arrow loop | The four-arrow loop from Lesson 1: change x by 10 and -10, change y by 10 and -10](../../assets/scratch/shots/game-loop-four-arrows-10.png)
 3. Click the **green flag** ![Green flag](../../assets/scratch/icon-green-flag.png) and hold each arrow. The cat walks, but it can walk right up into the sky. You fix that in 2C.
 
 ### 2B · Start wherever you want
@@ -127,7 +127,7 @@ Add one **if** ![if < > then](../../assets/scratch/icon-block-if-then.png) block
 
 1. Build the if from the table. **( ) > ( )** ![( ) > (50)](../../assets/scratch/icon-block-greater-than.png) is in **Operators** ![Operators](../../assets/scratch/icon-cat-operators.png). **y position** ![y position](../../assets/scratch/icon-block-y-position.png) is at the bottom of Motion.
 2. Snap it right under the up-arrow if, still inside **forever** ![forever](../../assets/scratch/icon-block-forever.png). The down-arrow if moves down to make room.
-   ![The horizon stop, y position > 60, right under the up-arrow if](../../assets/scratch/shots/horizon-stop-under-up-arrow.png)
+   ![Horizon stop | The horizon stop, y position > 60, right under the up-arrow if](../../assets/scratch/shots/horizon-stop-under-up-arrow.png)
 3. Click the **green flag** ![Green flag](../../assets/scratch/icon-green-flag.png) and hold the up arrow. The cat stops at the horizon. If he stops too high or too low, change both `60`s and try again.
 
 The Code Hint shows only the up-arrow if and the new if under it.
@@ -153,7 +153,7 @@ if <(y position) > 60> then
 2. From **Operators** ![Operators](../../assets/scratch/icon-cat-operators.png), drag **( ) − ( )** into its white oval. Type `80` on the left.
 3. Drag **( ) / ( )** ![( ) / ( )](../../assets/scratch/icon-block-divide.png) into the right side of the minus. Drag **y position** ![y position](../../assets/scratch/icon-block-y-position.png) (Motion) into its left space and type `2` on the right.
 4. Click the green flag. Walk up: the cat shrinks into the distance. Walk down: it grows toward you.
-   ![The cat at the horizon: small and far away, beside the crate. The crate is still its full size; that changes in Part 4](../../assets/scratch/shots/cat-small-at-horizon.png)
+   ![Small cat at the horizon | The cat at the horizon: small and far away, beside the crate. The crate is still its full size; that changes in Part 4](../../assets/scratch/shots/cat-small-at-horizon.png)
 
 How the formula works:
 

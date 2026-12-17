@@ -155,7 +155,7 @@
         flush(); var res = list(lines, i, l.match(/^\s*/)[0].length); out += res.html; i = res.i; continue;
       }
       var img = l.match(/^!\[([^\]]*)\]\(([^)]+)\)\s*$/);
-      if (img) { flush(); out += '<details class="shot"><summary>Show screenshot</summary><img src="' + img[2] + '" alt="' + esc(img[1]) + '" loading="lazy"></details>'; i++; continue; }
+      if (img) { flush(); var il = shotLabel(img[1]); out += '<details class="shot"><summary>' + esc(il.l || 'Show screenshot') + '</summary><img src="' + img[2] + '" alt="' + esc(il.a) + '" loading="lazy"></details>'; i++; continue; }
       // @figure+ marks a picture that always shows (a "what you'll make" picture), even with Screenshots Off
       var fig = l.match(/^@figure(\+?)\s+(\S+)(?:\s+(.*))?$/);
       if (fig) { var keepPic = fig[1] === '+'; fig = [fig[0], fig[2], fig[3]]; }
@@ -169,6 +169,10 @@
     flush(); return out;
   }
 
+  // Dec 17, 2026 (Rory: "We could label it Sky and the other more clearly labelled"): a short label before " | " in the picture's
+  // words goes on its button: "![Sky | The sky drawn](sky.png)" makes a "Sky" button. With no label it still says Show screenshot.
+  function shotLabel(alt) { var k = (alt || '').indexOf(' | '); return k > 0 ? { l: alt.slice(0, k).trim(), a: alt.slice(k + 3).trim() } : { l: '', a: alt || '' }; }
+
   function list(lines, i, indent) {
     var ordered = /^\s*\d+\./.test(lines[i]), first = parseInt(lines[i], 10), html = ordered ? (first > 1 ? '<ol start="' + first + '">' : '<ol>') : '<ul>';
     while (i < lines.length) {
@@ -177,13 +181,13 @@
         if (l.trim() && l.match(/^\s*/)[0].length > indent) {
           // Dec 10, 2026 (Rory: "add graphics to help select flow ... have the hint closed and it opens with a Left Click ... labelled Hint"):
           // "   @hint ![Caption 1](a.png) > ![Caption 2](b.png)" under a step makes one closed Image Hint button (renamed from Hint, Rory, Dec 17, 2026) holding the pick-by-pick pictures, numbered, with arrows between.
-          if (/^@hint\s/.test(l.trim())) { var hp = [], hre = /!\[([^\]]*)\]\(([^)]+)\)/g, hm;
-            while ((hm = hre.exec(l)) !== null) hp.push('<figure class="hstep"><img src="' + hm[2] + '" alt="' + esc(hm[1]) + '" loading="lazy"><figcaption><b>' + (hp.length + 1) + '</b> ' + inline(hm[1]) + '</figcaption></figure>');
-            html = html.replace(/<\/li>$/, '') + '<details class="shot hint"><summary>Image Hint</summary><div class="hflow">' + hp.join('<span class="harrow" aria-hidden="true">➜</span>') + '</div></details></li>'; i++; continue; }
+          if (/^@hint\s/.test(l.trim())) { var hp = [], hlab = '', hre = /!\[([^\]]*)\]\(([^)]+)\)/g, hm;
+            while ((hm = hre.exec(l)) !== null) { var hl = shotLabel(hm[1]); if (!hp.length) hlab = hl.l; hm[1] = hl.a; hp.push('<figure class="hstep"><img src="' + hm[2] + '" alt="' + esc(hm[1]) + '" loading="lazy"><figcaption><b>' + (hp.length + 1) + '</b> ' + inline(hm[1]) + '</figcaption></figure>'); }
+            html = html.replace(/<\/li>$/, '') + '<details class="shot hint"><summary>Image Hint' + (hlab ? ': ' + esc(hlab) : '') + '</summary><div class="hflow">' + hp.join('<span class="harrow" aria-hidden="true">➜</span>') + '</div></details></li>'; i++; continue; }
           // A screenshot indented under a step sits right inside that step, as a small button (Rory, Dec 4, 2026).
           var sim = l.trim().match(/^!\[([^\]]*)\]\(([^)]+)\)$/) || l.trim().match(/^@figure\s+(\S+)\s*(.*)$/);
-          if (sim) { var ssrc = /^!/.test(l.trim()) ? sim[2] : sim[1], salt = /^!/.test(l.trim()) ? sim[1] : sim[2];
-            html = html.replace(/<\/li>$/, '') + '<details class="shot"><summary>Show screenshot</summary><img src="' + ssrc + '" alt="' + esc(salt) + '" loading="lazy">' + (/^@/.test(l.trim()) && salt ? '<p class="cap">' + inline(salt) + '</p>' : '') + '</details></li>'; i++; continue; }
+          if (sim) { var ssrc = /^!/.test(l.trim()) ? sim[2] : sim[1], salt = /^!/.test(l.trim()) ? sim[1] : sim[2], slab = shotLabel(salt); salt = slab.a;
+            html = html.replace(/<\/li>$/, '') + '<details class="shot"><summary>' + esc(slab.l || 'Show screenshot') + '</summary><img src="' + ssrc + '" alt="' + esc(salt) + '" loading="lazy">' + (/^@/.test(l.trim()) && salt ? '<p class="cap">' + inline(salt) + '</p>' : '') + '</details></li>'; i++; continue; }
           html = html.replace(/<\/li>$/, '') + ' ' + inline(l.trim()) + '</li>'; i++; continue; }
         break;
       }

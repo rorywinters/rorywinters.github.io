@@ -81,7 +81,7 @@ Sound | Stage plays a sound on each screen
 | `Game Over` | `GAME OVER` | **#E02020** (red) |
 
 1. Hover **Choose a Backdrop** ![Choose a Backdrop](../../assets/scratch/icon-choose-backdrop.png) and click **Paint** ![Paint](../../assets/scratch/icon-sprite-menu-paint.png). A blank backdrop opens.
-   ![The round picture button under the Stage pane with its buttons open and the mouse on Paint, second up from the bottom button](../../assets/scratch/shots/choose-backdrop-menu-paint.png)
+   ![Paint button | The round picture button under the Stage pane with its buttons open and the mouse on Paint, second up from the bottom button](../../assets/scratch/shots/choose-backdrop-menu-paint.png)
 2. Click the **Text** ![Text](../../assets/scratch/icon-paint-tool-text.png) tool, set **Fill** ![Fill](../../assets/scratch/icon-paint-fill-colour.png) to green, click near the middle and type `YOU WIN!`.
 3. Click the **Select** ![Select tool](../../assets/scratch/icon-paint-tool-select.png) tool and drag a corner handle to make the words big.
 4. In the name box above the canvas, name it `You Win`.

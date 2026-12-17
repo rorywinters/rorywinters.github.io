@@ -213,7 +213,7 @@ Z | 1 m
 ```
 
 4. Choose **Armature → Extrude** (Shortcut: E), press **Z**, type `1`, press **Enter**. Do this **four times** in all. Five bones now stand up the body, from the ground to the top.
-   ![The Armature menu in Edit Mode, with Extrude (E) near the top](../../assets/blender5.3/shots/armature-menu-edit-mode.png)
+   ![Armature menu | The Armature menu in Edit Mode, with Extrude (E) near the top](../../assets/blender5.3/shots/armature-menu-edit-mode.png)
 
 - [ ] Five 1 m bones stand end to end inside the body
 
@@ -237,7 +237,7 @@ Every bone gets a name, so you can tell them apart in the Outliner, the Item tab
 
 1. Click **Armature** in the Outliner and choose **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg). (Shortcut: Tab)
 2. In the **Armature data** tab ![Armature data tab](../../assets/blender5.3/icon-tab-armature-data.png), open **Viewport Display** and tick **Names**. Every bone now shows its name in the viewport.
-   ![Viewport Display with Names and In Front ticked (Shapes and Bone Colors stay ticked)](../../assets/blender5.3/shots/armature-viewport-display-names-in-front.png)
+   ![Names and In Front | Viewport Display with Names and In Front ticked (Shapes and Bone Colors stay ticked)](../../assets/blender5.3/shots/armature-viewport-display-names-in-front.png)
 3. Click the middle of the bottom body bone. Choose **Edit → Rename Active Item** (Shortcut: F2), type `Body1` and press **Enter**. Its name in the viewport changes to Body1.
 4. Do the same for the rest:
 
@@ -391,8 +391,8 @@ The dance you keyed only runs from frame 1 to 32. To keep it going for 96 frames
    - **Click it.** A big menu opens above it, with columns headed **General**, **Animation**, **Scripting** and **Data**. **Timeline** is highlighted in blue under Animation, because that's the editor you're in now.
    - Under **Animation**, click **Dope Sheet** ![Dope Sheet icon: diamonds](../../assets/blender5.3/icon-editor-dope-sheet.png), the first item, just above Timeline. The header changes: after the diamond button there's a **Dope Sheet** ![Dope Sheet icon: diamonds](../../assets/blender5.3/icon-editor-dope-sheet.png) menu, then **View**, **Select**, **Marker**, **Channel** and **Key**, and **Playback** moves down to its own strip. A row of diamonds shows one diamond for each frame you keyed.
    - **Can't see the diamonds?** The bones must still be selected in **Pose Mode** ![Pose Mode icon](../../assets/blender5.3/svg/icon-mode-pose.svg) in the 3D Viewport (step above). Hover over the Dope Sheet and choose **View → Frame All** (Shortcut: Home) to bring them into view.
-   ![The Editor Type menu opened from the Timeline: columns General, Animation (Dope Sheet, Timeline, Graph Editor, Drivers, Nonlinear Animation), Scripting and Data. Timeline is highlighted; Dope Sheet is just above it](../../assets/blender5.3/shots/editor-type-menu-timeline.png)
-   ![The Dope Sheet open at the bottom: its header shows the diamond Editor Type button, a Dope Sheet menu, then View, Select, Marker, Channel, Key. A row of diamonds sits at frames 1, 7, 13, 19 and 25](../../assets/blender5.3/shots/dope-sheet-open-piranha-keys.png)
+   ![Editor Type menu | The Editor Type menu opened from the Timeline: columns General, Animation (Dope Sheet, Timeline, Graph Editor, Drivers, Nonlinear Animation), Scripting and Data. Timeline is highlighted; Dope Sheet is just above it](../../assets/blender5.3/shots/editor-type-menu-timeline.png)
+   ![Dope Sheet open | The Dope Sheet open at the bottom: its header shows the diamond Editor Type button, a Dope Sheet menu, then View, Select, Marker, Channel, Key. A row of diamonds sits at frames 1, 7, 13, 19 and 25](../../assets/blender5.3/shots/dope-sheet-open-piranha-keys.png)
 4. With the mouse over the Dope Sheet, use the Dope Sheet's own **Select → All** (Shortcut: A), not the 3D Viewport's. Every diamond turns orange.
 5. **Copy forward:** choose **Key → Duplicate** (Shortcut: Shift+D). Move the mouse a little to the right, so you can see the copies slide, then type `31` and press **Enter**. A copy now sits from frame 32 to 63, and it is still selected. (31 is the length of one loop: frame 32 is the same pose as frame 1.)
 6. Do **Key → Duplicate**, move the mouse a little, type `31`, **Enter** 2 more times. The diamonds now run to frame 125.

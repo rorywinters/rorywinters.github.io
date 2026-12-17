@@ -30,6 +30,20 @@ for p in sorted((glob.glob('*/*/lesson.md') + glob.glob('*/lesson.md'))):
         elif seen_heading and block.startswith('**') and ' · ' in block and '(this lesson)' in block:
             problems.append(p + ': series list sits inside a ### section (move it above About this lesson)')
 
+# Dec 17, 2026 (rule 30): a step with two or more picture buttons needs a different label on each. Blender 5.2 is left alone (rule 11).
+for p in sorted((glob.glob('*/*/lesson.md') + glob.glob('*/lesson.md'))):
+    if p.startswith('blender/'): continue
+    L = open(p, encoding='utf-8').read().split('\n'); i = 0
+    while i < len(L):
+        k = i
+        while k < len(L) and re.match(r'^ +!\[', L[k]): k += 1
+        if k - i > 1:
+            labels = [x.split('![', 1)[1].split(']', 1)[0].partition(' | ') for x in L[i:k]]
+            names = [a.strip() if sep else '' for a, sep, b in labels]
+            if '' in names or len(set(names)) < len(names):
+                problems.append(p + ' line ' + str(i + 1) + ': picture buttons on one step need their own labels, e.g. ![Sky | words](file.png)')
+        i = max(k, i + 1)
+
 # Hand-built HTML lessons (no lesson.md): the first page must be folded by hand.
 for p in sorted(glob.glob('*/index.html') + glob.glob('*/*/index.html')):
     h = open(p, encoding='utf-8').read()

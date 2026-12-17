@@ -166,9 +166,9 @@ Missing your Piskel pictures, or starting here? Use these copies of the Part 1 p
 
 1. In the **Project Bar** on the right, click **Layout 1** ![Layout icon: a green window](../assets/construct3/icon-layout.png) under **Layouts**.
 2. In the **Properties Bar** on the left, click the **▶** arrow beside **Size**. It turns to **▼** and opens **Width** and **Height** under it. Type `1280` in **Width** and `720` in **Height**, pressing **Enter** after each. The edge of the layout now lines up with the dotted rectangle.
-   ![Where the panels are: the Properties Bar is the tall panel on the left](../assets/construct3/shots/panel-locations.png)
-   ![The Layout properties in the Properties Bar: Name, Event sheet, Size (open it with the ▶ arrow), Unbounded scrolling, Sampling, Projection](../assets/construct3/shots/layout-properties.png)
-   ![Size opened with its ▼ arrow: Width 1280 and Height 720 on their own rows](../assets/construct3/shots/layout-size-open-width-height.png)
+   ![Where the panels are | Where the panels are: the Properties Bar is the tall panel on the left](../assets/construct3/shots/panel-locations.png)
+   ![Layout properties | The Layout properties in the Properties Bar: Name, Event sheet, Size (open it with the ▶ arrow), Unbounded scrolling, Sampling, Projection](../assets/construct3/shots/layout-properties.png)
+   ![Size opened | Size opened with its ▼ arrow: Width 1280 and Height 720 on their own rows](../assets/construct3/shots/layout-size-open-width-height.png)
 
 > **Looks small?** The editor shows the layout zoomed out to fit (the zoom percentage is at the bottom of the layout view). Hold **Ctrl** and scroll to zoom. This only changes the view, not the game.
 
@@ -181,7 +181,7 @@ Missing your Piskel pictures, or starting here? Use these copies of the Part 1 p
 | Background color | Black |
 
 1. In the **Layers Bar** (bottom-right panel), click **Layer 0**.
-   ![The Layers Bar (bottom-right panel): Layer 0 with its visible tick box and lock](../assets/construct3/shots/layers-bar-layer0-locked.png)
+   ![Layers Bar | The Layers Bar (bottom-right panel): Layer 0 with its visible tick box and lock](../assets/construct3/shots/layers-bar-layer0-locked.png)
 2. In the **Properties Bar**, untick **Transparent** if it is ticked (leave **Initially visible** ticked, or the whole layer disappears), then click **Background color** and choose **black** (**#000000**; click the code to copy it). The layout turns black.
 
 - [ ] The project is called Pong
@@ -417,8 +417,8 @@ Action 1 of 5: add 1 to the computer's score.
    @hint ![Add action: double-click System (the blue gear)](../assets/construct3/shots/pong-action-pick-system.png) > ![Global & local variables: double-click Add to](../assets/construct3/shots/system-actions-pick-add-to.png)
 5. Double-click **Add to** (in the **Global & local variables** group).
 6. Set **Variable** to **ScoreRight**. In **Value** type `1`. Click **Done**. Event 5 now reads **Add 1 to ScoreRight**.
-   ![Parameters for System: Add to: Variable ScoreRight, Value 1](../assets/construct3/shots/pong-add-to-scoreright-1.png)
-   ![Event 5: Ball X < 0 on the left, System Add 1 to ScoreRight on the right](../assets/construct3/shots/pong-event5-add-1-to-scoreright.png)
+   ![Add 1 to ScoreRight | Parameters for System: Add to: Variable ScoreRight, Value 1](../assets/construct3/shots/pong-add-to-scoreright-1.png)
+   ![Event 5 so far | Event 5: Ball X < 0 on the left, System Add 1 to ScoreRight on the right](../assets/construct3/shots/pong-event5-add-1-to-scoreright.png)
 
 Action 2 of 5: show the new score.
 
@@ -439,8 +439,8 @@ Action 3 of 5: put the ball back in the centre.
 10. Grey **Add action** → double-click **Ball** → double-click **Set position** (in the **Size & Position** group).
    @hint ![Add action: double-click Ball (it looks blank, its picture is white)](../assets/construct3/shots/pong-action-pick-ball.png) > ![Size & Position: double-click Set position](../assets/construct3/shots/sprite-actions-pick-set-position.png)
 11. Type `640` in **X** and `360` in **Y**. Click **Done**.
-   ![Parameters for Ball: Set position: X 640, Y 360](../assets/construct3/shots/pong-set-position-640-360.png)
-   ![Event 5 with three actions: System Add 1 to ScoreRight, TextRight Set text to ScoreRight, Ball Set position to (640, 360)](../assets/construct3/shots/pong-event5-three-actions.png)
+   ![Position 640, 360 | Parameters for Ball: Set position: X 640, Y 360](../assets/construct3/shots/pong-set-position-640-360.png)
+   ![Event 5 finished | Event 5 with three actions: System Add 1 to ScoreRight, TextRight Set text to ScoreRight, Ball Set position to (640, 360)](../assets/construct3/shots/pong-event5-three-actions.png)
 
 Action 4 of 5: back to the starting speed.
 
@@ -465,16 +465,16 @@ Action 5 of 5: serve toward your opponent.
 17. Click **Add event** at the bottom of the sheet, below event 5. Double-click **Ball**, then double-click **Compare X** (in the **Size & Position** group).
    @hint ![Add condition: double-click Ball (the small square with a dot)](../assets/construct3/shots/pong-pick-ball.png) > ![Size & Position: double-click Compare X](../assets/construct3/shots/size-position-pick-compare-x.png)
 18. Set **Comparison** to **Greater than**. In the **X co-ordinate** box type `1280`. Click **Done**. Event 6 shows **Ball X > 1280**.
-   ![Parameters for Ball: Compare X, for event 6: Comparison Greater than and X co-ordinate 1280](../assets/construct3/shots/pong-compare-x-event6-greater-than-1280.png)
-   ![Event 6 so far: Ball X > 1280 on the left, the grey Add action text on the right](../assets/construct3/shots/pong-event6-condition-only.png)
+   ![Compare X | Parameters for Ball: Compare X, for event 6: Comparison Greater than and X co-ordinate 1280](../assets/construct3/shots/pong-compare-x-event6-greater-than-1280.png)
+   ![Event 6 condition | Event 6 so far: Ball X > 1280 on the left, the grey Add action text on the right](../assets/construct3/shots/pong-event6-condition-only.png)
 
 Action 1 of 5: add 1 to your score.
 
 19. On event 6, click the grey **Add action**. Double-click **System** ![System icon: a blue gear](../assets/construct3/icon-system.png), then double-click **Add to**.
    @hint ![Add action: double-click System (the blue gear)](../assets/construct3/shots/pong-action-pick-system.png) > ![Global & local variables: double-click Add to](../assets/construct3/shots/system-actions-pick-add-to.png)
 20. Set **Variable** to **ScoreLeft**. In **Value** type `1`. Click **Done**.
-   ![Parameters for System: Add to: Variable ScoreLeft, Value 1](../assets/construct3/shots/pong-add-to-scoreleft-1.png)
-   ![Event 6 so far: Ball X > 1280, then System Add 1 to ScoreLeft](../assets/construct3/shots/pong-event6-add-1-to-scoreleft.png)
+   ![Add 1 to ScoreLeft | Parameters for System: Add to: Variable ScoreLeft, Value 1](../assets/construct3/shots/pong-add-to-scoreleft-1.png)
+   ![Event 6 so far | Event 6 so far: Ball X > 1280, then System Add 1 to ScoreLeft](../assets/construct3/shots/pong-event6-add-1-to-scoreleft.png)
 
 Action 2 of 5: show the new score.
 
@@ -487,8 +487,8 @@ Action 3 of 5: put the ball back in the centre.
 
 23. Grey **Add action** → double-click **Ball** → double-click **Set position** (in the **Size & Position** group). Type `640` in **X** and `360` in **Y**. Click **Done**.
    @hint ![Add action: double-click Ball (it looks blank, its picture is white)](../assets/construct3/shots/pong-action-pick-ball.png) > ![Size & Position: double-click Set position](../assets/construct3/shots/sprite-actions-pick-set-position.png)
-   ![Parameters for Ball: Set position: X 640, Y 360](../assets/construct3/shots/pong-set-position-640-360.png)
-   ![Event 6 with three actions: Add 1 to ScoreLeft, Set text to ScoreLeft, Set position to (640, 360)](../assets/construct3/shots/pong-event6-three-actions.png)
+   ![Position 640, 360 | Parameters for Ball: Set position: X 640, Y 360](../assets/construct3/shots/pong-set-position-640-360.png)
+   ![Event 6 finished | Event 6 with three actions: Add 1 to ScoreLeft, Set text to ScoreLeft, Set position to (640, 360)](../assets/construct3/shots/pong-event6-three-actions.png)
 
 Action 4 of 5: back to the starting speed.
 

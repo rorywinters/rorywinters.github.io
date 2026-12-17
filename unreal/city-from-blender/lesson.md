@@ -115,8 +115,8 @@ Around the city there are lots of shapes that aren't touching it: rocks floating
 1. In **Object Mode** ![Object Mode icon](../../assets/blender5.3/svg/icon-object-mode.svg), zoom out (roll the mouse wheel) until you can see the rocks, the meteors and the satellite.
 2. Click one of the rocks. The whole city lights up orange with it, because the rock is part of the **Cube** object, just not touching the buildings.
 3. In the **Outliner** ![Outliner icon](../../assets/blender5.3/icon-editor-outliner.png) (top-right), double-click the name **Cube** beside the orange triangle ![Object icon: an orange triangle](../../assets/blender5.3/icon-object-mesh.png) (the object), not the green one ![Mesh data icon: a green triangle outline](../../assets/blender5.3/icon-data-mesh.png) under it (the mesh data). Type `City` and press **Enter**. The orange row now reads **City**; the green mesh data under it can stay called Cube. Unreal will use this name for the mesh.
-   ![The Cube row in the Outliner: a blue highlight, an orange triangle icon and the name Cube](../../assets/blender5.3/shots/outliner-object-row-cube.png)
-   ![After renaming: the orange object row reads City, with the green Cube mesh data under it](../../assets/blender5.3/shots/outliner-object-row-city.png)
+   ![Cube row | The Cube row in the Outliner: a blue highlight, an orange triangle icon and the name Cube](../../assets/blender5.3/shots/outliner-object-row-cube.png)
+   ![Renamed to City | After renaming: the orange object row reads City, with the green Cube mesh data under it](../../assets/blender5.3/shots/outliner-object-row-city.png)
 4. **File → Save As** and name it `CityJB.blend`, so it keeps J.B.'s initials. It is still his city.
 
 - [ ] The Outliner shows the object named City, and I've found the rocks, meteors and satellite
@@ -145,8 +145,8 @@ Everything else stays at its default. The bold values are the ones you change.
    - **Path Mode:** choose **Copy**. The small box icon beside it wakes up. Click it so it turns blue ![Embed Textures button: a blue box icon](../../assets/blender5.3/icon-fbx-embed-textures.png). That's **Embed Textures**: it packs the textures inside the FBX. (The blue icon beside **Batch Mode** is a different setting. Leave it as it is.)
    - **Object Types:** all six start highlighted in blue. Click **Mesh** once. Now only Mesh is blue, so the camera and lights stay behind.
    - **Apply Scalings:** choose **FBX Units Scale**. This is the setting Unreal expects for metres.
-   ![Path Mode Copy with the Embed Textures box turned blue](../../assets/blender5.3/shots/fbx-path-mode-copy-embed-on.png)
-   ![Object Types after one click on Mesh: only Mesh is blue, so the camera and lights are left out.](../../assets/blender5.3/shots/fbx-object-types-mesh-only.png)
+   ![Path Mode | Path Mode Copy with the Embed Textures box turned blue](../../assets/blender5.3/shots/fbx-path-mode-copy-embed-on.png)
+   ![Mesh only | Object Types after one click on Mesh: only Mesh is blue, so the camera and lights are left out.](../../assets/blender5.3/shots/fbx-object-types-mesh-only.png)
 5. In the name box at the bottom, type `cityJB.fbx`, save it somewhere you can find it (your Documents folder is fine), and click **Export FBX**.
    ![The finished FBX export settings: Path Mode Copy with Embed Textures blue, only Mesh highlighted, Apply Scalings FBX Units Scale, and cityJB.fbx in the name box](../../assets/blender5.3/shots/fbx-export-settings-final.png)
 
@@ -200,9 +200,9 @@ Unreal's **Import Content** window has lots of settings on tabs (General, Meshes
    ![The CityJB folder open and empty: 0 items](../../assets/unreal/shots/content-drawer-cityjb-empty.png)
 4. Click **Import** ![Import button: an arrow going into a tray](../../assets/unreal/icon-cd-import.png), choose `cityJB.fbx`, and click **Open**. The **Import Content** window opens.
 5. Check **Import Source** shows your `cityJB.fbx` and **Pipeline Stack Preset** says **Assets**. To find any one setting, type its name in the **Search** box: for example `combine` shows **Combine Static Meshes**, which should read **Do Not Combine Static Meshes**. That keeps separate Blender objects as separate meshes. J.B.'s city is one object, so it comes in as one mesh either way. Click the blue **Import** button ![Blue Import button](../../assets/unreal/icon-import-content-import.png) at the bottom right (not **Preview...** beside it).
-   ![The Import Content window: Import Source cityJB.fbx, Pipeline Stack Preset Assets, and the blue Import button at the bottom right](../../assets/unreal/shots/import-content-window.png)
-   ![Searching combine in the Import Content window: Static Meshes, Combine Static Meshes, Do Not Combine Static Meshes](../../assets/unreal/shots/import-search-combine.png)
-   ![The Static Meshes tab of the Import Content window: Import Static Meshes ticked, Combine Static Meshes set to Do Not Combine, LOD Group None, and closed Collision and Build sections](../../assets/unreal/shots/import-static-meshes-tab.png)
+   ![Import Content window | The Import Content window: Import Source cityJB.fbx, Pipeline Stack Preset Assets, and the blue Import button at the bottom right](../../assets/unreal/shots/import-content-window.png)
+   ![Search combine | Searching combine in the Import Content window: Static Meshes, Combine Static Meshes, Do Not Combine Static Meshes](../../assets/unreal/shots/import-search-combine.png)
+   ![Static Meshes tab | The Static Meshes tab of the Import Content window: Import Static Meshes ticked, Combine Static Meshes set to Do Not Combine, LOD Group None, and closed Collision and Build sections](../../assets/unreal/shots/import-static-meshes-tab.png)
 6. Wait for the progress bar at the bottom-right to finish. The CityJB folder fills with the city mesh.
 7. Click **Save All** ![Save All icon: a stack of floppy disks](../../assets/unreal/icon-cd-save-all.png) at the top of the Content Drawer (**File → Save All** ![Save All icon: a stack of floppy disks](../../assets/unreal/icon-file-save-all.png), Shortcut: Ctrl+Shift+S).
 
@@ -309,8 +309,8 @@ The streets are narrow in places. If you get stuck, jump onto a low rooftop and 
 
 1. Click the city and, in **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png), set its **Location** and **Scale** from the first table. The city grows to ten times its real size, clear of the arena.
 2. Click **Quick Add** ![Quick Add button: a grey cube with a green plus](../../assets/unreal/icon-quick-add.png) (main toolbar, the first button, left of the Blueprint, Cinematics and ▶ Play buttons) and choose **Shapes** ![Shapes icon](../../assets/unreal/icon-place-cat-shapes.png) **→ Cube**.
-   ![The main toolbar: Quick Add (grey cube with a green +) first, then the Blueprint and Cinematics buttons, then Play](../../assets/unreal/shots/main-toolbar-quick-add.png)
-   ![The Quick Add menu: Shapes highlighted, with Cube in the list beside it](../../assets/unreal/shots/quick-add-shapes-cube.png)
+   ![Quick Add button | The main toolbar: Quick Add (grey cube with a green +) first, then the Blueprint and Cinematics buttons, then Play](../../assets/unreal/shots/main-toolbar-quick-add.png)
+   ![Shapes, Cube | The Quick Add menu: Shapes highlighted, with Cube in the list beside it](../../assets/unreal/shots/quick-add-shapes-cube.png)
 3. In the **Outliner** ![Outliner icon: three lines like a list](../../assets/unreal/icon-outliner-tab.png), right-click the new cube, choose **Rename** (**Shortcut: F2**, the same as Blender) and call it `SafetyFloor`.
 4. In **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png), type its **Location** and **Scale** from the second table. It becomes a 1 km square sheet, 1 m thick, centred under the city.
 5. **Make the ramp.** Add one more cube (**Quick Add → Shapes → Cube**), rename it `Ramp` (right-click it in the **Outliner** ![Outliner icon: three lines like a list](../../assets/unreal/icon-outliner-tab.png) → **Rename**, **Shortcut: F2**), and in **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png) type its **Location**, **Rotation** and **Scale** from the table. It becomes a slab 30 m long and 8 m wide, tilted 14° so its low end rests on the orange floor and its high end reaches the street: the way back up from the safety floor.
@@ -376,8 +376,8 @@ In Unreal there's no real north, so this lesson calls the direction of the red *
 
 1. In the CityJB folder, right-click **M_Beacon** and choose **Create Material Instance** ![Material Instance icon](../../assets/unreal/icon-add-material-instance.png). Name it `MI_North`.
 2. Double-click **MI_North**. In its **Details** ![Details tab icon: a pencil on a page](../../assets/unreal/icon-details-tab.png), tick **Colour** under **Parameter Groups → Global Vector Parameter Values**, click the colour box, then in the **Hex sRGB** box type `E02020` (red; click the code to copy it) and press **Enter**, then **OK**. Click **Save** and close it. Unreal adds **FF** to the end (it shows E02020FF): that's normal, it means fully solid.
-   ![The Color Picker: Hex sRGB box reading E02020FF, the new red shown top right, OK and Cancel at the bottom](../../assets/unreal/shots/color-picker-hex-srgb-e02020.png)
-   ![MI_North's Details: Colour ticked under Global Vector Parameter Values with a red swatch, and Parent M_Beacon. Save Sibling and Save Child aren't needed](../../assets/unreal/shots/mi-north-details-colour.png)
+   ![Color Picker | The Color Picker: Hex sRGB box reading E02020FF, the new red shown top right, OK and Cancel at the bottom](../../assets/unreal/shots/color-picker-hex-srgb-e02020.png)
+   ![Details panel | MI_North's Details: Colour ticked under Global Vector Parameter Values with a red swatch, and Parent M_Beacon. Save Sibling and Save Child aren't needed](../../assets/unreal/shots/mi-north-details-colour.png)
 3. Do steps 1 and 2 four more times: each time right-click **M_Beacon** (not MI_North) → **Create Material Instance** ![Material Instance icon](../../assets/unreal/icon-add-material-instance.png), name it, open it, tick **Colour** and type its code in the **Hex sRGB** box: `MI_South` blue `2060FF`, `MI_East` green `20C040`, `MI_West` yellow `FFD400` and `MI_Goal` purple `9030E0` (click a code to copy it). The table at the top of Part 6 has them too.
    > **Note:** you could also right-click **MI_North** → **Duplicate** (**Shortcut: Ctrl+D**), rename the copy and change only its colour. Either way works: the copy is still an instance of M_Beacon, and **Colour** is already ticked.
 

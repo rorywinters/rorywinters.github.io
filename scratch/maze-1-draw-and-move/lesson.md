@@ -84,9 +84,9 @@ Speed | try 5 instead of 10 · keep all four the same
 | Path width | about two fingers wide, so the player has room |
 
 1. Click the **Stage** pane (bottom right). Then click the **Backdrops** tab at the top left. The paint editor opens with a blank white **backdrop1**. The paler rectangle in the middle is the part that shows on the stage.
-   ![The Backdrops tab with a blank backdrop open in the paint editor. The paler rectangle in the middle is the stage. The name box here says backdrop2; yours may say backdrop1](../../assets/scratch/shots/backdrops-tab-blank.png)
+   ![Blank backdrop | The Backdrops tab with a blank backdrop open in the paint editor. The paler rectangle in the middle is the stage. The name box here says backdrop2; yours may say backdrop1](../../assets/scratch/shots/backdrops-tab-blank.png)
 2. Click the **Rectangle** ![Rectangle](../../assets/scratch/icon-paint-tool-rectangle.png) tool. Click **Fill** ![Fill](../../assets/scratch/icon-paint-fill-colour.png) and slide **Color**, **Saturation** and **Brightness** to the numbers in the table (a strong blue). Set **Outline** ![Outline](../../assets/scratch/icon-paint-outline-colour.png) to none.
-   ![The Outline pop-up with the red-line swatch picked at the bottom left: no outline](../../assets/scratch/shots/outline-none.png)
+   ![No outline | The Outline pop-up with the red-line swatch picked at the bottom left: no outline](../../assets/scratch/shots/outline-none.png)
 3. Draw four long thin rectangles along the four edges of the canvas. This is the border, so the player can't leave.
 4. Draw 6 to 8 more walls inside to make a maze. Leave a path from the **bottom-left** corner to the **top-right** corner. Make some dead ends too.
 5. Keep every wall the **same blue**. Next lesson the player checks for that exact colour.
@@ -118,7 +118,7 @@ Speed | try 5 instead of 10 · keep all four the same
 | Sprite name | `Player` |
 
 1. Hover over **Choose a Sprite** ![Choose a Sprite](../../assets/scratch/icon-choose-sprite.png) and click **Paint** ![Paint](../../assets/scratch/icon-sprite-menu-paint.png). A new empty sprite opens in the **Costumes** ![Costumes tab](../../assets/scratch/icon-tab-costumes.png) tab.
-   ![The cat button under the stage with its column of buttons open and the mouse on Paint, the paintbrush, second up from the cat](../../assets/scratch/shots/choose-sprite-menu-paint.png)
+   ![Paint button | The cat button under the stage with its column of buttons open and the mouse on Paint, the paintbrush, second up from the cat](../../assets/scratch/shots/choose-sprite-menu-paint.png)
 2. Click the **Circle** ![Circle](../../assets/scratch/icon-paint-tool-circle.png) tool and set **Fill** ![Fill](../../assets/scratch/icon-paint-fill-colour.png) to yellow, **Outline** ![Outline](../../assets/scratch/icon-paint-outline-colour.png) to none.
 3. Hold **Shift** and drag a small circle right on the grey crosshair in the middle of the canvas. Drawing on the crosshair keeps the sprite's centre in the middle of the ball.
 4. In the sprite info under the stage, change the **Sprite** ![Sprite name](../../assets/scratch/icon-sprite-name.png) name box from **Sprite1** to `Player`.

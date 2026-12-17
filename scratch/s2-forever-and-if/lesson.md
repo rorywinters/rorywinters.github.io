@@ -89,7 +89,7 @@ Part 4 · Bounce or Screen Wrap
 | Game loop | **when green flag clicked** ![when green flag clicked](../../assets/scratch/icon-block-when-flag-clicked.png) → **go to x: (0) y: (0)** ![go to x: () y: ()](../../assets/scratch/icon-block-go-to-xy.png) → **forever** ![forever](../../assets/scratch/icon-block-forever.png) (Control) |
 
 1. Click **Control** ![Control](../../assets/scratch/icon-cat-control.png) (orange). Drag **forever** ![forever](../../assets/scratch/icon-block-forever.png) under **go to x: 0 y: 0** ![go to x: () y: ()](../../assets/scratch/icon-block-go-to-xy.png). It snaps on and opens like a C-shaped mouth.
-   ![The game loop so far: when green flag clicked, go to x: 0 y: 0, then an empty forever](../../assets/scratch/shots/flag-goto-forever.png)
+   ![Loop so far | The game loop so far: when green flag clicked, go to x: 0 y: 0, then an empty forever](../../assets/scratch/shots/flag-goto-forever.png)
 
 ### 2C · Four if blocks inside the loop
 
@@ -103,14 +103,14 @@ Part 4 · Bounce or Screen Wrap
 | 4 | **key (down arrow) pressed?** ![key (space) pressed?](../../assets/scratch/icon-block-key-pressed.png) | **change y by** ![change y by (10)](../../assets/scratch/icon-block-change-y.png) `-5` |
 
 1. Drag **if < > then** ![if < > then](../../assets/scratch/icon-block-if-then.png) (Control) inside the **forever** ![forever](../../assets/scratch/icon-block-forever.png) mouth.
-   ![An empty if < > then inside the forever loop, under when green flag clicked and go to x: 0 y: 0](../../assets/scratch/shots/forever-with-empty-if.png)
+   ![Empty if | An empty if < > then inside the forever loop, under when green flag clicked and go to x: 0 y: 0](../../assets/scratch/shots/forever-with-empty-if.png)
 2. Click **Sensing** ![Sensing](../../assets/scratch/icon-cat-sensing.png) (light blue). Drag **key (space) pressed?** ![key (space) pressed?](../../assets/scratch/icon-block-key-pressed.png) into the pointed hole of the **if** ![if < > then](../../assets/scratch/icon-block-if-then.png). The hole fits only pointed blocks. Change **space** ![Key dropdown (space), Sensing](../../assets/scratch/icon-dropdown-key-sensing.png) to **right arrow**.
-   ![The blue key list open under key (right arrow) pressed?, with right arrow ticked](../../assets/scratch/shots/key-dropdown-open-sensing-right-arrow.png)
-   ![The if now holds key (right arrow) pressed?, inside the forever loop](../../assets/scratch/shots/if-key-right-arrow.png)
+   ![Key list | The blue key list open under key (right arrow) pressed?, with right arrow ticked](../../assets/scratch/shots/key-dropdown-open-sensing-right-arrow.png)
+   ![If with its key | The if now holds key (right arrow) pressed?, inside the forever loop](../../assets/scratch/shots/if-key-right-arrow.png)
 3. Drag **change x by (10)** ![change x by (10)](../../assets/scratch/icon-block-change-x.png) inside the **if** ![if < > then](../../assets/scratch/icon-block-if-then.png) and type `5`.
-   ![change x by 5 inside the if key (right arrow) pressed? then](../../assets/scratch/shots/if-right-arrow-change-x-5.png)
+   ![First if | change x by 5 inside the if key (right arrow) pressed? then](../../assets/scratch/shots/if-right-arrow-change-x-5.png)
 4. Right-click the **if** ![if < > then](../../assets/scratch/icon-block-if-then.png) block and choose **duplicate**. Drop the copy under the first **if** ![if < > then](../../assets/scratch/icon-block-if-then.png), still inside **forever** ![forever](../../assets/scratch/icon-block-forever.png). Do this until you have four. Change each one to match the table. For **up arrow** and **down arrow**, drag **change x by** ![change x by (10)](../../assets/scratch/icon-block-change-x.png) back into the palette (that deletes it) and snap **change y by** ![change y by (10)](../../assets/scratch/icon-block-change-y.png) in its place.
-   ![The finished game loop: four ifs for right, left, up and down arrow, with change x by 5, change x by -5, change y by 5 and change y by -5](../../assets/scratch/shots/game-loop-four-ifs.png)
+   ![Finished loop | The finished game loop: four ifs for right, left, up and down arrow, with change x by 5, change x by -5, change y by 5 and change y by -5](../../assets/scratch/shots/game-loop-four-ifs.png)
 5. Click the **green flag** ![Green flag](../../assets/scratch/icon-green-flag.png), then hold the arrow keys. The cat glides with no pause. Hold two keys to go diagonally.
 
 **Technical note: how fast is the loop?** Scratch redraws the stage about 30 times a second, and a **forever** ![forever](../../assets/scratch/icon-block-forever.png) loop like this goes round once each time, about a thirtieth of a second per trip. Holding an arrow moves the cat 5 steps 30 times a second, about 150 steps a second, so it crosses the 480-step stage in about 3 seconds. Real games call each trip round the loop a **frame**, and 30 trips a second is **30 frames per second (fps)**.
@@ -148,10 +148,10 @@ Optional. Many computer games move with **W A S D** instead of the arrows. Happy
 | Down | down arrow | **s** | **change y by** ![change y by (10)](../../assets/scratch/icon-block-change-y.png) `-10` |
 
 1. In the first **if** ![if < > then](../../assets/scratch/icon-block-if-then.png), click the small arrow beside **right arrow** in the **key (right arrow) pressed?** ![key (space) pressed?](../../assets/scratch/icon-block-key-pressed.png) block. Scroll down the list and choose **d**. The letters start under **any**, in order, so **s** and **w** are farther down.
-   ![The key list scrolled down: right arrow, left arrow, any, a, b, c, and d with a tick beside it](../../assets/scratch/shots/key-dropdown-scrolled-d.png)
+   ![Key list | The key list scrolled down: right arrow, left arrow, any, a, b, c, and d with a tick beside it](../../assets/scratch/shots/key-dropdown-scrolled-d.png)
 2. Click in the white oval of the **change x by** ![change x by (10)](../../assets/scratch/icon-block-change-x.png) block inside it and type `10`.
 3. Do the same for the other three ifs, using the table.
-   ![The finished W A S D game loop: four ifs for d, a, w and s, with change x by 10, change x by -10, change y by 10 and change y by -10](../../assets/scratch/shots/game-loop-wasd.png)
+   ![W A S D loop | The finished W A S D game loop: four ifs for d, a, w and s, with change x by 10, change x by -10, change y by 10 and change y by -10](../../assets/scratch/shots/game-loop-wasd.png)
 4. Click the **green flag** ![Green flag](../../assets/scratch/icon-green-flag.png) and hold **W**, **A**, **S** or **D**. The cat moves twice as fast as before, because each step is 10 instead of 5. For the old speed, type `5` and `-5` instead.
 
 **Going on to Part 3 with W A S D?** Where a step says right arrow, use your **d** if. Left arrow is **a**, up arrow is **w** and down arrow is **s**.
@@ -192,7 +192,7 @@ Each edge check goes right under the arrow that walks the cat toward that edge, 
 3. Click **Motion** ![Motion](../../assets/scratch/icon-cat-motion.png). Scroll to the bottom of the palette and drag the round **x position** ![x position](../../assets/scratch/icon-block-x-position.png) block into the left space of **>**. Type `220` in the right space.
 4. Inside the if, put **set x to** ![set x to (0)](../../assets/scratch/icon-block-set-x.png) and type `220`.
 5. Drag this if into the forever loop, right under the **if key (right arrow) pressed?** block, until a grey shadow shows there, then let go. The left-arrow if moves down to make room.
-   ![The right-edge if sits right under the right-arrow if, with change x by 5, set x to 220, and the left-arrow if below](../../assets/scratch/shots/game-loop-right-edge-under-right-arrow.png)
+   ![Right edge | The right-edge if sits right under the right-arrow if, with change x by 5, set x to 220, and the left-arrow if below](../../assets/scratch/shots/game-loop-right-edge-under-right-arrow.png)
 6. Right-click it and choose **duplicate**. Change it to the left edge: **( ) < ( )** ![( ) < (50)](../../assets/scratch/icon-block-less-than.png), `-220` and **set x to** ![set x to (0)](../../assets/scratch/icon-block-set-x.png) `-220`. Drop it right under the **if key (left arrow) pressed?** block.
 7. Click the green flag and hold the right arrow, then the left arrow. The cat stops at each edge instead of walking off.
 
@@ -264,7 +264,7 @@ Change the number in each **set** block so the cat is pushed back a few steps wh
 1. Click in each **set** block's white oval and type the new number from the table.
 2. Click the green flag ![Green flag](../../assets/scratch/icon-green-flag.png). Tap an arrow key into a wall. The cat jumps back, like it bounced off.
 3. Now hold the arrow key against the wall. The cat shudders: it walks past the edge, jumps back, and walks past again. Games usually use the stop version for walls, and save bounces for things like a ball hitting a paddle.
-   ![The bounce version: set x to 200 and -200, set y to 150 and -150 inside the edge ifs](../../assets/scratch/shots/game-loop-bounce-all-edges.png)
+   ![Bounce numbers | The bounce version: set x to 200 and -200, set y to 150 and -150 inside the edge ifs](../../assets/scratch/shots/game-loop-bounce-all-edges.png)
 
 ```scratch
 @shot ../../assets/scratch/shots/game-loop-bounce-all-edges.png

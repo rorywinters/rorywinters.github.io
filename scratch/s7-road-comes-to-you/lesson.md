@@ -68,7 +68,7 @@ Side posts | Duplicate Stripe → rename Stripe2 to Post · x = (70 − y) × 1.
    - Right-click the cat's **tile** in the **sprite pane** (below the stage, on the right), not the cat on the stage. Right-clicking the stage only opens your browser's menu (Save image as, Copy image).
    - Choose **delete**. (The purple trash can ![Delete sprite](../../assets/scratch/icon-delete-sprite.png) on the tile's corner does the same.)
    - Scratch asks **Are you sure you want to delete this sprite?** Click the button that says yes.
-   ![Right-click menu on the cat's tile in the sprite pane: duplicate, export, delete, with the purple trash can on the tile's corner](../../assets/scratch/shots/sprite-tile-right-click-menu.png)
+   ![Delete the cat | Right-click menu on the cat's tile in the sprite pane: duplicate, export, delete, with the purple trash can on the tile's corner](../../assets/scratch/shots/sprite-tile-right-click-menu.png)
 
 ### 1B · Paint the road
 
@@ -83,11 +83,11 @@ Set the three sliders in Scratch's colour box to the numbers in the table. The l
 1. Click the **Stage** pane, then **Backdrops**. Paint the sky and grass the same way as [Lesson 4](../s5-far-looks-small/#part1).
    - **Before every colour change, click an empty spot on the canvas with Select** ![Select tool](../../assets/scratch/icon-paint-tool-select.png) so nothing is selected. If a shape is still selected, the new colour goes onto that shape. That is how a sky turns green by accident.
    - The colour box covers the tool buttons. Click an empty spot on the canvas to close it, then pick your tool.
-   ![The Fill pop-up with Color 56, Saturation 42 and Brightness 96: sky blue](../../assets/scratch/shots/fill-sliders-sky-blue.png)
-   ![The finished backdrop: light-blue sky across the top third, green grass below, going a little past the edges of the stage area](../../assets/scratch/shots/backdrop-sky-and-grass.png)
+   ![Sky blue Fill | The Fill pop-up with Color 56, Saturation 42 and Brightness 96: sky blue](../../assets/scratch/shots/fill-sliders-sky-blue.png)
+   ![Sky and grass | The finished backdrop: light-blue sky across the top third, green grass below, going a little past the edges of the stage area](../../assets/scratch/shots/backdrop-sky-and-grass.png)
 2. Click an empty spot, set **Fill** ![Fill colour](../../assets/scratch/icon-paint-fill-colour.png) to the road sliders, and draw a dark grey rectangle from the horizon to the bottom, as wide as the whole canvas. The grey covers all the grass for now. Make it edge to edge: in Lesson 7, a car and three lanes of barrels drive on this road.
 3. With **Reshape** ![Reshape tool](../../assets/scratch/icon-paint-tool-reshape.png), drag its **top-left** corner right and its **top-right** corner left until they almost meet in the middle of the horizon. The road now narrows into the distance like a real road. **Check:** the point is in the middle of the screen, and the bottom goes from edge to edge.
-   @hint ![1, a grey rectangle edge to edge over the grass. 2, Reshape: drag both top corners to the middle of the horizon. 3, done: wide at the bottom, a point in the middle](../../assets/scratch/shots/road-reshape-steps.png)
+   @hint ![Road | 1, a grey rectangle edge to edge over the grass. 2, Reshape: drag both top corners to the middle of the horizon. 3, done: wide at the bottom, a point in the middle](../../assets/scratch/shots/road-reshape-steps.png)
    - **Corners hard to grab?** Click **Zoom in** ![Zoom in](../../assets/scratch/icon-paint-zoom-in.png) at the bottom right. (**Shortcut:** hold **Ctrl** and roll the **center mouse wheel** to zoom in and out.)
 
 - [ ] The backdrop shows a grey road shrinking to a point on the horizon
@@ -97,18 +97,18 @@ Set the three sliders in Scratch's colour box to the numbers in the table. The l
 **What this is for:** a real road has white dashes down the middle. You draw **one small white dash**. In Part 3, Scratch makes lots of copies of it. In Part 4, the copies rush toward you, and it looks like you're driving.
 
 1. Make a new sprite. Hover **Choose a Sprite** ![Choose a Sprite](../../assets/scratch/icon-choose-sprite.png) (under the stage, bottom right) and click **Paint** ![Paint](../../assets/scratch/icon-sprite-menu-paint.png).
-   ![The cat button under the stage with its column of buttons open and the mouse on Paint, the paintbrush, second up from the cat](../../assets/scratch/shots/choose-sprite-menu-paint.png)
+   ![Paint button | The cat button under the stage with its column of buttons open and the mouse on Paint, the paintbrush, second up from the cat](../../assets/scratch/shots/choose-sprite-menu-paint.png)
 2. In the sprite pane, change the name to `Stripe` and press **Enter**.
 3. Find the small grey **+** in the middle of the canvas. Click **Zoom in** ![Zoom in](../../assets/scratch/icon-paint-zoom-in.png) (bottom right) three or four times to make it bigger. (**Shortcut:** hold **Ctrl** and roll the **center mouse wheel** to zoom in and out.)
 4. Click the **Rectangle** ![Rectangle](../../assets/scratch/icon-paint-tool-rectangle.png) tool. Set **Fill** ![Fill colour](../../assets/scratch/icon-paint-fill-colour.png) to white: **Saturation** `0`, **Brightness** `100` (**#FFFFFF**). **Color** can be any number, because it makes no difference when Saturation is 0. Set **Outline** ![Outline colour](../../assets/scratch/icon-paint-outline-colour.png) to none.
-   ![The Fill pop-up set to white: Saturation 0 and Brightness 100, with Outline set to none beside it](../../assets/scratch/shots/fill-sliders-white.png)
-   ![The Outline pop-up with the red-line swatch picked at the bottom left: no outline](../../assets/scratch/shots/outline-none.png)
+   ![White Fill | The Fill pop-up set to white: Saturation 0 and Brightness 100, with Outline set to none beside it](../../assets/scratch/shots/fill-sliders-white.png)
+   ![No outline | The Outline pop-up with the red-line swatch picked at the bottom left: no outline](../../assets/scratch/shots/outline-none.png)
 5. Draw a skinny, upright rectangle over the grey **+**, so the **+** is in its middle. Make it **3 times as tall as it is wide**. You can count the squares on the canvas, for example 6 across and 18 up. White is hard to see here, but a blue box shows you where it is.
-   @hint ![1, zoom in on the grey +, the middle of the canvas. 2, draw one white dash, about 10 wide and 30 tall, with the + in its middle. On the right, what it turns into: copies rushing down the road](../../assets/scratch/shots/stripe-draw-steps.png)
-   ![The dash drawn: a white upright rectangle in a blue box, 6 squares wide and 18 squares tall](../../assets/scratch/shots/stripe-drawn-six-by-eighteen.png)
+   @hint ![Stripe | 1, zoom in on the grey +, the middle of the canvas. 2, draw one white dash, about 10 wide and 30 tall, with the + in its middle. On the right, what it turns into: copies rushing down the road](../../assets/scratch/shots/stripe-draw-steps.png)
+   ![Stripe drawn | The dash drawn: a white upright rectangle in a blue box, 6 squares wide and 18 squares tall](../../assets/scratch/shots/stripe-drawn-six-by-eighteen.png)
 6. Check its size. The small numbers under its picture on the left say the width and height. Aim for about **10 x 30**. Close is fine. To change it, click **Select** ![Select tool](../../assets/scratch/icon-paint-tool-select.png) and drag one of the blue dots.
 7. Optional: make it look like it's lying on the road. Click **Reshape** ![Reshape tool](../../assets/scratch/icon-paint-tool-reshape.png), then click the dash. Drag the **top-left** corner one square right and the **top-right** corner one square left. Now the top is narrower than the bottom.
-   ![The dash after Reshape: 4 squares wide at the top, 6 squares wide at the bottom, the same on both sides](../../assets/scratch/shots/stripe-narrow-top.png)
+   ![Narrow top | The dash after Reshape: 4 squares wide at the top, 6 squares wide at the bottom, the same on both sides](../../assets/scratch/shots/stripe-narrow-top.png)
 
 - [ ] A sprite called **Stripe** is in the sprite pane
 - [ ] It's one small white dash, about 10 x 30, with the grey **+** in its middle
@@ -180,7 +180,7 @@ Leave the `70` in **change y by** alone. It has to be bigger than your **go to y
 
 For example, these numbers fit a road with a lower top, a little left of the middle:
 
-![The clone script fitted to a different road: go to x -10 y 40, repeat until y position is less than -140, and set size to 30 minus y position](../../assets/scratch/shots/stripe-clone-fitted-to-road.png)
+![Script for a different road | The clone script fitted to a different road: go to x -10 y 40, repeat until y position is less than -140, and set size to 30 minus y position](../../assets/scratch/shots/stripe-clone-fitted-to-road.png)
 
 Why it speeds up: **y − 70** is a small number near the horizon and a big one near you, so each clone moves farther every frame as it comes closer. Size works the same way.
 
@@ -199,7 +199,7 @@ Why it speeds up: **y − 70** is a small number near the horizon and a big one 
 Optional. Roadside posts:
 
 1. Right-click **Stripe** → **duplicate**. Scratch names the copy **Stripe2**. Rename it `Post` in the sprite name box.
-   ![The right-click menu on the stripe's tile in the sprite pane: duplicate, export, delete](../../assets/scratch/shots/stripe-tile-duplicate-menu.png)
+   ![Duplicate menu | The right-click menu on the stripe's tile in the sprite pane: duplicate, export, delete](../../assets/scratch/shots/stripe-tile-duplicate-menu.png)
 2. In Post's clone script, drag **set x to** ![set x to (0)](../../assets/scratch/icon-block-set-x.png) (Motion) inside the loop, under **set size to** ![set size to (100) %](../../assets/scratch/icon-block-set-size.png).
 3. Build its inside from the outside in: drop **( ) × ( )** ![( ) * ( )](../../assets/scratch/icon-block-multiply.png) in and type `1.2` on its right. Drop **( ) − ( )** ![( ) − ( )](../../assets/scratch/icon-block-subtract.png) into its left space and type `70` on the minus's left. Last, drag **y position** ![y position](../../assets/scratch/icon-block-y-position.png) into the minus's right.
 4. Click the green flag. Posts slide out to the right edge of the road as they come. (A second copy with `-1.2` gives the left side.)
@@ -224,7 +224,7 @@ delete this clone
 
 For example, this script fits a road with a wide top. Its posts start at x 60, beside the road:
 
-![Post's clone script for a road with a wide top: go to x 0 y 40, repeat until y position is less than -140, change y by y position minus 70 divided by 24, set size to 30 minus y position, set x to 140 minus y position times 0.6](../../assets/scratch/shots/post-clone-script-wide-road-top.png)
+![Wide road script | Post's clone script for a road with a wide top: go to x 0 y 40, repeat until y position is less than -140, change y by y position minus 70 divided by 24, set size to 30 minus y position, set x to 140 minus y position times 0.6](../../assets/scratch/shots/post-clone-script-wide-road-top.png)
 
 Keep the number after the **/** in **change y by** the same in **Stripe** and **Post**, so the stripes and posts move at the same speed.
 

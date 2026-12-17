@@ -141,8 +141,8 @@ Colour | Hide bones · Spider · Material New · Spider Body 3B2A1E · Red Mark 
 
 1. Choose **Add → Armature** ![Armature icon](../../assets/blender5.3/svg/icon-add-armature.svg). (Shortcut: Shift+A) One bone stands straight up from the middle of the spider.
 2. In the **Armature data** tab ![Armature data tab](../../assets/blender5.3/icon-tab-armature-data.png), open **Viewport Display** and tick **In Front** ![In Front ticked](../../assets/blender5.3/icon-in-front-ticked.png), so you can see the bones through the spider. Tick **Names** too: every bone will show its name.
-   ![Where the Armature data tab is: the green running figure near the bottom of the Properties tabs, just above the green Bone tab](../../assets/blender5.3/shots/armature-data-tab-where.png)
-   ![Viewport Display with Names and In Front ticked (Shapes and Bone Colors stay ticked)](../../assets/blender5.3/shots/armature-viewport-display-names-in-front.png)
+   ![Armature data tab | Where the Armature data tab is: the green running figure near the bottom of the Properties tabs, just above the green Bone tab](../../assets/blender5.3/shots/armature-data-tab-where.png)
+   ![Names and In Front | Viewport Display with Names and In Front ticked (Shapes and Bone Colors stay ticked)](../../assets/blender5.3/shots/armature-viewport-display-names-in-front.png)
 3. Choose **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg). (Shortcut: Tab) Choose **Select → All** (Shortcut: A) so the whole bone is selected.
 4. Open the Sidebar with **View → Sidebar** (Shortcut: N). It slides out on the right side of the 3D Viewport. Click its **Item** tab ![Item tab](../../assets/blender5.3/icon-sidebar-item-tab-flat.png), then set **Head** and **Tail**. The bone now lies flat along the middle of the spider, from the eyes to the abdomen.
 
@@ -213,7 +213,7 @@ Z | 0.9 m
 
 1. **Select the tail:** click the **tail** of Leg1.L (the small ball at the knee). Only the ball lights up.
 2. **E (Extrude):** choose **Armature → Extrude**. (Shortcut: E) A new bone grows out of the knee and follows the mouse.
-   ![The Armature menu in Edit Mode: Transform, Mirror, Snap, Bone Roll, Extrude (E), Extrude to Cursor, Duplicate, Fill Between Joints, Split, Separate Bones, Subdivide, Switch Direction, Symmetrize, Names, Parent, Bone Settings, Delete](../../assets/blender5.3/shots/armature-menu-edit-mode.png)
+   ![Armature menu | The Armature menu in Edit Mode: Transform, Mirror, Snap, Bone Roll, Extrude (E), Extrude to Cursor, Duplicate, Fill Between Joints, Split, Separate Bones, Subdivide, Switch Direction, Symmetrize, Names, Parent, Bone Settings, Delete](../../assets/blender5.3/shots/armature-menu-edit-mode.png)
 3. **Rough place tail:** move the mouse a little, anywhere, and click. The new bone stays where you clicked. Its exact spot doesn't matter: you type it next.
 4. **Select bone:** click the middle of the new lower bone (not one of the balls at its ends), so the whole bone lights up.
 5. **Adjust tail:** in the Item tab ![Item tab](../../assets/blender5.3/icon-sidebar-item-tab-flat.png), set only its **Tail**. The bone jumps to run from the knee down to the front-left foot.
@@ -379,8 +379,8 @@ Z | 0 m
 
 1. Still in **Edit Mode** ![Edit Mode icon](../../assets/blender5.3/svg/icon-mode-edit.svg), choose **Select → All**. (Shortcut: A)
 2. Choose **Armature → Symmetrize**. Eight new bones appear in the right legs, named **Leg1.R**, **Shin1.R** and so on. Body stays as it is, because it sits in the middle.
-   ![The Armature menu in Edit Mode: Transform, Mirror, Snap, Bone Roll, Extrude (E), Extrude to Cursor, Duplicate, Fill Between Joints, Split, Separate Bones, Subdivide, Switch Direction, Symmetrize, Names, Parent, Bone Settings, Delete](../../assets/blender5.3/shots/armature-menu-edit-mode.png)
-   ![Done: eight new bones in the right legs, Leg1.R to Leg4.R and Shin1.R to Shin4.R, still selected (orange) after Symmetrize](../../assets/blender5.3/shots/spider-symmetrize-right-legs.png)
+   ![Armature menu | The Armature menu in Edit Mode: Transform, Mirror, Snap, Bone Roll, Extrude (E), Extrude to Cursor, Duplicate, Fill Between Joints, Split, Separate Bones, Subdivide, Switch Direction, Symmetrize, Names, Parent, Bone Settings, Delete](../../assets/blender5.3/shots/armature-menu-edit-mode.png)
+   ![Right legs done | Done: eight new bones in the right legs, Leg1.R to Leg4.R and Shin1.R to Shin4.R, still selected (orange) after Symmetrize](../../assets/blender5.3/shots/spider-symmetrize-right-legs.png)
 ### 4B · Fix the twist in the bones
 
 When you typed each bone's Head and Tail, Blender picked a twist (**roll**) for it on its own, and Symmetrize mirrored those twists. Some legs ended up twisted differently from others, so later **Rotation X** would lift one leg but swing another forward or back. Fix it now, while you can watch it happen.
@@ -483,8 +483,8 @@ The walk you keyed only runs from frame 1 to 25. To walk across 96 frames, first
    - **Click it.** A big menu opens above it, with columns headed **General**, **Animation**, **Scripting** and **Data**. **Timeline** is highlighted in blue under Animation, because that's the editor you're in now.
    - Under **Animation**, click **Dope Sheet** ![Dope Sheet icon: diamonds](../../assets/blender5.3/icon-editor-dope-sheet.png), the first item, just above Timeline. The header changes: after the diamond button there's a **Dope Sheet** menu, then **View**, **Select**, **Marker**, **Channel** and **Key**, and **Playback** moves down to its own strip. A row of diamonds shows one diamond for each frame you keyed.
    - **Can't see the diamonds?** The bones must still be selected in **Pose Mode** in the 3D Viewport (step above). Hover over the Dope Sheet and choose **View → Frame All** (Shortcut: Home) to bring them into view.
-   ![The Editor Type menu opened from the Timeline: columns General, Animation (Dope Sheet, Timeline, Graph Editor, Drivers, Nonlinear Animation), Scripting and Data. Timeline is highlighted; Dope Sheet is just above it](../../assets/blender5.3/shots/editor-type-menu-timeline.png)
-   ![The Dope Sheet open at the bottom: its header shows the diamond Editor Type button, a Dope Sheet menu, then View, Select, Marker, Channel, Key. A row of diamonds sits at frames 1, 7, 13, 19 and 25](../../assets/blender5.3/shots/dope-sheet-open-piranha-keys.png)
+   ![Editor Type menu | The Editor Type menu opened from the Timeline: columns General, Animation (Dope Sheet, Timeline, Graph Editor, Drivers, Nonlinear Animation), Scripting and Data. Timeline is highlighted; Dope Sheet is just above it](../../assets/blender5.3/shots/editor-type-menu-timeline.png)
+   ![Dope Sheet open | The Dope Sheet open at the bottom: its header shows the diamond Editor Type button, a Dope Sheet menu, then View, Select, Marker, Channel, Key. A row of diamonds sits at frames 1, 7, 13, 19 and 25](../../assets/blender5.3/shots/dope-sheet-open-piranha-keys.png)
 5. With the mouse over the Dope Sheet, use the Dope Sheet's own **Select → All** (Shortcut: A), not the 3D Viewport's. Every diamond turns orange. (Dragging a box around them works too.)
 6. **Copy forward:** choose **Key → Duplicate** (Shortcut: Shift+D). Move the mouse a little to the right, so you can see the copies slide, then type `24` and press **Enter**. No X is needed: in the Dope Sheet keys only move sideways. A copy of the walk now sits from frame 25 to 49, and it is still selected.
 7. Do **Key → Duplicate**, move the mouse a little, type `24`, **Enter** two more times. The diamonds now run all the way to frame 97.

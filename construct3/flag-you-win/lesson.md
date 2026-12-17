@@ -148,12 +148,12 @@ A new layout is like a new screen. When you add it, Construct offers to add an e
 | Layer 0 · Background color | 135, 206, 235 (sky blue) |
 
 1. Click **Win** in the Project Bar. In the Properties Bar, set **Size** to **1280, 720** (open it with the **▶** arrow).
-   ![The Layout properties in the Properties Bar: Name, Event sheet, Size (open it with the ▶ arrow), Unbounded scrolling, Sampling, Projection](../../assets/construct3/shots/layout-properties.png)
-   ![Size opened with its ▼ arrow: Width 1280 and Height 720 on their own rows](../../assets/construct3/shots/layout-size-open-width-height.png)
+   ![Layout properties | The Layout properties in the Properties Bar: Name, Event sheet, Size (open it with the ▶ arrow), Unbounded scrolling, Sampling, Projection](../../assets/construct3/shots/layout-properties.png)
+   ![Size opened | Size opened with its ▼ arrow: Width 1280 and Height 720 on their own rows](../../assets/construct3/shots/layout-size-open-width-height.png)
 2. In the same list, find **Event sheet**. Check it reads **Event sheet 2**. If it reads **(none)** or Event sheet 1, click it and pick **Event sheet 2**.
 3. In the **Layers Bar**, click **Layer 0**. Untick **Transparent** and set **Background color** to **135, 206, 235**, as in [Lesson 1, step 1B](../platformer-outside-assets/#part1). The Win layout turns sky blue.
-   ![The Layers Bar (bottom-right panel): Layer 0 with its visible tick box and lock](../../assets/construct3/shots/layers-bar-layer0-locked.png)
-   ![Layer 0 Appearance: Transparent unticked and Background color 135, 206, 235 (sky blue)](../../assets/construct3/shots/layer-appearance-transparent-off-sky-blue.png)
+   ![Layers Bar | The Layers Bar (bottom-right panel): Layer 0 with its visible tick box and lock](../../assets/construct3/shots/layers-bar-layer0-locked.png)
+   ![Sky blue background | Layer 0 Appearance: Transparent unticked and Background color 135, 206, 235 (sky blue)](../../assets/construct3/shots/layer-appearance-transparent-off-sky-blue.png)
 
 ### 3C · The words
 

@@ -98,7 +98,7 @@ Part 5 · Make it solid and run
    ![The Content Drawer with the new CityJB folder beside Characters, Input, LevelPrototyping and ThirdPerson](../../assets/unreal/shots/content-drawer-cityjb-folder.png)
 3. Click **Import** ![Import button: an arrow going into a tray](../../assets/unreal/icon-cd-import.png), choose `cityJB.fbx`, and click **Open**. The **Import Content** window opens.
 4. Leave every setting as it opens and click the blue **Import** button at the bottom right.
-   ![The Import Content window: Import Source cityJB.fbx, Pipeline Stack Preset Assets, and the blue Import button at the bottom right](../../assets/unreal/shots/import-content-window.png)
+   ![Import Content window | The Import Content window: Import Source cityJB.fbx, Pipeline Stack Preset Assets, and the blue Import button at the bottom right](../../assets/unreal/shots/import-content-window.png)
 5. Wait for the progress bar at the bottom-right to finish. The CityJB folder fills with the city mesh.
 
 - [ ] The CityJB folder shows the city mesh
