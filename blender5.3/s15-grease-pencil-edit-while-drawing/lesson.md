@@ -52,10 +52,10 @@ This lesson has no amber or red settings.
 Part 1 · Draw a face
 1 · Draw | File → New → 2D Animation · Draw tool · circle head · 2 eyes · smile
 Part 2 · Fix it in Draw Mode
-2A · Select | Hold the top toolbar button → Select Box · pick the smile
+2A · Select | Hold the top toolbar button → Select Lasso · loop the smile
 2B · Move | Stroke → Transform → Move / Rotate / Scale | back to the Draw tool and keep drawing
 Part 3 · Copy and check
-3A · Copy | Delete the worse eye · select the good eye · Stroke → Duplicate · move it across
+3A · Copy | Select Circle · delete the worse eye · click the good eye · Stroke → Duplicate · move it across
 3B · Flip | View → Navigation → Flip View (camera view) | check · flip back · save face_v1.blend
 Extra · Finished early? (optional)
 Hair | Draw 3 hairs · select all 3 · rotate them together
@@ -75,9 +75,9 @@ Hair | Draw 3 hairs · select all 3 · rotate them together
 
 ### 2A · Select a stroke
 
-1. Press and hold the **top button** in the toolbar until a list opens, then pick **Select Box** ![Select Box: an arrow in a dashed square](../../assets/blender5.3/icon-tool-select-box-list.png). The small triangle in the button's corner means it holds more tools. You're still in Draw Mode.
-   ![Select Box in the list | The list that opens when you hold the top toolbar button, with the mouse on Select Box](../../assets/blender5.3/shots/gp-draw-select-box-in-list.png)
-2. Drag a box around the smile. A thin orange line shows along the middle of it: that means it's selected.
+1. Press and hold the **top button** in the toolbar until a list opens, then pick **Select Lasso** ![Select Lasso: an arrow in a dashed loop](../../assets/blender5.3/icon-tool-select-lasso.png). The small triangle in the button's corner means it holds more tools. You're still in Draw Mode.
+   ![Select tools list | The list that opens when you hold the top toolbar button: Tweak, Select Lasso, Select Box, Select Circle](../../assets/blender5.3/shots/gp-draw-select-tools-list.png)
+2. Draw a loop around the smile, staying inside the head. A thin orange line shows along the middle of it: that means it's selected.
    @hint ![Selected smile | A close-up of the selected smile, with a thin orange line along the middle of it](smile-selected-orange-line.png)
 
 ### 2B · Move, rotate, scale
@@ -98,10 +98,11 @@ Before 5.3 each fix meant Mode → Edit Mode, fix, then Mode → Draw Mode again
 
 ### 3A · Copy an eye
 
-1. Choose the eye you like less. Press and hold the **top button** in the toolbar, pick **Select Lasso** ![Select Lasso: an arrow in a dashed loop](../../assets/blender5.3/icon-tool-select-lasso.png) and draw a loop around that eye.
+1. Choose the eye you like less. Press and hold the **top button** in the toolbar, pick **Select Circle** ![Select Circle: an arrow in a dashed circle](../../assets/blender5.3/icon-tool-select-circle.png). Click right on that eye's line. The whole eye gets the orange line.
+   ![Select tools list | The list that opens when you hold the top toolbar button: Tweak, Select Lasso, Select Box, Select Circle](../../assets/blender5.3/shots/gp-draw-select-tools-list.png)
 2. Choose **Stroke → Delete → Strokes**. The eye is gone.
    ![Duplicate and Delete | The Stroke menu open at Transform: Move, Rotate and Scale at the top of the list, with Duplicate and Delete in the Stroke menu](../../assets/blender5.3/shots/gp-draw-stroke-menu-transform.png)
-3. Draw a loop around the good eye to select it.
+3. Click on the good eye's line to select it.
 4. Choose **Stroke → Duplicate** (**Shortcut: Shift D**). Slide the copy to the empty spot and click to drop it. Now both eyes match.
    @hint ![Matching eyes | The face with two matching eyes: the good eye was copied to the other side](round-face-matching-eyes.png)
 
@@ -118,14 +119,15 @@ Before 5.3 each fix meant Mode → Edit Mode, fix, then Mode → Draw Mode again
 
 ## Extra · Finished early?
 
-Optional. Draw three hairs, select all three with Box select and rotate them together.
+Optional. Draw three hairs, draw one loop around all three with **Select Lasso** ![Select Lasso: an arrow in a dashed loop](../../assets/blender5.3/icon-tool-select-lasso.png) and rotate them together.
 
 ## Troubleshooting
 
 | Problem | Fix |
 | --- | --- |
 | No select tools in the toolbar | Check Blender 5.3 and that the Mode menu says Draw Mode. |
-| The orange line is on the wrong part | Drag a new box around only the part you want. The new selection replaces the old one. |
+| The orange line is on the wrong part | Draw a new loop around only the part you want. The new selection replaces the old one. |
+| Select Circle picks the nose too | Make the circle smaller: lower **Radius** in the bar above the drawing, then click the eye again. |
 | Dragging draws instead of selecting | Click a select tool first; the Draw tool always draws. |
 | Can't find Flip View | It's inside a submenu: **View → Navigation → Flip View**. |
 | Flip View does nothing | Look through the camera first (**View → Cameras → Active Camera**). |
