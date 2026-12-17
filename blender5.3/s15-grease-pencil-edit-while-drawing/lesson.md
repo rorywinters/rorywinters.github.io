@@ -76,7 +76,7 @@ Hair | Draw 3 hairs · select all 3 · rotate them together
 ### 2A · Select a stroke
 
 1. Press and hold the **top button** in the toolbar until a list opens, then pick **Select Box** ![Select Box: an arrow in a dashed square](../../assets/blender5.3/icon-tool-select-box-list.png). The small triangle in the button's corner means it holds more tools. You're still in Draw Mode.
-   ![Select tools list | The list that opens from the top toolbar button: Tweak, Select Lasso, Select Box, Select Circle](../../assets/blender5.3/shots/gp-draw-select-tools-list.png)
+   ![Select Box in the list | The list that opens when you hold the top toolbar button, with the mouse on Select Box](../../assets/blender5.3/shots/gp-draw-select-box-in-list.png)
 2. Drag a box around the smile. A thin orange line shows along the middle of it: that means it's selected.
 
 ### 2B · Move, rotate, scale

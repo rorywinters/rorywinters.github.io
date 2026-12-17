@@ -799,6 +799,19 @@
   "used_in": []
  },
  {
+  "file": "shots/gp-draw-select-box-in-list.png",
+  "label": "Select tools list with the mouse on Select Box; the Draw tool is still the one in use",
+  "where": "Toolbar, top button (press and hold), in Grease Pencil Draw Mode",
+  "shows": "Tweak, Select Lasso, Select Box, Select Circle",
+  "version": "Blender 5.3",
+  "added": "2026-12-17",
+  "label_from": "rory-chat",
+  "used_in": [
+   "blender5.3/s15-grease-pencil-edit-while-drawing/",
+   "blender5.3/s16-grease-pencil-carver/"
+  ]
+ },
+ {
   "file": "shots/gp-draw-select-tools-list.png",
   "label": "The select tools list, opened by holding the top toolbar button",
   "where": "Toolbar, top button, in Grease Pencil Draw Mode",
@@ -806,9 +819,7 @@
   "version": "Blender 5.3.0",
   "added": "2026-12-17",
   "label_from": "rory-chat",
-  "used_in": [
-   "blender5.3/s15-grease-pencil-edit-while-drawing/"
-  ]
+  "used_in": []
  },
  {
   "file": "shots/gp-draw-selected-line-orange.png",
