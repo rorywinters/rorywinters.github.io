@@ -101,6 +101,7 @@ Before 5.3 each fix meant Mode → Edit Mode, fix, then Mode → Draw Mode again
 ### 3B · Flip to check
 
 1. Choose **View → Navigation → Flip View** (in camera view; it sits just under **Reset Roll**). The drawing shows mirrored. Lopsided parts are easy to spot now. Fix anything that looks off.
+   @hint ![Flipped face | Before and after Flip View: the eyes swap sides and the whole face is mirrored. Your own face will look different](face-before-after-flip.png)
    ![Flip View menu | The View menu open at Navigation, with Flip View picked just under Reset Roll](../../assets/blender5.3/shots/view-navigation-flip-view.png)
 2. Choose **View → Navigation → Flip View** again to flip back. The real drawing and the render were never mirrored.
 3. Save it as `face_v1.blend`.
