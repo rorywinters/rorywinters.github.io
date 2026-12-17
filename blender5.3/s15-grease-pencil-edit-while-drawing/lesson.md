@@ -55,7 +55,7 @@ Part 2 · Fix it in Draw Mode
 2A · Select | Hold the top toolbar button → Select Box · pick the smile
 2B · Move | Stroke → Transform → Move / Rotate / Scale | back to the Draw tool and keep drawing
 Part 3 · Copy and check
-3A · Copy | Select an eye · Stroke → Duplicate · move it
+3A · Copy | Delete the worse eye · select the good eye · Stroke → Duplicate · move it across
 3B · Flip | View → Navigation → Flip View (camera view) | check · flip back · save face_v1.blend
 Extra · Finished early? (optional)
 Hair | Draw 3 hairs · select all 3 · rotate them together
@@ -95,9 +95,12 @@ Before 5.3 each fix meant Mode → Edit Mode, fix, then Mode → Draw Mode again
 
 ### 3A · Copy an eye
 
-1. Press and hold the **top button** in the toolbar, pick **Select Lasso** ![Select Lasso: an arrow in a dashed loop](../../assets/blender5.3/icon-tool-select-lasso.png) and circle one eye.
-2. Choose **Stroke → Duplicate** (**Shortcut: Shift D**) and move the copy. Delete the old eye if you like the new spot better with **Stroke → Delete → Strokes**.
+1. Choose the eye you like less. Press and hold the **top button** in the toolbar, pick **Select Lasso** ![Select Lasso: an arrow in a dashed loop](../../assets/blender5.3/icon-tool-select-lasso.png) and draw a loop around that eye.
+2. Choose **Stroke → Delete → Strokes**. The eye is gone.
    ![Duplicate and Delete | The Stroke menu open at Transform: Move, Rotate and Scale at the top of the list, with Duplicate and Delete in the Stroke menu](../../assets/blender5.3/shots/gp-draw-stroke-menu-transform.png)
+3. Draw a loop around the good eye to select it.
+4. Choose **Stroke → Duplicate** (**Shortcut: Shift D**). Slide the copy to the empty spot and click to drop it. Now both eyes match.
+   @hint ![Matching eyes | The face with two matching eyes: the good eye was copied to the other side](matching-eyes.png)
 
 ### 3B · Flip to check
 
