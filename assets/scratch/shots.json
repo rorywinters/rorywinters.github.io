@@ -114,6 +114,26 @@
   ]
  },
  {
+  "file": "shots/barrel-change-score.png",
+  "label": "Barrel: change Score by 1, then delete this clone",
+  "where": "Code area, Barrel sprite",
+  "shows": "change Score by 1, then delete this clone",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-17",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/barrel-change-y-speed.png",
+  "label": "Barrel: change y by the old formula times Speed",
+  "where": "Code area, Barrel sprite",
+  "shows": "change y by the old formula times Speed",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-17",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
   "file": "shots/barrel-clone-script-lanes.png",
   "label": "The barrel's clone script from the top down to set x (lanes)",
   "where": "Code area, Barrel sprite",
@@ -156,10 +176,40 @@
   ]
  },
  {
+  "file": "shots/barrel-high-score.png",
+  "label": "Barrel: crash if with the high score check",
+  "where": "Code area, Barrel sprite",
+  "shows": "crash if with the high score check",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-17",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/barrel-scripts-score-and-speed.png",
+  "label": "Barrel: both whole scripts, with Speed, Score and High Score",
+  "where": "Code area, Barrel sprite",
+  "shows": "both whole scripts, with Speed, Score and High Score",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-17",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
   "file": "shots/barrel-spawner-script.png",
   "label": "The barrel's spawner script: makes a new clone every 1 to 2 seconds",
   "where": "Code area, Barrel sprite",
   "shows": "hide; forever: create clone of myself, wait pick random 1 to 2 seconds",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-17",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/barrel-spawner-speed.png",
+  "label": "Barrel: spawner with wait 1 and the random wait divided by Speed",
+  "where": "Code area, Barrel sprite",
+  "shows": "spawner with wait 1 and the random wait divided by Speed",
   "version": "Scratch 3 (web)",
   "added": "2026-12-17",
   "label_from": "rory-chat",
@@ -290,6 +340,36 @@
   "used_in": [
    "scratch/s8-dodge-the-barrels/"
   ]
+ },
+ {
+  "file": "shots/car-reset-score-speed.png",
+  "label": "Car: set Score to 0 and set Speed to 1 under the green flag",
+  "where": "Code area, Car sprite",
+  "shows": "set Score to 0 and set Speed to 1 under the green flag",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-17",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/car-scripts-score-and-speed.png",
+  "label": "Car: steering script with Score and Speed reset, and the speed timer",
+  "where": "Code area, Car sprite",
+  "shows": "steering script with Score and Speed reset, and the speed timer",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-17",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/car-speed-timer.png",
+  "label": "Car: the speed timer, change Speed by 0.05 every second",
+  "where": "Code area, Car sprite",
+  "shows": "the speed timer, change Speed by 0.05 every second",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-17",
+  "label_from": "rory-chat",
+  "used_in": []
  },
  {
   "file": "shots/car-steer-script-steps-of-6.png",
@@ -1303,6 +1383,16 @@
   ]
  },
  {
+  "file": "shots/stripe-change-y-speed.png",
+  "label": "Stripe: change y by the old formula times Speed",
+  "where": "Code area, Stripe sprite",
+  "shows": "change y by the old formula times Speed",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-17",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
   "file": "shots/stripe-clone-fitted-to-road.png",
   "label": "Stripe's clone script with the numbers changed to fit a different road (lower top, a little left)",
   "where": "Code area of the Stripe sprite",
@@ -1359,6 +1449,16 @@
   "used_in": [
    "scratch/s7-road-comes-to-you/"
   ]
+ },
+ {
+  "file": "shots/stripe-scripts-with-speed.png",
+  "label": "Stripe: both whole scripts, with Speed in change y",
+  "where": "Code area, Stripe sprite",
+  "shows": "both whole scripts, with Speed in change y",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-17",
+  "label_from": "rory-chat",
+  "used_in": []
  },
  {
   "file": "shots/stripe-spawner-script.png",

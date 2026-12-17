@@ -52,7 +52,7 @@ Part 2 · Score
 2B · Points | Barrel clone, after the loop: change Score by 1 | then delete this clone
 Part 3 · Speed up
 3A · Timer | Car: new flag script → forever | wait 1 · change Speed by 0.05 (amber)
-3B · Use it | Stripe and Barrel: change y by (((y − 70) ÷ 12) × Speed) | Barrel spawner: wait 1 after hide · wait (pick random 1 to 2) ÷ Speed
+3B · Use it | Stripe and Barrel: change y by ((old formula) × Speed) | Barrel spawner: wait 1 after hide · wait (pick random 1 to 2) ÷ Speed
 Extra · Finished early? (optional)
 High score | Make High Score · if Score > High Score → set High Score to Score
 ```
@@ -78,6 +78,13 @@ High score | Make High Score · if Score > High Score → set High Score to Scor
 | --- | --- |
 | Reset | **set [Score] to** ![set (my variable) to (0)](../../assets/scratch/icon-block-set-variable.png) `0` → **set [Speed] to** ![set (my variable) to (0)](../../assets/scratch/icon-block-set-variable.png) `1` |
 
+```scratch
+@shot ../../assets/scratch/shots/car-reset-score-speed.png
+when green flag clicked
+set [Score] to (0)
+set [Speed] to (1)
+```
+
 1. Click **Car**. Snap the two **set** blocks right under its **when green flag clicked** ![when green flag clicked](../../assets/scratch/icon-block-when-flag-clicked.png). Use the dropdowns to pick **Score** and **Speed**.
 
 ### 2B · A point for every barrel you dodge
@@ -85,6 +92,12 @@ High score | Make High Score · if Score > High Score → set High Score to Scor
 | Barrel's clone script, after the **repeat until** ![repeat until < >](../../assets/scratch/icon-block-repeat-until.png) loop | Blocks |
 | --- | --- |
 | Point | **change [Score] by** ![change (my variable) by (1)](../../assets/scratch/icon-block-change-variable.png) `1` → then **delete this clone** ![delete this clone](../../assets/scratch/icon-block-delete-this-clone.png) |
+
+```scratch
+@shot ../../assets/scratch/shots/barrel-change-score.png
+change [Score] by (1)
+delete this clone
+```
 
 1. Click **Barrel**. Drag **change [Score] by (1)** ![change (my variable) by (1)](../../assets/scratch/icon-block-change-variable.png) between the end of the **repeat until** ![repeat until < >](../../assets/scratch/icon-block-repeat-until.png) loop and **delete this clone** ![delete this clone](../../assets/scratch/icon-block-delete-this-clone.png).
 2. Click the green flag and dodge a few barrels. Score goes up each time one reaches the bottom. A barrel that hits you stops the game first, so it never scores.
@@ -99,7 +112,15 @@ High score | Make High Score · if Score > High Score → set High Score to Scor
 | --- | --- |
 | Timer | **when green flag clicked** ![when green flag clicked](../../assets/scratch/icon-block-when-flag-clicked.png) → **forever** ![forever](../../assets/scratch/icon-block-forever.png) → **wait (`1`) seconds** ![wait (1) seconds](../../assets/scratch/icon-block-wait.png) → **change [Speed] by** ![change (my variable) by (1)](../../assets/scratch/icon-block-change-variable.png) `0.05` |
 
-1. On **Car**, build the timer script. Click the green flag: **Speed** counts up 1, 1.05, 1.1… But nothing moves faster yet.
+```scratch
+@shot ../../assets/scratch/shots/car-speed-timer.png
+when green flag clicked
+forever
+    wait (1) seconds
+    change [Speed] by (0.05)
+```
+
+1. On **Car**, build the timer script as a separate script, beside the first one. Click the green flag: **Speed** counts up 1, 1.05, 1.1… But nothing moves faster yet.
 
 ### 3B · Use Speed in the movement
 
@@ -110,8 +131,35 @@ High score | Make High Score · if Score > High Score → set High Score to Scor
 | Barrel (spawner) | **wait ( pick random 1 to 2 )** | **wait ( ( pick random (`1`) to (`2`) ) / (Speed) )** |
 | Barrel (spawner) | between **hide** ![hide](../../assets/scratch/icon-block-hide.png) and **forever** ![forever](../../assets/scratch/icon-block-forever.png) | add **wait (`1`) seconds** ![wait (1) seconds](../../assets/scratch/icon-block-wait.png) |
 
+**Stripe**, the changed block:
+
+```scratch
+@shot ../../assets/scratch/shots/stripe-change-y-speed.png
+change y by ((((y position) - (70)) / (12)) * (Speed))
+```
+
+**Barrel**, the changed block:
+
+```scratch
+@shot ../../assets/scratch/shots/barrel-change-y-speed.png
+change y by ((((y position) - (70)) / (15)) * (Speed))
+```
+
+**Barrel**, the spawner:
+
+```scratch
+@shot ../../assets/scratch/shots/barrel-spawner-speed.png
+when green flag clicked
+hide
+wait (1) seconds
+forever
+    create clone of (myself)
+    wait ((pick random (1) to (2)) / (Speed)) seconds
+```
+
 1. On **Stripe**, drag a **( ) × ( )** ![( ) * ( )](../../assets/scratch/icon-block-multiply.png) (Operators) into an empty spot. Drag the whole old **( ) / ( )** ![( ) / ( )](../../assets/scratch/icon-block-divide.png) out of **change y by** ![change y by (10)](../../assets/scratch/icon-block-change-y.png) into its left side. Drag **Speed** into the right side. Put the new block back into **change y by** ![change y by (10)](../../assets/scratch/icon-block-change-y.png).
-2. Do the same on **Barrel**.
+2. Do the same on **Barrel**. Keep its `15`.
+   - Made roadside posts in [Lesson 6](../s7-road-comes-to-you/)'s Extra? Do the same on **Post** too, so the posts keep up with the stripes.
 3. In the barrel spawner, wrap **pick random 1 to 2** ![pick random (1) to (10)](../../assets/scratch/icon-block-pick-random.png) in a **( ) / ( )** ![( ) / ( )](../../assets/scratch/icon-block-divide.png) with **Speed** on the right. As Speed goes up, barrels come more often.
 4. Also in the barrel spawner, put **wait (`1`) seconds** ![wait (1) seconds](../../assets/scratch/icon-block-wait.png) between **hide** ![hide](../../assets/scratch/icon-block-hide.png) and **forever** ![forever](../../assets/scratch/icon-block-forever.png). That gives the Car a moment to set Speed to 1 first, so the spawner never divides by 0, and gives the player a second to get ready.
 5. Click the green flag and survive as long as you can. After a minute, the road is clearly faster.
@@ -122,7 +170,23 @@ High score | Make High Score · if Score > High Score → set High Score to Scor
 
 ## Extra · Finished early?
 
-Optional. A high score that stays while the project is open: make `High Score` (**For all sprites**). On **Barrel**, just above **stop all** ![stop (all)](../../assets/scratch/icon-block-stop.png), add **if < (Score) > (High Score) > then → set [High Score] to (Score)**. Don't reset High Score at the green flag.
+Optional. A high score that stays while the project is open:
+
+1. Make a variable called `High Score`. Leave **For all sprites** chosen.
+2. On **Barrel**, find the crash if. Just above **stop all** ![stop (all)](../../assets/scratch/icon-block-stop.png), add an **if < > then** ![if < > then](../../assets/scratch/icon-block-if-then.png) with **(Score) > (High Score)** in its slot.
+3. Inside the new if, put **set [High Score] to** ![set (my variable) to (0)](../../assets/scratch/icon-block-set-variable.png) and drop **Score** into its space.
+4. Don't reset High Score at the green flag, or it goes back to 0 every game.
+
+```scratch
+@shot ../../assets/scratch/shots/barrel-high-score.png
+if <touching (Car)?> then
+    play sound (Crash Cymbal) until done
+    if <(Score) > (High Score)> then
+        set [High Score] to (Score)
+    stop [all]
+```
+
+The **play sound** block is from [Lesson 7](../s8-dodge-the-barrels/)'s Extra. No sound in yours? That's fine, it works without it.
 
 ## Troubleshooting
 
