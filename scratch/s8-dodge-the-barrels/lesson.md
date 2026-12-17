@@ -143,6 +143,7 @@ forever
 | Spawner | **when green flag clicked** ![when green flag clicked](../../assets/scratch/icon-block-when-flag-clicked.png) → **hide** ![hide](../../assets/scratch/icon-block-hide.png) → **forever** ![forever](../../assets/scratch/icon-block-forever.png) → **create clone of (myself)** ![create clone of (myself)](../../assets/scratch/icon-block-create-clone.png) → **wait ( pick random (`1`) to (`2`) ) seconds** ![wait (1) seconds](../../assets/scratch/icon-block-wait.png) |
 
 ```scratch
+@shot ../../assets/scratch/shots/barrel-spawner-script.png
 when green flag clicked
 hide
 forever

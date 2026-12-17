@@ -156,6 +156,16 @@
   ]
  },
  {
+  "file": "shots/barrel-spawner-script.png",
+  "label": "The barrel's spawner script: makes a new clone every 1 to 2 seconds",
+  "where": "Code area, Barrel sprite",
+  "shows": "hide; forever: create clone of myself, wait pick random 1 to 2 seconds",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-17",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
   "file": "shots/blocks-broadcast-control.png",
   "label": "Block palette: end of Events (broadcast) and Control blocks",
   "where": "Left side, Code tab",
