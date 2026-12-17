@@ -510,9 +510,7 @@
   "version": "Scratch 3 (web)",
   "added": "2026-12-15",
   "label_from": "rory-chat",
-  "used_in": [
-   "scratch/s3-walk-animation/"
-  ]
+  "used_in": []
  },
  {
   "file": "shots/footsteps-simple.png",
@@ -568,7 +566,9 @@
   "version": "Scratch 3 (web)",
   "added": "2026-12-15",
   "label_from": "rory-chat",
-  "used_in": []
+  "used_in": [
+   "scratch/s5-far-looks-small/"
+  ]
  },
  {
   "file": "shots/game-loop-four-ifs.png",
@@ -656,6 +656,50 @@
   "label_from": "lesson-alt",
   "used_in": [
    "scratch/s1-meet-scratch/"
+  ]
+ },
+ {
+  "file": "shots/haze-last-in-forever.png",
+  "label": "The haze block, last inside forever",
+  "where": "Code area, cat, bottom of the forever loop",
+  "shows": "set ghost effect to (y position + 180) / 6",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-17",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/horizon-stop-under-up-arrow.png",
+  "label": "The horizon stop: the new if sits right under the up-arrow if",
+  "where": "Code area, cat, inside forever",
+  "shows": "change y by 10; if y position > 60, set y to 60",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-17",
+  "label_from": "rory-chat",
+  "used_in": [
+   "scratch/s5-far-looks-small/"
+  ]
+ },
+ {
+  "file": "shots/if-else-front-back-layers.png",
+  "label": "The finished layer if-else on its own, up close",
+  "where": "Code area, cat",
+  "shows": "if y position < y position of Crate: go to front layer, else go to back layer",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-17",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/if-else-under-set-size.png",
+  "label": "Where the if-else goes: last inside forever, right under set size to",
+  "where": "Code area, cat, bottom of the forever loop",
+  "shows": "set size to 80 - y position / 2, then the front / back layer if-else",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-17",
+  "label_from": "rory-chat",
+  "used_in": [
+   "scratch/s6-who-is-in-front/"
   ]
  },
  {
@@ -849,6 +893,16 @@
   ]
  },
  {
+  "file": "shots/set-size-last-in-forever.png",
+  "label": "The size formula block, last inside forever",
+  "where": "Code area, cat, bottom of the forever loop",
+  "shows": "set size to 80 - y position / 2",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-17",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
   "file": "shots/shaded-box-finished-crate.png",
   "label": "Draw a Shaded 3D Box: the finished crate in the Costumes tab paint editor (light top, medium front, dark side), Crate sprite picked, crate also on the stage",
   "where": "Costumes tab, whole editor",
@@ -937,6 +991,16 @@
   "shows": "go to 0, -100; stops 60 and -120; set size to 80 - y / 2",
   "version": "Scratch 3 (web)",
   "added": "2026-12-15",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/slow-far-away-left-right-ifs.png",
+  "label": "The right and left arrow ifs with the slower-far-away formula",
+  "where": "Code area, cat, inside forever",
+  "shows": "change x by 10 * size / 100 and -10 * size / 100",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-17",
   "label_from": "rory-chat",
   "used_in": []
  },
@@ -1174,9 +1238,7 @@
   "version": "Scratch 3 (web)",
   "added": "2026-12-15",
   "label_from": "rory-chat",
-  "used_in": [
-   "scratch/s5-far-looks-small/"
-  ]
+  "used_in": []
  },
  {
   "file": "shots/who-is-in-front-cat-behind.png",
@@ -1220,9 +1282,7 @@
   "version": "Scratch 3 (web)",
   "added": "2026-12-15",
   "label_from": "rory-chat",
-  "used_in": [
-   "scratch/s6-who-is-in-front/"
-  ]
+  "used_in": []
  },
  {
   "file": "shots/who-is-in-front-haze-full-script.png",

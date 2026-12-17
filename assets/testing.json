@@ -1,5 +1,26 @@
 [
   {
+    "id": "scratch-2-footsteps-one-dec17",
+    "date": "Dec 17",
+    "title": "Scratch Lesson 2, Part 5 Footsteps: 5B removed, so it's one short script about the sound",
+    "url": "/scratch/s3-walk-animation/",
+    "note": "Open Part 5 and follow steps 1 to 9. The cat walks backwards going left; step 8 says why that's fine here."
+  },
+  {
+    "id": "scratch-4-no-repeats-dec17",
+    "date": "Dec 17",
+    "title": "Scratch Lesson 4: the arrow loop is shortened to a picture and a link to Lesson 1, the ground stop is gone, and the Code Hints show only new blocks",
+    "url": "/scratch/s5-far-looks-small/",
+    "note": "Check 2A, 2C, Part 3 and the Extra. The cat can now walk off the bottom; the green flag brings him back."
+  },
+  {
+    "id": "scratch-5-only-new-blocks-dec17",
+    "date": "Dec 17",
+    "title": "Scratch Lesson 5: both Code Hints show only the new blocks. The ready-made depth-world-2.sb3 matches the new Lesson 4",
+    "url": "/scratch/s6-who-is-in-front/",
+    "note": "Open the Code Hints in Part 3 and the Extra. Please open the ready-made depth-world-2.sb3 in Scratch once."
+  },
+  {
     "id": "scratch-2-all-around-legs-dec17",
     "date": "Dec 17",
     "title": "Scratch Lesson 2 (Walk Animation), Part 4 All Around: screen wrap removed, and the legs now move for all four arrows with the nested or block (your new screenshot and Code Hint)",
@@ -54,20 +75,6 @@
     "title": "Scratch Lesson 3: a Hint and a fix for the two cat buttons that look the same (new sprite or new costume). A picture of the right button is at the Choose a Sprite, Paint step in every Scratch lesson",
     "url": "/scratch/s4-shaded-box/",
     "note": "Lesson 3, Part 1, steps 2 and 3. Open the Hint to see the right and wrong buttons. Part 2, steps 2 and 3 now have your Fill and Outline pictures. 3A step 2 has a Hint for when both faces turn the same colour. 3B step 2 has your dark wood Fill picture. 3B steps 3 and 4 now explain each corner move, with a Hint. 3C starts with a colour check before Group."
-  },
-  {
-    "id": "scratch-2-footsteps-two-versions-dec15",
-    "date": "Dec 15",
-    "title": "Scratch Lesson 2 (Walk Animation): the footsteps Extra is now Part 5, Footsteps, with 5A Simple and 5B More Complex (both your screenshots and Code Hints)",
-    "url": "/scratch/s3-walk-animation/",
-    "note": "Open Part 5. Steps 3 and 4 have your two Pop sound screenshots. 5A is one script where the cat walks backwards going left; 5B adds three blocks to fix it."
-  },
-  {
-    "id": "scratch-2-footsteps-dec15",
-    "date": "Dec 15",
-    "title": "Scratch Lesson 2 (Walk Animation): the Extra (footsteps) rewritten as 7 steps in the right order, with a Code Hint",
-    "url": "/scratch/s3-walk-animation/",
-    "note": "Open Extra. The Code Hint uses drawn blocks until you send a screenshot of the legs script with the sound blocks."
   },
   {
     "id": "scratch-1-part4-dec15",

@@ -96,7 +96,7 @@ Nothing happens on the stage in this part. You make one block, test it, and use 
 4. In the **else** ![if < > then / else](../../assets/scratch/icon-block-if-then-else.png) mouth, put another **go to [front] layer** ![go to (front) layer](../../assets/scratch/icon-block-go-to-layer.png) and change it to **back**. Check it: the top one says **front**, the bottom one says **back**.
    ![The finished if-else: if y position < (y position of Crate) then go to front layer, else go to back layer](../../assets/scratch/shots/who-is-in-front-if-else-layers.png)
 5. Drag the whole if-else to the very bottom of the cat's **forever** ![forever](../../assets/scratch/icon-block-forever.png), under **set size to**.
-   ![The cat's whole script: the new if-else is last inside forever, under set size to](../../assets/scratch/shots/who-is-in-front-full-script.png)
+   ![The bottom of the cat's script: the new if-else is last inside forever, under set size to](../../assets/scratch/shots/if-else-under-set-size.png)
 6. Click the green flag. Walk above the crate: the cat goes behind it. Walk below: the cat is in front.
    ![Cat above the crate (y 8): smaller, and hidden behind the crate](../../assets/scratch/shots/who-is-in-front-cat-behind.png)
    ![Cat below the crate (y -84): bigger, and drawn in front of the crate](../../assets/scratch/shots/who-is-in-front-cat-in-front.png)
@@ -104,30 +104,14 @@ Nothing happens on the stage in this part. You make one block, test it, and use 
 
 A lower y is nearer to you, so if the cat's y is lower than the crate's, the cat is nearer and goes in front. The backdrop always stays at the very back.
 
-Your walking blocks from Lesson 4 stay the same. Only the **if-else** at the bottom is new. This script has the slower-far-away steps from the Lesson 4 Extra. If yours says plain `10` and `-10`, that's fine too.
+Your blocks from Lesson 4 stay the same. The Code Hint shows only the new **if-else**.
 
 ```scratch
-@shot ../../assets/scratch/shots/who-is-in-front-full-script.png
-when green flag clicked
-go to x: 0 y: -100
-forever
-    if <key (right arrow) pressed?> then
-        change x by (((10) * (size)) / (100))
-    if <key (left arrow) pressed?> then
-        change x by (((-10) * (size)) / (100))
-    if <key (up arrow) pressed?> then
-        change y by 10
-    if <(y position) > 60> then
-        set y to 60
-    if <key (down arrow) pressed?> then
-        change y by -10
-    if <(y position) < -120> then
-        set y to -120
-    set size to ((80) - ((y position) / (2))) %
-    if <(y position) < ([y position] of (Crate))> then
-        go to (front) layer
-    else
-        go to (back) layer
+@shot ../../assets/scratch/shots/if-else-front-back-layers.png
+if <(y position) < ([y position] of (Crate))> then
+    go to (front) layer
+else
+    go to (back) layer
 ```
 
 - [ ] Above the crate, the cat walks behind it
@@ -156,29 +140,11 @@ Optional. Far-off things look hazy. The **ghost** effect makes a sprite see-thro
 | ((y position) + `180`) / `3` | 20 | 80 | dramatic |
 | ((y position) + `120`) / `2` | 0 | 90 | biggest: solid up close, ghostly far away |
 
+The Code Hint shows only the new block.
+
 ```scratch
-@shot ../../assets/scratch/shots/who-is-in-front-haze-full-script.png
-when green flag clicked
-go to x: 0 y: -100
-forever
-    if <key (right arrow) pressed?> then
-        change x by (((10) * (size)) / (100))
-    if <key (left arrow) pressed?> then
-        change x by (((-10) * (size)) / (100))
-    if <key (up arrow) pressed?> then
-        change y by 10
-    if <(y position) > 60> then
-        set y to 60
-    if <key (down arrow) pressed?> then
-        change y by -10
-    if <(y position) < -120> then
-        set y to -120
-    set size to ((80) - ((y position) / (2))) %
-    if <(y position) < ([y position] of (Crate))> then
-        go to (front) layer
-    else
-        go to (back) layer
-    set [ghost] effect to (((y position) + (180)) / (6))
+@shot ../../assets/scratch/shots/haze-last-in-forever.png
+set [ghost] effect to (((y position) + (180)) / (6))
 ```
 
 - [ ] The cat fades a little as he walks toward the horizon

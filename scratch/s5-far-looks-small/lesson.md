@@ -19,7 +19,7 @@ Things far away look smaller. You paint a horizon, then make the cat shrink as i
 ### Success criteria
 
 - I can paint a backdrop with a sky, grass and a horizon.
-- I can set up the four arrows, keep the cat on the grass and choose where it starts.
+- I can choose where the cat starts and stop it at the horizon.
 - I can set the cat's size from its y position so it shrinks as it walks away.
 - I can give the crate the same size rule so it matches the cat.
 
@@ -56,11 +56,11 @@ Same places as in [Lesson 3](../s4-shaded-box/), plus:
 Part 1 · Paint the horizon
 1 · Backdrop | Stage pane → Backdrops tab | Sky #8FD3F5 (56, 42, 96) top third · grass #5AB04A (31, 58, 69) the rest | name it Sky & Grass
 Part 2 · Walk the Cat on the Grass
-2A · Arrows | flag → go to x 0 y 0 → forever | 4 arrow ifs: change x ±10 · change y ±10
+2A · Arrows | Same loop as Lesson 1: flag → go to x 0 y 0 → forever | 4 arrow ifs: change x ±10 · change y ±10
 2B · Start | go to x, y: any spot on the grass (here 0, −100) | Optional: add your walk cycle or screen wrap
-2C · Stay on the grass | under the up if: if y > 60 → set y to 60 (match your horizon) | under the down if: if y < −120 → set y to −120
+2C · Stay out of the sky | under the up if: if y > 60 → set y to 60 (match your horizon)
 Part 3 · Shrink with distance
-3 · Size | inside forever: set size to (80 − (y position ÷ 2)) | top 50% · bottom 140%
+3 · Size | inside forever: set size to (80 − (y position ÷ 2)) | horizon 50% · start 130%
 Part 4 · The crate too
 4 · Crate | Click Crate · flag → go to x −120 y −20 → set size to (80 − (y position ÷ 2)) | about 90% · save depth-world-2.sb3
 Extra · Finished early? (optional)
@@ -97,35 +97,12 @@ Slow far away | right: change x by (10 × size ÷ 100) · left: change x by (−
 
 ### 2A · Set up the four arrows
 
-This is the same loop as in [Lesson 1](../s2-forever-and-if/). Build it from memory if you can. It's simple on purpose, because the new idea comes in Part 3.
-
-| if … then (inside **forever**) | Block inside |
-| --- | --- |
-| **key (right arrow) pressed?** ![key (space) pressed?](../../assets/scratch/icon-block-key-pressed.png) | **change x by** ![change x by (10)](../../assets/scratch/icon-block-change-x.png) `10` |
-| **key (left arrow) pressed?** ![key (space) pressed?](../../assets/scratch/icon-block-key-pressed.png) | **change x by** ![change x by (10)](../../assets/scratch/icon-block-change-x.png) `-10` |
-| **key (up arrow) pressed?** ![key (space) pressed?](../../assets/scratch/icon-block-key-pressed.png) | **change y by** ![change y by (10)](../../assets/scratch/icon-block-change-y.png) `10` |
-| **key (down arrow) pressed?** ![key (space) pressed?](../../assets/scratch/icon-block-key-pressed.png) | **change y by** ![change y by (10)](../../assets/scratch/icon-block-change-y.png) `-10` |
+You already know this one. It's the four-arrow loop from [Lesson 1, Part 2C](../s2-forever-and-if/), with `10` and `-10` as the numbers.
 
 1. Click the **cat** (**Sprite1**) in the sprite pane, then the **Code** ![Code tab](../../assets/scratch/icon-tab-code.png) tab.
-2. Snap together **when green flag clicked** ![when green flag clicked](../../assets/scratch/icon-block-when-flag-clicked.png), **go to x: 0 y: 0** ![go to x: () y: ()](../../assets/scratch/icon-block-go-to-xy.png) and **forever** ![forever](../../assets/scratch/icon-block-forever.png).
-3. Put the four **if** ![if < > then](../../assets/scratch/icon-block-if-then.png) blocks from the table inside **forever** ![forever](../../assets/scratch/icon-block-forever.png), one under the other.
-   - Drop each new **if** ![if < > then](../../assets/scratch/icon-block-if-then.png) so it snaps under the **bottom arm** of the if above, not inside its mouth.
-4. Click the **green flag** ![Green flag](../../assets/scratch/icon-green-flag.png) and hold each arrow. The cat walks, but it can walk right up into the sky. You fix that next.
-
-```scratch
-@shot ../../assets/scratch/shots/game-loop-four-arrows-10.png
-when green flag clicked
-go to x: 0 y: 0
-forever
-    if <key (right arrow) pressed?> then
-        change x by 10
-    if <key (left arrow) pressed?> then
-        change x by -10
-    if <key (up arrow) pressed?> then
-        change y by 10
-    if <key (down arrow) pressed?> then
-        change y by -10
-```
+2. Build the loop. Open the picture if you need a reminder.
+   ![The four-arrow loop from Lesson 1: change x by 10 and -10, change y by 10 and -10](../../assets/scratch/shots/game-loop-four-arrows-10.png)
+3. Click the **green flag** ![Green flag](../../assets/scratch/icon-green-flag.png) and hold each arrow. The cat walks, but it can walk right up into the sky. You fix that in 2C.
 
 ### 2B · Start wherever you want
 
@@ -137,46 +114,34 @@ The **go to x: y:** ![go to x: () y: ()](../../assets/scratch/icon-block-go-to-x
 
 For a spot on the grass, keep **x** between `-200` and `200`, and **y** between `-120` and `60`. This lesson starts the cat at x `0`, y `-100`, near the bottom and close to you.
 
-### 2C · Keep the cat on the grass
+### 2C · Keep the cat out of the sky
 
-Add two more **if** ![if < > then](../../assets/scratch/icon-block-if-then.png) blocks. The first stops the cat at the horizon. The second stops it near the bottom of the stage.
+Add one **if** ![if < > then](../../assets/scratch/icon-block-if-then.png) block. It stops the cat at the horizon, the same way you stopped it at the edges in Lesson 1.
 
 | New if … then | Goes right under | Condition | Block inside |
 | --- | --- | --- | --- |
 | Horizon stop | the up-arrow if | **(y position) > (`60`)** | **set y to** ![set y to (0)](../../assets/scratch/icon-block-set-y.png) `60` |
-| Ground stop | the down-arrow if | **(y position) < (`-120`)** | **set y to** ![set y to (0)](../../assets/scratch/icon-block-set-y.png) `-120` |
 
 > **Your number may be different from 60.** It depends on where your sky and your grass meet. If you painted the horizon higher, use a bigger number. If you painted it lower, use a smaller one. To find yours, drag the cat until his feet are just below your horizon, and read **y** in the sprite pane. Use that number in both places.
 
-1. Build the two ifs from the table. **( ) > ( )** ![( ) > (50)](../../assets/scratch/icon-block-greater-than.png) and **( ) < ( )** ![( ) < (50)](../../assets/scratch/icon-block-less-than.png) are in **Operators** ![Operators](../../assets/scratch/icon-cat-operators.png). **y position** ![y position](../../assets/scratch/icon-block-y-position.png) is at the bottom of Motion.
-2. Snap each one right under its arrow if, still inside **forever** ![forever](../../assets/scratch/icon-block-forever.png). The down-arrow if moves down to make room.
-   ![The finished walking script: the y > 60 stop under the up arrow, and the y < -120 stop under the down arrow](../../assets/scratch/shots/walk-on-grass-script.png)
-3. Click the **green flag** ![Green flag](../../assets/scratch/icon-green-flag.png) and hold the up arrow, then the down arrow. The cat stays on the grass. If he stops too high or too low, change both `60`s and try again.
+1. Build the if from the table. **( ) > ( )** ![( ) > (50)](../../assets/scratch/icon-block-greater-than.png) is in **Operators** ![Operators](../../assets/scratch/icon-cat-operators.png). **y position** ![y position](../../assets/scratch/icon-block-y-position.png) is at the bottom of Motion.
+2. Snap it right under the up-arrow if, still inside **forever** ![forever](../../assets/scratch/icon-block-forever.png). The down-arrow if moves down to make room.
+   ![The horizon stop, y position > 60, right under the up-arrow if](../../assets/scratch/shots/horizon-stop-under-up-arrow.png)
+3. Click the **green flag** ![Green flag](../../assets/scratch/icon-green-flag.png) and hold the up arrow. The cat stops at the horizon. If he stops too high or too low, change both `60`s and try again.
+
+The Code Hint shows only the up-arrow if and the new if under it.
 
 ```scratch
-@shot ../../assets/scratch/shots/walk-on-grass-script.png
-when green flag clicked
-go to x: 0 y: -100
-forever
-    if <key (right arrow) pressed?> then
-        change x by 10
-    if <key (left arrow) pressed?> then
-        change x by -10
-    if <key (up arrow) pressed?> then
-        change y by 10
-    if <(y position) > 60> then
-        set y to 60
-    if <key (down arrow) pressed?> then
-        change y by -10
-    if <(y position) < -120> then
-        set y to -120
+@shot ../../assets/scratch/shots/horizon-stop-under-up-arrow.png
+if <key (up arrow) pressed?> then
+    change y by 10
+if <(y position) > 60> then
+    set y to 60
 ```
-
-Your **go to x: y:** numbers can be different. That's your own starting spot.
 
 **Want more?** Bring in anything you made before: facing left and right or moving legs from [Lesson 2](../s3-walk-animation/), or the left and right screen wrap from [Lesson 1](../s2-forever-and-if/). It's up to you. Everything after this works with the simple cat.
 
-- [ ] The cat walks in all four directions and stays on the grass
+- [ ] The cat walks in all four directions and stops at the horizon
 - [ ] The green flag puts the cat on the starting spot you picked
 
 ## Part 3 · Shrink with distance
@@ -185,7 +150,7 @@ Your **go to x: y:** numbers can be different. That's your own starting spot.
 | --- | --- |
 | Size | **set size to ( (`80`) − ( (y position) / (`2`) ) ) %** ![set size to (100) %](../../assets/scratch/icon-block-set-size.png) |
 
-1. Drag **set size to (100) %** ![set size to (100) %](../../assets/scratch/icon-block-set-size.png) (Looks) into the forever loop, under the ground stop if (last in the loop).
+1. Drag **set size to (100) %** ![set size to (100) %](../../assets/scratch/icon-block-set-size.png) (Looks) into the forever loop, under the down-arrow if (last in the loop).
 2. From **Operators** ![Operators](../../assets/scratch/icon-cat-operators.png), drag **( ) − ( )** into its white oval. Type `80` on the left.
 3. Drag **( ) / ( )** ![( ) / ( )](../../assets/scratch/icon-block-divide.png) into the right side of the minus. Drag **y position** ![y position](../../assets/scratch/icon-block-y-position.png) (Motion) into its left space and type `2` on the right.
 4. Click the green flag. Walk up: the cat shrinks into the distance. Walk down: it grows toward you.
@@ -198,36 +163,22 @@ How the formula works:
 | `60` (at the horizon) | 80 − 30 | 50% |
 | `0` (halfway) | 80 − 0 | 80% |
 | `-100` (the start) | 80 + 50 | 130% |
-| `-120` (the ground stop) | 80 + 60 | 140% |
 
 **Try it: change the `2`.** A smaller number makes the change more dramatic. A bigger number makes it gentler. If you change it, use the same number for the crate in Part 4.
 
-| Divide by | At the horizon | At the ground stop | Feel |
+| Divide by | At the horizon | At the start | Feel |
 | --- | --- | --- | --- |
-| `2` | 50% | 140% | dramatic (this lesson) |
-| `3` | 60% | 120% | medium |
-| `4` | 65% | 110% | gentle |
+| `2` | 50% | 130% | dramatic (this lesson) |
+| `3` | 60% | 113% | medium |
+| `4` | 65% | 105% | gentle |
 
 You can change the `80` too. It makes the cat bigger or smaller everywhere: try `100` for a big cat or `60` for a small one.
 
+The Code Hint shows only the new block. It goes last inside **forever** ![forever](../../assets/scratch/icon-block-forever.png).
+
 ```scratch
-@shot ../../assets/scratch/shots/shrink-with-distance-script.png
-when green flag clicked
-go to x: 0 y: -100
-forever
-    if <key (right arrow) pressed?> then
-        change x by 10
-    if <key (left arrow) pressed?> then
-        change x by -10
-    if <key (up arrow) pressed?> then
-        change y by 10
-    if <(y position) > 60> then
-        set y to 60
-    if <key (down arrow) pressed?> then
-        change y by -10
-    if <(y position) < -120> then
-        set y to -120
-    set size to ((80) - ((y position) / (2))) %
+@shot ../../assets/scratch/shots/set-size-last-in-forever.png
+set size to ((80) - ((y position) / (2))) %
 ```
 
 - [ ] The cat is small near the horizon and big at the bottom of the stage
@@ -271,24 +222,14 @@ Optional. Far-away things also look slower. Use the cat's **size** to set how fa
 5. Do the same for the left arrow, with `-10`.
 6. Click the **green flag** ![Green flag](../../assets/scratch/icon-green-flag.png). Walk left and right near you, then up at the horizon. He moves slower far away.
 
+The Code Hint shows only the two ifs you changed.
+
 ```scratch
-@shot ../../assets/scratch/shots/slow-far-away-script.png
-when green flag clicked
-go to x: 0 y: -100
-forever
-    if <key (right arrow) pressed?> then
-        change x by (((10) * (size)) / (100))
-    if <key (left arrow) pressed?> then
-        change x by (((-10) * (size)) / (100))
-    if <key (up arrow) pressed?> then
-        change y by 10
-    if <(y position) > 60> then
-        set y to 60
-    if <key (down arrow) pressed?> then
-        change y by -10
-    if <(y position) < -120> then
-        set y to -120
-    set size to ((80) - ((y position) / (2))) %
+@shot ../../assets/scratch/shots/slow-far-away-left-right-ifs.png
+if <key (right arrow) pressed?> then
+    change x by (((10) * (size)) / (100))
+if <key (left arrow) pressed?> then
+    change x by (((-10) * (size)) / (100))
 ```
 
 **Your turn: up and down.** The cat still walks up and down at one speed. Can you slow that down far away too? Try it on the two **change y by** ![change y by (10)](../../assets/scratch/icon-block-change-y.png) blocks.
@@ -314,5 +255,5 @@ forever
 | The cat changed, not the crate | The blocks went on the cat. Click the **Crate** in the sprite pane first, then build them. |
 | The cat jumps to a strange spot on the green flag | The crate's script is on the cat by mistake. Drag it to the block palette and build it on the **Crate**. |
 | An if is stuck inside another if | Drag it out and drop it under the **bottom arm** of the if above. Compare with the Code Hint. |
-| The cat walks off the bottom | Add the ground stop: **y position < -120** → **set y to -120** ![set y to (0)](../../assets/scratch/icon-block-set-y.png). |
+| The cat walks off the bottom | Click the **green flag** ![Green flag](../../assets/scratch/icon-green-flag.png). He jumps back to his starting spot. |
 | The cat walks into the sky | Check the horizon if: **y position > 60** → **set y to 60** ![set y to (0)](../../assets/scratch/icon-block-set-y.png). |
