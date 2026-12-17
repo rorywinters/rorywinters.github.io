@@ -54,14 +54,14 @@ Same places as in [Lesson 0](../s1-meet-scratch/), plus:
 ```brief
 Part 1 · New project and the game loop
 1A · New | File → New · Title walk-cycle | Costumes tab: costume1 · costume2
-1B · Loop again | when green flag clicked → go to x: 0 y: 0 → forever | if right arrow → change x by 5 · if left arrow → change x by −5
+1B · Loop again | when green flag clicked → go to x: 0 y: 0 → forever | if right arrow → change x by 10 · if left arrow → change x by −10
 Part 2 · Face the way you walk
 2A · Style | Under go to x: 0 y: 0 | set rotation style (already left-right)
 2B · Turn | right if: point in direction 90 | left if: point in direction −90
 Part 3 · Walk cycle loop
 3 · Legs | new when green flag clicked → forever → if (build the or block first) | next costume · wait 0.15 · save walk-cycle.sb3
 Part 4 · All Around (optional)
-4 · All four ways | set rotation style: all around | right 90 · left −90 · up 0 · down 180 · change by ±10 | legs: (right or left) or (up or down) · save walk-cycle-all-around.sb3
+4 · All four ways | set rotation style: all around | right 90 · left −90 · up 0 · down 180 | legs: (right or left) or (up or down) · save walk-cycle-all-around.sb3
 Part 5 · Footsteps (optional)
 5 · Footsteps | New project footsteps · add the Pop sound | flag → go to 0, 0 → volume 30 → forever | each arrow if: change x ±10 → next costume → start sound Pop → wait 0.15
 ```
@@ -83,28 +83,28 @@ Part 5 · Footsteps (optional)
 
 ### 1B · Build the game loop again
 
-You built this in Lesson 1. Build it again from memory if you can; the table is here if you need it. **This time build only two if blocks, right arrow and left arrow.** No up, down or edge ifs.
+You built this in Lesson 1. Build it again from memory if you can; the table is here if you need it. **This time build only two if blocks, right arrow and left arrow.** No up, down or edge ifs. Keep the `10` that's already in the block; only the left arrow needs a minus sign.
 
 | Block, top to bottom | Category | Set it to |
 | --- | --- | --- |
 | **when green flag clicked** ![when green flag clicked](../../assets/scratch/icon-block-when-flag-clicked.png) | Events | |
 | **go to x: () y: ()** ![go to x: () y: ()](../../assets/scratch/icon-block-go-to-xy.png) | Motion | x `0`, y `0` |
 | **forever** ![forever](../../assets/scratch/icon-block-forever.png) | Control | |
-| **if < > then** ![if < > then](../../assets/scratch/icon-block-if-then.png) with **key (right arrow) pressed?** ![key (space) pressed?](../../assets/scratch/icon-block-key-pressed.png) | Control + Sensing | inside: **change x by** ![change x by (10)](../../assets/scratch/icon-block-change-x.png) `5` |
-| **if < > then** ![if < > then](../../assets/scratch/icon-block-if-then.png) with **key (left arrow) pressed?** ![key (space) pressed?](../../assets/scratch/icon-block-key-pressed.png) | Control + Sensing | inside: **change x by** ![change x by (10)](../../assets/scratch/icon-block-change-x.png) `-5` |
+| **if < > then** ![if < > then](../../assets/scratch/icon-block-if-then.png) with **key (right arrow) pressed?** ![key (space) pressed?](../../assets/scratch/icon-block-key-pressed.png) | Control + Sensing | inside: **change x by** ![change x by (10)](../../assets/scratch/icon-block-change-x.png) `10` (already there) |
+| **if < > then** ![if < > then](../../assets/scratch/icon-block-if-then.png) with **key (left arrow) pressed?** ![key (space) pressed?](../../assets/scratch/icon-block-key-pressed.png) | Control + Sensing | inside: **change x by** ![change x by (10)](../../assets/scratch/icon-block-change-x.png) `-10` |
 
 1. Build the script from the table: just two **if** ![if < > then](../../assets/scratch/icon-block-if-then.png) blocks, both inside **forever** ![forever](../../assets/scratch/icon-block-forever.png), one under the other.
 2. Click once on the stage, then click the **green flag** ![Green flag](../../assets/scratch/icon-green-flag.png). Hold the right arrow, then the left arrow. The cat glides both ways, still facing right.
 
 ```scratch
-@shot ../../assets/scratch/shots/game-loop-left-right-only.png
+@shot ../../assets/scratch/shots/walk-loop-left-right-10.png
 when green flag clicked
 go to x: 0 y: 0
 forever
     if <key (right arrow) pressed?> then
-        change x by 5
+        change x by 10
     if <key (left arrow) pressed?> then
-        change x by -5
+        change x by -10
 ```
 
 - [ ] The cat glides right and left with no pause
@@ -128,26 +128,26 @@ forever
 | right arrow | **point in direction** ![point in direction (90)](../../assets/scratch/icon-block-point-in-direction.png) `90` |
 | left arrow | **point in direction** ![point in direction (90)](../../assets/scratch/icon-block-point-in-direction.png) `-90` |
 
-1. Drag **point in direction (90)** ![point in direction (90)](../../assets/scratch/icon-block-point-in-direction.png) into the right-arrow **if** ![if < > then](../../assets/scratch/icon-block-if-then.png), above **change x by 5** ![change x by (10)](../../assets/scratch/icon-block-change-x.png). It already says `90` (90 means facing right).
+1. Drag **point in direction (90)** ![point in direction (90)](../../assets/scratch/icon-block-point-in-direction.png) into the right-arrow **if** ![if < > then](../../assets/scratch/icon-block-if-then.png), above **change x by 10** ![change x by (10)](../../assets/scratch/icon-block-change-x.png). It already says `90` (90 means facing right).
    ![The direction dial for 90: the arrow points right](../../assets/scratch/shots/direction-dial-90.png)
-2. Put another into the left-arrow **if** ![if < > then](../../assets/scratch/icon-block-if-then.png), above **change x by -5**. Click the `90`: a round blue dial pops up. Type `-90` (the number in the box changes and the dial's arrow swings to point left), then click an empty spot to close the dial.
+2. Put another into the left-arrow **if** ![if < > then](../../assets/scratch/icon-block-if-then.png), above **change x by -10**. Click the `90`: a round blue dial pops up. Type `-90` (the number in the box changes and the dial's arrow swings to point left), then click an empty spot to close the dial.
    ![The direction dial after typing -90: the arrow points left](../../assets/scratch/shots/direction-dial-minus-90.png)
 3. Click the green flag and press left. The cat flips to face left. Press right and it faces right again.
 
 > **Pick the right one:** without **left-right**, direction −90 turns the cat upside down.
 
 ```scratch
-@shot ../../assets/scratch/shots/walk-cycle-movement-script.png
+@shot ../../assets/scratch/shots/walk-cycle-movement-script-10.png
 when green flag clicked
 go to x: 0 y: 0
 set rotation style (left-right)
 forever
     if <key (right arrow) pressed?> then
         point in direction (90)
-        change x by 5
+        change x by 10
     if <key (left arrow) pressed?> then
         point in direction (-90)
-        change x by -5
+        change x by -10
 ```
 
 - [ ] The cat faces left walking left and right walking right, never upside down
@@ -166,21 +166,21 @@ forever
 5. Now drag the whole green block (grab it by the word **or** ![< > or < >](../../assets/scratch/icon-block-or.png)) into the if's hole. It's wide: if it runs off the edge or under the zoom buttons, scroll the code area.
 6. Inside the if, put **next costume** ![next costume](../../assets/scratch/icon-block-next-costume.png) (Looks) and then **wait (1) seconds** ![wait (1) seconds](../../assets/scratch/icon-block-wait.png) (Control). Type `0.15` in the wait.
 7. Click the green flag and walk left and right. The legs move while a key is down and stop when you let go.
-   ![Both finished scripts: movement on top, legs underneath](../../assets/scratch/shots/walk-cycle-both-scripts.png)
+   ![Both finished scripts: movement on top, legs underneath](../../assets/scratch/shots/walk-cycle-both-scripts-10.png)
 8. Save it: click the project title box at the top of Scratch and change the name to `walk-cycle`. (Click the grey box to copy the name, then click in the title box and press **Ctrl+V**.) Then choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your file **walk-cycle.sb3** goes to your **Downloads** folder. The grey box only copies the name. It doesn't download anything.
 
 ```scratch
-@shot ../../assets/scratch/shots/walk-cycle-both-scripts.png
+@shot ../../assets/scratch/shots/walk-cycle-both-scripts-10.png
 when green flag clicked
 go to x: 0 y: 0
 set rotation style (left-right)
 forever
     if <key (right arrow) pressed?> then
         point in direction (90)
-        change x by 5
+        change x by 10
     if <key (left arrow) pressed?> then
         point in direction (-90)
-        change x by -5
+        change x by -10
 
 when green flag clicked
 forever
@@ -211,24 +211,23 @@ Optional. In Part 2 the cat only faced left or right. With **all around**, a spr
 1. Change the title box to `walk-cycle-all-around`. Your Part 3 file stays safe.
 2. In the movement script, click the little ▼ on **set rotation style** ![set rotation style](../../assets/scratch/icon-block-set-rotation-style.png) and choose **all around**.
    ![The set rotation style list open: left-right, don't rotate and all around](../../assets/scratch/shots/set-rotation-style-dropdown.png)
-3. In the right-arrow **if** ![if < > then](../../assets/scratch/icon-block-if-then.png), change the `5` to `10`. In the left-arrow **if** ![if < > then](../../assets/scratch/icon-block-if-then.png), change the `-5` to `-10`.
-4. Right-click the left-arrow **if** ![if < > then](../../assets/scratch/icon-block-if-then.png) and choose **duplicate**. Drop the copy at the bottom, still inside **forever** ![forever](../../assets/scratch/icon-block-forever.png). Set its key to **up arrow** and its direction to `0`. Drag **change x by** ![change x by (10)](../../assets/scratch/icon-block-change-x.png) out to the palette and put **change y by** ![change y by (10)](../../assets/scratch/icon-block-change-y.png) `10` in its place.
-5. Duplicate the up-arrow **if** ![if < > then](../../assets/scratch/icon-block-if-then.png) and drop the copy under it. Set its key to **down arrow**, its direction to `180` and **change y by** ![change y by (10)](../../assets/scratch/icon-block-change-y.png) to `-10`.
-6. Click the **green flag** ![Green flag](../../assets/scratch/icon-green-flag.png) and hold each arrow. The cat points the way it moves. Walking left, it is upside down. That's normal: **all around** really turns the picture.
+3. Right-click the left-arrow **if** ![if < > then](../../assets/scratch/icon-block-if-then.png) and choose **duplicate**. Drop the copy at the bottom, still inside **forever** ![forever](../../assets/scratch/icon-block-forever.png). Set its key to **up arrow** and its direction to `0`. Drag **change x by** ![change x by (10)](../../assets/scratch/icon-block-change-x.png) out to the palette and put **change y by** ![change y by (10)](../../assets/scratch/icon-block-change-y.png) `10` in its place.
+4. Duplicate the up-arrow **if** ![if < > then](../../assets/scratch/icon-block-if-then.png) and drop the copy under it. Set its key to **down arrow**, its direction to `180` and **change y by** ![change y by (10)](../../assets/scratch/icon-block-change-y.png) to `-10`.
+5. Click the **green flag** ![Green flag](../../assets/scratch/icon-green-flag.png) and hold each arrow. The cat points the way it moves. Walking left, it is upside down. That's normal: **all around** really turns the picture.
 
 **The legs, for all four arrows**
 
 Now the cat slides up and down with stiff legs, because the legs script only checks right and left. One **or** ![< > or < >](../../assets/scratch/icon-block-or.png) has two holes, and you need four keys. So you put two **or** ![< > or < >](../../assets/scratch/icon-block-or.png) blocks inside a third one.
 
-7. In the legs script, drag the green **or** ![< > or < >](../../assets/scratch/icon-block-or.png) block out of the **if** ![if < > then](../../assets/scratch/icon-block-if-then.png) and drop it in an **empty spot**. Grab it by the word **or** ![< > or < >](../../assets/scratch/icon-block-or.png), so both keys come with it.
-8. From **Operators** ![Operators](../../assets/scratch/icon-cat-operators.png), drag a new **or** ![< > or < >](../../assets/scratch/icon-block-or.png) into another empty spot. Drag a second new **or** ![< > or < >](../../assets/scratch/icon-block-or.png) into its **right** hole.
-9. Drag your old **or** ![< > or < >](../../assets/scratch/icon-block-or.png) (right arrow, left arrow) into the **left** hole of the new one. Grab it by the word **or** ![< > or < >](../../assets/scratch/icon-block-or.png) again.
+6. In the legs script, drag the green **or** ![< > or < >](../../assets/scratch/icon-block-or.png) block out of the **if** ![if < > then](../../assets/scratch/icon-block-if-then.png) and drop it in an **empty spot**. Grab it by the word **or** ![< > or < >](../../assets/scratch/icon-block-or.png), so both keys come with it.
+7. From **Operators** ![Operators](../../assets/scratch/icon-cat-operators.png), drag a new **or** ![< > or < >](../../assets/scratch/icon-block-or.png) into another empty spot. Drag a second new **or** ![< > or < >](../../assets/scratch/icon-block-or.png) into its **right** hole.
+8. Drag your old **or** ![< > or < >](../../assets/scratch/icon-block-or.png) (right arrow, left arrow) into the **left** hole of the new one. Grab it by the word **or** ![< > or < >](../../assets/scratch/icon-block-or.png) again.
    @hint ![Two or blocks sit inside a third one: 1 is your or from Part 3, 2 is the new or that holds both, 3 is another new or in the right hole](../../assets/scratch/shots/or-block-four-keys-nested.png)
-10. From **Sensing** ![Sensing](../../assets/scratch/icon-cat-sensing.png), drag a **key (space) pressed?** ![key (space) pressed?](../../assets/scratch/icon-block-key-pressed.png) into each of the two empty holes. Set them to **up arrow** and **down arrow**.
-11. Drag the whole green block into the hole of the legs **if** ![if < > then](../../assets/scratch/icon-block-if-then.png). Grab it by the **middle** word **or** ![< > or < >](../../assets/scratch/icon-block-or.png), so all four keys come with it. It's very wide: scroll the code area if it runs off the edge.
+9. From **Sensing** ![Sensing](../../assets/scratch/icon-cat-sensing.png), drag a **key (space) pressed?** ![key (space) pressed?](../../assets/scratch/icon-block-key-pressed.png) into each of the two empty holes. Set them to **up arrow** and **down arrow**.
+10. Drag the whole green block into the hole of the legs **if** ![if < > then](../../assets/scratch/icon-block-if-then.png). Grab it by the **middle** word **or** ![< > or < >](../../assets/scratch/icon-block-or.png), so all four keys come with it. It's very wide: scroll the code area if it runs off the edge.
    ![Both finished scripts: movement with all around and four arrow ifs, and the legs script with four keys joined by or](../../assets/scratch/shots/all-around-four-directions-four-key-legs.png)
-12. Click the **green flag** ![Green flag](../../assets/scratch/icon-green-flag.png) and hold each arrow. The legs move all four ways, and stop when you let go.
-13. Choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your file **walk-cycle-all-around.sb3** goes to your **Downloads** folder.
+11. Click the **green flag** ![Green flag](../../assets/scratch/icon-green-flag.png) and hold each arrow. The legs move all four ways, and stop when you let go.
+12. Choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your file **walk-cycle-all-around.sb3** goes to your **Downloads** folder.
 
 ```scratch
 @shot ../../assets/scratch/shots/all-around-four-directions-four-key-legs.png
@@ -317,6 +316,6 @@ forever
 | The legs flip far too fast | The **wait 0.15** is missing or outside the if. |
 | The whole cat stutters while walking | The **wait** ![wait (1) seconds](../../assets/scratch/icon-block-wait.png) got into the movement loop. Move it to the legs script. |
 | Legs move even when standing | **next costume** ![next costume](../../assets/scratch/icon-block-next-costume.png) is outside the if. Drag it inside. |
-| In Part 4 the legs don't move going up or down | The legs script still has only two keys. Build the four-key **or** ![< > or < >](../../assets/scratch/icon-block-or.png) (Part 4, steps 7 to 11). |
+| In Part 4 the legs don't move going up or down | The legs script still has only two keys. Build the four-key **or** ![< > or < >](../../assets/scratch/icon-block-or.png) (Part 4, steps 6 to 10). |
 | The legs freeze halfway | That's fine. The cat stops on whichever costume it was on. |
 | The if says **key [or] pressed?**, or **or** ![< > or < >](../../assets/scratch/icon-block-or.png) sits loose beside the if | A key block was dropped on the if instead of into **or** ![< > or < >](../../assets/scratch/icon-block-or.png). Build **or** ![< > or < >](../../assets/scratch/icon-block-or.png) with both keys in an empty spot, then drag it in (Part 3, step 4 Hint). |

@@ -27,7 +27,7 @@ Your player glides straight through the walls. Now each move checks **touching c
 | --- | --- |
 | **Collision** | Two things touching in a game. |
 | **touching color ( )?** ![touching color ( )?](../../assets/scratch/icon-block-touching-color.png) | A Sensing block. True when any part of the sprite sits on that colour. |
-| **Undo the move** | Take the same step backwards (3 forward, then −3) so the player ends up where it was. |
+| **Undo the move** | Take the same step backwards (10 forward, then −10) so the player ends up where it was. |
 | **Nested if** | An **if** ![if < > then](../../assets/scratch/icon-block-if-then.png) inside another **if** ![if < > then](../../assets/scratch/icon-block-if-then.png). |
 
 ### Colour key
@@ -50,8 +50,8 @@ Part 1 · Open and save a copy
 Part 2 · Pick the wall colour
 2 · Colour | touching color ( )? → click the colour circle | eyedropper → click a blue wall
 Part 3 · Check after every move
-3A · Right | inside if right arrow: after change x by 3 | if touching wall blue? → change x by -3
-3B · The rest | duplicate the inner if into left, up, down | left +3 · up change y by -3 · down change y by 3
+3A · Right | inside if right arrow: after change x by 10 | if touching wall blue? → change x by -10
+3B · The rest | duplicate the inner if into left, up, down | left +10 · up change y by -10 · down change y by 10
 Part 4 · Test the maze
 4 · Test | drive every path · slide along walls | Save maze-game-2.sb3
 Extra · Finished early? (optional)
@@ -83,12 +83,12 @@ Bump | start sound pop inside each wall if
 
 | Inside **if key (right arrow) pressed?** | Blocks, top to bottom |
 | --- | --- |
-| 1 | **change x by** ![change x by (10)](../../assets/scratch/icon-block-change-x.png) `3` (already there) |
-| 2 | **if** ![if < > then](../../assets/scratch/icon-block-if-then.png) **touching color (blue)?** ![touching color ( )?](../../assets/scratch/icon-block-touching-color.png) **then** → **change x by** ![change x by (10)](../../assets/scratch/icon-block-change-x.png) `-3` |
+| 1 | **change x by** ![change x by (10)](../../assets/scratch/icon-block-change-x.png) `10` (already there) |
+| 2 | **if** ![if < > then](../../assets/scratch/icon-block-if-then.png) **touching color (blue)?** ![touching color ( )?](../../assets/scratch/icon-block-touching-color.png) **then** → **change x by** ![change x by (10)](../../assets/scratch/icon-block-change-x.png) `-10` |
 
-1. Drag a new **if** ![if < > then](../../assets/scratch/icon-block-if-then.png) (Control) inside the **right arrow** if, under **change x by 3**.
+1. Drag a new **if** ![if < > then](../../assets/scratch/icon-block-if-then.png) (Control) inside the **right arrow** if, under **change x by 10**.
 2. Drop your blue **touching color** ![touching color ( )?](../../assets/scratch/icon-block-touching-color.png) into its pointed hole.
-3. Inside the new if, put **change x by** ![change x by (10)](../../assets/scratch/icon-block-change-x.png) and type `-3`.
+3. Inside the new if, put **change x by** ![change x by (10)](../../assets/scratch/icon-block-change-x.png) and type `-10`.
 4. Click the green flag and drive right into a wall. The player stops at the wall.
 
 The player moves 3, checks, and if it landed on blue it moves back 3. Both happen before the screen redraws, so you never see it inside the wall.
@@ -99,12 +99,12 @@ The player moves 3, checks, and if it landed on blue it moves back 3. Both happe
 
 | Key | Move | Inner if (touching blue) |
 | --- | --- | --- |
-| left arrow | **change x by** ![change x by (10)](../../assets/scratch/icon-block-change-x.png) `-3` | **change x by** ![change x by (10)](../../assets/scratch/icon-block-change-x.png) `3` |
-| up arrow | **change y by** ![change y by (10)](../../assets/scratch/icon-block-change-y.png) `3` | **change y by** ![change y by (10)](../../assets/scratch/icon-block-change-y.png) `-3` |
-| down arrow | **change y by** ![change y by (10)](../../assets/scratch/icon-block-change-y.png) `-3` | **change y by** ![change y by (10)](../../assets/scratch/icon-block-change-y.png) `3` |
+| left arrow | **change x by** ![change x by (10)](../../assets/scratch/icon-block-change-x.png) `-10` | **change x by** ![change x by (10)](../../assets/scratch/icon-block-change-x.png) `10` |
+| up arrow | **change y by** ![change y by (10)](../../assets/scratch/icon-block-change-y.png) `10` | **change y by** ![change y by (10)](../../assets/scratch/icon-block-change-y.png) `-10` |
+| down arrow | **change y by** ![change y by (10)](../../assets/scratch/icon-block-change-y.png) `-10` | **change y by** ![change y by (10)](../../assets/scratch/icon-block-change-y.png) `10` |
 
 1. Right-click the inner **if touching color** block and choose **duplicate**. Drop the copy inside the **left arrow** if, under its change block.
-2. Change its number to `3`, so it undoes the step left.
+2. Change its number to `10`, so it undoes the step left.
 3. Do the same for **up arrow** and **down arrow**. For those two, drag **change x by** ![change x by (10)](../../assets/scratch/icon-block-change-x.png) out to the palette and snap in **change y by** ![change y by (10)](../../assets/scratch/icon-block-change-y.png) with the number from the table. The undo is always the opposite of the move.
 
 - [ ] Four key ifs, each with its own wall if inside
@@ -131,5 +131,5 @@ Optional. Put **start sound (pop)** ![start sound ( )](../../assets/scratch/icon
 | The player still goes through walls | The colour circle isn't exactly the wall blue. Use the eyedropper again and click the middle of a wall. |
 | Some walls work and others don't | Those walls are a slightly different blue. Fix their **Fill** ![Fill](../../assets/scratch/icon-paint-fill-colour.png) in the backdrop so all walls match. |
 | The player gets stuck and can't move at all | It started on a wall. Change the start numbers in **go to x: y:** ![go to x: () y: ()](../../assets/scratch/icon-block-go-to-xy.png). |
-| One direction gets stuck | That inner if has the same sign as its move. The undo must be the opposite (3 → −3). |
+| One direction gets stuck | That inner if has the same sign as its move. The undo must be the opposite (10 → −10). |
 | The player shakes at walls | Make sure each wall if is inside its own key if, not loose in the forever loop. |

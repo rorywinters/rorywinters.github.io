@@ -1,5 +1,12 @@
 [
   {
+    "id": "scratch-loops-10-dec17",
+    "date": "Dec 17",
+    "title": "Scratch Lessons 2, 7, 10 and 11: rebuilt movement loops use the default 10 and -10. Lesson 2 has three new code pictures",
+    "url": "/scratch/s3-walk-animation/",
+    "note": "Lesson 2: check the Code Hints in 1B, 2B and Part 3. Lesson 7, Part 1B: does the car steer well at 10? Lessons 10 and 11: drive the maze at 10 and check the walls still stop the player. The Projectiles extra now moves the shot 15 steps, so it stays ahead of the player."
+  },
+  {
     "id": "scratch-2-footsteps-one-dec17",
     "date": "Dec 17",
     "title": "Scratch Lesson 2, Part 5 Footsteps: 5B removed, so it's one short script about the sound",
@@ -25,7 +32,7 @@
     "date": "Dec 17",
     "title": "Scratch Lesson 2 (Walk Animation), Part 4 All Around: screen wrap removed, and the legs now move for all four arrows with the nested or block (your new screenshot and Code Hint)",
     "url": "/scratch/s3-walk-animation/",
-    "note": "Open Part 4 and follow steps 7 to 13. Open the Hint on step 9, then the Code Hint: it should show one Copy button, not two."
+    "note": "Open Part 4 and follow steps 6 to 12. Open the Hint on step 8, then the Code Hint: it should show one Copy button, not two."
   },
   {
     "id": "scratch-zoom-tip-dec15",

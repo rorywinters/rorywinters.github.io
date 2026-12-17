@@ -49,7 +49,7 @@ Same places as before. **Make a Variable** ![Make a Variable](../../assets/scrat
 ```brief
 Part 1 · The car
 1A · Draw | Paint · name Car | Body #D93636 80×40 · window #BDE7F7 · 2 black wheels
-1B · Steer | flag → go to x 0 y −140 → forever | ← → change x by ±6 · keep x between −150 and 150
+1B · Steer | flag → go to x 0 y −140 → forever | ← → change x by ±10 · keep x between −150 and 150
 Part 2 · The barrel
 2 · Draw | Paint · name Barrel | Orange circle #F28C28 about 30 · white stripe across
 Part 3 · Lanes
@@ -83,7 +83,7 @@ Crash sound | Sounds tab → Choose a Sound → Crash Cymbal · play sound until
 | Car's script | Blocks |
 | --- | --- |
 | Start | **when green flag clicked** ![when green flag clicked](../../assets/scratch/icon-block-when-flag-clicked.png) → **go to x:** `0` **y:** `-140` → **go to [front] layer** ![go to (front) layer](../../assets/scratch/icon-block-go-to-layer.png) → **forever** ![forever](../../assets/scratch/icon-block-forever.png) |
-| In the loop | right arrow if: **change x by** ![change x by (10)](../../assets/scratch/icon-block-change-x.png) `6` · left arrow if: **change x by** ![change x by (10)](../../assets/scratch/icon-block-change-x.png) `-6` |
+| In the loop | right arrow if: **change x by** ![change x by (10)](../../assets/scratch/icon-block-change-x.png) `10` (already there) · left arrow if: **change x by** ![change x by (10)](../../assets/scratch/icon-block-change-x.png) `-10` |
 | Keep on the road | **if x position > 150 → set x to** `150` · **if x position < -150 → set x to** `-150` |
 
 1. Build the car's script. The ifs are the same as [Lesson 1](../s2-forever-and-if/#part2).

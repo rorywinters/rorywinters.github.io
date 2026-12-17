@@ -51,7 +51,7 @@ Part 2 · Face the way you move
 Part 3 · The shot
 3A · Paint | Paint · Circle · Fill #000000 · tiny | name Shot · flag → hide · when I receive clear → hide
 3B · Fire | Player: when space key pressed → create clone of Shot
-3C · Fly | Shot: when I start as a clone → go to Player → point in direction (direction of Player) → show | repeat until touching blue? or touching edge?: move 8 → delete this clone · Save
+3C · Fly | Shot: when I start as a clone → go to Player → point in direction (direction of Player) → show | repeat until touching blue? or touching edge?: move 15 → delete this clone · Save
 Extra · Finished early? (optional)
 Pew | start sound in the Player's space script
 ```
@@ -106,7 +106,7 @@ Pew | start sound in the Player's space script
 
 | Shot script | Blocks, top to bottom |
 | --- | --- |
-| Fly | **when I start as a clone** ![when I start as a clone](../../assets/scratch/icon-block-when-start-as-clone.png) → **go to (Player)** ![go to (random position)](../../assets/scratch/icon-block-go-to-random.png) → **point in direction ( (direction) of (Player) )** ![point in direction (90)](../../assets/scratch/icon-block-point-in-direction.png) → **show** ![show](../../assets/scratch/icon-block-show.png) → **repeat until < < touching color (blue)? > or < touching (edge)? > >** ![repeat until < >](../../assets/scratch/icon-block-repeat-until.png) ![< > or < >](../../assets/scratch/icon-block-or.png) [ **move (`8`) steps** ![move (10) steps](../../assets/scratch/icon-block-move-steps.png) ] → **delete this clone** ![delete this clone](../../assets/scratch/icon-block-delete-this-clone.png) |
+| Fly | **when I start as a clone** ![when I start as a clone](../../assets/scratch/icon-block-when-start-as-clone.png) → **go to (Player)** ![go to (random position)](../../assets/scratch/icon-block-go-to-random.png) → **point in direction ( (direction) of (Player) )** ![point in direction (90)](../../assets/scratch/icon-block-point-in-direction.png) → **show** ![show](../../assets/scratch/icon-block-show.png) → **repeat until < < touching color (blue)? > or < touching (edge)? > >** ![repeat until < >](../../assets/scratch/icon-block-repeat-until.png) ![< > or < >](../../assets/scratch/icon-block-or.png) [ **move (`15`) steps** ![move (10) steps](../../assets/scratch/icon-block-move-steps.png) ] → **delete this clone** ![delete this clone](../../assets/scratch/icon-block-delete-this-clone.png) |
 
 1. Click **Shot** and build the Fly script.
 2. For the direction: drag **(backdrop #) of (Stage)** from Sensing into **point in direction**. Change **Stage** to **Player** first, then the left dropdown to **direction**.

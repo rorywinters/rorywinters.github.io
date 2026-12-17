@@ -58,9 +58,9 @@ Part 2 · Paint the maze
 Part 3 · Paint the player
 3 · Player | Choose a Sprite → Paint · Circle · Fill #FFD400 · Shift-drag | name Player · Size until it fits a path easily
 Part 4 · Move the player
-4 · Loop | flag → go to x: -200 y: -150 → forever | 4 ifs: key arrow pressed? → change x/y by 3 · Save maze-game.sb3
+4 · Loop | flag → go to x: -200 y: -150 → forever | 4 ifs: key arrow pressed? → change x/y by 10 · Save maze-game.sb3
 Extra · Finished early? (optional)
-Speed | try 2 and 4 instead of 3 · keep all four the same
+Speed | try 5 instead of 10 · keep all four the same
 ```
 
 ## Part 1 · Start the project
@@ -134,14 +134,14 @@ Speed | try 2 and 4 instead of 3 · keep all four the same
 
 | if … then | Condition (Sensing) | Block inside (Motion) |
 | --- | --- | --- |
-| 1 | **key (right arrow) pressed?** ![key (space) pressed?](../../assets/scratch/icon-block-key-pressed.png) | **change x by** ![change x by (10)](../../assets/scratch/icon-block-change-x.png) `3` |
-| 2 | **key (left arrow) pressed?** ![key (space) pressed?](../../assets/scratch/icon-block-key-pressed.png) | **change x by** ![change x by (10)](../../assets/scratch/icon-block-change-x.png) `-3` |
-| 3 | **key (up arrow) pressed?** ![key (space) pressed?](../../assets/scratch/icon-block-key-pressed.png) | **change y by** ![change y by (10)](../../assets/scratch/icon-block-change-y.png) `3` |
-| 4 | **key (down arrow) pressed?** ![key (space) pressed?](../../assets/scratch/icon-block-key-pressed.png) | **change y by** ![change y by (10)](../../assets/scratch/icon-block-change-y.png) `-3` |
+| 1 | **key (right arrow) pressed?** ![key (space) pressed?](../../assets/scratch/icon-block-key-pressed.png) | **change x by** ![change x by (10)](../../assets/scratch/icon-block-change-x.png) `10` (already there) |
+| 2 | **key (left arrow) pressed?** ![key (space) pressed?](../../assets/scratch/icon-block-key-pressed.png) | **change x by** ![change x by (10)](../../assets/scratch/icon-block-change-x.png) `-10` |
+| 3 | **key (up arrow) pressed?** ![key (space) pressed?](../../assets/scratch/icon-block-key-pressed.png) | **change y by** ![change y by (10)](../../assets/scratch/icon-block-change-y.png) `10` (already there) |
+| 4 | **key (down arrow) pressed?** ![key (space) pressed?](../../assets/scratch/icon-block-key-pressed.png) | **change y by** ![change y by (10)](../../assets/scratch/icon-block-change-y.png) `-10` |
 
 1. With **Player** picked, click the **Code** ![Code tab](../../assets/scratch/icon-tab-code.png) tab.
 2. Build the start script from the first table. Type `-200` and `-150` into **go to x: y:** ![go to x: () y: ()](../../assets/scratch/icon-block-go-to-xy.png). That spot is the bottom-left of the maze, your spawn point.
-3. Inside **forever** ![forever](../../assets/scratch/icon-block-forever.png), build the four **if** ![if < > then](../../assets/scratch/icon-block-if-then.png) blocks from the second table, the same way as in [Smooth Moves Part 2C](../s2-forever-and-if/#part2). The speed is `3` this time, because maze paths are narrow.
+3. Inside **forever** ![forever](../../assets/scratch/icon-block-forever.png), build the four **if** ![if < > then](../../assets/scratch/icon-block-if-then.png) blocks from the second table, the same way as in [Smooth Moves Part 2C](../s2-forever-and-if/#part2).
 4. Click the **green flag** ![Green flag](../../assets/scratch/icon-green-flag.png). The player jumps to the bottom-left and glides with the arrow keys. It still goes straight through walls; you fix that next lesson.
 5. If the start spot lands on a wall, drag the player to an open spot near the bottom-left, read its **x** ![x position](../../assets/scratch/icon-sprite-x.png) and **y** ![y position](../../assets/scratch/icon-sprite-y.png) in the sprite info, and type those numbers into **go to x: y:** ![go to x: () y: ()](../../assets/scratch/icon-block-go-to-xy.png) instead.
 6. Save it: click the project title box at the top of Scratch and change the name to `maze-game`. (Click the grey box to copy the name, then click in the title box and press **Ctrl+V**.) Then choose **File → Save to your computer** ![File menu](../../assets/scratch/icon-menu-file.png). Your file **maze-game.sb3** goes to your **Downloads** folder. The grey box only copies the name. It doesn't download anything.
@@ -152,7 +152,7 @@ Speed | try 2 and 4 instead of 3 · keep all four the same
 
 ## Extra · Finished early?
 
-Optional. Try speeds of `2` and `4` instead of `3` in all four ifs. Which feels best for your maze? Keep all four numbers the same size.
+Optional. Is the player too fast for your maze? Try `5` and `-5` instead of `10` and `-10`. Keep all four numbers the same size. In the next lesson, use your own number wherever it says `10`.
 
 ## Troubleshooting
 

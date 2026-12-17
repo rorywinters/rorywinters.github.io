@@ -1209,6 +1209,18 @@
   ]
  },
  {
+  "file": "shots/walk-cycle-both-scripts-10.png",
+  "label": "Both finished Part 3 scripts: movement on top, legs underneath",
+  "where": "Code area, cat (Sprite1)",
+  "shows": "change x by 10 / -10; right or left key; next costume; wait 0.15",
+  "version": "Scratch 3 (drawn with scratch-blocks, not a screenshot)",
+  "added": "2026-12-17",
+  "label_from": "claude-drawn",
+  "used_in": [
+   "scratch/s3-walk-animation/"
+  ]
+ },
+ {
   "file": "shots/walk-cycle-both-scripts.png",
   "label": "Walk Animation finished code: movement script (go to, set rotation style left-right, two ifs with point in direction and change x) and legs script (forever, if right or left arrow, next costume, wait 0.15)",
   "where": "Code area",
@@ -1216,9 +1228,17 @@
   "version": "Scratch 3 (web)",
   "added": "2026-12-12",
   "label_from": "rory-chat",
-  "used_in": [
-   "scratch/s3-walk-animation/"
-  ]
+  "used_in": []
+ },
+ {
+  "file": "shots/walk-cycle-movement-script-10.png",
+  "label": "The movement script: the cat faces the way it walks",
+  "where": "Code area, cat (Sprite1)",
+  "shows": "left-right; direction 90 / -90; change x by 10 / -10",
+  "version": "Scratch 3 (drawn with scratch-blocks, not a screenshot)",
+  "added": "2026-12-17",
+  "label_from": "claude-drawn",
+  "used_in": []
  },
  {
   "file": "shots/walk-cycle-movement-script.png",
@@ -1228,6 +1248,16 @@
   "version": "Scratch 3 (web)",
   "added": "2026-12-12",
   "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/walk-loop-left-right-10.png",
+  "label": "The left and right movement loop with the default 10 and -10",
+  "where": "Code area, cat (Sprite1)",
+  "shows": "go to 0, 0; change x by 10 / -10",
+  "version": "Scratch 3 (drawn with scratch-blocks, not a screenshot)",
+  "added": "2026-12-17",
+  "label_from": "claude-drawn",
   "used_in": []
  },
  {
