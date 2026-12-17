@@ -77,7 +77,7 @@ Hair | Draw 3 hairs · select all 3 · rotate them together
 
 1. Press and hold the **top button** in the toolbar until a list opens, then pick **Select Box** ![Select Box: an arrow in a dashed square](../../assets/blender5.3/icon-tool-select-box-list.png). The small triangle in the button's corner means it holds more tools. You're still in Draw Mode.
    ![Select tools list | The list that opens from the top toolbar button: Tweak, Select Lasso, Select Box, Select Circle](../../assets/blender5.3/shots/gp-draw-select-tools-list.png)
-2. Drag a box around the smile. It highlights.
+2. Drag a box around the smile. A thin orange line shows along the middle of it: that means it's selected.
 
 ### 2B · Move, rotate, scale
 
@@ -118,6 +118,7 @@ Optional. Draw three hairs, select all three with Box select and rotate them tog
 | Problem | Fix |
 | --- | --- |
 | No select tools in the toolbar | Check Blender 5.3 and that the Mode menu says Draw Mode. |
+| The orange line is on the wrong part | Drag a new box around only the part you want. The new selection replaces the old one. |
 | Dragging draws instead of selecting | Click a select tool first; the Draw tool always draws. |
 | Can't find Flip View | It's inside a submenu: **View → Navigation → Flip View**. |
 | Flip View does nothing | Look through the camera first (**View → Cameras → Active Camera**). |

@@ -811,6 +811,16 @@
   ]
  },
  {
+  "file": "shots/gp-draw-selected-line-orange.png",
+  "label": "A selected Grease Pencil line: a thin orange line runs along the middle of it",
+  "where": "3D Viewport, Grease Pencil Draw Mode",
+  "shows": "The head circle is selected; the eyes and smile are not. The view is flipped.",
+  "version": "Blender 5.3",
+  "added": "2026-12-17",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
   "file": "shots/gp-draw-stroke-fill-both-buttons.png",
   "label": "The Stroke, Fill and Both shape buttons, named",
   "where": "Tool settings bar, above the 3D Viewport",
