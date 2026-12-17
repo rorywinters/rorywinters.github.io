@@ -79,14 +79,15 @@ Slow far away | right: change x by (10 × size ÷ 100) · left: change x by (−
 2. Click the **Stage** pane, far right of the sprite pane. Click the **Backdrops** tab. A blank white backdrop opens in the paint editor. (Its name box still says **Costume**; that's normal.) The paler rectangle in the middle is the part that shows on the stage.
    - You don't need a new backdrop. If you clicked the round picture button under the Stage and got **backdrop2**, that's fine: paint on that one.
    ![The Backdrops tab with a blank backdrop open in the paint editor. The paler rectangle in the middle is the stage. The name box here says backdrop2; yours may say backdrop1](../../assets/scratch/shots/backdrops-tab-blank.png)
-3. Click the **Rectangle** ![Rectangle](../../assets/scratch/icon-paint-tool-rectangle.png) tool. Set **Fill** ![Fill](../../assets/scratch/icon-paint-fill-colour.png) to **Color** `56`, **Saturation** `42`, **Brightness** `96` (**#8FD3F5**) and no outline. Check the top of the paint editor: blue Fill, red line through Outline. Then draw a light-blue rectangle across the whole top third of the stage area.
+3. Click the **Rectangle** ![Rectangle](../../assets/scratch/icon-paint-tool-rectangle.png) tool. Set **Fill** ![Fill](../../assets/scratch/icon-paint-fill-colour.png) to **Color** `56`, **Saturation** `42`, **Brightness** `96` (**#8FD3F5**) and no outline. Check the top of the paint editor: blue Fill, red line through Outline.
    ![The Fill pop-up with Color 56, Saturation 42 and Brightness 96: sky blue](../../assets/scratch/shots/fill-sliders-sky-blue.png)
    ![The Outline pop-up with the red-line swatch picked at the bottom left: no outline](../../assets/scratch/shots/outline-none.png)
    ![Ready to draw: Fill is sky blue and Outline has the red line through it](../../assets/scratch/shots/fill-sky-outline-none-ready.png)
-   ![The sky drawn: a light-blue rectangle across the top third of the stage area, edge to edge, with a blue box around it because it is still picked](../../assets/scratch/shots/backdrop-sky-drawn.png)
-4. Click an empty spot so the sky isn't picked, set **Fill** ![Fill](../../assets/scratch/icon-paint-fill-colour.png) to **Color** `31`, **Saturation** `58`, **Brightness** `69` (**#5AB04A**), then draw a green rectangle that fills everything underneath. Let it go past the canvas edges so no white shows. The line where they meet is your horizon.
-   ![The finished backdrop: light-blue sky across the top third, green grass below, going a little past the edges of the stage area](../../assets/scratch/shots/backdrop-sky-and-grass.png)
-5. Give it a name. Click the name box at the top of the paint editor (beside **Costume**), type `Sky & Grass` and press **Enter**. The name under the small picture on the left changes too.
+4. Draw the sky: drag a light-blue rectangle across the whole top third of the stage area, from edge to edge.
+   @hint ![Just the sky: a light-blue rectangle across the top third. The blue box means it is still picked](../../assets/scratch/shots/backdrop-sky-drawn.png)
+5. Click an empty spot so the sky isn't picked, set **Fill** ![Fill](../../assets/scratch/icon-paint-fill-colour.png) to **Color** `31`, **Saturation** `58`, **Brightness** `69` (**#5AB04A**), then draw a green rectangle that fills everything underneath. Let it go past the canvas edges so no white shows. The line where they meet is your horizon.
+   @hint ![Sky and grass: the green fills everything below the sky and goes a little past the edges](../../assets/scratch/shots/backdrop-sky-and-grass.png)
+6. Give it a name. Click the name box at the top of the paint editor (beside **Costume**), type `Sky & Grass` and press **Enter**. The name under the small picture on the left changes too.
    - **Two backdrops in the list?** Click the blank one, then its trash can. The number under **Backdrops** on the right side of the screen counts how many you have, so it changes to 1.
    ![The Backdrops tab with one backdrop, named Sky & Grass in the list and in the name box](../../assets/scratch/shots/backdrop-renamed-sky-and-grass.png)
 
