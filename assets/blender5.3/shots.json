@@ -823,6 +823,19 @@
   ]
  },
  {
+  "file": "shots/gp-draw-stroke-menu-transform.png",
+  "label": "Stroke menu open at Transform, in Grease Pencil Draw Mode",
+  "where": "3D Viewport header, Stroke menu (beside Draw)",
+  "shows": "Move G, Rotate R, Scale S, To Sphere, Shear, Bend, Push/Pull; Mirror, Snap, Duplicate Shift D, Split, Copy, Paste, Delete",
+  "version": "Blender 5.3",
+  "added": "2026-12-17",
+  "label_from": "rory-chat",
+  "used_in": [
+   "blender5.3/s15-grease-pencil-edit-while-drawing/",
+   "blender5.3/s16-grease-pencil-carver/"
+  ]
+ },
+ {
   "file": "shots/gp-draw-tool-settings-bar.png",
   "label": "Grease Pencil tool settings bar for the Draw tool",
   "where": "Above the 3D Viewport",

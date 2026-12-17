@@ -91,7 +91,8 @@ Donut | Big circle with fill · carve the middle
 ## Part 3 · Cut a piece off
 
 1. With the **Carver** tool ![Carver tool: scissors cutting a blob shape](../../assets/blender5.3/icon-tool-gp-carver.png), drag a loop across the pointy tip of the wedge so it crosses the edge. The tip is cut off as its own separate shape.
-2. Press and hold the **top button** in the toolbar and pick **Select Box** ![Select Box: an arrow in a dashed square](../../assets/blender5.3/icon-tool-select-box-list.png). Drag over the tip and choose **Stroke → Transform → Move**. Slide it away: it's a separate bite of cheese.
+2. Press and hold the **top button** in the toolbar and pick **Select Box** ![Select Box: an arrow in a dashed square](../../assets/blender5.3/icon-tool-select-box-list.png). Drag over the tip and choose **Stroke → Transform → Move** (**Shortcut: G**). Slide it away: it's a separate bite of cheese.
+   ![Stroke menu, Transform | The Stroke menu open at Transform: Move, Rotate and Scale at the top of the list, with Duplicate and Delete in the Stroke menu](../../assets/blender5.3/shots/gp-draw-stroke-menu-transform.png)
 3. Save as `cheese.blend`.
 
 - [ ] The tip is a separate piece moved away from the wedge

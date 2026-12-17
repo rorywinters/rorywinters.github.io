@@ -80,8 +80,9 @@ Hair | Draw 3 hairs · select all 3 · rotate them together
 
 ### 2B · Move, rotate, scale
 
-1. Choose **Stroke → Transform → Move** and slide the smile a little higher. Click to drop it.
-2. Choose **Stroke → Transform → Rotate** and tilt it into a crooked grin. Click.
+1. Choose **Stroke → Transform → Move** (**Shortcut: G**) and slide the smile a little higher. Click to drop it.
+   ![Stroke menu, Transform | The Stroke menu open at Transform: Move, Rotate and Scale at the top of the list, with Duplicate and Delete in the Stroke menu](../../assets/blender5.3/shots/gp-draw-stroke-menu-transform.png)
+2. Choose **Stroke → Transform → Rotate** (**Shortcut: R**) and tilt it into a crooked grin. Click.
 3. Click the **Draw** tool ![Draw tool: a pencil drawing a green line](../../assets/blender5.3/icon-tool-gp-draw.png) and add a nose. You never left Draw Mode.
 
 Before 5.3 each fix meant Mode → Edit Mode, fix, then Mode → Draw Mode again.
@@ -93,7 +94,8 @@ Before 5.3 each fix meant Mode → Edit Mode, fix, then Mode → Draw Mode again
 ### 3A · Copy an eye
 
 1. Press and hold the **top button** in the toolbar, pick **Select Lasso** ![Select Lasso: an arrow in a dashed loop](../../assets/blender5.3/icon-tool-select-lasso.png) and circle one eye.
-2. Choose **Stroke → Duplicate** and move the copy. Delete the old eye if you like the new spot better with **Stroke → Delete → Strokes**.
+2. Choose **Stroke → Duplicate** (**Shortcut: Shift D**) and move the copy. Delete the old eye if you like the new spot better with **Stroke → Delete → Strokes**.
+   ![Duplicate and Delete | The Stroke menu open at Transform: Move, Rotate and Scale at the top of the list, with Duplicate and Delete in the Stroke menu](../../assets/blender5.3/shots/gp-draw-stroke-menu-transform.png)
 
 ### 3B · Flip to check
 
