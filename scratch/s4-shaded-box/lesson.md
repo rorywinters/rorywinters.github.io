@@ -95,7 +95,7 @@ Planks | Line tool (Shift = straight) · #6B4420 · lines across the front · Co
 3. Click **Outline** ![Outline](../../assets/scratch/icon-paint-outline-colour.png) and choose the swatch with the red line through it, at the bottom left of the pop-up (no outline). The small box beside it changes to 0.
    ![The Outline pop-up with the red-line swatch picked at the bottom left: no outline](../../assets/scratch/shots/outline-none.png)
 4. Drag on the canvas to draw a square, a bit left of and below the middle. Hold **Shift** while dragging to keep it square.
-   @hint ![The front face: a medium brown square with no outline](../../assets/scratch/shots/shaded-box-stage-1-front.png)
+   ![The finished front face: a medium brown square with no outline](../../assets/scratch/shots/shaded-box-front-square.png)
 
 - [ ] A medium-brown square on the canvas
 

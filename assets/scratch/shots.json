@@ -925,6 +925,18 @@
   "used_in": []
  },
  {
+  "file": "shots/shaded-box-front-square.png",
+  "label": "The front face of the crate on its own: a medium brown square, no outline, nothing picked",
+  "where": "Paint editor canvas",
+  "shows": "Color 9, Saturation 70, Brightness 78",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-17",
+  "label_from": "rory-chat",
+  "used_in": [
+   "scratch/s4-shaded-box/"
+  ]
+ },
+ {
   "file": "shots/shaded-box-front-too-light.png",
   "label": "A crate with the right shape but the front the same light colour as the top, so the two faces blend together",
   "where": "Costumes tab, canvas",
@@ -953,18 +965,6 @@
   "shows": "top-right to the top face's corner; bottom-right up and left; right edge straight up and down",
   "version": "Scratch 3 (web)",
   "added": "2026-12-15",
-  "label_from": "drawn-by-claude",
-  "used_in": [
-   "scratch/s4-shaded-box/"
-  ]
- },
- {
-  "file": "shots/shaded-box-stage-1-front.png",
-  "label": "Drawing: the front face on its own, a medium brown square",
-  "where": "Paint editor canvas",
-  "shows": "front C8843C, top E8B070, side 8A5A28",
-  "version": "Scratch 3 (web)",
-  "added": "2026-12-17",
   "label_from": "drawn-by-claude",
   "used_in": [
    "scratch/s4-shaded-box/"
