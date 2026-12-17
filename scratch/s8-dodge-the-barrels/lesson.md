@@ -91,7 +91,23 @@ Set the three sliders in Scratch's colour box to the numbers in the table. The l
 | In the loop | right arrow if: **change x by** ![change x by (10)](../../assets/scratch/icon-block-change-x.png) `10` (already there) · left arrow if: **change x by** ![change x by (10)](../../assets/scratch/icon-block-change-x.png) `-10` |
 | Keep on the road | **if x position > 150 → set x to** `150` · **if x position < -150 → set x to** `-150` |
 
-1. Build the car's script. The ifs are the same as [Lesson 1](../s2-forever-and-if/#part2).
+```scratch
+@shot ../../assets/scratch/shots/car-steer-script.png
+when green flag clicked
+go to x: 0 y: -140
+go to [front] layer
+forever
+    if <key (right arrow) pressed?> then
+        change x by (10)
+    if <key (left arrow) pressed?> then
+        change x by (-10)
+    if <(x position) > (150)> then
+        set x to (150)
+    if <(x position) < (-150)> then
+        set x to (-150)
+```
+
+1. Click **Car** and the **Code** ![Code tab](../../assets/scratch/icon-tab-code.png) tab. Build the car's script. The ifs are the same as [Lesson 1](../s2-forever-and-if/#part2).
 2. Click the green flag. The car sits at the bottom of the road, and the arrows steer it while the stripes rush past.
 
 - [ ] The car steers left and right and stops at the road edges
@@ -126,6 +142,14 @@ Set the three sliders in Scratch's colour box to the numbers in the table. The l
 | --- | --- |
 | Spawner | **when green flag clicked** ![when green flag clicked](../../assets/scratch/icon-block-when-flag-clicked.png) → **hide** ![hide](../../assets/scratch/icon-block-hide.png) → **forever** ![forever](../../assets/scratch/icon-block-forever.png) → **create clone of (myself)** ![create clone of (myself)](../../assets/scratch/icon-block-create-clone.png) → **wait ( pick random (`1`) to (`2`) ) seconds** ![wait (1) seconds](../../assets/scratch/icon-block-wait.png) |
 
+```scratch
+when green flag clicked
+hide
+forever
+    create clone of (myself)
+    wait (pick random (1) to (2)) seconds
+```
+
 ### 3C · Each barrel's trip
 
 | Barrel's clone script | Blocks |
@@ -135,10 +159,24 @@ Set the three sliders in Scratch's colour box to the numbers in the table. The l
 | Inside | **change y by ( ( (y position) − (`70`) ) / (`15`) )** ![change y by (10)](../../assets/scratch/icon-block-change-y.png) → **set size to ( (`70`) − (y position) ) %** ![set size to (100) %](../../assets/scratch/icon-block-set-size.png) → **set x to ( ( (lane) × ( (`70`) − (y position) ) ) × (`0.6`) )** |
 | End | **delete this clone** ![delete this clone](../../assets/scratch/icon-block-delete-this-clone.png) |
 
-1. Build the clone script. It's the stripe's script from [Lesson 6](../s7-road-comes-to-you/#part4) with two more blocks: **set lane** at the start and **set x** in the loop. You can drag the stripe's clone script onto **Barrel** to copy it, then add them.
+1. Build the clone script. It's the stripe's script from [Lesson 6](../s7-road-comes-to-you/#part4) with two more blocks: **set lane** at the start and **set x** in the loop. You can drag the stripe's clone script onto **Barrel** to copy it, then add them. Change the `12` in **change y by** to `15`, so the barrels come a little slower than the stripes.
 2. Click the green flag. Barrels appear at the horizon and slide down the left, middle or right lane, spreading apart as they come.
 
-Lane × (70 − y) is 0 far away, so every barrel starts at the vanishing point, and it grows as the barrel gets close. At the bottom, the left lane is near x −144 and the right lane near x 144.
+```scratch
+@shot ../../assets/scratch/shots/barrel-clone-script-lanes.png
+when I start as a clone
+set [lane] to (pick random (-1) to (1))
+go to x: 0 y: 60
+show
+repeat until <(y position) < (-170)>
+    change y by (((y position) - (70)) / (15))
+    set size to ((70) - (y position)) %
+    set x to (((lane) * ((70) - (y position))) * (0.6))
+```
+
+The loop's bottom edge and **delete this clone** ![delete this clone](../../assets/scratch/icon-block-delete-this-clone.png) come right after these blocks, the same as on the stripe.
+
+Lane × (70 − y) is close to 0 far away, so every barrel starts near the vanishing point, and it grows as the barrel gets close. At the bottom, the left lane is near x −144 and the right lane near x 144.
 
 - [ ] Barrels come down three lanes and spread apart toward the bottom
 
@@ -147,6 +185,11 @@ Lane × (70 − y) is 0 far away, so every barrel starts at the vanishing point,
 | Add inside the barrel's **repeat until** ![repeat until < >](../../assets/scratch/icon-block-repeat-until.png), at the bottom | Blocks |
 | --- | --- |
 | Hit | **if < touching (Car)? > then** ![if < > then](../../assets/scratch/icon-block-if-then.png) → **stop [all]** ![stop (all)](../../assets/scratch/icon-block-stop.png) |
+
+```scratch
+if <touching (Car)?> then
+    stop [all]
+```
 
 1. Add the if from the table. Change **mouse-pointer** to **Car**.
 2. Click the green flag and steer into a barrel. Everything freezes. Click the green flag to play again.
@@ -157,7 +200,18 @@ Lane × (70 − y) is 0 far away, so every barrel starts at the vanishing point,
 
 ## Extra · Finished early?
 
-Optional. A crash sound: on **Barrel**, open the **Sounds** ![Sounds tab](../../assets/scratch/icon-tab-sounds.png) tab, **Choose a Sound** ![Choose a Sound](../../assets/scratch/icon-choose-sound.png), search `crash` and pick **Crash Cymbal**. In the crash if, put **play sound (Crash Cymbal) until done** ![play sound (Meow) until done](../../assets/scratch/icon-block-play-sound-until-done.png) above **stop all** ![stop (all)](../../assets/scratch/icon-block-stop.png).
+Optional. A crash sound:
+
+1. On **Barrel**, open the **Sounds** ![Sounds tab](../../assets/scratch/icon-tab-sounds.png) tab.
+2. Click **Choose a Sound** ![Choose a Sound](../../assets/scratch/icon-choose-sound.png), search `crash` and pick **Crash Cymbal**.
+3. Go back to the **Code** ![Code tab](../../assets/scratch/icon-tab-code.png) tab. In the crash if, put **play sound (Crash Cymbal) until done** ![play sound (Meow) until done](../../assets/scratch/icon-block-play-sound-until-done.png) above **stop all** ![stop (all)](../../assets/scratch/icon-block-stop.png).
+
+```scratch
+@shot ../../assets/scratch/shots/barrel-crash-if-with-sound.png
+if <touching (Car)?> then
+    play sound (Crash Cymbal) until done
+    stop [all]
+```
 
 ## Troubleshooting
 

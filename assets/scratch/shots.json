@@ -114,6 +114,36 @@
   ]
  },
  {
+  "file": "shots/barrel-clone-script-lanes.png",
+  "label": "The barrel's clone script from the top down to set x (lanes)",
+  "where": "Code area, Barrel sprite",
+  "shows": "pick random -1 to 1; change y / 15; set x lane * (70 - y) * 0.6",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-17",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/barrel-clone-script-with-crash-sound.png",
+  "label": "The barrel's whole clone script, with the crash check and crash sound",
+  "where": "Code area, Barrel sprite",
+  "shows": "Whole script: lanes, loop, touching Car, Crash Cymbal, stop all, delete this clone",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-17",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/barrel-crash-if-with-sound.png",
+  "label": "The crash if: touching Car, play sound Crash Cymbal until done, stop all",
+  "where": "Code area, Barrel sprite",
+  "shows": "if touching Car",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-17",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
   "file": "shots/barrel-finished.png",
   "label": "The finished barrel: an orange circle with a white stripe across the middle",
   "where": "Costumes tab, canvas, zoomed in",
@@ -244,6 +274,16 @@
   "label": "The car's whole steering script, with change x by 6 and -6",
   "where": "Code area, Car sprite",
   "shows": "go to 0, -140; front layer; right 6, left -6; stops at 150 and -150. Not used in Lesson 7: the lesson uses the default 10 and -10",
+  "version": "Scratch 3 (web)",
+  "added": "2026-12-17",
+  "label_from": "rory-chat",
+  "used_in": []
+ },
+ {
+  "file": "shots/car-steer-script.png",
+  "label": "The car's whole steering script",
+  "where": "Code area, Car sprite",
+  "shows": "go to 0, -140; front layer; right 10, left -10; stops at 150 and -150",
   "version": "Scratch 3 (web)",
   "added": "2026-12-17",
   "label_from": "rory-chat",
