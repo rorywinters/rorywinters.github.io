@@ -4220,7 +4220,7 @@ function gpsThen() {            // Build 10 / GPS3: the town route's Then / Afte
   if (performance.now() - GPSX.ext < GPS_EXT_HOLD) return;                                     // GPS3: a course module owns the lines
   let a = '', b = '';
   if (P.plan && !P.homeLeg && !P.done) {
-    const k = P.lot ? 0 : P.planK + (GPSX.big ? 1 : 0), q1 = P.plan[k], q2 = P.plan[k + 1];
+    const k = P.lot ? 0 : P.planK + (GPSX.big ? 1 : 0) + (GPSX.skip || 0), q1 = P.plan[k], q2 = P.plan[k + 1];
     if (q1) { a = 'Then: ' + gpsWords(q1); b = q2 ? 'After that: ' + gpsWords(q2) : 'After that: back to the start'; }
     else if (P.plan.length) a = 'Then: back to the start';
   }
@@ -4413,7 +4413,7 @@ function hud() {
   $('limit').textContent = limit;
   $('limitBox').classList.toggle('school', limit === SCHOOL_LIMIT && !rbNear);
   $('limitBox').classList.toggle('advis', rbNear);
-  GPSX.big = false;     // GPS3
+  GPSX.big = false; GPSX.skip = 0;     // GPS3 (GPSX.skip: the big line is already one step ahead)
   if (P.lot) {          // P5: parking lot directions
     const t = !P.backedOut ? (P.lotFwd ? ['\u2191', 'Pull forward out of your spot'] : ['\u2193', 'Back out of your spot']) : !P.exStop ? ['\u2191', 'Drive to the exit. Stop before the sidewalk'] : ['\u21b1', 'Turn onto the street: right is easiest, left is OK too'];
     $('gpsArrow').textContent = t[0]; $('gpsText').textContent = t[1]; $('gpsDist').textContent = ''; $('gpsBar').style.width = '0%';
@@ -4422,9 +4422,16 @@ function hud() {
   } else if (P.node && P.gps && !P.inNode) {
     GPSX.big = true;   // GPS3
     const n = P.node, dist = Math.max(0, Math.round(P.s - (n.round ? RB.yl : LINE) - CAR_HALF_P));
+    const nx2 = P.gps === 'S' && !n.round && P.plan && P.plan[P.planK] && P.plan[P.planK].n === n ? P.plan[P.planK + 1] : null;
+    if (nx2) { GPSX.skip = 1;   // GPS-NEXT 3 (Rory, Dec 17, 2026: "I would even say before ... if I'm going straight, then I can be aware of the straight"): going straight here, the big line is already the turn after it
+      $('gpsArrow').textContent = nx2.n.round ? '\u21ba' + EXIT_NO[nx2.t] : ARROW[nx2.t];
+      $('gpsText').textContent = 'Straight through here, then ' + (nx2.n.round ? 'roundabout: take the ' + ORD[EXIT_NO[nx2.t]] + ' exit' : WORD[nx2.t].toLowerCase() + (nx2.n.sig ? ' at the lights' : ' at the stop'));
+      $('gpsDist').textContent = Math.max(0, Math.round(Math.hypot(nx2.n.x - P.x, nx2.n.z - P.z) - (nx2.n.round ? RB.yl : LINE))) + ' m';
+    } else {
     $('gpsArrow').textContent = n.round ? '\u21ba' + EXIT_NO[P.gps] : ARROW[P.gps];
     $('gpsText').textContent = n.round ? 'Roundabout: take the ' + ORD[EXIT_NO[P.gps]] + ' exit' : WORD[P.gps] + (n.sig ? ' at the lights' : ' at the stop');
     $('gpsDist').textContent = dist + ' m';
+    }
     $('gpsBar').style.width = Math.max(0, Math.min(100, 100 - dist)) + '%';
   } else if (P.inNode && P.gps) {
     GPSX.big = true;   // GPS3
@@ -4432,7 +4439,7 @@ function hud() {
     // as soon as this turn is done (turned about 70 degrees, or past the middle going straight), show the NEXT turn.
     const n0 = P.inNode, dh0 = wrapA(P.h - P.entryH), nxt = P.plan && P.plan[P.planK + 1];
     const turned = !n0.round && (P.gps === 'L' ? dh0 > 1.2 : P.gps === 'R' ? dh0 < -1.2 : true);   // GPS-NEXT 2 (Rory: "why wouldn't it tell me that immediately?"): going straight, the next turn shows as soon as you enter the intersection
-    if (turned && nxt) {
+    if (turned && nxt) { GPSX.skip = 1;
       $('gpsArrow').textContent = nxt.n.round ? '\u21ba' + EXIT_NO[nxt.t] : ARROW[nxt.t];
       $('gpsText').textContent = nxt.n.round ? 'Roundabout: take the ' + ORD[EXIT_NO[nxt.t]] + ' exit' : WORD[nxt.t] + (nxt.n.sig ? ' at the lights' : ' at the stop');
       $('gpsDist').textContent = Math.max(0, Math.round(Math.hypot(nxt.n.x - P.x, nxt.n.z - P.z) - (nxt.n.round ? RB.yl : LINE))) + ' m';

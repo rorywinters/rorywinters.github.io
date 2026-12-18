@@ -1,1 +1,1 @@
-{"build": "20261217-71", "note": "Car: new engine sounds built from real firing pulses (4-cylinder, V6, V8 with its uneven burble); a V8 pulls harder, a 4-cylinder a bit less. Going straight through an intersection, the GPS shows the next turn as soon as you enter."}
+{"build": "20261217-72", "note": "Car: going straight at the next intersection, the GPS already shows the turn after it (with its distance), and the Then / After that lines move one step ahead to match."}
