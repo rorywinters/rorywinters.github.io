@@ -2867,6 +2867,7 @@ let actx = null;
 function ac() { if (!actx) { try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { actx = null; } } return actx; }
 function beep(f, t0, dur, vol = 0.12, type = 'square') {
   const a = ac(); if (!a) return;
+  if (a.state === 'suspended') { try { a.resume(); } catch (e) {} }   // HORN fix (Dec 17, 2026): a sound context made before the first click stays silent until resumed
   const o = a.createOscillator(), g = a.createGain();
   o.type = type; o.frequency.value = f; g.gain.value = vol;
   o.connect(g); g.connect(a.destination);
@@ -2876,8 +2877,8 @@ function alarm() { beep(880, 0, 0.12, 0.012); }   // Nov 30: one short quiet bee
 function tick() { beep(1800, 0, 0.02, 0.05, 'square'); }
 // HORN (Rory, Dec 17, 2026: "tap on the middle of the steering wheel"): a two-tone car horn, also on the Y key
 let hornT = -9;
-function horn() { if (now - hornT < 0.35) return; hornT = now; beep(415, 0, 0.45, 0.1, 'sawtooth'); beep(330, 0, 0.45, 0.1, 'sawtooth');
-  const t = document.getElementById('hornTxt'); if (t) { t.setAttribute('fill', '#ffd21a'); setTimeout(() => t.setAttribute('fill', '#8a8f98'), 450); } }
+function horn() { if (now - hornT < 0.35) return; hornT = now; beep(415, 0, 0.6, 0.16, 'sawtooth'); beep(330, 0, 0.6, 0.16, 'sawtooth');
+  const t = document.getElementById('hornPad'); if (t) { t.setAttribute('fill', '#ffd21a'); setTimeout(() => t.setAttribute('fill', '#e07a10'), 500); } }
 
 // ---------- the drive ----------
 let night = false, rain = false;
