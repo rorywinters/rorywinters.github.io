@@ -2895,7 +2895,7 @@ function engineSound() {
   const rpm = 0.25 + ((kmh % 32) / 32) * 0.55 + Math.min(0.3, kmh / 300) + gas * 0.12;   // goes up through each gear, drops at the shift
   const t = a.currentTime;
   eng.o.frequency.setTargetAtTime(80 + rpm * 140, t, 0.08); eng.o2.frequency.setTargetAtTime(40 + rpm * 70, t, 0.08);
-  eng.g.gain.setTargetAtTime(on ? 0.06 + gas * 0.03 + Math.min(0.03, kmh / 3000) : 0, t, 0.15);
+  eng.g.gain.setTargetAtTime(on ? 0.022 + gas * 0.012 + Math.min(0.012, kmh / 6000) : 0, t, 0.15);   // QUIETER (Rory, Dec 17, 2026: "the gas seems to be too loud"): about 40% of before
 }
 // HORN (Rory, Dec 17, 2026: "tap on the middle of the steering wheel"; "a tap is one horn, and if you hold down the horn, it should be
 // the full horn"): the horn sounds for as long as Y or the HORN button is held (a quick tap = a short honk). Wall-clock based, so it
