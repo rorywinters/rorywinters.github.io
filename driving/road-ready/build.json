@@ -1,1 +1,1 @@
-{"build": "20261217-58", "note": "Car: with a mouse, grab the wheel and slide left / right to steer (no need to go round the middle), or turn it with the mouse scroll wheel."}
+{"build": "20261217-59", "note": "Car: proportional mouse steering. Parking speeds: a small slide is a big turn; at highway speed the same slide is a small correction."}
