@@ -16,6 +16,8 @@
 //  Coordinates: metres. x = along the court (east), z = across (south), y = up. Court centre = (0, 0, 0).
 // ==========================================================
 
+import { buildSchool } from './world-school.js?v=5';
+
 export function buildGym(THREE, scene) {
   const W = { x0: -17, x1: 17, z0: -11, z1: 11, y1: 8 };
   const boxes = [], labels = [];
@@ -29,7 +31,7 @@ export function buildGym(THREE, scene) {
   const plane = (w, h, tex, x, y, z, ry = 0) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshLambertMaterial({ map: tex })); m.position.set(x, y, z); m.rotation.y = ry; scene.add(m); return m; };
 
   // ---------- light ----------
-  scene.background = new THREE.Color(0x2a2d33);
+  scene.background = new THREE.Color(0x9cc8ec);   // dr-4: sky (the yard is outside now)
   scene.add(new THREE.HemisphereLight(0xfff6e8, 0xb9ad98, 1.9));
   const d1 = new THREE.DirectionalLight(0xffffff, 0.7); d1.position.set(5, 20, 8); scene.add(d1);
 
@@ -89,12 +91,14 @@ export function buildGym(THREE, scene) {
   // ---------- walls, ceiling (solid) ----------
   const WALL = 0xd9d2c3, LOWWALL = 0x5b7fb8;
   solid(W.x0 - 1, 0, W.z0 - 1, W.x1 + 1, W.y1, W.z0, 'THE WALL', WALL);           // north
-  solid(W.x0 - 1, 0, W.z1, W.x1 + 1, W.y1, W.z1 + 1, 'THE WALL', WALL);           // south
+  // south wall, with the east double door OPEN (x 7..9, 2.2 m high) out to the hallway (dr-4, Rory Dec 18 2026)
+  solid(W.x0 - 1, 0, W.z1, 7, W.y1, W.z1 + 1, 'THE WALL', WALL); solid(9, 0, W.z1, W.x1 + 1, W.y1, W.z1 + 1, 'THE WALL', WALL);
+  solid(7, 2.2, W.z1, 9, W.y1, W.z1 + 1, 'THE DOOR FRAME', WALL);
   solid(W.x0 - 1, 0, W.z0, W.x0, W.y1, W.z1, 'THE WALL', WALL);                   // west
   solid(W.x1, 0, W.z0, W.x1 + 1, W.y1, W.z1, 'THE WALL', WALL);                   // east
   solid(W.x0 - 1, W.y1, W.z0 - 1, W.x1 + 1, W.y1 + 0.5, W.z1 + 1, 'THE CEILING', 0xb8bcc4);
   // painted bottom band on the walls (a thin skin just inside, visual only)
-  vbox(W.x0, 0, W.z1 - 0.01, W.x1, 1.2, W.z1, LOWWALL); vbox(W.x0, 0, W.z0, W.x1, 1.2, W.z0 + 0.01, LOWWALL);
+  vbox(W.x0, 0, W.z1 - 0.01, 7, 1.2, W.z1, LOWWALL); vbox(9, 0, W.z1 - 0.01, W.x1, 1.2, W.z1, LOWWALL); vbox(W.x0, 0, W.z0, W.x1, 1.2, W.z0 + 0.01, LOWWALL);
   vbox(W.x0, 0, W.z0, W.x0 + 0.01, 1.2, W.z1, LOWWALL); vbox(W.x1 - 0.01, 0, W.z0, W.x1, 1.2, W.z1, LOWWALL);
   // wall pads under the baskets
   for (const s of [-1, 1]) { const x = s < 0 ? W.x0 : W.x1 - 0.08; solid(x, 0.1, -4, x + 0.08, 2.1, 4, 'THE WALL PAD', 0x1d3f8a); }
@@ -122,18 +126,40 @@ export function buildGym(THREE, scene) {
 
   // ---------- pull-out bleachers along the north side ----------
   // 5 rows, 0.8 m deep, 0.45 m rise each, front edge at z = -7 (just outside the court's sideline)
-  const BL = { x0: -12, x1: 12, rows: 5, d: 0.8, rise: 0.45, front: -7 };
+  // dr-4 (Rory, Dec 18 2026: "also under the stands in the gym would be fun"): the bleachers are now OPEN underneath:
+  // each row is a seat/foot board with a closed riser at the front, held up by support legs. Fly in from either END
+  // (the back rows are high enough) and weave between the legs. Lost things live under there.
+  const BL = { x0: -12, x1: 12, rows: 5, d: 0.8, rise: 0.45, front: -7, tread: 0.06 };
   for (let i = 0; i < BL.rows; i++) {
     const za = BL.front - (i + 1) * BL.d, zb = BL.front - i * BL.d, top = BL.rise * (i + 1);
-    solid(BL.x0, 0, za, BL.x1, top, zb, 'THE BLEACHERS', i % 2 ? 0x8b5a2b : 0x9c6633);
-    vbox(BL.x0, top - 0.04, zb - 0.32, BL.x1, top + 0.005, zb - 0.02, 0xc98b4a);      // seat board
-    vbox(BL.x0, top - 0.3, zb - 0.02, BL.x1, top - 0.02, zb, 0x3d3d44);                 // riser front (dark)
+    solid(BL.x0, top - BL.tread, za, BL.x1, top, zb, 'THE BLEACHERS', i % 2 ? 0x8b5a2b : 0x9c6633);           // the board you stand on
+    solid(BL.x0, top - BL.rise, zb - 0.03, BL.x1, top - BL.tread, zb, 'THE BLEACHERS', 0x3d3d44);            // closed riser at the front
+    vbox(BL.x0, top - 0.005, zb - 0.32, BL.x1, top + 0.005, zb - 0.02, 0xc98b4a);                              // seat board
+    // support legs under the back edge of each row, every 2 m, plus a cross brace (visual)
+    for (let x = BL.x0 + 1; x < BL.x1; x += 2) {
+      solid(x - 0.04, 0, za, x + 0.04, top - BL.tread, za + 0.08, 'A BLEACHER LEG', 0x4b5563);
+      if (i > 0) vbox(x - 0.02, top * 0.45, za + 0.02, x + 0.02, top * 0.45 + 0.04, zb + 0.05, 0x6b7280);
+    }
   }
-  // end rails on the bleachers
-  // end rails: about 0.9 m above each row's seat (a stepped rail at each end of the bleachers)
-  for (const x of [BL.x0, BL.x1 - 0.06]) for (let i = 0; i < BL.rows; i++) solid(x, 0, BL.front - (i + 1) * BL.d, x + 0.06, BL.rise * (i + 1) + 0.9, BL.front - i * BL.d, 'THE BLEACHER RAIL', 0x9aa3ad);
+  // end rails: a rail ABOVE each row's seat only (the space under the stands stays open at the ends)
+  for (const x of [BL.x0, BL.x1 - 0.06]) for (let i = 0; i < BL.rows; i++) {
+    const top = BL.rise * (i + 1);
+    solid(x, top, BL.front - (i + 1) * BL.d, x + 0.06, top + 0.9, BL.front - i * BL.d, 'THE BLEACHER RAIL', 0x9aa3ad);
+    solid(x, 0, BL.front - i * BL.d - 0.08, x + 0.06, top, BL.front - i * BL.d, 'A BLEACHER LEG', 0x4b5563);  // corner leg
+  }
   labels.push({ name: 'bleach', text: 'BLEACHERS: pull-out seats for the crowd', x: -6, y: 1.4, z: -8.6 });
-  BL.topAt = (x, z) => { if (x < BL.x0 || x > BL.x1 || z > BL.front || z < W.z0) return 0; const i = Math.min(BL.rows - 1, Math.floor((BL.front - z) / BL.d)); return BL.rise * (i + 1); };
+  labels.push({ name: 'under', text: 'UNDER THE STANDS: fly in from the end', x: 12, y: 1.6, z: -10.4 });
+  labels.push({ name: 'leg', text: 'BLEACHER LEGS: hold up the seats', x: -3, y: 0.6, z: -10.2 });
+  // lost and found under the stands
+  { const ball = new THREE.Mesh(new THREE.SphereGeometry(0.12, 14, 10), mat(0xe8741e)); ball.position.set(-5.3, 0.12, -9.9); scene.add(ball);
+    solid(-5.42, 0, -10.02, -5.18, 0.24, -9.78, 'A LOST BASKETBALL', null);
+    solid(2.3, 0, -10.6, 2.75, 0.5, -10.3, 'A LOST BACKPACK', 0x7c3aed); solid(-9.6, 0, -9.0, -9.3, 0.12, -8.8, 'A LOST SHOE', 0xf8fafc);
+    labels.push({ name: 'lost', text: 'LOST AND FOUND (under the stands)', x: 2.5, y: 0.5, z: -10.45 }); }
+  BL.topAt = (x, z, y = 99) => {
+    if (x < BL.x0 || x > BL.x1 || z > BL.front || z < W.z0) return 0;
+    for (let i = Math.min(BL.rows - 1, Math.floor((BL.front - z) / BL.d)); i >= 0; i--) { const t = BL.rise * (i + 1); if (y >= t - BL.tread) return t; }
+    return 0;
+  };
 
   // ---------- basketball hoops at both ends (hung from the ceiling) ----------
   const netMat = new THREE.MeshBasicMaterial({ color: 0xffffff, wireframe: true });
@@ -153,15 +179,19 @@ export function buildGym(THREE, scene) {
 
   // ---------- doors (double doors in the south wall, one at the west end) ----------
   const exitTex = canvasTex(128, 48, (g, w, h) => { g.fillStyle = '#b91c1c'; g.fillRect(0, 0, w, h); g.fillStyle = '#fff'; g.font = '900 34px system-ui'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('EXIT', w / 2, h / 2 + 2); });
-  for (const x of [-8, 8]) {
+  { const x = -8;   // the west double door stays shut
     vbox(x - 1.0, 0, W.z1 - 0.06, x + 1.0, 2.2, W.z1 - 0.01, 0x8a5a3a);
     vbox(x - 0.02, 0, W.z1 - 0.07, x + 0.02, 2.2, W.z1 - 0.05, 0x2a2a2a);
     vbox(x - 0.9, 1.0, W.z1 - 0.1, x - 0.1, 1.05, W.z1 - 0.06, 0xb0b0b0); vbox(x + 0.1, 1.0, W.z1 - 0.1, x + 0.9, 1.05, W.z1 - 0.06, 0xb0b0b0);  // push bars
     vbox(x - 0.75, 1.5, W.z1 - 0.07, x - 0.45, 2.0, W.z1 - 0.06, 0x9fc6e8); vbox(x + 0.45, 1.5, W.z1 - 0.07, x + 0.75, 2.0, W.z1 - 0.06, 0x9fc6e8);
     plane(0.5, 0.19, exitTex, x, 2.45, W.z1 - 0.03, Math.PI);
   }
+  // the east double door is propped wide OPEN: both leaves swung flat against the hallway wall
+  solid(6.0, 0.02, W.z1 + 1, 7.0, 2.18, W.z1 + 1.06, 'THE OPEN DOOR', 0x8a5a3a); solid(9.0, 0.02, W.z1 + 1, 10.0, 2.18, W.z1 + 1.06, 'THE OPEN DOOR', 0x8a5a3a);
+  vbox(6.95, 0, W.z1 - 0.01, 7.0, 2.2, W.z1 + 1, 0x2a2a2a); vbox(9.0, 0, W.z1 - 0.01, 9.05, 2.2, W.z1 + 1, 0x2a2a2a);   // frame
+  plane(0.5, 0.19, exitTex, 8, 2.45, W.z1 - 0.03, Math.PI);
   vbox(W.x0 + 0.01, 0, 5, W.x0 + 0.06, 2.2, 7, 0x8a5a3a); plane(0.5, 0.19, exitTex, W.x0 + 0.04, 2.45, 6, Math.PI / 2);
-  labels.push({ name: 'door', text: 'DOORS: keep them shut while you fly', x: 8, y: 2.2, z: W.z1 - 0.1 });
+  labels.push({ name: 'door', text: 'OPEN DOOR: out to the hallways (2 m wide, 2.2 m high)', x: 8, y: 2.2, z: W.z1 - 0.1 });
   labels.push({ name: 'exit', text: 'EXIT SIGN', x: -8, y: 2.55, z: W.z1 - 0.05 });
 
   // ---------- scoreboard on the south wall and banners above the bleachers ----------
@@ -197,6 +227,9 @@ export function buildGym(THREE, scene) {
   vbox(-13.56, 1.0, 8.44, -13.44, 1.25, 8.56, 0x9c8550);
   labels.push({ name: 'rope', text: 'CLIMBING ROPE', x: -13.5, y: 3.5, z: 8.5 });
 
+  // dr-4: the hallways, the yard, the old building and the race field
+  const SCHOOL = buildSchool({ THREE, scene, solid, vbox, canvasTex, labels, mat });
+
   // finish the batches
   { const geo = new THREE.BoxGeometry(1, 1, 1), m4 = new THREE.Matrix4();
     for (const c in BATCH) { const L = BATCH[c], im = new THREE.InstancedMesh(geo, mat(+c), L.length);
@@ -205,7 +238,7 @@ export function buildGym(THREE, scene) {
 
   return {
     name: 'GYM', bounds: W, boxes, labels, bleachers: BL,
-    floorY: (x, z) => BL.topAt(x, z),
+    floorY: (x, z, y = 99) => Math.max(BL.topAt(x, z, y), SCHOOL.floorAt(x, z, y)),
     pilot: [0, 1.6, 9.5],                // standing near the south wall, across from the bleachers
   };
 }

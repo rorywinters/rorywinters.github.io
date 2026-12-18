@@ -1,5 +1,5 @@
 // ==========================================================
-//  DRONE READY - V1 (build dr-1) - LESSONS FOR THE GYM
+//  DRONE READY - V1 (build dr-1) - LESSONS FOR THE GYM  (dr-4: + out the door, under the stands, hallways, old building, race track)
 //  Rory (Dec 4 2026): "hoops that the drones fly through". Easy to hard: arm / take off / hover / land, hover in a box,
 //  yaw, forward / back / sideways, first hoop, hoop course, figure 8, bleachers run, timed FPV lap, free fly.
 //  Each location brings its own lessons file (an outdoor field and a Canadian drone-rules section can come later).
@@ -123,11 +123,102 @@ export function gymLessons() {
         { t: 'Through all eight hoops', hint: 'The camera is tilted up a little: to fly level, the horizon line sits a bit low. Look for the yellow arrow.', count: true, gates: o.hs },
         { t: 'Land on the green pad and disarm', count: true, check: () => c.D.landed && c.onPad(o.home) && !c.D.armed },
       ] },
+    // ======== dr-4 (Rory, Dec 18 2026): out of the gym, under the stands, the hallways, the old building, a race track ========
+    // 10 -----------------------------------------------------------------------------------------------------
+    { title: 'Out the gym door', start: [8, 7.5, S], view: 'chase',
+      blurb: 'The east door of the gym is propped open. Fly out through it (2 m wide, 2.2 m high), turn down the hallway, duck through the fire door and land in the east hall. CHASE or FPV works best: from the gym you can\'t see into the hallway.',
+      setup: (c) => ({ out: c.wp(8, 1.2, 13.0, 0.9), a: c.wp(16, 1.4, 13.3, 1.0), b: c.wp(24, 1.4, 13.3, 1.0), e: c.wp(28.7, 1.4, 20, 1.0), land: c.pad(28.7, 24, 0.7, 0xffd400), home: c.pad(8, 7.5, 0.6, 0x16a34a) }),
+      steps: (c, o) => [
+        { t: () => 'Arm and take off to about 1.2 metres (' + c.words().up + ')', hint: 'The door is only 2.2 m high: stay low.', check: () => c.D.y > 0.8 },
+        { t: 'Fly OUT through the open door', hint: 'Line up with the middle of the door first, then go slowly. The doors are propped flat against the hallway wall.', gates: [o.out] },
+        { t: () => 'YAW LEFT and fly down the hallway, under the FIRE DOOR frame (' + c.words().yawL + ')', hint: 'The red fire-door frame hangs down to 2.3 m. Lockers on your right, gym wall on your left.', gates: [o.a, o.b] },
+        { t: 'Turn RIGHT into the east hallway', hint: 'Slow right down before the corner: a drone keeps sliding.', gates: [o.e] },
+        { t: 'Land on the yellow pad and disarm', check: () => c.D.landed && c.onPad(o.land) && !c.D.armed },
+      ] },
+    // 11 -----------------------------------------------------------------------------------------------------
+    { title: 'Under the stands', start: [-14.5, -10.5, E], view: 'chase', pilot: [-15, 1.6, -4],
+      blurb: 'The bleachers are open underneath. Fly in from the west end, find the LOST BASKETBALL and hover over it, then fly the whole way along under the stands and out the east end. Mind the support legs!',
+      setup: (c) => ({ in: c.wp(-10, 1.0, -10.55, 0.6), m1: c.wp(-1, 1.0, -10.55, 0.6), m2: c.wp(6, 1.0, -10.55, 0.6), m3: c.wp(11, 1.0, -10.55, 0.6),
+        land: c.pad(14.5, -10.2, 0.7, 0xffd400), home: c.pad(-14.5, -10.5, 0.6, 0x16a34a) }),
+      steps: (c, o) => [
+        { t: () => 'Arm and take off to about 1 metre (' + c.words().up + ')', hint: 'Under the stands the seats are above you: the back rows are the highest (about 2 m).', check: () => c.D.y > 0.7 },
+        { t: 'Fly IN under the stands from the end', hint: 'Go in under the back rows, near the wall. Small, slow moves: it\'s tight in there.', gates: [o.in] },
+        { t: 'Find the LOST BASKETBALL and hover right over it for 2 seconds', hint: 'It\'s an orange ball a few metres in, between the legs. Stay under 1.3 m so you don\'t hit the seats.', hold: { sec: 2, cond: () => Math.hypot(c.D.x + 5.3, c.D.z + 9.9) < 0.55 && c.D.y < 1.3 && c.D.y > 0.3 } },
+        { t: 'Fly the whole way along under the stands', hint: 'Weave between the legs. A lost backpack is on the floor near the middle: stay above it.', gates: [o.m1, o.m2, o.m3] },
+        { t: 'Come out the east end and land on the yellow pad', check: () => c.D.landed && c.onPad(o.land) && !c.D.armed },
+      ] },
+    // 12 -----------------------------------------------------------------------------------------------------
+    { title: 'Hallway loop', start: [12, 13.3, E], view: 'chase', timer: 300,
+      blurb: 'A full lap of the school hallways: through hanging hoops, under three fire doors, past the lockers and the trophy case, and back to the pad. 5 minutes. Your best time is saved.',
+      setup: (c) => { const hg = { hang: true, ceil: 3.2 };
+        return { gs: [c.hoop(16, 1.5, 13.3, E, 0.6, hg), c.wp(28.7, 1.4, 13.5, 1.0), c.hoop(28.7, 1.4, 24, S, 0.6, hg), c.hoop(28.7, 1.6, 38, S, 0.6, hg), c.wp(28.7, 1.4, 46.6, 1.0),
+          c.hoop(15, 1.3, 46.7, Wd, 0.6, hg), c.wp(0, 1.4, 46.7, 1.0), c.hoop(-15, 1.7, 46.7, Wd, 0.6, hg), c.wp(-28.5, 1.4, 46.6, 1.0), c.hoop(-28.5, 1.5, 38, N, 0.6, hg),
+          c.hoop(-28.5, 1.5, 22, N, 0.6, hg), c.wp(-28.5, 1.4, 13.5, 1.0), c.hoop(-12, 1.5, 13.3, E, 0.6, hg)], home: c.pad(12, 13.3, 0.6, 0x16a34a) }; },
+      steps: (c, o) => [
+        { t: 'Round the whole school: through every hoop and marker in order', count: true, hint: 'Slow at the corners. Fire doors and hanging signs stick down from the ceiling. Follow the yellow arrow.', gates: o.gs },
+        { t: 'Land on the green pad and disarm', count: true, check: () => c.D.landed && c.onPad(o.home) && !c.D.armed },
+      ] },
+    // 13 -----------------------------------------------------------------------------------------------------
+    { title: 'The old building', start: [0, 53, S], pilot: [3.5, 1.6, 53.5],
+      blurb: 'Outside now! Across the yard is an old empty building. Fly IN through a broken window, find the hole in the floor and go UP through it, then fly OUT a broken upstairs window on the far side. Boarded windows and windows with glass are solid.',
+      setup: (c) => ({ win: c.wp(-4.5, 1.8, 77.2, 1.0), up: c.wp(7.5, 5.2, 86.5, 1.0), out: c.wp(0, 5.8, 97.6, 1.4), land: c.pad(0, 103, 0.9, 0xffd400), home: c.pad(0, 53, 0.6, 0x16a34a) }),
+      steps: (c, o) => [
+        { t: () => 'Arm and take off (' + c.words().up + ')', hint: 'You are standing outside the school. In LINE OF SIGHT you can watch it fly across the yard.', check: () => c.D.y > 0.8 },
+        { t: 'Fly IN through the BROKEN window (the open one, left of the boarded door)', hint: 'Stop in front of it, line up, then go through slowly. Broken glass sticks out round the edges. Once you\'re inside you can\'t see it from here: press C for CHASE or FPV.', gates: [o.win] },
+        { t: 'Find the HOLE IN THE FLOOR above you and fly UP through it', hint: 'It\'s over on the right (east) side, past the columns. Get right under it, then climb straight up.', gates: [o.up] },
+        { t: 'Fly OUT a broken window upstairs on the far (south) side', hint: 'Two upstairs windows on the south side are broken open. The boarded ones are solid.', gates: [o.out] },
+        { t: 'Land on the yellow pad behind the building and disarm', check: () => c.D.landed && c.onPad(o.land) && !c.D.armed },
+      ] },
+    // 14 -----------------------------------------------------------------------------------------------------
+    { title: 'Through the roof', start: [-18, 72, E], view: 'chase', pilot: [-20, 1.6, 70],
+      blurb: 'Climb over the old building, drop DOWN through the hole in the roof, keep going down through the hole in the floor, then fly out a broken window on the east side. Watch out for the fallen beam.',
+      setup: (c) => ({ over: c.wp(-6, 9.6, 81, 1.4), drop: c.wp(-6, 6.1, 81, 1.0), down: c.wp(7.5, 2.0, 86.5, 1.0), out: c.wp(14.2, 1.8, 85, 1.3), land: c.pad(16, 78, 0.8, 0xffd400), home: c.pad(-18, 72, 0.6, 0x16a34a) }),
+      steps: (c, o) => [
+        { t: () => 'Arm and climb ABOVE the roof (over 9 m) (' + c.words().up + ')', hint: 'The roof is 8.3 m up. Climb first, then fly over: never climb next to a wall.', check: () => c.D.y > 9 },
+        { t: 'Fly over the HOLE IN THE ROOF', hint: 'It\'s on the north-west part of the roof (the near left corner from here).', gates: [o.over] },
+        { t: 'Drop DOWN through the hole into the top floor', hint: 'Lower the throttle gently and stay right over the middle. Rubble is piled on the floor under the hole.', gates: [o.drop] },
+        { t: 'Find the HOLE IN THE FLOOR and go DOWN to the ground floor', hint: 'It\'s on the east side. A beam has fallen in from the roof: go round it.', gates: [o.down] },
+        { t: 'Fly OUT the broken window on the east side', hint: 'Middle window, ground floor. The other two are boarded up or half glass.', gates: [o.out] },
+        { t: 'Land on the yellow pad and disarm', check: () => c.D.landed && c.onPad(o.land) && !c.D.armed },
+      ] },
+    // 15 -----------------------------------------------------------------------------------------------------
+    // A time-trial track in the style of MultiGP's Universal Time Trial tracks (standard 1.5 m x 1.5 m gates and flags,
+    // laid out on a field the size of a football field). Our own layout, not a copy of a published one.
+    { title: 'Race track: 2 laps', start: [36, 57, S], pilot: [18.5, 1.6, 87], view: 'fpv', timer: 300,
+      blurb: 'A real drone-racing layout: five 1.5 m square gates (one is a high DIVE gate, one is stacked: take the TOP one) and five flags you fly AROUND, two laps, start and finish through gate 1. Racers fly FPV. 5 minutes. Your best time is saved.',
+      setup: (c) => {
+        const red = 0xd62828, blue = 0x1d4ed8, yel = 0xeab308, grn = 0x16a34a, pur = 0x7c3aed;
+        c.gate(44, 1.05, 112, N, { col: grn });                                   // the bottom of the stacked pair (not in the sequence)
+        const lap = (first) => [
+          c.gate(36, 1.05, 62, S, { col: red, num: '1' }), c.gate(32, 1.05, 78, S, { col: blue, num: '2' }),
+          first ? c.flag(28, 94, 'W', red) : c.wp(25.4, 1.6, 94, 1.3),
+          c.gate(32, 3.8, 112, S, { col: yel, num: '3' }),
+          first ? c.flag(36, 122, 'S', blue) : c.wp(36, 1.6, 124.6, 1.3),
+          c.gate(44, 2.66, 112, N, { col: grn, num: '4' }),
+          first ? c.flag(52, 100, 'E', yel) : c.wp(54.6, 1.6, 100, 1.3),
+          c.gate(48, 1.05, 84, N, { col: pur, num: '5' }),
+          first ? c.flag(52, 68, 'E', grn) : c.wp(54.6, 1.6, 68, 1.3),
+          first ? c.flag(44, 56, 'N', pur) : c.wp(44, 1.6, 53.4, 1.3),
+        ];
+        return { gs: [...lap(true), ...lap(false), c.gate(36, 1.05, 62, S, { col: red })], home: c.pad(36, 57, 0.7, 0x16a34a) };
+      },
+      steps: (c, o) => [
+        { t: 'Two laps: gates 1-5 and round the flags, then finish through gate 1', count: true, hint: 'Gates are numbered. Go AROUND each flag on the side with the glowing marker. Gate 3 is high (a dive gate): climb before it. Gate 4: take the TOP one.', gates: o.gs },
+        { t: 'Land on the green pad and disarm', count: true, check: () => c.D.landed && c.onPad(o.home) && !c.D.armed },
+      ] },
     // free --------------------------------------------------------------------------------------------------
     { title: 'Free fly', start: [0, 5, N], free: true,
-      blurb: 'No goals and no points. All the course hoops are out. Try every view, every flight mode (ACRO in Settings is for experts) and fly anywhere in the gym.',
+      blurb: 'No goals and no points. All the course hoops are out. Try every view, every flight mode (ACRO in Settings is for experts) and fly anywhere: the gym, under the stands, out the open door into the hallways and out to the yard.',
       setup: (c) => { [c.hoop(0, 1.5, 2, N), c.hoop(7, 2.1, -3, E), c.hoop(10.8, 1.3, 3.2, S), c.hoop(4, 3.0, 7, Wd), c.hoop(-6, 1.1, 6, Wd), c.hoop(-11, 2.4, -1, N), c.hoop(-4, 1.8, -4.5, E),
         c.hoop(-5, 1.95, -8.6, E, 0.6, { hang: true }), c.hoop(0, 3.0, -10.2, E, 0.6, { hang: true })].forEach(h => h.free = true); return { home: c.pad(0, 5, 0.6, 0x16a34a) }; },
       steps: () => [{ t: 'Free fly: go anywhere', hint: 'C = view, F = flight mode, G = VOCAB. Hoops light up green when you fly through them.', check: () => false }] },
+    { title: 'Free fly: outside', start: [0, 53, S], free: true, pilot: [3.5, 1.6, 53.5],
+      blurb: 'No goals and no points. Start outside the school: explore the old building (in through the windows, up through the holes), fly the race gates and flags on the field, or go back in through the exit doors to the hallways and the gym.',
+      setup: (c) => { const red = 0xd62828, blue = 0x1d4ed8, yel = 0xeab308, grn = 0x16a34a, pur = 0x7c3aed;
+        [c.gate(36, 1.05, 62, S, { col: red, num: '1' }), c.gate(32, 1.05, 78, S, { col: blue, num: '2' }), c.gate(32, 3.8, 112, S, { col: yel, num: '3' }),
+          c.gate(44, 1.05, 112, N, { col: grn }), c.gate(44, 2.66, 112, N, { col: grn, num: '4' }), c.gate(48, 1.05, 84, N, { col: pur, num: '5' }),
+          c.flag(28, 94, 'W', red), c.flag(36, 122, 'S', blue), c.flag(52, 100, 'E', yel), c.flag(52, 68, 'E', grn), c.flag(44, 56, 'N', pur)].forEach(g => g.free = true);
+        return { home: c.pad(0, 53, 0.6, 0x16a34a) }; },
+      steps: () => [{ t: 'Free fly outside: go anywhere', hint: 'C = view, G = VOCAB (names of things). Gates light up green when you fly through them. The fence is the edge.', check: () => false }] },
   ];
 }

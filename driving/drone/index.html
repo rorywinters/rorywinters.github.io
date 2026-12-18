@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<head><!--SI-COVER--><style>html.si-cover{background:#08101e!important}html.si-cover body{visibility:hidden!important}html.si-cover #simIntro{visibility:visible!important}</style><script>try{if(!sessionStorage.getItem("simIntroPath:"+location.pathname)){document.documentElement.classList.add("si-cover");setTimeout(function(){document.documentElement.classList.remove("si-cover")},4000)}}catch(e){}</script><!--SI-COVER-->
 <!-- DRONE READY - V2 (build dr-2) - GYM DRONE SIMULATOR (draft)
      Rory (Dec 4 2026): "Make a drone simulator for flying in a gymnasium. So we're going to have bleachers, and we're going
      to have hoops that the drones fly through, and then there's going to be a first-person setting where you're looking like
@@ -79,7 +79,7 @@
   #sticks .gim { text-align: center; } #sticks svg { width: 74px; height: 74px; display: block; margin: 0 auto; }
   #sticks .gl { font: 800 10px system-ui, sans-serif; color: #cfe; display: block; white-space: nowrap; }
   #thrWrap svg { width: 12px; height: 74px; } #stModeTxt { position: absolute; top: -15px; left: 0; right: 0; text-align: center; font: 900 10px system-ui; color: #9fe8ff; letter-spacing: 1px; }
-  body.sticksOn #sticks { display: none; }
+  body.sticksOn #sticks, body.sticksHidden #sticks { display: none; }
   /* on-screen two sticks (phones / tablets, or SCREEN STICKS on a laptop) */
   .pad { position: fixed; bottom: 10px; width: 150px; height: 150px; border-radius: 18px; background: rgba(30,34,40,.5); border: 2px solid rgba(255,255,255,.28); z-index: 6; touch-action: none; display: none; }
   .pad .lbl { position: absolute; left: 0; right: 0; text-align: center; font-size: 10px; font-weight: 900; color: #cfe; pointer-events: none; }
@@ -173,8 +173,10 @@
   <span class="title">DRONE READY <small>DRAFT</small></span>
   <button id="lessonBtn" title="Pick a lesson">LESSON</button>
   <button id="viewBtn" title="Camera: FPV (on the drone), line of sight (standing in the gym) or chase (C)">VIEW: LINE OF SIGHT<kbd>C</kbd></button>
+  <button id="zoomBtn" title="Zoom in on the drone: 1x to 4x (Z, mouse wheel or Ctrl + / Ctrl −)">ZOOM: 1x<kbd>Z</kbd></button>
   <button id="fmBtn" title="Flight mode: ALT HOLD, ANGLE (self-levelling) or ACRO (experts) (F)">FLIGHT: ANGLE<kbd>F</kbd></button>
   <button id="ctlBtn" title="Phone controls: tilt the phone, or two on-screen sticks">CTRL: PHONE</button>
+  <button id="stickBtn" title="Show or hide the stick display at the bottom (H)">STICKS: ON<kbd>H</kbd></button>
   <button id="vocabBtn" title="Show or hide the names of the drone's parts and the gym (G)">VOCAB<kbd>G</kbd></button>
   <button id="resetBtn" title="Put the drone back on the start pad (R)">&#8634;<span class="lbl2"> RESET</span><kbd>R</kbd></button>
   <button id="setBtn" title="Settings, keys and help (Esc)">&#9881;<span class="lbl2"> SETTINGS</span></button>
@@ -197,7 +199,7 @@
 <div class="pad" id="stL" title="Left stick: up / down = throttle, left / right = yaw (turn)"><span class="cx"></span><span class="cy"></span><span class="lbl" style="top:3px">THROTTLE ▲▼</span><span class="lbl" style="bottom:3px">◀ YAW ▶</span><div class="knob"></div></div>
 <div class="pad" id="stR" title="Right stick: up / down = pitch (forward / back), left / right = roll (sideways)"><span class="cx"></span><span class="cy"></span><span class="lbl" style="top:3px">FORWARD ▲ / BACK ▼</span><span class="lbl" style="bottom:3px">◀ ROLL ▶</span><div class="knob"></div></div>
 <button id="armBtn" title="ARM switches the motors on (props spin). DISARM switches them off. (Space)">ARM</button>
-<div id="keyGuide" class="keys"><b>KEYS (Mode 2)</b><br><kbd>W</kbd><kbd>S</kbd> throttle up / down · <kbd>A</kbd><kbd>D</kbd> yaw (turn)<br><kbd>↑</kbd><kbd>↓</kbd> forward / back · <kbd>←</kbd><kbd>→</kbd> sideways (roll)<br><kbd>Space</kbd> ARM · <kbd>C</kbd> view · <kbd>F</kbd> flight mode · <kbd>G</kbd> vocab<br><kbd>R</kbd> reset · <kbd>P</kbd> pause · <kbd>Shift</kbd> = more · <kbd>Esc</kbd> settings</div>
+<div id="keyGuide" class="keys"><b>KEYS (Mode 2)</b><br><kbd>W</kbd><kbd>S</kbd> throttle up / down · <kbd>A</kbd><kbd>D</kbd> yaw (turn)<br><kbd>↑</kbd><kbd>↓</kbd> forward / back · <kbd>←</kbd><kbd>→</kbd> sideways (roll)<br><kbd>Space</kbd> ARM · <kbd>C</kbd> view · <kbd>F</kbd> flight mode · <kbd>G</kbd> vocab · <kbd>H</kbd> sticks<br><kbd>R</kbd> reset · <kbd>P</kbd> pause · <kbd>Shift</kbd> = more · <kbd>Esc</kbd> settings</div>
 
 <div id="setPanel" hidden>
   <div class="row">
@@ -228,7 +230,7 @@
   <div class="row"><button data-pad="auto">CONTROLLER: AUTO</button><button data-pad="off">CONTROLLER: OFF</button></div>
   <div id="padTest">No controller found. Plug one in (or turn on Bluetooth) and press any button.</div>
   <div class="help" style="border-top:0;padding-top:0">Left stick = throttle (up / down) + yaw (left / right) · right stick = pitch (forward / back) + roll (sideways) · A = ARM / DISARM · B = reset · X = flight mode · Y = view · Back = vocab · Start = pause</div>
-  <div class="help keys"><b>Keys:</b> W / S throttle · A / D yaw · arrow keys pitch and roll · Shift = more · Space (or E) = ARM / DISARM · C view · F flight mode · G vocab · R reset · P pause · M mistakes · Esc settings</div>
+  <div class="help keys"><b>Keys:</b> W / S throttle · A / D yaw · arrow keys pitch and roll · Shift = more · Space (or E) = ARM / DISARM · C view · F flight mode · G vocab · H stick display on/off · R reset · P pause · M mistakes · Esc settings</div>
   <div class="help"><b>The four controls.</b> <b>Throttle</b> = up and down (how hard the props push). <b>Yaw</b> = turn the nose left or right on the spot. <b>Pitch</b> = lean forward or back to fly forward or back. <b>Roll</b> = lean left or right to slide sideways. <b>Mode 2</b> (used in Canada and the USA) puts throttle and yaw on the left stick.</div>
   <div class="help"><b>Which way is the front?</b> ORANGE props and WHITE lights = front. BLACK props and RED lights = back. When the drone flies toward you, its left and right are swapped from yours.</div>
   <div class="help">This is a simplified simulator for learning the controls; the drone is a made-up design. Learn more: <a href="https://en.wikipedia.org/wiki/Quadcopter" target="_blank" rel="noopener">Quadcopter (Wikipedia)</a> · <a href="https://en.wikipedia.org/wiki/First-person_view_(radio_control)" target="_blank" rel="noopener">First-person view (Wikipedia)</a></div>
@@ -263,8 +265,8 @@
 <script src="/assets/tilt.js?v=2"></script>
 <script src="/assets/phonedrive.js?v=10"></script>
 <script src="/assets/haptics.js?v=1"></script>
-<script>window.RR_BUILD = 'dr-2';</script>
-<script type="module" src="drone.js?v=2"></script>
+<script>window.RR_BUILD = 'dr-5';</script>
+<script type="module" src="drone.js?v=5"></script>
 <script src="buildcheck.js?v=1"></script>
 <script src="/assets/tester.js?v=4"></script>
 <script src="/assets/newversion.js" defer></script>

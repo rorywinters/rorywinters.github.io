@@ -27,8 +27,8 @@
 //  Test hook: window.DR (see the end of this file).
 // ==========================================================
 import * as THREE from 'three';
-import { buildGym } from './world-gym.js?v=1';
-import { gymLessons } from './lessons-gym.js?v=1';
+import { buildGym } from './world-gym.js?v=5';
+import { gymLessons } from './lessons-gym.js?v=5';
 
 const $ = (id) => document.getElementById(id);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -50,11 +50,27 @@ const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
 $('view').appendChild(renderer.domElement);
 const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(70, 1, 0.02, 120);
+const camera = new THREE.PerspectiveCamera(70, 1, 0.02, 260);
 function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
 addEventListener('resize', resize); resize();
 const WORLD = buildGym(THREE, scene);
 const B = WORLD.bounds;
+// dr-4: the world is bigger than the gym now (hallways, yard, old building), so the chase camera, the LINE OF SIGHT check
+// and the VOCAB words use a ray test against the solid boxes instead of the gym's walls.
+// Returns how far along a->b (0..1) the first solid box is (1 = nothing in the way).
+function rayFrac(ax, ay, az, bx, by, bz, list = WORLD.boxes) {
+  const dx = bx - ax, dy = by - ay, dz = bz - az; let best = 1;
+  for (const o of list) {
+    let t0 = 0, t1 = best, ok = true;
+    for (const [a, d, lo, hi] of [[ax, dx, o.x0, o.x1], [ay, dy, o.y0, o.y1], [az, dz, o.z0, o.z1]]) {
+      if (Math.abs(d) < 1e-9) { if (a < lo || a > hi) { ok = false; break; } continue; }
+      let u = (lo - a) / d, v = (hi - a) / d; if (u > v) { const w = u; u = v; v = w; }
+      if (u > t0) t0 = u; if (v < t1) t1 = v; if (t0 > t1) { ok = false; break; }
+    }
+    if (ok && t0 > 0 && t0 < best) best = t0;
+  }
+  return best;
+}
 const matCache = {};
 const mat = (c) => matCache[c] || (matCache[c] = new THREE.MeshLambertMaterial({ color: c }));
 const bmat = (c) => new THREE.MeshBasicMaterial({ color: c });
@@ -138,13 +154,52 @@ const CTX = {
     if (old) { gt.mesh = old.mesh; GATES.push(gt); return gt; }
     const m = hoopMesh(r); m.position.set(x, y, z); m.rotation.y = yaw; LG.add(m); gt.mesh = m;
     RIMS.push({ x, y, z, nx: gt.nx, nz: gt.nz, r, tube: 0.035 });
-    if (o.hang) { const rope = new THREE.Mesh(new THREE.BoxGeometry(0.01, 7.35 - (y + r), 0.01), mat(0x222222)); rope.position.set(x, (7.35 + y + r) / 2, z); LG.add(rope); }
+    if (o.hang) { const ct = o.ceil || 7.35; const rope = new THREE.Mesh(new THREE.BoxGeometry(0.01, ct - (y + r), 0.01), mat(0x222222)); rope.position.set(x, (ct + y + r) / 2, z); LG.add(rope); }
     else {  // stand: a pole from the floor to the bottom of the hoop, and a base
       const h = y - r; const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, h, 8), mat(0x9ca3af)); pole.position.set(x, h / 2, z); LG.add(pole);
       const base = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.28, 0.05, 16), mat(0x374151)); base.position.set(x, 0.025, z); LG.add(base);
       DYN.push({ x0: x - 0.03, y0: 0, z0: z - 0.03, x1: x + 0.03, y1: h, z1: z + 0.03, thing: 'A HOOP STAND' });
     }
     GATES.push(gt); return gt;
+  },
+  // dr-4 race GATE (MultiGP style): a square opening w x h (1.5 m x 1.5 m = 5 ft x 5 ft) on two legs, its centre at height y.
+  // yaw must be a multiple of 90 degrees (the frame bars are boxes). o.stack: a second gate on top (fly the one asked for).
+  gate(x, y, z, yaw, o = {}) {
+    const w = o.w || 1.5, h = o.h || 1.5, t = 0.06, c = o.col || 0x111827;
+    const gt = { kind: 'hoop', sq: true, x, y, z, yaw, r: h / 2, w, h, nx: -Math.sin(yaw), nz: -Math.cos(yaw), both: !!o.both, done: false };
+    const old = GATES.find(g => g.sq && Math.hypot(g.x - x, g.y - y, g.z - z) < 0.05);
+    if (old) { gt.mesh = old.mesh; GATES.push(gt); return gt; }
+    const along = Math.abs(gt.nz) > 0.5;          // the frame runs along x when the drone flies along z
+    const g = new THREE.Group(); LG.add(g);
+    const fm = new THREE.MeshLambertMaterial({ color: 0x4b5563, emissive: 0x000000 });
+    const bar = (cx, cy, cz, sx, sy, sz, m, solidThing) => {
+      const b = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, sz), m); b.position.set(cx, cy, cz); g.add(b);
+      if (solidThing) DYN.push({ x0: cx - sx / 2, y0: cy - sy / 2, z0: cz - sz / 2, x1: cx + sx / 2, y1: cy + sy / 2, z1: cz + sz / 2, thing: solidThing });
+      return b;
+    };
+    const X = (u) => along ? [x + u, z] : [x, z + u];
+    const W2 = w / 2 + t / 2, top = y + h / 2 + t / 2, bot = y - h / 2 - t / 2;
+    const lr = (u, cy, sy, m, th) => { const [px, pz] = X(u); return bar(px, cy, pz, along ? t : 0.1, sy, along ? 0.1 : t, m, th); };
+    const tb = (cy, m, th) => { const [px, pz] = X(0); return bar(px, cy, pz, along ? w + 2 * t : 0.1, t, along ? 0.1 : w + 2 * t, m, th); };
+    const first = tb(top, fm, 'A RACE GATE'); tb(bot, fm, 'A RACE GATE'); lr(-W2, y, h + 2 * t, fm, 'A RACE GATE'); lr(W2, y, h + 2 * t, fm, 'A RACE GATE');
+    // padded legs down to the ground, in the gate's own colour (like the foam pool-noodle gates)
+    const lm = mat(c);
+    if (bot > 0.01) { lr(-W2, bot / 2, bot, lm, 'A GATE LEG'); lr(W2, bot / 2, bot, lm, 'A GATE LEG'); }
+    // a little number flag on the top bar
+    if (o.num) { const cv = document.createElement('canvas'); cv.width = 128; cv.height = 64; const x2 = cv.getContext('2d'); x2.fillStyle = '#' + (o.col || 0x111827).toString(16).padStart(6, '0'); x2.fillRect(0, 0, 128, 64); x2.fillStyle = '#fff'; x2.font = '900 48px system-ui'; x2.textAlign = 'center'; x2.textBaseline = 'middle'; x2.fillText(o.num, 64, 34);
+      const pm = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.25), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(cv), side: THREE.DoubleSide })); const [px, pz] = X(0); pm.position.set(px, top + 0.2, pz); pm.rotation.y = along ? 0 : Math.PI / 2; g.add(pm); }
+    g.userData.t = first; first.material = fm;   // every bar shares fm, so colouring "t" colours the whole frame
+    gt.mesh = g; GATES.push(gt); return gt;
+  },
+  // dr-4 race FLAG: a tall feather flag you fly AROUND. Returns the marker gate on the far side of the flag.
+  flag(x, z, side, col = 0xd62828) {
+    const fx = x, fz = z, h = 3.4;
+    const p = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, h, 8), mat(0xd1d5db)); p.position.set(fx, h / 2, fz); LG.add(p);
+    const f = new THREE.Mesh(new THREE.PlaneGeometry(0.55, 2.2), new THREE.MeshLambertMaterial({ color: col, side: THREE.DoubleSide })); f.position.set(fx + 0.29, h - 1.2, fz); LG.add(f);
+    DYN.push({ x0: fx - 0.06, y0: 0, z0: fz - 0.06, x1: fx + 0.06, y1: h, z1: fz + 0.06, thing: 'A RACE FLAG' });
+    DYN.push({ x0: fx, y0: h - 2.3, z0: fz - 0.03, x1: fx + 0.58, y1: h - 0.1, z1: fz + 0.03, thing: 'A RACE FLAG' });
+    const d = 2.6, [sx, sz] = side === 'N' ? [0, -d] : side === 'S' ? [0, d] : side === 'E' ? [d, 0] : [-d, 0];
+    return this.wp(fx + sx, 1.6, fz + sz, 1.3);
   },
   wp(x, y, z, r = 0.8) {
     const old = GATES.find(g => g.kind === 'wp' && Math.hypot(g.x - x, g.y - y, g.z - z) < 0.05);
@@ -258,7 +313,7 @@ function startLesson(n) {
   $('timer').hidden = !d.timer;
   ['menu', 'start', 'done', 'mlist'].forEach(id => $(id).hidden = true);
   if (VOC.on) setVocab(false);
-  if (d.fpvOnly) setView('fpv'); else if (viewMode === 'fpv' && n <= 4) setView('los');
+  if (d.fpvOnly) setView('fpv'); else if (d.view) setView(d.view); else if (viewMode === 'fpv' && n <= 4) setView('los');
   $('viewBtn').disabled = !!d.fpvOnly;
   paintFlightBtn();
   enterStep();
@@ -283,6 +338,7 @@ function gatePassed(g, px, py, pz) {
   const s = (D.x - g.x) * g.nx + (D.z - g.z) * g.nz, s0 = (px - g.x) * g.nx + (pz - g.z) * g.nz;
   if (!(s0 < 0 && s >= 0) && !(g.both && s0 > 0 && s <= 0)) return false;
   const f = s0 / (s0 - s), cx = px + (D.x - px) * f, cy = py + (D.y - py) * f, cz = pz + (D.z - pz) * f;
+  if (g.sq) return Math.hypot(cx - g.x, cz - g.z) < g.w / 2 - 0.05 && Math.abs(cy - g.y) < g.h / 2 - 0.05;
   return Math.hypot(cx - g.x, cy - g.y, cz - g.z) < g.r - 0.05;
 }
 function lessonTick(dt, px, py, pz) {
@@ -402,12 +458,39 @@ $('armBtn').addEventListener('click', (e) => { e.preventDefault(); startAudio();
 const VIEWS = ['fpv', 'los', 'chase'], VNAME = { fpv: 'FPV', los: 'LINE OF SIGHT', chase: 'CHASE' };
 let viewMode = QS.get('view') && VIEWS.includes(QS.get('view')) ? QS.get('view') : 'los', camSnap = true;
 function setView(v) { if (L.on && L.def && L.def.fpvOnly && v !== 'fpv') { msg('This lesson is FPV only.', 1.4); v = 'fpv'; } viewMode = v; camSnap = true; document.body.classList.toggle('fpvView', v === 'fpv'); $('viewBtn').innerHTML = 'VIEW: ' + VNAME[v] + '<kbd>C</kbd>'; }
+// dr3 (Rory, Dec 7 2026: "can we have a zoom in on the drone, or make the drone bigger?"). ZOOM button (Z), mouse wheel or
+// Ctrl + / Ctrl −: 1x to 4x in LINE OF SIGHT (narrows the view, like binoculars) and CHASE (camera moves in closer). FPV is not zoomed.
+const ZSTEPS = [1, 1.5, 2, 3, 4];
+let ZOOM = clamp(+SET.zoom || 1, 1, 4);
+function setZoom(z, say = true) {
+  ZOOM = clamp(z, 1, 4); SET.zoom = ZOOM; saveSet(); camSnap = true;
+  const b = $('zoomBtn'); if (b) b.innerHTML = 'ZOOM: ' + (+ZOOM.toFixed(1)) + 'x<kbd>Z</kbd>';
+  if (say) msg(viewMode === 'fpv' ? 'Zoom works in LINE OF SIGHT and CHASE views (press C).' : 'Zoom ' + (+ZOOM.toFixed(1)) + 'x', 1.2);
+}
+function cycleZoom() { const i = ZSTEPS.findIndex(s => s > ZOOM + 0.01); setZoom(i < 0 ? 1 : ZSTEPS[i]); }
+$('zoomBtn').onclick = () => cycleZoom();
+$('view').addEventListener('wheel', (e) => { e.preventDefault(); setZoom(ZOOM * (e.deltaY < 0 ? 1.15 : 1 / 1.15)); }, { passive: false });
+addEventListener('keydown', (e) => {
+  if (!(e.ctrlKey || e.metaKey)) return;
+  if (e.code === 'Equal' || e.code === 'NumpadAdd') { e.preventDefault(); setZoom(ZOOM * 1.25); }
+  else if (e.code === 'Minus' || e.code === 'NumpadSubtract') { e.preventDefault(); setZoom(ZOOM / 1.25); }
+  else if (e.code === 'Digit0' || e.code === 'Numpad0') { e.preventDefault(); setZoom(1); }
+}, true);
 function cycleView() { setView(VIEWS[(VIEWS.indexOf(viewMode) + 1) % 3]); msg(viewMode === 'fpv' ? 'FPV: you see what the drone\'s camera sees (like goggles).' : viewMode === 'los' ? 'LINE OF SIGHT: you stand in the gym and watch it. When it flies toward you, left and right are swapped!' : 'CHASE: the camera follows behind the drone.', 2.6); }
 $('viewBtn').onclick = () => cycleView();
 const camT = new THREE.Vector3(), camL = new THREE.Vector3(), tmpV = new THREE.Vector3(), tmpQ = new THREE.Quaternion();
 const upTiltQ = new THREE.Quaternion();
+let losT = 0, losBlocked = false, _losChip = null;
+function losChip() {
+  if (_losChip) return _losChip;
+  const e = document.createElement('div'); e.id = 'losChip'; e.hidden = true;
+  e.style.cssText = 'position:fixed;left:50%;top:32vh;transform:translateX(-50%);z-index:30;background:rgba(185,28,28,.92);color:#fff;font:800 14px system-ui,sans-serif;padding:8px 14px;border-radius:10px;cursor:pointer;text-align:center;max-width:92vw';
+  e.innerHTML = 'YOU CAN\'T SEE THE DRONE from where you stand<br><span style="font-weight:600">Real pilots must always keep it in sight. Press C (or tap here) for CHASE or FPV.</span>';
+  e.onclick = () => cycleView(); document.body.appendChild(e); return (_losChip = e);
+}
 function cameraFrame(dt) {
   const p = tmpV.set(D.x, D.y, D.z);
+  if (viewMode !== 'los' && _losChip) _losChip.hidden = true;
   if (viewMode === 'fpv') {
     upTiltQ.setFromAxisAngle(new THREE.Vector3(1, 0, 0), SET.uptilt * DEG);
     camera.position.set(0, 0.012, -0.09).applyQuaternion(D.q).add(p);
@@ -420,14 +503,20 @@ function cameraFrame(dt) {
     camera.position.set(pl[0], pl[1], pl[2]);
     if (camSnap) camL.copy(p); else camL.lerp(p, 1 - Math.exp(-10 * dt));
     camera.up.set(0, 1, 0); camera.lookAt(camL);
-    const dist = camera.position.distanceTo(p), fov = clamp(62 - (dist - 6) * 1.4, 34, 62);   // a little zoom when it's far, like your eyes focusing
+    // dr-4: in the hallways or inside the old building you can't SEE the drone any more. Real pilots must keep it in sight.
+    if ((losT -= dt) < 0) { losT = 0.25; losBlocked = rayFrac(pl[0], pl[1], pl[2], D.x, D.y, D.z) < 0.985; }
+    losChip().hidden = !losBlocked || anyCard();
+    const dist = camera.position.distanceTo(p), fov = clamp(62 - (dist - 6) * 1.4, 34, 62) / ZOOM;   // a little zoom when it's far, like your eyes focusing
     if (Math.abs(camera.fov - fov) > 0.3) { camera.fov += (fov - camera.fov) * Math.min(1, 3 * dt); camera.updateProjectionMatrix(); }
     camSnap = false; return;
   }
   // chase: behind and a bit above, following the yaw (not the tilt)
-  const back = VOC.on ? 0.9 : 2.0, up = VOC.on ? 0.35 : 0.75;
+  const back = (VOC.on ? 0.9 : 2.0) / ZOOM, up = (VOC.on ? 0.35 : 0.75) / ZOOM;
   camT.set(D.x + Math.sin(D.yaw) * back, D.y + up, D.z + Math.cos(D.yaw) * back);
-  camT.x = clamp(camT.x, B.x0 + 0.3, B.x1 - 0.3); camT.z = clamp(camT.z, B.z0 + 0.3, B.z1 - 0.3); camT.y = clamp(camT.y, 0.25, B.y1 - 0.7);
+  { // dr-4: pull the camera in front of any wall, ceiling or door frame between it and the drone
+    const f = rayFrac(D.x, D.y, D.z, camT.x, camT.y, camT.z), len = Math.hypot(camT.x - D.x, camT.y - D.y, camT.z - D.z) || 1;
+    if (f < 1) { const k = Math.max(0.05, f - 0.18 / len); camT.set(D.x + (camT.x - D.x) * k, D.y + (camT.y - D.y) * k, D.z + (camT.z - D.z) * k); }
+    camT.y = Math.max(camT.y, 0.12); }
   if (camSnap) camera.position.copy(camT); else camera.position.lerp(camT, 1 - Math.exp(-5 * dt));
   camL.set(D.x - Math.sin(D.yaw) * 1.2, D.y, D.z - Math.cos(D.yaw) * 1.2);
   camera.up.set(0, 1, 0); camera.lookAt(camL);
@@ -455,13 +544,15 @@ function keyAction(c) {
   if (paused || anyCard()) return;
   if (c === 'Space' || c === 'KeyE') armToggle();
   else if (c === 'KeyC' || c === 'KeyV') cycleView();
+  else if (c === 'KeyZ') cycleZoom();
   else if (c === 'KeyG' || c === 'KeyB') setVocab(!VOC.on);
   else if (c === 'KeyF') cycleFlight();
+  else if (c === 'KeyH') setStickView(!SET.showSticks);
   else if (c === 'KeyR') droneReset();
 }
 function togglePause(v) { paused = v === undefined ? !paused : v; $('pauseCard').hidden = !paused; $('pauseBtn').classList.toggle('on', paused); if (paused) audioQuiet(); }
 
-// ---------- inputs: on-screen TWO STICKS (Mode 2, like Sumo Ready's) ----------
+// ---------- inputs: on-screen TWO STICKS (Mode 2, like Mini Sumo's) ----------
 const TOUCH = { l: null, r: null };      // {x, y} -1..1 while a finger is on the stick
 const SPR = [];
 function stickPad(el, side) {
@@ -736,7 +827,7 @@ function droneFrame() {
   DRONE.root.position.set(D.x, D.y, D.z); DRONE.root.quaternion.copy(D.q);
   DRONE.props.forEach((p) => { p.p.rotation.y = D.propA * p.dir; p.disc.material.opacity = D.armed ? clamp(D.thrust * 0.6, 0.06, 0.35) : 0; });
   DRONE.root.visible = viewMode !== 'fpv';
-  const fy = WORLD.floorY(D.x, D.z);
+  const fy = WORLD.floorY(D.x, D.z, D.y);
   DRONE.sh.position.set(D.x, fy + 0.006, D.z); const hh = Math.max(0, D.y - fy);
   DRONE.sh.material.opacity = clamp(0.4 - hh * 0.06, 0.06, 0.4); DRONE.sh.scale.setScalar(1 + hh * 0.15);
 }
@@ -813,6 +904,17 @@ function setVocab(on) {
   if (on) msg(viewMode === 'fpv' ? 'VOCAB: in FPV you see the gym words and the screen (OSD). Switch to CHASE (C) to see the drone\'s parts.' : 'VOCAB: the drone\'s parts and the gym. Press VOCAB (G) again to hide them.', 3);
 }
 $('vocabBtn').onclick = () => setVocab(!VOC.on);
+// ---------- stick display on/off (Rory, Dec 18, 2026: hide it once you know the controls) ----------
+function setStickView(on, quiet) {
+  SET.showSticks = !!on; saveSet();
+  document.body.classList.toggle('sticksHidden', !SET.showSticks);
+  $('stickBtn').classList.toggle('on', SET.showSticks);
+  $('stickBtn').innerHTML = 'STICKS: ' + (SET.showSticks ? 'ON' : 'OFF') + '<kbd>H</kbd>';
+  if (!quiet) msg(SET.showSticks ? 'Stick display ON' : 'Stick display OFF (press H to bring it back)', 1.4);
+  $('stickBtn').blur();
+}
+$('stickBtn').onclick = () => setStickView(!SET.showSticks);
+setStickView(SET.showSticks !== false, true);
 const V3 = new THREE.Vector3();
 function project(v) { V3.copy(v).project(camera); return { x: (V3.x + 1) / 2 * innerWidth, y: (1 - V3.y) / 2 * innerHeight, ok: V3.z < 1 && V3.z > -1 }; }
 function vocabFrame() {
@@ -862,6 +964,7 @@ function vocabFrame() {
   let n = 0;
   for (const { lb, wp, d } of gl) {
     if (d > 30 || n >= 7) continue;
+    if (rayFrac(cam.x, cam.y, cam.z, wp.x, wp.y, wp.z) < 0.97) continue;    // dr-4: hidden behind a wall
     const p = project(wp); if (!p.ok || p.x < 10 || p.x > innerWidth - 10 || p.y < top || p.y > bot) continue;
     if (place('g:' + lb.name, lb.text.replace(/^([A-Z ()]+):/, '<b>$1:</b>'), 'gym', p.x, p.y, 0, -1, '#a78bfa')) n++;
   }
@@ -961,7 +1064,7 @@ function paintArmVis() {
 }
 
 // ---------- start ----------
-setView(viewMode); paintArm(); paintFlightBtn(); paintCtl(); showScore();
+setView(viewMode); setZoom(ZOOM, false); paintArm(); paintFlightBtn(); paintCtl(); showScore();
 document.body.classList.toggle('testMode', testMode()); $('testBadge').hidden = !testMode();
 addEventListener('resize', paintCtl);
 { const q = parseInt(QS.get('lesson'), 10); const n = q >= 1 && q <= LESSONS.length ? q - 1 : 0; startLesson(n); L.on = true; openStart(n); }
