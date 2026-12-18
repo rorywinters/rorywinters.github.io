@@ -3930,7 +3930,7 @@ function stepPeds(dt) {
       // also won't step off the curb in front of a car that is already moving toward the crosswalk
       // P6: at the lights, people start across only on the green going their way (with time left to cross)
       const ph = p.node.sig ? sigPhase((p.side + 1) % 4) : null;
-      const waitLight = ph && Math.sign(p.off) === -p.dir && Math.abs(p.off) > 6.25 && !(ph[0] === 'G' && ph[1] > 10);     // wait up on the START curb (P7 QA: not the far one), and only start with 10 s of green left
+      const waitLight = ph && Math.sign(p.off) === -p.dir && Math.abs(p.off) > 6.25 && !(ph[0] === 'G' && ph[1] > SIG.g * 0.5);     // wait up on the START curb (P7 QA: not the far one), and only start in the first half of the green (PED-GREEN, Dec 17, 2026: was 10 s, which never came once the green was cut to 8 s, so people stood at the lights forever)
       const inWay = waitLight || (Math.abs(p.off) > 5.4 && Math.sign(p.off) === -p.dir && AI.concat(drivers()).some(c => {      // MP: every player   // PED-FINISH (Rory, Dec 17, 2026: a man stopped near the end of the crosswalk by the light): only the START curb waits for cars; once across the middle they finish crossing
         const dd = Math.hypot(c.x - nx, c.z - nz);
         if (dd < 3) return true;
