@@ -2896,7 +2896,8 @@ function engineSound() {
 }
 // HORN (Rory, Dec 17, 2026: "tap on the middle of the steering wheel"): a two-tone car horn, also on the Y key
 let hornT = -9;
-function horn() { if (now - hornT < 0.35) return; hornT = now; beep(415, 0, 0.6, 0.16, 'sawtooth'); beep(330, 0, 0.6, 0.16, 'sawtooth');
+function horn() { const tw = performance.now() / 1000; if (tw - hornT < 0.35) return; hornT = tw;   // HORN fix 2: wall-clock time, so it honks every time even before the drive starts (the sim clock is paused then)
+  beep(415, 0, 0.6, 0.16, 'sawtooth'); beep(330, 0, 0.6, 0.16, 'sawtooth');
   const t = document.getElementById('hornPad'); if (t) { t.setAttribute('fill', '#ffd21a'); setTimeout(() => t.setAttribute('fill', '#e07a10'), 500); } }
 
 // ---------- the drive ----------
