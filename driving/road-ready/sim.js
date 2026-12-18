@@ -4288,6 +4288,8 @@ function hud() {
   $('sigStalk').dataset.s = P.signal;
   $('dashL').classList.toggle('lit', P.signal < 0 && Math.floor(now * 2.5) % 2 === 0);
   $('dashR').classList.toggle('lit', P.signal > 0 && Math.floor(now * 2.5) % 2 === 0);
+  $('dashL').classList.toggle('on', P.signal < 0); $('dashR').classList.toggle('on', P.signal > 0);   // SIG-CLICK: a steady green ring while that signal is on
+  { const hl = $('sigHintL'), hr = $('sigHintR'); if (hl) hl.classList.toggle('on', P.signal < 0); if (hr) hr.classList.toggle('on', P.signal > 0); }
   $('lookC').classList.toggle('on', P.look === 0);
   const rbNear = !P.lot && rbDist() < RB.zone + 25;     // P6: show the roundabout's 30 km/h as you come up to it
   const limit = rbNear ? RB_LIMIT : curLimit();
@@ -4635,6 +4637,9 @@ clutchEl.addEventListener('pointerup', clutchUp); clutchEl.addEventListener('poi
 document.querySelectorAll('#shifter [data-g]').forEach(b => b.addEventListener('pointerdown', () => { start(); shift(b.dataset.g); }));
 // signal stalk: push up = right, push down = left (tap the same half again to cancel)
 $('sigStalk').addEventListener('pointerdown', e => { const r = e.currentTarget.getBoundingClientRect(); act(e.clientY < r.top + r.height / 2 ? 'SIGR' : 'SIGL'); });
+// SIG-CLICK (Rory, Dec 17, 2026): click / tap the dash arrows to signal that way (same as Q / E)
+$('dashL').addEventListener('pointerdown', e => { e.stopPropagation(); act('SIGL'); });
+$('dashR').addEventListener('pointerdown', e => { e.stopPropagation(); act('SIGR'); });
 $('wiperStalk').addEventListener('pointerdown', () => act('WIPER'));
 document.addEventListener('contextmenu', e => { if (e.target.closest('#controls')) e.preventDefault(); });
 

@@ -362,6 +362,18 @@
   body.pdR #mirrorRight.ahead { right: 76px !important; }
   @media (max-width: 1000px) { body.pdR #wiperStalk { right: 76px; } }
   body.pdR.pdSlider #pdTurnBtn, body.pdR.pdSlider #pdZero { top: auto; } body.pdR.pdSlider #pdTurnBtn { left: 10px; bottom: 160px; } body.pdR.pdSlider #pdZero { left: 98px; bottom: 154px; }
+  /* SIG-CLICK (Rory, Dec 17, 2026): the dash arrows are big and clickable (click = signal that way), and the stalk's
+     right / left halves look like buttons, so Q / E, the stalk and the dash arrows all work */
+  #speedo .dashSig { pointer-events: auto; cursor: pointer; font-size: 34px; line-height: 1; padding: 3px 9px; border-radius: 9px;
+    border: 2px solid rgba(61,255,90,.45); background: rgba(0,0,0,.35); color: rgba(150,200,155,.85); touch-action: none; user-select: none; }
+  #speedo .dashSig:hover { border-color: #3dff5a; background: rgba(61,255,90,.15); }
+  #speedo .dashSig.on { border-color: #3dff5a; }
+  #speedo .dashSig kbd { display: block; font-size: 11px; text-align: center; margin-top: 1px; }
+  .stalk .hint { font-size: 13px; font-weight: 800; color: #e8f5e9; background: rgba(0,0,0,.45); border: 2px solid rgba(61,255,90,.45);
+    border-radius: 7px; margin: 0 2px; padding: 1px 0; }
+  .stalk .hint.on { border-color: #3dff5a; background: rgba(61,255,90,.25); }
+  #sigStalk { width: 84px; }
+  @media (max-height: 500px) { #speedo .dashSig { font-size: 24px; padding: 2px 6px; } #speedo .dashSig kbd { font-size: 9px; } .stalk .hint { font-size: 11px; } }
 </style>
 <script type="importmap">
 { "imports": { "three": "../../assets/three/three.module.min.js" } }
@@ -429,7 +441,7 @@
     <button id="clutchBtn" hidden title="Clutch">CLUTCH <kbd>C</kbd></button>
   </div>
   <div class="stalk" id="sigStalk" data-s="0" title="Signal: top half = right, bottom half = left (Q / E)">
-    <div class="hint" style="top:6px">&#9650; right <kbd>E</kbd></div><div class="arm"><div class="tip"></div></div><div class="hint" style="top:62px">&#9660; left <kbd>Q</kbd></div><small>SIGNAL</small></div>
+    <div class="hint" id="sigHintR" style="top:4px">&#9650; RIGHT <kbd>E</kbd></div><div class="arm"><div class="tip"></div></div><div class="hint" id="sigHintL" style="top:60px">&#9660; LEFT <kbd>Q</kbd></div><small>SIGNAL</small></div>
   <div id="wheelWrap">
     <svg id="wheel" viewBox="-100 -100 200 200">
       <circle r="92" fill="none" stroke="#202226" stroke-width="16"/>
@@ -451,10 +463,10 @@
     <div class="arm"><div class="tip"></div></div><div class="hint" style="top:62px"><span id="wiperLbl">OFF</span> <kbd>F</kbd></div><small>WIPERS</small></div>
   <!-- DASH (Rory): the speedometer (speed, gear, signal arrows) sits right above the steering wheel, see-through -->
   <div id="speedo">
-      <span class="dashSig" id="dashL">&#9664;</span>
+      <span class="dashSig" id="dashL" title="Click to signal left (Q)">&#9664;<kbd>Q</kbd></span>
       <div id="speedBox"><div id="speed">0</div><small>km/h</small><b id="holdShow" hidden></b></div>
       <div id="gearShow">P</div>
-      <span class="dashSig" id="dashR">&#9654;</span>
+      <span class="dashSig" id="dashR" title="Click to signal right (E)">&#9654;<kbd>E</kbd></span>
   </div>
   <div id="dashPanel">
     <!-- DASH: the right-hand panel = speed limit sign + warning lamps on top, the GPS (now / Then / After that) under them -->
@@ -531,7 +543,7 @@
 <script type="module" src="sim.js?v=20261204b47"></script>
 <script type="module" src="ghosts.js?v=3"></script>
 <script src="routemap.js?v=9" defer></script>
-<script>window.RR_BUILD = '20261204-47';</script>
+<script>window.RR_BUILD = '20261217-48';</script>
 <script src="buildcheck.js?v=2"></script>
 <script>
 // UI-1: SETTINGS panel (open/close) and tap outside the SCENARIO card to close it. Layout only; sim.js wires the buttons inside.
