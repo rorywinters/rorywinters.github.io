@@ -2885,17 +2885,23 @@ function engineSound() {
   if (VEH) return;
   const a = actx; if (!a) return;
   if (!eng) { try {
-    const o = a.createOscillator(), o2 = a.createOscillator(), f = a.createBiquadFilter(), g = a.createGain();
-    o.type = 'sawtooth'; o2.type = 'square'; f.type = 'lowpass'; f.frequency.value = 1100; g.gain.value = 0;   // LOUDER: brighter, so laptop speakers play it
-    o.connect(f); o2.connect(f); f.connect(g); g.connect(a.destination); o.start(); o2.start(); eng = { o, o2, f, g };
+    // V8 (Rory, Dec 17, 2026: "can you have a V8 sound?"): a lumpy rumble. Two saws (the firing note and a fifth above it) through a
+    // resonant low-pass, with the volume pulsed once per crank turn (a quarter of the firing rate) for the V8 burble. Bright enough for laptop speakers.
+    const o = a.createOscillator(), o2 = a.createOscillator(), f = a.createBiquadFilter(), am = a.createGain(), g = a.createGain();
+    const lfo = a.createOscillator(), lfoG = a.createGain();
+    o.type = 'sawtooth'; o2.type = 'sawtooth'; f.type = 'lowpass'; f.frequency.value = 900; f.Q.value = 3;
+    am.gain.value = 0.6; lfo.type = 'square'; lfoG.gain.value = 0.4; g.gain.value = 0;
+    o.connect(f); o2.connect(f); f.connect(am); am.connect(g); g.connect(a.destination); lfo.connect(lfoG); lfoG.connect(am.gain);
+    o.start(); o2.start(); lfo.start(); eng = { o, o2, f, g, lfo };
   } catch (e) { eng = false; return; } }
   if (!eng) return;
   const on = started && !P.done && !P.failed && !overlayOpen() && !document.hidden;
   const kmh = Math.abs(P.v) * 3.6, gas = keyGas || (P.gas || 0) > 0.05 ? 1 : 0;
   const rpm = 0.25 + ((kmh % 32) / 32) * 0.55 + Math.min(0.3, kmh / 300) + gas * 0.12;   // goes up through each gear, drops at the shift
-  const t = a.currentTime;
-  eng.o.frequency.setTargetAtTime(80 + rpm * 140, t, 0.08); eng.o2.frequency.setTargetAtTime(40 + rpm * 70, t, 0.08);
-  eng.g.gain.setTargetAtTime(on ? 0.022 + gas * 0.012 + Math.min(0.012, kmh / 6000) : 0, t, 0.15);   // QUIETER (Rory, Dec 17, 2026: "the gas seems to be too loud"): about 40% of before
+  const t = a.currentTime, fire = 28 + rpm * 90;   // V8: firing note, about 50 Hz at idle
+  eng.o.frequency.setTargetAtTime(fire, t, 0.08); eng.o2.frequency.setTargetAtTime(fire * 1.5, t, 0.08); eng.lfo.frequency.setTargetAtTime(fire / 4, t, 0.08);
+  eng.f.frequency.setTargetAtTime(700 + rpm * 900 + gas * 300, t, 0.1);
+  eng.g.gain.setTargetAtTime(on ? 0.022 + gas * 0.012 + Math.min(0.012, kmh / 6000) : 0, t, 0.15);   // QUIETER (Dec 17): about 40% of the first version
 }
 // HORN (Rory, Dec 17, 2026: "tap on the middle of the steering wheel"; "a tap is one horn, and if you hold down the horn, it should be
 // the full horn"): the horn sounds for as long as Y or the HORN button is held (a quick tap = a short honk). Wall-clock based, so it
