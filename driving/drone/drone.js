@@ -27,8 +27,9 @@
 //  Test hook: window.DR (see the end of this file).
 // ==========================================================
 import * as THREE from 'three';
-import { buildGym } from './world-gym.js?v=5';
-import { gymLessons } from './lessons-gym.js?v=5';
+import { buildGym } from './world-gym.js?v=8';
+import { gymLessons } from './lessons-gym.js?v=8';
+import { cityLessons, cityFreeFly } from './lessons-city.js?v=1';   // dr-8: the city
 
 const $ = (id) => document.getElementById(id);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -50,10 +51,17 @@ const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
 $('view').appendChild(renderer.domElement);
 const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(70, 1, 0.02, 260);
+const camera = new THREE.PerspectiveCamera(70, 1, 0.02, 260);   // dr-8: 1300 m out in the city (see cityFrame)
 function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
 addEventListener('resize', resize); resize();
 const WORLD = buildGym(THREE, scene);
+// dr-8: the city only draws (with a long view and fog) when the drone or the camera is up there; at the school it is hidden
+const CITY_FOG = new THREE.Fog(0x9cc8ec, 260, 1150); let inCity = null;
+function cityFrame() {
+  const on = D.z < -300 || camera.position.z < -300;
+  if (on === inCity) return; inCity = on;
+  if (WORLD.city) WORLD.city.visible = on; scene.fog = on ? CITY_FOG : null; camera.far = on ? 1300 : 260; camera.updateProjectionMatrix();
+}
 const B = WORLD.bounds;
 // dr-4: the world is bigger than the gym now (hallways, yard, old building), so the chase camera, the LINE OF SIGHT check
 // and the VOCAB words use a ray test against the solid boxes instead of the gym's walls.
@@ -154,7 +162,8 @@ const CTX = {
     if (old) { gt.mesh = old.mesh; GATES.push(gt); return gt; }
     const m = hoopMesh(r); m.position.set(x, y, z); m.rotation.y = yaw; LG.add(m); gt.mesh = m;
     RIMS.push({ x, y, z, nx: gt.nx, nz: gt.nz, r, tube: 0.035 });
-    if (o.hang) { const ct = o.ceil || 7.35; const rope = new THREE.Mesh(new THREE.BoxGeometry(0.01, ct - (y + r), 0.01), mat(0x222222)); rope.position.set(x, (ct + y + r) / 2, z); LG.add(rope); }
+    if (o.float) { }   // dr-8: a sky hoop (city): no stand, it just hangs in the air
+    else if (o.hang) { const ct = o.ceil || 7.35; const rope = new THREE.Mesh(new THREE.BoxGeometry(0.01, ct - (y + r), 0.01), mat(0x222222)); rope.position.set(x, (ct + y + r) / 2, z); LG.add(rope); }
     else {  // stand: a pole from the floor to the bottom of the hoop, and a base
       const h = y - r; const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, h, 8), mat(0x9ca3af)); pole.position.set(x, h / 2, z); LG.add(pole);
       const base = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.28, 0.05, 16), mat(0x374151)); base.position.set(x, 0.025, z); LG.add(base);
@@ -241,6 +250,9 @@ const CTX = {
   inZone: (zn) => D.x > zn.x0 && D.x < zn.x1 && D.y > zn.y0 && D.y < zn.y1 && D.z > zn.z0 && D.z < zn.z1,
   facing: (yaw, deg) => Math.abs(wrapA(D.yaw - yaw)) < deg * DEG,
   mistake: (t, w) => mistake(t, w), msg: (t, s) => msg(t, s),
+  // dr-8 (city): things the city lessons need
+  THREE, add: (obj) => LG.add(obj), crash: (what, why) => crash(what, why), gi: () => L.gi, step: () => L.step,
+  setStart: (x, z, yaw) => { L.start = [x, z, yaw]; },
   words: () => words(),
 };
 // the 3D "next" arrow over the target gate
@@ -292,7 +304,10 @@ function fillList(el) {
 }
 
 // ---------- lessons ----------
-const LESSONS = gymLessons();
+const LESSONS = (() => {   // dr-8: the city lessons go after the gym and school lessons, before the free flys; free fly in the city goes last
+  const g = gymLessons(), f = g.findIndex(l => l.free);
+  return [...g.slice(0, f), ...cityLessons(), ...g.slice(f), cityFreeFly()];
+})();
 const L = { n: 0, on: false, done: false, step: 0, t0: 0, steps: [], def: null, timer: 0, gi: 0, hold: 0, o: null, pilot: WORLD.pilot, start: null };
 const altHold = () => SET.fmode === 'althold' || (L.on && L.def && L.def.altHold && L.altHoldOn);
 function clearLesson() {
@@ -354,6 +369,7 @@ function lessonTick(dt, px, py, pz) {
   const s = L.steps[L.step]; if (!s) return;
   if (L.timer && s.count) { L.timer -= dt; $('timer').textContent = mmss(Math.max(0, L.timer)); if (L.timer <= 0) { finish(true); return; } }
   if (L.def.tick && !D.crashed) L.def.tick(CTX, L.o, dt);
+  if (L.def.anim) L.def.anim(CTX, L.o, dt);   // dr-8: things that keep moving even after a crash (flying cars)
   let done = false;
   if (s.gates) {
     const g = s.gates[L.gi];
@@ -706,7 +722,8 @@ function step(dt) {
   readInputs(dt);
   const px = D.x, py = D.y, pz = D.z;
   if (anyCard() && !L.on) return;
-  const sp = SPEED[SET.speed] || SPEED.beginner, fm = curFM();
+  const spKey = (L.on && L.def && L.def.minSpeed && SET.speed === 'beginner') ? L.def.minSpeed : SET.speed;   // dr-8: the city is big, so its lessons fly at NORMAL speed at least
+  const sp = SPEED[spKey] || SPEED.beginner, fm = curFM();
   // battery: drains with throttle, sags under load
   const batt = clamp((D.volts - V_EMPTY) / (V_FULL - V_EMPTY), 0, 1), battF = batt > 0.25 ? 1 : 0.8 + 0.8 * batt;
   if (D.armed) D.volts = Math.max(V_EMPTY, D.volts - (0.0015 + 0.006 * D.thrust * D.thrust) * dt);
@@ -1057,7 +1074,7 @@ function frame(t) {
   render(dt);
 }
 function render(dt) {
-  droneFrame(); gatesFrame(dt); cameraFrame(dt); hud(dt); paintArmVis(); soundFrame();
+  droneFrame(); gatesFrame(dt); cameraFrame(dt); cityFrame(); hud(dt); paintArmVis(); soundFrame();
   if (minusT > 0 && (minusT -= dt) <= 0) $('minus').hidden = true;
   if (tipT > 0 && (tipT -= dt) <= 0) $('tipBox').hidden = true;
   if (msgT > 0 && (msgT -= dt) <= 0) $('msg').hidden = true;
@@ -1087,6 +1104,7 @@ window.DR = {
   start(n) { startLesson(n - 1); return this.state(); },
   arm(on) { armToggle(on); return D.armed; },
   input(o) { OVR = o; },
+  tp(x, y, z) { Object.assign(D, { x, y, z, vx: 0, vy: 0, vz: 0, landed: false }); camSnap = true; return this.state(); },   // testing: move the drone
   tp(x, y, z, yaw = D.yaw) { Object.assign(D, { x, y, z, vx: 0, vy: 0, vz: 0, yaw, landed: y <= SKID + 0.001 }); EUL.set(0, yaw, 0, 'YXZ'); D.q.setFromEuler(EUL); D.pitch = D.roll = 0; if (!D.landed) D.flown = true; camSnap = true; },
   sim(sec) { const n = Math.round(sec * 120); for (let i = 0; i < n; i++) step(1 / 120); render(1 / 60); return this.state(); },
   view(v) { setView(v); render(0.016); return viewMode; },

@@ -16,7 +16,8 @@
 //  Coordinates: metres. x = along the court (east), z = across (south), y = up. Court centre = (0, 0, 0).
 // ==========================================================
 
-import { buildSchool } from './world-school.js?v=5';
+import { buildSchool } from './world-school.js?v=8';
+import { buildCity } from './world-city.js?v=1';   // dr-8: the city, about 400 m north of the school
 
 export function buildGym(THREE, scene) {
   const W = { x0: -17, x1: 17, z0: -11, z1: 11, y1: 8 };
@@ -229,6 +230,8 @@ export function buildGym(THREE, scene) {
 
   // dr-4: the hallways, the yard, the old building and the race field
   const SCHOOL = buildSchool({ THREE, scene, solid, vbox, canvasTex, labels, mat });
+  // dr-8: the New York style city (towers, treasure, sky lanes for flying cars)
+  const CITYW = buildCity({ THREE, scene, solid, vbox, canvasTex, labels, mat });
 
   // finish the batches
   { const geo = new THREE.BoxGeometry(1, 1, 1), m4 = new THREE.Matrix4();
@@ -237,8 +240,8 @@ export function buildGym(THREE, scene) {
       scene.add(im); } }
 
   return {
-    name: 'GYM', bounds: W, boxes, labels, bleachers: BL,
-    floorY: (x, z, y = 99) => Math.max(BL.topAt(x, z, y), SCHOOL.floorAt(x, z, y)),
+    name: 'GYM', bounds: W, boxes, labels, bleachers: BL, city: CITYW.group,
+    floorY: (x, z, y = 99) => Math.max(BL.topAt(x, z, y), SCHOOL.floorAt(x, z, y), CITYW.floorAt(x, z, y)),
     pilot: [0, 1.6, 9.5],                // standing near the south wall, across from the bleachers
   };
 }
