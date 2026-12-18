@@ -2906,14 +2906,17 @@ function engBuffer(a, type) {
     const s0 = Math.round((k + P8.jit[k]) * sp), A = P8.amp[k];
     for (let i = 0; i < len; i++) {
       const tt = ((i - s0 + len) % len) / sr;                 // time since this thump (wraps round the loop)
-      if (P8.clatter) {   // DIESEL MEATIER (Rory, Dec 17, 2026: "could be a little more meatier"): longer, lower, heavier thump under the clatter
-        const env = Math.exp(-tt / 0.024);   // SMOOTHER (Rory: "like one cylinder"): each thump rings longer so they run together
-        d[i] += A * env * (1.0 * Math.sin(2 * Math.PI * 62 * tt) + 0.7 * Math.sin(2 * Math.PI * 130 * tt + 1) + 0.4 * Math.sin(2 * Math.PI * 260 * tt + 2) + 0.12 * (Math.random() * 2 - 1));
+      if (P8.clatter) {   // DIESEL = TRACTOR (Rory, Dec 17, 2026: "diesel should sound like a tractor"): each firing is a puff of low, rough
+        // exhaust (noise smoothed down to a few hundred Hz, the "chuff") with a deep thump, plus the knock (added below)
+        const env = Math.exp(-tt / 0.03), body = Math.exp(-tt / 0.012);
+        if (tt === 0) P8._lp = 0;
+        P8._lp = (P8._lp || 0) * 0.93 + (Math.random() * 2 - 1) * 0.07;   // rough low noise
+        d[i] += A * (env * P8._lp * 9 + body * (0.9 * Math.sin(2 * Math.PI * 55 * tt) + 0.5 * Math.sin(2 * Math.PI * 110 * tt + 1)));
       } else {
       const env = Math.exp(-tt / 0.011);   // SMOOTHER: thumps ring longer and blend
       d[i] += A * env * (0.7 * Math.sin(2 * Math.PI * 95 * tt) + 0.45 * Math.sin(2 * Math.PI * 210 * tt + 1) + 0.25 * Math.sin(2 * Math.PI * 440 * tt + 2) + 0.15 * (Math.random() * 2 - 1));
       }
-      if (P8.clatter) d[i] += A * Math.exp(-tt / 0.0012) * (0.5 * Math.sin(2 * Math.PI * 2300 * tt) + 0.35 * (Math.random() * 2 - 1));   // DIESEL: the sharp knock
+      if (P8.clatter) d[i] += A * Math.exp(-tt / 0.0018) * (0.45 * Math.sin(2 * Math.PI * 1900 * tt) + 0.5 * (Math.random() * 2 - 1));   // the diesel knock   // DIESEL: the sharp knock
     }
   }
   let m = 0; for (let i = 0; i < len; i++) m = Math.max(m, Math.abs(d[i])); for (let i = 0; i < len; i++) d[i] /= m || 1;
@@ -2953,14 +2956,14 @@ function engineSound() {
   else { const B = [0, 15, 28, 42, 58, 76, 200], k = B.findIndex((b, i) => kmh >= b && kmh < B[i + 1]), lo = B[k], hi = Math.min(B[k + 1], 110);
     // SHIFTS 2 (Rory: "you're gonna shift around 2000 RPM"): 6 speeds, each climbing from about 1300 to about 2100, a bit higher on the gas
     revs = 1300 + (kmh - lo) / (hi - lo) * 800 + gas * 500; if (k === 0) revs = 900 + kmh / 15 * 1200 + gas * 500; }
-  if (et === 'd') revs = 650 + (revs - 750) * 0.8;   // DIESEL: lower revs, shifts a little sooner
+  if (et === 'd') revs = 800 + (revs - 750) * 0.7;   // DIESEL: tractor-like, idles about 800 and never revs high
   revs = Math.min(6200, revs);
   { const cyl = (ENG_PULSES[et] || ENG_PULSES['8']).n; let fire = revs / 60 * cyl / 2; while (fire < 35) fire *= 2;   // SUB: firing note (V8 idle about 50 Hz)
     eng.sub.frequency.setTargetAtTime(fire, t, 0.05); eng.sub2.frequency.setTargetAtTime(fire / 2, t, 0.05);
     eng.subG.gain.setTargetAtTime(on && !mute ? (et === 'd' || et === '8' ? 0.07 : 0.045) * (1 + gas * 0.4) * ENG.vol / 0.6 : 0, t, 0.12); }
   if (eng.src) eng.src.playbackRate.setTargetAtTime(revs / 1000, t, revs < (eng.revWas || 0) - 800 ? 0.03 : 0.08);   // a quick drop at each shift
   eng.revWas = revs;
-  eng.f.frequency.setTargetAtTime(900 + rpm * 1600 + gas * 400, t, 0.1);
+  eng.f.frequency.setTargetAtTime(et === 'd' ? 2600 : 900 + rpm * 1600 + gas * 400, t, 0.1);   // the diesel keeps its knock
   eng.g.gain.setTargetAtTime(on && !mute ? (0.05 + gas * 0.025 + Math.min(0.02, kmh / 4000)) * ENG.vol / 0.6 : 0, t, 0.15);   // volume slider (60 = normal)
   // TURBO: boost builds over about a second on the gas above 20 km/h, and drops quickly off the gas
   const want0 = on && gas && revs > 1600;   // TURBO BY RPM (Rory, Dec 17, 2026: "turbo is based on RPM, not kilometers"): spools on the gas above about 1600 rpm, in any gear or in Park
