@@ -2894,11 +2894,29 @@ function engineSound() {
   eng.o.frequency.setTargetAtTime(30 + rpm * 70, t, 0.08); eng.o2.frequency.setTargetAtTime(15 + rpm * 35, t, 0.08);
   eng.g.gain.setTargetAtTime(on ? 0.035 + gas * 0.02 + Math.min(0.02, kmh / 4000) : 0, t, 0.15);
 }
-// HORN (Rory, Dec 17, 2026: "tap on the middle of the steering wheel"): a two-tone car horn, also on the Y key
-let hornT = -9;
-function horn() { const tw = performance.now() / 1000; if (tw - hornT < 0.35) return; hornT = tw;   // HORN fix 2: wall-clock time, so it honks every time even before the drive starts (the sim clock is paused then)
-  beep(415, 0, 0.6, 0.16, 'sawtooth'); beep(330, 0, 0.6, 0.16, 'sawtooth');
-  const t = document.getElementById('hornPad'); if (t) { t.setAttribute('fill', '#ffd21a'); setTimeout(() => t.setAttribute('fill', '#e07a10'), 500); } }
+// HORN (Rory, Dec 17, 2026: "tap on the middle of the steering wheel"; "a tap is one horn, and if you hold down the horn, it should be
+// the full horn"): the horn sounds for as long as Y or the HORN button is held (a quick tap = a short honk). Wall-clock based, so it
+// works any time, even before the drive starts.
+let hornNode = null, hornT0 = 0;
+function hornStart() {
+  const a = ac(); if (!a || hornNode) return;
+  if (a.state === 'suspended') { try { a.resume(); } catch (e) {} }
+  try {
+    const g = a.createGain(), o1 = a.createOscillator(), o2 = a.createOscillator();
+    o1.type = o2.type = 'sawtooth'; o1.frequency.value = 415; o2.frequency.value = 330;
+    g.gain.setValueAtTime(0, a.currentTime); g.gain.linearRampToValueAtTime(0.16, a.currentTime + 0.02);
+    o1.connect(g); o2.connect(g); g.connect(a.destination); o1.start(); o2.start();
+    hornNode = { g, o1, o2 }; hornT0 = performance.now() / 1000;
+  } catch (e) { hornNode = null; }
+  const t = document.getElementById('hornPad'); if (t) t.setAttribute('fill', '#ffd21a');
+}
+function hornStop() {
+  const h = hornNode; if (!h) return; hornNode = null;
+  const a = ac(), held = performance.now() / 1000 - hornT0, wait = Math.max(0, 0.18 - held);   // a quick tap still gives a short honk
+  try { const t0 = a.currentTime + wait; h.g.gain.setValueAtTime(0.16, t0); h.g.gain.linearRampToValueAtTime(0, t0 + 0.04); h.o1.stop(t0 + 0.06); h.o2.stop(t0 + 0.06); } catch (e) {}
+  const t = document.getElementById('hornPad'); if (t) setTimeout(() => t.setAttribute('fill', '#e07a10'), wait * 1000);
+}
+function horn() { hornStart(); setTimeout(hornStop, 180); }   // a one-off honk (act('HORN') from anything without a key-up)
 
 // ---------- the drive ----------
 let night = false, rain = false;
@@ -4569,16 +4587,18 @@ window.addEventListener('keydown', e => {
   if (e.code === 'KeyC') { keyClutch = true; start(); return; }   // P3: C = clutch
   if (e.repeat) return;
   if (e.code === 'ArrowLeft' || e.code === 'ArrowRight' || e.code === 'ArrowDown') HB.key = e.code;   // HEADBACK: holding the key keeps the head turned
+  if (e.code === 'KeyY') { e.preventDefault(); hornStart(); return; }   // HORN: held = full horn
   const a = ACT_KEY[e.code];
   if (a) { e.preventDefault(); act(a); }
 });
 window.addEventListener('keyup', e => {
+  if (e.code === 'KeyY') hornStop();   // HORN
   if (e.code === HB.key) { HB.key = ''; hbArm(); }   // HEADBACK: let go = the hold time starts, then the head returns
   const k = KEY[e.code];
   if (e.code === 'KeyC') keyClutch = false;
   if (k === 'gas') keyGas = false; else if (k === 'brake') keyBrake = false; else if (k === 'left') P.keyL = false; else if (k === 'right') P.keyR = false;
 });
-window.addEventListener('blur', () => { if (HB.key) { HB.key = ''; hbArm(); } });   // HEADBACK: a lost key-up never leaves the head stuck
+window.addEventListener('blur', () => { hornStop(); if (HB.key) { HB.key = ''; hbArm(); } });   // HEADBACK: a lost key-up never leaves the head stuck
 function act(a) {
   if (VEH && VEH.act && VEH.act(a)) return;     // build 36 (moto): HELMET, no wipers / rear-view mirror / cruise, VISOR, CHASE CAM
   if (a === 'RESET') return CH && CH.on ? CH.restart() : reset();     // build challenge: RESET / DRIVE AGAIN in the challenge = back to the length card
@@ -4667,7 +4687,7 @@ let lastA = 0;
 wheelWrap.addEventListener('pointerdown', e => {
   P.lastMX = e.clientX;   // MOUSE-STEER
   { const r = wheelWrap.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
-    if (Math.hypot(dx, dy) < r.width * 0.22) { horn(); return; } }   // HORN: a tap on the middle (the hub) honks instead of steering
+    if (Math.hypot(dx, dy) < r.width * 0.22) { wheelWrap.setPointerCapture(e.pointerId); P.hornHeld = true; hornStart(); return; } }   // HORN: hold the middle (the hub) to honk; it never steers
   start(); wheelWrap.setPointerCapture(e.pointerId); P.dragging = true; lastA = angleAt(e); });
 wheelWrap.addEventListener('pointermove', e => {
   if (!P.dragging) return;
@@ -4687,7 +4707,7 @@ window.addEventListener('wheel', e => {
   e.preventDefault(); start();
   P.wheel = Math.max(-450, Math.min(450, P.wheel + Math.sign(e.deltaY) * 25));
 }, { passive: false });
-const letGo = () => { P.dragging = false; };
+const letGo = () => { P.dragging = false; if (P.hornHeld) { P.hornHeld = false; hornStop(); } };   // HORN: letting go ends the horn
 wheelWrap.addEventListener('pointerup', letGo); wheelWrap.addEventListener('pointercancel', letGo);
 
 // accelerator: slide up; it springs back when you let go
