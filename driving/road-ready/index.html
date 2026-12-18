@@ -390,6 +390,14 @@
   #bcBox i { position: absolute; left: 14%; right: 14%; top: 40%; bottom: -2px;
     border-left: 3px solid #ffd21a; border-right: 3px solid #ffd21a; transform: perspective(120px) rotateX(38deg); transform-origin: bottom;
     background: linear-gradient(to bottom, transparent 0 46%, #3dff5a 46% 49%, transparent 49% 72%, #ffd21a 72% 75%, transparent 75% 92%, #ff4a3d 92% 95%, transparent 95%); }
+  /* PC-LAYOUT (Rory, Dec 17, 2026): on a computer (mouse, no touch screen) people drive with W / S, so the steering wheel is
+     bigger and higher (mouse steering, HORN in the middle) and the pedals are small and tucked under it. Phones keep big pedals. */
+  @media (hover: hover) and (pointer: fine) {
+    #wheelWrap { width: 360px; height: 360px; transform: translate(-50%, 150px); }
+    #brakeBtn { left: calc(var(--cx) - 162px); bottom: 4px; width: 58px; height: 38px; font-size: 12px; z-index: 4; opacity: .85; }
+    #gas { left: calc(var(--cx) + 104px); bottom: 4px; width: 58px; height: 38px; z-index: 4; opacity: .85; }
+    #gas span { top: 3px; font-size: 10px; }
+  }
 </style>
 <script type="importmap">
 { "imports": { "three": "../../assets/three/three.module.min.js" } }
@@ -560,7 +568,7 @@
 <script type="module" src="sim.js?v=20261204b47"></script>
 <script type="module" src="ghosts.js?v=3"></script>
 <script src="routemap.js?v=9" defer></script>
-<script>window.RR_BUILD = '20261217-54';</script>
+<script>window.RR_BUILD = '20261217-55';</script>
 <script src="buildcheck.js?v=2"></script>
 <script>
 // UI-1: SETTINGS panel (open/close) and tap outside the SCENARIO card to close it. Layout only; sim.js wires the buttons inside.
