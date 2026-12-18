@@ -652,7 +652,7 @@ function readInputs(dt) {
   const real = SET.thrStyle === 'real';
   let thr = null, yaw = null, pitch = null, roll = null, direct = false;
   // keys: smooth ramps (like easing a stick). SPRING: W / S = climb / sink, let go = hover. REAL: W / S move the throttle and it stays.
-  if (kThr) { if (real) { I.thr = clamp(I.thr + kThr * 0.9 * dt, -1, 1); thr = I.thr; } else thr = kThr * (shift ? 1 : 0.6); }
+  if (kThr) { if (real) { I.thr = clamp(I.thr + kThr * 0.9 * dt, -1, 1); thr = I.thr; } else thr = kThr * (shift ? 1 : 0.45); }
   if (kYaw) yaw = kYaw; if (kP) pitch = kP * (shift ? 1 : 0.7); if (kR) roll = kR * (shift ? 1 : 0.7);
   // screen sticks
   if (screenSticksOn()) {
@@ -673,7 +673,7 @@ function readInputs(dt) {
   if (OVR) { if (OVR.thr !== undefined) thr = OVR.thr; if (OVR.yaw !== undefined) yaw = OVR.yaw; if (OVR.pitch !== undefined) pitch = OVR.pitch; if (OVR.roll !== undefined) roll = OVR.roll; direct = true; }
   const rate = direct ? 14 : 4;
   const go = (key, v, spring) => { const t = v === null ? (spring ? 0 : I[key]) : v; I[key] += clamp(t - I[key], -rate * dt, rate * dt); };
-  go('thr', thr, !real); go('yaw', yaw, true); go('pitch', pitch, true); go('roll', roll, true);
+  { if (!direct) { const t = thr === null ? (real ? I.thr : 0) : thr; I.thr += clamp(t - I.thr, -2.5 * dt, 2.5 * dt); } else go('thr', thr, !real); } go('yaw', yaw, true); go('pitch', pitch, true); go('roll', roll, true);
 }
 
 // ---------- flight modes ----------
@@ -744,7 +744,10 @@ function step(dt) {
       frac = clamp(acc / Math.max(0.5, UP.y) / TMAX, 0, 1);
       if (D.landed && I.thr < 0.15) frac = 0.08;
     } else {
-      frac = (I.thr + 1) / 2;
+      // Rory (Dec 18, 2026): up and down too touchy near the bleachers. With a spring-back throttle, a soft curve
+      // (expo) around the hover point: small pushes climb or sink gently, a full push still gives full power.
+      const tc = SET.thrStyle === 'real' ? I.thr : I.thr * (0.3 + 0.7 * I.thr * I.thr);
+      frac = (tc + 1) / 2;
       // ANGLE mode adds a little throttle when leaning so the drone doesn't sink in a turn (most flight controllers can)
       if (fm === 'angle' && SET.thrStyle !== 'real') frac = Math.min(1, frac / Math.max(0.75, UP.y));
       if (D.landed && (SET.thrStyle === 'real' ? frac < 0.53 : I.thr < 0.15)) frac = Math.min(frac, 0.08);   // sits on the floor until you mean to go
