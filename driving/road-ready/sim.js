@@ -2971,7 +2971,7 @@ function engineSound() {
   const want = want0 && eng.lagT > 0.5 ? Math.min(1, (revs - 1600) / 1400 + 0.35) : 0;   // more revs, more boost
   eng.boost += (want - eng.boost) * Math.min(1, (want ? 0.6 : 4) * 0.016);   // (fixed: this line had been swallowed by a comment, so the turbo never spooled)
   eng.tw.frequency.setTargetAtTime(1600 + eng.boost * 2400 + revs * 0.35, t, 0.1);   // the whistle follows the boost and the revs
-  eng.twG.gain.setTargetAtTime(on && !mute && ENG.turbo ? eng.boost * 0.012 * ENG.vol / 0.6 : 0, t, 0.1);
+  eng.twG.gain.setTargetAtTime(on && !mute && ENG.turbo ? eng.boost * 0.022 * ENG.vol / 0.6 : 0, t, 0.1);   // a bit louder so it is heard over the V8
   if (on && !mute && ENG.turbo && eng.gasWas && !gas && revs > 1500 && eng.boost > 0.5) { try {   // blow-off "pssh": a short burst of filtered noise
     const n = a.createBufferSource(), b = a.createBuffer(1, Math.round(a.sampleRate * 0.35), a.sampleRate), d = b.getChannelData(0);
     for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length) ** 2;
