@@ -2881,6 +2881,16 @@ function tick() { beep(1800, 0, 0.02, 0.05, 'square'); }
 // ENGINE (Rory, Dec 17, 2026: "is there an engine sound?"): a low engine hum that rises with speed and gas, quiet at idle.
 // The car only (the motorcycle has its own), and only once the drive has started.
 let eng = null;
+// ENG-SEL (Rory, Dec 17, 2026: "a toggle up on the top left ... the different sounds ... and a volume"): engine type, turbo on/off and
+// volume, kept for next time. "By car size": small = 4-cylinder, medium = V6, large (SUV) = V8.
+const ENG = { sel: 'auto', turbo: true, vol: 0.6 };
+try { const s = JSON.parse(localStorage.getItem('rrEngine') || '{}'); Object.assign(ENG, s); } catch (e) {}
+const ENG_TYPES = { '4': { lope: 0.08, div: 2, ratio: 2, base: 34, span: 120 }, '6': { lope: 0.22, div: 3, ratio: 1.5, base: 30, span: 100 }, '8': { lope: 0.4, div: 4, ratio: 1.5, base: 28, span: 90 } };
+function engType() { if (ENG.sel !== 'auto') return ENG.sel; const z = carCfg && carCfg.size; return z === 'small' ? '4' : z === 'large' ? '8' : '6'; }
+{ const sel = $('engSel'), tc = $('turboChk'), vr = $('engVol'), save = () => { try { localStorage.setItem('rrEngine', JSON.stringify(ENG)); } catch (e) {} };
+  if (sel) { sel.value = ENG.sel; sel.addEventListener('change', () => { ENG.sel = sel.value; save(); sel.blur(); }); }
+  if (tc) { tc.checked = !!ENG.turbo; tc.addEventListener('change', () => { ENG.turbo = tc.checked; save(); tc.blur(); }); }
+  if (vr) { vr.value = Math.round(ENG.vol * 100); vr.addEventListener('input', () => { ENG.vol = vr.value / 100; save(); }); vr.addEventListener('change', () => vr.blur()); } }
 function engineSound() {
   if (VEH) return;
   const a = actx; if (!a) return;
@@ -2895,24 +2905,26 @@ function engineSound() {
     // TURBO (Rory, Dec 17, 2026: "we should have a little turbo"): a quiet whistle that spools up on the gas, and a short
     // "pssh" (blow-off) when you let off the gas at speed
     const tw = a.createOscillator(), twG = a.createGain(); tw.type = 'sine'; twG.gain.value = 0; tw.connect(twG); twG.connect(a.destination); tw.start();
-    o.start(); o2.start(); lfo.start(); eng = { o, o2, f, g, lfo, tw, twG, boost: 0, gasWas: 0 };
+    o.start(); o2.start(); lfo.start(); eng = { o, o2, f, g, lfo, lfoG, tw, twG, boost: 0, gasWas: 0 };
   } catch (e) { eng = false; return; } }
   if (!eng) return;
   const on = started && !P.done && !P.failed && !overlayOpen() && !document.hidden;
   const kmh = Math.abs(P.v) * 3.6, gas = keyGas || (P.gas || 0) > 0.05 ? 1 : 0;
   const rpm = 0.25 + ((kmh % 32) / 32) * 0.55 + Math.min(0.3, kmh / 300) + gas * 0.12;   // goes up through each gear, drops at the shift
-  const t = a.currentTime, fire = 28 + rpm * 90;   // V8: firing note, about 50 Hz at idle
-  eng.o.frequency.setTargetAtTime(fire, t, 0.08); eng.o2.frequency.setTargetAtTime(fire * 1.5, t, 0.08); eng.lfo.frequency.setTargetAtTime(fire / 4, t, 0.08);
+  const et = engType(), E = ENG_TYPES[et] || ENG_TYPES['8'], mute = et === 'off';   // ENG-SEL
+  const t = a.currentTime, fire = E.base + rpm * E.span;   // firing note (V8: about 50 Hz at idle)
+  eng.o.frequency.setTargetAtTime(fire, t, 0.08); eng.o2.frequency.setTargetAtTime(fire * E.ratio, t, 0.08); eng.lfo.frequency.setTargetAtTime(fire / E.div, t, 0.08);
+  eng.lfoG.gain.setTargetAtTime(E.lope, t, 0.1);
   eng.f.frequency.setTargetAtTime(700 + rpm * 900 + gas * 300, t, 0.1);
-  eng.g.gain.setTargetAtTime(on ? 0.022 + gas * 0.012 + Math.min(0.012, kmh / 6000) : 0, t, 0.15);
+  eng.g.gain.setTargetAtTime(on && !mute ? (0.022 + gas * 0.012 + Math.min(0.012, kmh / 6000)) * ENG.vol / 0.6 : 0, t, 0.15);   // ENG-SEL: volume slider (60 = as before)
   // TURBO: boost builds over about a second on the gas above 20 km/h, and drops quickly off the gas
   const want = on && gas && kmh > 20 ? 1 : 0; eng.boost += (want - eng.boost) * Math.min(1, (want ? 1.2 : 4) * 0.016);
   eng.tw.frequency.setTargetAtTime(1800 + eng.boost * 2600 + rpm * 400, t, 0.1);
-  eng.twG.gain.setTargetAtTime(on ? eng.boost * 0.012 : 0, t, 0.1);
-  if (on && eng.gasWas && !gas && kmh > 30 && eng.boost > 0.5) { try {   // blow-off "pssh": a short burst of filtered noise
+  eng.twG.gain.setTargetAtTime(on && !mute && ENG.turbo ? eng.boost * 0.012 * ENG.vol / 0.6 : 0, t, 0.1);
+  if (on && !mute && ENG.turbo && eng.gasWas && !gas && kmh > 30 && eng.boost > 0.5) { try {   // blow-off "pssh": a short burst of filtered noise
     const n = a.createBufferSource(), b = a.createBuffer(1, Math.round(a.sampleRate * 0.35), a.sampleRate), d = b.getChannelData(0);
     for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length) ** 2;
-    const hp = a.createBiquadFilter(), ng = a.createGain(); hp.type = 'highpass'; hp.frequency.value = 2500; ng.gain.value = 0.05;
+    const hp = a.createBiquadFilter(), ng = a.createGain(); hp.type = 'highpass'; hp.frequency.value = 2500; ng.gain.value = 0.05 * ENG.vol / 0.6;
     n.buffer = b; n.connect(hp); hp.connect(ng); ng.connect(a.destination); n.start();
   } catch (e) {} }
   eng.gasWas = gas;   // QUIETER (Dec 17): about 40% of the first version
