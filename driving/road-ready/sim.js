@@ -817,6 +817,10 @@ function rrPose(obj, x, z, h) {
   obj.rotation.order = 'YXZ';
   obj.position.y = rrY(x, z);
   obj.rotation.x = -Math.atan((rrY(x + f0 * 1.5, z + f1 * 1.5) - rrY(x - f0 * 1.5, z - f1 * 1.5)) / 3);
+  // SHOULDER-TILT (Rory, Dec 17, 2026: "if you start to go off the gravel, your car tilts a little bit to the right"):
+  // roll the car with the ground under its left and right wheels (shown a bit stronger so it is felt as a warning)
+  const s0 = Math.cos(h), s1 = -Math.sin(h);
+  obj.rotation.z = Math.max(-0.35, Math.min(0.35, 1.6 * Math.atan((rrY(x + s0 * 0.8, z + s1 * 0.8) - rrY(x - s0 * 0.8, z - s1 * 0.8)) / 1.6)));
 }
 // P7c: the school is never put on a block that the highway runs through (or beside it)
 function rrSchoolPairs(pairs) {
@@ -1118,7 +1122,7 @@ function crProj(x, z) {                 // world -> { s, d, h }
 function crCross(s, d) {                // height across the road: shoulder, ditch, field
   const a = Math.abs(d), e = crEdge(s);
   if (a <= e) return 0;
-  let y = -0.04 * (Math.min(a, CR.SHOULDER) - e);
+  let y = -0.12 * (Math.min(a, CR.SHOULDER) - e);   // SHOULDER-TILT: the shoulder slopes down more (was 0.04 per m), so a wheel off the edge tips the car
   if (a > CR.SHOULDER) {
     const fill = CR.APPROACH.some(([s0, s1, side]) => s >= s0 - 6 && s <= s1 + 6 && Math.sign(d) === side);
     const dep = fill ? 0 : 1.1;
@@ -1127,7 +1131,7 @@ function crCross(s, d) {                // height across the road: shoulder, dit
     y += g * (1.3 * Math.sin(s / 41 + d / 27) + 0.9 * Math.sin(d / 53 - s / 77));
   }
   const yw = crYardW(s, d);                      // build feel: driveways and yards are flat (ditch filled in)
-  if (yw > 0) y = y * (1 - yw) - 0.04 * (Math.min(a, CR.SHOULDER) - e) * yw;
+  if (yw > 0) y = y * (1 - yw) - 0.12 * (Math.min(a, CR.SHOULDER) - e) * yw;
   return y;
 }
 const crSurf = (s, d) => crH(s) + crCross(s, d);
