@@ -2886,7 +2886,7 @@ function engineSound() {
   const a = actx; if (!a) return;
   if (!eng) { try {
     const o = a.createOscillator(), o2 = a.createOscillator(), f = a.createBiquadFilter(), g = a.createGain();
-    o.type = 'sawtooth'; o2.type = 'square'; f.type = 'lowpass'; f.frequency.value = 380; g.gain.value = 0;
+    o.type = 'sawtooth'; o2.type = 'square'; f.type = 'lowpass'; f.frequency.value = 1100; g.gain.value = 0;   // LOUDER: brighter, so laptop speakers play it
     o.connect(f); o2.connect(f); f.connect(g); g.connect(a.destination); o.start(); o2.start(); eng = { o, o2, f, g };
   } catch (e) { eng = false; return; } }
   if (!eng) return;
@@ -2894,8 +2894,8 @@ function engineSound() {
   const kmh = Math.abs(P.v) * 3.6, gas = keyGas || (P.gas || 0) > 0.05 ? 1 : 0;
   const rpm = 0.25 + ((kmh % 32) / 32) * 0.55 + Math.min(0.3, kmh / 300) + gas * 0.12;   // goes up through each gear, drops at the shift
   const t = a.currentTime;
-  eng.o.frequency.setTargetAtTime(30 + rpm * 70, t, 0.08); eng.o2.frequency.setTargetAtTime(15 + rpm * 35, t, 0.08);
-  eng.g.gain.setTargetAtTime(on ? 0.035 + gas * 0.02 + Math.min(0.02, kmh / 4000) : 0, t, 0.15);
+  eng.o.frequency.setTargetAtTime(80 + rpm * 140, t, 0.08); eng.o2.frequency.setTargetAtTime(40 + rpm * 70, t, 0.08);
+  eng.g.gain.setTargetAtTime(on ? 0.06 + gas * 0.03 + Math.min(0.03, kmh / 3000) : 0, t, 0.15);
 }
 // HORN (Rory, Dec 17, 2026: "tap on the middle of the steering wheel"; "a tap is one horn, and if you hold down the horn, it should be
 // the full horn"): the horn sounds for as long as Y or the HORN button is held (a quick tap = a short honk). Wall-clock based, so it
@@ -2906,8 +2906,8 @@ function hornStart() {
   if (a.state === 'suspended') { try { a.resume(); } catch (e) {} }
   try {
     const g = a.createGain(), o1 = a.createOscillator(), o2 = a.createOscillator();
-    o1.type = o2.type = 'sawtooth'; o1.frequency.value = 415; o2.frequency.value = 330;
-    g.gain.setValueAtTime(0, a.currentTime); g.gain.linearRampToValueAtTime(0.16, a.currentTime + 0.02);
+    o1.type = o2.type = 'square'; o1.frequency.value = 554; o2.frequency.value = 440;   // LOUDER (Dec 17): higher, buzzier notes that laptop speakers can play
+    g.gain.setValueAtTime(0, a.currentTime); g.gain.linearRampToValueAtTime(0.22, a.currentTime + 0.02);
     o1.connect(g); o2.connect(g); g.connect(a.destination); o1.start(); o2.start();
     hornNode = { g, o1, o2 }; hornT0 = performance.now() / 1000;
   } catch (e) { hornNode = null; }
@@ -2916,7 +2916,7 @@ function hornStart() {
 function hornStop() {
   const h = hornNode; if (!h) return; hornNode = null;
   const a = ac(), held = performance.now() / 1000 - hornT0, wait = Math.max(0, 0.18 - held);   // a quick tap still gives a short honk
-  try { const t0 = a.currentTime + wait; h.g.gain.setValueAtTime(0.16, t0); h.g.gain.linearRampToValueAtTime(0, t0 + 0.04); h.o1.stop(t0 + 0.06); h.o2.stop(t0 + 0.06); } catch (e) {}
+  try { const t0 = a.currentTime + wait; h.g.gain.setValueAtTime(0.22, t0); h.g.gain.linearRampToValueAtTime(0, t0 + 0.04); h.o1.stop(t0 + 0.06); h.o2.stop(t0 + 0.06); } catch (e) {}
   const t = document.getElementById('hornPad'); if (t) setTimeout(() => t.setAttribute('fill', '#e07a10'), wait * 1000);
 }
 function horn() { hornStart(); setTimeout(hornStop, 180); }   // a one-off honk (act('HORN') from anything without a key-up)
