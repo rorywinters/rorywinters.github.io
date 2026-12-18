@@ -2875,6 +2875,25 @@ function beep(f, t0, dur, vol = 0.12, type = 'square') {
 }
 function alarm() { beep(880, 0, 0.12, 0.012); }   // Nov 30: one short quiet beep (was 6 loud double beeps)
 function tick() { beep(1800, 0, 0.02, 0.05, 'square'); }
+// ENGINE (Rory, Dec 17, 2026: "is there an engine sound?"): a low engine hum that rises with speed and gas, quiet at idle.
+// The car only (the motorcycle has its own), and only once the drive has started.
+let eng = null;
+function engineSound() {
+  if (VEH) return;
+  const a = actx; if (!a) return;
+  if (!eng) { try {
+    const o = a.createOscillator(), o2 = a.createOscillator(), f = a.createBiquadFilter(), g = a.createGain();
+    o.type = 'sawtooth'; o2.type = 'square'; f.type = 'lowpass'; f.frequency.value = 380; g.gain.value = 0;
+    o.connect(f); o2.connect(f); f.connect(g); g.connect(a.destination); o.start(); o2.start(); eng = { o, o2, f, g };
+  } catch (e) { eng = false; return; } }
+  if (!eng) return;
+  const on = started && !P.done && !P.failed && !overlayOpen() && !document.hidden;
+  const kmh = Math.abs(P.v) * 3.6, gas = keyGas || (P.gas || 0) > 0.05 ? 1 : 0;
+  const rpm = 0.25 + ((kmh % 32) / 32) * 0.55 + Math.min(0.3, kmh / 300) + gas * 0.12;   // goes up through each gear, drops at the shift
+  const t = a.currentTime;
+  eng.o.frequency.setTargetAtTime(30 + rpm * 70, t, 0.08); eng.o2.frequency.setTargetAtTime(15 + rpm * 35, t, 0.08);
+  eng.g.gain.setTargetAtTime(on ? 0.035 + gas * 0.02 + Math.min(0.02, kmh / 4000) : 0, t, 0.15);
+}
 // HORN (Rory, Dec 17, 2026: "tap on the middle of the steering wheel"): a two-tone car horn, also on the Y key
 let hornT = -9;
 function horn() { if (now - hornT < 0.35) return; hornT = now; beep(415, 0, 0.6, 0.16, 'sawtooth'); beep(330, 0, 0.6, 0.16, 'sawtooth');
@@ -3284,9 +3303,9 @@ window.ROAD_FEEL = { FEEL, feelDrift, hwyPull, HOLD_BLEED };   // for testing
 // P7: how much the wheel turns the car: full up to 15 km/h, about half at 50, about a third at 70 and up
 function steerGain(kmh) {
   if (kmh <= 15) return 1;
-  if (kmh <= 50) return 1 - 0.5 * (kmh - 15) / 35;
-  if (kmh <= 70) return 0.5 - 0.17 * (kmh - 50) / 20;
-  return 0.33;
+  if (kmh <= 50) return 1 - 0.35 * (kmh - 15) / 35;   // STEER-QUICKER (Rory, Dec 17, 2026: "slow to answer" at speed): was 1 -> 0.5
+  if (kmh <= 70) return 0.65 - 0.15 * (kmh - 50) / 20; // was 0.5 -> 0.33
+  return 0.5;                                          // was 0.33
 }
 function stall() {
   P.stalled = true; P.v = Math.abs(P.v) < 1 ? 0 : P.v;
@@ -4468,7 +4487,7 @@ function frame(t) {
   frontWheels.forEach(g => { g.rotation.y = -(P.wheel / 15) * Math.PI / 180; });   // tyres steer
   p7fTick();                                                                        // P7f: wipers parked unless sweeping
   if (VEH && VEH.frame) VEH.frame(dt);                                              // build 36 (moto): lean, camera roll, chase cam, grips
-  hud(); updateSignals();
+  hud(); updateSignals(); engineSound();   // ENGINE
   if (VEH && VEH.hud) VEH.hud();     // build 36 (moto): motorcycle dash, helmet light, gear lever, lean bar
   if (PRACTICE.active && !(VEH && VEH.practiceHud && VEH.practiceHud())) PRACTICE.hud();      // P7e (build 36 moto: or the motorcycle drills)
   if (PARA.active) PARA.hud();              // PARA
