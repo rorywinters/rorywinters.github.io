@@ -2928,7 +2928,10 @@ function engineSound() {
     // TURBO (Rory, Dec 17, 2026: "we should have a little turbo"): a quiet whistle that spools up on the gas, and a short
     // "pssh" (blow-off) when you let off the gas at speed
     const tw = a.createOscillator(), twG = a.createGain(); tw.type = 'sine'; twG.gain.value = 0; tw.connect(twG); twG.connect(a.destination); tw.start();
-    eng = { f, g, tw, twG, boost: 0, gasWas: 0, src: null, type: '' };
+    // SUB (Rory, Dec 17, 2026: "I got really good speakers and ... bass"): a low rumble at the firing rate under the thumps, for subwoofers
+    const sub = a.createOscillator(), sub2 = a.createOscillator(), subG = a.createGain(); sub.type = 'sine'; sub2.type = 'triangle'; subG.gain.value = 0;
+    sub.connect(subG); sub2.connect(subG); subG.connect(a.destination); sub.start(); sub2.start();
+    eng = { f, g, tw, twG, sub, sub2, subG, boost: 0, gasWas: 0, src: null, type: '' };
   } catch (e) { eng = false; return; } }
   if (!eng) return;
   const on = started && !P.done && !P.failed && !overlayOpen() && !document.hidden;
@@ -2952,6 +2955,9 @@ function engineSound() {
     revs = 1300 + (kmh - lo) / (hi - lo) * 800 + gas * 500; if (k === 0) revs = 900 + kmh / 15 * 1200 + gas * 500; }
   if (et === 'd') revs = 650 + (revs - 750) * 0.8;   // DIESEL: lower revs, shifts a little sooner
   revs = Math.min(6200, revs);
+  { const cyl = (ENG_PULSES[et] || ENG_PULSES['8']).n; let fire = revs / 60 * cyl / 2; while (fire < 35) fire *= 2;   // SUB: firing note (V8 idle about 50 Hz)
+    eng.sub.frequency.setTargetAtTime(fire, t, 0.05); eng.sub2.frequency.setTargetAtTime(fire / 2, t, 0.05);
+    eng.subG.gain.setTargetAtTime(on && !mute ? (et === 'd' || et === '8' ? 0.07 : 0.045) * (1 + gas * 0.4) * ENG.vol / 0.6 : 0, t, 0.12); }
   if (eng.src) eng.src.playbackRate.setTargetAtTime(revs / 1000, t, revs < (eng.revWas || 0) - 800 ? 0.03 : 0.08);   // a quick drop at each shift
   eng.revWas = revs;
   eng.f.frequency.setTargetAtTime(900 + rpm * 1600 + gas * 400, t, 0.1);
