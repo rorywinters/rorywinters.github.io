@@ -2906,9 +2906,14 @@ function engBuffer(a, type) {
     const s0 = Math.round((k + P8.jit[k]) * sp), A = P8.amp[k];
     for (let i = 0; i < len; i++) {
       const tt = ((i - s0 + len) % len) / sr;                 // time since this thump (wraps round the loop)
+      if (P8.clatter) {   // DIESEL MEATIER (Rory, Dec 17, 2026: "could be a little more meatier"): longer, lower, heavier thump under the clatter
+        const env = Math.exp(-tt / 0.009);
+        d[i] += A * env * (1.0 * Math.sin(2 * Math.PI * 62 * tt) + 0.7 * Math.sin(2 * Math.PI * 130 * tt + 1) + 0.4 * Math.sin(2 * Math.PI * 260 * tt + 2) + 0.12 * (Math.random() * 2 - 1));
+      } else {
       const env = Math.exp(-tt / 0.0045);
       d[i] += A * env * (0.7 * Math.sin(2 * Math.PI * 95 * tt) + 0.45 * Math.sin(2 * Math.PI * 210 * tt + 1) + 0.25 * Math.sin(2 * Math.PI * 440 * tt + 2) + 0.15 * (Math.random() * 2 - 1));
-      if (P8.clatter) d[i] += A * Math.exp(-tt / 0.0012) * (0.8 * Math.sin(2 * Math.PI * 2300 * tt) + 0.6 * (Math.random() * 2 - 1));   // DIESEL: the sharp knock
+      }
+      if (P8.clatter) d[i] += A * Math.exp(-tt / 0.0012) * (0.5 * Math.sin(2 * Math.PI * 2300 * tt) + 0.35 * (Math.random() * 2 - 1));   // DIESEL: the sharp knock
     }
   }
   let m = 0; for (let i = 0; i < len; i++) m = Math.max(m, Math.abs(d[i])); for (let i = 0; i < len; i++) d[i] /= m || 1;
@@ -2938,7 +2943,10 @@ function engineSound() {
   // (now 6 speeds shifting around 2000 rpm, see SHIFTS 2); a manual uses the gear you picked.
   let revs;
   if (P.trans === 'manual' && /^[1-4]$/.test(P.gear)) revs = 800 + kmh * ({ 1: 120, 2: 70, 3: 48, 4: 36 })[P.gear] + gas * 400;
-  else if (P.gear === 'P' || P.gear === 'N' || kmh < 2) revs = 750 + gas * 1600;
+  else if (P.gear === 'P' || P.gear === 'N' || kmh < 2) {   // FREE-REV (Rory, Dec 17, 2026: revving in Park): revs climb while the gas is held, fall when let go
+    const free = P.gear === 'P' || P.gear === 'N';
+    eng.freeRev = Math.max(0, Math.min(free ? 3200 : 900, (eng.freeRev || 0) + (gas ? 2600 : -3800) * 0.016));
+    revs = 750 + eng.freeRev; }
   else { const B = [0, 15, 28, 42, 58, 76, 200], k = B.findIndex((b, i) => kmh >= b && kmh < B[i + 1]), lo = B[k], hi = Math.min(B[k + 1], 110);
     // SHIFTS 2 (Rory: "you're gonna shift around 2000 RPM"): 6 speeds, each climbing from about 1300 to about 2100, a bit higher on the gas
     revs = 1300 + (kmh - lo) / (hi - lo) * 800 + gas * 500; if (k === 0) revs = 900 + kmh / 15 * 1200 + gas * 500; }
@@ -2949,10 +2957,10 @@ function engineSound() {
   eng.f.frequency.setTargetAtTime(900 + rpm * 1600 + gas * 400, t, 0.1);
   eng.g.gain.setTargetAtTime(on && !mute ? (0.05 + gas * 0.025 + Math.min(0.02, kmh / 4000)) * ENG.vol / 0.6 : 0, t, 0.15);   // volume slider (60 = normal)
   // TURBO: boost builds over about a second on the gas above 20 km/h, and drops quickly off the gas
-  const want = on && gas && kmh > 20 ? 1 : 0; eng.boost += (want - eng.boost) * Math.min(1, (want ? 1.2 : 4) * 0.016);
+  const want = on && gas && (kmh > 20 || (eng.freeRev || 0) > 1200) ? 1 : 0;   // FREE-REV: revving in Park spools the turbo too eng.boost += (want - eng.boost) * Math.min(1, (want ? 1.2 : 4) * 0.016);
   eng.tw.frequency.setTargetAtTime(1800 + eng.boost * 2600 + rpm * 400, t, 0.1);
   eng.twG.gain.setTargetAtTime(on && !mute && ENG.turbo ? eng.boost * 0.012 * ENG.vol / 0.6 : 0, t, 0.1);
-  if (on && !mute && ENG.turbo && eng.gasWas && !gas && kmh > 30 && eng.boost > 0.5) { try {   // blow-off "pssh": a short burst of filtered noise
+  if (on && !mute && ENG.turbo && eng.gasWas && !gas && (kmh > 30 || (eng.freeRev || 0) > 1800) && eng.boost > 0.5) { try {   // blow-off "pssh": a short burst of filtered noise
     const n = a.createBufferSource(), b = a.createBuffer(1, Math.round(a.sampleRate * 0.35), a.sampleRate), d = b.getChannelData(0);
     for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length) ** 2;
     const hp = a.createBiquadFilter(), ng = a.createGain(); hp.type = 'highpass'; hp.frequency.value = 2500; ng.gain.value = 0.05 * ENG.vol / 0.6;
