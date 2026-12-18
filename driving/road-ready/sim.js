@@ -2932,8 +2932,16 @@ function engineSound() {
     try { if (eng.src) eng.src.stop(); } catch (e) {}
     const s = a.createBufferSource(); s.buffer = engBuffer(a, et); s.loop = true; s.connect(eng.f); s.start(); eng.src = s; eng.type = et;
   }
-  const revs = 700 + rpm * 4200;         // engine rpm: about 750 at idle
-  if (eng.src) eng.src.playbackRate.setTargetAtTime(revs / 1000, t, 0.08);
+  // SHIFTS (Rory, Dec 17, 2026: "your engine's not shifting"): real-looking revs. An automatic shifts at 18, 35, 55 and 78 km/h
+  // (revs climb to about 3800 then drop to about 1700 in the next gear); a manual uses the gear you picked.
+  let revs;
+  if (P.trans === 'manual' && /^[1-4]$/.test(P.gear)) revs = 800 + kmh * ({ 1: 120, 2: 70, 3: 48, 4: 36 })[P.gear] + gas * 400;
+  else if (P.gear === 'P' || P.gear === 'N' || kmh < 2) revs = 750 + gas * 1600;
+  else { const B = [0, 18, 35, 55, 78, 200], k = B.findIndex((b, i) => kmh >= b && kmh < B[i + 1]), lo = B[k], hi = Math.min(B[k + 1], 120);
+    revs = 1500 + (kmh - lo) / (hi - lo) * 2300 + gas * 300; if (k === 0) revs = 900 + kmh / 18 * 2600 + gas * 300; }
+  revs = Math.min(6200, revs);
+  if (eng.src) eng.src.playbackRate.setTargetAtTime(revs / 1000, t, revs < (eng.revWas || 0) - 800 ? 0.03 : 0.08);   // a quick drop at each shift
+  eng.revWas = revs;
   eng.f.frequency.setTargetAtTime(900 + rpm * 1600 + gas * 400, t, 0.1);
   eng.g.gain.setTargetAtTime(on && !mute ? (0.05 + gas * 0.025 + Math.min(0.02, kmh / 4000)) * ENG.vol / 0.6 : 0, t, 0.15);   // volume slider (60 = normal)
   // TURBO: boost builds over about a second on the gas above 20 km/h, and drops quickly off the gas
