@@ -4271,6 +4271,21 @@ CH = makeChallenge({ P, get SCENARIO() { return SCENARIO; }, set SCENARIO(v) { S
 // ---------- HUD ----------
 const wheelEl = $('wheel');
 const ARROW = { S: '↑', L: '↰', R: '↱' };
+// RB-ROW (Rory, Dec 17, 2026): "if you had them all displayed at the top and then the one that you want to do is highlighted".
+// Whenever the GPS is giving a roundabout exit, show all three exits as arrows (left = 3rd, straight = 2nd, right = 1st)
+// with the one to take lit up yellow, so it can be read at a glance while driving.
+let rbRowKey = '';
+function rbRowShow() {
+  const row = $('rbRow'); if (!row) return;
+  const m = /^\u21ba(\d)/.exec($('gpsArrow').textContent || '');
+  const key = m ? m[1] : '';
+  if (key === rbRowKey) return;
+  rbRowKey = key;
+  if (!key) { row.hidden = true; $('gpsArrow').style.display = ''; return; }
+  const ex = [['↰', 3, '3rd'], ['↑', 2, '2nd'], ['↱', 1, '1st']];
+  row.innerHTML = ex.map(e => '<span' + (e[1] === +key ? ' class="go"' : '') + '>' + e[0] + '<small>' + e[2] + '</small></span>').join('');
+  row.hidden = false; $('gpsArrow').style.display = 'none';
+}
 const WORD = { S: 'Go straight', L: 'Turn left', R: 'Turn right' };
 function hud() {
   wheelEl.style.transform = 'rotate(' + P.wheel + 'deg)';
@@ -4327,6 +4342,7 @@ function hud() {
   } else { $('gpsArrow').textContent = '↑'; $('gpsText').textContent = 'Follow the road'; $('gpsDist').textContent = ''; }
   gpsThen();
   if (!(P.node && P.gps && !P.inNode)) $('gpsBar').style.width = '0%';
+  rbRowShow();   // RB-ROW
   ['rear', 'left', 'right'].forEach(k => mirrorBoxes[k].classList.toggle('chk', now - (mirrorFlash[k] || -9) < 0.7));
   $('lightsBtn').classList.toggle('on', !!P.lights); $('dashLights').classList.toggle('lit', !!P.lights);
   $('beamBtn').textContent = { low: 'LOW BEAMS', high: 'HIGH BEAMS', auto: 'AUTO BEAMS' }[P.beam]; $('beamBtn').classList.toggle('on', P.beam !== 'low');   // P7
@@ -4664,7 +4680,15 @@ if ((new URLSearchParams(location.search).get('course') || '').toLowerCase() ===
 // Yellow START STEPS arrows (/assets/startsteps.js): 0 (phone), SEATBELT, then hold the brake and shift out of Park
 // (manual: hold the clutch and pick 1st). Every new drive / course starts this way (resetPlayer: belt off, in Park).
 // The motorcycle (road-ready-moto) keeps its own steps: these are for the car only.
+// SIZE-STEP (Rory, Dec 17, 2026): "if I hold control and scroll ... have that as a first step to get all of the things the size you want".
+// Laptops / computers only (a mouse), once per browser tab: hold Ctrl and scroll to size everything, then Next.
+const rrSizeStep = { id: 'size', el: '#speedo', next: true,
+  text: 'Make everything the size you like: hold <kbd>Ctrl</kbd> and scroll the mouse wheel (or press <kbd>Ctrl</kbd> <kbd>+</kbd> / <kbd>Ctrl</kbd> <kbd>&minus;</kbd>; <kbd>Ctrl</kbd> <kbd>0</kbd> puts it back). Then click <b>Next</b>.',
+  need: () => { let done = false; try { done = sessionStorage.getItem('rrSized') === '1'; } catch (e) {}
+    if (rrSizeStep.skipped && !done) { try { sessionStorage.setItem('rrSized', '1'); } catch (e) {} done = true; }
+    return !done && matchMedia('(pointer: fine)').matches; } };
 if (!VEH) (window.StartStepsQ = window.StartStepsQ || []).push({ blocked: () => overlayOpen() || !!(MPH && MPH.lobby) || P.done || P.failed, steps: [
+  rrSizeStep,
   { id: 'belt', el: '#beltBtn', need: () => !P.belt, text: 'Buckle your <b>SEATBELT</b> first.', key: 'Press <kbd>K</kbd> to buckle your <b>SEATBELT</b>.' },
   { id: 'gear', at: 'left', el: () => document.querySelector('#shifter [data-g="' + rrFirstGear() + '"]'),
     need: () => P.trans === 'manual' ? P.gear === 'N' : P.gear === 'P',

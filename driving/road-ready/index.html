@@ -374,6 +374,14 @@
   .stalk .hint.on { border-color: #3dff5a; background: rgba(61,255,90,.25); }
   #sigStalk { width: 84px; }
   @media (max-height: 500px) { #speedo .dashSig { font-size: 24px; padding: 2px 6px; } #speedo .dashSig kbd { font-size: 9px; } .stalk .hint { font-size: 11px; } }
+  /* RB-ROW (Rory, Dec 17, 2026): at a roundabout the GPS shows every exit as an arrow (left, straight, right) with the one to take lit up */
+  #rbRow { order: -1; width: 100%; display: flex; justify-content: center; gap: 5px; margin-bottom: 2px; }
+  #rbRow[hidden] { display: none; }
+  #rbRow span { display: inline-flex; flex-direction: column; align-items: center; min-width: 40px; padding: 1px 4px 2px; border-radius: 7px;
+    border: 2px solid #2a4f80; color: #5f7fa6; font: 900 24px/1 system-ui, sans-serif; }
+  #rbRow span small { font-size: 10px; font-weight: 800; margin-top: 1px; }
+  #rbRow span.go { background: #ffd21a; border-color: #fff3b0; color: #10233d; box-shadow: 0 0 10px rgba(255,210,26,.8); }
+  @media (max-height: 500px) { #rbRow span { font-size: 17px; min-width: 30px; } #rbRow span small { font-size: 8px; } }
 </style>
 <script type="importmap">
 { "imports": { "three": "../../assets/three/three.module.min.js" } }
@@ -474,7 +482,7 @@
       <div id="limitBox"><small>MAXIMUM</small><b id="limit">50</b><small>km/h</small></div>
       <div id="dashLamps"><div id="dashBelt" class="lit" title="Seatbelt not buckled">&#9888; BELT</div><div id="dashLights">&#9681; LIGHTS</div><div id="dashHigh" title="High beams on">&#8801;D HIGH</div></div>
     </div>
-    <div id="gps"><div id="gpsArrow">&uarr;</div><div id="gpsText">Follow the road</div><div id="gpsDist"></div>
+    <div id="gps"><div id="rbRow" hidden></div><div id="gpsArrow">&uarr;</div><div id="gpsText">Follow the road</div><div id="gpsDist"></div>
       <div id="gpsNext" hidden></div><div id="gpsThen" hidden></div><!-- GPS3: the next turn and the one after, smaller -->
       <div id="gpsBarWrap"><div id="gpsBar"></div></div><div id="gpsCount"></div></div>
   </div>
@@ -543,7 +551,7 @@
 <script type="module" src="sim.js?v=20261204b47"></script>
 <script type="module" src="ghosts.js?v=3"></script>
 <script src="routemap.js?v=9" defer></script>
-<script>window.RR_BUILD = '20261217-48';</script>
+<script>window.RR_BUILD = '20261217-49';</script>
 <script src="buildcheck.js?v=2"></script>
 <script>
 // UI-1: SETTINGS panel (open/close) and tap outside the SCENARIO card to close it. Layout only; sim.js wires the buttons inside.
