@@ -2382,7 +2382,8 @@ function stepWalkers(dt) {
   WALK = WALK.filter(w => { if (w.gone > w.len) { removeMesh(w.mesh); return false; } return true; });
 }
 function placePed(p) {
-  p.x = p.mid[0] + p.r[0] * p.off; p.z = p.mid[1] + p.r[1] * p.off;
+  const dg = p.dodge || 0;   // PED-DODGE: sideways step round a car that is stopped across the crosswalk
+  p.x = p.mid[0] + p.r[0] * p.off - p.r[1] * dg; p.z = p.mid[1] + p.r[1] * p.off + p.r[0] * dg;
   p.mesh.position.set(p.x, 0.15, p.z);
   p.mesh.rotation.y = Math.atan2(p.r[0] * p.dir, p.r[1] * p.dir);
 }
@@ -3938,7 +3939,14 @@ function stepPeds(dt) {
         const inBox = !p.node.round && !p.node.sig && Math.hypot(c.x - p.node.x, c.z - p.node.z) < 16;   // or a car turning through the intersection
         return Math.abs(c.v) > 0.2 && ((dd < 20 && toward > 0) || inBox);
       }));
-      if (!inWay && !carBodyAt(nx, nz, 1.3, true)) p.off += p.dir * p.speed * dt;     // P7 (QA parking #2): never walk into a car
+      const dg = p.dodge || 0, bx = nx - p.r[1] * dg, bz = nz + p.r[0] * dg;
+      if (!inWay && !carBodyAt(bx, bz, 1.3, true)) { p.off += p.dir * p.speed * dt; p.blockT = 0; if (dg && Math.abs(p.off) > 6.2) p.dodge = dg * (1 - Math.min(1, dt * 1.5)); }     // P7 (QA parking #2): never walk into a car
+      else if (!inWay) {   // PED-DODGE (Rory, Dec 17, 2026: "he doesn't move around you like you would think"): blocked by a car in the crosswalk
+        p.blockT = (p.blockT || 0) + dt;                                // for a second: step sideways round it (the side with more room), up to 4.5 m
+        if (p.blockT > 1) { if (!p.dodgeDir) { const c = AI.concat(drivers()).reduce((m, c) => !m || Math.hypot(c.x - bx, c.z - bz) < Math.hypot(m.x - bx, m.z - bz) ? c : m, null);
+            p.dodgeDir = c ? -Math.sign((c.x - p.mid[0]) * -p.r[1] + (c.z - p.mid[1]) * p.r[0]) || 1 : 1; }
+          p.dodge = Math.max(-4.5, Math.min(4.5, dg + p.dodgeDir * p.speed * dt)); }
+      }
     }
     placePed(p);
     p.mesh.children.forEach((o, k) => { if (k < 2 && p.t >= 0) o.rotation.x = 0.15 * Math.sin(p.t * 7 + k * Math.PI); });
