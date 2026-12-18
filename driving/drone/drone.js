@@ -244,7 +244,13 @@ const CTX = {
   words: () => words(),
 };
 // the 3D "next" arrow over the target gate
-const NEXT = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.35, 12), bmat(0xffd84a)); NEXT.rotation.x = Math.PI; scene.add(NEXT); NEXT.visible = false;
+// Rory (Dec 18, 2026): "the pointer triangle should be more of an arrow": a wide head plus a shaft, pointing down at the gate.
+const NEXT = (() => {
+  const g = new THREE.Group(), m = bmat(0xffd84a);
+  const head = new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.3, 16), m); head.rotation.x = Math.PI; head.position.y = -0.025; g.add(head);   // tip stays where the old cone's tip was
+  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.065, 0.45, 12), m); shaft.position.y = 0.35; g.add(shaft);
+  scene.add(g); g.visible = false; return g;
+})();
 
 // ---------- control words (the goal box speaks the student's controls) ----------
 function scheme() { if (PAD.active) return 'pad'; if (coarse()) return ctlMode() === 'sticks' ? 'sticks' : 'phone'; return 'keys'; }
@@ -912,7 +918,7 @@ function setStickView(on, quiet) {
   SET.showSticks = !!on; saveSet();
   document.body.classList.toggle('sticksHidden', !SET.showSticks);
   $('stickBtn').classList.toggle('on', SET.showSticks);
-  $('stickBtn').innerHTML = 'STICKS: ' + (SET.showSticks ? 'ON' : 'OFF') + '<kbd>H</kbd>';
+  $('stickBtn').innerHTML = 'STICKS<kbd>H</kbd>';   // lit when on, like VOCAB (short so SETTINGS stays clear of the score)
   if (!quiet) msg(SET.showSticks ? 'Stick display ON' : 'Stick display OFF (press H to bring it back)', 1.4);
   $('stickBtn').blur();
 }
