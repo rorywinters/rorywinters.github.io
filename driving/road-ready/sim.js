@@ -2933,12 +2933,13 @@ function engineSound() {
     const s = a.createBufferSource(); s.buffer = engBuffer(a, et); s.loop = true; s.connect(eng.f); s.start(); eng.src = s; eng.type = et;
   }
   // SHIFTS (Rory, Dec 17, 2026: "your engine's not shifting"): real-looking revs. An automatic shifts at 18, 35, 55 and 78 km/h
-  // (revs climb to about 3800 then drop to about 1700 in the next gear); a manual uses the gear you picked.
+  // (now 6 speeds shifting around 2000 rpm, see SHIFTS 2); a manual uses the gear you picked.
   let revs;
   if (P.trans === 'manual' && /^[1-4]$/.test(P.gear)) revs = 800 + kmh * ({ 1: 120, 2: 70, 3: 48, 4: 36 })[P.gear] + gas * 400;
   else if (P.gear === 'P' || P.gear === 'N' || kmh < 2) revs = 750 + gas * 1600;
-  else { const B = [0, 18, 35, 55, 78, 200], k = B.findIndex((b, i) => kmh >= b && kmh < B[i + 1]), lo = B[k], hi = Math.min(B[k + 1], 120);
-    revs = 1500 + (kmh - lo) / (hi - lo) * 2300 + gas * 300; if (k === 0) revs = 900 + kmh / 18 * 2600 + gas * 300; }
+  else { const B = [0, 15, 28, 42, 58, 76, 200], k = B.findIndex((b, i) => kmh >= b && kmh < B[i + 1]), lo = B[k], hi = Math.min(B[k + 1], 110);
+    // SHIFTS 2 (Rory: "you're gonna shift around 2000 RPM"): 6 speeds, each climbing from about 1300 to about 2100, a bit higher on the gas
+    revs = 1300 + (kmh - lo) / (hi - lo) * 800 + gas * 500; if (k === 0) revs = 900 + kmh / 15 * 1200 + gas * 500; }
   revs = Math.min(6200, revs);
   if (eng.src) eng.src.playbackRate.setTargetAtTime(revs / 1000, t, revs < (eng.revWas || 0) - 800 ? 0.03 : 0.08);   // a quick drop at each shift
   eng.revWas = revs;
