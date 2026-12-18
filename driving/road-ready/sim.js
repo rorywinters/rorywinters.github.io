@@ -2886,7 +2886,7 @@ let eng = null;
 // volume, kept for next time. "By car size": small = 4-cylinder, medium = V6, large (SUV) = V8.
 const ENG = { sel: 'auto', turbo: true, vol: 0.6 };
 try { const s = JSON.parse(localStorage.getItem('rrEngine') || '{}'); Object.assign(ENG, s); } catch (e) {}
-const ENG_PULL = { '4': 0.85, '6': 1, '8': 1.2, off: 1 };
+const ENG_PULL = { '4': 0.85, '6': 1, '8': 1.2, d: 1.05, off: 1 };
 function engType() { if (ENG.sel !== 'auto') return ENG.sel; const z = carCfg && carCfg.size; return z === 'small' ? '4' : z === 'large' ? '8' : '6'; }
 { const sel = $('engSel'), tc = $('turboChk'), vr = $('engVol'), save = () => { try { localStorage.setItem('rrEngine', JSON.stringify(ENG)); } catch (e) {} };
   if (sel) { sel.value = ENG.sel; sel.addEventListener('change', () => { ENG.sel = sel.value; save(); sel.blur(); }); }
@@ -2897,7 +2897,8 @@ function engType() { if (ENG.sel !== 'auto') return ENG.sel; const z = carCfg &&
 // strength (the cross-plane burble). The loop plays faster as the revs rise. Bright enough for laptop speakers.
 const ENG_PULSES = { '4': { n: 4, jit: [0, 0, 0, 0], amp: [1, .95, 1, .95] },
   '6': { n: 6, jit: [0, .03, -.02, 0, .03, -.02], amp: [1, .85, .9, 1, .85, .9] },
-  '8': { n: 8, jit: [0, .09, -.06, .05, 0, -.08, .07, -.04], amp: [1, .72, .92, .66, 1, .78, .88, .7] } };
+  '8': { n: 8, jit: [0, .09, -.06, .05, 0, -.08, .07, -.04], amp: [1, .72, .92, .66, 1, .78, .88, .7] },
+  d: { n: 4, jit: [0, .02, -.01, .01], amp: [1, .9, .95, .88], clatter: 1 } };   // DIESEL (Rory, Dec 17, 2026): a 4-cylinder diesel with the knocking clatter
 function engBuffer(a, type) {
   const P8 = ENG_PULSES[type] || ENG_PULSES['8'], sr = a.sampleRate, len = Math.round(sr * 0.12), b = a.createBuffer(1, len, sr), d = b.getChannelData(0);
   const sp = len / P8.n;
@@ -2907,6 +2908,7 @@ function engBuffer(a, type) {
       const tt = ((i - s0 + len) % len) / sr;                 // time since this thump (wraps round the loop)
       const env = Math.exp(-tt / 0.0045);
       d[i] += A * env * (0.7 * Math.sin(2 * Math.PI * 95 * tt) + 0.45 * Math.sin(2 * Math.PI * 210 * tt + 1) + 0.25 * Math.sin(2 * Math.PI * 440 * tt + 2) + 0.15 * (Math.random() * 2 - 1));
+      if (P8.clatter) d[i] += A * Math.exp(-tt / 0.0012) * (0.8 * Math.sin(2 * Math.PI * 2300 * tt) + 0.6 * (Math.random() * 2 - 1));   // DIESEL: the sharp knock
     }
   }
   let m = 0; for (let i = 0; i < len; i++) m = Math.max(m, Math.abs(d[i])); for (let i = 0; i < len; i++) d[i] /= m || 1;
@@ -2940,6 +2942,7 @@ function engineSound() {
   else { const B = [0, 15, 28, 42, 58, 76, 200], k = B.findIndex((b, i) => kmh >= b && kmh < B[i + 1]), lo = B[k], hi = Math.min(B[k + 1], 110);
     // SHIFTS 2 (Rory: "you're gonna shift around 2000 RPM"): 6 speeds, each climbing from about 1300 to about 2100, a bit higher on the gas
     revs = 1300 + (kmh - lo) / (hi - lo) * 800 + gas * 500; if (k === 0) revs = 900 + kmh / 15 * 1200 + gas * 500; }
+  if (et === 'd') revs = 650 + (revs - 750) * 0.8;   // DIESEL: lower revs, shifts a little sooner
   revs = Math.min(6200, revs);
   if (eng.src) eng.src.playbackRate.setTargetAtTime(revs / 1000, t, revs < (eng.revWas || 0) - 800 ? 0.03 : 0.08);   // a quick drop at each shift
   eng.revWas = revs;
