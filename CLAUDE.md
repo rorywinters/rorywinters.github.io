@@ -28,7 +28,7 @@ Rory's lessons are now split into TWO sites / phone apps. Both are GitHub Pages 
 
 ## Version badge (Dec 4, 2026)
 
-12. Every page shows a small **v###** at the top right (`assets/version.js`, loaded by `assets/nav.js`; pages without nav.js load `/assets/version.js` directly). **On every push, add 1 to `SITE_VERSION` in `assets/version.js` and set `SITE_VERSION_DATE`**, and tell Rory the new number. Any new hand-built page that doesn't load nav.js must add `<script src="/assets/version.js" defer></script>` before `</body>`.
+12. Every page shows a small **v###** at the top right (`assets/version.js`, loaded by `assets/nav.js`; pages without nav.js load `/assets/version.js` directly). **On every push, add 1 to `SITE_VERSION` in `assets/version.js` and set `SITE_VERSION_DATE`**, and tell Rory the new number. Any new hand-built page that doesn't load nav.js must add `<script>(function(){var s=document.createElement("script");s.src="/assets/version.js?t="+Date.now();s.defer=true;document.head.append(s);})();</script>` before `</body>` (Dec 17, 2026: never the plain `<script src="/assets/version.js">` tag, which browsers keep a saved copy of, so the badge showed an old number after an update).
 
 ## Lesson first-page format is automatic (Dec 4, 2026)
 
