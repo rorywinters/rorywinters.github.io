@@ -2874,6 +2874,10 @@ function beep(f, t0, dur, vol = 0.12, type = 'square') {
 }
 function alarm() { beep(880, 0, 0.12, 0.012); }   // Nov 30: one short quiet beep (was 6 loud double beeps)
 function tick() { beep(1800, 0, 0.02, 0.05, 'square'); }
+// HORN (Rory, Dec 17, 2026: "tap on the middle of the steering wheel"): a two-tone car horn, also on the Y key
+let hornT = -9;
+function horn() { if (now - hornT < 0.35) return; hornT = now; beep(415, 0, 0.45, 0.1, 'sawtooth'); beep(330, 0, 0.45, 0.1, 'sawtooth');
+  const t = document.getElementById('hornTxt'); if (t) { t.setAttribute('fill', '#ffd21a'); setTimeout(() => t.setAttribute('fill', '#8a8f98'), 450); } }
 
 // ---------- the drive ----------
 let night = false, rain = false;
@@ -4527,7 +4531,7 @@ function start() { if (MPH && MPH.lobby) return; if (!started) { started = true;
 // P2: arrows drive the car; W A S D move your head
 const KEY = { KeyW: 'gas', KeyS: 'brake', Space: 'brake', KeyA: 'left', KeyD: 'right' };   // P3: W A S D drive
 const ACT_KEY = { ArrowUp: 'LOOKC', ArrowLeft: 'LOOKL', ArrowRight: 'LOOKR', ArrowDown: 'SHOULDER',   // P3: arrows = head
-  KeyQ: 'SIGL', KeyE: 'SIGR', KeyF: 'WIPER', KeyH: 'LIGHTS', KeyB: 'BEAMS', KeyK: 'BELT', KeyJ: 'CRUISE', KeyM: 'MIR_rear', KeyZ: 'MIR_left', KeyX: 'MIR_right',
+  KeyQ: 'SIGL', KeyE: 'SIGR', KeyF: 'WIPER', KeyH: 'LIGHTS', KeyB: 'BEAMS', KeyK: 'BELT', KeyJ: 'CRUISE', KeyY: 'HORN', KeyM: 'MIR_rear', KeyZ: 'MIR_left', KeyX: 'MIR_right',
   KeyP: 'G_P', KeyR: 'G_R', KeyN: 'G_N', KeyG: 'G_D', Digit1: 'G_1', Digit2: 'G_2', Digit3: 'G_3', Digit4: 'G_4',
   Numpad1: 'G_1', Numpad2: 'G_2', Numpad3: 'G_3', Numpad4: 'G_4', PageUp: 'G_UP', PageDown: 'G_DOWN' };
 window.addEventListener('keydown', e => {
@@ -4582,6 +4586,7 @@ function act(a) {
   }
   start();
   if (a === 'BELT') { P.belt = !P.belt; msg(P.belt ? 'Seatbelt on' : 'Seatbelt off', 1.2); return; }   // build curb
+  if (a === 'HORN') { horn(); return; }   // HORN
   if (a === 'SIGL') P.signal = P.signal ? 0 : -1;   // DASH (Rory): any tap while a signal is on turns it OFF (same side or the other side);
   else if (a === 'SIGR') P.signal = P.signal ? 0 : 1;   // DASH: a second tap then turns the new side on (Q / E keys, the stalk and touch all come here)
   // HEADBACK: taps no longer add up forever: the head returns to forward on its own (hbTap / hbTick above)
@@ -4638,7 +4643,10 @@ let grabA = 0, grabW = 0;
 const wheelWrap = $('wheelWrap');
 const angleAt = (e) => { const r = wheelWrap.getBoundingClientRect(); return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI; };
 let lastA = 0;
-wheelWrap.addEventListener('pointerdown', e => { start(); wheelWrap.setPointerCapture(e.pointerId); P.dragging = true; lastA = angleAt(e); });
+wheelWrap.addEventListener('pointerdown', e => {
+  { const r = wheelWrap.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+    if (Math.hypot(dx, dy) < r.width * 0.22) { horn(); return; } }   // HORN: a tap on the middle (the hub) honks instead of steering
+  start(); wheelWrap.setPointerCapture(e.pointerId); P.dragging = true; lastA = angleAt(e); });
 wheelWrap.addEventListener('pointermove', e => {
   if (!P.dragging) return;
   const a = angleAt(e);
