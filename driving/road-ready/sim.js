@@ -4192,7 +4192,7 @@ function finish() {
 }
 
 // ---------- P7e: PRACTICE LOT hooks (everything else is in practicelot.js) ----------
-import { makePracticeLot } from './practicelot.js?v=2';   // MOTO-ALL: v2
+import { makePracticeLot } from './practicelot.js?v=3';   // MOTO-ALL: v2
 const PRACTICE = makePracticeLot({ THREE, scene, P, renderer, myBody, fail: (t, w) => fail(t, w), msg: (t, s) => msg(t, s), beep,
   get carHalf() { return CAR_HALF_P; }, get carHW() { return CAR_HW; }, get now() { return now; }, start: (m, d) => startPracticeLot(m, d) });
 function practiceReset() {
@@ -4313,7 +4313,7 @@ function startParallel(level, round) { $('scen').hidden = true; SCENARIO = 'para
 window.startParallel = startParallel;   // PARA
 
 // ---------- build challenge: ROAD READY CHALLENGE (everything else is in challenge.js) ----------
-import { makeChallenge } from './challenge.js?v=2';   // MOTO-ALL: v2   // build challenge
+import { makeChallenge } from './challenge.js?v=3';   // MOTO-ALL: v2   // build challenge
 CH = makeChallenge({ P, get SCENARIO() { return SCENARIO; }, set SCENARIO(v) { SCENARIO = v; }, reset: () => reset(),   // build challenge
   startPracticeLot: (m, d) => startPracticeLot(m, d), PRACTICE, NODES, nodeAt, DIRS, right, exitDir, exitNode, dirIndex, SIG_NODE, RB_NODES, school, LANE, B,
   get MISTAKES() { return MISTAKES; }, clearMistakes: () => { MISTAKES = []; lastMistake = {}; showScore(); }, msg: (t, s) => msg(t, s), beep,
@@ -4377,9 +4377,19 @@ function hud() {
     $('gpsBar').style.width = Math.max(0, Math.min(100, 100 - dist)) + '%';
   } else if (P.inNode && P.gps) {
     GPSX.big = true;   // GPS3
+    // GPS-NEXT (Rory, Dec 17, 2026: "once you do the first one, then the next one should show" with its distance and direction):
+    // as soon as this turn is done (turned about 70 degrees, or past the middle going straight), show the NEXT turn.
+    const n0 = P.inNode, dh0 = wrapA(P.h - P.entryH), nxt = P.plan && P.plan[P.planK + 1];
+    const turned = !n0.round && (P.gps === 'L' ? dh0 > 1.2 : P.gps === 'R' ? dh0 < -1.2 : dot([Math.sin(P.h), Math.cos(P.h)], [n0.x - P.x, n0.z - P.z]) < 0);
+    if (turned && nxt) {
+      $('gpsArrow').textContent = nxt.n.round ? '\u21ba' + EXIT_NO[nxt.t] : ARROW[nxt.t];
+      $('gpsText').textContent = nxt.n.round ? 'Roundabout: take the ' + ORD[EXIT_NO[nxt.t]] + ' exit' : WORD[nxt.t] + (nxt.n.sig ? ' at the lights' : ' at the stop');
+      $('gpsDist').textContent = Math.max(0, Math.round(Math.hypot(nxt.n.x - P.x, nxt.n.z - P.z) - (nxt.n.round ? RB.yl : LINE))) + ' m';
+    } else {
     if (P.inNode.round) { $('gpsArrow').textContent = '\u21ba' + EXIT_NO[P.gps]; $('gpsText').textContent = 'Take the ' + ORD[EXIT_NO[P.gps]] + ' exit. Signal right before it'; }
     else { $('gpsArrow').textContent = ARROW[P.gps]; $('gpsText').textContent = WORD[P.gps]; }
     $('gpsDist').textContent = '';
+    }
   } else if (P.homeLeg) {
     const h = P.homeLeg, d = Math.max(0, Math.round(Math.abs(homeX() - h.n.x) - dot([P.x - h.n.x, P.z - h.n.z], h.e)));
     $('gpsArrow').textContent = '\u2691'; $('gpsText').textContent = 'Back to the start'; $('gpsDist').textContent = d + ' m';
