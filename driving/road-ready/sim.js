@@ -2885,38 +2885,56 @@ let eng = null;
 // volume, kept for next time. "By car size": small = 4-cylinder, medium = V6, large (SUV) = V8.
 const ENG = { sel: 'auto', turbo: true, vol: 0.6 };
 try { const s = JSON.parse(localStorage.getItem('rrEngine') || '{}'); Object.assign(ENG, s); } catch (e) {}
-const ENG_TYPES = { '4': { lope: 0.08, div: 2, ratio: 2, base: 34, span: 120 }, '6': { lope: 0.22, div: 3, ratio: 1.5, base: 30, span: 100 }, '8': { lope: 0.4, div: 4, ratio: 1.5, base: 28, span: 90 } };
+const ENG_PULL = { '4': 0.85, '6': 1, '8': 1.2, off: 1 };
 function engType() { if (ENG.sel !== 'auto') return ENG.sel; const z = carCfg && carCfg.size; return z === 'small' ? '4' : z === 'large' ? '8' : '6'; }
 { const sel = $('engSel'), tc = $('turboChk'), vr = $('engVol'), save = () => { try { localStorage.setItem('rrEngine', JSON.stringify(ENG)); } catch (e) {} };
   if (sel) { sel.value = ENG.sel; sel.addEventListener('change', () => { ENG.sel = sel.value; save(); sel.blur(); }); }
   if (tc) { tc.checked = !!ENG.turbo; tc.addEventListener('change', () => { ENG.turbo = tc.checked; save(); tc.blur(); }); }
   if (vr) { vr.value = Math.round(ENG.vol * 100); vr.addEventListener('input', () => { ENG.vol = vr.value / 100; save(); }); vr.addEventListener('change', () => vr.blur()); } }
+// ENGINE V2 (Rory, Dec 17, 2026: the saw-wave "V8" sounded "like a little maybe two cylinder"): the engine is now built from real
+// firing pulses. One loop = two crank turns at 1000 rpm, with 4, 6 or 8 thumps in it; the V8's thumps are uneven in time and
+// strength (the cross-plane burble). The loop plays faster as the revs rise. Bright enough for laptop speakers.
+const ENG_PULSES = { '4': { n: 4, jit: [0, 0, 0, 0], amp: [1, .95, 1, .95] },
+  '6': { n: 6, jit: [0, .03, -.02, 0, .03, -.02], amp: [1, .85, .9, 1, .85, .9] },
+  '8': { n: 8, jit: [0, .09, -.06, .05, 0, -.08, .07, -.04], amp: [1, .72, .92, .66, 1, .78, .88, .7] } };
+function engBuffer(a, type) {
+  const P8 = ENG_PULSES[type] || ENG_PULSES['8'], sr = a.sampleRate, len = Math.round(sr * 0.12), b = a.createBuffer(1, len, sr), d = b.getChannelData(0);
+  const sp = len / P8.n;
+  for (let k = 0; k < P8.n; k++) {
+    const s0 = Math.round((k + P8.jit[k]) * sp), A = P8.amp[k];
+    for (let i = 0; i < len; i++) {
+      const tt = ((i - s0 + len) % len) / sr;                 // time since this thump (wraps round the loop)
+      const env = Math.exp(-tt / 0.0045);
+      d[i] += A * env * (0.7 * Math.sin(2 * Math.PI * 95 * tt) + 0.45 * Math.sin(2 * Math.PI * 210 * tt + 1) + 0.25 * Math.sin(2 * Math.PI * 440 * tt + 2) + 0.15 * (Math.random() * 2 - 1));
+    }
+  }
+  let m = 0; for (let i = 0; i < len; i++) m = Math.max(m, Math.abs(d[i])); for (let i = 0; i < len; i++) d[i] /= m || 1;
+  return b;
+}
 function engineSound() {
   if (VEH) return;
   const a = actx; if (!a) return;
   if (!eng) { try {
-    // V8 (Rory, Dec 17, 2026: "can you have a V8 sound?"): a lumpy rumble. Two saws (the firing note and a fifth above it) through a
-    // resonant low-pass, with the volume pulsed once per crank turn (a quarter of the firing rate) for the V8 burble. Bright enough for laptop speakers.
-    const o = a.createOscillator(), o2 = a.createOscillator(), f = a.createBiquadFilter(), am = a.createGain(), g = a.createGain();
-    const lfo = a.createOscillator(), lfoG = a.createGain();
-    o.type = 'sawtooth'; o2.type = 'sawtooth'; f.type = 'lowpass'; f.frequency.value = 900; f.Q.value = 3;
-    am.gain.value = 0.6; lfo.type = 'square'; lfoG.gain.value = 0.4; g.gain.value = 0;
-    o.connect(f); o2.connect(f); f.connect(am); am.connect(g); g.connect(a.destination); lfo.connect(lfoG); lfoG.connect(am.gain);
+    const f = a.createBiquadFilter(), g = a.createGain(); f.type = 'lowpass'; f.frequency.value = 1400; f.Q.value = 1.2; g.gain.value = 0;
+    f.connect(g); g.connect(a.destination);
     // TURBO (Rory, Dec 17, 2026: "we should have a little turbo"): a quiet whistle that spools up on the gas, and a short
     // "pssh" (blow-off) when you let off the gas at speed
     const tw = a.createOscillator(), twG = a.createGain(); tw.type = 'sine'; twG.gain.value = 0; tw.connect(twG); twG.connect(a.destination); tw.start();
-    o.start(); o2.start(); lfo.start(); eng = { o, o2, f, g, lfo, lfoG, tw, twG, boost: 0, gasWas: 0 };
+    eng = { f, g, tw, twG, boost: 0, gasWas: 0, src: null, type: '' };
   } catch (e) { eng = false; return; } }
   if (!eng) return;
   const on = started && !P.done && !P.failed && !overlayOpen() && !document.hidden;
   const kmh = Math.abs(P.v) * 3.6, gas = keyGas || (P.gas || 0) > 0.05 ? 1 : 0;
   const rpm = 0.25 + ((kmh % 32) / 32) * 0.55 + Math.min(0.3, kmh / 300) + gas * 0.12;   // goes up through each gear, drops at the shift
-  const et = engType(), E = ENG_TYPES[et] || ENG_TYPES['8'], mute = et === 'off';   // ENG-SEL
-  const t = a.currentTime, fire = E.base + rpm * E.span;   // firing note (V8: about 50 Hz at idle)
-  eng.o.frequency.setTargetAtTime(fire, t, 0.08); eng.o2.frequency.setTargetAtTime(fire * E.ratio, t, 0.08); eng.lfo.frequency.setTargetAtTime(fire / E.div, t, 0.08);
-  eng.lfoG.gain.setTargetAtTime(E.lope, t, 0.1);
-  eng.f.frequency.setTargetAtTime(700 + rpm * 900 + gas * 300, t, 0.1);
-  eng.g.gain.setTargetAtTime(on && !mute ? (0.022 + gas * 0.012 + Math.min(0.012, kmh / 6000)) * ENG.vol / 0.6 : 0, t, 0.15);   // ENG-SEL: volume slider (60 = as before)
+  const et = engType(), mute = et === 'off', t = a.currentTime;   // ENG-SEL
+  if (!mute && eng.type !== et) {        // a new engine picked: swap the loop
+    try { if (eng.src) eng.src.stop(); } catch (e) {}
+    const s = a.createBufferSource(); s.buffer = engBuffer(a, et); s.loop = true; s.connect(eng.f); s.start(); eng.src = s; eng.type = et;
+  }
+  const revs = 700 + rpm * 4200;         // engine rpm: about 750 at idle
+  if (eng.src) eng.src.playbackRate.setTargetAtTime(revs / 1000, t, 0.08);
+  eng.f.frequency.setTargetAtTime(900 + rpm * 1600 + gas * 400, t, 0.1);
+  eng.g.gain.setTargetAtTime(on && !mute ? (0.05 + gas * 0.025 + Math.min(0.02, kmh / 4000)) * ENG.vol / 0.6 : 0, t, 0.15);   // volume slider (60 = normal)
   // TURBO: boost builds over about a second on the gas above 20 km/h, and drops quickly off the gas
   const want = on && gas && kmh > 20 ? 1 : 0; eng.boost += (want - eng.boost) * Math.min(1, (want ? 1.2 : 4) * 0.016);
   eng.tw.frequency.setTargetAtTime(1800 + eng.boost * 2600 + rpm * 400, t, 0.1);
@@ -2927,7 +2945,7 @@ function engineSound() {
     const hp = a.createBiquadFilter(), ng = a.createGain(); hp.type = 'highpass'; hp.frequency.value = 2500; ng.gain.value = 0.05 * ENG.vol / 0.6;
     n.buffer = b; n.connect(hp); hp.connect(ng); ng.connect(a.destination); n.start();
   } catch (e) {} }
-  eng.gasWas = gas;   // QUIETER (Dec 17): about 40% of the first version
+  eng.gasWas = gas;
 }
 // HORN (Rory, Dec 17, 2026: "tap on the middle of the steering wheel"; "a tap is one horn, and if you hold down the horn, it should be
 // the full horn"): the horn sounds for as long as Y or the HORN button is held (a quick tap = a short honk). Wall-clock based, so it
@@ -3266,6 +3284,7 @@ function stepPlayer(dt) {
   } else if (g !== 'P' && g !== 'N') {
     max = { R: 4, D: 22, 3: 18, 2: 12.5, 1: 7 }[g];
     drive = gas * 3.2 * Math.max(0, 1 - (dir * P.v) / max, g === 'D' ? hwyPull(P.v) : 0);   // build feel: D can reach highway speed
+    drive *= ENG_PULL[engType()] || 1;   // ENG-PULL (Rory, Dec 17, 2026: "it might be a little more snappy"): 4-cylinder 0.85, V6 1, V8 1.2
     creep = g === 'R' ? 1.0 : 1.4;                       // an automatic creeps unless you hold the brake
     if (dir * P.v > (g === 'D' ? 30 : max) + 0.5) drive -= 1.5;
   }
@@ -4412,7 +4431,7 @@ function hud() {
     // GPS-NEXT (Rory, Dec 17, 2026: "once you do the first one, then the next one should show" with its distance and direction):
     // as soon as this turn is done (turned about 70 degrees, or past the middle going straight), show the NEXT turn.
     const n0 = P.inNode, dh0 = wrapA(P.h - P.entryH), nxt = P.plan && P.plan[P.planK + 1];
-    const turned = !n0.round && (P.gps === 'L' ? dh0 > 1.2 : P.gps === 'R' ? dh0 < -1.2 : dot([Math.sin(P.h), Math.cos(P.h)], [n0.x - P.x, n0.z - P.z]) < 0);
+    const turned = !n0.round && (P.gps === 'L' ? dh0 > 1.2 : P.gps === 'R' ? dh0 < -1.2 : true);   // GPS-NEXT 2 (Rory: "why wouldn't it tell me that immediately?"): going straight, the next turn shows as soon as you enter the intersection
     if (turned && nxt) {
       $('gpsArrow').textContent = nxt.n.round ? '\u21ba' + EXIT_NO[nxt.t] : ARROW[nxt.t];
       $('gpsText').textContent = nxt.n.round ? 'Roundabout: take the ' + ORD[EXIT_NO[nxt.t]] + ' exit' : WORD[nxt.t] + (nxt.n.sig ? ' at the lights' : ' at the stop');
